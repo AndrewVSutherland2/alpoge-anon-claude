@@ -5,9 +5,12 @@ A proof file is a file `src/Statements/*Proved*.lean` of a project. The table li
 project's `src/` that no proof file of that project imports, directly or through other files of the project (the
 proof files themselves are not listed). This program reads the imports in the header of every Lean file, recomputes
 that list, and compares it with the table row for row. It also checks that there are 56 proof files and that every
-import of a project's own module, in every file whether a proof file reaches it or not, resolves to a file. With
---write it writes the table instead of comparing. Before anything else it runs the parser of headers and the
-traversal on fixed examples (selftest below) and stops if one fails.
+import of a project's own module, in every file whether a proof file reaches it or not, resolves to a file. A module
+name is resolved by its components, so that `«P».A` is the file P/A.lean, as for Lean. Every file is also read a
+second way: each line that begins with an import, wherever it stands, must be among the imports read from the
+header, in the same order, and a file where one is not is reported. With --write it writes the table instead of
+comparing. Before anything else it runs the parser of
+headers and the traversal on fixed examples (selftest below) and stops if one fails.
 
 usage: check_unimported.py <repository root> [--write]"""
 import sys, os, re
@@ -15,7 +18,20 @@ import sys, os, re
 NAME = r"(?:«[^»\n]*»|[^\W\d][\w'!?]*)(?:\.(?:«[^»\n]*»|[^\W\d][\w'!?]*))*"
 WORD = re.compile(r"[^\W\d][\w'!?]*")
 MODULE = re.compile(NAME)
+COMPONENT = re.compile(r"«([^»\n]*)»|([^\W\d][\w'!?]*)")
 MODIFIERS = ('public', 'meta', 'private')
+LINE = re.compile(r"^[ \t]*(?:(?:public|meta|private)[ \t]+)*import[ \t]+(?:all[ \t]+(?!import\b))?(" + NAME + ")", re.M)
+
+
+def components(name):
+    """The components of a module name as Lean reads it: 'P.«a.b».C' is ('P', 'a.b', 'C'), and '«P».A' is ('P', 'A')."""
+    out = []; i = 0
+    while True:
+        m = COMPONENT.match(name, i); assert m, name
+        out.append(m.group(1) if m.group(1) is not None else m.group(2)); i = m.end()
+        if i == len(name): return tuple(out)
+        assert name[i] == '.', name
+        i += 1
 
 
 def skip(text, i):
@@ -42,7 +58,7 @@ def imports(text):
     def word(i):
         m = WORD.match(text, i)
         return (m.group(0), skip(text, m.end())) if m else (None, i)
-    out = []; i = skip(text, 0)
+    out = []; i = skip(text, 1 if text.startswith('\ufeff') else 0)
     for kw in ('module', 'prelude'):
         w, j = word(i)
         if w == kw: i = j
@@ -59,22 +75,26 @@ def imports(text):
 
 
 def unimported(files):
-    """files: {path relative to src/, with '/': text}. Returns (proof files, unimported files, unresolved imports).
-    The imports of every file are read and resolved first; the traversal from the proof files comes after."""
-    mod = {p[:-5].replace('/', '.'): p for p in files}
-    roots = {p.split('/')[0].removesuffix('.lean') for p in files}        # P, Q, R, Statements, Main, ...
-    graph = {}; unresolved = []
+    """files: {path relative to src/, with '/': text}. Returns (proof files, unimported files, unresolved imports,
+    files with a line that begins with an import but is not among the imports read from the header). The imports of every file are read and resolved first; the
+    traversal from the proof files comes after."""
+    mod = {tuple(p[:-5].split('/')): p for p in files}                   # ('P', 'A') for P/A.lean
+    roots = {c[0] for c in mod}                                           # P, Q, R, Statements, Main, ...
+    graph = {}; unresolved = []; doubtful = []
     for p in sorted(files):
-        graph[p] = []
-        for m in imports(files[p]):
-            if m in mod: graph[p].append(mod[m])
-            elif m.split('.')[0] in roots: unresolved.append((p, m))    # anything else is Mathlib, Lean, ...
+        graph[p] = []; names = imports(files[p])
+        rest = iter([components(m) for m in names])                     # the second reading, as a subsequence
+        if not all(c in rest for c in [components(m) for m in LINE.findall(files[p])]): doubtful.append(p)
+        for m in names:
+            c = components(m)
+            if c in mod: graph[p].append(mod[c])
+            elif c[0] in roots: unresolved.append((p, m))               # anything else is Mathlib, Lean, ...
     proofs = sorted(p for p in files if p.startswith('Statements/') and 'Proved' in p.rpartition('/')[2])
     seen = set(proofs); todo = list(proofs)
     while todo:
         for q in graph[todo.pop()]:
             if q not in seen: seen.add(q); todo.append(q)
-    return proofs, sorted(set(files) - seen), unresolved
+    return proofs, sorted(set(files) - seen), unresolved, doubtful
 
 
 def selftest():
@@ -99,9 +119,21 @@ def selftest():
     files = {'Statements/X.lean': '', 'Statements/XProved.lean': 'import Statements.X\nimport P.A -- used\nimport Mathlib\n',
              'P/A.lean': 'import P.C', 'P/B.lean': 'import P.Missing\nimport P.A', 'P/C.lean': '',
              'Main.lean': 'import Statements.XProved'}
-    proofs, un, bad = unimported(files)
+    proofs, un, bad, doubt = unimported(files)
     assert proofs == ['Statements/XProved.lean'] and un == ['Main.lean', 'P/B.lean'], (proofs, un)
     assert bad == [('P/B.lean', 'P.Missing')], bad      # an unresolved import in a file that no proof file imports
+    assert doubt == [], doubt
+    # quoted components name the same module: `«P».A` is P/A.lean, and `P.«a.b»` is P/a.b.lean
+    assert components('«P».A') == ('P', 'A') and components("P.«a.b».C'") == ('P', 'a.b', "C'")
+    files = {'Statements/XProved.lean': 'import «P».A\nimport P.«a.b»\nimport «Mathlib».Tactic\n', 'P/A.lean': '', 'P/a.b.lean': '',
+             'P/B.lean': 'import «P».«Missing»\n', 'P/C.lean': '\ufeffimport P.A\n'}
+    proofs, un, bad, doubt = unimported(files)
+    assert un == ['P/B.lean', 'P/C.lean'] and bad == [('P/B.lean', '«P».«Missing»')] and doubt == [], (un, bad, doubt)
+    # the second reading: a line that begins with an import after the header has ended is reported;
+    # a comment after an import, or two imports on one line, is not
+    for text, want in (('import P.A\nopen Foo\nimport P.A\n', ['Statements/XProved.lean']), ('import P.B\nimport P.A\nopen Foo\nimport P.B\n', ['Statements/XProved.lean']),
+                       ('import P.A import P.B -- c\nimport P.A /- c -/\n', [])):
+        assert unimported({'Statements/XProved.lean': text, 'P/A.lean': '', 'P/B.lean': ''})[3] == want, text
 
 
 def read_project(src):
@@ -118,20 +150,22 @@ def main():
     selftest()
     repo = sys.argv[1]; write = '--write' in sys.argv[2:]
     table = os.path.join(repo, 'names', 'unimported-files.tsv')
-    rows = []; nproof = nfiles = 0; bad = []
+    rows = []; nproof = nfiles = 0; bad = []; doubt = []
     for proj in sorted(os.listdir(os.path.join(repo, 'projects'))):
         src = os.path.join(repo, 'projects', proj, 'src')
         if not os.path.isdir(src): continue
         files = read_project(src); nfiles += len(files)
-        proofs, un, unresolved = unimported(files)
-        nproof += len(proofs); bad += [(proj,) + u for u in unresolved]
+        proofs, un, unresolved, doubtful = unimported(files)
+        nproof += len(proofs); bad += [(proj,) + u for u in unresolved]; doubt += [(proj, d) for d in doubtful]
         rows += [(proj, 'src/' + p) for p in un]
     rows.sort()
     print(f'Lean files: {nfiles} | proof files: {nproof} | files that no proof file imports: {len(rows)}')
     ok = True
     if nproof != 56: print('PROBLEM: expected 56 proof files'); ok = False
     for b in bad[:20]: print('PROBLEM: import does not resolve:', *b)
-    ok = ok and not bad
+    for d in doubt[:20]: print('PROBLEM: a line that begins with an import is not among the imports read from the header:', *d)
+    print(f'imports of a project module that do not resolve: {len(bad)} | files with an import line outside the header: {len(doubt)}')
+    ok = ok and not bad and not doubt
     if write:
         with open(table, 'w', encoding='utf-8', newline='') as f:
             f.write('project\tfile\n' + ''.join(f'{a}\t{b}\n' for a, b in rows))
