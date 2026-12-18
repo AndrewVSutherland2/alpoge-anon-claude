@@ -132,7 +132,7 @@ for base, x in sorted(mp['derived'].items()):
     ov = DERIVED_READ.get(x['release_name'])          # a derived name that two readers read (data/derived-overrides.tsv with a basis)
     if ov: stats['derived names read by two readers'] += 1
     add(x['release_name'], M[base]['kind'] if base in M else 'def', q.rpartition('.')[2], q, ov['basis'] if ov else 'Follows a renamed declaration',
-        'high' if ov else '', variants(base, 'decl'), fix_names(clean(ov['description'])) if ov else desc, base)
+        ov['confidence'] if ov else '', variants(base, 'decl'), fix_names(clean(ov['description'])) if ov else desc, base)      # the confidence of the reading (merge2.py checks it against the readers' answers)
     stats['derived'] += 1
 # ---- 4. project-12 copies that take the name the declaration has elsewhere
 for b12, x in sorted(mp.get('follow12', {}).items()):
@@ -156,19 +156,24 @@ for q, r in SAME.items():
         # once, and that declaration must be private. A declaration is recognised with attributes before it, with any
         # modifiers and any white space between the words; and a file that has the name but no declaration that is
         # recognised fails as well, so that a way of writing a declaration that this reading does not know cannot pass
-        # for "no declaration here".
+        # for "no declaration here". The file is read as Lean reads it: comments, strings and characters are no code.
         last = q.rpartition('.')[2]
         word = re.compile(r"(?<![A-Za-z0-9_'!?])" + re.escape(last) + r"(?![A-Za-z0-9_'!?])")
         decl = re.compile(r"^[ \t]*(?:@\[[^\]]*\][ \t\n]*)*((?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)[ \t\n]+)*)"
                           r"(?:theorem|lemma|def|abbrev|instance|opaque|axiom|structure|class|inductive)[ \t\n]+(?:[A-Za-z0-9_'!?]+\.)*"
                           + re.escape(last) + r"(?![A-Za-z0-9_'!?.])", re.M)
         def _stop(e): raise e                   # a directory that cannot be listed stops the check
+        from shape import code_only             # the text with comments, strings and characters blanked, by the lexer of shape.py
         copies = 0
         for d_, _, fs_ in os.walk(WT + '/projects', onerror=_stop):
             for f_ in sorted(fs_):
                 if not f_.endswith('.lean'): continue
                 t_ = open(os.path.join(d_, f_), encoding='utf-8').read()
-                if last not in t_ or not word.search(t_): continue
+                if last not in t_: continue
+                # only what stands in code counts: a declaration in a comment is none. And a name may be written between
+                # « and »: with the marks taken away, `theorem «name»` reads as the declaration it is
+                t_ = code_only(t_).replace('«', '').replace('»', '')
+                if not word.search(t_): continue
                 found = [m_.group(1).split() for m_ in decl.finditer(t_)]
                 assert len(found) == 1 and 'private' in found[0], (q, os.path.join(d_, f_), 'declarations of the name, with their modifiers:', found)
                 copies += 1

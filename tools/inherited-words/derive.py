@@ -4,7 +4,7 @@ all got ONE new name (now or in December) gets the new name substituted. Run by 
 merge2.py: it reads the map of the first pass and writes derived-names.tsv, both in the directory remap.sh gives.
 Names set by hand where the rule finds the wrong referent, and the three names that still mentioned a reviewed word
 after following and were therefore read by two readers, are in data/derived-overrides.tsv (release_name, new_name,
-follows, basis, description, note) and replace the rule's result for those rows; a row that the rule does not produce
+follows, basis, confidence, description, note) and replace the rule's result for those rows; a row that the rule does not produce
 is an error. Where `basis` is given the row was read: merge2.py and gen_names2.py take its basis and description."""
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')
 from common import *
@@ -53,7 +53,7 @@ for o, d in sorted(D.items()):
     out.append((o, b, w, neww, d['stem'], N, d['final'])); stats['follows'] += 1
 ov = W2 + '/data/derived-overrides.tsv'
 if need(ov):
-    O = {r['release_name']: r for r in table(ov, ['release_name', 'new_name', 'follows', 'basis', 'description', 'note'])}
+    O = {r['release_name']: r for r in table(ov, ['release_name', 'new_name', 'follows', 'basis', 'confidence', 'description', 'note'])}
     missing = set(O) - {r[0] for r in out}; assert not missing, ('derived-overrides.tsv names rows the rule does not produce', sorted(missing))
     out = [(o, b, w, O[o]['new_name'], stem, O[o]['follows'], fin) if o in O else (o, b, w, neww, stem, N, fin) for o, b, w, neww, stem, N, fin in out]
     stats['set by hand (derived-overrides.tsv)'] = len(O)

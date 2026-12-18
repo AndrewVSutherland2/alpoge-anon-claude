@@ -176,7 +176,23 @@ for b, d in dec.items():
 # ---- machine-made words built on a replaced word (data/derived-names.tsv, from derive.py): they follow it
 DERIVED_READ = {}
 if need(W2 + '/data/derived-overrides.tsv'):
-    DERIVED_READ = {r['release_name']: r for r in table(W2 + '/data/derived-overrides.tsv', ['release_name', 'new_name', 'follows', 'basis', 'description', 'note']) if r.get('basis')}
+    _ov = table(W2 + '/data/derived-overrides.tsv', ['release_name', 'new_name', 'follows', 'basis', 'confidence', 'description', 'note'])
+    DERIVED_READ = {r['release_name']: r for r in _ov if r['basis']}
+    # a row with a basis is a name that two readers read: its confidence is that of the reading whose name is published
+    # (data/derived-read.tsv, the reader; data/derived-check.tsv, the second check), by the rule used for the decisions
+    # below, and its description is the one the check ended with. A row without a basis was set by hand and has neither.
+    _dr = {r['new_name']: r for r in table(W2 + '/data/derived-read.tsv', ['key', 'new_name', 'confidence', 'reason'])}
+    _dc = {r['name']: r for r in table(W2 + '/data/derived-check.tsv', ['key', 'verdict', 'name', 'description', 'note'])}
+    for r in _ov:
+        if not r['basis']:
+            if r['confidence'] or r['description']: issues.append(('derived', 'malformed answer', r['release_name'], 'a row without a basis has a confidence or a description'))
+            continue
+        a_, c_ = _dr.get(r['new_name']), _dc.get(r['new_name'])
+        if a_ is None or c_ is None or a_['key'] != c_['key'] or c_['verdict'] not in ('ok', 'description') or a_['confidence'] not in ('high', 'medium', 'low'):
+            want = 'reviewed' if c_ is not None else None          # the check, or a decision after it, gave the name
+        else: want = a_['confidence']
+        if want is None or r['confidence'] != want or c_ is None or re.sub(r'\s+', ' ', c_['description']).strip() != r['description']:
+            issues.append(('derived', 'confidence or description is not that of the readings', r['release_name'], f"{r['confidence']!r}, expected {want!r}"))
 derived = {}
 dp = STAGE + '/derived-names.tsv'                       # written by derive.py from the map of the first pass
 if '--no-derived' not in sys.argv:

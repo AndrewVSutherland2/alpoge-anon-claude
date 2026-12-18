@@ -101,6 +101,27 @@ def name_spans(text):
         i = m.end()
 
 
+def code_only(text):
+    """The text with every comment, string and character literal blanked: each of their characters but the line breaks
+    becomes a space, so that what is left is code, at its own lines and columns."""
+    out = list(text); i = 0; n = len(text)
+    def blank(a, b):
+        for j in range(a, b):
+            if out[j] != '\n': out[j] = ' '
+    while True:
+        m = TOKEN.search(text, i)
+        if not m: return ''.join(out)
+        if m.lastgroup == 'block':
+            depth = 1; j = m.end()
+            while depth:
+                k = NEST.search(text, j)
+                if not k: j = n; break                  # an unfinished comment runs to the end
+                depth += 1 if k.group() == '/-' else -1; j = k.end()
+            blank(m.start(), j); i = j; continue
+        if m.lastgroup in ('line', 'raw', 'str', 'chr'): blank(m.start(), m.end())
+        i = m.end()
+
+
 def cut_lines(text):
     """For each line of a text: (its names in code, the text around them); the second list has one more entry."""
     spans = name_spans(text); out = []; k = 0; start = 0
@@ -146,6 +167,11 @@ def notation_renamed(cx, cy, notation):
 
 
 def selftest():
+    _t = 'a -- private theorem x\n/- theorem y /- nested -/ still -/ theorem «z» : "theorem w" = \'t\' := r#"theorem v"# -- end'
+    _c = code_only(_t)                               # what is left is the code, each piece where it stood
+    assert _c.split() == ['a', 'theorem', '«z»', ':', '=', ':='] and [i for i, ch in enumerate(_c) if ch == '\n'] == [i for i, ch in enumerate(_t) if ch == '\n'], repr(_c)
+    assert all(_c[i] == _t[i] or _c[i] == ' ' for i in range(len(_t))) and _c.index('theorem') == _t.index('theorem «z»')
+    assert len(code_only(_t)) == len(_t) and code_only('x /- open') == 'x ' + ' ' * 7
     assert cut('theorem Foo.bar (h : a₁ ≤ 12) : x.1 = «a b».c := by simp [h.2]') == (
         ['theorem', 'Foo.bar', 'h', 'a₁', 'x', '«a b».c', 'by', 'simp', 'h'],
         ['', ' ', ' (', ' : ', ' ≤ 12) : ', '.1 = ', ' := ', ' ', ' [', '.2]'])

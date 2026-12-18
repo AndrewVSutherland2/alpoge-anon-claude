@@ -257,12 +257,19 @@ def above(x, table):          # x or the nearest name above it that has source l
         g = pf + '.'.join(ps[:i])
         if g in table and table[g][2] is not None: return g
     return None
-def fin_touched(f):           # a constant of the final build without a counterpart: is it, or hangs it below, a declaration the patch wrote?
-    g = above(f, fin); return g is not None and fin[g][0] == fin[f][0] and patched(fin[g][0], fin[g][2])
-def rel_touched(n):           # a constant of the release that is not found: does it hang below a declaration whose final text the patch wrote?
+def all_patched(g):           # every place the final build records for g has lines the patch wrote; the modules of those places, or None
+    places = {(m, r) for m, _, r in fin_all[g] if r is not None}
+    return {m for m, _ in places} if places and all(patched(m, r) for m, r in places) else None
+def fin_touched(f):           # a constant of the final build without a counterpart: is it, or hangs it below, a declaration the patch wrote, at every place it is recorded?
+    g = above(f, fin)
+    if g is None: return False
+    mods_ = all_patched(g); return mods_ is not None and {m for m, _, _ in fin_all[f]} <= mods_
+def rel_touched(n):           # a constant of the release that is not found: does it hang below a declaration whose final text the patch wrote, at every place?
     g = above(n, rel)
     if g is None: return False
-    fg = final(g, rel[g][0]); return fg in fin and out.get(fg) == g and fin[fg][0] == finmod(rel[n][0]) and patched(fin[fg][0], fin[fg][2])
+    fg = final(g, rel[g][0])
+    if fg not in fin or out.get(fg) != g: return False
+    mods_ = all_patched(fg); return mods_ is not None and {finmod(m) for m, _, _ in rel_all[n]} <= mods_
 stray_fin = {f: v for f, v in fin_left.items() if not fin_touched(f)}; stray_rel = {n: v for n, v in rel_left.items() if not rel_touched(n)}
 given = collections.Counter(out.values()); dup = sorted(n for n, c in given.items() if c > 1)
 lost = sorted(n for n in rel if n not in given and n not in rel_left)       # neither matched nor left over: it must not happen
