@@ -3,7 +3,22 @@ map.pkl: dict(pre={current qualified prefix: new word}, word={word: new word}, m
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')
 from common import *
 from rename import *
-import multiprocessing as mp, time
+import multiprocessing as mp, time, tempfile
+
+
+def beside(path):
+    """A new file of its own next to path, to be moved over it: nothing that stands at path is opened or followed."""
+    d = os.path.dirname(os.path.abspath(path))
+    if os.path.islink(d) or not os.path.isdir(d): raise SystemExit(f'refused: {d} is missing or is a symbolic link')
+    fd, tmp = tempfile.mkstemp(prefix='.' + os.path.basename(path) + '.', dir=d); os.close(fd); os.chmod(tmp, 0o644)
+    return tmp
+
+
+def dump_to(obj, path):
+    """pickle.dump to a file of its own beside path, then moved into place in one step."""
+    tmp = beside(path)
+    with open(tmp, 'wb') as f: pickle.dump(obj, f)
+    os.replace(tmp, path)
 
 def project_index(project):
     """all project constants referenced or defined in the project, with definition (module, range) when known"""
@@ -21,7 +36,7 @@ def project_index(project):
     for n in names:
         ps = n.split('.')
         for i in range(1, len(ps)): ns.add('.'.join(ps[:i]))
-    pickle.dump((names, defs, ns), open(p, 'wb'))
+    dump_to((names, defs, ns), p)
     return names, defs, ns
 
 def build_namer(project, pre, word):
@@ -97,7 +112,7 @@ def mathlib_names():
     for n in ext:
         ps = n.split('.')
         for i in range(1, len(ps)): ns.add('.'.join(ps[:i]))
-    pickle.dump((ext, frozenset(ns)), open(p, 'wb'))
+    dump_to((ext, frozenset(ns)), p)
     return ext, frozenset(ns)
 
 def visibility(project, names, defs, ns):
@@ -262,22 +277,27 @@ if __name__ == '__main__':
         gfield = collections.defaultdict(collections.Counter)
         for _, of in got:
             for w, c in (of or {}).items(): gfield[w].update(c)
-        gfield = {w: dict(c) for w, c in gfield.items()}; pickle.dump(gfield, open(gp, 'wb'))
+        gfield = {w: dict(c) for w, c in gfield.items()}; dump_to(gfield, gp)
         G['collect'] = False; G['out'] = keep_out
     G['gfield'] = gfield
     with mp.Pool(28) as pool: res = pool.map(work, mods, chunksize=40)
     changed = sum(1 for r in res if r[1]); logs = collections.Counter(); aud = []
     examples = collections.defaultdict(list)
     if G.get('record'):
-        import gzip
-        with gzip.open(G['record'], 'wt', encoding='utf-8') as f:
+        import gzip, io
+        rec_tmp = beside(G['record'])
+        # no time stamp and no file name in the archive: its bytes depend on the records only
+        with open(rec_tmp, 'wb') as raw, gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0) as gz, io.TextIOWrapper(gz, encoding='utf-8') as f:
             for mod, ch, log, a, rec in sorted(res, key=lambda x: x[0]):
                 m_ = mod.replace('/', '.'); n_ = G['modmap'].get(m_, m_)
                 if rec or n_ != m_: f.write(json.dumps([m_, n_, {str(k): v for k, v in sorted((rec or {}).items())}], ensure_ascii=False, separators=(',', ':')) + '\n')
+        os.replace(rec_tmp, G['record'])
     res = [x[:4] for x in res]
     if '--dumplog' in sys.argv:
-        pickle.dump([(mod, [l for l in log if l[0] in ('local', 'local-unbound', 'notation', 'local-named-arg', 'fallback', 'fallback-single', 'fallback-ambiguous', 'conflict', 'overlap')]) for mod, ch, log, a in res],
-                    open(sys.argv[sys.argv.index('--dumplog') + 1], 'wb'))
+        dump_path = sys.argv[sys.argv.index('--dumplog') + 1]; dump_tmp = beside(dump_path)
+        with open(dump_tmp, 'wb') as dump_f: pickle.dump([(mod, [l for l in log if l[0] in ('local', 'local-unbound', 'notation', 'local-named-arg', 'fallback', 'fallback-single', 'fallback-ambiguous', 'conflict', 'overlap')]) for mod, ch, log, a in res],
+                    dump_f)
+        os.replace(dump_tmp, dump_path)
     for mod, ch, log, a in res:
         for l in log:
             logs[l[0]] += 1
@@ -291,4 +311,4 @@ if __name__ == '__main__':
         for e in v: print('     ', e)
     if G['audit']:
         print('uncovered tokens with an affected word:', len(aud))
-        pickle.dump(aud, open(f'/home/claude/grh/levent/rename2/data/audit-{project}.pkl', 'wb'))
+        dump_to(aud, f'/home/claude/grh/levent/rename2/data/audit-{project}.pkl')

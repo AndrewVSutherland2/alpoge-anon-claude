@@ -4,7 +4,7 @@ misses: a qualified name whose namespace was renamed, pointing at a declaration 
 The list is rename2/data/unbuilt-fixes.tsv (found by compiling those files against the built projects). Each
 correction is added to the recorded replacements (rename2/data/occ) and the file of trees/<tag> is rewritten from its
 base text.   usage: patch_unbuilt2.py <tag>"""
-import gzip, json, os, sys, csv
+import gzip, json, os, sys, csv, io, tempfile
 W2 = '/home/claude/grh/levent/rename2'; REPO = '/home/claude/alpoge-lean-readable'; BASE = '/home/claude/grh/levent/rename/base/projects'
 TAG = sys.argv[1]
 PD = dict(l.rstrip('\n').split('\t') for l in open(REPO + '/tools/projects.tsv'))
@@ -47,5 +47,8 @@ for proj in sorted({f['project'] for f in FIX}):
         assert len(d) == 1 and d[0][0] == ln and len(before.split('\n')) == len(after.split('\n')), d
         print(f'{proj} {r[1]}:{ln}: {len(add)} reference(s) {old}. -> {new}.')
         open(path, 'w', encoding='utf-8', newline='').write(after)
-    with gzip.open(op, 'wt', encoding='utf-8') as f:
+    # written beside and moved into place; no time stamp and no file name in the archive, so that its bytes depend on the records only
+    fd, tmp = tempfile.mkstemp(prefix='.' + os.path.basename(op) + '.', dir=os.path.dirname(op)); os.close(fd); os.chmod(tmp, 0o644)
+    with open(tmp, 'wb') as raw, gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0) as gz, io.TextIOWrapper(gz, encoding='utf-8') as f:
         for r in recs: f.write(json.dumps(r, ensure_ascii=False, separators=(',', ':')) + '\n')
+    os.replace(tmp, op)

@@ -10,7 +10,9 @@ W=/home/claude/grh/levent/rename2; TAG=$1; shift
 case "$TAG" in ''|*[!A-Za-z0-9_-]*) echo "refused: the tag must be letters, digits, - or _" >&2; exit 1;; esac
 T="$W/trees/$TAG"
 for part in "$W/trees" "$T"; do [ ! -L "$part" ] || { echo "refused: $part is a symbolic link" >&2; exit 1; }; done
-mkdir -p "$T" "$W/logs/tool-$TAG" "$W/data/localscan"
+L="$W/logs/tool-$TAG"; SCAN="$W/data/localscan"
+for part in "$W/logs" "$L" "$W/data" "$SCAN" "$W/data/occ"; do [ ! -L "$part" ] || { echo "refused: $part is a symbolic link" >&2; exit 1; }; done
+mkdir -p "$T" "$L" "$SCAN"
 [ "$(realpath "$T")" = "$(realpath "$W/trees")/$TAG" ] || { echo "refused: trees/$TAG does not resolve to a directory directly under trees/" >&2; exit 1; }
 for f in "$T/.complete" "$T/.manifest"; do [ ! -L "$f" ] || { echo "refused: $f is a symbolic link" >&2; exit 1; }; done
 # the projects: the table's first column must be exactly these 15 names, in this order; only this fixed list is used below
@@ -22,10 +24,14 @@ done
 rm -f "$T/.complete" "$T/.manifest"
 n=0
 for p in $PROJECTS; do
-  rm -rf "$W/trees/$TAG/$p"; log="$W/logs/tool-$TAG/$p.log"
-  if ! python3 "$W/tool/run_project.py" "$p" "$W/data/map-new.pkl" "$W/trees/$TAG/$p" --verbose "$@" --dumplog "$W/data/localscan/$TAG-$p.pkl" > "$log" 2>&1; then
+  rm -rf "$W/trees/$TAG/$p"; log="$L/$p.log"
+  # the log is written to a file of its own and moved into place: a link standing at its name is replaced, never followed
+  tmplog=$(mktemp "$L/.$p.log.XXXXXXXX")
+  if ! python3 "$W/tool/run_project.py" "$p" "$W/data/map-new.pkl" "$W/trees/$TAG/$p" --verbose "$@" --dumplog "$SCAN/$TAG-$p.pkl" > "$tmplog" 2>&1; then
+    mv -f "$tmplog" "$log"
     echo "FAILED: $p (see $log); nothing is marked complete" >&2; tail -3 "$log" >&2; exit 1
   fi
+  mv -f "$tmplog" "$log"
   [ -n "$(find "$W/trees/$TAG/$p" -name '*.lean' -print -quit)" ] || { echo "FAILED: $p wrote no Lean file" >&2; exit 1; }
   head -2 "$log" | cut -c1-300; n=$((n+1))
 done

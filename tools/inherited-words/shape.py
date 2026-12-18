@@ -14,7 +14,8 @@ text. For a changed line the check is:
 * no name that changed is a keyword of Lean, before or after: neither a token of Lean's token table nor a word that
   begins a tactic or another kind of syntax (`trivial`, `admit`, `simp`), as Lean itself lists them with Mathlib
   imported (lean-keywords.tsv, written by TokenDump.lean). Every listed word that the cutting reads as a name counts,
-  by the same grammar, so the tokens that are letters (`ℕ`, `ℤ`, `ℝ`) are keywords too. A keyword replaced by another word, or a word by a
+  by the same grammar, so the tokens that are letters (`ℕ`, `ℤ`, `ℝ`) are keywords too. A listed keyword that has
+  punctuation as well as letters (`#check`, `#eval`) is one fixed piece of text, so its letters are not a name. A keyword replaced by another word, or a word by a
   keyword, is not a renaming. The one exception, counted apart: a declaration or field that the review itself
   renamed to a word that is also a keyword (`congr`), by the pair (old word, new word) recorded in the map.
 
@@ -47,6 +48,14 @@ LL = ('\u03b1-\u03ba\u03bc-\u03c9\u0391-\u039f\u03a1\u03a2\u03a4-\u03a9\u03ca-\u
 FIRST = '[A-Za-z_' + LL + ']'
 REST = "[A-Za-z0-9_'!?" + LL + '\u2080-\u2089\u2090-\u209c\u1d62-\u1d6a\u2c7c]'
 COMPONENT = f'(?:«[^»\n]*»|{FIRST}{REST}*)'
+# Lean's keywords that are not names but have a letter in them (`#check`, `#eval`, `binop%`, `congr(`): each is one fixed
+# token, as for Lean, so that the letters in it are not read as a name; the longest that fits is taken
+_FIXED = sorted((w for w in ALL_KEYWORDS if not re.fullmatch(f'{COMPONENT}(?:\\.{COMPONENT})*', w) and re.search(FIRST, w)), key=lambda w: (-len(w), w))
+assert {'#check', '#eval', '#print'} <= set(_FIXED), len(_FIXED)
+# looked up at each name: by the first name character of the keyword, (how far into the keyword it stands, the keyword)
+_FIRST_RE = re.compile(FIRST)
+FIXED_AT = {}
+for _w in _FIXED: FIXED_AT.setdefault(_w[_FIRST_RE.search(_w).start()], []).append((_FIRST_RE.search(_w).start(), _w))
 TOKEN = re.compile(
     r'(?P<line>--[^\n]*)'                                             # a comment to the end of the line
     r'|(?P<block>/-)'                                                 # a block comment or documentation: to its matching -/
@@ -83,7 +92,12 @@ def name_spans(text):
                 if not k: return out                    # an unfinished comment runs to the end
                 depth += 1 if k.group() == '/-' else -1; i = k.end()
             continue
-        if m.lastgroup == 'name': out.append(m.span())
+        if m.lastgroup == 'name':
+            a = m.start(); fixed = None
+            for off, w in FIXED_AT.get(text[a], ()):         # longest first: a keyword that takes in the start of this name
+                if a - off >= i and text.startswith(w, a - off): fixed = a - off + len(w); break
+            if fixed is not None: i = fixed; continue        # the keyword is text; go on after it
+            out.append(m.span())
         i = m.end()
 
 
@@ -144,6 +158,7 @@ def selftest():
            ('theorem a : P := h', 'lemma a : P := h'), ('h a', 'by a'), ('x.1', 'y.2'), ('Aᵀ', 'Bᴴ'), ('a + b', 'a * c'),
            ('example : True := by trivial', 'example : True := by admit'), ('  exact foo h', '  apply foo h'), ('  exact foo', '  exact sorry'),
            ('def x : ℕ := 1', 'def x : ℤ := 1'), ('(x : ℝ)', '(x : ℂ)'), ('(n : ℕ)', '(n : foo)'),                      # tokens that are letters
+           ('#check 1', '#eval 1'), ('#print axioms foo', '#eval axioms foo'), ('#check foo', '#reduce foo'),                # commands with punctuation
            ('  simp [foo]', '  simp_all [foo]'), ('theorem foo : P := h', 'theorem congr : P := h'),          # keywords, tactics included
            ('foo bar', 'foo.bar'), ('f (x)', 'f x'), ('f 2', 'f 3'), ('x^2', 'x^3'),
            ('def x := "one1"', 'def x := "two2"'), ('def x := "a \\" one"', 'def x := "a \\" two"'),       # inside a string
@@ -171,6 +186,7 @@ def selftest():
     assert line_problem('theorem foo : P := h', 'theorem congr : P := h', {('foo', 'congr')}) is None
     assert line_problem('  exact foo', '  exact sorry', {('foo', 'congr')}) is not None
     assert cut('bar"one" r"two" xr') == (['bar', 'xr'], ['', '"one" r"two" ', ''])        # r begins a raw string only as a word of its own
+    assert cut('#check foo') == (['foo'], ['#check ', '']) and line_problem('#check foo', '#check bar') is None
 
 
 def main():

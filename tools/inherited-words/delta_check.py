@@ -8,6 +8,10 @@ usage: delta_check.py <tagA> <tagB> [<map of A> <map of B>]     (trees/<tag>/<pr
 data/map-new.pkl.t10 and data/map-new.pkl)"""
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool')
 from common import *
+HERE = os.path.dirname(os.path.abspath(__file__))
+for d in (os.path.join(HERE, '..'), '/home/claude/grh/levent/rename2/wt/tools'):       # tools/check_unimported.py
+    if os.path.exists(os.path.join(d, 'check_unimported.py')): sys.path.insert(0, d); break
+from check_unimported import import_spans
 W2 = '/home/claude/grh/levent/rename2'; A, B = sys.argv[1], sys.argv[2]
 pA, pB = (sys.argv[3], sys.argv[4]) if len(sys.argv) > 4 else (W2 + '/data/map-new.pkl.t10', W2 + '/data/map-new.pkl')
 mA = pickle.load(open(pA, 'rb'))['modmap']; mB = pickle.load(open(pB, 'rb'))['modmap']
@@ -15,7 +19,18 @@ allow = collections.defaultdict(set)
 u = W2 + '/data/unbuilt-renames.tsv'
 if os.path.exists(u):
     for r in csv.DictReader(open(u, encoding='utf-8', newline=''), delimiter='\t'): allow[(r['project'], r['base_module'])].add(int(r['line']))
-IMP = re.compile(r'^(\s*(?:public\s+|meta\s+|private\s+)*import\s+(?:all\s+)?)(\S+)(.*)$')
+def expected(text, a2b):
+    """The text that B must have for A's text: the same, with each imported module that moved replaced by its new
+    name where it stands. The imports are found by the header reader of tools/check_unimported.py, so an import with
+    a comment inside or after it, or with quoted components, is found like any other. Returns (text, replacements)."""
+    out = []; last = 0; n = 0
+    for s, e, c in import_spans(text):
+        m = '.'.join(c)
+        if m in a2b and a2b[m] != m: out.append(text[last:s]); out.append(a2b[m]); last = e; n += 1
+    out.append(text[last:]); return ''.join(out), n
+# fixed examples: an import with a comment inside it, one with a comment attached, a quoted one; an import of another module
+assert expected('import /- note -/ P.Old\nimport P.Old-- note\nimport «P».Old\nimport P.Older\n\ntheorem t : P.Old = 1 := rfl\n', {'P.Old': 'P.New'}) == \
+    ('import /- note -/ P.New\nimport P.New-- note\nimport P.New\nimport P.Older\n\ntheorem t : P.Old = 1 := rfl\n', 3)
 tot = collections.Counter(); bad = []
 def files(root):
     out = set()
@@ -33,17 +48,18 @@ for pr in PD:
     if img != fb or len(img) != len(fa): bad.append((pr, 'file sets differ', len(fa), len(fb), sorted(img ^ fb)[:4])); continue
     for x in sorted(fa):
         y = a2b.get(x, x)
-        ta = open(f'{W2}/trees/{A}/{pr}/{x.replace(".", "/")}.lean', encoding='utf-8', newline='').read().split('\n')
+        texta = open(f'{W2}/trees/{A}/{pr}/{x.replace(".", "/")}.lean', encoding='utf-8', newline='').read()
+        try: want_text, nrep = expected(texta, a2b)
+        except ValueError as e: bad.append((pr, x, 'header cannot be read: ' + str(e))); continue
+        ta = texta.split('\n'); tw = want_text.split('\n')
         tb = open(f'{W2}/trees/{B}/{pr}/{y.replace(".", "/")}.lean', encoding='utf-8', newline='').read().split('\n')
-        tot['files'] += 1; tot['moved'] += x != y
+        tot['files'] += 1; tot['moved'] += x != y; tot['imports of a moved module'] += nrep
         if len(ta) != len(tb): bad.append((pr, x, 'line count')); continue
         ok_lines = allow.get((pr, base_of.get(y, y)), set())
-        for i, (la, lb) in enumerate(zip(ta, tb)):
-            m = IMP.match(la)
-            want = m.group(1) + a2b.get(m.group(2), m.group(2)) + m.group(3) if m else la     # the line B must have
-            if lb == want: tot['import lines changed'] += want != la; continue
+        for i, (la, lw, lb) in enumerate(zip(ta, tw, tb)):
+            if lb == lw: tot['import lines changed'] += lw != la; continue                 # the line B must have
             if i + 1 in ok_lines: tot['listed lines in files no proof imports'] += 1; continue
-            bad.append((pr, x, i + 1, la[:90], lb[:90], 'expected: ' + want[:90]))
+            bad.append((pr, x, i + 1, la[:90], lb[:90], 'expected: ' + lw[:90]))
 if tot['files'] == 0: bad.append(('no file was compared',))
 print(dict(tot)); print('problems:', len(bad))
 for b in bad[:20]: print('  ', b)

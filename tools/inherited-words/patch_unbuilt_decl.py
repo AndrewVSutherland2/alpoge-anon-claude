@@ -3,7 +3,7 @@
 the renaming does not see them): the replacements of rename2/data/unbuilt-renames.tsv (project, base_module, line, old,
 new, found) are applied as whole identifier words on the given lines, added to the recorded replacements
 (rename2/data/occ) and the files of trees/<tag> are rewritten from their base text.   usage: patch_unbuilt_decl.py <tag>"""
-import gzip, json, os, sys, csv, re
+import gzip, json, os, sys, csv, io, tempfile, re
 W2 = '/home/claude/grh/levent/rename2'; REPO = '/home/claude/alpoge-lean-readable'; BASE = '/home/claude/grh/levent/rename/base/projects'
 TAG = sys.argv[1]
 PD = dict(l.rstrip('\n').split('\t') for l in open(REPO + '/tools/projects.tsv'))
@@ -53,5 +53,8 @@ for proj in sorted({f['project'] for f in FIX}):
         want = sorted({int(f['line']) for f in FIX if f['project'] == proj and f['base_module'] == mod})
         assert len(nb) == len(na) and d == want, (mod, d, want)
         open(path, 'w', encoding='utf-8', newline='').write(after)
-    with gzip.open(op, 'wt', encoding='utf-8') as f:
+    # written beside and moved into place; no time stamp and no file name in the archive, so that its bytes depend on the records only
+    fd, tmp = tempfile.mkstemp(prefix='.' + os.path.basename(op) + '.', dir=os.path.dirname(op)); os.close(fd); os.chmod(tmp, 0o644)
+    with open(tmp, 'wb') as raw, gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0) as gz, io.TextIOWrapper(gz, encoding='utf-8') as f:
         for r in recs: f.write(json.dumps(r, ensure_ascii=False, separators=(',', ':')) + '\n')
+    os.replace(tmp, op)

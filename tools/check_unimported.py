@@ -97,26 +97,31 @@ def name_at(text, i):
         else: return tuple(out), i
 
 
-def imports(text):
-    """The modules imported by a Lean file, each as a tuple of components. Raises ValueError if an `import` is not
-    followed by a module name."""
+def import_spans(text):
+    """The modules imported by a Lean file, each as (start, end, components): where the module name stands in the text
+    and its tuple of components. Raises ValueError if an `import` is not followed by a module name."""
     def token(i):                                   # the identifier at i, written out if it is one bare word
         c, j = name_at(text, i)
-        if c is None: return None, None, i
+        if c is None: return None, None, i, i
         bare = len(c) == 1 and text[i:j] == c[0]
-        return c, (c[0] if bare else None), skip(text, j)
+        return c, (c[0] if bare else None), j, skip(text, j)
     out = []; i = skip(text, 1 if text.startswith('\ufeff') else 0)
     for kw in HEAD:
-        c, w, j = token(i)
+        c, w, e, j = token(i)
         if w == kw: i = j
     while True:
-        c, w, j = token(i)
-        while w in MODIFIERS: c, w, j = token(j)
+        c, w, e, j = token(i)
+        while w in MODIFIERS: c, w, e, j = token(j)
         if w != 'import': return out
-        c, w, k = token(j)
-        if w == 'all': c, w, k = token(k)
+        s = j; c, w, e, k = token(s)
+        if w == 'all': s = k; c, w, e, k = token(s)
         if c is None or w in KEYWORDS: raise ValueError('an import without a module name')
-        out.append(c); i = k
+        out.append((s, e, c)); i = k
+
+
+def imports(text):
+    """The modules imported by a Lean file, each as a tuple of components (see import_spans)."""
+    return [c for _, _, c in import_spans(text)]
 
 
 PACKAGE_KEYS = {'name', 'defaultTargets', 'require', 'lean_lib'}; LIBRARY_KEYS = {'name', 'srcDir', 'globs', 'leanOptions'}
@@ -206,6 +211,8 @@ def selftest():
     ]
     for text, want in cases:
         got = imports(text); assert got == want, (text, got, want)
+    t = 'import /- note -/ P.Old\nimport P.Old-- note\npublic import all «P».Old\n'        # where the names stand
+    assert [(t[a:b], c) for a, b, c in import_spans(t)] == [('P.Old', ('P', 'Old')), ('P.Old', ('P', 'Old')), ('«P».Old', ('P', 'Old'))]
     for text in ('import', 'import all\n', 'import all\nimport P.B\n', 'import import P.A\n', 'import 1\n', 'import «P\n'):
         try: imports(text)
         except ValueError: continue
