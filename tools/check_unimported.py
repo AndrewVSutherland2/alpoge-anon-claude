@@ -4,10 +4,19 @@
 A proof file is a file `src/Statements/*Proved*.lean` of a project. The table lists every Lean file under a
 project's `src/` that no proof file of that project imports, directly or through other files of the project (the
 proof files themselves are not listed). This program reads the imports in the header of every Lean file, recomputes
-that list, and compares it with the table row for row. It also checks that there are 56 proof files, that every
-header can be read, and that every import of a project's own module, in every file whether a proof file reaches it
-or not, resolves to a file. The comparison is of the whole file, its first line included, with what --write would
-write. With --write it writes the table instead of comparing.
+that list, and compares it with the table row for row: the whole file, its first line included, must be what
+--write would write. With --write it writes the table instead of comparing, unless it found a problem.
+
+It also checks what the list rests on, and reports each failure as a problem:
+
+* the directories of projects/ are the 15 of tools/projects.tsv, and there are 56 proof files in all;
+* each project's lakefile.toml declares its libraries with `srcDir = "src"` and `globs`, as Lake reads them (`M` is
+  the module M, `M.+` its submodules, `M.*` both); every Lean file of the project lies under src/ and belongs to one
+  of them, and each of them has a file (Lake's own directory `.lake` is not looked at);
+* every header can be read;
+* every import of a project's own module (one whose first component is the first component of a declared glob), in
+  every file whether a proof file reaches it or not, resolves to a file. An import into a library whose files are
+  all missing is therefore unresolved, not taken for an outside dependency.
 
 The header is read by Lean's own rules and by nothing else (there is no second, looser reading):
 
@@ -15,8 +24,9 @@ The header is read by Lean's own rules and by nothing else (there is no second, 
   `all`? and an identifier (`private` is accepted as a modifier too); the header ends at the first token that
   begins no import. An `import` followed by no identifier, or by one of the header's own keywords, is reported as a
   header that cannot be read;
-* white space and comments as in `Lean.Parser.whitespace`: space, tab, return, newline, `--` to the end of the line,
-  and nested `/- ... -/`; `/--` and `/-!` begin documentation, not a comment, and so end the header;
+* white space and comments as in `Lean.Parser.whitespace`: space, return, newline, `--` to the end of the line, and
+  nested `/- ... -/` (a tab is passed over as well, though Lean refuses it); `/--` and `/-!` begin documentation,
+  not a comment, and so end the header;
 * identifiers as in `Lean.isIdFirst`, `Lean.isIdRest` and `«...»` (the character ranges are those of
   tools/inherited-words/rename.py): `P.A℘` is one name, `Bᵀ` is the name `B` followed by something else; a word
   is a keyword only if it is the whole identifier, so `all.Foo` is a module and `all` is not;
@@ -26,8 +36,8 @@ The files are taken to be Lean that compiles; what the program reads in a file t
 beyond the report just mentioned. Before anything else the program runs these rules on fixed examples (selftest
 below) and stops if one fails.
 
-usage: check_unimported.py <repository root> [--write]"""
-import sys, os
+usage: check_unimported.py <repository root> [--write]          (Python 3.11 or later, for tomllib)"""
+import sys, os, re, tomllib
 
 HEAD = ('module', 'prelude'); MODIFIERS = ('public', 'meta', 'private'); KEYWORDS = HEAD + MODIFIERS + ('import', 'all')
 
@@ -106,12 +116,40 @@ def imports(text):
         out.append(c); i = k
 
 
-def unimported(files):
-    """files: {path relative to src/, with '/': text}. Returns (proof files, unimported files, unresolved imports,
-    files whose header cannot be read). The imports of every file are read and resolved first; the traversal from
-    the proof files comes after."""
+def libraries(lakefile):
+    """The libraries a lakefile.toml declares, as (name, srcDir, globs). Raises ValueError if the file is not TOML or
+    a library has no list of `globs` (every lakefile of this repository gives one)."""
+    try: libs = tomllib.loads(lakefile).get('lean_lib', [])
+    except tomllib.TOMLDecodeError as e: raise ValueError(f'not TOML: {e}')
+    out = []
+    for lib in libs:
+        g = lib.get('globs')
+        if not (isinstance(g, list) and g and all(isinstance(x, str) and x for x in g)):
+            raise ValueError(f"library {lib.get('name')!r} has no list of globs")
+        out.append((lib.get('name'), lib.get('srcDir', '.'), g))
+    return out
+
+
+def glob_root(glob):
+    """The module a glob is about, as components: P for `P`, `P.+` and `P.*`."""
+    return tuple((glob[:-2] if glob.endswith(('.+', '.*')) else glob).split('.'))
+
+
+def covers(glob, mod):
+    """Lake's globs: `M` is the module M, `M.+` its submodules, `M.*` M and its submodules."""
+    r = glob_root(glob)
+    if glob.endswith('.+'): return len(mod) > len(r) and mod[:len(r)] == r
+    if glob.endswith('.*'): return mod[:len(r)] == r
+    return mod == r
+
+
+def unimported(files, declared=()):
+    """files: {path relative to src/, with '/': text}; declared: the roots of the project's own libraries, from its
+    lakefile. Returns (proof files, unimported files, unresolved imports, files whose header cannot be read). The
+    imports of every file are read and resolved first; the traversal from the proof files comes after. A module
+    is the project's own if its first component is a declared root or the root of a file that is present."""
     mod = {tuple(p[:-5].split('/')): p for p in files}                   # ('P', 'A') for P/A.lean
-    roots = {c[0] for c in mod}                                           # P, Q, R, Statements, Main, ...
+    roots = {c[0] for c in mod} | set(declared)                           # P, Q, R, Statements, Main, ...
     graph = {}; unresolved = []; unread = []
     for p in sorted(files):
         graph[p] = []
@@ -120,7 +158,7 @@ def unimported(files):
         for c in names:
             if c in mod: graph[p].append(mod[c])
             elif c[0] in roots: unresolved.append((p, '.'.join(c)))     # anything else is Mathlib, Lean, ...
-    proofs = sorted(p for p in files if p.startswith('Statements/') and 'Proved' in p.rpartition('/')[2])
+    proofs = sorted(p for p in files if re.fullmatch(r'Statements/[^/]*Proved[^/]*\.lean', p))
     seen = set(proofs); todo = list(proofs)
     while todo:
         for q in graph[todo.pop()]:
@@ -173,6 +211,21 @@ def selftest():
              'P/B.lean': 'import «P».«Missing»\n', 'P/C.lean': 'import all\n'}
     proofs, un, bad, unread = unimported(files)
     assert un == ['P/B.lean', 'P/C.lean'] and bad == [('P/B.lean', 'P.Missing')] and unread == ['P/C.lean'], (un, bad, unread)
+    # a library that the lakefile declares and whose files are all missing: its imports are unresolved
+    lake = ('name = "x"\n[[require]]\nname = "mathlib"\n[[lean_lib]]\nname = "P"\nsrcDir = "src"\nglobs = ["P.+"]\n\n'
+            "[[lean_lib]]\nname = 'R'\nsrcDir = \"src\"\nglobs = ['R.+', \"Main\"]\n")
+    assert libraries(lake) == [('P', 'src', ['P.+']), ('R', 'src', ['R.+', 'Main'])], libraries(lake)
+    for bad_lake in ('[[lean_lib]]\nname = "P"\n', '[[lean_lib]]\nname = "P"\nglobs = []\n', '[[lean_lib]\n'):
+        try: libraries(bad_lake)
+        except ValueError: continue
+        raise AssertionError(('read without complaint', bad_lake))
+    assert covers('P.+', ('P', 'A')) and not covers('P.+', ('P',)) and covers('P.*', ('P',)) and covers('Main', ('Main',))
+    assert not covers('Main', ('Main', 'A')) and not covers('P.+', ('Pa', 'A')) and glob_root('P.Q.+') == ('P', 'Q')
+    files = {'Statements/XProved.lean': 'import P.A\n', 'P/A.lean': 'import R.B\nimport Mathlib\n'}
+    assert unimported(files)[2] == [] and unimported(files, ['P', 'R'])[2] == [('P/A.lean', 'R.B')]
+    # a proof file is a file directly in Statements/ with Proved in its name
+    files = {'Statements/XProved.lean': '', 'Statements/Sub/YProved.lean': '', 'P/ZProved.lean': '', 'Statements/Approved.lean': ''}
+    assert unimported(files)[0] == ['Statements/XProved.lean'], unimported(files)[0]
     # a name is read to its end: P.A℘ is not P.A
     files = {'Statements/XProved.lean': 'import P.A℘\n', 'P/A.lean': '', 'P/A℘.lean': ''}
     assert unimported(files)[1:] == (['P/A.lean'], [], []), unimported(files)
@@ -188,21 +241,50 @@ def read_project(src):
     return files
 
 
+def check_project(repo, proj):
+    """Reads one project. Returns (files, declared roots, problems)."""
+    root = os.path.join(repo, 'projects', proj); src = os.path.join(root, 'src'); problems = []
+    files = read_project(src) if os.path.isdir(src) else {}
+    if not files: problems.append('no Lean file under src/')
+    for d, ds, fs in os.walk(root):                 # Lean files of the project outside src/ (.lake is Lake's own)
+        if d == root: ds[:] = [x for x in ds if x not in ('src', '.lake')]
+        problems += [f'a Lean file outside src/: {os.path.relpath(os.path.join(d, f), root)}' for f in fs if f.endswith('.lean')]
+    declared = []
+    try: libs = libraries(open(os.path.join(root, 'lakefile.toml'), encoding='utf-8').read())
+    except (OSError, ValueError) as e: libs = []; problems.append(f'lakefile.toml cannot be read: {e}')
+    globs = []
+    for name, srcdir, gs in libs:
+        if srcdir != 'src': problems.append(f'library {name!r} has srcDir {srcdir!r}, not "src"')
+        else: globs += gs
+    declared = sorted({glob_root(g)[0] for g in globs})
+    mods = {tuple(p[:-5].split('/')): p for p in files}
+    for g in globs:
+        if not any(covers(g, m) for m in mods): problems.append(f'the lakefile declares {g!r}, which has no file')
+    stray = [p for m, p in sorted(mods.items()) if not any(covers(g, m) for g in globs)]
+    if stray: problems.append(f'{len(stray)} files belong to no declared library, the first: {stray[0]}')
+    return files, declared, problems
+
+
 def main():
     selftest()
+    if len(sys.argv) < 2 or any(a not in ('--write',) for a in sys.argv[2:]): sys.exit(__doc__.strip().split('\n')[-1])
     repo = sys.argv[1]; write = '--write' in sys.argv[2:]
     table = os.path.join(repo, 'names', 'unimported-files.tsv')
-    rows = []; nproof = nfiles = 0; bad = []; unread = []
-    for proj in sorted(os.listdir(os.path.join(repo, 'projects'))):
-        src = os.path.join(repo, 'projects', proj, 'src')
-        if not os.path.isdir(src): continue
-        files = read_project(src); nfiles += len(files)
-        proofs, un, unresolved, cannot = unimported(files)
+    rows = []; nproof = nfiles = 0; bad = []; unread = []; ok = True
+    want = sorted(l.rstrip('\n').split('\t')[1] for l in open(os.path.join(repo, 'tools', 'projects.tsv'), encoding='utf-8') if l.strip())
+    have = sorted(os.listdir(os.path.join(repo, 'projects')))
+    if have != want or len(want) != 15:
+        print('PROBLEM: projects/ has', have, 'and tools/projects.tsv lists', want); ok = False
+    for proj in have:
+        if not os.path.isdir(os.path.join(repo, 'projects', proj)): continue
+        files, declared, problems = check_project(repo, proj); nfiles += len(files)
+        for x in problems: print('PROBLEM:', proj + ':', x)
+        ok = ok and not problems
+        proofs, un, unresolved, cannot = unimported(files, declared)
         nproof += len(proofs); bad += [(proj,) + u for u in unresolved]; unread += [(proj, p) for p in cannot]
         rows += [(proj, 'src/' + p) for p in un]
     rows.sort()
-    print(f'Lean files: {nfiles} | proof files: {nproof} | files that no proof file imports: {len(rows)}')
-    ok = True
+    print(f'projects: {len(have)} | Lean files: {nfiles} | proof files: {nproof} | files that no proof file imports: {len(rows)}')
     if nproof != 56: print('PROBLEM: expected 56 proof files'); ok = False
     for b in bad[:20]: print('PROBLEM: import does not resolve:', *b)
     for u in unread[:20]: print('PROBLEM: header cannot be read (an import without a module name):', *u)
