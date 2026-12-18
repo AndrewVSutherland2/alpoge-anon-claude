@@ -97,6 +97,14 @@ if os.path.exists(rp):
         if b is None: issues.append(('reconcile', 'unknown key', r['key'], '')); continue
         dec[b]['was'] = dec[b]['new']; dec[b]['new'] = r['new_name']; dec[b]['pid'] = 'reconciled'; stats['reconciled'] += 1
         if r.get('note'): dec[b]['note'] = r['note']
+# ---- descriptions corrected by the orchestrator (data/desc-fixes.tsv: key, description, note); names are untouched
+dp = W2 + '/data/desc-fixes.tsv'
+if os.path.exists(dp):
+    bykey = {d['key']: b for b, d in dec.items()}
+    for r in csv.DictReader(open(dp, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE):
+        b = bykey.get(r['key'])
+        if b is None: issues.append(('desc-fixes', 'unknown key', r['key'], '')); continue
+        dec[b]['why0'] = dec[b]['why']; dec[b]['why'] = r['description']; stats['descriptions corrected by hand'] += 1
 # ---- the copy of the framework inside the Zilber-Pink namespace follows the original
 COPY = 'ArithmeticProofFramework.subgroupInProof.'
 for b, d in list(dec.items()):

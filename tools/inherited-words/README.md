@@ -15,7 +15,7 @@ from the release and the tables in `names/` alone.
 | `brief2.md`, `packets2.py` | the instructions for the first readers, and the packets of items given to each (source lines, where else the word occurs) |
 | `checkpackets.py` | the packets for the second, independent check of every decision, name and description (its instructions are in the script) |
 | `relmap.py`, `scoped12.py` | from names in the release to names in the tree before the final renaming; the 17 words of project 12 ([`names/scoped.tsv`](../../names/scoped.tsv)): the shared declarations that take the name they have in the other projects (`scoped-follow.tsv`), and the packet for the rest |
-| `merge2.py` | merges the readers' decisions, the second check and the reconciliations (`reconcile2.tsv`) into one map and checks it (collisions, the same statement named twice, identifiers) |
+| `merge2.py` | merges the readers' decisions, the second check and the reconciliations (`reconcile2.tsv`) and corrected descriptions (`desc-fixes.tsv`) into one map and checks it (collisions, the same statement named twice, identifiers) |
 | `derived.py`, `derive.py` | machine-made words built on a replaced word: which declarations depend on a renamed carrier of that word, and the names that follow (`derived-names.tsv`) |
 | `layout3.py` | the files named after a renamed declaration |
 | `remap.sh` | the four steps above in order |
