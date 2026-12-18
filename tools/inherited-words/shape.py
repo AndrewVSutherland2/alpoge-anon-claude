@@ -13,16 +13,18 @@ text. For a changed line the check is:
   of names): no difference of spacing, punctuation, number, string or comment passes;
 * no name that changed is a keyword of Lean, before or after: neither a token of Lean's token table nor a word that
   begins a tactic or another kind of syntax (`trivial`, `admit`, `simp`), as Lean itself lists them with Mathlib
-  imported (lean-keywords.tsv, written by TokenDump.lean). A keyword replaced by another word, or a word by a
+  imported (lean-keywords.tsv, written by TokenDump.lean). Every listed word that the cutting reads as a name counts,
+  by the same grammar, so the tokens that are letters (`ℕ`, `ℤ`, `ℝ`) are keywords too. A keyword replaced by another word, or a word by a
   keyword, is not a renaming. The one exception, counted apart: a declaration or field that the review itself
   renamed to a word that is also a keyword (`congr`), by the pair (old word, new word) recorded in the map.
 
 An interpolated string (`s!"..."`) is refused as not supported, since code and further strings stand inside it; the
 tree has none.
 
-One kind of line is excepted and counted apart: the declaration of a local notation that the review renamed
-(`notation "old" => ...` becoming `notation "new" => ...` for a pair recorded in the map, the rest of the line
-unchanged), because the name of a notation is the string of its declaration.
+One kind of line is excepted and counted apart: the declaration of a local notation that the review renamed, because
+the name of a notation is the string of its declaration. It must be a declaration in code: `notation`, after `local`
+or `scoped` if any, directly followed by `"old" =>`, becoming `"new" =>` for a pair recorded in the map, with the
+rest of the line unchanged. The same words in a comment are not excepted.
 
 A project whose directory is missing or has no Lean file in either tree is a problem, as is a file of one tree
 without its partner in the other. The fixed examples of selftest() run first. Exit status 1 if there is any problem.
@@ -36,9 +38,7 @@ W2 = '/home/claude/grh/levent/rename2'
 # project): the tokens of the parser's token table, and the words that begin a parser of some syntax category. The second
 # list is where the names of tactics are (`trivial`, `admit`, `simp`, ...): they are not tokens of the table.
 HERE = os.path.dirname(os.path.abspath(__file__))
-KEYWORDS = {w for _, w in (l.rstrip('\n').split('\t') for l in open(os.path.join(HERE, 'lean-keywords.tsv'), encoding='utf-8'))
-            if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'!?]*", w)}
-assert {'theorem', 'by', 'sorry', 'admit', 'trivial', 'simp', 'exact'} <= KEYWORDS and len(KEYWORDS) > 900, len(KEYWORDS)
+ALL_KEYWORDS = {w for _, w in (l.rstrip('\n').split('\t') for l in open(os.path.join(HERE, 'lean-keywords.tsv'), encoding='utf-8'))}
 
 
 # Lean's identifier characters (Lean.isIdFirst, Lean.isIdRest), as character classes; the ranges are those of rename.py
@@ -56,6 +56,11 @@ TOKEN = re.compile(
     f'|(?P<num>[0-9]{REST}*)'                                         # a number, with any letters attached to it
     f'|(?P<name>{COMPONENT}(?:\\.{COMPONENT})*)', re.S)
 NEST = re.compile(r'/-|-/')
+# the keywords that the cutting below reads as a name: by the same grammar, so that `ℕ` and `ℤ`, which are tokens of Lean
+# and letters to the cutter, are keywords here like `theorem` and `trivial`
+NAME_RE = re.compile(f'{COMPONENT}(?:\\.{COMPONENT})*')
+KEYWORDS = {w for w in ALL_KEYWORDS if NAME_RE.fullmatch(w)}
+assert {'theorem', 'by', 'sorry', 'admit', 'trivial', 'simp', 'exact', 'ℕ', 'ℤ', 'ℝ'} <= KEYWORDS and len(KEYWORDS) > 900, len(KEYWORDS)
 
 
 class Unsupported(Exception): pass
@@ -111,6 +116,21 @@ def line_problem(x, y, recorded=frozenset()):
     except Unsupported as e: return str(e)
 
 
+def notation_renamed(cx, cy, notation):
+    """Whether a line pair is the declaration of a local notation that the review renamed, and nothing else: in code,
+    `notation` (after `local` or `scoped`, if any) directly followed by the string `"old"` and `=>`, the new line being
+    the same with `"new"` for a pair (old, new) of the map. A comment that looks like one has no names and is not."""
+    (nx, bx), (ny, by) = cx, cy
+    if nx != ny or len(bx) != len(by): return False
+    for k, w in enumerate(nx[:2]):
+        if w == 'notation' and all(v in ('local', 'scoped') for v in nx[:k]) and all(b == (' ' if j else bx[0]) and b.strip() == '' for j, b in enumerate(bx[:k + 1])):
+            for o, n in notation.items():
+                head_o, head_n = f' "{o}" =>', f' "{n}" =>'
+                if bx[k + 1].startswith(head_o) and by[k + 1] == head_n + bx[k + 1][len(head_o):] and bx[:k + 1] == by[:k + 1] and bx[k + 2:] == by[k + 2:]:
+                    return True
+    return False
+
+
 def selftest():
     assert cut('theorem Foo.bar (h : a₁ ≤ 12) : x.1 = «a b».c := by simp [h.2]') == (
         ['theorem', 'Foo.bar', 'h', 'a₁', 'x', '«a b».c', 'by', 'simp', 'h'],
@@ -123,6 +143,7 @@ def selftest():
            ('def x : ℚ := 1.2', 'def y : ℚ := 1.3'), ('a 1 2', 'b 12'), ('f x', 'f  y'), ('  exact h', ' exact g'),      # spacing
            ('theorem a : P := h', 'lemma a : P := h'), ('h a', 'by a'), ('x.1', 'y.2'), ('Aᵀ', 'Bᴴ'), ('a + b', 'a * c'),
            ('example : True := by trivial', 'example : True := by admit'), ('  exact foo h', '  apply foo h'), ('  exact foo', '  exact sorry'),
+           ('def x : ℕ := 1', 'def x : ℤ := 1'), ('(x : ℝ)', '(x : ℂ)'), ('(n : ℕ)', '(n : foo)'),                      # tokens that are letters
            ('  simp [foo]', '  simp_all [foo]'), ('theorem foo : P := h', 'theorem congr : P := h'),          # keywords, tactics included
            ('foo bar', 'foo.bar'), ('f (x)', 'f x'), ('f 2', 'f 3'), ('x^2', 'x^3'),
            ('def x := "one1"', 'def x := "two2"'), ('def x := "a \\" one"', 'def x := "a \\" two"'),       # inside a string
@@ -137,6 +158,15 @@ def selftest():
     t = 'def a := "one\ntwo" b\n/- c /- d -/\ne -/ f -- g\nh'
     assert [n for n, _ in cut_lines(t)] == [['def', 'a'], ['b'], [], ['f'], ['h']], cut_lines(t)
     assert cut("x' 'y' z") == (["x'", 'z'], ['', " 'y' ", ''])
+    # the declaration of a renamed notation: in code only, with the string directly after `notation`
+    N = {'old_9': 'newX'}
+    for x, y, want in [('local notation "old_9" => (Polynomial.X : Polynomial ℕ)', 'local notation "newX" => (Polynomial.X : Polynomial ℕ)', True),
+                       ('  notation "old_9" => f x', '  notation "newX" => f x', True), ('scoped notation "old_9" => f', 'scoped notation "newX" => f', True),
+                       ('-- notation "old_9" => X', '-- notation "newX" => X', False), ('/- local notation "old_9" => X -/', '/- local notation "newX" => X -/', False),
+                       ('local notation "old_9" => f "old_9"', 'local notation "newX" => f "newX"', False), ('local notation "old_9" => f 1', 'local notation "newX" => f 2', False),
+                       ('local notation "other" => f', 'local notation "newX" => f', False), ('def notation "old_9" => f', 'def notation "newX" => f', False),
+                       ('local notation:50 "old_9" => f', 'local notation:50 "newX" => f', False)]:
+        assert notation_renamed(cut(x), cut(y), N) == want, (x, y)
     # a keyword as a new name passes only as a renaming the review recorded for a declaration or field
     assert line_problem('theorem foo : P := h', 'theorem congr : P := h', {('foo', 'congr')}) is None
     assert line_problem('  exact foo', '  exact sorry', {('foo', 'congr')}) is not None
@@ -178,7 +208,7 @@ def main():
                     tot['lines changed'] += 1
                     why = pair_problem(ca[i], cb[i], RECORDED)
                     if not why: tot['keywords as names, by a recorded renaming'] += sum(u != v and (u in KEYWORDS or v in KEYWORDS) for u, v in zip(ca[i][0], cb[i][0]))
-                    if why and any(f'notation "{o}" =>' in x and x.replace(f'notation "{o}" =>', f'notation "{n}" =>') == y for o, n in NOTATION.items()):
+                    if why and notation_renamed(ca[i], cb[i], NOTATION):
                         tot['declarations of a renamed notation'] += 1; continue      # its name is the string of its declaration
                     if why: bad.append((pr, ro, i + 1, why, x[:120], y[:120]))
                     else: tot['names changed'] += sum(u != v for u, v in zip(ca[i][0], cb[i][0]))

@@ -13,12 +13,15 @@ for part in "$W/trees" "$T"; do [ ! -L "$part" ] || { echo "refused: $part is a 
 mkdir -p "$T" "$W/logs/tool-$TAG" "$W/data/localscan"
 [ "$(realpath "$T")" = "$(realpath "$W/trees")/$TAG" ] || { echo "refused: trees/$TAG does not resolve to a directory directly under trees/" >&2; exit 1; }
 for f in "$T/.complete" "$T/.manifest"; do [ ! -L "$f" ] || { echo "refused: $f is a symbolic link" >&2; exit 1; }; done
-for p in $(cut -f1 /home/claude/alpoge-lean-readable/tools/projects.tsv); do
+# the projects: the table's first column must be exactly these 15 names, in this order; only this fixed list is used below
+PROJECTS="project-01 project-02 project-03 project-04 project-05 project-06 project-07 project-08 project-09 project-10 project-11 project-12 project-13 project-zeros project-zilber-pink"
+[ "$(cut -f1 /home/claude/alpoge-lean-readable/tools/projects.tsv | tr '\n' ' ' | sed 's/ $//')" = "$PROJECTS" ] || { echo "refused: tools/projects.tsv does not list the 15 projects" >&2; exit 1; }
+for p in $PROJECTS; do
   [ ! -L "$T/$p" ] || { echo "refused: trees/$TAG/$p is a symbolic link" >&2; exit 1; }
 done
 rm -f "$T/.complete" "$T/.manifest"
 n=0
-for p in $(cut -f1 /home/claude/alpoge-lean-readable/tools/projects.tsv); do
+for p in $PROJECTS; do
   rm -rf "$W/trees/$TAG/$p"; log="$W/logs/tool-$TAG/$p.log"
   if ! python3 "$W/tool/run_project.py" "$p" "$W/data/map-new.pkl" "$W/trees/$TAG/$p" --verbose "$@" --dumplog "$W/data/localscan/$TAG-$p.pkl" > "$log" 2>&1; then
     echo "FAILED: $p (see $log); nothing is marked complete" >&2; tail -3 "$log" >&2; exit 1
@@ -27,5 +30,6 @@ for p in $(cut -f1 /home/claude/alpoge-lean-readable/tools/projects.tsv); do
   head -2 "$log" | cut -c1-300; n=$((n+1))
 done
 [ "$n" -eq 15 ] || { echo "FAILED: $n projects regenerated, not 15" >&2; exit 1; }
-date -u +"%Y-%m-%dT%H:%M:%SZ $n projects" > "$T/.complete.tmp" && mv -f "$T/.complete.tmp" "$T/.complete"
+tmp=$(mktemp "$T/.complete.XXXXXXXX")            # a new file of its own, then moved into place in one step
+date -u +"%Y-%m-%dT%H:%M:%SZ $n projects" > "$tmp" && chmod 644 "$tmp" && mv -f "$tmp" "$T/.complete"
 echo regenerated $TAG
