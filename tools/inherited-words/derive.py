@@ -1,6 +1,8 @@
 """Machine-made words built on a replaced word follow it where the referent is clear: a declaration whose word contains
 an affected word (`relativeInequalityAt_8`, `iffRelativeInequalityAt`) and which depends on carriers of that word that
-all got ONE new name (now or in December) gets the new name substituted. Writes data/derived-names.tsv."""
+all got ONE new name (now or in December) gets the new name substituted. Writes data/derived-names.tsv.
+Names set by hand where the rule finds the wrong referent are read from data/derived-overrides.tsv (release_name,
+new_name, follows, note) and replace the rule's result for those rows; a row that the rule does not produce is an error."""
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')
 from common import *
 W2 = '/home/claude/grh/levent/rename2'
@@ -45,6 +47,12 @@ for o, d in sorted(D.items()):
     neww = w[:pos] + rep + w[pos + len(stem):]
     if neww == w: stats['unchanged'] += 1; continue
     out.append((o, b, w, neww, d['stem'], N, d['final'])); stats['follows'] += 1
+ov = W2 + '/data/derived-overrides.tsv'
+if os.path.exists(ov):
+    O = {r['release_name']: r for r in csv.DictReader(open(ov, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE)}
+    missing = set(O) - {r[0] for r in out}; assert not missing, ('derived-overrides.tsv names rows the rule does not produce', sorted(missing))
+    out = [(o, b, w, O[o]['new_name'], stem, O[o]['follows'], fin) if o in O else (o, b, w, neww, stem, N, fin) for o, b, w, neww, stem, N, fin in out]
+    stats['set by hand (derived-overrides.tsv)'] = len(O)
 with open(W2 + '/data/derived-names.tsv', 'w', encoding='utf-8') as f:
     f.write('release_name\tbase_name\tcurrent_word\tnew_name\tstem\tfollows\tfinal_name\n')
     for r in out: f.write('\t'.join(r) + '\n')

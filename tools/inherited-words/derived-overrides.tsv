@@ -1,0 +1,3 @@
+release_name	new_name	follows	note
+w357961.v174784.w356819.w317258	mulConstIdentity_59	mulConst	Its statement is about the declaration renamed mulConst (the former comapSubmodule_3), not about the carriers renamed comap that the rule finds among its dependencies.
+w357961.v174784.w356819.w427479	mulConstZXCondition_2	mulConst	As the row above.

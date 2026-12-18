@@ -1,11 +1,15 @@
 """Check that tree B is tree A with files moved and nothing else: for every project, the module map (A path -> B path)
 is a bijection onto B's files, and each B file equals its A file once the module names on A's import lines are
 mapped; differences on other lines are allowed only in the files and lines listed in data/unbuilt-renames.tsv.
-usage: delta_check.py <tagA> <tagB>     (trees/<tag>/<project>/...)"""
+Every line of A has one expected line in B (its import mapped, or the line itself), and B's line must be that line:
+an import of a moved module that B left as it was is a problem, like any other difference.
+usage: delta_check.py <tagA> <tagB> [<map of A> <map of B>]     (trees/<tag>/<project>/...; the maps default to
+data/map-new.pkl.t10 and data/map-new.pkl)"""
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool')
 from common import *
 W2 = '/home/claude/grh/levent/rename2'; A, B = sys.argv[1], sys.argv[2]
-mA = pickle.load(open(W2 + '/data/map-new.pkl.t10', 'rb'))['modmap']; mB = pickle.load(open(W2 + '/data/map-new.pkl', 'rb'))['modmap']
+pA, pB = (sys.argv[3], sys.argv[4]) if len(sys.argv) > 4 else (W2 + '/data/map-new.pkl.t10', W2 + '/data/map-new.pkl')
+mA = pickle.load(open(pA, 'rb'))['modmap']; mB = pickle.load(open(pB, 'rb'))['modmap']
 allow = collections.defaultdict(set)
 u = W2 + '/data/unbuilt-renames.tsv'
 if os.path.exists(u):
@@ -31,10 +35,11 @@ for pr in PD:
         if len(ta) != len(tb): bad.append((pr, x, 'line count')); continue
         ok_lines = allow.get((pr, base_of.get(y, y)), set())
         for i, (la, lb) in enumerate(zip(ta, tb)):
-            if la == lb: continue
             m = IMP.match(la)
-            if m and m.group(1) + a2b.get(m.group(2), m.group(2)) + m.group(3) == lb: tot['import lines changed'] += 1; continue
+            want = m.group(1) + a2b.get(m.group(2), m.group(2)) + m.group(3) if m else la     # the line B must have
+            if lb == want: tot['import lines changed'] += want != la; continue
             if i + 1 in ok_lines: tot['listed lines in files no proof imports'] += 1; continue
-            bad.append((pr, x, i + 1, la[:90], lb[:90]))
+            bad.append((pr, x, i + 1, la[:90], lb[:90], 'expected: ' + want[:90]))
 print(dict(tot)); print('problems:', len(bad))
 for b in bad[:20]: print('  ', b)
+sys.exit(1 if bad else 0)
