@@ -5,8 +5,17 @@ Every constant of the extraction of the edited release (the v2 run, release name
 words, the first layout (private names carry their module) and the final renaming. Names that Lean generates from
 other names (instances without a name, macro helpers, and whatever hangs below them) come out differently in the
 final build; those are matched by position instead: same module, kind and source lines, then by parent.
-The result is checked against the extraction of the final build (the v5 run): every project constant there must get
-a release name, and every name-based match that has source lines must sit on the same lines in both builds.
+The result is checked against the extraction of the final build, and the mappings are printed only if the check
+holds; otherwise the program reports why on stderr and ends with status 1, having printed no mapping:
+  * both extractions are there and not empty;
+  * every constant of the final build gets a release name and every constant of the release is found, each once,
+    except in the files changed by edits/edits.patch, where an edited proof has other helper constants;
+  * no name-based match is of another kind, and none sits on other lines or in another module, except in an edited
+    file or where the repository declares that name at the expected lines as well (one declaration in two files that
+    no proof imports together: each build's extraction records one of them);
+  * constants matched by position are told apart by their lines and the kind of helper they are; none is paired by
+    the order of the names;
+  * the module paths agree with names/final-modules.tsv.
 
 usage: orig_names_final2.py <project> <tag> > out.tsv      (lines: kind <TAB> final name <TAB> release name; report on stderr)
 
@@ -20,12 +29,15 @@ sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')      # rename2's run_
 from common import *
 from run_project import build_namer
 from readable import Edition
+from tagdirs import checked_tag, tag_map
 if len(sys.argv) != 3: sys.exit('usage: orig_names_final2.py <project> <tag>')
-P = sys.argv[1]; TAG = sys.argv[2]; L = '/home/claude/grh/levent'; NAMES = '/home/claude/grh/levent/rename2/wt/names'
+P = sys.argv[1]; TAG = checked_tag(sys.argv[2]); L = '/home/claude/grh/levent'; REPO = '/home/claude/grh/levent/rename2/wt'; NAMES = REPO + '/names'
 W2 = '/home/claude/grh/levent/rename2'
+PD_ = dict(l.rstrip('\n').split('\t') for l in open(REPO + '/tools/projects.tsv', encoding='utf-8'))
+if P not in PD_: sys.exit(f'refused: {P!r} is not one of the projects of tools/projects.tsv')
 ed = Edition(NAMES, P)
 lay = dict(l.rstrip('\n').split('\t') for l in list(open(f'{NAMES}/directory-layout.tsv'))[1:])
-mp = pickle.load(open(f'{W2}/trees/{TAG}/.map.pkl', 'rb')); pre = {k: v[0] for k, v in mp['pre'].items()}
+mp = pickle.load(open(tag_map(TAG), 'rb')); pre = {k: v[0] for k, v in mp['pre'].items()}
 N = build_namer(P, pre, {})[0]; mm = mp['modmap'].get(P, {})
 PRIV = re.compile(r'^_private\.((?:[A-Za-z0-9_]+\.)*?[A-Za-z0-9_]+)\.(\d+)\.(.*)$')
 def oldmod(m): e = ed.module(m); return lay.get(e, e)
@@ -35,14 +47,16 @@ def final(n, m):
     if x: return f'_private.{finmod(x.group(1)) if x.group(1) == m else mm.get(lay.get(x.group(1), x.group(1)), lay.get(x.group(1), x.group(1)))}.{x.group(2)}.{N.rename(x.group(3))}'
     return N.rename(r)
 def read(pat):
-    out = {}
-    for x in sorted(glob.glob(pat)):
+    out = {}; files = sorted(glob.glob(pat))
+    if not files: sys.exit(f'FAILED: no extraction at {pat}: nothing can be matched, and no mapping is printed')
+    for x in files:
         names = None; consts = []
         for l in subprocess.run(['zstd', '-dc', x], capture_output=True, check=True).stdout.decode().splitlines():
             o = json.loads(l)
             if 'names' in o: names = o['names']
             elif 'i' in o and 'm' in o: consts.append(o)
         for c in consts: out[names[c['i']]] = (c['m'], c['k'], tuple(c['r'][i] for i in (0, 2)) if 'r' in c else None)
+    if not out: sys.exit(f'FAILED: the extraction at {pat} has no constant: no mapping is printed')
     return out
 edited = set(subprocess.run(['python3', W2 + '/tool/edited_final2.py', P, TAG], capture_output=True, text=True, check=True).stdout.split())
 rel = read(f'{L}/v2/results/{P}/explore/extract*.jsonl.zst'); fin = read(f'{L}/v6/results/{P}/explore/extract*.jsonl.zst')
@@ -74,7 +88,9 @@ def shape(x):
     t = x.rsplit('.', 1)[-1]
     for mk in ('___macroRules_', '___unexpand_', '___elabRules_', '___macro_', '___delab_', '___aux_'):
         if mk in t: return (mk, re.search(r'_(\d+)$', t).group(1) if re.search(r'_(\d+)$', t) else '')
-    return ('', re.sub(r'[A-Za-z]+', 'a', t)[:0] + ('inst' if t.startswith('inst') else t))
+    return ('', 'inst' if t.startswith('inst') else t)
+def helper(x):               # the kind of helper only: a notation whose word was renamed makes helpers whose names carry the word
+    mk, rest = shape(x); return (mk, rest if mk or rest == 'inst' else '')
 for key, fs in ib.items():
     ns = ia.get(key, [])
     if len(fs) == 1 and len(ns) == 1: pairs[fs[0]] = ns[0]
@@ -83,6 +99,10 @@ for key, fs in ib.items():
         sf = collections.defaultdict(list); sn = collections.defaultdict(list)
         for f in fs: sf[shape(f)].append(f)
         for n in ns: sn[shape(n)].append(n)
+        if not (set(sf) == set(sn) and all(len(v) == 1 for v in sf.values()) and all(len(v) == 1 for v in sn.values())):
+            sf = collections.defaultdict(list); sn = collections.defaultdict(list)
+            for f in fs: sf[helper(f)].append(f)
+            for n in ns: sn[helper(n)].append(n)
         if set(sf) == set(sn) and all(len(v) == 1 for v in sf.values()) and all(len(v) == 1 for v in sn.values()):
             for k_ in sf: pairs[sf[k_][0]] = sn[k_][0]
             amb += len(fs)
@@ -117,12 +137,36 @@ allmods = {}
 for l in list(open(f'{NAMES}/final-modules.tsv', encoding='utf-8'))[1:]:
     rm, path = l.split('\t')[:2]; allmods[path[:-5].replace('/', '.')] = rm
 badmod = sum(1 for fm, m in mods.items() if allmods.get(fm, fm) != m)
-for (fm, m) in sorted(allmods.items()):
-    if fm != m: print(f'm\t{fm}\t{m}')
-for f, n in sorted(out.items()):
-    if f != n: print(f'c\t{f}\t{n}')
+# ---- the check: what must hold before any mapping is printed
+def declared_at(mod, lines, name):
+    """Does the repository's file of that module declare this name on those lines (the first line is 1)?"""
+    f = f'{REPO}/projects/{PD_[P]}/src/{mod.replace(".", "/")}.lean'
+    if lines is None or os.path.islink(f) or not os.path.isfile(f): return False
+    text = '\n'.join(open(f, encoding='utf-8').read().split('\n')[lines[0] - 1:lines[1]])
+    return re.search(r"(?<![A-Za-z0-9_'])" + re.escape(name.rsplit('.', 1)[-1]) + r"(?![A-Za-z0-9_'])", text) is not None
+twice = [x for x in badex if x[3][0] not in edited and declared_at(x[2][0], x[2][2], x[1])]      # declared in two files
+moved = [x for x in badex if x[3][0] not in edited and x not in twice]
+stray_fin = {f: v for f, v in fin_left.items() if v[0] not in edited}; stray_rel = {n: v for n, v in rel_left.items() if v[0] not in edited}
+dup = len(out) - len(set(out.values()))
+failures = []
+if stray_fin: failures.append(f'{len(stray_fin)} constants of the final build outside the edited files have no release name, e.g. {sorted(stray_fin)[:3]}')
+if stray_rel: failures.append(f'{len(stray_rel)} constants of the release outside the edited files are not found, e.g. {sorted(stray_rel)[:3]}')
+if dup: failures.append(f'{dup} release names are given to more than one constant')
+if bad_kind: failures.append(f'{bad_kind} name matches are of another kind')
+if moved: failures.append(f'{len(moved)} name matches outside the edited files sit on other lines or in another module, and the repository does not declare the name there too, e.g. {[x[1] for x in moved[:3]]}')
+if guessed: failures.append(f'{guessed} constants on the same lines could be paired only by the order of their names')
+if badmod: failures.append(f'{badmod} module paths disagree with names/final-modules.tsv')
+if not failures:
+    for (fm, m) in sorted(allmods.items()):
+        if fm != m: print(f'm\t{fm}\t{m}')
+    for f, n in sorted(out.items()):
+        if f != n: print(f'c\t{f}\t{n}')
 print(f'{P}: {len(fin)} constants in the final build, {len(rel)} in the build of the release; matched by name {byname}, '
       f'by position {bypos} ({amb} of them several on the same lines, told apart by the kind of helper; {guessed} paired in name order), by parent {byparent}, as the one left in its module {bylast}; modules whose path disagrees with final-modules.tsv {badmod}; without a release name {len(fin_left)}; '
       f'release constants not found {len(rel_left)}; name matches of another kind {bad_kind}, on different lines {bad_pos} in {len({x[3][0] for x in badex})} files (edited: {sorted({x[3][0] for x in badex} & edited)}; others: {sorted({x[3][0] for x in badex} - edited)[:5]}), generated lemmas made in another module {aux_moved}; modules {len(mods)}', file=sys.stderr)
 for f in sorted(fin_left)[:8]: print('   final only:', f, fin_left[f], file=sys.stderr)
 for n in sorted(rel_left)[:8]: print('   release only:', n, rel_left[n], file=sys.stderr)
+for x in twice[:8]: print('   declared in two files:', x[1], x[2], x[3], file=sys.stderr)
+if failures:
+    for x in failures: print('FAILED:', x, file=sys.stderr)
+    print(f'{P}: the build does not correspond to the tree of {TAG}; no mapping was printed', file=sys.stderr); sys.exit(1)

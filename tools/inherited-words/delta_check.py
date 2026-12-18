@@ -4,16 +4,20 @@ mapped; differences on other lines are allowed only in the files and lines liste
 Every line of A has one expected line in B (its import mapped, or the line itself), and B's line must be that line:
 an import of a moved module that B left as it was is a problem, like any other difference. A project that is
 missing or has no Lean file in either tree is a problem too.
-usage: delta_check.py <tagA> <tagB> [<map of A> <map of B>]     (trees/<tag>/<project>/...; the maps default to
-data/map-new.pkl.t10 and data/map-new.pkl)"""
+usage: delta_check.py <tagA> <tagB> [<map of A> <map of B>]     (trees/<tag>/<project>/...)
+The map of a tree is the one it was regenerated with, trees/<tag>/.map.pkl. For two trees of before each tree kept its
+map, the maps are named: each must be one of the maps kept in rename2/data (map-new.pkl*)."""
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool')
 from common import *
 HERE = os.path.dirname(os.path.abspath(__file__))
 for d in (os.path.join(HERE, '..'), '/home/claude/grh/levent/rename2/wt/tools'):       # tools/check_unimported.py
     if os.path.exists(os.path.join(d, 'check_unimported.py')): sys.path.insert(0, d); break
 from check_unimported import import_spans
-W2 = '/home/claude/grh/levent/rename2'; A, B = sys.argv[1], sys.argv[2]
-pA, pB = (sys.argv[3], sys.argv[4]) if len(sys.argv) > 4 else (W2 + '/data/map-new.pkl.t10', W2 + '/data/map-new.pkl')
+sys.path.insert(0, HERE)
+from tagdirs import checked_tag, tag_map, kept_map
+if len(sys.argv) not in (3, 5): sys.exit('usage: delta_check.py <tagA> <tagB> [<map of A> <map of B>]')
+W2 = '/home/claude/grh/levent/rename2'; A, B = checked_tag(sys.argv[1], complete=False), checked_tag(sys.argv[2], complete=False)
+pA, pB = (kept_map(sys.argv[3]), kept_map(sys.argv[4])) if len(sys.argv) == 5 else (tag_map(A), tag_map(B))
 mA = pickle.load(open(pA, 'rb'))['modmap']; mB = pickle.load(open(pB, 'rb'))['modmap']
 allow = collections.defaultdict(set)
 u = W2 + '/data/unbuilt-renames.tsv'

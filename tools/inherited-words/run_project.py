@@ -205,7 +205,13 @@ def work(mod):
 if __name__ == '__main__':
     project, mapfile, out = sys.argv[1:4]
     t0 = time.time()
-    mp_ = pickle.load(open(mapfile, 'rb'))
+    # the map is a pickle: only a regular file that is no link is loaded, and it is the copy regen.sh made for this tree
+    # (trees/<tag>/.map.pkl) or, with `-` as output (a dry run), the map in use
+    mapreal = os.path.abspath(mapfile); W2_ = '/home/claude/grh/levent/rename2'
+    ok_map = (os.path.dirname(os.path.dirname(os.path.abspath(out))) == W2_ + '/trees' and mapreal == os.path.join(os.path.dirname(os.path.abspath(out)), '.map.pkl')) if out != '-' else mapreal == W2_ + '/data/map-new.pkl'
+    if not ok_map or os.path.islink(mapreal) or not os.path.isfile(mapreal) or os.path.realpath(mapreal) != mapreal:
+        sys.exit(f'refused: {mapfile} is not the map of the tree that is written (trees/<tag>/.map.pkl, a regular file)')
+    mp_ = pickle.load(open(mapreal, 'rb'))
     pre = {k: (v[0] if isinstance(v, tuple) else v) for k, v in mp_['pre'].items()}; word = mp_['word']
     namer, ns, need, toparent, consts, structs = build_namer(project, pre, word)
     local = dict(mp_.get('local', {})); namer.local = local; namer.local_only = frozenset(mp_.get('local_only', ())); namer.labels = dict(mp_.get('labels', {})); namer.notation = dict(mp_.get('notation', {}))

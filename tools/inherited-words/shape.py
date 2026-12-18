@@ -194,9 +194,11 @@ def _stop(e): raise e                               # a directory that cannot be
 
 def main():
     selftest()
-    TAG = sys.argv[1]
-    mapfile = f'{W2}/trees/{TAG}/.map.pkl'               # the map this tree was regenerated with (regen.sh), not data/map-new.pkl
-    if os.path.islink(mapfile) or not os.path.isfile(mapfile): sys.exit(f'refused: trees/{TAG} has no map of its own (.map.pkl)')
+    if len(sys.argv) != 2: sys.exit('usage: shape.py <tag>')
+    sys.path.insert(0, HERE)
+    from tagdirs import checked_tag, tag_map
+    TAG = checked_tag(sys.argv[1])                       # before anything of the tag is opened
+    mapfile = tag_map(TAG)                               # the map this tree was regenerated with (regen.sh), not data/map-new.pkl
     mp = pickle.load(open(mapfile, 'rb')); F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))
     NOTATION = mp.get('notation', {})                 # the local notations renamed by the review: old word -> new word
     RECORDED = frozenset((d['cur'], d['new']) for d in mp['dec'].values() if d['new'] != d['cur'])    # declarations and fields

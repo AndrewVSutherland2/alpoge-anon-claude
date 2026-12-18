@@ -12,7 +12,8 @@ from rename import Namer
 import shutil
 W2 = '/home/claude/grh/levent/rename2'; WT = sys.argv[1]; OUT = WT + '/names'; os.makedirs(OUT, exist_ok=True)
 if len(sys.argv) != 3: sys.exit('usage: gen_names2.py <output directory holding names/> <tag>')
-TAG = sys.argv[2]
+from tagdirs import checked_tag, tag_map
+TAG = checked_tag(sys.argv[2], records=True)         # before anything of the tag is opened
 import re, subprocess, csv, collections, contextlib, tempfile
 # before anything is written: the tree of that tag verifies against its seal, and the seal holds the records of all 15 projects
 _PD = [l.split('\t')[0] for l in open('/home/claude/alpoge-lean-readable/tools/projects.tsv', encoding='utf-8') if l.strip()]
@@ -22,7 +23,7 @@ sealed = {l.rstrip('\n').split('  ', 1)[1] for l in open(f'{W2}/trees/{TAG}/.man
 sealed_hash = {l.rstrip('\n').split('  ', 1)[1]: l.split('  ', 1)[0] for l in open(f'{W2}/trees/{TAG}/.manifest', encoding='utf-8')}
 if '@map' not in sealed: sys.exit(f'refused: the seal of trees/{TAG} does not hold its map (seal_tree.py {TAG})')
 import hashlib, pickle as _pickle
-_raw = open(f'{W2}/trees/{TAG}/.map.pkl', 'rb').read()      # read once: the bytes that have the sealed hash are the map that is used
+_raw = open(tag_map(TAG), 'rb').read()      # read once: the bytes that have the sealed hash are the map that is used
 if hashlib.sha256(_raw).hexdigest() != sealed_hash['@map']: sys.exit(f'refused: trees/{TAG}/.map.pkl is not the map that was sealed with the tree')
 SEALED_MAP = _pickle.loads(_raw); del _raw
 if not all(f'@occ/{p}.jsonl.gz' in sealed for p in _PD): sys.exit(f'refused: the seal of trees/{TAG} does not hold the records of all 15 projects (regen.sh {TAG} --record)')
