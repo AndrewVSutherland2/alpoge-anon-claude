@@ -25,41 +25,43 @@ def expected(text, a2b):
     a comment inside or after it, or with quoted components, is found like any other. Returns (text, replacements)."""
     out = []; last = 0; n = 0
     for s, e, c in import_spans(text):
-        m = '.'.join(c)
-        if m in a2b and a2b[m] != m: out.append(text[last:s]); out.append(a2b[m]); last = e; n += 1
+        if c in a2b and a2b[c] != c: out.append(text[last:s]); out.append('.'.join(a2b[c])); last = e; n += 1
     out.append(text[last:]); return ''.join(out), n
+def comps(m): return tuple(m.split('.'))             # an ordinary dotted name of the map, as components
 # fixed examples: an import with a comment inside it, one with a comment attached, a quoted one; an import of another module
-assert expected('import /- note -/ P.Old\nimport P.Old-- note\nimport «P».Old\nimport P.Older\n\ntheorem t : P.Old = 1 := rfl\n', {'P.Old': 'P.New'}) == \
+assert expected('import /- note -/ P.Old\nimport P.Old-- note\nimport «P».Old\nimport P.Older\n\ntheorem t : P.Old = 1 := rfl\n', {('P', 'Old'): ('P', 'New')}) == \
     ('import /- note -/ P.New\nimport P.New-- note\nimport P.New\nimport P.Older\n\ntheorem t : P.Old = 1 := rfl\n', 3)
+# a module is its components: `«P.Old»` is the file P.Old.lean, not P/Old.lean, and is not the module that moved
+assert expected('import «P.Old»\nimport P.Old\n', {('P', 'Old'): ('P', 'New')}) == ('import «P.Old»\nimport P.New\n', 1)
 tot = collections.Counter(); bad = []
 def files(root):
     out = set()
     for d, _, fs in os.walk(root):
         for f in fs:
-            if f.endswith('.lean'): out.add(os.path.relpath(os.path.join(d, f), root)[:-5].replace('/', '.'))
+            if f.endswith('.lean'): out.add(tuple(os.path.relpath(os.path.join(d, f), root)[:-5].split(os.sep)))     # the module, as components
     return out
 for pr in PD:
-    a2b = {mA[pr][b]: mB[pr][b] for b in mA[pr]}; base_of = {mB[pr][b]: b for b in mB[pr]}
+    a2b = {comps(mA[pr][b]): comps(mB[pr][b]) for b in mA[pr]}; base_of = {comps(mB[pr][b]): b for b in mB[pr]}
     da, db = f'{W2}/trees/{A}/{pr}', f'{W2}/trees/{B}/{pr}'
     fa, fb = files(da), files(db)
     if not os.path.isdir(da) or not os.path.isdir(db) or not fa or not fb:      # nothing to compare is not agreement
         bad.append((pr, 'a tree is missing or has no Lean file', len(fa), len(fb))); continue
     img = {a2b.get(x, x) for x in fa}
-    if img != fb or len(img) != len(fa): bad.append((pr, 'file sets differ', len(fa), len(fb), sorted(img ^ fb)[:4])); continue
+    if img != fb or len(img) != len(fa): bad.append((pr, 'file sets differ', len(fa), len(fb), ['/'.join(t) for t in sorted(img ^ fb)[:4]])); continue
     for x in sorted(fa):
         y = a2b.get(x, x)
-        texta = open(f'{W2}/trees/{A}/{pr}/{x.replace(".", "/")}.lean', encoding='utf-8', newline='').read()
+        texta = open(f'{W2}/trees/{A}/{pr}/{"/".join(x)}.lean', encoding='utf-8', newline='').read()
         try: want_text, nrep = expected(texta, a2b)
-        except ValueError as e: bad.append((pr, x, 'header cannot be read: ' + str(e))); continue
+        except ValueError as e: bad.append((pr, '/'.join(x), 'header cannot be read: ' + str(e))); continue
         ta = texta.split('\n'); tw = want_text.split('\n')
-        tb = open(f'{W2}/trees/{B}/{pr}/{y.replace(".", "/")}.lean', encoding='utf-8', newline='').read().split('\n')
+        tb = open(f'{W2}/trees/{B}/{pr}/{"/".join(y)}.lean', encoding='utf-8', newline='').read().split('\n')
         tot['files'] += 1; tot['moved'] += x != y; tot['imports of a moved module'] += nrep
-        if len(ta) != len(tb): bad.append((pr, x, 'line count')); continue
-        ok_lines = allow.get((pr, base_of.get(y, y)), set())
+        if len(ta) != len(tb): bad.append((pr, '/'.join(x), 'line count')); continue
+        ok_lines = allow.get((pr, base_of.get(y, '.'.join(y))), set())
         for i, (la, lw, lb) in enumerate(zip(ta, tw, tb)):
             if lb == lw: tot['import lines changed'] += lw != la; continue                 # the line B must have
             if i + 1 in ok_lines: tot['listed lines in files no proof imports'] += 1; continue
-            bad.append((pr, x, i + 1, la[:90], lb[:90], 'expected: ' + lw[:90]))
+            bad.append((pr, '/'.join(x), i + 1, la[:90], lb[:90], 'expected: ' + lw[:90]))
 if tot['files'] == 0: bad.append(('no file was compared',))
 print(dict(tot)); print('problems:', len(bad))
 for b in bad[:20]: print('  ', b)

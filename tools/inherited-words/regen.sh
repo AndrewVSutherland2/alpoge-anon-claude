@@ -28,14 +28,17 @@ for p in $PROJECTS; do
   # the log is written to a file of its own and moved into place: a link standing at its name is replaced, never followed
   tmplog=$(mktemp "$L/.$p.log.XXXXXXXX")
   if ! python3 "$W/tool/run_project.py" "$p" "$W/data/map-new.pkl" "$W/trees/$TAG/$p" --verbose "$@" --dumplog "$SCAN/$TAG-$p.pkl" > "$tmplog" 2>&1; then
-    mv -f "$tmplog" "$log"
+    mv -fT "$tmplog" "$log"                 # -T: the name itself is replaced, also if it is a link to a directory
     echo "FAILED: $p (see $log); nothing is marked complete" >&2; tail -3 "$log" >&2; exit 1
   fi
-  mv -f "$tmplog" "$log"
+  mv -fT "$tmplog" "$log"
   [ -n "$(find "$W/trees/$TAG/$p" -name '*.lean' -print -quit)" ] || { echo "FAILED: $p wrote no Lean file" >&2; exit 1; }
   head -2 "$log" | cut -c1-300; n=$((n+1))
 done
 [ "$n" -eq 15 ] || { echo "FAILED: $n projects regenerated, not 15" >&2; exit 1; }
 tmp=$(mktemp "$T/.complete.XXXXXXXX")            # a new file of its own, then moved into place in one step
-date -u +"%Y-%m-%dT%H:%M:%SZ $n projects" > "$tmp" && chmod 644 "$tmp" && mv -f "$tmp" "$T/.complete"
+date -u +"%Y-%m-%dT%H:%M:%SZ $n projects" > "$tmp"        # three commands, each of which stops the script if it fails
+chmod 644 "$tmp"
+mv -fT "$tmp" "$T/.complete"
+[ -f "$T/.complete" ] && [ ! -L "$T/.complete" ] || { echo "FAILED: the completion marker was not written" >&2; exit 1; }
 echo regenerated $TAG

@@ -13,7 +13,11 @@ set -euo pipefail
 W=/home/claude/grh/levent/rename2; TAG=$1; WT=$2
 SEALED_WITH=/home/claude/alpoge-lean-readable/tools/projects.tsv          # what common.py reads as PD
 python3 "$W/tool/seal_tree.py" "$TAG" --verify
-cmp -s "$WT/tools/projects.tsv" "$SEALED_WITH" || { echo "refused: $WT/tools/projects.tsv is not the table the tree was sealed with" >&2; exit 1; }
+# the table of projects was sealed with the tree (its hash is in the manifest): the work tree's table must be that table,
+# by the recorded hash and not only by comparison with another file that could have been changed along with it
+SEALED_HASH=$(python3 "$W/tool/seal_tree.py" "$TAG" --verify --print-table-hash)
+[ "$(sha256sum < "$WT/tools/projects.tsv" | cut -d' ' -f1)" = "$SEALED_HASH" ] || { echo "refused: $WT/tools/projects.tsv is not the table the tree was sealed with" >&2; exit 1; }
+cmp -s "$WT/tools/projects.tsv" "$SEALED_WITH" || { echo "refused: $WT/tools/projects.tsv differs from the table the scripts read" >&2; exit 1; }
 n=0
 while IFS=$'\t' read -r p dir; do
   [ -n "$p" ] || continue

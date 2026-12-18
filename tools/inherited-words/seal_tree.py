@@ -4,7 +4,9 @@ Sealing (after regen.sh and the patches, before apply_tree.sh) first checks the 
 regen.sh marked it complete, and for each of the 15 projects the Lean files are exactly the modules of the tree
 before the final renaming, each at the place the map gives it (data/map-new.pkl), no more and no fewer. Then it writes
 the manifest. Verifying (--verify, which apply_tree.sh runs before it copies anything) checks that the tree still has
-exactly the files of the manifest, each with its hash: a file removed, added or changed since sealing is reported,
+exactly the files of the manifest, each with its hash, and that tools/projects.tsv, which says where each project
+goes and whose hash the manifest records too, is still the table of the sealing: a file removed, added or changed
+since sealing is reported, a table changed since then as well,
 and the copy, which removes from the repository what the tree does not have, does not run. A tree with a symbolic
 link, or with anything that is not a regular file in a real directory, is refused both when sealing and when verifying.
 usage: seal_tree.py <tag> [--verify]"""
@@ -39,9 +41,15 @@ def listing():
                 out[os.path.relpath(p, root)] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
     return out
 if not os.path.isfile(root + '/.complete'): fail(f'trees/{TAG} is not marked complete by regen.sh')
+TABLE = REPO + '/tools/projects.tsv'                  # the table common.py read PD from: which directory each project is
+def table_hash(): return hashlib.sha256(open(TABLE, 'rb').read()).hexdigest()
 if verify:
     if not os.path.isfile(man): fail(f'trees/{TAG} has no manifest (seal_tree.py {TAG})')
     want = dict(l.rstrip('\n').split('  ', 1)[::-1] for l in open(man, encoding='utf-8'))
+    sealed_table = want.pop('@tools/projects.tsv', None)
+    if sealed_table is None: fail(f'the manifest of trees/{TAG} does not record the table of projects (seal it again)')
+    if sealed_table != table_hash(): fail('tools/projects.tsv is not the table the tree was sealed with')
+    if '--print-table-hash' in sys.argv: print(sealed_table); sys.exit(0)
     have = listing()
     gone = sorted(set(want) - set(have)); new = sorted(set(have) - set(want)); changed = sorted(p for p in set(want) & set(have) if want[p] != have[p])
     if gone or new or changed or len(want) == 0:
@@ -61,6 +69,7 @@ else:
     if len(L) != total: fail('the tree holds', len(L) - total, 'files that are not Lean files')
     fd, tmp = tempfile.mkstemp(prefix='.manifest.', dir=root)     # a new regular file of its own, then moved into place in one step
     with os.fdopen(fd, 'w', encoding='utf-8') as f:
+        f.write(f'{table_hash()}  @tools/projects.tsv\n')         # the table of projects is sealed with the tree
         for p in sorted(L): f.write(f'{L[p]}  {p}\n')
     os.chmod(tmp, 0o644); os.replace(tmp, man)
     print(f'sealed trees/{TAG}: {total} Lean files in {len(PD)} projects, each a module of the tree before the final renaming at its place')
