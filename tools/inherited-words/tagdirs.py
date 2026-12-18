@@ -82,3 +82,23 @@ def kept_map(path):
             or not os.path.isfile(p) or os.path.realpath(p) != p):
         sys.exit(f'refused: {path} is not a map kept in {d} (a regular file map-new.pkl*)')
     return p
+
+
+class changing:
+    """For a step that changes a regenerated tree and its records after regen.sh has marked them whole (the patch
+    steps). On entry the mark of completion is taken away (trees/<tag>/.complete becomes .complete.changing) and the
+    seal, if there is one, is removed; the mark is put back only when the block ends without an error. A step that
+    fails or is interrupted between two of its replacements therefore leaves a tree that no later step accepts
+    (seal_tree.py, apply_tree.sh and the others all require the mark): it has to be regenerated."""
+    def __init__(self, tag): self.t = f'{W2}/trees/{tag}'
+    def __enter__(self):
+        a, b, m = self.t + '/.complete', self.t + '/.complete.changing', self.t + '/.manifest'
+        for p in (a, b, m):
+            if os.path.islink(p): sys.exit(f'refused: {p} is a symbolic link')
+        if not os.path.isfile(a): sys.exit(f'refused: {a} is missing: the tree is not whole (regenerate it)')
+        os.replace(a, b)
+        if os.path.lexists(m): os.unlink(m)
+        return self
+    def __exit__(self, kind, value, tb):
+        if kind is None: os.replace(self.t + '/.complete.changing', self.t + '/.complete')
+        return False

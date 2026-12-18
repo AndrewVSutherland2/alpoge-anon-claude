@@ -38,7 +38,7 @@ PROJECTS="project-01 project-02 project-03 project-04 project-05 project-06 proj
 for p in $PROJECTS; do
   [ ! -L "$T/$p" ] || { echo "refused: trees/$TAG/$p is a symbolic link" >&2; exit 1; }
 done
-rm -f "$T/.complete" "$T/.manifest" "$MAP"
+rm -f "$T/.complete" "$T/.complete.changing" "$T/.manifest" "$MAP"
 tmp=$(mktemp "$T/.map.pkl.XXXXXXXX")              # the map of this run: a copy of its own, then moved into place
 cat "$W/data/map-new.pkl" > "$tmp"
 chmod 644 "$tmp"

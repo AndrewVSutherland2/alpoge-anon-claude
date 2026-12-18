@@ -35,16 +35,22 @@ _dirs = dict(l.rstrip('\n').split('\t') for l in open(WT + '/tools/projects.tsv'
 if hashlib.sha256(open(WT + '/tools/projects.tsv', 'rb').read()).hexdigest() != sealed_hash['@tools/projects.tsv'] or sorted(_dirs) != sorted(_PD):
     sys.exit(f'refused: {WT}/tools/projects.tsv is not the table trees/{TAG} was sealed with')
 def _stop_walk(e): raise e
-_want = {k: v for k, v in sealed_hash.items() if not k.startswith('@')}; _have = {}
+_want = {k: v for k, v in sealed_hash.items() if not k.startswith('@')}; _have = {}; LEAN_FILES = []      # LEAN_FILES: every Lean file of the work tree, as verified here
+for _part in (WT, WT + '/projects'):
+    if os.path.islink(_part) or not os.path.isdir(_part): sys.exit(f'refused: {_part} is missing or is a symbolic link')
 for _p, _d in _dirs.items():
     _top = f'{WT}/projects/{_d}/src'
-    if os.path.islink(_top) or not os.path.isdir(_top): sys.exit(f'refused: {_top} is missing or is a symbolic link')
+    # nothing on the way to the sources is a link: neither the project directory nor src (a linked project directory
+    # would be read here through the link and passed over by a walk of projects/)
+    for _part in (f'{WT}/projects/{_d}', _top):
+        if os.path.islink(_part) or not os.path.isdir(_part): sys.exit(f'refused: {_part} is missing or is a symbolic link')
+    if os.path.realpath(_top) != os.path.join(os.path.realpath(WT), 'projects', _d, 'src'): sys.exit(f'refused: {_top} does not resolve inside its project')
     for _dp, _dn, _fn in os.walk(_top, onerror=_stop_walk):
         for _x in _dn + _fn:
             if os.path.islink(os.path.join(_dp, _x)): sys.exit(f'refused: a symbolic link in the work tree: {os.path.join(_dp, _x)}')
         for _x in _fn:
             if _x.endswith('.lean'):
-                _f = os.path.join(_dp, _x); _have[_p + '/' + os.path.relpath(_f, _top)] = hashlib.sha256(open(_f, 'rb').read()).hexdigest()
+                _f = os.path.join(_dp, _x); _have[_p + '/' + os.path.relpath(_f, _top)] = hashlib.sha256(open(_f, 'rb').read()).hexdigest(); LEAN_FILES.append(_f)
 if _have != _want:
     _gone = sorted(set(_want) - set(_have)); _new = sorted(set(_have) - set(_want)); _chg = sorted(k for k in set(_want) & set(_have) if _want[k] != _have[k])
     sys.exit(f'refused: {WT} does not hold the sources of trees/{TAG} ({len(_gone)} files missing, {len(_new)} added, {len(_chg)} different, e.g. {(_gone + _new + _chg)[:3]}): '
@@ -181,18 +187,18 @@ for q, r in SAME.items():
         # recognised fails as well, so that a way of writing a declaration that this reading does not know cannot pass
         # for "no declaration here". The file is read as Lean reads it: comments, strings and characters are no code.
         last = q.rpartition('.')[2]
-        word = re.compile(r"(?<![A-Za-z0-9_'!?])" + re.escape(last) + r"(?![A-Za-z0-9_'!?])")
+        from shape import code_only, FIRST, REST  # the lexer of shape.py: comments, strings and characters blanked; Lean's identifier characters
+        # where the name begins and ends is decided by Lean's identifier characters (`continuousOn_theta₂` is another name)
+        word = re.compile(f"(?<!{REST})" + re.escape(last) + f"(?!{REST})")
         # after the name: nothing that continues it; `.{u}`, the universe parameters of a declaration, does not continue it
         decl = re.compile(r"^[ \t]*(?:@\[[^\]]*\][ \t\n]*)*((?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)[ \t\n]+)*)"
-                          r"(?:theorem|lemma|def|abbrev|instance|opaque|axiom|structure|class|inductive)[ \t\n]+(?:[A-Za-z0-9_'!?]+\.)*"
-                          + re.escape(last) + r"(?:(?=\.\{)|(?![A-Za-z0-9_'!?.]))", re.M)
-        def _stop(e): raise e                   # a directory that cannot be listed stops the check
-        from shape import code_only             # the text with comments, strings and characters blanked, by the lexer of shape.py
+                          r"(?:theorem|lemma|def|abbrev|instance|opaque|axiom|structure|class|inductive)[ \t\n]+" + f"(?:{FIRST}{REST}*\\.)*"
+                          + re.escape(last) + r"(?:(?=\.\{)|(?!\.|" + REST + "))", re.M)
         copies = 0
-        for d_, _, fs_ in os.walk(WT + '/projects', onerror=_stop):
-            for f_ in sorted(fs_):
-                if not f_.endswith('.lean'): continue
-                t_ = open(os.path.join(d_, f_), encoding='utf-8').read()
+        for path_ in sorted(LEAN_FILES):            # the files verified above against the seal: every Lean file of every project
+            if True:
+                d_, f_ = os.path.split(path_)
+                t_ = open(path_, encoding='utf-8').read()
                 if last not in t_: continue
                 # only what stands in code counts: a declaration in a comment is none. And a name may be written between
                 # « and »: with the marks taken away, `theorem «name»` reads as the declaration it is
