@@ -182,7 +182,9 @@ newcol = {k: v for k, v in col.items() if len({old(x) for x in v}) > 1}
 SAME = {}
 if os.path.exists(W2 + '/data/same-name.tsv'):
     SAME = {r['qualified_name']: r for r in csv.DictReader(open(W2 + '/data/same-name.tsv', encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE)}
-    per_project = {pr: pickle.load(open(f'{WORK}/data/index-{pr}.pkl', 'rb'))[0] for pr in PD if os.path.exists(f'{WORK}/data/index-{pr}.pkl')}
+    lacking = [pr for pr in PD if not os.path.exists(f'{WORK}/data/index-{pr}.pkl')]
+    if lacking: sys.exit(f'merge2: no index of constants for {lacking}: the names shared by decision cannot be checked against every project')
+    per_project = {pr: pickle.load(open(f'{WORK}/data/index-{pr}.pkl', 'rb'))[0] for pr in PD}
 for k, v in sorted(newcol.items()):
     r = SAME.get(k); rel = {dec[x]['release'] for x in v if x in dec}
     if r and len(rel) == len(v) and rel == set(r['release_names'].split(' | ')):

@@ -11,7 +11,9 @@ This program starts from what the page asks for. For every view of views.json an
 
 * the view is marked ready, its graph exists and names the view's project, and explorer/data/views/ holds the
   directories of the listed views and no other;
-* the payload of the file exists and can be read whole (the complete gzip stream, as JSON), and has the form that
+* the payload of the file exists, can be read whole (the complete gzip stream), has the content its name stands for
+  (the name is the first 24 hexadecimal digits of the sha256 of the content, and the view asks for it by that name,
+  so a payload with a link removed or changed is no longer the one asked for), is JSON, and has the form that
   build_data.py writes for this repository: exactly the fields `path`, `links`, `tg` and `ext`; `tg` a list of
   names, `ext` a list of pairs of names, `links` integers in fours (line, first column, end column, target) with
   the target in one of the two lists. A payload with a `text` field is refused: the page would show that text
@@ -120,8 +122,12 @@ def main():
             f = os.path.join(data, 'src', h[:2], h + '.json.gz'); payloads[h] = None
             if os.path.isfile(f):
                 try:
-                    with gzip.open(f, 'rt', encoding='utf-8') as g: d = json.load(g)
-                    payloads[h] = form_problem(d) or d
+                    with gzip.open(f, 'rb') as g: raw = g.read()
+                    # the name of a payload is the first 24 hexadecimal digits of the sha256 of its content
+                    # (build_data.py): a payload changed in any way no longer has the content its view asks for
+                    if hashlib.sha256(raw).hexdigest()[:24] != h: payloads[h] = 'its content is not the content its name stands for'
+                    else:
+                        d = json.loads(raw.decode('utf-8')); payloads[h] = form_problem(d) or d
                 except (OSError, EOFError, ValueError) as e: payloads[h] = f'cannot be read whole: {type(e).__name__}'
         return payloads[h]
 

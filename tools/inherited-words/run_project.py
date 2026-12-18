@@ -4,6 +4,7 @@ import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.
 from common import *
 from rename import *
 import multiprocessing as mp, time, tempfile
+# the workers read the state that the parent has set up (G): they are started by fork, whatever the default start method is
 
 
 def beside(path):
@@ -284,14 +285,14 @@ if __name__ == '__main__':
     if os.path.exists(gp): gfield = pickle.load(open(gp, 'rb'))
     else:
         G['collect'] = True; keep_out = G['out']; G['out'] = None
-        with mp.Pool(28) as pool: got = pool.map(work, mods, chunksize=40)
+        with mp.get_context('fork').Pool(28) as pool: got = pool.map(work, mods, chunksize=40)
         gfield = collections.defaultdict(collections.Counter)
         for _, of in got:
             for w, c in (of or {}).items(): gfield[w].update(c)
         gfield = {w: dict(c) for w, c in gfield.items()}; dump_to(gfield, gp)
         G['collect'] = False; G['out'] = keep_out
     G['gfield'] = gfield
-    with mp.Pool(28) as pool: res = pool.map(work, mods, chunksize=40)
+    with mp.get_context('fork').Pool(28) as pool: res = pool.map(work, mods, chunksize=40)
     changed = sum(1 for r in res if r[1]); logs = collections.Counter(); aud = []
     examples = collections.defaultdict(list)
     if G.get('record'):
