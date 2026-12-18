@@ -1,0 +1,46 @@
+"""Seal a regenerated tree, or verify the seal: trees/<tag>/.manifest lists every file of the tree with its sha256.
+
+Sealing (after regen.sh and the patches, before apply_tree.sh) first checks the tree against what it was made from:
+regen.sh marked it complete, and for each of the 15 projects the Lean files are exactly the modules of the tree
+before the final renaming, each at the place the map gives it (data/map-new.pkl), no more and no fewer. Then it writes
+the manifest. Verifying (--verify, which apply_tree.sh runs before it copies anything) checks that the tree still has
+exactly the files of the manifest, each with its hash: a file removed, added or changed since sealing is reported,
+and the copy, which removes from the repository what the tree does not have, does not run.
+usage: seal_tree.py <tag> [--verify]"""
+import sys, os, glob, hashlib, pickle
+sys.path.insert(0, '/home/claude/grh/levent/rename/tool')
+from common import *
+W2 = '/home/claude/grh/levent/rename2'; TAG = sys.argv[1]; verify = '--verify' in sys.argv[2:]
+root = f'{W2}/trees/{TAG}'; man = root + '/.manifest'
+def fail(*a): print('REFUSED:', *a, file=sys.stderr); sys.exit(1)
+def listing():
+    out = {}
+    for pr in PD:
+        for d, _, fs in os.walk(f'{root}/{pr}'):
+            for f in fs:
+                p = os.path.join(d, f); out[os.path.relpath(p, root)] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+    return out
+if not os.path.isfile(root + '/.complete'): fail(f'trees/{TAG} is not marked complete by regen.sh')
+if verify:
+    if not os.path.isfile(man): fail(f'trees/{TAG} has no manifest (seal_tree.py {TAG})')
+    want = dict(l.rstrip('\n').split('  ', 1)[::-1] for l in open(man, encoding='utf-8'))
+    have = listing()
+    gone = sorted(set(want) - set(have)); new = sorted(set(have) - set(want)); changed = sorted(p for p in set(want) & set(have) if want[p] != have[p])
+    if gone or new or changed or len(want) == 0:
+        fail(f'trees/{TAG} is not the tree that was sealed: {len(gone)} files missing, {len(new)} added, {len(changed)} changed', (gone + new + changed)[:3])
+    print(f'trees/{TAG}: {len(have)} files, as sealed')
+else:
+    modmap = pickle.load(open(W2 + '/data/map-new.pkl', 'rb'))['modmap']; total = 0
+    for pr in PD:
+        src = f'{WORK}/base/projects/{PD[pr]}/src'
+        base = {os.path.relpath(f, src)[:-5].replace('/', '.') for f in glob.glob(src + '/**/*.lean', recursive=True)}
+        want = {modmap.get(pr, {}).get(m, m).replace('.', '/') + '.lean' for m in base}
+        have = {os.path.relpath(f, f'{root}/{pr}') for f in glob.glob(f'{root}/{pr}/**/*.lean', recursive=True)}
+        if not base or len(want) != len(base): fail(pr, 'the tree before the final renaming has', len(base), 'modules and the map sends them to', len(want), 'files')
+        if have != want: fail(pr, f'{len(want - have)} files are missing and {len(have - want)} are not expected', sorted(want ^ have)[:3])
+        total += len(have)
+    L = listing()
+    if len(L) != total: fail('the tree holds', len(L) - total, 'files that are not Lean files')
+    with open(man, 'w', encoding='utf-8') as f:
+        for p in sorted(L): f.write(f'{L[p]}  {p}\n')
+    print(f'sealed trees/{TAG}: {total} Lean files in {len(PD)} projects, each a module of the tree before the final renaming at its place')

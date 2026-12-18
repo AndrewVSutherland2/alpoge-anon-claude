@@ -2,7 +2,8 @@
 is a bijection onto B's files, and each B file equals its A file once the module names on A's import lines are
 mapped; differences on other lines are allowed only in the files and lines listed in data/unbuilt-renames.tsv.
 Every line of A has one expected line in B (its import mapped, or the line itself), and B's line must be that line:
-an import of a moved module that B left as it was is a problem, like any other difference.
+an import of a moved module that B left as it was is a problem, like any other difference. A project that is
+missing or has no Lean file in either tree is a problem too.
 usage: delta_check.py <tagA> <tagB> [<map of A> <map of B>]     (trees/<tag>/<project>/...; the maps default to
 data/map-new.pkl.t10 and data/map-new.pkl)"""
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool')
@@ -24,7 +25,10 @@ def files(root):
     return out
 for pr in PD:
     a2b = {mA[pr][b]: mB[pr][b] for b in mA[pr]}; base_of = {mB[pr][b]: b for b in mB[pr]}
-    fa, fb = files(f'{W2}/trees/{A}/{pr}'), files(f'{W2}/trees/{B}/{pr}')
+    da, db = f'{W2}/trees/{A}/{pr}', f'{W2}/trees/{B}/{pr}'
+    fa, fb = files(da), files(db)
+    if not os.path.isdir(da) or not os.path.isdir(db) or not fa or not fb:      # nothing to compare is not agreement
+        bad.append((pr, 'a tree is missing or has no Lean file', len(fa), len(fb))); continue
     img = {a2b.get(x, x) for x in fa}
     if img != fb or len(img) != len(fa): bad.append((pr, 'file sets differ', len(fa), len(fb), sorted(img ^ fb)[:4])); continue
     for x in sorted(fa):
@@ -40,6 +44,7 @@ for pr in PD:
             if lb == want: tot['import lines changed'] += want != la; continue
             if i + 1 in ok_lines: tot['listed lines in files no proof imports'] += 1; continue
             bad.append((pr, x, i + 1, la[:90], lb[:90], 'expected: ' + want[:90]))
+if tot['files'] == 0: bad.append(('no file was compared',))
 print(dict(tot)); print('problems:', len(bad))
 for b in bad[:20]: print('  ', b)
 sys.exit(1 if bad else 0)
