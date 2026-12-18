@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.TowerConstants.DegreeBelow
 
 namespace Arithmetic.Variants.ExplicitInequalities.LtTwoPowSelfSubLeTheory.SubfieldWittVectorCondition
-open Arithmetic.BinaryForms Arithmetic.E.LamIdentityAbcStatementCondition
+open Arithmetic.BinaryForms Arithmetic.E.ConstantTowerBounds
 
 theorem abcStatementBound_7 (hD : MonicConditionCondition_3) (hK : DegreeBelowInProof) (hS : MonicConditionBelowCondition) (hT : BelowMonicConditionCondition)
     (hB : MonicConditionCondition_4) {q : ℕ} (hq : 3 ≤ q) (d t : ℕ) :

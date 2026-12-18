@@ -120,7 +120,7 @@ theorem valuationSubringBound_4 {u : ℕ → ℕ} (hu : (valuationSubringInProof
     refine hu.2.1.elim fun C hC => ⟨C, ?_⟩
     filter_upwards [hC, hu.1] with i hi h2
     simpa [coeffEqSupport, valuationSubringInProof.u, max_eq_left (show 1 ≤ u i by simp only [valuationSubringInProof.u] at h2; omega)] using hi
-  have statement_eq_proof_type : ∀ᶠ i in (R.U : Filter ℕ), max (u i) 1 = u i :=
+  have argumentInProof_159 : ∀ᶠ i in (R.U : Filter ℕ), max (u i) 1 = u i :=
     hu.1.mono fun i hi => max_eq_left (by simp only [valuationSubringInProof.u] at hi; omega)
   have size := lamBound_12 S (2 * a)
   have hρ : ∀ᶠ i in (R.U : Filter ℕ), BinaryForms.IsIntegerStepWithin (y i) ((k + 1) * mulMemLinearMap S a i) ∧ BinaryForms.IsIntegerStepWithin (F.mvPolynomialInProof_7 i) (mulMemLinearMap S a i) ∧
@@ -138,12 +138,12 @@ theorem valuationSubringBound_4 {u : ℕ → ℕ} (hu : (valuationSubringInProof
     · exact hi.trans (mul_le_mul_of_nonneg_right (le_mul_of_one_le_left (by positivity)
         (le_add_of_nonneg_left (Nat.cast_nonneg k))) (Nat.cast_nonneg _))
   have key := powLeG_3 hy F.rep (tendstoGtLog hu).1 (S.tendstoGtLam_15 hac hc hy F.rep hρ) (tendstoGtLam_7 F) k (by
-    filter_upwards [e, hu.1, statement_eq_proof_type] with i condInr hi hs
+    filter_upwards [e, hu.1, argumentInProof_159] with i condInr hi hs
     simpa only [condInr.1, hs, Nat.cast_one, div_one, mvPolynomialIdentity_187, valuationSubringInProof.u] using (mvPolynomialInProof_448 F i).degreeOfLeN S.hA.clsInProof_3 hi)
   have hξ : R.logHeightLeFinrank_2 (fun i => Real.log ((max (u i) 1 : ℕ) / ((fun _ => 1 : ℕ → ℕ) i : ℕ))) =
       1 * (valuationSubringInProof.inf u).depth R := by
     rw [one_mul]
-    refine UltrafilterFilterAtTopUniformOnData.limsupENNRealIdentity ((tendstoGtLog hu).1.congr' (statement_eq_proof_type.mono fun i hi => ?_))
+    refine UltrafilterFilterAtTopUniformOnData.limsupENNRealIdentity ((tendstoGtLog hu).1.congr' (argumentInProof_159.mono fun i hi => ?_))
     simp [hi, valuationSubringInProof.u]
   rwa [S.valuationSubringIdentity_3 hac hc u 1 x _ hu hξ, one_smul] at key
 

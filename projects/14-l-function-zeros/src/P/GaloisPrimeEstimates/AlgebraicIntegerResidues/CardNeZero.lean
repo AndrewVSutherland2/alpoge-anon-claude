@@ -7,7 +7,7 @@ public import P.GaloisPrimeEstimates.ParameterInequalities.EvalGtNcardConditionM
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace CastHomCompZsmulZeroTheory
@@ -180,4 +180,4 @@ theorem cardNeZero_2 {ω : TotalDegreeRegularCondition} (hω : w.subalgebraInPro
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

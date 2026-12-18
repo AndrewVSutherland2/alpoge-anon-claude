@@ -14,13 +14,13 @@ theorem mNeMul {x : ℂ} (h : IsAlgebraic ℚ x) : ∃ (m : ℤ) (c : ℕ), m �
   · exact (aeval_algHom_apply σ.toRingHom.toIntAlgHom _ _).trans (by rw [minpoly.aeval, map_zero])
   · linarith [Nat.le_ceil C, Real.add_one_le_exp (⌈C⌉₊ : ℝ)]
 
-theorem submoduleEqTop_2 {G : Set ℂ} {B : ℝ} (constantZeroImpl : 0 ≤ B) (h : ∀ x ∈ G, PowLePowRightOneLeTwoCondition B x) [FiniteDimensional ℚ (IntermediateField.adjoin ℚ G)] :
+theorem submoduleEqTop_2 {G : Set ℂ} {B : ℝ} (argumentInProof_141 : 0 ≤ B) (h : ∀ x ∈ G, PowLePowRightOneLeTwoCondition B x) [FiniteDimensional ℚ (IntermediateField.adjoin ℚ G)] :
     Submodule.span ℚ {x : IntermediateField.adjoin ℚ G | PowLePowRightOneLeTwoCondition (finrank ℚ (IntermediateField.adjoin ℚ G) * B) x} = ⊤ := by
   obtain ⟨V, hV⟩ : ∃ V : ℕ → Submodule ℚ (IntermediateField.adjoin ℚ G), ∀ j, V j = Submodule.span ℚ {x | PowLePowRightOneLeTwoCondition (j * B) x.1} :=
     ⟨_, fun _ => rfl⟩
   have finsuppAntidiagIffDegree : Monotone V := fun i j l => by
     rw [hV, hV]
-    exact Submodule.span_mono fun x a => W.ConsInjectiveIffLinearIndependentTheory.mono a (mul_le_mul_of_nonneg_right (Nat.cast_le.2 l) constantZeroImpl)
+    exact Submodule.span_mono fun x a => W.ConsInjectiveIffLinearIndependentTheory.mono a (mul_le_mul_of_nonneg_right (Nat.cast_le.2 l) argumentInProof_141)
   obtain ⟨j, hj, e⟩ : ∃ j ≤ finrank ℚ (IntermediateField.adjoin ℚ G), V (j + 1) ≤ V j := by
     by_contra n
     push Not at n

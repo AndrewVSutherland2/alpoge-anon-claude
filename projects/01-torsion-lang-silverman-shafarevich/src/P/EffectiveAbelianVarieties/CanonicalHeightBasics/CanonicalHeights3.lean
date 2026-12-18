@@ -253,7 +253,7 @@ theorem detIdentity_2 (k : intermediateFieldAlgebraicNumbers_2) [FiniteDimension
 end CanonicalHeights.P.InsertEraseSubsetZpowLtOneIffRightTheory
 
 open CanonicalHeights CanonicalHeights.P.InsertEraseSubsetZpowLtOneIffRightTheory Matrix in
-theorem CanonicalHeights.P.canonicalHeights_27 (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (ql : CanonicalHeights.IsOfFinAddOrderSubmoduleCondition) (canonicalHeights_14 : CanonicalHeights.SubmoduleCardCondition_9) (proveClosedDistanceConstraints : CanonicalHeights.ValuationSubringCondition_2) (mod : CanonicalHeights.CharZeroCardCondition) (canonicalHeights_12 : CanonicalHeights.SubringMonomialFinrankCondition) (logHeightBound_8 : CanonicalHeights.MatrixFiniteDimensionalCondition) (valueEqZero_11 : CanonicalHeights.FinrankSubmoduleCondition) (canonicalHeightsCardCondition : CanonicalHeights.CardCondition_24)
+theorem CanonicalHeights.P.canonicalHeights_27 (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (ql : CanonicalHeights.IsOfFinAddOrderSubmoduleCondition) (canonicalHeights_14 : CanonicalHeights.SubmoduleCardCondition_9) (argumentInProof_154 : CanonicalHeights.ValuationSubringCondition_2) (mod : CanonicalHeights.CharZeroCardCondition) (canonicalHeights_12 : CanonicalHeights.SubringMonomialFinrankCondition) (logHeightBound_8 : CanonicalHeights.MatrixFiniteDimensionalCondition) (valueEqZero_11 : CanonicalHeights.FinrankSubmoduleCondition) (canonicalHeightsCardCondition : CanonicalHeights.CardCondition_24)
     (lex : CanonicalHeights.DetCondition_5) (val : CanonicalHeights.FiniteDimensionalFinrankCondition_2) (matrixInProof_26 : CanonicalHeights.MatrixLogAddSubgroupCondition) (injCard : CanonicalHeights.PrimeIsPrimitiveRootCondition_2) (castHomEqIffEq : CanonicalHeights.FiniteDimensionalFinrankCondition_3) : CanonicalHeights.FiniteDimensionalFinrankCondition_4 := by
   classical
   intro ι T D _ _ _ k R β x ξ τ minpolyIdentity k' s l Z b ζ S t U kkImpl fd hZImpl ⟨t0, U1Impl, hS, hU⟩ factorialBound ⟨P, hP, hvImpl⟩ pl lb minpolyIdentityFactorialBound valuationBoundEvalIff_3 rangeLeStar hclImpl
@@ -298,8 +298,8 @@ theorem CanonicalHeights.P.canonicalHeights_27 (canonicalHeights_6 : CanonicalHe
     induction m using AddSubgroup.closure_induction with
     | mem a h => exact h.elim (fun e => e ▸ rangeLeStar) fun h => (hS a h).1
     | zero => exact hImpIdentity_3
-    | add a a' _ _ h h' => exact ((proveClosedDistanceConstraints ι T x L eq.expIdentity).2 k' subalgebraInProof_26 a a' h h').1
-    | neg a _ h => exact zero_sub a ▸ ((proveClosedDistanceConstraints ι T x L eq.expIdentity).2 k' subalgebraInProof_26 0 a hImpIdentity_3 h).2
+    | add a a' _ _ h h' => exact ((argumentInProof_154 ι T x L eq.expIdentity).2 k' subalgebraInProof_26 a a' h h').1
+    | neg a _ h => exact zero_sub a ▸ ((argumentInProof_154 ι T x L eq.expIdentity).2 k' subalgebraInProof_26 0 a hImpIdentity_3 h).2
   have hh : ∀ a ∈ submoduleInProof_6 S W, ∀ (m : ℕ) w, w = a + m • b → ∀ n ≤ X ^ 33, ht (x (n • w)) ≤ 2 * U ∧ subringMvPolynomial_3 k' (x (n • w)) := by
     rintro a h m _ rfl n hn
     refine ⟨(hU _).trans ?_, hAddSubgroupClosure _ (nsmul_mem (add_mem (AddSubgroup.closure_mono (Set.subset_insert _ _) (hAddSubgroupEqBy a h))

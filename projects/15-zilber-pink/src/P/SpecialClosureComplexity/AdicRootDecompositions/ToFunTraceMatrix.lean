@@ -1,5 +1,5 @@
 import Mathlib
-import P.SpecialClosureComplexity.AdicRootDecompositions.RelativeInequalityAt
+import P.SpecialClosureComplexity.AdicRootDecompositions.StabilizerIndexBound
 
 set_option autoImplicit false
 noncomputable section

@@ -38,7 +38,7 @@ theorem injectiveLePow_5 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
           (∀ α, eventProbability (fun ω => E α ω ≠ submoduleInProof_2 _ (lieLeNorm fun o => zMod_2 (B' o) (Z o) α) ω) ≤ sc.τ) →
           conePairing (w.A.reduceFiltration P ((FamilyOperations.aevalEqAlgebraMap hν (s, 1) σ' R fun v => famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν v)).Y
           (fun o => zMod_2 (B' o) (Z o)))) (entropyFiltration (w.A.res P) B') ≤
-            conePairing (boxSum Finset.univ fun α => w.coneImpl P sc.n (icoInProof_6 g m l L) (E α)) (entropyFiltration (w.A.res P) B') +
+            conePairing (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (icoInProof_6 g m l L) (E α)) (entropyFiltration (w.A.res P) B') +
               ((sc.T ^ c₁)⁻¹ + 40 / σ') * √(∑ α, Real.log (Q α)) := by
   obtain ⟨cS, hS0⟩ := ArtinLSeries.BoxTileEstimates.submoduleMatrixLeFinrankBound c₁
   refine ⟨max cS 1, fun c hc w sc g isLtInProof_6 hG σ _ _ e st m l L q₀ N Q _ _ H hCS lo hi hsupp hhi hLoLeHi_2 J k ν hν hk hkT
@@ -111,13 +111,13 @@ theorem injectiveLePow_5 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
       Set.indicator_of_mem hmem _
     simp only [icoInProof_6, elimEqMatrix, hjm, ↓reduceIte, hind]
     exact hCS.le_one α j μ
-  have hfr := matrixBound_193 (w.sys P h7) w.fueterPolyaConjectureStatement e hMeasurableConditionIdentity_3 hCS.finsuppEqAdd hIcoInclusion hle hsupp ν hk hinj σ' hσ realInProof_65 hMulLeCard s
+  have hfr := matrixBound_193 (w.sys P h7) w.window_spec e hMeasurableConditionIdentity_3 hCS.finsuppEqAdd hIcoInclusion hle hsupp ν hk hinj σ' hσ realInProof_65 hMulLeCard s
     (E := fun ω α => E α ω) squarefreeInProof_10 hLoc
   have mkRep : (w.core P).evalEqZero_2 (lNeCard (w.sys P h7) sc.n (fun _ => icoInProof_6 g m l L) fun ω α => E α ω) =
-      boxSum Finset.univ fun α => w.coneImpl P sc.n (icoInProof_6 g m l L) (E α) := by
+      boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (icoInProof_6 g m l L) (E α) := by
     rw [lNeCard, ZeroFreeHalfPlane.spanIdentity_10]
-    simp [PairMemDomUpperData.coneImpl, h7]
-  have prodMulDistribHprod : conePairing Y (entropyFiltration (w.A.res P) B') ≤ conePairing (boxSum Finset.univ fun α => w.coneImpl P sc.n (icoInProof_6 g m l L) (E α))
+    simp [PairMemDomUpperData.localDigitFiltration, h7]
+  have prodMulDistribHprod : conePairing Y (entropyFiltration (w.A.res P) B') ≤ conePairing (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (icoInProof_6 g m l L) (E α))
       (entropyFiltration (w.A.res P) B') := by
     rw [hMatrixIdentity_137, ← mkRep, ← (w.core P).rangeStepEq hLoc, ((w.core P).isometryDistEqEq_2 _ _).1]
     exact hfr

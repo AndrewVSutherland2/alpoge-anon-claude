@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl
+namespace ArtinLSeries.ProductFamilyEstimates
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -23,14 +23,14 @@ def NeZeroMatrixCondition_5 : Prop :=
     {D R o ν lo U δ δ₁ S Λ e mvPolynomialIdeal_2 S₁ realInProof_39 z : ℝ} {R₀ : ℕ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ResidueFamilyEstimates.TendstoNhdsCondition sc → 1 ≤ h →
     ∀ s : RampProfiles.NeZeroMatrixToNNRealData w sc h η β r Φ q q₁ finiteIndexInProof_18 k₀ D R o ν lo U δ δ₁ S Λ e,
-    4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * q' ≤ q → sc.T ^ C ≤ q' →
+    4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * q' ≤ q → sc.T ^ C ≤ q' →
     FamilyOperations.ElimBoundHRData mvPolynomialIdeal_2 S₁ realInProof_39 → Real.log q ≤ z → 1 ≤ z →
-    artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * (C * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (artinLSeriesCutOutInWeight β r + 1) + C * Real.sqrt (artinLSeriesCutOutInWeight β r + 1) * (o + 1)) + 2 ≤ R₀ → (R₀ : ℝ) ≤ h * sc.T →
-    C * artinLSeriesCutOutInWeight_2 β r * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (artinLSeriesCutOutInWeight β r + 1) ≤ S₁ → artinLSeriesCutOutInWeight_2 β r * (artinLSeriesCutOutInWeight β r + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10 → 0 ≤ R → 0 ≤ o →
-    RationalPointInProof (famBox_3 h q' R₀ (valuationSubringInProof_9 (β := β) s.y)) (R₀ / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) + C * (Real.sqrt (artinLSeriesCutOutInWeight β r + 1) * o + realInProof_39 + 1))
-      ((∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ)) * D + C * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * (artinLSeriesCutOutInWeight β r + 1) * (ν + o + 1) ^ 2 +
-        C * R₀ * Real.log (2 * R₀) / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) + C * (artinLSeriesCutOutInWeight β r + 1) ^ 2 * S₁ ^ 6 * Real.log mvPolynomialIdeal_2)
-      (C * (Real.sqrt (artinLSeriesCutOutInWeight β r + 1) * o + realInProof_39 + 1 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r)))
+    artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * (C * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (stepCount β r + 1) + C * Real.sqrt (stepCount β r + 1) * (o + 1)) + 2 ≤ R₀ → (R₀ : ℝ) ≤ h * sc.T →
+    C * artinLSeriesCutOutInWeight_2 β r * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (stepCount β r + 1) ≤ S₁ → artinLSeriesCutOutInWeight_2 β r * (stepCount β r + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10 → 0 ≤ R → 0 ≤ o →
+    RationalPointInProof (famBox_3 h q' R₀ (valuationSubringInProof_9 (β := β) s.y)) (R₀ / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) + C * (Real.sqrt (stepCount β r + 1) * o + realInProof_39 + 1))
+      ((∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ)) * D + C * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * (stepCount β r + 1) * (ν + o + 1) ^ 2 +
+        C * R₀ * Real.log (2 * R₀) / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) + C * (stepCount β r + 1) ^ 2 * S₁ ^ 6 * Real.log mvPolynomialIdeal_2)
+      (C * (Real.sqrt (stepCount β r + 1) * o + realInProof_39 + 1 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r)))
 
 theorem artinLSeriesCutOutInWeight_8 : NeZeroMatrixCondition_5 := by
   obtain ⟨subringMvPolynomial_2, hCf⟩ := AbsZeroCoeInjectiveTheory.dataLeLog
@@ -41,7 +41,7 @@ theorem artinLSeriesCutOutInWeight_8 : NeZeroMatrixCondition_5 := by
   have hK0 : (0 : ℝ) ≤ 10 ^ 40 * (|subringMvPolynomial_2| + 1) := by linarith
   have hr1 : 1 ≤ r := hnum.hOneLeR
   have hFinrankIdentity_2 : (1 : ℝ) ≤ r := by exact_mod_cast hr1
-  have hCastNonnegIdentity_10 : (0 : ℝ) ≤ (artinLSeriesCutOutInWeight β r : ℝ) := Nat.cast_nonneg _
+  have hCastNonnegIdentity_10 : (0 : ℝ) ≤ (stepCount β r : ℝ) := Nat.cast_nonneg _
   have algebraMapInProof_151 : (2 : ℝ) ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ) := by unfold artinLSeriesCutOutInWeight_2; push_cast; linarith
   have ha : 7 / 5 ≤ artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; linarith
   have ht1Impl : 1 ≤ artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
@@ -59,23 +59,23 @@ theorem artinLSeriesCutOutInWeight_8 : NeZeroMatrixCondition_5 := by
   have inlInr : (0 : ℝ) ≤ (Fintype.card (Φ × Fin (r + 1)) : ℝ) := Nat.cast_nonneg _
   have hA0Impl := Real.sqrt_nonneg ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * z + 1)
   have hClosedBallMembership : 0 ≤ Real.sqrt ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * z + 1) * Real.log S₁ := mul_nonneg hA0Impl hLogEqLogNonneg_37
-  have hB1 : 1 ≤ Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) := by
-    have := Real.sqrt_le_sqrt (show (1 : ℝ) ≤ (artinLSeriesCutOutInWeight β r : ℝ) + 1 by linarith)
+  have hB1 : 1 ≤ Real.sqrt ((stepCount β r : ℝ) + 1) := by
+    have := Real.sqrt_le_sqrt (show (1 : ℝ) ≤ (stepCount β r : ℝ) + 1 by linarith)
     rwa [Real.sqrt_one] at this
   have hPolynomialGtAlgebraMap : 0 ≤ ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) := Finset.sum_nonneg fun l _ => NNReal.coe_nonneg _
   obtain ⟨hw1, hw2Impl, hσ1, ballInProof_13, realInProof_79, hRS, indepInProof_39, hderivLift, hAddBound_26⟩ := MulSelfLeMulSelfLogSqrtTheory.addLeLog_20 hPowEqAbsNonneg algebraMapInProof_151 hCastNonnegIdentity_10 inlInr hz1Impl hR0Impl hPolynomialGtAlgebraMap
     (MulSelfLeMulSelfLogSqrtTheory.sumLeAdd β r) hAddLeFoldl hS₁ hDS
   have hCardEqBy_6 := CoeUnionCoeImageTheory.rationalPointValuationSubring (β := β) hAddLeFoldl hw1 hw2Impl s.rat
   have hH : Real.log (∏ _α : SubringOrderExponentTestData Φ β r, (q : ℝ)) ≤
-      Real.sqrt (((artinLSeriesCutOutInWeight β r : ℝ) + 1) * ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * z + 1)) ^ 2 := by
-    have hc : Fintype.card (SubringOrderExponentTestData Φ β r) = Fintype.card (Φ × Fin (r + 1)) * (artinLSeriesCutOutInWeight β r + 1) := by
-      show Fintype.card ((Φ × Fin (r + 1)) × Fin (artinLSeriesCutOutInWeight β r + 1)) = _
+      Real.sqrt (((stepCount β r : ℝ) + 1) * ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * z + 1)) ^ 2 := by
+    have hc : Fintype.card (SubringOrderExponentTestData Φ β r) = Fintype.card (Φ × Fin (r + 1)) * (stepCount β r + 1) := by
+      show Fintype.card ((Φ × Fin (r + 1)) × Fin (stepCount β r + 1)) = _
       rw [Fintype.card_prod, Fintype.card_fin]
     have reflInProof_9 : 0 ≤ (Fintype.card (Φ × Fin (r + 1)) : ℝ) * z + 1 := by
       have := mul_nonneg inlInr (by linarith : (0 : ℝ) ≤ z); linarith
     rw [Finset.prod_const, Finset.card_univ, hc, Real.log_pow, Real.sq_sqrt (mul_nonneg (by linarith) reflInProof_9)]
     push_cast
-    have := mul_le_mul_of_nonneg_left hlq (mul_nonneg inlInr (by linarith : (0 : ℝ) ≤ (artinLSeriesCutOutInWeight β r : ℝ) + 1))
+    have := mul_le_mul_of_nonneg_left hlq (mul_nonneg inlInr (by linarith : (0 : ℝ) ≤ (stepCount β r : ℝ) + 1))
     linarith
   have hValueNeZero_21 := fun i : Fin 3 =>
     CoeInvBoxTheory.rationalPointSetoid hAddLeFoldl (some (onePointZMod_3 i)) q' hr1 hσ1 ballInProof_13 hH realInProof_79 hRS indepInProof_39 hderivLift hCardEqBy_6
@@ -91,16 +91,16 @@ theorem artinLSeriesCutOutInWeight_8 : NeZeroMatrixCondition_5 := by
       linarith [MulSelfLeMulSelfLogSqrtTheory.addBound_283 (R := R) ht1Impl hPowEqAbsNonneg hCastNonnegIdentity_10 hX1 hB1 hONonneg_2 hδ1 (by linarith) hAddBound_26 hR₀]) X₀ hValuationIdentity_3
   have hcp : GcdCondition onePointZMod_3 ((0 : ℤ), (1 : ℤ)) := ⟨by norm_num, fun v => by fin_cases v <;> simp [onePointZMod_3]⟩
   have hJImpl : 0 ≤ artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) * (10 ^ 40 * (|subringMvPolynomial_2| + 1) *
-      (R + 1 + Real.sqrt ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * z + 1) * Real.log S₁) * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) +
-      10 ^ 40 * (|subringMvPolynomial_2| + 1) * Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * (o + 1)) :=
+      (R + 1 + Real.sqrt ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * z + 1) * Real.log S₁) * ((stepCount β r : ℝ) + 1) +
+      10 ^ 40 * (|subringMvPolynomial_2| + 1) * Real.sqrt ((stepCount β r : ℝ) + 1) * (o + 1)) :=
     mul_nonneg hnn (add_nonneg (mul_nonneg (mul_nonneg hK0 (by linarith)) (by linarith))
       (mul_nonneg (mul_nonneg hK0 (by linarith)) (by linarith)))
   have hAddEqBy_16 : (2 : ℝ) ≤ R₀ := by linarith
   have hNode : 1 ≤ R₀ := by exact_mod_cast (show (1 : ℝ) ≤ R₀ by linarith)
   have hF := hCf w injectiveInProof_13 mvPolynomialInProof_7 R₀ hz hfin (by norm_num) hNode 2 (by norm_num)
     (fun v => by fin_cases v <;> simp [onePointZMod_3]) (fun v => by fin_cases v <;> simp [onePointZMod_3])
-  obtain ⟨M, hMdefImpl⟩ : ∃ M : ℝ, M = artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) * (Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * ν +
-      (Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * o + realInProof_39 + 6 * realInProof_39)) + 4 := ⟨_, rfl⟩
+  obtain ⟨M, hMdefImpl⟩ : ∃ M : ℝ, M = artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) * (Real.sqrt ((stepCount β r : ℝ) + 1) * ν +
+      (Real.sqrt ((stepCount β r : ℝ) + 1) * o + realInProof_39 + 6 * realInProof_39)) + 4 := ⟨_, rfl⟩
   have realInProof_32 : 0 ≤ ν := le_trans (by unfold submoduleInProof_46; split_ifs; exacts [dist_nonneg, le_rfl]) s.filterLeB
   have hnz : ∀ v, dist (mvPolynomialInProof_7 v) 0 ≤ M := by
     intro v
@@ -111,7 +111,7 @@ theorem artinLSeriesCutOutInWeight_8 : NeZeroMatrixCondition_5 := by
     rw [RadialMetricAction.zero_smul', NNReal.coe_zero, sub_zero, htc, abs_of_nonneg hnn] at hY
     have h6Impl : submoduleInProof_46 (setoidInProof (β := β) (some (onePointZMod_3 v)) q' (valuationSubringInProof_9 (β := β) s.y)) =
         dist ((setoidInProof (β := β) (some (onePointZMod_3 v)) q' (valuationSubringInProof_9 (β := β) s.y)).Y X₀) 0 := submoduleIdentity_5 _ X₀ hValuationIdentity_3
-    have h3 : submoduleInProof_46 (setoidInProof (β := β) (some (onePointZMod_3 v)) q' (valuationSubringInProof_9 (β := β) s.y)) ≤ Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * ν :=
+    have h3 : submoduleInProof_46 (setoidInProof (β := β) (some (onePointZMod_3 v)) q' (valuationSubringInProof_9 (β := β) s.y)) ≤ Real.sqrt ((stepCount β r : ℝ) + 1) * ν :=
       (MulSelfLeMulSelfLogSqrtTheory.submoduleSetoid hr1 _ q' _).trans ((CoeUnionCoeImageTheory.submoduleValuationSubring_3 (β := β) s.y).trans
         (mul_le_mul_of_nonneg_left s.filterLeB (Real.sqrt_nonneg _)))
     have h4 := dist_triangle (mvPolynomialInProof_7 v)
@@ -141,7 +141,7 @@ theorem artinLSeriesCutOutInWeight_8 : NeZeroMatrixCondition_5 := by
     have := Real.log_le_log (by norm_num) (show (3 : ℝ) ≤ 2 * R₀ by linarith)
     linarith
   have hAddLeL : 0 ≤ S₁ ^ 6 * Real.log mvPolynomialIdeal_2 := mul_nonneg (by positivity) hLogEqLogNonneg_82
-  have key := MulSelfLeMulSelfLogSqrtTheory.mulLeLog_10 (t := artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ)) (r' := (artinLSeriesCutOutInWeight β r : ℝ))
+  have key := MulSelfLeMulSelfLogSqrtTheory.mulLeLog_10 (t := artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ)) (r' := (stepCount β r : ℝ))
     (SupportMonomialCondition_2 := (∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ)) * D) (submoduleInProof_23 := S₁ ^ 6 * Real.log mvPolynomialIdeal_2) (by norm_num) ht1Impl le_rfl hB1
     (Real.sq_sqrt (by linarith)) realInProof_32 hONonneg_2 hδ1 hAddEqBy_16 hAddLeL hValueNonneg_95 frameInProof_5 hValueNonneg_117 frameInProof_14 hValueNonneg_140 hM0Impl hMdefImpl.le hCsubN
     (by linarith) hF
@@ -151,17 +151,17 @@ theorem artinLSeriesCutOutInWeight_8 : NeZeroMatrixCondition_5 := by
   rw [hcmImpl]
   have hc := hPolynomialMembership (0, 1) hcp
   simp only [Int.cast_zero, Int.cast_one, htc] at hc
-  have isOpenInProof_33 : 0 ≤ Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * o := mul_nonneg (by linarith) hONonneg_2
+  have isOpenInProof_33 : 0 ≤ Real.sqrt ((stepCount β r : ℝ) + 1) * o := mul_nonneg (by linarith) hONonneg_2
   have h1t : 0 ≤ 1 / (artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ)) := by positivity
   refine rationalPoint hc ?_ ?_ ?_
   · have := div_le_self (by norm_num : (0 : ℝ) ≤ 5) ht1Impl
     have := mul_le_mul_of_nonneg_right (show (7 : ℝ) ≤ 10 ^ 40 * (|subringMvPolynomial_2| + 1) by linarith)
-      (show 0 ≤ Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * o + realInProof_39 + 1 by linarith)
+      (show 0 ≤ Real.sqrt ((stepCount β r : ℝ) + 1) * o + realInProof_39 + 1 by linarith)
     linarith
   · linarith
   · have e : 10 / (artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ)) = 10 * (1 / (artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ))) := by ring
     have := mul_le_mul_of_nonneg_right (show (10 : ℝ) ≤ 10 ^ 40 * (|subringMvPolynomial_2| + 1) by linarith)
-      (show 0 ≤ Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * o + realInProof_39 + 1 / (artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ)) by linarith)
+      (show 0 ≤ Real.sqrt ((stepCount β r : ℝ) + 1) * o + realInProof_39 + 1 / (artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ)) by linarith)
     linarith
 
-end ArtinLSeries.CutOutInWeightImpl
+end ArtinLSeries.ProductFamilyEstimates

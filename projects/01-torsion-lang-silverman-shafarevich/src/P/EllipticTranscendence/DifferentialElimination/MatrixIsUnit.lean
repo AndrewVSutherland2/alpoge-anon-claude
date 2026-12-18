@@ -50,16 +50,16 @@ theorem factorialIdentity_26 (b : CharpolyCarrier ℚ) (j : ℕ) :
 open MvPolynomial IsogenyEstimates IsogenyEstimates.M
 
 section G
-variable {zilberPinkHeightsIdentity K : Type} [Field zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K]
+variable {argumentInProof_168 K : Type} [Field argumentInProof_168] [Field K] [Algebra argumentInProof_168 K]
 
-theorem mulEqAdd_135 (ddImpl : Derivation zilberPinkHeightsIdentity K K) (A B : Matrix (Fin 3) (Fin 3) K) :
+theorem mulEqAdd_135 (ddImpl : Derivation argumentInProof_168 K K) (A B : Matrix (Fin 3) (Fin 3) K) :
     (A * B).map ddImpl = A.map ddImpl * B + A * B.map ddImpl := by
   ext i j
   simp only [Matrix.map_apply, Matrix.mul_apply, Matrix.add_apply, map_sum, Derivation.leibniz,
     smul_eq_mul, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun r _ => by ring
 
-theorem matrixIdentity_911 (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l : K) (n : Fin 3 → K) (subringInProof_5 : Matrix (Fin 3) (Fin 3) K)
+theorem matrixIdentity_911 (ddImpl : Derivation argumentInProof_168 K K) (l : K) (n : Fin 3 → K) (subringInProof_5 : Matrix (Fin 3) (Fin 3) K)
     (h2 : ∀ i, (matrixInProof_256 ddImpl l n * subringInProof_5) i 2 = matrixMulVec ddImpl l (matrixMulVec ddImpl l (matrixMulVec ddImpl l n)) i)
     (h0 : ∀ r, subringInProof_5 r 0 = ![0, 1, 0] r) (h1 : ∀ r, subringInProof_5 r 1 = ![0, 0, 1] r) :
     (matrixInProof_256 ddImpl l n).map ddImpl - ddImpl l • (matrixInProof_135 l * matrixInProof_256 ddImpl l n) = matrixInProof_256 ddImpl l n * subringInProof_5 := by
@@ -96,7 +96,7 @@ theorem powerSeriesPowerSeries : PowerSeriesDerivativeCondition_3 := by
     rw [factorialIdentity_26 b j, mul_comm]
 
 theorem matrixIsUnit_3 : DerivationDetCondition := by
-  intro zilberPinkHeightsIdentity K _ _ _ ddImpl l l' n n' hdetImpl hyp
+  intro argumentInProof_168 K _ _ _ ddImpl l l' n n' hdetImpl hyp
   set matrixInProof_2 := matrixInProof_256 ddImpl l n with hMatrixBound_9
   set matrixInProof_994 := matrixInProof_256 ddImpl l' n' with matrixInProof_1005
   set v := matrixMulVec ddImpl l (matrixMulVec ddImpl l (matrixMulVec ddImpl l n))

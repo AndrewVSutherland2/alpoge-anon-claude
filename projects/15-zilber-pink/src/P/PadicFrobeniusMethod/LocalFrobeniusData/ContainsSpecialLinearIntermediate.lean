@@ -8,7 +8,7 @@ namespace PureShimura.matrixInProof_3
 open Matrix
 
 def ContainsSpecialLinearIntermediate_2 {p : ℕ} (v : valuationSubringInProof p) : Prop := ∃ u : SubgroupZModCondition.MatrixSubmoduleArithmeticAction p, ToMonoidHomUnderTheory.affineHeightIdeal u ∧ ∀ x, x ∈ v.V ↔ u.ν x ≤ 1
-def ContainsSpecialLinearIntermediate_4 (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱, ContainsSpecialLinearImpl D c 𝔱 → ∀ m : ℕ, 0 < m → ∃ (s : DepTauCardDepData) (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ)
+def ContainsSpecialLinearIntermediate_4 (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱, IsAdaptedMaximalAbelian D c 𝔱 → ∀ m : ℕ, 0 < m → ∃ (s : DepTauCardDepData) (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ)
   (r N₀ : ℕ) (K : IntermediateField ℚ ℂ) (𝒢 : Set (DomIsDomainIsUnitSubringData (S.C D) s K N₀)), s.L = H.L ∧ ChevalleyGroups.Std H ∧
   (∀ i, H.wt i ⬝ᵥ μ + 1 = (s.w i : ℕ)) ∧ r.Prime ∧ ¬ r ∣ 3 * m ∧ 0 < N₀ ∧ 3 * m * r ∣ N₀ ∧ placeMax (S.C D) s 𝒢 ∧
   ∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ N₀ → ∀ v : valuationSubringInProof p, (∀ M ∈ ActValidCondition D.n p, ValuationSubringIdealCondition v (S.C D) M 0) ∧

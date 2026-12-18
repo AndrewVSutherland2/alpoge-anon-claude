@@ -7,7 +7,7 @@ public import P.ResidueBoxFamilies.OrderReduction.BoxValCastOfLt
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.ProductApproximation.ExistsMatrixNeZero
 public import P.ResidueBoxFamilies.ProductApproximation.ULeLog2
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.RationalPointProperty.SubmoduleLeAdd
 public import P.GaloisPrimeEstimates.WitnessContexts.LogBound
 
@@ -48,7 +48,7 @@ theorem uLeMvPolynomial (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
   have hcKImpl : 1000 * (cm + 200) ≤ c := (le_max_right _ _).trans hc
   intro Θ B x w sc h η n m τ _ _ _ M N e P U hN D R o ε δ hD0 transcendentalZMod hR0Impl hRBound_2 hONonneg_2 hOLePow hε0 hSubMemPow hValueNonneg hU s hMatrixGtOfApply
   have hst := hN.step
-  have constantZeroNumberField := hN.isDedekindDomainNeIsIntegral
+  have constantZeroNumberField := hN.scales
   have hLe_50 : (100 : ℝ) ≤ Θ := hst.ge
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
   have hFrameIdentity_4 : (0 : ℝ) ≤ Θ := by linarith

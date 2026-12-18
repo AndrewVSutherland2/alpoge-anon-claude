@@ -10,7 +10,7 @@ open MvPolynomial PureShimura PureShimura.PadicFrobenius PureShimura.PowerSeries
 
 variable {σ τ : Type} [Fintype σ] [Fintype τ] {R R' : ℕ}
 theorem rBound_22 (h : Fintype.card σ ≤ R) : contDiffAtEqFderiv ℂ (σ → ℂ) ≤ R := (Fintype.card_congr (Equiv.prodPUnit σ)).trans_le h
-theorem containsSpecialLinear_6 (b : ContainsSpecialLinearImpl R) (k : ℕ) : ContainsSpecialLinearImpl (A k R) := b.trans (rBound_3 k R)
+theorem containsSpecialLinear_6 (b : IsLarge R) (k : ℕ) : IsLarge (A k R) := b.trans (rBound_3 k R)
 theorem impMatrix_2 {x : σ → ℂ} {z : τ → ℂ} (h : SubmoduleMatrixCondition ℂ R x z) (l : R ≤ R') : SubmoduleMatrixCondition ℂ R' x z := fun j => (h j).imp fun _ k => ⟨matrixInProof_46 k.1 l, k.2⟩
 theorem matrixIff_4 {K : Type} [CommRing K] [Algebra K ℂ] {P : MvPolynomial σ K} (d : P.totalDegree ≤ R)
     (h : ∀ m, IsAlgebraicSubringCondition R (algebraMap K ℂ (P.coeff m))) : matrixInProof_9 R (map (algebraMap K ℂ) P) :=
@@ -70,7 +70,7 @@ theorem ringHomBound {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {s K N} (g : matr
     ((congrArg _ (Subring.closure_le.2 l u1)).trans (map_units_inv x₀ u).symm)) l)
 
 def subgroupInProof_4 (P : σ → MvPolynomial τ ℤ) (a : σ → ℂ) (b : τ → ℂ) : Prop := a = fun l => aeval b (P l)
-theorem constPrimrec (b : ContainsSpecialLinearImpl R) {S : (τ → ℂ) → Prop} (d : ElimCardValuationSubringCondition R S) {P : σ → MvPolynomial τ ℤ} (p : ∀ l, TotalDegreeCondition R (P l)) :
+theorem constPrimrec (b : IsLarge R) {S : (τ → ℂ) → Prop} (d : ElimCardValuationSubringCondition R S) {P : σ → MvPolynomial τ ℤ} (p : ∀ l, TotalDegreeCondition R (P l)) :
     ElimCardValuationSubringCondition R fun a : (σ → ℂ) × (τ → ℂ) => S a.2 ∧ subgroupInProof_4 P a.1 a.2 := fun _ a _ a' e h => ⟨d _ _ _ _ (eqvInProof_15 e) h.1, funext fun l => by
   have k : ∀ a : (σ → ℂ) × (τ → ℂ), eval (Sum.elim a.1 a.2) (rename Sum.inr (map (algebraMap ℤ ℂ) (P l))) = aeval a.2 (P l) := fun a => by
     rw [eval_rename, eval_map]; rfl

@@ -25,7 +25,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field
 
 
@@ -358,4 +358,4 @@ theorem sqrtIdentity_2 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] :
     linarith
   · exact le_of_eq (by ring)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

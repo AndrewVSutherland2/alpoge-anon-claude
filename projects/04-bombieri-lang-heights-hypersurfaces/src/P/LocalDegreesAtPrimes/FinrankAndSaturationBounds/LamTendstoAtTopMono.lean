@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 import P.LocalDegreesAtPrimes.FinrankAndSaturationBounds.IdealInclusionBound
 
 @[expose] public section
@@ -58,7 +58,7 @@ theorem lamInProof_34 (𝒰 : Ultrafilter ℕ) (h𝒰 : (𝒰 : Filter ℕ) ≤ 
             tendstoGtLam_10 := fun c y => SubMatrixWordWordData.tendstoGtLam_10 𝔘 hl
             idealInclusionIdentity_7 := fun c y z => SubMatrixWordWordData.idealInclusionIdentity_7 𝔘 hl
             tendstoGtDist_4 := fun c y z ξ hy hz => SubMatrixWordWordData.tendstoGtDist_4 𝔘 hl hy hz ξ
-            artinLSeriesEq := fun c y g hy => (zMod_5 c y g hy L2Point.o).1.trans (algebraMapInProof_147 g _).symm
+            realizeCentered_equivariant := fun c y g hy => (zMod_5 c y g hy L2Point.o).1.trans (algebraMapInProof_147 g _).symm
             sumCongrEq := fun c y g n hy => (algebraMapInProof_147 g n).symm ▸ (zMod_5 c y g hy n).2
             naturalInProof_18 := fun c y z r' r x ξ h hx => ?_
             lamInProof_30 := fun c y z κ hy hz h => SubMatrixWordWordData.idealInclusionBound R 𝔘 hl hy hz (by simpa only [e] using h) }⟩

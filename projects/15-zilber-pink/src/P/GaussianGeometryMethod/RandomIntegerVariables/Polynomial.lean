@@ -26,14 +26,14 @@ theorem measureBound_2 {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z
       fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω) p + fderivEqAdd (p.map fun x α => x α % Q α) (Measure.pi fun α => measureInProof_6 (Q α)) := by
   have := fun α => isProbabilityMeasureMeasure (hQ α)
   have hm' : Measurable fun ω α => Z α ω % Q α :=
-    measurableInProof ((ResidueGeometry.Loc.productSubmodules l).comp fun x α => x α % Q α)
+    measurableInProof ((ResidueGeometry.Loc.pi l).comp fun x α => x α % Q α)
   have : IsProbabilityMeasure (productUniformMeasure.map fun ω α => Z α ω % Q α) :=
     ⟨by rw [Measure.map_apply hm' MeasurableSet.univ, Set.preimage_univ, measure_univ]⟩
   have hf : Measurable fun (x : σ → ℤ) α => x α % Q α := Measurable.of_discrete
   have : IsProbabilityMeasure (p.map fun x α => x α % Q α) :=
     ⟨by rw [Measure.map_apply hf MeasurableSet.univ, Set.preimage_univ, measure_univ]⟩
   exact (addBound_17 _ (p.map fun x α => x α % Q α) _).trans
-    (add_le_add (discreteMeasurableSpaceLe (ResidueGeometry.Loc.productSubmodules l) (fun x α => x α % Q α) p) le_rfl)
+    (add_le_add (discreteMeasurableSpaceLe (ResidueGeometry.Loc.pi l) (fun x α => x α % Q α) p) le_rfl)
 
 variable [DecidableEq σ] {q : ℕ} [NeZero q]
 
@@ -82,7 +82,7 @@ theorem measureNeZMod {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z 
     fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => measureInProof_6 q) ≤
       eventProbability fun ω => ∃ α, E α ω ≠ (Z α ω : ZMod q) := by
   rw [← measureIdentity_16 h]
-  refine (realBound_3 ((ResidueGeometry.Loc.productSubmodules l).comp fun x α => x α % (q : ℤ))
+  refine (realBound_3 ((ResidueGeometry.Loc.pi l).comp fun x α => x α % (q : ℤ))
     (h.1.comp fun e α => ((e α).val : ℤ))).trans (measureReal_mono ?_ (measure_ne_top _ _))
   intro ω hω
   rw [Set.mem_setOf_eq] at hω ⊢
@@ -121,7 +121,7 @@ theorem zModLeMeasure {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z 
           (measurableSet_singleton _), hcard] at h2
       exact Eq.trans (congrArg productUniformMeasure.real (Set.ext fun ω => e.eq_symm_apply.symm)) h2
   have natDegreeEqQ : Loc fun ω α => ((U ω α).val : ℤ) := hU.1.comp fun e α => ((e α).val : ℤ)
-  have complexCondition : Loc fun ω α => Z α ω % (q : ℤ) := (ResidueGeometry.Loc.productSubmodules l).comp fun x α => x α % (q : ℤ)
+  have complexCondition : Loc fun ω α => Z α ω % (q : ℤ) := (ResidueGeometry.Loc.pi l).comp fun x α => x α % (q : ℤ)
   obtain ⟨g, hg⟩ := realBound_2 natDegreeEqQ complexCondition
   rw [measureIdentity_16 hU, absSubCommMeasureEq] at hg
   refine ⟨fun α => moveVar g fun ω => U ω α, ⟨hU.1.locInProof g, fun c => ?_⟩,

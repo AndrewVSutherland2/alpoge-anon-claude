@@ -10,8 +10,8 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisHouseTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisHouseTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -49,4 +49,4 @@ def matrixCast (w : PairMemDomUpperData L) {k : ℕ} (cN : Fin k → ℤ) (D : B
 
 end HouseIntCastToFTheory
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisHouseTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisHouseTheory

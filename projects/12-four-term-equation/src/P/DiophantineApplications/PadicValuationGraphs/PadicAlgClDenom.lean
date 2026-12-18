@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.PadicValuationGraphs
 
-open Classical Arithmetic.FourTermSeventhPowers Polynomial IntermediateField Module
+open Classical Arithmetic.ValuationComplexes Polynomial IntermediateField Module
 
 namespace singleIdentityFderiv
 
@@ -981,7 +981,7 @@ theorem aevalEqOne_9 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (Pad
     have hP' : P / gcd P Q ≠ 0 := fun h => hP (by rw [ePImpl, h, mul_zero])
     have hQ' : Q / gcd P Q ≠ 0 := fun h => hQ (by rw [eQImpl, h, mul_zero])
     have hDistStrictBound : aeval z (gcd P Q) ≠ 0 := fun h => hz ⟨_, hd, h⟩
-    have statement_eq_proof_type : g * aeval z (Q / gcd P Q) / aeval z (P / gcd P Q)
+    have argumentInProof_159 : g * aeval z (Q / gcd P Q) / aeval z (P / gcd P Q)
         = g * aeval z Q / aeval z P := by
       have depInProof_5 : aeval z P = aeval z (gcd P Q) * aeval z (P / gcd P Q) := by
         rw [← map_mul, ← ePImpl]
@@ -989,7 +989,7 @@ theorem aevalEqOne_9 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (Pad
         rw [← map_mul, ← eQImpl]
       rw [depInProof_5, aQ, mul_left_comm, mul_div_mul_left _ _ hDistStrictBound]
     refine ⟨P / gcd P Q, Q / gcd P Q, isCoprime_div_gcd_div_gcd hQ, hP', hQ', ?_⟩
-    rw [statement_eq_proof_type]
+    rw [argumentInProof_159]
     exact key _ hvImpl hu
   · refine ⟨1, 1, isCoprime_one_left, one_ne_zero, one_ne_zero, ?_⟩
     have h0 : g * aeval z Q / aeval z P = 0 := by

@@ -14,7 +14,7 @@ import P.PureShimuraVarieties.ProjectiveEmbeddings.DetMatrixMatrix
 set_option autoImplicit false
 namespace PureShimura.ProjectiveEmbedding
 
-theorem addSubmonoidInProof_3 (v : padicAlgCl) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (zp : ZilberPink) (ofRealIdentity : ∃ S, ToRCondition S) : RothCondition :=
+theorem addSubmonoidInProof_3 (v : padicAlgCl) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (zp : ZilberPink) (ofRealIdentity : ∃ S, ToRCondition S) : SpecialSubvarietyFacts :=
   all v (repEqZero.ringHomBound v.k1Impl v.k2Impl v.kroneckerMapEqTrace) (CommuteDiagonalDiagonalMapTheory.isHomogeneousEqEval_3 v.auImpl v.a2 v.n1 v.kroneckerMapEqTrace v.k3 v.p2 v.p3Impl v.mulVecAddMulVecSmul) (CommuteDiagonalDiagonalMapTheory.evalEqFderiv v.n1) (LtRootMultiplicityIffIsRootIterateTheory.idealEqLog v.lv v.ho v.nu)
     (LtRootMultiplicityIffIsRootIterateTheory.sumMemMap v.lv v.fr v.ho) LtRootMultiplicityIffIsRootIterateTheory.existsAddSubgroup (LtRootMultiplicityIffIsRootIterateTheory.spanIdentity_17 v.addBound_3 v.dimInProof_3 v.dimInProof_2 v.dimInProof_5 v.oneLtLog v.smImpl) (CommuteDiagonalDiagonalMapTheory.isTranscendenceBasisEqTrdeg v (mvPolynomialInProof_2.algebIdentityAevalElim v.lv ch v.ho v.nu))
     (repEqZero.asIdealEqP v) (closedConditionDimHSEq v.n1) (LtRootMultiplicityIffIsRootIterateTheory.detMatrixMatrix v (LtRootMultiplicityIffIsRootIterateTheory.sumMemMap v.lv v.fr v.ho)) zp ofRealIdentity

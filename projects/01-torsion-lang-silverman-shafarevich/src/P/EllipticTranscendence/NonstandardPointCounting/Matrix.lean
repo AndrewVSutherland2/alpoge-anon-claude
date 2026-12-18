@@ -30,7 +30,7 @@ theorem subringInProof_416 {N ℓ s : ℕ} {T : ℕ → ℝ} {S S' : SequenceOfB
     ⟨(h.2.2 j).1, (h.2.2 j).2.1, (h.2.2 j).2.2.1, subringInProof_58 (h.2.2 j).2.2.2 hs⟩⟩
 
 theorem xMembership_33 {N ℓ : ℕ} {T : ℕ → ℝ} (hT : Tendsto T filterInProof_5 atTop) {S : SequenceOfBlowups_2 N ℓ}
-    (h : ContainsSpecialLinearImpl T S) : ∃ m, ∃ x, x ∈ S m := by
+    (h : PolynomiallyLarge T S) : ∃ m, ∃ x, x ∈ S m := by
   obtain ⟨η, -, hb⟩ := h
   obtain ⟨m, hm, h1⟩ := (hb.and (hT.eventually_ge_atTop 1)).exists
   have h0 : (0 : ℝ) < T m ^ η := Real.rpow_pos_of_pos (by linarith) η
@@ -48,7 +48,7 @@ def evalIff_9 (ℓ : ℕ) : IdealIndRenameBindData ℓ where
   tendstoGtLam_3 := tendsto_const_nhds
 
 theorem towerConstants_15 {N ℓ : ℕ} (T : ℕ → ℝ) (hT : Tendsto T filterInProof_5 atTop) (S : SequenceOfBlowups_2 N ℓ) :
-    TowerConstantsImpl T S 0 := by
+    TriangularAnalyticEquations T S 0 := by
   refine ⟨evalIff_9 ℓ, LinearEquiv.refl ℂ _, fun j => j.elim0, Nat.zero_le _, ?_, fun j => j.elim0⟩
   intro C
   filter_upwards [hT.eventually_ge_atTop 1] with m hm x _
@@ -503,9 +503,9 @@ theorem sequenceOfBlowupsContainsSpecial_2 (hS : AnalyticAtCondition_10) (hPf : 
     (hL2 : TendstoFilterCondition) (finSumFinEquivInProof_8 : TendstoFilterCondition_8) (finSumFinEquivInProof_6 : TendstoFilterCondition_9) {N ℓ a embInProof_3 k : ℕ} (T : ℕ → ℝ)
     (hT : Tendsto T filterInProof_5 atTop) (f : Fin a → ℕ → X N ℓ → ℂ) (h : ℕ → X N ℓ →ₗ[ℂ] (Fin embInProof_3 → ℂ))
     (hℓ₁ : embInProof_3 ≤ ℓ) (J : Fin k → Fin N) (hJImpl : Function.Injective J) :
-    ∀ (d s : ℕ) (S1 : SequenceOfBlowups_2 N ℓ), N - s = d → ContainsSpecialLinearImpl T S1 → Base T S1 →
+    ∀ (d s : ℕ) (S1 : SequenceOfBlowups_2 N ℓ), N - s = d → PolynomiallyLarge T S1 → Base T S1 →
       (∀ i, ArgCondition_3 T S1 (f i)) → (∀ i, subringInProof_3 S1 (fun m x => f i m x = 0)) → subringInProof_3 S1 (AnalyticAtCondition_4 T J) →
-      TowerConstantsImpl T S1 s → ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S1 ∧ ContainsSpecialLinearImpl T S' ∧ PostCarrier T f h J S' := by
+      TriangularAnalyticEquations T S1 s → ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S1 ∧ PolynomiallyLarge T S' ∧ PostCarrier T f h J S' := by
   intro d
   induction d using Nat.strong_induction_on with
   | _ d ih =>
@@ -514,8 +514,8 @@ theorem sequenceOfBlowupsContainsSpecial_2 (hS : AnalyticAtCondition_10) (hPf : 
   obtain ⟨π, A, P, htow⟩ := argInProof_13
   have hsN : s ≤ N := htow.1
   have tendstoStrictBound : ∀ S2Impl : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S2Impl S1 →
-      (∃ NumberFieldIndepConditionCondition : SequenceOfBlowups_2 N ℓ, ArgCondition_2 NumberFieldIndepConditionCondition S2Impl ∧ ContainsSpecialLinearImpl T NumberFieldIndepConditionCondition ∧ (FilterSubmoduleCondition T NumberFieldIndepConditionCondition ∨ TowerConstantsImpl T NumberFieldIndepConditionCondition (s + 1))) →
-      ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S1 ∧ ContainsSpecialLinearImpl T S' ∧ PostCarrier T f h J S' := by
+      (∃ NumberFieldIndepConditionCondition : SequenceOfBlowups_2 N ℓ, ArgCondition_2 NumberFieldIndepConditionCondition S2Impl ∧ PolynomiallyLarge T NumberFieldIndepConditionCondition ∧ (FilterSubmoduleCondition T NumberFieldIndepConditionCondition ∨ TriangularAnalyticEquations T NumberFieldIndepConditionCondition (s + 1))) →
+      ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S1 ∧ PolynomiallyLarge T S' ∧ PostCarrier T f h J S' := by
     rintro S2Impl h21 ⟨NumberFieldIndepConditionCondition, h32, frameInProof_3, hW | coefficientNormMvPolynomial⟩
     · exact ⟨NumberFieldIndepConditionCondition, argCondition h32 h21, frameInProof_3, Or.inl hW⟩
     · have hs1 : s + 1 ≤ N := by

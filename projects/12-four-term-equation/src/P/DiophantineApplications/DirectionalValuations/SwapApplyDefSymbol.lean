@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace SymbolDirectionBound
@@ -4013,7 +4013,7 @@ theorem powLeMul_53 (hL : ModelCondition) {K F : Type} [Field K] [IsAlgClosed K]
     field_simp
     ring
   have closedBallMembership : -(v 0 + v 1) / v 1 ≠ 0 := div_ne_zero (neg_ne_zero.2 hP0NeP1) n1
-  have maxCoordinateValuation : -v 0 / v 1 ≠ 0 := div_ne_zero (neg_ne_zero.2 n0) n1
+  have hAuxBnd : -v 0 / v 1 ≠ 0 := div_ne_zero (neg_ne_zero.2 n0) n1
   have instIsUltrametricDistMatrix : -v 1 / v 3 ≠ 0 := div_ne_zero (neg_ne_zero.2 n1) toNNRealSubmodule
   have hMulIdentityEqAckMonoRight : v 0 / v 1 ≠ 0 := div_ne_zero n0 n1
   have hP1Distinct : v 1 / v 3 ≠ 0 := div_ne_zero n1 toNNRealSubmodule
@@ -4057,14 +4057,14 @@ theorem powLeMul_53 (hL : ModelCondition) {K F : Type} [Field K] [IsAlgClosed K]
         (max (w (subringIdentity D (v 0 / v 1))) (w (subringIdentity D (v 1 / v 3)))) := by
     have e : -(v 0 + v 1) / v 1 * subringIdentity D (-(v 0 + v 1) / v 1) = -v 0 / v 1 * subringIdentity D (-v 0 / v 1) := by
       unfold subringIdentity
-      rw [mul_div_cancel₀ _ closedBallMembership, mul_div_cancel₀ _ maxCoordinateValuation, submoduleSubfield_5, map_sub, Derivation.map_one_eq_zero,
+      rw [mul_div_cancel₀ _ closedBallMembership, mul_div_cancel₀ _ hAuxBnd, submoduleSubfield_5, map_sub, Derivation.map_one_eq_zero,
         sub_zero]
     rw [← map_mul, e, map_mul, hToOverEqSpecIdentity, one_mul, hSubringIdentityIdentity_56]
     exact le_max_of_le_right (le_max_left _ _)
   have mulEqAdd : w (-(v 0 + v 1) / v 1) * w (jjImpl D δ (-(v 0 + v 1) / v 1) (-v 1 / v 3)) ≤
       max (w (jjImpl D δ (v 1 / v 3) (v 0 / v 1)))
         (max (w (subringIdentity D (v 0 / v 1))) (w (subringIdentity D (v 1 / v 3)))) := by
-    have t := IdealCondition (-(v 0 + v 1) / v 1) (-v 1 / v 3) closedBallMembership (by rw [hA1]; exact maxCoordinateValuation) instIsUltrametricDistMatrix isWeightedHomogeneousIffFilter
+    have t := IdealCondition (-(v 0 + v 1) / v 1) (-v 1 / v 3) closedBallMembership (by rw [hA1]; exact hAuxBnd) instIsUltrametricDistMatrix isWeightedHomogeneousIffFilter
     rw [hA1, hSubringIdentityIdentity_48] at t
     rw [← map_mul]
     refine (maxBound_201 w _ (-v 0 / v 1 * jjImpl D δ (-v 0 / v 1) (-v 1 / v 3))).trans

@@ -6,17 +6,17 @@ structure SubmoduleZModSubfieldModulesData : Prop where
   aevalEqAlgebraMap : CardInjectiveSupportMonomialPrimes
   spanRange_3 : CardInjectiveSupportMonomialPrimes → NormValuationMeanVData
   heightInProof_16 : CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → ValuationDerivationCondition
-  loc : GroundImpl → ValuationSubringOverCondition_2
-  formsImpl : GroundImpl → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition ∧ (GenusConditionEtaleCoordinates_2 → GenusConditionSubmoduleCondition)
-  groundInProof : GroundImpl → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → SkelGaussSumVertexParData ∧ TopIdentityCondition ∧ (MvPolynomialIsPreconnectedCondition → GenusConditionEtaleCoordinates_2 → GenusConditionEtaleCoordinates)
-  nodal : GroundImpl → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → SkelGaussSumVertexParData → MvPolynomialIsPreconnectedCondition ∧ GenusConditionEtaleCoordinates_2
+  loc : ReductionFoundations → ValuationSubringOverCondition_2
+  formsImpl : ReductionFoundations → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition ∧ (GenusConditionEtaleCoordinates_2 → GenusConditionSubmoduleCondition)
+  groundInProof : ReductionFoundations → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → SkelGaussSumVertexParData ∧ TopIdentityCondition ∧ (MvPolynomialIsPreconnectedCondition → GenusConditionEtaleCoordinates_2 → GenusConditionEtaleCoordinates)
+  nodal : ReductionFoundations → ValuationSubringOverCondition_2 → SpaceContinuousOnCondition → SkelGaussSumVertexParData → MvPolynomialIsPreconnectedCondition ∧ GenusConditionEtaleCoordinates_2
   trace : CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → SkelGaussSumVertexParData → SubgroupCoreConditionCondition → RangeBoundGenusCondition → GenusConditionSubmoduleCondition → GenusConditionEtaleCoordinates_2 → GenusConditionEtaleCoordinates →
     FrameDerivationCondition ∧ DerivativeCondition ∧ GenusConditionDerivationCondition ∧ GenusConditionDeltaCondition
   height : CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → SkelGaussSumVertexParData → SubgroupCoreConditionCondition → GenusConditionSubmoduleCondition → GenusConditionEtaleCoordinates → GenusConditionDeltaCondition → PositivityImpl
   algebraicIndependentIdentity : CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → SkelGaussSumVertexParData → TopIdentityCondition → SubgroupCoreConditionCondition → GenusConditionSubmoduleCondition → FrameDerivationCondition → GenusConditionDeltaCondition → PositivityImpl → SubgroupEquivBoxPminData
   age : CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → SkelGaussSumVertexParData → MvPolynomialIsPreconnectedCondition → GenusConditionEtaleCoordinates → SubgroupCoreConditionCondition → GenusConditionSubmoduleCondition → FrameDerivationCondition → GenusConditionDerivationCondition →
-    DerivativeCondition → GenusConditionDeltaCondition → PositivityImpl → SubgroupEquivBoxPminData → CountImpl
-  pair : CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → FrameDerivationCondition → PositivityImpl → CountImpl → Core
+    DerivativeCondition → GenusConditionDeltaCondition → PositivityImpl → SubgroupEquivBoxPminData → DerivationEstimates
+  pair : CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → FrameDerivationCondition → PositivityImpl → DerivationEstimates → Core
   field : CardInjectiveSupportMonomialPrimes → FrameDerivationCondition → (Core → NumberFieldFinrankCondition_5) ∧ GenusLogBoundCondition ∧ FilterConditionCondition_4
 
 structure ArithmeticGenusCondition : Prop where
@@ -38,7 +38,7 @@ structure ArithmeticGenusCondition : Prop where
 theorem SubmoduleZModSubfieldModulesData.factorialConditionMonicCondition (h : SubmoduleZModSubfieldModulesData) : ArithmeticGenusCondition :=
   have c := h.aevalEqAlgebraMap
   have a := h.spanRange_3 c
-  have G : GroundImpl := ⟨c, a, h.heightInProof_16 c a⟩
+  have G : ReductionFoundations := ⟨c, a, h.heightInProof_16 c a⟩
   have K := h.loc G
   have W := (h.formsImpl G K).1
   have S := h.groundInProof G K W

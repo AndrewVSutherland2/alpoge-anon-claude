@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -59,4 +59,4 @@ theorem discrCastNeZeroEq (hL : NumberFieldDifferentiableCondition_3) (hFE : Num
 
 end InfinitePlaceIsDedekindDomainTheory
 
-end DeductionImpl
+end ClassFieldTheory

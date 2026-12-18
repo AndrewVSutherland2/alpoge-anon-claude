@@ -32,7 +32,7 @@ private theorem submoduleSystemEqBot_5 {a : 𝓞 𝔽} (ha : a ≠ 0) :
       ≤ SubmoduleSystem.Sub.comap (intMatrixCast ℚ (matrixInProof_293 ω ι a)) (SubmoduleSystem.Sub.comap (intMatrixCast ℚ (matrixInProof_293 ω ι b)) ⊥) :=
         SubmoduleSystem.Sub.monotoneSetoid _ bot_le
     _ = ⊥ := by
-        rw [SubmoduleSystem.Sub.comapEqV, hinv, SubmoduleSystem.Sub.comapSubmoduleIdentity_6 (IsUnit.mk0 _ hN), SubmoduleSystem.Sub.comapIffValuation_4]
+        rw [SubmoduleSystem.Sub.comapEqV, hinv, SubmoduleSystem.Sub.comapIdentity_6 (IsUnit.mk0 _ hN), SubmoduleSystem.Sub.comapIffValuation_4]
 
 theorem mulEqAdd_20 (ℓ : Nat.Primes) {a b : 𝓞 𝔽} (ha : a ≠ 0) (hb : b ≠ 0) :
     A.localImageDefectENNReal ℓ (matrixInProof_293 ω ι (a * b)) (E.st.e ι S) =

@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms
 
 structure MvPolynomialPolynomialConstBallData (R : Type) [CommRing R] (g : ℕ) where
   cardLeDistBound : Finset ℕ
@@ -59,4 +59,4 @@ def rangeIccInProof (g : ℕ) : Finset (ℕ × ℤ) := Finset.range (4 * g + 2) 
 
 def icc_3 (g : ℕ) : Finset (ℕ × ℤ) := Finset.Icc (2 * g) (4 * g + 1) ×ˢ Finset.Icc (1 : ℤ) ((4 * g + 2) ^ 2)
 
-end Arithmetic.MilnorWood.GenusImpl
+end Arithmetic.MilnorWood.PointedCurveNormalForms

@@ -19,7 +19,7 @@ section
 variable [V : Val] {H G Bl matrixInProof_2 N X : Type} [Fintype H] [Fintype G] [Fintype Bl] [Fintype matrixInProof_2] [Fintype N]
   {κ σ R l β ld J z lo hi acc D j : ℕ} {T : MatrixSubmoduleGoodFailData H G matrixInProof_2 ((Bool × Fin β) × N) (Fin ld × N)}
 
-lemma use (hV : V.SubringLamCondition D j (j + 1)) (hd : submoduleInProof_14 1 T.TotalDegreeValuationSubringCondition_2) (hvImpl : ∀ v, submoduleInProof_14 1 (T.artinLSeriesFilter v))
+lemma use (hV : V.SubringLamCondition D j (j + 1)) (hd : submoduleInProof_14 1 T.TotalDegreeValuationSubringCondition_2) (hvImpl : ∀ v, submoduleInProof_14 1 (T.factorAt v))
     (hF : MatrixPosCardBitsData H G Bl matrixInProof_2 ((Bool × Fin β) × N) (Fin ld × N) κ σ R) (ε : Bl × N ≃ zMod l) (v₀ : H) (i₀ : G)
     (e : MatrixSubmoduleSrcData κ H Bl matrixInProof_2 ((Bool × Fin β) × N) (zMod l)) {fl : G → Equiv.Perm H} (hc : submonoidMatrix fl) (hβ : 0 < β)
     {B : FamElimInrDepNilData X J z} {I : X → Prop} (hB : B.Spec lo hi acc I) {toX : (H × (Bool × Fin β) × N → F) → X}
@@ -115,7 +115,7 @@ lemma inlGtEqToX {Q H G matrixInProof_2 L Y X : Type} [Fintype Q] [Fintype H] [F
     (nm : BsImpl J z ↪ (matrixInProof_2 → F)) (h1 : lo ≤ D) (h2 : hi + z ≤ D)
     (ha : card Q * (card H + 1) + (2 * (5 + card matrixInProof_2) + (card H + 1) * card L + 2 * card G * card Y) ≤ a) :
     ∃ φ : (Fin a → F) → SignType × ℤ, (∀ v, |(φ v).2| ≤ D) ∧ ∀ (V : Val) (j : ℕ), V.SrcCompatAevalIffTgtData j φ → ∀ q,
-      ∃ T : MatrixSubmoduleGoodFailData H G matrixInProof_2 L Y, submoduleInProof_14 1 T.TotalDegreeValuationSubringCondition_2 ∧ (∀ v, submoduleInProof_14 1 (T.artinLSeriesFilter v)) ∧ ∀ (Bl : Type) [Fintype Bl] (κ : ℕ) s (x : Bl → _),
+      ∃ T : MatrixSubmoduleGoodFailData H G matrixInProof_2 L Y, submoduleInProof_14 1 T.TotalDegreeValuationSubringCondition_2 ∧ (∀ v, submoduleInProof_14 1 (T.factorAt v)) ∧ ∀ (Bl : Type) [Fintype Bl] (κ : ℕ) s (x : Bl → _),
         T.inlGt fl κ s x = (B q).matrixNeNatAbs lo hi j κ (I q) (fun b => toX (x b)) s := by
   choose A hA using hW
   obtain ⟨φ, mvPolynomialAeval_74, mvPolynomialInProof_1022⟩ := submoduleGtMono (T := Q × Option H) (A := ((dualNumber ⊕ matrixInProof_2) ⊕ H × L) ⊕ (dualNumber ⊕ matrixInProof_2) ⊕ L ⊕ (Bool × G) × Y) (a := a)
@@ -137,7 +137,7 @@ lemma inlGtEqToX {Q H G matrixInProof_2 L Y X : Type} [Fintype Q] [Fintype H] [F
 
 lemma existsSubmodule_36 [V : Val] {H G X : Type} [Fintype H] [Fintype G] {l β ld J b K C C' n D j : ℕ}
     (hV : V.SubringLamCondition D j (j + 1)) {T : MatrixSubmoduleGoodFailData H G (Fin (n / 4)) ((Bool × Fin β) × Fin n) (Fin ld × Fin n)}
-    (hd : submoduleInProof_14 1 T.TotalDegreeValuationSubringCondition_2) (hvImpl : ∀ v, submoduleInProof_14 1 (T.artinLSeriesFilter v)) (v₀ : H) (i₀ : G) {fl : G → Equiv.Perm H} (hc : submonoidMatrix fl) (hβ : 0 < β)
+    (hd : submoduleInProof_14 1 T.TotalDegreeValuationSubringCondition_2) (hvImpl : ∀ v, submoduleInProof_14 1 (T.factorAt v)) (v₀ : H) (i₀ : G) {fl : G → Equiv.Perm H} (hc : submonoidMatrix fl) (hβ : 0 < β)
     {B : FamElimInrDepNilData X J (b * n)} {I : X → Prop} (hB : B.Spec ((C + b) * n) (C' * n) (C * n) I)
     {toX : (H × (Bool × Fin β) × Fin n → F) → X} (hT : ∀ (Bl : Type) [Fintype Bl] (κ : ℕ) s (x : Bl → _),
       T.inlGt fl κ s x = B.matrixNeNatAbs ((C + b) * n) (C' * n) j κ I (fun b => toX (x b)) s) {π : H → H}

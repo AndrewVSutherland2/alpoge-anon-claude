@@ -1,5 +1,5 @@
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.StabEqv
-import P.PureShimuraVarieties.HermitianSymmetricDomains.ScalarColumnImage
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.ProveClosedDistanceConstraints
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.IdealIdentity
 
@@ -102,7 +102,7 @@ theorem mulVecLinInProof_4 (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (p : 
   change _ ⬝ᵥ _ *ᵥ _ *ᵥ idealIdentity ℚ γ *ᵥ u = _
   rw [mulVec_mulVec, mulVec_mulVec, idealIdentityIdentity_4 h]
 
-theorem continuousLinearMapProj (lv : F.CanonicalHeightsImpl) : MatrixContainsSpecialLinearCondition := fun D => by
+theorem continuousLinearMapProj (lv : F.MemCongruenceSubgroupIff) : MatrixContainsSpecialLinearCondition := fun D => by
   have a : SubmoduleMapMatrixCondition (fun (y : MatrixMvPolynomialCondition D.n ℝ) B => ‖y‖ ≤ B) 1 fun y => ad D.L ℝ y := .countableLeIntermediateField 1 fun _ _ _ h => by rwa [one_mul]
   have t : SubmoduleMapMatrixCondition (fun (y : MatrixMvPolynomialCondition D.n ℝ) B => ‖y‖ ≤ B) 1 fun y => matrixInProof_21 D.L y := by
     simp only [matrixInProof_21, pow_two]

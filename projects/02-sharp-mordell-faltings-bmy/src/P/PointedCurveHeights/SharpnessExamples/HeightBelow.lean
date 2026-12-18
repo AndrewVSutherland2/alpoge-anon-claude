@@ -5,7 +5,7 @@ noncomputable section
 open NumberField Module Polynomial MeasureTheory Height IntermediateField
 open scoped LaurentSeries ENNReal Real
 namespace Arithmetic.MilnorWood.SharpnessExamples
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 section
 variable {k K Λ : Type} [Field k] [Field K] [Algebra k K] [CommRing Λ]
@@ -149,7 +149,7 @@ structure DegreeMvPolynomialCondition : Prop where
   haveIPrime : NumberFieldPlaceCondition
   dimensionInProof_3 : OrderCondition_3
   cardLeDistBound : IsIntegrallyClosedCondition
-  placeDistinct : SchemeSettingImpl
+  placeDistinct : PointedCurveGoodReduction
   degreeLeGenus : LaurentSeriesOrderTheory.CastPosDefCondition
 
 def EvalConditionSubalgebraCondition_4 : Prop := SubMatrixLowRelEqCases → EvalCondition_7

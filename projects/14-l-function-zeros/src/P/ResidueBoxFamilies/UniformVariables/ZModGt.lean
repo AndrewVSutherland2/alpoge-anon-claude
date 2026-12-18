@@ -109,10 +109,10 @@ theorem zModGt_68 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
     {a : σ → ℕ → ℝ → ℝ≥0} (logInProof_167 : ∀ α, Real.log (Q₀ α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hq : ∀ α, (q' α : ℝ) * sc.T ^ 4 ≤ q α) (hQ' : ∀ α, (q' α : ℝ) * sc.T ^ 4 ≤ Q' α)
     (θ : ℝ≥0) (J₀ : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (a α)) (y : FamImpl w (∀ α, ZMod (q α))) {δ₁ : ℝ}
-    (h : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y δ₁) :
+    (h : Le zMod_2 (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y δ₁) :
     Le (fun (b : (∀ α, ZMod (Q₀ α)) × (∀ α, ZMod (Q' α))) (d : (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α))) =>
         (zMod_2 b.1 d.1, zMod_2 b.2 d.2))
-      (univCard θ (distDistBound θ Prod.fst (toExtLeMatrix 2 Prod.fst Prod.snd (famZMod_7 θ Q' (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))))
+      (univCard θ (distDistBound θ Prod.fst (toExtLeMatrix 2 Prod.fst Prod.snd (famZMod_7 θ Q' (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))))
       (univCard θ (distDistBound θ Prod.fst (toExtLeMatrix 2 Prod.fst Prod.snd (famZMod_7 θ q' y))))
       (δ₁ + oneInProof sc 1 * √(Fintype.card σ)) := by
   classical
@@ -147,9 +147,9 @@ theorem zModGt_68 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
   have h1 := actGt h (zModGt_10 (Q₀ := q) (Q := q'))
   have hj : SubmoduleCondition_3 (fun p : Unit × ((∀ α, ZMod (Q₀ α)) × (∀ α, ZMod (Q' α))) => zMod_2 p.2.1 p.2.2) :=
     cardEqFintypeCardCardSubtype_3 (toFunInvFunMap (Φ := Unit)) (zModGt_10 (Q₀ := Q₀) (Q := Q'))
-  have hn : CondSuccCondition (distDistBound 1 Prod.fst (comapSubmodule _ hj (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
-      (distDistBound 1 Prod.fst (comapSubmodule Prod.snd toFunInvFunMap
-        (comapSubmodule _ (zModGt_10 (Q₀ := Q₀) (Q := Q')) (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))) 0 :=
+  have hn : CondSuccCondition (distDistBound 1 Prod.fst (comap _ hj (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+      (distDistBound 1 Prod.fst (comap Prod.snd toFunInvFunMap
+        (comap _ (zModGt_10 (Q₀ := Q₀) (Q := Q')) (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))) 0 :=
     fun X _ => (dist_self _).le
   have hc := ProdSubtypeFstEquivSubtypeProdCardTheory.univLeCard_15 (Q₀ := Q₀) (Q := Q') (q := q) (q' := q') coefficientNormInProof hq hQ'
   have h2 := FamilyOperations.actInProof_5 (act' := fun (p : (∀ α, ZMod (Q₀ α)) × (∀ α, ZMod (Q' α)))
@@ -160,7 +160,7 @@ theorem zModGt_68 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
     (fun _ _ => rfl)
   have h3Impl : Le (fun (b : (∀ α, ZMod (Q₀ α)) × (∀ α, ZMod (Q' α))) (d : (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α))) =>
         (zMod_2 b.1 d.1, zMod_2 b.2 d.2))
-      (famZMod_7 θ Q' (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (famZMod_7 θ q' y) _ :=
+      (famZMod_7 θ Q' (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (famZMod_7 θ q' y) _ :=
     actInProof_26 h3 (fun A => rfl) (fun X => rfl)
   have h4 := actInProof_24 h3Impl 2 Prod.fst Prod.fst (fun e x => zMod_2 x e) (fun e => injectiveGtZMod_11 e)
     (fun _ _ => rfl)

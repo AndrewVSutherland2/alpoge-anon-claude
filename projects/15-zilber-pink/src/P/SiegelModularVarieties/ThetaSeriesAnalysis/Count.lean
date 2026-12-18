@@ -165,7 +165,7 @@ theorem submonoidValuePos (casesOnInProof_4 : SubmoduleSubmoduleExtCondition) (p
     ((SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by norm_num) M).trans finiteTypeEqSpec.1) finiteTypeEqSpec.2
   obtain ⟨F, f1, f2⟩ := mvPolynomialEqZero_16 (Set.range f)
   obtain ⟨F', q1Impl, q2Impl⟩ := mvPolynomialEqZero_16 (Set.range Q)
-  have hAckBound : SiegelOptimalBounds.ContainsSpecialLinearImpl (E 8 R) := (lv.arithmeticAllDegreesForm_3.mono ((SiegelOptimalBounds.rBound 95 M).trans finiteTypeEqSpec.1)).E 8
+  have hAckBound : SiegelOptimalBounds.IsLarge (E 8 R) := (lv.arithmeticAllDegreesForm_3.mono ((SiegelOptimalBounds.rBound 95 M).trans finiteTypeEqSpec.1)).E 8
   have reindexFromBlocks : E 8 R ≤ E 9 R := SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by norm_num) R
   generalize E 8 R = b at c1 c2 dvdRflMk htFinrankBound hAckBound reindexFromBlocks
   generalize E 9 R = b' at hc reindexFromBlocks

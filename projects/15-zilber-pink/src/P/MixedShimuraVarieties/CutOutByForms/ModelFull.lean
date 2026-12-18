@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.P
 open SiegelModularVarieties OptimalSubvarieties MvPolynomial MixedSiegelBounds MixedSiegelBounds.P MixedShimura MixedShimura.FinModelModelPData
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le)
+open SiegelOptimalBounds (IsLarge E Le)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht rtImpl submoduleField)
 open PureShimuraBounds (submoduleCompletion casesZero mvPolynomialPolynomial IsAlgebraicSubringCondition)
 attribute [local irreducible] SiegelOptimalBounds.E
@@ -45,13 +45,13 @@ theorem sMemEval {T T'} (h : s.subalgebraInProof_9.R T T') (v : T ∈ ZModTailDi
     (sd : s.S'.sd T' ≤ s.S'.sd s.q + s.S'.aevalLeMul T') : s.S.aevalLeMul T = 0 ∧ s.S'.aevalLeMul T' = 0 := by
   obtain ⟨a1, a2, a3, a4Impl, -⟩ := s.subalgebraInProof_9.mem _ _ h
   have r1 : s.S'.aevalLeMul T' ≤ s.S.aevalLeMul T := unfoldAlgebraicIndependentLe s.k.hRK (s.S.model.ne _ a1) (s.S'.model.ne _ a2) a3
-  have e : s.S.zilberPinkConjectureEqToL (s.S.prodIdentity_3 F.AlgebraicNumbersImpl T) = s.S.aevalLeMul T := prodIdentityIdentity s.G s.k a1
+  have e : s.S.algDim (s.S.prodIdentity_3 F.AlgebraicNumbersImpl T) = s.S.aevalLeMul T := prodIdentityIdentity s.G s.k a1
   suffices z : s.S.aevalLeMul T = 0 from ⟨z, by omega⟩
   by_contra z
   refine s.matrixCons ⟨_, closedConditionProdIdentity s.G a1, lo, detLogIdentity ((mvPolynomialCastRingHom_2 _ s.S.θ s.h𝒢 le_rfl (a := s.a ∘ s.e₁) fun i => s.alg _).nontrivialTensorProduct subset_rfl) v,
     e.ge.trans' (Nat.one_le_iff_ne_zero.2 z), fun τ hτ => (specLeastLe s.G s.k a1 hτ).1.trans ?_⟩
   have := s.full
-  show _ ≤ s.S.sd s.p + s.S.zilberPinkConjectureEqToL (s.S.prodIdentity_3 F.AlgebraicNumbersImpl T)
+  show _ ≤ s.S.sd s.p + s.S.algDim (s.S.prodIdentity_3 F.AlgebraicNumbersImpl T)
   omega
 
 theorem gen {σ : Type} [Fintype σ] {S : σ → ℂ} {I : Ideal (MvPolynomial σ ℂ)} (hI : SubringValuationCondition R S I) (ia : Fin s.m' → σ) (isIntegralZMod : s.S.κ → σ)
@@ -121,7 +121,7 @@ theorem inrMemI (maxMatrix : ∀ j, s.y j ∈ F.AlgebraicNumbersImpl) {I} (hI : 
 def valueEqZero_46 (R' : ℕ) : Set (MvPolynomial (Fin s.m' ⊕ s.S'.κ) ℤ) := {P | (IntegralClosureBounds.submoduleInProof_10 P R' (2 ^ R') ∧
   ∃ k : ℕ, P.IsWeightedHomogeneous (wt _ _) k) ∧ aeval (Sum.elim s.a (s.S'.θ s.q)) P = 0}
 
-theorem lift (valuationLtOne : ContainsSpecialLinearCardCondition_3) (hR : ContainsSpecialLinearImpl R) (c1 : Fintype.card (Fin s.m' ⊕ s.S'.κ) ≤ R) (c2 : Fintype.card s.S.κ ≤ R) :
+theorem lift (valuationLtOne : ContainsSpecialLinearCardCondition_3) (hR : IsLarge R) (c1 : Fintype.card (Fin s.m' ⊕ s.S'.κ) ≤ R) (c2 : Fintype.card s.S.κ ≤ R) :
     ¬ F.ClosedConditionDimCondition s.S'.X s.S'.θ s.S'.sp (ZModTailDistSigData s.S'.X s.S'.θ (s.valueEqZero_46 (E 3 R)) s.a) s.q := by
   rintro ⟨W, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20, hValuationEqMax⟩
   obtain ⟨pr, hz, -⟩ := ((s.G.f.coeffX_3 _ _ _ s.S'.θ s.S'.𝒯 s.S'.model).2 s.i').1 W w1Impl ⟨_, w2Impl, s.ne.2⟩
@@ -152,7 +152,7 @@ theorem lift (valuationLtOne : ContainsSpecialLinearCardCondition_3) (hR : Conta
     rw [rename_rename, Ideal.mem_comap, mvPolynomialInProof_9, bind₁_rename, Sum.elim_comp_inr, bind₁_X_left] at this
     exact this
   have m1 : T' ∈ W := hz.subset ⟨a2, fun Q hQ k hk => (evalIff_18 hk ackBound_5).1 (by rw [← eval_rename]; exact z _ ((up Q).2 hQ))⟩
-  have prodEqMul : s.S'.zilberPinkConjectureEqToL W ≤ s.S'.aevalLeMul T' := (mono (W' := s.S'.prodIdentity_3 F.AlgebraicNumbersImpl T') s.G fun τ t => ⟨(hz.superset t).1, by
+  have prodEqMul : s.S'.algDim W ≤ s.S'.aevalLeMul T' := (mono (W' := s.S'.prodIdentity_3 F.AlgebraicNumbersImpl T') s.G fun τ t => ⟨(hz.superset t).1, by
     rintro _ ⟨k, Q, hk, o, rfl⟩ h
     exact (hz.superset t).2 Q ((up Q).1 (genIdentity _ (overRename o _) (by
       rw [eval_rename]; exact (evalIff_18 hk ackBound_5).2 h))) k hk⟩).trans (prodIdentityIdentity (K := F.AlgebraicNumbersImpl) s.G s.k a2).le
@@ -181,7 +181,7 @@ theorem mvPolynomialEqAeval (G₀ : DomIntegralIdentityFinFaceData) (k₀ : Conj
     | succ s ih =>
     intro j b₀ p q lt subringInProof_19 realInProof_84 gj hp dg matrixCons
     obtain ⟨-, hContinuousIdIdentity, finrankIdentity_2, isIntegralDistinct, g1, g2, continuousLinearMapInProof⟩ := hJImpl j
-    have b0Impl : ContainsSpecialLinearImpl b₀ := le_trans factorialBound realInProof_84
+    have b0Impl : IsLarge b₀ := le_trans factorialBound realInProof_84
     obtain ⟨ρ, r1, r2, addBound⟩ := asIdealLeFinrank b₀ b0Impl
     obtain ⟨b, hb⟩ : ∃ b, b = PureShimuraBounds.A 20 b₀ := ⟨_, rfl⟩
     have lb : b₀ ≤ b := (monotoneIterateOfIdLeLtAckRightLe_2 (m := 0) (by norm_num) b₀).trans hb.ge
@@ -276,7 +276,7 @@ theorem mvPolynomialEqAeval (G₀ : DomIntegralIdentityFinFaceData) (k₀ : Conj
   obtain ⟨U, hU⟩ : ∃ U, U = Φ^[(R + 1) * 7] R := ⟨_, rfl⟩
   rw [← hU] at hb
   have toFunFinsupp : E 1 R ≤ U := ((ackBoundPowBound (m := 0) g factorialBound le_rfl).trans (powBoundInProof_28 g (by omega) _)).trans hU.ge
-  have hMemOfMemNhdsWithinIdentity : ContainsSpecialLinearImpl U := (SiegelOptimalBounds.ContainsSpecialLinearImpl.E factorialBound 1).mono toFunFinsupp
+  have hMemOfMemNhdsWithinIdentity : IsLarge U := (SiegelOptimalBounds.IsLarge.E factorialBound 1).mono toFunFinsupp
   have u1 : (1 : ℝ) ≤ U := by exact_mod_cast le_trans (by norm_num) hMemOfMemNhdsWithinIdentity
   have w := fun e (h : e ≤ U) => finrankEqSubmodule hMemOfMemNhdsWithinIdentity logLeSubmodule (by linarith) (le_mul_of_one_le_left (by linarith) u1) h
   obtain ⟨k, existsNumberFieldFinrank, y, y1Impl, y2, hRLeY⟩ := sumLeCardNsmulNsmulEqMul h0 (U := U) (t := (U * (d + t + 2)) ^ U) dg (by
@@ -312,7 +312,7 @@ theorem existsIsAlgebraicFieldIntermediate (G₀ : DomIntegralIdentityFinFaceDat
   have hb := (matrixLeT h0 (htp μ hμ 𝒢 h𝒢 a _ t _ p hp (by
     obtain ⟨k, existsNumberFieldFinrank, y, y1Impl, y2⟩ := ar
     exact ⟨k, existsNumberFieldFinrank, y, y1Impl.trans ((Nat.le_mul_of_pos_right d (by omega)).trans (Nat.le_mul_of_pos_left _ n1)), y2⟩) (leOfEqSumDiv h0 dg) matrixCons)).2.1
-  have hMemOfMemNhdsWithinIdentity : ContainsSpecialLinearImpl U := le_trans factorialBound hRBoundIdentity
+  have hMemOfMemNhdsWithinIdentity : IsLarge U := le_trans factorialBound hRBoundIdentity
   have g1 := hMemOfMemNhdsWithinIdentity.E 1
   have primrecGtUnpair : (2 : ℝ) ≤ U := by exact_mod_cast le_trans (by norm_num) hMemOfMemNhdsWithinIdentity
   have mU : (R : ℝ) ≤ U := Nat.cast_le.2 hRBoundIdentity
@@ -377,7 +377,7 @@ theorem existsIsAlgebraicFieldIntermediate (G₀ : DomIntegralIdentityFinFaceDat
   have bindEqAdd := solve c0 hNeZeroIffDistinct (Nat.cast_nonneg _) (Nat.cast_nonneg _) (by linarith) (Nat.floor_le (by linarith)) key hMap_26
   obtain ⟨N, b1Impl, b2Impl⟩ := ofRealIdentity (RingEquiv.refl ℂ) p hp.1 rfl
   have expLeNorm := (rStrictBound g (E 3 U)).le
-  have hContainsSpecialLinearEqMono : ContainsSpecialLinearImpl (Φ (E 3 U)) := (hMemOfMemNhdsWithinIdentity.E 3).mono expLeNorm
+  have hContainsSpecialLinearEqMono : IsLarge (Φ (E 3 U)) := (hMemOfMemNhdsWithinIdentity.E 3).mono expLeNorm
   have hSolve := hContainsSpecialLinearEqMono.E 1
   have c2 : ((Φ (E 3 U) : ℕ) : ℝ) * U ≤ E 1 (Φ (E 3 U)) := by
     exact_mod_cast SiegelOptimalBounds.integralBoundEqMin hContainsSpecialLinearEqMono (Le.mono (j := 1) (Le.mul (Le.subInProof_2 le_rfl) (Le.subInProof_2 ((SiegelOptimalBounds.rBound 3 U).trans expLeNorm))))

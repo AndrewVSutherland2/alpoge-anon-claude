@@ -20,7 +20,7 @@ import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.GaussianModelRealization.GaussianModels.GaussianGeometry
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MatrixIdentity
 import P.Framework.PointHyperplaneModels.ModelAxioms.DistLeMeasure
-public import P.GaloisReductionEstimates.RationalBoxSums.ComapSubmodule
+public import P.GaloisReductionEstimates.RationalBoxSums.Comap
 
 @[expose] public section
 

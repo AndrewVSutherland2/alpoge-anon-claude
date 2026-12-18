@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodules3
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pi3
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.PolynomialBound2
 import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.IteApplyRes
 import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pattern

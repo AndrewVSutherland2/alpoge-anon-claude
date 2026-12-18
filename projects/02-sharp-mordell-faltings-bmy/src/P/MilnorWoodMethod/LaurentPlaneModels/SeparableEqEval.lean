@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem separableEqEval (cl : CardInjectiveSupportMonomialPrimes) (ratFuncEqTop : IsAdmissibleCoeffConditionCondition) (fa : MvPolynomialDenCondition) {g k : ℕ} (d : ℕ) {C : ℂ → MvPolynomialPolynomialConstBallData ℂ g} {r : ℝ}
     (hr : (0 : ℂ) ∈ ball 0 r) (hd : ∀ j w, DifferentiableOn ℂ (fun s => (C s).c j w) (ball 0 r))

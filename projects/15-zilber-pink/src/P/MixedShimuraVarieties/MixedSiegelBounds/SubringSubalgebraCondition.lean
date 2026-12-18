@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.JacobiForms
 open SiegelModularVarieties Matrix Complex MvPolynomial MixedSiegelBounds MixedSiegelBounds.BaseSubalgebraCondition
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le addIdentity_3 stepIffWIdentityLe monotoneNatOfLeSuccXBoundLe rBound cardLeMinpoly integralBoundEqMin)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le addIdentity_3 stepIffWIdentityLe monotoneNatOfLeSuccXBoundLe rBound cardLeMinpoly integralBoundEqMin)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 variable {g n M : ℕ}

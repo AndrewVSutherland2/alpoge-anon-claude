@@ -16,7 +16,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -81,12 +81,12 @@ theorem setoidLeSqrt_2 (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZero N'] 
     (l : Bool × 𝓞 L) :
     radius (w.W.F (PartitionPath.F (Setoid.ker (T.IntermediateFieldFiniteDimensional_2 β N' l)))) ≤
       Real.sqrt (2 * (Fintype.card w.D : ℝ) * Real.log ((Y * N' : ℕ) : ℝ) + 2) := by
-  exact ZeroFreeHalfPlane.Field.QuantitativeImpl.KerDefSuccPredEqOfPosTheory.setoidLeSqrt T β hY hN l
+  exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.KerDefSuccPredEqOfPosTheory.setoidLeSqrt T β hY hN l
 
 theorem submoduleConditionLeSqrt_2 {N' : ℕ} (hY : 2 ≤ Y) (hN : 2 ≤ N') {θ : ℝ≥0} (hθ : 0 < θ) (hθ₁ : θ ≤ 1) (g : mixedRenamingGroup) :
     radius (w.W.F (((PartitionPath.negativeStep ⊤ (w.cardInProof_6 Y N')).dilate θ).move g.1)) ≤
       Real.sqrt (2 * (Fintype.card w.D : ℝ) * Real.log ((Y * N' : ℕ) : ℝ) + 2) := by
-  exact ZeroFreeHalfPlane.Field.QuantitativeImpl.KerDefSuccPredEqOfPosTheory.submoduleConditionLeSqrt w hY hN hθ hθ₁ g
+  exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.KerDefSuccPredEqOfPosTheory.submoduleConditionLeSqrt w hY hN hθ hθ₁ g
 
 theorem submoduleConditionCard {N' : ℕ} {θ : ℝ≥0} (hθ : 0 < θ) (g : mixedRenamingGroup) :
     (((PartitionPath.negativeStep ⊤ (w.cardInProof_6 Y N')).dilate θ).move g.1).IsFinitelySupportedFiltration := by
@@ -114,13 +114,13 @@ theorem numberFieldLePow_2 (β : L ≃ₐ[ℚ] L) {S : ℝ} (hc1 : 100 ≤ w.alg
     (hζ : ζ ≤ S⁻¹ ^ 300) (hS : 100 ≤ S) (h3 : 3 * w.algebraMapInProof ^ 2 * w.cardInProof_9 Y S ≤ w.cardInProof_8 Y)
     (h2 : 2 * w.algebraMapInProof * w.cardInProof_8 Y ≤ (Y : ℝ) ^ 2) (b : Bool × (w.D → Fin (w.cardInProof_9 Y S))) :
     NumberField.house ((T.existsIdealMvPolynomial (w.subfieldInProof_6 β b) : 𝓞 L) : L) ≤ (Y : ℝ) ^ 2 := by
-  exact ZeroFreeHalfPlane.Field.QuantitativeImpl.FalseEqTrueOfCompIffTheory.numberFieldLePow_3 T β hc1 hd hζ hS h3 h2 b
+  exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FalseEqTrueOfCompIffTheory.numberFieldLePow_3 T β hc1 hd hζ hS h3 h2 b
 
 theorem subfieldNeZero_2 (β : L ≃ₐ[ℚ] L) {S : ℝ} (hc1 : 100 ≤ w.algebraMapInProof) (hd : (Fintype.card w.D : ℝ) ≤ w.algebraMapInProof)
     (hS : 100 ≤ S) (hc : w.algebraMapInProof ^ 10 ≤ S) (h3 : 3 * w.algebraMapInProof ^ 2 * w.cardInProof_9 Y S ≤ w.cardInProof_8 Y)
     (b : Bool × (w.D → Fin (w.cardInProof_9 Y S))) :
     T.existsIdealMvPolynomial (w.subfieldInProof_6 β b) ≠ 0 := by
-  exact ZeroFreeHalfPlane.Field.QuantitativeImpl.FalseEqTrueOfCompIffTheory.subfieldNeZero_3 T β hc1 hd hS hc h3 b
+  exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FalseEqTrueOfCompIffTheory.subfieldNeZero_3 T β hc1 hd hS hc h3 b
 
 theorem sqrtCardIffGeneralPosition (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZero N'] {t : ℝ} {θ : ℝ≥0} (hY : 2 ≤ Y)
     (hN : 2 ≤ N') (hD : 0 < Fintype.card w.D) (hk : k ≤ H') (hθ : 0 < θ) (hθ₁ : θ ≤ 1)
@@ -130,21 +130,21 @@ theorem sqrtCardIffGeneralPosition (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] 
     (hoff : ∀ b : Bool × (w.D → Fin H'), ((T.idealInProof P n (w.subfieldInProof_6 β b) : ℤ) : ZMod P) ∉ N'')
     (x : Fin k → (Bool × (w.D → Fin H')) × G) :
     (T.sqrtCard β N' t θ hY hN hD hk hθ hθ₁ logMax_18 flagInProof x).ValuationCondition P ↔
-      InjectiveClsCondition (GeneralPositionImpl.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G) (GeneralPositionImpl.onePointSubfield_4 (P : ℕ) N'') (T.injectiveSubfield β hk x) := by
-  exact ZeroFreeHalfPlane.Field.QuantitativeImpl.ValCoeUnitCoprimeOfCompIffTheory.valuationConditionIffGeneral (G := G) T β (T.sqrtCard β N' t θ hY hN hD hk hθ hθ₁ logMax_18 flagInProof x)
+      InjectiveClsCondition (ProjectiveLinePointBounds.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G) (ProjectiveLinePointBounds.onePointSubfield_4 (P : ℕ) N'') (T.injectiveSubfield β hk x) := by
+  exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ValCoeUnitCoprimeOfCompIffTheory.valuationConditionIffGeneral (G := G) T β (T.sqrtCard β N' t θ hY hN hD hk hθ hθ₁ logMax_18 flagInProof x)
     (T.injectiveSubfield β hk x) (fun _ => rfl) hIn hP hn hoff
 
 theorem injectiveSubfieldEqX (β : L ≃ₐ[ℚ] L) {P : Nat.Primes} {n : ℕ} (hk : k ≤ H') {N'' : Finset (ZMod P)}
     {x : Fin k → (Bool × (w.D → Fin H')) × G}
-    (hx : InjectiveClsCondition (GeneralPositionImpl.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G) (GeneralPositionImpl.onePointSubfield_4 (P : ℕ) N'') x) :
+    (hx : InjectiveClsCondition (ProjectiveLinePointBounds.onePointSubfield_3 (P : ℕ) (T.idealInProof P n ∘ w.subfieldInProof_6 β) G) (ProjectiveLinePointBounds.onePointSubfield_4 (P : ℕ) N'') x) :
     T.injectiveSubfield β hk x = x := by
   unfold injectiveSubfield
   rw [if_pos]
   intro i j hij
   apply hx.1
   dsimp only at hij
-  simp only [Function.comp, GeneralPositionImpl.onePointSubfield_3, IdealPrimesAlgebraMapAbsNormEqData.idealInProof, hij]
+  simp only [Function.comp, ProjectiveLinePointBounds.onePointSubfield_3, IdealPrimesAlgebraMapAbsNormEqData.idealInProof, hij]
 
 end PairMemDomUpperData.IdealPrimesAlgebraMapAbsNormEqData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

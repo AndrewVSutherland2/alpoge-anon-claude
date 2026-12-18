@@ -75,9 +75,9 @@ def ModelClosedConditionCondition_2 : Prop := ∀ (S : Finset ℂ) (ψ : ℂ →
   ∀ t, t ∉ S → ∀ t', t' ∉ S → ψ t = ψ t'
 def DifferentiableOnMapsToCondition_2 : Prop := NormedAddCommGroupNormedSpace_5 → ModelClosedConditionCondition_2
 def DifferentiableOnMapsToCondition : Prop := ∀ f : ℂ → ℂ, DifferentiableOn ℂ f HsInProof → Set.MapsTo f HsInProof HsInProof → ∀ u ∈ HsInProof,
-  (f I).im / zilberPinkHeightsIdentity u ≤ (f u).im ∧ ‖f u - (starRingEnd ℂ) (f I)‖ ≤ zilberPinkHeightsIdentity u * (f I).im
+  (f I).im / halfPlaneWeight u ≤ (f u).im ∧ ‖f u - (starRingEnd ℂ) (f I)‖ ≤ halfPlaneWeight u * (f I).im
 def subgroupInProof_7 : Prop := ∀ (g : ℕ), ∀ v0 ∈ submoduleInProof_11 g, ∃ C : ℝ, ∀ β : ℂ → submoduleInProof_9 g, AnalyticOnNhd ℂ β HsInProof →
-  Set.MapsTo β HsInProof (submoduleInProof_11 g) → β I = v0 → ∀ u ∈ HsInProof, ∀ i j, |castAddNatAdd (β u) i j| ≤ C * zilberPinkHeightsIdentity u ^ 3
+  Set.MapsTo β HsInProof (submoduleInProof_11 g) → β I = v0 → ∀ u ∈ HsInProof, ∀ i j, |castAddNatAdd (β u) i j| ≤ C * halfPlaneWeight u ^ 3
 def subgroupInProof_36 : Prop := DifferentiableOnMapsToCondition → subgroupInProof_7
 
 def addSubgroupToAffine : Prop := ∀ (d : Type) [Fintype d] (P : Polynomial (MvPolynomial d ℂ)) (finsuppStrictBound : d → ℂ) (y0Impl : ℂ),

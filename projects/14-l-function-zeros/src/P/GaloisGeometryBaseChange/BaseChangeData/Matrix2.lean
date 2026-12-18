@@ -44,7 +44,7 @@ theorem valueEqZero_1220 {m : ℕ} {G : A.M.Sub (Fin m × κ)} {j : ℕ} {x : Fi
   by_cases hp : (p.1 : ℕ) < j <;> simp [hp]
 
 theorem clogInProof {m : ℕ} {G : A.M.Sub (Fin m × κ)} (hG : A.IsStepGenerated G) (j : ℕ) : A.IsStepGenerated (subInProof_134 G j) :=
-  ArithmeticGaussianGeometry.submoduleSystemInf hG (ArithmeticGaussianGeometry.comapSubmoduleSub _ ArithmeticGaussianGeometry.subInProof_21)
+  ArithmeticGaussianGeometry.submoduleSystemInf hG (ArithmeticGaussianGeometry.comapSub _ ArithmeticGaussianGeometry.subInProof_21)
 
 theorem gIdentity_49 {m : ℕ} (G : A.M.Sub (Fin m × κ)) : subInProof_134 G 0 = G := by
   refine SubmoduleSystem.Sub.ext fun x => ?_
@@ -65,7 +65,7 @@ theorem submoduleSystemSub_35 {m : ℕ} (G : A.M.Sub (Fin m × κ)) (j : Fin m) 
     subInProof_134 G j ⊓ SubmoduleSystem.Sub.comap (matrixInProof_488 (κ := κ) j) ⊥ = subInProof_134 G ((j : ℕ) + 1) := by
   refine SubmoduleSystem.Sub.ext fun x => ?_
   rw [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, valueEqZero_1220, valueEqZero_1220, matrixInProof_708,
-    SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.subEqBot_3, Submodule.mem_bot]
+    SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.subEqBot_3, Submodule.mem_bot]
   constructor
   · rintro ⟨⟨hx, h0⟩, h1⟩
     refine ⟨hx, fun p hp => ?_⟩

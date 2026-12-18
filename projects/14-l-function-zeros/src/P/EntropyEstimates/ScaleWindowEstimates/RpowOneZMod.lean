@@ -86,15 +86,15 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 def famZMod_3 {s : UltrafilterTendstoAtTopRepData} {Q₀ : ℕ} [NeZero Q₀] {a : ℕ → ℝ → ℝ≥0} (J₀ : w.AtTopMeasureCondition s Q₀ a) (q : ℕ) [NeZero q] :
     FamImpl w (ZMod Q₀ × ZMod q) :=
   FamImpl.famInProof_4
-    (FamImpl.comapSubmodule J₀.toNeZeroSubmoduleZModDigitsData.toFamImpl (depMvPolynomial_3 Q₀ q) fun Z hZImpl =>
+    (FamImpl.comap J₀.toNeZeroSubmoduleZModDigitsData.toFamImpl (depMvPolynomial_3 Q₀ q) fun Z hZImpl =>
       (show IsUniformLocal (pairVariables (fun o => (Z o).1) fun o => (Z o).2) from hZImpl).addGt (fun x : ZMod q => (((x.val : ℤ)) : ZMod Q₀)) |>.computableGt)
-    (FamImpl.comapSubmodule (FamImpl.filterLocal 1) Prod.fst fun Z hZImpl =>
+    (FamImpl.comap (FamImpl.filterLocal 1) Prod.fst fun Z hZImpl =>
       (show IsUniformLocal (pairVariables (fun o => (Z o).1) fun o => (Z o).2) from hZImpl).computableGt)
 
 theorem famZModIdentity {s : UltrafilterTendstoAtTopRepData} {Q₀ : ℕ} [NeZero Q₀] {a : ℕ → ℝ → ℝ≥0} (J₀ : w.AtTopMeasureCondition s Q₀ a) (q : ℕ) [NeZero q]
     (B₀ : MixedSampleSpace → ZMod Q₀) (X : MixedSampleSpace → ZMod q) :
     (famZMod_3 J₀ q).Y (pairVariables B₀ X) = J₀.Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm X)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B₀ := by
-  simp only [famZMod_3, FamImpl.famInProof_4, FamImpl.comapSubmodule, FamImpl.filterLocal, one_smul]
+  simp only [famZMod_3, FamImpl.famInProof_4, FamImpl.comap, FamImpl.filterLocal, one_smul]
   rfl
 
 end ArtinLSeries.InvAntiPowLeOfLeOneTheory

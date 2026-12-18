@@ -4,7 +4,7 @@ public import P.Framework.DyadicCycleBound.SortingByKeys.Shift
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -31,16 +31,16 @@ lemma distBoundIdentity_12 (σ : J ≃ J) (p : J → Prop) : distBound_5 (fun s 
 lemma distBoundIdentity_20 {G : Type} [Fintype G] (p : G × J → Prop) : ∑ g, distBound_5 (fun a => p (g, a)) = distBound_5 p := by
   simp only [distBound_5, card_filter, Fintype.sum_prod_type]
 
-def arithmeticActionInProof_13 {π : ℕ} (b : ℕ) (s : Fin B × Fin π) : Option (Fin b) → F := arithmeticActionImpl (valuationLeOne b s.1)
+def arithmeticActionInProof_13 {π : ℕ} (b : ℕ) (s : Fin B × Fin π) : Option (Fin b) → F := optionElimOne (valuationLeOne b s.1)
 
 lemma distBoundEqArithmeticAction {π : ℕ} {γ : Fin b → F} (h : normedFieldEqNorm γ < B) :
-    π ≤ distBound_5 fun s : Fin B × Fin π => arithmeticActionInProof_13 b s = arithmeticActionImpl γ := by
+    π ≤ distBound_5 fun s : Fin B × Fin π => arithmeticActionInProof_13 b s = optionElimOne γ := by
   rw [← distBoundIdentity_9]
   refine (card_fin π).ge.trans (card_le_card_of_injOn (fun p => (⟨_, h⟩, p)) (fun p _ => ?_) fun _ _ _ _ e => by
     simpa using e)
-  exact mem_coe.2 (mem_filter.2 ⟨mem_univ _, congrArg arithmeticActionImpl (aIdentity_2 rfl).symm⟩)
+  exact mem_coe.2 (mem_filter.2 ⟨mem_univ _, congrArg optionElimOne (aIdentity_2 rfl).symm⟩)
 
-lemma injectiveArithmeticAction {γ γ' : Fin b → F} (h : arithmeticActionImpl γ = arithmeticActionImpl γ') : γ = γ' := funext (arithmeticActionIff_5.1 h).2
+lemma injectiveArithmeticAction {γ γ' : Fin b → F} (h : optionElimOne γ = optionElimOne γ') : γ = γ' := funext (arithmeticActionIff_5.1 h).2
 
 section
 variable {ValuationCondition : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop}
@@ -62,14 +62,14 @@ lemma inlBoundNeDistBound (h1 : ∀ k c, DistBoundArithmeticActionCondition B q 
     {c : zMod T × J → Option (Fin b) → F} (hc : SubmoduleCondition B c) :
     (∀ g, ValuationCondition (fun s => c (g, σ (fun a => c (g, a)) s)) fun a => c (g, a)) ∧ PlaceCondition_4 (inlBound φ σ (shift e m ι) c) ∧
     (∀ o, c o none = 1 → inlBound φ σ (shift e m ι) c o ≠ none) ∧
-    ∀ γ g, m * distBound_5 (fun s => rangeEqD (inlBound φ σ (shift e m ι) c) c (g, s) = arithmeticActionImpl γ) ≤
-      ∑ j ∈ range m, distBound_5 (fun a => c (g - ι j, a) = arithmeticActionImpl γ) + m * m := by
+    ∀ γ g, m * distBound_5 (fun s => rangeEqD (inlBound φ σ (shift e m ι) c) c (g, s) = optionElimOne γ) ≤
+      ∑ j ∈ range m, distBound_5 (fun a => c (g - ι j, a) = optionElimOne γ) + m * m := by
   have g1 : ∀ g, ValuationCondition (fun s => c (g, σ (fun a => c (g, a)) s)) fun a => c (g, a) := fun g =>
-    h1 _ _ ⟨fun a => hc (g, a), fun γ _ => by rw [distBoundIdentity_12 _ fun a => c (g, a) = arithmeticActionImpl γ]; exact Nat.le_add_right ..⟩
+    h1 _ _ ⟨fun a => hc (g, a), fun γ _ => by rw [distBoundIdentity_12 _ fun a => c (g, a) = optionElimOne γ]; exact Nat.le_add_right ..⟩
   have g2 := fun g => h2 _ _ (g1 g)
   refine ⟨g1, PlaceCondition_4.addGtCard fun g => (g2 g).inj, noneDistinct g2 _, fun γ g => ?_⟩
   exact (distBoundLeRange e hm ι c _ _ g2 (fun g => hσ fun a => c (g, a)) γ g).trans_eq
-    (congrArg (· + m * m) (sum_congr rfl fun j _ => distBoundIdentity_12 _ fun a => c (g - ι j, a) = arithmeticActionImpl γ))
+    (congrArg (· + m * m) (sum_congr rfl fun j _ => distBoundIdentity_12 _ fun a => c (g - ι j, a) = optionElimOne γ))
 end
 
 abbrev PostCarrier (J J' : Type) := ((J ⊕ J') ⊕ J') ⊕ J'
@@ -81,9 +81,9 @@ theorem aevalIdentity_8 {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, 
         Option (zMod T × PostCarrier (Fin B × Fin π) J')),
       q * card J' ≤ c * (Nat.log 2 q + 1) * B * (B * π) ∧
       (∀ k : zMod T × Fin B × Fin π → Fin b → F, (∀ γ : Fin B, #{o | normedFieldEqNorm (k o) = γ} ≤ (π + 1) * 2 ^ T) →
-        (∀ o, normedFieldEqNorm (k o) < B) → ValuationCondition (fun o => arithmeticActionImpl (k o)) ∧ PlaceCondition_4 (Ψ fun o => arithmeticActionImpl (k o)) ∧
-          (∀ o, Ψ (fun o => arithmeticActionImpl (k o)) o ≠ none) ∧
-          ∀ o g s, Ψ (fun o => arithmeticActionImpl (k o)) o = some (g, .inl (.inl (.inl s))) → normedFieldEqNorm (k o) = s.1) ∧
+        (∀ o, normedFieldEqNorm (k o) < B) → ValuationCondition (fun o => optionElimOne (k o)) ∧ PlaceCondition_4 (Ψ fun o => optionElimOne (k o)) ∧
+          (∀ o, Ψ (fun o => optionElimOne (k o)) o ≠ none) ∧
+          ∀ o g s, Ψ (fun o => optionElimOne (k o)) o = some (g, .inl (.inl (.inl s))) → normedFieldEqNorm (k o) = s.1) ∧
       ValuationConditionInlCondition (Fin ((T + 1) ^ 4)) (c * q ^ 2 * (B * π) * (T + 1) ^ 4) ValuationCondition Ψ := by
   obtain ⟨c, hS⟩ := dataAt hM
   refine ⟨9 * c + 10 ^ 6, fun T B π q b hq hB hb hT h1 h2 => ?_⟩
@@ -110,18 +110,18 @@ theorem aevalIdentity_8 {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, 
     have ackBound_2 := Nat.mul_le_mul_right (B * π * (T + 1) ^ 4) a2
     generalize (T + 1) ^ 4 = w, (T + 1) ^ 3 = w', B * π = N, q ^ 2 = Q at a3 a4Impl ackBound_2 ⊢
     nlinarith
-  have analyticAtInProof : SubmoduleCondition B fun o => arithmeticActionImpl (k o) := fun o _ => k2Impl o
+  have analyticAtInProof : SubmoduleCondition B fun o => optionElimOne (k o) := fun o _ => k2Impl o
   obtain ⟨g1, i1Impl, t1, n1⟩ := inlBoundNeDistBound s3Impl s4Impl hσ (Nat.two_pow_pos (T / 2)) ι₁ analyticAtInProof
   have l1 := analyticAtInProof.rangeEqD i1Impl
   obtain ⟨g2, i2Impl, t2, n2Impl⟩ := inlBoundNeDistBound s3Impl s4Impl hσ (Nat.two_pow_pos (T - T / 2)) ι₂ l1
   have l2Impl := l1.rangeEqD i2Impl
-  set Ψ₁ := inlBound φ σ (shift e (2 ^ (T / 2)) ι₁) fun o => arithmeticActionImpl (k o)
-  set x₁ := rangeEqD Ψ₁ fun o => arithmeticActionImpl (k o)
+  set Ψ₁ := inlBound φ σ (shift e (2 ^ (T / 2)) ι₁) fun o => optionElimOne (k o)
+  set x₁ := rangeEqD Ψ₁ fun o => optionElimOne (k o)
   set Ψ₂ := inlBound φ σ (shift e (2 ^ (T - T / 2)) ι₂) x₁
   set x₂ := rangeEqD Ψ₂ x₁
   have continuousLinearMapInProof : ∀ g, ValuationCondition (arithmeticActionInProof_13 b) fun a => x₂ (g, a) := fun g => s3Impl _ _ ⟨fun a => l2Impl (g, a), fun γ hγ => by
-    have e0 : ∑ g, distBound_5 (fun a => arithmeticActionImpl (k (g, a)) = arithmeticActionImpl γ) ≤ (π + 1) * (2 ^ (T / 2) * 2 ^ (T - T / 2)) := by
-      rw [distBoundIdentity_20 fun o => arithmeticActionImpl (k o) = arithmeticActionImpl γ, ← pow_add, show T / 2 + (T - T / 2) = T by omega, ← distBoundIdentity_9]
+    have e0 : ∑ g, distBound_5 (fun a => optionElimOne (k (g, a)) = optionElimOne γ) ≤ (π + 1) * (2 ^ (T / 2) * 2 ^ (T - T / 2)) := by
+      rw [distBoundIdentity_20 fun o => optionElimOne (k o) = optionElimOne γ, ← pow_add, show T / 2 + (T - T / 2) = T by omega, ← distBoundIdentity_9]
       exact (card_le_card fun o ho => by simpa using congrArg normedFieldEqNorm (injectiveArithmeticAction (mem_filter.1 ho).2)).trans (k1Impl ⟨_, hγ⟩)
     have e1 := addBound_162 (Nat.two_pow_pos _) (Nat.two_pow_pos _) ι₁ ι₂ hι _ _ _ e0 (n1 γ) (n2Impl γ) g
     have e2 := distBoundEqArithmeticAction (π := π) hγ
@@ -141,4 +141,4 @@ theorem aevalIdentity_8 {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, 
     rw [injectiveArithmeticAction this, kIdentity (s.1.2.trans_le hb)]
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

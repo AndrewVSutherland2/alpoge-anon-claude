@@ -46,7 +46,7 @@ theorem subMatrix_3 (d : ArakelovDegree A) {S : A.M.Sub Unit} (hS : A.IsStepGene
       (by rintro _ (_ | _) <;> simp [hn])
   have evalDistinct :
       (directSumSubspace (⊤ : A.M.Sub Unit) S).map (Matrix.fromCols (1 : Matrix Unit Unit ℚ) (n⁻¹ • 1)) = ⊤ :=
-    top_le_iff.1 fun y _ => ⟨Sum.elim y 0, SubmoduleSystem.Sub.directSumSubmodulesIffInl.2 ⟨trivial, S.1.zero_mem⟩, by
+    top_le_iff.1 fun y _ => ⟨Sum.elim y 0, SubmoduleSystem.Sub.directSumIffInl.2 ⟨trivial, S.1.zero_mem⟩, by
       funext k; cases k; simp [arithmeticActionEqSum, Fintype.sum_sum_type]⟩
   rw [equivPerm, d.addIdentity_31 (submoduleSystemDirectSumSubmodules subInProof_24 hS) _ hn, evalDistinct, FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, A.mass, abs_of_pos hnR]
   simp only [Fintype.card_unit, Nat.cast_one, mul_one, Nat.reduceAdd, Real.log_inv,

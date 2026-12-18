@@ -32,7 +32,7 @@ theorem colIdentityIntegrableGt_2 (matrixMembership : FinrankValuationConditionC
       coeffIdentity_201 c _ 0, if_neg (Fin.succ_ne_zero d)] at m0 m1
     refine Set.mem_of_eq_of_mem ?_ (sub_mem (add_mem m1 (mul_mem (pow_mem (c.1.1 (I b.succ)) n) (integrableGt _ (fMembership_2 (le.trans inf_le_left)
       (onePointSubfield m V (I b.succ)).2) (.single d.succ 1)))) (mul_mem m0 ((colIdentity.fr (I 0)).1 (.single d.succ 1))))
-    simp only [Matrix.smul_apply, smul_eq_mul, zilberPinkConjectureEqToL, of_apply, onePointSubfield]
+    simp only [Matrix.smul_apply, smul_eq_mul, linearPartMatrix, of_apply, onePointSubfield]
     field_simp
     ring
   obtain ⟨y, ⟨a, ha, t, e⟩, ry, evalMemMul⟩ := ptr T m V p G s g Φ x I τ A π S colIdentity mp x1 dt o (le.trans inf_le_left) integrableGt pi hS
@@ -69,7 +69,7 @@ theorem colIdentityIntegrableGt_2 (matrixMembership : FinrankValuationConditionC
     (mulMemNonunits (evalMemMul _ (powMemAddSubmonoid (I 0)) (isIntegralInProof _)) zMod_34) (evalMemMul _ (powMemAddSubmonoid (I b.succ)) (isIntegralInProof _))) (mulMemNonunits (V.valuation.map_add_lt (injectiveIdentity (I b.succ)) evalIdentity) hOneLtIdentity))
     (mulMemNonunits (V.valuation.map_add_lt (injectiveIdentity (I 0)) e0) (mul_mem zMod_34 hOneLtIdentity))) (mulMemNonunits isUnitInProof_122 (mul_mem hOneLtIdentity (sub_mem
       (mul_mem (sV (I b.succ)) (hComapSubmoduleIdentity (I 0))) (mul_mem (sV (I 0)) (hComapSubmoduleIdentity (I b.succ)))))))
-  simp only [dotProduct, zilberPinkConjectureEqToL, of_apply, sub_mul _ _ (S _), Finset.sum_sub_distrib, mul_assoc (T.ev x _), ← Finset.mul_sum, ite_mul,
+  simp only [dotProduct, linearPartMatrix, of_apply, sub_mul _ _ (S _), Finset.sum_sub_distrib, mul_assoc (T.ev x _), ← Finset.mul_sum, ite_mul,
     zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
   refine mul_left_cancel₀ (mul_ne_zero (mul_ne_zero ((map_ne_zero σ).2 t.ne_zero) s'.ne_zero) hAlgebraMapNeZero_2) ?_
   rw [x1] at k2Impl

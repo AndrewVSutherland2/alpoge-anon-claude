@@ -12,7 +12,7 @@ open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ArtinLSeries.GaloisConjugateShifts.SliceRevTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.GaloisConjugateShifts
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.GaloisConjugateShifts
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -34,7 +34,7 @@ theorem addGt_59 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTe
     (scInProof_7 : ∀ J : ∀ α : Fin N × Fin k × Fin M, w.AtTopMeasureCondition sc' q (matrixOfApply f h η α), w.GenusTailGtCondition J R SubfieldCountableCondition_3 scInProof_12)
     (hNeInProof : Nonempty (∀ α : Fin N × Fin k × Fin M, w.AtTopMeasureCondition sc' q (matrixOfApply f h η α))) :
     w.SrcCompatAevalIffTgtData sc.ω S sc.n (fun _ (ν : (Fin N × Fin k × Fin M) × Fin (r + 1) × D) =>
-        c₀ • artinLSeries (n := k) f h η r ν.1 ν.2.1) (fun _ => q)
+        c₀ • shiftedStepProfile (n := k) f h η r ν.1 ν.2.1) (fun _ => q)
       (((Fintype.card D * (r * (r + 1) / 2 + (r + 1) * k) : ℕ) : ℝ) * (c₀ * SubfieldCountableCondition_3) + S ^ 30)
       (((Fintype.card D * (r * (r + 1) / 2 + (r + 1) * k) : ℕ) : ℝ) * (scInProof_12 + 1 / S) + 1 / S) := by
   classical
@@ -100,9 +100,9 @@ theorem addGt_59 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTe
     rw [hc₀]
     exact Real.rpow_le_one_of_one_le_of_nonpos (by exact_mod_cast hMulEqMulPos_4) (by norm_num)
   have derivationInProof_134 : ∀ (β : Fin N × Fin k × Fin M) (i : Fin (r + 1)) (j : ℕ) (μ : ℝ),
-      ((c₀ • artinLSeries (n := k) f h η r β i) j μ : ℝ) ≤ S := by
+      ((c₀ • shiftedStepProfile (n := k) f h η r β i) j μ : ℝ) ≤ S := by
     intro β i j μ
-    have e : (c₀ • artinLSeries (n := k) f h η r β i) j μ =
+    have e : (c₀ • shiftedStepProfile (n := k) f h η r β i) j μ =
         c₀ * (((r - (i : ℕ) : ℕ) : ℝ≥0) * matrixOfApply f h η β j μ + matrixOfApply_2 (n := k) f h η β.1 j μ) := rfl
     have h1 : ((r - (i : ℕ) : ℕ) : ℝ≥0) * matrixOfApply f h η β j μ + matrixOfApply_2 (n := k) f h η β.1 j μ ≤
         ((r + k : ℕ) : ℝ≥0) := by
@@ -124,7 +124,7 @@ theorem addGt_59 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTe
     nlinarith [NNReal.coe_nonneg (matrixOfApply f h η α m μ), NNReal.coe_nonneg c₀]
   have hScInProof_17 : MeasurableConditionCardCondition sc.ω S sc.n
       (fun (_ : Nat.Primes) (ν : (Fin N × Fin k × Fin M) × Fin (r + 1) × D) =>
-        c₀ • artinLSeries (n := k) f h η r ν.1 ν.2.1) :=
+        c₀ • shiftedStepProfile (n := k) f h η r ν.1 ν.2.1) :=
     ⟨fun P _ => ⟨fun ν => MeasureTheoryBigOperatorsTheory.measurableCondition_11 (MeasureTheoryBigOperatorsTheory.measurableCondition_15
       (MeasureTheoryBigOperatorsTheory.measurableCondition_29 hIcoInclusion ν.1) (MeasureTheoryBigOperatorsTheory.measurableCondition_26 hIcoInclusion ν.1.1) ν.2.1) c₀,
       fun ν m μ => derivationInProof_134 ν.1 ν.2.1 m μ⟩, hσ, naturalInProof_40⟩
@@ -185,7 +185,7 @@ theorem addGt_59 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTe
     linarith
   have key : (fun (_ : Nat.Primes) => ∑ x ∈ s, Function.extend (emb x) (fun α => c₀ • matrixOfApply f h η α) 0) =
       fun (_ : Nat.Primes) (ν : (Fin N × Fin k × Fin M) × Fin (r + 1) × D) =>
-        c₀ • artinLSeries (n := k) f h η r ν.1 ν.2.1 := by
+        c₀ • shiftedStepProfile (n := k) f h η r ν.1 ν.2.1 := by
     funext P ν
     have hx : ∀ (y : Fin (r + 1) × D) (c : ℕ),
         Function.extend (surjectiveIffValuation y.1 y.2 c hk0Impl) (fun α => c₀ • matrixOfApply f h η α) 0 ν =
@@ -198,7 +198,7 @@ theorem addGt_59 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTe
     rw [Finset.sum_congr rfl fun y _ => Finset.sum_congr rfl fun c _ => hx y c]
     have hy : ∀ y : Fin (r + 1) × D, ∑ c ∈ Finset.range (r - (y.1 : ℕ) + k),
         c₀ • Function.extend (surjectiveIffValuation y.1 y.2 c hk0Impl) (matrixOfApply f h η) 0 ν =
-          c₀ • (if ν.2 = (y.1, y.2) then artinLSeries (n := k) f h η r ν.1 y.1 else 0) := by
+          c₀ • (if ν.2 = (y.1, y.2) then shiftedStepProfile (n := k) f h η r ν.1 y.1 else 0) := by
       intro y
       rw [← Finset.smul_sum, rangeIdentity_6]
     rw [Finset.sum_congr rfl fun y _ => hy y, ← Finset.smul_sum]

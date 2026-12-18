@@ -146,7 +146,7 @@ theorem secSep (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeigh
   have intermediateFieldInProof_7 := lv.subalgebraBound_2
   have matrixGeneralLinearGroup_2 := starIdentity_2.2.1
   obtain ⟨N, hN⟩ : ∃ N, N = δ + R + M := ⟨_, rfl⟩
-  have bN : SiegelOptimalBounds.ContainsSpecialLinearImpl N := lv.arithmeticAllDegreesForm_3.mono (by omega)
+  have bN : SiegelOptimalBounds.IsLarge N := lv.arithmeticAllDegreesForm_3.mono (by omega)
   have pairIdentity : E 95 M ≤ E 95 N := SiegelOptimalBounds.stepIffWIdentityLe 95 (by omega)
   obtain ⟨a₁, a1, fs⟩ := fst g M r _ (lv.mono le_rfl le_self_add) ⟨pairIdentity, SiegelOptimalBounds.cardLeMinpoly 95 (by omega)⟩
   obtain ⟨a₂, a2, j, j1Impl, 𝒥, sc, isSymmEqFromRows⟩ := sec n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R starIdentity_2 cs natDegreeEqQ q0 matrixInProof_82 bal lv
@@ -209,7 +209,7 @@ theorem secSep (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeigh
   obtain ⟨_, T, d₀, _, -, tMembership, -, hT⟩ := x.existsIdealSpan B.D
   obtain ⟨FInProof, _, _, c1, -, -, c2⟩ := vEqZero _ _ _ _ _ c B.D.mem
   have eT := fun y v => (hT y v).2.2.2.2.2 _ (c2 _ _ (natDegreeEqQ y v)).1
-  obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff⟩ := polynomialIdentity_26 x.base ambientImpl_2 l1 aevalIdentityElim sep powerSeriesCardLe ad fb mvPolynomialInProof (fun ι _ Φ v analyticAtInProof_2 ev => by
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136, subIff⟩ := polynomialIdentity_26 x.base ambientImpl_2 l1 aevalIdentityElim sep powerSeriesCardLe ad fb mvPolynomialInProof (fun ι _ Φ v analyticAtInProof_2 ev => by
     let sh := OptimalSubvarieties.elimBoxEq g r g' 0
     have e1 : ∀ z ∈ OptimalSubvarieties.submoduleSubmodule 𝔥 (mvPolynomialPolynomial_3 e τ μ₀), ∀ s t, z (sh s) (sh t) = fromBlocks (e.σ (ψ z)).1 0 0 (τ (e.σ (ψ z)).2) s t := fun z h s t => by
       conv_lhs => rw [← natAddIdentity_2 z h]
@@ -231,6 +231,6 @@ theorem secSep (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeigh
     (existsLeftInverseOfInjectiveLinearGt i tr hb) h ((valuationIdentity_15 _ u₁).trans_ne u0)
   have k2Impl : k ≤ E 127 N := k1Impl.trans (SiegelOptimalBounds.up ((SiegelOptimalBounds.stepIffWIdentityLe 1 (SiegelOptimalBounds.polynomialIdentity_2 (k := 1 + 95) bN (Le.add (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly _ (by omega)))
     (.subInProof_2 le_rfl)))).trans_eq (SiegelOptimalBounds.addIdentity_3 _ _ _)))
-  exact ⟨P, arrGt colIdentityMemValuationSubring ((Le.pow (Le.add (lieInProof_7 _) .ackBound) (realInProof_67 _)).mul (.subInProof_2 k2Impl)), mt (primrecGtEncode colIdentityMemValuationSubring t).1 BinaryPolynomialImpl, fun _ ⟨_, μ, s, t⟩ =>
+  exact ⟨P, arrGt colIdentityMemValuationSubring ((Le.pow (Le.add (lieInProof_7 _) .ackBound) (realInProof_67 _)).mul (.subInProof_2 k2Impl)), mt (primrecGtEncode colIdentityMemValuationSubring t).1 argumentInProof_136, fun _ ⟨_, μ, s, t⟩ =>
     (primrecGtEncode colIdentityMemValuationSubring t).2 (subIff _ (toSubringMembership μ s) ((valuationIdentity_15 μ (v2.le s).1).trans (valuationEqOne_12 μ (v2.le s).1 ((v2.le s).2 f f1))))⟩
 end MixedShimuraBounds.commuteInProof.FunLeftInjectiveOfSurjectiveExistsTheory

@@ -244,13 +244,13 @@ theorem hasSumMemDiscriminant (hl : l.Prime) {c : ℕ → ℤ}
   have hW (b : ℕ) : powerSeries_34 c ζ l b ∈ subringPowerSeries_3 :=
     gMembership_22 hJImpl fun n ↦ by
       simp [powerSeries_34, powerSeries_17, hprim.norm'_eq_one hAlgebraMapNeZero]
-  let artinLSeries : subringPowerSeries_3 := rangeInProof_112 l ⟨_, powerSeriesMembership_3⟩ ⟨_, hE⟩ ⟨_, hEE⟩
+  let argumentInProof_132 : subringPowerSeries_3 := rangeInProof_112 l ⟨_, powerSeriesMembership_3⟩ ⟨_, hE⟩ ⟨_, hEE⟩
     fun b ↦ ⟨_, hW b⟩
   have derivationInProof_134 := rangeIdentity_294 (l := l) subringPowerSeries_3.subtype ⟨_, powerSeriesMembership_3⟩
     ⟨_, hE⟩ ⟨_, hEE⟩ fun b ↦ ⟨_, hW b⟩
   simp only [Subring.subtype_apply] at derivationInProof_134
   rw [← derivationInProof_134]
-  convert hasSumPowerSeries_3 hT artinLSeries using 1
+  convert hasSumPowerSeries_3 hT argumentInProof_132 using 1
   have hmemL : ((l, 0, 1) : ℕ × ℕ × ℕ) ∈ divisorsAntidiagonalBiUnion l :=
     mulIff_5.mpr ⟨mul_one l, hAlgebraMapNeZero, zero_lt_one⟩
   have hmemB {b : ℕ} (hb : b < l) : ((1, b, l) : ℕ × ℕ × ℕ) ∈ divisorsAntidiagonalBiUnion l :=

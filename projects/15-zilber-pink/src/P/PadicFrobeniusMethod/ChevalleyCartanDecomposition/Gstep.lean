@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.ScalarColumnImage2
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.MulVecSingleEqSmulSingle2
 import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.MemSInfVecMulEqSum
 import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.TakeStd
 

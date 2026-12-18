@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.ProjectiveEndomorphisms.Subring
-import P.TranscendenceValuations.ProjectiveEndomorphisms.RelativeInequalityAt
+import P.TranscendenceValuations.ProjectiveEndomorphisms.ReducesToAtInvariantPlace
 set_option autoImplicit false
 
 namespace ProjectiveDynamics.C

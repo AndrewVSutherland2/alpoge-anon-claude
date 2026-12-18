@@ -9,7 +9,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.LogBound4
 import P.ClassFieldTheory.ExplicitFormulaBounds.IntervalIntegrableEqIic
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogBound5
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -316,4 +316,4 @@ theorem iicLog_3 (a b : ℕ → ℝ) (l n : ℝ) (hl : 0 ≤ l) (hn : 1 ≤ n)
   linarith
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

@@ -56,16 +56,16 @@ def SubmoduleDetCondition : Prop := ArithmeticCondition_49 fun L Ω _ _ _ t => �
   (P : Finset (Fin (r + 1) → Ω)) (a : Ω), SubmoduleSpanCondition_2 ν (⊤ : Submodule Ω (Fin (r + 1) → Ω)) → a ≠ 0 →
     ∃ ε, ε.det ≠ 0 ∧ CharZeroIntermediateFieldCondition ν P a ε
 
-def CharZeroIsHomogeneousCondition_2 : Prop := ∀ (K : Type) [Field K] [IsAlgClosed K] (V : ValuationSubring K), (∀ D, ∃ u, GeneralPositionImpl D V u) ∧
-  (∀ D u, GeneralPositionImpl D V u → u ≠ 0 ∧ GeneralPositionImpl (-D) V u⁻¹ ∧ (∀ u', GeneralPositionImpl D V u' ↔ V.valuation u' = V.valuation u) ∧
-    ∀ D' u', GeneralPositionImpl D' V u' → GeneralPositionImpl (D + D') V (u * u') ∧ GeneralPositionImpl (D - D') V (u / u')) ∧
-  (∀ D u (n : ℕ), (GeneralPositionImpl D V u → GeneralPositionImpl ((n : ℚ) • D) V (u ^ n)) ∧ (0 < n → GeneralPositionImpl ((n : ℚ) • D) V (u ^ n) → GeneralPositionImpl D V u)) ∧
+def CharZeroIsHomogeneousCondition_2 : Prop := ∀ (K : Type) [Field K] [IsAlgClosed K] (V : ValuationSubring K), (∀ D, ∃ u, IsLocalEquation D V u) ∧
+  (∀ D u, IsLocalEquation D V u → u ≠ 0 ∧ IsLocalEquation (-D) V u⁻¹ ∧ (∀ u', IsLocalEquation D V u' ↔ V.valuation u' = V.valuation u) ∧
+    ∀ D' u', IsLocalEquation D' V u' → IsLocalEquation (D + D') V (u * u') ∧ IsLocalEquation (D - D') V (u / u')) ∧
+  (∀ D u (n : ℕ), (IsLocalEquation D V u → IsLocalEquation ((n : ℚ) • D) V (u ^ n)) ∧ (0 < n → IsLocalEquation ((n : ℚ) • D) V (u ^ n) → IsLocalEquation D V u)) ∧
   ∀ (ι : Type) [Fintype ι] (s : ι → K) u, s ≠ 0 →
-    (GeneralPositionImpl (idealInclusion s) V u ↔ V.valuation u = Finset.univ.sup fun i => V.valuation (s i))
+    (IsLocalEquation (idealInclusion s) V u ↔ V.valuation u = Finset.univ.sup fun i => V.valuation (s i))
 
 def GeneralPositionAlgebraMapCondition : Prop := ArithmeticCondition_27 fun L Ω K _ _ _ _ _ t x => ∀ (B : IsPrimeTrdegCondition K →ₗ[ℚ] IsPrimeTrdegCondition K →ₗ[ℚ] ℝ) (H N : IsPrimeTrdegCondition K)
   (c : FieldPointAbsoluteValueStrictData L t → Ω), EffectiveFormCondition L Ω B H → (∀ b, c b ≠ 0) → SubmoduleColIdentityCondition (fun b => -logLeNatAbs (b.1 (c b))) →
-  (∀ b V, ValuationConditionConjCondition b.1 V → ∀ u, GeneralPositionImpl N V u → algebraMap Ω K (c b) / u ∈ V) →
+  (∀ b V, ValuationConditionConjCondition b.1 V → ∀ u, IsLocalEquation N V u → algebraMap Ω K (c b) / u ∈ V) →
     eNNRealLeBall (fun b => -logLeNatAbs (b.1 (c b))) * B H (ringHomBound K t) ≤ B H N
 
 def BasisBoundConditionCondition_2 : Prop := ArithmeticCondition_27 fun L Ω K _ _ _ _ _ t x => ∀ B, FinEffectiveFormFinsuppBundleData L t x B → ∀ (W : Type) [AddCommGroup W]
@@ -103,18 +103,18 @@ def SubmoduleConditionSubmoduleCondition_2 : Prop := SubmoduleCondition_62 fun L
     ∃ e : Basis (Fin (r + 2)) K (submoduleAddSubmonoid K (r + 1)), CastSuccLastCondition ε e
 
 def SubmoduleConditionBoundCondition : Prop := SubmoduleCondition_62 fun L Ω K _ _ _ _ _ t x r ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases => ∀ ε e m M, CastSuccLastCondition ε e → ConstVarSaturationData ν ε m →
-  BoundCondition L Ω G e M → ∀ b V, ValuationConditionConjCondition b.1 V → (∀ u, GeneralPositionImpl (M (.last _) - D) V u ↔ GeneralPositionImpl (IsOpenIsConnectedCondition - MatrixPderivGtNotAndCases) V u) ∧
-    (∀ (i : Fin (r + 1)) u, (GeneralPositionImpl (M i.castSucc - D) V u → algebraMap Ω K (m b i i) / u ∈ V) ∧
-      (GeneralPositionImpl (MatrixPderivGtNotAndCases - (M i.castSucc - D)) V u → algebraMap Ω K (m b i i)⁻¹ / u ∈ V)) ∧
-    ∀ a, CharZeroIntermediateFieldCondition ν P a ε → (b.1 a = 1 → GeneralPositionImpl MatrixPderivGtNotAndCases V 1) → ∀ i : Fin r,
-      GeneralPositionImpl (M i.castSucc.castSucc - D) V (algebraMap Ω K (m b i.castSucc i.castSucc))
+  BoundCondition L Ω G e M → ∀ b V, ValuationConditionConjCondition b.1 V → (∀ u, IsLocalEquation (M (.last _) - D) V u ↔ IsLocalEquation (IsOpenIsConnectedCondition - MatrixPderivGtNotAndCases) V u) ∧
+    (∀ (i : Fin (r + 1)) u, (IsLocalEquation (M i.castSucc - D) V u → algebraMap Ω K (m b i i) / u ∈ V) ∧
+      (IsLocalEquation (MatrixPderivGtNotAndCases - (M i.castSucc - D)) V u → algebraMap Ω K (m b i i)⁻¹ / u ∈ V)) ∧
+    ∀ a, CharZeroIntermediateFieldCondition ν P a ε → (b.1 a = 1 → IsLocalEquation MatrixPderivGtNotAndCases V 1) → ∀ i : Fin r,
+      IsLocalEquation (M i.castSucc.castSucc - D) V (algebraMap Ω K (m b i.castSucc i.castSucc))
 
 def SubmoduleConditionDetCondition : Prop := SubmoduleCondition_62 fun L Ω K _ _ _ _ _ t x r ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases => ∀ B z, FinEffectiveFormFinsuppBundleData L t x B → LamLowDepData L t B D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases z →
   ∀ ε e M, ε.det ≠ 0 → CastSuccLastCondition ε e → BoundCondition L Ω G e M →
     B IsOpenIsConnectedCondition (M (.last _) - D) = B IsOpenIsConnectedCondition IsOpenIsConnectedCondition ∧ B (ringHomBound K t) (M (.last _) - D) = B (ringHomBound K t) IsOpenIsConnectedCondition ∧
     (∀ i : Fin (r + 1), B IsOpenIsConnectedCondition (M i.castSucc - D) = polynomialIdentity_2 (Ω := Ω) ν ε i * B (ringHomBound K t) IsOpenIsConnectedCondition ∧
       B (ringHomBound K t) (M i.castSucc - D) = 0) ∧
-    ∀ a, CharZeroIntermediateFieldCondition ν P a ε → (∀ b : FieldPointAbsoluteValueStrictData L t, b.1 a = 1 → ∀ V, ValuationConditionConjCondition b.1 V → GeneralPositionImpl MatrixPderivGtNotAndCases V 1) →
+    ∀ a, CharZeroIntermediateFieldCondition ν P a ε → (∀ b : FieldPointAbsoluteValueStrictData L t, b.1 a = 1 → ∀ V, ValuationConditionConjCondition b.1 V → IsLocalEquation MatrixPderivGtNotAndCases V 1) →
       B IsOpenIsConnectedCondition IsOpenIsConnectedCondition - 2 * z ≤ ∑ i, B (M i - D) (M i - D)
 
 def PrimeCharPCondition_11 : Prop := SubmoduleCondition_62 fun L Ω K _ _ _ _ _ t x r ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases => ∀ B z, FinEffectiveFormFinsuppBundleData L t x B → LamLowDepData L t B D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases z →

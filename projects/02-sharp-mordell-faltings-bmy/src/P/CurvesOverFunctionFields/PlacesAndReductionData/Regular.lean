@@ -16,7 +16,7 @@ def FrameTopSideSideData : Prop := ∀ (Ω F : Type) [Field Ω] [Field F] [Algeb
       detNeSingle b.1 P N c ≤ w * (logLeNatAbs (integralIdentity Ω (sSupInProof X 2 b.1) e) - p)) ∧
     GenusExtCondition X fun L _ F' _ _ _ _ _ _ t X' i _ => ∀ C : MvPolynomialDenCondition L F' t, C.X = X' → ε * C.isNonarchimedeanFactorial ≤ ht L t i P - ht L t i N
 
-def ContainsSpecialLinearImpl : Prop := ∀ (Ω F : Type) [Field Ω] [Field F] [Algebra Ω F] [IrreducibleSubmoduleCondition Ω F] (X : Frame Ω F), 2 ≤ genusImpl Ω F →
+def ModuliHeightBound : Prop := ∀ (Ω F : Type) [Field Ω] [Field F] [Algebra Ω F] [IrreducibleSubmoduleCondition Ω F] (X : Frame Ω F), 2 ≤ genusImpl Ω F →
   ∃ (χ : Finset Ω) (c : ℝ), 0 < c ∧ (∀ d : Derivation ℤ Ω Ω, (∀ a ∈ χ, d a = 0) → Flat F d) ∧
     GenusExtCondition X fun L _ F' _ _ _ _ _ _ t X' i _ => ∀ C : MvPolynomialDenCondition L F' t, C.X = X' → ht L t i χ ≤ c * C.isNonarchimedeanFactorial
 

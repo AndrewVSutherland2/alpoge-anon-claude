@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField Filter
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 theorem aMemP {K : Type} [Field K] (P : ValuationSubring K) (a : K) (m : ℕ)
     (hm : m ≠ 0) (ha : a ^ m ∈ P) : a ∈ P := by

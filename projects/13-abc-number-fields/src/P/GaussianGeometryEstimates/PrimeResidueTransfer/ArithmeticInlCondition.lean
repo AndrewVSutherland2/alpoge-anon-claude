@@ -40,7 +40,7 @@ theorem transferHeightTransfer_2 (hV : SubmoduleConditionZSubmodule) (hW : MaxCo
   have hTransfer_4 : SubmoduleFamCondition_4 := transferInProof_37 hV hW
   have hTransfer_3 : SubmoduleFamCondition_3 := transferInProof_27 hV hW
   have hTransfer_6 : SubmoduleMatrixCondition_8 := transferInProof_21 hV hW
-  have transfer : HeightTransferImpl := transferInProof_8 hV hW
+  have transfer : ReductionTransfer := transferInProof_8 hV hW
   have hTransfer_8 : SubmodulePrimesCondition_2 := transferInProof_24 hV hW
   have gramInProof_4 : PrimesSubmoduleCondition := transferInProof_6 hV hW
   have keyUnfold : ArithmeticInlConditionCondition := transferInProof_15 hV hW

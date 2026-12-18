@@ -3,7 +3,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.ValuationIdentityDistinct
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -20,4 +20,4 @@ theorem finParam : PointsRegularCondition := by
   obtain ⟨M, Q, -, hQ⟩ := (addIdentityFiniteIUnion cl or hb L).fin_param
   exact ⟨M, Q, hQ⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

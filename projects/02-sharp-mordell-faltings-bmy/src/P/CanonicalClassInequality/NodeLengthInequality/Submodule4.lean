@@ -265,7 +265,7 @@ theorem spanCondition_2 : SpanCondition_7 := by
           refine ⟨X₁, ?_⟩
           by_cases hn : β ∈ S.rangeBound
           · have ho : ¬(S.topInProof β ∈ P ∨ S.topInProof (S.topInProof β) ∈ P) := by rw [S.hTopIdentity]; exact fun h => hc h.symm
-            have hl : lam (S.topInProof β) = lam β := funext fun j => by         simpa [hc] using hF.jumpImpl β j
+            have hl : lam (S.topInProof β) = lam β := funext fun j => by         simpa [hc] using hF.lam_jump β j
             have : inrLeValuation E.X M P lam (S.topInProof β) = -inrLeValuation E.X M P lam β := by
               simp only [inrLeValuation, matrixLog, hc, ho, ↓reduceIte, hl, hgen β hn, div_neg, neg_smul]
             rw [this, smul_neg]

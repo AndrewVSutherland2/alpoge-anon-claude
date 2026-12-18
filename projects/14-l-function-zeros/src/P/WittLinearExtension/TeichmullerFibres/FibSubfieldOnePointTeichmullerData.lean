@@ -5,7 +5,7 @@ public import P.WittLinearExtension.TeichmullerFibres.OnePointEqSubmonoidEnd
 public import P.WittLinearExtension.TeichmullerFibres.SubgroupSubGt2
 public import P.WittLinearExtension.TeichmullerFibres.GamEqZero
 public import P.WittLinearExtension.TeichmullerFibres.HcellTsubMul
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 
 @[expose] public section
 

@@ -14,7 +14,7 @@ open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.LocalResolutionData
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
-open ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.SubOneLtFloorTEqTheory ArtinLSeries.IsGaloisNonemptyOfSumNeZeroTheory
+open ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.SubOneLtFloorTEqTheory ArtinLSeries.IsGaloisNonemptyOfSumNeZeroTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -30,7 +30,7 @@ def artinLSeriesLocalResolutionData_5 {ι : Type} [DecidableEq ι] (a : ι → M
   fun z => if z = x then a y else if z = y then a x else a z
 
 open Classical in
-theorem localResolutionDataNeZero_5 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataNeZero_5 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (m i₀ : ℕ) (F : ℕ → MvPolynomialSubringCondition L) (a : ι → MeasurableBddAboveCarrier L) (x y : ι)
       (Q : ℕ) (q : ι → ℕ) [∀ z, NeZero (q z)] (X : ∀ z, MixedSampleSpace → expIdentity E.w.D (q z)) (τ : L ≃ₐ[ℚ] L) (j₁ : ℕ)
       (C : Type) [Fintype C] [DecidableEq C] (c₀ : C) (ul : C → 𝓞 L) (Fs : Finset (𝓞 L)),
@@ -211,7 +211,7 @@ theorem localResolutionDataNeZero_5 (hH : QuantitativeImpl.NeZeroMeasurableCondi
       · rw [hzx]; exact depthInProof_26
       · rw [hzy]; exact hfxy
       · exact elimSym_2 z
-    have hXLeExp : ∀ z, IsUniformLocal (X z) := fun z => ValuationSubringAlgebraicNumbersNe_2.PiSplitAtPowLeftInjTheory.artinLSeriesLocalResolutionData_4 E.w X hJImpl z
+    have hXLeExp : ∀ z, IsUniformLocal (X z) := fun z => ValuationSubringAlgebraicNumbersNe_2.PiSplitAtPowLeftInjTheory.isUniformLocal_of_pi E.w X hJImpl z
     have h1 := depthGtSubmodule_2 E (artinLSeriesLocalResolutionData_5 a x y) q X hCardEqBy_80 hScEqHn hXLeExp
     have h2 := depthGtMatrix E hm1 hmn hxy (artinLSeriesLocalResolutionData_5 a x y) (fun z => (hScEqHn z).2.2.2.1) h1
     have ha : divisorsImage.a ∘ @Equiv.swap _ (Classical.decEq _) (none, divisorsImage.τ) (some (.inr ()), divisorsImage.τ) =

@@ -4,7 +4,7 @@ import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.EmbeddingOfIsRealExp
 import P.ClassFieldTheory.LSeriesContinuation.IsRealInfinitePlace
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -170,4 +170,4 @@ theorem submoduleIdentity_96 (Λ M : FractionalIdeal (𝓞 K)⁰ K) (hM : M ≠ 
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

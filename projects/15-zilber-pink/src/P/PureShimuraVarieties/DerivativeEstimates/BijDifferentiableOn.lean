@@ -123,7 +123,7 @@ theorem castGtEqOne (hy : y ∈ D.X) : D.castGt 1 y = 1 := by
   obtain ⟨a, b, -⟩ := (cn D).1 1 ⟨by simp, by simp⟩ y hy y ⟨hy, by simp⟩
   exact mul_left_cancel₀ a (by rw [← b, mul_one, mul_one])
 
-theorem addBoundIdeal (addBound_2 : BasisDifferentiableCondition) (lv : F.CanonicalHeightsImpl) : SubalgebraCastGtCondition := fun D => by
+theorem addBoundIdeal (addBound_2 : BasisDifferentiableCondition) (lv : F.MemCongruenceSubgroupIff) : SubalgebraCastGtCondition := fun D => by
   obtain ⟨c, -⟩ := addBound_2 D
   have m : ∀ γ k f, ArithmeticActionCondition_2 D.L D.y₀ γ → f ∈ D.castGtDet → idealInProof D γ k f ∈ D.castGtDet := fun γ k f h m =>
     powGtMem (arithmeticActionMembership_2 c h ((subalgebraInProof_6 D).mul_mem m ((subalgebraInProof_6 D).pow_mem (castGtMembership cn (adjoinEqA D γ⁻¹)) k))) fun y hy => by

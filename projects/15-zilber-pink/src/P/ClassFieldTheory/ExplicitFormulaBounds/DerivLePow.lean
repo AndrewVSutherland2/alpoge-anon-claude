@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.DifferentiableOnEqBall
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace TendstoIioCondition
 
@@ -60,4 +60,4 @@ theorem derivLePow_2 (g : ℂ → ℂ) (c : ℂ) (R B : ℝ) (hR : 0 < R) (hB : 
 
 end TendstoIioCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

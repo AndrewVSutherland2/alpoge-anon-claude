@@ -8,7 +8,7 @@ import P.ClassFieldTheory.LocalNormIndex.FinrankLeLocalIndex2
 import P.ClassFieldTheory.ArtinReciprocity.ExistsSubmoduleAlgebraMap
 import P.ClassFieldTheory.ArtinReciprocity.OneLeCardIdeal
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -126,4 +126,4 @@ theorem finrankLocalIndex : NumberFieldIsGaloisCondition_5 := by
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

@@ -101,7 +101,7 @@ def IsDomainIsDiscreteValuationRing_4 : Prop := ∀ (O : Type) [CommRing O] [IsD
 def IsDomainIsDiscreteValuationRing_7 (P : ∀ (O F : Type) [CommRing O] [IsLocalRing O] [Field F] [Algebra O F], Prop) : Prop :=
   ∀ (O F : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Field F] [Algebra O F] [IsFractionRing O F], P O F
 
-def BoundedDegreeImpl : Prop := IsDomainIsDiscreteValuationRing_7 fun O F _ _ _ _ => IsAdicComplete (maximalIdeal O) O → ∀ (E : Type) [AddCommGroup E]
+def SubmoduleFGOfNoLine : Prop := IsDomainIsDiscreteValuationRing_7 fun O F _ _ _ _ => IsAdicComplete (maximalIdeal O) O → ∀ (E : Type) [AddCommGroup E]
   [Module F E] [Module O E] [IsScalarTower O F E] [FiniteDimensional F E] (N : Submodule O E),
   (∀ e : E, (∀ c : F, c • e ∈ N) → e = 0) → N.FG
 
@@ -110,7 +110,7 @@ def FiniteDimensionalSubalgebraCondition : Prop := IsDomainIsDiscreteValuationRi
   (∀ i (e : E), ∃ a : O, a ≠ 0 ∧ a • e ∈ C i) → (Pairwise fun i j => C i ⊔ C j = ⊤) →
     ∀ e : ι → E, ∃ b, ∀ i, b - e i ∈ C i
 
-def GenerateImpl : Prop := IsDomainIsDiscreteValuationRing_7 fun O F _ _ _ _ => ∀ (E : Type) [CommRing E] [Algebra F E] [Algebra O E]
+def ExistsDominatingValuation : Prop := IsDomainIsDiscreteValuationRing_7 fun O F _ _ _ _ => ∀ (E : Type) [CommRing E] [Algebra F E] [Algebra O E]
   [IsScalarTower O F E] [FiniteDimensional F E] (C : Subalgebra O E), (∀ e : E, ∃ a : O, a ≠ 0 ∧ a • e ∈ C) → C ≠ ⊤ →
     ∃ (Ω : Type) (_ : Field Ω) (χ : E →+* Ω) (w : ValuationSubring Ω), Function.Surjective χ ∧ (∀ e ∈ C, χ e ∈ w) ∧
       ∀ a ∈ maximalIdeal O, w.valuation (χ (algebraMap O E a)) < 1

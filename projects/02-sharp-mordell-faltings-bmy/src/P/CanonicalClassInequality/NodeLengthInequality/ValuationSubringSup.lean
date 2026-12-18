@@ -125,7 +125,7 @@ theorem valuationSubringSup : BoundedDegreeCondition_13 := by
     rw [ValuationSubring.mem_comap]
     change j.σ.symm (algebraMap Ω F a) ∈ V₀
     rw [algebraMapIdentity_502]
-    apply hc.theoremProved V₀ locInl
+    apply hc.algebraMap_integer_mem V₀ locInl
     rw [algebraMapInProof_147, RingEquiv.apply_symm_apply]
     exact ha
   ·

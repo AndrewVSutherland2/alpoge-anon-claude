@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.UnlikelyIntersections.RingKrullDimRingKrullDimEqOfRingEquiv
 import P.EllipticTranscendence.UnlikelyIntersections.SetTrdeg
 
@@ -27,18 +27,18 @@ def logFinrankFinrank (A : ℝ) (B : ℕ) (K₀ K : Type) [Field K₀] [NumberFi
 def NumberFieldFinrankCondition_114 : Prop :=
   ∀ m μ : ℕ, ∃ (A : ℝ) (B : ℕ), ∀ (K₀ K : Type) [Field K₀] [NumberField K₀] [Field K] [NumberField K]
     [Algebra K₀ K], Module.finrank K₀ K ≤ μ → ∀ x : Fin (m + 1) → K, (∀ i, x i ≠ 0) →
-      ∑ i, x i = 0 → ∃ i j : Fin (m + 1), i ≠ j ∧ IsogenyEstimates.affineHeightImpl (x i / x j) ≤ logFinrankFinrank A B K₀ K x
+      ∑ i, x i = 0 → ∃ i j : Fin (m + 1), i ≠ j ∧ IsogenyEstimates.absoluteLogHeight (x i / x j) ≤ logFinrankFinrank A B K₀ K x
 
 def NumberFieldAffineHeightCondition_9 : Prop :=
   ∀ m : ℕ, ∃ (A : ℝ) (B : ℕ), ∀ (K : Type) [Field K] [NumberField K] (x : Fin (m + 1) → K),
     (∀ i, x i ≠ 0) → ∑ i, x i = 0 → ∃ i j : Fin (m + 1), i ≠ j ∧
-      IsogenyEstimates.affineHeightImpl (x i / x j) ≤ A * (logFinrank_12 K x + IsogenyEstimates.logNumberField_2 K + (Module.finrank ℚ K : ℝ) ^ B)
+      IsogenyEstimates.absoluteLogHeight (x i / x j) ≤ A * (logFinrank_12 K x + IsogenyEstimates.logNumberField_2 K + (Module.finrank ℚ K : ℝ) ^ B)
 
 def NumberFieldFinrankCondition_288 : Prop :=
   ∀ m μ : ℕ, ∃ (A : ℝ) (B : ℕ), ∀ (K₀ K : Type) [Field K₀] [NumberField K₀] [Field K] [NumberField K]
     [Algebra K₀ K], Module.finrank K₀ K ≤ μ → ∀ x : Fin (m + 1) → K, ∑ i, x i = 0 →
       (∀ S : Finset (Fin (m + 1)), S.Nonempty → S ≠ Finset.univ → ∑ i ∈ S, x i ≠ 0) →
-        ∀ i j : Fin (m + 1), IsogenyEstimates.affineHeightImpl (x i / x j) ≤ logFinrankFinrank A B K₀ K x
+        ∀ i j : Fin (m + 1), IsogenyEstimates.absoluteLogHeight (x i / x j) ≤ logFinrankFinrank A B K₀ K x
 
 def IdealCondition_6 : Prop := NumberFieldFinrankCondition_288 → NumberFieldFinrankCondition_114
 

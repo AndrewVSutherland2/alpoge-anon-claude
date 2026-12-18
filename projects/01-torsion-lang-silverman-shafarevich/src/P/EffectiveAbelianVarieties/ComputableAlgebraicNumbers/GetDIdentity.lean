@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.IsAdmissible
-import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.TowerConst
+import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.DiscrBoundConst
 import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.DerivationIntermediateFieldCondition
 
 namespace ExplicitAbelianVarieties

@@ -3,7 +3,7 @@ import P.MixedShimuraVarieties.JacobiForms.HULieSubalgebra
 set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.ArithmeticActionDenCondition
-open Matrix Complex PureShimura PureShimura.L MixedShimura MixedShimura.S MixedShimura.ProjectiveVarietiesImpl
+open Matrix Complex PureShimura PureShimura.L MixedShimura MixedShimura.S MixedShimura.SymplecticEmbedding
 open SiegelModularVarieties (Pt matrixSymplecticGroup Lie submoduleAddSubmonoid ofRealIdentity pNeEval CoreCondition IdealIndRenameBindData derivationInProof spanBound)
 open OptimalSubvarieties (detEqUniv co subgroupInProof_5 baseVarInProof boundedDegreeMembership OffMonoBaseVarTData)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -90,7 +90,7 @@ def subalgebraInProof_8 (M : ℕ) (Λ : Subgroup (memPts B.D.n)) : Subgroup (mem
   inv_mem' := fun ⟨β, p, δ, q, h⟩ => ⟨_, inv_mem p, _, inv_mem q, h.fderivIdentity (logBoundEqOne β).2 (invEqRightInvMemPtsEq δ).2 (invEqRightInvMemPtsEq _).1⟩
 variable (a : SubmoduleFrameSubalgebraEmbGraphData)
 include a
-theorem comapDistinct (lv : F.CanonicalHeightsImpl) {𝒯 Λ s t} (b : OffMonoBaseVarTData g r M 𝒯) (p : e.SubgroupSubMembershipCondition M Γ) (i : Index D μ₀ Γ s) (j : PureShimuraBounds.Index B.D.L B.D.y₀ Λ t) :
+theorem comapDistinct (lv : F.MemCongruenceSubgroupIff) {𝒯 Λ s t} (b : OffMonoBaseVarTData g r M 𝒯) (p : e.SubgroupSubMembershipCondition M Γ) (i : Index D μ₀ Γ s) (j : PureShimuraBounds.Index B.D.L B.D.y₀ Λ t) :
     Index D μ₀ (subalgebraInProof_8 e M Λ) (s * t) := by
   classical
   have : ∀ t : memPts B.D.n, ∃ u : memPts n, ∀ γ, ∀ β ∈ subgroupInProof_5 g r M, ∀ δ, t⁻¹ * δ ∈ Λ → ValuationSubmonoidCondition e (derivationInProof β.1) (algebraMapIffMul δ) (algebraMapIffMul γ) → u⁻¹ * γ ∈ subalgebraInProof_8 e M Λ :=

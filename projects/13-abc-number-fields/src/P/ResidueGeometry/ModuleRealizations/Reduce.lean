@@ -238,10 +238,10 @@ end PrimeNeZeroCondition_21
 
 open PrimeNeZeroCondition_21 ArithmeticAllDegreesFormCondition_15 in
 theorem limLam_2 : PrimeNeZeroCondition_21 := by
-  intro lim uniformMordellCountSharpEqRoot linkInProof_5 hz linkInProof_6 p _ _ W _ D S U lam m hU hI ok ι Ω κ X φ hφ link O h g s i w hs hi0Impl
+  intro lim argumentInProof_166 linkInProof_5 hz linkInProof_6 p _ _ W _ D S U lam m hU hI ok ι Ω κ X φ hφ link O h g s i w hs hi0Impl
       hw0 hwi hg0 hH
     algebraMapInProof_147 hvar hfix
-  obtain ⟨u, hu, huw⟩ := uniformMordellCountSharpEqRoot p m w
+  obtain ⟨u, hu, huw⟩ := argumentInProof_166 p m w
   have encodeBound : ∀ l ∈ u, l.1 0 = 0 ∧ l.1 i = 0 ∧ g.1 l.1 0 = 0 ∧ g.1 l.1 i = 0 ∧
       moveVar h (isHomogeneousIdentity ι l.1) = isHomogeneousIdentity ι (g.1 l.1) := fun l hl => by
     obtain ⟨k, hk, c, hc⟩ := hu l hl

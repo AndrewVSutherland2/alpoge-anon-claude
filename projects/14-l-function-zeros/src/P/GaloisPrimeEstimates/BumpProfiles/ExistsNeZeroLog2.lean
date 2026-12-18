@@ -80,7 +80,7 @@ theorem PairMemDomUpperData.existsNeZeroLog (c₀ : ℕ) : ∃ c : ℕ, ∀ (w :
         hZImpl (P : ℕ) (fun i => ((toNNRealSubmodule i : ℕ) : ℤ))
                  (fun v => l.toNNReal • w.indicatorIdentity P U fun ω => e₁ ω + ((toNNRealSubmodule v : ℕ) : ZMod (P : ℕ)) * e₂ ω) 6 =
           w.resInProof_8 P hZeroGe_3 (fun ω => e₁ ω + 6 * e₂ ω) ⊞₂ w.resInProof_8 P γ₂ (fun ω => e₁ ω + 2 * e₂ ω) :=
-    fun P hP' => w.zModEqRes (hP P hP').1 (w.fueterPolyaConjectureStatement.1 P) hη hLe_61 hl (hP P hP').2 measurableSetInProof_34 extInProof hIccMembership
+    fun P hP' => w.zModEqRes (hP P hP').1 (w.window_spec.1 P) hη hLe_61 hl (hP P hP').2 measurableSetInProof_34 extInProof hIccMembership
   choose! hZeroGe_3 γ₂ hγ using eReal_10
   classical
   set f : Nat.Primes → ℝ → ℝ≥0 := fun P => if P ∈ ω.S then (fun μ => aevalEqRange (P : ℕ) (hZeroGe_3 P) μ / l.toNNReal) else 0
@@ -90,7 +90,7 @@ theorem PairMemDomUpperData.existsNeZeroLog (c₀ : ℕ) : ∃ c : ℕ, ∀ (w :
   have hMeasurableEqBy : ∀ P : Nat.Primes, ∀ γ : ℝ → ℝ≥0, Measurable γ → Measurable (aevalEqRange (P : ℕ) γ) := by
     intro P γ measurableInProof_42
     unfold aevalEqRange
-    rw [w.fueterPolyaConjectureStatement.1 P]
+    rw [w.window_spec.1 P]
     exact measurableInProof_42.indicator measurableSet_Ioo
   have hPrimes : ∀ P : Nat.Primes, ∀ γ : ℝ → ℝ≥0, (∀ μ, (γ μ : ℝ) ≤ 3 * l) → ∀ μ,
       ((aevalEqRange (P : ℕ) γ μ / l.toNNReal : ℝ≥0) : ℝ) ≤ 3 := by
@@ -131,7 +131,7 @@ theorem PairMemDomUpperData.existsNeZeroLog (c₀ : ℕ) : ∃ c : ℕ, ∀ (w :
   have hf : ∀ P ∈ ω.S, ∀ μ, f P μ - (2 - η / 2).toNNReal = (η * maxMin_2 η (μ / l)).toNNReal := by
     intro P hP' μ
     simp only [hfdefImpl, hP', if_true]
-    exact toNNRealEqMaxMin (w.fueterPolyaConjectureStatement.1 P) hη hLe_61 hl (hP P hP').2 (hγ P hP').2.2.2.2.1 μ
+    exact toNNRealEqMaxMin (w.window_spec.1 P) hη hLe_61 hl (hP P hP').2 (hγ P hP').2.2.2.2.1 μ
   refine ⟨f, hfm, hfb, hf, ?_⟩
   have hMulBound_31 : ∀ P : Nat.Primes, ∀ γ : ℝ → ℝ≥0, Measurable γ → (∀ μ, (γ μ : ℝ) ≤ 3 * l) →
       IsBoundedWeight (P : ℕ) γ ∧ IsBoundedWeight (P : ℕ) (aevalEqRange (P : ℕ) γ) := by
@@ -167,8 +167,8 @@ theorem PairMemDomUpperData.existsNeZeroLog (c₀ : ℕ) : ∃ c : ℕ, ∀ (w :
     have hSupportEqSumLeCardNsmul : IsUniformLocal (fun ω => e₁ ω + 6 * e₂ ω) := by simpa using hln P e₁ e₂ 6 he
     have primrecGtUnpair : IsUniformLocal (fun ω => e₁ ω + 2 * e₂ ω) := by simpa using hln P e₁ e₂ 2 he
     simp only [hfdefImpl, hgdef, hP', if_true]
-    rw [boxIdentity, w.toNNRealIdentity_7 (hP P hP').1 (w.fueterPolyaConjectureStatement.1 P) hAlgebraMapNeZero mulVecAddMulVecSmul hHP_9 hSupportEqSumLeCardNsmul,
-      w.toNNRealIdentity_7 (hP P hP').1 (w.fueterPolyaConjectureStatement.1 P) hAlgebraMapNeZero p2 hHP_10 primrecGtUnpair]
+    rw [boxIdentity, w.toNNRealIdentity_7 (hP P hP').1 (w.window_spec.1 P) hAlgebraMapNeZero mulVecAddMulVecSmul hHP_9 hSupportEqSumLeCardNsmul,
+      w.toNNRealIdentity_7 (hP P hP').1 (w.window_spec.1 P) hAlgebraMapNeZero p2 hHP_10 primrecGtUnpair]
     exact hPolynomialMembership e₁ e₂ he
   have hPowEqLeTrans_48 : L ^ c₂ ≤ S := le_trans (pow_le_pow_right₀ (by linarith) (by omega)) hLc
   have pairInProof_27 := hc₂ w ω S G L l η q₁ qYImpl U X Y f g hreg hL hSLImpl hPL hPowEqLeTrans_48 hBallMembership toBlocksInProof_2 hPowLeG_3 hPInProof_5 hPInProof_4 hη hLe_61 hl hP hPowEqBy_11
@@ -195,7 +195,7 @@ theorem PairMemDomUpperData.existsNeZeroLog (c₀ : ℕ) : ∃ c : ℕ, ∀ (w :
     rw [e1] at h1
     exact h1
   have hV₂ : Loc (lieLeNorm (mvPolynomialPolynomial_2 X fun ω => 2 * lieLeNorm Y ω)) :=
-    hXY.1.rootSharpMordellConjecture fun ω ω' e => by
+    hXY.1.of_isDeterminedBy fun ω ω' e => by
       simp only [pairVariables, Prod.mk.injEq] at e
       simp [mvPolynomialPolynomial_2, lieLeNorm, e.1, e.2]
   have hS1 : (1 : ℝ) ≤ S := by linarith

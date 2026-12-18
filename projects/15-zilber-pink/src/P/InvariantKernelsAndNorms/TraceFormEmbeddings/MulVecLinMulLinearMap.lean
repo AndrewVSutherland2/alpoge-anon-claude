@@ -51,7 +51,7 @@ def sublatticeSub (D : Dt) : Subalgebra ℚ (FlipCondition D.n ℚ) := Subalgebr
 theorem integralBound : ω ∈ sublatticeSub D ↔ ω ∈ TrdegOverCondition_2 D := Set.forall_mem_range.trans (forall_congr' fun _ => eq_comm)
 theorem coeffMemW (a : A ∈ TrdegOverCondition_2 D) (b : B ∈ TrdegOverCondition_2 D) : A * B ∈ TrdegOverCondition_2 D := integralBound.1 (mul_mem (integralBound.2 a) (integralBound.2 b))
 theorem computableGtSub (a : A ∈ TrdegOverCondition_2 D) (b : B ∈ TrdegOverCondition_2 D) : A - B ∈ TrdegOverCondition_2 D := integralBound.1 (sub_mem (integralBound.2 a) (integralBound.2 b))
-theorem coneImpl : 1 ∈ TrdegOverCondition_2 D := integralBound.1 (one_mem _)
+theorem one_mem_commutant : 1 ∈ TrdegOverCondition_2 D := integralBound.1 (one_mem _)
 theorem continuousLinearMapProj {V : CoeffConstantZeroCondition D.n} (h : ∀ w ∈ V, (∀ x ∈ V, w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0) → w = 0) : ∃ π : FlipCondition D.n ℚ, (∀ z, π *ᵥ z ∈ V) ∧
     (∀ z ∈ V, π *ᵥ z = z) ∧ ∀ A A' : FlipCondition D.n ℚ, Aᵀ * isKillingDistinct D.L ℚ = isKillingDistinct D.L ℚ * A' → (∀ z ∈ V, A *ᵥ z ∈ V ∧ A' *ᵥ z ∈ V) → A * π = π * A := by
   choose b b1Impl b2Impl using fun i => subEqZero_6 V h (Pi.single i 1)

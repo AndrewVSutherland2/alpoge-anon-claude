@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ComapSubmodule
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Comap
 import P.Framework.GaussianModelRealization.PlanarTensorFamilies.TagKroneckerMap
 import P.Framework.GaussianModelRealization.PlanarTensorFamilies.AddIdentity
 

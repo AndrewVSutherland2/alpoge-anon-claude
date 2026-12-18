@@ -1,5 +1,5 @@
 module
-public import P.ThetaNullHeights.SiegelMatrices.ComapSubmodule
+public import P.ThetaNullHeights.SiegelMatrices.Comap
 public import P.ThetaIntegralModels.UniformCechExactness.LinearOrderIsEmptyCondition
 
 @[expose] public section

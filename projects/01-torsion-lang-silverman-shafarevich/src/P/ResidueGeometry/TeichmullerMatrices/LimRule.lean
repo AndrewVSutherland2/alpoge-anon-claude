@@ -7,11 +7,11 @@ open Arithmetic.AllDegreesForm
 
 theorem frameRule (mul : MatrixCondition_24) (congr : MatrixCondition_21) (fderivEqAdd : MatrixTransvectionCondition) (sc : SubfieldMatrixCondition)
     (fin : MatrixDetCondition_9) : LamCondition_3 := by
-  intro uniformMordellCountSharpEqRoot frame p _ _ W n ζ ξ κ hn hp ex rule
+  intro argumentInProof_166 frame p _ _ W n ζ ξ κ hn hp ex rule
   refine fin frame p W n ζ ξ κ hn hp ex rule ?_
   intro B _ _ g hg
   have hm := mul p W n ζ ξ κ hn hp ex rule (B := B)
-  exact (uniformMordellCountSharpEqRoot p n B (fun g => MatrixAlgCondition ξ g) (fun a b c hab => fderivEqAdd p W n ζ ξ κ hn hp ex rule a b c hab)
+  exact (argumentInProof_166 p n B (fun g => MatrixAlgCondition ξ g) (fun a b c hab => fderivEqAdd p W n ζ ξ κ hn hp ex rule a b c hab)
     (fun a t => sc p W n ζ ξ κ hn hp ex rule a t) hm.1 hm.2
     (fun g h hgh hg => congr p W n ζ ξ κ hn hp ex rule g h hgh hg)).2 g hg
 

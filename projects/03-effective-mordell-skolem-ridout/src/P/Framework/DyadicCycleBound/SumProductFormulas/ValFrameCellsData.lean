@@ -63,7 +63,7 @@ private lemma ValFrameCellsData.valEqSubmodule (hψ : 𝓛.InjectiveInlCondition
     (hB : ∀ j, ArgCondition (p.s + card 𝓛.subalgebraValuationSubring) p.α (submoduleInProof_39 j)) :
     ∃ U : (zMod 𝓛.T → 𝓛.valuationSubringInProof → F) → submoduleInProof_3, @subalgebraInProof_7 Val.aevalEqZero_2 _ _ y U ∧ ∀ PrImpl : GoodCardBoundSubmoduleSrcData 𝓛 x, ∃ δ : matrixInProof_398 𝓛, ∀ xl ofRealMulVec,
       comapBoundZeroLeOneLe frameInProof.H 1 (rangeIdentity_5 h * U (valuationSubringInProof_27 δ xl ofRealMulVec)) = adjoinEqTop (xl = ofRealMulVec) / 2 +
-        comapBoundZeroLeOneLe frameInProof.H r (rangeIdentity_5 h * PrImpl.natDegreeIdentity (uniformMordellCountSharpEqRoot δ) (fun j z a b => submoduleInProof_39 j (algebraicIndependentAlgebraic z a b)) xl ofRealMulVec) := by
+        comapBoundZeroLeOneLe frameInProof.H r (rangeIdentity_5 h * PrImpl.natDegreeIdentity (fiberVector δ) (fun j z a b => submoduleInProof_39 j (algebraicIndependentAlgebraic z a b)) xl ofRealMulVec) := by
   have hCellsIdentity := (inrGt_6 hψ hn n.cells n.powerSeries n.traceEnd n.x1 n.x2Impl submoduleInProof_39 hB).mono n.size le_rfl fun _ _ => rfl
   obtain ⟨Ψ, hΨ, hvalImpl⟩ := valEqFinsupp (by rw [n.hr]; omega) (n.H0.trans n.hh) (n.H2.trans n.H0.symm) n.Hw n.w1Impl
     (by have := n.b2Impl; omega) (valSubalgebraGt n.ok n.b1Impl n.b2Impl hCellsIdentity)
@@ -88,7 +88,7 @@ private lemma ValFrameCellsData.split {E : (𝓛.submoduleInProof_38 → F) → 
         (comapBoundZeroLeOneLe frameInProof.H (1 + k₀) (∑ z, L z * ∑ κ, adjoinEqTop (PrImpl.good κ) * (PrImpl.cardBound_3 κ).val E (𝓛.submoduleInProof_127 z))))
     (δ : matrixInProof_398 𝓛) (xl ofRealMulVec : 𝓛.subringMvPolynomial) :
     CoreCondition (2 * k₀ / 2 ^ frameInProof.s) (comapBoundZeroLeOneLe frameInProof.H 1 (rangeIdentity_5 h * U (valuationSubringInProof_27 δ xl ofRealMulVec))) (comapBoundZeroLeOneLe frameInProof.H (1 + k₀)
-      (rangeIdentity_5 h * PrImpl.natDegreeIdentity (uniformMordellCountSharpEqRoot δ) (fun _ z a b => 𝓛.oneLeValuation (submoduleInProof_98 E) z * adjoinEqTop (a = b)) xl ofRealMulVec)) := by
+      (rangeIdentity_5 h * PrImpl.natDegreeIdentity (fiberVector δ) (fun _ z a b => 𝓛.oneLeValuation (submoduleInProof_98 E) z * adjoinEqTop (a = b)) xl ofRealMulVec)) := by
   have h1 := H (fun z => adjoinEqTop (z = valuationSubringInProof_27 δ xl ofRealMulVec) * rangeIdentity_5 h) (fun z => (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (rangeIdentity_29 h)) (by
     rw [Fintype.sum_eq_single (valuationSubringInProof_27 δ xl ofRealMulVec) fun z hz => by simp [hz]]
     simpa using powBoundInProof_145 (rangeIdentityLePow frameInProof.valuePos_26 h) n.c1)
@@ -134,14 +134,14 @@ theorem midCells {𝓛 : MatrixSubmoduleSrcData} {V : Val} {frameInProof : Frame
     mulLePow_22 (powBoundInProof_145 (hmid j z).1 (by omega)) (SignTypeExactsCondition.adjoinEqTop _)
   have hMidIdentity_2 : ∀ j z (a b : zMod 𝓛.T → 𝓛.subalgebraValuationSubring → F), CoeffSupportCondition 0 (1 + k₀ + j.1 * k₁ + k₁) (mid j z * adjoinEqTop (a = b)) :=
     fun j z a b => (hmid j z).2.mul (SignTypeExactsCondition.adjoinEqTop _).epImpl
-  have hFrameGtIdentity := frameGt_3 PrImpl (uniformMordellCountSharpEqRoot δ) h (r := r) (fun j => frameGtMul (hIsWeightedHomogeneousGtOne j)) (by omega) (by omega)
+  have hFrameGtIdentity := frameGt_3 PrImpl (fiberVector δ) h (r := r) (fun j => frameGtMul (hIsWeightedHomogeneousGtOne j)) (by omega) (by omega)
     (fun j z a b => (submoduleInProof_273 (fun z => (hE z).2) z).mul (SignTypeExactsCondition.adjoinEqTop _).epImpl) hMidIdentity_2
     (fun j z a b => mulLePow_22 (powBoundInProof_145 (submoduleLeCard_2 (fun z => (hE z).1) z) (by omega)) (SignTypeExactsCondition.adjoinEqTop _))
     (fun j z a b => powBoundInProof_145 (hFrameIdentity_18 j z a b) (by omega)) (by omega) hΓ hS n.hAddLeC
-  have pure := coreConditionFrame PrImpl (uniformMordellCountSharpEqRoot δ) h (i := 1 + k₀ + (𝓛.H + 1) * k₁) (by omega)
+  have pure := coreConditionFrame PrImpl (fiberVector δ) h (i := 1 + k₀ + (𝓛.H + 1) * k₁) (by omega)
     (fun j z a b => (hMidIdentity_2 j z a b).mono le_rfl (by have := hj j k₁; omega)) hFrameIdentity_18 (by omega) hΓ hS
     (by rw [n.H1]; omega)
-  have hFrameGtIdentity_2 := frameGt_3 PrImpl (uniformMordellCountSharpEqRoot δ) h (r := r) (fun j => submoduleInProof_706 j ((𝓛.H + 3) * (g + m₃)) (by omega)) (by omega)
+  have hFrameGtIdentity_2 := frameGt_3 PrImpl (fiberVector δ) h (r := r) (fun j => submoduleInProof_706 j ((𝓛.H + 3) * (g + m₃)) (by omega)) (by omega)
     hr.ge (fun j z a b => (hMidIdentity_2 j z a b).mono le_rfl (by have := hj j k₁; omega)) (fun j z a b => (hNatDegreeLeN_3 j _).2) hFrameIdentity_18
     (fun j z a b => powBoundInProof_145 (hNatDegreeLeN_3 j _).1 (by omega)) (by omega) hΓ hS le_rfl
   rw [← hr] at hFrameGtIdentity_2

@@ -78,7 +78,7 @@ theorem nodupEqExp {N : ℕ} {J : Fin N → Finset MixedAlphabetIndex} (hJImpl :
     · simp only [List.map_nil, List.foldr_nil, L2Filtration.stepEqBot]
       split_ifs
       · have h0 : (SubmoduleSystem.Sub.comap (0 : Matrix Unit Unit ℚ) (⊥ : w.A.M.Sub Unit) : w.A.M.Sub Unit) = ⊤ :=
-          SubmoduleSystem.Sub.comapSubmoduleEqTop _
+          SubmoduleSystem.Sub.comapEqTop _
         exact h0 ▸ SubmoduleSystem.GeneratedBy.comap (0 : Matrix Unit Unit ℚ) (SubmoduleSystem.GeneratedBy.bot Unit)
       · exact SubmoduleSystem.GeneratedBy.bot Unit
     · simp only [List.map_nil, List.foldr_nil, List.prod_nil]

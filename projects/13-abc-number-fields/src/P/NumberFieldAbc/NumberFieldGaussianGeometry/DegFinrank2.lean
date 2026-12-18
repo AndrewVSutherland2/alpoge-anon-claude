@@ -54,7 +54,7 @@ def degFinrank (d : ArakelovDegree A) (he : ReprExpCondition e) : NumberFieldDeg
   summable t S hS := StableProdCongrApplyTheory.summableFinrankNe parInProof_2 d t S hS
   nonpos S hS := div_nonpos_of_nonpos_of_nonneg (d.nonpos _ (wordInProof_2 parInProof_2 e hS)) (by positivity)
   directSumSubmodules S S' hS hS' := by
-    rw [directSumSubmodulesEqEquiv_2, d.reindex _ _ (ArithmeticGaussianGeometry.submoduleSystemDirectSumSubmodules (wordInProof_2 parInProof_2 e hS) (wordInProof_2 parInProof_2 e hS')),
+    rw [directSumEqEquiv_2, d.reindex _ _ (ArithmeticGaussianGeometry.submoduleSystemDirectSumSubmodules (wordInProof_2 parInProof_2 e hS) (wordInProof_2 parInProof_2 e hS')),
       d.directSum _ _ (wordInProof_2 parInProof_2 e hS) (wordInProof_2 parInProof_2 e hS'), add_div]
   reindex f S hS := by
     rw [matrixEqProdCongr, d.reindex _ _ (wordInProof_2 parInProof_2 e hS)]

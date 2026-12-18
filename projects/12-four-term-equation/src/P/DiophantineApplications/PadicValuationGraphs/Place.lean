@@ -2,7 +2,7 @@ import P.DiophantineApplications.PadicValuationGraphs.Complex
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Classical Arithmetic.FourTermSeventhPowers Polynomial IntermediateField
+open Classical Arithmetic.ValuationComplexes Polynomial IntermediateField
 
 section
 variable {p : ℕ} (K : Type) {F : Type} [Field K] [Field F] [Algebra K F]
@@ -69,7 +69,7 @@ structure submoduleInProof_22 (D : Derivation K F F) (z : F) (c : K) where
   norm : ∀ a ρ (t : K), logLeNatAbs (v a ρ (ι t)) = Real.log ‖t‖
   algebraicIndependentIdentity : ∀ a ρ, IntegralIdentityLogCondition c a ρ → ∀ P : K[X],
     v a ρ (aeval ((z - ι a) / ι ρ) P) = P.support.sup fun n => v a ρ (ι (P.coeff n))
-  statement_eq_proof_type : ∀ a ρ b σ, IntegralIdentityLogCondition c a ρ → IntegralIdentityLogCondition c b σ → ‖ρ‖ = ‖σ‖ → ‖a - b‖ ≤ ‖ρ‖ → v a ρ = v b σ
+  v_eq_of_same_disc : ∀ a ρ b σ, IntegralIdentityLogCondition c a ρ → IntegralIdentityLogCondition c b σ → ‖ρ‖ = ‖σ‖ → ‖a - b‖ ≤ ‖ρ‖ → v a ρ = v b σ
   place : ∀ a, subalgebraInProof c a → PlaceImpl K (u a) ∧ primrecSucc (u a (z - ι a)) = 1
   split : ∀ g, g ≠ 0 → ∃ P Q : K[X], (∀ a ρ, IntegralIdentityLogCondition c a ρ → v a ρ (g * aeval z Q / aeval z P - 1) < 1) ∧
     ∀ a, subalgebraInProof c a → ∃ t : K, ‖t‖ < 1 ∧ u a (g * aeval z Q / aeval z P - 1 - ι t) < 1
@@ -83,7 +83,7 @@ structure EtaleCoordinates (D : Derivation K F F) (z : F) (c : K) extends submod
   coeffEqSupport : ∀ a (t : K), δ a (ι t) = ι (t * l t)
   compat : ∀ a b ρ, IntegralIdentityLogCondition c a ρ → IntegralIdentityLogCondition c b ρ → ‖a - b‖ ≤ ‖ρ‖ →
     ∃ φ : F, ∀ g, v a ρ (δ b g - δ a g - φ * D g) ≤ v a ρ p * v a ρ g
-  fueterPolyaConjectureStatement : ∀ a b g, subalgebraInProof c b → u b g ≤ 1 → u b (δ a g) ≤ 1
+  map_le_one : ∀ a b g, subalgebraInProof c b → u b g ≤ 1 → u b (δ a g) ≤ 1
   centre : ∀ a g, subalgebraInProof c a → u a (δ a g) ≤ u a g ∧ ∀ t : K, t ≠ 0 → u a (g - ι t) < 1 →
     ∃ t' : K, u a (δ a g - ι t') < 1 ∧ ‖t' - t * l t‖ ≤ ‖(p : K)‖ * ‖t‖
 

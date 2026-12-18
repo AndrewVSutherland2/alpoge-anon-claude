@@ -6,7 +6,7 @@ noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open Matrix Complex SiegelModularVarieties OptimalSubvarieties
 open MvPolynomial (aeval)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower Le)
+open SiegelOptimalBounds (IsLarge iteratedTower Le)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht tendstoGtAtTop_2 derivLogDeriv hasDerivAtGtEval)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition
 open MixedSiegelBounds.H (MatrixPosDefCondition_4)
@@ -154,7 +154,7 @@ theorem use [NumberField k] (h : D.SubringLamCondition N) {γ ν : Type} [Fintyp
   change decreasingByInProof (2⁻¹ : k) + ∑ i, decreasingByInProof (κ i) + 1 ≤ _
   rw [← ThetaGaloisOrbits.AffineHeightSubfieldCondition.logIdentity_2, Nat.cast_ofNat]
   linarith
-theorem heightLogHeight [NumberField k] (hN : ContainsSpecialLinearImpl N) {β : Type} [Fintype β] (c : Fintype.card β ≤ N) {Y : ℝ} (ContainsSpecialLinearPtsCondition : 0 ≤ Y) {y : β → k}
+theorem heightLogHeight [NumberField k] (hN : IsLarge N) {β : Type} [Fintype β] (c : Fintype.card β ≤ N) {Y : ℝ} (ContainsSpecialLinearPtsCondition : 0 ≤ Y) {y : β → k}
     (h : ∀ i, decreasingByInProof (y i) ≤ iteratedTower 8 N * Y) : ht y ≤ iteratedTower 9 N * Y := by
   rw [ThetaGaloisOrbits.AffineHeightSubfieldCondition.logIdentity_2]
   refine (Finset.sum_le_card_nsmul _ _ _ fun i _ => h i).trans ?_
@@ -193,7 +193,7 @@ theorem subgroupInProof_5 : AddSubgroupRowCondition := by
   simp only [map_neg, map_sum, map_mul, map_intCast, MvPolynomial.aeval_rename]
   rfl
 
-theorem uniformBoundsArtinLSeries : ArtinLSeriesImpl := by
+theorem exists_small_tangent_vector_or_basis : ArtinLSeriesImpl := by
   classical
   intro g r M k _ X α γ _ _ _ D N κ h hκ W Y submoduleInProof_24 matrixInProof_26 fr hY
   obtain ⟨c1, c2, -⟩ := h.cardBound_263

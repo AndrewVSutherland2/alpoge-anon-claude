@@ -14,7 +14,7 @@ open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPol
 def trueInProof_2 {X : Prop} {α β : Type} {γ : β → Type} {P : α → ∀ b, γ b → Prop} (_ : X → ∃ a b c, P a b c) := P
 variable (S : EvenAevalIdentityValuationData) (D : Dt) (n b : ℕ)
 
-def ContainsSpecialLinearFactorial : Prop := ∀ n R, ContainsSpecialLinearImpl R → n ≤ R → ∃ c ≤ A 9 R, addBoundEvalGt n c
+def ContainsSpecialLinearFactorial : Prop := ∀ n R, IsLarge R → n ≤ R → ∃ c ≤ A 9 R, addBoundEvalGt n c
 def FactorialPrimeCondition : Prop := ∀ n, valuationLePow (fun h : SpecialClosureComplexity.SubmoduleSpanCondition_20 => h n) (n.factorial * (n + 1) ^ (n + 1)).factorial
 def PrimeSubMembershipCondition : Prop := ∀ D : Dt, valuationLePow (fun h => SpecialClosureComplexity.NeZeroOfFiniteExistsIsGreatestOfTheory.existsMvPolynomialTotalDegree_2 h D) (2 * D.n ^ 2)
 def PrimeSubMembershipCondition_2 : Prop := ∀ (D : Dt) (r₀ : ℕ) [Fact r₀.Prime], ∀ γ ∈ D.subMembership 3, ∀ y, MulFinTwoEtaFinTwoTheory.subringInProof_5 D r₀ y → MulFinTwoEtaFinTwoTheory.subringInProof_5 D r₀ (arithmeticAction γ y)

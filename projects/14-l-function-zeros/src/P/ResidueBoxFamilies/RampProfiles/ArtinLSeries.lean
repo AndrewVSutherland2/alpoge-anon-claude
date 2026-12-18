@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.RampProfiles.OrderReductionHypotheses2
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.MulBound
 
 @[expose] public section
@@ -82,9 +82,9 @@ theorem artinLSeries_58 {w : PairMemDomUpperData} {sc : UltrafilterTendstoAtTopR
 
 theorem famGtCard_2 {w : PairMemDomUpperData} {σ : Type} [Fintype σ] [DecidableEq σ] {Γ : σ → Type} [∀ α, Fintype (Γ α)]
     (c : ℝ≥0) {F G : ∀ α, FamImpl w (Γ α)} {e : σ → ℝ} (h : ∀ α, CondSuccCondition (FamImpl.smul c (F α)) (G α) (e α)) :
-    CondSuccCondition (FamImpl.smul c (FamImpl.productSubmodules F)) (FamImpl.productSubmodules G) (Real.sqrt (∑ α, e α ^ 2)) := by
+    CondSuccCondition (FamImpl.smul c (FamImpl.pi F)) (FamImpl.pi G) (Real.sqrt (∑ α, e α ^ 2)) := by
   intro X hX
-  have h2 := CondSuccCondition.productSubmodules h X hX
+  have h2 := CondSuccCondition.pi h X hX
   change dist (FamImpl.spanUniv_5 (fun α => FamImpl.smul c (F α)) X) (FamImpl.spanUniv_5 G X) ≤ _ at h2
   change dist (c • FamImpl.spanUniv_5 F X) (FamImpl.spanUniv_5 G X) ≤ _
   unfold FamImpl.spanUniv_5 at h2 ⊢

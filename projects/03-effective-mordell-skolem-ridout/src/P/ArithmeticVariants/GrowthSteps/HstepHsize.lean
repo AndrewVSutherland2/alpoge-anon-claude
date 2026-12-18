@@ -110,7 +110,7 @@ theorem totalDegreeIdentity_6 {γ ι S : Type} {s : ℕ} [CommRing S] (c : γ �
   rw [← key]
   ring
 
-theorem hstepHsize_4 (hJImpl : NumberFieldRelativeInequalityAt_3) (hS : NumberFieldRelativeInequalityAt_5) (hP : MvPolynomialCardCondition_29) : HeightTransferCondition_2 := by
+theorem hstepHsize_4 (hJImpl : NumberFieldEtalePointTangentFrames_3) (hS : NumberFieldEtalePointTangentFrames_5) (hP : MvPolynomialCardCondition_29) : HeightTransferCondition_2 := by
   intro injectiveAlgebraMap_25 a G G' hstepImpl diteEqLeftOfEqTrue numInProof_6 leMaxRight hInv σ _ _ r 𝓛 g x V A ρ ha hρ hsize isIntegralInProof_181 t
   let z₀ : Arithmetic.V.PointImpl ℚ ℚ := ⟨⊤, (⊤ : Subring ℚ).subtype⟩
   have hvalImpl : z₀.val ∘ 𝓛.c = 𝓛.c := funext fun k => by simp [Arithmetic.V.PointImpl.val, z₀]

@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 import P.EllipticTranscendence.IsogenyEstimates.TaylorExpansion
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncToAffine
@@ -235,7 +235,7 @@ theorem finrankFinrankPos_44 : FrCondition_2 := by
   have hM : (1 : ℝ) ≤ (Core.coreInProof_2 k : ℝ) := by
     have : 1 ≤ Core.coreInProof_2 k := Nat.one_le_pow _ _ (by omega)
     exact_mod_cast this
-  have hH : fr.H = affineHeightImpl fr.lam + 1 := rfl
+  have hH : fr.H = absoluteLogHeight fr.lam + 1 := rfl
   have hh := AbsLogHeightAbsMulHeightTheory_2.affineHeightNonneg fr.lam
   have hK0 : fr.lamDivMem ≠ 0 := fun h => CoeIsUnitTheory.lamNeZero_3 fr (congrArg Subtype.val h)
   have hK1 : fr.lamDivMem ≠ 1 := fun h => CoeIsUnitTheory.lamNeOne fr (congrArg Subtype.val h)
@@ -243,11 +243,11 @@ theorem finrankFinrankPos_44 : FrCondition_2 := by
   have h00Impl : analyticAtInProof ≠ 0 := fun h => hK0 (congrArg Subtype.val h)
   have h01Impl : analyticAtInProof ≠ 1 := fun h => hK1 (congrArg Subtype.val h)
   have hAlgebraMapBound_8 := hU (intermediateFieldInProof_16 fr.lamDivMem) analyticAtInProof h00Impl h01Impl
-  have listHeightLog : affineHeightImpl analyticAtInProof = affineHeightImpl fr.lam := by
+  have listHeightLog : absoluteLogHeight analyticAtInProof = absoluteLogHeight fr.lam := by
     have a := coreInProof_30 (intermediateFieldInProof_16 fr.lamDivMem) (intermediateFieldAlgebraicClosure W) (algebraMap (intermediateFieldInProof_16 fr.lamDivMem) (intermediateFieldAlgebraicClosure W)) analyticAtInProof
     have b := coreInProof_30 (intermediateFieldAlgebraicClosure W) (AlgebraicClosure K) (algebraMap (intermediateFieldAlgebraicClosure W) (AlgebraicClosure K)) fr.lamDivMem
-    have a' : affineHeightImpl fr.lamDivMem = affineHeightImpl analyticAtInProof := a
-    have b' : affineHeightImpl fr.lam = affineHeightImpl fr.lamDivMem := b
+    have a' : absoluteLogHeight fr.lamDivMem = absoluteLogHeight analyticAtInProof := a
+    have b' : absoluteLogHeight fr.lam = absoluteLogHeight fr.lamDivMem := b
     exact (b'.trans a').symm
   rw [listHeightLog] at hAlgebraMapBound_8
   have hn0Impl : 1 ≤ Module.finrank ℚ (intermediateFieldInProof_16 fr.lamDivMem) := Module.finrank_pos
@@ -308,9 +308,9 @@ theorem finrankFinrankPos_44 : FrCondition_2 := by
     have hValueNonneg_54 : logFinrank_8 (intermediateFieldInProof_16 fr.lamDivMem) analyticAtInProof ≤ (d' : ℝ) * logFinrank_8 (intermediateFieldAlgebraicClosure W) fr.lamDivMem := by nlinarith
     have key := CoeIsUnitTheory.addLeMul_24 (A * (n0 : ℝ) ^ B) d' k (Core.coreInProof_2 k) ((N : ℝ) ^ (-(1 / 6 : ℝ)))
       (Real.log (2 * N)) (Real.log (6 * N)) (logFinrank_8 (intermediateFieldAlgebraicClosure W) fr.lamDivMem) (logFinrank_8 (intermediateFieldInProof_16 fr.lamDivMem) analyticAtInProof)
-      (logNumberField_2 (intermediateFieldInProof_16 fr.lamDivMem)) (affineHeightImpl fr.lam) (by positivity) (by linarith) hPowBound_85 hk' hM (by positivity) hMulLeOne_8 hl2Impl hLe_127
+      (logNumberField_2 (intermediateFieldInProof_16 fr.lamDivMem)) (absoluteLogHeight fr.lam) (by positivity) (by linarith) hPowBound_85 hk' hM (by positivity) hMulLeOne_8 hl2Impl hLe_127
       hOneBound_36 hh hR hValueNonneg_54 hFibIdentity_2 h hAlgebraMapBound_8
-    have : 0 ≤ affineHeightImpl fr.lam + 1 := by linarith
+    have : 0 ≤ absoluteLogHeight fr.lam + 1 := by linarith
     linarith
 
 theorem hscalarInProof_6 : NumberFieldWeierstrassCurveCondition_41 → G.NumberFieldFinrankCondition_97 → G.NumberFieldLogFinrankCondition_3 → G.subfieldInProof_13 → hscalarImpl :=

@@ -54,7 +54,7 @@ theorem castNonnegLtOfLeOfLt {ρ ν d : ℕ} {G S L l : ℝ} (hG : 0 < G) (hl : 
   have := le_of_mul_le_mul_left (h1.trans (h2.trans h3)) hpos
   linarith
 
-theorem binaryPolynomial_10 : ThetaFunctions.B1Impl → ThetaFunctions.B2Impl → ThetaFunctions.MatrixDetCondition → BinaryPolynomialImpl → IsNoetherianRingIsAlgebraicCondition := by
+theorem binaryPolynomial_10 : ThetaFunctions.B1Impl → ThetaFunctions.B2Impl → ThetaFunctions.MatrixDetCondition → DetLiouvilleBound → IsNoetherianRingIsAlgebraicCondition := by
   intro hB1 hB2 frameInProof_3 hP2 K _ _ T G R C _ _ _ _ _ _ s S₀ w n ν d ρ π Φ η ε y hCardIdentity_4 hw hν hd hη hε hFinrankIdentity hγ hZImpl hP differentiableOnEqExp
   classical
   haveI : Nonempty R := ⟨y 0⟩

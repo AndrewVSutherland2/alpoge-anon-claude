@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.LatticePeriodicFunctions.Base
-import P.EffectiveAbelianVarieties.LatticePeriodicFunctions.ScalarColumnImage
+import P.EffectiveAbelianVarieties.LatticePeriodicFunctions.MulVecEqSumSmulColumn
 set_option autoImplicit false
 
 theorem CanonicalHeights.P.canonicalHeights_5 : CanonicalHeights.AddSubgroupMatrixCondition_4 := fun _ _ _ k h i => by

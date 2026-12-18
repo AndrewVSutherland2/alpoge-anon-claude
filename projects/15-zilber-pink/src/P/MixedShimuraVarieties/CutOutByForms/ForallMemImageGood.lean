@@ -11,7 +11,7 @@ open SiegelModularVarieties MvPolynomial Finset MixedSiegelBounds SiegelOptimalB
 theorem morSubalgebraEndGt {A κ : Type} {θ : A → κ → ℂ} {w ω : ℕ} {W : Set A} (h : subringMvPowerSeries θ w ω W) : MvPolynomialUnivCondition θ w ω W := fun c =>
   let ⟨_, P, p1, p2, ⟨⟨k, k1Impl, k2Impl⟩, p3Impl⟩, primrecGtPair⟩ := h c; ⟨P, p2, ⟨⟨k, k1Impl.trans (Nat.cast_le.1 p1), k2Impl⟩, p3Impl⟩, primrecGtPair⟩
 
-theorem top (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (l : submoduleFrame) (g r M : ℕ) (lm : matrixInProof_25 g M) : submoduleInProof_32 M (detEqUniv g r) := by
+theorem top (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (l : submoduleFrame) (g r M : ℕ) (lm : matrixInProof_25 g M) : submoduleInProof_32 M (detEqUniv g r) := by
   obtain ⟨τ, hτ⟩ := (l1 g).2.2.2
   obtain ⟨𝔭, -, h⟩ := (l.extInProof_3 g r).2.1
   obtain ⟨a, b, -⟩ := h _ ((l.extInProof_8 g r).2.1 τ hτ 0 0 Matrix.isSymm_zero).1
@@ -21,7 +21,7 @@ theorem top (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (l : su
   exact (Set.Subset.antisymm (fun _ m => (e.le m).1) fun p m => ⟨1, one_mem _, p, m, (hAddIdentity_13.arithmeticActionEqLinearMap l2Impl p).symm⟩ :
     fixedFieldMemIcc (subgroupInProof_5 g r M) (detEqUniv g r) = detEqUniv g r) ▸ s
 
-theorem traceIdentity_3 (fx : subgroupRingAut) (l1 : coefficientNormImpl) (l : submoduleFrame) (minpolyIdentity : OptimalSubvarieties.CharZeroCardCondition) : SubringContainsSpecialLinear_4 := by
+theorem traceIdentity_3 (fx : subgroupRingAut) (l1 : ComplexStructureFacts) (l : submoduleFrame) (minpolyIdentity : OptimalSubvarieties.CharZeroCardCondition) : SubringContainsSpecialLinear_4 := by
   rintro g r M b f lv hb hn hd f1 pairIdentity mulIdentity_5 δ V ⟨𝒢, g1, hV⟩
   obtain ⟨⟨𝒯, hM⟩, -⟩ := minpolyIdentity g r M _ _ lv.good
   have hE := A.cardInProof_33 fx hM (top l1 fx.coeffX l g r M lv) (Nat.add_le_add_right hn 2) (A.MvPolynomialUnivCondition.mono hd (Nat.le_add_right b 2))
@@ -36,7 +36,7 @@ theorem traceIdentity_3 (fx : subgroupRingAut) (l1 : coefficientNormImpl) (l : s
   have u := ackBound hb hn hLogEqLogNatCastNonneg_3 f2 (b2Impl.trans (Nat.le_add_left _ δ))
   have b0Impl : 65536 ≤ b := hb
   have sY : ∀ W, NcardUnivCondition M V W → W ⊆ detEqUniv g r := fun W h τ t => (hV.le (h.2.1 t)).1
-  choose! q q1Impl q2Impl q3Impl using fun W (h : NcardUnivCondition M V W) => coneImpl fx hM e h.1
+  choose! q q1Impl q2Impl q3Impl using fun W (h : NcardUnivCondition M V W) => exists_isPrime_vanishingIdeal fx hM e h.1
   have one : ∀ {d p} G, G ∉ p → G.totalDegree ≤ f (E 1 d) → 1 ≤ d → (∀ W, NcardUnivCondition M V W → p < q W → G ∈ q W) →
       ∃ Fs : Finset (MvPolynomial (Fin n) ℂ), Fs.card ≤ f (E 1 d) ∧ (∀ F ∈ Fs, ModularOptimalSubvarieties.subringInProof_3 ((⊤ : IntermediateField ℚ ℂ) : Set ℂ) (f (E 1 d))
         Finset.univ F ∧ F ∉ p) ∧ ∀ r ∈ q '' {W | NcardUnivCondition M V W}, p < r → ∃ F ∈ Fs, F ∈ r := fun {d p} G a1 a2 a3 a4Impl =>
@@ -99,7 +99,7 @@ theorem evalRoot {A κ κ' : Type} {θ : A → κ → ℂ} {θ' : A → κ' → 
     {W : Set A} (d : MvPolynomialUnivCondition θ' w ω W) : MvPolynomialUnivCondition θ w ω W := fun c =>
   let ⟨P, a, b, z⟩ := d (e.symm ∘ c)
   ⟨P, a, b, fun p m => (congrArg (eval · P) (_root_.funext fun i => by simp [h])).trans (z p m)⟩
-theorem existsGoodMatrixGt (l : submoduleFrame) (b : MvPolynomialSubringCondition_2) {g r M R : ℕ} (lm : matrixInProof_25 g M) (hAckBound : ContainsSpecialLinearImpl R) (finiteTypeEqSpec : repEqTop g r M R) :
+theorem existsGoodMatrixGt (l : submoduleFrame) (b : MvPolynomialSubringCondition_2) {g r M R : ℕ} (lm : matrixInProof_25 g M) (hAckBound : IsLarge R) (finiteTypeEqSpec : repEqTop g r M R) :
     ∃ (D : distLeAdd g r M ⊥) (e : Fin D.n ≃ elimAddCases g r M), MatrixPosCardBitsData D (E 1 R) ∧ ∀ T i, D.θ T i = co M T (e i) := by
   obtain ⟨⟨𝒯, hM⟩, -⟩ := b.conjInProof_5 g r M _ _ lm.good
   obtain ⟨D, e, d1, d2⟩ := MixedSiegelBounds.BaseSubalgebraCondition.matrixGt_7 l.extInProof_3 (b.extInProof_2 g r M _ _ lm.good) hM
@@ -129,7 +129,7 @@ theorem box (σ : Type) [Fintype σ] (Z : ℕ) : ∃ s : Finset (MvPolynomial σ
   rw [Set.ncard_coe_finset, Fintype.card_piFinset, prod_const, card_univ, Fintype.card_fun, Fintype.card_fin, Int.card_Icc]
   exact Nat.pow_le_pow_left (Int.toNat_le.2 (by push_cast; omega)) _
 
-theorem powBoundInProof_1328 {R w : ℕ} (hAckBound : ContainsSpecialLinearImpl R) (hw : w ≤ R) :
+theorem powBoundInProof_1328 {R w : ℕ} (hAckBound : IsLarge R) (hw : w ≤ R) :
     (R + R * (w + 2)) * (2 ^ R + 1 + 2 ^ R) ^ (R + 1) ^ (w + 2) ≤ E 1 R := by
   have a : ∀ i, Le i R R := fun _ => Le.subInProof_2 le_rfl
   have c : ∀ i, Le (i + 1) R (w + 2) := fun _ => Le.add (.subInProof_2 hw) .ackBound
@@ -138,10 +138,10 @@ theorem powBoundInProof_1328 {R w : ℕ} (hAckBound : ContainsSpecialLinearImpl 
     ((((d 0).add (Le.ackBound (a := 1))).add (d 1)).pow (((a 1).add (Le.ackBound (a := 1))).pow (c 1)))
   exact integralBoundEqMin hAckBound h.mono
 
-theorem subringInProof_8 (l : submoduleFrame) (b : MvPolynomialSubringCondition_2) (p2 : IntegralClosureBounds.BinaryPolynomialImpl) : IdealMvPolynomialCondition := by
+theorem subringInProof_8 (l : submoduleFrame) (b : MvPolynomialSubringCondition_2) (p2 : IntegralClosureBounds.GrowthBoundOfCoeffBound) : IdealMvPolynomialCondition := by
   intro z g M lv lm r w R finiteTypeEqSpec hw
   classical
-  have hAckBound : ContainsSpecialLinearImpl R := (lv.arithmeticAllDegreesForm_3.E 95).mono finiteTypeEqSpec.1
+  have hAckBound : IsLarge R := (lv.arithmeticAllDegreesForm_3.E 95).mono finiteTypeEqSpec.1
   obtain ⟨D, e, mulEqCard, d2⟩ := existsGoodMatrixGt l b lm hAckBound finiteTypeEqSpec
   obtain ⟨s₀, s1, s2⟩ := box (Fin (w + 2)) R
   obtain ⟨s, s3Impl, s4Impl⟩ : ∃ s : Finset (MvPolynomial (Fin (w + 2)) ℤ), s.card ≤ s₀.card ∧

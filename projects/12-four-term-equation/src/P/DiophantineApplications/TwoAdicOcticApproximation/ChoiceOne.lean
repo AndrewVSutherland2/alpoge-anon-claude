@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.Spec
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 def UnivGcdCondition_22 : Prop := ∀ c : Fin 4 → ℤ, (∀ i, c i ≠ 0) →
   {y : Fin 4 → ℤ | Finset.univ.gcd y = 1 ∧ ∑ i, c i * y i ^ 8 = 0 ∧ (∀ i, y i ≠ 0) ∧

@@ -14,7 +14,7 @@ open ArithmeticProofFramework.ZerosVariant
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {D : Type} [Fintype D] [DecidableEq D]
   {b : Module.Basis D ℤ (𝓞 L)} {c : ℝ} (G : BasisPrimesNeZeroData b c)
@@ -34,7 +34,7 @@ def submoduleInProof_266 (k : ℕ) (v : MixedSampleSpace → 𝓞 L) : Option (F
 def submoduleInProof_253 (c₀ : ℤ) (k : ℕ) (v : MixedSampleSpace → 𝓞 L) : Option (Fin k ⊕ Fin (G.n - k)) → MixedSampleSpace → 𝓞 L :=
   fun α => α.elim v fun β => G.submoduleInProof_97 c₀ k (G.inlInr_16 k (some β))
 
-theorem submoduleIdentity_26 (hR : ZeroFreeHalfPlane.Field.QuantitativeImpl.PrimesCardCondition L) : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (p₀ : valuationSubringInProof L)
+theorem submoduleIdentity_26 (hR : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PrimesCardCondition L) : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (p₀ : valuationSubringInProof L)
     (τ₀ τ₁ : L ≃ₐ[ℚ] L) (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof)
     (C : MvPolynomialReflMoveIntegerCases g sc.n G.n τ₀ τ₁ (((G.q₀ : ℕ) : ℝ) * (1 - 1 / sc.T))) (G₀ e₀ ε₀ : ℝ),
     G.SignIdentityWittVectorCondition w c sc g p₀ τ₀ τ₁ G₀ e₀ ε₀ → ∀ k < G.n,

@@ -1,6 +1,6 @@
 import P.TranscendenceValuations.AckermannDegreeBounds.UncurryTotalDegree
 import P.TranscendenceValuations.AckermannDegreeBounds.NatDegreeEqPolynomial
-import P.TranscendenceValuations.AckermannDegreeBounds.BinaryPolynomial
+import P.TranscendenceValuations.AckermannDegreeBounds.PolyFraction
 set_option autoImplicit false
 
 namespace SmallPointsDescent.LeOfAddLeRightLeOfAddLeLeftTheory
@@ -124,7 +124,7 @@ theorem boundedDegreePolynomial {p : Polynomial ℤ} {n : ℕ} (h : Bounded g P)
   rw [Polynomial.aeval_eq_sum_range' (Nat.lt_succ_of_le d)]
   exact powIdentity_2 _ fun i l => (smul_eq_C_mul (P ^ i) (p.coeff i)).symm ▸ powBoundCastInjective (boundedDegreeMvPolynomial_6 (c i)) (boundedDegreeRename_2 (equivPerm_5 h i) (Nat.mul_le_mul_left _ (by omega)))
 end
-theorem evalIdentity (g : ℕ) : ∃ E : ℕ → ℕ, E (T 4 g) ≤ T 18 g ∧ PointsImpl.MvPolynomialCardCondition_8 E := by
+theorem evalIdentity (g : ℕ) : ∃ E : ℕ → ℕ, E (T 4 g) ≤ T 18 g ∧ ExplicitTowerBounds.MvPolynomialCardCondition_8 E := by
   refine ⟨_, ?_, adjoinRootMaximalIdeal⟩
   refine cMFieldProperties 14 4 ?_
   generalize T 4 g = R

@@ -7,7 +7,7 @@ public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.EvalDistinctIdentity
 public import P.BinaryFormInterpolation.BinaryFormHeights.SubSupportMonomialCondition
-public import P.GaloisGeometryBaseChange.BaseChangeData.ToRealLePrimes
+public import P.GaloisGeometryBaseChange.BaseChangeData.DirectSumIdentity9
 
 @[expose] public section
 
@@ -88,7 +88,7 @@ theorem supportMonomialEqSum (U : κ → h.W.M.Sub Unit) (hU : ∀ j, h.W.IsStep
     h.onePoint (BinaryForms.piSubspace U) = ∑ j, h.onePoint (U j) :=
   OptionEquivSumPUnitIffTrueTheory.supportMonomialEqSum h U hU
 
-theorem matrixLeComapSubmodule (S : h.W.M.Sub (κ ⊕ κ')) (hS : h.W.IsStepGenerated S) :
+theorem matrixLeComap (S : h.W.M.Sub (κ ⊕ κ')) (hS : h.W.IsStepGenerated S) :
     h.onePoint S + h.A.globalImageDefect (idealMemAdjoin h.ω (toidealMvPowerSeries (projLeftMatrix κ κ'))) (h.e (κ ⊕ κ') S) / Fintype.card h.D -
         Fintype.card (κ ⊕ κ') * Real.log 2 ≤
       h.onePoint (S.comap ((inclRightMatrix κ κ').map (Int.castRingHom L))) +
@@ -112,7 +112,7 @@ theorem matrixLeComapSubmodule (S : h.W.M.Sub (κ ⊕ κ')) (hS : h.W.IsStepGene
   have key := h.deg.cut T hT
   have e1 : h.deg.deg T = h.deg.deg (h.e (κ ⊕ κ') S) := h.deg.reindex σ _ hw
   have isPreconnectedInProof_12 : T = (h.e (κ ⊕ κ') S).comap (reindexMatrix ℚ σ.symm) :=
-    SubmoduleSystem.Sub.comapSubmoduleIdentity (hpq σ) (by simpa using hpq σ.symm) _
+    SubmoduleSystem.Sub.comapIdentity (hpq σ) (by simpa using hpq σ.symm) _
   have e2 : h.A.globalImageDefect (projLeftMatrix (κ × h.D) (κ' × h.D)) T = h.A.globalImageDefect (idealMemAdjoin h.ω (toidealMvPowerSeries (projLeftMatrix κ κ'))) (h.e (κ ⊕ κ') S) := by
     rw [matrixIdentity_539 h.ω κ κ', ← WordSumSumSumCommTheory.submatrixIdentity_10 σ (Equiv.refl _)]
     congr 1
@@ -197,7 +197,7 @@ theorem submoduleBound_9 (submoduleInProof_19 : h.W.M.Sub κ') (lamInProof_78 : 
         (Fintype.card κ + 2 * Fintype.card κ' : ℕ) * Real.log (Fintype.card h.D)) := by
     rw [show Fintype.card κ * Fintype.card h.D + 2 * (Fintype.card κ' * Fintype.card h.D) =
       (Fintype.card κ + 2 * Fintype.card κ') * Fintype.card h.D by ring, h.cardIdentity_112]
-  have key := RedDisjointEmptyLeftTheory.evalDistinctLeComapSubmodule (t := idealMemAdjoin h.ω t) (d := h.deg) (ν := ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv h.A) hw hN ht' ∅
+  have key := RedDisjointEmptyLeftTheory.evalDistinctLeComap (t := idealMemAdjoin h.ω t) (d := h.deg) (ν := ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv h.A) hw hN ht' ∅
     (Finset.disjoint_empty_left _)
   simp only [h.deg.trivEqDeg, RedDisjointEmptyLeftTheory.powLeAdd, Finset.sum_empty, ArithmeticGaussianGeometry.rationalImage, ArithmeticGaussianGeometry.directSumSubspace,
     Fintype.card_prod] at key himgImpl
@@ -225,8 +225,8 @@ theorem logLeSubmodule_3 (submoduleInProof_19 : h.W.M.Sub κ') (lamInProof_78 : 
         (Fintype.card κ + 2 * Fintype.card κ' : ℕ) * Real.log (Fintype.card h.D)) := by
     rw [show Fintype.card κ * Fintype.card h.D + 2 * (Fintype.card κ' * Fintype.card h.D) =
       (Fintype.card κ + 2 * Fintype.card κ') * Fintype.card h.D by ring, h.cardIdentity_112]
-  have algebraMapInProof_149 := h.deg.nonpos _ (ArithmeticGaussianGeometry.comapSubmoduleSub (intMatrixCast ℚ (idealMemAdjoin h.ω t)) hw)
-  have key := RedDisjointEmptyLeftTheory.evalDistinctLeComapSubmodule (t := idealMemAdjoin h.ω t) (d := h.deg) (ν := ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv h.A) hw hN ht' s
+  have algebraMapInProof_149 := h.deg.nonpos _ (ArithmeticGaussianGeometry.comapSub (intMatrixCast ℚ (idealMemAdjoin h.ω t)) hw)
+  have key := RedDisjointEmptyLeftTheory.evalDistinctLeComap (t := idealMemAdjoin h.ω t) (d := h.deg) (ν := ArithmeticGaussianGeometry.CharZeroInjectiveCondition.triv h.A) hw hN ht' s
     (Finset.disjoint_empty_right _)
   simp only [h.deg.trivEqDeg, RedDisjointEmptyLeftTheory.powLeAdd, ArithmeticGaussianGeometry.rationalImage, ArithmeticGaussianGeometry.directSumSubspace, Fintype.card_prod] at key himgImpl
   rw [hm] at key

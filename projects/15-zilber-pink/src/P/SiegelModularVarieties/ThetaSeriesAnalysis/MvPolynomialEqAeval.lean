@@ -50,7 +50,7 @@ theorem cardCondition_17 : CardCondition_2 := by
   intro I _ _ L L' c b r μ _ _ _ G G' Ω ψ hb hc h hL hr hμ monoMvPolynomial hGt_22 instLogDetMax bG addSubmonoidInProof_15 valuationLePow hE κ _ _ n e S H P h1 h2 h3 hH hP
   classical
   have a := primrecGtPair (hb.trans h1)
-  have factorialBound : ModularRelationBounds.ContainsSpecialLinearImpl (2 ^ S) := Nat.pow_le_pow_right (n := 2) two_pos (hb.trans h1)
+  have factorialBound : ModularRelationBounds.IsLarge (2 ^ S) := Nat.pow_le_pow_right (n := 2) two_pos (hb.trans h1)
   have e1 : ModularRelationBounds.iteratedTower (c + 4) S = ModularRelationBounds.iteratedTower (c + 2 + 1) (2 ^ S) := (ModularRelationBounds.addIdentity_19 (c + 3) 1 S).symm
   generalize 2 ^ S = y at a factorialBound e1
   have s : S * (S * (S * 2)) + S * S + 4 * S ≤ y := by

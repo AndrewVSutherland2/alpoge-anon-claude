@@ -20,15 +20,15 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 namespace IsGaloisScTheory
 
-theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb →
     ∃ z : subalgebraInProof.w.W.M.F, subalgebraInProof.w.IsRat z (R.Z ^ 2) (subalgebraInProof.I * subalgebraInProof.h / 4) ∧ dist z (subalgebraInProof_116 R X) ≤ subalgebraInProof.x ^ (-12 : ℝ) := by
   intro β₀ A a K₀ Q cH
   obtain ⟨c₁, h₁⟩ := E'EqCeilMonoTheory.gamPrimitiveElementConstant_5 hH β₀ A a K₀ Q cH
-  refine ⟨c₁, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨x₁, hx₁⟩ := h₁ gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B
+  refine ⟨c₁, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨x₁, hx₁⟩ := h₁ gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B
   refine ⟨max x₁ (max 1 (40 * (2 * |(a + 12) * (cH : ℝ) + 10 * (a + 8)| + 5))),
     fun subalgebraInProof R hx X Xb hJU => ?_⟩
   haveI := subalgebraInProof.neZeroInProof
@@ -97,7 +97,7 @@ theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl
   set B₁ : ℝ := subalgebraInProof.h * subalgebraInProof.x ^ (-(10 * a + 70)) with hB₁
   set e₀ : ℝ := subalgebraInProof.x ^ (-(2 * a + 20)) with he₀
   have hSubalgebraIdentity_40 : R.Z ^ 100 ≤ subalgebraInProof.h :=
-    le_trans (pow_le_pow_right₀ hZ1 (by omega : 100 ≤ 10 * (gam_2 + primitiveElementConstantImpl) + 100)) R.hGamLeSubalgebra
+    le_trans (pow_le_pow_right₀ hZ1 (by omega : 100 ≤ 10 * (gam_2 + argumentInProof_152) + 100)) R.hGamLeSubalgebra
   have listHeightLog : 0 ≤ subalgebraInProof.h := le_trans (pow_nonneg (by linarith) _) hSubalgebraIdentity_40
   have hLieSubalgebraIdentity : 16 * R.Z ^ 4 ≤ subalgebraInProof.h := by
     have hPowEqLeTrans_36 : (16 : ℝ) ≤ R.Z ^ 96 := le_trans (by linarith) (le_self_pow₀ hZ1 (by norm_num))
@@ -183,7 +183,7 @@ theorem expIdentityLeSubalgebra_2 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl
   obtain ⟨⟨z, hz, hDistStrictBound⟩, -⟩ := subalgebraInProof.w.spanGtDist (Finset.univ : Finset (Fin subalgebraInProof.I × Fin R.evalIdentity_12))
     (N := subalgebraInProof.I * R.evalIdentity_12 + 1) (by simp) (Nat.le_add_left 1 _)
     (fun bi => R.ℛ.fractionRingAlgebraMap (logInProof_24 subalgebraInProof.a₀ (R.S (.inr bi))) subalgebraInProof.q (X (.inr bi))) (fun _ => 1) subalgebraInProof.sc.ω
-    subalgebraInProof.isDedekindDomainNeIsIntegral.thinInProof.2.1 (R₀ := R₁) (B₀ := B₁) (e₀ := e₀) (e₁ := e₁) (S := S)
+    subalgebraInProof.scales.thinInProof.2.1 (R₀ := R₁) (B₀ := B₁) (e₀ := e₀) (e₁ := e₁) (S := S)
     (fun i _ => (hcol i).1) (fun i _ => (hcol i).2) (fun _ _ => le_rfl) hR1
     (mul_nonneg listHeightLog (Real.rpow_nonneg hx0.le _)) he0 hRpowLeOneOfOneLeOfNonposIdentity he₁ hSdef hΛ
   refine ⟨z, ⟨hz.fin, hz.mean, hz.range.mono (hPowEqLeRfl.trans (le_self_pow₀ hZ1 (by norm_num))), hz.ht.trans hH⟩, ?_⟩

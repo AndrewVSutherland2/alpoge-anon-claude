@@ -313,7 +313,7 @@ theorem dvdOfMulRightDvdDvdOfMulLeftDvdMap_2 : MvPolynomialTopCondition_8 → Mv
   obtain ⟨i₀, hi⟩ := Function.ne_iff.1 H.1
   obtain ⟨-, s₀, s0, hs⟩ := is _ (mvPolynomialPolynomial_3 h hy) _ (mvPolynomialPolynomial_3 h' hy') φ B _ Λ (by positivity) i i1Impl H
   obtain ⟨⟨-, t₁, t0, ht⟩, -, t₂, hZeroLtOneDistinct, ht'⟩ := prodEvalIdentity ((B + 2) ^ K) (Nat.pow_le_pow_right (by omega) e1)
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   have x2Impl : (2 : ℝ) ≤ B + 2 := by linarith
   have x1 : ∀ k, (B : ℝ) ≤ (B + 2) ^ (k + 1) := fun k => le_trans (by linarith) (le_self_pow₀ (by linarith) k.add_one_ne_zero)
   have powBoundInProof_2 : ∀ k, ((B : ℝ) + B + 2) ^ k ≤ (B + 2) ^ (2 * k) := fun k =>
@@ -333,7 +333,7 @@ theorem dvdOfMulRightDvdDvdOfMulLeftDvdMap_2 : MvPolynomialTopCondition_8 → Mv
   have a3 := ht' (.inl ⟨γ.1 * P.1.submatrix id I', fun j =>
     ((congrArg _ (cardIdentityCast γ.1 (P.1ᵀ (I' j)))).trans (arithmeticActionIdentity_56 a y _)).trans_le (w j)⟩)
   have a4Impl := ht' (.inr ⟨F * δ⁻¹.1.submatrix id I, fun j => by
-    convert (i3Impl _).trans ((mulLePow_12 x2Impl (pow_le_pow_left₀ constantZeroImpl (by linarith) 3) (v j) (abs_nonneg _)).trans (powBoundInProof_8 _ e2)) using 3 <;>
+    convert (i3Impl _).trans ((mulLePow_12 x2Impl (pow_le_pow_left₀ argumentInProof_141 (by linarith) 3) (v j) (abs_nonneg _)).trans (powBoundInProof_8 _ e2)) using 3 <;>
       simp only [matrixInProof_33, mul_apply, mulVec, dotProduct, Int.cast_sum, Int.cast_mul, funext_iff, map_apply, transpose_apply,
         submatrix_apply, id, implies_true]⟩)
   have ackBound_2 : mulIdentity_5 D B₀ (arithmeticAction γ y) (γ.1 * P.1.submatrix id I') * D.castGt (adjoinEqA D γ) y = mulIdentity_5 D B₀ y (P.1.submatrix id I') := by

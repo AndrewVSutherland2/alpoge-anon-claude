@@ -2,7 +2,7 @@ module
 
 public import P.Framework.GaussianModelRealization.GaussianModels.ValueNonneg
 public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.Reindex
-import P.Framework.GaussianModelRealization.GaussianModels.UnivInductionOnGt
+import P.Framework.GaussianModelRealization.GaussianModels.ColumnImageBound4
 
 @[expose] public section
 
@@ -24,10 +24,10 @@ theorem relIdentity_36 {r : CardMonoCondition (PartitionPath BinaryIndex) (Parti
   let k₀ : Tag {y : PartitionPath BinaryIndex // y.IsNonnegativeFiltration} := ⟨⟨PartitionPath.zero, (aevalIff_10 ∅).1⟩, 0⟩
   have steps := BotSupEqIntegrableOnExpMulIicTheory.univInductionOnGt v fun i => (ρ.pull val val).readGt (ρ.pull existsMatrixFull existsMatrixFull) k₀
     (fun y => ⟨aevalIffEvalIff (x i) y, unfoldExacts (hx i) y⟩) 0 (b i)
-  have statement_eq_proof_type := PreorderSubMonotoneTagData.SubInfinitePlaceBasicTagCases.idealIdentity_5 (c := 1) (fun b a m => (h.move (val ∘ b) (val ∘ a) m g (fun k => (b k).c.2)
+  have argumentInProof_159 := PreorderSubMonotoneTagData.SubInfinitePlaceBasicTagCases.idealIdentity_5 (c := 1) (fun b a m => (h.move (val ∘ b) (val ∘ a) m g (fun k => (b k).c.2)
     (fun i => (a i).c.2) hg).trans (one_mul _).symm) steps (BotSupEqIntegrableOnExpMulIicTheory.basicEmptyGt k₀)
-  rw [ENNReal.coe_one, one_mul] at statement_eq_proof_type
-  refine Eq.trans ?_ statement_eq_proof_type
+  rw [ENNReal.coe_one, one_mul] at argumentInProof_159
+  refine Eq.trans ?_ argumentInProof_159
   change _ = ρ.M.rel ((detNeZero_2 v fun i => ρ.aevalEqRange ⟨PartitionPath.zero.move g, 0⟩ (fun y => (aevalIffEvalIff (x i) y).move g) 0 (b i)) ⊔
     pow σ (ρ.K ⟨PartitionPath.zero.move g, 0⟩)) (pow σ (ρ.K ⟨PartitionPath.zero.move g, 0⟩))
   simp only [aevalIffIdentity_2, ← moveIdentity_19]

@@ -10,7 +10,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LeMulOfOneLeLeftMinTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeMulOfOneLeLeftMinTheory
 open ZeroFreeHalfPlane.InvAntiLeMulOfOneLeRightTheory
 
 theorem powBoundInProof_534 {T P Q D U H : ℝ} {cS : ℕ} (hT : 100 ≤ T) (hP : P ≤ T ^ 3)
@@ -280,4 +280,4 @@ theorem algebraMapBound_5 {T β Λ d algebraMapInProof : ℝ} {ch cS N : ℕ} (h
   have : 2 * ((N : ℝ) * (T ^ ch + 2)) ≤ 2 * (N * (T ^ (ch + 2) + 2)) := by gcongr
   exact this.trans univPiFinset
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LeMulOfOneLeLeftMinTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeMulOfOneLeLeftMinTheory

@@ -32,13 +32,13 @@ theorem finrankIdentity_5 (u : Eq P Q) (g) : Eq (P.finrankIdentity g) (Q.finrank
 theorem coprimeOneLeftCoprimeMatrix {γ : memPts D.n} (g : γ ∈ D.subMembership 3) (u : Q.y = arithmeticAction γ P.y) (v : Q.a = matrixInProof_10 p (algebraMapIffMul γ) * P.a) (w : Q.E * idealEqFinrank (algebraMapIffMul γ) = P.E) :
     Eq P Q := ⟨1, Nat.coprime_one_left p, _, subMembershipAddIff g, u.trans (arithmeticActionMulIdentity _ _).symm, v, w⟩
 theorem coprimeMatrixIntegrableGt (u : Eq P Q) (o : P.SubringLamCondition) : Q.SubringLamCondition := ⟨(coprimeMatrix u).integrableGt o.1, (coprimeMatrix u).adjugateEqDet o.2⟩
-theorem relativeInequalityAt {x E} (m : c ∈ e.𝒜 3) (u : Eq P ⟨y, a, h * E⟩) (k : a ∈ existsSingle D p 3) (o : c.subringInProof_3 x y E) : RelativeInequalityAt P c x h :=
+theorem presentedInChart_of_eq {x E} (m : c ∈ e.𝒜 3) (u : Eq P ⟨y, a, h * E⟩) (k : a ∈ existsSingle D p 3) (o : c.subringInProof_3 x y E) : PresentedInChart P c x h :=
   ⟨m, coprimeMatrixIntegrableGt (mulIdentityAdjoinIff u) ⟨subringMatrix_2 o, k.1⟩, _, u, k, E, o, rfl⟩
-theorem mulMemExistsSingle_2 {x} (u : RelativeInequalityAt P c x h) : ∃ y a E, Eq P ⟨y, a, h * E⟩ ∧ a ∈ existsSingle D p 3 ∧ c.subringInProof_3 x y E := by
+theorem mulMemExistsSingle_2 {x} (u : PresentedInChart P c x h) : ∃ y a E, Eq P ⟨y, a, h * E⟩ ∧ a ∈ existsSingle D p 3 ∧ c.subringInProof_3 x y E := by
   obtain ⟨-, -, ⟨y, a, F⟩, u, k, E, o, rfl⟩ := u
   exact ⟨y, a, E, u, k, o⟩
-theorem relativeInequalityAtIff {x} (u : RelativeInequalityAt P c x h) (v : Eq P Q) : RelativeInequalityAt Q c x h :=
-  let ⟨_, _, _, w, k, o⟩ := mulMemExistsSingle_2 u; relativeInequalityAt u.1 (mulLeftMulIdentity (mulIdentityAdjoinIff v) w) k o
+theorem presentedInChartIff {x} (u : PresentedInChart P c x h) (v : Eq P Q) : PresentedInChart Q c x h :=
+  let ⟨_, _, _, w, k, o⟩ := mulMemExistsSingle_2 u; presentedInChart_of_eq u.1 (mulLeftMulIdentity (mulIdentityAdjoinIff v) w) k o
 theorem polynomialIdentityEqIdeal (u : SubmoduleSubalgebraMonoConditionData P.y P.a y a) (v : SubmoduleSubalgebraMonoConditionData Q.y Q.a y' a') (k : a ∈ existsSingle D p 3) (r : intermediateFieldFrame e y a y' a') : KillingFormToSubmoduleCondition P Q :=
   let ⟨_, u⟩ := aevalIdentity_288 u; let ⟨_, v⟩ := aevalIdentity_288 v; ⟨_, _, u, v, k, r⟩
 theorem subIff_9 {R : Type} [CommRing R] {x x' : R →+* e.w.V} : (∀ f, e.v.ν (x' f - x f).1 < 1) ↔ rangeIoiDivisorsImage_2 x x' :=
@@ -64,26 +64,26 @@ theorem coprimeMatrix_3 (n : modularFormCard D p) (r : KillingFormToSubmoduleCon
   obtain ⟨_, _, u, k⟩ := n _ (mulMemSubgroupZMod j.1 g) P'.y
   obtain ⟨_, _, v, k'⟩ := n _ (mulMemSubgroupZMod (intermediateFieldFrame.isNonarchimedeanFactorial h3 r j).1 g) Q'.y
   exact polynomialIdentityEqIdeal (((coprimeMatrix s).existsDetNatAbs η).trans u) (((coprimeMatrix t).existsDetNatAbs η).trans v) k (intermediateFieldFrame.existsDetNatAbs h3 r j u v k k')
-theorem existsRelativeInequalityAt_3 (n : modularFormCard D p) {x E} (m : c ∈ e.𝒜 3) (u : Eq P ⟨y, a, h * E⟩) (g : a ∈ subgroupZMod D p) (o : c.subringInProof_3 x y E) :
-    ∃ c' x' h', RelativeInequalityAt P c' x' h' := by
+theorem existsPresentedInChart_3 (n : modularFormCard D p) {x E} (m : c ∈ e.𝒜 3) (u : Eq P ⟨y, a, h * E⟩) (g : a ∈ subgroupZMod D p) (o : c.subringInProof_3 x y E) :
+    ∃ c' x' h', PresentedInChart P c' x' h' := by
   obtain ⟨_, _, ⟨d, α, cd, v, rfl, rfl⟩, k⟩ := n a g y
   obtain ⟨c', m', x', E', o'⟩ := evalEqFderiv (e.valuationLePow d α y v (subringMatrix_2 o))
   obtain ⟨j, -, -, w⟩ := (yMembershipSubringMatrix h3 m m' cd v o o').symm
-  exact ⟨c', x', h * j.map _, relativeInequalityAt m' (mulLeftMulIdentity u ⟨d, cd, α, v, rfl, rfl, by
+  exact ⟨c', x', h * j.map _, presentedInChart_of_eq m' (mulLeftMulIdentity u ⟨d, cd, α, v, rfl, rfl, by
     rw [Matrix.mul_assoc, Matrix.mul_assoc, ← w]⟩) k o'⟩
-theorem existsRelativeInequalityAt_2 {x x'} (u : RelativeInequalityAt P c x h) (n : rangeIoiDivisorsImage_2 x x') (h') : ∃ Q, KillingFormToSubmoduleCondition P Q ∧ RelativeInequalityAt Q c x' h' := by
+theorem existsPresentedInChart_2 {x x'} (u : PresentedInChart P c x h) (n : rangeIoiDivisorsImage_2 x x') (h') : ∃ Q, KillingFormToSubmoduleCondition P Q ∧ PresentedInChart Q c x' h' := by
   obtain ⟨y, a, E, w, k, o⟩ := mulMemExistsSingle_2 u
   obtain ⟨y', E', o'⟩ := e.matrixInProof_50.all c u.1 x'
   obtain ⟨a', r⟩ := existsCoprimeTower h3 (aMemSpectrum o o' n) k
-  exact ⟨⟨y', a', h' * E'⟩, polynomialIdentityEqIdeal (coprimeMatrix w) SubmoduleSubalgebraMonoConditionData.reflImpl k r, relativeInequalityAt u.1 coprimeOneLeftAdjoinIff (r.isNonarchimedeanFactorial h3 k) o'⟩
-theorem existsXH {x x'} (u : RelativeInequalityAt P c x h) (r : KillingFormToSubmoduleCondition P Q) (v : RelativeInequalityAt Q c' x' h') : ∃ x'' h'', RelativeInequalityAt Q c x'' h'' ∧ rangeIoiDivisorsImage_2 x x'' := by
+  exact ⟨⟨y', a', h' * E'⟩, polynomialIdentityEqIdeal (coprimeMatrix w) SubmoduleSubalgebraMonoConditionData.reflImpl k r, presentedInChart_of_eq u.1 coprimeOneLeftAdjoinIff (r.isNonarchimedeanFactorial h3 k) o'⟩
+theorem existsXH {x x'} (u : PresentedInChart P c x h) (r : KillingFormToSubmoduleCondition P Q) (v : PresentedInChart Q c' x' h') : ∃ x'' h'', PresentedInChart Q c x'' h'' ∧ rangeIoiDivisorsImage_2 x x'' := by
   obtain ⟨y, a, E, w, k, o⟩ := mulMemExistsSingle_2 u
   obtain ⟨y', a', E', w', k', o'⟩ := mulMemExistsSingle_2 v
   obtain ⟨γ, g, s, -⟩ := mulOneCoprimeMatrix h3 r (coprimeMatrix w) (coprimeMatrix w') k k' 1 one_pos (Nat.coprime_one_left p)
   obtain ⟨x'', E'', finiteIndexInProof_20, n⟩ := existsSubring_2 (subringArithmeticAction g o) s
   obtain ⟨j, -, rfl⟩ := e.matrixInProof_50.withLpEqStar 3 3 c u.1 c' v.1 _ _ _ _ _ _ finiteIndexInProof_20 o'
-  exact ⟨x'', h' * j, relativeInequalityAt u.1 (by rwa [Matrix.mul_assoc]) k' finiteIndexInProof_20, n⟩
-theorem coprimeMatrix_2 {x} (u : RelativeInequalityAt P c x h) (r : KillingFormToSubmoduleCondition P Q) (v : RelativeInequalityAt Q c x h) : Eq P Q := by
+  exact ⟨x'', h' * j, presentedInChart_of_eq u.1 (by rwa [Matrix.mul_assoc]) k' finiteIndexInProof_20, n⟩
+theorem coprimeMatrix_2 {x} (u : PresentedInChart P c x h) (r : KillingFormToSubmoduleCondition P Q) (v : PresentedInChart Q c x h) : Eq P Q := by
   obtain ⟨y, a, E, w, k, o⟩ := mulMemExistsSingle_2 u
   obtain ⟨y', a', E', w', k', o'⟩ := mulMemExistsSingle_2 v
   obtain ⟨γ, g, rfl, rfl⟩ := ((c.fr _ _ _ o).2.2 _ _).1 o'
@@ -149,15 +149,15 @@ theorem polynomialIdentity (grp : AddSubgroupMatrixCondition) (subringEqMul_4 : 
   have h3 : 3 < p := by omega
   have n := subringCover MvPolynomialIdealCondition
   refine ⟨fun P o => ?_, fun P Q => ⟨mulIdentityAdjoinIff, fun r => ⟨powBoundCoprimeMatrix h3 r, fun T t => t.elim (powBoundInProof_82 h3 r) fun t => ?_,
-    fun η => coprimeMatrix_3 h3 n r⟩⟩, fun P c x h u => ⟨fun η g => ?_, fun Q c' x' h' r v => ?_, fun x' t => existsRelativeInequalityAt_2 h3 u (subIff_9.1 t),
+    fun η => coprimeMatrix_3 h3 n r⟩⟩, fun P c x h u => ⟨fun η g => ?_, fun Q c' x' h' r v => ?_, fun x' t => existsPresentedInChart_2 h3 u (subIff_9.1 t),
       fun Q => coprimeMatrix_2 h3 u, fun η g c' x' h' v => ?_⟩⟩
   · obtain ⟨y, a, u, k⟩ := n _ o.2 P.y
     obtain ⟨c, m, x, E, w⟩ := evalEqFderiv (u.integrableGt o.1)
     obtain ⟨F, v⟩ := existsCoprimeOneLeftAdjoinIff (P := (⟨y, a, (1 : FlipCondition e.s.N ℂ) * E⟩ : Pt e)) u
-    have t := relativeInequalityAt m v k w
+    have t := presentedInChart_of_eq m v k w
     refine ⟨polynomialIdentityEqIdeal u u k (intermediateFieldFrame.reflImpl (u.integrableGt o.1)), ⟨F, c, x, t⟩, ?_, fun η => oneIdentity_163 h3 n o⟩
     obtain ⟨x', casesZero⟩ := existsValuationBoundElimBound elimBound valuationEqMinpoly e.toLoc c.t ⟨c.aevalMemSubmodule_2, c.tendstoGtCompletion⟩ c.etaleLam x
-    obtain ⟨Q, ⟨_, _, s, s', j, r⟩, t'⟩ := existsRelativeInequalityAt_2 h3 t casesZero ((1 : FlipCondition e.s.N e.K).map e.K.subtype)
+    obtain ⟨Q, ⟨_, _, s, s', j, r⟩, t'⟩ := existsPresentedInChart_2 h3 t casesZero ((1 : FlipCondition e.s.N e.K).map e.K.subtype)
     obtain ⟨⟨φ, l⟩, ok⟩ := subfieldNat 3 c m
     obtain ⟨-, finrankEqSubmodule, -, natDegreeEqQ, -⟩ := elimBound.2 p e.toLoc
     obtain ⟨⟨G, f, -⟩, wn⟩ := fb ⊤ p e.μ mvPolynomialIsHomogeneous (by omega) (eNNRealLeMul _) _ _ _ (ok φ l).1 _ e.toRingHomSubtype x' finrankEqSubmodule natDegreeEqQ
@@ -172,7 +172,7 @@ theorem polynomialIdentity (grp : AddSubgroupMatrixCondition) (subringEqMul_4 : 
   · obtain ⟨_, _, s, s', j, r⟩ := r
     exact ⟨_, _, s, mulLeftMulIdentity (mulIdentityAdjoinIff t) s', j, r⟩
   · obtain ⟨y, a, E, w, k, o⟩ := mulMemExistsSingle_2 u
-    exact existsRelativeInequalityAt_3 h3 n u.1 (mulAssocFinrankIdentity w η) (mulMemSubgroupZMod k.1 (G2 g)) o
+    exact existsPresentedInChart_3 h3 n u.1 (mulAssocFinrankIdentity w η) (mulMemSubgroupZMod k.1 (G2 g)) o
   · obtain ⟨x'', h'', s, t⟩ := existsXH h3 u r v
     exact ⟨x'', h'', s, subIff_9.2 t⟩
   obtain ⟨y, a, E, w, k, o⟩ := mulMemExistsSingle_2 u

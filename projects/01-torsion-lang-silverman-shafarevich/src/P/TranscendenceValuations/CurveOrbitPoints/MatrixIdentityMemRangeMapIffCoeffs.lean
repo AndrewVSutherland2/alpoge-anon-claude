@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.CurveOrbitPoints.ToIntLinearMapMk
-import P.TranscendenceValuations.CurveOrbitPoints.ProveClosedDistanceConstraints
+import P.TranscendenceValuations.CurveOrbitPoints.ExistsApplyEqOfIsIntegralElem
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 set_option pp.maxSteps 9

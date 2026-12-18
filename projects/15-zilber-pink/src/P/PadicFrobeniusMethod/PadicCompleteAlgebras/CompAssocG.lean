@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.LocalFrobeniusData.SubmoduleSystem
+import P.PadicFrobeniusMethod.LocalFrobeniusData.PIntegralAutomorphism
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.YA
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.LeJacobsonBotPad
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.IsNilpotentExpEqSum
@@ -15,7 +15,7 @@ open Ideal (mem_span_singleton)
 section
 variable {P : ∀ {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime], padicAlgCl D C p → ℕ → Prop}
   {Q : ∀ {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime], padicAlgCl D C p → Prop}
-theorem langSilvermanConjectureCanonical (h : ∀ D C p [Fact p.Prime] (e : padicAlgCl D C p), Top.CastAddCondition D → 3 < p → Q e) : SubgroupTopCondition_2 fun e _ => Q e :=
+theorem largePrimes_of_forall_gt_three (h : ∀ D C p [Fact p.Prime] (e : padicAlgCl D C p), Top.CastAddCondition D → 3 < p → Q e) : SubgroupTopCondition_2 fun e _ => Q e :=
   fun D C _ s => ⟨3, three_pos, fun p _ e _ l => h D C p e s l⟩
 theorem submoduleAbsLeGt (h : SubgroupTopCondition_2 P) (k : SubgroupTopCondition_2 fun e _ => ∀ c, P e c → Q e) : SubgroupTopCondition_2 fun e _ => Q e := fun D C g s =>
   let ⟨c, _, h⟩ := h D C g s
@@ -204,7 +204,7 @@ theorem valueEqZero_259 (h : DenEqvCondition D D d α) {x : MatrixMvPolynomialCo
 theorem mulVecMulVecSubmoduleSystem (h : DenEqvCondition D D d β) (u : DisjointRenamingCondition e.w D α) (v : DisjointRenamingCondition e.w D β) : DisjointRenamingCondition e.w D (α * β) := fun x c => by
   rw [castEqMatrix, ← mulVec_mulVec]
   exact (v x c).trans (u _ (valueEqZero_259 h c))
-theorem sumMemMulMem_3 (h : SubmoduleSystem D p β) : DisjointRenamingCondition e.w D β := by
+theorem sumMemMulMem_3 (h : PIntegralAutomorphism D p β) : DisjointRenamingCondition e.w D β := by
   obtain ⟨d, c, h⟩ := h
   have k : ∀ β, DenEqvCondition D D d β → ∀ x : MatrixMvPolynomialCondition D.n ℂ, (∀ i, x i ∈ e.w.V) → ∀ i, (idealEqFinrank β *ᵥ x) i ∈ e.w.V := fun β h x u i =>
     show ∑ j, idealEqFinrank β i j * x j ∈ e.w.V from sum_mem fun j _ => mul_mem (by

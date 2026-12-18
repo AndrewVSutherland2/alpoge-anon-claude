@@ -16,7 +16,7 @@ structure DerivationPosLastInclusionData {K : Type} [Field K] [Algebra L K] (T :
   genusImpl : genusImpl L K = 0
 
 variable (L Ω F) in
-structure CutOutInWeightImpl where
+structure RationalComponent where
   K : Type
   [field : Field K]
   [alg : Algebra L K]
@@ -29,9 +29,9 @@ structure CutOutInWeightImpl where
   z : F
   τ : PlaceImpl Ω F → Option L
 
-attribute [instance] CutOutInWeightImpl.field CutOutInWeightImpl.alg CutOutInWeightImpl.aevalEqAlgebraMap
+attribute [instance] RationalComponent.field RationalComponent.alg RationalComponent.aevalEqAlgebraMap
 
-abbrev CutOutInWeightImpl.topPos (C : CutOutInWeightImpl L Ω F) : FintFieldAlgRedData L where
+abbrev RationalComponent.topPos (C : RationalComponent L Ω F) : FintFieldAlgRedData L where
   ι := Unit
   K _ := C.K
   X _ := C.X
@@ -41,9 +41,9 @@ abbrev CutOutInWeightImpl.topPos (C : CutOutInWeightImpl L Ω F) : FintFieldAlgR
   fin := by simp
   other _ h := (h rfl).elim
 
-abbrev CutOutInWeightImpl.scaleInProof (C : CutOutInWeightImpl L Ω F) : ValuationRedRedData F C.topPos := ⟨fun _ => C.m, fun _ => C.red, fun _ => C.z⟩
+abbrev RationalComponent.scaleInProof (C : RationalComponent L Ω F) : ValuationRedRedData F C.topPos := ⟨fun _ => C.m, fun _ => C.red, fun _ => C.z⟩
 
-structure SubalgebraEndTopIntIdemData (b : Valuation Ω ℝ≥0) {S : FintFieldAlgRedData L} (M : EtaleCoordinates Ω F S) (β : S.endInProof) (c : Ω) (C : CutOutInWeightImpl L Ω F) : Prop where
+structure SubalgebraEndTopIntIdemData (b : Valuation Ω ℝ≥0) {S : FintFieldAlgRedData L} (M : EtaleCoordinates Ω F S) (β : S.endInProof) (c : Ω) (C : RationalComponent L Ω F) : Prop where
   idealMembership : M.SubmoduleSubmoduleConditionCondition b β c
   mid : M.ParAlgebraMapCondition b β c C.m
   verts : ValuationAlgebraMapInjRedData b C.scaleInProof
@@ -56,28 +56,28 @@ variable (S : FintFieldAlgRedData L)
 
 def RangeBoundTopCondition_5 (E : Finset S.endInProof) : Prop := ∀ β ∈ E, β ∈ S.rangeBound ∧ S.topInProof β ∉ E
 
-def inlInr_54 {E : Finset S.endInProof} (C : E → CutOutInWeightImpl L Ω F) : S.ι ⊕ E → Type
+def inlInr_54 {E : Finset S.endInProof} (C : E → RationalComponent L Ω F) : S.ι ⊕ E → Type
   | .inl i => S.K i
   | .inr e => (C e).K
 
-instance instInlInr {E : Finset S.endInProof} (C : E → CutOutInWeightImpl L Ω F) : ∀ i, Field (S.inlInr_54 C i)
+instance instInlInr {E : Finset S.endInProof} (C : E → RationalComponent L Ω F) : ∀ i, Field (S.inlInr_54 C i)
   | .inl i => S.field i
   | .inr e => (C e).field
 
-instance instInlInr_2 {E : Finset S.endInProof} (C : E → CutOutInWeightImpl L Ω F) : ∀ i, Algebra L (S.inlInr_54 C i)
+instance instInlInr_2 {E : Finset S.endInProof} (C : E → RationalComponent L Ω F) : ∀ i, Algebra L (S.inlInr_54 C i)
   | .inl i => S.alg i
   | .inr e => (C e).alg
 
-instance instInlInr_3 {E : Finset S.endInProof} (C : E → CutOutInWeightImpl L Ω F) : ∀ i, IrreducibleSubmoduleCondition L (S.inlInr_54 C i)
+instance instInlInr_3 {E : Finset S.endInProof} (C : E → RationalComponent L Ω F) : ∀ i, IrreducibleSubmoduleCondition L (S.inlInr_54 C i)
   | .inl i => S.aevalEqAlgebraMap i
   | .inr e => (C e).aevalEqAlgebraMap
 
-def toLexIdentity {E : Finset S.endInProof} (C : E → CutOutInWeightImpl L Ω F) (β : S.endInProof) : Σ i, PlaceImpl L (S.inlInr_54 C i) := ⟨.inl β.1, β.2⟩
+def toLexIdentity {E : Finset S.endInProof} (C : E → RationalComponent L Ω F) (β : S.endInProof) : Σ i, PlaceImpl L (S.inlInr_54 C i) := ⟨.inl β.1, β.2⟩
 
-def placeInlInr {E : Finset S.endInProof} (C : E → CutOutInWeightImpl L Ω F) (e : E) (l : Option L) : Σ i, PlaceImpl L (S.inlInr_54 C i) :=
+def placeInlInr {E : Finset S.endInProof} (C : E → RationalComponent L Ω F) (e : E) (l : Option L) : Σ i, PlaceImpl L (S.inlInr_54 C i) :=
   ⟨.inr e, (C e).pt l⟩
 
-structure RingExpCharProveClosedDistance {E : Finset S.endInProof} (C : E → CutOutInWeightImpl L Ω F) where
+structure RingExpCharProveClosedDistance {E : Finset S.endInProof} (C : E → RationalComponent L Ω F) where
   topInProof : (Σ i, PlaceImpl L (S.inlInr_54 C i)) → Σ i, PlaceImpl L (S.inlInr_54 C i)
   hTopIdentity : ∀ β, topInProof (topInProof β) = β
   fin : {β | topInProof β ≠ β}.Finite
@@ -87,7 +87,7 @@ structure RingExpCharProveClosedDistance {E : Finset S.endInProof} (C : E → Cu
   tail : ∀ e : E, topInProof (S.toLexIdentity C (S.topInProof e.1)) = S.placeInlInr C e (some 0)
   free : ∀ e l, l ≠ 0 → topInProof (S.placeInlInr C e (some l)) = S.placeInlInr C e (some l)
 
-def RingExpCharProveClosedDistance.topPos {S : FintFieldAlgRedData L} {E : Finset S.endInProof} {C : E → CutOutInWeightImpl L Ω F} (I : S.RingExpCharProveClosedDistance C) : FintFieldAlgRedData L where
+def RingExpCharProveClosedDistance.topPos {S : FintFieldAlgRedData L} {E : Finset S.endInProof} {C : E → RationalComponent L Ω F} (I : S.RingExpCharProveClosedDistance C) : FintFieldAlgRedData L where
   ι := S.ι ⊕ E
   K := S.inlInr_54 C
   X | .inl i => S.X i
@@ -98,7 +98,7 @@ def RingExpCharProveClosedDistance.topPos {S : FintFieldAlgRedData L} {E : Finse
   fin := I.fin
   other := I.other
 
-def RingExpCharProveClosedDistance.scaleInProof {S : FintFieldAlgRedData L} {E : Finset S.endInProof} {C : E → CutOutInWeightImpl L Ω F} (I : S.RingExpCharProveClosedDistance C) (V : ValuationRedRedData F S) : ValuationRedRedData F I.topPos where
+def RingExpCharProveClosedDistance.scaleInProof {S : FintFieldAlgRedData L} {E : Finset S.endInProof} {C : E → RationalComponent L Ω F} (I : S.RingExpCharProveClosedDistance C) (V : ValuationRedRedData F S) : ValuationRedRedData F I.topPos where
   v := Sum.elim V.v fun e => (C e).m
   red | .inl i => V.red i
       | .inr e => (C e).red
@@ -177,7 +177,7 @@ def endInProof_2 {T : Set S.ι} (D : S.logSubIff T) (sp : PlaceImpl Ω F → D.t
   sp := sp
   par β := if (S.topInProof (S.toExtInProof_4 T β)).1 ∈ T then p (S.toExtInProof_4 T β) else M.par (S.toExtInProof_4 T β)
 
-def isIntegralAdjoin {E : Finset S.endInProof} {C : E → CutOutInWeightImpl L Ω F} (I : S.RingExpCharProveClosedDistance C) (sp : PlaceImpl Ω F → I.topPos.endInProof) (p : I.topPos.endInProof → F) :
+def isIntegralAdjoin {E : Finset S.endInProof} {C : E → RationalComponent L Ω F} (I : S.RingExpCharProveClosedDistance C) (sp : PlaceImpl Ω F → I.topPos.endInProof) (p : I.topPos.endInProof → F) :
     EtaleCoordinates Ω F I.topPos := { I.scaleInProof M.toValuationRedRedData with sp := sp, par := p }
 
 end EtaleCoordinates
@@ -197,7 +197,7 @@ structure EtaleCoordinatesNewAllNewData {S S' : FintFieldAlgRedData L} {M : Etal
   cut : ∀ β ∈ E, (S'.topInProof (e.up β)).1 = new β ∧ (S'.topInProof (e.up (S.topInProof β))).1 = new β
   par : ∀ β, M'.par (e.up β) = M.par β
 
-structure EtaleCoordinatesCutOutInWeightData {S : FintFieldAlgRedData L} (M : EtaleCoordinates Ω F S) {E : Finset S.endInProof} {C : E → CutOutInWeightImpl L Ω F} (I : S.RingExpCharProveClosedDistance C)
+structure EtaleCoordinatesCutOutInWeightData {S : FintFieldAlgRedData L} (M : EtaleCoordinates Ω F S) {E : Finset S.endInProof} {C : E → RationalComponent L Ω F} (I : S.RingExpCharProveClosedDistance C)
     (sp : PlaceImpl Ω F → I.topPos.endInProof) (p : I.topPos.endInProof → F) : Prop where
   keep : ∀ β, β ∉ E → S.topInProof β ∉ E → ∀ x, (M.isIntegralAdjoin I sp p).Over x (S.toLexIdentity C β) ↔ M.Over x β
   cut : ∀ e l x, (M.isIntegralAdjoin I sp p).Over x (S.placeInlInr C e l) ↔ M.Over x e.1 ∧ (C e).τ x = l

@@ -52,17 +52,17 @@ lemma adjoinEqRange {K : Type} [Field K] {d : ℕ} (f : ℤ[X]) (α : Fin d → 
     exact (sub_eq_zero.mp hi).symm
 
 lemma bound {E : Type} [Field E] [NumberField E] (hdpImpl : CharZeroFaithfulSMulCondition) (hmonicInProof : NumberFieldFinitePlaceCondition)
-    (ε constantZeroImpl : ℝ) (hε : 0 < ε) (f : ℤ[X]) (N : ℕ) (q : ℚ)
+    (ε argumentInProof_141 : ℝ) (hε : 0 < ε) (f : ℤ[X]) (N : ℕ) (q : ℚ)
     (hdivImpl : ∀ (mvPolynomialEval_2 : ℚ[X]) (α : Fin f.natDegree → E), Function.Injective α →
       mvPolynomialEval_2.map (algebraMap ℚ E) = ∏ i, (X - C (α i)) →
         diffHeight α / finrank ℚ E ≤
-          (1 + ε) * (primeSum {w | ¬ MvPolynomialSubtypeCondition mvPolynomialEval_2 w} + Real.log |(NumberField.discr ℚ : ℝ)|) + constantZeroImpl)
+          (1 + ε) * (primeSum {w | ¬ MvPolynomialSubtypeCondition mvPolynomialEval_2 w} + Real.log |(NumberField.discr ℚ : ℝ)|) + argumentInProof_141)
     (hD : f.discr ≠ 0) (hN : 0 < N) (hq : q ≠ 0)
     (hw : ∀ (α : Fin f.natDegree → E) (w : FinitePlace E), AlgebraMapLeadingCoeffCondition f α →
       w (q : E) ≤ matrixIdentity_59 w.1 α ^ N)
     (hs : (f.map (algebraMap ℤ E)).Splits) (z1Impl z2Impl : ℂ) (hz1Impl : z1Impl ∈ f.rootSet ℂ)
     (hz2 : z2Impl ∈ f.rootSet ℂ) :
-    ‖z1Impl - z2Impl‖ ≤ Real.exp constantZeroImpl * idealMembership (f.leadingCoeff * f.discr) ^ (1 + ε) * |(q : ℝ)| ^ (N : ℝ)⁻¹ := by
+    ‖z1Impl - z2Impl‖ ≤ Real.exp argumentInProof_141 * idealMembership (f.leadingCoeff * f.discr) ^ (1 + ε) * |(q : ℝ)| ^ (N : ℝ)⁻¹ := by
   have hradImpl := idealMembershipPos (f.leadingCoeff * f.discr)
   rcases eq_or_lt_of_le (norm_nonneg (z1Impl - z2Impl)) with h0 | hcpos
   · rw [← h0]
@@ -139,7 +139,7 @@ lemma bound {E : Type} [Field E] [NumberField E] (hdpImpl : CharZeroFaithfulSMul
   rw [NumberField.discr_rat] at hAddSubgroupOf
   simp only [Int.cast_one, abs_one, Real.log_one, add_zero] at hAddSubgroupOf
   have logInProof_157 : diffHeight α / finrank ℚ E ≤
-      (1 + ε) * Real.log (idealMembership (f.leadingCoeff * f.discr)) + constantZeroImpl := by
+      (1 + ε) * Real.log (idealMembership (f.leadingCoeff * f.discr)) + argumentInProof_141 := by
     have : (1 + ε) * primeSum {w : FinitePlace ℚ | ¬ MvPolynomialSubtypeCondition mvPolynomialEval_2 w} ≤
         (1 + ε) * Real.log (idealMembership (f.leadingCoeff * f.discr)) :=
       mul_le_mul_of_nonneg_left hUnivGtGood (by linarith)
@@ -207,7 +207,7 @@ lemma bound {E : Type} [Field E] [NumberField E] (hdpImpl : CharZeroFaithfulSMul
   rw [Real.log_pow, Real.log_pow, Real.log_div (by positivity) hCastPosIdentity.ne', Real.log_pow] at differentiableOnEqExp
   rw [hdiff, div_le_iff₀ hn] at logInProof_157
   set L := Real.log (idealMembership (f.leadingCoeff * f.discr)) with hL
-  set K := (1 + ε) * L + constantZeroImpl with hK
+  set K := (1 + ε) * L + argumentInProof_141 with hK
   have h1 : (finrank ℚ E : ℝ) * (N * Real.log ‖z1Impl - z2Impl‖ - Real.log |(q : ℝ)|) ≤
       finrank ℚ E * (N * K) := by nlinarith
   have h2 := le_of_mul_le_mul_left h1 hn
@@ -224,8 +224,8 @@ end rothCondition_2
 
 theorem rothCondition_2 : RothCondition_3 := by
   intro hdpImpl hmonicInProof hdivImpl d ε hε
-  obtain ⟨constantZeroImpl, hB0⟩ := hdivImpl d 1 ε hε
-  refine ⟨Real.exp constantZeroImpl, (Real.exp_pos _).le, ?_⟩
+  obtain ⟨argumentInProof_141, hB0⟩ := hdivImpl d 1 ε hε
+  refine ⟨Real.exp argumentInProof_141, (Real.exp_pos _).le, ?_⟩
   intro f N q hd hD hN hq hw z1Impl hz1Impl z2Impl hz2
   subst hd
   let E := SplittingField (f.map (algebraMap ℤ ℚ))
@@ -234,7 +234,7 @@ theorem rothCondition_2 : RothCondition_3 := by
     rw [show algebraMap ℤ E = (algebraMap ℚ E).comp (algebraMap ℤ ℚ) from RingHom.ext_int _ _,
       ← Polynomial.map_map]
     exact SplittingField.splits _
-  exact rothCondition_2.bound hdpImpl hmonicInProof ε constantZeroImpl hε f N q
+  exact rothCondition_2.bound hdpImpl hmonicInProof ε argumentInProof_141 hε f N q
     (fun mvPolynomialEval_2 α => hB0 ℚ E (by simp) mvPolynomialEval_2 α) hD hN hq (hw E) hs z1Impl z2Impl hz1Impl hz2
 
 end Arithmetic.MilnorWood.CoversAndRothBounds

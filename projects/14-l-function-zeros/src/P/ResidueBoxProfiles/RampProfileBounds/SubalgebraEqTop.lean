@@ -4,7 +4,7 @@ public import P.ResidueBoxProfiles.ShiftedFamilyCores.MulVec
 public import P.ResidueBoxProfiles.RampProfileBounds.MeasurableBddAbove
 public import P.ResidueBoxProfiles.RampProfileBounds.ValuationSubring2
 public import P.GaloisReductionEstimates.EquivariantFamilies.YIdentity
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 
 @[expose] public section
 
@@ -13,12 +13,12 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SqrtMulEnvTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SqrtMulEnvTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
-def artinLSeriesCutOutInWeight_7 (β : ℝ) (r : ℕ) (l : Fin (artinLSeriesCutOutInWeight β r + 1)) : ℝ≥0 :=
-  ((artinLSeriesCutOutInWeight β r - l + r : ℕ) : ℝ≥0) / (((artinLSeriesCutOutInWeight β r - (l : ℕ) : ℕ) : ℝ≥0) + 2 * r)
+def artinLSeriesCutOutInWeight_7 (β : ℝ) (r : ℕ) (l : Fin (stepCount β r + 1)) : ℝ≥0 :=
+  ((stepCount β r - l + r : ℕ) : ℝ≥0) / (((stepCount β r - (l : ℕ) : ℕ) : ℝ≥0) + 2 * r)
 
 def subalgebraEqTop {Φ : Type} (h η β : ℝ) (r : ℕ) (finiteIndexInProof_18 : Φ × Fin (r + 1) → MatrixInProof) : SubringOrderExponentTestData Φ β r → ℕ → ℝ → ℝ≥0 :=
   fun x => artinLSeriesCutOutInWeight_7 β r x.2 • (finiteIndexInProof_18 x.1).of_applyInProof h η
@@ -31,15 +31,15 @@ theorem logLeAdd_20 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDat
     envInProof ≤ Real.log Q → Real.log Q ≤ US →
     ∀ J : ∀ α : Φ × Fin (r + 1), w.AtTopMeasureCondition sc Q ((finiteIndexInProof_18 α).of_applyInProof h η),
       ∃ labOfApply : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc Q (subalgebraEqTop h η β r finiteIndexInProof_18 x),
-        CondSuccCondition (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (valuationSubringInProof_9 (β := β) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+        CondSuccCondition (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (valuationSubringInProof_9 (β := β) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
           (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply)
           ((artinLSeriesCutOutInWeight_2 β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) := by
   refine ⟨0, ?_⟩
   intro w sc h η β r Φ _ _ k₀ Θ z lo U envInProof US zc finiteIndexInProof_18 Q _ hN hR dirInProof_10 hle _ hlo hhi J
-  have hSmoothHypersurfacesEqIdx : ∀ l : Fin (artinLSeriesCutOutInWeight β r + 1), artinLSeriesCutOutInWeight_7 β r l ≤ 1 := fun l => by
+  have hSmoothHypersurfacesEqIdx : ∀ l : Fin (stepCount β r + 1), artinLSeriesCutOutInWeight_7 β r l ≤ 1 := fun l => by
     unfold artinLSeriesCutOutInWeight_7
     refine div_le_one_of_le₀ ?_ (by positivity)
-    exact_mod_cast (show artinLSeriesCutOutInWeight β r - (l : ℕ) + r ≤ artinLSeriesCutOutInWeight β r - (l : ℕ) + 2 * r by omega)
+    exact_mod_cast (show stepCount β r - (l : ℕ) + r ≤ stepCount β r - (l : ℕ) + 2 * r by omega)
   have hok : ∀ x : SubringOrderExponentTestData Φ β r, (artinLSeriesCutOutInWeight_7 β r x.2 • finiteIndexInProof_18 x.1).SubringLamCondition r k₀ (logInProof_13 η) := fun x =>
     CeilNonnegToNNRealEqZeroTheory.measurableBddAbove hN (i := x.1.2) _ (hSmoothHypersurfacesEqIdx x.2) (dirInProof_10 x.1) (hle x.1)
   have hMatrixConditionGt : ∀ x : SubringOrderExponentTestData Φ β r, Nonempty (w.AtTopMeasureCondition sc Q (subalgebraEqTop h η β r finiteIndexInProof_18 x)) := fun x => by
@@ -51,32 +51,32 @@ theorem logLeAdd_20 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDat
   set s : ℝ := Real.sqrt (100 * sc.e * sc.T) with hs
   have hr1 := hN.hOneLeR
   have kInProof : (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) ≠ 0 := by
-    unfold artinLSeriesCutOutInWeight_2; exact_mod_cast (show artinLSeriesCutOutInWeight β r + 2 * r ≠ 0 by omega)
-  have hc : ∀ l : Fin (artinLSeriesCutOutInWeight β r + 1), (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) * artinLSeriesCutOutInWeight_4 β r l = ((artinLSeriesCutOutInWeight β r - l + r : ℕ) : ℝ≥0) := fun l => by
+    unfold artinLSeriesCutOutInWeight_2; exact_mod_cast (show stepCount β r + 2 * r ≠ 0 by omega)
+  have hc : ∀ l : Fin (stepCount β r + 1), (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) * artinLSeriesCutOutInWeight_4 β r l = ((stepCount β r - l + r : ℕ) : ℝ≥0) := fun l => by
     unfold artinLSeriesCutOutInWeight_4; rw [mul_div_cancel₀ _ kInProof]
-  have hd : ∀ l : Fin (artinLSeriesCutOutInWeight β r + 1),
-      (((artinLSeriesCutOutInWeight β r - (l : ℕ) : ℕ) : ℝ≥0) + 2 * r) * artinLSeriesCutOutInWeight_7 β r l = ((artinLSeriesCutOutInWeight β r - l + r : ℕ) : ℝ≥0) := fun l => by
+  have hd : ∀ l : Fin (stepCount β r + 1),
+      (((stepCount β r - (l : ℕ) : ℕ) : ℝ≥0) + 2 * r) * artinLSeriesCutOutInWeight_7 β r l = ((stepCount β r - l + r : ℕ) : ℝ≥0) := fun l => by
     unfold artinLSeriesCutOutInWeight_7; rw [mul_div_cancel₀]; positivity
   have valuationAlgebraMap_5 : ∀ x : SubringOrderExponentTestData Φ β r,
       CondSuccCondition (FamImpl.smul ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0) * artinLSeriesCutOutInWeight_4 β r x.2) (J x.1).toNeZeroSubmoduleZModDigitsData.toFamImpl)
-        (FamImpl.smul ((((artinLSeriesCutOutInWeight β r - (x.2 : ℕ) : ℕ) : ℝ≥0)) + 2 * r) (labOfApply x).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+        (FamImpl.smul ((((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0)) + 2 * r) (labOfApply x).toNeZeroSubmoduleZModDigitsData.toFamImpl)
         (2 * (artinLSeriesCutOutInWeight_2 β r : ℝ) * s) := fun x X hX => by
     have hcd : ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0) * artinLSeriesCutOutInWeight_4 β r x.2) • (finiteIndexInProof_18 x.1).of_applyInProof h η =
-        ((((artinLSeriesCutOutInWeight β r - (x.2 : ℕ) : ℕ) : ℝ≥0)) + 2 * r) • subalgebraEqTop h η β r finiteIndexInProof_18 x := by
+        ((((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0)) + 2 * r) • subalgebraEqTop h η β r finiteIndexInProof_18 x := by
       show _ = _ • (artinLSeriesCutOutInWeight_7 β r x.2 • _)
       rw [smul_smul, hc, hd]
     refine (CeilNonnegToNNRealEqZeroTheory.distLeSqrt_5 (J x.1) (labOfApply x) _ _ hcd hX).trans ?_
     have h1 : (((artinLSeriesCutOutInWeight_2 β r : ℝ≥0) * artinLSeriesCutOutInWeight_4 β r x.2 : ℝ≥0) : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by
-      rw [hc]; unfold artinLSeriesCutOutInWeight_2; push_cast; exact_mod_cast (show artinLSeriesCutOutInWeight β r - (x.2 : ℕ) + r ≤ artinLSeriesCutOutInWeight β r + 2 * r by omega)
-    have h2 : ((((artinLSeriesCutOutInWeight β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + 2 * r : ℝ≥0) : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by
-      have h2' : ((artinLSeriesCutOutInWeight β r - (x.2 : ℕ) : ℕ) : ℝ) + 2 * r ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
-        unfold artinLSeriesCutOutInWeight_2; exact_mod_cast (show artinLSeriesCutOutInWeight β r - (x.2 : ℕ) + 2 * r ≤ artinLSeriesCutOutInWeight β r + 2 * r by omega)
+      rw [hc]; unfold artinLSeriesCutOutInWeight_2; push_cast; exact_mod_cast (show stepCount β r - (x.2 : ℕ) + r ≤ stepCount β r + 2 * r by omega)
+    have h2 : ((((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + 2 * r : ℝ≥0) : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by
+      have h2' : ((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ) + 2 * r ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
+        unfold artinLSeriesCutOutInWeight_2; exact_mod_cast (show stepCount β r - (x.2 : ℕ) + 2 * r ≤ stepCount β r + 2 * r by omega)
       simpa only [NNReal.coe_add, NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_ofNat] using h2'
     have hs0 : 0 ≤ s := Real.sqrt_nonneg _
     nlinarith
   have hL : ∀ X : MixedSampleSpace → SubringOrderExponentTestData Φ β r → ZMod Q, IsUniformLocal X →
-      (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (valuationSubringInProof_9 (β := β) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))).Y X =
-        (FamImpl.productSubmodules fun x : SubringOrderExponentTestData Φ β r =>
+      (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (valuationSubringInProof_9 (β := β) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))).Y X =
+        (FamImpl.pi fun x : SubringOrderExponentTestData Φ β r =>
           FamImpl.smul ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0) * artinLSeriesCutOutInWeight_4 β r x.2) (J x.1).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X := fun X hX => by
     show (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) • _ = _
     rw [BoxNeZeroTheory.valuationSubringInProof_78 _ X hX]
@@ -115,7 +115,7 @@ theorem logLeAdd_20 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDat
         rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hT0Impl.le]; norm_num
   intro X hX
   rw [hL X hX]
-  refine (FamilyOperations.CondSuccCondition.productSubmodules valuationAlgebraMap_5 X hX).trans ?_
+  refine (FamilyOperations.CondSuccCondition.pi valuationAlgebraMap_5 X hX).trans ?_
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   have hρ : (0 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by positivity
   have hs0 : 0 ≤ s := Real.sqrt_nonneg _
@@ -127,4 +127,4 @@ theorem logLeAdd_20 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDat
       = (artinLSeriesCutOutInWeight_2 β r : ℝ) * (2 * s) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by ring
     _ ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by gcongr
 
-end ArtinLSeries.CutOutInWeightImpl.SqrtMulEnvTheory
+end ArtinLSeries.ProductFamilyEstimates.SqrtMulEnvTheory

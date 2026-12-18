@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.JacobianCriterion.EtaleCoordinates3
-import P.ShafarevichVarieties.JacobianCriterion.ScalarColumnImage
+import P.ShafarevichVarieties.JacobianCriterion.IdealMembershipSystem
 
 set_option autoImplicit false
 
@@ -17,12 +17,12 @@ theorem hDTotalDegreeMap : SubringGenCondition → IsDomainIsHomogeneousConditio
     exact ⟨a + b, fun j i => add_le_add (ha (j, i)) (hb i), fun i => (hb i).trans (Nat.le_add_left _ _)⟩
   obtain ⟨F, hF⟩ : ∃ F : Finset (Fin N →₀ ℕ), ∀ (L : Type) [Field L] (p : AddSubmonoidSubmoduleCarrier N L), p.totalDegree ≤ D → p.support ⊆ F :=
     ⟨(Finsupp.finite_of_degree_le D).toFinset, fun L _ p h α m => (Set.Finite.mem_toFinset _).2 ((le_totalDegree m).trans h)⟩
-  obtain ⟨u, u0, Z, h1, h2⟩ := sumEqMul (scalarColumnImage F r M G)
+  obtain ⟨u, u0, Z, h1, h2⟩ := sumEqMul (idealMembershipSystem F r M G)
   obtain ⟨q, ⟨ε⟩⟩ : ∃ q, Nonempty (Fin q ≃ ι × F ⊕ κ × J × F) := ⟨_, ⟨(Fintype.equivFin _).symm⟩⟩
   refine ⟨q, fun t i => ∑ α : F, C (Z (.inl (i, α)) (ε t)) * finsuppAntidiagIffDegree A (r i) α, fun t => ⟨fun i => IsHomogeneous.sum _ _ _ fun α _ =>
     (isHomogeneousInProof_44 _ _).C_mul _, fun j => ?_⟩, u, u0, fun L _ φ n g hg hm => ?_⟩
   · have := h1 (ε t) j
-    rw [scalarColumnImageEqInl F r M G fun s => Z s (ε t), sub_eq_zero] at this
+    rw [idealMembershipSystemEqInl F r M G fun s => Z s (ε t), sub_eq_zero] at this
     exact this ▸ Ideal.sum_mem _ fun l _ => Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨l, rfl⟩)
   obtain ⟨c1, -, c2⟩ := (gb N L J (toAffinePoint φ G)).2.1 d fun j => (hG j).map φ
   have co : ∀ f ∈ gen (toAffinePoint φ G), f.totalDegree ≤ D → ∃ p : J → AddSubmonoidSubmoduleCarrier N L, (∀ l, (p l).totalDegree ≤ D) ∧ f = ∑ l, p l * map φ (G l) := fun f m differentiableOnGtEval => by
@@ -38,7 +38,7 @@ theorem hDTotalDegreeMap : SubringGenCondition → IsDomainIsHomogeneousConditio
   obtain ⟨v, v1, v2⟩ : ∃ v : ι × F ⊕ κ × J × F → L, (∀ i α, v (.inl (i, α)) = (g i).coeff α) ∧ ∀ j l α, v (.inr (j, l, α)) = (p j l).coeff α :=
     ⟨Sum.elim (fun s => (g s.1).coeff s.2) fun s => (p s.1 s.2.1).coeff s.2.2, fun _ _ => rfl, fun _ _ _ => rfl⟩
   have h3 := h2 L φ v fun j => by
-    simp only [mvPolynomialEqScalarColumnImage, scalarColumnImageEqInl, v1, v2, eg, powerSeriesExpand F (hF L _ (p1 _ _))]
+    simp only [mvPolynomialEqIdealMembershipSystem, idealMembershipSystemEqInl, v1, v2, eg, powerSeriesExpand F (hF L _ (p1 _ _))]
     exact sub_eq_zero.2 (p2 j)
   refine ⟨fun t => v (ε t) / φ u, fun i => ?_⟩
   simp only [map_sum, map_mul, map_C, mvPolynomialIdentity_287, Finset.mul_sum]

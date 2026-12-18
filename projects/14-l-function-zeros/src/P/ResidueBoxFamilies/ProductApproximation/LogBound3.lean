@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier.AbsRpowLeAbsRpowSubOneLtFloorTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier.AbsRpowLeAbsRpowSubOneLtFloorTheory
 
 theorem expLePow_12 {x A₁ η : ℝ} (hx : 3 ≤ x) (hA₁ : 0 ≤ A₁) (hValueNonneg_21 : 0 < η) (hOneBound_22 : η ≤ 1) :
     Real.exp (-((⌊Real.log (x ^ (-A₁)) / η⌋ : ℤ) * η)) ≤ x ^ (A₁ + 2) := by
@@ -69,4 +69,4 @@ theorem logBound_22 {x A T y n : ℝ} (hT : 100 ≤ T) (submoduleMatrix_214 : T 
   have hy2 : 0 ≤ Real.log y ^ 2 := sq_nonneg _
   nlinarith [mul_le_mul_of_nonneg_right hc hy2]
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier.AbsRpowLeAbsRpowSubOneLtFloorTheory
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier.AbsRpowLeAbsRpowSubOneLtFloorTheory

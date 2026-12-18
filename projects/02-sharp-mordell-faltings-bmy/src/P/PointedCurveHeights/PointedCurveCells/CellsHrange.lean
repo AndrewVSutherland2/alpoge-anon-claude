@@ -11,7 +11,7 @@ noncomputable section
 open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 open NormalForms
 open HahnSeries (single)
 open SupportMulXAddRightEmbeddingApplyTheory NthLtOfLtCountMapMulLeMulTheory
@@ -397,4 +397,4 @@ theorem cellsHrange : ArithmeticGenusCondition_37 := by
     · exact aEqB_63 h1 h1Impl
     · exact aEqB_63 h2 h2'
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

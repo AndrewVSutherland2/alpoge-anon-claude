@@ -152,7 +152,7 @@ def PolynomialMultisetCondition : Prop :=
       (aevalIdentity_57 F (s ^ (e : ℕ))).IsRoot w →
         ∃ y ∈ m, w = instMulIdentityCard y s / instMulIdentityCard F.leadingCoeff (s ^ (e : ℕ))
 
-def BinaryPolynomialImpl : Prop := PolynomialIsRootCondition ∧ PolynomialMonicCondition_7 ∧ PolynomialMultisetCondition
+def PuiseuxRoots : Prop := PolynomialIsRootCondition ∧ PolynomialMonicCondition_7 ∧ PolynomialMultisetCondition
 
 def GermCondition_9 : Prop :=
   ∀ h y : idealMvPowerSeries, h ≠ 0 → ev h = 0 → ev y = 0 →
@@ -188,7 +188,7 @@ def ModelSpecCondition_2 : Prop :=
     ∃ 𝓑 : Set (cardCharZero n), 𝓑.Finite ∧ (∀ β ∈ 𝓑, Over β V) ∧
       ∃ valueEqZero_27 : Set (Fin n → ℂ), valueEqZero_27.Finite ∧ V.V ⊆ valueEqZero_27 ∪ ⋃ β ∈ 𝓑, ballInProof '' (β.β '' R)
 
-def SubgroupEquivBinaryPolynomial : Prop := subgroupEquiv_4 ∧ colIdentityMemValuationSubring ∧ BinaryPolynomialImpl ∧ subIff ∧ ModelSpecCondition ∧ ModelSpecCondition_2
+def SubgroupEquivBinaryPolynomial : Prop := subgroupEquiv_4 ∧ colIdentityMemValuationSubring ∧ PuiseuxRoots ∧ subIff ∧ ModelSpecCondition ∧ ModelSpecCondition_2
 
 def IdealConditionCondition_10 : Prop := LamAlgebraicNumbersCondition → NumberFieldIsCMCondition → IdealCondition → SubgroupEquivBinaryPolynomial
 

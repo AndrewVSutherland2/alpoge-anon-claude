@@ -32,21 +32,21 @@ def ArtinLSeriesCondition : Prop :=
           ((C : ℝ) / ε) ^ m * sc.T ^ c ≤ N₁ →
           ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
             Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
-              (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))
+              (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl))
               (C * m ^ 3 * √(ε * κ) + ResidueFamilyEstimates.oneInProof sc 7)) ∧
-        ∀ (G : Type) [Fintype G] [DecidableEq G] [Nonempty G] (q : ArtinLSeriesCarrier_2 G κ m → ℕ) [∀ α, NeZero (q α)]
+        ∀ (G : Type) [Fintype G] [DecidableEq G] [Nonempty G] (q : CoeffIndex G κ m → ℕ) [∀ α, NeZero (q α)]
           (x : SpecAlgebraicClosureCarrier → FamImpl w (∀ α, ZMod (q α))) (ρ : SpecAlgebraicClosureCarrier → ℕ) (δ' S Λ e : ℝ), (Fintype.card G : ℝ) ≤ sc.T →
           S ≤ sc.T ^ (1 / 1000 : ℝ) → Λ ≤ sc.T ^ (1 / 100 : ℝ) → (∀ v, (ρ v : ℝ) ≤ Θ) →
           (∀ α, (N : ℝ) * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C * sc.T ^ 4 ≤ q α) →
           (∀ v, FamilyOperations.distLeAdd (x v) S Λ e) → ∀ (Rx : ℕ) (o : ℝ), (∀ v, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (x v)) (Rx / ϖ) o) →
           (∀ v, Le (zMod_51 𝓔 N) (x v)
-            (FamImpl.productSubmodules fun _ : G => FamilyOperations.distDistBound (ρ v : ℝ≥0) id (famInProof (w := w) m v (matrixInProof_47 𝓔 N))) (δ' * √(Fintype.card (ArtinLSeriesCarrier_2 G κ m)))) →
+            (FamImpl.pi fun _ : G => FamilyOperations.distDistBound (ρ v : ℝ≥0) id (famInProof (w := w) m v (matrixInProof_47 𝓔 N))) (δ' * √(Fintype.card (CoeffIndex G κ m)))) →
           ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C * sc.T ^ c ≤ N →
             ((C : ℝ) / ε) ^ m * sc.T ^ c ≤ N₁ →
-          ∀ ζ : ∀ α : ArtinLSeriesCarrier_2 G κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap (α.1.2, α.2)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+          ∀ ζ : ∀ α : CoeffIndex G κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap (α.1.2, α.2)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
             Le (zMod_2 (q := fun _ => N₁)) (famInProof_3 ϖ Rx x)
-              (FamilyOperations.add (FamImpl.filterLocal (5 * m + sumInProof_4 fun v => (ρ v : ℝ≥0))) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)))
-              (C₀ * (C * m ^ 3 * √ε + δ' + e + o + ResidueFamilyEstimates.oneInProof sc 7) * √(Fintype.card (ArtinLSeriesCarrier_2 G κ m)))
+              (FamilyOperations.add (FamImpl.filterLocal (5 * m + sumInProof_4 fun v => (ρ v : ℝ≥0))) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)))
+              (C₀ * (C * m ^ 3 * √ε + δ' + e + o + ResidueFamilyEstimates.oneInProof sc 7) * √(Fintype.card (CoeffIndex G κ m)))
 
 private theorem logBound_563 {n : ℕ} {Y Θ : ℝ} (hn : 1 ≤ n) (hΘ : 100 ≤ Θ) (h : n * Real.log Y ≤ Θ) :
     Real.log Y ≤ Θ := by

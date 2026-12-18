@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.DigitExpansions.ValLt
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 BinaryForms ZeroFreeHalfPlane.Cone ZeroFreeHalfPlane.ToNNRealZeroKPosTheory ZeroFreeHalfPlane.AeOfAllMinLtIffTheory
 
 variable {p : ℕ} [Fact p.Prime]
@@ -233,4 +233,4 @@ theorem submoduleSizeLog (W : ResidueGaussianGeometry p) {n : ℕ} {I₀ : Finse
     · intro o hA hB hG hNeInProof
       exact hNeInProof (hZModEqSubmoduleSize o hA hB)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds

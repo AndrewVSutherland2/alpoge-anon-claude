@@ -9,7 +9,7 @@ open W (TrdegOverCondition_2 matrixInProof_6 aevalIff_2 IsStarProjectionConditio
 open AutomorphicForms (adjoinEqA BasisAevalIdentityCondition)
 open SiegelModularVarieties (Pt matrixSymplecticGroup)
 
-def matrixInProof_3 (g M : ℕ) : Prop := ∀ D₀ n q p b c₁, IsStarProjectionCondition D₀ → ContainsSpecialLinearImpl D₀ → 0 < b → 0 < p → ArithmeticActionDenCondition g M b → ∃ c : ℕ,
+def matrixInProof_3 (g M : ℕ) : Prop := ∀ D₀ n q p b c₁, IsStarProjectionCondition D₀ → HasNonscalarCommutant D₀ → 0 < b → 0 < p → ArithmeticActionDenCondition g M b → ∃ c : ℕ,
   ∀ D ι r τ B 𝒥 Γ d k, IsStarProjectionCondition D → D.n ≤ n → PrimeMatrixCondition D₀ D ι B B → submonoidEnd_2 (g := g) D 1 r τ B q → intermediateFieldInProof D 1 τ p b 𝒥 → MatrixZModCondition D Γ B → d ≤ B →
     SubmoduleLiftCondition D 1 τ (fun _ => Γ) D.X d → ModelEmbZetaZetaData D τ M p b 𝒥 Γ B c₁ → MvPolynomialMemEvalIsPrimeData D τ M p b 𝒥 Γ B c 1 k
 def SubalgebraCondition_13 (g M : ℕ) : Prop := ∀ q p b c₁, 0 < b → ArithmeticActionDenCondition g M b → FinrankConditionDimCondition fun c D B _ t => ∀ r τ 𝒥 Γ k,
@@ -22,7 +22,7 @@ def AevalIffMatrixCondition {g : ℕ} {D : Dt} (i : Fin 2) (α : Matrix (Fin D.n
   ∀ H φ ι' s B' j l', MatrixRankEvalDistinctSpanData D l H φ (aevalIff_2 α (W.c i)) → DenMatrixCondition 1 φ → φ * ι' = α * W.φ i → PrimeMatrixCondition (W.H i) H ι' B' B' → matrixInProof_7 H ι' (W.s i) s →
     KInProof H B' (s j) l' → ∃ d ≤ (X + B' + 2) ^ c, SubmoduleLiftCondition D l τ D.subMembership ((fun x => aevalIff_2 φ x + aevalIff_2 α (W.c i)) '' subgroupRingAut H (matrixInProof_6 l')) d
 
-variable (mulNonsingInvCancelLeftDetSmul : SubsemiringDepMatrixCondition_5) (expMemC_2 : SubsemiringDepAevalIffCondition_3) (addBoundMvPolynomial : MatrixSubsemiringDepCondition) (C : CutOutInWeightImpl D₀ y₀ t₀) (n : ℕ)
+variable (mulNonsingInvCancelLeftDetSmul : SubsemiringDepMatrixCondition_5) (expMemC_2 : SubsemiringDepAevalIffCondition_3) (addBoundMvPolynomial : MatrixSubsemiringDepCondition) (C : FixingInvolutionPair D₀ y₀ t₀) (n : ℕ)
 include mulNonsingInvCancelLeftDetSmul expMemC_2 addBoundMvPolynomial C
 theorem ackMembership (i : Fin 2) : ∃ π > 0, ∀ g M N q a b c, matrixInProof_3 g M → SubalgebraCondition_13 g M → SubmonoidEndIntermediateField_4 n g N → 0 < N → 0 < a → 0 < b → ArithmeticActionDenCondition g M (N * b) → ∃ e,
     ∀ D ι X (t : Fin 2 → _) α l r τ 𝒥 M' k, IsStarProjectionCondition D → D.n ≤ n → PrimeMatrixCondition D₀ D ι X X → matrixInProof_7 D ι t₀ t → submonoidInProof_4 D X α → l * α = α * t i → 0 < M' →

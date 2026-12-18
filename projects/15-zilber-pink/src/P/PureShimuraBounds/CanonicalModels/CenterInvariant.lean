@@ -9,7 +9,7 @@ open PureShimura PureShimura.mvPolynomialInProof_2 Matrix MvPolynomial
 open PureShimura.AutomorphicForms (adjoinEqA)
 variable {D D' : Dt} {M : ℕ} {Λ : Subgroup (memPts D.n)} {Y κ κ' ι : Type}
 
-theorem idealEqLog (lv : F.CanonicalHeightsImpl) (ho : CastGtContinuousOnCondition) (nu : PrimrecPrimrecRelCondition_2) (singleMembership : Λ.relIndex (D.subMembership M) ≠ 0) : ∃ (ι : Type) (_ : Fintype ι) (γ : ι → D.subMembership M),
+theorem idealEqLog (lv : F.MemCongruenceSubgroupIff) (ho : CastGtContinuousOnCondition) (nu : PrimrecPrimrecRelCondition_2) (singleMembership : Λ.relIndex (D.subMembership M) ≠ 0) : ∃ (ι : Type) (_ : Fintype ι) (γ : ι → D.subMembership M),
     Fintype.card ι = Λ.relIndex (D.subMembership M) ∧ (∃ i, (γ i).1 ∈ Λ) ∧ (∀ i, ∀ y ∈ D.X, D.castGt (adjoinEqA D (γ i).1) y ≠ 0) ∧ ∀ k, ∀ u ∈ minpolyIdentity D,
       matrixInProof_18 D Λ k u → D.subringInProof_4 M (k * Fintype.card ι) fun y => ∏ i, u (arithmeticAction (γ i).1 y) / D.castGt (adjoinEqA D (γ i).1) y ^ k := by
   classical
@@ -149,7 +149,7 @@ theorem ringHomEqSupport [Fintype ι] (a b c d : ι → ℂ) (q w : ℕ) : ∃ f
   refine ⟨_, this, fun s => ?_⟩
   simp only [Polynomial.eval_pow, Polynomial.eval_prod, Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_C,
     Polynomial.eval_X, div_mul_eq_mul_div]
-theorem pNeNatDegree_2 (lv : F.CanonicalHeightsImpl) (ho : CastGtContinuousOnCondition) (nu : PrimrecPrimrecRelCondition_2) [Fintype κ'] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {t : MatrixMvPolynomialCondition D.n ℝ → κ' → ℂ} {w k q : ℕ}
+theorem pNeNatDegree_2 (lv : F.MemCongruenceSubgroupIff) (ho : CastGtContinuousOnCondition) (nu : PrimrecPrimrecRelCondition_2) [Fintype κ'] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {t : MatrixMvPolynomialCondition D.n ℝ → κ' → ℂ} {w k q : ℕ}
     (singleMembership : Λ.relIndex (D.subMembership M) ≠ 0) (finsuppStrictBound : 0 < w) (q0 : 0 < q) (t0 : ∀ y ∈ D.X, t y ≠ 0)
     (full : ∀ j f, D.subringInProof_4 M (w * j) f → ∃ P : MvPolynomial κ ℂ, P.IsHomogeneous j ∧ ∀ y ∈ D.X, f y = eval (θ y) P)
     (G : ∀ Ξ : Finset _, ↑Ξ ⊆ D.X → ∃ G : _ → ℂ, (∀ y ∈ Ξ, G y ≠ 0) ∧ ∀ P : MvPolynomial κ' ℂ, P.IsHomogeneous q →

@@ -22,7 +22,7 @@ theorem submoduleSystemIdentity_41 (A : SubmoduleMaskElimMaskData) {ι κ : Type
     X ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F (projLeftMatrix ι κ)) (⊥ : A.M.Sub ι) =
       SubmoduleSystem.Sub.directSum (⊥ : A.M.Sub ι) (X.comap (intMatrixCast A.F (inclRightMatrix ι κ))) := by
   ext x
-  simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.subEqBot_3,
+  simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.subEqBot_3,
     Submodule.mem_bot, arithmeticActionEqInl_2, arithmeticActionMatrix_4]
   have elim : ∀ h : (fun i => x (.inl i)) = 0, Sum.elim (0 : ι → A.M.W) (fun k => x (.inr k)) = x := fun h => by
     ext (i | k)
@@ -37,7 +37,7 @@ theorem submoduleSystemIdentity_41 (A : SubmoduleMaskElimMaskData) {ι κ : Type
 end SubMatrixCondition_2
 
 open SubMatrixCondition_2 in
-theorem cutDirectSumSubmodules : ∀ (_ : DegSubCondition), SubMatrixCondition_2 := by
+theorem cutDirectSum : ∀ (_ : DegSubCondition), SubMatrixCondition_2 := by
   intro zero A ι κ _ _ X hX
   have cut := A.dg.cut X hX
   have hkerImpl := A.dg.directSumSubmodules (⊥ : A.M.Sub ι) (X.comap (intMatrixCast A.F (inclRightMatrix ι κ))) (SubmoduleSystem.GeneratedBy.bot ι) (SubmoduleSystem.GeneratedBy.comap _ hX)

@@ -26,7 +26,7 @@ def intermediateFieldGt (S : Finset (Fin d)) : Subgroup (Order.DualNumberInProof
 def subalgebraMvPolynomial (ε : Fin d → Sym2 V) (S : Finset (Fin d)) (v : V) (g : Order.DualNumberInProof d) : Prop :=
   ∀ n : ℤ, endInProof_2 ε v g ≠ endInProof_2 ε v (cardLeAdd S ^ n)
 
-def ClosedImpl (ε : Fin d → Sym2 V) (S : Finset (Fin d)) (v : V) : Prop := ∃ n : ℕ, 0 < n ∧ endInProof_2 ε v (cardLeAdd S ^ n) = 1
+def HasTrivialCocyclePower (ε : Fin d → Sym2 V) (S : Finset (Fin d)) (v : V) : Prop := ∃ n : ℕ, 0 < n ∧ endInProof_2 ε v (cardLeAdd S ^ n) = 1
 
 def cardQuotInProof_2 (ε : Fin d → Sym2 V) (S : Finset (Fin d)) : ℕ := Nat.card (Quot fun v w => subalgebraMatrixInl ε v (cardLeAdd S) = w)
 
@@ -74,9 +74,9 @@ def ProjectiveVarietiesCondition_8 : Prop := ForAllDataInProof fun ε => ∀ S v
   cardIdentity_7 epsilonInProof (endInProof_2 ε v (cardLeAdd S)) (endInProof_2 ε v h) = 1
 
 def MvPolynomialReflMoveIntegerCases : Prop := ForAllDataInProof fun ε => ∀ S v,
-  (¬ClosedImpl ε S v → (Function.Injective fun n : ℤ => endInProof_2 ε v (cardLeAdd S ^ n)) ∧ ∀ m n : ℤ, m < n → 0 < m ∨ n < 0 →
+  (¬HasTrivialCocyclePower ε S v → (Function.Injective fun n : ℤ => endInProof_2 ε v (cardLeAdd S ^ n)) ∧ ∀ m n : ℤ, m < n → 0 < m ∨ n < 0 →
     cardIdentity_7 epsilonInProof (endInProof_2 ε v (cardLeAdd S ^ m)) (endInProof_2 ε v (cardLeAdd S ^ n)) = 1) ∧
-  ∀ h ∈ intermediateFieldGt S, subalgebraMvPolynomial ε S v h → ¬ClosedImpl ε S v ∧ ¬ClosedImpl ε S (subalgebraMatrixInl ε v h) ∧
+  ∀ h ∈ intermediateFieldGt S, subalgebraMvPolynomial ε S v h → ¬HasTrivialCocyclePower ε S v ∧ ¬HasTrivialCocyclePower ε S (subalgebraMatrixInl ε v h) ∧
     (∀ n : ℕ, 0 < n → cardIdentity_7 epsilonInProof (endInProof_2 ε v (cardLeAdd S ^ n)) (endInProof_2 ε v h) = 1 ∧
       cardIdentity_7 epsilonInProof (endInProof_2 ε v h) (endInProof_2 ε v (h * cardLeAdd S ^ n)) = 1) ∧
     (∀ g, ∀ᶠ n : ℕ in atTop, cardIdentity_7 epsilonInProof (endInProof_2 ε v (cardLeAdd S ^ n * g)) (endInProof_2 ε v h) = 1) ∧
@@ -87,10 +87,10 @@ def IsAlgClosedLamCondition_3 : Prop := ForAllDataInProof fun ε => ∀ S v, ∀
   endInProof_2 ε v (cardLeAdd S ^ r * h) ≠ endInProof_2 ε v (h * cardLeAdd S ^ r')
 
 def IsDiagCardCondition : Prop := ∀ (d : ℕ) (V : Type) [DecidableEq V] [Fintype V] (ε : Fin (d + 2) → Sym2 V)
-  (S : Finset (Fin (d + 2))), (∀ i, ¬(ε i).IsDiag) → (S.card + cardQuotInProof_2 ε S = Fintype.card V ↔ ∀ v, ClosedImpl ε S v)
+  (S : Finset (Fin (d + 2))), (∀ i, ¬(ε i).IsDiag) → (S.card + cardQuotInProof_2 ε S = Fintype.card V ↔ ∀ v, HasTrivialCocyclePower ε S v)
 
 def ForAllDataColCondition : Prop := ForAllDataInProof fun ε => ∀ φ col, NullCondition φ ε ε →
-  (∀ i, φ (cardLeAdd (elimEqMatrix col i)) = cardLeAdd (elimEqMatrix col i) ∧ ∀ v, ClosedImpl ε (elimEqMatrix col i) v) → ArithmeticAbelianHeightsCondition_2 φ ε
+  (∀ i, φ (cardLeAdd (elimEqMatrix col i)) = cardLeAdd (elimEqMatrix col i) ∧ ∀ v, HasTrivialCocyclePower ε (elimEqMatrix col i) v) → ArithmeticAbelianHeightsCondition_2 φ ε
 
 def ForAllDataIccCondition : Prop := ForAllDataInProof fun ε => ∀ S, (∀ v (n : ℕ), (∀ j ∈ Icc 1 (n + 1), endInProof_2 ε v (cardLeAdd S ^ j) ≠ 1) →
     epsilonInProof (endInProof_2 ε v (cardLeAdd S ^ (n + 1))) = ∑ j ∈ Finset.range (n + 1),
@@ -98,12 +98,12 @@ def ForAllDataIccCondition : Prop := ForAllDataInProof fun ε => ∀ S, (∀ v (
   ((∀ i, ¬(ε i).IsDiag) → ∀ A : Finset _, (∀ i ∈ S, ∀ v ∈ A, matrixGeneralLinearGroup (ε i) v ∈ A) →
     ∑ v ∈ A, (existsNumberFieldFinrank (endInProof_2 ε v (cardLeAdd S))).length = 2 * Finset.card {i ∈ S | ∃ v ∈ A, v ∈ ε i})
 
-def submoduleMatrix_2 : Prop := ForAllDataInProof fun {d _} _ _ ε => ∀ col v, IsDiagUnivCondition ε → Monotone col → ¬ClosedImpl ε .univ v →
+def submoduleMatrix_2 : Prop := ForAllDataInProof fun {d _} _ _ ε => ∀ col v, IsDiagUnivCondition ε → Monotone col → ¬HasTrivialCocyclePower ε .univ v →
   (∃ n t : ℕ, subalgebraMvPolynomial ε .univ v (cardLeAdd .univ ^ n * cardLeAdd {j | col j ≤ t})) ∨ ∃ i,
-    (∀ j, col j ≠ col i → ∀ w, ClosedImpl ε (elimEqMatrix col j) w) ∧ (elimEqMatrix col i).card + cardQuotInProof_2 ε (elimEqMatrix col i) = d + 3 ∧
+    (∀ j, col j ≠ col i → ∀ w, HasTrivialCocyclePower ε (elimEqMatrix col j) w) ∧ (elimEqMatrix col i).card + cardQuotInProof_2 ε (elimEqMatrix col i) = d + 3 ∧
       ∀ w, ∀ g ∈ intermediateFieldGt (elimEqMatrix col i), ∃ n : ℕ, subalgebraMatrixInl ε w g = subalgebraMatrixInl ε w (cardLeAdd (elimEqMatrix col i) ^ n)
 
-def ForAllDataIsDiagCondition_3 : Prop := ForAllDataInProof fun ε => ∀ S v, (∀ i, ¬(ε i).IsDiag) → ¬ClosedImpl ε S v → ∃ g ∈ intermediateFieldGt S, subalgebraMvPolynomial ε S v g
+def ForAllDataIsDiagCondition_3 : Prop := ForAllDataInProof fun ε => ∀ S v, (∀ i, ¬(ε i).IsDiag) → ¬HasTrivialCocyclePower ε S v → ∃ g ∈ intermediateFieldGt S, subalgebraMvPolynomial ε S v g
 
 def ColMulAutCondition : Prop := ∀ (d : ℕ) (V : Type) [DecidableEq V] [Fintype V] (ε : Fin (d + 2) → Sym2 V) (m : ℕ)
   (col : Fin (d + 2) → ℕ) (φ : MulAut (Order.DualNumberInProof (d + 2))), (Fintype.card V).factorial ∣ m → Monotone col →
@@ -113,7 +113,7 @@ def ColMulAutCondition : Prop := ∀ (d : ℕ) (V : Type) [DecidableEq V] [Finty
 def CharZeroInjectiveCondition : Prop := ∀ (d : ℕ) (V : Type) [DecidableEq V] [Fintype V] (ε : Fin (d + 2) → Sym2 V) (m : ℕ)
   (col : Fin (d + 2) → ℕ) (φ : MulAut (Order.DualNumberInProof (d + 2))) (l : List (MulAut (Order.DualNumberInProof (d + 2)))), (∀ i, ¬(ε i).IsDiag) →
   0 < m → (Fintype.card V).factorial ∣ m → Monotone col → GenColCondition col m φ →
-  (∀ ψ ∈ l, ∃ col', Monotone col' ∧ GenColCondition col' m ψ) → ArithmeticAbelianHeightsCondition_2 (l.prod * φ) ε → ∀ i v, ClosedImpl ε (elimEqMatrix col i) v
+  (∀ ψ ∈ l, ∃ col', Monotone col' ∧ GenColCondition col' m ψ) → ArithmeticAbelianHeightsCondition_2 (l.prod * φ) ε → ∀ i v, HasTrivialCocyclePower ε (elimEqMatrix col i) v
 
 structure GrpSubgroupResidualIsDiagData [Fintype V] (ε₀ : Fin d → Sym2 V) (v : V) : Type 1 where
   G : Type
@@ -147,6 +147,6 @@ def ForAllDataSubgroupCondition : Prop := ForAllDataInProof fun {d _} _ _ ε => 
   ∃ N : ℕ → Subgroup H, Antitone N ∧ (∀ j, (N j).Normal ∧ (N j).FiniteIndex) ∧ ∀ φ : H, ArithmeticAbelianHeightsCondition_2 φ.1 ε ↔ ∀ j, φ ∈ N j
 
 def ClosedUnivCondition_2 : Prop := ∀ (d : ℕ) (V : Type) [DecidableEq V] [Fintype V] (ε : Fin (d + 2) → Sym2 V) (v : V),
-  IsDiagUnivCondition ε → ¬ClosedImpl ε .univ v → Nonempty (GrpSubgroupResidualIsDiagData ε v)
+  IsDiagUnivCondition ε → ¬HasTrivialCocyclePower ε .univ v → Nonempty (GrpSubgroupResidualIsDiagData ε v)
 
 end Arithmetic.MilnorWood.TranspositionSystems

@@ -21,12 +21,12 @@ def matrixInProof_24 (z : Fin n → E) (μ : ValuationSubring E → ℕ) (w : �
 
 variable {k}
 
-def ContainsSpecialLinearImpl (D : Fin n → Derivation k E E) (μ : ValuationSubring E → ℕ) (x : Fin q → E) : Prop :=
+def BigCanonical (D : Fin n → Derivation k E E) (μ : ValuationSubring E → ℕ) (x : Fin q → E) : Prop :=
   ∃ M > 0, ∃ g ≠ 0, subalgebraInProof_8 D μ M (fun O => (ht x O)⁻¹) g
 
-def UnivRelativeInequalityAtCondition (D : Fin n → Derivation k E E) (μ : ValuationSubring E → ℕ) (𝒜 : Set (ValuationSubring E)) : Prop :=
+def UnivBoundedByJacobianPowCondition (D : Fin n → Derivation k E E) (μ : ValuationSubring E → ℕ) (𝒜 : Set (ValuationSubring E)) : Prop :=
   (∀ O ∈ 𝒜, ∃ (u : Fin n → E) (i : Fin n), IsTranscendenceBasisValuation k O u i ∧ IooCarrierCondition O (u i)) ∧ (∀ f, {O ∈ 𝒜 | f ∉ O}.Finite) ∧
-    {O ∈ 𝒜 | ¬ ∀ j, DifferentiableOnIccCondition (D j) O univ}.Finite ∧ ∀ M g, (∀ O ∈ 𝒜, ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O M (g * π ^ (M - M ⌈/⌉ μ O)) 1) → subalgebraInProof_8 D μ M (fun _ => 1) g
+    {O ∈ 𝒜 | ¬ ∀ j, DifferentiableOnIccCondition (D j) O univ}.Finite ∧ ∀ M g, (∀ O ∈ 𝒜, ∀ π, IooCarrierCondition O π → BoundedByJacobianPow D O M (g * π ^ (M - M ⌈/⌉ μ O)) 1) → subalgebraInProof_8 D μ M (fun _ => 1) g
 
 variable {L : Type} [Field L] [Algebra k L] [Algebra E L]
 
@@ -81,7 +81,7 @@ def CharZeroSubringCondition_2 (Q : ∀ (k E : Type) [Field k] [Field E] [Algebr
     (_ : Fin q → E) (_ : ValuationSubring E → ℕ), Prop) : Prop := ∀ (k E : Type) [Field k] [CharZero k] [Field E]
   [Algebra k E] (n q : ℕ) z D y μ, subringInProof_4 z D → AdjoinRangeCondition_10 k y μ → Q k E n q z D y μ
 
-def GenIndexLocRedData : Prop := CharZeroSubringCondition_2 fun _ _ _ _ _ _ _ _ D _ μ => ∃ 𝒜, UnivRelativeInequalityAtCondition D μ 𝒜
+def GenIndexLocRedData : Prop := CharZeroSubringCondition_2 fun _ _ _ _ _ _ _ _ D _ μ => ∃ 𝒜, UnivBoundedByJacobianPowCondition D μ 𝒜
 
 def AddSubgroupFinsuppCondition : Prop := ∀ (P : Type) (Γ : AddSubgroup (P →₀ ℚ)) (H K : P →₀ ℚ), 0 ≤ H →
   (∀ p, ∃ γ ∈ Γ, ∃ c : ℕ, Finsupp.single p 1 ≤ γ + c • H) → (∃ N > 0, ∃ γ ∈ Γ, H ≤ γ + (N : ℕ) • K) ∨
@@ -100,7 +100,7 @@ def Germ : Prop := ∀ (k E L : Type) [Field k] [CharZero k] [Field E] [Field L]
     ∃ (F : Subfield L) (ξ : Fin n → Derivation k L L), ValuationSubringAbsoluteValueData O μ v F ξ
 
 def NumberFieldFinProdFinEquivCondition : Prop := CharZeroSubringCondition_2 fun k E _ _ _ n _ z D _ μ => ∀ (l : ℕ) (x : Fin l → E),
-  Algebra.IsAlgebraic (adjoin k (range x)) E → ContainsSpecialLinearImpl D μ x ∨ ∃ X : ValuationSubringSubfieldDerivation k (AlgebraicClosure E) n μ,
+  Algebra.IsAlgebraic (adjoin k (range x)) E → BigCanonical D μ x ∨ ∃ X : ValuationSubringSubfieldDerivation k (AlgebraicClosure E) n μ,
     DetCondition_3 X.A (X.co z) ∧ X.heightImpl x = 1 ∧ asIdealEqP X.A (X.co z) (1 : Matrix (Fin n) (Fin n) E) ≤ 0
 
 def CharZeroAlgebraicClosureCondition_8 (Q : ∀ (k E : Type) [Field k] [Field E] [Algebra k E] (n : ℕ) (_ : Fin n → E) (μ : ValuationSubring E → ℕ)
@@ -129,7 +129,7 @@ def Flat {k E : Type} [Field k] [Field E] [Algebra k E] {r : ℕ} (η : Fin r �
     Prop := ∃ P : MvPolynomial (Fin (r + 1)) E, P ≠ 0 ∧
   ∀ w, supportMemIdeal η (fun α : P.support => P.coeff α) (fun α => ∏ i, u i ^ α.1 i) w = 0
 
-def CountImpl : Prop := CharZeroDerivationCondition_15 fun _ _ _ _ _ n r z η => MatrixCondition_16 η z → ∀ f : Fin (r + 1) → Fin n, Flat η (z ∘ f)
+def FlatOfMultiplicityBound : Prop := CharZeroDerivationCondition_15 fun _ _ _ _ _ n r z η => MatrixCondition_16 η z → ∀ f : Fin (r + 1) → Fin n, Flat η (z ∘ f)
 
 def FlatIntermediateFieldCondition : Prop := CharZeroDerivationCondition_15 fun k E _ _ _ n r z η => (∀ f : Fin (r + 1) → Fin n, Flat η (z ∘ f)) →
   ∃ (Ω : IntermediateField k E) (y : Fin r → E) (D : Fin r → Derivation Ω E E), (∀ a ∈ Ω, ∀ i, η i a = 0) ∧ IntermediateFieldCharZeroCondition k Ω ∧
@@ -140,7 +140,7 @@ def SubringMatrixCondition_2 : Prop := BGtPrimePrimeSetoidData fun k Ω E _ _ _ 
     ∃ (m' : ℕ) (π' : (Fin m' → Fin r) → E), π' ≠ 0 ∧ matrixInProof_24 Ω y μ w π'
 
 def IsAlgebraicAdjoinCondition_2 : Prop := CharZeroSubringCondition_2 fun k E _ _ _ _ _ _ D _ μ => ∀ (l : ℕ) (x : Fin l → E),
-  Algebra.IsAlgebraic (adjoin k (range x)) E → ContainsSpecialLinearImpl D μ x → KerIsOfFinAddOrderRangeKerData D μ
+  Algebra.IsAlgebraic (adjoin k (range x)) E → BigCanonical D μ x → KerIsOfFinAddOrderRangeKerData D μ
 
 def AddSubmonoidProjectiveVarieties_3 (Q : ∀ (Ω R : Type) [Field Ω] [Field R] [Algebra AlgebraicClosureCarrier Ω] [Algebra Ω R] [Algebra AlgebraicClosureCarrier R] (d r q : ℕ)
     (_ : Fin d → Ω) (_ : Fin r → R) (_ : Fin r → Derivation Ω R R) (_ : Fin q → R) (_ : ValuationSubring R → ℕ), Prop) :
@@ -155,12 +155,12 @@ def ArithmeticCondition_14 (k : Type) {Ω R : Type} [Field k] [Field Ω] [Field 
     (D : Fin r → Derivation Ω R R) (μ : ValuationSubring R → ℕ) : Prop := ∃ m > 0, ∃ (l : ℕ) (b : Fin l → R)
   (γ : ValuationSubring R → R), (∀ O, γ O ≠ 0 ∧ ((∀ i, b i ∈ O) → γ O = 1)) ∧ ∀ s : ℕ, ∃ G ≠ 0,
     subalgebraInProof_8 D μ (m * (s + 1)) (fun _ => 1) G ∧ ∀ O (n : ℕ) (u : Fin n → R) i, IsTranscendenceBasisValuation k O u i → ¬ ValuationHeightToolkit.Over Ω O →
-      RelativeInequalityAt D O (m * (s + 1)) G (O.valuation (γ O))
+      BoundedByJacobianPow D O (m * (s + 1)) G (O.valuation (γ O))
 
 def SubringUniformBoundsCondition : Prop := AddSubmonoidProjectiveVarieties_3 fun Ω R _ _ _ _ _ _ _ _ t z _ y _ => ∀ (l r : ℕ) (b : Fin l → Ω) (ψ : Fin r → R),
   ∃ (l' : ℕ) (b' : Fin l' → R), ∀ (m s : ℕ), CharZeroCondition_3 AlgebraicClosureCarrier Ω R (Fin (s + 1)) fun L _ _ _ _ ι => ∀ (a : (Fin (s + 1) → Fin r) → Ω) D,
     subringInProof_4 (k := AlgebraicClosureCarrier) (UniformBounds.Z t z ι) D → (∀ O, KillKillData AlgebraicClosureCarrier O → (∀ i, algebraMap Ω L (b i) ∈ O) → (∀ i j, ι i (y j) ∈ O) →
-      RelativeInequalityAt D O m (∑ J, a J • ∏ i, ι i (ψ (J i))) 1) → ∀ O : ValuationSubring R, ValuationHeightToolkit.Over AlgebraicClosureCarrier O → (∀ i, b' i ∈ O) →
+      BoundedByJacobianPow D O m (∑ J, a J • ∏ i, ι i (ψ (J i))) 1) → ∀ O : ValuationSubring R, ValuationHeightToolkit.Over AlgebraicClosureCarrier O → (∀ i, b' i ∈ O) →
         ∑ J, a J • ∏ i, ψ (J i) ∈ O
 
 def DerivationIsTranscendenceBasis : Prop := CharZeroCondition_7 fun k _ => ∀ (Ω R τ κ : Type) [Field Ω] [Field R] [Algebra k Ω] [Algebra Ω R] [Algebra k R]
@@ -178,7 +178,7 @@ def DerivationIntermediateFieldCondition_2 : Prop := CharZeroAlgebraicClosureCon
 
 def AlgebraicClosureValuationSubring : Prop := CharZeroSubringCondition_2 fun k E _ _ _ n _ z D _ μ => ∀ [Algebra AlgebraicClosureCarrier k] (l m : ℕ) (x : Fin l → E)
   (π : (Fin m → Fin n) → E), IntermediateFieldCharZeroCondition AlgebraicClosureCarrier k → Algebra.IsAlgebraic (adjoin k (range x)) E → π ≠ 0 →
-    matrixInProof_24 k z μ (fun O => (ht x O)⁻¹) π → ContainsSpecialLinearImpl D μ x
+    matrixInProof_24 k z μ (fun O => (ht x O)⁻¹) π → BigCanonical D μ x
 
 def TrdegCondition (Q : ∀ (k E K : Type) [Field k] [Field E] [Field K] [Algebra k E] [Algebra E K] [Algebra k K] (_p _r : ℕ),
     Prop) : Prop := BGtPrimePrimeSetoidData fun k E K _ _ _ _ _ _ => IntermediateFieldCharZeroCondition k K → ∀ p r : ℕ, Algebra.trdeg k E = p → Algebra.trdeg E K = r →

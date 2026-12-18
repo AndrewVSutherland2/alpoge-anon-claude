@@ -21,19 +21,19 @@ theorem killingFormEqZero {ι π ι' π'} (s : Top.U.subringInProof_5 D.L H.L ι
     rw [← mulVec_mulVec a, mulVec_mulVec x, ← s.continuousLinearMapProj, s'.inc]; simp only [← mulVec_mulVec]
   replace z : (π * ι').mulVecLin ≠ 0 := fun e => z (toLin'.map_eq_zero_iff.1 e)
   have i := (p'.2 (LinearMap.ker (π * ι').mulVecLin) fun a y q => show (π * ι') *ᵥ _ = 0 by
-    rw [← s'.productSubmodules y, ← k, mulVec_mulVec y, show (π * ι') *ᵥ y = 0 from q, mulVec_zero]).resolve_right (mt LinearMap.ker_eq_top.1 z)
+    rw [← s'.leftInverse_mulVec y, ← k, mulVec_mulVec y, show (π * ι') *ᵥ y = 0 from q, mulVec_zero]).resolve_right (mt LinearMap.ker_eq_top.1 z)
   have j := (p.2 (LinearMap.range (π * ι').mulVecLin) (by
     rintro a _ ⟨y, rfl⟩
-    rw [mulVecDotProductEq, ← s.productSubmodules a]
+    rw [mulVecDotProductEq, ← s.leftInverse_mulVec a]
     exact neg_mem ⟨_, (k y _).symm⟩)).resolve_left (mt LinearMap.range_eq_bot.1 z)
   refine ⟨fun e => valueEqZero_383 fun a => LinearMap.ker_eq_bot'.1 i _ ((k a x).symm.trans (by rw [e, mulVec_zero])), fun e => valueEqZero_383 fun a => ?_⟩
   obtain ⟨a, rfl⟩ := LinearMap.range_eq_top.1 j a
   exact (k a x).trans (by rw [e, mulVec_zero, mulVec_zero])
 theorem evalEqDerivative_2 {ι π p} (s : Top.U.subringInProof_5 D.L H.L ι π) (e : matrixInProof_4 π *ᵥ D.y₀ = H.y₀) (a : Lie.SubmoduleColIdentityCondition H'.L) (y : H'.y₀ ≠ 0) (h : D.Hom H' p)
     (r : p.rank = H'.n) (k : ∀ x, π *ᵥ x = 0 ↔ p *ᵥ x = 0) : IsStarProjectionCondition H := by
-  have q : ∀ x, p *ᵥ ι *ᵥ π *ᵥ x = p *ᵥ x := fun x => sub_eq_zero.1 (mulVec_sub p _ _ ▸ (k _).1 (by rw [mulVec_sub, s.productSubmodules, sub_self]))
+  have q : ∀ x, p *ᵥ ι *ᵥ π *ᵥ x = p *ᵥ x := fun x => sub_eq_zero.1 (mulVec_sub p _ _ ▸ (k _).1 (by rw [mulVec_sub, s.leftInverse_mulVec, sub_self]))
   have i : ∀ u v, p *ᵥ ι *ᵥ u = p *ᵥ ι *ᵥ v → u = v := fun u v t => by
-    simpa only [mulVec_sub, s.productSubmodules, sub_eq_zero] using (k (ι *ᵥ u - ι *ᵥ v)).2 (by rw [mulVec_sub, t, sub_self])
+    simpa only [mulVec_sub, s.leftInverse_mulVec, sub_eq_zero] using (k (ι *ᵥ u - ι *ᵥ v)).2 (by rw [mulVec_sub, t, sub_self])
   have o := LinearMap.range_eq_top.1 (Submodule.eq_top_of_finrank_eq (S := LinearMap.range p.mulVecLin) (r.trans (finrank_fin_fun ℚ).symm))
   refine ⟨fun z => y ?_, fun V v => (a.2 (V.map (p.mulVecLin ∘ₗ ι.mulVecLin)) ?_).imp (fun t => bot_unique fun x m => i x 0 ?_)
     fun t => top_unique fun x _ => ?_⟩
@@ -74,7 +74,7 @@ theorem valueEqZero_81 (P : ∀ E : Dt, Matrix (Fin D.n) (Fin E.n) ℚ → Matri
   have o : ∀ j i, i ≠ j → π i * ι j = 0 := fun j i n => by_contra fun a => n (w.symm.injective (Subtype.ext (Submodule.ext fun x =>
     (q i x).symm.trans ((killingFormEqZero (s i) (s j) (t i) (t j) a x).trans (q j x)))))
   have σ : ∀ i (v : ∀ j, MatrixMvPolynomialCondition (E j).n ℚ), π i *ᵥ ∑ j, ι j *ᵥ v j = v i := fun i v => by
-    rw [mulVec_sum, Finset.sum_eq_single i (fun j _ n => by rw [mulVec_mulVec, o j i n.symm, zero_mulVec]) (by simp), (s i).productSubmodules]
+    rw [mulVec_sum, Finset.sum_eq_single i (fun j _ n => by rw [mulVec_mulVec, o j i n.symm, zero_mulVec]) (by simp), (s i).leftInverse_mulVec]
   have u : ∀ x, (∀ j, π j *ᵥ x = 0) → ∀ y ∈ D.X, ad D.L ℝ y *ᵥ isAdicCompleteIdeal x = 0 := fun x a => p2 x fun j => by
     simpa using (q (w ⟨_, j, rfl⟩) x).1 (a _)
   refine ⟨k, ?_, E, π, ι, fun j => ⟨z j, t j,

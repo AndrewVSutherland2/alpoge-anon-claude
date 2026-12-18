@@ -1,6 +1,6 @@
 import P.GaussianGeometryMethod.RandomIntegerVariables.ZModCondition
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Box
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.GaussianGeometryMethod.RandomIntegerVariables.Measure
 import P.GaussianGeometryMethod.RandomIntegerVariables.Box
 import Mathlib.Analysis.Complex.Exponential
@@ -61,7 +61,7 @@ theorem inlInrAbsNonneg_2 : SubmoduleDependsOnCondition_5 := by
   refine ⟨fun β => ?_, ?_⟩
   · rcases eq_or_ne β α with rfl | hβ
     · rw [Function.update_self]
-      exact (ResidueGeometry.Loc.productSubmodules h.1).comp fun v : σ → ℤ => v β + f v
+      exact (ResidueGeometry.Loc.pi h.1).comp fun v : σ → ℤ => v β + f v
     · rw [Function.update_of_ne hβ]
       exact h.1 β
   have hl := measurableGt_2 h.1

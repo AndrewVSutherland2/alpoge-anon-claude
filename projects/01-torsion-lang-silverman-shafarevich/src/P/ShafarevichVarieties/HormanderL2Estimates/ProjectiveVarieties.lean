@@ -1,14 +1,14 @@
 import P.ShafarevichVarieties.HormanderL2Estimates.ToLexIdentity
 import P.ShafarevichVarieties.AffinePatches.ValuationSubringMatrixCondition
 import P.ShafarevichVarieties.HormanderL2Estimates.QualitativeNaturalAbc2
-import P.ShafarevichVarieties.HormanderL2Estimates.QualitativeNaturalAbcSmooth
+import P.ShafarevichVarieties.HormanderL2Estimates.HyperbolicityAndL2InputsSmooth
 import P.ShafarevichVarieties.HormanderL2Estimates.QualitativeNaturalAbc4
 import P.ShafarevichVarieties.HormanderL2Estimates.QualitativeNaturalAbc
 import P.ShafarevichVarieties.HormanderL2Estimates.QualitativeNaturalAbc3
 import P.ShafarevichVarieties.HormanderL2Estimates.QualitativeNaturalAbc5
 import P.ShafarevichVarieties.HormanderL2Estimates.QualitativeNaturalAbc6
 import P.ShafarevichVarieties.HormanderL2Estimates.QualitativeNaturalAbc7
-import P.ShafarevichVarieties.HormanderL2Estimates.QualitativeNaturalAbc9
+import P.ShafarevichVarieties.HormanderL2Estimates.ExistsCoverParametrizingPoints
 import P.ShafarevichVarieties.HormanderL2Estimates.StarIdentityFactorialBoundMap
 import P.ShafarevichVarieties.PeriodMaps.ProjectiveVarietiesLemmas
 import P.TranscendenceValuations.DerivativeValuationBounds.GeneralType
@@ -17,19 +17,19 @@ open Arithmetic.Hyperbolic
 
 namespace ProjectiveVarieties
 
-theorem resolveProjectiveVarieties_2 : ResolveQualitativeNaturalAbcData where
+theorem resolveProjectiveVarieties_2 : ResolveHyperbolicityAndL2InputsData where
   resolve := qualitativeNaturalAbc_8
-  projectiveVarieties_6 := qualitativeNaturalAbcSmooth
+  projectiveVarieties_6 := hyperbolicityAndL2InputsSmooth
   qualitativeNaturalAbc_5 := qualitativeNaturalAbc_11
   qualitativeNaturalAbc_7 := qualitativeNaturalAbc_16
   qualitativeNaturalAbc_3 := qualitativeNaturalAbc_14
   qualitativeNaturalAbc_6 := qualitativeNaturalAbc_9
   arithmeticInProof_45 := qualitativeNaturalAbc_10
   qualitativeNaturalAbc_2 := qualitativeNaturalAbc_12
-  qualitativeNaturalAbc_4 := qualitativeNaturalAbc
+  qualitativeNaturalAbc_4 := exists_cover_parametrizing_points
   hMap_152 := starIdentityFactorialBoundMap
 
-theorem qualitativeNaturalAbc_13 : QualitativeNaturalAbc :=
+theorem qualitativeNaturalAbc_13 : HyperbolicityAndL2Inputs :=
   have z := SmoothHypersurfaces.explicitBounds_15
   have s := filterInProof_2
   have psImpl := s.birationalInProof_8 z.birationalInProof_4

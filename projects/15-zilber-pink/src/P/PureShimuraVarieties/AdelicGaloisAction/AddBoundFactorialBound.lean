@@ -76,7 +76,7 @@ theorem absoluteValueEqNorm (r : ℕ) [Fact r.Prime] : ∃ j : PadicAlgCl r →+
   rw [← map_natCast (algebraMap ℚ_[r] _), norm_algebraMap']
   exact Padic.norm_p_lt_one
 theorem factorialBound {D : Dt} {U E} (q : StarIdentityConstantCoeffCondition D.L.c) (f : Top.SubfieldWittVectorCondition D U) (p : Top.submoduleInProof_22 D E) (r : ℕ) [Fact r.Prime]
-    (oneLtLog : Top.InjInjectivePadicValNatData r (Module.finrank ℚ U) E) : MulFinTwoEtaFinTwoTheory.ContainsSpecialLinearImpl D r U := by
+    (oneLtLog : Top.InjInjectivePadicValNatData r (Module.finrank ℚ U) E) : MulFinTwoEtaFinTwoTheory.IntegralEigenvalueWitnesses D r U := by
   obtain ⟨θ, it, t1, ω, w1Impl, w2Impl, submoduleExpSym⟩ := existsIsIntegralStar p q
   obtain ⟨j, hj⟩ := absoluteValueEqNorm r
   refine q.factorialBound (k := PadicAlgCl r) f.2 f.1 w1Impl (minpoly.irreducible it).separable w2Impl fun μ v v0 e g g1 g2 α z => ?_

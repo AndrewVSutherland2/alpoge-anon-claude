@@ -25,7 +25,7 @@ private theorem oneBound_251 {F L : Type} [Field F] [Field L] [NumberField L] [A
     simpa using mul_le_mul ((hO' a).1 a.2) hx (by positivity) zero_le_one
 
 theorem sumsExtension : SubalgebraConditionCondition_6 := by
-  intro sumsImpl mvPolynomialNorm extension aevalEqAlgebraMap model finrankEqA splitting matrixInProof_15 formallyUnramifiedLocalization metricStrictBound g n r ε B hg hε0 hSubMemPow hB hM F _ _ hF A I S hA hI hradImpl hn hred
+  intro argumentInProof_160 mvPolynomialNorm extension aevalEqAlgebraMap model finrankEqA splitting matrixInProof_15 formallyUnramifiedLocalization metricStrictBound g n r ε B hg hε0 hSubMemPow hB hM F _ _ hF A I S hA hI hradImpl hn hred
   subst hn
   have := finrankEqA F g A I hA hI
   obtain ⟨L, _, _, _, χ, hMem_20, hdegImpl, hinj, hvan, hσ⟩ := splitting F A I hradImpl inferInstance
@@ -38,7 +38,7 @@ theorem sumsExtension : SubalgebraConditionCondition_6 := by
   have hA' : IsPointedCurve g A' := aevalEqAlgebraMap F L g A A' j hj hA
   have hinjImpl : Function.Injective χ' := fun a b hab =>
     hinj (AlgHom.ext fun f => by rw [← hχ' a f, ← hχ' b f, hab])
-  obtain ⟨isAbovePlace_4, hfin, hOverBound⟩ := sumsImpl.2.2.1 F L
+  obtain ⟨isAbovePlace_4, hfin, hOverBound⟩ := argumentInProof_160.2.2.1 F L
   set S' := (hfin (S : Set (FinitePlace F)) S.finite_toSet).toFinset with hS'
   have hFinitePlaceIdentity_22 : (S' : Set (FinitePlace L)) = aevalEqZero_3 L (S : Set (FinitePlace F)) := by simp [S']
   have hbelow : ∀ v : FinitePlace L, ∃ w : FinitePlace F, v ∈ aevalEqZero_3 L {w} := by

@@ -86,7 +86,7 @@ def PrimesLocCondition : Prop := ∀ {X : Type} [MetricSpace X] [MulAction subgr
   ∀ φ p δ (pt' : X), SubgroupEquivSubmoduleCondition Z pt φ p δ → SubgroupEquivSubmoduleCondition Z pt' φ p (δ + 2 * dist pt pt')
 def StdSubmoduleCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (K : RealDepData A n), K.Std → ∀ {σ : Type} [Fintype σ] [DecidableEq σ] [IntMetricSpaceMulActionDepClass σ] (Z : σ × K.C → submoduleInProof_16) (z : σ → ℝ) (a : σ × Fin n → ℝ≥0),
   LocMeasureCondition Z (K.filterInProof_4 z) 0 → (∀ α, K.CardNatAbsCondition (IntMetricSpaceMulActionDepClass.int α) (z α)) → Fintype.card σ ≤ K.Q ^ 15 → ∑ x, (a x : ℝ) ≤ (K.Q : ℝ) ^ 28 →
-  ∃ y, K.SubmoduleSubmoduleConditionCondition_2 y ∧ K.subsemiringMvPolynomial Z (K.mvPolynomialIffEval σ) a y (K.erImpl 60) 100 1 ∧ A.D y ≤ K.affineHeightImpl z a + K.erImpl 60 * K.lam * K.J
+  ∃ y, K.SubmoduleSubmoduleConditionCondition_2 y ∧ K.subsemiringMvPolynomial Z (K.mvPolynomialIffEval σ) a y (K.erImpl 60) 100 1 ∧ A.D y ≤ K.depthWeightedSum z a + K.erImpl 60 * K.lam * K.J
 def SubmoduleSubgroupEquivCondition_3 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (K : RealDepData A n), K.LamLowDepData → ∀ {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] [DecidableEq σ] (Z : 𝒜 → submoduleInProof_16)
   (w w' : σ → 𝒜 → A.idealMvPowerSeries) (α γ : σ) (a : σ × Fin n → ℝ≥0) (y : A.M.F) (N : Fin K.k → ℤ) (g : Fin K.k → subgroupEquiv)
   (φ : Fin K.k → (𝒜 → ℤ) → 𝒜 → ℤ), (∀ l, Loc (Z l)) → α ≠ γ → SubMembershipCondition (fun j => a (α, j)) (fun j => a (γ, j)) →

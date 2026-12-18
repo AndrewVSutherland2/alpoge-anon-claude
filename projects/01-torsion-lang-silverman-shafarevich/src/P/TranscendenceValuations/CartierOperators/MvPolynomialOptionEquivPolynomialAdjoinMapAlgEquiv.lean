@@ -1358,7 +1358,7 @@ theorem intermediateFieldIdentity_78 (h : EtaleCoordinates I u θ Δ N) {Ω : Ty
       · rw [← ht]; exact hmemB θ
     exact hle2 key
 
-theorem EtaleCoordinates.condImpl (h : EtaleCoordinates I u θ Δ N) {Ω : Type} [Field Ω] [Algebra k Ω] {y : σ → Ω} (hy : colLeSpan k y = I) :
+theorem EtaleCoordinates.relfinrank_eq_and_mul_mem (h : EtaleCoordinates I u θ Δ N) {Ω : Type} [Field Ω] [Algebra k Ω] {y : σ → Ω} (hy : colLeSpan k y = I) :
     (adjoin k (Set.range fun a => aeval y (u a))).relfinrank (adjoin k (Set.range y)) = N ∧
     ∀ c ∈ adjoin k (Set.range y), IsIntegral (Algebra.adjoin k (Set.range y)) c →
       aeval y Δ * c ∈ Algebra.adjoin k (Set.range y) :=
@@ -5647,7 +5647,7 @@ theorem idealMemAlgebraMap {κ σ : Type} [Field κ] [Fintype σ] (J : Ideal (Mv
       (algebraMap (MvPolynomial σ κ ⧸ J) (FractionRing (MvPolynomial σ κ ⧸ J))).codRestrict (Algebra.adjoin κ (Set.range y)) (fun b => (hadj _).mpr ⟨b, rfl⟩)
     exact IsIntegral.map_of_comp_eq φ (RingHom.id (FractionRing (MvPolynomial σ κ ⧸ J))) (RingHom.ext fun b => rfl) hc
   obtain ⟨n, u, θ, N, hC⟩ := h
-  have key := (hC.condImpl hidl).2 c hcF hCIdentity_3
+  have key := (hC.relfinrank_eq_and_mul_mem hidl).2 c hcF hCIdentity_3
   rw [hyP] at key
   obtain ⟨b, hb⟩ := (hadj _).mp key
   exact ⟨b, by rw [hb, Algebra.smul_def]⟩
@@ -5723,7 +5723,7 @@ theorem lamGt_31 : PrimeValuationSubringCondition_3 fun V => ∀ h : ValuationSu
   refine ⟨m, hm, fun p hp hpmImpl V hV hg => ?_⟩
   obtain ⟨hC, hB⟩ := hallImpl p hp hpmImpl V hV
   intro q hq hq0Impl Ω _ _ (y : S.ι → Ω) hy
-  have hcondImpl := (hC.condImpl (Ω := Ω) (y := y) hy).1
+  have hcondImpl := (hC.relfinrank_eq_and_mul_mem (Ω := Ω) (y := y) hy).1
   have hfunImpl : (fun a : Fin S.n => aeval y (mvPolynomialInProof_256 V ((bind₁ S.F)^[0] (X (Sum.inl a) : MvPolynomial S.ι AlgebraicClosureCarrier)))) =
       fun a => y (Sum.inl a) := by
     funext a

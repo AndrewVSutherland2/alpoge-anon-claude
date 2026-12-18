@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds
 open SiegelModularVarieties OptimalSubvarieties Matrix Complex MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower)
+open SiegelOptimalBounds (IsLarge E iteratedTower)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht logDiscr_2 submoduleInProof_3 NotInPrimeSubalgebraCondition rtImpl MvPolynomialAevalCondition matrixInProof_2 MetricBallCondition_4 DimFinrankCondition LieTCondition SubValuationSubringCondition IsSymmSubCondition tendstoGtAtTop_2)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
@@ -38,9 +38,9 @@ def MvPolynomialUnivCondition {A κ : Type} (θ : A → κ → ℂ) (w ω : ℕ)
 
 def SubringValuationCondition {σ : Type} (R : ℕ) (S : σ → ℂ) (q : Ideal (MvPolynomial σ ℂ)) : Prop := q.IsPrime ∧ (∀ P ∈ q, eval S P = 0) ∧
   ∀ f : MvPolynomial σ ℤ, IntegralClosureBounds.submoduleInProof_10 f R (2 ^ R) → aeval S f = 0 → map (Int.castRingHom ℂ) f ∈ q
-def ContainsSpecialLinearCardCondition_3 : Prop := ∀ (α β : Type) [Fintype α] [Fintype β] (R : ℕ), ContainsSpecialLinearImpl R → Fintype.card α ≤ R → Fintype.card β ≤ R →
+def ContainsSpecialLinearCardCondition_3 : Prop := ∀ (α β : Type) [Fintype α] [Fintype β] (R : ℕ), IsLarge R → Fintype.card α ≤ R → Fintype.card β ≤ R →
   ∀ (a : α → ℂ) (b : β → ℂ) q', SubringValuationCondition (E 2 R) a q' → ∃ q, SubringValuationCondition R (Sum.elim a b) q ∧ ∀ P, rename Sum.inl P ∈ q ↔ P ∈ q'
-def ContainsSpecialLinearCardCondition_2 : Prop := ∀ (α β γ : Type) [Fintype α] [Fintype β] [Fintype γ] (R : ℕ), ContainsSpecialLinearImpl R → Fintype.card α ≤ R →
+def ContainsSpecialLinearCardCondition_2 : Prop := ∀ (α β γ : Type) [Fintype α] [Fintype β] [Fintype γ] (R : ℕ), IsLarge R → Fintype.card α ≤ R →
   Fintype.card β ≤ R → Fintype.card γ ≤ R → ∀ (a : α → ℂ) (b : β → ℂ) (e : γ → β) d (H : ℝ), NumberFieldFinrankCondition_4 a d H →
   (∀ q, SubringValuationCondition R (Sum.elim a b) q → (∀ i, X (.inl i) - C (a i) ∈ q) → ∀ j, X (.inr (e j)) - C (b (e j)) ∈ q) →
     NumberFieldFinrankCondition_4 (Sum.elim a (b ∘ e)) (E 4 R * d) (E 4 R * (H + 1))
@@ -120,7 +120,7 @@ end
 def SubringConditionAevalIdentity : Prop := SubringCondition_11 9 fun g r _ _ D R => MvPolynomialIsAlgebraicCondition (detEqUniv g r) D.θ D.aevalIdentity_2 D.EncArrTopEncData R (E (600 * ((g + r) ^ 2 + 2)) R)
 def ModelSpecCondition_6 : Prop := ContainsSpecialLinearCardCondition_3 → ContainsSpecialLinearCardCondition_2 → SubringMvPolynomialCondition_2 → SubringConditionUnivCondition → SubringConditionAevalIdentity_2 → SubringConditionMvPolynomial → SubringSubCondition_6 → SubringLieCondition_5 → SubringConditionAevalIdentity
 def ModelSpecCondition_3 : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ : A → κ → ℂ) 𝒯 subMembershipSubalgebra sp EncArrTopEncData ζ (R c : ℕ), F.ModelInProof X θ 𝒯 →
-  F.Spec X θ subMembershipSubalgebra sp EncArrTopEncData ζ → ContainsSpecialLinearImpl R → Fintype.card κ ≤ R → R ≤ c → EncArrTopEncData X c → (∀ S, subMembershipSubalgebra S → ∃ N, EncArrTopEncData S N) →
+  F.Spec X θ subMembershipSubalgebra sp EncArrTopEncData ζ → IsLarge R → Fintype.card κ ≤ R → R ≤ c → EncArrTopEncData X c → (∀ S, subMembershipSubalgebra S → ∃ N, EncArrTopEncData S N) →
   (∀ S N N', N ≤ N' → EncArrTopEncData S N → EncArrTopEncData S N') → (∀ N, {S | subMembershipSubalgebra S ∧ EncArrTopEncData S N}.ncard ≤ (N + 2) ^ c ∧
     ∀ S, subMembershipSubalgebra S → EncArrTopEncData S N → MvPolynomialUnivCondition θ (F.dim X (F.isHomogeneousIdentity θ) S) ((N + 2) ^ c) S) →
   MvPolynomialIsAlgebraicCondition X θ sp EncArrTopEncData (E 1 R) c → MvPolynomialNcardCondition X θ subMembershipSubalgebra EncArrTopEncData R (E 3 c)

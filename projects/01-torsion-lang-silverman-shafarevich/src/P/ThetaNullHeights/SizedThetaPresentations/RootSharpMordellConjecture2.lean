@@ -60,7 +60,7 @@ private theorem aevalEqIdeal {σ : Type} (I : Ideal (MvPolynomial σ ℤ)) (F : 
     MvPolynomial.algHom_ext fun l => by rw [aeval_X]; rfl
   exact DFunLike.congr_fun h F
 
-theorem rootSharpMordellConjecture_5 : LiftConeConditionCondition_3 := by
+theorem coneFrameChart_of_lift : LiftConeConditionCondition_3 := by
   classical
   intro G G' hGG' hA hV g M s T hL hs
   have hG : ValuationCondition G := hGG'.1

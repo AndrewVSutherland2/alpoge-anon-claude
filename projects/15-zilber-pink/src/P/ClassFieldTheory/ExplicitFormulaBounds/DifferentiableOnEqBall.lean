@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace TendstoIioCondition
 
@@ -52,4 +52,4 @@ theorem differentiableOnEqBall_2 (g : ℂ → ℂ) (c : ℂ) (r : ℝ) (hr : 0 <
 
 end TendstoIioCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

@@ -6,8 +6,8 @@ public import P.ResidueBoxFamilies.OrderReduction.BoxValCastOfLt
 public import P.ResidueBoxFamilies.OrderReduction.ArtinLSeries
 public import P.BoxTileEstimates.ShearedBoxEstimates.Exact
 public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZero
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.GaloisPrimeEstimates.ScaleParameters.CardBound
 
 @[expose] public section
@@ -239,9 +239,9 @@ theorem powLeLog_29 (hS : NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, 
       rw [h0] at hlt
       exact lt_irrefl _ hlt
     have hF := hErrBound _ (hSLeUniv (ν v) hAddEqBy_222 hNeInProof)
-    have d1 : dist ((e.famBox_2 (ν v) s.y).Y X₀) ((e.famBox_2 (ν v) (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X₀) ≤
+    have d1 : dist ((e.famBox_2 (ν v) s.y).Y X₀) ((e.famBox_2 (ν v) (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X₀) ≤
         ε * Real.sqrt (Fintype.card σ) :=
-      (FamilyOperations.CondSuccCondition.distDistBound 1 _ (FamilyOperations.CondSuccCondition.comapSubmodule _ s.isOpenMemTarget)) X₀ hValuationIdentity_3
+      (FamilyOperations.CondSuccCondition.distDistBound 1 _ (FamilyOperations.CondSuccCondition.comap _ s.isOpenMemTarget)) X₀ hValuationIdentity_3
     have d2 := hcnImpl c' (by omega) w sc g invLeInv hG e (ofApply h η (matrixInProof_118 A f)) m 0 k₁.toNat 5 q Q (Hn + k') hCS matrixMorGt
       s.ζ s.good (v := ν v) (by have := hv1.1; omega) hv1.2 (by linarith) hH.powBoundInProof_9 hH.completionIdentity hH.hPowEqLog_2 hH.hValueNonneg_7 X₀ hValuationIdentity_3
     have d3 := le_trans (le_abs_self _) (Real.abs_le_sqrt hF)
@@ -250,12 +250,12 @@ theorem powLeLog_29 (hS : NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, 
         (k' : ℝ≥0)⁻¹ • (((k' : ℝ≥0) * t) • (BoxTileEstimates.subInProof_30 e (fun α => (matrixMorGt α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν v) q).Y X₀) := by
       rw [smul_smul, ← mul_assoc, inv_mul_cancel₀ hNodes_2, one_mul]
     have triImpl := dist_triangle4 (t • (e.famBox_2 (ν v) s.y).Y X₀)
-      (t • (e.famBox_2 (ν v) (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X₀)
+      (t • (e.famBox_2 (ν v) (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X₀)
       (t • (BoxTileEstimates.subInProof_30 e (fun α => (matrixMorGt α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν v) q).Y X₀)
       ((k' : ℝ≥0)⁻¹ • rangeNatDegree_2.saturatedFiltration.fiber ((ν v : ℚ), (1 : ℚ)))
     have e1 := ArithmeticProofFramework.RadialMetricAction.distIdentity t ((e.famBox_2 (ν v) s.y).Y X₀)
-      ((e.famBox_2 (ν v) (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X₀)
-    have e2 := ArithmeticProofFramework.RadialMetricAction.distIdentity t ((e.famBox_2 (ν v) (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X₀)
+      ((e.famBox_2 (ν v) (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X₀)
+    have e2 := ArithmeticProofFramework.RadialMetricAction.distIdentity t ((e.famBox_2 (ν v) (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X₀)
       ((BoxTileEstimates.subInProof_30 e (fun α => (matrixMorGt α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν v) q).Y X₀)
     have e3Impl : dist (t • (BoxTileEstimates.subInProof_30 e (fun α => (matrixMorGt α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν v) q).Y X₀)
         ((k' : ℝ≥0)⁻¹ • rangeNatDegree_2.saturatedFiltration.fiber ((ν v : ℚ), (1 : ℚ))) =

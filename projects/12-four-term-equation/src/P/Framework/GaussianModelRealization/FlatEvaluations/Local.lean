@@ -43,7 +43,7 @@ def cardSSup [Fintype ρ] [Fintype κ] {E : Finset ℝ} (φ : GNonnegMonoGNonneg
 
 def filterInProof_2 : Filter (ℕ × ℕ) := atTop.curry (hyperfilter ℕ : Filter ℕ)
 
-def LocalImpl (I : Finset BinaryIndex) (E : Finset ℝ) (x : PartitionPath BinaryIndex) : Prop := x.IsNonnegativeFiltration ∧ x.IsFiltrationOn I ∧ RenamingCondition_2 x E
+def IsStepFiltration (I : Finset BinaryIndex) (E : Finset ℝ) (x : PartitionPath BinaryIndex) : Prop := x.IsNonnegativeFiltration ∧ x.IsFiltrationOn I ∧ RenamingCondition_2 x E
 
 structure FlatMassMoveMoveData (dualNumber : Flat) where
   M : FiniteMassSubmoduleSystem.{0} ℚ
@@ -58,7 +58,7 @@ structure FlatMassMoveMoveData (dualNumber : Flat) where
     Disjoint I I' → F (x.add x') = F x ⊞₂ F x'
   prod : IndependentRanksMultiply PartitionPath.IsNonnegativeFiltration F
   link : ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] (s : FilteredColumnSystem BinaryIndex ρ κ) (I : Finset BinaryIndex) (E : Finset ℝ),
-    s.IsAdmissible (LocalImpl I E) →
+    s.IsAdmissible (IsStepFiltration I E) →
     Tendsto (fun p : ℕ × ℕ => cardSSup (polynomialGNonneg dualNumber.toTensorValuation (inlInr_8 E p.2 p.1)) s I p.2 p.1) filterInProof_2
       (𝓝 (integratedColumnRank F s))
 

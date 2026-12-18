@@ -6,7 +6,7 @@ noncomputable section
 open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 open NormalForms IterateZeroApplyMonotoneNatOfLeTheory
 
 private def rangeIccImage (g : ℕ) (S : Finset ℕ) (B : ℕ) : Finset (ℕ × ℕ × ℕ × ℤ) :=
@@ -226,14 +226,14 @@ private theorem valueEqZero_900 (memUnionLeft_3 : NormedAddCommGroupInnerProduct
   show (C.f i * C.f j).coeff (-(l : ℤ)) • C.f l = 0
   rw [hprodImpl _ (by omega), zero_smul]
 
-private theorem coeffTopIffIsForm (memUnionLeft_3 : NormedAddCommGroupInnerProduct_4) (hTB : LamIdentityAbcStatementCondition) (hTr : CoeffIsAdmissibleCondition) {L : Type} [Field L]
+private theorem coeffTopIffIsForm (memUnionLeft_3 : NormedAddCommGroupInnerProduct_4) (hTB : MulRemainderOrderLe) (hTr : CoeffIsAdmissibleCondition) {L : Type} [Field L]
     (hg : 0 < g) {S : Finset ℕ} (hS : CardCondition_8 g S) (C : MvPolynomialPolynomialConstBallData R g) (hCS : C.cardLeDistBound = S) (x : ℕ × ℤ → R) (ρ : R →+* L)
     (hT : (C.map ρ).AnalyticAtSubringCondition)
     (hu : ∀ C' : MvPolynomialPolynomialConstBallData L g, C'.IsAdmissibleImpl → C'.SubMatrixLowRelEqCases → C'.cardLeDistBound = S → (∀ p ∈ rangeIccInProof g, C'.c p.1 p.2 = ρ (x p)) →
       C.map ρ = C')
     (hlowImpl : ∀ i ≤ 4 * g + 1, ∀ j ≤ 4 * g + 1, ∀ n < -(arithmeticGenus g : ℤ), (C.sumMemSubmodule_2 i j).coeff n = 0) :
     (∀ ω ∈ rangeIccImage g S (arithmeticGenus g), ρ (coeffTop C x ω) = 0) ↔
-      ∃ C' : MvPolynomialPolynomialConstBallData L g, C'.IsFormImpl S ∧ ∀ p ∈ rangeIccInProof g, C'.c p.1 p.2 = ρ (x p) := by
+      ∃ C' : MvPolynomialPolynomialConstBallData L g, C'.IsNormalForm S ∧ ∀ p ∈ rangeIccInProof g, C'.c p.1 p.2 = ρ (x p) := by
   classical
   have hDf : ∀ j n, ((C.map ρ).f j).coeff n = ρ ((C.f j).coeff n) := fun j n => by simp [MvPolynomialPolynomialConstBallData.map]
   have hc : ∀ j w, (C.map ρ).c j w = ρ (C.c j w) := fun j w => hDf j _
@@ -464,4 +464,4 @@ theorem idealMvPolynomial_31 : ArithmeticGenusCondition_11 := by
     rw [aevalInProof_83, ← hc]
     rfl
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

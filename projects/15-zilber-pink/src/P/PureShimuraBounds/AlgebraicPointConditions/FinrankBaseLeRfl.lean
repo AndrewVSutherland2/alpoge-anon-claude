@@ -20,14 +20,14 @@ theorem polynomialIdentityEqRes {D : Dt} {P s : memPts D.n} {c : ℝ} {y} (a : A
   rw [idealIdentityIdentity_2, transpose_mul]
   simpa only [mul_assoc] using k
 open Classical in
-theorem imageInProof_12 (lv : PureShimura.F.CanonicalHeightsImpl) {D : Dt} {M M' : ℕ} {PP T : Finset (memPts D.n)} {c : ℝ} (h : SubMembershipArithmeticAction_5 D M' PP c)
+theorem imageInProof_12 (lv : PureShimura.F.MemCongruenceSubgroupIff) {D : Dt} {M M' : ℕ} {PP T : Finset (memPts D.n)} {c : ℝ} (h : SubMembershipArithmeticAction_5 D M' PP c)
     (t : ∀ γ ∈ D.subMembership M', ∃ s ∈ T, s * γ ∈ D.subMembership M) : SubMembershipArithmeticAction_5 D M (Finset.image₂ (· * ·) T PP) c := fun y m => by
   obtain ⟨γ, a, P, b, r⟩ := h y m
   obtain ⟨s, u, v⟩ := t γ a
   have := mul_mem (AdelicGaloisAction.subMembershipLePow (one_dvd _) v) (inv_mem (AdelicGaloisAction.subMembershipLePow (one_dvd _) a))
   rw [mul_inv_cancel_right] at this
   exact ⟨_, v, _, Finset.mem_image₂_of_mem u b, TorCondition.arithmeticActionIdentity s γ y ▸ polynomialIdentityEqRes (((lv D 1).1 s).1 this).1 r⟩
-theorem redIdx (lv : PureShimura.F.CanonicalHeightsImpl) (red : SubmoduleIsHomogeneousCondition) (idx : mvPolynomialInProof_2.OneCardCondition) : IntermediateFieldAdjoinCondition_11 := fun D M M0 => by
+theorem redIdx (lv : PureShimura.F.MemCongruenceSubgroupIff) (red : SubmoduleIsHomogeneousCondition) (idx : mvPolynomialInProof_2.OneCardCondition) : IntermediateFieldAdjoinCondition_11 := fun D M M0 => by
   classical
   obtain ⟨c, PP, c0, h⟩ := red D
   have := ((idx D).1 M M0).2

@@ -15,11 +15,11 @@ def valuationLePow {X : Prop} {α : Type} {P : α → Prop} (_ : X → ∃ a, P 
 def toLinearMapToAddMonoidHom {X : Prop} {P : ℕ → Prop} (_ : X → SiegelModularVarieties.PrimesPminLogPminData P) := P
 def sizedSubring {X : Prop} {P : ℕ → ℕ → Prop} (_ : X → SiegelModularVarieties.PrimesPminLogPminData fun M => ∃ c, P M c) := P
 instance instSized_2 (n : ℕ) : SizedImpl (LieLattice n) := ⟨fun L => (subringInProof_5 n).depGt (subringInProof_5 L.c)⟩
-instance instSized : SizedImpl Dt := ⟨fun D => .subringLinearMap fun R => ContainsSpecialLinearImpl R ∧ MatrixDerivationCondition D.L R ∧ MvPolynomialMatrixCondition ℝ R D.y₀⟩
+instance instSized : SizedImpl Dt := ⟨fun D => .subringLinearMap fun R => IsLarge R ∧ MatrixDerivationCondition D.L R ∧ MvPolynomialMatrixCondition ℝ R D.y₀⟩
 def Za {σ K : Type} [CommRing K] (x : σ → K) : EncArrTopEncData := ⟨fun R => ∀ i, IsAlgebraicSubringCondition R (x i), fun h l i =>
   let ⟨P, a, b, c, d⟩ := h i; ⟨P, a, b.trans l, fun j => (c j).trans (by exact_mod_cast l), d⟩⟩
 def matrixLie (D : Dt) : EncArrTopEncData := .subringLinearMap fun R => ∃ J ∈ D.X, ∃ (E : _) (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (P : Lie.IntermediateFieldMatrixSubmoduleData D.L J E A ⊤),
-  Lie.FiniteDimensionalStarCondition E ∧ P.FullImpl ∧ Aᵀ = A ∧ 2 ≤ r ∧ E ≤ IntermediateField.adjoin ℚ {z ∈ E | IsAlgebraicSubringCondition R z} ∧ ∀ i, (Za (P.e i)).p R ∧ (Za (P.f i)).p R
+  Lie.FiniteDimensionalStarCondition E ∧ P.ConjugatesCommute ∧ Aᵀ = A ∧ 2 ≤ r ∧ E ≤ IntermediateField.adjoin ℚ {z ∈ E | IsAlgebraicSubringCondition R z} ∧ ∀ i, (Za (P.e i)).p R ∧ (Za (P.f i)).p R
 abbrev MvPolynomialAevalCondition_8 (D : Dt) : EncArrTopEncData := (subringInProof_5 D).depGt (matrixLie D)
 abbrev ZcImpl (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) (t : Fin 2 → FlipCondition D.n ℚ) : EncArrTopEncData := (MvPolynomialAevalCondition_8 D).depGt ((Za y).depGt (subringInProof_5 t))
 abbrev ZsImpl {n : ℕ} (H : Dt) (φ : Matrix (Fin n) (Fin H.n) ℚ) (c : MatrixMvPolynomialCondition n ℝ) : EncArrTopEncData := (subringInProof_5 H).depGt ((subringInProof_5 φ).depGt (Za c))
@@ -30,7 +30,7 @@ def mvPolynomialMatrix_9 (φ : Matrix (Fin D.n) (Fin k) ℚ) (e : FlipCondition 
 abbrev subringDepGt (φ : Matrix (Fin D.n) (Fin k) ℚ) (e : FlipCondition m ℚ) : EncArrTopEncData := (subringInProof_5 e).depGt (mvPolynomialMatrix_9 ρ ψ a φ e)
 variable (y : MatrixMvPolynomialCondition D.n ℝ) (z : FlipCondition m ℝ) (t : Fin 2 → FlipCondition D.n ℚ) (e : Fin 2 → FlipCondition m ℚ)
 abbrev Zd : EncArrTopEncData := (ZcImpl D y t).depGt ((subringInProof_5 m).depGt ((subringInProof_5 ρ).depGt ((subringInProof_5 ψ).depGt ((subringInProof_5 a).depGt ((Za fun p : _ × _ => z p.1 p.2).depGt (subringInProof_5 e))))))
-def CutOutInWeightDepGtCondition (Q : EncArrTopEncData → Prop) : Prop := CardSubMembershipCondition ρ ψ a y z t e ∧ Q (Zd ρ ψ a y z t e) ∧ ∀ i, ∃ H φ c y' t', MatrixRankEvalDistinctSpanData D (t i) H φ c ∧ InvariantKernel.CutOutInWeightImpl H y' t' ∧
+def CutOutInWeightDepGtCondition (Q : EncArrTopEncData → Prop) : Prop := CardSubMembershipCondition ρ ψ a y z t e ∧ Q (Zd ρ ψ a y z t e) ∧ ∀ i, ∃ H φ c y' t', MatrixRankEvalDistinctSpanData D (t i) H φ c ∧ InvariantKernel.FixingInvolutionPair H y' t' ∧
   Q ((ZcImpl H y' t').depGt (ZsImpl H φ c)) ∧ ∀ j, ∃ H' φ' c' e', MatrixRankEvalDistinctSpanData H (t' j) H' φ' c' ∧ e' * e i = e' ∧ (∀ b ∈ CommuteIsHomogeneousCondition ρ a φ, b * matrixInProof_8 e' = matrixInProof_8 e' * b) ∧
     submonoidInProof_5 ρ ψ a (aevalIff_2 φ y' + c) (φ * φ') e' ∧ Q ((ZsImpl H' φ' c').depGt (subringDepGt ρ ψ a (φ * φ') e'))
 end
@@ -42,31 +42,31 @@ instance instSizedSubgroup {D : Dt} {t} : SizedImpl (FixedLocusForms.subgroupInP
   (.all fun j => sizedSubgroup (W.s i j))⟩
 variable [Sc] {S T U : EncArrTopEncData} {i j k : ℕ} {β : Type} {F : β → EncArrTopEncData} {P Q : β → Prop}
 theorem comapEqValuation {X : (EncArrTopEncData → Prop) → Prop} (m : ∀ Q Q' : EncArrTopEncData → Prop, (∀ T, Q T → Q' T) → X Q → X Q') (o : X fun _ => True) :
-    X (RelativeInequalityAt (.subringLinearMap fun R => X (·.p R)) · 0) := by
+    X (SizeBoundAt (.subringLinearMap fun R => X (·.p R)) · 0) := by
   classical
   by_cases h : ∃ R, X (·.p R)
   · exact m _ _ (fun T t => ⟨fun R ⟨r, l, x⟩ => T.mono t ((Nat.find_min' h x).trans l)⟩) (Nat.find_spec h)
   · exact m _ _ (fun T _ => ⟨fun R ⟨r, _, x⟩ => (h ⟨r, x⟩).elim⟩) o
-theorem existsRelativeInequalityAt_6 {D y t} (h : addSubgroupInProof_2 D y t) : ∃ m ρ ψ a z e, CutOutInWeightDepGtCondition (m := m) ρ ψ a y z t e (RelativeInequalityAt (depGtAddSubgroup D y t) · 0) :=
+theorem existsSizeBoundAt_6 {D y t} (h : addSubgroupInProof_2 D y t) : ∃ m ρ ψ a z e, CutOutInWeightDepGtCondition (m := m) ρ ψ a y z t e (SizeBoundAt (depGtAddSubgroup D y t) · 0) :=
   comapEqValuation (X := fun Q => ∃ m ρ ψ a z e, CutOutInWeightDepGtCondition (m := m) ρ ψ a y z t e Q) (fun _ _ q ⟨m, ρ, ψ, a, z, e, d, s, u⟩ => ⟨m, ρ, ψ, a, z, e, d, q _ s, fun i =>
     let ⟨H, φ, c, y', t', h1, h2, h3, v⟩ := u i; ⟨H, φ, c, y', t', h1, h2, q _ h3, fun j =>
       let ⟨H', φ', c', e', g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog⟩ := v j; ⟨H', φ', c', e', g1, g2, continuousLinearMapInProof, subgroupInProof_2, q _ decayLog⟩⟩⟩)
   (let ⟨m, ρ, ψ, a, z, e, d⟩ := h; ⟨m, ρ, ψ, a, z, e, d, trivial, fun i => let ⟨H, φ, c, y', t', h1, h2, v⟩ := d.sub i
     ⟨H, φ, c, y', t', h1, h2, trivial, fun j => let ⟨H', φ', c', e', g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := v j; ⟨H', φ', c', e', g1, g2, continuousLinearMapInProof, subgroupInProof_2, trivial⟩⟩⟩)
-theorem existsAddSubgroupRelativeInequality {D} (h : PlaceValuationIdentityCondition D) : ∃ y t, addSubgroupInProof_2 D y t ∧ RelativeInequalityAt (addSubgroupSized D) (AevalMatrixCondition D y t) 0 :=
+theorem existsAddSubgroupRelativeInequality {D} (h : PlaceValuationIdentityCondition D) : ∃ y t, addSubgroupInProof_2 D y t ∧ SizeBoundAt (addSubgroupSized D) (AevalMatrixCondition D y t) 0 :=
   comapEqValuation (X := fun Q => ∃ y t, addSubgroupInProof_2 D y t ∧ Q (AevalMatrixCondition D y t)) (fun _ _ q ⟨y, t, a, b⟩ => ⟨y, t, a, q _ b⟩) (let ⟨y, t, a⟩ := h; ⟨y, t, a, trivial⟩)
-theorem existsRelativeInequalityAtSized {H : Dt} {s} (h : ∃ H' φ' c', MatrixRankEvalDistinctSpanData H s H' φ' c') : ∃ H' φ' c', MatrixRankEvalDistinctSpanData H s H' φ' c' ∧ RelativeInequalityAt (sizedSubgroup s) (ZsImpl H' φ' c') 0 :=
+theorem existsSizeBoundAtSized {H : Dt} {s} (h : ∃ H' φ' c', MatrixRankEvalDistinctSpanData H s H' φ' c') : ∃ H' φ' c', MatrixRankEvalDistinctSpanData H s H' φ' c' ∧ SizeBoundAt (sizedSubgroup s) (ZsImpl H' φ' c') 0 :=
   comapEqValuation (X := fun Q => ∃ H' φ' c', MatrixRankEvalDistinctSpanData H s H' φ' c' ∧ Q (ZsImpl H' φ' c')) (fun _ _ q ⟨x, y, t, a, b⟩ => ⟨x, y, t, a, q _ b⟩)
     (let ⟨x, y, t, a⟩ := h; ⟨x, y, t, a, trivial⟩)
-theorem RelativeInequalityAt.submatrixIdentity (b : RelativeInequalityAt S (T.depGt U) i) : RelativeInequalityAt S T i := ⟨fun R s => (b.le R s).1⟩
-theorem RelativeInequalityAt.r (b : RelativeInequalityAt S (T.depGt U) i) : RelativeInequalityAt S U i := ⟨fun R s => (b.le R s).2⟩
-instance (priority := 90) Bd.zMemRange {V : EncArrTopEncData} [x : RelativeInequalityAt V (T.depGt U) i] {W : EncArrTopEncData} [z : subalgebraInProof (T.depGt U) W] [y : Bd S V j] : Bd S W (Nat.add i j) :=
+theorem SizeBoundAt.submatrixIdentity (b : SizeBoundAt S (T.depGt U) i) : SizeBoundAt S T i := ⟨fun R s => (b.le R s).1⟩
+theorem SizeBoundAt.r (b : SizeBoundAt S (T.depGt U) i) : SizeBoundAt S U i := ⟨fun R s => (b.le R s).2⟩
+instance (priority := 90) Bd.zMemRange {V : EncArrTopEncData} [x : SizeBoundAt V (T.depGt U) i] {W : EncArrTopEncData} [z : subalgebraInProof (T.depGt U) W] [y : Bd S V j] : Bd S W (Nat.add i j) :=
   ⟨fun R s => W.mono (z.le _ (x.le _ (y.le R s))) (addIdentity_45 i j R).ge⟩
 instance Bd.matrixIdentityToLieHom {D : Dt} [Bd S (subringInProof_5 D) i] : Bd S (subringInProof_5 D.L) i := .evalIdentity_31 (T := subringInProof_5 D) fun _ ⟨_, l, h⟩ =>
   ⟨h.2.1.1.trans l, fun a b c => le_trans (Int.ofNat_le.1 (Int.natCast_natAbs _ ▸ h.2.1.2 a b c)) l⟩
 instance Bd.totalDegreeIffEval {D : Dt} [Bd S (subringInProof_5 D) i] : Bd S (subringInProof_5 D.n) i := .evalIdentity_31 (T := subringInProof_5 D.L) fun _ h => h.1
 instance Bd.prodIdentity_3 {n : ℕ} {L : LieLattice n} [Bd S (subringInProof_5 L) i] : Bd S (subringInProof_5 L.c) i := .evalIdentity_31 (T := subringInProof_5 L) fun _ h => h.2
-theorem RelativeInequalityAt.eq {α : Type} [SizedImpl α] {a b : α} (h : a = b) : RelativeInequalityAt (subringInProof_5 b) (subringInProof_5 a) 0 := ⟨fun _ e => h ▸ e⟩
+theorem SizeBoundAt.eq {α : Type} [SizedImpl α] {a b : α} (h : a = b) : SizeBoundAt (subringInProof_5 b) (subringInProof_5 a) 0 := ⟨fun _ e => h ▸ e⟩
 instance (priority := 70) Bd.lam {α γ : Type} [SizedImpl γ] {f : α → γ} [x : ∀ z, Bd S (subringInProof_5 (f z)) i] : Bd S (subringInProof_5 (no_index f)) i := ⟨fun R s z => (x z).le R s⟩
 instance Bd.all {α : Type} {f : α → EncArrTopEncData} [x : ∀ z, Bd S (f z) i] : Bd S (.all f) i := ⟨fun R s z => (x z).le R s⟩
 instance Bd.instSubring_21 {n : ℕ} {s : Fin n} [Bd S (subringInProof_5 n) i] : Bd S (subringInProof_5 s.1) i := .evalIdentity_31 (T := subringInProof_5 n) fun _ h => s.2.le.trans h
@@ -93,11 +93,11 @@ theorem valuationBound_33 {P : ℕ → ℕ → Prop} (h : ∀ m, matrixInProof_7
     ((Nat.le_of_lt_succ (Finset.mem_range.1 l)).trans s)⟩) fun m l => ⟨c m, Finset.le_sup (Finset.mem_range.2 (by omega)), hc m⟩
 theorem matrixInProof_7.sumMemMulCommMem (f : ∀ c, P c → Q c) (h : matrixInProof_7 S k F P) : ∃ c, Q c := h.toLexIdentity.imp f
 theorem matrixInProof_7.le {b : ℕ} {P : ℕ → Prop} (h : ∃ c ≤ b, P c) : matrixInProof_7 (subringInProof_5 b) 0 subringInProof_5 P := let ⟨c, l, h⟩ := h; .intro c (b := .differentiableOnGtEval l) h
-theorem containsSpecialLinear_13 (R : ℕ) : ContainsSpecialLinearImpl (ValuationSubringValuationCondition 2 R) := (Bd.mvPolynomialOfNat (S := .top) (a := 65536)).le R trivial
+theorem containsSpecialLinear_13 (R : ℕ) : IsLarge (ValuationSubringValuationCondition 2 R) := (Bd.mvPolynomialOfNat (S := .top) (a := 65536)).le R trivial
 theorem powBoundInProof_5 (j R : ℕ) : A j R ≤ ValuationSubringValuationCondition j R := Monotone.iterate_le_of_le (ack_mono_right 6) Sc.le j R
-theorem matrixInProof_7.factorialBound (o : ∃ c, P c) (h : ∀ R, ContainsSpecialLinearImpl R → S.p R → ∃ c, (F c).p (ValuationSubringValuationCondition j R) ∧ P c) : matrixInProof_7 S (Nat.add j 2) F P :=
+theorem matrixInProof_7.factorialBound (o : ∃ c, P c) (h : ∀ R, IsLarge R → S.p R → ∃ c, (F c).p (ValuationSubringValuationCondition j R) ∧ P c) : matrixInProof_7 S (Nat.add j 2) F P :=
   .subringLinearMap o fun R s => addIdentity_45 j 2 R ▸ h _ (containsSpecialLinear_13 R) (S.mono s (rBound_3 2 R))
-theorem matrixInProof_7.langSilvermanConjectureArithmetic (o : ∃ c, P c) (h : ∀ R, ContainsSpecialLinearImpl R → S.p R → ∃ c, (F c).p (A j R) ∧ P c) : matrixInProof_7 S (Nat.add j 2) F P :=
+theorem matrixInProof_7.of_A_bound (o : ∃ c, P c) (h : ∀ R, IsLarge R → S.p R → ∃ c, (F c).p (A j R) ∧ P c) : matrixInProof_7 S (Nat.add j 2) F P :=
   .factorialBound o fun R b s => (h R b s).imp fun c x => ⟨(F c).mono x.1 (powBoundInProof_5 j R), x.2⟩
 theorem PbImpl.subringLinearMap {f : ℕ → ℕ} (h : ∃ c, ∀ X, 2 ≤ X → f X ≤ X ^ c) : PbImpl f := matrixSubring_4 h
 theorem matrixGt_49 (x : ℝ) : matrixInProof_7 (subringInProof_5 x) 0 subringInProof_5 fun n : ℕ => x ≤ n := ⟨⌈x⌉₊, Nat.le_ceil x⟩

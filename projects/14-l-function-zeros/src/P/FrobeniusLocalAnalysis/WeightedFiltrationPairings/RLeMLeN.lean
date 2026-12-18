@@ -231,7 +231,7 @@ theorem injOnDistinct : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLam
     push_cast
     nlinarith
 
-theorem subInProof_8 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k' : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
+theorem subInProof_8 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k' : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
     E.NeZeroSubmoduleCondition F.m (2 * F.r) (E.Z ^ k')⁻¹ F.c ∧ E.NeZeroSubmoduleCondition F.m (2 * F.r) (E.Z ^ k')⁻¹ F.y := by
   intro k'
   obtain ⟨c, hc⟩ := LocalResolutionData.localResolutionDataSubring hH k'

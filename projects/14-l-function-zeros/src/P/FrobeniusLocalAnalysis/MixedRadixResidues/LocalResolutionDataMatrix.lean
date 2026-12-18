@@ -5,7 +5,7 @@ public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.DistIdentity
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.SubmoduleMatrixGtSpan
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LogPowPowPos
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ZModGt
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 
 @[expose] public section
@@ -113,7 +113,7 @@ theorem localResolutionDataMatrix_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
     have hH : ∀ j, H j o = H j o' := fun j => congrFun (congrArg Prod.snd h) j
     show submoduleExpIdentity_7 E G r D H i o = submoduleExpIdentity_7 E G r D H i o'
     unfold submoduleExpIdentity_7 LocalResolutionData.submoduleExpIdentity_6 LocalResolutionData.finrankBound
-    simp only [QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, hD, hH]
+    simp only [GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, hD, hH]
   have hvT : E.valuationPrimes v := by
     have ht := hTS E monicInProof_35 (μ := Empty) m c (fun _ => E.top) (submoduleExpIdentity_7 E G r D H)
       (fun _ => Unit) (fun j => j.elim) (fun _ => 1) (fun _ => 0) hPowEqLeTrans_11 (by simp; positivity) hc aevalInProof_82

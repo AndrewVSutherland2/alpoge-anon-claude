@@ -230,18 +230,18 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeMul_30 {q qc Ω u v' : �
       (w.coneIdentity_20 J.of_applyInProof J.le_one P locInProof_65 squarefreeInProof_10 hEi
         fun v => ((Ω * (v : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n))).symm
     have t1 := (distBound (w.A.reduceFiltration P (MatrixSuccCondition.Y c)) (entropyFiltration (w.A.res P) V)
-      (w.coneImpl P sc.n a fun ω => E ω + ((Ω * ((V ω : ℕ) % u) : ℕ) : ZMod ((P : ℕ) ^ sc.n)))
+      (w.localDigitFiltration P sc.n a fun ω => E ω + ((Ω * ((V ω : ℕ) % u) : ℕ) : ZMod ((P : ℕ) ^ sc.n)))
       (entropyFiltration (w.A.res P) V))
-    have t3Impl := (distBound (w.coneImpl P sc.n a fun ω => E ω + ((Ω * (V ω : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n)))
+    have t3Impl := (distBound (w.localDigitFiltration P sc.n a fun ω => E ω + ((Ω * (V ω : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n)))
       (entropyFiltration (w.A.res P) V) (w.A.reduceFiltration P (J.Y L)) (entropyFiltration (w.A.res P) V))
     rw [dist_self] at t1 t3Impl
     rw [dist_comm] at d2
     have tr := dist_triangle4 (w.A.reduceFiltration P (MatrixSuccCondition.Y c) ⊞₂ entropyFiltration (w.A.res P) V)
-      ((w.coneImpl P sc.n a fun ω => E ω + ((Ω * ((V ω : ℕ) % u) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) V)
-      ((w.coneImpl P sc.n a fun ω => E ω + ((Ω * (V ω : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) V)
+      ((w.localDigitFiltration P sc.n a fun ω => E ω + ((Ω * ((V ω : ℕ) % u) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) V)
+      ((w.localDigitFiltration P sc.n a fun ω => E ω + ((Ω * (V ω : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ entropyFiltration (w.A.res P) V)
       (w.A.reduceFiltration P (J.Y L) ⊞₂ entropyFiltration (w.A.res P) V)
-    have t2 : dist ((w.coneImpl P sc.n a fun ω => E ω + ((Ω * ((V ω : ℕ) % u) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
-        entropyFiltration (w.A.res P) V) ((w.coneImpl P sc.n a fun ω => E ω + ((Ω * (V ω : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
+    have t2 : dist ((w.localDigitFiltration P sc.n a fun ω => E ω + ((Ω * ((V ω : ℕ) % u) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
+        entropyFiltration (w.A.res P) V) ((w.localDigitFiltration P sc.n a fun ω => E ω + ((Ω * (V ω : ℕ) : ℕ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
         entropyFiltration (w.A.res P) V) = 0 := by rw [hValuationIff, dist_self]
     have hmid : dist (w.A.reduceFiltration P (MatrixSuccCondition.Y c) ⊞₂ w.A.reduceFiltration P F) (w.A.reduceFiltration P (J.Y L) ⊞₂ w.A.reduceFiltration P F) ≤
         2 * sc.e := by

@@ -25,7 +25,7 @@ structure TruncCarrier : Prop where
   extInProof_81 : MvPolynomialSubgroupCondition_46
   extInProof_85 : SubmoduleConditionMvPolynomial
   extInProof_89 : SubmoduleConditionTorsionPoints
-  torsionPoints_3 : TorsionPointsImpl
+  torsionPoints_3 : MatrixCoeffAlgebraHopf
   extInProof_66 : TorsionPointsSubmoduleCondition_2
   extInProof_87 : IdealConditionCondition_3
   extInProof_16 : SubmoduleMatrixCondition_4
@@ -117,7 +117,7 @@ structure Ext : Prop where
   extInProof_92 : SiegelModularVarieties.C2Impl
   inlInr : inlInr_2
   frameInProof_10 : LieSubmoduleCondition
-  hL1Impl : coefficientNormImpl
+  hL1Impl : ComplexStructureFacts
   extInProof_63 : OptimalSubvarieties.B1Impl
   extInProof_3 : LieIntegralBoundCondition
   extInProof_2 : MBImpl
@@ -202,7 +202,7 @@ theorem idealCondition_7 (r : TruncCarrier) (e : Ext) : (ValuationConditionDiffe
   have extInProof_25 : MatrixPosDefCondition_4 := r.extInProof_25 e.extInProof
   have extInProof_54 : StabSubringCondition_3 := r.extInProof_54 hHV hHT extInProof_4
   have extInProof_80 : StabSubringCondition_4 := r.extInProof_80 e.extInProof e.hJ1 e.idealCondition e.extInProof_18 extInProof_53 extInProof_25 extInProof_22 extInProof_54
-  have torsionPoints_3 : TorsionPointsImpl := r.torsionPoints_3
+  have torsionPoints_3 : MatrixCoeffAlgebraHopf := r.torsionPoints_3
   have hD0 : D0Impl := r.hD0 torsionPoints_3 extInProof_81 extInProof_75 extInProof_64 extInProof_80
   have extInProof_60 : SubmoduleSpanCondition_21 := r.extInProof_60 extInProof_22 extInProof_89
   have hW1Impl : uniformPointsIffValuationSubring := r.hW1Impl extInProof_81 extInProof_16 extInProof_75 extInProof_64 extInProof_80 hD0 extInProof_60

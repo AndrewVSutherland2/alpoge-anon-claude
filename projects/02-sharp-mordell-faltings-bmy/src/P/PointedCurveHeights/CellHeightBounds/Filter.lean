@@ -11,7 +11,7 @@ import P.PointedCurveHeights.CellHeightBounds.HcoefComap
 import P.PointedCurveHeights.CellHeightBounds.CellsMaximal
 import P.PointedCurveHeights.CellHeightBounds.HwMemSingletonIff
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 
 theorem filterInProof_2 : BirationalData where
   maximalInProof := hcoefComap
@@ -27,4 +27,4 @@ theorem filterInProof_2 : BirationalData where
   tableInProof_6 := coreBGt
   maximalInProof_3 := sumsBGt
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

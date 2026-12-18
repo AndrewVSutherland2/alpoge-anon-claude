@@ -17,7 +17,7 @@ theorem submoduleSubmodule_2.eq (h : submoduleSubmodule_2 R f) (h' : submoduleSu
   obtain ⟨Q, p', e'⟩ := h'
   rw [e a, e a', e' a, e' a']
   exact q P Q p p'
-theorem impContainsSpecialLinearGt (coeffEqSign : K.SubringAddSubmonoidCondition) (b : ContainsSpecialLinearImpl R) (n : contDiffAtEqFderiv ℂ α ≤ R) (n' : contDiffAtEqFderiv ℂ β ≤ R) {S : α × β → Prop} (h : ElimCardValuationSubringCondition R S) :
+theorem impContainsSpecialLinearGt (coeffEqSign : K.SubringAddSubmonoidCondition) (b : IsLarge R) (n : contDiffAtEqFderiv ℂ α ≤ R) (n' : contDiffAtEqFderiv ℂ β ≤ R) {S : α × β → Prop} (h : ElimCardValuationSubringCondition R S) :
     ElimCardValuationSubringCondition (A 1 R) fun a => ∃ y, S (a, y) := fun w a w' a' q ⟨y, k⟩ => (coeffEqSign α β R b n n' w a w' a' q y).imp fun _ e => h _ _ _ _ e k
 variable (n : contDiffAtEqFderiv ℂ α ≤ R) (l : 2 ≤ R)
 include n l
@@ -41,7 +41,7 @@ theorem submoduleSubmodule_2.mNePolynomial (k : N ≤ R) {c : α → (σ → Fin
   · simp only [prodGtEqAdd, PureShimuraBounds.ev, map_sum, map_mul, map_prod, map_pow, eval_C, eval_X] at e e' ⊢
     simp only [e, e']
 omit n l hvImpl in
-theorem mvPolynomialIdentity (he : K.MatrixMvPolynomialCondition_9) (b : ContainsSpecialLinearImpl R) {I : Ideal (MvPolynomial σ ℂ)} (h : I = Ideal.span {f ∈ I | f.totalDegree ≤ R}) (i : σ)
+theorem mvPolynomialIdentity (he : K.MatrixMvPolynomialCondition_9) (b : IsLarge R) {I : Ideal (MvPolynomial σ ℂ)} (h : I = Ideal.span {f ∈ I | f.totalDegree ≤ R}) (i : σ)
     {B : MvPolynomial σ ℂ} (m : 1 - X i * B ∈ I) : ∃ B, B.totalDegree ≤ A 2 R ∧ 1 - X i * B ∈ I := by
   obtain ⟨k, k1Impl, f, f1, f2⟩ := rangeEqTop {f ∈ I | f.totalDegree ≤ R} fun f m => m.2
   obtain ⟨g, hg⟩ := Ideal.mem_span_range_iff_exists_fun.1 (f2 (h.le m))

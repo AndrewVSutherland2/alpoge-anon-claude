@@ -55,7 +55,7 @@ theorem mvPolynomialGt_11 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultr
   obtain ⟨hA, hX, hIndepIff_5⟩ := indepIff.mp modInProof
   set β : MixedSampleSpace → Pl → Fin 3 := fun o => e.boxInProof_6 a wi (X o) with hSqrtBound_3
   have hMulEqLeMulOfOneLeRight_4 : IsDeterminedBy β X := fun ω ω' h => by simp only [hSqrtBound_3, h]
-  have hLocIdentity_46 : Loc β := hX.1.rootSharpMordellConjecture hMulEqLeMulOfOneLeRight_4
+  have hLocIdentity_46 : Loc β := hX.1.of_isDeterminedBy hMulEqLeMulOfOneLeRight_4
   set frameInProof := famBox_6 e fixInProof_2 (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl) with hLinearIndependentGt
   set c0 : ℝ := 50 * sc.e + 20 * binEntropyBound (2 * (sc.T ^ 10)⁻¹ + 2 * sc.τ) sc.T with hc0
   have hy : (distDistBound 1 (e.boxInProof_6 a wi) (aevalIff : FamImpl w (Box (e.matrixInProof_10 a q)))).Y X = entropyFiltration w.A.toGaussianGeometry β := by

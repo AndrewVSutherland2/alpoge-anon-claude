@@ -14,7 +14,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -99,4 +99,4 @@ theorem artinLSeriesEqLog {h η : ℝ} {P : MatrixInProof} {m n : ℕ} (hh : 0 <
   have hz : ∀ k, P j k = 0 := fun k => hzeroImpl j k hmjImpl
   simp [hz]
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2

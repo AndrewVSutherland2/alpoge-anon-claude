@@ -33,9 +33,9 @@ private theorem powEqMul_36 (p : Nat.Primes) {x : 𝓞 𝔽} (hx : x ≠ 0) (k :
 end
 
 theorem charPrime : ArithmeticAllDegreesFormCondition_48 := by
-  intro char uniformMordellCountSharpEqRoot A 𝔽 _ _ ω E ℓ ι _ _ S a hS ha
+  intro char argumentInProof_166 A 𝔽 _ _ ω E ℓ ι _ _ S a hS ha
   show A.localImageDefectENNReal ℓ (matrixInProof_293 ω ι a) (E.st.e ι S) = _
-  have hw : A.IsStepGenerated (E.st.e ι S) := (uniformMordellCountSharpEqRoot A 𝔽 ω E).1 ι S hS
+  have hw : A.IsStepGenerated (E.st.e ι S) := (argumentInProof_166 A 𝔽 ω E).1 ι S hS
   have hℓ : (ℓ : ℕ).Prime := ℓ.2
   have : Fact (ℓ : ℕ).Prime := ⟨hℓ⟩
   have hd0Impl : (0 : ℝ) < finrank ℚ 𝔽 := by exact_mod_cast Module.finrank_pos

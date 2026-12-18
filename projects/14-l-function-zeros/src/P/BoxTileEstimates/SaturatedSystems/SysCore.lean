@@ -9,7 +9,7 @@ public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 open Classical in
@@ -27,7 +27,7 @@ def famZMod_6 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTends
 
 def coreInProof {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n : ℕ) (ϖ : ℝ≥0) (m k : ℕ) (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) (P : Nat.Primes)
     (E : MixedSampleSpace → Unit × Fin (m + 1) → ZMod ((P : ℕ) ^ n)) : (w.core P).W'.M.F :=
-  if h : 7 ≤ (P : ℕ) then IsSaturatedImpl.existsDetNatAbs (w.sys P h) n ϖ m k (rangeInProof_7 g f) fun o i => E o ((), i) else 0
+  if h : 7 ≤ (P : ℕ) then ProfileConeEstimates.existsDetNatAbs (w.sys P h) n ϖ m k (rangeInProof_7 g f) fun o i => E o ((), i) else 0
 
 def bkImpl (r m k n : ℕ) (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) : FinSignTypeAttributeData m := fun i j μ =>
   (if j < n then ((5 * r - k : ℕ) : ℝ≥0) else 0) + (5 * m : ℝ≥0) * CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl hMap ((0 : Fin 1), i) j μ
@@ -55,6 +55,6 @@ def coreInProof_17 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {r : ℕ} (n : �
 
 def submoduleZMod_63 {P : Nat.Primes} {n r : ℕ} (k m : ℕ) (E : MixedSampleSpace → Unit × Fin (r + 1) → ZMod ((P : ℕ) ^ n)) :
     MixedSampleSpace → Unit × Fin (m + 1) → ZMod ((P : ℕ) ^ n) :=
-  fun o α => IsSaturatedImpl.intermediateFieldGt r k m (fun l => E o ((), l)) α.2
+  fun o α => ProfileConeEstimates.intermediateFieldGt r k m (fun l => E o ((), l)) α.2
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

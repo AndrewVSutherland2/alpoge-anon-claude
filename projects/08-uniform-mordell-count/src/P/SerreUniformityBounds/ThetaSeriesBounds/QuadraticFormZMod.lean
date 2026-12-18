@@ -483,7 +483,7 @@ theorem zModLeLog_2 (shiftInProof_6 : PrimeQuadraticFormCondition_2) (hp : corol
   have E2 := shiftInProof_6 p (quadraticFormZMod J) _ _ (-1) hnd.1 hnd.2 hA1 hAB frameInProof_8
   have colIdentityMemValuationSubring := (Nat.cast_le (α := ℝ)).2 (zModIdentity_296 hp J y _ _ (Nat.lt_floor_add_one _)
     (Nat.lt_floor_add_one _) 1)
-  have BinaryPolynomialImpl := (Nat.cast_le (α := ℝ)).2 (zModIdentity_296 hp J y _ _ (Nat.lt_floor_add_one _)
+  have argumentInProof_136 := (Nat.cast_le (α := ℝ)).2 (zModIdentity_296 hp J y _ _ (Nat.lt_floor_add_one _)
     (Nat.lt_floor_add_one _) (-1))
   have hcnt := (Nat.cast_le (α := ℝ)).2 (zModIdentity_301 hPBound hc haJ hbJImpl ha0 hb0Impl y)
   have hN := (Nat.cast_le (α := ℝ)).2 (zModLeMul_2 hPBound hc haJ hbJImpl ha0 hb0Impl)

@@ -143,15 +143,15 @@ theorem supportMonomialBound_4 {k : ℕ} (E : h.SupportMonomialDataMatrixExtData
     congr 1
     have hByIdentity_288 : E.toData.subalgebraMvPolynomial (-(Q : L), -(1 : L)) := by
       simpa using supportMonomialData_9 E hg hQ (neg_ne_zero.2 one_ne_zero : (-1 : L) ≠ 0)
-    have hBc := comapSubmoduleIdentity_25 E.toData (α := (1 : L)) (β := -(Q : L)) hByIdentity_288 hcard
+    have hBc := comapIdentity_25 E.toData (α := (1 : L)) (β := -(Q : L)) hByIdentity_288 hcard
     rw [submoduleSystemSub_2 (by simp : ((Q : L), (1 : L)) ≠ 0) d]
     dsimp only
-    rw [← hBc, SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_comm]
+    rw [← hBc, SubmoduleSystem.Sub.comapEqSub, inf_comm]
   · rw [evalDistinctEqToF, toFEqSupportMonomial_4]
     apply OrderHomClass.mono (h.e _)
     simp only [map_one, map_natCast]
-    rw [comapSubmoduleIdentity_46 E.toData (d + 1) v m d, h00Impl, h01Impl]
-    exact SubmoduleSystem.Sub.comapSubmoduleLeB _ _
+    rw [comapIdentity_46 E.toData (d + 1) v m d, h00Impl, h01Impl]
+    exact SubmoduleSystem.Sub.comapLeB _ _
   · rw [evalDistinctEqToF, toFEqSupportMonomial_4]
     apply OrderHomClass.mono (h.e _)
     simp only [map_zero, map_one]

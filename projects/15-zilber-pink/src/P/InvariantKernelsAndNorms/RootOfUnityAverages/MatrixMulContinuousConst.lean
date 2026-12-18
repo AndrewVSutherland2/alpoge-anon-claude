@@ -26,7 +26,7 @@ theorem size {ι : Type} {g : ι → FlipCondition D.n ℂ} {y : ι → MatrixMv
   have countablePolynomial := c.map (continuous_id'.matrix_mul (((continuousInProof_33 (D.natDegreeNeEval_2 x)).comp' (continuousInProof_43.matrix_mul
     continuous_id')).matrix_adjugate.matrix_mul (continuous_const.matrix_mul continuousInProof_43))) fun i => (m i).countableLeIntermediateField (m i).ringHomEqSupport
   have c1 := affineHeightIdeal.existsLeftInverseOfInjectiveLinear (matrixInProof_14 D.L ℝ) ((injective_iff_map_eq_zero _).2 fun _ => xEqZero_2 D.mem)
-    (f := fun i => ‖(renameEqCoeff (D.natDegreeNeEval_2 x) (ringHomEqSupport D (g i) * g i)).det‖ • y i) (affineHeightIdeal.productSubmodules fun p => affineHeightIdeal.productSubmodules fun q => by
+    (f := fun i => ‖(renameEqCoeff (D.natDegreeNeEval_2 x) (ringHomEqSupport D (g i) * g i)).det‖ • y i) (affineHeightIdeal.pi fun p => affineHeightIdeal.pi fun q => by
       obtain ⟨C, e⟩ := (countablePolynomial.map (φ := fun M => 2 * ‖M p q‖)
         (continuous_const.mul (continuous_id.matrix_elem p q).norm) fun _ => rfl).le
       refine affineHeightIdeal.existsFilterSubmatrix fun i => le_trans ?_ (e i)
@@ -161,7 +161,7 @@ theorem sqrtBound : ∃ C, ∀ g, IsUnitCondition D g → ∀ i j, |g i j| ≤ C
       simp only [Dt.summableGtExp, L.matrixMapSmulEq, smul_pow, mul_add, Matrix.mul_smul]
       module)
   have c1 : affineHeightIdeal fun g : {g : FlipCondition D.n ℝ // IsUnitCondition D g} => (1 + ‖g.1 *ᵥ D.y₀‖)⁻¹ • g.1⁻¹ :=
-    affineHeightIdeal.productSubmodules fun p => affineHeightIdeal.productSubmodules fun q => affineHeightIdeal.existsFilterSubmatrix fun g => by
+    affineHeightIdeal.pi fun p => affineHeightIdeal.pi fun q => affineHeightIdeal.existsFilterSubmatrix fun g => by
       have := h (g.1 *ᵥ D.y₀) q q
       rw [matrixIdentity_77 g.2, sq, ← smul_mul_smul_comm, ← Matrix.mul_smul, ← transpose_smul] at this
       exact (SubdomainZilberPink.submoduleInProof_10.sumBound_7 D.mem.2 (fun k => ((1 + ‖g.1 *ᵥ D.y₀‖)⁻¹ • g.1⁻¹) k q) p).trans

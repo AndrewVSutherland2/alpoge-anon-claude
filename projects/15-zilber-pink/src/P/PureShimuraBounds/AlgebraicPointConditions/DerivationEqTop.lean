@@ -7,7 +7,7 @@ noncomputable section
 namespace PureShimuraBounds.F
 open PureShimura PureShimuraBounds.AlgebraicNumbersMatrixIntermediate MvPolynomial Filter
 
-theorem derivationEqTop (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) : AlgebraicNumbersIsAlgebraicCondition :=
+theorem derivationEqTop (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) : AlgebraicNumbersIsAlgebraicCondition :=
   fun D M κ _ θ 𝒯 M0 _ b differentiableOnGtEval ζ al => by
   classical
   have le : D.subMembership M ≤ D.subMembership 1 := fun _ u => mvPolynomialInProof_2.subMembershipMembership lv (mvPolynomialInProof_2.subgroupEquiv_2 lv u)

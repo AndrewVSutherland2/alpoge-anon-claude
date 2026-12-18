@@ -46,7 +46,7 @@ end NsmulLeNsmulLeftAddNsmulTheory
 open NsmulLeNsmulLeftAddNsmulTheory in
 theorem effectiveFormMemSetOfEq : LiftConditionLiftCondition_7 := by
   intro F M _ _ _ A B hA
-  simp only [EffectiveFormImpl, mem_setOf_eq, ValuationMvPolynomialCondition.sInclusion, id]
+  simp only [effectiveDivisors, mem_setOf_eq, ValuationMvPolynomialCondition.sInclusion, id]
   induction B using Finset.induction_on with
   | empty => exact ⟨0, 1, one_ne_zero, by simpa using ValuationMvPolynomialCondition.ackMembership⟩
   | insert b B _ ih =>

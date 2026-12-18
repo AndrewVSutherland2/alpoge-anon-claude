@@ -246,11 +246,11 @@ theorem matrixFinCases : DegLogCondition := by
   have hflatImpl : ((subInProof_80 E s (e + 1)).map (reindexMatrix A.F (toFunTail e))).comap
       (intMatrixCast A.F (inclRightMatrix Unit (Fin e))) =
       subInProof_80 E s e := by
-    rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (matrixEqOne_41 e) (matrixEqOne_82 e), SubmoduleSystem.Sub.comapEqV,
+    rw [SubmoduleSystem.Sub.comapIdentity (matrixEqOne_41 e) (matrixEqOne_82 e), SubmoduleSystem.Sub.comapEqV,
       matrixEqSupportMonomial, subInProof_80, subInProof_80, hσ, hσ,
-      SubmoduleSystem.Sub.comapSubmoduleIdentity (matrixEqOne_56 _ _) (matrixEqOne_77 _ _),
-      SubmoduleSystem.Sub.comapSubmoduleIdentity (matrixEqOne_56 _ _) (matrixEqOne_77 _ _),
-      SubmoduleSystem.Sub.comapEqV, addIdentity_104, ← SubmoduleSystem.Sub.comapEqV, BinaryForms.Data.comapSubmoduleIdentity_5 _ hoff]
+      SubmoduleSystem.Sub.comapIdentity (matrixEqOne_56 _ _) (matrixEqOne_77 _ _),
+      SubmoduleSystem.Sub.comapIdentity (matrixEqOne_56 _ _) (matrixEqOne_77 _ _),
+      SubmoduleSystem.Sub.comapEqV, addIdentity_104, ← SubmoduleSystem.Sub.comapEqV, BinaryForms.Data.comapIdentity_5 _ hoff]
   have hcard : ((Fintype.card (Unit ⊕ Fin e) : ℕ) : ℝ) = e + 1 := by simp [add_comm]
   rw [hreImpl, himageInProof, hflatImpl, hcard] at hCutEqMin
   unfold SubmoduleMaskElimMaskData.asIdealEqP
@@ -360,12 +360,12 @@ end MatrixSubCondition_5
 open MatrixSubCondition_5 in
 theorem submoduleSystemInf_2 : MatrixSubCondition_5 := by
   intro A ι κ _ _ _ _ t Λ hΛ
-  set X := RedDisjointEmptyLeftTheory.evalDistinctEqComapSubmodule (intMatrixCast A.F t) Λ
+  set X := RedDisjointEmptyLeftTheory.evalDistinctEqComap (intMatrixCast A.F t) Λ
   have hX : A.B.toGaussianGeometry.IsStepGenerated X :=
     SubmoduleSystem.GeneratedBy.inf (SubmoduleSystem.GeneratedBy.directSumSubmodules (SubmoduleSystem.GeneratedBy.top ι) hΛ) (SubmoduleSystem.GeneratedBy.comap _ (SubmoduleSystem.GeneratedBy.bot κ))
   have cut := A.dg.cut X hX
   have hmapImpl : X.map (intMatrixCast A.F (projLeftMatrix ι κ)) = Λ.comap (intMatrixCast A.F t) := by
-    rw [matrixIdentity_379]; exact RedDisjointEmptyLeftTheory.fromColsEqComapSubmodule _ _
+    rw [matrixIdentity_379]; exact RedDisjointEmptyLeftTheory.fromColsEqComap _ _
   have hbot : A.dg.deg (X.comap (intMatrixCast A.F (inclRightMatrix ι κ)) : A.M.Sub κ) ≤ 0 :=
     A.dg.nonpos _ (SubmoduleSystem.GeneratedBy.comap _ hX)
   have hUnfoldIdentity : 0 ≤ A.B.rankLeMinpoly (projLeftMatrix ι κ) X :=

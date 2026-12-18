@@ -13,24 +13,24 @@ noncomputable section
 
 section Coeff
 
-variable {zilberPinkHeightsIdentity : Type} [Field zilberPinkHeightsIdentity]
+variable {argumentInProof_168 : Type} [Field argumentInProof_168]
 
-theorem derivativeEqCoeff_5 (G : (zilberPinkHeightsIdentity[X])[X]) (i : ℕ) :
-    ((X : (zilberPinkHeightsIdentity[X])[X]) ^ 2 * derivative G).coeff i = ((i : zilberPinkHeightsIdentity[X]) - 1) * (X * G).coeff i := by
+theorem derivativeEqCoeff_5 (G : (argumentInProof_168[X])[X]) (i : ℕ) :
+    ((X : (argumentInProof_168[X])[X]) ^ 2 * derivative G).coeff i = ((i : argumentInProof_168[X]) - 1) * (X * G).coeff i := by
   rcases i with _ | _ | j
   · rw [coeff_X_pow_mul', if_neg (by omega), coeff_X_mul_zero]; simp
   · rw [coeff_X_pow_mul', if_neg (by omega)]; simp
   · rw [coeff_X_pow_mul', if_pos (by omega), coeff_X_mul, coeff_derivative]
     push_cast; ring_nf
 
-theorem coeffEqDerivative_12 (G : (zilberPinkHeightsIdentity[X])[X]) (i : ℕ) :
+theorem coeffEqDerivative_12 (G : (argumentInProof_168[X])[X]) (i : ℕ) :
     (ratFuncSubmodule_4 G).coeff i = 2 * X * (X - 1) * derivative (G.coeff i)
-      - (X ^ 2 - X) * (G.coeff (i + 1) * ((i : zilberPinkHeightsIdentity[X]) + 1)) - ((i : zilberPinkHeightsIdentity[X]) - 1) * (X * G).coeff i := by
+      - (X ^ 2 - X) * (G.coeff (i + 1) * ((i : argumentInProof_168[X]) + 1)) - ((i : argumentInProof_168[X]) - 1) * (X * G).coeff i := by
   rw [ratFuncSubmodule_4, coeff_sub, coeff_C_mul, coeffEqDerivative_8, add_mul, coeff_add, coeff_C_mul, coeff_derivative,
     derivativeEqCoeff_5]
   ring
 
-theorem coeffIdentity_264 (G : (zilberPinkHeightsIdentity[X])[X]) (b c : zilberPinkHeightsIdentity[X]) (i : ℕ) :
+theorem coeffIdentity_264 (G : (argumentInProof_168[X])[X]) (b c : argumentInProof_168[X]) (i : ℕ) :
     ((C b - C c * X) * G).coeff i = b * G.coeff i - c * (X * G).coeff i := by
   rw [sub_mul, coeff_sub, coeff_C_mul, mul_assoc, coeff_C_mul]
 
@@ -38,21 +38,21 @@ end Coeff
 
 section subringInProof_10
 
-variable {zilberPinkHeightsIdentity K : Type} [Field zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K]
+variable {argumentInProof_168 K : Type} [Field argumentInProof_168] [Field K] [Algebra argumentInProof_168 K]
 
-theorem natDegreeIdentity_32 (l r : K) (G : (zilberPinkHeightsIdentity[X])[X]) (hG : G ≠ 0) (logHeightLeFinrank : ev l r G = 0)
+theorem natDegreeIdentity_32 (l r : K) (G : (argumentInProof_168[X])[X]) (hG : G ≠ 0) (logHeightLeFinrank : ev l r G = 0)
     (hm1 : 1 ≤ G.natDegree)
-    (hminImpl : ∀ H : (zilberPinkHeightsIdentity[X])[X], ev l r H = 0 → H.natDegree < G.natDegree → H = 0)
-    (hprim : ∀ c : zilberPinkHeightsIdentity[X], C c ∣ G → IsUnit c) (hL : ev l r (ratFuncSubmodule_4 G) = 0) :
-    ∃ b : zilberPinkHeightsIdentity[X], ratFuncSubmodule_4 G = (C b - C (G.natDegree : zilberPinkHeightsIdentity[X]) * X) * G := by
+    (hminImpl : ∀ H : (argumentInProof_168[X])[X], ev l r H = 0 → H.natDegree < G.natDegree → H = 0)
+    (hprim : ∀ c : argumentInProof_168[X], C c ∣ G → IsUnit c) (hL : ev l r (ratFuncSubmodule_4 G) = 0) :
+    ∃ b : argumentInProof_168[X], ratFuncSubmodule_4 G = (C b - C (G.natDegree : argumentInProof_168[X]) * X) * G := by
   set m := G.natDegree with hm
   set g := G.leadingCoeff with hg
   have hg0 : g ≠ 0 := leadingCoeff_ne_zero.mpr hG
-  set H := ratFuncSubmodule_4 G + C (m : zilberPinkHeightsIdentity[X]) * X * G with hH
+  set H := ratFuncSubmodule_4 G + C (m : argumentInProof_168[X]) * X * G with hH
   have hHc : ∀ i, m < i → H.coeff i = 0 := by
     intro i hi
     obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
-    rw [hH, coeff_add, coeffEqDerivative_12, show C (m : zilberPinkHeightsIdentity[X]) * X * G = C (m : zilberPinkHeightsIdentity[X]) * (X * G) by ring,
+    rw [hH, coeff_add, coeffEqDerivative_12, show C (m : argumentInProof_168[X]) * X * G = C (m : argumentInProof_168[X]) * (X * G) by ring,
       coeff_C_mul, coeff_X_mul,
       coeff_eq_zero_of_natDegree_lt (show m < j + 1 by omega),
       coeff_eq_zero_of_natDegree_lt (show m < j + 1 + 1 by omega)]
@@ -89,11 +89,11 @@ end subringInProof_10
 
 section Pure
 
-variable {zilberPinkHeightsIdentity : Type} [Field zilberPinkHeightsIdentity]
+variable {argumentInProof_168 : Type} [Field argumentInProof_168]
 
-theorem coeffEqConstantCoeff (p : zilberPinkHeightsIdentity[X]) (n : ℕ) : (2 * X * (X - 1) * derivative p).coeff (n + 1) =
-    2 * ((n : zilberPinkHeightsIdentity) * p.coeff n - ((n : zilberPinkHeightsIdentity) + 1) * p.coeff (n + 1)) := by
-  have e : (2 * X * (X - 1) * derivative p : zilberPinkHeightsIdentity[X]) =
+theorem coeffEqConstantCoeff (p : argumentInProof_168[X]) (n : ℕ) : (2 * X * (X - 1) * derivative p).coeff (n + 1) =
+    2 * ((n : argumentInProof_168) * p.coeff n - ((n : argumentInProof_168) + 1) * p.coeff (n + 1)) := by
+  have e : (2 * X * (X - 1) * derivative p : argumentInProof_168[X]) =
       C 2 * (X ^ 2 * derivative p) - C 2 * (X * derivative p) := by simp only [map_ofNat]; ring
   rw [e, coeff_sub, coeff_C_mul, coeff_C_mul, coeff_X_pow_mul', coeff_X_mul, coeff_derivative]
   rcases n with _ | n
@@ -102,28 +102,28 @@ theorem coeffEqConstantCoeff (p : zilberPinkHeightsIdentity[X]) (n : ℕ) : (2 *
     simp only [show n + 1 + 1 - 2 = n by omega]
     push_cast; ring
 
-theorem derivativeEqZero_5 (p : zilberPinkHeightsIdentity[X]) : (2 * X * (X - 1) * derivative p).coeff 0 = 0 := by
+theorem derivativeEqZero_5 (p : argumentInProof_168[X]) : (2 * X * (X - 1) * derivative p).coeff 0 = 0 := by
   simp [mul_coeff_zero]
 
-theorem coeffIdentity_3 (q : zilberPinkHeightsIdentity[X]) (n : ℕ) : ((X ^ 2 - X) * q).coeff (n + 1) = (X * q).coeff n - q.coeff n := by
+theorem coeffIdentity_3 (q : argumentInProof_168[X]) (n : ℕ) : ((X ^ 2 - X) * q).coeff (n + 1) = (X * q).coeff n - q.coeff n := by
   rw [sub_mul, coeff_sub, pow_two, mul_assoc, coeff_X_mul, coeff_X_mul]
 
-theorem coeffEqZero_85 (q : zilberPinkHeightsIdentity[X]) : ((X ^ 2 - X) * q).coeff 0 = 0 := by
+theorem coeffEqZero_85 (q : argumentInProof_168[X]) : ((X ^ 2 - X) * q).coeff 0 = 0 := by
   simp [mul_coeff_zero]
 
-variable (G : (zilberPinkHeightsIdentity[X])[X]) (b : zilberPinkHeightsIdentity[X])
+variable (G : (argumentInProof_168[X])[X]) (b : argumentInProof_168[X])
 
-theorem derivativeEqCoeff (hLbImpl : ratFuncSubmodule_4 G = (C b - C (G.natDegree : zilberPinkHeightsIdentity[X]) * X) * G) (i : ℕ) :
-    2 * X * (X - 1) * derivative (G.coeff i) - (X ^ 2 - X) * (C ((i : zilberPinkHeightsIdentity) + 1) * G.coeff (i + 1))
-      - C ((i : zilberPinkHeightsIdentity) - 1) * (X * G).coeff i
-      = b * G.coeff i - C (G.natDegree : zilberPinkHeightsIdentity) * (X * G).coeff i := by
+theorem derivativeEqCoeff (hLbImpl : ratFuncSubmodule_4 G = (C b - C (G.natDegree : argumentInProof_168[X]) * X) * G) (i : ℕ) :
+    2 * X * (X - 1) * derivative (G.coeff i) - (X ^ 2 - X) * (C ((i : argumentInProof_168) + 1) * G.coeff (i + 1))
+      - C ((i : argumentInProof_168) - 1) * (X * G).coeff i
+      = b * G.coeff i - C (G.natDegree : argumentInProof_168) * (X * G).coeff i := by
   have h := congrArg (fun p => p.coeff i) hLbImpl
   simp only [coeffEqDerivative_12, coeffIdentity_264] at h
   simp only [map_add, map_sub, map_natCast, map_one]
   linear_combination h
 
-theorem evalEqZero_145 (hprim : ∀ c : zilberPinkHeightsIdentity[X], C c ∣ G → IsUnit c)
-    (hLbImpl : ratFuncSubmodule_4 G = (C b - C (G.natDegree : zilberPinkHeightsIdentity[X]) * X) * G) (c : zilberPinkHeightsIdentity) (hc : c * (c - 1) = 0) :
+theorem evalEqZero_145 (hprim : ∀ c : argumentInProof_168[X], C c ∣ G → IsUnit c)
+    (hLbImpl : ratFuncSubmodule_4 G = (C b - C (G.natDegree : argumentInProof_168[X]) * X) * G) (c : argumentInProof_168) (hc : c * (c - 1) = 0) :
     b.eval c = 0 := by
   have hex : ∃ i, (G.coeff i).eval c ≠ 0 := by
     by_contra hallImpl
@@ -140,15 +140,15 @@ theorem evalEqZero_145 (hprim : ∀ c : zilberPinkHeightsIdentity[X], C c ∣ G 
   have h := congrArg (eval c) (derivativeEqCoeff G b hLbImpl j)
   simp only [eval_sub, eval_mul, eval_X, eval_pow, eval_ofNat, eval_C, eval_one, hxg] at h
   have h3 : b.eval c * (G.coeff j).eval c = 0 := by
-    linear_combination (-1 : zilberPinkHeightsIdentity) * h + (2 * eval c (derivative (G.coeff j))
-      - (((j : zilberPinkHeightsIdentity) + 1) * eval c (G.coeff (j + 1)))) * hc
+    linear_combination (-1 : argumentInProof_168) * h + (2 * eval c (derivative (G.coeff j))
+      - (((j : argumentInProof_168) + 1) * eval c (G.coeff (j + 1)))) * hc
   exact (mul_eq_zero.mp h3).resolve_right hj
 
 end Pure
 
 section coeffXMul_2
 
-variable {zilberPinkHeightsIdentity : Type} [Field zilberPinkHeightsIdentity] (G : (zilberPinkHeightsIdentity[X])[X])
+variable {argumentInProof_168 : Type} [Field argumentInProof_168] (G : (argumentInProof_168[X])[X])
 
 theorem coeffDistinct (hG : G ≠ 0) : ∃ k i₀ : ℕ, (∀ i, G.coeff i ≠ 0 → (G.coeff i).natDegree + i ≤ k) ∧
     G.coeff i₀ ≠ 0 ∧ (G.coeff i₀).natDegree + i₀ = k := by
@@ -166,7 +166,7 @@ theorem coeffEqZero_104 (k : ℕ) (hk : ∀ i, G.coeff i ≠ 0 → (G.coeff i).n
     · simp [hj]
     · exact coeff_eq_zero_of_natDegree_lt (by have := hk j hj; omega)
 
-theorem boundedDegreeMvPolynomial_7 (b : zilberPinkHeightsIdentity[X]) (hLbImpl : ratFuncSubmodule_4 G = (C b - C (G.natDegree : zilberPinkHeightsIdentity[X]) * X) * G) (hG : G ≠ 0)
+theorem boundedDegreeMvPolynomial_7 (b : argumentInProof_168[X]) (hLbImpl : ratFuncSubmodule_4 G = (C b - C (G.natDegree : argumentInProof_168[X]) * X) * G) (hG : G ≠ 0)
     (hb0Impl : b.eval 0 = 0) (hb1 : b.eval 1 = 0) : b = 0 := by
   by_contra hb
   have hb2 : 2 ≤ b.natDegree := by
@@ -184,17 +184,17 @@ theorem boundedDegreeMvPolynomial_7 (b : zilberPinkHeightsIdentity[X]) (hLbImpl 
     by_cases hd0Impl : d = 0
     · rw [eq_C_of_natDegree_eq_zero hd0Impl]; simp
     · apply coeff_eq_zero_of_natDegree_lt
-      have e1 : (2 * X * (X - 1) : zilberPinkHeightsIdentity[X]).natDegree ≤ 2 := by compute_degree
+      have e1 : (2 * X * (X - 1) : argumentInProof_168[X]).natDegree ≤ 2 := by compute_degree
       have e2 := natDegree_derivative_le (G.coeff i₀)
-      have e3Impl := natDegree_mul_le (p := (2 * X * (X - 1) : zilberPinkHeightsIdentity[X])) (q := derivative (G.coeff i₀))
+      have e3Impl := natDegree_mul_le (p := (2 * X * (X - 1) : argumentInProof_168[X])) (q := derivative (G.coeff i₀))
       omega
-  have t2 : ((X ^ 2 - X) * (C ((i₀ : zilberPinkHeightsIdentity) + 1) * G.coeff (i₀ + 1))).coeff (b.natDegree + d) = 0 := by
+  have t2 : ((X ^ 2 - X) * (C ((i₀ : argumentInProof_168) + 1) * G.coeff (i₀ + 1))).coeff (b.natDegree + d) = 0 := by
     by_cases hz : G.coeff (i₀ + 1) = 0
     · simp [hz]
     · apply coeff_eq_zero_of_natDegree_lt
-      have e1 : (X ^ 2 - X : zilberPinkHeightsIdentity[X]).natDegree ≤ 2 := by compute_degree
-      have e2 := natDegree_C_mul_le ((i₀ : zilberPinkHeightsIdentity) + 1) (G.coeff (i₀ + 1))
-      have e3Impl := natDegree_mul_le (p := (X ^ 2 - X : zilberPinkHeightsIdentity[X])) (q := C ((i₀ : zilberPinkHeightsIdentity) + 1) * G.coeff (i₀ + 1))
+      have e1 : (X ^ 2 - X : argumentInProof_168[X]).natDegree ≤ 2 := by compute_degree
+      have e2 := natDegree_C_mul_le ((i₀ : argumentInProof_168) + 1) (G.coeff (i₀ + 1))
+      have e3Impl := natDegree_mul_le (p := (X ^ 2 - X : argumentInProof_168[X])) (q := C ((i₀ : argumentInProof_168) + 1) * G.coeff (i₀ + 1))
       have e4 := hk (i₀ + 1) hz
       omega
   have t3Impl := coeffEqZero_104 G k hk i₀ (b.natDegree + d) (by omega)
@@ -210,9 +210,9 @@ end coeffXMul_2
 
 section Top
 
-variable {zilberPinkHeightsIdentity : Type} [Field zilberPinkHeightsIdentity] [CharZero zilberPinkHeightsIdentity] (G : (zilberPinkHeightsIdentity[X])[X])
+variable {argumentInProof_168 : Type} [Field argumentInProof_168] [CharZero argumentInProof_168] (G : (argumentInProof_168[X])[X])
 
-theorem coeffDistinctNatDegree (hLbImpl : ratFuncSubmodule_4 G = (C 0 - C (G.natDegree : zilberPinkHeightsIdentity[X]) * X) * G) (hG : G ≠ 0)
+theorem coeffDistinctNatDegree (hLbImpl : ratFuncSubmodule_4 G = (C 0 - C (G.natDegree : argumentInProof_168[X]) * X) * G) (hG : G ≠ 0)
     (hm1 : 1 ≤ G.natDegree) : False := by
   obtain ⟨k, i₀, hk, hgi, hk0Impl⟩ := coeffDistinct G hG
   set m := G.natDegree with hm
@@ -225,12 +225,12 @@ theorem coeffDistinctNatDegree (hLbImpl : ratFuncSubmodule_4 G = (C 0 - C (G.nat
     have hgm : G.coeff m ≠ 0 := leadingCoeff_ne_zero.mpr hG
     have := hk m hgm; omega
   have subalgebraInProof_4 : ∀ i, 2 * X * (X - 1) * derivative (G.coeff i)
-      - (X ^ 2 - X) * (C ((i : zilberPinkHeightsIdentity) + 1) * G.coeff (i + 1))
-      - C ((i : zilberPinkHeightsIdentity) - 1) * (X * G).coeff i + C (m : zilberPinkHeightsIdentity) * (X * G).coeff i = 0 := by
+      - (X ^ 2 - X) * (C ((i : argumentInProof_168) + 1) * G.coeff (i + 1))
+      - C ((i : argumentInProof_168) - 1) * (X * G).coeff i + C (m : argumentInProof_168) * (X * G).coeff i = 0 := by
     intro i; linear_combination derivativeEqCoeff G 0 hLbImpl i
-  set a : ℕ → zilberPinkHeightsIdentity := fun i => (G.coeff i).coeff (k - i) with ha
+  set a : ℕ → argumentInProof_168 := fun i => (G.coeff i).coeff (k - i) with ha
   have hbig : ∀ j, k < j → a j = 0 := fun j hj => hcoordEach j (k - j) (by omega)
-  have hXC : ∀ (c : zilberPinkHeightsIdentity) (p : zilberPinkHeightsIdentity[X]) (n : ℕ), (X * (C c * p)).coeff n = c * (X * p).coeff n := by
+  have hXC : ∀ (c : argumentInProof_168) (p : argumentInProof_168[X]) (n : ℕ), (X * (C c * p)).coeff n = c * (X * p).coeff n := by
     intro c p n; rw [show X * (C c * p) = C c * (X * p) by ring, coeff_C_mul]
   have hOneStrictBound_4 : ∀ i, (X * G.coeff i).coeff (k + 1 - i) = a i := by
     intro i
@@ -238,7 +238,7 @@ theorem coeffDistinctNatDegree (hLbImpl : ratFuncSubmodule_4 G = (C 0 - C (G.nat
     · rw [hi, coeff_X_mul_zero]; exact (hbig i (by omega)).symm
     · obtain ⟨n, hn⟩ : ∃ n, k + 1 - i = n + 1 := ⟨k - i, by omega⟩
       rw [hn, coeff_X_mul]; simp only [ha]; congr 1; omega
-  have intermediateFieldFrame : 2 * (k : zilberPinkHeightsIdentity) * a 0 - a 1 = 0 := by
+  have intermediateFieldFrame : 2 * (k : argumentInProof_168) * a 0 - a 1 = 0 := by
     obtain ⟨k', hk'⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
     have h := congrArg (fun p => p.coeff (k + 1)) (subalgebraInProof_4 0)
     simp only [coeff_add, coeff_sub, coeff_zero, coeffEqConstantCoeff, coeffIdentity_3, coeff_C_mul, coeff_X_mul_zero, hXC] at h
@@ -247,8 +247,8 @@ theorem coeffDistinctNatDegree (hLbImpl : ratFuncSubmodule_4 G = (C 0 - C (G.nat
     simp only [ha, Nat.sub_zero] at e1 ⊢
     rw [e1] at h
     linear_combination h
-  have ValuationSubringOverCondition : ∀ j, 2 * ((k : zilberPinkHeightsIdentity) - j - 1) * a (j + 1) - ((j : zilberPinkHeightsIdentity) + 2) * a (j + 2)
-      + ((m : zilberPinkHeightsIdentity) - j) * a j = 0 := by
+  have ValuationSubringOverCondition : ∀ j, 2 * ((k : argumentInProof_168) - j - 1) * a (j + 1) - ((j : argumentInProof_168) + 2) * a (j + 2)
+      + ((m : argumentInProof_168) - j) * a j = 0 := by
     intro j
     by_cases hjk : k < j
     · rw [hbig j hjk, hbig (j + 1) (by omega), hbig (j + 2) (by omega)]; ring
@@ -269,9 +269,9 @@ theorem coeffDistinctNatDegree (hLbImpl : ratFuncSubmodule_4 G = (C 0 - C (G.nat
     have e4 : (G.coeff (j + 1 + 1)).coeff n = 0 := hcoordEach _ _ (by omega)
     have e5 : (G.coeff j).coeff (n + 1) = a j := by simp only [ha]; congr 1; omega
     rw [e1, e2, e3Impl, e4, e5] at h
-    have hn' : (n : zilberPinkHeightsIdentity) = (k : zilberPinkHeightsIdentity) - j - 1 := by rw [hn]; push_cast; ring
+    have hn' : (n : argumentInProof_168) = (k : argumentInProof_168) - j - 1 := by rw [hn]; push_cast; ring
     rw [hn'] at h; push_cast at h ⊢; linear_combination h
-  set A : zilberPinkHeightsIdentity[X] := ∑ i ∈ Finset.range (k + 2), monomial i (a i) with hAEqAdd
+  set A : argumentInProof_168[X] := ∑ i ∈ Finset.range (k + 2), monomial i (a i) with hAEqAdd
   have hasCompactSupportInProof_5 : ∀ j, A.coeff j = a j := by
     intro j
     simp only [hAEqAdd, finsetSum_coeff, coeff_monomial]
@@ -279,8 +279,8 @@ theorem coeffDistinctNatDegree (hLbImpl : ratFuncSubmodule_4 G = (C 0 - C (G.nat
     · simp
     · intro b _ hb; simp [hb]
     · intro hj; simp only [Finset.mem_range, not_lt] at hj; simp [hbig j (by omega)]
-  have hA : (X + C 1) ^ 2 * derivative A = (C (2 * (k : zilberPinkHeightsIdentity)) + C (m : zilberPinkHeightsIdentity) * X) * A := by
-    have e : (X + C (1 : zilberPinkHeightsIdentity)) ^ 2 * derivative A =
+  have hA : (X + C 1) ^ 2 * derivative A = (C (2 * (k : argumentInProof_168)) + C (m : argumentInProof_168) * X) * A := by
+    have e : (X + C (1 : argumentInProof_168)) ^ 2 * derivative A =
         X ^ 2 * derivative A + C 2 * (X * derivative A) + derivative A := by
       simp only [map_one, map_ofNat]; ring
     rw [e]
@@ -303,8 +303,8 @@ theorem coeffDistinctNatDegree (hLbImpl : ratFuncSubmodule_4 G = (C 0 - C (G.nat
     have e : a i₀ = (G.coeff i₀).leadingCoeff := by
       simp only [ha, leadingCoeff]; congr 1; omega
     exact leadingCoeff_ne_zero.mpr hgi (e ▸ this.symm)
-  refine existsEqPowRootMultiplicityMulAnd A hA0Impl (2 * (k : zilberPinkHeightsIdentity)) (m : zilberPinkHeightsIdentity) hA ?_
-  have e : (2 * (k : zilberPinkHeightsIdentity) - m) = ((2 * k - m : ℕ) : zilberPinkHeightsIdentity) := by
+  refine existsEqPowRootMultiplicityMulAnd A hA0Impl (2 * (k : argumentInProof_168)) (m : argumentInProof_168) hA ?_
+  have e : (2 * (k : argumentInProof_168) - m) = ((2 * k - m : ℕ) : argumentInProof_168) := by
     rw [Nat.cast_sub (by omega)]; push_cast; ring
   rw [e]; exact_mod_cast (show 2 * k - m ≠ 0 by omega)
 
@@ -313,24 +313,24 @@ end Top
 section Main
 
 theorem transcendentalInjective : CharZeroDerivationCondition_30 := by
-  intro zilberPinkHeightsIdentity K _ _ _ _ s ddImpl l hS r derivativeInProof_33
+  intro argumentInProof_168 K _ _ _ _ s ddImpl l hS r derivativeInProof_33
   obtain ⟨-, hfin, hdl, -, -⟩ := hS
   have hl := transcendentalInProof_20 ddImpl l hdl
-  have hinj : Function.Injective (aeval l : zilberPinkHeightsIdentity[X] →ₐ[zilberPinkHeightsIdentity] K) := transcendental_iff_injective.mp hl
+  have hinj : Function.Injective (aeval l : argumentInProof_168[X] →ₐ[argumentInProof_168] K) := transcendental_iff_injective.mp hl
   obtain ⟨EvalEvalCondition, hG0Impl, hMvPolynomialIdentity_10⟩ := coeffNeBinaryPolynomial l r hl (isAlgebraicAdjoin_22 s l hfin hl r)
   classical
-  have hex : ∃ m, ∃ G : (zilberPinkHeightsIdentity[X])[X], G ≠ 0 ∧ ev l r G = 0 ∧ G.natDegree = m :=
+  have hex : ∃ m, ∃ G : (argumentInProof_168[X])[X], G ≠ 0 ∧ ev l r G = 0 ∧ G.natDegree = m :=
     ⟨_, EvalEvalCondition, hG0Impl, hMvPolynomialIdentity_10, rfl⟩
-  have hex2 : ∃ d, ∃ G : (zilberPinkHeightsIdentity[X])[X], (G ≠ 0 ∧ ev l r G = 0 ∧ G.natDegree = Nat.find hex) ∧
+  have hex2 : ∃ d, ∃ G : (argumentInProof_168[X])[X], (G ≠ 0 ∧ ev l r G = 0 ∧ G.natDegree = Nat.find hex) ∧
       G.leadingCoeff.natDegree = d := by
     obtain ⟨G, hG⟩ := Nat.find_spec hex; exact ⟨_, G, hG, rfl⟩
   obtain ⟨G, ⟨hG, logHeightLeFinrank, hm⟩, hd⟩ := Nat.find_spec hex2
-  have hminImpl : ∀ H : (zilberPinkHeightsIdentity[X])[X], ev l r H = 0 → H.natDegree < G.natDegree → H = 0 := by
+  have hminImpl : ∀ H : (argumentInProof_168[X])[X], ev l r H = 0 → H.natDegree < G.natDegree → H = 0 := by
     intro H hH hlt
     by_contra hH0
     rw [hm] at hlt
     exact Nat.find_min hex hlt ⟨H, hH0, hH, rfl⟩
-  have hprim : ∀ c : zilberPinkHeightsIdentity[X], C c ∣ G → IsUnit c := by
+  have hprim : ∀ c : argumentInProof_168[X], C c ∣ G → IsUnit c := by
     rintro c ⟨submonoidInProof, hG1Impl⟩
     have hc0 : c ≠ 0 := by rintro rfl; simp at hG1Impl; exact hG hG1Impl
     have hPowEqLeTrans_13 : submonoidInProof ≠ 0 := by rintro rfl; simp at hG1Impl; exact hG hG1Impl

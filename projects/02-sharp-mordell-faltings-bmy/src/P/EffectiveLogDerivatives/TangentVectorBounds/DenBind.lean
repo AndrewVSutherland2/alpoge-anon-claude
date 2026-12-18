@@ -145,7 +145,7 @@ theorem aevalPolynomial (hom : ∀ c, (D.ackBound c).IsHomogeneous (D.asIdealEqP
     linear_combination hx
   exact (mul_eq_zero.mp h).resolve_left (pow_ne_zero _ D.hb₀)
 
-theorem tangentImpl (hom : ∀ c, (D.ackBound c).IsHomogeneous (D.asIdealEqP c) ∧ (D.den c).IsHomogeneous (D.asIdealEqP c)) {g : ℕ}
+theorem tangent_coord_eq_quotient_rule (hom : ∀ c, (D.ackBound c).IsHomogeneous (D.asIdealEqP c) ∧ (D.den c).IsHomogeneous (D.asIdealEqP c)) {g : ℕ}
     (V : D.T → F) (hV : DerivationPderivCondition g D.x V) (hrel : ∀ l, Bounded g (D.rel l)) (l : D.T) :
     V l = (differentiableOnGtFderiv D.y (D.v V) (D.ackBound l.1) * aeval D.y (D.den l.1) -
       aeval D.y (D.ackBound l.1) * differentiableOnGtFderiv D.y (D.v V) (D.den l.1)) / aeval D.y (D.den l.1) ^ 2 := by

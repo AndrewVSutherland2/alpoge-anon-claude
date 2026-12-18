@@ -1,5 +1,5 @@
 import P.PureShimuraVarieties.GeneralPosition.ForAllDataOverCondition
-import P.PureShimuraVarieties.LieLattices.ScalarColumnImage
+import P.PureShimuraVarieties.LieLattices.MulVecEqSumSmulColumn
 import P.PureShimuraVarieties.AdicGaloisImages.NoncommRingTwoSmul
 import P.PureShimuraVarieties.LieLattices.LieIMulI
 

@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.RootsAndWeights.ProductSubmodules
+import P.PureShimuraVarieties.RootsAndWeights.LeftInverseMulVec
 import P.PureShimuraVarieties.LieLattices.Pair
 
 set_option autoImplicit false

@@ -2,7 +2,7 @@ import P.NumberFieldHouses.GaussianGeometryEstimates.SupportMonomialBelowConditi
 
 namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.Box
 
-theorem sumRed (sum : SupportMonomialScalarColumnImage) (red : SupportMonomialBelowCondition) : LogPrimesLogCondition :=
+theorem sumRed (sum : SupportMonomialLocalBoxSumDefect) (red : SupportMonomialBelowCondition) : LogPrimesLogCondition :=
   fun A y z R hR xEqZero subringInProof_8 hy hz => ⟨sum A y z R hR xEqZero subringInProof_8 hy hz, (red A y z R hR xEqZero subringInProof_8 hy hz).1,
     (red A y z R hR xEqZero subringInProof_8 hy hz).2⟩
 

@@ -9,16 +9,16 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition
 
-open ZeroFreeHalfPlane ArtinLSeries.FilterExpCondition ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+open ZeroFreeHalfPlane ArtinLSeries.FilterExpCondition ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData
 
 open Classical
 
 theorem idealIdentity_52 {h η β : ℝ} {r : ℕ} (hh : 0 < h) (l : ℕ) : idealInProof_3 h η β r l = idealInProof_3 1 η β r l :=
   idealIdentity_31 hh η β r l
 
-theorem rangeFilterLeR_3 (η β : ℝ) (r h₀ : ℕ) (x : Fin (artinLSeriesCutOutInWeight β r + 1) × Fin (2 ^ h₀)) (k : ℤ) :
+theorem rangeFilterLeR_3 (η β : ℝ) (r h₀ : ℕ) (x : Fin (stepCount β r + 1) × Fin (2 ^ h₀)) (k : ℤ) :
     rangeFilter_13 η β r h₀ x k ≤ r := by
   unfold rangeFilter_13
   exact (Finset.card_filter_le _ _).trans (Finset.card_range r).le
@@ -29,7 +29,7 @@ theorem rangeFilterLeR (η β : ℝ) (r h₀ : ℕ) {Φ : Type} (α : ArtinLSeri
 
 theorem matrixInProof_635 {h η β : ℝ} {r h₀ : ℕ} {Φ : Type} (hh : 0 < h) (hβ : 0 < β) (hβ' : β ≤ 1 / 20) (φ : Φ)
     (i : Fin (r + 1))
-    (x : ArtinLSeriesCutOutInWeightCarrier_2 β r h₀) :
+    (x : StepCountCarrier_2 β r h₀) :
     matrixInProof_171 h₀ (matrixInProof_167 (Φ := Φ) (β := β) (r := r) h η) (((φ, i), x.1.1), x.1.2) =
       matrixInProof_106 r (rangeFilter_12 η β r h₀) (artinLSeriesCutOutInWeight_5 φ i x) :=
   matrixInProof_568 hh (by linarith) φ i x
@@ -46,7 +46,7 @@ theorem expConditionRangeFilter {η : ℝ} {r h₀ : ℕ} {Φ : Type} (hη : 0 <
   have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
   have hl : ((ℓ.2.1.1 : ℕ) : ℝ) ≤ 3 * r := by
     have := ℓ.2.2.1
-    have hR : ((artinLSeriesCutOutInWeight (1 / 20) r : ℕ) : ℝ) = 1200 * r := by rw [mulIdentity_308]; push_cast; ring
+    have hR : ((stepCount (1 / 20) r : ℕ) : ℝ) = 1200 * r := by rw [mulIdentity_308]; push_cast; ring
     linarith
   have hlv : ((ℓ.2.1.2 : ℕ) : ℝ) + 1 ≤ 2 ^ h₀ / 1400 := by
     have := ℓ.2.2.2
@@ -74,7 +74,7 @@ theorem expConditionRangeFilter {η : ℝ} {r h₀ : ℕ} {Φ : Type} (hη : 0 <
 theorem ltSuccIffIsLt {h η β : ℝ} {r : ℕ} {Φ : Type} {k₀ : ℤ} (hh : 0 < h) (hη : 0 < η) (hβ : 0 < β) (hβ' : β ≤ 1 / 20)
     (hr : 1 ≤ r) (hk₀ : k₀ ≤ 0) (x : SubringOrderExponentTestData Φ β r) :
     (matrixInProof_167 (Φ := Φ) (β := β) (r := r) h η x).SubringLamCondition r k₀ (logInProof_13 η) := by
-  have hl : (x.2 : ℕ) ≤ artinLSeriesCutOutInWeight β r := Nat.lt_succ_iff.mp x.2.isLt
+  have hl : (x.2 : ℕ) ≤ stepCount β r := Nat.lt_succ_iff.mp x.2.isLt
   have hLe_105 : β ≤ 4 := by linarith
   unfold MatrixInProof.SubringLamCondition matrixInProof_167
   refine ⟨fun k a b hab => ?_, fun j k => ?_, fun j k hj => ?_, fun j k hNeInProof => ?_⟩
@@ -108,23 +108,23 @@ theorem matrixRangeFilter {η : ℝ} {r h₀ : ℕ} {Φ : Type} {k₀ : ℤ} (h�
     · exact absurd rfl hNeInProof
 
 theorem cardBound_116 (Φ : Type) [Fintype Φ] (β : ℝ) (r h₀ : ℕ) :
-    Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ β r h₀) ≤ Fintype.card Φ * ((artinLSeriesCutOutInWeight β r + 1) * 2 ^ h₀) := by
+    Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ β r h₀) ≤ Fintype.card Φ * ((stepCount β r + 1) * 2 ^ h₀) := by
   rw [Fintype.card_prod]
   apply Nat.mul_le_mul_left
-  have := Fintype.card_le_of_injective (fun x : ArtinLSeriesCutOutInWeightCarrier_2 β r h₀ => x.1) (fun a b h => Subtype.ext h)
+  have := Fintype.card_le_of_injective (fun x : StepCountCarrier_2 β r h₀ => x.1) (fun a b h => Subtype.ext h)
   simpa [Fintype.card_prod, Fintype.card_fin] using this
 
 
 theorem powLeCard_11 {r h₀ : ℕ} (hh : (10 : ℝ) ^ 5 ≤ 2 ^ h₀) :
-    ((artinLSeriesCutOutInWeight (1 / 20) r + 1 : ℕ) : ℝ) * 2 ^ h₀ ≤ 640000 * Fintype.card (ArtinLSeriesCutOutInWeightCarrier_2 (1 / 20) r h₀) := by
+    ((stepCount (1 / 20) r + 1 : ℕ) : ℝ) * 2 ^ h₀ ≤ 640000 * Fintype.card (StepCountCarrier_2 (1 / 20) r h₀) := by
   have hR := mulIdentity_308 r
   have hMulLeM : ((2 ^ h₀ / 1400 : ℕ) : ℝ) * 1400 ≤ (2 : ℝ) ^ h₀ := by
     exact_mod_cast Nat.div_mul_le_self (2 ^ h₀) 1400
-  let f : Fin (3 * r + 1) × Fin (2 ^ h₀ / 1400) → ArtinLSeriesCutOutInWeightCarrier_2 (1 / 20) r h₀ := fun y =>
+  let f : Fin (3 * r + 1) × Fin (2 ^ h₀ / 1400) → StepCountCarrier_2 (1 / 20) r h₀ := fun y =>
     ⟨(⟨y.1, by have := y.1.isLt; rw [hR]; omega⟩,
       ⟨y.2, lt_of_lt_of_le y.2.isLt (Nat.div_le_self _ _)⟩), by
       constructor
-      · show ((y.1 : ℕ) : ℝ) ≤ 1 / 20 * ((artinLSeriesCutOutInWeight (1 / 20) r : ℕ) : ℝ) / 20
+      · show ((y.1 : ℕ) : ℝ) ≤ 1 / 20 * ((stepCount (1 / 20) r : ℕ) : ℝ) / 20
         rw [hR]; push_cast
         have : ((y.1 : ℕ) : ℝ) ≤ 3 * r := by exact_mod_cast Nat.lt_succ_iff.mp y.1.isLt
         linarith
@@ -133,12 +133,12 @@ theorem powLeCard_11 {r h₀ : ℕ} (hh : (10 : ℝ) ^ 5 ≤ 2 ^ h₀) :
         linarith⟩
   have hinj : Function.Injective f := by
     intro a b hab
-    have h1 := congrArg (fun z : ArtinLSeriesCutOutInWeightCarrier_2 (1 / 20) r h₀ => (z.1.1 : ℕ)) hab
-    have h2 := congrArg (fun z : ArtinLSeriesCutOutInWeightCarrier_2 (1 / 20) r h₀ => (z.1.2 : ℕ)) hab
+    have h1 := congrArg (fun z : StepCountCarrier_2 (1 / 20) r h₀ => (z.1.1 : ℕ)) hab
+    have h2 := congrArg (fun z : StepCountCarrier_2 (1 / 20) r h₀ => (z.1.2 : ℕ)) hab
     exact Prod.ext (Fin.ext h1) (Fin.ext h2)
   have hc := Fintype.card_le_of_injective f hinj
   simp only [Fintype.card_prod, Fintype.card_fin] at hc
-  have hc' : ((3 * r + 1 : ℕ) : ℝ) * ((2 ^ h₀ / 1400 : ℕ) : ℝ) ≤ Fintype.card (ArtinLSeriesCutOutInWeightCarrier_2 (1 / 20) r h₀) := by
+  have hc' : ((3 * r + 1 : ℕ) : ℝ) * ((2 ^ h₀ / 1400 : ℕ) : ℝ) ≤ Fintype.card (StepCountCarrier_2 (1 / 20) r h₀) := by
     exact_mod_cast hc
   have hmodImpl : 2 ^ h₀ ≤ 1400 * (2 ^ h₀ / 1400) + 1399 := by
     have := Nat.div_add_mod (2 ^ h₀) 1400
@@ -151,10 +151,10 @@ theorem powLeCard_11 {r h₀ : ℕ} (hh : (10 : ℝ) ^ 5 ≤ 2 ^ h₀) :
   nlinarith [mul_nonneg hr0 (sub_nonneg.mpr hh),
     mul_nonneg (by linarith : (0 : ℝ) ≤ 3 * r + 1) (by linarith : (0 : ℝ) ≤ 1400 * ((2 ^ h₀ / 1400 : ℕ) : ℝ) + 1399 - 2 ^ h₀)]
 
-theorem cardCardPosIff {r h₀ : ℕ} (hh : (10 : ℝ) ^ 5 ≤ 2 ^ h₀) : Nonempty (ArtinLSeriesCutOutInWeightCarrier_2 (1 / 20) r h₀) := by
+theorem cardCardPosIff {r h₀ : ℕ} (hh : (10 : ℝ) ^ 5 ≤ 2 ^ h₀) : Nonempty (StepCountCarrier_2 (1 / 20) r h₀) := by
   have h := powLeCard_11 (r := r) hh
-  have h0 : (0 : ℝ) < ((artinLSeriesCutOutInWeight (1 / 20) r + 1 : ℕ) : ℝ) * 2 ^ h₀ := by positivity
-  have : (0 : ℝ) < Fintype.card (ArtinLSeriesCutOutInWeightCarrier_2 (1 / 20) r h₀) := by linarith
+  have h0 : (0 : ℝ) < ((stepCount (1 / 20) r + 1 : ℕ) : ℝ) * 2 ^ h₀ := by positivity
+  have : (0 : ℝ) < Fintype.card (StepCountCarrier_2 (1 / 20) r h₀) := by linarith
   exact Fintype.card_pos_iff.mp (by exact_mod_cast this)
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition
+end ArtinLSeries.ProductFamilyEstimates.PermCondition

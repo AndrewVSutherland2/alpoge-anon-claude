@@ -14,7 +14,7 @@ variable {T : MvPolynomialGroupMapIdDualNumberData ρ} {t : ℕ} (X : GroupMapId
 def PrimeWittVectorCondition_13 : Prop :=
   ∀ b, ∃ σ : ∀ (R : Type) [CommRing R] [Algebra k R], {x : Fin (r + 1) → R // x b = 1 ∧ ∀ i, aeval x (ρ i) = 0} →
       X.Pt R,
-    (∀ (R : Type) [CommRing R] [Algebra k R] x, T.RelativeInequalityAt (X.proj (σ R x)) b x.1) ∧
+    (∀ (R : Type) [CommRing R] [Algebra k R] x, T.HasChartCoords (X.proj (σ R x)) b x.1) ∧
     ∀ (R S : Type) [CommRing R] [Algebra k R] [CommRing S] [Algebra k S] (f : R →ₐ[k] S) x y,
       (∀ l, y.1 l = f (x.1 l)) → X.map f (σ R x) = σ S y
 
@@ -24,7 +24,7 @@ def MvPolynomialHomogeneousCondition_7 : Prop :=
     (ω : LogForms ρ') (h : ω.g = r' + 1), Homogeneous ρ' ∧
     (∀ (R S : Type) [CommRing R] [Algebra k R] [CommRing S] [Algebra k S] (f : R →ₐ[k] S) (P : X.Pt R),
       φ S (X.map f P) = T'.map f (φ R P)) ∧
-    T'.RelativeInequalityAt (0 : T'.Pt k) o e ∧ (∀ b, ω.Λ b = ∅ ↔ T'.CommGroupTopologicalSpaceOpenData b) ∧ T'.DualNumberRelativeInequalityAt o e fun a => ω.c (a.cast h.symm)
+    T'.HasChartCoords (0 : T'.Pt k) o e ∧ (∀ b, ω.Λ b = ∅ ↔ T'.CommGroupTopologicalSpaceOpenData b) ∧ T'.DualNumberRelativeInequalityAt o e fun a => ω.c (a.cast h.symm)
 
 end GroupMapIdProjData
 end Corollaries.LogCotangent

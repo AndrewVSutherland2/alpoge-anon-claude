@@ -9,8 +9,8 @@ public import P.BoxTileEstimates.SaturatedSystems.SysOnePoint
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.ArrowCongrApplyProdCongrApplyTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.ArrowCongrApplyProdCongrApplyTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.CoreApproximation
 
 theorem iEqJ_2 {g : TendstoFinsetSumCondition} {i j : ℕ} {μ : ℝ} (hi : μ ∈ g.tendstoGtElimDistinct i) (hj : μ ∈ g.tendstoGtElimDistinct j) : i = j := by
   have key : ∀ {a b : ℕ}, a < b → μ ∈ g.tendstoGtElimDistinct a → μ ∈ g.tendstoGtElimDistinct b → False := by
@@ -46,12 +46,12 @@ theorem unfoldSumCongr_2 (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) : g.L
 
 theorem oneBound_39 (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) (j : ℕ) (μ : ℝ) : rangeIndicator_2 g f j μ ≤ 1 := by
   rw [ArtinLSeries.SomeEqIffExistsFinSuccTheory.rangeIndicatorEqIsSaturated]
-  unfold IsSaturatedImpl.adjoinEqTop
+  unfold ProfileConeEstimates.adjoinEqTop
   split_ifs <;> simp
 
 theorem isSaturated_8 (hW : ZeroFreeHalfPlane.IooCondition) (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) {n : ℕ} (hfnImpl : ∀ i, f i ≤ n) {ϖ : ℝ≥0}
     (ht : ∀ i, f i ≠ 0 → i < g.K ∧ g.tendstoGtElimDistinct i ⊆ Set.Icc (3 * (ϖ : ℝ)) (4 * ϖ)) (P : Nat.Primes)
-    (h1 : 1 < 3 * (ϖ : ℝ)) (hP : 4 * (ϖ : ℝ) < ((P : ℕ) : ℝ)) : IsSaturatedImpl.OfSupportFiniteCoeCondition (P : ℕ) n ϖ (rangeInProof_7 g f) := by
+    (h1 : 1 < 3 * (ϖ : ℝ)) (hP : 4 * (ϖ : ℝ) < ((P : ℕ) : ℝ)) : ProfileConeEstimates.OfSupportFiniteCoeCondition (P : ℕ) n ϖ (rangeInProof_7 g f) := by
   refine ⟨SysMeasurableSumTheory.measurableInProof_16 g f, SysMeasurableSumTheory.nBound_9 g hfnImpl, fun μ hμ => ?_, ?_⟩
   · unfold rangeInProof_7
     refine Finset.sum_eq_zero fun i _ => ?_
@@ -151,4 +151,4 @@ theorem powBoundInProof_318 {Θ a r s : ℝ} (hΘ : 100 ≤ Θ) (ha : 1 ≤ a) (
     nlinarith
   nlinarith [one_le_pow₀ (by linarith : (1 : ℝ) ≤ Θ) (n := 10)]
 
-end ArtinLSeries.FullImpl.ArrowCongrApplyProdCongrApplyTheory
+end ArtinLSeries.CoreApproximation.ArrowCongrApplyProdCongrApplyTheory

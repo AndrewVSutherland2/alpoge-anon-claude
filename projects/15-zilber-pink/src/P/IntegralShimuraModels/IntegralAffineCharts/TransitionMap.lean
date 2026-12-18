@@ -21,7 +21,7 @@ theorem transitionMapImpl (A : W.FinFiniteDimensionalAlgebraicData H N) (P : W.P
   obtain ⟨c, j, h₃⟩ := isAdicCompleteInProof _ _ _ _ W _ H _ A p v P 3 R δ₃ _ ι h.cp
   refine ⟨c, zModIff h₃, j.symm, ?_⟩
   rintro M' δ' b _ η h' ⟨e', g', u'⟩ rfl
-  refine statement_eq_proof_type A P elimBound_3 h' h₃ (specCommRingCat_9 := .id R) ⟨e.trans e', g.trans g', fun r => (u r).trans (u' _)⟩ (fun x y t => (k _ y).2 fun r => ?_)
+  refine coords_compatible_of_comp_eq A P elimBound_3 h' h₃ (specCommRingCat_9 := .id R) ⟨e.trans e', g.trans g', fun r => (u r).trans (u' _)⟩ (fun x y t => (k _ y).2 fun r => ?_)
     (RingHom.ext fun r => congrArg η (j.symm_apply_apply _))
   exact (congrArg (fun z => W.subringInProof_10 y r (x z : ℂ)) (u' r)).mpr (t ⟨r.1, _⟩)
 
@@ -44,7 +44,7 @@ theorem coeffEqConstantCoeff (tendstoGtCompletion : AddSubmonoidProjCondition) (
     obtain ⟨c, m, j, k⟩ := transitionMapImpl A P primeCoprimeIffNotDvd isAdicCompleteInProof elimBound_3 h'
     exact ⟨b, zModIff h', j'.symm, ⟨c, m, j, k M δ' b _ (.id _) h' ⟨rfl, rfl, fun _ => rfl⟩ rfl,
       k M δ a ι j'.symm.toRingHom h smImpl (RingHom.ext fun r => j'.symm_apply_apply _)⟩, fun x y E y' u t m c => existsSubring_17 h'
-        (k' _ _ y y' u (relativeInequalityAt h t) (fun r => (e _).trans (congrArg (fun z => σ (x z)) (j'.symm_apply_apply _))) m c)⟩
+        (k' _ _ y y' u (isEvalAt_of_chartPoint h t) (fun r => (e _).trans (congrArg (fun z => σ (x z)) (j'.symm_apply_apply _))) m c)⟩
   · rintro M M' a ⟨R, _, δ, ι, h⟩ b ⟨R', _, δ', ι', h'⟩ x y E x' y' E' t t'
     obtain ⟨k, m, rfl⟩ := finrankBound_12 A h t
     obtain ⟨k', m', rfl⟩ := finrankBound_12 A h' t'
@@ -56,22 +56,22 @@ theorem coeffEqConstantCoeff (tendstoGtCompletion : AddSubmonoidProjCondition) (
     rw [((h.on _ _ _).1 t).2, ((h'.on _ _ _).1 t₁).2] at w
     rw [((h.on _ _ _).1 r).2, ((h'.on _ _ _).1 r₁).2, RingHom.comp_assoc ι, RingHom.comp_assoc ι', c, c]
     exact (commuteIff _ _ _ _ W _ H _ A δ.j δ'.j σ d α β y y' u u₁ (aevalEqU A.fin.1 hp.out.ne_zero P.pr.2.2.1 P.pr.2.2.2 (supportEqUpdate f e)) hk m m₁ prodEqZero).2.2.2 _ _ k
-      (δ.mulMemToSubmodule.le.trans (relativeInequalityAt h t).le) (δ'.mulMemToSubmodule.le.trans (relativeInequalityAt h' t₁).le) w
+      (δ.mulMemToSubmodule.le.trans (isEvalAt_of_chartPoint h t).le) (δ'.mulMemToSubmodule.le.trans (isEvalAt_of_chartPoint h' t₁).le) w
   · rintro M a ⟨R, _, δ, ι, h⟩ c ⟨R', _, δ', ι', h'⟩ η g x y E o t
-    have pMemIdeal : ∀ x y, (∃ E, c.subringInProof_3 x y E) → δ.RelativeInequalityAt ((x.comp η).comp ι) y := fun x y ⟨E, u⟩ => by
+    have pMemIdeal : ∀ x y, (∃ E, c.subringInProof_3 x y E) → δ.IsEvalAt ((x.comp η).comp ι) y := fun x y ⟨E, u⟩ => by
       obtain ⟨_, _, -, w, -⟩ := o.2.2.2 x y E u
-      exact relativeInequalityAt h (adjoinIff y ▸ w)
+      exact isEvalAt_of_chartPoint h (adjoinIff y ▸ w)
     obtain ⟨x₀, y₀, E₀, t₀⟩ := isUnitEqResidue tendstoGtCompletion P h'
     obtain ⟨σ, supportEqUpdate, e⟩ := (isRegularPos p v.V _ R' _ hp.out v.lt P.pr.2.2.1 δ'.grImpl (x.comp ι')).2 _ ι' x₀ x h'.cp
     have k : ∀ (S : Subring W.F) (μ : S →+* c.R) (b : S) (q : AlgebraicNumbersImpl), b.1 = algebraMap _ _ q → W.Pt y₀ ((comapIffValuation_3 v x₀).comp μ) →
         (x (μ b) : ℂ) = σ q := fun S μ b q hb u => (e _ (isAlgebraicInProof_18 hb μ)).trans (congrArg σ ((u b).toPIdentity (hb ▸ A.algebraMapMemSubring u.zModIff q)))
-    have t := relativeInequalityAt h t
+    have t := isEvalAt_of_chartPoint h t
     obtain ⟨y₁, famZMod_33, u, mk, cg⟩ := (δ.mulMemToSubmodule.distIdentity_6 σ).1 fun q m => (k _ ((η.comp ι).comp δ.lam) ⟨_, m⟩ q rfl (pMemIdeal _ _ ⟨_, t₀⟩)).symm.trans
       ((t ⟨_, m⟩).toPIdentity (A.algebraMapMemSubring t.zModIff q))
     have pt := fun j => (pt _ _ _ _ W _ H _ A j).2.2 v.V M
     obtain ⟨y', t'⟩ := (pt _ _ ((comapIffValuation_3 v (x.comp ι')).comp δ'.lam) δ'.mulMemToSubmodule).1 fun b q hb =>
       have := (δ'.mulMemToSubmodule.distIdentity_6 σ).2 (.inr supportEqUpdate) _ b.2 _ _ _ q mk cg (hb ▸ A.algebraMapMemSubring (C.wf _ _ _ _ mk).1 q)
-      (k _ (ι'.comp δ'.lam) b q hb (relativeInequalityAt h' t₀)).trans (this.toPIdentity (hb ▸ A.algebraMapMemSubring this.1 q))
+      (k _ (ι'.comp δ'.lam) b q hb (isEvalAt_of_chartPoint h' t₀)).trans (this.toPIdentity (hb ▸ A.algebraMapMemSubring this.1 q))
     exact existsSubring_17 h' (((pt _ _ _ δ'.mulMemToSubmodule).2 _ _ t').2 (((pt _ _ _ δ.mulMemToSubmodule).2 _ _ (pMemIdeal x y' (existsSubring_17 h' t'))).1 t))
 
 end PureShimura.IntegralAffineCharts.addSubgroupToAffine

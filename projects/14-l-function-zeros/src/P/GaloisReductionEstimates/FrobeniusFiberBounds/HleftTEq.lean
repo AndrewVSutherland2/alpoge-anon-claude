@@ -11,7 +11,7 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.XEqZpowLeOneOfNonposTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.XEqZpowLeOneOfNonposTheory
 
 theorem powIdentity_406 (t : ℝ) (k : ℤ) : (t ^ 30) ^ k = t ^ (30 * k) := by
   rw [← zpow_natCast, ← zpow_mul]
@@ -54,9 +54,9 @@ theorem powBoundInProof_901 {t x : ℝ} (ht : 100 ≤ t) (hx : 0 ≤ x) (hx2 : x
         mul_le_mul_of_nonneg_right h4 (by positivity)
     _ = t ^ (-200 : ℤ) := by rw [castMatrix_2 ht0Impl, castMatrix_2 ht0Impl]; norm_num
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.XEqZpowLeOneOfNonposTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.XEqZpowLeOneOfNonposTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
@@ -66,11 +66,11 @@ namespace NeZeroAlgebraicNumbersResData
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
-  (S : NeZeroAlgebraicNumbersResData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p)
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
+  (S : NeZeroAlgebraicNumbersResData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p)
 
 set_option maxHeartbeats 800000 in
-theorem jumpImpl (ζ : submonoidEnd (haveIPrime_2 p.1.P) (w.A.res p.1.P).M) (IntermediateFieldFiniteDimensional_2 HI : ℝ≥0) (gMemIdeal divisorsImageInr : ℝ)
+theorem conePairing_le_conePairing_add_zpow (ζ : submonoidEnd (haveIPrime_2 p.1.P) (w.A.res p.1.P).M) (IntermediateFieldFiniteDimensional_2 HI : ℝ≥0) (gMemIdeal divisorsImageInr : ℝ)
     (hJImpl : S.SubmonoidEndOnePointCondition_2 ζ IntermediateFieldFiniteDimensional_2 HI gMemIdeal divisorsImageInr) (hLe_126 : g.β ≤ IntermediateFieldFiniteDimensional_2) (realInProof_109 : (IntermediateFieldFiniteDimensional_2 : ℝ) ≤ g.β * S.realInProof ^ 2)
     (realInProof_143 : (IntermediateFieldFiniteDimensional_2 : ℝ) = S.E.divisorsImage.matrixInProof_19) (realInProof_165 : (IntermediateFieldFiniteDimensional_2 : ℝ) ≤ S.E.lo) (hOneLeHI : 1 ≤ HI) (hHIBound : S.E.hi ≤ HI)
     (realInProof_129 : (HI : ℝ) ≤ g.β * sc.T ^ 2) (realInProof_147 : (HI : ℝ) ≤ g.β * S.realInProof ^ 3) (realInProof_125 : (HI : ℝ) ≤ Fintype.card C * IntermediateFieldFiniteDimensional_2 / 2) :
@@ -251,4 +251,4 @@ theorem jumpImpl (ζ : submonoidEnd (haveIPrime_2 p.1.P) (w.A.res p.1.P).M) (Int
 
 end NeZeroAlgebraicNumbersResData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

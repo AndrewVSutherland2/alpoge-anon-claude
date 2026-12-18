@@ -4,7 +4,7 @@ import P.MixedShimuraVarieties.CutOutByForms.CenterInvariant
 
 set_option autoImplicit false
 noncomputable section
-namespace MixedShimuraBounds.IsSaturatedImpl
+namespace MixedShimuraBounds.UnipotentReduction
 open PureShimura MixedShimura Set
 open SubdomainZilberPink.DiffContDiffOnDifferentiableOnData (wSubsetX dimIdentity_2 monotoneIdentity monotoneInclusion closedConditionIdentity)
 
@@ -44,4 +44,4 @@ theorem inrBound (a : SubmoduleFrameSubalgebraEmbGraphData) (sumMemMap : SubMemb
   exact ⟨_, cutOutInWeight_4 c z1Impl, ⟨o.1, wInclusion_8 (o.2.1.trans elimInr_10) (mvPolynomialInProof_2.oneMemMatrix ((st W).1 o.1.1).2) z2Impl.1.2⟩,
     fun Y y l => z2Impl.2 ⟨valuationLeCard c a' y.1, y.2.trans zInclusion_3⟩ l⟩
 
-end MixedShimuraBounds.IsSaturatedImpl
+end MixedShimuraBounds.UnipotentReduction

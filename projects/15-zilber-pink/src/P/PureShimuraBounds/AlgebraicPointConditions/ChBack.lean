@@ -48,7 +48,7 @@ theorem mulMembership {D : Dt} (M : ℕ) {Γ : Subgroup (memPts D.n)} (h : ∀ �
 
 theorem top : HImageDisjointAckConditionCondition := fun sp fr lieLeNorm smImpl mv tr maxIdentity etaleLam cm F ok fractionRingAlgebraMap eq n L J M s m sl M0 M3Impl l r θ ζ finsuppAntidiagIffDegree => by
   have g := ok.grImpl.1.tosubmoduleCompletion
-  have b : ContainsSpecialLinearImpl (s + 65536) := le_add_self
+  have b : IsLarge (s + 65536) := le_add_self
   have o : ∀ i, s ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 i := fun i => le_self_add.trans ((monoMvPolynomial g b).up (Nat.zero_le i))
   have subgroupZMod_6 : ∀ i, MatrixDerivationCondition L ((monoMvPolynomial g b).mvPolynomialInProof_3 i) := fun i => ⟨sl.1.trans (o i), fun a j k => (sl.2 a j k).trans (Int.ofNat_le.2 (o i))⟩
   obtain ⟨J', j1Impl, j2Impl⟩ := ok.y0Impl n L _ b (subgroupZMod_6 0) J m
@@ -96,7 +96,7 @@ theorem top : HImageDisjointAckConditionCondition := fun sp fr lieLeNorm smImpl 
       (fr D M _ _ _ M0 M3Impl B ξ _ _ z2Impl.tower_top.isAlgebraic sc existsMvPolynomialIdeal ofRealIdentity (by omega) (subgroupEquivEval _ _ _)))
     fun δ e => mulLeSubmodule_4 (κ' := (monoMvPolynomial g b).mvPolynomialInProof_3 30) _ δ e (subgroupEquivEval _ _ _) (KillKillData.logBound_20 _ δ e (subgroupEquivEval _ _ _) (monoMvPolynomial g b).up (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _))
       ((subgroupEquivEval (monoMvPolynomial g b) _ 99).trans mvPolynomialIff)) (by omega) ((subgroupEquivEval (monoMvPolynomial g b) _ 99).trans mvPolynomialIff), fun Γ ar T => ⟨fun ω ⟨E, c, d, t⟩ => ?_, cm D M Γ M0 ar T⟩⟩
-  have b' : ContainsSpecialLinearImpl (ω + s + 65536) := le_add_self
+  have b' : IsLarge (ω + s + 65536) := le_add_self
   have up : ∀ i, (monoMvPolynomial g b).mvPolynomialInProof_3 i ≤ (monoMvPolynomial g b').mvPolynomialInProof_3 i := fun i => g.mono.iterate i (show s + 65536 ≤ ω + s + 65536 by omega)
   have o' : ω ≤ (monoMvPolynomial g b').mvPolynomialInProof_3 1 := (show ω ≤ ω + s + 65536 by omega).trans ((monoMvPolynomial g b').up (Nat.zero_le 1))
   have psImpl : ∀ {σ} {P : MvPolynomial σ ℂ} {x y}, matrixInProof_9 x P → x ≤ y → matrixInProof_9 y P := fun p l => ⟨p.1.trans l, fun i => impOfNatLe_2 (p.2 i) l⟩

@@ -61,7 +61,7 @@ theorem distBound_21 (hk : k ≤ p) (D : BinaryForms.Data submoduleInProof_29.M 
   rw [e, LamDenseIsDenseLamData.evalEqZero_2, ← appInProof p hc]
   exact distBound_19 p hc _ _ Q
 
-def lab {W : ResidueGaussianGeometry p} (T : TowerConstantsImpl W n lam η) (j : ℕ) (α : ℝ) (E E' : MixedSampleSpace → ZMod (p ^ n)) : W.M.F :=
+def lab {W : ResidueGaussianGeometry p} (T : DigitLevelRules W n lam η) (j : ℕ) (α : ℝ) (E E' : MixedSampleSpace → ZMod (p ^ n)) : W.M.F :=
   toNNRealSubmodule_2 η lam • (T.ValuationMvPolynomialCondition j α E ⊞₂ T.G j E')
 
 theorem distBound_48 {s : Sc} (hj : j < n) (hα : α ∈ Set.Icc (0 : ℝ) 1) {X Y : MixedSampleSpace → ℤ} (hX : Loc X) (hY : Loc Y)
@@ -72,7 +72,7 @@ theorem distBound_48 {s : Sc} (hj : j < n) (hα : α ∈ Set.Icc (0 : ℝ) 1) {X
   rw [← dist_smul g⁻¹, inv_smul_smul, ← S.appMapTopEq, lab, lab, smul_comm, isometrySmulLipschitzWithEq, (icc_5 S.T hj hα).eqv _ _ hE.1,
     (S.T.eqvReflSubmoduleMatrix j hj.le).eqv _ _ hEImpl.1]
 
-theorem toNNRealLePow_3 {W : ResidueGaussianGeometry p} (T : TowerConstantsImpl W n lam η) (hj : j < n) (hα : α ∈ Set.Icc (0 : ℝ) 1) (hw : 0 ≤ windowMass η)
+theorem toNNRealLePow_3 {W : ResidueGaussianGeometry p} (T : DigitLevelRules W n lam η) (hj : j < n) (hα : α ∈ Set.Icc (0 : ℝ) 1) (hw : 0 ≤ windowMass η)
     (hl : 0 ≤ lo η lam) {E E'} (hE : IsUniformLocal E) (hEImpl : IsUniformLocal E') :
     radius (lab T j α E E') ≤ 2 * lo η lam * √(n * windowMass η) := by
   rw [lab, valuationIdentity_3, toNNRealSubmodule_2, Real.coe_toNNReal _ hl]
@@ -108,7 +108,7 @@ variable (hw : AddMonoidAlgebraCondition η lam) (hl : 2 ≤ lam) (hj : j < n) (
   {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables E₁ E₂)) (Q : ℤ)
 include hw hj hk hkp hα hα' hE
 
-theorem labLam {W : ResidueGaussianGeometry p} (T : TowerConstantsImpl W n lam η) :
+theorem labLam {W : ResidueGaussianGeometry p} (T : DigitLevelRules W n lam η) :
     let x := fun v : Fin k => lab T j α (isHomogeneousMemAlgebraMap E₁ E₂ (existsIdealMvPolynomial k v)) E₂
     (∀ v, (k * radius (x v)) ^ 2 - radius (hZImpl p (existsIdealMvPolynomial k) x Q) ^ 2 ≤ 2 * k * lo η lam * (hiEnd η lam - lo η lam)) ∧
     dist (((k : ℝ≥0) * toNNRealSubmodule_2 η lam)⁻¹ • hZImpl p (existsIdealMvPolynomial k) x Q)
@@ -139,7 +139,7 @@ theorem distLeAdd_9 {h : submoduleInProof_29.M.F} {e : ℝ}
     calc η * √(2 * windowMass η) / k ≤ η * (2 * √(windowMass η)) / k := by gcongr
       _ = _ := by ring
 
-theorem sumLeLam {W : ResidueGaussianGeometry p} (T : TowerConstantsImpl W n lam η) {t β b : ℝ} {a : Fin k → ℝ} (ht : 1 ≤ t) (hη : η ≤ 1 / √t)
+theorem sumLeLam {W : ResidueGaussianGeometry p} (T : DigitLevelRules W n lam η) {t β b : ℝ} {a : Fin k → ℝ} (ht : 1 ≤ t) (hη : η ≤ 1 / √t)
     (hβ : β ≤ lo η lam * √(windowMass η) / (8 * √n * √t))
     (ha : ∀ v, k * |a v - radius (lab T j α (isHomogeneousMemAlgebraMap E₁ E₂ (existsIdealMvPolynomial k v)) E₂)| ≤ β)
     (hb : |b - radius (hZImpl p (existsIdealMvPolynomial k) (fun v => lab T j α (isHomogeneousMemAlgebraMap E₁ E₂ (existsIdealMvPolynomial k v)) E₂) Q)| ≤ β) :

@@ -95,7 +95,7 @@ theorem memConnectedComponentInAckBoundMem (auImpl : SubfieldCountableCondition)
       ← ofReal_pow, ← Real.exp_nat_mul, norm_real, Real.norm_eq_abs, Real.abs_exp, Real.exp_le_exp, ← n2Impl u m]
     exact ((mul_le_mul (le_abs_self c) (a4Impl u m) (norm_nonneg _) (abs_nonneg c)).trans_eq (mul_assoc _ _ _).symm).trans
       (mul_le_mul_of_nonneg_right (Nat.le_ceil _) (by positivity))
-  have x2Impl : ConstAlgebraMapMemCondition (ex mulEqDiagonal) fun u => I • comapIdentity (t u) := .smul (.productSubmodules fun i => .subringLinearMap (x1 1 _ fun u _ => ((norm_real _).trans_le
+  have x2Impl : ConstAlgebraMapMemCondition (ex mulEqDiagonal) fun u => I • comapIdentity (t u) := .smul (.pi fun i => .subringLinearMap (x1 1 _ fun u _ => ((norm_real _).trans_le
     (norm_le_pi_norm _ i)).trans (by linarith [Real.add_one_le_exp (1 * ‖t u‖)]))) I
   have powBoundInProof_2 : ConstAlgebraMapMemCondition (ex mulEqDiagonal) fun u => (A u).map ofReal *ᵥ μ₀ := ((t1.natDegreeNeEval l).intermediateFieldGt x2Impl).evalInProof_2 fun u m => by
     rw [← n2Impl u m, ← (hi _ (n1 u m)).1]; exact eq_sub_of_add_eq (a3 u m).symm
@@ -134,7 +134,7 @@ theorem castGtNeSec {A S d J c c' t : ℂ} {q k E j : ℕ} (d0 : d ≠ 0) (J0Imp
   field_simp
   ring
 theorem existsMatrixTrace (a : SubmoduleFrameSubalgebraEmbGraphData) (auImpl : SubfieldCountableCondition) (totalDegreeIffEval : IsAlgClosedMvPolynomialCondition_2) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (h₀ : μ₀ ∈ pts D) (e : RankMatrixCondition D μ₀ r B 𝔲) {Γ Λ} (gp : e.SubgroupSubMembershipCondition M Γ) (le : Λ ≤ Γ)
-    (lv : F.CanonicalHeightsImpl) {hMinpolyIdentityPar hBaseInProof_4} (submoduleInProof_8 : OptimalSubvarieties.OffMonoBaseVarTData g r M hMinpolyIdentityPar) (b : B.D.Base M θ hBaseInProof_4) {k : ℕ} {s : Finset (MatrixMvPolynomialCondition n ℚ)} {f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ}
+    (lv : F.MemCongruenceSubgroupIff) {hMinpolyIdentityPar hBaseInProof_4} (submoduleInProof_8 : OptimalSubvarieties.OffMonoBaseVarTData g r M hMinpolyIdentityPar) (b : B.D.Base M θ hBaseInProof_4) {k : ℕ} {s : Finset (MatrixMvPolynomialCondition n ℚ)} {f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ}
     (hf : ∀ χ ∈ s, IsForm D μ₀ Λ k χ (f χ)) (c₀ : OptimalSubvarieties.elimAddCases g r M × κ) : ∃ φ : B.P r → ℂ,
     (∀ μ F, IsFrame D μ₀ μ F → intermediateFieldIdentity (co M) θ (e.σ μ) c₀ ≠ 0 → (φ (e.σ μ) = 0 ↔ ∑ χ ∈ s, f χ F = 0)) ∧
     (∃ q N i j σ, (∀ F (u : FlipCondition (complexDimension D μ₀) ℂ), mvPolynomialInProof_9 σ (F * u) = u.det ^ q * mvPolynomialInProof_9 σ F) ∧ ∀ μ F, IsFrame D μ₀ μ F → mvPolynomialInProof_9 σ (of F) ≠ 0 ∧ φ (e.σ μ) =
@@ -176,7 +176,7 @@ theorem existsMatrixTrace (a : SubmoduleFrameSubalgebraEmbGraphData) (auImpl : S
 theorem invNeZeroInvSmulSmul {κ : Type} {x y : κ → ℂ} (h : IdealIndRenameBindData x y) : IdealIndRenameBindData y x := let ⟨s, a, e⟩ := h; ⟨s⁻¹, inv_ne_zero a, by rw [e, inv_smul_smul₀ a]⟩
 theorem mulNeZeroMulSmul {κ : Type} {x y z : κ → ℂ} (h : IdealIndRenameBindData x y) (h' : IdealIndRenameBindData y z) : IdealIndRenameBindData x z :=
   let ⟨s, a, e⟩ := h; let ⟨t, b, e'⟩ := h'; ⟨t * s, mul_ne_zero b a, by rw [e', e, mul_smul]⟩
-theorem monoDepGt_8 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (subringInProof_19 : subringInProof_16) (d : SubMembershipIsFormCondition) (t : BaseVarSubMembershipCondition) (lc : IsCompactSubgroupCondition) (finsuppAntidiagIffDegree : ModelSubmoduleSubmoduleCondition) (fderivGt : InfinitePlaceModelCondition) (al : MatrixOptCondition) (zilberPinkConjectureEqToL : IsAlgClosedDenCondition) (auImpl : SubfieldCountableCondition)
+theorem monoDepGt_8 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (subringInProof_19 : subringInProof_16) (d : SubMembershipIsFormCondition) (t : BaseVarSubMembershipCondition) (lc : IsCompactSubgroupCondition) (finsuppAntidiagIffDegree : ModelSubmoduleSubmoduleCondition) (fderivGt : InfinitePlaceModelCondition) (al : MatrixOptCondition) (argumentInProof_167 : IsAlgClosedDenCondition) (auImpl : SubfieldCountableCondition)
     (psImpl : ClosedFormsCondition) (totalDegreeIffEval : IsAlgClosedMvPolynomialCondition_2) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) : InfinitePlaceClosedCondition := fun g => OptimalSubvarieties.PrimesPminLogPminData.mono (OptimalSubvarieties.PrimesPminLogPminData.depGt (OptimalSubvarieties.PrimesPminLogPminData.depGt (a.b.extInProof_13 g) (finsuppAntidiagIffDegree g))
       (OptimalSubvarieties.PrimesPminLogPminData.depGt (fderivGt g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (al g) (aevalEqZero_6 a d fderivGt al g)))) fun M M0 ⟨⟨⟨c, hMinpolyIdentityPar, valuationLtOne⟩, finsuppAntidiagIffDegree⟩, fderivGt, al, a0⟩ r 𝔲 𝒟 M3Impl B κ _ θ hBaseInProof_4 b
         n D μ₀ e Γ h₀ gp W cl => by
@@ -184,7 +184,7 @@ theorem monoDepGt_8 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonical
   obtain ⟨-, finsuppAntidiagIffDegree⟩ := finsuppAntidiagIffDegree r 𝔲 𝒟 M3Impl B κ θ hBaseInProof_4 b
   obtain ⟨⟨𝒯, minpolyIdentity⟩, fderivGt, -⟩ := fderivGt r 𝔲 𝒟 M3Impl B κ θ hBaseInProof_4 b
   have top : existsSurjectiveMapRingHom D μ₀ ⊤ = hermitianDomain D μ₀ := Set.ext fun μ => and_iff_left (PureShimura.L.submoduleIff_3.2 fun _ => trivial)
-  obtain ⟨ad, un, vAddRingChar⟩ := (zilberPinkConjectureEqToL n D μ₀ h₀ g r B 𝔲 e).2.2.1 ⊤ (fun _ _ _ _ => trivial) μ₀ (top.ge (mem_connectedComponentIn h₀))
+  obtain ⟨ad, un, vAddRingChar⟩ := (argumentInProof_167 n D μ₀ h₀ g r B 𝔲 e).2.2.1 ⊤ (fun _ _ _ _ => trivial) μ₀ (top.ge (mem_connectedComponentIn h₀))
   have finrankEqProd : SubSubmoduleCondition (e.lieSubalgebraLieSpan ⊤) (e.σ μ₀) := ⟨ad.1.inlEqMvPolynomial a.l, PureShimura.L.submoduleSpanInduction ad.2⟩
   obtain ⟨G, Φ, π, idealIdentity⟩ := aMemIntermediateField a y d t lc subringInProof_19.j2Impl M0 M3Impl finrankEqProd
   obtain ⟨⟨T₁, s₁, z₁⟩, -⟩ := (al r 𝔲 𝒟 M3Impl B κ θ hBaseInProof_4 b _ _ finrankEqProd (un le_top)).1

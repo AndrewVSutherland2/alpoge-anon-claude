@@ -1,6 +1,6 @@
 module
 
-public import P.ArithmeticVariants.EffectiveNumberFieldBounds.LangCondition
+public import P.ArithmeticVariants.EffectiveNumberFieldBounds.RootHeightLeParamHeight
 
 public section
 

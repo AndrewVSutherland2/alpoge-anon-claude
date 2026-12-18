@@ -2,7 +2,7 @@ import Mathlib
 import P.PureShimuraVarieties.SymplecticEmbeddings.FreeAlgebraN
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 open Matrix
 open _root_.PureShimura.Lie (colIdentity)
 
@@ -641,4 +641,4 @@ theorem subalgebraUnitsCenIdentity (h : SubSubmoduleCondition_4) : IntegralBound
 
 theorem nMap (hz : IntegralBoundSubmoduleCondition) (he : IntegralBoundCondition) (hs : SubSubmoduleCondition_4) : CastGtCardCondition := nMap_2 hz he (subalgebraUnitsCenIdentity hs)
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

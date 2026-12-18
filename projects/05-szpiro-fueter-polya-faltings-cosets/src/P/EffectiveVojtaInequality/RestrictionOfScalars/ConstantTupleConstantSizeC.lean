@@ -90,11 +90,11 @@ theorem maxSubmodule_3 (st : BirationalData) {T : FinDecDepRulesData} {s : Prime
   have hF : ArithmeticPrimeCondition T s m (maxSubmodule_2 a m) J := powBoundMaxSubmodule G.nonempty_binaryGaussianModel varArithmetic st hH
     (Nat.pow_le_pow_right hQ (by omega)) (le_trans (Nat.cast_le.2 mono) hJImpl)
   have hIntegrableOnEqBy := filterInProof.hxSubmodule filterInProof.atomSup
-  have hOneIdentity_19 := eqZeroOrPosAbsurd_2 hIntegrableOnEqBy depInProof_43 hokRelativeInequalityAt relativeInequalityAtDistCondition cardDep ruleUnfold filterInProof.ruleForAllData
-  have hPl := unfoldAtom hIntegrableOnEqBy hOneIdentity_19 relativeInequalityAtDistCondition hokRelativeInequalityAt cardDep ruleUnfold filterInProof.ruleForAllData filterInProof.atomMemMap
-  have hR : ArithmeticOrderReductionHypotheses := leRflValuePos hPl filterInProof.atomSup relativeInequalityAtDistCondition hokRelativeInequalityAt cardDep filterInProof.submoduleEvalIdentity filterInProof.univDep ruleUnfold
+  have hOneIdentity_19 := eqZeroOrPosAbsurd_2 hIntegrableOnEqBy depInProof_43 hokAtom atomDistCondition cardDep ruleUnfold filterInProof.ruleForAllData
+  have hPl := unfoldAtom hIntegrableOnEqBy hOneIdentity_19 atomDistCondition hokAtom cardDep ruleUnfold filterInProof.ruleForAllData filterInProof.atomMemMap
+  have hR : ArithmeticOrderReductionHypotheses := leRflValuePos hPl filterInProof.atomSup atomDistCondition hokAtom cardDep filterInProof.submoduleEvalIdentity filterInProof.univDep ruleUnfold
     filterInProof.ruleForAllData filterInProof.atomMemMap
-  have hCardLeR : ArithmeticOrderReductionHypotheses_3 := filterInProof.sumCondition_4 zModUnfold varArithmetic.uniformMordellCountSharpEqRoot relAbsSub
+  have hCardLeR : ArithmeticOrderReductionHypotheses_3 := filterInProof.sumCondition_4 zModUnfold varArithmetic.ruleTerms_spec relAbsSub
   have hJ0Impl : 0 ≤ J := le_trans (Nat.cast_nonneg _) hJImpl
   have hT := hH.wf
   intro M hM hMJ

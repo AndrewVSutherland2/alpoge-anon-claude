@@ -1,7 +1,7 @@
 module
 public import P.GaloisReductionEstimates.PrimeDigitCones.DigitsCore
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 

@@ -31,7 +31,7 @@ private theorem relBound_66 (T : ClosedSubmoduleSystem) {e q : ℕ} (S : T.Sub (
     · simp only [Finset.inf_empty, SubmoduleSystem.Sub.subEqTop_2, Finset.sum_empty]
       exact le_of_eq (T.rel_eq_zero_of_le le_top)
     · intro a s ha ih
-      rw [Finset.inf_insert, SubmoduleSystem.Sub.comapSubmoduleIdentity_3, Finset.sum_insert ha, SubmoduleSystem.Sub.comapEqV]
+      rw [Finset.inf_insert, SubmoduleSystem.Sub.comapIdentity_3, Finset.sum_insert ha, SubmoduleSystem.Sub.comapEqV]
       set XaImpl := U.comap (selImpl ℤ (fun _ : Unit => a) * subringInProof_10) with hOneStrictBound_4
       set Yb := (s.inf fun i => U.comap (selImpl ℤ fun _ : Unit => i)).comap subringInProof_10 with hYbEqLam
       refine (MeasuredSubmoduleSystem.relBound_2 T.toMeasuredSubmoduleSystem S (S ⊓ XaImpl) (XaImpl ⊓ Yb)).trans ?_
@@ -149,7 +149,7 @@ private theorem sumLePadicValNat (𝔟 : SaturatedFamily A.M) (v : ℤ) {q : ℕ
     have hZC : Z ∈ (A.pl P).T.C (Fin e) := (A.pl P).T.inf_comap_mem_C subringInProof_10 S hSP.1 B hBC
     have hXC : Z.map EvalDegreeCondition ∈ (A.pl P).T.C (Fin q) := (A.pl P).T.map_mem_C EvalDegreeCondition Z hZC
     have indepInProof_41 : (Z.map EvalDegreeCondition).map V ≤ B := by
-      rw [SubmoduleSystem.Sub.hIdentity, ← hVolumeBound]; exact SubmoduleSystem.Sub.comapSubmoduleIff.2 inf_le_right
+      rw [SubmoduleSystem.Sub.hIdentity, ← hVolumeBound]; exact SubmoduleSystem.Sub.comapIff.2 inf_le_right
     have hc0 : ((P : ℕ) : ℤ) ^ (q - 1) * ((q - 1).factorial : ℤ) ≠ 0 :=
       mul_ne_zero (pow_ne_zero _ (by exact_mod_cast P.2.ne_zero)) (by exact_mod_cast (Nat.factorial_pos _).ne')
     have algebraMapInProof_149 : padicValInt (P : ℕ) (((P : ℕ) : ℤ) ^ (q - 1) * ((q - 1).factorial : ℤ)) = w := by
@@ -172,7 +172,7 @@ private theorem sumLePadicValNat (𝔟 : SaturatedFamily A.M) (v : ℤ) {q : ℕ
         rw [hCdef, hBdefImpl, ← ClosedSubmoduleSystem.singleEqMul (T := (A.pl P).T) _ _ (hPrimrecSuccIdentity_3 _)]; congr 1; ring
       refine (ClosedSubmoduleSystem.monotoneInProof (T := (A.pl P).T) (w : ℝ) hXC ((A.pl P).T.scale_mem_C _ _ (hPrimrecSuccIdentity_3 _))).1 ?_
       rw [h2]; exact hAevalEqPow
-    exact SubmoduleSystem.Sub.comapSubmoduleIff.1 hX
+    exact SubmoduleSystem.Sub.comapIff.1 hX
   have hrel : (A.pl P).T.rel (S.map EvalDegreeCondition) C' ≤ (A.pl P).T.rel S (B.comap subringInProof_10) := by
     rw [MeasuredSubmoduleSystem.relIdentity_6 (A.pl P).T.toMeasuredSubmoduleSystem, ← (A.pl P).T.rel_inf S (B.comap subringInProof_10)]
     exact MeasuredSubmoduleSystem.relBound (A.pl P).T.toMeasuredSubmoduleSystem S hZImpl

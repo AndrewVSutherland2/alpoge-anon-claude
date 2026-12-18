@@ -1,5 +1,5 @@
 import P.BombieriLangHeights.GeneralTypeModels.LogLiftCondition
-import P.BombieriLangHeights.GeneralTypeModels.KerLiftAlgHomogeneousComponent
+import P.BombieriLangHeights.GeneralTypeModels.EvalAlongLine
 
 noncomputable section
 

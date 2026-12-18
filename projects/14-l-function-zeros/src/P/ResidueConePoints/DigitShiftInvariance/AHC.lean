@@ -227,8 +227,8 @@ theorem placeDistinct (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Prime
     (hplImpl : ArtinLSeriesCondition_5 e st) {k : ℕ} (ν : Fin k → ℤ)
     (σ' : ℝ≥0) (s : ℤ) {E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal fun ω α => E α ω) :
     (∀ v, resInProof_15 w P h7 n e st σ' E (((ν v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) =
-      σ' • (w.coneImpl P n (st (e.up ())) (fun ω => E (e.up ()) ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ n)) * E (e.lo ()) ω) ⊞₂
-        w.coneImpl P n (st (e.lo ())) (E (e.lo ())))) ∧
+      σ' • (w.localDigitFiltration P n (st (e.up ())) (fun ω => E (e.up ()) ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ n)) * E (e.lo ()) ω) ⊞₂
+        w.localDigitFiltration P n (st (e.lo ())) (E (e.lo ())))) ∧
     frobeniusLimit (P : ℕ) (Finset.univ.image fun v => (((ν v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))) (resInProof_15 w P h7 n e st σ' E)
         (((s : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) =
       (w.core P).evalEqZero_2 (fibZMod (P : ℕ) (ArithmeticProofFramework.ResidueGeometry.SrcSubMembershipConstSrcData.rangeBound P ν) (coreInProof_14 w P h7 n e st σ' E) (ArithmeticProofFramework.ResidueGeometry.SrcSubMembershipConstSrcData.existsIdealMvPolynomial P s)) := by
@@ -251,7 +251,7 @@ theorem placeDistinct (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Prime
     have hu2 : IsUniformLocal (E (e.lo ())) := addMonoidHomZMod_2 hMaxEqBy
     rw [matrixMatrixMembershipMem (w.sys P h7) (hst _) σ' hu1, matrixMatrixMembershipMem (w.sys P h7) (hst _) σ' hu2, ← RadialMetricAction.boxIdentity,
       Core.isometryDistEqEq, Core.coneIdentityMatrixEq]
-    simp only [PairMemDomUpperData.coneImpl, h7, dite_true]
+    simp only [PairMemDomUpperData.localDigitFiltration, h7, dite_true]
   · simp only [ArithmeticProofFramework.ResidueGeometry.fibZMod, Core.evalEqZero_2]
     rw [← appRangeCondition]
     congr 1

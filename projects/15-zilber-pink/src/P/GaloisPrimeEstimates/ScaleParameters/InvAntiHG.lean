@@ -47,7 +47,7 @@ theorem Loc.comp' {Γ Δ : Type} {Z : MixedSampleSpace → Γ} (h : Loc Z) (f : 
 
 theorem powLeLog_5 (cH cF m c : ℕ) (hMEqAdd : m = 20 * cF + 60)
     (hCEqAdd : c = 1000 * (m + 1) * (cH + 1) * (cF + 1)) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (hAddLeFoldl : ParWidthFactorialBoundTestData c sc g)
-    (q₀ : Nat.Primes) (hq₀ : (q₀ : ℝ) ≤ sc.T) (L : ℕ) (finiteTypeEqSpec : TowerConstantsImpl g L) (iA tA : ℕ) (hK : g.K ≤ 2 * L)
+    (q₀ : Nat.Primes) (hq₀ : (q₀ : ℝ) ≤ sc.T) (L : ℕ) (finiteTypeEqSpec : AntitoneWindowProfile g L) (iA tA : ℕ) (hK : g.K ≤ 2 * L)
     (expInProof_155 : Real.exp (L * g.η) ≤ q₀ * (1 - 1 / sc.T)) (isIntegralInProof_182 : L ≤ iA) (hIABound : iA ≤ tA) (htA : tA ≤ g.K)
     (hft1Impl : ∀ i, iA ≤ i → i < tA → finiteTypeEqSpec.finiteTypeEqSpec i = 1) (hValueEqZero_30 : ∀ i, tA ≤ i → finiteTypeEqSpec.finiteTypeEqSpec i = 0) (hLe_91 : finiteTypeEqSpec.n ≤ sc.n)
     (n' b k : ℕ) (z : ℝ) (hn' : finiteTypeEqSpec.n ≤ n') (hk : n' + b ≤ k) (hb : sc.T ^ c ≤ (q₀ : ℝ) ^ b)

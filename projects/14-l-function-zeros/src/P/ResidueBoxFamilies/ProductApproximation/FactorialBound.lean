@@ -12,7 +12,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.LogLeLogIffPowLeTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.LogLeLogIffPowLeTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -35,14 +35,14 @@ theorem factorialBound (hH : NeZeroMeasurableConditionCondition) : ∀ c' : ℕ,
   have hc3 : 2 ≤ max cs (max c' 2) := le_trans (le_max_right _ _) (le_max_right _ _)
   have sup := (hcs (w := w) (U := sc.T / 4) hx (MetricSpaceCountablePolynomialDep.mono hx hc1 le_rfl le_rfl st) hm le_rfl).1
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
-  have hxTImpl : x ^ 2 ≤ sc.T := (pow_le_pow_right₀ hx hc3).trans st.isDedekindDomainNeIsIntegral.tEqLeSelfPowLe
+  have hxTImpl : x ^ 2 ≤ sc.T := (pow_le_pow_right₀ hx hc3).trans st.scales.tEqLeSelfPowLe
   have hLamIdentity_2 : x ≤ sc.T / 10 := by
     by_contra H
     push_neg at H
     have h1 : sc.T / 10 * (sc.T / 10) < x * x := mul_lt_mul'' H H (by linarith) (by linarith)
     nlinarith [mul_le_mul_of_nonneg_left hT (show (0 : ℝ) ≤ sc.T by linarith)]
   have hn : (sc.n : ℝ) ≤ sc.T / 10 + 1 := by
-    have h1 : (sc.n : ℝ) ≤ (⌈x⌉₊ : ℝ) := by exact_mod_cast st.isDedekindDomainNeIsIntegral.addBound_6
+    have h1 : (sc.n : ℝ) ≤ (⌈x⌉₊ : ℝ) := by exact_mod_cast st.scales.addBound_6
     have h2 : (⌈x⌉₊ : ℝ) < x + 1 := Nat.ceil_lt_add_one (by linarith)
     linarith
   have hLe_50 : (100 : ℝ) ≤ Θ := st.step.ge
@@ -56,7 +56,7 @@ theorem factorialBound (hH : NeZeroMeasurableConditionCondition) : ∀ c' : ℕ,
   have hnl : (sc.n : ℝ) * Real.log 2 ≤ (sc.T / 10 + 1) * 0.6931471808 :=
     mul_le_mul hn hLogEqLogNonneg.le hAlgebraMapNeZero (by linarith)
   have hnl0 : (0 : ℝ) ≤ (sc.n : ℝ) * Real.log 2 := mul_nonneg (Nat.cast_nonneg _) hAlgebraMapNeZero
-  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ (by linarith : (1 : ℝ) ≤ sc.T)).trans st.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ (by linarith : (1 : ℝ) ≤ sc.T)).trans st.scales.hPowLeH
   have hhT : 0 < h * sc.T := mul_pos (by linarith) (by linarith)
   have logInProof_166 : 0 ≤ Real.log (h * sc.T) := Real.log_nonneg (by nlinarith)
   have hcTImpl : (c' : ℝ) * Real.log (h * sc.T) ≤ sc.n := by
@@ -90,4 +90,4 @@ theorem factorialBound (hH : NeZeroMeasurableConditionCondition) : ∀ c' : ℕ,
     push_cast at hlo hhi
     exact (sup (P α) (hP α)).1 Q (by nlinarith) (by nlinarith)
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.LogLeLogIffPowLeTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.LogLeLogIffPowLeTheory

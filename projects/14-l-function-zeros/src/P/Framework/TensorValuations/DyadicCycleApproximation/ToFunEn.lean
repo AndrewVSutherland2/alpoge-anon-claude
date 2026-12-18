@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapSubmodule
+public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationComap
 import Q.WittVectorsAndTensors.TensorValuationMetrics.Module
 
 @[expose] public section
@@ -14,7 +14,7 @@ theorem distBound_43 {O : MemConstMaxMaxData} (h : ¬ MaxCondition_2 O) {V : Typ
     (a b c e : V) :
     F.d a c + F.d b e ≤ max (F.d a b + F.d c e) (F.d a e + F.d b c) := by
   by_contra hc
-  exact h ⟨F.comapSubmodule ![a, b, c, e], hF.comapSubmodule _, by simpa using not_le.1 hc⟩
+  exact h ⟨F.comap ![a, b, c, e], hF.comap _, by simpa using not_le.1 hc⟩
 
 def toFunEn {V E E' : Type} [Fintype E] [Fintype E'] (en : E → Bool → V) (en' : E' → Bool → V)
     (a : E → ℝ) (a' : E' → ℝ) : (V → V → ℝ) →ₗ[ℝ] ℝ where

@@ -2,7 +2,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.ArithmeticPointsCondition
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds
 
 open Module IntermediateField FieldOfModuli
 
@@ -217,4 +217,4 @@ theorem submoduleSubfieldZMod_3 : ArithmeticAllDegreesFormCondition_29 := by
   exact ⟨OfRingEquivApplyAutInvTheory.algebraMapIffLogBound hk hg hG, OfRingEquivApplyAutInvTheory.submoduleEqTop_2 hk hvImpl hg hG,
     fun ι _ f hf hM => OfRingEquivApplyAutInvTheory.linearIndependentInProof_21 hk hg hG ι f hf hM⟩
 
-end Arithmetic.FunctionFieldCurves.PointsImpl
+end Arithmetic.FunctionFieldCurves.ModuliBounds

@@ -111,7 +111,7 @@ theorem valuationEqMax_4 (ht : t ≠ 0) (b : FieldPointAbsoluteValueStrictData L
       simp [max_eq_left hm]
 
 theorem generalPositionIffValuation (hG : CharZeroIsHomogeneousCondition_2) [IsAlgClosed K] (V : ValuationSubring K) {τ : K}
-    (hτ : V.valuation τ = max 1 (V.valuation (algebraMap Ω K t))) : GeneralPositionImpl (ringHomBound K t) V τ := by
+    (hτ : V.valuation τ = max 1 (V.valuation (algebraMap Ω K t))) : IsLocalEquation (ringHomBound K t) V τ := by
   refine ((hG K V).2.2.2 (Fin 2) ![1, algebraMap Ω K t] τ ?_).2 ?_
   · intro h
     simpa using congrFun h 0
@@ -119,19 +119,19 @@ theorem generalPositionIffValuation (hG : CharZeroIsHomogeneousCondition_2) [IsA
     simp [Fin.univ_succ]
 
 theorem generalPosition_14 (hG : CharZeroIsHomogeneousCondition_2) [IsAlgClosed K] (V : ValuationSubring K) {D : IsPrimeTrdegCondition K} {u τ : K}
-    (hu : GeneralPositionImpl D V u) (hτ : GeneralPositionImpl (ringHomBound K t) V τ) (k : ℕ) : GeneralPositionImpl (D + (k : ℚ) • ringHomBound K t) V (u * τ ^ k) :=
+    (hu : IsLocalEquation D V u) (hτ : IsLocalEquation (ringHomBound K t) V τ) (k : ℕ) : IsLocalEquation (D + (k : ℚ) • ringHomBound K t) V (u * τ ^ k) :=
   (((hG K V).2.1 D u hu).2.2.2 _ _ (((hG K V).2.2.1 _ τ k).1 hτ)).1
 
 theorem uNeZero_3 (hG : CharZeroIsHomogeneousCondition_2) [IsAlgClosed K] (V : ValuationSubring K) {D : IsPrimeTrdegCondition K} {u : K}
-    (hu : GeneralPositionImpl D V u) : u ≠ 0 := ((hG K V).2.1 D u hu).1
+    (hu : IsLocalEquation D V u) : u ≠ 0 := ((hG K V).2.1 D u hu).1
 
 theorem vMembership_39 (hG : CharZeroIsHomogeneousCondition_2) [IsAlgClosed K] (V : ValuationSubring K) {ι : Type} [Fintype ι]
-    {s : ι → K} (hs : s ≠ 0) {u : K} (hu : GeneralPositionImpl (idealInclusion s) V u) (i : ι) : s i / u ∈ V := by
+    {s : ι → K} (hs : s ≠ 0) {u : K} (hu : IsLocalEquation (idealInclusion s) V u) (i : ι) : s i / u ∈ V := by
   rw [← comapIffValuation_5 V (uNeZero_3 hG V hu), ((hG K V).2.2.2 ι s u hs).1 hu]
   exact Finset.le_sup (f := fun i => V.valuation (s i)) (Finset.mem_univ i)
 
 theorem existsNeIffExistsMemEqSup (hG : CharZeroIsHomogeneousCondition_2) [IsAlgClosed K] (V : ValuationSubring K) {ι : Type} [Fintype ι]
-    {s : ι → K} (hs : s ≠ 0) {u : K} (hu : GeneralPositionImpl (idealInclusion s) V u) : ∃ i, s i ≠ 0 ∧ u / s i ∈ V := by
+    {s : ι → K} (hs : s ≠ 0) {u : K} (hu : IsLocalEquation (idealInclusion s) V u) : ∃ i, s i ≠ 0 ∧ u / s i ∈ V := by
   obtain ⟨j, -⟩ := Function.ne_iff.1 hs
   obtain ⟨i, -, hi⟩ := Finset.exists_mem_eq_sup Finset.univ ⟨j, Finset.mem_univ j⟩
     (fun i => V.valuation (s i))
@@ -155,7 +155,7 @@ variable {L Ω K : Type} [Field L] [Field Ω] [Field K] [Algebra L Ω] [Algebra 
 
 theorem generalPositionNeZero (hG : CharZeroIsHomogeneousCondition_2) [IsAlgClosed K] (ht : t ≠ 0) (b : FieldPointAbsoluteValueStrictData L t) (V : ValuationSubring K)
     (h : (∀ a, algebraMap Ω K a ∈ V) ∨ ∀ a, algebraMap Ω K a ∈ V ↔ b.1 a ≤ 1) (k : ℕ) :
-    GeneralPositionImpl (ringHomBound K t) V (algebraMap Ω K (valuationEqOne_2 b)) ∧ (algebraMap Ω K (valuationEqOne_2 b) ^ k)⁻¹ ∈ V ∧
+    IsLocalEquation (ringHomBound K t) V (algebraMap Ω K (valuationEqOne_2 b)) ∧ (algebraMap Ω K (valuationEqOne_2 b) ^ k)⁻¹ ∈ V ∧
       algebraMap Ω K t ^ k / algebraMap Ω K (valuationEqOne_2 b) ^ k ∈ V ∧ algebraMap Ω K (valuationEqOne_2 b) ≠ 0 := by
   have hvImpl := valuationEqMax_4 ht b V h
   have h0 : algebraMap Ω K (valuationEqOne_2 b) ≠ 0 := by simp [valueNeZero_517 ht b]

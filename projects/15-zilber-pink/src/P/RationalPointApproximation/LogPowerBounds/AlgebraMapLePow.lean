@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 namespace InvMulEqDivMulNonposOfNonnegOfTheory
 
 theorem algebraMapLePow_5 {S G L l B Q Λ k R d algebraMapInProof : ℝ} (hS : 100 ≤ S) (hSLeSubmoduleCompletion : S ^ 50 ≤ G) (hΛ : G ^ 1000 ≤ Λ)
@@ -203,4 +203,4 @@ theorem algebraMapLePow_4 {S L l a lq k R d algebraMapInProof : ℝ} (hS : 100 �
     _ = l * L ^ 42 * (k * l) := by ring
 
 end InvMulEqDivMulNonposOfNonnegOfTheory
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

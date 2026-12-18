@@ -55,7 +55,7 @@ theorem map {t : Matrix κ ι R} (ht : ValuationSubringFintyCondition t) (hA : e
 theorem subDirectSumSubmodules (t : Matrix κ ι R) (hA : e.SubInfinitePlaceBasicTagCases A A') (hC : e.SubInfinitePlaceBasicTagCases C C') :
     e.SubInfinitePlaceBasicTagCases (A.map t ⊔ C) (A'.map t ⊔ C') := by
   classical
-  simpa only [directSumSubmodulesIdentity, Sub.matrixEqS] using (hA.directSumSubmodules hC).map (matrixFromCols t)
+  simpa only [directSumIdentity, Sub.matrixEqS] using (hA.directSumSubmodules hC).map (matrixFromCols t)
 
 theorem unfoldUniv (v : Matrix ι κ R) {U : κ → N.toSubmoduleSystem.Sub Unit} {U' : κ → N'.toSubmoduleSystem.Sub Unit}
     (hU : ∀ i, e.SubInfinitePlaceBasicTagCases (U i) (U' i)) (hA : e.SubInfinitePlaceBasicTagCases A A') : e.SubInfinitePlaceBasicTagCases (isUnitGtElim v U ⊔ A) (isUnitGtElim v U' ⊔ A') := by
@@ -82,7 +82,7 @@ theorem eval {T : Type} {U : T → N.toSubmoduleSystem.Sub Unit} {U' : T → N'.
 end SubInfinitePlaceBasicTagCases
 
 theorem gen {T : Type} {U : T → N.toSubmoduleSystem.Sub Unit} {U' : T → N'.toSubmoduleSystem.Sub Unit} (hU : ∀ a, e.SubInfinitePlaceBasicTagCases (U a) (U' a))
-    (h : N.GeneralPositionImpl U) : N'.GeneralPositionImpl U' := by
+    (h : N.DenselyGenerates U) : N'.DenselyGenerates U' := by
   refine ⟨fun a => (hU a).zModIff, fun ι _ S' hS' ε hε => ?_⟩
   let S := (e.e ι).symm ⟨S', hS'⟩
   have hS : e.SubInfinitePlaceBasicTagCases S.1 S' := ⟨S.2, congrArg Subtype.val ((e.e ι).apply_symm_apply ⟨S', hS'⟩)⟩

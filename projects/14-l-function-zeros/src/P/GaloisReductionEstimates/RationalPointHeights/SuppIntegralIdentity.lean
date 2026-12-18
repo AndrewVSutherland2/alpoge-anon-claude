@@ -4,13 +4,13 @@ public import P.GaloisReductionEstimates.RationalPointHeights.ValuationSubringDi
 public import P.GaloisReductionEstimates.RationalPointHeights.ModelCondition
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 
 @[expose] public section
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L)
@@ -22,7 +22,7 @@ def suppIntegralIdentity_2 (ν : h.CharZeroInjectiveCondition) (t : valuationSub
 
 theorem moveSubgroupZModEq (p : valuationSubringInProof L) (γ : mixedRenamingGroup) (u t : h.W.M.F) :
     (h.surjectiveIffValuation p).b (γ • u) ((h.surjectiveIffValuation p).isUnitIffEval (γ • t)) = (h.surjectiveIffValuation p).b u ((h.surjectiveIffValuation p).isUnitIffEval t) := by
-  rw [GaussianGeometry.arithmeticActionLeftMulMatrix, GaussianGeometry.arithmeticActionLeftMulMatrix, h.artinLSeriesEq p γ t, h.sumCongrEq p γ u]
+  rw [GaussianGeometry.arithmeticActionLeftMulMatrix, GaussianGeometry.arithmeticActionLeftMulMatrix, h.realizeCentered_equivariant p γ t, h.sumCongrEq p γ u]
 
 theorem suppLogIdentity_3 (ν : h.CharZeroInjectiveCondition) (t : valuationSubringInProof L → h.W.M.F) (ht : ∀ p ∈ ν.supp, ν.n p = (h.surjectiveIffValuation p).isUnitIffEval (t p))
     (γ : mixedRenamingGroup) {y : h.W.M.F} (hy : h.RangeStepCondition y) : h.suppLog (suppIntegralIdentity_2 h ν t γ) (γ • y) = h.suppLog ν y := by
@@ -43,7 +43,7 @@ theorem sumCongrDistEq (ν : h.CharZeroInjectiveCondition) (t : valuationSubring
     conv_lhs => rw [← (h.aevalEqValuationSubring p).baseIdentityMulActionEq γ]
     exact ((h.aevalEqValuationSubring p).isometryInProof_3 γ).dist_eq _ _
   rw [show (suppIntegralIdentity_2 h ν t γ).n p = (h.surjectiveIffValuation p).isUnitIffEval (γ • t p) from rfl, ht p hp, GaussianGeometry.arithmeticActionLeftMulMatrix,
-    h.artinLSeriesEq p γ (t p)]
+    h.realizeCentered_equivariant p γ (t p)]
   exact congrArg (fun r => h.logCard p * r) e
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep

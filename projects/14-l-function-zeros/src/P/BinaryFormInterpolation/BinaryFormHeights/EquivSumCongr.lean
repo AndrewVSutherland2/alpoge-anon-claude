@@ -52,7 +52,7 @@ theorem mulEqSub_10 {k : ℕ} (u : Fin k → h.W.M.F) (b : ℕ) (hu : ∀ v, Bin
   · intro hx
     rw [BinaryForms.iffEquivIdentity] at hx
     refine ⟨x ∘ equivSumCongr_4 k b, ?_, by ext p; simp⟩
-    rw [SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.directSumSubmodulesIffInl]
+    rw [SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.directSumIffInl]
     refine ⟨?_, ?_, ?_⟩
     · rw [SubmoduleSystem.Sub.subEqBot_3, Submodule.mem_bot]
       funext ⟨v, i⟩
@@ -71,7 +71,7 @@ theorem mulEqSub_10 {k : ℕ} (u : Fin k → h.W.M.F) (b : ℕ) (hu : ∀ v, Bin
     · rw [SubmoduleSystem.Sub.subEqTop_6]
       exact Submodule.mem_top
   · rintro ⟨y, hy, rfl⟩
-    rw [SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.subEqBot_3, Submodule.mem_bot, BinaryForms.iffEquivIdentity] at hy
+    rw [SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.subEqBot_3, Submodule.mem_bot, BinaryForms.iffEquivIdentity] at hy
     obtain ⟨hy0, hy1, -⟩ := hy
     rw [BinaryForms.iffEquivIdentity]
     intro p

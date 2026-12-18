@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.HeightDistinct
 import P.EllipticTranscendence.UnlikelyIntersections.CoefficientNorm
 
@@ -13,7 +13,7 @@ open IntermediateField
 noncomputable section
 
 theorem affineHeightBound_23 (u v : ℂ) (hu : IsAlgebraic ℚ u) (hvImpl : IsAlgebraic ℚ v) :
-    IsogenyEstimates.affineHeightImpl (u * v) ≤ IsogenyEstimates.affineHeightImpl u + IsogenyEstimates.affineHeightImpl v := by
+    IsogenyEstimates.absoluteLogHeight (u * v) ≤ IsogenyEstimates.absoluteLogHeight u + IsogenyEstimates.absoluteLogHeight v := by
   have hu' : IsIntegral ℚ u := isAlgebraic_iff_isIntegral.mp hu
   have hv' : IsIntegral ℚ v := isAlgebraic_iff_isIntegral.mp hvImpl
   have hIsIntegralEqBy_3 : ∀ x ∈ ({u, v} : Set ℂ), IsIntegral ℚ x := by
@@ -27,13 +27,13 @@ theorem affineHeightBound_23 (u v : ℂ) (hu : IsAlgebraic ℚ u) (hvImpl : IsAl
   let u' : adjoin ℚ ({u, v} : Set ℂ) := ⟨u, subset_adjoin ℚ _ (Set.mem_insert u _)⟩
   let v' : adjoin ℚ ({u, v} : Set ℂ) :=
     ⟨v, subset_adjoin ℚ _ (Set.mem_insert_of_mem u (Set.mem_singleton v))⟩
-  have h1 : IsogenyEstimates.affineHeightImpl u = Height.logHeight₁ u' /
+  have h1 : IsogenyEstimates.absoluteLogHeight u = Height.logHeight₁ u' /
       (Module.finrank ℚ (adjoin ℚ ({u, v} : Set ℂ)) : ℝ) :=
     IsogenyEstimates.G.IsUnitAbsMulHeightTheory.affineHeightEqLogHeight_3 (algebraMap (adjoin ℚ ({u, v} : Set ℂ)) ℂ) u'
-  have h2 : IsogenyEstimates.affineHeightImpl v = Height.logHeight₁ v' /
+  have h2 : IsogenyEstimates.absoluteLogHeight v = Height.logHeight₁ v' /
       (Module.finrank ℚ (adjoin ℚ ({u, v} : Set ℂ)) : ℝ) :=
     IsogenyEstimates.G.IsUnitAbsMulHeightTheory.affineHeightEqLogHeight_3 (algebraMap (adjoin ℚ ({u, v} : Set ℂ)) ℂ) v'
-  have h3 : IsogenyEstimates.affineHeightImpl (u * v) = Height.logHeight₁ (u' * v') /
+  have h3 : IsogenyEstimates.absoluteLogHeight (u * v) = Height.logHeight₁ (u' * v') /
       (Module.finrank ℚ (adjoin ℚ ({u, v} : Set ℂ)) : ℝ) :=
     IsogenyEstimates.G.IsUnitAbsMulHeightTheory.affineHeightEqLogHeight_3 (algebraMap (adjoin ℚ ({u, v} : Set ℂ)) ℂ) (u' * v')
   have hd : (0 : ℝ) < (Module.finrank ℚ (adjoin ℚ ({u, v} : Set ℂ)) : ℝ) := by

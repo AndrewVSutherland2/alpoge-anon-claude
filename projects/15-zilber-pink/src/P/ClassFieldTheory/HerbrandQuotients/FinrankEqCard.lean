@@ -13,7 +13,7 @@ import P.ClassFieldTheory.HerbrandQuotients.InfinitePlaceEqCard
 import P.ClassFieldTheory.HerbrandQuotients.FEqZero
 import P.ClassFieldTheory.HerbrandQuotients.RangeTorsion
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -140,4 +140,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

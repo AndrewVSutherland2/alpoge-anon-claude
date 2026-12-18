@@ -139,7 +139,7 @@ def BirationalLiftConditionCondition : Prop := SearchProcedureMvPolynomialCondit
 def IntegralCondition_3 : Prop := SearchProcedureMvPolynomialCondition → MvPolynomialBoundedDegreeCondition → PrimcodableComputableVarREPredData → PrimcodableREPredComputableData → PrimcodableComputablePureREPredData → PrimcodableComputableVarREPredData_2 → AvoidsCenters →
   PrimcodableREPredCondition → IsAdmissibleSearchProcedureCondition → ComputableFilterConditionCondition → FilterConditionIsAdmissibleCondition → NodupFilterConditionCondition → ModelIsAdmissibleCondition → cardCharZero
 
-def RothConditionUniformCondition : Prop := (∃ G, Computable G ∧ Monotone G ∧ PairAlgebraicIndependentCondition_6 G) → MvPolynomialBoundedDegreeCondition → PrimcodableREPredComputableData → ModelDominatesCondition →
+def HeightSearchOfExceptionalBound : Prop := (∃ G, Computable G ∧ Monotone G ∧ PairAlgebraicIndependentCondition_6 G) → MvPolynomialBoundedDegreeCondition → PrimcodableREPredComputableData → ModelDominatesCondition →
   SubmoduleConditionCondition_33 → cardCharZero → ComputableConditionCondition
 
 def GetDCondition_5 : Prop := NumberFieldCharZeroCondition_4 → CharZeroHasTrdegCondition_2 → NumberFieldCharZeroCondition_2 → NumberFieldCharZeroCondition_6

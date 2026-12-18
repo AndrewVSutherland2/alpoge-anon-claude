@@ -10,7 +10,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.DisjointBiUnionLeftDisjointBiUnionTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.DisjointBiUnionLeftDisjointBiUnionTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
 theorem locInProof_40 {ν : Type} {G : ν → Type} {X : ∀ γ, MixedSampleSpace → G γ} (hX : Loc fun o γ => X γ o)
@@ -76,4 +76,4 @@ theorem indepInProof_17 {ν : Type} [Fintype ν] [DecidableEq ν] {G : ν → Ty
     simp [Equiv.Perm.inv_def]
   rwa [hinv, hinv] at h
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.DisjointBiUnionLeftDisjointBiUnionTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.DisjointBiUnionLeftDisjointBiUnionTheory

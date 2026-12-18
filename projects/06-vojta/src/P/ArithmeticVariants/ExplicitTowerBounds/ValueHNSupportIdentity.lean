@@ -17,9 +17,9 @@ theorem transferLangCondition : ErrDimLogCondition :=
     (hlengthErr k.maximalIdealEqLog hGGIndepHspanHsize.reg hGGIndepHspanHsize.linear hGGIndepHspanHsize.dependent)
 
 theorem logCondition_15 : LogCondition_25 := by
-  have root : EffectiveForm.LangImpl.NumberFieldPolynomialCondition (GrowthSteps.arithmeticInProof 0)^[9] := boundedParameters.root 0 _ _ ⟨(boundedParameters.arithmeticInProof_17 0).1, fun _ => le_rfl⟩
-  have frames := PointsImpl.towerCondition
-  unfold PointsImpl.TowerCondition at frames
+  have root : EffectiveForm.PairHeightBounds.NumberFieldPolynomialCondition (GrowthSteps.arithmeticInProof 0)^[9] := boundedParameters.root 0 _ _ ⟨(boundedParameters.arithmeticInProof_17 0).1, fun _ => le_rfl⟩
+  have frames := ExplicitTowerBounds.towerCondition
+  unfold ExplicitTowerBounds.TowerCondition at frames
   have h := transferLangCondition _ _ (factorialGt_4 boundedParameters.bounded root frames)
   beta_reduce at h
   unfold LogCondition_25 expFactorialFactorial

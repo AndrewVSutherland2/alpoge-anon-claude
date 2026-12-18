@@ -140,26 +140,26 @@ def singleIdentity_2 (b : Submodule K (ι → K)) (U : M.Sub Unit) : M.Sub ι :=
 private theorem singleIdentityIdentity_11 (b : Submodule K (ι → K)) (U : M.Sub Unit) :
     (singleIdentity_2 b U).1 = EvalApplyInjectiveMapQTheory.submodulePowerSeries b U := by
   exact (subEqEval b U).choose_spec
-theorem singleIdentityIffScalarColumnImage {b : Submodule K (ι → K)} {U : M.Sub Unit} {S : M.Sub ι} :
+theorem singleIdentityIffColumnImage {b : Submodule K (ι → K)} {U : M.Sub Unit} {S : M.Sub ι} :
     singleIdentity_2 b U ≤ S ↔ ∀ v ∈ b, U.columnImage v ≤ S := by
   show (singleIdentity_2 b U).1 ≤ S.1 ↔ _
   rw [singleIdentityIdentity_11, Submodule.span_le]
   constructor
   · intro hS v hvImpl x hx
-    obtain ⟨w, hw, rfl⟩ := Sub.scalarColumnImageIff.1 hx
+    obtain ⟨w, hw, rfl⟩ := Sub.columnImageIff.1 hx
     exact hS ⟨v, hvImpl, w, hw, rfl⟩
   · rintro hS _ ⟨v, hvImpl, w, hw, rfl⟩
-    exact hS v hvImpl (Sub.scalarColumnImageIff.2 ⟨w, hw, rfl⟩)
+    exact hS v hvImpl (Sub.columnImageIff.2 ⟨w, hw, rfl⟩)
 theorem singleIdentityIdentity_5 (b b' : Submodule K (ι → K)) (U : M.Sub Unit) :
     singleIdentity_2 (b ⊔ b') U = singleIdentity_2 b U ⊔ singleIdentity_2 b' U := by
-  refine le_antisymm (singleIdentityIffScalarColumnImage.2 fun v hvImpl x hx => ?_)
-    (sup_le (singleIdentityIffScalarColumnImage.2 fun v hvImpl => singleIdentityIffScalarColumnImage.1 le_rfl v (Submodule.mem_sup_left hvImpl))
-      (singleIdentityIffScalarColumnImage.2 fun v hvImpl => singleIdentityIffScalarColumnImage.1 le_rfl v (Submodule.mem_sup_right hvImpl)))
+  refine le_antisymm (singleIdentityIffColumnImage.2 fun v hvImpl x hx => ?_)
+    (sup_le (singleIdentityIffColumnImage.2 fun v hvImpl => singleIdentityIffColumnImage.1 le_rfl v (Submodule.mem_sup_left hvImpl))
+      (singleIdentityIffColumnImage.2 fun v hvImpl => singleIdentityIffColumnImage.1 le_rfl v (Submodule.mem_sup_right hvImpl)))
   obtain ⟨c, hc, c', hc', rfl⟩ := Submodule.mem_sup.1 hvImpl
-  obtain ⟨w, hw, rfl⟩ := Sub.scalarColumnImageIff.1 hx
+  obtain ⟨w, hw, rfl⟩ := Sub.columnImageIff.1 hx
   simp only [Pi.add_apply, add_smul]
-  exact Submodule.add_mem_sup (singleIdentityIffScalarColumnImage.1 le_rfl c hc (Sub.scalarColumnImageIff.2 ⟨w, hw, rfl⟩))
-    (singleIdentityIffScalarColumnImage.1 le_rfl c' hc' (Sub.scalarColumnImageIff.2 ⟨w, hw, rfl⟩))
+  exact Submodule.add_mem_sup (singleIdentityIffColumnImage.1 le_rfl c hc (Sub.columnImageIff.2 ⟨w, hw, rfl⟩))
+    (singleIdentityIffColumnImage.1 le_rfl c' hc' (Sub.columnImageIff.2 ⟨w, hw, rfl⟩))
 theorem singleIdentityIdentity_3 (b b' : Submodule K (ι → K)) (U : M.Sub Unit) :
     singleIdentity_2 (b ⊓ b') U = singleIdentity_2 b U ⊓ singleIdentity_2 b' U := by
   ext x

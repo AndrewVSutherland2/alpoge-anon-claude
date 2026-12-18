@@ -91,10 +91,10 @@ theorem rangeInclusion_2 {s : Set K} (f : s.Finite) (h : adjoin k s = ⊤) : ∃
 theorem pull (vEqZero : MatrixIsHomogeneousCondition) [CharZero k] {W : Type} [Field W] [Algebra k W] [Algebra W K] [IsScalarTower k W K]
     (natDegreeBound : ∀ O : ValuationSubring K, IsDiscreteValuationRing O → (∀ a, algebraMap W K a ∈ O) ∨ IsDiscreteValuationRing (O.comap (algebraMap W K)))
     {N n : ℕ} (ξ : Fin N → K) (evalEqSuccAbove : adjoin k (range ξ) = ⊤) {z : Fin n → W} {D : Fin n → Derivation k W W} (tb : IsTranscendenceBasis k z)
-    (zilberPinkConjectureEqToL : (Matrix.of fun i j => D i (z j)) = 1) : n ≤ N ∧ ∃ (σ : Type) (_ : Fintype σ) (_ : DecidableEq σ) (y : σ → K) (E : σ → Derivation k K K) (φ : K),
+    (argumentInProof_167 : (Matrix.of fun i j => D i (z j)) = 1) : n ≤ N ∧ ∃ (σ : Type) (_ : Fintype σ) (_ : DecidableEq σ) (y : σ → K) (E : σ → Derivation k K K) (φ : K),
       subringInProof_4 y E ∧ range y ⊆ range ξ ∧ φ ≠ 0 ∧ ∀ m g, Regular D m g → TwoFamGenSymData E m (fun O => ht ξ O ^ (2 * N * m)) (φ ^ m * algebraMap W K g) := by
   classical
-  have du : ∀ a b, D a (z b) = if a = b then 1 else 0 := fun a b => congrFun (congrFun zilberPinkConjectureEqToL a) b
+  have du : ∀ a b, D a (z b) = if a = b then 1 else 0 := fun a b => congrFun (congrFun argumentInProof_167 a) b
   have fg : IntermediateFieldCharZeroCondition k K := by
     show IntermediateField.FG _
     rw [← evalEqSuccAbove]
@@ -121,7 +121,7 @@ theorem pull (vEqZero : MatrixIsHomogeneousCondition) [CharZero k] {W : Type} [F
         rw [← IsScalarTower.algebraMap_apply]
         exact o.2 c
       exact ⟨a, fun i => u i, a.2, fun i => (u i).2, e⟩
-    · exact ⟨g, z, h g, fun i => h _, by rw [evalInProof, zilberPinkConjectureEqToL, Matrix.det_one, one_pow, mul_one]⟩
+    · exact ⟨g, z, h g, fun i => h _, by rw [evalInProof, argumentInProof_167, Matrix.det_one, one_pow, mul_one]⟩
   have h0 : 1 ≤ ht ξ O := le_max_left _ _
   choose η c h1 h2 h3 using fun i : I => matrixGeneralLinearGroup (k := k) O (x i) h0 (by
     obtain ⟨l, hl⟩ := hI i

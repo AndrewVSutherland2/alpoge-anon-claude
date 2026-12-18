@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.EqualityGadgets.UniformBounds
+public import P.Framework.DyadicCycleBound.EqualityGadgets.OneHotIndex
 
 @[expose] public section
 
@@ -25,13 +25,13 @@ lemma monoConditionGtSum {ν : (R → F) → N} (h : MonoCondition Γ c ν) (r :
     (fun n b => (sum_le_card_nsmul _ _ _ fun j _ => hf j n _).trans (castMatrix_2 hι (aLePow_3 L)))
     (powBoundInProof_46 (c := 0) zero_le)).mono ((castMatrix_2 (aLePow_3 2) le_rfl).trans (powBoundInProof_46 (by omega))) le_rfl
 
-lemma subringCard_4 : subringInProof_5 z (card H + 4) (UniformBoundsImpl z H) :=
+lemma subringCard_4 : subringInProof_5 z (card H + 4) (OneHotIndex z H) :=
   (subringInProof_5.inlMemInr (subringInProof_5.inlMemInr subringInProof_5.fin (subringInProof_5.coeffEqSupport H)) (subringInProof_5.coeffEqSupport (Bool ⊕ Unit))).mono (by simp; omega)
 
 lemma elimCardLeAdd (h β ld : ℕ) (s : addMonoidAlgebra) : elimCard_5 h β ld s ≤ ld + 1 + 2 * β * h := by
   cases s <;> simp [elimCard_5]
 
-variable {r : (R → F) → ℕ} (hr : MonoCondition Γ c r) (prodEvalIdentity : UniformBoundsImpl z H → R)
+variable {r : (R → F) → ℕ} (hr : MonoCondition Γ c r) (prodEvalIdentity : OneHotIndex z H → R)
 include hr
 
 lemma monoConditionGtSum_2 : MonoCondition Γ (2 * c + 2 * (card H + 4 + (ld + 1 + 2 * β * card H)) + 410)
@@ -39,7 +39,7 @@ lemma monoConditionGtSum_2 : MonoCondition Γ (2 * c + 2 * (card H + 4 + (ld + 1
   monoConditionGtSum hr prodEvalIdentity (fun i n t => if i.1.1 < n ∧ t = 1 then elimCard_5 (card H) β ld (elimEncodeBound i.2) else 0) subringCard_4
     fun i n t => by split_ifs; exacts [elimCardLeAdd .., zero_le]
 
-lemma monoConditionGt_2 (i : UniformBoundsImpl z H) : MonoCondition Γ (2 * c + 2 * (card H + 4 + (ld + 1 + 2 * β * card H)) + 410)
+lemma monoConditionGt_2 (i : OneHotIndex z H) : MonoCondition Γ (2 * c + 2 * (card H + 4 + (ld + 1 + 2 * β * card H)) + 410)
     fun ω => existsMvPolynomialAeval (cardInl β ld (r ω) fun i => ω (prodEvalIdentity i)) i :=
   monoConditionGtSum hr prodEvalIdentity (fun i' n t => if Fintype.equivFin _ i' < Fintype.equivFin _ i then
     (if i'.1.1 < n ∧ t = 1 then elimCard_5 (card H) β ld (elimEncodeBound i'.2) else 0) else 0) subringCard_4
@@ -49,11 +49,11 @@ lemma monoConditionGt_5 (i : Option (Fin z × H)) : MonoCondition Γ (2 * c + 2 
   rcases i with _ | j
   · have h := (hr.logLeFinrank prodEvalIdentity (fun i n t => ¬ i.1.1 < n ∧ t = 1) subringCard_4).map (· ≠ 0)
     exact (h.mono (by omega)).congr fun ω => by simp [supportLeLog]
-  · exact ((hr.evalEqZero (MonoCondition.productSubmodules fun t => MonoCondition.subInProof_8 (prodEvalIdentity (j, t)))).map fun s => j.1 < s.1 ∧ ¬ EncodeBoundActCondition s.2).mono
+  · exact ((hr.evalEqZero (MonoCondition.pi fun t => MonoCondition.subInProof_8 (prodEvalIdentity (j, t)))).map fun s => j.1 < s.1 ∧ ¬ EncodeBoundActCondition s.2).mono
       (by simp; omega)
 
 lemma monoConditionGt_3 (fl : G → Equiv.Perm H) (A : H → LogHeightCondition 𝓦.W H G β ld) (isUnitComap : H → Fin z × H → Bool × Fin β → Λ)
-    (v : H) (i : UniformBoundsImpl z H ⊕ Option (Fin z × H)) : MonoCondition Γ (3 * c + 2 * (card H + (ld + 1 + 2 * β * card H)) + 2000)
+    (v : H) (i : OneHotIndex z H ⊕ Option (Fin z × H)) : MonoCondition Γ (3 * c + 2 * (card H + (ld + 1 + 2 * β * card H)) + 2000)
     fun ω => submoduleInProof_276 fl A isUnitComap (r ω) (fun i => ω (prodEvalIdentity i)) v i := by
   rcases i with i | i
   · exact (((hr.evalEqZero (MonoCondition.subInProof_8 (prodEvalIdentity i))).evalEqZero (monoConditionGt_2 (β := β) (ld := ld) hr prodEvalIdentity i)).map fun s =>
@@ -72,14 +72,14 @@ abbrev elimLab (lab : R → Option (ℕ × Bool)) (U : Type) (i : ℕ) : R ⊕ U
 lemma valuationConditionGtInl_2 {ω} (h : ValuationCondition σ (elimLab lab U i) ω) : ValuationCondition σ lab fun r => ω (.inl r) := fun j =>
   le_trans (card_le_card_of_injOn Sum.inl (fun r hr => by simpa using hr) Sum.inl_injective.injOn) (h j)
 
-lemma inrBound_5 {ω} (h : ValuationCondition σ (elimLab lab U i) ω) (c : Bool) : eighthPowerGapRatio (fun u : U => ω (.inr (u, .inl c)) = 1) ≤ σ :=
+lemma inrBound_5 {ω} (h : ValuationCondition σ (elimLab lab U i) ω) (c : Bool) : subgroupEquivEval (fun u : U => ω (.inr (u, .inl c)) = 1) ≤ σ :=
   le_trans (card_le_card_of_injOn (fun u => .inr (u, .inl c)) (fun r hr => by simpa using hr)
     fun _ _ _ _ e => by simpa using e) (h (i, c))
 
 lemma uniformBoundsLeMul {ω} (h : ValuationCondition σ (elimLab lab (X' × Fin z × H) i) ω) (r : X' → ℕ) :
-    ∑ o, inlInProof_11 (r o) (fun i : UniformBoundsImpl z H => ω (.inr ((o, i.1), i.2))) ≤ 2 * σ := by
-  have k : ∀ o, inlInProof_11 (r o) (fun i : UniformBoundsImpl z H => ω (.inr ((o, i.1), i.2))) ≤
-      ∑ c : Bool, eighthPowerGapRatio fun j : Fin z × H => ω (.inr ((o, j), .inl c)) = 1 := fun o =>
+    ∑ o, inlInProof_11 (r o) (fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2))) ≤ 2 * σ := by
+  have k : ∀ o, inlInProof_11 (r o) (fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2))) ≤
+      ∑ c : Bool, subgroupEquivEval fun j : Fin z × H => ω (.inr ((o, j), .inl c)) = 1 := fun o =>
     (candLe fun _ h => h.2).trans_eq (by simp only [sumIdentity_17]; exact Fintype.sum_prod_type_right _)
   refine (sum_le_sum fun o _ => k o).trans ?_
   rw [sum_comm]
@@ -87,15 +87,15 @@ lemma uniformBoundsLeMul {ω} (h : ValuationCondition σ (elimLab lab (X' × Fin
   exact (sumIdentity_30 fun u : X' × Fin z × H => ω (.inr (u, .inl c)) = 1).ge.trans (inrBound_5 h c)
 
 lemma uniformBoundsLeCard {β ld : ℕ} {ω} (h : ValuationCondition σ (elimLab lab (X' × Fin z × H) i) ω) (r : X' → ℕ) (hr : ∀ o, r o ≤ z) :
-    ∑ o, (∑ j, cardInl β ld (r o) (fun i : UniformBoundsImpl z H => ω (.inr ((o, i.1), i.2))) j) ^ 2 ≤
+    ∑ o, (∑ j, cardInl β ld (r o) (fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2))) j) ^ 2 ≤
       2 * ∑ o, (r o * card H * (ld + 1)) ^ 2 + 8 * card H * (2 * β * card H) ^ 2 * (z * σ) := by
   have k := uniformBoundsLeMul h r
   calc _ ≤ ∑ o, (2 * (r o * card H * (ld + 1)) ^ 2 + 4 * card H * (2 * β * card H) ^ 2 * z *
-        inlInProof_11 (r o) fun i : UniformBoundsImpl z H => ω (.inr ((o, i.1), i.2))) := sum_le_sum fun o _ => by
+        inlInProof_11 (r o) fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2))) := sum_le_sum fun o _ => by
         refine ((Nat.pow_le_pow_left (cardInlLeCard _) 2).trans add_sq_le).trans ?_
-        have := (inlLeCard (r := r o) fun i : UniformBoundsImpl z H => ω (.inr ((o, i.1), i.2))).trans
+        have := (inlLeCard (r := r o) fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2))).trans
           (Nat.mul_le_mul_right 2 (Nat.mul_le_mul_right _ (hr o)))
-        generalize inlInProof_11 (r o) (fun i : UniformBoundsImpl z H => ω (.inr ((o, i.1), i.2))) = f at this ⊢
+        generalize inlInProof_11 (r o) (fun i : OneHotIndex z H => ω (.inr ((o, i.1), i.2))) = f at this ⊢
         rw [mul_add, mul_pow _ f]
         have := Nat.mul_le_mul_left (2 * (2 * β * card H) ^ 2 * f) this
         nlinarith
@@ -152,14 +152,14 @@ theorem sumBound_38 (fl : G → Equiv.Perm H) (β ld c : ℕ) : ∃ c', c ≤ c'
     (fun κ a u s => by convert inlEqEncodeBound _ _ s) (fun κ a u b => encodeBoundEqZero _ _) h1
     ((Nat.mul_le_mul_left _ (powBoundLe (by omega))).trans h2) (hU ▸ (Nat.mul_le_mul_left _ hz1Impl).trans h2)
     (h.congr fun κ a => by simp only [prodIdentity, mulIdentity_11, AddLeAddLeftCondition, Prod.forall])
-  let prodEvalIdentity : X' → UniformBoundsImpl 𝒜.z H → R ⊕ (X' × Fin 𝒜.z × H) × (Bool ⊕ Unit) := fun o i => .inr ((o, i.1), i.2)
+  let prodEvalIdentity : X' → OneHotIndex 𝒜.z H → R ⊕ (X' × Fin 𝒜.z × H) × (Bool ⊕ Unit) := fun o i => .inr ((o, i.1), i.2)
   let M : X' → (R ⊕ (X' × Fin 𝒜.z × H) × (Bool ⊕ Unit) → F) → ℕ := fun o ω =>
     ∑ i, cardInl β ld (r o fun i => ω (.inl i)) (fun i => ω (prodEvalIdentity o i)) i
   have hM : ∀ o ω, M o ω ≤ c' * r o fun i => ω (.inl i) := fun o ω =>
     (cardInlLeCard_2 _).trans (Nat.mul_le_mul_right _ (by omega))
   have hMonoConditionEqInl : ∀ o, MonoCondition 𝒜.Γ c₁ (M o) := fun o => (monoConditionGtSum_2 ((hr o).comp Sum.inl) (prodEvalIdentity o)).mono (by omega)
   have s2 := mvPolynomialInProof_2.opMvPolynomial (𝒜 := 𝒜.next 1) (Q := Unit) (en := condInProof fl) (c₂ := 2 * card H + card (H × G) + 10)
-    (U := (H × G) × Fin 𝒜.z) (C' := UniformBoundsImpl 𝒜.z H ⊕ Option (Fin 𝒜.z × H)) (N' := n₁ * N')
+    (U := (H × G) × Fin 𝒜.z) (C' := OneHotIndex 𝒜.z H ⊕ Option (Fin 𝒜.z × H)) (N' := n₁ * N')
     (SubmoduleParSubalgebraMatrixBindData := fun ω a => adjoinEqTop (q (fun i => ω (.inl i)) a)) ((subringInProof_5.inlMemInr (subringInProof_5.coeffEqSupport _) subringInProof_5.fin).mono (by omega))
     ((subringInProof_5.mprInProof subringCard_4 (show subringInProof_5 𝒜.z (1 + card H + 0 + 1) (Option (Fin 𝒜.z × H)) by
       rw [subringInProof_5, Fintype.card_option]

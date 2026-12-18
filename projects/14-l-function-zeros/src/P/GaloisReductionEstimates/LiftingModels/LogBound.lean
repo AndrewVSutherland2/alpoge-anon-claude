@@ -10,7 +10,7 @@ import P.GaloisReductionEstimates.LiftingModels.HuMove
 import P.GaloisReductionEstimates.RationalPointHeights.ValuationSubringDistCondition
 import P.GaloisReductionEstimates.RationalPointHeights.FoldrLeSuppLog
 import P.GaloisPrimeEstimates.ResidueVariableSplitting.SubmoduleElimZMod
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 
 @[expose] public section
@@ -18,7 +18,7 @@ import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ToExtExtTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ToExtExtTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -51,9 +51,9 @@ theorem logBound_186 (p : valuationSubringInProof L) {Γ₁ : Type} {W₁ : Mixe
   have hkbImpl := addBound_48 (w.surjectiveIffValuation p) (x := Λ ⊞₂ B.top w.W) hx0 hTopInProof hTopEqPosOfNeZero hsum'
     (hMulEqMono.distIdentity_36 (hxDistIdentity _) p hTopEqDetLog) hip (LeTopExfalsoTheory.integralIdentityEqZero_2 (w.surjectiveIffValuation p) z)
   rw [L2Filtration.IsOpposite.xIdentity_4 ihInProof_2 hSubmoduleMatrixIdentity_9.1] at hkbImpl
-  have hZModGt : ∀ α, Loc (E α) := fun α => hW₁.rootSharpMordellConjecture (hE α)
+  have hZModGt : ∀ α, Loc (E α) := fun α => hW₁.of_isDeterminedBy (hE α)
   have hfunImpl : ∀ α, IsDeterminedBy (V α) (fun o α => V α o) := fun α o o' h => congrFun h α
-  have hLocEqInr : ∀ α, Loc (V α) := fun α => hV.1.rootSharpMordellConjecture (hfunImpl α)
+  have hLocEqInr : ∀ α, Loc (V α) := fun α => hV.1.of_isDeterminedBy (hfunImpl α)
   have hz0Impl : z.firstMoment = 0 := by
     rw [hz, ZeroFreeHalfPlane.normLeBoundedContinuousFunction, spanEqZero_2]
     refine Finset.sum_eq_zero fun α _ => ?_
@@ -85,4 +85,4 @@ theorem logBound_186 (p : valuationSubringInProof L) {Γ₁ : Type} {W₁ : Mixe
   rw [← htop]
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ToExtExtTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ToExtExtTheory

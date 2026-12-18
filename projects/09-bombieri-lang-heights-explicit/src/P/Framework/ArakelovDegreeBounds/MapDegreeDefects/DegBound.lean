@@ -13,10 +13,10 @@ open ArithmeticGaussianGeometry SubmoduleSystem.Sub Matrix
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {ι ι' κ : Type} [Fintype ι] [Fintype ι'] [Fintype κ]
   {S₀ : A.M.Sub ι} {S' : A.M.Sub ι'} {t : Matrix Unit ι ℚ} {U U' : A.M.Sub Unit}
 
-theorem comapSubmodule_10 (h₀ : A.IsStepGenerated S₀) (hU : A.IsStepGenerated U) : A.IsStepGenerated (S₀ ⊓ U.comap t) := submoduleSystemInf h₀ (comapSubmoduleSub t hU)
+theorem comapSubmodule_10 (h₀ : A.IsStepGenerated S₀) (hU : A.IsStepGenerated U) : A.IsStepGenerated (S₀ ⊓ U.comap t) := submoduleSystemInf h₀ (comapSub t hU)
 
-theorem comapSubmoduleEqU (ht : (S₀.map t : A.M.Sub Unit) = ⊤) (U : A.M.Sub Unit) : (S₀ ⊓ U.comap t).map t = U := by
-  rw [comapSubmoduleIdentity_2, ht, top_inf_eq]
+theorem comapEqU (ht : (S₀.map t : A.M.Sub Unit) = ⊤) (U : A.M.Sub Unit) : (S₀ ⊓ U.comap t).map t = U := by
+  rw [comapIdentity_2, ht, top_inf_eq]
 
 theorem matrixLeCard_2 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.Sub Unit) = ⊤) (hU : A.IsStepGenerated U) {q : ℚ} (hq : 0 < q)
     (hn : StepLogCondition_2 t q) : |d.supportGtLog S₀ t U - (d.rationalMapDegreeDefect S₀ t - d.rationalMapDegreeDefect (directSumSubspace S₀ U) (fromCols t (q • 1)) +
@@ -28,7 +28,7 @@ theorem matrixLeCard_2 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.S
   have hIff_2 : ∀ {x}, x ∈ K.1 ↔ ((fun i => x (.inl i)) ∈ S₀.1 ∧ (fun k => x (.inr k)) ∈ U.1) ∧
       arithmeticAction A.M.W t (fun i => x (.inl i)) = -q • fun k => x (.inr k) := by
     intro x
-    simp only [hLogIdentity_4, iffIff, directSumSubmodulesIffInl, submoduleSystemIffArithmeticAction, subIff_3, arithmeticActionIdentity_6, actIdentity, arithmeticActionEqEval, neg_smul,
+    simp only [hLogIdentity_4, iffIff, directSumIffInl, submoduleSystemIffArithmeticAction, subIff_3, arithmeticActionIdentity_6, actIdentity, arithmeticActionEqEval, neg_smul,
       eq_neg_iff_add_eq_zero]
   have fst : K.map (fromCols (1 : Matrix ι ι ℚ) (0 : Matrix ι Unit ℚ)) ≤ S₀ ⊓ U.comap t := by
     rintro _ ⟨x, hx, rfl⟩
@@ -52,19 +52,19 @@ theorem matrixLeCard_2 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.S
     (show StepLogCondition_2 (fromCols (1 : Matrix ι ι ℚ) (0 : Matrix ι Unit ℚ)) 1 by
       rintro k (i | i)
       exacts [matrixInProof_246 k i, matrixInProof_303 k i])
-    fst (by rw [← e₁, sub_self, comapSubmoduleEqTop]; exact le_top) image
+    fst (by rw [← e₁, sub_self, comapEqTop]; exact le_top) image
   have down := optionEquivLeftEqZero d hK (comapSubmodule_10 h₀ hU) one_pos
     (show StepLogCondition_2 (fromRows (1 : Matrix ι ι ℚ) ((-q)⁻¹ • t)) 1 by
       rintro (k | k) i
       · exact matrixInProof_246 k i
       · refine fromColsInProof (matrixSmulApply hn _) (le_of_eq ?_) k i
         rw [Rat.cast_inv, abs_inv, Rat.cast_neg, abs_neg, abs_of_pos hq', inv_mul_cancel₀ hq'.ne'])
-    graph (by rw [← e₂, sub_self, comapSubmoduleEqTop]; exact le_top) image.symm
+    graph (by rw [← e₂, sub_self, comapEqTop]; exact le_top) image.symm
   have agree : K ≤ SubmoduleSystem.Sub.comap (fromCols t 0 - (-q) • fromCols (0 : Matrix Unit ι ℚ) 1) ⊥ := fun x hx => by
     rw [submoduleSystemIffArithmeticAction, subIff_3, arithmeticActionIdentity_8, actIdentity, arithmeticActionIdentity_6, arithmeticActionIdentity_6, arithmeticActionEqZero, arithmeticActionEqZero, arithmeticActionEqEval, add_zero,
       zero_add, (hIff_2.1 hx).2, sub_self]
   have snd : K.map (fromCols (0 : Matrix Unit ι ℚ) 1) = U := by
-    rw [← smulMemMapSmulEq (neg_ne_zero.2 hq.ne').isUnit, ← comapSubmoduleEqU ht U, ← image]
+    rw [← smulMemMapSmulEq (neg_ne_zero.2 hq.ne').isUnit, ← comapEqU ht U, ← image]
     refine aEqB fun y => exists_congr fun x => and_congr_right fun hx => ?_
     have := subIff_3.1 (submoduleSystemIffArithmeticAction.1 (agree hx))
     rw [arithmeticActionIdentity_8, sub_eq_zero] at this
@@ -88,9 +88,9 @@ theorem addBound_92 (h₀ : A.IsStepGenerated S₀) (hS' : A.IsStepGenerated S')
     have := subIff_3.1 (submoduleSystemIffArithmeticAction.1 (h₂ hx))
     rw [arithmeticActionIdentity_8, sub_eq_zero] at this
     rw [this]
-  have le : S'.map g ≤ S₀ ⊓ (S'.map t').comap t := le_inf h₁ (comapSubmoduleIff_3.1 image.le)
+  have le : S'.map g ≤ S₀ ⊓ (S'.map t').comap t := le_inf h₁ (comapIff_3.1 image.le)
   have image' : (S₀ ⊓ (S'.map t').comap t).map t = S'.map t' :=
-    le_antisymm (comapSubmoduleIff_3.2 inf_le_right) (image.ge.trans (monoIdentity t le))
+    le_antisymm (comapIff_3.2 inf_le_right) (image.ge.trans (monoIdentity t le))
   have hX := comapSubmodule_10 (t := t) h₀ (subInProof_16 t' hS')
   have := optionEquivLeftEqZero d hX hS' (t := q • t) (t' := t') one_pos hg le (by rwa [Matrix.smul_mul])
     (by rw [smulMemMapSmulEq hq.isUnit, image'])
@@ -101,7 +101,7 @@ theorem matrixEqRel [DecidableEq ι] (ℓ : Nat.Primes) (X X' : A.M.Sub ι) :
       (A.pl ℓ).T.rel (A.realize ℓ (X ⊔ X')) (A.realize ℓ X ⊔ A.realize ℓ X') := by
   have cast : intMatrixCast ℚ (fromCols (1 : Matrix ι ι ℤ) (1 : Matrix ι ι ℤ)) = fromCols 1 1 := by
     ext k (i | i) <;> simp [one_apply]
-  rw [localImageDefectENNReal, cast, A.realize_directSum, directSumSubmodulesIdentity, directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS,
+  rw [localImageDefectENNReal, cast, A.realize_directSum, directSumIdentity, directSumIdentity, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS,
     SubmoduleSystem.Sub.matrixEqS]
 
 theorem fromColsBound_3 [DecidableEq ι] [DecidableEq κ] (ℓ : Nat.Primes) (s : Matrix κ ι ℤ) {X X' : A.M.Sub ι}
@@ -152,9 +152,9 @@ theorem degIdentity_11 (ht : (S₀.map t : A.M.Sub Unit) = ⊤) (U : A.M.Sub Uni
     d.supportGtLog S₀ t U + d.deg U = d.deg (S₀ ⊓ U.comap t) - d.deg (S₀ ⊓ SubmoduleSystem.Sub.comap t ⊥) +
       A.globalImageDefect (matrixInProof_195 t) (S₀ ⊓ U.comap t) - FiniteMassSubmoduleSystem.rank U * Real.log (denMatrix t) := by
   have hkerImpl : restrictedKernel (matrixInProof_195 t) (S₀ ⊓ U.comap t) = S₀ ⊓ SubmoduleSystem.Sub.comap t ⊥ := by
-    rw [restrictedKernel, matrixEqDenMatrix, comapSubmoduleIdentity_6 (IsUnit.mk0 _ (by exact_mod_cast (valuePos_34 t).ne')), inf_assoc,
-      ← SubmoduleSystem.Sub.comapSubmoduleIdentity_3, inf_bot_eq]
-  rw [ArakelovDegree.supportGtLog, ArakelovDegree.rationalMapDegreeDefect, ArakelovDegree.integralMapDegreeDefect, hkerImpl, isUnitNeEq, comapSubmoduleEqU ht]
+    rw [restrictedKernel, matrixEqDenMatrix, comapIdentity_6 (IsUnit.mk0 _ (by exact_mod_cast (valuePos_34 t).ne')), inf_assoc,
+      ← SubmoduleSystem.Sub.comapIdentity_3, inf_bot_eq]
+  rw [ArakelovDegree.supportGtLog, ArakelovDegree.rationalMapDegreeDefect, ArakelovDegree.integralMapDegreeDefect, hkerImpl, isUnitNeEq, comapEqU ht]
   ring
 
 theorem degBoundInProof_3 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.Sub Unit) = ⊤) (hU : A.IsStepGenerated U) (hU' : A.IsStepGenerated U') :
@@ -162,18 +162,18 @@ theorem degBoundInProof_3 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.
       4 * Fintype.card ι ≤ (d.supportGtLog S₀ t (U ⊔ U') + d.deg (U ⊔ U')) + (d.supportGtLog S₀ t (U ⊓ U') + d.deg (U ⊓ U')) := by
   classical
   have meet : S₀ ⊓ (U ⊓ U').comap t = (S₀ ⊓ U.comap t) ⊓ (S₀ ⊓ U'.comap t) := by
-    rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_3, inf_inf_distrib_left]
+    rw [SubmoduleSystem.Sub.comapIdentity_3, inf_inf_distrib_left]
   have join : S₀ ⊓ (U ⊔ U').comap t = (S₀ ⊓ U.comap t) ⊔ (S₀ ⊓ U'.comap t) := by
     have hle : (S₀ ⊓ U.comap t) ⊔ (S₀ ⊓ U'.comap t) ≤ S₀ := sup_le inf_le_left inf_le_left
     have hK : SubmoduleSystem.Sub.comap t ⊥ ⊓ S₀ ≤ (S₀ ⊓ U.comap t) ⊔ (S₀ ⊓ U'.comap t) :=
       le_sup_of_le_left (le_inf inf_le_right (inf_le_of_left_le (monotoneSetoid t bot_le)))
-    conv_lhs => rw [← comapSubmoduleEqU ht U, ← comapSubmoduleEqU ht U', ← SubmoduleSystem.Sub.subDirectSumSubmodules, SubmoduleSystem.Sub.algebraMapEqI, inf_comm,
+    conv_lhs => rw [← comapEqU ht U, ← comapEqU ht U', ← SubmoduleSystem.Sub.subDirectSumSubmodules, SubmoduleSystem.Sub.algebraMapEqI, inf_comm,
       sup_inf_assoc_of_le _ hle, sup_eq_left.2 hK]
   have cNePow := primesBound_2 d (matrixInProof_195 t) (comapSubmodule_10 (t := t) h₀ hU) (comapSubmodule_10 (t := t) h₀ hU')
-    (by rw [← meet, isUnitNeEq, isUnitNeEq, isUnitNeEq, comapSubmoduleEqU ht, comapSubmoduleEqU ht, comapSubmoduleEqU ht])
+    (by rw [← meet, isUnitNeEq, isUnitNeEq, isUnitNeEq, comapEqU ht, comapEqU ht, comapEqU ht])
   have sup := d.degBoundInProof (comapSubmodule_10 (t := t) h₀ hU) (comapSubmodule_10 (t := t) h₀ hU')
   have logLeNatAbs := congrArg (· * Real.log (denMatrix t)) (FiniteMassSubmoduleSystem.rank_sup_add_rank_inf U U')
-  rw [isUnitNeEq, isUnitNeEq, comapSubmoduleEqU ht, comapSubmoduleEqU ht] at cNePow
+  rw [isUnitNeEq, isUnitNeEq, comapEqU ht, comapEqU ht] at cNePow
   simp only [degIdentity_11 d ht, meet, join]
   linarith
 

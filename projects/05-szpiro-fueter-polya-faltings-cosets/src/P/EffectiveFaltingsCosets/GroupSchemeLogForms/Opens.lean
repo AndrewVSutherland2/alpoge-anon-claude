@@ -20,10 +20,10 @@ variable {R S A L : Type} [CommRing R] [Algebra K R] [CommRing S] [Algebra K S] 
 def idealMvPolynomial_12 (P : T.Pt R) (j : Fin (r + 1)) : Ideal R := (T.isOpen P j).choose
 
 theorem relativeInequalityAtIffTop_2 (P : T.Pt R) (j : Fin (r + 1)) (f : R →ₐ[K] S) :
-    (∃ y, T.RelativeInequalityAt (T.map f P) j y) ↔ (idealMvPolynomial_12 P j).map f = ⊤ :=
+    (∃ y, T.HasChartCoords (T.map f P) j y) ↔ (idealMvPolynomial_12 P j).map f = ⊤ :=
   (T.isOpen P j).choose_spec S f
 
-theorem relativeInequalityAtIff_4 (P : T.Pt R) (j : Fin (r + 1)) : (∃ y, T.RelativeInequalityAt P j y) ↔ idealMvPolynomial_12 P j = ⊤ := by
+theorem relativeInequalityAtIff_4 (P : T.Pt R) (j : Fin (r + 1)) : (∃ y, T.HasChartCoords P j y) ↔ idealMvPolynomial_12 P j = ⊤ := by
   have h := relativeInequalityAtIffTop_2 P j (AlgHom.id K R)
   have e : (idealMvPolynomial_12 P j).map (AlgHom.id K R) = idealMvPolynomial_12 P j :=
     le_antisymm (Ideal.map_le_iff_le_comap.2 fun x hx => hx) fun x hx => Ideal.mem_map_of_mem _ hx
@@ -159,7 +159,7 @@ theorem isOpenInProof_21 (hψ : NumberFieldIdealCondition_2 T ψ) (j : Fin (r + 
 def opensInProof_4 (hψ : NumberFieldIdealCondition_2 T ψ) (j : Fin (r + 1)) : G.X.left.Opens := ⟨specToMul ψ j, isOpenInProof_21 hψ j⟩
 
 theorem toMulIffRelativeInequalityAt (hψ : NumberFieldIdealCondition_2 T ψ) {R : Type} [CommRing R] [Algebra K R] (P : T.Pt R)
-    (j : Fin (r + 1)) : ⊤ ≤ (ψ R P).toMul.left ⁻¹ᵁ opensInProof_4 hψ j ↔ ∃ y, T.RelativeInequalityAt P j y := by
+    (j : Fin (r + 1)) : ⊤ ≤ (ψ R P).toMul.left ⁻¹ᵁ opensInProof_4 hψ j ↔ ∃ y, T.HasChartCoords P j y := by
   rw [relativeInequalityAtIff_4]
   constructor
   · intro h

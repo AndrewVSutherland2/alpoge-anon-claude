@@ -71,7 +71,7 @@ structure LamSubMonoShiftData where
   U : T → N.toSubmoduleSystem.Sub Unit
   mono : Monotone U
   unitInProof : ∀ φ, U (τ.sh (-φ) τ.o) = N.subInProof_45 φ Unit
-  gen : N.GeneralPositionImpl fun p : T × ℝ => U p.1 ⊔ N.subInProof_45 p.2 Unit
+  gen : N.DenselyGenerates fun p : T × ℝ => U p.1 ⊔ N.subInProof_45 p.2 Unit
   shift : ∀ ϑ φ l, (N.shift ϑ Unit ⟨_, gen.1 (l, φ)⟩).1 = U (τ.sh ϑ l) ⊔ N.subInProof_45 (φ - ϑ) Unit
   value : ∀ φ {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ ℤ) (l : κ → T),
     N.logIndex (SubmoduleSystem.Sub.isUnitGtElim v (fun i => U (l i)) ⊔ N.subInProof_45 φ ρ) = τ.r φ v l - Fintype.card ρ * φ
@@ -83,7 +83,7 @@ structure Real where
   mono : Monotone U
   unitInProof : U τ.o = C.o
   hEqInProof_6 : ∀ ϑ l, U (τ.sh ϑ l) = C.scale (-ϑ) (U l)
-  gen : C.toLatticeSystem.GeneralPositionImpl fun p : T × ℝ => C.subInProof p.2 (U p.1)
+  gen : C.toLatticeSystem.DenselyGenerates fun p : T × ℝ => C.subInProof p.2 (U p.1)
   value : ∀ φ {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ ℤ) (l : κ → T),
     C.toLatticeSystem.logIndex (C.subInProof φ (SubmoduleSystem.Sub.isUnitGtElim v fun i => U (l i))) = τ.r φ v l - Fintype.card ρ * φ
 

@@ -9,7 +9,7 @@ namespace TorsionPoints
 open Matrix
 open SiegelModularVarieties (Pt matrixSymplecticGroup idealMvPowerSeries_2 pNeEval ofRealIdentity SrcTgtCoreConditionToRData submoduleInProof_3)
 open SiegelModularVarieties.MumfordTateBounds (snocLast)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl)
+open SiegelOptimalBounds (IsLarge)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 def subringZMod : Subring (∀ N : ℕ+, ZMod N) := ⨅ (N : ℕ+) (N' : ℕ+) (h : (N : ℕ) ∣ N'),
@@ -40,7 +40,7 @@ def EvenAevalIdentityValuationData.mprInProof : EvenAevalIdentityValuationData �
 def EvenAevalIdentityValuationData.pow (μ : Type) [Fintype μ] [DecidableEq μ] : EvenAevalIdentityValuationData Γ (ι × μ) := ⟨blockDiagonal fun _ => L.j,
   ⟨⟨fun s => blockDiagonal fun _ => L.ρ s, by simp only [map_one]; exact blockDiagonal_one⟩, fun s t => by
     simp only [map_mul]; exact blockDiagonal_mul _ _⟩⟩
-def EvenAevalIdentityValuationData.comapSubmodule (r : Γ' →* Γ) : EvenAevalIdentityValuationData Γ' ι := ⟨L.j, L.ρ.comp r⟩
+def EvenAevalIdentityValuationData.compHom (r : Γ' →* Γ) : EvenAevalIdentityValuationData Γ' ι := ⟨L.j, L.ρ.comp r⟩
 def EvenAevalIdentityValuationData.grpOver (c : Γ →* Γ) : EvenAevalIdentityValuationData Γ ι := ⟨-L.j, L.ρ.comp c⟩
 def EvenAevalIdentityValuationData.stabInProof_5 (j : Matrix ι ι ℝ) : EvenAevalIdentityValuationData Unit ι := ⟨j, 1⟩
 
@@ -59,7 +59,7 @@ def IsAlgebraicInlIdentityCondition (χ : Γ → subringZMod) (L : EvenAevalIden
 def addSubmonoidInProof (χ : Γ → subringZMod) (L : EvenAevalIdentityValuationData Γ ι) : Prop := ∃ E, IsAlgebraicInlIdentityCondition χ L E
 def SubSubmoduleCondition : Prop := ∀ s, ∀ a ∈ Hom L L' ⊥, ∃ a' ∈ Hom L L' ⊥, L'.ρ s * adjoinEqA subringZMod a = adjoinEqA subringZMod a' * L.ρ s
 def Proj (U : AddSubgroup (Matrix ι ι ℤ)) (N : ℕ) : Prop := 0 < N ∧ ∀ x, ∃ y ∈ U, ∀ z ∈ U, ((N • x - y) * z).trace = 0
-def FullImpl (Δ : Subgroup Γ) (X : ℕ) : Prop := ∀ L₁ : EvenAevalIdentityValuationData Γ ι, CardSubringZModCondition L₁ L → ∃ N ≤ X, Proj (Hom L₁ L₁ Δ) N
+def IsogenousProjBound (Δ : Subgroup Γ) (X : ℕ) : Prop := ∀ L₁ : EvenAevalIdentityValuationData Γ ι, CardSubringZModCondition L₁ L → ∃ N ≤ X, Proj (Hom L₁ L₁ Δ) N
 def InrInlCondition_2 (Q : Matrix ι ι ℝ) (U : AddSubgroup (Matrix ι ι ℤ)) : Prop :=
   ∀ a ∈ U, ∃ (m : ℕ) (b : _), 0 < m ∧ b ∈ U ∧ Q * adjoinEqA ℝ b = m • ((adjoinEqA ℝ a)ᵀ * Q)
 def IsSaturatedImpl (U : AddSubgroup (Matrix κ ι ℤ)) : Prop := ∀ (m : ℕ) a, 0 < m → m • a ∈ U → a ∈ U
@@ -98,12 +98,12 @@ def Over {h : ℕ} (k : snocLast) (τ : Pt h) : Prop := τ ∈ pNeEval h ∧
   ∀ σ, SiegelModularVarieties.MumfordTateBounds.submoduleMatrix_2 k σ → ∃ (τ' : Pt h) (u : _) (γ : SiegelModularVarieties.submoduleAddSubmonoid h), SrcTgtCoreConditionToRData σ τ τ' u ∧ SiegelModularVarieties.arithmeticActionImpl γ.1 τ' = τ
 def Core {h : ℕ} (τ : Pt h) (X : ℕ) : Prop := SiegelModularVarieties.MatrixIsSymmHermiteHermiteData (1 / SiegelModularVarieties.N.polynomialIdentity h) τ ∧ ThetaFunctions.MatrixDerivationCondition (SiegelModularVarieties.MumfordTateBounds.mulEqDiagonal (SiegelModularVarieties.subDep τ)) X
 def StarRingEndContainsSpecialLinear {k : snocLast} (c : subgroupRingAut k →* subgroupRingAut k) : Prop := ∀ σ z, (c σ).1 z = starRingEnd ℂ (σ.1 (starRingEnd ℂ z))
-def Sc (h R : ℕ) : Prop := ContainsSpecialLinearImpl R ∧ ∀ h' ≤ h, SiegelOptimalBounds.zilberPinkHeightsIdentity (SiegelOptimalBounds.subMembership h') ≤ R ∧ SiegelModularVarieties.N.polynomialIdentity h' ≤ R ∧ 4 * h' ≤ R
+def Sc (h R : ℕ) : Prop := IsLarge R ∧ ∀ h' ≤ h, SiegelOptimalBounds.ackermannBound (SiegelOptimalBounds.subMembership h') ≤ R ∧ SiegelModularVarieties.N.polynomialIdentity h' ≤ R ∧ 4 * h' ≤ R
 
 structure ValuationCondition (k : snocLast) (r : subgroupRingAut k →* Γ) (χ : Γ → subringZMod) (L : EvenAevalIdentityValuationData Γ ι) : Prop where
   mNePolynomial : addSubmonoidInProof χ L
   inlEqMvPolynomial : SubSubmoduleCondition L L
-  dimEqDim : intermediateFieldMatrix k (L.comapSubmodule r)
+  dimEqDim : intermediateFieldMatrix k (L.compHom r)
 structure HeightOneSpectrumAsIdealCondition {k : snocLast} (r : subgroupRingAut k →* Γ) (c : subgroupRingAut k →* subgroupRingAut k) (X : ℕ) : Prop where
   ord : ∀ Δ, ValuationLamCondition L Δ X
   torsionPoints : BinaryPolynomialSourceConditionSub L.j X
@@ -112,7 +112,7 @@ structure HeightOneSpectrumAsIdealCondition {k : snocLast} (r : subgroupRingAut 
   sub : Sub L X
   adjoinMembership_2 : IsPrimitiveRootCondition L X
   evalDistinct : ZXCondition L X
-  tor : DimFinrankCondition (L.comapSubmodule r) c X
+  tor : DimFinrankCondition (L.compHom r) c X
 
 def One (P : ∀ {Γ ι : Type} [Group Γ] [Fintype ι] [DecidableEq ι], EvenAevalIdentityValuationData Γ ι → Prop) : Prop :=
   ∀ (Γ ι : Type) [Group Γ] [Fintype ι] [DecidableEq ι] (L : EvenAevalIdentityValuationData Γ ι), P L

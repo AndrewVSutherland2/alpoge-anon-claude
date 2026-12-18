@@ -1,6 +1,6 @@
 module
 public import P.ThetaNullHeights.SiegelMatrices.LabelLin
-public import P.ThetaNullHeights.SiegelMatrices.ComapSubmodule
+public import P.ThetaNullHeights.SiegelMatrices.Comap
 public import P.ThetaNullHeights.SiegelMatrices.ConeCondition
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.RingTheory.Kaehler.Basic

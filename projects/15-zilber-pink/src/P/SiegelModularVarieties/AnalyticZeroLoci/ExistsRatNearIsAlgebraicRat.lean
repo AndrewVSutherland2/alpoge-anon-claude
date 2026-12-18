@@ -21,7 +21,7 @@ theorem finrankEqSubmodule (h : a ≤ b + 3) (h' : k ≤ b + 3) : a ^ k ≤ A 1 
 theorem mulLePow_15 (g : submoduleCompletion F) (h : j ≤ 9) (R : ℕ) : A j R ≤ F R := (monotoneIterateOfIdLeLtAckRightLe_2 h R).trans (g.le R)
 theorem matrixEqTrace (g : submoduleCompletion F) (h : j ≤ k) (R : ℕ) : F^[j] R ≤ F^[k] R := Function.monotone_iterate_of_id_le (mulLePow_15 g (Nat.zero_le 9)) h R
 theorem aLePow_12 (g : submoduleCompletion F) (h : a ≤ A 9 (F^[j] R)) : a ≤ F^[j + 1] R := h.trans ((g.le _).trans_eq (Function.iterate_succ_apply' _ _ _).symm)
-theorem logLePow_3 (h : ContainsSpecialLinearImpl R) (l : R ≤ R') : ContainsSpecialLinearImpl R' := le_trans h l
+theorem logLePow_3 (h : IsLarge R) (l : R ≤ R') : IsLarge R' := le_trans h l
 theorem impOfNatLe {K : Type} [CommRing K] {z : K} (h : IsAlgebraicSubringCondition R z) (l : R ≤ R') : IsAlgebraicSubringCondition R' z :=
   h.imp fun _ h => ⟨h.1, h.2.1.trans l, fun i => (h.2.2.1 i).trans (Nat.cast_le.2 l), h.2.2.2⟩
 theorem matrixInProof_151 {K : Type} [CommRing K] {P : MvPolynomial κ K} (h : matrixInProof_9 R P) (l : R ≤ R') : matrixInProof_9 R' P := ⟨h.1.trans l, fun m => impOfNatLe (h.2 m) l⟩

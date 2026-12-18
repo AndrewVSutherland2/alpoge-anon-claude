@@ -21,7 +21,7 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 private theorem measurableCondition_25 {γ : ℝ → ℝ≥0} (hγ : Measurable γ) {B : ℝ≥0} (hB : ∀ μ, γ μ ≤ B) :
@@ -307,7 +307,7 @@ theorem expBound_19 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : 
       _ ≤ G := by rw [← sq]; exact haG
   have hE1 : ∀ j ∈ Finset.Ico j₁ j₂, (c0 : ℝ) * (Ls ^ c₁ / S) ≤ 1 := fun j _ =>
     (mul_le_of_le_one_left (div_nonneg (pow_nonneg hL0Impl.le _) hS0.le) hHh).trans ((div_le_one hS0).2 hPowEqPowLePowRight_30)
-  have hsum := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.FamilyCondition.mprInProof hreg (Finset.Ico j₁ j₂) (hcard ▸ derivationInProof_134) primeFactorsInProof_6 hLamGt_2 hbasisApply hSumMemIco hE1 hA
+  have hsum := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.FamilyCondition.mprInProof hreg (Finset.Ico j₁ j₂) (hcard ▸ derivationInProof_134) primeFactorsInProof_6 hLamGt_2 hbasisApply hSumMemIco hE1 hA
   rw [primesIdentity_3] at hsum
   have hvalImpl : ∀ μ, ((∑ j ∈ Finset.Ico j₁ j₂, c0 * γ j μ : ℝ≥0) : ℝ) =
       ∑ j ∈ Finset.Ico j₁ j₂, (fun x => (measurableNNRealHbase Ls (maxMinToNNReal η) x : ℝ)) (μ / (l * Real.exp ((j : ℝ) * h))) / (iccExp (fun x => (measurableNNRealHbase Ls (maxMinToNNReal η) x : ℝ)) η h) := by
@@ -371,4 +371,4 @@ theorem expBound_19 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : 
   · rw [Finset.sum_const, nsmul_eq_mul, hcard]
     exact powBoundInProof_204 c₁ hL hS0 hK1 hHh hh.le hη (Real.sqrt_nonneg _)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -40,7 +40,7 @@ def SubmoduleSubmoduleConditionCondition_2 (y : A.M.F) : Prop := BinaryForms.IsI
 def SubmoduleSubmoduleConditionCondition (y : A.M.F) : Prop := A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y (K.Q ^ 10 * K.ρ) ∧ d.D y ≤ (K.Q : ℝ) ^ 10 * K.ρ * K.D₀
 def subsemiringMvPolynomial {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleInProof_16) (a : σ × Fin n → ℝ≥0) (y : A.M.F) (e : ℝ) (i c : ℕ) : Prop :=
   K.SubmoduleCondition_8 c y ∧ SubmoduleFinrankBoundCondition K.S Z a y e (i * K.π) (c * K.μ)
-def affineHeightImpl {σ : Type} [Fintype σ] (z : σ → ℝ) (a : σ × Fin n → ℝ≥0) : ℝ := ∑ α, Ultralimits.eNNRealLeMetric n K.S.κ (fun j => a (α, j)) * z α
+def depthWeightedSum {σ : Type} [Fintype σ] (z : σ → ℝ) (a : σ × Fin n → ℝ≥0) : ℝ := ∑ α, Ultralimits.eNNRealLeMetric n K.S.κ (fun j => a (α, j)) * z α
 
 structure LamLowDepData : Prop where
   hLe_4 : 100 ≤ K.Q
@@ -48,7 +48,7 @@ structure LamLowDepData : Prop where
   addBound_6 : n ≤ K.Q
   powBoundInProof_9 : (K.Q : ℝ) ^ 60 ≤ K.J
   powBoundInProof_15 : (K.Q : ℝ) ^ 60 ≤ K.lam
-  zilberPinkHeightsIdentity : K.lam ^ 2 / 3 ≤ K.S.κ ∧ K.S.κ ≤ K.S.κ' ∧ K.S.κ' ≤ 2 / 5 * K.lam ^ 2
+  kappa_bounds : K.lam ^ 2 / 3 ≤ K.S.κ ∧ K.S.κ ≤ K.S.κ' ∧ K.S.κ' ≤ 2 / 5 * K.lam ^ 2
   eXImpl : 0 ≤ K.S.eXImpl ∧ K.S.eXImpl * (K.Q : ℝ) ^ 2 ≤ K.erImpl 60
   tr : K.S.algebraicIndependentEqZero ≤ 1 / (K.Q : ℝ) ^ 60 ∧ K.S.η ≤ 1 / (K.Q : ℝ) ^ 60
   lamBinEntropy : 2 * K.S.c₀ * (K.S.ratFuncSubmodule : ℝ) ^ 2 ≤ K.J / (K.Q : ℝ) ^ 60
@@ -64,7 +64,7 @@ structure LamLowDepData : Prop where
 
 def StdSubmoduleCondition : Prop := ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleInProof_16) (z : σ → ℝ) (a : σ × Fin n → ℝ≥0),
   (∀ α, z α ∈ K.S.sizes ∧ SizedImpl (Z α) (z α) 0) → Fintype.card σ ≤ K.Q ^ 15 → ∑ x, (a x : ℝ) ≤ (K.Q : ℝ) ^ 28 →
-  ∃ y, K.SubmoduleSubmoduleConditionCondition_2 y ∧ K.subsemiringMvPolynomial Z a y (K.erImpl 60) 100 1 ∧ d.D y ≤ K.affineHeightImpl z a + K.erImpl 60 * K.lam * K.J
+  ∃ y, K.SubmoduleSubmoduleConditionCondition_2 y ∧ K.subsemiringMvPolynomial Z a y (K.erImpl 60) 100 1 ∧ d.D y ≤ K.depthWeightedSum z a + K.erImpl 60 * K.lam * K.J
 structure SubmoduleFactorialBoundCardSizesData {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleInProof_16) (z : σ → ℝ) (α γ : σ) (a : σ × Fin n → ℝ≥0)
     (y : A.M.F) : Prop where
   hElimGt : LocMeasureCondition Z z 0
@@ -113,7 +113,7 @@ def insertRangeSubmodule {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A}
   k := Q ^ 122
 structure submoduleInProof_22 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : PrimesPminLogPminData d n) (b C : ℕ) (J t : ℝ) (Q : ℕ) : Prop where
   num : PowBoundAddBoundLamSqLeData S b J t
-  factorialBound : ContainsSpecialLinearImpl n b C S.c₀ J t
+  factorialBound : IsAdmissibleScale n b C S.c₀ J t
   hLe_4 : 100 ≤ Q
   nStrictBound : 0 < n
   addBound_6 : n ≤ Q

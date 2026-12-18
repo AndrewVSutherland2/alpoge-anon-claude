@@ -145,8 +145,8 @@ theorem sumLeExp_2 (s : ℝ) (t : mvPolynomialMatrix B) (a : ι → mvPolynomial
   let P := {p : ι × ι' // q p.1 p.2 ≠ 0}
   let k' : B → P × A → ℚ := fun β α => q α.1.1.1 α.1.1.2 * k β (α.1.1.1, α.2)
   have e : (integralIdentityIdentity_2 s t (mvPolynomialMatrix.detEqFromCols a') fun β α => ∑ i, k β (i, α.2) * q i α.1) =
-      integralIdentityIdentity_2 s t ((mvPolynomialMatrix.detEqFromCols a').comapSubmodule (Prod.map (fun p : P => p.1.2) id)) k' := by
-    refine (comapSubmoduleIdentity_10 s t (mvPolynomialMatrix.detEqFromCols a') id _ fun f => sum_congr rfl fun β _ => ?_).symm
+      integralIdentityIdentity_2 s t ((mvPolynomialMatrix.detEqFromCols a').comap (Prod.map (fun p : P => p.1.2) id)) k' := by
+    refine (comapIdentity_10 s t (mvPolynomialMatrix.detEqFromCols a') id _ fun f => sum_congr rfl fun β _ => ?_).symm
     have hP (g : ι × ι' → ℚ) : ∑ p : P, q p.1.1 p.1.2 * g p.1 = ∑ p : ι × ι', q p.1 p.2 * g p := by
       rw [← sum_subtype (univ.filter fun p : ι × ι' => q p.1 p.2 ≠ 0) (by simp) fun p => q p.1 p.2 * g p]
       exact sum_filter_of_ne fun _ _ => left_ne_zero_of_mul
@@ -157,7 +157,7 @@ theorem sumLeExp_2 (s : ℝ) (t : mvPolynomialMatrix B) (a : ι → mvPolynomial
           refine sum_congr rfl fun i' _ => ?_
           simp only [mul_sum, sum_mul]
           exact sum_comm.trans (sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring)
-  have h₁ := (shiftUncurry (s := s) (mvPolynomialMatrix.Loc.reflImpl t) (mvPolynomialMatrix.comapSubmoduleGt a' fun p : P => p.1.2) k').evalDistinct
+  have h₁ := (shiftUncurry (s := s) (mvPolynomialMatrix.Loc.reflImpl t) (mvPolynomialMatrix.comapGt a' fun p : P => p.1.2) k').evalDistinct
   have h₂ := zXCondition_4 (s := s) (Relation.ReflTransGen.refl (a := t)) (mvPolynomialMatrix.relationReflTransGen fun p : P => h _ _ p.2) k'
   have h₃ := mulLeExp_9 F s t a (fun p : P => p.1.1) (fun p => q p.1.1 p.1.2) k hR ha hG
   have h₄ : Real.log (Fintype.card P) ≤ Real.log (Fintype.card (ι × ι')) := by

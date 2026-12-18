@@ -6,7 +6,7 @@ open scoped LaurentSeries
 open IsLocalRing
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable.InvEqOfMulEqOneLeftCoeffSingleSameTheory
-open GenusImpl
+open PointedCurveNormalForms
 open HahnSeries (single)
 
 theorem valueIdentity_30 {R : Type} [CommRing R] (p : ℕ → R) (k : ℕ) (c : R) :

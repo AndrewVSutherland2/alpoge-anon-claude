@@ -3,12 +3,12 @@ import P.ArithmeticMiyaokaYau.BranchFrames.SchemeCondition
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl.SubringOrderExponentTestData
+namespace Arithmetic.Parshin.BranchFrames.SubringOrderExponentTestData
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
 
-theorem logHeightLeFinrank_3 (truncCarrier : TruncCarrier) (reflInProof_15 : PointsImpl) (ofPowerSeriesInProof_2 : SubMatrixLowRelEqCases) (branchInProof_30 : FinrankFrameCondition) (polynomialMvPolynomial : AbsoluteValueCondition) (argumentInProof_13 : ExtIsNonarchimedeanCondition)
+theorem logHeightLeFinrank_3 (truncCarrier : TruncCarrier) (reflInProof_15 : EvalAtPlaces) (ofPowerSeriesInProof_2 : SubMatrixLowRelEqCases) (branchInProof_30 : FinrankFrameCondition) (polynomialMvPolynomial : AbsoluteValueCondition) (argumentInProof_13 : ExtIsNonarchimedeanCondition)
     (branchInProof_28 : AbsoluteValuePlaceCondition) : NumberFieldFinrankCondition_17 := by
   intro E _ _ _ T S K _ _ _ D N J f f₁ Z V y l hD hlocNoeth hf hV hZImpl hfE hlocNoeth_2 hP hFs
   obtain ⟨hna, haddImpl, hscImpl, -, differentiableOnEqExp⟩ := argumentInProof_13 E T
@@ -127,4 +127,4 @@ theorem logHeightLeFinrank_3 (truncCarrier : TruncCarrier) (reflInProof_15 : Poi
     (fun v => hptImpl _ (.inr ⟨v, rfl⟩))
   linarith [hG.2.1, hCardLeR.2.1, hR3.2.1, hR2Impl.2.1, hY.2, hA1.2, hMDivisibility_2.2, hl₁.2, hzInProof.2]
 
-end Arithmetic.Parshin.DataImpl.SubringOrderExponentTestData
+end Arithmetic.Parshin.BranchFrames.SubringOrderExponentTestData

@@ -77,19 +77,19 @@ theorem leRflLam : ThetaGaloisOrbits.LinearOrderedCommGroupWithZeroLam := by
     linear_combination (norm := (apply le_of_eq; module)) Q.existsCharZeroIsAlgClosed.mul P n + nsmul_nonneg cp (4 * (n ^ 2 + 1))
   · rw [← logLePow (h0 _) (by simp [h0, c0]), mulBoundInProof_5 (by simp [c0]) (by simp [h0]), subEqCard_2 c0, subEqCard_2 (h0 _)]
     linear_combination (norm := (apply le_of_eq; module)) Q.mul P n + nsmul_nonneg cp (4 * (n ^ 2 + 1))
-  · have constantZeroImpl : B ≠ 0 := (zero_lt_one.trans_le B1Impl).ne'
-    have bp : 0 ≤ logLeNatAbs B := valueEqZero_15 (Γ := Γ) ▸ (logLePow one_ne_zero constantZeroImpl).2 B1Impl
+  · have argumentInProof_141 : B ≠ 0 := (zero_lt_one.trans_le B1Impl).ne'
+    have bp : 0 ≤ logLeNatAbs B := valueEqZero_15 (Γ := Γ) ▸ (logLePow one_ne_zero argumentInProof_141).2 B1Impl
     have t : ∀ a, ψ a ≤ B ∧ 1 ≤ B * ψ a → logLeNatAbs (ψ a) ≤ logLeNatAbs B ∧ -logLeNatAbs (ψ a) ≤ logLeNatAbs B := fun a h => by
-      have := (logLePow one_ne_zero (mul_ne_zero constantZeroImpl (h0 a))).2 h.2
-      rw [valueEqZero_15, mulBoundInProof_5 constantZeroImpl (h0 a)] at this
-      exact ⟨(logLePow (h0 a) constantZeroImpl).2 h.1, by linear_combination (norm := (apply le_of_eq; module)) this⟩
-    have toAffinePoint := mul_ne_zero constantZeroImpl c0
+      have := (logLePow one_ne_zero (mul_ne_zero argumentInProof_141 (h0 a))).2 h.2
+      rw [valueEqZero_15, mulBoundInProof_5 argumentInProof_141 (h0 a)] at this
+      exact ⟨(logLePow (h0 a) argumentInProof_141).2 h.1, by linear_combination (norm := (apply le_of_eq; module)) this⟩
+    have toAffinePoint := mul_ne_zero argumentInProof_141 c0
     constructor
-    · rw [← logLePow (h0 _) (pow_ne_zero _ toAffinePoint), subEqCard_2 toAffinePoint, mulBoundInProof_5 constantZeroImpl c0]
+    · rw [← logLePow (h0 _) (pow_ne_zero _ toAffinePoint), subEqCard_2 toAffinePoint, mulBoundInProof_5 argumentInProof_141 c0]
       linear_combination (norm := (apply le_of_eq; module)) Q.mprInProof p bp (fun i => t _ (h1 i)) (fun i i' c => t _ (h2 i i' c)) n m hm +
         nsmul_nonneg cp (2 * (n ^ 2 + 1)) + nsmul_nonneg bp (4 * (n ^ 2 + 1))
     · rw [← logLePow one_ne_zero (mul_ne_zero (pow_ne_zero _ toAffinePoint) (h0 _)), valueEqZero_15, mulBoundInProof_5 (pow_ne_zero _ toAffinePoint) (h0 _),
-        subEqCard_2 toAffinePoint, mulBoundInProof_5 constantZeroImpl c0]
+        subEqCard_2 toAffinePoint, mulBoundInProof_5 argumentInProof_141 c0]
       have := Q.existsCharZeroIsAlgClosed.mprInProof p bp (fun i => by simpa using (t _ (h1 i)).symm)
         (fun i i' c => by simpa using (t _ (h2 i i' c)).symm) n m hm
       linear_combination (norm := (apply le_of_eq; module)) this + nsmul_nonneg cp (2 * (n ^ 2 + 1)) + nsmul_nonneg bp (4 * (n ^ 2 + 1))
@@ -320,7 +320,7 @@ theorem submoduleExt_13 : ThetaValueBounds.Ext → ThetaValueBounds.ContainsSpec
     obtain ⟨z, z0, hz⟩ := m.val
     obtain ⟨d, hd⟩ := subIdentity_137 (K := 2 * (M * N) ^ 2) (by positivity) (m.row (2 * (M * N) ^ 2))
     have e : ∀ a, σ (s a) = z * s (fderivEqAdd d a) := fun a =>
-      (hz _ _ (by positivity) dvd_rfl a).trans (congrArg _ (InrInlCondition.statement_eq_proof_type hT.1 analyticAtInProof (hd a).1 (hd a).2))
+      (hz _ _ (by positivity) dvd_rfl a).trans (congrArg _ (InrInlCondition.thetaValue_eq_of_dvd_sub hT.1 analyticAtInProof (hd a).1 (hd a).2))
     obtain ⟨i, hi, condInr⟩ := pr.eq_pow_of_pow_eq_one (ξ := σ (ex (1 / (2 * N ^ 2 : ℕ)))) (by
       rw [← map_pow, pr.pow_eq_one, map_one])
     refine Finset.mem_image.2 ⟨(⟨i, hi⟩, d), Finset.mem_univ _, funext fun o => ?_⟩
@@ -340,7 +340,7 @@ theorem submoduleExt_13 : ThetaValueBounds.Ext → ThetaValueBounds.ContainsSpec
     clear_value x'
     choose y hy using d
     rw [← (((b1Impl g r).1 T hT).2.2.2 M (none, c₀)).2, finrankIdentityEqAdd b1Impl hT hN, InrInlCondition.addIdentity_11 hM, addIdentity_435 hN M, mul_comm N,
-      InrInlCondition.statement_eq_proof_type hT.1 hN (b := inrGtEqMatrix (fun i => ((x' i : ℕ) : ℤ)) + up (-(N : ℤ) • m)) (fun i => ⟨inrGtEqMatrix y i, by
+      InrInlCondition.thetaValue_eq_of_dvd_sub hT.1 hN (b := inrGtEqMatrix (fun i => ((x' i : ℕ) : ℤ)) + up (-(N : ℤ) • m)) (fun i => ⟨inrGtEqMatrix y i, by
         rw [show x = (fun i => ((x' i : ℕ) : ℤ)) + ((2 * N ^ 2 : ℕ) : ℤ) • y from funext fun i => eq_add_of_sub_eq' (hy i),
           inrGtIdentity, mapSmulElim]
         simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring⟩) (funext fun j => by simp), addIdentity_435 hM N]
@@ -375,7 +375,7 @@ def ElimCardPolynomialCondition_2 (g r M b : ℕ) : Prop := (∀ T ∈ detEqUniv
     ∃ (k' : snocLast) (κ : Type) (_ : Fintype κ) (Z : κ → ℂ) (ϑ : ℂ), ϑ ≠ 0 ∧ FiniteDimensional ℚ k' ∧ k ≤ k' ∧
       Module.finrank ℚ k' ≤ Module.finrank ℚ k * (N + 2) ^ c ∧ ex (1 / (2 * N ^ 2 : ℕ)) ∈ k' ∧ AlgImpl Z ∧
       sInfAlg Z ≤ C + sInfAlg (rtImpl (co M T)) ∧ ∀ x, ∀ m ∈ 𝓜, SubringLamCondition k' Z (c * (n ^ 2 + 1)) (c * (n ^ 2 + 1)) (polynomialMvPolynomial_3 T (finrankIdentity N x) m / ϑ)
-theorem submoduleExtMaxIdentity (E : Ext) (h0 : submoduleField) (h1 : PolynomialMonicCondition) {g r M R₀ : ℕ} (valuationLtOne : EffectiveLieBounds.TwoFamGenSymData g M) (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg : g ≤ R₀) (hr : r ≤ R₀)
+theorem submoduleExtMaxIdentity (E : Ext) (h0 : submoduleField) (h1 : PolynomialMonicCondition) {g r M R₀ : ℕ} (valuationLtOne : EffectiveLieBounds.TwoFamGenSymData g M) (hR : SiegelOptimalBounds.IsLarge R₀) (hg : g ≤ R₀) (hr : r ≤ R₀)
     (hM : M ≤ R₀) : ElimCardPolynomialCondition_2 g r M (SiegelOptimalBounds.E 2 R₀) := by
   have smImpl := ThetaGaloisOrbits.K.submoduleExt_12 E g M valuationLtOne
   obtain ⟨c₁, 𝒯, G⟩ := valuationLtOne

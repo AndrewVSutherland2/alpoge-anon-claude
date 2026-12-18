@@ -10,7 +10,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl
+namespace ArtinLSeries.ProductFamilyEstimates
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -25,7 +25,7 @@ theorem hrUnfold {q q' : ℕ} [NeZero q] [NeZero q'] {h : ℝ} (hh : 0 < h) (hr 
     (hS : Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q : ℝ)) ≤ S') :
     distLeAdd (famBox_3 h q' R₀ Y) S' 2 (2 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r)) := by
   have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
-  have hρ : (0 : ℝ) < (artinLSeriesCutOutInWeight β r : ℝ) + 2 * r := by positivity
+  have hρ : (0 : ℝ) < (stepCount β r : ℝ) + 2 * r := by positivity
   have ht : 0 < artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := by
     unfold artinLSeriesCutOutInWeight_3 artinLSeriesCutOutInWeight_2
     push_cast
@@ -48,4 +48,4 @@ theorem hrUnfold {q q' : ℕ} [NeZero q] [NeZero q'] {h : ℝ} (hh : 0 < h) (hr 
   rw [Real.coe_toNNReal _ ht.le]
   ring
 
-end ArtinLSeries.CutOutInWeightImpl
+end ArtinLSeries.ProductFamilyEstimates

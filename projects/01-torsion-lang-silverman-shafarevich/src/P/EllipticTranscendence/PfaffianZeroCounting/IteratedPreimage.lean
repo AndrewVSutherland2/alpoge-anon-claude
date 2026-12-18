@@ -97,7 +97,7 @@ theorem iteratedPreimage (h0 : J0Impl) (hd : NormedAddCommGroupNormedSpace_14) (
         exact comapAlgebraMap_2 (fun z => by simp [Complex.mul_re]) ((cardIdentity_2.mul cardIdentity_2).add (existsEqNegOfNatSmul.mul existsEqNegOfNatSmul))
     have h1 : 12 ≤ z.im := hz.1.2.le
     have h2 : |z.re - a| ≤ 1 := hz.1.1.le
-    obtain ⟨c1, c2, c3Impl⟩ := condImpl h0 a h1 h2
+    obtain ⟨c1, c2, c3Impl⟩ := norm_bounds_of_twelve_le_im h0 a h1 h2
     obtain ⟨-, -, g0Impl, hc, -⟩ := logHeightLeFinrank_2 h0 h1
     obtain ⟨-, -, -, -, -, n1, -⟩ := ratFuncEqTop h0 h1
     have nW : ‖univIdentity_2 z * (starRingEnd ℂ) (mvPolynomialInProof_7 z)‖ = 1 := by

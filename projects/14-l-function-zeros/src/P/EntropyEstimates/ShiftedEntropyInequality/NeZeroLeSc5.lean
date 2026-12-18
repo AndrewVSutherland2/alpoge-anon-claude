@@ -9,7 +9,7 @@ import P.GaloisPrimeEstimates.DigitExpansions.IsRatLeSqrt
 import P.ResidueConePoints.TransvectionCones.AppIncGt
 import P.Framework.PrimePowerFiltrations.EquivariantRules.ShiftProj
 import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.PrimePowerFiltrations.EquivariantRules.SubmoduleMatrix
 import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat

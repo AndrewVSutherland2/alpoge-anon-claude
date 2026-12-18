@@ -9,8 +9,8 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisHouseTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisHouseTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -32,4 +32,4 @@ theorem numberFieldIdentity (τ : L ≃ₐ[ℚ] L) (u : 𝓞 L) :
   have h : (((τ • u : 𝓞 L)) : L) = τ (u : L) := rfl
   rw [h, numberFieldIdentity_3]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisHouseTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisHouseTheory

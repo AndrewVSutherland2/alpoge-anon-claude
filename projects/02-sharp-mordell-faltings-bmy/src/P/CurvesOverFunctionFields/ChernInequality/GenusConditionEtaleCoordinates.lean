@@ -1,7 +1,7 @@
 import P.CurvesOverFunctionFields.ChernInequality.IntegralFlatCondition
 import P.CurvesOverFunctionFields.LieDerivativeTraces.Done
 
-namespace Arithmetic.FunctionFieldCurves.VariantsImpl
+namespace Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula
 
 open Module LieDerivativeTraces
 open scoped Classical NNReal
@@ -196,4 +196,4 @@ theorem meanDegree_4 (cl : CardInjectiveSupportMonomialPrimes) (ad : NormValuati
   · rw [memSupportIffCoeffSum n hn, e3Impl, MvPolynomialDenCondition.isNonarchimedeanFactorial]
     ring
 
-end Arithmetic.FunctionFieldCurves.VariantsImpl
+end Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula

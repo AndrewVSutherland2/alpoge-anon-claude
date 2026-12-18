@@ -15,12 +15,12 @@ open AckLeAckLtAckRightTheory (subringMono subringInProof_14 subringCard sumMemb
 open scoped Classical
 variable {σ κ : Type} [Fintype σ] [Fintype κ] {R j k : ℕ}
 
-theorem pAImpl (b : ContainsSpecialLinearImpl R) (h : k ≤ 16384 := by omega) : AckLeAckLtAckRightTheory.finrankEqSubmodule^[k] (A j R) ≤ A (j + 1) R := (AckLeAckLtAckRightTheory.powBoundUnfold (factorialBound b) h).trans_eq addEqAck.symm
+theorem pAImpl (b : IsLarge R) (h : k ≤ 16384 := by omega) : AckLeAckLtAckRightTheory.finrankEqSubmodule^[k] (A j R) ≤ A (j + 1) R := (AckLeAckLtAckRightTheory.powBoundUnfold (factorialBound b) h).trans_eq addEqAck.symm
 omit [Fintype σ] in
-theorem matrixIff_20 (b : ContainsSpecialLinearImpl R) {P : MvPolynomial σ ℤ} : TotalDegreeCondition R P ↔ matrixInProof_9 R P := and_congr_right' (forall_congr' fun m =>
+theorem matrixIff_20 (b : IsLarge R) {P : MvPolynomial σ ℤ} : TotalDegreeCondition R P ↔ matrixInProof_9 R P := and_congr_right' (forall_congr' fun m =>
   ⟨fun h => subringInProof_14 (K := ℤ) h (le_trans (by norm_num) b), fun h =>
     ((denIsIntegral R _ (algebraMapIff_2 (Int.castRingHom ℂ) h)).2.2.2.2.2.2 (P.coeff m) (Rat.cast_intCast _).symm).2⟩)
-theorem logLeFinrank (b : ContainsSpecialLinearImpl R) (n : Fintype.card σ ≤ R) {S : Set (MvPolynomial σ ℤ)} (h : ∀ P ∈ S, TotalDegreeCondition R P) : Finite S ∧ Nat.card S ≤ A 3 R := by
+theorem logLeFinrank (b : IsLarge R) (n : Fintype.card σ ≤ R) {S : Set (MvPolynomial σ ℤ)} (h : ∀ P ∈ S, TotalDegreeCondition R P) : Finite S ∧ Nat.card S ≤ A 3 R := by
   have i : Function.Injective fun (P : S) (u : σ → Fin (R + 1)) => (⟨P.1.coeff (Finsupp.equivFunOnFinite.symm fun i => u i),
       Finset.mem_Icc.2 (abs_le.1 ((h P P.2).2 _))⟩ : Finset.Icc (-R : ℤ) R) := fun P Q e => Subtype.ext (MvPolynomial.ext _ _ fun m => by
     by_cases c : ∀ i, m i < R + 1
@@ -33,7 +33,7 @@ theorem logLeFinrank (b : ContainsSpecialLinearImpl R) (n : Fintype.card σ ≤ 
   have o : R + 1 ≤ A 1 R := ad b (j := 0) le_rfl (coeffEqSupport b (a := 1) (by norm_num))
   exact finrankEqSubmodule b (.trans (by omega) (ad b o (powIdentity_2 le_rfl))) (finrankEqSubmodule b o (powIdentity_2 n))
 omit [Fintype σ] in
-theorem natDegreeNeEval (mvPolynomialInProof_15 : ContainsSpecialLinearCardCondition_4) (b : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R) {v : κ → MvPolynomial σ ℚ} (h : ∀ t m, IsAlgebraicSubringCondition R ((v t).coeff m)) {x : κ → ℚ}
+theorem natDegreeNeEval (mvPolynomialInProof_15 : ContainsSpecialLinearCardCondition_4) (b : IsLarge R) (n : Fintype.card κ ≤ R) {v : κ → MvPolynomial σ ℚ} (h : ∀ t m, IsAlgebraicSubringCondition R ((v t).coeff m)) {x : κ → ℚ}
     (e : ∑ t, x t • v t = 0) {t₀ : κ} (z : x t₀ ≠ 0) : ∃ y : κ → ℤ, (∀ t, |y t| ≤ A 1 R) ∧ y t₀ < 0 ∧ ∑ t, (y t : ℚ) • v t = 0 := by
   have i : ∀ x : κ → ℚ, (∀ l ∈ Set.range fun m t => ((v t).coeff m : ℂ), l ⬝ᵥ (fun i => (x i : ℂ)) = 0) ↔ ∑ t, x t • v t = 0 := fun x => by
     rw [Set.forall_mem_range, MvPolynomial.ext_iff]
@@ -46,7 +46,7 @@ theorem natDegreeNeEval (mvPolynomialInProof_15 : ContainsSpecialLinearCardCondi
   replace y2 : ∀ t, |y t| ≤ A 1 R := fun t => by exact_mod_cast (show |(y t : ℚ)| ≤ A 1 R from (y2 t).2)
   obtain c | c := lt_or_gt_of_ne (show y t₀ ≠ 0 by simpa using hRLeY)
   exacts [⟨y, y2, c, (i _).1 y1Impl⟩, ⟨-y, by simpa using y2, neg_neg_of_pos c, by simpa using (i _).1 y1Impl⟩]
-theorem mvPolynomialEqSum_10 (mvPolynomialInProof_15 : ContainsSpecialLinearCardCondition_4) (B : ContainsSpecialLinearImpl R) (n : Fintype.card σ ≤ R) (n' : Fintype.card κ ≤ R) {f : κ → MvPolynomial σ ℤ} {b : MvPolynomial σ ℤ}
+theorem mvPolynomialEqSum_10 (mvPolynomialInProof_15 : ContainsSpecialLinearCardCondition_4) (B : IsLarge R) (n : Fintype.card σ ≤ R) (n' : Fintype.card κ ≤ R) {f : κ → MvPolynomial σ ℤ} {b : MvPolynomial σ ℤ}
     (h : ∀ i, TotalDegreeCondition R (f i)) (h' : TotalDegreeCondition R b) (v : ∀ x : σ → ℂ, (∀ i, aeval x (f i) = 0) → aeval x b = 0) : ∃ N e : ℕ, 0 < N ∧ N ≤ A 8 R ∧ e ≤ A 8 R ∧
       ∃ c : κ → MvPolynomial σ ℤ, (∀ i, TotalDegreeCondition (A 8 R) (c i)) ∧ N * b ^ e = ∑ i, c i * f i := by
   have o : ∀ {j}, 1 ≤ A j R := coeffEqSupport B (by norm_num)
@@ -87,7 +87,7 @@ theorem mvPolynomialEqSum_10 (mvPolynomialInProof_15 : ContainsSpecialLinearCard
   rw [← Int.cast_natCast, Int.ofNat_natAbs_of_nonpos y2.le, map_mul, map_intCast, map_pow, ← zsmul_eq_mul, neg_smul, ← Int.cast_smul_eq_zsmul ℚ,
     neg_eq_of_add_eq_zero_right hRLeY]
   simp only [q, map_sum, map_mul, map_monomial, eq_intCast]
-theorem renameInl_2 (b : ContainsSpecialLinearImpl R) (n : Fintype.card σ ≤ R) {P : MvPolynomial σ ℤ} (h : TotalDegreeCondition R P) :
+theorem renameInl_2 (b : IsLarge R) (n : Fintype.card σ ≤ R) {P : MvPolynomial σ ℤ} (h : TotalDegreeCondition R P) :
     TotalDegreeCondition (A 5 R) (rename (Sum.inl : σ → σ ⊕ σ) P) ∧ TotalDegreeCondition (A 5 R) (mvPolynomialInProof_44 P) := by
   have o : ∀ {j}, 2 ≤ A j R := coeffEqSupport b (by norm_num)
   have n' : Fintype.card (σ ⊕ σ) ≤ A 3 R := up (Fintype.card_sum.trans_le (ad b (j := 0) n n))

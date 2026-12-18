@@ -20,8 +20,8 @@ theorem addLePow_229 {x : ℝ} (hx : 2 ≤ x) : (x + 1) * x ≤ x ^ 6 := by
   have h6Impl : x ^ 6 = x ^ 4 * x ^ 2 := by ring
   nlinarith [mul_le_mul_of_nonneg_right h4 (sq_nonneg x)]
 
-theorem logIdentity_6 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c : ℕ) (B : ℝ) : ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem logIdentity_6 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c : ℕ) (B : ℝ) : ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       3 * Real.log subalgebraInProof.sc.lo + Real.log Q + subalgebraInProof.sc.n * R.valuationBound_2 * (((subalgebraInProof.K + 2 : ℕ) : ℝ) + 4) ≤
         Real.log subalgebraInProof.x ^ 2 := by
   refine ⟨max 2 (Real.exp (3 * |B| + Real.log K₀ + 1)), ?_⟩
@@ -34,7 +34,7 @@ theorem logIdentity_6 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementCons
   have hK₀ : 0 ≤ Real.log (K₀ : ℝ) := Real.log_natCast_nonneg K₀
   have hB : 0 ≤ |B| := abs_nonneg B
   have hl1Impl : 1 ≤ Real.log subalgebraInProof.x := by linarith
-  have hs := subalgebraInProof.isDedekindDomainNeIsIntegral
+  have hs := subalgebraInProof.scales
   have hT : (100 : ℝ) ≤ subalgebraInProof.sc.T := subalgebraInProof.sc.tEqLeSelfPowLe
   have hh : 1 ≤ subalgebraInProof.h := by
     have : (1 : ℝ) ≤ subalgebraInProof.sc.T ^ c := one_le_pow₀ (by linarith)

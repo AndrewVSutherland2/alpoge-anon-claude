@@ -8,7 +8,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 section
 variable {k d : ℕ}
@@ -172,8 +172,8 @@ def IsDomainCharZeroCondition_8 : Prop := ∀ (g k d : ℕ) (R : Type) [CommRing
     (φ f : (C.map ρ).ring) (u : ComputableIrreducibleCondition k d), ρ h ≠ 0 → φ.1 = shift (C.map ρ) k (fun j => a j) → CoeffConditionCondition φ f u → u.ValuationCondition
 
 structure DegreeMvPolynomialCondition : Prop where
-  countInProof_4 : CountImpl.TopologicalSpaceElimCondition
-  countInProof_6 : CountImpl.CardDifferentiableAtCondition
+  countInProof_4 : L2RiemannRoch.TopologicalSpaceElimCondition
+  countInProof_6 : L2RiemannRoch.CardDifferentiableAtCondition
 
 def ArithmeticCondition_529 : Prop := CardInjectiveSupportMonomialPrimes → IsAdmissibleSubalgebraCondition
 

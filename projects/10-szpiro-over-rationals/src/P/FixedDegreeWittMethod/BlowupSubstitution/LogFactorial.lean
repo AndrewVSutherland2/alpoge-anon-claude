@@ -188,7 +188,7 @@ def logFactorial_4 (logInProof : ℕ → ℕ → ℕ) (b : ℕ) : ℕ :=
 
 theorem logLogFactorial (naturalInProof_51 : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p], CharPAuxiliary.CardCondition_3 p K)
     (logInProof : ℕ → ℕ → ℕ) : FinrankBoundLogCondition_2 logInProof (logFactorial_4 logInProof) := by
-  intro zilberPinkHeightsIdentity finrankBound_3 coreInProof_102 γ Φ B _ _ _ s 𝓜 k b m hs hk hb constructionInProof
+  intro argumentInProof_168 finrankBound_3 coreInProof_102 γ Φ B _ _ _ s 𝓜 k b m hs hk hb constructionInProof
   have hLF : ∀ (p : ℕ) [Fact p.Prime], WittVectorCardCondition p (ResidueGeometry.PrimeFieldClosure p) := fun p _ =>
     primeCharP_11 p _ (naturalInProof_51 p _) (primeCharP_5 p _ rangeNatDegree) (primeCharP_6 p _ (primeInProof_4 p) rangeNatDegree)
       (primeCharP_4 p _ (primeInProof_4 p) rangeNatDegree) (genHunit _)

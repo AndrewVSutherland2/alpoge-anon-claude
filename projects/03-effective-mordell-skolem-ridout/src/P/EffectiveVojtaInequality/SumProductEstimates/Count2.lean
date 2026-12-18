@@ -103,7 +103,7 @@ def NumberFieldHeightOneSpectrum_76 : Prop := MatrixLogCondition → ∀ (ε κ 
     (L : Set (MvPolynomialSmallAevalIsLeftData K)).PairwiseDisjoint MvPolynomialSmallAevalIsLeftData.A' ∧ L.biUnion MvPolynomialSmallAevalIsLeftData.A' = σ₀.A' ∧
     σ₀.logInProof P B C - ε * σ₀.contDiffAtIdentity P B C - 4 * Real.log 2 / κ ≤ ∑ τ ∈ L, (#τ.A' / #σ₀.A' : ℝ) * τ.logInProof P B C
 
-def CountImpl : Prop := MatrixLogCondition → ∀ (η κ : ℝ) (R₀ : ℕ) (K : Type) [Field K] [NumberField K]
+def NoTerminalPartition : Prop := MatrixLogCondition → ∀ (η κ : ℝ) (R₀ : ℕ) (K : Type) [Field K] [NumberField K]
   (P : Finset (HeightOneSpectrum (𝓞 K))) (A B C : Finset K) (N : ℕ) (n₀ : HeightOneSpectrum (𝓞 K) → ℤ)
   (setoidInProof_21 : Setoid K) (L : Finset (MvPolynomialSmallAevalIsLeftData K)),
   0 < η → η ≤ 1 → 0 < κ → κ ≤ 1 / 2 → 1 ≤ R₀ → A.Nonempty → B.Nonempty → C.Nonempty → (0 : K) ∉ A →
@@ -118,7 +118,7 @@ def CountImpl : Prop := MatrixLogCondition → ∀ (η κ : ℝ) (R₀ : ℕ) (K
   (MvPolynomialSmallAevalIsLeftData.rangeIdentity_5 A n₀ setoidInProof_21).logInProof P B C - η / 70 * (MvPolynomialSmallAevalIsLeftData.rangeIdentity_5 A n₀ setoidInProof_21).contDiffAtIdentity P B C - 4 * Real.log 2 / κ ≤
     ∑ τ ∈ L, (#τ.A' / #A : ℝ) * τ.logInProof P B C → False
 
-def CountNumberFieldCondition : Prop := MatrixLogCondition → NumberFieldHeightOneSpectrum_76 → CountImpl → ∀ (η κ : ℝ) (R₀ : ℕ) (K : Type) [Field K] [NumberField K]
+def CountNumberFieldCondition : Prop := MatrixLogCondition → NumberFieldHeightOneSpectrum_76 → NoTerminalPartition → ∀ (η κ : ℝ) (R₀ : ℕ) (K : Type) [Field K] [NumberField K]
   (P : Finset (HeightOneSpectrum (𝓞 K))) (A B C : Finset K) (N : ℕ) (setoidInProof_21 : Setoid K),
   0 < η → η ≤ 1 → 0 < κ → κ ≤ 1 / 2 → 1 ≤ R₀ → A.Nonempty → B.Nonempty → C.Nonempty → (0 : K) ∉ A →
   (0 : K) ∉ C → #A ≤ N → #B ≤ N → #C ≤ N → P.Nonempty → (∀ q ∉ P, ∀ x ∈ A ∪ C, valuationIdentity q x = 0) →
@@ -180,15 +180,15 @@ def Core : Prop := ∀ η : ℝ, 0 < η → ∃ κ K₁ : ℝ, 0 < κ ∧ 0 < K�
     C.Nonempty → (0 : K) ∉ A → (0 : K) ∉ C → #A ≤ N → #B ≤ N → #C ≤ N → N₀ ≤ N →
     (#(A + B) : ℝ) ≤ #A * #B * (N : ℝ) ^ (-η) → (#(A * C) : ℝ) ≤ #A * #C * (N : ℝ) ^ (-η) → HeightOneSpectrumValuationIdentity K κ K₁ R₀
 
-def PositivityCountCondition : Prop := MatrixLogCondition → MatrixConditionCondition_27 → MatrixLamCondition_4 → MatrixExpCondition_4 → GenusBoxCondition → CountNumberFieldCondition → NumberFieldHeightOneSpectrum_76 → CountImpl → MatrixConditionNumberFieldCondition_3 →
+def PositivityCountCondition : Prop := MatrixLogCondition → MatrixConditionCondition_27 → MatrixLamCondition_4 → MatrixExpCondition_4 → GenusBoxCondition → CountNumberFieldCondition → NumberFieldHeightOneSpectrum_76 → NoTerminalPartition → MatrixConditionNumberFieldCondition_3 →
   Core
 
 def NumberFieldMonicCondition_2 : Prop := ∀ (K : Type) [Field K] [NumberField K] (S : Finset (HeightOneSpectrum (𝓞 K))) (c c' : K),
   c ≠ 0 → c' ≠ 0 → (∀ q ∉ S, valuationIdentity q c = valuationIdentity q c') → (∀ w : InfinitePlace K, w c' < 2 * w c) →
-    affineHeightImpl (c' / c) ≤ Real.log 2 + (∑ q ∈ S, |(valuationIdentity q c' : ℝ) - valuationIdentity q c| * normFinrank q) / finrank ℚ K
+    absoluteLogHeight (c' / c) ≤ Real.log 2 + (∑ q ∈ S, |(valuationIdentity q c' : ℝ) - valuationIdentity q c| * normFinrank q) / finrank ℚ K
 
 def NumberFieldFinrankCondition_21 : Prop := ∀ (r : ℕ) (H : ℝ), ∃ M : ℕ, ∀ (K : Type) [Field K] [NumberField K] (U : Finset K),
-  finrank ℚ K ≤ r → (∀ x ∈ U, affineHeightImpl x ≤ H) → #U ≤ M
+  finrank ℚ K ≤ r → (∀ x ∈ U, absoluteLogHeight x ≤ H) → #U ≤ M
 
 def CharZeroPiFinsetCondition : Prop := ∀ e m : ℕ, ∃ D : ℕ, ∀ (K : Type) [Field K] [CharZero K] (U : Fin m → Finset K) (R : ℕ),
   1 ≤ R → (∀ j, R ≤ #(U j)) →
@@ -205,11 +205,11 @@ def NumberFieldFinrankCondition_195 (G : ℕ → ℕ) : Prop := ∀ g k : ℕ, 3
 def CorollariesCondition_311 : Prop := MvPolynomialBoundedDegreeCondition → ∀ G, Corollaries.LaplacianWNonnegTheory.InfinitePlaceFinitePlaceCondition_2 G → NumberFieldFinrankCondition_195 G
 
 def SpacePtsConditionCondition_2 : Prop := ∀ r : ℕ, ∃ a b : ℝ, ∀ (K : Type) [Field K] [NumberField K] (k : ℕ) (u : Fin k → K) (T : ℝ),
-  finrank ℚ K ≤ r → 0 ≤ T → IntermediateField.adjoin ℚ (Set.range u) = ⊤ → (∀ j, affineHeightImpl (u j) ≤ T) →
+  finrank ℚ K ≤ r → 0 ≤ T → IntermediateField.adjoin ℚ (Set.range u) = ⊤ → (∀ j, absoluteLogHeight (u j) ≤ T) →
     Real.log |(discr K : ℝ)| ≤ finrank ℚ K * (a * T + b)
 
 def CharZeroTrdegCondition_2 : Prop := ∀ (K K' : Type) [Field K] [NumberField K] [Field K'] [NumberField K'] (φ : K' →+* K)
-  (S : Finset (HeightOneSpectrum (𝓞 K))), (∀ x : K', affineHeightImpl (φ x) = affineHeightImpl x) ∧
+  (S : Finset (HeightOneSpectrum (𝓞 K))), (∀ x : K', absoluteLogHeight (φ x) = absoluteLogHeight x) ∧
   ∃ Q : Finset (HeightOneSpectrum (𝓞 K')), (∑ p ∈ Q, normFinrank p) / finrank ℚ K' ≤ ∑ q ∈ S, normFinrank q ∧
     (∀ x : K', (∑ q ∈ S, (max 0 (valuationIdentity q (φ x)) : ℝ) * normFinrank q) / finrank ℚ K ≤
       (∑ p ∈ Q, (max 0 (valuationIdentity p x) : ℝ) * normFinrank p) / finrank ℚ K') ∧
@@ -222,10 +222,10 @@ def NumberFieldIntermediateField_17 : Prop := ∀ (K : Type) [Field K] [NumberFi
 def NumberFieldFinrankCondition_356 : Prop := ∀ r : ℕ, ∃ a : ℝ, ∀ (k : ℕ) (ε : ℝ), 0 < ε → ∃ (e : ℕ) (C₁ : ℝ),
   ∀ (K : Type) [Field K] [NumberField K], finrank ℚ K ≤ r → ∀ (S : Finset (HeightOneSpectrum (𝓞 K)))
     (s : K) (u : Fin k → K) (T : ℝ), 0 ≤ T → s ≠ 0 → (∀ j, u j ≠ 0 ∧ u j ≠ 1) →
-    (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → affineHeightImpl s ≤ T → (∀ j, affineHeightImpl (u j) ≤ T) →
+    (∀ q ∉ S, valuationIdentity q s = 0 ∧ ∀ j, valuationIdentity q (u j) = 0) → absoluteLogHeight s ≤ T → (∀ j, absoluteLogHeight (u j) ≤ T) →
     ¬ Exceptional e (fun o : Option (Fin k) => o.elim s u) →
       (∑ q ∈ S, ∑ j, (max 0 (valuationIdentity q (u j - 1)) : ℝ) * normFinrank q) / finrank ℚ K ≤
-        ∑ q ∈ S, normFinrank q + a * T + ε * ∑ j, affineHeightImpl (u j) + C₁
+        ∑ q ∈ S, normFinrank q + a * T + ε * ∑ j, absoluteLogHeight (u j) + C₁
 
 def SizesCondition_3 : Prop := MvPolynomialBoundedDegreeCondition → SpacePtsConditionCondition_2 → CharZeroTrdegCondition_2 → NumberFieldIntermediateField_17 → ∀ G : ℕ → ℕ, NumberFieldFinrankCondition_195 G → NumberFieldFinrankCondition_356
 
@@ -246,7 +246,7 @@ structure BirationalData : Prop where
   inlInrLog_2 : NcardLogCondition_2
   genusZeroLe : InterCondition
   logBound_194 : NumberFieldHeightOneSpectrum_76
-  count : CountImpl
+  count : NoTerminalPartition
   hstartHdisj : CountNumberFieldCondition
   sizesInProof_4 : NumberFieldHeightOneSpectrum_126
   sizesInProof_5 : MatrixConditionNumberFieldCondition
@@ -275,7 +275,7 @@ theorem BirationalData.spanBGtSizes (s : BirationalData) (sizes : MvPolynomialBo
   s.spanBGt s.hcDivNeZero s.logHeightIdentity_7 s.algebraMapInjective_2
     (s.sizesCondition_2 sizes s.minDiscr s.descend s.intermediateFieldAdjoin_18 G (s.boundedDegreeMvPolynomial_36 sizes G frame))
 
-theorem BirationalData.szpiroCount (s : BirationalData) (sizes : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (frame : Corollaries.LaplacianWNonnegTheory.InfinitePlaceFinitePlaceCondition_2 G) :
+theorem BirationalData.sumProduct_and_manyFold (s : BirationalData) (sizes : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (frame : Corollaries.LaplacianWNonnegTheory.InfinitePlaceFinitePlaceCondition_2 G) :
     SumProductImpl ∧ NumberFieldFinrankCondition_258 := by
   have sp : SumProductImpl := by
     intro d η hη

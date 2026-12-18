@@ -44,7 +44,7 @@ structure NumDenMapRingHomData.NatDegreeCoeffCondition_7 (D : NumDenMapRingHomDa
 
 theorem NumDenMapRingHomData.isRightMembership {D : NumDenMapRingHomData p T} (hD : D.NatDegreeCoeffCondition_7 Φ d) (hG : D.G.Monic) (hm : D.m.Monic) {c : ℤ}
     {B : T[X][Y]} (hB : B ∈ (Φ.finsuppEqAdd d).F c 0) (r : ℕ) :
-    D.valueImpl B r ∈ Φ.F (c + 10 * p * (d * (d + 1) ^ 2)) 1 := by
+    D.traceResidue B r ∈ Φ.F (c + 10 * p * (d * (d + 1) ^ 2)) 1 := by
   have hp : (1 : ℤ) ≤ p := by exact_mod_cast (Fact.out : p.Prime).one_le
   have hD0 : (0 : ℤ) ≤ (d : ℤ) * ((d : ℤ) + 1) ^ 2 := by positivity
   have hAddNeZero : ((2 * p - r : ℕ) : ℤ) ≤ 2 * p := by omega

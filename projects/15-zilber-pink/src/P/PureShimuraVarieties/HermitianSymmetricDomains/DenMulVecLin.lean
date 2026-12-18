@@ -109,7 +109,7 @@ theorem existsSubMembershipSubgroupEquiv {F : ℕ → ℕ} (g : submoduleComplet
     change ad D.L ℚ (algebraMapIffMul γ *ᵥ u) *ᵥ (algebraMapIffMul γ *ᵥ w) = 0
     rw [mulVec_mulVec, ← hom u, ← mulVec_mulVec, differentiableOnIdentity u hu w hw, mulVec_zero]
   have mvPolynomialInProof_9 := ((ssImpl D _ (U.map (algebraMapIffMul γ).mulVecLin) (U.map (algebraMapIffMul γ).mulVecLin) sl).2.2.2 hMulVecLinIdentity_2).2.2.2.2.1 _ hMulVecLinIdentity hCIdentity_2
-  have Q : ContainsSpecialLinearImpl (F (F R)) := (s.1.trans (succHG g R)).trans (succHG g _)
+  have Q : IsLarge (F (F R)) := (s.1.trans (succHG g R)).trans (succHG g _)
   have tendstoGtAtTop : R ≤ A 0 (F (F R)) := (succHG g R).trans (succHG g _)
   have r2 : R ^ 2 ≤ A 1 (F (F R)) := finrankEqSubmodule Q tendstoGtAtTop (coeffEqSupport Q (by decide))
   have addBound : F (F R) * R ^ 2 ≤ A 2 (F (F R)) := evalGtIdentity Q (powIdentity_2 le_rfl) (up r2)

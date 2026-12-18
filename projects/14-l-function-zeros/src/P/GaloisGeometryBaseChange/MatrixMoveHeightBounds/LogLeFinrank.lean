@@ -2,7 +2,7 @@ module
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.IsRatExt
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.LogCardLeAdd
 public import P.GaloisGeometryBaseChange.MatrixProductPolynomials.Matrix
-public import P.GaloisGeometryBaseChange.MatrixProductPolynomials.SumLeSubmoduleSystem
+public import P.GaloisGeometryBaseChange.MatrixProductPolynomials.ComapEqSub5
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.ExistsAlgebraMapMatrix
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.LamLeHeight
 

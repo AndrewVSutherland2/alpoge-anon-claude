@@ -4,7 +4,7 @@ public import P.Framework.DyadicCycleBound.SortingByKeys.PostCarrier
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -60,18 +60,18 @@ lemma ValuationConditionInlCondition.rename [Fintype P'] [Fintype C] [Fintype Kv
 lemma ValuationConditionInlCondition.valuationConditionGt_2 [Fintype P] [Nonempty P] [Fintype I] [Nonempty I] {ValuationCondition : (zMod T × J → Option (Fin b) → F) → Prop}
     {Ψ : (zMod T × J → Option (Fin b) → F) → zMod T × J → Option (zMod T × P)} (h : ValuationConditionInlCondition Kv s ValuationCondition Ψ)
     (ε : tupleInProof_2 ↪ I × Kv) : subalgebraInProof_7 (card P * (b + 1) + card I * s) fun x : zMod T → J × Fin b ⊕ (J ⊕ P) × tupleInProof_2 → F =>
-      adjoinEqTop (ValuationCondition (fun o => arithmeticActionImpl fun t => x o.1 (.inl (o.2, t))) ∧ ∀ g p v, x g (.inr (.inr p, v)) =
-        valuationStrictBound (Ψ fun o => arithmeticActionImpl fun t => x o.1 (.inl (o.2, t))) (fun o => x o.1 (.inr (.inl o.2, v))) (g, p)) := by
+      adjoinEqTop (ValuationCondition (fun o => optionElimOne fun t => x o.1 (.inl (o.2, t))) ∧ ∀ g p v, x g (.inr (.inr p, v)) =
+        valuationStrictBound (Ψ fun o => optionElimOne fun t => x o.1 (.inl (o.2, t))) (fun o => x o.1 (.inr (.inl o.2, v))) (g, p)) := by
   have h1 := fun i : I => argRelGt (f := fun (y : (J × Fin b ⊕ (J ⊕ P) × tupleInProof_2) ⊕ P × Option (Fin b) → F)
     (j : (J ⊕ P) × (Option (Fin b) ⊕ Kv)) => j.2.elim
-      (fun t => j.1.elim (fun a => arithmeticActionImpl (fun t => y (.inl (.inl (a, t)))) t) fun p => y (.inr (p, t)))
+      (fun t => j.1.elim (fun a => optionElimOne (fun t => y (.inl (.inl (a, t)))) t) fun p => y (.inr (p, t)))
       fun v => Function.extend ε (fun v' => y (.inl (.inr (j.1, v')))) 0 (i, v)) h (by
       rintro ⟨j, t | v⟩
       · rcases j with a | p
         exacts [t.rec (CompCondition.const 1) fun _ => CompCondition.existsArithmeticAbelianHeights _, CompCondition.existsArithmeticAbelianHeights _]
       · exact extendGt ε (fun v' => Sum.inl (Sum.inr (j, v'))) (i, v))
-  refine submoduleArg (cardGt_7 (cardGt_8 h1) (fun x g j => valuationStrictBound (Ψ fun o => arithmeticActionImpl fun t => x o.1 (.inl (o.2, t)))
-    (fun o => arithmeticActionImpl (fun t => x o.1 (.inl (o.2, t))) j.2) (g, j.1)) fun x u => ?_) (by simp) fun _ => rfl
+  refine submoduleArg (cardGt_7 (cardGt_8 h1) (fun x g j => valuationStrictBound (Ψ fun o => optionElimOne fun t => x o.1 (.inl (o.2, t)))
+    (fun o => optionElimOne (fun t => x o.1 (.inl (o.2, t))) j.2) (g, j.1)) fun x u => ?_) (by simp) fun _ => rfl
   simp only [Sum.elim_inl, Sum.elim_inr, Sum.forall (α := Option (Fin b))]
   constructor
   · intro H
@@ -111,9 +111,9 @@ theorem existsLogInjective {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ 
   obtain ⟨ρ, hρ⟩ := pEqInl (J := Fin B × Fin π) (J' := J') (R := R) (Nat.le_of_mul_le_mul_left (c := q)
     (by nlinarith [Nat.zero_le ((Nat.log 2 q + 1) * B * (B * π))]) hq)
   let ψ := fun (k : zMod T × Fin B × Fin π → Fin b → F) o =>
-    (rename ρ (Ψ fun o => arithmeticActionImpl (k o)) o).getD (o.1, .inl o.2)
-  have hψ : ∀ k : zMod T × Fin B × Fin π → Fin b → F, (∀ o, Ψ (fun o => arithmeticActionImpl (k o)) o ≠ none) → ∀ o p,
-      ψ k o = p ↔ rename ρ (Ψ fun o => arithmeticActionImpl (k o)) o = some p := fun k hk o p => by
+    (rename ρ (Ψ fun o => optionElimOne (k o)) o).getD (o.1, .inl o.2)
+  have hψ : ∀ k : zMod T × Fin B × Fin π → Fin b → F, (∀ o, Ψ (fun o => optionElimOne (k o)) o ≠ none) → ∀ o p,
+      ψ k o = p ↔ rename ρ (Ψ fun o => optionElimOne (k o)) o = some p := fun k hk o p => by
     obtain ⟨p', e⟩ := Option.ne_none_iff_exists'.1 (hk o)
     simp [ψ, rename, e]
   refine ⟨ψ, fun k k1Impl k2Impl => ?_, fun Kv _ => ?_⟩
@@ -146,4 +146,4 @@ theorem existsLogInjective {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ 
     simp only [g, true_and, valuationStrictBound, existsMatrixFull, hψ _ t]
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

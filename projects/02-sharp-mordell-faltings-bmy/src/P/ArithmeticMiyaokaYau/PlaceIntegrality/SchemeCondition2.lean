@@ -36,7 +36,7 @@ theorem schemeCondition_3 : SchemeCondition_3 := by
   let _ : Algebra E K := ((algebraMap AlgebraicClosureCarrier K).comp (algebraMap E AlgebraicClosureCarrier)).toAlgebra
   have : IsScalarTower E C.field K := IsScalarTower.of_algebraMap_eq fun a => (hcongInProof_4.1 a).symm
   have : IsScalarTower E AlgebraicClosureCarrier K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have hENNRealBound := (hSK.uniformMordellCountSharpEqRoot E C).1
+  have hENNRealBound := (hSK.functionFieldGenusAndPoints E C).1
   have htrImpl : Transcendental E t := by
     intro h
     have h1 : IsAlgebraic E (algebraMap C.field K t) := h.algebraMap

@@ -4,7 +4,7 @@ public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.SInfIntegra
 import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.Congr
 import P.Framework.TensorValuations.LabelledTensors.PolynomialBound
 import P.Framework.TensorValuations.LabelledTensors.ExistsPolynomial
-import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.ComapSubmodule
+import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.Comap
 
 @[expose] public section
 

@@ -13,6 +13,6 @@ theorem nNeValuation : TorsionImpl :=
       (Arithmetic.Hyperbolic.filterInProof_2.birationalInProof_6 z.birationalInProof z.openPartialHomeomorphEqTarget)) projectiveVarietiesSmooth domProjectiveVarieties,
       matrixRadicalArrGt SmoothHypersurfaces.domProjectiveVarieties ProjectiveVarieties.compactnessReg.1 (SmoothHypersurfaces.Hodge.injectiveIdentityMemBallIffNormMap SmoothHypersurfaces.Hodge.andMono) ProjectiveVarieties.compactnessReg.2 projectiveVarietiesSmooth domProjectiveVarieties,
       sizedInProof_7 E.smoothHypersurfacesHeightTransfer.sized E.smoothHypersurfacesHeightTransfer.searchInProof_6 (arithmeticCondition_15 Arithmetic.BombieriLang.algebraicClosureInProof_3 z.compactness)⟩
-    (arithmeticPoints_2 primrecNatAdd isOpenCommMap (aevalElimMap isOpenCommMap) (inlInrPairIdentityMap E.smoothHypersurfacesHeightTransfer.searchInProof_5) Arithmetic.PointsImpl.towerCondition)
+    (arithmeticPoints_2 primrecNatAdd isOpenCommMap (aevalElimMap isOpenCommMap) (inlInrPairIdentityMap E.smoothHypersurfacesHeightTransfer.searchInProof_5) Arithmetic.ExplicitTowerBounds.towerCondition)
 
 end ProjectiveVarieties.EffectiveCaseImpl

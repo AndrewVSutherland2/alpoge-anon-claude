@@ -11,7 +11,7 @@ namespace ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory
 open RadialMetricAction
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {s : Sc} {n C₀ : ℕ}
-  (h : PowBoundAddBoundLamSqLeData s n C₀ p) {T : TowerConstantsImpl W n s.lam s.subringMembership} {j : ℕ} (hj : j < n) {q q' : ℕ} [NeZero q]
+  (h : PowBoundAddBoundLamSqLeData s n C₀ p) {T : DigitLevelRules W n s.lam s.subringMembership} {j : ℕ} (hj : j < n) {q q' : ℕ} [NeZero q]
   [NeZero q'] (hq : Real.log (Fintype.card (ZMod q)) ≤ s.J) {δ : ℝ} {yo : (MixedSampleSpace → ZMod q) → W.M.F}
   (hS : submoduleInProof_7 T j δ yo) (hP : PderivGtCondition T s j δ q' yo)
   (mulEqCard : ∀ Y : MixedSampleSpace → ZMod q', IsUniformLocal Y →

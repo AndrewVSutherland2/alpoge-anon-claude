@@ -199,7 +199,7 @@ theorem finrankPos_3 : CharZeroFamCondition → SubmoduleSubringCondition_2 → 
   have smImpl := fun D => ((hA.1 ι L S D).2.2.2.2.2.2.2 mvPolynomialMemP).1
   have dq := (hA.1 ι L 0 0).2.2.2.2.2.1
   obtain ⟨v, v1, v2, v3⟩ := ((hA.1 ι L S S).2.2.2.2.2.2.2 mvPolynomialMemP).2 H a fun i _ => hH i
-  have zilberPinkConjectureEqToL : ∀ {D f}, f ∈ W L ^ D → natDegreeBound v f ∈ W L ^ (D + 3 * S ^ 2) := fun h => sum_mem fun j _ =>
+  have argumentInProof_167 : ∀ {D f}, f ∈ W L ^ D → natDegreeBound v f ∈ W L ^ (D + 3 * S ^ 2) := fun h => sum_mem fun j _ =>
     mono hA (mul (v1 j) ((smImpl _ _ h).2 j)) (by nlinarith)
   obtain ⟨M, hM⟩ := (P.image fun p => |H a (pt p)|).bddAbove
   obtain ⟨R, hR⟩ := (P.image fun p => ∑ i, pt p i ^ 2).bddAbove
@@ -221,19 +221,19 @@ theorem finrankPos_3 : CharZeroFamCondition → SubmoduleSubringCondition_2 → 
           split_ifs with h <;> simp only [decide_eq_true_eq, not_le] at h <;> linarith⟩⟩) ne
   obtain ⟨s, hs⟩ : ∃ s, s = natDegreeBound v (G j) := ⟨_, rfl⟩
   simp only [← hs] at p3Impl
-  have s1 : s ∈ W L ^ (S + 3 * S ^ 2) := hs ▸ zilberPinkConjectureEqToL (g2 j)
+  have s1 : s ∈ W L ^ (S + 3 * S ^ 2) := hs ▸ argumentInProof_167 (g2 j)
   have n1 : ∀ l i, ackBound v s (G l) i ∈ W L ^ ((i + 1) * (7 * S ^ 2)) := fun l i => by
     induction i with
     | zero => exact mono hA (g2 l) (by omega)
     | succ i ih =>
-      exact sub_mem (mono hA (mul s1 (zilberPinkConjectureEqToL ih)) (by rw [add_one_mul (i + 1)]; omega))
-        (Submodule.smul_mem _ _ (mono hA (mul ih (zilberPinkConjectureEqToL s1)) (by rw [add_one_mul (i + 1)]; omega)))
+      exact sub_mem (mono hA (mul s1 (argumentInProof_167 ih)) (by rw [add_one_mul (i + 1)]; omega))
+        (Submodule.smul_mem _ _ (mono hA (mul ih (argumentInProof_167 s1)) (by rw [add_one_mul (i + 1)]; omega)))
   have b1Impl : ∀ k, grpOver v s G ε (R + 1) (κ + 2) k ∈ W L ^ 2 ^ S := by
     rintro (_ | ⟨k, l⟩)
     · exact sub_mem (coeffEqSupport hA _) (sum_mem fun i _ => mono hA (finrankEqSubmodule (isTranscendenceBasisEqTrdeg hA i) 2) (by omega))
     fin_cases k
     exacts [sub_mem (coeffEqSupport hA _) (mono hA (finrankEqSubmodule (g2 l) 2) (by omega)), sub_mem (Submodule.smul_mem _ _ (mono hA (finrankEqSubmodule s1 2)
-      (by omega))) (mono hA (finrankEqSubmodule (zilberPinkConjectureEqToL (g2 l)) 2) (by omega)), add_mem (Submodule.smul_mem _ _ (mono hA (n1 l _)
+      (by omega))) (mono hA (finrankEqSubmodule (argumentInProof_167 (g2 l)) 2) (by omega)), add_mem (Submodule.smul_mem _ _ (mono hA (n1 l _)
         ((connInProof_2 _ le_rfl).trans (by omega)))) (mono hA (finrankEqSubmodule s1 _) ((Nat.mul_le_mul (show _ ≤ 4 * S ^ 2 by omega)
           (show _ ≤ 4 * S by omega)).trans (le_trans (le_of_eq (by ring)) powMemAddSubmonoid)))]
   obtain ⟨η, e0, e1⟩ := (hE ι v fun j => (smImpl _ _ (v1 j)).1).2 _ _ (G j) (colIdentityMemValuationSubring.image pt) (fun k => (smImpl _ _ (b1Impl k)).1)
@@ -253,7 +253,7 @@ theorem finrankPos_3 : CharZeroFamCondition → SubmoduleSubringCondition_2 → 
         linarith [sq_pos_of_ne_zero h1]
       · exact add_pos_of_nonneg_of_pos (p3Impl p hp l).2 ((even_two_mul _).pow_pos h1))
   obtain ⟨Λ, l1, l2Impl⟩ := normLePow r1 (by linarith) κ.succ_pos
-  obtain ⟨⟨σ, k, analyticAtInProof⟩, -, BinaryPolynomialImpl, ⟨q1Impl, q2Impl⟩, q3Impl⟩ := hA.2.1 A (ℝ × Option (Fin 3 × Option μ) × ℝ) colIdentityMemValuationSubring
+  obtain ⟨⟨σ, k, analyticAtInProof⟩, -, argumentInProof_136, ⟨q1Impl, q2Impl⟩, q3Impl⟩ := hA.2.1 A (ℝ × Option (Fin 3 × Option μ) × ℝ) colIdentityMemValuationSubring
     ({1, -1} ×ˢ Finset.univ ×ˢ Λ) (fun p b => ∃ (x y : ι → ℝ) (θ : ℝ), grpOver v s G ε (R + 1) (κ + 2) b.2.1 x = η ∧
       natDegreeBound v (grpOver v s G ε (R + 1) (κ + 2) b.2.1) x ≠ 0 ∧ 0 ≤ b.2.2 ∧ |θ| ≤ 1 ∧ s y ≠ 0 ∧
       G j y - G j x + b.1 * b.2.2 = 0 ∧ (∀ g, subringInProof_5 g → natDegreeBound v g = 0 → g x = g (pt p) ∧ g y = g (pt p)) ∧
@@ -285,7 +285,7 @@ theorem finrankPos_3 : CharZeroFamCondition → SubmoduleSubringCondition_2 → 
         (Function.update H a (G j) i) - pull (some ∘ .inl) (Function.update H a (G j) i) +
           fun _ => if i = a then σ * analyticAtInProof else 0), (IdealIndRenameBindData.erase a).image (some ∘ .inl),
     fun q => (analyticAtInProof ^ (q.1 : ℕ) / (2 * C)) • (pull (some ∘ .inr) (ackBound v s (F q.2) q.1) * (fun z => z none) ^ (2 * (q.1 : ℕ))),
-    fun p o => o.elim (s (y p))⁻¹ (Sum.elim (x p) (y p)), BinaryPolynomialImpl, ⟨q1Impl.trans p1, p2.trans ((mul_le_mul_of_nonneg_left q2Impl
+    fun p o => o.elim (s (y p))⁻¹ (Sum.elim (x p) (y p)), argumentInProof_136, ⟨q1Impl.trans p1, p2.trans ((mul_le_mul_of_nonneg_left q2Impl
       (by positivity)).trans ((mul_assoc _ _ _).ge.trans (mul_le_mul_of_nonneg_right ?_ (by positivity))))⟩,
     ⟨(K.out hLeMaxRightIdentity_17).2.2.2.1 _ (by omega), ?_, fun p hp => ⟨?_, fun ξ hξ => ?_⟩⟩, ⟨?_, fun q => Submodule.smul_mem _ _
       (mono hA (mul (w1Impl _ _ (g1 q.2 ▸ n1 _ _)) (finrankEqSubmodule (isTranscendenceBasisEqTrdeg hA none) _)) (by have := connInProof_2 q.1 (by omega); omega)),

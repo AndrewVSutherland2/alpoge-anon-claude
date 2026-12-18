@@ -13,7 +13,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation
 
-open ArithmeticProofFramework ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 
 variable {𝔽 O : Type} [Field 𝔽] [CharZero 𝔽] [CommRing O] [IsDomain O] [Algebra O 𝔽] {M : FiniteMassSubmoduleSystem.{0} 𝔽}
   {P : Nat.Primes} {𝔓 : Ideal O} (B : PairCondition 𝔽 O M P 𝔓) {κ κ' : Type} [Fintype κ] [Fintype κ']
@@ -46,24 +46,24 @@ theorem artinLSeriesEq_12 (S : M.Sub κ) :
   obtain ⟨h1, h2⟩ := closedEqValueNonneg h (B.hGrpOverIdentity S).1
   exact ⟨h1, h2.trans (B.hGrpOverIdentity S).2⟩
 
-theorem directSumSubmodulesIdentity_26 (S : M.Sub κ) (S' : M.Sub κ') :
+theorem directSumIdentity_26 (S : M.Sub κ) (S' : M.Sub κ') :
     subInProof_180 B h (S.directSum S' : M.Sub (κ ⊕ κ')) = (subInProof_180 B h S).directSum (subInProof_180 B h S') := by
   show subInProof_104 h (B.grpOver (S.directSum S')) = (subInProof_104 h (B.grpOver S)).directSum (subInProof_104 h (B.grpOver S'))
   rw [B.subInProof_17]
-  exact directSumSubmodulesIdentity_23 h (B.hGrpOverIdentity S).1 (B.hGrpOverIdentity S').1
+  exact directSumIdentity_23 h (B.hGrpOverIdentity S).1 (B.hGrpOverIdentity S').1
 
-theorem comapSubmoduleEqIso (t : Matrix κ' κ O) (S : M.Sub κ) (S' : M.Sub κ') :
+theorem comapEqIso (t : Matrix κ' κ O) (S : M.Sub κ) (S' : M.Sub κ') :
     subInProof_180 B h (S ⊓ S'.comap (toF t)) = subInProof_180 B h S ⊓ B.iso κ (((B.iso κ').symm (subInProof_180 B h S')).comap t) := by
   show subInProof_104 h (B.grpOver (S ⊓ S'.comap (toF t))) =
     subInProof_104 h (B.grpOver S) ⊓ B.iso κ (((B.iso κ').symm (subInProof_104 h (B.grpOver S'))).comap t)
   have hC := (B.hGrpOverIdentity S).1.1
   have hC' := (B.hGrpOverIdentity S').1.1
   have sumBound : Λ.pow κ ≤ B.iso κ (((B.iso κ').symm (Λ.pow κ')).comap t) := by
-    rw [← OrderIso.symm_apply_le, ← SubmoduleSystem.Sub.comapSubmoduleIff, OrderIso.le_symm_apply]
+    rw [← OrderIso.symm_apply_le, ← SubmoduleSystem.Sub.comapIff, OrderIso.le_symm_apply]
     exact isoBound_2 B t
   simp only [subInProof_104]
   rw [B.grpOverIdentity, B.matrixInProof_312 _ t _ hC _ hC']
-  simp only [InfHomClass.map_inf, SubmoduleSystem.Sub.comapSubmoduleIdentity_3]
+  simp only [InfHomClass.map_inf, SubmoduleSystem.Sub.comapIdentity_3]
   apply le_antisymm
   · exact le_inf (le_inf inf_le_left (inf_le_right.trans inf_le_left))
       (le_inf (inf_le_left.trans sumBound) (inf_le_right.trans inf_le_right))
@@ -90,8 +90,8 @@ def _root_.ZeroFreeHalfPlane.Field.PairCondition.isTranscendenceBasisInProof (B 
     matrixInProof_271 := fun t => isoBound_2 B t
     grpOver := subInProof_180 B h
     hGrpOverIdentity := artinLSeriesEq_12 B h
-    subInProof_17 := directSumSubmodulesIdentity_26 B h
-    grpOverIdentity := comapSubmoduleEqIso B h
+    subInProof_17 := directSumIdentity_26 B h
+    grpOverIdentity := comapEqIso B h
     toLinearMapIdentity := isoLeToF B h }
 
 section Comp
@@ -107,13 +107,13 @@ include hφ in
 theorem artinLSeriesEq_16 (S : M.Sub κ) : B.T.IsPure (subInProof_140 B φ S) ∧ B.T.localRank (subInProof_140 B φ S) = FiniteMassSubmoduleSystem.rank S :=
   ⟨(B.hGrpOverIdentity _).1, (B.hGrpOverIdentity _).2.trans (hφ κ S)⟩
 
-theorem directSumSubmodulesIdentity_25 (S : M.Sub κ) (S' : M.Sub κ') :
+theorem directSumIdentity_25 (S : M.Sub κ) (S' : M.Sub κ') :
     subInProof_140 B φ (S.directSum S' : M.Sub (κ ⊕ κ')) = (subInProof_140 B φ S).directSum (subInProof_140 B φ S') := by
   show B.grpOver (φ.app _ (S.directSum S')) = (B.grpOver (φ.app κ S)).directSum (B.grpOver (φ.app κ' S'))
   rw [SubmoduleSystem.Hom.appIdentity_9]
   exact B.subInProof_17 _ _
 
-theorem comapSubmoduleEqIso_2 (t : Matrix κ' κ O) (S : M.Sub κ) (S' : M.Sub κ') :
+theorem comapEqIso_2 (t : Matrix κ' κ O) (S : M.Sub κ) (S' : M.Sub κ') :
     subInProof_140 B φ (S ⊓ S'.comap (toF t)) = subInProof_140 B φ S ⊓ B.iso κ (((B.iso κ').symm (subInProof_140 B φ S')).comap t) := by
   show B.grpOver (φ.app κ (S ⊓ S'.comap (toF t))) =
     B.grpOver (φ.app κ S) ⊓ B.iso κ (((B.iso κ').symm (B.grpOver (φ.app κ' S'))).comap t)
@@ -133,8 +133,8 @@ def _root_.ZeroFreeHalfPlane.Field.PairCondition.comp (B : PairCondition 𝔽 O 
   { B with
     grpOver := subInProof_140 B φ
     hGrpOverIdentity := artinLSeriesEq_16 B φ hφ
-    subInProof_17 := directSumSubmodulesIdentity_25 B φ
-    grpOverIdentity := comapSubmoduleEqIso_2 B φ
+    subInProof_17 := directSumIdentity_25 B φ
+    grpOverIdentity := comapEqIso_2 B φ
     toLinearMapIdentity := isoLeToF_2 B φ }
 
 variable (φ : M.toSubmoduleSystem.Hom M.toSubmoduleSystem) (hφ : FiniteMassSubmoduleSystem.SubAppCondition φ)

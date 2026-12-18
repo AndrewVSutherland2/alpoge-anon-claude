@@ -1,7 +1,7 @@
 import P.NumberFieldHouses.BinaryFormHouses.NumberFieldMvPolynomialCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 
 namespace NumberFieldInfinitePlaceCondition_15
@@ -94,4 +94,4 @@ theorem logBoundLeMaxLeft (hR : NumberFieldInfinitePlaceCondition) (hC : NumberF
     have e3Impl : logInProof_25 F = Real.log (3 * finrankExp F) := rfl
     linarith
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates

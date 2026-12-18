@@ -7,7 +7,7 @@ namespace PureShimuraBounds.SubgroupEqDivIffTheory.EvalSubmoduleCondition
 open PureShimura PureShimura.mvPolynomialInProof_2 Set Pointwise PureShimuraBounds.B.toLexInProof
 attribute [local instance] measureInProof_2
 
-theorem maxIdentity (lv : PureShimura.F.CanonicalHeightsImpl) (isHomogeneousIdentity : MatrixIsHomogeneousCondition) (fr : SubringAddSubgroupCondition) (evalEqOne : B.GaussianRealDistCondition) (finrankEqProd : B.SubgroupMemPtsCondition) : EtaleCoordinatesIsOpenCondition :=
+theorem maxIdentity (lv : PureShimura.F.MemCongruenceSubgroupIff) (isHomogeneousIdentity : MatrixIsHomogeneousCondition) (fr : SubringAddSubgroupCondition) (evalEqOne : B.GaussianRealDistCondition) (finrankEqProd : B.SubgroupMemPtsCondition) : EtaleCoordinatesIsOpenCondition :=
     fun D M s r θ ζ b₀ b C C' κ M0 M3Impl finsuppAntidiagIffDegree ge hb padicAlgCl_21 fs hC Γ ixImpl V comapIffValuation r' Θ δ d e K e0 fg _ co matrixInProof_23 => by
   classical
   have g1 : Γ ≤ D.subMembership 1 := fun γ g => subMembershipMembership lv (ixImpl.1 γ g)

@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.NeZeroCard
 public import P.ResidueBoxFamilies.RationalPointProperty.MinGt
@@ -290,15 +290,15 @@ theorem rLeCard_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData}
       have e0 : √(Fintype.card σ : ℝ) = 0 := by simp [Fintype.card_eq_zero]
       have a1 := CondSuccCondition.famZMod_2 θ q' s.isOpenMemTarget X hX; have a2 := hn2 X hX
       have a3 := s.isOpenMemTarget X hX
-      have hpi : (FamImpl.productSubmodules fun α => (cast (congrArg (NeZeroFamZModCellData w sc (q α)) (hstm α)) (ζ' α)).toFamImpl) =
-          FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl := congrArg FamImpl.productSubmodules (funext fun α => isEmptyElim α)
+      have hpi : (FamImpl.pi fun α => (cast (congrArg (NeZeroFamZModCellData w sc (q α)) (hstm α)) (ζ' α)).toFamImpl) =
+          FamImpl.pi fun α => (s.ζ α).toFamImpl := congrArg FamImpl.pi (funext fun α => isEmptyElim α)
       rw [hpi] at a2; rw [e0, mul_zero] at a1 a2 a3
       have hxy : (famZMod_2 θ q' s.y).Y X = s.y.Y X := by
         apply dist_le_zero.mp
         have t1 := dist_triangle ((famZMod_2 θ q' s.y).Y X)
-          ((famZMod_2 θ q' (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X) ((FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y X)
-        have t2 := dist_triangle ((famZMod_2 θ q' s.y).Y X) ((FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y X) (s.y.Y X)
-        rw [dist_comm ((FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y X)] at t2
+          ((famZMod_2 θ q' (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X) ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y X)
+        have t2 := dist_triangle ((famZMod_2 θ q' s.y).Y X) ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y X) (s.y.Y X)
+        rw [dist_comm ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y X)] at t2
         linarith
       rw [hxy]
       have hS1 : 0 ≤ Real.log S₁ := Real.log_nonneg (by linarith [hr.hPowBound_6])
@@ -340,11 +340,11 @@ theorem rLeCard_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData}
       (by nlinarith [mul_le_mul_of_nonneg_right hNNRealIdentity_6 hValueNonneg.le])
   · intro X hX
     have a1 := CondSuccCondition.famZMod_2 θ q' s.isOpenMemTarget X hX; have a2 := hn2 X hX
-    rw [show (FamImpl.productSubmodules fun α => (cast (congrArg (NeZeroFamZModCellData w sc (q α)) (hstm α)) (ζ' α)).toFamImpl) =
-      FamImpl.productSubmodules fun α => (ζ' α).toFamImpl from congrArg FamImpl.productSubmodules (funext fun α => castIdentity_14 (hstm α) (ζ' α))] at a2
+    rw [show (FamImpl.pi fun α => (cast (congrArg (NeZeroFamZModCellData w sc (q α)) (hstm α)) (ζ' α)).toFamImpl) =
+      FamImpl.pi fun α => (ζ' α).toFamImpl from congrArg FamImpl.pi (funext fun α => castIdentity_14 (hstm α) (ζ' α))] at a2
     have hsq : 0 ≤ √(Fintype.card σ : ℝ) := Real.sqrt_nonneg _
     have := dist_triangle ((famZMod_2 θ q' s.y).Y X)
-      ((famZMod_2 θ q' (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X) ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y X)
+      ((famZMod_2 θ q' (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X) ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y X)
     nlinarith [mul_le_mul_of_nonneg_right hRpowNonnegIdentity hsq]
   · intro δ hA
     have hp : ∀ α m μ, ofApply h η P α m μ ≤ 1 := by

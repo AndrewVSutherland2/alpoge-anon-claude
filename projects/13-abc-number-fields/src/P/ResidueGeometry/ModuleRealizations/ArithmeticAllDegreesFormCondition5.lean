@@ -232,7 +232,7 @@ def PrimeNeZeroCondition_72 : Prop := ∀ (p : ℕ) [Fact p.Prime] [NeZero p] (W
     ∃ ξ, ModFibreTransportBotData (backInProof c (S.gramEqDet (gam U) (m + 1))) ξ (weightInner p (gam U) (gam U)) lam
 def ArithmeticAllDegreesFormCondition_71 : Prop := PrimeNeZeroCondition_72 → PrimeNeZeroCondition_68
 
-theorem lamOdd_2 (lim : PrimeSubfieldCondition_2) (uniformMordellCountSharpEqRoot : PrimeMatrixCondition_8) (frame : PrimeMatrixCondition_7)
+theorem lamOdd_2 (lim : PrimeSubfieldCondition_2) (argumentInProof_166 : PrimeMatrixCondition_8) (frame : PrimeMatrixCondition_7)
     (congr : PrimeSubfieldCondition_6 fun X => SubmoduleSubfieldSubfieldCondition_2 X) (rangeBound_2 : PrimeSubfieldCondition_6 fun X => SubmoduleSubfieldSubfieldCondition_3 X)
     (orbit : ArithmeticAllDegreesFormCondition_15)
     (line : ArithmeticAllDegreesFormCondition_17) (supportEqAlgebraMap : LamSubfieldCondition) (rule : LamCondition_4) (transport : LamCondition_3)
@@ -243,13 +243,13 @@ theorem lamOdd_2 (lim : PrimeSubfieldCondition_2) (uniformMordellCountSharpEqRoo
   intro p _ _ W c D S U lam m hU hI ok
   have odd : p ≠ 2 := by have := S.seven_le; omega
   have lines : PrimeSubfieldCondition_6 fun X => Nonempty (LineRealZMODConditionIntRuleData X) := fun p _ m Ω κ X h =>
-    line lim uniformMordellCountSharpEqRoot frame p m Ω κ X h (orbit lim p m Ω κ X h (congr p m Ω κ X h)
+    line lim argumentInProof_166 frame p m Ω κ X h (orbit lim p m Ω κ X h (congr p m Ω κ X h)
         (rangeBound_2 p m Ω κ X h))
   have full : ∀ o, ∃ ξ, LamGamCondition S U lam o ξ := fun o => by
     obtain ⟨ξ, hξ⟩ := rule lim supportEqAlgebraMap lines p c.W' D S U lam o hU hI ok
     have ex := S.exact hU hI ok (o + 1)
     exact ⟨ξ, hξ, bGt lim p _ _ _ ξ _ o.succ_pos odd ex hξ.1
-        (transport uniformMordellCountSharpEqRoot frame p _ _ _ ξ _ o.succ_pos odd ex hξ.1)⟩
+        (transport argumentInProof_166 frame p _ _ _ ξ _ o.succ_pos odd ex hξ.1)⟩
   obtain ⟨ξ, hξ⟩ := full m
   have act : SubmoduleZModCondition_8 (S.gramEqDet (gam U) (m + 1)) ξ (weightInner p (gam U) (gam U)) :=
     action p c.W' D S U lam m hU hI ok full
@@ -258,7 +258,7 @@ theorem lamOdd_2 (lim : PrimeSubfieldCondition_2) (uniformMordellCountSharpEqRoo
   have rule' := (inc p W c _ _ ξ (weightInner p (gam U) (gam U))).1 hξ.1.1
   have act' : SubmoduleZModCondition_8 _ (fun Z w a => c.evalEqZero_2 (ξ Z w a)) _ := (inc p W c _ _ ξ _).2 act
   have tr : SubmoduleZModCondition_4 fun Z w a => c.evalEqZero_2 (ξ Z w a) :=
-      transport uniformMordellCountSharpEqRoot frame p _ _ _ _ _ m.succ_pos odd ex rule'
+      transport argumentInProof_166 frame p _ _ _ _ _ m.succ_pos odd ex rule'
   have fr := bGt lim p _ _ _ _ _ m.succ_pos odd ex rule' tr
   have isUnitComap : SubmoduleZModCondition_15 (fun Z w a => c.evalEqZero_2 (ξ Z w a)) _ :=
       aevalEqAlgebraMap lim p _ _ _ _ _ m.succ_pos odd ex rule' tr fr act'

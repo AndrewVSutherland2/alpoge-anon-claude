@@ -10,7 +10,7 @@ noncomputable section
 open MvPolynomial
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 open HahnSeries (single)
 open DecreasingByTerminationByTheory CoprimeSelfAddRightCoprimeOneRightTheory
 
@@ -448,4 +448,4 @@ theorem arithmeticGenus_4 : ArithmeticGenusCondition_16 := by
     fun C' hd hvImpl hn hOrderDistinct hc => coeffConditionCoeffConditionEq hs hF hP hg ht ρ C' hd hvImpl hn hOrderDistinct hc⟩,
     fun ν h1 hLe_124 hx j => strongInductionOnUnfold hb hF hP hg ht ν h1 hLe_124 hx j⟩
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

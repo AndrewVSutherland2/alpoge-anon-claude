@@ -8,10 +8,10 @@ open NumberField Module IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 theorem residueFieldHC : RegularModelCondition := by
-  intro c pl gp ge coeffIffRange zilberPinkConjectureEqToL ex F K _ _ _ _ g D j hg hj
+  intro c pl gp ge coeffIffRange argumentInProof_167 ex F K _ _ _ _ g D j hg hj
   obtain ⟨μ, Φ, τ, j', hΦ, hτ, hj', hE⟩ := ex F K g D j hj
   replace hE : D.InfinitePlaceFinitePlaceCondition j Φ τ j' := hE
   have := (coeffIffRange F K g D).1
@@ -24,7 +24,7 @@ theorem residueFieldHC : RegularModelCondition := by
     obtain ⟨f, hf, rfl⟩ := ((pl F K g j D.genusImpl.1 hj.1).1 x).1 hx
     exact ⟨f, hf, rfl⟩
   obtain ⟨C₀, h₀, e₀, -⟩ := c.model D.O F g C hg hC
-    (fun d hd => e ▸ hE.monicEqZero_3 c pl gp coeffIffRange zilberPinkConjectureEqToL hΦ hτ hj.1 hj' hd.1) fun h _ => by
+    (fun d hd => e ▸ hE.monicEqZero_3 c pl gp coeffIffRange argumentInProof_167 hΦ hτ hj.1 hj' hd.1) fun h _ => by
       obtain ⟨f, hf, e⟩ := off _ (Algebra.subset_adjoin ⟨h, rfl⟩)
       exact e ▸ hE.existsAlgebraMapRange coeffIffRange hf
   refine ⟨C₀, μ, Φ, h₀, oneGt_4 (F := F) c ge τ hτ C₀ h₀ ?_ ?_, hΦ, (e₀.trans e).symm⟩

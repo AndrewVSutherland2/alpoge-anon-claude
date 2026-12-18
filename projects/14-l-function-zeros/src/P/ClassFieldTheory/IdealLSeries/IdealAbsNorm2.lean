@@ -6,7 +6,7 @@ import P.ClassFieldTheory.IdealLSeries.MulEqExp
 import P.ClassFieldTheory.IdealLSeries.DifferentiableNeValuationIdentity
 import P.ClassFieldTheory.IdealLSeries.IffDeduction
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -40,8 +40,8 @@ theorem idealAbsNorm_11 (hhk : NumberFieldDifferentiableCondition) {c d : Number
         exact hpvImpl.trans (dvd_pow_self _ (by omega))
       rw [h v.asIdeal v.isMaximal hnot]
     · rfl
-  obtain ⟨castInProof_2, hasCompactSupportInProof_5, hCastDeduction, hCastDeduction_2⟩ := DeductionImpl.InfinitePlaceIsMaximalTheory.mulEqExp c T hT
-  obtain ⟨AdImpl, gam_3, hGamDeduction_2, hGamDeduction⟩ := DeductionImpl.InfinitePlaceIsMaximalTheory.mulEqExp d T hT
+  obtain ⟨castInProof_2, hasCompactSupportInProof_5, hCastDeduction, hCastDeduction_2⟩ := ClassFieldTheory.InfinitePlaceIsMaximalTheory.mulEqExp c T hT
+  obtain ⟨AdImpl, gam_3, hGamDeduction_2, hGamDeduction⟩ := ClassFieldTheory.InfinitePlaceIsMaximalTheory.mulEqExp d T hT
   have hS : (fun n : ℕ ↦ if ∀ ℓ ∈ T, ¬ ℓ ∣ n then c.heightOneSpectrumIcc n / (Real.log n : ℂ) else 0) =
       (fun n : ℕ ↦ if ∀ ℓ ∈ T, ¬ ℓ ∣ n then d.heightOneSpectrumIcc n / (Real.log n : ℂ) else 0) := by
     funext n
@@ -51,8 +51,8 @@ theorem idealAbsNorm_11 (hhk : NumberFieldDifferentiableCondition) {c d : Number
   have hCoeffMemL : ∀ s : ℂ, 1 < s.re → castInProof_2 s * c.lSeriesCoeff s = AdImpl s * d.lSeriesCoeff s := by
     intro s hs
     rw [hCastDeduction_2 s hs, hGamDeduction s hs, hS]
-  have hP : c.CharZeroSchemeCondition ↔ d.CharZeroSchemeCondition := DeductionImpl.InfinitePlaceIsMaximalTheory.iffDeduction hhk a ha h
-  obtain ⟨traceEqZero, hfc, hDeduction⟩ := DeductionImpl.InfinitePlaceIsMaximalTheory.differentiableNeValuationIdentity hhk c
+  have hP : c.CharZeroSchemeCondition ↔ d.CharZeroSchemeCondition := ClassFieldTheory.InfinitePlaceIsMaximalTheory.iffDeduction hhk a ha h
+  obtain ⟨traceEqZero, hfc, hDeduction⟩ := ClassFieldTheory.InfinitePlaceIsMaximalTheory.differentiableNeValuationIdentity hhk c
   classical
   refine ⟨traceEqZero, fun s ↦ AdImpl s * E s, fun s ↦ castInProof_2 s * g s, hfc, gam_3.mul hE, hasCompactSupportInProof_5.mul hg, hDeduction, ?_, ?_⟩
   · intro s hs
@@ -74,4 +74,4 @@ theorem idealAbsNorm_11 (hhk : NumberFieldDifferentiableCondition) {c d : Number
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

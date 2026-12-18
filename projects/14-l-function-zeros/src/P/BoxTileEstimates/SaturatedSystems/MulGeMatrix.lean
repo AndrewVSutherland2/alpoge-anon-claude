@@ -8,8 +8,8 @@ public import P.ResidueConePoints.GaloisConjugateShifts.AevalIdentityEqUniv
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
@@ -31,11 +31,11 @@ private theorem iEqJ_26 {g : TendstoFinsetSumCondition} {i j : ℕ} {μ : ℝ} (
 
 open Classical in
 private theorem rangeIndicatorEqIsSaturated_2 (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) {r : ℕ} (hr : 1 ≤ r) (l : Fin (r + 1)) (j : ℕ) (μ : ℝ) :
-    (10 * r : ℝ≥0) * rangeIndicator_3 g f r l j μ = IsSaturatedImpl.matrixInProof_55 r (rangeInProof_7 g f) l j μ := by
+    (10 * r : ℝ≥0) * rangeIndicator_3 g f r l j μ = ProfileConeEstimates.matrixInProof_55 r (rangeInProof_7 g f) l j μ := by
   have h10Impl : (10 * r : ℝ≥0) ≠ 0 := by
     have : (1 : ℝ≥0) ≤ r := by exact_mod_cast hr
     positivity
-  unfold rangeIndicator_3 IsSaturatedImpl.matrixInProof_55 rangeInProof_7
+  unfold rangeIndicator_3 ProfileConeEstimates.matrixInProof_55 rangeInProof_7
   by_cases hμ : ∃ i ∈ Finset.range g.K, μ ∈ g.tendstoGtElimDistinct i
   · obtain ⟨i₀, hi₀, hμ₀⟩ := hμ
     have hoff : ∀ i ∈ Finset.range g.K, i ≠ i₀ → μ ∉ g.tendstoGtElimDistinct i := fun i _ hNeInProof hValuePos_29 =>
@@ -60,7 +60,7 @@ private theorem rangeIndicatorEqIsSaturated_2 (g : TendstoFinsetSumCondition) (f
 
 open Classical in
 private theorem measurableConditionIsSaturated_2 (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) {r n : ℕ} (hfnImpl : ∀ i, f i ≤ n) (l : Fin (r + 1)) :
-    MeasurableCondition n (IsSaturatedImpl.matrixInProof_55 r (rangeInProof_7 g f) l) := by
+    MeasurableCondition n (ProfileConeEstimates.matrixInProof_55 r (rangeInProof_7 g f) l) := by
   have hmeas : Measurable (rangeInProof_7 g f) := by
     unfold rangeInProof_7
     refine Finset.measurable_sum _ fun i _ => ?_
@@ -77,15 +77,15 @@ private theorem measurableConditionIsSaturated_2 (g : TendstoFinsetSumCondition)
       rw [Finset.sum_eq_zero fun i hi => by rw [if_neg (hμ i hi)]]
       exact Nat.zero_le _
   refine ⟨fun j => ?_, ⟨(6 * r : ℝ≥0), fun j μ => ?_⟩, fun j μ => ?_, fun j hj => ?_⟩
-  · unfold IsSaturatedImpl.matrixInProof_55
+  · unfold ProfileConeEstimates.matrixInProof_55
     exact (measurable_from_nat (f := fun d : ℕ => if j < d then
       (((5 * r + (r - ((l : ℕ) + j)) - ((l : ℕ) + j + 1 - d) : ℕ) : ℝ≥0)) else 0)).comp hmeas
-  · unfold IsSaturatedImpl.matrixInProof_55
+  · unfold ProfileConeEstimates.matrixInProof_55
     split_ifs
     · have : (5 * r + (r - ((l : ℕ) + j)) - ((l : ℕ) + j + 1 - rangeInProof_7 g f μ) : ℕ) ≤ 6 * r := by omega
       exact_mod_cast this
     · exact zero_le'
-  · unfold IsSaturatedImpl.matrixInProof_55
+  · unfold ProfileConeEstimates.matrixInProof_55
     split_ifs with h1 h2
     · have : (5 * r + (r - ((l : ℕ) + (j + 1))) - ((l : ℕ) + (j + 1) + 1 - rangeInProof_7 g f μ) : ℕ) ≤
           5 * r + (r - ((l : ℕ) + j)) - ((l : ℕ) + j + 1 - rangeInProof_7 g f μ) := by omega
@@ -94,7 +94,7 @@ private theorem measurableConditionIsSaturated_2 (g : TendstoFinsetSumCondition)
     · exact zero_le'
     · exact le_rfl
   · funext μ
-    unfold IsSaturatedImpl.matrixInProof_55
+    unfold ProfileConeEstimates.matrixInProof_55
     rw [if_neg (by have := hle μ; omega)]
     rfl
 
@@ -103,7 +103,7 @@ private theorem measurableConditionRangeIndicator_3 (g : TendstoFinsetSumConditi
   have h10Impl : (10 * r : ℝ≥0) ≠ 0 := by
     have : (1 : ℝ≥0) ≤ r := by exact_mod_cast hr
     positivity
-  have heq : rangeIndicator_3 g f r l = fun j μ => (10 * r : ℝ≥0)⁻¹ * IsSaturatedImpl.matrixInProof_55 r (rangeInProof_7 g f) l j μ := by
+  have heq : rangeIndicator_3 g f r l = fun j μ => (10 * r : ℝ≥0)⁻¹ * ProfileConeEstimates.matrixInProof_55 r (rangeInProof_7 g f) l j μ := by
     funext j μ
     rw [← rangeIndicatorEqIsSaturated_2 g f hr l j μ, ← mul_assoc, inv_mul_cancel₀ h10Impl, one_mul]
   obtain ⟨h1, ⟨B, hB⟩, h3, h4⟩ := measurableConditionIsSaturated_2 g f hfnImpl l
@@ -111,7 +111,7 @@ private theorem measurableConditionRangeIndicator_3 (g : TendstoFinsetSumConditi
   refine ⟨fun j => (h1 j).const_mul _, ⟨(10 * r : ℝ≥0)⁻¹ * B, fun j μ => mul_le_mul_of_nonneg_left (hB j μ) zero_le'⟩,
     fun j μ => mul_le_mul_of_nonneg_left (h3 j μ) zero_le', fun j hj => ?_⟩
   funext μ
-  show (10 * r : ℝ≥0)⁻¹ * IsSaturatedImpl.matrixInProof_55 r (rangeInProof_7 g f) l j μ = 0
+  show (10 * r : ℝ≥0)⁻¹ * ProfileConeEstimates.matrixInProof_55 r (rangeInProof_7 g f) l j μ = 0
   rw [h4 j hj]
   simp
 
@@ -120,7 +120,7 @@ end zeroLe_6
 theorem mulGeMatrix_2 (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) {r n : ℕ} (hr : 1 ≤ r) (hfnImpl : ∀ i, f i ≤ n) (P : Nat.Primes)
     {E : MixedSampleSpace → Unit × Fin (r + 1) → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) :
     (10 * r : ℝ≥0) • ShiftedCoefficientFamilies.coreInProof_5 (w := w) P n (fun _ : Unit => fun l : Fin (r + 1) => rangeIndicator_3 g f r l) E (some 0) =
-      coreInProof_17 (w := w) n (IsSaturatedImpl.matrixInProof_55 r (rangeInProof_7 g f)) P E := by
+      coreInProof_17 (w := w) n (ProfileConeEstimates.matrixInProof_55 r (rangeInProof_7 g f)) P E := by
   unfold ShiftedCoefficientFamilies.coreInProof_5 coreInProof_17
   split_ifs with h7
   · have prodMulDistribHprod : ∀ u : Unit → (w.core P).W'.M.F, boxSum Finset.univ u = u () := by
@@ -149,4 +149,4 @@ theorem mulGeMatrix_2 (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) {r n : �
     exact rangeIndicatorEqIsSaturated_2 g f hr l j μ
   · simp
 
-end ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory
+end ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory

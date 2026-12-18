@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
 
 @[expose] public section
 
@@ -15,7 +15,7 @@ namespace IntegralPushTheory
 variable {Q : Type} [Fintype Q] [DecidableEq Q]
 
 def encodeBound (D : (weierstrassCurveSubmodule → Q) → ℚ) (Z : (weierstrassCurveSubmodule → Q) → ℤ) : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ :=
-  ![(2 : ℚ) • D, fun z => cutAndInteriorCoordinates Q z - 2 * D z - 2 * Z z, fun z => 2 * Z z]
+  ![(2 : ℚ) • D, fun z => cellIndicator Q z - 2 * D z - 2 * Z z, fun z => 2 * Z z]
 
 omit [DecidableEq Q] in
 theorem sumLeCard_13 {T : (weierstrassCurveSubmodule → Q) → ℚ} {t : ℝ} (h : ∀ z, |(T z : ℝ)| ≤ t) :
@@ -23,7 +23,7 @@ theorem sumLeCard_13 {T : (weierstrassCurveSubmodule → Q) → ℚ} {t : ℝ} (
   (sum_le_card_nsmul _ _ _ fun z _ => h z).trans (le_of_eq (by simp))
 
 theorem encodeBoundCard (hQ : 2 ≤ Fintype.card Q) {K : ℕ} {D : (weierstrassCurveSubmodule → Q) → ℚ} {Z : (weierstrassCurveSubmodule → Q) → ℤ}
-    (hE : ∀ z, |(cutAndInteriorCoordinates Q z : ℝ) / 2 - D z - Z z| ≤ 1 / (Fintype.card Q : ℝ) ^ 6)
+    (hE : ∀ z, |(cellIndicator Q z : ℝ) / 2 - D z - Z z| ≤ 1 / (Fintype.card Q : ℝ) ^ 6)
     (hD : ∀ z, |(D z : ℝ)| ≤ (Fintype.card Q : ℝ) ^ K) :
     ArithmeticCondition (encodeBound D Z) (1 / Fintype.card Q) ((Fintype.card Q : ℝ) ^ (K + 7)) := by
   have c2 : (2 : ℝ) ≤ Fintype.card Q := by exact_mod_cast hQ
@@ -35,8 +35,8 @@ theorem encodeBoundCard (hQ : 2 ≤ Fintype.card Q) {K : ℕ} {D : (weierstrassC
       2 ^ 3 * c ^ K ∧ |(encodeBound D Z 2 z : ℝ)| ≤ 2 ^ 3 * c ^ K := fun z => by
     cases abs_le.1 (hE z)
     cases abs_le.1 (hD z)
-    obtain ⟨w1Impl, w2Impl⟩ : 0 ≤ (cutAndInteriorCoordinates Q z : ℝ) ∧ (cutAndInteriorCoordinates Q z : ℝ) ≤ 1 := by
-      unfold cutAndInteriorCoordinates; split_ifs <;> norm_num
+    obtain ⟨w1Impl, w2Impl⟩ : 0 ≤ (cellIndicator Q z : ℝ) ∧ (cellIndicator Q z : ℝ) ≤ 1 := by
+      unfold cellIndicator; split_ifs <;> norm_num
     simp only [encodeBound, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons, Pi.smul_apply, smul_eq_mul]
     push_cast

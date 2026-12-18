@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -326,4 +326,4 @@ theorem hcardHcomp : ModelConditionCondition_43 := by
       ⟨hs'.1, hs'.2.1, fun η hη => ⟨hVsub (hs'.2.2 η hη).1, (hs'.2.2 η hη).2⟩⟩
     exact hvol.ne' (hFderivIdentity_25 isPreconnected_connectedComponentIn f hHsIdentity ⟨x0, hMemConnectedComponentInIdentity, hNeInProof⟩).2
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

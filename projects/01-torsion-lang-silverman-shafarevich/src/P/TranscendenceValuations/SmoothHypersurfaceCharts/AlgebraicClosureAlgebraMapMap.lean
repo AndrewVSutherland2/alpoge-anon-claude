@@ -80,7 +80,7 @@ theorem valuationIdentityEqAeval_2 (A : AbsoluteValueIsNonarchimedeanNatData E L
 
 omit [DecidableEq ι] in
 theorem lIdentity_23 {m : ℕ} (κ : ι → Λ) (h : Matrix ι ι L) (hb : FamElimInrDepNilData κ h) (x : (Fin m → ι) → L) (l : Fin m → Λ) (hx : ∀ I, x I ≠ 0 → κ ∘ I = l)
-    (I : Fin m → ι) (hI : arithmeticActionImpl h x I ≠ 0) : κ ∘ I = l := by
+    (I : Fin m → ι) (hI : tensorPowerMulVec h x I ≠ 0) : κ ∘ I = l := by
   obtain ⟨J, -, hJImpl⟩ := Finset.exists_ne_zero_of_sum_ne_zero hI
   rw [mul_ne_zero_iff, Finset.prod_ne_zero_iff] at hJImpl
   rw [← hx J hJImpl.2]
@@ -116,31 +116,31 @@ theorem sumIdentity_498 {m : ℕ} (κ : ι → Λ) (a : Λ → ℝ) (l : Fin m �
 theorem sMemEval (hA : MatrixArithmeticActionCondition) (hI : AddSubmonoidEuclideanSpaceCondition) (hF : MvPolynomialCharZeroCondition_4) [CharZero E] [IsAlgClosed L] (A : AbsoluteValueIsNonarchimedeanNatData E L) (g : A.P → Matrix ι ι L) (hg : DetCondition_3 A g)
     (κ : ι → Λ) (a : Λ → ℝ) (m : ℕ) (l : Fin m → Λ) (x : (Fin m → ι) → E) (hb : ∀ p, FamElimInrDepNilData κ (g p)) (hs : ∀ l, MatrixLinearIndependentCondition_2 A g {j | κ j = l} (a l))
     (hx : ∀ I, x I ≠ 0 → κ ∘ I = l) (Ω : Type) [Field Ω] [CharZero Ω] (ψ : E →+* Ω) (h : Matrix ι ι E) (d : ℕ) (n : ι → ℕ) (h1 : FamElimInrDepNilData κ h)
-    (h2 : h.det ≠ 0) (hd : 0 < d) (h3 : ∀ I, arithmeticActionImpl (h.map ψ) (ψ ∘ x) I ≠ 0 → ∑ i, n i ^ 2 ≤ d * ∑ s, n (I s))
+    (h2 : h.det ≠ 0) (hd : 0 < d) (h3 : ∀ I, tensorPowerMulVec (h.map ψ) (ψ ∘ x) I ≠ 0 → ∑ i, n i ^ 2 ≤ d * ∑ s, n (I s))
     (h4 : ∀ (k : Type) [Field k] (φ : Ω →+* k) (l : Matrix ι ι k), FamElimInrDepNilData κ l → FamElimInrDepNilData n l → l.det ≠ 0 →
-      ProjectiveVarietiesCondition_50 d n (arithmeticActionImpl l (φ ∘ lead d n (arithmeticActionImpl (h.map ψ) (ψ ∘ x))))) : aevalLeTotalDegree_2 A g x ≤ ∑ s, a (l s) := by
+      ProjectiveVarietiesCondition_50 d n (tensorPowerMulVec l (φ ∘ lead d n (tensorPowerMulVec (h.map ψ) (ψ ∘ x))))) : aevalLeTotalDegree_2 A g x ≤ ∑ s, a (l s) := by
   have hu : IsUnit h.det := isUnit_iff_ne_zero.2 h2
   have hi : h⁻¹.det ≠ 0 := (isUnit_nonsing_inv_det h hu).ne_zero
   rw [← ((hA E ι m d n h h x).2.2.2.2.1 Ω ψ).1] at h3 h4
-  have hl : lead d n (ψ ∘ arithmeticActionImpl h x) = ψ ∘ lead d n (arithmeticActionImpl h x) := by
+  have hl : lead d n (ψ ∘ tensorPowerMulVec h x) = ψ ∘ lead d n (tensorPowerMulVec h x) := by
     funext I
     simp only [lead, Function.comp_apply]
     split_ifs <;> simp
   obtain ⟨i, f, i0, f1, f2, f3Impl⟩ := hI Ω ι (Λ × ℕ) m d n (fun j => (κ j, n j)) _ (fun i j e => congrArg Prod.snd e)
     fun k _ φ l b => h4 k φ l (fun i j e => b i j fun e' => e (congrArg Prod.fst e')) fun i j e => b i j fun e' => e (congrArg Prod.snd e')
-  have key := hF E L ι A _ (detConditionGtMul A g hg h⁻¹ hi) Λ κ a m d i n (arithmeticActionImpl h x) f
+  have key := hF E L ι A _ (detConditionGtMul A g hg h⁻¹ hi) Λ κ a m d i n (tensorPowerMulVec h x) f
     (fun p => fromBlocksIdentity_2 κ _ _ (hb p) fun i j e => by rw [map_apply, fromBlocksIdentity_10 κ h h1 h2 i j e, map_zero])
     (fun l => valuationIdentityEqAeval_2 A g κ h⁻¹ hi (fromBlocksIdentity_10 κ h h1 h2) l _ (hs l)) hd i0 (fun I hI => h3 I ((_root_.map_ne_zero ψ).2 hI)) f1
     (fun e => f2 (by
-      have := comp_aeval_apply (lead d n (arithmeticActionImpl h x)) ψ.toRatAlgHom f
+      have := comp_aeval_apply (lead d n (tensorPowerMulVec h x)) ψ.toRatAlgHom f
       rw [e, map_zero] at this
       rw [hl]; exact this.symm))
     (fun k _ _ l y b1Impl b2Impl => f3Impl k l y fun i j e => by
       by_cases c : κ i = κ j
       · exact b2Impl i j fun c' => e (Prod.ext c c')
       · exact b1Impl i j c)
-  have ht : aevalLeTotalDegree_2 A (fun p => g p * h⁻¹.map (A.e p)) (arithmeticActionImpl h x) = aevalLeTotalDegree_2 A g x := by
-    have : ∀ p, arithmeticActionImpl (g p * h⁻¹.map (A.e p)) (A.e p ∘ arithmeticActionImpl h x) = arithmeticActionImpl (g p) (A.e p ∘ x) := fun p => by
+  have ht : aevalLeTotalDegree_2 A (fun p => g p * h⁻¹.map (A.e p)) (tensorPowerMulVec h x) = aevalLeTotalDegree_2 A g x := by
+    have : ∀ p, tensorPowerMulVec (g p * h⁻¹.map (A.e p)) (A.e p ∘ tensorPowerMulVec h x) = tensorPowerMulVec (g p) (A.e p ∘ x) := fun p => by
       rw [((hA E ι m d n h h x).2.2.2.2.1 L (A.e p)).1, ← (hA L ι m d n _ _ _).1, Matrix.mul_assoc, ← Matrix.map_mul, nonsing_inv_mul _ hu,
         Matrix.map_one _ (map_zero _) (map_one _), Matrix.mul_one]
     simp only [aevalLeTotalDegree_2, this]

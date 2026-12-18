@@ -1,8 +1,8 @@
 import Mathlib
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -40,6 +40,6 @@ theorem isOpenIsOpenLtEq_2 {F G : ℂ → ℂ} {σ : ℝ}
   have logHeightLeFinrank : F =ᶠ[nhds z₀] G := Filter.eventually_of_mem (hopen.mem_nhds hLeMaxRightIdentity_41) (fun w hw => h w hw)
   exact (hF.analyticOnNhd hU).eqOn_of_preconnected_of_eventuallyEq (hG.analyticOnNhd hU) hconn hByIdentity_208 logHeightLeFinrank hs
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

@@ -59,7 +59,7 @@ private lemma finitePlaceIsUnramifiedIn [IsGalois F E] :
   rw [Function.mem_mulSupport, ← FinitePlace.norm_embedding_eq, RingOfIntegers.coe_eq_algebraMap]
   exact ((FinitePlace.norm_lt_one_iff_mem _ _ t).2 htwImpl).ne
 
-private lemma finrankBound_96 (hA : CurvesImpl.NumberFieldFinitePlaceCondition_19) {N : ℕ} (hN : 0 < N) :
+private lemma finrankBound_96 (hA : SuperellipticBounds.NumberFieldFinitePlaceCondition_19) {N : ℕ} (hN : 0 < N) :
     finrank F E * primeSum {w : FinitePlace F | w (N : F) ≠ 1} ≤ finrank ℚ E * log N := by
   have hNF : (N : F) ≠ 0 := by exact_mod_cast hN.ne'
   have intermediateFieldInProof_132 : (N : E) ≠ 0 := by exact_mod_cast hN.ne'

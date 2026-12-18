@@ -6,7 +6,7 @@ public import P.ResidueConePoints.TransvectionCones.DistLePow2
 public import P.ResidueConePoints.TransvectionCones.SubmoduleMatrixLePow
 public import P.ResidueConePoints.TransvectionCones.AddGtZMod
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.TacticTraceDivisibilityY
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 
 @[expose] public section
 

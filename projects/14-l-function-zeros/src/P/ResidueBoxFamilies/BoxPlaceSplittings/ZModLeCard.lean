@@ -81,11 +81,11 @@ theorem zModLeCard_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
     (v : FamImpl w (∀ α, ZMod (q α))) (hvImpl : AlgebraMapCondition_2 sc p v lo U δ)
     (submoduleZMod_125 : ∀ X : MixedSampleSpace → ∀ α, ZMod (q α), IsUniformLocal X → radius (v.Y X) ≤ sc.T ^ (1 / 2 : ℝ))
     {rpowLeRpowOfExponentLe_3 : ∀ α, NeZeroFamZModCellData w sc (D α) (p' α)} (rpowLeRpowOfExponentLe_2 : ∀ α, NeZeroSubmoduleZModData (rpowLeRpowOfExponentLe_3 α))
-    (hle : Le zMod_2 v (FamImpl.productSubmodules fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl) (δ' * √(Fintype.card σ))) (hmodImpl : distLeAdd v S Λ e₀)
+    (hle : Le zMod_2 v (FamImpl.pi fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl) (δ' * √(Fintype.card σ))) (hmodImpl : distLeAdd v S Λ e₀)
     {finiteIndexInProof_22 : ∀ α, NeZeroFamZModCellData w sc (q' α) (p α)} (rpowLeRpowOfExponentLe : ∀ α, NeZeroSubmoduleZModData (finiteIndexInProof_22 α)) :
     AlgebraMapCondition_2 sc p (restrictImpl 1 q' v) lo (U - 10 * Real.log sc.T) (δ + artinLSeries_4 sc) ∧
       ∀ X : MixedSampleSpace → ∀ α, ZMod (q' α), IsUniformLocal X →
-        dist ((restrictImpl 1 q' v).Y X) ((FamImpl.productSubmodules fun α => (finiteIndexInProof_22 α).toFamImpl).Y X) ^ 2 ≤
+        dist ((restrictImpl 1 q' v).Y X) ((FamImpl.pi fun α => (finiteIndexInProof_22 α).toFamImpl).Y X) ^ 2 ≤
           (√(∑ α, rangeIoi sc.n (p' α) (p' α)) +
               ((δ' + artinLSeries_4 sc) * √(Fintype.card σ) + e₀ +
                 Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S)) ^ 2 -
@@ -131,7 +131,7 @@ theorem zModLeCard_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
   have hXs := (iffCardSubmoduleIndep (E := fun α o => X o α)).1 hX
   have mZ : ∀ α, (finiteIndexInProof_22 α).Y (fun o => X o α) ∈ submoduleMatrix_14 w.A (fun o => X o α) :=
     fun α => ⟨(finiteIndexInProof_22 α).toFamImpl.fix _ (hXs.1 α), (finiteIndexInProof_22 α).toFamImpl.mean _ (hXs.1 α)⟩
-  have hZ2 : radius ((FamImpl.productSubmodules fun α => (finiteIndexInProof_22 α).toFamImpl).Y X) ^ 2 = ∑ α, radius ((finiteIndexInProof_22 α).Y fun o => X o α) ^ 2 := by
+  have hZ2 : radius ((FamImpl.pi fun α => (finiteIndexInProof_22 α).toFamImpl).Y X) ^ 2 = ∑ α, radius ((finiteIndexInProof_22 α).Y fun o => X o α) ^ 2 := by
     rw [← matrixEqPow]
     simp only [← matrixEqPow]
     exact InvLeInvMulLtMulTheory.matrixIdentity_82 hXs.2 mZ mZ
@@ -139,7 +139,7 @@ theorem zModLeCard_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
     have h := (rpowLeRpowOfExponentLe α).powEqFinrank _ (hXs.1 α)
     rw [abs_le] at h
     linarith [h.2]
-  have hZImpl : radius ((FamImpl.productSubmodules fun α => (finiteIndexInProof_22 α).toFamImpl).Y X) ^ 2 ≤
+  have hZImpl : radius ((FamImpl.pi fun α => (finiteIndexInProof_22 α).toFamImpl).Y X) ^ 2 ≤
       ∑ α, rangeIoi sc.n (p α) (p α) + Fintype.card σ * (1 / sc.T) := by
     rw [hZ2]
     refine (Finset.sum_le_sum fun α _ => hValLt α).trans (le_of_eq ?_)
@@ -151,7 +151,7 @@ theorem zModLeCard_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
       artinLSeries_4 sc ^ 2 / 4 * Fintype.card σ := by
     have := mul_le_mul_of_nonneg_right hSumMemPowerset inlInr
     linarith
-  have hd := RadialMetricAction.integrableOnEqIoi ((restrictImpl 1 q' v).Y X) ((FamImpl.productSubmodules fun α => (finiteIndexInProof_22 α).toFamImpl).Y X)
+  have hd := RadialMetricAction.integrableOnEqIoi ((restrictImpl 1 q' v).Y X) ((FamImpl.pi fun α => (finiteIndexInProof_22 α).toFamImpl).Y X)
   have ha0 := valueNonneg ((restrictImpl 1 q' v).Y X)
   set a := radius ((restrictImpl 1 q' v).Y X) with ha
   set A' := √(∑ α, rangeIoi sc.n (p' α) (p' α)) with hA'

@@ -165,7 +165,7 @@ theorem ncardCard_2 (fx : subgroupRingAut) (hM : F.ModelInProof Y θ 𝒯) {b δ
   have e := Fintype.equivFin κ
   generalize Fintype.card κ = n at e hn ⊢
   have sY : ∀ W, affineHeightIdeal Y θ V W → W ⊆ Y := fun W h τ t => (hV.le (h.1.2 t)).1
-  choose! q q1Impl q2Impl q3Impl using fun W (h : affineHeightIdeal Y θ V W) => coneImpl fx hM e h.1.1
+  choose! q q1Impl q2Impl q3Impl using fun W (h : affineHeightIdeal Y θ V W) => exists_isPrime_vanishingIdeal fx hM e h.1.1
   have one : ∀ {d p} G, G ∉ p → G.totalDegree ≤ d → 1 ≤ d → (∀ W, affineHeightIdeal Y θ V W → p < q W → G ∈ q W) →
       ∃ Fs : Finset (MvPolynomial (Fin n) ℂ), Fs.card ≤ d ∧ (∀ F ∈ Fs, ModularOptimalSubvarieties.subringInProof_3 ((⊤ : IntermediateField ℚ ℂ) : Set ℂ) d
         Finset.univ F ∧ F ∉ p) ∧ ∀ r ∈ q '' {W | affineHeightIdeal Y θ V W}, p < r → ∃ F ∈ Fs, F ∈ r := fun {d p} G a1 a2 a3 a4Impl =>

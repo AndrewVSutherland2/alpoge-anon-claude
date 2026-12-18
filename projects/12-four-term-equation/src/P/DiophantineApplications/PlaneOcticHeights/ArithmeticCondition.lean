@@ -27,7 +27,7 @@ def ArithmeticPlaneOcticCondition_5 : Prop := PlaneOcticParametrization → Char
 def PrimeCharPCondition : Prop := ∀ (F : Type) [Field F] [CharZero F],
   {u : Fin 4 → F | u 3 = -32 ∧ ∑ i, u i = 0 ∧ planeOctic u = 0 ∧ u ∉ octicParam '' ellipticAffinePoints F}.Finite
 
-def AbcRelativeFixedDegreeCondition : Prop := PlaneOcticParametrization → OcticParamBirational → PrimeCharPCondition
+def FiniteUnparametrizedOfParam : Prop := PlaneOcticParametrization → OcticParamBirational → PrimeCharPCondition
 
 def ArithmeticPlaneOcticCondition_6 : Prop := UnivGcdCondition → BoxConditionCondition_2 → SevenFullHeightBound
 

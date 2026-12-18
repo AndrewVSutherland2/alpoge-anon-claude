@@ -195,7 +195,7 @@ theorem cardLeMatrix_9 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : Ultrafi
       exact_mod_cast h
     have h3 : 0 ≤ 8 * √(sc.n : ℝ) := by positivity
     exact (mul_le_mul_of_nonneg_left (h1.trans h2) h3).trans realInProof_45
-  have key := InftyHsuppTheory.cardLeMatrix_11 (w.sys P naturalInProof_35) w.fueterPolyaConjectureStatement (n := sc.n) (a := fun π => st (e.up π))
+  have key := InftyHsuppTheory.cardLeMatrix_11 (w.sys P naturalInProof_35) w.window_spec (n := sc.n) (a := fun π => st (e.up π))
     (c := fun π => st (e.lo π)) (d := fun i => st (e (Sum.inr i))) (fun π => hst _) (fun π => hst _)
     (fun i => hst _) (fun π m μ _ => ⟨(hplImpl π m μ).1, (hplImpl π m μ).2.1⟩) (fun π m μ => (hplImpl π m μ).2.2.1)
     (fun i m μ => hle _ m μ)
@@ -207,9 +207,9 @@ theorem cardLeMatrix_9 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : Ultrafi
     (σ := σ') (by rw [← NNReal.coe_le_coe, hSubringMembershipIdentity]; exact realInProof_65) (by rw [hToNNRealEqCoeToNNReal_3]; exact hp) zc
     hz' hzi' s hs hhs
   have hg : ∀ α, cardEqT (P : ℕ) sc.n (st α) (st α) = rangeIoi sc.n (st α) (st α) :=
-    fun α => coneEqRangeIoi_2 w.fueterPolyaConjectureStatement hSys (hSupportGt α) (hSupportGt α)
+    fun α => coneEqRangeIoi_2 w.window_spec hSys (hSupportGt α) (hSupportGt α)
   have hm : ∀ α, ZeroFreeHalfPlane.Cone.eNNRealLeMetric (P : ℕ) sc.n (st α) = rangeIoi_2 sc.n (st α) :=
-    fun α => coneEqRangeIoi_3 w.fueterPolyaConjectureStatement hSys (hSupportGt α)
+    fun α => coneEqRangeIoi_3 w.window_spec hSys (hSupportGt α)
   have transvectionInProof_6 : ∑ π, artinLSeries_11 (P : ℕ) sc.n (st (e.up π)) (st (e.lo π)) +
       ∑ i, cardEqT (P : ℕ) sc.n (st (e (Sum.inr i))) (st (e (Sum.inr i))) = rangeIoi_4 sc.n st := by
     unfold rangeIoi_4 artinLSeries_11

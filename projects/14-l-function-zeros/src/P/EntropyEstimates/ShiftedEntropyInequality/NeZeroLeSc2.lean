@@ -131,7 +131,7 @@ theorem addLeLog_32 {Θ T G N : ℝ} (hΘ : 100 ≤ Θ) (hT : Θ ^ 40 ≤ T) (hI
 theorem famProductSubmodules_6 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} {Q : Fin (m + 1) → ℕ} [∀ i, NeZero (Q i)]
     {a : matrixInProof_2 κ m → ℕ → ℝ → ℝ≥0} (J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (a α)) {Θ : ℝ} (hΘ : 100 ≤ Θ)
     (hT : Θ ^ 40 ≤ sc.T) (hκ : (κ : ℝ) ≤ Θ) (hm : (m : ℝ) ≤ Θ) (B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (hB : IsUniformLocal B) :
-    w.IsHomogeneousSubalgebraCondition ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) (sc.G ^ 2) (sc.G ^ 2) (ResidueFamilyEstimates.oneInProof sc 4) := by
+    w.IsHomogeneousSubalgebraCondition ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) (sc.G ^ 2) (sc.G ^ 2) (ResidueFamilyEstimates.oneInProof sc 4) := by
   classical
   have hBc := (iffCardSubmoduleIndep (E := fun α ω => B ω α)).1 hB
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
@@ -184,7 +184,7 @@ theorem famProductSubmodules_6 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc :
       exact ⟨y, hy, hd.trans (sc.addLeLog.trans_eq (one_div _))⟩)
     (by simp only [NNReal.coe_one]; exact hΛ)
   simp only [NNReal.coe_one] at hx
-  have hpi : (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B =
+  have hpi : (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B =
       boxSum Finset.univ fun α => (1 : ℝ≥0) • (J α).Y fun o => B o α := by
     simp only [one_smul]; rfl
   rw [hpi]
@@ -202,8 +202,8 @@ theorem neZeroLeSc (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, �
     ∀ J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl hMap α),
     ∀ B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q', IsUniformLocal B →
       (∃ R Bd e : ℝ, w.IsHomogeneousSubalgebraCondition ((famInProof_10 (κ := κ) ϖ R' K).Y B) R Bd e ∧ R ≤ sc.G ^ 64 ∧ Bd ≤ sc.G ^ 64 ∧ e ≤ ResidueFamilyEstimates.oneInProof sc 4) ∧
-      (∃ R Bd e : ℝ, w.IsHomogeneousSubalgebraCondition ((FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) R Bd e ∧ R ≤ sc.G ^ 2 ∧ Bd ≤ sc.G ^ 2 ∧ e ≤ ResidueFamilyEstimates.oneInProof sc 4) ∧
-      radius ((famInProof_10 (κ := κ) ϖ R' K).Y B) ≤ Θ ^ C ∧ radius ((FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ≤ Θ ^ C := by
+      (∃ R Bd e : ℝ, w.IsHomogeneousSubalgebraCondition ((FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) R Bd e ∧ R ≤ sc.G ^ 2 ∧ Bd ≤ sc.G ^ 2 ∧ e ≤ ResidueFamilyEstimates.oneInProof sc 4) ∧
+      radius ((famInProof_10 (κ := κ) ϖ R' K).Y B) ≤ Θ ^ C ∧ radius ((FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ≤ Θ ^ C := by
   obtain ⟨ofRealIdentity, hcx⟩ := InvLeCommSqrtEqRpowTheory.existsNeZeroLog_16
   refine ⟨6, ofRealIdentity + 42, ?_⟩
   intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS R' hR1 hR2Impl sc' hEImpl hω hT hG hn Q' _ hQ hLogLePow_12 K J' B hB

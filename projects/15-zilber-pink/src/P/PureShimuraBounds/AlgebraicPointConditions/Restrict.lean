@@ -89,9 +89,9 @@ theorem dimGt_2 (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Impl : 
     {c₀ : κ} (h : ∀ t ∈ ball (0 : ℂ) 1, y t ∈ W ∧ θ (y t) c₀ ≠ 0) :
     MvPolynomialMetricCondition (SiegelModularVarieties.F.dim D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) W) fun t => SiegelModularVarieties.F.totalDegreeEqAeval θ c₀ (y t) := fun j => by
   have h0 : ∃ τ ∈ W, θ τ c₀ ≠ 0 := ⟨_, h 0 (mem_ball_self one_pos)⟩
-  have zilberPinkConjectureEqToL := (kroneckerMapEqTrace _ _ _ _ _ B.model).2 W c₀ uniformPointsIffValuationSubring h0
+  have argumentInProof_167 := (kroneckerMapEqTrace _ _ _ _ _ B.model).2 W c₀ uniformPointsIffValuationSubring h0
   have pr := (((k2Impl _ _ _ _ _ B.model).2 c₀).1 W uniformPointsIffValuationSubring h0).1
-  generalize SiegelModularVarieties.F.dim D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) W = d at j zilberPinkConjectureEqToL
+  generalize SiegelModularVarieties.F.dim D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) W = d at j argumentInProof_167
   by_contra e
   have : d + 1 ≤ SiegelModularVarieties.F.mulEqSum (SiegelModularVarieties.F.existsDifferentiableOnMetric θ c₀ W) := by
     refine ((k1Impl _ _ pr).1 _).2 ⟨j, fun R a => by_contra fun b => e ⟨R, b, fun t ht => ?_⟩⟩

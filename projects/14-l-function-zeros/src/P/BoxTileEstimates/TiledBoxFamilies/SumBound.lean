@@ -27,7 +27,7 @@ open ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory in
 theorem sumBound_82 {ι Γ : Type} [Fintype ι] [DecidableEq ι] [Fintype Γ] (Λ : ι → MixedSampleSpace → Γ) (h : ∀ i, Loc (Λ i)) :
     H (fun o i => Λ i o) ≤ ∑ i, H (Λ i) := by
   classical
-  have hF : Loc (fun o i => Λ i o) := Loc.productSubmodules h
+  have hF : Loc (fun o i => Λ i o) := Loc.pi h
   let M : Finset ι → MixedSampleSpace → ι → Option Γ := fun s o i => if i ∈ s then some (Λ i o) else none
   have hM : ∀ s, Loc (M s) := fun s =>
     Loc.comp hF (fun x i => if i ∈ s then some (x i) else none)

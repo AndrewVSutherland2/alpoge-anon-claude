@@ -4,7 +4,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.SeventhPowerLevelAndComple
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers.InvMemClassProdEqMulTheory
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial IntermediateField
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F]
 

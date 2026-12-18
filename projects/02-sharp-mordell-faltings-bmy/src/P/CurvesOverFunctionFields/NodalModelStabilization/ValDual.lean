@@ -8,7 +8,7 @@ theorem valDual (h1 : BirationalLiftConditionCondition) (h2 : GroundCoreConditio
     (memComplSingletonIff_6 : GroundCondition_12) (memComplSingletonIff : GroundCondition_8) (h21 : GroundCondition_28) (memComplSingletonIff_2 : GroundCondition_26) (h23 : GroundCondition_6) (zModCastHom_3 : CanonConditionSpanConditionCondition)
     (memComplSingletonIff_5 : GroundCountCondition) (memComplSingletonIff_7 : GroundCountCondition_2) (memComplSingletonIff_3 : CountCondition_2) (pointsInProof_14 : LiftCountCondition) (pointsInProof_17 : CountGroundCondition_3) (hPowBound_74 : CountGroundCondition_2)
     (h31 : ArithmeticAbelianHeightsCondition_19) (h32 : GroundCondition_29) (famCondition_2 : GroundCondition_11) (ltTransPolynomialIdentityLt : GroundCondition_10) (dualCondition_5 : GroundCondition_22) (pointsInProof_13 : GroundCondition_31)
-    (pointsInProof_16 : CountGroundCondition) (G : GroundImpl) (K : ValuationSubringOverCondition_2) (W : SpaceContinuousOnCondition) :
+    (pointsInProof_16 : CountGroundCondition) (G : ReductionFoundations) (K : ValuationSubringOverCondition_2) (W : SpaceContinuousOnCondition) :
     SkelGaussSumVertexParData ∧ TopIdentityCondition ∧ (MvPolynomialIsPreconnectedCondition → GenusConditionEtaleCoordinates_2 → GenusConditionEtaleCoordinates) :=
   have starIdentity_2 := h1 G K W
   have ac := h5 G K (h2 G K) (h4 G K starIdentity_2 (h3 G K W))

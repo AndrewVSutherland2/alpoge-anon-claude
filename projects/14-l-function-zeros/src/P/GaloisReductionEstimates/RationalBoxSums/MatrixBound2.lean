@@ -4,7 +4,7 @@ public import P.ResidueConePoints.ProfileSpans.SqrtBound
 public import P.ResidueConePoints.ProfileSpans.ValuePos
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsCenteredEquivariant
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistBound
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MoveMulUnionComm
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
@@ -18,7 +18,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.matrixInProof_102
+namespace ArtinLSeries.ProductFamilyEstimates.matrixInProof_102
 
 open ZeroFreeHalfPlane ZeroFreeHalfPlane.Cone ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0
 
@@ -156,4 +156,4 @@ theorem matrixBound_187 {s : ℕ → ℝ → ℝ≥0} (hs : MeasurableCondition 
   rw [hsplit]
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.matrixInProof_102
+end ArtinLSeries.ProductFamilyEstimates.matrixInProof_102

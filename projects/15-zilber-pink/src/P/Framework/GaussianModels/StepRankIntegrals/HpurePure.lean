@@ -77,7 +77,7 @@ theorem tendstoGt_18 : Tendsto (relGrpOver_10 D v S) atTop
   unfold relGrpOver_10
   refine tendsto_finset_sum _ fun i _ => ?_
   refine (ClosedSubmoduleSystem.tendstoGtRel_2 (D.grpOverPrimes_2.pure _).1.1 ((D.R.T.C ρ).sup_mem (D.grpOverPrimes_2.pure _).1.1
-    (scalarColumnImageMembership _ hSSIdentityMem))).congr fun φ => relIdentity_112 φ _ _
+    (columnImageMembership _ hSSIdentityMem))).congr fun φ => relIdentity_112 φ _ _
 include hx h in
 theorem relBound_58 (hValuePos_4 : 0 ≤ ϑ) (t : ℝ) :
     D.R.T.rel ((isUnitGtElim (linearIndependentEqInl x b v (Real.exp t) ϑ).v fun i =>
@@ -90,10 +90,10 @@ theorem relBound_58 (hValuePos_4 : 0 ≤ ϑ) (t : ℝ) :
     D.R.T.scale (Real.exp t * b j) (D.R.U ((x j).dilate (Real.exp t))) with hA₁
   set A₂ := isUnitGtElim v fun i : Fin n => D.R.T.scale (ϑ * ((i : ℕ) + 1)) D.R.T.o with hA₂
   set L := low (D.grpOverPrimes_2.grpOver (S 0)) (fun i : Fin n => columnImage (fun j => v j i) D.R.T.o) ϑ
-  have hAtomBoundIdentity : A₂ ≤ D.R.T.o.pow ρ := atomBound fun i => (scalarColumnImageBound _ _).trans
+  have hAtomBoundIdentity : A₂ ≤ D.R.T.o.pow ρ := atomBound fun i => (columnImageBound _ _).trans
     ((ClosedSubmoduleSystem.univIdentitySupIdentityEq _ ho).symm.le.trans (D.R.T.scale_le _ (by positivity) _ ClosedSubmoduleSystem.hSSIdentityMem))
   have hAtomBoundIdentity_2 : A₂ ≤ L := atomBound fun i => by
-    rw [← scalarColumnImageIdentity_2 _ _ ho]
+    rw [← columnImageIdentity_2 _ _ ho]
     exact le_sup_of_le_left (le_sup_of_le_right (Finset.le_sup_of_le (Finset.mem_univ i) le_rfl))
   calc _ = D.R.T.rel ((A₁ ⊔ A₂) ⊓ D.R.T.o.pow ρ) L := by
         congr 2
@@ -117,9 +117,9 @@ theorem relBound_58 (hValuePos_4 : 0 ≤ ϑ) (t : ℝ) :
             (D.grpOverPrimes_2.grpOver.monotone ?_)
           rw [h.zero]
           simpa [Matrix.one_apply] using
-            scalarColumnImageBound_2 (1 : Matrix ρ ρ ℚ) (fun j => (Z.F (x j)).step (b j)) j
+            columnImageBound_2 (1 : Matrix ρ ρ ℚ) (fun j => (Z.F (x j)).step (b j)) j
         · rw [ClosedSubmoduleSystem.nIdentity, ClosedSubmoduleSystem.univIdentitySupIdentityEq _ ho]
-          exact scalarColumnImageBound _ _)
+          exact columnImageBound _ _)
 include hx h hValuePos_4 hℓ in
 theorem eNNRealBound_34 (t : ℝ) : relGrpOver_10 D v S ϑ ≤
     ENNReal.ofReal (Z.J (linearIndependentEqInl x b v (Real.exp t) ϑ) - Z.Δ ℓ (linearIndependentEqInl x b v (Real.exp t) ϑ)) +
@@ -130,7 +130,7 @@ theorem eNNRealBound_34 (t : ℝ) : relGrpOver_10 D v S ϑ ≤
   have hEqInProof_34 : ∀ k, D.R.T.IsPure (D.grpOverPrimes_2.grpOver (S k)) := fun k => (D.grpOverPrimes_2.pure _).1
   have hAddBound_24 : ∀ i : Fin n, columnImage (fun j => v j i) D.R.T.o ≤ D.grpOverPrimes_2.grpOver (S (i + 1)) := fun i => by
     rw [← nIdentity D.R.T.o, ← D.grpOverPrimes_2.subIdentity_2 Z.rep.mass]
-    exact (grpOverBound_6 D.grpOverPrimes_2 _ _).trans (D.grpOverPrimes_2.grpOver.monotone (h.scalarColumnImageLeAdd i))
+    exact (grpOverBound_6 D.grpOverPrimes_2 _ _).trans (D.grpOverPrimes_2.grpOver.monotone (h.columnImageLeAdd i))
   have hB' : ∀ k ≤ n, D.R.T.scale (ϑ * k) (D.grpOverPrimes_2.grpOver (S k)) ≤ B ⊓ D.R.T.o.pow ρ := fun k hk => by
     have hk₀ : (0 : ℝ) ≤ ϑ * k := by positivity
     refine le_inf ?_ ((D.R.T.scale_le _ hk₀ _ (hEqInProof_34 k).1).trans (hEqInProof_34 k).2.1)
@@ -139,7 +139,7 @@ theorem eNNRealBound_34 (t : ℝ) : relGrpOver_10 D v S ϑ ≤
     refine le_trans ((ClosedSubmoduleSystem.monotoneInProof _ (hEqInProof_34 k).1 (D.grpOverPrimes_2.pure _).1.1).2
       (D.grpOverPrimes_2.grpOver.monotone (h.matrixBound_67 (valueNeZero_227 t) hValuePos_4 hk le_rfl))) hk₁
   have hle := relBound_41 hEqInProof_34 (fun i k hik hk => D.grpOverPrimes_2.grpOver.monotone (h.mono hik hk))
-    (fun _ => scalarColumnImageMembership _ hSSIdentityMem) hAddBound_24 hValuePos_4.le hB'
+    (fun _ => columnImageMembership _ hSSIdentityMem) hAddBound_24 hValuePos_4.le hB'
   exact hle.trans ((D.R.T.toMeasuredSubmoduleSystem.relBound_2 _ _ _).trans
     (add_le_add ((relBound_87 _ _ _).trans hB.le) (relBound_58 (D := D) hx h hValuePos_4.le t)))
 end Local

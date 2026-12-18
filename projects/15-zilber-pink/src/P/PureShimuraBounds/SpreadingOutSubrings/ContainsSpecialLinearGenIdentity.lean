@@ -163,7 +163,7 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
   have sl : ∀ i x, W.S i ≤ W.L (o.pr x) ↔ T.ev x (a i).u ≠ 0 := fun i x => ⟨fun h => valueNeZero_109 _ (hδ _) (u0 i) fun f p =>
     ⟨_, (sigmaInProof x f _).1 ⟨subalgebraLeftNeZeroOfMulMem o x, h ((R i).2.1 p), rfl⟩⟩, fun h => (R i).2.2.1 _ (fun f p => ((sigmaInProof x f _).2 (valInProof_2
       ((((pt T m _).1 _).2.1 x h).choose_spec.2 ⟨f, p⟩))).2.1) fun q _ => ((sigmaInProof x _ _).2 (valAlgebraMap ⊥ x q)).2.1⟩
-  have polynomialInProof : ∀ i x (e : W.S i →+* ℂ), W.Pt (o.pr x) e → (a i).RelativeInequalityAt x (e.comp (Subring.inclusion (R i).2.1)) := fun i x e h => by
+  have polynomialInProof : ∀ i x (e : W.S i →+* ℂ), W.Pt (o.pr x) e → (a i).IsEvalAt x (e.comp (Subring.inclusion (R i).2.1)) := fun i x e h => by
     obtain ⟨e', p⟩ := ((pt T m _).1 _).2.1 x ((sl i x).1 fun f p => (h ⟨f, p⟩).2.1)
     exact ⟨p.1, fun f => cIdentity_3 (valInProof_2 (p.2 f)) ((sigmaInProof x _ _).1 (h (Subring.inclusion (R i).2.1 f))) ▸ p.2 f⟩
   have un := fun i => isUnitInProof_26 (subInProof_6 (a i).tocontinuousOnFinsetSum (δ ((a i).I 0)) (κ ∘ γ)) n0
@@ -274,7 +274,7 @@ open ComplexityBounds (up le1Impl factorialBoundIdentity containsSpecialLinear_2
 theorem containsSpecialLinearGenIdentity {F : ℕ → ℕ} (g : PureShimuraBounds.submoduleCompletion F) (pt : FamIsAlgClosedCondition) (vb : AlgebraicNumbersSubringCondition_2 F) (existsNumberFieldFinrank : ContainsSpecialLinearElimCard_3 F) (algebraMapInProof_10 : AlgebraMapLocalizationCondition F) (sl : SubsemiringDepAlgebraMapCondition F) : SubringFactorialCondition (casesZero F) :=
     fun T D o C₀ m matInProof_16 C ε R s l H ν 𝒬 E₀ is li smImpl sh coeffEqSign al => by
   classical
-  have b : ContainsSpecialLinearImpl R := smImpl.2.1.1.1
+  have b : IsLarge R := smImpl.2.1.1.1
   obtain ⟨ξ, d₀, d0, d1, genIdentity, el, cl, differentiableOnIdentity⟩ := existsNumberFieldFinrank (F R) (factorialBoundIdentity g b)
   have hKMembership_4 : C.ζ 3 ∈ M.existsSingle_2 (F R) := IntermediateField.subset_adjoin _ _ (AckLeAckLtAckRightTheory.subringMono al (le1Impl g R))
   obtain ⟨R₂, e2⟩ : ∃ x, F (F R) = x := ⟨_, rfl⟩

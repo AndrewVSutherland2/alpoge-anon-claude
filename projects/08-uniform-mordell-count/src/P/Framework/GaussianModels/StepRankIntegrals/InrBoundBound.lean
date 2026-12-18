@@ -5,7 +5,7 @@ import P.Framework.GaussianModels.StepRankIntegrals.IntegralEqZero
 import P.Framework.GaussianModels.StepRankIntegrals.CardBound
 import P.Framework.GaussianModels.StepRankIntegrals.ScalarColumnImageLeS
 import P.Framework.GaussianModels.StepRankIntegrals.ExistsIsLUB
-import P.Framework.GaussianModels.StepRankIntegrals.InrBoundLeSum
+import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound
 
 @[expose] public section
 
@@ -120,17 +120,17 @@ theorem inrBoundBound_4 :
   have hU := R.mem _ (hs.1 i)
   have hn' := R.T.scale_mem_C (s.β i) n sup.1
   have le : (R.U (s.x i)).columnImage (fun j => s.v j i) ≤ R.T.scale (s.β i) n := by
-    refine scalarColumnImageLeS (mem i) (R.rangeGt_4 hQ hf hp (hs.1 i)) _ hn' fun b => ?_
+    refine columnImageLeS (mem i) (R.rangeGt_4 hQ hf hp (hs.1 i)) _ hn' fun b => ?_
     have col : (R.mvPolynomialEqLam (s.x i) b).columnImage (fun j => s.v j i) ≤ R.T.inrBound (R.subInProof_19 s (b + s.β i)) := by
       refine le_trans ?_ (sat _).2.1
       simpa only [add_sub_cancel_right, subInProof_19] using
-        AntitoneIoiTheory.scalarColumnImageBound_2 s.v (fun i' => R.mvPolynomialEqLam (s.x i') (b + s.β i - s.β i')) i
+        AntitoneIoiTheory.columnImageBound_2 s.v (fun i' => R.mvPolynomialEqLam (s.x i') (b + s.β i - s.β i')) i
     refine ((monotoneInProof _ (R.T.map_mem_C _ _ (mem i b)) (sat _).1.1).2 col).trans ?_
     rw [show -b = s.β i + -(b + s.β i) by ring, singleEqMul _ _ (sat _).1.1]
     exact (monotoneInProof _ (R.T.scale_mem_C _ _ (sat _).1.1) sup.1).2 (sup.2.1 _ ⟨_, rfl⟩)
   have mvPolynomialPolynomial_4 := (monotoneInProof (-s.β i) (R.T.map_mem_C _ _ hU) hn').2 le
   rw [← singleEqMul _ _ sup.1, neg_add_cancel, sIdentity sup.1] at mvPolynomialPolynomial_4
-  exact (scalarColumnImageIdentity_2 _ _ hU).ge.trans mvPolynomialPolynomial_4
+  exact (columnImageIdentity_2 _ _ hU).ge.trans mvPolynomialPolynomial_4
 end ClosedSubUZeroData
 
 end ArithmeticProofFramework

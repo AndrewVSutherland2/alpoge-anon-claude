@@ -9,7 +9,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BoxSqrtSqEqAbsTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BoxSqrtSqEqAbsTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -27,6 +27,6 @@ def boxElim (A B : σ → ℕ) : Box (Sum.elim A B) ≃ Box (Sum.elim B A) where
 
 def famBox_11 (A B : σ → ℕ) [∀ s, NeZero (Sum.elim A B s)] [∀ s, NeZero (Sum.elim B A s)]
     (y : FamImpl w (Box (Sum.elim A B))) : FamImpl w (Box (Sum.elim B A)) :=
-  comapSubmodule (boxElim B A) (FamilyOperations.uniqueApplySymmApply (boxElim B A)) y
+  comap (boxElim B A) (FamilyOperations.uniqueApplySymmApply (boxElim B A)) y
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BoxSqrtSqEqAbsTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BoxSqrtSqEqAbsTheory

@@ -15,7 +15,7 @@ private theorem arithmeticActionCastRingHom (x : ι → A.M.W) :
 
 private theorem matrixEqSub_2 (K : A.M.Sub ι) : K.map (intMatrixCast A.F (inclRightMatrix κ ι)) = (⊥ : A.M.Sub κ).directSum K :=
   SubmoduleSystem.Sub.aEqB fun y => by
-    simp only [SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.subIff_3, arithmeticActionCastRingHom]
+    simp only [SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.subIff_3, arithmeticActionCastRingHom]
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact ⟨rfl, hx⟩

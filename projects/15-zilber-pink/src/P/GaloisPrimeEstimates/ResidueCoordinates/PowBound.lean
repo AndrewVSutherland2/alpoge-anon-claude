@@ -18,7 +18,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 private theorem labIdentity_19 {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -335,4 +335,4 @@ theorem powBoundInProof_128 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L
     intros; linarith
   exact key _ _ _ _ _ _ _ _ polynomialPadicAlgCl_2 hErrBound
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

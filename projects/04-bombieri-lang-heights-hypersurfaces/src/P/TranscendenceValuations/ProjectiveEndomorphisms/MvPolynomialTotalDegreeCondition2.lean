@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 noncomputable section
 namespace ProjectiveLineBounds
-open ProjectiveLineDynamics ProjectiveLineDynamics.SchemeSettingImpl Finset Real NumberField Height Module MvPolynomial
+open ProjectiveLineDynamics ProjectiveLineDynamics.PairedDifferenceHeights Finset Real NumberField Height Module MvPolynomial
 
 def MvPolynomialTotalDegreeCondition_44 (m t B : ℕ) : Prop :=
   ∃ H : MvPolynomial (Fin m) ℤ, H ≠ 0 ∧ H.totalDegree ≤ t ∧

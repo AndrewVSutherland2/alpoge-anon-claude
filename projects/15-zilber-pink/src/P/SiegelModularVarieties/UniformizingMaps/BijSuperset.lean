@@ -1,7 +1,7 @@
 import P.PureShimuraVarieties.GeneralPosition.ForAllDataOverCondition
 import P.IntegralShimuraModels.MaximalSpecialFiniteness.CountableToSetAnalyticAtPiIff
 import P.PureShimuraVarieties.ShimuraDatumOperations.MulIdentityAndCongrRight
-import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.ProductSubmodules2
+import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.AnalyticAt
 
 set_option autoImplicit false
 noncomputable section

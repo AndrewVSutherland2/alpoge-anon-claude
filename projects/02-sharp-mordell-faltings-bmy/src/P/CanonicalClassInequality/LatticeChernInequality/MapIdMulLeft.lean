@@ -1,5 +1,5 @@
 import P.CanonicalClassInequality.LatticeChernInequality.Closed2
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 
 noncomputable section
 

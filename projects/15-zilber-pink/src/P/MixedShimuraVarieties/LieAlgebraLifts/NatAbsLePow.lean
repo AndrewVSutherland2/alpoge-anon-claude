@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.AdelicGaloisAction.arithmeticActionSubring
 open Matrix SymplecticEmbeddingZilberPink.B
-open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity derivationInProof toR CoreCondition coefficientNormImpl TendstoFilterCondition ModelSequenceOfBlowupsCondition)
+open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity derivationInProof toR CoreCondition ComplexStructureFacts TendstoFilterCondition ModelSequenceOfBlowupsCondition)
 variable {g n : ℕ} {b : Fin n → matrixSymplecticGroup g ℤ}
 theorem existsRangeInclusion_2 (inj : Function.Injective (rangeInclusion ℤ b)) (sp : ∀ i, SubringIsHomogeneousOneData (b i)) (surjectiveMulVec : ∀ A, SubringIsHomogeneousOneData A → ∃ a, rangeInclusion ℤ b a = A) : ∃ L, LtImpl L b := by
   choose c hc using fun i j => surjectiveMulVec (b i * b j - b j * b i) (transposeSubTransposeMul (sp i) (sp j))
@@ -21,7 +21,7 @@ theorem existsRangeInclusion_2 (inj : Function.Injective (rangeInclusion ℤ b))
   simp only [← mul_smul_comm, ← Finset.mul_sum]
   rw [← z (c i j), hc]
   noncomm_ring
-theorem existsRangeInclusion (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) {L : LieLattice n} (h : LtImpl L b) : ∃ y m π, InjectiveLinearMapCondition ⟨n, L, y, m⟩ (rangeInclusion ℚ b) π := by
+theorem existsRangeInclusion (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) {L : LieLattice n} (h : LtImpl L b) : ∃ y m π, InjectiveLinearMapCondition ⟨n, L, y, m⟩ (rangeInclusion ℚ b) π := by
   have p0 : ∀ τ, ∃ x, τ ∈ pNeEval g → ofRealIdentity τ = (2 : ℝ) • rangeInclusion ℝ b x := fun τ => by
     by_cases t : τ ∈ pNeEval g
     · obtain ⟨x, hx⟩ := h.rangeInclusionEqA ((l1 g).1 τ t).2.1

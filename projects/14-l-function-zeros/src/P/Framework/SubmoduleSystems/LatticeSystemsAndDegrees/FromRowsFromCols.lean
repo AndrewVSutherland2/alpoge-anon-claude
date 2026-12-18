@@ -69,7 +69,7 @@ theorem matrixEqInl (v : Matrix ι κ R) (v' : Matrix ι κ' R) (U : κ → M.Su
   rw [← Finset.univ_disjSum_univ, Finset.sup_disjSum]
   rfl
 
-theorem fromBlocksEqDirectSumSubmodules_2 (v : Matrix ι κ R) (v' : Matrix ι' κ' R) (U : κ → M.Sub Unit) (U' : κ' → M.Sub Unit) :
+theorem fromBlocksEqDirectSum_2 (v : Matrix ι κ R) (v' : Matrix ι' κ' R) (U : κ → M.Sub Unit) (U' : κ' → M.Sub Unit) :
     isUnitGtElim (fromBlocks v 0 0 v') (Sum.elim U U') = (isUnitGtElim v U).directSum (isUnitGtElim v' U') := by
   classical
   have hl : isUnitGtElim (fromRows v (0 : Matrix ι' κ R)) U =
@@ -78,7 +78,7 @@ theorem fromBlocksEqDirectSumSubmodules_2 (v : Matrix ι κ R) (v' : Matrix ι' 
   have hr : isUnitGtElim (fromRows (0 : Matrix ι κ' R) v') U' =
       (isUnitGtElim v' U').map (fromRows (0 : Matrix ι ι' R) 1) := by
     rw [Sub.algebraMapMemSubmodule_3, fromRows_mul, Matrix.one_mul, Matrix.zero_mul]
-  rw [← fromCols_fromRows_eq_fromBlocks, matrixEqInl, hl, hr, ← Sub.directSumSubmodulesIdentity,
+  rw [← fromCols_fromRows_eq_fromBlocks, matrixEqInl, hl, hr, ← Sub.directSumIdentity,
     fromCols_fromRows_eq_fromBlocks, fromBlocks_one, Sub.matrixEqS]
 
 theorem subEqSel (U : κ → M.Sub Unit) : Sub.pi U = isUnitGtElim (selImpl R Prod.snd) U := by
@@ -88,11 +88,11 @@ theorem subEqSel (U : κ → M.Sub Unit) : Sub.pi U = isUnitGtElim (selImpl R Pr
     ext ⟨⟨⟩, j⟩ ⟨⟨⟩, j'⟩; simp [selImpl, one_apply, eq_comm]
   rw [Sub.subIdentity_17, e, Sub.matrixEqS]
 
-theorem directSumSubmodulesEqComap_5 (X : M.Sub ι) (X' : M.Sub ι') (k : Matrix κ ι R) (k' : Matrix κ' ι' R) (p : Matrix μ ι R)
+theorem directSumEqComap_5 (X : M.Sub ι) (X' : M.Sub ι') (k : Matrix κ ι R) (k' : Matrix κ' ι' R) (p : Matrix μ ι R)
     (p' : Matrix μ ι' R) :
     (X.directSum X' ⊓ comap (fromRows (fromBlocks k 0 0 k') (fromCols p (-p'))) ⊥).map (fromCols p 0) =
       (X ⊓ comap k ⊥).map p ⊓ (X' ⊓ comap k' ⊥).map p' := Sub.aEqB fun y => by
-  simp only [Sub.specIffTop, Sub.iffIff, Sub.directSumSubmodulesIffInl, Sub.submoduleSystemIffArithmeticAction, Sub.subIff_3, arithmeticActionEqElim,
+  simp only [Sub.specIffTop, Sub.iffIff, Sub.directSumIffInl, Sub.submoduleSystemIffArithmeticAction, Sub.subIff_3, arithmeticActionEqElim,
       arithmeticActionEqElim_2,
     arithmeticActionIdentity_6, arithmeticActionEqZero, arithmeticActionIdentity_11, add_zero, zero_add, elimIff_2, add_neg_eq_zero]
   constructor
@@ -151,7 +151,7 @@ theorem evalIdentity_20 (d d' : PosSubmoduleEquivTendstoLocallyData A ι) : (d.d
     (fun i => U (Sum.elim d.a d'.a i)) ⊓ comap (intMatrixCast R (fromRows (fromBlocks d.k 0 0 d'.k) (fromCols d.p (-d'.p)))) ⊥) = _
   rw [hU, matrixIdentity_406, fromBlocksIdentity_14, fromRowsIdentity_4, fromBlocksIdentity_14, matrixIdentity_406,
       selIdentitySelEq, matrixEqZero_103,
-    fromBlocksEqDirectSumSubmodules_2, directSumSubmodulesEqComap_5]
+    fromBlocksEqDirectSum_2, directSumEqComap_5]
   rfl
 
 theorem evalEqX {M : SubmoduleSystem.{u} ℚ} {U : A → M.Sub Unit} (top : ∃ a, U a = ⊤) {S : M.Sub ι}
@@ -164,7 +164,7 @@ theorem evalEqX {M : SubmoduleSystem.{u} ℚ} {U : A → M.Sub Unit} (top : ∃ 
   refine ⟨⟨Unit × Fin n, Fin n, Fin m, selImpl ℤ Prod.snd, fun j => (a j).elim a₀ id, k', p'⟩, ?_⟩
   have e : (fun j => U ((a j).elim a₀ id)) = fun j => (a j).elim ⊤ U :=
       funext fun j => by cases a j <;> simp [ha₀]
-  rw [hw M U, Sub.smulMemMapSmulEq hc', Sub.comapSubmoduleIdentity_6 hc]
+  rw [hw M U, Sub.smulMemMapSmulEq hc', Sub.comapIdentity_6 hc]
   show Sub.map _ (isUnitGtElim (intMatrixCast ℚ (selImpl ℤ Prod.snd)) (fun j => U ((a j).elim a₀ id)) ⊓ _) = _
   rw [selIdentity_2, ← subEqSel, e]
 

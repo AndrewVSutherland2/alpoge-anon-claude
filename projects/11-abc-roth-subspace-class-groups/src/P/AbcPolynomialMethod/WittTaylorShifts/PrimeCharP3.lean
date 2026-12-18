@@ -63,6 +63,6 @@ theorem primeCharP_5 : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP 
     rw [pow_zero, one_mul, ← coe_eval₂Hom, ← coe_eval₂Hom, eval₂Hom_bind₁]
     congr 2
     funext v
-    simp [mvPolynomialInProof_827, logValueImpl, hinv, hcoeff v.1 (v.2 + 1) v.2.isLt]
+    simp [mvPolynomialInProof_827, wittCoeffValues, hinv, hcoeff v.1 (v.2 + 1) v.2.isLt]
 
 end ExplicitBounds.SharpInequalityReduction

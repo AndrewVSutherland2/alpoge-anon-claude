@@ -340,8 +340,8 @@ theorem powLeLog_32 (hSLeSubmoduleCompletion : AnalyticOnNhdMetricCondition_3) (
           gcongr
   have hSPos : 0 < S := lt_of_lt_of_le one_pos hS1
   have hn0Impl : (0 : ℝ) < m * (D + 1) := by positivity
-  set SmoothHypersurfacesImpl := ((m : ℝ) * (D + 1)) * (3 * ((m : ℝ) * (D + 1)) * S) * qParamInProof_9 with modMonomialInProof
-  have hbound : ∀ q : ℂ, ‖q‖ ≤ exp (-2 * π * Y) → ‖q ^ e * G q‖ ≤ SmoothHypersurfacesImpl := by
+  set argumentInProof_158 := ((m : ℝ) * (D + 1)) * (3 * ((m : ℝ) * (D + 1)) * S) * qParamInProof_9 with modMonomialInProof
+  have hbound : ∀ q : ℂ, ‖q‖ ≤ exp (-2 * π * Y) → ‖q ^ e * G q‖ ≤ argumentInProof_158 := by
     intro q hq
     rw [← hFG, hF]
     calc ‖∑ x, (c x : ℂ) * f x q‖ ≤ ∑ x, ‖(c x : ℂ) * f x q‖ := norm_sum_le _ _
@@ -353,11 +353,11 @@ theorem powLeLog_32 (hSLeSubmoduleCompletion : AnalyticOnNhdMetricCondition_3) (
           rw [hcard] at h
           simpa [Complex.norm_intCast] using h
         exact mul_le_mul hcx (hfSImpl x q hq) (norm_nonneg _) (by positivity)
-      _ = SmoothHypersurfacesImpl := by
+      _ = argumentInProof_158 := by
         rw [Finset.sum_const, Finset.card_univ, hcard, nsmul_eq_mul, modMonomialInProof]
         push_cast
         ring
-  have hSmoothHypersurfacesIdentity := hSLeSubmoduleCompletion M e Y SmoothHypersurfacesImpl K G hM hPowEqPowPos hHahnSeriesIdentity hK1 hAnalyticAtEqAnalyticOnNhd hG0Impl hbound lmulCharpoly_4
+  have hSmoothHypersurfacesIdentity := hSLeSubmoduleCompletion M e Y argumentInProof_158 K G hM hPowEqPowPos hHahnSeriesIdentity hK1 hAnalyticAtEqAnalyticOnNhd hG0Impl hbound lmulCharpoly_4
   have hbrImpl : 0 ≤ 1 / (M : ℝ) ^ 2 - 2 * Y ^ 2 - Y := by
     have h4 : 4 * Y ≤ 1 / (M : ℝ) ^ 2 := by
       rw [le_div_iff₀ (by positivity)]
@@ -379,7 +379,7 @@ theorem powLeLog_32 (hSLeSubmoduleCompletion : AnalyticOnNhdMetricCondition_3) (
   have hLogBound_40 : log S = log qParamInProof_9 + e₀ * (2 * π * Y) := by
     rw [hS, Real.log_div hLtOfLtOfLeIdentity_37.ne' (pow_pos hCompletionIdentityEqUnfold _).ne', Real.log_pow, hr, Real.log_exp]
     ring
-  have hLogIdentity_293 : log SmoothHypersurfacesImpl = log 3 + 2 * (log m + log (D + 1)) + 2 * log (aevalIdentityEqArithmeticAction ^ m * MatrixEncardCondition ^ m) +
+  have hLogIdentity_293 : log argumentInProof_158 = log 3 + 2 * (log m + log (D + 1)) + 2 * log (aevalIdentityEqArithmeticAction ^ m * MatrixEncardCondition ^ m) +
       2 * (D * log (C₁ / Y ^ 12)) + e₀ * (2 * π * Y) := by
     rw [modMonomialInProof, Real.log_mul (by positivity) hLtOfLtOfLeIdentity_37.ne', Real.log_mul hn0Impl.ne' (by positivity),
       Real.log_mul (by positivity) hSPos.ne', Real.log_mul (by norm_num) hn0Impl.ne', hLogLeAdd_2, hLogBound_40,

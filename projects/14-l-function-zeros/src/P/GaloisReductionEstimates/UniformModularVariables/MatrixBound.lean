@@ -22,7 +22,7 @@ import P.Framework.SubmoduleSystems.CAT0Geometry.BoxMatrixIdentityEq
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl.DepSurjSurjectiveDepData
+namespace ArtinLSeries.ProfileConeEstimates.DepSurjSurjectiveDepData
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0
 
 section Cone
@@ -75,24 +75,24 @@ private theorem isSaturatedTopSubringEq {B : FamElimInrDepNilData} {Z : MixedSam
     (hα : RadialMetricAction.IdealIndRenameBindData (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) α) (hβ : RadialMetricAction.IdealIndRenameBindData (entropyFiltration W Z) (B.existsCharZeroIsAlgClosed W) β) (t : ℝ≥0) :
     (α ⊞₂ β) ⊞₂ t • entropyFiltration W Z = α ⊞₂ (β ⊞₂ t • entropyFiltration W Z) := by
   set F := entropyFiltration W Z
-  have hF : RadialMetricAction.IdealIndRenameBindData F (B.existsCharZeroIsAlgClosed W) F := IsSaturatedImpl.topSubring hB (submoduleMatrix_3 hZImpl)
-  have hαβ := IsSaturatedImpl.addBound_48 hB hZImpl hα hβ
-  have hBGtIdentity : RadialMetricAction.IdealIndRenameBindData F (B.existsCharZeroIsAlgClosed W) (β ⊞₂ t • F) := IsSaturatedImpl.addBound_48 hB hZImpl hβ (IsSaturatedImpl.topSubring hB (submoduleMatrix_7 (submoduleMatrix_3 hZImpl) t))
+  have hF : RadialMetricAction.IdealIndRenameBindData F (B.existsCharZeroIsAlgClosed W) F := ProfileConeEstimates.topSubring hB (submoduleMatrix_3 hZImpl)
+  have hαβ := ProfileConeEstimates.addBound_48 hB hZImpl hα hβ
+  have hBGtIdentity : RadialMetricAction.IdealIndRenameBindData F (B.existsCharZeroIsAlgClosed W) (β ⊞₂ t • F) := ProfileConeEstimates.addBound_48 hB hZImpl hβ (ProfileConeEstimates.topSubring hB (submoduleMatrix_7 (submoduleMatrix_3 hZImpl) t))
   have e1 := matrixIdentity_1130 hα hβ hαβ
   have idealInProof_5 : radius ((α ⊞₂ β) ⊞₂ t • F) ^ 2 = radius α ^ 2 + radius β ^ 2 + 2 * conePairing α β + (t : ℝ) ^ 2 * radius F ^ 2 +
       2 * t * (conePairing α F + conePairing β F) := by
     rw [powEqMatrix, powEqMatrix, powIdentity_933, matrixIdentity_2, e1]; ring
   have nR : radius (α ⊞₂ (β ⊞₂ t • F)) ^ 2 = radius α ^ 2 + radius β ^ 2 + 2 * conePairing α β + (t : ℝ) ^ 2 * radius F ^ 2 +
       2 * t * (conePairing α F + conePairing β F) := by
-    rw [powEqMatrix, powEqMatrix, powIdentity_933, matrixIdentity_2, IsSaturatedImpl.matrixIdentity_502 hB hZImpl hα hβ t]; ring
+    rw [powEqMatrix, powEqMatrix, powIdentity_933, matrixIdentity_2, ProfileConeEstimates.matrixIdentity_502 hB hZImpl hα hβ t]; ring
   have p1 : conePairing ((α ⊞₂ β) ⊞₂ t • F) α = radius α ^ 2 + conePairing α β + t * conePairing α F := by
-    rw [matrixIdentity_462, IsSaturatedImpl.matrixIdentity_502 hB hZImpl hα hαβ t, ZeroSmulMetricSpaceTheory.matrixIdentity_31]
+    rw [matrixIdentity_462, ProfileConeEstimates.matrixIdentity_502 hB hZImpl hα hαβ t, ZeroSmulMetricSpaceTheory.matrixIdentity_31]
   have p2 : conePairing ((α ⊞₂ β) ⊞₂ t • F) (β ⊞₂ t • F) =
       radius β ^ 2 + conePairing α β + t * (conePairing α F + conePairing β F) + t * (conePairing β F + t * radius F ^ 2) := by
     have a4Impl : conePairing (α ⊞₂ β) β = radius β ^ 2 + conePairing α β := by
       rw [matrixIdentity_462, boxMidIdentityEq, ZeroSmulMetricSpaceTheory.matrixIdentity_31, matrixIdentity_462 β α]
-    rw [matrixIdentity_462, IsSaturatedImpl.matrixIdentity_502 hB hZImpl hBGtIdentity hαβ t, matrixIdentity_462 (β ⊞₂ t • F) (α ⊞₂ β), IsSaturatedImpl.matrixIdentity_502 hB hZImpl hαβ hβ t,
-      a4Impl, e1, matrixIdentity_462 (β ⊞₂ t • F) F, IsSaturatedImpl.matrixIdentity_502 hB hZImpl hF hβ t, matrixIdentity_462 F β, ← powEqMatrix_13 F]
+    rw [matrixIdentity_462, ProfileConeEstimates.matrixIdentity_502 hB hZImpl hBGtIdentity hαβ t, matrixIdentity_462 (β ⊞₂ t • F) (α ⊞₂ β), ProfileConeEstimates.matrixIdentity_502 hB hZImpl hαβ hβ t,
+      a4Impl, e1, matrixIdentity_462 (β ⊞₂ t • F) F, ProfileConeEstimates.matrixIdentity_502 hB hZImpl hF hβ t, matrixIdentity_462 F β, ← powEqMatrix_13 F]
   exact ZeroSmulMetricSpaceTheory.wIdentity_19 (le_of_eq (by rw [idealInProof_5, nR])) (le_of_eq (by rw [nR, p1, p2]; ring))
 
 end DerivationParCondition
@@ -168,18 +168,18 @@ theorem matrixBound_208 (hW : ZeroFreeHalfPlane.IooCondition) {b : σ → ℕ �
   obtain ⟨B₁, hB₁, hRangeIdentity_70⟩ := IsUniformLocal.rangeIdentity affineInProof hIndepEqIndepIff_13
   obtain ⟨B₂, hB₂, hRangeIdentity_66⟩ := IsUniformLocal.rangeIdentity affineInProof hIndepEqIndepIff_11
   obtain ⟨B₃, hEncardLePow, hRangeIdentity_72⟩ := IsUniformLocal.rangeIdentity powMemMem hIndepEqIndepIff_8
-  have hIsSaturatedIdentity_5 := IsSaturatedImpl.topSubring hB₁ hSubmoduleMatrixEqEqv_10
-  have hIsSaturatedIdentity_4 := IsSaturatedImpl.topLam hB₁ (IsFixedByStabilizer.existsMvPolynomialAeval hSubmoduleMatrixEqHclosure hRangeIdentity_70)
-  have hIsSaturatedIdentity_9 := IsSaturatedImpl.topSubring hB₂ hSubmoduleMatrixEqEqv_10
-  have hNatDegreeEqComputeDegree_2 := IsSaturatedImpl.topLam hB₂ (IsFixedByStabilizer.existsMvPolynomialAeval hSubmoduleMatrixIdentity_106 hRangeIdentity_66)
-  have hIsSaturatedIdentity_7 := IsSaturatedImpl.topSubring hB₂ hSubmoduleMatrixIdentity_48
-  have hIsSaturatedIdentity_10 := IsSaturatedImpl.topLam hB₂ (IsFixedByStabilizer.existsMvPolynomialAeval hSubmoduleMatrixIdentity_55 hRangeIdentity_66)
-  have hIsSaturatedIdentity_2 := IsSaturatedImpl.addBound_48 hB₂ affineInProof.1 hIsSaturatedIdentity_9 hNatDegreeEqComputeDegree_2
-  have hIsSaturatedIdentity_6 := IsSaturatedImpl.addBound_48 hB₂ affineInProof.1 hIsSaturatedIdentity_7 hIsSaturatedIdentity_10
-  have hIsSaturatedIdentity_3 := IsSaturatedImpl.topLam hEncardLePow (IsFixedByStabilizer.existsMvPolynomialAeval hSubmoduleMatrixEqEqv_10 hRangeIdentity_72)
-  have hIsSaturatedIdentity_11 := IsSaturatedImpl.topSubring hEncardLePow (hSubmoduleMatrixIdentity_106.mono hVars)
-  have hIsSaturatedIdentity_8 := IsSaturatedImpl.topLam hEncardLePow (IsFixedByStabilizer.existsMvPolynomialAeval hSubmoduleMatrixIdentity_48 hRangeIdentity_72)
-  have hIsSaturatedIdentity_13 := IsSaturatedImpl.addBound_48 hEncardLePow powMemMem.1 hIsSaturatedIdentity_3 hIsSaturatedIdentity_11
+  have hIsSaturatedIdentity_5 := ProfileConeEstimates.topSubring hB₁ hSubmoduleMatrixEqEqv_10
+  have hIsSaturatedIdentity_4 := ProfileConeEstimates.topLam hB₁ (IsFixedByStabilizer.existsMvPolynomialAeval hSubmoduleMatrixEqHclosure hRangeIdentity_70)
+  have hIsSaturatedIdentity_9 := ProfileConeEstimates.topSubring hB₂ hSubmoduleMatrixEqEqv_10
+  have hNatDegreeEqComputeDegree_2 := ProfileConeEstimates.topLam hB₂ (IsFixedByStabilizer.existsMvPolynomialAeval hSubmoduleMatrixIdentity_106 hRangeIdentity_66)
+  have hIsSaturatedIdentity_7 := ProfileConeEstimates.topSubring hB₂ hSubmoduleMatrixIdentity_48
+  have hIsSaturatedIdentity_10 := ProfileConeEstimates.topLam hB₂ (IsFixedByStabilizer.existsMvPolynomialAeval hSubmoduleMatrixIdentity_55 hRangeIdentity_66)
+  have hIsSaturatedIdentity_2 := ProfileConeEstimates.addBound_48 hB₂ affineInProof.1 hIsSaturatedIdentity_9 hNatDegreeEqComputeDegree_2
+  have hIsSaturatedIdentity_6 := ProfileConeEstimates.addBound_48 hB₂ affineInProof.1 hIsSaturatedIdentity_7 hIsSaturatedIdentity_10
+  have hIsSaturatedIdentity_3 := ProfileConeEstimates.topLam hEncardLePow (IsFixedByStabilizer.existsMvPolynomialAeval hSubmoduleMatrixEqEqv_10 hRangeIdentity_72)
+  have hIsSaturatedIdentity_11 := ProfileConeEstimates.topSubring hEncardLePow (hSubmoduleMatrixIdentity_106.mono hVars)
+  have hIsSaturatedIdentity_8 := ProfileConeEstimates.topLam hEncardLePow (IsFixedByStabilizer.existsMvPolynomialAeval hSubmoduleMatrixIdentity_48 hRangeIdentity_72)
+  have hIsSaturatedIdentity_13 := ProfileConeEstimates.addBound_48 hEncardLePow powMemMem.1 hIsSaturatedIdentity_3 hIsSaturatedIdentity_11
   have a1 : (q L ⊞₂ h X) ⊞₂ K • entropyFiltration W L = q L ⊞₂ (h X ⊞₂ K • entropyFiltration W L) := isSaturatedTopSubringEq hB₁ affineInProof.1 hIsSaturatedIdentity_5 hIsSaturatedIdentity_4 K
   have a2 : (q L ⊞₂ h A') ⊞₂ K • entropyFiltration W L = q L ⊞₂ (h A' ⊞₂ K • entropyFiltration W L) := isSaturatedTopSubringEq hB₂ affineInProof.1 hIsSaturatedIdentity_9 hNatDegreeEqComputeDegree_2 K
   have t1 : dist (h A' ⊞₂ K • entropyFiltration W L) (h X ⊞₂ K • entropyFiltration W L) ≤ δ := by
@@ -196,7 +196,7 @@ theorem matrixBound_208 (hW : ZeroFreeHalfPlane.IooCondition) {b : σ → ℕ �
   set x := q L ⊞₂ h A' with hx
   set x' := h L ⊞₂ K • entropyFiltration W A with hx'
   have hxx' : dist x x' ≤ Dd + 3 * δ := by
-    rw [← IsSaturatedImpl.distIdentity_124 hB₂ affineInProof.1 hIsSaturatedIdentity_2 hIsSaturatedIdentity_6 K]
+    rw [← ProfileConeEstimates.distIdentity_124 hB₂ affineInProof.1 hIsSaturatedIdentity_2 hIsSaturatedIdentity_6 K]
     have s1 : dist (x ⊞₂ K • entropyFiltration W L) ((q L ⊞₂ h X) ⊞₂ K • entropyFiltration W L) ≤ δ := by
       rw [hx, a2, a1]; exact (distBound_285 _ _ _).trans t1
     have s2 : dist ((q L ⊞₂ h X) ⊞₂ K • entropyFiltration W L) ((q A ⊞₂ h X) ⊞₂ K • entropyFiltration W L) ≤ δ :=
@@ -219,7 +219,7 @@ theorem matrixBound_208 (hW : ZeroFreeHalfPlane.IooCondition) {b : σ → ℕ �
     rw [hx, IndepIsDenseTheory.matrixIdentity_51 hIndepEqIndepIff_11 hMatrixConditionEqTop_9 hSubmoduleMatrixEqEqv_10 hSubmoduleMatrixIdentity_106 (analyticAtInProof_74 ▸ submoduleMatrix_3 hNegNeZeroIdentity.1), evalElim hSubEqPolynomial A' hExpEqCeilLtAddOne_3, analyticAtInProof_74,
       zMod_25 hSubEqPolynomial A' hExpEqCeilLtAddOne_3, matrixIdentity_11]
   have hMatrixIdentity_183 : conePairing x x' = conePairing x (h L) + K * conePairing (h E) (entropyFiltration W E) := by
-    rw [hx', IsSaturatedImpl.matrixIdentity_502 hEncardLePow powMemMem.1 hIsSaturatedIdentity_13 hIsSaturatedIdentity_8 K, valuationBound]
+    rw [hx', ProfileConeEstimates.matrixIdentity_502 hEncardLePow powMemMem.1 hIsSaturatedIdentity_13 hIsSaturatedIdentity_8 K, valuationBound]
   have pr : conePairing x (h L) ≤ conePairing (projFixedByStabilizer L x) (h L) :=
     (projIdentity (submoduleMatrixIsClosed (X := W.M.F) L).1 (submoduleMatrixIsClosed L).2 x).2.2.1 (h L) hSubmoduleMatrixIdentity_48
   have existsPrimeIcc : projFixedByStabilizer L x = q L ⊞₂ polynomialIff (h A') := by
@@ -250,4 +250,4 @@ theorem matrixBound_208 (hW : ZeroFreeHalfPlane.IooCondition) {b : σ → ℕ �
   have hNormLeD : δ * Dd ≤ δ * (radius (q E) + K * radius (entropyFiltration W E)) := mul_le_mul_of_nonneg_left hDle hδ
   nlinarith [mul_nonneg hδ h1, mul_nonneg hδ h2, mul_nonneg hδ (mul_nonneg hK h3), mul_nonneg hδ hδ]
 
-end ArtinLSeries.IsSaturatedImpl.DepSurjSurjectiveDepData
+end ArtinLSeries.ProfileConeEstimates.DepSurjSurjectiveDepData

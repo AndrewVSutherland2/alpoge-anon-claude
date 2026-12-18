@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.ResidueIdentity
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.W
+namespace PureShimura.MatrixLieAlgebras.W
 open Matrix Module PureShimura.L
 open Lie (Sub)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -316,4 +316,4 @@ theorem mvPolynomialIffHyperfilter (matrixInProof_6 : CharZeroIsAlgClosedConditi
   rw [← sub_add_cancel a (π a), mulVec_add, dotProduct_add, or x p _ (p3Impl a q).2.1, zero_add]
   exact h _ (p3Impl a q).1 ((p3Impl a q).2.2.1 r)
 
-end PureShimura.BinaryPolynomialImpl.W
+end PureShimura.MatrixLieAlgebras.W

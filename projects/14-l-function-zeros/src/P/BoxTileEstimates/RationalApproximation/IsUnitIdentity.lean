@@ -15,7 +15,7 @@ open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
 namespace ArtinLSeries.SetoidSizeCarrier
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {Q q : σ → ℕ} [∀ α, NeZero (Q α)] [∀ α, NeZero (q α)]
 
@@ -169,10 +169,10 @@ theorem isUnitIdentity_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
     {o : ℝ} (ho : o ≤ sc.T ^ (-(1 / 2 : ℝ))) (rationalPoint_11 : FamilyOperations.RationalPointInProof ξ sc.G sc.G o) (hyR : FamilyOperations.RationalPointInProof y sc.G sc.G o) :
     sc.ω.EvalGtNcardCondition (2 / sc.T) fun P => ∀ (A : MixedSampleSpace → ∀ α, ZMod (Q α)) (X : MixedSampleSpace → ∀ α, ZMod (q α)),
       IsUniformLocal (fun o => (A o, X o)) →
-      dist (w.A.reduceFiltration P (ξ.Y A ⊞₂ (FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : σ => FamImpl.filterLocal θ) y).Y X))
+      dist (w.A.reduceFiltration P (ξ.Y A ⊞₂ (FamImpl.famInProof_4 (FamImpl.pi fun _ : σ => FamImpl.filterLocal θ) y).Y X))
         (w.A.reduceFiltration P (ξ.Y A) ⊞₂ (normLeBoundedContinuousFunction (w.A.res P) (fun α o => X o α) (fun _ => θ) ⊞₂ w.A.reduceFiltration P (y.Y X))) ≤
           60 * o + 61 / sc.T ∧
-      dist (w.A.reduceFiltration P (ξ.Y (fun o => zMod_2 (A o) (X o)) ⊞₂ (FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : σ => FamImpl.filterLocal θ) y).Y X))
+      dist (w.A.reduceFiltration P (ξ.Y (fun o => zMod_2 (A o) (X o)) ⊞₂ (FamImpl.famInProof_4 (FamImpl.pi fun _ : σ => FamImpl.filterLocal θ) y).Y X))
         (w.A.reduceFiltration P (ξ.Y (fun o => zMod_2 (A o) (X o))) ⊞₂
           (normLeBoundedContinuousFunction (w.A.res P) (fun α o => X o α) (fun _ => θ) ⊞₂ w.A.reduceFiltration P (y.Y X))) ≤ 60 * o + 61 / sc.T := by
   classical
@@ -284,12 +284,12 @@ theorem isUnitIdentity_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
   have hCircleIntegrableEqCongrCodiscrete : MutuallyIndependent fun α (o : MixedSampleSpace) => moveVar g X₀ o α := ((iffCardSubmoduleIndep (E := fun α o => moveVar g X₀ o α)).1 hGDivisibility).2
   have hAddLeL : ∀ α, Loc fun o => moveVar g X₀ o α :=
     fun α => (((iffCardSubmoduleIndep (E := fun α o => moveVar g X₀ o α)).1 hGDivisibility).1 α).1
-  have mvPolynomialInProof_12 : (FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : σ => FamImpl.filterLocal θ) y).Y (moveVar g X₀) = g • (m₀ ⊞₂ y.Y X₀) :=
-    ((FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : σ => FamImpl.filterLocal θ) y).eqv g X₀ hX).symm
+  have mvPolynomialInProof_12 : (FamImpl.famInProof_4 (FamImpl.pi fun _ : σ => FamImpl.filterLocal θ) y).Y (moveVar g X₀) = g • (m₀ ⊞₂ y.Y X₀) :=
+    ((FamImpl.famInProof_4 (FamImpl.pi fun _ : σ => FamImpl.filterLocal θ) y).eqv g X₀ hX).symm
   have em : normLeBoundedContinuousFunction (w.A.res P) (fun α o => moveVar g X₀ o α) (fun _ => θ) = g • w.A.reduceFiltration P m₀ := by
     rw [← resIdentity_7, ← resIdentity_25 w P hCircleIntegrableEqCongrCodiscrete hAddLeL]
     congr 1
-    exact ((FamImpl.productSubmodules (w := w) (Γ := fun α => ZMod (q α)) fun _ => FamImpl.filterLocal θ).eqv g X₀ hX).symm
+    exact ((FamImpl.pi (w := w) (Γ := fun α => ZMod (q α)) fun _ => FamImpl.filterLocal θ).eqv g X₀ hX).symm
   have eyImpl : y.Y (moveVar g X₀) = g • y.Y X₀ := (y.eqv g X₀ hX).symm
   have eA : ξ.Y (moveVar g A₀) = g • ξ.Y A₀ := (ξ.eqv g A₀ hA).symm
   have factorialBoundTransEq : ξ.Y (fun o => zMod_2 (moveVar g A₀ o) (moveVar g X₀ o)) = g • ξ.Y (fun o => zMod_2 (A₀ o) (X₀ o)) :=

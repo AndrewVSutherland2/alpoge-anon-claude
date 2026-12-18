@@ -5,7 +5,7 @@ import P.MumfordTateHeights.SymplecticBlockEmbeddings.Submodule2
 
 set_option autoImplicit false
 namespace PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory
-open PureShimura ValInvImpTheory SymplecticEmbeddings BinaryPolynomialImpl
+open PureShimura ValInvImpTheory SymplecticEmbeddings MatrixLieAlgebras
 open SiegelModularVarieties (idealMvPowerSeries_2)
 variable {R R' j k : ℕ} {P : ℕ → Prop}
 
@@ -18,7 +18,7 @@ theorem mulLePow_15 {F : ℕ → ℕ} (g : submoduleCompletion F) (k R : ℕ) : 
     rw [Function.iterate_succ_apply', mul_add, add_comm, ← addIdentity_4]
     exact (g.le _).trans (g.mono i)
 theorem cardEqAdd (g : ℕ) : Fintype.card (idealMvPowerSeries_2 g) = g + g := by simp
-theorem submoduleInProof_218 {S : EvenAevalIdentityValuationData} (f : AddSubgroupDiffDifferentiableData S) (sg : AnalyticAtFderivCondition) (B : ContainsSpecialLinearImpl R) {D : Dt} {g : ℕ} (n : D.n ≤ R) (d : (isKillingDistinct D.L ℤ).det.natAbs ≤ R)
+theorem submoduleInProof_218 {S : EvenAevalIdentityValuationData} (f : AddSubgroupDiffDifferentiableData S) (sg : AnalyticAtFderivCondition) (B : IsLarge R) {D : Dt} {g : ℕ} (n : D.n ≤ R) (d : (isKillingDistinct D.L ℤ).det.natAbs ≤ R)
     (h : g ≤ R) : submoduleInProof_35 60 R (binaryPolynomialPrime S D g) := by
   obtain ⟨a2, l1, l2Impl, -, -, -, -, -, -, s3Impl, -, -, a3, dbImpl, c2, f1⟩ := f.elimMono
   obtain ⟨addBound_3, dimInProof_2, coeffIffRange, -, submoduleInProof_36, univPiFinset, elimMono, -⟩ := f.xs
@@ -34,7 +34,7 @@ theorem submoduleInProof_218 {S : EvenAevalIdentityValuationData} (f : AddSubgro
     (submoduleFactorialBound B' l1 tendstoGtAtTop r1 (hMap_21.relativeInequalityAtMono l1) D z.io).up (CastNeOneIsOpenSphereTheory.sepResMap B' r1 (B2Impl.existsMvPolynomialTotalDegree IntegralAffineCharts.ProjectiveVarietiesCondition_5.mulEqSubring) valuationSubringNormIdentity D z.io).up
     (FactPrimeTwoIntroLeftTheory.submoduleSubmoduleIdeal B' a3 univPiFinset coeffIffRange submoduleInProof_36 r1 S D z).up (submoduleInProof_449 B' l1 l2Impl s3Impl z) (submoduleSubmoduleElim B' l1 l2Impl dbImpl c2 f1 z).up
   exact this.imp fun _ h => ⟨ValInvImpTheory.up (h.1.trans_eq (addIdentity_4.trans addIdentity_4)), h.2⟩
-theorem aevalEqSpan {S : EvenAevalIdentityValuationData} (f : AddSubgroupDiffDifferentiableData S) (sg : AnalyticAtFderivCondition) (B : ContainsSpecialLinearImpl R) {g : ℕ} (h : g ≤ R) : submoduleInProof_35 45 R (binaryPolynomialSubmodule g) := by
+theorem aevalEqSpan {S : EvenAevalIdentityValuationData} (f : AddSubgroupDiffDifferentiableData S) (sg : AnalyticAtFderivCondition) (B : IsLarge R) {g : ℕ} (h : g ≤ R) : submoduleInProof_35 45 R (binaryPolynomialSubmodule g) := by
   obtain ⟨-, l1, l2Impl, logLeMul, addBound_3, dimInProof_3, dimInProof_2, dimInProof_5, mulVecLinArithmeticAction, -, -, a1, -, dbImpl, c2, f1⟩ := f.elimMono
   have G : subgroupInProof_4 g ≤ A 3 R := by
     rw [subgroupInProof_4, Fintype.card_prod, Fintype.card_prod, Fintype.card_fin, cardEqAdd]
@@ -59,7 +59,7 @@ theorem baseElimMono (kf : K.ContainsSpecialLinearNcardCondition) (normedFieldEq
   have B₁ := ValInvImpTheory.factorialBound (j := 60) (ValInvImpTheory.factorialBound (j := 40) B)
   have u : ∀ {a}, a ≤ A 40 R → a ≤ A 45 (A 60 (A 40 R)) := fun h => ValInvImpTheory.powIdentity_2 (ValInvImpTheory.powIdentity_2 h)
   have v : ∀ {a}, a ≤ A 45 (A 60 (A 40 R)) → a ≤ F (A 45 (A 60 (A 40 R))) := fun h => (ValInvImpTheory.powIdentity_2 h).trans (grImpl.le _)
-  have B₀ : ContainsSpecialLinearImpl _ := v (ValInvImpTheory.factorialBound B₁)
+  have B₀ : IsLarge _ := v (ValInvImpTheory.factorialBound B₁)
   obtain ⟨isAdicCompleteIdeal_2, a₀, differentiableOnIdentity⟩ := Ab.submoduleInProof_395 B₀ l1 l2Impl base a1 dbImpl c2 f1 addBound_3 dimInProof_2 t1 valuationSubringNormIdentity submoduleInProof_36 gen injectiveIdentity re mvPolynomialSubring tor (intermediateFieldAlgebraicNumbers_2.intermediateFieldPos_3 valuationSubringNormIdentity gen tor)
     (fun g h => submoduleInProof_218 f sg (ValInvImpTheory.factorialBound B) (ValInvImpTheory.powIdentity_2 n) (ValInvImpTheory.up d) (h.trans r)) (fun g h => inlInr_2.le (aevalEqSpan f sg B₁ h) (v le_rfl))
     (fun g h => lc D.n D.L (idealMvPowerSeries_2 g) c₀ _ (ValInvImpTheory.factorialBound B₁) (u (ValInvImpTheory.powIdentity_2 n)) (fun a b c => by

@@ -87,5 +87,5 @@ theorem matrixSubringReg (elimBound : PadicFrobenius.SubringCountableCondition) 
   have y2 := (x2Impl.mul v1).mul (mapMatrixInProof_4 τ.toRingHom (x2Impl.fderivIdentity powBoundInProof_2))
   rw [mul_assoc h, ← mul_assoc ϱ, r2, one_mul, mul_assoc, show ϱ.map τ = τ.toRingHom.mapMatrix ϱ from rfl, ← map_mul, ← mul_assoc ϱ, r2, one_mul] at y2
   rw [inv_eq_left_inv a3]
-  exact ⟨y1Impl, fun a b => let ⟨i, q, _⟩ := y2.ex γ.toTwoFamGenSymData y1Impl a; ⟨i, y2.scalarColumnImage b q⟩⟩
+  exact ⟨y1Impl, fun a b => let ⟨i, q, _⟩ := y2.ex γ.toTwoFamGenSymData y1Impl a; ⟨i, y2.apply_eq_zero_of_ne b q⟩⟩
 end PureShimura.ChevalleyGroups

@@ -7,7 +7,7 @@ public import P.GaloisReductionEstimates.RationalBoxSums.MatrixEqZero2
 noncomputable section
 open scoped NNReal BigOperators
 namespace ArtinLSeries.SubTranscendentalCondition.SigmaMkApplyUnivSigmaUnivTheory
-open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 

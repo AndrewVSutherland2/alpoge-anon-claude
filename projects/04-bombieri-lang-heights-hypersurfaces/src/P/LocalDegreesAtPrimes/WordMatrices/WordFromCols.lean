@@ -55,7 +55,7 @@ theorem inlIff_5 {l l' : SubMatrixWordWordData A σ} {J : ℕ} {x} : x ∈ (subI
   rfl
 
 theorem wordInProof_5 (l l' : SubMatrixWordWordData A σ) (J : ℕ) : A.IsStepGenerated (subInProof_158 l l' J) :=
-  submoduleSystemInf (submoduleSystemDirectSumSubmodules (l.word J) (l'.word J)) (comapSubmoduleSub _ subInProof_21)
+  submoduleSystemInf (submoduleSystemDirectSumSubmodules (l.word J) (l'.word J)) (comapSub _ subInProof_21)
 
 def cellLeExp (l l' : SubMatrixWordWordData A σ) : SubMatrixWordWordData A σ :=
   subringLinearMap (subInProof_158 l l') (fun J => Matrix.fromCols 0 (l'.t J)) (wordInProof_5 l l') (filterLeMul_4 l l') (existsFilterMatrix_3 l l')
@@ -109,7 +109,7 @@ theorem submoduleSystemEqMatrix_3 (d : ArakelovDegree A) {ι ι' : Type} [Fintyp
   set pr : Matrix ι' (ι ⊕ ι') ℚ := Matrix.fromCols 0 1 with hpr
   have arithmeticActionIdentity_36 : ∀ x, ArithmeticProofFramework.arithmeticAction A.M.W pr x = fun k => x (.inr k) := fun x => by
     rw [arithmeticActionIdentity_6, arithmeticActionEqZero, arithmeticActionEqEval, zero_add]
-  have wK : A.IsStepGenerated K := submoduleSystemInf (submoduleSystemDirectSumSubmodules hS hS') (comapSubmoduleSub _ subInProof_21)
+  have wK : A.IsStepGenerated K := submoduleSystemInf (submoduleSystemDirectSumSubmodules hS hS') (comapSub _ subInProof_21)
   have mul : t' * pr = Matrix.fromCols 0 t' := by simp [hpr, Matrix.mul_fromCols]
   have gEqInl : (K.map pr : A.M.Sub ι') = S' := by
     refine SubmoduleSystem.Sub.ext fun y => ⟨fun ⟨x, hx, e⟩ => ?_, fun hy => ?_⟩
@@ -121,18 +121,18 @@ theorem submoduleSystemEqMatrix_3 (d : ArakelovDegree A) {ι ι' : Type} [Fintyp
       exact add_eq_zero_iff_eq_neg.2 e
   have ker : K ⊓ SubmoduleSystem.Sub.comap (t' * pr) ⊥ = directSumSubspace (S ⊓ SubmoduleSystem.Sub.comap t ⊥) (S' ⊓ SubmoduleSystem.Sub.comap t' ⊥) := by
     refine SubmoduleSystem.Sub.ext fun x => ?_
-    simp only [hK, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subIff_3, arithmeticActionIdentity_6, arithmeticActionIdentity, arithmeticActionIdentity_36]
+    simp only [hK, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subIff_3, arithmeticActionIdentity_6, arithmeticActionIdentity, arithmeticActionIdentity_36]
     exact ⟨fun ⟨⟨h, e⟩, e'⟩ => ⟨⟨h.1, by simpa [e'] using e⟩, h.2, e'⟩,
       fun ⟨h, h'⟩ => ⟨⟨⟨h.1, h'.1⟩, by rw [h.2, h'.2, add_zero]⟩, h'.2⟩⟩
   have zero : ∀ {X : A.M.Sub ι} {X' : A.M.Sub ι'}, A.IsStepGenerated X → A.IsStepGenerated X' → d.rationalMapDegreeDefect (directSumSubspace X X') pr = 0 := by
     intro X X' hX hX'
     have := d.matrixEqSubmoduleSystem hX hX' (0 : Matrix Unit ι ℚ) 0 (by simp)
     rw [Matrix.fromCols_zero, d.valueEqZero_62 hX (by simp), d.valueEqZero_62 (submoduleSystemDirectSumSubmodules hX hX') (by simp),
-      SubmoduleSystem.Sub.comapSubmoduleEqTop, inf_top_eq] at this
+      SubmoduleSystem.Sub.comapEqTop, inf_top_eq] at this
     linarith
   have h₁ := d.matrixEqSubmoduleSystem hS hS' t t' (ht ▸ le_top)
   have h₂ := d.submoduleSystemEqSub_2 wK t' pr
-  rw [ker, zero (submoduleSystemInf hS (comapSubmoduleSub _ subInProof_21)) (submoduleSystemInf hS' (comapSubmoduleSub _ subInProof_21)), gEqInl, mul] at h₂
+  rw [ker, zero (submoduleSystemInf hS (comapSub _ subInProof_21)) (submoduleSystemInf hS' (comapSub _ subInProof_21)), gEqInl, mul] at h₂
   linarith
 
 variable {d : ArakelovDegree A} (R : (linearIndependentEqInl d σ).Real)

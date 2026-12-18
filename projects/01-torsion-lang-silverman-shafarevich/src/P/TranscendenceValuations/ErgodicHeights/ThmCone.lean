@@ -23,7 +23,7 @@ def PolynomialDifferentiableCondition : Prop := MvPolynomialSubringCondition_3 f
 def ExpCondition_3 {t : ℕ} (n : ℕ) (s : Fin t → ℂ) : Prop := ∀ j, exp (n * s j) = 1
 
 section hom
-variable {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : HomogeneousImpl θ B)
+variable {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : GroupUniformization θ B)
 abbrev V := Fin H.g → ℂ
 abbrev U := Fin H.t → ℂ
 def addSubgroupInProof_6 (l : V H) (a : V H → U H) : Prop := ∀ z u, ∃ c : ℂ, H.Φ (z + l, u + a z) = c • H.Φ (z, u)
@@ -84,7 +84,7 @@ def FinrankConditionCondition_4 : Prop := InjectiveSubmoduleCondition → BasisA
 def FinrankConditionCondition_5 : Prop := InjectiveSubmoduleCondition → BasisAevalIdentityCondition → SubsemiringDepFderivCondition → DenseDenseConditionCondition → AddSubgroupCondition_8 → IsOfFinOrderExpCondition → IsOfFinOrderExpCondition_2
 def FinrankConditionHomogeneousCondition : Prop := HomogeneousIntermediateField fun H => ∀ S p₀ L, DimFinrankCondition H S p₀ L → ∃ L' σ r N, ∃ n m : Fin r → _, FinrankCondition H L L' σ N n m
 def HomogeneousSubmoduleCondition : Prop := ExpBasisCondition → LieCardCondition → SubmoduleCondition_73 → SubmoduleExpCondition_5 → BasisAevalIdentityCondition → ratFuncAlgebraicClosure → FinrankConditionHomogeneousCondition
-def FinrankConditionDimCondition (P : ∀ {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : HomogeneousImpl θ B), V H × U H → Submodule ℂ (V H × U H) → Submodule ℂ (V H) →
+def FinrankConditionDimCondition (P : ∀ {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : GroupUniformization θ B), V H × U H → Submodule ℂ (V H × U H) → Submodule ℂ (V H) →
     (V H →ₗ[ℂ] U H) → ∀ {r : ℕ}, (Fin r → Fin H.t → ℤ) → Prop) : Prop :=
   HomogeneousIntermediateField fun H => ∀ S p₀ L L' σ r N (n m : Fin r → _), DimFinrankCondition H S p₀ L → FinrankCondition H L L' σ N n m → P H p₀ L L' σ n
 def DimFinrankCondition_2 : Prop := FinrankConditionDimCondition fun H p₀ _ L' σ _ n => dim (ZcImpl ((H.Φ <| p₀ + ·) '' {v | v.1 ∈ L'})) ≤ finrank ℂ L' + H.t + 1 ∧

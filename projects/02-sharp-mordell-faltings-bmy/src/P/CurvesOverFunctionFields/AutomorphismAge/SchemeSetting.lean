@@ -62,17 +62,17 @@ def SupportMonomialCondition : Prop := ∀ (L K K' : Type) [Field L] [Field K] [
       P'.val (φ q * X'.D (φ X.x) ^ 2 * (P'.aevalIff_4 / X'.D P'.aevalIff_4) ^ 2) = P.val (q * (P.aevalIff_4 / X.D P.aevalIff_4) ^ 2)
 
 def ClosedAppSubAppData : Prop := ∀ (L K : Type) [Field L] [Field K] [Algebra L K] [IrreducibleSubmoduleCondition L K] (X : Frame L K),
-  (∀ P : PlaceImpl L K, arithmeticActionImpl 1 P = P ∧ aevalIdentity_12 1 P = 1) ∧ pull X 1 = 1 ∧ ∀ φ ψ : K ≃ₐ[L] K,
-    (∀ P, arithmeticActionImpl (φ * ψ) P = arithmeticActionImpl φ (arithmeticActionImpl ψ P)) ∧ pull X (φ * ψ) = pull X φ * pull X ψ ∧
-    (∀ n : ℕ, arithmeticActionImpl (φ ^ n) = (arithmeticActionImpl φ)^[n] ∧ pull X (φ ^ n) = pull X φ ^ n) ∧ Function.Bijective (arithmeticActionImpl φ) ∧
-    (∀ P f, (arithmeticActionImpl φ P).valuationIdentity (φ f) = P.valuationIdentity f ∧ (arithmeticActionImpl φ P).val (φ f) = P.val f) ∧
+  (∀ P : PlaceImpl L K, mapPlace 1 P = P ∧ aevalIdentity_12 1 P = 1) ∧ pull X 1 = 1 ∧ ∀ φ ψ : K ≃ₐ[L] K,
+    (∀ P, mapPlace (φ * ψ) P = mapPlace φ (mapPlace ψ P)) ∧ pull X (φ * ψ) = pull X φ * pull X ψ ∧
+    (∀ n : ℕ, mapPlace (φ ^ n) = (mapPlace φ)^[n] ∧ pull X (φ ^ n) = pull X φ ^ n) ∧ Function.Bijective (mapPlace φ) ∧
+    (∀ P f, (mapPlace φ P).valuationIdentity (φ f) = P.valuationIdentity f ∧ (mapPlace φ P).val (φ f) = P.val f) ∧
     (IsOfFinOrder φ → ∀ P, 0 < mapsToIdentity φ P ∧ mapsToIdentity φ P ∣ orderOf φ) ∧
-    ∀ P, arithmeticActionImpl φ P = P → (∀ f, f ≠ 0 → P.valuationIdentity (φ f / f) = 0 ∧ P.val (φ f / f) = aevalIdentity_12 φ P ^ P.valuationIdentity f) ∧
+    ∀ P, mapPlace φ P = P → (∀ f, f ≠ 0 → P.valuationIdentity (φ f / f) = 0 ∧ P.val (φ f / f) = aevalIdentity_12 φ P ^ P.valuationIdentity f) ∧
       (∀ q, q ≠ 0 → P.valuationIdentity (pull X φ q / q) = 0 ∧ P.val (pull X φ q / q) = aevalIdentity_12 φ P ^ (P.valuationIdentity q + 2 * X.K P + 2)) ∧
-      (arithmeticActionImpl ψ P = P → aevalIdentity_12 (φ * ψ) P = aevalIdentity_12 φ P * aevalIdentity_12 ψ P)
+      (mapPlace ψ P = P → aevalIdentity_12 (φ * ψ) P = aevalIdentity_12 φ P * aevalIdentity_12 ψ P)
 
 def PlaceIsOfFinOrderCondition : Prop := ∀ (L K : Type) [Field L] [Field K] [Algebra L K] [IrreducibleSubmoduleCondition L K] (φ : K ≃ₐ[L] K)
-  (P : PlaceImpl L K), IsOfFinOrder φ → arithmeticActionImpl φ P = P → IsPrimitiveRoot (aevalIdentity_12 φ P) (orderOf φ)
+  (P : PlaceImpl L K), IsOfFinOrder φ → mapPlace φ P = P → IsPrimitiveRoot (aevalIdentity_12 φ P) (orderOf φ)
 
 def IsOfFinOrderPlaceCondition : Prop := ∀ (L K : Type) [Field L] [Field K] [Algebra L K] [IrreducibleSubmoduleCondition L K] (φ : K ≃ₐ[L] K),
   IsOfFinOrder φ → ∃ (h : ℕ) (Z : Finset (PlaceImpl L K)), (∀ P, P ∈ Z ↔ mapsToIdentity φ P ≠ orderOf φ) ∧
@@ -80,16 +80,16 @@ def IsOfFinOrderPlaceCondition : Prop := ∀ (L K : Type) [Field L] [Field K] [A
 
 def DistCondition : Prop := ∀ (L K : Type) [Field L] [Field K] [Algebra L K] [IrreducibleSubmoduleCondition L K] (φ : K ≃ₐ[L] K),
   IsOfFinOrder φ → ∀ Q, mapsToIdentity φ Q < orderOf φ → mapsToIdentity φ Q ≤ 2 * genusImpl L K + 2 ∧
-    ∀ P, arithmeticActionImpl φ P = P → P ≠ Q → mapsToIdentity φ Q ≤ 2 * genusImpl L K + 1
+    ∀ P, mapPlace φ P = P → P ≠ Q → mapsToIdentity φ Q ≤ 2 * genusImpl L K + 1
 
 def ComputableNumberFieldCondition_3 : Prop := FrameCondition_10 fun L K _ _ _ _ E φ _ _ d s => ∃ (h : ℕ) (R : Finset (PlaceImpl L K)),
   (d : ℤ) = orderOf φ * (2 * (h : ℤ) - 2) + ∑ Q ∈ R, ((orderOf φ : ℤ) - (1 - E Q) * mapsToIdentity φ Q) ∧
   (s : ℤ) = ∑ Q ∈ R, E Q * mapsToIdentity φ Q ∧ (∀ Q ∈ R, E Q = 1 ∨ mapsToIdentity φ Q < orderOf φ) ∧
-  ∀ P, E P = 1 → arithmeticActionImpl φ P = P → P ∈ R
+  ∀ P, E P = 1 → mapPlace φ P = P → P ∈ R
 
 def OrderOfCondition : Prop := FrameCondition_10 fun _ _ _ _ _ _ _ φ _ _ d _ => orderOf φ ≤ 16 * d
 
-def ArithmeticActionOrderOfCondition : Prop := FrameCondition_10 fun _ _ _ _ _ _ E φ _ _ d s => ∀ P, E P = 1 → arithmeticActionImpl φ P = P → orderOf φ ≤ d ∨
+def ArithmeticActionOrderOfCondition : Prop := FrameCondition_10 fun _ _ _ _ _ _ E φ _ _ d s => ∀ P, E P = 1 → mapPlace φ P = P → orderOf φ ≤ d ∨
   (∃ o, o ∣ orderOf φ ∧ orderOf φ = d + o ∧ ∃ Q, E Q = 1 ∧ s = mapsToIdentity φ Q + 1) ∨
   (s = 1 ∧ (orderOf φ ≤ 3 * d ∨ orderOf φ ≤ 2 * d + 4))
 
@@ -113,19 +113,19 @@ def FiniteDimensionalSubalgebraCondition : Prop := FrameCondition_10 fun L K _ _
   O.card + 1 = d + genusImpl L K ∧ (∀ j ∈ O, 1 ≤ j ∧ j + s ≤ 2 * d + 1) ∧ (∀ j, 1 ≤ j → j < d → j ∈ O) ∧
   (genusImpl L K = 1 → 2 ∈ O) ∧ ∀ j ∈ O, ∃ q ∈ X.R 2 E, q ≠ 0 ∧ P.valuationIdentity q + 2 * X.K P + 2 = j
 
-def ExpSymSubmoduleValuationSubringData : Prop := FrameCondition_10 fun _ _ _ _ _ X E φ e ζ _ _ => ∀ P k (O : Finset ℕ), arithmeticActionImpl φ P = P → aevalIdentity_12 φ P = ζ ^ k →
+def ExpSymSubmoduleValuationSubringData : Prop := FrameCondition_10 fun _ _ _ _ _ X E φ e ζ _ _ => ∀ P k (O : Finset ℕ), mapPlace φ P = P → aevalIdentity_12 φ P = ζ ^ k →
   (∀ j ∈ O, ∃ q ∈ X.R 2 E, q ≠ 0 ∧ P.valuationIdentity q + 2 * X.K P + 2 = j) →
     ∑ j ∈ O, ((j * k % e : ℕ) : ℝ) / e ≤ rangeFinInf e ζ (pull X φ) (X.R 2 E)
 
-def AnalyticOnNhdSubfieldCondition : Prop := FrameCondition_10 fun L K _ _ _ X E φ e ζ d _ => φ ≠ 1 → ∀ P (k : ℕ), E P = 1 → arithmeticActionImpl φ P = P →
+def AnalyticOnNhdSubfieldCondition : Prop := FrameCondition_10 fun L K _ _ _ X E φ e ζ d _ => φ ≠ 1 → ∀ P (k : ℕ), E P = 1 → mapPlace φ P = P →
   aevalIdentity_12 φ P = ζ ^ k → 1 ≤ (k : ℝ) / e + rangeFinInf e ζ (pull X φ) (X.R 2 E) ∨
     (genusImpl L K = 1 ∧ d = 1 ∧ 1 ≤ 4 * ((k : ℝ) / e) + rangeFinInf e ζ (pull X φ) (X.R 2 E)) ∨
     (1 / 4 ≤ (k : ℝ) / e ∧ ∃ Q, E Q = 1 ∧ mapsToIdentity φ Q = 3) ∨
     (1 / 2 ≤ (k : ℝ) / e ∧ φ ^ 2 = 1 ∧ ∃ Q, E Q = 1 ∧ mapsToIdentity φ Q = 2)
 
-def SchemeSettingImpl : Prop := ∀ (L K : Type) [Field L] [Field K] [Algebra L K] [IrreducibleSubmoduleCondition L K] (X : Frame L K)
+def GenusZeroTwoPlaces : Prop := ∀ (L K : Type) [Field L] [Field K] [Algebra L K] [IrreducibleSubmoduleCondition L K] (X : Frame L K)
   (P Q : PlaceImpl L K), genusImpl L K = 0 → P ≠ Q →
-  (∀ φ : K ≃ₐ[L] K, (arithmeticActionImpl φ P = P → arithmeticActionImpl φ Q = Q → aevalIdentity_12 φ P * aevalIdentity_12 φ Q = 1) ∧ (arithmeticActionImpl φ P = Q → arithmeticActionImpl φ Q = P → φ ^ 2 = 1)) ∧
+  (∀ φ : K ≃ₐ[L] K, (mapPlace φ P = P → mapPlace φ Q = Q → aevalIdentity_12 φ P * aevalIdentity_12 φ Q = 1) ∧ (mapPlace φ P = Q → mapPlace φ Q = P → φ ^ 2 = 1)) ∧
   ∃ y : K, X.R 2 (.single P 2 + .single Q 2) = L ∙ y ∧ P.val (y * (P.aevalIff_4 / X.D P.aevalIff_4) ^ 2) = 1 ∧
     Q.val (y * (Q.aevalIff_4 / X.D Q.aevalIff_4) ^ 2) = 1
 
@@ -136,13 +136,13 @@ def FrameSingleCondition : Prop := ∀ (L K : Type) [Field L] [Field K] [Algebra
 def TopRangeBoundCondition : Prop := LamDataCondition fun L _ S G e ζ _ => G.σ ^ e = 1 ∧ G.π ^ e = 1 ∧
   (∀ (k : ℕ) β, ((G.π ^ k) β).1 = (G.σ ^ k) β.1 ∧ (G.π ^ k) (S.topInProof β) = S.topInProof ((G.π ^ k) β)) ∧
   (∀ β, (G.π β ∈ S.rangeBound ↔ β ∈ S.rangeBound) ∧ (G.π β ∈ S.topIdentity ↔ β ∈ S.topIdentity)) ∧
-  (∀ β ∈ S.topIdentity, S.signIdentity (G.π β) = G.π (S.signIdentity β)) ∧ (∀ (k : ℕ) i, (G.σ ^ k) i = i → ∃ φ, G.RelativeInequalityAt k i φ) ∧
-  (∀ k i φ, G.RelativeInequalityAt k i φ → (∀ ψ, G.RelativeInequalityAt k i ψ → ψ = φ) ∧ (∀ m, G.RelativeInequalityAt (k * m) i (φ ^ m)) ∧
+  (∀ β ∈ S.topIdentity, S.signIdentity (G.π β) = G.π (S.signIdentity β)) ∧ (∀ (k : ℕ) i, (G.σ ^ k) i = i → ∃ φ, G.PowRestrictsTo k i φ) ∧
+  (∀ k i φ, G.PowRestrictsTo k i φ → (∀ ψ, G.PowRestrictsTo k i ψ → ψ = φ) ∧ (∀ m, G.PowRestrictsTo (k * m) i (φ ^ m)) ∧
     (0 < S.d i → CellData (S.X i) (S.wittVectorRangeBound i) φ e ζ (S.d i).toNat (S.val i))) ∧ ((∀ i, G.submoduleMatrix_2 i) → G.Φ = 1)
 
-def RelativeInequalityAtSingleCondition : Prop := LamDataCondition fun L _ S G e ζ _ => SubmoduleFinrankBoundCondition e ζ G.T (S.mvPowerSeries_2 2 0) ∧ G.T ^ e = 1 ∧
+def PowRestrictsToSingleCondition : Prop := LamDataCondition fun L _ S G e ζ _ => SubmoduleFinrankBoundCondition e ζ G.T (S.mvPowerSeries_2 2 0) ∧ G.T ^ e = 1 ∧
   (∀ i, ∀ q ∈ zMemRange S i, G.T q ∈ zMemRange S (G.σ i)) ∧
-  (∀ i φ, G.RelativeInequalityAt 1 i φ → ∀ y, G.T (Pi.single i y) = Pi.single i (pull (S.X i) φ y)) ∧
+  (∀ i φ, G.PowRestrictsTo 1 i φ → ∀ y, G.T (Pi.single i y) = Pi.single i (pull (S.X i) φ y)) ∧
   ∀ q ∈ S.mvPowerSeries_2 2 0, ∀ β ∈ S.rangeBound,
     (G.π β).2.val (G.T q (G.π β).1 * S.gen (G.π β) ^ (2 : ℤ)) = β.2.val (q β.1 * S.gen β ^ (2 : ℤ))
 
@@ -152,13 +152,13 @@ def DepSubalgebraEndDegreeDepData : Prop := ∀ (L : Type) [Field L] (S : FintFi
   ∀ i, S.d i = 0 → zMemRange S i = ⊥
 
 def ClsPrimesCondition : Prop := LamDataCondition fun L _ S G e ζ _ => matrixEqExp e ζ G.T (S.mvPowerSeries_2 2 0) ≤ 2000 * G.A e ζ ∧
-  (∀ i φ, G.RelativeInequalityAt 1 i φ → 0 < S.d i → rangeFinInf e ζ (pull (S.X i) φ) ((S.X i).R 2 (S.wittVectorRangeBound i)) ≤ G.A e ζ) ∧
+  (∀ i φ, G.PowRestrictsTo 1 i φ → 0 < S.d i → rangeFinInf e ζ (pull (S.X i) φ) ((S.X i).R 2 (S.wittVectorRangeBound i)) ≤ G.A e ζ) ∧
   (∀ i, ¬G.submoduleMatrix_2 i → 5000 ≤ S.d i → 2 ≤ G.A e ζ) ∧ (G.existsMatrixFull.card : ℝ) ≤ 8 * G.A e ζ
 
 def LamTopIdentityCondition_2 : Prop := LamDataCondition fun _ _ S G _ ζ lam => ∀ β ∈ S.topIdentity,
-  (∀ k φ φ', (G.π ^ k) β = β → G.RelativeInequalityAt k β.1 φ → G.RelativeInequalityAt k (S.signIdentity β).1 φ' →
+  (∀ k φ φ', (G.π ^ k) β = β → G.PowRestrictsTo k β.1 φ → G.PowRestrictsTo k (S.signIdentity β).1 φ' →
     aevalIdentity_12 φ β.2 * aevalIdentity_12 φ' (S.signIdentity β).2 = ζ ^ (k * (lam β + lam (S.signIdentity β)))) ∧
-  ∀ φ, G.π β = S.signIdentity β → G.RelativeInequalityAt 2 β.1 φ → aevalIdentity_12 φ β.2 = ζ ^ (lam β + lam (S.signIdentity β))
+  ∀ φ, G.π β = S.signIdentity β → G.PowRestrictsTo 2 β.1 φ → aevalIdentity_12 φ β.2 = ζ ^ (lam β + lam (S.signIdentity β))
 
 def ElimExpCondition : Prop := LamDataCondition fun _ _ S G e _ lam => ∀ β ∈ S.topIdentity,
   (G.submoduleMatrix_2 β.1 → G.submoduleMatrix_2 (S.signIdentity β).1 → 1 ≤ normLeN S e lam β) ∧ (G.submoduleMatrix_2 (S.signIdentity β).1 → G.π β = β) ∧
@@ -195,7 +195,7 @@ def NumberFieldFinrankCondition_12 : Prop := GenusConditionEtaleCoordinates_3 fu
 
 def RangeBoundTopCondition_6 : Prop := GenusFrameCondition fun L Ω F _ _ _ _ _ _ _ b S M => ∀ (j : CommAlgebraMapNeTopData Ω F F) (G : IsUnitCondition S) (k : ℕ),
   KillingFormToSubmoduleCondition M j G k → ∀ β ∈ S.rangeBound, ∀ φ φ' (c : Ω) (η : L), (G.π ^ k) β = β → (G.π ^ k) (S.topInProof β) = S.topInProof β →
-  G.RelativeInequalityAt k β.1 φ → G.RelativeInequalityAt k (S.topInProof β).1 φ' → M.par β * M.par (S.topInProof β) = algebraMap Ω F c →
+  G.PowRestrictsTo k β.1 φ → G.PowRestrictsTo k (S.topInProof β).1 φ' → M.par β * M.par (S.topInProof β) = algebraMap Ω F c →
   b (j.τ c / c - algebraMap L Ω η) < 1 → aevalIdentity_12 φ β.2 * aevalIdentity_12 φ' (S.topInProof β).2 = η
 
 def AlgebraMapCondition_20 : Prop := GenusFrameCondition fun L Ω F _ _ _ _ _ _ X b S M =>
@@ -295,14 +295,14 @@ def CardCondition_15 : Prop := EndSubmoduleCondition → UnivFilterCondition →
 def CardConditionSchemeSettingCondition : Prop := CardInjectiveSupportMonomialPrimes → PlaceInjectiveCondition → PullFinrankCondition → FiniteDimensionalSubalgebraCondition
 def CardConditionSchemeSettingCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → EndSubmoduleCondition → ClosedAppSubAppData → PlaceInjectiveCondition → PullFinrankCondition → ExpSymSubmoduleValuationSubringData
 def CardConditionSchemeSettingCondition_3 : Prop := CardCondition_51 → ClosedAppSubAppData → PlaceIsOfFinOrderCondition → ArithmeticActionOrderOfCondition → FiniteDimensionalSubalgebraCondition → ExpSymSubmoduleValuationSubringData → AnalyticOnNhdSubfieldCondition
-def SchemeSettingCondition : Prop := CardInjectiveSupportMonomialPrimes → ClosedAppSubAppData → SchemeSettingImpl
+def SchemeSettingCondition : Prop := CardInjectiveSupportMonomialPrimes → ClosedAppSubAppData → GenusZeroTwoPlaces
 def SchemeSettingIsCMConditionCondition_3 : Prop := CardInjectiveSupportMonomialPrimes → FrameSingleCondition
 def SchemeSettingIsCMConditionCondition_4 : Prop := CardInjectiveSupportMonomialPrimes → GenusRangeBoundCondition_2 → ClosedAppSubAppData → TopRangeBoundCondition
-def SchemeSettingIsCMConditionCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → GenusRangeBoundCondition_2 → SupportMonomialCondition → TopRangeBoundCondition → RelativeInequalityAtSingleCondition
-def SchemeSettingIsCMConditionCondition : Prop := CardInjectiveSupportMonomialPrimes → GenusRangeBoundCondition_2 → SchemeSettingImpl → FrameSingleCondition → DepSubalgebraEndDegreeDepData
-def IsCMConditionSchemeSettingCondition : Prop := GenusRangeBoundCondition_2 → EndSubmoduleCondition → EndSubmoduleCondition_3 → SubmoduleZModSubfieldModulesData → IsCMCondition → PullFinrankCondition → toAffinePoint_2 → TopRangeBoundCondition → RelativeInequalityAtSingleCondition →
+def SchemeSettingIsCMConditionCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → GenusRangeBoundCondition_2 → SupportMonomialCondition → TopRangeBoundCondition → PowRestrictsToSingleCondition
+def SchemeSettingIsCMConditionCondition : Prop := CardInjectiveSupportMonomialPrimes → GenusRangeBoundCondition_2 → GenusZeroTwoPlaces → FrameSingleCondition → DepSubalgebraEndDegreeDepData
+def IsCMConditionSchemeSettingCondition : Prop := GenusRangeBoundCondition_2 → EndSubmoduleCondition → EndSubmoduleCondition_3 → SubmoduleZModSubfieldModulesData → IsCMCondition → PullFinrankCondition → toAffinePoint_2 → TopRangeBoundCondition → PowRestrictsToSingleCondition →
   DepSubalgebraEndDegreeDepData → ClsPrimesCondition
-def SchemeSettingCondition_2 : Prop := GenusRangeBoundCondition_2 → ClosedAppSubAppData → SchemeSettingImpl → TopRangeBoundCondition → LamTopIdentityCondition_2
+def SchemeSettingCondition_2 : Prop := GenusRangeBoundCondition_2 → ClosedAppSubAppData → GenusZeroTwoPlaces → TopRangeBoundCondition → LamTopIdentityCondition_2
 def ArithmeticCondition_41 : Prop := GenusRangeBoundCondition_2 → ClosedAppSubAppData → PlaceIsOfFinOrderCondition → OrderOfCondition → TopRangeBoundCondition → LamTopIdentityCondition_2 → ElimExpCondition
 def ArithmeticConditionCondition_33 : Prop := GenusRangeBoundCondition_2 → ClosedAppSubAppData → AnalyticOnNhdSubfieldCondition → TopRangeBoundCondition → ClsPrimesCondition → LamTopIdentityCondition_2 → ElimExpCondition → LamTopIdentityCondition
 def ArithmeticConditionCondition_49 : Prop := GenusRangeBoundCondition_2 → RealZMODConditionCondition
@@ -316,7 +316,7 @@ def LamConditionCondition_3 : Prop := CardInjectiveSupportMonomialPrimes → Ske
 def LamConditionCondition : Prop := NormValuationMeanVData → SkelGaussSumVertexParData → SubgroupCoreConditionCondition → AlgebraMapCondition_20 → SubmoduleSpanCondition_18
 def LamConditionCondition_9 : Prop := SkelGaussSumVertexParData → MvPolynomialIsPreconnectedCondition → LamAlgebraMapCondition_3 → RangeBoundTopCondition_6 → LamRangeBoundCondition
 def LamConditionCondition_12 : Prop := EndSubmoduleCondition → LamAlgebraMapCondition_3 → AlgebraMapCondition_20 → SubmoduleSpanCondition_18 → LamCondition_19
-def LamConditionCanonConditionCondition : Prop := NormValuationMeanVData → SkelGaussSumVertexParData → GenusConditionEtaleCoordinates → GenusConditionDeltaCondition → RelativeInequalityAtSingleCondition → ClsPrimesCondition → SubRelCondition → ArithmeticCondition_320 →
+def LamConditionCanonConditionCondition : Prop := NormValuationMeanVData → SkelGaussSumVertexParData → GenusConditionEtaleCoordinates → GenusConditionDeltaCondition → PowRestrictsToSingleCondition → ClsPrimesCondition → SubRelCondition → ArithmeticCondition_320 →
   LamAlgebraMapCondition_3 → NumberFieldFinrankCondition_12 → LamRangeBoundCondition → LamCondition_19 → GenusConditionGenusCondition_4
 def CanonConditionSpanConditionCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → ValuationSubringUniformBounds
 def CanonConditionSpanConditionCondition : Prop := NormValuationMeanVData → GenusConditionSubmoduleCondition → IsAlgebraicCondition
@@ -329,6 +329,6 @@ def MatrixFderivPositivityCondition : Prop := NormValuationMeanVData → Derivat
 def PositivityCanonConditionCondition : Prop := NormValuationMeanVData → GenusConditionGenusCondition_4 → ValuationSubringUniformBounds → IsAlgebraicCondition → DerivationAlgebraMapCondition_3 → ValuationConditionCondition → ImpCongrRightData → GenusSubmoduleCondition
 def LiftEtaleCoordinatesCondition : Prop := NormValuationMeanVData → FamCardCondition
 def LiftCountCondition : Prop := NormValuationMeanVData → GenusConditionSubmoduleCondition → GenusConditionDeltaCondition → PositivityImpl → SubgroupEquivBoxPminData → CanonCondition → ValuationConditionCondition → matrixFderiv → GenusSubmoduleCondition →
-  FamCardCondition → CountImpl
+  FamCardCondition → DerivationEstimates
 
 end Arithmetic.FunctionFieldCurves.AutomorphismAge

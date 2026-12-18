@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace MeasurableZeroPropDecidableTheory
@@ -143,11 +143,11 @@ theorem existsLabValuationSubring (L : Type) [Field L] [NumberField L] [IsGalois
     rw [← Real.log_pow, Real.exp_log (pow_pos hq _)]
     simp [expIdentity, Fintype.card_pi, ZMod.card]
   have hVc : ∀ (A : Finset σ) (k : σ ⊕ σ),
-      V A k = w.submoduleInProof_5 1 (ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59 w lab π A U Yv k) := by
+      V A k = w.submoduleInProof_5 1 (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59 w lab π A U Yv k) := by
     intro A k
     rcases k with β | β
     · rw [hVl]
-      by_cases hSubringMembership_2 : β ∈ A <;> simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59, hSubringMembership_2, ↓reduceIte] <;> rfl
+      by_cases hSubringMembership_2 : β ∈ A <;> simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59, hSubringMembership_2, ↓reduceIte] <;> rfl
     · rw [hVr]; rfl
   have hInsertIdentity : ∀ (A : Finset σ) (α : σ) (k : σ ⊕ σ), k ≠ .inl α → V (insert α A) k = V A k := by
     intro A α k hk
@@ -194,19 +194,19 @@ theorem existsLabValuationSubring (L : Type) [Field L] [NumberField L] [IsGalois
       ExportDependsOnTheory.submoduleIndep hUY ((Equiv.piSplitAt α fun β => expIdentity w.D (hLogBound_2 β) × expIdentity w.D (qYImpl β)).trans
         { toFun := fun z => (z.1.1, z.2, z.1.2), invFun := fun z => ((z.1, z.2.2), z.2.1),
           left_inv := fun _ => rfl, right_inv := fun _ => rfl })
-    have hUc : ∀ k : σ ⊕ σ, IsUniformLocal (ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59 w lab π A U Yv k) := by
+    have hUc : ∀ k : σ ⊕ σ, IsUniformLocal (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59 w lab π A U Yv k) := by
       rintro (β | β)
       · have hp : IsUniformLocal (pairVariables (U β) (Yv β)) := (iffCardSubmoduleIndep.1 hUY).1 β
         by_cases hSubringMembership_2 : β ∈ A
-        · simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59, hSubringMembership_2, ↓reduceIte]
+        · simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59, hSubringMembership_2, ↓reduceIte]
           obtain ⟨hX, -, hXY⟩ := indepIff.1 hp
           exact (Indep.mvPolynomialDvdAeval hX hXY fun y =>
             Equiv.addRight (expIdentity_2 (w.linearIndependentMemSubmodule lab) (hLogBound_2 β) (-(π * lieLeNorm (w.linearIndependentMemSubmodule lab) y)))).1
-        · simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59, hSubringMembership_2, ↓reduceIte]
+        · simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59, hSubringMembership_2, ↓reduceIte]
           exact ExportDependsOnTheory.submoduleSubmoduleHA hp
       · exact ExportDependsOnTheory.submoduleHASubmodule ((iffCardSubmoduleIndep.1 hUY).1 β)
     have hF₀ : ∀ b : {k : σ ⊕ σ // k ≠ .inl α ∧ k ≠ .inr α},
-        IsDeterminedBy (ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α (some (.inl b))))
+        IsDeterminedBy (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α (some (.inl b))))
           (fun ω j => (U j ω, Yv j ω) : MixedSampleSpace → ∀ j : {β // β ≠ α}, expIdentity w.D (hLogBound_2 j) × expIdentity w.D (qYImpl j)) := by
       rintro ⟨k, h1, h2⟩ ω ω' h
       rcases k with β | β
@@ -214,17 +214,17 @@ theorem existsLabValuationSubring (L : Type) [Field L] [NumberField L] [IsGalois
         obtain ⟨e1, e2⟩ := hrestImpl ω ω' h ⟨β, hNeInProof⟩
         have e1' : U β ω = U β ω' := e1
         have e2' : Yv β ω = Yv β ω' := e2
-        show ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (.inl β) ω =
-          ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (.inl β) ω'
+        show ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (.inl β) ω =
+          ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (.inl β) ω'
         by_cases hSubringMembership_2 : β ∈ A
-        · simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59, hSubringMembership_2, ↓reduceIte, PairMemDomUpperData.submoduleSubfieldZMod, PairMemDomUpperData.submoduleInProof_5, e1', e2']
-        · simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59, hSubringMembership_2, ↓reduceIte]
+        · simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59, hSubringMembership_2, ↓reduceIte, PairMemDomUpperData.submoduleSubfieldZMod, PairMemDomUpperData.submoduleInProof_5, e1', e2']
+        · simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59, hSubringMembership_2, ↓reduceIte]
           exact e1'
       · have hNeInProof : β ≠ α := fun e => h2 (by rw [e])
         exact (hrestImpl ω ω' h ⟨β, hNeInProof⟩).2
     have hEb : ∀ P' ∈ sc.ω.S, ∃ E : ({k : σ ⊕ σ // k ≠ .inl α ∧ k ≠ .inr α} ⊕ Unit) × (L ≃ₐ[ℚ] L) → MixedSampleSpace →
         ZMod ((P' : ℕ) ^ sc.n), w.ScCondition P' sc.n (sc.τ / 4) E (fun γ => w.submoduleInProof_5 1
-          (ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α (some γ)))) := by
+          (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α (some γ)))) := by
       intro P' hP'
       obtain ⟨E, hMonoIdentity_2⟩ := hE A P' hP'
       obtain ⟨squarefreeInProof_10, hMaxEqBy⟩ := hMonoIdentity_2
@@ -245,9 +245,9 @@ theorem existsLabValuationSubring (L : Type) [Field L] [NumberField L] [IsGalois
       have h := hMaxEqBy (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α (some γ)) τ'
       rw [hVc A] at h
       exact h
-    have hx0 := ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.monoLeRflGt w sc (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α)
+    have hx0 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.monoLeRflGt w sc (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α)
       (fun t => (MeasurableZeroPropDecidableTheory.measurableConditionLeOne_8 sc.n g lab hb t).1) (hx A)
-    have hx1 := ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.monoLeRflGt w sc (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α)
+    have hx1 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.monoLeRflGt w sc (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α)
       (fun t => (MeasurableZeroPropDecidableTheory.measurableConditionLeOne_8 sc.n g lab hb t).1) (hx (insert α A))
     have hV0 : V A (.inl α) = w.submoduleInProof_5 1 (U α) := by rw [hVl]; simp only [hMulEqSubMem_2, ↓reduceIte]
     have hV1 : V (insert α A) (.inl α) = w.submoduleInProof_5 1 (w.submoduleSubfieldZMod lab (U α) fun o => -(π * w.submoduleInProof_5 lab (Yv α) o)) := by
@@ -264,7 +264,7 @@ theorem existsLabValuationSubring (L : Type) [Field L] [NumberField L] [IsGalois
       rw [this]; linarith [sc.valuePos_2]
     have hp1 : eventProbability (fun o => V (insert α A) (.inl α) o ≠
         w.submoduleInProof_5 1 (U α) o + (lab⁻¹ • (-π)) * w.submoduleInProof_5 1 (Yv α) o) ≤ sc.τ / 4 := by
-      rw [hV1]; exact ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.zModBound_4 w lab hHouse_4 π (hAevalEqMapSub α)
+      rw [hV1]; exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.zModBound_4 w lab hHouse_4 π (hAevalEqMapSub α)
     have hu0 : p.1.ι (lab • (0 : 𝓞 L)) = 0 := by rw [_root_.smul_zero, map_zero]
     have hu1 : p.1.ι (lab • (lab⁻¹ • (-π))) = 0 := by rw [_root_.smul_inv_smul, map_neg, hπ, neg_zero]
     have hAlgebraMapNeZero : Real.log (1 + NumberField.house ((0 : 𝓞 L) : L)) ≤ sc.T := by
@@ -279,14 +279,14 @@ theorem existsLabValuationSubring (L : Type) [Field L] [NumberField L] [IsGalois
       linarith
     have hInlGt_2 : (fun o : Option ({k : σ ⊕ σ // k ≠ .inl α ∧ k ≠ .inr α} ⊕ Unit) =>
         V A (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α o)) = fun o => o.elim (V A (.inl α)) fun β => w.submoduleInProof_5 1
-          (ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α (some β))) := by
+          (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α (some β))) := by
       funext o
       rcases o with _ | β
       · rfl
       · exact hVc A _
     have hInlIdentity_20 : (fun o : Option ({k : σ ⊕ σ // k ≠ .inl α ∧ k ≠ .inr α} ⊕ Unit) =>
         V (insert α A) (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α o)) = fun o => o.elim (V (insert α A) (.inl α)) fun β =>
-          w.submoduleInProof_5 1 (ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α (some β))) := by
+          w.submoduleInProof_5 1 (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α (some β))) := by
       funext o
       rcases o with _ | β
       · rfl
@@ -324,7 +324,7 @@ theorem existsLabValuationSubring (L : Type) [Field L] [NumberField L] [IsGalois
         hCardLeExp := cardInProof_129
         hCardLeExp_2 := cardInProof_131
         valuationIdentity_2 := hNormLeExp
-        U := fun β => ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α (some β))
+        U := fun β => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory.submoduleZMod_59 w lab π A U Yv (ZeroFreeHalfPlane.HpIndepTheory.inlInr_39 α (some β))
         noneInProof := fun β => hUc _
         inlInProof_10 := hF₀
         inrInProof_3 := fun _ => ExportDependsOnTheory.submoduleInjectiveSubmodule _
@@ -351,4 +351,4 @@ theorem existsLabValuationSubring (L : Type) [Field L] [NumberField L] [IsGalois
           rw [Finset.card_insert_of_notMem hα]; push_cast; ring
   simpa using chain Finset.univ
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -19,7 +19,7 @@ def PowerSeriesDerivativeCondition_3 : Prop := ∀ b : CharpolyCarrier ℚ,
     PowerSeries.derivative (R := CharpolyCarrier ℚ) (powerSeries_13 b) = powerSeries_13 (D ℚ b)
 
 def DerivationDetCondition : Prop :=
-  ∀ (zilberPinkHeightsIdentity K : Type) [Field zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K] (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l l' : K)
+  ∀ (argumentInProof_168 K : Type) [Field argumentInProof_168] [Field K] [Algebra argumentInProof_168 K] (ddImpl : Derivation argumentInProof_168 K K) (l l' : K)
     (n n' : Fin 3 → K), (matrixInProof_256 ddImpl l n).det ≠ 0 →
     (matrixInProof_256 ddImpl l n).det • matrixMulVec ddImpl l' (matrixMulVec ddImpl l' (matrixMulVec ddImpl l' n')) =
       (matrixInProof_256 ddImpl l' n').mulVec ((matrixInProof_256 ddImpl l n).adjugate.mulVec (matrixMulVec ddImpl l (matrixMulVec ddImpl l (matrixMulVec ddImpl l n)))) →

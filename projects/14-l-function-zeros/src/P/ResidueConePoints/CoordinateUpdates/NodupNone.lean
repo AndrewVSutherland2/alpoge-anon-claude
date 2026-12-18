@@ -9,8 +9,8 @@ public import P.ResidueConePoints.CoordinateUpdates.PowLeDist
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.NodupFlatMapNodupSingletonTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NodupFlatMapNodupSingletonTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -164,4 +164,4 @@ theorem zModEqDerivation (w : PairMemDomUpperData L) (P : Nat.Primes) (hP : P �
       exact (hpr (some γ) t).trans (by linarith)
   · rw [ZeroFreeHalfPlane.PairMemDomUpperData.coreIdentity_2 w.derivationInProof P h7 n b, ZeroFreeHalfPlane.PairMemDomUpperData.coreIdentity_2 w.derivationInProof P h7 n b, isLtInProof_6]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.NodupFlatMapNodupSingletonTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NodupFlatMapNodupSingletonTheory

@@ -375,8 +375,8 @@ end OptimalSubvarieties.hNonsingInvMulIdentity
 end
 namespace MixedSiegelBounds.H
 open SiegelModularVarieties OptimalSubvarieties OptimalSubvarieties.ThetaGaloisOrbits OptimalSubvarieties.InrInlCondition
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower Le)
-theorem sqrtBound {g M R : ℕ} (hR : ContainsSpecialLinearImpl R) (hg : g ≤ R) (hM : M ≤ R) : 80 ≤ iteratedTower 3 R ∧ g ≤ iteratedTower 3 R ∧ 8 * M ^ 2 ≤ iteratedTower 3 R ∧
+open SiegelOptimalBounds (IsLarge iteratedTower Le)
+theorem sqrtBound {g M R : ℕ} (hR : IsLarge R) (hg : g ≤ R) (hM : M ≤ R) : 80 ≤ iteratedTower 3 R ∧ g ≤ iteratedTower 3 R ∧ 8 * M ^ 2 ≤ iteratedTower 3 R ∧
     Fintype.card (toLexInProof g M) ≤ iteratedTower 3 R ∧ Fintype.card (idealMvPowerSeries_2 g → Fin 2) ≤ iteratedTower 3 R ∧ 80 * iteratedTower 3 R ≤ iteratedTower 5 R :=
   have a : 80 ≤ iteratedTower 3 R := le_trans (by norm_num) (hR.mapDomainEqDegree 3)
   have i : Le 1 R (Fintype.card (idealMvPowerSeries_2 g)) := (Le.subInProof_2 hg).cardInProof_13.cardInProof_14 (Le.subInProof_2 hg).cardInProof_13

@@ -20,7 +20,7 @@ theorem powBoundEqOne (D : ℕ) (s : (PrimeFieldClosure p)ˣ) : (X.powBoundInPro
   apply Units.ext
   rw [MatrixZModCondition.torEqPow, Units.val_one]
   unfold SubfieldActSubgroupZModModulesData.powBoundInProof_16
-  rw [comapSubmoduleCellEq (X.measurableSumMeasurablePiApply 0) ((GenerateFromOneDivMulCancelTheory.coeffFinsuppMeasurable p D).map fun i => (s : PrimeFieldClosure p) ^ i)]
+  rw [mapCellEq (X.measurableSumMeasurablePiApply 0) ((GenerateFromOneDivMulCancelTheory.coeffFinsuppMeasurable p D).map fun i => (s : PrimeFieldClosure p) ^ i)]
   have hf : ((fun a => (s : PrimeFieldClosure p) ^ coeffFinsuppMeasurableId p D a) ∘ natDegreeNeEval 0) = 1 := by
     funext x
     have hl : ArithmeticProofFramework.PrimePowerModules.natDegreeNeEval 0 x = 0 := by

@@ -40,7 +40,7 @@ theorem valueNonneg_265 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
       RationalPointInProof y R' D o → distLeAdd y (sc.T ^ (1 / 1000 : ℝ)) Λ e →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_128 η m α.2).of_applyInProof h η) y (3 * sc.n * Real.log sc.Y) U δ →
       (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
-        Le zMod_2 y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) e₁) →
+        Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl) e₁) →
       submoduleInProof_46 (restrictImpl 1 (fun _ : matrixInProof_2 κ m => q) y) ≤
         Real.sqrt (Fintype.card (matrixInProof_2 κ m) * (m * (Real.log ε⁻¹ + 2))) + e₁ + e + oneInProof sc 9 := by
   obtain ⟨naturalInProof_34, hC⟩ := MPosExistsPrimeLtAndLeTwoMulTheory.wLeMatrix_2 hH
@@ -109,7 +109,7 @@ theorem valueNonneg_265 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
   have rangeIoi_16 : ∀ α : matrixInProof_2 κ m, rangeIoi sc.n ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η)
       ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η) ≤ mulIdentity ^ 2 := fun α => hMulIdentityEqLog ▸ transvectionInProof_6 α
   have hsq : Real.sqrt (Fintype.card (matrixInProof_2 κ m)) ≠ 0 := (Real.sqrt_pos.mpr hM0Impl).ne'
-  have hle : Le zMod_2 y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)
+  have hle : Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl)
       (e₁ / Real.sqrt (Fintype.card (matrixInProof_2 κ m)) * Real.sqrt (Fintype.card (matrixInProof_2 κ m))) := by
     rw [div_mul_cancel₀ _ hsq]
     exact hcell ζ hζ

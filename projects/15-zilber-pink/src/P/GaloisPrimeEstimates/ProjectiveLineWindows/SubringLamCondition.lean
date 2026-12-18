@@ -90,7 +90,7 @@ theorem distBound_92 {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) {y : Fin 3 �
   exact distBound_42 hp (hZImpl.locInProof g) hZImpl (fun v => (hy v).smul g) hy θ
 
 omit hp [W.IsDense] in
-theorem exactsDiffHj [NeZero p] {n : ℕ} {lam η : ℝ} {T : TowerConstantsImpl W n lam η} {j : ℕ} (hj : j < n)
+theorem exactsDiffHj [NeZero p] {n : ℕ} {lam η : ℝ} {T : DigitLevelRules W n lam η} {j : ℕ} (hj : j < n)
     {r : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hr : r = T.f j ∨ r = T.G (j + 1)) :
     IsCenteredEquivariant r ∧ Le r (entropyFiltration W) := by
   rcases hr with rfl | rfl
@@ -99,7 +99,7 @@ theorem exactsDiffHj [NeZero p] {n : ℕ} {lam η : ℝ} {T : TowerConstantsImpl
 end ShareDistSmulTheory
 open ShareDistSmulTheory
 
-variable [NeZero p] [W.IsDense] {n : ℕ} {lam η : ℝ} {T : TowerConstantsImpl W n lam η}
+variable [NeZero p] [W.IsDense] {n : ℕ} {lam η : ℝ} {T : DigitLevelRules W n lam η}
 theorem lamToNNReal (hp : 7 ≤ p) {j : ℕ} (hj : j < n) {r : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F}
     (hr : r = T.f j ∨ r = T.G (j + 1)) {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables E₁ E₂))
     {Z : MixedSampleSpace → Δ} (hi : Indep (pairVariables E₁ E₂) Z) {y : Fin 3 → W.M.F} (hy : ∀ v, IsFixedByStabilizer Z (y v)) (σ : mixedRenamingGroup)

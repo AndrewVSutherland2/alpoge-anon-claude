@@ -45,11 +45,11 @@ theorem matrixSubringElimBound_4 (elimBound : SubringCountableCondition) (toAffi
   obtain ⟨r, -, _, _, v, v', -⟩ := id t
   obtain ⟨c, m, η, g, θ, f, ζ, _, o, q, s₁, rfl, v⟩ := evalEqFderiv κ (ξ := z.comp x) hb ha countableMvPolynomial cd h algebraMapInProof l l' v u
   obtain ⟨c', m', η', g', θ', f', ζ', _, o', q', s₂, rfl, v'⟩ := evalEqFderiv κ (ξ := z.comp x') hb' ha' countableMvPolynomial cd h' algebraMapInProof l l' v' u'
-  obtain ⟨T, π, x₁, x₂, w, hm, zilberPinkConjectureEqToL, k₁, k₂, rfl, rfl, rfl⟩ : ∃ (T : supportSup e) (π : _) (x₁ : c.R →+* T.S) (x₂ : c'.R →+* T.S) (w : T.S →+* e.W),
+  obtain ⟨T, π, x₁, x₂, w, hm, argumentInProof_167, k₁, k₂, rfl, rfl, rfl⟩ : ∃ (T : supportSup e) (π : _) (x₁ : c.R →+* T.S) (x₂ : c'.R →+* T.S) (w : T.S →+* e.W),
       MvPolynomialIsHomogeneousCondition U T π ∧ T.TrdegOverCondition ∧ π.comp x = x₁.comp η ∧ π.comp x' = x₂.comp η' ∧ w.comp π = z ∧ w.comp x₁ = ζ ∧ w.comp x₂ = ζ' := by
     obtain ⟨T₁, π₁, x₁, w₁, h1, -, k1Impl, rfl, rfl⟩ := ext κ m hb o toAffinePoint e1 x z ζ s₁
-    obtain ⟨T, π, x₂, w, h2, zilberPinkConjectureEqToL, k2Impl, rfl, rfl⟩ := ext κ m' hb' o' toAffinePoint e1 (π₁.comp x') w₁ ζ' s₂
-    exact ⟨T, _, π.comp x₁, x₂, w, h1.comp h2, zilberPinkConjectureEqToL, congrArg π.comp k1Impl.symm, k2Impl.symm, rfl, rfl, rfl⟩
+    obtain ⟨T, π, x₂, w, h2, argumentInProof_167, k2Impl, rfl, rfl⟩ := ext κ m' hb' o' toAffinePoint e1 (π₁.comp x') w₁ ζ' s₂
+    exact ⟨T, _, π.comp x₁, x₂, w, h1.comp h2, argumentInProof_167, congrArg π.comp k1Impl.symm, k2Impl.symm, rfl, rfl, rfl⟩
   have s : w ∈ T.mvPowerSeries_2 := (hm.jjImpl w).symm.trans s
   have fa := (matrixEtaleLam M₀ c₀ b hb b' hb' N _ U x x' Γ fa).2.2.2.2.2.1 T π hm
   change ConstVarSaturationData e N b b' _ α y ((e.ι.comp w).comp (π.comp x)) ((e.ι.comp w).comp (π.comp x')) ((Γ.map π).map (e.ι.comp w)) at t
@@ -57,8 +57,8 @@ theorem matrixSubringElimBound_4 (elimBound : SubringCountableCondition) (toAffi
   have expLeNorm := dvd_mul_right 3 L
   have l' : 3 * M * d ^ 2 ∣ 3 * L := by rw [mul_assoc]; exact mul_dvd_mul_left 3 l'
   have := NeZero.of_pos (Nat.mul_pos three_pos (X.powIdentity_29 algebraMapInProof))
-  obtain ⟨_, etaleLam, k, fa⟩ := existsEval_2 κ expLeNorm m hb m' hb' e3Impl (dvd_mul_right _ _) o o' zilberPinkConjectureEqToL fa fun z j =>
-    ⟨existsSubring_18 κ m e1 e2 e3Impl zilberPinkConjectureEqToL s v z j, existsSubring_18 κ m' e1 e2 e3Impl zilberPinkConjectureEqToL s v' z j⟩
+  obtain ⟨_, etaleLam, k, fa⟩ := existsEval_2 κ expLeNorm m hb m' hb' e3Impl (dvd_mul_right _ _) o o' argumentInProof_167 fa fun z j =>
+    ⟨existsSubring_18 κ m e1 e2 e3Impl argumentInProof_167 s v z j, existsSubring_18 κ m' e1 e2 e3Impl argumentInProof_167 s v' z j⟩
   have t := adjoinIffSingleIdentity κ expLeNorm o o' (dvd_mul_right _ _) v v' t expSym_3 (ofRealIdentity_4 (x := x₁) (x' := x₂) (e.ι.comp w) _ _)
   obtain ⟨_, _, -, t'⟩ := (matrixEtaleLam L algebraMapInProof c m c' m' N _ _ _ _ _ fa).2.2.2.2.1 _ (freeAlgebraLePow s)
   obtain ⟨_, e', t', -⟩ := existsY t' v v'

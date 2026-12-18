@@ -18,7 +18,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem univRangeIdentity (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem univRangeIdentity (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
       E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →

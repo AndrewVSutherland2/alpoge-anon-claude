@@ -16,7 +16,7 @@ theorem closedMembership_4 {ι : Type} {I : Set ι} {W : ι → Set A} (h : ∀ 
   exact ⟨f, b1Impl, b2Impl, fun σ v => b3Impl σ (v.2 i hi)⟩⟩
 def ClosedMinimalCondition (X : Set A) (𝓕 : Set (A → ℂ)) : Prop :=
   ∀ 𝒞 : Set (Set A), 𝒞.Nonempty → (∀ Y ∈ 𝒞, ClosedImpl X 𝓕 Y) → ∃ Y, Minimal (· ∈ 𝒞) Y
-def GeneralPositionImpl (X : Set A) (𝓕 : Set (A → ℂ)) : Prop := ∀ V, Subvariety X 𝓕 V → ∀ 𝒵 : Set (Set A), 𝒵.Countable →
+def CountablyIrreducible (X : Set A) (𝓕 : Set (A → ℂ)) : Prop := ∀ V, Subvariety X 𝓕 V → ∀ 𝒵 : Set (Set A), 𝒵.Countable →
   (∀ Z ∈ 𝒵, ClosedImpl X 𝓕 Z) → V ⊆ ⋃₀ 𝒵 → ∃ Z ∈ 𝒵, V ⊆ Z
 theorem wellFoundedLTIff : ClosedMinimalCondition X 𝓕 ↔ WellFoundedLT {W // ClosedImpl X 𝓕 W} := by
   refine ⟨fun h => WellFounded.wellFounded_iff_has_min.2 fun s hs => ?_, fun h 𝒞 ⟨Y, hY⟩ hc => ?_⟩
@@ -96,7 +96,7 @@ theorem UniformlyEncardCondition.noeth (h : ClosedMinimalCondition X 𝓕') (b :
   ⟨c.empty, c.union, c.finClosed h, BddAbove.mono (s := chains X 𝓕 X) (t := chains X 𝓕' X) (fun _ ⟨f, f1, f2⟩ => Exists.intro (fun i => SiegelModularVarieties.F.inrBound a ⊤ (f i)) ⟨
     fun i j l => lt_of_le_not_ge (inrBoundInclusion (f1 l).le) fun u => (f1 l).not_ge (c.strict (c.finClosed h) (f2 i).1.1 (f2 j).1
       (f1 l).le ((wInclusion c.act (f2 j).2).trans u)), fun i => ⟨c.intermediateFieldGt (f2 i).1, inrBoundSubsetX c.act (f2 i).2⟩⟩) b⟩
-theorem UniformlyEncardCondition.gen (n1 : submoduleMatrix) (n : EmptyClosedUnionDimData X 𝓕) (h : GeneralPositionImpl X 𝓕') : GeneralPositionImpl X 𝓕 := fun V v 𝒵 z1Impl z2Impl u => by
+theorem UniformlyEncardCondition.gen (n1 : submoduleMatrix) (n : EmptyClosedUnionDimData X 𝓕) (h : CountablyIrreducible X 𝓕') : CountablyIrreducible X 𝓕 := fun V v 𝒵 z1Impl z2Impl u => by
   have i := fun Z hZImpl => (n1 A X 𝓕 n).1 V Z v.1 (z2Impl Z hZImpl)
   obtain ⟨_, ⟨Z, hZImpl, rfl⟩, b⟩ := h _ (c.intermediateFieldGt v) _ (z1Impl.image fun Z => SiegelModularVarieties.F.inrBound a ⊤ (V ∩ Z))
     (forall_mem_image.2 fun Z hZImpl => c.inrBound (i Z hZImpl))
@@ -135,16 +135,16 @@ theorem UniformlyEncardCondition.opt (n1 : submoduleMatrix) (n : EmptyClosedUnio
   exact submoduleExpSym _ hRLeY ⟨b, fun l => y.2 (e.superset.trans (inrBoundInclusion l))⟩ ((image_mono y2).trans b1Impl)
 
 omit c
-theorem natDegreeEqZeroLocus {subMembershipSubalgebra : Set A → Prop} (h : GeneralPositionImpl X 𝓕) (addBound_2 : {S | subMembershipSubalgebra S}.Countable) (s1 : ∀ S, subMembershipSubalgebra S → Subvariety X 𝓕 S)
+theorem natDegreeEqZeroLocus {subMembershipSubalgebra : Set A → Prop} (h : CountablyIrreducible X 𝓕) (addBound_2 : {S | subMembershipSubalgebra S}.Countable) (s1 : ∀ S, subMembershipSubalgebra S → Subvariety X 𝓕 S)
     (s2 : ∀ p ∈ X, ∃ S, IsLeast {S | subMembershipSubalgebra S ∧ p ∈ S} S) : ClosedConditionIsLeastCondition X 𝓕 subMembershipSubalgebra := ⟨s1, fun W w => by
   obtain ⟨p, hp, n⟩ := not_subset.1 fun u => (h W w {S | subMembershipSubalgebra S ∧ ¬ W ⊆ S} (addBound_2.mono fun _ v => v.1)
     (fun S v => (s1 S v.1).1) u).elim fun _ v => v.1.2 v.2
   obtain ⟨S, b1Impl, b2Impl⟩ := s2 p (wSubsetX w.1 hp)
   exact ⟨S, ⟨b1Impl.1, by_contra fun z => n ⟨S, ⟨b1Impl.1, z⟩, b1Impl.2⟩⟩, fun T t => b2Impl ⟨t.1, t.2 hp⟩⟩⟩
-theorem transitionMapImpl (n1 : submoduleMatrix) (n : EmptyClosedUnionDimData X 𝓕) (h : GeneralPositionImpl X 𝓕) {D S : Set A} (s1 : ClosedImpl X 𝓕 S) (s2 : D ⊆ S)
+theorem transitionMapImpl (n1 : submoduleMatrix) (n : EmptyClosedUnionDimData X 𝓕) (h : CountablyIrreducible X 𝓕) {D S : Set A} (s1 : ClosedImpl X 𝓕 S) (s2 : D ⊆ S)
     (s3Impl : ∀ x ∈ S, ∃ y ∈ D, ∀ Z, ClosedImpl X 𝓕 Z → (x ∈ Z ↔ y ∈ Z)) (e : ClosedImpl D 𝓕' ∅)
     (un : ∀ Y Z, ClosedImpl D 𝓕' Y → ClosedImpl D 𝓕' Z → ClosedImpl D 𝓕' (Y ∪ Z)) (cl : ∀ W, ClosedImpl D 𝓕' W → ClosedImpl D 𝓕 W) :
-    ClosedMinimalCondition D 𝓕' ∧ GeneralPositionImpl D 𝓕' := by
+    ClosedMinimalCondition D 𝓕' ∧ CountablyIrreducible D 𝓕' := by
   let k : Set A → Set A := fun W => {x ∈ X | ∀ f ∈ {f ∈ 𝓕 | ∀ y ∈ W, f y = 0}, f x = 0}
   have k1Impl : ∀ W, ClosedImpl X 𝓕 (k W) := fun W => ⟨_, fun _ u => u.1, rfl⟩
   have k2Impl : ∀ W, ClosedImpl D 𝓕' W → W ⊆ k W := fun W w x u =>
@@ -171,8 +171,8 @@ theorem transitionMapImpl (n1 : submoduleMatrix) (n : EmptyClosedUnionDimData X 
       obtain ⟨Y, y, m⟩ := c2.subset ⟨k2Impl V v.1 t, s2 d⟩
       exact ⟨_, ⟨Y, y, rfl⟩, k3 _ (z2Impl _ (b1Impl Y y)) x d (b2Impl Y y m)⟩
   exact ⟨_, b1Impl Y y, t⟩
-theorem generalPosition_4 (p2 : BinaryPolynomialImpl) {κ : Type} [Fintype κ] {θ : A → κ → ℂ} {𝒯 : Finset (Finset κ)} (m : ModelInProof X θ 𝒯) :
-    GeneralPositionImpl X (isHomogeneousIdentity θ) := fun V v 𝒵 z1Impl z2Impl u => by
+theorem generalPosition_4 (p2 : GenericPointDimEqTrdeg) {κ : Type} [Fintype κ] {θ : A → κ → ℂ} {𝒯 : Finset (Finset κ)} (m : ModelInProof X θ 𝒯) :
+    CountablyIrreducible X (isHomogeneousIdentity θ) := fun V v 𝒵 z1Impl z2Impl u => by
   by_contra n
   have b : ∀ Z ∈ 𝒵, ∃ P : MvPolynomial κ ℂ, (∃ k, P.IsHomogeneous k) ∧ (∃ x ∈ V, MvPolynomial.eval (θ x) P ≠ 0) ∧
       ∀ y ∈ Z, MvPolynomial.eval (θ y) P = 0 := fun Z hZImpl => by

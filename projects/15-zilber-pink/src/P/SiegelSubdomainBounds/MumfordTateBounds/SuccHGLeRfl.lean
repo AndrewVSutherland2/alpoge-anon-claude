@@ -10,7 +10,7 @@ namespace PureShimura.AdelicGaloisAction.CountGeneralPositionCondition
 open Matrix Module PureShimura.L PureShimura.Dt
 open SiegelModularVarieties (IdealIndRenameBindData)
 attribute [local irreducible] PureShimuraBounds.A SiegelOptimalBounds.E
-theorem existsSubmodule_29 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {D : Dt} (z : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) {t : MatrixMvPolynomialCondition D.n ℤ} (l : ∀ i, |t i| ≤ submoduleInProof_30) : ∃ B ≤ PureShimuraBounds.A 9 submoduleInProof_30, ∀ (v : FlipCondition D.n ℤ) (s : ℕ), (∀ i j, |v i j| ≤ s) →
+theorem existsSubmodule_29 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {D : Dt} (z : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) {t : MatrixMvPolynomialCondition D.n ℤ} (l : ∀ i, |t i| ≤ submoduleInProof_30) : ∃ B ≤ PureShimuraBounds.A 9 submoduleInProof_30, ∀ (v : FlipCondition D.n ℤ) (s : ℕ), (∀ i j, |v i j| ≤ s) →
     |lamNeZero_2 D (v *ᵥ t) (v *ᵥ t)| ≤ (B * s ^ 2 : ℕ) := by
   obtain ⟨T, hT⟩ := Int.eq_ofNat_of_zero_le (Finset.sum_nonneg (s := .univ) fun i _ => abs_nonneg (t i))
   obtain ⟨K, hK⟩ := Int.eq_ofNat_of_zero_le (Finset.sum_nonneg (s := .univ) fun i _ =>
@@ -30,7 +30,7 @@ theorem existsSubmodule_29 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   refine (normBoundInProof_4 w _ a).trans ((mul_le_mul_of_nonneg_left b (by positivity)).trans_eq ?_)
   push_cast
   ring
-theorem addBound_354 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (oneLtLog : MvPolynomialSubgroupCondition) (m0 : modelInProof_2) (t1 : LieCastCondition) (t2 : T2Impl) (univPiFinset : ArithmeticActionSpanBoundCondition)
+theorem addBound_354 (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (oneLtLog : MvPolynomialSubgroupCondition) (m0 : modelInProof_2) (t1 : LieCastCondition) (t2 : T2Impl) (univPiFinset : ArithmeticActionSpanBoundCondition)
     (ltOfLeOfNeSubAddCancel : PrimesIntegralIdentityCondition) : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearCondition_10 := by
   classical
   intro D addSubgroupLam A factorialBoundIdentity s fractionRingAlgebraMap ⟨t, tb, pt⟩
@@ -157,7 +157,7 @@ theorem replaceKey (t0 : F.LieArithmeticActionCondition) (ltOfLeOfNeSubAddCancel
   exact Nat.pow_le_pow_left (by nlinarith) b
 theorem containsSpecialLinearSuccHG (f1 : ThetaFunctions.hcoordEach) (t0 : PureShimuraBounds.F.SubMembershipIsLeastCondition) (ofRealIdentity : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearCondition_3) : PureShimuraBounds.FrameIntermediateFieldCondition := fun F g ar D C M R s n l => by
   obtain ⟨S, nm, rfl, -⟩ := n.linearIndependentEqInl n
-  have factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl (F R) := s.1.trans (PureShimuraBounds.MatrixNatCastNatAbsTheory.succHG g.tosubmoduleCompletion R)
+  have factorialBoundIdentity : PureShimuraBounds.IsLarge (F R) := s.1.trans (PureShimuraBounds.MatrixNatCastNatAbsTheory.succHG g.tosubmoduleCompletion R)
   have z := fun M l => PureShimuraBounds.ValInvImpTheory.coeffGtLePow (nm.nm D M R s l).ζ (g.pairIdentity R)
   have powMemAddSubmonoid := z 3 ⟨three_pos, dvd_rfl, le_trans (by decide) s.1⟩
   obtain ⟨a, b, c⟩ := ar D _ M R s n l

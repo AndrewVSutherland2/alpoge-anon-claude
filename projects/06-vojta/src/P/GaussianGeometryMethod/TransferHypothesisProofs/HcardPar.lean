@@ -108,7 +108,7 @@ theorem hcardPar_2 : ArithmeticAllDegreesFormCondition_36 := by
       addBound_6 := hNLeQ
       powBoundInProof_9 := realInProof_60 60 (by norm_num)
       powBoundInProof_15 := ?_
-      zilberPinkHeightsIdentity := ?_
+      kappa_bounds := ?_
       tr := ?_
       lamBinEntropy := ?_
       low := ?_
@@ -127,7 +127,7 @@ theorem hcardPar_2 : ArithmeticAllDegreesFormCondition_36 := by
   ·
     change (S.lam : ℝ) ^ 2 / 3 ≤ S.κ ∧ S.κ ≤ 2 / 5 * (S.lam : ℝ) ^ 2
     rw [hκ, hlam]
-    obtain ⟨k1Impl, k2Impl, -, k4⟩ := hP.num.zilberPinkHeightsIdentity
+    obtain ⟨k1Impl, k2Impl, -, k4⟩ := hP.num.kappa_bounds
     exact ⟨k1Impl.trans k2Impl, k4⟩
   ·
     change S.algebraicIndependentEqZero ≤ 1 / (Q : ℝ) ^ 60 ∧ S.η ≤ 1 / (Q : ℝ) ^ 60

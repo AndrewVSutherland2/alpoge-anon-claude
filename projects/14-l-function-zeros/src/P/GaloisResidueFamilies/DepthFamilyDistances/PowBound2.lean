@@ -10,7 +10,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.IsGaloisDistTriangleTheory.SubalgebraCondition_4
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
 
 theorem powBoundInProof_528 {m : ℕ} {a : MeasurableBddAboveCarrier L} (ha : lamInProof w sc c B m a) (hS : sc.ω.S.Nonempty) :
     rangeIoi_6 m a ≤ sc.T ^ 2 / 4 := by

@@ -1,12 +1,12 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition
 
 noncomputable section
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 open MvPolynomial AbcStatement Height Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 open Fintype (card)
-open Arithmetic.RelativeForm (RelativeInequalityAt DerivationPderivCondition heightImpl)
+open Arithmetic.RelativeForm (EtalePointTangentFrames DerivationPderivCondition heightImpl)
 variable {F : Type} [Field F]
 
 private theorem boundedDegreeRename {σ τ : Type} {g : ℕ} {f : σ → τ} (hf : Function.Injective f)
@@ -78,4 +78,4 @@ theorem hzeroIsEmpty : MvPolynomialBoundedDegreeCondition_10 := by
     simp only [Matrix.of_apply, hSpanGtWithLp, (emptyElim_10 σ ρ).e.injective.eq_iff]
   · exact fun k => ⟨tangent _, fun i hi => absurd (iMemUniv ρ i) hi⟩
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

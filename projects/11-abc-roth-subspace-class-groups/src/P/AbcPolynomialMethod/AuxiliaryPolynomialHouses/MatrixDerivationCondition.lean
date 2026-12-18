@@ -5,7 +5,7 @@ import P.AbcPolynomialMethod.TowerConstants.Below
 
 namespace ExplicitBounds.SubspaceTheorem.WittAuxiliaryPolynomial
 open Arithmetic Arithmetic.Roth Arithmetic.Roth.Subspace
-open AbcPolynomialMethod E.LamIdentityAbcStatementCondition
+open AbcPolynomialMethod E.ConstantTowerBounds
 
 section ContainsSpecialLinearTopCondition
 variable {x y a b : ℕ}

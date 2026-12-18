@@ -9,10 +9,10 @@ open ArithmeticProofFramework SubmoduleSystem
 section Closed
 variable (T : ClosedSubmoduleSystem) (n : Type) [Fintype n] [DecidableEq n] [Nonempty n]
 
-theorem ClosedImpl.comapSubmoduleMembership_2 {ι κ : Type} [Fintype ι] [Fintype κ] (e : κ ≃ ι) {X : T.Sub κ}
+theorem FlatPower.comapMembership_2 {ι κ : Type} [Fintype ι] [Fintype κ] (e : κ ≃ ι) {X : T.Sub κ}
     (hX : X ∈ T.C κ) : X.comap (selImpl ℤ e) ∈ T.C ι := by
   classical
-  rw [← Sub.comapSubmoduleIdentity (selEqOne e) (by simpa using selEqOne e.symm)]
+  rw [← Sub.comapIdentity (selEqOne e) (by simpa using selEqOne e.symm)]
   exact T.map_mem_C _ X hX
 
 def sublatticeSub_10 (ι : Type) [Fintype ι] : Sublattice ((T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) where
@@ -57,16 +57,16 @@ theorem sublatticeSubMembership_4 (t : Matrix κ ι ℤ) (A : (T.toSubmoduleSyst
   exact T.map_mem_C _ _ hA
 
 omit [DecidableEq n] [Nonempty n] in
-theorem comapSubmoduleMemSublatticeSub_2 (t : Matrix κ ι ℤ) (A : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_10 T n ι)
+theorem comapMemSublatticeSub_2 (t : Matrix κ ι ℤ) (A : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_10 T n ι)
     (B : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub κ) (hB : B ∈ sublatticeSub_10 T n κ) : A ⊓ B.comap t ∈ sublatticeSub_10 T n ι := by
   rw [sublatticeSubIffFlat_2, OrderIso.map_inf, flatIdentity_2]
   exact T.inf_comap_mem_C _ _ hA _ hB
 
 omit [DecidableEq n] [Nonempty n] in
-theorem directSumSubmodulesMemSublattice (A : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_10 T n ι) (B : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub κ)
+theorem directSumMemSublattice (A : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_10 T n ι) (B : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub κ)
     (hB : B ∈ sublatticeSub_10 T n κ) : A.directSum B ∈ sublatticeSub_10 T n (ι ⊕ κ) := by
   rw [sublatticeSubIffFlat_2, flatIdentity_4]
-  exact ClosedImpl.comapSubmoduleMembership_2 T _ (T.directSum_mem_C _ hA _ hB)
+  exact FlatPower.comapMembership_2 T _ (T.directSum_mem_C _ hA _ hB)
 
 omit [DecidableEq n] [Nonempty n] in
 theorem sublatticeSubMembership_10 (t : ℝ) (A : (T.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_10 T n ι) :
@@ -123,14 +123,14 @@ theorem tendstoGtAtTop_78 (A : (T.toSubmoduleSystem.existsSubalgebraAlgebraicInd
   simp only [relFlat, flatIdentity_16, ← ENNReal.add_div]
   exact (tendstoIff (n := n)).2 (T.tails _ hA)
 
-def ClosedImpl.existsSubalgebraAlgebraicIndependent : ClosedSubmoduleSystem where
+def FlatPower.existsSubalgebraAlgebraicIndependent : ClosedSubmoduleSystem where
   toLatticeSystem := SubSublatticeFinMapMemData.existsSubalgebraAlgebraicIndependent T.toLatticeSystem n
   C := sublatticeSub_10 T n
   L_le_C := sublatticeSubBound_2 T n
   bot_mem' := botMemSublatticeSub T n
   map_mem_C := fun {_ _} [_] [_] t A hA => sublatticeSubMembership_4 T n t A hA
-  inf_comap_mem_C := fun {_ _} [_] [_] t A hA B hB => comapSubmoduleMemSublatticeSub_2 T n t A hA B hB
-  directSum_mem_C := fun {_ _} [_] [_] A hA B hB => directSumSubmodulesMemSublattice T n A hA B hB
+  inf_comap_mem_C := fun {_ _} [_] [_] t A hA B hB => comapMemSublatticeSub_2 T n t A hA B hB
+  directSum_mem_C := fun {_ _} [_] [_] A hA B hB => directSumMemSublattice T n A hA B hB
   scale := subInProof_165 T n
   scale_mem_C := fun t {_} [_] A hA => sublatticeSubMembership_10 T n t A hA
   scale_eq_shift_neg := fun t {_} [_] A => flatInjectiveEq T n t A
@@ -141,7 +141,7 @@ def ClosedImpl.existsSubalgebraAlgebraicIndependent : ClosedSubmoduleSystem wher
   limit := fun {_} [_] A hA h => existsSublatticeSub T n A hA h
   tails := fun {_} [_] A hA => tendstoGtAtTop_78 T n A hA
 
-def ClosedImpl.closedInProof_21 : ClosedSubMatrixActData T (ClosedImpl.existsSubalgebraAlgebraicIndependent T n) n where
+def FlatPower.closedInProof_21 : ClosedSubMatrixActData T (FlatPower.existsSubalgebraAlgebraicIndependent T n) n where
   e _ _ := flat
   map t S := by rw [matrixIdentity_281]; exact flat_map t S
   comap t S := by rw [matrixIdentity_281]; exact flatIdentity_2 t S
@@ -151,6 +151,6 @@ def ClosedImpl.closedInProof_21 : ClosedSubMatrixActData T (ClosedImpl.existsSub
   finrankEqSubmodule t _ _ S := flatIdentity_12 T n t S
 end Closed
 
-theorem closedClosed : ClosedCondition_3 := fun T n _ _ _ => ⟨ClosedImpl.existsSubalgebraAlgebraicIndependent T n, ⟨ClosedImpl.closedInProof_21 T n⟩⟩
+theorem closedClosed : ClosedCondition_3 := fun T n _ _ _ => ⟨FlatPower.existsSubalgebraAlgebraicIndependent T n, ⟨FlatPower.closedInProof_21 T n⟩⟩
 
 end Arithmetic.AllDegreesForm

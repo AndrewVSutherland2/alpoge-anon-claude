@@ -62,7 +62,7 @@ theorem existsSideCard (hH : NeZeroMeasurableConditionCondition) : ∃ naturalIn
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := le_trans (by norm_num) hS.ge
   have hLogBound_37 : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
   have hLogIdentity_118 : 0 ≤ Real.log (h * sc.T) := Real.log_nonneg hhT
-  have hs₁ := ArtinLSeries.CutOutInWeightImpl.PostCarrier.leTransMaxBound hx hc1 hs
+  have hs₁ := ArtinLSeries.ProductFamilyEstimates.PostCarrier.leTransMaxBound hx hc1 hs
   have hS₁ := etaArithmeticPos hS hc1 le_rfl ((pow_le_pow_right₀ hOneStrictBound_2 hc1).trans hS.pow_le) hS.names
   have hLogEqLeTrans_12 : (c₁ : ℝ) * Real.log (h * sc.T) ≤ n := le_trans (mul_le_mul_of_nonneg_right hOneLeC_3 hLogIdentity_118) logInProof_162
   have hCoeffMemExpBound_2 : sc.Y ^ (3 * sc.n) * (h * sc.T) ^ c₁ ≤ 2 ^ side :=

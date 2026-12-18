@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.DepthProfiles.ExistsPowNonneg
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FloorNatCastDivInvEqMulTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FloorNatCastDivInvEqMulTheory
 
 theorem powLeT {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
     (ω : TotalDegreeRegularCondition) {PosDefCondition m : ℕ} {T η : ℝ} {K SubgroupTopCondition_3 hPowEqBy_3 KerIsOfFinAddOrderRangeKerData W hDepthLe_9 : ℕ} (hT : 200 ≤ T) (hA1 : 1 ≤ SubgroupTopCondition_3)
@@ -57,4 +57,4 @@ theorem powLeT {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMe
   · rw [hPowEqBy_5, hSubalgebraIdentity_9]; exact inv_anti₀ (hLtOfLtOfLeIdentity j) (hTleImpl _ _ hj)
   · rw [hHIdentity, hDepthLe_7]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FloorNatCastDivInvEqMulTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FloorNatCastDivInvEqMulTheory

@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter Topology Metric
 
 namespace Arithmetic.MilnorWood.MarkedCurves.PointsLaurentSeriesTheory
-open GenusImpl
+open PointedCurveNormalForms
 
 private def subalgebraInProof_255 (l : ModelCondition) {X : Type} [TopologicalSpace X] {m : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X m)
     (hU : U.MvPolynomialEvalCondition) : Subalgebra ℂ (X → ℂ) where

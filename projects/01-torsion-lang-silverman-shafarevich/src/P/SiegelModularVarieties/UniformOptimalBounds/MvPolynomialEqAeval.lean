@@ -1,5 +1,5 @@
 import P.SiegelModularVarieties.ThetaSeriesAnalysis.ProdMemGradedGradedMonoid
-import P.SiegelModularVarieties.UniformOptimalBounds.GeneralPosition
+import P.SiegelModularVarieties.UniformOptimalBounds.InExtensionOfDegreeLe
 
 set_option autoImplicit false
 noncomputable section

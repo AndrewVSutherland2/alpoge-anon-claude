@@ -100,7 +100,7 @@ open FunctionFieldCurves IntermediateField Filter DivisionSemiringToModuleIsTors
 
 open scoped Classical
 
-theorem rootSharpMordellConjecture_7 : ArithmeticCondition_276 := by
+theorem exists_of_ultraproducts : ArithmeticCondition_276 := by
   intro _ hP I U k F _ _ _ _ z G n κ _ a hG ha
   obtain ⟨K, _, hMapNatCastIff, mulIdentity_8, hLogLeZ_2, realInProof_40, hk0Impl⟩ := hP I U (fun _ => k)
   have : IsAlgClosed K := realInProof_40 fun i => IrreducibleSubmoduleCondition.isAlgClosedInProof (k := k) (F := F i)

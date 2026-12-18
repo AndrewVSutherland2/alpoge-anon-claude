@@ -13,7 +13,7 @@ theorem closedIdentity_3 (pairIdentity : CoefficientNormConjData) (m1 : SubringS
     (sp : F.Spec (detEqUniv g r) D.θ D.subMembershipSubalgebra D.aevalIdentity_2 D.EncArrTopEncData (ex (1 / (2 * M ^ 2)))) {Γ : Subgroup (submoduleAddSubmonoid (g + r))}
     (h1 : ∀ γ ∈ Γ, baseVarInProof γ) (hN : ∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → (∀ i j, (N : ℤ) ∣ (γ.1 - 1) i j) → γ ∈ Γ) :
     F.ClosedImpl (detEqUniv g r) D.isHomogeneousIdentity = F.ClosedImpl (detEqUniv g r) (F.isHomogeneousIdentity (co M)) ∧ ClosedIsLeastCondition (detEqUniv g r) (detEqUniv g r) (co M) (aevalEqPolynomial_2 (N : ℚ)⁻¹)
-      D.subMembershipSubalgebra (zilberPinkConjectureEqForms Γ) (SubmoduleSpanSubgroupCondition Γ) (ArithmeticActionSubgroupCondition Γ) {Y | ∃ 𝔥 T, IntegralIdentityLogCondition 𝔥 T ∧ Y = submoduleSubmodule 𝔥 T} := by
+      D.subMembershipSubalgebra (jacobiForms Γ) (SubmoduleSpanSubgroupCondition Γ) (ArithmeticActionSubgroupCondition Γ) {Y | ∃ 𝔥 T, IntegralIdentityLogCondition 𝔥 T ∧ Y = submoduleSubmodule 𝔥 T} := by
   have H : LstSubgroupCondition := ⟨pairIdentity.coeffX, pairIdentity.submoduleMatrix_17, m1, prodEqMul, maxLeMaxRightMap, modelInProof⟩
   have hΓ : BaseVarCondition Γ := ⟨h1, N, inlInr_2, hN⟩
   have hM : 0 < M := G.maxIdentity.1

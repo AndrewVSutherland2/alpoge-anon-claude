@@ -1,6 +1,6 @@
 module
 
-public import P.ThetaIntegralModels.ThetaConstants.ScalarColumnImage
+public import P.ThetaIntegralModels.ThetaConstants.RealColumn
 
 set_option autoImplicit false
 
@@ -21,9 +21,9 @@ theorem existsMatrixIsUnit {g : ℕ} {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.Po
   have hMinLeRightIdentity_11 : m0 ≤ 1 := min_le_right _ _
   have hByIdentity_836 : ∀ U : Matrix (Fin g) (Fin g) ℤ, IsUnit U.det → ∀ i, m0 ≤ congr U Y i i := by
     intro U hU i
-    rw [scalarColumnImageIdentity_7]
-    have h1 := oneLeScalarColumnImage hU i
-    have h2 := hlowImpl (scalarColumnImage U i)
+    rw [realColumnIdentity_7]
+    have h1 := oneLeRealColumn hU i
+    have h2 := hlowImpl (realColumn U i)
     have h3 : m0 ≤ l := min_le_left _ _
     nlinarith
   set L := m0 ^ g with hL
@@ -46,16 +46,16 @@ theorem existsMatrixIsUnit {g : ℕ} {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.Po
     intro U hU hP k j
     have h1 : congr U Y j j ≤ eigenvaluesInProof 1 Y / L := by
       rw [le_div_iff₀ hAbsPosIdentity]; exact (key U hU j).trans hP
-    have h2 : scalarColumnImage U j ⬝ᵥ scalarColumnImage U j ≤ eigenvaluesInProof 1 Y / L / l := by
+    have h2 : realColumn U j ⬝ᵥ realColumn U j ≤ eigenvaluesInProof 1 Y / L / l := by
       rw [le_div_iff₀ hl]
-      have := hlowImpl (scalarColumnImage U j)
-      rw [scalarColumnImageIdentity_7] at h1
+      have := hlowImpl (realColumn U j)
+      rw [realColumnIdentity_7] at h1
       linarith
     have h3 : |(U k j : ℝ)| ≤ (K : ℝ) := by
       have a := powBoundInProof_282 (U k j)
-      have b := scalarColumnImageBound_12 U j k
+      have b := realColumnBound_12 U j k
       have c := Int.le_ceil (eigenvaluesInProof 1 Y / L / l)
-      simp only [scalarColumnImage] at b
+      simp only [realColumn] at b
       linarith
     have h4 : |U k j| ≤ K := by
       rw [← Int.cast_abs] at h3; exact_mod_cast h3
@@ -86,18 +86,18 @@ theorem mulBoundInProof_224 {g : ℕ} {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.P
     set V := updateCol U j (fun k => U k j + s • U k i) with hVdef
     have hV : IsUnit V.det := by
       rw [hVdef, det_updateCol_add_smul_self U hij.symm s]; exact hU
-    have hScalarColumnImageIdentity : ∀ k, k ≠ j → scalarColumnImage V k = scalarColumnImage U k := by
-      intro k hk; ext m; simp [hVdef, scalarColumnImage, updateCol_apply, hk]
-    have hScalarColumnImageIdentity_2 : scalarColumnImage V j = scalarColumnImage U j + (s : ℝ) • scalarColumnImage U i := by
-      ext m; simp [hVdef, scalarColumnImage, updateCol_apply]
+    have hScalarColumnImageIdentity : ∀ k, k ≠ j → realColumn V k = realColumn U k := by
+      intro k hk; ext m; simp [hVdef, realColumn, updateCol_apply, hk]
+    have hScalarColumnImageIdentity_2 : realColumn V j = realColumn U j + (s : ℝ) • realColumn U i := by
+      ext m; simp [hVdef, realColumn, updateCol_apply]
     have hdiag : ∀ k, k ≠ j → congr V Y k k = congr U Y k k := by
-      intro k hk; rw [scalarColumnImageIdentity_7, scalarColumnImageIdentity_7, hScalarColumnImageIdentity k hk]
+      intro k hk; rw [realColumnIdentity_7, realColumnIdentity_7, hScalarColumnImageIdentity k hk]
     have hjj : congr V Y j j =
         congr U Y j j + 2 * (s : ℝ) * congr U Y i j + (s : ℝ) ^ 2 * congr U Y i i := by
-      rw [scalarColumnImageIdentity_7, scalarColumnImageIdentity_7, scalarColumnImageIdentity_7, scalarColumnImageIdentity_7, hScalarColumnImageIdentity_2]
+      rw [realColumnIdentity_7, realColumnIdentity_7, realColumnIdentity_7, realColumnIdentity_7, hScalarColumnImageIdentity_2]
       simp only [mulVec_add, mulVec_smul, add_dotProduct, dotProduct_add, smul_dotProduct,
         dotProduct_smul, smul_eq_mul]
-      rw [conjTransposeEqTransposeOfTrivialEq hY.1 (scalarColumnImage U j) (scalarColumnImage U i)]
+      rw [conjTransposeEqTransposeOfTrivialEq hY.1 (realColumn U j) (realColumn U i)]
       ring
     have hP := hminImpl V hV
     rw [eigenvaluesInProof, eigenvaluesInProof, ← Finset.mul_prod_erase _ _ (Finset.mem_univ j),
@@ -118,7 +118,7 @@ theorem mulBoundInProof_224 {g : ℕ} {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.P
 theorem submatrixIdentity_22 {g : ℕ} (U : Matrix (Fin g) (Fin g) ℤ) (Y : Matrix (Fin g) (Fin g) ℝ)
     (σ : Equiv.Perm (Fin g)) (i j : Fin g) :
     congr (U.submatrix id σ) Y i j = congr U Y (σ i) (σ j) := by
-  rw [scalarColumnImageIdentity_7, scalarColumnImageIdentity_7]
+  rw [realColumnIdentity_7, realColumnIdentity_7]
   rfl
 
 theorem isUnitSubmatrix_3 {g : ℕ} {U : Matrix (Fin g) (Fin g) ℤ} (hU : IsUnit U.det)

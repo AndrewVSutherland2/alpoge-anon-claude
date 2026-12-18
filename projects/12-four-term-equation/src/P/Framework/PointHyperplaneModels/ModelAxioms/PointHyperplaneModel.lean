@@ -357,10 +357,10 @@ theorem tendstoGtSetoid (X : PointHyperplaneModel a) (n : ℕ) :
     Tendsto (distLimUnder fun l => a.smul (subgroupZMod_5 p 1 (l + n + 1)) (X.pointFiltration OnePoint.infty)) atTop
       (𝓝 ((1 / 2 : ℝ≥0) • X.h 0)) := by
   have comapBoundZeroLeOneLe := fun l => (X.topConstSmul.impTop (frameInProof_53 (l + n).succ_ne_zero.symm)).2.2
-  have sumsImpl := X.powIdentity_44 (addRightEmbedding (n + 1))
+  have argumentInProof_160 := X.powIdentity_44 (addRightEmbedding (n + 1))
   simp only [fun l => (X.setoidIdentity_28 (l + n).succ_ne_zero).1, fun l => (X.setoidIdentity_28 (l + n).succ_ne_zero).2]
-  exact ⟨tendstoGtAtTop_52 X.antipodal (fun l => X.antipodal.evalIffAeval (comapBoundZeroLeOneLe l).2) (fun k => (sumsImpl k).2) _,
-    tendstoGtAtTop_52 X.antipodal.symm (fun l => (X.antipodal.evalIffAeval (comapBoundZeroLeOneLe l).1).symm) (fun k => (sumsImpl k).1) _⟩
+  exact ⟨tendstoGtAtTop_52 X.antipodal (fun l => X.antipodal.evalIffAeval (comapBoundZeroLeOneLe l).2) (fun k => (argumentInProof_160 k).2) _,
+    tendstoGtAtTop_52 X.antipodal.symm (fun l => (X.antipodal.evalIffAeval (comapBoundZeroLeOneLe l).1).symm) (fun k => (argumentInProof_160 k).1) _⟩
 end PointHyperplaneModel
 
 end ArithmeticProofFramework.ResidueGeometry

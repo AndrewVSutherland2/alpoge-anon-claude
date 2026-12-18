@@ -3,7 +3,7 @@ module
 public import P.PrimeDigitModels.GoodRuleTowers.LeShift
 
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.Loc
-export _root_.ArithmeticProofFramework.ResidueGeometry.Loc (productSubmodules)
+export _root_.ArithmeticProofFramework.ResidueGeometry.Loc (pi)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.Loc
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.IsAsymptotic
 export _root_.ArithmeticProofFramework.ResidueGeometry.IsAsymptotic (reflImpl)
@@ -29,7 +29,7 @@ theorem matrixIdentity_183 {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDe
       ∀ x x' : σ → W.M.F, (∀ α, x α ∈ 𝒦 α) → (∀ α, x' α ∈ 𝒦 α) →
         conePairing (boxSum Finset.univ x) (boxSum Finset.univ x') = ∑ α, conePairing (x α) (x' α) := by
   classical
-  obtain ⟨Z', -, ind⟩ := isRatLeSqrt Unit (Loc.productSubmodules h.1)
+  obtain ⟨Z', -, ind⟩ := isRatLeSqrt Unit (Loc.pi h.1)
   have z₀ : IsFixedByStabilizer Z' (0 : W.M.F) := (submoduleMatrixIsClosed Z').1.zero
   have P := fun {x x' : σ → W.M.F} (hx : ∀ α, x α ∈ 𝒦 α) (hx' : ∀ α, x' α ∈ 𝒦 α) =>
     matrixConditionEqDist h ind.symm (fun α => (flat α).coneGen) hN hx hx' z₀ z₀

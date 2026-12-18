@@ -12,9 +12,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.CoeProdMapChooseMulFactorialMulTheory
+namespace ArtinLSeries.CoreApproximation.CoeProdMapChooseMulFactorialMulTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 open ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
 
 theorem aevalIdentityEqZ_4 {R : Type*} [CommRing R] {r : ℕ} (Z : Fin (r + 1) → R) : aevalIdentity_6 (0 : R) Z = Z := by
@@ -40,9 +40,9 @@ theorem isUnitZMod_11 {p : ℕ} (hp : p.Prime) (n : ℕ) {j k : ℕ} (hkj : k �
   omega
 
 def addMonoidHomMk_16 (r k m : ℕ) (R : Type*) [CommRing R] : (Unit × Fin (r + 1) → R) →+ (Fin (m + 1) → R) :=
-  AddMonoidHom.mk' (fun x => IsSaturatedImpl.intermediateFieldGt r k m (fun l => x ((), l))) (fun a b => by
+  AddMonoidHom.mk' (fun x => ProfileConeEstimates.intermediateFieldGt r k m (fun l => x ((), l))) (fun a b => by
     funext i
-    simp only [IsSaturatedImpl.intermediateFieldGt, Pi.add_apply]
+    simp only [ProfileConeEstimates.intermediateFieldGt, Pi.add_apply]
     split_ifs <;> ring)
 
 theorem surjectiveZMod_5 {p : ℕ} (hp : p.Prime) (n : ℕ) {r k m : ℕ} (hmkImpl : m + k = r) (hrp : r < p) :
@@ -53,7 +53,7 @@ theorem surjectiveZMod_5 {p : ℕ} (hp : p.Prime) (n : ℕ) {r k m : ℕ} (hmkIm
   refine ⟨fun x => Ring.inverse (((x.2 : ℕ).choose k : ℕ) : ZMod (p ^ n)) * t' x.2, ?_⟩
   funext l
   have hl := l.isLt
-  simp only [addMonoidHomMk_16, AddMonoidHom.mk'_apply, IsSaturatedImpl.intermediateFieldGt]
+  simp only [addMonoidHomMk_16, AddMonoidHom.mk'_apply, ProfileConeEstimates.intermediateFieldGt]
   rw [dif_pos (by omega : (l : ℕ) + k ≤ r)]
   rw [← mul_assoc, Ring.mul_inverse_cancel _ (isUnitZMod_11 (j := (l : ℕ) + k) (k := k) hp n (by omega) (by omega)), one_mul]
   simp only [t']
@@ -66,7 +66,7 @@ theorem coreInProof_79 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {n r m k : �
     (h7 : 7 ≤ (P : ℕ)) (asIdealInProof_4 : r < (P : ℕ)) {a : FinSignTypeAttributeData m} (ha : MeasurableConditionCondition n a)
     {y : (MixedSampleSpace → Fin (m + 1) → ZMod ((P : ℕ) ^ n)) → (w.core P).W'.M.F} {δ : ℝ}
     (h : DistSubmoduleCondition δ (ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h7) n a) y) :
-    DistSubmoduleCondition δ (coreInProof_17 (w := w) n (IsSaturatedImpl.centerInvariantNeNoneIffExists r k a) P) fun E => y fun o i => IsSaturatedImpl.intermediateFieldGt r k m (fun l => E o ((), l)) i := by
+    DistSubmoduleCondition δ (coreInProof_17 (w := w) n (ProfileConeEstimates.centerInvariantNeNoneIffExists r k a) P) fun E => y fun o i => ProfileConeEstimates.intermediateFieldGt r k m (fun l => E o ((), l)) i := by
   unfold DistSubmoduleCondition at h ⊢
   intro E E' hIndepIdentity_2
   have hP : (P : ℕ).Prime := P.prop
@@ -80,28 +80,28 @@ theorem coreInProof_79 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {n r m k : �
     { toFun := fun f i => f ((), i), invFun := fun g x => g x.2,
       left_inv := fun f => by funext x; rfl, right_inv := fun g => rfl }
   have key : ∀ F : MixedSampleSpace → Unit × Fin (r + 1) → ZMod ((P : ℕ) ^ n), IsUniformLocal F →
-      coreInProof_17 (w := w) n (IsSaturatedImpl.centerInvariantNeNoneIffExists r k a) P F =
-        ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h7) n a (fun o => IsSaturatedImpl.intermediateFieldGt r k m (fun l => F o ((), l))) := by
+      coreInProof_17 (w := w) n (ProfileConeEstimates.centerInvariantNeNoneIffExists r k a) P F =
+        ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h7) n a (fun o => ProfileConeEstimates.intermediateFieldGt r k m (fun l => F o ((), l))) := by
     intro F hF
     have hF' : IsUniformLocal (fun o (i : Fin (r + 1)) => F o ((), i)) := submoduleIndep hF toFunFinsupp
-    have ht := IsSaturatedImpl.aevalIdentityZModGt (w.sys P h7) asIdealInProof_4 hmkImpl ha hF' 0
+    have ht := ProfileConeEstimates.aevalIdentityZModGt (w.sys P h7) asIdealInProof_4 hmkImpl ha hF' 0
     simp only [coneAevalIdentity, Int.cast_zero, aevalIdentityEqZ_4] at ht
     rw [coreInProof_17, dif_pos h7]
     exact ht
-  have e1 : coreInProof_17 (w := w) n (IsSaturatedImpl.centerInvariantNeNoneIffExists r k a) P (fun ω => E ω + E' ω) =
-      ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h7) n a (fun o => IsSaturatedImpl.intermediateFieldGt r k m (fun l => E o ((), l)) +
-        IsSaturatedImpl.intermediateFieldGt r k m (fun l => E' o ((), l))) := by
+  have e1 : coreInProof_17 (w := w) n (ProfileConeEstimates.centerInvariantNeNoneIffExists r k a) P (fun ω => E ω + E' ω) =
+      ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h7) n a (fun o => ProfileConeEstimates.intermediateFieldGt r k m (fun l => E o ((), l)) +
+        ProfileConeEstimates.intermediateFieldGt r k m (fun l => E' o ((), l))) := by
     rw [key _ hsum]
     congr 1
     funext o
     exact map_add (addMonoidHomMk_16 r k m (ZMod ((P : ℕ) ^ n))) (E o) (E' o)
   rw [e1, key _ hE]
-  have pairInProof_27 : IsUniformLocal (pairVariables (fun o => IsSaturatedImpl.intermediateFieldGt r k m (fun l => E o ((), l)))
-      (fun o => IsSaturatedImpl.intermediateFieldGt r k m (fun l => E' o ((), l)))) := by
+  have pairInProof_27 : IsUniformLocal (pairVariables (fun o => ProfileConeEstimates.intermediateFieldGt r k m (fun l => E o ((), l)))
+      (fun o => ProfileConeEstimates.intermediateFieldGt r k m (fun l => E' o ((), l)))) := by
     have hs := surjectiveZMod_5 hP n hmkImpl asIdealInProof_4
     have := IsUniformLocal.comp hIndepIdentity_2 (cardEqFintypeCardCardSubtype ((addMonoidHomMk_16 r k m (ZMod ((P : ℕ) ^ n))).prodMap
       (addMonoidHomMk_16 r k m (ZMod ((P : ℕ) ^ n)))) (by rw [AddMonoidHom.coe_prodMap]; exact hs.prodMap hs))
     exact this
   exact h _ _ pairInProof_27
 
-end ArtinLSeries.FullImpl.CoeProdMapChooseMulFactorialMulTheory
+end ArtinLSeries.CoreApproximation.CoeProdMapChooseMulFactorialMulTheory

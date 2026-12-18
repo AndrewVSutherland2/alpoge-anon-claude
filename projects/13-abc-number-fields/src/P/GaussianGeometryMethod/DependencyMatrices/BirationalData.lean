@@ -1,9 +1,9 @@
 import P.GaussianGeometryMethod.UltralimitSequences.DepLaws
 import P.GaussianGeometryMethod.UltralimitSequences.AffineHeight
-import P.AbcPolynomialMethod.AtomRules.RelativeInequalityAt
+import P.AbcPolynomialMethod.AtomRules.Atom
 import P.GaussianGeometryMethod.RandomIntegerVariables.SubmoduleConditionZSubmodule
 import P.ResidueGeometry.PrimeErrorTerms.PrimesErr
-import P.GaussianGeometryMethod.UltralimitSequences.HeightTransfer
+import P.GaussianGeometryMethod.UltralimitSequences.ReductionTransfer
 import P.GaussianGeometryEstimates.ShearFamilies.ArithmeticCondition2
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.LieSubringCondition
 import P.GaussianGeometryMethod.UltralimitSequences.SubmoduleConditionCondition
@@ -26,6 +26,6 @@ structure VarRepInlConditionLiouvilleData : Prop where
   steps : BoundCondition.LieSubringCondition_2
   cardBound : UnivFilterCondition.SubmoduleConditionCondition_2
   exact : ValuationSubringMvPolynomial.PostCarrier
-  uniformMordellCountSharpEqRoot : AtomRulesTheory.ArithmeticOrderReductionHypotheses_2
+  ruleTerms_spec : AtomRulesTheory.ArithmeticOrderReductionHypotheses_2
 
 end Arithmetic.E.RuleSystemTransfer

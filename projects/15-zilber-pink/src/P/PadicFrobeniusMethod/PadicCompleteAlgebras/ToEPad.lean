@@ -29,7 +29,7 @@ theorem flatEqSubmoduleSystem {n l m m' : ℕ} {H : SingleSubmoduleSpanCoprimeDa
 
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {α β : FlipCondition D.n ℚ} {L L' N : ℕ}
   {a a' c : MvPolynomialTotalDegreeCondition e L} {b : MvPolynomialTotalDegreeCondition e L'} {κ κ' : FlipCondition D.n (expAevalIdentity p)} {y y' : MatrixMvPolynomialCondition D.n ℝ} {U V : supportSup e} {γ : memPts D.n}
-theorem submoduleSystem_7 : SubmoduleSystem D p 1 := ⟨1, Nat.coprime_one_left p, botLtIdentity⟩
+theorem submoduleSystem_7 : PIntegralAutomorphism D p 1 := ⟨1, Nat.coprime_one_left p, botLtIdentity⟩
 theorem ringHomCompAssocEq {z} (s : z ∈ U.mvPowerSeries_2) : (e.ι.comp z).comp U.j = e.ι := by rw [RingHom.comp_assoc, s, RingHom.comp_id]
 theorem zModValuationSubring_2 (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) {x x' Γ} (h : U.MvPolynomialIsHomogeneousCondition_2 {z | ∃ α y, SingleLieSubalgebraCases e N α y ∧
     ConstVarSaturationData e N a a' κ α y ((e.ι.comp z).comp x) ((e.ι.comp z).comp x') (Γ.map (e.ι.comp z))}) : matrixPowerSeries e N a a' κ U.j x x' Γ :=
@@ -87,7 +87,7 @@ theorem derivationSubmodule_3 {s ν} (h : s ∈ EvalMeasurableSetCondition e) : 
 
 def filterInProof_11 : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _ => ∀ L, ∀ a ∈ e.𝒜 L, ∀ (A : Type) [CommRing A] φ (x : a.R →+* A) G ψ, IsRegularIsAdicCompleteCondition p A → Lift p φ →
   matrixInProof_3.Lift a ψ → MatrixLiftCondition e a φ x G → IsUnit (coeffEqSum e.H e.μ G) → IsUnit (coeffEqSum e.H e.μ ((e.Φ a ψ).map x))
-theorem relIndexIdentity (ty : PointsUniformCondition) (matrixInProof_23 : MatrixLiftCondition_2) : filterInProof_11 := submoduleAbsLeGt (toE (toP ty)) <| submoduleAbsLeGt matrixInProof_23 <| langSilvermanConjectureCanonical fun D C p _ e _ h3 _ matrixInProof_23 _ ty L a m A _ φ x G ψ pa l l' ⟨χ, k, f⟩ u => by
+theorem relIndexIdentity (ty : PointsUniformCondition) (matrixInProof_23 : MatrixLiftCondition_2) : filterInProof_11 := submoduleAbsLeGt (toE (toP ty)) <| submoduleAbsLeGt matrixInProof_23 <| largePrimes_of_forall_gt_three fun D C p _ e _ h3 _ matrixInProof_23 _ ty L a m A _ φ x G ψ pa l l' ⟨χ, k, f⟩ u => by
   obtain ⟨Y, t, rfl⟩ := ((matrixInProof_23 L a m).2 χ k).2 ψ l' A φ x G pa l f
   have := ((ty _ _ _ ((matrixInProof_23 L a m).2 ψ l').1 A _ _ _ _ (PureShimura.FrobeniusLifts.spanInProof_2 mvPolynomialIsHomogeneous (by omega) pa) (PureShimura.FrobeniusLifts.spanInProof_3 l l')).2 Y t).2.1
   refine isUnitInProof_2 pa.2 u (mem_span_singleton.1 (Ideal.Quotient.eq.1 ?_))
@@ -98,7 +98,7 @@ def SubgroupEquivMatrixCondition_2 : Prop := SubgroupTopCondition_2 fun e _ => P
   ∀ φ, matrixInProof_3.Lift a' φ → IsUnit (coeffEqSum e.H e.μ ((e.Φ a' φ).map x'))
 theorem isHomogeneousEqEval_5 (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) (h : filterInProof_11) (matrixInProof_23 : MatrixLiftCondition_2) (fb : MvPolynomialSubringCondition_2) (cn : IsUnitSubringCondition) (cm : RingHomLiftCondition) (rtImpl : LogHeightCondition) : SubgroupEquivMatrixCondition_2 :=
   submoduleAbsLeGt h <| submoduleAbsLeGt matrixInProof_23 <| submoduleAbsLeGt (toE (toP fb)) <| submoduleAbsLeGt (toE (toP cn)) <| submoduleAbsLeGt (toE (toP cm)) <| submoduleAbsLeGt rtImpl <|
-    langSilvermanConjectureCanonical fun D C p _ e _ h3 _ ⟨E₀, rtImpl⟩ _ cm _ cn _ fb _ matrixInProof_23 _ h M c a m a' m' N κ U x x' Γ F => by
+    largePrimes_of_forall_gt_three fun D C p _ e _ h3 _ ⟨E₀, rtImpl⟩ _ cm _ cn _ fb _ matrixInProof_23 _ h M c a m a' m' N κ U x x' Γ F => by
   obtain ⟨⟨φ₀, l₀⟩, k₀⟩ := matrixInProof_23 _ a m
   obtain ⟨⟨φ₁, l₁⟩, k₁⟩ := matrixInProof_23 _ a' m'
   obtain ⟨-, finrankEqSubmodule, -, hCardIdentity_7, -⟩ := w.2 p e.toLoc
@@ -128,13 +128,13 @@ theorem isHomogeneousEqEval_5 (w : SubringCountableCondition) (zMod_11 : Nontriv
     ((k₀ _ l1).2 _ l₀ B φ _ _ pb l f1))) (cm _ _ _ I.ok.1 B _ _ _ _ _ _ _ amInProof (fun i => flatInProof_2 (nonsingInvMulMulNonsingInv u (i3Impl _)) (F.fl _ _ _)) continuousLinearMapInProof
       (gInProof (mulNonsingInvCancelRightMulAssoc u g2) (padicIntIffAlgebraMap (valuationSubringInProof_3 w _) zMod_11 totalDegreeIffEval fun _ _ o => o.1)) φ z _ _ pb l g0Impl ((k₁ _ l2Impl).2 _ l₁ B φ _ _ pb l f2))
   rwa [Matrix.map_mul, mul_nonsing_inv_cancel_right _ _ (isUnitDet u')] at this
-def SubmoduleSystemOverCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => PrimeMvPolynomialCondition_3 e fun a => PrimeMvPolynomialCondition_3 e fun b => ∀ η g β, SubmoduleSystem D p β → Over a b η g β → EtaleIdealCondition p η
-theorem zModMatrix_9 (nb : mulIdentityEqMatrix) (sp : SubmoduleAdjoinCondition) : SubmoduleSystemOverCondition := submoduleAbsLeGt nb <| submoduleAbsLeGt sp <| langSilvermanConjectureCanonical fun _ _ _ _ _ _ _ _ sp _ nb M c a m M' c' b m' η g β k o =>
+def SubmoduleSystemOverCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => PrimeMvPolynomialCondition_3 e fun a => PrimeMvPolynomialCondition_3 e fun b => ∀ η g β, PIntegralAutomorphism D p β → Over a b η g β → EtaleIdealCondition p η
+theorem zModMatrix_9 (nb : mulIdentityEqMatrix) (sp : SubmoduleAdjoinCondition) : SubmoduleSystemOverCondition := submoduleAbsLeGt nb <| submoduleAbsLeGt sp <| largePrimes_of_forall_gt_three fun _ _ _ _ _ _ _ _ sp _ nb M c a m M' c' b m' η g β k o =>
   let ⟨_, ⟨U, x, n, _⟩, _⟩ := nb M c a m
   ((sp M c a m M' c' b m').1 η g β U x k o n).1
 theorem matrixEtaleLam (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) (mvPolynomialSubring : IsHausdorffCondition) (toAffinePoint : PrimeMatrixCondition) (matrixInProof_23 : MatrixLiftCondition_2) (psImpl : InjectiveCondition) (f1 : SubgroupEquivMatrixCondition_2) (rtImpl : LogHeightCondition) (hc : FiniteIndexCondition) (etaleLam : SubmoduleSystemOverCondition) (up : MatrixRangeCondition) : SubgroupEquivMatrixCondition :=
   submoduleAbsLeGt matrixInProof_23 <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt f1 <| submoduleAbsLeGt rtImpl <| submoduleAbsLeGt hc <| submoduleAbsLeGt etaleLam <| submoduleAbsLeGt up <|
-    langSilvermanConjectureCanonical fun D C p _ e _ h3 _ up _ etaleLam _ hc _ ⟨E₀, rtImpl⟩ _ f1 _ psImpl _ matrixInProof_23 M countableMvPolynomial a m a' m' N κ U x x' Γ F => by
+    largePrimes_of_forall_gt_three fun D C p _ e _ h3 _ up _ etaleLam _ hc _ ⟨E₀, rtImpl⟩ _ f1 _ psImpl _ matrixInProof_23 M countableMvPolynomial a m a' m' N κ U x x' Γ F => by
   have P := zModValuationSubring_2 w zMod_11 F.totalDegreeIffEval
   have l : 3 ∣ 3 * M := dvd_mul_right _ _
   refine ⟨P, (((psImpl _ N a m a' m' κ _ _ x x' Γ).2 P).2.1 U.pad).2, (f1 M countableMvPolynomial a m a' m' N κ U x x' Γ F).1, (f1 M countableMvPolynomial a m a' m' N κ U x x' Γ F).2,
@@ -166,7 +166,7 @@ theorem ofRealIdentity_14 {d} (c : d.Coprime p) (h : DenEqvCondition D D d β) (
       rw [u, ← smul_left_injective ℂ n ((one_smul ℂ x).trans v), map_one, zpow_zero]⟩, botLtIdentity, zero_mem _,
     fun x _ => by rw [L.valueEqZero, zero_mulVec], by simp⟩
 theorem mapDomainEqDegree (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (on : SubringPullCondition_2) : submoduleInProof_47 := submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt on <|
-    langSilvermanConjectureCanonical fun D C p _ e _ h3 _ on _ isHomogeneousIdentity M countableMvPolynomial a m a₁ m₁ a₂ m₂ N κ₁ k₁ κ₂ k₂ U x x₁ x₂ Γ g u F₁ F₂ => by
+    largePrimes_of_forall_gt_three fun D C p _ e _ h3 _ on _ isHomogeneousIdentity M countableMvPolynomial a m a₁ m₁ a₂ m₂ N κ₁ k₁ κ₂ k₂ U x x₁ x₂ Γ g u F₁ F₂ => by
   refine zModValuationSubring_2 w zMod_11 (F₁.totalDegreeIffEval.mono fun z s ⟨α, y, o, t⟩ => ?_)
   obtain ⟨α₂, y₂, -, t₂⟩ := (isHomogeneousIdentity M countableMvPolynomial a m a₂ m₂ N κ₂ U x x₂ _ F₂).2.2.2.2.1 _ (ringHomCompAssocEq s)
   obtain ⟨d, β, β', τ, h, cd, hb, hb', rfl, oneMemPow, -, -, -, powBoundInProof_18⟩ := o

@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem existsMvPolynomialRingHom (K : Subfield ℂ) (hK : (K : Set ℂ).Countable) (s : Type) [Finite s] :
     ∃ a : s → ℂ, AlgebraicIndependent K a := by

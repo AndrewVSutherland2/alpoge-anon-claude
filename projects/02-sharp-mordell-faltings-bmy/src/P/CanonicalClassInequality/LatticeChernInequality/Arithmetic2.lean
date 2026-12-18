@@ -90,11 +90,11 @@ theorem arithmeticInProof_116 : ValIsCMConditionCondition := by
     rw [← (hL.cl S hS).1, d1, (hL.cl T hT).1, EqnLocallyOpensToBaseData.mLeAdd]
     push_cast
     linarith [Nat.cast_nonneg (α := ℝ) (genusImpl Ω F)]
-  have mulLePow : ∀ P, affineHeightImpl L (fun s : S => (s : F)) t P =
-      affineHeightImpl L (fun s : T => (s : F)) t P - eNNRealLeBall fun b => logLeNatAbs (l N P b) := fun P => by
+  have mulLePow : ∀ P, heightAt L (fun s : S => (s : F)) t P =
+      heightAt L (fun s : T => (s : F)) t P - eNNRealLeBall fun b => logLeNatAbs (l N P b) := fun P => by
     have z := hL.size _ hN.1 P
     have z' := hL.size _ (submoduleInProof_139 hT) P
-    simp only [affineHeightImpl, ← (hL.cl S hS).2, ← (hL.cl T hT).2, d2]
+    simp only [heightAt, ← (hL.cl S hS).2, ← (hL.cl T hT).2, d2]
     rw [← neg_add', add_comm, ← hm.vInProof.add _ _ z.2 z'.2]
     exact congrArg (fun φ => -eNNRealLeBall φ) (funext fun b => mulBoundInProof_5 (z.aIdentity b).ne' (z'.aIdentity b).ne')
   simp only [mulLePow, Finset.sum_sub_distrib] at a2

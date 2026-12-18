@@ -4,7 +4,7 @@ import P.SpecialClosureComplexity.Eigenspaces.DetNeAlgebraMap
 import P.PureShimuraVarieties.AdelicGaloisAction.ExistsIso
 import P.PureShimuraVarieties.AdelicGaloisAction.DenMapMulVec
 import P.PureShimuraVarieties.GeneralPosition.RootSetCharpoly
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 
 set_option autoImplicit false
 noncomputable section

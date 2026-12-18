@@ -32,16 +32,16 @@ theorem measurePrimeBound_6 {f g h : ℝ → ℝ≥0} (hf : Measurable f) (hfb :
     have h3 := NNReal.coe_nonneg (f μ)
     have h4 := NNReal.coe_nonneg (g μ)
     rw [abs_le]; constructor <;> linarith⟩
-  have key := ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.GeneralPositionImpl.measurePrimeBound_3 (p := p) hd hdb hh coneInProof_47
+  have key := ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.WeightInnerProduct.measurePrimeBound_3 (p := p) hd hdb hh coneInProof_47
   have hdd : weightInner p (fun μ => nndist (g μ) (f μ)) (fun μ => nndist (g μ) (f μ)) = hasSumGtSum p g f := by
     unfold weightInner hasSumGtSum
     congr 1
     funext μ
     rw [coe_nndist, NNReal.dist_eq, ← _root_.sq, sq_abs]
   rw [hdd] at key
-  have i1Impl := ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.GeneralPositionImpl.integrableGtMeasure_8 (p := p) hf ⟨A, hA⟩ hh coneInProof_47
-  have i2Impl := ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.GeneralPositionImpl.integrableGtMeasure_8 (p := p) hg ⟨B, hB⟩ hh coneInProof_47
-  have i3Impl := ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.GeneralPositionImpl.integrableGtMeasure_8 (p := p) hd hdb hh coneInProof_47
+  have i1Impl := ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.WeightInnerProduct.integrableGtMeasure_8 (p := p) hf ⟨A, hA⟩ hh coneInProof_47
+  have i2Impl := ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.WeightInnerProduct.integrableGtMeasure_8 (p := p) hg ⟨B, hB⟩ hh coneInProof_47
+  have i3Impl := ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.WeightInnerProduct.integrableGtMeasure_8 (p := p) hd hdb hh coneInProof_47
   have hsub : weightInner p f h - weightInner p g h ≤ weightInner p (fun μ => nndist (g μ) (f μ)) h := by
     unfold weightInner
     rw [← integral_sub i1Impl i2Impl]

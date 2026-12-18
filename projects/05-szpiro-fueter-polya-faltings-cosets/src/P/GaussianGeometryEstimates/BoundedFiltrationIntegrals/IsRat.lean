@@ -117,17 +117,17 @@ theorem distBound_31 (hA : NumberFieldAlgebraMapCondition d C) {y z : A.M.F} {R 
   have box := hA.box y' z' δ S hδ hS xEqZero subringInProof_8 hMeasurableIdentity algebraMapGt_11
   have log : C * S * Real.log (2 * S / δ) ≤ C * S * (2 * S / δ) :=
     mul_le_mul_of_nonneg_left (Real.log_le_self (by positivity)) (mul_nonneg hA.nonneg hCardIdentity_4)
-  have part : ∀ T : Finset Nat.Primes, ∑ P ∈ T, A.scalarColumnImage P y' z' * Real.log (P : ℕ) + d.D (y' ⊞₂ z') ≤
+  have part : ∀ T : Finset Nat.Primes, ∑ P ∈ T, A.localBoxSumDefect P y' z' * Real.log (P : ℕ) + d.D (y' ⊞₂ z') ≤
       B + B' + C * S * (2 * S / δ) := fun T => by
     have := (d.summableGtLog_2 hδ xEqZero subringInProof_8 hMeasurableIdentity algebraMapGt_11).sum_le_tsum T fun ℓ _ =>
-      mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.scalarColumnImageNonneg ℓ y' z')
+      mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg ℓ y' z')
     simp only [ArakelovDegree.primesLog] at box
-    simp only [mul_comm (A.scalarColumnImage _ y' z')]
+    simp only [mul_comm (A.localBoxSumDefect _ y' z')]
     linarith
-  refine ⟨y', z', fun P => A.scalarColumnImage P y' z', ny, nz, xEqZero.box subringInProof_8, (my.2.box idealMvPolynomial.2).mono (by linarith),
-    by simpa using part ∅, fun P => ArithmeticGaussianGeometry.scalarColumnImageNonneg P y' z',
+  refine ⟨y', z', fun P => A.localBoxSumDefect P y' z', ny, nz, xEqZero.box subringInProof_8, (my.2.box idealMvPolynomial.2).mono (by linarith),
+    by simpa using part ∅, fun P => ArithmeticGaussianGeometry.localBoxSumDefectNonneg P y' z',
     fun T => by linarith [part T, d.valueNonneg_4 (xEqZero.box subringInProof_8)], fun P => ?_⟩
-  obtain ⟨gp, prod⟩ := d.distLeScalarColumnImage hδ xEqZero subringInProof_8 hMeasurableIdentity algebraMapGt_11 P
+  obtain ⟨gp, prod⟩ := d.distLeLocalBoxSumDefect hδ xEqZero subringInProof_8 hMeasurableIdentity algebraMapGt_11 P
   refine ⟨gp, ?_⟩
   rw [integrableOnEqIoi, integrableOnEqIoi, ArithmeticGaussianGeometry.resIdentity_3, ArithmeticGaussianGeometry.resIdentity_3]
   linarith

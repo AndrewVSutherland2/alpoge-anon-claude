@@ -31,7 +31,7 @@ theorem isUnitIdentity_3 {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} (hm1
     sc.ω.EvalGtNcardCondition ((Fintype.card (matrixInProof_2 κ m) + 1) * sc.e) fun P =>
       ∀ E' : matrixInProof_2 κ m → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), (∀ α, ZModCondition_2 τ' (E' α) (lieLeNorm (X α))) →
         dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => wt α • (J α).Y (X α)))
-          (boxSum Finset.univ fun α => wt α • w.coneImpl P sc.n a (E' α)) ≤
+          (boxSum Finset.univ fun α => wt α • w.localDigitFiltration P sc.n a (E' α)) ≤
         20 * (Fintype.card (matrixInProof_2 κ m) + 1) * (m * sc.e) + sc.e +
           Fintype.card (matrixInProof_2 κ m) * (m * (sc.e + 4 * toFunToLex (2 * τ') sc.T)) := by
   classical
@@ -64,7 +64,7 @@ theorem isUnitIdentity_3 {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} (hm1
   choose J' hJ' using hLe_96
   have hCardEqStep := sc.ω.inductionOnEmptyMem Finset.univ (fun _ => sc.e)
     (fun α P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 τ' E (lieLeNorm (X α)) →
-      dist (w.A.reduceFiltration P ((J α).Y (X α))) (w.coneImpl P sc.n a E) ≤ sc.e + 4 * toFunToLex (2 * τ') sc.T)
+      dist (w.A.reduceFiltration P ((J α).Y (X α))) (w.localDigitFiltration P sc.n a E) ≤ sc.e + 4 * toFunToLex (2 * τ') sc.T)
     (fun α _ => by
       have h := (J' α).names (X α) (hX α)
       rw [hJ' α] at h
@@ -95,13 +95,13 @@ theorem isUnitIdentity_3 {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} (hm1
   · rintro P _ ⟨hn, hs⟩ E' hEImpl
     simp only [one_smul] at hs
     calc dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => wt α • (J α).Y (X α)))
-          (boxSum Finset.univ fun α => wt α • w.coneImpl P sc.n a (E' α))
+          (boxSum Finset.univ fun α => wt α • w.localDigitFiltration P sc.n a (E' α))
         ≤ dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => wt α • (J α).Y (X α)))
             (boxSum Finset.univ fun α => w.A.reduceFiltration P (wt α • (J α).Y (X α))) +
           dist (boxSum Finset.univ fun α => w.A.reduceFiltration P (wt α • (J α).Y (X α)))
-            (boxSum Finset.univ fun α => wt α • w.coneImpl P sc.n a (E' α)) := dist_triangle _ _ _
+            (boxSum Finset.univ fun α => wt α • w.localDigitFiltration P sc.n a (E' α)) := dist_triangle _ _ _
       _ ≤ (20 * ((N + 1 : ℕ) : ℝ) * (m * sc.e) + sc.e) +
-          ∑ α, dist (w.A.reduceFiltration P (wt α • (J α).Y (X α))) (wt α • w.coneImpl P sc.n a (E' α)) :=
+          ∑ α, dist (w.A.reduceFiltration P (wt α • (J α).Y (X α))) (wt α • w.localDigitFiltration P sc.n a (E' α)) :=
           add_le_add hs (distBound_7 _ _ _)
       _ ≤ (20 * ((N + 1 : ℕ) : ℝ) * (m * sc.e) + sc.e) +
           ∑ _α : matrixInProof_2 κ m, (m : ℝ) * (sc.e + 4 * toFunToLex (2 * τ') sc.T) := by

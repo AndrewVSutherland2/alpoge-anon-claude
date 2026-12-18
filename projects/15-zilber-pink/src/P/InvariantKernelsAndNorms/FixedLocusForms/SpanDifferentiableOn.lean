@@ -74,7 +74,7 @@ structure subgroupInProof (D : Dt) (t : Fin 2 → FlipCondition D.n ℚ) where
   c : Fin 2 → MatrixMvPolynomialCondition D.n ℝ
   y : ∀ i, MatrixMvPolynomialCondition (H i).n ℝ
   s : ∀ i, Fin 2 → FlipCondition (H i).n ℚ
-  ok : ∀ i, MatrixRankEvalDistinctSpanData D (t i) (H i) (φ i) (c i) ∧ CutOutInWeightImpl (H i) (y i) (s i) ∧ ∀ j, ∃ H' φ' c', MatrixRankEvalDistinctSpanData (H i) (s i j) H' φ' c'
+  ok : ∀ i, MatrixRankEvalDistinctSpanData D (t i) (H i) (φ i) (c i) ∧ FixingInvolutionPair (H i) (y i) (s i) ∧ ∀ j, ∃ H' φ' c', MatrixRankEvalDistinctSpanData (H i) (s i j) H' φ' c'
 def AddSubgroupSubgroupCondition : Prop := ∀ D₀ y₀ t₀, addSubgroupInProof_2 D₀ y₀ t₀ → ∃ W : subgroupInProof D₀ t₀, ∀ n, ∃ (c : ℕ) (q : ℚ) (η : ℝ), 0 < η ∧ ∀ D ι X t B, IsStarProjectionCondition D → D.n ≤ n →
   PrimeMatrixCondition D₀ D ι X X → matrixInProof_7 D ι t₀ t → ∃ g ≤ c, ∃ (α : Fin 2 → FlipCondition D.n ℚ → FlipCondition D.n ℚ)
     (r : Fin 2 → FlipCondition D.n ℚ → Fin D.n → matrixSymplecticGroup g ℚ) (τ : Fin 2 → FlipCondition D.n ℚ → MatrixMvPolynomialCondition D.n ℝ → Pt g),

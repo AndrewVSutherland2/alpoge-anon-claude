@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.C
 open PureShimura MixedShimura MixedShimura.SubmoduleFinAttributeCandData MvPolynomial
-open PureShimuraBounds (A ContainsSpecialLinearImpl mvPowerSeries_3 subalgebraInProof_3 mvPowerSeries submoduleCompletion SubmoduleCompletionPairIdentityData casesZero)
+open PureShimuraBounds (A IsLarge mvPowerSeries_3 subalgebraInProof_3 mvPowerSeries submoduleCompletion SubmoduleCompletionPairIdentityData casesZero)
 open PureShimuraBounds.PolydiscPointCounting (V submoduleInProof_39)
 open SiegelModularVarieties (Pt)
 open SiegelOptimalBounds (StdElimCondition SubmoduleCardCondition_3 submoduleExt)

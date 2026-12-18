@@ -20,7 +20,7 @@ theorem detNatAbs (p : 0 < R) (k : |(isKillingDistinct D.L ℤ).det| ≤ R) : Pr
 
 variable [Sc] {F : ℕ → ℕ}
 variable (F) in
-def Top : Prop := ∀ h ≤ 104, ∀ R, ContainsSpecialLinearImpl R → ValuationSubringValuationCondition (mvPolynomialInProof_3 h) R ≤ F R
+def Top : Prop := ∀ h ≤ 104, ∀ R, IsLarge R → ValuationSubringValuationCondition (mvPolynomialInProof_3 h) R ≤ F R
 variable (K : Top F)
 include K
 theorem subfieldSubmoduleCompletion (h : InvariantKernel.MatrixSubringCondition_2) : MatrixNatCastNatAbsTheory.ContainsSpecialLinearSubmodule_5 F := fun D R s a =>
@@ -32,7 +32,7 @@ include g emb subringEqOne evalNeZero_5
 theorem isAlgebraicIff (c : ComplexityBounds.PlaceValuationIdentityCondition R D) (k : |(isKillingDistinct D.L ℤ).det| ≤ R) : CanonicalModels.addSubgroupInProof_12 (casesZero F) D R := by
   obtain ⟨y, t, c⟩ := c
   obtain ⟨cr, cardIdentity_2⟩ := addSubgroupInProof_46 c
-  have addBound_2 : InvariantKernel.CutOutInWeightImpl D y t := let ⟨_, _, _, _, _, _, d⟩ := cr; d.cut
+  have addBound_2 : InvariantKernel.FixingInvolutionPair D y t := let ⟨_, _, _, _, _, _, d⟩ := cr; d.cut
   have sd := submoduleIff_6.1 cardIdentity_2.1.1.1
   have n : D.n ≤ R := sd.2.1.1
   have ratFuncEqTop : R ≤ F R := (PureShimuraBounds.K.P.rBound_3 9 R).trans (g.le R)

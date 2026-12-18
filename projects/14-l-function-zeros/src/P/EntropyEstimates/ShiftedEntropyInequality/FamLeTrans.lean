@@ -33,7 +33,7 @@ private theorem iocExpEqArtinLSeries (g : TendstoFinsetSumCondition) (i₀ kl hM
 private theorem famLeCard_2 {σ : Type} [Fintype σ] [DecidableEq σ] {Γ : σ → Type} [∀ α, Fintype (Γ α)]
     {F M : ℝ} (Y : ∀ α, FamImpl w (Γ α)) (c : σ → ℝ≥0) (hc : ∀ α, (c α : ℝ) ≤ M)
     (hY : ∀ α (Z : MixedSampleSpace → Γ α), IsUniformLocal Z → radius ((Y α).Y Z) ≤ F) (X : MixedSampleSpace → ∀ α, Γ α) (hX : IsUniformLocal X) :
-    radius ((FamImpl.productSubmodules fun α => FamImpl.smul (c α) (Y α)).Y X) ≤ Fintype.card σ * (M * F) := by
+    radius ((FamImpl.pi fun α => FamImpl.smul (c α) (Y α)).Y X) ≤ Fintype.card σ * (M * F) := by
   show radius (boxSum Finset.univ fun α => (c α) • (Y α).Y fun o => X o α) ≤ _
   refine (ArtinLSeries.FloorNonnegCardIccTheory_2.spanLeSum_2 _ _).trans ?_
   have hHyx_2 := ((iffCardSubmoduleIndep (E := fun α o => X o α)).mp hX).1

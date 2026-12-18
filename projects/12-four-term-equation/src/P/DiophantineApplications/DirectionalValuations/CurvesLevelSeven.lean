@@ -97,7 +97,7 @@ import P.DiophantineApplications.FourTermFunctionFields.Valuation
 
 namespace Arithmetic.SubIffFamCondition
 
-section Curves
+section CurvesImpl
 open Polynomial Corollaries Arithmetic.PadicValuationGraphs
 
 theorem natDegreeNatDegreeXPowSubC (h : Curves.CharZeroSquarefreeCondition) : CharZeroTrdegCondition := by
@@ -114,7 +114,7 @@ theorem valuationConditionIff : MatrixLinearIndependentCondition := uniformPoint
 theorem sigmaAndRegCanon : OverMaxConditionCondition_2 := ringOfIntegersInProof valuationConditionIff sigmaAnd padicAlgCl_8 regCanon_2
 
 theorem curvesInProof_6 : OverMaxConditionCondition := padicAlgCl_6 valuationConditionIff sigmaAnd padicAlgCl_8 regCanon_2
-end Curves
+end CurvesImpl
 
 section LevelSeven
 open Arithmetic.LevelSeven
@@ -134,7 +134,7 @@ theorem detLog_4 : PrimCondition :=
     (arithmeticLevelSeven_4 addGtCard) (finiteLevelSeven addGtCard primrecSuccPush) (arithmeticLevelSeven_6 addGtCard primrecSuccPush)
 
 theorem polynomialMvPolynomial_2 : NumberFieldFinrankCondition_16 :=
-  spanCondition_8 (pushNotInProof_20 (FourTermSeventhPowers.uniformCondition_3 FourTermSeventhPowers.padicAlgCl_7) ratFuncAlgebraMap_2 addGtCard)
+  spanCondition_8 (pushNotInProof_20 (ValuationComplexes.uniformCondition_3 ValuationComplexes.padicAlgCl_7) ratFuncAlgebraMap_2 addGtCard)
 end LevelSeven
 
 section FourTermEighthPowers
@@ -154,7 +154,7 @@ open Arithmetic.PadicValuationGraphs Arithmetic.TwoAdicEighthPowers in
 theorem genusRangeIcc : CharZeroIsAlgClosedCondition_33 :=
   have c := FourTermEighthPowers.choiceCondition FourTermEighthPowers.genSubmodule
   notOrHc corollariesCurvesArithmeticHstep
-    (h2InProof_2 FourTermSeventhPowers.padicAlgCl_7 (unfoldModel padicAlgClNatDegree) regCanon_2 sigmaAndRegCanon curvesInProof_6
+    (h2InProof_2 ValuationComplexes.padicAlgCl_7 (unfoldModel padicAlgClNatDegree) regCanon_2 sigmaAndRegCanon curvesInProof_6
       (padicAlgCl_5 specInProof_14 baseSubalgebra LevelSeven.gIdentityValue))
     FourTermEighthPowers.mulLeOne_8 FourTermEighthPowers.arithmeticInProof_193
     (arithmeticInProof_235 FourTermEighthPowers.genSubmodule c (FourTermEighthPowers.arithmeticCarrier_2 FourTermEighthPowers.genSubmodule c) FourTermEighthPowers.mulLeOne_8 genSubmoduleSubmodule.1
@@ -164,7 +164,7 @@ theorem genusRangeIcc : CharZeroIsAlgClosedCondition_33 :=
 open Arithmetic.PadicValuationGraphs Arithmetic.FourTermFunctionFields in
 theorem curvesLevelSeven : GenusTranscendentalCondition :=
   hcoverAdmPoints corollariesCurvesArithmeticHstep polynomialMvPolynomial_2
-    (padicAlgCl_9 FourTermSeventhPowers.padicAlgCl_7 (unfoldModel padicAlgClNatDegree) regCanon_2 sigmaAndRegCanon curvesInProof_6
+    (padicAlgCl_9 ValuationComplexes.padicAlgCl_7 (unfoldModel padicAlgClNatDegree) regCanon_2 sigmaAndRegCanon curvesInProof_6
       (baseHbase_2 baseSubalgebra LevelSeven.gIdentityValue LevelSeven.charZeroCharZeroOfInjectiveAlgebra_33))
     (haveICharZero_6 LevelSeven.levelSeven_3 haveICharZero_8 addGtCard detLog_4 (valCondition_17 addGtCard detLog_4) bneInProof
       (matrixBound_214 arithmeticInProof_248 dirPointSubmodule neZeroIffExists_2 bneInProof))

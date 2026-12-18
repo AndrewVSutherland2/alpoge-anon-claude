@@ -46,7 +46,7 @@ private theorem submoduleSubfieldMemSubring_4 (r m : ℕ) (α : Fin (r + 1)) :
   rw [Finsupp.neg_apply, lIdentity_21]
 
 private theorem submoduleSubfield_50 (r m : ℕ) (α : Fin (r + 1)) (i : ℕ) :
-    ConstantHAbcStatementCondition (-finsuppSingle_19 r) (isHomogeneousMemAlgebraMap (basisVec (α : ℕ) : VectorModPow p m) i) := by
+    IsHomogeneous (-finsuppSingle_19 r) (isHomogeneousMemAlgebraMap (basisVec (α : ℕ) : VectorModPow p m) i) := by
   refine le_antisymm (le_trans (le_inf le_rfl ?_) (le_iSup (fun d => isHomogeneousMemAlgebraMap (basisVec (α : ℕ) : VectorModPow p m) i ⊓ subringInProof_44 p m _ d)
     (-(α : ℤ)))) (iSup_le fun _ => inf_le_left)
   exact Submodule.span_le.2 (Set.singleton_subset_iff.2 (Submodule.smul_mem _ _ (submoduleSubfieldMemSubring_4 r m α)))

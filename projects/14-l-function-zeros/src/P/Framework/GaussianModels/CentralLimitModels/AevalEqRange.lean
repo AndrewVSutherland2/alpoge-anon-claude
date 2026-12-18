@@ -1,6 +1,6 @@
 module
 public import P.Framework.GaussianModels.CentralLimitModels.DetGtFromBlocks
-public import P.Framework.GaussianModels.StepRankIntegrals.InrBoundLeSum
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound
 
 @[expose] public section
 

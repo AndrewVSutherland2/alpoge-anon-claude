@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.ModEqIffDvdOrderOneTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.ModEqIffDvdOrderOneTheory
 
 theorem isNoetherianRingInProof (hB : IsAdmissibleCoeffCondition) {L : Type} [Field L] {g : ℕ} (C : MvPolynomialPolynomialConstBallData L g)
     (hC : C.IsAdmissibleImpl) : IsNoetherianRing C.ring := by
@@ -191,4 +191,4 @@ theorem xNeOrder_2 (hB : IsAdmissibleCoeffCondition) (C : MvPolynomialPolynomial
     push Not at hlt
     exact (HahnSeries.coeff_order_eq_zero.not.2 hx0) (hlowImpl _ hlt)
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.ModEqIffDvdOrderOneTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.ModEqIffDvdOrderOneTheory

@@ -25,7 +25,7 @@ theorem distBound_28 {κ : Type} [Fintype κ] {Γ : κ → Type} {submoduleExpId
     (hx' : ∀ k, IsFixedByStabilizer (submoduleExpIdentity_31 k) (x' k) ∧ (x' k).firstMoment = 0) :
     dist (boxSum Finset.univ x) (boxSum Finset.univ x') ≤ ∑ k, dist (x k) (x' k) := by
   obtain ⟨-, hd, -, -⟩ := matrixConditionEqDist (W := w.A.toGaussianGeometry) (Z' := fun _ : MixedSampleSpace => ()) hX
-    (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.productSubmodules hX.1)) (fun k => submoduleMatrix_19 w.A (submoduleExpIdentity_31 k))
+    (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.pi hX.1)) (fun k => submoduleMatrix_19 w.A (submoduleExpIdentity_31 k))
     (fun k y hy => ⟨matrixCondition_2 hy.2, hy.1⟩) hx hx' (y := 0) (y' := 0) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 (X := w.A.M.F) _)
     (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 (X := w.A.M.F) _)
   have h2 : dist (boxSum Finset.univ x) (boxSum Finset.univ x') ^ 2 = ∑ k, dist (x k) (x' k) ^ 2 := by
@@ -48,12 +48,12 @@ theorem matrixIdentity_521 (B' : MixedSampleSpace → Box Q) (Z : MixedSampleSpa
     (hd : ∀ x, IsFixedByStabilizer (fun o => split e Q (zMod_2 (B' o) (Z o)) x) (d x) ∧ (d x).firstMoment = 0) :
     conePairing (boxSum Finset.univ d) (entropyFiltration w.A.toGaussianGeometry B') =
       ∑ x, conePairing (d x) (entropyFiltration w.A.toGaussianGeometry fun o => split e Q (B' o) x) := by
-  set arithmeticRoth : ∀ x : Pl ⊕ rInProof_4, MixedSampleSpace → CardSubmoduleCondition_3 e Q x × CardSubmoduleCondition_3 e N x :=
+  set argumentInProof_131 : ∀ x : Pl ⊕ rInProof_4, MixedSampleSpace → CardSubmoduleCondition_3 e Q x × CardSubmoduleCondition_3 e N x :=
     fun x o => (split e Q (B' o) x, split e N (Z o) x) with hAlgebraMapCoeff
   have hΦ : Function.Bijective fun V : Box Q × Box N =>
       (Equiv.arrowProdEquivProdArrow _ _ _).symm (Prod.map (split e Q) (split e N) V) :=
     (Equiv.arrowProdEquivProdArrow _ _ _).symm.bijective.comp ((bijectiveInProof_7 e Q).prodMap (bijectiveInProof_7 e N))
-  have hIsUnitEqBy : IsUniformLocal fun o x => arithmeticRoth x o :=
+  have hIsUnitEqBy : IsUniformLocal fun o x => argumentInProof_131 x o :=
     FamilyOperations.comapGt (FamilyOperations.uniqueApplySymmApply (Equiv.ofBijective _ hΦ)) _ hBZ
   obtain ⟨-, dependsOnInProof_14⟩ := iffCardSubmoduleIndep.mp hIsUnitEqBy
   obtain ⟨hZModEqBy_2, -, -⟩ := indepIff.mp hBZ

@@ -1,0 +1,247 @@
+"""Merge the readers' decisions (rename2/out/h-*.tsv) into the name map of the final renaming.
+Keys of the readers are names in the published tree; the map is keyed by names in the tree before the final renaming,
+reached through the release name.  Writes rename2/data/map-new.pkl (pre, word, local, modmap, kept2, reason2) and
+rename2/data/decisions.tsv; prints issues.   usage: merge2.py [--quiet]"""
+import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')
+from common import *
+from layers import renamer
+W2 = '/home/claude/grh/levent/rename2'; P3 = '/home/claude/grh/levent/pr3review/mine'
+M = load_master(); rel = pickle.load(open(W2 + '/data/relmap.pkl', 'rb'))
+ent = pickle.load(open(P3 + '/entities.pkl', 'rb'))
+code2word, ev = load_ids()
+F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb')); pre = dict(F['pre'])
+SCOPED12 = set(pickle.load(open(W2 + '/data/scoped12-general.pkl', 'rb'))) if os.path.exists(W2 + '/data/scoped12-general.pkl') else set()   # the words of project 12 (names/scoped.tsv)
+R12 = pickle.load(open(W2 + '/data/relmap12.pkl', 'rb')) if os.path.exists(W2 + '/data/relmap12.pkl') else dict(rel12={}, relo={})
+final2rel = collections.defaultdict(set)
+for x, e in ent.items():
+    for fq in e['fq']: final2rel[fq].add(x)
+KEYWORDS = set('end at from fun open in with do then else if let have show by match where deriving instance structure class def theorem lemma example namespace section variable universe import export private protected noncomputable partial unsafe mutual calc'.split())
+PAD = re.compile(r'(Impl|InProof)$|_\d+$')
+twin12 = set()     # project-12 copies of a namespace that has another name in another project
+issues = []; stats = collections.Counter(); dec = {}       # base key -> dict
+for f in sorted(glob.glob(W2 + '/out/h-*.tsv')):
+    pid = os.path.basename(f)[:-4]
+    km = dict(l.rstrip('\n').split('\t') if '\t' in l.rstrip('\n') else (l.rstrip('\n'), '') for l in open(f'{W2}/packets/{pid}.keymap.tsv', encoding='utf-8'))
+    rows = list(csv.DictReader(open(f, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE))
+    got = collections.Counter(r['key'] for r in rows)
+    miss = [k for k in km if k not in got]; extra = [k for k in got if k not in km]; dup = [k for k, c in got.items() if c > 1]
+    if miss: issues.append((pid, 'missing keys', len(miss), miss[:3]))
+    if extra: issues.append((pid, 'unknown keys', len(extra), extra[:3]))
+    if dup: issues.append((pid, 'duplicate keys', len(dup), dup[:3]))
+    for r in rows:
+        k = r['key']
+        if k not in km: continue
+        kind, _, name = k.partition(':'); new = (r.get('new_name') or '').strip(); conf = (r.get('confidence') or '').strip(); why = re.sub(r'\s+', ' ', r.get('reason') or '').strip()
+        cur = name.rpartition('.')[2]
+        if not re.match(r"^[A-Za-z_][A-Za-z0-9_']*$", new): issues.append((pid, 'not an identifier', k, new)); continue
+        if new in KEYWORDS: issues.append((pid, 'keyword', k, new)); continue
+        if kind == 'field':
+            s = name.rpartition('.')[0]; rs = final2rel.get(s, set())
+            if len(rs) != 1 or next(iter(rs)) not in rel: issues.append((pid, 'structure not mapped', k, len(rs))); continue
+            base = rel[next(iter(rs))] + '.' + cur; relname = next(iter(rs)) + '.<' + cur + '>'
+        else:
+            rn = km[k]; relname = rn
+            if rn.endswith(('@04', '@12')):
+                # one namespace with two names: `…@12` is its copy in project 12, `…@04` the one in project 04
+                src_ = R12['rel12'] if rn.endswith('@12') else R12['relo']; relname = rn[:-3]
+                cands_ = [x for x in src_.get(relname, []) if x.rpartition('.')[2] == cur]
+                if len(cands_) != 1: issues.append((pid, 'two-name namespace not resolved', k, src_.get(relname))); continue
+                base = cands_[0]
+                if rn.endswith('@12'): twin12.add(base)
+            elif pid == 'h-39' and rn not in rel and len([x for x in R12['rel12'].get(rn, []) if x.rpartition('.')[2] == cur]) == 1:
+                base = [x for x in R12['rel12'][rn] if x.rpartition('.')[2] == cur][0]
+            elif rn in rel: base = rel[rn]
+            else:
+                # not among the declarations indexed in December: the longest known prefix, then the dictionary's words
+                cs = rn.split('.'); j = len(cs)
+                while j > 0 and '.'.join(cs[:j]) not in rel: j -= 1
+                rest = [code2word.get(c, c) for c in cs[j:]]
+                base = '.'.join(([rel['.'.join(cs[:j])]] if j else []) + rest)
+                stats['mapped through a prefix'] += 1
+        if base.rpartition('.')[2] != cur: issues.append((pid, 'word differs between the trees', k, base)); continue
+        if cur not in ev and cur not in SCOPED12: issues.append((pid, 'plain word, kept', k, new)); continue
+        if base in pre: issues.append((pid, 'already named in December', k, pre[base][0])); continue
+        if base in dec: issues.append((pid, 'two rows for one declaration', k, dec[base]['key'])); continue
+        if new != cur and PAD.search(new): issues.append((pid, 'padded new name', k, new))
+        dec[base] = dict(key=k, kind=kind, cur=cur, new=new, conf=conf, why=why, pid=pid, release=relname, final=name)
+        stats[('kept' if new == cur else 'renamed') + ' ' + kind] += 1
+# ---- the second, independent check (out/c-*.tsv: key, verdict, name, description, note)
+check = {}; cstats = collections.Counter()
+if '--no-check' not in sys.argv:
+    bykey0 = {d['key']: b for b, d in dec.items()}
+    for f in sorted(glob.glob(W2 + '/out/c-*.tsv')):
+        pid = os.path.basename(f)[:-4]
+        keys = [l.strip() for l in open(f'{W2}/packets/{pid}.keys', encoding='utf-8') if l.strip()]
+        rows = list(csv.DictReader(open(f, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE))
+        got = collections.Counter(r['key'] for r in rows)
+        miss = [k for k in keys if k not in got]
+        if miss: issues.append((pid, 'missing keys', len(miss), miss[:3]))
+        for r in rows:
+            b = bykey0.get(r['key'])
+            if b is None: issues.append((pid, 'unknown key', r['key'], '')); continue
+            d = dec[b]; v = (r.get('verdict') or '').strip(); nm = (r.get('name') or '').strip(); ds = re.sub(r'\s+', ' ', r.get('description') or '').strip()
+            cstats[v] += 1; d['check'] = v; d['check_pid'] = pid; d['check_note'] = (r.get('note') or '').strip()
+            if ds and ds != d['why']: d['why1'] = d['why']; d['why'] = ds; cstats['description changed'] += 1
+            if v == 'name' and nm and nm != d['new']:
+                if not re.match(r"^[A-Za-z_][A-Za-z0-9_']*$", nm) or nm in KEYWORDS: issues.append((pid, 'second check: not an identifier', r['key'], nm)); continue
+                d['new1'] = d['new']; d['new'] = nm; cstats['name changed'] += 1
+                cstats['name changed: now kept' if nm == d['cur'] else ('name changed: was kept' if d['new1'] == d['cur'] else 'name changed: other name')] += 1
+            elif v == 'name': cstats['verdict name without a different name'] += 1
+    if cstats: print('second check:', dict(cstats))
+# ---- decisions of the orchestrator (data/reconcile2.tsv: key, new_name, note), applied after the readers
+rp = W2 + '/data/reconcile2.tsv'
+if os.path.exists(rp):
+    bykey = {d['key']: b for b, d in dec.items()}
+    for r in csv.DictReader(open(rp, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE):
+        b = bykey.get(r['key'])
+        if b is None: issues.append(('reconcile', 'unknown key', r['key'], '')); continue
+        dec[b]['was'] = dec[b]['new']; dec[b]['new'] = r['new_name']; dec[b]['pid'] = 'reconciled'; stats['reconciled'] += 1
+        if r.get('note'): dec[b]['note'] = r['note']
+# ---- the copy of the framework inside the Zilber-Pink namespace follows the original
+COPY = 'ArithmeticProofFramework.subgroupInProof.'
+for b, d in list(dec.items()):
+    if b.startswith(COPY):
+        o = b[len(COPY):]
+        if o in dec and dec[o]['new'] != d['new']:
+            issues.append((d['pid'], 'copy follows the original', d['key'], d['new'] + ' -> ' + dec[o]['new'])); d['new'] = dec[o]['new']; d['why'] = dec[o]['why']; stats['copy follows original'] += 1
+        elif o in pre and pre[o][0] != d['new']: issues.append((d['pid'], 'copy differs from December name of the original', d['key'], pre[o][0]))
+new_pre = dict(pre); kept2 = {}; reason2 = {}
+for b, d in dec.items():
+    reason2[b] = d['why']
+    if d['new'] == d['cur']: kept2[b] = d
+    else: new_pre[b] = (d['new'], d['pid'])
+# ---- machine-made words built on a replaced word (data/derived-names.tsv, from derive.py): they follow it
+derived = {}
+dp = W2 + '/data/derived-names.tsv'
+if os.path.exists(dp) and '--no-derived' not in sys.argv:
+    for r in csv.DictReader(open(dp, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE):
+        b = r['base_name']
+        if b in new_pre or b in dec: continue
+        derived[b] = r
+    for b, r in derived.items():
+        new_pre[b] = (r['new_name'], 'derived')
+        reason2[b] = f"Machine-made name built on the former word `{r['stem']}` of a declaration it refers to; it follows that declaration's new name `{r['follows']}`."
+    stats['derived names'] = len(derived)
+# ---- project-12 words on shared declarations (data/scoped-follow.tsv): in project 12 they take the name the other projects have
+follow12 = {}
+fp = W2 + '/data/scoped-follow.tsv'
+if os.path.exists(fp):
+    for r in csv.DictReader(open(fp, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE):
+        b12, bo = r['base_name_in_project_12'], r['base_name_elsewhere']
+        tgt = new_pre[bo][0] if bo in new_pre else bo.rpartition('.')[2]
+        if tgt == r['word_in_project_12']: continue
+        new_pre[b12] = (tgt, 'project 12 follows'); follow12[b12] = dict(release=r['release_name'], word=r['word_in_project_12'], new=tgt, other=bo)
+        reason2[b12] = f"In project 12 this declaration carried `{r['word_in_project_12']}`, a word chosen for the four-term-equation development; it now has the name it has in every other project."
+    stats['project-12 words on shared declarations'] = len(follow12)
+def collisions(pre_):
+    ren_ = renamer({}, pre_); img_ = collections.defaultdict(list)
+    for n in names_all:
+        if not under12(n): img_[ren_(n)].append(n)
+    return {k: v for k, v in img_.items() if len(v) > 1 and len({old(x) for x in v}) > 1}
+def under12(n):
+    # a project-12 copy that takes the name its declaration has elsewhere: meets that name by design (checked within project 12 below)
+    return any(n == b or n.startswith(b + '.') for b in follow12) or any(n == b or n.startswith(b + '.') for b in twin12)
+old = renamer({}, pre)
+names_all = set(M)
+for pr in PD:
+    p = f'{WORK}/data/index-{pr}.pkl'
+    if os.path.exists(p): names_all |= pickle.load(open(p, 'rb'))[0]
+# a derived name that collides is dropped (the declaration keeps its machine word)
+for _ in range(5):
+    col_ = collisions(new_pre); drop = set()
+    for k, v in col_.items():
+        for x in v:
+            ps = x.split('.')
+            for i in range(len(ps), 0, -1):
+                q = '.'.join(ps[:i])
+                if q in derived and q in new_pre: drop.add(q)
+    if not drop: break
+    for q in drop: del new_pre[q]; del derived[q]; stats['derived names dropped (collision)'] += 1
+stats['derived names'] = len(derived)
+# ---- collisions: among declarations, and among all constants of the projects (fields included)
+ren = renamer({}, new_pre)
+img = collections.defaultdict(list)
+for n in names_all:
+    if not under12(n): img[ren(n)].append(n)
+col = {k: v for k, v in img.items() if len(v) > 1}
+newcol = {k: v for k, v in col.items() if len({old(x) for x in v}) > 1}
+for k, v in sorted(newcol.items()): issues.append(('merge', 'collision', k, ' <= ' + ' | '.join(sorted(v)[:4])))
+if follow12 or twin12:
+    img12 = collections.defaultdict(list)
+    for n in pickle.load(open(WORK + '/data/index-project-12.pkl', 'rb'))[0]: img12[ren(n)].append(n)
+    for k, v in sorted(img12.items()):
+        if len(v) > 1 and len({old(x) for x in v}) > 1: issues.append(('merge', 'collision in project 12', k, ' <= ' + ' | '.join(sorted(v)[:4])))
+    stats['project-12 names checked for collisions'] = len(img12)
+# a new last word equal to a root name of Mathlib, for a namespace or a type
+X = pickle.load(open(WORK + '/data/extns.pkl', 'rb'))
+extroot = {n.split('.')[0] for n in X['ns']} | {n.split('.')[0] for n in X['names']}
+for b, d in dec.items():
+    if d['new'] != d['cur'] and d['new'] in extroot and (d['kind'] == 'ns' or (b in M and M[b]['kind'] in ('structure', 'class', 'inductive'))):
+        issues.append((d['pid'], 'equals a Mathlib root name', d['key'], d['new']))
+# ---- consistency: the same release code and the same resolved statement should get the same decision
+from parallel import sigs, text_sigs
+bycode = collections.defaultdict(list)
+for b, d in dec.items():
+    if d['kind'] == 'decl' and b in M: bycode[M[b]['orig'].split('.')[-1]].append(b)
+incons = 0
+for c, bs in bycode.items():
+    groups = collections.defaultdict(list)
+    for b in bs:
+        for t in text_sigs(M, b): groups[(M[b]['kind'], t)].append(b)
+    for (kd, t), g in groups.items():
+        g = sorted(set(g))
+        if len(g) < 2 or len({dec[b]['new'] for b in g}) == 1: continue
+        # same text: do the statements resolve alike?
+        by = collections.defaultdict(list)
+        for b in g:
+            for s in sigs(M, b): by[s].append(b)
+        for s, gg in by.items():
+            gg = sorted(set(gg))
+            if len(gg) > 1 and len({dec[b]['new'] for b in gg}) > 1:
+                incons += 1; issues.append(('merge', 'same statement, different names', ' | '.join(f"{dec[b]['final']} -> {dec[b]['new']}" for b in gg[:4]), ''))
+stats['same-statement inconsistencies'] = incons
+with open(W2 + '/data/decisions.tsv', 'w', encoding='utf-8') as f:
+    f.write('packet\tkind\tfinal_name\trelease_name\tcurrent_word\tnew_name\tdecision\tconfidence\treason\n')
+    for b, d in sorted(dec.items(), key=lambda x: (x[1]['cur'].lower(), x[1]['final'])):
+        f.write('\t'.join([d['pid'], d['kind'], d['final'], d['release'], d['cur'], d['new'], 'kept' if d['new'] == d['cur'] else 'renamed', d['conf'], d['why']]) + '\n')
+# ---- uses of the words that are not constants: local names (neutral machine-style words) and section labels
+LU = pickle.load(open(W2 + '/data/localuses.pkl', 'rb'))
+KEEP_LOCAL = {'hNeInProof', 'blockSizeImpl', 'constantSizeCImpl', 'DeductionImpl'}
+allwords = set(ev)
+used_n = {int(m.group(1)) for w in allwords for m in [re.match(r'argumentInProof_(\d+)$', w)] if m}
+nxt = max(used_n) + 1; local = {}
+for w in sorted(LU['loc'], key=lambda w: (w.lower(), w)):
+    if w in KEEP_LOCAL: continue
+    local[w] = f'argumentInProof_{nxt}'; nxt += 1
+# project-12 words used as local names in project 12: they read as the same local does in the other projects
+gp = W2 + '/data/scoped12-general.pkl'; local12 = {}
+if os.path.exists(gp):
+    for w, g in pickle.load(open(gp, 'rb')).items():
+        if w[0].isupper(): continue                      # the two namespaces
+        local12[w] = local.get(g, g)
+    local.update(local12)
+bw = collections.defaultdict(lambda: [0, 0])
+for b_, d in dec.items():
+    if d['kind'] != 'field': bw[d['cur']][0 if d['new'] != d['cur'] else 1] += 1
+LABELS = ['CMFieldPropertiesImpl', 'PlaceImpl', 'uniformMordellCountSharpEqRoot', 'CurvesImpl', 'cutAndInteriorCoordinates', 'towerImpl', 'sumsImpl',
+          'SchemeSettingImpl', 'SiegelImpl', 'ConstantHAbcStatementCondition', 'GenusImpl', 'GenerateImpl']
+labels = {}
+for w in LABELS:
+    r_, k_ = bw.get(w, [0, 0])
+    if r_ + k_ and r_ / (r_ + k_) >= 0.8: labels[w] = 'Auxiliary'
+print('local words:', len(local) - len(local12), '| project-12 words as local names:', len(local12), '| labels renamed:', sorted(labels), '| labels kept:', sorted(set(LABELS) - set(labels)))
+# local notations whose word is false of them (found by scanning every `notation "word"`, macro and syntax line for the
+# words under review): `local notation "artinLSeries_9" => (Polynomial.X : Polynomial ℕ)` in two files of zilber-pink.
+# Kept: `AlgebraicNumbersImpl` (notation for AlgebraicClosure ℚ, true) and the tactic macro `proveClosedDistanceConstraints`.
+NOTATION = {'artinLSeries_9': 'natPolyX'}
+pickle.dump(dict(pre=new_pre, word={}, local=local, labels=labels, notation=NOTATION, derived=derived, follow12=follow12, modmap=F.get('modmap', {}), kept=F.get('kept', {}), reason=F.get('reason', {}), kept2=kept2, reason2=reason2, dec=dec),
+            open(W2 + '/data/map-new.pkl', 'wb'))
+print('packets merged:', len(glob.glob(W2 + '/out/h-*.tsv')), '| decisions:', len(dec), dict(stats))
+print('confidence of renames:', dict(collections.Counter(d['conf'] for d in dec.values() if d['new'] != d['cur'])))
+kinds = collections.Counter(i[1] for i in issues); print('issues:', dict(kinds))
+if '--quiet' not in sys.argv:
+    seen = collections.Counter()
+    for i in issues:
+        seen[i[1]] += 1
+        if seen[i[1]] <= 12: print('  ', i[0], '|', i[1], '|', ' | '.join(str(x)[:150] for x in i[2:]))
+pickle.dump(issues, open(W2 + '/data/issues.pkl', 'wb'))

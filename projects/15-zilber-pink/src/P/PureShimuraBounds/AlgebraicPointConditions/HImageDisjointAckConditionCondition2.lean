@@ -25,7 +25,7 @@ def SubringComapIdentityCondition : Prop := BaseCondition fun D M κ _ θ => ∀
 def EtaleCoordinatesIsOpenCondition : Prop := ∀ (D : Dt) M s r θ' ζ b₀ b C C' κ, 0 < M → 3 ∣ M → ModelInProof D.L D.y₀ (r := r) θ' M s ζ → SubMembershipSubgroupCondition D 1 b₀ →
   (s * M ^ D.n ^ 2).factorial + 2 ^ s * s + (D.n * b₀ + D.n + 1) ^ (s + 1) ≤ b → 0 < κ → SubMembershipIntermediateField D θ' M C κ →
   (∀ δ e, b ^ 2 * C (b ^ 3 * δ) e ≤ C' δ e) → NumberFieldWeierstrassCurveCondition_17 D.L D.y₀ θ' M s ζ C' κ
-def ContainsSpecialLinearCardCondition_40 : Prop := ∀ (D : Dt) (κ : Type) [Fintype κ] r θ θ' Θ k l a b S, MatrixIsOpenConvexIsConnectedData D (κ := κ) (r := r) θ θ' Θ k l a → ContainsSpecialLinearImpl b → Fintype.card κ ≤ b →
+def ContainsSpecialLinearCardCondition_40 : Prop := ∀ (D : Dt) (κ : Type) [Fintype κ] r θ θ' Θ k l a b S, MatrixIsOpenConvexIsConnectedData D (κ := κ) (r := r) θ θ' Θ k l a → IsLarge b → Fintype.card κ ≤ b →
   r ≤ b → l ≤ b → (∀ m, matrixInProof_9 b (a m)) → ElimCardValuationSubringCondition b (· ∈ addSubgroupLam D.X θ) → Q.ElimZeroCondition b D.X θ S → CutOutOverIntegers D.L D.y₀ θ' (A 60 b) S
 def IntermediateFieldGeneralType : Prop := ∀ (D : Dt) M Γ, 0 < M → DimCondition D.L D.y₀ Γ → ∀ S V W, Optimal D.L D.y₀ Γ V W →
   IsLeast {S | Special D.L D.y₀ Γ S ∧ W ⊆ S} S → Comp D.L D.y₀ Γ W (V ∩ fixedFieldMemIcc (D.subMembership M) S)

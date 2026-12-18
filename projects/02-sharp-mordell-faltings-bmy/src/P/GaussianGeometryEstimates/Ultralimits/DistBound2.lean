@@ -17,7 +17,7 @@ private theorem depthNonneg_3 {𝔭 : valuationSubringInProof} (hWeightedHomogen
 theorem valueNonneg_101 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (z x : W.X) : 0 ≤ W.contDiffAtEqFderiv 𝔭 z x := by
   rw [contDiffAtEqFderiv, MetricSpaceZeroMulActionCombClass.matrixIdentity]
   exact sub_nonneg.2 (W.matrixBound_9 𝔭 z x hWeightedHomogeneousComponent)
-theorem subgroupEquivMatrixIdentityEq {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (g : ProjectiveVarietiesImpl) (z x : W.X) : W.contDiffAtEqFderiv 𝔭 (g • z) (g • x) = W.contDiffAtEqFderiv 𝔭 z x := by
+theorem subgroupEquivMatrixIdentityEq {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (g : RenamingSeq) (z x : W.X) : W.contDiffAtEqFderiv 𝔭 (g • z) (g • x) = W.contDiffAtEqFderiv 𝔭 z x := by
   rw [contDiffAtEqFderiv, contDiffAtEqFderiv, W.subgroupEquiv_5 𝔭 g x hWeightedHomogeneousComponent, W.subgroupEquiv_6 𝔭 g z _ hWeightedHomogeneousComponent, W.matrixIdentity_11]
 private theorem valueEqZero_242 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (p) : W.limUnderAtTop 𝔭 0 p = 0 := by
   rw [← MetricSpaceZeroMulActionCombClass.zero_smul' (0 : W.X), W.natAbsEqMul 𝔭 0 0 p hWeightedHomogeneousComponent, NNReal.coe_zero, zero_mul]

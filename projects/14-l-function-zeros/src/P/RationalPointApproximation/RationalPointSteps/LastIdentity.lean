@@ -103,7 +103,7 @@ theorem lastIdentity_4 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤
     exact dist_nonneg.trans (hQ E hE)
   have hB0 : 0 ≤ B := (w.d.valueNonneg_4 (hfin ⟨0, hk0Impl⟩)).trans (hD ⟨0, hk0Impl⟩)
   have h3 := hNormLeT.1
-  have hT₁ : Loc T₁ := Loc.rootSharpMordellConjecture h3 fun ω ω' h => (Prod.ext_iff.mp (Prod.ext_iff.mp h).2).2
+  have hT₁ : Loc T₁ := Loc.of_isDeterminedBy h3 fun ω ω' h => (Prod.ext_iff.mp (Prod.ext_iff.mp h).2).2
   have hNpos : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
   have hMulEqBy_59 : H T₁ ≤ 3 * T := by
     have h1 : H T₁ ≤ H (fun ω => (X ω, T₀ ω, T₁ ω)) :=

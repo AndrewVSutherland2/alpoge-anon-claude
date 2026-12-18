@@ -115,7 +115,7 @@ theorem yEqZero_36 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Subs
   have h2 : radius y = 0 := by nlinarith [valueNonneg y]
   exact iffDistEqZeroDistIdentity.mp h2
 
-theorem comapSubmoduleGt_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ]
+theorem comapGt_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ]
     [Fintype Pl] [DecidableEq Pl] [Fintype rInProof_4] [IsEmpty Pl] (e : InjectiveElimCondition Pl rInProof_4 σ)
     {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : ℕ} [∀ α, NeZero (e.matrixInProof_10 a Q α)] (ha : e.SignIdentityWittVectorCondition a Q) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     {k : ℕ} {ν : Fin k → ℤ} (hν : Function.Injective ν) (hk : 3 ≤ k) (wi : ℤ)
@@ -124,9 +124,9 @@ theorem comapSubmoduleGt_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
     {st st' : σ → ℕ → ℝ → ℝ≥0} (hst : ∀ i, st' (e (Sum.inr i)) = st (e (Sum.inr i)))
     (hMatrixIdentity_15 : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) (J' : ∀ α, w.AtTopMeasureCondition sc (e.matrixInProof_10 a Q α) (st' α))
     (famZMod_32 : ∀ π, w.AtTopMeasureCondition sc (Q (e.lo π)) (st' (e.lo π))) (δ₀ : ℝ) (he : 54 * sc.e ≤ ResidueFamilyEstimates.oneInProof sc 1) :
-    CondSuccCondition (comapSubmodule (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi)
+    CondSuccCondition (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi)
              (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun v =>
-               comapSubmodule (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.productSubmodules fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+               comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
         (famBox_6 e ha (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (Real.sqrt (Fintype.card Pl) * (δ₀ + o₁ sc + 30 / t) + Fintype.card σ * (ResidueFamilyEstimates.oneInProof sc 1 + 30 / t)) := by
   classical
@@ -137,11 +137,11 @@ theorem comapSubmoduleGt_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
   have hsh : ∀ v : ℤ, ∀ X : Box Q, e.mvPolynomialDvdAeval v X = X := by
     intro v X; funext α
     exact e.boxSurjectiveEq v X α (fun ⟨π, _⟩ => isEmptyElim π)
-  have hz : (fun v => comapSubmodule (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.productSubmodules matrixMorGt)) = fun _ => FamImpl.productSubmodules matrixMorGt := by
+  have hz : (fun v => comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi matrixMorGt)) = fun _ => FamImpl.pi matrixMorGt := by
     funext v
     apply yIdentity_10
     funext X
-    show (FamImpl.productSubmodules matrixMorGt).Y (fun o => e.mvPolynomialDvdAeval (ν v) (X o)) = (FamImpl.productSubmodules matrixMorGt).Y X
+    show (FamImpl.pi matrixMorGt).Y (fun o => e.mvPolynomialDvdAeval (ν v) (X o)) = (FamImpl.pi matrixMorGt).Y X
     simp only [hsh]
   rw [hz]
   intro X' hX'
@@ -152,8 +152,8 @@ theorem comapSubmoduleGt_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
     have algebraMapInProof_146 : Fintype.card σ = 0 := by rw [hσ, hI]
     have : IsEmpty σ := Fintype.card_eq_zero_iff.mp algebraMapInProof_146
     have hz1Impl := yEqZero_36 (Z := X')
-      ((comapSubmodule (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun _ => FamImpl.productSubmodules matrixMorGt)).fix X' hX')
-      ((comapSubmodule (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun _ => FamImpl.productSubmodules matrixMorGt)).mean X' hX')
+      ((comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun _ => FamImpl.pi matrixMorGt)).fix X' hX')
+      ((comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun _ => FamImpl.pi matrixMorGt)).mean X' hX')
     have hz2 := yEqZero_36 (Z := X')
       ((famBox_6 e ha (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl)).fix X' hX')
       ((famBox_6 e ha (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl)).mean X' hX')
@@ -166,7 +166,7 @@ theorem comapSubmoduleGt_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
       refine le_trans ?_ hR
       apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
       nlinarith
-    have hCoeffConditionFam : CoeffCondition_3 (FamImpl.productSubmodules matrixMorGt) (R / t) (Fintype.card σ * sc.e) :=
+    have hCoeffConditionFam : CoeffCondition_3 (FamImpl.pi matrixMorGt) (R / t) (Fintype.card σ * sc.e) :=
       ApproxBoxTheory.coeffConditionGtCard           hMatrixIdentity_15 (⇑(Equiv.refl (Box Q))) (FamilyOperations.uniqueApplySymmApply _) ht0Impl hHasFDerivAtIdentity
     have hpt' : GcdCondition ν ((a : ℤ) * wi + 1, (a : ℤ)) := by
       refine ⟨?_, fun v => ?_⟩
@@ -177,8 +177,8 @@ theorem comapSubmoduleGt_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
         simp only at h
         linarith
     have hX : IsUniformLocal (fun o => e.ex a wi (X' o)) := comapGt (e.bijectiveBijectiveIffInjectiveAnd ha wi) X' hX'
-    have h1 := addGt_10          hν hpt' hk0Impl ht0Impl (FamImpl.productSubmodules matrixMorGt) hCoeffConditionFam _ hX
-    have h2 : dist ((FamImpl.productSubmodules matrixMorGt).Y fun o => e.ex a wi (X' o))
+    have h1 := addGt_10          hν hpt' hk0Impl ht0Impl (FamImpl.pi matrixMorGt) hCoeffConditionFam _ hX
+    have h2 : dist ((FamImpl.pi matrixMorGt).Y fun o => e.ex a wi (X' o))
         ((famBox_6 e ha (fun α   => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X') ≤
         20 * sc.e * Real.sqrt   (Fintype.card rInProof_4) := by
       rw [famIdentity_6 e matrixMorGt _ hX, famBoxEqFam e ha _ _ X' hX']
@@ -222,8 +222,8 @@ theorem comapSubmoduleGt_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
             rw [hfunImpl]
             exact hd1Impl
           exact pow_le_pow_left₀ h0 hle 2
-      have hsum : dist ((FamImpl.productSubmodules (famInProof_33 e matrixMorGt)).Y fun o => mulMembership e Q (e.ex a wi (X' o)))
-          ((FamImpl.productSubmodules frameInProof).Y fun o => elimBox e a Q (X' o)) ^ 2 ≤ Fintype.card rInProof_4 * (20 * sc.e) ^ 2 := by
+      have hsum : dist ((FamImpl.pi (famInProof_33 e matrixMorGt)).Y fun o => mulMembership e Q (e.ex a wi (X' o)))
+          ((FamImpl.pi frameInProof).Y fun o => elimBox e a Q (X' o)) ^ 2 ≤ Fintype.card rInProof_4 * (20 * sc.e) ^ 2 := by
         calc _ = _ := hd
           _ ≤ ∑ _β : Pl ⊕ rInProof_4, (20 * sc.e) ^ 2 := Finset.sum_le_sum fun β _ => htermImpl β
           _ = _ := by simp [Fintype.card_sum]
@@ -239,9 +239,9 @@ theorem comapSubmoduleGt_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
       have h1Impl : 1 ≤ Real.sqrt (Fintype.card rInProof_4) := Real.one_le_sqrt.mpr hn1
       nlinarith
     have he0 : 0 ≤ sc.e := sc.valuePos.le
-    calc dist _ _ ≤ dist ((aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun _ => FamImpl.productSubmodules matrixMorGt).Y fun o => e.ex a wi (X' o))
-            ((FamImpl.productSubmodules matrixMorGt).Y fun o => e.ex a wi (X' o)) +
-          dist ((FamImpl.productSubmodules matrixMorGt).Y fun o => e.ex a wi (X' o))
+    calc dist _ _ ≤ dist ((aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun _ => FamImpl.pi matrixMorGt).Y fun o => e.ex a wi (X' o))
+            ((FamImpl.pi matrixMorGt).Y fun o => e.ex a wi (X' o)) +
+          dist ((FamImpl.pi matrixMorGt).Y fun o => e.ex a wi (X' o))
             ((famBox_6 e ha (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X') :=
           dist_triangle _ _ _
       _ ≤ (2 * (Fintype.card σ * sc.e) + 22 / t) + 20 * sc.e * Real.sqrt (Fintype.card rInProof_4) := add_le_add h1 h2

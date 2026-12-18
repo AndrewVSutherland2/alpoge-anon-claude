@@ -7,7 +7,7 @@ namespace EffectiveDefinability.AndNotSelfIffPrimrecTheory
 theorem logHeightBound (P : ℕ → E → Prop) (b : ℕ → ℕ) (h : ValuationCondition id P) (hb : Primrec b) : ValuationCondition id fun (k : ℕ) t => ∀ n < b k, P (k.pair n) t := by
   obtain ⟨φ, h⟩ := h
   refine ⟨.supportEqAlgebraMap _ _ (degreeOfEqMinpoly hb) Primrec₂.right (.all φ), fun k t => ?_⟩
-  simp only [subringInProof_4.IsSaturatedImpl, Nat.unpair_pair, h, id]
+  simp only [subringInProof_4.Realize, Nat.unpair_pair, h, id]
 
 theorem valuationConditionAevalIdentity : EffectiveDefinability.subalgebraInProof_5.EncArrCondition_2 := fun s => ⟨{
   G := ValuationCondition id

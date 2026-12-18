@@ -32,11 +32,11 @@ def detEqFromCols (T : J → M.Sub ι) : M.Sub (ι × Unit × J) :=
 private theorem subIdentity_151 (T : J → M.Sub ι) :
     detEqFromCols T = (Sub.pi T).map (selImpl R fun q : ι × Unit × J => (q.1, q.2.2)) := by
   classical
-  exact (Sub.comapSubmoduleIdentity (by rw [selIdentity]; exact oneIdentity_6) (by rw [selIdentity]; exact oneIdentity_6)
+  exact (Sub.comapIdentity (by rw [selIdentity]; exact oneIdentity_6) (by rw [selIdentity]; exact oneIdentity_6)
     _).symm
 
 theorem iffIffSubSub {T : J → M.Sub ι} {x} : x ∈ (detEqFromCols T).1 ↔ ∀ j, (fun i => x (i, (), j)) ∈ (T j).1 := by
-  rw [detEqFromCols, Sub.comapSubmoduleIff_2, Sub.submoduleSystemIff]
+  rw [detEqFromCols, Sub.comapIff_2, Sub.submoduleSystemIff]
   rfl
 
 theorem subGt_2 (S T : J → M.Sub ι) : detEqFromCols S ⊓ detEqFromCols T = detEqFromCols fun j => S j ⊓ T j := by

@@ -90,7 +90,7 @@ lemma elimGt_18 (h1 : ElimCondition A) (hA : ∀ b y, CoeffSupportCondition i (i
       (fun κ k => Y (κ, k)) * IsLeftCondition etaleLam em (fun j k => z.1 (.inl (j, .inl k))) (fun j k => z.2 (.inl (j, .inl k)))
       fun κ k => Y (κ, k))) (g := fun _ Y => existsNumberField_2 fun κ k => Y (κ, k)) (condNeInl fun z => ?_)
   refine ((addGtMul_2 (m' := 0) (cardGtSum IsOpenIsConnectedCondition etaleLam em h1 hA h3 fun j k => z.2 (.inl (j, k))) (fun _ => submoduleInProof_165 z.1 z.2)
-    (fun _ => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio) fun _ => by simpa [submoduleInProof_165] using oneBound_3 _).mono le_rfl (zero_add _).le).congr
+    (fun _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl) fun _ => by simpa [submoduleInProof_165] using oneBound_3 _).mono le_rfl (zero_add _).le).congr
     (fun _ => rfl) fun _ k => ?_
   simp only [sumIdentity_154]
   exact sumIdentity_10 fun Y : intermediateFieldInProof_6 x → submoduleInProof_75 J T x w → F => adjoinEqTop ((fun b => ∑ κ, traceLePow_2 (Y κ) b) = k) *

@@ -2,7 +2,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.IsKillingLieAlgebra
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 open Matrix
 open Lie (colIdentity Sub)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -34,4 +34,4 @@ def Loc.SubmoduleSpanCondition {n : ℕ} {L : LieLattice n} {ι : Type} [Fintype
 def FrameConditionCondition : Prop := ∀ n (L : LieLattice n) (ι : Type) [Fintype ι] [DecidableEq ι] (c₀ : ℕ), (pts L).Nonempty → ∃ c : ℕ,
   ∀ (O : ValuationSubring ℂ) β U (d : Loc L ι c₀ O β U), d.SubmoduleSpanCondition → submonoidInProof_5 L O ((c.factorial * β) ^ c) U
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

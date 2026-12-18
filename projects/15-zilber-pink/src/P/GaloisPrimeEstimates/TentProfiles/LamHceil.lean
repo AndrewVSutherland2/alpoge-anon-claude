@@ -20,7 +20,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -322,7 +322,7 @@ theorem lamInProof_24 (h : NeZeroLogCondition_2 L) : LamNeZeroCondition L := by
     refine ⟨fun P _ => ⟨fun _ => RealToNNRealLogSqrtTheory.measurableConditionPairIdentity measurableInProof_42 hSubMemIdeal_2 hB1 N (by omega), fun _ m μ => ?_⟩, by simp; linarith, hnPImpl⟩
     have h1 := RealToNNRealLogSqrtTheory.pairIdentityBound_2 hSubMemIdeal_2 he0 N m μ
     linarith
-  have hsh := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SrcCompatAevalIffTgtData.restrictImpl_2 hreg hPrimesGt_3 (by simp; linarith) hSubmoduleEqBy_14 elimSym_2 (fun _ => hqqImpl)
+  have hsh := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SrcCompatAevalIffTgtData.restrictImpl_2 hreg hPrimesGt_3 (by simp; linarith) hSubmoduleEqBy_14 elimSym_2 (fun _ => hqqImpl)
     (by linarith) (by rw [div_le_one hS0]; linarith) hHswapIdentity
   rw [RealToNNRealLogSqrtTheory.pairIdentityIdentity_2 hk0Impl hLamNonneg_2 he0 N]
   intro X hX
@@ -340,4 +340,4 @@ theorem lamInProof_24 (h : NeZeroLogCondition_2 L) : LamNeZeroCondition L := by
   · rw [← add_div, div_le_div_iff_of_pos_right hS0]
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.ConeBound
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.PowLeMatrix
 public import P.GaloisPrimeEstimates.ScaleParameters.DistLeAdd2
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.DistBound
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.SubmoduleElimZMod

@@ -86,7 +86,7 @@ theorem sqrtLeAdd {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) (V : Fin
         (matrixInProof_66 (toZeroMatrix (V.equivFin.symm i).1) q (e + Q))) := by
     intro e
     refine (Z.finrankBoundPolynomialIdentity _).symm.le.trans (FiniteMassSubmoduleSystem.strictMono_rank.monotone (le_inf (hsub (e + Q)) (le_iInf fun i => ?_)))
-    rw [← SubmoduleSystem.Sub.comapSubmoduleIff]
+    rw [← SubmoduleSystem.Sub.comapIff]
     exact le_iSup (fun m => (Z.famRes 𝔟 m).map (matrixInProof_66 (toZeroMatrix (V.equivFin.symm i).1) q m)) (e + Q)
   have hX := h.tendstoGtAtTop_5.comp (Filter.tendsto_add_atTop_nat Q)
   have hY : Filter.Tendsto (fun e : ℕ => e * 𝔟.rank - FiniteMassSubmoduleSystem.rank (M := R) ((Z.resInProof_4 𝔟).b e)) Filter.atTop

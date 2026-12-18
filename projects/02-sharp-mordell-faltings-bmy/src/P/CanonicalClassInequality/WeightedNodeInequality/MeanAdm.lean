@@ -24,7 +24,7 @@ theorem AtTopMeasureCondition.intermediateFieldGt {Ω F W : Type} [Field Ω] [Fi
     rw [mul_comm, mul_smul]
     exact submoduleMembership_6 hl.xiImpl (h u hu.le e)
 
-open CanonicalClassInequality.BoundedDegreeImpl in
+open CanonicalClassInequality.ExistsRescalingTestSet in
 theorem adjoinSimpleGen : BoundedDegreeCondition_4 := by
   intro o L Ω F _ _ _ _ _ _ t _ _ ρ r E η ξ _ b₀ b₁ n N d d' e e' hd he
   have hG := fun i (hi : i ∈ e') => o.prodEqZero.cardBound Ω F (submoduleAddSubmonoid F ρ) (valuationLtIsAlgebraic d') i.g fun V hV =>

@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 namespace mvPolynomialNeAeval_4
 
@@ -535,12 +535,12 @@ theorem divEqOneIffEqMaxIdentityNe (S : DualNumberInProof 2 K F D) (d : S.Dir) (
     rcases min_choice (S.w d (a 1)) (S.w d (a 3)) with h | h <;> rw [h]; exact hLogIdentity_59.symm
   have hmax : logLeNatAbs (max (S.w d (a 1)) (S.w d (a 3))) = logLeNatAbs (S.w d (a 1)) := by
     rcases max_choice (S.w d (a 1)) (S.w d (a 3)) with h | h <;> rw [h]; exact hLogIdentity_59.symm
-  have scaledMinorValuationRatio : min (S.w d (a 1)) (S.w d (a 3)) ≠ 0 := by
+  have aevalEqZero : min (S.w d (a 1)) (S.w d (a 3)) ≠ 0 := by
     rcases min_choice (S.w d (a 1)) (S.w d (a 3)) with h | h <;> rw [h] <;> assumption
   have valuationBound : max (S.w d (a 1)) (S.w d (a 3)) ≠ 0 := by
     rcases max_choice (S.w d (a 1)) (S.w d (a 3)) with h | h <;> rw [h] <;> assumption
   rw [hScIdentity_6]
-  exact ⟨by rw [subIdentity_293 scaledMinorValuationRatio valuationBound, hminImpl, hmax, sub_self], div_ne_zero scaledMinorValuationRatio valuationBound⟩
+  exact ⟨by rw [subIdentity_293 aevalEqZero valuationBound, hminImpl, hmax, sub_self], div_ne_zero aevalEqZero valuationBound⟩
 
 theorem xLePow_41 (S : DualNumberInProof 2 K F D) (d : S.Dir) (a : Fin 4 → F) (ha : ∀ i, a i ≠ 0)
     (heq : a 0 ^ 8 + a 3 ^ 8 = a 1 ^ 8 + a 2 ^ 8) (X L : Γ) (hClosedBallMembership : X ≠ 0) (subgroupZMod_3 : primrecSucc X = 0)

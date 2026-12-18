@@ -6,8 +6,8 @@ public import P.GaloisReductionEstimates.AlgebraicWitnessBounds.MeasurableCondit
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.SubMemKerIffFiniteQuotientOfFreeOfTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.SubMemKerIffFiniteQuotientOfFreeOfTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -35,4 +35,4 @@ theorem logBound_157 {w : PairMemDomUpperData L} {c₂ cF : ℕ} {sc : Ultrafilt
       _ ≤ realInProof := K.primrecSuccNonneg
   exact (Real.log_le_self (Nat.cast_nonneg _)).trans hT
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.SubMemKerIffFiniteQuotientOfFreeOfTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.SubMemKerIffFiniteQuotientOfFreeOfTheory

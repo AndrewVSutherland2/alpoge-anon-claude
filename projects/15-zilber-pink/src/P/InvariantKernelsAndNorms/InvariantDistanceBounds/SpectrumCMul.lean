@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.LieLattices.CutOutInWeight
+import P.PureShimuraVarieties.LieLattices.FixingInvolutionPair
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.InvariantKernel.MapPolynomialAevalOfNonemptyTheory

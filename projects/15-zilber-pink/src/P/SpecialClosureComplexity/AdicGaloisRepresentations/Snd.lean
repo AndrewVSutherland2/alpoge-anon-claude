@@ -5,7 +5,7 @@ import P.SpecialClosureComplexity.AdicGaloisRepresentations.FiniteSpectrumCommut
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subringInProof_7
+namespace PureShimura.MatrixLieAlgebras.subringInProof_7
 open Matrix PureShimura.L PureShimura.LT.A.K PureShimura.GaloisRepresentations.B1Impl
 open Algebra (adjoin)
 open W (submoduleSubgroup_2 constantCoeffEqAdd G)
@@ -101,4 +101,4 @@ theorem xMemIntegralBound_3 {D : Dt} {y} {V 𝔰 : subringInProof_5 D.n ℂ} {a 
       (Submodule.mem_sup_left u1)⟩))⟩]) b p.1
   simpa [add_neg_eq_zero] using this
 
-end PureShimura.BinaryPolynomialImpl.subringInProof_7
+end PureShimura.MatrixLieAlgebras.subringInProof_7

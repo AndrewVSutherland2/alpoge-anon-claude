@@ -5,7 +5,7 @@ namespace Arithmetic.SmoothCurve
 open MilnorWood CurveReduction AlgebraicFunctionFields.V Module NumberField IsDedekindDomain IntermediateField Filter
 
 def SmallModel (A : ℕ → ℕ) : Prop := ∀ (F : Type) [Field F] [NumberField F] (C : SmoothCurve F)
-  (S : Finset (HeightOneSpectrum (𝓞 F))), 2 ≤ C.genus → C.PrimeIsDedekindDomainCondition S →
+  (S : Finset (HeightOneSpectrum (𝓞 F))), 2 ≤ C.genus → C.IsGoodOutside S →
     HasPlaneModel F C.field (8 * C.genus - 8) (A (C.genus + finrank ℚ F) * conductorSize F S)
 
 theorem submoduleInProof_370 {k L : Type} [Field k] [Field L] [Algebra k L] {g : ℕ} (h : AlgebraMapRangeCondition k L g) : submoduleInProof_4 k L :=
@@ -50,7 +50,7 @@ theorem EffectiveCaseTorsionCondition.valuationLePow_3 (T : EffectiveCaseTorsion
     (_ : IsScalarTower F (AlgebraicClosure F) L), Algebra.IsPushout F C.field (AlgebraicClosure F) L ∧
       submoduleInProof_4 (AlgebraicClosure F) L ∧ AlgebraicFunctionFields.V.genusImpl (AlgebraicClosure F) L = C.genus ∧ ∀ l : HeightOneSpectrum (𝓞 F),
         C.GrpOverCondition (l.valuation F).valuationSubring → SpaceDetIdentityCondition C.field (AlgebraicClosure F) L l := by
-  obtain ⟨fn, -, gen, -⟩ := T.uniformMordellCountSharpEqRoot F C
+  obtain ⟨fn, -, gen, -⟩ := T.functionFieldGenusAndPoints F C
   obtain ⟨L, _, _, _, _, _, _, top⟩ := T.intermediateFieldInProof_39 F C.field (AlgebraicClosure F)
   have up := T.dimensionInProof_131 F C.field _ L fn inferInstance top _ gen
   refine ⟨L, _, _, _, _, ‹_›, ‹_›, (T.fieldInProof F C.field _ L fn inferInstance top).1, submoduleInProof_370 up,

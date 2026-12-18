@@ -50,11 +50,11 @@ theorem natAbsEqMul_2 (t : ℝ≥0) (x : S.X) : S.D (t • x) = t * S.D x := by
     have tpos : (0 : ℝ) < t := NNReal.coe_pos.2 (pos_iff_ne_zero.2 ht)
     calc (t : ℝ) * S.D x ≤ t * ((t : ℝ)⁻¹ * S.D (t • x)) := by gcongr
       _ = S.D (t • x) := by rw [← mul_assoc, mul_inv_cancel₀ tpos.ne', one_mul]
-private theorem repLeastLe_2 (g : ProjectiveVarietiesImpl) (x : S.X) : S.D (g • x) ≤ S.D x := by
+private theorem repLeastLe_2 (g : RenamingSeq) (x : S.X) : S.D (g • x) ≤ S.D x := by
   obtain ⟨y, hy, hD⟩ := S.inlConditionIdentity x
   obtain ⟨hy', e⟩ := InlCondition.valuationStrictBound hy g
   exact (S.csInfLeInlConditionLe (x := g • x) hy').trans (e.trans hD).le
-theorem antisymmInvSmulSmulEq (g : ProjectiveVarietiesImpl) (x : S.X) : S.D (g • x) = S.D x :=
+theorem antisymmInvSmulSmulEq (g : RenamingSeq) (x : S.X) : S.D (g • x) = S.D x :=
   le_antisymm (S.repLeastLe_2 g x) (by simpa using S.repLeastLe_2 g⁻¹ (g • x))
 theorem addBound_47 (x z : S.X) : S.D (x ⊞ z) ≤ S.D x + S.D z := by
   obtain ⟨y, hy, hD⟩ := S.inlConditionIdentity x

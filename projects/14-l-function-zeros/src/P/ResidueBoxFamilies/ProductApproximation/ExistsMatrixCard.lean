@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.PowLeNames
 public import P.ResidueBoxFamilies.ProductApproximation.PowBound
 public import P.ResidueBoxFamilies.ProductApproximation.ULeLog
 public import P.ResidueBoxFamilies.ProductApproximation.CardBound
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -12,7 +12,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.LogbNonnegRpowLogbTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.LogbNonnegRpowLogbTheory
 
 theorem powIdentity_372 {T : ℝ} (hT : 1 ≤ T) :
     (T ^ (1 / 10 ^ 5 : ℝ)) ^ (100000 : ℕ) = T ∧ T ^ (1 / 1000 : ℝ) = (T ^ (1 / 10 ^ 5 : ℝ)) ^ (100 : ℕ) ∧
@@ -57,11 +57,11 @@ theorem powLeLogb {T : ℝ} (hT : 1 ≤ T) :
           Real.rpow_le_rpow_of_exponent_le (by norm_num) hj2.le
       _ = 2 * T ^ 10 := by rw [Real.rpow_add (by norm_num), hpowImpl, Real.rpow_one]; ring
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.LogbNonnegRpowLogbTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.LogbNonnegRpowLogbTheory
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData
 
 set_option maxHeartbeats 800000 in
 theorem existsMatrixCard_2 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProof_34 C₀ : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ c : ℕ, ∀ {B x carrierInProof_13 Θ : ℝ}
@@ -306,11 +306,11 @@ theorem existsMatrixCard_2 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
   refine ⟨e - 2 * j * h₀, Nat.sub_le _ _, by omega, s1, fun δ hδ hA => ?_⟩
   rw [hy]
   have hb1 : (1 : ℝ) ≤ 2 ^ (h₀ + 1) := one_le_pow₀ (by norm_num)
-  exact artinLSeriesAct
+  exact productApprox_mono
     (by linarith [mul_le_mul_of_nonneg_right (by linarith : 30 * (h₀ : ℝ) + 5 ≤ 100 * (h₀ + 1))
                 (by linarith : (0 : ℝ) ≤ Real.log sc.T)])
     (by linarith [mul_le_mul_of_nonneg_right hb1 hRpowNonnegIdentity_2,
                 mul_le_mul_of_nonneg_left (by linarith : 4 * o₁ sc + ResidueFamilyEstimates.oneInProof sc 9 ≤ η) (by positivity : (0 : ℝ) ≤ 2 ^ (h₀ + 1))])
     (hs0 δ hA)
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2

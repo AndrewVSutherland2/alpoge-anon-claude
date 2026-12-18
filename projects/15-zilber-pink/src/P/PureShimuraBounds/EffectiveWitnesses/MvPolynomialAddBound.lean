@@ -14,7 +14,7 @@ open W.BaseChangeLmulCharpolyBaseChangeTheory (mvPolynomialLin)
 open SpecialClosureComplexity (submoduleInProof_31 CardConditionLogCondition)
 open PureShimura.AlgebraicCoordinates.T
 variable {D₀ D : Dt} {S : EvenAevalIdentityValuationData} {n c : ℕ} {r : Dt → ℕ → ℕ} {z : ∀ D M, MatrixMvPolynomialCondition D.n ℝ → Fin (r D M) → ℂ}
-theorem existsSubmoduleAlg {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (s0 : IsStarProjectionCondition D₀) (_ : c ≤ submoduleInProof_30) (kl : (isKillingDistinct D₀.L ℤ).det.natAbs ≤ PureShimuraBounds.A 6 submoduleInProof_30)
+theorem existsSubmoduleAlg {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (s0 : IsStarProjectionCondition D₀) (_ : c ≤ submoduleInProof_30) (kl : (isKillingDistinct D₀.L ℤ).det.natAbs ≤ PureShimuraBounds.A 6 submoduleInProof_30)
     (mvPolynomialInProof_7 : PureShimuraBounds.NumberFieldFullCondition.TrueCondition S D₀ ((PureShimuraBounds.NumberFieldFullCondition.detBound D₀ + 5) ^ c) submoduleInProof_30 (z D₀ 3)) (h : PureShimuraBounds.NumberFieldFullCondition.minimalInProof S D₀ (n + D₀.n) c r z) : ∃ c ≤ PureShimuraBounds.A 30 submoduleInProof_30, PureShimuraBounds.NumberFieldFullCondition.algInProof_3 S D₀ n c := by
   replace h := fun D ι X a b c d => h D ι X 3 a b c three_pos dvd_rfl d
   obtain ⟨c₀, -⟩ := addBound_2 D₀
@@ -61,7 +61,7 @@ theorem existsSubmoduleAlg {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
       mul_nonneg (by positivity : (0 : ℝ) ≤ w₀ + 1) (w₂.cast_nonneg.trans this)]
   · simp only [Pi.smul_apply, smul_eq_mul]
     ring
-theorem existsSubmodule_44 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (s0 : IsStarProjectionCondition D) (_ : c ≤ submoduleInProof_30) (kl : (isKillingDistinct D.L ℤ).det.natAbs ≤ PureShimuraBounds.A 6 submoduleInProof_30)
+theorem existsSubmodule_44 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (s0 : IsStarProjectionCondition D) (_ : c ≤ submoduleInProof_30) (kl : (isKillingDistinct D.L ℤ).det.natAbs ≤ PureShimuraBounds.A 6 submoduleInProof_30)
     (mvPolynomialInProof_7 : PureShimuraBounds.NumberFieldFullCondition.TrueCondition S D ((PureShimuraBounds.NumberFieldFullCondition.detBound D + 5) ^ c) submoduleInProof_30 (z D 3)) (h : PureShimuraBounds.NumberFieldFullCondition.minimalInProof S D (n + D.n) c r z) : ∃ c ≤ PureShimuraBounds.A 30 submoduleInProof_30, PureShimuraBounds.NumberFieldFullCondition.LogDetBoundCondition S D c := by
   obtain ⟨c₀, -⟩ := addBound_2 D
   have b0Impl := detNatAbs (D := D)
@@ -90,9 +90,9 @@ theorem existsSubmodule_44 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   have intermediateFieldFrame : (submoduleInProof_30 : ℝ) ≤ w * submoduleInProof_30 := le_mul_of_one_le_left submoduleInProof_30.cast_nonneg w1Impl
   have B1Impl : (w * submoduleInProof_30 : ℝ) ≤ B := hB ▸ (le_add_of_nonneg_right zero_le_one).trans (le_mul_of_one_le_right (by positivity) u)
   have B2Impl : T ≤ B := hB ▸ le_mul_of_one_le_left (by linarith) (le_add_of_nonneg_left (by positivity))
-  have constantZeroImpl : 0 ≤ B := by linarith
+  have argumentInProof_141 : 0 ≤ B := by linarith
   have MatrixDetCondition : (submoduleInProof_30 : ℝ) ≤ (w₁ + w₂ : ℕ) * B + (w + k * w : ℕ) * B := (intermediateFieldFrame.trans B1Impl).trans (le_add_of_nonneg_of_le (by positivity)
-    (le_mul_of_one_le_left constantZeroImpl (Nat.one_le_cast.2 (by omega))))
+    (le_mul_of_one_le_left argumentInProof_141 (Nat.one_le_cast.2 (by omega))))
   have z1Impl := W.ConsInjectiveIffLinearIndependentTheory.mono (W.ConsInjectiveIffLinearIndependentTheory.pow totalDegreeEqElim w) B1Impl
   have z2Impl := W.ConsInjectiveIffLinearIndependentTheory.mono sumSubDistribSubEqAddNegGt B2Impl
   have powMemAddSubmonoid := W.ConsInjectiveIffLinearIndependentTheory.mul (W.ConsInjectiveIffLinearIndependentTheory.pow z1Impl (w₁ + w₂)) (W.ConsInjectiveIffLinearIndependentTheory.pow z2Impl (w + k * w))

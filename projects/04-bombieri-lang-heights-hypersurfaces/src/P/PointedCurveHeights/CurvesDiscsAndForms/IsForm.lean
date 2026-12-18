@@ -7,7 +7,7 @@ noncomputable section
 open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms
 open Cone
 
 variable {g : ℕ}
@@ -15,7 +15,7 @@ variable {g : ℕ}
 def MvPolynomialPolynomialConstBallData.imLmEqReLm {R : Type} [CommRing R] {N : ℕ} (C : MvPolynomialPolynomialConstBallData R g) (co : Fin N → ℕ × ℤ) (p : Fin N) : R :=
   C.c (co p).1 (co p).2
 
-def MvPolynomialPolynomialConstBallData.IsFormImpl {R : Type} [CommRing R] (C : MvPolynomialPolynomialConstBallData R g) (S : Finset ℕ) : Prop :=
+def MvPolynomialPolynomialConstBallData.IsNormalForm {R : Type} [CommRing R] (C : MvPolynomialPolynomialConstBallData R g) (S : Finset ℕ) : Prop :=
   C.IsAdmissibleImpl ∧ C.ValuationSubringMvPolynomial ∧ C.SubMatrixLowRelEqCases ∧ C.cardLeDistBound = S
 
 structure DenMinpolyCondition (g : ℕ) (S₀ : Finset ℕ) (Q : System) (co : Fin Q.N → ℕ × ℤ) (cell : Fin Q.r → Finset ℕ) : Prop where
@@ -23,10 +23,10 @@ structure DenMinpolyCondition (g : ℕ) (S₀ : Finset ℕ) (Q : System) (co : F
   addLtCard : Q.W = small g ∧ Q.E = small g * (1 + ∑ i ∈ S₀, i)
   cells : cell Q.base = S₀ ∧ Function.Injective cell ∧ Set.range cell = {S | CardCondition_8 g S}
   point : ∀ (L : Type) [Field L] [CharZero L] (x : Fin Q.N → L),
-    (∀ i, aeval x (Q.eqn i) = 0) ↔ ∃ C : MvPolynomialPolynomialConstBallData L g, C.IsFormImpl S₀ ∧ C.imLmEqReLm co = x
-  formsImpl : ∀ (L : Type) [Field L] [CharZero L] (C : MvPolynomialPolynomialConstBallData L g), C.IsFormImpl S₀ → ∀ z,
+    (∀ i, aeval x (Q.eqn i) = 0) ↔ ∃ C : MvPolynomialPolynomialConstBallData L g, C.IsNormalForm S₀ ∧ C.imLmEqReLm co = x
+  formsImpl : ∀ (L : Type) [Field L] [CharZero L] (C : MvPolynomialPolynomialConstBallData L g), C.IsNormalForm S₀ → ∀ z,
     z ∈ Q.formsImpl (C.imLmEqReLm co) ↔ ∃ b D, C.SmoothMatrixMembershipCondition (cell z.1) b D ∧ D.imLmEqReLm co = z.2
-  normLePadicAlgCl : ∀ (L : Type) [Field L] [CharZero L] (C : MvPolynomialPolynomialConstBallData L g) S b, C.IsFormImpl S₀ → Q.SmoothMatrixMembershipCondition (C.imLmEqReLm co) S b →
+  normLePadicAlgCl : ∀ (L : Type) [Field L] [CharZero L] (C : MvPolynomialPolynomialConstBallData L g) S b, C.IsNormalForm S₀ → Q.SmoothMatrixMembershipCondition (C.imLmEqReLm co) S b →
     ∀ v : Fin Q.N ⊕ Fin Q.A → L,
       (∀ i, ∑ l, v l * aeval (Sum.elim (C.imLmEqReLm co) b) (pderiv (Sum.inr l) (Q.bindEqAdd S i)) = 0) → v = 0
   discr : ∀ (R : Type) [CommRing R] (D : MvPolynomialPolynomialConstBallData R g) S, IsUnit (small g : R) → D.IsAdmissibleImpl → D.SubMatrixLowRelEqCases → D.cardLeDistBound = cell S →
@@ -53,7 +53,7 @@ def expBound {R X : Type} [CommRing R] {len : ℕ} (ρ : X → R →+* ℂ) (w :
 
 def CellFiniteTypeCondition : Prop := ∀ g S₀ Q co cell, 0 < g → DenMinpolyCondition g S₀ Q co cell → ∀ (R : Type) [CommRing R] [Algebra ℚ R]
   [Algebra.FiniteType ℚ R] (C : MvPolynomialPolynomialConstBallData R g) (len m n : ℕ) (w : Fin 5 → Fin len → R) (X : Type) [TopologicalSpace X]
-  (U : SpaceMvPolynomialIsCoveringMapOnData X n) (ρ : X → R →+* ℂ), C.IsFormImpl S₀ → 0 < m → ProdCoeSortCondition_2 Q (C.imLmEqReLm co) w m → U.MvPolynomialEvalCondition →
+  (U : SpaceMvPolynomialIsCoveringMapOnData X n) (ρ : X → R →+* ℂ), C.IsNormalForm S₀ → 0 < m → ProdCoeSortCondition_2 Q (C.imLmEqReLm co) w m → U.MvPolynomialEvalCondition →
   (∀ a, U.MvPolynomialEvalCondition_3 fun x => ρ x a) → NotInPrimeIsIntegrallyClosed U (fun x => C.map (ρ x))
     ((m : ℝ)⁻¹ • (expBound ρ (w 0) - expBound ρ (w 1))) (expBound ρ (w 2) - expBound ρ (w 3))
 
@@ -61,9 +61,9 @@ def MvPolynomialPolynomialConstBallData.eNNRealLeMetric (C : MvPolynomialPolynom
 
 def TopologicalSpaceEvalIdentity : Prop := ∀ (g n : ℕ) (S₀ : Finset ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (C : X → MvPolynomialPolynomialConstBallData ℂ g)
   (ψ : X → ℝ), 0 < g → U.IsConnectedCondition → U.ContinuousOnClosedBallCondition ψ → (∀ j w, U.MvPolynomialEvalCondition_3 fun x => (C x).c j w) →
-  (∀ x ∈ U.Ω, (C x).IsFormImpl S₀ ∧ IsIntegrallyClosed (C x).ring) →
+  (∀ x ∈ U.Ω, (C x).IsNormalForm S₀ ∧ IsIntegrallyClosed (C x).ring) →
   (∀ σ, U.PowerSeriesCoeffCondition σ → ∃ N e C', IdealMvPolynomialCutMoveData (C ∘ σ) N e C' ∧ LogCondition_2 σ ψ (-e / N)) →
-    (∀ ε > (0 : ℝ), U.EffectiveFormImpl ((small g * (1 + ∑ i ∈ S₀, i) : ℕ) • ψ - (fun x => Real.log (C x).eNNRealLeMetric) + ε • U.α)) ∧
+    (∀ ε > (0 : ℝ), U.IsEffective ((small g * (1 + ∑ i ∈ S₀, i) : ℕ) • ψ - (fun x => Real.log (C x).eNNRealLeMetric) + ε • U.α)) ∧
     (n = 1 → U.Le ψ 0 → U.Le 0 ψ → ∃ D, ∀ x ∈ U.Ω, C x = D)
 
 def CellSmallCondition : Prop := ∀ (g r : ℕ) (ε B : ℝ), 0 < g →
@@ -72,4 +72,4 @@ def CellSmallCondition : Prop := ∀ (g r : ℕ) (ε B : ℝ), 0 < g →
 
 def AckCondition_4 : Prop := ∀ s g : ℕ, 0 < g → g ≤ s → PointHeightAt g s (1 / (s + 1)) (ack 19 (s + 5))
 
-end Arithmetic.MilnorWood.GenusImpl
+end Arithmetic.MilnorWood.PointedCurveNormalForms

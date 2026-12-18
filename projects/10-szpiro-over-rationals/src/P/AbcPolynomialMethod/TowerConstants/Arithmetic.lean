@@ -6,7 +6,7 @@ namespace Arithmetic.SubIffFamCondition_2
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.Ultralimits.BoundedDegreeCondition RadialMetricAction E E.LeFloorIffPrimesTheory E.DenseGeometryEstimates
 
 theorem containsSpecialLinearMax_2 {n : ℕ} {J t : ℝ} (hT : 10 ^ 6 * ((maxInProof_2 2000 n : ℝ) + 1) ^ 3 ≤ t) (hJImpl : t ^ maxInProof_36 n ≤ J)
-    (differentiableOnEqExp : Real.log J ≤ t) : ContainsSpecialLinearImpl n (maxInProof_24 n) (maxInProof_24 n * maxInProof_23 n) 2000 J t := by
+    (differentiableOnEqExp : Real.log J ≤ t) : IsAdmissibleScale n (maxInProof_24 n) (maxInProof_24 n * maxInProof_23 n) 2000 J t := by
   have m0 : (0 : ℝ) ≤ maxInProof_2 2000 n := Nat.cast_nonneg _
   have m1 : (n : ℝ) ≤ maxInProof_2 2000 n := Nat.cast_le.2 (le_trans (le_max_left n 10) (le_max_left _ _))
   have prodEqMul : 2000 ≤ maxInProof_2 2000 n := le_max_right _ _
@@ -26,7 +26,7 @@ theorem containsSpecialLinearMax_2 {n : ℕ} {J t : ℝ} (hT : 10 ^ 6 * ((maxInP
   exact ⟨differentiableOnEqExp, by linarith, by unfold maxInProof_24; omega, ⟨MvPolynomialTotalDegreeCondition, by linarith, by nlinarith⟩, hC,
     finrankEqSubmodule _ (by unfold maxInProof_36; omega)⟩
 
-theorem arithmeticInProof_12 : AbcStatementRelativeInequalityAt_2 := by
+theorem arithmeticInProof_12 : PrimeFamilyOfScaleRegimeBound := by
   intro hL A d hc n J t 𝔖 hn hT hJImpl differentiableOnEqExp h𝔖 card
   have hB := containsSpecialLinearMax_2 hT hJImpl differentiableOnEqExp
   have hTBound_5 : (20 : ℝ) ≤ t := by linarith [hB.hLe_6.2.1, Nat.cast_nonneg (α := ℝ) n]

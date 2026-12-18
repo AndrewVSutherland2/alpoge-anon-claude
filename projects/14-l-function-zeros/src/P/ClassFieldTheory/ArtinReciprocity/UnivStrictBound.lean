@@ -9,7 +9,7 @@ import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.LogBound
 import P.ClassFieldTheory.IdealLSeries.AckMembershipIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -164,4 +164,4 @@ end SepUnivSummableNatRpowInvTheory
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

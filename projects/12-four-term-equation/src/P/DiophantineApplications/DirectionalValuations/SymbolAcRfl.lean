@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 namespace ofRealEqZero
 
@@ -307,7 +307,7 @@ theorem primrecSuccIdentity_107
 
 theorem powIdentity_1162 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (v : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (X : Γ) (ha : ∀ i, a i ≠ 0)
-    (h : firstPairValuationRatio v a < 1) (hf : FullImpl D v δ a X) (hnb : eighthPowerGapRatio v a ≠ smallerPairValuationRatio v a ^ 8) :
+    (h : firstPairValuationRatio v a < 1) (hf : FlatAt D v δ a X) (hnb : eighthPowerGapRatio v a ≠ smallerPairValuationRatio v a ^ 8) :
     ToMultisetCondition D v δ a ∧ maxNonnegative_3 D v δ a = X ^ 2 ∧ maxNonnegativeNonnegative D v δ a ≤ v 2 * X ∧ v (equivPermLam_2 D δ a) = X := by
   obtain ⟨⟨s, hr, hz, hznImpl⟩, aMemB⟩ := hf
   cases s with
@@ -914,121 +914,121 @@ theorem lamIdentity_66 (K F : Type) [Field K] [Field F] [Algebra K F] (D : Deriv
   rw [hlam, hTeqImpl]
   field_simp
 
-theorem mulLtMax (t em maxWronskianRatio firstWronskianRatio scaledMinorValuationRatio nb X r wl : Γ) (ht : t < 1) (hem : em < 1) (hEmNeZero : em ≠ 0)
-    (hep : maxWronskianRatio ≠ 0) (hpn0 : firstWronskianRatio ≠ 0) (hClosedBallMembership : X ≠ 0) (hnb : nb < t ^ 2 * em ^ 8)
-    (hpn : firstWronskianRatio < em * maxWronskianRatio) (hX : t * (em * maxWronskianRatio) ^ 2 < X)
-    (hE1 : maxWronskianRatio * firstWronskianRatio ≤ t * X ∨ maxWronskianRatio * firstWronskianRatio ≤ em ^ 7 * scaledMinorValuationRatio ^ 2 ∨ maxWronskianRatio * firstWronskianRatio ≤ nb * em * maxWronskianRatio ^ 2)
-    (hE2Impl : scaledMinorValuationRatio ^ 2 ≤ t * X ∨ scaledMinorValuationRatio ^ 2 ≤ em * maxWronskianRatio * firstWronskianRatio)
-    (hr : r ≤ em ^ 6 * firstWronskianRatio ∨ r ≤ nb * wl) (hwl : wl * em = maxWronskianRatio) :
-    scaledMinorValuationRatio * em * maxWronskianRatio < X ∧ max firstWronskianRatio r * maxWronskianRatio < X := by
+theorem mulLtMax (t em epImpl existsIsUnitFactorial_2 aevalEqZero nb X r wl : Γ) (ht : t < 1) (hem : em < 1) (hEmNeZero : em ≠ 0)
+    (hep : epImpl ≠ 0) (hpn0 : existsIsUnitFactorial_2 ≠ 0) (hClosedBallMembership : X ≠ 0) (hnb : nb < t ^ 2 * em ^ 8)
+    (hpn : existsIsUnitFactorial_2 < em * epImpl) (hX : t * (em * epImpl) ^ 2 < X)
+    (hE1 : epImpl * existsIsUnitFactorial_2 ≤ t * X ∨ epImpl * existsIsUnitFactorial_2 ≤ em ^ 7 * aevalEqZero ^ 2 ∨ epImpl * existsIsUnitFactorial_2 ≤ nb * em * epImpl ^ 2)
+    (hE2Impl : aevalEqZero ^ 2 ≤ t * X ∨ aevalEqZero ^ 2 ≤ em * epImpl * existsIsUnitFactorial_2)
+    (hr : r ≤ em ^ 6 * existsIsUnitFactorial_2 ∨ r ≤ nb * wl) (hwl : wl * em = epImpl) :
+    aevalEqZero * em * epImpl < X ∧ max existsIsUnitFactorial_2 r * epImpl < X := by
   have hUnderIdentity : 0 < X := zero_lt_iff.2 hClosedBallMembership
   have hemp : 0 < em := zero_lt_iff.2 hEmNeZero
-  have hZeroLtIffIdentity_14 : 0 < maxWronskianRatio := zero_lt_iff.2 hep
-  have ecInProof_2 : X * (t * (em * maxWronskianRatio) ^ 2) < X ^ 2 := by
+  have hZeroLtIffIdentity_14 : 0 < epImpl := zero_lt_iff.2 hep
+  have ecInProof_2 : X * (t * (em * epImpl) ^ 2) < X ^ 2 := by
     rw [pow_two X]; exact mul_lt_mul_of_pos_left hX hUnderIdentity
-  have g1 : scaledMinorValuationRatio * em * maxWronskianRatio < X := by
+  have g1 : aevalEqZero * em * epImpl < X := by
     refine lt_of_not_ge fun h => ?_
-    have hX2 : X ^ 2 ≤ scaledMinorValuationRatio ^ 2 * (em * maxWronskianRatio) ^ 2 := by
-      calc X ^ 2 ≤ (scaledMinorValuationRatio * em * maxWronskianRatio) ^ 2 := pow_le_pow_left₀ zero_le h 2
-        _ = scaledMinorValuationRatio ^ 2 * (em * maxWronskianRatio) ^ 2 := by simp only [pow_two]; ac_rfl
+    have hX2 : X ^ 2 ≤ aevalEqZero ^ 2 * (em * epImpl) ^ 2 := by
+      calc X ^ 2 ≤ (aevalEqZero * em * epImpl) ^ 2 := pow_le_pow_left₀ zero_le h 2
+        _ = aevalEqZero ^ 2 * (em * epImpl) ^ 2 := by simp only [pow_two]; ac_rfl
     rcases hE2Impl with h2 | h2
-    · have : X ^ 2 ≤ X * (t * (em * maxWronskianRatio) ^ 2) :=
-        calc X ^ 2 ≤ scaledMinorValuationRatio ^ 2 * (em * maxWronskianRatio) ^ 2 := hX2
-          _ ≤ (t * X) * (em * maxWronskianRatio) ^ 2 := mul_le_mul' h2 le_rfl
-          _ = X * (t * (em * maxWronskianRatio) ^ 2) := by ac_rfl
+    · have : X ^ 2 ≤ X * (t * (em * epImpl) ^ 2) :=
+        calc X ^ 2 ≤ aevalEqZero ^ 2 * (em * epImpl) ^ 2 := hX2
+          _ ≤ (t * X) * (em * epImpl) ^ 2 := mul_le_mul' h2 le_rfl
+          _ = X * (t * (em * epImpl) ^ 2) := by ac_rfl
       exact lt_irrefl _ (lt_of_le_of_lt this ecInProof_2)
     rcases hE1 with h1 | h1 | h1
-    · have : X ^ 2 ≤ X * (t * (em * maxWronskianRatio) ^ 2) :=
-        calc X ^ 2 ≤ scaledMinorValuationRatio ^ 2 * (em * maxWronskianRatio) ^ 2 := hX2
-          _ ≤ (em * maxWronskianRatio * firstWronskianRatio) * (em * maxWronskianRatio) ^ 2 := mul_le_mul' h2 le_rfl
-          _ = em * ((maxWronskianRatio * firstWronskianRatio) * (em * maxWronskianRatio) ^ 2) := by ac_rfl
-          _ ≤ 1 * ((t * X) * (em * maxWronskianRatio) ^ 2) := mul_le_mul' hem.le (mul_le_mul' h1 le_rfl)
-          _ = X * (t * (em * maxWronskianRatio) ^ 2) := by rw [one_mul]; ac_rfl
+    · have : X ^ 2 ≤ X * (t * (em * epImpl) ^ 2) :=
+        calc X ^ 2 ≤ aevalEqZero ^ 2 * (em * epImpl) ^ 2 := hX2
+          _ ≤ (em * epImpl * existsIsUnitFactorial_2) * (em * epImpl) ^ 2 := mul_le_mul' h2 le_rfl
+          _ = em * ((epImpl * existsIsUnitFactorial_2) * (em * epImpl) ^ 2) := by ac_rfl
+          _ ≤ 1 * ((t * X) * (em * epImpl) ^ 2) := mul_le_mul' hem.le (mul_le_mul' h1 le_rfl)
+          _ = X * (t * (em * epImpl) ^ 2) := by rw [one_mul]; ac_rfl
       exact lt_irrefl _ (lt_of_le_of_lt this ecInProof_2)
-    · have hpos : 0 < maxWronskianRatio * firstWronskianRatio := zero_lt_iff.2 (mul_ne_zero hep hpn0)
+    · have hpos : 0 < epImpl * existsIsUnitFactorial_2 := zero_lt_iff.2 (mul_ne_zero hep hpn0)
       have h8Impl : em ^ 8 < 1 := pow_lt_one₀ zero_le hem (by norm_num)
-      have : maxWronskianRatio * firstWronskianRatio < maxWronskianRatio * firstWronskianRatio :=
-        calc maxWronskianRatio * firstWronskianRatio ≤ em ^ 7 * scaledMinorValuationRatio ^ 2 := h1
-          _ ≤ em ^ 7 * (em * maxWronskianRatio * firstWronskianRatio) := mul_le_mul' le_rfl h2
-          _ = em ^ 8 * (maxWronskianRatio * firstWronskianRatio) := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-          _ < 1 * (maxWronskianRatio * firstWronskianRatio) := mul_lt_mul_of_pos_right h8Impl hpos
-          _ = maxWronskianRatio * firstWronskianRatio := one_mul _
+      have : epImpl * existsIsUnitFactorial_2 < epImpl * existsIsUnitFactorial_2 :=
+        calc epImpl * existsIsUnitFactorial_2 ≤ em ^ 7 * aevalEqZero ^ 2 := h1
+          _ ≤ em ^ 7 * (em * epImpl * existsIsUnitFactorial_2) := mul_le_mul' le_rfl h2
+          _ = em ^ 8 * (epImpl * existsIsUnitFactorial_2) := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
+          _ < 1 * (epImpl * existsIsUnitFactorial_2) := mul_lt_mul_of_pos_right h8Impl hpos
+          _ = epImpl * existsIsUnitFactorial_2 := one_mul _
       exact lt_irrefl _ this
-    · have hp : firstWronskianRatio ≤ nb * em * maxWronskianRatio := by
+    · have hp : existsIsUnitFactorial_2 ≤ nb * em * epImpl := by
         refine le_of_mul_le_mul_left ?_ hZeroLtIffIdentity_14
-        calc maxWronskianRatio * firstWronskianRatio ≤ nb * em * maxWronskianRatio ^ 2 := h1
-          _ = maxWronskianRatio * (nb * em * maxWronskianRatio) := by simp only [pow_two]; ac_rfl
-      have hY : 0 < (em * maxWronskianRatio) ^ 4 := pow_pos (mul_pos hemp hZeroLtIffIdentity_14) 4
+        calc epImpl * existsIsUnitFactorial_2 ≤ nb * em * epImpl ^ 2 := h1
+          _ = epImpl * (nb * em * epImpl) := by simp only [pow_two]; ac_rfl
+      have hY : 0 < (em * epImpl) ^ 4 := pow_pos (mul_pos hemp hZeroLtIffIdentity_14) 4
       have : X ^ 2 < X ^ 2 :=
-        calc X ^ 2 ≤ scaledMinorValuationRatio ^ 2 * (em * maxWronskianRatio) ^ 2 := hX2
-          _ ≤ (em * maxWronskianRatio * firstWronskianRatio) * (em * maxWronskianRatio) ^ 2 := mul_le_mul' h2 le_rfl
-          _ ≤ (em * maxWronskianRatio * (nb * em * maxWronskianRatio)) * (em * maxWronskianRatio) ^ 2 :=
+        calc X ^ 2 ≤ aevalEqZero ^ 2 * (em * epImpl) ^ 2 := hX2
+          _ ≤ (em * epImpl * existsIsUnitFactorial_2) * (em * epImpl) ^ 2 := mul_le_mul' h2 le_rfl
+          _ ≤ (em * epImpl * (nb * em * epImpl)) * (em * epImpl) ^ 2 :=
             mul_le_mul' (mul_le_mul' le_rfl hp) le_rfl
-          _ = nb * (em * maxWronskianRatio) ^ 4 := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-          _ < (t ^ 2 * em ^ 8) * (em * maxWronskianRatio) ^ 4 := mul_lt_mul_of_pos_right hnb hY
-          _ ≤ (t ^ 2 * 1) * (em * maxWronskianRatio) ^ 4 :=
+          _ = nb * (em * epImpl) ^ 4 := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
+          _ < (t ^ 2 * em ^ 8) * (em * epImpl) ^ 4 := mul_lt_mul_of_pos_right hnb hY
+          _ ≤ (t ^ 2 * 1) * (em * epImpl) ^ 4 :=
             mul_le_mul' (mul_le_mul' le_rfl (pow_le_one' hem.le 8)) le_rfl
-          _ = (t * (em * maxWronskianRatio) ^ 2) ^ 2 := by simp only [pow_succ, pow_zero, one_mul, mul_one]; ac_rfl
+          _ = (t * (em * epImpl) ^ 2) ^ 2 := by simp only [pow_succ, pow_zero, one_mul, mul_one]; ac_rfl
           _ < X ^ 2 := pow_lt_pow_left₀ hX zero_le two_ne_zero
       exact lt_irrefl _ this
-  have g2 : firstWronskianRatio * maxWronskianRatio < X := by
+  have g2 : existsIsUnitFactorial_2 * epImpl < X := by
     refine lt_of_not_ge fun h => ?_
     rcases hE1 with h1 | h1 | h1
     · have : X < X :=
-        calc X ≤ firstWronskianRatio * maxWronskianRatio := h
-          _ = maxWronskianRatio * firstWronskianRatio := mul_comm _ _
+        calc X ≤ existsIsUnitFactorial_2 * epImpl := h
+          _ = epImpl * existsIsUnitFactorial_2 := mul_comm _ _
           _ ≤ t * X := h1
           _ < 1 * X := mul_lt_mul_of_pos_right ht hUnderIdentity
           _ = X := one_mul X
       exact lt_irrefl _ this
-    · have hg : (scaledMinorValuationRatio * em * maxWronskianRatio) ^ 2 < X ^ 2 := pow_lt_pow_left₀ g1 zero_le two_ne_zero
+    · have hg : (aevalEqZero * em * epImpl) ^ 2 < X ^ 2 := pow_lt_pow_left₀ g1 zero_le two_ne_zero
       have h7 : 0 < em ^ 7 := pow_pos hemp 7
-      have : X * (em * maxWronskianRatio) ^ 2 < X * (em * maxWronskianRatio) ^ 2 :=
-        calc X * (em * maxWronskianRatio) ^ 2 ≤ (maxWronskianRatio * firstWronskianRatio) * (em * maxWronskianRatio) ^ 2 :=
+      have : X * (em * epImpl) ^ 2 < X * (em * epImpl) ^ 2 :=
+        calc X * (em * epImpl) ^ 2 ≤ (epImpl * existsIsUnitFactorial_2) * (em * epImpl) ^ 2 :=
             mul_le_mul' (by rwa [mul_comm]) le_rfl
-          _ ≤ (em ^ 7 * scaledMinorValuationRatio ^ 2) * (em * maxWronskianRatio) ^ 2 := mul_le_mul' h1 le_rfl
-          _ = em ^ 7 * (scaledMinorValuationRatio * em * maxWronskianRatio) ^ 2 := by simp only [pow_two]; ac_rfl
+          _ ≤ (em ^ 7 * aevalEqZero ^ 2) * (em * epImpl) ^ 2 := mul_le_mul' h1 le_rfl
+          _ = em ^ 7 * (aevalEqZero * em * epImpl) ^ 2 := by simp only [pow_two]; ac_rfl
           _ < em ^ 7 * X ^ 2 := mul_lt_mul_of_pos_left hg h7
           _ = X * (em ^ 7 * X) := by simp only [pow_two]; ac_rfl
-          _ ≤ X * (em ^ 7 * (firstWronskianRatio * maxWronskianRatio)) := mul_le_mul' le_rfl (mul_le_mul' le_rfl h)
-          _ ≤ X * (em ^ 7 * (em * maxWronskianRatio * maxWronskianRatio)) :=
+          _ ≤ X * (em ^ 7 * (existsIsUnitFactorial_2 * epImpl)) := mul_le_mul' le_rfl (mul_le_mul' le_rfl h)
+          _ ≤ X * (em ^ 7 * (em * epImpl * epImpl)) :=
             mul_le_mul' le_rfl (mul_le_mul' le_rfl (mul_le_mul' hpn.le le_rfl))
-          _ = X * ((em * maxWronskianRatio) ^ 2 * em ^ 6) := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-          _ ≤ X * ((em * maxWronskianRatio) ^ 2 * 1) :=
+          _ = X * ((em * epImpl) ^ 2 * em ^ 6) := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
+          _ ≤ X * ((em * epImpl) ^ 2 * 1) :=
             mul_le_mul' le_rfl (mul_le_mul' le_rfl (pow_le_one' hem.le 6))
-          _ = X * (em * maxWronskianRatio) ^ 2 := by rw [mul_one]
+          _ = X * (em * epImpl) ^ 2 := by rw [mul_one]
       exact lt_irrefl _ this
-    · have hq : 0 < em * maxWronskianRatio ^ 2 := mul_pos hemp (pow_pos hZeroLtIffIdentity_14 2)
+    · have hq : 0 < em * epImpl ^ 2 := mul_pos hemp (pow_pos hZeroLtIffIdentity_14 2)
       have : X < X :=
-        calc X ≤ firstWronskianRatio * maxWronskianRatio := h
-          _ = maxWronskianRatio * firstWronskianRatio := mul_comm _ _
-          _ ≤ nb * em * maxWronskianRatio ^ 2 := h1
-          _ = nb * (em * maxWronskianRatio ^ 2) := mul_assoc _ _ _
-          _ < (t ^ 2 * em ^ 8) * (em * maxWronskianRatio ^ 2) := mul_lt_mul_of_pos_right hnb hq
-          _ = t * (em * maxWronskianRatio) ^ 2 * (t * em ^ 7) := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-          _ ≤ t * (em * maxWronskianRatio) ^ 2 * (1 * 1) :=
+        calc X ≤ existsIsUnitFactorial_2 * epImpl := h
+          _ = epImpl * existsIsUnitFactorial_2 := mul_comm _ _
+          _ ≤ nb * em * epImpl ^ 2 := h1
+          _ = nb * (em * epImpl ^ 2) := mul_assoc _ _ _
+          _ < (t ^ 2 * em ^ 8) * (em * epImpl ^ 2) := mul_lt_mul_of_pos_right hnb hq
+          _ = t * (em * epImpl) ^ 2 * (t * em ^ 7) := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
+          _ ≤ t * (em * epImpl) ^ 2 * (1 * 1) :=
             mul_le_mul' le_rfl (mul_le_mul' ht.le (pow_le_one' hem.le 7))
-          _ = t * (em * maxWronskianRatio) ^ 2 := by rw [mul_one, mul_one]
+          _ = t * (em * epImpl) ^ 2 := by rw [mul_one, mul_one]
           _ < X := hX
       exact lt_irrefl _ this
   refine ⟨g1, ?_⟩
-  rcases le_total firstWronskianRatio r with hpr | hpr
+  rcases le_total existsIsUnitFactorial_2 r with hpr | hpr
   · rw [max_eq_right hpr]
     rcases hr with h3 | h3
-    · calc r * maxWronskianRatio ≤ (em ^ 6 * firstWronskianRatio) * maxWronskianRatio := mul_le_mul' h3 le_rfl
-        _ ≤ (1 * firstWronskianRatio) * maxWronskianRatio := mul_le_mul' (mul_le_mul' (pow_le_one' hem.le 6) le_rfl) le_rfl
-        _ = firstWronskianRatio * maxWronskianRatio := by rw [one_mul]
+    · calc r * epImpl ≤ (em ^ 6 * existsIsUnitFactorial_2) * epImpl := mul_le_mul' h3 le_rfl
+        _ ≤ (1 * existsIsUnitFactorial_2) * epImpl := mul_le_mul' (mul_le_mul' (pow_le_one' hem.le 6) le_rfl) le_rfl
+        _ = existsIsUnitFactorial_2 * epImpl := by rw [one_mul]
         _ < X := g2
     · refine lt_of_mul_lt_mul_left (a := em) ?_ zero_le
-      calc em * (r * maxWronskianRatio) ≤ em * (nb * wl * maxWronskianRatio) := mul_le_mul' le_rfl (mul_le_mul' h3 le_rfl)
-        _ = nb * maxWronskianRatio * (wl * em) := by ac_rfl
-        _ = nb * maxWronskianRatio ^ 2 := by rw [hwl, pow_two, mul_assoc]
-        _ < (t ^ 2 * em ^ 8) * maxWronskianRatio ^ 2 := mul_lt_mul_of_pos_right hnb (pow_pos hZeroLtIffIdentity_14 2)
-        _ = em * (t * (em * maxWronskianRatio) ^ 2) * (t * em ^ 5) := by
+      calc em * (r * epImpl) ≤ em * (nb * wl * epImpl) := mul_le_mul' le_rfl (mul_le_mul' h3 le_rfl)
+        _ = nb * epImpl * (wl * em) := by ac_rfl
+        _ = nb * epImpl ^ 2 := by rw [hwl, pow_two, mul_assoc]
+        _ < (t ^ 2 * em ^ 8) * epImpl ^ 2 := mul_lt_mul_of_pos_right hnb (pow_pos hZeroLtIffIdentity_14 2)
+        _ = em * (t * (em * epImpl) ^ 2) * (t * em ^ 5) := by
             simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-        _ ≤ em * (t * (em * maxWronskianRatio) ^ 2) * (1 * 1) :=
+        _ ≤ em * (t * (em * epImpl) ^ 2) * (1 * 1) :=
             mul_le_mul' le_rfl (mul_le_mul' ht.le (pow_le_one' hem.le 5))
-        _ = em * (t * (em * maxWronskianRatio) ^ 2) := by rw [mul_one, mul_one]
+        _ = em * (t * (em * epImpl) ^ 2) := by rw [mul_one, mul_one]
         _ < em * X := mul_lt_mul_of_pos_left hX hemp
   · rw [max_eq_left hpr]; exact g2
 

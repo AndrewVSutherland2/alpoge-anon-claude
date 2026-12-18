@@ -17,8 +17,8 @@ theorem ringHomIffBind {F : Type} [Field F] [NumberField F] (l : HeightOneSpectr
   exact HeightOneSpectrum.one_lt_absNorm_nnreal l
 
 theorem pairInProof_23 (G : PowersChainRestrictData) {F : Type} [Field F] [NumberField F] (C : SmoothCurve F)
-    (x : C.Point) {S : Finset (HeightOneSpectrum (𝓞 F))} (hS : C.PrimeIsDedekindDomainCondition S) :
-    (⟨C, x, ∅, by simp, by simp⟩ : Pair F).PrimeIsDedekindDomainCondition S := fun l hl => by
+    (x : C.Point) {S : Finset (HeightOneSpectrum (𝓞 F))} (hS : C.IsGoodOutside S) :
+    (⟨C, x, ∅, by simp, by simp⟩ : Pair F).IsGoodOutside S := fun l hl => by
   have := ((G.ratFunc_32 F C x (FinitePlace.mk l) _ (ringHomIffBind l)).1).mp (hS l hl)
   simpa [Pair.SpaceDetIdentityCondition] using this
 
@@ -33,14 +33,14 @@ theorem valueNonneg_369 {E : Type} [Field E] [NumberField E] (G : MvPolynomial (
     0 ≤ supportLogHeight G :=
   Finset.sum_nonneg fun _ _ => Height.zero_le_logHeight₁ _
 
-theorem instConjActToConjAct {D X Y AddSubmonoidAevalCondition q e f d A constantZeroImpl c c' δ m k ε : ℝ} (hm : 0 < m) (hk : 1 ≤ k) (hε : 0 < ε)
+theorem instConjActToConjAct {D X Y AddSubmonoidAevalCondition q e f d A argumentInProof_141 c c' δ m k ε : ℝ} (hm : 0 < m) (hk : 1 ≤ k) (hε : 0 < ε)
     (hX : 0 ≤ X) (hY : 0 ≤ Y) (he : 0 ≤ e) (hc : 0 ≤ c) (hδ : 0 ≤ δ) (rEqZero : 0 ≤ f)
     (hfd : f ≤ d) (hq : q = e * f) (hPG : AddSubmonoidAevalCondition ≤ A * X + A * Y + A)
     (traceInProof_6 : δ * c * max A 0 ≤ ε * m / 2)
-    (key : m * D ≤ k * (m * e * ((1 + ε / 2) * X + (1 + ε / 2) * Y + constantZeroImpl)) +
+    (key : m * D ≤ k * (m * e * ((1 + ε / 2) * X + (1 + ε / 2) * Y + argumentInProof_141)) +
       δ * (c * (e * AddSubmonoidAevalCondition + q)) + c' * q) :
     D ≤ k * e * ((1 + ε) * X + (1 + ε) * Y +
-      (|constantZeroImpl| + (δ * c * max A 0 + δ * c * d + |c'| * d) / m)) := by
+      (|argumentInProof_141| + (δ * c * max A 0 + δ * c * d + |c'| * d) / m)) := by
   set A' := max A 0 with hA'
   set R := δ * c * A' + δ * c * d + |c'| * d with hR
   have hA0Impl : 0 ≤ A' := le_max_right _ _
@@ -61,7 +61,7 @@ theorem instConjActToConjAct {D X Y AddSubmonoidAevalCondition q e f d A constan
   have hscalarImpl : c' * q ≤ |c'| * (e * d) :=
     (mul_le_mul_of_nonneg_right (le_abs_self c') hq0Impl).trans
       (mul_le_mul_of_nonneg_left hNatDegreeStrictBound (abs_nonneg _))
-  have FrameCondition_2 : k * m * e * constantZeroImpl ≤ k * m * e * |constantZeroImpl| :=
+  have FrameCondition_2 : k * m * e * argumentInProof_141 ≤ k * m * e * |argumentInProof_141| :=
     mul_le_mul_of_nonneg_left (le_abs_self _) (by positivity)
   have hexy : 0 ≤ e * (X + Y) := by positivity
   have CardMvPolynomialCondition_2 : δ * c * A' * (e * (X + Y)) ≤ ε * m / 2 * (e * (X + Y)) :=
@@ -71,8 +71,8 @@ theorem instConjActToConjAct {D X Y AddSubmonoidAevalCondition q e f d A constan
     le_mul_of_one_le_left hPowEqPowPos_5 hk
   have euclideanSpace : e * R ≤ k * (e * R) := le_mul_of_one_le_left (by positivity) hk
   refine le_of_mul_le_mul_left ?_ hm
-  have hgoal : m * (k * e * ((1 + ε) * X + (1 + ε) * Y + (|constantZeroImpl| + R / m))) =
-      k * m * e * ((1 + ε) * X + (1 + ε) * Y) + k * m * e * |constantZeroImpl| + k * e * (m * (R / m)) := by
+  have hgoal : m * (k * e * ((1 + ε) * X + (1 + ε) * Y + (|argumentInProof_141| + R / m))) =
+      k * m * e * ((1 + ε) * X + (1 + ε) * Y) + k * m * e * |argumentInProof_141| + k * e * (m * (R / m)) := by
     ring
   rw [hgoal, hMultiplicityEqBy]
   nlinarith [key, hcoordEach, NumberFieldLamCondition, hscalarImpl, FrameCondition_2, CardMvPolynomialCondition_2, ClosedConditionSubmoduleCondition, euclideanSpace]
@@ -92,8 +92,8 @@ theorem hclosureHpres : ArithmeticSmoothCurveCondition_43 := by
     have h1 : δ * (2 * ((c : ℝ) * max A 0 + 1)) = ε * m := div_mul_cancel₀ _ hden.ne'
     nlinarith [h1, hδ.le]
   obtain ⟨c', hc'⟩ := hCB m k M N δ hm hδ
-  obtain ⟨constantZeroImpl, hB0⟩ := hCLeH_2 d (ε / 2) (by positivity)
-  refine ⟨|constantZeroImpl| + (δ * c * max A 0 + δ * c * d + |c'| * d) / m, ?_⟩
+  obtain ⟨argumentInProof_141, hB0⟩ := hCLeH_2 d (ε / 2) (by positivity)
+  refine ⟨|argumentInProof_141| + (δ * c * max A 0 + δ * c * d + |c'| * d) / m, ?_⟩
   intro F E _ _ _ _ _ C x C' p x' S t i a b hd hg hS hbc hx hpb ha hb
   obtain ⟨z, G, hzG, hPG⟩ := hA F C S hd hg hS
   obtain ⟨z', G', hHpres_10, hMvPolynomialIdentity_60⟩ := scaleInProof_5 F E C C' p n z G hbc hzG

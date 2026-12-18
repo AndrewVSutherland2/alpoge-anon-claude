@@ -49,31 +49,31 @@ theorem inlNeAbv {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ → S.
         ⟨fromBlocksIdentity (S.β (.inl s)), hb s⟩
     · exact Real.iSup_le (fun l => hmax s l.1 l.2) (abv.nonneg _)
   have hfac := inlIdentity_39 S h hl hN (fromBlocksIdentity, I, c) hI hlead hxb hu
-  have hidImpl : deletedCoordinateMinor S v Sum.inl = 1 := by
+  have hidImpl : adjugateEqPerm S v Sum.inl = 1 := by
     have hvImpl := h.2.2.1
-    rw [deletedCoordinateMinor]
+    rw [adjugateEqPerm]
     convert Matrix.det_one (n := S.σ) (R := F)
     ext s t
     simp [hvImpl, Matrix.one_apply]
-  have hpos : 0 < abv (deletedCoordinateMinor S v I) := by
+  have hpos : 0 < abv (adjugateEqPerm S v I) := by
     have h1 := hIsMaximalEqIdeal_2 Sum.inl (fun _ => rfl)
     rw [hidImpl, map_one] at h1
     by_contra hle
     push_neg at hle
-    have h2 : κ ^ Fintype.card S.σ * abv (deletedCoordinateMinor S v I) ≤ 0 :=
+    have h2 : κ ^ Fintype.card S.σ * abv (adjugateEqPerm S v I) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos (by positivity) hle
     linarith
   refine ⟨fun hJ0Impl => ?_, fun J => ?_⟩
-  · have : deletedCoordinateMinor S v I = 0 := by
-      show deletedCoordinateMinor S v (fromBlocksIdentity, I, c).2.1 = 0
+  · have : adjugateEqPerm S v I = 0 := by
+      show adjugateEqPerm S v (fromBlocksIdentity, I, c).2.1 = 0
       rw [hfac, hJ0Impl, mul_zero]
     rw [this, map_zero] at hpos
     exact lt_irrefl _ hpos
   · have hJImpl : ∀ t, S.β (J.1 t) = S.β (.inl t) := fun t => congrFun J.2 t
     have h1 := hIsMaximalEqIdeal_2 J.1 hJImpl
-    have h2 : abv (deletedCoordinateMinor S v I) = (∏ s, abv (x (fromBlocksIdentity (S.β (.inl s))))) *
+    have h2 : abv (adjugateEqPerm S v I) = (∏ s, abv (x (fromBlocksIdentity (S.β (.inl s))))) *
         (∏ t, abv (S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t)) * abv (S.matrixLead lead x v (fromBlocksIdentity, I, c)) := by
-      show abv (deletedCoordinateMinor S v (fromBlocksIdentity, I, c).2.1) = _
+      show abv (adjugateEqPerm S v (fromBlocksIdentity, I, c).2.1) = _
       rw [hfac, map_mul, map_mul, map_prod, map_prod]
     rw [← h2]
     exact h1

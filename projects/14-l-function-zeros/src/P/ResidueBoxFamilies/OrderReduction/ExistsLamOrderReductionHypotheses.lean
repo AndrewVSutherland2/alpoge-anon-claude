@@ -137,8 +137,8 @@ theorem existsLamOrderReductionHypotheses : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPl
   haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
   haveI := (w.core P).dense
   have hcone : ∀ (b : ℕ → ℝ → ℝ≥0) (E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n)),
-      w.coneImpl P sc.n b E = (w.core P).evalEqZero_2 (spanRange (w.sys P h7) sc.n b E) := fun b E => by
-    simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+      w.localDigitFiltration P sc.n b E = (w.core P).evalEqZero_2 (spanRange (w.sys P h7) sc.n b E) := fun b E => by
+    simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
   have hInjectiveIdentity_21 : Function.Injective fun v => ((ν v : ℤ) : ZMod (P : ℕ)) := by
     intro v v' hvv
     apply hInjectiveEqAlgebraMap
@@ -187,7 +187,7 @@ theorem existsLamOrderReductionHypotheses : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPl
         ((wi : ZMod (P : ℕ)) + ((a : ℕ) : ZMod (P : ℕ))⁻¹) : AlgebraicClosure (ZMod (P : ℕ))) :
           OnePoint (AlgebraicClosure (ZMod (P : ℕ)))) := by
     simp [map_add, map_inv₀, map_intCast, map_natCast]
-  have hcs := Cone.cardIdentity_9 (w.sys P h7) w.fueterPolyaConjectureStatement (measurableCondition_2 hsa t) (measurableCondition_2 hslImpl t)
+  have hcs := Cone.cardIdentity_9 (w.sys P h7) w.window_spec (measurableCondition_2 hsa t) (measurableCondition_2 hslImpl t)
     (fun i μ _ => hMatrixBound_18 i μ) (by rw [hNcard]; exact hk3) (fun m' μ _ => by rw [hNcard]; exact hMatrixBound m' μ) hU
     (AbsSubLeExpectEqSumDivCardTheory.indepGt hU.1) (y := fun _ => (0 : (w.core P).W'.M.F)) (fun _ _ => submoduleMatrix_12 _)
     (((wi : ZMod (P : ℕ)) + ((a : ℕ) : ZMod (P : ℕ))⁻¹ : ZMod (P : ℕ)) : OnePoint (ZMod (P : ℕ)))

@@ -15,7 +15,7 @@ theorem convIdentity_3 (ℓ : Nat.Primes) {y z : A.M.F} {R : ℕ} (hy : BinaryFo
       (convInProof R (fun j : ℤ => y.step (j : ℝ)) (fun j : ℤ => z.step (j : ℝ)) i).index ℓ := by
   have h := (supportMonomialIff.2 hy).stepEqIcc one_pos (supportMonomialIff.2 hz) i
   simp only [mul_one, div_one, Nat.floor_natCast] at h
-  rw [relGrpOver_6, InrInlCondition_3.index, PrimesScalarColumnImageCondition.convIdentity, PrimesScalarColumnImageCondition.convEqIcc, h, NumberFieldFinrankCondition_10.conv]
+  rw [relGrpOver_6, InrInlCondition_3.index, PrimesLocalBoxSumDefectCondition.convIdentity, PrimesLocalBoxSumDefectCondition.convEqIcc, h, NumberFieldFinrankCondition_10.conv]
 
 end SupportMonomialSummableCondition
 

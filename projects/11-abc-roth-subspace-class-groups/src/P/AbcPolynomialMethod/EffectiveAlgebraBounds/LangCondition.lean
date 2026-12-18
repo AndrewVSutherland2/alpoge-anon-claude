@@ -187,7 +187,7 @@ private lemma polynomialNatDegreeLeIffCoeffEq {D : ℕ} (hD : 1 ≤ D) : NatDegr
     · exact boundedDegreeMvPolynomial hD _
     · exact ⟨by simp, by simp⟩
 
-private lemma logBound_39 {G : ℕ → ℕ} (hR : Arithmetic.V.EffectiveForm.LangImpl.NumberFieldPolynomialCondition G) {D : ℕ} (hD : 1 ≤ D) {L
+private lemma logBound_39 {G : ℕ → ℕ} (hR : Arithmetic.V.EffectiveForm.PairHeightBounds.NumberFieldPolynomialCondition G) {D : ℕ} (hD : 1 ≤ D) {L
     : Type}
     [Field L]
     [NumberField L] (q : Polynomial L) (hq : q ≠ 0) (hdegImpl : q.natDegree ≤ D) {x : L}
@@ -275,7 +275,7 @@ private lemma bNeMul {L : Type} [Field L] {c b a x : L} (h1 : 1 = c * b)
     exact one_ne_zero h1
   · rw [hx, ← mul_assoc, mul_comm b c, ← h1, one_mul]
 
-private lemma coeffLeAdd_2 {G : ℕ → ℕ} (hR : Arithmetic.V.EffectiveForm.LangImpl.NumberFieldPolynomialCondition G) (hQ :
+private lemma coeffLeAdd_2 {G : ℕ → ℕ} (hR : Arithmetic.V.EffectiveForm.PairHeightBounds.NumberFieldPolynomialCondition G) (hQ :
     Arithmetic.V.EffectiveForm.NumberFieldQuotOfSizeCondition G) {D : ℕ}
     (hD : 1 ≤ D)
     {F : Type} [Field F] [NumberField F] (p w : Polynomial F) {h : ℝ} (hp : p ≠ 0)
@@ -414,7 +414,7 @@ private lemma powBoundInProof_428 (a g : ℕ) : (g + 1) ^ (2 * a + 1) ≤ arithm
   calc (g + 1) ^ (2 * a + 1) ≤ (a + g + 2) ^ (2 * a + 1) := Nat.pow_le_pow_left (by omega) _
     _ ≤ (a + g + 2) ^ (a + 10) ^ 2 := Nat.pow_le_pow_right (by omega) (by nlinarith)
 
-theorem langCondition_2 : LangCondition_5 := by
+theorem factorHeightBound : FactorHeightBound := by
   intro a G G' hstepImpl hR hQ g F ι _ _ _ P W h hι hP hdegImpl hcoefImpl hWP honeImpl α
   classical
   obtain ⟨α₀, hα₀⟩ := honeImpl

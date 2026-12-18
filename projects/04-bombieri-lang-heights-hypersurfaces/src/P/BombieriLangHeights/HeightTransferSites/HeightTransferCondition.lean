@@ -44,7 +44,7 @@ def MvPolynomialDataCondition_15 : Prop := ∀ (g M r N m k : ℕ) (B : Fin r �
     ∃ (L : ℕ) (q' : X.K), 0 < L ∧ L ≤ G g ∧ q' ≠ 0 ∧ AlgOfSize (G g) (X.x ∘ X.T) q' ∧
       ∀ i, X.WittVectorMvPolynomialCondition B (m * L) ((k + 1) * L) (aeval X.x (p i) ^ L * q')
 
-def AbcRelativeFixedDegreeCondition : Prop := ∀ G G', CharZeroInjectiveCondition_3 G G' → PrimeCharPCondition G G'
+def SiteSpecialisationOfTuple : Prop := ∀ G G', CharZeroInjectiveCondition_3 G G' → PrimeCharPCondition G G'
 def LiftConeCondition_2 : Prop := ∀ G₀ G G' : ℕ → ℕ, (∀ b, G₀ b ≤ G b) → Lift G G' → SizeCalculus.ModelCondition G → PairMvPolynomialCondition_7 G₀ → MvPolynomialDataCondition_20 G'
 def LiftConeCondition : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → MilnorWood.Cone.AlgOfSizeCondition_2 G → MvPolynomialDataCondition_15 G'
 def LiftValuationConditionCondition_4 : Prop := ∀ G G', Lift G G' → MvPolynomialDataCondition_20 G → MvPolynomialDataCondition_15 G → MvPolynomialDataCondition_7 G'

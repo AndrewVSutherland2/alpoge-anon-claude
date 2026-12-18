@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.DyadicCycleApproximation.SubLoc
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
 
 @[expose] public section
 

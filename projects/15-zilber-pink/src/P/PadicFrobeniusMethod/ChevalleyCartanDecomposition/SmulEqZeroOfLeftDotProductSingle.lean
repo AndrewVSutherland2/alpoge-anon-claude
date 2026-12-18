@@ -68,7 +68,7 @@ theorem AlgebraicNumbersMatrixIntermediate.evalIdentityDistinct (starIdentitySub
     by_contra! z
     rw [mulVec_single_one, show col _ o = 0 from funext z, mulVec_zero] at u
     exact valueNeZero_22 (m.algebraMapNeZero o) u.symm
-  exact ⟨i, _, v, by rw [← u, (m.sj σ).scalarColumnImage v ((m.sj σ).valueNeZero_45 v starIdentitySubEqAddNeg), mulVec_smul]⟩
+  exact ⟨i, _, v, by rw [← u, (m.sj σ).mulVec_single_eq_smul_single v ((m.sj σ).valueNeZero_45 v starIdentitySubEqAddNeg), mulVec_smul]⟩
 include a
 theorem xMembershipComapIdentityMem {h} (u : h ∈ MatrixConditionCondition H) : P *ᵥ h ∈ T p := xMembership_12 a fun σ => by
   have : S σ (comapIdentity D.y₀) ∈ integralBound 𝔱 := integralBoundLeLinearMap (V := (integralBound 𝔱).comap (S σ)).2 (fun v w => show S σ (LT.A.idealEqFinrank v) ∈ integralBound 𝔱 by
@@ -77,10 +77,10 @@ theorem xMembershipComapIdentityMem {h} (u : h ∈ MatrixConditionCondition H) :
   rw [← m.isPullbackSpec, valueEqZero_151 m.σ ((m.aevalIff_3 _).1 this) u, mulVec_zero]
 theorem mulVecZeroMatrixMem {t} (u : t ∈ T p) : P⁻¹ *ᵥ t ∈ MatrixConditionCondition H :=
   xMembership_18 m.σ fun h v => m.ijImpl (by rw [m.isPullbackSpec, m.i1Impl, valueEqZero_345 (xMembershipComapIdentityMem a m v) u, mulVec_zero])
-theorem matrixEqSum_37 (τ : valuationSubringArithmeticAction) {h} (u : h ∈ MatrixConditionCondition H) : ∃ c : _ → ℂ, ∀ w x, matrixInProof_3.TopAdjoinIUnionTheory.arithmeticRoth (p.P j) w x →
+theorem matrixEqSum_37 (τ : valuationSubringArithmeticAction) {h} (u : h ∈ MatrixConditionCondition H) : ∃ c : _ → ℂ, ∀ w x, matrixInProof_3.TopAdjoinIUnionTheory.MemRootSpace (p.P j) w x →
     B D.L (P *ᵥ h) (S τ x) = τ (∑ k, w k * c k) • S τ x :=
   (sumIdentity_313 (coeffIffXIdentity p τ.symm _ (xMembershipComapIdentityMem a m u)) j).imp fun c e w x v => by rw [evenRankSingleEq, e w x v, mapMulMulVecEq]
-theorem expGt_5 (starIdentitySubEqAddNeg : H.wt o ≠ 0) : ∃ j τ w x, w ≠ 0 ∧ matrixInProof_3.TopAdjoinIUnionTheory.arithmeticRoth (p.P j) w x ∧ P *ᵥ evalIdentity o = S τ x := by
+theorem expGt_5 (starIdentitySubEqAddNeg : H.wt o ≠ 0) : ∃ j τ w x, w ≠ 0 ∧ matrixInProof_3.TopAdjoinIUnionTheory.MemRootSpace (p.P j) w x ∧ P *ᵥ evalIdentity o = S τ x := by
   by_contra! z
   obtain ⟨V, hV⟩ : ∃ V : Submodule ℂ (MatrixMvPolynomialCondition D.n ℂ), ∀ y, y ∈ V ↔ (P⁻¹ *ᵥ y) o = 0 :=
     ⟨LinearMap.ker ((LinearMap.proj o).comp P⁻¹.mulVecLin), fun _ => Iff.rfl⟩
@@ -97,7 +97,7 @@ theorem expGt_5 (starIdentitySubEqAddNeg : H.wt o ≠ 0) : ∃ j τ w x, w ≠ 0
       rw [← e, mulVec_smul, m.i1Impl, mapMulMulVecEq, τ.apply_symm_apply])) ((cardEqNatDegree D.mem (eqOrNeExactsMem p j)).choose_spec.span u)) (P *ᵥ evalIdentity o))
   rw [m.ijImpl (m.i1Impl _)] at this
   simp at this
-theorem valuationInProof_9 {τ w x y i} {c : ℂ} (wxImpl : matrixInProof_3.TopAdjoinIUnionTheory.arithmeticRoth (p.P j) w x) (wyImpl : matrixInProof_3.TopAdjoinIUnionTheory.arithmeticRoth (p.P j) (-w) y) (e : P *ᵥ evalIdentity o = S τ x) (v : c ≠ 0)
+theorem valuationInProof_9 {τ w x y i} {c : ℂ} (wxImpl : matrixInProof_3.TopAdjoinIUnionTheory.MemRootSpace (p.P j) w x) (wyImpl : matrixInProof_3.TopAdjoinIUnionTheory.MemRootSpace (p.P j) (-w) y) (e : P *ᵥ evalIdentity o = S τ x) (v : c ≠ 0)
     (u : S τ y = c • P *ᵥ evalIdentity i) : H.wt o + H.wt i = 0 := funext fun r => Int.cast_injective (α := ℂ) (by
   obtain ⟨h, h1, h2⟩ := existsMvPolynomialValuationBound m.σ (Pi.single r 1)
   obtain ⟨c, b⟩ := matrixEqSum_37 a j m τ h1

@@ -121,7 +121,7 @@ theorem filterIdentity_2 (h : OnePointZModCondition S E N H c) (h₁ : R.FilterE
     rw [one_mul, Real.norm_of_nonneg (S.d.valueNonneg_4 (fin i))]
     refine le_trans ?_ (Real.le_norm_self _)
     linarith
-  obtain ⟨y, adm, lab, statement_eq_proof_type⟩ := IndepCondition.supportMonomialIdentity _ (fun i => (E i).sumR)
+  obtain ⟨y, adm, lab, argumentInProof_159⟩ := IndepCondition.supportMonomialIdentity _ (fun i => (E i).sumR)
     (off.mono fun i hi => ⟨fin i, (E i).stepIdentityUnusedVariablesEq hi ▸ (E i).toData.onePointInfty hi.1⟩)
     (h.filterIdentity_22.trans (lamEqFilter S)) mean height
   obtain ⟨x, rep⟩ := adm.idealBound_2 ⟨c, by
@@ -131,7 +131,7 @@ theorem filterIdentity_2 (h : OnePointZModCondition S E N H c) (h₁ : R.FilterE
     filter_upwards [h.range] with i hi
     exact (lab i).lamInProof_2 (Nat.cast_le.1 (hi.trans (Nat.le_ceil _)))⟩
   refine ⟨⟨x, IndepCondition.lamInProof_5.powDvdIdeal bdd⟩, y, rep, ?_⟩
-  filter_upwards [statement_eq_proof_type] with i hi
+  filter_upwards [argumentInProof_159] with i hi
   exact ⟨hi, lab i⟩
 
 end OnePointZModCondition
@@ -161,7 +161,7 @@ theorem injectiveGtZMod_2 (R : UltrafilterFilterAtTopUniformOnData) (hN : Functi
 
 theorem OnePointZModCondition.polynomialIdentity (h : OnePointZModCondition S E N H c) (hN : Function.Injective N) (h₁ : R.FilterExpCondition_2 s₁)
     (h₂ : R.FilterExpCondition_2 s₂) (hs : ∀ᶠ i in (R.U : Filter ℕ), s₂ i ≠ 0 ∧ ∀ v, s₁ i ≠ N v * s₂ i) {x : S.X} {y}
-    (rep : S.InlCondition y x.1) (statement_eq_proof_type : ∀ᶠ i in (R.U : Filter ℕ), y i = (E i).ringHomBound (atTopElim (s₁ i, s₂ i))) :
+    (rep : S.InlCondition y x.1) (argumentInProof_159 : ∀ᶠ i in (R.U : Filter ℕ), y i = (E i).ringHomBound (atTopElim (s₁ i, s₂ i))) :
     S.KillingFormToSubmoduleCondition x (powLeDist N (fun v p => S.A.reduceFiltration p.2 ((E p.1).z v)) s₁ s₂) := by
   choose evalInProof_2 evalNonnegInProof hEvalEvalNonneg evalEvalNonneg_2 using fun i => S.hA.goodReduction (E i)
   have total := ((h.filterIdentity_22.const_mul_left 2).mul (h.logEqFilter S.c₀)).trans_isLittleO
@@ -180,7 +180,7 @@ theorem OnePointZModCondition.polynomialIdentity (h : OnePointZModCondition S E 
   refine (IndepCondition.resGt rep).congr (IsLittleO.of_pow (n := 2) ?_ two_ne_zero)
   refine IsBigO.trans_isLittleO (.of_bound 1 ?_) (four.comp_tendsto R.tendstoFilterPrimes)
   filter_upwards [small, eventually_all.2 unit, injectiveGtZMod_2 R hN,
-    zModNeZero_3 h₂ (hs.mono fun _ hi => hi.1), R.tendstoFilterPrimes.eventually statement_eq_proof_type,
+    zModNeZero_3 h₂ (hs.mono fun _ hi => hi.1), R.tendstoFilterPrimes.eventually argumentInProof_159,
     R.tendstoFilterPrimes.eventually (oneBound_6 R)] with p finsuppSingle_53 hunit hinj hs₂ hValuationIff one
   have isOpenMemTarget := distRes (E p.1) (h.existsIsUnitFactorial p.1) p.2
     (fun E' hEImpl => (evalEvalNonneg_2 p.1 p.2 E' hEImpl).2 (s₁ p.1, s₂ p.1)) hinj hs₂ hunit

@@ -21,7 +21,7 @@ private theorem cardMatrix_9 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : U
     (hPowBound_4 : ((Fintype.card (matrixInProof_2 κ m) + 1 : ℕ) : ℝ) ≤ 3 * Θ ^ 2) (he : sc.e ≤ (sc.T ^ 2)⁻¹)
     (hΛ : sc.G ^ 14 ≤ sc.ω.Λ) :
     w.IsHomogeneousSubalgebraCondition ((FamImpl.smul ((5 * m : ℕ) : ℝ≥0)
-        (FamImpl.productSubmodules fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y B) (sc.G ^ 10) (sc.G ^ 10) (100 / sc.T) := by
+        (FamImpl.pi fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y B) (sc.G ^ 10) (sc.G ^ 10) (100 / sc.T) := by
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
   have hIndepGt : sc.T ≤ sc.G := sc.maxBound
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
@@ -105,8 +105,8 @@ private theorem d1LeFinrank {subringMvPolynomial_2 : ℝ} {w : ZeroFreeHalfPlane
   have submoduleZMod_124 : ∀ v : SpecAlgebraicClosureCarrier, FamilyOperations.RationalPointInProof (famInProof_7 (κ := κ) J v) subsemiringMvPolynomial polynomialInProof_4 op := by
     intro v
     cases v with
-    | none => exact FamilyOperations.rationalPointComapSubmodule (cardOfBijectiveCardCongrGt bijectiveMatrixZMod) hinf
-    | some b => exact FamilyOperations.rationalPointComapSubmodule (cardOfBijectiveCardCongrGt (bijectiveInProof b)) hfin
+    | none => exact FamilyOperations.rationalPointComap (cardOfBijectiveCardCongrGt bijectiveMatrixZMod) hinf
+    | some b => exact FamilyOperations.rationalPointComap (cardOfBijectiveCardCongrGt (bijectiveInProof b)) hfin
   have hK0 : 0 ≤ K₁ := by positivity
   have hRev_2 : 0 ≤ subsemiringMvPolynomial := by positivity
   have hPolynomialNonneg : 0 ≤ polynomialInProof_4 := by positivity
@@ -202,7 +202,7 @@ theorem existsNeZeroLog_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUp
     ∀ (a : ℕ → ℝ → ℝ≥0) (J : ∀ i, w.AtTopMeasureCondition sc (Q i) a) (B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q), IsUniformLocal B →
       w.IsHomogeneousSubalgebraCondition ((famInProof_3 ϖ R fun v => famInProof_7 (κ := κ) J v).Y B) (sc.G ^ 10) (sc.G ^ 10) (100 / sc.T) ∧
       w.IsHomogeneousSubalgebraCondition ((FamImpl.smul ((5 * m : ℕ) : ℝ≥0)
-        (FamImpl.productSubmodules fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y B) (sc.G ^ 10) (sc.G ^ 10) (100 / sc.T) := by
+        (FamImpl.pi fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y B) (sc.G ^ 10) (sc.G ^ 10) (100 / sc.T) := by
   obtain ⟨subringMvPolynomial_2, hValueNonneg_105, hCf⟩ := oneLeData
   refine ⟨40 + ⌈subringMvPolynomial_2⌉₊, ?_⟩
   intro w sc g hMaxEqBy_2 Θ hΘ hPowBound_3 κ m hm hMBound_6 hLe_51 ϖ R hLe_57 hScEqBy_2 realInProof_107 realInProof_110 Q _ hQ hLogEqMulLeMulOfNonnegLeft a J B hB

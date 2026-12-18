@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.SmulIdentity
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.UniformVariables.DistBound
 public import P.ResidueBoxFamilies.UniformVariables.DistBound2
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound13
@@ -69,14 +69,14 @@ theorem distBound_289 {g : ℕ → ℝ → ℝ≥0} (hagImpl : ∀ m μ, a m μ 
     PrimeNeZeroLamSideData.computableGt_18 (PrimeNeZeroLamSideData.indicatorLeSelf hY)
   have hUMemZ : ∀ Y : MixedSampleSpace → ZMod Q' × (ZMod Q × ZMod q), IsUniformLocal Y → IsUniformLocal fun o => (Y o).2.2 := fun Y hY =>
     PrimeNeZeroLamSideData.indicatorLeSelf (PrimeNeZeroLamSideData.indicatorLeSelf hY)
-  let hcoordEach : FamImpl w (ZMod Q' × (ZMod Q × ZMod q)) := zMod_285.toNeZeroSubmoduleZModDigitsData.toFamImpl.comapSubmodule
+  let hcoordEach : FamImpl w (ZMod Q' × (ZMod Q × ZMod q)) := zMod_285.toNeZeroSubmoduleZModDigitsData.toFamImpl.comap
     (fun y => y.1 + ((y.2.2).val : ZMod Q') + ((y.2.1).val : ZMod Q')) inlInr_6
-  let H1 : FamImpl w (ZMod Q' × (ZMod Q × ZMod q)) := zMod_285.toNeZeroSubmoduleZModDigitsData.toFamImpl.comapSubmodule
+  let H1 : FamImpl w (ZMod Q' × (ZMod Q × ZMod q)) := zMod_285.toNeZeroSubmoduleZModDigitsData.toFamImpl.comap
     (fun y => y.1 + ((y.2.2).val : ZMod Q')) uH
-  let famZMod_34 : FamImpl w (ZMod Q' × (ZMod Q × ZMod q)) := lab_2.toNeZeroSubmoduleZModDigitsData.toFamImpl.comapSubmodule
+  let famZMod_34 : FamImpl w (ZMod Q' × (ZMod Q × ZMod q)) := lab_2.toNeZeroSubmoduleZModDigitsData.toFamImpl.comap
     (fun y => y.2.1 + ((y.2.2).val : ZMod Q)) hSubmoduleZMod
-  let submonoidInProof : FamImpl w (ZMod Q' × (ZMod Q × ZMod q)) := CoprimeSupportSupMatrixToEData.toNeZeroSubmoduleZModDigitsData.toFamImpl.comapSubmodule (fun y => y.2.1) mvPolynomialInProof_1031
-  let SubmoduleMatrixCondition_2 : FamImpl w (ZMod Q' × (ZMod Q × ZMod q)) := ζ.toFamImpl.comapSubmodule (fun y => y.2.2) hUMemZ
+  let submonoidInProof : FamImpl w (ZMod Q' × (ZMod Q × ZMod q)) := CoprimeSupportSupMatrixToEData.toNeZeroSubmoduleZModDigitsData.toFamImpl.comap (fun y => y.2.1) mvPolynomialInProof_1031
+  let SubmoduleMatrixCondition_2 : FamImpl w (ZMod Q' × (ZMod Q × ZMod q)) := ζ.toFamImpl.comap (fun y => y.2.2) hUMemZ
   have hDistGtToNNReal : ∀ (ρ : ℝ≥0) (y : FamImpl w (ZMod Q' × (ZMod Q × ZMod q)))
       (Y : MixedSampleSpace → ZMod Q' × (ZMod Q × ZMod q)),
       IsUniformLocal Y → IsFixedByStabilizer (fun o => (Y o).2) (y.Y Y) → (toExtLeMatrix ρ Prod.fst Prod.snd y).Y Y = y.Y Y := by

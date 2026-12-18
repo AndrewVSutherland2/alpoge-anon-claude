@@ -51,9 +51,9 @@ private theorem pIdentityAIdentityGt (t : Matrix κ ι R) (A : (SubmoduleSystem.
   change productSubmodulesSub ((fun i => (subInProof_52 A i).map t) ⊔ subInProof_52 B) = _
   rw [mapSupSubEq, subTheoreGt, aIdentity_11, aIdentity_11]
 
-private theorem comapSubmoduleIdentity_92 (t : Matrix κ ι R) (B : (SubmoduleSystem.productSubmodules N).Sub κ) :
+private theorem comapIdentity_92 (t : Matrix κ ι R) (B : (SubmoduleSystem.productSubmodules N).Sub κ) :
     subInProof_52 (B.comap t) = fun i => (subInProof_52 B i).comap t :=
-  pIdentity_15 (by rw [comapSubmoduleIdentity_9, aIdentity_11])
+  pIdentity_15 (by rw [comapIdentity_9, aIdentity_11])
 end Comp
 
 theorem tendstoGtIdentity_2 (S T : ∀ i, (M i).toSubmoduleSystem.Sub ι) :
@@ -65,7 +65,7 @@ theorem submoduleSystemGtRel : SubmoduleSystemRelSubRelMapData_2 (SubmoduleSyste
     fun _ _ => by simp only [tendstoGtRel_15, pIdentityAIdentityEq, Pi.inf_apply, MeasuredSubmoduleSystem.rel_inf],
     fun h h' => by
       simp only [tendstoGtRel_15, ← tendstoGtIdentity_3, fun i => (M i).rel_add (sizeLePow_5 h i) (sizeLePow_5 h' i)],
-    fun _ _ _ => by simp only [tendstoGtRel_15, pIdentityAIdentityGt, comapSubmoduleIdentity_92, MeasuredSubmoduleSystem.rel_map]⟩
+    fun _ _ _ => by simp only [tendstoGtRel_15, pIdentityAIdentityGt, comapIdentity_92, MeasuredSubmoduleSystem.rel_map]⟩
 
 def ultra : MeasuredSubmoduleSystem.{u} R := .subringLinearMap _ (tendstoGtRel_15 𝒰 M) (submoduleSystemGtRel 𝒰 M)
 end Ultra
@@ -112,7 +112,7 @@ theorem submoduleInProof_428 : SubmoduleBotMemInfMemBotMemData R Q.W (submoduleI
   · intro ι κ _ _ t B hB
     obtain ⟨b, hb⟩ := hB.2
     exact (submoduleIff_59 (X := Sub.comap t ⟨B, hB.1⟩)).2
-      ⟨fun n => (b n).comap t, (tendstoGtComapSubmodule t hb).congr fun n => (φ.app_comap t _).symm⟩
+      ⟨fun n => (b n).comap t, (tendstoGtComap t hb).congr fun n => (φ.app_comap t _).symm⟩
 
 def submoduleSystem_18 : SubmoduleSystem.{u} R := .subringLinearMap Q.W (submoduleInProof_416 φ) (submoduleInProof_428 φ)
 

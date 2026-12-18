@@ -5,11 +5,11 @@ namespace ProjectiveVarieties.K
 open Matrix Finset
 namespace S2Impl
 variable {R ι : Type} [CommRing R] [Fintype ι] [DecidableEq ι] {m d : ℕ} {n : ι → ℕ} {g h : Matrix ι ι R} (x : (Fin m → ι) → R)
-theorem mul : arithmeticActionImpl (g * h) x = arithmeticActionImpl g (arithmeticActionImpl h x) := funext fun I => by
-  simp only [arithmeticActionImpl, mul_apply, prod_univ_sum, Fintype.piFinset_univ, sum_mul, mul_sum, prod_mul_distrib, mul_assoc]
+theorem mul : tensorPowerMulVec (g * h) x = tensorPowerMulVec g (tensorPowerMulVec h x) := funext fun I => by
+  simp only [tensorPowerMulVec, mul_apply, prod_univ_sum, Fintype.piFinset_univ, sum_mul, mul_sum, prod_mul_distrib, mul_assoc]
   exact sum_comm
-theorem wittVector_3 (c : ι → R) (I : Fin m → ι) : arithmeticActionImpl (diagonal c) x I = (∏ i, c i ^ wt I i) * x I := by
-  rw [arithmeticActionImpl, Fintype.sum_eq_single I fun J e => ?_]
+theorem wittVector_3 (c : ι → R) (I : Fin m → ι) : tensorPowerMulVec (diagonal c) x I = (∏ i, c i ^ wt I i) * x I := by
+  rw [tensorPowerMulVec, Fintype.sum_eq_single I fun J e => ?_]
   · simp only [diagonal_apply_eq, wt, ← prod_const]
     rw [prod_fiberwise' univ I c]
   · obtain ⟨s, k⟩ := Function.ne_iff.1 e
@@ -46,10 +46,10 @@ theorem wittVectorProdCongr : MatrixArithmeticActionCondition := by
   · have := coeffMemW h⁻¹ b
     rw [nonsing_inv_mul h u, ← diagonal_one, diagonalEqProd] at this
     exact isUnit_of_mul_isUnit_right (x := aevalIdentity_3 n h⁻¹) (by simp [← this])
-  · simp [arithmeticActionImpl]
+  · simp [tensorPowerMulVec]
   · rw [aevalIdentity_3, aevalIdentity_3, map_prod]
     exact prod_congr rfl fun t _ => φ.map_det _
-  · rw [lead, arithmeticActionImpl, arithmeticActionImpl, ite_sum_zero]
+  · rw [lead, tensorPowerMulVec, tensorPowerMulVec, ite_sum_zero]
     refine sum_congr rfl fun J _ => ?_
     by_cases q : ∀ s, n (I s) = n (J s)
     · simp [lead, e, q]

@@ -1,5 +1,5 @@
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.InvLeOneSubLeAdd
-import P.PadicFrobeniusMethod.SenTheory.ProveClosedDistanceConstraints
+import P.PadicFrobeniusMethod.SenTheory.MemOfForallFinsetExistsEqOn
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.ArithmeticAction
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.PadicIntNormSumLeOfForallLeOfNonneg
 

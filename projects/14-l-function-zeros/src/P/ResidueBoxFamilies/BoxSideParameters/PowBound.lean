@@ -7,7 +7,7 @@ public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.BoxSideParameters.MatrixIdentity2
 
 @[expose] public section
@@ -36,7 +36,7 @@ theorem existsSubringEm {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ :
             filterLeB := S.filterLeB.trans hν
             isOpenMemTarget := ⟨ζ, hζ, fun X hX => (valuationAlgebraMap_5 X hX).trans
               (mul_le_mul_of_nonneg_right he (Real.sqrt_nonneg _))⟩
-            abv := BoxShearEstimates.artinLSeriesAct hU hδ S.abv
+            abv := BoxShearEstimates.productApprox_mono hU hδ S.abv
             upper := fun ζ₁ hζ₁ => FamilyOperations.actInProof (S.upper ζ₁ hζ₁)
               (mul_le_mul_of_nonneg_right hδ₁ (Real.sqrt_nonneg _))
             mod := FamilyOperations.hXValueNonneg S.mod hΛ hem }, rfl⟩
@@ -46,7 +46,7 @@ theorem hsMvPolynomial {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ₀
     (hD : D ≤ D') (hR : R ≤ R') (ho : o ≤ o') (hε : ε ≤ ε') (hU : U' ≤ U) (hδ : δ ≤ δ') :
     Nonempty (NeZeroMvPolynomialMatrixBoxData w sc h η σ₀ g q D' R' o' ε' lo U' δ') := by
   obtain ⟨s', hs'⟩ := BoxShearEstimates.mvPolynomialInProof_2.mono hD hR ho hε S.st
-  exact ⟨{ st := s', abv := by rw [hs']; exact BoxShearEstimates.artinLSeriesAct hU hδ S.abv }⟩
+  exact ⟨{ st := s', abv := by rw [hs']; exact BoxShearEstimates.productApprox_mono hU hδ S.abv }⟩
 
 theorem etaArithmeticPos {c c' : ℕ} {Θ carrierInProof : ℝ} {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {M M' : ℕ} (S : PowLeNamesEtaBoxData c Θ sc h η M)
     (hc : c' ≤ c) (hΘ : Θ ≤ carrierInProof) (hCarrierBound : carrierInProof ^ c' ≤ sc.T) (hM : (M' : ℝ) ≤ carrierInProof) : PowLeNamesEtaBoxData c' carrierInProof sc h η M' := by
@@ -72,7 +72,7 @@ theorem cardIdentity_62 (m r : ℕ) (Λ : Type) [Fintype Λ] (hr : r < m) :
         exact Prod.ext rfl (Fin.ext (by simp only [Fin.val_mk]; omega)) }
   rw [Fintype.card_congr e, Fintype.card_prod, Fintype.card_fin]
 
-theorem artinLSeriesLeCard {σ : Type} [Fintype σ] (a : σ → MatrixInProof) (ha : ∀ α j k, a α j k ≤ 1) {η : ℝ} (hη : 0 < η)
+theorem sum_wt_le_card_mul {σ : Type} [Fintype σ] (a : σ → MatrixInProof) (ha : ∀ α j k, a α j k ≤ 1) {η : ℝ} (hη : 0 < η)
     (hOneBound_22 : η ≤ 1 / 10000) (m : ℕ) : ∑ α, MatrixInProof.wt (a α) η m 0 (logInProof_3 η) ≤ Fintype.card σ * m := by
   have hw : (logInProof_3 η : ℝ) ≤ Real.log 1.8 / η + 1 := by
     unfold logInProof_3

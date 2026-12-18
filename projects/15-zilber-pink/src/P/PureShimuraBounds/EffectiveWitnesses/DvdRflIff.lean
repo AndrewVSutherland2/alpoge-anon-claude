@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimura.AlgebraicCoordinates.T
 open Matrix PureShimura.IsAlgebraicSubringCondition_2.Q PureShimura.AlgebraicCoordinates.K
 open W (aevalIff_2 PrimeMatrixCondition IsStarProjectionCondition PowLePowRightOneLeTwoCondition CardCondition KeepKeepData RankMatrixCondition SubringLamCondition_2 matrixInProof_7 submoduleRatFunc ZsImpl Int AlgebraicIndependentIntermediate MvPolynomialExpCondition ProConditionRelativeInequalityAt existsFderivContDiff)
-open InvariantKernel (addSubgroupInProof_2 CutOutInWeightImpl)
+open InvariantKernel (addSubgroupInProof_2 FixingInvolutionPair)
 open InvariantKernel.J (arithmeticActionIff subMembership_6 maxIdentity)
 variable {D₀ : Dt} {y₀ : MatrixMvPolynomialCondition D₀.n ℝ} (t₀ : Fin 2 → FlipCondition D₀.n ℚ) (n w₀ : ℕ)
 
@@ -40,7 +40,7 @@ theorem valuePos_153 (h : FixedLocusForms.AddSubgroupLinearIndependent) (c : add
   obtain ⟨r, z, k, v, li, sp, l, nz, q⟩ := h D ι X t a1 a2 a3 a4Impl M w B m0 maxLeMaxRightMap d
   exact ⟨r, z, ⟨li, sp⟩, k, l, v, arithmeticActionIff.1 nz.1, nz.2, fun y ⟨f, a, b, c⟩ u u' =>
     cardCondition_3 (q f y a b c u u') (le_of_eq (by norm_cast))⟩
-theorem matrixCondition_49 (colIdentity : ElimMvPolynomialCondition) (h : InvariantKernel.EvalExpCondition) (c : CutOutInWeightImpl D₀ y₀ t₀) : MatrixCondition_25 t₀ n := by
+theorem matrixCondition_49 (colIdentity : ElimMvPolynomialCondition) (h : InvariantKernel.EvalExpCondition) (c : FixingInvolutionPair D₀ y₀ t₀) : MatrixCondition_25 t₀ n := by
   obtain ⟨c, _, -, h⟩ := h D₀ y₀ t₀ c n
   refine ⟨c + n ^ 2, fun s q D ι t M ⟨a1, a2, a3, a4Impl, m0, _, l, _⟩ P ⟨k, prodEqZero, v, f, nz, p⟩ => ⟨{y | subringInProof_3 D t (s 2) y ∧ v y ≠ 0},
     ⟨fun y o => o.1.choose_spec.2.2.1.1, fun j valuationEqMatrix g fg z => vanishingIdealEqIdeal_2 colIdentity fg.1.1 f.1.1 nz (h D ι _ t a1 a2 a3 a4Impl _ _ _ (s 2) _
@@ -51,7 +51,7 @@ theorem matrixCondition_49 (colIdentity : ElimMvPolynomialCondition) (h : Invari
     exact q.p 1 2 (by omega)
   · by_cases e : v y = 0
     exacts [mul_eq_zero_of_right _ e, mul_eq_zero_of_left (z y ⟨⟨l', a, b, c⟩, e⟩) _]
-theorem matrixInj_2 (h : InvariantKernel.IsAlgClosedAlgCondition) (c : CutOutInWeightImpl D₀ y₀ t₀) (p : 0 < w₀) (zp : subringMvPolynomial_4 t₀ n w₀) : SubfieldAlgebraicIndependent t₀ n w₀ := by
+theorem matrixInj_2 (h : InvariantKernel.IsAlgClosedAlgCondition) (c : FixingInvolutionPair D₀ y₀ t₀) (p : 0 < w₀) (zp : subringMvPolynomial_4 t₀ n w₀) : SubfieldAlgebraicIndependent t₀ n w₀ := by
   obtain ⟨c, _, -, h⟩ := h w₀ p D₀ y₀ t₀ c n
   refine ⟨c, fun s q D ι t M a => ?_⟩
   obtain ⟨a1, a2, a3, a4Impl, m0, maxLeMaxRightMap, l, -⟩ := id a
@@ -112,7 +112,7 @@ theorem valuationRelativeInequalityAt (colIdentity : ElimMvPolynomialCondition) 
   obtain ⟨lam, h⟩ := h D r M w z (s 0) a.2.1 a.2.2.2.2.2.2.1 e r' u β (s 3) S (s 6) (Nat.cast_nonneg _) b (q.p 0 3 (by omega)) starIdentity_2
     bu.1 bu.iff hp
   exact ⟨β, lam, lamInProof_32 h le_rfl (by exact_mod_cast q.p 6 7 (a := s 0 + s 6 + 2) (by omega))⟩
-theorem intermediateFieldIff {S : EvenAevalIdentityValuationData} (colIdentity : ElimMvPolynomialCondition) (logDetEqMax : InvariantKernel.ContainsSpecialLinearSpanCondition S) (factorialBoundIdentity : InvariantKernel.ContainsSpecialLinearImpl D₀) (zp : subringMvPolynomial_4 t₀ n w₀) (starIdentity_2 : MatrixCondition_25 t₀ n) (em : SubfieldAlgebraicIndependent t₀ n w₀)
+theorem intermediateFieldIff {S : EvenAevalIdentityValuationData} (colIdentity : ElimMvPolynomialCondition) (logDetEqMax : InvariantKernel.ContainsSpecialLinearSpanCondition S) (factorialBoundIdentity : InvariantKernel.HasNonscalarCommutant D₀) (zp : subringMvPolynomial_4 t₀ n w₀) (starIdentity_2 : MatrixCondition_25 t₀ n) (em : SubfieldAlgebraicIndependent t₀ n w₀)
     (submoduleInProof_2 : MvPolynomialTotalDegreeCondition_18 t₀ n w₀) (lm : SubmoduleValuationConditionCondition t₀ n w₀) : ∃ C, ContainsSpecialLinearCardCondition_3 t₀ n w₀ S C := by
   obtain ⟨c, zp⟩ := zp
   obtain ⟨C₁, starIdentity_2⟩ := starIdentity_2

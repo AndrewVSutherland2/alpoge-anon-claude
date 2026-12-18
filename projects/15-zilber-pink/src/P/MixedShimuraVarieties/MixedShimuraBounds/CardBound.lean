@@ -1,4 +1,4 @@
-import P.MixedShimuraVarieties.ThetaFormComparison.ScalarColumnImage2
+import P.MixedShimuraVarieties.ThetaFormComparison.OfMulVecSingle
 import P.MixedShimuraVarieties.MixedLieSubalgebras.TMembership
 
 set_option autoImplicit false

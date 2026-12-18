@@ -39,7 +39,7 @@ private theorem integralIdentityEqNatAbs {x x' : PartitionPath MixedAlphabetInde
       ((Z.F x).shift β ⊔ (Z.F x').shift β').firstMoment := by
   rw [← starIdentityEqNatAbs Z hx hx', Z.model.comapAlgebraMap.bGt.starIdentityEqAdd hx hx', ← Z.withLpIdentity hℓ D.R hx hx',
     ← (Z.model.letIBGt hℓ).bGt.starIdentityEqAdd hx hx', ← D.R.value _ (FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β'),
-    SubmoduleSystem.Sub.scalarColumnImageIdentity_4]
+    SubmoduleSystem.Sub.columnImageIdentity_4]
   simp [FilteredColumnSystem.starIdentity, SubmoduleSystem.Sub.submoduleSystemEqU]
 
 private theorem stepBoundInProof_43 {x x' : PartitionPath MixedAlphabetIndex} (hx : x.IsFinitelySupportedFiltration) (hx' : x'.IsFinitelySupportedFiltration) (b b' t : ℝ) :

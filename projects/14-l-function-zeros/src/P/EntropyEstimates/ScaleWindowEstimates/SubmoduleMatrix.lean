@@ -4,7 +4,7 @@ public import P.EntropyEstimates.ScaleWindowEstimates.DistLeMul
 public import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
 public import P.GaloisReductionEstimates.EquivariantFamilies.SubmoduleMatrix2
 public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoi
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.ResidueGeometry.ScaleRegimes.DerivIdealSheafIteratePowLe
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.LocLeAdd
 
@@ -37,8 +37,8 @@ theorem submoduleMatrix_148 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
     (matrixInProof_955 : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) (ht : ∀ i, qInProof / Q i ≤ t) (idealMembershipAddBound : t ≤ 1 / 4)
     (B' : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N) (D : MixedSampleSpace → ∀ α : matrixInProof_2 κ m, ZMod (Q₂ α))
     (hU : IsUniformLocal (pairVariables D (pairVariables B' X))) :
-    dist ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry D)
-      ((FamImpl.productSubmodules fun α => (J₂ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o α => D o α + (((B' o α).val : ℕ) : ZMod (Q₂ α)) +
+    dist ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry D)
+      ((FamImpl.pi fun α => (J₂ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o α => D o α + (((B' o α).val : ℕ) : ZMod (Q₂ α)) +
           ((matrixInProof_47 𝓔 N (X o) α : ℤ) : ZMod (Q₂ α))) ⊞₂ entropyFiltration w.A.toGaussianGeometry D) ≤
       √(Fintype.card (matrixInProof_2 κ m) : ℝ) * (50 * sc.e) +
         Fintype.card (matrixInProof_2 κ m) * (20 * sc.e + 20 * binEntropyBound (2 * t + 2 * sc.τ) sc.T) := by
@@ -84,9 +84,9 @@ theorem submoduleMatrix_148 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
   set y : matrixInProof_2 κ m → w.A.M.F := fun α => (J₂ α).Y (W α) with hy
   set z : matrixInProof_2 κ m → w.A.M.F := fun α => (J₂ α).Y (W₂ α) with hz
   set submoduleZMod_2 : matrixInProof_2 κ m → w.A.M.F := fun α => entropyFiltration w.A.toGaussianGeometry fun o => D o α with hFMemIntermediateField
-  have hgoal : dist ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)) ⊞₂
+  have hgoal : dist ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)) ⊞₂
         entropyFiltration w.A.toGaussianGeometry D)
-      ((FamImpl.productSubmodules fun α => (J₂ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o α => D o α + (((B' o α).val : ℕ) : ZMod (Q₂ α)) +
+      ((FamImpl.pi fun α => (J₂ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o α => D o α + (((B' o α).val : ℕ) : ZMod (Q₂ α)) +
           ((matrixInProof_47 𝓔 N (X o) α : ℤ) : ZMod (Q₂ α))) ⊞₂ entropyFiltration w.A.toGaussianGeometry D) =
       dist (boxSum Finset.univ x ⊞₂ boxSum Finset.univ submoduleZMod_2) (boxSum Finset.univ z ⊞₂ boxSum Finset.univ submoduleZMod_2) := by
     rw [hF]; rfl

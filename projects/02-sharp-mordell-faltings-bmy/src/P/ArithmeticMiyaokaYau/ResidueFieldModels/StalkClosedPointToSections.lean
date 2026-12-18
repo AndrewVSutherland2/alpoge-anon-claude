@@ -85,7 +85,7 @@ theorem valuationConditionIff (hK : CMFieldPropertiesCentreSmoothCurve) (hc : Ca
   rintro F _ _ C O μ hO ⟨ν, 𝒳, _, t, i, m, U, ω, c, hN, hch, hA, k, _, o, T, hT, hμ⟩
   have ⟨hprop, emptyInProof_10, logHeightInProof_8, _⟩ := hN
   have := (closedCondition F O hO).1
-  have hF := (hK.uniformMordellCountSharpEqRoot F C).1
+  have hF := (hK.functionFieldGenusAndPoints F C).1
   obtain ⟨x₀, hx₀, -⟩ := hF.1
   obtain ⟨d, hdt, -⟩ := mvPolynomialField hK F C x₀ hx₀
   have hd : d ≠ 0 := fun h => by simp [h] at hdt

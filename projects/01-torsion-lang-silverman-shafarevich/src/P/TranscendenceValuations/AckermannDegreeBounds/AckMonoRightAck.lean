@@ -26,7 +26,7 @@ theorem ackBound_9 (h : 3 ≤ i) (k x : ℕ) : iteratedTower k x ≤ (ack i)^[k]
     rw [ack_three, pow_add]
     omega
 theorem containsSpecialLinearLeTrans (h : 3 ≤ i) (k : ℕ) : Bd i (k + 6) (T k) := fun x => by
-  have b : ContainsSpecialLinearImpl (iteratedTower 5 x) := le_trans (by simp [iteratedTower]) (succPowLePowRightLe 5 x.zero_le)
+  have b : IsLarge (iteratedTower 5 x) := le_trans (by simp [iteratedTower]) (succPowLePowRightLe 5 x.zero_le)
   rw [T]
   exact ((succPowLePowRightLe k ((Le.add (j := 0) (Le.subInProof_2 (xBound 5 x)) (Le.mvPolynomialOfNat le_rfl) b).trans_eq (addIdentity_19 _ _ _))).trans_eq (addIdentity_19 _ _ _)).trans
     (ackBound_9 h _ _)
@@ -65,9 +65,9 @@ theorem top : HImageDisjointAckConditionCondition := fun red no N δ two K _ _ f
   obtain ⟨b', rfl⟩ : ∃ b', B = b' + 1 := ⟨B - 1, by omega⟩
   obtain ⟨S⟩ := st δ (T 9 ((monotoneAffineHeight subMembership)^[M + 2] (M + δ + (Module.finrank ℚ K + 1)))) K f.F f.hom f.no_common_zero rfl ValuationHeightToolkit.affineHeightImpl _
     Height.logHeight_nonneg (fun e L hL => by
-      choose P colIdentityMemValuationSubring BinaryPolynomialImpl using hL
+      choose P colIdentityMemValuationSubring argumentInProof_136 using hL
       refine (ProjectivizationRepTheory.aevalIdentity_28 P colIdentityMemValuationSubring).imp fun C hC x => ?_
-      rw [show L (UniformBoundedness.KillingFormToSubmoduleCondition.evalEqSum fun s j => e s (x j)) = _ from funext fun t => (BinaryPolynomialImpl t _).symm]
+      rw [show L (UniformBoundedness.KillingFormToSubmoduleCondition.evalEqSum fun s j => e s (x j)) = _ from funext fun t => (argumentInProof_136 t _).symm]
       refine (hC _).trans (add_le_add (mul_le_mul_of_nonneg_left ((affineHeightBound_4 _ _).trans_eq ?_) (Nat.cast_nonneg _)) le_rfl)
       rw [Finset.sum_congr rfl fun s _ => affineHeightEqHeight_3 (e s) x, Finset.sum_const, Finset.card_fin, nsmul_eq_mul,
         mul_div_cancel₀ _ (Nat.cast_ne_zero.2 Module.finrank_pos.ne')])

@@ -9,7 +9,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.ProdSubtypeFstEquivSubtypeProdFunTheory
+namespace ArtinLSeries.ProductFamilyEstimates.ProdSubtypeFstEquivSubtypeProdFunTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -138,4 +138,4 @@ theorem univLeCard_20 {σ : Type} [Fintype σ] [DecidableEq σ] {Q elimInProof_9
         push_cast
         ring
 
-end ArtinLSeries.CutOutInWeightImpl.ProdSubtypeFstEquivSubtypeProdFunTheory
+end ArtinLSeries.ProductFamilyEstimates.ProdSubtypeFstEquivSubtypeProdFunTheory

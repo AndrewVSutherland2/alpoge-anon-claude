@@ -20,7 +20,7 @@ theorem algebraicIndependent : ValueGroupValuationSubringCondition := fun k L _ 
   have g0Impl : ∀ i, g * (H i / g) = H i := fun i => (eq_or_ne g 0).elim (fun z => by
     have : s i = 0 := by simpa [z, A0Impl.ne'] using supportLeLog y (by simp) i
     rw [z, zero_mul, (pow_eq_zero_iff A0Impl.ne').1 ((hH i).trans this)]) (mul_div_cancel₀ _)
-  obtain ⟨W, z, a, i₀, o', -, b, i2Impl, valuationLtIsAlgebraic, e⟩ := towerImpl c.tb.1 (n + 1) le_rfl O o 
+  obtain ⟨W, z, a, i₀, o', -, b, i2Impl, valuationLtIsAlgebraic, e⟩ := exists_generic_valuationSubring c.tb.1 (n + 1) le_rfl O o 
     (by_contra fun u => oneLtValuation (eq_top_iff.2 fun a _ => by_contra fun m => u ⟨a, top a, m⟩)) l (fun i => H i / g) (fun _ => top _) fun z b i => by
       have := supportLeLog z b i
       rw [← hH, map_pow, pow_le_pow_iff_left₀ zero_le' zero_le' A0Impl.ne', map_mul] at this

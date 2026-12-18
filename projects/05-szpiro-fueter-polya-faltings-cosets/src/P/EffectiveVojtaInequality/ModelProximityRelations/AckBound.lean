@@ -13,9 +13,9 @@ theorem tendstoGtCompletion_2 : ArithmeticCondition_14 := computableCurves_2 Hei
 theorem elimInProof_3 : CosSinDistCondition := computableCurves HeightTransferImpl.liftCondition_24 HeightTransferImpl.liftCondition_19 V.BoundedDegreeImpl.ExplicitInequalitiesImpl.langCondition
   computableConst hconstJumpBaseHG
 
-theorem reduceInProof : ComputableLiftArithmeticCondition := namedBound TangentFormHeights.localResolutionDataNeZero TangentFormHeights.univCondition VojtaEffective.ClosedImpl.ackInProof_15
+theorem reduceInProof : ComputableLiftArithmeticCondition := namedBound TangentFormHeights.localResolutionDataNeZero TangentFormHeights.univCondition VojtaEffective.AckermannConstant.ackInProof_15
 
-theorem ackBound_32 (g : ℕ) : jumpVojtaConst g ≤ ack 15 (g + 5) := by
+theorem ackBound_32 (g : ℕ) : jumpAckBound13 g ≤ ack 15 (g + 5) := by
   have step : ∀ x, x + 5 ≤ ack 13 x := fun x => by
     have := add_add_one_le_ack 13 x
     omega

@@ -71,9 +71,9 @@ theorem PairFilterLogUpdateCommData.submoduleLePow {E E₂ : MixedSampleSpace �
     simp only [not_or, not_not, submoduleInProof_2] at e e' ⊢
     simp [isHomogeneousMemAlgebraMap, e.1, e.2, e']
 theorem PairFilterLogUpdateCommData.submoduleZModLoc {E : MixedSampleSpace → ZMod m} {v : ℕ} (hE : FilterPrimesPrimesCondition s E (lieLeNorm (submoduleZMod_4 B v))) : FilterPrimesPrimesCondition s (moveVar (B.g v)⁻¹ E) (lieLeNorm B.X) := by
-  have := hE.locInProof ((indepIff.1 (h.submoduleZMod_18 B v)).1.1.rootSharpMordellConjecture (shareInProof _)) (B.g v)⁻¹
+  have := hE.locInProof ((indepIff.1 (h.submoduleZMod_18 B v)).1.1.of_isDeterminedBy (shareInProof _)) (B.g v)⁻¹
   rwa [show moveVar (B.g v)⁻¹ (lieLeNorm (submoduleZMod_4 B v)) = lieLeNorm (moveVar (B.g v)⁻¹ (submoduleZMod_4 B v)) from rfl, zIdentity_8] at this
-theorem PairFilterLogUpdateCommData.locInProof_22 : Loc (lieLeNorm B.Y) := (B.valuationIdentity_2 h.two h.vIdentity_2).1.rootSharpMordellConjecture (by traceDivisibilityY)
+theorem PairFilterLogUpdateCommData.locInProof_22 : Loc (lieLeNorm B.Y) := (B.valuationIdentity_2 h.two h.vIdentity_2).1.of_isDeterminedBy (by traceDivisibilityY)
 theorem PairFilterLogUpdateCommData.locBox {E : MixedSampleSpace → ZMod m} (hE : FilterPrimesPrimesCondition s E (lieLeNorm B.Y)) (v : ℕ) : FilterPrimesPrimesCondition s (moveVar (B.g v)⁻¹ E) (lieLeNorm B.Y) := by
   have := hE.locInProof (h.locInProof_22 B) (B.g v)⁻¹
   rwa [show moveVar (B.g v)⁻¹ (lieLeNorm B.Y) = lieLeNorm (moveVar (B.g v)⁻¹ B.Y) from rfl,
@@ -86,7 +86,7 @@ theorem powBoundInProof_59 {s : Sc} {m : ℕ} [NeZero m] {E E' : MixedSampleSpac
   two_mul (s.J⁻¹ ^ 4) ▸ addBound_5 h.2 h'.2 fun _ e e' => not_not.2 ((not_not.1 e).trans (not_not.1 e').symm)
 theorem locInProof_7 {s : Sc} {m : ℕ} [NeZero m] {E : MixedSampleSpace → ZMod m} {V : MixedSampleSpace → ℤ} (h : FilterPrimesPrimesCondition s E V) {Δ : Type}
     {Z : MixedSampleSpace → Δ} (hZImpl : Loc Z) (hV : IsDeterminedBy V Z) {g : mixedRenamingGroup} (hg : moveVar g Z = Z) : FilterPrimesPrimesCondition s (moveVar g E) V :=
-  vIdentity hg hV ▸ h.locInProof (hZImpl.rootSharpMordellConjecture hV) g
+  vIdentity hg hV ▸ h.locInProof (hZImpl.of_isDeterminedBy hV) g
 
 theorem arithmeticSubIff_9 {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in subIff_2, ∀ p : submoduleInProof_12 C₀ s.J, 7 ≤ (p.1 : ℕ) := by
   filter_upwards [cBound 7] with s hJImpl p

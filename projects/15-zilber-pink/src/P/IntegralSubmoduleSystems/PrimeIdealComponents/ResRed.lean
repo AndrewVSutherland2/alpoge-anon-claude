@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 public import P.Framework.GaussianModels.StepRankIntegrals.DirectSumSubmodules
@@ -59,7 +59,7 @@ theorem grpOverBound_19 {A : ArithmeticGaussianGeometry} (P : Nat.Primes) {ι κ
     intro z _
     rw [SubmoduleSystem.Sub.specIffTop]
     refine ⟨Sum.elim 0 (((P : ℕ) : ℚ)⁻¹ • z), ?_, ?_⟩
-    · rw [SubmoduleSystem.Sub.directSumSubmodulesIffInl]
+    · rw [SubmoduleSystem.Sub.directSumIffInl]
       refine ⟨?_, ?_⟩
       · exact S.1.zero_mem
       · simp
@@ -80,10 +80,10 @@ theorem grpOverBound_19 {A : ArithmeticGaussianGeometry} (P : Nat.Primes) {ι κ
     simp only [intMatrixCast, Matrix.map_apply, Matrix.zero_apply, Matrix.smul_apply, smul_eq_mul]
     rw [Int.cast_mul, Int.cast_natCast, CharP.cast_eq_zero, zero_mul]
   have hZImpl : (A.red P S₂).map (intMatrixCast (AlgebraicClosureZMod P) u) = (A.red P S).map (intMatrixCast (AlgebraicClosureZMod P) t) := by
-    rw [hS₂, A.red_directSum, ArithmeticGaussianGeometry.redEqTop, hu, matrixIdentity_406, hMatrixIdentity_56, SubmoduleSystem.Sub.directSumSubmodulesIdentity,
+    rw [hS₂, A.red_directSum, ArithmeticGaussianGeometry.redEqTop, hu, matrixIdentity_406, hMatrixIdentity_56, SubmoduleSystem.Sub.directSumIdentity,
       SubmoduleSystem.Sub.matrixEqBot, sup_bot_eq]
   have hGrpOverIdentity_14 : (A.realize P S₂).map u = (A.realize P S).map t ⊔ T.scale 1 (T.o.pow κ) := by
-    rw [hS₂, A.realize_directSum, ArithmeticGaussianGeometry.subIdentity_2, hu, SubmoduleSystem.Sub.directSumSubmodulesIdentity, matrixIdentity_1083]
+    rw [hS₂, A.realize_directSum, ArithmeticGaussianGeometry.subIdentity_2, hu, SubmoduleSystem.Sub.directSumIdentity, matrixIdentity_1083]
   have key := (A.map_red_le_and_rel_le P u S₂).2
   rw [himgImpl, ArithmeticGaussianGeometry.redEqTop, ArithmeticGaussianGeometry.subIdentity_2, hZImpl, hGrpOverIdentity_14] at key
   set Y := (A.realize P S).map t with hAlgebraMapEqAeval
@@ -111,16 +111,16 @@ theorem grpOverBound_19 {A : ArithmeticGaussianGeometry} (P : Nat.Primes) {ι κ
     exact (ENNReal.add_le_add_iff_left hb).1 h
   exact ENNReal.toReal_mono (FiniteMassSubmoduleSystem.relDistinct _ _) hle
 
-theorem comapSubmoduleBound_11 {A : ArithmeticGaussianGeometry} (P : Nat.Primes) {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι]
+theorem comapBound_11 {A : ArithmeticGaussianGeometry} (P : Nat.Primes) {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι]
     [DecidableEq κ] (t : Matrix κ ι ℤ) :
     (A.pl P).T.scale 1 ((A.pl P).T.o.pow ι) ≤ ((A.pl P).T.scale 1 ((A.pl P).T.o.pow κ)).comap t := by
-  rw [matrixIdentity_1083, matrixIdentity_1083, ← SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.hIdentity]
+  rw [matrixIdentity_1083, matrixIdentity_1083, ← SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.hIdentity]
   have hc : t * (((P : ℕ) : ℤ) • (1 : Matrix ι ι ℤ)) = (((P : ℕ) : ℤ) • (1 : Matrix κ κ ℤ)) * t := by
     rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, Matrix.one_mul]
   rw [hc, ← SubmoduleSystem.Sub.hIdentity]
   exact SubmoduleSystem.Sub.monoIdentity _ (SubalgebraIsFractionRingCondition.monoIdentityLe t le_rfl)
 
-theorem comapSubmoduleIdentity_95 {T : ClosedSubmoduleSystem} {ι κ : Type} [Fintype ι] [Fintype κ] {X : T.Sub ι} (hX : T.IsPure X)
+theorem comapIdentity_95 {T : ClosedSubmoduleSystem} {ι κ : Type} [Fintype ι] [Fintype κ] {X : T.Sub ι} (hX : T.IsPure X)
     (t : Matrix κ ι ℤ) (hπ : T.scale 1 (T.o.pow ι) ≤ (T.scale 1 (T.o.pow κ)).comap t) :
     T.localRank X = T.localRank (X.map t) + T.localRank (X ⊓ (T.scale 1 (T.o.pow κ)).comap t) := by
   set resInProof_36 := T.scale 1 (T.o.pow ι) with hValueEqZero_34
@@ -161,7 +161,7 @@ theorem grpOverBound_21 {A : ArithmeticGaussianGeometry} (P : Nat.Primes) {ι κ
     rw [SubmoduleSystem.Sub.specIffTop]
     refine ⟨Sum.elim x y, ?_, ?_⟩
     · have hm1 : Sum.elim x y ∈ ((A.realize P S).directSum (T.o.pow κ)).1 := by
-        rw [SubmoduleSystem.Sub.directSumSubmodulesIffInl]
+        rw [SubmoduleSystem.Sub.directSumIffInl]
         exact ⟨hAddLeX, hy⟩
       have hm2Impl : Sum.elim x y ∈ (SubmoduleSystem.Sub.comap u' (⊥ : T.Sub κ)).1 := by
         rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_6]
@@ -184,7 +184,7 @@ theorem grpOverBound_21 {A : ArithmeticGaussianGeometry} (P : Nat.Primes) {ι κ
     have hz1Impl : z ∈ ((A.red P S).directSum ⊤).1 := SubmoduleSystem.Sub.iffIffConst.1 inf_le_left hz
     have hz2 : z ∈ (SubmoduleSystem.Sub.comap (intMatrixCast (AlgebraicClosureZMod P) u') ⊥).1 := SubmoduleSystem.Sub.iffIffConst.1 inf_le_right hz
     rw [SubmoduleSystem.Sub.subMatrixEq]
-    rw [SubmoduleSystem.Sub.directSumSubmodulesIffInl] at hz1Impl
+    rw [SubmoduleSystem.Sub.directSumIffInl] at hz1Impl
     rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, matrixIdentity_406, arithmeticActionIdentity_6] at hz2
     have hpr : arithmeticAction (A.res P).M.W (intMatrixCast (AlgebraicClosureZMod P) (projLeftMatrix ι κ)) z = fun i => z (.inl i) := by
       rw [matrixIdentity_379, arithmeticActionIdentity_19]
@@ -208,7 +208,7 @@ theorem resRed {A : ArithmeticGaussianGeometry} (P : Nat.Primes) {ι κ : Type} 
     FiniteMassSubmoduleSystem.rank (M := (A.res P).M) ((A.red P S).map (intMatrixCast _ t)) = (A.pl P).T.localRank ((A.realize P S).map t) := by
   apply le_antisymm
   · have hsplit := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (M := (A.res P).M) (intMatrixCast (AlgebraicClosureZMod P) t) (A.red P S)
-    have hrk := comapSubmoduleIdentity_95 (A.isPure_and_localRank_eq_rank P S).1 t (comapSubmoduleBound_11 P t)
+    have hrk := comapIdentity_95 (A.isPure_and_localRank_eq_rank P S).1 t (comapBound_11 P t)
     have hk := grpOverBound_21 P t S
     have hlg : FiniteMassSubmoduleSystem.rank (M := (A.res P).M) (A.red P S) = (A.pl P).T.localRank (A.realize P S) := by
       rw [A.rank_red, (A.isPure_and_localRank_eq_rank P S).2]

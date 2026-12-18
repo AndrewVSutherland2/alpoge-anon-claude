@@ -199,7 +199,7 @@ theorem posFintypeCardLeFinrank : YUConditionCondition := by
     obtain ⟨β, hβ⟩ := (leAddOfNonnegLeft D).1
     simpa using hβ.1.fintype_card_le_finrank
   have hr' : r' ≤ Δ * M ^ D.n ^ 2 * (k + 1) ^ existsFderivContDiff D := hE.dim M k r' (fun i y => u y i) hM hu hli
-  have constantHImpl : ∀ j, D.subringInProof_4 M k' (g · j) := fun j => (hg j).1
+  have argumentInProof_140 : ∀ j, D.subringInProof_4 M k' (g · j) := fun j => (hg j).1
   choose aaImpl haaImpl using fun j => (hg j).2
   let H : MatrixMvPolynomialCondition D.n ℝ → Fin n → ℂ := fun y j => aaImpl j ⬝ᵥ u y
   have hunitInProof_7 : ∀ j, D.subringInProof_4 M k (H · j) := fun j => subringGt_19 hu (aaImpl j)
@@ -289,7 +289,7 @@ theorem posFintypeCardLeFinrank : YUConditionCondition := by
   have hXEqCore : ∀ y ∈ D.X, ∀ i j, g y i * V v y j - g y j * V v y i = 0 := by
     intro y hy i j
     have hF : D.subringInProof_4 M (k' + k) (fun y => g y i * V v y j - g y j * V v y i) :=
-      subringGtSub_3 (subringGtMul_3 (constantHImpl i) (coreInProof_97 j)) (subringGtMul_3 (constantHImpl j) (coreInProof_97 i))
+      subringGtSub_3 (subringGtMul_3 (argumentInProof_140 i) (coreInProof_97 j)) (subringGtMul_3 (argumentInProof_140 j) (coreInProof_97 i))
     exact hS.2 (k' + k) (by omega) _ hF (fun y hy => hSeq y hy i j) y hy
   obtain ⟨y₁, hy₁, hg₁⟩ := hgne
   obtain ⟨l₁, hl₁⟩ : ∃ l, g y₁ l ≠ 0 := by
@@ -318,7 +318,7 @@ theorem posFintypeCardLeFinrank : YUConditionCondition := by
       · rw [mulRightInProof y hy hgy]; ring
     have hCastRingHomNeMapZero : D.OpensDifferentiableAtToMulData (fun y => 1 + m y) := addGt_57 D (differentiableOnConstGt_2 D 1)
       (subGt_21 D (mulGt_63 D (hunitInProof_7 i).1.1 (coreInProof_97 j).1.1) (mulGt_63 D (hunitInProof_7 j).1.1 (coreInProof_97 i).1.1))
-    rcases hE.addBoundCanonicalHeights k' (g · l₁) (g · l₁) (fun y => 1 + m y) (constantHImpl l₁) (constantHImpl l₁) hCastRingHomNeMapZero hmgImpl with h0 | hc
+    rcases hE.addBoundCanonicalHeights k' (g · l₁) (g · l₁) (fun y => 1 + m y) (argumentInProof_140 l₁) (argumentInProof_140 l₁) hCastRingHomNeMapZero hmgImpl with h0 | hc
     · exact absurd (h0 y₁ hy₁) hl₁
     · intro y hy
       have e1 : 1 + m y = 1 + m D.y₀ := hc y hy

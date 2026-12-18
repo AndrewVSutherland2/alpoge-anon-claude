@@ -2,7 +2,7 @@ import Mathlib
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.IsDedekindDomainIffIsDiscreteTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.IsDedekindDomainIffIsDiscreteTheory
 
 variable {L A : Type} [Field L] [CommRing A] [IsDomain A] [Algebra L A]
 
@@ -144,4 +144,4 @@ theorem evalEvalLeNatDegree (x : A) (a : ℕ) [Module.Finite L (A ⧸ Ideal.span
   rw [Set.encard_eq_coe_toFinset_card, Set.toFinset_card]
   exact_mod_cast hcard.trans h
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.IsDedekindDomainIffIsDiscreteTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.IsDedekindDomainIffIsDiscreteTheory

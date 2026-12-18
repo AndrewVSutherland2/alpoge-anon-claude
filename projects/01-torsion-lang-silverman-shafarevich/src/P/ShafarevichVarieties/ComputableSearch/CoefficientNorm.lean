@@ -13,10 +13,10 @@ open SmoothHypersurfaces.EffectiveFormImpl (ValCondition AlgImpl LeadInlCarrier 
 
 def TendstoFilterCondition {p c : ℕ} (b m : ℕ) (τ : Fin p → ℂ) (u : Fin c → Fin p → ℂ) (f : ℂ) (v : Fin c → Fin p → Fin p → ℂ) : Prop :=
   (∀ j, arithmeticEqMvPolynomial (u j) (v j) ≠ 0 ∧ ∀ i, SubmonoidMatrixSubmoduleIdealData b τ (u j i) fun a => v j a i) ∧ MvPolynomialSubmoduleSubgroupData b (fun _ : Unit => (0 : ℂ)) (fun j => factorialBound (arithmeticEqMvPolynomial (u j) (v j) ^ m / f) τ (u j) 1) fun _ _ => 0
-def coefficientNormImpl {ι : Type} [Fintype ι] {p c : ℕ} (E b n m : ℕ) (y : ι → ℂ) (τ : Fin p → ℂ) (u : Fin c → Fin p → ℂ) (f : ℂ) : Prop :=
+def WitnessExpressibleIn {ι : Type} [Fintype ι] {p c : ℕ} (E b n m : ℕ) (y : ι → ℂ) (τ : Fin p → ℂ) (u : Fin c → Fin p → ℂ) (f : ℂ) : Prop :=
   IsOpenIsConnectedCondition E b m τ u f ∧ ValCondition n y f ∧ ∀ i, ValCondition n y (τ i) ∧ ∀ j, ValCondition n y (u j i)
 theorem coefficientNormIffAddSubgroup {ι : Type} [Fintype ι] (E b n : ℕ) (y : ι → ℂ) :
-    (∃ m ≤ b, ∃ p ≤ b, ∃ c ≤ b, ∃ (τ : Fin p → ℂ) (u : Fin c → Fin p → ℂ) (f : ℂ), coefficientNormImpl E b n m y τ u f) ↔ addSubgroupInProof E b n y :=
+    (∃ m ≤ b, ∃ p ≤ b, ∃ c ≤ b, ∃ (τ : Fin p → ℂ) (u : Fin c → Fin p → ℂ) (f : ℂ), WitnessExpressibleIn E b n m y τ u f) ↔ addSubgroupInProof E b n y :=
   ⟨fun ⟨m, _, p, _, c, _, h⟩ => ⟨m, p, c, h⟩, fun ⟨m, p, c, τ, u, f, h⟩ => ⟨m, h.1.2.2.2.1, p, h.1.2.1, c, h.1.2.2.1, τ, u, f, h⟩⟩
 
 variable {Γ : EncArrTopEncData} {ι κ : Γ.α → Type} [∀ a, subalgebraEnd_2 (ι a)] [∀ a, subalgebraEnd_2 (κ a)] {E b n m p c : Γ.α → ℕ} {f g : Γ.α → ℂ} (K : EffectiveDefinability.subalgebraInProof_5.SchemeBranchSmoothCurveIntegralData)
@@ -73,7 +73,7 @@ theorem pointSubmoduleGt_2 {x : ∀ a, Fin (c a) → Fin (p a) × Fin (p a) → 
       have p₁ := idealSpan_4 K μ yp
       have u₁ := unfoldMatrixGtGt K (unfoldMatrixGtGt_2 K μ hu) hj
       have x₁ := unfoldMatrixGtGt K (unfoldMatrixGtGt_2 K μ hx) hj
-      have b1Impl := nonnegativeInProof K (tendstoGtAtTop_2 K (matrixGt_9 K μ J hj))
+      have b1Impl := definable_not K (tendstoGtAtTop_2 K (matrixGt_9 K μ J hj))
       have b2Impl : MatrixPderivGtNotAndCases Δ fun z => ∀ i, SubmonoidMatrixSubmoduleIdealData (b (σ z)) (τ (σ z)) (u (σ z) (j z) i) fun l => x (σ z) (j z) (l, i) :=
         natNonnegativeGt K p₁ (Φ := fun z i => SubmonoidMatrixSubmoduleIdealData (b (σ z)) (τ (σ z)) (u (σ z) (j z) i) fun l => x (σ z) (j z) (l, i)) fun Θ θ μ' i hi => by
           have M := renameEqCoeff K μ μ'
@@ -108,7 +108,7 @@ theorem pointSubmoduleGt_2 {x : ∀ a, Fin (c a) → Fin (p a) × Fin (p a) → 
 theorem pointSubmoduleNonnegativeGt (hE : PrimrecPredEncCondition Γ E) : MatrixPderivGtNotAndCases Γ fun a => IsOpenIsConnectedCondition (E a) (b a) (m a) (τ a) (u a) (f a) := by
   have yp := smoothHypersurfacesEffectiveFormGt K hp
   have pointSubmodule_2 := smoothHypersurfacesEffectiveFormGt K hc
-  have a1 : MatrixPderivGtNotAndCases Γ fun a => ∀ i, τ a i ≠ 0 := natNonnegativeGt K yp (Φ := fun a i => τ a i ≠ 0) fun Δ σ μ i hi => (nonnegativeInProof K (tendstoGtAtTop_2 K (matrixGt_9 K μ hτ hi)) :)
+  have a1 : MatrixPderivGtNotAndCases Γ fun a => ∀ i, τ a i ≠ 0 := natNonnegativeGt K yp (Φ := fun a i => τ a i ≠ 0) fun Δ σ μ i hi => (definable_not K (tendstoGtAtTop_2 K (matrixGt_9 K μ hτ hi)) :)
   have a2 : MatrixPderivGtNotAndCases Γ fun a => ∃ v, TendstoFilterCondition (b a) (m a) (τ a) (u a) (f a) v := by
     refine continuousAtGt (injectiveIdentity_4 K (smoothHypersurfacesEffectiveFormGt_3 K yp yp) pointSubmodule_2 (Φ := fun a x => TendstoFilterCondition (b a) (m a) (τ a) (u a) (f a) fun j l i => x j (l, i)) fun Δ σ μ x hx => ?_)
       fun _ => ⟨fun ⟨_, h⟩ => ⟨_, h⟩, fun ⟨v, h⟩ => ⟨fun j q => v j q.1 q.2, h⟩⟩
@@ -121,10 +121,10 @@ theorem pointSubmoduleNonnegativeGt (hE : PrimrecPredEncCondition Γ E) : Matrix
     have f₁ := matrixGtEval K μ hf
     have a := pointSubmoduleGt_2 K b₁ m₁ p₁ c₁ τ₁ u₁ f₁ hx
     exact a
-  have a := analyticAtGtPolynomial K (succLeIffNumGtLt K hp) (analyticAtGtPolynomial K (le K hp hb) (analyticAtGtPolynomial K (le K hc hb) (analyticAtGtPolynomial K (le K hm hb) (analyticAtGtPolynomial K (nonnegativeSubmoduleGtGt K yp hE hτ) (analyticAtGtPolynomial K (nonnegativeInProof K (tendstoGtAtTop_2 K hf)) (analyticAtGtPolynomial K a1 a2))))))
+  have a := analyticAtGtPolynomial K (succLeIffNumGtLt K hp) (analyticAtGtPolynomial K (le K hp hb) (analyticAtGtPolynomial K (le K hc hb) (analyticAtGtPolynomial K (le K hm hb) (analyticAtGtPolynomial K (nonnegativeSubmoduleGtGt K yp hE hτ) (analyticAtGtPolynomial K (definable_not K (tendstoGtAtTop_2 K hf)) (analyticAtGtPolynomial K a1 a2))))))
   exact a
 theorem coefficientNormGt [∀ a, Fintype (ι a)] (t : PrimrecPrimrecRelCondition Γ ι) (hE : PrimrecPredEncCondition Γ E) (hn : PrimrecPredEncCondition Γ n) {y : ∀ a, ι a → ℂ} (hy : MatrixMvPolynomialCondition Γ y) :
-    MatrixPderivGtNotAndCases Γ fun a => coefficientNormImpl (E a) (b a) (n a) (m a) (y a) (τ a) (u a) (f a) := by
+    MatrixPderivGtNotAndCases Γ fun a => WitnessExpressibleIn (E a) (b a) (n a) (m a) (y a) (τ a) (u a) (f a) := by
   have yp := smoothHypersurfacesEffectiveFormGt K hp
   have hMulEqZero_12 := smoothHypersurfacesEffectiveFormGt_3 K (smoothHypersurfacesEffectiveFormGt K hc) yp
   have a1 := pointSubmoduleNonnegativeGt K hb hm hp hc hτ hu hf hE
@@ -169,4 +169,4 @@ theorem addSubgroupGt_2 [∀ a, Fintype (ι a)] (t : PrimrecPrimrecRelCondition 
   exact a
 end UniformPoints.NatPairUnusedSectionVarsTheory
 
-theorem UniformPoints.NatPairUnusedSectionVarsTheory.uniformPoints_40 (evalEqPow : EffectiveDefinability.subalgebraInProof_5.SchemeBranchSmoothCurveIntegralData) : UniformPoints.GeneralPositionLangCondition := fun _ _ _ _ t _ _ _ _ hE hb hn hy => UniformPoints.NatPairUnusedSectionVarsTheory.addSubgroupGt_2 evalEqPow t hE hb hn hy
+theorem UniformPoints.NatPairUnusedSectionVarsTheory.uniformPoints_40 (evalEqPow : EffectiveDefinability.subalgebraInProof_5.SchemeBranchSmoothCurveIntegralData) : UniformPoints.CertificateExistsDefinable := fun _ _ _ _ t _ _ _ _ hE hb hn hy => UniformPoints.NatPairUnusedSectionVarsTheory.addSubgroupGt_2 evalEqPow t hE hb hn hy

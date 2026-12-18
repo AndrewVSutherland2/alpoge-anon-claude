@@ -2,7 +2,7 @@ import P.DiophantineApplications.WronskianRatioBounds.Term3
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 section
 variable {F : Type} [Field F] (v : Valuation F Γ)

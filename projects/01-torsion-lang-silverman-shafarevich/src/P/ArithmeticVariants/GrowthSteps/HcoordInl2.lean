@@ -99,7 +99,7 @@ end NumberFieldRelativeInequalityAt_5
 namespace InverseInverseMulCancelRightTheory
 open NumberFieldRelativeInequalityAt_5
 
-theorem hcoordInl_2 : NumberFieldRelativeInequalityAt_5 := by
+theorem hcoordInl_2 : NumberFieldEtalePointTangentFrames_5 := by
   intro σ _ _ r 𝓛 x V A γ _ 𝒮 c j ϑ hcj isIntegralInProof_181 hreg hcoord hyp i l
   classical
   set t : Fin 𝓛.s → ℚ := fun i => x (.inl (𝓛.e i))

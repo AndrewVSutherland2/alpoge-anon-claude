@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix Complex SiegelModularVarieties
-open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition ArtinLSeriesCarrier NumberFieldSubCondition submoduleField subInProof_28)
+open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition HasSliceWitness NumberFieldSubCondition submoduleField subInProof_28)
 open OptimalSubvarieties.ThetaValueBounds (SubmoduleMatrixCondition valuationLePow Ext PolynomialMonicCondition OnePointCenterInvariantCondition SubmoduleSubmonoidMatrixCondition NumberFieldFiniteDimensional MatrixSubmoduleMatrixCondition)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g g₀ g₁ r : ℕ}
@@ -74,7 +74,7 @@ def subringMvPowerSeries : Prop := ∀ g₀ g₁ r, (∀ T₀ ∈ detEqUniv g₀
 def SubmoduleSpanCondition_37 : Prop := ∀ g r (T : Pt (g + r)) 𝔨 B L, ConstVarSaturationData 𝔨 B L → OptimalSubvarieties.SubSubmoduleCondition (mk false 𝔨 B L) T →
   L ≤ Submodule.span ℚ {S | ∃ b ∈ B, ∃ b' ∈ B, S = bkImpl b b'} → (∀ b ∈ B, analyticAtIdentity 0 0 b 0 ∈ lieInProof_2 (subInProof_28 r) T) →
   SiegelModularVarieties.submoduleSubmodule 𝔨 (rankLeMinpoly T) ⊆ SiegelModularVarieties.submoduleSubmodule (SiegelModularVarieties.subDep (rankLeMinpoly T)) (rankLeMinpoly T) → OptimalSubvarieties.submoduleSubmodule (mk false 𝔨 B L) T ⊆ OptimalSubvarieties.submoduleSubmodule (OptimalSubvarieties.subDep T) T
-def modularFormCard : Prop := ∀ g r, ∃ c : ℕ, ∀ X : ℝ, ∀ T ∈ detEqUniv g r, ArtinLSeriesCarrier X T → ∃ (g₀ g₁ Y : ℕ) (h : g = g₀ + g₁), 0 < g₁ ∧
+def modularFormCard : Prop := ∀ g r, ∃ c : ℕ, ∀ X : ℝ, ∀ T ∈ detEqUniv g r, HasSliceWitness X T → ∃ (g₀ g₁ Y : ℕ) (h : g = g₀ + g₁), 0 < g₁ ∧
   (Y : ℝ) ≤ (X + 2) ^ c ∧ MorGtSubmoduleMatrixCondition Y (h ▸ T : Pt ((g₀ + g₁) + r))
 def SubmoduleCondition_56 : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ r (T : Pt (g + r)) k σ, polynomialInProof_3 M T k → ThetaValueBounds.subgroupRingAut k σ → ∃ u, SrcTgtPureClsData σ T T u
 def NumberFieldCondition_11 : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ r, ∃ c : ℕ, ∀ (T : Pt (g + r)) k α D, polynomialInProof_3 M T k → mapMatrixIdentity_2 α → MvPolynomialIsHomogeneousCondition_2 D α → ∃ k', k ≤ k' ∧

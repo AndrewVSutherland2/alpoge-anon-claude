@@ -1,4 +1,4 @@
-import P.MixedShimuraVarieties.MixedLieSubalgebras.StarIdentity
+import P.MixedShimuraVarieties.MixedLieSubalgebras.LieDomain
 import P.MixedShimuraVarieties.MixedLieSubalgebras.ContainsSpecialLinearPolynomial
 import P.MixedShimuraVarieties.CutOutByForms.PtrHp
 import P.MixedShimuraVarieties.MixedLieSubalgebras.CanonicalHeights
@@ -11,7 +11,7 @@ open SiegelOptimalBounds (E Le)
 open MixedSiegelBounds.S (ad evalGtIdentity evalIdentity_4 finrankEqSubmodule)
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower
 
-theorem topEqLam {Q n n' n'' M i x r w e c K z N B : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl Q) (hn : n ≤ Q) (h1 : n' ≤ Q) (h2 : n'' ≤ Q) (hM : M ≤ Q) (hi : i ≤ Q)
+theorem topEqLam {Q n n' n'' M i x r w e c K z N B : ℕ} (hR : SiegelOptimalBounds.IsLarge Q) (hn : n ≤ Q) (h1 : n' ≤ Q) (h2 : n'' ≤ Q) (hM : M ≤ Q) (hi : i ≤ Q)
     (hr : r ≤ Q) (hx : x ≤ r * r + 1) (he : e ≤ Q) (hc : c ≤ Q) (hK : K ≤ Q) (hz : z ≤ i.factorial * (4 * M) ^ (x * i) * (M ^ n') ^ n')
     (hw : w ≤ Q * Q) (hB : B ≤ (N + 2) ^ ((2 + e) * ((n + n) * (n + n) * ((n + n) * (n + n))) + (2 * c + 2) * (n'' * n''))) :
     z * B + 1 ≤ (N + 2) ^ E 1 Q ∧ (w + 1) * (K * (i ^ x * (z * B))) + 1 ≤ (N + 2) ^ E 1 Q := by
@@ -42,7 +42,7 @@ theorem finsuppEqAdd_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCan
   dsimp only at finiteTypeEqSpec f1 f2 s1 s3Impl
   have hg := (idealIdentity g M addLePow_2).good
   obtain ⟨m1, prodEqMul⟩ := (idealIdentity g M addLePow_2).pure.1.1.le
-  have hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R := s1.1
+  have hR : SiegelOptimalBounds.IsLarge R := s1.1
   have intermediateFieldFrame : 65536 ≤ R := hR
   have g1 : g ≤ R := (Nat.le_add_right _ _).trans finiteTypeEqSpec.2
   have r1 : r ≤ R := (Nat.le_add_left _ _).trans finiteTypeEqSpec.2

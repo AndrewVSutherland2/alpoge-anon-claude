@@ -48,7 +48,7 @@ theorem arithmeticSubIff_4 (n : ℕ) (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in sub
     ∃ E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n), FilterPrimesPrimesCondition s E (lieLeNorm (coordVar (s.logHeightLeFinrank_2 n C₀ k) l)) := by
   filter_upwards [coordBound n h₀, MatrixPosCardBitsData.hat] with s elimSym_2 hat k l hk using hat (elimSym_2 k l hk)
 theorem oneBound_15 (n : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p}
-    (T : TowerConstantsImpl W n s.lam s.subringMembership), ∀ j ≤ n, ∀ E, IsUniformLocal E → radius (T.G j E) ≤ 1 := by
+    (T : DigitLevelRules W n s.lam s.subringMembership), ∀ j ≤ n, ∀ E, IsUniformLocal E → radius (T.G j E) ≤ 1 := by
   filter_upwards [subIff_6, powBoundInProof_19 n 0 0] with s hs hn p _ _ W T j hj E hE
   rw [← sq_le_one_iff₀ (valueNonneg _), (T.hPowEqMul j hj E hE).1]
   have hj' : (j : ℝ) ≤ n := by exact_mod_cast hj

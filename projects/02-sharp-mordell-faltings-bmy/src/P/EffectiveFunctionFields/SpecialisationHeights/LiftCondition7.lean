@@ -41,9 +41,9 @@ private theorem basisInProof_10 {n : ℕ} {X : submoduleInProof_4 n} {F E : Type
   obtain ⟨hn, -, r, w, ⟨hr, hw⟩, hgen, -⟩ := hz
   exact ⟨X.basis.1, hn.trans h, r, hr.trans h, w, fun l => algOfSize h (hw l), hgen⟩
 
-private theorem abcStatementRelativeInequalityAt_2 {n : ℕ} {X : submoduleInProof_4 n} {E : Type} [Field E] [NumberField E]
+private theorem integralWitness_size_mono {n : ℕ} {X : submoduleInProof_4 n} {E : Type} [Field E] [NumberField E]
     {P : ∀ {r : ℕ}, (Fin r → X.K) → ℕ → X.K → Prop} {val : X.K → E} {w : Place E} {s s' m : ℕ} {b : X.K}
-    (h : s ≤ s') (hb : X.RelativeInequalityAt P val w s m b) : X.RelativeInequalityAt P val w s' m b := by
+    (h : s ≤ s') (hb : X.HasIntegralWitnessAt P val w s m b) : X.HasIntegralWitnessAt P val w s' m b := by
   obtain ⟨hb0Impl, hbs, r, t, ht, htwImpl, hP⟩ := hb
   exact ⟨hb0Impl, algOfSize h hbs, r, t, famInProof_5 h ht, htwImpl, hP⟩
 
@@ -51,7 +51,7 @@ private theorem hbFam {n : ℕ} {X : submoduleInProof_4 n} {F E : Type} [Field F
     {z : FieldPointAbsoluteValueStrictData X.K E} {v : FinitePlace E} {s s' m : ℕ} {b : X.K} (h : s ≤ s') (hb : X.ElimIntDegreeCondition z F v s m b) :
     X.ElimIntDegreeCondition z F v s' m b := by
   obtain ⟨Y, ι, r, w, b', hι, hw, hgen, hValuationIff, hb', hat⟩ := hb
-  exact ⟨Y, ι, r, w, b', hι, famInProof_5 h hw, hgen, hValuationIff, hb', abcStatementRelativeInequalityAt_2 h hat⟩
+  exact ⟨Y, ι, r, w, b', hι, famInProof_5 h hw, hgen, hValuationIff, hb', integralWitness_size_mono h hat⟩
 
 private theorem algOfSize_75 (hM : SubmoduleENNRealCondition) {n : ℕ} {X : submoduleInProof_4 n} {F E : Type} [Field F] [Field E]
     [NumberField E] [Algebra F E] {z : FieldPointAbsoluteValueStrictData X.K E} {v : FinitePlace E} {s m : ℕ} {b : X.K}
@@ -182,10 +182,10 @@ theorem liftCondition_173 : LiftCondition_207 := by
       (fun l => (hcP w).2 _ (algOfSize (by omega) (algOfSizeGtAlgebraMap_3 X l)))
   have hmpos : (0 : ℝ) < m := by exact_mod_cast hm0
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm0
-  have differentiableOnEqExp : ∀ w, X.RelativeInequalityAt X.ValuationSubringAlgebraMapCondition_2 z.val w s m (b w) → cc w = w.normFinrank →
+  have differentiableOnEqExp : ∀ w, X.HasIntegralWitnessAt X.ValuationSubringAlgebraMapCondition_2 z.val w s m (b w) → cc w = w.normFinrank →
       ∃ u, X.OrthonormalCondition s₃ u ∧ ℓ w ≤ X.logNormInProof z w u + log (w.bound (factorial s₃)) := by
     intro w hw algebraMapInProof_149
-    obtain ⟨u, hu, hle⟩ := (analyticAtInProof_74 s₂ n m X (b w) E z w hSubmoduleIdentity_33 (by omega) hz₂).1 (abcStatementRelativeInequalityAt_2 (by omega) hw)
+    obtain ⟨u, hu, hle⟩ := (analyticAtInProof_74 s₂ n m X (b w) E z w hSubmoduleIdentity_33 (by omega) hz₂).1 (integralWitness_size_mono (by omega) hw)
     refine ⟨u, hu, ?_⟩
     have hb0Impl : 0 ≤ log (w.bound (factorial s₃)) := Real.log_nonneg ((hP E).2.1 w _ 1).1
     have hmb : log (w.bound (factorial s₃)) ≤ m * log (w.bound (factorial s₃)) := le_mul_of_one_le_left hb0Impl hm1

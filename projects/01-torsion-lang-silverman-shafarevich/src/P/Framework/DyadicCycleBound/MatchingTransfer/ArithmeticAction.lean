@@ -4,7 +4,7 @@ public import P.Framework.DyadicCycleBound.MatchingTransfer.SlotsIdle
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -76,7 +76,7 @@ structure NameSpanChartKindData (c : J → Option (Bool × Fin τ) → F) (π : 
   idle : ∀ y, c y none ≠ 1 → π y = y
   tag : ∀ y z, c y none = 1 → c z none = 1 → ((∀ i, c y (some (false, i)) = c z (some (true, i))) ↔ z = π y)
 
-lemma NameSpanChartKindData.arithmeticActionImpl {c : J → Option (Bool × Fin τ) → F} (h : NameSpanChartKindData c π) (y) : c (π y) none = 1 ↔ c y none = 1 :=
+lemma NameSpanChartKindData.apply_perm_none_eq_one_iff {c : J → Option (Bool × Fin τ) → F} (h : NameSpanChartKindData c π) (y) : c (π y) none = 1 ↔ c y none = 1 :=
   not_iff_not.1 ⟨fun t => by rwa [π.injective (h.idle _ t)] at t, fun t => by rwa [h.idle y t]⟩
 
 def cardLeN (u : J → Bool × Fin 3 × Fin k → F) (m : J → Bool × submoduleInProof_75 R w → F) (p : (J × submoduleInProof_25 R) × BtImpl R τ w) : F :=
@@ -110,10 +110,10 @@ lemma elimGtExtend (h : NameSpanChartKindData c π) (C : submoduleMatrix_23 π) 
       fun p => Function.extend e₂ (fun i => C.u k p.1 (p.2, i)) 0 := by
   refine (iffInrExacts (fun p => (cond p.2 (π⁻¹ p.1) (π p.1), !p.2)) ?_).2 (by rintro ⟨y, _ | _⟩ - <;> simp [submoduleMatrix_23.u])
   rintro ⟨y, b⟩ t
-  have t' := (h.arithmeticActionImpl (π⁻¹ y)).1 (by simpa using t)
-  refine ⟨by cases b; exacts [(h.arithmeticActionImpl y).2 t, t'], by cases b <;> simp, fun ⟨z, b'⟩ t₁ => ?_⟩
-  have := h.tag y z t t₁; have := h.tag z y t₁ t; have := h.tag y _ t ((h.arithmeticActionImpl y).2 t)
-  have := h.tag z _ t₁ ((h.arithmeticActionImpl y).2 t); have := h.tag _ y t' t; have := h.tag _ z t' t₁
+  have t' := (h.apply_perm_none_eq_one_iff (π⁻¹ y)).1 (by simpa using t)
+  refine ⟨by cases b; exacts [(h.apply_perm_none_eq_one_iff y).2 t, t'], by cases b <;> simp, fun ⟨z, b'⟩ t₁ => ?_⟩
+  have := h.tag y z t t₁; have := h.tag z y t₁ t; have := h.tag y _ t ((h.apply_perm_none_eq_one_iff y).2 t)
+  have := h.tag z _ t₁ ((h.apply_perm_none_eq_one_iff y).2 t); have := h.tag _ y t' t; have := h.tag _ z t' t₁
   have := π.injective.eq_iff (a := y) (b := z)
   have : π (π⁻¹ y) = y := by simp
   have : π⁻¹ (π z) = z := by simp
@@ -169,4 +169,4 @@ lemma inlIdentity_34 (u : J → Bool × Fin 3 × Fin k → F) (m : J → Bool ×
     cardLeN e₁ e₂ e₃ c u m ((y, .inl b), .inl (.inl true)) = c y none := rfl
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+end ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer

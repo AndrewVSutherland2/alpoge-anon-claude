@@ -29,7 +29,7 @@ theorem cardBound_91 (F : MixedSampleSpace → σ → Γ) (hF : ∀ α, Loc fun 
       simpa using h1.trans h0
     | insert a s ha ih =>
       rw [Finset.sum_insert ha]
-      have hs : Loc fun ω (x : s) => F ω x := Loc.productSubmodules (Z := fun (x : s) ω => F ω x) fun x => hF x
+      have hs : Loc fun ω (x : s) => F ω x := Loc.pi (Z := fun (x : s) ω => F ω x) fun x => hF x
       have hfunImpl : IsDeterminedBy (fun ω (x : (insert a s : Finset σ)) => F ω x)
           (pairVariables (fun ω => F ω a) fun ω (x : s) => F ω x) := by
         intro ω ω' h
@@ -43,7 +43,7 @@ theorem cardBound_91 (F : MixedSampleSpace → σ → Γ) (hF : ∀ α, Loc fun 
         _ ≤ H (fun ω => F ω a) + H (fun ω (x : s) => F ω x) := addBound_24 (hF a) hs
         _ ≤ _ := by linarith
   calc H F ≤ H (fun ω (x : (Finset.univ : Finset σ)) => F ω x) :=
-        logIdentityCardBoundLe (Loc.productSubmodules (Z := fun (x : (Finset.univ : Finset σ)) ω => F ω x) fun x => hF x)
+        logIdentityCardBoundLe (Loc.pi (Z := fun (x : (Finset.univ : Finset σ)) ω => F ω x) fun x => hF x)
           fun ω ω' h => funext fun α => congrFun h ⟨α, Finset.mem_univ α⟩
     _ ≤ _ := key _
 

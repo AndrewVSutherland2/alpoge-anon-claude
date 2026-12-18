@@ -5,7 +5,7 @@ import P.IntegralShimuraModels.AutomorphicGradedModel.SpecIdentity
 set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.CanonicalModels.TransLeTransEqTheory
-open PureShimura PureShimura.Dt PureShimura.L PureShimura.AdelicGaloisAction.SubmoduleSystem Matrix Filter Topology MvPolynomial
+open PureShimura PureShimura.Dt PureShimura.L PureShimura.AdelicGaloisAction.ShimuraDatumOperations Matrix Filter Topology MvPolynomial
 open W (aevalIff_2 DenMatrixCondition matrixInProof_6)
 open InvariantKernel (mvPowerSeries_2 MatrixZModCondition)
 open AutomorphicForms.P (subalgebraInProof_6)
@@ -158,7 +158,7 @@ theorem normBoundInProof_27 (bs : SubringBaseCondition) (singleMembership : Fixe
   have m := (subalgebraInProof_6 D).pow_mem (show f ∈ D.castGtDet from ⟨s.1.1, s.1.2.imp fun _ h => h.imp fun _ h y m => h y (fx y m)⟩) w
   obtain ⟨P, p1, p2, p3Impl⟩ := hA Γ Y (k * j) (f ^ w) l ⟨⟨m.1, m.2.imp fun _ h => h.imp fun _ h y m => h y m.1⟩, fun γ g c y m => by
     rw [Pi.pow_apply, Pi.pow_apply, s.2 γ g c y m, mul_pow, ← pow_mul, mul_comm w]⟩
-  obtain ⟨B, constantZeroImpl, hB⟩ := A.mulVecLin.toContinuousLinearMap.bound
+  obtain ⟨B, argumentInProof_141, hB⟩ := A.mulVecLin.toContinuousLinearMap.bound
   obtain ⟨E, subalgebraInProof_4, hE⟩ : ∃ E, 0 ≤ E ∧ ∀ y ∈ D.X, ‖f y ^ w‖ ≤ E * ‖A *ᵥ θ y‖ ^ (k * j) := ⟨_, by positivity, fun y hy =>
     normLeRange_5 (a := fun m => eval (A *ᵥ θ y) (P.coeff m)) (n := P.natDegree) (by positivity)
       (fun m => Finset.sum_nonneg fun μ (_ : μ ∈ (P.coeff m).support) => norm_nonneg ((P.coeff m).coeff μ))

@@ -2,7 +2,7 @@ module
 public import P.IntegralSubmoduleSystems.IntegralModelReduction.RelGrpOver
 public import P.IntegralSubmoduleSystems.IntegralModelReduction.ValuationLamCondition
 public import P.IntegralSubmoduleSystems.IntegralModelReduction.ConstEqZero
-public import P.IntegralSubmoduleSystems.IntegralModelReduction.FilterGt
+public import P.IntegralSubmoduleSystems.IntegralModelReduction.MatrixEqComap3
 public import P.IntegralSubmoduleSystems.IntegralModelReduction.ValuationIdentityEqZero
 public import P.IntegralSubmoduleSystems.IntegralModelReduction.Matrix2
 public import P.IntegralSubmoduleSystems.IntegralModelReduction.SubgroupEquivProd
@@ -55,7 +55,7 @@ theorem relBound_79 (T : ClosedSubmoduleSystem) {e q : ℕ} (S : T.Sub (Fin e)) 
     · simp only [Finset.inf_empty, SubmoduleSystem.Sub.subEqTop_2, Finset.sum_empty]
       exact le_of_eq (T.rel_eq_zero_of_le le_top)
     · intro a s ha ih
-      rw [Finset.inf_insert, SubmoduleSystem.Sub.comapSubmoduleIdentity_3, Finset.sum_insert ha, SubmoduleSystem.Sub.comapEqV]
+      rw [Finset.inf_insert, SubmoduleSystem.Sub.comapIdentity_3, Finset.sum_insert ha, SubmoduleSystem.Sub.comapEqV]
       set XaImpl := U.comap (selImpl ℤ (fun _ : Unit => a) * subringInProof_10) with hOneStrictBound_4
       set Yb := (s.inf fun i => U.comap (selImpl ℤ fun _ : Unit => i)).comap subringInProof_10 with hYbEqLam
       refine (MeasuredSubmoduleSystem.relBound_2 T.toMeasuredSubmoduleSystem S (S ⊓ XaImpl) (XaImpl ⊓ Yb)).trans ?_
@@ -153,7 +153,7 @@ theorem sumLePadicValNat {ι : O →+* AlgebraicClosureZMod P} {R : FiniteMassSu
   have hZImpl : X ⊓ rulesImpl.comap V ≤ C' := by
     set ZsImpl := X ⊓ rulesImpl.comap V with spaceInProof_38
     have hZC : ZsImpl ∈ B.T.C (Fin q) := B.T.inf_comap_mem_C V X hXC rulesImpl hBC
-    have hZV : ZsImpl.map V ≤ rulesImpl := SubmoduleSystem.Sub.comapSubmoduleIff.2 inf_le_right
+    have hZV : ZsImpl.map V ≤ rulesImpl := SubmoduleSystem.Sub.comapIff.2 inf_le_right
     have hc0 : ((P : ℕ) : ℤ) ^ (q - 1) * ((q - 1).factorial : ℤ) ≠ 0 :=
       mul_ne_zero (pow_ne_zero _ (by exact_mod_cast P.2.ne_zero)) (by exact_mod_cast (Nat.factorial_pos _).ne')
     have algebraMapInProof_149 : padicValInt (P : ℕ) (((P : ℕ) : ℤ) ^ (q - 1) * ((q - 1).factorial : ℤ)) = w := by

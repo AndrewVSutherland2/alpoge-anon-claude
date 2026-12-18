@@ -10,7 +10,7 @@ open AbcStatement
 theorem addBound_116 {h h' x y : ℕ} (hh : h ≤ h') (hx : x ≤ y) : tower h x ≤ tower h' y := by
   obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le hh
   induction i with
-  | zero => exact E.LamIdentityAbcStatementCondition.monotoneTower h hx
+  | zero => exact E.ConstantTowerBounds.monotoneTower h hx
   | succ i ih => exact (ih (Nat.le_add_right _ _)).trans Nat.lt_two_pow_self.le
 
 theorem primrecTower (h : ℕ) : Primrec (tower h) := by
@@ -28,8 +28,8 @@ theorem naturalInequalityAtTower {h x : ℕ} (n : ℕ) (hh : 3 ≤ h) (hx : 12 *
 theorem relativeInequalityAtTower {h c : ℕ} (d t : ℕ) (hh : 2 ≤ h) (hc : 2500 ≤ c) : RelativeInequalityAt d (1 / (t + 1)) (tower h (c * 2 ^ d * (t + 2)) : ℕ) :=
   abcStatementRelativeInequalityAt_2 (explicitRelativeAbc d t) (Nat.cast_le.2 (addBound_116 hh (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ hc))))
 
-theorem leRflNaturalAbcWithCoarseTower : NaturalInequalityAtTowerCondition_2 := fun n => naturalInequalityAtTower n le_rfl (by omega)
-theorem leRflNaturalAbcWithCoarseTower_2 : NaturalInequalityAtTowerCondition := fun n => naturalInequalityAtTower n le_rfl (by omega)
+theorem naturalInequalityAt_tower_three : NaturalInequalityAtTowerCondition_2 := fun n => naturalInequalityAtTower n le_rfl (by omega)
+theorem naturalInequalityAt_tower_three_million : NaturalInequalityAtTowerCondition := fun n => naturalInequalityAtTower n le_rfl (by omega)
 theorem naturalAbcWithCoarseTower_2 : NaturalInequalityAtTowerCondition_3 := fun n => naturalInequalityAtTower n (by norm_num) (by omega)
 theorem abcStatementNaturalAbcWithCoarse : NaturalAbcWithCoarseTower := fun n => naturalInequalityAtTower n (by norm_num) (by omega)
 theorem abcStatementComputableNaturalAbc : ComputableNaturalAbc :=
@@ -40,8 +40,8 @@ theorem logNatCastNonnegLogarithmicRadical : CoprimeLogbCondition_2 := fun a b c
   exact (logarithmicRadicalBound a b c ha hb hab e hc (by linarith)).trans
     (div_le_div₀ (by linarith) (by linarith) (by linarith) (by linarith))
 
-theorem leRflRelativeAbcWithCoarseTower : RelativeInequalityAtTowerCondition := fun d t => relativeInequalityAtTower d t le_rfl (by norm_num)
-theorem relativeAbcWithCoarseTowerPowAdd : RelativeInequalityAtTowerCondition_2 := fun d t => relativeInequalityAtTower d t (by norm_num) (by norm_num)
+theorem relativeInequalityAt_tower_two : RelativeInequalityAtTowerCondition := fun d t => relativeInequalityAtTower d t le_rfl (by norm_num)
+theorem relativeInequalityAt_tower_three : RelativeInequalityAtTowerCondition_2 := fun d t => relativeInequalityAtTower d t (by norm_num) (by norm_num)
 theorem abcStatementRelativeAbcWithCoarse : RelativeAbcWithCoarseTower := fun d t => by
   rw [pow_add, mul_comm (2 ^ d)]
   exact relativeInequalityAtTower d t (by norm_num) (by norm_num)

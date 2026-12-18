@@ -9,7 +9,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones
 
@@ -91,4 +91,4 @@ theorem matrixMatrix_13 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (P : Nat.Pri
     (by rw [matrixEqOne_84, Int.cast_one]; exact isUnit_one) hE hV
   exact key
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory

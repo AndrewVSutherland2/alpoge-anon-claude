@@ -3,7 +3,7 @@ import P.ArithmeticVariants.EtaleCoordinateSystems.SupportCoeff
 import P.ArithmeticVariants.ParameterDependence.MvPolynomialBoundedDegreeCondition13Split
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2
 open MvPolynomial NumberField AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps
 open Arithmetic.SuperellipticCurves.ExplicitInequalitiesImpl.MvPolynomialBoundedDegreeCondition_13 (split boundedDegreeCoeff totalDegreeBound_26 mvPolynomialLeTotalDegree)
 open Fintype (card)
@@ -333,4 +333,4 @@ theorem specMonic_2 : MonotoneConditionCondition_17 := by
   · refine algebraMapEqZero_30 hminImpl _ w (hw.trans_eq ?_) algebraMapInProof_183 k
     rw [(liftInProof_28 W₀).degree_map, liftInProof_31 c hSpec_4]
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2

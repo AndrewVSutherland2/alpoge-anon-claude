@@ -33,8 +33,8 @@ theorem logLeCard_14 : ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
     ∀ (ζ₁ : ∀ α, NeZeroFamZModCellData w sc (q α) (p α + (1 - lam) • g' α)) (ζ₂ : ∀ α, NeZeroFamZModCellData w sc (q' α) (g α))
       (ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (p α + (1 - lam) • g α)),
     (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) → (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₂ α)) → (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-    FamilyOperations.CondSuccCondition (FamilyOperations.push (famZMod_18 lam (1 - lam) (FamImpl.productSubmodules fun α => (ζ₁ α).toFamImpl) (FamImpl.productSubmodules fun α => (ζ₂ α).toFamImpl)))
-      (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (ResidueFamilyEstimates.oneInProof sc 5 * √(Fintype.card σ)) := by
+    FamilyOperations.CondSuccCondition (FamilyOperations.push (famZMod_18 lam (1 - lam) (FamImpl.pi fun α => (ζ₁ α).toFamImpl) (FamImpl.pi fun α => (ζ₂ α).toFamImpl)))
+      (FamImpl.pi fun α => (ζ α).toFamImpl) (ResidueFamilyEstimates.oneInProof sc 5 * √(Fintype.card σ)) := by
   intro w sc grImpl σ _ _ q q' _ _ p g g' top lam hlam hT hAddLeFoldl _ hst topInProof_65 hg hg' hTopIdentity_8 hgg' hp hLamIdentity_19 htop hsup
     hqqImpl hLogLePow_13 ζ₁ ζ₂ ζ hζ₁ hζ₂ hζ
   have hErrBound : 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := Real.rpow_nonneg (le_trans (by positivity) hT.1) _

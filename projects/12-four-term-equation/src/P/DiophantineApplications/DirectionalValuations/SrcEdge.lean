@@ -2,7 +2,7 @@ import P.DiophantineApplications.PadicValuationGraphs.IsCurveFunctionField
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 
 section
 variable {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]

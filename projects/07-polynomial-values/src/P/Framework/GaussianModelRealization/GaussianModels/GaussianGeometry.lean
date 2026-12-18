@@ -73,7 +73,7 @@ theorem subMembership_2 : ⊤ ∈ A.stepSubspaces :=
   ⟨.zero, 0, aevalIffImpMap.zero, by rw [A.valueEqZero_25, L2Filtration.stepEqBot, ite_eq_left le_rfl]⟩
 theorem subMembership_3 : ⊥ ∈ A.stepSubspaces :=
   ⟨.zero, 1, aevalIffImpMap.zero, by rw [A.valueEqZero_25, L2Filtration.stepEqBot, ite_eq_right one_pos.not_ge]⟩
-theorem IsStepGenerated.arithmeticActionImpl {A : GaussianGeometry K} {ι : Type} [Fintype ι] {S : A.M.Sub ι} (h : A.IsStepGenerated S) (g : renamingGroup MixedAlphabetIndex) :
+theorem IsStepGenerated.act_app {A : GaussianGeometry K} {ι : Type} [Fintype ι] {S : A.M.Sub ι} (h : A.IsStepGenerated S) (g : renamingGroup MixedAlphabetIndex) :
     A.IsStepGenerated ((A.act.hom g).app ι S) :=
   (A.act.hom g).matrixNeNatAbs (𝒰 := A.stepSubspaces) (𝒱 := A.stepSubspaces)
     (fun _ ⟨x, a, hx, e⟩ => .gen ⟨_, a, hx.move g.2, e ▸ A.act_step_eq_step_move g x a hx⟩) h
@@ -157,11 +157,11 @@ private theorem IsStepGenerated.existsElimInrSubring {A : GaussianGeometry K} {�
   | map t _ a => exact a.imp fun _ a => .map t a
   | comap t _ a => exact a.imp fun _ a => .comap t a
 private theorem atTopIdentity (prod : IndependentRanksMultiply PartitionPath.IsFinitelySupportedFiltration A.F) {y : A.M.F} (fin : (Set.range y.step).Finite)
-    (uniformMordellCountSharpEqRoot : ∀ a, A.IsStepGenerated (y.step a)) (mean : y.firstMoment = 0) : ∃ g, dist y (A.actFiltration g y) ^ 2 = 2 * radius y ^ 2 := by
+    (argumentInProof_166 : ∀ a, A.IsStepGenerated (y.step a)) (mean : y.firstMoment = 0) : ∃ g, dist y (A.actFiltration g y) ^ 2 = 2 * radius y ^ 2 := by
   choose! J hJImpl using fun (S : A.M.Sub Unit) (hS : A.IsStepGenerated S) => hS.existsElimInrSubring
   obtain ⟨I', g, hd, -, hSetoid_3, hSdiffSubsetIdentity⟩ := KerMkEqBijectiveOfFiniteTheory.disjointEqMove (fin.toFinset.biUnion J)
   have on : ∀ a, A.SubmoduleSystemCondition (fin.toFinset.biUnion J) (y.step a) := fun a =>
-    (hJImpl _ (uniformMordellCountSharpEqRoot a)).mono (Finset.subset_biUnion_of_mem J (fin.mem_toFinset.2 ⟨a, rfl⟩))
+    (hJImpl _ (argumentInProof_166 a)).mono (Finset.subset_biUnion_of_mem J (fin.mem_toFinset.2 ⟨a, rfl⟩))
   have hcovInProof : ∀ a, A.SubmoduleSystemCondition I' ((A.actFiltration g y).step a) := fun a =>
     (A.act.hom g).matrixNeNatAbs (𝒰 := stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration A.F _) (fun _ ⟨x, b, hx, hI, e⟩ =>
       .gen ⟨_, b, hx.move g.2, hI.move hSetoid_3 hSdiffSubsetIdentity, e ▸ A.act_step_eq_step_move g x b hx⟩) (on a)
@@ -179,11 +179,11 @@ theorem valueEqZero_97 (prod : IndependentRanksMultiply PartitionPath.IsFinitely
   have mass : ArithmeticProofFramework.totalRank (A.M.Sub Unit) = 1 := A.mass
   have fix : ∀ g, A.actFiltration g y.shiftByNegFirstMoment = y.shiftByNegFirstMoment := fun g => by rw [L2Filtration.shiftByNegFirstMoment, A.natAbsIdentity_3, h]
   refine iffDistEqZeroDistIdentity.1 (le_antisymm (le_of_forall_pos_le_add fun ε hε => ?_) (valueNonneg _))
-  obtain ⟨z, isOpenMemTarget, fin, uniformMordellCountSharpEqRoot⟩ := Metric.dense_iff.1 (L2Filtration.denseMembership (𝒟 := {S | SubmoduleSystem.GeneratedBy A.stepSubspaces Unit S})
+  obtain ⟨z, isOpenMemTarget, fin, argumentInProof_166⟩ := Metric.dense_iff.1 (L2Filtration.denseMembership (𝒟 := {S | SubmoduleSystem.GeneratedBy A.stepSubspaces Unit S})
     (.top _) (.bot _) (fun _ a _ b => a.sup b) dense) y (ε / 3) (by positivity)
   have valuationIff_2 : dist z.shiftByNegFirstMoment y.shiftByNegFirstMoment ≤ ε / 3 := (L2Filtration.distBound_2 mass z y).trans (Metric.mem_ball.1 isOpenMemTarget).le
   obtain ⟨g, signIdentity⟩ := A.atTopIdentity prod (y := z.shiftByNegFirstMoment) (fin.subset fun _ ⟨_, e⟩ => ⟨_, e⟩)
-    (fun _ => uniformMordellCountSharpEqRoot _) (L2Filtration.valueEqZero_13 mass z)
+    (fun _ => argumentInProof_166 _) (L2Filtration.valueEqZero_13 mass z)
   have close : dist z.shiftByNegFirstMoment (A.actFiltration g z.shiftByNegFirstMoment) ≤ 2 * (ε / 3) := by
     have existsMatrixFull : dist (A.actFiltration g z.shiftByNegFirstMoment) y.shiftByNegFirstMoment = dist z.shiftByNegFirstMoment y.shiftByNegFirstMoment := by rw [← (A.isometryInProof_2 g).dist_eq z.shiftByNegFirstMoment, fix]
     linarith [dist_triangle_right z.shiftByNegFirstMoment (A.actFiltration g z.shiftByNegFirstMoment) y.shiftByNegFirstMoment]

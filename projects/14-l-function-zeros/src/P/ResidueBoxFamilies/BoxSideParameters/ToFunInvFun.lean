@@ -25,11 +25,11 @@ theorem hcardSqrtGt {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ σ' :
   have hcard : Real.sqrt (Fintype.card σ') = Real.sqrt (Fintype.card σ) := by
     rw [Fintype.card_congr e]
   have hb : SubmoduleCondition_3 (PiCongrLeftActTheory.boxInProof_23 e q) := FamilyOperations.uniqueApplySymmApply _
-  refine ⟨⟨⟨fun α => S.st.ζ (e α), fun α => S.st.good (e α), comapSubmodule (PiCongrLeftActTheory.boxInProof_23 e q) hb S.st.y,
-    rationalPointComapSubmodule hb S.st.rat, ?_⟩, ?_⟩⟩
+  refine ⟨⟨⟨fun α => S.st.ζ (e α), fun α => S.st.good (e α), comap (PiCongrLeftActTheory.boxInProof_23 e q) hb S.st.y,
+    rationalPointComap hb S.st.rat, ?_⟩, ?_⟩⟩
   · intro X hX
-    have h2 : (FamImpl.productSubmodules fun k : σ => (S.st.ζ (e (e.symm k))).toFamImpl).Y (fun o => PiCongrLeftActTheory.boxInProof_23 e q (X o)) =
-        (FamImpl.productSubmodules fun i : σ' => (S.st.ζ (e i)).toFamImpl).Y X :=
+    have h2 : (FamImpl.pi fun k : σ => (S.st.ζ (e (e.symm k))).toFamImpl).Y (fun o => PiCongrLeftActTheory.boxInProof_23 e q (X o)) =
+        (FamImpl.pi fun i : σ' => (S.st.ζ (e i)).toFamImpl).Y X :=
       PiCongrLeftMapUnivEquivTheory.famIdentity e (fun i => (S.st.ζ (e i)).toFamImpl) X hX
     have hfunImpl : (fun k : σ => (S.st.ζ (e (e.symm k))).toFamImpl) = fun k => (S.st.ζ k).toFamImpl := by
       funext k
@@ -38,7 +38,7 @@ theorem hcardSqrtGt {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ σ' :
     have h1 := S.st.isOpenMemTarget (fun o => PiCongrLeftActTheory.boxInProof_23 e q (X o)) (comapGt hb _ hX)
     rw [hcard]
     calc _ = dist (S.st.y.Y fun o => PiCongrLeftActTheory.boxInProof_23 e q (X o))
-          ((FamImpl.productSubmodules fun k : σ => (S.st.ζ k).toFamImpl).Y fun o => PiCongrLeftActTheory.boxInProof_23 e q (X o)) := by
+          ((FamImpl.pi fun k : σ => (S.st.ζ k).toFamImpl).Y fun o => PiCongrLeftActTheory.boxInProof_23 e q (X o)) := by
           rw [h2]
           try rfl
       _ ≤ _ := h1
@@ -47,14 +47,14 @@ theorem hcardSqrtGt {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ σ' :
       cast (congrArg (fun u => w.AtTopMeasureCondition sc (Q' (e.symm k)) ((MatrixInProof.matrixInProof_42 (g u)).of_applyInProof h η)) (e.apply_symm_apply k))
         (J' (e.symm k))
     have hL := S.abv (fun k => Q' (e.symm k)) (fun k => hQ (e.symm k)) (fun k => differentiableOnEqExp (e.symm k)) J
-    have hL2 := PiCongrLeftActTheory.actComapSubmodule_2 (Equiv.piCongrLeft' (fun α => ZMod (Q' α)) e) (PiCongrLeftActTheory.boxInProof_23 e q)
+    have hL2 := PiCongrLeftActTheory.actComap_2 (Equiv.piCongrLeft' (fun α => ZMod (Q' α)) e) (PiCongrLeftActTheory.boxInProof_23 e q)
       (act' := zMod_2) (fun _ _ => rfl) hL
     rw [← hcard] at hL2
     refine PiCongrLeftActTheory.actInProof_12 (fun A hA => ?_) hL2
     have hfunImpl : (fun k : σ => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl) = fun k => (J' (e.symm k)).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
       funext k
       exact PiCongrLeftActTheory.castIdentity_9 (a := fun u => MatrixInProof.matrixInProof_42 (g u)) (e.apply_symm_apply k) (J' (e.symm k))
-    show (FamImpl.productSubmodules fun k : σ => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
+    show (FamImpl.pi fun k : σ => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
       (fun o => Equiv.piCongrLeft' (fun α => ZMod (Q' α)) e (A o)) = _
     rw [hfunImpl]
     exact PiCongrLeftMapUnivEquivTheory.famIdentity e (fun i => (J' i).toNeZeroSubmoduleZModDigitsData.toFamImpl) A hA
@@ -70,14 +70,14 @@ theorem ofApplyGtFam {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : 
     {D R o ν lo U δ δ₁ S Λ em : ℝ} (I : NeZeroMatrixToNNRealData w sc h η β r Φ q q₁ finiteIndexInProof_18 k₀ D R o ν lo U δ δ₁ S Λ em) :
     ∃ I' : NeZeroMatrixToNNRealData w sc h η β r Φ' q q₁ (fun α => finiteIndexInProof_18 (e α.1, α.2)) k₀ D R o ν lo U δ δ₁ S Λ em,
       ∀ (ζ : ∀ α : Φ × Fin (r + 1), NeZeroFamZModCellData w sc q ((finiteIndexInProof_18 α).of_applyInProof h η)) (e' : ℝ),
-        CondSuccCondition I.y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) e' →
-          CondSuccCondition I'.y (FamImpl.productSubmodules fun α : Φ' × Fin (r + 1) => (ζ (e α.1, α.2)).toFamImpl) e' := by
+        CondSuccCondition I.y (FamImpl.pi fun α => (ζ α).toFamImpl) e' →
+          CondSuccCondition I'.y (FamImpl.pi fun α : Φ' × Fin (r + 1) => (ζ (e α.1, α.2)).toFamImpl) e' := by
   have hcard : Real.sqrt (Fintype.card (Φ' × Fin (r + 1))) = Real.sqrt (Fintype.card (Φ × Fin (r + 1))) := by
     rw [Fintype.card_congr (toFunInvFun_26 e r)]
   have hb : SubmoduleCondition_3 (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q) := FamilyOperations.uniqueApplySymmApply _
   refine ⟨⟨fun α j k => I.hAddBound_3 (e α.1, α.2) j k, fun α j k => I.hLe_24 (e α.1, α.2) j k,
     fun α j k hk => I.hValueEqZero_3 (e α.1, α.2) j k hk, fun α j k hk => I.hSubringIdentityIdentity (e α.1, α.2) j k hk,
-    comapSubmodule (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q) hb I.y, rationalPointComapSubmodule hb I.rat, ?_, ?_, ?_, comapSubmodule_4 hb I.mod,
+    comap (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q) hb I.y, rationalPointComap hb I.rat, ?_, ?_, ?_, comapSubmodule_4 hb I.mod,
     I.hPowLeQ⟩, ?_⟩
   · have h0 : 0 ≤ submoduleInProof_46 I.y := by
       unfold submoduleInProof_46
@@ -94,7 +94,7 @@ theorem ofApplyGtFam {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : 
         ((toFunInvFun_26 e r).apply_symm_apply k)) (J' ((toFunInvFun_26 e r).symm k))
     have hL := I.abv (fun k => Q' ((toFunInvFun_26 e r).symm k)) (fun k => hQ ((toFunInvFun_26 e r).symm k))
       (fun k => differentiableOnEqExp ((toFunInvFun_26 e r).symm k)) J
-    have hL2 := PiCongrLeftActTheory.actComapSubmodule_2 (Equiv.piCongrLeft' (fun α => ZMod (Q' α)) (toFunInvFun_26 e r))
+    have hL2 := PiCongrLeftActTheory.actComap_2 (Equiv.piCongrLeft' (fun α => ZMod (Q' α)) (toFunInvFun_26 e r))
       (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q) (act' := zMod_2) (fun _ _ => rfl) hL
     rw [← hcard] at hL2
     refine PiCongrLeftActTheory.actInProof_12 (fun A hA => ?_) hL2
@@ -102,21 +102,21 @@ theorem ofApplyGtFam {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : 
         fun k => (J' ((toFunInvFun_26 e r).symm k)).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
       funext k
       exact PiCongrLeftActTheory.castIdentity_9 (a := finiteIndexInProof_18) ((toFunInvFun_26 e r).apply_symm_apply k) (J' ((toFunInvFun_26 e r).symm k))
-    show (FamImpl.productSubmodules fun k : Φ × Fin (r + 1) => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
+    show (FamImpl.pi fun k : Φ × Fin (r + 1) => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
       (fun o => Equiv.piCongrLeft' (fun α => ZMod (Q' α)) (toFunInvFun_26 e r) (A o)) = _
     rw [hfunImpl]
     exact PiCongrLeftMapUnivEquivTheory.famIdentity (toFunInvFun_26 e r) (fun i => (J' i).toNeZeroSubmoduleZModDigitsData.toFamImpl) A hA
   · intro hGInProof hG'
     have hU := I.upper (fun k => hGInProof ((toFunInvFun_26 e r).symm k)) (fun k => hG' ((toFunInvFun_26 e r).symm k))
-    have hU2Impl := PiCongrLeftActTheory.actComapSubmodule_2 (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q) (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q₁)
+    have hU2Impl := PiCongrLeftActTheory.actComap_2 (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q) (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q₁)
       (act' := zMod_2) (fun _ _ => rfl) hU
     rw [← hcard] at hU2Impl
     refine PiCongrLeftActTheory.xInProof (fun X hX => ?_) hU2Impl
     exact PiCongrLeftMapUnivEquivTheory.famIdentity (toFunInvFun_26 e r) (fun i => (hGInProof i).toFamImpl) X hX
   · intro ζ e' hN X hX
-    have h2 : (FamImpl.productSubmodules fun k => (ζ ((toFunInvFun_26 e r) ((toFunInvFun_26 e r).symm k))).toFamImpl).Y
+    have h2 : (FamImpl.pi fun k => (ζ ((toFunInvFun_26 e r) ((toFunInvFun_26 e r).symm k))).toFamImpl).Y
         (fun o => PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q (X o)) =
-        (FamImpl.productSubmodules fun i => (ζ (toFunInvFun_26 e r i)).toFamImpl).Y X :=
+        (FamImpl.pi fun i => (ζ (toFunInvFun_26 e r i)).toFamImpl).Y X :=
       PiCongrLeftMapUnivEquivTheory.famIdentity (toFunInvFun_26 e r) (fun i => (ζ (toFunInvFun_26 e r i)).toFamImpl) X hX
     have hfunImpl : (fun k => (ζ ((toFunInvFun_26 e r) ((toFunInvFun_26 e r).symm k))).toFamImpl) =
         fun k => (ζ k).toFamImpl := by
@@ -125,7 +125,7 @@ theorem ofApplyGtFam {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : 
     rw [hfunImpl] at h2
     have h1 := hN (fun o => PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q (X o)) (comapGt hb _ hX)
     calc _ = dist (I.y.Y fun o => PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q (X o))
-          ((FamImpl.productSubmodules fun k => (ζ k).toFamImpl).Y fun o => PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q (X o)) := by
+          ((FamImpl.pi fun k => (ζ k).toFamImpl).Y fun o => PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q (X o)) := by
           rw [h2]
           try rfl
       _ ≤ _ := h1

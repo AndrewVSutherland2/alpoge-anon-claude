@@ -78,7 +78,7 @@ theorem submoduleEqIntegralBound : Submodule.span ℂ (comapIdentity '' (submodu
 theorem integralBoundMembership_6 (σ : valuationSubringArithmeticAction) (m : x ∈ integralBound 𝔱) : S σ x ∈ integralBound 𝔱 :=
   toCMemIntegralBound.2 fun φ => toCMemIntegralBound.1 m (φ.comp σ.toRingHom.toRatAlgHom.toLinearMap)
 section
-variable (b : matrixInProof_3.ContainsSpecialLinearImpl D D.y₀ 𝔱)
+variable (b : matrixInProof_3.IsAdaptedMaximalAbelian D D.y₀ 𝔱)
 include b
 theorem integralBoundEqZero_2 : ∀ x ∈ integralBound 𝔱, ∀ y ∈ integralBound 𝔱, B D.L x y = 0 := fun _ a y m => integralBoundLeLinearMap (W := LinearMap.ker ((B D.L).flip y))
   (fun t k => integralBoundLeLinearMap (W := LinearMap.ker (B D.L (linearMapCompLeft _ t))) (fun u l => (algebraMapMapMulVecEq t u).symm.trans (by

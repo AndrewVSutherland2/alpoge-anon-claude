@@ -11,7 +11,7 @@ namespace hMap_52
 variable {n N d : ℕ} {J : Type} {G₀ G : J → addSubmonoidInProof N} {g g' : FlipCondition N} {x : E N}
 theorem matrixNeZero_16 (h : x ≠ 0) : matrixInProof x x ≠ 0 := fun e => h (dotProduct_star_self_eq_zero.1 e)
 theorem valuationLtOne_3 (x : E N) : continuousLinearMapProj x = (matrixInProof x x)⁻¹ • vecMulVec x (star x) := Matrix.ext fun i j => by simp [continuousLinearMapProj, vecMulVec_apply, div_eq_inv_mul]
-theorem arithmeticActionImpl (h : x ≠ 0) (h' : g *ᵥ x ≠ 0) : (g * continuousLinearMapProj x * gᴴ).trace ≠ 0 ∧ (g * continuousLinearMapProj x * gᴴ).trace⁻¹ • (g * continuousLinearMapProj x * gᴴ) = continuousLinearMapProj (g *ᵥ x) := by
+theorem conj_proj_eq_proj_mulVec (h : x ≠ 0) (h' : g *ᵥ x ≠ 0) : (g * continuousLinearMapProj x * gᴴ).trace ≠ 0 ∧ (g * continuousLinearMapProj x * gᴴ).trace⁻¹ • (g * continuousLinearMapProj x * gᴴ) = continuousLinearMapProj (g *ᵥ x) := by
   rw [valuationLtOne_3 x, valuationLtOne_3, Matrix.mul_smul, Matrix.smul_mul, mul_vecMulVec, vecMulVec_mul, ← star_mulVec, trace_smul, trace_vecMulVec, dotProduct_comm, smul_smul, smul_eq_mul, mul_inv, mul_right_comm,
     inv_mul_cancel₀ (inv_ne_zero (matrixNeZero_16 h)), one_mul]
   exact ⟨mul_ne_zero (inv_ne_zero (matrixNeZero_16 h)) (matrixNeZero_16 h'), rfl⟩
@@ -20,10 +20,10 @@ theorem aevalEquivEqMinpoly {M₀ M : Type} [TopologicalSpace M₀] [Topological
     (c : ∀ x ∈ coneImpl G₀, g *ᵥ x ∈ coneImpl G) : ∃ φ : M₀ → M, Continuous φ ∧ ∀ m, ∀ x ≠ 0, continuousLinearMapProj x = ε₀ m → continuousLinearMapProj (g *ᵥ x) = ε (φ m) := by
   choose x m p using fun m => h₀.2.le ⟨m, rfl⟩
   choose φ q using fun i => h.2.ge ⟨_, c _ (m i), rfl⟩
-  have a := fun i => arithmeticActionImpl (m i).1 (nz e (m i).1)
+  have a := fun i => conj_proj_eq_proj_mulVec (m i).1 (nz e (m i).1)
   simp only [p, ← q] at a
   have k : Continuous fun i => g * ε₀ i * gᴴ := (continuous_const.matrix_mul h₀.1.continuous).matrix_mul continuous_const
-  exact ⟨φ, h.1.continuous_iff.2 (((k.matrix_trace.inv₀ fun i => (a i).1).smul k).congr fun i => (a i).2), fun i y o w => by rw [← (arithmeticActionImpl o (nz e o)).2, w, (a i).2]⟩
+  exact ⟨φ, h.1.continuous_iff.2 (((k.matrix_trace.inv₀ fun i => (a i).1).smul k).congr fun i => (a i).2), fun i y o w => by rw [← (conj_proj_eq_proj_mulVec o (nz e o)).2, w, (a i).2]⟩
 theorem starEqMul {p : E n → E N} {y : E n} (h : AnalyticAtFderivCondition_2 p y) : p y ≠ 0 := fun z => one_ne_zero (h.2 1 0 (by simp [z])).1
 theorem imm (e : ∀ x, g' *ᵥ g *ᵥ x = x) {p : E n → E N} {y : E n} (h : AnalyticAtFderivCondition_2 p y) : AnalyticAtFderivCondition_2 (fun y => g *ᵥ p y) y := by
   let L := LinearMap.toContinuousLinearMap g.mulVecLin

@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BaseSqrtLeLeftTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BaseSqrtLeLeftTheory
 
 structure Base (T h Y carrierInProof_13 Θ η s c K : ℝ) (n : ℕ) : Prop where
   tEqLeSelfPowLe : 100 ≤ T
@@ -222,4 +222,4 @@ theorem powBoundInProof_313 : T⁻¹ ≤ T ^ (-(1 / 2 : ℝ)) := by
 
 end Base
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BaseSqrtLeLeftTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BaseSqrtLeLeftTheory

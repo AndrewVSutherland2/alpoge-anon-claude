@@ -2,11 +2,11 @@ module
 
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.UniformVariables.ProdEqMulProdSdiffSingletonOfMemRpowNonneg
 public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoi
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 
@@ -215,31 +215,31 @@ theorem rBound_23 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData}
   have logHeightLeNum : RationalPointInProof (famBox_13 P q₂ s.y) (R + realInProof_39) (D + S₁ ^ 6 * Real.log S) (o + 2 * realInProof_39) := by
     have hS₁ := hr.hPowBound_6
     have hS := hr.hPowLeS
-    exact rationalPointPush hr (by linarith) (by linarith) (rationalPointComapSubmodule _ s.rat)
+    exact rationalPointPush hr (by linarith) (by linarith) (rationalPointComap _ s.rat)
   let F : ∀ α, FamImpl w (ZMod (q α)) := fun α => if AevalCondition_5 P α then aevalIff else (s.ζ α).toFamImpl
   let G : ∀ α, FamImpl w (ZMod (aevalCondition_3 P q q₂ α)) := fun α => if AevalCondition_5 P α then aevalIff else (ζ' α).toFamImpl
-  have hAddBound_16 : CondSuccCondition (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl) (FamImpl.productSubmodules F) (b * Real.sqrt M) := by
+  have hAddBound_16 : CondSuccCondition (FamImpl.pi fun α => (s.ζ α).toFamImpl) (FamImpl.pi F) (b * Real.sqrt M) := by
     rw [← hsq]
-    refine CondSuccCondition.productSubmodules fun α X hX => ?_
+    refine CondSuccCondition.pi fun α X hX => ?_
     by_cases hα : AevalCondition_5 P α
     · simp only [F, hα, ↓reduceIte]
       exact finsuppSingle_53 _ _ ((s.good α).powEqFinrank X hX) (hOfApplyIdentity_19 α hα)
     · simp only [F, hα, ↓reduceIte, dist_self]
       exact hb0Impl
-  have hAddSubgroupDistinct : CondSuccCondition (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl) (FamImpl.productSubmodules G) (b * Real.sqrt M) := by
+  have hAddSubgroupDistinct : CondSuccCondition (FamImpl.pi fun α => (ζ' α).toFamImpl) (FamImpl.pi G) (b * Real.sqrt M) := by
     rw [← hsq]
-    refine CondSuccCondition.productSubmodules fun α X hX => ?_
+    refine CondSuccCondition.pi fun α X hX => ?_
     by_cases hα : AevalCondition_5 P α
     · simp only [G, hα, ↓reduceIte]
       exact finsuppSingle_53 _ _ ((hgood α).powEqFinrank X hX) (hOfApplyIdentity_19 α hα)
     · simp only [G, hα, ↓reduceIte, dist_self]
       exact hb0Impl
   have hpushImpl : ∀ X : MixedSampleSpace → Box (aevalCondition_3 P q q₂), IsUniformLocal X →
-      (famBox_13 P q₂ (FamImpl.productSubmodules F)).Y X = (FamImpl.productSubmodules G).Y X := by
+      (famBox_13 P q₂ (FamImpl.pi F)).Y X = (FamImpl.pi G).Y X := by
     intro X hX
     obtain ⟨U', hU', hind⟩ := isRatLeSqrt (Box q) hX.1
     have evalInProof_31 : IsUniformLocal (pairVariables X U') := indepIff.mpr ⟨hX, hU', hind.symm⟩
-    have hvalImpl : (comapSubmodule (boxInProof_24 P) (boxInProof_26 P) (FamImpl.productSubmodules F)).Y (pairVariables X U') = (FamImpl.productSubmodules G).Y X := by
+    have hvalImpl : (comap (boxInProof_24 P) (boxInProof_26 P) (FamImpl.pi F)).Y (pairVariables X U') = (FamImpl.pi G).Y X := by
       show FamImpl.spanUniv_5 F (fun o => boxInProof_24 P (pairVariables X U' o)) = FamImpl.spanUniv_5 G X
       unfold FamImpl.spanUniv_5
       congr 1
@@ -254,15 +254,15 @@ theorem rBound_23 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData}
         simp [boxInProof_24, hα]
     show (push _).Y X = _
     rw [pushIdentity _ X U' evalInProof_31, hvalImpl]
-    exact ENNRealIsDenseTheory.uIdentity_4 ((FamImpl.productSubmodules G).fix X hX)
-  have hn1 : CondSuccCondition (famBox_13 P q₂ s.y) (famBox_13 P q₂ (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)) (ε * Real.sqrt M) :=
-    CondSuccCondition.push (CondSuccCondition.comapSubmodule (boxInProof_26 P) s.isOpenMemTarget)
-  have hn2 : CondSuccCondition (famBox_13 P q₂ (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)) (famBox_13 P q₂ (FamImpl.productSubmodules F)) (b * Real.sqrt M) :=
-    CondSuccCondition.push (CondSuccCondition.comapSubmodule (boxInProof_26 P) hAddBound_16)
+    exact ENNRealIsDenseTheory.uIdentity_4 ((FamImpl.pi G).fix X hX)
+  have hn1 : CondSuccCondition (famBox_13 P q₂ s.y) (famBox_13 P q₂ (FamImpl.pi fun α => (s.ζ α).toFamImpl)) (ε * Real.sqrt M) :=
+    CondSuccCondition.push (CondSuccCondition.comap (boxInProof_26 P) s.isOpenMemTarget)
+  have hn2 : CondSuccCondition (famBox_13 P q₂ (FamImpl.pi fun α => (s.ζ α).toFamImpl)) (famBox_13 P q₂ (FamImpl.pi F)) (b * Real.sqrt M) :=
+    CondSuccCondition.push (CondSuccCondition.comap (boxInProof_26 P) hAddBound_16)
   have hbo : 2 * b ≤ o₁ sc := by
     unfold o₁ ResidueFamilyEstimates.oneInProof
     linarith [hnum, hLogEqBy_7, hb0Impl]
-  have valuationAlgebraMap_5 : CondSuccCondition (famBox_13 P q₂ s.y) (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl) ((ε + o₁ sc) * Real.sqrt M) := by
+  have valuationAlgebraMap_5 : CondSuccCondition (famBox_13 P q₂ s.y) (FamImpl.pi fun α => (ζ' α).toFamImpl) ((ε + o₁ sc) * Real.sqrt M) := by
     intro X hX
     have e1 := hn1 X hX
     have e2 := hn2 X hX
@@ -270,9 +270,9 @@ theorem rBound_23 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData}
     rw [hpushImpl X hX] at e2
     rw [dist_comm] at e3Impl
     have e4 := mul_le_mul_of_nonneg_right hbo hOneLeSM
-    calc dist _ _ ≤ dist ((famBox_13 P q₂ s.y).Y X) ((famBox_13 P q₂ (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X) +
-          dist ((famBox_13 P q₂ (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X) ((FamImpl.productSubmodules G).Y X) +
-          dist ((FamImpl.productSubmodules G).Y X) ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y X) := dist_triangle4 _ _ _ _
+    calc dist _ _ ≤ dist ((famBox_13 P q₂ s.y).Y X) ((famBox_13 P q₂ (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X) +
+          dist ((famBox_13 P q₂ (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X) ((FamImpl.pi G).Y X) +
+          dist ((FamImpl.pi G).Y X) ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y X) := dist_triangle4 _ _ _ _
       _ ≤ (ε + o₁ sc) * Real.sqrt M := by nlinarith
   refine ⟨⟨ζ', hgood, famBox_13 P q₂ s.y, logHeightLeNum, valuationAlgebraMap_5⟩, rfl, ?_⟩
   intro δ hMatrixGtOfApply
@@ -296,19 +296,19 @@ theorem rBound_23 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData}
     exact le_trans (hQl α).1 (Real.log_le_log (by exact_mod_cast hQPos α) hle)
   have J₀ : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) ((P α).of_applyInProof h η) := fun α =>
     Classical.choice ((hsup (P α) (epInProof_3 α)).1 (Q₀ α) (hLogIdentity_171 α).1 (by linarith [(hLogIdentity_171 α).2, hLogBound_37]))
-  have h0 : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) s.y (δ * Real.sqrt M) :=
+  have h0 : Le zMod_2 (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) s.y (δ * Real.sqrt M) :=
     hMatrixGtOfApply Q₀ hPowIdentity_372 hLogIdentity_171 J₀
   let K : ∀ α, FamImpl w (ZMod (Q₀ α)) := fun α => if AevalCondition_5 P α then aevalIff else (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl
-  have hK : CondSuccCondition (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.productSubmodules K) (b * Real.sqrt M) := by
+  have hK : CondSuccCondition (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.pi K) (b * Real.sqrt M) := by
     rw [← hsq]
-    refine CondSuccCondition.productSubmodules fun α X hX => ?_
+    refine CondSuccCondition.pi fun α X hX => ?_
     by_cases hα : AevalCondition_5 P α
     · simp only [K, hα, ↓reduceIte]
       exact finsuppSingle_53 _ _ (((J₀ α).rangeIoiLeMul w hX).trans he) (hOfApplyIdentity_19 α hα)
     · simp only [K, hα, ↓reduceIte, dist_self]
       exact hb0Impl
   have hSubmoduleZMod_5 : ∀ Z Z' : MixedSampleSpace → (∀ α, ZMod (Q₀ α)), (∀ o α, ¬ AevalCondition_5 P α → Z o α = Z' o α) →
-      (FamImpl.productSubmodules K).Y Z = (FamImpl.productSubmodules K).Y Z' := by
+      (FamImpl.pi K).Y Z = (FamImpl.pi K).Y Z' := by
     intro Z Z' hZImpl
     show FamImpl.spanUniv_5 K Z = FamImpl.spanUniv_5 K Z'
     unfold FamImpl.spanUniv_5
@@ -333,10 +333,10 @@ theorem rBound_23 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData}
   have haddImpl : ∀ d : Box (aevalCondition_3 P q q₂), Function.Bijective fun a : (∀ α, ZMod (Q₀ α)) => zMod_2 a d :=
     fun d => (Equiv.addRight (fun α => ((d α).val : ZMod (Q₀ α)))).bijective
   have h1 := actInProof_3 h0 hK
-  have h2 : Le zModBox (FamImpl.productSubmodules K) s.y (δ * Real.sqrt M + 2 * (b * Real.sqrt M)) :=
+  have h2 : Le zModBox (FamImpl.pi K) s.y (δ * Real.sqrt M + 2 * (b * Real.sqrt M)) :=
     actInProof_10 h1 hbq (fun A X => hSubmoduleZMod_5 _ _ (fun o α hα => by simp [zMod_2, zModBox, hα]))
   have h3 := actGt h2 (boxInProof_26 (q := q) (q₂ := q₂) P)
-  have h4 : Le elimPos_3 (FamImpl.productSubmodules K) (famBox_13 P q₂ s.y) (δ * Real.sqrt M + 2 * (b * Real.sqrt M)) := by
+  have h4 : Le elimPos_3 (FamImpl.pi K) (famBox_13 P q₂ s.y) (δ * Real.sqrt M + 2 * (b * Real.sqrt M)) := by
     refine pushInProof_2 (hMap_290 := elimPos_3) ?_ h3
     intro a p
     funext α
@@ -347,13 +347,13 @@ theorem rBound_23 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData}
         simp only [boxInProof_24, hα, ↓reduceIte]
       simp only [zModBox, elimPos_3, hα, ↓reduceIte]
       rw [hm, ZMod.val_natCast, Nat.mod_eq_of_lt hlt]
-  have h5 : Le zMod_2 (FamImpl.productSubmodules K) (famBox_13 P q₂ s.y) (δ * Real.sqrt M + 2 * (b * Real.sqrt M)) :=
+  have h5 : Le zMod_2 (FamImpl.pi K) (famBox_13 P q₂ s.y) (δ * Real.sqrt M + 2 * (b * Real.sqrt M)) :=
     actInProof_10 h4 haddImpl (fun A X => hSubmoduleZMod_5 _ _ (fun o α hα => by simp [zMod_2, elimPos_3, hα]))
-  have hKs : CondSuccCondition (FamImpl.productSubmodules K) (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (b * Real.sqrt M) := fun X hX => by
+  have hKs : CondSuccCondition (FamImpl.pi K) (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (b * Real.sqrt M) := fun X hX => by
     rw [dist_comm]
     exact hK X hX
   have h6Impl := actInProof_3 h5 hKs
-  have h7 : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (famBox_13 P q₂ s.y) ((δ + 4 * b) * Real.sqrt M) :=
+  have h7 : Le zMod_2 (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (famBox_13 P q₂ s.y) ((δ + 4 * b) * Real.sqrt M) :=
     actInProof h6Impl (le_of_eq (by ring))
   have h8Impl := ResidueFamilyEstimates.actInProof_5 (p := ofApply h η P) hT hσ (famBox_13 P q₂ s.y) (Q₀ := Q₀) (Q := Q)
     (fun α => le_trans (hLogIdentity_171 α).2 (by linarith [hUT, hLogBound_37])) J₀ h7

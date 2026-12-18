@@ -12,7 +12,7 @@ import P.MilnorWoodMethod.HolomorphicFormNorms.CellsCell3
 import P.MilnorWoodMethod.HolomorphicFormNorms.CellsCell
 import P.MilnorWoodMethod.HolomorphicFormNorms.MapMul2
 
-namespace Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition
 
 theorem filterInProof_2 : BirationalData where
   cellsInProof := hCompOver
@@ -32,4 +32,4 @@ theorem filterInProof_2 : BirationalData where
 theorem genusRootArithmetic (iooNeHasDerivAt : TopologicalSpaceMeromorphicAt) (cells : NormalForms.TopIntSmulSubData) (roots : RootMonodromy.MonicNatDegreeCondition) (filterInProof_8 : RootMonodromy.AnalyticAtSeparableCondition) :
     CellFiniteTypeCondition := filterCells iooNeHasDerivAt cells roots filterInProof_8 filterInProof_2
 
-end Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+end Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition

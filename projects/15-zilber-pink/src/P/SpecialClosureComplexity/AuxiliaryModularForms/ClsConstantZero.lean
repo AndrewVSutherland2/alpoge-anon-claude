@@ -30,7 +30,7 @@ theorem elimBound_3 {N u u₀ x'} (p : 0 < N) (h : C.CoreConditionGeneralPositio
   have := expSym_5 (expSym_9 (i N p)) (expSym_3 (A := u₀ N))
   rw [one_mul, mul_assoc] at this
   exact ⟨γ, g, e, expSym_2 (isSymmInProof (expSym_5 c (q N p))) this⟩
-theorem ackBound {ρ m E n w B d s Y : ℝ} {a b : ℕ} (ackBound_4 : 0 < ρ) (subalgebraInProof_4 : 0 < E) (n0 : 0 ≤ n) (finsuppStrictBound : 0 ≤ w) (constantZeroImpl : 0 ≤ B) (d0 : 0 ≤ d)
+theorem ackBound {ρ m E n w B d s Y : ℝ} {a b : ℕ} (ackBound_4 : 0 < ρ) (subalgebraInProof_4 : 0 < E) (n0 : 0 ≤ n) (finsuppStrictBound : 0 ≤ w) (argumentInProof_141 : 0 ≤ B) (d0 : 0 ≤ d)
     (s0 : 0 ≤ s) (hMap_6 : 2 ≤ Y) (h1 : E ≤ Y) (h2 : d ≤ Y) (h3 : s ≤ Y ^ a)
     (h : ρ * m / E - E * (ρ * (n * w)) ≤ 2 * d * s * (ρ * (n * B) + ρ * (n * w) * Y ^ b)) :
     m ≤ n * (w + B) * Y ^ (a + b + 4) := by
@@ -43,7 +43,7 @@ theorem ackBound {ρ m E n w B d s Y : ℝ} {a b : ℕ} (ackBound_4 : 0 < ρ) (s
   calc m ≤ Y * (n * (Y * Y ^ (a + b) * (w + B) + 2 * Y * Y ^ a * (B * Y ^ b + w * Y ^ b))) := by
         refine k.trans ?_
         gcongr
-        exacts [h1.trans (le_mul_of_one_le_right (by positivity) a1), le_add_of_nonneg_right constantZeroImpl, le_mul_of_one_le_right constantZeroImpl a2]
+        exacts [h1.trans (le_mul_of_one_le_right (by positivity) a1), le_add_of_nonneg_right argumentInProof_141, le_mul_of_one_le_right argumentInProof_141 a2]
     _ = n * (w + B) * (Y ^ (a + b + 2) * 3) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left ((mul_le_mul_of_nonneg_left (show 3 ≤ Y ^ 2 by nlinarith) (by positivity)).trans_eq
         (by ring)) (by positivity)
@@ -51,7 +51,7 @@ theorem ackBound {ρ m E n w B d s Y : ℝ} {a b : ℕ} (ackBound_4 : 0 < ρ) (s
 theorem clsConstantZero (S : EvenAevalIdentityValuationData) : SubmoduleSubmoduleSubmoduleDep S := by
   intro pf addBoundMinpolyIdentity continuousGtOfReal detNeDiagonal cls matrixEqExp hLogIdentity_7 D cr
   obtain ⟨c, hc⟩ := hLogIdentity_7 D cr
-  refine ⟨2 * D.n ^ 2 + 2 * c + 4, fun X B N k x y p v E n w m ψ lv ixImpl isIntegralZMod ho hX constantZeroImpl st h o factorialBound => by_contra fun ne => ?_⟩
+  refine ⟨2 * D.n ^ 2 + 2 * c + 4, fun X B N k x y p v E n w m ψ lv ixImpl isIntegralZMod ho hX argumentInProof_141 st h o factorialBound => by_contra fun ne => ?_⟩
   generalize S.C D = C at hc ixImpl isIntegralZMod ho st h o
   obtain ⟨inlInr_2, onePoint_2, cp⟩ := id lv
   obtain ⟨k₀, wt⟩ := (b3Impl C).full
@@ -70,7 +70,7 @@ theorem clsConstantZero (S : EvenAevalIdentityValuationData) : SubmoduleSubmodul
   have := pf p v k _ _ s (fun g => f (aevalIff_2 g y)) (fun g => C.θ 3 (aevalIff_2 g y)) _ _ ((X + 2) ^ (2 * c))
     ((r * (e * m) : ℕ) / E - E * (r * (e * n * w) : ℕ)) isIntegralZMod.2.1 (by positivity) (by positivity) (fun g q => ⟨fun z => ?_,
       (hf _ (gMemIdeal g (s2 q))).1, ?_⟩) fun σ hσ => ?_
-  · refine (ackBound (ρ := r * e) (by positivity) subalgebraInProof_4 n.cast_nonneg w.cast_nonneg constantZeroImpl d0 s.card.cast_nonneg (by linarith)
+  · refine (ackBound (ρ := r * e) (by positivity) subalgebraInProof_4 n.cast_nonneg w.cast_nonneg argumentInProof_141 d0 s.card.cast_nonneg (by linarith)
       (by linarith) (by linarith) ((Nat.cast_le.2 s1).trans ((Nat.cast_pow _ _).trans_le
         (pow_le_pow_left₀ subalgebraInProof_4.le (by linarith) _))) ?_).not_gt factorialBound
     push_cast at this

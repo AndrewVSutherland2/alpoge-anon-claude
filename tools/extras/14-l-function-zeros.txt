@@ -1,7 +1,7 @@
-ArtinLSeries.ArithmeticCondition_6.regularizedArtinGRH : ZeroFreeHalfPlane.Field.QuantitativeImpl.GaloisPrimeEstimateInputs →
+ArtinLSeries.ArithmeticCondition_6.regularizedArtinGRH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GaloisPrimeEstimateInputs →
   ArtinLSeries.ArtinLSeriesCondition_7 → ArtinLSeries.RegularizedArtinGRH
 'ArtinLSeries.ArithmeticCondition_6.regularizedArtinGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
-ArtinLSeries.ArithmeticCondition_6.regularizedArtinHolomorphy : ZeroFreeHalfPlane.Field.QuantitativeImpl.GaloisPrimeEstimateInputs →
+ArtinLSeries.ArithmeticCondition_6.regularizedArtinHolomorphy : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GaloisPrimeEstimateInputs →
   ArtinLSeries.ArtinLSeriesCondition_7 → ArtinLSeries.RegularizedArtinHolomorphy
 'ArtinLSeries.ArithmeticCondition_6.regularizedArtinHolomorphy' depends on axioms: [propext,
  Classical.choice,

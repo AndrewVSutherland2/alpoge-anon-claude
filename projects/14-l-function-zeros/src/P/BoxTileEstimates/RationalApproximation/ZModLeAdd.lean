@@ -6,7 +6,7 @@ public import P.BoxTileEstimates.RationalApproximation.FilterIndicator
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.SubtypeProdEquivProdMulModLeftTheory
+namespace ArtinLSeries.CoreApproximation.SubtypeProdEquivProdMulModLeftTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 private def zMod_67 (Q m : ℕ) (p : ZMod Q × ZMod m) : ZMod m :=
@@ -275,4 +275,4 @@ theorem zModLeAdd_2 (m : ℕ) [NeZero m] {A : MixedSampleSpace → ∀ α, ZMod 
       _ ≤ (m : ℝ) / Q α + (m : ℝ) / q α + (q α : ℝ) / (2 * Q α) :=
         add_le_add (add_le_add (hEAImpl α) (hEX α)) (addBound_128 hP)
 
-end ArtinLSeries.FullImpl.SubtypeProdEquivProdMulModLeftTheory
+end ArtinLSeries.CoreApproximation.SubtypeProdEquivProdMulModLeftTheory

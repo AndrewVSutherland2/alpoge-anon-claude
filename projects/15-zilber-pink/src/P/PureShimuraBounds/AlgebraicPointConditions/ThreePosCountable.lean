@@ -122,13 +122,13 @@ theorem ackBound_15 (k x : ℕ) : SiegelOptimalBounds.iteratedTower k x ≤ ack 
     generalize 2 ^ ack (3 + 1) (x + k) = y at h1 h2 ⊢
     generalize 2 ^ SiegelOptimalBounds.iteratedTower k x = z at h1 ⊢
     omega
-theorem rBound_3 {k R a : ℕ} (B : ContainsSpecialLinearImpl R) (h : Le k R a) (u : k ≤ R) : a ≤ A 1 R :=
+theorem rBound_3 {k R a : ℕ} (B : IsLarge R) (h : Le k R a) (u : k ≤ R) : a ≤ A 1 R :=
   ((h B).trans (ackBound_15 k R)).trans (((ack_mono_right 4 (((show R + k ≤ 2 * R + 3 by omega).trans (ack_two R).ge).trans
     (ack_mono_left R (show 2 ≤ 4 + 1 by norm_num)))).trans (ack_succ_succ 4 R).ge).trans (ack_succ_right_le_ack_succ_left (4 + 1) R))
 
 structure submoduleAddSubmonoid (D : Dt) (θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) : Prop where
-  mono : ∀ W W', W ⊆ W' → zilberPinkConjectureEqToL D θ W ≤ zilberPinkConjectureEqToL D θ W'
-  al : ∀ U y, D.SubSubmoduleCondition U y → SiegelModularVarieties.F.ClosedImpl D.X (isHomogeneousIdentity θ) (fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U y)) ∧ zilberPinkConjectureEqToL D θ (fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U y)) = D.minpolyIdentity U y
+  mono : ∀ W W', W ⊆ W' → algDim D θ W ≤ algDim D θ W'
+  al : ∀ U y, D.SubSubmoduleCondition U y → SiegelModularVarieties.F.ClosedImpl D.X (isHomogeneousIdentity θ) (fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U y)) ∧ algDim D θ (fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U y)) = D.minpolyIdentity U y
   sp : ∀ S, D.subMembershipSubalgebra S ↔ ∃ U y, D.IntegralIdentityLogCondition U y ∧ S = fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U y)
   le : ∀ p ∈ D.X, IsLeast {S | D.subMembershipSubalgebra S ∧ p ∈ S} (D.lieMvPolynomial p)
 variable {D : Dt} {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {p q : MatrixMvPolynomialCondition D.n ℝ} {W : Set (MatrixMvPolynomialCondition D.n ℝ)} {U : CoeffConstantZeroCondition D.n}
@@ -145,12 +145,12 @@ theorem top (h : p ∈ D.X) : D.IntegralIdentityLogCondition ⊤ p ∧ D.X ⊆ f
   ⟨⟨h, fun _ _ _ _ => trivial, L.yMemSubmodule⟩, fun _ m => TorCondition.xInclusion _ _ ⟨m, L.yMemSubmodule⟩⟩
 variable (s : submoduleAddSubmonoid D θ)
 include s
-theorem submoduleAddSubmonoid.derivationInProof_11 (h : p ∈ D.X) : zilberPinkConjectureEqToL D θ (D.lieMvPolynomial p) = D.sd p := (s.al _ p (L.submoduleSpanInduction (L.subDep_2 h))).2
-theorem submoduleAddSubmonoid.low (h : p ∈ W) (w : W ⊆ D.X) : (D.sd p : ℤ) - zilberPinkConjectureEqToL D θ W ≤ differentiableOnGtEval D θ W := by
+theorem submoduleAddSubmonoid.derivationInProof_11 (h : p ∈ D.X) : algDim D θ (D.lieMvPolynomial p) = D.sd p := (s.al _ p (L.submoduleSpanInduction (L.subDep_2 h))).2
+theorem submoduleAddSubmonoid.low (h : p ∈ W) (w : W ⊆ D.X) : (D.sd p : ℤ) - algDim D θ W ≤ differentiableOnGtEval D θ W := by
   obtain ⟨S, s1, s2, s3Impl⟩ := Nat.sInf_mem (s := {n | ∃ S, D.subMembershipSubalgebra S ∧ W ⊆ S ∧ SiegelModularVarieties.F.dim D.X (isHomogeneousIdentity θ) S = n})
     ⟨_, _, (s.sp _).2 ⟨_, _, (top (w h)).1, rfl⟩, w.trans (top (w h)).2, rfl⟩
   exact sub_le_sub_right (Nat.cast_le.2 (((s.derivationInProof_11 (w h)).ge.trans (s.mono _ _ ((s.le p (w h)).2 ⟨s1, s2 h⟩))).trans s3Impl.le)) _
-theorem submoduleAddSubmonoid.up (a : D.IntegralIdentityLogCondition U p) (w : W ⊆ fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U p)) : differentiableOnGtEval D θ W ≤ D.minpolyIdentity U p - zilberPinkConjectureEqToL D θ W :=
+theorem submoduleAddSubmonoid.up (a : D.IntegralIdentityLogCondition U p) (w : W ⊆ fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U p)) : differentiableOnGtEval D θ W ≤ D.minpolyIdentity U p - algDim D θ W :=
   sub_le_sub_right (Nat.cast_le.2 (Nat.sInf_le (s := {n | ∃ S, D.subMembershipSubalgebra S ∧ W ⊆ S ∧ SiegelModularVarieties.F.dim D.X (isHomogeneousIdentity θ) S = n})
     ⟨_, (s.sp _).2 ⟨_, _, a, rfl⟩, w, (s.al _ _ (L.submoduleSpanInduction a)).2⟩)) _
 theorem submoduleAddSubmonoid.dimBound_3 (h : p ∈ D.X) (h' : q ∈ D.X) (o : p ∈ fixedFieldMemIcc (D.subMembership 3) {q}) : D.sd p ≤ D.sd q :=
@@ -225,8 +225,8 @@ theorem lowGen (f : subgroupRingAut) (bs : SubringBaseCondition) (evalGt : CharZ
     choose γ tendstoGtAtTop q r1 r2 using fun i => hl (pV i)
     have e1 := toNNRealInProof.dimBound_3 bp (mvPolynomialBound_3 q fun i => (r1 i).1) ((rangeLeStar q p).2 fun i => ⟨γ i, tendstoGtAtTop i, _, rfl, r2 i⟩)
     have u := up U y₀ q n r1
-    have s1 : ∑ i, (Module.finrank ℂ ↥(D.slice U (q i) ⊓ D.slice (D.subDep (q i)) (q i)) + (zilberPinkConjectureEqToL D (C.θ 3) V + 1)) ≤
-        ∑ i, (zilberPinkConjectureEqToL D (C.θ 3) (W i) + D.minpolyIdentity U y₀) := Finset.sum_le_sum fun i _ => by
+    have s1 : ∑ i, (Module.finrank ℂ ↥(D.slice U (q i) ⊓ D.slice (D.subDep (q i)) (q i)) + (algDim D (C.θ 3) V + 1)) ≤
+        ∑ i, (algDim D (C.θ 3) (W i) + D.minpolyIdentity U y₀) := Finset.sum_le_sum fun i _ => by
       obtain ⟨a1, a2⟩ := (dimInProof_3 D U y₀ n).1 _ (r1 i)
       obtain ⟨a3, a4Impl⟩ := (dimInProof_5 D U (q i)).2 a1
       have a := sD.up a3 (W := V) fun y m => let ⟨δ, u, z, v, w⟩ := hl m

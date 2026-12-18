@@ -105,7 +105,7 @@ theorem asIdealIdentity (W : GaussianGeometry K) :
     · exact ⟨0, fun h' => absurd h' h⟩
   choose F hF using filterLocal
   obtain ⟨act, hact⟩ := FiniteMassSubmoduleSystem.ClosedAppSubAppData.appIdentity_2 (𝒰 := W.stepSubspaces) ⟨W.act, W.rank_act⟩
-    fun g _ hU => FiniteMassSubmoduleSystem.aMembership_7 (GaussianGeometry.IsStepGenerated.arithmeticActionImpl (.gen hU) g)
+    fun g _ hU => FiniteMassSubmoduleSystem.aMembership_7 (GaussianGeometry.IsStepGenerated.act_app (.gen hU) g)
   exact ⟨⟨_, _, FiniteMassSubmoduleSystem.genInProof_4, F, hF, act, hact⟩, fun _ _ => FiniteMassSubmoduleSystem.rangeIdentity_31⟩
 
 end ArithmeticProofFramework.ResidueGeometry

@@ -34,16 +34,16 @@ theorem existsSubmoduleDisjoint (Γ : Type) [Fintype Γ] [Nonempty Γ] (I : Fins
   ⟨E, J, hd, hE, ExportDependsOnTheory.dependsOnInProof_2 hJImpl⟩
 
 theorem addGt_11 [Fintype Γ] {E : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Δ} (hE : IsUniformLocal E) (hi : Indep E Z) :
-    ∃ (arithmeticRoth : ℕ → MixedSampleSpace → Γ) (g : ℕ → mixedRenamingGroup), arithmeticRoth 0 = E ∧ SubmoduleKeepLocDisjointUnionRight Z arithmeticRoth g := by
+    ∃ (argumentInProof_131 : ℕ → MixedSampleSpace → Γ) (g : ℕ → mixedRenamingGroup), argumentInProof_131 0 = E ∧ SubmoduleKeepLocDisjointUnionRight Z argumentInProof_131 g := by
   obtain ⟨A, hA⟩ := hi.2.1
   obtain ⟨B, hB⟩ := hi.1
   have : Nonempty Γ := ⟨E (Classical.arbitrary _)⟩
   choose F J hd hF hJImpl using existsSubmoduleDisjoint Γ
   let U : ℕ → Finset MixedAlphabetIndex := fun n => Nat.rec (A ∪ B) (fun _ S => S ∪ J S) n
   have mono : Monotone U := monotone_nat_of_le_succ fun _ => Finset.subset_union_left
-  let arithmeticRoth : ℕ → MixedSampleSpace → Γ := fun i => Nat.casesOn i E fun k => F (U k)
-  have hu : ∀ i, IsUniformLocal (arithmeticRoth i) := fun i => by cases i; exacts [hE, hF _]
-  have ind : ∀ i, Indep (arithmeticRoth i) (pairVariables Z fun ω (l : Fin i) => arithmeticRoth l ω) := fun i => by
+  let argumentInProof_131 : ℕ → MixedSampleSpace → Γ := fun i => Nat.casesOn i E fun k => F (U k)
+  have hu : ∀ i, IsUniformLocal (argumentInProof_131 i) := fun i => by cases i; exacts [hE, hF _]
+  have ind : ∀ i, Indep (argumentInProof_131 i) (pairVariables Z fun ω (l : Fin i) => argumentInProof_131 l ω) := fun i => by
     cases i with
     | zero => exact hi.mono (fun _ _ e => e) fun _ _ e => Prod.ext e (funext fun l => l.elim0)
     | succ k =>
@@ -57,7 +57,7 @@ theorem addGt_11 [Fintype Γ] {E : MixedSampleSpace → Γ} {Z : MixedSampleSpac
             hxy n (mono (show m + 1 ≤ k by omega) (Finset.mem_union_right _ hn))
   choose g hg using fun i =>
     locIdentity_18 hE (hu i) hi ((ind i).mono (fun _ _ e => e) fun _ _ e => congrArg Prod.fst e)
-  exact ⟨arithmeticRoth, g, rfl, fun i => (hg i).2, fun i => (hg i).1, ind⟩
+  exact ⟨argumentInProof_131, g, rfl, fun i => (hg i).2, fun i => (hg i).1, ind⟩
 
 private theorem shiftGt [Fintype Γ] [Fintype Δ] [AddCommGroup Γ] {E : MixedSampleSpace → Γ} {X : MixedSampleSpace → Δ}
     (f : Δ → Γ) (h : IsUniformLocal (pairVariables E X)) : IsUniformLocal fun ω => E ω + f (X ω) :=

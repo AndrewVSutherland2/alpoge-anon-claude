@@ -49,7 +49,7 @@ omit a in
 theorem nIdentity_2 : SubgroupEquivSubmoduleCondition D k u 1 p p := fun y m => by
   rw [AutomorphicForms.P.arithmeticActionEqEval, show AutomorphicForms.adjoinEqA D 1 = 1 from Matrix.map_one _ Int.cast_zero Int.cast_one, AutomorphicForms.P.castGtEqOne cn m, one_pow, one_smul]
 end
-variable {r m : ℕ} (B : ContainsSpecialLinearImpl b) (l : r + j + N + m ≤ b) {Y : Set (Fin r → ℂ)} (d : ElimCardValuationSubringCondition b (· ∈ Y))
+variable {r m : ℕ} (B : IsLarge b) (l : r + j + N + m ≤ b) {Y : Set (Fin r → ℂ)} (d : ElimCardValuationSubringCondition b (· ∈ Y))
 include B l d
 theorem evalEqInl_3 (𝒯 : Finset (Finset (Fin r))) {Φ : MvPolynomial (Fin r ⊕ Option (Fin m)) ℂ} (h : matrixInProof_9 b Φ) :
     ElimCardValuationSubringCondition (A 1 b) fun z : {p // {p} ∈ 𝒯} × (Fin r ⊕ Fin m) → ℂ => ∃ (c : ℂ) (x : Fin r → ℂ) (v : Fin m → ℂ), c ≠ 0 ∧ x ∈ Y ∧

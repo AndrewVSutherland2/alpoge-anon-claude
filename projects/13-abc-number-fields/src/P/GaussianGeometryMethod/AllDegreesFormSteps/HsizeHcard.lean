@@ -334,8 +334,8 @@ private theorem smallBound {A : SubmoduleMaskElimMaskData} {n : ℕ} {K : RealDe
 
 private theorem affineHeightEqSum {A : SubmoduleMaskElimMaskData} {n : ℕ} (K : RealDepData A n) {σ : Type} [Fintype σ] (z : σ → ℝ)
     (a : σ × Fin n → ℝ≥0) :
-    K.affineHeightImpl z a = ∑ i : σ × Fin n, (a i : ℝ) * (((i.2 : ℕ) + 1) * K.S.κ * z i.1) := by
-  simp only [RealDepData.affineHeightImpl, Ultralimits.eNNRealLeMetric, Fintype.sum_prod_type, Finset.sum_mul]
+    K.depthWeightedSum z a = ∑ i : σ × Fin n, (a i : ℝ) * (((i.2 : ℕ) + 1) * K.S.κ * z i.1) := by
+  simp only [RealDepData.depthWeightedSum, Ultralimits.eNNRealLeMetric, Fintype.sum_prod_type, Finset.sum_mul]
   exact Finset.sum_congr rfl fun α _ => Finset.sum_congr rfl fun j _ => by ring
 
 theorem hsizeHcard_2 : HeightTransferCondition_7 := by
@@ -376,7 +376,7 @@ theorem hsizeHcard_2 : HeightTransferCondition_7 := by
   have hMulIdentity_73 : ∀ i, A.FamIsClosedIInterData R ((a i : ℝ) * c i) (y i) := fun i =>
     ⟨(hobj i).1, (hobj i).2.1.mono (hrange i), (hobj i).2.2⟩
   have hSLeMul_2 : ∑ i, ((a i : ℝ) * c i + K.S.lamBinEntropy) =
-      K.affineHeightImpl z a + (∑ i, (a i : ℝ)) * (K.erImpl 90 * K.lam * K.J) + N * K.S.lamBinEntropy := by
+      K.depthWeightedSum z a + (∑ i, (a i : ℝ)) * (K.erImpl 90 * K.lam * K.J) + N * K.S.lamBinEntropy := by
     rw [affineHeightEqSum, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
       Finset.sum_mul, ← Finset.sum_add_distrib]
     simp only [hCEqAdd, mul_add]
@@ -404,7 +404,7 @@ theorem hsizeHcard_2 : HeightTransferCondition_7 := by
   have formalMultilinearSeries_3 : 100 * K.J ≤ K.erImpl 60 * K.lam * K.J := by
     have : (100 : ℝ) ≤ K.erImpl 60 * K.lam := by nlinarith
     exact mul_le_mul_of_nonneg_right this hJImpl.le
-  have hDEqRange : ∑ i, ((a i : ℝ) * c i + K.S.lamBinEntropy) ≤ K.affineHeightImpl z a + K.erImpl 60 * K.lam * K.J := by
+  have hDEqRange : ∑ i, ((a i : ℝ) * c i + K.S.lamBinEntropy) ≤ K.depthWeightedSum z a + K.erImpl 60 * K.lam * K.J := by
     have h1 : 100 * (K.erImpl 62 * K.lam * K.J) ≤ K.erImpl 60 * K.lam * K.J := by
       have := mul_le_mul_of_nonneg_right hLogIdentity_14 (by positivity : 0 ≤ K.lam * K.J)
       linarith
@@ -418,15 +418,15 @@ theorem hsizeHcard_2 : HeightTransferCondition_7 := by
       exact (by exact_mod_cast this : ((i.2 : ℕ) : ℝ) + 1 ≤ n).trans hN.addBoundPowPosLe
     obtain ⟨hz0Impl, hz2⟩ := smallBound hN (hsize i.1)
     have hκ := K.S.hValueNonneg_3
-    exact mul_le_mul (mul_le_mul hj hN.zilberPinkHeightsIdentity.2 hκ hN.starPos.le) hz2 hz0Impl (by positivity)
-  have affineHeightFinsupp : K.affineHeightImpl z a ≤ (K.Q : ℝ) ^ 28 * (K.Q * (2 / 5 * K.lam ^ 2) * (2 * K.J)) := by
+    exact mul_le_mul (mul_le_mul hj hN.kappa_bounds.2 hκ hN.starPos.le) hz2 hz0Impl (by positivity)
+  have affineHeightFinsupp : K.depthWeightedSum z a ≤ (K.Q : ℝ) ^ 28 * (K.Q * (2 / 5 * K.lam ^ 2) * (2 * K.J)) := by
     rw [affineHeightEqSum]
     calc ∑ i, (a i : ℝ) * (((i.2 : ℕ) + 1) * K.S.κ * z i.1)
         ≤ ∑ i, (a i : ℝ) * (K.Q * (2 / 5 * K.lam ^ 2) * (2 * K.J)) :=
           Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (htermImpl i) (a i).2
       _ = (∑ i, (a i : ℝ)) * (K.Q * (2 / 5 * K.lam ^ 2) * (2 * K.J)) := by rw [Finset.sum_mul]
       _ ≤ _ := mul_le_mul_of_nonneg_right hsum (by have := hN.starPos; positivity)
-  have hPowBound_73 : K.affineHeightImpl z a + K.erImpl 60 * K.lam * K.J ≤ K.D₁ := by
+  have hPowBound_73 : K.depthWeightedSum z a + K.erImpl 60 * K.lam * K.J ≤ K.D₁ := by
     have hOneIdentity_13 : K.erImpl 60 ≤ K.lam := (hN.powLePowOfLeOneInvPosLe (Nat.zero_le 60)).trans_eq RealDepData.LamLowDepData.lamIdentity_3
     have hW : 0 ≤ K.lam ^ 2 * K.J := by positivity
     have pointsInProof_17 : 100 * (K.Q : ℝ) ^ 29 ≤ (K.Q : ℝ) ^ 30 := hN.powLeF (by norm_num)

@@ -1,5 +1,5 @@
 import P.ExplicitAbelianVarieties.AbelianVarietyFoundations.LogLeTowerConst
-import P.ExplicitAbelianVarieties.GoodReduction.ComapSubmodule2
+import P.ExplicitAbelianVarieties.GoodReduction.Comap2
 import P.ExplicitAbelianVarieties.GoodReduction.SymCondition
 import P.ExplicitAbelianVarieties.GoodReduction.NumberFieldDimCondition
 
@@ -112,12 +112,12 @@ theorem symIdentity_37 {A : OverSpecGrpData K} {F : AlgebraicNumbersChartOpensCo
     have u (a : ComplexCarrier g) : (fun i => ((Pi.single a 1 : _ → ℤ) i : ℝ)) = Pi.single a 1 :=
       funext fun i => by simp [Pi.single_apply]
     simp [← hD, u]
-  have statement_eq_proof_type : of D = 16 • E := dIdentity_11 ((Group.isUnit _).map F.law) (inv ⟨s.1, s.2⟩) fun n =>
+  have argumentInProof_159 : of D = 16 • E := dIdentity_11 ((Group.isUnit _).map F.law) (inv ⟨s.1, s.2⟩) fun n =>
     (matrixLaw (s := ⟨s.1, s.2⟩) hχ hσ hjT hsym hD pair n).imp fun _ h => h.2
   have eq (a b) : B a b = 16 * explicitBounds a b := by
     obtain ⟨x, rfl⟩ := gEqInl a
     obtain ⟨y, rfl⟩ := gEqInl b
-    rw [hD, hsym, statement_eq_proof_type, show (16 • E).map ((↑) : ℤ → ℝ) = (16 : ℝ) • E.map (↑) from
+    rw [hD, hsym, argumentInProof_159, show (16 • E).map ((↑) : ℤ → ℝ) = (16 : ℝ) • E.map (↑) from
       ext fun a b => Int.cast_mul 16 (E a b), smul_mulVec, dotProduct_smul, smul_eq_mul]
   refine ⟨G, (differentiableAtGtTop eq).1, (differentiableAtGtTop eq).2, fun n n0 => (law n n0).imp fun U => .imp fun d h a o =>
     ⟨(h a o).1.2, (h a o).2.1, fun b q => ((h a o).2.2 b q).trans ?_⟩⟩
@@ -265,7 +265,7 @@ theorem AlgebraicNumbersChartOpensComplex.finiteDimensionalEqBaseChange [NumberF
     (hD : (N ^ (2 * b)).factorial * b + N ≤ D) (hK : finrank ℚ K ≤ n ∧ (discr K).natAbs ≤ n)
     (good : ∀ (w : heightOneSpectrum_2 K) (E : CharZeroIsAlgClosedCondition_7 w), n < E.p → RangePointsCondition A w) :
     ∃ (L : intermediateFieldAlgebraicClosure_2) (_ : NumberField L), finrank ℚ L ≤ D ∧
-      (discr L).natAbs ≤ 3 ^ (BotLtDvdMulTheory.towerConstImpl D * (n * n.factorial + n + 1)) ∧
+      (discr L).natAbs ≤ 3 ^ (BotLtDvdMulTheory.discrBoundConst D * (n * n.factorial + n + 1)) ∧
         ∀ σ : subgroupRingAut_2 (e '' K),
         (∀ x : L, σ.1 (e x) = e x) → ∀ y, N • y = 0 → X.action σ y = y := by
   have fin := nsmulAddMonoidHomInProof_2 explicitBoundsAbelianVariety

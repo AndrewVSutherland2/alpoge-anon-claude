@@ -105,7 +105,7 @@ theorem zMembership_2 {a : ℕ} (h : 3 ≤ a) : ∃ u, a ≤ u ∧ a * (a * (1 +
 theorem minpolyIdentitySingleMembership (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) {F : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (g : submoduleCompletion F) (jac : CharZeroMvPolynomialCondition_3 F S) (nu : ForAllDataFrameCondition F S) (up : LieFinrankCondition F S) (ch : BasisDifferentiableCondition F) (sz : MatrixIsHomogeneousCondition_2 F) :
     ballInProof_4 (casesZero F) S := fun D R b s l => by
   have IsAlgebraicCondition_2 : R ≤ F R := J.ackBound_7 g zero_le_one R
-  have B : ContainsSpecialLinearImpl (F R) := s.1.trans IsAlgebraicCondition_2
+  have B : IsLarge (F R) := s.1.trans IsAlgebraicCondition_2
   obtain ⟨u, u0, u1, primrecGtUnpair, wittVector⟩ := zMembership_2 (a := F R) (le_trans (by omega) B)
   exact baseThreePos_7 minpolyIdentity (s.2.1.1.trans IsAlgebraicCondition_2) IsAlgebraicCondition_2 (le_trans (by omega) B) u0 u1 primrecGtUnpair (wittVector.trans ((AckLeAckLtAckRightTheory.powBoundUnfold B).trans
     ((powBoundInProof_22 (i := 1) (k := 2) g R).trans (powBoundInProof_31 g l)))) (jac D R _ s le_rfl) (nu D R _ s le_rfl) (up D R _ s le_rfl) (ch D R _ s le_rfl)

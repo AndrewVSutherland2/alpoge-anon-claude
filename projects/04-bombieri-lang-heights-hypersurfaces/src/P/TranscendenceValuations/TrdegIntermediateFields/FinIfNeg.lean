@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.IsTranscendenceBasisNotGeTheory.C
 
-theorem selImpl (natDegreeBound : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (subMembership : UniformBounds.SubringSubCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (uniformPoints_52 : UniformPoints.C.ValuationSubringMatrixCondition_2) (isAlgClosedDistinct : UniformPoints.C.MulIdentityValuationSubringCondition) : UniformPoints.C.ValuationSubringTranscendental := by
+theorem selImpl (natDegreeBound : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (subMembership : UniformBounds.SubringSubCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (uniformPoints_52 : UniformPoints.C.ValuationSubringMatrixCondition_2) (isAlgClosedDistinct : UniformPoints.C.MulIdentityValuationSubringCondition) : UniformPoints.C.ValuationSubringTranscendental := by
   intro k K _ _ _ _ fg σ _ _ z D f ι _ b μ w l e T singleMembership hb ⟨analyticAtInProof, y, g, tb, g0Impl, hg⟩ ⟨j, tr⟩ hT
   have rr := (uniformPoints_9 k K fg σ z D f).1 μ
   obtain ⟨N, x, 𝒢, pd, fin, pu⟩ := uniformPoints_52 k K fg σ z D f ι b μ w singleMembership hb

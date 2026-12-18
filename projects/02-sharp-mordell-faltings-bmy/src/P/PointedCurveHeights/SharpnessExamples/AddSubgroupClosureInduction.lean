@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField Filter
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 theorem addSubgroupClosureInduction_2 : DerivationValuationSubringCondition_3 := by
   intro L _ D O s η h

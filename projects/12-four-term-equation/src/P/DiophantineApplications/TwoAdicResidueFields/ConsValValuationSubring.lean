@@ -2,7 +2,7 @@ import P.DiophantineApplications.FourTermFunctionFields.TacticVr
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] (E : Derivation K F F) (u θ η : Fin 4 → F) (δ : F → F)
 def subringIdentityColIdentity (i j : Fin 4) : F := subringIdentity E (u i) - subringIdentity E (u j)

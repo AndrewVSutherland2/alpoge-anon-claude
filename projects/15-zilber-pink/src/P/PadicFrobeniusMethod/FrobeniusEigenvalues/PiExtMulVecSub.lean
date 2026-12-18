@@ -1,7 +1,7 @@
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.TopLie
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.ExpSeriesHasSumExpOperator
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ExpMembership
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

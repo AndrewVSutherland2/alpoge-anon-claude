@@ -146,7 +146,7 @@ theorem aMemPow {W : Submodule k E} (h : (1 : E) ∈ W) {s : Set E} (hs : s ⊆ 
     obtain ⟨d, hd⟩ := hy
     exact ⟨c + d, ofIsomorphicEquiv hc hd⟩
 
-theorem isDedekindDomainNeIsIntegral {n : ℕ} (z : Fin n → E) (η : Fin r → Derivation k E E) (A : Subalgebra k E) (hA : A.FG)
+theorem exists_span_pow_derivation_bound {n : ℕ} (z : Fin n → E) (η : Fin r → Derivation k E E) (A : Subalgebra k E) (hA : A.FG)
     (hz : ∀ i, z i ∈ A) (hη : ∀ i, ∀ a ∈ A, η i a ∈ A) : ∃ (l c : ℕ) (x : Fin l → E),
     (∀ i, z i ∈ span k (range (Fin.cons 1 x : Fin (l + 1) → E)) ^ c) ∧
       ∀ i, ∀ a ∈ span k (range (Fin.cons 1 x : Fin (l + 1) → E)),

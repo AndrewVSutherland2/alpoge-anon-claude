@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.ResidueCoordinates.AlgebraMap
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 namespace XToNNRealLeIffLeCoeTheory
@@ -201,7 +201,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS) (
   have ho : ∀ α, -(200 * (Fintype.card σ : ℝ) * ST.scInProof.e * sc.T) ≤
       conePairing (w.spanUniv_2 J (fun α ω => X ω α)) (entropyFiltration w.W (C α)) := by
     intro α
-    have hLoc : Loc (C α) := (hXIdentity_5 α).1.rootSharpMordellConjecture (hCf α)
+    have hLoc : Loc (C α) := (hXIdentity_5 α).1.of_isDeterminedBy (hCf α)
     have hH : H (C α) ≤ ST.scInProof.T := by
       have a1 := logIdentityCardBoundLe (hXIdentity_5 α).1 (hCf α)
       have a2 := (hXIdentity_5 α).H
@@ -258,4 +258,4 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS) (
   have hmul := mul_le_mul_of_nonneg_right sqrtLog_7 hK
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

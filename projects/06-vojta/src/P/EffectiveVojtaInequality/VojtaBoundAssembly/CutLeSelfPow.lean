@@ -1,5 +1,5 @@
 module
-public import P.EffectiveVojtaInequality.VojtaBoundAssembly.CutOutInWeight
+public import P.EffectiveVojtaInequality.VojtaBoundAssembly.JacobianExchange
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 public import P.EffectiveVojtaInequality.SizeArithmetic.PowLePowRightTotalDegreeNeg
 
@@ -119,11 +119,11 @@ private theorem polynomialLeNatDegree {α β F : Type} [CommRing F] (f : α → 
   simp only [mul_one]
   exact le_totalDegree hm
 
-private theorem relativeInequalityAtLtCard_2 (hCutEqMin : CutOutInWeightImpl) {G G' : ℕ → ℕ} (hG : Lift G G') {g : ℕ} {σ F : Type} [Fintype σ]
+private theorem isEtalePointLtCard_2 (hCutEqMin : JacobianExchange) {G G' : ℕ → ℕ} (hG : Lift G G') {g : ℕ} {σ F : Type} [Fintype σ]
     [DecidableEq σ] [Field F] [CharZero F] {S : MvPolynomialSmallAevalIsLeftData σ} {c : S.γ → F} {t : σ → F} (hS : S.CardNatAbsCondition g)
-    (isIntegralInProof_181 : S.RelativeInequalityAt c t) (H : MvPolynomial (S.U ⊕ S.T) ℤ) (boundedDegree_138 : Bounded g H) (hHt : aeval (S.vEqAlgebraicIndependent c t) H = 0)
+    (isIntegralInProof_181 : S.IsEtalePoint c t) (H : MvPolynomial (S.U ⊕ S.T) ℤ) (boundedDegree_138 : Bounded g H) (hHt : aeval (S.vEqAlgebraicIndependent c t) H = 0)
     (hμ : aeval (Sum.elim (fun a : S.U => C (c a)) X : S.U ⊕ S.T → MvPolynomial S.T F) H ≠ 0) :
-    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.RelativeInequalityAt c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
+    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.IsEtalePoint c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
       S'.T.card < S.T.card := by
   set μ := aeval (Sum.elim (fun a : S.U => C (c a)) X : S.U ⊕ S.T → MvPolynomial S.T F) H with fractionalIdeal_5
   obtain ⟨l, j, hl, hE⟩ := hCutEqMin σ F F S.T (fun i => aeval (Sum.elim (fun j => C (c j)) X) (S.R i)) t μ isIntegralInProof_181.2
@@ -160,11 +160,11 @@ private theorem relativeInequalityAtLtCard_2 (hCutEqMin : CutOutInWeightImpl) {G
       · simp only [Function.update_of_ne hi]
     exact hfunImpl ▸ hE
 
-private theorem relativeInequalityAtEqCard_3 (hCutEqMin : CutOutInWeightImpl) {G G' : ℕ → ℕ} (hG : Lift G G') {g : ℕ} {σ F : Type} [Fintype σ]
-    [Field F] [CharZero F] {S : MvPolynomialSmallAevalIsLeftData σ} {c : S.γ → F} {t : σ → F} (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.RelativeInequalityAt c t)
+private theorem isEtalePointEqCard_3 (hCutEqMin : JacobianExchange) {G G' : ℕ → ℕ} (hG : Lift G G') {g : ℕ} {σ F : Type} [Fintype σ]
+    [Field F] [CharZero F] {S : MvPolynomialSmallAevalIsLeftData σ} {c : S.γ → F} {t : σ → F} (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.IsEtalePoint c t)
     (H : MvPolynomial (S.U ⊕ S.T) ℤ) (hH0 : H ≠ 0) (boundedDegree_138 : Bounded g H)
     (hμ : aeval (Sum.elim (fun a : S.U => C (c a)) X : S.U ⊕ S.T → MvPolynomial S.T F) H = 0) :
-    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.RelativeInequalityAt c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
+    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.IsEtalePoint c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
       S'.T = S.T ∧ S'.U.card < S.U.card := by
   classical
   have hE0 : sumAlgEquiv ℤ S.T S.U (rename Sum.swap H) ≠ 0 := by
@@ -214,11 +214,11 @@ private theorem disjSumGtRename {γ E F : Type} [Fintype γ] [Fintype E] [Field 
     · exact congrFun hw j
     · exact hvImpl _ (by simp)
 
-private theorem relativeInequalityAtLtCard_4 (hCutEqMin : CutOutInWeightImpl) {G G' : ℕ → ℕ} (hG : Lift G G') {g : ℕ} {σ F : Type} [Fintype σ]
+private theorem isEtalePointLtCard_4 (hCutEqMin : JacobianExchange) {G G' : ℕ → ℕ} (hG : Lift G G') {g : ℕ} {σ F : Type} [Fintype σ]
     [DecidableEq σ] [Field F] [NumberField F] {S : MvPolynomialSmallAevalIsLeftData σ} {c : S.γ → F} {t : σ → F} (hσ : Fintype.card σ ≤ g)
-    (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.RelativeInequalityAt c t) (r : ℝ) (P : MvPolynomial S.T F) (hP0 : P ≠ 0) (hNatDegreeLeN : P.totalDegree ≤ g)
+    (hS : S.CardNatAbsCondition g) (isIntegralInProof_181 : S.IsEtalePoint c t) (r : ℝ) (P : MvPolynomial S.T F) (hP0 : P ≠ 0) (hNatDegreeLeN : P.totalDegree ≤ g)
     (houseInProof_7 : ∀ α, ht (P.coeff α) ≤ r) (hEvalGtElim : eval (fun i : S.T => t i) P = 0) :
-    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.RelativeInequalityAt c' t ∧ (∀ j', (∃ j, c' j' = c j) ∨ ht (c' j') ≤ r) ∧
+    ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.IsEtalePoint c' t ∧ (∀ j', (∃ j, c' j' = c j) ∨ ht (c' j') ≤ r) ∧
       S'.T.card < S.T.card := by
   classical
   let E := S.T → Fin (g + 1)
@@ -315,11 +315,11 @@ private theorem relativeInequalityAtLtCard_4 (hCutEqMin : CutOutInWeightImpl) {G
 theorem cutLeSelfPow : CutOutInWeightCondition_3 := by
   intro hCutEqMin G G' hG g σ F _ _ _ S c t hσ hS isIntegralInProof_181
   classical
-  refine ⟨fun ⟨H, hH0, boundedDegree_138, hHt⟩ => ?_, fun r ⟨P, hP0, hNatDegreeLeN, houseInProof_7, hEvalGtElim⟩ => relativeInequalityAtLtCard_4 hCutEqMin hG hσ hS isIntegralInProof_181 r P hP0 hNatDegreeLeN houseInProof_7 hEvalGtElim⟩
+  refine ⟨fun ⟨H, hH0, boundedDegree_138, hHt⟩ => ?_, fun r ⟨P, hP0, hNatDegreeLeN, houseInProof_7, hEvalGtElim⟩ => isEtalePointLtCard_4 hCutEqMin hG hσ hS isIntegralInProof_181 r P hP0 hNatDegreeLeN houseInProof_7 hEvalGtElim⟩
   by_cases hμ : aeval (Sum.elim (fun a : S.U => C (c a)) X : S.U ⊕ S.T → MvPolynomial S.T F) H = 0
-  · obtain ⟨S', c', h1, h2, h3, h4, h5⟩ := relativeInequalityAtEqCard_3 hCutEqMin hG hS isIntegralInProof_181 H hH0 boundedDegree_138 hμ
+  · obtain ⟨S', c', h1, h2, h3, h4, h5⟩ := isEtalePointEqCard_3 hCutEqMin hG hS isIntegralInProof_181 H hH0 boundedDegree_138 hμ
     exact ⟨S', c', h1, h2, h3, Or.inr ⟨h4, h5⟩⟩
-  · obtain ⟨S', c', h1, h2, h3, h4⟩ := relativeInequalityAtLtCard_2 hCutEqMin hG hS isIntegralInProof_181 H boundedDegree_138 hHt hμ
+  · obtain ⟨S', c', h1, h2, h3, h4⟩ := isEtalePointLtCard_2 hCutEqMin hG hS isIntegralInProof_181 H boundedDegree_138 hHt hμ
     exact ⟨S', c', h1, h2, h3, Or.inl h4⟩
 
 end Arithmetic.V.EffectiveForm.PrimeCharPCondition

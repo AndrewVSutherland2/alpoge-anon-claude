@@ -389,9 +389,9 @@ theorem filterLePow_6 {K : ℕ} {T : ℕ → ℝ} (coefficientNormInProof : ∀ 
         have hB : 0 ≤ ∑ j, |((μ j : ℚ) : ℝ)| * |c| := Finset.sum_nonneg fun _ _ => by positivity
         nlinarith
 
-theorem locNotMem {K : ℕ} {T : ℕ → ℝ} (hT : UnlikelyIntersections.GL.submoduleInProof_26 T) {S : SequenceOfBlowups_2 K 0} (containsSpecialLinearLog : ContainsSpecialLinearImpl T S)
+theorem locNotMem {K : ℕ} {T : ℕ → ℝ} (hT : UnlikelyIntersections.GL.submoduleInProof_26 T) {S : SequenceOfBlowups_2 K 0} (containsSpecialLinearLog : PolynomiallyLarge T S)
     (hMax : UnlikelyIntersections.GL.SequenceOfBlowupsContainsSpecial T S) (himImpl : subringInProof_3 S (fun _ x => ∀ j, 0 ≤ (x.1 j).im)) :
-    ∃ S' : SequenceOfBlowups_2 K 0, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ ∀ j : Fin K,
+    ∃ S' : SequenceOfBlowups_2 K 0, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ ∀ j : Fin K,
       (Pi.single j (1 : ℚ) : Fin K → ℚ) ∉ UnlikelyIntersections.GL.Loc T S →
         subringInProof_3 S' (fun m x => submoduleInProof_23 T m < (x.1 j).im) := by
   classical
@@ -437,7 +437,7 @@ def RealZMODConditionCondition {K : ℕ} {ι L : Type} (T : ℕ → ℝ) (S : Se
       (Q → r = ℓ → ∃ C : ℝ, ∀ᶠ m in filterInProof_5, ∀ E, ‖E‖ ≤ T m ^ C * ‖B m E‖)
 
 theorem filterLeFrame (M : ModelInProof) (T : ℕ → ℝ) (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M) (hTT : UnlikelyIntersections.GL.submoduleInProof_26 T)
-    (containsSpecialLinearLog : ContainsSpecialLinearImpl T S) (hMax : UnlikelyIntersections.GL.SequenceOfBlowupsContainsSpecial T S) {α β L : Type} [Fintype α] [Fintype β] [Fintype L]
+    (containsSpecialLinearLog : PolynomiallyLarge T S) (hMax : UnlikelyIntersections.GL.SequenceOfBlowupsContainsSpecial T S) {α β L : Type} [Fintype α] [Fintype β] [Fintype L]
     (F : α → (Fin M.K → ℂ) → ℂ) (a : ℕ → β → α → ℂ) (𝔉 : Set (Fin M.K → ℂ)) (c : ℝ)
     (subsemiringMvPolynomial : ℕ → L → MvPolynomial (M.ι ⊕ Fin M.K) ℂ) (derivationAddSubmonoid_2 : ℕ)
     (monotoneInProof_94 : ∀ ζ ∈ 𝔉, ∀ j, 0 ≤ (ζ j).im ∧ |(ζ j).re| ≤ c)
@@ -448,7 +448,7 @@ theorem filterLeFrame (M : ModelInProof) (T : ℕ → ℝ) (S : SequenceOfBlowup
     (Q : Prop) (zetaInProof_5 : RealZMODConditionCondition T S subsemiringMvPolynomial Q)
     (Pm : M.ι → ℕ → MvPolynomial M.ι ℂ) (δ : ℕ) (hdegImpl : ∀ e m, (Pm e m).totalDegree ≤ δ)
     (hSubringGtMvPolynomial : ∀ e, subringInProof_3 S (fun m x => MvPolynomial.eval (matrixInProof_81 (g m x)) (Pm e m) = 0)) :
-    ∃ (S' : SequenceOfBlowups_2 M.K 0) (frameInProof : ModelEmbZetaZetaData M), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧
+    ∃ (S' : SequenceOfBlowups_2 M.K 0) (frameInProof : ModelEmbZetaZetaData M), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧
       D.ModelFrameSequenceOfBlowupsEmbData frameInProof T S' g (UnlikelyIntersections.GL.Loc T S) Pm ∧
       (Q → frameInProof.naturalInProof_11 = frameInProof.ℓ → ∃ C : ℝ, ∀ᶠ m in filterInProof_5, ∀ x x' : X frameInProof.PrimrecPredEncCondition frameInProof.ℓ,
         ‖x.2 - x'.2‖ ≤ T m ^ C * (‖x.1 - x'.1‖ + ‖frameInProof.h m x - frameInProof.h m x'‖)) := by

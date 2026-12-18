@@ -8,8 +8,8 @@ import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 theorem addGt_34 {m N : ℕ} [NeZero N] {E : MixedSampleSpace → Unit × Fin (m + 1) → ZMod N} (hE : IsUniformLocal E) :
     IsUniformLocal fun o (i : Fin (m + 1)) => E o ((), i) := by
@@ -32,4 +32,4 @@ theorem hEAddGt {w : ZeroFreeHalfPlane.PairMemDomUpperData} (r m k n : ℕ) (g :
   rw [coreInProof_72 r m k n g i₀ kl hMap P hP hmn E' (addGt_34 hEImpl)]
   exact h E E' hE
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory

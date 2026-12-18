@@ -1,5 +1,5 @@
 import P.MilnorWoodMethod.NormalCrossingCharts.SystemCondition
-import P.ArithmeticHyperbolicity.BranchedCovers.Algebraic
+import P.ArithmeticHyperbolicity.BranchedCovers.BranchedCoverInputs
 import P.MilnorWoodMethod.NormalCrossingCharts.TopologicalSpaceTowerConstants2
 
 noncomputable section
@@ -59,18 +59,18 @@ def TopologicalSpaceSpaceCondition_6 : Prop := ∀ (n : ℕ) (X : Type) [Topolog
   (∀ (T : ValuationAlgebraMapNatTraceDualData X n) (e : ℤ), T.CharZeroSchemeCondition 0 ∧ (T.CharZeroSchemeCondition φ → T.CharZeroSchemeCondition φ' → T.CharZeroSchemeCondition (φ + (e : ℝ) • φ'))) ∧
   (∀ (N : ℕ) (T : Fin N → ValuationAlgebraMapNatTraceDualData X n), U.IsConnectedCondition → ElimCondition_2 U T → ContinuousOn φ U.Ω → ContinuousOn φ' U.Ω →
     (∀ γ, ∃ l, (T γ).IsomorphicImpl_2 φ l ∧ (T γ).IsomorphicImpl_2 φ' l) → U.Le φ φ') ∧
-  (U.Le φ φ' → U.isBoundedAtImInftyGtModularForm φ ⊆ U.isBoundedAtImInftyGtModularForm φ' ∧ (U.EffectiveFormImpl φ → U.EffectiveFormImpl φ') ∧
-    (U.Le φ' φ → ∀ A : TowerConstantsImpl X, A.PlaceIsOfFinOrderCondition U φ → A.PlaceIsOfFinOrderCondition U φ'))
+  (U.Le φ φ' → U.isBoundedAtImInftyGtModularForm φ ⊆ U.isBoundedAtImInftyGtModularForm φ' ∧ (U.IsEffective φ → U.IsEffective φ') ∧
+    (U.Le φ' φ → ∀ A : CoveringTower X, A.PlaceIsOfFinOrderCondition U φ → A.PlaceIsOfFinOrderCondition U φ'))
 
 def TopologicalSpaceEffectiveForm_2 : Prop := ∀ (n e a b : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (φ φ' B : X → ℝ), U.IsConnectedCondition →
-  (∀ ε > (0 : ℝ), U.EffectiveFormImpl (φ + ε • U.α)) → (∀ ε > (0 : ℝ), U.EffectiveFormImpl (φ' + ε • U.α)) → U.Le 0 B →
-    U.EffectiveFormImpl ((e : ℝ) • B - U.α) → U.EffectiveFormImpl ((a : ℝ) • φ + (b : ℝ) • φ' + B)
+  (∀ ε > (0 : ℝ), U.IsEffective (φ + ε • U.α)) → (∀ ε > (0 : ℝ), U.IsEffective (φ' + ε • U.α)) → U.Le 0 B →
+    U.IsEffective ((e : ℝ) • B - U.α) → U.IsEffective ((a : ℝ) • φ + (b : ℝ) • φ' + B)
 
 def TopologicalSpaceIndepCondition : Prop := ∀ (n r : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (y : Fin r → X → ℂ)
   (b : Fin n → Fin r) (Λ : X → ℝ), U.IsConnectedCondition → (∀ i, U.MvPolynomialEvalCondition_3 (y i)) → U.Indep (y ∘ b) 1 → ContinuousOn Λ U.Ω →
-    U.EffectiveFormImpl Λ → ∃ g ∈ U.countableLeIntermediateField (Λ + (n + 1 : ℝ) • fun x => Real.log (1 + sNeMass y x)), g ≠ 0
+    U.IsEffective Λ → ∃ g ∈ U.countableLeIntermediateField (Λ + (n + 1 : ℝ) • fun x => Real.log (1 + sNeMass y x)), g ≠ 0
 
-def TopologicalSpaceTowerConstants_13 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (A : TowerConstantsImpl X) (κ Λ : X → ℝ),
+def TopologicalSpaceTowerConstants_13 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (A : CoveringTower X) (κ Λ : X → ℝ),
   U.MvPolynomialEvalCondition → A.GenusConditionDerivationCondition U κ Λ → U.countableLeIntermediateField Λ ⊆ U.isBoundedAtImInftyGtModularForm (κ + Λ)
 
 variable [Algebra k ℂ]
@@ -108,8 +108,8 @@ def target (A : MvPolynomialLenData k K n) (P : FilterCondition_2 K) (a : Fin A.
     (c M j e r : ℕ) : MvPolynomialAevalCondition R → ℝ :=
   (M : ℝ) • fieldEquivMatrixCondition A U c (integralIdentity_3 A a) - (j : ℝ) • (P.vEqAlgebraicIndependent 0 - P.vEqAlgebraicIndependent 1) - (e : ℝ) • P.vEqAlgebraicIndependent 4 + (r : ℝ) • P.factorialBound
 
-def TowerFactorialCondition : Prop := FilterConditionLenCondition fun {_ _} _ _ _ _ {n _} A P a U c => ∀ B : TowerConstantsImpl _, 0 < n → B.PlaceIsOfFinOrderCondition U P.ψ →
-  B.LogConditionCondition_2 U P.θ → U.CoeffFrameCondition P.θ → (∀ ε > (0 : ℝ), U.EffectiveFormImpl (fieldEquivMatrixCondition A U c (integralIdentity_3 A a) - P.ψ + ε • U.α)) ∧ ∀ M j e r,
+def TowerFactorialCondition : Prop := FilterConditionLenCondition fun {_ _} _ _ _ _ {n _} A P a U c => ∀ B : CoveringTower _, 0 < n → B.PlaceIsOfFinOrderCondition U P.ψ →
+  B.LogConditionCondition_2 U P.θ → U.CoeffFrameCondition P.θ → (∀ ε > (0 : ℝ), U.IsEffective (fieldEquivMatrixCondition A U c (integralIdentity_3 A a) - P.ψ + ε • U.α)) ∧ ∀ M j e r,
     ContinuousOn (target A P a U c M j e r) U.Ω ∧
       U.countableLeIntermediateField (target A P a U c M j e r) ⊆ U.isBoundedAtImInftyGtModularForm (target A P a U c (M + 1) j e r)
 
@@ -129,7 +129,7 @@ structure DomIntegralIdentityFinFaceData : Prop where
   cocyclesInProof_3 : ModelSubalgebraCondition
   two : CharZeroSubalgebraCondition_3
   glue : MaxCandidateOrderCondition
-  factorialBound : ContainsSpecialLinearImpl
+  factorialBound : BoundedByCoordinatePowers
   cardBoundBGt : DerivationModelCondition
   projection : PolynomialMvPolynomialNumRelData
   baseIdealMembership : ElimConditionCondition

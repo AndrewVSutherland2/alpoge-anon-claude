@@ -9,7 +9,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.IntegralEqMul2
 import P.ClassFieldTheory.ExplicitFormulaBounds.IntegralEqMul
 import P.ClassFieldTheory.ExplicitFormulaBounds.CountableIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace IsCompactContDiffCondition
 
@@ -261,4 +261,4 @@ theorem logDerivEqMul (F : ℂ → ℂ) (hF : Differentiable ℂ F) (hG : ExpCon
 
 end IsCompactContDiffCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

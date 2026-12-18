@@ -1,7 +1,7 @@
 module
 public import P.IntegralSubmoduleSystems.PrimeIdealComponents.IsoToF
 public import P.GaloisPrimeEstimates.WitnessPrimePowers.LogIdealIdentity
-public import P.GaloisGaussianGeometry.BaseGeometryExistence.RelEqPadicValInt
+public import P.GaloisGaussianGeometry.BaseGeometryExistence.ComapEqBot9
 
 @[expose] public section
 

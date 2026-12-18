@@ -10,7 +10,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation.DistTriangleDistCommTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation ArtinLSeries.PlaceApproximation.UnitLatticeChange
 open scoped NNReal NumberField
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -110,7 +110,7 @@ theorem zModIdentity_3 {h : SubmoduleMaskElimMaskData L} {p : valuationSubringIn
   have hσ := pairConditionIdentity_2 U.s σ hPtIdentity
   have hk : ∀ x, U.s.toExtInProof_2.b z (U.s.toExtInProof_2.isUnitIffEval x) = U.s.toExtInProof_2.b (k • z) (U.s.toExtInProof_2.isUnitIffEval (k • x)) := by
     intro x
-    rw [ArtinLSeries.LamDenseIsDenseLamData.artinLSeriesEq, ArtinLSeries.LamDenseIsDenseLamData.sumCongrEq]
+    rw [ArtinLSeries.LamDenseIsDenseLamData.realizeCentered_equivariant, ArtinLSeries.LamDenseIsDenseLamData.sumCongrEq]
   have hB : ∀ x, U.s.toExtInProof_2.b (k • z) (U.s.toExtInProof_2.isUnitIffEval x) =
       (PairCondition.subInProof_54 (h.detEqFromCols p)).mvPolynomialInProof_4 U.s.mvPolynomialEqAeval ((inlInProof_7 h.toExt).φ (k • z))
         ((PairCondition.subInProof_54 (h.detEqFromCols p)).R U.s.mvPolynomialEqAeval ((inlInProof_7 h.toExt).φ x)) := by

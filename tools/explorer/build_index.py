@@ -50,7 +50,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alpöge–Anonymous–Claude proof explorer</title>
-{{ROBOTS}}<link rel="stylesheet" href="style.css?v=20261216b">
+{{ROBOTS}}<link rel="stylesheet" href="style.css?v=20261218a">
 <style>
 body {{ overflow: auto; display: block; }}
 main {{ max-width: 1000px; margin: 0 auto; padding: 22px 20px 60px; }}

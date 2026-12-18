@@ -48,7 +48,7 @@ theorem aevalIdentity_311 (hρ : Homogeneous ρ) (groupInProof_3 : T.DualNumberR
   have hw : (s b' * Z b) * (s b • Z) b' = 1 := by
     calc (s b' * Z b) * (s b • Z) b' = (s b * Z b) * (s b' * Z b') := by simp only [Pi.smul_apply, smul_eq_mul]; ring
       _ = 1 := by rw [hs b hb, hs b' hb', one_mul]
-  have hP' : T.RelativeInequalityAt P b' (s b' • Z) := by
+  have hP' : T.HasChartCoords P b' (s b' • Z) := by
     have h := T.smul (hc') hP hw
     have hIsIntegralIdentity_3 : (s b' * Z b) • s b • Z = s b' • Z := by
       funext l

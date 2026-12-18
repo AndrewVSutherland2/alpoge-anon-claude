@@ -67,7 +67,7 @@ theorem subDirectSumSubmodules_2 (volume : MatrixSubCondition) (graph : MatrixSu
   have integralIdentity := volume A (RedDisjointEmptyLeftTheory.evalDistinctElim t) _ N hS (by omega) (natAbsLeN hN ht)
   have cut := graph A t Λ hΛ
   have ker : ((⊤ : A.M.Sub ι).directSum Λ) ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F (RedDisjointEmptyLeftTheory.evalDistinctElim t)) ⊥ =
-      RedDisjointEmptyLeftTheory.evalDistinctEqComapSubmodule (intMatrixCast A.F t) Λ := by
+      RedDisjointEmptyLeftTheory.evalDistinctEqComap (intMatrixCast A.F t) Λ := by
     rw [RedDisjointEmptyLeftTheory.oneApplyEq]
   have split : A.dg.deg ((⊤ : A.M.Sub ι).directSum Λ) = A.dg.deg Λ := by
     rw [A.dg.directSumSubmodules _ _ (SubmoduleSystem.GeneratedBy.top ι) hΛ, degEqZero_2, zero_add]

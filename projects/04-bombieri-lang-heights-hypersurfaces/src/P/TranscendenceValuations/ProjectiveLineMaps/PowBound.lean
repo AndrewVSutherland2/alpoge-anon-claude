@@ -2,7 +2,7 @@ import P.TranscendenceValuations.ProjectiveLineMaps.NatDegreeIdentity
 
 set_option autoImplicit false
 
-namespace ProjectiveLineDynamics.SchemeSettingImpl
+namespace ProjectiveLineDynamics.PairedDifferenceHeights
 open Finset
 
 variable {r m : ℕ}
@@ -86,4 +86,4 @@ theorem powBoundInProof_895 (hr : 5 ≤ r) (τ₀ τ : Fin r ⊕ Fin r ≃ Fin (
   · by_contra hj0
     linarith [hinImpl h0 hj, signIdentity j hj0]
 
-end ProjectiveLineDynamics.SchemeSettingImpl
+end ProjectiveLineDynamics.PairedDifferenceHeights

@@ -108,7 +108,7 @@ def SrcCompatAevalIffTgtData (θ : A → κ → ℂ) (e : κ ≃ Fin n) (q : Ide
   ∀ (Q : MvPolynomial κ ℂ) k, Q.IsHomogeneous k → (rename e Q ∈ q ↔ ∀ τ ∈ W, eval (θ τ) Q = 0)
 def Hom (q : Ideal (MvPolynomial (Fin n) ℂ)) : Prop := ∀ G ∈ q, ∀ k, homogeneousComponent k G ∈ q
 
-theorem coneImpl (fx : subgroupRingAut) (hM : F.ModelInProof Y θ 𝒯) (e : κ ≃ Fin n) {W : Set A} (hW : F.Subvariety Y (F.isHomogeneousIdentity θ) W) :
+theorem exists_isPrime_vanishingIdeal (fx : subgroupRingAut) (hM : F.ModelInProof Y θ 𝒯) (e : κ ≃ Fin n) {W : Set A} (hW : F.Subvariety Y (F.isHomogeneousIdentity θ) W) :
     ∃ q : Ideal (MvPolynomial (Fin n) ℂ), q.IsPrime ∧ Hom q ∧ SrcCompatAevalIffTgtData θ e q W := by
   obtain ⟨τ, hτ⟩ := hW.2.1
   obtain ⟨c₀, h0⟩ := Function.ne_iff.1 (hM.ne τ (by obtain ⟨T, -, rfl⟩ := hW.1; exact hτ.1))
@@ -206,7 +206,7 @@ theorem aevalNeEval {g M b : ℕ} (hq : ∀ T, T ∈ univFilter_2 g M ↔ Galois
   · rintro _ ⟨τ, hτ, rfl⟩
     exact (ev _ f).trans (h2 τ hτ.1 hτ.2 f hf)
 
-theorem ackBound {b x : ℕ} {f : ℕ → ℕ} (hb : ContainsSpecialLinearImpl b) (hn : n ≤ b) (f1 : Monotone f) (f2 : ∀ x, x ≤ f x) (hx : b ≤ x) :
+theorem ackBound {b x : ℕ} {f : ℕ → ℕ} (hb : IsLarge b) (hn : n ≤ b) (f1 : Monotone f) (f2 : ∀ x, x ≤ f x) (hx : b ≤ x) :
     ((fun e => f e ^ 2 ^ (n + 5))^[n + 1] x) ^ (n + 1) ^ 2 ≤ (fun e => E 1 (f e))^[b + 2] x := by
   have m := Function.monotone_iterate_of_id_le (f := fun e => E 1 (f e)) fun e => (f2 e).trans (rBound 1 _)
   have h0 : ∀ k, b ≤ f ((fun e => E 1 (f e))^[k] x) := fun k => hx.trans ((m (Nat.zero_le k) x).trans (f2 _))
@@ -230,7 +230,7 @@ theorem traceIdentity_3 (hq : ∀ g M, 0 < M → ∀ T, T ∈ univFilter_2 g M �
   have u := ackBound hb hn f1 f2 (show b ≤ δ + b + 1 by omega)
   have b0Impl : 65536 ≤ b := hb
   have sY : ∀ W, NcardUnivCondition M V W → W ⊆ pNeEval g := fun W h τ t => (hV.le (h.2.1 t)).1
-  choose! q q1Impl q2Impl q3Impl using fun W (h : NcardUnivCondition M V W) => coneImpl fx hM e h.1
+  choose! q q1Impl q2Impl q3Impl using fun W (h : NcardUnivCondition M V W) => exists_isPrime_vanishingIdeal fx hM e h.1
   have one : ∀ {d p} G, G ∉ p → G.totalDegree ≤ f d → 1 ≤ d → (∀ W, NcardUnivCondition M V W → p < q W → G ∈ q W) →
       ∃ Fs : Finset (MvPolynomial (Fin n) ℂ), Fs.card ≤ f d ∧ (∀ F ∈ Fs, ModularOptimalSubvarieties.subringInProof_3 ((⊤ : IntermediateField ℚ ℂ) : Set ℂ) (f d)
         univ F ∧ F ∉ p) ∧ ∀ r ∈ q '' {W | NcardUnivCondition M V W}, p < r → ∃ F ∈ Fs, F ∈ r := fun {d p} G a1 a2 a3 a4Impl =>

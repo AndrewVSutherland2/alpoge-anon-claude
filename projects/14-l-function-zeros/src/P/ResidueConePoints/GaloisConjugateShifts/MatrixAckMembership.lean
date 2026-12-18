@@ -14,7 +14,7 @@ open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ArtinLSeries.GaloisConjugateShifts.SliceRevTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.GaloisConjugateShifts
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.GaloisConjugateShifts
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -30,7 +30,7 @@ theorem measurableCondition_2 {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : Meas
   · simp [hz m hm']
 
 theorem qGt_2 {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S : ℝ}
-    {n : ℕ} (hS : 100 ≤ S) {q Q : ℕ} [NeZero q] (hqQ : q ≤ Q) (hbig : ContainsSpecialLinearImpl ω S n q)
+    {n : ℕ} (hS : 100 ≤ S) {q Q : ℕ} [NeZero q] (hqQ : q ≤ Q) (hbig : PrimePowersLe ω S n q)
     (differentiableOnEqExp : (Fintype.card w.D : ℝ) * Real.log Q ≤ S) (σ : Type) [Fintype σ] [DecidableEq σ] :
     w.MatrixPosCardBitsData ω S n (fun _ : σ => q) ∧ w.MatrixPosCardBitsData ω S n (fun _ : σ => Q) := by
   have hq0Impl : (0 : ℝ) < q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
@@ -66,7 +66,7 @@ theorem matrixAckMembership {w : PairMemDomUpperData L} {sc : UltrafilterTendsto
     (hcard : ((N * k * M * (r + 1) * 2 ^ g * Fintype.card (L ≃ₐ[ℚ] L) : ℕ) : ℝ) * 2 ^ (g + 1) ≤ S)
     (f : Fin N → ℤ → ℕ) {β₀ h η : ℝ} (hIcoInclusion : AddMonoidAlgebraCondition sc.ω sc.n k f β₀ h η)
     {c₀ : ℝ≥0} (hc₀ : 0 < c₀) (hOneBound_55 : c₀ ≤ 1) (realInProof_145 : (c₀ : ℝ)⁻¹ ≤ S)
-    {q : ℕ} [NeZero q] [NeZero (q * ⌈S ^ 20⌉₊ ^ (2 * g))] (hbig : ContainsSpecialLinearImpl sc.ω S sc.n q)
+    {q : ℕ} [NeZero q] [NeZero (q * ⌈S ^ 20⌉₊ ^ (2 * g))] (hbig : PrimePowersLe sc.ω S sc.n q)
     (differentiableOnEqExp : (Fintype.card w.D : ℝ) * Real.log (q * ⌈S ^ 20⌉₊ ^ (2 * g)) ≤ S)
     {B e : ℝ} (he₀ : 0 ≤ e) (he : (2 : ℝ) ^ g * (e + 3 * g / S) ≤ 1) (hB : B + g * S ^ 46 ≤ G)
     (hB' : (2 : ℝ) ^ g / (64 * k) * (B + g * S ^ 46) ≤ G) (τ : L ≃ₐ[ℚ] L)
@@ -171,7 +171,7 @@ theorem matrixAckMembership {w : PairMemDomUpperData L} {sc : UltrafilterTendsto
   let A : Nat.Primes → ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0 :=
     fun _ ν => artinLSeries_7 (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2)
   have hAst : ∀ P ∈ sc.ω.S, ∀ i, MeasurableCondition sc.n (A P i) ∧ ∀ m μ, (A P i m μ : ℝ) ≤ 51 * k :=
-    fun P hP i => MeasurableCeilMinLeMinLeftTheory.measurableCondition_49 w.fueterPolyaConjectureStatement hIcoInclusion hk hr hP i.1.1 _
+    fun P hP i => MeasurableCeilMinLeMinLeftTheory.measurableCondition_49 w.window_spec hIcoInclusion hk hr hP i.1.1 _
   have hASImpl : MeasurableConditionCardCondition sc.ω S sc.n A :=
     ⟨fun P hP => ⟨fun i => (hAst P hP i).1, fun i m μ => ((hAst P hP i).2 m μ).trans (by linarith)⟩,
       hCardIdentity_143, naturalInProof_40⟩

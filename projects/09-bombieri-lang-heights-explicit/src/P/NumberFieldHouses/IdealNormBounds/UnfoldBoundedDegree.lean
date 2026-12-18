@@ -104,7 +104,7 @@ private theorem abcStatementBound_20 (hH : NumberFieldAbcStatementCondition_8) (
 end
 
 theorem unfoldBoundedDegree : BoundedDegreeCondition_4 := by
-  unfold BoundedDegreeCondition_4 BoundedDegreeImpl
+  unfold BoundedDegreeCondition_4 ArchimedeanBoundedReduction
   intro hH hN hC F _ _ x δ hValueNonneg hδ1 hradImpl hx
   obtain ⟨k, hk, hw⟩ := infinitePlaceLeFinrank_13 x hC
   obtain ⟨h5, hle, hupImpl, hdefImpl⟩ := abcStatementBound_20 hH hN x hx k

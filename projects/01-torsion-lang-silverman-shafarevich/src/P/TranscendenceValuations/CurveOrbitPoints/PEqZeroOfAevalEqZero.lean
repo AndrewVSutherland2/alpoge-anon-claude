@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.CurveOrbitPoints.StatementEqProofType
+import P.TranscendenceValuations.CurveOrbitPoints.EqAndLinearReparamOfDvd
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 

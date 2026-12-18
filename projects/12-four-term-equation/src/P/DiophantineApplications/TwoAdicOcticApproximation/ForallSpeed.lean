@@ -1,8 +1,8 @@
-import P.DiophantineApplications.TwoAdicOcticApproximation.PairedWronskianRatio
+import P.DiophantineApplications.TwoAdicOcticApproximation.SubringNorm
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 variable {K : Type} {F : Type} [NormedField K] [Field F] [Algebra K F]
 local notation "ι" => algebraMap K F
@@ -33,13 +33,13 @@ structure RealDepData where
   subgroupEquiv_10 : subgroupEquiv 2 (z * t' - T * z')
   eq : x ^ 8 + 1 = T ^ 8 + z ^ 8
   totalDegreeIdentity : x ^ 7 * x' = T ^ 7 * t' + z ^ 7 * z'
-  speed : pairedWronskianRatio (p - x * z) < 1
+  speed : subringNorm (p - x * z) < 1
   h2 : ‖(2 : K)‖ = 1 / 2
   spec : Spec K t
   red : ∀ L : List (ℕ × A), (L.Forall fun q => subgroupEquiv q.1 q.2) → ∃ R : KillingFormToSubmoduleCondition K t, R.SrcCompatAevalIffTgtData L
-  subInProof : ∀ (L : List (ℕ × A)) (μ π s y₀ y₁ : A), (L.Forall fun q => subgroupEquiv q.1 q.2) → addSubgroupLam π → pairedWronskianRatio (2 : A) ≤ pairedWronskianRatio (μ ^ 4) →
-    pairedWronskianRatio (z - 1) ≤ pairedWronskianRatio μ → pairedWronskianRatio (x - T) ≤ pairedWronskianRatio μ → pairedWronskianRatio (2 * μ ^ 2) < pairedWronskianRatio π → subgroupEquiv 3 y₀ → subgroupEquiv 3 y₁ →
-    pairedWronskianRatio (g0Impl x z * p - π * s - T ^ 7 * y₀ - y₁) < pairedWronskianRatio π → ∃ R : KillingFormToSubmoduleCondition K t, R.SrcCompatAevalIffTgtData L ∧ ∃ y y', R.ValuationCondition 3 y ∧ R.ValuationCondition 3 y' ∧
+  subInProof : ∀ (L : List (ℕ × A)) (μ π s y₀ y₁ : A), (L.Forall fun q => subgroupEquiv q.1 q.2) → addSubgroupLam π → subringNorm (2 : A) ≤ subringNorm (μ ^ 4) →
+    subringNorm (z - 1) ≤ subringNorm μ → subringNorm (x - T) ≤ subringNorm μ → subringNorm (2 * μ ^ 2) < subringNorm π → subgroupEquiv 3 y₀ → subgroupEquiv 3 y₁ →
+    subringNorm (g0Impl x z * p - π * s - T ^ 7 * y₀ - y₁) < subringNorm π → ∃ R : KillingFormToSubmoduleCondition K t, R.SrcCompatAevalIffTgtData L ∧ ∃ y y', R.ValuationCondition 3 y ∧ R.ValuationCondition 3 y' ∧
       ∀ v, R.ρ v s = R.T v ^ 7 * y v + y' v
 
 variable {D : Derivation K F F}
@@ -56,18 +56,18 @@ theorem Frame.hasImpl {Φ : Frame D t} {L : List (ℕ × A)} (h : Φ.SignIdentit
 namespace RealDepData
 variable (C : RealDepData K t)
 include C
-theorem n2Impl : pairedWronskianRatio (2 : A) = 1 / 2 := nonnegativeEqNorm_2.trans C.h2
+theorem n2Impl : subringNorm (2 : A) = 1 / 2 := nonnegativeEqNorm_2.trans C.h2
 theorem valueNeZero_38 : (2 : A) ≠ 0 := nonnegativeNeZero (by rw [C.n2Impl]; norm_num)
-theorem eighthPowerDifference : (C.z ^ 8 - 1) * C.p = T ^ 7 * -(C.z * (T * C.x' - C.x * C.t')) + C.x * C.z' := by
+theorem z_pow_eight_sub_one_mul_p : (C.z ^ 8 - 1) * C.p = T ^ 7 * -(C.z * (T * C.x' - C.x * C.t')) + C.x * C.z' := by
   rw [C.hp]; linear_combination -C.z * C.x' * C.eq + C.z * C.x * C.totalDegreeIdentity
-theorem matrixInProof_104 {y y' : A} (hy : subgroupEquiv 3 y) (hy' : subgroupEquiv 3 y') : max (pairedWronskianRatio y) (pairedWronskianRatio y') ≤ pairedWronskianRatio (T ^ 7 * y + y') := by
+theorem matrixInProof_104 {y y' : A} (hy : subgroupEquiv 3 y) (hy' : subgroupEquiv 3 y') : max (subringNorm y) (subringNorm y') ≤ subringNorm (T ^ 7 * y + y') := by
   refine le_of_not_gt fun h => ?_
   obtain ⟨c, hc, e⟩ := primrecSuccNonneg_4 y y'
   have c0 : c ≠ 0 := nonnegativeNeZero (((isOfFinOrderLeSpan _).trans_lt h).trans_eq e.symm)
   obtain ⟨u, rfl, -, isUnitDet_2⟩ := hc.mulIdentity_10 ((le_max_left _ _).trans_eq e.symm)
   obtain ⟨u', rfl, -, hLogMax⟩ := hc.mulIdentity_10 ((le_max_right _ _).trans_eq e.symm)
   obtain ⟨R, -, -, h1, h2⟩ := C.red [(3, u), (3, u')] ⟨isUnitDet_2 _ hy, hLogMax _ hy'⟩
-  have h3 : pairedWronskianRatio (T ^ 7 * u + u') < 1 := hc.nonnegativeLtOne (((congrArg pairedWronskianRatio (by ring)).trans_lt h).trans_eq e.symm)
+  have h3 : subringNorm (T ^ 7 * u + u') < 1 := hc.nonnegativeLtOne (((congrArg subringNorm (by ring)).trans_lt h).trans_eq e.symm)
   have h4 : ∀ v, R.ρ v u = 0 ∧ R.ρ v u' = 0 := fun v => by
     have := R.z h3 v
     simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at this
@@ -75,28 +75,28 @@ theorem matrixInProof_104 {y y' : A} (hy : subgroupEquiv 3 y) (hy' : subgroupEqu
       (by c2 (R.G v).two, this) (by decide)
     exact ⟨b, by simpa [b] using this⟩
   exact (max_lt (hc.valuationStrictBound_2 c0 ((R.ker _).2 fun v => (h4 v).1)) (hc.valuationStrictBound_2 c0 ((R.ker _).2 fun v => (h4 v).2))).ne e.symm
-theorem subInProof_6 {π s y y' : A} (hπ : addSubgroupLam π) (hy : subgroupEquiv 3 y) (hy' : subgroupEquiv 3 y') (h : pairedWronskianRatio (π * s - (T ^ 7 * y + y')) < pairedWronskianRatio π) :
+theorem subInProof_6 {π s y y' : A} (hπ : addSubgroupLam π) (hy : subgroupEquiv 3 y) (hy' : subgroupEquiv 3 y') (h : subringNorm (π * s - (T ^ 7 * y + y')) < subringNorm π) :
     ∃ u u', subgroupEquiv 3 u ∧ subgroupEquiv 3 u' ∧ ∀ (R : KillingFormToSubmoduleCondition K t) v, R.ρ v s = R.T v ^ 7 * R.ρ v u + R.ρ v u' := by
-  have h1 := (C.matrixInProof_104 hy hy').trans ((congrArg pairedWronskianRatio (by ring)).trans_le (nonnegativeLeR (nonnegativeBound π s) h.le))
+  have h1 := (C.matrixInProof_104 hy hy').trans ((congrArg subringNorm (by ring)).trans_le (nonnegativeLeR (nonnegativeBound π s) h.le))
   obtain ⟨u, rfl, -, isUnitDet_2⟩ := hπ.mulIdentity_10 ((le_max_left _ _).trans h1)
   obtain ⟨u', rfl, -, hLogMax⟩ := hπ.mulIdentity_10 ((le_max_right _ _).trans h1)
   refine ⟨u, u', isUnitDet_2 _ hy, hLogMax _ hy', fun R v => ?_⟩
-  have := R.z (hπ.nonnegativeLtOne (g := s - (T ^ 7 * u + u')) ((congrArg pairedWronskianRatio (by ring)).trans_lt h)) v
+  have := R.z (hπ.nonnegativeLtOne (g := s - (T ^ 7 * u + u')) ((congrArg subringNorm (by ring)).trans_lt h)) v
   simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at this
   exact sub_eq_zero.1 this
 theorem logMax_2 {π s y y' : A} (hπ : addSubgroupLam π) (hy : subgroupEquiv 3 y) (hy' : subgroupEquiv 3 y')
-    (h : pairedWronskianRatio ((C.z ^ 8 - 1) * C.p - π * s - T ^ 7 * y - y') < pairedWronskianRatio π) :
+    (h : subringNorm ((C.z ^ 8 - 1) * C.p - π * s - T ^ 7 * y - y') < subringNorm π) :
     ∃ u u', subgroupEquiv 3 u ∧ subgroupEquiv 3 u' ∧ ∀ (R : KillingFormToSubmoduleCondition K t) v, R.ρ v s = R.T v ^ 7 * R.ρ v u + R.ρ v u' := by
   refine C.subInProof_6 (y := -(C.z * (T * C.x' - C.x * C.t')) - y) (y' := C.x * C.z' - y') hπ
     (((C.existsIsUnitFactorial.mul C.subgroupEquiv_8).existsCharZeroIsAlgClosed).intermediateFieldGt hy) ((C.mvPolynomialInProof_10.mul C.subgroupEquiv_12).intermediateFieldGt hy') ?_
-  rw [← nonnegativeIdentity]; exact (congrArg pairedWronskianRatio (by rw [C.eighthPowerDifference]; ring)).trans_lt h
-theorem mvPolynomialIffMatrix {u g : A} (h : ∀ (R : KillingFormToSubmoduleCondition K t) v, R.ρ v u ≠ 0) : pairedWronskianRatio (u * g) = pairedWronskianRatio g := by
+  rw [← nonnegativeIdentity]; exact (congrArg subringNorm (by rw [C.z_pow_eight_sub_one_mul_p]; ring)).trans_lt h
+theorem mvPolynomialIffMatrix {u g : A} (h : ∀ (R : KillingFormToSubmoduleCondition K t) v, R.ρ v u ≠ 0) : subringNorm (u * g) = subringNorm g := by
   refine le_antisymm (nonnegativeBound_3 u g) (le_of_not_gt fun a => ?_)
   obtain ⟨c, hc, e⟩ := nonnegativeIdentity_4 g
   have c0 : c ≠ 0 := nonnegativeNeZero (((isOfFinOrderLeSpan _).trans_lt a).trans_eq e.symm)
   obtain ⟨r, rfl, -⟩ := hc.mulIdentity_10 e.ge
   obtain ⟨R, -⟩ := C.red [] trivial
-  have h3 : pairedWronskianRatio (u * r) < 1 := hc.nonnegativeLtOne (((congrArg pairedWronskianRatio (by ring)).trans_lt a).trans_eq e.symm)
+  have h3 : subringNorm (u * r) < 1 := hc.nonnegativeLtOne (((congrArg subringNorm (by ring)).trans_lt a).trans_eq e.symm)
   refine (hc.valuationStrictBound_2 c0 ((R.ker r).2 fun v => ?_)).ne e.symm
   have := R.z h3 v
   rw [map_mul] at this
@@ -159,7 +159,7 @@ theorem IntermediateFieldValMaskMaskData.basicInProof [IsAlgClosed K] [CharZero 
     obtain ⟨o, b⟩ := Frame.hasImpl hΦ hL
     exact ⟨_, b⟩
   · rintro L μ π s y₀ y₁ hL ⟨c, hc⟩ m1 prodEqMul maxLeMaxRightMap modelInProof g1 g2 sizeInProof
-    have notBallCountable : pairedWronskianRatio π = ‖c‖ := by rw [pairedWronskianRatio, hc, ofRealEqComapIdentity]
+    have notBallCountable : subringNorm π = ‖c‖ := by rw [subringNorm, hc, ofRealEqComapIdentity]
     have p0 : 0 < ‖c‖ := ((isOfFinOrderLeSpan _).trans_lt sizeInProof).trans_eq notBallCountable
     have c0 : ι c ≠ 0 := (map_ne_zero _).2 (norm_pos_iff.1 p0)
     have e : ι (-1) * eeImpl a ^ 2 * natDegreeEqEval D a la 0 2 / 2 - a 1 ^ 7 * y₀ - y₁ =
@@ -170,7 +170,7 @@ theorem IntermediateFieldValMaskMaskData.basicInProof [IsAlgClosed K] [CharZero 
       linear_combination (-natDegreeEqEval D a la 0 2 / 2) * e8
     rw [primrecSuccNonneg_2, nonnegativeEqNorm_2, h2] at m1
     rw [(addSubgroupLam.contDiffAtEqFderiv_2 2).primrecSuccNonneg_3, primrecSuccNonneg_2, nonnegativeEqNorm_2, notBallCountable] at modelInProof
-    obtain ⟨Φ, hΦ, y, y', h3, h4, h5⟩ := h.2.2 (toFiniteUnion L) (pairedWronskianRatio μ) (-1) c y₀ y₁ (toFiniteUnion_2 L)
+    obtain ⟨Φ, hΦ, y, y', h3, h4, h5⟩ := h.2.2 (toFiniteUnion L) (subringNorm μ) (-1) c y₀ y₁ (toFiniteUnion_2 L)
       (le_of_pow_le_pow_left₀ four_ne_zero (isOfFinOrderLeSpan _) (by rw [mvPolynomialEqPow_2 _ 4 1 (by norm_num), pow_one]; exact m1))
       (succGt _) (sqrtBoundLeRfl prodEqMul) (sqrtBoundLeRfl maxLeMaxRightMap) (by rwa [mul_neg_one, norm_neg]) g1 g2
       (sqrtBoundLeRfl (by rw [e, ← notBallCountable, ← hc]; exact ad sizeInProof.le (nonnegativeBound π s)))

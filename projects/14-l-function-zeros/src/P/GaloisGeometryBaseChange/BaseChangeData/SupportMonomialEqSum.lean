@@ -4,7 +4,7 @@ public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.AddBound
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GenEqAlgebraMap
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.IffEquivIdentity
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 
 @[expose] public section
 

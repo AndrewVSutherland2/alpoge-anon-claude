@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.PrimeDigitElements.Small
 
 open scoped BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory
 
 theorem addLeLog_10 {T β Y d algebraMapInProof : ℝ} {n R a cH aH ddImpl Cc c : ℕ} (hT : 100 ≤ T) (hβ : 1 ≤ β)
     (hd1Impl : 1 ≤ d) (hd : d ≤ T) (hOneLeC_2 : 1 ≤ algebraMapInProof) (hAlgebraMapLeT : algebraMapInProof ≤ T) (hR1 : 1 ≤ R) (hR : (R : ℝ) ≤ T + 1)
@@ -143,4 +143,4 @@ theorem addLeLog_10 {T β Y d algebraMapInProof : ℝ} {n R a cH aH ddImpl Cc c 
     rw [← pow_mul]; exact inv_anti₀ (hPowEqPolynomial _) (pow_le_pow_right₀ coefficientNormInProof (by omega))
   exact ⟨h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory

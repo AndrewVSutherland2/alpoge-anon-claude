@@ -104,7 +104,7 @@ theorem normBoundInProof_61 {a : D.IsCompactIndLinearIndependentYData} {c : Matr
   obtain ⟨-, A, e, hA⟩ := hf
   obtain ⟨C, _, c1, -⟩ := (distBound_5 D).2.2.2.2
   have C0 : 0 ≤ C := (norm_nonneg _).trans (c1 _ mvPolynomialEqSum).2.2.2.2
-  obtain ⟨B, b, constantZeroImpl, hB⟩ := AutomorphicForms.Y.castGtNonneg a distBound_5
+  obtain ⟨B, b, argumentInProof_141, hB⟩ := AutomorphicForms.Y.castGtNonneg a distBound_5
   have g0Impl := valuePos_19 hx
   refine ⟨|A| * (1 + C * (B * (1 + ‖comapIdentity c‖) ^ b) ^ 2 / cardEqT D x) ^ e / cardEqT D x ^ k, b * 2 * e, fun ζ z => ?_⟩
   obtain ⟨y, t⟩ := T ζ z
@@ -115,7 +115,7 @@ theorem normBoundInProof_61 {a : D.IsCompactIndLinearIndependentYData} {c : Matr
     exact mul_le_mul_of_nonneg_left ((pow_le_of_le_one (by positivity) (pow_le_one₀ g0Impl.le (oneBound_33 hx)) two_ne_zero).trans
       (pow_le_pow_left₀ g0Impl.le k1Impl k)) (sq_nonneg _)) valueNonneg_88).2.trans (filterLeB t.1)
   have k3 := (hB (ζ • comapIdentity c) x hx).trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity)
-    (show 1 + ‖ζ • comapIdentity c‖ ≤ (1 + ‖comapIdentity c‖) * (1 + ‖ζ‖) by rw [norm_smul]; linarith [norm_nonneg ζ, norm_nonneg (comapIdentity c)]) b) constantZeroImpl)
+    (show 1 + ‖ζ • comapIdentity c‖ ≤ (1 + ‖comapIdentity c‖) * (1 + ‖ζ‖) by rw [norm_smul]; linarith [norm_nonneg ζ, norm_nonneg (comapIdentity c)]) b) argumentInProof_141)
   have k4 : ‖y‖ ≤ C * (B * (1 + ‖comapIdentity c‖) ^ b) ^ 2 / cardEqT D x * (1 + ‖ζ‖) ^ (b * 2) := by
     rw [div_mul_eq_mul_div, le_div_iff₀ g0Impl, pow_mul, mul_assoc, ← mul_pow, mul_assoc, ← mul_pow]
     refine (mul_le_mul_of_nonneg_left k1Impl (norm_nonneg y)).trans ?_

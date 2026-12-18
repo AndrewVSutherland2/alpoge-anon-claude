@@ -5,7 +5,7 @@ noncomputable section
 
 open NumberField Height Module Polynomial
 
-namespace Arithmetic.MilnorWood.CurvesImpl
+namespace Arithmetic.MilnorWood.SuperellipticBounds
 open CoversAndRothBounds
 
 def NumberFieldInjectiveCondition_2 : Prop := ∀ (E : Type) [Field E] [NumberField E] (d : ℕ) (α : Fin d → E), 3 ≤ d → Function.Injective α →
@@ -57,4 +57,4 @@ theorem BirationalData.top (s : BirationalData) (h₁ : CharZeroFaithfulSMulCond
   have finitePlace_15 := s.finitePlace_15 h₅
   exact ⟨finitePlace_13, finitePlace_15⟩
 
-end Arithmetic.MilnorWood.CurvesImpl
+end Arithmetic.MilnorWood.SuperellipticBounds

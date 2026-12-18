@@ -8,7 +8,7 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
@@ -18,22 +18,22 @@ namespace NeZeroAlgebraicNumbersCurData
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
 
-def CondSuccCondition (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p) (u : 𝓞 L) (x : w.W.M.F) : Prop :=
+def CondSuccCondition (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p) (u : 𝓞 L) (x : w.W.M.F) : Prop :=
   ∃ V₀ : MixedSampleSpace → 𝓞 L, Loc V₀ ∧ eventProbability (fun o => V₀ o ≠ D.divisorsImage.V none o + u * D.divisorsImage.V (some (.inr ())) o) ≤ sc.τ / 4 ∧
     w.SubmoduleZModCondition sc D.divisorsImage.a (fun α => α.elim V₀ fun γ => w.submoduleInProof_5 1 (D.divisorsImage.U γ)) x
 
-def FinrankNatDegreeCondition (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p) (x : w.W.M.F) : Prop :=
+def FinrankNatDegreeCondition (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p) (x : w.W.M.F) : Prop :=
   w.SubmoduleZModCondition sc (D.divisorsImage.a ∘ @Equiv.swap _ (Classical.decEq _) (none, D.divisorsImage.τ) (some (.inr ()), D.divisorsImage.τ)) D.divisorsImage.V x
 
 end NeZeroAlgebraicNumbersCurData
 
 structure NeZeroAlgebraicNumbersResData (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (c : ℕ) (σ₀ : Type) [Fintype σ₀] [DecidableEq σ₀]
     (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] (N : ℕ) [NeZero N]
-    (AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (C : Type) [Fintype C] [DecidableEq C] (p : valuationSubringInProof L) where
-  D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p
-  E : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p
+    (argumentInProof_130 : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (C : Type) [Fintype C] [DecidableEq C] (p : valuationSubringInProof L) where
+  D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p
+  E : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p
   X_eq : E.divisorsImage.X = D.divisorsImage.X
   prodSingleGt : E.Y = D.Y
   hDivisorsImageIdentity : E.divisorsImage.T₀ = D.divisorsImage.T₀
@@ -86,8 +86,8 @@ namespace NeZeroAlgebraicNumbersResData
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
-  (S : NeZeroAlgebraicNumbersResData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C p)
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {p : valuationSubringInProof L}
+  (S : NeZeroAlgebraicNumbersResData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C p)
 
 def Φ (v : C) : (w.A.res p.1.P).M.F := w.resInProof p (S.xs v)
 
@@ -110,4 +110,4 @@ def SubmonoidEndOnePointCondition_2 (ζ : submonoidEnd (haveIPrime_2 p.1.P) (w.A
 
 end NeZeroAlgebraicNumbersResData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

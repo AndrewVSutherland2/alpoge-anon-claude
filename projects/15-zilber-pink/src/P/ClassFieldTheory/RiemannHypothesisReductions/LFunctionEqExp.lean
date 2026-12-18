@@ -1,9 +1,9 @@
 import Mathlib
 import P.ClassFieldTheory.IdealLSeries.LSeriesEqExp
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -29,6 +29,6 @@ theorem lFunctionEqExp {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {s :
       exp (LSeries (fun n ↦ χ n * (ArithmeticFunction.vonMangoldt n : ℂ) / (Real.log n : ℂ)) s) := by
   rw [DirichletCharacter.LFunction_eq_LSeries χ hs, DirichletCharacter.LSeries_eq_exp_LSeries χ hs]
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

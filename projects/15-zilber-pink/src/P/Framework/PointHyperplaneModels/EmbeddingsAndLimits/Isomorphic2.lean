@@ -96,7 +96,7 @@ private theorem stepIdentity_4 [Infinite K] {N : FiniteMassSubmoduleSystem.{0} K
     (a : ℝ) : (E.saturatedFiltration.fiber p).step a = (E.saturatedHullFamily (E.sectionCoeffCountAt a) (E.sectionCoeffCountAt a)).map (monomialRow p _) := by
   rw [SaturatedFiltration.fiber, IsL2Filtration.stepEqApp]
   exact E.isSaturatedIdentity _ hp
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {k : ℕ} {D : ∀ i, Data (M i) k} {D' : Data M' k} (hg : ∀ i, (D i).g = D'.g) (hR : ∀ i, (D i).R = D'.R)
   (hz : ∀ v a, (U.idealInclusion fun i => ((D i).z v).step a) = (D'.z v).step a)
 theorem idealInclusionIdentity_28 {J : Type} [Fintype J] (A : J → ∀ i, (M i).Sub Unit) :
@@ -127,5 +127,5 @@ theorem idealInclusionEqStep [Infinite K] {p : K × K} (hp : p ≠ 0) (a : ℝ) 
   have h : ∀ i, ((D i).saturatedFiltration.fiber p).step a = ((D i).saturatedHullFamily (D'.sectionCoeffCountAt a) (D'.sectionCoeffCountAt a)).map (monomialRow p _) :=
     fun i => by rw [stepIdentity_4 _ hp, hidx]
   rw [funext h, U.idealInclusionIdentity_4, idealInclusionIdentity_27 hg hR hz, stepIdentity_4 _ hp]
-end CMFieldPropertiesImpl
+end Auxiliary
 end ArithmeticProofFramework.BinaryForms

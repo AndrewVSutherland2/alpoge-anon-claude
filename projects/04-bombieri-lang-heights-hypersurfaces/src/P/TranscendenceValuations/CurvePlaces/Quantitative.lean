@@ -6,7 +6,7 @@ noncomputable section
 namespace submoduleInProof_65
 open MvPolynomial IntermediateField FunctionFieldHeights UniformBounds GT Set
 
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable (k E : Type) [Field k] [Field E] [Algebra k E] {Ω R ι α : Type} [Field Ω] [Field R] [Algebra Ω R] {n : ℕ}
 def genusImpl : ℕ :=
   sInf {g | ∀ D : PlaceImpl k E →₀ ℕ, ∃ f : Fin (D.degree + 1 - g) → E, LinearIndependent k f ∧ ∀ i (v : PlaceImpl k E), v.WithTopCondition (f i) (-D v)}
@@ -26,7 +26,7 @@ def DerivationLogCondition (J : Set ι) (x : ι → R) : Prop := ∃ (n : ℕ) (
 variable (R) in
 def CurvesImpl [Algebra k R] (q : ℕ → ∀ (E : Type) [Field E] [Algebra k E], (R → E) → Prop) : Prop :=
   ∃ (G : Finset R) (C : ℕ), ∀ (E : Type) [Field E] [Algebra k E] [IrreducibleSubmoduleCondition k E] (p : R → E), Pt k G p → q C E p
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 
 def IsCMCondition (q : ∀ (k Ω R ι β : Type) [Field k] [Field Ω] [Field R] [Algebra Ω R] [Algebra k R] [Fintype ι] [Fintype β], Set ι → (ι → R) → (β → R) → Prop) : Prop :=
   BGtPrimePrimeSetoidData fun k Ω R _ _ _ _ _ _ => IsAlgClosed k → ∀ (ι β : Type) [Fintype ι] [Fintype β] (J : Set ι) (x : ι → R) (b : β → Ω),
@@ -52,6 +52,6 @@ def NumberFieldIsGeneralTypeCondition : Prop := BGtPrimePrimeSetoidData fun k Ω
 def ForAllDataPolynomialCondition : Prop := (∀ (k E : Type) [Field k] [IsAlgClosed k] [CharZero k] [Field E] [Algebra k E] [IrreducibleSubmoduleCondition k E], aevalIdentity_3 k E = 2 - 2 * genusImpl k E) ∧
   ∀ (Ω R ι : Type) [Field Ω] [CharZero Ω] [Field R] [Algebra Ω R] [Fintype ι] [Nonempty ι] (x : ι → R), DerivationLogCondition Ω univ x ↔ GeneralType Ω R
 
-def QuantitativeImpl : Prop := IsCMConditionIsAlgebraicCondition ∧ IsCMConditionCurvesCondition ∧ HyperbolicImpl ∧ NumberFieldMvPolynomialCondition_6 ∧ NumberFieldIsGeneralTypeCondition ∧ ForAllDataPolynomialCondition
+def FunctionFieldHeightBounds : Prop := IsCMConditionIsAlgebraicCondition ∧ IsCMConditionCurvesCondition ∧ HyperbolicImpl ∧ NumberFieldMvPolynomialCondition_6 ∧ NumberFieldIsGeneralTypeCondition ∧ ForAllDataPolynomialCondition
 
 end submoduleInProof_65

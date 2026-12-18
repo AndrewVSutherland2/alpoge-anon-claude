@@ -81,11 +81,11 @@ theorem zModEqFinsupp (l : ℕ) : reduceModP (basisVec l : VectorModPow p j) = F
 theorem zModNeZero_2 (l : ℕ) : reduceModP (basisVec l : VectorModPow p j) ≠ 0 := by
   rw [zModEqFinsupp]
   exact Finsupp.single_ne_zero.2 one_ne_zero
-theorem generalPositionSubmoduleZMod_2 (l : ℕ) : GeneralPositionImpl {oneLeMulOfOneLeOfOneLe_2 p j l} (submoduleZMod_6 p j l) := by
+theorem generalPositionSubmoduleZMod_2 (l : ℕ) : IsUniformEncoding {oneLeMulOfOneLeOfOneLe_2 p j l} (submoduleZMod_6 p j l) := by
   refine ⟨submoduleZMod_15 (zModNeZero_2 l), ?_⟩
   rw [submoduleZModEqCoord]
   exact coordInProof (powBoundInProof_21 p j) _
-theorem generalPositionSubmoduleZMod {a b : ℕ} (h : a ≠ b) : GeneralPositionImpl (flatInProof p j a b) (pairVariables (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) :=
+theorem generalPositionSubmoduleZMod {a b : ℕ} (h : a ≠ b) : IsUniformEncoding (flatInProof p j a b) (pairVariables (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) :=
   (generalPositionSubmoduleZMod_2 a).evalEqZero (generalPositionSubmoduleZMod_2 b) (Finset.disjoint_singleton.2 fun e => h (iffInjectivePrime.1 e))
 omit [Fact p.Prime] in
 theorem disjointInProof_3 {a b c d : ℕ} (h : a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d) :
@@ -119,7 +119,7 @@ theorem existsSubmoduleZModSubgroupZMod (W : ResidueGaussianGeometry p) [W.IsDen
     existsSpanUnivMatrixCondition_2 (W := W) hE (by simpa [submoduleZModEqCoord] using rangeImageGtCoord evenEmbedding hq d)
   have subringInProof_24 := fun (y : W.M.F) => matrixIdentity_97 (p := y) topInProof ⟨hMatrixConditionIdentity_5, hTopInProof_51.monoSubsetUnionLeft⟩ ⟨hTopKeep, hTopInProof_49.monoSubsetUnionLeft⟩
   obtain ⟨D⟩ := nonempty_primeDigitModel (W := W)
-  have dualNumberModel : ∀ I, GeneralPositionImpl I (submoduleSize I) := fun I => ⟨submoduleSize_4 I, ExportDependsOnTheory.setoidIff.2 (setoidIdentity I)⟩
+  have dualNumberModel : ∀ I, IsUniformEncoding I (submoduleSize I) := fun I => ⟨submoduleSize_4 I, ExportDependsOnTheory.setoidIff.2 (setoidIdentity I)⟩
   have traceEqMul_2 : ∀ I ⊆ coordIndices (p ^ (j + 1)) evenEmbedding d,
       L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (j + 1) fun α : Fin d => submoduleZMod_6 p j α) hyInProof_2 (entropyFiltration W (submoduleSize I)) := by
     intro I

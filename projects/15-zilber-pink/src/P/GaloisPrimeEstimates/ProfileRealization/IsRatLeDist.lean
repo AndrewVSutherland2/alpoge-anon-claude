@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -26,4 +26,4 @@ theorem isRatLeDist (w : PairMemDomUpperData L) (ω : TotalDegreeRegularConditio
   obtain ⟨v, h1, h2, -, h3⟩ := isRatLeDist_3 w ω hω hS hc hδ hδ₁ hR hR' hB hB' hΛ hy hz
   exact ⟨v, h1, h2, h3⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

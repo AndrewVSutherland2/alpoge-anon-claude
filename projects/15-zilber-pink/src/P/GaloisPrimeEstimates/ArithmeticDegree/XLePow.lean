@@ -4,7 +4,7 @@ public import Mathlib
 @[expose] public section
 
 open scoped BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.PowMulHTTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowMulHTTheory
 
 theorem xLePow_18 {k c : ℕ} (hc : 1 ≤ c) (hk : 0 < k) {Ps : Finset Nat.Primes} {sh : Nat.Primes → ℝ}
     {r n E hi : Fin k → ℝ} {s : Fin k → Nat.Primes → ℝ} {f : Nat.Primes → ℝ}
@@ -350,4 +350,4 @@ theorem xLePow_18 {k c : ℕ} (hc : 1 ≤ c) (hk : 0 < k) {Ps : Finset Nat.Prime
     div_le_div_of_nonneg_right hnum hm0.le
   linarith only [hX, hY, hAddEqBy_174, e1, e2, h3]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.PowMulHTTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowMulHTTheory

@@ -5,9 +5,9 @@ import P.PointedCurveHeights.PointedCurveNormalForms.EvalIffAeval
 import P.PointedCurveHeights.PointedCurveNormalForms.RangeAeval
 import P.PointedCurveHeights.PointedCurveNormalForms.RangeIdeal2
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
-open MvPolynomial Arithmetic.MilnorWood.GenusImpl MetricBallTheory.CharZeroValuationSubringCondition_2
+open MvPolynomial Arithmetic.MilnorWood.PointedCurveNormalForms MetricBallTheory.CharZeroValuationSubringCondition_2
 open scoped LaurentSeries
 
 section Abstract
@@ -178,4 +178,4 @@ theorem smoothHypersurfacesEffectiveForm_4 : ArithmeticGenusCondition_13 := by
   exact ⟨ExistsEqPowRootMultiplicityMulAndTheory.rangeAeval_2 y z hyc hPolynomialDistinct_12 χ,
     ExistsSubOneMemAndSmulLeOfFgOfLeTheory_2.rangeIdeal y z hfin hptImpl χ⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

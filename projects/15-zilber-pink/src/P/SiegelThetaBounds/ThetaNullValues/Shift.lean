@@ -6,23 +6,23 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties
 open Matrix Complex SiegelModularVarieties
-open SiegelOptimalBounds (E ContainsSpecialLinearImpl)
+open SiegelOptimalBounds (E IsLarge)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
-def ContainsSpecialLinearCardCondition_15 : Prop := ∀ (κ : Type) [Fintype κ], ∀ R₀ : ℕ, ContainsSpecialLinearImpl R₀ → Fintype.card κ ≤ R₀ → ∃ e : ℕ, e ≤ E 5 R₀ ∧
+def ContainsSpecialLinearCardCondition_15 : Prop := ∀ (κ : Type) [Fintype κ], ∀ R₀ : ℕ, IsLarge R₀ → Fintype.card κ ≤ R₀ → ∃ e : ℕ, e ≤ E 5 R₀ ∧
   ∀ (ι : Type) (N : ℕ) (A : ι → κ → ℤ) (b : ι → ℤ),
   (∀ i, |b i| ≤ N ∧ ∀ k, |A i k| ≤ N) →
   (∀ x : κ → ℚ, (∀ i, ∑ k, (A i k : ℚ) * x k = 0) → x ∈ Submodule.span ℚ
     {y | ∃ z : κ → ℤ, (∀ k, |z k| ≤ (N + 2) ^ e) ∧ (∀ i, ∑ k, A i k * z k = 0) ∧ y = fun k => (z k : ℚ)}) ∧
   ((∃ x : κ → ℝ, ∀ i, ∑ k, (A i k : ℝ) * x k = b i) → ∃ (q : ℕ) (z : κ → ℤ), 0 < q ∧ q ≤ (N + 2) ^ e ∧
     (∀ k, |z k| ≤ (N + 2) ^ e) ∧ ∀ i, ∑ k, A i k * z k = q * b i)
-def ContainsSpecialLinearLieCondition_4 : Prop := ∀ g r (c : ℝ), 0 < c → ∀ R₀ : ℕ, ContainsSpecialLinearImpl R₀ → g ≤ R₀ → r ≤ R₀ → c⁻¹ ≤ R₀ → ∃ e : ℕ, e ≤ E 10 R₀ ∧
+def ContainsSpecialLinearLieCondition_4 : Prop := ∀ g r (c : ℝ), 0 < c → ∀ R₀ : ℕ, IsLarge R₀ → g ≤ R₀ → r ≤ R₀ → c⁻¹ ≤ R₀ → ∃ e : ℕ, e ≤ E 10 R₀ ∧
   ∀ (𝔩 : Lie (g + r)) T N, MorGtSubmoduleCondition c T → SubSubmoduleCondition 𝔩 T → TotalDegreeCondition 𝔩 N →
   ∃ (q : ℕ) (v₀ : subringInProof_9 g r ℤ) (s₀ : subalgebraInProof_3 r ℤ) (lieInProof_138 : Lie (g + r)), 0 < q ∧ q ≤ (N + 2) ^ e ∧ s₀.IsSymm ∧
     (∀ i j, |v₀ i j| ≤ (N + 2) ^ e) ∧ (∀ i j, |s₀ i j| ≤ (N + 2) ^ e) ∧
     numberFieldHeight (mulMembership 1 ((q : ℚ)⁻¹ • v₀.map Int.cast) ((q : ℚ)⁻¹ • s₀.map Int.cast)) lieInProof_138 𝔩 ∧ submatrixIdentity_2 g r ∈ lieInProof_138.normalizer ∧
     (IntegralIdentityLogCondition 𝔩 T → submatrixIdentity_2 g r ∈ lieInProof_138) ∧ SubmoduleSpanCondition (valuationBound_7 lieInProof_138).toSubmodule ((N + 2) ^ e) ∧ SubmoduleSpanCondition (valuationEqOne_3 lieInProof_138) ((N + 2) ^ e) ∧
     SubmoduleSpanCondition (subInProof_7 lieInProof_138) ((N + 2) ^ e)
-def ContainsSpecialLinearLieCondition : Prop := ∀ g r (c : ℝ), 0 < c → ∀ R₀ : ℕ, ContainsSpecialLinearImpl R₀ → g ≤ R₀ → r ≤ R₀ → c⁻¹ ≤ R₀ → ∃ e : ℕ, e ≤ E 10 R₀ ∧
+def ContainsSpecialLinearLieCondition : Prop := ∀ g r (c : ℝ), 0 < c → ∀ R₀ : ℕ, IsLarge R₀ → g ≤ R₀ → r ≤ R₀ → c⁻¹ ≤ R₀ → ∃ e : ℕ, e ≤ E 10 R₀ ∧
   ∀ (𝔥 : Lie (g + r)) T N, MorGtSubmoduleCondition c T → IntegralIdentityLogCondition 𝔥 T → TotalDegreeCondition 𝔥 N →
   ∃ (h l : idealMvPowerSeries_2 (g + r) × idealMvPowerSeries_2 (g + r) → matrixSymplecticGroup (g + r) ℤ), (∀ k i j, |h k i j| ≤ (N + 2) ^ e ∧ |l k i j| ≤ (N + 2) ^ e) ∧
     integralBound 𝔥 = Submodule.span ℂ (Set.range fun k => toC (derivationInProof (h k))) ∧
@@ -45,7 +45,7 @@ end OptimalSubvarieties
 
 namespace MixedSiegelBounds.R
 open SiegelModularVarieties SiegelOptimalBounds
-variable {g r M a b R₀ : ℕ} (hB₀ : ContainsSpecialLinearImpl R₀)
+variable {g r M a b R₀ : ℕ} (hB₀ : IsLarge R₀)
 include hB₀
 theorem addBound_37 (ha : a ≤ R₀) (hb : b ≤ R₀) : a + b ≤ E 1 R₀ := polynomialIdentity_2 (k := 0) hB₀ (by repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.up (by with_reducible assumption) (by norm_num)) | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly _ (by with_reducible assumption)) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.max) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide))
 theorem cardBound_78 (hg : g ≤ R₀) : Fintype.card (idealMvPowerSeries_2 g) ≤ E 1 R₀ := polynomialIdentity_2 (k := 0) hB₀ (by simp only [Fintype.card_sum, Fintype.card_fin]; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.up (by with_reducible assumption) (by norm_num)) | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly _ (by with_reducible assumption)) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.max) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide))

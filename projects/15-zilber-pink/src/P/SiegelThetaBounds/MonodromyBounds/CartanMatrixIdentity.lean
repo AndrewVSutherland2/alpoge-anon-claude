@@ -14,10 +14,10 @@ theorem cartanMatrixIdentity : CanonicalHeightsSubmonoidCondition := fun ch auIm
   have z := zzImpl h
   have b := ValInvImpTheory.factorialBound h.factorialBound (j := 6)
   have le : ∀ {P : ℕ → Prop} {c}, P c → c ≤ (sAImpl b).mvPolynomialInProof_3 99 → Le R 120 P := fun p q => ⟨_, q.trans (ValInvImpTheory.addIdentity_4.le.trans (ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe (by decide))), p⟩
-  have := z.nonnegativeInProof
+  have := z.n_le
   have := z.dt
   have : mulIdentity (sAImpl b) c₀ 0 := ⟨ValInvImpTheory.powIdentity_2 (j := 6) l⟩
-  obtain ⟨g, g1, g2⟩ := langSilvermanConjectureCanonical (grImpl (Fin D.n × Fin D.n) _ (ValInvImpTheory.factorialBound b (j := 1)) (subgroupEquivEval (sAImpl b) _ 1))
+  obtain ⟨g, g1, g2⟩ := exists_le_A_of_exists_le_E (grImpl (Fin D.n × Fin D.n) _ (ValInvImpTheory.factorialBound b (j := 1)) (subgroupEquivEval (sAImpl b) _ 1))
   have : mulIdentity (sAImpl b) g 9 := ⟨g1.trans (ValInvImpTheory.addIdentity_4.le.trans (ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe (by decide)))⟩
   have : mulIdentity (sAImpl b) (Module.finrank ℝ (FlipCondition D.n ℝ) + 2 * (Fintype.card (Fin D.n) + 2)) 9 := ⟨by
     rw [Module.finrank_matrix, Module.finrank_self]; exact subgroupEquivEval _ _ _⟩

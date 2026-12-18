@@ -12,7 +12,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.LogLeLogIffPowLeTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.LogLeLogIffPowLeTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -26,7 +26,7 @@ theorem sNeToFinset : ∀ c' : ℕ, ∃ naturalInProof_34 C₀ : ℕ, ∀ ce : �
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := le_trans (by norm_num) st.step.ge
   have hPowBound_3 : Θ ≤ sc.T := le_trans (le_self_pow₀ hOneStrictBound_2 (by omega)) st.step.pow_le
-  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans st.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans st.scales.hPowLeH
   have hhT : (1 : ℝ) ≤ h * sc.T := by nlinarith
   set g := ArtinLSeries.BoxShearEstimates.MeasurableCeilLtSelfPowTheory.expToNat hh hη existsCongr 0 (FilterExpCondition.logInProof_3 η) with hg
   have hβ : g.β = h := by
@@ -70,18 +70,18 @@ theorem sNeToFinset : ∀ c' : ℕ, ∃ naturalInProof_34 C₀ : ℕ, ∀ ce : �
   have hContinuousEqContinuousCircleMap : (sc.T ^ (c' + 1))⁻¹ ≤ (sc.T ^ c')⁻¹ := inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof hcc)
   have hAddLeFoldl : ParWidthFactorialBoundTestData c' sc g := by
     show (_ ∧ _) ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _
-    refine ⟨⟨?_, ?_⟩, hPowEqBy_32.trans hPowBound_3, hExpEqExpLeExp.trans (by linarith [sc.tEqLeSelfPowLe]), ?_, ?_, ?_, st.isDedekindDomainNeIsIntegral.realInProof_7,
-      fun P hP => ⟨(st.isDedekindDomainNeIsIntegral.thin P hP).1, (st.isDedekindDomainNeIsIntegral.thin P hP).2.trans ?_⟩, st.isDedekindDomainNeIsIntegral.powBoundInProof_17⟩
-    · rw [st.isDedekindDomainNeIsIntegral.fderivEqElim]
+    refine ⟨⟨?_, ?_⟩, hPowEqBy_32.trans hPowBound_3, hExpEqExpLeExp.trans (by linarith [sc.tEqLeSelfPowLe]), ?_, ?_, ?_, st.scales.realInProof_7,
+      fun P hP => ⟨(st.scales.thin P hP).1, (st.scales.thin P hP).2.trans ?_⟩, st.scales.powBoundInProof_17⟩
+    · rw [st.scales.fderivEqElim]
       exact inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof hce)
     · rw [hβ]
-      exact st.isDedekindDomainNeIsIntegral.hLe_13
+      exact st.scales.hLe_13
     · rw [hβ]
-      exact (pow_le_pow_right₀ coefficientNormInProof hcc).trans st.isDedekindDomainNeIsIntegral.hPowLeH
+      exact (pow_le_pow_right₀ coefficientNormInProof hcc).trans st.scales.hPowLeH
     · rw [hβ]
-      exact (pow_le_pow_right₀ hhT hcc).trans st.isDedekindDomainNeIsIntegral.mulBoundInProof_2
+      exact (pow_le_pow_right₀ hhT hcc).trans st.scales.mulBoundInProof_2
     · rw [hβ]
-      exact (pow_le_pow_right₀ hhT hcc).trans st.isDedekindDomainNeIsIntegral.hPowBound
+      exact (pow_le_pow_right₀ hhT hcc).trans st.scales.hPowBound
     · exact mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _)
   have hn : (sc.n : ℝ) ≤ z := by
     obtain ⟨P, hP⟩ : sc.ω.S.Nonempty := by
@@ -111,6 +111,6 @@ theorem sNeToFinset : ∀ c' : ℕ, ∃ naturalInProof_34 C₀ : ℕ, ∀ ce : �
     rw [h1] at h2
     exact h2.trans (inv_anti₀ (pow_pos hz0Impl 3) (pow_le_pow_left₀ hz0Impl.le submoduleFrame_36 3))
   · rw [hβ]
-    exact (pow_le_pow_right₀ hhT hcc).trans st.isDedekindDomainNeIsIntegral.hPowBound_5
+    exact (pow_le_pow_right₀ hhT hcc).trans st.scales.hPowBound_5
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.LogLeLogIffPowLeTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.LogLeLogIffPowLeTheory

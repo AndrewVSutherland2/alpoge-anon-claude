@@ -66,17 +66,17 @@ theorem arithmeticActionIdentity {n : ℕ} (γ δ : memPts n) (y) : arithmeticAc
   (congrArg (· *ᵥ y) (idealIdentityIdentity_2 γ δ)).trans (mulVec_mulVec _ _ _).symm
 theorem arithmeticActionEqEval {n : ℕ} (y) : arithmeticAction (1 : memPts n) y = y := (congrArg (· *ᵥ y) idealIdentityEqOne).trans (one_mulVec y)
 theorem arithmeticActionIdentity_2 {n : ℕ} (γ : memPts n) (y) : arithmeticAction γ⁻¹ (arithmeticAction γ y) = y := by rw [← arithmeticActionIdentity, inv_mul_cancel, arithmeticActionEqEval]
-theorem subgroupEquiv_2 (lv : F.CanonicalHeightsImpl) {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((lv D M).1 γ).1 h).1
-theorem arithmeticActionMembership (lv : F.CanonicalHeightsImpl) {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) (u : y ∈ D.X) : arithmeticAction γ y ∈ D.X :=
+theorem subgroupEquiv_2 (lv : F.MemCongruenceSubgroupIff) {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ := (((lv D M).1 γ).1 h).1
+theorem arithmeticActionMembership (lv : F.MemCongruenceSubgroupIff) {M : ℕ} {γ : memPts D.n} (h : γ ∈ D.subMembership M) (u : y ∈ D.X) : arithmeticAction γ y ∈ D.X :=
   (subgroupEquiv_2 lv h).2.le ⟨y, u, rfl⟩
-theorem subMembershipMembership (lv : F.CanonicalHeightsImpl) {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) : γ ∈ D.subMembership 1 :=
+theorem subMembershipMembership (lv : F.MemCongruenceSubgroupIff) {γ : memPts D.n} (h : ArithmeticActionCondition_2 D.L D.y₀ γ) : γ ∈ D.subMembership 1 :=
   ((lv D 1).1 γ).2 ⟨h, fun _ _ => one_dvd _⟩
 theorem inrBoundIdentity {n : ℕ} {Γ : Subgroup (memPts n)} {W : Set (MatrixMvPolynomialCondition n ℝ)} : fixedFieldMemIcc Γ W = W ↔ ∀ γ ∈ Γ, ∀ x ∈ W, arithmeticAction γ x ∈ W :=
   ⟨fun e γ u x v => e.le ⟨γ, u, x, v, rfl⟩, fun h => Subset.antisymm (fun _ ⟨γ, u, x, v, e⟩ => e ▸ h γ u x v)
     fun x v => ⟨1, one_mem _, x, v, (arithmeticActionEqEval x).symm⟩⟩
 theorem arithmeticActionMemMinpolyIdentity (ho : CastGtContinuousOnCondition) {γ : memPts D.n} (a : ArithmeticActionCondition_2 D.L D.y₀ γ) (h : f ∈ minpolyIdentity D) : (fun y => f (arithmeticAction γ y)) ∈ minpolyIdentity D := by
   obtain ⟨C, k, b⟩ := h.2
-  obtain ⟨B, constantZeroImpl, hB⟩ := (idealIdentity ℝ γ).mulVecLin.toContinuousLinearMap.bound
+  obtain ⟨B, argumentInProof_141, hB⟩ := (idealIdentity ℝ γ).mulVecLin.toContinuousLinearMap.bound
   refine ⟨((ho D).2.1 f h.1).2.2 γ a, |C| * (1 + B) ^ k, k, fun y u => (b _ (a.2.le ⟨y, u, rfl⟩)).trans ?_⟩
   rw [mul_assoc, ← mul_pow]
   have : ‖arithmeticAction γ y‖ ≤ B * ‖y‖ := hB y
@@ -196,7 +196,7 @@ theorem aevalElim (ch : BasisDifferentiableCondition) (hx : x ∈ D.X) {T : Set 
   exact ⟨_, prodDistinct (s := hT.toFinset) fun y u => g1 y (hT.mem_toFinset.1 u),
     Finset.prod_ne_zero_iff.2 fun y u => g2 y (hT.mem_toFinset.1 u),
     fun y u n => Finset.prod_eq_zero (hT.mem_toFinset.2 u) (continuousLinearMapInProof y u n)⟩
-theorem algebIdentity (lv : F.CanonicalHeightsImpl) (ho : CastGtContinuousOnCondition) (nu : PrimrecPrimrecRelCondition_2) (le : Γ ≤ D.subMembership 1) (h : f ∈ minpolyIdentity D) : ∀ᶠ k in atTop, powerSeriesEqTeichmuller D Γ k f ∈ D.castGtDet ∧
+theorem algebIdentity (lv : F.MemCongruenceSubgroupIff) (ho : CastGtContinuousOnCondition) (nu : PrimrecPrimrecRelCondition_2) (le : Γ ≤ D.subMembership 1) (h : f ∈ minpolyIdentity D) : ∀ᶠ k in atTop, powerSeriesEqTeichmuller D Γ k f ∈ D.castGtDet ∧
     matrixInProof_18 D Γ k (powerSeriesEqTeichmuller D Γ k f) ∧ Bd D k (powerSeriesEqTeichmuller D Γ k f) ∧
       ∀ y ∈ D.X, Summable fun γ : Γ => f (arithmeticAction γ.1 y) / D.castGt (adjoinEqA D γ.1) y ^ k := by
   have K := (nu D).2 Γ le
@@ -294,13 +294,13 @@ theorem evalGt : CanonicalHeightsSubringCondition := fun lv psImpl D M κ _ θ �
 
 theorem vEqZero : CanonicalHeightsCondition_4 := fun lv fr ho D Γ le W => by
   obtain ⟨B, T, d, c, c0, analyticAtGtPolynomial, ⟨E, e⟩, h⟩ := fr D
-  have zilberPinkConjectureEqToL : ∀ (F : Matrix (Fin D.n) (Fin (PureShimura.complexDimension D.L D.y₀)) ℂ) (u : FlipCondition (PureShimura.complexDimension D.L D.y₀) ℂ), d (F * u :) = d F * u.det := fun F u =>
+  have argumentInProof_167 : ∀ (F : Matrix (Fin D.n) (Fin (PureShimura.complexDimension D.L D.y₀)) ℂ) (u : FlipCondition (PureShimura.complexDimension D.L D.y₀) ℂ), d (F * u :) = d F * u.det := fun F u =>
     (e _).trans (((congrArg det (Matrix.mul_assoc E F u).symm).trans (det_mul _ _)).trans (congrArg (· * _) (e F).symm))
   have up : ∀ f k, IsForm D.L D.y₀ Γ k f → (fun y => f (starIdentity_3 D B y)) ∈ coeffEqSign D Γ ∧ ∀ y ∈ D.X, f (starIdentity_3 D B y) = 0 ↔
       ∀ F, IsFrame D.L D.y₀ y F → f F = 0 := fun f k a => by
     obtain ⟨C, hC⟩ := a.bdd
     refine ⟨⟨k, ⟨_, a.holo.differentiableOn.comp (f := fun ξ i j => (D.e2 ξ * of B) i j) (fun ξ _ =>
-      ((analyticAtGt_2 ξ).mul (SymplecticEmbeddingZilberPink.ToCConjOfRealTheory.subringInProof_2.const _)).productSubmodules.differentiableAt.differentiableWithinAt)
+      ((analyticAtGt_2 ξ).mul (SymplecticEmbeddingZilberPink.ToCConjOfRealTheory.subringInProof_2.const _)).analyticAt.differentiableAt.differentiableWithinAt)
       (forall_mem_image.2 fun y u => ⟨y, (h y u).1⟩), fun _ _ => rfl⟩, fun γ v y u => ?_, C / c ^ k, fun y u => ?_⟩,
       fun y u => ⟨fun z F b => ?_, fun z => z _ (h y u).1⟩⟩
     · have u' := arithmeticActionMembership lv (le v) u
@@ -320,13 +320,13 @@ theorem vEqZero : CanonicalHeightsCondition_4 := fun lv fr ho D Γ le W => by
     refine ⟨fun F => φ (T F) / d F ^ k, k, ⟨fun F ⟨y, b⟩ => (((p1 _ ⟨y, b.1, ((h y b.1).2.2.2.2.2 F b).1.symm⟩).comp
       ((analyticAtGtPolynomial F).2 (v y F b).2)).div ((analyticAtGtPolynomial F).1.pow k) (pow_ne_zero _ (v y F b).2)).analyticWithinAt, fun y F b u u0 => ?_,
       fun γ t y F b => ?_, C * c ^ k, fun y F b => ?_⟩, fun y u => ?_⟩
-    · rw [(v y _ (consSpace b u0)).1, (v y F b).1, zilberPinkConjectureEqToL, mul_pow, ← div_div, div_mul_cancel₀ _ (pow_ne_zero _ u0)]
+    · rw [(v y _ (consSpace b u0)).1, (v y F b).1, argumentInProof_167, mul_pow, ← div_div, div_mul_cancel₀ _ (pow_ne_zero _ u0)]
       rfl
     · obtain ⟨w, -, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
       obtain ⟨a1, a2⟩ := v _ _ (ofRealIdentity_11 (subgroupEquiv_2 lv (le t)) b)
       have a3 : d (idealIdentity ℂ γ * of F :) = D.castGt (adjoinEqA D γ) y * d F :=
         (congrArg d ((congrArg (idealIdentity ℂ γ * ·) w1Impl).trans (Matrix.mul_assoc _ _ w).symm)).trans
-          ((zilberPinkConjectureEqToL _ w).trans (congrArg₂ (· * ·) ((h y b.1).2.2.2.2.1 _) w2Impl.symm))
+          ((argumentInProof_167 _ w).trans (congrArg₂ (· * ·) ((h y b.1).2.2.2.2.1 _) w2Impl.symm))
       rw [a3] at a2
       rw [a1, a3, (v y F b).1, l γ t y b.1, mul_pow, mul_div_mul_left _ _ (pow_ne_zero _ (left_ne_zero_of_mul a2))]
     · obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2

@@ -98,7 +98,7 @@ theorem spanBound_6 [IsScalarTower k F K] (j : ℕ) : U ^ j ≤ (span F (U : Set
     rw [restrictScalars_mem] at this ⊢
     exact mul_mem_mul this (subset_span q)
 end
-theorem valuationIdentity (aevalIdentity_6 : UniformBounds.AlgebrCondition) (valuationBound_4 : UniformBounds.UniformBoundsCondition_4) (uniformBoundsArtinLSeries : UniformBounds.ArtinLSeriesImpl) (ptsLeDetIdentity : UniformBounds.SubmoduleTrdegCondition) : UniformBounds.BasisIntermediateFieldCondition := by
+theorem valuationIdentity (aevalIdentity_6 : UniformBounds.AlgebrCondition) (valuationBound_4 : UniformBounds.UniformBoundsCondition_4) (argumentInProof_164 : UniformBounds.ArtinLSeriesImpl) (ptsLeDetIdentity : UniformBounds.SubmoduleTrdegCondition) : UniformBounds.BasisIntermediateFieldCondition := by
   intro k K _ _ _ _ aMemIntermediateField n t D τ U T fU
   have := zeroLocusGt k K
   have starIdentity_2 : ∀ {m : ℕ} (u c : Fin m → K), freeAlgebraLePow τ u c = ∑ i, C (u i) * τ (c i) := fun u c => by simp [freeAlgebraLePow]
@@ -133,7 +133,7 @@ theorem valuationIdentity (aevalIdentity_6 : UniformBounds.AlgebrCondition) (val
         · have := T.aevalEqPolynomial f i (Finsupp.single i l)
           rw [z f f.2, map_zero, map_zero, ← Finsupp.single_add] at this
           exact ((powerSeriesEqCoeff_3 i _ _).trans ((mul_eq_zero.1 this.symm).resolve_left (Nat.cast_add_one_ne_zero _))).trans (PowerSeries.coeff_succ_C).symm
-      · obtain ⟨_, ⟨r, u, c, a, rfl⟩, p, q⟩ := (uniformBoundsArtinLSeries k K K T.fg aMemIntermediateField n t D τ _ T (fU.pow j)).1 (Finsupp.single_le_iff.2 b.le) m
+      · obtain ⟨_, ⟨r, u, c, a, rfl⟩, p, q⟩ := (argumentInProof_164 k K K T.fg aMemIntermediateField n t D τ _ T (fU.pow j)).1 (Finsupp.single_le_iff.2 b.le) m
         have e : ∑ y, PowerSeries.C (u y) * (axImpl i).comp (τ : K →+* _) (c y) = axImpl i (freeAlgebraLePow τ u c) := by
           rw [starIdentity_2, map_sum]
           exact Finset.sum_congr rfl fun y _ => by rw [map_mul, powerSeriesIdentity_74]; rfl
@@ -145,7 +145,7 @@ theorem valuationIdentity (aevalIdentity_6 : UniformBounds.AlgebrCondition) (val
         omega
     choose B hB using this
     refine ⟨∑ i, B i, fun j j0Impl s m s0 => ?_⟩
-    obtain ⟨γ, p, q⟩ := (uniformBoundsArtinLSeries k K K T.fg aMemIntermediateField n t D τ _ T (fU.pow j)).2.1 s m s0
+    obtain ⟨γ, p, q⟩ := (argumentInProof_164 k K K T.fg aMemIntermediateField n t D τ _ T (fU.pow j)).2.1 s m s0
     rw [q, Nat.cast_le, Finsupp.degree_eq_sum, Finset.sum_mul]
     exact Finset.sum_le_sum fun i _ => hB i j j0Impl γ p
   refine ⟨fun b l => ?_, linearIndependentInProof, fun b b0Impl c c0 ⟨s, m, s0, o⟩ => ?_⟩

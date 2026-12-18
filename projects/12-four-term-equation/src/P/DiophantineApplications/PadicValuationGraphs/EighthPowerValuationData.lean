@@ -3,7 +3,7 @@ import P.DiophantineApplications.PadicValuationGraphs.Place
 
 noncomputable section
 namespace Arithmetic.FourTermEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers
+open Classical Arithmetic.ValuationComplexes
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
 
@@ -48,7 +48,7 @@ def inlIdentityInr : Γ := maxWronskianRatio D w a / smallerPairValuationRatio w
 def CondSuccCondition : Prop := eighthPowerGapRatio w a < w 4 * smallerPairValuationRatio w a ^ 8
 def MaxNonnegativeFullCondition (X : Γ) : Prop := ∃ s, ToMultisetCondition D w δ (resultantIffRoots s a) ∧ maxNonnegative_3 D w δ (resultantIffRoots s a) = X ^ 2 ∧
   maxNonnegativeNonnegative D w δ (resultantIffRoots s a) ≤ w 2 * X
-def FullImpl (X : Γ) : Prop := MaxNonnegativeFullCondition D w δ a X ∧ (eighthPowerGapRatio w a = smallerPairValuationRatio w a ^ 8 ∨ w (equivPermLam_2 D δ a) = X)
+def FlatAt (X : Γ) : Prop := MaxNonnegativeFullCondition D w δ a X ∧ (eighthPowerGapRatio w a = smallerPairValuationRatio w a ^ 8 ∨ w (equivPermLam_2 D δ a) = X)
 
 variable (ζ : F)
 def subMemSubmodule (q : Fin 3 × Bool) : Fin 4 → F := resultantIffRoots q.2 (evalEqZero_3 ζ q.1 a)

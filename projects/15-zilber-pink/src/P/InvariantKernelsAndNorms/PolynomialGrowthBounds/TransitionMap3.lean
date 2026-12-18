@@ -27,7 +27,7 @@ theorem subringInProof_213 {e Δ Q : ℕ} {B : ℝ} (detMatrix : ∀ j N (f : Fi
       simpa [Finset.sum_mul, Finset.mul_sum, smul_eval, mul_assoc, mul_left_comm] using congrFun hc ⟨y, m⟩) with q | q
   · simpa [smul_eval] using q y y.2
   · exact absurd (by simpa using q _ mvPolynomialEqSum) (not_and_of_not_left _ hi)
-theorem cardConditionGtPow_2 [Fintype κ] {e Δ Q m ρ δ : ℕ} {B β β' : ℝ} (smImpl : subringInProof_5 D.X 1 z e Δ Q B) (constantZeroImpl : 0 ≤ B) (b0Impl : 0 ≤ β)
+theorem cardConditionGtPow_2 [Fintype κ] {e Δ Q m ρ δ : ℕ} {B β β' : ℝ} (smImpl : subringInProof_5 D.X 1 z e Δ Q B) (argumentInProof_141 : 0 ≤ B) (b0Impl : 0 ≤ β)
     (hQ : n * (k + δ) + n * δ ≤ Q) {𝒟 : Fin m → MvPolynomial κ ℂ} (d1 : ∀ j, submoduleInProof_32 β δ (𝒟 j)) (d0 : ∀ y ∈ D.X, ∃ j, eval (z y) (𝒟 j) ≠ 0)
     (hρ : (m + 1) * (Δ * (n * (k + δ) + 1) ^ e) ≤ ρ) (b1Impl : n * β ≤ β') (b2Impl : ρ + ρ * (2 + (n * β + Q * B) + ρ) ≤ β')
     (valueEqZero_48 : ∀ f g φ, mvPowerSeries_2 D Γ 1 (p * k + p * δ) f → mvPowerSeries_2 D Γ 1 (p * δ) g → (∃ y ∈ D.X, g y ≠ 0) → D.OpensDifferentiableAtToMulData φ →
@@ -37,7 +37,7 @@ theorem cardConditionGtPow_2 [Fintype κ] {e Δ Q m ρ δ : ℕ} {B β β' : ℝ
         eval (z y) Q ≠ 0 → f y / 𝒥 y ^ k * eval (z y) (𝒟 j) = eval (z y) R) → ∃ c, ∀ y ∈ D.X, f y = c ⬝ᵥ ψ y) ∧
       ∀ y ∈ D.X, ∀ b, CardCondition b (z y) → CardCondition (β' + n * (k + δ) * b) (Sum.elim (fun i => (𝒥 y * z y i ^ n) ^ k) (ψ y)) := by
   have e1 := fun j => (d1 j).pow n
-  obtain ⟨N, n1, R, r1, r2, addBound⟩ := valueEqZero_11 smImpl constantZeroImpl (by positivity) hQ e1 hρ
+  obtain ⟨N, n1, R, r1, r2, addBound⟩ := valueEqZero_11 smImpl argumentInProof_141 (by positivity) hQ e1 hρ
   have g0Impl : ∀ y ∈ D.X, ∃ j, 𝒥 y ^ δ * eval (z y) (𝒟 j ^ n) ≠ 0 := fun y m => (d0 y m).imp fun j a c =>
     a (h.nz m (by rwa [_root_.map_pow] at c))
   choose ψ p1 p2 using fun t => isHomogeneousEqEval (fun j => (arithmeticActionIff.1 (h.freeAlgebraLePow (e1 j).1)).1.1) (fun j => (arithmeticActionIff.1 (h.freeAlgebraLePow (r1 t j).1)).1.1) g0Impl

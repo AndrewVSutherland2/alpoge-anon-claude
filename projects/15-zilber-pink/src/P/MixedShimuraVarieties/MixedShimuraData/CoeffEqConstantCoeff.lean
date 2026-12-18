@@ -38,7 +38,7 @@ theorem coeffEqConstantCoeff (H : LstSubgroupCondition) (sizeInProof : LieIntegr
   have submoduleInProof_8 := hb g r M c 𝒯 G
   obtain ⟨-, B, t, dBImpl, -, hB⟩ := fr n g r 𝔲 D ρ T₀ μ₀ P h₀
   obtain ⟨t1, t2, -⟩ := tr n g r 𝔲 D ρ T₀ μ₀ P h₀
-  have law : ∀ T μ p (a : FlipCondition n ℂ) T', RelativeInequalityAt ρ T μ → AdImpl ρ ℂ p a → RelativeInequalityAt ρ T' (a *ᵥ μ) → ∃ (d : Pt (g + r)) (z : ℂ),
+  have law : ∀ T μ p (a : FlipCondition n ℂ) T', ComplexStructureMatches ρ T μ → AdImpl ρ ℂ p a → ComplexStructureMatches ρ T' (a *ᵥ μ) → ∃ (d : Pt (g + r)) (z : ℂ),
       p * matrixInProof_37 T = matrixInProof_37 T' * d ∧ (d = 1 → z = 1) ∧ z ^ 2 = d.det ^ (2 * (g + r + 1)) ∧
         ∀ χ ∈ s, f χ (aᵀ * Matrix.of (B T')) = z ^ k * f χ (B T) := fun T μ p a T' h A h' => by
     obtain ⟨d, y, d1, d2, d3, mulLePow, valuationIdentity_8⟩ := (hB T μ h).2.2 p a T' A h'
@@ -50,7 +50,7 @@ theorem coeffEqConstantCoeff (H : LstSubgroupCondition) (sizeInProof : LieIntegr
   have valuationSubringInProof_3 : ∀ χ ∈ s, ∃ m, valuationSubringInProof_5 M (2 * ((g + r + 1) * k)) m fun T => f χ (B T) := fun χ x => by
     obtain ⟨m, e⟩ := P.comapDistinct toAffinePoint H.m1 χ
     have ixImpl : ∀ T ∈ detEqUniv g r, ∀ S : Pt r, S.IsSymm → f χ (B (T + distBound_6 g S)) = charPIsLocalRing m S * f χ (B T) := fun T u S y => by
-      obtain ⟨μ, h⟩ := P.existsRelativeInequalityAt_3 sizeInProof u
+      obtain ⟨μ, h⟩ := P.existsComplexStructureMatches_3 sizeInProof u
       obtain ⟨v, v2, q⟩ := P.expBound_7 toAffinePoint y
       obtain ⟨A, w⟩ := P.arithmeticActionIdentity_3 toAffinePoint H.m1 H.maxLeMaxRightMap H.modelInProof y q
       obtain ⟨d, z, d1, d2, -, d3⟩ := law T μ _ _ _ h A (w T μ h)
@@ -59,11 +59,11 @@ theorem coeffEqConstantCoeff (H : LstSubgroupCondition) (sizeInProof : LieIntegr
       rw [← this, ← mul_assoc, charPIsLocalRing, e S v y q, one_mul]
     obtain ⟨C, hC⟩ := (hf χ x).1.bdd μ₀ _ (hB _ _ h₀).1
     have q0 : 0 ≤ atTopElim T₀ := h₀.1.2.2.det_pos.le
-    refine ⟨m, (hf χ x).1.holo.differentiableOn.comp dBImpl.differentiableOn fun T u => (P.existsRelativeInequalityAt_3 sizeInProof u).imp fun μ h => (hB _ μ h).1,
+    refine ⟨m, (hf χ x).1.holo.differentiableOn.comp dBImpl.differentiableOn fun T u => (P.existsComplexStructureMatches_3 sizeInProof u).imp fun μ h => (hB _ μ h).1,
       ixImpl, spanBoundNonneg H G (K := C ^ 2 * atTopElim T₀ ^ ((g + r + 1) * k) * ‖charPIsLocalRing m (-ssImpl T₀)‖ ^ 2) (by positivity) fun T u => ?_⟩
     have y : (ssImpl T₀ - ssImpl T).IsSymm := ((H.maxLeMaxRightMap g r).1 _ h₀.1).2.1.sub ((H.maxLeMaxRightMap g r).1 _ u).2.1
     obtain ⟨u1, primrecGtUnpair, wittVector, -⟩ := H.arithmeticActionIdentity_3 u y
-    obtain ⟨μ, h⟩ := P.existsRelativeInequalityAt_3 sizeInProof u1
+    obtain ⟨μ, h⟩ := P.existsComplexStructureMatches_3 sizeInProof u1
     obtain ⟨p, a, A, w⟩ := t2 _ μ h (by rw [wittVector, add_sub_cancel])
     have A' := A.map ofRealHom
     obtain ⟨d, z, d1, -, d2, d3⟩ := law _ μ _ _ T₀ h A' (w.symm ▸ h₀)
@@ -83,7 +83,7 @@ theorem coeffEqConstantCoeff (H : LstSubgroupCondition) (sizeInProof : LieIntegr
     obtain ⟨δ, x, rfl⟩ := submoduleInProof_8.sep T u T' u' ⟨z, fun o => ((submoduleInProof_8.off T' u').2 none).elim fun c q => q (by simp [hz, o]), hz⟩
     obtain ⟨a, b⟩ := (submoduleInProof_8.mem δ).1 x
     obtain ⟨γ, m, A⟩ := im.2 δ x
-    obtain ⟨μ, h⟩ := P.existsRelativeInequalityAt_3 sizeInProof u
+    obtain ⟨μ, h⟩ := P.existsComplexStructureMatches_3 sizeInProof u
     obtain ⟨A', h'⟩ := h.arithmeticActionImpl H.l2Impl H.modelInProof A
     obtain ⟨d, y, d1, -, d2, d3⟩ := law T μ _ _ _ h A' h'
     obtain rfl : d = den δ.1 T := dEqToBlocks d1
@@ -94,6 +94,6 @@ theorem coeffEqConstantCoeff (H : LstSubgroupCondition) (sizeInProof : LieIntegr
   refine (congrArg (OptimalSubvarieties.Closed _ _) (Set.ext fun T => ?_)).mpr this
   simp only [Set.mem_setOf_eq, Pi.pow_apply, Finset.sum_apply, pow_eq_zero_iff (mul_ne_zero two_ne_zero e0.ne')]
   exact ⟨fun ⟨μ, h, z⟩ => ⟨h.1, (hF μ _ (hB T μ h).1).1 z⟩, fun ⟨u, z⟩ =>
-    (P.existsRelativeInequalityAt_3 sizeInProof u).imp fun μ h => ⟨h, (hF μ _ (hB T μ h).1).2 z⟩⟩
+    (P.existsComplexStructureMatches_3 sizeInProof u).imp fun μ h => ⟨h, (hF μ _ (hB T μ h).1).2 z⟩⟩
 
 end MixedShimura.SiegelModel

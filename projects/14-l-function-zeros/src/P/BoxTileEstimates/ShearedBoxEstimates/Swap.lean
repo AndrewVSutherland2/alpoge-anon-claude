@@ -83,7 +83,7 @@ theorem swap (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
   have hNeZeroBound : ∀ {M : σ → ℕ} [∀ α, NeZero (M α)], (∀ α, Real.log (M α) ≤ sc.T / 100) →
       ∀ V : MixedSampleSpace → Box M, Loc V → H (submoduleZMod_34 e V) ≤ sc.T ^ 2 := by
     intro M _ hM V hV
-    have hL : Loc (submoduleZMod_34 e V) := hV.rootSharpMordellConjecture (hfo V)
+    have hL : Loc (submoduleZMod_34 e V) := hV.of_isDeterminedBy (hfo V)
     refine le_trans (ZeroFreeHalfPlane.logBound_3 hL) ?_
     rw [Fintype.card_pi]
     simp only [ZMod.card]

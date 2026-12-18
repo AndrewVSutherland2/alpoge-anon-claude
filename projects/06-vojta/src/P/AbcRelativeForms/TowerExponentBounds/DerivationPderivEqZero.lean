@@ -48,7 +48,7 @@ theorem derivationEqAeval_5 (c : 𝓛.γ → k) (Q : MvPolynomial (Fin d) ℤ) (
   rfl
 
 theorem derivationPderivEqZero (c : 𝓛.γ → k) {v : Matrix (Fin 𝓛.s) (Fin d) k} (hvImpl : UnivDerivationCondition 𝓛 c a v)
-    (i : Fin 𝓛.s) (δ : VariantsImpl 𝓛 a ξ) : derivationPderiv c (valuationIdentity_4 𝓛 a ξ) (tangentImpl 𝓛 a ξ v i) (matrixCard 𝓛 a ξ δ) = 0 := by
+    (i : Fin 𝓛.s) (δ : AuxVarIndex 𝓛 a ξ) : derivationPderiv c (valuationIdentity_4 𝓛 a ξ) (tangentImpl 𝓛 a ξ v i) (matrixCard 𝓛 a ξ δ) = 0 := by
   classical
   rcases δ with u | _ | z
   · rw [matrixCard, derivationPderivEqDerivation]

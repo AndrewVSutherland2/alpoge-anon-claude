@@ -24,43 +24,43 @@ theorem oneApplyEq (R : Type) [CommRing R] (t : Matrix κ ι ℤ) : intMatrixCas
 section Graph
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} (t : Matrix κ ι K) (Λ : M.Sub κ)
 
-abbrev evalDistinctEqComapSubmodule : M.Sub (ι ⊕ κ) := (⊤ : M.Sub ι).directSum Λ ⊓ comap (evalDistinctElim t) ⊥
+abbrev evalDistinctEqComap : M.Sub (ι ⊕ κ) := (⊤ : M.Sub ι).directSum Λ ⊓ comap (evalDistinctElim t) ⊥
 
 omit [DecidableEq ι] in
-theorem comapSubmoduleIffInr {x : ι ⊕ κ → M.W} : x ∈ (evalDistinctEqComapSubmodule t Λ).1 ↔
+theorem comapIffInr {x : ι ⊕ κ → M.W} : x ∈ (evalDistinctEqComap t Λ).1 ↔
     (fun k => x (.inr k)) ∈ Λ.1 ∧ arithmeticAction M.W t (fun i => x (.inl i)) = fun k => x (.inr k) := by
-  simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.subEqTop_6, Submodule.mem_top,
+  simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.subEqTop_6, Submodule.mem_top,
     true_and, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subEqBot_3, Submodule.mem_bot, evalDistinctElim, arithmeticActionIdentity_6, arithmeticActionIdentity_11,
     arithmeticActionEqEval, add_neg_eq_zero]
 
-theorem fromColsEqComapSubmodule : (evalDistinctEqComapSubmodule t Λ).map (fromCols (1 : Matrix ι ι K) (0 : Matrix ι κ K)) = Λ.comap t := by
+theorem fromColsEqComap : (evalDistinctEqComap t Λ).map (fromCols (1 : Matrix ι ι K) (0 : Matrix ι κ K)) = Λ.comap t := by
   refine SubmoduleSystem.Sub.ext fun y => ⟨?_, fun hy => ?_⟩
   · rintro ⟨x, hx, rfl⟩
-    obtain ⟨h₁, h₂⟩ := (comapSubmoduleIffInr t Λ).1 hx
+    obtain ⟨h₁, h₂⟩ := (comapIffInr t Λ).1 hx
     rwa [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_6, arithmeticActionEqEval, arithmeticActionEqZero, add_zero, h₂]
-  · refine ⟨Sum.elim y (arithmeticAction M.W t y), (comapSubmoduleIffInr t Λ).2 ⟨hy, rfl⟩, ?_⟩
+  · refine ⟨Sum.elim y (arithmeticAction M.W t y), (comapIffInr t Λ).2 ⟨hy, rfl⟩, ?_⟩
     rw [arithmeticActionIdentity_6, arithmeticActionEqEval, arithmeticActionEqZero, add_zero]; rfl
 
-theorem comapSubmoduleEqBot_8 : evalDistinctEqComapSubmodule t Λ ⊓ comap (fromCols (1 : Matrix ι ι K) (0 : Matrix ι κ K)) ⊥ = ⊥ := by
+theorem comapEqBot_8 : evalDistinctEqComap t Λ ⊓ comap (fromCols (1 : Matrix ι ι K) (0 : Matrix ι κ K)) ⊥ = ⊥ := by
   refine eq_bot_iff.2 fun x ⟨hg, hp⟩ => ?_
   have h0 : (fun i => x (.inl i)) = 0 := by simpa [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_6] using hp
-  have hx := h0 ▸ (comapSubmoduleIffInr t Λ).1 hg
+  have hx := h0 ▸ (comapIffInr t Λ).1 hg
   ext (i | k)
   exacts [congrFun h0 i, by simpa using (congrFun hx.2 k).symm]
 
-theorem selIdentityLeRfl : FiniteMassSubmoduleSystem.rank (evalDistinctEqComapSubmodule t Λ) = FiniteMassSubmoduleSystem.rank (M := M) (Λ.comap t) := by
-  rw [FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (fromCols (1 : Matrix ι ι K) (0 : Matrix ι κ K)), fromColsEqComapSubmodule, comapSubmoduleEqBot_8, FiniteMassSubmoduleSystem.rank_bot,
+theorem selIdentityLeRfl : FiniteMassSubmoduleSystem.rank (evalDistinctEqComap t Λ) = FiniteMassSubmoduleSystem.rank (M := M) (Λ.comap t) := by
+  rw [FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (fromCols (1 : Matrix ι ι K) (0 : Matrix ι κ K)), fromColsEqComap, comapEqBot_8, FiniteMassSubmoduleSystem.rank_bot,
     add_zero]
 
 omit [DecidableEq ι] in
 theorem subEqTop_14 (h : (⊤ : M.Sub ι).map t = ⊤) : ((⊤ : M.Sub ι).directSum Λ).map (evalDistinctElim t) = ⊤ := by
-  rw [evalDistinctElim, SubmoduleSystem.Sub.directSumSubmodulesIdentity, h, top_sup_eq]
+  rw [evalDistinctElim, SubmoduleSystem.Sub.directSumIdentity, h, top_sup_eq]
 end Graph
 
 variable {A : ArithmeticGaussianGeometry} (t : Matrix κ ι ℤ) {Λ : A.M.Sub κ}
 
 omit [DecidableEq ι] in
-theorem topEqMatrix_4 (Λ : A.M.Sub κ) : restrictedKernel (evalDistinctElim t) (directSumSubspace ⊤ Λ) = evalDistinctEqComapSubmodule (intMatrixCast ℚ t) Λ := by
+theorem topEqMatrix_4 (Λ : A.M.Sub κ) : restrictedKernel (evalDistinctElim t) (directSumSubspace ⊤ Λ) = evalDistinctEqComap (intMatrixCast ℚ t) Λ := by
   rw [ArithmeticGaussianGeometry.restrictedKernel, oneApplyEq]
 
 theorem resRed_4 (d : ArakelovDegree A) (hΛ : A.IsStepGenerated Λ) (P : Nat.Primes) :
@@ -80,7 +80,7 @@ theorem resRed_4 (d : ArakelovDegree A) (hΛ : A.IsStepGenerated Λ) (P : Nat.Pr
 
 variable (d : ArakelovDegree A) (ν : CharZeroInjectiveCondition A)
 
-theorem topLeComapSubmodule (hΛ : A.IsStepGenerated Λ) : d.degSupp ν (restrictedKernel (evalDistinctElim t) (directSumSubspace ⊤ Λ)) ≤
+theorem topLeComap (hΛ : A.IsStepGenerated Λ) : d.degSupp ν (restrictedKernel (evalDistinctElim t) (directSumSubspace ⊤ Λ)) ≤
     d.degSupp ν (Λ.comap (intMatrixCast ℚ t) : A.M.Sub ι) + lamBinEntropy (Fintype.card ι + Fintype.card κ) := by
   have hG := ArithmeticGaussianGeometry.subSubmoduleSystem (evalDistinctElim t) (ArithmeticGaussianGeometry.submoduleSystemDirectSumSubmodules ArithmeticGaussianGeometry.subInProof_24 hΛ)
   set p := fromCols (1 : Matrix ι ι ℤ) (0 : Matrix ι κ ℤ)
@@ -89,19 +89,19 @@ theorem topLeComapSubmodule (hΛ : A.IsStepGenerated Λ) : d.degSupp ν (restric
   have hvImpl := d.matrixLeCard hG
   rw [← d.integralIdentityIdentity_4 hG, hp] at h
   rw [topEqMatrix_4] at h hvImpl ⊢
-  rw [ArithmeticGaussianGeometry.restrictedKernel, ArithmeticGaussianGeometry.rationalImage, hp, comapSubmoduleEqBot_8, fromColsEqComapSubmodule, d.subEqZero_9] at h
+  rw [ArithmeticGaussianGeometry.restrictedKernel, ArithmeticGaussianGeometry.rationalImage, hp, comapEqBot_8, fromColsEqComap, d.subEqZero_9] at h
   simp only [Finset.sum_empty, add_zero, sub_zero] at h
   linarith
 
 def powLeAdd (m n : ℕ) (N : ℝ) : ℝ := n * Real.log N + 3 * lamBinEntropy (m + 2 * n)
 
-theorem evalDistinctLeComapSubmodule (hΛ : A.IsStepGenerated Λ) {N : ℝ} (hN : 1 ≤ N) (ht : StepLogCondition_2 (intMatrixCast ℚ t) N) (s : Finset Nat.Primes)
+theorem evalDistinctLeComap (hΛ : A.IsStepGenerated Λ) {N : ℝ} (hN : 1 ≤ N) (ht : StepLogCondition_2 (intMatrixCast ℚ t) N) (s : Finset Nat.Primes)
     (hs : Disjoint s ν.supp) :
     d.degSupp ν Λ - d.degSupp ν (rationalImage (evalDistinctElim t) (directSumSubspace ⊤ Λ)) + ∑ ℓ ∈ s, Real.log ℓ * A.localImageDefect ℓ (evalDistinctElim t) (directSumSubspace ⊤ Λ) -
       powLeAdd (Fintype.card ι) (Fintype.card κ) N ≤ d.degSupp ν (Λ.comap (intMatrixCast ℚ t) : A.M.Sub ι) := by
   have hS := ArithmeticGaussianGeometry.submoduleSystemDirectSumSubmodules (ArithmeticGaussianGeometry.subInProof_24 (ι := ι)) hΛ
   have h := d.evalDistinctLeIntegralIdentity ν (evalDistinctElim t) hS s hs
-  have hk := topLeComapSubmodule t d ν hΛ
+  have hk := topLeComap t d ν hΛ
   have hn : StepLogCondition_2 (intMatrixCast ℚ (evalDistinctElim t)) N := by
     rw [oneApplyEq]; rintro k (i | k')
     · simpa [evalDistinctElim] using ht k i

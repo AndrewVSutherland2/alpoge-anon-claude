@@ -10,7 +10,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 open CoeffNsmulSingleZeroMulEqSmulTheory
 
@@ -117,4 +117,4 @@ theorem hunitIsUnit_3 : ArithmeticGenusCondition_29 := by
   have hNeInProof : ρ (↑hu.unit⁻¹ : R) ≠ 0 := ((Units.isUnit _).map ρ).ne_zero
   simp only [key, ne_eq, mul_eq_zero, hNeInProof, false_or, Prod.exists]
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

@@ -6,7 +6,7 @@ import P.ClassFieldTheory.ArtinReciprocity.QuotientCarrier
 import P.ClassFieldTheory.ArtinReciprocity.IdealEqOne
 import P.ClassFieldTheory.ArtinReciprocity.UnitsValPowEqPowValEq
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -217,4 +217,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

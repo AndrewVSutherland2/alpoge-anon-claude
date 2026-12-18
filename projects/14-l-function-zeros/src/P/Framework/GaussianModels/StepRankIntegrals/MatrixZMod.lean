@@ -179,7 +179,7 @@ theorem submoduleSystemMembership_3 (g : Matrix κ ι ℤ) (hS : S ∈ T.C ι) :
 theorem matrixZModIdentity_17 (g : Matrix κ ι ℤ) (hS : S ∈ T.C ι) (ho : S ≤ T.o.pow ι) :
     matrixZMod T S = matrixZMod T (S.map g) + matrixZMod T (S ⊓ SubmoduleSystem.Sub.comap g ⊥) := by
   have k : T.rel (S ⊓ SubmoduleSystem.Sub.comap g ⊥) (T.scale 1 S) = T.rel (S ⊓ SubmoduleSystem.Sub.comap g ⊥) (T.scale 1 (S ⊓ SubmoduleSystem.Sub.comap g ⊥)) := by
-    rw [comapSubmoduleIdentity_8 1 g hS (T.bot_mem' κ), subEqBot_4]
+    rw [comapIdentity_8 1 g hS (T.bot_mem' κ), subEqBot_4]
     exact T.relIdentity_3 (le_antisymm (le_inf inf_le_left (le_inf inf_le_right (inf_le_left.trans inf_le_right)))
       (inf_le_inf_left _ inf_le_left))
   unfold matrixZMod

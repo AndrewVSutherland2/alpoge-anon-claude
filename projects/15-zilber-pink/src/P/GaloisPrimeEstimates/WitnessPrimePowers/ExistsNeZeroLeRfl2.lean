@@ -12,12 +12,12 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CoeffCondition
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CoeffCondition
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-namespace CountImpl
+namespace DegreeBounds
 
 theorem mulLePow_32 {d : ℕ} (hd : 4 ≤ d) : 3 * d ≤ 2 ^ d := by
   induction d, hd using Nat.le_induction with
@@ -33,7 +33,7 @@ theorem mulLeT_3 {d : ℕ} {T : ℝ} (h2 : (2 : ℝ) ^ d ≤ T) (hT : 100 ≤ T)
     push_cast at h3
     linarith
 
-end CountImpl
+end DegreeBounds
 
 theorem existsNeZeroLeRfl_9 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (σ : L ≃ₐ[ℚ] L) (κ : Type) [Fintype κ] [DecidableEq κ]
@@ -69,7 +69,7 @@ theorem existsNeZeroLeRfl_9 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
     obtain ⟨-, -, hPdimT, -⟩ := h.idealNeZero p hp
     have h2 : (2 : ℝ) ≤ ((p.1.P : ℕ) : ℝ) := by exact_mod_cast p.1.P.2.two_le
     exact (pow_le_pow_left₀ (by norm_num) h2 d).trans hPdimT
-  have lamInProof_82 : 3 * (d : ℝ) ≤ sc.T := CountImpl.mulLeT_3 h2InProof_3 hT
+  have lamInProof_82 : 3 * (d : ℝ) ≤ sc.T := DegreeBounds.mulLeT_3 h2InProof_3 hT
   have hd1Impl : (1 : ℝ) ≤ d := by
     rcases Nat.eq_zero_or_pos d with h0 | h0
     · rw [h0, Nat.cast_zero, zero_mul] at hP
@@ -104,4 +104,4 @@ theorem existsNeZeroLeRfl_9 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
       _ = sc.T ^ 7 := by ring
       _ ≤ sc.T ^ 8 := pow_le_pow_right₀ (by linarith) (by norm_num)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CoeffCondition
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CoeffCondition

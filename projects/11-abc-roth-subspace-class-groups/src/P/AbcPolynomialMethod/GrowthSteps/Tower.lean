@@ -17,13 +17,13 @@ structure icc_4 (Φ B : Type) (s : ℕ) where
   ε : ℕ
   N : ℕ
 
-abbrev TowerConstantsImpl (Φ : Type) (s : ℕ) : Type := Option Φ ⊕ Option (Fin s) ⊕ Fin s
+abbrev FrameCoordIndex (Φ : Type) (s : ℕ) : Type := Option Φ ⊕ Option (Fin s) ⊕ Fin s
 
 namespace icc_4
 
 variable {γ Φ B : Type} {s : ℕ} (𝓜 : SharpInequalityReduction.MvPolynomialPolynomialRootClsData γ s Φ B) (κ : icc_4 Φ B s)
 
-def towerImpl {S : Type} [CommRing S] (v : Φ → S) (u : Bool → Sˣ) : TowerConstantsImpl Φ s → S :=
+def evalPoint {S : Type} [CommRing S] (v : Φ → S) (u : Bool → Sˣ) : FrameCoordIndex Φ s → S :=
   Sum.elim (fun o => o.elim 1 v * v (𝓜.inv κ.top))
     (Sum.elim (fun o => o.elim (u κ.side : S) fun i =>
         v (𝓜.fr κ.frame i) * (u κ.side ^ (-κ.e i) : Sˣ))
@@ -37,7 +37,7 @@ def NatAbsMinCondition (l c W A : ℕ) : Prop := (∀ i, (κ.e i).natAbs ≤ A) 
   (κ.e ≠ 0 ∧ κ.ε = 0 ∧ κ.N = min (l + c + ∑ i, (κ.e i).natAbs) W) ∨ (κ.ε = 1 ∧ κ.N = W))
 
 def SubfieldWittVectorCondition (l D : ℕ) (p : ℕ) [Fact p.Prime] (n : ℕ) (c : γ → WittVector p (ResidueGeometry.PrimeFieldClosure p))
-    (Q : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Fin s => n) (R : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : TowerConstantsImpl Φ s => n) :
+    (Q : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Fin s => n) (R : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : FrameCoordIndex Φ s => n) :
     Prop :=
   ∀ (S : Type) [CommRing S] [Algebra (ResidueGeometry.PrimeFieldClosure p) S] (T : Pt p (Fin s) S) (Θ : WittVector p S)
     (v : Pt p Φ S) (u : Bool → (WittVector p S)ˣ),
@@ -45,7 +45,7 @@ def SubfieldWittVectorCondition (l D : ℕ) (p : ℕ) [Fact p.Prime] (n : ℕ) (
     IsUnit (mvPolynomialInProof_13 c' T 𝓜.dl) → evalMvPolynomial c' T Θ 𝓜.W = 0 →
     (∀ f, mvPolynomialInProof_13 c' T 𝓜.dl * v f = evalMvPolynomial c' T Θ (𝓜.el f)) →
     ev (ResidueGeometry.PrimeFieldClosure p) _ T Q =
-      (κ.mvPolynomialInProof_4 𝓜 l D v u).coeff 0 ^ p ^ (n - 1) * ev (ResidueGeometry.PrimeFieldClosure p) _ (κ.towerImpl 𝓜 v u) R
+      (κ.mvPolynomialInProof_4 𝓜 l D v u).coeff 0 ^ p ^ (n - 1) * ev (ResidueGeometry.PrimeFieldClosure p) _ (κ.evalPoint 𝓜 v u) R
 
 theorem icc_19 (Φ B : Type) [Finite Φ] [Finite B] (s l c W A : ℕ) :
     {κ : icc_4 Φ B s | κ.NatAbsMinCondition l c W A}.Finite := by
@@ -100,8 +100,8 @@ def ModelNumberFieldCondition : Prop := ∀ (γ Φ B : Type) [Fintype Φ] [Finty
     ∃ (u : Bool → Fˣ) (a' : InfinitePlace F → icc_4 Φ B s)
       (b' : FinitePlace F → icc_4 Φ B s),
       (∀ j, ht (u j : F) ≤ 2 * ∑ f, logHeight₁ (v f) + 1) ∧
-      (∀ w, (a' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((a' w).towerImpl 𝓜 v u i) ≤ 1) ∧
-      (∀ w, (b' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((b' w).towerImpl 𝓜 v u i) ≤ 1) ∧
+      (∀ w, (a' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((a' w).evalPoint 𝓜 v u i) ≤ 1) ∧
+      (∀ w, (b' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((b' w).evalPoint 𝓜 v u i) ≤ 1) ∧
       l * Arithmetic.V.infinitePlaceMult (fun β => (v (𝓜.primrecGtUnpair_2 β))⁻¹) (fun β i => v (𝓜.fr β i)) a b -
           (D + c + s) * ∑ f, logHeight₁ (v f) -
         W * finrank ℚ F * (3 * (∑ f, logHeight₁ (v f)) / A + (1 + Real.log |(discr F : ℝ)|)) ≤

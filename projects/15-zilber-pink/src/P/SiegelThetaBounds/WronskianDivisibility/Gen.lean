@@ -9,7 +9,7 @@ namespace PureShimuraBounds.submoduleInProof_11.RangeIsAlgClosedCondition
 open Matrix MvPolynomial PureShimura ValInvImpTheory PureShimuraBounds.K
 variable {ι : Type} [Fintype ι] {f : MvPolynomial ι ℂ} {Z : (ι → ℂ) → Prop}
 
-theorem gen {R : ℕ} (factorialBoundIdentity : ContainsSpecialLinearImpl R) (n : Fintype.card ι ≤ R) (h : ElimCardValuationSubringCondition R Z) (J : Ideal (MvPolynomial ι ℂ))
+theorem gen {R : ℕ} (factorialBoundIdentity : IsLarge R) (n : Fintype.card ι ≤ R) (h : ElimCardValuationSubringCondition R Z) (J : Ideal (MvPolynomial ι ℂ))
     (k : ∀ f, matrixInProof_9 (A 10 R) f → (∀ p, Z p → eval p f = 0) → f ∈ J) (z : ∀ p, Z p → eval p f = 0) : f ∈ J := by
   have : mulIdentity (cardGt factorialBoundIdentity) (Fintype.card ι) 0 := ⟨n⟩
   have := (logDet.subringLinearMap (s := cardGt factorialBoundIdentity) h).comp

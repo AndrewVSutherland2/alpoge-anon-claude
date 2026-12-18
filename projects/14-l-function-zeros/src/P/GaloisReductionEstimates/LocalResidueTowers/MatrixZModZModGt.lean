@@ -1,7 +1,7 @@
 module
 
 public import P.GaloisReductionEstimates.LocalResidueTowers.RedDataGt
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Surjective
 
 @[expose] public section
@@ -9,9 +9,9 @@ import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Surjective
 noncomputable section
 open scoped BigOperators
 
-namespace ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.Frame
+namespace ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.Frame
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory
 
 variable {S : LogCondition_3} {D : Type} [Fintype D] [DecidableEq D] (L : RedData S D)
 
@@ -162,4 +162,4 @@ theorem matrixZModZModGt (j : ℕ) (hj : j ≤ S.r) :
     obtain ⟨hPrimrecSuccEqZero_3, hV, hA⟩ := zeroLeSuccEq L hX
     exact ⟨hPrimrecSuccEqZero_3, hV, hA, hU⟩
 
-end ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.Frame
+end ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.Frame

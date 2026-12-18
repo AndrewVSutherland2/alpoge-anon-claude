@@ -8,7 +8,7 @@ open scoped ENNReal NNReal TensorProduct
 set_option linter.unusedVariables false
 
 structure CMFieldPropertiesCentreSmoothCurve_2 : Prop where
-  uniformMordellCountSharpEqRoot : FunctionFieldGenusAndPoints
+  functionFieldGenusAndPoints : FunctionFieldGenusAndPoints
   centre : SmoothCurve.AlgebraMapCondition_3
   sections : SmoothCurve.PrimeSubfieldCondition_3
   fieldInProof_4 : SmoothCurveFieldCondition
@@ -88,7 +88,7 @@ def Integral : Prop := NumberFieldIsDedekindDomainCondition_4 fun {E A} _ _ _ _ 
 def UniformlyEncardCondition : Prop := NumberFieldIsDedekindDomainCondition_4 fun {E A} _ _ _ _ C _ {𝒳} f i => ∀ U : 𝒳 → 𝒳.Opens, (∀ y, y ∈ U y) → ∃ (n : ℕ)
   (y : Fin n → 𝒳), ∀ W : ValuationSubring C.field, SmoothCurve.Over A W → ∃ j, ∀ h a, restrictImpl C i (U (y j)) h a ∈ W
 
-def IntegralPointsImpl : Prop := ∀ (E : Type) [Field E] [NumberField E] (C : SmoothCurve E) (a : ℝ≥0) (σ : E →+* ℂ) (m n : ℕ)
+def PointIntegralEqEmbedding : Prop := ∀ (E : Type) [Field E] [NumberField E] (C : SmoothCurve E) (a : ℝ≥0) (σ : E →+* ℂ) (m n : ℕ)
   (s : Fin n → C.field) t c, Transcendental E t → integral C a σ m s t c = a * embeddingInProof_2 σ m s t c
 
 def NumberFieldFinitePlaceCondition_24 : Prop := ∀ (E : Type) [Field E] [NumberField E], (∀ (v : FinitePlace E) a, a ∈ tailGt v ↔ v a ≤ 1) ∧
@@ -123,7 +123,7 @@ def MatrixDetStarCondition : Prop := ∀ (m n : ℕ) (N : (Fin n → ℂ) → �
   ∀ (L : Type) [Field L] (τ : L →+* ℂ), (∃ i : L, i ^ 2 = -1) → ∀ ε > (0 : ℝ), ∃ γ : Matrix (Fin n) (Fin n) L,
     γ.det ≠ 0 ∧ (∀ k, N (fun j => τ (γ k j)) ≤ 1) ∧ -Real.log (matrixDet_10 m N).toReal ≤ Real.log ‖τ γ.det‖ + ε
 
-def BoundedDegreeImpl : Prop := NumberFieldIsFunctionFieldCondition fun E K _ _ _ _ => ∀ (M : Submodule (𝓞 E) K) (S T : Finset K),
+def LocallyBoundedSubmoduleFG : Prop := NumberFieldIsFunctionFieldCondition fun E K _ _ _ _ => ∀ (M : Submodule (𝓞 E) K) (S T : Finset K),
   (M : Set K) ⊆ Submodule.span E (S : Set K) →
   (∀ φ ∈ M, ∀ W : ValuationSubring K, SmoothCurve.Over (𝓞 E) W → ∃ e ∈ T, ∃ c ∈ W, φ = c * e) → M.FG
 
@@ -154,7 +154,7 @@ def EtaleCoordinatesSourceCondition : Prop := ∀ (T 𝒳 : Scheme.{0}) [IsInteg
 def StalkMapFormallySmoothCondition : Prop := NumberFieldIsDedekindDomainCondition_4 fun {E A} _ _ _ _ C _ {𝒳} f i => ∀ U δ, IsChart f U δ → ∀ y ∈ U,
   ((f.stalkMap y).hom.FormallySmooth ↔ ∃ a, y ∈ 𝒳.basicOpen (δ a)) ∧ ((f y).asIdeal = ⊥ → ∃ a, y ∈ 𝒳.basicOpen (δ a))
 
-def PointsImpl : Prop := NumberFieldIsDedekindDomainCondition_4 fun {E A} _ _ _ _ C _ {𝒳} f i => ∀ (k : Type) [Field k] (o : Spec (.of k) ⟶ Spec (.of A))
+def NonSmoothPointsEmbedNodes : Prop := NumberFieldIsDedekindDomainCondition_4 fun {E A} _ _ _ _ C _ {𝒳} f i => ∀ (k : Type) [Field k] (o : Spec (.of k) ⟶ Spec (.of A))
   (P : PrimeSpectrum A), NodalFamilyLemmas.comapAlgebraMap o = P → ∃ e : {p : Spec (.of k) ⟶ 𝒳 // p ≫ f = o ∧ ¬(f.stalkMap (NodalFamilyLemmas.comapAlgebraMap p)).hom.FormallySmooth} ↪
     Node f P.asIdeal, ∀ p, NodalFamilyLemmas.comapAlgebraMap (e p).1.1 = NodalFamilyLemmas.comapAlgebraMap p.1
 
@@ -167,15 +167,15 @@ def CardCarrierBoundedDegreeCondition : Prop := NumberFieldFinitePlaceCondition_
 def GroundCoreConditionCondition : Prop := CMFieldPropertiesCentreSmoothCurve_2 → NumberFieldFinitePlaceCondition_24 → ModelValuationSubringCondition
 def CardCarrierCondition_2 : Prop := NumberFieldFinitePlaceCondition_24 → CardCarrier
 def DualMatrixConditionCondition : Prop := NumberFieldFinitePlaceCondition_24 → CardCarrier → ModelValuationSubringCondition_3
-def BoundedDegreeCondition_4 : Prop := CMFieldPropertiesCentreSmoothCurve_2 → BoundedDegreeImpl
+def BoundedDegreeCondition_4 : Prop := CMFieldPropertiesCentreSmoothCurve_2 → LocallyBoundedSubmoduleFG
 def IntegralPointsIntegralCondition_3 : Prop := MatrixDetStarCondition
 def IntegralPointsIntegralCondition_4 : Prop := CMFieldPropertiesCentreSmoothCurve_2 → ValuationSubringSmoothCurveCondition
 def IntegralPointsIntegralCondition : Prop := CMFieldPropertiesCentreSmoothCurve_2 → IsOpenValuationConditionCondition
-def IntegralPointsIntegralCondition_2 : Prop := CMFieldPropertiesCentreSmoothCurve_2 → IntegralPointsImpl
+def IntegralPointsIntegralCondition_2 : Prop := CMFieldPropertiesCentreSmoothCurve_2 → PointIntegralEqEmbedding
 def IntegralPointsCondition_6 : Prop := SchemeSpecCondition_3
 def IntegralPointsCondition_8 : Prop := CMFieldPropertiesCentreSmoothCurve_2 → Integral → StalkMapFormallySmoothCondition
 def ArithmeticSmoothCurveCondition_9 : Prop := CMFieldPropertiesCentreSmoothCurve_2 → Integral → StalkMapFormallySmoothCondition → AlgebraMapIdealCondition → MvPolynomialElimCondition → SchemeSpecCondition_3 → NodeIdentities
-def PointsSpanCondition : Prop := CMFieldPropertiesCentreSmoothCurve_2 → Integral → NodeIdentities → PointsImpl
+def PointsSpanCondition : Prop := CMFieldPropertiesCentreSmoothCurve_2 → Integral → NodeIdentities → NonSmoothPointsEmbedNodes
 def LocConditionCondition : Prop := CMFieldPropertiesCentreSmoothCurve_2 → Integral → StalkMapFormallySmoothCondition → EtaleCoordinatesSourceCondition → LocCondition
 
 end Arithmetic.Parshin.SchemeSetting

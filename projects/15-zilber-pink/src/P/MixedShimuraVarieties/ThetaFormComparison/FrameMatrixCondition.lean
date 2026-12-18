@@ -9,7 +9,7 @@ noncomputable section
 namespace MixedShimuraBounds.Q.SubmoduleMatrixCondition
 open Matrix Complex PureShimura PureShimura.L MixedShimura MixedShimura.S MixedShimura.ComapIdentityIsGaloisCondition MixedShimura.SubmoduleFinAttributeCandData MvPolynomial MixedShimuraBounds.commuteInProof
 open OptimalSubvarieties (co ssImpl elimAddCases)
-open SiegelOptimalBounds (E Le ContainsSpecialLinearImpl polynomialIdentity_2 cardLeMinpoly)
+open SiegelOptimalBounds (E Le IsLarge polynomialIdentity_2 cardLeMinpoly)
 open PureShimuraBounds.B (subgroupInProof_24)
 open PureShimura.AutomorphicForms (cardEqT adjoinEqA)
 

@@ -108,13 +108,13 @@ theorem evenRank {𝓜 : Set (Fin r → ℤ)} (c : TwoNegPosLieSubalgebraData A)
 variable (P : IntermediateFieldMatrixSubmoduleData L J E A U)
 abbrev W := submoduleInProof_24 L P.e P.f
 abbrev differentiableAtGtIntegral (i : Fin r) := B L (P.e i) (P.f i)
-def arithmeticRoth (v : Fin r → ℤ) (x : MatrixMvPolynomialCondition n ℂ) : Prop := x ∈ W P ∧ ∀ i, B L (differentiableAtGtIntegral P i) x = ((v ᵥ* A) i : ℂ) • x
-theorem singleInProof_14 (i : Fin r) : arithmeticRoth P (Pi.single i 1) (P.e i) := ⟨submoduleMembership_5 i, fun j => by rw [single_one_vecMul]; exact (triImpl P).he i j⟩
+def MemRootSpace (v : Fin r → ℤ) (x : MatrixMvPolynomialCondition n ℂ) : Prop := x ∈ W P ∧ ∀ i, B L (differentiableAtGtIntegral P i) x = ((v ᵥ* A) i : ℂ) • x
+theorem singleInProof_14 (i : Fin r) : MemRootSpace P (Pi.single i 1) (P.e i) := ⟨submoduleMembership_5 i, fun j => by rw [single_one_vecMul]; exact (triImpl P).he i j⟩
 include P in
 theorem valueNeZero_143 (h : v ≠ 0) : ∃ i, ((v ᵥ* A) i : ℂ) ≠ 0 := by_contra fun z => Top.U.detNeZero_3 P.aevalIff_3.1
   (exists_vecMul_eq_zero_iff.1 ⟨v, h, funext fun i => Int.cast_eq_zero (α := ℂ).1 (by_contra fun d => z ⟨i, d⟩)⟩)
 variable {P}
-theorem arithmeticRoth.tor (h : arithmeticRoth P v x) {a : Fin r → ℂ} (e : ∀ i, B L t (P.e i) = a i • P.e i) (f : ∀ i, ∃ b : ℂ, B L t (P.f i) = b • P.f i) :
+theorem MemRootSpace.tor (h : MemRootSpace P v x) {a : Fin r → ℂ} (e : ∀ i, B L t (P.e i) = a i • P.e i) (f : ∀ i, ∃ b : ℂ, B L t (P.f i) = b • P.f i) :
     B L t x = (∑ k, v k * a k) • x := by
   obtain ⟨m, rfl⟩ : ∃ m, A.map (Int.cast : ℤ → ℂ) *ᵥ m = a := ⟨(A.map Int.cast)⁻¹ *ᵥ a, by
     rw [mulVec_mulVec, mul_nonsing_inv _ (by rw [← Int.cast_det]; exact (Int.cast_ne_zero.2 (Top.U.detNeZero_3 P.aevalIff_3.1)).isUnit),
@@ -135,16 +135,16 @@ theorem arithmeticRoth.tor (h : arithmeticRoth P v x) {a : Fin r → ℂ} (e : �
   simp only [vecMul, mulVec, dotProduct, Int.cast_sum, Int.cast_mul, Finset.mul_sum, map_apply]
   rw [Finset.sum_comm]
   simp only [mul_comm (m _), mul_assoc]
-theorem arithmeticRoth.torsionPoints (h : arithmeticRoth P v x) (cm : FiniteDimensionalStarCondition E) (σ : valuationSubringArithmeticAction) : B L (comapIdentity J) (S σ x) = (I * (v ⬝ᵥ P.μ σ : ℤ)) • S σ x := by
+theorem MemRootSpace.torsionPoints (h : MemRootSpace P v x) (cm : FiniteDimensionalStarCondition E) (σ : valuationSubringArithmeticAction) : B L (comapIdentity J) (S σ x) = (I * (v ⬝ᵥ P.μ σ : ℤ)) • S σ x := by
   rw [evenRankSingleEq, h.tor (a := fun i => σ.symm (I * P.μ σ i)) (fun i => by rw [← xIdentity_12 σ (P.e i), ← mulVecDotProductEq_2, LT.A.torsionPoints, mapMulMulVecEq])
     fun i => ⟨_, by rw [← xIdentity_12 σ (P.f i), ← mulVecDotProductEq_2, hdfImpl P cm, mapMulMulVecEq]⟩, mapMulMulVecEq]
   simp [dotProduct, Finset.mul_sum, mul_left_comm]
-theorem arithmeticRoth.existsCharZeroIsAlgClosed (h : arithmeticRoth P v x) (a : S σ x ∈ W P) (e : ∀ i, S σ (differentiableAtGtIntegral P i) = -differentiableAtGtIntegral P i) : arithmeticRoth P (-v) (S σ x) := ⟨a, fun i => by
+theorem MemRootSpace.existsCharZeroIsAlgClosed (h : MemRootSpace P v x) (a : S σ x ∈ W P) (e : ∀ i, S σ (differentiableAtGtIntegral P i) = -differentiableAtGtIntegral P i) : MemRootSpace P (-v) (S σ x) := ⟨a, fun i => by
   have := congrArg (S σ) (h.2 i)
   rw [mulVecDotProductEq_2, e, mapMulMulVecEq, map_neg, LinearMap.neg_apply, neg_eq_iff_eq_neg] at this
   rw [this, neg_vecMul, map_intCast, Pi.neg_apply, Int.cast_neg, neg_smul]⟩
-theorem arithmeticRoth.cjImpl (h : arithmeticRoth P v x) : arithmeticRoth P (-v) (S cjImpl x) := h.existsCharZeroIsAlgClosed ((triImpl P).submoduleMembership_60 h.1) (triImpl P).mvPolynomialPolynomial_2
-theorem triToSubmoduleMap (cm : FiniteDimensionalStarCondition E) (p : LT.A.valuationSubringInProof E σ (.refl ℂ)) : (∀ v x, arithmeticRoth P v x → arithmeticRoth P v (S σ x)) ∨ ∀ v x, arithmeticRoth P v x → arithmeticRoth P (-v) (S σ x) :=
+theorem MemRootSpace.cjImpl (h : MemRootSpace P v x) : MemRootSpace P (-v) (S cjImpl x) := h.existsCharZeroIsAlgClosed ((triImpl P).submoduleMembership_60 h.1) (triImpl P).mvPolynomialPolynomial_2
+theorem triToSubmoduleMap (cm : FiniteDimensionalStarCondition E) (p : LT.A.valuationSubringInProof E σ (.refl ℂ)) : (∀ v x, MemRootSpace P v x → MemRootSpace P v (S σ x)) ∨ ∀ v x, MemRootSpace P v x → MemRootSpace P (-v) (S σ x) :=
   have i := fun i => ((triImpl P).toSubmoduleInProof_2 i).colIdentity (L := L) ((triImpl P).memSupportIffCoeffSum i)
   (LT.A.valuationSubringInProof.starIdentity cm p.symm).imp (fun k v x h => ⟨(triImpl P).submoduleMembership_20 cm p h.1, fun j => by
     have := congrArg (S σ) (h.2 j)
@@ -155,8 +155,8 @@ structure MemLineSpanInclData (p : FlipCondition n ℂ) : Prop where
   mem : ∀ x, p *ᵥ x ∈ W P
   mvPolynomialNeAeval : ∀ x y, p *ᵥ B L x y = B L x (p *ᵥ y)
   id : ∀ x ∈ W P, p *ᵥ x = x
-  line : ∀ v x y, v ≠ 0 → arithmeticRoth P v x → x ≠ 0 → arithmeticRoth P v y → ∃ c : ℂ, c • x = y
-  span : W P ≤ Submodule.span ℂ (Set.range (differentiableAtGtIntegral P) ∪ {x | x ≠ 0 ∧ ∃ v, v ≠ 0 ∧ SubmonoidMatrixSubmoduleIdealData A v ∧ arithmeticRoth P v x})
+  line : ∀ v x y, v ≠ 0 → MemRootSpace P v x → x ≠ 0 → MemRootSpace P v y → ∃ c : ℂ, c • x = y
+  span : W P ≤ Submodule.span ℂ (Set.range (differentiableAtGtIntegral P) ∪ {x | x ≠ 0 ∧ ∃ v, v ≠ 0 ∧ SubmonoidMatrixSubmoduleIdealData A v ∧ MemRootSpace P v x})
 variable (hJImpl : J ∈ pts L)
 include hJImpl
 theorem cardEqNatDegree (id : ∀ x, ∀ y ∈ W P, B L x y ∈ W P) : ∃ p, MemLineSpanInclData P p := by
@@ -180,7 +180,7 @@ theorem cardEqNatDegree (id : ∀ x, ∀ y ∈ W P, B L x y ∈ W P) : ∃ p, Me
   have hs : ∀ x ∈ H, x.1 ∈ Submodule.span ℂ (Set.range (differentiableAtGtIntegral P)) := fun x m => Submodule.span_le
     (p := (Submodule.span ℂ (Set.range (differentiableAtGtIntegral P))).comap K.incl.toLinearMap).2
       (Set.range_subset_iff.2 fun i => Submodule.subset_span ⟨i, (discriminantDeriv i).symm⟩) (b.coe_cartan_eq_span.le m)
-  have k : ∀ v x (a : arithmeticRoth P v x) j, β.repr ⟨x, a.1⟩ j ≠ 0 → w j = v := fun v x a j => hw.wt fun z => Subtype.ext (a.tor
+  have k : ∀ v x (a : MemRootSpace P v x) j, β.repr ⟨x, a.1⟩ j ≠ 0 → w j = v := fun v x a j => hw.wt fun z => Subtype.ext (a.tor
     (fun i => by have := congrArg Subtype.val (b.baseSupp_apply_smul_e i z); rw [b2Impl] at this; exact this.symm) fun i =>
       (Submodule.mem_span_singleton.1 (Submodule.span_le (p := (ℂ ∙ P.f i).comap ((B L).flip (P.f i))).2
         (Set.range_subset_iff.2 fun j => Submodule.mem_span_singleton.2 ⟨_, (t.relIndexIdentity i j).symm⟩) (hs _ z.2))).imp fun _ => Eq.symm)
@@ -190,7 +190,7 @@ theorem cardEqNatDegree (id : ∀ x, ∀ y ∈ W P, B L x y ∈ W P) : ∃ p, Me
   · simp only [LinearMap.toMatrix'_mulVec]; exact p3Impl x y
   · rw [LinearMap.toMatrix'_mulVec]; exact p2 x a
   · obtain ⟨j, d⟩ := Finsupp.ne_iff.1 (β.repr.map_ne_zero_iff.2 fun z : (⟨x, a.1⟩ : K) = 0 => x0 (congrArg Subtype.val z))
-    have l : ∀ y (a : arithmeticRoth P v y), ∃ c : ℂ, c • (β j).1 = y := fun y a' => (Submodule.mem_span_singleton.1 (coeffMemE β (y := ⟨y, a'.1⟩)
+    have l : ∀ y (a : MemRootSpace P v y), ∃ c : ℂ, c • (β j).1 = y := fun y a' => (Submodule.mem_span_singleton.1 (coeffMemE β (y := ⟨y, a'.1⟩)
       fun j' d' => hw.inj j j' ((k v x a j d).trans (k v y a' j' d').symm) ((k v x a j d).trans_ne v0) ▸
         Submodule.mem_span_singleton_self _)).imp fun _ => congrArg Subtype.val
     obtain ⟨⟨c, e⟩, c', rfl⟩ := And.intro (l x a) (l y a')
@@ -206,7 +206,7 @@ variable {p : FlipCondition n ℂ} (R : MemLineSpanInclData P p)
 include R
 theorem MemLineSpanInclData.aevalElim (h : ∀ y ∈ W P, B L x y = 0) : p *ᵥ x = 0 := xEqZero_2 hJImpl (ext_iff_mulVec.2 fun y => by
   rw [← fderivIdentityEvalEq, evalEqCoeff_2, ← R.mvPolynomialNeAeval, evalEqCoeff_2, mulVec_neg, R.mvPolynomialNeAeval, h _ (R.mem y), neg_neg, zero_mulVec])
-variable (F : P.FullImpl)
+variable (F : P.ConjugatesCommute)
 include F
 theorem MemLineSpanInclData.existsMvPolynomialAeval (q : ¬ LT.A.valuationSubringInProof E σ (.refl ℂ)) (a : x ∈ W P) : p *ᵥ S σ x = 0 := R.aevalElim hJImpl fun _ b => (triImpl P).mvPolynomialNeAeval F q a b
 theorem MemLineSpanInclData.dim (cm : FiniteDimensionalStarCondition E) : ∃ d : ℕ, ∀ (k : ℕ) (g : Fin k → MatrixMvPolynomialCondition n ℂ), LinearIndependent ℂ g → (∀ i, g i ∈ W P) →

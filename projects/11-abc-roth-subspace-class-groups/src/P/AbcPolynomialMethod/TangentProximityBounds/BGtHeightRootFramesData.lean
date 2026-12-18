@@ -11,11 +11,11 @@ open Arithmetic Arithmetic.V Arithmetic.V.EffectiveForm
 structure BGtHeightRootFramesData : Prop where
   bGt : MonotoneConditionCondition
   height : IntermediateFieldSubmoduleMatrixData Arithmetic.V.EffectiveForm.NumberFieldQuotOfSizeCondition
-  root : IntermediateFieldSubmoduleMatrixData Arithmetic.V.EffectiveForm.LangImpl.NumberFieldPolynomialCondition
+  root : IntermediateFieldSubmoduleMatrixData Arithmetic.V.EffectiveForm.PairHeightBounds.NumberFieldPolynomialCondition
   kernel : IntermediateFieldSubmoduleMatrixData MvPolynomialCardCondition_10
   inverse : IntermediateFieldSubmoduleMatrixData PolynomialMvPolynomialCondition_3
-  parameters : LangCondition_4
-  factor : LangCondition_5
+  parameters : BoundedAlgebraicRelation
+  factor : FactorHeightBound
   generator : ArithmeticCondition_10
   model : ArithmeticCondition_21
 

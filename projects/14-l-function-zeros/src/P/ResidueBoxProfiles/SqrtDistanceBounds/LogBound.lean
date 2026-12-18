@@ -12,9 +12,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.HcLeDsimpTheory
+namespace ArtinLSeries.ProductFamilyEstimates.HcLeDsimpTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 theorem mulIdentity_458 (n : ℕ) (c d : ℝ≥0) (a b : ℕ → ℝ → ℝ≥0) :
     rangeIoi n (c • a) (d • b) = (c : ℝ) * d * rangeIoi n a b := by
@@ -82,7 +82,7 @@ theorem logBound_143 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
     envInProof ≤ Real.log Q → Real.log Q ≤ US →
     ∀ J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc Q ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η),
       ∃ labOfApply : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc Q ((matrixInProof_441 h η β r k₀ x).of_applyInProof h η),
-        CondSuccCondition (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        CondSuccCondition (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl))
           (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply)
           ((artinLSeriesCutOutInWeight_2 β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) := by
   refine ⟨3, ?_⟩
@@ -91,10 +91,10 @@ theorem logBound_143 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
     Classical.choice ((hR.logInProof_10 _ (matrixInProof_618 hN x)).1 Q hlo hupImpl)
   refine ⟨labOfApply, fun X hX => ?_⟩
   set ρ : ℝ≥0 := (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) with hMaxSqrtEqMax
-  set ofRealIdentity : SubringOrderExponentTestData Φ β r → ℝ≥0 := fun x => ((artinLSeriesCutOutInWeight β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + (2 * r : ℝ≥0) with hcx
+  set ofRealIdentity : SubringOrderExponentTestData Φ β r → ℝ≥0 := fun x => ((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + (2 * r : ℝ≥0) with hcx
   have hX' : IsUniformLocal fun o (x : SubringOrderExponentTestData Φ β r) => (fun x o => X o x) x o := hX
   obtain ⟨hu, hI⟩ := iffCardSubmoduleIndep.1 hX'
-  have hHahnSeriesIdentity : (FamImpl.smul ρ (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X =
+  have hHahnSeriesIdentity : (FamImpl.smul ρ (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X =
       boxSum Finset.univ fun x => ρ • (J x).Y fun o => X o x := by
     show ρ • boxSum _ _ = _
     rw [IndepIsDenseTheory.spanIdentity_3]
@@ -200,4 +200,4 @@ theorem logBound_143 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
     positivity
   exact (pow_le_pow_iff_left₀ dist_nonneg hr0 (by norm_num)).1 hfin
 
-end ArtinLSeries.CutOutInWeightImpl.HcLeDsimpTheory
+end ArtinLSeries.ProductFamilyEstimates.HcLeDsimpTheory

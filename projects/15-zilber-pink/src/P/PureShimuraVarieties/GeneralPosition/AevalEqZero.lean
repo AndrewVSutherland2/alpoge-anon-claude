@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.ChevalleyGroups.Decompositions
 open Matrix PureShimura.L
-theorem aevalEqZero_16 (base : SubringBaseCondition) (alg : CharZeroFamCondition) (fpImpl : TorCondition) (lv : F.CanonicalHeightsImpl) (fkImpl : F.IsCompactRelBoundCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (oneLtLog : AdelicGaloisAction.MvPolynomialSubgroupCondition) : CharZeroSubmoduleCondition_2 := by
+theorem aevalEqZero_16 (base : SubringBaseCondition) (alg : CharZeroFamCondition) (fpImpl : TorCondition) (lv : F.MemCongruenceSubgroupIff) (fkImpl : F.IsCompactRelBoundCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (oneLtLog : AdelicGaloisAction.MvPolynomialSubgroupCondition) : CharZeroSubmoduleCondition_2 := by
   intro D M K _ _ M0 notBallCountable W hW b a ha
   have p3Impl : 0 < 3 * M := by omega
   have natDegreeBound := dvd_mul_right 3 M

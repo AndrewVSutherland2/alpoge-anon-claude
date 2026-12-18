@@ -1,7 +1,7 @@
 module
 public import P.GaloisReductionEstimates.LiftingModels.ExpIdentityEqW
 public import P.GaloisReductionEstimates.LiftingModels.TopToExt
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -12,8 +12,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.KerDefPartTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.KerDefPartTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -99,4 +99,4 @@ theorem topEqZero_4 {w : PairMemDomUpperData L} {c₂ cF : ℕ} {sc : Ultrafilte
   exact ⟨topSpan w B _ _ fun γ => (hk γ).1,
     matrixEqZero_110 w B _ _ (fun γ => (hk γ).1) fun γ => (hk γ).2⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.KerDefPartTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.KerDefPartTheory

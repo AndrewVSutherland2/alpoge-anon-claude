@@ -1,5 +1,5 @@
 module
-public import P.EffectiveVojtaInequality.UltrafilterFrames.TowerConstants
+public import P.EffectiveVojtaInequality.UltrafilterFrames.TranscendenceBasisDerivations
 public import P.EffectiveVojtaInequality.UltrafilterFrames.MvPolynomialAeval
 
 @[expose] public section

@@ -64,7 +64,7 @@ theorem submoduleMatrixMembership_5 {B : Submodule ℚ (subringInProof_9 g r ℚ
     ∀ x ∈ submoduleMatrix_6 ℝ B, ∀ y ∈ submoduleMatrix_6 ℝ B, bkImpl x y ∈ submoduleMatrix_6 ℝ L := fun x hx => nMembership _ (subringSubalgebra ℝ x) fun y hy =>
   nMembership _ ((subringSubalgebra ℝ).flip (matrixInProof_4 y)) (fun z hz => Set.mem_of_eq_of_mem (matrixIdentity_221 z y).symm (matrixMemSubmoduleMatrix (h z hz y hy))) x hx
 
-theorem evalEqUniv_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (lieInProof_5 : IsSymmSubDepCondition)
+theorem evalEqUniv_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (lieInProof_5 : IsSymmSubDepCondition)
     (g r : ℕ) {c : ℝ} (hc : 0 < c) : ∃ f, Poly f ∧ ∀ (𝔨 𝔪 : Lie (g + r)) T (γ : submoduleAddSubmonoid g) b s N, s.IsSymm →
       numberFieldHeight (mulMembership (derivationInProof γ.1) b s) 𝔨 𝔪 → SubmoduleSpanCondition 𝔪.toSubmodule N → SubSubmoduleCondition 𝔨 T → MatrixIsSymmHermiteHermiteData c (rankLeMinpoly T) → submatrixIdentity_2 g r ∈ 𝔨.normalizer →
       SubmoduleSpanCondition (valuationBound_7 𝔨).toSubmodule (f N) ∧ SubmoduleSpanCondition (valuationEqOne_3 𝔨) (f N) ∧ SubmoduleSpanCondition (subInProof_7 𝔨) (f N) := by

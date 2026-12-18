@@ -6,12 +6,12 @@ noncomputable section
 namespace MixedShimuraBounds.E
 open Matrix Complex PureShimura PureShimura.L MixedShimura PureShimuraBounds.K PureShimuraBounds.AckLeAckLtAckRightTheory Set
 open MixedShimura.S hiding vEqZero_6 addSubmonoidInProof
-open PureShimuraBounds (ContainsSpecialLinearImpl A IsAlgebraicSubringCondition MvPolynomialMatrixCondition submoduleCompletion casesZero mvPowerSeries_3 subalgebraInProof_3)
-open SiegelModularVarieties (coefficientNormImpl)
+open PureShimuraBounds (IsLarge A IsAlgebraicSubringCondition MvPolynomialMatrixCondition submoduleCompletion casesZero mvPowerSeries_3 subalgebraInProof_3)
+open SiegelModularVarieties (ComplexStructureFacts)
 open OptimalSubvarieties (analyticAtIdentity SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition detEqUniv)
 variable {n m g r i j a b R : ℕ} {D : Datum n} {F : ℕ → ℕ}
 
-theorem supIdentity (l : coefficientNormImpl) (M : SubringSubalgebraCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) {y₀ v₀ s₀} (h : SubRelCondition D y₀) (hvImpl : v₀ ∈ G D ℝ 1) (hs : s₀ ∈ G D ℂ 2) {L' : LieLattice m} {α β}
+theorem supIdentity (l : ComplexStructureFacts) (M : SubringSubalgebraCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition) {y₀ v₀ s₀} (h : SubRelCondition D y₀) (hvImpl : v₀ ∈ G D ℝ 1) (hs : s₀ ∈ G D ℂ 2) {L' : LieLattice m} {α β}
     (A : InrInlCondition_2 D L' α β) (k : IsSymmSubCondition D g r) (S : SubmoduleLiftCondition D k.χ) (p : ∀ j, MixedShimura.S.addSubmonoidInProof D y₀ (ofRealIdentity_3 ℝ (k.χ j))) {DsImpl E ρ π e sg pr μ₀}
     (o : hermitianDomain D μ₀ = hermitianDomain D (matrixMvPolynomial_3 D y₀ v₀ s₀)) : ∃ ε : RankMatrixCondition D μ₀ r ⟨⟨m, L', _, A.pts h⟩, DsImpl, E, ρ, π, e, sg, pr⟩ (D.u.map (k.s ℚ)),
       ε.ρ = k.ρ ℚ M ∧ ε.α = α := by
@@ -50,7 +50,7 @@ theorem supIdentity (l : coefficientNormImpl) (M : SubringSubalgebraCondition) (
     obtain ⟨z', b⟩ := t j'
     rw [p s, a, b]
     exact_mod_cast Rat.den_intCast (N * (z - z'))
-theorem powBoundInProof_22 (g : submoduleCompletion F) (B : ContainsSpecialLinearImpl R) (k : ℕ) (h : j + 9 * i ≤ 9 * k := by omega) : A j ((monoMvPolynomial g B).mvPolynomialInProof_3 i) ≤ (monoMvPolynomial g B).mvPolynomialInProof_3 k := by
+theorem powBoundInProof_22 (g : submoduleCompletion F) (B : IsLarge R) (k : ℕ) (h : j + 9 * i ≤ 9 * k := by omega) : A j ((monoMvPolynomial g B).mvPolynomialInProof_3 i) ≤ (monoMvPolynomial g B).mvPolynomialInProof_3 k := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' (by omega : i ≤ k)
   exact (powBoundInProof_5 g (by omega) _).trans (Function.iterate_add_apply F m i R).ge
 theorem subringMonoMatrix {K β : Type} [Field K] [PureShimuraBounds.LstSubgroupCondition K β] {x : β} (h : MvPolynomialMatrixCondition K a x) (l : a ≤ b) : MvPolynomialMatrixCondition K b x := fun j => subringMono (h j) l

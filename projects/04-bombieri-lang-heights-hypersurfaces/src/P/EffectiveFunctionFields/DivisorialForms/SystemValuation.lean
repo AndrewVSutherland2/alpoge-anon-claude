@@ -27,7 +27,7 @@ def ContinuousOnPtsCondition (K : Type) {Ω : Type} [Field K] [Field Ω] [Algebr
 def System.CoeffAlgebraMapCondition (Q : System) {n : ℕ} (X : submoduleInProof_4 n) (c : ℕ) (x : Fin Q.N → X.K) : Prop := Q.IsPointInProof x ∧ Q.LowOrbitRangeActionData x ∧
   (Q.formsImpl x).encard ≤ c ∧ (∃ p₀, 0 < Q.wt p₀ ∧ x p₀ = 1) ∧ ∀ l, ∃ p, Q.pow x p = X.τ l
 
-def System.coneImpl (Q : System) {n : ℕ} {X : submoduleInProof_4 n} (R : SubmoduleMatrixCondition_3 X) (x : Fin Q.N → X.K) : Fin Q.N → R.Ω :=
+def System.genericWeightedScaling (Q : System) {n : ℕ} {X : submoduleInProof_4 n} (R : SubmoduleMatrixCondition_3 X) (x : Fin Q.N → X.K) : Fin Q.N → R.Ω :=
   Q.evalIff R.u (algebraMap X.K R.Ω ∘ x)
 
 def SubmoduleCondition_86 : Prop := ∀ (n : ℕ) (X : submoduleInProof_4 n), Nonempty (SubmoduleMatrixCondition_3 X)
@@ -68,10 +68,10 @@ def ScaleAlgebraMapCondition : Prop := ∀ (Q : System) (K L : Type) [Field K] [
       ∀ (O : ValuationSubring L) (a : K), Q.BelowInProof x (O.comap ρ) a → Q.BelowInProof (Q.evalIff μ (ρ ∘ x)) O (μ * ρ a))
 
 def SystemSubmoduleCondition_7 : Prop := ∀ (Q : System) (n c j k : ℕ) (X : submoduleInProof_4 n) (R : SubmoduleMatrixCondition_3 X) (x : Fin Q.N → X.K), Q.ModelCondition → Q.SubgroupCoreConditionCondition →
-  Q.CoeffAlgebraMapCondition X c x → ∃ f ∈ gen (Q.coneImpl R x), f ≠ 0 ∧ ∀ O : ValuationSubring R.Ω, (∀ a : ℚ, (a : R.Ω) ∈ O) →
-    ∃ ξ : Fin (n + 1) → R.Ω, (∀ i, ξ i ∈ gen (Q.coneImpl R x)) ∧ (Q.ValuationCondition (Q.coneImpl R x) O → ∀ i, O.valuation (ξ i) = 1) ∧
-      ∀ a, Q.BelowInProof (Q.coneImpl R x) O a → ∀ B, 1 ≤ B → (∀ p, O.valuation (Q.pow (Q.coneImpl R x) p) ≤ B) → ∀ p,
-        O.valuation (a ^ (j * Q.existsLogCard c) * (Q.pow (Q.coneImpl R x) p ^ k * f)) ≤
+  Q.CoeffAlgebraMapCondition X c x → ∃ f ∈ gen (Q.genericWeightedScaling R x), f ≠ 0 ∧ ∀ O : ValuationSubring R.Ω, (∀ a : ℚ, (a : R.Ω) ∈ O) →
+    ∃ ξ : Fin (n + 1) → R.Ω, (∀ i, ξ i ∈ gen (Q.genericWeightedScaling R x)) ∧ (Q.ValuationCondition (Q.genericWeightedScaling R x) O → ∀ i, O.valuation (ξ i) = 1) ∧
+      ∀ a, Q.BelowInProof (Q.genericWeightedScaling R x) O a → ∀ B, 1 ≤ B → (∀ p, O.valuation (Q.pow (Q.genericWeightedScaling R x) p) ≤ B) → ∀ p,
+        O.valuation (a ^ (j * Q.existsLogCard c) * (Q.pow (Q.genericWeightedScaling R x) p ^ k * f)) ≤
           B ^ (n + 3) * O.valuation (eNNReal_2 R.D ξ) ^ (j * Q.existsLogCard c + k * Q.E + 1)
 
 def System.FormsEvalIffCondition (Q : System) {n : ℕ} {X Y : submoduleInProof_4 n} (ι : Y.K →+* X.K) (x : Fin Q.N → X.K) (a : X.K)

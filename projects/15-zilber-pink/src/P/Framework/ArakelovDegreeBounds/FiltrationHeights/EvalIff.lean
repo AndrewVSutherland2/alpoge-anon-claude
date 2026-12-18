@@ -94,7 +94,7 @@ theorem supportMonomialPos {a c : ℕ} (ha : 0 < a) (hac : a ≤ c) (he : 2 * R�
   have mvPolynomialIffEval := fromColsBound_2 d hΓ hCardIdentity_4 ht hU (q := q) (ne_of_gt <| hscImpl ·) (castAbsCastOne hx1 ·)
     (fun _ => (monoIdentity _ le).trans (iteEqRightLeTotalLe hy _ _))
     (aevalIdentityEqEvalIff (by positivity) (by positivity) he)
-    (by rw [directSumSubmodulesIdentity, smulMemMapSmulEq hq.ne'.isUnit, SubmoduleSystem.Sub.matrixEqS]; exact top)
+    (by rw [directSumIdentity, smulMemMapSmulEq hq.ne'.isUnit, SubmoduleSystem.Sub.matrixEqS]; exact top)
   simp only [Fintype.card_fin] at mvPolynomialIffEval
   rw [show 2 * R₀ + 1 + 1 = 2 * R₀ + 2 by omega] at mvPolynomialIffEval
   rw [ArakelovDegree.logBound_16]

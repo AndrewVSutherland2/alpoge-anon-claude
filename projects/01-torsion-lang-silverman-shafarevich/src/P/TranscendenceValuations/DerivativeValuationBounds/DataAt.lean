@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 import P.TranscendenceValuations.DerivativeValuationBounds.VsIsIntegralCoeffOfDvd
 
 set_option autoImplicit false
@@ -369,7 +369,7 @@ theorem sMemEval [CharZero Ω] (hTMembership_2 : ∀ j, w j ∈ T) (overSpec : �
   exact xMemDetLog_2 g1 h1 v e
 end core
 
-section tower
+section towerImpl
 open IntermediateField
 variable {K Ω σ τ κ : Type} [Field K] [Field Ω] {O : ValuationSubring Ω}
 theorem comapIffValuation_9 (f : K →+* Ω) {x : K} : (O.comap f).valuation x < 1 ↔ O.valuation (f x) < 1 := (comapAlgebraMap_2 f O).lt_one_iff_lt_one
@@ -467,5 +467,5 @@ theorem algebraMapMemEval (existsMvPolynomialTotalDegree : UniformBounds.IsInteg
     ⟨m, by rw [aeval_algebraMap_apply, z, map_zero], c, by rw [aeval_algebraMap_apply]; exact (comapIffValuation_10 _).1 d⟩
   exact ⟨θ', χ, c1, c2, c3Impl, ofNatCond, fun s => ofNatCond_2 _ ((adjoin_simple_le_iff (K := (adjoin _ {algebraMap K Ω θ}).comap (IsScalarTower.toAlgHom (adjoin ℚ (Set.range x)) K Ω))).2
     (mem_adjoin_simple_self _ (algebraMap K Ω θ)) (top.ge trivial))⟩
-end tower
+end towerImpl
 end ProjectiveVarieties.B.CharZeroSubmoduleCondition

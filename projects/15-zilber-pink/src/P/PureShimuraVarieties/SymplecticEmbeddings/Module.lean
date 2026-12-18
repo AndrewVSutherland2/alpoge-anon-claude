@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.IMemRules
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.hMap_21
-open Matrix Complex BinaryPolynomialImpl PureShimura.L
+open Matrix Complex MatrixLieAlgebras PureShimura.L
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 
 section
@@ -94,7 +94,7 @@ theorem freeAlgebraEqMatrix {m : ℕ} (Φ : matrixSymplecticGroup g ℂ →ₐ[�
     show FreeAlgebra.lift ℂ _ (FreeAlgebra.ι ℂ x) = Φ (FreeAlgebra.lift ℂ _ (FreeAlgebra.ι ℂ x))
     rw [FreeAlgebra.lift_ι_apply, FreeAlgebra.lift_ι_apply, comapIdentityEqCastHom]
     exact congrArg Φ (matrixEqCast ρ ℂ x))
-theorem totalDegreeEqAeval_2 (l1 : SiegelModularVarieties.coefficientNormImpl) (h : subfieldInProof_2 y U ρ τ i) (h' : Real D U ρ' y τ') (p q : FreeAlgebra ℂ U)
+theorem totalDegreeEqAeval_2 (l1 : SiegelModularVarieties.ComplexStructureFacts) (h : subfieldInProof_2 y U ρ τ i) (h' : Real D U ρ' y τ') (p q : FreeAlgebra ℂ U)
     (e : Λ U (matrixInProof_10 ℂ) ρ p + matrixInProof_10 ℂ i * Λ U (matrixInProof_10 ℂ) ρ q = 0) : Λ U (matrixInProof_10 ℂ) ρ' p = 0 ∧ Λ U (matrixInProof_10 ℂ) ρ' q = 0 := pIdentity_72 fun ε s => by
   obtain ⟨Φ, n⟩ : ∃ Φ : matrixSymplecticGroup g' ℂ →ₐ[ℂ] FlipCondition (Fintype.card (idealMvPowerSeries_2 g')) ℂ, Function.Injective Φ :=
     ⟨(Matrix.reindexAlgEquiv ℂ ℂ (Fintype.equivFin (idealMvPowerSeries_2 g'))).toAlgHom,
@@ -105,11 +105,11 @@ theorem totalDegreeEqAeval_2 (l1 : SiegelModularVarieties.coefficientNormImpl) (
   have := h.un _ _ (mvPolynomialEqAeval_2 l1 h' Φ) ε _ k
   rw [freeAlgebraEqMatrix] at this
   exact n (this.trans (map_zero Φ).symm)
-theorem subalgebraIff_13 (l1 : SiegelModularVarieties.coefficientNormImpl) (h : subfieldInProof_2 y U ρ τ i) (h' : Real D U ρ' y τ') (j : i' * i' = -1) (c : ∀ x ∈ U, i' * ρ' x = ρ' x * i') :
+theorem subalgebraIff_13 (l1 : SiegelModularVarieties.ComplexStructureFacts) (h : subfieldInProof_2 y U ρ τ i) (h' : Real D U ρ' y τ') (j : i' * i' = -1) (c : ∀ x ∈ U, i' * ρ' x = ρ' x * i') :
     ∃ α : matrixSymplecticGroup g ℚ →ₗ[ℚ] matrixSymplecticGroup g' ℚ, α 1 = 1 ∧ α i = i' ∧ (∀ x ∈ U, α (ρ x) = ρ' x) ∧
       (∀ a ∈ subalgebraInProof_20 U ρ i, ∀ b ∈ subalgebraInProof_20 U ρ i, α (a * b) = α a * α b) ∧ ∀ a', a' ∈ subalgebraInProof_20 U ρ' i' ↔ ∃ a ∈ subalgebraInProof_20 U ρ i, α a = a' :=
   evalDistinctEqComapSubmodule matrixIdentity_83 matrixIdentity_83 matrixIdentity_52 h.im.1 h.im.2.2 j c (totalDegreeEqAeval_2 l1 h h')
-theorem relativeInequalityAtMono (l1 : SiegelModularVarieties.coefficientNormImpl) : IsOfFinOrderExpCondition := fun _ _ => ⟨0, fun _ _ _ _ _ h _ _ _ h' j c =>
+theorem relativeInequalityAtMono (l1 : SiegelModularVarieties.ComplexStructureFacts) : IsOfFinOrderExpCondition := fun _ _ => ⟨0, fun _ _ _ _ _ h _ _ _ h' j c =>
   (subalgebraIff_13 l1 h h' j c).imp fun _ a => ⟨a.1, a.2.1, a.2.2.1, a.2.2.2.1⟩⟩
 
 end PureShimura.SymplecticEmbeddings.hMap_21

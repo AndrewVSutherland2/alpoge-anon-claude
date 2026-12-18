@@ -11,9 +11,9 @@ noncomputable section
 
 open scoped NNReal
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.SwapApplyRightSwapApplyLeftTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.SwapApplyRightSwapApplyLeftTheory
 
-open ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -85,4 +85,4 @@ theorem updateEqPos {κ ν : Type} (pos : κ → ν) (hpos : Function.Injective 
     rw [Equiv.swap_apply_of_ne_of_ne hNeInProof hne']
     simp only [PairMemDomUpperData.extendPos, if_neg hτ]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.SwapApplyRightSwapApplyLeftTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.SwapApplyRightSwapApplyLeftTheory

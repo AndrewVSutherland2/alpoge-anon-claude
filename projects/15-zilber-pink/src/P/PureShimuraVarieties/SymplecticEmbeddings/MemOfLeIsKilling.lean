@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.DerivedSeriesToEnd
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.submoduleZMod_5
+namespace PureShimura.MatrixLieAlgebras.submoduleZMod_5
 open LieAlgebra LieModule Module
 
 section
@@ -110,4 +110,4 @@ theorem haveIIsKillingOfEq : CharZeroIsAlgClosedCondition_34 := by
   rintro χ ⟨e, e1, e0, e2⟩
   exact ⟨e, e1, e0, (LieSubalgebra.mem_ofLe h2 e).2 e2⟩
 
-end PureShimura.BinaryPolynomialImpl.submoduleZMod_5
+end PureShimura.MatrixLieAlgebras.submoduleZMod_5

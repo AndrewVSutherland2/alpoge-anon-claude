@@ -3,7 +3,7 @@ module
 public import P.WittLinearExtension.TeichmullerWords.EvalEqZero
 public import P.ResidueConePoints.ProfileSpans.ValuePos
 public import P.ResidueConePoints.ProfileLinks.InsertUnionFoldr
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 

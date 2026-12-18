@@ -17,14 +17,14 @@ variable {F : ℕ → ℕ} {R a j : ℕ} {σ τ : Type}
 theorem relIntermediateField (g : submoduleCompletion F) (h : a ≤ A j R) (l : j ≤ 9 := by decide) : a ≤ F R := (ValInvImpTheory.up h l).trans (g.le R)
 theorem relIntermediateFieldGt {α : Type} [LstSubgroupCondition ℂ α] (l : 1 ≤ R) (i) : ElimCardValuationSubringCondition R fun x : α => LstSubgroupCondition.e (K := ℂ) x i ≠ 0 := fun w x w' x' e h z =>
   h (P.rel (T := intermediateFieldInProof_2) (P.co (P.addSubmonoidGtA l) i) (P.coeffEqSupport (b := (0 : ℂ)) fun _ => AckLeAckLtAckRightTheory.subringCard l) w' x' w x (P.singleSubalgebra e) z)
-theorem mulGt_60 (B : ContainsSpecialLinearImpl R) {x : σ → ℂ} {y : τ → ℂ} (h : expAevalIdentity R x) (h' : expAevalIdentity R y) : expAevalIdentity (A 1 R) fun i : σ × τ => x i.1 * y i.2 := by
+theorem mulGt_60 (B : IsLarge R) {x : σ → ℂ} {y : τ → ℂ} (h : expAevalIdentity R x) (h' : expAevalIdentity R y) : expAevalIdentity (A 1 R) fun i : σ × τ => x i.1 * y i.2 := by
   obtain ⟨x0, s, s0, h⟩ := h
   obtain ⟨y0Impl, t, t0, h'⟩ := h'
   obtain ⟨i, hi⟩ := Function.ne_iff.1 x0
   obtain ⟨k, hk⟩ := Function.ne_iff.1 y0Impl
   exact ⟨fun e => mul_ne_zero hi hk (congrFun e (i, k)), _, mul_ne_zero s0 t0, fun i => by
     rw [mul_mul_mul_comm]; exact impOfNatLe (AckLeAckLtAckRightTheory.subringCard_2 (h _) (h' _) (P.starIdentity B)) (AckLeAckLtAckRightTheory.powBoundUnfold B)⟩
-theorem matrixInProof_887 {n m : ℕ} (B : ContainsSpecialLinearImpl R) (l : n ≤ R) {α : Matrix (Fin m) (Fin n) ℚ} {y z} (a : subalgebraInProof_3 R α) (h : MvPolynomialMatrixCondition ℝ R y) (h' : MvPolynomialMatrixCondition ℝ R z) :
+theorem matrixInProof_887 {n m : ℕ} (B : IsLarge R) (l : n ≤ R) {α : Matrix (Fin m) (Fin n) ℚ} {y z} (a : subalgebraInProof_3 R α) (h : MvPolynomialMatrixCondition ℝ R y) (h' : MvPolynomialMatrixCondition ℝ R z) :
     MvPolynomialMatrixCondition ℝ (A 1 (A 1 (A 1 R))) (matrixInProof_4 α *ᵥ y + z) := fun i => by
   have u : IsAlgebraicSubringCondition (A 1 (A 1 R)) (∑ k, (α i.1 k : ℝ) * y k) := impOfNatLe (AckLeAckLtAckRightTheory.sumMembership_3 ((Finset.card_fin n).le.trans (ValInvImpTheory.powIdentity_2 l)) fun k _ =>
     impOfNatLe (AckLeAckLtAckRightTheory.subringCard_2 (P.algebraMapIff_2 (Rat.castHom ℝ) (a i.1 k)) (h (k, ())) (P.starIdentity B)) (AckLeAckLtAckRightTheory.powBoundUnfold B)) (AckLeAckLtAckRightTheory.powBoundUnfold (ValInvImpTheory.factorialBound B))
@@ -38,7 +38,7 @@ theorem cardIdentity_14 : contDiffAtEqFderiv ℂ (σ → ℂ) = Fintype.card σ 
 theorem cardIdentity_32 : contDiffAtEqFderiv ℂ ((σ → ℂ) × (τ → ℂ)) = Fintype.card σ + Fintype.card τ := by
   unfold contDiffAtEqFderiv
   exact (Fintype.card_congr (β := σ × Unit ⊕ τ × Unit) (Equiv.refl _)).trans (by simp)
-theorem mulGt_76 (B : ContainsSpecialLinearImpl R) (l : Fintype.card σ + Fintype.card τ ≤ R) (l' : Fintype.card (σ × τ) ≤ R) {C : (σ → ℂ) → Prop}
+theorem mulGt_76 (B : IsLarge R) (l : Fintype.card σ + Fintype.card τ ≤ R) (l' : Fintype.card (σ × τ) ≤ R) {C : (σ → ℂ) → Prop}
     {Z : (σ × τ → ℂ) → Prop} (c : ElimCardValuationSubringCondition R C) (z : ElimCardValuationSubringCondition R Z) :
     ElimCardValuationSubringCondition (A 1 (A 1 R)) fun p : (σ → ℂ) × (τ → ℂ) => C p.1 ∧ (∃ i, p.2 i ≠ 0) ∧ Z fun i => p.1 i.1 * p.2 i.2 := by
   have n := cardIdentity_32.le.trans l
@@ -57,13 +57,13 @@ end
 
 theorem coneImpl (polynomialInProof : MatrixIsCompactCondition) (cardIdentity_2 : ContainsSpecialLinearCardCondition_13) (F : ℕ → ℕ) (g : submoduleCompletion F) : BasisAevalIdentityCondition F := fun D R Q B hB M w r θ l s bs v => by
   obtain ⟨⟨𝒯, b, one⟩, finsuppStrictBound, pairIdentity, -, full⟩ := bs
-  have constantZeroImpl : ContainsSpecialLinearImpl B := le_trans Q.sd.1 hB
+  have argumentInProof_141 : IsLarge B := le_trans Q.sd.1 hB
   have n1 : D.n ≤ B := Q.sd.2.1.1.trans hB
-  have L := memPtsCastLe (maxIdentity (D := D) l.1 l.2.1) (relIntermediateField g (ValInvImpTheory.finrankEqSubmodule (j := 1) constantZeroImpl (ValInvImpTheory.powIdentity_2 l.2.2) (ValInvImpTheory.finrankEqSubmodule (j := 0) constantZeroImpl (ValInvImpTheory.powIdentity_2 n1) (ValInvImpTheory.coeffEqSupport constantZeroImpl (by decide)))))
+  have L := memPtsCastLe (maxIdentity (D := D) l.1 l.2.1) (relIntermediateField g (ValInvImpTheory.finrankEqSubmodule (j := 1) argumentInProof_141 (ValInvImpTheory.powIdentity_2 l.2.2) (ValInvImpTheory.finrankEqSubmodule (j := 0) argumentInProof_141 (ValInvImpTheory.powIdentity_2 n1) (ValInvImpTheory.coeffEqSupport argumentInProof_141 (by decide)))))
   have u := succHG g
   have primrecGtUnpair : B ≤ F (F B) := (u _).trans (u _)
   have hNLeT_2 : F (F (F B)) ≤ F (F (F (F (F B)))) := (u _).trans (u _)
-  have B2Impl : ContainsSpecialLinearImpl (F (F B)) := le_trans constantZeroImpl primrecGtUnpair
+  have B2Impl : IsLarge (F (F B)) := le_trans argumentInProof_141 primrecGtUnpair
   have e1 : W.existsFderivContDiff D ≤ F (F B) := (Nat.div_le_self _ _).trans ((rank_le_width _).trans (n1.trans primrecGtUnpair))
   have e2 : w ≤ F (F B) := le_trans (by omega) primrecGtUnpair
   have mulLePow : F (F B) * (w + 1) ^ W.existsFderivContDiff D * (W.existsFderivContDiff D + 1) ^ W.existsFderivContDiff D ≤ A (3 + 1) (F (F B)) :=
@@ -81,11 +81,11 @@ theorem coneImpl (polynomialInProof : MatrixIsCompactCondition) (cardIdentity_2 
   obtain ⟨T, a, z⟩ := b.model.aevalIdentity_3 y m
   obtain ⟨t, rfl⟩ := Finset.card_eq_one.1 (one T a)
   rw [Finset.prod_singleton] at z
-  have n : p' t ≠ 0 := relIntermediateFieldGt (α := Fin r → ℂ) ((P.starIdentity constantZeroImpl).trans (matrixEqTrace g (j := 0) (k := 9) (by decide) B)) ((t, ()) : Fin r × Unit) _ _ _ _ e (mul_ne_zero c0 z)
+  have n : p' t ≠ 0 := relIntermediateFieldGt (α := Fin r → ℂ) ((P.starIdentity argumentInProof_141).trans (matrixEqTrace g (j := 0) (k := 9) (by decide) B)) ((t, ()) : Fin r × Unit) _ _ _ _ e (mul_ne_zero c0 z)
   exact b.model.image p' (fun h => n (congrFun h t)) ⟨_, a, by rwa [Finset.prod_singleton]⟩
     (Z _ _ _ _ e fun j P q h => (OptimalSubvarieties.mvPolynomialIdentity_2 q _ _).trans (mul_eq_zero_of_right _ (h y m)))
 
-theorem bsIdealSpan (lv : PureShimura.F.CanonicalHeightsImpl) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (cl : SubringNumberFieldCondition) (F : ℕ → ℕ) (g : submoduleCompletion F) : SubringValCondition_2 F :=
+theorem bsIdealSpan (lv : PureShimura.F.MemCongruenceSubgroupIff) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (cl : SubringNumberFieldCondition) (F : ℕ → ℕ) (g : submoduleCompletion F) : SubringValCondition_2 F :=
   fun ld cn D D' α z M' R sd flagInProof_2 l' sα sz mp M w w' r r' θ θ' Q l s bs bs' v v' => by
   obtain ⟨Γ, q, k, hLiftIdentity_2, q0, idealSpan_3, G⟩ := ld D D' α z M' R sd flagInProof_2 l' sα sz mp
   have C := cn D R Q R le_rfl M w r θ l (by omega) bs v
@@ -99,7 +99,7 @@ theorem bsIdealSpan (lv : PureShimura.F.CanonicalHeightsImpl) (ho : mvPolynomial
   have wittVector : R ≤ F (F (F R)) := mvPolynomialInProof_95.trans ((u _).trans (u _))
   have hSupportEqSumLeCardNsmul : F (F (F R)) ≤ F (F (F (F (F (F R))))) := (u _).trans ((u _).trans (u _))
   have hEquivIdentity_8 : R ≤ F^[9] R := matrixEqTrace g (j := 0) (by decide) R
-  have B : ContainsSpecialLinearImpl (F R) := le_trans sd.1 mvPolynomialInProof_95
+  have B : IsLarge (F R) := le_trans sd.1 mvPolynomialInProof_95
   have bbImpl : ∀ {a j}, a ≤ F R → a ≤ A j (F R) := ValInvImpTheory.powIdentity_2
   have L : InvariantKernel.MatrixZModCondition D (Γ ⊓ D.subMembership M) (F (F R)) := ⟨inf_le_left.trans hLiftIdentity_2.1, Nat.pos_of_ne_zero (Subgroup.relIndex_inf_ne_zero hLiftIdentity_2.2.1.ne' valueEqZero_22.2.1.ne'),
     Subgroup.relIndex_inf_le.trans (relIntermediateField g (ValInvImpTheory.evalGtIdentity (j := 2) B (bbImpl hLiftIdentity_2.2.2) (valueEqZero_22.2.2.trans (ValInvImpTheory.finrankEqSubmodule (j := 1) B (bbImpl (l.2.2.trans mvPolynomialInProof_95))

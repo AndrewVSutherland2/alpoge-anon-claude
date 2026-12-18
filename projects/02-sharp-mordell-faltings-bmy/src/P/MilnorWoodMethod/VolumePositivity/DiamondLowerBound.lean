@@ -37,12 +37,12 @@ def TopologicalSpaceAtTopCondition : Prop := ∀ (n : ℕ) (X : Type) [Topologic
 def TopologicalSpaceIntegralIdentity : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (φ : X → ℝ), U.IsConnectedCondition →
   U.ContinuousOnClosedBallCondition φ → 0 ≤ U.integralIdentity φ ∧ (∀ c > (0 : ℝ), U.integralIdentity (c • φ) = c ^ (n + 1) * U.integralIdentity φ) ∧
   Tendsto (fun ε : ℝ => U.integralIdentity (φ + ε • U.α)) (𝓝[>] 0) (𝓝 (U.integralIdentity φ)) ∧
-  (∀ β, U.ContinuousOnClosedBallCondition β → U.EffectiveFormImpl β → ∀ t ≥ (0 : ℝ), U.integralIdentity φ ≤ U.integralIdentity (φ + t • β)) ∧ (∀ B, U.LinearIndependentCondition B → U.EffectiveFormImpl B) ∧
-  (U.Le 0 φ → U.EffectiveFormImpl φ) ∧ (0 < U.integralIdentity φ → ∀ ε > (0 : ℝ), U.EffectiveFormImpl (φ + ε • U.α)) ∧
-  (∀ c > (0 : ℝ), U.EffectiveFormImpl φ → ∀ ε > (0 : ℝ), U.EffectiveFormImpl (c • φ + ε • U.α)) ∧ ∃ c : ℕ, U.EffectiveFormImpl ((c : ℝ) • U.α - φ)
+  (∀ β, U.ContinuousOnClosedBallCondition β → U.IsEffective β → ∀ t ≥ (0 : ℝ), U.integralIdentity φ ≤ U.integralIdentity (φ + t • β)) ∧ (∀ B, U.LinearIndependentCondition B → U.IsEffective B) ∧
+  (U.Le 0 φ → U.IsEffective φ) ∧ (0 < U.integralIdentity φ → ∀ ε > (0 : ℝ), U.IsEffective (φ + ε • U.α)) ∧
+  (∀ c > (0 : ℝ), U.IsEffective φ → ∀ ε > (0 : ℝ), U.IsEffective (c • φ + ε • U.α)) ∧ ∃ c : ℕ, U.IsEffective ((c : ℝ) • U.α - φ)
 
 def TopologicalSpaceCoeffCondition_4 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U V : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (J : X → ℂ) (φ : X → ℝ),
-  U.IsConnectedCondition → U.CoeffCondition_4 V J → U.ContinuousOnClosedBallCondition φ → V.integralIdentity φ = U.integralIdentity φ ∧ (V.EffectiveFormImpl φ ↔ U.EffectiveFormImpl φ)
+  U.IsConnectedCondition → U.CoeffCondition_4 V J → U.ContinuousOnClosedBallCondition φ → V.integralIdentity φ = U.integralIdentity φ ∧ (V.IsEffective φ ↔ U.IsEffective φ)
 
 def ComputableSizedCondition : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U V V' : SpaceMvPolynomialIsCoveringMapOnData X n) (J J' : X → ℂ), U.IsConnectedCondition →
   U.CoeffCondition_4 V J → U.CoeffCondition_4 V' J' → ∃ (T : SpaceMvPolynomialIsCoveringMapOnData X n) (I I' : X → ℂ), T.p = U.p ∧ V.CoeffCondition_4 T I ∧ V'.CoeffCondition_4 T I'
@@ -107,7 +107,7 @@ def TopologicalSpaceLocallyLipschitz : Prop := ∀ (n : ℕ) (X ι : Type) [Topo
 
 def Dual : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (β : X → ℝ), U.IsConnectedCondition →
   U.ContinuousOnClosedBallCondition β → ((∀ t > (0 : ℝ), 0 < U.integralIdentity (U.α + t • β)) ∨ ∀ V J, U.CoeffCondition_4 V J → 0 ≤ V.sSupEvalIdentity β) →
-    ∀ ε > (0 : ℝ), U.EffectiveFormImpl (β + ε • U.α)
+    ∀ ε > (0 : ℝ), U.IsEffective (β + ε • U.α)
 
 def TopologicalSpaceLinearIndependent : Prop := ∀ (n k r d : ℕ) (X X' : Type) [TopologicalSpace X] [TopologicalSpace X'] (U : SpaceMvPolynomialIsCoveringMapOnData X n)
   (π : X' → X) (W : Fin r → X → ℂ), U.MvPolynomialEvalCondition → U.ChartMvPolynomialChartAtSourceData π d → 0 < k → (∀ i, U.OpensDifferentiableAtToMulData (W i)) →

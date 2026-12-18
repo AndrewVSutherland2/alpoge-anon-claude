@@ -11,7 +11,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.IsGaloisDistTriangleTheory.LeSqrtOfSqLeResTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
   (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
 
 theorem distGt_2 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 1 ≤ c) (ha : lamInProof w sc c B m a)
@@ -31,7 +31,7 @@ theorem distGt_2 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 
   have hEImpl : w.ScCondition P m sc.τ E (fun _ => w.submoduleInProof_5 1 X) :=
     ⟨hE.1, fun α τ' => (hE.2 α τ').trans (by linarith [sc.valuePos_2])⟩
   set x := R.fractionRingAlgebraMap a q X with hx
-  set c : (w.A.res P).M.F := boxSum Finset.univ fun i : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (a i.2) (E i)
+  set c : (w.A.res P).M.F := boxSum Finset.univ fun i : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (a i.2) (E i)
     with hCEqAdd
   have h1 : dist (w.polynomialIdentity P x) c ≤ sc.e := hQ E hEImpl
   have hpos : 0 ≤ conePairing c (entropyFiltration (w.A.res P) Z) := by

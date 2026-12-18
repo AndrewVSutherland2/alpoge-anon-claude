@@ -17,7 +17,7 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -25,11 +25,11 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 set_option maxHeartbeats 800000 in
 theorem neZeroLeMatrix : ∃ K : ℝ, 1 ≤ K ∧ ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (c : ℕ) (σ₀ : Type) [Fintype σ₀]
     [DecidableEq σ₀] (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] (N : ℕ) [NeZero N]
-    (AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (C : Type) [Fintype C] [DecidableEq C] (cp : ExtSpecSubgroupEquivToExtData w.toExt)
-    (p : valuationSubringInProof L) (S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p) (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S),
+    (argumentInProof_130 : σ₀ ⊕ Unit → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (C : Type) [Fintype C] [DecidableEq C] (cp : ExtSpecSubgroupEquivToExtData w.toExt)
+    (p : valuationSubringInProof L) (S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p) (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S),
     conePairing (S.polynomialIdentity (Q.xs Q.D.c₀)) (S.polynomialIdentity (Q.us Q.D.c₀)) ≤ conePairing Q.submonoidEndRes_2 Q.submonoidEndHaveIPrime_2 + K * Q.subringInProof_16 ^ K * (Q.realInProof_3 + sc.T⁻¹) ^ ((1 : ℝ) / 8) := by
   refine ⟨10 ^ 6, by norm_num, ?_⟩
-  intro w sc g c σ₀ i1Impl i2Impl carrierInProof_13 carrierInProof_14 i3Impl i4Impl powBoundInProof_12 powDivisibility N mulLePow_6 AlgebraicNumbersImpl addBound_23 C oneBound_24 powBoundInProof_48 cp p S Q
+  intro w sc g c σ₀ i1Impl i2Impl carrierInProof_13 carrierInProof_14 i3Impl i4Impl powBoundInProof_12 powDivisibility N mulLePow_6 argumentInProof_130 addBound_23 C oneBound_24 powBoundInProof_48 cp p S Q
   classical
   haveI : Fact (p.1.P : ℕ).Prime := ⟨p.1.P.2⟩
   haveI : Nonempty C := ⟨Q.D.c₀⟩

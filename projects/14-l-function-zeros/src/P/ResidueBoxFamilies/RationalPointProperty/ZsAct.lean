@@ -70,9 +70,9 @@ theorem actInProof_7 {act : Γ → Δ → Γ} {ν : Fin k → ℤ} (hν : Functi
     obtain ⟨u, -, hu⟩ := hξ ⟨0, hk⟩ A hA
     exact dist_nonneg.trans hu
   set logDetEqMax : Fin k → FamImpl w (Γ × Δ) := fun v =>
-    add (comapSubmodule Prod.fst toFunInvFunMap_2 (ξ v)) (comapSubmodule Prod.snd toFunInvFunMap (y v)) with hzs
+    add (comap Prod.fst toFunInvFunMap_2 (ξ v)) (comap Prod.snd toFunInvFunMap (y v)) with hzs
   set zs' : Fin k → FamImpl w (Γ × Δ) := fun v =>
-    add (comapSubmodule (fun p : Γ × Δ => act p.1 p.2) hfaImpl (ξ v)) (comapSubmodule Prod.snd toFunInvFunMap (y v)) with comapSubmoduleAct
+    add (comap (fun p : Γ × Δ => act p.1 p.2) hfaImpl (ξ v)) (comap Prod.snd toFunInvFunMap (y v)) with comapSubmoduleAct
   have hN : ∀ v, CondSuccCondition (logDetEqMax v) (zs' v) δ := fun v W hW => (h v).2 _ _ hW
   have hC := CondSuccCondition.aevalEqAlgebraMap hν hptImpl hk ht (R + R') hN (pairVariables A X) modInProof
   have heq : (aevalEqAlgebraMap hν pt t (R + R') zs').Y (pairVariables A X) =

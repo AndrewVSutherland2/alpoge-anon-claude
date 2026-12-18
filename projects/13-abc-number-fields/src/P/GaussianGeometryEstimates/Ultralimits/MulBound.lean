@@ -31,7 +31,7 @@ theorem bothLamGt [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} {E 
       (isLittleOZeroMono (both.mono fun p hp => (singleIdentity_23 hp.1 hp.2.2 q t).symm))
 
 private theorem polynomialIdentityEqRes [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} {E} (hE : R.FilterPrimesPrimesCondition Z E) {x : S.X} {a}
-    (h : S.KillingFormToSubmoduleCondition x fun p => S.ζ p (E p) a) (g : ProjectiveVarietiesImpl) :
+    (h : S.KillingFormToSubmoduleCondition x fun p => S.ζ p (E p) a) (g : RenamingSeq) :
     S.KillingFormToSubmoduleCondition (g • x) fun p => S.ζ p (fun α => moveVar (g p.1) (E p α)) a :=
   (h.valuationStrictBound g).congr (isLittleOZeroMono ((S.lamInProof_3.and hE.1).mono fun p hp => hp.1.zMod_5 _ a (g p.1) hp.2))
 
@@ -97,7 +97,7 @@ theorem locLamGt (Z : σ → submoduleProjectiveVarieties) (e : τ ↪ σ) (a : 
   obtain ⟨E, hE⟩ := UltrafilterFilterAtTopUniformOnData.zModLePow (locInProof_43 h) hi
   exact ((S.overIdentityUnfoldGt h hE a).congr (isLittleOZeroMono ((S.lamInProof_3.and hE.1).mono fun p hp =>
     hp.1.sub _ e a hp.2 ha))).isomorphicImpl (S.overIdentityUnfoldGt (fun β => h (e β)) (hE.comp e) _)
-theorem impSmulGt (Z : σ → submoduleProjectiveVarieties) (g : ProjectiveVarietiesImpl) (a) (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) :
+theorem impSmulGt (Z : σ → submoduleProjectiveVarieties) (g : RenamingSeq) (a) (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) :
     g • S.K Z a = S.K (fun α => g • Z α) a := by
   classical
   have h' : ∀ α, ∃ z, R.MeasureUniformOnCondition (g • Z α) z := fun α => (h α).imp fun z hz => UltrafilterFilterAtTopUniformOnData.LocMeasureCondition_2.smul hz g

@@ -28,7 +28,7 @@ theorem inlGt (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) (re
   obtain ⟨o', ws', md'⟩ := TorCondition.algebraicIndependentEqZero canonicalHeights injMatrix g o
   have hValuePos_3 := ho.1
   have d0 : (0 : ℝ) ≤ finrank ℚ F := Nat.cast_nonneg _
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   obtain ⟨X₀, hX⟩ : ∃ X₀ : ℝ, X₀ = finrank ℚ F + η + B + 2 := ⟨_, rfl⟩
   have logLeSubmodule : 2 ≤ X₀ := by linarith
   have tendstoGtAtTop : 0 ≤ (M.r 3 : ℝ) * (X₀ * X₀) := by positivity

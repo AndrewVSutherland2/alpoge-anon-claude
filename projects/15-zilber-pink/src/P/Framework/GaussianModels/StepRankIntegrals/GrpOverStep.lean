@@ -35,7 +35,7 @@ theorem distCardUnit {S : T.Sub Unit} (hS : T.IsPure S) (F G : T.toLatticeSystem
 theorem integralIdentityIdentity_10 {n : T.Sub Unit} (hn : n ∈ T.L Unit) : T.limUnderAtTop_2 T.o n = T.toLatticeSystem.logIndex n := by
   simpa [nIdentity] using T.cardIdentity_6 (ι := Unit) hn
 
-theorem boundedDegree_80 {φ : ℝ} (hφ : 0 ≤ φ) : T.BoundedDegreeImpl T.o φ := by
+theorem boundedDegree_80 {φ : ℝ} (hφ : 0 ≤ φ) : T.NearUnitLattice T.o φ := by
   refine ⟨T.scale_le φ hφ _ lubMem, ?_⟩
   have h := T.scale_le φ hφ _ (T.scale_mem_C (-φ) _ lubMem)
   have e := aIdentity_33 (T := T) lubMem (-φ)
@@ -51,7 +51,7 @@ theorem pureSubNonnegEq {S : T.Sub Unit} (hS : T.IsPure S) {φ M : ℝ} (h : φ 
     show -M + (M - φ) = -φ by ring] at e'
 
 private theorem integralIdentityIdentity_28 {S G n : T.Sub Unit} {φ M : ℝ} (hS : T.IsPure S) (hG : G ∈ T.L Unit)
-    (hn : n ∈ T.L Unit) (hb : T.BoundedDegreeImpl n φ) (hM : φ ≤ M) (low : T.scale (-φ) S ≤ G)
+    (hn : n ∈ T.L Unit) (hb : T.NearUnitLattice n φ) (hM : φ ≤ M) (low : T.scale (-φ) S ≤ G)
     (high : G ≤ T.scale (-M) S ⊔ T.scale φ T.o) :
     T.toLatticeSystem.logIndex (n ⊓ G) = T.limUnderAtTop_2 S n + (T.toLatticeSystem.logIndex (T.scale (-φ) S ⊔ G ⊓ T.scale φ T.o) - φ * T.localRank S) := by
   obtain ⟨hL, hidx⟩ := T.comapDistinctEqIntegralIdentity_2 hS hn φ
@@ -77,7 +77,7 @@ private theorem integralIdentityIdentity_28 {S G n : T.Sub Unit} {φ M : ℝ} (h
 variable {𝔏 : Type} [CompleteRankLattice 𝔏] {P : T.ClosedMatrixIdentityGrpOverCmpData 𝔏} {s : ℝ → 𝔏} {G n : T.Sub Unit}
 
 theorem RangeStepCondition_3.integralIdentityEqGrpOver (h : P.RangeStepCondition_3 s G) (hs : AntiAntitoneLowAntiData s) (hn : n ∈ T.L Unit) {φ : ℝ} (hφ : 0 ≤ φ)
-    (hb : T.BoundedDegreeImpl n φ) (e : s (-φ) = s φ) :
+    (hb : T.NearUnitLattice n φ) (e : s (-φ) = s φ) :
     T.toLatticeSystem.logIndex (n ⊓ G) - T.toLatticeSystem.logIndex (T.o ⊓ G) = T.limUnderAtTop_2 (P.grpOver (s φ)) n := by
   obtain ⟨R, hR, -, hi⟩ := hs.filterLePow
   have hS := P.pure (s φ)
@@ -170,7 +170,7 @@ private theorem shiftEqIntegralIdentity_3 (A F : T.toLatticeSystem.X) (r : ℝ) 
   rfl
 
 private theorem mulIdentity_1258 (hy : (range y.step).Finite) (h : P.RangeStepCondition_3 (ξ • y).step F.pt.1) (hξ : 0 < ξ)
-    {H : T.toLatticeSystem.X} (hφ : 0 ≤ φ) (hb : T.BoundedDegreeImpl H.pt.1 φ) {a : ℝ}
+    {H : T.toLatticeSystem.X} (hφ : 0 ≤ φ) (hb : T.NearUnitLattice H.pt.1 φ) {a : ℝ}
     (e₁ : y.step (a - φ / ξ) = y.step a) (e₂ : y.step (a + φ / ξ) = y.step a) :
     ddImpl F H (-ξ * a) = P.grpOverStep y H.pt.1 a := by
   have hs : AntiAntitoneLowAntiData (ξ • y).step := stepInProof_2 (rangeStep_3 hy ξ)
@@ -189,7 +189,7 @@ private theorem mulIdentity_1258 (hy : (range y.step).Finite) (h : P.RangeStepCo
   exact if_congr ⟨fun h => by nlinarith, fun h => by nlinarith⟩ rfl rfl
 
 private theorem integralIdentity_23 (hy : (range y.step).Finite) (h : ∀ ξ, P.RangeStepCondition_3 (ξ • y).step (γ ξ).pt.1)
-    (h₀ : γ 0 = L2Point.o) (H : T.toLatticeSystem.X) (hφ : 0 ≤ φ) (hb : T.BoundedDegreeImpl H.pt.1 φ) :
+    (h₀ : γ 0 = L2Point.o) (H : T.toLatticeSystem.X) (hφ : 0 ≤ φ) (hb : T.NearUnitLattice H.pt.1 φ) :
     limUnderAtTop γ H = ∫ β, P.grpOverStep y H.pt.1 β := by
   obtain ⟨R, hR, lo, hi⟩ := (stepInProof_2 hy).filterLePow
   refine IsCompleteCAT0.bIdentity_6 (Tendsto.congr' ?_ (tendsto_integral_filter_of_dominated_convergence
@@ -249,7 +249,7 @@ private theorem continuousGtIntegral (hy : (range y.step).Finite) :
 theorem integralIdentity_14 (hy : (range y.step).Finite) (h : ∀ ξ, P.RangeStepCondition_3 (ξ • y).step (γ ξ).pt.1)
     (mvPolynomialEqLam : DistLimUnderCondition γ c) (h₀ : γ 0 = L2Point.o) (H : T.toLatticeSystem.X) : limUnderAtTop γ H = ∫ β, P.grpOverStep y H.pt.1 β := by
   obtain ⟨tr, htrImpl, lim, -⟩ := T.tendstoIdentity_3 H
-  have logHeightBound : ∀ k : ℕ, T.BoundedDegreeImpl (tr k).pt.1 k := fun k => by
+  have logHeightBound : ∀ k : ℕ, T.NearUnitLattice (tr k).pt.1 k := fun k => by
     rw [htrImpl k]
     exact ⟨le_sup_right, sup_le inf_le_right (subAddCancelSubNonnegLe (by linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]) lubMem)⟩
   exact tendsto_nhds_unique (((mvPolynomialEqLam.continuousGt_3.tendsto H).comp lim).congr fun k =>

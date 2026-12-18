@@ -2,7 +2,7 @@ module
 public import P.SzpiroConjecture.MinimalDiscriminants.QualitativeNaturalAbc
 public import P.SzpiroConjecture.MinimalDiscriminants.GcdGcdPosOfNeZeroLeft
 public import P.SzpiroConjecture.MinimalDiscriminants.SubNeZeroMax
-public import P.SzpiroConjecture.MinimalDiscriminants.AddPos
+public import P.SzpiroConjecture.MinimalDiscriminants.OneAddMulInvEqTwoAdd
 public import P.SzpiroConjecture.MinimalDiscriminants.SubNeZeroOneLeIffNeZero
 public import P.SzpiroConjecture.MinimalDiscriminants.DivLtIffMax
 public import P.SzpiroConjecture.MinimalDiscriminants.CRelationKey

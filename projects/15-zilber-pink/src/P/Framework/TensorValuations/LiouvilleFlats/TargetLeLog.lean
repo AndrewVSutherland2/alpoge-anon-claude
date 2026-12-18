@@ -178,7 +178,7 @@ theorem targetLeLog {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∃ q :
     linarith
   · obtain ⟨P', G, i, rfl⟩ := F.isGaloisLeFinrank
     obtain ⟨Φ, hlip, valuationAlgebraMap_5⟩ := hr G i (fun p q hpq => by simpa using hd p q hpq)
-      (by simp only [not_lt, distBound_61, TensorValuation.comapSubmoduleIdentity_4] at hlt; linarith)
+      (by simp only [not_lt, distBound_61, TensorValuation.comapIdentity_4] at hlt; linarith)
     obtain ⟨hst, hend⟩ := hs h hh G i Φ hlip valuationAlgebraMap_5
     exact (add_le_add (logBound_92 G hg L τ μ hμ (fun s => Φ (withLpToLp_3 s)) (fun j => Φ (withLpToLp_2 j))
       (fun s l => i (target (oneLeValuation s) l)) (fun e => i (elimCenterInvariant (existsTop e))) (fun s => hσ (oneLeValuation s))

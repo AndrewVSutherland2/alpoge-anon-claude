@@ -23,8 +23,8 @@ def ModelNumberFieldCondition_2 : Prop := ∀ d : ℕ, ∃ C : ℝ, ∀ (γ Φ B
     (b : FinitePlace F → B), finrank ℚ F = d → (∀ g, v g * v (𝓜.inv g) = 1) →
     ∃ (u : Bool → Fˣ) (a' : InfinitePlace F → FrameTopSideSideData Φ B s) (b' : FinitePlace F → FrameTopSideSideData Φ B s),
       (∀ j, ht (u j : F) ≤ C * (1 + ∑ f, logHeight₁ (v f) + Real.log |(discr F : ℝ)|)) ∧
-      (∀ w, (a' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((a' w).towerImpl 𝓜 v u i) ≤ 1) ∧
-      (∀ w, (b' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((b' w).towerImpl 𝓜 v u i) ≤ 1) ∧
+      (∀ w, (a' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((a' w).evalPoint 𝓜 v u i) ≤ 1) ∧
+      (∀ w, (b' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((b' w).evalPoint 𝓜 v u i) ≤ 1) ∧
       l * infinitePlaceMult (fun β => (v (𝓜.primrecGtUnpair_2 β))⁻¹) (fun β i => v (𝓜.fr β i)) a b - (D + c + s) * ∑ f, logHeight₁ (v f) -
         W * finrank ℚ F * (3 * (∑ f, logHeight₁ (v f)) / A + 1) ≤
         infinitePlaceMult_2 (fun κ : FrameTopSideSideData Φ B s => κ.mvPolynomialInProof_4 𝓜 l D v u) a' b'
@@ -42,7 +42,7 @@ def ModelIdealCondition_22 : Prop :=
           1 ≤ ρ * J → Real.log |(discr F : ℝ)| ≤ C' * J → AevalCondition_2 I c → (∀ g, ht (c g) ≤ ρ * J) → ht ϑ ≤ C * J →
           (∀ f, ht (v f) ≤ C * J) → (∀ j, ht (u j : F) ≤ C' * J) → derivationInProof_2 c t 𝓜.dl ≠ 0 → evalDerivation c t ϑ 𝓜.W = 0 →
           (∀ f, derivationInProof_2 c t 𝓜.dl * v f = evalDerivation c t ϑ (𝓜.el f)) →
-          (∀ w, a w ∈ 𝒞 ∧ ∀ i, w ((a w).towerImpl 𝓜 v u i) ≤ 1) → (∀ w, b w ∈ 𝒞 ∧ ∀ i, w ((b w).towerImpl 𝓜 v u i) ≤ 1) →
+          (∀ w, a w ∈ 𝒞 ∧ ∀ i, w ((a w).evalPoint 𝓜 v u i) ≤ 1) → (∀ w, b w ∈ 𝒞 ∧ ∀ i, w ((b w).evalPoint 𝓜 v u i) ≤ 1) →
           d * J + M * Real.log |(discr F : ℝ)| ≤ infinitePlaceMult_2 (fun κ : FrameTopSideSideData Φ B s => κ.mvPolynomialInProof_4 𝓜 l D v u) a b →
           MvPolynomialAevalCondition_2 e (r * J) t
 def TaylorExpansionCondition_10 : Prop :=

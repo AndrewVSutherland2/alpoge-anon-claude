@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.SmulIdentity
 public import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 public import P.Framework.SubmoduleSystems.CAT0Geometry.DistBound2

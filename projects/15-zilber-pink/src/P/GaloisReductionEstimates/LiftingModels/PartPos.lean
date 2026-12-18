@@ -12,8 +12,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -24,16 +24,16 @@ def posInProof_2 (w : PairMemDomUpperData L) {κ ν : Type} (pos : κ → ν) {�
 theorem mvPolynomialPolynomial_4 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ, c ≤ cF →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (realInProof : ℝ) (σ : L ≃ₐ[ℚ] L) (p : valuationSubringInProof L) (κ : Type) [Fintype κ]
       [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ),
-    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof)
-      (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
-      ValuationSubringAlgebraicNumbersNe K AlgebraicNumbersImpl a Λ X pos ω W →
+    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
+      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
+      (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
+      ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W →
     (∀ γ, IsUniformLocal (submoduleExpIdentity w X pos W γ)) ∧ (∀ γ, IsUniformLocal (X γ)) ∧
       (∀ γ, eventProbability (fun t => w.submoduleInProof_5 1 (submoduleExpIdentity w X pos W γ) t ≠
         ((1 : ℕ) : 𝓞 L) * w.submoduleInProof_5 1 (X γ) t + posInProof_2 w pos γ (fun α => W α t)) ≤ sc.τ / 4) ∧
       ResidueGeometry.IsFixedByStabilizer (fun o γ => X γ o) (Λ.mvPolynomialEqAeval X) := by
   classical
-  refine ⟨0, fun c _ cF _ w sc g realInProof σ p κ _ _ K ν _ _ AlgebraicNumbersImpl _ a bindInProof Λ X pos ω _ W hG => ?_⟩
+  refine ⟨0, fun c _ cF _ w sc g realInProof σ p κ _ _ K ν _ _ argumentInProof_130 _ a bindInProof Λ X pos ω _ W hG => ?_⟩
   have indepInProof_38 := indepIff.1 hG.hGt
   have hXs : ∀ γ, IsUniformLocal (X γ) := (iffCardSubmoduleIndep.1 indepInProof_38.1).1
   have hWs : ∀ α, IsUniformLocal (W α) := (iffCardSubmoduleIndep.1 indepInProof_38.2.1).1
@@ -53,7 +53,7 @@ theorem mvPolynomialPolynomial_4 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → �
     · have hb := NcardUnivNcardImageLeTheory.addLeCard_4 w (pairInProof_27 γ h.choose) 1
       have hs := hG.side h.choose
       rw [h.choose_spec] at hs
-      have hQ : (0 : ℝ) < AlgebraicNumbersImpl γ := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (AlgebraicNumbersImpl γ))
+      have hQ : (0 : ℝ) < argumentInProof_130 γ := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (argumentInProof_130 γ))
       refine le_trans (le_of_eq (ExportDependsOnTheory.propextSubmoduleEq fun o => ?_)) (hb.trans ?_)
       · simp only [submoduleExpIdentity, posInProof_2, dif_pos h, Nat.cast_one, Int.cast_one, one_mul]
       · simp only [Int.natAbs_one, Nat.cast_one, mul_one]
@@ -72,4 +72,4 @@ theorem mvPolynomialPolynomial_4 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → �
     exact (Λ.fix γ (X γ) (hXs γ)).mono (fun t t' h => congrFun h γ) g hg
   exact ⟨hsh, hXs, hpr, hfix⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory

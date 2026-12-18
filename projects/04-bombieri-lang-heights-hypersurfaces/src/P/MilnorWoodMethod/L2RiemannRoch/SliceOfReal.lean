@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -498,14 +498,14 @@ theorem satDiv : ModelConditionCondition_62 := by
         have := congrFun hF x
         rwa [show r' F = (U.slice a).Ω.indicator (F : X → ℂ) from rfl,
           Set.indicator_of_mem hx] at this
-      obtain ⟨g, hg, constantHImpl⟩ := (div n X U a F hU monicInProof_34.1).2.1 hF0
+      obtain ⟨g, hg, argumentInProof_140⟩ := (div n X U a F hU monicInProof_34.1).2.1 hF0
       have hg' : U.OpensDifferentiableAtToMulData (U.Ω.indicator g) :=
         satDiv.arithmeticOrder_3 U (fun x hx => (Set.indicator_of_mem hx g).symm) hg
       have hFeqImpl : U.natDegreeIdentity a * U.Ω.indicator g = (F : X → ℂ) := by
         funext x
         by_cases hx : x ∈ U.Ω
         · rw [Pi.mul_apply, Set.indicator_of_mem hx]
-          exact (constantHImpl x hx).symm
+          exact (argumentInProof_140 x hx).symm
         · rw [Pi.mul_apply, Set.indicator_of_notMem hx, mul_zero]
           exact (monicInProof_34.2.1 x hx).symm
       have hIndicatorIdentity : U.Ω.indicator g ∈ U.isBoundedAtImInftyGtModularForm χ :=
@@ -521,4 +521,4 @@ theorem satDiv : ModelConditionCondition_62 := by
   omega
 
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

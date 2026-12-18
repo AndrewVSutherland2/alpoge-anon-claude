@@ -123,7 +123,7 @@ theorem arithmeticActionGt_5 (addBound_2 : MonodromyFramework.BasisDifferentiabl
   obtain ⟨ch, -⟩ := addBound_2 D
   obtain ⟨C, n, g, -⟩ := (cn D).2.2.2.2
   obtain ⟨A, A0Impl, hA⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.singleIdentity_8 (toBilin' (D.summableGtExp D.y₀))
-  have constantZeroImpl : 0 ≤ B := (norm_nonneg _).trans (hNormLeB _ mvPolynomialEqSum)
+  have argumentInProof_141 : 0 ≤ B := (norm_nonneg _).trans (hNormLeB _ mvPolynomialEqSum)
   have tb : ∀ (γ : Γ), ∀ x ∈ D.X, ‖castGtSubMembership k y γ.1 x‖ ≤ √(matrixZMod D D.y₀ (arithmeticAction γ.1⁻¹ y) ^ (e * 2)) *
       (((2 * (1 + √A * (1 + ‖D.y₀‖)) ^ (c + 2) * c) ^ c) ^ e * |C| ^ k) * (1 + ‖x‖) ^ ((c + 2) * c * e + n * k) := by
     intro γ x q
@@ -158,9 +158,9 @@ theorem arithmeticActionGt_5 (addBound_2 : MonodromyFramework.BasisDifferentiabl
     (fun γ => mulGt_117 (AutomorphicForms.P.arithmeticActionMembership_2 ch (subgroupEquiv_2 (le γ.2)) hψ).1 (AutomorphicForms.P.powGt ((AutomorphicForms.P.subalgebraInProof_6 D).algebraMap_mem _).1
       (castGtMembership cn _).1 (fun x q => (castGtNeMatrixZMod (k := 0) cn normLeR (le γ.2) q hy).1) k))
     ((smImpl.mul_right (((2 * (1 + √A * (1 + ‖D.y₀‖)) ^ (c + 2) * c) ^ c) ^ e * |C| ^ k)).mul_left B)
-    fun γ => ⟨mul_nonneg constantZeroImpl (by positivity), fun x q => ?_⟩).1, fun δ d x q => ?_⟩
+    fun γ => ⟨mul_nonneg argumentInProof_141 (by positivity), fun x q => ?_⟩).1, fun δ d x q => ?_⟩
   · rw [norm_mul, mul_assoc]
-    exact mul_le_mul (hNormLeB _ (arithmeticActionMembership (subgroupEquiv_2 (le γ.2)) q)) (tb γ x q) (norm_nonneg _) constantZeroImpl
+    exact mul_le_mul (hNormLeB _ (arithmeticActionMembership (subgroupEquiv_2 (le γ.2)) q)) (tb γ x q) (norm_nonneg _) argumentInProof_141
   · rw [← tsum_mul_left, ← (Equiv.mulRight (⟨δ, d⟩ : Γ)).tsum_eq]
     refine tsum_congr fun γ => ?_
     show ψ (arithmeticAction γ.1 (arithmeticAction δ x)) * castGtSubMembership k y γ.1 (arithmeticAction δ x) =

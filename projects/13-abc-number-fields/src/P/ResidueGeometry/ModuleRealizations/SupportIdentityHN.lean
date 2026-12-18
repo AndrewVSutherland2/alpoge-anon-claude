@@ -132,7 +132,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules RadialM
 
 private def towerImpl {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W}
     {n : ℕ} {η l : ℝ}
-    (T : SubReadSurjReadData D n η l) (h : ResidueGeometry.IsAdmissibleWindow p η l) : TowerConstantsImpl W n l η where
+    (T : SubReadSurjReadData D n η l) (h : ResidueGeometry.IsAdmissibleWindow p η l) : DigitLevelRules W n l η where
   G := T.G
   q := T.q
   f := T.f
@@ -243,10 +243,10 @@ theorem coreExpBound : ArithmeticAllDegreesFormCondition_71 := by
     ⟨D, L l, hT l⟩, fun j E hE => (e' _ _).trans (congrArg c.evalEqZero_2 (e l j E hE))⟩⟩
   have ok := gamSubmodule hw hNeInProof hI hlam
   obtain ⟨ξ, hξ⟩ := sc p W c D S (submoduleInProof_132 η Λ) lam m isOpenSubmodule (submoduleInclusion hI) ok
-  obtain ⟨zilberPinkHeightsIdentity, subringMembership_3⟩ := gamIdentity_33 hw hlam
+  obtain ⟨argumentInProof_168, subringMembership_3⟩ := gamIdentity_33 hw hlam
   have zeta := S.lamInProof_3 (n := m + 1) ok.pf ok.le
-  rw [zilberPinkHeightsIdentity, subringMembership_3] at zeta
-  rw [zilberPinkHeightsIdentity] at hξ
+  rw [argumentInProof_168, subringMembership_3] at zeta
+  rw [argumentInProof_168] at hξ
   refine ⟨backInProof c (S.gramEqDet (gam (submoduleInProof_132 η Λ)) (m + 1)), ξ, smulGram c zeta, hξ, fun E a hE => ?_⟩
   have tendstoGtElimDistinct : Ultralimits.tendstoGtElimDistinct zetaInProof_4 E a = c.evalEqZero_2 (Ultralimits.tendstoGtElimDistinct 𝒥 E a) := e' _ _
   rw [tendstoGtElimDistinct]

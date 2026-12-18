@@ -11,12 +11,12 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.IsGaloisNonemptyOfSumNeZeroTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
-open ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.SubOneLtFloorTEqTheory ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+open ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory.SubOneLtFloorTEqTheory ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem zModGtSubmodule_4 {w : QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} (hAddLeFoldl : w.RpowNonnegCondition c sc g) (hc₂ : 2 ≤ c)
+theorem zModGtSubmodule_4 {w : GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} (hAddLeFoldl : w.RpowNonnegCondition c sc g) (hc₂ : 2 ≤ c)
     {ι : Type} [Fintype ι] [DecidableEq ι] {q : ι → ℕ} [∀ z, NeZero (q z)] {X : ∀ z, MixedSampleSpace → expIdentity w.D (q z)}
     (hX : IsUniformLocal fun o z => X z o) {x y : ι} (hxy : x ≠ y)
     (heightLeFinrank : ∀ z, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ q z) :
@@ -76,7 +76,7 @@ theorem zModGtSubmodule_4 {w : QuantitativeImpl.PairMemDomUpperData L} {sc : Ult
   calc (Fintype.card w.D : ℝ) * 4 ≤ g.β⁻¹ * (B ^ 2 / 2) := hkeyImpl
     _ ≤ sc.τ * M := mul_le_mul hτ (by nlinarith) (by positivity) (by linarith [inv_pos.mpr filterInProof_54])
 
-def expIdentity_140 (w : QuantitativeImpl.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (c : ℕ) {ι : Type} [Fintype ι] [DecidableEq ι] (q : ι → ℕ)
+def expIdentity_140 (w : GaloisPrimeEstimates.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (c : ℕ) {ι : Type} [Fintype ι] [DecidableEq ι] (q : ι → ℕ)
     [∀ z, NeZero (q z)] (X : ∀ z, MixedSampleSpace → expIdentity w.D (q z)) (x y : ι) (hxy : x ≠ y) (a : ι → MeasurableBddAboveCarrier L)
     (τ : L ≃ₐ[ℚ] L) (matrixInProof_19 : ℝ) (hAddLeFoldl : w.RpowNonnegCondition c sc g) (hc₂ : 2 ≤ c)
     (hcard : (Fintype.card w.D : ℝ) * Fintype.card ι ≤ sc.T) (hdiscInProof_2 : ∀ z, MeasurableBddAboveCarrier.subringInProof_3 g sc.n (a z))

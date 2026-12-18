@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.LocalFrobeniusData.RelativeInequalityAt
+import P.PadicFrobeniusMethod.LocalFrobeniusData.PresentedInChart
 
 set_option autoImplicit false
 noncomputable section

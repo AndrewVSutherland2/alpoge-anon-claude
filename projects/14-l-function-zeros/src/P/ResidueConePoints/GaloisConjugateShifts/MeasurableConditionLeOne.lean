@@ -9,7 +9,7 @@ open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ArtinLSeries.GaloisConjugateShifts.SliceRevTheory.MeasurableCeilMinLeMinLeftTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.GaloisConjugateShifts
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.GaloisConjugateShifts
 
 theorem measurableMatrix (P : MatrixInProof) (h η : ℝ) (j : ℕ) : Measurable (MatrixInProof.of_applyInProof P h η j) := by
   unfold MatrixInProof.of_applyInProof
@@ -71,7 +71,7 @@ theorem mulPos_17 {N n M k : ℕ} {f : Fin N → ℤ → ℕ} {β₀ h η : ℝ}
   · simp at hNeInProof
   · simp at hNeInProof
 
-theorem artinLSeriesBound (r : ℕ) (i : Fin (r + 1)) {h μ : ℝ} (hh : 0 < h) (hμ : 0 < μ) (formHeightInProof_9 : μ ≤ 3 * h) :
+theorem tiltCoeff_le (r : ℕ) (i : Fin (r + 1)) {h μ : ℝ} (hh : 0 < h) (hμ : 0 < μ) (formHeightInProof_9 : μ ≤ 3 * h) :
     ((r : ℝ) / 2 + (1 - 2 * μ / (3 * h)) * ArtinLSeries.ProjectiveLineCones.matrixZMod r i).toNNReal ≤ (r : ℝ≥0) := by
   rw [Real.toNNReal_le_iff_le_coe]
   have hi : ((i : ℕ) : ℝ) ≤ r := by exact_mod_cast Nat.lt_succ_iff.1 i.2
@@ -100,7 +100,7 @@ theorem measurableCondition_49 {ω : TotalDegreeRegularCondition} {n k N M r : �
       by_cases hz : matrixOfApply f h η β m μ = 0
       · simp [hz]
       · obtain ⟨hμ, formHeightInProof_9⟩ := mulPos_17 hh hη β (hIcoInclusion β.1) hβ₀ m μ hz
-        calc _ ≤ (r : ℝ≥0) * 1 := mul_le_mul' (artinLSeriesBound r i hh hμ formHeightInProof_9) (hb1 m μ)
+        calc _ ≤ (r : ℝ≥0) * 1 := mul_le_mul' (tiltCoeff_le r i hh hμ formHeightInProof_9) (hb1 m μ)
           _ = r := mul_one _
     calc _ ≤ (k : ℝ≥0) + (r : ℝ≥0) := add_le_add hc hcb
       _ = ((51 * k : ℕ) : ℝ≥0) := by rw [hr]; push_cast; ring

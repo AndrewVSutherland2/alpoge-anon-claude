@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ComapSubmodule
-import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodulesGt
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Comap
+import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ComapIdentity59
 import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProdConstOneEmpty
 import P.Framework.GaussianModelRealization.PlanarTensorFamilies.AddIdentity
 
@@ -44,12 +44,12 @@ theorem adjoinIdentityEqExp_4 (s G c d : ℝ) (b : κ → mvPolynomialMatrix A) 
   rw [adjoinIdentityEqExp, add_comm]
 theorem productSubmodulesEqProd {P : Type} [Fintype P] [DecidableEq P] {A : P → Type} [∀ p, Fintype (A p)]
     (s G : ℝ) (t u : ∀ p, mvPolynomialMatrix (A p)) :
-    (evalEqZero s (mvPolynomialMatrix.productSubmodules t) (mvPolynomialMatrix.productSubmodules u)).ex F G = ∏ p, (evalEqZero s (t p) (u p)).ex F G :=
+    (evalEqZero s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u)).ex F G = ∏ p, (evalEqZero s (t p) (u p)).ex F G :=
   ProdConstOnePropextTheory.productSubmodulesEqProd F s G t u
 theorem productSubmodulesGt {P : Type} [Fintype P] [DecidableEq P] (s : ℝ) {G : ℝ} (hG : 0 < G)
     (t : mvPolynomialMatrix A) (a : ι → mvPolynomialMatrix A) :
     (adjoinIdentity s (fun _ : Unit => t) a fun _ _ => 1).ex F G ^ Fintype.card P ≤
-      (adjoinIdentity s (fun _ : Unit => mvPolynomialMatrix.productSubmodules fun _ : P => t) (fun f : P → ι => mvPolynomialMatrix.productSubmodules fun p => a (f p))
+      (adjoinIdentity s (fun _ : Unit => mvPolynomialMatrix.pi fun _ : P => t) (fun f : P → ι => mvPolynomialMatrix.pi fun p => a (f p))
         fun _ _ => 1).ex F G :=
   ProdConstOnePropextTheory.productSubmodulesGt F hG t a
 theorem zXConditionShift (s s' : ℝ) (t u : mvPolynomialMatrix A) : (evalEqZero (s + s') t u).ZXCondition
@@ -123,7 +123,7 @@ private theorem zModDistinct_4 {τ t₀ : R} (h₀ : ∀ᶠ σ in 𝒰, (mvPolyn
   filter_upwards [h₀, hg] with σ h₁ h₂
   obtain ⟨Y, hT, hvImpl, hy, hi⟩ :=
     ProdConstOnePropextTheory.pderivEqAeval F (t τ σ) (mvPolynomialMatrix.valueNonneg_30 _) (mvPolynomialMatrix.normBoundInProof_6 _)
-  exact ⟨Y, hT, hvImpl ▸ h₂, hy, hi.trans (ProdConstOnePropextTheory.comapSubmoduleZXCondition_2 h₁ Y)⟩
+  exact ⟨Y, hT, hvImpl ▸ h₂, hy, hi.trans (ProdConstOnePropextTheory.comapZXCondition_2 h₁ Y)⟩
 
 theorem TagMatrixCondition_3.inrExtendCond (hs : 0 < s) {r : CardMonoCondition C R} (h : TagMatrixCondition_3 F 𝒰 s u t r) (ht : TendstoIdealMembershipCondition 𝒰 t)
     {τ t₀ : R} (h₀ : ∀ᶠ σ in 𝒰, (mvPolynomialMatrix.subInProof_9 _).ZXCondition (t t₀ σ))

@@ -34,8 +34,8 @@ theorem jumpGenerator (generator : LiftCondition_164) (comparison : LiftConditio
   have hs := valuationLtIsAlgebraic.jumpImpl
   obtain ⟨hJumpGenerator_2, hJumpGenerator_4⟩ := jumpInProof_25 generator comparison subInProof_6
   obtain ⟨hJumpGenerator_3, hJumpGenerator⟩ := jumpInProof_25 generator comparison valuationLtIsAlgebraic
-  have lw : SizeCalculus.ModelCondition ExplicitHeights.jumpVojtaConst := (mapDomainEqDegree _ fun b => by
-    simpa [ExplicitHeights.jumpVojtaConst] using subInProof_6.powLeJump (i := 0) (by norm_num) b).existsLift.1
+  have lw : SizeCalculus.ModelCondition ExplicitHeights.jumpAckBound13 := (mapDomainEqDegree _ fun b => by
+    simpa [ExplicitHeights.jumpAckBound13] using subInProof_6.powLeJump (i := 0) (by norm_num) b).existsLift.1
   have leCiSupBddAboveRangeLe : SizeCalculus.ModelCondition ExplicitHeights.effectiveFormJump_3 := (existsSubalgebraIsAlgebraic _ fun b => by
     simpa [ExplicitHeights.effectiveFormJump_3] using valuationLtIsAlgebraic.powLeJump (i := 0) (by norm_num) b).weak.existsLift.1
   have f := tagInProof_2 valuationConditionIff wedge

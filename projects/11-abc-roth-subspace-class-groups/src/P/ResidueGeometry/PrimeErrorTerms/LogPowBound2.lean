@@ -15,13 +15,13 @@ private theorem powBoundInProof_376 {J : ℝ} (hJImpl : 0 ≤ J) {P : Nat.Primes
   obtain ⟨⟨h1, h2⟩, -⟩ := hP'
   exact ⟨h1, Nat.ceil_le.1 h1, (Nat.le_floor_iff (by positivity)).1 h2⟩
 
-private theorem cardNonneg_4 (n k t J lam L zilberPinkHeightsIdentity card s P : ℝ) (hn : 0 ≤ n) (hnt : n ≤ t) (ht : 20 ≤ t) (hJImpl : 20 ≤ J)
+private theorem cardNonneg_4 (n k t J lam L argumentInProof_168 card s P : ℝ) (hn : 0 ≤ n) (hnt : n ≤ t) (ht : 20 ≤ t) (hJImpl : 20 ≤ J)
     (hPowLeJ_8 : t ^ 7 ≤ J) (hL : 0 ≤ L) (hLLeLam : L ≤ lam)
-    (realInProof_51 : |zilberPinkHeightsIdentity - (1 - (1 / 2 : ℝ) ^ 2) / 2 * L ^ 2| ≤ 3 * (t⁻¹ ^ 2) * L ^ 2)
+    (realInProof_51 : |argumentInProof_168 - (1 - (1 / 2 : ℝ) ^ 2) / 2 * L ^ 2| ≤ 3 * (t⁻¹ ^ 2) * L ^ 2)
     (hc0 : 0 ≤ card) (hc : card ≤ 2 * t ^ 2) (hk0Impl : 0 ≤ k) (hk : k ≤ J) (hs0 : 0 ≤ s) (hs : s ≤ J)
     (hP : J ^ 10 ≤ P) :
-    0 ≤ t⁻¹ ^ 2 * (n * zilberPinkHeightsIdentity) + 2 * n * k * (2 + 2 * n + n * s) * (card + 1) ^ 2 * lam ^ 2 / P ∧
-    t⁻¹ ^ 2 * (n * zilberPinkHeightsIdentity) + 2 * n * k * (2 + 2 * n + n * s) * (card + 1) ^ 2 * lam ^ 2 / P ≤ n * lam ^ 2 / (2 * t ^ 2) := by
+    0 ≤ t⁻¹ ^ 2 * (n * argumentInProof_168) + 2 * n * k * (2 + 2 * n + n * s) * (card + 1) ^ 2 * lam ^ 2 / P ∧
+    t⁻¹ ^ 2 * (n * argumentInProof_168) + 2 * n * k * (2 + 2 * n + n * s) * (card + 1) ^ 2 * lam ^ 2 / P ≤ n * lam ^ 2 / (2 * t ^ 2) := by
   have t0 : 0 < t := by linarith
   have J0Impl : 0 < J := by linarith
   have P0 : 0 < P := lt_of_lt_of_le (by positivity) hP
@@ -32,8 +32,8 @@ private theorem cardNonneg_4 (n k t J lam L zilberPinkHeightsIdentity card s P :
   have L2 : L ^ 2 ≤ lam ^ 2 := pow_le_pow_left₀ hL hLLeLam 2
   rw [abs_le] at realInProof_51
   have hLBound_2 : t⁻¹ ^ 2 * L ^ 2 ≤ 1 / 400 * L ^ 2 := mul_le_mul_of_nonneg_right hOneBound_26 (sq_nonneg L)
-  have rowIdentity_2 : 0 ≤ zilberPinkHeightsIdentity := by nlinarith [sq_nonneg L]
-  have hLamEqSqNonneg : zilberPinkHeightsIdentity ≤ 2 / 5 * lam ^ 2 := by nlinarith [sq_nonneg L]
+  have rowIdentity_2 : 0 ≤ argumentInProof_168 := by nlinarith [sq_nonneg L]
+  have hLamEqSqNonneg : argumentInProof_168 ≤ 2 / 5 * lam ^ 2 := by nlinarith [sq_nonneg L]
   have xNeZeroIsHomogeneousXNotMem : 0 ≤ 2 + 2 * n + n * s := by positivity
   have hX : 2 + 2 * n + n * s ≤ 3 * t * J := by
     have : n * s ≤ t * J := mul_le_mul hnt hs hs0 t0.le
@@ -70,7 +70,7 @@ private theorem cardNonneg_4 (n k t J lam L zilberPinkHeightsIdentity card s P :
     rw [div_le_div_iff₀ P0 (by positivity)]
     linarith
   have T2Impl : n * lam ^ 2 * (Q / P) ≤ n * lam ^ 2 * (1 / (10 * t ^ 2)) := mul_le_mul_of_nonneg_left MvPolynomialIccCondition A0Impl
-  have T1 : t⁻¹ ^ 2 * (n * zilberPinkHeightsIdentity) ≤ t⁻¹ ^ 2 * (n * (2 / 5 * lam ^ 2)) :=
+  have T1 : t⁻¹ ^ 2 * (n * argumentInProof_168) ≤ t⁻¹ ^ 2 * (n * (2 / 5 * lam ^ 2)) :=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hLamEqSqNonneg hn) hValuePos_3
   have hsum : t⁻¹ ^ 2 * (n * (2 / 5 * lam ^ 2)) + n * lam ^ 2 * (1 / (10 * t ^ 2)) = n * lam ^ 2 / (2 * t ^ 2) := by
     field_simp
@@ -78,7 +78,7 @@ private theorem cardNonneg_4 (n k t J lam L zilberPinkHeightsIdentity card s P :
   have hLamEqMulNonneg_3 : 0 ≤ n * lam ^ 2 * (Q / P) := mul_nonneg A0Impl (div_nonneg LatticeSubmoduleCondition P0.le)
   rw [hCardEqLam]
   constructor
-  · have : 0 ≤ t⁻¹ ^ 2 * (n * zilberPinkHeightsIdentity) := mul_nonneg hValuePos_3 (mul_nonneg hn rowIdentity_2)
+  · have : 0 ≤ t⁻¹ ^ 2 * (n * argumentInProof_168) := mul_nonneg hValuePos_3 (mul_nonneg hn rowIdentity_2)
     linarith
   · linarith
 
@@ -110,7 +110,7 @@ theorem logPowBound : PrimesConditionCondition := by
         ((leCeilPrimes W.b W.t : ℕ) : ℝ) ^ 2 / ((P : ℕ) : ℝ) ≤ 2 * (n : ℝ) * k * (2 + 2 * n + n * ∑ q, (a q : ℝ)) *
         (W.Λ.card + 1) ^ 2 * ((leCeilPrimes W.b W.t : ℕ) : ℝ) ^ 2 / (⌈W.J ^ 10⌉₊ : ℝ) :=
       div_le_div_of_nonneg_left hnum hpos (by exact_mod_cast hc)
-    have e : W.subringMembershipCard_4 k (∑ q, (a q : ℝ)) = subringMembership W.t * (n * zilberPinkHeightsIdentity W.t W.Λ) + 2 * (n : ℝ) * k *
+    have e : W.subringMembershipCard_4 k (∑ q, (a q : ℝ)) = subringMembership W.t * (n * windowSecondMoment W.t W.Λ) + 2 * (n : ℝ) * k *
         (2 + 2 * n + n * ∑ q, (a q : ℝ)) * (W.Λ.card + 1) ^ 2 * ((leCeilPrimes W.b W.t : ℕ) : ℝ) ^ 2 / (⌈W.J ^ 10⌉₊ : ℝ) := rfl
     rw [e]
     exact sub_le_sub_left (add_le_add le_rfl hdivImpl) _
@@ -124,7 +124,7 @@ theorem logPowBound : PrimesConditionCondition := by
     have hsq := rangeBoundSqNonneg (θ := 1 / 2) (by norm_num) (by norm_num) hη.1 hη.2 hL
     have hcard : (W.Λ.card : ℝ) ≤ 2 * W.t ^ 2 := hT.card
     have hP : W.J ^ 10 ≤ (⌈W.J ^ 10⌉₊ : ℝ) := Nat.le_ceil _
-    have := cardNonneg_4 n k W.t W.J ((leCeilPrimes W.b W.t : ℕ) : ℝ) (W.t ^ W.b) (zilberPinkHeightsIdentity W.t W.Λ) W.Λ.card s
+    have := cardNonneg_4 n k W.t W.J ((leCeilPrimes W.b W.t : ℕ) : ℝ) (W.t ^ W.b) (windowSecondMoment W.t W.Λ) W.Λ.card s
       (⌈W.J ^ 10⌉₊ : ℝ) hn (by linarith) hLogIdentity_12 hB.hJBound hPowLeJ_8 hL.le logBound_17 hsq (Nat.cast_nonneg _) hcard
       (Nat.cast_nonneg _) hk hs0 hs hP
     exact this

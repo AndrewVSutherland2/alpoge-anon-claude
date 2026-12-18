@@ -32,9 +32,9 @@ theorem matrixMemSubgroup_2 (addBound : 3 < r) (withLpEqStar : ∀ α (q : ℕ),
   refine withLpEqStar α (r ^ j) (subsemiringDep_8 a) (((Nat.coprime_primes hr.1 Nat.prime_three).2 addBound.ne').pow_left j) ?_
   rw [div_eq_inv_mul, mul_smul, Nat.cast_pow, e, Nat.cast_ofNat, inv_smul_smul₀ three_ne_zero]
   exact A.isIntegral.map (adjoinEqA ℚ).toIntAlgHom
-theorem posLogInProof (a : α ∈ subfieldInProof_2 D r M) {B : ℕ} (constantZeroImpl : B ≠ 0) (h : ‖canonicalHeights_3 (l := r) α‖ ≤ B) : DenMatrixCondition (B * r) α := by
+theorem posLogInProof (a : α ∈ subfieldInProof_2 D r M) {B : ℕ} (argumentInProof_141 : B ≠ 0) (h : ‖canonicalHeights_3 (l := r) α‖ ≤ B) : DenMatrixCondition (B * r) α := by
   obtain ⟨-, _, _, -, a1, -⟩ := (isUnitIff hr.1.pos).1 a
-  refine ⟨r ^ (Nat.log r B + 1), pow_pos hr.1.pos _, Nat.mul_le_mul_right r (Nat.pow_log_le_self r constantZeroImpl), fun p q =>
+  refine ⟨r ^ (Nat.log r B + 1), pow_pos hr.1.pos _, Nat.mul_le_mul_right r (Nat.pow_log_le_self r argumentInProof_141), fun p q =>
     (xEqZ (mul_mem (natCast_mem _ _) (a1 p q)) ?_).elim fun z => denDvdQ (pow_pos hr.1.pos _)⟩
   rw [Rat.cast_mul, norm_mul, Rat.cast_natCast, Nat.cast_pow, norm_pow, Padic.norm_p, inv_pow, inv_mul_le_one₀ (pow_pos (Nat.cast_pos.2 hr.1.pos) _)]
   exact ((normLeHouse (Nat.cast_nonneg B)).1 h p q).trans (by exact_mod_cast (Nat.lt_pow_succ_log_self hr.1.one_lt B).le)

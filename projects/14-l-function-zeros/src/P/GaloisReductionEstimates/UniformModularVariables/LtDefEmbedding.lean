@@ -3,7 +3,7 @@ module
 public import P.GaloisReductionEstimates.UniformModularVariables.DistLeAdd2
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
-import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 

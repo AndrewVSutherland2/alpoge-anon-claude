@@ -14,7 +14,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 
@@ -111,7 +111,7 @@ theorem ncardCard (hI : ValuationSubringDistCondition w.toSubmoduleMaskElimMaskD
       (w.surjectiveIffValuation p).isUnitIffEval (boxSum Finset.univ fun i => t p (pairVariables (moveVar g (elimInProof_4 i)) (moveVar g (submoduleInProof_680 i)))) := by
     intro p hp
     show (w.aevalEqValuationSubring p).shiftBoundSubtype g (ν.n p) = _
-    rw [hMem_29 p hp, ← SubmoduleMaskElimMaskData.artinLSeriesEq, ← GaussianGeometry.arithmeticActionLeftMulMatrix, spanIdentity_2]
+    rw [hMem_29 p hp, ← SubmoduleMaskElimMaskData.realizeCentered_equivariant, ← GaussianGeometry.arithmeticActionLeftMulMatrix, spanIdentity_2]
     congr 2
     funext i
     exact (ht p).eqv g _ (hIndepEqAlgebraicIndependent i)
@@ -147,4 +147,4 @@ theorem ncardCard (hI : ValuationSubringDistCondition w.toSubmoduleMaskElimMaskD
     rw [hmgImpl]
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

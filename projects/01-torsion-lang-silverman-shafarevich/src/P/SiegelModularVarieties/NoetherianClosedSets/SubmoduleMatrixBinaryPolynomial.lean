@@ -192,7 +192,7 @@ private theorem iffClosedConditionDetLog (hK1 : submoduleMatrix_9) (hK2 : ModelC
 end
 end SiegelModularVarieties.F
 
-theorem SiegelModularVarieties.F.submoduleMatrixBinaryPolynomial_3 : SiegelModularVarieties.F.submoduleMatrix_9 → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.colIdentityMemValuationSubring → SiegelModularVarieties.F.IdealMvPolynomialCondition_11 → SiegelModularVarieties.F.BinaryPolynomialImpl := by
+theorem SiegelModularVarieties.F.submoduleMatrixBinaryPolynomial_3 : SiegelModularVarieties.F.submoduleMatrix_9 → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.colIdentityMemValuationSubring → SiegelModularVarieties.F.IdealMvPolynomialCondition_11 → SiegelModularVarieties.F.GenericPointDimEqTrdeg := by
   intro hK1 hK2 hMulDistinct_2 hP1 hG A κ _ X θ 𝒯 hM
   refine ⟨fun W K hW hKc => aevalNeZero_6 hK2 hG hM hW hKc, fun hX K hK p hp => ?_⟩
   obtain ⟨c₀, hc₀⟩ := Function.ne_iff.mp (hM.ne p hp)

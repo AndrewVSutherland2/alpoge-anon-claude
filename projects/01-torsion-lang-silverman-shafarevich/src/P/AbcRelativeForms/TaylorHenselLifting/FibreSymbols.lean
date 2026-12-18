@@ -87,7 +87,7 @@ structure IntegerSimpleRootIffGateData : Prop where
   matrixCard : NumberFieldMatrixCondition_6
   height : NumberFieldFinrankCondition_26
   mono : NumberFieldMatrixCondition_3
-  step : AbcRelativeFixedDegreeCondition_2
+  step : CharpolyHypersurfaceOfSteps
   algebraicIndependentGtIdeal : AbcRelativeFixedDegreeCondition
   normLeEval : TowerFactorialCondition
 

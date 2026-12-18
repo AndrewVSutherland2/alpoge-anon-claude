@@ -18,7 +18,7 @@ def submoduleInProof_675 (κ : Type) : Set (Submodule O (κ → LstSubgroupCondi
 
 theorem iffSubmoduleRestrictScalars {S : Submodule O (κ → LstSubgroupCondition ω T.W)} :
     S ∈ submoduleInProof_675 ω T κ ↔
-      (S.restrictScalars ℤ).map (rowCoordinates ω T.W κ : (κ → LstSubgroupCondition ω T.W) →ₗ[ℤ] (κ × D → T.W)) ∈ T.D (κ × D) :=
+      (S.restrictScalars ℤ).map (uncurryEquiv ω T.W κ : (κ → LstSubgroupCondition ω T.W) →ₗ[ℤ] (κ × D → T.W)) ∈ T.D (κ × D) :=
   ⟨fun h => h.1, fun h => ⟨h, fun a _ hx => S.smul_mem a hx⟩⟩
 
 theorem submoduleInProof_677 : SubmoduleBotMemInfMemBotMemData O (LstSubgroupCondition ω T.W) (submoduleInProof_675 ω T) where
@@ -72,7 +72,7 @@ theorem subtypeEqInProof_5 (t : Matrix κ' κ O) (A : (submoduleSystem_25 ω T).
     subInProof_114 ω T κ' (submoduleSystemSub_27 ω T κ' (A.map t)) = subInProof_33 T ω t (subInProof_114 ω T κ (submoduleSystemSub_27 ω T κ A)) :=
   Subtype.ext (arithmeticActionRestrictScalars ω T.W t A.1)
 
-theorem comapSubmoduleIdentity_66 (t : Matrix κ' κ O) (B : (submoduleSystem_25 ω T).Sub κ') :
+theorem comapIdentity_66 (t : Matrix κ' κ O) (B : (submoduleSystem_25 ω T).Sub κ') :
     subInProof_114 ω T κ (submoduleSystemSub_27 ω T κ (B.comap t)) = subInProof_70 T ω t (subInProof_114 ω T κ' (submoduleSystemSub_27 ω T κ' B)) :=
   Subtype.ext (comapArithmeticAction ω T.W t B.1)
 
@@ -83,7 +83,7 @@ theorem submoduleSystemRel_8 (f : ℕ) : SubmoduleSystemRelSubRelMapData_2 (subm
     exact (relInProof_8 ω T f).hRelIdentity _ _
   rel_add hCB hBA := (relInProof_8 ω T f).rel_add ((submoduleSystemSub_27 ω T _).monotone hCB) ((submoduleSystemSub_27 ω T _).monotone hBA)
   rel_map t A B := by
-    rw [relInProof_16, relInProof_16, relInProof_9, relInProof_9, map_sup, subtypeSubmoduleEq_2, subtypeEqInProof_5, comapSubmoduleIdentity_66, subInProof_33, subInProof_70, T.rel_map]
+    rw [relInProof_16, relInProof_16, relInProof_9, relInProof_9, map_sup, subtypeSubmoduleEq_2, subtypeEqInProof_5, comapIdentity_66, subInProof_33, subInProof_70, T.rel_map]
 
 def submoduleSystemRel_4 (f : ℕ) : MeasuredSubmoduleSystem O := MeasuredSubmoduleSystem.subringLinearMap (submoduleSystem_25 ω T) (relInProof_16 ω T f) (submoduleSystemRel_8 ω T f)
 
@@ -103,11 +103,11 @@ theorem subtypeEqInProof_6 (t : Matrix κ' κ ℤ) (A : (submoduleSystem_25 ω T
     submoduleSystemSub_27 ω T κ' (A.map (toidealMvPowerSeries t)) = (submoduleSystemSub_27 ω T κ A).map t :=
   Subtype.ext (arithmeticActionEqRestrictScalars_2 ω T t A.1)
 
-theorem comapSubmoduleIdentity_65 (t : Matrix κ' κ ℤ) (B : (submoduleSystem_25 ω T).Sub κ') :
+theorem comapIdentity_65 (t : Matrix κ' κ ℤ) (B : (submoduleSystem_25 ω T).Sub κ') :
     submoduleSystemSub_27 ω T κ (B.comap (toidealMvPowerSeries t)) = (submoduleSystemSub_27 ω T κ' B).comap t :=
   Subtype.ext (comapEqRestrictScalars_4 ω T t B.1)
 
-theorem directSumSubmodulesIdentity_20 (A : (submoduleSystem_25 ω T).Sub κ) (B : (submoduleSystem_25 ω T).Sub κ') :
+theorem directSumIdentity_20 (A : (submoduleSystem_25 ω T).Sub κ) (B : (submoduleSystem_25 ω T).Sub κ') :
     submoduleSystemSub_27 ω T (κ ⊕ κ') (A.directSum B) = (submoduleSystemSub_27 ω T κ A).directSum (submoduleSystemSub_27 ω T κ' B) :=
   Subtype.ext (Submodule.ext fun _ => Iff.rfl)
 

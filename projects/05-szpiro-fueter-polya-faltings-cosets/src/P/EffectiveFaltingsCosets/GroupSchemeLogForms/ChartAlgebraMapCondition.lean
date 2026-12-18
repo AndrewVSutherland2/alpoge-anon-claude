@@ -22,7 +22,7 @@ section Universal
 variable {T : MvPolynomialGroupMapIdDualNumberData ρ} {t : ℕ} {E : GroupMapIdProjData T t} (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j)
   (σ : ∀ (b : Fin (r + 1)) (R : Type) [CommRing R] [Algebra k R], ChartAlgebraMapCondition ρ b R → E.Pt R)
   (hσ : ∀ (b : Fin (r + 1)) (R : Type) [CommRing R] [Algebra k R] (x : ChartAlgebraMapCondition ρ b R),
-    T.RelativeInequalityAt (E.proj (σ b R x)) b x.1)
+    T.HasChartCoords (E.proj (σ b R x)) b x.1)
   (hmapImpl : ∀ (b : Fin (r + 1)) (R S : Type) [CommRing R] [Algebra k R] [CommRing S] [Algebra k S]
     (f : R →ₐ[k] S) (x : ChartAlgebraMapCondition ρ b R) (y : ChartAlgebraMapCondition ρ b S), (∀ l, y.1 l = f (x.1 l)) →
     E.map f (σ b R x) = σ b S y)
@@ -103,7 +103,7 @@ private theorem subEqOfMul_2 {b c : Fin (r + 1)} {R : Type} [CommRing R] [Algebr
     ∃ s : Fin t → Rˣ, σ b R x - σ c R y = E.submoduleLeSum (.ofMul s) := by
   obtain ⟨P, hP⟩ := T.existsRelativeInequalityAt (hT b) x.2.1 x.2.2
   have hu : y.1 b * x.1 c = 1 := by rw [mul_comm, ← hxy, x.2.1]
-  have hPc : T.RelativeInequalityAt P c y.1 := by
+  have hPc : T.HasChartCoords P c y.1 := by
     have h := T.smul (hT c) hP hu
     convert h using 1
     funext l

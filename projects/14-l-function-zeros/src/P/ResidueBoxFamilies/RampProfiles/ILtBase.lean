@@ -12,7 +12,7 @@ noncomputable section
 
 namespace ArtinLSeries.RampProfiles.ToEmbeddingMeanTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FullImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.CoreApproximation
 
 variable {h η : ℝ}
 

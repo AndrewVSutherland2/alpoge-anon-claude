@@ -7,7 +7,7 @@ open Matrix Finset
 variable {n Q : ℕ} {ψ a e : M n ℚ} {A C : Subalgebra ℚ (M n ℚ)} {U : Fin 2 → Submodule ℚ (M n ℚ)} {Ψ : M n (MvPolynomial (Fin n × Fin n) ℚ)}
   {S S' : Set (M n ℚ)}
 def MatrixSymCondition (Q : ℕ) (A : Subalgebra ℚ (M n ℚ)) : Prop := ∃ r ≤ Q, ∃ b b' : Fin r → M n ℚ, CsImpl A.toSubmodule b b' ∧ ∀ i, ValuationMatrixCondition 7 Q (b i) ∧ ValuationMatrixCondition 7 Q (b' i)
-variable (g₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl Q) (hMulLeQ : n * n ≤ Q) (lin : MatrixContainsSpecialLinearCondition_4)
+variable (g₀ : SiegelOptimalBounds.IsLarge Q) (hMulLeQ : n * n ≤ Q) (lin : MatrixContainsSpecialLinearCondition_4)
 include g₀ hMulLeQ lin
 theorem primeBound (f : modularFormInProof ψ a e A C U Ψ) (sBImpl : MatrixSymCondition Q (B a)) (sAImpl : MatrixSymCondition Q A) (intermediateFieldSubmatrix : ∀ x ∈ C, x ∈ Submodule.span ℚ {y | y ∈ C ∧ ValuationMatrixCondition 6 Q y})
     (starIdentity_2 : ValuationMatrixCondition 0 Q e) (insertSubring : ∀ i j m, ((Ψ i j).coeff m).den ≤ Q) : ∃ (S S' : Set (M n ℚ)) (c₀ : ℕ),
@@ -19,7 +19,7 @@ theorem primeBound (f : modularFormInProof ψ a e A C U Ψ) (sBImpl : MatrixSymC
       (∀ c ∈ C, Commute (κ c) G) ∧ ∀ j (W : Submodule ℚ R), (∀ z, (∀ y, Commute y z) → ∀ y ∈ U j, (z + star z) * κ y ∈ W) →
         ∀ x ∈ U j, G * κ x * star G ∈ W := by
   have sk := f.fx.sk
-  obtain ⟨AB, CardBoxCondition, ofRealIdentity_2, UniformBoundsImpl⟩ := f.le
+  obtain ⟨AB, CardBoxCondition, ofRealIdentity_2, argumentInProof_165⟩ := f.le
   obtain ⟨e1, e2, eCImpl⟩ := f.eeImpl
   obtain ⟨_, lb, b, b', hb, constantCoeffEqAdd⟩ := sBImpl
   obtain ⟨ν, n1, n2Impl, derivationInProof_137⟩ := sumEqCommute g₀ hMulLeQ lin f.fx lb hb constantCoeffEqAdd
@@ -237,9 +237,9 @@ theorem primeBound (f : modularFormInProof ψ a e A C U Ψ) (sBImpl : MatrixSymC
   have hBp := congrArg grpOver ez
   simp only [map_mul, mapMatrixIdentity_11, bG, mapMatrixIdentity_4, map_sum, grpOverEqStar] at hBp
   refine (W.smul_mem_iff (two_ne_zero (α := ℚ))).1 ?_
-  rw [monoMvPolynomial, ← t.pu (UniformBoundsImpl j y p), ← t.pm aG, ← t.pm (aG.mul_right (Commute.map (UniformBoundsImpl j y p) (up Z))), two_smul, ← map_add,
+  rw [monoMvPolynomial, ← t.pu (argumentInProof_165 j y p), ← t.pm aG, ← t.pm (aG.mul_right (Commute.map (argumentInProof_165 j y p) (up Z))), two_smul, ← map_add,
     congrArg₂ (· + ·) ez hBp, ← sum_add_distrib, map_sum]
-  exact sum_mem fun i _ => by simpa only [← add_smul, map_smul, t.pu (UniformBoundsImpl j _ (hvImpl i)), ← algebraMap_star_comm, ← map_add,
+  exact sum_mem fun i _ => by simpa only [← add_smul, map_smul, t.pu (argumentInProof_165 j _ (hvImpl i)), ← algebraMap_star_comm, ← map_add,
     ← Algebra.smul_def] using h _ (fun _ => (Algebra.commutes (z i) _).symm) _ (hvImpl i)
 
 theorem commuteIdentity_3 (f : modularFormInProof ψ a e (Algebra.adjoin ℚ S') C U Ψ) (hS : B a = Algebra.adjoin ℚ S) (modularFormEta : ∀ s ∈ S, ValuationMatrixCondition 0 Q s) (hMem_54 : ∀ s ∈ S', ValuationMatrixCondition 0 Q s)

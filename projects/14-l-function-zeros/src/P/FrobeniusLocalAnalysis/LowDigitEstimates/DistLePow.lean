@@ -12,7 +12,7 @@ public import P.GaloisReductionEstimates.FiltrationReduction.ResIdentity
 public import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 public import P.Framework.SubmoduleSystems.L2Filtrations.CompStep
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
@@ -80,7 +80,7 @@ theorem yIdentity_74 (E : LocalResolutionData L) {y : E.w.W.M.F} (h : y.firstMom
   exact L2Filtration.natAbsEqX y
 
 open Classical in
-theorem distLePow_46 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem distLePow_46 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m q : ℕ) [NeZero q] (v : PrimesResLargeErrData L) (f : MvPolynomialSubringCondition L) (X : MixedSampleSpace → expIdentity E.w.D q), 1 ≤ m → (m : ℝ) ≤ E.Z →
       m ≤ E.sc.n → (∀ τ j, f τ j ≤ m) → MeasurableBddAboveCarrier.subringInProof_3 E.g m (E.coneAckMembershipNe v) →
       (∀ τ j μ, E.coneAckMembershipNe v τ j μ ≤ E.idealInclusion f τ j μ) → IntegralIdentityLogCondition E.w E.sc m q → E.NumberFieldCloseLogHeightSetupData m (E.disjointUnionImpl f) q → IsUniformLocal X →

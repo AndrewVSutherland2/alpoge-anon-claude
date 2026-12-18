@@ -166,9 +166,9 @@ theorem aevalMvPolynomial_2 : UltrafilterDerivationCondition_2 := by
   intro D g π π₀ θ x hx hg hθ hπ
   dsimp only
   obtain ⟨h3, hpd⟩ : x ∈ pts D.L := connectedComponentIn_subset _ _ hx
-  obtain ⟨constantZeroImpl, a0, hS⟩ : ∃ S : FlipCondition D.n ℝ, Sᵀ = S ∧ S * S = -(isKillingDistinct D.L ℝ * PureShimura.L.matrixInProof_21 D.L x) :=
+  obtain ⟨argumentInProof_141, a0, hS⟩ : ∃ S : FlipCondition D.n ℝ, Sᵀ = S ∧ S * S = -(isKillingDistinct D.L ℝ * PureShimura.L.matrixInProof_21 D.L x) :=
     ⟨CFC.sqrt _, (CFC.sqrt_nonneg _).posSemidef.1, CFC.sqrt_mul_sqrt_self _ hpd.posSemidef.nonneg⟩
-  obtain ⟨intermediateFieldFrame, tendstoGtAtTop⟩ := (isUnit_of_mul_isUnit_left (x := constantZeroImpl) (y := constantZeroImpl) (by rw [hS]; exact hpd.isUnit)).exists_right_inv
+  obtain ⟨intermediateFieldFrame, tendstoGtAtTop⟩ := (isUnit_of_mul_isUnit_left (x := argumentInProof_141) (y := argumentInProof_141) (by rw [hS]; exact hpd.isUnit)).exists_right_inv
   have submoduleSubsetSpan := mul_eq_one_comm.1 tendstoGtAtTop
   have hMulDistinct_2 : (isKillingDistinct D.L ℝ).map ((↑) : ℝ → ℂ) = isKillingDistinct D.L ℂ := by ext i j; simp [isKillingDistinct]
   have hKQ : (isKillingDistinct D.L ℚ).map ((↑) : ℚ → ℂ) = isKillingDistinct D.L ℂ := by ext i j; simp [isKillingDistinct]
@@ -192,15 +192,15 @@ theorem aevalMvPolynomial_2 : UltrafilterDerivationCondition_2 := by
     exact Matrix.map_one _ (by simp) (by simp)
   have hMulIdentity_20 : θᴴ * isKillingDistinct D.L ℂ = isKillingDistinct D.L ℂ * θ := by
     rw [hθ, conjTransposeApplyEq_3, ← hMulDistinct_2, ← mulIdentity_1284, ← mulIdentity_1284, htKImpl]
-  have hB0' : -(isKillingDistinct D.L ℝ * PureShimura.L.matrixInProof_21 D.L x) = constantZeroImplᵀ * constantZeroImpl := by rw [a0, hS]
-  have hB : (constantZeroImpl.map ((↑) : ℝ → ℂ))ᴴ * constantZeroImpl.map (↑) = -(isKillingDistinct D.L ℂ * θ) := by
+  have hB0' : -(isKillingDistinct D.L ℝ * PureShimura.L.matrixInProof_21 D.L x) = argumentInProof_141ᵀ * argumentInProof_141 := by rw [a0, hS]
+  have hB : (argumentInProof_141.map ((↑) : ℝ → ℂ))ᴴ * argumentInProof_141.map (↑) = -(isKillingDistinct D.L ℂ * θ) := by
     rw [conjTransposeApplyEq_3, ← mulIdentity_1284, ← hB0', hθ, ← hMulDistinct_2, ← mulIdentity_1284]
     ext i j
     simp
-  have htargetInProof : constantZeroImpl.map ((↑) : ℝ → ℂ) * intermediateFieldFrame.map (↑) = 1 := by
+  have htargetInProof : argumentInProof_141.map ((↑) : ℝ → ℂ) * intermediateFieldFrame.map (↑) = 1 := by
     rw [← mulIdentity_1284, tendstoGtAtTop]
     exact Matrix.map_one _ (by simp) (by simp)
-  have hBB' : intermediateFieldFrame.map ((↑) : ℝ → ℂ) * constantZeroImpl.map (↑) = 1 := by
+  have hBB' : intermediateFieldFrame.map ((↑) : ℝ → ℂ) * argumentInProof_141.map (↑) = 1 := by
     rw [← mulIdentity_1284, submoduleSubsetSpan]
     exact Matrix.map_one _ (by simp) (by simp)
   have hm : ∀ A : FlipCondition D.n ℚ, (W.matrixInProof_6 A).map ((↑) : ℝ → ℂ) = InvariantKernel.matrixInProof_8 A := fun A => by

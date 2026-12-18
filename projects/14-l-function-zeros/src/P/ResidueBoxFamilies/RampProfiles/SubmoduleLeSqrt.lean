@@ -104,8 +104,8 @@ theorem rationalPointLog_2 {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) {r
   have hPowEqDivLeSelf : S / 10 ^ 9 ≤ S := by linarith
   have mulLeAdd : ∀ l, RationalPointInProof (y.smul (c l)) (c l * R + δ) (c l * D + S₁ ^ 6 * Real.log S) (c l * o + δ) :=
     fun l => rationalPointSmul hr (c l) (by linarith [hcrImpl l]) hMulNonnegIdentity_15 hDS h
-  show RationalPointInProof (comapSubmodule (zMod_91 σ r q) (FamilyOperations.uniqueApplySymmApply _) (FamImpl.productSubmodules fun l : Fin (r + 1) => FamImpl.smul (c l) y)) _ _ _
-  apply rationalPointComapSubmodule
+  show RationalPointInProof (comap (zMod_91 σ r q) (FamilyOperations.uniqueApplySymmApply _) (FamImpl.pi fun l : Fin (r + 1) => FamImpl.smul (c l) y)) _ _ _
+  apply rationalPointComap
   intro X hX
   have hU := (iffCardSubmoduleIndep (E := fun l ω => X ω l)).1 hX
   choose u hu hdu using fun l => mulLeAdd l _ (hU.1 l)

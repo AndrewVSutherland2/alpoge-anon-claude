@@ -49,7 +49,7 @@ theorem depSubmodule_3 : ArithmeticConstantFamilyCondition_3 := by
   have len := (abs_le.1 (depInProof_140 dep C₀ S hε t h _ (S.leSupRightSupLeLe_2 ω γ).1 (S.leSupRightSupLeLe_2 ω γ).2)).2
   have sizeZMod := S.subLeAnalyticAt_2 ω γ
   have flat := (abs_le.1 (ProbabilityTheoryMeasureRealMonoTheory.depLeCard S (fun β => ω β.1.1) (γ - 1))).1
-  have fueterPolyaConjectureStatement := (abs_le.1 (encardBound_21 dep C₀ S hε t h)).1
+  have argumentInProof_144 := (abs_le.1 (encardBound_21 dep C₀ S hε t h)).1
   have dim := mul_le_mul_of_nonneg_right (ProbabilityTheoryMeasureRealMonoTheory.cardLeFinrank_3 S ω γ) (CompleteRankLattice.padicValRatNonneg (S.oneLeValuation t))
   have high := encardBound_2 dep C₀ S t h _ γ (γ - 1) hτ (by linarith)
   rw [subCardEq] at dim
@@ -123,15 +123,15 @@ theorem depMax : ArithmeticConstantFamilyCondition_7 := by
       |rank (S.existsAlgebraicIndepOnInjective t Z') - (rank Z' - rank (S.X.idealMvPowerSeries S.P))| ≤ C * S.P.ε * S.X.analyticAtInProof S.P := fun Z' h₁ h₂ =>
     (depInProof_140 dep _ S hS t ht Z' h₁ h₂).trans (analyticAtBound_2 S (le_max_of_le_left (le_max_right _ _)))
   have mass := (encardBound_21 dep _ S hS t ht).trans (analyticAtBound_2 S (le_max_right _ _) : _ ≤ C * S.P.ε * S.X.analyticAtInProof S.P)
-  have uniformMordellCountSharpEqRoot := relEval (f := S.existsAlgebraicIndepOnInjective t) (b := fun a => S.subDep t (b a)) (fun Z _ => S.liftInfMatrixDepEq t Z) addBound_58
+  have argumentInProof_166 := relEval (f := S.existsAlgebraicIndepOnInjective t) (b := fun a => S.subDep t (b a)) (fun Z _ => S.liftInfMatrixDepEq t Z) addBound_58
     (hx.mono fun a => encodeBound a) (hy.mono fun a => encodeBound a)
   have finrankDim_2 := analyticAtFinrank_2 S t (x.eval b) (y.eval b) mass
   have err : 0 ≤ C * S.P.ε * S.X.analyticAtInProof S.P := (abs_nonneg _).trans finrankDim_2
   have size : (1 : ℝ) ≤ subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y := by exact_mod_cast (oneBound_17 x).trans (Nat.le_add_right ..)
-  rw [S.relEqEval] at uniformMordellCountSharpEqRoot
+  rw [S.relEqEval] at argumentInProof_166
   calc _ ≤ _ := abs_sub_le _ (finrankInProof (x.eval b) (y.eval b) * rank (S.oneLeValuation t)) _
     _ ≤ 5 * (subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y) * (C * S.P.ε * S.X.analyticAtInProof S.P) + (subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y) * (C * S.P.ε * S.X.analyticAtInProof S.P) :=
-      add_le_add uniformMordellCountSharpEqRoot (finrankDim_2.trans (le_mul_of_one_le_left err size))
+      add_le_add argumentInProof_166 (finrankDim_2.trans (le_mul_of_one_le_left err size))
     _ = _ := by ring
 
 end Arithmetic.E.ConstantFamily

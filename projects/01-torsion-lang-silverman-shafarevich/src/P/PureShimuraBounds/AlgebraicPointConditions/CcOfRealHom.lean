@@ -149,7 +149,7 @@ theorem ofRealEqAlgebraMap (a : MatrixMvPolynomialCondition D.n ℤ) : (ad D.L �
 
 open PureShimuraBounds.K in
 set_option synthInstance.maxSize 9999 in
-theorem ackBound {n c κ : ℕ} (b : PureShimuraBounds.ContainsSpecialLinearImpl κ) (l : n ≤ κ) (lc : c ≤ PureShimuraBounds.A 1 κ) : ((2 + 2) ^ c + n * (n * (n * (κ * κ) * 1) *
+theorem ackBound {n c κ : ℕ} (b : PureShimuraBounds.IsLarge κ) (l : n ≤ κ) (lc : c ≤ PureShimuraBounds.A 1 κ) : ((2 + 2) ^ c + n * (n * (n * (κ * κ) * 1) *
     (n * (((1 + (n + n)) ^ (n * (n + n)) * ((n + n) * (n * (n * (n * ((n * (n * (n * (n * (2 * κ) * (n * (2 * κ))))) + 2) ^ c * 2) * κ)))) ^ 2 + 2) ^ c *
       (n * ((n * (n * (n * (n * (2 * κ) * (n * (2 * κ))))) + 2) ^ c * 2))))) + 2) ^ c ≤ PureShimuraBounds.A 9 κ := by
   have k : mulIdentity (starIdentity_4 0 (containsSpecialLinear_4 b)) κ 0 := ⟨(lt_ack_right 6 κ).le⟩

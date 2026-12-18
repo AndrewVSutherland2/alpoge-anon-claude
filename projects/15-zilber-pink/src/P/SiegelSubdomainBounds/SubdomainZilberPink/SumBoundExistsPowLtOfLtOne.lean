@@ -8,7 +8,7 @@ open Matrix PureShimura PureShimura.L
 open SymplecticEmbeddingZilberPink (UniformlyEncardCondition)
 open SymplecticEmbeddingZilberPink.B (continuousLinearMapProj_2 lowOnePoint mulIdentity_146 injectiveInProof_30 matrixIdentity_208 commuteInProof_5 commuteInProof_14 toRIdentity_6 toRIdentity_8)
 open SiegelModularVarieties (Pt matrixSymplecticGroup idealMvPowerSeries_2 ofRealIdentity toR matrixInProof_33 SubringIsHomogeneousOneData coefficientNormInProof_2 submoduleIdentityLie)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le)
+open SiegelOptimalBounds (IsLarge E Le)
 open SiegelOptimalBounds.U.IdealInjectiveCondition (φ iffMulIdentityMapMul coeffIdentityMapZero finProdFinEquivIdentity injectiveInProof_66 mulMembership_4 coeffMembershipOfRealGt e2)
 variable {D : Dt} {g m R : ℕ} (c : UniformlyEncardCondition D.L D.y₀ g m) {x y v : MatrixMvPolynomialCondition D.n ℝ} {σ : Pt g}
 

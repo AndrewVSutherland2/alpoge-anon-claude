@@ -39,7 +39,7 @@ theorem rec {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : MatrixTranslateI
     (hy : X.FamImpl s X.y) (hL : 0 < L) (hs : L + m + j ≤ s) :
     ∀ (N k : ℕ) (e : Fin N → X.K), k + N ≤ s → X.FamImpl (G^[k] s) e →
       ∀ f ∈ isUnitGtElim e, f ≠ 0 →
-      (∀ a, X.IsFormImpl m (X.y a ^ j * f)) →
+      (∀ a, X.IsRegularLogPluriform m (X.y a ^ j * f)) →
         ∃ b ∈ isUnitGtElim e, b ≠ 0 ∧ AlgOfSize (G^[s] s) X.τ b ∧ X.CharZeroIsHomogeneousCondition L m j b := by
   intro N
   induction N with

@@ -17,7 +17,7 @@ public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.InjectiveG
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -78,7 +78,7 @@ theorem distLeMatrix_2 (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {P : N
   set c := w.derivationInProof.core P
   set D := w.derivationInProof.digits P
   set F : ℝ → ℝ≥0 := aevalEqRange P f with hArgIdentity
-  have hIooIdentity : ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) = Set.Ioo 1 ((P : ℕ) : ℝ) := w.fueterPolyaConjectureStatement.1 P
+  have hIooIdentity : ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) = Set.Ioo 1 ((P : ℕ) : ℝ) := w.window_spec.1 P
   have hAlgebraMapNeZero : (0 : ℝ) < l := by linarith
   have hToNNRealEqCoeToNNReal_5 : ((l.toNNReal : ℝ≥0) : ℝ) = l := Real.coe_toNNReal _ hAlgebraMapNeZero.le
   have hIntermediateFieldIdentity_3 : ∀ μ, F μ ≤ f μ := fun μ => Set.indicator_le_self _ _ μ
@@ -246,4 +246,4 @@ theorem distLeMatrix_2 (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {P : N
     rw [sqrtLog_7]
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -99,7 +99,7 @@ theorem sumIdentity_689 (E : LocalResolutionData L) {ι : Type} [Fintype ι] (G 
     congr 1
     refine Finset.sum_congr rfl fun l _ => ?_
     rcases hEqInProof_59 i l with hg | hg <;> simp [hg]
-  simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, hvalImpl, add_smul, Finset.sum_add_distrib, one_mul,
+  simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, hvalImpl, add_smul, Finset.sum_add_distrib, one_mul,
     Finset.sum_smul, Finset.mul_sum]
   congr 1
   rw [Finset.sum_comm]

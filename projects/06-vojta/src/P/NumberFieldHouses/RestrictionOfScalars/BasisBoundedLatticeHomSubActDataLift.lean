@@ -152,7 +152,7 @@ private theorem submoduleSystemIdentity_43 {κ : Type} [Fintype κ] (U : κ → 
   simp only [Function.comp_def, st.comap, st.submoduleSystemIdentity_32, selIdentity_3]
   refine SubmoduleSystem.Sub.ext fun x => ?_
   simp only [SubmoduleSystem.Sub.infIdentity, Submodule.mem_finsetInf, Finset.mem_univ, forall_const,
-    SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.submoduleSystemIff, Function.comp_apply]
+    SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.submoduleSystemIff, Function.comp_apply]
   exact forall_comm
 
 private theorem cardEqSubmoduleSystem_2 {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ 𝔽) (U : κ → M.Sub Unit) :

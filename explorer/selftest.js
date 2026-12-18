@@ -2,7 +2,8 @@
 (async () => {
   const g = window.__alp, cv = document.getElementById('map'), log = [];
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const drawn = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));   // a flight ends at the first frame after its time: a slow frame can outlast the sleep
+  // a flight follows the time stamps of the frames, which lag after a slow frame: wait for a frame stamped after the sleep
+  const drawn = () => { const t = performance.now(); return new Promise(r => { const f = now => now >= t ? r() : requestAnimationFrame(f); requestAnimationFrame(f); }); };
   const ok = (name, cond) => log.push((cond ? 'ok   ' : 'FAIL ') + name);
   const ptr = (type, x, y, id = 1) => cv.dispatchEvent(new PointerEvent(type, {pointerId: id, clientX: cv.getBoundingClientRect().left + x, clientY: cv.getBoundingClientRect().top + y, bubbles: true, pointerType: 'mouse', buttons: type === 'pointerup' ? 0 : 1}));
   try {

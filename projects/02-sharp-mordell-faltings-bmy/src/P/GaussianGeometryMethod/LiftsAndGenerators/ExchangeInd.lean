@@ -11,7 +11,7 @@ theorem exchangeInd : HeightTransferCondition_53 := by
   intro exchange K _ W Γ E I₀ x δ ind fix cardBound
   classical
   have loc := ind.1
-  have statement_eq_proof_type : ∀ a b : subgroupEquiv, DifferentiableOnIccCondition I₀ a → DifferentiableOnIccCondition I₀ b → moveVar a E = moveVar b E → a • x = b • x := fun a b isNonarchimedeanFactorial cardFactorial e => by
+  have argumentInProof_159 : ∀ a b : subgroupEquiv, DifferentiableOnIccCondition I₀ a → DifferentiableOnIccCondition I₀ b → moveVar a E = moveVar b E → a • x = b • x := fun a b isNonarchimedeanFactorial cardFactorial e => by
     have := fix (b⁻¹ * a) (cardFactorial.fderivIdentity.mul isNonarchimedeanFactorial) ((congrArg (moveVar b⁻¹) e).trans (eIdentity b E))
     rwa [mul_smul, inv_smul_eq_iff] at this
   have matrixInProof_15 : ∀ a b : subgroupEquiv, DifferentiableOnIccCondition I₀ a → DifferentiableOnIccCondition I₀ b → Indep (moveVar a E) (pairVariables (moveVar b E) (submoduleSize I₀)) →
@@ -50,12 +50,12 @@ theorem exchangeInd : HeightTransferCondition_53 := by
         two (ResidueGeometry.ExportDependsOnTheory.locInProof_6 loc g')) fun _ => rfl)
     have hCopy : DifferentiableOnIccCondition I₀ γ := funext fun ω => congrArg (·.2) (congrFun hγ ω)
     have e₄ : γ • (g' * g) • x = (g' * g) • x := (mul_smul γ _ x).symm.trans
-      (statement_eq_proof_type _ _ (hCopy.mul (copyInProof.mul neBotIffMemIff)) (copyInProof.mul neBotIffMemIff) (funext fun ω => congrArg (·.1.1.1) (congrFun hγ ω)))
+      (argumentInProof_159 _ _ (hCopy.mul (copyInProof.mul neBotIffMemIff)) (copyInProof.mul neBotIffMemIff) (funext fun ω => congrArg (·.1.1.1) (congrFun hγ ω)))
     have e₃ : γ • g' • x = x :=
       (mul_smul γ _ x).symm.trans (fix _ (hCopy.mul copyInProof) (funext fun ω => congrArg (·.1.1.2) (congrFun hγ ω)))
     have e₂ : γ • g • x = g • x :=
-      (mul_smul γ _ x).symm.trans (statement_eq_proof_type _ _ (hCopy.mul neBotIffMemIff) neBotIffMemIff (funext fun ω => congrArg (·.1.2.1) (congrFun hγ ω)))
-    have e₁ : γ • x = g' • x := statement_eq_proof_type _ _ hCopy copyInProof (funext fun ω => congrArg (·.1.2.2) (congrFun hγ ω))
+      (mul_smul γ _ x).symm.trans (argumentInProof_159 _ _ (hCopy.mul neBotIffMemIff) neBotIffMemIff (funext fun ω => congrArg (·.1.2.1) (congrFun hγ ω)))
+    have e₁ : γ • x = g' • x := argumentInProof_159 _ _ hCopy copyInProof (funext fun ω => congrArg (·.1.2.2) (congrFun hγ ω))
     have box : ∀ (a : subgroupEquiv) (y z : W.M.F), a • (y ⊞₂ z) = a • y ⊞₂ a • z := W.subgroupEquivNatAbsEq_2
     have diag : dist (g' • x ⊞₂ g • x) (x ⊞₂ (g' * g) • x) = dist (x ⊞₂ g • x) (g' • x ⊞₂ (g' * g) • x) := by
       rw [← _root_.dist_smul γ (x ⊞₂ g • x), box, box, e₁, e₂, e₃, e₄]

@@ -39,7 +39,7 @@ theorem mvPolynomialInProof_7 (colIdentity : AlgebraicCoordinates.ElimMvPolynomi
   rintro D n R R' factorialBoundIdentity sz ⟨addBound, k, prodEqZero, wt⟩ ⟨c₁, l1, submoduleInProof_2⟩ ⟨c, lc, r, z, polynomialMvPolynomial, starIdentity_2⟩ lR hp
   have kl := detBound_2 factorialBoundIdentity sz
   have R1Impl : R ≤ R' := (powIdentity_2 le_rfl).trans lR
-  have hSupportHouseEqBy_4 : ContainsSpecialLinearImpl R' := factorialBoundIdentity.trans R1Impl
+  have hSupportHouseEqBy_4 : IsLarge R' := factorialBoundIdentity.trans R1Impl
   refine ⟨c, powIdentity_2 (lc.trans R1Impl), r, z, polynomialMvPolynomial, fun w em => ?_⟩
   obtain ⟨Δ, hΔ⟩ : ∃ Δ, Δ = (detBound D + 5) ^ c + k + (S.C D).r 3 + 3 := ⟨_, rfl⟩
   have hTransLeIdentity_11 : Δ ≤ A 11 R := hΔ.trans_le (ValInvImpTheory.ad factorialBoundIdentity (ValInvImpTheory.ad factorialBoundIdentity (ValInvImpTheory.ad factorialBoundIdentity (finrankEqSubmodule factorialBoundIdentity (ValInvImpTheory.ad factorialBoundIdentity kl (coeffEqSupport factorialBoundIdentity (by decide))) (powIdentity_2 lc)) (powIdentity_2 prodEqZero)) (powIdentity_2 addBound)) (coeffEqSupport factorialBoundIdentity (by decide)))

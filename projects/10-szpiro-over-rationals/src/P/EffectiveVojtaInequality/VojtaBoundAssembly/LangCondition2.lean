@@ -4,7 +4,7 @@ public import P.EffectiveVojtaInequality.VojtaBoundAssembly.ArithmeticEffectiveF
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.V.EffectiveForm.LangImpl
+namespace Arithmetic.V.EffectiveForm.PairHeightBounds
 open AbcStatement NumberField Height MvPolynomial Module
 
 private theorem boundedDegree {σ : Type} {P : MvPolynomial σ ℤ} {a b : ℕ} (h : Bounded a P)
@@ -93,4 +93,4 @@ theorem langCondition_10 : LangCondition_11 := by
     mul_le_mul_of_nonneg_right hB' (by linarith : (0 : ℝ) ≤ D),
     mul_nonneg hFInProof (by linarith : (0 : ℝ) ≤ D - 1)]
 
-end Arithmetic.V.EffectiveForm.LangImpl
+end Arithmetic.V.EffectiveForm.PairHeightBounds

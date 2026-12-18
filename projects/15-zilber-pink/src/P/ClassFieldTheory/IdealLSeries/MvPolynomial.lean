@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -55,4 +55,4 @@ theorem mvPolynomialEqDiscr {s : ℂ} (hs : 1 < s.re) : mvPolynomialInProof_38 h
 
 end InfinitePlaceIsDedekindDomainTheory
 
-end DeductionImpl
+end ClassFieldTheory

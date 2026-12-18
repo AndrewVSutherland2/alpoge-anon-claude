@@ -11,7 +11,7 @@ open PureShimura PureShimura.Z PureShimura.Z.subringInProof PureShimura.H PureSh
 attribute [local irreducible] finrankEqSubmodule
 variable {n k l R X a b q d : ℕ} {F : ℕ → ℕ} {D : Dt} {L : LieLattice n} {M N g g' : FlipCondition n ℝ} {y : MatrixMvPolynomialCondition n ℝ}
 theorem monotoneIterateOfIdLeAckLe (h : k ≤ l) : A k R ≤ A l R := Function.monotone_iterate_of_id_le (f := ack 6) (fun x => (lt_ack_right 6 x).le) h R
-theorem morGt_2 (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (k : ℕ) (h : k ≤ 99 := by omega) : finrankEqSubmodule^[k] R ≤ F R := (powBoundUnfold b).trans ((monotoneIterateOfIdLeAckLe (by omega)).trans (g.le R))
+theorem morGt_2 (g : submoduleCompletion F) (b : IsLarge R) (k : ℕ) (h : k ≤ 99 := by omega) : finrankEqSubmodule^[k] R ≤ F R := (powBoundUnfold b).trans ((monotoneIterateOfIdLeAckLe (by omega)).trans (g.le R))
 theorem powBoundInProof_1919 (g : submoduleCompletion F) (h : k ≤ 99) : F^[k] R ≤ casesZero F R :=
   Function.monotone_iterate_of_id_le (f := F) (fun x => (monotoneIterateOfIdLeAckLe (Nat.zero_le 9)).trans (g.le x)) h R
 theorem oneLeAbsPolynomial {K : Type} [CommRing K] {z : K} {u v : ℤ} (p : 0 < u) (h : u ≤ b) (h' : |v| ≤ b) (e : u * z = v) : IsAlgebraicSubringCondition b z := by

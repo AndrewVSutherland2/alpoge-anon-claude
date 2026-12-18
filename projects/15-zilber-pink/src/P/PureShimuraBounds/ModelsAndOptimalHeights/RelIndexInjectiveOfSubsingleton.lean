@@ -58,13 +58,13 @@ theorem pairInProof_24 {n M R R' : ℕ} {L : LieLattice n} {J Λ} (h : Pair L J 
   let ⟨r, r', Θ, θ, g, ζ, Z, a, b, c, d⟩ := h; ⟨r, r', Θ, θ, g, ζ, Z, a, mvPolynomialCastLe b l, subMembershipIffModel.1 (mvPolynomialCastLe (subMembershipIffModel.2 c) l), d⟩
 section
 variable {D : Dt} {M k r j N m c : ℕ} {θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} {𝒯 : Finset (Finset (Fin r))} {Γ : Subgroup (memPts D.n)}
-theorem triv (z : ContainsSpecialLinearImpl c) : submonoidEnd_2 D M (k * j) (fun _ (_ : Fin 1) => (Fin.elim0 : Fin 0 → ℂ)) (D.subMembership M) 0 ∧
+theorem triv (z : IsLarge c) : submonoidEnd_2 D M (k * j) (fun _ (_ : Fin 1) => (Fin.elim0 : Fin 0 → ℂ)) (D.subMembership M) 0 ∧
     matrixInProof_9 c (X (.inr none) : MvPolynomial (Fin r ⊕ Option (Fin 0)) ℂ) ∧ subringMvPolynomial_3 (X (.inr none)) D (fun _ (_ : Fin 1) => (Fin.elim0 : Fin 0 → ℂ)) θ j :=
   ⟨⟨⟨fun _ a => a.elim0, fun _ _ => ⟨1, fun _ _ _ => Subsingleton.elim _ _⟩⟩, fun _ _ => Function.injective_of_subsingleton _, le_rfl,
     fun _ h => iff_of_true h fun _ _ => Subsingleton.elim _ _, fun _ => ⟨1, one_mem _, fun _ _ => Subsingleton.elim _ _⟩⟩,
     ⟨(totalDegree_X _).trans_le (le_trans (by decide) z), fun μ => leTransPolynomial z (by rw [coeff_X']; split_ifs <;> simp)⟩,
     fun _ _ _ _ _ _ => by simp [SepSmulRightInjectiveTheory.ev], 0, fun _ _ => (norm_eq_zero.2 (Subsingleton.elim _ _)).trans_le (zero_mul _).ge⟩
-theorem addBound_254 (z : ContainsSpecialLinearImpl c) (l : r + j + m ≤ c) (l' : k ≤ c) :
+theorem addBound_254 (z : IsLarge c) (l : r + j + m ≤ c) (l' : k ≤ c) :
     ∃ n, k * (j + 1) + n ≤ A 1 c ∧ Nonempty (Fin n ≃ {p : Fin r // {p} ∈ 𝒯} × (Fin r ⊕ Fin m)) := by
   have : mulIdentity (cardGt z) r 0 := ⟨show r ≤ c by omega⟩
   have : mulIdentity (cardGt z) j 0 := ⟨show j ≤ c by omega⟩
@@ -73,7 +73,7 @@ theorem addBound_254 (z : ContainsSpecialLinearImpl c) (l : r + j + m ≤ c) (l'
   exact ⟨Fintype.card ({p : Fin r // {p} ∈ 𝒯} × (Fin r ⊕ Fin m)), containsSpecialLinearIntermediate z _, ⟨(Fintype.equivFin _).symm⟩⟩
 variable (M0 : 0 < M) (M3Impl : 3 ∣ M) (B : D.Base M θ 𝒯) (wt : mvPolynomialInProof_2.submoduleInProof_3 D M θ k)
 include M0 M3Impl B wt
-theorem starIdentity (coeffIffRange : mvPolynomialInProof_154) (re : IsOfFinAddOrderLinearIndependent) (minpolyIdentity : ContainsSpecialLinearSubMembership) (one : ∀ T ∈ 𝒯, T.card = 1) (le : D.subMembership M ≤ D.subMembership 1) (j0Impl : 0 < j) (z : ContainsSpecialLinearImpl c)
+theorem starIdentity (coeffIffRange : mvPolynomialInProof_154) (re : IsOfFinAddOrderLinearIndependent) (minpolyIdentity : ContainsSpecialLinearSubMembership) (one : ∀ T ∈ 𝒯, T.card = 1) (le : D.subMembership M ≤ D.subMembership 1) (j0Impl : 0 < j) (z : IsLarge c)
     (l : r + j + m ≤ c) (l' : k ≤ c) (valueEqZero_14 : ElimCardValuationSubringCondition c (· ∈ addSubgroupLam D.X θ)) {u : _ → Fin N → Fin m → ℂ} {q Φ} (p : matrixInProof_9 c Φ)
     (c1 : submonoidEnd_2 D M (k * j) u Γ q) (pMemIdeal : subringMvPolynomial_3 Φ D u θ j) : Pair D.L D.y₀ Γ M (A 20 (A 1 c)) := by
   obtain ⟨c2, p2, powBoundInProof⟩ := triv (D := D) (M := M) (k := k) (j := j) (θ := θ) z
@@ -95,11 +95,11 @@ theorem starIdentity (coeffIffRange : mvPolynomialInProof_154) (re : IsOfFinAddO
   obtain ⟨p, a | a⟩ := e₂ i
   exacts [rfl, a.elim0]
 theorem evalEqFderiv (jt : SubMembershipContainsSpecialLinear) (sh : SubMembershipRelIndexCondition) {F : ℕ → ℕ} {R R' : ℕ} (Q : CanonicalModels.SubgroupSubgroupOfCarrier F D R) (h : R ≤ R') (v : InvariantKernel.MatrixZModCondition D Γ R') (le : Γ ≤ D.subMembership M)
-    (i0 : Γ.relIndex (D.subMembership M) ≠ 0) (z : ContainsSpecialLinearImpl c) (l₁ : D.n ≤ c) (l₂ : r ≤ c) (l₃ : k ≤ c) (l₄ : A 1 c ≤ j) :
+    (i0 : Γ.relIndex (D.subMembership M) ≠ 0) (z : IsLarge c) (l₁ : D.n ≤ c) (l₂ : r ≤ c) (l₃ : k ≤ c) (l₄ : A 1 c ≤ j) :
     ∃ m ≤ F R' * (k * j + 1) ^ W.existsFderivContDiff D, ∃ (u : _ → Fin (Γ.relIndex (D.subMembership M)) → Fin m → ℂ), ∃ o, submonoidEnd_2 D M (k * j) u Γ o :=
   sh D M (k * j) _ Γ le M3Impl i0 (fun n f => Q.dim R' h Γ _ n f v)
     (jt D M k r θ 𝒯 M0 M3Impl B wt Γ le c _ z l₁ l₂ l₃ (l₄.trans (Nat.le_mul_of_pos_left j wt.1)))
-theorem mid (jt : SubMembershipContainsSpecialLinear) (sh : SubMembershipRelIndexCondition) (smImpl : SubmoduleAevalConditionCondition) (coeffIffRange : mvPolynomialInProof_154) (re : IsOfFinAddOrderLinearIndependent) (minpolyIdentity : ContainsSpecialLinearSubMembership) {F : ℕ → ℕ} (g : submoduleCompletion F) {R : ℕ} (b : ContainsSpecialLinearImpl R)
+theorem mid (jt : SubMembershipContainsSpecialLinear) (sh : SubMembershipRelIndexCondition) (smImpl : SubmoduleAevalConditionCondition) (coeffIffRange : mvPolynomialInProof_154) (re : IsOfFinAddOrderLinearIndependent) (minpolyIdentity : ContainsSpecialLinearSubMembership) {F : ℕ → ℕ} (g : submoduleCompletion F) {R : ℕ} (b : IsLarge R)
     (one : ∀ T ∈ 𝒯, T.card = 1) (le : ∀ a, a ∣ M → D.subMembership M ≤ D.subMembership a) (Q : CanonicalModels.SubgroupSubgroupOfCarrier F D ((monoMvPolynomial g b).mvPolynomialInProof_3 1)) (ixImpl : Index D.L D.y₀ Γ R)
     (l : M ≤ R) (l' : D.n ≤ R) (n1 : r ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 2) (n2Impl : k ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 2) (valueEqZero_14 : ElimCardValuationSubringCondition ((monoMvPolynomial g b).mvPolynomialInProof_3 9) (· ∈ addSubgroupLam D.X θ)) :
     Pair D.L D.y₀ (Γ ⊓ D.subMembership M) M ((monoMvPolynomial g b).mvPolynomialInProof_3 99) := by
@@ -137,7 +137,7 @@ theorem mid (jt : SubMembershipContainsSpecialLinear) (sh : SubMembershipRelInde
 end
 theorem evalEqZero : LamSurjectiveCondition_2 := fun jt sh smImpl coeffIffRange re minpolyIdentity F ok al n L J M s m sl M0 M3Impl l Γ ixImpl => by
   have g := ok.grImpl.1.tosubmoduleCompletion
-  have b : ContainsSpecialLinearImpl (s + 65536) := le_add_self
+  have b : IsLarge (s + 65536) := le_add_self
   have o : ∀ i, s ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 i := fun i => le_self_add.trans ((monoMvPolynomial g b).up (Nat.zero_le i))
   have subgroupZMod_6 : ∀ i, MatrixDerivationCondition L ((monoMvPolynomial g b).mvPolynomialInProof_3 i) := fun i => ⟨sl.1.trans (o i), fun a j k => (sl.2 a j k).trans (Int.ofNat_le.2 (o i))⟩
   obtain ⟨J', j1Impl, j2Impl⟩ := ok.y0Impl n L _ b (subgroupZMod_6 0) J m

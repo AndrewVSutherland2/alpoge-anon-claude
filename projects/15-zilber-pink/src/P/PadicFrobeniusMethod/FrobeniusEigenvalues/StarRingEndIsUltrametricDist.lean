@@ -2,7 +2,7 @@ import P.PadicFrobeniusMethod.FrobeniusEigenvalues.CastLePow
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.A
+namespace PureShimura.MatrixLieAlgebras.A
 open Matrix Finset Filter Topology PureShimura.SpecialPointFrobenius Polynomial IntermediateField
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction)
 
@@ -189,4 +189,4 @@ theorem matrixEqOne_11 {n : ℕ} {γ : FlipCondition n ℤ} {κ π : FlipConditi
   rw [mul_right_comm, mul_eq_right₀ (norm_ne_zero_iff.2 mvPolynomialInProof), mul_self_eq_one_iff] at this
   exact this.resolve_right (neg_one_lt_zero.trans_le (norm_nonneg _)).ne'
 
-end PureShimura.BinaryPolynomialImpl.A
+end PureShimura.MatrixLieAlgebras.A

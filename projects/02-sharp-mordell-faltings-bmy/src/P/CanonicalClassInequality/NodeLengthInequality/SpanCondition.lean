@@ -215,7 +215,7 @@ theorem spanCondition : SpanCondition_8 := by
     refine Valuation.map_sum_le _ fun j _ => ?_
     have e : lam β j - f j = (lam (S.topInProof β) j - f j) - (if (β ∈ P ∨ S.topInProof β ∈ P) ∧ j = io β then
         M.gen E.X β / (M.par β * M.par (S.topInProof β)) else 0) := by
-      rw [hF.jumpImpl β j]
+      rw [hF.lam_jump β j]
       ring
     rw [e, sub_div, mul_sub]
     refine Valuation.map_sub_le _ (htermImpl _ j _ (by rw [← topIdentity_68 hM]; exact hF.isOpenMemTarget (S.topInProof β) j)) ?_

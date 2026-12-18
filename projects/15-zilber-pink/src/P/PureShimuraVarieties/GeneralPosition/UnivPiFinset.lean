@@ -20,7 +20,7 @@ theorem cenIff_2 (h : y ∈ D.X) {a : MatrixMvPolynomialCondition D.n ℚ} : a �
   have l : D.subDep y ≤ LinearMap.ker (ad D.L ℚ a).mulVecLin := sInf_le ⟨s, m⟩
   rw [mulVecDotProductEq, show ad D.L ℚ a *ᵥ x = 0 from l hx, neg_zero]
 
-theorem ltOfLeOfNeSubAddCancel (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : PrimesIntegralIdentityCondition := by
+theorem ltOfLeOfNeSubAddCancel (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : PrimesIntegralIdentityCondition := by
   refine fun D => ⟨fun U t y x tiImpl le ne hx p => lt_of_le_of_ne (sInf_le ⟨(subDep_2 tiImpl.1.1).2.1, ?_⟩) fun e => ne ?_,
     fun y hy => ⟨?_, fun N ⟨U, a, b, d⟩ => ⟨fun γ hγ => ?_, U, a, ?_, d⟩⟩⟩
   · exact sub_add_cancel x y ▸ add_mem (submoduleIff_2.2 le hx.2) (subDep_2 tiImpl.1.1).2.2

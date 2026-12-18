@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.AbcOverRationals.RationalAbcTheorem
 import P.DiophantineApplications.SuperellipticHeights.LogBound
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 
 namespace Arithmetic.SubTranscendentalCondition.AddSubmonoidTendstoCondition
 
@@ -8,11 +8,11 @@ open AbcStatement NumberField Module IntermediateField IsDedekindDomain
 
 variable {F : Type} [Field F] [NumberField F]
 
-theorem affineHeightIdentity_15 (x : F) : IsogenyEstimates.affineHeightImpl x = ht x := by
+theorem affineHeightIdentity_15 (x : F) : IsogenyEstimates.absoluteLogHeight x = ht x := by
   have hx : IsIntegral ℚ x := Algebra.IsIntegral.isIntegral x
   have h := Corollaries.algebraMapIdentity_10 (L := F) (AdjoinSimple.gen ℚ x)
   rw [AdjoinSimple.algebraMap_gen] at h
-  rw [h, IsogenyEstimates.affineHeightImpl, absLogHeight₁, absMulHeight₁, dite_eq_left hx, Real.log_rpow (Height.mulHeight₁_pos _), ht,
+  rw [h, IsogenyEstimates.absoluteLogHeight, absLogHeight₁, absMulHeight₁, dite_eq_left hx, Real.log_rpow (Height.mulHeight₁_pos _), ht,
     Height.logHeight₁_eq_log_mulHeight₁, div_eq_inv_mul]
 
 theorem logFinrankEqLogarithmicRadical (x : F) : IsogenyEstimates.logFinrank_8 F x = logarithmicRadical x := by
@@ -31,7 +31,7 @@ def arithmeticInProof_91 (D : ℕ) : ℕ := 2 ^ 2 ^ (5000 * 2 ^ D)
 theorem leSelfPowTwoPowPosLe (D : ℕ) : 2 ≤ arithmeticInProof_91 D := Nat.le_self_pow (Nat.two_pow_pos _).ne' 2
 
 theorem affineHeightLeFinrank {D : ℕ} (hF : finrank ℚ F ≤ D) (t : F) (h0 : t ≠ 0) (h1 : t ≠ 1) :
-    IsogenyEstimates.affineHeightImpl t ≤ arithmeticInProof_91 D * (finrank ℚ F : ℝ) ^ 1 * (1 + IsogenyEstimates.logFinrank_8 F t + IsogenyEstimates.logNumberField_2 F) := by
+    IsogenyEstimates.absoluteLogHeight t ≤ arithmeticInProof_91 D * (finrank ℚ F : ℝ) ^ 1 * (1 + IsogenyEstimates.logFinrank_8 F t + IsogenyEstimates.logNumberField_2 F) := by
   have h : RelativeInequalityAt (finrank ℚ F) (1 / (((0 : ℕ) : ℝ) + 1)) (2 ^ 2 ^ (2500 * 2 ^ finrank ℚ F * (0 + 2)) : ℕ) :=
     Arithmetic.explicitRelativeAbc _ 0
   have hle : 2 ^ 2 ^ (2500 * 2 ^ finrank ℚ F * (0 + 2)) ≤ arithmeticInProof_91 D := by

@@ -31,12 +31,12 @@ variable {M N : SubmoduleSystem.{u} R}
 def detEqFromCols (Y : J → M.Sub ι) : M.Sub (ι × Unit × J) := (Sub.pi Y).comap (selImpl R fun p : ι × J => (p.1, (), p.2))
 
 theorem iffIffSubSub {Y : J → M.Sub ι} {x} : x ∈ (detEqFromCols Y).1 ↔ ∀ j, (fun i => x (i, (), j)) ∈ (Y j).1 :=
-  comapSubmoduleIff_2.trans submoduleSystemIff
+  comapIff_2.trans submoduleSystemIff
 
 theorem monotoneSubLe {Y Z : J → M.Sub ι} (h : ∀ j, Y j ≤ Z j) : detEqFromCols Y ≤ detEqFromCols Z := monotoneSetoid _ (subBound_5 h)
 
 theorem subGt_2 (Y Z : J → M.Sub ι) : detEqFromCols (fun j => Y j ⊓ Z j) = detEqFromCols Y ⊓ detEqFromCols Z := by
-  rw [detEqFromCols, subIdentity_8, Sub.comapSubmoduleIdentity_3, detEqFromCols, detEqFromCols]
+  rw [detEqFromCols, subIdentity_8, Sub.comapIdentity_3, detEqFromCols, detEqFromCols]
 
 theorem leAntisymmSupLeGt (Y Z : J → M.Sub ι) : detEqFromCols (fun j => Y j ⊔ Z j) = detEqFromCols Y ⊔ detEqFromCols Z := by
   refine le_antisymm (fun x hx => ?_) (sup_le (monotoneSubLe fun _ => le_sup_left) (monotoneSubLe fun _ => le_sup_right))
@@ -49,7 +49,7 @@ theorem subIdentity_29 (U : J → M.Sub Unit) : (Sub.pi U).mvPolynomialIffEval �
     simp only [subIff_7, iffIffSubSub, aevalMemSubmodule_3]
     exact (forall_congr' fun _ => Sub.submoduleSystemIff).trans forall_comm
 
-theorem comapSubmoduleIdentity_29 (t : Matrix κ ι R) (Y : J → M.Sub κ) : detEqFromCols (fun j => (Y j).comap t) =
+theorem comapIdentity_29 (t : Matrix κ ι R) (Y : J → M.Sub κ) : detEqFromCols (fun j => (Y j).comap t) =
     (detEqFromCols Y).comap (supportLeCard (Unit × J) t) :=
   aEqB fun x => by simp only [iffIffSubSub, Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_65]
 
@@ -67,11 +67,11 @@ theorem appIdentity_21 (φ : M.Hom N) (Y : J → M.Sub ι) : φ.app _ (detEqFrom
 
 def transitionMapImpl (X : M.Sub (ι × Unit)) : M.Sub ι := X.comap (selImpl R Prod.fst)
 
-theorem transitionMapIff {X : M.Sub (ι × Unit)} {x} : x ∈ (transitionMapImpl X).1 ↔ (fun p : ι × Unit => x p.1) ∈ X.1 := comapSubmoduleIff_2
+theorem transitionMapIff {X : M.Sub (ι × Unit)} {x} : x ∈ (transitionMapImpl X).1 ↔ (fun p : ι × Unit => x p.1) ∈ X.1 := comapIff_2
 
 theorem transitionMapBound {X Y : M.Sub (ι × Unit)} (h : X ≤ Y) : transitionMapImpl X ≤ transitionMapImpl Y := monotoneSetoid _ h
 
-theorem transitionMapIdentity_2 (X Y : M.Sub (ι × Unit)) : transitionMapImpl (X ⊓ Y) = transitionMapImpl X ⊓ transitionMapImpl Y := Sub.comapSubmoduleIdentity_3 _ X Y
+theorem transitionMapIdentity_2 (X Y : M.Sub (ι × Unit)) : transitionMapImpl (X ⊓ Y) = transitionMapImpl X ⊓ transitionMapImpl Y := Sub.comapIdentity_3 _ X Y
 
 theorem transitionMapIdentity_3 (X Y : M.Sub (ι × Unit)) : transitionMapImpl (X ⊔ Y) = transitionMapImpl X ⊔ transitionMapImpl Y := by
   refine le_antisymm (fun x hx => ?_) (sup_le (transitionMapBound le_sup_left) (transitionMapBound le_sup_right))
@@ -83,7 +83,7 @@ theorem transitionMapIdentity_5 (U : M.Sub Unit) : transitionMapImpl (U.mvPolyno
   aEqB fun x => by simp only [transitionMapIff, subIff_7, aevalMemSubmodule_3]
 
 theorem transitionMapEqS (S : M.Sub ι) : transitionMapImpl (S.comap (selImpl R fun i => (i, ()))) = S :=
-  aEqB fun _ => transitionMapIff.trans comapSubmoduleIff_2
+  aEqB fun _ => transitionMapIff.trans comapIff_2
 
 theorem transitionMapIdentity_4 (t : Matrix κ ι R) (X : M.Sub (κ × Unit)) :
     transitionMapImpl (X.comap (supportLeCard Unit t)) = (transitionMapImpl X).comap t :=
@@ -105,9 +105,9 @@ open FiniteMassSubmoduleSystem
 variable {M : FiniteMassSubmoduleSystem.{u} R}
 
 theorem equivRefl_6 (Y : J → M.Sub ι) : rank (M := M) (detEqFromCols Y) = ∑ j, rank (Y j) :=
-  (comapSubmoduleSel ((Equiv.refl ι).prodCongr (Equiv.punitProd J).symm) _).trans (submoduleSystemEqSum Y)
+  (comapSel ((Equiv.refl ι).prodCongr (Equiv.punitProd J).symm) _).trans (submoduleSystemEqSum Y)
 
-theorem tendstoBound_4 (X : M.Sub (ι × Unit)) : rank (M := M) (transitionMapImpl X) = rank X := comapSubmoduleSel (Equiv.prodPUnit ι) X
+theorem tendstoBound_4 (X : M.Sub (ι × Unit)) : rank (M := M) (transitionMapImpl X) = rank X := comapSel (Equiv.prodPUnit ι) X
 
 variable {A B : M.Sub κ} {hBA : B ≤ A} {h : M.rel A B ≠ ∞}
 theorem liftBound_5 (S : (M.toCompleteMeasuredSubmoduleSystem.sNeMass A B hBA h).Sub ι) : B.mvPolynomialIffEval ι ≤ CompleteMeasuredSubmoduleSystem.lift S :=

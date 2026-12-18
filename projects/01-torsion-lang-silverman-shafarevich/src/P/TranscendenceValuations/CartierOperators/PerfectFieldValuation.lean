@@ -55,7 +55,7 @@ structure SubringLamCondition (k : Type) [Field k] [Algebra k Ω] [Algebra k Y] 
   bas : LinearIndependent Y S.m ∧ span Y (Set.range S.m) = ⊤ ∧ ∀ l, S.m l ∈ S.V ^ ν.d
   int : S.V ^ (ν.c + 1) ≤ S.P * S.V ^ ν.c ∧ ∀ j ≤ ν.c, ∀ g ∈ S.V ^ j, algebraMap Y R (Algebra.trace Y R g) ∈ S.P ^ j
   mNePolynomial : S.lam ≠ 0 ∧ S.τ ≠ 0 ∧ S.submoduleInProof_109 ≤ S.V ^ ν.δ ∧ S.V ^ (ν.c + ν.δ) ≤ S.submoduleInProof_109 * S.V ^ ν.c
-structure FullImpl (a n e : ℕ) : Prop where
+structure StableWithDenominator (a n e : ℕ) : Prop where
   le : ν.κ + 1 ≤ a
   adjoinLeSubmodule : ∀ j ≤ ν.c, (S.V ^ ((a + j) * ν.δ - a) * S.E n a).map (S.T (a + j)) ≤ S.V ^ j * S.E n a
   del : ∃ Δ ∈ S.V ^ e, Δ ≠ 0 ∧ ∀ g ∈ S.E n a, Δ * g ∈ S.V ^ (e + a - (ν.κ + 1))
@@ -68,12 +68,12 @@ end mvPowerSeries_3
 def DerivationSubringCondition (ν : matrixInProof_2) (k : Type) [Field k] (P : ∀ {Ω Y R : Type} [Field Ω] [Field Y] [Field R] [Algebra Ω R] [Algebra Ω Y] [Algebra Y R]
     [Algebra k Ω], mvPowerSeries_3 ν Ω Y R → Prop) : Prop := ∀ (Ω Y R : Type) [Field Ω] [Field Y] [Field R] [Algebra Ω R] [Algebra Ω Y] [Algebra Y R]
   [Algebra k Ω] [Algebra k Y] [Algebra k R] (S : mvPowerSeries_3 ν Ω Y R), S.SubringLamCondition k → P S
-def MvPolynomialEvalCondition_4 : Prop := ∀ ν, DerivationSubringCondition ν ℚ fun S => ∃ a n e, S.FullImpl a n e ∧ S.FullImpl (a + 1) n e ∧ S.E n (a + 1) = S.V * S.E n a
+def MvPolynomialEvalCondition_4 : Prop := ∀ ν, DerivationSubringCondition ν ℚ fun S => ∃ a n e, S.StableWithDenominator a n e ∧ S.StableWithDenominator (a + 1) n e ∧ S.E n (a + 1) = S.V * S.E n a
 def RationalPointInProof {ν : matrixInProof_2} {Ω Y R : Type} [Field Ω] [Field Y] [Field R] [Algebra Ω R] [Algebra Ω Y] [Algebra Y R] (S : mvPowerSeries_3 ν Ω Y R) (p a n : ℕ) :
     Prop := ∀ C, GenLinMonPerfectFieldData p S.z C → (∀ g ∈ S.V ^ (a * p - (ν.κ + 1)), C g ∈ S.E n a) ∧ ∀ h ∈ S.E n a,
   ∃ g ∈ S.V ^ (a * p - (ν.κ + 1)), ∀ c : Ω, C (c • g) = C (c • ∏ i, algebraMap Y R (S.y i) ^ (p - 1)) * h
 def MvPolynomialAnalyticOnNhdCondition : Prop := ∀ ν a n e, ∀ᶠ p in atTop, p.Prime → ∀ (k : Type) [Field k] [CharP k p] [PerfectField k],
-  DerivationSubringCondition ν k fun S => S.FullImpl a n e → RationalPointInProof S p a n
+  DerivationSubringCondition ν k fun S => S.StableWithDenominator a n e → RationalPointInProof S p a n
 def ValuationConditionSubCondition : Prop := ∀ ν (p a n : ℕ), p.Prime → ∀ (k : Type) [Field k] [CharP k p] [PerfectField k], DerivationSubringCondition ν k fun {Ω _ R _ _ _ _ _ _ _} S =>
   RationalPointInProof S p a n → ∀ (L : Type) [Field L] [Algebra Ω L] [Algebra k L] [IsScalarTower k Ω L] m (ι : Fin m → R →ₐ[Ω] L) l (X : Fin l → R)
     (s c j r : ℕ) C, GenLinMonPerfectFieldData p (S.Z ι) C → span Ω (Set.range X) * S.V ^ c = S.V ^ (s + c) → p = s * j + r → c + ν.κ + 1 ≤ a * r →
@@ -123,9 +123,9 @@ def ProConditionFiniteDimensional : Prop := ProCondition fun W K K' _ _ _ _ _ =>
   ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (z : σ → K) D, frameInProof (k := ℚ) z D → ∀ᶠ p in filterInProof, ∀ [subringMvPolynomial_3 (W ℚ p) (W K p)],
     ∃ D', frameInProof (k := ValuationSubringOverCondition (W ℚ p)) (submoduleInProof_2 (W K p) ∘ z) D' ∧ ∀ i, ∀ a ∈ W K p, D i a ∈ W K p ∧ D' i (submoduleInProof_2 _ a) = submoduleInProof_2 _ (D i a)
 def FullCondition_2 : Prop := ∀ W, KillingFormToSubmoduleCondition W → ∀ ν a n e (Ω Y R : Type) [Field Ω] [Field Y] [Field R] [subringPadicAlgCl Ω] [subringPadicAlgCl Y] [subringPadicAlgCl R] [Algebra Ω R] [Algebra Ω Y]
-  [Algebra Y R] (S : mvPowerSeries_3 ν Ω Y R), S.SubringLamCondition ℚ → S.FullImpl a n e → ∀ᶠ p in filterInProof, ∀ [subringMvPolynomial_3 (W Ω p) (W R p)] [subringMvPolynomial_3 (W Ω p) (W Y p)] [subringMvPolynomial_3 (W Y p) (W R p)]
+  [Algebra Y R] (S : mvPowerSeries_3 ν Ω Y R), S.SubringLamCondition ℚ → S.StableWithDenominator a n e → ∀ᶠ p in filterInProof, ∀ [subringMvPolynomial_3 (W Ω p) (W R p)] [subringMvPolynomial_3 (W Ω p) (W Y p)] [subringMvPolynomial_3 (W Y p) (W R p)]
     [subringMvPolynomial_3 (W ℚ p) (W Ω p)] [subringMvPolynomial_3 (W ℚ p) (W Y p)] [subringMvPolynomial_3 (W ℚ p) (W R p)], ∃ S' : mvPowerSeries_3 ν (ValuationSubringOverCondition (W Ω p)) (ValuationSubringOverCondition (W Y p)) (ValuationSubringOverCondition (W R p)),
-      S'.SubringLamCondition (ValuationSubringOverCondition (W ℚ p)) ∧ S'.FullImpl a n e ∧ S'.t = submoduleInProof_2 _ ∘ S.t ∧ S'.y = submoduleInProof_2 _ ∘ S.y ∧ S'.x = submoduleInProof_2 _ ∘ S.x ∧ S'.E n a = grpOver _ _ (S.E n a)
+      S'.SubringLamCondition (ValuationSubringOverCondition (W ℚ p)) ∧ S'.StableWithDenominator a n e ∧ S'.t = submoduleInProof_2 _ ∘ S.t ∧ S'.y = submoduleInProof_2 _ ∘ S.y ∧ S'.x = submoduleInProof_2 _ ∘ S.x ∧ S'.E n a = grpOver _ _ (S.E n a)
 
 section
 variable {L σ : Type} [Field L] [subringPadicAlgCl L] [Fintype σ] [DecidableEq σ]
@@ -148,7 +148,7 @@ def SubringContainsSpecialLinear : Prop := SubmoduleCharZeroCondition fun {L _ _
 def FrameValuationCondition : Prop := ∀ (L σ : Type) [Field L] [CharZero L] [Fintype σ] [DecidableEq σ] O (u z : σ → L) i D, frameInProof (k := ℚ) u D → Dv O u i →
   O.valuation (arithmeticEqMvPolynomial D z * u i) ≤ ∏ j, O.valuation (z j) ∧ ((∀ j, z j ∈ O) → O.valuation (arithmeticEqMvPolynomial D z * u i) < 1)
 def FullCondition_3 : Prop := ∀ ν a n e (Ω Y R : Type) [Field Ω] [Field Y] [Field R] [subringPadicAlgCl Ω] [subringPadicAlgCl Y] [subringPadicAlgCl R] [Algebra Ω R] [Algebra Ω Y] [Algebra Y R]
-  (S : mvPowerSeries_3 ν Ω Y R), S.SubringLamCondition ℚ → S.FullImpl a n e → ∀ (L : Type) [Field L] [subringPadicAlgCl L] [Algebra Ω L] m (ι : Fin m → R →ₐ[Ω] L) l (X : Fin l → R) (s c l' : ℕ)
+  (S : mvPowerSeries_3 ν Ω Y R), S.SubringLamCondition ℚ → S.StableWithDenominator a n e → ∀ (L : Type) [Field L] [subringPadicAlgCl L] [Algebra Ω L] m (ι : Fin m → R →ₐ[Ω] L) l (X : Fin l → R) (s c l' : ℕ)
   (b : Fin l' → Ω), (∃ D, frameInProof (k := ℚ) (S.Z ι) D) → 0 < s → span Ω (Set.range X) * S.V ^ c = S.V ^ (s + c) → Set.range S.t ⊆ Set.range b →
   (∀ O : ValuationSubring R, Over ℚ O → (∀ j, algebraMap Ω R (b j) ∈ O) → valueGroupInProof O S.x ^ s ≤ valueGroupInProof O X) →
   ∃ M : Set L, span Ω M = ∏ i, (S.E n a).map (ι i).toLinearMap ∧ ∀ g ∈ M, ∀ O u i D, frameInProof (k := ℚ) u D → Dv O u i →

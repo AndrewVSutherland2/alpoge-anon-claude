@@ -41,9 +41,9 @@ theorem matrixRenameGt (p : 1 ≤ R) (h : ElimCardValuationSubringCondition F R 
     obtain ⟨n, rfl, -⟩ := coeff_rename_ne_zero j P m z
     exact (coeff_rename_mapDomain j i P n).symm ▸ u.2 n⟩
   simpa only [ev, eval_rename, c] using e _ _ (r P u) (r Q v)
-theorem impContainsSpecialLinearGt (coeffEqSign : SubringEqvCondition (BoundedComplexity.intermediateFieldInProof_43 F)) (b : ContainsSpecialLinearImpl R) (p : contDiffAtEqFderiv F α ≤ R) (q : contDiffAtEqFderiv F β ≤ R) {S : α × β → Prop} (h : ElimCardValuationSubringCondition F R S) :
+theorem impContainsSpecialLinearGt (coeffEqSign : SubringEqvCondition (BoundedComplexity.intermediateFieldInProof_43 F)) (b : IsLarge R) (p : contDiffAtEqFderiv F α ≤ R) (q : contDiffAtEqFderiv F β ≤ R) {S : α × β → Prop} (h : ElimCardValuationSubringCondition F R S) :
     ElimCardValuationSubringCondition F (A 1 R) fun a => ∃ b, S (a, b) := fun w a w' a' e ⟨x, u⟩ => (coeffEqSign α β R b p q w a w' a' e x).imp fun _ v => h _ _ _ _ v u
-theorem elimCardSumGt (coeffEqSign : SubringEqvCondition (BoundedComplexity.intermediateFieldInProof_43 F)) (b : ContainsSpecialLinearImpl R) (p : contDiffAtEqFderiv F α ≤ R) (q : contDiffAtEqFderiv F β ≤ R) {S : α × β → Prop} (h : ElimCardValuationSubringCondition F R S) :
+theorem elimCardSumGt (coeffEqSign : SubringEqvCondition (BoundedComplexity.intermediateFieldInProof_43 F)) (b : IsLarge R) (p : contDiffAtEqFderiv F α ≤ R) (q : contDiffAtEqFderiv F β ≤ R) {S : α × β → Prop} (h : ElimCardValuationSubringCondition F R S) :
     ElimCardValuationSubringCondition F (A 1 R) fun a => ∀ b, S (a, b) := fun w a w' a' e u x => (coeffEqSign α β R b p q w' a' w a (fun P Q p q => (e P Q p q).symm) x).elim
   fun y v => h _ _ _ _ (fun P Q p q => (v P Q p q).symm) (u y)
 theorem addIdentity_415 : contDiffAtEqFderiv F (α × β) = contDiffAtEqFderiv F α + contDiffAtEqFderiv F β := Fintype.card_sum
@@ -66,7 +66,7 @@ theorem aevalEqZero_48 (c : Fintype.card (σ → Fin (d + 1)) ≤ R) (t : 1 + Fi
             map_one, one_mul, one_mul]
           exact congrArg₂ (· * ·) ((Finsupp.prod_single_index (by exact pow_zero _)).trans (pow_one _))
             (Finsupp.prod_mapDomain_index (fun _ => pow_zero _) fun _ _ _ => pow_add _ _ _)).trans (map_sum (aeval x.2) _ _).symm)) fun _ => map_zero _
-theorem small [IsAlgClosed F] (coeffEqSign : SubringEqvCondition (BoundedComplexity.intermediateFieldInProof_43 F)) (wt : SubringCountableCondition (BoundedComplexity.intermediateFieldInProof_43 F)) (b : ContainsSpecialLinearImpl R) {S : α × (σ → F) → Prop} (h : ElimCardValuationSubringCondition F R S) (s : Fintype.card σ ≤ R)
+theorem small [IsAlgClosed F] (coeffEqSign : SubringEqvCondition (BoundedComplexity.intermediateFieldInProof_43 F)) (wt : SubringCountableCondition (BoundedComplexity.intermediateFieldInProof_43 F)) (b : IsLarge R) {S : α × (σ → F) → Prop} (h : ElimCardValuationSubringCondition F R S) (s : Fintype.card σ ≤ R)
     (c : contDiffAtEqFderiv F α + Fintype.card (σ → Fin (d + 1)) + Fintype.card (σ → Fin (d + 1)) ≤ R) (t : 1 + Fintype.card σ * d ≤ R) {a : α}
     (g : (σ → Fin (d + 1)) → F) {i Z v} {U : Set ((σ → Fin (d + 1)) → F)}
     (e : ∀ v, mNePolynomial d g * mNePolynomial d v ∈ vanishingIdeal F {x | S (a, x)} ↔ v ∈ U) (u : AnalyticOnNhdBallMapsToKroneckerData U i Z v ∧ ∀ c', AnalyticOnNhdBallMapsToKroneckerData U i Z c' → c' = v) :
@@ -97,18 +97,18 @@ theorem small [IsAlgClosed F] (coeffEqSign : SubringEqvCondition (BoundedComplex
     (((Ideal.finite_minimalPrimes_of_isNoetherianRing _ (vanishingIdeal F {x | S (a, x)})).finite_subsets.countable.biUnion
       (t := fun 𝒮 _ => {v | AnalyticOnNhdBallMapsToKroneckerData {v | mNePolynomial d v ∈ sInf 𝒮} i Z v ∧ ∀ c', AnalyticOnNhdBallMapsToKroneckerData {v | mNePolynomial d v ∈ sInf 𝒮} i Z c' → ∀ j, c' j = v j}) fun _ _ =>
         Set.Subsingleton.countable fun x p y q => funext (q.2 x p.1)).mono fun v ⟨g, w⟩ => mem_biUnion (sep_subset _ (mNePolynomial d g ∉ ·)) (by
-          simp only [scalarColumnImage] at w; exact w))).1
+          simp only [mul_mem_vanishingIdeal_iff] at w; exact w))).1
   rw [addIdentity_45] at r
   exact r
 def subringInProof_27 (R : ℕ) (x : F) : Prop := ∃ P : MvPolynomial (LstSubgroupCondition.ι F (Unit × F)) F, matrixInProof_9 R P ∧ ev ((), x) P = 0 ∧ ∃ t : F, ev ((), t) P ≠ 0
-theorem sMemEval [IsAlgClosed F] [CharZero F] (b : ContainsSpecialLinearImpl R) (s : Fintype.card σ ≤ R) {S : Set (σ → F)} {𝓕 : Finset (MvPolynomial σ F)}
+theorem sMemEval [IsAlgClosed F] [CharZero F] (b : IsLarge R) (s : Fintype.card σ ≤ R) {S : Set (σ → F)} {𝓕 : Finset (MvPolynomial σ F)}
     (p1 : ∀ x ∈ S, ∀ x', (∀ f ∈ 𝓕, aeval x f = 0 ↔ aeval x' f = 0) → x' ∈ S) (p2 : ∀ f ∈ 𝓕, f.totalDegree ≤ R) (p3Impl : 𝓕.card ≤ R) :
     (vanishingIdeal F S).minimalPrimes.ncard ≤ A 4 R ∧ ∀ q ∈ insert (vanishingIdeal F S) (vanishingIdeal F S).minimalPrimes, q = idealMvPolynomial_2 q (A 4 R) ∧
       (SubringEqvCondition (BoundedComplexity.intermediateFieldInProof_43 F) → SubringCountableCondition (BoundedComplexity.intermediateFieldInProof_43 F) → ElimCardValuationSubringCondition F R (fun t : Unit × (σ → F) => t.2 ∈ S) →
         q ≤ Ideal.span {f ∈ q | f.totalDegree ≤ A 8 R ∧ ∀ m, f.coeff m = 0 ∨ subringInProof_27 (A 8 R) (f.coeff m)}) := by
   have K : ∀ x, R ≤ x → ContDiffPosOutBoundedContinuousData F x (ack 6 x) := fun x l σ μ ν _ _ M p q r => (PureShimuraBounds.expSym_6.wIdentity_2 F σ μ ν x M (b.trans l) p q r).1
   have c : contDiffAtEqFderiv F Unit ≤ R := (Fintype.card_eq_zero_iff.2 (inferInstanceAs (IsEmpty Empty))).trans_le (Nat.zero_le R)
-  unfold ContainsSpecialLinearImpl at b
+  unfold IsLarge at b
   obtain ⟨Y, hY⟩ : ∃ Y, Y = ack 6 (E 5 R) := ⟨_, rfl⟩
   obtain ⟨B, hB⟩ : ∃ B, B = ack 6 (E 8 Y) := ⟨_, rfl⟩
   have y0Impl : E 5 R ≤ Y := hY ▸ (lt_ack_right 6 _).le

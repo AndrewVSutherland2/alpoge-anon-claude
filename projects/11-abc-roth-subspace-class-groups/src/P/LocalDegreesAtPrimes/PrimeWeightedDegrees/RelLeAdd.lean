@@ -32,7 +32,7 @@ theorem addLeEvalDistinct {A : ArithmeticGaussianGeometry} {k : ℕ} (E : Suppor
   rw [rationalImage, IsCoprimePadicValIntTheory.castRingHomEq_2, ← hg]
   have back : E.sections (j + 1) =
       ((E.sections (j + 1)).comap (symPowMatrix g (j + 1))).map (symPowMatrix g (j + 1)) := by
-    rw [comapSubmoduleIdentity (Matrix.mul_nonsing_inv _ unit) (Matrix.nonsing_inv_mul _ unit),
+    rw [comapIdentity (Matrix.mul_nonsing_inv _ unit) (Matrix.nonsing_inv_mul _ unit),
       comapEqV, Matrix.mul_nonsing_inv _ unit, comapIffValuation_4]
   refine back.le.trans (monoIdentity _ ((low.trans supportMemIdeal).trans (subTopUniqueLe fun i => L2Filtration.anti _ ?_)))
   have : (0 : ℝ) ≤ (i : ℕ) := Nat.cast_nonneg _

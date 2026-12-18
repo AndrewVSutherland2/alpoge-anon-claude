@@ -1,6 +1,6 @@
 import P.EffectiveAbelianVarieties.TraceHeightBounds.InstGenElimConditionLinearIndependentFintypeCardLeHAddNatOfNat
 
-namespace ExplicitAbelianVarieties.ClosedImpl
+namespace ExplicitAbelianVarieties.IterateBounds
 
 open BotLtDvdMulTheory QExpansionSystems RealInnerProductSpaceRealInnerSmulTheory StarRingStarSubalgebraTheory
 
@@ -35,7 +35,7 @@ instance : GenElimCondition H s (rangeBound_4 E C x y z) (max i (max j k) + 57) 
   intro _ _ _
   unfold rangeBound_4 boundInProof_2
   have : GenElimCondition H t (denseComputable x y z) _ := inferInstance
-  have (q) (k : BelowInProof H t q) := GenElimCondition.valueImpl (H := H) (s := t) (x := k.val) (y := denseInProof_8 x y (denseComputable x y z))
+  have (q) (k : BelowInProof H t q) := GenElimCondition.ofIterateClass (H := H) (s := t) (x := k.val) (y := denseInProof_8 x y (denseComputable x y z))
     (C := fun k => IsLeftHeightTheory.bound (E k))
   exact .lamInProof_2 inferInstance (by decide)
 
@@ -92,4 +92,4 @@ theorem torsionBoundLeJump (g : ValuationCondition H) (a d : ℕ) : torsionBound
   have := o.lamInProof_2 l
   simpa only [max_self] using descendedBlowupDataMax (H := H) (e := e) (C := C) (s := a + d) (x := G) (y := p.1) (z := p.2)
 
-end ExplicitAbelianVarieties.ClosedImpl
+end ExplicitAbelianVarieties.IterateBounds

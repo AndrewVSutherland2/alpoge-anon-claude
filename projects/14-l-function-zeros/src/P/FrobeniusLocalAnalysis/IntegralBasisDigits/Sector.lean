@@ -86,7 +86,7 @@ theorem relBound_49 (Z : DepSubalgebraEndDegreeDepData B ι R) {y y' : M.F} (hy 
     nlinarith
   linarith
 
-theorem sectorImpl {𝔏 : Type} [CompleteRankLattice 𝔏] (v : GeometryPlace 𝔏) {y z : L2Filtration 𝔏} (hy : y.firstMoment = 0) (hz : z.firstMoment = 0)
+theorem b_add_sub_le_b_box {𝔏 : Type} [CompleteRankLattice 𝔏] (v : GeometryPlace 𝔏) {y z : L2Filtration 𝔏} (hy : y.firstMoment = 0) (hz : z.firstMoment = 0)
     (n : v.T.toLatticeSystem.X) (hn : v.integralIdentity n = 0) {t : ℝ≥0} (ht : 0 < t) :
     v.b y n + v.b z n - dist n L2Point.o ^ 2 / (2 * t) -
         (ZeroFreeHalfPlane.polynomialMvPolynomial_2 v ((2 * t) • y) ((2 * t) • z) + ZeroFreeHalfPlane.polynomialMvPolynomial_2 v ((2 * t) • z) ((2 * t) • y)) / (4 * t) -

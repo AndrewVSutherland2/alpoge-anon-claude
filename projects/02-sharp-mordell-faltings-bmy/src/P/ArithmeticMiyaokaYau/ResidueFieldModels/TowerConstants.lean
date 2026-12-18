@@ -11,7 +11,7 @@ open scoped Classical TensorProduct
 set_option linter.unusedVariables false
 
 structure CMFieldPropertiesCentreSmoothCurve : Prop where
-  uniformMordellCountSharpEqRoot : FunctionFieldGenusAndPoints
+  functionFieldGenusAndPoints : FunctionFieldGenusAndPoints
   centre : SmoothCurve.AlgebraMapCondition_3
   sections : PrimeSubfieldCondition_3
   fieldInProof_10 : IsOpenImmersionIsIntegralCondition
@@ -111,7 +111,7 @@ def ProjectivizationInfiniteCondition : Prop := ∀ (K : Type) [Field K] (B : Su
     ∃ W : ValuationSubring K, (∀ f, f ∈ W ↔ ∃ a s : B, s ∉ p ∧ f = a / s) ∧ (∀ a : B, (a : K) ∈ W.nonunits ↔ a ∈ p) ∧
       (∀ f : K, f ≠ 0 → ∃ k : ℤ, W.valuation (f / (π : K) ^ k) = 1) ∧ IsCoatom W
 
-def ClosedImpl : Prop := PerfectFieldOrderCondition fun {_ K} _ _ _ _ O d => ∀ B θ, IsHomogeneousPtsSubringGenData O d B θ → ∃ T : Finset (ValuationSubring K),
+def AlmostAllCentersClosed : Prop := PerfectFieldOrderCondition fun {_ K} _ _ _ _ O d => ∀ B θ, IsHomogeneousPtsSubringGenData O d B θ → ∃ T : Finset (ValuationSubring K),
   ∀ W ∉ T, HermiteCondition O W → (B : Set K) ⊆ W → ∀ b ∈ B, ∃ p : Polynomial O, p.Monic ∧ Polynomial.aeval b p ∈ W.nonunits
 
 def ModelValuationSubringFieldAdjoinData : Prop := ∀ (F : Type) [Field F] (C : SmoothCurve F) (O : ValuationSubring F) [IsDiscreteValuationRing O]
@@ -199,7 +199,7 @@ def NumberFieldSmoothCurveCondition_15 : Prop := ∀ (E : Type) [Field E] [Numbe
   Transcendental E t → Transcendental E t' → ∃ c : C.field, c ≠ 0 ∧ ∀ s,
     s • power E m (D E _ t) = (s * c) • power E m (D E _ t') ∧ ∀ σ, C.mass σ m s t = embeddingInProof σ m (s * c) t'
 
-def TowerConstantsImpl : Prop := ∀ (F E K₀ K₁ : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Field K₀] [Field K₁]
+def CommonFrameOverQbar : Prop := ∀ (F E K₀ K₁ : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Field K₀] [Field K₁]
   [Algebra F E] [Algebra F K₀] [Algebra E K₁] (i : K₀ →+* K₁) (t : K₀) (d₀ : Derivation F K₀ K₀)
   (d₁ : Derivation E K₁ K₁), IsFunctionFieldImpl F K₀ → IsFunctionFieldImpl E K₁ →
   (∀ a, i (algebraMap F _ a) = algebraMap E _ (algebraMap F E a)) → adjoin E (Set.range i) = ⊤ → d₀ t = 1 →
@@ -218,7 +218,7 @@ def ArithmeticVariantsCondition_8 : Prop := CMFieldPropertiesCentreSmoothCurve �
 def ArithmeticCondition_38 : Prop := UnitIsUnitPosEuclideanDomainData → AlgebraicNumbersGenusCondition → ModelSubmoduleCondition
 def ClosedCondition_9 : Prop := SubgroupSubalgebraCondition
 def ClosedCondition_12 : Prop := ProjectivizationInfiniteCondition
-def ClosedCondition_4 : Prop := UnitIsUnitPosEuclideanDomainData → ProjectivizationInfiniteCondition → ClosedImpl
+def ClosedCondition_4 : Prop := UnitIsUnitPosEuclideanDomainData → ProjectivizationInfiniteCondition → AlmostAllCentersClosed
 def TowerConstantsCondition : Prop := ModelValuationSubringFieldAdjoinData
 def GenDataGermConditionCondition_2 : Prop := CMFieldPropertiesCentreSmoothCurve → SmoothCurveValuationSubringCondition_2
 def GenDataGermConditionCondition : Prop := CMFieldPropertiesCentreSmoothCurve → UnitIsUnitPosEuclideanDomainData → DerivationFiniteTypeCondition → IsDomainDerivationCondition → ModelValuationSubringFieldAdjoinData → SmoothCurveValuationSubringCondition_2 → GenData
@@ -230,13 +230,13 @@ def ClosedCondition_16 : Prop := CardInjectiveSupportMonomialPrimes → CMFieldP
 def ClosedCondition_14 : Prop := CardInjectiveSupportMonomialPrimes → GroundNumberFieldCondition → AlgebraMapCondition_15 → SubmoduleSpanCondition_13
 def ClosedCondition_5 : Prop := SubfieldValuationSubringCondition
 def ClosedCondition_11 : Prop := UnitIsUnitPosEuclideanDomainData → ProjectivizationInfiniteCondition → GroundNumberFieldCondition → SubfieldValuationSubringCondition → ValuationSubringAbsoluteValue
-def ClosedTowerConstantsCondition : Prop := UnitIsUnitPosEuclideanDomainData → ModelSubmoduleCondition → SubgroupSubalgebraCondition → ClosedImpl → SubmoduleSpanCondition_13 → ValuationSubringAbsoluteValue → FinitePlaceValuationSubringCondition
+def ClosedTowerConstantsCondition : Prop := UnitIsUnitPosEuclideanDomainData → ModelSubmoduleCondition → SubgroupSubalgebraCondition → AlmostAllCentersClosed → SubmoduleSpanCondition_13 → ValuationSubringAbsoluteValue → FinitePlaceValuationSubringCondition
 def TowerConstantsCondition_6 : Prop := CMFieldPropertiesCentreSmoothCurve → PolynomialAlgebraMapCondition_3
 def TowerConstantsCondition_5 : Prop := CardInjectiveSupportMonomialPrimes → CMFieldPropertiesCentreSmoothCurve → PolynomialAlgebraMapCondition_3 → AlgebraMapRationalPointCondition
 def TowerConstantsCondition_7 : Prop := GroundNumberFieldCondition → MvPolynomialFinrankCondition
 def TowerConstantsCondition_3 : Prop := CMFieldPropertiesCentreSmoothCurve → NumberFieldSmoothCurveCondition_15
-def TowerConstantsFinrankCondition : Prop := CardInjectiveSupportMonomialPrimes → CMFieldPropertiesCentreSmoothCurve → TowerConstantsImpl
+def TowerConstantsFinrankCondition : Prop := CardInjectiveSupportMonomialPrimes → CMFieldPropertiesCentreSmoothCurve → CommonFrameOverQbar
 def ArithmeticAllDegreesFormCondition_14 : Prop := CMFieldPropertiesCentreSmoothCurve → MatrixLinearIndependentCondition → NumberFieldSmoothCurveCondition_5 → NumberFieldSmoothCurveCondition_11 → GroundNumberFieldCondition → SubmoduleSpanCondition_13 → FinitePlaceValuationSubringCondition → AlgebraMapRationalPointCondition → MvPolynomialFinrankCondition →
-  NumberFieldSmoothCurveCondition_15 → TowerConstantsImpl → (∀ g, 2 ≤ g → NumberFieldSmoothCurveCondition g) → NumberFieldWeierstrassCurveCondition_5 → NumberFieldSmoothCurveCondition_6
+  NumberFieldSmoothCurveCondition_15 → CommonFrameOverQbar → (∀ g, 2 ≤ g → NumberFieldSmoothCurveCondition g) → NumberFieldWeierstrassCurveCondition_5 → NumberFieldSmoothCurveCondition_6
 
 end Arithmetic.Parshin.Scheme

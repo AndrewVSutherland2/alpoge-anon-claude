@@ -20,10 +20,10 @@ def valuationSubringInProof_27 (δ : matrixInProof_398 𝓛) (xl ofRealMulVec : 
   p.2.elim (fun q => (if (𝓛.ε.symm g).2 0 = 0 then xl else ofRealMulVec) (𝓛.ε ((𝓛.ε.symm g).1, p.1))
     (q, Fin.tail (𝓛.ε.symm g).2)) fun a => δ g (p.1, a)
 
-def uniformMordellCountSharpEqRoot (δ : matrixInProof_398 𝓛) (a : zMod 𝓛.T × Fin 𝓛.matrixInProof_10) : submoduleInProof_6 (𝓛.l + 1) :=
+def fiberVector (δ : matrixInProof_398 𝓛) (a : zMod 𝓛.T × Fin 𝓛.matrixInProof_10) : submoduleInProof_6 (𝓛.l + 1) :=
   fun j => δ (𝓛.ε ((𝓛.ε.symm a.1).1, j)) ((𝓛.ε.symm a.1).2, a.2)
 
-lemma submoduleIdentity_57 (δ : matrixInProof_398 𝓛) (xl ofRealMulVec : 𝓛.subringMvPolynomial) : (fun a => 𝓛.submoduleInProof_127 (valuationSubringInProof_27 δ xl ofRealMulVec) (a.1, .inr a.2)) = uniformMordellCountSharpEqRoot δ := rfl
+lemma submoduleIdentity_57 (δ : matrixInProof_398 𝓛) (xl ofRealMulVec : 𝓛.subringMvPolynomial) : (fun a => 𝓛.submoduleInProof_127 (valuationSubringInProof_27 δ xl ofRealMulVec) (a.1, .inr a.2)) = fiberVector δ := rfl
 
 lemma valuationSubringIdentity_9 (δ : matrixInProof_398 𝓛) (xl ofRealMulVec : 𝓛.subringMvPolynomial) (s : F) : 𝓛.mulMemOfReal s (valuationSubringInProof_27 δ xl ofRealMulVec) = if s = 0 then xl else ofRealMulVec := by
   funext g p

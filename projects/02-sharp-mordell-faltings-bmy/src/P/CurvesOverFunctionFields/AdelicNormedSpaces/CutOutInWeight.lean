@@ -37,7 +37,7 @@ def FrameSubmoduleCondition : Prop := ∀ (k F : Type) [Field k] [Field F] [Alge
     ∃ W ≤ U ^ 5, Module.Finite k W ∧ Γ.card ≤ finrank k W + 25 * c ∧ ∀ w ∈ W, (∀ P ∈ Γ, P.oneLeFinrank 0 w) ∧
       ((∀ P ∈ Γ, P.oneLeFinrank 1 w) → w = 0)
 
-def TowerConstantsImpl : Prop := ∀ (k F : Type) [Field k] [Field F] [Algebra k F] [IrreducibleSubmoduleCondition k F] (s s' : F)
+def PencilPowMulFinrankBound : Prop := ∀ (k F : Type) [Field k] [Field F] [Algebra k F] [IrreducibleSubmoduleCondition k F] (s s' : F)
   (Γ : Finset (PlaceImpl k F)) (W : Submodule k F) (n : ℕ), s ≠ 0 → s' ≠ 0 → (∀ P ∈ Γ, P.valuationIdentity s = 1 ∧ P.valuationIdentity s' = 0) →
   Module.Finite k W → (∀ w ∈ W, (∀ P ∈ Γ, P.oneLeFinrank 0 w) ∧ ((∀ P ∈ Γ, P.oneLeFinrank 1 w) → w = 0)) →
     (n + 1) * finrank k W ≤ finrank k (Submodule.span k {s, s'} ^ n * W : Submodule k F)
@@ -72,7 +72,7 @@ def FinrankCondition_5 : Prop := ∀ (L Ω : Type) [Field L] [Field Ω] [Algebra
   (finrank L⟮t⟯ N.1 ≠ 1 →
     ∃ σ : Ω ≃ₐ[L⟮t⟯] Ω, (∃ c ∈ N.1, σ c ≠ c) ∧ N.overEqLift + 2 ≤ finrank L⟮t⟯ N.1 * eNNRealLeBall (arithmeticPair N σ))
 
-def CutOutInWeightImpl : Prop := ∀ (L Ω : Type) [Field L] [Field Ω] [Algebra L Ω] (t : Ω), ElimInrCondition L t → ∀ (V : Type) [AddCommGroup V]
+def AdelicDegreeBasics : Prop := ∀ (L Ω : Type) [Field L] [Field Ω] [Algebra L Ω] (t : Ω), ElimInrCondition L t → ∀ (V : Type) [AddCommGroup V]
   [Module Ω V] (ν : FieldPointAbsoluteValueStrictData L t → V → ℝ≥0) (W : Submodule Ω V), SubmoduleSpanCondition_2 ν W →
   (∀ a ε : ℝ, 0 < ε → 0 ≤ a → (∀ W' ≤ W, integralIdentity_2 ν W' ≤ 0) →
     ∃ U ≤ W, a * (finrank Ω W - finrank Ω U : ℝ) ≤ ε - integralIdentity_2 ν W ∧ FinrankIntegralIdentityCondition ν U (a + ε)) ∧
@@ -128,20 +128,20 @@ def LiftCondition : Prop := CardInjectiveSupportMonomialPrimes → ModelDominate
 def TowerConstantsCondition_4 : Prop := CardInjectiveSupportMonomialPrimes → FrameSubmoduleCondition_4
 def TowerConstantsCondition : Prop := CardInjectiveSupportMonomialPrimes → ModelValuationSubringFieldAdjoinData
 def TowerConstantsFinrankCondition_3 : Prop := CardInjectiveSupportMonomialPrimes → FrameSubmoduleCondition
-def TowerConstantsFinrankCondition : Prop := CardInjectiveSupportMonomialPrimes → TowerConstantsImpl
-def TowerConstantsFinrankCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → ModelValuationSubringFieldAdjoinData → FrameSubmoduleCondition → TowerConstantsImpl → FrameSubmoduleCondition_3
+def TowerConstantsFinrankCondition : Prop := CardInjectiveSupportMonomialPrimes → PencilPowMulFinrankBound
+def TowerConstantsFinrankCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → ModelValuationSubringFieldAdjoinData → FrameSubmoduleCondition → PencilPowMulFinrankBound → FrameSubmoduleCondition_3
 def FinrankConditionCutOutInWeight_8 : Prop := CardInjectiveSupportMonomialPrimes → MatrixTranslateIsSymmPhaseCases → FrameSubmoduleCondition_4 → FrameSubmoduleCondition_3 → FrameSubmoduleCondition_5
 def FinrankConditionCutOutInWeight_2 : Prop := CardInjectiveSupportMonomialPrimes → CharZeroInjectiveCondition
 def FinrankConditionCutOutInWeight : Prop := ProjectiveVarietiesCondition_2
 def FinrankConditionCutOutInWeight_3 : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → FinrankCondition_5
-def CutOutInWeightFinrankCondition : Prop := NormValuationMeanVData → CutOutInWeightImpl
+def CutOutInWeightFinrankCondition : Prop := NormValuationMeanVData → AdelicDegreeBasics
 def FinrankConditionCutOutInWeight_4 : Prop := NormValuationMeanVData → ClosedConditionDimCondition_2
 def FinrankConditionCutOutInWeight_7 : Prop := NormValuationMeanVData → ProjectiveVarietiesCondition_2 → ClosedConditionDimCondition_2 → SubmoduleSpanCondition_56
-def FinrankConditionCutOutInWeight_6 : Prop := NormValuationMeanVData → FinrankCondition_5 → CutOutInWeightImpl → ClosedConditionDimCondition_2 → SubmoduleSpanCondition_56 → BothIntegralIdentityCondition
-def FinrankConditionCutOutInWeight_5 : Prop := NormValuationMeanVData → ProjectiveVarietiesCondition_2 → FinrankCondition_5 → CutOutInWeightImpl → ClosedConditionDimCondition_2 → SubmoduleSpanCondition_56 → BothIntegralIdentityCondition → NormedAddCommGroupInnerProduct
+def FinrankConditionCutOutInWeight_6 : Prop := NormValuationMeanVData → FinrankCondition_5 → AdelicDegreeBasics → ClosedConditionDimCondition_2 → SubmoduleSpanCondition_56 → BothIntegralIdentityCondition
+def FinrankConditionCutOutInWeight_5 : Prop := NormValuationMeanVData → ProjectiveVarietiesCondition_2 → FinrankCondition_5 → AdelicDegreeBasics → ClosedConditionDimCondition_2 → SubmoduleSpanCondition_56 → BothIntegralIdentityCondition → NormedAddCommGroupInnerProduct
 def DualCutOutInWeightCondition : Prop := CardInjectiveSupportMonomialPrimes → FrameDerivationCondition → Dual
-def CutOutInWeightPositivityCondition : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → ProjectiveVarietiesCondition_2 → CutOutInWeightImpl → ClosedConditionDimCondition_2 → SubmoduleSpanCondition_56 → BothIntegralIdentityCondition → GenusConditionAlgebraMapCondition
-def PositivityCountCondition : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → PositivityImpl → CountImpl → FrameSubmoduleCondition_5 → CharZeroInjectiveCondition → FinrankCondition_5 → CutOutInWeightImpl →
+def CutOutInWeightPositivityCondition : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → ProjectiveVarietiesCondition_2 → AdelicDegreeBasics → ClosedConditionDimCondition_2 → SubmoduleSpanCondition_56 → BothIntegralIdentityCondition → GenusConditionAlgebraMapCondition
+def PositivityCountCondition : Prop := CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → PositivityImpl → DerivationEstimates → FrameSubmoduleCondition_5 → CharZeroInjectiveCondition → FinrankCondition_5 → AdelicDegreeBasics →
   ClosedConditionDimCondition_2 → BothIntegralIdentityCondition → NormedAddCommGroupInnerProduct → Dual → GenusConditionAlgebraMapCondition → Core
 
 end Arithmetic.FunctionFieldCurves.Pair

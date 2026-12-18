@@ -29,8 +29,8 @@ theorem keyRelativeLogHeight : PrimeMvPolynomialCondition_25 := by
   intro ι κ _ _ n s k τ u p _ ρ E hE i j _
   apply fMemSubmodule
   have key : WittVectorDegrees.AnalyticAtCondition (depInProof_18 (ι := ι) (φ := Unit) (s := s) p (ResidueGeometry.PrimeFieldClosure p) n k τ) (E i : ℤ) j
-      (evalWittVector_2 p n (relativeLogHeightImpl (s := s) n k τ E ρ u) (Sum.inl i)) := by
-    simp only [evalWittVector_2, relativeLogHeightImpl, mvPolynomialInProof_76]
+      (evalWittVector_2 p n (homogenizedSystem (s := s) n k τ E ρ u) (Sum.inl i)) := by
+    simp only [evalWittVector_2, homogenizedSystem, mvPolynomialInProof_76]
     rw [← coe_eval₂Hom, map_sum]
     refine WittVectorDegrees.AnalyticAtCondition.mprInProof fun a ha => ?_
     rw [coe_eval₂Hom, eval₂_monomial, Finsupp.prod]

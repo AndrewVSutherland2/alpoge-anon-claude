@@ -1,0 +1,52 @@
+"""Machine-made words built on a replaced word follow it where the referent is clear: a declaration whose word contains
+an affected word (`relativeInequalityAt_8`, `iffRelativeInequalityAt`) and which depends on carriers of that word that
+all got ONE new name (now or in December) gets the new name substituted. Writes data/derived-names.tsv."""
+import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')
+from common import *
+W2 = '/home/claude/grh/levent/rename2'
+D = pickle.load(open(W2 + '/data/derived.pkl', 'rb')); mp_ = pickle.load(open(W2 + '/data/map-new.pkl', 'rb'))
+dec = mp_['dec']; rel = pickle.load(open(W2 + '/data/relmap.pkl', 'rb')); code2word, ev = load_ids()
+F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb')); pre_old = F['pre']
+inv = pickle.load(open(W2 + '/data/inventory.pkl', 'rb')); code_of = {v['word']: c for c, v in inv['words'].items()}
+def base_of(rn):
+    if rn in rel: return rel[rn]
+    cs = rn.split('.'); j = len(cs)
+    while j > 0 and '.'.join(cs[:j]) not in rel: j -= 1
+    return '.'.join(([rel['.'.join(cs[:j])]] if j else []) + [code2word.get(c, c) for c in cs[j:]])
+def decision(prefix):
+    """('renamed', new) / ('kept', word) / ('unknown', None) for the entity with this release prefix"""
+    b = base_of(prefix)
+    if b in dec: return ('renamed', dec[b]['new']) if dec[b]['new'] != dec[b]['cur'] else ('kept', dec[b]['cur'])
+    if b in pre_old: return ('renamed', pre_old[b][0])
+    return ('kept', b.rpartition('.')[2])
+out = []; stats = collections.Counter()
+for o, d in sorted(D.items()):
+    b = base_of(o)
+    if b in dec or b in pre_old: stats['itself an item or named in December'] += 1; continue
+    code = code_of[d['stem']]
+    pref = set()
+    for c in d['carriers']:
+        cs = c.split('.'); pref.add('.'.join(cs[:cs.index(code) + 1]))
+    if not pref: stats['no carrier among its dependencies'] += 1; continue
+    ds = {decision(p) for p in pref}
+    if any(k == 'kept' for k, n in ds): stats['depends on a carrier that keeps the word'] += 1; continue
+    news = {n for k, n in ds}
+    if len(news) != 1: stats['carriers got different names'] += 1; continue
+    N = next(iter(news))
+    if '_' in N or len(N) < 3: stats['new name is a statement name, not substituted'] += 1; continue
+    w = d['word']; stem = ''.join(p[:1].upper() + p[1:] if i else p for i, p in enumerate(d['stem'].split('_')))
+    m = re.search(re.escape(stem[1:]), w[1:]) if w[:1].lower() == stem[:1].lower() and w[1:].startswith(stem[1:]) else None
+    pos = 0 if m is not None and m.start() == 0 else None
+    if pos is None:
+        mm = re.search('(?i:' + re.escape(stem[:1]) + ')' + re.escape(stem[1:]), w)
+        if not mm: stats['stem not found literally'] += 1; continue
+        pos = mm.start()
+    first = w[pos]; rep = (N[:1].upper() if first.isupper() else N[:1].lower()) + N[1:]
+    neww = w[:pos] + rep + w[pos + len(stem):]
+    if neww == w: stats['unchanged'] += 1; continue
+    out.append((o, b, w, neww, d['stem'], N, d['final'])); stats['follows'] += 1
+with open(W2 + '/data/derived-names.tsv', 'w', encoding='utf-8') as f:
+    f.write('release_name\tbase_name\tcurrent_word\tnew_name\tstem\tfollows\tfinal_name\n')
+    for r in out: f.write('\t'.join(r) + '\n')
+print(dict(stats)); print('by stem:', collections.Counter(r[4] for r in out).most_common(15))
+for r in out[:12]: print('   ', r[6], '->', r[3])

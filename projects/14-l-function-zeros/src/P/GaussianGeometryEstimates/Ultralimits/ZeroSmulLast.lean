@@ -131,10 +131,10 @@ theorem FamImpl.mvPolynomialDvdAeval [DecidableEq σ] (h : FamImpl R Z) {α γ :
   · rw [Function.update_of_ne hδ]
     exact h.1 δ
 
-theorem valueEqZero_4 (g : ProjectiveVarietiesImpl) : g • (0 : W.X) = 0 := by
+theorem valueEqZero_4 (g : RenamingSeq) : g • (0 : W.X) = 0 := by
   simpa [MetricSpaceZeroMulActionCombClass.zero_smul'] using W.projectiveVarieties_8 g 0 0
 
-theorem distIdentity_85 (g : ProjectiveVarietiesImpl) (x y : W.X) : dist (g • x) (g • y) = dist x y := by
+theorem distIdentity_85 (g : RenamingSeq) (x y : W.X) : dist (g • x) (g • y) = dist x y := by
   rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, MetricSpaceZeroMulActionCombClass.distEqSubmodule, MetricSpaceZeroMulActionCombClass.distEqSubmodule, W.matrixIdentity_11, W.matrixIdentity_11,
     W.matrixIdentity_11]
 
@@ -255,14 +255,14 @@ theorem sumBound_48 {z : σ → ℕ → ℝ} (h : ∀ α, R.MeasureUniformOnCond
 
 theorem fderivIdentity {Z' : σ → submoduleProjectiveVarieties} (l : ∀ α i, Loc (Z α i)) (l' : ∀ α i, Loc (Z' α i))
     (hl : R.FilterLogCondition_2 Z Z') :
-    ∃ g : ProjectiveVarietiesImpl, ∀ {ρ : Type} [Fintype ρ] (f : ρ → ℕ → (σ → ℤ) → ℤ),
+    ∃ g : RenamingSeq, ∀ {ρ : Type} [Fintype ρ] (f : ρ → ℕ → (σ → ℤ) → ℤ),
       (∀ γ, ∃ y, R.MeasureUniformOnCondition (fun i ω => f γ i fun α => Z α i ω) y) → ∀ a,
       g • W.K (fun γ i ω => f γ i fun α => Z α i ω) a =
         W.K (fun γ i ω => f γ i fun α => Z' α i ω) a := by
   obtain ⟨g, hg⟩ := UltrafilterFilterAtTopUniformOnData.existsProjectiveVarietiesReal l l' hl
   refine ⟨g, fun f hy a => ?_⟩
   rw [W.impSmulGt _ g a hy]
-  refine W.impLocEq _ _ a (fun γ => ?_) (fun γ i => (ResidueGeometry.Loc.productSubmodules (l' · i)).comp (f γ i))
+  refine W.impLocEq _ _ a (fun γ => ?_) (fun γ i => (ResidueGeometry.Loc.pi (l' · i)).comp (f γ i))
     fun γ => UltrafilterFilterAtTopUniformOnData.RealCondition_2.comp hg (f γ)
   obtain ⟨y, hy⟩ := hy γ
   exact ⟨y, UltrafilterFilterAtTopUniformOnData.LocMeasureCondition_2.smul hy g⟩

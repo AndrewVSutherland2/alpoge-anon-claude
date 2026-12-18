@@ -95,7 +95,7 @@ theorem mulLeValuationIdentity {x : F} {θ : ℝ} {a b : 𝓞 F} (hB : ElimInrCo
   omega
 
 theorem valueNonneg_50 {x : F} {θ : ℝ} {a b : 𝓞 F} (hB : ElimInrCondition x θ a b) : 0 ≤ θ := by
-  have h1 := (Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F).1
+  have h1 := (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).1
   refine le_trans ?_ hB.le.2.2.2
   unfold logFinrank_4
   exact mul_nonneg (by positivity) (by nlinarith [sq_nonneg (1 + Real.log (finrank ℚ F))])

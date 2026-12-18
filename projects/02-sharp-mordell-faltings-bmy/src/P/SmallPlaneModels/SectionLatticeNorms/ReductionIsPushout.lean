@@ -46,7 +46,7 @@ structure BaseRedAlgebraMapOnFunData (g d : ℕ) : Type 1 where
   L : Type
   [reductionInProof_5 : Field F]
   [numberField : NumberField F]
-  [kappa3Impl : Field K]
+  [fieldK : Field K]
   [reductionInProof_8 : Field L]
   [reductionInProof_3 : Algebra F K]
   [reductionInProof_6 : Algebra F L]
@@ -63,7 +63,7 @@ structure BaseRedAlgebraMapOnFunData (g d : ℕ) : Type 1 where
   S : Finset (HeightOneSpectrum (𝓞 F))
   place : ∀ l ∉ S, SubmoduleNumberFieldCondition K (AlgebraicClosure F) L l
 
-attribute [instance] BaseRedAlgebraMapOnFunData.reductionInProof_5 BaseRedAlgebraMapOnFunData.numberField BaseRedAlgebraMapOnFunData.kappa3Impl BaseRedAlgebraMapOnFunData.reductionInProof_8 BaseRedAlgebraMapOnFunData.reductionInProof_3 BaseRedAlgebraMapOnFunData.reductionInProof_6
+attribute [instance] BaseRedAlgebraMapOnFunData.reductionInProof_5 BaseRedAlgebraMapOnFunData.numberField BaseRedAlgebraMapOnFunData.fieldK BaseRedAlgebraMapOnFunData.reductionInProof_8 BaseRedAlgebraMapOnFunData.reductionInProof_3 BaseRedAlgebraMapOnFunData.reductionInProof_6
   BaseRedAlgebraMapOnFunData.reductionInProof_4 BaseRedAlgebraMapOnFunData.algebraicClosureInProof_28 BaseRedAlgebraMapOnFunData.reductionInProof_9 BaseRedAlgebraMapOnFunData.algebraicClosureInProof_27 BaseRedAlgebraMapOnFunData.isPushout BaseRedAlgebraMapOnFunData.fn
 
 abbrev corollariesLogCotangent (g d : ℕ) : ℕ := (d + 1) * (7 * (g - 1))

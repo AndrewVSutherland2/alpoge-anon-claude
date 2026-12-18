@@ -1,5 +1,5 @@
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.SubmoduleSubmonoidEnd
-import P.PadicFrobeniusMethod.FrobeniusDeformations.RelativeInequalityAt
+import P.PadicFrobeniusMethod.FrobeniusDeformations.LinksAtLevel
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.StdSubmonoid
 
 set_option autoImplicit false

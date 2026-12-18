@@ -1,5 +1,5 @@
 module
-public import P.EffectiveFaltingsCosets.GroupSchemeLogForms.RelativeInequalityAt
+public import P.EffectiveFaltingsCosets.GroupSchemeLogForms.HasChartCoords
 public import P.EffectiveFaltingsCosets.GroupSchemeLogForms.RelativeInequalityAtIffTop
 
 @[expose] public section
@@ -12,8 +12,8 @@ variable {k : Type} [Field k] {r : ℕ} {ι : Type} {ρ : ι → MvPolynomial (F
 namespace AevalToRingHomCondition
 variable (F : AevalToRingHomCondition ρ)
 
-theorem relativeInequalityAtIff_4 {T : MvPolynomialGroupMapIdDualNumberData ρ} {R : Type} [CommRing R] [Algebra k R] {P : T.Pt R}
-    {c : Fin (F.r₁ + 1)} : (∃ z, F.RelativeInequalityAt T P c z) ↔ ∃ x, T.RelativeInequalityAt P (F.chartImpl c) x ∧ IsUnit (aeval x (F.Φ c)) := by
+theorem hasChartCoordsIff_4 {T : MvPolynomialGroupMapIdDualNumberData ρ} {R : Type} [CommRing R] [Algebra k R] {P : T.Pt R}
+    {c : Fin (F.r₁ + 1)} : (∃ z, F.HasChartCoords T P c z) ↔ ∃ x, T.HasChartCoords P (F.chartImpl c) x ∧ IsUnit (aeval x (F.Φ c)) := by
   constructor
   · rintro ⟨z, hc, x, u, hx, hz⟩
     exact ⟨x, hx, IsUnit.of_mul_eq_one u (by rw [mul_comm, ← hz c, hc])⟩
@@ -27,10 +27,10 @@ def group (hρ : Homogeneous ρ) (T : MvPolynomialGroupMapIdDualNumberData ρ) (
   map_id := T.map_id
   map_map := T.map_map
   CommGroupTopologicalSpaceOpenData _ := True
-  RelativeInequalityAt P c z := F.RelativeInequalityAt T P c z
+  HasChartCoords P c z := F.HasChartCoords T P c z
   relativeInequalityAtIff h := ⟨h.1, F.aevalEqZero_91 hρ h⟩
   rangeInProof _ := trivial
-  existsRelativeInequalityAt _ hc hz := F.existsRelativeInequalityAt hT hc hz
+  existsRelativeInequalityAt _ hc hz := F.existsHasChartCoords hT hc hz
   ext := by
     rintro R _ _ P Q c z ⟨hc, x, u, hx, hz⟩ ⟨-, y, v, hy, hz'⟩
     rw [F.xEqAeval hx hc hz] at hx
@@ -67,7 +67,7 @@ def group (hρ : Homogeneous ρ) (T : MvPolynomialGroupMapIdDualNumberData ρ) (
   isOpen := by
     intro R _ _ P c
     obtain ⟨I, hI⟩ := T.relativeInequalityAtIffTop P (F.chartImpl c) (F.Φ c)
-    exact ⟨I, fun S _ _ f => F.relativeInequalityAtIff_4.trans (hI S f)⟩
+    exact ⟨I, fun S _ _ f => F.hasChartCoordsIff_4.trans (hI S f)⟩
 
 end AevalToRingHomCondition
 end Corollaries.LogCotangent

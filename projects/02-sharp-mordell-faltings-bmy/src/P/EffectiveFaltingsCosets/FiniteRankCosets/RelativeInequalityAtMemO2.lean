@@ -56,7 +56,7 @@ theorem existsValuationSubringAlgebraMap_4 {σ B : Type} [CommRing B] [Algebra k
 
 theorem spaceNeZero (T : MvPolynomialGroupMapIdDualNumberData ρ) {B : Type} [CommRing B] [Algebra k B] (Q : T.Pt B) :
     ∃ (n : ℕ) (c h : Fin n → B) (j : Fin n → Fin (r + 1)), ∑ i, c i * h i = 1 ∧
-      ∀ i, ∃ z, T.RelativeInequalityAt (T.map (IsScalarTower.toAlgHom k B (Localization.Away (h i))) Q) (j i) z := by
+      ∀ i, ∃ z, T.HasChartCoords (T.map (IsScalarTower.toAlgHom k B (Localization.Away (h i))) Q) (j i) z := by
   choose I hI using T.isOpen Q
   have htop : Ideal.span (⋃ j, (I j : Set B)) = ⊤ := by
     by_contra hNeInProof
@@ -82,7 +82,7 @@ theorem spaceNeZero (T : MvPolynomialGroupMapIdDualNumberData ρ) {B : Type} [Co
 
 theorem relativeInequalityAtMemO (T : MvPolynomialGroupMapIdDualNumberData ρ) {B : Type} [CommRing B] [Algebra k B] (Q : T.Pt B) :
     ∃ F : Finset B, ∀ (L : Type) [Field L] [Algebra k L] (O : ValuationSubring L) (ψ : B →ₐ[k] L),
-      (∀ b ∈ F, ψ b ∈ O) → ∃ j x, T.CommGroupTopologicalSpaceOpenData j ∧ T.RelativeInequalityAt (T.map ψ Q) j x ∧ ∀ l, x l ∈ O := by
+      (∀ b ∈ F, ψ b ∈ O) → ∃ j x, T.CommGroupTopologicalSpaceOpenData j ∧ T.HasChartCoords (T.map ψ Q) j x ∧ ∀ l, x l ∈ O := by
   classical
   obtain ⟨n, c, h, j, hch, hz⟩ := spaceNeZero T Q
   choose z hz using hz

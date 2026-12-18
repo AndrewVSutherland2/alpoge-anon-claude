@@ -3,7 +3,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
@@ -24,7 +24,7 @@ def DifferentiableCondition_3 : Prop := ∃ r₀ r₁ : ℂ, ∀ (A : Type) [Rin
 def DifferentiableCondition : Prop := ∀ g, ∃ c : ℕ, ∀ y : DerivationConstLinOrdCases g ℝ, ∃ F : submoduleInProof_9 g → DerivationConstLinOrdCases g ℂ, (∀ p q, Differentiable ℂ fun w => F w p q) ∧
   ∀ w ∈ submoduleInProof_11 g, (Dd (castAddNatAdd w) (castAddNatAdd w) y = 0 → F w = 0) ∧ ∀ B μ : ℝ, 2 ≤ B → Bd B (castAddNatAdd w) →
     (Bd μ y → Bd (B ^ c * μ) (F w)) ∧ (Bd μ (F w) → Bd (B ^ c * μ) ((Dd (castAddNatAdd w) (castAddNatAdd w) ^ 2) y))
-def CoefficientNormExpCondition_2 : Prop := coefficientNormImpl → AevalIdentityArithmeticAction → CoreConditionSpanInsertCondition → DifferentiableCondition_3 → DifferentiableCondition
+def CoefficientNormExpCondition_2 : Prop := ComplexStructureFacts → AevalIdentityArithmeticAction → CoreConditionSpanInsertCondition → DifferentiableCondition_3 → DifferentiableCondition
 def ExpCardCondition_5 : Prop := ∀ g c₀, ∃ c : ℕ, ∀ (G : Type) [Group G] (ρ : Bool → G →* submoduleAddSubmonoid g) 𝒯 A a τ₀ (Y Z : ℝ),
   TwoFamGenSymData c₀ ρ 𝒯 A a τ₀ Y → Bd (Real.exp Y) (ofRealIdentity (τ₀ false)) → Y ≤ Z → ∃ (v : DerivationConstLinOrdCases g ℤ) (P : Finset ℂ),
     Real.exp Z ≤ P.card ∧ Bd (Real.exp (Z ^ c)) v ∧ ∀ t ∈ P, t ∈ closedBall a.c (a.R / 18) ∧
@@ -35,7 +35,7 @@ def FamSubmonoidCondition : Prop := ∀ g, ∃ c : ℕ, ∀ (G : Type) [Group G]
   Dd (ofRealIdentity (τ false)) (ofRealIdentity (τ false)) (spanInsert v) = 0 → η * B ^ c ≤ 1 → (∀ γ, SubGenBotBotMemCases A c γ →
     Bd η ((Dd (ofRealIdentity (arithmeticActionImpl (ρ false γ).1 (τ false))) (ofRealIdentity (arithmeticActionImpl (ρ false γ).1 (τ false))) ^ 2) (spanInsert v))) →
   ∀ τ' ∈ 𝒯, Dd (ofRealIdentity (τ' false)) (ofRealIdentity (τ' false)) (spanInsert v) = 0
-def CoefficientNormExpCondition : Prop := coefficientNormImpl → TendstoFilterCondition → LinearIndependentCondition_3 → CoreConditionSpanInsertCondition → SubmonoidCondition → FamClosureCondition → FamSubmonoidCondition
+def CoefficientNormExpCondition : Prop := ComplexStructureFacts → TendstoFilterCondition → LinearIndependentCondition_3 → CoreConditionSpanInsertCondition → SubmonoidCondition → FamClosureCondition → FamSubmonoidCondition
 def ExpLieCondition : Prop := ∀ g c₀, ∃ c : ℕ, ∀ (G : Type) [Group G] (ρ : Bool → G →* submoduleAddSubmonoid g) 𝒯 A a τ₀ (Y : ℝ),
   TwoFamGenSymData c₀ ρ 𝒯 A a τ₀ Y → Bd (Real.exp Y) (ofRealIdentity (τ₀ false)) → ∃ τ ∈ 𝒯, ∃ (𝔥 : Lie g) (N : ℕ), LieValuationPrimesCondition_3 𝔥 (τ false) ∧
     MatrixSubmoduleCondition (𝔥 : Set (matrixSymplecticGroup g ℚ)) N ∧ (N : ℝ) ≤ Y ^ c ∧ ∀ τ' ∈ 𝒯, SubSubmoduleCondition 𝔥 (τ' false)
@@ -76,7 +76,7 @@ theorem movePush (j1Impl : SequenceOfBlowupsCondition.LamAlgebraicNumbersConditi
     (prodEqOne j2Impl hValuationSubringGtPowerSeries valuationEqOne_5 (ha3Impl ha2Impl valuationEqOne_5) aevalIdentity (mapsToIdentity ha2Impl valuationEqOne_5)) (colIdentity j2Impl hValuationSubringGtPowerSeries analyticOnNhdInProof_3 uniq) (isOpenMemTarget j2Impl hValuationSubringGtPowerSeries ha2Impl valuationEqOne_5) ind
     (bp metricStrictBound sep res mvPolynomialNeZero_14) uniqInProof_5 evalEqZero_3
 
-theorem addBoundPos (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (colLeSpan : ContainsSpecialLinearCardCondition)
+theorem addBoundPos (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (colLeSpan : ContainsSpecialLinearCardCondition)
     (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (uniqInProof_5 : MapsToCondition) (submoduleCondition_4 : MvPolynomialSubgroupCondition_36) (specialisesElim : ComputableTrdegCondition) (ha2Impl : BallEqvCondition) (valuationEqOne_5 : AevalIdentityArithmeticAction) (ch : EqvSymCondition)
     (mvPolynomialAeval_4 : MvPolynomialSubmonoidCondition) (vanishingIdealEqIdeal : SubmonoidClosureCondition) (pos : LinearIndependentCondition_4) (gram : LinearIndependentCondition_3) (gp : CoreConditionSpanInsertCondition_2) (t1 : CoreConditionSpanInsertCondition) (aevalEqSpan : LinearMapBilinFormCondition) (idealIdentity_2 : LinearMapBilinFormCondition_2)
     (t2 : CoefficientNormLieCondition_2) (t3Impl : CoefficientNormLieCondition) (idealIdentityCard : FamClosureCondition_2) (proveClosedDistanceConstraints_2 : CoefficientNormCoreCondition) (r1 : CoefficientNormFamCondition_2) (r2 : CoefficientNormFamCondition) (en : CoefficientNormCondition) (algebraMapIdentity_3 : DifferentiableOnBallCondition_2)

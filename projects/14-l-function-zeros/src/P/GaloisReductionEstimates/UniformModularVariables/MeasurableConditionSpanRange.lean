@@ -5,7 +5,7 @@ import P.ResidueConePoints.ProfileSpans.SpanRangeIdentity
 import P.Framework.PrimePowerFiltrations.EquivariantRules.IsCenteredEquivariant
 import P.Framework.GaussianModelRealization.PartitionPaths.HIDependsOn
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
 import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ICondition
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Subgroup

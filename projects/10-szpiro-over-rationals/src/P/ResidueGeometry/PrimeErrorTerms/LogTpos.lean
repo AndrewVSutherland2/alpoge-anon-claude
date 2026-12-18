@@ -39,15 +39,15 @@ theorem logTpos : SubringMembershipCondition := by
     hSubringMembershipIdentity_3 hSubringMembershipIdentity_2 hLogIdentity_81
   have hΛ : ∀ l ∈ W.Λ, 0 < l := fun l hl => by have := (hmem l hl).1; linarith
   have hX := PrimePowerModules.SideWindowsTheory.sumBound_18 hSubringMembershipIdentity_3 hSubringMembershipIdentity_2 hΛ
-  have hk : zilberPinkHeightsIdentity W.J W.Λ = ∑ l ∈ cardFactorialLinearIndependent (1 / 2) (subringMembership W.J) (Real.log W.J ^ W.b),
+  have hk : windowSecondMoment W.J W.Λ = ∑ l ∈ cardFactorialLinearIndependent (1 / 2) (subringMembership W.J) (Real.log W.J ^ W.b),
       ResidueGeometry.lo (subringMembership W.J) l ^ 2 * ResidueGeometry.windowMass (subringMembership W.J) := rfl
   rw [← hk] at hs
-  replace hX : zilberPinkHeightsIdentity W.J W.Λ ≤ PrimePowerModules.zetaInProof (subringMembership W.J) W.Λ ∧
-      PrimePowerModules.zetaInProof (subringMembership W.J) W.Λ ≤ (1 + subringMembership W.J) ^ 2 * zilberPinkHeightsIdentity W.J W.Λ := hX
+  replace hX : windowSecondMoment W.J W.Λ ≤ PrimePowerModules.zetaInProof (subringMembership W.J) W.Λ ∧
+      PrimePowerModules.zetaInProof (subringMembership W.J) W.Λ ≤ (1 + subringMembership W.J) ^ 2 * windowSecondMoment W.J W.Λ := hX
   have hLogEqLogBound : Real.log W.J ^ W.b ≤ ((leCeilPrimes W.b W.J : ℕ) : ℝ) := logBound_17
   have hLogEqCeilLtAddOne : ((leCeilPrimes W.b W.J : ℕ) : ℝ) < Real.log W.J ^ W.b + 1 := Nat.ceil_lt_add_one hLogIdentity_81.le
   set L := Real.log W.J ^ W.b with hL
-  set K := zilberPinkHeightsIdentity W.J W.Λ with hK
+  set K := windowSecondMoment W.J W.Λ with hK
   set X := PrimePowerModules.zetaInProof (subringMembership W.J) W.Λ with hAlgebraMapEqEval
   set η := subringMembership W.J with antidiagonalTupleInProof_5
   set lam := ((leCeilPrimes W.b W.J : ℕ) : ℝ) with hlam

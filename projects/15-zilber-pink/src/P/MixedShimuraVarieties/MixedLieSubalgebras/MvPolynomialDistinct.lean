@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimura.T
 open Matrix PureShimura PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition SubmoduleFinAttributeCandData MixedShimuraBounds MixedShimuraBounds.MaxSizeSynthInstanceTheory
-open PureShimuraBounds (ContainsSpecialLinearImpl A ElimCardValuationSubringCondition MatrixCardCondition)
+open PureShimuraBounds (IsLarge A ElimCardValuationSubringCondition MatrixCardCondition)
 open SiegelModularVarieties (IdealIndRenameBindData)
 open OptimalSubvarieties (boundedDegreeMembership co optionEquivLeftEqZero)
 open OptimalSubvarieties.C (invNeZeroSmulSmul mulNeZeroSmulSmul)
@@ -89,7 +89,7 @@ theorem mvPolynomialDistinct_10 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : 
   dsimp only at *
   have grImpl := pxImpl.grImpl.tosubmoduleCompletion
   obtain ⟨factorialBoundIdentity, matrixGeneralLinearGroup_2, rR, CoreConditionGeneralPosition⟩ := MixedSiegelBounds.repEqTop.factorialBound lv finiteTypeEqSpec.1
-  replace factorialBoundIdentity : ContainsSpecialLinearImpl R := factorialBoundIdentity
+  replace factorialBoundIdentity : IsLarge R := factorialBoundIdentity
   have maxLeMaxRightMap : 3 ∣ M := (Nat.dvd_factorial three_pos (le_trans (by omega) (SiegelOptimalBounds.rBound 9 (g + 65536)))).trans lv.2
   obtain ne | ⟨z₀, valuationBound_151, t₀⟩ := (em (∃ z z' : _ × _, KeepKeepData (r := r) B B' e₂ 𝔥 G z z')).symm
   · exact fun _ _ _ _ _ ⟨z, z', t, _⟩ => absurd ⟨z, z', t⟩ ne
@@ -106,7 +106,7 @@ theorem mvPolynomialDistinct_10 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : 
     ((powBoundInProof_66 grImpl (powBoundInProof_66 grImpl (m := 7) le_rfl)).trans (powBoundInProof_28 grImpl (by omega) R))
   generalize F^[5] _ = Y at a7 logDetGt fin
   have rangeInclusionDep := rStrictBound grImpl Y
-  have y : ContainsSpecialLinearImpl Y := le_trans factorialBoundIdentity (by omega)
+  have y : IsLarge Y := le_trans factorialBoundIdentity (by omega)
   obtain ⟨c, 𝒮, hg⟩ := (go g).up M lv
   obtain ⟨c₂, fderivGtValuationBound, hg₂⟩ := (go (g + g)).adjoinIdentity_2 M lv
   have submoduleInProof_8 := a.b.extInProof_2 g r M c 𝒮 hg

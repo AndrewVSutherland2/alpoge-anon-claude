@@ -14,12 +14,12 @@ instance instMulActionInProof (g : ℕ) : MulAction (submoduleAddSubmonoid g) (p
   one_smul _ := Subtype.ext arithmeticActionEqEval
   mul_smul a b τ := Subtype.ext (arithmeticActionIdentity a b τ.2)
 def existsDetNatAbs (τ σ : Pt g) : ℂ := (-I • (τ - grpOver σ)).det
-def nonnegativeInProof (τ : Pt g) : ℝ := √(2 ^ g * (τ.map im).det)
+def sqrtDetIm (τ : Pt g) : ℝ := √(2 ^ g * (τ.map im).det)
 def finrankIdentity (τ : Pt g) : matrixSymplecticGroup g ℂ := fromCols (matrixInProof_37 τ) (matrixInProof_37 (grpOver τ))
-theorem nonnegativeEqDet {τ : Pt g} (h : τ ∈ pNeEval g) : 0 < nonnegativeInProof τ ∧ nonnegativeInProof τ * nonnegativeInProof τ = 2 ^ g * (τ.map im).det :=
+theorem nonnegativeEqDet {τ : Pt g} (h : τ ∈ pNeEval g) : 0 < sqrtDetIm τ ∧ sqrtDetIm τ * sqrtDetIm τ = 2 ^ g * (τ.map im).det :=
   have p : 0 < 2 ^ g * (τ.map im).det := mul_pos (by positivity) h.2.det_pos
   ⟨Real.sqrt_pos.2 p, Real.mul_self_sqrt p.le⟩
-theorem nonnegativeIdentity_21 {τ : Pt g} (h : τ ∈ pNeEval g) : existsDetNatAbs τ τ = (nonnegativeInProof τ * nonnegativeInProof τ : ℝ) := by
+theorem nonnegativeIdentity_21 {τ : Pt g} (h : τ ∈ pNeEval g) : existsDetNatAbs τ τ = (sqrtDetIm τ * sqrtDetIm τ : ℝ) := by
   have e : -I • (τ - grpOver τ) = ofRealHom.mapMatrix ((2 : ℝ) • τ.map im) := by
     ext i j
     apply Complex.ext <;> simp [grpOver, two_mul]
@@ -85,9 +85,9 @@ theorem matrixLeCard_12 {τ σ : Pt g} (h : τ ∈ pNeEval g) (h' : σ ∈ pNeEv
     (DDImpl (matrixInProof_17 τ) (matrixInProof_17 σ) ≤ 1 → matrixInProof_17 τ = matrixInProof_17 σ) ∧ (∀ v, v ⬝ᵥ matrixInProof_17 σ *ᵥ v ≤ 4 * DDImpl (matrixInProof_17 τ) (matrixInProof_17 σ) ^ 2 * (v ⬝ᵥ matrixInProof_17 τ *ᵥ v)) ∧
     ∀ κ, 1 ≤ κ → (∀ v, v ⬝ᵥ matrixInProof_17 σ *ᵥ v ≤ κ * (v ⬝ᵥ matrixInProof_17 τ *ᵥ v)) → DDImpl (matrixInProof_17 τ) (matrixInProof_17 σ) ≤ κ ^ Fintype.card (idealMvPowerSeries_2 g) :=
   ddImpl ((coefficientNormInProof_2 g).1 τ h).2.2.1 ((coefficientNormInProof_2 g).1 σ h').2.2.1 ((coefficientNormInProof_2 g).1 τ h).2.2.2.1 ((coefficientNormInProof_2 g).1 σ h').2.2.2.1
-abbrev comapInProof_2 (x y : pNeEval g) : ℝ := matrixZMod (fun x y : pNeEval g => existsDetNatAbs x.1 y.1) (fun x => nonnegativeInProof x.1) x y
+abbrev comapInProof_2 (x y : pNeEval g) : ℝ := matrixZMod (fun x y : pNeEval g => existsDetNatAbs x.1 y.1) (fun x => sqrtDetIm x.1) x y
 theorem comapEqMatrix (x y : pNeEval g) : comapInProof_2 x y ^ 2 = DDImpl (matrixInProof_17 x.1) (matrixInProof_17 y.1) ∧ 1 ≤ comapInProof_2 x y := by
-  have f : ∀ τ ∈ pNeEval g, ‖(finrankIdentity τ).det‖ = nonnegativeInProof τ * nonnegativeInProof τ := fun τ h => by
+  have f : ∀ τ ∈ pNeEval g, ‖(finrankIdentity τ).det‖ = sqrtDetIm τ * sqrtDetIm τ := fun τ h => by
     have e := finrankIdentityEqNorm h h
     rw [DDImpl, ← two_smul ℝ, inv_smul_smul₀ two_ne_zero, ((coefficientNormInProof_2 g).1 τ h).2.2.2.1, abs_one, mul_one, nonnegativeIdentity_21 h,
       Complex.norm_real, Real.norm_of_nonneg (mul_self_nonneg _)] at e
@@ -119,7 +119,7 @@ theorem surjectiveEqMatrix (γ : submoduleAddSubmonoid g) : Function.Surjective 
 def DenDetCondition (g : ℕ) : Prop := ∀ γ : submoduleAddSubmonoid g, ∀ τ ∈ pNeEval g,
   ‖(den γ.1 τ).det‖ ^ 2 * ((arithmeticActionImpl γ.1 τ).map im).det = (τ.map im).det
 theorem cardEqLinearMap (hP : DenDetCondition g) (Δ : Subgroup (submoduleAddSubmonoid g)) :
-    ContDiffPosOutBoundedContinuousData (fun x y : pNeEval g => existsDetNatAbs x.1 y.1) (fun (δ : Δ) x => (den δ.1.1 x.1).det) fun x => nonnegativeInProof x.1 := by
+    ContDiffPosOutBoundedContinuousData (fun x y : pNeEval g => existsDetNatAbs x.1 y.1) (fun (δ : Δ) x => (den δ.1.1 x.1).det) fun x => sqrtDetIm x.1 := by
   have pos : ∀ (x : pNeEval g) v, 0 ≤ v ⬝ᵥ matrixInProof_17 x.1 *ᵥ v := fun x v =>
     ((coefficientNormInProof_2 g).1 _ x.2).2.2.1.posSemidef.dotProduct_mulVec_nonneg v
   have cmp : ∀ (x y : pNeEval g) v, v ⬝ᵥ matrixInProof_17 y.1 *ᵥ v ≤ 4 * comapInProof_2 x y ^ 4 * (v ⬝ᵥ matrixInProof_17 x.1 *ᵥ v) ∧
@@ -208,7 +208,7 @@ theorem differentiableGt_15 (γ : matrixSymplecticGroup g ℤ) (σ : Pt g) : Dif
 structure SubgroupArithmeticActionDenToCData (Δ : Subgroup (submoduleAddSubmonoid g)) (k : ℕ) (f : Pt g → ℂ) : Prop where
   differentiableAtGtTop : DifferentiableOnMatrixCondition f
   inv : ∀ γ ∈ Δ, ∀ τ ∈ pNeEval g, f (arithmeticActionImpl γ.1 τ) = (den γ.1 τ).det ^ k * f τ
-  bdd : ∃ C : ℝ, ∀ τ ∈ pNeEval g, ‖f τ‖ * nonnegativeInProof τ ^ k ≤ C
+  bdd : ∃ C : ℝ, ∀ τ ∈ pNeEval g, ‖f τ‖ * sqrtDetIm τ ^ k ≤ C
 variable {Δ : Subgroup (submoduleAddSubmonoid g)} {k l : ℕ} {f f' : Pt g → ℂ}
 theorem SubgroupArithmeticActionDenToCData.const (c : ℂ) : SubgroupArithmeticActionDenToCData Δ 0 fun _ => c :=
   ⟨differentiableOn_const _, fun _ _ _ _ => by simp, ‖c‖, fun _ _ => by simp⟩
@@ -231,22 +231,22 @@ theorem SubgroupArithmeticActionDenToCData.pow (h : SubgroupArithmeticActionDenT
   | succ n ih => simpa only [pow_succ, Nat.mul_succ] using ih.mul h
 
 def arithmeticActionDen (Δ : Subgroup (submoduleAddSubmonoid g)) (k : ℕ) (σ τ : Pt g) : ℂ := ∑' δ : Δ, (existsDetNatAbs (arithmeticActionImpl δ.1.1 τ) σ * (den δ.1.1 τ).det)⁻¹ ^ k
-theorem continuousNonnegative : Continuous (nonnegativeInProof (g := g)) :=
+theorem continuousNonnegative : Continuous (sqrtDetIm (g := g)) :=
   Real.continuous_sqrt.comp (continuous_const.fun_mul (continuous_id.matrix_map continuous_im).matrix_det)
 theorem continuousGt_37 (σ : Pt g) : Continuous fun τ => existsDetNatAbs τ σ :=
   Continuous.matrix_det (A := fun τ : Pt g => -I • (τ - grpOver σ)) (by fun_prop)
 theorem continuousNonnegative_2 {σ : Pt g} (hσ : σ ∈ pNeEval g) (h0 : ∀ δ : Δ, ∀ τ ∈ pNeEval g, pm δ.1.1 σ τ ≠ 0)
-    (h : ∀ R : ℝ, ∃ u : Δ → ℝ, Summable u ∧ ∀ τ ∈ pNeEval g, ‖existsDetNatAbs τ σ‖ / (nonnegativeInProof τ * nonnegativeInProof σ) ≤ R → ∀ δ : Δ,
-      ‖(pm δ.1.1 σ τ)⁻¹ ^ k‖ * (nonnegativeInProof τ * nonnegativeInProof σ) ^ k ≤ u δ) : DifferentiableOnMatrixCondition (arithmeticActionDen Δ k σ) := fun c hc => by
+    (h : ∀ R : ℝ, ∃ u : Δ → ℝ, Summable u ∧ ∀ τ ∈ pNeEval g, ‖existsDetNatAbs τ σ‖ / (sqrtDetIm τ * sqrtDetIm σ) ≤ R → ∀ δ : Δ,
+      ‖(pm δ.1.1 σ τ)⁻¹ ^ k‖ * (sqrtDetIm τ * sqrtDetIm σ) ^ k ≤ u δ) : DifferentiableOnMatrixCondition (arithmeticActionDen Δ k σ) := fun c hc => by
   have c1 : subIsSymm c ∈ pNeEval g := by
     rw [smulSndEq hc]
     exact hc
-  have n1 : Continuous fun x : Fin g → Fin g → ℂ => nonnegativeInProof (subIsSymm x) * nonnegativeInProof σ := (continuousNonnegative.comp' continuousInProof_75).fun_mul continuous_const
+  have n1 : Continuous fun x : Fin g → Fin g → ℂ => sqrtDetIm (subIsSymm x) * sqrtDetIm σ := (continuousNonnegative.comp' continuousInProof_75).fun_mul continuous_const
   have n2Impl := mul_pos (nonnegativeEqDet c1).1 (nonnegativeEqDet hσ).1
-  have toNNRealSubmodule : Tendsto (fun x => ‖existsDetNatAbs (subIsSymm x) σ‖ / (nonnegativeInProof (subIsSymm x) * nonnegativeInProof σ)) (𝓝 c) (𝓝 (‖existsDetNatAbs (subIsSymm c) σ‖ / (nonnegativeInProof (subIsSymm c) * nonnegativeInProof σ))) :=
+  have toNNRealSubmodule : Tendsto (fun x => ‖existsDetNatAbs (subIsSymm x) σ‖ / (sqrtDetIm (subIsSymm x) * sqrtDetIm σ)) (𝓝 c) (𝓝 (‖existsDetNatAbs (subIsSymm c) σ‖ / (sqrtDetIm (subIsSymm c) * sqrtDetIm σ))) :=
     (((continuousGt_37 σ).comp' continuousInProof_75).norm.tendsto c).div (n1.tendsto c) n2Impl.ne'
-  obtain ⟨u, hu, h1⟩ := h (‖existsDetNatAbs (subIsSymm c) σ‖ / (nonnegativeInProof (subIsSymm c) * nonnegativeInProof σ) + 1)
-  have d := differentiableAtInProof_11 (fun (δ : Δ) x => (pm δ.1.1 σ (subIsSymm x))⁻¹ ^ k) (hu.div_const ((nonnegativeInProof (subIsSymm c) * nonnegativeInProof σ / 2) ^ k)) (c := c) (by
+  obtain ⟨u, hu, h1⟩ := h (‖existsDetNatAbs (subIsSymm c) σ‖ / (sqrtDetIm (subIsSymm c) * sqrtDetIm σ) + 1)
+  have d := differentiableAtInProof_11 (fun (δ : Δ) x => (pm δ.1.1 σ (subIsSymm x))⁻¹ ^ k) (hu.div_const ((sqrtDetIm (subIsSymm c) * sqrtDetIm σ / 2) ^ k)) (c := c) (by
     filter_upwards [mvPolynomialIdentity_88 c1, toNNRealSubmodule.eventually_le_const (lt_add_one _),
       (n1.tendsto c).eventually_const_le (half_lt_self n2Impl)] with x x1 x2Impl powBoundInProof_2 δ
     refine ⟨((differentiableGt_15 δ.1.1 σ x).fun_inv (h0 δ _ x1)).fun_pow k, (le_div_iff₀ (pow_pos (half_pos n2Impl) k)).2 ?_⟩

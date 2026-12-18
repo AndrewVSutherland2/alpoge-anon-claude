@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.ComputableDegreeBounds.ScalarColumnImage
+import P.TranscendenceValuations.ComputableDegreeBounds.PairBlock
 import P.TranscendenceValuations.EffectiveIdealMembership.UniformPoints4
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.CardValuationSubringCondition
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace ComputableCondition_5
 
@@ -71,4 +71,4 @@ theorem intervalIntegrableEqIic (a : ℕ → ℝ) (ha0 : a 0 = 0) (ha1Impl : a 1
 
 end ComputableCondition_5
 end Core
-end DeductionImpl
+end ClassFieldTheory

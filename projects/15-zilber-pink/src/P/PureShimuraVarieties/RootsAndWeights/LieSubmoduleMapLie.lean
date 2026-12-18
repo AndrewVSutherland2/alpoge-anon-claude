@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.RootsAndWeights.BinaryPolynomial
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.X
+namespace PureShimura.MatrixLieAlgebras.X
 open Matrix LieAlgebra LieModule PureShimura.Lie PureShimura.LT Finset
 variable {𝔤 : Type} [LieRing 𝔤] [LieAlgebra ℂ 𝔤] [FiniteDimensional ℂ 𝔤] [IsSimple ℂ 𝔤] {H 𝔲 : LieSubalgebra ℂ 𝔤} {r : ℕ}
   {b : Basis (Fin r) H} [IsKilling ℂ 𝔲] {𝔥 : LieSubalgebra ℂ 𝔲} {𝓜 : Set 𝔲} {μ y : 𝔲}
@@ -183,4 +183,4 @@ theorem minpolyIdentityGenIdentity (coeffIffRange : IsOfFinAddOrderLinearIndepen
     (LieSubmodule.subset_lieSpan rfl))).ge k)) (by simpa only [compl_compl] using k3 (by linarith)) (LieSubmodule.subset_lieSpan rfl))
 theorem binaryPolynomial_5 : LieMatrixConditionCondition := minpolyIdentityGenIdentity LT.R.ackMembershipElimMap LT.R.binaryPolynomial_7
 
-end PureShimura.BinaryPolynomialImpl.X
+end PureShimura.MatrixLieAlgebras.X

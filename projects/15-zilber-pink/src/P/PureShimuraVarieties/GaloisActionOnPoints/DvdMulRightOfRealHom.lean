@@ -8,7 +8,7 @@ open Matrix Complex Filter Topology PureShimura.GaloisActionOnPoints.Ab
 open AutomorphicForms (adjoinEqA)
 open AutomorphicForms.P (arithmeticActionMembership arithmeticActionIdentity)
 open MonodromyFramework.AlgImpl (canonicalHeightsMulNonneg)
-variable {D : Dt} {K : HasDerivAtCondition D} (H : filterInProof_5) (lv : F.CanonicalHeightsImpl) (ixImpl : mvPolynomialInProof_2.OneCardCondition) (bs : BSImpl) {k w r N M : ℕ} {x y : MatrixMvPolynomialCondition D.n ℝ} {c d : numberFieldHeight D}
+variable {D : Dt} {K : HasDerivAtCondition D} (H : filterInProof_5) (lv : F.MemCongruenceSubgroupIff) (ixImpl : mvPolynomialInProof_2.OneCardCondition) (bs : BSImpl) {k w r N M : ℕ} {x y : MatrixMvPolynomialCondition D.n ℝ} {c d : numberFieldHeight D}
   {β γ : memPts D.n} {e : FlipCondition D.n ℝ} {θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} {a a' g : FlipCondition D.n ℚ} {f f' : DerivationMatrixCondition D}
 
 theorem subMembershipLePow (v : M ∣ N) : D.subMembership N ≤ D.subMembership M :=

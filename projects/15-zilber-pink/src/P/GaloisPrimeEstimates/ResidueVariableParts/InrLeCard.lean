@@ -13,14 +13,14 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
-private theorem rangeIoiLeLog_3 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+private theorem rangeIoiLeLog_3 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
     {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (inrInProof_2 : Finset (ν × (L ≃ₐ[ℚ] L))) (ha0 : ∀ i ∉ inrInProof_2, a i = 0)
-    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (AlgebraicNumbersImpl i.1.1) (a i.1)) {P : Nat.Primes} (errInProof_14 : P ∈ sc.ω.S) (γ : ν)
+    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (argumentInProof_130 i.1.1) (a i.1)) {P : Nat.Primes} (errInProof_14 : P ∈ sc.ω.S) (γ : ν)
     (τ' : L ≃ₐ[ℚ] L) : rangeIoi sc.n (a (γ, τ')) (a (γ, τ')) ≤ sc.n * Real.log sc.Y := by
   have h7 : (7 : ℝ) ≤ P := by exact_mod_cast sc.ω.naturalInProof P errInProof_14
   have hHahnSeriesIdentity : 1 ≤ sc.Y := by linarith [(sc.existsComputableEffectiveCase P errInProof_14).2]
@@ -34,11 +34,11 @@ private theorem rangeIoiLeLog_3 {sc : UltrafilterTendstoAtTopRepData} {ν : Type
     rw [this]
     exact mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg hHahnSeriesIdentity)
 
-theorem inrInProof_11 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+theorem inrInProof_11 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
     {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (inrInProof_2 : Finset (ν × (L ≃ₐ[ℚ] L))) (ha0 : ∀ i ∉ inrInProof_2, a i = 0)
-    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (AlgebraicNumbersImpl i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) {o : ℝ}
+    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (argumentInProof_130 i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) {o : ℝ}
     (ho : 1000 * (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ^ 2 * sc.e * sc.T ^ 2 ≤ o) (γ : ν)
-    {X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hX : IsUniformLocal X) :
+    {X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hX : IsUniformLocal X) :
     |radius (w.spanUniv_11 inrInProof_2 J γ X) ^ 2 - PairMemDomUpperData.rangeIoi_15 sc a γ| ≤ o := by
   classical
   obtain ⟨P, errInProof_14, s, hs, E, hE, hd⟩ := HconeSysTheory.zModGt_24 w inrInProof_2 ha0 J hc γ hX
@@ -52,12 +52,12 @@ theorem inrInProof_11 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {Algebra
     refine (Finset.sum_subset (Finset.subset_univ s) fun τ' _ h => ?_).symm
     rw [ha0 _ fun h' => h ((hs τ').2 h')]
     simp [rangeIoi]
-  have hc2Impl : radius (boxSum s fun τ' => w.derivationInProof.coneImpl P sc.n (a (γ, τ')) (E τ')) ^ 2 = PairMemDomUpperData.rangeIoi_15 sc a γ := by
+  have hc2Impl : radius (boxSum s fun τ' => w.derivationInProof.localDigitFiltration P sc.n (a (γ, τ')) (E τ')) ^ 2 = PairMemDomUpperData.rangeIoi_15 sc a γ := by
     rw [hcone, hfam]
     refine Finset.sum_congr rfl fun τ' h => ?_
     have Ji := J ⟨(γ, τ'), hJImpl τ' h⟩
-    exact coneIdentity_8 w.fueterPolyaConjectureStatement hlo Ji.supp Ji.supp
-  set c := radius (boxSum s fun τ' => w.derivationInProof.coneImpl P sc.n (a (γ, τ')) (E τ')) with hCEqAdd
+    exact coneIdentity_8 w.window_spec hlo Ji.supp Ji.supp
+  set c := radius (boxSum s fun τ' => w.derivationInProof.localDigitFiltration P sc.n (a (γ, τ')) (E τ')) with hCEqAdd
   set x := radius (w.spanUniv_11 inrInProof_2 J γ X)
   set D : ℝ := (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) with hD
   have hD1 : 1 ≤ D := by
@@ -93,11 +93,11 @@ theorem inrInProof_11 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {Algebra
     _ ≤ 1000 * D ^ 2 * sc.e * sc.T ^ 2 := by nlinarith [mul_le_mul_of_nonneg_left hT hk]
     _ ≤ o := ho
 
-theorem inrLeCard_2 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+theorem inrLeCard_2 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
     {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (inrInProof_2 : Finset (ν × (L ≃ₐ[ℚ] L))) (ha0 : ∀ i ∉ inrInProof_2, a i = 0)
-    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (AlgebraicNumbersImpl i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) {o : ℝ}
+    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (argumentInProof_130 i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) {o : ℝ}
     (ho : 1000 * (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ^ 2 * sc.e * sc.T ^ 2 ≤ o) (γ : ν)
-    {X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hX : IsUniformLocal X) (hPrimrecSuccIdentity : o ≤ 1) :
+    {X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hX : IsUniformLocal X) (hPrimrecSuccIdentity : o ≤ 1) :
     radius (w.spanUniv_11 inrInProof_2 J γ X) ^ 2 ≤ 2 * (Fintype.card w.D : ℝ) ^ 2 * sc.n * Real.log sc.Y + 1 := by
   classical
   obtain ⟨P, errInProof_14, -⟩ := HconeSysTheory.zModGt_24 w inrInProof_2 ha0 J hc γ hX
@@ -120,4 +120,4 @@ theorem inrLeCard_2 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {Algebraic
     _ ≤ 2 * (Fintype.card w.D : ℝ) ^ 2 * (sc.n * Real.log sc.Y) + 1 := by gcongr
     _ = 2 * (Fintype.card w.D : ℝ) ^ 2 * sc.n * Real.log sc.Y + 1 := by ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory

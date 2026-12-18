@@ -16,22 +16,22 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 def ElimNeZeroCondition_5 : Prop :=
   ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ}
     {Θ z lo U envInProof US zc : ℝ} {realInProof_114 Q₂ Q q₁ elimInProof_9 : ℕ} [NeZero realInProof_114] [NeZero Q₂] [NeZero Q] [NeZero q₁] [NeZero elimInProof_9],
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q₂ ≤ realInProof_114 → envInProof ≤ Real.log realInProof_114 → Real.log realInProof_114 + 10 * Real.log sc.T ≤ US →
+    4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q₂ ≤ realInProof_114 → envInProof ≤ Real.log realInProof_114 → Real.log realInProof_114 + 10 * Real.log sc.T ≤ US →
     Real.log Q ≤ US → zc ≤ Real.log q₁ → Real.log q₁ ≤ z →
     ∀ J₂ : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc realInProof_114 ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η),
       ∀ ζ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc q₁ ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ x)) →
         ∀ (v : Fin 3) (A : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q₂) (B' : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)
           (Z : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9), IsUniformLocal (fun o => (A o, (B' o, Z o))) →
-          radius ((setoidInProof (some (onePointZMod_3 v)) Q₂ (FamImpl.productSubmodules fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A) ^ 2 ≤ C * sc.T ^ (1 / 1000 : ℝ) * (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ∧
-            radius ((setoidInProof (some (onePointZMod_3 v)) elimInProof_9 (FamImpl.productSubmodules fun x => (ζ x).toFamImpl)).Y Z) ^ 2 ≤ C * sc.T ^ (1 / 1000 : ℝ) * (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ∧
+          radius ((setoidInProof (some (onePointZMod_3 v)) Q₂ (FamImpl.pi fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A) ^ 2 ≤ C * sc.T ^ (1 / 1000 : ℝ) * (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ∧
+            radius ((setoidInProof (some (onePointZMod_3 v)) elimInProof_9 (FamImpl.pi fun x => (ζ x).toFamImpl)).Y Z) ^ 2 ≤ C * sc.T ^ (1 / 1000 : ℝ) * (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ∧
             radius (entropyFiltration w.A.toGaussianGeometry B') ^ 2 ≤ C * sc.T ^ (1 / 1000 : ℝ) * (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ)
 
 namespace EnvSubLeIffLeAddTheory
@@ -82,7 +82,7 @@ theorem submoduleSetoid {w : ZeroFreeHalfPlane.PairMemDomUpperData} {β : ℝ} {
 theorem submoduleLeSum_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ → ℕ} [∀ x, NeZero (q x)]
     (F : ∀ x, FamImpl w (ZMod (q x))) (b : σ → ℝ) (hb0Impl : ∀ x, 0 ≤ b x)
     (hb : ∀ x (X : MixedSampleSpace → ZMod (q x)), IsUniformLocal X → radius ((F x).Y X) ^ 2 ≤ b x) :
-    submoduleInProof_46 (FamImpl.productSubmodules F) ^ 2 ≤ ∑ x, b x := by
+    submoduleInProof_46 (FamImpl.pi F) ^ 2 ≤ ∑ x, b x := by
   have hR0Impl : 0 ≤ ∑ x, b x := Finset.sum_nonneg fun x _ => hb0Impl x
   unfold submoduleInProof_46
   split_ifs with h
@@ -169,4 +169,4 @@ theorem normLeEval : ElimNeZeroCondition_5 := by
       mul_le_mul_of_nonneg_left hQ hM0Impl
     nlinarith
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2

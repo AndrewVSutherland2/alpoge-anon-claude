@@ -1,13 +1,13 @@
 import P.ShafarevichVarieties.ReductionOfIdeals.ComponentsSummandData
 import P.ShafarevichVarieties.ReductionOfIdeals.FinitePlaceApplyNonneg
-import P.ShafarevichVarieties.DerivationsAtValuations.RelativeInequalityAt2
+import P.ShafarevichVarieties.DerivationsAtValuations.SpecializesTo
 set_option autoImplicit false
 
 noncomputable section
 open MvPolynomial NumberField Height IntermediateField
 namespace ProjectiveVarieties.D
 
-namespace BinaryPolynomialImpl
+namespace Places
 variable {E K F ι : Type} [Field E] [CharZero E] [Field K] [CharZero K] [Field F]
 
 theorem clear {x : ι → E} (t : adjoin ℚ (Set.range x) = ⊤) (T : Finset E) : ∃ (u : MvPolynomial ι ℚ) (n : E → MvPolynomial ι ℚ),
@@ -32,9 +32,9 @@ theorem lift {x : ι → E} {y : ι → K} {u : MvPolynomial ι ℚ} (s : InjInj
     exact (d (EpsilonMemAdjoinRangeIffTheory.ev x y g)).imp (fun b => (m g).2 ⟨l g P e, b⟩) fun b =>
       ⟨(m _).2 ⟨l _ P' e', by rw [o]; exact b.1⟩, (congrArg ev o).trans b.2⟩
 
-end BinaryPolynomialImpl
+end Places
 
-open BinaryPolynomialImpl in
+open Places in
 theorem isAlgebraicFieldIsAlgebraicMap : SmoothHypersurfacesBGtSummandData → CharZeroNumberFieldCondition → CharZeroIntermediateFieldCondition_18 → CharZeroMvPolynomialCondition_22 := by
   intro _ varLocalHeight no E ι _ _ _ s p x ψ τ t primrecGtUnpair_2 K _ _ T fg
   classical
@@ -59,8 +59,8 @@ theorem isAlgebraicFieldIsAlgebraicMap : SmoothHypersurfacesBGtSummandData → C
   have P0 : 0 ≤ 1 + Real.log |(discr F : ℝ)| + ∑ j, logHeight₁ (ev (b j)) := by linarith
   have tendstoGtAtTop : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   have fr' : (Module.finrank ℚ F : ℝ) ≤ r := Nat.cast_le.2 fr
-  have UniformBoundsImpl : (U : Set K) ⊆ B := fun g m => addMonoidEndInProof_9 (.inr ⟨g, m⟩)
-  have hU' := fun g (m : g ∈ U) => (hU F B ev UniformBoundsImpl lieLeNorm g m).trans (subMembershipLeAck d0 tendstoGtAtTop fr' D0Impl S0)
+  have argumentInProof_165 : (U : Set K) ⊆ B := fun g m => addMonoidEndInProof_9 (.inr ⟨g, m⟩)
+  have hU' := fun g (m : g ∈ U) => (hU F B ev argumentInProof_165 lieLeNorm g m).trans (subMembershipLeAck d0 tendstoGtAtTop fr' D0Impl S0)
   obtain ⟨M, M0, valueEqZero_22, hM⟩ := den T ev
   have hLogEqBy_30 : Real.log M ≤ T.card * (d * (r + 1)) * (1 + Real.log |(discr F : ℝ)| + ∑ j, logHeight₁ (ev (b j))) := by
     refine valueEqZero_22.trans ((Finset.sum_le_card_nsmul _ _ _ fun g m => hU' g (sU m)).trans_eq ?_)
@@ -78,7 +78,7 @@ theorem isAlgebraicFieldIsAlgebraicMap : SmoothHypersurfacesBGtSummandData → C
     exact (z₀ i).1
   have hτ := primrecGtUnpair_2 F M A₀ hMap_304 fr M0 (fun g m => subalgebraExpSym (s' m)) i₀ fun w e => by
     obtain ⟨O, spanInProof_21, elimInr_5⟩ := ring lieLeNorm supportEqUpdate w
-    obtain ⟨y, subIsSymm, ny, ⟨gy, l, existsCastSubmatrix⟩, eyImpl⟩ := hvImpl O fun g m => (spanInProof_21 g).2 ⟨UniformBoundsImpl (sU m), hM w e g m⟩
+    obtain ⟨y, subIsSymm, ny, ⟨gy, l, existsCastSubmatrix⟩, eyImpl⟩ := hvImpl O fun g m => (spanInProof_21 g).2 ⟨argumentInProof_165 (sU m), hM w e g m⟩
     obtain ⟨A, e, iA, dA, onePointSubfield, xA⟩ := L y subIsSymm ny eyImpl
     have ofApplyExtIffEq := fun i => (spanInProof_21 _).1 (gy i)
     refine ⟨A, e, iA, dA, fun g m => ?_, fun i => ⟨(xA i (ofApplyExtIffEq i).1).1, by rw [(xA i (ofApplyExtIffEq i).1).2]; exact (ofApplyExtIffEq i).2⟩, l, ?_⟩

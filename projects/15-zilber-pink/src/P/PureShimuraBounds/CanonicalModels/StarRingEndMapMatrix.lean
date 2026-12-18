@@ -171,14 +171,14 @@ theorem factorialBound_62 (R : ℕ) : R.factorial ≤ A 1 R := R.factorial_le_po
   (Nat.pow_le_pow_right (by omega) (by omega))).trans (specialisesElim R))
 theorem finrankInProof_5 {d : ℕ} (h : m ≤ R) (h' : d ≤ R) : m ^ d ≤ A 1 R := ((Nat.pow_le_pow_left (by omega) _).trans
   (Nat.pow_le_pow_right (by omega) (by omega))).trans (specialisesElim R)
-theorem natDegreeNeEval (b : ContainsSpecialLinearImpl R) (e : A 1 R = m) {t : ℤ} (h : IsAlgebraicSubringCondition R z) (h' : IsAlgebraicSubringCondition R w) (l : |t| ≤ R) : IsAlgebraicSubringCondition m (z + t * w) :=
+theorem natDegreeNeEval (b : IsLarge R) (e : A 1 R = m) {t : ℤ} (h : IsAlgebraicSubringCondition R z) (h' : IsAlgebraicSubringCondition R w) (l : |t| ≤ R) : IsAlgebraicSubringCondition m (z + t * w) :=
   have o : 2 ≤ R := le_trans (by norm_num) b
   subringMono (subringCard_3 (subringMono h (xLePow_2 4 R)) (subringCard_2 (subringInProof_14 l (one_le_two.trans o)) h' o) (o.trans (xLePow_2 4 R)))
     ((powBoundUnfold (k := 8) b).trans_eq e)
-theorem mvPowerSeriesDvdDiagonal (b : ContainsSpecialLinearImpl R) (h : IsAlgebraicSubringCondition R z) : HsImpl R.factorial 1 z := ⟨(pow_one (R.factorial : ℂ)).symm ▸ (denIsIntegral R z h).2.2.2.2.1, fun σ =>
+theorem mvPowerSeriesDvdDiagonal (b : IsLarge R) (h : IsAlgebraicSubringCondition R z) : HsImpl R.factorial 1 z := ⟨(pow_one (R.factorial : ℂ)).symm ▸ (denIsIntegral R z h).2.2.2.2.1, fun σ =>
   (denIsIntegral R _ ((denIsIntegral R z h).2.2.2.1 σ)).1.trans (by
     rw [pow_one]; exact_mod_cast Nat.lt_factorial_self (le_trans (by norm_num) b))⟩
-theorem monicXPowAddCTwoNeZero (b : ContainsSpecialLinearImpl R) : IsAlgebraicSubringCondition R I := ⟨.X ^ 2 + .C 1, Polynomial.X_pow_add_C_ne_zero two_pos 1, Polynomial.natDegree_X_pow_add_C.trans_le
+theorem monicXPowAddCTwoNeZero (b : IsLarge R) : IsAlgebraicSubringCondition R I := ⟨.X ^ 2 + .C 1, Polynomial.X_pow_add_C_ne_zero two_pos 1, Polynomial.natDegree_X_pow_add_C.trans_le
   (le_trans (by norm_num) b), fun i => by
     have : 65536 ≤ R := b
     rw [Polynomial.coeff_add, Polynomial.coeff_X_pow, Polynomial.coeff_C, abs_le]; split_ifs <;> omega, by simp⟩
@@ -215,7 +215,7 @@ theorem size (s : mvPowerSeries_3 D R) (h : MvPolynomialMatrixCondition ℝ R y)
     ((Nat.abs_cast _).trans_le (Int.ofNat_le.2 ((Nat.le_mul_self _).trans w))) (t2.trans (by exact_mod_cast w)) (by rw [t1]; push_cast; rfl)
 
 theorem containsSpecialLinearLeTrans_2 : SubmoduleCompletionCondition_5 := fun auImpl gp D R y s ⟨c, h⟩ => by
-  have b : ∀ j, ContainsSpecialLinearImpl (A j R) := fun j => le_trans s.1 (rBound_3 j R)
+  have b : ∀ j, IsLarge (A j R) := fun j => le_trans s.1 (rBound_3 j R)
   obtain ⟨f, -, ζ, z1Impl, z2Impl, powMemAddSubmonoid, -, finCasesExacts⟩ := detIdentity_2 R {z | IsAlgebraicSubringCondition R z} s.1 fun _ m => m
   obtain ⟨_, _⟩ := overSpec f (fun z ⟨P, p0, _, _, p⟩ => (IsAlgebraic.extendScalars (R := ℤ) Int.cast_injective ⟨P, p0, p⟩).isIntegral)
     fun z ⟨P, p0, p1, p2, p⟩ w e => ⟨P, p0, p1, p2, (Polynomial.aeval_map_algebraMap ℚ w P).symm.trans

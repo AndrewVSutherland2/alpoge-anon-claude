@@ -7,7 +7,7 @@ public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.RpowLeRpowOfExponentGeNotNonemptyTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.RpowLeRpowOfExponentGeNotNonemptyTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 theorem logBound_88 (sc : UltrafilterTendstoAtTopRepData) : 7 ≤ sc.Y ∧ 1 ≤ Real.log sc.Y ∧ (sc.n : ℝ) ≤ sc.T := by
@@ -178,4 +178,4 @@ theorem measurableConditionCone {n j : ℕ} (hj : j ≤ n) {I : Set ℝ} (hI : M
       · simp [h1, h2]
   · unfold elimEqMatrix; funext μ; simp [show ¬ m < j by omega]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.RpowLeRpowOfExponentGeNotNonemptyTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.RpowLeRpowOfExponentGeNotNonemptyTheory

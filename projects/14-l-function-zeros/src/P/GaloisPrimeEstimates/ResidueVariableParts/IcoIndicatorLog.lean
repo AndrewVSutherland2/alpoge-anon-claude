@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.TowerConstants.MGeOneLeMulOfOneLeOfOneLe
 
 noncomputable section
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 open ZeroFreeHalfPlane
 
 variable {g : TendstoFinsetSumCondition}
@@ -346,5 +346,5 @@ theorem expStrictBound (g : TendstoFinsetSumCondition) (iA : ℕ) {Q : ℝ} (hQ 
     have e2 : ((iA : ℝ) + m) * g.η = (iA : ℝ) * g.η + (m : ℝ) * g.η := by ring
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 

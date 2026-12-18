@@ -39,7 +39,7 @@ private lemma addIdentity_693 (c : ℝ) (hc : 0 < c) :
   field_simp
   ring
 
-private lemma szpiroConjectureEqRoot (c : ℝ) (hc : 0 < c) :
+private lemma one_add_mul_inv_eq_two_add (c : ℝ) (hc : 0 < c) :
     (1 + 1 / (36 * c + 5)) * ((36 * c + 5) / (18 * c)) = 2 + 1 / (3 * c) := by
   have h : 36 * c + 5 ≠ 0 := by linarith
   have h' : c ≠ 0 := hc.ne'
@@ -74,7 +74,7 @@ theorem szpiroIndexCastNonneg_2 : CorollariesCondition_94 := by
     rw [hPBound_8, div_le_iff₀ (by positivity)]
     linarith
   have hexpImpl : (1 + ε) * a⁻¹ = 2 + 1 / (3 * c) := by
-    rw [hPBound_8, hInfinitePlace]; exact szpiroConjectureEqRoot c hc0
+    rw [hPBound_8, hInfinitePlace]; exact one_add_mul_inv_eq_two_add c hc0
   set k : ℝ := |((x ^ 3 - y ^ 2 : ℤ) : ℝ)| with hk
   have hk1Impl : 1 ≤ k := by
     have h : (1 : ℤ) ≤ |x ^ 3 - y ^ 2| := Int.one_le_abs (sub_ne_zero.mpr hxy)

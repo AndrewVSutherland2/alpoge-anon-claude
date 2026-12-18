@@ -13,15 +13,15 @@ variable {A B : Type} (F : Flat) {R : ℝ}
 def endInProof_10 (Y : kroneckerMapTraceEnd) : mvPolynomialMatrix Unit :=
   { L := Y.V, X := Y.X, T := fun _ => Y.T, d := Y.y, wt := Y.wt, finsuppStrictBound := Y.finsuppStrictBound }
 
-def comapSubmodule_3 (e : mvPolynomialMatrix A) (Y : kroneckerMapTraceEnd) : mvPolynomialMatrix A := (e.mul (endInProof_10 Y)).comapSubmodule (·, ())
+def comapSubmodule_3 (e : mvPolynomialMatrix A) (Y : kroneckerMapTraceEnd) : mvPolynomialMatrix A := (e.mul (endInProof_10 Y)).comap (·, ())
 
 theorem comapSubmoduleEqInl (e : mvPolynomialMatrix A) (Y : kroneckerMapTraceEnd) (z) :
     (comapSubmodule_3 e Y).supportLeUniv z = e.supportLeUniv (fun l => z (.inl l)) + Y.supportLeUniv fun v => z (.inr v) := by
-  simp only [comapSubmodule_3, mvPolynomialMatrix.supportLeUniv, mvPolynomialMatrix.mul, mvPolynomialMatrix.comapSubmodule, endInProof_10, kroneckerMapTraceEnd.supportLeUniv]; erw [Fintype.sum_sum_type]
+  simp only [comapSubmodule_3, mvPolynomialMatrix.supportLeUniv, mvPolynomialMatrix.mul, mvPolynomialMatrix.comap, endInProof_10, kroneckerMapTraceEnd.supportLeUniv]; erw [Fintype.sum_sum_type]
   exact add_add_add_comm _ _ _ _
 
 theorem comapSubmoduleIdentity_42 (e : mvPolynomialMatrix A) (Y : kroneckerMapTraceEnd) (c : ℝ) : (comapSubmodule_3 e Y).up c = comapSubmodule_3 (e.up c) Y := by
-  simp only [comapSubmodule_3, mvPolynomialMatrix.up, mvPolynomialMatrix.mul, mvPolynomialMatrix.comapSubmodule]; congr 1; ring
+  simp only [comapSubmodule_3, mvPolynomialMatrix.up, mvPolynomialMatrix.mul, mvPolynomialMatrix.comap]; congr 1; ring
 
 variable [Fintype A] [Fintype B]
 
@@ -34,7 +34,7 @@ theorem comapSubmoduleZXCondition (e : mvPolynomialMatrix A) (Y : kroneckerMapTr
         exacts [.inr ⟨.inl (.inl l), rfl⟩, .inr ⟨.inr v, rfl⟩, .inr ⟨.inl (.inr l), rfl⟩])
     (fun _ _ => 1) (fun l x => by rcases l with (l | l) | v <;> exact x) (fun ω z => ?_)
     (fun ω z _ => le_of_eq ?_) <;>
-    simp only [comapSubmodule_3, mvPolynomialMatrix.supportLeUniv, mvPolynomialMatrix.mul, mvPolynomialMatrix.comapSubmodule, endInProof_10, prod_const_one, one_mul] <;>
+    simp only [comapSubmodule_3, mvPolynomialMatrix.supportLeUniv, mvPolynomialMatrix.mul, mvPolynomialMatrix.comap, endInProof_10, prod_const_one, one_mul] <;>
     repeat erw [Fintype.sum_sum_type]
   all_goals ring
 
@@ -47,12 +47,12 @@ theorem comapSubmoduleZXCondition_3 (f : mvPolynomialMatrix B) (e : mvPolynomial
         exacts [.inr ⟨.inl (.inl l), rfl⟩, .inr ⟨.inl (.inr l), rfl⟩, .inr ⟨.inr v, rfl⟩])
     (fun _ _ => 1) (fun l x => by rcases l with (l | l) | v <;> exact x) (fun ω z => ?_)
     (fun ω z _ => le_of_eq ?_) <;>
-    simp only [comapSubmodule_3, mvPolynomialMatrix.supportLeUniv, mvPolynomialMatrix.mul, mvPolynomialMatrix.comapSubmodule, endInProof_10, prod_const_one, one_mul] <;>
+    simp only [comapSubmodule_3, mvPolynomialMatrix.supportLeUniv, mvPolynomialMatrix.mul, mvPolynomialMatrix.comap, endInProof_10, prod_const_one, one_mul] <;>
     repeat erw [Fintype.sum_sum_type]
   all_goals ring
 
-theorem comapSubmoduleZXCondition_2 {e e' : mvPolynomialMatrix A} (h : e.ZXCondition e') (Y : kroneckerMapTraceEnd) : (comapSubmodule_3 e Y).ZXCondition (comapSubmodule_3 e' Y) :=
-  (h.mul (ZXCondition.reflImpl _)).comapSubmodule _
+theorem comapZXCondition_2 {e e' : mvPolynomialMatrix A} (h : e.ZXCondition e') (Y : kroneckerMapTraceEnd) : (comapSubmodule_3 e Y).ZXCondition (comapSubmodule_3 e' Y) :=
+  (h.mul (ZXCondition.reflImpl _)).comap _
 
 theorem comapSubmoduleZXCondition_4 (s : ℝ) (t : mvPolynomialMatrix B) (Y : kroneckerMapTraceEnd) (u : mvPolynomialMatrix A) (k : B → A → ℚ) :
     (integralIdentityIdentity_2 s (comapSubmodule_3 t Y) u k).ZXCondition ((integralIdentityIdentity_2 s t u k).mul (Y.shift !₂[0, s])) := by
@@ -61,9 +61,9 @@ theorem comapSubmoduleZXCondition_4 (s : ℝ) (t : mvPolynomialMatrix B) (Y : kr
     (by rintro ((l | l) | v) <;> rfl)
     (fun _ _ => 1) (fun l x => by rcases l with (l | l) | v <;> exact x) (fun z => ?_)
     (fun z _ => le_of_eq ?_)
-  · simp [integralIdentityIdentity_2, kroneckerMapTraceEnd.mul, kroneckerMapTraceEnd.shift, kroneckerMapTraceEnd.leftInvSourceEq, comapSubmodule_3, mvPolynomialMatrix.mul, mvPolynomialMatrix.comapSubmodule, endInProof_10, Finset.sum_mul]
+  · simp [integralIdentityIdentity_2, kroneckerMapTraceEnd.mul, kroneckerMapTraceEnd.shift, kroneckerMapTraceEnd.leftInvSourceEq, comapSubmodule_3, mvPolynomialMatrix.mul, mvPolynomialMatrix.comap, endInProof_10, Finset.sum_mul]
     exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
-  · simp only [integralIdentityIdentity_2, kroneckerMapTraceEnd.supportLeUniv, kroneckerMapTraceEnd.mul, kroneckerMapTraceEnd.shift, kroneckerMapTraceEnd.leftInvSourceEq, comapSubmodule_3, mvPolynomialMatrix.mul, mvPolynomialMatrix.comapSubmodule, endInProof_10]
+  · simp only [integralIdentityIdentity_2, kroneckerMapTraceEnd.supportLeUniv, kroneckerMapTraceEnd.mul, kroneckerMapTraceEnd.shift, kroneckerMapTraceEnd.leftInvSourceEq, comapSubmodule_3, mvPolynomialMatrix.mul, mvPolynomialMatrix.comap, endInProof_10]
     repeat erw [Fintype.sum_sum_type]
     exact (fun a b c p q r => by ring : ∀ a b c p q r : ℝ,
       a + b + c + (p + q + r) = a + c + b + (p + r + q)) _ _ _ _ _ _

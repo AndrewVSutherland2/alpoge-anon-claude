@@ -12,7 +12,7 @@ const fmt = n => n.toLocaleString('en-US');
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const LS = k => 'alp' + k;
 // The data of an earlier edition has the same paths: the version in the query keeps a browser from using a cached copy.
-const DATA_VERSION = '20261216b';
+const DATA_VERSION = '20261218a';
 async function loadGz(url) {
   const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + DATA_VERSION);
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);

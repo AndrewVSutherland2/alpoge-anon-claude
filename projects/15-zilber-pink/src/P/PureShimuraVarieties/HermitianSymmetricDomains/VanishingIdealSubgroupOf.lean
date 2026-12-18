@@ -203,7 +203,7 @@ theorem int : CanonicalHeightsPolynomialCondition := fun lv ho nu D M κ _ θ �
     ← c1 i i.2.le]
 
 theorem continuousArithmeticAction {n : ℕ} (γ : memPts n) : Continuous (arithmeticAction γ) := continuous_const.matrix_mulVec continuous_id
-theorem pNeNatDegree_2 (lv : F.CanonicalHeightsImpl) (fkImpl : F.IsCompactRelBoundCondition) (cl : IsClosed D.X) {M : ℕ} {Λ U y} (f : AddSubgroupEncardCondition D M Λ) (N : D.SubSubmoduleCondition U y) {C : Set (MatrixMvPolynomialCondition D.n ℝ)}
+theorem pNeNatDegree_2 (lv : F.MemCongruenceSubgroupIff) (fkImpl : F.IsCompactRelBoundCondition) (cl : IsClosed D.X) {M : ℕ} {Λ U y} (f : AddSubgroupEncardCondition D M Λ) (N : D.SubSubmoduleCondition U y) {C : Set (MatrixMvPolynomialCondition D.n ℝ)}
     (c1 : C ⊆ D.X) (c2 : IsCompact C) : ∃ K ⊆ D.submoduleSubmodule U y, IsCompact K ∧ ∀ x ∈ D.submoduleSubmodule U y, x ∈ fixedFieldMemIcc (D.subMembership M) C → x ∈ fixedFieldMemIcc Λ K := by
   have := f.2
   let φ := fun γ : D.subMembership M => (arithmeticAction γ.1 '' D.submoduleSubmodule U y, (γ : _ ⧸ Λ.subgroupOf (D.subMembership M)))

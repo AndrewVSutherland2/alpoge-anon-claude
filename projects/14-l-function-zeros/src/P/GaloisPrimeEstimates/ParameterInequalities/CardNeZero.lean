@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.AlgebraicIntegerResidues.CardNeZero
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -57,4 +57,4 @@ theorem cardNeZero_3 (w : PairMemDomUpperData L) {ω : TotalDegreeRegularConditi
   intro h0
   exact hP hPs ((w.iffNeZeroPowNeZero hPs a).2 h0)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

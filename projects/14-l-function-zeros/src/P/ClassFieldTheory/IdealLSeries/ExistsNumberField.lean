@@ -13,7 +13,7 @@ import P.ClassFieldTheory.ArtinReciprocity.IsArithFrobAtValuationBound
 import P.ClassFieldTheory.LSeriesContinuation.InfinitePlaceNormBound
 import P.ClassFieldTheory.LSeriesContinuation.NormBound3
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -37,8 +37,8 @@ theorem existsNumberField_10 {K : Type} [Field K] [NumberField K] (c : NumberFie
       exact (c.eq_zero_iff _ hJImpl).mpr hnc
     rw [hc' I, pow_mul, hc _ hJImpl hJcImpl, one_pow]
   obtain ⟨L, _, _, _, _, hab, ψ, a, ha, hψ⟩ := toFunEqValuationBound_2 hn hζ c' hToFunIdentity
-  have hr : NumberFieldIsGaloisCondition := DeductionImpl.infinitePlaceNormBound
-  have hhk : NumberFieldDifferentiableCondition := DeductionImpl.normBoundInProof_14
+  have hr : NumberFieldIsGaloisCondition := ClassFieldTheory.infinitePlaceNormBound
+  have hhk : NumberFieldDifferentiableCondition := ClassFieldTheory.normBoundInProof_14
   have hagreeImpl : ∀ p : Ideal (𝓞 K'), p.IsMaximal → ¬ a ≤ p →
       c'.toFun p = (IicPrimeCardCondition.galInProof hr ψ).toFun p := by
     intro p hp hap
@@ -61,4 +61,4 @@ theorem existsNumberField_10 {K : Type} [Field K] [NumberField K] (c : NumberFie
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

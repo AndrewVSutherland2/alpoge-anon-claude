@@ -14,7 +14,7 @@ attribute [local irreducible] SiegelOptimalBounds.E PureShimuraBounds.A
 variable {P κ : Type} [Fintype κ] {j : ℕ} {Y V : Set P} {𝒯 : Finset (Finset κ)} {θ : P → κ → ℂ}
 
 theorem hNeSubmodule (G : OptimalSubvarieties.DomIntegralIdentityFinFaceData) (fx : subgroupRingAut) (valuationLtOne : ContainsSpecialLinearCardCondition_3) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) (finsuppAntidiagIffDegree : F.ModelInProof Y θ 𝒯) (hV : F.Subvariety Y (isHomogeneousIdentity θ) V) {R v e w : ℕ}
-    (ev : F.dim Y (isHomogeneousIdentity θ) V = v) (hd : MvPolynomialUnivCondition θ v e V) (hAckBound : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (hw : Fintype.card κ * (e + 1) ^ (v + 1) + j * v ≤ w)
+    (ev : F.dim Y (isHomogeneousIdentity θ) V = v) (hd : MvPolynomialUnivCondition θ v e V) (hAckBound : SiegelOptimalBounds.IsLarge R) (hw : Fintype.card κ * (e + 1) ^ (v + 1) + j * v ≤ w)
     (c1 : w + 2 + j * Fintype.card κ ≤ R) (c2 : (e + 1) ^ (v + 1) ≤ R) (c3Impl : 1 + (v + 1) * e ≤ R) (ofNatCond : 1 + j ≤ R)
     (cc : Fin (w + 2) → Fin j → κ) : ∃ H : MvPolynomial (Fin (w + 2)) ℤ, H ≠ 0 ∧ submoduleInProof_39 (E 2 R) H ∧ (∃ k, H.IsHomogeneous k) ∧
       ∀ p ∈ pXImpl j V, aeval (finrankEqSubmodule θ p ∘ cc) H = 0 := by
@@ -123,13 +123,13 @@ theorem sMemEval (fx : subgroupRingAut) (finsuppAntidiagIffDegree : F.ModelInPro
     fun W a b c y m => q3Impl y ⟨W, ⟨a, b, c⟩, m⟩⟩
   rwa [Set.ncard_eq_toFinset_card _ oneMemPow] at powBoundInProof
 
-theorem ackLtAckRightLe {k R : ℕ} (b : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (l : k ≤ 999 := by norm_num) : E k R ≤ PureShimuraBounds.A 3 R :=
+theorem ackLtAckRightLe {k R : ℕ} (b : SiegelOptimalBounds.IsLarge R) (l : k ≤ 999 := by norm_num) : E k R ≤ PureShimuraBounds.A 3 R :=
   have : 65536 ≤ R := b
   (ackBound_13 (by omega) (by omega)).trans ((show ack 6 R = PureShimuraBounds.A 1 R by unfold PureShimuraBounds.A; rfl).le.trans (monotoneIterateOfIdLeLtAckRightLe_2 (by norm_num) R))
 
-theorem lowGen (G : OptimalSubvarieties.DomIntegralIdentityFinFaceData) (fx : subgroupRingAut) (valuationLtOne : ContainsSpecialLinearCardCondition_3) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) (p2 : IntegralClosureBounds.BinaryPolynomialImpl) : hImageDisjoint := by
+theorem lowGen (G : OptimalSubvarieties.DomIntegralIdentityFinFaceData) (fx : subgroupRingAut) (valuationLtOne : ContainsSpecialLinearCardCondition_3) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) (p2 : IntegralClosureBounds.GrowthBoundOfCoeffBound) : hImageDisjoint := by
   intro P κ _ Y θ 𝒯 subMembershipSubalgebra submoduleInProof_61 b c finsuppAntidiagIffDegree s1 s2 _ hb hn _ H d V hV hd
-  have B : SiegelOptimalBounds.ContainsSpecialLinearImpl (d + b) := le_trans hb le_add_self
+  have B : SiegelOptimalBounds.IsLarge (d + b) := le_trans hb le_add_self
   have a1 : ∀ {k}, Le k (d + b) (Fintype.card κ) := Le.subInProof_2 (hn.trans le_add_self)
   have a2 : ∀ {k}, Le k (d + b) (F.dim Y (isHomogeneousIdentity θ) V) := Le.subInProof_2 (((linearIndependentMemSubmodule G finsuppAntidiagIffDegree hV hd).1.trans hn).trans le_add_self)
   have a3 : ∀ {k}, Le k (d + b) d := Le.subInProof_2 le_self_add

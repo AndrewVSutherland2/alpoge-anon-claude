@@ -14,7 +14,7 @@ open Metric MvPolynomial
 variable {D : Dt} {Λ Γ : Subgroup (memPts D.n)}
 
 def PrimrecPrimrecRelCondition (D : Dt) (G : Subgroup (memPts D.n)) (U : CoeffConstantZeroCondition D.n) (S : Set (MatrixMvPolynomialCondition D.n ℝ)) : Prop := ∃ y, D.SubSubmoduleCondition U y ∧ S = fixedFieldMemIcc G (D.submoduleSubmodule U y)
-theorem mulVecLinEqSubmoduleSubmodule (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) {γ} (g : γ ∈ D.subMembership 1) {U y} (h : D.SubSubmoduleCondition U y) :
+theorem mulVecLinEqSubmoduleSubmodule (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) {γ} (g : γ ∈ D.subMembership 1) {U y} (h : D.SubSubmoduleCondition U y) :
     D.SubSubmoduleCondition (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) ∧ arithmeticAction γ '' D.submoduleSubmodule U y = D.submoduleSubmodule (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) := by
   obtain ⟨a, b, -⟩ := mulVecLinArithmeticAction D D _ U y ((lv D 1).2 γ (subgroupEquiv_2 lv g)) h
   rw [show matrixInProof_4 (algebraMapIffMul γ) = idealIdentity ℝ γ from Matrix.ext fun _ _ => Rat.cast_intCast _] at a b
@@ -26,7 +26,7 @@ theorem inrBoundIff_4 (le : Λ ≤ Γ) (U S') : PrimrecPrimrecRelCondition D Γ 
   exact ⟨fun ⟨y, a, e⟩ => ⟨_, ⟨y, a, rfl⟩, e.trans (equivMulRight le _).symm⟩,
     fun ⟨_, ⟨y, a, e⟩, e'⟩ => ⟨y, a, (e'.trans (congrArg _ e)).trans (equivMulRight le _)⟩⟩
 
-theorem genClosedConditionGt (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) {κ : Type} {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} (K : SchemeBranchSmoothCurveIntegralData D θ Γ Λ) :
+theorem genClosedConditionGt (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) {κ : Type} {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} (K : SchemeBranchSmoothCurveIntegralData D θ Γ Λ) :
     SiegelModularVarieties.F.ClosedConditionIsLeastCondition D.X (coeffEqSign D Λ) fun S => ∃ U, PrimrecPrimrecRelCondition D Λ U S := by
   obtain ⟨g1, -, le, -, -, -, -, -, n, gen, sp, -⟩ := K
   have s1 : ∀ S, (∃ U, PrimrecPrimrecRelCondition D Λ U S) → SiegelModularVarieties.F.Subvariety D.X (coeffEqSign D Λ) S := fun S ⟨U, y, u, e⟩ => e ▸ sp U y u
@@ -144,8 +144,8 @@ theorem ballLtDim (n1 : SiegelModularVarieties.F.submoduleMatrix) (k1Impl : Sieg
   exact (rel k1Impl k2Impl kroneckerMapEqTrace B.model z ⟨_, z1Impl 0 o, hc₀⟩ ((d3 Z z2Impl).ge.trans ((n1 _ _ _ q1Impl).2.2.2.1 _ _
     ((topIdentity_2 Γ Z).ge.trans ((SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.inrBoundInclusion powMemAddSubmonoid).trans v2.le)))) j).imp fun R b => ⟨b.1, fun t s => b.2 _ (z1Impl _ (m t s).2) (m t s).1⟩
 
-theorem matrixAckMembership (n1 : SiegelModularVarieties.F.submoduleMatrix) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Impl : SiegelModularVarieties.F.ModelClosedConditionCondition_2) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) (hc : Lie.PtsBijOnCondition)
-    (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (fr : SubringAddSubgroupCondition) (ch : BasisDifferentiableCondition) (ixImpl : OneCardCondition) (ho : CastGtContinuousOnCondition) (psImpl : SubMembershipClosedCondition) (isHomogeneousIdentity : MatrixIsHomogeneousCondition) (sp : SubringCharZeroCondition_3)
+theorem matrixAckMembership (n1 : SiegelModularVarieties.F.submoduleMatrix) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Impl : SiegelModularVarieties.F.ModelClosedConditionCondition_2) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (hc : Lie.PtsBijOnCondition)
+    (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (fr : SubringAddSubgroupCondition) (ch : BasisDifferentiableCondition) (ixImpl : OneCardCondition) (ho : CastGtContinuousOnCondition) (psImpl : SubMembershipClosedCondition) (isHomogeneousIdentity : MatrixIsHomogeneousCondition) (sp : SubringCharZeroCondition_3)
     (snd : SubringBaseCondition → InlIdentityUnivCondition) : G.ForAllDataOverCondition := fun boundedDegreePolynomial as al subringInProof_18 aevalIff_2 _ ge => by
   suffices h : ∀ (D : Dt) Γ, DimCondition D.L D.y₀ Γ → ClosedConditionDimCondition_4 D.L D.y₀ Γ ∧ FrameDifferentiableOnCondition D.L D.y₀ Γ ∧ ClosedConditionSubmoduleCondition_4 D.L D.y₀ Γ from
     fun n L J Γ m a => ⟨snd boundedDegreePolynomial n L J Γ m a, h ⟨n, L, J, m⟩ Γ a⟩

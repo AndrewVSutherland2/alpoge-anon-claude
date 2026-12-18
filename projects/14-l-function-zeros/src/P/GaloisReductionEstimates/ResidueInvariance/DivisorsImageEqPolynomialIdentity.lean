@@ -9,15 +9,15 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance.ProdAssocAddRightCancelTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
   {S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p}
 
-theorem divisorsImageEqPolynomialIdentity (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) :
+theorem divisorsImageEqPolynomialIdentity (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) :
     ∃ B : FamElimInrDepNilData, B.Is (fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o)) ∧
       L2Filtration.IsOpposite (S.polynomialIdentity (B.top w.W)) (S.polynomialIdentity (B.existsCharZeroIsAlgClosed w.W)) ∧
       ∀ v, D.repEqZero D.Y ⊞₂ D.repEqZero (fun o => (D.submoduleZMod_4 v o, D.divisorsImage.T₀ o)) = S.polynomialIdentity (B.top w.W) := by
@@ -31,12 +31,12 @@ theorem divisorsImageEqPolynomialIdentity (D : NeZeroAlgebraicNumbersCurData w s
     hind.mono (fun _ _ h => h) (D.divisorsImage.inrInProof_3 ())
   have hP : IsUniformLocal (pairVariables (fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o)) D.Y) := indepIff.2 ⟨hE0, hYLePow, hIndepIdentity_131⟩
   have hT : IsUniformLocal fun o => (D.divisorsImage.X o, D.divisorsImage.T₀ o, D.Y o) :=
-    ExportDependsOnTheory.submoduleIndep hP (Equiv.prodAssoc (expIdentity w.D N) carrierInProof_13 (expIdentity w.D (AlgebraicNumbersImpl (.inr ()))))
+    ExportDependsOnTheory.submoduleIndep hP (Equiv.prodAssoc (expIdentity w.D N) carrierInProof_13 (expIdentity w.D (argumentInProof_130 (.inr ()))))
   obtain ⟨B, hB, -⟩ := IsUniformLocal.rangeIdentity hT (AbsSubLeExpectEqSumDivCardTheory.indepGt hT.1)
   refine ⟨B, hB, ?_, ?_⟩
   · simpa only [one_smul] using ArtinLSeries.LamDenseIsDenseLamData.resTop S B 1
   · intro v
-    let e : expIdentity w.D (AlgebraicNumbersImpl (.inr ())) → (expIdentity w.D N × carrierInProof_13) ≃ (expIdentity w.D N × carrierInProof_13) := fun y =>
+    let e : expIdentity w.D (argumentInProof_130 (.inr ())) → (expIdentity w.D N × carrierInProof_13) ≃ (expIdentity w.D N × carrierInProof_13) := fun y =>
       (Equiv.addRight (expIdentity_2 (w.linearIndependentMemSubmodule 1) N (D.ul v * lieLeNorm (w.linearIndependentMemSubmodule 1) y))).prodCongr (Equiv.refl carrierInProof_13)
     obtain ⟨hOneIdentity_15, hFilterIdentity⟩ := Indep.mvPolynomialDvdAeval hE0 hIndepIdentity_131 e
     have hV : (fun o => e (D.Y o) (D.divisorsImage.X o, D.divisorsImage.T₀ o)) = fun o => (D.submoduleZMod_4 v o, D.divisorsImage.T₀ o) := by

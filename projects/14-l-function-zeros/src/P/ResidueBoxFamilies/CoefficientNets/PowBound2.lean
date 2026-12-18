@@ -110,7 +110,7 @@ theorem powBoundInProof_778 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C →
     FamilyOperations.distLeAdd (mulNotMemNonunits (w := w) 𝓔 N ϖ R) (Θ ^ C) (100 * m) (ResidueFamilyEstimates.oneInProof sc 7) →
     ∀ ζ : ∀ β : matrixInProof_2 κ 0, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl hMap β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) →
     Le (matrixZMod_8 (k := 0) 𝓔 N (N₁ := q')) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
-      (FamilyOperations.add (FamImpl.filterLocal ((m - 0 : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + 0 : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun β => (ζ β).toFamImpl)))
+      (FamilyOperations.add (FamImpl.filterLocal ((m - 0 : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + 0 : ℕ) : ℝ≥0) (FamImpl.pi fun β => (ζ β).toFamImpl)))
       (C₁ * ((m + 1) * ResidueFamilyEstimates.oneInProof sc 7)) := by
   obtain ⟨AlgebraicNumbersSurjSurjectiveClass, hHmono_23⟩ := existsSubmoduleNeZero
   refine ⟨4 * AlgebraicNumbersSurjSurjectiveClass + 208, 12, ?_⟩

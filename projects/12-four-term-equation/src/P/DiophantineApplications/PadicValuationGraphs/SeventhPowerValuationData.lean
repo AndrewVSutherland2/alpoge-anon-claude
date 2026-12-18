@@ -1,7 +1,7 @@
 import P.DiophantineApplications.PadicValuationGraphs.Complex
 
 noncomputable section
-namespace Arithmetic.FourTermSeventhPowers
+namespace Arithmetic.ValuationComplexes
 open Classical
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
@@ -68,4 +68,4 @@ def algebraMapLeMul {R : Type} [CommRing R] (s : Fin 6 → R) : Matrix (Fin 3) (
 def NumberFieldFractionalIdealCondition_3 : Prop := ∀ k, w (a k) = maxCoordinateValuation w a → ∀ i j,
   w ((algebraMapLeMul (sig D δ a k)).adjugate i j) < (maxWronskianRatio D w a * maxCoordinateValuation w a) ^ 2
 
-end Arithmetic.FourTermSeventhPowers
+end Arithmetic.ValuationComplexes

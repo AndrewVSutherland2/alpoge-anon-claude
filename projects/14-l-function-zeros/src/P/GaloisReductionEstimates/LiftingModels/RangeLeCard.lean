@@ -13,32 +13,32 @@ public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.NcardUnivNcardImageLeTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.NcardUnivNcardImageLeTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem locIdentity_8 (w : PairMemDomUpperData L) {ν : Type} [Fintype ν] [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-    (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (hX : IsUniformLocal fun o γ => X γ o) {x y : ν} (hxy : x ≠ y) (u : ℤ) :
+theorem locIdentity_8 (w : PairMemDomUpperData L) {ν : Type} [Fintype ν] [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
+    (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (hX : IsUniformLocal fun o γ => X γ o) {x y : ν} (hxy : x ≠ y) (u : ℤ) :
     ∃ g : mixedRenamingGroup, moveVar g (X x) = w.submoduleSubfieldZMod 1 (X x) (fun o => (u : 𝓞 L) * w.submoduleInProof_5 1 (X y) o) ∧
       moveVar g⁻¹ (X x) = w.submoduleSubfieldZMod 1 (X x) (fun o => (-u : 𝓞 L) * w.submoduleInProof_5 1 (X y) o) ∧
       ∀ γ, γ ≠ x → moveVar g (X γ) = X γ ∧ moveVar g⁻¹ (X γ) = X γ := by
-  let Z : MixedSampleSpace → (∀ γ : {γ // γ ≠ x}, expIdentity w.D (AlgebraicNumbersImpl γ)) := fun o γ => X γ o
-  have hsplit : IsUniformLocal (pairVariables (X x) Z) := submoduleIndep hX (Equiv.piSplitAt x fun γ => expIdentity w.D (AlgebraicNumbersImpl γ))
+  let Z : MixedSampleSpace → (∀ γ : {γ // γ ≠ x}, expIdentity w.D (argumentInProof_130 γ)) := fun o γ => X γ o
+  have hsplit : IsUniformLocal (pairVariables (X x) Z) := submoduleIndep hX (Equiv.piSplitAt x fun γ => expIdentity w.D (argumentInProof_130 γ))
   obtain ⟨hXIdentity_6, -, hind⟩ := indepIff.1 hsplit
-  let e : (∀ γ : {γ // γ ≠ x}, expIdentity w.D (AlgebraicNumbersImpl γ)) → expIdentity w.D (AlgebraicNumbersImpl x) ≃ expIdentity w.D (AlgebraicNumbersImpl x) := fun z =>
-    Equiv.addRight (expIdentity_2 (w.linearIndependentMemSubmodule 1) (AlgebraicNumbersImpl x) ((u : 𝓞 L) * lieLeNorm (w.linearIndependentMemSubmodule 1) (z ⟨y, hxy.symm⟩)))
+  let e : (∀ γ : {γ // γ ≠ x}, expIdentity w.D (argumentInProof_130 γ)) → expIdentity w.D (argumentInProof_130 x) ≃ expIdentity w.D (argumentInProof_130 x) := fun z =>
+    Equiv.addRight (expIdentity_2 (w.linearIndependentMemSubmodule 1) (argumentInProof_130 x) ((u : 𝓞 L) * lieLeNorm (w.linearIndependentMemSubmodule 1) (z ⟨y, hxy.symm⟩)))
   obtain ⟨g, hg1, hg2⟩ := locIdentity_5 hXIdentity_6 hind e
   have hinv : ∀ o, (g⁻¹ : mixedRenamingGroup).1.symm o = g.1 o := fun o => rfl
   refine ⟨g, by rw [hg1]; rfl, ?_, fun γ hγ => ⟨?_, ?_⟩⟩
   · funext o
-    have h1 : X x o = X x (g.1 o) + expIdentity_2 (w.linearIndependentMemSubmodule 1) (AlgebraicNumbersImpl x) ((u : 𝓞 L) * lieLeNorm (w.linearIndependentMemSubmodule 1) (X y (g.1 o))) := by
+    have h1 : X x o = X x (g.1 o) + expIdentity_2 (w.linearIndependentMemSubmodule 1) (argumentInProof_130 x) ((u : 𝓞 L) * lieLeNorm (w.linearIndependentMemSubmodule 1) (X y (g.1 o))) := by
       have := congrFun hg1 (g.1 o)
       simpa [moveVar, Function.comp, e, Z] using this
     have h2 : X y o = X y (g.1 o) := by
       have := congrFun (congrFun hg2 (g.1 o)) ⟨y, hxy.symm⟩
       simpa [moveVar, Function.comp, Z] using this
-    show X x ((g⁻¹ : mixedRenamingGroup).1.symm o) = X x o + expIdentity_2 (w.linearIndependentMemSubmodule 1) (AlgebraicNumbersImpl x) ((-u : 𝓞 L) * lieLeNorm (w.linearIndependentMemSubmodule 1) (X y o))
+    show X x ((g⁻¹ : mixedRenamingGroup).1.symm o) = X x o + expIdentity_2 (w.linearIndependentMemSubmodule 1) (argumentInProof_130 x) ((-u : 𝓞 L) * lieLeNorm (w.linearIndependentMemSubmodule 1) (X y o))
     rw [hinv, h1, h2, neg_mul, ← expIdentityIdentity_2, ← expIdentityIdentity_2, map_neg, add_neg_cancel_right]
   · funext o
     exact congrFun (congrFun hg2 o) ⟨γ, hγ⟩
@@ -48,9 +48,9 @@ theorem locIdentity_8 (w : PairMemDomUpperData L) {ν : Type} [Fintype ν] [Deci
     rw [hinv]
     simpa [moveVar, Function.comp, Z] using this.symm
 
-theorem existsSmulInvSmulCastNeZero {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {ν : Type} [Fintype ν] [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ}
-    [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof)
-    (X X' : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (hX : ∀ γ, IsUniformLocal (X γ)) (g : mixedRenamingGroup) (hg : ∀ γ, moveVar g (X γ) = X' γ) :
+theorem existsSmulInvSmulCastNeZero {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {ν : Type} [Fintype ν] [DecidableEq ν] {argumentInProof_130 : ν → ℕ}
+    [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
+    (X X' : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (hX : ∀ γ, IsUniformLocal (X γ)) (g : mixedRenamingGroup) (hg : ∀ γ, moveVar g (X γ) = X' γ) :
     g • Λ.mvPolynomialEqAeval X = Λ.mvPolynomialEqAeval X' := by
   show g • boxSum Finset.univ (fun γ => Λ.part γ (X γ)) = boxSum Finset.univ (fun γ => Λ.part γ (X' γ))
   rw [spanIdentity_2]
@@ -105,4 +105,4 @@ theorem rangeLeCard_3 (w : PairMemDomUpperData L) (p : valuationSubringInProof L
     _ = quantitativeInProof p ^ Fintype.card w.D := by
         rw [Set.ncard_univ, Nat.card_eq_fintype_card, Fintype.card_fun, ZMod.card]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.NcardUnivNcardImageLeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.NcardUnivNcardImageLeTheory

@@ -82,7 +82,7 @@ theorem mulMemTop_2 (ssImpl : ChevalleyGroups.MvPolynomialTopCondition_138) (F :
       (mvPolynomialIff σ (γ.lieInProof_4 m').2 (y' := τ.toRingHom ∘ (R *ᵥ Y)) (by rw [← mulVec_mulVec, baseInProof_2, mapMatrixIdentity_7, fractionRingSubring τ p]) zMod_4
         ((algebraMapIdentity_2 (c := H.L.c) _ _).symm.trans ((congrArg (Matrix.map · τ.toRingHom) hboundaryEq).trans (diagonal_map τ.toRingHom.map_zero)))
         fun i q => (map_ne_zero τ.toRingHom).2 (hideal i q))
-    exact ⟨m, fun j q => (hω.ex γ.toTwoFamGenSymData m j).imp fun i s => hω.scalarColumnImage q s.1⟩
+    exact ⟨m, fun j q => (hω.ex γ.toTwoFamGenSymData m j).imp fun i s => hω.apply_eq_zero_of_ne q s.1⟩
   · have m := mul_mem (mul_mem r1 p) r2
     refine gMemTop_3 σ χ (fun i s m m0 => smul_ne_zero m0.ne' (hideal i s)) m fun a a' s => mul_left_cancel₀ s ?_
     have := congrFun₂ ((γ.lieInProof_4 m).2 (R *ᵥ Y)) a a'

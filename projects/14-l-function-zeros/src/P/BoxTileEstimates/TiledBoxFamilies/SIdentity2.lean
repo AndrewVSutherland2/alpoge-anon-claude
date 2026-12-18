@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoi
 public import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
 public import P.GaloisReductionEstimates.EquivariantFamilies.SubmoduleMatrix2
 public import P.ResidueConePoints.CoordinateUpdates.UpdateHconv
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.BoxTileEstimates.TiledBoxFamilies.PowBound3
 
 @[expose] public section

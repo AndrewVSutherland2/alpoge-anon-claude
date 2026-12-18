@@ -1,7 +1,7 @@
 module
 public import P.ThetaIntegralModels.ThetaConstants.TendstoGtCexp
 public import P.ThetaIntegralModels.SiegelModularForms.WeightedHomogeneousComponentTendstoPiNhds
-public import P.ThetaIntegralModels.SiegelModularForms.BoundedDegreeImplMono
+public import P.ThetaIntegralModels.SiegelModularForms.BoundedMono
 
 @[expose] public section
 

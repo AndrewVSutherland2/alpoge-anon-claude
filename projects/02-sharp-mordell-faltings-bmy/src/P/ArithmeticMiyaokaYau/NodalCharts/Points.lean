@@ -460,7 +460,7 @@ lemma valueEqZero_1456 (h2u : IsUnit (2 : O)) {k : Type} [Field k] [Algebra O k]
   exact (mul_eq_zero.1 this).resolve_left hAddLePmin
 
 include hx hy h2 hδ in
-lemma pointsImpl (h2u : IsUnit (2 : O)) (k : Type) [Field k] [Algebra O k] :
+lemma singularPoints_equiv_multipleRoots (h2u : IsUnit (2 : O)) (k : Type) [Field k] [Algebra O k] :
     Nonempty ({p : existsCharZeroIsAlgClosed_2 O x →ₐ[O] k // ∀ b, p (δ b) = 0} ≃
       {c : k // aeval c a = 0 ∧ aeval c a.derivative = 0}) := by
   have hc : ∀ c : {c : k // aeval c a = 0 ∧ aeval c a.derivative = 0},
@@ -584,7 +584,7 @@ theorem presMvPolynomial : IntegralConditionCondition_4 := by
         (Arithmetic.SmoothCurve.jacobianWith (fun _ : Fin 1 => presMvPolynomial.rel a) p) := hδ
   refine ⟨presMvPolynomial.fin hrep, presMvPolynomial.mvPolynomialEqEval hrep hadj,
     fun k _ _ => presMvPolynomial.polynomialIdentity hrep hx hy hy2 h2u hn k, δ, ?_, ⟨1, _, hδ⟩, ?_,
-    fun k _ _ => presMvPolynomial.pointsImpl hrep hx hy hy2 hLe_2 h2u k⟩
+    fun k _ _ => presMvPolynomial.singularPoints_equiv_multipleRoots hrep hx hy hy2 hLe_2 h2u k⟩
   · intro h
     obtain ⟨u, hu⟩ := h2u
     have h0 : (2 : existsCharZeroIsAlgClosed_2 O x) * presMvPolynomial.adjoinRoot_5 hrep = 0 := by

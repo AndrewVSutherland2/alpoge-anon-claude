@@ -7,7 +7,7 @@ namespace UniformBoundedness.subIff
 open ProjectiveDynamics MvPolynomial Module IntermediateField Filter ValuationHeightToolkit FunctionFieldHeights ENNReal
 noncomputable section
 
-def containsSpecialLinear_14 (σ : UltrafilterTendstoAtTopRepData) : DynamicalSmallPoints.ContainsSpecialLinearImpl.snocLast where
+def containsSpecialLinear_14 (σ : UltrafilterTendstoAtTopRepData) : DynamicalSmallPoints.PreimageHeightDrop.snocLast where
   σ := σ
   K _ := ⟨⊥, inferInstance⟩
   neg _ := (σ.limsupENNRealIdentity _).trans (σ.limsupENNRealEqZero ofReal_ne_top)

@@ -133,12 +133,12 @@ theorem distLePow_8 [DecidableEq σ] {𝔭 : valuationSubringInProof} (hWeighted
   have hF := FamImpl.famInProof_2 h
   have hF' := FamImpl.famInProof_2 h'
   set sumMemSubmodule_2 : σ × Fin R.n → ℝ≥0 := fun p => if p.1 = α then 0 else a p with hrestImpl
-  have statement_eq_proof_type : W.K (Function.update Z α Z') sumMemSubmodule_2 = W.K Z sumMemSubmodule_2 := W.embeddingSubtypeEq hF' hF _ fun β ⟨j, hj⟩ =>
+  have argumentInProof_159 : W.K (Function.update Z α Z') sumMemSubmodule_2 = W.K Z sumMemSubmodule_2 := W.embeddingSubtypeEq hF' hF _ fun β ⟨j, hj⟩ =>
     Function.update_of_ne (fun e => hj (ite_eq_left e)) _ _
   obtain ⟨e, p⟩ := W.sumEqZeroGt hF a α ha
   obtain ⟨e', p'⟩ := W.sumEqZeroGt hF' a α ha
   rw [← hrestImpl] at e p
-  rw [← hrestImpl, statement_eq_proof_type, Function.update_self] at e' p'
+  rw [← hrestImpl, argumentInProof_159, Function.update_self] at e' p'
   have hcd : W.contDiffAtEqFderiv 𝔭 (W.K Z sumMemSubmodule_2) (W.elimInProof_26 o t (Z α)) = 0 := hc Z z h hz _ (W.rangeMembership_4 hF t α) _ ⟨sumMemSubmodule_2, rfl⟩
   have h4 := ProbabilityTheoryMeasurableIdTheory.distLePow_3 W hWeightedHomogeneousComponent (p.trans p'.symm).le hδ
   rw [hcd, mul_zero, add_zero, ← e, ← e'] at h4

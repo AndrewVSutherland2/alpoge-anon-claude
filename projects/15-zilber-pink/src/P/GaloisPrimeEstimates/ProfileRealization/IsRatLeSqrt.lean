@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -143,4 +143,4 @@ theorem PairMemDomUpperData.isRatLeSqrt_2 (w : PairMemDomUpperData L) (ω : Tota
     simpa [projFixedByStabilizer] using this
   linarith [dist_triangle (w.polynomialIdentity P u) (projFixedByStabilizer Z (w.polynomialIdentity P v)) (projFixedByStabilizer Z ((w.core P).evalEqZero_2 x))]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

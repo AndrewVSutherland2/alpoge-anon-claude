@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.RootMonodromy.Curves
+import P.MilnorWoodMethod.RootMonodromy.RootMonodromyInputs
 
 noncomputable section
 
@@ -54,7 +54,7 @@ private def mulActionInProof_3 (Z : Type) : MulAction Unit Z where
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
-private def towerConstants_11 (X : Type) [TopologicalSpace X] : TowerConstantsImpl X where
+private def towerConstants_11 (X : Type) [TopologicalSpace X] : CoveringTower X where
   G := Unit
   Z := X
   act := mulActionInProof_3 X

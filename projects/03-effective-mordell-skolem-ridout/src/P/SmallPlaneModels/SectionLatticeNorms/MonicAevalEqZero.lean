@@ -40,11 +40,11 @@ private theorem ContinuousOnPtsCondition.coeffInProof_32 (h : η.ContinuousOnPts
     split_ifs <;> simp
   · simpa [coeff_X_pow, hj] using hc
 
-theorem ContinuousOnPtsCondition.uMemAbcAndLogarithmicRadicalBound (h : η.ContinuousOnPtsCondition l W y G) {u : K} (hu : η.RelIndexCondition u)
-    (ht : ∀ j, j < η.transcendentalEqFinrank → ValuationCoeffCondition l (η.aevalIdentityTrace (u * y ^ j))) : u ∈ η.abc_and_logarithmicRadicalBound l := by
+theorem ContinuousOnPtsCondition.uMemIntegralClosureAtPlace (h : η.ContinuousOnPtsCondition l W y G) {u : K} (hu : η.RelIndexCondition u)
+    (ht : ∀ j, j < η.transcendentalEqFinrank → ValuationCoeffCondition l (η.aevalIdentityTrace (u * y ^ j))) : u ∈ η.integralClosureAtPlace l := by
   have hP := h.finsuppEqAdd
-  have hy : η.RelIndexCondition y := subringInclusion h.yMemAbcAndLogarithmicRadicalBound
-  refine h.abcAndLogarithmicRadicalBoundIffIs hu ?_
+  have hy : η.RelIndexCondition y := subringInclusion h.yMemIntegralClosureAtPlace
+  refine h.mem_integralClosure_of_mem hu ?_
   obtain ⟨pb, hgen, hdim⟩ := hP.genEqDim
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap F K).injective
   have hdivImpl : ∀ i, (minpolyDiv F⟮η.T⟯ y).coeff i ∈ W := by

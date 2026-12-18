@@ -163,7 +163,7 @@ theorem targetLeLog {ε : ℝ} (hε : 0 < ε) : ∀ᶠ m : ℕ in atTop, ∃ q :
     push_cast at hLogBoundIdentity_4
     linarith
   · obtain ⟨P, G, ι, rfl⟩ := F.isGaloisLeFinrank
-    simp only [distBound_61, TensorValuation.comapSubmoduleIdentity_4, not_lt] at hdiag
+    simp only [distBound_61, TensorValuation.comapIdentity_4, not_lt] at hdiag
     obtain ⟨Φ, hlip, valuationAlgebraMap_5⟩ := hHdiag_8 G ι (fun p p' hp => by simpa using hd p p' hp) (by linarith)
     obtain ⟨h₁, h₂⟩ := hdiagInProof_2 h hh G ι Φ hlip valuationAlgebraMap_5
     have hvalImpl := logBound_92 G hg L τ μ hμ (fun s => Φ (withLpToLp_3 s)) (fun e => Φ (withLpToLp_2 e))

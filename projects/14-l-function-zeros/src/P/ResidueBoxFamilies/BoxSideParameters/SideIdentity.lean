@@ -10,7 +10,7 @@ public import P.ResidueBoxFamilies.RampProfiles.LogLeSqrt3
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroUnpairPair2
 public import P.ResidueBoxFamilies.BoxSideParameters.LeTransMaxBound
 public import P.ResidueBoxFamilies.BoxSideParameters.MatrixIdentity
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.BoxSideParameters.SubmoduleLeSqrt
 public import P.ResidueBoxFamilies.BoxSideParameters.MatrixIdentity2
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
@@ -146,7 +146,7 @@ theorem sideIdentity (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
           _ = Θ ^ 3 := by ring
       have d : Θ ^ 7 ≤ C' * Θ ^ 7 := le_mul_of_one_le_left (by positivity) hHCIdentity
       linarith
-  have hHcIdentity_5 : ∀ c' : ℕ, c' ≤ c → RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c' B x sc h := fun c' hc' => CutOutInWeightImpl.PostCarrier.leTransMaxBound hx hc' hSE
+  have hHcIdentity_5 : ∀ c' : ℕ, c' ≤ c → RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c' B x sc h := fun c' hc' => ProductFamilyEstimates.PostCarrier.leTransMaxBound hx hc' hSE
   have hP0 : 0 ≤ 2 / 5 * h * C' * Θ ^ 6 :=
     mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) (by linarith)) (by linarith)) (pow_nonneg hFrameIdentity_4 6)
   obtain ⟨unpairPair, sqrtInProof_23, unpairPair_7⟩ : ∃ unpairPair : ℕ, 2 / 5 * h * C' * Θ ^ 6 ≤ unpairPair ∧ (unpairPair : ℝ) ≤ 2 / 5 * h * C' * Θ ^ 6 + 1 :=
@@ -296,7 +296,7 @@ theorem sideIdentity (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
     have c1 : C₃ * ε ≤ C * ε := mul_le_mul_of_nonneg_right hC3 hε0
     have c2 := mul_le_mul_of_nonneg_right hC3 hro
     exact mul_le_mul_of_nonneg_right (by linarith) hSqrtEqMulNonneg
-  · refine BoxShearEstimates.artinLSeriesAct ?_ ?_ hSideUnpairPair_4
+  · refine BoxShearEstimates.productApprox_mono ?_ ?_ hSideUnpairPair_4
     · have a : C₃ * (sc.n : ℝ) ≤ C * sc.n := mul_le_mul_of_nonneg_right hC3 (Nat.cast_nonneg _)
       have b : (c₃ : ℝ) * Real.log sc.T ≤ c * Real.log sc.T :=
         mul_le_mul_of_nonneg_right (by exact_mod_cast hc₃) hLogEqLogNonneg_5

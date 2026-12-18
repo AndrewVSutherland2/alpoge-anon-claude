@@ -45,8 +45,8 @@ theorem exceptionalSubFinrank_3 : ErgodicHeights.repEqZero.IdealValuationSubring
 theorem exceptionalSubFinrank_2 : EffectiveDefinability.ValuationSubringEvalCondition := (EffectiveDefinability.FinSuccEquivBindTheory.constantZeroIdeal (exceptionalInProof_16) (exceptionalInProof_14) (exceptionalSubFinrank_3))
 theorem subFinrankNonnegative : ErgodicHeights.A.ValuationSubringMatrixCondition_3 := (ErgodicHeights.IffFgExistsMemNeZeroOfNeBotTheory.subFinrank_2)
 theorem nonnegativeExceptional : ErgodicHeights.A.IdealValuationSubringCondition_3 := (ErgodicHeights.IffFgExistsMemNeZeroOfNeBotTheory.valuationLeCard)
-theorem nonnegativeExceptional_2 : ErgodicHeights.A.nonUnitalSubalgebra := (ErgodicHeights.CoeffCSuccCoeffMulXZeroTheory.nonnegativeInProof (exceptionalInProof_16))
-theorem containsSpecialLinear_12 : ErgodicHeights.A.NumberFieldFinrankCondition_111 := (ErgodicHeights.AtTopMulConstCRkMonoTheory.ContainsSpecialLinearImpl.cRkRange)
+theorem nonnegativeExceptional_2 : ErgodicHeights.A.nonUnitalSubalgebra := (ErgodicHeights.CoeffCSuccCoeffMulXZeroTheory.exists_rootOfUnity_reduction (exceptionalInProof_16))
+theorem containsSpecialLinear_12 : ErgodicHeights.A.NumberFieldFinrankCondition_111 := (ErgodicHeights.AtTopMulConstCRkMonoTheory.BigSystemCriterion.cRkRange)
 theorem uniformPointsTop_2 : ErgodicHeights.A.ValuationSubringAevalCondition_2 := (ErgodicHeights.ExistsSubsetFiniteImageEqIsTheory.containsSpecialLinear_4 (nonnegativeExceptional))
 theorem exceptionalUniformPoints : ErgodicHeights.A.NumberFieldFinrankCondition_2 := ((containsSpecialLinear_12) (nonnegativeExceptional) (uniformPointsTop_2))
 theorem exceptionalUniformPoints_2 : ErgodicHeights.A.ValuationSubringContainsSpecial_2 := (ErgodicHeights.IsEquivalentChooseIsEquivalentIffTheory.V.inlInrAevalIdentity (nonnegativeExceptional) (exceptionalUniformPoints))
@@ -73,7 +73,7 @@ theorem uniformPoints_172 : UniformPoints.CutOutInWeightDominatesCondition := Un
 theorem uniformPoints_195 : UniformPoints.UniformUniformBoundsCondition := UniformPoints.PowersetMapsToTheory.uniformPoints_10
 theorem uniformPoints_219 : UniformPoints.UniformCmpCondition := UniformPoints.FgAdjoinOfFiniteRelrankBotLeftTheory.valuationLtOne_6 UniformBounds.Top.uniformBounds_5 UniformBounds.Top.uniformBounds_8 UniformBounds.Top.uniformBounds_26 UniformBounds.Top.uniformBounds_14
 theorem uniformBounds_40 : UniformPoints.IntermediateFieldGeneralType := uniformPoints_258 (uniformPoints_244 uniformPoints_159)
-theorem algebraicIndependentAlgebraic (cert : SmoothHypersurfaces.EffectiveFormImpl.PrimrecNumberFieldCondition) : UniformPoints.QuantitativeImpl ∧ UniformPoints.CoeffConditionUniformPointsCondition :=
+theorem algebraicIndependentAlgebraic (cert : SmoothHypersurfaces.EffectiveFormImpl.PrimrecNumberFieldCondition) : UniformPoints.UniformSmoothLangCount ∧ UniformPoints.CoeffConditionUniformPointsCondition :=
   have m := UniformPoints.rangeEqIdeal uniformPoints_265 uniformPoints_226 uniformPoints_250 (uniformPoints_197 cert) uniformPoints_261 uniformPoints_180 uniformPoints_264 uniformBounds_40 uniformPoints_155
   ⟨m, UniformPoints.cardLePow_13 m.1 uniformBounds_40 uniformPoints_211 uniformPoints_172 uniformPoints_195 uniformPoints_146 UniformBounds.Top.addSubgroupInProof_10 uniformPoints_219⟩
 end UniformPoints.Top

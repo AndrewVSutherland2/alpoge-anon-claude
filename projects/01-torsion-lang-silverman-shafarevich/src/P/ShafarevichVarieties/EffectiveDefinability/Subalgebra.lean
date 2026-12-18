@@ -1,7 +1,7 @@
 import P.ShafarevichVarieties.EffectiveDefinability.QuotUnpairPair
 import P.ShafarevichVarieties.EffectiveDefinability.EncPrimrec
 import P.ShafarevichVarieties.EffectiveDefinability.XIdentity
-import P.ShafarevichVarieties.EffectiveDefinability.StatementEqProofType
+import P.ShafarevichVarieties.EffectiveDefinability.MonomialEqDefinable
 import P.ShafarevichVarieties.EffectiveDefinability.MulEqPow
 import P.ShafarevichVarieties.EffectiveDefinability.UnpairPrimrec4
 import P.ShafarevichVarieties.EffectiveDefinability.ValuationConditionAevalIdentity

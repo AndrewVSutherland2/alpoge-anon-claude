@@ -181,11 +181,11 @@ theorem algebraMapMaxIdentity [IrreducibleSubmoduleCondition Ω F] (hC : CardInj
   exact h y V hV
 
 theorem countBound [IrreducibleSubmoduleCondition Ω F] (hC : CardInjectiveSupportMonomialPrimes) (t : Ω) {μ : PlaceImpl Ω F → ℝ} {𝒱 : Finset (ValuationSubring F)}
-    {z : ℝ} (h : CountImpl t E n b d μ 𝒱 z) : CountImpl t E n b d' μ 𝒱 z where
-  theoremProved := h.theoremProved
+    {z : ℝ} (h : PlaceWeightBounds t E n b d μ 𝒱 z) : PlaceWeightBounds t E n b d' μ 𝒱 z where
+  algebraMap_integer_mem := h.algebraMap_integer_mem
   depth := algebraMapMaxIdentity hs hd E hC t h.depth
-  top q hq h0 hV := h.top q hq h0 fun V hV' => (hV V hV').trans (maxIdentity_10 hs hd (h.theoremProved V hV'))
-  twist q hq h0 hV := h.twist q hq h0 fun V hV' => (hV V hV').trans (injectiveIdentityIdentity_3 hs hd (h.theoremProved V hV'))
+  top q hq h0 hV := h.top q hq h0 fun V hV' => (hV V hV').trans (maxIdentity_10 hs hd (h.algebraMap_integer_mem V hV'))
+  twist q hq h0 hV := h.twist q hq h0 fun V hV' => (hV V hV').trans (injectiveIdentityIdentity_3 hs hd (h.algebraMap_integer_mem V hV'))
   can := h.can
 
 end MonoFamIsClosedIInterData

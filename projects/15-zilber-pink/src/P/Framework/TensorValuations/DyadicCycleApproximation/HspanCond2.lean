@@ -33,7 +33,7 @@ theorem notPosHdiam (h : ¬ DyadicCycleLowerBound) : ¬ FlatCondition_2 memConst
   have hNeInProof : hm (0, true, ⟨0, by omega⟩) ≠ hm (0, false, ⟨0, by omega⟩) := fun he => by
     simpa [he, hκ] using hlen 0 ⟨0, by omega⟩
   haveI : Nontrivial Λ := ⟨⟨_, _, hNeInProof⟩⟩
-  set G := F.toTensorValuation.comapSubmodule pos
+  set G := F.toTensorValuation.comap pos
   have hd : ∀ p q, G.d p q = dist (pos p) (pos q) := fun p q => by simp [G, F.d_eq_dist]
   set c := 4 * (κ : ℝ) + 8 + G.g (id : Λ → Λ) * Real.log #(univ : Finset Λ).offDiag
   obtain ⟨u, ⟨L, J, hJ0Impl, hJImpl, hS, hL⟩, hu, hcu⟩ :=
@@ -43,7 +43,7 @@ theorem notPosHdiam (h : ¬ DyadicCycleLowerBound) : ¬ FlatCondition_2 memConst
   have hT := OffDiagOneLtTwoTheory.pushEvalIdentity (β := β) hinj (by omega) hcoImpl hu hJ0Impl hJImpl expInProof_149 hH hL (by
     rw [hκ, hβ]; have := Real.log_two_lt_d9; push_cast; nlinarith)
   have hE : (univ : Finset Λ).offDiag.Nonempty := ⟨(_, _), by simpa using hNeInProof⟩
-  have key := TensorValuation.distLeAdd.le' (hF.comapSubmodule pos) (integralExpLen.finrankEqSubmodule β) (valueNeZero_8 (expLenNeZero hE) β)
+  have key := TensorValuation.distLeAdd.le' (hF.comap pos) (integralExpLen.finrankEqSubmodule β) (valueNeZero_8 (expLenNeZero hE) β)
     hT id
   rw [TensorValuation.push', TensorValuation.pow] at key
   have lo := logLePolynomial G (Q := Fin (2 ^ u)) hm (l := κ) fun i j => by rw [hd, hlen]

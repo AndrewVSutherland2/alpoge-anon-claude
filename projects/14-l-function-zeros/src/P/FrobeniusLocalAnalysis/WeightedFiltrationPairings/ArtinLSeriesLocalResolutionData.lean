@@ -44,7 +44,7 @@ def artinLSeriesLocalResolutionData_17 {M : ℕ} (a b : MeasurableBddAboveCarrie
   | none => a
   | some _ => b
 
-theorem expIdentityLeMul (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem expIdentityLeMul (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ → ∀ X₀ : MixedSampleSpace → expIdentity E.w.D F.q,
       IsUniformLocal (fun ω => (X₀ ω, fun k => F.elimInProof_4 k ω)) →
       MatrixDerivationCondition E.w.toExt E.sc.T F.spanUniv_3 ∧ MatrixDerivationCondition E.w.toExt E.sc.T (spanUniv_13 F) ∧

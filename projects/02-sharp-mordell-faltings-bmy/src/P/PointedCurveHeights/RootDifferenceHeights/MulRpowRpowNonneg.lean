@@ -70,11 +70,11 @@ theorem polynomialEqTransitionMap {d m : ℕ} {ε B : ℝ} (hd : 3 ≤ d) (hm : 
   have hV0 : MvPolynomial.eval ![x, z] G ≠ 0 := by rw [← hV]; exact pow_ne_zero m hy
   have hMulRpow := hB G L hG hsq hL x z H hxz hV0 hH
   have hradImpl : idealMembership (MvPolynomial.eval ![x, z] G) ≤ |(y : ℝ)| := by
-    rw [← hV]; exact CurvesImpl.maxMapZero.idealMembershipBound_3 hy hm
+    rw [← hV]; exact SuperellipticBounds.maxMapZero.idealMembershipBound_3 hy hm
   have hLogEqLogNatCastNonneg_4 : 0 ≤ idealMembership (MvPolynomial.eval ![x, z] G) :=
     Finset.prod_nonneg (fun p _ => Nat.cast_nonneg p)
   have hymImpl : |(y : ℝ)| ^ m ≤ (d + 1) * L * H ^ d := by
-    have h := CurvesImpl.maxMapZero.mvPolynomialLePow hG hL x z
+    have h := SuperellipticBounds.maxMapZero.mvPolynomialLePow hG hL x z
     rw [← hH, ← hV, Int.cast_pow, abs_pow] at h
     exact h
   have hIsIntegralIdentity : |(y : ℝ)| ≤ (((d : ℝ) + 1) * L * H ^ d) ^ (1 / m : ℝ) := by

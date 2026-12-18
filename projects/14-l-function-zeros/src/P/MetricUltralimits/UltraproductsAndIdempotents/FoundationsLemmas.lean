@@ -15,7 +15,7 @@ public import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 public import P.MetricUltralimits.UltraproductsAndIdempotents.SeparationQuotientZeroSmul
 public import P.Framework.SubmoduleSystems.CAT0Geometry.ProdMkLeftHn
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.AddEqMatrix
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 public import P.Framework.SubmoduleSystems.MeasuredSystems.RealValuedLattice
 public import P.Framework.SubmoduleSystems.MeasuredSystems.DirectedPartialSups
 public import P.Framework.SubmoduleSystems.MeasuredSystems.UltrafilterSubmoduleSystemProduct
@@ -29,7 +29,7 @@ public import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 public import P.Framework.SubmoduleSystems.L2Filtrations.MixedMoment
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.MvPolynomialIffHyperfilter
 public import P.Framework.SubmoduleSystems.CAT0Geometry.PolynomialMvPolynomial
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.ComapSubmodule
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.Map
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.UnivLeAdd
 public import P.Framework.SubmoduleSystems.CAT0Geometry.L2Point
 public import P.Framework.SubmoduleSystems.CAT0Geometry.Isometry
@@ -45,7 +45,7 @@ public import P.Framework.SubmoduleSystems.MeasuredSystems.MeasuredSubmoduleSyst
 public import P.Framework.SubmoduleSystems.MeasuredSystems.OverValuationCondition
 public import P.Framework.SubmoduleSystems.MeasuredSystems.FiniteMassSubmoduleSystemSub
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.FinrankLeMinpoly
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.FiniteMassSubmoduleSystemLaxHom
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.LipschitzWith
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.SubmoduleSystemSub

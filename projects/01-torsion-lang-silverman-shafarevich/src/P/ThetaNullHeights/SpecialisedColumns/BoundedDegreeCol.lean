@@ -116,7 +116,7 @@ theorem boundedDegreeCol_4 (hk : k ≤ g) (I : Fin k → 𝓗.E) : Bounded (G^[8
   · rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_fin, Nat.sub_add_cancel hk]
     exact hG.mulLeMax (i := 7) (hG.up hgs (by norm_num)) (hG.add_memInProof le_rfl hgs)
 
-theorem boundedDegreeMemUniv (hk : k ≤ g) (j : VariantsImpl 𝓗 k) : Bounded (G^[9] s) (variantsMvPolynomial 𝓗 a₀ E₀ col σ j) := by
+theorem boundedDegreeMemUniv (hk : k ≤ g) (j : AuxVarIndex 𝓗 k) : Bounded (G^[9] s) (variantsMvPolynomial 𝓗 a₀ E₀ col σ j) := by
   have hPowEqInvAnti_2 : s ≤ G^[8] s := hG.bLePow 8 s
   rcases j with ⟨i, j⟩ | I | q | c
   · exact boundedDegree (boundedDegreeCol_3 hG hS a₀ E₀ col σ hk i j) (hG.powLeSize (by norm_num) le_rfl)
@@ -128,7 +128,7 @@ theorem boundedDegreeMemUniv (hk : k ≤ g) (j : VariantsImpl 𝓗 k) : Bounded 
     exact hG.up (hG.add_memInProof (i := 1) (hG.bLePow 1 s) h1) (by norm_num)
   · exact boundedDegreeMvPolynomial_2
 
-theorem boundedDegreeCol (hk : k ≤ g) (hPc : ∀ c, Bounded (G s) (idealInProof_3 c)) (j : VariantsImpl 𝓗 k) :
+theorem boundedDegreeCol (hk : k ≤ g) (hPc : ∀ c, Bounded (G s) (idealInProof_3 c)) (j : AuxVarIndex 𝓗 k) :
     Bounded (G^[9] s) (variantsMvPolynomial_2 𝓗 a₀ E₀ col σ T idealInProof_3 α f j) := by
   have hr : g - k ≤ s := (Nat.sub_le g k).trans (finrankLeNcard hS).2.2.2.2.1
   have mulIdentity_8 : k ≤ s := hk.trans (finrankLeNcard hS).2.2.2.2.1

@@ -89,14 +89,14 @@ theorem existsNeZeroMatrix_5 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
   obtain ⟨ζ, hζ, hN⟩ := hc c hc₀ Θ B x w sc h η β m r σ₀ g q q₁ k₀ D R o ν e U δ δ₁ subringInProof_5 neZeroSubring em H Y
   have hΘ : (1 : ℝ) ≤ Θ := le_trans (by norm_num) H.step.ge
   have hT : 1 ≤ sc.T := le_trans (one_le_pow₀ hΘ) H.step.pow_le
-  have hh : 0 < h := lt_of_lt_of_le (lt_of_lt_of_le zero_lt_one (one_le_pow₀ hT)) H.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh : 0 < h := lt_of_lt_of_le (lt_of_lt_of_le zero_lt_one (one_le_pow₀ hT)) H.scales.hPowLeH
   have hOneBound_22 : η ≤ 1 / 50 := le_trans H.hLe_3 (by norm_num)
   have hrn : r ≤ sc.n := by exact_mod_cast H.r_le
   have hs0 : 0 ≤ Real.sqrt (((r : ℝ) + 1) * Fintype.card (σ₀ × Fin (r + 1))) := Real.sqrt_nonneg _
   by_cases hex : ∃ X : MixedSampleSpace → Box fun _ : σ₀ × Fin (r + 1) => q, IsUniformLocal X
   · obtain ⟨X, hX⟩ := hex
     rw [submoduleIdentity_5 _ X hX]
-    have h1 := TsubSelfDifNegTheory.distBound_86 ((famBox_8 q₁ Y.y).Y X) ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X)
+    have h1 := TsubSelfDifNegTheory.distBound_86 ((famBox_8 q₁ Y.y).Y X) ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X)
     have h2 := hN X hX
     have h3 := CeilToNatSelfLeToNatTheory.famLeCard hT hh H.hValuePos_2 hOneBound_22 hrn
       (fun α => logInProof_127 H.hValuePos_2 (g α.1) (H.depth.2 α.1) α.2) ζ hζ X hX

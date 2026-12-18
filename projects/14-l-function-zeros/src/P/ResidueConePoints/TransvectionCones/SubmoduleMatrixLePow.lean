@@ -2,7 +2,7 @@ module
 
 public import P.ResidueConePoints.TransvectionCones.FinRangeReverse
 public import P.ResidueConePoints.PrimewiseSpans.DistLeLog
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 
 @[expose] public section
 
@@ -63,8 +63,8 @@ theorem submoduleMatrixLePow (IsSymmSubCondition : PrimePowerFiltrationSystem Dg
     norm_num
   have hJJ : J⁻¹ ^ 3 * J = J⁻¹ ^ 2 := by
     field_simp
-  have realInProof_51 : ENNRealIsDenseTheory.zilberPinkHeightsIdentity ⟨J, 0⟩ ≤ 2 * J⁻¹ := by
-    unfold ENNRealIsDenseTheory.zilberPinkHeightsIdentity
+  have realInProof_51 : ENNRealIsDenseTheory.entropyDistBound ⟨J, 0⟩ ≤ 2 * J⁻¹ := by
+    unfold ENNRealIsDenseTheory.entropyDistBound
     show √(Real.binEntropy (J⁻¹ ^ 3) + J⁻¹ ^ 3 * J) ≤ 2 * J⁻¹
     rw [Real.sqrt_le_left (by positivity)]
     nlinarith
@@ -73,7 +73,7 @@ theorem submoduleMatrixLePow (IsSymmSubCondition : PrimePowerFiltrationSystem Dg
     norm_num
   rw [h13]
   have hValueNonneg_43 : (0 : ℝ) ≤ ϱ := ϱ.2
-  have hstepImpl : 2 * 0 + 4 * (ϱ : ℝ) * ENNRealIsDenseTheory.zilberPinkHeightsIdentity ⟨J, 0⟩ ≤ 8 * S * J⁻¹ := by
+  have hstepImpl : 2 * 0 + 4 * (ϱ : ℝ) * ENNRealIsDenseTheory.entropyDistBound ⟨J, 0⟩ ≤ 8 * S * J⁻¹ := by
     have := mul_le_mul realInProof_91 realInProof_51 (ENNRealIsDenseTheory.valueNonneg_23 _) hS0.le
     nlinarith
   refine hstepImpl.trans ?_

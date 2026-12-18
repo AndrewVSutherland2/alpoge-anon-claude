@@ -145,7 +145,7 @@ theorem denEqOne {u u' : ℕ → matrixSymplecticGroup g ℤ} (zModIdentity : �
   rw [mul_smul_comm, smul_mul_assoc, ← smul_sub, Nat.cast_mul] at this
   exact (mul_dvd_mul_iff_left (by positivity)).1 this
 
-theorem tracePos_3 (l1 : coefficientNormImpl) {τ : Pt g} (h : τ ∈ pNeEval g) {x : matrixSymplecticGroup g ℤ} (c : ofRealIdentity τ * matrixInProof_4 (isAlgebraicIff x) = matrixInProof_4 (isAlgebraicIff x) * ofRealIdentity τ)
+theorem tracePos_3 (l1 : ComplexStructureFacts) {τ : Pt g} (h : τ ∈ pNeEval g) {x : matrixSymplecticGroup g ℤ} (c : ofRealIdentity τ * matrixInProof_4 (isAlgebraicIff x) = matrixInProof_4 (isAlgebraicIff x) * ofRealIdentity τ)
     (hx : x ≠ 0) : 0 < -(xᵀ * J _ ℤ * x * J _ ℤ).trace := by
   obtain ⟨sq, -, p, -⟩ := (l1 g).1 τ h
   have := tracePos p p.inv fun h : matrixInProof_4 (isAlgebraicIff x) = 0 => hx (injectiveInProof_5 (injectiveMatrix_3 (h.trans (map_zero (matrixInProof_82.comp matrixInProof_222)).symm)))
@@ -172,7 +172,7 @@ theorem traceIdentity_12 {n : ℕ} {k : ℤ} {u v x x' y y' : matrixSymplecticGr
   simp only [coreConditionIff, t, r, map_mul, map_zsmul, map_one] at hk hvImpl hx hy ⊢
   exact topEqAlg (by rw [← map_mul, J_squared, map_neg, map_one]) hk hvImpl hx hy
 
-theorem univIdentity_2 (l1 : coefficientNormImpl) (a3 : CoreConditionToRCondition) (pairIdentity : subfieldInProof_4) : idealMvPowerSeries_3 := by
+theorem univIdentity_2 (l1 : ComplexStructureFacts) (a3 : CoreConditionToRCondition) (pairIdentity : subfieldInProof_4) : idealMvPowerSeries_3 := by
   intro g σ τ u mk h4 N inlInr_2 ψ hψ
   obtain ⟨⟨u', -, lieLeNorm⟩, a3⟩ := a3 g σ τ τ u mk
   let A : AddSubgroup (matrixSymplecticGroup g ℤ) := ((Subring.centralizer {ofRealIdentity τ}).comap (matrixInProof_82.comp matrixInProof_222)).toAddSubgroup

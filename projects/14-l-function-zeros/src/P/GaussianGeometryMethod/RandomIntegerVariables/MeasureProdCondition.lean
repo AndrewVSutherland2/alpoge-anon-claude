@@ -80,7 +80,7 @@ theorem MeasureProdCondition.measureFIdentity {Z : submoduleProjectiveVarieties}
     (l' : ∀ β i, Loc (V β i)) (hz : R.FilterLogCondition z) : R.MeasureUniformOnCondition Z z ∧ R.ProdRealCondition Z V := by
   have hZImpl : R.FilterRealCondition fun i => fderivEqAdd (productUniformMeasure.map (Z i)) (measureInProof_4 (z i)) := by
     apply fIdentity_5 h (fun _ => valueNonneg_27 _ _) (Eventually.of_forall fun i => ?_)
-    have hf := discreteMeasurableSpaceLe ((l i).evalEqZero (ResidueGeometry.Loc.productSubmodules fun β => l' β i)) Prod.fst
+    have hf := discreteMeasurableSpaceLe ((l i).evalEqZero (ResidueGeometry.Loc.pi fun β => l' β i)) Prod.fst
       ((measureInProof_4 (z i)).prod (productUniformMeasure.map fun ω β => V β i ω))
     rw [Measure.map_fst_prod, measure_univ, one_smul] at hf
     exact hf

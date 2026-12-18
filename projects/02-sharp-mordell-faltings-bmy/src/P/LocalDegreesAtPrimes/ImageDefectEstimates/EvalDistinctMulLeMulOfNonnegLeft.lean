@@ -31,7 +31,7 @@ theorem evalDistinctMulLeMulOfNonnegLeft (zero : DegSubCondition) : MatrixSubCon
   intro A ι κ _ _ _ g s c q S hS hc hs hq
   have himgImpl := A.dg.evalDistinct g S hS (MatrixSubCondition_4.injectiveMulVec_2 hc hs)
   have differentiableOnEqExp := mul_le_mul_of_nonneg_left (MatrixDegreeCalculus.logBound_122 hq) (FiniteMassSubmoduleSystem.valueNonneg_5 S)
-  rw [addLeCard, SubmoduleSystem.Sub.comapSubmoduleEqBot (MatrixSubCondition_4.mulEqOne_67 hc hs), inf_bot_eq, (zero A).1]
+  rw [addLeCard, SubmoduleSystem.Sub.comapEqBot (MatrixSubCondition_4.mulEqOne_67 hc hs), inf_bot_eq, (zero A).1]
   linarith
 
 end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SubBigOperatorsTheory.ElimConditionValuationCondition

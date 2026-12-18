@@ -29,7 +29,7 @@ theorem posSep {w r : ℕ} {z : MatrixMvPolynomialCondition D.n ℝ → Fin r �
     (E.dim M' k n f a b c).trans (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ l)), E.mvPolynomialIffAeval, E.spanBoundLeK, E.addBoundCanonicalHeights⟩
 theorem factorialMemSubring (h : subalgebraInProof_3 B α) : DenMatrixCondition B.factorial α := ⟨_, B.factorial_pos, le_rfl, fun i j =>
   Nat.dvd_factorial (α i j).den_pos ((ForAllDataInProof.denIsIntegral B _ (OptMemAlgebraicClosureIffTheory.algebraMapIff_2 (Rat.castHom ℂ) (h i j))).2.2.2.2.2.2 _ rfl).1⟩
-theorem linearIndependentGtSubmodule {F : ℕ → ℕ} (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl B) : ∃ s : Sc, (∀ j, s.mvPolynomialInProof_3 j = F^[j] B) ∧ (∀ j, F (s.mvPolynomialInProof_3 j) = s.mvPolynomialInProof_3 (j + 1)) ∧
+theorem linearIndependentGtSubmodule {F : ℕ → ℕ} (g : submoduleCompletion F) (b : IsLarge B) : ∃ s : Sc, (∀ j, s.mvPolynomialInProof_3 j = F^[j] B) ∧ (∀ j, F (s.mvPolynomialInProof_3 j) = s.mvPolynomialInProof_3 (j + 1)) ∧
     ∀ i j k, k ≤ 9 * i → A k (s.mvPolynomialInProof_3 j) ≤ s.mvPolynomialInProof_3 (i + j) := ⟨monoMvPolynomial g b, fun _ => rfl, fun j => ((monoMvPolynomial g b).succImpl j).symm, fun i j _ h =>
   (powBoundInProof_5 g h _).trans_eq (Function.iterate_add_apply F i j B).symm⟩
 

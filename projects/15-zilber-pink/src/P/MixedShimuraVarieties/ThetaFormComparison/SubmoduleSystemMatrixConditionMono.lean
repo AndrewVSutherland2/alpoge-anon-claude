@@ -7,7 +7,7 @@ noncomputable section
 namespace MixedShimuraBounds.commuteInProof
 open Matrix Complex PureShimura PureShimura.L MixedShimura MixedShimura.S MixedShimura.ComapIdentityIsGaloisCondition MixedShimura.SubmoduleFinAttributeCandData MvPolynomial
 open OptimalSubvarieties (co ssImpl elimAddCases)
-open SiegelOptimalBounds (E Le ContainsSpecialLinearImpl polynomialIdentity_2 cardLeMinpoly)
+open SiegelOptimalBounds (E Le IsLarge polynomialIdentity_2 cardLeMinpoly)
 open PureShimuraBounds.B (subgroupInProof_24)
 open PureShimura.AutomorphicForms (cardEqT adjoinEqA)
 
@@ -23,10 +23,10 @@ theorem SubmoduleSystemMatrixCondition.mono {e : RankMatrixCondition D μ₀ r B
 theorem frameMatrixInclusion {Γ} : formsLe D μ₀ Γ b ⊆ formsLe D μ₀ Γ b' := fun _ ⟨k, p, s, f, h, q⟩ =>
   ⟨k, p.trans l, s, f, fun c m => ⟨fun i => PureShimuraBounds.B.logHeightBound_2 ((h c m).1 i) l, (h c m).2⟩, q⟩
 omit l
-theorem primePadicAlgCl_2 {F k R} (g : PureShimuraBounds.submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (l : k ≤ 999) : E k R ≤ F R := ackBoundPowBound (m := 0) g b le_rfl l
+theorem primePadicAlgCl_2 {F k R} (g : PureShimuraBounds.submoduleCompletion F) (b : IsLarge R) (l : k ≤ 999) : E k R ≤ F R := ackBoundPowBound (m := 0) g b le_rfl l
 theorem equivFinStarIdentity (b1Impl : OptimalSubvarieties.B1Impl) (matrixIdentity_5 : OptimalSubvarieties.LieCondition) : SubmoduleCompletionDynamical := by
   rintro fs sc sr up F equivFinInProof n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R starIdentity_2 cs natDegreeEqQ q0 matrixInProof_82 bal valueEqZero_22 Γ lb δ _ ⟨𝒢, hG, rfl⟩
-  have hAckBound : ContainsSpecialLinearImpl (R + M) := valueEqZero_22.arithmeticAllDegreesForm_3.mono le_add_self
+  have hAckBound : IsLarge (R + M) := valueEqZero_22.arithmeticAllDegreesForm_3.mono le_add_self
   obtain ⟨a, p, fs⟩ := fs g M r (E 95 (R + M)) (valueEqZero_22.mono le_rfl le_self_add) ⟨SiegelOptimalBounds.stepIffWIdentityLe 95 le_add_self, cardLeMinpoly 95 (starIdentity_2.2.1.trans le_self_add)⟩
   obtain ⟨a', p', j, pj, 𝒥, sc, ms⟩ := sc n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R starIdentity_2 cs natDegreeEqQ q0 matrixInProof_82 bal valueEqZero_22
   rw [SiegelOptimalBounds.addIdentity_3] at p fs

@@ -9,7 +9,7 @@ open Arithmetic.G (FamElimInrDepNilData matrixInProof_2)
 
 private theorem locGt_3 {σ : Type} [Fintype σ] (Z : σ → submoduleInProof_16) (hZImpl : ∀ α, Loc (Z α))
     (f : (σ → ℤ) → ℤ) : Loc fun ω => f fun α => Z α ω :=
-  (ResidueGeometry.Loc.productSubmodules hZImpl).comp f
+  (ResidueGeometry.Loc.pi hZImpl).comp f
 
 private theorem finrankIdentityIdentity_14 {ι : Type} {dep : ι → ℕ} (z : ι → ℤ) (E : matrixInProof_2 dep → submoduleInProof_16) (α : matrixInProof_2 dep) (ω : MixedSampleSpace) :
     G.finrankIdentity dep z E α ω = G.finrankIdentity dep z (fun α' => E α' ω) α := by

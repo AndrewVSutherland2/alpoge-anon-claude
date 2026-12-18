@@ -14,7 +14,7 @@ open scoped IntermediateField
 open NumberField
 attribute [local irreducible] PureShimuraBounds.A SiegelOptimalBounds.E
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {ζ : ℂ} {m m₀ c : ℕ}
-theorem subalgebraIdentity_25 (uniformPoints_3 : SubringSpanBoundCondition) (fr : PureShimuraBounds.IdealMvPolynomialCondition_6.ValuationSubringValuationCondition_3 C ζ m₀ c) (z : IsIntegralSubgroupCondition C ζ) (aevalIff_3 : ExpSymCharZeroCondition C) : ∀ (I : CardZModCondition C m) x S X U N v σ₁ u₁, RelativeInequalityAt I ζ x S → Is I X S →
+theorem subalgebraIdentity_25 (uniformPoints_3 : SubringSpanBoundCondition) (fr : PureShimuraBounds.IdealMvPolynomialCondition_6.ValuationSubringValuationCondition_3 C ζ m₀ c) (z : IsIntegralSubgroupCondition C ζ) (aevalIff_3 : ExpSymCharZeroCondition C) : ∀ (I : CardZModCondition C m) x S X U N v σ₁ u₁, EncodesThetaRatios I ζ x S → Is I X S →
     I.t → (∀ i, IsAlgebraic ℚ (S i)) → LieValuationPrimesCondition_3 D U (x false) → D.AddSubmonoidFormIsHomogeneousData U N v → C.SrcTgtCoreConditionToRData σ₁ (x false) (x true) u₁ →
     ∀ l Y (Λ : Ls C ζ m₀ l Y), 0 < l → 2 ≤ Y → ∃ (M : ℕ) (v' : _), 0 < M ∧ M ≤ 2 ^ Y ^ c ∧ ∀ (O : ValuationSubring ℂ) σ,
       O.valuation (M : ℂ) = 1 → (∀ i, S i ∈ O) → IsAlgebraicValuationCondition O σ → σ ζ = ζ → (∀ c, σ (S (I.u false c)) = S (I.u true c)) →
@@ -63,7 +63,7 @@ theorem numberFieldValuationSubring (uniformPoints_3 : SubringSpanBoundCondition
   have p1 : ((∏ c ∈ T, u false c : k') : ℂ) = ∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c := by simp [u1]
   have p2 : ((∏ c ∈ T, u true c : k') : ℂ) = τ (∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c) := by simp [primrecGtUnpair]
   have p0 : ∏ c ∈ T, totalDegreeEqAeval (C.θ 3) c₀ y c ≠ 0 := fun e => by simp [e] at f4
-  have hat : RelativeInequalityAt (elimCond e c₀ true) ζ (cond · x' y) fun i => y' i := ⟨by simp only [hOrd_3], Bool.forall_bool.2
+  have hat : EncodesThetaRatios (elimCond e c₀ true) ζ (cond · x' y) fun i => y' i := ⟨by simp only [hOrd_3], Bool.forall_bool.2
     ⟨⟨hinImpl.1, n0, fun c => by simp only [hLogBound_4, u1]; rfl⟩, (C.wf _ _ _ _ m1).2.1, n1.1 n0, fun c => by simp only [hLogBound_4, primrecGtUnpair, r1]; rfl⟩⟩
   have his : ∀ X, Is (elimCond e c₀ true) X y' := fun X => ⟨⟨T, hT, 0, Nat.zero_le _, fun _ => rfl, fun j => by
       simp only [hOrd_4, hLogBound_4, pow_zero]
@@ -98,9 +98,9 @@ theorem numberFieldValuationSubring (uniformPoints_3 : SubringSpanBoundCondition
   have lt : ∀ p ∈ s, ∀ b ∈ k₁, b ∈ O p → (O p).valuation (b - τ b) < 1 := fun p h b c d => by
     rw [Valuation.map_sub_swap, ← continuousLinearMapInProof p h b c]; exact valuationLtOne_6 p h b (SiegelModularVarieties.hPowIdentity_8.isAlgebraicInProof _ c) d
   have wyImpl : ∀ p ∈ s, ∀ i, (y' i : ℂ) ∈ O p := fun p h => by
-    have zilberPinkConjectureEqToL := fun c => ((O p).valuation_le_one_iff _).1 (lt p h _ (hPowIdentity_18 c) (mem p h c)).le
-    refine hallImpl (fun x => (x : ℂ) ∈ O p) (zero_mem _) (by simpa [u1, primrecGtUnpair] using zilberPinkConjectureEqToL c₁) (SiegelModularVarieties.hPowIdentity_8.isIntegralGtPow _ z.1) (fun j => ?_)
-      (Bool.forall_bool.2 ⟨fun c => u1 c ▸ mem p h c, fun c => by simpa [primrecGtUnpair] using sub_mem (mem p h c) (zilberPinkConjectureEqToL c)⟩) (fun c => ?_)
+    have argumentInProof_167 := fun c => ((O p).valuation_le_one_iff _).1 (lt p h _ (hPowIdentity_18 c) (mem p h c)).le
+    refine hallImpl (fun x => (x : ℂ) ∈ O p) (zero_mem _) (by simpa [u1, primrecGtUnpair] using argumentInProof_167 c₁) (SiegelModularVarieties.hPowIdentity_8.isIntegralGtPow _ z.1) (fun j => ?_)
+      (Bool.forall_bool.2 ⟨fun c => u1 c ▸ mem p h c, fun c => by simpa [primrecGtUnpair] using sub_mem (mem p h c) (argumentInProof_167 c)⟩) (fun c => ?_)
       (fun _ => zero_mem _) (·.elim) <;> rw [← ValuationSubring.valuation_le_one_iff]
     · have := lt p h _ (prod_mem fun c _ => hPowIdentity_18 c) (prod_mem (t := T) fun c _ => mem p h c)
       cases j <;> rw [IntermediateField.coe_inv, map_inv₀]
@@ -138,7 +138,7 @@ attribute [local irreducible] PureShimuraBounds.A SiegelOptimalBounds.E
 theorem singleIdentityContainsSpecial : PureShimuraBounds.IdealMvPolynomialCondition_6.ValuationCondition_19 := by
   intro singleIdentity zeta fr uniformPoints_3 hJImpl hH D C ζ z m₀ R zeroLocusGt b0Impl aevalIff_3
   classical
-  have factorialBoundIdentity : SiegelOptimalBounds.ContainsSpecialLinearImpl R := zeroLocusGt.1
+  have factorialBoundIdentity : SiegelOptimalBounds.IsLarge R := zeroLocusGt.1
   have colIdentity := zeroLocusGt.2.1
   obtain ⟨a, matrixInProof_10, a0, ho, fx, detIdentity_2⟩ := zeta ζ R factorialBoundIdentity z.1 zeroLocusGt.2.2.1
   have cl := numberFieldValuationSubring uniformPoints_3 (fr D C ζ z m₀ R zeroLocusGt b0Impl) hJImpl hH z aevalIff_3 (Fintype.equivFin _).toEmbedding ho
@@ -149,7 +149,7 @@ theorem singleIdentityContainsSpecial : PureShimuraBounds.IdealMvPolynomialCondi
   have u : ∀ {x}, x ≤ SiegelOptimalBounds.E 2 (PureShimuraBounds.A 3 R) → x ≤ PureShimuraBounds.A 9 R := fun h => h.trans
     ((singleIdentity 2 _ (PureShimuraBounds.ValInvImpTheory.factorialBound factorialBoundIdentity) (PureShimuraBounds.IdealMvPolynomialCondition_6.expIdentity_5 (PureShimuraBounds.ValInvImpTheory.factorialBound factorialBoundIdentity))).trans (PureShimuraBounds.ValInvImpTheory.addIdentity_4.le.trans (PureShimuraBounds.ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe (by decide))))
   replace colIdentity := (le_self_add.trans colIdentity).trans (PureShimuraBounds.IdealMvPolynomialCondition_6.rBound_3 3 R)
-  replace factorialBoundIdentity : SiegelOptimalBounds.ContainsSpecialLinearImpl (PureShimuraBounds.A 3 R) := PureShimuraBounds.ValInvImpTheory.factorialBound factorialBoundIdentity
+  replace factorialBoundIdentity : SiegelOptimalBounds.IsLarge (PureShimuraBounds.A 3 R) := PureShimuraBounds.ValInvImpTheory.factorialBound factorialBoundIdentity
   generalize PureShimuraBounds.A 3 R = c at cl idealSpan_2 matrixInProof_10 u colIdentity factorialBoundIdentity
   generalize Fintype.card (submoduleSubmoduleZMod (C.r 3) Empty) = m at cl idealSpan_2
   have pa := SiegelOptimalBounds.addSubgroupInProof_6.idImpl.mul (.const a)
@@ -159,13 +159,13 @@ theorem singleIdentityContainsSpecial : PureShimuraBounds.IdealMvPolynomialCondi
     generalize m * ((C.r 3 + 6) * (a + 1)) = u1 at fderivGt ⊢
     generalize 2 ^ C.r 3 = primrecGtUnpair at fderivGt ⊢
     omega
-  refine ⟨m, d + c, u (SiegelOptimalBounds.cardLeMinpoly 2 idealSpan_2), u (SiegelOptimalBounds.up (fderivGt.trans (PureShimuraBounds.IdealMvPolynomialCondition_6.expIdentity_5 factorialBoundIdentity))), fun y k η U N P v 𝒬 hinImpl hs sumBound hpr BinaryPolynomialImpl hk hQ => ?_⟩
+  refine ⟨m, d + c, u (SiegelOptimalBounds.cardLeMinpoly 2 idealSpan_2), u (SiegelOptimalBounds.up (fderivGt.trans (PureShimuraBounds.IdealMvPolynomialCondition_6.expIdentity_5 factorialBoundIdentity))), fun y k η U N P v 𝒬 hinImpl hs sumBound hpr argumentInProof_136 hk hQ => ?_⟩
   clear fderivGt idealSpan_2 matrixInProof_10 colIdentity b0Impl u
   have := hinImpl.2.1
   have : NumberField k := NumberField.of_module_finite ℚ _
   obtain ⟨k₁, _, le, aevalIdentity_14, r⟩ := detIdentity_2 k
   replace r := r.trans (Nat.mul_le_mul_right a hk)
-  replace hd := (hd P BinaryPolynomialImpl).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right d c))
+  replace hd := (hd P argumentInProof_136).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right d c))
   beta_reduce at hd
   rw [← Nat.cast_pow]
   generalize P ^ (d + c) = B at hd ⊢

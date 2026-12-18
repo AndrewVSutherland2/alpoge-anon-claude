@@ -4,7 +4,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -114,4 +114,4 @@ theorem derivEqLog {s : ℂ} (hs : 1 < s.re) :
 
 end InfinitePlaceIsDedekindDomainTheory
 
-end DeductionImpl
+end ClassFieldTheory

@@ -73,7 +73,7 @@ theorem submoduleIff_79 {S} : SubmoduleElimCondition_4 D μ₀ Γ a S ↔ ∃ G,
 include psImpl
 theorem powLeAck (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : SiegelModularVarieties.F.submoduleMatrix_16) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) {a₁ : MatrixMvPolynomialCondition n ℂ}
     (sp : ∀ Λ S, DimCondition D μ₀ Λ → SubmoduleElimCondition_4 D μ₀ Λ a₁ S → SiegelModularVarieties.F.Subvariety (hermitianDomain D μ₀) (forms D μ₀ Λ) S) {Γ₀ N} (a₀ : DimCondition D μ₀ Γ₀) (a : DimCondition D μ₀ Γ)
-    (n0 : SiegelModularVarieties.F.EmptyClosedUnionDimData (hermitianDomain D μ₀) (forms D μ₀ Γ₀)) (g0Impl : SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.GeneralPositionImpl (hermitianDomain D μ₀) (forms D μ₀ Γ₀))
+    (n0 : SiegelModularVarieties.F.EmptyClosedUnionDimData (hermitianDomain D μ₀) (forms D μ₀ Γ₀)) (g0Impl : SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.CountablyIrreducible (hermitianDomain D μ₀) (forms D μ₀ Γ₀))
     (o : SiegelModularVarieties.F.ClosedConditionCondition_2 (hermitianDomain D μ₀) (forms D μ₀ Γ₀) (SubmoduleElimCondition_4 D μ₀ Γ₀ a₁))
     (d : IsGreatest (SiegelModularVarieties.F.chains (hermitianDomain D μ₀) (forms D μ₀ Γ₀) (hermitianDomain D μ₀)) N) :
     OptimalSubvarieties.ZilberPinkHolds (hermitianDomain D μ₀) (forms D μ₀ Γ) (SubmoduleElimCondition_4 D μ₀ Γ a₁) (Eqv D Γ) N := by
@@ -120,7 +120,7 @@ end
 open Matrix PureShimura Set OptimalSubvarieties.JacobiForms
 open SubmoduleFinAttributeCandData hiding up
 open SiegelModularVarieties.F (isHomogeneousIdentity)
-theorem ringHomDFunLike (A : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.CanonicalHeightsImpl) (pd : AdelicGaloisAction.divisorsImageImage) : EqvConditionCondition := by
+theorem ringHomDFunLike (A : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCongruenceSubgroupIff) (pd : AdelicGaloisAction.divisorsImageImage) : EqvConditionCondition := by
   rintro traceMemSpan l1 finsuppStrictBound emb autInProof aut psImpl grp valFderiv evalGt ta aevalLeMul submoduleEqAdjoin tendstoGtCoeff mod alg ⟨S, zp⟩ n D μ₀ Γ p a a₁ ha
   obtain ⟨n1, n2Impl, aLePow, kroneckerMapEqTrace, tr, mu⟩ : SiegelModularVarieties.F.submoduleMatrix ∧ SiegelModularVarieties.F.submoduleMatrix_16 ∧ SiegelModularVarieties.F.SubgroupClosedCondition ∧ SiegelModularVarieties.F.ModelClosedConditionCondition ∧ OptimalSubvarieties.BijOnClosedCondition ∧ OptimalSubvarieties.SubIsSymmCondition_2 :=
     ⟨A.G.f.submoduleMatrix_13, A.G.f.submoduleMatrix_71, A.G.f.conjInProof_32, A.G.f.coeffX_2, A.k.conjInProof_20, A.b.conjInProof_8⟩

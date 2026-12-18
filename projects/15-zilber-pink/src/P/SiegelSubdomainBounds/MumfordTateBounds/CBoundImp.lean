@@ -130,7 +130,7 @@ private lemma matrixEqTrace_7 (τ : Pt g) (hC : ofRealIdentity τ * ofRealIdenti
     trace_mul_comm]
   simp only [Matrix.mul_assoc]
 
-theorem cBound_41 (hL1Impl : coefficientNormImpl) (frameInProof_10 : LieSubmoduleCondition) (g : ℕ) (c : ℝ) (R₀ : ℕ) (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hκ : g ≤ R₀) (hc : 0 < c)
+theorem cBound_41 (hL1Impl : ComplexStructureFacts) (frameInProof_10 : LieSubmoduleCondition) (g : ℕ) (c : ℝ) (R₀ : ℕ) (hR : SiegelOptimalBounds.IsLarge R₀) (hκ : g ≤ R₀) (hc : 0 < c)
     (hcR : c⁻¹ ≤ R₀) : ∃ C : ℝ, C ≤ SiegelOptimalBounds.E 10 R₀ ∧ SiegelOptimalBounds.FlipConditionCondition g c C := by
   have frameInProof_2 := kroneckerMapInProof
   obtain ⟨c₁, b1Impl, hc₁, h₄⟩ := cardFactorial_3 g c hc R₀ hR hκ hcR
@@ -197,7 +197,7 @@ theorem cBound_41 (hL1Impl : coefficientNormImpl) (frameInProof_10 : LieSubmodul
   calc |(v a b : ℝ)| ≤ C₅ * ((4 * g ^ 2 + 1) * (N : ℝ) ^ 2) := hb a b
     _ = C₅ * (4 * g ^ 2 + 1) * (N : ℝ) ^ 2 := by ring
 
-theorem cBoundImp (hL1Impl : coefficientNormImpl) (frameInProof_10 : LieSubmoduleCondition) : SiegelOptimalBounds.ContainsSpecialLinearCondition_5 := fun g c R₀ hR hκ hc hcR 𝔩 τ N h1 h2 h3 =>
+theorem cBoundImp (hL1Impl : ComplexStructureFacts) (frameInProof_10 : LieSubmoduleCondition) : SiegelOptimalBounds.ContainsSpecialLinearCondition_5 := fun g c R₀ hR hκ hc hcR 𝔩 τ N h1 h2 h3 =>
   let ⟨_, b, H⟩ := cBound_41 hL1Impl frameInProof_10 g c R₀ hR hκ hc hcR
   (H 𝔩 τ N h1 h2 h3).imp fun _ h => ⟨fun i j => (h.1 i j).trans
     (mul_le_mul_of_nonneg_right (SiegelOptimalBounds.castLeRBound b) (by positivity)), h.2⟩

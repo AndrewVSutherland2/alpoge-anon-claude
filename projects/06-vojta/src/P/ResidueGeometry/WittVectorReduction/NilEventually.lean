@@ -55,7 +55,7 @@ private theorem ArithmeticAllDegreesFormCondition_85.isOpenMemTarget {u : (mvPol
     exact hy _ (hs'.map _) fun a => by simp only [hLogEmbeddingIdentity a]
 end Periodic
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {m : ℕ} {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ} (X : SubfieldActSubgroupZModModulesData m Ω κ)
 
 private theorem torInProof_6 (D e : ℕ) (s : (PrimeFieldClosure p)ˣ) :
@@ -137,7 +137,7 @@ private theorem nilEventually_2 : SubmoduleSubfieldSubfieldCondition_3 X := by
       (n₁.smul _).mono (le_of_eq (by ring))
     have n₄ := hvImpl.fderivIdentity.isOpenMemTarget (h₂.isOpenMemTarget n₃.symm)
     exact (n₃.symm.trans n₄.symm).mono (le_of_eq (by ring))
-end CMFieldPropertiesImpl
+end Auxiliary
 
 theorem nilEventually : ArithmeticAllDegreesFormCondition_41 := fun _ _ _ _ _ X _ => nilEventually_2 X
 

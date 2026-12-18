@@ -28,7 +28,7 @@ theorem mvPolynomialEqZero_77 (a : Fin 4 → K) {p : MvPolynomial (Fin 4) ℚ} (
         map_zero]), homogeneousComponent_of_mem (hh d)] at h
   simpa using h
 
-def coneImpl (a : Fin 4 → K) (h0 : a 0 = 1) : ProjVariety ℚ where
+def pointLocus (a : Fin 4 → K) (h0 : a 0 = 1) : ProjVariety ℚ where
   M := 3
   ideal := RingHom.ker (mvPolynomialInProof_676 a)
   isPrime := RingHom.ker_isPrime _
@@ -45,14 +45,14 @@ omit [CharZero K] in
 theorem injectiveInProof_190 : Function.Injective (fractionRingMvPolynomial_10 (K := K)) :=
   (IsFractionRing.injective (MvPolynomial (Fin 1) K) _).comp (C_injective _ _)
 
-def coneFracField (a : Fin 4 → K) (h0 : a 0 = 1) : (coneImpl a h0).FracFieldInProof →+* FractionRing (MvPolynomial (Fin 1) K) :=
-  IsFractionRing.lift (A := MvPolynomial (Fin ((coneImpl a h0).M + 1)) ℚ ⧸ (coneImpl a h0).ideal)
+def coneFracField (a : Fin 4 → K) (h0 : a 0 = 1) : (pointLocus a h0).FracFieldInProof →+* FractionRing (MvPolynomial (Fin 1) K) :=
+  IsFractionRing.lift (A := MvPolynomial (Fin ((pointLocus a h0).M + 1)) ℚ ⧸ (pointLocus a h0).ideal)
     (g := (algebraMap (MvPolynomial (Fin 1) K) (FractionRing (MvPolynomial (Fin 1) K))).comp
       (RingHom.kerLift (mvPolynomialInProof_676 a)))
     ((IsFractionRing.injective (MvPolynomial (Fin 1) K) _).comp (RingHom.kerLift_injective _))
 
 theorem coneEqAlgebraMap_2 (a : Fin 4 → K) (h0 : a 0 = 1) (i : Fin 4) :
-    coneFracField a h0 ((coneImpl a h0).coordImpl i) = fractionRingMvPolynomial_10 (a i) *
+    coneFracField a h0 ((pointLocus a h0).coordImpl i) = fractionRingMvPolynomial_10 (a i) *
       algebraMap (MvPolynomial (Fin 1) K) (FractionRing (MvPolynomial (Fin 1) K)) (X 0) := by
   unfold coneFracField ProjVariety.coordImpl
   rw [IsFractionRing.lift_algebraMap]
@@ -62,25 +62,25 @@ theorem coneEqAlgebraMap_2 (a : Fin 4 → K) (h0 : a 0 = 1) (i : Fin 4) :
   rfl
 
 theorem coneIdentity_72 (a : Fin 4 → K) (h0 : a 0 = 1) (i j : Fin 4) :
-    coneFracField a h0 ((coneImpl a h0).coordImpl i / (coneImpl a h0).coordImpl j) = fractionRingMvPolynomial_10 (a i / a j) := by
+    coneFracField a h0 ((pointLocus a h0).coordImpl i / (pointLocus a h0).coordImpl j) = fractionRingMvPolynomial_10 (a i / a j) := by
   have hX : algebraMap (MvPolynomial (Fin 1) K) (FractionRing (MvPolynomial (Fin 1) K)) (X 0) ≠ 0 :=
     fun h => X_ne_zero (R := K) 0 ((IsFractionRing.injective _ _) (h.trans (map_zero _).symm))
   rw [map_div₀, coneEqAlgebraMap_2, coneEqAlgebraMap_2, mul_div_mul_right _ _ hX, map_div₀]
 
-theorem existsIntermediateFieldCone (a : Fin 4 → K) (h0 : a 0 = 1) (z : (coneImpl a h0).functionFieldInProof) : ∃ k, fractionRingMvPolynomial_10 k = coneFracField a h0 z := by
-  let F : IntermediateField ℚ (coneImpl a h0).FracFieldInProof := ((fractionRingMvPolynomial_10 (K := K)).fieldRange.comap (coneFracField a h0)).toIntermediateField
+theorem existsIntermediateFieldCone (a : Fin 4 → K) (h0 : a 0 = 1) (z : (pointLocus a h0).functionFieldInProof) : ∃ k, fractionRingMvPolynomial_10 k = coneFracField a h0 z := by
+  let F : IntermediateField ℚ (pointLocus a h0).FracFieldInProof := ((fractionRingMvPolynomial_10 (K := K)).fieldRange.comap (coneFracField a h0)).toIntermediateField
     fun q => ⟨algebraMap ℚ K q, by rw [RingHom.map_rat_algebraMap, RingHom.map_rat_algebraMap]⟩
-  have hF : (coneImpl a h0).functionFieldInProof ≤ F := IntermediateField.adjoin_le_iff.2 (by
+  have hF : (pointLocus a h0).functionFieldInProof ≤ F := IntermediateField.adjoin_le_iff.2 (by
     rintro _ ⟨i, j, -, rfl⟩
     exact ⟨a i / a j, (coneIdentity_72 a h0 i j).symm⟩)
   exact hF z.2
 
-def arithmeticDeduction_7 (a : Fin 4 → K) (h0 : a 0 = 1) (z : (coneImpl a h0).functionFieldInProof) : K := (existsIntermediateFieldCone a h0 z).choose
+def arithmeticDeduction_7 (a : Fin 4 → K) (h0 : a 0 = 1) (z : (pointLocus a h0).functionFieldInProof) : K := (existsIntermediateFieldCone a h0 z).choose
 
-theorem arithmeticDeductionIdentity (a : Fin 4 → K) (h0 : a 0 = 1) (z : (coneImpl a h0).functionFieldInProof) :
+theorem arithmeticDeductionIdentity (a : Fin 4 → K) (h0 : a 0 = 1) (z : (pointLocus a h0).functionFieldInProof) :
     fractionRingMvPolynomial_10 (arithmeticDeduction_7 a h0 z) = coneFracField a h0 z := (existsIntermediateFieldCone a h0 z).choose_spec
 
-def mvPolynomialFrame (a : Fin 4 → K) (h0 : a 0 = 1) : (coneImpl a h0).functionFieldInProof →+* K where
+def mvPolynomialFrame (a : Fin 4 → K) (h0 : a 0 = 1) : (pointLocus a h0).functionFieldInProof →+* K where
   toFun := arithmeticDeduction_7 a h0
   map_one' := injectiveInProof_190 (by
     rw [arithmeticDeductionIdentity, RingHom.map_one fractionRingMvPolynomial_10, OneMemClass.coe_one, RingHom.map_one (coneFracField a h0)])
@@ -93,11 +93,11 @@ def mvPolynomialFrame (a : Fin 4 → K) (h0 : a 0 = 1) : (coneImpl a h0).functio
     rw [arithmeticDeductionIdentity, RingHom.map_add fractionRingMvPolynomial_10, arithmeticDeductionIdentity, arithmeticDeductionIdentity, AddMemClass.coe_add,
       RingHom.map_add (coneFracField a h0)])
 
-theorem arithmeticDeductionEq (a : Fin 4 → K) (h0 : a 0 = 1) (z : (coneImpl a h0).functionFieldInProof) :
+theorem arithmeticDeductionEq (a : Fin 4 → K) (h0 : a 0 = 1) (z : (pointLocus a h0).functionFieldInProof) :
     fractionRingMvPolynomial_10 (mvPolynomialFrame a h0 z) = coneFracField a h0 z := arithmeticDeductionIdentity a h0 z
 
-theorem coneIdentity_55 (a : Fin 4 → K) (h0 : a 0 = 1) (i j : Fin 4) (h : (coneImpl a h0).coordImpl i / (coneImpl a h0).coordImpl j ∈ (coneImpl a h0).functionFieldInProof) :
-    mvPolynomialFrame a h0 ⟨(coneImpl a h0).coordImpl i / (coneImpl a h0).coordImpl j, h⟩ = a i / a j :=
+theorem coneIdentity_55 (a : Fin 4 → K) (h0 : a 0 = 1) (i j : Fin 4) (h : (pointLocus a h0).coordImpl i / (pointLocus a h0).coordImpl j ∈ (pointLocus a h0).functionFieldInProof) :
+    mvPolynomialFrame a h0 ⟨(pointLocus a h0).coordImpl i / (pointLocus a h0).coordImpl j, h⟩ = a i / a j :=
   injectiveInProof_190 (by rw [arithmeticDeductionEq, ← coneIdentity_72])
 
 end Arithmetic.Deduction.RationalValues.MapRatAlgebraMapToIntermediateTheory

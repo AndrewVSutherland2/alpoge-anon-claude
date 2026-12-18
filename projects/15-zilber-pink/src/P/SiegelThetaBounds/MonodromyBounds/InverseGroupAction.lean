@@ -26,7 +26,7 @@ theorem spanInsertIdentity_5 (a : MatrixMvPolynomialCondition D.n ℤ) : spanIns
   rw [matrixIdentity_12, matrixSumApplyEq]; exact Matrix.ext fun _ _ => (Rat.cast_intCast _).symm
 theorem bLePow_2 {B : ℝ} (hB : 2 ≤ B) (c : ℕ) : B ≤ B ^ (c + 1) := le_self_pow₀ (by linarith) (by omega)
 section
-variable (lv : F.CanonicalHeightsImpl)
+variable (lv : F.MemCongruenceSubgroupIff)
 include lv
 theorem subgroupEquiv_2 (γ : D.subMembership 3) : ArithmeticActionCondition_2 D.L D.y₀ γ.1 := (((lv D 3).1 _).1 γ.2).1
 theorem arithmeticActionEqSpanInsert (γ : D.subMembership 3) (x : MatrixMvPolynomialCondition D.n ℝ) : ad D.L ℝ (arithmeticAction γ.1 x) = spanInsert γ.1.1 * ad D.L ℝ x * spanInsert γ⁻¹.1.1 := idealIdentityIdentity_5 (subgroupEquiv_2 lv γ) x
@@ -212,7 +212,7 @@ theorem wLeMatrix (t : D.valuationPrimes V y) (o : D.SubSubmoduleCondition W y) 
     rw [mulVecLin_apply, arithmeticEqMvPolynomial, mulVecDotProductEq _ y, mulVec_add, mulVecLinApplyMulVecMulVecEq (x := ad D.L ℝ y *ᵥ isAdicCompleteIdeal a) o.1 ⟨_, rfl⟩, add_neg_cancel, neg_zero, valueEqZero,
       zero_mulVec, zero_add]
     exact ⟨_, rfl⟩
-theorem sMemEval (lv : F.CanonicalHeightsImpl) (F : FamImpl ρ 𝒯) {s} (hs : s ∈ 𝒯) (a : D.IntegralIdentityLogCondition U (s false)) : ∃ W ≤ U,
+theorem sMemEval (lv : F.MemCongruenceSubgroupIff) (F : FamImpl ρ 𝒯) {s} (hs : s ∈ 𝒯) (a : D.IntegralIdentityLogCondition U (s false)) : ∃ W ≤ U,
     (∀ x, (∀ γ, arithmeticAction (ρ false γ).1 x ∈ submoduleInProof_2 U) → x ∈ submoduleInProof_2 W) ∧ ∀ t ∈ 𝒯, D.SubSubmoduleCondition W (t false) := by
   obtain ⟨W, mem⟩ : ∃ W, ∀ x, x ∈ submoduleInProof_2 W ↔ ∀ γ, arithmeticAction (ρ false γ).1 x ∈ submoduleInProof_2 U := ⟨⨅ γ, U.comap (algebraMapIffMul (ρ false γ).1).mulVecLin, fun x => by
     rw [iInf, submoduleIff_9, Set.forall_mem_range]

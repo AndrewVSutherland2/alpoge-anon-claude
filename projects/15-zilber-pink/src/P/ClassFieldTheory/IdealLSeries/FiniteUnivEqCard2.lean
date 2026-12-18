@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -94,4 +94,4 @@ theorem finiteUnivEqCard_3 {G : Type} [Group G] [Finite G] (hab : ∀ a b : G, a
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

@@ -69,7 +69,7 @@ theorem locExpGt {τ : Type} [Fintype τ] {X T : submoduleProjectiveVarieties} {
     (fun i => (locInProof_64 i).comp (· / (Q i : ℤ))) (fun i => (naturalInProof_3 i).comp (· % (Q i : ℤ))) l (hX.2.1 ()) Q hQ
     ((((hT.measureGt.add hd).add ((fIdentityLocIff hX indepInProof_41).add hd))).mono'
       (Eventually.of_forall fun _ => valueNonneg_27 _ _) (hQ.mono fun i h => ?_))
-  exact prodLeMeasure (locInProof_64 i) (naturalInProof_3 i) (ArithmeticProofFramework.ResidueGeometry.Loc.productSubmodules fun β => l β i) (x i) h.1 (hi i)
+  exact prodLeMeasure (locInProof_64 i) (naturalInProof_3 i) (ArithmeticProofFramework.ResidueGeometry.Loc.pi fun β => l β i) (x i) h.1 (hi i)
 
 theorem updateInProof_9 {A : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 A z) (α : σ) {X : submoduleProjectiveVarieties}
     (hX : R.MeasureUniformOnCondition X (z α)) (hi : R.ProdRealCondition X fun β : {β // β ≠ α} => A β) :

@@ -132,7 +132,7 @@ theorem existsAddSubgroupSubalgebra (ex : SubmonoidSubmoduleCondition) (el : Ide
       (mulNonsingInvCancelRightMatrix (analyticAtGtDet b.aut) (by rw [e, one_mul]; exact b.eq))
     exact ⟨B', _, _, _, _, b.comp el hp b' e⟩
 
-theorem uniformPoints_40 (h : ChevalleyGroups.SubfieldCountableCondition) (h' : ChevalleyGroups.ForAllDataIsLocalRingCondition_2) (ex : SubmonoidSubmoduleCondition) (el : IdealIsAdicCompleteCondition) : GeneralPositionLangCondition := fun _ _ _ σ => let ⟨c, c0, κ, natDegreeEqQ⟩ := derivationEqSubgroup h h' σ
+theorem uniformPoints_40 (h : ChevalleyGroups.SubfieldCountableCondition) (h' : ChevalleyGroups.ForAllDataIsLocalRingCondition_2) (ex : SubmonoidSubmoduleCondition) (el : IdealIsAdicCompleteCondition) : EtaleSolvableFrobeniusTwist := fun _ _ _ σ => let ⟨c, c0, κ, natDegreeEqQ⟩ := derivationEqSubgroup h h' σ
   ⟨c, c0, fun _ p _ hp hc _ A _ φ u k P l a o => by
     rcases k with _ | k
     · exact ⟨A, _, .id A, φ, 1, P, ringHomInProof, .id A, fun Q q _ => ⟨Q, q, Q.comap_id⟩, l, rfl, isUnitOneDiagonal, idealMemSpanSingleton,

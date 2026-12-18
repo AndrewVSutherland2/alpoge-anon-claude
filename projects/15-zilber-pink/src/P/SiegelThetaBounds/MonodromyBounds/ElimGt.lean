@@ -9,7 +9,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd)
 variable {s : Sc} {i j n : ℕ} {D : Dt}
 theorem measurableGtMvPolynomial (z : Z s D) (y : MatrixMvPolynomialCondition D.n ℝ) (B : ℝ) (b : 2 ≤ B) (q : ‖y‖ ≤ B) :
     Bd (B ^ s.mvPolynomialInProof_3 7) (D.summableGtExp y) ∧ (y ∈ D.X → Bd (B ^ s.mvPolynomialInProof_3 7) (D.summableGtExp y)⁻¹) := by
-  have := z.nonnegativeInProof
+  have := z.n_le
   have a : MvPolynomialSubmatrixIdentity s (fun (y : MatrixMvPolynomialCondition D.n ℝ) B => ‖y‖ ≤ B) 1 3 fun y => ad D.L ℝ y := .countableLeIntermediateField z fun _ _ _ => Or.inr
   have t : MvPolynomialSubmatrixIdentity s (fun (y : MatrixMvPolynomialCondition D.n ℝ) B => ‖y‖ ≤ B) 1 6 fun y => L.matrixInProof_21 D.L y := by
     simp only [L.matrixInProof_21, pow_two]
@@ -42,7 +42,7 @@ open PureShimura.N (IsUnitCondition)
 open PureShimura.L (idealIdentity)
 variable {s : Sc} {D : Dt}
 theorem coefficientNormInProof_15 (z : Z s D) : matrixInProof_7 s 15 (subgroupSubalgebra_4 D) := by
-  have := z.nonnegativeInProof
+  have := z.n_le
   have lo : ∀ y ∈ D.X, ∀ B : ℝ, 2 ≤ B → ‖y‖ ≤ B → ∀ x i, x i ^ 2 ≤ B ^ s.mvPolynomialInProof_3 7 * (x ⬝ᵥ D.summableGtExp y *ᵥ x) := fun y m B b q x i =>
     (powLeMul_8 (pderivEqTotalDegree m) x i).trans (mul_le_mul_of_nonneg_right ((le_abs_self _).trans ((measurableGtMvPolynomial z y B b q).2 m i i)) (valueNonneg_12 m x))
   have en : ∀ a, IsUnitCondition D a → ∀ y, a *ᵥ y ∈ D.X → ∀ B : ℝ, 2 ≤ B → ‖y‖ ≤ B → ‖a *ᵥ y‖ ≤ B → ∀ i j, |a i j| ≤ B ^ s.mvPolynomialInProof_3 7 :=
@@ -89,8 +89,8 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd Dv)
 open SiegelModularVarieties.GaloisOrbitLemmas.G (xLePow cardInProof_3 powBoundInProof_75 matrixNormOneClass normOneClassMatrix iffCast powBoundInProof_26 traceLeCard_2 hIdentity_3 tracePos traceIdentity_15 fromBlocksIdentity traceCard matrixMulApply_2
   matrixMulApply)
 variable {s : Sc} {D : Dt}
-theorem elimGt_9 (lv : F.CanonicalHeightsImpl) (z : Z s D) : matrixInProof_7 s 15 (mulIdentity_169 D) := by
-  have := z.nonnegativeInProof
+theorem elimGt_9 (lv : F.MemCongruenceSubgroupIff) (z : Z s D) : matrixInProof_7 s 15 (mulIdentity_169 D) := by
+  have := z.n_le
   obtain ⟨k, _, hk⟩ := existsIsUnitFactorial_2 s (Fintype.card (Fin D.n)) _ (s.mvPolynomialInProof_3 7 * 2) le_rfl
   refine ⟨k, ⟨subgroupEquivEval s _ _⟩, fun U y N v o p => ⟨fun B b q => ?_, spanInsertIffSubmodule p o, fun γ m => mulVecLinInProof_4 (((lv D 3).1 γ).1 m).1 p⟩⟩
   refine xLePow (iffCast.1 ((traceCard (TorCondition.posDefInProof o.1) (valuationBound_7 p) (primrecGtPair p o) (natDegreeEqEval p o)).2 _ (measurableGtMvPolynomial z y B b q).1

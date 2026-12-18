@@ -27,7 +27,7 @@ def NumberFieldMvPolynomialCondition_31 : Prop := ∀ (E Λ B : Type) [Field E] 
   (∀ i, ProjectiveDynamics.varLocalHeight ![1, y i] ≤ H) → ¬ Exceptional (T 20 g) y → ∀ (v : B → Fin n → E) (j : B → E), (∀ β i, v β i = aeval (Sum.elim y mu) (u β i)) →
   (∀ β, j β ≠ 0 ∧ j β = (of fun a i => aeval (Sum.elim y mu) (pderiv (.inl a) (u β i)) / v β i).det) →
     ∀ α β, sumIdentity_5 (fun p => Real.log (idealEqLog p)) j v α β ≤ finrank ℚ E * (H + Δ + (T 30 g : ℕ))
-def AbelianHeightsImpl : Prop := ∃ e : ℕ → ℕ, (∀ g, e g ≤ T 9 g) ∧ Arithmetic.V.EffectiveLogDerivatives.MvPolynomialCardCondition_7 e e
+def LogDerivDeterminantBound : Prop := ∃ e : ℕ → ℕ, (∀ g, e g ≤ T 9 g) ∧ Arithmetic.V.EffectiveLogDerivatives.MvPolynomialCardCondition_7 e e
 def AffineHeightInlIdentityCondition : Prop := ∀ (L κ Λ ι 𝒜 : Type) [Field L] [IsAlgClosed L] [CharZero L] [Fintype κ] [Fintype Λ] [Finite ι] [Fintype 𝒜] (n g e : ℕ) D
   (w : κ → L) (S : Fin (n + 1) → κ) (lam : Λ → ℚ) (F : Option ι → MvPolynomial (κ ⊕ Λ) ℤ) (r l : 𝒜 → ℕ)
   (p : ∀ a, Fin (r a) → MvPolynomial (κ ⊕ Λ) ℤ) (q : MvPolynomial (κ ⊕ Λ) ℤ) (s : ∀ a, Fin (l a) → MvPolynomial κ ℤ),
@@ -176,12 +176,12 @@ def MatrixCondition_3 : Prop := ∀ M κ δ (D : IsSymmSubCondition M κ δ) k, 
 def DetConditionSubIffCondition : Prop := DetCondition_2 → IsAlgClosedMvPolynomialCondition → AlgebraicNumbersIsAlgebraicCondition → subIff → InrInlCondition → SubfieldAddSubmonoidCondition → MatrixCondition_3
 def CharZeroIsAlgClosedCondition_11 : Prop := DerivationSubringCondition fun {M _ δ} D k G => T 40 k ≤ G → ∀ U : ℝ, 1 ≤ U → D.SubmoduleCondition 1 U → ∀ β ≤ k, ∃ (r : ℕ) (g : Y.distLeAdd NumberFieldFinrankCarrier M δ β r) (a : AlgebraicClosureCarrier), a ≠ 0 ∧
   g.size ≤ (T 50 k : ℕ) * U ∧ ∀ x : SubmoduleSubringCarrier M, (g.subringInProof_3 x ↔ ∀ P ∈ D.I, P.IsHomogeneous β → eval x P = 0) ∧
-    (D.I ≤ colLeSpan AlgebraicClosureCarrier x → g.arithmeticActionImpl x = a • eNNRealIdentity D.F x)
+    (D.I ≤ colLeSpan AlgebraicClosureCarrier x → g.evalVec x = a • eNNRealIdentity D.F x)
 end
 def HImageDisjointAckConditionCondition : Prop := (∀ [matrixInProof_40], MatrixCondition_3 ∧ IsAlgClosedMvPolynomialCondition ∧ CharZeroIsAlgClosedCondition_11) → NumberFieldAddSubmonoidCondition
 def MvPolynomialSubmonoidCondition : Prop := ∀ N δ e, 2 ≤ δ → ∀ (K : Type) [Field K] [NumberField K] (f : DynamicalSmallPoints.ProjectiveEndomorphism K N δ) (x : Fin (N + 1) → K),
-  (∀ (G : MvPolynomial (Fin (N + 1)) K) e, G ≠ 0 → G.IsHomogeneous e → ∃ n, eval (f.arithmeticActionImpl^[n] x) G ≠ 0) →
-  ∀ H : MvPolynomial (Fin (N + 1)) K, H ≠ 0 → H.IsHomogeneous e → ∃ n ≤ W (N + δ + e), eval (f.arithmeticActionImpl^[n] x) H ≠ 0
-def GeneralPositionLangCondition : Prop := NumberFieldAddSubmonoidCondition → MvPolynomialSubmonoidCondition → LangImpl
+  (∀ (G : MvPolynomial (Fin (N + 1)) K) e, G ≠ 0 → G.IsHomogeneous e → ∃ n, eval (f.evalVec^[n] x) G ≠ 0) →
+  ∀ H : MvPolynomial (Fin (N + 1)) K, H ≠ 0 → H.IsHomogeneous e → ∃ n ≤ W (N + δ + e), eval (f.evalVec^[n] x) H ≠ 0
+def DenseOrbitSizeBoundOfSteps : Prop := NumberFieldAddSubmonoidCondition → MvPolynomialSubmonoidCondition → LangImpl
 
 end AckAddDivTheory

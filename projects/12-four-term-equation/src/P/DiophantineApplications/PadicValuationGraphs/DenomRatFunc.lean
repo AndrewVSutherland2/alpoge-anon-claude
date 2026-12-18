@@ -2,7 +2,7 @@ import P.DiophantineApplications.PadicValuationGraphs.Complex
 
 noncomputable section
 
-namespace Arithmetic.FourTermSeventhPowers
+namespace Arithmetic.ValuationComplexes
 
 open Classical
 
@@ -3673,12 +3673,12 @@ end uniformCondition_3
 theorem uniformCondition_3 : UniformCondition := by
   intro hE p hp
   obtain ⟨l, hl⟩ := hE p
-  refine ⟨Arithmetic.FourTermSeventhPowers.uniformCondition_3.D0Impl p,
-    (Classical.choose_spec (Arithmetic.FourTermSeventhPowers.uniformCondition_3.ratFuncEqIntermediateField p)).1, ?_⟩
+  refine ⟨Arithmetic.ValuationComplexes.uniformCondition_3.D0Impl p,
+    (Classical.choose_spec (Arithmetic.ValuationComplexes.uniformCondition_3.ratFuncEqIntermediateField p)).1, ?_⟩
   intro base algebraMapIff hb ht
-  obtain ⟨Z, m, idealMembership, hB, hG⟩ := Arithmetic.FourTermSeventhPowers.uniformCondition_3.existsIntermediateFieldIdeal p base
-    (fun b => algebraMapIff (Arithmetic.FourTermSeventhPowers.uniformCondition_3.matrixIdentity_10 l b)) hb (fun b => ht _)
-  exact ⟨Arithmetic.FourTermSeventhPowers.uniformCondition_3.morGtBound p l hl base algebraMapIff Z m idealMembership hG hB,
-    ⟨Arithmetic.FourTermSeventhPowers.uniformCondition_3.baseIdealMembership p l hl base algebraMapIff Z m idealMembership hG hB⟩⟩
+  obtain ⟨Z, m, idealMembership, hB, hG⟩ := Arithmetic.ValuationComplexes.uniformCondition_3.existsIntermediateFieldIdeal p base
+    (fun b => algebraMapIff (Arithmetic.ValuationComplexes.uniformCondition_3.matrixIdentity_10 l b)) hb (fun b => ht _)
+  exact ⟨Arithmetic.ValuationComplexes.uniformCondition_3.morGtBound p l hl base algebraMapIff Z m idealMembership hG hB,
+    ⟨Arithmetic.ValuationComplexes.uniformCondition_3.baseIdealMembership p l hl base algebraMapIff Z m idealMembership hG hB⟩⟩
 
-end Arithmetic.FourTermSeventhPowers
+end Arithmetic.ValuationComplexes

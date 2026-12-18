@@ -14,8 +14,8 @@ theorem P.isInvertible : mvPolynomialInProof_2.colIdentityMemValuationSubring :=
   ⟨fun _ h1 hn => P.oneIdentity_24 w hp hwp h1 hn,
     fun _ _ hdegImpl hwu => P.powBoundInProof_773 w hp hwp hdegImpl hwu⟩
 
-theorem P.binaryPolynomial_3 : mvPolynomialInProof_2.BinaryPolynomialImpl := fun _ _ _ w _ hp hwp _ _ a b hcard => by
-  obtain ⟨c, -, -, hc⟩ := BinaryPolynomialImpl w hp hwp Finset.univ (by simpa using hcard) a b
+theorem P.binaryPolynomial_3 : mvPolynomialInProof_2.ExistsAddMulEqMax := fun _ _ _ w _ hp hwp _ _ a b hcard => by
+  obtain ⟨c, -, -, hc⟩ := exists_nat_add_mul_eq_max w hp hwp Finset.univ (by simpa using hcard) a b
   exact ⟨c, fun i => hc i (Finset.mem_univ i)⟩
 
 theorem P.subIff_36 : mvPolynomialInProof_2.subIff := fun _ _ _ w a b c =>

@@ -7,8 +7,8 @@ open NumberField Module
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ValuationSubringSubfieldDerivation
-open GenusImpl (CoeffCondition_2 LowStepFtopData)
-open GenusImpl.NormalForms (TopIntSmulSubData)
+open PointedCurveNormalForms (CoeffCondition_2 LowStepFtopData)
+open PointedCurveNormalForms.NormalForms (TopIntSmulSubData)
 open DiscFormComparison (OrderEncardCondition SubalgebraAbsoluteValueCondition NumberFieldFinitePlaceCondition_26 SubalgebraIsIntegralCondition CoeffConditionBallCondition ArithmeticLocCondition primeAlgebraicNumbers)
 
 def SubringCoeffConditionCondition : Prop := ∀ (E : Type) [Field E] (S : Subring E) (k : ℕ) (u : E⸨X⸩), CoeffCondition_2 k u → LowStepFtopData S u →

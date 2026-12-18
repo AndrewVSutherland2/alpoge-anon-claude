@@ -50,7 +50,7 @@ theorem existsNeZeroUnpairPair (hH : NeZeroMeasurableConditionCondition) (hT : A
     ∀ ζ₁ : ∀ α : (G × Fin κ) × Fin (r + 1), NeZeroFamZModCellData w sc q₁ ((matrixInProof_139 r η ⌊Real.log ε₁ / η⌋ α.2).of_applyInProof h η),
       (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) →
       Le zMod_2 (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair)
-        (FamilyOperations.add (FamImpl.filterLocal (1 / 2)) (FamImpl.smul (1 / 2) (FamImpl.productSubmodules fun α => (ζ₁ α).toFamImpl)))
+        (FamilyOperations.add (FamImpl.filterLocal (1 / 2)) (FamImpl.smul (1 / 2) (FamImpl.pi fun α => (ζ₁ α).toFamImpl)))
         ((C * r ^ 3 * Real.sqrt ε₁ + C * r ^ 2 * o + ResidueFamilyEstimates.oneInProof sc 9) *
           Real.sqrt (Fintype.card ((G × Fin κ) × Fin (r + 1)))) := by
   obtain ⟨c₀, hTS⟩ := hT
@@ -134,7 +134,7 @@ theorem existsNeZeroUnpairPair (hH : NeZeroMeasurableConditionCondition) (hT : A
       unpairPair_7 hD0 hD1 hR1 ⟨⟨Classical.arbitrary G, ⟨0, by omega⟩⟩⟩ hONonneg_2 hPrimrecSuccIdentity hValueNonneg hU S v
   have hle : ∀ v : ProjectiveLineCones.SpecAlgebraicClosureCarrier, Le (CoefficientNets.zMod_51 (G := G) 𝓔 N)
       (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : (G × Fin κ) × Fin (r + 1) => q') v 0 (famBox_5 r S.st.y))
-      (FamImpl.productSubmodules fun _ : G => FamilyOperations.distDistBound ((0 : ℕ) : ℝ≥0) id (Filter.famInProof (w := w) r v (Filter.matrixInProof_47 𝓔 N)))
+      (FamImpl.pi fun _ : G => FamilyOperations.distDistBound ((0 : ℕ) : ℝ≥0) id (Filter.famInProof (w := w) r v (Filter.matrixInProof_47 𝓔 N)))
       (ResidueFamilyEstimates.oneInProof sc 5 * √(Fintype.card ((G × Fin κ) × Fin (r + 1)) : ℝ)) := fun v =>
     FamilyOperations.actInProof (by
       have hl := CoefficientNets.RangeFactorizationToNatEqMaxTheory.zMod_124 hByIdentity v 𝓔 N _ Θ hinj heightLeFinrank hPowBound_4 realInProof_54 logInProof_150 hSt.ge 0

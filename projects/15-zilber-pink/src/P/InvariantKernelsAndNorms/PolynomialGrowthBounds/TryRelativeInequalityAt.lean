@@ -30,15 +30,15 @@ include cn
 include normLeR
 end summableOfSumLe
 set_option maxHeartbeats 1000000 in
-theorem tryRelativeInequalityAt_2 (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) : MvPolynomialTopCondition_146 := fun normLeR nu ta morSubalgebraEndGt n => by
+theorem trySizeBoundAt_2 (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) : MvPolynomialTopCondition_146 := fun normLeR nu ta morSubalgebraEndGt n => by
   classical
   obtain ⟨c₀, p0, nu⟩ := nu n
   obtain ⟨c₂, p2, ta⟩ := mvPolynomialTop_35 ta n
   obtain ⟨continuousGtFderiv, morSubalgebraEndGt⟩ := morSubalgebraEndGt n
   obtain ⟨K, hK⟩ : ∃ K : ℕ, K = 2 * (1 + c₀) * c₂ * 2 ^ c₂ := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hK
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.SizeBoundAt.eq hK
   obtain ⟨A, hA⟩ : ∃ A : ℕ, A = 16 * 32 ^ 3 * K * (2 ^ (c₀ + 2) * c₂) ^ 4 := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.RelativeInequalityAt.eq hA
+  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.SizeBoundAt.eq hA
   refine ⟨4 * continuousGtFderiv + A + K, fun D X hn hs hX Z k y b ℓ polynomialMvPolynomial hk hb hl => ?_⟩
   have hy : y ∈ D.X := polynomialMvPolynomial.1
   have N : MatrixZModCondition_9 c₀ D := fun x a y b => let ⟨u1, primrecGtUnpair, wittVector, u4, _⟩ := nu D hn x a y b

@@ -19,7 +19,7 @@ def fEqFinrank : Prop := ∀ (A : ArithmeticGaussianGeometry) (k : ℕ) (E : Sup
       ((A.pl ℓ).realizeFiltration ((padicValInt ℓ s : ℝ≥0) • (k : ℝ≥0)⁻¹ • E.ringHomBound ((s : ℚ), 1))).pt.1
 
 def IsWeightedHomogeneousSingleCondition_2 : Prop := ∀ (A : ArithmeticGaussianGeometry) (ℓ : Nat.Primes) (y : A.M.F) (R : ℕ) (ξ : ℝ≥0), BinaryForms.IsIntegerStepWithin y R →
-  (A.pl ℓ).T.BoundedDegreeImpl ((A.pl ℓ).realizeFiltration (ξ • y)).pt.1 (ξ * R) ∧
+  (A.pl ℓ).T.NearUnitLattice ((A.pl ℓ).realizeFiltration (ξ • y)).pt.1 (ξ * R) ∧
   (∀ a : ℤ, (A.pl ℓ).T.scale (-((ξ : ℝ) * a)) (A.realize ℓ (y.step a)) ≤ ((A.pl ℓ).realizeFiltration (ξ • y)).pt.1) ∧
   ∀ G : (A.pl ℓ).T.Sub Unit, (A.pl ℓ).T.scale (ξ * R) (A.pl ℓ).T.o ≤ G →
     (A.pl ℓ).T.rel ((A.pl ℓ).realizeFiltration (ξ • y)).pt.1 G ≤
@@ -44,7 +44,7 @@ def evalNeEvalEval : Prop := ∀ (A : ArithmeticGaussianGeometry) (d : ArakelovD
 def LieCastCondition : Prop := ∀ (A : ArithmeticGaussianGeometry) (d : ArakelovDegree A) (q : Nat.Primes) (g : renamingGroup MixedAlphabetIndex) (n : A.X q),
   (∀ T, A.grpOverPrimes q (cardPos_2 A g T) (g • n) = A.grpOverPrimes q T n) ∧ (∀ T, A.IsStepGenerated T → polynomialInProof_2 d q (g • n) (cardPos_2 A g T) = polynomialInProof_2 d q n T) ∧
   (∀ y, A.IsFiniteStepGenerated y → logInProof_2 d q (g • n) (A.toGaussianGeometry.actFiltration g y) = logInProof_2 d q n y) ∧
-  ∀ y z, A.scalarColumnImage q (A.toGaussianGeometry.actFiltration g y) (A.toGaussianGeometry.actFiltration g z) = A.scalarColumnImage q y z
+  ∀ y z, A.localBoxSumDefect q (A.toGaussianGeometry.actFiltration g y) (A.toGaussianGeometry.actFiltration g z) = A.localBoxSumDefect q y z
 
 def T2Impl : Prop := ∀ (A : ArithmeticGaussianGeometry) (d : ArakelovDegree A) (q : Nat.Primes) (n n' : A.X q), (A.pl q).integralIdentity n = 0 → (A.pl q).integralIdentity n' = 0 →
   (∀ T, |polynomialInProof_2 d q n T - polynomialInProof_2 d q n' T| ≤ Real.log q * dist n n') ∧

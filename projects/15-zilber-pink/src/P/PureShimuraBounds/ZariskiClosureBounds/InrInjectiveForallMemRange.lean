@@ -35,7 +35,7 @@ theorem detEqZero {x x' : κ → ℂ} {P : MvPolynomial κ ℂ} (l : 1 ≤ R) (e
   have k : ∀ x : κ → ℂ, ev x (rename (fun i => (i, ())) P : MvPolynomial (κ × Unit) ℂ) = eval x P := fun x => eval_rename _ _ _
   have := e _ 0 (matrixRename (f := fun i => (i, ())) l (fun _ _ => congrArg Prod.fst) h) ⟨Nat.zero_le _, fun _ => AckLeAckLtAckRightTheory.subringCard l⟩
   rwa [k, k, ev, ev, map_zero, map_zero] at this
-theorem matrixEqAeval_2 (b : ContainsSpecialLinearImpl R) (c : Fintype.card κ ≤ R) (a : IsAlgebraicSubringCondition R η) {P : MvPolynomial (Option κ) ℤ} (h : TotalDegreeCondition R P) :
+theorem matrixEqAeval_2 (b : IsLarge R) (c : Fintype.card κ ≤ R) (a : IsAlgebraicSubringCondition R η) {P : MvPolynomial (Option κ) ℤ} (h : TotalDegreeCondition R P) :
     ∃ Q, matrixInProof_9 (A 2 R) Q ∧ ∀ x, eval x Q = aeval (fun o => o.elim η x) P := by
   refine ⟨bind₁ (fun o => o.elim (C η) X) (map (algebraMap ℤ ℂ) P), matrixInProof_151 (AckLeAckLtAckRightTheory.matrixBind (R := A (0 + 1) R) (ValInvImpTheory.powIdentity_2 c)
     (Fintype.card_option.trans_le (ValInvImpTheory.ad b (ValInvImpTheory.powIdentity_2 c) (ValInvImpTheory.coeffEqSupport b (by decide)))) (ValInvImpTheory.coeffEqSupport b (by decide)) (fun o => ?_)

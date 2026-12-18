@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixUnfold
+public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.ColumnImageBound2
 
 @[expose] public section
 
@@ -45,7 +45,7 @@ theorem antitoneInProof_9 (v : Matrix ρ κ ℤ) (y : κ → M.F) (β : κ → �
   exact fun a a' haaImpl => iSupMonoLe _ fun i => (y i).anti (by linarith)
 theorem stepBoundInProof_18 (v : Matrix ρ κ ℤ) (y : κ → M.F) (β : κ → ℝ) (a : ℝ) (i : κ) :
     ((y i).step (a - β i)).columnImage (fun j => (v j i : K)) ≤ subInProof_19 v y β a := by
-  exact scalarColumnImageBound_2 (M := M.toSubmoduleSystem) (intMatrixCast K v) (fun i => (y i).step (a - β i)) i
+  exact columnImageBound_2 (M := M.toSubmoduleSystem) (intMatrixCast K v) (fun i => (y i).step (a - β i)) i
 theorem expLePow [DecidableEq ρ] (hm : M.mass = 1) {v : Matrix ρ κ ℤ} (hvImpl : GaussianRealCondition v)
     {y : κ → M.F}
     {β sh : κ → ℝ} (hsh : ∀ β', jd v y β + ∑ i, sh i * (β' i - β i) ≤ jd v y β') (k : κ) {g : ℝ → ℝ}
@@ -109,7 +109,7 @@ theorem mono {i k : ℕ} (hik : i ≤ k) (hk : k ≤ n) : S i ≤ S k := by
   induction k, hik using Nat.le_induction with
   | base => exact le_rfl
   | succ m _ ih => exact (ih (by omega)).trans (h.addLePow_9 ⟨m, by omega⟩)
-theorem scalarColumnImageLeAdd (i : Fin n) : columnImage (fun j => (v j i : K)) ⊤ ≤ S (i + 1) := by
+theorem columnImageLeAdd (i : Fin n) : columnImage (fun j => (v j i : K)) ⊤ ≤ S (i + 1) := by
   rw [h.succ i]; exact le_sup_right
 theorem elimEqCard_2 (hm : M.mass = 1) :
     ∑ k, Sum.elim (fun j => FiniteMassSubmoduleSystem.rank ((y j).step (b j)))
@@ -128,7 +128,7 @@ theorem matrixBound_67 {k : ℕ} (hk : k ≤ n) {a : ℝ} (ha : a ≤ -(ϑ * k))
     have hj := stepBoundInProof_18 (Matrix.fromCols 1 v) (elimInProof_74 n y ξ) (rootInProof n b ξ ϑ) a (.inl j)
     rw [matrixIdentity_419] at hj
     simp only [elimInProof_74, rootInProof, Sum.elim_inl, L2Filtration.stepBoundInProof hξ] at hj
-    refine (scalarColumnImageInclusion _ ((y j).anti ?_)).trans hj
+    refine (columnImageInclusion _ ((y j).anti ?_)).trans hj
     rw [div_le_iff₀ (mod_cast pos_iff_ne_zero.2 hξ)]
     linarith [show a ≤ 0 by simpa using ha]
   | succ m ih =>
@@ -153,14 +153,14 @@ theorem inrLeAdd (i : Fin n) : sh (.inr i) ≤ FiniteMassSubmoduleSystem.rank (S
     (c := -(ϑ * ((i : ℕ) + 1))) hm (matrixFromCols_2 v) hsh (.inr i)
     (fun a a' _ => by beta_reduce; split_ifs <;> linarith)
     (fun a => by beta_reduce; split_ifs <;> linarith)
-    hValuePos_4 (fun a ha => (scalarColumnImageInclusion _ le_top).trans ((h.scalarColumnImageLeAdd i).trans
+    hValuePos_4 (fun a ha => (columnImageInclusion _ le_top).trans ((h.columnImageLeAdd i).trans
       (h.matrixBound_67 hξ hValuePos_4 (k := (i : ℕ) + 1) i.isLt (by push_cast; linarith)))) fun a ha => ?_).trans
     (by rw [if_pos (by linarith)])
   beta_reduce
   by_cases ha' : a ≤ -(ϑ * (i : ℕ))
   · rw [if_pos (by linarith), if_neg (not_le.2 ha)]
     exact (sub_le_sub_right
-      (FiniteMassSubmoduleSystem.strictMono_rank.monotone (sup_le_sup_left (scalarColumnImageInclusion _ le_top) _)) _).trans
+      (FiniteMassSubmoduleSystem.strictMono_rank.monotone (sup_le_sup_left (columnImageInclusion _ le_top) _)) _).trans
       ((subBound_21 (h.matrixBound_67 hξ hValuePos_4 i.isLt.le ha') (columnImage (fun j => (v j i : K)) ⊤)).trans_eq
         (by rw [← h.succ i, sub_zero]))
   · push_neg at ha'
@@ -168,7 +168,7 @@ theorem inrLeAdd (i : Fin n) : sh (.inr i) ≤ FiniteMassSubmoduleSystem.rank (S
       simp only [rootInProof, Sum.elim_inr]; push_neg; linarith
     rw [if_neg (not_le.2 (by linarith)), if_neg (not_le.2 ha),
       show elimInProof_74 n y ξ (.inr i) = 0 from rfl, L2Filtration.stepEqBot, if_neg hz,
-      sup_eq_left.2 ((scalarColumnImageInclusion _ bot_le).trans
+      sup_eq_left.2 ((columnImageInclusion _ bot_le).trans
         (stepBoundInProof_18 (Matrix.fromCols 1 v) (elimInProof_74 n y ξ) (rootInProof n b ξ ϑ) a (.inr i)))]
     simp
 theorem inlLeStep (j : ρ) : sh (.inl j) ≤ FiniteMassSubmoduleSystem.rank ((y j).step (b j - (ϑ * n + 1) / ξ)) := by
@@ -181,7 +181,7 @@ theorem inlLeStep (j : ρ) : sh (.inl j) ≤ FiniteMassSubmoduleSystem.rank ((y 
     (le_of_eq ?_)
   · have hb := stepBoundInProof_18 (Matrix.fromCols 1 v) (elimInProof_74 n y ξ) (rootInProof n b ξ ϑ) a (.inl j)
     simp only [elimInProof_74, Sum.elim_inl, L2Filtration.stepBoundInProof hξ] at hb ⊢
-    exact scalarColumnImageLeSub _ ((y j).anti (by gcongr; linarith)) hb
+    exact columnImageLeSub _ ((y j).anti (by gcongr; linarith)) hb
   · congr 2
     simp only [rootInProof, Sum.elim_inl]
     field_simp

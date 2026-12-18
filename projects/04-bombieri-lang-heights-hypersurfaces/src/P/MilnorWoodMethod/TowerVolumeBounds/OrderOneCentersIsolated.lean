@@ -56,8 +56,8 @@ structure DegreeMvPolynomialCondition : Prop where
   lowerBound : VolumePositivity.SpaceAnalyticOnNhdCondition
   limit : VolumePositivity.ContinuousDifferentiableAtCondition
   completionIdentity : BranchedCoverAnalysis.FilterExpCondition_3
-  countInProof_2 : CountImpl.TopologicalSpaceContinuousOn_3
-  countInProof_7 : CountImpl.TopologicalSpaceDimCondition_5
+  countInProof_2 : L2RiemannRoch.TopologicalSpaceContinuousOn_3
+  countInProof_7 : L2RiemannRoch.TopologicalSpaceDimCondition_5
   cardBoundBGt : CoversAndRothBounds.DerivationModelCondition
   expansionInProof : CoversAndRothBounds.EtaleCoordinatesDerivationCondition
 
@@ -95,19 +95,19 @@ def TopologicalSpaceContinuousCondition_3 : Prop := ∀ (k d : ℕ) (Y W B : Typ
   (C : SpaceMvPolynomialIsCoveringMapOnData Y k) (a : Y → B) (b : W → B) (O : Set B), Continuous a → MapsTo a C.Ω O → IsCoveringMapOn b O →
     IsCoveringMapOn (coreInProof_63 a b) C.Ω ∧ ((∀ t ∈ O, (b ⁻¹' {t}).encard = d) → C.ChartMvPolynomialChartAtSourceData (coreInProof_63 a b) d)
 
-def TopologicalSpaceTowerConstants_14 : Prop := ∀ (n N : ℕ) (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (A : TowerConstantsImpl X) (U : SpaceMvPolynomialIsCoveringMapOnData X n)
+def TopologicalSpaceTowerConstants_14 : Prop := ∀ (n N : ℕ) (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (A : CoveringTower X) (U : SpaceMvPolynomialIsCoveringMapOnData X n)
   (C : SpaceMvPolynomialIsCoveringMapOnData Y 1) (ι : Y → X), A.TopologicalSpaceContinuousOn_4 U → C.IsConnectedCondition → Continuous ι → MapsTo ι C.Ω U.Ω →
   (∀ i, C.MvPolynomialEvalCondition_3 fun y => U.p (ι y) i) → (¬ ∃ ξ, ∀ y ∈ C.Ω, U.p (ι y) = ξ) → ∀ᶠ j in atTop,
     ∀ z ∈ (C.pull (coreInProof_63 ι (A.proj j))).Ω, N < ((C.pull (coreInProof_63 ι (A.proj j))).comp z).asIdealEqP
 
-def TopologicalSpaceTowerConstants_12 : Prop := ∀ (n N : ℕ) (X : Type) [TopologicalSpace X] (A : TowerConstantsImpl X) (U : SpaceMvPolynomialIsCoveringMapOnData X n)
+def TopologicalSpaceTowerConstants_12 : Prop := ∀ (n N : ℕ) (X : Type) [TopologicalSpace X] (A : CoveringTower X) (U : SpaceMvPolynomialIsCoveringMapOnData X n)
   (I : Ideal (MvPolynomial (Fin n) ℂ)), U.MvPolynomialEvalCondition → A.TopologicalSpaceContinuousOn_4 U →
   {ξ : Space n | MvPolynomial.eval ξ U.Δ ≠ 0 ∧ ∀ Q ∈ I, MvPolynomial.eval ξ Q = 0}.Infinite → ∀ᶠ j in atTop,
     ∀ (r : ℕ) (g : Fin r → A.GenElimCondition j → ℂ), (∀ i, (U.pull (A.proj j)).MvPolynomialEvalCondition_3 (g i)) →
       (∀ ξ, {z ∈ (U.pull (A.proj j)).detLogIff ξ | ∀ i, g i z = 0}.ncard ≤ N) → ∃ ξ, MvPolynomial.eval ξ U.Δ ≠ 0 ∧
         (∀ Q ∈ I, MvPolynomial.eval ξ Q = 0) ∧ ∀ z ∈ (U.pull (A.proj j)).detLogIff ξ, ∃ i, g i z ≠ 0
 
-def OrderOneCentersIsolated : Prop := ∀ (n c μ : ℕ) (X : Type) [TopologicalSpace X] (A : TowerConstantsImpl X) (U : SpaceMvPolynomialIsCoveringMapOnData X n) (z : A.Z),
+def OrderOneCentersIsolated : Prop := ∀ (n c μ : ℕ) (X : Type) [TopologicalSpace X] (A : CoveringTower X) (U : SpaceMvPolynomialIsCoveringMapOnData X n) (z : A.Z),
   U.MvPolynomialEvalCondition → A.TopologicalSpaceContinuousOn_4 U → (∀ j, (U.pull (A.proj j)).MvPolynomialTotalDegreeCondition_7 c) → A.π z ∈ U.Ω →
     ∃ j, ((U.pull (A.proj j)).algebraMapIdentity c (Quotient.mk'' z) μ).Finite
 
@@ -124,7 +124,7 @@ def MvPolynomialIdealCondition_7 : Prop := ∀ (n r e l T : ℕ) (g : Fin r → 
 def TopologicalSpaceCondition_3 : Prop := ∀ (n c μ : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)), U.MvPolynomialEvalCondition →
   U.MvPolynomialTotalDegreeCondition_7 c → ∀ x ∈ U.Ω, (U.algebraMapIdentity c x μ).Finite → U.ExpSymSubmoduleValuationSubringData c x μ ∧ (U.comp x).ExpSymSubmoduleValuationSubringData c x μ
 
-def TopologicalSpaceTowerConstants_11 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (A : TowerConstantsImpl X) (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)), U.IsConnectedCondition →
+def TopologicalSpaceTowerConstants_11 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (A : CoveringTower X) (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)), U.IsConnectedCondition →
   A.TopologicalSpaceContinuousOn_4 U → ∃ c : ℕ, ∀ μ : ℕ, ∃ (i : ℕ) (z : A.GenElimCondition i), A.proj i z ∈ U.Ω ∧ volume ((U.p ∘ A.proj i) ''
     {w ∈ ((U.pull (A.proj i)).comp z).Ω | ((U.pull (A.proj i)).comp z).ExpSymSubmoduleValuationSubringData c w μ}) ≠ 0
 
@@ -146,20 +146,20 @@ def TopologicalSpaceSpaceCondition_14 : Prop := ∀ (n r : ℕ) (X : Type) [Topo
     ∀ (X' : Type) [TopologicalSpace X'] (π : X' → X) (d μ : ℕ) (L : X → ℝ), U.ChartMvPolynomialChartAtSourceData π d → U.ContinuousOnClosedBallCondition L →
       dim ((U.pull π).isBoundedAtImInftyGtModularForm (L ∘ π)) ≤ dim ((V.pull π).isBoundedAtImInftyGtModularForm ((L + (μ : ℝ) • χ) ∘ π)) + r * (d * (μ + n).choose (n + 1))
 
-def DualNumberInProof : Prop := ∀ (n c μ t i : ℕ) (X : Type) [TopologicalSpace X] (A : TowerConstantsImpl X) (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (ψ : X → ℝ)
+def DualNumberInProof : Prop := ∀ (n c μ t i : ℕ) (X : Type) [TopologicalSpace X] (A : CoveringTower X) (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (ψ : X → ℝ)
   (V : SpaceMvPolynomialIsCoveringMapOnData (A.GenElimCondition i) (n + 1)) (L : A.GenElimCondition i → ℝ), A.NumberFieldFinrankCondition_5 U ψ → V.IsConnectedCondition → MapsTo (A.proj i) V.Ω U.Ω →
   V.p = U.p ∘ A.proj i → V.ContinuousOnClosedBallCondition (ψ ∘ A.proj i) → V.IsCoveringMapOnCondition L → 0 < μ → 0 < t →
   volume (V.p '' {w ∈ V.Ω | V.ExpSymSubmoduleValuationSubringData c w (t * μ)}) ≠ 0 → ∀ η > (0 : ℝ), ∀ᶠ j in atTop, ∀ h : i ≤ j,
     (dim ((V.pull (A.polynomialIdentity_2 h)).isBoundedAtImInftyGtModularForm (L ∘ A.polynomialIdentity_2 h)) : ℝ) ≤ (A.N j).relIndex (A.N i) * ((μ + n).choose (n + 1) /
       μ ^ (n + 1) * V.integralIdentity (L - (1 / 2 : ℝ) • (ψ ∘ A.proj i) + ((c + 1) / t : ℝ) • V.α) + η)
 
-def ModelIsAdmissibleCondition : Prop := ∀ (n i : ℕ) (X : Type) [TopologicalSpace X] (A : TowerConstantsImpl X) (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1))
+def ModelIsAdmissibleCondition : Prop := ∀ (n i : ℕ) (X : Type) [TopologicalSpace X] (A : CoveringTower X) (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1))
   (z : A.GenElimCondition i), U.IsConnectedCondition → A.proj i z ∈ U.Ω → ∃ r : ℕ, r ≤ (A.N i).index ∧ ∀ φ, U.ContinuousOnClosedBallCondition φ →
     r * ((U.pull (A.proj i)).comp z).integralIdentity (φ ∘ A.proj i) ≤ (U.pull (A.proj i)).integralIdentity (φ ∘ A.proj i) ∧ ∀ j (h : i ≤ j),
       dim ((U.pull (A.proj j)).isBoundedAtImInftyGtModularForm (φ ∘ A.proj j)) ≤
         r * dim ((((U.pull (A.proj i)).comp z).pull (A.polynomialIdentity_2 h)).isBoundedAtImInftyGtModularForm (φ ∘ A.proj j))
 
-def DisjointSubgroupEquivCondition : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (A : TowerConstantsImpl X) (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (ψ L : X → ℝ),
+def DisjointSubgroupEquivCondition : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (A : CoveringTower X) (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (ψ L : X → ℝ),
   U.IsConnectedCondition → A.NumberFieldFinrankCondition_5 U ψ → A.TopologicalSpaceContinuousOn_4 U → U.ContinuousOnClosedBallCondition ψ → U.IsCoveringMapOnCondition L → ∀ η > (0 : ℝ), ∀ᶠ j in atTop,
     ((n + 1).factorial * dim ((U.pull (A.proj j)).isBoundedAtImInftyGtModularForm (L ∘ A.proj j)) : ℝ) ≤
       (A.N j).index * (U.integralIdentity (L - (1 / 2 : ℝ) • ψ) + η)
@@ -169,13 +169,13 @@ def TopologicalSpaceLogCondition_2 : Prop := ∀ (X : Type) [TopologicalSpace X]
     LogCondition_2 σ θ a → a = 0 ∨ a ≤ -m) → C.eNNRealLeMetric (fun x => ENNReal.ofReal (Real.exp (κ x - θ x / m))) < ⊤ →
     C.transcendentalEqFinrank κ - 2 * C.transcendentalEqFinrank θ / m ≤ 2 * C.genusImpl
 
-def TopologicalSpaceSpaceCondition_3 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (A : TowerConstantsImpl X) (U V : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (J : X → ℂ)
+def TopologicalSpaceSpaceCondition_3 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (A : CoveringTower X) (U V : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (J : X → ℂ)
   (κ θ : X → ℝ), U.IsConnectedCondition → U.IsCoveringMapOnCondition κ → U.IsCoveringMapOnCondition θ → A.AtTopPullCondition U θ →
   (∀ ε > (0 : ℝ), U.eNNRealLeMetric (fun x => ENNReal.ofReal (Real.exp (κ x - ε * θ x))) < ⊤) → U.CoeffCondition_4 V J → ∀ η > (0 : ℝ),
     ∀ᶠ j in atTop, ∀ᶠ L in evalIdentity_9 n,
       (A.N j).index * (n * V.asIdealEqP + (V.sSupEvalIdentity κ - η)) ≤ 2 * ((V.pull (A.proj j)).aevalNeIdeal L).genusImpl
 
-def TagCondition_2 : Prop := ∀ (n m M : ℕ) (X : Type) [TopologicalSpace X] (A : TowerConstantsImpl X) (U V : SpaceMvPolynomialIsCoveringMapOnData X (n + 1))
+def TagCondition_2 : Prop := ∀ (n m M : ℕ) (X : Type) [TopologicalSpace X] (A : CoveringTower X) (U V : SpaceMvPolynomialIsCoveringMapOnData X (n + 1))
   (ψ κ θ : X → ℝ) (v : ℤ × ℤ × ℤ), A.IsOpenIndepCondition U ψ κ θ m → U.BelowInProof V (U.normLeBoundedContinuousFunction ((m : ℝ) • ψ) κ v) → ∀ η > (0 : ℝ),
   ∃ R : ℕ → ℝ, (∀ k : ℕ, 1 ≤ k → k * V.asIdealEqP + (n * V.asIdealEqP + (V.sSupEvalIdentity κ - η)) / 2 ≤ (fwdDiff 1)^[n] R k) ∧
     (∀ k : ℕ, 1 ≤ k →

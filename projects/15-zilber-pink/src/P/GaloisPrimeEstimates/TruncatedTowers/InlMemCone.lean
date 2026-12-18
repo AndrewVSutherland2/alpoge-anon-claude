@@ -63,7 +63,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.truncEq (w : PairMemDomUpperDa
   subst h; rfl
 
 theorem inlMemCone (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCardCondition) : ∃ c : ℕ, ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c sc g →
-    ∀ (q₀ : Nat.Primes), ((q₀ : ℕ) : ℝ) ≤ sc.T → ∀ (Lp : ℕ) (t : TowerConstantsImpl g Lp), t.n ≤ sc.n →
+    ∀ (q₀ : Nat.Primes), ((q₀ : ℕ) : ℝ) ≤ sc.T → ∀ (Lp : ℕ) (t : AntitoneWindowProfile g Lp), t.n ≤ sc.n →
     Real.exp (Lp * g.η) ≤ ((q₀ : ℕ) : ℝ) * (1 - 1 / sc.T) →
     ∀ (k n' : ℕ), t.n ≤ n' → n' ≤ k →
       sc.Y ^ sc.n * (g.β * sc.T) ^ (c * (sc.n + 1)) ≤ ((q₀ : ℕ) : ℝ) ^ k →
@@ -86,7 +86,7 @@ theorem inlMemCone (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCardCon
     have he0 : 0 ≤ sc.e := sc.valuePos.le
     have hz : (t.trunc t.n).of_applyInProof = 0 := by
       funext m μ
-      simp [DepTauCardDepData.of_applyInProof, TowerConstantsImpl.trunc, h0]
+      simp [DepTauCardDepData.of_applyInProof, AntitoneWindowProfile.trunc, h0]
     have hg := PairMemDomUpperData.AtTopMeasureCondition.rangeIoiLeMul w J hX
     have h00Impl : rangeIoi sc.n (t.trunc t.n).of_applyInProof (t.trunc t.n).of_applyInProof = 0 := by
       rw [hz]; simp [rangeIoi]

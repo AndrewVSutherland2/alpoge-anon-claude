@@ -2,7 +2,7 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.IteratedTower
 set_option autoImplicit false
 
 namespace EffectiveElimination
-def ContainsSpecialLinearImpl (R : ℕ) : Prop := 65536 ≤ R
+def IsLarge (R : ℕ) : Prop := 65536 ≤ R
 theorem addEqPow (k x : ℕ) : iteratedTower (k + 1) x = 2 ^ iteratedTower k x := rfl
 theorem addIdentity_19 (a b x : ℕ) : iteratedTower a (iteratedTower b x) = iteratedTower (a + b) x := by
   induction a with
@@ -15,15 +15,15 @@ theorem succPowLePowRightLe (k : ℕ) {x y : ℕ} (h : x ≤ y) : iteratedTower 
   induction k with
   | zero => exact h
   | succ k ih => exact Nat.pow_le_pow_right two_pos ih
-theorem ContainsSpecialLinearImpl.mono {R R2Impl : ℕ} (h : ContainsSpecialLinearImpl R) (h2 : R ≤ R2Impl) : ContainsSpecialLinearImpl R2Impl := le_trans h h2
-def Le (j R a : ℕ) : Prop := ContainsSpecialLinearImpl R → a ≤ iteratedTower j R
-theorem idealLeValuationBound {x : ℕ} (h : ContainsSpecialLinearImpl x) : x * x ≤ 2 ^ x := by
+theorem IsLarge.mono {R R2Impl : ℕ} (h : IsLarge R) (h2 : R ≤ R2Impl) : IsLarge R2Impl := le_trans h h2
+def Le (j R a : ℕ) : Prop := IsLarge R → a ≤ iteratedTower j R
+theorem idealLeValuationBound {x : ℕ} (h : IsLarge x) : x * x ≤ 2 ^ x := by
   have h4 : 4 ≤ x := le_trans (by norm_num) h
   clear h
   induction x, h4 using Nat.le_induction with
   | base => norm_num
   | succ n hn ih => rw [pow_succ]; nlinarith
-theorem ContainsSpecialLinearImpl.mapDomainEqDegree {R : ℕ} (h : ContainsSpecialLinearImpl R) (j : ℕ) : ContainsSpecialLinearImpl (iteratedTower j R) := h.mono (xBound j R)
+theorem IsLarge.mapDomainEqDegree {R : ℕ} (h : IsLarge R) (j : ℕ) : IsLarge (iteratedTower j R) := h.mono (xBound j R)
 namespace Le
 variable {j R a b : ℕ}
 theorem subInProof_2 (h : a ≤ R) : Le j R a := fun _ => h.trans (xBound j R)
@@ -81,7 +81,7 @@ theorem primeLogbPrime (hx : AbsOfNonnegLeRflCondition j R x) : Le j R ⌈x⌉�
 end AbsOfNonnegLeRflCondition
 
 def T (k x : ℕ) : ℕ := iteratedTower k (x + 65536)
-theorem containsSpecialLinear (k x : ℕ) : ContainsSpecialLinearImpl (T k x) := (Nat.le_add_left _ _).trans (xBound k _)
+theorem containsSpecialLinear (k x : ℕ) : IsLarge (T k x) := (Nat.le_add_left _ _).trans (xBound k _)
 theorem xBound_2 (k x : ℕ) : x ≤ T k x := (Nat.le_add_right _ _).trans (xBound k _)
 theorem unfoldContainsSpecialLinearLe {j k x y : ℕ} (h : j ≤ k) (h' : x ≤ y) : T j x ≤ T k y :=
   (monotoneNatOfLeSuccAddBoundLe h _).trans (succPowLePowRightLe _ (Nat.add_le_add_right h' _))

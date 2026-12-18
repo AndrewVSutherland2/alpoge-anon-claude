@@ -16,7 +16,7 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -24,25 +24,25 @@ namespace ZpowNonnegLoLeTheory
 
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ : Type} [Fintype σ₀] [DecidableEq σ₀]
   {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-  {AlgebraicNumbersImpl : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {C : Type} [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
+  {argumentInProof_130 : σ₀ ⊕ Unit → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {C : Type} [Fintype C] [DecidableEq C] {cp : ExtSpecSubgroupEquivToExtData w.toExt} {p : valuationSubringInProof L}
   {S : LamDenseIsDenseLamData w.toSubmoduleMaskElimMaskData cp p}
 
-def mvPolynomialInProof_9 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) : ℝ :=
+def mvPolynomialInProof_9 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) : ℝ :=
   Real.exp (-g.η) * (((p.1.P : ℕ) : ℝ) ^ Q.b * Q.D.lo)
 
-def expInProof_91 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) : ℝ :=
+def expInProof_91 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) : ℝ :=
   (1 - Real.exp (-g.η)) * (((p.1.P : ℕ) : ℝ) ^ Q.b * g.β)
 
-def polynomialIdentity_93 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) : ℝ :=
+def polynomialIdentity_93 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) : ℝ :=
   (radius (S.polynomialIdentity (Q.xs Q.D.c₀)) + 1) * sc.T ^ (-8 : ℤ)
 
-def polynomialIdentity_55 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) : ℝ :=
+def polynomialIdentity_55 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) : ℝ :=
   ((p.1.P : ℕ) : ℝ) ^ Q.b * (Q.D.o + Q.D.lo * Q.realInProof_3 + g.β * (radius (S.polynomialIdentity (Q.xs Q.D.c₀)) + 1) * sc.T ^ (-8 : ℤ))
 
-def polynomialIdentityMvPolynomial (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) : ℝ :=
+def polynomialIdentityMvPolynomial (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) : ℝ :=
   polynomialIdentity_55 Q + mvPolynomialInProof_9 Q * radius (S.repEqZero Q.D.divisorsImage.X) * Q.D.curInProof
 
-def hyyHyCur (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) : ℝ :=
+def hyyHyCur (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) : ℝ :=
   Q.E.curInProof + √(2 * Q.E.hyyHy Q.realInProof_3 / Q.E.cur.k) / Q.E.divisorsImage.matrixInProof_19
 
 theorem onePointIdentity_2 (P : Nat.Primes) (j : ℕ) :
@@ -54,17 +54,17 @@ theorem onePointIdentity_2 (P : Nat.Primes) (j : ℕ) :
 
 theorem onePointIdentity_15 (P : Nat.Primes) (j : ℕ) : (haveIPrime_2 P).up j OnePoint.infty = OnePoint.infty := rfl
 
-theorem haveIPrimeEq_2 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) (s : OnePoint (AlgebraicClosureZMod p.1.P)) :
+theorem haveIPrimeEq_2 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) (s : OnePoint (AlgebraicClosureZMod p.1.P)) :
     Q.submonoidEndRes_2.ringHomBound s = Q.D.submonoidEndRes.ringHomBound ((haveIPrime_2 p.1.P).up Q.b s) := by
   haveI : Fact (p.1.P : ℕ).Prime := ⟨p.1.P.2⟩
   exact ZeroFreeHalfPlane.Field.OrderLinearOrderCondition.pullIdentity_3 (K := AlgebraicClosureZMod p.1.P) (p := (p.1.P : ℕ)) Q.b Q.D.submonoidEndRes s
 
-theorem haveIPrimeEq (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) (s : OnePoint (AlgebraicClosureZMod p.1.P)) :
+theorem haveIPrimeEq (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) (s : OnePoint (AlgebraicClosureZMod p.1.P)) :
     Q.submonoidEndHaveIPrime_2.ringHomBound s = Q.E.submonoidEndRes.ringHomBound ((haveIPrime_2 p.1.P).up Q.b' s) := by
   haveI : Fact (p.1.P : ℕ).Prime := ⟨p.1.P.2⟩
   exact ZeroFreeHalfPlane.Field.OrderLinearOrderCondition.pullIdentity_3 (K := AlgebraicClosureZMod p.1.P) (p := (p.1.P : ℕ)) Q.b' Q.E.submonoidEndRes s
 
-theorem oneBound_183 (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S) : 1 ≤ g.β :=
+theorem oneBound_183 (D : NeZeroAlgebraicNumbersCurData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S) : 1 ≤ g.β :=
   (one_le_pow₀ (by linarith [sc.tEqLeSelfPowLe] : (1 : ℝ) ≤ sc.T)).trans D.logBound.1.2.2.2.1
 
 theorem powBoundInProof_705 {T : ℝ} (hT : 1 ≤ T) {k : ℤ} (hk : 1 ≤ k) : T ^ (-k) ≤ T⁻¹ := by
@@ -82,7 +82,7 @@ theorem powBoundInProof_902 {T : ℝ} (hT : 1 ≤ T) : T ^ 2 * T ^ (-8 : ℤ) �
 theorem xLeY_11 {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (h : x ^ 2 ≤ y ^ 2) : x ≤ y := by
   nlinarith
 
-theorem expBound_42 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl C S)
+theorem expBound_42 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierInProof_13 carrierInProof_14 N argumentInProof_130 C S)
     (hb : ((p.1.P : ℕ) : ℝ) ^ Q.b' * Q.E.hi ≤ Real.exp (-g.η) * (((p.1.P : ℕ) : ℝ) ^ Q.b * Q.D.lo)) :
     expInProof_91 Q * conePairing Q.submonoidEndRes_2 Q.submonoidEndHaveIPrime_2 ≤ expInProof_91 Q * conePairing (S.polynomialIdentity (Q.xs Q.D.c₀)) (S.polynomialIdentity Q.u') +
       (mvPolynomialInProof_9 Q * Q.realInProof_3 + ((p.1.P : ℕ) : ℝ) ^ Q.b' * Q.E.o) +

@@ -21,7 +21,7 @@ theorem coeffCondition_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type}
 
 theorem coeffConditionFam_6 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Fintype σ] [DecidableEq σ] {Γ : σ → Type}
     [∀ α, Fintype (Γ α)] {F : ∀ α, FamImpl w (Γ α)} {r o : ℝ} (h : ∀ α, FamilyOperations.CoeffCondition_3 (F α) r o) :
-    FamilyOperations.CoeffCondition_3 (FamImpl.productSubmodules F) (Fintype.card σ * r) (Fintype.card σ * o) := by
+    FamilyOperations.CoeffCondition_3 (FamImpl.pi F) (Fintype.card σ * r) (Fintype.card σ * o) := by
   intro X hX
   have hHyx_2 : ∀ α, IsUniformLocal fun ω => X ω α := fun α => ((iffCardSubmoduleIndep (E := fun α ω => X ω α)).mp hX).1 α
   have hl : ∀ x ∈ ((Finset.univ : Finset σ).toList.map fun α => (F α).Y fun o => X o α),

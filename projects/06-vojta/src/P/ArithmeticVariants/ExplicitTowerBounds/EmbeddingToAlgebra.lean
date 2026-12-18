@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.FiniteDimensionalFinrankCondition
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 open NumberField Module Finset
 
 namespace NumberFieldFiniteDimensional_5
@@ -69,4 +69,4 @@ theorem embeddingToAlgebra : NumberFieldFiniteDimensional_5 := by
   refine (norm_sum_le _ _).trans ?_
   simpa using sum_le_sum fun σ (_ : σ ∈ univ) => hσ σ
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3

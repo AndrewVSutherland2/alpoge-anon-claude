@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.RationalPointApproximation.FamilyOperations.SupportMonomialAppDataGt
 public import P.RationalPointApproximation.FamilyOperations.DistLeMul3
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.LogBound

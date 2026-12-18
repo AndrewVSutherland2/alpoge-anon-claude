@@ -128,7 +128,7 @@ theorem toFEqMatrix {κ κ' : Type} [Fintype κ] [Fintype κ'] (t : Matrix κ' �
     h.e κ' (S.map (toF t)) = (h.e κ S).map (intMatrixCast ℚ (idealMemAdjoin h.ω t)) := by
   rw [h.e_map, toFCast h.ω h.b h.b_eq]
 
-theorem comapSubmoduleIdentity_30 {κ κ' : Type} [Fintype κ] [Fintype κ'] (t : Matrix κ' κ (𝓞 L)) (S : h.W.M.Sub κ') :
+theorem comapIdentity_30 {κ κ' : Type} [Fintype κ] [Fintype κ'] (t : Matrix κ' κ (𝓞 L)) (S : h.W.M.Sub κ') :
     h.e κ (S.comap (toF t)) = (h.e κ' S).comap (intMatrixCast ℚ (idealMemAdjoin h.ω t)) := by
   rw [h.matrixSub, toFCast h.ω h.b h.b_eq]
 

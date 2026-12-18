@@ -28,7 +28,7 @@ def MatrixSubmoduleCondition_7 : Prop := ∀ D₀ D ι N X, IsStarProjectionCond
       (Finset.univ.filter fun w => P w * P v ≠ 0).card * D₀.n = D.n ∧ (ε v * matrixInProof_4 ι)ᵀ * isKillingDistinct D.L ℝ * matrixInProof_4 ι = (P v)ᵀ * isKillingDistinct D₀.L ℝ
 def MatrixContainsSpecialLinearCondition_6 : Prop := ∀ D₀ D ι N X (t₀ : Fin 2 → FlipCondition D₀.n ℚ), IsStarProjectionCondition D₀ → IsStarProjectionCondition D → PrimeMatrixCondition D₀ D ι N X →
   (∀ i, ∀ ω ∈ TrdegOverCondition_2 D₀, ω * t₀ i = t₀ i * ω) → ∃ t, matrixInProof_7 D ι t₀ t
-def ContainsSpecialLinearAevalIff : Prop := FinrankConditionDimCondition fun c D X y t => ContainsSpecialLinearImpl D ∧ SecNilIsNilpotentSecData D ((X + 2) ^ c) y ∧ (∀ v ∈ D.pp y, (∀ i, aevalIff_2 (t i) v = -v) → v = 0) ∧
+def ContainsSpecialLinearAevalIff : Prop := FinrankConditionDimCondition fun c D X y t => HasNonscalarCommutant D ∧ SecNilIsNilpotentSecData D ((X + 2) ^ c) y ∧ (∀ v ∈ D.pp y, (∀ i, aevalIff_2 (t i) v = -v) → v = 0) ∧
   ∀ i, D.subsemiringDep D (t i) ∧ t i * t i = 1 ∧ aevalIff_2 (t i) y = y ∧ (∃ P ∈ Submodule.span ℝ (matrixInProof_6 '' TrdegOverCondition_2 D), P ≠ 0 ∧ P * P = P ∧
     ∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 ∧ ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v →
       ad D.L ℝ v *ᵥ x ∈ W) → W = ⊥) ∧ ∀ B l, KInProof D B (t i) l → D.subsemiringDep D l ∧ l * l = 1 ∧ DenMatrixCondition ((X + B + 2) ^ c) l

@@ -4,7 +4,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 zilberPinkHeightsIdentity inlInr_3 inlInr_14 supportMonomial_2 supportMonomial aevalIdentityInl_3 submoduleInProof_111 tendstoAtTop)
+open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 varWeight inlInr_3 inlInr_14 supportMonomial_2 supportMonomial aevalIdentityInl_3 submoduleInProof_111 tendstoAtTop)
 
 namespace ArithmeticAllDegreesFormCondition_14
 
@@ -85,10 +85,10 @@ theorem subInProof_92 : ArithmeticAllDegreesFormCondition_14 := by
   refine Eq.trans ?_ h2
   refine congrArg (fun y => ev (ResidueGeometry.PrimeFieldClosure p) _ y P) (funext fun l => ?_)
   simp only [hx]
-  rw [show inlInr_14 n k τ (Sum.inl l : ArithmeticCarrier ι Unit s) = zilberPinkHeightsIdentity n k τ l from rfl, map_pow,
-    show (WittVector.teichmuller p c * m) ^ zilberPinkHeightsIdentity n k τ l *
-        (WittVector.teichmuller p c⁻¹ ^ zilberPinkHeightsIdentity n k τ l * z' (Sum.inl l)) =
-      (WittVector.teichmuller p c * WittVector.teichmuller p c⁻¹) ^ zilberPinkHeightsIdentity n k τ l *
-        (m ^ zilberPinkHeightsIdentity n k τ l * z' (Sum.inl l)) by ring, hcc, one_pow, one_mul]
+  rw [show inlInr_14 n k τ (Sum.inl l : ArithmeticCarrier ι Unit s) = varWeight n k τ l from rfl, map_pow,
+    show (WittVector.teichmuller p c * m) ^ varWeight n k τ l *
+        (WittVector.teichmuller p c⁻¹ ^ varWeight n k τ l * z' (Sum.inl l)) =
+      (WittVector.teichmuller p c * WittVector.teichmuller p c⁻¹) ^ varWeight n k τ l *
+        (m ^ varWeight n k τ l * z' (Sum.inl l)) by ring, hcc, one_pow, one_mul]
 
 end Arithmetic.AllDegreesForm.WeightedHomogenization

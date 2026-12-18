@@ -13,7 +13,7 @@ variable {D : Dt}
 theorem linearIndependentEqInl (cn : AutomorphicForms.BasisAevalIdentityCondition) : MatrixSubmoduleCondition_2 := fun D a => by
   obtain ⟨C, c', h1, h2⟩ := (cn D).2.2.2.2
   obtain ⟨E, subalgebraInProof_4, hE⟩ := normLeComapIdentity (D := D)
-  obtain ⟨B, constantZeroImpl, hB⟩ := normLeMul_3 a
+  obtain ⟨B, argumentInProof_141, hB⟩ := normLeMul_3 a
   have cbImpl : ∀ y ∈ D.X, ‖D.co D.y₀ y‖ ≤ C := fun y hy => (h1 y hy).2.2.2.2
   have C0 : 0 ≤ C := (norm_nonneg _).trans (cbImpl _ AutomorphicForms.P.mvPolynomialEqSum)
   refine ⟨B * (1 + D.n * C * (E * C)), fun y hy γ hγ ⟨t, t0, x, hx, ht⟩ => ?_⟩

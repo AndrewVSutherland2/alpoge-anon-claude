@@ -37,7 +37,7 @@ def IndepCondition.leAddRightGood {R : UltrafilterFilterAtTopUniformOnData} (S :
     valueEqZero_252 := S.valueEqZero_252
     valuationSubringIdentity_3 := S.valuationSubringIdentity_3 hac hc
     subLeValuationSubring := S.subLeValuationSubring
-    UniformBoundsImpl := S.mvPolynomialLeValuationSubring h hc
+    local_terms_sum_le := S.mvPolynomialLeValuationSubring h hc
     κ₁ := S.κ₁
     filterLeLog := S.filterLeLog hn }
 

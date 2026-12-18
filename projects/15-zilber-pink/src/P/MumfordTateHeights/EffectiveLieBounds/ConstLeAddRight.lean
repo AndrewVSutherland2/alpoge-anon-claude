@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SiegelOptimalBounds
 variable {i j k R a : ℕ} {α β : Type}
-theorem aBound_11 (hR : ContainsSpecialLinearImpl R) (h : Le 99 (E 0 R) a) : a ≤ iteratedTower 99 R := h hR
+theorem aBound_11 (hR : IsLarge R) (h : Le 99 (E 0 R) a) : a ≤ iteratedTower 99 R := h hR
 namespace Le
 theorem succPos (h : a ≤ R) : Le j (E k R) a := subInProof_2 (cardLeMinpoly k h)
 theorem primrecGtUnpair_3 (h : a ≤ E i R) (hik : i ≤ k) : Le j (E k R) a := subInProof_2 (up h hik)
@@ -20,10 +20,10 @@ theorem cardInProof_15 [Fintype α] {p : α → Prop} {x : Fintype {y // p y}} (
 theorem cardInProof_12 [Fintype α] [Fintype β] {x : Fintype (α → β)} (h : Le j R (Fintype.card α)) (h' : Le j R (Fintype.card β)) :
     Le (j + 2) R (@Fintype.card (α → β) x) := (h'.pow h).lamInProof_2 (by classical convert (Fintype.card_fun (α := α) (β := β)).le)
 end Le
-theorem addBound_13 {b b' c y B : ℕ} {x A : ℝ} (hb : ContainsSpecialLinearImpl b') (h1 : b ≤ b') (h2 : c ≤ b') (A0Impl : 0 ≤ A) (hx : x ≤ A ^ c)
+theorem addBound_13 {b b' c y B : ℕ} {x A : ℝ} (hb : IsLarge b') (h1 : b ≤ b') (h2 : c ≤ b') (A0Impl : 0 ≤ A) (hx : x ≤ A ^ c)
     (hy : (y : ℝ) ≤ A ^ c) (hB : B ≤ E j (b + ⌈x⌉₊)) : B + y ≤ E (j + 2) (b' + ⌈A⌉₊) := by
   have p : A ^ c ≤ (⌈A⌉₊ ^ c : ℕ) := by push_cast; exact pow_le_pow_left₀ A0Impl (Nat.le_ceil A) c
-  have hR : ContainsSpecialLinearImpl (b' + ⌈A⌉₊) := hb.mono (Nat.le_add_right _ _)
+  have hR : IsLarge (b' + ⌈A⌉₊) := hb.mono (Nat.le_add_right _ _)
   have q : b + ⌈A⌉₊ ^ c ≤ E 1 (b' + ⌈A⌉₊) := integralBoundEqMin hR ((Le.subInProof_2 (h1.trans (Nat.le_add_right _ _))).add
     ((Le.subInProof_2 (Nat.le_add_left _ _)).pow (Le.subInProof_2 (h2.trans (Nat.le_add_right _ _)))))
   refine polynomialIdentity_2 hR ((Le.subInProof_2 ?_).add (Le.subInProof_2 (up ((Nat.cast_le.1 (hy.trans p)).trans ((Nat.le_add_left _ _).trans q)) (by omega))))

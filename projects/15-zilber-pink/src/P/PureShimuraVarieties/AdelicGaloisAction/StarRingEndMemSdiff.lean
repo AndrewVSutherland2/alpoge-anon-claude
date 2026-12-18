@@ -2,8 +2,8 @@ import P.PadicFrobeniusMethod.FrobeniusEigenvalues.CenterInvariant
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.SubgroupTopCondition_3
-open Matrix Finset PureShimura.SpecialPointFrobenius PureShimura.L PureShimura.BinaryPolynomialImpl.A Polynomial
+namespace PureShimura.MatrixLieAlgebras.SubgroupTopCondition_3
+open Matrix Finset PureShimura.SpecialPointFrobenius PureShimura.L PureShimura.MatrixLieAlgebras.A Polynomial
 open PadicFrobenius (DetTopCondition_2)
 open PadicFrobenius.H (cardEqNatDegree idealSpan_3 degreeOfEqMinpoly)
 open E (snocLast)
@@ -144,4 +144,4 @@ theorem fieldIdentity (sep : PolynomialNatDegreeCondition) (auImpl : DetMatrixCo
         smul_mul_assoc, smul_mul_assoc])
     exact ⟨k b (s p) c q d, k c q b (s p) d.symm⟩
 
-end PureShimura.BinaryPolynomialImpl.SubgroupTopCondition_3
+end PureShimura.MatrixLieAlgebras.SubgroupTopCondition_3

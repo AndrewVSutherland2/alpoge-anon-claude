@@ -11,7 +11,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.SliceRevTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.GaloisConjugateShifts
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.GaloisConjugateShifts
 
 open Classical in
 theorem revCone {N k M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ h η : ℝ}

@@ -55,7 +55,7 @@ theorem mvPowerSeriesDvdDiagonal {κ : Type} [Fintype κ] {θ : MatrixMvPolynomi
     (q : Q.IsHomogeneous k) : eval (θ x) Q = θ x i ^ k * eval (totalDegreeEqAeval θ i x) Q :=
   (congrArg (eval · Q) (show θ x = θ x i • totalDegreeEqAeval θ i x from _root_.funext fun _ => (mul_div_cancel₀ _ n).symm)).trans (RelAevalAllRelData.mvPolynomialIdentity_2 q _ _)
 
-theorem mvPolynomialIdentity_87 (valueEqZero_48 : ContainsSpecialLinearCondition_2) (c : MatrixIsOpenConvexIsConnectedData D) (b : ContainsSpecialLinearImpl D) {w r Δ g e : ℕ} {z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} (E : RankMatrixCondition D M w z Δ) (instMaxInProof_2 : ∀ y ∈ D.X, z y ≠ 0)
+theorem mvPolynomialIdentity_87 (valueEqZero_48 : ContainsSpecialLinearCondition_2) (c : MatrixIsOpenConvexIsConnectedData D) (b : HasNonscalarCommutant D) {w r Δ g e : ℕ} {z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} (E : RankMatrixCondition D M w z Δ) (instMaxInProof_2 : ∀ y ∈ D.X, z y ≠ 0)
     {A : Set _} {B : ℝ} (starIdentity_2 : SubringLamCondition_2 D M (2 * w) A) (hA : ∀ y ∈ A, D.sd y = 0 ∧ CardCondition B (z y)) {κ ι : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ}
     (wt : mvPolynomialInProof_2.submoduleInProof_3 D M θ k) (al : ∀ x, D.FiniteDimensionalStarCondition x → ∃ i, θ x i ≠ 0 ∧ ∀ j, IsAlgebraicSubringCondition (totalDegreeEqAeval θ i x j)) {G : ι → MatrixMvPolynomialCondition D.n ℝ → ℂ} (g1 : ∀ J, D.subringInProof_4 M g (G J))
     (g2 : ∀ y ∈ D.X, ∃ J, G J y ≠ 0) (continuousLinearMapInProof : ∀ x, D.FiniteDimensionalStarCondition x → ∀ I J, IsAlgebraicSubringCondition (G I x / G J x)) (mvPolynomialAddBound : w + g = k * e) :

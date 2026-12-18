@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L} {σ : Type}
@@ -129,4 +129,4 @@ theorem pairwiseLeFoldr (hI : ValuationSubringDistCondition h) (p : valuationSub
       rw [ha2Impl, hyuImpl j hji, add_zero] at hoff
       exact (ih hilImpl hnd.2 (fun k hk => hJImpl k (by simp [hk])) hp.2).trans hoff
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

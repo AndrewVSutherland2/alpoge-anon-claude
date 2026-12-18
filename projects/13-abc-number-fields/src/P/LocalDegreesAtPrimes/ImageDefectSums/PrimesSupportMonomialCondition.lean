@@ -50,6 +50,6 @@ def PrimesSupportMonomialCondition_2 : Prop :=
       BinaryForms.IsIntegerStepWithin w R →
     BinaryForms.IsIntegerStepWithin Θ R → 0 < N →
     A.B.matrixSupportMonomial q (m • Θ) (m • w) ≤ m *
-        (A.B.scalarColumnImage q ((N : ℝ≥0) • w) Θ + m * radius Θ.shiftByNegFirstMoment ^ 2 / (2 * N))
+        (A.B.localBoxSumDefect q ((N : ℝ≥0) • w) Θ + m * radius Θ.shiftByNegFirstMoment ^ 2 / (2 * N))
 
 end Arithmetic.AllDegreesForm.GaussianGeometryEstimates

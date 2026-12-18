@@ -11,7 +11,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.JMinLeMinTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.GaloisConjugateShifts
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.GaloisConjugateShifts
 
 def logInProof_8 (h η μ : ℝ) : ℤ := ⌈Real.log (μ / h) / η⌉ - 1
 

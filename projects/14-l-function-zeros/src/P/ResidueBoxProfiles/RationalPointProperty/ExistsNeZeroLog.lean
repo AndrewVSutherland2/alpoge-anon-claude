@@ -13,7 +13,7 @@ noncomputable section
 
 namespace ArtinLSeries.PowTwoNonnegLeSqrtTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 open ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
 
 private theorem distBound_195 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {ι : Type}
@@ -30,7 +30,7 @@ private theorem rationalPointFam_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {
     [∀ α, Fintype (Γ α)] {S δ : ℝ} (hS : 100 ≤ S) (hSBound_5 : 1 / S ≤ δ) (hδ₁ : δ ≤ 1) (ω : TotalDegreeRegularCondition)
     (hΛ : S ^ 70 ≤ ω.Λ) (hN : (Fintype.card σ : ℝ) ≤ S) {F : ∀ α, FamImpl w (Γ α)} {R D o : ℝ}
     (hRS : R ≤ S) (hDS : D ≤ S) (h : ∀ α, RationalPointInProof (F α) R D o) :
-    RationalPointInProof (FamImpl.productSubmodules F) (Fintype.card σ * R + δ)
+    RationalPointInProof (FamImpl.pi F) (Fintype.card σ * R + δ)
       (Fintype.card σ * D + 2 * 10 ^ 5 * Fintype.card σ * (Fintype.card σ * R + 1) * Real.log S)
       (Fintype.card σ * o + δ) := by
   intro X hX
@@ -217,7 +217,7 @@ theorem existsNeZeroLog_12 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
     {k₀ : ℤ} {Θ z lo U envInProof US zc δ δ₁ o e Λ : ℝ} {Q Q' : ℕ} [NeZero Q] [NeZero Q'] {st : SubringOrderExponentTestData Φ β r → ℕ → ℝ → ℝ≥0},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc δ δ₁ o e Λ → Real.log Q ≤ sc.T →
     ∀ ζ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc Q (st x), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ x)) → ∀ i : Fin 3,
-    CoeffCondition_3 (setoidInProof (β := β) (some (onePointZMod_3 i)) Q' (FamImpl.productSubmodules fun x => (ζ x).toFamImpl)) (sc.G ^ 2) (ResidueFamilyEstimates.oneInProof sc 6) := by
+    CoeffCondition_3 (setoidInProof (β := β) (some (onePointZMod_3 i)) Q' (FamImpl.pi fun x => (ζ x).toFamImpl)) (sc.G ^ 2) (ResidueFamilyEstimates.oneInProof sc 6) := by
   refine ⟨3000, ?_⟩
   intro w sc Φ _ _ h η β r k₀ Θ z lo U envInProof US zc δ δ₁ o e Λ Q Q' _ _ st hquotInProof_2 isLtInProof_6 hQ ζ hζ i
   have env := isLtInProof_6.env
@@ -253,16 +253,16 @@ theorem existsNeZeroLog_12 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
     have h1 : Θ ≤ Θ ^ 3000 := le_self_pow₀ (by linarith) (by norm_num)
     linarith [env.hPowBound_10]
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hquotInProof_2.hOneLeR
-  have hAddNeZero : 2 * (r : ℝ) ≤ artinLSeriesCutOutInWeight β r := by
-    have h1 : 60 * (r : ℝ) / β ≤ (artinLSeriesCutOutInWeight β r : ℝ) := by unfold artinLSeriesCutOutInWeight; exact Nat.le_ceil _
+  have hAddNeZero : 2 * (r : ℝ) ≤ stepCount β r := by
+    have h1 : 60 * (r : ℝ) / β ≤ (stepCount β r : ℝ) := by unfold stepCount; exact Nat.le_ceil _
     have h2 : 60 * (r : ℝ) ≤ 60 * (r : ℝ) / β := by
       rw [le_div_iff₀ filterInProof_54]; nlinarith
     linarith
-  have hLeTransIdentity_107 : (artinLSeriesCutOutInWeight β r : ℝ) ≤ T := le_trans isLtInProof_6.realInProof_8 hPowBound_3
-  have continuousInProof_99 : ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0) : ℝ) = (artinLSeriesCutOutInWeight β r : ℝ) + 2 * r := by simp [artinLSeriesCutOutInWeight_2]
+  have hLeTransIdentity_107 : (stepCount β r : ℝ) ≤ T := le_trans isLtInProof_6.realInProof_8 hPowBound_3
+  have continuousInProof_99 : ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0) : ℝ) = (stepCount β r : ℝ) + 2 * r := by simp [artinLSeriesCutOutInWeight_2]
   have hpc : (((2 * r : ℝ≥0)) : ℝ) = 2 * r := by push_cast; ring
   have key := logBound_491 (T := T) (G := G) (m := (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ))
-    (ρ := ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0) : ℝ)) (a := (artinLSeriesCutOutInWeight β r : ℝ)) (p := (((2 * r : ℝ≥0)) : ℝ)) subgroupInProof_18 hIndepGt hm0 hMulLeT
+    (ρ := ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0) : ℝ)) (a := (stepCount β r : ℝ)) (p := (((2 * r : ℝ≥0)) : ℝ)) subgroupInProof_18 hIndepGt hm0 hMulLeT
     (by rw [continuousInProof_99]; linarith) (by rw [continuousInProof_99]; linarith) (Nat.cast_nonneg _) (by rw [hpc]; positivity)
     (by rw [hpc]; linarith)
   obtain ⟨k1Impl, k2Impl, k3, k4, k5, k6, frameInProof_6, frameInProof_7, frameInProof_21, frameInProof_36⟩ := key

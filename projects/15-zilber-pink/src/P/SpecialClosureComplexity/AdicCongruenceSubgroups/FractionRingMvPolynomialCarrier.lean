@@ -55,7 +55,7 @@ variable {l : ℕ} [Fact l.Prime] {v : valuationSubringInProof l}
 theorem valuationBoundAdjoinSingletonEq (hε : ε ∈ cenImpl D.L ℂ) {k : FlipCondition D.n ℚ_[l]} {k₁ : FlipCondition D₁.n ℚ_[l]}
     (e : ∀ σ : valuationSubringArithmeticAction, b.J'.map σ * k₁.map v.κ = k.map v.κ * b.J'.map σ) (i1Impl : matrixInProof_25 (subIffIdeal l) 1 k₁) {h : MatrixMvPolynomialCondition D₁.n ℚ_[l]} {h₀ : MatrixMvPolynomialCondition D.n ℂ}
     (hc : ∀ σ : valuationSubringArithmeticAction, b.J'.map σ *ᵥ (v.κ ∘ h) = 0 ∨ ∃ ρ, v.commuteInProof ρ ∧ b.J'.map σ *ᵥ (v.κ ∘ h) = ρ ∘ h₀) {r B : ℝ} {c m : ℕ}
-    (f : FractionRingMvPolynomialCarrier D.L v.toVal h₀ r (k.map v.κ)) (z : Zd D₁.L c h) (constantZeroImpl : 0 ≤ B)
+    (f : FractionRingMvPolynomialCarrier D.L v.toVal h₀ r (k.map v.κ)) (z : Zd D₁.L c h) (argumentInProof_141 : 0 ≤ B)
     (g : ∀ S : Set ℤ, ∃ π ∈ Algebra.adjoin ℚ {ad D₁.L ℂ (v.κ ∘ h)}, matrixInProof_25 v.toVal B π ∧ ∀ i, ∀ y ∈ wt D₁.L (v.κ ∘ h) i,
       (i ∈ S → π *ᵥ y = y) ∧ (i ∉ S → π *ᵥ y = 0))
     (N : B * (l ^ q.factorization l * (|r| * l ^ q.factorization l)) * l ^ m < l) : FractionRingMvPolynomialCarrier D₁.L (subIffIdeal l) h ((l : ℝ) ^ m)⁻¹ k₁ := by
@@ -87,7 +87,7 @@ theorem valuationBoundAdjoinSingletonEq (hε : ε ∈ cenImpl D.L ℂ) {k : Flip
     have := p2.inlIdentity (x := ∑ σ ∈ b.s, b.J.map σ *ᵥ (k.map v.κ *ᵥ b.J'.map σ *ᵥ (v.κ ∘ x) - y σ)) (fun j => by
       rw [Finset.sum_apply]
       exact logBound_12 _ (by positivity) fun σ _ => (matrixToVal v b.toAffinePoint.2.1 b.rat.2.2.1 σ).inlIdentity (y2 σ) (by positivity) (by positivity) j)
-      constantZeroImpl (by positivity : (0 : ℝ) ≤ l ^ q.factorization l * (|r| * (l ^ q.factorization l * s)))
+      argumentInProof_141 (by positivity : (0 : ℝ) ≤ l ^ q.factorization l * (|r| * (l ^ q.factorization l * s)))
     rw [← E] at this
     exact (subringIff_7.1 this j).trans_eq (by ring)) s0 lx
   refine ⟨k₁ *ᵥ x - π *ᵥ k₁ *ᵥ x, iccISupSubtypeEq z (fun y => y - π *ᵥ y ∈ lo D₁.L h i) (by simp) (fun x y p q => by

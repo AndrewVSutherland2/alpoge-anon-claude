@@ -135,7 +135,7 @@ theorem existsNeZeroPrime (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ)
         ∀ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (fun ω α => E α ω) →
           (∀ α, eventProbability (fun ω => E α ω ≠ submoduleInProof_2 _ (lieLeNorm fun o => zMod_2 (B' o) (Z o) α) ω) ≤ sc.τ) →
           conePairing (w.A.reduceFiltration P x) (entropyFiltration (w.A.res P) B') ≤
-            conePairing (boxSum Finset.univ fun α => w.coneImpl P sc.n (icoInProof_6 g m l L) (E α)) (entropyFiltration (w.A.res P) B') + δ) →
+            conePairing (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (icoInProof_6 g m l L) (E α)) (entropyFiltration (w.A.res P) B') + δ) →
       conePairing x (entropyFiltration w.A.toGaussianGeometry B') ≤ (sc.T ^ c₁)⁻¹ + δ := by
   obtain ⟨cf, submoduleZMod_126⟩ := ArtinLSeries.MatrixDimDimData.existsPrimeExp hS (c₁ + 1)
   obtain ⟨cF, sinInProof_4⟩ := existsNeZeroMeasurableCondition_2 hS

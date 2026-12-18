@@ -19,7 +19,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SumPiEquivProdPiMinLeMinRightTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SumPiEquivProdPiMinLeMinRightTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -38,15 +38,15 @@ theorem existsMatrixNeZero_5 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ {
     (∀ α, (q₃ α : ℝ) * sc.T ^ c ≤ q₁' α) → (∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α) →
     (∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ)) →
     (∀ J : ∀ α, w.AtTopMeasureCondition sc (q α) (ofApply h η K α),
-      CondSuccCondition u (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ε * Real.sqrt (Fintype.card σ))) →
+      CondSuccCondition u (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ε * Real.sqrt (Fintype.card σ))) →
     RationalPointInProof u R D o → ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η K) u lo U δ →
     (∀ ζ : ∀ α, NeZeroFamZModCellData w sc (q₁ α) (ofApply h η P' α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-      Le zMod_2 u (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (δ₁ * Real.sqrt (Fintype.card σ))) →
+      Le zMod_2 u (FamImpl.pi fun α => (ζ α).toFamImpl) (δ₁ * Real.sqrt (Fintype.card σ))) →
     distLeAdd u S Λ e₀ → (∑ α, Real.log (q α) ≤ S) → (∑ α, Real.log (qx α) ≤ S) →
     ElimBoundHRData SubmoduleSystemMatrixCondition S₁ realInProof_39 → 1 ≤ s → s ≤ S₁ → Real.log ((∏ α, (q α : ℝ)) * ∏ α, (qx α : ℝ)) ≤ s ^ 2 →
     R ≤ S₁ → D ≤ SubmoduleSystemMatrixCondition / 10 ^ 9 →
     (∀ sqrtInProof_25 : ∀ i, NeZeroFamZModCellData w sc (q₃ i) (ofApply h η P i), (∀ i, ResidueFamilyEstimates.NeZeroSubmoduleZModData (sqrtInProof_25 i)) →
-        Le zMod_174 (ResidueFamilyEstimates.famZMod_8 θ qx u) (FamImpl.productSubmodules fun i => (sqrtInProof_25 i).toFamImpl)
+        Le zMod_174 (ResidueFamilyEstimates.famZMod_8 θ qx u) (FamImpl.pi fun i => (sqrtInProof_25 i).toFamImpl)
           (2 * (δ₁ * Real.sqrt (Fintype.card σ) + e₀ + Λ * toFunToLex ((sc.T ^ 9)⁻¹) S +
               ResidueFamilyEstimates.oneInProof sc 3 * (1 + 2 * Real.sqrt (Fintype.card σ))) +
             2 * ResidueFamilyEstimates.oneInProof sc 2 * Real.sqrt (Fintype.card σ) + e₀ +
@@ -165,8 +165,8 @@ theorem existsMatrixNeZero_5 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ {
       (hPowIdentity_778 α) (hSumPiEquivProdPi_4 α) (hLogLePow_18 α) (logInProof_167 α) hT
   have hpi := FamilyOperations.actGt_2 (act := fun α => ResidueFamilyEstimates.zMod_29 (q₁' α) (q₃ α)) (F := fun α => (minInProof_12 α).toFamImpl)
     (G := fun α => (sqrtInProof_25 α).toFamImpl) (δ := fun _ => ResidueFamilyEstimates.oneInProof sc 2) hclImpl
-  have prodMulDistribHprod := actGt_9 (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl) hpi
-  have h1 := ResidueFamilyEstimates.zMod_128 (q' := qx) (q₁' := q₁') θ u (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)
+  have prodMulDistribHprod := actGt_9 (FamImpl.pi fun α => (hMinGt α).toFamImpl) hpi
+  have h1 := ResidueFamilyEstimates.zMod_128 (q' := qx) (q₁' := q₁') θ u (FamImpl.pi fun α => (ζ α).toFamImpl)
     (hle ζ hζ) hmodImpl hT hn hq₁ sumPiEquivProdPiInProof realInProof_149
   have h2 := FamilyOperations.actInProof_2 h1 valuationAlgebraMap_5
   have h3 := FamilyOperations.actGt_3 h2 (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q qx s))
@@ -247,4 +247,4 @@ theorem existsMatrixNeZero_5 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ {
     rw [hsq]
     ring
 
-end ArtinLSeries.CutOutInWeightImpl.SumPiEquivProdPiMinLeMinRightTheory
+end ArtinLSeries.ProductFamilyEstimates.SumPiEquivProdPiMinLeMinRightTheory

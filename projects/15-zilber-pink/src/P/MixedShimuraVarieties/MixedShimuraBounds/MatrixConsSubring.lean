@@ -50,7 +50,7 @@ theorem elimEqAdd_3 {μ κ : Type} [Fintype μ] [Fintype κ] {m : ℕ} (e : μ �
   rw [ht, ht, ht, ← add_div, ← e.sum_comp, Fintype.sum_sum_type]
   simp only [Function.comp_apply, e.symm_apply_apply, Sum.elim_inl, Sum.elim_inr]
 
-theorem valuationBound_44 {c R r : ℕ} (b : SiegelOptimalBounds.ContainsSpecialLinearImpl c) (h1 : R ≤ c) (h2 : r ≤ c) : 8 * R ^ 2 ≤ E 1 c ∧ 2 * (c + 1) ≤ E 1 c ∧ 2 * R ≤ E 1 c ∧
+theorem valuationBound_44 {c R r : ℕ} (b : SiegelOptimalBounds.IsLarge c) (h1 : R ≤ c) (h2 : r ≤ c) : 8 * R ^ 2 ≤ E 1 c ∧ 2 * (c + 1) ≤ E 1 c ∧ 2 * R ≤ E 1 c ∧
     R + r * r ≤ E 1 c ∧ R + R * r * (R * r) ≤ E 1 c ∧ c.factorial ≤ E 1 c := by
   have h5 := le_refl c
   refine ⟨integralBoundEqMin b ?_, integralBoundEqMin b ?_, integralBoundEqMin b ?_, integralBoundEqMin b ?_, integralBoundEqMin b ?_, (Nat.factorial_le_pow c).trans (integralBoundEqMin b ?_)⟩ <;>
@@ -71,7 +71,7 @@ theorem matrixConsSubring (a : SubmoduleFrameSubalgebraEmbGraphData) (y : Subgro
   have SubmoduleValuationConditionCondition : PureShimuraBounds.subringInProof M R := ⟨lv.1, M3Impl, CoreConditionGeneralPosition⟩
   have SubmoduleFinrankCondition : PureShimuraBounds.subringInProof 3 R := ⟨three_pos, dvd_rfl, le_trans (by decide) hAckBound⟩
   have up := fun (m n : ℕ) (h : m ≤ n) => powBoundInProof_28 grImpl h R
-  have factorialBoundIdentity : ∀ n, PureShimuraBounds.ContainsSpecialLinearImpl (F^[n] R) := fun n => hAckBound.trans (up 0 n n.zero_le)
+  have factorialBoundIdentity : ∀ n, PureShimuraBounds.IsLarge (F^[n] R) := fun n => hAckBound.trans (up 0 n n.zero_le)
   have rc := (nm.nm _ M R finiteTypeEqSpec.2.1 SubmoduleValuationConditionCondition).r
   obtain ⟨k1Impl, k2Impl, k3, k4, k5, k6⟩ := valuationBound_44 (factorialBoundIdentity 1) (up 0 1 zero_le_one) rc
   have E2 : E 1 (F^[1] R) ≤ F^[2] R := ackBoundPowBound grImpl (factorialBoundIdentity 1) le_rfl
@@ -143,7 +143,7 @@ theorem matrixConsSubring (a : SubmoduleFrameSubalgebraEmbGraphData) (y : Subgro
       exact le_trans ‹ht z ≤ _› (mul_le_mul_of_nonneg_right (Nat.cast_le.2 ((ackBoundPowBound grImpl (factorialBoundIdentity 2) le_rfl).trans (up 3 5 (by norm_num))))
         (by positivity))
   have IsNoetherianRingIsAlgebraicCondition : E 1 (F^[5] R) ≤ F^[6] R := ackBoundPowBound grImpl (factorialBoundIdentity 5) le_rfl
-  have valuationSubringInProof_4 : ∀ k ≤ 999, E k (E 1 (F^[5] R)) ≤ casesZero F R := fun k o => (ackBoundPowBound grImpl (SiegelOptimalBounds.ContainsSpecialLinearImpl.E (factorialBoundIdentity 5) 1) IsNoetherianRingIsAlgebraicCondition o).trans (up 7 99 (by norm_num))
+  have valuationSubringInProof_4 : ∀ k ≤ 999, E k (E 1 (F^[5] R)) ≤ casesZero F R := fun k o => (ackBoundPowBound grImpl (SiegelOptimalBounds.IsLarge.E (factorialBoundIdentity 5) 1) IsNoetherianRingIsAlgebraicCondition o).trans (up 7 99 (by norm_num))
   refine (sMemEval a J hp A1 A2 matrixCons).imp (fun ⟨k, n, x, b1Impl, b2Impl, b3Impl⟩ => ⟨k, n, x, b1Impl, b2Impl, b3Impl.trans (pow_le_pow_right₀ ?_ (valuationSubringInProof_4 1 (by norm_num)))⟩)
     fun ⟨σ, p', s, c, u⟩ => ⟨σ, p', s, c, u.imp (fun ⟨𝔫, n1, n2Impl, toNNRealSubmodule, powBoundInProof_3⟩ => ⟨𝔫, n1, n2Impl, toNNRealSubmodule, OptimalSubvarieties.prodLeDegree powBoundInProof_3 (valuationSubringInProof_4 170 (by norm_num))⟩)
       fun ⟨U, Y, n1, n2Impl, toNNRealSubmodule, powBoundInProof_3, addLePow⟩ => ⟨U, Y, n1, n2Impl, toNNRealSubmodule, powBoundInProof_3, addLePow.trans (Nat.cast_le.2 (IsNoetherianRingIsAlgebraicCondition.trans (up 6 99 (by norm_num))))⟩⟩

@@ -79,11 +79,11 @@ theorem mulCommLeOfEq (h : KeepKeepData X B d w w' a b) (h' : KeepKeepData X B d
     KeepKeepData X ((v + v' : ℕ) * B + (w + w' : ℕ) * B) (d ^ (v + v') * d' ^ (w + w')) (w * v) (w' * v') a c :=
   ⟨fun i => mulMemOfReal (h.1 i) h'.1 z z' v0 v1, fun i => mul_comm v w ▸ generalPositionDominates (mulMemOfReal (h'.2 i) h.2 z' z w1Impl finsuppStrictBound)
     (le_of_eq (by push_cast; ring)) fun _ _ => by ring⟩
-theorem cardCondition_20 (h : KeepKeepData X B d w w' a b) (d0 : d ≠ 0) (finsuppStrictBound : 0 < w) (constantZeroImpl : 0 ≤ B + w' * B') {x : A} (m : x ∈ X) (p : CardCondition B' (b x)) :
+theorem cardCondition_20 (h : KeepKeepData X B d w w' a b) (d0 : d ≠ 0) (finsuppStrictBound : 0 < w) (argumentInProof_141 : 0 ≤ B + w' * B') {x : A} (m : x ∈ X) (p : CardCondition B' (b x)) :
     CardCondition (B + w' * B') (a x) := by
   obtain ⟨n, s, s0, p⟩ := p
   obtain ⟨t, e⟩ := IsAlgClosed.exists_pow_nat_eq (s ^ w' * d) finsuppStrictBound
-  refine ⟨fun o => ?_, t, ne_zero_pow finsuppStrictBound.ne' (e.trans_ne (mul_ne_zero (pow_ne_zero _ s0) d0)), fun i => natAbsInProof_3 finsuppStrictBound constantZeroImpl (by
+  refine ⟨fun o => ?_, t, ne_zero_pow finsuppStrictBound.ne' (e.trans_ne (mul_ne_zero (pow_ne_zero _ s0) d0)), fun i => natAbsInProof_3 finsuppStrictBound argumentInProof_141 (by
     rw [mul_pow, e, mul_assoc]; exact actSmulExpAdd (valueNonposIsIntegral (h.1 i) m) p)⟩
   obtain ⟨i, n⟩ := Function.ne_iff.1 n
   have := (valueNonposIsIntegral (h.2 i) m).2 (.refl ℂ)

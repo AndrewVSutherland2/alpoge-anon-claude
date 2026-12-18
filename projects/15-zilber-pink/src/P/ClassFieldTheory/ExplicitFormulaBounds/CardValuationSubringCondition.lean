@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 
 open Complex
@@ -23,4 +23,4 @@ def CardValuationSubringCondition (P : ℂ → ℂ) : Prop :=
   ∀ s : ℂ, ‖P (1 - (starRingEnd ℂ) s)‖ = ‖P s‖
 
 end Core
-end DeductionImpl
+end ClassFieldTheory

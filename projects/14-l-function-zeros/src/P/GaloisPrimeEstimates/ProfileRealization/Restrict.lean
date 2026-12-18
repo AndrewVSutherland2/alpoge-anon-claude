@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.ProfileRealization.LamMatrix
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {σ : Type} [Fintype σ] [DecidableEq σ]
@@ -236,4 +236,4 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.mprInProof {w : PairMemDomU
   exact PairMemDomUpperData.FamilyCondition.mprInProof hreg s hs (fun i hi => lamMatrix w hS hreg.2.1 (ha i hi) hq hX)
     (lamMatrix w hS hreg.2.1 hsum hq hX) hB hBs he (fun i hi => h i hi X hX)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 theorem logNonneg_92 (F : Type) [Field F] [NumberField F] :
     0 ≤ Real.log |(NumberField.discr F : ℝ)| := by

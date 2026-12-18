@@ -75,8 +75,8 @@ theorem _root_.ZeroFreeHalfPlane.PairMemDomUpperData.AtTopMeasureCondition.exist
       linarith
     have hE'' : ZModCondition_2 sc.τ E' (lieLeNorm X) := hEImpl.mono hErrBound
     have hd := hQ E' hE''
-    have hcone : w.coneImpl P sc.n a E' = w.coneImpl P m a E := by
-      unfold PairMemDomUpperData.coneImpl
+    have hcone : w.localDigitFiltration P sc.n a E' = w.localDigitFiltration P m a E := by
+      unfold PairMemDomUpperData.localDigitFiltration
       split_ifs with h7
       · rw [(Cone.submoduleMatrixEqSpanRange (w.sys P h7) ha hm.le hE''.valuationIdentity_2).2]
         rw [show (lowDigits (P : ℕ) m ∘ E') = E from funext hred]
@@ -102,13 +102,13 @@ theorem _root_.ZeroFreeHalfPlane.PairMemDomUpperData.AtTopMeasureCondition.matri
     rw [heq]
     exact polynomialIdentityEqZMod_3 hm _
   have hd := hQ _ distInProof_12
-  have hcone : w.coneImpl P sc.n a E = w.coneImpl P m a (fun ω => lowDigits (P : ℕ) m (E ω)) := by
-    unfold PairMemDomUpperData.coneImpl
+  have hcone : w.localDigitFiltration P sc.n a E = w.localDigitFiltration P m a (fun ω => lowDigits (P : ℕ) m (E ω)) := by
+    unfold PairMemDomUpperData.localDigitFiltration
     split_ifs with h7
     · rw [(Cone.submoduleMatrixEqSpanRange (w.sys P h7) ha hm hE.valuationIdentity_2).2]
       rfl
     · rfl
-  show dist (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P sc.n a E) ≤ sc.e
+  show dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n a E) ≤ sc.e
   rw [hcone]
   exact hd
 

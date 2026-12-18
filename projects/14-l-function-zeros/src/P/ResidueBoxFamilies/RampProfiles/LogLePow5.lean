@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.RampProfiles.Quantitative
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
 public import P.ResidueBoxFamilies.RampProfiles.FamGtMatrix
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.GaloisPrimeEstimates.PrimeDigitElements.MulLePow
 
 
@@ -58,7 +58,7 @@ theorem logLePow_75 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
     ∀ J : ∀ a : σ₀, w.AtTopMeasureCondition sc Q₁ ((MatrixInProof.matrixInProof_42 (g a)).of_applyInProof h η),
     ∀ R' : ℕ, 2 / 5 * h * sc.G ^ 2 ≤ R' → (R' : ℝ) ≤ sc.G ^ 4 →
     ∀ v : SpecAlgebraicClosureCarrier, (v = some (-1) ∨ v = some (-2) ∨ v = none) →
-      CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => Q₀) v 0 (famBox_5 r (FamImpl.productSubmodules fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl))))
+      CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => Q₀) v 0 (famBox_5 r (FamImpl.pi fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl))))
         (((Fintype.card σ₀ * R' : ℕ) : ℝ) / ((Real.toNNReal (2 / 5 * h)) : ℝ)) (Θ ^ (-A) * Real.sqrt (Fintype.card (σ₀ × Fin (r + 1))) / 200) := by
   refine ⟨0, fun ce _ => ⟨0, fun C _ A => ⟨2000 + 243 * (⌈|A|⌉₊ + 2), fun c hc => ?_⟩⟩⟩
   intro Θ B x w sc h η m r σ₀ _ _ g q q' _ _ unpairPair D R o ε U δ hs hst hr1 hrm hmn hDepPos_3 hValueNonneg_21 hOneBound_22 hqqImpl logInProof_150 hq'

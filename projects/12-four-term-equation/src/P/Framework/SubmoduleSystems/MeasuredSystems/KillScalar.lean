@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 import P.Framework.SubmoduleSystems.MeasuredSystems.DisjointUnion
 import P.Framework.SubmoduleSystems.MeasuredSystems.ToFunMapAdd
 
@@ -125,7 +125,7 @@ private theorem Sub.leAntisymmSubEq (f : M.subalgebraEndˣ) (A : M.Sub ι) : A.s
   refine le_antisymm ((Sub.galoisConnectionSub _ _ _).1 ?_) fun x hx => ⟨_, hx, funext fun i => ?_⟩
   · rw [← Sub.mulIdentity_15, Units.inv_mul, Sub.aIdentity_4]
   · exact LinearMap.congr_fun (congrArg Subtype.val f.mul_inv) (x i)
-private theorem Sub.comapSubmoduleIdentity_91 (f : M.subalgebraEnd) (t : Matrix κ ι R) (B : M.Sub κ) :
+private theorem Sub.comapIdentity_91 (f : M.subalgebraEnd) (t : Matrix κ ι R) (B : M.Sub κ) :
     (B.comap t).subInProof_18 f = (B.subInProof_18 f).comap t := Subtype.ext <| by
   change (B.1.comap _).comap _ = (B.1.comap _).comap _
   rw [← Submodule.comap_comp, CompLeftFromRowsTheory.arithmeticActionEqCompLeft, Submodule.comap_comp]
@@ -136,7 +136,7 @@ theorem appIdentity_12 (f : M.subalgebraEndˣ) : ∃ φ : M.Hom M, ∀ ι [Finty
     exact (Sub.galoisConnectionSub _).u_inf
   · exact (Sub.leAntisymmSubEq f ⊤).trans (Sub.galoisConnectionSub _).u_top
   · change (B.comap t).subInProof_3 f.1 = (B.subInProof_3 f.1).comap t
-    simp only [Sub.leAntisymmSubEq, Sub.comapSubmoduleIdentity_91]
+    simp only [Sub.leAntisymmSubEq, Sub.comapIdentity_91]
 private theorem subalgebraEndSub (f : M.subalgebraEnd) : CompLeftFromRowsTheory.InrInlCondition_4 (evalDistinctEqComapSubmodule f) f.1 := fun _ => comapSubmoduleIffInr
 private theorem subtypeInrIffEq (f : M.subalgebraEnd) (A : M.Sub ι) : A.subInProof_3 f = CompLeftFromRowsTheory.subInProof_128 (CompLeftFromRowsTheory.subInProof_119 ι (evalDistinctEqComapSubmodule f)) A :=
   Subtype.ext (CompLeftFromRowsTheory.submoduleSubEq (subalgebraEndSub f).inrIff_7 A).symm

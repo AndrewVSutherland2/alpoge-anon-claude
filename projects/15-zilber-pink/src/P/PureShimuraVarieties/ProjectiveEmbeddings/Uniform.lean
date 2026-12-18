@@ -80,7 +80,7 @@ def IsLeastCastCondition : Prop :=
     c.TotalDegreeTopCondition s d (φ.map (Rat.cast : ℚ → ℝ) *ᵥ J) → ∃ N : ℕ, 0 < N ∧ N ≤ (d + 1) ^ e ∧ ∀ a : Fin n → ℤ,
       (fun i => (a i : ℚ)) ∈ U → ∃ b : Fin n → ℤ, ((N : ℚ) • φ *ᵥ fun i => (a i : ℚ)) = fun i => (b i : ℚ)
 
-def RothCondition : Prop :=
+def SpecialSubvarietyFacts : Prop :=
   ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)), J₀ ∈ pts L → DimCondition L J₀ Γ →
     ClosedConditionFormsCondition_2 L J₀ Γ ∧ ClosedConditionFormsCondition_4 L J₀ Γ ∧ PtsClosedConditionCondition L J₀ Γ ∧ UniformImpl L J₀ Γ ∧ ForAllDataFrameCondition_3 L J₀ Γ ∧ GroundNumberFieldCondition L J₀ Γ ∧
       IsLeastCastCondition L J₀ Γ

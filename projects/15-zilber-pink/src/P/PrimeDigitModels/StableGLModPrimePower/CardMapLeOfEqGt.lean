@@ -18,7 +18,7 @@ open _root_.ArithmeticProofFramework
 open RadialMetricAction IsCompleteCAT0 ResidueGeometry RenamingSupportSingleSubsetTheory
 variable {p : ℕ} [Fact p.Prime]
 
-section Curves
+section CurvesImpl
 variable {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : Finset (OnePoint (PrimeFieldClosure p))} {z z' : OnePoint (PrimeFieldClosure p) → M.F}
 
 theorem precInProof {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ N, RadialMetricAction.IdealIndRenameBindData n n' (z v)) (s) :
@@ -78,7 +78,7 @@ theorem memMapLeftInverseInvFunGt (C : Finset (OnePoint (ZMod p))) (z : OnePoint
   obtain ⟨u, -, rfl⟩ := Finset.mem_map.1 hvImpl
   simp only [Function.leftInverse_invFun (onePointEmbedding p).injective u]
 
-end Curves
+end CurvesImpl
 
 variable {W : ResidueGaussianGeometry p} {j : ℕ}
 

@@ -9,7 +9,7 @@ open DynamicalSetting (AlgebraicClosureCarrier)
 theorem finrankBoundIff_7 {L S : Type} [Field L] [Field S] {O : ValuationSubring L} {φ : O →+* S} {G : Set L} {b : S} : b ∈ finrankBound φ G ↔ ∃ g ∈ G, (g, b) ∈ grImpl φ :=
   ⟨fun ⟨g, m, e⟩ => ⟨g.1, m, iffInjIsLocalHom.2 ⟨g.2, e⟩⟩, fun ⟨g, m, e⟩ => (iffInjIsLocalHom.1 e).elim fun h e => ⟨⟨g, h⟩, m, e⟩⟩
 
-theorem isDedekindDomainNeIsIntegral (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (factorialBound : NumberFieldFinrankCondition_2) (uniformBounds_7 : SubringSpanCondition) (uniformBounds_3 : SubringIsAlgebraicCondition) (psi : RangeAlgebraMapCondition) (uniformBounds_42 : BoxConditionBoxCondition) {k F K σ β κ : Type} [Field k] [CharZero k] [Field F] [Field K] [Algebra k F]
+theorem exists_extension_derivationFiltration (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (factorialBound : NumberFieldFinrankCondition_2) (uniformBounds_7 : SubringSpanCondition) (uniformBounds_3 : SubringIsAlgebraicCondition) (psi : RangeAlgebraMapCondition) (uniformBounds_42 : BoxConditionBoxCondition) {k F K σ β κ : Type} [Field k] [CharZero k] [Field F] [Field K] [Algebra k F]
     [Algebra F K] [Algebra k K] [IsScalarTower k F K] [Algebra AlgebraicClosureCarrier k] [Algebra AlgebraicClosureCarrier F] [IsScalarTower AlgebraicClosureCarrier k F] (fkImpl : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier k) (ge : NumberFieldHeightOneSpectrum k K) [Fintype σ] [DecidableEq σ]
     {z : σ → K} {D : σ → Derivation k K K} (f : subringInProof_4 z D) {n N : ℕ} (powBoundCastInjective : Box k F (ratFuncSubmodule D n : Set K) N) [Fintype β] [DecidableEq β] [Fintype κ] [DecidableEq κ] {s : β → F} {y : κ → K}
     (existsSubalgebraIsAlgebraic : IsTranscendenceBasis AlgebraicClosureCarrier s) (ty : IsTranscendenceBasis F y) :
@@ -93,7 +93,7 @@ theorem uniformBounds_58 : UniformBounds.SpanAdjoinCondition_2 := by
       exact isAlgebraic_algebraMap (algebraMap F (Algebra.adjoin F (range y)) c)⟩
     have ty : IsTranscendenceBasis F y := Algebra.IsAlgebraic.isTranscendenceBasis_of_le_trdeg_of_finite F y (by simp)
     obtain ⟨algebraMapIdentity_8, xEqZero, -⟩ := (vEqZero F K (IntermediateFieldCharZeroCondition.top F fg) _ _ ty).1
-    obtain ⟨S, τ, _, _, _, _, _, _, _, _, ξ, Δ, a, hHasFiniteSupportIdentity, a0, H⟩ := isDedekindDomainNeIsIntegral vEqZero uniformBounds factorialBound uniformBounds_7 uniformBounds_3 psi uniformBounds_42 fkImpl ge f powBoundCastInjective existsSubalgebraIsAlgebraic ty
+    obtain ⟨S, τ, _, _, _, _, _, _, _, _, ξ, Δ, a, hHasFiniteSupportIdentity, a0, H⟩ := exists_extension_derivationFiltration vEqZero uniformBounds factorialBound uniformBounds_7 uniformBounds_3 psi uniformBounds_42 fkImpl ge f powBoundCastInjective existsSubalgebraIsAlgebraic ty
     obtain ⟨Ψ, differentiableOnIdentity, subringInProof_18, H, -⟩ := H 2 ![1, a]
     have sc : ∀ (u : K) w b, b ∈ Ψ w 0 → algebraMap K S u * b ∈ Ψ w 0 := fun u w b p => by
       obtain ⟨c, rfl⟩ := injectiveIdentity u
@@ -118,7 +118,7 @@ theorem uniformBounds_58 : UniformBounds.SpanAdjoinCondition_2 := by
     obtain rfl : Fintype.card κ = d := by
       rw [← xEqZero.tb.cardinalMk_eq_trdeg, Cardinal.mk_fintype] at aevalLeMul
       exact_mod_cast aevalLeMul
-    obtain ⟨S, τ, _, _, _, _, _, _, _, _, ξ, Δ, a, hHasFiniteSupportIdentity, a0, H⟩ := isDedekindDomainNeIsIntegral vEqZero uniformBounds factorialBound uniformBounds_7 uniformBounds_3 psi uniformBounds_42 fkImpl ge f powBoundCastInjective existsSubalgebraIsAlgebraic xEqZero.tb
+    obtain ⟨S, τ, _, _, _, _, _, _, _, _, ξ, Δ, a, hHasFiniteSupportIdentity, a0, H⟩ := exists_extension_derivationFiltration vEqZero uniformBounds factorialBound uniformBounds_7 uniformBounds_3 psi uniformBounds_42 fkImpl ge f powBoundCastInjective existsSubalgebraIsAlgebraic xEqZero.tb
     let e := (Fintype.equivFin (Option κ)).symm
     obtain ⟨M, x, varAtlas⟩ := uniformBounds_51 F K xEqZero.fg κ y algebraMapIdentity_8 xEqZero m m0 a a0 _ (fun i => g * (e i).elim 1 y) fun i => valuationEqOne_2.1 hg _
     obtain ⟨Ψ, differentiableOnIdentity, subringInProof_18, -, H⟩ := H M x

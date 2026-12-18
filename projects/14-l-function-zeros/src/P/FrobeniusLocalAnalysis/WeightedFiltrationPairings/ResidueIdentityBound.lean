@@ -15,7 +15,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem residueIdentityBound (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem residueIdentityBound (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ → ∀ j : Fin F.M,
       E.S.b F.mLeN (E.mLeN_2 (E.ℛ.fractionRingAlgebraMap F.residueIdentity F.q F.X)) - E.g.β * (E.Z ^ k)⁻¹ ≤
         E.S.b (E.ℛ.fractionRingAlgebraMap F.y F.q (supportEqAlgebraMap F j)) (E.mLeN_2 (E.ℛ.fractionRingAlgebraMap F.residueIdentity F.q (supportEqAlgebraMap F j))) := by
@@ -46,7 +46,7 @@ theorem residueIdentityBound (hH : QuantitativeImpl.NeZeroMeasurableConditionCon
     intro u
     unfold LocalResolutionData.mLeN_2
     rw [← smul_comm g E.A u]
-    exact LamDenseIsDenseLamData.artinLSeriesEq (S := E.S) g _
+    exact LamDenseIsDenseLamData.realizeCentered_equivariant (S := E.S) g _
   rw [eyImpl, ez, hptImpl, LamDenseIsDenseLamData.sumCongrEq (S := E.S)]
   have hZImpl : (0 : ℝ) ≤ E.Z ^ k := pow_nonneg (le_trans (by norm_num) E.hZBound) k
   have hβ : 0 ≤ E.g.β * (E.Z ^ k)⁻¹ := mul_nonneg E.g.hValuePos.le (inv_nonneg.mpr hZImpl)

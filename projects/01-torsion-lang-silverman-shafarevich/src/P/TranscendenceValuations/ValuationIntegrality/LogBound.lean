@@ -5,7 +5,7 @@ noncomputable section
 namespace UniformPoints.ComputableAdjoinTheory
 open IntermediateField GT Set MvPolynomial
 theorem existsMvPolynomialAeval (le : UniformPoints.SubringSubCondition) {q : ℕ → ∀ (Ω : Type) [Field Ω] {σ N : ℕ}, (Fin σ → MvPolynomial (Fin N) Ω) → MvPolynomial (Fin N) Ω → Prop} (h : UniformPoints.subalgebraMvPolynomial q)
-    (i : ∀ (B : ℕ) (Ω : Type) [Field Ω] (s σ N : ℕ) (π : Fin s → Fin σ) (T : Fin σ → MvPolynomial (Fin N) Ω) (P : MvPolynomial (Fin N) Ω), q B Ω (T ∘ π) P → q B Ω T P) : UniformPoints.GeneralPositionImpl.subalgebraMvPolynomial q := by
+    (i : ∀ (B : ℕ) (Ω : Type) [Field Ω] (s σ N : ℕ) (π : Fin s → Fin σ) (T : Fin σ → MvPolynomial (Fin N) Ω) (P : MvPolynomial (Fin N) Ω), q B Ω (T ∘ π) P → q B Ω T P) : UniformPoints.PointBoundStatements.subalgebraMvPolynomial q := by
   obtain ⟨c, cc, lc, hc⟩ := centerInvariant le
   obtain ⟨G, cG, hG⟩ := h
   refine ⟨_, cG.comp cc, fun Ω k R _ _ _ _ _ _ _ σ N T ξ l d ge n gt => ?_⟩

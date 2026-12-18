@@ -5,7 +5,7 @@ public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.DistIdentity
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.SubmoduleMatrixGtSpan
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LogPowPowPos
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ZModGt
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 
 @[expose] public section
@@ -142,7 +142,7 @@ theorem mulLeTop_6 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L,
     have hH : H i o = H i o' := congrFun (congrArg Prod.snd h) i
     show E.submoduleExpIdentity_3 r (D i) (H i) E.top o = E.submoduleExpIdentity_3 r (D i) (H i) E.top o'
     unfold LocalResolutionData.submoduleExpIdentity_3 LocalResolutionData.finrankBound
-    simp only [QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, hD, hH]
+    simp only [GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, hD, hH]
   have hvT : E.valuationPrimes v := by
     have ht := hTS E monicInProof_35 (μ := Empty) m c (fun _ => E.top) (fun i => E.submoduleExpIdentity_3 r (D i) (H i) E.top)
       (fun _ => Unit) (fun j => j.elim) (fun _ => 1) (fun _ => 0) hPowEqLeTrans_11 (by simp; positivity) hTopIdentity_22 aevalInProof_82

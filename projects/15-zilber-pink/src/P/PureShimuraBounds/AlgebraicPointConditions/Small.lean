@@ -36,15 +36,15 @@ theorem valueEqZero_407 (h : vanishingIdeal ℂ Y = Ideal.span {f ∈ vanishingI
   | smul f g _ a => simp only [smul_eq_mul, Derivation.leibniz, map_add, map_mul, a.1, mul_zero, zero_mul, add_zero, mul_assoc,
       ← Finset.mul_sum, a.2, and_self]
 
-theorem valuationConditionGt_4 (b : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R) (n' : Fintype.card μ ≤ R) (l : k ≤ R) (y : ElimCardValuationSubringCondition R (· ∈ Y)) (y' : ElimCardValuationSubringCondition R (· ∈ Y')) :
+theorem valuationConditionGt_4 (b : IsLarge R) (n : Fintype.card κ ≤ R) (n' : Fintype.card μ ≤ R) (l : k ≤ R) (y : ElimCardValuationSubringCondition R (· ∈ Y)) (y' : ElimCardValuationSubringCondition R (· ∈ Y')) :
     ElimCardValuationSubringCondition (A 6 R) fun c : μ × subringInProof_17 κ k → ℂ => ValuationCondition Y Y' k (evalIdentity_12 c) := by
-  have b1Impl : ContainsSpecialLinearImpl (A 1 R) := b.trans (P.rBound_3 1 R)
+  have b1Impl : IsLarge (A 1 R) := b.trans (P.rBound_3 1 R)
   have I := by
     have : mulIdentity (cardGt b) (Fintype.card κ) 0 := ⟨n⟩
     have := (logDet.subringLinearMap (s := cardGt b) y).comp
     exact ((ForAllDataInProof.colLeSpan Unit κ (A 1 R) (fun p => p.2 ∈ Y) () b1Impl (Nat.zero_le _) (n.trans (P.rBound_3 1 R)) (addSubmonoidImp b)).2 _ (Set.mem_insert _ _)).1
   rw [addIdentity_20] at I
-  have pointSubmoduleLePow : ContainsSpecialLinearImpl (A 5 R) := b.trans (P.rBound_3 5 R)
+  have pointSubmoduleLePow : IsLarge (A 5 R) := b.trans (P.rBound_3 5 R)
   have : mulIdentity (cardGt pointSubmoduleLePow) R 0 := ⟨P.rBound_3 5 R⟩
   have : mulIdentity (cardGt pointSubmoduleLePow) (Fintype.card κ) 0 := ⟨n.trans (P.rBound_3 5 R)⟩
   have : mulIdentity (cardGt pointSubmoduleLePow) (Fintype.card μ) 0 := ⟨n'.trans (P.rBound_3 5 R)⟩
@@ -75,14 +75,14 @@ theorem valuationConditionGt_4 (b : ContainsSpecialLinearImpl R) (n : Fintype.ca
 theorem natDegreeNeEval (x : κ → ℂ) (m : μ) : ∃ P : MvPolynomial (μ × subringInProof_17 κ k) ℂ, ∀ c, eval c P = matrixInProof_44 (evalIdentity_12 c) x m :=
   ⟨∑ w, X (m, w) * C (∏ i, x i ^ (w i).1), fun c => by simp [matrixInProof_44, evalIdentity_12, evalEqSum_3]⟩
 
-theorem small (constantCoeffEqAlgebraMap : SubgroupAlgebraicIndependent) (subringEqOne : EvalExpCondition) (b : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R) (n' : Fintype.card μ ≤ R) (l : k ≤ R) (y : ElimCardValuationSubringCondition R (· ∈ Y))
+theorem small (constantCoeffEqAlgebraMap : SubgroupAlgebraicIndependent) (subringEqOne : EvalExpCondition) (b : IsLarge R) (n : Fintype.card κ ≤ R) (n' : Fintype.card μ ≤ R) (l : k ≤ R) (y : ElimCardValuationSubringCondition R (· ∈ Y))
     (y' : ElimCardValuationSubringCondition R (· ∈ Y')) (z : 0 ∉ Y') {a₀} (g₀ : ValuationCondition Y Y' k a₀) (coeffIffRange : ∀ c : ℂ → μ × subringInProof_17 κ k → ℂ, DifferentiableOn ℂ c (ball 0 1) →
       (∀ t ∈ ball (0 : ℂ) 1, ValuationCondition Y Y' k (evalIdentity_12 (c t))) → ∀ x ∈ Y, ∃ e : ℂ, HasDerivAt (fun t => matrixInProof_44 (evalIdentity_12 (c t)) x) (e • matrixInProof_44 (evalIdentity_12 (c 0)) x) 0) :
     ∃ a : μ → MvPolynomial κ ℂ, (∀ m, (a m).IsHomogeneous k ∧ matrixInProof_9 (A 90 R) (a m)) ∧ ∀ x ∈ Y, IdealIndRenameBindData (matrixInProof_44 a₀ x) (matrixInProof_44 a x) := by
   have G := valuationConditionGt_4 b n n' l y y'
   obtain ⟨c₀, rfl⟩ : ∃ c₀ : μ × subringInProof_17 κ k → ℂ, a₀ = evalIdentity_12 c₀ :=
     ⟨fun p => (a₀ p.1).coeff (finsuppAntidiagIffDegree p.2), funext fun m => (subringEqP (g₀.hom m).totalDegree_le).symm⟩
-  have B : ∀ j, ContainsSpecialLinearImpl (A j R) := fun j => b.trans (P.rBound_3 j R)
+  have B : ∀ j, IsLarge (A j R) := fun j => b.trans (P.rBound_3 j R)
   have evalEqPow : ∀ j, 6 ≤ j → logDet intermediateFieldInProof_2 (cardGt (B j)) (fun _ (c : μ × subringInProof_17 κ k → ℂ) => ValuationCondition Y Y' k (evalIdentity_12 c)) 9 ∧ (∀ m, valuationSubringInProof ℂ (cardGt (B j))
       (fun p : (μ × subringInProof_17 κ k → ℂ) × (κ → ℂ) => matrixInProof_44 (evalIdentity_12 p.1) p.2 m) 30) ∧ mulIdentity (cardGt (B j)) (contDiffAtEqFderiv ℂ (μ × subringInProof_17 κ k → ℂ)) 9 ∧
       mulIdentity (cardGt (B j)) (Fintype.card κ) 0 ∧ mulIdentity (cardGt (B j)) k 0 := fun j o => by

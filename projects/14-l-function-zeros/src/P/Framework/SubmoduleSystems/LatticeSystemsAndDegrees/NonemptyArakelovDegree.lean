@@ -32,6 +32,6 @@ theorem nonempty_arakelovDegree (A : ArithmeticGaussianGeometry) : Nonempty (Ara
       simp only [dif_pos h, dif_pos (subInProof_16 _ h)]; linarith
     cut := fun S h => by
       have := hr _ _ (.cut h); rw [map_sub, map_add, hφ, hφ, hφ] at this
-      simp only [dif_pos h, dif_pos (comapSubmoduleSub _ h), dif_pos (subInProof_16 _ h)]; linarith }⟩
+      simp only [dif_pos h, dif_pos (comapSub _ h), dif_pos (subInProof_16 _ h)]; linarith }⟩
 
 end ArithmeticProofFramework

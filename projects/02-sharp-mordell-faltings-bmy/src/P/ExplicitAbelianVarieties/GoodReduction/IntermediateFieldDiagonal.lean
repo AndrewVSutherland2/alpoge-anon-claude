@@ -171,7 +171,7 @@ theorem existsNumberFieldExp {g : ℕ} {Ω : Matrix (Fin g) (Fin g) ℂ} (h : Is
       ValuationSubringRegularOnCondition F.exp.ker Ω 1 := by
   obtain ⟨Λ, hΛ, k⟩ := addSubgroupIff_6 h
   obtain ⟨P, hP⟩ := h.existsToFunMapAdd
-  have tor : SiegelAlgebraMapCondition e Λ (expInProof_24 4 _) :=
+  have tor : IsProjectiveEmbeddingWithAlgTorsion e Λ (expInProof_24 4 _) :=
     ⟨k.diff, k.ne, k.inj, k.imm, k.existsValuationSubringAlgebraMap, fun z n n₀ m => by
     obtain ⟨a, rfl⟩ := P.surjective z
     rw [← map_nsmul, hP, hΛ, addSubgroupIff_9] at m

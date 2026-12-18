@@ -209,7 +209,7 @@ theorem mulIdentity_748 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ 
   refine Int.eq_zero_of_abs_lt_dvd ⟨B i j, congrFun (congrFun hB i) j⟩ ?_
   rw [Int.abs_eq_natAbs]
   exact_mod_cast Nat.lt_pow_self (by norm_num)
-theorem subMembershipIff_2 (lv : F.CanonicalHeightsImpl) {M : ℕ} (h3 : 3 ∣ M) (γ : memPts (D.n + D'.n)) :
+theorem subMembershipIff_2 (lv : F.MemCongruenceSubgroupIff) {M : ℕ} (h3 : 3 ∣ M) (γ : memPts (D.n + D'.n)) :
     γ ∈ (sumInProof D D').subMembership M ↔ ∃ α ∈ D.subMembership M, ∃ β ∈ D'.subMembership M, γ = evalEqZero α β := by
   have k : ∀ α β, evalEqZero α β ∈ (sumInProof D D').subMembership M ↔ α ∈ D.subMembership M ∧ β ∈ D'.subMembership M := fun α β =>
     (((lv (sumInProof D D') M).1 _).trans ((and_congr (iffElimBoundMapMul α β) (expSymIff_5 M α β)).trans and_and_and_comm)).trans

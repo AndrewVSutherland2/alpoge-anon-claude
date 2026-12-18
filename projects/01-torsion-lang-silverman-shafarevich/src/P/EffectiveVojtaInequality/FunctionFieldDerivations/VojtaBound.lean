@@ -1,4 +1,4 @@
-import P.EffectiveVojtaInequality.VojtaBoundAssembly.CutOutInWeight
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.JacobianExchange
 import P.EffectiveVojtaInequality.HeightBounds.DualConditionCondition
 import P.EffectiveVojtaInequality.VojtaBoundAssembly.ArithmeticAllDegreesFormCondition
 import P.EffectiveVojtaInequality.FunctionFieldDerivations.EffectiveFormLiftCondition
@@ -42,7 +42,7 @@ def MvPolynomialCardCondition_22 : Prop :=
   ∀ (g : ℕ) (σ ν : Type) [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν] (ρ : ν → MvPolynomial (σ ⊕ ν) ℤ)
     (S : MvPolynomialSmallAevalIsLeftData σ), Fintype.card (σ ⊕ ν) ≤ g → (∀ i, Bounded g (ρ i)) → S.CardNatAbsCondition g →
     ∀ (F : Type) [Field F] [NumberField F] (g' : ℕ) (r : ℝ), g ≤ g' → 1 ≤ g' * r →
-      ∀ (x : σ ⊕ ν → F) (v : σ → σ ⊕ ν → F) (c : S.γ → F), TangentImpl ρ x v → S.RelativeInequalityAt c (x ∘ .inl) → EffectiveForm.LogDiscrCondition g x v →
+      ∀ (x : σ ⊕ ν → F) (v : σ → σ ⊕ ν → F) (c : S.γ → F), TangentImpl ρ x v → S.IsEtalePoint c (x ∘ .inl) → EffectiveForm.LogDiscrCondition g x v →
         sizeMvPolynomial (G g') F ≤ ∑ l, ht (x l) → (∀ j, G g' * ht (c j) ≤ ∑ l, ht (x l)) →
         Exceptional (G g) (x ∘ .inl) ∨ Exceptional (G g) (S.vEqAlgebraicIndependent c (x ∘ .inl)) ∨
           MvPolynomialAevalCondition_2 (G g) (r * ∑ l, ht (x l)) fun i : S.T => x (.inl i)
@@ -51,9 +51,9 @@ def GenElimCondition : Prop :=
   ∀ (g : ℕ) (σ ν : Type) [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν] (ρ : ν → MvPolynomial (σ ⊕ ν) ℤ)
     (S : MvPolynomialSmallAevalIsLeftData σ), Fintype.card (σ ⊕ ν) ≤ g → (∀ i, Bounded g (ρ i)) → S.CardNatAbsCondition g →
     ∀ (F : Type) [Field F] [NumberField F] (g' : ℕ) (r : ℝ), g ≤ g' → 1 ≤ g' * r →
-      ∀ (x : σ ⊕ ν → F) (v : σ → σ ⊕ ν → F) (c : S.γ → F), TangentImpl ρ x v → S.RelativeInequalityAt c (x ∘ .inl) → EffectiveForm.LogDiscrCondition g x v →
+      ∀ (x : σ ⊕ ν → F) (v : σ → σ ⊕ ν → F) (c : S.γ → F), TangentImpl ρ x v → S.IsEtalePoint c (x ∘ .inl) → EffectiveForm.LogDiscrCondition g x v →
         sizeMvPolynomial (G g') F ≤ ∑ l, ht (x l) → (∀ j, G g' * ht (c j) ≤ ∑ l, ht (x l)) →
-        Exceptional (G g) (x ∘ .inl) ∨ ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.RelativeInequalityAt c' (x ∘ .inl) ∧
+        Exceptional (G g) (x ∘ .inl) ∨ ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.IsEtalePoint c' (x ∘ .inl) ∧
           (∀ j, ht (c' j) ≤ r * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card
 
 def MvPolynomialCardCondition_25 : Prop :=
@@ -110,7 +110,7 @@ def LiftEffectiveFormCondition_2 : Prop := NumberFieldLogCondition → CharZeroC
   EffectiveForm.Field.FamGenCondition_2 G → EffectiveForm.Field.SizedCharZeroCondition G → SizedCardCondition G → SizedCharZeroCondition_2 G'
 def EffectiveFormLiftCondition_4 : Prop := NumberFieldLogCondition → EffectiveForm.Field.ArithmeticRelativeFormCondition_2 → ∀ G G', Lift G G' → EffectiveForm.SizeCalculus.ModelCondition G → MvPolynomialCardCondition_9 G →
   EffectiveForm.Field.CharZeroMvPolynomialCondition_17 G → EffectiveForm.Field.FamGenCondition G → SizedCharZeroCondition_2 G → MvPolynomialCardCondition_22 G'
-def AbcStatementRelativeInequalityAt_2 : Prop := NumberFieldLogCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldCardCondition_2 G → MvPolynomialCardCondition_22 G → GenElimCondition G'
+def EliminationStepOfTrichotomy : Prop := NumberFieldLogCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldCardCondition_2 G → MvPolynomialCardCondition_22 G → GenElimCondition G'
 def LiftConditionLiftCondition : Prop := NumberFieldLogCondition → ∀ G G', ClosedConditionDimCondition 1 G G' → GenElimCondition G → MvPolynomialCardCondition_25 G'
 def LiftCondition_13 : Prop := NumberFieldLogCondition → CharZeroCondition.NumberFieldInfinitePlaceCondition_2 → ∀ G G', Lift G G' → NumberFieldQuotOfSizeCondition G → MvPolynomialCardCondition_9 G →
   MvPolynomialCardCondition_25 G → MvPolynomialCardCondition_4 G'

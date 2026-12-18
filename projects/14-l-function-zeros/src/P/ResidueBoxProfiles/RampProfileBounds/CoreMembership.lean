@@ -23,9 +23,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.matrixInProof_102
+namespace ArtinLSeries.ProductFamilyEstimates.matrixInProof_102
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 private theorem measurableCondition_13 {m n : ℕ} {b : ℕ → ℝ → ℝ≥0} (hb : ZeroFreeHalfPlane.MeasurableCondition m b) (hmn : m ≤ n) :
     ZeroFreeHalfPlane.MeasurableCondition n b :=
@@ -67,12 +67,12 @@ private theorem matrixCore_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {m n : 
   exact spanIdentity_8 _ _
 
 private theorem matrixMulVec_3 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hr : 1 ≤ r) (i : ℕ) :
-    ShiftedCoefficientFamilies.mulVecInProof (2 * r : ℝ≥0) (fun b : Unit × Fin (artinLSeriesCutOutInWeight β r + 1) => dotProductInProof h η β r k₀ i (b.2 : ℕ)) () =
-      GaloisConjugateShifts.artinLSeries_2 (artinLSeriesCutOutInWeight β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
+    ShiftedCoefficientFamilies.mulVecInProof (2 * r : ℝ≥0) (fun b : Unit × Fin (stepCount β r + 1) => dotProductInProof h η β r k₀ i (b.2 : ℕ)) () =
+      GaloisConjugateShifts.artinLSeries_2 (stepCount β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
         ((countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η) := by
   funext l j μ
   have hr0 : (0 : ℝ≥0) < r := by exact_mod_cast hr
-  have hpos : (((artinLSeriesCutOutInWeight β r - (l : ℕ) : ℕ) : ℝ≥0) + 2 * r) ≠ 0 := (add_pos_of_nonneg_of_pos (by positivity) (by positivity)).ne'
+  have hpos : (((stepCount β r - (l : ℕ) : ℕ) : ℝ≥0) + 2 * r) ≠ 0 := (add_pos_of_nonneg_of_pos (by positivity) (by positivity)).ne'
   simp only [ShiftedCoefficientFamilies.mulVecInProof, dotProductInProof, matrixInProof_329, MatrixInProof.of_applyInProof, GaloisConjugateShifts.artinLSeries_2, Pi.smul_apply, smul_eq_mul]
   split_ifs
   · field_simp
@@ -134,16 +134,16 @@ theorem coreMembership : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
     simp only [N]
     rw [Finset.card_image_of_injective _ (injectiveGtIdealInclusion naturalInProof_35)]
     simp
-  have hHNcard : MeasurableConditionCondition sc.n (GaloisConjugateShifts.artinLSeries_2 (artinLSeriesCutOutInWeight β r) L.b L.c) := fun l =>
+  have hHNcard : MeasurableConditionCondition sc.n (GaloisConjugateShifts.artinLSeries_2 (stepCount β r) L.b L.c) := fun l =>
     measurableCondition_13 (GaloisConjugateShifts.MeasureTheoryBigOperatorsTheory.measurableCondition_15 L.measurableConditionPolynomial_2 L.measurableConditionPolynomial l) (by rw [hderivLift]; exact hrn)
-  have hHSMul : MeasurableConditionCondition sc.n ((L.a : ℝ≥0) • GaloisConjugateShifts.artinLSeries_2 (artinLSeriesCutOutInWeight β r) L.b L.c) := fun l =>
+  have hHSMul : MeasurableConditionCondition sc.n ((L.a : ℝ≥0) • GaloisConjugateShifts.artinLSeries_2 (stepCount β r) L.b L.c) := fun l =>
     GaloisConjugateShifts.MeasureTheoryBigOperatorsTheory.measurableCondition_11 (hHNcard l) L.a
-  have hSubmoduleZMod_7 : ∀ E : MixedSampleSpace → Unit × Fin (artinLSeriesCutOutInWeight β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
+  have hSubmoduleZMod_7 : ∀ E : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
       IsUniformLocal fun o l => E o ((), l) :=
-    fun E hE => hE.comp (ArithmeticProofFramework.ResidueGeometry.uniqueApplySymmApply (zMod_206 ((P : ℕ) ^ sc.n) (artinLSeriesCutOutInWeight β r)))
-  have hSLeUniv : ∀ E : MixedSampleSpace → Unit × Fin (artinLSeriesCutOutInWeight β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
+    fun E hE => hE.comp (ArithmeticProofFramework.ResidueGeometry.uniqueApplySymmApply (zMod_206 ((P : ℕ) ^ sc.n) (stepCount β r)))
+  have hSLeUniv : ∀ E : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
       coreInProof_34 h η β r k₀ w sc.n i P E = (((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r)⁻¹ •
-        IndicatorProfiles.coneRevIdealInclusion (w.sys P naturalInProof_35) L (artinLSeriesCutOutInWeight β r) N ℓ (fun _ => 0) (fun o l => E o ((), l)) (some 0) := by
+        IndicatorProfiles.coneRevIdealInclusion (w.sys P naturalInProof_35) L (stepCount β r) N ℓ (fun _ => 0) (fun o l => E o ((), l)) (some 0) := by
     intro E hE
     have hZImpl := hSubmoduleZMod_7 E hE
     have hptImpl : ShiftedCoefficientFamilies.onePointZMod_21 (P : ℕ) (0, 1) = SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some 0) := by
@@ -159,12 +159,12 @@ theorem coreMembership : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
     simp only [ShiftedCoefficientFamilies.onePointZMod_20, RadialMetricAction.boxEqTop]
     rw [dif_pos hex, hIdealInclusionEqDifPos, coneRevEq (w.sys P naturalInProof_35) hHNcard L.a hZImpl, matrixCore_3 P naturalInProof_35, matrixMulVec_3 hN.hOneLeR,
       ← hLbImpl, ← hLc, hL1Impl]
-  have key : ∀ FlipCondition : FinSignTypeAttributeData (artinLSeriesCutOutInWeight β r), MeasurableConditionCondition sc.n FlipCondition →
-      (∀ l j μ, μ ∈ IndicatorProfiles.artinLSeries_5 L.a → IndicatorProfiles.indicatorMatrixZMod (artinLSeriesCutOutInWeight β r) L.a L.b L.c l j μ ≤ FlipCondition l j μ) →
+  have key : ∀ FlipCondition : FinSignTypeAttributeData (stepCount β r), MeasurableConditionCondition sc.n FlipCondition →
+      (∀ l j μ, μ ∈ IndicatorProfiles.artinLSeries_5 L.a → IndicatorProfiles.indicatorMatrixZMod (stepCount β r) L.a L.b L.c l j μ ≤ FlipCondition l j μ) →
       (∀ l j μ, μ ∉ IndicatorProfiles.artinLSeries_5 L.a → FlipCondition l j μ = FlipCondition 0 j μ) →
       (∀ j μ, μ ∉ IndicatorProfiles.artinLSeries_5 L.a → j < L.polynomialInProof_4 → L.c 0 μ ≠ 0 →
-        3 * (L.a : ℝ) * ((2 * r : ℝ) + artinLSeriesCutOutInWeight β r / 2) + μ * artinLSeriesCutOutInWeight β r / 2 ≤ FlipCondition 0 j μ) →
-      ∀ E E' : MixedSampleSpace → Unit × Fin (artinLSeriesCutOutInWeight β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (pairVariables E E') →
+        3 * (L.a : ℝ) * ((2 * r : ℝ) + stepCount β r / 2) + μ * stepCount β r / 2 ≤ FlipCondition 0 j μ) →
+      ∀ E E' : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (pairVariables E E') →
         dist (coreInProof_34 h η β r k₀ w sc.n i P (fun ω => E ω + E' ω) ⊞₂
             (((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r)⁻¹ • coneRev (w.sys P naturalInProof_35) sc.n FlipCondition (fun o l => E' o ((), l)) (some 0))
           (coreInProof_34 h η β r k₀ w sc.n i P E ⊞₂
@@ -176,9 +176,9 @@ theorem coreMembership : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
     have hZZ : IsUniformLocal fun ω => ((fun l => E ω ((), l)), (fun l => E' ω ((), l))) :=
       IndepIsDenseTheory.indHf hEE (ArithmeticProofFramework.ResidueGeometry.uniqueApplySymmApply (zMod_206 _ _))
         (ArithmeticProofFramework.ResidueGeometry.uniqueApplySymmApply (zMod_206 _ _))
-    have hordImpl := IndicatorProfiles.distLeMul_67 (w.sys P naturalInProof_35) w.fueterPolyaConjectureStatement sc.nBound naturalInProof_35 asIdealInProof_4 L hNcard ℓ hℓ hZZ finrankLog_3 flipCondition_16 hhi hcst
+    have hordImpl := IndicatorProfiles.distLeMul_67 (w.sys P naturalInProof_35) w.window_spec sc.nBound naturalInProof_35 asIdealInProof_4 L hNcard ℓ hℓ hZZ finrankLog_3 flipCondition_16 hhi hcst
       hc₀ hlowImpl (some 0)
-    calc _ ≤ (((((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r)⁻¹ : ℝ≥0) : ℝ) * (2 * √(IndicatorProfiles.leTransPushNeg (P : ℕ) (artinLSeriesCutOutInWeight β r) sc.n)) :=
+    calc _ ≤ (((((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r)⁻¹ : ℝ≥0) : ℝ) * (2 * √(IndicatorProfiles.leTransPushNeg (P : ℕ) (stepCount β r) sc.n)) :=
           mul_le_mul_of_nonneg_left hordImpl (NNReal.coe_nonneg _)
       _ ≤ ResidueFamilyEstimates.oneInProof sc 1 := hErrBound
   have eqvInProof_55 : Eqv (coreInProof_34 h η β r k₀ w sc.n i P) := by
@@ -206,7 +206,7 @@ theorem coreMembership : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
       · exact hh.2
       · exact absurd rfl hjk
   have hle : ∀ l j μ, toNNRealOfApply h η β r k₀ i l j μ ≤
-      ((((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r) • fun _ : Fin (artinLSeriesCutOutInWeight β r + 1) => matrixOfApply_4 h η r k₀) l j μ := by
+      ((((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r) • fun _ : Fin (stepCount β r + 1) => matrixOfApply_4 h η r k₀) l j μ := by
     intro l j μ
     simpa [Pi.smul_apply, smul_eq_mul, mul_assoc] using IndicatorApplyEqZeroHPosTheory.rangeIdentityBound_2 hN i l j μ
   refine ⟨?_, ?_, eqvInProof_55, fun E hE => eqvInProof_55.aevalEqU hE⟩
@@ -217,7 +217,7 @@ theorem coreMembership : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
     have hZ' := hSubmoduleZMod_7 E' (ExportDependsOnTheory.submoduleHASubmodule hEE)
     have finiteIndexInProof_17 : ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (fun _ : Unit => fun _ => matrixOfApply_4 h η r k₀) E' (some 0) =
         (((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r)⁻¹ • coneRev (w.sys P naturalInProof_35) sc.n
-          ((((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r) • fun _ : Fin (artinLSeriesCutOutInWeight β r + 1) => matrixOfApply_4 h η r k₀)
+          ((((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r) • fun _ : Fin (stepCount β r + 1) => matrixOfApply_4 h η r k₀)
           (fun o l => E' o ((), l)) (some 0) := by
       rw [matrixCore_3 P naturalInProof_35, coneRevEq (w.sys P naturalInProof_35) (fun _ => hAddBound_18) _ hZ', smul_smul, inv_mul_cancel₀ hDivEqMulInvIdentity,
         one_smul]
@@ -226,4 +226,4 @@ theorem coreMembership : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
       (fun l j μ hμ => (hFlipConditionBound l j μ hμ).trans (hle l j μ)) (fun _ _ _ _ => rfl)
       (fun j μ hμ hj hc => (polynomialInProof_121 j μ hμ hj hc).trans (NNReal.coe_le_coe.2 (hle 0 j μ))) E E' hEE
 
-end ArtinLSeries.CutOutInWeightImpl.matrixInProof_102
+end ArtinLSeries.ProductFamilyEstimates.matrixInProof_102

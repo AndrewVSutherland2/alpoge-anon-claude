@@ -169,7 +169,7 @@ theorem analyticAtEqFderivGt (a : SubmoduleFrameSubalgebraEmbGraphData) (x : Lie
   have hy := (nonnegativeStarIdentity u).2
   obtain ⟨p, t, -⟩ := ((x.ch B.D).1 _ o).2 _ hy
   refine ⟨⟨((LinearMap.toContinuousLinearMap Λ).analyticAt _).comp ((((subringInProof_2.const (lo (g + r))).mul monotoneIterateOfIdLeAckLe).mul (((subringInProof_2.const _).mul monotoneIterateOfIdLeAckLe).fderivIdentity
-    (isUnit_det_of_right_inverse e4).ne_zero)).productSubmodules.prod ac), ?_⟩, ?_⟩
+    (isUnit_det_of_right_inverse e4).ne_zero)).analyticAt.prod ac), ?_⟩, ?_⟩
   · rintro (i | i) (k | k)
     exacts [((subringInProof_2.const _).mul ((subringInProof_2.const _).mul monotoneIterateOfIdLeAckLe)).mul (subringInProof_2.const _) i k, analyticAt_const, analyticAt_const, analyticAtGt_2 ac.neg i k]
   beta_reduce

@@ -1,6 +1,6 @@
-import P.IntegralShimuraModels.IntegralAffineCharts.RelativeInequalityAt
+import P.IntegralShimuraModels.IntegralAffineCharts.IsEvalAt
 import P.IntegralShimuraModels.IntegralLieConnections.AlgebraMapFactoria
-import P.PadicFrobeniusMethod.WeightSupportedMatrices.ScalarColumnImage2
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.MulVecSingleEqSmulSingle
 
 set_option autoImplicit false
 noncomputable section

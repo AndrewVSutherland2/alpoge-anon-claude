@@ -1,5 +1,5 @@
 import P.InvariantKernelsAndNorms.RootOfUnityAverages.Submodule
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 import P.InvariantKernelsAndNorms.RootOfUnityAverages.SumIteMulVecSum
 
 set_option autoImplicit false

@@ -51,7 +51,7 @@ structure EtaleCoordinatesSubringSubtypeData (𝒢 : Set (DomIsDomainIsUnitSubri
   idealMembership_2 : ∀ a ∈ 𝒜 3, ∀ b ∈ 𝒜 3, ∀ i f f', OverSpecOpensData a i f → OverSpecOpensData b i f' → ∀ (A : Type) [CommRing A] (ξ : a.R →+* A) (finiteIndexInProof : b.R →+* A),
     IsAdicComplete (Ideal.span {(p : A)}) A → IsDomain (A ⧸ Ideal.span {(p : A)}) → (∀ j, ξ (f j) = finiteIndexInProof (f' j)) →
     ∃ c ∈ 𝒜 3, ∃ η η' g g' ζ, Over c a η g 1 ∧ Over c b η' g' 1 ∧ RingHom.comp ζ η = ξ ∧ RingHom.comp ζ η' = finiteIndexInProof
-def ContainsSpecialLinearIntermediate_5 (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱, ContainsSpecialLinearImpl D c 𝔱 → ∀ m : ℕ, 0 < m → ∃ (s : DepTauCardDepData) (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ)
+def ContainsSpecialLinearIntermediate_5 (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱, IsAdaptedMaximalAbelian D c 𝔱 → ∀ m : ℕ, 0 < m → ∃ (s : DepTauCardDepData) (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l) (μ : Fin l → ℤ)
   (r N₀ : ℕ) (K : IntermediateField ℚ ℂ) (𝒢 : Set (DomIsDomainIsUnitSubringData (S.C D) s K N₀)), s.L = H.L ∧ ChevalleyGroups.Std H ∧
   (∀ i, H.wt i ⬝ᵥ μ + 1 = (s.w i : ℕ)) ∧ r.Prime ∧ ¬ r ∣ 3 * m ∧ 0 < N₀ ∧ 3 * m * r ∣ N₀ ∧ placeMax (S.C D) s 𝒢 ∧
   ∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ N₀ → ∀ v : valuationSubringInProof p, (∀ M ∈ ActValidCondition D.n p, ValuationSubringIdealCondition v (S.C D) M 0) ∧

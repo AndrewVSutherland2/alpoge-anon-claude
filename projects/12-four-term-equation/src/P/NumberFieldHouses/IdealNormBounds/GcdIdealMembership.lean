@@ -111,11 +111,11 @@ theorem gcdIdealMembership : FinrankCondition_9 := by
     linarith
   have hMulBoundIdentity_7 : intLogHeight (R.mulBoundInProof ^ r) ≤ T := powMemS _ hsa lintInProof_6
   have hPowIdentity_304 : intLogHeight (R.constantCoeffEqAdd ^ r) ≤ T := powMemS _ hsbImpl lintInProof
-  have firstWronskianRatio : ∀ s : ℤ, s ≠ 0 → Real.log |(s : ℝ)| ≤ (r : ℝ) ^ 4 * (finrank ℚ F : ℝ) * L → intLogHeight s ≤ T := fun s hs h1 => by
+  have existsIsUnitFactorial_2 : ∀ s : ℤ, s ≠ 0 → Real.log |(s : ℝ)| ≤ (r : ℝ) ^ 4 * (finrank ℚ F : ℝ) * L → intLogHeight s ≤ T := fun s hs h1 => by
     rw [logIdentity_243 _ hs]; linarith
-  have hLint_3 : intLogHeight R.sumLeMul ≤ T := firstWronskianRatio _ hna hSingleIdentity_21
-  have hLint : intLogHeight R.nb ≤ T := firstWronskianRatio _ hnb oneLeNorm
-  have hLint_2 : intLogHeight R.notBallCountable ≤ T := firstWronskianRatio _ hnc semiconjByMatrix
+  have hLint_3 : intLogHeight R.sumLeMul ≤ T := existsIsUnitFactorial_2 _ hna hSingleIdentity_21
+  have hLint : intLogHeight R.nb ≤ T := existsIsUnitFactorial_2 _ hnb oneLeNorm
+  have hLint_2 : intLogHeight R.notBallCountable ≤ T := existsIsUnitFactorial_2 _ hnc semiconjByMatrix
   have pm := arithmeticBound
   have hMulEqBy_188 : intLogHeight R.M₁ ≤ 5 * T := by
     unfold NumberFieldMvPolynomialRelInfinite.M₁
@@ -178,7 +178,7 @@ theorem gcdIdealMembership : FinrankCondition_9 := by
     have h1 : varLocalHeight R.a / r ≤ (H + 6 * T) / r := div_le_div_of_nonneg_right hla hr0
     have := xMemDetLog_2 (6 * T) (by linarith)
     linarith
-  have hEquivPermEqBy_4 : varLocalHeight (totalDegreeMul R LtImpl.eighthPowerDifference) ≤ H / r + 4 * T := by
+  have hEquivPermEqBy_4 : varLocalHeight (totalDegreeMul R LtImpl.equivPerm_2) ≤ H / r + 4 * T := by
     show varLocalHeight R.β ≤ _
     have h1 : varLocalHeight (R.c - R.a) / r ≤ (H + 6 * T) / r := div_le_div_of_nonneg_right hlb hr0
     have := xMemDetLog_2 (6 * T) (by linarith)

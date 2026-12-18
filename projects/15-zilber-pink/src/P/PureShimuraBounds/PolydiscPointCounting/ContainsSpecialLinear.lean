@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimuraBounds
 open MvPolynomial
 
-def ContainsSpecialLinearImpl (R : ℕ) : Prop := 65536 ≤ R
+def IsLarge (R : ℕ) : Prop := 65536 ≤ R
 def A (k R : ℕ) : ℕ := (ack 6)^[k] R
 structure submoduleCompletion (F : ℕ → ℕ) : Prop where
   mono : Monotone F

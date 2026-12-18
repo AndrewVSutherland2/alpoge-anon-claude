@@ -91,7 +91,7 @@ theorem valuationPrimesLeSubmoduleMatrix : ∃ κ c : ℕ, ∀ E : LocalResoluti
     rw [F.r_eq]; exact (Nat.cast_le.2 F.r_le).trans F.realInProof_11
   have hfr : IsUniformLocal (pairVariables (fun ω (i : Fin F.S.r) => F.X.X' i ω)
       (fun ω => ((fun i : Fin (F.S.r + 1 - F.S.r) => F.X.X (F.S.r + i) ω), F.X.U ω))) :=
-    LocalImpl.ZeroEmodSubEmodTheory.Frame.matrixZModZModGt F.X F.S.r le_rfl
+    ResidueTowers.ZeroEmodSubEmodTheory.Frame.matrixZModZModGt F.X F.S.r le_rfl
   obtain ⟨hXs, -, hi⟩ := indepIff.1 hfr
   have hX' : ∀ j : Fin F.S.r, IsUniformLocal (F.X.X' j) := fun j => (iffCardSubmoduleIndep.1 hXs).1 j
   have hZIdentity : ∀ j : Fin F.S.r, IsUniformLocal (Zd F j) := by
@@ -99,7 +99,7 @@ theorem valuationPrimesLeSubmoduleMatrix : ∃ κ c : ℕ, ∀ E : LocalResoluti
     have hij : ArithmeticProofFramework.ResidueGeometry.Indep (F.X.X' j) (fun ω => F.X.U ω) :=
       hi.mono (fun x y h => congrFun h j) (fun x y h => congrArg Prod.snd h)
     exact (ArithmeticProofFramework.ResidueGeometry.Indep.mvPolynomialDvdAeval (hX' j) hij
-      fun u => Equiv.subRight (LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (u j))).1
+      fun u => Equiv.subRight (ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (u j))).1
   have hIsIntegralEqBy : 0 < E.g.β * E.Z := mul_pos E.g.hValuePos (by linarith)
   have hA : ((E.A : ℝ≥0) : ℝ) = E.g.β * E.Z := Real.coe_toNNReal _ hIsIntegralEqBy.le
   have hσ : ∀ j : Fin F.S.r, ((F.σ j).toNNReal : ℝ) ≤ E.g.β * E.Z := fun j => by
@@ -164,7 +164,7 @@ theorem valuationPrimesLeSubmoduleMatrix : ∃ κ c : ℕ, ∀ E : LocalResoluti
       _ = E.Z ^ 5 := by ring
       _ ≤ E.Z ^ 8 := pow_le_pow_right₀ hZ1 (by norm_num)
   · rw [hw]
-    refine ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan E.w Finset.univ fun j _ => ?_
+    refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan E.w Finset.univ fun j _ => ?_
     have h0 : IsFixedByStabilizer (fun ω (i : Fin F.S.r) => Zd F i ω) (entropyFiltration E.w.W (Zd F j)) :=
       (submoduleMatrix_3 (hZIdentity j).1).mono fun ω ω' h => congrFun h j
     intro g hg

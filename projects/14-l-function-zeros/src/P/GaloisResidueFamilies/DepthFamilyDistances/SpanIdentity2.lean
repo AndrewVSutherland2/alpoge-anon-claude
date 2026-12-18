@@ -59,8 +59,8 @@ theorem expLePow {G e d cl B₁ B₂ Λ : ℝ} (hG : 100 ≤ G) (he0 : 0 < e) (h
   linarith
 
 theorem coneIdentity_71 (w₀ : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (κ : ℝ≥0)
-    {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) : w₀.coneImpl P n (κ • a) E = κ • w₀.coneImpl P n a E := by
-  unfold ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl
+    {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) : w₀.localDigitFiltration P n (κ • a) E = κ • w₀.localDigitFiltration P n a E := by
+  unfold ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration
   split_ifs with h7
   · rw [ZeroFreeHalfPlane.Cone.matrixMatrixMembershipMem (w₀.sys P h7) ha κ hE, Core.isometryDistEqEq]
   · exact (RadialMetricAction.valueEqZero_10 κ).symm
@@ -68,11 +68,11 @@ theorem coneIdentity_71 (w₀ : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 open Classical in
-theorem spanIdentity_133 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) (P : Nat.Primes) {n : ℕ} {a : ArtinLSeries.MeasurableBddAboveCarrier L}
+theorem spanIdentity_133 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) (P : Nat.Primes) {n : ℕ} {a : ArtinLSeries.MeasurableBddAboveCarrier L}
     (ha : ∀ τ, MeasurableCondition n (a τ)) (κ : ℝ≥0) (E : Unit × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n))
     (hE : IsUniformLocal fun o i => E i o) :
-    (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P n ((κ • a) p.2) (E p)) =
-      κ • boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P n (a p.2) (E p) := by
+    (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P n ((κ • a) p.2) (E p)) =
+      κ • boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P n (a p.2) (E p) := by
   haveI : NeZero ((P : ℕ) ^ n) := ⟨pow_ne_zero _ P.2.ne_zero⟩
   rw [ZeroFreeHalfPlane.spanIdentity_3]
   refine congrArg _ (funext fun p => ?_)

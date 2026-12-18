@@ -117,7 +117,7 @@ theorem inlInrDepGt (pairIdentity : CoefficientNormConjData) (modelInProof_3 : S
   generalize M₀ * N = M at *
   obtain ⟨D⟩ := mu' (n + 1) (subInProof_14 n) isSymmInProof_7
   have submoduleInProof_8 := hb g (n + 1) M c 𝒯 G
-  obtain ⟨sp, zilberPinkConjectureEqToL⟩ := al _ _ D
+  obtain ⟨sp, argumentInProof_167⟩ := al _ _ D
   obtain ⟨u1, 𝔥, T, v1, v2, v3, gLePow⟩ := filterPairIdentity g n M c 𝒯 G D
   have smImpl := fun p (h : p ∈ aevalIdentity_23 g n) => (addEqP H generalPositionGt h).1
   have starIdentity_2 := fun p (a : p ∈ aevalIdentity_23 g n) q (b : q ∈ aevalIdentity_23 g n) =>
@@ -138,7 +138,7 @@ theorem inlInrDepGt (pairIdentity : CoefficientNormConjData) (modelInProof_3 : S
       fun δ d => mulIdentity_419 H generalPositionGt b d a⟩⟩) (fun p a q => subgroupIff_2 H generalPositionGt a) (fun γ a W cl => ?_) ?_ starIdentity_2
     (fun f hf => ⟨closedIdentity_7 H pairIdentity.conjInProof_15 sizeInProof b1Impl subringInProof_18 fderivGt generalPositionGt G submoduleInProof_8 D inlInr_2 hN natDegreeBound hf, fun γ a p b => valueEqZero_645 H generalPositionGt hf a b⟩) (f2 g n M c 𝒯 G D Γ)
     {Y | Y ⊆ aevalIdentity_23 g n ∧ D.subMembershipSubalgebra (up (detEqUniv g (n + 1)) D.θ mvPolynomialPolynomial_3 Y)} ?_ (fun S => ⟨?_, ?_⟩) fun S' s => ⟨fun h => ?_, ?_⟩
-  · have := zilberPinkConjectureEqToL 𝔥 T v1 v2
+  · have := argumentInProof_167 𝔥 T v1 v2
     rw [show Module.finrank ℚ (subInProof_14 n) = 1 from finrank_span_singleton fun e => by
       simpa using congrFun (congrFun e 0) 0, gLePow, ← v3] at this
     exact Nat.succ_injective this

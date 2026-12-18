@@ -1,5 +1,5 @@
 module
-public import P.EffectiveVojtaInequality.UltrafilterFrames.TowerConstants
+public import P.EffectiveVojtaInequality.UltrafilterFrames.TranscendenceBasisDerivations
 public import P.EffectiveHeightBounds.WittVectorHeights.ToAlgebra
 
 @[expose] public section
@@ -98,14 +98,14 @@ open NumberField Module AbcStatement Filter Matrix ArithmeticCondition_551
 set_option maxHeartbeats 1000000 in
 theorem ambientValues : ArithmeticCondition_551 := by
   classical
-  intro ambientImpl values points isAlgebraicAdjoin towerImpl expansionInProof_2 expansion free sum P 𝒰 d ε hε
+  intro ambientImpl values points isAlgebraicAdjoin argumentInProof_163 expansionInProof_2 expansion free sum P 𝒰 d ε hε
   refine ⟨fun V => ?_⟩
   obtain ⟨rationalInProof_8⟩ := ambientImpl V.U V.J (fun _ => ℚ) V.tendsto
   let 𝒮 : UltrafilterTendstoTendstoCharZero := ⟨V.U, V.J, V.tendsto, rationalInProof_8, fun _ => ∅, 0, by simp⟩
   obtain ⟨j, hj, halg⟩ := isAlgebraicAdjoin V.U V.J V.F d rationalInProof_8 V.𝔸 V.tendsto V.degree
   have hfg : (⊤ : IntermediateField ℚ P.K).FG :=
     ⟨Finset.univ.image P.x, by rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]; exact P.hIntermediateFieldEqTop⟩
-  obtain ⟨X, K₁, _, _, _, 𝒯, ι₀, ι₁, hκ, hι, hj₁, hD⟩ := towerImpl 𝒮 V.𝔸.L j P.K V.ι hfg halg
+  obtain ⟨X, K₁, _, _, _, 𝒯, ι₀, ι₁, hκ, hι, hj₁, hD⟩ := argumentInProof_163 𝒮 V.𝔸.L j P.K V.ι hfg halg
   obtain ⟨n, B, _, t, u, A, S, G₁, N₁, hli, hA, hS, hbound⟩ := expansionInProof_2 P 𝒰 X.K K₁ X.s 𝒯 ι₀
   obtain ⟨Φ, G₂, N₂, hN₂, hΦ, hexpImpl⟩ :=
     expansion X.K K₁ X.s 𝒯 (Finset.univ.image fun p : B × Fin n => u p.1 p.2)

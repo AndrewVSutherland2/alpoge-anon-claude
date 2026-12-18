@@ -86,7 +86,7 @@ private theorem leadingCoeffLeOne {v : AbsoluteValue L ℝ} (hvImpl : IsNonarchi
     rw [hpowImpl, ← mul_assoc] at key
     exact le_of_mul_le_mul_right key (pow_pos hx1 _)
 
-theorem langCondition_4 : NumberFieldPolynomialCondition := by
+theorem ht_root_le : NumberFieldPolynomialCondition := by
   intro L _ _ f x hf hx
   have hn := natDegreePos_3 hf hx
   rw [Finset.sum_subset supp_subset_range_natDegree_succ fun i _ hi ↦ by

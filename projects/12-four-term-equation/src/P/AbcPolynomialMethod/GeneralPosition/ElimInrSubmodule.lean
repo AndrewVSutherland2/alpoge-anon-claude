@@ -71,7 +71,7 @@ theorem memFilterMemUniv (hn : 0 < n) {T : Finset (Fin 7)} (h : T.Nonempty) : (a
   obtain ⟨l, hl⟩ := h
   obtain ⟨β, rfl⟩ := subLeRexp hn l
   exact ⟨β, Finset.mem_filter.2 ⟨Finset.mem_univ β, hl⟩⟩
-private theorem depIdentity_3 (T : Finset (Fin 7)) : eighthPowerGapRatio n T = (aevalEqZero_3 (PrimePowerModules.WittCoordinatePolynomials.depInProof_17 n) T).card :=
+private theorem depIdentity_3 (T : Finset (Fin 7)) : subgroupEquivEval n T = (aevalEqZero_3 (PrimePowerModules.WittCoordinatePolynomials.depInProof_17 n) T).card :=
   (Finset.card_equiv (comapAlgebraMap_2 n) fun β => by simp [aevalEqZero_3, eqvInProof_18]).symm
 
 section Finite
@@ -202,7 +202,7 @@ theorem depIdentity_7 (z : Pt (ZMod (p ^ n))) (T : Finset (Fin 7)) (θ : ℝ) : 
   have weight : (fun β : FamElimInrDepNilData n => if β.submatrixIdentity ∈ T then (1 : ℝ≥0) else 0) ∘ comapAlgebraMap_2 n = aevalIdentity_3 (aevalEqZero_3 _ T) := by
     funext β
     simp [aevalIdentity_3, aevalEqZero_3, eqvInProof_18]
-  have scale : (eighthPowerGapRatio n T * s.A - θ * s.N) * σ = (aevalEqZero_3 (PrimePowerModules.WittCoordinatePolynomials.depInProof_17 n) T).card * P.A - θ * P.N := by
+  have scale : (subgroupEquivEval n T * s.A - θ * s.N) * σ = (aevalEqZero_3 (PrimePowerModules.WittCoordinatePolynomials.depInProof_17 n) T).card * P.A - θ * P.N := by
     rw [depIdentity_3, hA, hN]; ring
   simp only [UltrafilterTendstoAtTopRepData.S, submoduleInProof_6.evalIdentity_23, submoduleInProof_6.evalIdentity_20, submoduleInProof_6.atomIdentity, depInProof_25 d hA, depInProof_24 d hA hN hΔ, mulIdentity_166 d, UltrafilterTendstoAtTopRepData.isOpenMemTarget,
     weight, scale, Pi.zero_comp]

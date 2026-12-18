@@ -16,7 +16,7 @@ open PureShimuraBounds.AckLeAckLtAckRightTheory (subringMono subringCard subring
 variable {D : Dt} {J : MatrixMvPolynomialCondition D.n ℝ} {E : dualNumber} {𝔉 𝔊 : ℕ → ℕ}
 
 attribute [local instance 100] LieRing.ofAssociativeRing
-theorem comapIdentityIdentity_66 {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ} (P : Lie.IntermediateFieldMatrixSubmoduleData D.L J E A ⊤) {ϖ s col} (hJImpl : J ∈ D.X) (cm : Lie.FiniteDimensionalStarCondition E) (primeInProof : P.FullImpl)
+theorem comapIdentityIdentity_66 {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ} (P : Lie.IntermediateFieldMatrixSubmoduleData D.L J E A ⊤) {ϖ s col} (hJImpl : J ∈ D.X) (cm : Lie.FiniteDimensionalStarCondition E) (primeInProof : P.ConjugatesCommute)
     (w : submoduleInProof_90 A ϖ s col) : ∃ ρ, subringInProof_27 D J E (fun p : s => ∏ i, (-P.c i)⁻¹ ^ p.1 i) (fun σ p => p.1 ⬝ᵥ P.μ σ) (ofRealIdentity_4 A ϖ s col Finset.univ) ρ ∧
       ((∀ i, ρ (P.e i) = matrixInProof_97 s i ∧ ρ (P.f i) = (matrixInProof_97 s i)ᵀ) ∧ ∀ x, (∀ i, ad D.L ℂ x *ᵥ P.e i = 0 ∧ ad D.L ℂ x *ᵥ P.f i = 0) → ρ x = 0) ∧
       (∀ σ, ∃ q : ℚ, natDegreeNeEval_2 ρ σ (comapIdentity J) = diagonal fun p : s => I * (q - (p.1 ⬝ᵥ P.μ σ : ℤ))) ∧ ∀ i, ∃ N : ℕ, 0 < N ∧ ∀ σ,
@@ -112,7 +112,7 @@ theorem subringSingle {r N₀ : ℕ} {A : Matrix (Fin r) (Fin r) ℤ} (P : Lie.I
       ⟨IntermediateField.mem_top, fun _ => IntermediateField.mem_top⟩).1 x ((v x).2 y))
   exact all (L := G D.L) (PullBindCondition.top P (connectedComponentIn_subset _ _ hJImpl) cm) W z (fun i => ⟨(u1 i).1, (primrecGtUnpair i).1⟩)
     fun i x y => ⟨(u1 i).2 x y, (primrecGtUnpair i).2 x y⟩
-theorem colPrime (hg : WithTopCondition 𝔉 𝔊) (ln : CardCondition_2 𝔉) (evalEqPow : ProConditionCharPCondition 𝔉) (fullEqSingle : MvPolynomialMulIdentityCondition 𝔉) (fs : ContainsSpecialLinearSubmodule) (lv : CanonicalHeightsImpl) : PureShimuraBounds.ComplexityBounds.LieColCondition 𝔊 :=
+theorem colPrime (hg : WithTopCondition 𝔉 𝔊) (ln : CardCondition_2 𝔉) (evalEqPow : ProConditionCharPCondition 𝔉) (fullEqSingle : MvPolynomialMulIdentityCondition 𝔉) (fs : ContainsSpecialLinearSubmodule) (lv : MinusculeLieAlgebraSimple) : PureShimuraBounds.ComplexityBounds.LieColCondition 𝔊 :=
     fun D N₀ J E r A P ϖ s col n sd sp leCiSupBddAboveRangeLe lw placeMax_2 hJImpl cm primeInProof w hn => by
   classical
   have pt : J ∈ pts D.L := connectedComponentIn_subset _ _ hJImpl

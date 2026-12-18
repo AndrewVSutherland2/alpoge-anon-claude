@@ -1,7 +1,7 @@
 import P.NumberFieldHouses.BinaryFormHouses.NumberFieldMvPolynomialCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.AllDegreesForm
 
 namespace NumberFieldLogCondition_17
@@ -43,4 +43,4 @@ theorem finrankFinrankPos_13 (hC : NumberFieldLogCondition_3) : NumberFieldLogCo
     nlinarith
   exact (differentiableOnEqExp q).trans (step1Impl.trans (step2Impl.trans step3))
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates

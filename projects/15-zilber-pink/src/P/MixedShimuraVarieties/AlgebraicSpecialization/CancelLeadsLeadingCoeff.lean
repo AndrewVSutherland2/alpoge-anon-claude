@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.K
 open MvPolynomial Finset SiegelModularVarieties.IntegralClosureBounds
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le)
 open DimFinrankCondition_2 (subInProof_4)
 
 variable {α σ τ Ω : Type} [Field Ω] [Algebra ℂ Ω]
@@ -154,7 +154,7 @@ theorem aevalEqZero_4 [Fintype α] {R : ℕ} {f : MvPolynomial (Option α) ℤ} 
   exact_mod_cast (Nat.mul_le_mul_right _ h4).trans (by
     rw [← pow_mul, ← pow_add]; exact Nat.pow_le_pow_right two_pos (by nlinarith))
 
-theorem ackMembership [IsAlgClosed Ω] [Fintype α] {R : ℕ} (hR : ContainsSpecialLinearImpl R) (hα : Fintype.card α ≤ R) {a : α → ℂ} (u : ℂ) {x : α → Ω}
+theorem ackMembership [IsAlgClosed Ω] [Fintype α] {R : ℕ} (hR : IsLarge R) (hα : Fintype.card α ≤ R) {a : α → ℂ} (u : ℂ) {x : α → Ω}
     (h : intermediateFieldInProof (iteratedTower 5 R) a x) : ∃ y, intermediateFieldInProof R (fun o : Option α => o.elim u a) fun o => o.elim y x := by
   have finsuppStrictBound : ((R + 1) ^ 2) ^ (R + 3) ≤ iteratedTower 5 R :=
     Le.pow (Le.pow (j := 1) (Le.add (Le.subInProof_2 le_rfl) Le.ackBound) Le.ackBound) (Le.add (Le.subInProof_2 le_rfl) Le.ackBound) hR
@@ -192,7 +192,7 @@ theorem ackMembership [IsAlgClosed Ω] [Fintype α] {R : ℕ} (hR : ContainsSpec
   have := not_lt.1 fun v => g2 ((hG _ _).2 ⟨f, v, v2, v3, gLePow⟩)
   exact (y2.resolve_left (by omega)).imp fun m v => ⟨v.1.trans this, v.2⟩
 
-theorem lNeCard [IsAlgClosed Ω] [Fintype α] {a : α → ℂ} {x : α → Ω} (n : ℕ) : ∀ R, ContainsSpecialLinearImpl R → Fintype.card α + n ≤ R →
+theorem lNeCard [IsAlgClosed Ω] [Fintype α] {a : α → ℂ} {x : α → Ω} (n : ℕ) : ∀ R, IsLarge R → Fintype.card α + n ≤ R →
     ∀ b : Fin n → ℂ, intermediateFieldInProof (iteratedTower (5 * n) R) a x → ∃ y, intermediateFieldInProof R (Sum.elim a b) (Sum.elim x y) := by
   induction n with
   | zero =>
@@ -214,7 +214,7 @@ theorem famEqConstantCoeff {R : ℕ} {S : σ → ℂ} {x : σ → Ω} {q : Ideal
   simp only [SubringValuationCondition, intermediateFieldInProof, h, e, hq, true_and]
   rfl
 
-theorem intermediateFieldIff {β : Type} [Fintype α] [Fintype β] {R : ℕ} (hR : ContainsSpecialLinearImpl R) (hα : Fintype.card α ≤ R + R) (hβ : Fintype.card β ≤ R)
+theorem intermediateFieldIff {β : Type} [Fintype α] [Fintype β] {R : ℕ} (hR : IsLarge R) (hα : Fintype.card α ≤ R + R) (hβ : Fintype.card β ≤ R)
     {a : α → ℂ} (b : β → ℂ) {q' : Ideal (MvPolynomial α ℂ)} (h : SubringValuationCondition (E 2 R) a q') :
     ∃ (L : Type) (_ : Field L) (_ : Algebra ℂ L) (x : α → L) (y : β → L), intermediateFieldInProof R (Sum.elim a b) (Sum.elim x y) ∧
       ∀ P, aeval x P = 0 ↔ P ∈ q' := by

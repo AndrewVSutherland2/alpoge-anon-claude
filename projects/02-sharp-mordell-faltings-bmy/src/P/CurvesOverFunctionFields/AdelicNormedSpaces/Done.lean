@@ -22,7 +22,7 @@ import P.CurvesOverFunctionFields.AdelicNormedSpaces.HmarkedConstantH
 
 namespace Arithmetic.FunctionFieldCurves.Pair
 
-theorem done : CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → FrameDerivationCondition → PositivityImpl → CountImpl → Core :=
+theorem done : CardInjectiveSupportMonomialPrimes → NormValuationMeanVData → GenusConditionSubmoduleCondition → FrameDerivationCondition → PositivityImpl → DerivationEstimates → Core :=
   valDual finiteOfFinrankPosSubmodule charZeroAlgebraRat subInProof_40 finiteDimensionalSubmodule_2 isAlgClosedLeBotIff wIdentity_31 hsInjective hsHcard hmarkedConstantH submoduleCompletionRangeBound oneNeZeroMapOne
     algebraMapAdjoin unfoldCutOutInWeight charAlg hbaseInProof_2 unfoldMean_3 meanDegree_3 basisFinrank isSaturatedDegree evalIdentityTwo
 

@@ -122,7 +122,7 @@ theorem invMemNonunitsIff (h : StarCastGtCondition D (idealIdentity ℝ γ)) : A
     (Set.image_subset_iff.2 h.2).antisymm fun y hy => ⟨_, ((cn D).2.1 _ h).1.2 y hy,
       (mulVec_mulVec _ _ _).trans (by rw [mul_nonsing_inv _ h.1.1, one_mulVec])⟩⟩
 
-theorem conj (lv : F.CanonicalHeightsImpl) {g : FlipCondition D.n ℚ} (h : D.subsemiringDep D g) : ∃ d, 0 < d ∧ ∀ M, ∀ β ∈ D.subMembership (M * d), ∃ β' ∈ D.subMembership M,
+theorem conj (lv : F.MemCongruenceSubgroupIff) {g : FlipCondition D.n ℚ} (h : D.subsemiringDep D g) : ∃ d, 0 < d ∧ ∀ M, ∀ β ∈ D.subMembership (M * d), ∃ β' ∈ D.subMembership M,
     idealIdentity ℝ β' * matrixInProof_4 g = matrixInProof_4 g * idealIdentity ℝ β := by
   have u := matrixEqOne_35 h
   have u' := mul_eq_one_comm.1 u

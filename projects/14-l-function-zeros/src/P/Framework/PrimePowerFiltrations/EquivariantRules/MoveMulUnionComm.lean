@@ -75,7 +75,7 @@ theorem RenamingDisjointCondition.comapBound [W.IsDense] {y : W.M.F} (h : Renami
   obtain ⟨α, α₀, α₁⟩ := GaussianGeometry.IsDense.exists_ne_zero_ne_one W
   rw [(submoduleSize_3 I).iffStepAddComm]
   refine (isClosedInProof_6 _ _).closure_subset (Metric.mem_closure_iff.2 fun ε hε => ?_)
-  obtain ⟨J, z, hz, -, uniformMordellCountSharpEqRoot⟩ := distLeRange_2 y (half_pos hε)
+  obtain ⟨J, z, hz, -, argumentInProof_166⟩ := distLeRange_2 y (half_pos hε)
   have hID : Disjoint I (J \ I) := Finset.disjoint_sdiff
   have isOpenInProof_36 := submoduleSize_3 (W := W) (J \ I)
   have hStarIdentity_3 : L2Filtration.IsOpposite (negCoordinateFiltration W (J \ I)) (entropyFiltration W (submoduleSize (J \ I))) := (boxMidIdentityEq _ _).trans isOpenInProof_36
@@ -92,7 +92,7 @@ theorem RenamingDisjointCondition.comapBound [W.IsDense] {y : W.M.F} (h : Renami
   rw [← topEqSubmoduleSize hID, boxMidIdentityEq, ← unionIdentity hID] at comapBound
   refine ⟨_, (submoduleSize_3 I).iffStepAddComm.1 comapBound, (IsCompleteCAT0.distBound_14 (isClosedProjIdentity hSubmoduleSizeIdentity_8) y
     (hSubmoduleSizeIdentity_8.iffStepAddComm.1 fun t => submoduleSize_10 (FiniteMassSubmoduleSystem.impMonoSubset (moveSubset ?_)
-      (FiniteMassSubmoduleSystem.sMembership_3 (uniformMordellCountSharpEqRoot t))))).trans_lt (hz.trans_lt (half_lt_self hε))⟩
+      (FiniteMassSubmoduleSystem.sMembership_3 (argumentInProof_166 t))))).trans_lt (hz.trans_lt (half_lt_self hε))⟩
   rw [Finset.union_sdiff_self_eq_union]; exact Finset.subset_union_right
 
 end NameSpanChartKindData

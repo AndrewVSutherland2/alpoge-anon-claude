@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapSubmodule
+public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationComap
 import Q.WittVectorsAndTensors.TensorValuationMetrics.Module
 
 @[expose] public section

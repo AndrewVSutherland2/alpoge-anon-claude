@@ -26,7 +26,7 @@ theorem linearIndependentIdentity : MaxCandidateOrderCondition := by
     have pc := h₀.liftInProof_3 0 fun _ h => count _ _ h
     have lc := h₀.liftInProof_3 5 fun _ h =>
       eNNReal_13 _ _ h (pc.at h₀ 5) (la.at h₀ 5) (fromBlocksIdentity.at h₀ 5)
-    have top : ∀ b, (jump ackInProof)^[99 ^ 0] b ≤ jumpVojtaConst b := fun b => by
+    have top : ∀ b, (jump ackInProof)^[99 ^ 0] b ≤ jumpAckBound13 b := fun b => by
       rw [pow_zero, Function.iterate_one]; exact le_rfl
     exact ⟨transferSections_2 _ hc, (existsAnalyticAtMulPos.next h₀) _ top, (la.next h₀) _ top, (fromBlocksIdentity.next h₀) _ top,
       (lc.next h₀) _ top⟩

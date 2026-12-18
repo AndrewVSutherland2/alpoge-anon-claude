@@ -40,9 +40,9 @@ theorem MatrixValuationIdentityDenseLogData.logHeightLeRange (algebraicIndepende
   obtain ⟨n, hn⟩ : ∃ n, n = denseInProof_7 g k N d := ⟨_, rfl⟩
   obtain ⟨m, hm⟩ : ∃ m, m = negOneSmul g (2 * k) (boundInProof_3 e N d n) := ⟨_, rfl⟩
   have d₀ : 0 < finrank K L := finrank_pos
-  have towerImpl := finrank_mul_finrank ℚ K L
-  have d₁ : finrank K L ≤ d := (Nat.le_mul_of_pos_left _ finrank_pos).trans (towerImpl.trans_le deg)
-  have d₂ : finrank ℚ K ≤ d := (Nat.le_mul_of_pos_right _ d₀).trans (towerImpl.trans_le deg)
+  have argumentInProof_163 := finrank_mul_finrank ℚ K L
+  have d₁ : finrank K L ≤ d := (Nat.le_mul_of_pos_left _ finrank_pos).trans (argumentInProof_163.trans_le deg)
+  have d₂ : finrank ℚ K ≤ d := (Nat.le_mul_of_pos_right _ d₀).trans (argumentInProof_163.trans_le deg)
   obtain ⟨δ, ω, frame⟩ := existsFinrankFactorial L
   have hF : factorialInProof_26 (finrank ℚ L) ≤ factorialInProof_26 d := by
     unfold factorialInProof_26

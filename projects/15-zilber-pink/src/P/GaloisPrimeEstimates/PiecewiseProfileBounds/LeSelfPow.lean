@@ -20,7 +20,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 namespace LocHeadConsTheory
 open ZeroFreeHalfPlane.LocHeadConsTheory (sysInProof measurableCondition_17)
@@ -287,4 +287,4 @@ theorem leSelfPow (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCondition}
     linarith
 
 end LocHeadConsTheory
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

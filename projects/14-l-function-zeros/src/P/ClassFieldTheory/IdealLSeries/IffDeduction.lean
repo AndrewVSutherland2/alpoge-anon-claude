@@ -6,7 +6,7 @@ import P.ClassFieldTheory.IdealLSeries.CoeffEqOne
 import P.ClassFieldTheory.IdealLSeries.MulEqExp
 import P.ClassFieldTheory.IdealLSeries.DifferentiableNeValuationIdentity
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex Filter Topology
 
@@ -96,4 +96,4 @@ theorem iffDeduction (hhk : NumberFieldDifferentiableCondition) {c d : NumberFie
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

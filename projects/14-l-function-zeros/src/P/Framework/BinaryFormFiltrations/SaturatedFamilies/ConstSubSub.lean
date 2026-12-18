@@ -22,7 +22,7 @@ abbrev subInProof_132 (Λ : ∀ v, M.Sub (Fin (q v))) : M.Sub (Σ v, Fin (q v)) 
 theorem sumIdentity_140 (Λ : ∀ v, M.Sub (Fin (q v))) : rank (subInProof_132 q Λ) = ∑ v, rank (Λ v) :=
   sumIdentity_34 (f := fun v => Sigma.mk v) ⟨fun _ _ h => h, fun y => ⟨y, rfl⟩⟩ Λ
 
-theorem comapSubmoduleIdentity_36 (Λ : ∀ v, M.Sub (Fin (q v))) (e : ℕ) :
+theorem comapIdentity_36 (Λ : ∀ v, M.Sub (Fin (q v))) (e : ℕ) :
     (subInProof_132 q Λ).comap (matrixInProof_389 g q e) = ⨅ v, (Λ v).comap (matrixInProof_66 (g v) (q v) e) := by
   rw [subInProof_132, subInProof_55, FiniteMassSubmoduleSystem.comap_iInfImpl]
   refine iInf_congr fun v => ?_
@@ -37,7 +37,7 @@ include hg
 theorem matrixBound_164 (e : ℕ) : (𝔟.b e).map (matrixInProof_389 g q e) ≤ subInProof_132 q fun v => 𝔟.supportMemIdeal (g v) (q v) := by
   refine iffAppLe _ fun v => ?_
   change (𝔟.b e).map (matrixInProof_66 (g v) (q v) e) ≤ _
-  rw [comapSubmoduleIdentity_19 (hg v)]
+  rw [comapIdentity_19 (hg v)]
   exact le_iSup (fun e => ((𝔟.b e).comap (symPowMatrix (g v) e)).map (trunc K (q v) e)) e
 
 private theorem rowNeZero (v : Fin k) : (g v 0 0, g v 0 1) ≠ 0 :=
@@ -53,17 +53,17 @@ theorem prodNeZero : ∏ v, rowPolynomial (g v) 0 ^ q v ≠ 0 :=
 variable (matrixInProof_15 : Pairwise fun v w => g v 0 0 * g w 0 1 ≠ g v 0 1 * g w 0 0)
 include matrixInProof_15
 
-theorem comapSubmoduleMatrix_2 (e : ℕ) (T : M.Sub (Σ v, Fin (q v))) :
+theorem comapMatrix_2 (e : ℕ) (T : M.Sub (Σ v, Fin (q v))) :
     rank (M := M) (𝔟.b (e + ∑ v, q v) ⊓ T.comap (matrixInProof_389 g q _)) - rank (𝔟.b e) =
       rank (M := M) ((𝔟.b (e + ∑ v, q v)).map (matrixInProof_389 g q _) ⊓ T) := by
   have hP := satMkEqZero 𝔟 q hg
   have hkerImpl : SubmoduleSystem.Sub.comap (M := M.toSubmoduleSystem) (matrixInProof_389 g q (e + ∑ v, q v)) ⊥ =
       SubmoduleSystem.Sub.map (polyMulMatrix (∏ v, rowPolynomial (g v) 0 ^ q v) e _) ⊤ := (matrixInProof_160 g hg matrixInProof_15 q e).2
-  have hlen := comapSubmoduleInfCommEq (submoduleSystemSub_5 (prodNeZero q hg) e _ hP.deg) hkerImpl
+  have hlen := comapInfCommEq (submoduleSystemSub_5 (prodNeZero q hg) e _ hP.deg) hkerImpl
     (𝔟.b (e + ∑ v, q v) ⊓ T.comap (matrixInProof_389 g q _))
   have htop : (T.comap (matrixInProof_389 g q (e + ∑ v, q v))).comap (polyMulMatrix (∏ v, rowPolynomial (g v) 0 ^ q v) e _) = ⊤ :=
-    top_unique (SubmoduleSystem.Sub.comapSubmoduleIff.1 (hkerImpl ▸ SubmoduleSystem.Sub.monotoneSetoid _ bot_le))
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_2, SubmoduleSystem.Sub.comapSubmoduleIdentity_3, htop, inf_top_eq, hP.comap_eq e _ rfl] at hlen
+    top_unique (SubmoduleSystem.Sub.comapIff.1 (hkerImpl ▸ SubmoduleSystem.Sub.monotoneSetoid _ bot_le))
+  rw [SubmoduleSystem.Sub.comapIdentity_2, SubmoduleSystem.Sub.comapIdentity_3, htop, inf_top_eq, hP.comap_eq e _ rfl] at hlen
   linarith
 
 theorem tendstoGt_5 (Λ : ∀ v, M.Sub (Fin (q v))) :
@@ -72,7 +72,7 @@ theorem tendstoGt_5 (Λ : ∀ v, M.Sub (Fin (q v))) :
   set S := subInProof_132 q fun v => 𝔟.supportMemIdeal (g v) (q v)
   set A := fun e => (𝔟.b (e + ∑ v, q v)).map (matrixInProof_389 g q _)
   have hA : ∀ e, rank (A e) = rank (𝔟.b (e + ∑ v, q v)) - rank (𝔟.b e) := fun e => by
-    simpa [A] using (comapSubmoduleMatrix_2 𝔟 q hg matrixInProof_15 e ⊤).symm
+    simpa [A] using (comapMatrix_2 𝔟 q hg matrixInProof_15 e ⊤).symm
   have hS : rank S = ((∑ v, q v : ℕ) : ℝ) * 𝔟.rank := by simp [S, sumIdentity_140, mulIdentity_17 𝔟 (hg _), Finset.sum_mul]
   have h1 : Tendsto (fun e => rank S - rank (A e)) atTop (𝓝 0) := by
     simp_rw [hA, hS, ← sub_self (((∑ v, q v : ℕ) : ℝ) * 𝔟.rank)]
@@ -80,7 +80,7 @@ theorem tendstoGt_5 (Λ : ∀ v, M.Sub (Fin (q v))) :
   have hlim : ∑ v, rank (M := M) (𝔟.supportMemIdeal (g v) (q v) ⊓ Λ v) = rank (S ⊓ subInProof_132 q Λ) := by
     rw [← sumIdentity_140]
     exact (congrArg rank (iffIffForallAndGt _ _ _)).symm
-  simp_rw [← comapSubmoduleIdentity_36, comapSubmoduleMatrix_2 𝔟 q hg matrixInProof_15, hlim]
+  simp_rw [← comapIdentity_36, comapMatrix_2 𝔟 q hg matrixInProof_15, hlim]
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le (g := fun e => rank (S ⊓ subInProof_132 q Λ) - (rank S - rank (A e)))
     (by simpa using tendsto_const_nhds.sub h1) tendsto_const_nhds (fun e => ?_) (fun e => ?_)
   · have : rank (S ⊓ subInProof_132 q Λ) - rank (A e ⊓ subInProof_132 q Λ) ≤ rank S - rank (A e) := by

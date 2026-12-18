@@ -147,7 +147,7 @@ theorem totalDegreeBound_36 {V : Type} (c : SearchProcedure) (y : ℕ → MvPoly
 end TotalDegreeListProdEncodeSomeTheory
 
 open MvPolynomial V.SchemeSetting SearchHeights Encodable TotalDegreeListProdEncodeSomeTheory in
-theorem rothCondition : RothCondition_2 := fun _ => by
+theorem rothCondition : EncodeBoundsOfComputability := fun _ => by
   refine ⟨fun E => ⟨(encodeBound E).1, fun c hc => ((encodeBound E).2 c hc).le⟩, encodeBound_2, ?_, ?_, ?_, ?_⟩
   · refine ⟨fun b => F b b, lamInProof.lamInProof_17 computableGt_249, fun β _ l b hl ha => ?_⟩
     exact (encodeBound_8 b l ha).trans (monotoneInProof_81 b hl)

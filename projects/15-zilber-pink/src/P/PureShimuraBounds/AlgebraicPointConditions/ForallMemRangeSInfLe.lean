@@ -49,7 +49,7 @@ theorem countableToSubfield (h : FinitelyGeneratedOfDegree d K) : Countable K.to
     (IntermediateField.adjoin ℚ (range t)) L).trans (max_le ((IntermediateField.cardinalMk_adjoin_le _ _).trans
       (max_le (max_le Cardinal.mk_le_aleph0 Cardinal.mk_le_aleph0) le_rfl)) le_rfl))
   exact ⟨this, Module.finrank_pos.trans_le h2⟩
-theorem zMembership_21 (fl : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) (b : ContainsSpecialLinearImpl R) (h : FinitelyGeneratedOfDegree d K) : ∃ K', FinitelyGeneratedOfDegree (d * A 1 R) K' ∧ K ≤ K' ∧ ∀ z, IsAlgebraicSubringCondition R z → z ∈ K' := by
+theorem zMembership_21 (fl : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) (b : IsLarge R) (h : FinitelyGeneratedOfDegree d K) : ∃ K', FinitelyGeneratedOfDegree (d * A 1 R) K' ∧ K ≤ K' ∧ ∀ z, IsAlgebraicSubringCondition R z → z ∈ K' := by
   obtain ⟨-, -, ζ, ⟨P, p0, p1, -, p2⟩, i, e, -⟩ := fl R {z | IsAlgebraicSubringCondition R z} b fun _ => id
   obtain ⟨m, t, L, a1, a2, a3, rfl⟩ := h
   have j : IsIntegral (IntermediateField.adjoin ℚ (range t)) ζ := i.tower_top
@@ -64,14 +64,14 @@ theorem powBoundInProof_29 {x y n m a : ℕ} (hRLeY : 3 ≤ y) (h : x ≤ y ^ n)
   have := Nat.one_le_pow n y (by omega)
   rw [pow_mul]
   exact (Nat.pow_le_pow_left (by rw [pow_succ]; nlinarith) m).trans (Nat.pow_le_pow_right (Nat.pow_pos (by omega)) l)
-theorem univSubMembership {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒯} (lv : F.CanonicalHeightsImpl) (B : D.Base M θ 𝒯) {p} (u : p ∈ D.X) : MvPolynomialEvalCondition_5 D.X θ univ 1 (fixedFieldMemIcc (D.subMembership M) {p}) := by
+theorem univSubMembership {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒯} (lv : F.MemCongruenceSubgroupIff) (B : D.Base M θ 𝒯) {p} (u : p ∈ D.X) : MvPolynomialEvalCondition_5 D.X θ univ 1 (fixedFieldMemIcc (D.subMembership M) {p}) := by
   obtain ⟨c, a⟩ := Function.ne_iff.1 (B.model.ne p u)
   refine ⟨_, forall_mem_range.2 fun i => aevalIdentity_122 (S := ⊤) (a := θ p i / θ p c) trivial i c, Set.ext fun y => ⟨?_, fun w =>
     ((B.sep p u y w.1).1 ((aevalIff_7 a (B.model.ne y w.1)).2 (forall_mem_range.1 w.2))).imp fun _ k => ⟨k.1, p, rfl, k.2⟩⟩⟩
   rintro ⟨γ, g, _, rfl, rfl⟩
   have w := arithmeticActionMembership lv g u
   exact ⟨w, forall_mem_range.2 ((aevalIff_7 a (B.model.ne _ w)).1 ((B.sep _ u _ w).2 ⟨γ, g, rfl⟩))⟩
-theorem subMembership_30 (lv : F.CanonicalHeightsImpl) (fr : SubringAddSubgroupCondition) (ho : CastGtContinuousOnCondition) {r : ℕ} {θ : Fin r → FrameMatrix D.L D.y₀ → ℂ} {ζ} (m : ModelInProof D.L D.y₀ θ M R ζ) {p}
+theorem subMembership_30 (lv : F.MemCongruenceSubgroupIff) (fr : SubringAddSubgroupCondition) (ho : CastGtContinuousOnCondition) {r : ℕ} {θ : Fin r → FrameMatrix D.L D.y₀ → ℂ} {ζ} (m : ModelInProof D.L D.y₀ θ M R ζ) {p}
     (h : Over D.L D.y₀ θ K p) : CutOutOverField D.L D.y₀ θ K (1 : ℕ) (fixedFieldMemIcc (D.subMembership M) {p}) := by
   obtain ⟨e, e0, e1, e2, -⟩ := AlgebraicNumbersMatrixIntermediate.subfieldIff (Γ := D.subMembership M) lv fr ho fun _ u => subMembershipMembership lv (subgroupEquiv_2 lv u)
   obtain ⟨k, -, -, f, -⟩ := m.form
@@ -95,7 +95,7 @@ theorem subMembership_30 (lv : F.CanonicalHeightsImpl) (fr : SubringAddSubgroupC
   · have o := (a (n' y w.1)).2 fun i => w.2 _ ⟨i, rfl⟩ _ ((q y w.1 _).2 (r _))
     exact (m.sep p h.1 y w.1 (Set.ext fun x => (q p h.1 x).trans (Iff.trans ⟨mulNeZeroSmulSmul (invNeZeroSmulSmul o), mulNeZeroSmulSmul o⟩
       (q y w.1 x).symm))).imp fun _ t => ⟨t.1, p, rfl, t.2⟩
-theorem finiteDimensionalLeToSubfield (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (lv : F.CanonicalHeightsImpl) (subringInProof_18 : CharZeroFamCondition_2) (psImpl : SubMembershipClosedCondition) (fr : MatrixIsHomogeneousCondition) (al : CharZeroFamCondition) (ms : ContainsSpecialLinearMinpoly) {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒯}
+theorem finiteDimensionalLeToSubfield (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (lv : F.MemCongruenceSubgroupIff) (subringInProof_18 : CharZeroFamCondition_2) (psImpl : SubMembershipClosedCondition) (fr : MatrixIsHomogeneousCondition) (al : CharZeroFamCondition) (ms : ContainsSpecialLinearMinpoly) {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒯}
     (l : subringInProof M R) (sd : mvPowerSeries_3 D R) (B : D.Base M θ 𝒯) {ζ c k} (h : PureShimuraBounds.F.SubMembershipClosedCondition_2 D M θ ζ c k) (f : FinitelyGeneratedOfDegree d K) (z : ζ ∈ K) {p}
     (v : MvPolynomialEvalCondition_5 D.X θ K δ (fixedFieldMemIcc (D.subMembership M) {p})) : ∃ γ ∈ D.subMembership M, SubmoduleSpanCondition (D.subDep (arithmeticAction γ p)) (((c δ 1 * d) ^ k + 2) ^ A 9 R) := by
   have g : D.subMembership M ≤ D.subMembership 1 := fun _ u => subMembershipMembership lv (subgroupEquiv_2 lv u)
@@ -116,7 +116,7 @@ theorem finiteDimensionalLeToSubfield (n1 : SiegelModularVarieties.F.submoduleMa
   exact (n1 _ _ _ (kroneckerMapEqTrace _ _ _ θ 𝒯 B.model).1).2.2.2.1 _ _ (s.2 ⟨⟨_, b.2.1, ⟨x, b.1, b.2.2⟩, rfl⟩,
     i _ (equivMulRight le_rfl _) ⟨γ, u, x, ⟨b.1, b.2.2⟩, rfl⟩⟩)
 theorem subalgebraIdentity_3 (f : Fin D.n → Fin E.n) (colIdentity : ∀ x y, (fun a => (ad E.L ℚ x *ᵥ y) (f a)) = ad D.L ℚ (fun a => x (f a)) *ᵥ fun a => y (f a))
-    (m : ∀ z ∈ E.X, (fun a => z (f a)) ∈ D.X) (b : ContainsSpecialLinearImpl R) : ∃ α, subalgebraInProof_3 R α ∧ submoduleInProof_31 E D α 0 ∧ ∀ z, matrixInProof_4 α *ᵥ z + 0 = fun a => z (f a) := by
+    (m : ∀ z ∈ E.X, (fun a => z (f a)) ∈ D.X) (b : IsLarge R) : ∃ α, subalgebraInProof_3 R α ∧ submoduleInProof_31 E D α 0 ∧ ∀ z, matrixInProof_4 α *ᵥ z + 0 = fun a => z (f a) := by
   have k : ∀ z : MatrixMvPolynomialCondition E.n ℚ, (of fun a k => if f a = k then 1 else 0) *ᵥ z = fun a => z (f a) := fun z => funext fun a => by
     simp [mulVec, dotProduct]
   have k' : ∀ z, matrixInProof_4 (of fun a k => if f a = k then 1 else 0) *ᵥ z + 0 = fun a => z (f a) := fun z => funext fun a => by
@@ -139,7 +139,7 @@ theorem existsLeSelfAddSum (h : mvPowerSeries_3 D R) : ∃ (E : Dt) (e : Fin D.n
   · change IsAlgebraicSubringCondition _ (RelAevalAllRelData.elimBound_2 _ _ (RelAevalAllRelData.eeImpl D.n D.n i))
     rw [RelAevalAllRelData.elimBoundEqElim]
     rcases i with i | i <;> exact a.2.2 (i, ())
-theorem den (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (subInProof_11 : AddSubgroupMatrixCondition_2) {e : Fin D.n ⊕ Fin D.n ≃ Fin E.n} (h : SubgroupZModCondition_2 e) (sd : mvPowerSeries_3 E R) {x} {φ : FlipCondition D.n ℚ}
+theorem den (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (subInProof_11 : AddSubgroupMatrixCondition_2) {e : Fin D.n ⊕ Fin D.n ≃ Fin E.n} (h : SubgroupZModCondition_2 e) (sd : mvPowerSeries_3 E R) {x} {φ : FlipCondition D.n ℚ}
     (p : ∀ a ∈ D.subDep x, ∀ b ∈ D.subDep x, φ *ᵥ (ad D.L ℚ a *ᵥ b) = ad D.L ℚ (φ *ᵥ a) *ᵥ (φ *ᵥ b)) (z : elimBound_2 e x (matrixInProof_4 φ *ᵥ x) ∈ E.X) {α β Y}
     (g : evalEqZero e α β ∈ E.subMembership M) (t : SubmoduleSpanCondition (E.subDep (arithmeticAction (evalEqZero e α β) (elimBound_2 e x (matrixInProof_4 φ *ᵥ x)))) Y) :
     ∃ N : ℕ, 0 < N ∧ N ≤ (Y + 2) ^ A 9 R ∧ ∀ a, zeroLocusGt a ∈ D.subDep x → ∃ b, (N : ℚ) • φ *ᵥ zeroLocusGt a = zeroLocusGt b := by

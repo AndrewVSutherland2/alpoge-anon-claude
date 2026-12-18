@@ -7,7 +7,7 @@ public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory.RpowLeRpowOfNonposSqrtLeLeftTheory
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory.RpowLeRpowOfNonposSqrtLeLeftTheory
 
 open ZeroFreeHalfPlane
 
@@ -15,7 +15,7 @@ theorem rangeBound_5 {A C₀ etaleCoordinates C c m κ : ℕ} (hC : C = 2 * (A +
     {sc : UltrafilterTendstoAtTopRepData} {Θ ε : ℝ} (hΘ : 100 ≤ Θ) (hPowBound_3 : Θ ^ c ≤ sc.T) (hε : ε = Θ ^ (-(C : ℝ))) (hm : (m : ℝ) ≤ Θ)
     (hκ : 1 ≤ κ) :
     ((C₀ : ℝ) * ((etaleCoordinates : ℝ) * (m : ℝ) ^ 3 * √ε + ResidueFamilyEstimates.oneInProof sc 5 + ResidueFamilyEstimates.oneInProof sc 5 + ResidueFamilyEstimates.oneInProof sc 7) *
-        √(Fintype.card (ArtinLSeries.CoefficientNets.ArtinLSeriesCarrier_2 Unit κ m) : ℝ) + 2 * ResidueFamilyEstimates.oneInProof sc 6) / √(κ : ℝ) ≤ Θ ^ (-(A : ℝ)) := by
+        √(Fintype.card (ArtinLSeries.CoefficientNets.CoeffIndex Unit κ m) : ℝ) + 2 * ResidueFamilyEstimates.oneInProof sc 6) / √(κ : ℝ) ≤ Θ ^ (-(A : ℝ)) := by
   subst hC
   have hFrameIdentity_4 : (0 : ℝ) < Θ := by linarith
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
@@ -67,8 +67,8 @@ theorem rangeBound_5 {A C₀ etaleCoordinates C c m κ : ℕ} (hC : C = 2 * (A +
           congr 1
           ring
   have hE0 : ∀ j, 0 ≤ ResidueFamilyEstimates.oneInProof sc j := fun j => Real.rpow_nonneg hT0Impl.le _
-  have hcard : (Fintype.card (ArtinLSeries.CoefficientNets.ArtinLSeriesCarrier_2 Unit κ m) : ℝ) = (κ : ℝ) * ((m : ℝ) + 1) := by
-    simp [ArtinLSeries.CoefficientNets.ArtinLSeriesCarrier_2, Fintype.card_prod]
+  have hcard : (Fintype.card (ArtinLSeries.CoefficientNets.CoeffIndex Unit κ m) : ℝ) = (κ : ℝ) * ((m : ℝ) + 1) := by
+    simp [ArtinLSeries.CoefficientNets.CoeffIndex, Fintype.card_prod]
   have hK1 : (1 : ℝ) ≤ √(κ : ℝ) := by
     rw [Real.one_le_sqrt]
     exact_mod_cast hκ
@@ -139,6 +139,6 @@ theorem rangeBound_5 {A C₀ etaleCoordinates C c m κ : ℕ} (hC : C = 2 * (A +
   calc _ ≤ _ := hkeyImpl
     _ ≤ (Θ ^ A)⁻¹ * K := mul_le_mul_of_nonneg_right hsum hK0.le
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory.RpowLeRpowOfNonposSqrtLeLeftTheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory.RpowLeRpowOfNonposSqrtLeLeftTheory
 
 end

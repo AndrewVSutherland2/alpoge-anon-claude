@@ -16,6 +16,6 @@ open CoversAndRothBounds
 theorem descendsImpl : SubmoduleSystemBasisSubmoduleRetData :=
   lastSums subalgebraExistsLift smoothOrderIff cellsSums algebraMapXSubCNeZero isReducedIdeal_2
     hspanMaximalIdeal isGaloisGroupOfIsFractionRing hdiscHspan_2 sumsExtension
-    GenusImpl.NormalForms.filterInProof_2.top univIdentity_4 (sumsHSfin mvPolynomialNorm univIdentity_4)
+    PointedCurveNormalForms.NormalForms.filterInProof_2.top univIdentity_4 (sumsHSfin mvPolynomialNorm univIdentity_4)
 
 end Arithmetic.MilnorWood.MarkedCurves.EqnLocallyOpensToBaseData

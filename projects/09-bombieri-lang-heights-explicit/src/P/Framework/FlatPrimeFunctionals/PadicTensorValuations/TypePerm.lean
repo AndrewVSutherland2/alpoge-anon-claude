@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.ScalarColumnImage
+public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.Column
 public import P.Framework.FlatPrimeFunctionals.ConvexHullPerimeters.MaximalIdealIdentity
 
 @[expose] public section

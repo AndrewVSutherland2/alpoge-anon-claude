@@ -5,7 +5,7 @@ set_option autoImplicit false
 namespace ProjectiveVarieties.F
 open MvPolynomial SmoothHypersurfaces ProjectiveVarieties.SmoothCase
 
-theorem heightTransfer_6 : BGtProperSummandNaturalData → MvPolynomialIsPreconnectedCondition → HeightTransferImpl → AlgHomFilterCondition → NumberFieldIdealCondition_2 := by
+theorem heightTransfer_6 : BGtProperSummandNaturalData → MvPolynomialIsPreconnectedCondition → SmoothAfterIntegralChange → AlgHomFilterCondition → NumberFieldIdealCondition_2 := by
   intro o cn tr valuationBound N n d K _ _ S I smImpl cut go v hvImpl
   suffices h : ∀ O : ValuationSubring K, IsDiscreteValuationRing O → (∃ g, FieldCase.Smooth n ((move g I).comap (map O.subtype))) → IsSmoothMoveCondition n O I from
     h _ inferInstance (go v hvImpl)

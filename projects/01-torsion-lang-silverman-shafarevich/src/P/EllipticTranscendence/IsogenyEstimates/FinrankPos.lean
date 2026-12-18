@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 import P.EllipticTranscendence.IsogenyEstimates.PeriodPairIsElliptic
 
@@ -24,7 +24,7 @@ theorem logCondition_25 : LogCondition_24 := by
   rw [Real.log_rpow hx] at h1
   linarith
 
-theorem affineHeightNonneg {F : Type} [Field F] [CharZero F] (x : F) : 0 ≤ affineHeightImpl x := by
+theorem affineHeightNonneg {F : Type} [Field F] [CharZero F] (x : F) : 0 ≤ absoluteLogHeight x := by
   apply Real.log_nonneg
   unfold NumberField.absMulHeight₁
   split_ifs with hx

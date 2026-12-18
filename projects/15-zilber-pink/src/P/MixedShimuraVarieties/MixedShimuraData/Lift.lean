@@ -99,7 +99,7 @@ theorem bijectiveKer : ∃ γ : MatrixMvPolynomialCondition m ℝ →ₗ[ℝ] Ma
 end InrInlCondition_2
 def lift (D : Datum n) (y : MatrixMvPolynomialCondition n ℝ) (ξ : MatrixMvPolynomialCondition n ℂ) : MatrixMvPolynomialCondition n ℂ :=
   let v := ((-2 : ℝ) • reLm : ℂ →ₗ[ℝ] ℝ) ∘ (ad D.L ℂ (m₀ D y) *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ ξ)
-  matrixMvPolynomial_3 D y v (BinaryPolynomialImpl D ℂ *ᵥ ξ - (2 : ℂ)⁻¹ • ad D.L ℂ (comapIdentity v) *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ ξ)
+  matrixMvPolynomial_3 D y v (weightTwoProjector D ℂ *ᵥ ξ - (2 : ℂ)⁻¹ • ad D.L ℂ (comapIdentity v) *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ ξ)
 theorem analyticAtGtLift {f : MatrixMvPolynomialCondition n ℂ → MatrixMvPolynomialCondition n ℝ} (h : AnalyticAt ℝ f ξ) : AnalyticAt ℝ (fun x => lift D (f x) x) ξ := by
   have a : AnalyticAt ℝ (fun x => m₀ D (f x)) ξ := (analyticAtGt_56 _ (analyticAtInProof_13 (ofRealAmToLinearMap n) h)).fun_sub analyticAt_const
   have b := analyticAtGt_8 (colIdentityMemValuationSubring D ℂ) (analyticAt_id (z := ξ))

@@ -7,7 +7,7 @@ public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.PowLeSqrt
 public import P.GaloisReductionEstimates.LocalResidueTowers.PolynomialIdentity
 public import P.FrobeniusLocalAnalysis.IteratedBoxSums.LogPos
 public import P.GaloisReductionEstimates.LiftingModels.HuMove
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 public import P.GaloisReductionEstimates.EquivariantFamilies.YIdentity
 
@@ -31,8 +31,8 @@ theorem lamSubmoduleInd (F : E.LocalLogConditionRLeTopLeData) : IsUniformLocal f
       ((i : Fin (F.S.r + 1 - F.S.r)) → expIdentity E.w.D (F.S.N (F.S.r + (i : ℕ)))) × (Fin F.S.r → expIdentity E.w.D F.S.ForAllDataFrameCondition) ≃
       ((j : Fin F.S.r) → expIdentity E.w.D (F.S.N j) × expIdentity E.w.D F.S.ForAllDataFrameCondition) ×
         ((i : Fin (F.S.r + 1 - F.S.r)) → expIdentity E.w.D (F.S.N (F.S.r + (i : ℕ)))) :=
-    { toFun := fun p => (fun j => (p.1 j - LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (p.2.2 j), p.2.2 j), p.2.1)
-      invFun := fun q => (fun j => (q.1 j).1 + LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (q.1 j).2, q.2,
+    { toFun := fun p => (fun j => (p.1 j - ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (p.2.2 j), p.2.2 j), p.2.1)
+      invFun := fun q => (fun j => (q.1 j).1 + ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (q.1 j).2, q.2,
         fun j => (q.1 j).2)
       left_inv := fun p => by
         obtain ⟨a, b, c⟩ := p
@@ -118,7 +118,7 @@ theorem spanUnivIdentity_15 (F : E.LocalLogConditionRLeTopLeData) (hr : F.S.r �
   have cardInProof_126 := Ext.isClosedMatrixCondition E.w.toExt
   have hMatrixConditionIdentity_3 : SmulBoxSpanDisjointUnionRightData {x : E.w.W.M.F | IsPolarToInvariants x} := ⟨by
       have h0 := matrixCondition (W := E.w.W)
-        (Loc.rootSharpMordellConjecture (hLU ⟨0, Nat.pos_of_ne_zero hr⟩) (Z' := fun _ : MixedSampleSpace => ()) (fun _ _ _ => rfl))
+        (Loc.of_isDeterminedBy (hLU ⟨0, Nat.pos_of_ne_zero hr⟩) (Z' := fun _ : MixedSampleSpace => ()) (fun _ _ _ => rfl))
       rwa [valueEqZero_20] at h0, fun c x hx => cardInProof_126.2.2 c x hx, fun x hx y hy => cardInProof_126.2.1 x y hx hy⟩
   have hLamIdentity_31 : ∀ j : Fin F.S.r, lamInProof E.w E.sc E.matrixInProof_11 E.B F.m' (F.e j) := fun j =>
     ⟨le_trans F.hOneLeM F.natAbsLeSubgroup, F.hLe_17, E.g, E.logBound, E.hMulLeB, REqIsGaloisTheory.REqIsGaloisTheory_3.subringInProof_47 F j⟩
@@ -132,7 +132,7 @@ theorem spanUnivIdentity_15 (F : E.LocalLogConditionRLeTopLeData) (hr : F.S.r �
   have hNBound_6 : IsPolarToInvariants (E.A⁻¹ • spanUniv_18 F) :=
     hMatrixConditionIdentity_3.smul _ _ (hMatrixConditionIdentity_3.spanInProof fun j _ => hMatrixConditionIdentity_3.smul _ _ (matrixCondition (hLU j)))
   refine ⟨hBN.eNNRealLeBall, hxNImpl.eNNRealLeBall, hNBound_6.eNNRealLeBall, ?_⟩
-  have hgr : ∀ i : Fin F.S.r, ∃ u' : E.w.W.M.F, QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (sizeZMod F i) ∧ QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData u' ∧
+  have hgr : ∀ i : Fin F.S.r, ∃ u' : E.w.W.M.F, GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (sizeZMod F i) ∧ GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData u' ∧
       L2Filtration.IsOpposite (sizeZMod F i) u' ∧ L2Filtration.PairingsCancelOnSteps (sizeZMod F i) u' (iNotMem_2 F) ∧
       ∀ j ∈ Finset.univ, L2Filtration.PairingsCancelOnSteps (sizeZMod F i) u' (sizeZMod F j) := by
     intro i
@@ -142,7 +142,7 @@ theorem spanUnivIdentity_15 (F : E.LocalLogConditionRLeTopLeData) (hr : F.S.r �
     have hK : SmulBoxSpanDisjointUnionRightData {y : E.w.W.M.F | L2Filtration.PairingsCancelOnSteps (sizeZMod F i) u' y} :=
       ⟨hkN 0 hMatrixConditionIdentity_3.zero hToNNReal_10.zero, fun c x hx => ihInProof_2.smulStep hx c,
         fun x hx y hy => ihInProof_2.stepInProof hx hy⟩
-    refine ⟨u', QuantitativeImpl.QuantitativeCondition.smul (QuantitativeImpl.setoidKer_2 (hLU i)) _, hu', ihInProof_2, ?_, fun j _ => ?_⟩
+    refine ⟨u', GaloisPrimeEstimates.QuantitativeCondition.smul (GaloisPrimeEstimates.setoidKer_2 (hLU i)) _, hu', ihInProof_2, ?_, fun j _ => ?_⟩
     · refine hK.box _ (hK.spanInProof fun j _ => ?_) _ (hK.smul _ _ (hK.spanInProof fun j _ => ?_))
       · by_cases hj : j = i
         · subst hj; exact hRingHomIdentity_3 _ (injectiveAlgebraMap_26 j)
@@ -160,7 +160,7 @@ theorem spanUnivIdentity_15 (F : E.LocalLogConditionRLeTopLeData) (hr : F.S.r �
 
 end UnivNonemptyIffToNNRealPosTheory
 
-theorem localResolutionDataLeSpanUniv_4 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataLeSpanUniv_4 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       E.S.b F.B (E.S.isUnitIffEval (REqIsGaloisTheory_2.spanUniv_9 F ⊞₂ REqIsGaloisTheory_2.spanUniv_12 F)) + conePairing F.B (REqIsGaloisTheory_2.spanUniv_18 F) -
           E.g.β * (E.Z ^ k)⁻¹ ≤

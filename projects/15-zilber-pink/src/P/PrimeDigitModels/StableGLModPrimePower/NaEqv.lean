@@ -135,7 +135,7 @@ theorem subfieldInProof_3.lift (hΦ : subfieldInProof_3 O u Φ) {a a' : ℝ → 
         (((cf _).smul _ _ (submoduleMatrix_3 lamSubmodule.1)).mono (submoduleInjective_2 _ _)) _ (hu.fix.mono (submoduleInjective _ _)))
       submoduleZMod_19.1
     have e := monoSubsetUnionRightEq τ pl (aevalIdentity_4 η l)
-    rw [fixed, lamSubmoduleIdentity lamSubmodule i₂.symm hu.fix (vojtaConjectureEqArithmetic h ▸ le_add_self), vojtaConjectureEqArithmetic h,
+    rw [fixed, lamSubmoduleIdentity lamSubmodule i₂.symm hu.fix (card_mul_eq_hiEndNNReal_add h ▸ le_add_self), card_mul_eq_hiEndNNReal_add h,
       add_tsub_cancel_right, hΦ.cut (hΦ.aevalEqU h hG), sp, ← hEqv_8, isometrySmulLipschitzWithEq, isometrySmulLipschitzWithEq, smul_comm, smul_comm τ,
       locIdentity τ lamSubmodule.1, eqv τ _ u₀,
       hDLeG τ _ u₁, t₀, t₁, t₂, boxMidIdentityEq, boxMidIdentityEq (_ • entropyFiltration W _)] at e

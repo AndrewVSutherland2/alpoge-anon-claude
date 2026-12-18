@@ -9,16 +9,16 @@ noncomputable section
 namespace MixedSiegelBounds.G
 open SiegelModularVarieties SiegelModularVarieties.N SiegelOptimalBounds SiegelOptimalBounds.G Matrix
 
-theorem addLeM_5 {k g M : ℕ} (h : subringInProof k g M) : ContainsSpecialLinearImpl (g + 65536) ∧ (∀ a, 0 < a → a ≤ E k (g + 65536) → a ∣ M) ∧
+theorem addLeM_5 {k g M : ℕ} (h : subringInProof k g M) : IsLarge (g + 65536) ∧ (∀ a, 0 < a → a ≤ E k (g + 65536) → a ∣ M) ∧
     E k (g + 65536) ≤ M :=
   ⟨Nat.le_add_left _ _, fun _ h0 l => (Nat.dvd_factorial h0 l).trans h.2,
     (Nat.self_le_factorial _).trans (Nat.le_of_dvd h.1 h.2)⟩
 
-theorem valuationCondition_63 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (coreInProof_16 : SequenceOfBlowupsCondition.LieSubalgebraSubmoduleCondition) (t3Impl : SequenceOfBlowupsCondition.SpanBoundArithmeticActionCondition) (conn : SequenceOfBlowupsCondition.ClosureIsPreconnectedCondition) (powBoundInProof_184 : SequenceOfBlowupsCondition.SubmoduleSubmonoidMatrixCondition_9)
-    (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {g M R : ℕ} (hM : 0 < M) (hR : ContainsSpecialLinearImpl R) (hg : g ≤ R) (natDegreeBound : ∀ a, 0 < a → a ≤ E 4 R → a ∣ M)
+theorem valuationCondition_63 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (coreInProof_16 : SequenceOfBlowupsCondition.LieSubalgebraSubmoduleCondition) (t3Impl : SequenceOfBlowupsCondition.SpanBoundArithmeticActionCondition) (conn : SequenceOfBlowupsCondition.ClosureIsPreconnectedCondition) (powBoundInProof_184 : SequenceOfBlowupsCondition.SubmoduleSubmonoidMatrixCondition_9)
+    (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {g M R : ℕ} (hM : 0 < M) (hR : IsLarge R) (hg : g ≤ R) (natDegreeBound : ∀ a, 0 < a → a ≤ E 4 R → a ∣ M)
     (varsX_2 : E 4 R ≤ M) : SiegelOptimalBounds.ValuationCondition g M (E 20 M) := by
   obtain ⟨hred, hbase, hconj, heightLeFinrank, hrel⟩ := nontrivialTensorProduct
-  have bM : ContainsSpecialLinearImpl M := (hR.E 4).mono varsX_2
+  have bM : IsLarge M := (hR.E 4).mono varsX_2
   have intermediateFieldInProof_7 : g ≤ M := (cardLeMinpoly 4 hg).trans varsX_2
   have tendstoGtAtTop := polynomialIdentityPos g
   have r1 := mulBoundInProof_14 hR hg
@@ -72,11 +72,11 @@ theorem valuationCondition_63 (l1 : coefficientNormImpl) (l2Impl : TendstoFilter
 
 def SubringValuationConditionCondition_2 : Prop := ∀ g M, subringInProof 5 g M → SiegelOptimalBounds.ValuationCondition g M (E 20 M)
 
-theorem valuationCondition_54 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (coreInProof_16 : SequenceOfBlowupsCondition.LieSubalgebraSubmoduleCondition) (t3Impl : SequenceOfBlowupsCondition.SpanBoundArithmeticActionCondition) (conn : SequenceOfBlowupsCondition.ClosureIsPreconnectedCondition) (powBoundInProof_184 : SequenceOfBlowupsCondition.SubmoduleSubmonoidMatrixCondition_9)
+theorem valuationCondition_54 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (coreInProof_16 : SequenceOfBlowupsCondition.LieSubalgebraSubmoduleCondition) (t3Impl : SequenceOfBlowupsCondition.SpanBoundArithmeticActionCondition) (conn : SequenceOfBlowupsCondition.ClosureIsPreconnectedCondition) (powBoundInProof_184 : SequenceOfBlowupsCondition.SubmoduleSubmonoidMatrixCondition_9)
     (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {g M : ℕ} (h : subringInProof 4 g M) : SiegelOptimalBounds.ValuationCondition g M (E 20 M) :=
   valuationCondition_63 l1 l2Impl j2Impl coreInProof_16 t3Impl conn powBoundInProof_184 p1 h.1 (subringInProof.factorialBound g) (Nat.le_add_right _ _) (fun _ => h.aDvdM) h.le
 
-theorem valuationConditionConn (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (coreInProof_16 : SequenceOfBlowupsCondition.LieSubalgebraSubmoduleCondition) (t3Impl : SequenceOfBlowupsCondition.SpanBoundArithmeticActionCondition) (conn : SequenceOfBlowupsCondition.ClosureIsPreconnectedCondition) (powBoundInProof_184 : SequenceOfBlowupsCondition.SubmoduleSubmonoidMatrixCondition_9)
+theorem valuationConditionConn (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (coreInProof_16 : SequenceOfBlowupsCondition.LieSubalgebraSubmoduleCondition) (t3Impl : SequenceOfBlowupsCondition.SpanBoundArithmeticActionCondition) (conn : SequenceOfBlowupsCondition.ClosureIsPreconnectedCondition) (powBoundInProof_184 : SequenceOfBlowupsCondition.SubmoduleSubmonoidMatrixCondition_9)
     (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) : SubringValuationConditionCondition_2 := fun _ _ h => valuationCondition_54 l1 l2Impl j2Impl coreInProof_16 t3Impl conn powBoundInProof_184 p1 (h.mono (by norm_num) le_rfl)
 
 theorem wittVectorIdentity_23 {g M : ℕ} (τ : Pt g) (c : toLexInProof g M) (z : Fin g → ℂ) :
@@ -93,7 +93,7 @@ theorem wittVectorIdentity_23 {g M : ℕ} (τ : Pt g) (c : toLexInProof g M) (z 
   rw [hu, ha, hb, OptimalSubvarieties.B.coeffIdentityWittVector, neg_dotProduct]
   congr 1; ring
 
-open SiegelModularVarieties.SchemeSettingImpl Arithmetic.AbelianHeights MvPolynomial in
+open SiegelModularVarieties.ThetaCharacteristicMaps Arithmetic.AbelianHeights MvPolynomial in
 theorem aevalEqZero_176 {g M : ℕ} (hM : 0 < M) (hd : dualRel g ∣ M) (f : Option (SequenceOfBlowupsCondition.matrixInProof_34 g) → toLexInProof g M) (c : Fin (g + 2) → toLexInProof g M) :
     ∃ P : MvPolynomial (Option (SequenceOfBlowupsCondition.matrixInProof_34 g) ⊕ Fin (g + 2)) ℤ, P ≠ 0 ∧ IntegralClosureBounds.submoduleInProof_10 P (rel g M) (2 ^ rel g M) ∧
       ∀ τ ∈ pNeEval g, ∀ (z : Fin g → ℂ) (s s' : ℂ),
@@ -111,12 +111,12 @@ theorem aevalEqZero_176 {g M : ℕ} (hM : 0 < M) (hd : dualRel g ∣ M) (f : Opt
   · have := subringIdentityNeZero (c j)
     simp only [Sum.elim_inr, wittVectorIdentity_23, OptimalSubvarieties.B.wittVectorEqSubringIdentity]; field_simp
 
-theorem expBound_110 {R g D : ℕ} (hR : ContainsSpecialLinearImpl R) (hg : g ≤ R) (hD : D ≤ R) : HMFractAddFloorTheory.expInProof_95 g D ≤ E 1 R ∧ HMFractAddFloorTheory.expInProof_88 g D ≤ E 1 R := by
+theorem expBound_110 {R g D : ℕ} (hR : IsLarge R) (hg : g ≤ R) (hD : D ≤ R) : HMFractAddFloorTheory.expInProof_95 g D ≤ E 1 R ∧ HMFractAddFloorTheory.expInProof_88 g D ≤ E 1 R := by
   unfold HMFractAddFloorTheory.expInProof_95 HMFractAddFloorTheory.expInProof_88
   refine ⟨integralBoundEqMin hR ?_, integralBoundEqMin hR ?_⟩
   all_goals repeat' first | exact Le.subInProof_2 (by with_reducible assumption) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial | apply Le.max | apply Le.intermediateFieldGt | apply lamDivLeSelf) | exact Le.ackBound
 
-theorem leAddRightValuationCondition (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (coreInProof_16 : SequenceOfBlowupsCondition.LieSubalgebraSubmoduleCondition) (t3Impl : SequenceOfBlowupsCondition.SpanBoundArithmeticActionCondition) (conn : SequenceOfBlowupsCondition.ClosureIsPreconnectedCondition) (powBoundInProof_184 : SequenceOfBlowupsCondition.SubmoduleSubmonoidMatrixCondition_9)
+theorem leAddRightValuationCondition (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (coreInProof_16 : SequenceOfBlowupsCondition.LieSubalgebraSubmoduleCondition) (t3Impl : SequenceOfBlowupsCondition.SpanBoundArithmeticActionCondition) (conn : SequenceOfBlowupsCondition.ClosureIsPreconnectedCondition) (powBoundInProof_184 : SequenceOfBlowupsCondition.SubmoduleSubmonoidMatrixCondition_9)
     (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) (hq : ∀ g M, 0 < M → ∀ T, T ∈ univFilter_2 g M ↔ GaloisOrbitLemmas.CardSubalgebraCondition T) (evalMemMul : ValuationConditionSubringCondition_2) (eqn : ValuationConditionSubringCondition) (ht : SubringValuationConditionCondition) : SubringSubCondition_2 := by
   intro g M h
   obtain ⟨hR, natDegreeBound, hCardIdentity_13⟩ := addLeM_5 h
@@ -124,7 +124,7 @@ theorem leAddRightValuationCondition (l1 : coefficientNormImpl) (l2Impl : Tendst
   have hM := h.1
   generalize g + 65536 = R at hR natDegreeBound hCardIdentity_13 hg
   have valuationLtOne := valuationCondition_63 l1 l2Impl j2Impl coreInProof_16 t3Impl conn powBoundInProof_184 p1 hM hR hg (fun a h0 l => natDegreeBound a h0 (up l)) ((up le_rfl).trans hCardIdentity_13)
-  have bM : ContainsSpecialLinearImpl M := (hR.E 6).mono hCardIdentity_13
+  have bM : IsLarge M := (hR.E 6).mono hCardIdentity_13
   have intermediateFieldInProof_7 : g ≤ M := (cardLeMinpoly 6 hg).trans hCardIdentity_13
   obtain ⟨e1, -⟩ := evalMemMul g M _ valuationLtOne
   have lv : GaloisOrbitLemmas.subringInProof g M := ⟨dvd_trans ⟨4, rfl⟩ valuationLtOne.dvd, ⟨_, valuationLtOne.maxIdentity, hq g M hM⟩, valuationLtOne.overSpec, _, e1⟩

@@ -70,9 +70,9 @@ theorem hprimHsize : ArithmeticAbelianHeightsCondition_170 := by
     (totalDegree_le_of_dvd_of_isDomain ⟨a, by rw [hDa, mul_comm]⟩ hD0).trans hNatDegreeIdentity_6
   have hTotalDegreeIdentity_18 : β'.totalDegree ≤ s :=
     (totalDegree_le_of_dvd_of_isDomain ⟨δ, by rw [hDb, mul_comm]⟩ hD0).trans hNatDegreeIdentity_6
-  set X' := V.dependent.erase P.towerImpl with hX'
+  set X' := V.dependent.erase P.primitive with hX'
   set num : ι → MvPolynomial ι K := fun x => map (Int.castRingHom K) (P.aevalDistinct_3 x) with hnum
-  have hNumEqTower : ∀ x ∈ X', ∀ v ∈ (num x).vars, v ∉ V.dependent ∨ v = P.towerImpl := fun x hx v hvImpl =>
+  have hNumEqTower : ∀ x ∈ X', ∀ v ∈ (num x).vars, v ∉ V.dependent ∨ v = P.primitive := fun x hx v hvImpl =>
     P.dependentTower x (Finset.mem_of_mem_erase hx) (Finset.ne_of_mem_erase hx) v (vars_map _ _ hvImpl)
   have hVarsMap : ∀ x (hx : x ∈ X'),
       map (Int.castRingHom K) (V.eqn ⟨x, Finset.mem_of_mem_erase hx⟩) = δ * X x - num x := by
@@ -100,30 +100,30 @@ theorem hprimHsize : ArithmeticAbelianHeightsCondition_170 := by
   obtain ⟨q₁, e, hVarsMap_3, hTotalDegreeIdentity_6, hVarsMap_2, hPowIdentity_67⟩ :=
     hgateInProof ι K X' δ num s hOneLeMul_7 hNumEqBy_2 hTotalDegreeIdentity_12 hNumEqBy_3 (D * f)
   set R₀ := map (Int.castRingHom K) P.remainder with hR₀
-  have hGeq : map (Int.castRingHom K) (V.eqn ⟨P.towerImpl, P.zMembership_3⟩) =
-      a * X P.towerImpl ^ P.degree + R₀ := by
+  have hGeq : map (Int.castRingHom K) (V.eqn ⟨P.primitive, P.zMembership_3⟩) =
+      a * X P.primitive ^ P.degree + R₀ := by
     rw [P.hEqnEqLeading]
     simp [ha, hR₀]
-  have hRenameIdentity : (a * X P.towerImpl ^ P.degree + R₀).totalDegree ≤ s :=
+  have hRenameIdentity : (a * X P.primitive ^ P.degree + R₀).totalDegree ≤ s :=
     hGeq ▸ (totalDegreeBound_6 _ _).trans (hConeMemRange _).1
-  have hav : ∀ v ∈ a.vars, v ≠ P.towerImpl := fun v hvImpl hvt =>
+  have hav : ∀ v ∈ a.vars, v ≠ P.primitive := fun v hvImpl hvt =>
     P.hVNotMemDependent v (vars_map _ _ hvImpl) (hvt ▸ P.zMembership_3)
   obtain ⟨Q, r, negYInProof, hReflectEqNatDegreeReflectLe, hDegreeEqWithBot, -, -, varsMap⟩ :=
-    hprimHsize_2 ι K P.towerImpl a R₀ P.degree s (degreeOfLtD _ P.degree_pos P.hRemainderLtDegree)
+    hprimHsize_2 ι K P.primitive a R₀ P.degree s (degreeOfLtD _ P.degree_pos P.hRemainderLtDegree)
       hav hSubmoduleIdentity_13 hRenameIdentity q₁
   have hr0 : r = 0 := by
     refine naturalInProof_68 ι V P K r ?_ hReflectEqNatDegreeReflectLe (by rw [hD]; exact hD0) ?_
     · intro v hvImpl
       rcases varsMap v hvImpl with hvImpl | hvImpl
       · by_cases hValuationPolynomial : v ∈ V.dependent
-        · by_cases hvt : v = P.towerImpl
+        · by_cases hvt : v = P.primitive
           · exact Or.inr hvt
           · exact absurd (Finset.mem_erase.mpr ⟨hvt, hValuationPolynomial⟩) (hVarsMap_3 v hvImpl)
         · exact Or.inl hValuationPolynomial
       · rw [← hGeq] at hvImpl
         exact P.hVarsEqTower v (vars_map _ _ hvImpl)
     · intro S _ _ x hx
-      have hEvalNeZero : aeval x (a * X P.towerImpl ^ P.degree + R₀) = 0 := by
+      have hEvalNeZero : aeval x (a * X P.primitive ^ P.degree + R₀) = 0 := by
         rw [← hGeq, aevalIdentity_69]
         exact hx _
       have hsum : aeval x (∑ z ∈ X', e z * (δ * X z - num z)) = 0 := by
@@ -139,7 +139,7 @@ theorem hprimHsize : ArithmeticAbelianHeightsCondition_170 := by
         ring
       have hAevalIdentity_94 : aeval x q₁ = 0 := by
         rw [hq₁, map_sub, map_mul, hq, hsum, mul_zero, sub_zero]
-      have hr : r = a ^ (q₁.totalDegree + 1) * q₁ - Q * (a * X P.towerImpl ^ P.degree + R₀) := by
+      have hr : r = a ^ (q₁.totalDegree + 1) * q₁ - Q * (a * X P.primitive ^ P.degree + R₀) := by
         rw [negYInProof]
         ring
       rw [hr, map_sub, map_mul, map_mul, hAevalIdentity_94, hEvalNeZero, mul_zero, mul_zero, sub_zero]
@@ -154,7 +154,7 @@ theorem hprimHsize : ArithmeticAbelianHeightsCondition_170 := by
   set k := N - (eeImpl + m + 1) with hk
   have hkN : k + (eeImpl + m + 1) = N := Nat.sub_add_cancel hbound
   let c : V.dependent → MvPolynomial ι K := fun i =>
-    if (i : ι) = P.towerImpl then D ^ k * α' ^ eeImpl * β' ^ m * Q
+    if (i : ι) = P.primitive then D ^ k * α' ^ eeImpl * β' ^ m * Q
     else D ^ k * α' ^ eeImpl * β' ^ m * a ^ eeImpl * e i
   refine ⟨c, ?_, ?_⟩
   · intro i
@@ -185,7 +185,7 @@ theorem hprimHsize : ArithmeticAbelianHeightsCondition_170 := by
       rw [← Finset.sum_coe_sort V.dependent F]
       refine Finset.sum_congr rfl fun i _ => ?_
       simp only [F, i.2, ↓reduceDIte]
-    have hFtImpl : F P.towerImpl = D ^ k * α' ^ eeImpl * β' ^ m * Q * (a * X P.towerImpl ^ P.degree + R₀) := by
+    have hFtImpl : F P.primitive = D ^ k * α' ^ eeImpl * β' ^ m * Q * (a * X P.primitive ^ P.degree + R₀) := by
       simp only [F, P.zMembership_3, ↓reduceDIte, c, ↓reduceIte, hGeq]
     have hstalk : ∀ z ∈ X', F z = D ^ k * α' ^ eeImpl * β' ^ m * a ^ eeImpl * (e z * (δ * X z - num z)) := by
       intro z hz
@@ -196,7 +196,7 @@ theorem hprimHsize : ArithmeticAbelianHeightsCondition_170 := by
       ← Finset.mul_sum, ← hPowIdentity_67]
     have hDe : D ^ eeImpl = a ^ eeImpl * α' ^ eeImpl := by rw [hDa, mul_pow]
     have hMaxBound_2 : D ^ m = δ ^ m * β' ^ m := by rw [hDb, mul_pow]
-    have hPowEqTower : a ^ eeImpl * q₁ = Q * (a * X P.towerImpl ^ P.degree + R₀) := by
+    have hPowEqTower : a ^ eeImpl * q₁ = Q * (a * X P.primitive ^ P.degree + R₀) := by
       rw [hee, negYInProof, hr0, add_zero]
     rw [← hkN, pow_add, pow_add, pow_add, pow_one, hDe, hMaxBound_2]
     linear_combination (D ^ k * α' ^ eeImpl * β' ^ m) * hPowEqTower

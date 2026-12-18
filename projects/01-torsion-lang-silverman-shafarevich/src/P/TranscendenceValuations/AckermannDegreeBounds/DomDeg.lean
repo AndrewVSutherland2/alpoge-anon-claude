@@ -26,7 +26,7 @@ def submoduleResidueField (j : ℕ) : subalgebraInProof_9 N := fun a b => ∀ t 
 def subringInProof_13 (j n : ℕ) : subalgebraInProof_9 N := fun a b => (∃ a₀ b₀, w.Dg a₀ b₀ ∧ a = fixedFieldMemIcc w.f 0 a₀ j) ∧ SubringLamCondition w.f' j n b ∧
   computableGt_8 (fixedFieldMemIcc w.f' j b n) ≤ w.U + w.U ∧ ∀ i < n, w.submoduleResidueField cc ε (j + i) (fixedFieldMemIcc w.f j a i) (fixedFieldMemIcc w.f' j b i)
 def DenArithmeticActionCondition : Prop := ∀ j < L, ∀ a₀ b₀, w.Dg a₀ b₀ → ∀ y y', den (w.f' j) y ≠ 0 → den (w.f' j) y' ≠ 0 →
-  arithmeticActionImpl (w.f' j) y = arithmeticActionImpl (w.f' j) y' → w.submoduleResidueField cc ε j (fixedFieldMemIcc w.f 0 a₀ j) y → w.submoduleResidueField cc ε j (fixedFieldMemIcc w.f 0 a₀ j) y' → y = y'
+  affineChartMap (w.f' j) y = affineChartMap (w.f' j) y' → w.submoduleResidueField cc ε j (fixedFieldMemIcc w.f 0 a₀ j) y → w.submoduleResidueField cc ε j (fixedFieldMemIcc w.f 0 a₀ j) y' → y = y'
 structure BsImpl [Fintype I] (e : ℕ) : Prop where
   s : mvPowerSeries_3 w.f L W w.U
   s' : mvPowerSeries_3 w.f' L W w.U
@@ -93,12 +93,12 @@ theorem subringInProof_13.le (s : mvPowerSeries_3 w.f' L W w.U) (h : w.subringIn
 theorem valuationBoundIdentity_39 (w : AddMonoidAlgebraCondition N L W c₀ p₀) (k : j + n ≤ L) : (valuationBound_10 w.f' j n).d = (valuationBound_10 w.f j n).d :=
   valuationBoundIdentity_34 fun i _ => (w.deg _ (by omega)).2.2.1
 end AddMonoidAlgebraCondition
-theorem addIdentity_752 {f : ℕ → FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N} {j n : ℕ} {b b' : Fin N → AlgebraicClosureCarrier} (e : arithmeticActionImpl (f j) b = arithmeticActionImpl (f j) b')
+theorem addIdentity_752 {f : ℕ → FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N} {j n : ℕ} {b b' : Fin N → AlgebraicClosureCarrier} (e : affineChartMap (f j) b = affineChartMap (f j) b')
     (d : den (f j) b' ≠ 0) (o : SubringLamCondition f j (n + 1) b) : SubringLamCondition f j (n + 1) b' ∧ fixedFieldMemIcc f j b' (n + 1) = fixedFieldMemIcc f j b (n + 1) := by
   have k : ∀ t, fixedFieldMemIcc f j b' (t + 1) = fixedFieldMemIcc f j b (t + 1) := fun t => by
     induction t with
     | zero => exact e.symm
-    | succ t ih => exact congrArg (arithmeticActionImpl _) ih
+    | succ t ih => exact congrArg (affineChartMap _) ih
   refine ⟨fun i hi => ?_, k n⟩
   cases i with
   | zero => exact d

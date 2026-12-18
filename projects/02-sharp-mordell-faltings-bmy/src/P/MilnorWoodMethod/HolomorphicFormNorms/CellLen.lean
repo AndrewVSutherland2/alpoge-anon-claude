@@ -5,8 +5,8 @@ noncomputable section
 
 namespace Arithmetic.MilnorWood.MarkedCurves.SubmoduleMvPolynomialCondition_3
 
-open GenusImpl.MetricBallCondition
-open GenusImpl.MetricBallCondition Set Cone GenusImpl
+open PointedCurveNormalForms.MetricBallCondition
+open PointedCurveNormalForms.MetricBallCondition Set Cone PointedCurveNormalForms
 open scoped LaurentSeries
 
 open Filter Topology Metric
@@ -21,8 +21,8 @@ theorem evalIdentityIdentity_4 (M : CellData R g n) (ρ : R →+* R') : (M.map �
   funext p
   cases p <;> rfl
 
-theorem isForm_2 {S₀ : Finset ℕ} {C : MvPolynomialPolynomialConstBallData R g} (hC : C.IsFormImpl S₀) (ρ : R →+* R')
-    (hV : (C.map ρ).IsAdmissibleImpl) : (C.map ρ).IsFormImpl S₀ := by
+theorem isForm_2 {S₀ : Finset ℕ} {C : MvPolynomialPolynomialConstBallData R g} (hC : C.IsNormalForm S₀) (ρ : R →+* R')
+    (hV : (C.map ρ).IsAdmissibleImpl) : (C.map ρ).IsNormalForm S₀ := by
   refine ⟨hV, ?_, ⟨?_, ?_⟩, hC.2.2.2⟩
   · intro j w hw
     show ρ (C.c j w) = 0
@@ -208,7 +208,7 @@ theorem cellLen : ArithmeticGenusCondition_2 := by
   have hAckBoundIdentity_4 := submoduleFrame_2 g n G.K G.K (Fin r) hOneBound_28 ((M.map ackBound_4).map mvPowerSeriesConstantCoeff_5) hg (isUnitSmall g) hcomapImpl
   have hV' : (M.map ρ').IsAdmissibleImpl := hAckBoundIdentity_4.1
   have toBlocksInProof_2 : (M.map ρ').CellDataCondition fun a => (⟨C' a, p a⟩ : CellData G.K g n).map hOneBound_28 := hAckBoundIdentity_4.2.2 _ hp
-  have monicInProof_34 : (M.map ρ').IsFormImpl S₀ := ⟨isForm_2 hM.1 ρ' hV'.1, hV'⟩
+  have monicInProof_34 : (M.map ρ').IsNormalForm S₀ := ⟨isForm_2 hM.1 ρ' hV'.1, hV'⟩
   have hx : (M.map ρ').evalIdentity_2 ∘ co = ρ' ∘ (M.evalIdentity_2 ∘ co) := by
     rw [evalIdentityIdentity_4]; rfl
   obtain ⟨hEvalGtElim, hNeInProof, hAintInProof⟩ := hR G.K ρ'

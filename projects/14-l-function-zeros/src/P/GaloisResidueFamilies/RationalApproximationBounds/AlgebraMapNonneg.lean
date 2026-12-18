@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.NestShrinkNestData
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NestShrinkNestData
 
 namespace NumberFieldLogHeightCondition
 
@@ -191,4 +191,4 @@ theorem algebraMapNonneg_3 {d algebraMapInProof N T G e Λ G' e' : ℝ} (hd1Impl
   obtain ⟨hA0Impl, hA, hValueNonneg_94, hH₁, hValueNonneg_172, hM₂, hValueNonneg_116, hH₂⟩ := NumberFieldLogHeightCondition.rootInProof hd1Impl hdc hN hT hOneBound_40 h1a h1b h2aImpl h2b
   exact ⟨hValueNonneg_94, NumberFieldLogHeightCondition.borelSecond hd1Impl hdc hN hT hIndepGt he he1 hΛ hOneBound_40 hG hA0Impl hA hValueNonneg_94 hH₁ hValueNonneg_172 hM₂ hValueNonneg_116 hH₂⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.NestShrinkNestData
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NestShrinkNestData

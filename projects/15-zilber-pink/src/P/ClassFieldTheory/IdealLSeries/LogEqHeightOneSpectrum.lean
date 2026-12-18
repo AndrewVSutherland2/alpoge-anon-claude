@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -98,4 +98,4 @@ theorem logEqHeightOneSpectrum (I : Ideal (𝓞 K)) (hI : I ≠ ⊥) :
 
 end InfinitePlaceIsDedekindDomainTheory
 
-end DeductionImpl
+end ClassFieldTheory

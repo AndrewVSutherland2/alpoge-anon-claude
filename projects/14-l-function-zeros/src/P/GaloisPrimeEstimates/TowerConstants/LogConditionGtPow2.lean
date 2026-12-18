@@ -15,7 +15,7 @@ open ZeroFreeHalfPlane.DepTauCardDepData
 
 namespace MGeThinTheory
 
-theorem pairwiseGtDisjoint_2 {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) {n' : ℕ} (hn : t.n ≤ n') :
+theorem pairwiseGtDisjoint_2 {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) {n' : ℕ} (hn : t.n ≤ n') :
     ∃ p : ℕ → ℝ, Monotone p ∧ (∀ d, g.β ≤ p d) ∧ (∀ d, p d ≤ g.expInProof_8 L) ∧
       t.rangeCardBound L = ∑ d ∈ Finset.range n', elimEqMatrix (d + 1) (Set.Ioc (p d) (p (d + 1))) := by
   by_cases hL : L ≤ g.K
@@ -28,7 +28,7 @@ theorem pairwiseGtDisjoint_2 {g : TendstoFinsetSumCondition} {L : ℕ} (t : Towe
   · push_neg at hL
     have h0 : t.finiteTypeEqSpec 0 = 0 := by rw [← t.flat g.K hL]; exact t.zero g.K le_rfl
     have hzeroImpl : ∀ i, t.finiteTypeEqSpec i = 0 := fun i => Nat.le_zero.mp (h0 ▸ t.anti (Nat.zero_le i))
-    let t0 : TowerConstantsImpl g 0 :=
+    let t0 : AntitoneWindowProfile g 0 :=
       ⟨fun _ => 0, fun _ _ _ => le_rfl, fun i hi => absurd hi (Nat.not_lt_zero i), fun _ _ => rfl⟩
     obtain ⟨p, hmono, hβ, hi, -, hsum⟩ :=
       t0.monotoneEqExp (n' := n') (Nat.zero_le _) (Nat.zero_le _)
@@ -41,13 +41,13 @@ theorem pairwiseGtDisjoint_2 {g : TendstoFinsetSumCondition} {L : ℕ} (t : Towe
       exact le_mul_of_one_le_right g.hValuePos.le (Real.one_le_exp (mul_nonneg (Nat.cast_nonneg L) g.hValuePos_2.le))
     · rw [← hsum]
       funext m μ
-      simp [TowerConstantsImpl.rangeCardBound, TowerConstantsImpl.cardBound_2, hzeroImpl]
+      simp [AntitoneWindowProfile.rangeCardBound, AntitoneWindowProfile.cardBound_2, hzeroImpl]
 
 end MGeThinTheory
 
 open MGeThinTheory in
 theorem logConditionGtPow (hW : NeZeroLogCondition) : ∃ κ : ℕ, 10 ≤ κ ∧
-    ∀ (w : PairMemDomUpperData) (ω : TotalDegreeRegularCondition) (g : TendstoFinsetSumCondition) (L m h k Y q : ℕ) [NeZero q] (ℓ S G wd : ℝ) (t : TowerConstantsImpl g L),
+    ∀ (w : PairMemDomUpperData) (ω : TotalDegreeRegularCondition) (g : TendstoFinsetSumCondition) (L m h k Y q : ℕ) [NeZero q] (ℓ S G wd : ℝ) (t : AntitoneWindowProfile g L),
       MGeLogTopLeData κ ω g L m h k Y ℓ S G wd → t.n ≤ 2 * m → LogCondition κ ω m ℓ S wd (2 * m) q →
       w.SrcCompatAevalIffTgtData ω S (2 * m) (fun (_ : Nat.Primes) (_ : Unit) => t.rangeCardBound L) (fun _ => q) (m * wd)
         ((m : ℝ) ^ 38)⁻¹ := by

@@ -197,7 +197,7 @@ theorem lieSubalgebraLeCard (X : ℕ) :
     simp only [Fintype.card_prod, Fintype.card_fun, Fintype.card_fin]
     ring
 
-theorem logHeightBound (R X n : ℕ) (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (hn : n ≤ R) : (2 * X + 1) ^ (n * n * (n * n + 1)) ≤ finrankEqSubmodule 1 R X := by
+theorem logHeightBound (R X n : ℕ) (hR : SiegelOptimalBounds.IsLarge R) (hn : n ≤ R) : (2 * X + 1) ^ (n * n * (n * n + 1)) ≤ finrankEqSubmodule 1 R X := by
   have h1 : 2 * (n * n * (n * n + 1)) ≤ SiegelOptimalBounds.E 1 R := by
     apply SiegelOptimalBounds.integralBoundEqMin hR
     have a : SiegelOptimalBounds.Le 0 R n := SiegelOptimalBounds.Le.subInProof_2 hn

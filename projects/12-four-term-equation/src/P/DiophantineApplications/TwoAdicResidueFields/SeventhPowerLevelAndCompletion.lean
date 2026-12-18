@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.ZeroTwo
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers
+open Classical Arithmetic.ValuationComplexes
 
 theorem multiplicativeIff {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : x ≤ y ↔ logLeNatAbs x < logLeNatAbs y ∨ logLeNatAbs x = logLeNatAbs y ∧ primrecSucc y ≤ primrecSucc x := by
   lift x to Multiplicative (ℝ ×ₗ ℤ) using hx

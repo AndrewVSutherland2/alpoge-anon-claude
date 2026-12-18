@@ -14,7 +14,7 @@ open SiegelModularVarieties (IdealIndRenameBindData)
 
 theorem mvPolynomialMemMatrix_2 {D : Dt} {κ μ : Type} [Fintype κ] [Fintype μ] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} (c : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D) (analyticAtGtPolynomial : AnalyticOnNhd ℂ (fun v => θ (c.pt v)) c.Ω)
     (li : topIdentity_9 c.Ω fun v => θ (c.pt v)) (derivationMvPolynomial : AnalyticOnNhdDifferentiableOn c.Ω fun v => θ (c.pt v)) {k R : ℕ} {a₀ : μ → MvPolynomial κ ℂ} (mvPolynomialInProof : 0 < k)
-    (h : ∀ m, (a₀ m).IsHomogeneous k) (lieLeNorm : IsAlgebraicInlIdentityCondition D.X θ fun y => matrixInProof_44 a₀ (θ y)) (b : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R) (n' : Fintype.card μ ≤ R)
+    (h : ∀ m, (a₀ m).IsHomogeneous k) (lieLeNorm : IsAlgebraicInlIdentityCondition D.X θ fun y => matrixInProof_44 a₀ (θ y)) (b : IsLarge R) (n : Fintype.card κ ≤ R) (n' : Fintype.card μ ≤ R)
     (l : k ≤ R) (y : ElimCardValuationSubringCondition R (· ∈ addSubgroupLam D.X θ)) (y' : ElimCardValuationSubringCondition R (· ∈ addSubgroupLam D.X fun y => matrixInProof_44 a₀ (θ y))) : ∃ a : μ → MvPolynomial κ ℂ,
       (∀ m, (a m).IsHomogeneous k ∧ matrixInProof_9 (A 90 R) (a m)) ∧ ∀ y ∈ D.X, IdealIndRenameBindData (matrixInProof_44 a₀ (θ y)) (matrixInProof_44 a (θ y)) := by
   classical
@@ -27,7 +27,7 @@ theorem mvPolynomialMemMatrix_2 {D : Dt} {κ μ : Type} [Fintype κ] [Fintype μ
   obtain ⟨a, a1, a2⟩ := small InvLeIffOneLeMulNormLePiNormTheory.existsBall_2 InvLeIffOneLeMulNormLePiNormTheory.subringEqOne b n n' l y y' z g₀ fun γ d g x m =>
     sMemEval DistMidpointLeftDistMidpointRightTheory.ballContinuousAt DistMidpointLeftDistMidpointRightTheory.distIdentity_6 c.op.1 c.op.2.2.1 analyticAtGtPolynomial.differentiableOn derivationMvPolynomial mvPolynomialInProof z d g (L _ (g 0 (Metric.mem_ball_self one_pos))) m
   exact ⟨a, a1, fun y m => a2 _ ((bijGt c θ).le (distBoundEqOne θ m))⟩
-theorem continuousLinearMapProj {B κ ι : Type} [Fintype κ] [Fintype ι] {X : Set B} {η : B → κ → ℂ} {Z : B → ι → ℂ} {R : ℕ} (b : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R)
+theorem continuousLinearMapProj {B κ ι : Type} [Fintype κ] [Fintype ι] {X : Set B} {η : B → κ → ℂ} {Z : B → ι → ℂ} {R : ℕ} (b : IsLarge R) (n : Fintype.card κ ≤ R)
     (n' : Fintype.card ι ≤ R) (h : ElimCardValuationSubringCondition R (MatrixCardCondition X η Z)) : ElimCardValuationSubringCondition (A 1 R) (· ∈ addSubgroupLam X η) := by
   have : mulIdentity (cardGt b) (Fintype.card κ) 0 := ⟨n⟩
   have : mulIdentity (cardGt b) (Fintype.card ι) 0 := ⟨n'⟩

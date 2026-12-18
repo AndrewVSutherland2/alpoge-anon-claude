@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusLiftConnections.SubmoduleConditionCondition
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.FixesCentralizer
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.DualNumberSModEq
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.ValuationEqMinpoly
 

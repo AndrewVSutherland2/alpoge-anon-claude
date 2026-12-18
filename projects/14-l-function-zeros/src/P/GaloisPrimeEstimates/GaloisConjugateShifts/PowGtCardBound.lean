@@ -11,7 +11,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.PrimesIsGaloisTheory
 
-open ArtinLSeries.GaloisConjugateShifts ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ArtinLSeries.GaloisConjugateShifts ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 theorem cardBoundIdentity_7 (c t : ℝ≥0) (j : ℕ) (x : ℝ≥0) : cardBound_2 (c * t) j (c * x) = c * cardBound_2 t j x := by
   unfold cardBound_2

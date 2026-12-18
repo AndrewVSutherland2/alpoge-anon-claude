@@ -37,7 +37,7 @@ theorem TotalDegreeCondition.inlMemInr {s : Finset Λ} {f : Λ → MvPolynomial 
   | empty => exact ⟨by simp, by simp⟩
   | cons a s n ih => simpa only [Finset.prod_cons, Finset.card_cons, Nat.cast_add, Nat.cast_one, add_one_mul, add_comm] using TotalDegreeCondition.mul (h a) ih
 instance : Algebra.IsIntegral ℤ subringInProof_16 := ⟨fun x => (isIntegral_algHom_iff subringInProof_16.subtype.toIntAlgHom Subtype.val_injective).1 x.2⟩
-theorem hzvImpl (h : ∀ o, AdjoinRangeCondition B Q (ω o) (ω ∘ j)) (constantZeroImpl : 0 ≤ B) (m : v ∈ IsOpenIsConnectedCondition ω) {n : Fin e → ℕ} {G : ℕ} (l : ∀ i, n i ≤ G)
+theorem hzvImpl (h : ∀ o, AdjoinRangeCondition B Q (ω o) (ω ∘ j)) (argumentInProof_141 : 0 ≤ B) (m : v ∈ IsOpenIsConnectedCondition ω) {n : Fin e → ℕ} {G : ℕ} (l : ∀ i, n i ≤ G)
     (a : v ∘ j = fun i => (n i : ℂ)) (s : TotalDegreeCondition B' Q' f) : PowLePowRightOneLeTwoCondition (B' + Q' * (B + Q * G + 1)) (ez v f) := by
   have z : ∀ {τ : Type} [Fintype τ] (u : τ → subringInProof_16), ez (fun i => (u i : ℂ)) = subringInProof_16.subtype.comp (eval u) := fun u =>
     ringHom_ext (by simp) fun i => (eval₂Hom_X' _ _ i).trans (congrArg subringInProof_16.subtype (eval_X i)).symm
@@ -162,7 +162,7 @@ theorem cardGt_5 [Fintype Λ] (hi : AlgebraicIndependent AlgebraicNumbersImpl (�
     exact vanishingIdealEqIdeal ω finsuppStrictBound _) ⟨_, qMemIdealDep ω⟩
   have : Algebra.FiniteType ℂ (subringPadicAlgCl (IsOpenIsConnectedCondition ω) finsuppStrictBound succPos) := .of_surjective _ surjectiveInProof_7
   obtain ⟨M, m1, prodEqMul⟩ := proj (τ := Fin (e + 1)) (fun i => Φ ω (valGt 1 (b i))) ((e + 1) * (Δ * (e + 1) ^ e * 1)) (fun M i => by
-    obtain ⟨F, f1, f2, -, f3Impl⟩ := countImpl dg 1 (fun o => o.elim (X i) (natDegreeEqQ M X)) fun o => by
+    obtain ⟨F, f1, f2, -, f3Impl⟩ := exists_weightedHomogeneous_relation dg 1 (fun o => o.elim (X i) (natDegreeEqQ M X)) fun o => by
       cases o
       exacts [isWeightedHomogeneous_X ℂ _ i, isWeightedHomogeneous_2 _ M _ (isWeightedHomogeneous_X ℂ _) _]
     rw [show (fun o : Option (Fin (e + 1)) => o.elim 1 fun _ => 1) = 1 by funext o; cases o <;> rfl] at f2
@@ -178,7 +178,7 @@ theorem cardGt_5 [Fintype Λ] (hi : AlgebraicIndependent AlgebraicNumbersImpl (�
   · have := (aEqZero_3 s).1 ((funext (toRingHomIdentity_2 (Φ ω) M fun i => valGt 1 (b i))).symm ▸ a1)
     simp only [toRingHomIdentity_2, evalIdentity_420] at this
     exact this
-  have : coneImpl (IsOpenIsConnectedCondition ω) finsuppStrictBound succPos (aeval (fun o : Option _ => o.elim (valGt k a) (natDegreeEqQ M fun i => valGt 1 (b i))) G) = 0 := logHeightFinrank_5.1
+  have : evalAlongWeightedLine (IsOpenIsConnectedCondition ω) finsuppStrictBound succPos (aeval (fun o : Option _ => o.elim (valGt k a) (natDegreeEqQ M fun i => valGt 1 (b i))) G) = 0 := logHeightFinrank_5.1
     ((DFunLike.congr_fun (comp_aeval _ (Φ ω)) G).trans ((congrArg (aeval · G) (funext fun o => by
       cases o; exacts [rfl, toRingHomIdentity_2 _ _ _ _])).trans a4Impl))
   rw [aevalEqZero_15 (w' := valuationSubringInProof_3 k) _ _ _ fun o => by cases o; exacts [isWeightedHomogeneousValGt k a, s _]] at this
@@ -282,10 +282,10 @@ theorem mvPolynomialEqEval : CharZeroIsAlgClosedCondition_8 := fun e n => by
   obtain ⟨c', hc⟩ := valuationIdentity_2 (fun r => show valuationSubringInProof fun x => x * valuationLePow e r c (x * (x * x + x * x)) by
     simp only [valuationLePow, grImpl, b1Impl, matrixIdentity_10]
     with_reducible_and_instances repeat' first | exact valuationSubringInProof.idImpl | exact valuationSubringInProof.const _ | apply valuationSubringInProof.add | apply valuationSubringInProof.mul | apply valuationSubringInProof.pow) n
-  refine ⟨2 * c', fun κ Λ _ _ ω j Q k k' B a a' p h b b' ln hLogBound_58 hExistsSingleMembership _ constantZeroImpl hi hr mulBoundInProof sa' a0 p0 constantCoeffEqAdd hx H => ?_⟩
+  refine ⟨2 * c', fun κ Λ _ _ ω j Q k k' B a a' p h b b' ln hLogBound_58 hExistsSingleMembership _ argumentInProof_141 hi hr mulBoundInProof sa' a0 p0 constantCoeffEqAdd hx H => ?_⟩
   obtain ⟨Y, y1Impl, y2, hRLeY⟩ : ∃ Y : ℕ, Q + 1 ≤ Y ∧ B ≤ Y ∧ (Y : ℝ) + 2 ≤ (Q + B + 2) ^ 2 := ⟨Q + 1 + ⌊B⌋₊, by omega, by
     push_cast; linarith [Nat.lt_floor_add_one B, Q.cast_nonneg (α := ℝ)], by
-    push_cast; nlinarith [Nat.floor_le constantZeroImpl, Q.cast_nonneg (α := ℝ)]⟩
+    push_cast; nlinarith [Nat.floor_le argumentInProof_141, Q.cast_nonneg (α := ℝ)]⟩
   have naturalInProof_2 : Fintype.card (Option Λ) ≤ Y := by rw [Fintype.card_option]; omega
   let m : Option Λ → MvPolynomial κ subringInProof_16 := fun o => o.elim a' b'
   let E (f : MvPolynomial κ subringInProof_16) (o : Option Λ) := ∏ i, Function.update m o f i

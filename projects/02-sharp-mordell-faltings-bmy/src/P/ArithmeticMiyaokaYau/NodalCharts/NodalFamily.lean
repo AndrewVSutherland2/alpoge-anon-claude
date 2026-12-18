@@ -73,7 +73,7 @@ variable (Φ : NodalFamily) {n n' : ℕ} (s : Fin n → Φ.X.functionField) (r :
 
 def SpecIsPullbackCondition (g d : ℕ) (ε B : ℝ) : Prop := ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E]
   [Algebra F E] (C : SmoothCurve F) (x : C.Point) (C' : SmoothCurve E) (p : C'.X ⟶ C.X) (x' : C'.Point) S
-  (t : Spec (.of E) ⟶ Φ.T) (i : C'.X ⟶ Φ.X) a b, finrank ℚ F ≤ d → C.genus = g → C.PrimeIsDedekindDomainCondition S → IsPullbackSpecCondition p →
+  (t : Spec (.of E) ⟶ Φ.T) (i : C'.X ⟶ Φ.X) a b, finrank ℚ F ≤ d → C.genus = g → C.IsGoodOutside S → IsPullbackSpecCondition p →
   p x'.valuationLtOne_4 = x.valuationLtOne_4 → IsPullback i C'.hom Φ.π t → IsImage (x'.1 ≫ i) s a → IsImage (x'.1 ≫ i) r b →
     logHeight a - logHeight b ≤ k * finrank F E * bound S (1 + ε) (1 + ε) B
 
@@ -111,7 +111,7 @@ def supportLogHeight {E : Type} [Field E] [NumberField E] (G : MvPolynomial (Fin
   ∑ m ∈ G.support, logHeight₁ (G.coeff m)
 
 def NumberFieldSmoothCurveCondition (g : ℕ) : Prop := ∀ d : ℕ, ∃ (n : ℕ) (A : ℝ), ∀ (F : Type) [Field F] [NumberField F] (C : SmoothCurve F)
-  S, finrank ℚ F ≤ d → C.genus = g → C.PrimeIsDedekindDomainCondition S → ∃ z : Fin 2 → C.field, ∃ G : MvPolynomial (Fin 2) F,
+  S, finrank ℚ F ≤ d → C.genus = g → C.IsGoodOutside S → ∃ z : Fin 2 → C.field, ∃ G : MvPolynomial (Fin 2) F,
     CoeffConditionCondition n z G ∧ supportLogHeight G ≤ bound S A A A
 
 def FunctionFieldCondition_3 : Prop := ∀ g : ℕ, (∀ d : ℕ, ∀ ε > (0 : ℝ), ∃ B, CanonicalHeightWith g 0 d (1 + ε) (1 + ε) B) →

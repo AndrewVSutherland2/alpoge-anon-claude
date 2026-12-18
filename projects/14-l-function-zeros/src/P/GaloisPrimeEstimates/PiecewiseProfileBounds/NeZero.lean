@@ -8,7 +8,7 @@ import P.GaloisPrimeEstimates.PiecewiseProfileBounds.NotNonemptyIffEqEmptySumEmp
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -25,4 +25,4 @@ theorem neZeroInProof_6 (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCond
     w.MeasurableConditionCondition_3 ω S G n V β q := by
   exact LocHeadConsTheory.notNonemptyIffEqEmptySumEmpty_2 w hreg hR hn
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

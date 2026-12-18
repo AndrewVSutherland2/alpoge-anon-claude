@@ -35,7 +35,7 @@ theorem totalDegreeEqElim {τ : Type} (f : W →ₐ[k] L) {u : τ → W} (b : Is
   have : IsScalarTower k W L := .of_algebraMap_eq fun c => (f.commutes c).symm
   have := UniformBounds.UnreachableTacticUnusedTacticTheory.totalDegreeEqAeval_2 b
   exact sub_eq_zero.1 (valueEqZero_51 (δ.compAlgebraMap W - (Algebra.linearMap W L).compDer d) (range u) (forall_mem_range.2 fun i => sub_eq_zero.2 (h i)) a)
-theorem arithmeticActionImpl {σ : Type} [Fintype σ] [DecidableEq σ] {z : σ → W} {D : σ → Derivation k W W} (isHomogeneousIdentity : subringInProof_4 z D) (m : ℕ) (s : W ≃ₐ[k] W) :
+theorem exists_mul_aut_preserves {σ : Type} [Fintype σ] [DecidableEq σ] {z : σ → W} {D : σ → Derivation k W W} (isHomogeneousIdentity : subringInProof_4 z D) (m : ℕ) (s : W ≃ₐ[k] W) :
     ∃ c ≠ 0, ∀ g, TwoFamGenSymData D m (fun _ => 1) g → TwoFamGenSymData D m (fun _ => 1) (c * s g) := by
   have := isHomogeneousIdentity.totalDegreeEqAeval_2
   refine ⟨evalInProof D (s ∘ z) ^ m, pow_ne_zero _ (UniformBounds.UnreachableTacticUnusedTacticTheory.valueNeZero_11 (s.isTranscendenceBasis isHomogeneousIdentity.tb) isHomogeneousIdentity.dual), fun g h O o => ?_⟩
@@ -174,7 +174,7 @@ theorem fin (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (evalEqSum : U
     obtain ⟨a', rfl⟩ := sp g' q
     refine SetLike.mem_coe.2 (totalDegreeEqAeval _ (submoduleInProof_684.ne_zero o) (fun i => subset_adjoin _ _ ?_) (sumMemSubmodule_9 _ _) (sumMemSubmodule_9 _ _))
     exact ⟨i, o, rfl⟩)))
-  choose c c0 hc using arithmeticActionImpl isHomogeneousIdentity m
+  choose c c0 hc using exists_mul_aut_preserves isHomogeneousIdentity m
   choose A hA using fun s i => sp (c s * s (ψ i)) (submoduleIff_5.2 (hc s (ψ i) (submoduleIff_5.1 (β i).2)))
   obtain ⟨F, E, _, _, a, b, f, sj, differentiableOnIdentity, z0⟩ := filterEqOne k W _ (hyperfilter (W ≃ₐ[k] W))
   let _ : Algebra k F := (a.comp (Pi.constRingHom _ k)).toAlgebra

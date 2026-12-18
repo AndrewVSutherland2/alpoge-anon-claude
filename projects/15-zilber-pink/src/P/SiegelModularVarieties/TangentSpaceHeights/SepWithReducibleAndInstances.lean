@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open SiegelModularVarieties.IntegralClosureBounds MvPolynomial Height
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower Le)
+open SiegelOptimalBounds (IsLarge iteratedTower Le)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition (decreasingByInProof decreasingByNonneg decreasingByBound logIdentity_2)
 variable {ι σ γ ν F : Type} [Fintype ι] [Fintype σ] [Field F] {X Y Z : ℕ} {z : ι → F} {I : σ → ι}
@@ -68,7 +68,7 @@ theorem isAlgClosedAlgebraicClosure_2 : SubfieldSubringCondition := by
 
 variable [CharZero F]
 
-theorem HasDerivAtCondition.submoduleMembership_160 (h : HasDerivAtCondition Y Z z I P) (hY : ContainsSpecialLinearImpl Y) (m : Fintype.card ι ≤ Y) (hZImpl : iteratedTower 20 Y ≤ Z) (s : σ) :
+theorem HasDerivAtCondition.submoduleMembership_160 (h : HasDerivAtCondition Y Z z I P) (hY : IsLarge Y) (m : Fintype.card ι ≤ Y) (hZImpl : iteratedTower 20 Y ≤ Z) (s : σ) :
     fderivEqZero z I P s ∈ submoduleInProof_186 Y z := fun f sf e => by
   obtain ⟨q, a, b, -, c⟩ := isAlgClosedAlgebraicClosure_2 _ _ _ _ _ _ _ _ h hY m hZImpl
   obtain ⟨f', h1, h2⟩ := c s f (b f sf e)
@@ -139,7 +139,7 @@ theorem decreasingByLeCard_2 (t : σ → k) {f : MvPolynomial σ ℤ} (h : subri
     have : (0 : ℝ) ≤ 2 ^ X * ht t + X := by positivity
     push_cast; nlinarith
 
-theorem HasDerivAtCondition.ht {z : ι → k} (h : HasDerivAtCondition X Z z I P) (hX : ContainsSpecialLinearImpl X) (m : Fintype.card ι ≤ X) (m' : Fintype.card σ ≤ X) :
+theorem HasDerivAtCondition.ht {z : ι → k} (h : HasDerivAtCondition X Z z I P) (hX : IsLarge X) (m : Fintype.card ι ≤ X) (m' : Fintype.card σ ≤ X) :
     ht z ≤ iteratedTower 12 X * (OptimalSubvarieties.ThetaGaloisOrbits.ht (z ∘ I) + 1) := by
   have t0 := ht0Impl (z ∘ I)
   obtain ⟨K, hK⟩ : ∃ K, K = (X + 1) ^ Fintype.card σ * (2 ^ X + 1 + X) := ⟨_, rfl⟩

@@ -15,7 +15,7 @@ theorem addBoundFactorialBound : TopPrimeCondition := fun _ _ U ⟨_, f, _, ⟨_
   have := Fact.mk hr
   ⟨r, l, this, by omega, fun _ hy m => ⟨U, ⟨hy, f.1, m⟩, NumberFieldLamCondition.factorialBound (NumberFieldLamCondition.mapMatrixPiEqSumUniv hy) f p r oneLtLog⟩⟩
 open MvPolynomial in
-theorem submoduleInProof_50 (g : submoduleCompletion F) (un : GenNeBotCondition F) (b : ContainsSpecialLinearImpl R) {T : ℕ} (l : m + 1 ≤ R) (t : T ≤ R) {z : ℂ} (h : z ∈ Top.TopAdjoinIUnionTheory.matrixInProof_121 m T) : IsAlgebraicSubringCondition (F (F R)) z := by
+theorem submoduleInProof_50 (g : submoduleCompletion F) (un : GenNeBotCondition F) (b : IsLarge R) {T : ℕ} (l : m + 1 ≤ R) (t : T ≤ R) {z : ℂ} (h : z ∈ Top.TopAdjoinIUnionTheory.matrixInProof_121 m T) : IsAlgebraicSubringCondition (F (F R)) z := by
   obtain ⟨c, h⟩ := Set.mem_iUnion.1 h
   have u : ∀ k, Fintype.card Unit ≤ finrankEqSubmodule^[k] R := fun k => (b2Impl (k := 1) b).trans (xLePow_2 k R)
   have v : ∀ k, 2 ≤ finrankEqSubmodule^[k] R := fun k => (b2Impl b).trans (xLePow_2 k R)

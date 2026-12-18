@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.LabelledTensors.RecGt
-public import P.Framework.TensorValuations.LabelSpaceGeometry.EvalLePow
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapIdentity31
 import P.Framework.TensorValuations.LabelledTensors.SubUnivNonempty
 import P.Framework.TensorValuations.LabelledTensors.IteEqRightSumUnivThree
 import P.Framework.TensorValuations.LabelledTensors.ZeroLocusNeEval

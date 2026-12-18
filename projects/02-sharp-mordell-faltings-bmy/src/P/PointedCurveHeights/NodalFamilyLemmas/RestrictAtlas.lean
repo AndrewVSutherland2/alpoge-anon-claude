@@ -46,8 +46,8 @@ def AvoidsCentersLangConditionCondition : Prop := PowersChainRestrictData → Fo
 def AvoidsCentersLangConditionCondition_2 : Prop := PowersChainRestrictData → IntermediateFieldModelCondition
 def FilterConditionFreeRingCondition : Prop := PowersChainRestrictData → MvPolynomialTranscendentalCondition → FormKerGtLatticeFormData → IntermediateFieldModelCondition → CoeffFrameCondition
 def AvoidsCentersCondition : Prop := PowersChainRestrictData → AvoidsCenters
-def LangConditionAvoidsCentersCondition : Prop := PowersChainRestrictData → CharZeroIntermediateFieldCondition_9
-def LangCondition : Prop := PowersChainRestrictData → CharZeroIntermediateFieldCondition_9 → NumberFieldPolynomialCondition
+def RootHeightLeCoeffHeight : Prop := PowersChainRestrictData → CharZeroIntermediateFieldCondition_9
+def RootHeightLeParamHeight : Prop := PowersChainRestrictData → CharZeroIntermediateFieldCondition_9 → NumberFieldPolynomialCondition
 def AvoidsCentersCondition_6 : Prop := PowersChainRestrictData → UltrafilterSurjectiveCondition → MvPolynomialTotalDegreeCondition_32 → MvPolynomialFiniteTypeCondition → CoeffFrameCondition → AvoidsCenters → NumberFieldPolynomialCondition →
   FiniteTypeNumberFieldCondition
 def ArithmeticSmoothCurveCondition_40 : Prop := PowersChainRestrictData → ValuationSubringNumberFieldCondition
@@ -132,8 +132,8 @@ structure BirationalData : Prop where
   restrictInProof_32 : AvoidsCentersLangConditionCondition_2
   restrictInProof_91 : FilterConditionFreeRingCondition
   clearS : AvoidsCentersCondition
-  restrictInProof_28 : LangConditionAvoidsCentersCondition
-  langCondition_14 : LangCondition
+  restrictInProof_28 : RootHeightLeCoeffHeight
+  langCondition_14 : RootHeightLeParamHeight
   restrictInProof_63 : AvoidsCentersCondition_6
   restrictInProof_76 : ArithmeticSmoothCurveCondition_40
   restrictInProof_90 : ArithmeticSmoothCurveCondition_65

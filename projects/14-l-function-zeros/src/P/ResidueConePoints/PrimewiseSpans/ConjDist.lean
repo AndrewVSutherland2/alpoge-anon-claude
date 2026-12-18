@@ -15,7 +15,7 @@ public import P.ResidueConePoints.PrimewiseSpans.DistLeLog
 public import P.ResidueConePoints.PrimewiseSpans.InlIdentity
 public import P.ResidueConePoints.PrimewiseSpans.DistEqCone
 import P.Framework.PrimePowerFiltrations.GoodRuleTowers.Reindex
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 import P.Framework.PrimePowerFiltrations.LiftingModels.EqvPerm
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
@@ -29,8 +29,8 @@ import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl.CoeUnionPrimesTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CoeUnionPrimesTheory
 
 namespace PairMemDomUpperData
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -94,11 +94,11 @@ theorem SrcCompatAevalIffTgtData.exit {w : PairMemDomUpperData L} {ω : TotalDeg
     have h1 := w.small (w.pairNode P₀ hMemCoeIdentity_2) z _ hMatrixConditionIdentity
     have h2 : dist (w.resInProof (w.pairNode P₀ hMemCoeIdentity_2) z) (w.resInProof (w.pairNode P₀ hMemCoeIdentity_2) y) ≤ dist z y :=
       SubmoduleMaskElimMaskData.distBound_3 _ _ z y
-    have h3 : dist (w.resInProof (w.pairNode P₀ hMemCoeIdentity_2) y) (w.derivationInProof.coneImpl P₀ n a (E₀ ())) ≤ f P₀ := by
+    have h3 : dist (w.resInProof (w.pairNode P₀ hMemCoeIdentity_2) y) (w.derivationInProof.localDigitFiltration P₀ n a (E₀ ())) ≤ f P₀ := by
       rw [← polynomialIdentityEqRes_4 w hMemCoeIdentity_2]
       exact hd₀
     have h4 := dist_triangle (w.resInProof (w.pairNode P₀ hMemCoeIdentity_2) z) (w.resInProof (w.pairNode P₀ hMemCoeIdentity_2) y)
-      (w.derivationInProof.coneImpl P₀ n a (E₀ ()))
+      (w.derivationInProof.localDigitFiltration P₀ n a (E₀ ()))
     have h5 : dist z y ≤ 1 / S := by rw [dist_comm]; exact hDistStrictBound
     linarith
   have hYDistinct : dist y (w.matrixInProof_12 z) ≤ e + 1 / S + 1 / S + 1 / S := by
@@ -128,8 +128,8 @@ theorem SrcCompatAevalIffTgtData.exit {w : PairMemDomUpperData L} {ω : TotalDeg
     refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω hmkImpl (by linarith) fun P hP hfP E hE => ?_
     have hd := hfd P hP (fun _ => E) (submoduleConditionGt_3 hE)
     rw [coneIdentity_26] at hd
-    calc dist (w.polynomialIdentity P (w.matrixInProof_12 z)) (w.derivationInProof.coneImpl P n a E)
-        ≤ dist (w.polynomialIdentity P (w.matrixInProof_12 z)) (w.polynomialIdentity P y) + dist (w.polynomialIdentity P y) (w.derivationInProof.coneImpl P n a E) := dist_triangle _ _ _
+    calc dist (w.polynomialIdentity P (w.matrixInProof_12 z)) (w.derivationInProof.localDigitFiltration P n a E)
+        ≤ dist (w.polynomialIdentity P (w.matrixInProof_12 z)) (w.polynomialIdentity P y) + dist (w.polynomialIdentity P y) (w.derivationInProof.localDigitFiltration P n a E) := dist_triangle _ _ _
       _ ≤ dist (w.matrixInProof_12 z) y + f P := add_le_add (w.distBound_24 P (w.matrixInProof_12 z) y) hd
       _ ≤ 3 * (s + 1 / S) := by rw [dist_comm]; linarith
   have logHeightLeFinrank := eqvEqY hValuationIdentity_3 hCastToBlocks
@@ -185,8 +185,8 @@ theorem NeZeroSubmoduleZModDigitsData.unfoldEqv {w : PairMemDomUpperData L} {ω 
       mul_le_mul (by linarith) (hn P hP) differentiableOnEqExp (by linarith)
     linarith
   have hValueNonneg_43 : (0 : ℝ) ≤ ϱ := ϱ.2
-  calc dist (w.polynomialIdentity P (ζ.Y X)) (w.derivationInProof.coneImpl P n a E')
-      ≤ dist (w.polynomialIdentity P (ζ.Y X)) (w.derivationInProof.coneImpl P n a E) + dist (w.derivationInProof.coneImpl P n a E) (w.derivationInProof.coneImpl P n a E') :=
+  calc dist (w.polynomialIdentity P (ζ.Y X)) (w.derivationInProof.localDigitFiltration P n a E')
+      ≤ dist (w.polynomialIdentity P (ζ.Y X)) (w.derivationInProof.localDigitFiltration P n a E) + dist (w.derivationInProof.localDigitFiltration P n a E) (w.derivationInProof.localDigitFiltration P n a E') :=
         dist_triangle _ _ _
     _ ≤ e + 4 * (ϱ : ℝ) * toFunToLex (2 * τ') S := by
         have : 4 * (ϱ : ℝ) * toFunToLex (τ + τ') (n * Real.log P) ≤ 4 * (ϱ : ℝ) * toFunToLex (2 * τ') S :=
@@ -195,4 +195,4 @@ theorem NeZeroSubmoduleZModDigitsData.unfoldEqv {w : PairMemDomUpperData L} {ω 
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

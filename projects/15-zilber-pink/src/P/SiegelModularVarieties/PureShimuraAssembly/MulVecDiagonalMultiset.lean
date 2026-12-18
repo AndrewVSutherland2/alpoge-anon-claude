@@ -1,5 +1,5 @@
 import P.PureShimuraVarieties.HermitianSymmetricDomains.Submodule
-import P.PadicFrobeniusMethod.WeightSupportedMatrices.StatementEqProofType
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.EqOfUnipotentMulEqMulUnipotent
 import P.PureShimuraVarieties.GeneralPosition.RootSetCharpoly
 
 set_option autoImplicit false

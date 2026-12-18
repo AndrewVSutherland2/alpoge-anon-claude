@@ -5,7 +5,7 @@ noncomputable section
 open NumberField Height Module
 
 namespace Arithmetic.MilnorWood.PlaneCurves
-open GenusImpl
+open PointedCurveNormalForms
 
 private lemma arithmeticInProof_340 {g r r' : ℕ} {ε B : ℝ} (h : PointHeightAt g r ε B) (hr : r' ≤ r) :
     PointHeightAt g r' ε B := fun F _ _ hF => h F (hF.trans hr)

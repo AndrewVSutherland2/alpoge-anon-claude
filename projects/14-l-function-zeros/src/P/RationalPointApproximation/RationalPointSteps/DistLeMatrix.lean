@@ -18,7 +18,7 @@ public import P.RationalPointApproximation.RationalPointSteps.PowBound
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -378,4 +378,4 @@ theorem distLeMatrix_12 (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCond
   rw [dist_comm]
   linarith only [aevalInProof_80, he₁, he0]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

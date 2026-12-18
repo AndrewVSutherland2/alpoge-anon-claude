@@ -38,7 +38,7 @@ theorem valueNeZero_120 {F' : Type} [Field F'] (j : F →+* F') {s : ι → F} (
   obtain ⟨i, hi⟩ := Function.ne_iff.1 hs
   exact Function.ne_iff.2 ⟨i, (map_ne_zero j).2 hi⟩
 
-theorem IsFormImpl.ackBound (h : IsFormImpl L t x B) (C : Sub Ω x) {s : ι → C.F} {s' : κ → C.F} {Φ : Finset C.F} {σ : C.F}
+theorem IsIntersectionPairing.ackBound (h : IsIntersectionPairing L t x B) (C : Sub Ω x) {s : ι → C.F} {s' : κ → C.F} {Φ : Finset C.F} {σ : C.F}
     (hs : ElimCondition_2 Φ s) (hs' : ElimCondition_2 Φ s') (hσ : ValuationCondition L t Φ s σ) : finrank Ω⟮C.y⟯ C.F *
       B (idealInclusion (algebraMap C.F K ∘ s')) (idealInclusion (algebraMap C.F K ∘ s)) = Inter.ackBound L t s' s σ := by
   obtain ⟨T, hT, e⟩ := univIdentity_7 (valueNeZero_120 (algebraMap C.F K) hs.1)

@@ -69,7 +69,7 @@ theorem letIToRingHom : FamIndepCondition := by
     obtain ⟨X, hX⟩ := IsAlgClosed.exists_pow_nat_eq (algebraMap F K x) hN
     obtain ⟨θ, hθ⟩ := appIdentity_2 (algebraMapInProof t K E) V
     have k1Impl := key V u x h1 h2
-    have explicitBounds_11 : GeneralPositionImpl (continuousGtFderiv K d) V (algebraMap F K u) := generalPositionGtAlgebraMap o.gen V d (fun i => i.s) hs0 h1
+    have explicitBounds_11 : IsLocalEquation (continuousGtFderiv K d) V (algebraMap F K u) := generalPositionGtAlgebraMap o.gen V d (fun i => i.s) hs0 h1
     refine ⟨1 * algebraMap F K u, θ, X, algebraMap F K z, algebraMap F K m, π *ᵥ p, T l, by rwa [one_mul], hθ,
       gEqZero.2 (aEqB_12 hN.ne' ?_), hle b p hp, ⟨c, _, Finset.mem_image_of_mem _ hp₀, by rw [e1, Matrix.mulVec_smul]⟩,
       ?_, ?_⟩

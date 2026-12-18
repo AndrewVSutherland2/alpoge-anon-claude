@@ -12,7 +12,7 @@ theorem rangeIdentity_19 (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraC
   have r := fun m => ((uniformPoints_9 k K f.fg σ z D f).1 μ m).1
   Submodule.mul_le.2 fun _ p _ q => (r _ _).2 (by simpa only [mul_one] using subalgebraGtMul_2 uniformBounds_4 f ((r _ _).1 p) ((r _ _).1 q))
 
-theorem addLeCard (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (subMembership : UniformBounds.SubringSubCondition) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) : UniformPoints.C.ValuationSubringContainsSpecial := by
+theorem addLeCard (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (subMembership : UniformBounds.SubringSubCondition) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) : UniformPoints.C.ValuationSubringContainsSpecial := by
   rintro k K M _ _ _ _ _ _ _ _ σ _ _ z D y E f top f' μ l singleMembership ⟨analyticAtInProof, u, g, tb, n, hg⟩
   have r := (uniformPoints_9 k K f.fg σ z D f).1 μ
   have h := low fun a m => ((r l).1 _).1 (hg a m)

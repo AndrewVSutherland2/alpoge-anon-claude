@@ -56,7 +56,7 @@ theorem matrixIdentity_10 {f : (Fin K.N → ℂ) → Fin K.N → ℂ} (different
     rw [← fderivIdentity_11, ← fderivIdentity_11, ← EventuallyEq.fderiv_eq (f₁ := fun w => t b (f w)) (i.mono fun w k => k b), fderiv_fun_comp v (dt b) differentiableOnGtEval]
     rfl
   have c' := congrArg ((arithmeticEqMvPolynomial t (f v))⁻¹ *ᵥ ·) c
-  simp only [← scalarColumnImage, mul_nonsing_inv _ n.isUnit, mul_one] at c'
+  simp only [← transpose_mul_apply_eq_mulVec, mul_nonsing_inv _ n.isUnit, mul_one] at c'
   rw [mulVec_mulVec, nonsing_inv_mul _ n'.isUnit, one_mulVec] at c'
   rw [← c', ← matrixIdentity_78 a' differentiableOnGtEval, matrixIdentity_84 h, ((DifferentiableAtMatrixCondition.const z).mul a).2, matrixEqZero_21, Matrix.zero_mul, zero_add]
 variable (auImpl : N.SubfieldCountableCondition)

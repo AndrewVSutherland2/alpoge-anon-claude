@@ -4,7 +4,7 @@ import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.ArtinReciprocity.GalIntermediateField
 import P.ClassFieldTheory.ArtinReciprocity.IffInfinitePlaceComap
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -45,4 +45,4 @@ end NumberFieldFinrankCondition_12
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 theorem hahnSeriesEqZero_8 {k : Type} [Field k] (q : PowerSeries k) (n : ℤ) (hn : n < 0) :
     (HahnSeries.ofPowerSeries ℤ k q).coeff n = 0 := by

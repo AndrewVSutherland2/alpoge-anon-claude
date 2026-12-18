@@ -9,7 +9,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.FamProductSubmodules
 public import P.ResidueBoxFamilies.ProductApproximation.CardCardProdGt
 public import P.ResidueBoxFamilies.ProductApproximation.FamIdentity
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
 public import P.ResidueBoxFamilies.OrderReduction.ComapSubmoduleGtRec
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Matrix
@@ -22,7 +22,7 @@ noncomputable section
 
 namespace ArtinLSeries.RampProfiles.NEqSqrtTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.CutOutInWeightImpl.IsAlgebraicCondition ArtinLSeries.RampProfiles
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.ProductFamilyEstimates.IsAlgebraicCondition ArtinLSeries.RampProfiles
 
 open Classical
 
@@ -64,7 +64,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {q q₂ : ℕ} [NeZero q] [Ne
 
 def famBox_9 (N : ℕ) (y : FamImpl w ((Box fun _ : σ => q) × (Box fun _ : σ => q₂))) :
     FamImpl w (∀ k : (σ ⊕ σ) × Fin N, ZMod (elimInProof_64 σ q q₂ k.1)) :=
-  comapSubmodule (zModElim_3 σ q q₂ N) (FamilyOperations.uniqueApplySymmApply _) (FamImpl.productSubmodules fun _ : Fin N => y)
+  comap (zModElim_3 σ q q₂ N) (FamilyOperations.uniqueApplySymmApply _) (FamImpl.pi fun _ : Fin N => y)
 
 def famZMod_20 (F₁ : σ → FamImpl w (ZMod q)) (F₂ : σ → FamImpl w (ZMod q₂)) (N : ℕ) :
     ∀ k : (σ ⊕ σ) × Fin N, FamImpl w (ZMod (elimInProof_64 σ q q₂ k.1))
@@ -85,9 +85,9 @@ def equivArrowProdEquivProdArrow {N : ℕ} (Γ Δ : Fin N → Type) : ((∀ i, �
   right_inv _ := rfl
 
 theorem famProductSubmodules_5 {N : ℕ} {Γ : Fin N → Type} [∀ i, Fintype (Γ i)] {F F' : ∀ i, FamImpl w (Γ i)} {e : ℝ}
-    (h : ∀ i, CondSuccCondition (F i) (F' i) e) : CondSuccCondition (FamImpl.productSubmodules F) (FamImpl.productSubmodules F') (Real.sqrt N * e) := by
+    (h : ∀ i, CondSuccCondition (F i) (F' i) e) : CondSuccCondition (FamImpl.pi F) (FamImpl.pi F') (Real.sqrt N * e) := by
   intro X hX
-  have h2 := CondSuccCondition.productSubmodules h X hX
+  have h2 := CondSuccCondition.pi h X hX
   by_cases he : 0 ≤ e
   · exact h2.trans_eq (sqrtIdentity_3 N he)
   · rcases Nat.eq_zero_or_pos N with hN | hN
@@ -101,7 +101,7 @@ theorem famProductSubmodules_5 {N : ℕ} {Γ : Fin N → Type} [∀ i, Fintype (
 theorem actGt_12 {N : ℕ} {Γ Δ : Fin N → Type} [∀ i, Fintype (Γ i)] [∀ i, Fintype (Δ i)]
     {act : ∀ i, Γ i → Δ i → Γ i} {F : ∀ i, FamImpl w (Γ i)} {G : ∀ i, FamImpl w (Δ i)} {d c : ℝ} (hc : 0 ≤ c)
     (h : ∀ i, Le (act i) (F i) (G i) (d * Real.sqrt c)) :
-    Le (fun a x i => act i (a i) (x i)) (FamImpl.productSubmodules F) (FamImpl.productSubmodules G) (d * Real.sqrt (c * N)) := by
+    Le (fun a x i => act i (a i) (x i)) (FamImpl.pi F) (FamImpl.pi G) (d * Real.sqrt (c * N)) := by
   have hp := actGt_2 (act := act) h
   refine ⟨hp.1, fun A X modInProof => ?_⟩
   have h2 := hp.2 A X modInProof
@@ -185,12 +185,12 @@ def swapInProof_2 {N : ℕ} {Γ : (σ ⊕ σ) × Fin N → Type} : (∀ k, Γ k)
 
 theorem famIdentity_29 {N : ℕ} {Γ : (σ ⊕ σ) × Fin N → Type} [∀ k, Fintype (Γ k)] (G : ∀ k, FamImpl w (Γ k))
     (X : MixedSampleSpace → ∀ k, Γ k) (hX : IsUniformLocal X) :
-    (FamImpl.productSubmodules G).Y X = (FamImpl.productSubmodules fun i : Fin N => FamImpl.productSubmodules fun s : σ ⊕ σ => G (s.swap, i)).Y
+    (FamImpl.pi G).Y X = (FamImpl.pi fun i : Fin N => FamImpl.pi fun s : σ ⊕ σ => G (s.swap, i)).Y
       fun o i s => X o (s.swap, i) := by
   have hZImpl : IsUniformLocal fun o p => X o (finsuppDomLCongr_2 σ N p) :=
     FamilyOperations.comapGt (FamilyOperations.uniqueApplySymmApply (toFunInvFun_14 (Γ := Γ))) X hX
-  rw [ArtinLSeries.CutOutInWeightImpl.PermCondition.famIdentity (finsuppDomLCongr_2 σ N) G X hX]
-  exact ArtinLSeries.CutOutInWeightImpl.PermCondition.famIdentity_5 (fun p => G (finsuppDomLCongr_2 σ N p)) _ hZImpl
+  rw [ArtinLSeries.ProductFamilyEstimates.PermCondition.famIdentity (finsuppDomLCongr_2 σ N) G X hX]
+  exact ArtinLSeries.ProductFamilyEstimates.PermCondition.famIdentity_5 (fun p => G (finsuppDomLCongr_2 σ N p)) _ hZImpl
 
 def equivProdComm {N : ℕ} {Γ : σ × Fin N → Type} : (∀ k, Γ k) ≃ ∀ p, Γ (Equiv.prodComm (Fin N) σ p) where
   toFun X p := X (Equiv.prodComm (Fin N) σ p)
@@ -200,11 +200,11 @@ def equivProdComm {N : ℕ} {Γ : σ × Fin N → Type} : (∀ k, Γ k) ≃ ∀ 
 
 theorem famIdentity_28 {N : ℕ} {Γ : σ × Fin N → Type} [∀ k, Fintype (Γ k)] (G : ∀ k, FamImpl w (Γ k))
     (X : MixedSampleSpace → ∀ k, Γ k) (hX : IsUniformLocal X) :
-    (FamImpl.productSubmodules G).Y X = (FamImpl.productSubmodules fun i : Fin N => FamImpl.productSubmodules fun α : σ => G (α, i)).Y fun o i α => X o (α, i) := by
+    (FamImpl.pi G).Y X = (FamImpl.pi fun i : Fin N => FamImpl.pi fun α : σ => G (α, i)).Y fun o i α => X o (α, i) := by
   have hZImpl : IsUniformLocal fun o p => X o (Equiv.prodComm (Fin N) σ p) :=
     FamilyOperations.comapGt (FamilyOperations.uniqueApplySymmApply (equivProdComm (Γ := Γ))) X hX
-  rw [ArtinLSeries.CutOutInWeightImpl.PermCondition.famIdentity (Equiv.prodComm (Fin N) σ) G X hX]
-  exact ArtinLSeries.CutOutInWeightImpl.PermCondition.famIdentity_5 (fun p => G (Equiv.prodComm (Fin N) σ p)) _ hZImpl
+  rw [ArtinLSeries.ProductFamilyEstimates.PermCondition.famIdentity (Equiv.prodComm (Fin N) σ) G X hX]
+  exact ArtinLSeries.ProductFamilyEstimates.PermCondition.famIdentity_5 (fun p => G (Equiv.prodComm (Fin N) σ p)) _ hZImpl
 
 def zModElim_4 (σ : Type) (q q₂ N : ℕ) :
     (∀ k : (σ ⊕ σ) × Fin N, ZMod (elimInProof_64 σ q q₂ k.1)) ≃
@@ -239,31 +239,31 @@ theorem rationalPointFamBox_2 {S S₁ realInProof_39 : ℝ} (hr : ElimBoundHRDat
     (hν : submoduleInProof_46 y ≤ ν) (hN : R ^ 2 ≤ N) (h1 : 1 ≤ ν + o) :
     RationalPointInProof (famBox_9 N y) (10 * Real.sqrt N * (ν + o + 1) * Real.log S₁) (N * D + S₁ ^ 5 * Real.log S)
       (Real.sqrt N * o + 1 / S₁) :=
-  rationalPointComapSubmodule _ (rationalPointGtSqrt hr hR hN₁ hD h hν hN h1)
+  rationalPointComap _ (rationalPointGtSqrt hr hR hN₁ hD h hν hN h1)
 
 theorem famBox_12 {y : FamImpl w ((Box fun _ : σ => q) × (Box fun _ : σ => q₂))} {S Λ e : ℝ} (N : ℕ)
     (h : distLeAdd y S Λ e) : distLeAdd (famBox_9 N y) S (N * Λ) (N * e) := by
-  exact comapSubmodule_4 _ (ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory_3.famProductSubmodules fun _ => h)
+  exact comapSubmodule_4 _ (ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3.famProductSubmodules fun _ => h)
 
 theorem distLeSqrt_6 {y : FamImpl w ((Box fun _ : σ => q) × (Box fun _ : σ => q₂))} (F₁ : σ → FamImpl w (ZMod q))
-    (F₂ : σ → FamImpl w (ZMod q₂)) {e : ℝ} (N : ℕ) (h : CondSuccCondition y (FamImpl.box (FamImpl.productSubmodules F₁) (FamImpl.productSubmodules F₂)) e) :
-    CondSuccCondition (famBox_9 N y) (FamImpl.productSubmodules (famZMod_20 F₁ F₂ N)) (Real.sqrt N * e) := by
+    (F₂ : σ → FamImpl w (ZMod q₂)) {e : ℝ} (N : ℕ) (h : CondSuccCondition y (FamImpl.box (FamImpl.pi F₁) (FamImpl.pi F₂)) e) :
+    CondSuccCondition (famBox_9 N y) (FamImpl.pi (famZMod_20 F₁ F₂ N)) (Real.sqrt N * e) := by
   intro X hX
-  have h2 := CondSuccCondition.comapSubmodule (FamilyOperations.uniqueApplySymmApply (zModElim_3 σ q q₂ N)) (famProductSubmodules_5 fun _ : Fin N => h) X hX
-  have key : (comapSubmodule (zModElim_3 σ q q₂ N) (FamilyOperations.uniqueApplySymmApply _)
-      (FamImpl.productSubmodules fun _ : Fin N => FamImpl.box (FamImpl.productSubmodules F₁) (FamImpl.productSubmodules F₂))).Y X = (FamImpl.productSubmodules (famZMod_20 F₁ F₂ N)).Y X := by
+  have h2 := CondSuccCondition.comap (FamilyOperations.uniqueApplySymmApply (zModElim_3 σ q q₂ N)) (famProductSubmodules_5 fun _ : Fin N => h) X hX
+  have key : (comap (zModElim_3 σ q q₂ N) (FamilyOperations.uniqueApplySymmApply _)
+      (FamImpl.pi fun _ : Fin N => FamImpl.box (FamImpl.pi F₁) (FamImpl.pi F₂))).Y X = (FamImpl.pi (famZMod_20 F₁ F₂ N)).Y X := by
     rw [famIdentity_29 (famZMod_20 F₁ F₂ N) X hX]
-    show boxSum Finset.univ (fun i => (FamImpl.box (FamImpl.productSubmodules F₁) (FamImpl.productSubmodules F₂)).Y fun o => zModElim_3 σ q q₂ N (X o) i) =
-      boxSum Finset.univ (fun i => (FamImpl.productSubmodules fun s : σ ⊕ σ => famZMod_20 F₁ F₂ N (s.swap, i)).Y
+    show boxSum Finset.univ (fun i => (FamImpl.box (FamImpl.pi F₁) (FamImpl.pi F₂)).Y fun o => zModElim_3 σ q q₂ N (X o) i) =
+      boxSum Finset.univ (fun i => (FamImpl.pi fun s : σ ⊕ σ => famZMod_20 F₁ F₂ N (s.swap, i)).Y
         fun o s => X o (s.swap, i))
     congr 1
     funext i
     have hZImpl : IsUniformLocal fun o => zModElim_4 σ q q₂ N (X o) i :=
       ((iffCardSubmoduleIndep (E := fun i o => zModElim_4 σ q q₂ N (X o) i)).mp
         (FamilyOperations.comapGt (FamilyOperations.uniqueApplySymmApply (zModElim_4 σ q q₂ N)) X hX)).1 i
-    have e0 := ArtinLSeries.MeanFixTheory.comapSubmoduleGtRec (q := fun _ : σ => q) (q' := fun _ : σ => q₂) F₁ F₂ _ hZImpl
-    calc (FamImpl.box (FamImpl.productSubmodules F₁) (FamImpl.productSubmodules F₂)).Y (fun o => zModElim_3 σ q q₂ N (X o) i)
-        = (FamImpl.productSubmodules fun s => Sum.rec (motive := fun s => FamImpl w (ZMod (Sum.elim (fun _ : σ => q)
+    have e0 := ArtinLSeries.MeanFixTheory.comapGtRec (q := fun _ : σ => q) (q' := fun _ : σ => q₂) F₁ F₂ _ hZImpl
+    calc (FamImpl.box (FamImpl.pi F₁) (FamImpl.pi F₂)).Y (fun o => zModElim_3 σ q q₂ N (X o) i)
+        = (FamImpl.pi fun s => Sum.rec (motive := fun s => FamImpl w (ZMod (Sum.elim (fun _ : σ => q)
             (fun _ : σ => q₂) s))) F₁ F₂ s).Y (fun o => zModElim_4 σ q q₂ N (X o) i) := dist_le_zero.mp e0
       _ = _ := by
         show boxSum Finset.univ _ = boxSum Finset.univ _
@@ -276,7 +276,7 @@ theorem distLeSqrt_6 {y : FamImpl w ((Box fun _ : σ => q) × (Box fun _ : σ =>
 theorem elimGt_32 {sc : UltrafilterTendstoAtTopRepData} {y : FamImpl w ((Box fun _ : σ => q) × (Box fun _ : σ => q₂))}
     {p₁ p₂ : σ → ℕ → ℝ → ℝ≥0} {lo U δ : ℝ} (N : ℕ)
     (h : ResidueFamilyEstimates.AlgebraMapCondition_2 sc (Sum.elim p₁ p₂)
-      (comapSubmodule (Equiv.sumPiEquivProdPi fun s : σ ⊕ σ => ZMod (Sum.elim (fun _ : σ => q) (fun _ : σ => q₂) s))
+      (comap (Equiv.sumPiEquivProdPi fun s : σ ⊕ σ => ZMod (Sum.elim (fun _ : σ => q) (fun _ : σ => q₂) s))
         (ResidueGeometry.uniqueApplySymmApply _) y) lo U δ) :
     ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun k : (σ ⊕ σ) × Fin N => Sum.elim p₂ p₁ k.1) (famBox_9 N y) lo U δ := by
   intro Q _ hQq hlo J
@@ -288,15 +288,15 @@ theorem elimGt_32 {sc : UltrafilterTendstoAtTopRepData} {y : FamImpl w ((Box fun
   have h2 := actGt_12 (Nat.cast_nonneg _) hi
   have h3 := actGt h2 (FamilyOperations.uniqueApplySymmApply (zModElim_4 σ q q₂ N))
   have h4 := actGt_3 h3 (swapInProof_2 (Γ := fun k => ZMod (Q k)))
-  have hfam : (fun i : Fin N => FamImpl.productSubmodules fun s : σ ⊕ σ => (J (s.swap, i)).toNeZeroSubmoduleZModDigitsData.toFamImpl) =
-      fun i => FamImpl.productSubmodules fun s => (swapElim_3 J i s).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
+  have hfam : (fun i : Fin N => FamImpl.pi fun s : σ ⊕ σ => (J (s.swap, i)).toNeZeroSubmoduleZModDigitsData.toFamImpl) =
+      fun i => FamImpl.pi fun s => (swapElim_3 J i s).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
     funext i
-    exact congrArg FamImpl.productSubmodules (funext fun s => by cases s <;> rfl)
-  have h5 := actInProof_29 (finiteIndexInProof := FamImpl.productSubmodules fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl) (y' := famBox_9 N y) h4
+    exact congrArg FamImpl.pi (funext fun s => by cases s <;> rfl)
+  have h5 := actInProof_29 (finiteIndexInProof := FamImpl.pi fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl) (y' := famBox_9 N y) h4
     (fun A hA => by
       rw [famIdentity_29 _ A hA]
       exact congrArg (fun G : ∀ i : Fin N, FamImpl w (∀ s : σ ⊕ σ, ZMod (Q (s.swap, i))) =>
-        (FamImpl.productSubmodules G).Y fun o i s => A o (s.swap, i)) hfam)
+        (FamImpl.pi G).Y fun o i s => A o (s.swap, i)) hfam)
     (fun _ _ => rfl)
   have hcard : ((Fintype.card ((σ ⊕ σ) × Fin N) : ℕ) : ℝ) = (Fintype.card (σ ⊕ σ) : ℝ) * N := by
     rw [Fintype.card_prod, Fintype.card_fin, Nat.cast_mul]
@@ -308,22 +308,22 @@ theorem elimGt_32 {sc : UltrafilterTendstoAtTopRepData} {y : FamImpl w ((Box fun
 theorem ofApplyZMod {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {q₃ : ℕ} [NeZero q₃] {b : σ → MatrixInProof} {c : ℝ≥0} {δ₁ : ℝ}
     {y : FamImpl w ((Box fun _ : σ => q) × (Box fun _ : σ => q₂))}
     (hU : ∀ ζ : ∀ α, NeZeroFamZModCellData w sc q₃ ((b α).of_applyInProof h η), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-      Le boxInProof_17 y (FamImpl.smul c (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) (δ₁ * Real.sqrt (Fintype.card σ))) (N : ℕ) :
+      Le boxInProof_17 y (FamImpl.smul c (FamImpl.pi fun α => (ζ α).toFamImpl)) (δ₁ * Real.sqrt (Fintype.card σ))) (N : ℕ) :
     ∀ ζ : ∀ k : σ × Fin N, NeZeroFamZModCellData w sc q₃ ((b k.1).of_applyInProof h η), (∀ k, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ k)) →
-      Le (zMod_50 (elimAlgebraMap_2 (σ₀ := σ) (boxInProof σ q₃ N))) (famBox_9 N y) (FamImpl.smul c (FamImpl.productSubmodules fun k => (ζ k).toFamImpl))
+      Le (zMod_50 (elimAlgebraMap_2 (σ₀ := σ) (boxInProof σ q₃ N))) (famBox_9 N y) (FamImpl.smul c (FamImpl.pi fun k => (ζ k).toFamImpl))
         (δ₁ * Real.sqrt (Fintype.card (σ × Fin N))) := by
   intro ζ hG
   have hi := fun i : Fin N => hU (fun α => ζ (α, i)) fun α => hG (α, i)
   have h2 := actGt_12 (Nat.cast_nonneg _) hi
   have h3 := actGt h2 (FamilyOperations.uniqueApplySymmApply (boxInProof_28 σ q₃ N))
   have h4 := actGt_3 h3 (zModElim_3 σ q q₂ N)
-  have h5 := actInProof_29 (finiteIndexInProof := famBox_9 N y) (y' := FamImpl.smul c (FamImpl.productSubmodules fun k => (ζ k).toFamImpl)) h4
+  have h5 := actInProof_29 (finiteIndexInProof := famBox_9 N y) (y' := FamImpl.smul c (FamImpl.pi fun k => (ζ k).toFamImpl)) h4
     (fun _ _ => rfl)
     (fun D hD => by
-      show c • (FamImpl.productSubmodules fun k => (ζ k).toFamImpl).Y D =
-        boxSum Finset.univ fun i => c • (FamImpl.productSubmodules fun α => (ζ (α, i)).toFamImpl).Y fun o => boxInProof_28 σ q₃ N (D o) i
+      show c • (FamImpl.pi fun k => (ζ k).toFamImpl).Y D =
+        boxSum Finset.univ fun i => c • (FamImpl.pi fun α => (ζ (α, i)).toFamImpl).Y fun o => boxInProof_28 σ q₃ N (D o) i
       rw [famIdentity_28 _ D hD]
-      show c • boxSum Finset.univ (fun i => (FamImpl.productSubmodules fun α => (ζ (α, i)).toFamImpl).Y fun o α => D o (α, i)) = _
+      show c • boxSum Finset.univ (fun i => (FamImpl.pi fun α => (ζ (α, i)).toFamImpl).Y fun o α => D o (α, i)) = _
       rw [ArithmeticProofFramework.ResidueGeometry.IndepIsDenseTheory.spanIdentity_3]
       rfl)
   have hcard : ((Fintype.card (σ × Fin N) : ℕ) : ℝ) = (Fintype.card σ : ℝ) * N := by

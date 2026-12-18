@@ -8,7 +8,7 @@ public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
 public import P.ResidueBoxProfiles.RampProfileBounds.MatrixGt
 public import P.RationalPointApproximation.FamilyOperations.PointsHy
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxProfiles.RationalPointProperty.Chart
 public import P.ResidueBoxFamilies.RampProfiles.FamGtMatrix
 public import P.GaloisReductionEstimates.EquivariantFamilies.FamGt
@@ -93,8 +93,8 @@ theorem powBoundInProof_374 (hH : NeZeroMeasurableConditionCondition) (hT : Arti
       (J₀ : ∀ α : σ₀ × Fin (r + 1), w.AtTopMeasureCondition sc Q₀ ((matrixInProof_103 r (g α.1) α.2).of_applyInProof h η)),
     ∀ R' : ℕ, 2 / 5 * h * sc.G ^ 2 ≤ R' → (R' : ℝ) ≤ sc.G ^ 4 →
       CondSuccCondition (famInProof_3 (Real.toNNReal (2 / 5 * h)) (Fintype.card σ₀ * R') fun v =>
-      ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => Q₀) v 0 (famBox_5 r (FamImpl.productSubmodules fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
-        (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+      ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => Q₀) v 0 (famBox_5 r (FamImpl.pi fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+        (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (Θ ^ (-A) * Real.sqrt (Fintype.card (σ₀ × Fin (r + 1)))) := by
   obtain ⟨k1InProof, hN⟩ := OneAddMulLePowLtCeilTheory.powLeMatrix_28 hH hT
   refine ⟨k1InProof, fun ce hce A => ?_⟩
@@ -157,20 +157,20 @@ theorem powBoundInProof_374 (hH : NeZeroMeasurableConditionCondition) (hT : Arti
     have : 3 ^ r * ((r : ℝ) + 1) * (Q₀ : ℝ) * sc.T ^ 10 = (Q₀ : ℝ) * 3 ^ r * (r + 1) * sc.T ^ 10 := by ring
     rw [this]; exact hQ
   have hPowIdentity_958 : (ϖ : ℝ) * sc.G ^ 2 ≤ R' := by rw [hToNNRealEqCoeToNNReal_9]; exact hPowEqLeCeil
-  have hB := FullImpl.matrixGt_22 hByIdentity (fun a => (J a).of_applyInProof) (fun a => (J a).le_one) J hmkImpl hnm hQ'
+  have hB := CoreApproximation.matrixGt_22 hByIdentity (fun a => (J a).of_applyInProof) (fun a => (J a).le_one) J hmkImpl hnm hQ'
     differentiableOnEqExp hq' hLe_57 realInProof_86 hPowIdentity_958 (le_refl (Fintype.card σ₀ * R'))
-  have hρ : ∀ v, FullImpl.artinLSeriesFull 0 v = 0 := by intro v; cases v <;> simp [FullImpl.artinLSeriesFull]
+  have hρ : ∀ v, CoreApproximation.artinLSeriesFull 0 v = 0 := by intro v; cases v <;> simp [CoreApproximation.artinLSeriesFull]
   have hA := injectiveFam hValueNeZero_16 (Fintype.card σ₀ * R')
     (z := fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => Q₀) v 0
-      (famBox_5 r (FamImpl.productSubmodules fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
-    (z' := fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => Q₀) v (FullImpl.artinLSeriesFull 0 v)
-      (ShiftedCoefficientFamilies.famZMod (Q := fun _ : σ₀ × Fin (r + 1) => Q₁) (FullImpl.artinLSeriesFull 0 v) fun α => J α.1))
+      (famBox_5 r (FamImpl.pi fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+    (z' := fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => Q₀) v (CoreApproximation.artinLSeriesFull 0 v)
+      (ShiftedCoefficientFamilies.famZMod (Q := fun _ : σ₀ × Fin (r + 1) => Q₁) (CoreApproximation.artinLSeriesFull 0 v) fun α => J α.1))
     (fun v => by
       dsimp only
       rw [hρ v]
       exact ShiftedCoefficientFamilies.evalIdentity_33 v 0 (ToEmbeddingMeanTheory.famGtMatrix_2 w r J))
-  have submoduleZMod_127 : ∀ a, CondSuccCondition (FullImpl.famZMod_6 r 0 (J a) Q₀ ϖ R')
-      (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun β : Unit × Fin (r + 1) => (J₀ (a, β.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+  have submoduleZMod_127 : ∀ a, CondSuccCondition (CoreApproximation.famZMod_6 r 0 (J a) Q₀ ϖ R')
+      (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun β : Unit × Fin (r + 1) => (J₀ (a, β.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl))
       (Θ ^ (-(A + 1))) := fun a =>
     hN c hc1 Θ B x w sc h η m r (Fintype.card (σ₀ × Fin (r + 1))) (g a) hSet stepsInProof hrM h1r hrm hmn
       ⟨fun _ k => integralNormalizationInProof.1 a k, fun _ k => integralNormalizationInProof.2 a k⟩ hByIdentity Q₁ Q₀ hQ differentiableOnEqExp inrInProof_38 (J a) (fun l => J₀ (a, l)) R'
@@ -214,8 +214,8 @@ theorem powBoundInProof_374 (hH : NeZeroMeasurableConditionCondition) (hT : Arti
   have hsq : Real.sqrt (∑ _a : σ₀, (Θ ^ (-(A + 1))) ^ 2) = Real.sqrt (Fintype.card σ₀) * Θ ^ (-(A + 1)) := by
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.sqrt_mul (Nat.cast_nonneg _),
       Real.sqrt_sq (Real.rpow_pos_of_pos hFrameIdentity_4 _).le]
-  have hD := CondSuccCondition.comapSubmodule (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 fun _ : σ₀ × Fin (r + 1) => Q₀))
-    (artinLSeries_77 (CondSuccCondition.productSubmodules submoduleZMod_127) (le_of_eq hsq))
+  have hD := CondSuccCondition.comap (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 fun _ : σ₀ × Fin (r + 1) => Q₀))
+    (artinLSeries_77 (CondSuccCondition.pi submoduleZMod_127) (le_of_eq hsq))
   have hSqrtIdentity_32 : Real.sqrt (Fintype.card σ₀) ≤ Real.sqrt (Fintype.card (σ₀ × Fin (r + 1))) :=
     Real.sqrt_le_sqrt (by exact_mod_cast hCardIdentity_15)
   have hIdealDistinct_2 : 1 ≤ Real.sqrt (Fintype.card (σ₀ × Fin (r + 1))) :=

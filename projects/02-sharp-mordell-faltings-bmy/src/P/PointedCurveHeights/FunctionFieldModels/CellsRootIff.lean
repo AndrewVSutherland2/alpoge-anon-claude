@@ -9,7 +9,7 @@ open NumberField Module IntermediateField IsLocalRing IsDedekindDomain.HeightOne
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field.LaurentSeriesOrderTheory
-open GenusImpl GenusImpl.NormalForms PlaneCurves.NumberFieldMvPolynomialCondition_88
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms PlaneCurves.NumberFieldMvPolynomialCondition_88
 
 section
 variable {R S : Type} [CommRing R] [CommRing S] (ρ : R →+* S)

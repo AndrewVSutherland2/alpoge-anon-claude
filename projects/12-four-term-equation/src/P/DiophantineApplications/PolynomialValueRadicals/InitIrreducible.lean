@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven.Field
 
-open Classical MvPolynomial Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven.ExplicitInequalitiesImpl IntermediateField NumberField Height Module
+open Classical MvPolynomial Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven.ExplicitInequalitiesImpl IntermediateField NumberField Height Module
 open IsDedekindDomain TwoAdicEighthPowers
 
 namespace totalDegreeSum
@@ -1757,15 +1757,15 @@ theorem cardNeIsCoprime {K : Type} [Field K] [CharZero K] (G : MvPolynomial (Fin
     qNeNatDegree_6 G e hirr he x0 x1 _ hvImpl (by simpa [Fin.init] using hq 2)
   obtain ⟨MatrixIntermediateFieldCondition_4, hPowBound_80, hD3EqAdd, hr3Impl⟩ :=
     qNeNatDegree_5 G e hirr he x0 x1 h0 h1 _ hvImpl (by simpa [Fin.init] using hq3)
-  obtain ⟨constantZeroImpl, hB0, hB0'⟩ := evalNeZero_67 LatticeSubmoduleCondition hAevalGtElim
+  obtain ⟨argumentInProof_141, hB0, hB0'⟩ := evalNeZero_67 LatticeSubmoduleCondition hAevalGtElim
   obtain ⟨B1Impl, hB1, hB1'⟩ := evalNeZero_67 IsNoetherianRingIsAlgebraicCondition hQ1Impl
   obtain ⟨B2Impl, hB2, sumFinsuppEquivProdFinsuppInProof_4⟩ := evalNeZero_67 valuationSubringInProof_4 hQ2Impl
   obtain ⟨MatrixDetCondition, frameInProof_3, hFrame_92⟩ := evalNeZero_67 MatrixIntermediateFieldCondition_4 hPowBound_80
-  refine ⟨BbImpl ∪ constantZeroImpl ∪ B1Impl ∪ B2Impl ∪ MatrixDetCondition, ?_, fun al halImpl => ?_⟩
-  · have := Finset.card_union_le (BbImpl ∪ constantZeroImpl ∪ B1Impl ∪ B2Impl) MatrixDetCondition
-    have := Finset.card_union_le (BbImpl ∪ constantZeroImpl ∪ B1Impl) B2Impl
-    have := Finset.card_union_le (BbImpl ∪ constantZeroImpl) B1Impl
-    have := Finset.card_union_le BbImpl constantZeroImpl
+  refine ⟨BbImpl ∪ argumentInProof_141 ∪ B1Impl ∪ B2Impl ∪ MatrixDetCondition, ?_, fun al halImpl => ?_⟩
+  · have := Finset.card_union_le (BbImpl ∪ argumentInProof_141 ∪ B1Impl ∪ B2Impl) MatrixDetCondition
+    have := Finset.card_union_le (BbImpl ∪ argumentInProof_141 ∪ B1Impl) B2Impl
+    have := Finset.card_union_le (BbImpl ∪ argumentInProof_141) B1Impl
+    have := Finset.card_union_le BbImpl argumentInProof_141
     omega
   · simp only [Finset.mem_union, not_or] at halImpl
     obtain ⟨⟨⟨⟨hab, ha0⟩, ha1Impl⟩, ha2Impl⟩, ha3Impl⟩ := halImpl

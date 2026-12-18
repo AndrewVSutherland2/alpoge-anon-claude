@@ -10,7 +10,7 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocal
 noncomputable section
 namespace ArtinLSeries.SubTranscendentalCondition.PiCongrLeftMapUnivEquivTheory_2
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field
 open scoped NNReal
 

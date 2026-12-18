@@ -1,4 +1,4 @@
-import P.FaltingsHeightBounds.SemiabelianReduction.AbcAndLogarithmicRadicalBound
+import P.FaltingsHeightBounds.SemiabelianReduction.IntegralClosureAdjoin
 
 noncomputable section
 

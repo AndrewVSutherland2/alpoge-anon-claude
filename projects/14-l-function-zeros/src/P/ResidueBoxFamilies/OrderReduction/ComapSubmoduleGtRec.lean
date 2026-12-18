@@ -190,10 +190,10 @@ theorem cardZModGt_2 {κ : Type} [Fintype κ] [DecidableEq κ] {m : κ → ℕ} 
   rw [h1, Finset.prod_congr rfl fun k _ => h2 k, Fintype.card_pi]
   simp [ZMod.card]
 
-theorem comapSubmoduleGtRec (A : ∀ α, FamImpl w (ZMod (q α))) (B : ∀ α, FamImpl w (ZMod (q' α))) :
-    CondSuccCondition (comapSubmodule (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (ResidueGeometry.uniqueApplySymmApply _)
-        (FamImpl.box (FamImpl.productSubmodules A) (FamImpl.productSubmodules B)))
-      (FamImpl.productSubmodules fun s => Sum.rec (motive := fun s => FamImpl w (ZMod (Sum.elim q q' s))) A B s) 0 := by
+theorem comapGtRec (A : ∀ α, FamImpl w (ZMod (q α))) (B : ∀ α, FamImpl w (ZMod (q' α))) :
+    CondSuccCondition (comap (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (ResidueGeometry.uniqueApplySymmApply _)
+        (FamImpl.box (FamImpl.pi A) (FamImpl.pi B)))
+      (FamImpl.pi fun s => Sum.rec (motive := fun s => FamImpl w (ZMod (Sum.elim q q' s))) A B s) 0 := by
   intro X hX
   have hBoundedDegreeIdentity : ∀ s, IsUniformLocal fun o => X o s := fun s => ZeroFreeHalfPlane.volumeIco (X := fun s o => X o s) hX s
   obtain ⟨𝒦, spanInProof_19, hmem, -⟩ := matrixConditionMembership (W := w.A.toGaussianGeometry) (cardZModGt_2 hX)
@@ -204,9 +204,9 @@ theorem comapSubmoduleGtRec (A : ∀ α, FamImpl w (ZMod (q α))) (B : ∀ α, F
       Finset.univ.map Function.Embedding.inl ∪ Finset.univ.map Function.Embedding.inr := by
     ext x
     cases x <;> simp
-  have key : (FamImpl.productSubmodules fun s => Sum.rec (motive := fun s => FamImpl w (ZMod (Sum.elim q q' s))) A B s).Y X =
-      (comapSubmodule (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (ResidueGeometry.uniqueApplySymmApply _)
-        (FamImpl.box (FamImpl.productSubmodules A) (FamImpl.productSubmodules B))).Y X := by
+  have key : (FamImpl.pi fun s => Sum.rec (motive := fun s => FamImpl w (ZMod (Sum.elim q q' s))) A B s).Y X =
+      (comap (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (ResidueGeometry.uniqueApplySymmApply _)
+        (FamImpl.box (FamImpl.pi A) (FamImpl.pi B))).Y X := by
     change boxSum Finset.univ (fun s => (Sum.rec (motive := fun s => FamImpl w (ZMod (Sum.elim q q' s))) A B s).Y
         fun o => X o s) =
       boxSum Finset.univ (fun α => (A α).Y fun o => X o (Sum.inl α)) ⊞₂

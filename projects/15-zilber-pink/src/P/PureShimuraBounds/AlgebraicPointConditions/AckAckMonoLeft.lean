@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.AlgebraicPointConditions.ExplicitConstantsFormCondition
-import P.PureShimuraBounds.AlgebraicPointConditions.AbcStatementUniform
+import P.PureShimuraBounds.AlgebraicPointConditions.UniformOptimalBounds
 import P.PureShimuraBounds.EffectiveWitnesses.AckAckSuccSucc
 
 set_option autoImplicit false
@@ -74,9 +74,9 @@ theorem minpolyIdentityMulIdentity : ExplicitConstantsFormCondition_4 := fun sp 
   exact ⟨8 * b, r, θ, ζ, modelInProof_11 finsuppAntidiagIffDegree (by omega), fin sp fr M0 M3Impl z' finsuppAntidiagIffDegree t (d b (by omega)) (c b (by omega)) (by omega) (by omega)
     le_rfl (by omega)⟩
 
-theorem mvPolynomialIff {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 18 R) (s : ℕ) : 8 * F (F (s + 65536)) ≤ ackermannBound s := by
-  have b : ContainsSpecialLinearImpl (s + 65536) := le_add_self
-  have b1Impl : ContainsSpecialLinearImpl (F (s + 65536)) := b.trans (PureShimuraBounds.J.idLeG g _)
+theorem mvPolynomialIff {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ R, IsLarge R → F R ≤ ack 18 R) (s : ℕ) : 8 * F (F (s + 65536)) ≤ ackermannBound s := by
+  have b : IsLarge (s + 65536) := le_add_self
+  have b1Impl : IsLarge (F (s + 65536)) := b.trans (PureShimuraBounds.J.idLeG g _)
   have u : s + 65536 ≤ ack 20 (s + 5) := by
     have := PureShimuraBounds.J.powLeAck_2 (m := 19) (i := 3) (by decide) (by decide) (s + 4)
     have := lt_ack_right (19 + 1) (s + 4)
@@ -94,7 +94,7 @@ theorem adjoinEqTop_6 : ExplicitConstantsFormCondition := fun sp fr mv F ok matr
     ⟨h, fun n L J M s a b c d e => let ⟨r, θ, ζ, u, _⟩ := h n L J M s a b c d e; ⟨r, θ, ζ, u⟩⟩
   intro n L J M s m smImpl M0 M3Impl l
   have g := ok.grImpl.1.tosubmoduleCompletion
-  have b : ContainsSpecialLinearImpl (s + 65536) := le_add_self
+  have b : IsLarge (s + 65536) := le_add_self
   have r := PureShimuraBounds.J.idLeG g
   have subgroupZMod_6 : ∀ {x}, s ≤ x → MatrixDerivationCondition L x := fun o => ⟨smImpl.1.trans o, fun a j k => (smImpl.2 a j k).trans (Int.ofNat_le.2 o)⟩
   obtain ⟨J', j1Impl, j2Impl⟩ := ok.y0Impl n L _ b (subgroupZMod_6 le_self_add) J m

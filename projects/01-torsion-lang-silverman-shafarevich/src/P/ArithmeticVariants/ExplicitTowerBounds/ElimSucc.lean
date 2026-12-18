@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition2
 
 noncomputable section
-namespace Arithmetic.PointsImpl.UnivGcdCondition
+namespace Arithmetic.ExplicitTowerBounds.UnivGcdCondition
 open NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 open Arithmetic.V.EffectiveForm (Bounded Exceptional TangentImpl matrixDet_3)
 open Fintype (card)
@@ -181,4 +181,4 @@ theorem logHeightCons_2 {F : Type} [Field F] [NumberField F] {n : ℕ} (x : Fin 
   rw [logHeight₁_eq_logHeight, h]
   exact logHeight_comp_le _ _
 
-end Arithmetic.PointsImpl.UnivGcdCondition
+end Arithmetic.ExplicitTowerBounds.UnivGcdCondition

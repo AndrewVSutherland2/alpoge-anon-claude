@@ -10,7 +10,7 @@ namespace PureShimuraBounds.B
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower
 open Matrix PureShimura
 open SiegelModularVarieties (Pt adjoinLeSubmodule CoreCondition)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le MvPolynomialEvalCondition_9 polynomialIdentity_2 integralBoundEqMin up cardLeMinpoly rBound)
+open SiegelOptimalBounds (IsLarge E Le MvPolynomialEvalCondition_9 polynomialIdentity_2 integralBoundEqMin up cardLeMinpoly rBound)
 open SiegelOptimalBounds.U (A)
 
 theorem SubgroupClosedCondition_2.mono {n : ℕ} {L : LieLattice n} {J Γ} {C C' : ℕ → ℕ} (h : OptimalBound L J Γ C) (l : ∀ δ, C δ ≤ C' δ) : OptimalBound L J Γ C' :=
@@ -26,11 +26,11 @@ theorem comapDistinct {n R R' : ℕ} {L : LieLattice n} {J Γ} (h : Index L J Γ
   ⟨h.1, h.2.imp fun _ a => ⟨a.1.trans l, a.2⟩⟩
 theorem isHomogeneousIdentity {κ : Type} {a b : ℕ} {P : MvPolynomial κ ℂ} (h : SiegelOptimalBounds.SubfieldWittVectorCondition Set.univ a P) (l : a ≤ b) : SiegelOptimalBounds.SubfieldWittVectorCondition Set.univ b P :=
   ⟨h.1.imp fun _ k => ⟨k.1.trans l, k.2⟩, h.2⟩
-theorem aE {m x k a : ℕ} (powBoundCastInjective : ContainsSpecialLinearImpl x) (h : A m x k a) (j : ℕ) : A m x (k + 2 * j) (E j a) := by
+theorem aE {m x k a : ℕ} (powBoundCastInjective : IsLarge x) (h : A m x k a) (j : ℕ) : A m x (k + 2 * j) (E j a) := by
   induction j with
   | zero => rwa [SiegelOptimalBounds.rIdentity_4]
   | succ j ih => rw [add_comm j, ← SiegelOptimalBounds.addIdentity_3, mul_add, add_comm (2 * 1), ← add_assoc]; exact ih.E1Impl powBoundCastInjective
-theorem computableGtPow_5 (M y : ℕ) (b : ContainsSpecialLinearImpl y) (l : M ≤ y) (n : ℕ) : A 3 y (3 * n) ((fun δ => ack 8 (δ + M + 3))^[n] y) := by
+theorem computableGtPow_5 (M y : ℕ) (b : IsLarge y) (l : M ≤ y) (n : ℕ) : A 3 y (3 * n) ((fun δ => ack 8 (δ + M + 3))^[n] y) := by
   induction n with
   | zero => exact A.subInProof_2 le_rfl
   | succ n ih =>
@@ -49,7 +49,7 @@ theorem ackBound {s g R M N q b Δ R' δ : ℕ} (g1 : g ≤ E 8 (s + 65536)) (r 
     E 1 (2 * q * b * ((fun δ => ack 8 (δ + M + 3))^[g ^ 2 + 2] (Δ * (2 * b * E 1 (δ + R')) + ack 8 (Δ + M + 3)) ^ (g ^ 2 + 2) + 4 ^ g) + R') ≤
       ack 12 (δ + s + 1) := by
   refine le_trans ?_ (fin (δ + s))
-  have powBoundCastInjective : ContainsSpecialLinearImpl (δ + s + 65536) := Nat.le_add_left _ _
+  have powBoundCastInjective : IsLarge (δ + s + 65536) := Nat.le_add_left _ _
   have a0 : A 4 (δ + s + 65536) 16 (E 8 (s + 65536)) := aE powBoundCastInjective (A.subInProof_2 (k := 0) (by omega)) 8
   have elimMono : A 4 (δ + s + 65536) 16 g := g1.trans a0
   have a1 : A 4 (δ + s + 65536) 21 (SiegelOptimalBounds.subMembership g) := A.analyticAtIdentity powBoundCastInjective (Le.primrecGtFactorial (Le.subInProof_2 (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 elimMono) Le.ackBound)).polynomialIdentityAckLeAck))

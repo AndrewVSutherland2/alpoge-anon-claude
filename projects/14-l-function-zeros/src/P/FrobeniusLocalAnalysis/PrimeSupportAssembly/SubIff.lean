@@ -17,12 +17,12 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 set_option maxHeartbeats 800000 in
 theorem subIff_2 :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       IntegralIdentityLogCondition subalgebraInProof.w R.sc' subalgebraInProof.mvPolynomialInProof_5 subalgebraInProof.q ∧ IntegralIdentityLogCondition subalgebraInProof.w R.sc' subalgebraInProof.mvPolynomialInProof_5 R.q' ∧
       (Fintype.card subalgebraInProof.w.D : ℝ) * R.q' ≤ R.sc'.τ * subalgebraInProof.q / 32 := by
   intro β₀ A a K₀ Q cH
-  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 primitiveElementConstantImpl c B => ?_⟩
+  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 argumentInProof_152 c B => ?_⟩
   have hB' : 0 ≤ max B 0 := le_max_right _ _
   have hLogEqLogNatCastNonneg_11 : 0 ≤ Real.log (Q : ℝ) := Real.log_natCast_nonneg Q
   refine ⟨(128 * max B 0 + Real.log (Q : ℝ) + 2) ^ 4 + 8, fun subalgebraInProof R hx => ?_⟩
@@ -47,10 +47,10 @@ theorem subIff_2 :
   have hc1 : 1 ≤ c := le_trans R.hOneLeCH R.hCHLeC
   have hT : (100 : ℝ) ≤ subalgebraInProof.sc.T := subalgebraInProof.sc.tEqLeSelfPowLe
   have isPreconnectedInProof_12 : subalgebraInProof.sc.T ≤ subalgebraInProof.sc.T ^ c := le_self_pow₀ (by linarith) (by omega)
-  have hh : subalgebraInProof.sc.T ≤ subalgebraInProof.h := le_trans isPreconnectedInProof_12 subalgebraInProof.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh : subalgebraInProof.sc.T ≤ subalgebraInProof.h := le_trans isPreconnectedInProof_12 subalgebraInProof.scales.hPowLeH
   have hhT : subalgebraInProof.h ≤ subalgebraInProof.h * subalgebraInProof.sc.T := le_mul_of_one_le_right (by linarith) (by linarith)
   have hSubalgebraIdentity_15 : subalgebraInProof.h ≤ subalgebraInProof.sc.lo :=
-    le_trans hhT (le_trans (le_self_pow₀ (by nlinarith) (by omega)) subalgebraInProof.isDedekindDomainNeIsIntegral.mulBoundInProof_2)
+    le_trans hhT (le_trans (le_self_pow₀ (by nlinarith) (by omega)) subalgebraInProof.scales.mulBoundInProof_2)
   have hOneLeLo : (1 : ℝ) ≤ subalgebraInProof.sc.lo := by linarith
   have hLtOfMulLtMulLeft : subalgebraInProof.sc.lo ≤ subalgebraInProof.sc.Y := by
     obtain ⟨P, hP⟩ := Finset.nonempty_of_sum_ne_zero (s := R.sc'.ω.S) (f := R.sc'.ω.w)
@@ -62,7 +62,7 @@ theorem subIff_2 :
   have hY0Impl : (0 : ℝ) < subalgebraInProof.sc.Y := by linarith
   have hLogEqLogNonneg_33 : 0 ≤ Real.log subalgebraInProof.sc.Y := Real.log_nonneg hHahnSeriesIdentity
   have hLLeY : Real.log subalgebraInProof.sc.Y ≤ max B 0 * (4 * s) := by
-    have h1 := subalgebraInProof.isDedekindDomainNeIsIntegral.hLogBound_5
+    have h1 := subalgebraInProof.scales.hLogBound_5
     have h2 : B * Real.log subalgebraInProof.x ≤ max B 0 * Real.log subalgebraInProof.x :=
       mul_le_mul_of_nonneg_right (le_max_left _ _) hLogEqLogPos_4
     have h3 : max B 0 * Real.log subalgebraInProof.x ≤ max B 0 * (4 * s) := mul_le_mul_of_nonneg_left differentiableOnEqExp hB'
@@ -104,7 +104,7 @@ theorem subIff_2 :
   have hLeTransIdentity_42 : (R.q' : ℝ) ≤ subalgebraInProof.q := by nlinarith
   have hd : (Fintype.card subalgebraInProof.w.D : ℝ) ≤ subalgebraInProof.x := by
     have hdc : (Fintype.card subalgebraInProof.w.D : ℝ) ≤ subalgebraInProof.w.algebraMapInProof := subalgebraInProof.w.algebraMapInProof_5.finrankPos
-    have hclImpl := subalgebraInProof.isDedekindDomainNeIsIntegral.algebraMapLeS
+    have hclImpl := subalgebraInProof.scales.algebraMapLeS
     have hLogLeLx : Real.log subalgebraInProof.x ≤ subalgebraInProof.x := by linarith [Real.log_le_sub_one_of_pos hx0]
     rcases le_or_gt 1 subalgebraInProof.w.algebraMapInProof with h1 | h1
     · have : subalgebraInProof.w.algebraMapInProof ≤ subalgebraInProof.w.algebraMapInProof ^ 10 := le_self_pow₀ h1 (by norm_num)

@@ -5,8 +5,8 @@ noncomputable section
 
 namespace Arithmetic.MilnorWood.MarkedCurves.SubmoduleMvPolynomialCondition_3
 
-open GenusImpl.MetricBallCondition
-open GenusImpl.MetricBallCondition Set Cone GenusImpl
+open PointedCurveNormalForms.MetricBallCondition
+open PointedCurveNormalForms.MetricBallCondition Set Cone PointedCurveNormalForms
 open scoped LaurentSeries
 
 namespace cellsRootIff_3
@@ -14,9 +14,9 @@ namespace cellsRootIff_3
 open Filter Topology Metric
 
 theorem hIdentity {R R' R'' : Type} [CommRing R] [CommRing R'] [CommRing R''] {g : ℕ}
-    (C : GenusImpl.MvPolynomialPolynomialConstBallData R g) (ρ : R →+* R') (σ : R' →+* R'') :
+    (C : PointedCurveNormalForms.MvPolynomialPolynomialConstBallData R g) (ρ : R →+* R') (σ : R' →+* R'') :
     (C.map ρ).map σ = C.map (σ.comp ρ) := by
-  simp only [GenusImpl.MvPolynomialPolynomialConstBallData.map, GenusImpl.MvPolynomialPolynomialConstBallData.mk.injEq, true_and]
+  simp only [PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.map, PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.mk.injEq, true_and]
   funext j
   ext n
   simp
@@ -93,7 +93,7 @@ theorem cellsRootIff_3 : ArithmeticGeneratorsCondition_17 := by
     (G.s ^ e) Φ hg hiso.1 hSubtypeIdentity_6.1
   obtain ⟨t, ht⟩ := (Algebra.FiniteType.out : (⊤ : Subalgebra ℚ R).FG)
   let extra : Finset G.K := T ∪ {(G.s : G.K), ((G.s⁻¹ : G.Kˣ) : G.K)} ∪
-    (GenusImpl.rangeIccInProof g).image (fun p => ((D.c p.1 p.2 : G.O) : G.K))
+    (PointedCurveNormalForms.rangeIccInProof g).image (fun p => ((D.c p.1 p.2 : G.O) : G.K))
   let S : Subalgebra ℚ G.K := (⊤ : Subalgebra ℚ R).map ρ'.toRatAlgHom ⊔
     Algebra.adjoin ℚ (extra : Set G.K)
   have hSubalgebraIdentity_21 : S.FG := (Subalgebra.FG.map _ ⟨t, ht⟩).sup (Subalgebra.fg_adjoin_finset _)
@@ -113,7 +113,7 @@ theorem cellsRootIff_3 : ArithmeticGeneratorsCondition_17 := by
   have hμ₀ : ιS (μ₀ : S) = ((G.s ^ e : G.Kˣ) : G.K) := by
     rw [← hUnitsIdentity_5, ← map_zpow]
     rfl
-  let C₀ : GenusImpl.MvPolynomialPolynomialConstBallData S g := M.toMvPolynomialPolynomialConstBallData.map hMap_300
+  let C₀ : PointedCurveNormalForms.MvPolynomialPolynomialConstBallData S g := M.toMvPolynomialPolynomialConstBallData.map hMap_300
   have hIsAdmissibleIdentity : C₀.IsAdmissibleImpl := ((CharZeroGeneralTypeCondition R g M.toMvPolynomialPolynomialConstBallData hM.1).2.2.2.2.2.1 S hMap_300).1
   have hExtra : C₀.map ιS = M.toMvPolynomialPolynomialConstBallData.map ρ' := by
     simp only [C₀, cellsRootIff_3.hIdentity, hAlgebraMapNeRoot_3]
@@ -164,7 +164,7 @@ theorem cellsRootIff_3 : ArithmeticGeneratorsCondition_17 := by
   have hNormLeX : ∀ p, ((D₀.evalIdentity_2 p : S) : G.K) = ((D.evalIdentity_2 p : G.O) : G.K) := by
     intro p
     rcases p with ⟨j, w⟩ | ⟨i, j⟩
-    · exact congrArg (fun K => GenusImpl.MvPolynomialPolynomialConstBallData.c K j w) hExtra_6
+    · exact congrArg (fun K => PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.c K j w) hExtra_6
     · exact congrFun (hAevalEqAlgebraMap_3 i) j
   obtain ⟨r₀, hr₀, E, hE⟩ := aevalEqZero_7.cellsInProof_5 G S hSubalgebraIdentity_21
   obtain ⟨r₁, hr₁, hr₁'⟩ := cellsRootIff_3.ballEqU G t hMap_300 ιS E ρ N (modularFormEta : S)
@@ -186,7 +186,7 @@ theorem cellsRootIff_3 : ArithmeticGeneratorsCondition_17 := by
   let complexInProof_29 := fun u : ℂ => ((IsDomainHenselianLocalRingCondition S).2 μ₀).2 Φ₀ pointIsOfFinAddOrder.1 |>.2.2.1 ℂ (E u)
   let M' : ℂ → CellData ℂ g n := fun u => if u = 0 then D.map G.ev else D₀.map (E u)
   let Ψ : ℂ → ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩ := fun u => if u = 0 then AlgEquiv.refl else (complexInProof_29 u).choose
-  have hOrderDistinct : hExtra_7.cardLeDistBound = D.cardLeDistBound := congrArg GenusImpl.MvPolynomialPolynomialConstBallData.cardLeDistBound hExtra_6
+  have hOrderDistinct : hExtra_7.cardLeDistBound = D.cardLeDistBound := congrArg PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.cardLeDistBound hExtra_6
   refine ⟨M', ⟨hN, r, hCompletionIdentityEqUnfold, ?_, ?_, Ψ, ?_, ?_⟩, by simp [M']⟩
   · intro p
     have hmem : (D₀.evalIdentity_2 p : S).1 ∈ G.O := by rw [hNormLeX]; exact (D.evalIdentity_2 p).2

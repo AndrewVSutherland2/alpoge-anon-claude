@@ -307,7 +307,7 @@ private lemma eqnEqAevalIdentity (hc : s.CoreMvPolynomialOthersOthersData n ρ c
 
 private def towerLast (hc : s.CoreMvPolynomialOthersOthersData n ρ coreInProof_3) :
     (mvPolynomialIntegralClosure isFractionRingRingEquivOfRingEquiv hc).TowerDependentDegreeDependentData where
-  towerImpl := Fin.last n
+  primitive := Fin.last n
   zMembership_3 := lastMemUnivFilter n s
   degree := s.degree
   degree_pos := hc.degree_pos

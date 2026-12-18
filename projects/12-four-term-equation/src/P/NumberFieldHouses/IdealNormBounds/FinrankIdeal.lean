@@ -101,7 +101,7 @@ def NumberFieldFinrankCondition_237 : Prop := ∀ (F : Type) [Field F] [NumberFi
   (∀ x, varLocalHeight (totalDegreeMul R x) ≤ 10 * finrank ℚ F * AbcStatement.ht X) ∧
   (∀ x ∈ ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.a, LtImpl.b, LtImpl.c} : Set (LtImpl r)), varLocalHeight (totalDegreeMul R x) ≤ AbcStatement.ht X + arithmeticInProof_18 (finrank ℚ F) r * logDiscr F) ∧
   (varLocalHeight (totalDegreeMul R LtImpl.coeffGt) ≤ AbcStatement.ht X / r + arithmeticInProof_18 (finrank ℚ F) r * logDiscr F ∧
-    varLocalHeight (totalDegreeMul R LtImpl.eighthPowerDifference) ≤ AbcStatement.ht X / r + arithmeticInProof_18 (finrank ℚ F) r * logDiscr F) ∧
+    varLocalHeight (totalDegreeMul R LtImpl.equivPerm_2) ≤ AbcStatement.ht X / r + arithmeticInProof_18 (finrank ℚ F) r * logDiscr F) ∧
   varLocalHeight (totalDegreeMul R LtImpl.m) ≤ arithmeticInProof_18 (finrank ℚ F) r * logDiscr F
 
 def NumberFieldAbcStatementCondition_5 : Prop := ∀ (F : Type) [Field F] [NumberField F] (r : ℕ), 2 ≤ r → ∀ (δ : ℝ) (X : F) (R : NumberFieldMvPolynomialRelInfinite F r),

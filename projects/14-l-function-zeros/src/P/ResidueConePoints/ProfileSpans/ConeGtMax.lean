@@ -17,7 +17,7 @@ import P.ResidueConePoints.ProfileSpans.MatrixConditionCone
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl
+namespace ArtinLSeries.ProfileConeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
@@ -199,4 +199,4 @@ theorem coneGtMax (hW : ZeroFreeHalfPlane.IooCondition) {ξ₁ ξ₂ : σ → �
           dist ((P₁ E ⊞₂ P₂ V) ⊞₂ h T) ((P₁ E ⊞₂ P₂ E') ⊞₂ h T) := dist_triangle _ _ _
     _ ≤ δ₁ + δ₂ := add_le_add hDistEqBy_43 hDistEqBy_49
 
-end ArtinLSeries.IsSaturatedImpl
+end ArtinLSeries.ProfileConeEstimates

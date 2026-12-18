@@ -70,7 +70,7 @@ theorem logHeightBound_67 {ι : Type} [Fintype ι] (Q : MvPolynomial ι ℤ) :
 end logHeightInProof_36
 
 open Module NumberField MvPolynomial Height in
-theorem langCondition_4 : LangCondition := by
+theorem rootHeightLeParamHeight : RootHeightLeParamHeight := by
   intro _ normLeC ι _ P
   choose C hC0Impl hC using fun Q : MvPolynomial ι ℤ => logHeightBound_67 Q
   refine ⟨2 * ∑ i ∈ P.support, C (P.coeff i) + P.natDegree,

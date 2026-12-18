@@ -36,8 +36,8 @@ theorem StepSubmoduleSystemCondition.mprInProof {ρ₁ κ₁ matrixInProof_992 k
 theorem StepSubmoduleSystemCondition.reflImpl (s : FilteredColumnSystem BinaryIndex ρ κ) : StepSubmoduleSystemCondition s s id id := ⟨fun _ _ => rfl, fun _ => rfl, fun _ => rfl⟩
 
 theorem StepSubmoduleSystemCondition.le [Fintype ρ] [DecidableEq ρ] [Fintype κ] [Fintype ρ'] [DecidableEq ρ'] [Fintype κ']
-    {f : ColumnFunctional BinaryIndex} (hf : MatrixIsAdmissibleCondition I E f) {s : FilteredColumnSystem BinaryIndex ρ κ} {s' : FilteredColumnSystem BinaryIndex ρ' κ'} (hs : s.IsAdmissible (LocalImpl I E))
-    (hs' : s'.IsAdmissible (LocalImpl I E)) {e : ρ ≃ ρ'} {g : κ → κ'} (h : StepSubmoduleSystemCondition s s' e g) : f s ≤ f s' := by
+    {f : ColumnFunctional BinaryIndex} (hf : MatrixIsAdmissibleCondition I E f) {s : FilteredColumnSystem BinaryIndex ρ κ} {s' : FilteredColumnSystem BinaryIndex ρ' κ'} (hs : s.IsAdmissible (IsStepFiltration I E))
+    (hs' : s'.IsAdmissible (IsStepFiltration I E)) {e : ρ ≃ ρ'} {g : κ → κ'} (h : StepSubmoduleSystemCondition s s' e g) : f s ≤ f s' := by
   classical
   refine hf s' s ((1 : Matrix ρ' ρ' ℤ).submatrix e (Equiv.refl _)) ((1 : Matrix ρ' ρ' ℤ).submatrix (Equiv.refl _) e)
     ((1 : Matrix κ' κ' ℤ).submatrix (Equiv.refl _) g) hs' hs ?_ ?_ ?_ fun i i' hi => ?_
@@ -90,8 +90,8 @@ theorem subsemiringDep_24 (s : FilteredColumnSystem BinaryIndex ρ κ) : subsemi
     by rintro (⟨⟨⟩⟩ | i); rfl⟩
 
 theorem subsemiringDep.eq [Fintype ρ] [DecidableEq ρ] [Fintype κ] [Fintype ρ'] [DecidableEq ρ'] [Fintype κ']
-    {f : ColumnFunctional BinaryIndex} (hf : MatrixIsAdmissibleCondition I E f) {s : FilteredColumnSystem BinaryIndex ρ κ} {s' : FilteredColumnSystem BinaryIndex ρ' κ'} (hs : s.IsAdmissible (LocalImpl I E))
-    (hs' : s'.IsAdmissible (LocalImpl I E)) (h : subsemiringDep s s') : f s = f s' := by
+    {f : ColumnFunctional BinaryIndex} (hf : MatrixIsAdmissibleCondition I E f) {s : FilteredColumnSystem BinaryIndex ρ κ} {s' : FilteredColumnSystem BinaryIndex ρ' κ'} (hs : s.IsAdmissible (IsStepFiltration I E))
+    (hs' : s'.IsAdmissible (IsStepFiltration I E)) (h : subsemiringDep s s') : f s = f s' := by
   obtain ⟨_, _, h₁⟩ := h.symm
   obtain ⟨_, _, h₂⟩ := h
   exact le_antisymm (h₂.le hf hs hs') (h₁.le hf hs' hs)
@@ -104,7 +104,7 @@ structure MatrixValidIsAdmissibleSData : Type 1 where
   [sInProof_3 : DecidableEq ρ]
   [sInProof_2 : Fintype κ]
   {s : FilteredColumnSystem BinaryIndex ρ κ}
-  valid : s.IsAdmissible (LocalImpl I E)
+  valid : s.IsAdmissible (IsStepFiltration I E)
 
 attribute [instance] MatrixValidIsAdmissibleSData.sInProof_4 MatrixValidIsAdmissibleSData.sInProof_3 MatrixValidIsAdmissibleSData.sInProof_2
 
@@ -113,12 +113,12 @@ instance : Setoid (MatrixValidIsAdmissibleSData I E) := ⟨fun a b => subsemirin
 variable (I E) in
 def MvPolynomialSubringCondition : Type 1 := Quotient (inferInstance : Setoid (MatrixValidIsAdmissibleSData I E))
 
-def idealInclusion [Fintype ρ] [DecidableEq ρ] [Fintype κ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (LocalImpl I E)) : MvPolynomialSubringCondition I E :=
+def idealInclusion [Fintype ρ] [DecidableEq ρ] [Fintype κ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (IsStepFiltration I E)) : MvPolynomialSubringCondition I E :=
   Quotient.mk _ ⟨hs⟩
 
 @[elab_as_elim]
 theorem MvPolynomialSubringCondition.adjoinEqTop {p : MvPolynomialSubringCondition I E → Prop} (a : MvPolynomialSubringCondition I E) (h : ∀ {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ]
-    {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (LocalImpl I E)), p (idealInclusion hs)) : p a :=
+    {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (IsStepFiltration I E)), p (idealInclusion hs)) : p a :=
   Quotient.inductionOn a fun a => h a.valid
 
 instance : Add (MvPolynomialSubringCondition I E) :=
@@ -127,7 +127,7 @@ instance : Add (MvPolynomialSubringCondition I E) :=
 instance : Zero (MvPolynomialSubringCondition I E) := ⟨idealInclusion isAdmissibleInProof_7⟩
 
 theorem idealInclusionIdentity_5 [Fintype ρ] [DecidableEq ρ] [Fintype κ] [Fintype ρ'] [DecidableEq ρ'] [Fintype κ'] {s : FilteredColumnSystem BinaryIndex ρ κ}
-    {s' : FilteredColumnSystem BinaryIndex ρ' κ'} (hs : s.IsAdmissible (LocalImpl I E)) (hs' : s'.IsAdmissible (LocalImpl I E)) :
+    {s' : FilteredColumnSystem BinaryIndex ρ' κ'} (hs : s.IsAdmissible (IsStepFiltration I E)) (hs' : s'.IsAdmissible (IsStepFiltration I E)) :
     idealInclusion hs + idealInclusion hs' = idealInclusion (isAdmissibleInProof_3 hs hs') := rfl
 
 theorem MvPolynomialSubringCondition.addIdentity_183 (a b c : MvPolynomialSubringCondition I E) : a + b + c = a + (b + c) :=
@@ -148,17 +148,17 @@ instance : AddCommMonoid (MvPolynomialSubringCondition I E) where
 def quotientOutInProof (f : ColumnFunctional BinaryIndex) (a : MvPolynomialSubringCondition I E) : ℝ := f (Quotient.out a).s
 
 theorem quotientOutIdentity [Fintype ρ] [DecidableEq ρ] [Fintype κ] {f : ColumnFunctional BinaryIndex} (hf : MatrixIsAdmissibleCondition I E f) {s : FilteredColumnSystem BinaryIndex ρ κ}
-    (hs : s.IsAdmissible (LocalImpl I E)) : quotientOutInProof f (idealInclusion hs) = f s :=
+    (hs : s.IsAdmissible (IsStepFiltration I E)) : quotientOutInProof f (idealInclusion hs) = f s :=
   subsemiringDep.eq hf (Quotient.out (idealInclusion hs)).valid hs (Quotient.mk_out (⟨hs⟩ : MatrixValidIsAdmissibleSData I E))
 
 def matrixInProof_282 (Δ : MvPolynomialSubringCondition I E → ℝ) : ColumnFunctional BinaryIndex := fun {ρ κ} s =>
   Δ (@Classical.epsilon _ ⟨0⟩ fun a => ∃ (_ : Fintype ρ) (_ : DecidableEq ρ) (_ : Fintype κ)
-    (hs : s.IsAdmissible (LocalImpl I E)), a = idealInclusion hs)
+    (hs : s.IsAdmissible (IsStepFiltration I E)), a = idealInclusion hs)
 
 theorem matrixEqIdealInclusion [Fintype ρ] [DecidableEq ρ] [Fintype κ] (Δ : MvPolynomialSubringCondition I E → ℝ) {s : FilteredColumnSystem BinaryIndex ρ κ}
-    (hs : s.IsAdmissible (LocalImpl I E)) : matrixInProof_282 Δ s = Δ (idealInclusion hs) := by
+    (hs : s.IsAdmissible (IsStepFiltration I E)) : matrixInProof_282 Δ s = Δ (idealInclusion hs) := by
   obtain ⟨_, _, _, hs', h⟩ := Classical.epsilon_spec (p := fun a => ∃ (_ : Fintype ρ) (_ : DecidableEq ρ)
-    (_ : Fintype κ) (hs : s.IsAdmissible (LocalImpl I E)), a = idealInclusion hs) ⟨idealInclusion hs, _, _, _, hs, rfl⟩
+    (_ : Fintype κ) (hs : s.IsAdmissible (IsStepFiltration I E)), a = idealInclusion hs) ⟨idealInclusion hs, _, _, _, hs, rfl⟩
   exact congrArg Δ (h.trans (Quotient.sound (subsemiringDep.reflImpl s)))
 
 end ArithmeticProofFramework.FlatRealization.AddSubmonoidBddBelowTheory

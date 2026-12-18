@@ -10,16 +10,16 @@ structure Sc where
   F : ℕ → ℕ
   R : ℕ
   mono : Monotone F
-  le : ∀ x, ContainsSpecialLinearImpl x → finrankEqSubmodule^[99] x ≤ F x
-  factorialBound : ContainsSpecialLinearImpl R
-def starIdentity_4 (m : ℕ) {R : ℕ} (b : ContainsSpecialLinearImpl R) : Sc := ⟨ack (m + 4), R, ack_mono_right _, fun _ b => (ackBound_7 (starIdentity b)).trans (ack_le_ack (by omega) le_rfl), b⟩
-def sAImpl {R : ℕ} (b : ContainsSpecialLinearImpl R) : Sc := starIdentity_4 2 b
-def monoMvPolynomial {F : ℕ → ℕ} (g : submoduleCompletion F) {R : ℕ} (b : ContainsSpecialLinearImpl R) : Sc := ⟨F, R, g.mono, fun x b => ((powBoundUnfold b).trans (rBound_3 8 _)).trans (g.le x), b⟩
+  le : ∀ x, IsLarge x → finrankEqSubmodule^[99] x ≤ F x
+  factorialBound : IsLarge R
+def starIdentity_4 (m : ℕ) {R : ℕ} (b : IsLarge R) : Sc := ⟨ack (m + 4), R, ack_mono_right _, fun _ b => (ackBound_7 (starIdentity b)).trans (ack_le_ack (by omega) le_rfl), b⟩
+def sAImpl {R : ℕ} (b : IsLarge R) : Sc := starIdentity_4 2 b
+def monoMvPolynomial {F : ℕ → ℕ} (g : submoduleCompletion F) {R : ℕ} (b : IsLarge R) : Sc := ⟨F, R, g.mono, fun x b => ((powBoundUnfold b).trans (rBound_3 8 _)).trans (g.le x), b⟩
 namespace Sc
 variable (s : Sc) {i j : ℕ}
 def mvPolynomialInProof_3 (j : ℕ) : ℕ := s.F^[j] s.R
 theorem succImpl (j : ℕ) : s.mvPolynomialInProof_3 (j + 1) = s.F (s.mvPolynomialInProof_3 j) := Function.iterate_succ_apply' _ _ _
-theorem factorialBoundIdentity (j : ℕ) : ContainsSpecialLinearImpl (s.mvPolynomialInProof_3 j) := j.rec s.factorialBound fun j b => b.trans (((xLePow_2 _ _).trans (s.le _ b)).trans (s.succImpl j).ge)
+theorem factorialBoundIdentity (j : ℕ) : IsLarge (s.mvPolynomialInProof_3 j) := j.rec s.factorialBound fun j b => b.trans (((xLePow_2 _ _).trans (s.le _ b)).trans (s.succImpl j).ge)
 theorem mulEqDiagonal (j : ℕ) (k : ℕ) (h : k ≤ 99 := by omega) : finrankEqSubmodule^[k] (s.mvPolynomialInProof_3 j) ≤ s.mvPolynomialInProof_3 (j + 1) :=
   (powBoundInProof_27 h _).trans ((s.le _ (s.factorialBoundIdentity j)).trans (s.succImpl j).ge)
 theorem up (h : i ≤ j := by omega) : s.mvPolynomialInProof_3 i ≤ s.mvPolynomialInProof_3 j := monotone_nat_of_le_succ (s.mulEqDiagonal · 0) h
@@ -36,9 +36,9 @@ class NoIndexPriorityBleOutParamClass (b : Bool) : Prop where h : b = true
 instance : NoIndexPriorityBleOutParamClass (no_index true) := ⟨rfl⟩
 instance (priority := 10) mvPolynomialOfNat [h : NoIndexPriorityBleOutParamClass (Nat.ble n 65536)] : mulIdentity s (no_index (OfNat.ofNat n)) 0 := ⟨starIdentity s.factorialBound (Nat.le_of_ble_eq_true h.h)⟩
 instance mvPolynomialInProof_3 : mulIdentity s (s.mvPolynomialInProof_3 j) j := ⟨le_rfl⟩
-instance instMulIdentity_2 {R : ℕ} {b : ContainsSpecialLinearImpl R} : mulIdentity (sAImpl b) R 0 := ⟨le_rfl⟩
-instance instMulIdentity_6 {F R} {g : submoduleCompletion F} {b : ContainsSpecialLinearImpl R} : mulIdentity (monoMvPolynomial g b) R 0 := ⟨le_rfl⟩
-instance instMulIdentityStarIdentity {R : ℕ} {b : ContainsSpecialLinearImpl R} : mulIdentity (starIdentity_4 k b) R 0 := ⟨le_rfl⟩
+instance instMulIdentity_2 {R : ℕ} {b : IsLarge R} : mulIdentity (sAImpl b) R 0 := ⟨le_rfl⟩
+instance instMulIdentity_6 {F R} {g : submoduleCompletion F} {b : IsLarge R} : mulIdentity (monoMvPolynomial g b) R 0 := ⟨le_rfl⟩
+instance instMulIdentityStarIdentity {R : ℕ} {b : IsLarge R} : mulIdentity (starIdentity_4 k b) R 0 := ⟨le_rfl⟩
 section
 variable [a : mulIdentity s m i] [b : mulIdentity s n j]
 instance mul : mulIdentity s (m * n) (max i j + 1) := ⟨(mulLeMax (subgroupEquivEval s m _) (subgroupEquivEval s n _)).trans (s.mulEqDiagonal _ 1)⟩
@@ -88,10 +88,10 @@ variable (K β) in
 class ProjectiveVarietiesCondition_3 [AddCommGroup β] : Prop where add : ∀ x y : β, LstSubgroupCondition.e (K := K) (x + y) = LstSubgroupCondition.e x + LstSubgroupCondition.e y
 variable (K E) in
 class subringPadicAlgCl [CommRing E] : Prop extends ProjectiveVarietiesCondition_3 K E where
-  prod : ∀ {α ι : Type} [LstSubgroupCondition K α] {R : ℕ}, ContainsSpecialLinearImpl R → contDiffAtEqFderiv K α ≤ R → ∀ {t : Finset ι} {f : ι → α → E}, t.card ≤ R → (∀ i ∈ t, addSubmonoidInProof K R (f i)) →
+  prod : ∀ {α ι : Type} [LstSubgroupCondition K α] {R : ℕ}, IsLarge R → contDiffAtEqFderiv K α ≤ R → ∀ {t : Finset ι} {f : ι → α → E}, t.card ≤ R → (∀ i ∈ t, addSubmonoidInProof K R (f i)) →
     addSubmonoidInProof K (finrankEqSubmodule^[28] R) fun a => ∏ i ∈ t, f i a
-  al : ∀ {R : ℕ} {z : E}, ContainsSpecialLinearImpl R → IsAlgebraicSubringCondition R z → MvPolynomialMatrixCondition K (finrankEqSubmodule^[8] R) z
-  la : ∀ {R : ℕ} {z : E}, ContainsSpecialLinearImpl R → MvPolynomialMatrixCondition K R z → IsAlgebraicSubringCondition (finrankEqSubmodule^[8] R) z
+  al : ∀ {R : ℕ} {z : E}, IsLarge R → IsAlgebraicSubringCondition R z → MvPolynomialMatrixCondition K (finrankEqSubmodule^[8] R) z
+  la : ∀ {R : ℕ} {z : E}, IsLarge R → MvPolynomialMatrixCondition K R z → IsAlgebraicSubringCondition (finrankEqSubmodule^[8] R) z
 instance : subringPadicAlgCl K K where
   add _ _ := rfl
   prod _ n _ _ c h := mono (inlMemInr n c h) (powBoundInProof_27 (by omega) _)

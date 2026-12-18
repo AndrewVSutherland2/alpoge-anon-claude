@@ -80,7 +80,7 @@ theorem arithmeticSubIff_4 (n : ℕ) (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in sub
   filter_upwards [coordBound n h₀, MatrixPosCardBitsData.hat] with s mulEqCard hat k l hk p using hat (mulEqCard k l hk) p
 
 theorem oneBound_15 (n : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p}
-    (T : TowerConstantsImpl W n s.lam s.subringMembership), ∀ j ≤ n, ∀ E, IsUniformLocal E → radius (T.G j E) ≤ 1 := by
+    (T : DigitLevelRules W n s.lam s.subringMembership), ∀ j ≤ n, ∀ E, IsUniformLocal E → radius (T.G j E) ≤ 1 := by
   filter_upwards [subIff_6, evalEqDep n] with s h hn p _ _ W T j hj E hE
   have h0 : 0 ≤ windowMass s.subringMembership := by
     rw [windowMass]; apply Real.log_nonneg

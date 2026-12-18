@@ -69,8 +69,8 @@ theorem mulIdentityLeMatrix (hT : TendstoNhdsCondition sc) {mulIdentity : ℝ} (
     rw [L2Filtration.addIdentity, lab_2.mean B hBuImpl, linkInProof_3.eNNRealLeBall, add_zero]
   have hSubmoduleMatrixEqFix_4 : IsFixedByStabilizer X (ζ.Y X') := InvLeInvMulLtMulTheory.submoduleMatrix_45 hfunImpl (ζ.fix X' hIndepIffIdentity)
   have colIdentityMemValuationSubring := (distIdentity_2 hBX hMatrixConditionIdentity_37 linkInProof_3 hMatrixConditionEqBy_15 (lab_2.fix B hBuImpl) hSubmoduleMatrixIdentity (y.fix X hX) hSubmoduleMatrixEqFix_4).2.1
-  have BinaryPolynomialImpl := (distIdentity_2 hBX hMatrixConditionIdentity_37 linkInProof_3 hMatrixConditionEqBy_15 (lab_2.fix B hBuImpl) hSubmoduleMatrixIdentity (y.fix X hX) (InvLeInvMulLtMulTheory.submoduleMatrix_12 X)).2.1
-  rw [boxEqTop, matrixEqZero, add_zero] at BinaryPolynomialImpl
+  have argumentInProof_136 := (distIdentity_2 hBX hMatrixConditionIdentity_37 linkInProof_3 hMatrixConditionEqBy_15 (lab_2.fix B hBuImpl) hSubmoduleMatrixIdentity (y.fix X hX) (InvLeInvMulLtMulTheory.submoduleMatrix_12 X)).2.1
+  rw [boxEqTop, matrixEqZero, add_zero] at argumentInProof_136
   have hMatrixConditionIdentity_48 : IsPolarToInvariants (lab_2.Y B') := matrixCondition_2 (A := w.A) (lab_2.mean B' hZModEqBy_2)
   have hMatrixConditionIdentity_47 : IsPolarToInvariants (p1InProof.Y B') := matrixCondition_2 (A := w.A) (p1InProof.mean B' hZModEqBy_2)
   have hMatrixConditionEqBy_7 : IsPolarToInvariants (lab_2.Y B' ⊞₂ p1InProof.Y B') := by
@@ -124,12 +124,12 @@ theorem mulIdentityLeMatrix_3 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.car
     (hgg : ∀ α, rangeIoi sc.n (valuationLtIsAlgebraic α) (valuationLtIsAlgebraic α) ≤ mulIdentity ^ 2)
     (lab_2 : ∀ α, w.AtTopMeasureCondition sc (Q α) (as α)) (y : FamImpl w (∀ α, ZMod (q α)))
     (hy : ∀ X : MixedSampleSpace → ∀ α, ZMod (q α), IsUniformLocal X → radius (y.Y X) ≤ sc.T ^ (1 / 2 : ℝ)) {δ : ℝ}
-    (h : Le zMod_2 (FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y (δ * √(Fintype.card σ)))
+    (h : Le zMod_2 (FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y (δ * √(Fintype.card σ)))
     (hQ : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α) (hLogLePow_11 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (p1InProof : ∀ α, w.AtTopMeasureCondition sc (Q α) (valuationLtIsAlgebraic α)) {ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (valuationLtIsAlgebraic α)}
     (hζ : ∀ α, NeZeroSubmoduleZModData (ζ α)) {X : MixedSampleSpace → ∀ α, ZMod (q α)} (hX : IsUniformLocal X) :
     ∑ α, rangeIoi sc.n (as α) (valuationLtIsAlgebraic α) - (oneInProof sc 1 + 10 * δ * mulIdentity) * Fintype.card σ ≤
-      conePairing (y.Y X) ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X) := by
+      conePairing (y.Y X) ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) := by
   classical
   obtain ⟨hPowEqBy, -, hEBound⟩ := hT
   obtain ⟨hsm1, hsm2⟩ := InvLeInvMulLtMulTheory.small sc.T sc.e hPowEqBy hEBound
@@ -167,8 +167,8 @@ theorem mulIdentityLeMatrix_3 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.car
         (∀ α, ZMod (Q α)) × (∀ α, ZMod (q α)) ≃ ∀ α, ZMod (Q α) × ZMod (q α)))
   obtain ⟨hByIdentity_11, hFilterIdentity⟩ := (iffCardSubmoduleIndep (E := fun α ω => (B ω α, X ω α))).1 hOneIdentity_15
   have hXc : ∀ α, IsUniformLocal fun o => X o α := fun α => (indepIff.1 (hByIdentity_11 α)).2.1
-  have hLe : dist ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B ⊞₂ y.Y X)
-      ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ y.Y X) ≤ δ * √N := h.2 B X hIndepIffIdentity_6
+  have hLe : dist ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B ⊞₂ y.Y X)
+      ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ y.Y X) ≤ δ * √N := h.2 B X hIndepIffIdentity_6
   have hδ : 0 ≤ δ * √N := le_trans dist_nonneg hLe
   have hPowBound_86 : 0 ≤ δ * N := by
     by_cases hN' : N = 0
@@ -179,43 +179,43 @@ theorem mulIdentityLeMatrix_3 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.car
   set F : w.A.M.F := entropyFiltration w.A.toGaussianGeometry B with hF
   have linkInProof_3 : IsPolarToInvariants F := matrixCondition hBuImpl.1
   have hSubmoduleMatrixIdentity : IsFixedByStabilizer B F := submoduleMatrix_3 hBuImpl.1
-  have hMatrixConditionIdentity_37 : IsPolarToInvariants ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) :=
-    matrixCondition_2 (A := w.A) ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean B hBuImpl)
-  have hMatrixConditionEqBy_15 : IsPolarToInvariants ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B ⊞₂ F) := by
+  have hMatrixConditionIdentity_37 : IsPolarToInvariants ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) :=
+    matrixCondition_2 (A := w.A) ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean B hBuImpl)
+  have hMatrixConditionEqBy_15 : IsPolarToInvariants ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B ⊞₂ F) := by
     refine matrixCondition_2 (A := w.A) ?_
-    rw [L2Filtration.addIdentity, (FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean B hBuImpl, linkInProof_3.eNNRealLeBall, add_zero]
-  have colIdentityMemValuationSubring := (distIdentity_2 hBX hMatrixConditionIdentity_37 linkInProof_3 hMatrixConditionEqBy_15 ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).fix B hBuImpl) hSubmoduleMatrixIdentity
-    (y.fix X hX) ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).fix X hX)).2.1
-  have BinaryPolynomialImpl := (distIdentity_2 hBX hMatrixConditionIdentity_37 linkInProof_3 hMatrixConditionEqBy_15 ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).fix B hBuImpl) hSubmoduleMatrixIdentity
+    rw [L2Filtration.addIdentity, (FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean B hBuImpl, linkInProof_3.eNNRealLeBall, add_zero]
+  have colIdentityMemValuationSubring := (distIdentity_2 hBX hMatrixConditionIdentity_37 linkInProof_3 hMatrixConditionEqBy_15 ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).fix B hBuImpl) hSubmoduleMatrixIdentity
+    (y.fix X hX) ((FamImpl.pi fun α => (ζ α).toFamImpl).fix X hX)).2.1
+  have argumentInProof_136 := (distIdentity_2 hBX hMatrixConditionIdentity_37 linkInProof_3 hMatrixConditionEqBy_15 ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).fix B hBuImpl) hSubmoduleMatrixIdentity
     (y.fix X hX) (InvLeInvMulLtMulTheory.submoduleMatrix_12 X)).2.1
-  rw [boxEqTop, matrixEqZero, add_zero] at BinaryPolynomialImpl
-  have hMatrixConditionIdentity_48 : IsPolarToInvariants ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') :=
-    matrixCondition_2 (A := w.A) ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean B' hZModEqBy_2)
-  have hMatrixConditionIdentity_47 : IsPolarToInvariants ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') :=
-    matrixCondition_2 (A := w.A) ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean B' hZModEqBy_2)
-  have hMatrixConditionEqBy_7 : IsPolarToInvariants ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂
-      (FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') := by
+  rw [boxEqTop, matrixEqZero, add_zero] at argumentInProof_136
+  have hMatrixConditionIdentity_48 : IsPolarToInvariants ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') :=
+    matrixCondition_2 (A := w.A) ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean B' hZModEqBy_2)
+  have hMatrixConditionIdentity_47 : IsPolarToInvariants ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') :=
+    matrixCondition_2 (A := w.A) ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean B' hZModEqBy_2)
+  have hMatrixConditionEqBy_7 : IsPolarToInvariants ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂
+      (FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') := by
     refine matrixCondition_2 (A := w.A) ?_
-    rw [L2Filtration.addIdentity, (FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean B' hZModEqBy_2,
-      (FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean B' hZModEqBy_2, add_zero]
-  have subIff := (distIdentity_2 hB'X hMatrixConditionIdentity_48 hMatrixConditionIdentity_47 hMatrixConditionEqBy_7 ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).fix B' hZModEqBy_2)
-    ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).fix B' hZModEqBy_2) (y.fix X hX) (InvLeInvMulLtMulTheory.submoduleMatrix_12 X)).2.1
+    rw [L2Filtration.addIdentity, (FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean B' hZModEqBy_2,
+      (FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).mean B' hZModEqBy_2, add_zero]
+  have subIff := (distIdentity_2 hB'X hMatrixConditionIdentity_48 hMatrixConditionIdentity_47 hMatrixConditionEqBy_7 ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).fix B' hZModEqBy_2)
+    ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).fix B' hZModEqBy_2) (y.fix X hX) (InvLeInvMulLtMulTheory.submoduleMatrix_12 X)).2.1
   rw [boxEqTop, matrixEqZero, add_zero] at subIff
   have hLabIdentity_4 : ∀ α, (lab_2 α).Y (fun o => B' o α) ∈ submoduleMatrix_14 w.A (fun o => B' o α) :=
     fun α => ⟨(lab_2 α).fix _ (indepInProof_48.1 α), (lab_2 α).mean _ (indepInProof_48.1 α)⟩
   have hSubmoduleMatrixIdentity_77 : ∀ α, (p1InProof α).Y (fun o => B' o α) ∈ submoduleMatrix_14 w.A (fun o => B' o α) :=
     fun α => ⟨(p1InProof α).fix _ (indepInProof_48.1 α), (p1InProof α).mean _ (indepInProof_48.1 α)⟩
-  have ModelSpecCondition : conePairing ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') =
+  have ModelSpecCondition : conePairing ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') =
       ∑ α, conePairing ((lab_2 α).Y fun o => B' o α) ((p1InProof α).Y fun o => B' o α) :=
     InvLeInvMulLtMulTheory.matrixIdentity_82 indepInProof_48.2 hLabIdentity_4 hSubmoduleMatrixIdentity_77
-  have ModelSpecCondition_2 : radius ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') ^ 2 =
+  have ModelSpecCondition_2 : radius ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') ^ 2 =
       ∑ α, radius ((p1InProof α).Y fun o => B' o α) ^ 2 := by
     rw [← matrixEqPow]
     simp only [← matrixEqPow]
     exact InvLeInvMulLtMulTheory.matrixIdentity_82 indepInProof_48.2 hSubmoduleMatrixIdentity_77 hSubmoduleMatrixIdentity_77
   have hLabIdentity_5 : ∀ α, (lab_2 α).Y (fun o => B o α) ∈ submoduleMatrix_14 w.A (fun o => B o α) :=
     fun α => ⟨(lab_2 α).fix _ (hBc.1 α), (lab_2 α).mean _ (hBc.1 α)⟩
-  have AlgebraicNumbersSubgroupCondition : radius ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ^ 2 =
+  have AlgebraicNumbersSubgroupCondition : radius ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ^ 2 =
       ∑ α, radius ((lab_2 α).Y fun o => B o α) ^ 2 := by
     rw [← matrixEqPow]
     simp only [← matrixEqPow]
@@ -248,18 +248,18 @@ theorem mulIdentityLeMatrix_3 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.car
     fun α => ⟨InvLeInvMulLtMulTheory.submoduleMatrix_45 (xMembership_2 α) ((ζ α).fix _ (hXc α)), (ζ α).mean _ (hXc α)⟩
   have modelInProof_49 : F = boxSum Finset.univ (fun α => entropyFiltration w.A.toGaussianGeometry (fun o => B o α)) :=
     (spanIdentity_11 w.A hBc.2 (fun α => (hBc.1 α).1)).symm
-  have R1Impl : (FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ F =
+  have R1Impl : (FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ F =
       boxSum Finset.univ (fun α => (p1InProof α).Y (fun o => B' o α) ⊞₂ entropyFiltration w.A.toGaussianGeometry (fun o => B o α)) := by
     rw [modelInProof_49]
     exact (ZeroFreeHalfPlane.distIdentity_18 w.A hFilterIdentity mu memSupportIffCoeffSum).2
-  have R2Impl : (FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X ⊞₂ F =
+  have R2Impl : (FamImpl.pi fun α => (ζ α).toFamImpl).Y X ⊞₂ F =
       boxSum Finset.univ (fun α => (ζ α).Y (fun o => X o α) ⊞₂ entropyFiltration w.A.toGaussianGeometry (fun o => B o α)) := by
     rw [modelInProof_49]
     exact (ZeroFreeHalfPlane.distIdentity_18 w.A hFilterIdentity idealMvPolynomial memSupportIffCoeffSum).2
   have hDistLeLam := (ZeroFreeHalfPlane.distIdentity_18 w.A hFilterIdentity (fun α => (submoduleMatrix_19 w.A _).box _ (mu α) _ (memSupportIffCoeffSum α))
     (fun α => (submoduleMatrix_19 w.A _).box _ (idealMvPolynomial α) _ (memSupportIffCoeffSum α))).1
-  have hMulBound_37 : dist ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ F)
-      ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X ⊞₂ F) ≤ √N / sc.T := by
+  have hMulBound_37 : dist ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ F)
+      ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X ⊞₂ F) ≤ √N / sc.T := by
     rw [R1Impl, R2Impl]
     have hs : ∑ α, dist ((p1InProof α).Y (fun o => B' o α) ⊞₂ entropyFiltration w.A.toGaussianGeometry (fun o => B o α))
         ((ζ α).Y (fun o => X o α) ⊞₂ entropyFiltration w.A.toGaussianGeometry (fun o => B o α)) ^ 2 ≤ N * (1 / sc.T) ^ 2 := by
@@ -275,7 +275,7 @@ theorem mulIdentityLeMatrix_3 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.car
       entropyFiltration w.A.toGaussianGeometry (fun o => B o α))) (y := boxSum Finset.univ (fun α => (ζ α).Y (fun o => X o α) ⊞₂
       entropyFiltration w.A.toGaussianGeometry (fun o => B o α)))
     nlinarith
-  have hMulIdentityEqBy_4 : radius ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') ≤ 2 * mulIdentity * √N := by
+  have hMulIdentityEqBy_4 : radius ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') ≤ 2 * mulIdentity * √N := by
     have hs1 : ∑ α, radius ((p1InProof α).Y fun o => B' o α) ^ 2 ≤ N * (4 * mulIdentity ^ 2) := by
       calc _ ≤ ∑ _α : σ, 4 * mulIdentity ^ 2 := Finset.sum_le_sum fun α _ => by
             have h1 := (abs_le.1 ((p1InProof α).rangeIoiLeMul w (indepInProof_48.1 α))).2
@@ -283,10 +283,10 @@ theorem mulIdentityLeMatrix_3 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.car
             nlinarith
         _ = N * (4 * mulIdentity ^ 2) := by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hN]
     rw [← ModelSpecCondition_2] at hs1
-    have h0 := valueNonneg ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B')
+    have h0 := valueNonneg ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B')
     have hc0 : 0 ≤ 2 * mulIdentity * √N := mul_nonneg (by linarith) hSumBoundNonneg
     nlinarith
-  have hFamEqBy_8 : radius ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ≤ 2 * √N * √sc.T := by
+  have hFamEqBy_8 : radius ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ≤ 2 * √N * √sc.T := by
     have hs1 : ∑ α, radius ((lab_2 α).Y fun o => B o α) ^ 2 ≤ N * (4 * sc.T) := by
       calc _ ≤ ∑ _α : σ, 4 * sc.T := Finset.sum_le_sum fun α _ => by
             have h1 := (lab_2 α).filterLeB w (hBc.1 α)
@@ -295,30 +295,30 @@ theorem mulIdentityLeMatrix_3 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.car
             nlinarith
         _ = N * (4 * sc.T) := by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hN]
     rw [← AlgebraicNumbersSubgroupCondition] at hs1
-    have h0 := valueNonneg ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B)
+    have h0 := valueNonneg ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B)
     have hc0 : 0 ≤ 2 * √N * √sc.T := by positivity
     have hsq : (2 * √N * √sc.T) ^ 2 = N * (4 * sc.T) := by
       rw [mul_pow, mul_pow, Real.sq_sqrt inlInr, Real.sq_sqrt hT0Impl.le]
       ring
     have h4 := Real.sqrt_le_sqrt hs1
     rwa [Real.sqrt_sq h0, ← hsq, Real.sqrt_sq hc0] at h4
-  set Y := (FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B ⊞₂ y.Y X with hY
+  set Y := (FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B ⊞₂ y.Y X with hY
   have logInProof_151 : radius Y ≤ 2 * √N * √sc.T + √sc.T := by
-    have h1 := InvLeInvMulLtMulTheory.spanLeCard ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) (y.Y X)
+    have h1 := InvLeInvMulLtMulTheory.spanLeCard ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) (y.Y X)
     have h3 := hy X hX
     rw [← Real.sqrt_eq_rpow] at h3
     rw [hY]
     linarith
-  have hd1Impl : radius Y * dist ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ F)
-      ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X ⊞₂ F) ≤ 3 * N * √sc.T / sc.T := by
+  have hd1Impl : radius Y * dist ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ F)
+      ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X ⊞₂ F) ≤ 3 * N * √sc.T / sc.T := by
     calc _ ≤ (2 * √N * √sc.T + √sc.T) * (√N / sc.T) := mul_le_mul logInProof_151 hMulBound_37 dist_nonneg (by positivity)
       _ = (2 * (√N * √N) + √N) * √sc.T / sc.T := by ring
       _ ≤ 3 * N * √sc.T / sc.T := by
         rw [hMulEqMulSelfSqrt]
         gcongr
         linarith
-  have hd2Impl : radius ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') *
-      dist Y ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ y.Y X) ≤ 2 * mulIdentity * δ * N := by
+  have hd2Impl : radius ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') *
+      dist Y ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ y.Y X) ≤ 2 * mulIdentity * δ * N := by
     calc _ ≤ 2 * mulIdentity * √N * (δ * √N) := mul_le_mul hMulIdentityEqBy_4 hLe dist_nonneg (mul_nonneg (by linarith) hSumBoundNonneg)
       _ = 2 * mulIdentity * δ * (√N * √N) := by ring
       _ = 2 * mulIdentity * δ * N := by rw [hMulEqMulSelfSqrt]
@@ -331,33 +331,33 @@ theorem mulIdentityLeMatrix_3 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.car
         linarith
     rw [Finset.sum_sub_distrib] at h1
     simpa only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hN] using h1
-  have P1' : conePairing Y ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X ⊞₂ F) =
-      conePairing ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) F + conePairing (y.Y X) ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X) := by
+  have P1' : conePairing Y ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X ⊞₂ F) =
+      conePairing ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) F + conePairing (y.Y X) ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) := by
     rw [boxMidIdentityEq _ F]
     exact colIdentityMemValuationSubring
-  have i1Impl := matrixLeDist_2 Y ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ F)
-    ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X ⊞₂ F)
+  have i1Impl := matrixLeDist_2 Y ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ F)
+    ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X ⊞₂ F)
   rw [P1'] at i1Impl
-  have i2Impl := matrixBound Y ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') F
-  have i3Impl := matrixLeDist_2 ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') Y
-    ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ y.Y X)
-  rw [matrixIdentity _ Y, matrixIdentity _ ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ y.Y X), subIff, ModelSpecCondition] at i3Impl
+  have i2Impl := matrixBound Y ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') F
+  have i3Impl := matrixLeDist_2 ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') Y
+    ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ y.Y X)
+  rw [matrixIdentity _ Y, matrixIdentity _ ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ y.Y X), subIff, ModelSpecCondition] at i3Impl
   have hErrBound : oneInProof sc 1 = sc.T ^ (-((1 / 3 : ℝ) ^ 1)) := rfl
   rw [hErrBound]
   have a1 := abs_le.1 i1Impl
   have a3 := abs_le.1 i3Impl
   have k1Impl : 0 ≤ δ * N * mulIdentity := mul_nonneg hPowBound_86 (by linarith)
   have k2Impl := mul_le_mul_of_nonneg_right hsm2 inlInr
-  have t2 : conePairing Y ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') + conePairing ((FamImpl.productSubmodules fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) F ≤
-      conePairing Y ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ F) := by
-    rw [← BinaryPolynomialImpl]
+  have t2 : conePairing Y ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') + conePairing ((FamImpl.pi fun α => (lab_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) F ≤
+      conePairing Y ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B' ⊞₂ F) := by
+    rw [← argumentInProof_136]
     exact i2Impl
   have t1 := a1.2
   have t3Impl := a3.1
   have univPiFinset : ∑ α, rangeIoi sc.n (as α) (valuationLtIsAlgebraic α) - N * (100 * sc.e * sc.T) - 2 * mulIdentity * δ * N ≤
-      conePairing Y ((FamImpl.productSubmodules fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') := by linarith
+      conePairing Y ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') := by linarith
   have ltOfLeOfNeSubAddCancel : ∑ α, rangeIoi sc.n (as α) (valuationLtIsAlgebraic α) - N * (100 * sc.e * sc.T) - 2 * mulIdentity * δ * N - 3 * N * √sc.T / sc.T ≤
-      conePairing (y.Y X) ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X) := by linarith
+      conePairing (y.Y X) ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) := by linarith
   linear_combination ltOfLeOfNeSubAddCancel + k2Impl + 8 * k1Impl
 
 end ArtinLSeries.ResidueFamilyEstimates

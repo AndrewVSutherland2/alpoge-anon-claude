@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+namespace ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -69,4 +69,4 @@ theorem rLePow_3 : ∃ c : ℕ, ∀ {h₀ : ℕ} {w : ZeroFreeHalfPlane.PairMemD
     exact ⟨(hS _ (matrixInProof_474 h₀ hP x)).1 (Q x) (hQ x).1 (by linarith [(hQ x).2]),
       (hS _ (matrixInProof_405 h₀ hP x)).1 (Q x) (hQ x).1 (by linarith [(hQ x).2])⟩
 
-end ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+end ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData

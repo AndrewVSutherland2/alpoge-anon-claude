@@ -169,7 +169,7 @@ end OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3
 namespace MixedSiegelBounds.S
 open SiegelModularVarieties OptimalSubvarieties Matrix MvPolynomial
 open OptimalSubvarieties.C (invNeZeroSmulSmul)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le)
+open SiegelOptimalBounds (IsLarge E Le)
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower
 
 theorem renameIsWeightedHomogeneous_4 {σ τ : Type} {w : τ → ℕ} {f : σ → τ} {P : MvPolynomial σ ℤ} {k : ℕ} (h : P.IsWeightedHomogeneous (w ∘ f) k) :
@@ -180,7 +180,7 @@ theorem renameIsWeightedHomogeneous_4 {σ τ : Type} {w : τ → ℕ} {f : σ �
 
 theorem mulBoundInProof_53 (l : submoduleFrame) (b1Impl : B1Impl) (submoduleInProof_8 : MBImpl) (idealIdentity : SubringSubCondition_2) (htsImpl : SubringLieCondition) : SubringLieCondition_5 := by
   intro g M lv r R finiteTypeEqSpec 𝔮 𝔟 lieInProof_139 subInProof_23 γ a sl ha hγ hs
-  have hR : ContainsSpecialLinearImpl R := (lv.arithmeticAllDegreesForm_3.E 95).mono finiteTypeEqSpec.1
+  have hR : IsLarge R := (lv.arithmeticAllDegreesForm_3.E 95).mono finiteTypeEqSpec.1
   have b := submoduleInProof_8 g r M _ _ (idealIdentity g M (lv.mono (by norm_num) le_rfl)).good
   have b₂ := submoduleInProof_8 (g + g) (r + r) M _ _ (idealIdentity (g + g) M (lv.adjoinIdentity_2.mono (by norm_num) le_rfl)).good
   obtain ⟨a', hw, ha', -⟩ := sl.ex a ha

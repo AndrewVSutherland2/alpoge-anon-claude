@@ -67,7 +67,7 @@ theorem algebraMapIdentity_23 (c : SiegelModularVarieties.SequenceOfBlowupsCondi
   have hDenSymIdentity : SiegelModularVarieties.SequenceOfBlowupsCondition.SubmoduleDenCondition_3 := denSym_2 hCore_10 hCore_22
   have hCoreIdentity_28 : SiegelModularVarieties.SequenceOfBlowupsCondition.SubmoduleSymCondition := m.coreInProof_12 hCoreIdentity_19
   have hCoreIdentity_15 : SiegelModularVarieties.SequenceOfBlowupsCondition.MatrixIntermediateFieldCondition := c.coreInProof_11 hCore_22
-  have hConstantZeroIdentity_7 : SiegelModularVarieties.SequenceOfBlowupsCondition.constantZeroImpl := c.b0Impl 
+  have hConstantZeroIdentity_7 : SiegelModularVarieties.SequenceOfBlowupsCondition.LinearODEUniqueness := c.b0Impl 
   have hMatrixConditionIdentity_24 : SiegelModularVarieties.SequenceOfBlowupsCondition.MvPowerSeriesCondition_2 := c.matrixCondition_18 hCore_10 hCore_18
   have hCore_23 : SiegelModularVarieties.SequenceOfBlowupsCondition.B2Impl := c.b2Impl hCore_10 hCore_18 hConstantZeroIdentity_7 hMatrixConditionIdentity_24
   have hCore_8 : SiegelModularVarieties.SequenceOfBlowupsCondition.LieCastCondition := c.t1 hCore_10 hCoreIdentity_25

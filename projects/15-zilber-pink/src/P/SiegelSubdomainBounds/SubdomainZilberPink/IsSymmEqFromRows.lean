@@ -8,7 +8,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SymplecticEmbeddingZilberPink.CompDifferentiableOnSqLeSqTheory
 open Matrix Complex SubdomainZilberPink SubdomainZilberPink.ColIdentityBallData SubdomainZilberPink.submoduleInProof_10 SubdomainZilberPink.IsDomainHenselianLocalRingCondition
-open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData coefficientNormImpl TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
+open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData ComplexStructureFacts TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
 open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame ArithmeticActionCondition_2 DimCondition)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ}
@@ -73,10 +73,10 @@ theorem matrixIdentity_1244 (τ : Pt g) : sumIffAeval τ = 1 + ((matrixInProof_1
 
 theorem isUnitIffEval {τ₀ : Pt g} (h : τ₀ ∈ pNeEval g) : ArithmeticSubmoduleMatrixCarrier 𝔥 fun τ => (τ.map im).det / ‖existsDetNatAbs τ τ₀‖ ^ 2 := by
   obtain ⟨κ, mvPolynomialInProof, hκ⟩ : ∃ κ : ℝ, 0 < κ ∧ ∀ τ ∈ pNeEval g, (τ.map im).det / ‖existsDetNatAbs τ τ₀‖ ^ 2 = (κ * DDImpl (matrixInProof_17 τ) (matrixInProof_17 τ₀))⁻¹ :=
-    ⟨2 ^ g * nonnegativeInProof τ₀ ^ 2, mul_pos (by positivity) (pow_pos (nonnegativeEqDet h).1 2), fun τ u => by
+    ⟨2 ^ g * sqrtDetIm τ₀ ^ 2, mul_pos (by positivity) (pow_pos (nonnegativeEqDet h).1 2), fun τ u => by
       have a := (nonnegativeEqDet h).1.ne'
       have b := u.2.det_pos.ne'
-      rw [← (comapEqMatrix ⟨τ, u⟩ ⟨τ₀, h⟩).1, comapInProof_2, matrixZMod, div_pow, mul_pow, sq (nonnegativeInProof τ), (nonnegativeEqDet u).2, ← inv_div]
+      rw [← (comapEqMatrix ⟨τ, u⟩ ⟨τ₀, h⟩).1, comapInProof_2, matrixZMod, div_pow, mul_pow, sq (sqrtDetIm τ), (nonnegativeEqDet u).2, ← inv_div]
       congr 1
       field_simp⟩
   have en : ∀ τ : Pt g, 1 ≤ sumIffAeval τ ∧ ∀ i j, |matrixInProof_17 τ i j| ≤ sumIffAeval τ := fun τ => matrixIdentity_1244 τ ▸ LieMvPolynomialCondition_3.oneLeTrace (matrixInProof_17 τ)

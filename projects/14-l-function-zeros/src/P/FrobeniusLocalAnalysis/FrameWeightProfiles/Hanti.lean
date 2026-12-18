@@ -134,7 +134,7 @@ theorem oneLeIffNeZeroNeZero_3 (E : LocalResolutionData L) {m r q : ℕ} (h : E.
 end LtOfSuccLtMulSelfLtMulSelfTheory
 
 open LtOfSuccLtMulSelfLtMulSelfTheory in
-theorem finitePlaceLeInfinitePlace (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem finitePlaceLeInfinitePlace (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m r q : ℕ) [NeZero q] (σ : ℕ → ℝ) (X : MixedSampleSpace → expIdentity E.w.D q),
       1 ≤ m → r ≤ m → (m : ℝ) ≤ E.Z → m ≤ E.sc.n →
       Antitone σ → (∀ j, σ j ≤ E.A) → (∀ j, r ≤ j → σ j = 0) →

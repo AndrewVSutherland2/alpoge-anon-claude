@@ -106,8 +106,8 @@ theorem evalIffAeval {c : ℂ} (subalgebraMatrixOfReal : c ∈ E) (cr : star c =
     exact ⟨by by_contra! h; nlinarith, by linear_combination 4 * (ρ l).re * k⟩
 end
 
-theorem ackMembership (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (F : P.FullImpl) (σ₀ : valuationSubringArithmeticAction) (i : Fin r) :
-    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.FullImpl ∧ (∀ j, P'.μ σ₀ j = P.μ σ₀ j - A j i * P.μ σ₀ i) ∧
+theorem ackMembership (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (F : P.ConjugatesCommute) (σ₀ : valuationSubringArithmeticAction) (i : Fin r) :
+    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.ConjugatesCommute ∧ (∀ j, P'.μ σ₀ j = P.μ σ₀ j - A j i * P.μ σ₀ i) ∧
       ∀ σ, ¬ valuationSubringInProof E σ σ₀ → P'.μ σ = P.μ σ := by
   by_cases m0 : P.μ σ₀ i = 0
   · exact ⟨J, mem_connectedComponentIn hJImpl, P, F, by simp [m0], fun _ _ => rfl⟩
@@ -182,8 +182,8 @@ theorem ackMembership (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ pt
     simp only [Pi.neg_apply]
     split_ifs <;> ring
 
-theorem matrixNeNatAbs (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (F : P.FullImpl) (σ₀ : valuationSubringArithmeticAction) {μ : Fin r → ℤ} (w : TwoNegCondition A (P.μ σ₀) μ) :
-    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.FullImpl ∧ P'.μ σ₀ = μ ∧ ∀ σ, ¬ valuationSubringInProof E σ σ₀ → P'.μ σ = P.μ σ := by
+theorem matrixNeNatAbs (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (F : P.ConjugatesCommute) (σ₀ : valuationSubringArithmeticAction) {μ : Fin r → ℤ} (w : TwoNegCondition A (P.μ σ₀) μ) :
+    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.ConjugatesCommute ∧ P'.μ σ₀ = μ ∧ ∀ σ, ¬ valuationSubringInProof E σ σ₀ → P'.μ σ = P.μ σ := by
   obtain ⟨m, o, rfl⟩ := w
   induction o with
   | z => exact ⟨J, mem_connectedComponentIn hJImpl, P, F, by simp, fun _ _ => rfl⟩
@@ -197,7 +197,7 @@ theorem matrixNeNatAbs (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ p
 theorem move : IsAlgClosedCharZeroCondition_3 := fun n L J hJImpl E r A P cm F μ w h => by
   classical
   obtain ⟨θ, hEMembership_2, -, hStarIdentity, valuationSubringInProof_117, T, T1, T2Impl⟩ := mvPolynomialIffValuation cm
-  have ind : ∀ T' ⊆ T, ∃ y ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L y E A ⊤, P'.FullImpl ∧ ∀ σ ∈ T, P'.μ σ = if σ ∈ T' then μ σ else P.μ σ :=
+  have ind : ∀ T' ⊆ T, ∃ y ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L y E A ⊤, P'.ConjugatesCommute ∧ ∀ σ ∈ T, P'.μ σ = if σ ∈ T' then μ σ else P.μ σ :=
     fun T' => by
     induction T' using Finset.induction_on with
     | empty => exact fun _ => ⟨J, mem_connectedComponentIn hJImpl, P, F, by simp⟩

@@ -3,7 +3,7 @@ import P.DiophantineApplications.PadicValuationGraphs.IsCurveFunctionField
 
 noncomputable section
 namespace Arithmetic.FourTermEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 def OddUnivCondition : Prop := ∀ c : Fin 4 → ℤ, (∀ i, Odd (c i)) →
   {y : Fin 4 → ℤ | Finset.univ.gcd y = 1 ∧ ∑ i, c i * y i ^ 8 = 0 ∧ (∀ i, y i ≠ 0) ∧
@@ -20,7 +20,7 @@ def MatrixAlgCondition : Prop := ∃ i j, S.finsuppStrictBound (a i) = maxCoordi
 def NumberFieldFinrankCondition_5 : Prop := X ≠ 0 ∧ primrecSucc X = 0 ∧ xi2 D S.finsuppStrictBound S.δ0 a ζ ≤ X ^ 2 ∧ ∀ d, xi2 D (S.w d) (S.δ d) a ζ ≤ X ^ 2
 def Top : Prop := NumberFieldFinrankCondition_5 S a ζ X ∧ xi2 D S.finsuppStrictBound S.δ0 a ζ = X ^ 2 ∧ padicIntIffValuation D S.finsuppStrictBound S.δ0 a ζ ≤ S.finsuppStrictBound 2 * X ∧
   ∀ d, padicIntIffValuation D (S.w d) (S.δ d) a ζ ≤ S.w d 2 * X
-def Flat : Prop := X ≠ 0 ∧ primrecSucc X = 0 ∧ FullImpl D S.finsuppStrictBound S.δ0 a X ∧ ∀ d, FullImpl D (S.w d) (S.δ d) a X
+def Flat : Prop := X ≠ 0 ∧ primrecSucc X = 0 ∧ FlatAt D S.finsuppStrictBound S.δ0 a X ∧ ∀ d, FlatAt D (S.w d) (S.δ d) a X
 def EtaleCoordinatesCondition_4 (L : Γ) : Prop := inlIdentityInr D S.finsuppStrictBound a = L ∧ (∀ d, inlIdentityInr D (S.w d) a = L) ∧
   (S.finsuppStrictBound (a 0) = S.finsuppStrictBound (a 1) → S.finsuppStrictBound (a 2) = S.finsuppStrictBound (a 3) →
     ∃ κ : K, S.finsuppStrictBound (lam D a - algebraMap K F κ) < S.finsuppStrictBound (algebraMap K F κ))
@@ -71,10 +71,10 @@ def SubmonoidEndCondition_2 : Prop := ∀ (K F : Type) [Field K] [Field F] [Char
 def SubalgebraPrimeSpectrumCondition_2 : Prop := ForAllDataInProof fun {_ _} _ _ _ {D} S a ζ X => Top S a ζ X → PostCarrier D S.finsuppStrictBound S.δ0 a ζ X →
   ∀ d, PostCarrier D (S.w d) (S.δ d) a ζ X
 def ForAllDataTopCondition_2 : Prop := ForAllDataInProof fun {_ _} _ _ _ {D} S a ζ X => Top S a ζ X → ∀ i,
-  FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 ζ i a) X → Flat S (evalEqZero_3 ζ i a) X
+  FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 ζ i a) X → Flat S (evalEqZero_3 ζ i a) X
 def ForAllDataTopCondition : Prop := ForAllDataInProof fun {_ _} _ _ _ {D} S a ζ X => Top S a ζ X → ∀ i,
-  MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 ζ i a) X → ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 ζ i a) X → ¬ MatrixAlgCondition S a ∧
-  (∀ d, ¬ FullImpl D (S.w d) (S.δ d) (evalEqZero_3 ζ i a) X) ∧
+  MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 ζ i a) X → ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 ζ i a) X → ¬ MatrixAlgCondition S a ∧
+  (∀ d, ¬ FlatAt D (S.w d) (S.δ d) (evalEqZero_3 ζ i a) X) ∧
   ((∀ d, xi2 D (S.w d) (S.δ d) a ζ = X ^ 2 → 0 ≤ primrecSucc (smallerPairValuationRatio (S.w d) (evalEqZero_3 ζ i a) * maxWronskianRatio D (S.w d) a)) →
     ∀ d, xi2 D (S.w d) (S.δ d) a ζ = X ^ 2 ∧ primrecSucc (smallerPairValuationRatio (S.w d) (evalEqZero_3 ζ i a) * maxWronskianRatio D (S.w d) a) = 0)
 def ForAllDataFlatCondition : Prop := ForAllDataInProof fun {_ _} _ _ _ {D} S a _ X => Flat S a X →
@@ -103,7 +103,7 @@ def PlacePrimrecSuccCondition_3 {K F : Type} [Field K] [Field F] [Algebra K F] (
     c i ^ 8 = n i ∧ u (a i - algebraMap K F (c i)) < 1 ∧ u (D (a i) / a i - algebraMap K F (κ * r i)) < 1
 def PointImpl : Prop := ForAllDataInProof fun {K _} _ _ _ {D} S a ζ X => ∀ d u, X ≠ 0 → PlacePrimrecSuccCondition_3 D a u →
   generatorsCondition 2 K (algebraMapIff D (S.δ d) a ζ) (S.w d) (S.δ d) u → ¬ PostCarrier D (S.w d) (S.δ d) a ζ X ∧
-  ∀ i, FullImpl D (S.w d) (S.δ d) (evalEqZero_3 ζ i a) X → X < S.w d 2 * inlIdentityInr D (S.w d) (evalEqZero_3 ζ i a) ^ 2
+  ∀ i, FlatAt D (S.w d) (S.δ d) (evalEqZero_3 ζ i a) X → X < S.w d 2 * inlIdentityInr D (S.w d) (evalEqZero_3 ζ i a) ^ 2
 
 def SubmonoidEndCondition (P : ∀ {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} {V : Type},
     (V → DualNumberInProof 2 K F D) → (Fin 4 → F) → F → Prop) : Prop :=
@@ -123,7 +123,7 @@ def FrameGenusCondition : Prop := ∀ (K F : Type) [Field K] [CharZero K] [Field
   (∀ i j, i ≠ j → coordinateWronskian D a i j ≠ 0) ∧ PlaceMaxCondition K a ∧ ∀ u, PlaceImpl K u → ∃ g, u g ≤ 1 ∧ u (D g) = 1
 def CharZeroDerivationCondition_12 : Prop := ∀ (k L : Type) [Field k] [CharZero k] [Field L] [Algebra k L] (t : L), IsCurveFunctionField k L →
   k⟮t⟯ = ⊤ → ∃ (D : Derivation k L L) (u : Valuation L Γ), PairSpaceCondition D ∧ PlaceImpl k u ∧ ∀ g, u g ≤ 1 → u (D g) < 1
-def LocalImpl : Prop := ∀ (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
+def NoEighthRootResiduePlace : Prop := ∀ (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
   (D : Derivation K F F) (a : Fin 4 → F) (u : Valuation F Γ), PairSpaceCondition D → SubgroupSubalgebraCondition 2 D → SubMatrixRelEqCases D a → ¬ PlacePrimrecSuccCondition_3 D a u
 
 def submoduleInProof_22 (P : Prop) : Prop := ValuationSubmonoidCondition → Choice → ForAllDataValCondition → P
@@ -131,8 +131,8 @@ def ChoicePermConditionCondition : Prop := ForAllDataValCondition → ForAllData
 def PlaceMaxPermConditionCondition : Prop := Choice → ForAllDataValCondition → ForAllDataValuationIdentityCondition → SubmonoidEndPlaceCondition → SubmonoidEndCondition_2 → TopPermConditionCondition → SubalgebraPrimeSpectrumCondition_2 → ForAllDataTopCondition_2 →
   ForAllDataTopCondition → ForAllDataFlatCondition → PermCondition
 def ChoicePermConditionCondition_2 : Prop := Choice → ForAllDataValuationIdentityCondition → SubmonoidEndPlaceCondition → SubmonoidEndCondition_2 → TopPermConditionCondition → ValuationBoundUltrafilterCarrier → AddSubgroupSubmoduleCondition → IsAlgClosedCharZeroCondition_11 → ArithmeticCarrier_5 → ValuationSubringCondition → SubWordMatrixWordData
-def AbcStatementRelativeInequalityAt : Prop := FrameGenusCondition → PermCondition → SubWordMatrixWordData → PointImpl → LocalImpl
-def FilterConditionLocalCondition : Prop := MvPolynomialPolynomialConstBallData → FilterCondition_3 → TopologicalSpaceNcardCondition → FrameGenusCondition → CharZeroDerivationCondition_12 → LocalImpl → OddUnivCondition
+def NoEighthRootReductionOfCases : Prop := FrameGenusCondition → PermCondition → SubWordMatrixWordData → PointImpl → NoEighthRootResiduePlace
+def FilterConditionLocalCondition : Prop := MvPolynomialPolynomialConstBallData → FilterCondition_3 → TopologicalSpaceNcardCondition → FrameGenusCondition → CharZeroDerivationCondition_12 → NoEighthRootResiduePlace → OddUnivCondition
 def ChoiceCondition : Prop := ValuationSubmonoidCondition → Choice
 def AlgPlaceMaxCondition : Prop := ValuationSubmonoidCondition → Choice → ForAllDataValCondition
 def ArithmeticCondition_280 : Prop := OddUnivCondition → NumberFieldHeightOneSpectrum_29
@@ -141,7 +141,7 @@ theorem subgroupDecayLog_2 (e1 : MvPolynomialPolynomialConstBallData) (e2 : Filt
     (t : AlgPlaceMaxCondition) (h1 : submoduleInProof_22 ForAllDataMaxCondition) (h2 : submoduleInProof_22 ForAllDataCondition_5) (h3 : ForAllDataValuationIdentityCondition) (h4 : SubmonoidEndPlaceCondition) (h5 : SubmonoidEndCondition_2)
     (h6Impl : submoduleInProof_22 SubalgebraPrimeSpectrumCondition_2) (h7 : submoduleInProof_22 ForAllDataTopCondition_2) (h8Impl : submoduleInProof_22 ForAllDataTopCondition) (h9Impl : submoduleInProof_22 ForAllDataFlatCondition) (h10Impl : submoduleInProof_22 ValuationBoundUltrafilterCarrier)
     (depInProof_131 : AddSubgroupSubmoduleCondition) (h11Impl : submoduleInProof_22 IsAlgClosedCharZeroCondition_11) (h12 : submoduleInProof_22 ArithmeticCarrier_5) (h13 : ValuationSubringCondition) (depCondition_6 : submoduleInProof_22 PointImpl) (g1 : ChoicePermConditionCondition) (g2 : PlaceMaxPermConditionCondition)
-    (continuousLinearMapInProof : ChoicePermConditionCondition_2) (subgroupInProof_2 : FrameGenusCondition) (decayLog : CharZeroDerivationCondition_12) (liftExistsNatGe : AbcStatementRelativeInequalityAt) (impLieMem : FilterConditionLocalCondition) : OddUnivCondition :=
+    (continuousLinearMapInProof : ChoicePermConditionCondition_2) (subgroupInProof_2 : FrameGenusCondition) (decayLog : CharZeroDerivationCondition_12) (liftExistsNatGe : NoEighthRootReductionOfCases) (impLieMem : FilterConditionLocalCondition) : OddUnivCondition :=
   have c := c r
   have t := t r c
   have e := g1 t (h1 r c t) (h2 r c t) h3 h4 h5

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.GaussianGeometryIsDense
 public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
@@ -13,7 +13,7 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.Renaming
 public import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.Right
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ICondition
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 
 @[expose] public section

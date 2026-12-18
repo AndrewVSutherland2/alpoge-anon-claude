@@ -21,8 +21,8 @@ structure ExistsLiftAllPowGtLangData (G : ℕ → ℕ) : Prop where
   langInProof_6 : MvPolynomialCardCondition_20 G
   maximalIdealEqLog : SystemLeadCondition_4 G
   mvPolynomialInProof_49 : SystemLeadCondition G
-  encardInProof : LangImpl.NumberFieldPolynomialCondition G
-  lang : LangImpl.PairAlgebraicIndependentCondition_4 G (atSum G)
+  encardInProof : PairHeightBounds.NumberFieldPolynomialCondition G
+  lang : PairHeightBounds.PairAlgebraicIndependentCondition_4 G (atSum G)
 
 def ArithmeticCondition_69 (G : ℕ → ℕ) : Prop := ∀ d, IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_16 d (fun n => G (n + d)) fun n => G (n + d)
 
@@ -32,12 +32,12 @@ structure WeakLocalAdjoinLangData (G : ℕ → ℕ) : Prop where
   adjoin : ValuationCondition G → ChainLiftValidData (jump^[2] G) (EtaleCoordinatesCardCondition G)
   free : CharZeroCondition_6 G fun _ => True
   pole : EtaleCoordinatesPrimesCondition G
-  towerImpl : LamIdentityAbcStatementCondition G
+  log_deriv_det_bound : LogJacobianBound G
   all : ArithmeticCondition_20 G
   powGt_10 : MvPolynomialCardCondition_24 G
   vojtaConstArithmetic : PairCardCondition_2 G
   algebraicIndependentIdentity : ArithmeticCondition_69 G
-  lang : LangImpl.PairAlgebraicIndependentCondition_5 G G
+  lang : PairHeightBounds.PairAlgebraicIndependentCondition_5 G G
   hcardToFinset : CharZeroAlgebraicIndependent G
   arithmeticInProof_35 : PolynomialCardCondition G
   coeToRingHomInProof : FamAlgOfSizeCondition_2 G

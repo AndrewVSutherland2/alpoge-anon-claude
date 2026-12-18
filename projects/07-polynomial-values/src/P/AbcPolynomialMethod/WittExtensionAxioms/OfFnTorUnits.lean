@@ -56,7 +56,7 @@ private theorem zModIdentity_125 (hL : ∀ z, (L z).totalDegreeIffEval = (L 0).t
   obtain ⟨G, π, fn, -, lt⟩ := (L 0).existsStepStab hp D
   refine ⟨G, π, fun w j => ?_⟩
   obtain ⟨G', -, submoduleIntermediateField, -, nonnegativeLtOne⟩ := (L (w * 2⁻¹)).existsStepStab hp D
-  have statement_eq_proof_type : ∀ i, G'.valuationStrictBound_2 i = G.valuationStrictBound_2 i := fun i => by rw [lt, nonnegativeLtOne, hL]
+  have argumentInProof_159 : ∀ i, G'.valuationStrictBound_2 i = G.valuationStrictBound_2 i := fun i => by rw [lt, nonnegativeLtOne, hL]
   have hπ : ∀ a, G.π a ∈ subalgebraInProof_144 L := fun a => π a ▸ subalgebraMembership_6 L 0 _
   have tor : ∀ t : Kˣ, ((L 0).tor p D t).1 = G.instMulIdentityCard fun i => (t : K) ^ i := fun t => (fn _).symm
   have powerSeriesEqTeichmuller : ∀ (u : (mvPolynomialMatrix M)ˣ) (f : K → (mvPolynomialMatrix M)ˣ), u.1 ∈ subalgebraInProof_144 L → (∀ a b, b < a → G.π a * u.1 * G.π b = 0) →
@@ -86,12 +86,12 @@ private theorem zModIdentity_125 (hL : ∀ z, (L z).totalDegreeIffEval = (L 0).t
   constructor
   · refine powerSeriesEqTeichmuller (torZMod L D w) (torUnits L D w) (val ▸ mul_mem mem₁ mem₀) (fun a b h => ?_) (fun a => ?_) (torUnitsEqOne L D w)
       fun t ht => dite_eq_right ht
-    · rw [block, CoeffZeroOneCoeffMemTheory.mulEqZero_19 statement_eq_proof_type s h, _root_.smul_zero]
-    · rw [block, CoeffZeroOneCoeffMemTheory.mulIdentity_325 statement_eq_proof_type, smul_smul, ssImpl, one_smul]
+    · rw [block, CoeffZeroOneCoeffMemTheory.mulEqZero_19 argumentInProof_159 s h, _root_.smul_zero]
+    · rw [block, CoeffZeroOneCoeffMemTheory.mulIdentity_325 argumentInProof_159, smul_smul, ssImpl, one_smul]
   · refine powerSeriesEqTeichmuller (torZMod L D w)⁻¹ (fun t => (torUnits L D w t)⁻¹) (val' ▸ mul_mem mem₀ mem₁) (fun a b h => ?_) (fun a => ?_)
       (by rw [torUnitsEqOne, inv_one]) fun t ht => ?_
-    · rw [hTorZModEqMul, CoeffZeroOneCoeffMemTheory.mulEqZero_19 statement_eq_proof_type s h, _root_.smul_zero]
-    · rw [hTorZModEqMul, CoeffZeroOneCoeffMemTheory.mulIdentity_325 statement_eq_proof_type, smul_smul, ssImpl, one_smul]
+    · rw [hTorZModEqMul, CoeffZeroOneCoeffMemTheory.mulEqZero_19 argumentInProof_159 s h, _root_.smul_zero]
+    · rw [hTorZModEqMul, CoeffZeroOneCoeffMemTheory.mulIdentity_325 argumentInProof_159, smul_smul, ssImpl, one_smul]
     · rw [torUnits, dite_eq_right ht, mul_inv_rev, mul_inv_rev, inv_inv, mul_assoc]
 
 omit [Fact p.Prime] in

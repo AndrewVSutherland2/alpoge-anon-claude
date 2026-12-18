@@ -46,7 +46,7 @@ theorem lamModel_7 : DimConditionCountConditionCondition_4 := by
       simpa [smul_eq_mul] using this
     have hA' : ∑ j, E.κ j • lam (S.topInProof β) j =
         ∑ j, E.κ j • lam β j + E.κ (io β) • (M.gen E.X β / (M.par β * M.par (S.topInProof β))) := by
-      simp only [hF.jumpImpl β, smul_add, Finset.sum_add_distrib]
+      simp only [hF.lam_jump β, smul_add, Finset.sum_add_distrib]
       congr 1
       simp [hβ, smul_ite]
     have hL1Impl := hc.lift β

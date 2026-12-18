@@ -158,7 +158,7 @@ theorem matrixIdentity_1022 {T : Pt (g + r)} (h : T ∈ detEqUniv g r) :
       Matrix.neg_mul, Matrix.mul_assoc]
     module
 
-theorem mulIdentity_1014 (l1 : coefficientNormImpl) (prodEqMul : CharZeroSymplecticGroupCondition) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) :
+theorem mulIdentity_1014 (l1 : ComplexStructureFacts) (prodEqMul : CharZeroSymplecticGroupCondition) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) :
     U T * J0Impl T = matrixMorGt T * U T := by
   refine (((prodEqMul g r).1 ℂ).2.2 1 (one_mem _) _ _).2.2 I (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) 0 0
     (mapMatrixIdentity_5 ofRealHom ((l1 g).1 (rankLeMinpoly T) h.2).2.1) |>.trans ?_
@@ -168,7 +168,7 @@ theorem mulIdentity_1014 (l1 : coefficientNormImpl) (prodEqMul : CharZeroSymplec
   · simp only [matrixIdentity_25, matrixIdentity_452, Matrix.one_mul, inv_one, Matrix.mul_one, valueEqZero_104]
     abel
 
-theorem matrixMatrix_17 (l1 : coefficientNormImpl) (prodEqMul : CharZeroSymplecticGroupCondition) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : FromRowsStarCondition T (matrixMorGt T) := by
+theorem matrixMatrix_17 (l1 : ComplexStructureFacts) (prodEqMul : CharZeroSymplecticGroupCondition) {T : Pt (g + r)} (h : T ∈ detEqUniv g r) : FromRowsStarCondition T (matrixMorGt T) := by
   have isLocalizationAway_8 : matrixInProof_12 (ofRealIdentity (rankLeMinpoly T)) * matrixInProof_37 (rankLeMinpoly T) = I • matrixInProof_37 (rankLeMinpoly T) := (((l1 g).1 (rankLeMinpoly T) h.2).2.2.2.2 _).2 rfl
   have mulEqDiagonal_2 : ∀ {n : Type} (μ : ℂ) (X : Matrix (idealMvPowerSeries_2 (g + r)) n ℂ), J0Impl T * X = μ • X →
       matrixMorGt T * (U T * X) = μ • (U T * X) := fun μ X e => by
@@ -267,7 +267,7 @@ theorem injectiveLeCard {T T' : Pt (g + r)} (d : (vEqZero T).det ≠ 0) (d' : (v
 theorem mulMemMulVecMulVec {α β : matrixSymplecticGroup (g + r) ℚ} (h : mapMatrixIdentity_2 α) (k : mapMatrixIdentity_2 β) : mapMatrixIdentity_2 (α * β) :=
   ⟨mul_mem h.1 k.1, fun j => by rw [← mulVec_mulVec, k.2, h.2]⟩
 
-theorem detFinsuppIdentity (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) : DetMatrixCondition := by
+theorem detFinsuppIdentity (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) : DetMatrixCondition := by
   intro g r
   have A : ∀ T ∈ detEqUniv g r, (vEqZero T).det ≠ 0 ∧ grImpl T = matrixMorGt T := fun T h =>
     ⟨detNeZero_46 (matrixMatrix_17 l1 prodEqMul h), ((finsuppIdentity_27 (detNeZero_46 (matrixMatrix_17 l1 prodEqMul h)) _).1 (matrixMatrix_17 l1 prodEqMul h)).symm⟩

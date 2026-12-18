@@ -1,5 +1,5 @@
 import P.DiophantineApplications.CurveAndDistanceBounds.UniformBounds
-import P.PointedCurveHeights.CurvesAndFunctionFields.SzpiroCount
+import P.PointedCurveHeights.CurvesAndFunctionFields.CurveFunctionFieldFacts
 
 namespace Arithmetic.SmoothCurve
 open Corollaries.Curves Module NumberField Polynomial

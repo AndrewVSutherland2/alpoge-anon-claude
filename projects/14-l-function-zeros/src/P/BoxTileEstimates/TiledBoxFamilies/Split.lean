@@ -118,7 +118,7 @@ def evalEqUniv_2 (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ) : ∀ x, FamImp
   | Sum.inr i => J (e (Sum.inr i))
 
 theorem famBoxEqFam_3 (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ) (X : MixedSampleSpace → Box Q) (hX : IsUniformLocal X) :
-    (famBox e J u).Y X = (FamImpl.productSubmodules (evalEqUniv_2 e J u)).Y fun o => split e Q (X o) := by
+    (famBox e J u).Y X = (FamImpl.pi (evalEqUniv_2 e J u)).Y fun o => split e Q (X o) := by
   set S : MixedSampleSpace → Box Q := fun o => e.mvPolynomialDvdAeval u (X o) with hSdef
   have hS : IsUniformLocal S := FamilyOperations.comapGt (e.submoduleCondition_3 u) X hX
   have hSc := (ArithmeticProofFramework.ResidueGeometry.iffCardSubmoduleIndep (E := fun α o => S o α)).mp hS
@@ -130,7 +130,7 @@ theorem famBoxEqFam_3 (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ) (X : Mixed
     Sum.elim (fun π => boxSum Finset.univ fun i : Fin 2 => x (inlInProof_15 e π i)) (fun i => x (e (Sum.inr i)))
     with hgdef
   have hL : (famBox e J u).Y X = boxSum Finset.univ x := rfl
-  have hR : (FamImpl.productSubmodules (evalEqUniv_2 e J u)).Y (fun o => split e Q (X o)) = boxSum Finset.univ g := by
+  have hR : (FamImpl.pi (evalEqUniv_2 e J u)).Y (fun o => split e Q (X o)) = boxSum Finset.univ g := by
     show boxSum _ _ = boxSum _ _
     apply ArithmeticProofFramework.ResidueGeometry.spanIdentity
     intro y _
@@ -170,7 +170,7 @@ theorem famBoxEqFam_3 (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ) (X : Mixed
 theorem famBoxEqFam_2 {k : ℕ} {ν : Fin k → ℤ} (hν : Function.Injective ν) (pt : ℤ × ℤ) (t : ℝ≥0) (R : ℕ)
     (J : ∀ α, FamImpl w (ZMod (Q α))) (X : MixedSampleSpace → Box Q) (hX : IsUniformLocal X) :
     (FamilyOperations.aevalEqAlgebraMap hν pt t R fun v => famBox e J (ν v)).Y X =
-      (FamilyOperations.aevalEqAlgebraMap hν pt t R fun v => FamImpl.productSubmodules (evalEqUniv_2 e J (ν v))).Y fun o => split e Q (X o) := by
+      (FamilyOperations.aevalEqAlgebraMap hν pt t R fun v => FamImpl.pi (evalEqUniv_2 e J (ν v))).Y fun o => split e Q (X o) := by
   show FamilyOperations.relationsInProof hν pt t R _ X = FamilyOperations.relationsInProof hν pt t R _ _
   unfold FamilyOperations.relationsInProof FamilyOperations.supportMonomialData_2
   simp only [famBoxEqFam_3 e J _ X hX]
@@ -192,7 +192,7 @@ theorem coeffConditionGtMul {sc : UltrafilterTendstoAtTopRepData} {st : σ → �
     intro X hX
     obtain ⟨v, hvImpl, hd⟩ := h X hX
     refine ⟨v, hvImpl, ?_⟩
-    have hY : (FamilyOperations.comapSubmodule g hg (FamImpl.productSubmodules fun _ : Unit => (J (e (Sum.inr i))).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X =
+    have hY : (FamilyOperations.comap g hg (FamImpl.pi fun _ : Unit => (J (e (Sum.inr i))).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X =
         (J (e (Sum.inr i))).toNeZeroSubmoduleZModDigitsData.toFamImpl.Y X := by
       show boxSum Finset.univ _ = _
       rw [Finset.univ_unique, ArithmeticProofFramework.ResidueGeometry.spanIdentity_8]

@@ -3,7 +3,7 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
 public import P.GaloisReductionEstimates.RationalPointHeights.ValuationSubringDistCondition
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.IsRatExt
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.GaloisReductionEstimates.FiltrationReduction.ResIdentity
 public import P.GaloisReductionEstimates.RationalPointHeights.ResEqMatrix
 public import P.GaloisReductionEstimates.RationalPointHeights.AevalIffEvalIff
@@ -17,7 +17,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L) (p : valuationSubringInProof L)
@@ -52,4 +52,4 @@ theorem resTop (B : FamElimInrDepNilData) (c : ℝ≥0) :
   rw [SubmoduleMaskElimMaskData.resInProof, SubmoduleMaskElimMaskData.resInProof, DepSubalgebraEndDegreeDepData.resIdentity, DepSubalgebraEndDegreeDepData.resIdentity, ← SubmoduleMaskElimMaskData.resInProof, ← SubmoduleMaskElimMaskData.resInProof, resEqTop, resIdentity_13]
   exact (FamElimInrDepNilData.topInProof (W := h.A.res p.1.P) B).smul c
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

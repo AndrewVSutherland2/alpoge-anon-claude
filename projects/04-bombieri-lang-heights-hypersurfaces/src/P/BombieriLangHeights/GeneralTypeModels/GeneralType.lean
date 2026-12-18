@@ -16,7 +16,7 @@ structure SubmoduleMatrixMemIncData (k : Type) {K : Type} [Field k] [Field K] [A
   gen : IntermediateField.adjoin k (Set.range f.coeff) = ⊤
   dim : HasTrdeg k K (d - 1)
 
-def GeneralTypeImpl : Prop := ∀ (k K : Type) [Field k] [CharZero k] [Field K] [Algebra k K] (d n : ℕ) (f : K[X]),
+def PeriodModuliGeneralType : Prop := ∀ (k K : Type) [Field k] [CharZero k] [Field K] [Algebra k K] (d n : ℕ) (f : K[X]),
   3 ≤ d → d + 2 ≤ n → SubmoduleMatrixMemIncData k d n f → IsGeneralType k K (d - 1)
 
 def AlgOfSizeQuotOfSizeCondition : Prop := ∀ (k K : Type) [Field k] [CharZero k] [Field K] [Algebra k K] (d n : ℕ) (f : K[X]),

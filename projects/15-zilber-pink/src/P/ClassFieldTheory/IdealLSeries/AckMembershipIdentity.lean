@@ -4,7 +4,7 @@ import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.LogBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -162,4 +162,4 @@ theorem ackMembershipIdentity_6 (n : ℕ) : (ackMembership K).heightOneSpectrumI
 
 end NumberFieldToFunIdealModulusData
 
-end DeductionImpl
+end ClassFieldTheory

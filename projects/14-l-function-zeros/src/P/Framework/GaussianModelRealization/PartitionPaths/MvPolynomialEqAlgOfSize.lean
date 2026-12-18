@@ -120,7 +120,7 @@ theorem ConditionallyIndependent.algebraicNumbersEqConj {Z : MixedSampleSpace �
     exact (congrArg (φ · ω) he).trans (hPhaseIdentity _ fun n hn => congrFun (congrArg Prod.snd h) ⟨n, hn⟩)
   suffices hPowEqMatrix : SameLaw (pairVariables Z Z') (pairVariables Z Y) by
     obtain ⟨g, hg, hg'⟩ := ExportDependsOnTheory.residualByPowEqDecayLog (Loc.evalEqZero hZImpl hZ')
-      (Loc.evalEqZero hZImpl (Loc.rootSharpMordellConjecture (Loc.evalEqZero hEImpl (ExportDependsOnTheory.locSubmoduleSize J)) hY)) hPowEqMatrix
+      (Loc.evalEqZero hZImpl (Loc.of_isDeterminedBy (Loc.evalEqZero hEImpl (ExportDependsOnTheory.locSubmoduleSize J)) hY)) hPowEqMatrix
     exact ⟨g, J, hIJ, hg, hg' ▸ hY⟩
   rintro ⟨a, z⟩
   obtain ⟨dimInProof_29, rfl⟩ | ha := em (∃ ω, Z ω = a)

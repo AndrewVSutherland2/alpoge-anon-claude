@@ -247,7 +247,7 @@ theorem housePoint : TypConditionCardConditionCondition := by
     have tendstoGtAtTop := (half_pos valueNeZero_21).trans_le lo
     have low := powLeMul_13 hP hE.1 h.1 inj unit (onePointInfinite P hP h E hE).1 (onePointInfinite P hP h E hE).2 hx mulMemOfReal tendstoGtAtTop small
       (fun v => (SubmoduleMaskElimMaskData.resIdentity_3 P _).trans (existsMatrixFull _ y)) fun t => ⟨(hr t).1, (hr t).2.1⟩
-    have statement_eq_proof_type : radius (A.resInProof P (C.ringHomBound u)).shiftByNegFirstMoment = radius (C.ringHomBound u).shiftByNegFirstMoment := by
+    have argumentInProof_159 : radius (A.resInProof P (C.ringHomBound u)).shiftByNegFirstMoment = radius (C.ringHomBound u).shiftByNegFirstMoment := by
       rw [L2Filtration.shiftByNegFirstMoment, SubmoduleMaskElimMaskData.resIdentity_2, ← SubmoduleMaskElimMaskData.resIdentity_9, SubmoduleMaskElimMaskData.resIdentity_3, L2Filtration.shiftByNegFirstMoment]
     have up : radius (C.ringHomBound u).shiftByNegFirstMoment ≤ k * (valuationLtOne L.S (arithmeticAllDegreesForm_4 j) 0 + (c * L.ε + L.ε / 2)) := by
       have triImpl : radius (A.resInProof P (C.ringHomBound u)) ≤ _ + RadialMetricAction.radius (k • L.S.mvPolynomialEqAeval (finsuppEqAdd w u) (arithmeticAllDegreesForm_4 j) P E) :=
@@ -262,7 +262,7 @@ theorem housePoint : TypConditionCardConditionCondition := by
       · rw [Finset.sum_add_distrib, ← Finset.sum_mul, minEqQ]
         simp
         ring
-    rw [statement_eq_proof_type] at low
+    rw [argumentInProof_159] at low
     have mvPolynomialInProof := L.S.hValueNonneg_3
     have mvPolynomialInProof_4 := mulBoundInProof_15 (S := ∑ v, radius (g v • p v).shiftByNegFirstMoment) (valueNonneg _) k.coe_nonneg (by linarith [un.placeForm.1]) valueNeZero_21 lo up
       (by linarith [mul_le_mul_of_nonneg_right sumBound_17 tendstoGtAtTop.le]) (by positivity) G₁ G₂

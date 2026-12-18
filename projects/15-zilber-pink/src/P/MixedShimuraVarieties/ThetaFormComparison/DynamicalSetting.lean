@@ -7,7 +7,7 @@ namespace MixedShimuraBounds.commuteInProof
 open Matrix Complex PureShimura MixedShimura MixedShimura.SubmoduleFinAttributeCandData MvPolynomial Filter Topology
 open SiegelModularVarieties (Pt IdealIndRenameBindData)
 open OptimalSubvarieties (co detEqUniv ssImpl elimAddCases)
-open SiegelOptimalBounds (SubfieldWittVectorCondition E ContainsSpecialLinearImpl)
+open SiegelOptimalBounds (SubfieldWittVectorCondition E IsLarge)
 open PureShimura.AutomorphicForms (cardEqT adjoinEqA)
 
 def detLaw {g r : ℕ} (T : Pt (g + r)) : ℝ := ((OptimalSubvarieties.rankLeMinpoly T).map im).det
@@ -50,7 +50,7 @@ def CoeffWeightedHomogeneousComponent {A κ : Type} [Fintype κ] (X : Set A) (θ
   (∀ x ∈ X, ∀ x' ∈ X, ∀ s : ℂ, θ x' = s • θ x → u x' = s ^ k * u x) ∧ ∃ C : ℝ, ∀ x ∈ X, ‖u x‖ ≤ C * ‖θ x‖ ^ k
 def SubringSubmoduleCondition_2 (Q : ∀ (n : ℕ) (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) (g r : ℕ) (B : SubmoduleFinAttributeCandData g) (𝔲 : OptimalSubvarieties.Sub r) (_ : RankMatrixCondition D μ₀ r B 𝔲) (κ : Type) [Fintype κ],
     (B.P r → κ → ℂ) → Subgroup (memPts n) → ℕ → Prop) : Prop :=
-  MvPolynomialSubringCondition_3 fun n D μ₀ g r B 𝔲 e => ∀ M (κ : Type) [Fintype κ] (t : _ → κ → ℂ) Λ Γ a a' j b 𝒥, ContainsSpecialLinearImpl b → a ≤ b → a' ≤ b → j ≤ b → SubmoduleSystemMatrixCondition e b →
+  MvPolynomialSubringCondition_3 fun n D μ₀ g r B 𝔲 e => ∀ M (κ : Type) [Fintype κ] (t : _ → κ → ℂ) Λ Γ a a' j b 𝒥, IsLarge b → a ≤ b → a' ≤ b → j ≤ b → SubmoduleSystemMatrixCondition e b →
     LawSubgroupBaseVarCastData g r M a b → mvPowerSeries_2 B.D t Λ a' j b 𝒥 → Lw e M Λ Γ → Q n D μ₀ g r B 𝔲 e _ (intermediateFieldIdentity (co M) t) Γ b
 def PtsTailGtCondition : Prop := MvPolynomialSubringCondition_3 fun _ _ _ _ _ _ _ e => ∃ q s, LamMatrixCondition e q s
 def SubringSpanBoundCondition_2 : Prop := ∀ g M r R, MixedSiegelBounds.subringInProof 9 g M → MixedSiegelBounds.repEqTop g r M R → ∃ a ≤ E 1 R, LawSubgroupBaseVarCastData g r M a (E 1 R)
@@ -59,7 +59,7 @@ def ValuationConditionSubCondition : Prop := IsAlgClosedIsTranscendenceBasis fun
 def mvPolynomialIdeal_2 : Prop := MvPolynomialSubringCondition_3 fun _ _ _ _ _ _ _ e => ∀ R, AevalIffMatrixCondition e R → SubmoduleSystemMatrixCondition e (E 3 R)
 def MvPolynomialUnivCondition_3 : Prop := SubringSubmoduleCondition_2 fun _ D μ₀ _ _ _ _ e κ _ Θ Γ b => ∀ δ (P : MvPolynomial κ ℂ), SubfieldWittVectorCondition Set.univ δ P →
   CutOutInWeight D.numberFieldEqOne μ₀ Γ (E 2 (δ + b)) {μ ∈ hermitianDomain D μ₀ | eval (Θ (e.σ μ)) P = 0}
-def DynamicalSettingImpl : Prop := SubringSubmoduleCondition_2 fun _ D μ₀ _ _ _ _ e _ _ Θ Γ b =>
+def FormZerosInThetaHypersurface : Prop := SubringSubmoduleCondition_2 fun _ D μ₀ _ _ _ _ e _ _ Θ Γ b =>
   (∀ μ ∈ hermitianDomain D μ₀, ∀ μ' ∈ hermitianDomain D μ₀, IdealIndRenameBindData (Θ (e.σ μ)) (Θ (e.σ μ')) → ∃ γ ∈ Γ, μ' = γ.1.map Int.cast *ᵥ μ) →
   ∀ δ, ∀ F ∈ formsLe D.numberFieldEqOne μ₀ Γ δ, ∀ μ₁ ∈ hermitianDomain D μ₀, F μ₁ ≠ 0 → ∃ k u, 0 < k ∧ k ≤ E 1 (δ + b) ∧ subringInProof_2 (e.σ '' hermitianDomain D μ₀) u ∧
     CoeffWeightedHomogeneousComponent (e.σ '' hermitianDomain D μ₀) Θ k u ∧ u (e.σ μ₁) ≠ 0 ∧ ∀ μ ∈ hermitianDomain D μ₀, F μ = 0 → u (e.σ μ) = 0
@@ -70,5 +70,5 @@ def PolynomialNatDegreeCondition : Prop := ∀ g r M (B : SubmoduleFinAttributeC
     ∀ z ∈ submoduleSubmodule l x, u z = 0 → eval (intermediateFieldIdentity (co M) θ z) P = 0
 def submoduleInProof_44 : Prop := IsAlgClosedIsTranscendenceBasis fun _ D μ₀ _ _ _ _ e _ τ _ R => ∃ 𝔥, OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 (mvPolynomialPolynomial_3 e τ μ₀) ∧ OptimalSubvarieties.TotalDegreeCondition 𝔥 (E 2 R) ∧ OptimalSubvarieties.submoduleSubmodule 𝔥 (mvPolynomialPolynomial_3 e τ μ₀) = mvPolynomialPolynomial_3 e τ '' hermitianDomain D μ₀
 def SubmoduleCompletionDynamical : Prop := SubringSpanBoundCondition_2 → ValuationConditionSubCondition → mvPolynomialIdeal_2 → MvPolynomialUnivCondition_3 → ∀ F, PureShimuraBounds.submoduleCompletion F → MvPolynomialSubmoduleCondition_6 F
-def DynamicalSettingSubmoduleCondition_2 : Prop := SubringSpanBoundCondition_2 → ValuationConditionSubCondition → mvPolynomialIdeal_2 → DynamicalSettingImpl → PolynomialNatDegreeCondition → submoduleInProof_44 → ∀ F, PureShimuraBounds.submoduleCompletion F → SubmoduleMatrixCondition_16 F
+def DynamicalSettingSubmoduleCondition_2 : Prop := SubringSpanBoundCondition_2 → ValuationConditionSubCondition → mvPolynomialIdeal_2 → FormZerosInThetaHypersurface → PolynomialNatDegreeCondition → submoduleInProof_44 → ∀ F, PureShimuraBounds.submoduleCompletion F → SubmoduleMatrixCondition_16 F
 end MixedShimuraBounds.commuteInProof

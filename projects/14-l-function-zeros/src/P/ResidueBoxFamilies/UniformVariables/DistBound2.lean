@@ -67,9 +67,9 @@ theorem distLeAdd_59 {q₁ q₂ : ℕ} [NeZero q₁] [NeZero q₂] {a₁ a₂ : 
     have d₁ := h₁ E'' ⟨hE''.1, by linarith [hE''.2]⟩
     have d₂ := h₂ E ⟨squarefreeInProof_10, by linarith⟩
     have d₃ := h₃ hEInProof_18 ⟨hIndepIff_2, by linarith⟩
-    have hcone : w.coneImpl P sc.n a₁ (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.coneImpl P sc.n a₂ hEInProof_18 =
-        w.coneImpl P sc.n a₁ E ⊞₂ w.coneImpl P sc.n a₂ hEInProof_18 := by
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+    have hcone : w.localDigitFiltration P sc.n a₁ (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.localDigitFiltration P sc.n a₂ hEInProof_18 =
+        w.localDigitFiltration P sc.n a₁ E ⊞₂ w.localDigitFiltration P sc.n a₂ hEInProof_18 := by
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
       rw [← (w.core P).coneIdentityMatrixEq, ← (w.core P).coneIdentityMatrixEq]
       congr 1
       have := ZeroFreeHalfPlane.Cone.spanRangeIdentity_4 (w.sys P h7) J.of_applyInProof J'.of_applyInProof 0 (fun m μ _ => by simpa using ha m μ) 1 1 hEE
@@ -96,9 +96,9 @@ theorem distLeAdd_59 {q₁ q₂ : ℕ} [NeZero q₁] [NeZero q₂] {a₁ a₂ : 
         Real.binEntropy (2 * τ₀ + 2 * sc.τ) :=
       Real.binEntropy_strictMonoOn.monotoneOn ⟨hp0, by linarith⟩ ⟨by linarith, by linarith⟩ hp
     have hmul := mul_le_mul hp logInProof_153 hLogIdentity_28 (by linarith)
-    have hmodImpl : dist (w.coneImpl P sc.n a₁ E'') (w.coneImpl P sc.n a₁ (fun ω => E ω + hEInProof_18 ω)) ≤
+    have hmodImpl : dist (w.localDigitFiltration P sc.n a₁ E'') (w.localDigitFiltration P sc.n a₁ (fun ω => E ω + hEInProof_18 ω)) ≤
         4 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := by
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
       rw [(w.core P).isometryInProof.dist_eq]
       refine le_trans (ZeroFreeHalfPlane.Cone.distLeMul_5 (w.sys P h7) J.of_applyInProof (ϱ := 1) (fun μ _ => J.le_one 0 μ) hE''.1 factInProof_2) ?_
       simp only [NNReal.coe_one, mul_one]
@@ -106,10 +106,10 @@ theorem distLeAdd_59 {q₁ q₂ : ℕ} [NeZero q₁] [NeZero q₂] {a₁ a₂ : 
     calc dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (lieLeNorm Y'))) ⊞₂ w.A.reduceFiltration P (J'.Y Y'))
           (w.A.reduceFiltration P (J.Y X) ⊞₂ w.A.reduceFiltration P (J'.Y Y'))
         ≤ dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (lieLeNorm Y'))) ⊞₂ w.A.reduceFiltration P (J'.Y Y'))
-            (w.coneImpl P sc.n a₁ E'' ⊞₂ w.coneImpl P sc.n a₂ hEInProof_18) +
-          dist (w.coneImpl P sc.n a₁ E'' ⊞₂ w.coneImpl P sc.n a₂ hEInProof_18)
-            (w.coneImpl P sc.n a₁ (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.coneImpl P sc.n a₂ hEInProof_18) +
-          dist (w.coneImpl P sc.n a₁ (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.coneImpl P sc.n a₂ hEInProof_18)
+            (w.localDigitFiltration P sc.n a₁ E'' ⊞₂ w.localDigitFiltration P sc.n a₂ hEInProof_18) +
+          dist (w.localDigitFiltration P sc.n a₁ E'' ⊞₂ w.localDigitFiltration P sc.n a₂ hEInProof_18)
+            (w.localDigitFiltration P sc.n a₁ (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.localDigitFiltration P sc.n a₂ hEInProof_18) +
+          dist (w.localDigitFiltration P sc.n a₁ (fun ω => E ω + hEInProof_18 ω) ⊞₂ w.localDigitFiltration P sc.n a₂ hEInProof_18)
             (w.A.reduceFiltration P (J.Y X) ⊞₂ w.A.reduceFiltration P (J'.Y Y')) := dist_triangle4 _ _ _ _
       _ ≤ (sc.e + sc.e) + (4 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T + 0) + (sc.e + sc.e) := by
           refine add_le_add (add_le_add (le_trans (distBound _ _ _ _) (add_le_add d₁ d₃))
@@ -117,7 +117,7 @@ theorem distLeAdd_59 {q₁ q₂ : ℕ} [NeZero q₁] [NeZero q₂] {a₁ a₂ : 
           · rw [dist_self]; exact add_le_add hmodImpl le_rfl
           · rw [hcone]
             refine le_trans (distBound _ _ _ _) ?_
-            rw [dist_comm (w.coneImpl P sc.n a₁ E), dist_comm (w.coneImpl P sc.n a₂ hEInProof_18)]
+            rw [dist_comm (w.localDigitFiltration P sc.n a₁ E), dist_comm (w.localDigitFiltration P sc.n a₂ hEInProof_18)]
             exact add_le_add d₂ d₃
       _ = 4 * sc.e + 4 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := by ring
   have hG : 100 ≤ sc.G := le_trans sc.tEqLeSelfPowLe sc.maxBound

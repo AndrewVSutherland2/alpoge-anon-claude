@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Coord2
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl.SubringOrderExponentTestData
+namespace Arithmetic.Parshin.BranchFrames.SubringOrderExponentTestData
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -129,4 +129,4 @@ theorem valuationBound_6 (ad : NormValuationMeanVData) (tendstoGtCoeff : Special
   refine ⟨h3, le_of_mul_le_mul_left (le_of_eq_of_le ?_ (h2.trans_eq ((injectiveIdentity E T).2.2.1 _ n h3).2)) n1⟩
   field_simp
 
-end Arithmetic.Parshin.DataImpl.SubringOrderExponentTestData
+end Arithmetic.Parshin.BranchFrames.SubringOrderExponentTestData

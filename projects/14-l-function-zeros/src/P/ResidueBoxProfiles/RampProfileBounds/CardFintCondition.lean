@@ -9,7 +9,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvOneLeSqrtTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvOneLeSqrtTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -85,4 +85,4 @@ theorem cardHMdef : CardFintCondition := by
     _ = 6 * ResidueFamilyEstimates.oneInProof sc 8 * 1 := by ring
     _ ≤ 6 * ResidueFamilyEstimates.oneInProof sc 8 * Real.sqrt M := mul_le_mul_of_nonneg_left hOneLeSM (by positivity)
 
-end ArtinLSeries.CutOutInWeightImpl.EnvOneLeSqrtTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvOneLeSqrtTheory

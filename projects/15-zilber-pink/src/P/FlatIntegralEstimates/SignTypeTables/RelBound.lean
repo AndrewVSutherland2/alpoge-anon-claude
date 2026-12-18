@@ -217,7 +217,7 @@ private theorem TightValInvCornerData.relLeValuationSubring {ι : Type} [Fintype
 
 end
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {k : FrameElimCondition} (hk : k.SignTypeAtomData)
 include hk
 omit hk in
@@ -260,7 +260,7 @@ private theorem valueNeZero_576 : k.w₁ ≠ 0 := fun h => by
 private theorem valueNeZero_619 : k.w₂ ≠ 0 := fun h => by
   have := hk.signType_3.1; have h1 := congrFun h 1; simp [FrameElimCondition.w₂] at h1; simp [h1] at this
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
 section UnivGcdCondition
 variable {τ : Fin 7 → ℝ≥0} (W : TightValInvCornerData X R τ) (s : UltrafilterTendstoAtTopRepData) (k : FrameElimCondition)

@@ -12,8 +12,8 @@ namespace PureShimuraBounds.SiegelSetBounds.OfNatLeMemConnectedComponentInTheory
 open PureShimura PureShimura.L Matrix K
 variable {F : ℕ → ℕ}
 
-theorem mvPolynomialBound_55 {R : ℕ} (b : ContainsSpecialLinearImpl R) (i j : ℕ) : A i ((sAImpl b).mvPolynomialInProof_3 j) ≤ (sAImpl b).mvPolynomialInProof_3 (i + j) := (Function.iterate_add_apply _ _ _ _).ge
-theorem existsForAllDataSubmodule (D : Dt) {R : ℕ} (b : ContainsSpecialLinearImpl R) (l : MatrixDerivationCondition D.L R) : ∃ z ∈ D.X, MvPolynomialMatrixCondition ℝ (A 65 R) z := by
+theorem mvPolynomialBound_55 {R : ℕ} (b : IsLarge R) (i j : ℕ) : A i ((sAImpl b).mvPolynomialInProof_3 j) ≤ (sAImpl b).mvPolynomialInProof_3 (i + j) := (Function.iterate_add_apply _ _ _ _).ge
+theorem existsForAllDataSubmodule (D : Dt) {R : ℕ} (b : IsLarge R) (l : MatrixDerivationCondition D.L R) : ∃ z ∈ D.X, MvPolynomialMatrixCondition ℝ (A 65 R) z := by
   have := ForAllDataInProof.intermediateFieldSubalgebraGt.sAImpl b
   have : submoduleInProof_25 (sAImpl b) D.L 0 := ⟨l⟩
   obtain ⟨⟨y, k, a⟩, -⟩ := ncardBound (β := MatrixMvPolynomialCondition D.n ℝ) ((sAImpl b).factorialBoundIdentity 30) (subgroupEquivEval (sAImpl b) _ 30) (S := fun y => y ∈ pts D.L) (mvPolynomialValuationSubring (sAImpl b) 30) D.mem

@@ -14,9 +14,9 @@ theorem matrixIdentity_3 {κ W : Type} [Field κ] [Field W] [Algebra κ W] {Ψ :
   (map_div₀ Ψ _ _).trans ((congrArg₂ (· / ·) (congrFun h 0) (congrFun h 1)).trans (mul_div_mul_left _ _ c0))
 
 theorem baseRoot : PullCondition_10 := by
-  intro _ aevalDistinct_2 bijectiveIdentity base distIdentity_6 root κ Ω _ _ _ _ _ _ f d2 kt subfieldInProof_130 b m ι q φ n proveClosedDistanceConstraints g ⟨M₀, h0, h3⟩
+  intro _ aevalDistinct_2 bijectiveIdentity base distIdentity_6 root κ Ω _ _ _ _ _ _ f d2 kt subfieldInProof_130 b m ι q φ n argumentInProof_154 g ⟨M₀, h0, h3⟩
   haveI := charZero_of_injective_algebraMap (algebraMap κ Ω).injective
-  haveI := nontrivialTensorProduct g.proveClosedDistanceConstraints
+  haveI := nontrivialTensorProduct g.mem_of_isAlgebraic
   choose φ' hφ using fun j => finitePlaceLeInfinitePlace (φ j) (g.subfieldIdentity_2 j)
   obtain rfl := _root_.funext hφ
   obtain ⟨W, _, _, _, w, hw⟩ := ValuationHeightToolkit.D.valuationIdentity_4 (k := Ω) (ι := Fin 2) Ideal.isPrime_bot
@@ -94,8 +94,8 @@ theorem baseRoot : PullCondition_10 := by
       rwa [pxImpl, evalIdentityAddSubmonoidEq, mulVec_mulVec, mul_nonsing_inv _ h0.isUnit, one_mulVec] at this
     exact (notBase submoduleInProof_36 (mBound_2 (rangeInclusion_5 _) auImpl) fun y => addBound y fun s P hP => by rw [z P hP, map_zero]).elim
   have x0 := li.ind.ne_zero 0
-  refine root κ _ kt f.d _ l f.F (f.pow l).F proveClosedDistanceConstraints ⟨d2, f.hom, f.hYEqZero⟩ analyticAtInProof (_root_.funext (f.powIdentity_22 l))
-    (distIdentity_6 κ _ (Fin 2) L kt _ _ x ψ ![ψ u, u] proveClosedDistanceConstraints ⟨dl, (f.pow l).hom, (f.pow l).hYEqZero⟩ li (fun r hr => ?_)
+  refine root κ _ kt f.d _ l f.F (f.pow l).F argumentInProof_154 ⟨d2, f.hom, f.hYEqZero⟩ analyticAtInProof (_root_.funext (f.powIdentity_22 l))
+    (distIdentity_6 κ _ (Fin 2) L kt _ _ x ψ ![ψ u, u] argumentInProof_154 ⟨dl, (f.pow l).hom, (f.pow l).hYEqZero⟩ li (fun r hr => ?_)
       (cardEqMinpoly j (pts it subfieldInProof_130.subtype g.pts ?_)))
   · rw [range_cons, range_cons_empty, Set.singleton_union]
     refine closureIffIsAlgebraic.1 (starIdentity (mt emptyIffIsAlgebraic.1 isTranscendenceBasisInProof_34) h (Set.Subset.trans ?_ (mBound_2 (closureInclusion x0))))

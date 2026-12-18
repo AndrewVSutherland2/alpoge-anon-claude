@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.Base
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BaseSqrtLeLeftTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BaseSqrtLeLeftTheory
 namespace Base
 
 variable {T h Y carrierInProof_13 Θ η s c K : ℝ} {n : ℕ} (b : Base T h Y carrierInProof_13 Θ η s c K n)
@@ -189,4 +189,4 @@ theorem mulLePow_69 {M' z : ℝ} (hValueNonneg_63 : 0 ≤ M') (hM' : M' ≤ Θ) 
 
 end Base
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BaseSqrtLeLeftTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BaseSqrtLeLeftTheory

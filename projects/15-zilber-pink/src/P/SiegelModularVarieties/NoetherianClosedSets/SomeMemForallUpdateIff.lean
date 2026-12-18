@@ -31,18 +31,18 @@ theorem evalIff {P : MvPolynomial κ ℂ} {k : ℕ} (h : P.IsHomogeneous k) (s :
   simp only [eval_eq, Finset.mul_sum, mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
   exact Finset.sum_congr rfl fun d hd => by rw [← h.degree_eq_sum_deg_support hd, mul_left_comm]
 
-variable {X : Set A} {θ : A → κ → ℂ} {X' : Set A'} {θ' : A' → κ' → ℂ} {Sub : Set A → Prop} {zilberPinkConjectureEqToL : Set A → ℕ}
+variable {X : Set A} {θ : A → κ → ℂ} {X' : Set A'} {θ' : A' → κ' → ℂ} {Sub : Set A → Prop} {argumentInProof_167 : Set A → ℕ}
   {setInProof_13 : Set A' → Prop} {autInProof : Set A' → ℕ} {β : (Fin j → A) → A'} {π : κ' → Fin j → κ} {W : Fin j → Set A}
 
 variable (X θ) in
 def submoduleInProof_25 (f : (Fin j → A) → ℂ) : Prop :=
   ∀ τ : Fin j → A, (∀ i, τ i ∈ X) → ∀ i, ∃ h ∈ MatrixPderivGtNotAndCases θ Set.univ, ∀ σ ∈ X, f (update τ i σ) = h σ
 
-variable (X θ X' θ' Sub zilberPinkConjectureEqToL setInProof_13 autInProof β π) in
+variable (X θ X' θ' Sub argumentInProof_167 setInProof_13 autInProof β π) in
 structure filterInProof_5 : Prop where
   gen : ∀ W (K : Set ℂ), Sub W → K.Countable → ∃ p ∈ W, ∀ τ ∈ W, ∀ f ∈ MatrixPderivGtNotAndCases θ K, f p = 0 → f τ = 0
   sub : ∀ W, Sub W → W.Nonempty ∧ ∃ T ⊆ MatrixPderivGtNotAndCases θ Set.univ, W = {τ ∈ X | ∀ f ∈ T, f τ = 0}
-  drop : ∀ W d, Sub W → zilberPinkConjectureEqToL W = d + 1 → ∃ Y, Sub Y ∧ Y ⊂ W ∧ d ≤ zilberPinkConjectureEqToL Y
+  drop : ∀ W d, Sub W → argumentInProof_167 W = d + 1 → ∃ Y, Sub Y ∧ Y ⊂ W ∧ d ≤ argumentInProof_167 Y
   ne : ∀ τ ∈ X, θ τ ≠ 0
   vanishingIdealEqIdeal : ∀ Y ⊆ X', Y.Nonempty → (∀ f ∈ MatrixPderivGtNotAndCases θ' Set.univ, ∀ f' ∈ MatrixPderivGtNotAndCases θ' Set.univ, (∀ τ ∈ Y, f τ * f' τ = 0) →
     (∀ τ ∈ Y, f τ = 0) ∨ ∀ τ ∈ Y, f' τ = 0) → setInProof_13 (isAlgClosedIsLocalRing X' θ' Y)
@@ -53,7 +53,7 @@ structure filterInProof_5 : Prop where
 theorem valuationEqOne_6 {τ : Fin j → A} (h : ∀ i, τ i ∈ W i) {i : Fin j} {σ : A} (h' : σ ∈ W i) : ∀ l, update τ i σ l ∈ W l :=
   (forall_update_iff τ fun l a => a ∈ W l).2 ⟨h', fun l _ => h l⟩
 
-variable [Finite κ] (H : filterInProof_5 X θ X' θ' Sub zilberPinkConjectureEqToL setInProof_13 autInProof β π)
+variable [Finite κ] (H : filterInProof_5 X θ X' θ' Sub argumentInProof_167 setInProof_13 autInProof β π)
 include H
 
 theorem filterInProof_5.le {W : Set A} (h : Sub W) : W ⊆ X := by
@@ -103,7 +103,7 @@ theorem filterInProof_5.inlMemInr (hW : ∀ i, Sub (W i)) : setInProof_13 (isAlg
   exact (mul_eq_zero.1 (c _ ⟨p, p1, rfl⟩)).imp (fun e => Set.forall_mem_image.2 (p2 _ (.inl rfl) e))
     fun e => Set.forall_mem_image.2 (p2 _ (.inr rfl) e)
 
-theorem filterInProof_5.dim (n : ℕ) : ∀ W : Fin j → Set A, (∀ i, Sub (W i)) → n ≤ ∑ i, zilberPinkConjectureEqToL (W i) →
+theorem filterInProof_5.dim (n : ℕ) : ∀ W : Fin j → Set A, (∀ i, Sub (W i)) → n ≤ ∑ i, argumentInProof_167 (W i) →
     n ≤ autInProof (isAlgClosedIsLocalRing X' θ' (β '' {τ | ∀ i, τ i ∈ W i})) := by
   induction n with
   | zero => exact fun _ _ _ => Nat.zero_le _
@@ -143,7 +143,7 @@ theorem filterInProof_5.dim (n : ℕ) : ∀ W : Fin j → Set A, (∀ i, Sub (W 
 theorem filterInProof_5.rangeEqIdeal [Finite κ'] (hW : ∀ i, Sub (W i)) (K : Subfield ℂ) [Countable K] : ∃ p : Fin j → A,
     (∀ i, p i ∈ W i ∧ W i ⊆ {τ ∈ X | ∀ f ∈ MatrixPderivGtNotAndCases θ K, f (p i) = 0 → f τ = 0}) ∧
     (∀ τ : Fin j → A, (∀ i, τ i ∈ W i) → β τ ∈ {τ ∈ X' | ∀ f ∈ MatrixPderivGtNotAndCases θ' K, f (β p) = 0 → f τ = 0}) ∧
-    ∃ Y ⊆ {τ ∈ X' | ∀ f ∈ MatrixPderivGtNotAndCases θ' K, f (β p) = 0 → f τ = 0}, ∑ i, zilberPinkConjectureEqToL (W i) ≤ autInProof Y := by
+    ∃ Y ⊆ {τ ∈ X' | ∀ f ∈ MatrixPderivGtNotAndCases θ' K, f (β p) = 0 → f τ = 0}, ∑ i, argumentInProof_167 (W i) ≤ autInProof Y := by
   obtain ⟨p, p1, p2⟩ := H.valueEqZero_17 hW (((MatrixPderivGtNotAndCases.countableInProof_3 θ' K).image (· ∘ β)).union (Set.countable_iUnion fun i =>
     (MatrixPderivGtNotAndCases.countableInProof_3 θ K).image fun f (τ : Fin j → A) => f (τ i))) (by
       rintro _ (⟨f, a, rfl⟩ | ⟨_, ⟨i, rfl⟩, f, a, rfl⟩)

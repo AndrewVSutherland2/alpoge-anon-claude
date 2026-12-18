@@ -78,7 +78,7 @@ theorem existsMvPolynomialTotalDegree_2 (normedFieldEqNorm : MvPolynomialCharZer
 
 def TwoFamGenSymData (D : Dt) (U : CoeffConstantZeroCondition D.n) (y : MatrixMvPolynomialCondition D.n ℝ) (B : ℕ) : Prop := ∃ t, ∃ x ∈ D.submoduleSubmodule U y, AdelicGaloisAction.IntermediateFieldMatrixSubmoduleData D U t x ∧ |t ⬝ᵥ isKillingDistinct D.L ℤ *ᵥ t| ≤ B ∧
   (∀ b, ad D.L ℚ (zeroLocusGt t) *ᵥ b = 0 → b ∈ U) ∧ ∀ a ∈ U, mvPolynomialXCharpoly (ad D.L ℂ (comapIffValuation a)) ≤ mvPolynomialXCharpoly (ad D.L ℂ (comapIffValuation (zeroLocusGt t)))
-theorem pNeNatDegree_2 (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) {γ : memPts D.n} (g : ArithmeticActionCondition_2 D.L D.y₀ γ) (o : D.SubSubmoduleCondition U y) {B : ℕ}
+theorem pNeNatDegree_2 (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) {γ : memPts D.n} (g : ArithmeticActionCondition_2 D.L D.y₀ γ) (o : D.SubSubmoduleCondition U y) {B : ℕ}
     (h : TwoFamGenSymData D (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) B) : TwoFamGenSymData D U y B := by
   obtain ⟨t, x, m, p, b, k, l⟩ := h
   rw [← (TorCondition.algebraicIndependentEqZero lv mulVecLinArithmeticAction g o).2.1] at m
@@ -100,7 +100,7 @@ theorem pNeNatDegree_2 (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction 
     rw [MvPolynomialIsHomogeneousCondition.colIdentity (idealIdentityIdentity_3 g), mulVec_zero, ← this, ← matrixIdentity_8]
     exact congrArg _ (congrFun (TorCondition.matrixEqArithmeticAction γ) _).symm
   · rwa [← idealIdentityIdentity_4 g, ← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
-theorem ackInProof_3 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (existsIsUnitFactorial_2 : ContainsSpecialLinearSubmodule_2) (normedFieldEqNorm : MvPolynomialCharZeroCondition) (D : Dt) :
+theorem ackInProof_3 (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (existsIsUnitFactorial_2 : ContainsSpecialLinearSubmodule_2) (normedFieldEqNorm : MvPolynomialCharZeroCondition) (D : Dt) :
     ∃ c : ℕ, ∀ y U (B : ℕ), D.SubSubmoduleCondition U y → D.MatrixSubmoduleCondition U B → PrimrecConstCondition D U → TwoFamGenSymData D U y ((B + 2) ^ c) := by
   obtain ⟨c, PP, c0, re⟩ := re D
   choose K leCiSupBddAboveRangeLe using fun P => AdelicGaloisAction.LeAddOneMapMonoTheory.powBoundInProof_36 (D := D) leCiSupBddAboveRangeLe P c0
@@ -142,7 +142,7 @@ theorem finrankLeMinpoly {n : ℕ} {L : LieLattice n} {𝔱 : CoeffConstantZeroC
       simpa [-Module.Basis.sum_repr] using congrArg (fun z : 𝔱 => (z.1 i : ℂ)) (b.sum_repr ⟨a, m⟩).symm]
     exact sum_mem fun k _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨.inr k, rfl⟩)) fun j => .inr (Submodule.subset_span ⟨.inl j, rfl⟩))
 
-theorem traceIdentity_5 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (existsIsUnitFactorial_2 : ContainsSpecialLinearSubmodule_2) (normedFieldEqNorm : MvPolynomialCharZeroCondition) (coeffIffRange : GaloisRepresentations.CharZeroIsAlgClosedCondition_35) : SubmoduleCondition_27 := by
+theorem traceIdentity_5 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (existsIsUnitFactorial_2 : ContainsSpecialLinearSubmodule_2) (normedFieldEqNorm : MvPolynomialCharZeroCondition) (coeffIffRange : GaloisRepresentations.CharZeroIsAlgClosedCondition_35) : SubmoduleCondition_27 := by
   intro D
   obtain ⟨c, h⟩ := ackInProof_3 lv addBound_3 mulVecLinArithmeticAction re leCiSupBddAboveRangeLe existsIsUnitFactorial_2 normedFieldEqNorm D
   obtain ⟨c', el⟩ := existsSubgroupZModAeval a2 D

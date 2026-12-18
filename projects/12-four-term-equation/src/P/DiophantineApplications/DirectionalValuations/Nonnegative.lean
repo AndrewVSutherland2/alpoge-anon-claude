@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace primrecSucc_2
@@ -306,7 +306,7 @@ theorem ValuationCondition.valueNeZero_523 (h : ValuationCondition v w D δ n e 
 
 theorem ValuationCondition.aevalIff (h : ValuationCondition v w D δ n e a m0 u) : ∃ j, primrecSucc (v (u j)) = m0 := by
   obtain ⟨j, -, hj⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty (fun i => w (u i))
-  refine ⟨j, ?_⟩; rw [← h.t1, ← h.hnA]; unfold FourTermSeventhPowers.maxCoordinateValuation; rw [hj]
+  refine ⟨j, ?_⟩; rw [← h.t1, ← h.hnA]; unfold ValuationComplexes.maxCoordinateValuation; rw [hj]
 
 theorem ValuationCondition.aIdentity (h : ValuationCondition v w D δ n e a m0 u) (i : Fin 4) : 0 ≤ primrecSucc (v (u i)) - m0 := by
   rcases h.ord i with h' | h' <;> linarith [h.ha]
@@ -437,7 +437,7 @@ theorem ValuationCondition.smallerPairValuationRatio (h : ValuationCondition v w
   have s2 := h.minLePrimrecSucc_3 (i := 2) (j := 3) (by decide)
   have epsInProof_12 : primrecSucc (v (u 0 + u 1)) = primrecSucc (v (u 2 + u 3)) := by rw [h.topInProof, Valuation.map_neg]
   have := h.aIdentity 0; have := h.aIdentity 1; have := h.aIdentity 2; have := h.aIdentity 3
-  unfold FourTermSeventhPowers.smallerPairValuationRatio
+  unfold ValuationComplexes.smallerPairValuationRatio
   rcases min_choice (Max.max (w (u 0)) (w (u 1))) (Max.max (w (u 2)) (w (u 3))) with hc | hc <;>
     rw [hc]
   · refine ⟨div_ne_zero (hm 0 1) h.valueNeZero_523, ?_⟩
@@ -510,7 +510,7 @@ theorem ValuationCondition.minNeZero_2 (h : ValuationCondition v w D δ n e a m0
   have hX : w (u 0 + u 1) / maxCoordinateValuation w u ≠ 0 := div_ne_zero ((w.ne_zero_iff).mpr h01Impl) h.valueNeZero_523
   have hPrimrecSuccIdentity_21 : primrecSucc (w (u 0 + u 1) / maxCoordinateValuation w u) = primrecSucc (v (u 0 + u 1)) - m0 := by
     rw [primrecSuccIdentity_5 ((w.ne_zero_iff).mpr h01Impl) h.valueNeZero_523, h.t2, h.hnA]
-  have hLevelSevenDistinct : ((w (u 0 + u 1) / maxCoordinateValuation w u) ^ 7 * LevelSeven.maxWronskianRatio D w u ^ 2 / FourTermSeventhPowers.smallerPairValuationRatio w u ^ 5) ^ 7 ≠ 0 :=
+  have hLevelSevenDistinct : ((w (u 0 + u 1) / maxCoordinateValuation w u) ^ 7 * LevelSeven.maxWronskianRatio D w u ^ 2 / ValuationComplexes.smallerPairValuationRatio w u ^ 5) ^ 7 ≠ 0 :=
     pow_ne_zero _ (div_ne_zero (mul_ne_zero (pow_ne_zero _ hX) (pow_ne_zero _ h.levelSevenNeZero))
       (pow_ne_zero _ zEqZero_3))
   have he := h.he; have ha := h.ha
@@ -520,7 +520,7 @@ theorem ValuationCondition.minNeZero_2 (h : ValuationCondition v w D δ n e a m0
   · refine ((FrameCondition.evalLePow (((FrameCondition.self _).pow 7).mul (h.maxWronskianRatio.pow 2)) (pow_ne_zero 5 zEqZero_3)
       (le_of_eq (primrecSuccIdentity_2 zEqZero_3 5))).pow 7).mono ?_
     rw [hPrimrecSuccIdentity_21]; push_cast; omega
-  · exact (((((FrameCondition.self (FourTermSeventhPowers.smallerPairValuationRatio w u)).mono semiconjByMatrix).mul h.maxWronskianRatio).pow 6).mul (hjs.pow 8)).mono
+  · exact (((((FrameCondition.self (ValuationComplexes.smallerPairValuationRatio w u)).mono semiconjByMatrix).mul h.maxWronskianRatio).pow 6).mul (hjs.pow 8)).mono
       (by push_cast; omega)
   · exact (hjs.pow 14).mono (by push_cast; omega)
   · exact ne_of_gt (lt_of_lt_of_le (zero_lt_iff.mpr hLevelSevenDistinct) (le_max_of_le_left (le_max_right _ _)))
@@ -572,7 +572,7 @@ theorem primrecSucc_2 : SubmonoidEndPlaceCondition := by
       rw [← hOneBound_32]; exact Finset.le_sup (f := fun i => v (u i)) (Finset.mem_univ i)
     exact primrecSucc_2.primrecSuccBound_26 ((v.ne_zero_iff).mpr (aevalElim_16.ne i)) (by rw [hvImpl, hvImpl]) hle
   have hValuationLeOne : primrecSucc (maxCoordinateValuation v u) = primrecSucc (maxCoordinateValuation w u) := by
-    unfold FourTermSeventhPowers.maxCoordinateValuation; rw [hValuationLeOne_2, hOneBound_32, hmem _ (primrecSucc_2.subringClosure D δ u mvPowerSeriesDegree)]
+    unfold ValuationComplexes.maxCoordinateValuation; rw [hValuationLeOne_2, hOneBound_32, hmem _ (primrecSucc_2.subringClosure D δ u mvPowerSeriesDegree)]
     have := lw fIff; have := lv mvPowerSeriesDegree; omega
   have G : primrecSucc_2.ValuationCondition v w D δ n e a (primrecSucc (maxCoordinateValuation w u)) u :=
     { hvImpl := hvImpl, bindEqAdd := aevalElim_16, he := he, ha := ha, hD := hD, hδ := hδ, h2 := h2, hPrimrecSuccEqZero_2 := hPrimrecSuccEqZero_2

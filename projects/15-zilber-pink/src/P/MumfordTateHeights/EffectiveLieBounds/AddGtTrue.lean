@@ -8,13 +8,13 @@ noncomputable section
 section
 namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix Complex SiegelModularVarieties NumberField
-open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition SubValuationSubringCondition ArtinLSeriesCarrier SubNumberFieldCondition NumberFieldSubCondition submoduleField subInProof_28 ht submoduleInProof_3 NotInPrimeSubalgebraCondition IsAlgebraicValuationCondition MvPolynomialAevalCondition SubNumberFieldCondition_2 kroneckerMapTraceEnd ValuationCondition_3 DimFinrankCondition PrimrecConstCondition idealSpan_2)
+open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition SubValuationSubringCondition HasSliceWitness SubNumberFieldCondition NumberFieldSubCondition submoduleField subInProof_28 ht submoduleInProof_3 NotInPrimeSubalgebraCondition IsAlgebraicValuationCondition MvPolynomialAevalCondition SubNumberFieldCondition_2 kroneckerMapTraceEnd ValuationCondition_3 DimFinrankCondition PrimrecConstCondition idealSpan_2)
 open OptimalSubvarieties.ThetaValueBounds (SubmoduleMatrixCondition valuationLePow Ext PolynomialMonicCondition OnePointCenterInvariantCondition SubmoduleSubmonoidMatrixCondition NumberFieldFiniteDimensional MatrixSubmoduleMatrixCondition)
 open OptimalSubvarieties.ThetaGaloisOrbits.G (matrixInProof_23 submoduleMatrixMembership vMembership_3 submoduleMatrixIff aMemU submoduleMatrixMembership_2 lieInProof_8 wMembership normalizerIffMul_2 ddImpl atTopElim pp ConeCondition)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g g₀ g₁ r : ℕ}
 set_option maxHeartbeats 400000 in
-theorem addGtValuationCondition (E : Ext) (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (zilberPinkHeightsIdentity : ThetaGaloisOrbits.NumberFieldValuationSubringCondition_2) (hCardBound_3 : LieCondition) {M j R₀ : ℕ} (l : ThetaGaloisOrbits.Lw g M) (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀)
+theorem addGtValuationCondition (E : Ext) (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (argumentInProof_168 : ThetaGaloisOrbits.NumberFieldValuationSubringCondition_2) (hCardBound_3 : LieCondition) {M j R₀ : ℕ} (l : ThetaGaloisOrbits.Lw g M) (hR : SiegelOptimalBounds.IsLarge R₀)
     (hg : g ≤ R₀) (hr : r ≤ R₀) (hM : M ≤ R₀) (rc : ThetaGaloisOrbits.SubNumberFieldCondition_4 j R₀ g r M fun _ T' O => ValuationCondition_3 M T' O ∧ ¬ DimFinrankCondition M ⊥ T' O) :
     ThetaGaloisOrbits.SubNumberFieldCondition_4 (j + 2) (SiegelOptimalBounds.E 1 R₀) g r M fun _ T' O => ValuationCondition_3 M T' O := by
   obtain ⟨cc, mapMapEvalEq, rc⟩ := rc
@@ -83,7 +83,7 @@ theorem addGtValuationCondition (E : Ext) (h0 : submoduleField) (wt : kroneckerM
         obtain ⟨b1Impl, b2Impl, b3Impl, -, π, b4Impl, pointSubmoduleLePow, phiInProof⟩ := b
         obtain ⟨_, s, rfl⟩ := (isUnitIff E).1 hx
         obtain ⟨t, rfl⟩ := Submodule.mem_span_singleton.1 s
-        have := (OptimalSubvarieties.subDep T').smul_mem (t * 2) (zilberPinkHeightsIdentity g M l r T' k y' O π p.1 _ p.2 hT' b1Impl b2Impl b4Impl pointSubmoduleLePow
+        have := (OptimalSubvarieties.subDep T').smul_mem (t * 2) (argumentInProof_168 g M l r T' k y' O π p.1 _ p.2 hT' b1Impl b2Impl b4Impl pointSubmoduleLePow
           (((subalgebraIsSymm p.2).map _).smul _) b3Impl fun o => ⟨idealSpanIdentity_22 p.2 o, phiInProof o⟩)
         rw [mulIdentity_42 _ _ _ _ _ E.matrixIdentity_5.1, smul_smul] at this
         exact le_sup_left (b := detNeAlgebraMap g 𝔲) (by simpa [kkImpl] using this))
@@ -151,23 +151,23 @@ end
 section
 namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix Complex SiegelModularVarieties NumberField
-open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition SubValuationSubringCondition ArtinLSeriesCarrier SubNumberFieldCondition NumberFieldSubCondition submoduleField subInProof_28 ht submoduleInProof_3 NotInPrimeSubalgebraCondition IsAlgebraicValuationCondition MvPolynomialAevalCondition SubNumberFieldCondition_2 kroneckerMapTraceEnd ValuationCondition_3 DimFinrankCondition PrimrecConstCondition idealSpan_2)
+open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition SubValuationSubringCondition HasSliceWitness SubNumberFieldCondition NumberFieldSubCondition submoduleField subInProof_28 ht submoduleInProof_3 NotInPrimeSubalgebraCondition IsAlgebraicValuationCondition MvPolynomialAevalCondition SubNumberFieldCondition_2 kroneckerMapTraceEnd ValuationCondition_3 DimFinrankCondition PrimrecConstCondition idealSpan_2)
 open OptimalSubvarieties.ThetaValueBounds (SubmoduleMatrixCondition valuationLePow Ext PolynomialMonicCondition OnePointCenterInvariantCondition SubmoduleSubmonoidMatrixCondition NumberFieldFiniteDimensional MatrixSubmoduleMatrixCondition)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g g₀ g₁ r : ℕ}
 theorem impAddLeAddRight {j j' b b' M : ℕ} {P} (h : ThetaGaloisOrbits.SubNumberFieldCondition_4 j b g r M P) (hj : j ≤ j') (hb : b ≤ b') : ThetaGaloisOrbits.SubNumberFieldCondition_4 j' b' g r M P :=
   h.imp fun _ x => ⟨x.1.trans hb, fun A a => (x.2 A a).imp fun _ y =>
     ⟨y.1.trans ((SiegelOptimalBounds.stepIffWIdentityLe j (Nat.add_le_add_right hb _)).trans (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe hj _)), y.2⟩⟩
-theorem existsSubNumberField (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (gc : MvPolynomialCondition) {M c2 j R₀ : ℕ} (M0 : 0 < M) (h8Impl : 8 ∣ M) (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hM : M ≤ R₀)
+theorem existsSubNumberField (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (gc : MvPolynomialCondition) {M c2 j R₀ : ℕ} (M0 : 0 < M) (h8Impl : 8 ∣ M) (hR : SiegelOptimalBounds.IsLarge R₀) (hM : M ≤ R₀)
     (b2Impl : c2 ≤ R₀) (hq : ∀ a ≤ g, Fintype.card (elimAddCases a r M) ^ 2 ≤ R₀)
     (ih : ∀ a < g, ThetaGaloisOrbits.SubNumberFieldCondition_4 j R₀ a r M (fun _ _ _ => True) ∧ FromBlocksMetricCondition a M)
     (d2 : ∀ (X : ℝ) (T : Pt (g + r)) (k : snocLast) [NumberField k] y, 2 ≤ X →
-      MvPolynomialAevalCondition M T k y → ArtinLSeriesCarrier X T → ∃ g₀ < g, ∃ (T₀ : Pt (g₀ + r)) (subInProof_23 : Sub r) (k₀ : snocLast) (_ : NumberField k₀) (y₀ : _ → k₀),
+      MvPolynomialAevalCondition M T k y → HasSliceWitness X T → ∃ g₀ < g, ∃ (T₀ : Pt (g₀ + r)) (subInProof_23 : Sub r) (k₀ : snocLast) (_ : NumberField k₀) (y₀ : _ → k₀),
       k ≤ k₀ ∧ (Module.finrank ℚ k₀ : ℝ) ≤ X ^ c2 * Module.finrank ℚ k ∧ MvPolynomialAevalCondition M T₀ k₀ y₀ ∧ ht y₀ ≤ X ^ c2 * (ht y + 1) ∧
       IsSymmSubCondition subInProof_23 ∧ ∀ (σ : ℂ ≃+* ℂ) T' imageInProof_22 𝔲 (Y : ℝ), IsSymmSubCondition 𝔲 → σ (ThetaGaloisOrbits.mvPolynomialInProof_7 M) = ThetaGaloisOrbits.mvPolynomialInProof_7 M → F.ClosedConditionDimCondition_2 (detEqUniv g r) (OptimalSubvarieties.co M) σ T T' →
       F.ClosedConditionDimCondition_2 (detEqUniv g₀ r) (OptimalSubvarieties.co M) σ T₀ imageInProof_22 → LieTCondition (𝔲 ⊔ subInProof_23) Y imageInProof_22 T₀ → LieTCondition 𝔲 ((X + Y) ^ c2) T' T) :
     ∃ c ≤ SiegelOptimalBounds.iteratedTower 99 R₀, ∀ A : ℝ, 2 ≤ A → ∀ (𝔲 : Sub r) (T T' : Pt (g + r)) (k : snocLast) [NumberField k] y y', IsSymmSubCondition 𝔲 → MvPolynomialAevalCondition M T k y →
-      MvPolynomialAevalCondition M T' k y' → ArtinLSeriesCarrier A T' →
+      MvPolynomialAevalCondition M T' k y' → HasSliceWitness A T' →
       submoduleInProof_3 k (NotInPrimeSubalgebraCondition (rtImpl (OptimalSubvarieties.co M T)) (rtImpl (OptimalSubvarieties.co M T'))) (ht y / A + A ^ c) ∨ LieTCondition 𝔲 (A ^ c) T T' := by
   classical
   choose! c0 hc1 hc0 using fun a ha => (ih a ha).1
@@ -248,8 +248,8 @@ theorem existsSubNumberField (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (
       rintro _ (rfl | ⟨j, rfl⟩)
       exacts [(evalEqZero_3 i v e).1.trans (evalEqZero_3 i₁ v₁ e₁).1.symm, ((evalEqZero_3 i v e).2 j).trans ((evalEqZero_3 i₁ v₁ e₁).2 j).symm]) b hb
     simp [this]
-theorem addGtTrue (E : Ext) (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (zilberPinkHeightsIdentity : ThetaGaloisOrbits.NumberFieldValuationSubringCondition_2) (hCardBound_3 : LieCondition) (rc : ThetaGaloisOrbits.ContainsSpecialLinearValuation) (fractionRingAlgebraMap : ThetaGaloisOrbits.ContainsSpecialLinearNumberField_2) (d1 : ThetaGaloisOrbits.ContainsSpecialLinearSubCondition_2)
-    (d2 : ThetaGaloisOrbits.ElimCardContainsSpecialLinear_2) {M R : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (hr : r ≤ R) (hM : M ≤ R) (g : ℕ) : g ≤ R →
+theorem addGtTrue (E : Ext) (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (argumentInProof_168 : ThetaGaloisOrbits.NumberFieldValuationSubringCondition_2) (hCardBound_3 : LieCondition) (rc : ThetaGaloisOrbits.ContainsSpecialLinearValuation) (fractionRingAlgebraMap : ThetaGaloisOrbits.ContainsSpecialLinearNumberField_2) (d1 : ThetaGaloisOrbits.ContainsSpecialLinearSubCondition_2)
+    (d2 : ThetaGaloisOrbits.ElimCardContainsSpecialLinear_2) {M R : ℕ} (hR : SiegelOptimalBounds.IsLarge R) (hr : r ≤ R) (hM : M ≤ R) (g : ℕ) : g ≤ R →
     (∀ a ≤ g, ThetaGaloisOrbits.Lw a M ∧ ThetaGaloisOrbits.ContainsSpecialLinearCharZero_6 a r M R) → ThetaGaloisOrbits.SubNumberFieldCondition_4 31 (SiegelOptimalBounds.iteratedTower (198 * (g + 1)) (SiegelOptimalBounds.E 71 R)) g r M fun _ _ _ => True := by
   induction g using Nat.strong_induction_on with
   | _ g ih =>
@@ -262,7 +262,7 @@ theorem addGtTrue (E : Ext) (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (z
     exact (SiegelOptimalBounds.polynomialIdentity_2 (k := 70) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12)))
   have u0 := SiegelOptimalBounds.xBound (198 * g) (SiegelOptimalBounds.E 71 R)
   have u1 := u0.trans (SiegelOptimalBounds.xBound 99 _)
-  have normLeC := addGtValuationCondition E h0 wt zilberPinkHeightsIdentity hCardBound_3 l (hR.E 70) (SiegelOptimalBounds.cardLeMinpoly _ hg) (SiegelOptimalBounds.cardLeMinpoly _ hr) (SiegelOptimalBounds.cardLeMinpoly _ hM)
+  have normLeC := addGtValuationCondition E h0 wt argumentInProof_168 hCardBound_3 l (hR.E 70) (SiegelOptimalBounds.cardLeMinpoly _ hg) (SiegelOptimalBounds.cardLeMinpoly _ hr) (SiegelOptimalBounds.cardLeMinpoly _ hM)
     (rc g M l r R hR hg hr hM (lv g le_rfl).2)
   rw [SiegelOptimalBounds.addIdentity_3] at normLeC
   obtain ⟨c2, b2Impl, d2⟩ := d2 g M valuationLtOne r R hR hg hr hM

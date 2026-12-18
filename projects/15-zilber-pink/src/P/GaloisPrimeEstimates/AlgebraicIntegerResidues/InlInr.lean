@@ -98,12 +98,12 @@ theorem spanEqZero_19 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompl
 theorem spanIdentity_51 (w : PairMemDomUpperData) (P : Nat.Primes) (n : ℕ) {τ σ : Type} [Fintype τ]
     [DecidableEq τ] [Fintype σ] [DecidableEq σ] (e : τ ≃ σ) {a : σ → ℕ → ℝ → ℝ≥0}
     (ha : ∀ k, MeasurableCondition n (a k)) {E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal fun ω k => E k ω) :
-    (boxSum Finset.univ fun t => w.coneImpl P n (a (e t)) (E (e t))) =
-      boxSum Finset.univ fun k => w.coneImpl P n (a k) (E k) := by
+    (boxSum Finset.univ fun t => w.localDigitFiltration P n (a (e t)) (E (e t))) =
+      boxSum Finset.univ fun k => w.localDigitFiltration P n (a k) (E k) := by
   by_cases hP : 7 ≤ (P : ℕ)
-  · have hc : ∀ k, w.coneImpl P n (a k) (E k) = (w.core P).evalEqZero_2 (spanRange (w.sys P hP) n (a k) (E k)) := by
+  · have hc : ∀ k, w.localDigitFiltration P n (a k) (E k) = (w.core P).evalEqZero_2 (spanRange (w.sys P hP) n (a k) (E k)) := by
       intro k
-      simp [PairMemDomUpperData.coneImpl, hP]
+      simp [PairMemDomUpperData.localDigitFiltration, hP]
     simp only [hc]
     rw [← spanIdentity_115, ← spanIdentity_115]
     congr 1
@@ -111,9 +111,9 @@ theorem spanIdentity_51 (w : PairMemDomUpperData) (P : Nat.Primes) (n : ℕ) {τ
     have hu : ∀ k, spanRange (w.sys P hP) n (a k) (E k) ∈ ℒ := fun k => hmem k _ (Cone.coneSpanRange _ (ha k))
     rw [← Finset.map_univ_equiv e, IndepIsDenseTheory.spanIdentity_7 coneInProof_45 e.toEmbedding (fun i _ => hu _)]
     rfl
-  · have hc : ∀ k, w.coneImpl P n (a k) (E k) = 0 := by
+  · have hc : ∀ k, w.localDigitFiltration P n (a k) (E k) = 0 := by
       intro k
-      simp [PairMemDomUpperData.coneImpl, hP]
+      simp [PairMemDomUpperData.localDigitFiltration, hP]
     rw [spanEqZero_19 _ (fun t => hc (e t)), spanEqZero_19 _ hc]
 
 theorem monoLeRflGt (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) {τ σ : Type} [Fintype τ] [DecidableEq τ]

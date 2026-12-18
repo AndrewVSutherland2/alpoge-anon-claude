@@ -11,7 +11,7 @@ import P.ClassFieldTheory.IdealLSeries.IicLeLog2
 import P.ClassFieldTheory.IdealLSeries.IicIdentity2
 import P.ClassFieldTheory.ExplicitFormulaBounds.DiscrAbsDiscrGtTwo
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -213,4 +213,4 @@ theorem iicLeLog_4 (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b : Gal(L/K)
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

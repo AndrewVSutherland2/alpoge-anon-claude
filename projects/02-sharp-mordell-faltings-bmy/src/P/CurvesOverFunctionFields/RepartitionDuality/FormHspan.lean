@@ -3,7 +3,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.AlgebraMapRingEquiv
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds
 
 open Module IntermediateField
 
@@ -89,4 +89,4 @@ theorem formHspan : ExpConditionCondition_4 := by
     rw [(cl.sumMax Ω F _ hnc).2, hG.genusIdentity] at hb
     omega
 
-end Arithmetic.FunctionFieldCurves.PointsImpl
+end Arithmetic.FunctionFieldCurves.ModuliBounds

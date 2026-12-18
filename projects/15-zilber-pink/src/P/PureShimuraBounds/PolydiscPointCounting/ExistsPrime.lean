@@ -1,7 +1,7 @@
 import P.SiegelThetaBounds.WronskianDivisibility.ValuationSubmonoidConditionMap
 import P.InvariantKernelsAndNorms.FundamentalDomains.EvalIdentity
 import P.PureShimuraBounds.ZariskiClosureBounds.PriorityExample
-import P.PureShimuraBounds.PolydiscPointCounting.RowCoordinates2
+import P.PureShimuraBounds.PolydiscPointCounting.OfNatCast
 
 set_option autoImplicit false
 noncomputable section
@@ -58,7 +58,7 @@ open PureShimura PureShimura.InvariantKernel.M K Polynomial IntermediateField
 variable {D : Dt} {R : ℕ}
 set_option synthInstance.maxSize 9999
 set_option synthInstance.maxHeartbeats 400000
-theorem mulIdentityCastGt (coeffEqSign : SubringAddSubmonoidCondition) (b : ContainsSpecialLinearImpl R) (l : D.n ≤ R) (hc : ∀ i j k, |D.L.c i j k| ≤ R) :
+theorem mulIdentityCastGt (coeffEqSign : SubringAddSubmonoidCondition) (b : IsLarge R) (l : D.n ≤ R) (hc : ∀ i j k, |D.L.c i j k| ≤ R) :
     ElimCardValuationSubringCondition (A 40 R) fun p : Unit × (Fin 3 → Fin 3 → Fin D.n → ℂ) => SpanBoundArithmeticActionCondition D p.2 := by
   have := coeffEqSign.sAImpl b
   have : mulIdentity (sAImpl b) D.n 0 := ⟨l⟩
@@ -69,16 +69,16 @@ theorem mulIdentityCastGt (coeffEqSign : SubringAddSubmonoidCondition) (b : Cont
 theorem evalIdentityBound_5 (R : ℕ) : evalIdentity ((R + 1) ^ R * 2 ^ R) ≤ A 30 R := by
   simp only [evalIdentity, toAffinePoint_6]
   exact N.xLePow_2 _
-theorem existsPrime (coeffEqSign : SubringAddSubmonoidCondition) (wi : ContainsSpecialLinearElimCard) (rtImpl : SubringContainsSpecialLinear_6) (fl : ContainsSpecialLinearNcardCondition) (li : IsIntegralFactorialCondition) (b : ContainsSpecialLinearImpl R) (l : D.n ≤ R) (hc : ∀ i j k, |D.L.c i j k| ≤ R)
+theorem existsPrime (coeffEqSign : SubringAddSubmonoidCondition) (wi : ContainsSpecialLinearElimCard) (rtImpl : SubringContainsSpecialLinear_6) (fl : ContainsSpecialLinearNcardCondition) (li : IsIntegralFactorialCondition) (b : IsLarge R) (l : D.n ≤ R) (hc : ∀ i j k, |D.L.c i j k| ≤ R)
     (h : InvariantKernel.MatrixLieCondition_3 D) : ∃ r ≤ A 74 R, ∃ _ : Fact r.Prime, 16 ≤ r ∧ ∃ Z, SpanBoundArithmeticActionCondition D (K := ℚ_[r]) Z ∧ ∀ i j, ‖Z i j‖ ≤ 1 := by
   obtain ⟨Z, h⟩ := existsTriAevalIff h
   have : mulIdentity (sAImpl b) D.n 0 := ⟨l⟩
   have c : contDiffAtEqFderiv ℂ (Fin 3 → Fin 3 → Fin D.n → ℂ) ≤ A 40 R := subgroupEquivEval (sAImpl b) _ 40
   have c0 : ∀ x, contDiffAtEqFderiv ℂ Unit ≤ x := fun x => Fintype.card_empty.trans_le x.zero_le
-  have b1Impl : ContainsSpecialLinearImpl (A 40 R) := b.trans (P.rBound_3 _ _)
+  have b1Impl : IsLarge (A 40 R) := b.trans (P.rBound_3 _ _)
   obtain ⟨Z, h, u⟩ := (wi _ _ _ b1Impl (c0 _) c _ (mulIdentityCastGt coeffEqSign b l hc) () () Z h).1
   replace u := rtImpl.1 _ _ _ (b1Impl.trans (P.rBound_3 2 _)) (c0 _) (c.trans (P.rBound_3 2 _)) () Z nofun u
-  have b2Impl : ContainsSpecialLinearImpl (A 1 (A 2 (A 40 R))) := (b1Impl.trans (P.rBound_3 _ _)).trans (P.rBound_3 _ _)
+  have b2Impl : IsLarge (A 1 (A 2 (A 40 R))) := (b1Impl.trans (P.rBound_3 _ _)).trans (P.rBound_3 _ _)
   have e : A 74 R = A 30 (A 1 (A 1 (A 2 (A 40 R)))) := by simp only [A, ← Function.iterate_add_apply]
   rw [e]
   generalize A 1 (A 2 (A 40 R)) = R' at u b2Impl

@@ -40,7 +40,7 @@ theorem finiteDimensionalIdentity {K Ω : Type} [Field K] [Field Ω] (φ : K →
     exact zero_ne_one this
   exact ⟨L, inferInstance, inferInstance, algebraMap L Ω, Matrix.GeneralLinearGroup.mkOfDetNeZero v d, f, by simpa using l, rfl, rfl⟩
 
-theorem heightTransfer_4 : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveForm → MvPolynomialIsHomogeneousCondition_3 → NumberFieldExpCondition → HeightTransferImpl → IsHomogeneousIsSmoothFormCondition_3 → ComputableConditionCondition → PrimrecNumberFieldCondition → IsHomogeneousAddSubmonoidCondition → CoeffFinrankCondition → NumberFieldAlgCondition → FinrankDiscrCondition_2 := by
+theorem heightTransfer_4 : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveForm → MvPolynomialIsHomogeneousCondition_3 → NumberFieldExpCondition → InvariantUnderEmbedding → IsHomogeneousIsSmoothFormCondition_3 → ComputableConditionCondition → PrimrecNumberFieldCondition → IsHomogeneousAddSubmonoidCondition → CoeffFinrankCondition → NumberFieldAlgCondition → FinrankDiscrCondition_2 := by
   rintro matrixInProof_23 fromBlocksIdentity constantCoeffEqAdd sh aevalMemSubmodule_2 nlImpl starIdentity_2 ⟨E, pE, c3Impl, h3, H3Impl⟩ ⟨c1, h1, H1⟩ isIntegrallyClosedMvPolynomial ⟨ofNatCond, h4, CharZeroIsAlgClosedCondition_2⟩
   obtain ⟨c2, h2, H2⟩ := starIdentity_2 E pE
   have ad : ∀ {f g : ℕ → ℕ}, Computable f → Computable g → Computable fun σ => f σ + g σ := fun a b => ((matrixInProof_23 _ _).2 a b).1

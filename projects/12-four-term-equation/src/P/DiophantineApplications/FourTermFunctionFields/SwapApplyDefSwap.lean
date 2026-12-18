@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermFunctionFields
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 open Equiv
 
 namespace arithmeticInProof_248
@@ -22,7 +22,7 @@ def MaxCondition_41 {F : Type} [Field F] (N : F → ℝ) (δ : F → F) : Prop :
 def wt {F : Type} [Field F] (w : Valuation F Γ) (b : Fin 4 → F) : ℝ :=
   (logHeightLeFinrank_2 (w (b 0)) * logHeightLeFinrank_2 (w (b 1))) ^ (1 / 4 : ℝ) / logHeightLeFinrank_2 (maxCoordinateValuation w b) ^ (1 / 2 : ℝ)
 
-def zilberPinkHeightsIdentity (t θ : ℝ) : ℝ := max (max (t * θ ^ (1 / 7 : ℝ)) θ) t
+def boundFactor (t θ : ℝ) : ℝ := max (max (t * θ ^ (1 / 7 : ℝ)) θ) t
 
 def arithmeticInProof_306 {F : Type} [Field F] (N : F → ℝ) (b : Fin 4 → F) : F :=
   if N (b 0) < N (b 1) then 1 / 7 else 0
@@ -1111,21 +1111,21 @@ theorem pointSubmoduleLeMax_5 {K F : Type} [Field K] [Field F] [Algebra K F] (D 
       · exact mul_le_mul hε hZT (N.nonneg _) (N.nonneg _)
 
 theorem xLeMul_11 (x t θ : ℝ) (ht : 0 ≤ t) (hθ : 0 ≤ θ)
-    (h : x ^ 7 ≤ max (t ^ 7 * (θ ^ 2) ^ 4) ((θ ^ 2) ^ 7)) : x ≤ zilberPinkHeightsIdentity t θ * θ := by
+    (h : x ^ 7 ≤ max (t ^ 7 * (θ ^ 2) ^ 4) ((θ ^ 2) ^ 7)) : x ≤ boundFactor t θ * θ := by
   have hr : (θ ^ (1 / 7 : ℝ)) ^ 7 = θ := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hθ]; norm_num
   have hr0 : 0 ≤ θ ^ (1 / 7 : ℝ) := Real.rpow_nonneg hθ _
-  have hk1Impl : t * θ ^ (1 / 7 : ℝ) ≤ zilberPinkHeightsIdentity t θ := le_trans (le_max_left _ _) (le_max_left _ _)
-  have hk2Impl : θ ≤ zilberPinkHeightsIdentity t θ := le_trans (le_max_right _ _) (le_max_left _ _)
-  have hk0Impl : 0 ≤ zilberPinkHeightsIdentity t θ := le_trans hθ hk2Impl
+  have hk1Impl : t * θ ^ (1 / 7 : ℝ) ≤ boundFactor t θ := le_trans (le_max_left _ _) (le_max_left _ _)
+  have hk2Impl : θ ≤ boundFactor t θ := le_trans (le_max_right _ _) (le_max_left _ _)
+  have hk0Impl : 0 ≤ boundFactor t θ := le_trans hθ hk2Impl
   refine le_of_pow_le_pow_left₀ (n := 7) (by norm_num) (mul_nonneg hk0Impl hθ) (le_trans h ?_)
   refine max_le ?_ ?_
   · calc t ^ 7 * (θ ^ 2) ^ 4 = (t * θ ^ (1 / 7 : ℝ) * θ) ^ 7 := by
           rw [mul_pow, mul_pow, hr]; ring
-      _ ≤ (zilberPinkHeightsIdentity t θ * θ) ^ 7 := pow_le_pow_left₀ (mul_nonneg (mul_nonneg ht hr0) hθ)
+      _ ≤ (boundFactor t θ * θ) ^ 7 := pow_le_pow_left₀ (mul_nonneg (mul_nonneg ht hr0) hθ)
           (mul_le_mul_of_nonneg_right hk1Impl hθ) 7
   · calc (θ ^ 2) ^ 7 = (θ * θ) ^ 7 := by ring
-      _ ≤ (zilberPinkHeightsIdentity t θ * θ) ^ 7 := pow_le_pow_left₀ (mul_nonneg hθ hθ)
+      _ ≤ (boundFactor t θ * θ) ^ 7 := pow_le_pow_left₀ (mul_nonneg hθ hθ)
           (mul_le_mul_of_nonneg_right hk2Impl hθ) 7
 
 theorem powLeMax_29 (a m T P Q : ℝ) (ha0 : 0 ≤ a) (ha : a ≤ 1) (hm0 : 0 < m) (hm : m ≤ 1)
@@ -1157,8 +1157,8 @@ theorem addStrictBound_31 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
     (memComplSingletonIff : (2 : F) ≠ 0) (hs : w (b 0) ≤ w (b 1)) (h3 : w (b 3) = maxCoordinateValuation w b) (hH : SubDegLowFlagData D w δ b Θ)
     (hPrimrecSuccEqZero_11 : primrecSucc Θ = 0) :
     Real.sqrt (logHeightLeFinrank_2 Θ) ^ 2 ≤ logHeightLeFinrank_2 (w (b 1)) / logHeightLeFinrank_2 (w (b 3)) ∧
-    logHeightLeFinrank_2 (w ((b 0 + b 1) / b 3)) ≤ zilberPinkHeightsIdentity (logHeightLeFinrank_2 (w 2)) (Real.sqrt (logHeightLeFinrank_2 Θ)) * Real.sqrt (logHeightLeFinrank_2 Θ) ∧
-    wt w b * logHeightLeFinrank_2 (w (tA D b)) ≤ zilberPinkHeightsIdentity (logHeightLeFinrank_2 (w 2)) (Real.sqrt (logHeightLeFinrank_2 Θ)) * Real.sqrt (logHeightLeFinrank_2 Θ) ∧
+    logHeightLeFinrank_2 (w ((b 0 + b 1) / b 3)) ≤ boundFactor (logHeightLeFinrank_2 (w 2)) (Real.sqrt (logHeightLeFinrank_2 Θ)) * Real.sqrt (logHeightLeFinrank_2 Θ) ∧
+    wt w b * logHeightLeFinrank_2 (w (tA D b)) ≤ boundFactor (logHeightLeFinrank_2 (w 2)) (Real.sqrt (logHeightLeFinrank_2 Θ)) * Real.sqrt (logHeightLeFinrank_2 Θ) ∧
     logHeightLeFinrank_2 (w (b 0 / b 1)) ^ 2 * logHeightLeFinrank_2 (w (mvPolynomialInProof_56 D δ b)) ^ 14 ≤ max (logHeightLeFinrank_2 (w 2) ^ 7) (logHeightLeFinrank_2 (w (b 0 / b 1)) ^ 2) ∧
     (logHeightLeFinrank_2 (w (b 0)) = logHeightLeFinrank_2 (w (b 1)) → logHeightLeFinrank_2 (w (tA D b)) < 1) ∧
     (logHeightLeFinrank_2 (w (b 0 + b 1)) < logHeightLeFinrank_2 (w (b 1)) →
@@ -1268,13 +1268,13 @@ theorem mulLeOne_22 (a b : ℝ) (ha : a ≤ 1) (hb0Impl : 0 ≤ b) (hb : b ≤ 1
   (mul_le_mul ha hb hb0Impl zero_le_one).trans_eq (one_mul 1)
 
 theorem powPos_27 (t θ : ℝ) (ht1Impl : t < 1) (hθ : 0 < θ) (hOneLeExp : θ < 1) (ht0Impl : 0 ≤ t) :
-    0 < zilberPinkHeightsIdentity t θ ∧ zilberPinkHeightsIdentity t θ < 1 ∧ t ^ 2 ≤ zilberPinkHeightsIdentity t θ ∧ θ ≤ zilberPinkHeightsIdentity t θ ∧ θ < 1 ∧ 0 ≤ t := by
+    0 < boundFactor t θ ∧ boundFactor t θ < 1 ∧ t ^ 2 ≤ boundFactor t θ ∧ θ ≤ boundFactor t θ ∧ θ < 1 ∧ 0 ≤ t := by
   have h7 : θ ^ (1 / 7 : ℝ) ≤ 1 := Real.rpow_le_one hθ.le hOneLeExp.le (by norm_num)
   have hPowEqLeTrans_26 : 0 ≤ θ ^ (1 / 7 : ℝ) := Real.rpow_nonneg hθ.le _
   refine ⟨lt_of_lt_of_le hθ (le_trans (le_max_right _ _) (le_max_left _ _)), ?_,
     le_trans (by nlinarith) (le_max_right _ _), le_trans (le_max_right _ _) (le_max_left _ _), hOneLeExp,
     ht0Impl⟩
-  unfold zilberPinkHeightsIdentity
+  unfold boundFactor
   refine max_lt (max_lt ?_ hOneLeExp) ht1Impl
   nlinarith [mul_le_mul_of_nonneg_left h7 ht0Impl]
 
@@ -1330,15 +1330,15 @@ theorem powPosPos {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation
     (h01Impl : N (B 0) ≤ N (B 1)) (h13 : N (B 1) ≤ N (B 3)) (h23 : N (B 2) = N (B 3))
     (hValueNeZero_18 : 0 ≤ ω) (hω : ω ^ 4 = N (B 0) / N (B 3) * (N (B 1) / N (B 3)))
     (g1 : θ ^ 2 ≤ N (B 1) / N (B 3))
-    (g2 : N ((B 0 + B 1) / B 3) ≤ zilberPinkHeightsIdentity (N 2) θ * θ)
-    (continuousLinearMapInProof : ω * N (tA D B) ≤ zilberPinkHeightsIdentity (N 2) θ * θ)
+    (g2 : N ((B 0 + B 1) / B 3) ≤ boundFactor (N 2) θ * θ)
+    (continuousLinearMapInProof : ω * N (tA D B) ≤ boundFactor (N 2) θ * θ)
     (subgroupInProof_2 : N (B 0 / B 1) ^ 2 * N (mvPolynomialInProof_56 D δ B) ^ 14 ≤ max (N 2 ^ 7) (N (B 0 / B 1) ^ 2))
     (decayLog : N (B 0) = N (B 1) → N (tA D B) < 1)
-    (hz : ω * N (adjoinEqA D B (if N (B 0) < N (B 1) then 1 / 7 else 1)) ≤ zilberPinkHeightsIdentity (N 2) θ * θ) :
-    PairFilterLogUpdateCommData N D δ B ω 1 (N 2) θ (zilberPinkHeightsIdentity (N 2) θ) ∧ PairFilterLogUpdateCommData N D δ (existsFrameFlat B) 1 ω (N 2) θ (zilberPinkHeightsIdentity (N 2) θ) := by
+    (hz : ω * N (adjoinEqA D B (if N (B 0) < N (B 1) then 1 / 7 else 1)) ≤ boundFactor (N 2) θ * θ) :
+    PairFilterLogUpdateCommData N D δ B ω 1 (N 2) θ (boundFactor (N 2) θ) ∧ PairFilterLogUpdateCommData N D δ (existsFrameFlat B) 1 ω (N 2) θ (boundFactor (N 2) θ) := by
   obtain ⟨hk0Impl, hk1Impl, zeroLeCardDistinct, hAlgebraMapEqBy_15, hOneLeExp, ht0Impl⟩ := powPos_27 (N 2) θ ht1Impl hθ hValueNeZero_35 (N.nonneg 2)
   set t := N 2 with ht
-  set κ := zilberPinkHeightsIdentity t θ with hκ
+  set κ := boundFactor t θ with hκ
   obtain ⟨⟨hValueNonneg, hδ1, hSwapApplyDef_37⟩, hmul, haddImpl, hAddGt, hinv, -, -⟩ := maxSubringIdentity D N hN δ hδ
   have n0 : 0 < N (B 3) := N.pos (hB 3)
   have hB0 := hB 0
@@ -1643,11 +1643,11 @@ theorem sqrtStrictBound_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [F
     (D : Derivation K F F) (u : Fin 4 → F) (hu : LevelSeven.SubMatrixRelEqCases D u) (S : DualNumberInProof 2 K F D) (L Θ : Γ)
     (hN : Arithmetic.FourTermFunctionFields.PrimrecSuccOneCondition u S L Θ) (hZImpl : Arithmetic.FourTermFunctionFields.DirPrimrecSuccCondition u S Θ) :
     logHeightLeFinrank_2 (S.finsuppStrictBound 2) < 1 ∧ 0 < Real.sqrt (logHeightLeFinrank_2 Θ) ∧ (Real.sqrt (logHeightLeFinrank_2 Θ) < 1 ∧ 0 < logHeightLeFinrank_2 (S.finsuppStrictBound 2)) ∧
-    zilberPinkHeightsIdentity (logHeightLeFinrank_2 (S.finsuppStrictBound 2)) (Real.sqrt (logHeightLeFinrank_2 Θ)) < 1 ∧
+    boundFactor (logHeightLeFinrank_2 (S.finsuppStrictBound 2)) (Real.sqrt (logHeightLeFinrank_2 Θ)) < 1 ∧
     ∀ b ∈ [sumIdentityUnfoldEq S.finsuppStrictBound u, existsFrameFlat (sumIdentityUnfoldEq S.finsuppStrictBound u)],
       logHeightLeFinrank_2 (S.finsuppStrictBound (b 0)) ≤ logHeightLeFinrank_2 (S.finsuppStrictBound (b 1)) ∧ logHeightLeFinrank_2 (S.finsuppStrictBound (b 2)) ≤ logHeightLeFinrank_2 (S.finsuppStrictBound (b 3)) ∧
       PairFilterLogUpdateCommData (fun g => logHeightLeFinrank_2 (S.finsuppStrictBound g)) D S.δ0 b (wt S.finsuppStrictBound b) (wt S.finsuppStrictBound (existsFrameFlat b)) (logHeightLeFinrank_2 (S.finsuppStrictBound 2))
-        (Real.sqrt (logHeightLeFinrank_2 Θ)) (zilberPinkHeightsIdentity (logHeightLeFinrank_2 (S.finsuppStrictBound 2)) (Real.sqrt (logHeightLeFinrank_2 Θ))) := by
+        (Real.sqrt (logHeightLeFinrank_2 Θ)) (boundFactor (logHeightLeFinrank_2 (S.finsuppStrictBound 2)) (Real.sqrt (logHeightLeFinrank_2 Θ))) := by
   obtain ⟨hHmono_25, -, hHmono_20, hUnfoldIdentity_4, hHmono_18, hmono, -, hHmono_19, -, hHmono_21, -, hHmono_29, hScInProof_6, hHmono_26, -⟩ :=
     aNeZero_9
   obtain ⟨N, hNa, complexInProof_7⟩ := hHmono_29 F S.finsuppStrictBound
@@ -1681,7 +1681,7 @@ theorem sqrtStrictBound_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [F
     (Real.sqrt_lt_sqrt (hUnfoldIdentity_4 Θ) (oneStrictBound_79 Θ hFrameIdentity_4 hEdge_9 hTBound_3)).trans_eq Real.sqrt_one
   set θ := Real.sqrt (logHeightLeFinrank_2 Θ) with hDifferentiableAtEqDifferentiable
   obtain ⟨hk0Impl, hk1Impl, zeroLeCardDistinct, hAlgebraMapEqBy_15, hOneLeExp, ht0Impl⟩ := powPos_27 (N 2) θ ht1Impl hθ hValueNeZero_35 (N.nonneg 2)
-  have hTBound_9 : N 2 ≤ zilberPinkHeightsIdentity (N 2) θ := le_max_right _ _
+  have hTBound_9 : N 2 ≤ boundFactor (N 2) θ := le_max_right _ _
   have ofMulPow_2 : (2 : F) ≠ 0 := valueNeZero_586 K F
   simp only [← complexInProof_7]
   refine ⟨ht1Impl, hθ, ⟨hValueNeZero_35, N.pos ofMulPow_2⟩, hk1Impl, ?_⟩
@@ -1781,7 +1781,7 @@ theorem sqrtStrictBound_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [F
     obtain ⟨hValueNeZero_18, hω, hwc⟩ := powEqMul_69 S.finsuppStrictBound N complexInProof_7 T hSwapApplyDef_15 hn hn' hSwapApplyDef_22
     rw [bIdentity_47] at hwc
     have hz : wt S.finsuppStrictBound T * N (adjoinEqA D T (if N (T 0) < N (T 1) then 1 / 7 else 1)) ≤
-        zilberPinkHeightsIdentity (N 2) θ * θ := by
+        boundFactor (N 2) θ * θ := by
       by_cases hMapDivIdentity_3 : S.finsuppStrictBound (u 2) = S.finsuppStrictBound (u 3)
       · rw [(ite_eq_left_of_eq_true _ _ (eq_true hMapDivIdentity_3))] at hInrEqElim
         have valuationInProof_93 : N (T 0) = N (T 1) := by
@@ -1988,7 +1988,7 @@ theorem powLeMatrix_35 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Fiel
     hlam
   simp only [← aevalInProof_81] at htA hEquivEqMul hZModEqSpan hsG hSwapApplyDef_26 hValueNeZero_35 hOneStrictBound_3 ht1Impl
   set θ := Real.sqrt (logHeightLeFinrank_2 Θ) with eNNRealOfReal_14
-  set κ := zilberPinkHeightsIdentity (ValuationSubringRelativeInequality 2) θ with hLogIdentity_6
+  set κ := boundFactor (ValuationSubringRelativeInequality 2) θ with hLogIdentity_6
   have hValueNonneg_22 : 0 ≤ κ := le_trans hValuePos_26.le (le_trans (le_max_right _ _) (le_max_left _ _))
   have ht0Impl : 0 < ValuationSubringRelativeInequality 2 := hValueNeZero_35.2
   have hOneLeExp : θ < 1 := hValueNeZero_35.1
@@ -3000,7 +3000,7 @@ theorem yNePrimrecSucc_3 (K F : Type) [Field K] [IsAlgClosed K] [CharZero K] [Fi
   obtain ⟨N, hSwapApplyDef_38, complexInProof_7⟩ := habs F S.finsuppStrictBound
   set t := logHeightLeFinrank_2 (S.finsuppStrictBound 2) with adicAbvAddLeMax_2
   set θ := Real.sqrt (logHeightLeFinrank_2 Θ) with hpqInProof
-  set κ := zilberPinkHeightsIdentity t θ with algebraMapIntermediateField_7
+  set κ := boundFactor t θ with algebraMapIntermediateField_7
   have hEvalEqNorm : (⇑N : F → ℝ) = fun g => logHeightLeFinrank_2 (S.finsuppStrictBound g) := funext complexInProof_7
   have ht : N 2 = t := complexInProof_7 2
   have htposImpl : 0 < t := hValueNeZero_35.2

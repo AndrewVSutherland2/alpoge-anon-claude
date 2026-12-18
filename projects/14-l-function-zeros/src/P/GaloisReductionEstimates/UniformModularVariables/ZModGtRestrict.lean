@@ -97,7 +97,7 @@ private theorem distLeMul_92 {Γ Δ : Type} [Fintype Γ] {D : MixedSampleSpace �
 theorem zModGtRestrict (ρ : ℝ≥0) (y : FamImpl w (∀ α, ZMod (q α))) {q'' : σ → ℕ} [∀ α, NeZero (q'' α)]
     {S : ℝ} (hS : Real.log (∏ α, (q α : ℝ)) ≤ S) :
     Le (fun (a : ∀ α, ZMod (q' α)) (d : ∀ α, ZMod (q'' α)) => zMod_2 a d) (restrictImpl ρ q' y)
-      (FamImpl.productSubmodules fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α))))
+      (FamImpl.pi fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α))))
       (2 * ρ * toFunToLex (∑ α, (q'' α : ℝ) / q' α) S) := by
   classical
   refine ⟨fun d => ⟨fun a a' he => funext fun α => ?_, fun c => ⟨fun α => c α - ((d α).val : ZMod (q' α)), ?_⟩⟩,
@@ -207,9 +207,9 @@ theorem zModGtRestrict (ρ : ℝ≥0) (y : FamImpl w (∀ α, ZMod (q α))) {q''
     · obtain ⟨h1, h2⟩ := Prod.mk.inj h
       refine Prod.ext h1 (funext fun α => ?_)
       simp only [hC'', h1, h2]
-  set P := (FamImpl.productSubmodules fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α)))).Y D with hPdef
-  have hSubmoduleMatrixEqFam : IsFixedByStabilizer D P := (FamImpl.productSubmodules fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α)))).fix D hValuationEqOne
-  have hFamIdentity_9 : P.firstMoment = 0 := (FamImpl.productSubmodules fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α)))).mean D hValuationEqOne
+  set P := (FamImpl.pi fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α)))).Y D with hPdef
+  have hSubmoduleMatrixEqFam : IsFixedByStabilizer D P := (FamImpl.pi fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α)))).fix D hValuationEqOne
+  have hFamIdentity_9 : P.firstMoment = 0 := (FamImpl.pi fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α)))).mean D hValuationEqOne
   have hPeq : P = ρ • entropyFiltration w.A.toGaussianGeometry D := by
     have hpi := (iffCardSubmoduleIndep (E := fun α o => D o α)).1 hValuationEqOne
     show (boxSum Finset.univ fun α => ρ • entropyFiltration w.A.toGaussianGeometry (fun o => D o α)) = ρ • entropyFiltration w.A.toGaussianGeometry D

@@ -1,5 +1,5 @@
 import P.ArithmeticHyperbolicity.AnalyticStepProofs.ExistsLift
-import P.ArithmeticHyperbolicity.GeneralTypeModels.ComapSubmodule
+import P.ArithmeticHyperbolicity.GeneralTypeModels.Comap
 import P.ArithmeticHyperbolicity.GeneralTypeModels.CoefficientNormHTdef
 import P.ArithmeticHyperbolicity.GeneralTypeModels.IsAlgebraicIntermediateField
 import P.ArithmeticHyperbolicity.GeneralTypeModels.ExistsMaxImageUniv

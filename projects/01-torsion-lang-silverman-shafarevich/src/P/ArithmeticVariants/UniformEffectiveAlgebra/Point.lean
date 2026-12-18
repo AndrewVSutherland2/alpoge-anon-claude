@@ -120,7 +120,7 @@ theorem hliftHcomp : NumberFieldMvPolynomialCondition_25 := by
   intro hlift F γ ι s _ _ _ c e ρ x hx
   classical
   have hcomp : (PrimeWittVectorCondition.pointInProof_4 F).val ∘ c = c := funext fun k => PrimeWittVectorCondition.pointEqF (c k)
-  obtain ⟨K, kappa3Impl, hHconstHcoord, x', z, hloc, hconst, hcoord, hzeroImpl, hind, -⟩ :=
+  obtain ⟨K, argumentInProof_148, hHconstHcoord, x', z, hloc, hconst, hcoord, hzeroImpl, hind, -⟩ :=
     hlift F F γ ι (PrimeWittVectorCondition.pointInProof_4 F) c (Finset.univ.map e) ρ x (fun _ => Subring.mem_top _)
       (PrimeWittVectorCondition.subfieldEqTop_2 F) (by rwa [hcomp])
   have hconst' : ∀ f : F, algebraMap F K f ∈ z.A ∧ z.val (algebraMap F K f) = f := fun f => by
@@ -130,6 +130,6 @@ theorem hliftHcomp : NumberFieldMvPolynomialCondition_25 := by
   have linearIndependentInProof_55 := hind.comp g fun a b hab => e.injective (congrArg Subtype.val hab)
   have hfunImpl : (fun t : Finset.univ.map e => x' t) ∘ g = x' ∘ e := rfl
   rw [hfunImpl] at linearIndependentInProof_55
-  exact ⟨K, kappa3Impl, hHconstHcoord, x', z, hloc, hconst', hcoord, hetale, linearIndependentInProof_55⟩
+  exact ⟨K, argumentInProof_148, hHconstHcoord, x', z, hloc, hconst', hcoord, hetale, linearIndependentInProof_55⟩
 
 end Arithmetic.Variants.Toolkit.UniformEffectiveAlgebra

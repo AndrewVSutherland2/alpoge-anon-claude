@@ -4,7 +4,7 @@ import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.CoeffEqOne
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -60,4 +60,4 @@ theorem lSeriesLeOne (c : NumberFieldToFunIdealModulusData K) : LSeries.abscissa
 
 end NumberFieldToFunIdealModulusData
 
-end DeductionImpl
+end ClassFieldTheory

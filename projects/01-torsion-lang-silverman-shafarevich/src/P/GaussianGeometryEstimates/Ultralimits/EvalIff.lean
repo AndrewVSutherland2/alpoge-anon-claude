@@ -73,9 +73,9 @@ private theorem addIdentity_452 (h : S.InlCondition y x.1) (h' : S.InlCondition 
   obtain ⟨v', hv', isIntegralIff, steps'⟩ := h'.distBound_29 a
   obtain ⟨w, hw, hDistBound_29, -⟩ := (S.inlConditionRep z).distBound_29 a
   have mulMemOfReal : ∀ i, 2 * a * S.lam i ≤ 4 * a * S.lam i := fun i => by gcongr; norm_num
-  have fueterPolyaConjectureStatement := tendstoGtLam_30 (x := S.inlConditionLeDist a x ⊞ S.inlConditionLeDist a x') (hvImpl.box hv').1 hw (c := 4 * a)
+  have argumentInProof_144 := tendstoGtLam_30 (x := S.inlConditionLeDist a x ⊞ S.inlConditionLeDist a x') (hvImpl.box hv').1 hw (c := 4 * a)
     (fun i => (int i).box (isIntegralIff i)) hDistBound_29 (fun i => le_of_eq (by ring)) mulMemOfReal
-  refine tendsto_nhds_unique fueterPolyaConjectureStatement (((tendstoGtLam_30 hvImpl hw int hDistBound_29 mulMemOfReal mulMemOfReal).add
+  refine tendsto_nhds_unique argumentInProof_144 (((tendstoGtLam_30 hvImpl hw int hDistBound_29 mulMemOfReal mulMemOfReal).add
     (tendstoGtLam_30 hv' hw isIntegralIff hDistBound_29 mulMemOfReal mulMemOfReal)).congr' ?_)
   filter_upwards [hc] with i hi
   rw [InfLeSupIsModularLatticeTheory.logBoundIdentity_4 S.d (int i) (isIntegralIff i) ((steps i).stepCondition_7 (steps' i) hi), add_div]

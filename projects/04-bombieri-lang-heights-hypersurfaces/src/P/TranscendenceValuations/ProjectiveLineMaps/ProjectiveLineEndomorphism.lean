@@ -17,7 +17,7 @@ structure ProjectiveLineEndomorphism (K : Type) [Field K] (de : ℕ) where
 
 variable {K : Type} [Field K] {de : ℕ}
 
-noncomputable def ProjectiveLineEndomorphism.arithmeticActionImpl (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K) : Fin 2 → K :=
+noncomputable def ProjectiveLineEndomorphism.evalVec (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K) : Fin 2 → K :=
   ![MvPolynomial.eval v f.F, MvPolynomial.eval v f.G]
 
 def homogeneousCoords : Option K → Fin 2 → K
@@ -48,14 +48,14 @@ noncomputable def formsHeight (de : ℕ) (P : Fin 2 → MvPolynomial (Fin 2) K) 
 
 noncomputable def canonicalHeight (f : ProjectiveLineEndomorphism K de) (x : Option K) : ℝ :=
   Filter.limUnder Filter.atTop
-    (fun n : ℕ => Height.logHeight (f.arithmeticActionImpl^[n] (homogeneousCoords x)) / (de : ℝ) ^ n)
+    (fun n : ℕ => Height.logHeight (f.evalVec^[n] (homogeneousCoords x)) / (de : ℝ) ^ n)
 
 noncomputable def size (f : ProjectiveLineEndomorphism K de) : ℝ :=
   (Module.finrank ℚ K : ℝ) + ⨅ u : GL (Fin 2) K, formsHeight de (conjugateForms u f.F f.G)
 
 end NumberField
 
-def ContainsSpecialLinearImpl (de : ℕ) : Prop :=
+def ManySmallPointsBoundSize (de : ℕ) : Prop :=
   ∃ B C η : ℝ, 0 < B ∧ 0 < C ∧ 0 < η ∧
     ∀ (K : Type) [Field K] [NumberField K] (f : ProjectiveLineEndomorphism K de),
       (∃ T : Finset (Option K), B < (T.card : ℝ) ∧ ∀ x ∈ T, canonicalHeight f x ≤ η * size f) →
@@ -63,7 +63,7 @@ def ContainsSpecialLinearImpl (de : ℕ) : Prop :=
         (1 + Real.log |((NumberField.discr K : ℤ) : ℝ)|)
 
 def ContainsSpecialLinearNumberField (de : ℕ) : Prop :=
-  2 ≤ de → ContainsSpecialLinearImpl de →
+  2 ≤ de → ManySmallPointsBoundSize de →
     ∃ c : ℕ, 0 < c ∧
       ∀ (K : Type) [Field K] [NumberField K] (f : ProjectiveLineEndomorphism K de) (T : Finset (Option K)),
         (∀ x ∈ T, canonicalHeight f x ≤

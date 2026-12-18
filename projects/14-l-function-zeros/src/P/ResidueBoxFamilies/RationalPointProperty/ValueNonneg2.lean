@@ -36,7 +36,7 @@ theorem valueNonneg_226 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
       RationalPointInProof y R' D o → distLeAdd y (sc.T ^ (1 / 1000 : ℝ)) Λ e →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_128 η m α.2).of_applyInProof h η) y (3 * sc.n * Real.log sc.Y) U δ →
       (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
-        Le zMod_2 y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) e₁) →
+        Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl) e₁) →
       ∃ I : NeZeroMatrixToNNRealData (w := w) sc h η β m (Fin κ) q q₁ (fun α => matrixInProof_128 η m α.2) (-(kl : ℤ))
           (D + sc.T ^ c) (R' + Θ ^ C) (o + sc.T ^ (-(49 / 50 : ℝ)))
           (Real.sqrt (Fintype.card (matrixInProof_2 κ m) * (m * (Real.log ε⁻¹ + 2))) + e₁ + e + oneInProof sc 9)

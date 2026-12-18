@@ -82,8 +82,8 @@ theorem oneLeIic (hW : Nonempty PairMemDomUpperData) (hH : NeZeroMeasurableCondi
     rw [← (finiteTypeEqSpec α).ofApplyIdentity (iA := iA α) (hb.2.2.2.2.1.trans hb.2.2.2.2.2)]
     refine sinInProof_4 w P.sc P.g P.T' P.hLe_28 P.hLe_30 P.depthLe_2 P.hPowBound_29 P.hPowBound_23 P.hLe_29 _ _
       (DepTauCardDepData.measurableConditionOfApply _ (fun i => ?_)) (DepTauCardDepData.ofApply_2 _) (DepTauCardDepData.ofApplyLeOne _) ?_ ?_
-    · rw [P.n_eq]; unfold TowerConstantsImpl.cardBoundLeRfl TowerConstantsImpl.cardBound_2; dsimp only
-      have := (finiteTypeEqSpec α).anti (Nat.zero_le i); have := hb.2.2.1; unfold TowerConstantsImpl.n at *; split_ifs <;> omega
+    · rw [P.n_eq]; unfold AntitoneWindowProfile.cardBoundLeRfl AntitoneWindowProfile.cardBound_2; dsimp only
+      have := (finiteTypeEqSpec α).anti (Nat.zero_le i); have := hb.2.2.1; unfold AntitoneWindowProfile.n at *; split_ifs <;> omega
     · rw [P.n_eq]; push_cast; exact P.hPowBound_27
     · push_cast; exact hEquivIdentity_2
   have adjoinMembership_3 := fun α => (hJA α).some

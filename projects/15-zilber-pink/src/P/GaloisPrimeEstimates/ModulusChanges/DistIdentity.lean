@@ -10,7 +10,7 @@ open ArithmeticProofFramework.ZerosVariant
 @[expose] public section
 
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -34,8 +34,8 @@ theorem distIdentity_26 (h : SubmoduleMaskElimMaskData L) {σ : Type} [Fintype �
   have hN : ∀ α, ∀ y ∈ {y : h.W.M.F | IsFixedByStabilizer (subringInProof_16 α) y ∧ IsPolarToInvariants y}, IsPolarToInvariants y ∧ IsFixedByStabilizer (subringInProof_16 α) y :=
     fun α y hy => ⟨hy.2, hy.1⟩
   have h0 : IsFixedByStabilizer (fun _ : MixedSampleSpace => ()) (0 : h.W.M.F) := fun g _ => valueEqZero_4 g
-  obtain ⟨-, hd, hip, prodMulDistribHprod⟩ := matrixConditionEqDist (W := h.W) hI (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.productSubmodules hI.1)) hcone hN hx hx' h0 h0
+  obtain ⟨-, hd, hip, prodMulDistribHprod⟩ := matrixConditionEqDist (W := h.W) hI (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.pi hI.1)) hcone hN hx hx' h0 h0
   simp only [boxEqTop, dist_self, matrixEqZero] at hd hip
   exact ⟨by simpa using hd, by simpa using hip, prodMulDistribHprod⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

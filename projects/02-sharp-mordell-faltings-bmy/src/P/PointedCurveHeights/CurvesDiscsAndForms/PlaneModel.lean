@@ -7,7 +7,7 @@ open NumberField MvPolynomial Matrix MeasureTheory
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {R : Type} [CommRing R]
 

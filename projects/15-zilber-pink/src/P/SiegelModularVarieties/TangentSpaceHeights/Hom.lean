@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open SiegelModularVarieties.IntegralClosureBounds MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower Le)
+open SiegelOptimalBounds (IsLarge iteratedTower Le)
 variable {ι σ F : Type} [Fintype ι]
 
 theorem cardBound_8 {f : MvPolynomial ι ℤ} {D : ℕ} (h : f.totalDegree ≤ D) : f.support.card ≤ (D + 1) ^ Fintype.card ι := by
@@ -59,7 +59,7 @@ theorem finrankLeCard_3 {K L : Type} [Field K] [Field L] [Algebra K L] [Algebra.
 
 variable [Fintype σ] [Field F] [CharZero F] {Y Z : ℕ} {z : ι → F} {I : σ → ι} {P : ι → MvPolynomial (Option σ) ℤ}
 
-theorem aevalEqZero_8 [IsAlgClosed F] (h : HasDerivAtCondition Y Z z I P) (hY : ContainsSpecialLinearImpl Y) (m : Fintype.card ι ≤ Y) (hZImpl : iteratedTower 20 Y ≤ Z) :
+theorem aevalEqZero_8 [IsAlgClosed F] (h : HasDerivAtCondition Y Z z I P) (hY : IsLarge Y) (m : Fintype.card ι ≤ Y) (hZImpl : iteratedTower 20 Y ≤ Z) :
     ∃ (L : Type) (_ : Field L) (_ : CharZero L) (_ : IsAlgClosed L) (ζ : ι → L), IsTranscendenceBasis ℚ (ζ ∘ I) ∧
       (∀ f : MvPolynomial ι ℤ, aeval ζ f = 0 → aeval z f = 0) ∧ ∀ f, subringInProof_5 Y f → aeval z f = 0 → aeval ζ f = 0 := by
   classical

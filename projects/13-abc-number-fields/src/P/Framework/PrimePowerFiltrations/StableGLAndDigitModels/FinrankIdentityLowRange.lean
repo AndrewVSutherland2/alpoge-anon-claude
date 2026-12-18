@@ -151,9 +151,9 @@ theorem finsuppIdentity_22 (s : Finset ℕ) :
       dependsOnCoord_2 (Finset.mem_image_of_mem (fun l => coordIndex _ (ι l)) l.2) fun n hn => congrFun e ⟨n, hn⟩
     obtain ⟨_, hn⟩ := n
     obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 hn
-    have statement_eq_proof_type : Setoid.ker (coordVar (p ^ (j + 1)) (ι l)) ω ω' := congrFun e ⟨l, hl⟩
-    rw [coordInProof (logHeightLeLog p j)] at statement_eq_proof_type
-    exact congrFun statement_eq_proof_type ⟨_, Finset.mem_singleton_self _⟩
+    have argumentInProof_159 : Setoid.ker (coordVar (p ^ (j + 1)) (ι l)) ω ω' := congrFun e ⟨l, hl⟩
+    rw [coordInProof (logHeightLeLog p j)] at argumentInProof_159
+    exact congrFun argumentInProof_159 ⟨_, Finset.mem_singleton_self _⟩
   rw [(finsuppEqMatrixZMod s).1, names]
   simp only [← matrixZModEqFinsupp (logHeightLeLog p j)]
   exact locIdentity _ (coordGt (logHeightLeLog p j) ((Function.Embedding.subtype _).trans ι)).1

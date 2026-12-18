@@ -108,8 +108,8 @@ theorem subringLeModel_2 (h1 : colIdentityMemValuationSubring) (hS : MvPolynomia
   intro m
   induction m with
   | zero =>
-    refine fun C => ⟨1, by simp, fun F _ _ _ S P BinaryPolynomialImpl => ?_⟩
-    obtain ⟨L, _, _, _, T, ev, M⟩ := specIdentity h0 S (Z := P ^ C) BinaryPolynomialImpl fun f _ hf => by
+    refine fun C => ⟨1, by simp, fun F _ _ _ S P argumentInProof_136 => ?_⟩
+    obtain ⟨L, _, _, _, T, ev, M⟩ := specIdentity h0 S (Z := P ^ C) argumentInProof_136 fun f _ hf => by
       rw [eq_C_of_isEmpty f] at hf ⊢
       rw [show f.coeff 0 = 0 by simpa using hf, map_zero]
     exact ⟨0, P, L, _, _, inferInstance, T, T, ev, 1, le_rfl, le_rfl, by simp, M⟩
@@ -118,16 +118,16 @@ theorem subringLeModel_2 (h1 : colIdentityMemValuationSubring) (hS : MvPolynomia
     obtain ⟨C', b₁, ih⟩ := ih (e * C)
     have toKInProof : SiegelOptimalBounds.addSubgroupInProof_6 C fun P => P ^ C := fun _ _ => le_rfl
     obtain ⟨a, e₁, ha⟩ := SiegelOptimalBounds.addSubgroupInProof_6.ex <| (((toKInProof.add (SiegelOptimalBounds.addSubgroupInProof_6.const 2)).mul toKInProof).add toKInProof).add SiegelOptimalBounds.addSubgroupInProof_6.idImpl
-    refine ⟨a * C' * e + 1, addLePow_201 b₀ (by omega) b₁, fun F _ _ _ S P BinaryPolynomialImpl => ?_⟩
+    refine ⟨a * C' * e + 1, addLePow_201 b₀ (by omega) b₁, fun F _ _ _ S P argumentInProof_136 => ?_⟩
     clear e₁ b₁
     by_cases h : Indep S (P ^ C)
-    · obtain ⟨L, _, _, _, T, ev, M⟩ := specIdentity h0 S BinaryPolynomialImpl h
+    · obtain ⟨L, _, _, _, T, ev, M⟩ := specIdentity h0 S argumentInProof_136 h
       exact ⟨m + 1, P, L, _, _, inferInstance, T, T, ev, 1, le_rfl, le_rfl, Nat.le_self_pow (by omega) P, M⟩
     unfold Indep at h
     push Not at h
     obtain ⟨f, hf, e0, pairIdentity⟩ := h
     obtain ⟨S', st⟩ := st m F S f _ pairIdentity hf e0
-    have ha : (P ^ C + 2) * P ^ C + P ^ C + P ≤ P ^ a := ha P BinaryPolynomialImpl
+    have ha : (P ^ C + 2) * P ^ C + P ^ C + P ≤ P ^ a := ha P argumentInProof_136
     obtain ⟨r, X, L, _, _, _, T, finiteIndexInProof, ev, N, zMod_10, argInProof_3, hMulEqZero_9, M⟩ := ih F S' (P ^ a) (by omega)
     obtain ⟨hInterOfIsOpenLeft, ξ, N', M'⟩ := st _ L T finiteIndexInProof ev N X _ (by omega) (by omega) M
     rw [pow_mul] at M'

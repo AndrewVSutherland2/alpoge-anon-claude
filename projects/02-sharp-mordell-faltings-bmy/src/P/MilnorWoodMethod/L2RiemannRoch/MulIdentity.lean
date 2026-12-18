@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -93,4 +93,4 @@ theorem memInterIffMemPreimage : ModelConditionCondition_2 := by
   unfold dim
   rw [hadj, Submodule.span_eq, memInterIffMemPreimage.finrankEqNcard_3 _ hfin, hdegImpl]
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

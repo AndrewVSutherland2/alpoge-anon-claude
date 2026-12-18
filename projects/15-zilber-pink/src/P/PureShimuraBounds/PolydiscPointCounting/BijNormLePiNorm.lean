@@ -31,7 +31,7 @@ theorem expBound_3 : K.N ≤ D.n := by
   rw [K.differentiableOnIdentity.1, rank_one, Fintype.card_fin] at this
   exact this.trans (rank_le_width _)
 variable {k θ}
-theorem isDedekindDomainNeIsIntegral (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (hb : 16 ≤ b) (n : D.n ≤ b) (matrixValuationSubring : matrixInProof_61 D K b) (cardFactorial : k + 1 ≤ b) (isHomogeneousIdentity : ∀ i, (θ · i) ∈ D.castGtDet)
+theorem exists_polydiscCountingData (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (hb : 16 ≤ b) (n : D.n ≤ b) (matrixValuationSubring : matrixInProof_61 D K b) (cardFactorial : k + 1 ≤ b) (isHomogeneousIdentity : ∀ i, (θ · i) ∈ D.castGtDet)
     (weightInProof : Wf K θ J ∈ D.castGtDet) (nu : ∀ y ∈ D.X, ‖θ y‖ ≤ finrankEqSubmodule b ‖y‖ ∧ 1 ≤ finrankEqSubmodule b ‖y‖ * ‖θ y‖) : ∃ s : mvPolynomialInProof_2 K.N, s.b = b + 1 ∧
       (∀ F, F ∈ s.𝓗 ↔ (fun y => F (K.cd y)) ∈ D.castGtDet) ∧ s.U = {v ∈ K.Ω | relIndexIdentity K (k + 1) θ J (K.pt v) ≠ 0} ∧ s.Z = s.U ∧
       (∀ v, s.h v = relIndexIdentity K (k + 1) θ J (K.pt v) ∧ s.X v = (matrixLog K (k + 1) θ J b (K.pt v) ^ (b + 1)) ^ 2 ^ (3 * b + 3)) ∧

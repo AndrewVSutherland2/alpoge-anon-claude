@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Tangent2
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -47,4 +47,4 @@ theorem disjointUnionUnion : TruncCarrierModelConditionCondition := by
     rw [← h2, Height.logHeight_eq_zero_of_subsingleton] at h1
     simpa [submonoidAbsoluteValue] using h1
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

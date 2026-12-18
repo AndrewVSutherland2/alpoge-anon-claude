@@ -75,7 +75,7 @@ def boxZMod (Q₀ q : σ → ℕ) :
 theorem famGt_8 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {q Q₀ : σ → ℕ} [∀ α, NeZero (q α)] [∀ α, NeZero (Q₀ α)]
     {v : ℤ} (hvImpl : 0 ≤ v) (polynomialAeval_26 : ∀ π, v * q (e.lo π) ≤ q (e.up π)) (inrInProof_38 : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q₀ α)
     {st : σ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (st α)) :
-    Le (fun b X => boxInProof_20 e v b X) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (distDistBound 1 (e.boxInProof_7 v) (aevalIff : FamImpl w (Box q)))
+    Le (fun b X => boxInProof_20 e v b X) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (distDistBound 1 (e.boxInProof_7 v) (aevalIff : FamImpl w (Box q)))
       (Fintype.card σ * (50 * sc.e + 20 * binEntropyBound (2 * (sc.T ^ 10)⁻¹ + 2 * sc.τ) sc.T)) := by
   refine ⟨fun d => (Equiv.addRight (fun α => ((inlInr_88 e v d α : ℤ) : ZMod (Q₀ α)))).bijective, fun A X modInProof => ?_⟩
   set B : ∀ α, MixedSampleSpace → ZMod (Q₀ α) := fun α o => A o α with hBdefImpl

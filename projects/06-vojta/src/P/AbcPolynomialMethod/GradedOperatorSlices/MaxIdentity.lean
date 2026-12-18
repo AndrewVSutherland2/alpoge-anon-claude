@@ -65,7 +65,7 @@ theorem maxIdentity_11 {N : B → MatrixZModCondition Ω} (up : ∀ β a, X.C.ce
     (measurable_id.mul_const _).floor (measurableSet_singleton i)
   have measurableGtENNReal : ∀ β, MeasurableSet {ω : subringInProof B | coeffFinsuppMeasurableId p D (ω β).1 = k β} := fun β => (X.funPropMemGt β).measurableGtENNReal (line _)
   have one : ∀ β, (N β).degreeOfEqMinpoly p D (k β) = X.e {ω | coeffFinsuppMeasurableId p D (ω β).1 = k β} := fun β => by
-    rw [← nIdentity_8 (X.funPropMemGt β) (up β) (totalDegreeIffEval β), MatrixZModCondition.degreeOfEqMinpoly, comapSubmoduleCellEq _ (.indicatorInProof (line _)), X.indicatorIdentity_25 (measurableGtENNReal β)]
+    rw [← nIdentity_8 (X.funPropMemGt β) (up β) (totalDegreeIffEval β), MatrixZModCondition.degreeOfEqMinpoly, mapCellEq _ (.indicatorInProof (line _)), X.indicatorIdentity_25 (measurableGtENNReal β)]
     rfl
   simp only [one]
   rw [univToList, ← X.prodIdentity_57 measurableGtENNReal]

@@ -7,7 +7,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem existsShiftConditionSeparable (cl : CardInjectiveSupportMonomialPrimes) (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) (pf : SubalgebraIsAdmissibleCondition) (nm : SubalgebraIsIntegrallyClosed_2) (sf : IsAdmissibleIsIntegrallyClosed_2)
     {g k d : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g} (hC : C.IsAdmissibleImpl) (hn : IsIntegrallyClosed C.ring) (hg : 2 * g + 6 ≤ k)

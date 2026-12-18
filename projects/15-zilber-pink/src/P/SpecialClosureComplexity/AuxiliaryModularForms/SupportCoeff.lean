@@ -593,16 +593,16 @@ theorem aevalMvPolynomial_2 : UltrafilterDerivationCondition_2 := by
   have hfin : FiniteDimensional ℚ K := by
     have : Finite (Sf : Set ℂ) := Sf.finite_toSet.to_subtype
     exact IntermediateField.finiteDimensional_adjoin fun z hz => hSfLeMul z hz
-  let artinLSeries : Subring ℂ := K.toSubalgebra.toSubring
-  have hCoeffConditionIdentity_5 : CoeffCondition_19 artinLSeries 𝔇 := fun μ => by
+  let argumentInProof_132 : Subring ℂ := K.toSubalgebra.toSubring
+  have hCoeffConditionIdentity_5 : CoeffCondition_19 argumentInProof_132 𝔇 := fun μ => by
     by_cases hμ : μ ∈ 𝔇.support
     · exact IntermediateField.subset_adjoin ℚ (Sf : Set ℂ) (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hμ))
-    · rw [MvPolynomial.notMem_support_iff.mp hμ]; exact zero_mem artinLSeries
-  have hKQ : ∀ i a b, CoeffCondition_19 artinLSeries (Q i a b) := fun i a b μ => by
+    · rw [MvPolynomial.notMem_support_iff.mp hμ]; exact zero_mem argumentInProof_132
+  have hKQ : ∀ i a b, CoeffCondition_19 argumentInProof_132 (Q i a b) := fun i a b μ => by
     by_cases hμ : μ ∈ (Q i a b).support
     · exact IntermediateField.subset_adjoin ℚ (Sf : Set ℂ) (Finset.mem_union_right _ (Finset.mem_biUnion.mpr
         ⟨(i, a, b), Finset.mem_univ _, Finset.mem_image_of_mem (fun μ => (Q i a b).coeff μ) hμ⟩))
-    · rw [MvPolynomial.notMem_support_iff.mp hμ]; exact zero_mem artinLSeries
+    · rw [MvPolynomial.notMem_support_iff.mp hμ]; exact zero_mem argumentInProof_132
   refine ⟨C₀ + L, K, hfin, ?_⟩
   intro k g hg l
   obtain ⟨a, μ, hμ, rfl⟩ := hg
@@ -621,21 +621,21 @@ theorem aevalMvPolynomial_2 : UltrafilterDerivationCondition_2 := by
       rw [Finset.mem_singleton.mp (MvPolynomial.support_monomial_subset hν)]
       exact hμ
     · simp only [P₀, Pi.single_eq_of_ne hb]; exact mvPolynomialInProof_632 _ _
-  have h0S : ∀ b, CoeffCondition_19 artinLSeries (P₀ b) := by
+  have h0S : ∀ b, CoeffCondition_19 argumentInProof_132 (P₀ b) := by
     intro b ν
     by_cases hb : b = a
     · subst hb
       simp only [P₀, Pi.single_eq_same, coeff_monomial]
       split_ifs
-      · exact one_mem artinLSeries
-      · exact zero_mem artinLSeries
-    · simp only [P₀, Pi.single_eq_of_ne hb, MvPolynomial.coeff_zero]; exact zero_mem artinLSeries
+      · exact one_mem argumentInProof_132
+      · exact zero_mem argumentInProof_132
+    · simp only [P₀, Pi.single_eq_of_ne hb, MvPolynomial.coeff_zero]; exact zero_mem argumentInProof_132
   have complexInProof_7 := aevalEqRangeFilter x δ 𝔇 φ Q hxi hxl hQ P₀ l
   rw [hMvPolynomialIdentity_10] at complexInProof_7
   have measurableInProof_44 := mvPolynomialInProof_639 𝔇 Q κ d hAddIdentity_170 multinomialInProof_2 k P₀ h0 l
   refine ⟨?_, ?_⟩
   · rw [← complexInProof_7]
-    exact subgroupAeval x φ κ artinLSeries K (fun c hc => hc) _ _ measurableInProof_44 (coeffConditionMvPolynomial_5 artinLSeries 𝔇 Q hCoeffConditionIdentity_5 hKQ P₀ h0S l)
+    exact subgroupAeval x φ κ argumentInProof_132 K (fun c hc => hc) _ _ measurableInProof_44 (coeffConditionMvPolynomial_5 argumentInProof_132 𝔇 Q hCoeffConditionIdentity_5 hKQ P₀ h0S l)
   · intro τ χ hχ
     have hr0 : supportCoeff_22 τ P₀ ≤ 1 := by
       unfold supportCoeff_22

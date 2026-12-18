@@ -10,7 +10,7 @@ open Matrix
 theorem detNePow (ad : AdicIndexBounds.SubsemiringDepAevalIffCondition) : SubMembershipCondition_4 := fun D _ β m ω c =>
   ((AdicIndexBounds.WeilRestrictionEmbeddings.iffSubmoduleMemIInf.1 ((((ad D).2.1 3 _ (by norm_num)).2 dvd_rfl).1 ⟨β, m, rfl⟩).1.1).2 ω c).symm
 
-theorem move (tr : InvariantKernel.FlipClosedCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (mulBoundInProof : AutomorphicForms.SubalgebraCastGtCondition) (lv : F.CanonicalHeightsImpl) : SubgroupMemPtsCondition_3 := by
+theorem move (tr : InvariantKernel.FlipClosedCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (mulBoundInProof : AutomorphicForms.SubalgebraCastGtCondition) (lv : F.MemCongruenceSubgroupIff) : SubgroupMemPtsCondition_3 := by
   intro D y₁ m
   have e := connectedComponentInEqEq_2 D y₁ m
   obtain ⟨-, -, -, h, j, -, j1Impl, j2Impl, hValuationSubringGtPowerSeries⟩ := tr (connectedComponentInSubset_2 D y₁ m) D (1 : FlipCondition D.n ℝ) ⟨rank_one.trans (Fintype.card_fin _), rfl,
@@ -33,6 +33,6 @@ theorem move (tr : InvariantKernel.FlipClosedCondition) (cn : AutomorphicForms.B
   exact (congrArg ((j (arithmeticAction γ y))⁻¹ ^ k * ·) (a.2 γ g y (e.le p))).trans ((mul_assoc _ _ _).symm.trans ((congrArg (· * f y)
     ((mul_pow _ _ k).symm.trans ((congrArg (· ^ k) q).trans (mul_pow _ _ k)))).trans (mul_assoc _ _ _)))
 
-theorem isLocalRingIffValuation (hc : Lie.PtsBijOnCondition) (co : Lie.TailGtPolynomialCondition) (ad : AdicIndexBounds.SubsemiringDepAevalIffCondition) (tr : InvariantKernel.FlipClosedCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (mulBoundInProof : AutomorphicForms.SubalgebraCastGtCondition) (lv : F.CanonicalHeightsImpl) : SubmoduleSubMembershipCondition :=
+theorem isLocalRingIffValuation (hc : Lie.PtsBijOnCondition) (co : Lie.TailGtPolynomialCondition) (ad : AdicIndexBounds.SubsemiringDepAevalIffCondition) (tr : InvariantKernel.FlipClosedCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (mulBoundInProof : AutomorphicForms.SubalgebraCastGtCondition) (lv : F.MemCongruenceSubgroupIff) : SubmoduleSubMembershipCondition :=
   aevalIffHX hc co (move tr cn mulBoundInProof lv) (injInjectiveMatrix hc co (detNePow ad))
 end PureShimura.SpecialClosureComplexity.RankOneInvMulEqIffEqMulTheory

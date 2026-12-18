@@ -18,9 +18,9 @@ theorem spaceInProof_11 {O : Type} [CommRing O] {a : O} (hΔ : IsUnit (comapIffV
   refine isFractionRingInjective_3 _ fun R B _ _ _ _ _ _ z Q hQ gen q _ => ?_
   obtain ⟨r, rfl⟩ := Spec.map_surjective z
   obtain ⟨⟨e, y, h⟩, H⟩ := (neronPoints O _ _ 3 M (NumberFieldWeierstrassCurveCondition_52.polynomialIsHomogeneous _)).1 _ Q
-  have statement_eq_proof_type : ∀ e y, AlgebraMapHahnSeriesCondition M Q e y → e = (algebraMap R _).comp r.hom := fun e y h => congrArg CommRingCat.Hom.hom
+  have argumentInProof_159 : ∀ e y, AlgebraMapHahnSeriesCondition M Q e y → e = (algebraMap R _).comp r.hom := fun e y h => congrArg CommRingCat.Hom.hom
     (Spec.map_injective ((H e y h).2.2.1.symm.trans (hQ.trans (Spec.map_comp _ _).symm)))
-  obtain rfl := statement_eq_proof_type e y h
+  obtain rfl := argumentInProof_159 e y h
   obtain ⟨y₀, eq, -, par⟩ := H _ y h
   obtain ⟨t, m, c, ψ, k, u, one, zero, o, e⟩ := localizationEqIdeal r.hom hΔ y₀ eq (fun p _ b => by
     obtain ⟨c, g, hg⟩ := gen p b
@@ -29,7 +29,7 @@ theorem spaceInProof_11 {O : Type} [CommRing O] {a : O} (hΔ : IsUnit (comapIffV
     have h' : AlgebraMapHahnSeriesCondition M Q ((c.toRingHom.comp α).comp ((M.pNeTotalDegree k).comp C)) fun i => c (α (M.pNeTotalDegree k (X i))) :=
       ⟨k, 1, c.toRingHom.comp α, by rw [← hg, ← hα, ← Category.assoc, specIdentity_6], fun _ => rfl, fun _ =>
           (one_mul _).symm⟩
-    rw [statement_eq_proof_type _ _ h'] at h'
+    rw [argumentInProof_159 _ _ h'] at h'
     obtain ⟨t, ht⟩ := (par Q _ h').1 rfl
     exact ⟨c, fun i => α (M.pNeTotalDegree k (X i)), k, t, (congrArg α (M.hOneIdentity_7 k)).trans (map_one α), ht⟩) q
   obtain ⟨α, rfl⟩ := M.lift k _ ψ one zero

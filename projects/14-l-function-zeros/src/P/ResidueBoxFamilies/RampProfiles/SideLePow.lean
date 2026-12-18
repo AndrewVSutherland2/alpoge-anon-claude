@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.RampProfiles.PushEqZero
 public import P.ResidueBoxFamilies.RampProfiles.PowBound3
 public import P.ResidueBoxFamilies.RampProfiles.CardBound
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
@@ -57,7 +57,7 @@ theorem sideLePow (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProof
   have hM1 : (1 : ℝ) ≤ Fintype.card (Λ × Fin (m + 1)) := by exact_mod_cast Fintype.card_pos
   haveI : Nonempty (DerivationParCondition m r Λ) :=
     ⟨⟨(Classical.arbitrary Λ, Fin.last m), by simp only [Fin.val_last]; omega⟩⟩
-  have hMaxIdentity_7 : PowLeNamesEtaBoxData (max (max isAdicCompleteIdeal_2 cBImpl) 1) Θ sc h η (Fintype.card (DerivationParCondition m r Λ ⊕ SqrtRpowLeRpowOfExponentLeTheory.ArtinLSeriesCarrier m r Λ)) :=
+  have hMaxIdentity_7 : PowLeNamesEtaBoxData (max (max isAdicCompleteIdeal_2 cBImpl) 1) Θ sc h η (Fintype.card (DerivationParCondition m r Λ ⊕ SqrtRpowLeRpowOfExponentLeTheory.MiddleShifts m r Λ)) :=
     { extInProof_4 with names := le_trans (by exact_mod_cast SqrtRpowLeRpowOfExponentLeTheory.cardBound_185 m r Λ) extInProof_4.names }
   have hElimEqBy_12 : AddMonoidAlgebraCondition η (SqrtRpowLeRpowOfExponentLeTheory.elimInProof_38 (m := m) (r := r) f) := by
     intro α k hk
@@ -91,7 +91,7 @@ theorem sideLePow (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProof
     have : h * 4 ≤ h * sc.T := mul_le_mul_of_nonneg_left (by linarith [extInProof_4.ge]) hh
     rw [mul_add, hHDvdAlgebraMap]
     linarith
-  obtain ⟨K⟩ := hB2 (max (max isAdicCompleteIdeal_2 cBImpl) 1) (le_trans (le_max_right _ _) (le_max_left _ _)) Θ B x w sc h η n m (DerivationParCondition m r Λ) (SqrtRpowLeRpowOfExponentLeTheory.ArtinLSeriesCarrier m r Λ)
+  obtain ⟨K⟩ := hB2 (max (max isAdicCompleteIdeal_2 cBImpl) 1) (le_trans (le_max_right _ _) (le_max_left _ _)) Θ B x w sc h η n m (DerivationParCondition m r Λ) (SqrtRpowLeRpowOfExponentLeTheory.MiddleShifts m r Λ)
     (SqrtRpowLeRpowOfExponentLeTheory.elimInProof_38 (m := m) (r := r) f) side N (matrixMatrix_3 h η m f (fun s => if s = 0 then e₀ else side) E + h / N) o ε U δ
     hSet hn hMaxIdentity_7 hcnImpl hmn hElimEqBy_12 hDepPos_3 (SqrtRpowLeRpowOfExponentLeTheory.cardBound_158 hcp Λ hByIdentity_212 hrm) hN1 hN2 hCardBound_12 hY hη hD0 hMatrixMatrixEqBy_2
     hε0 hSubMemPow hONonneg_2 hPrimrecSuccIdentity hδ extInProof hU2Impl s hs
@@ -101,7 +101,7 @@ theorem sideLePow (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProof
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     rw [Finset.mul_sum]
   have hsplit := SqrtRpowLeRpowOfExponentLeTheory.sideEqMatrix (h := h) (η := η) (r := r) f e₀ side E hfm hrm
-  have hCardEqCardLeOfInjective : (Fintype.card (DerivationParCondition m r Λ ⊕ SqrtRpowLeRpowOfExponentLeTheory.ArtinLSeriesCarrier m r Λ) : ℝ) ≤ Fintype.card (Λ × Fin (m + 1)) := by
+  have hCardEqCardLeOfInjective : (Fintype.card (DerivationParCondition m r Λ ⊕ SqrtRpowLeRpowOfExponentLeTheory.MiddleShifts m r Λ) : ℝ) ≤ Fintype.card (Λ × Fin (m + 1)) := by
     exact_mod_cast SqrtRpowLeRpowOfExponentLeTheory.cardBound_185 m r Λ
   have hClosedBallMembership : 0 ≤ ε * n * ((side : ℝ) * Real.log 2) ^ 2 :=
     mul_nonneg (mul_nonneg hε0 (Nat.cast_nonneg n)) (sq_nonneg _)
@@ -112,7 +112,7 @@ theorem sideLePow (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProof
     one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le hM1 hLogEqDivLeSelf) hX1
   have f1 : h ≤ h * (Fintype.card (Λ × Fin (m + 1)) * N *
       ((n : ℝ) ^ 2 + ε * n * ((side : ℝ) * Real.log 2) ^ 2 + 1)) := le_mul_of_one_le_right hh hCardBound_25
-  have f2 : (CardBoxCondition * h) * (Fintype.card (DerivationParCondition m r Λ ⊕ SqrtRpowLeRpowOfExponentLeTheory.ArtinLSeriesCarrier m r Λ) : ℝ) *
+  have f2 : (CardBoxCondition * h) * (Fintype.card (DerivationParCondition m r Λ ⊕ SqrtRpowLeRpowOfExponentLeTheory.MiddleShifts m r Λ) : ℝ) *
         (N * ((n : ℝ) ^ 2 + ε * n * ((side : ℝ) * Real.log 2) ^ 2 + 1)) ≤
       (CardBoxCondition * h) * (Fintype.card (Λ × Fin (m + 1)) : ℝ) *
         (N * ((n : ℝ) ^ 2 + ε * n * ((side : ℝ) * Real.log 2) ^ 2 + 1)) := by
@@ -124,9 +124,9 @@ theorem sideLePow (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProof
   have f5 : 0 ≤ h * (Fintype.card (Λ × Fin (m + 1)) * N *
       ((n : ℝ) ^ 2 + ε * n * ((side : ℝ) * Real.log 2) ^ 2 + 1)) := by linarith
   have hD : (N : ℝ) * (matrixMatrix_3 h η m f (fun s => if s = 0 then e₀ else side) E + h / N) -
-        N * h * (∑ i : SqrtRpowLeRpowOfExponentLeTheory.ArtinLSeriesCarrier m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (SqrtRpowLeRpowOfExponentLeTheory.elimInProof_38 (m := m) (r := r) f (Sum.inr i))) η m 0 (logInProof_3 η)) *
+        N * h * (∑ i : SqrtRpowLeRpowOfExponentLeTheory.MiddleShifts m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (SqrtRpowLeRpowOfExponentLeTheory.elimInProof_38 (m := m) (r := r) f (Sum.inr i))) η m 0 (logInProof_3 η)) *
           (side * Real.log 2) +
-        CardBoxCondition * h * Fintype.card (DerivationParCondition m r Λ ⊕ SqrtRpowLeRpowOfExponentLeTheory.ArtinLSeriesCarrier m r Λ) * N *
+        CardBoxCondition * h * Fintype.card (DerivationParCondition m r Λ ⊕ SqrtRpowLeRpowOfExponentLeTheory.MiddleShifts m r Λ) * N *
           (n ^ 2 + ε * n * (side * Real.log 2) ^ 2 + 1) ≤
       h * (∑ α : DerivationParCondition m r Λ × Fin N, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (artinLSeries_20 f α.1)) η m 0 (logInProof_3 η)) *
           (side * Real.log 2) +
@@ -144,6 +144,6 @@ theorem sideLePow (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProof
   obtain ⟨st', hy⟩ := mvPolynomialInProof_2.mono hD hR le_rfl (by linarith : CardBoxCondition * ε + ResidueFamilyEstimates.oneInProof sc 9 ≤ (CardBoxCondition + 2) * ε + ResidueFamilyEstimates.oneInProof sc 9) K.st
   refine ⟨⟨st', ?_⟩⟩
   rw [hy]
-  exact ArtinLSeries.BoxShearEstimates.artinLSeriesAct hU' (by linarith : CardBoxCondition * δ + ResidueFamilyEstimates.oneInProof sc 9 ≤ (CardBoxCondition + 2) * δ + ResidueFamilyEstimates.oneInProof sc 9) K.abv
+  exact ArtinLSeries.BoxShearEstimates.productApprox_mono hU' (by linarith : CardBoxCondition * δ + ResidueFamilyEstimates.oneInProof sc 9 ≤ (CardBoxCondition + 2) * δ + ResidueFamilyEstimates.oneInProof sc 9) K.abv
 
 end ArtinLSeries.RampProfiles

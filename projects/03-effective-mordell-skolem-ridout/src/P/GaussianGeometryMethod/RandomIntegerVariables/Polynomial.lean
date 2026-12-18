@@ -23,7 +23,7 @@ theorem measureBound_2 {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z
     fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % Q α) (Measure.pi fun α => measureInProof_6 (Q α)) ≤
       fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω) p + fderivEqAdd (p.map fun x α => x α % Q α) (Measure.pi fun α => measureInProof_6 (Q α)) := by
   have := fun α => isProbabilityMeasureMeasure (hQ α)
-  exact (addBound_17 _ _ _).trans (add_le_add (discreteMeasurableSpaceLe (ResidueGeometry.Loc.productSubmodules l) (fun x α => x α % Q α) p) le_rfl)
+  exact (addBound_17 _ _ _).trans (add_le_add (discreteMeasurableSpaceLe (ResidueGeometry.Loc.pi l) (fun x α => x α % Q α) p) le_rfl)
 
 variable [DecidableEq σ] {q : ℕ} [NeZero q]
 
@@ -57,7 +57,7 @@ theorem measureNeZMod {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z 
     fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => measureInProof_6 q) ≤
       eventProbability fun ω => ∃ α, E α ω ≠ (Z α ω : ZMod q) := by
   rw [← measureIdentity_16 h]
-  refine (realBound_3 ((ResidueGeometry.Loc.productSubmodules l).comp fun x α => x α % (q : ℤ))
+  refine (realBound_3 ((ResidueGeometry.Loc.pi l).comp fun x α => x α % (q : ℤ))
     (h.1.comp fun x α => ((x α).val : ℤ))).trans (measureReal_mono fun ω hω => ?_)
   by_contra hcon
   refine hω (funext fun α => ?_)
@@ -68,8 +68,8 @@ theorem zModLeMeasure {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc (Z 
     (IsUniformLocal fun ω α => E α ω) ∧ (eventProbability fun ω => ∃ α, E α ω ≠ (Z α ω : ZMod q)) ≤
       fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => measureInProof_6 q) := by
   obtain ⟨E₀, -, -, distInProof_12, -⟩ := ResidueGeometry.finsuppIdentity (σ → ZMod q) ∅
-  have locInProof_68 : Loc fun ω α => (Z α ω : ZMod q) := (ResidueGeometry.Loc.productSubmodules l).comp fun x α => (x α : ZMod q)
-  have mulMemToSubmodule : Loc fun ω α => Z α ω % (q : ℤ) := (ResidueGeometry.Loc.productSubmodules l).comp fun x α => x α % (q : ℤ)
+  have locInProof_68 : Loc fun ω α => (Z α ω : ZMod q) := (ResidueGeometry.Loc.pi l).comp fun x α => (x α : ZMod q)
+  have mulMemToSubmodule : Loc fun ω α => Z α ω % (q : ℤ) := (ResidueGeometry.Loc.pi l).comp fun x α => x α % (q : ℤ)
   have lv : Loc fun ω α => ((E₀ ω α).val : ℤ) := distInProof_12.1.comp fun x α => ((x α).val : ℤ)
   obtain ⟨I, hI⟩ := distInProof_12.1
   obtain ⟨I', hI'⟩ := locInProof_68

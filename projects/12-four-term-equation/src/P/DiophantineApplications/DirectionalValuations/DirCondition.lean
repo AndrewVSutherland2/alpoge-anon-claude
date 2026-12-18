@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace smallInProof_5
@@ -29,12 +29,12 @@ def SubringIdentityCondition {K F : Type} [Field K] [Field F] [Algebra K F] {D :
     S.finsuppStrictBound τ = 1 ∧ S.finsuppStrictBound (τ + 1) = 1
 
 theorem arithmeticIdentity_40 {F : Type} [Field F] (w : Valuation F Γ) (u : Fin 4 → F)
-    (hO : ∀ i j, w (u i + u j) < Arithmetic.FourTermSeventhPowers.maxCoordinateValuation w u) (i : Fin 4) :
-    w (u i) = Arithmetic.FourTermSeventhPowers.maxCoordinateValuation w u := by
+    (hO : ∀ i j, w (u i + u j) < Arithmetic.ValuationComplexes.maxCoordinateValuation w u) (i : Fin 4) :
+    w (u i) = Arithmetic.ValuationComplexes.maxCoordinateValuation w u := by
   obtain ⟨k, -, hk⟩ :=
     Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty fun i => w (u i)
-  have hk' : Arithmetic.FourTermSeventhPowers.maxCoordinateValuation w u = w (u k) := hk
-  have hle : w (u i) ≤ Arithmetic.FourTermSeventhPowers.maxCoordinateValuation w u :=
+  have hk' : Arithmetic.ValuationComplexes.maxCoordinateValuation w u = w (u k) := hk
+  have hle : w (u i) ≤ Arithmetic.ValuationComplexes.maxCoordinateValuation w u :=
     Finset.le_sup (f := fun i => w (u i)) (Finset.mem_univ i)
   refine le_antisymm hle (not_lt.mp fun hlt => ?_)
   rw [hk'] at hlt
@@ -43,8 +43,8 @@ theorem arithmeticIdentity_40 {F : Type} [Field F] (w : Valuation F Γ) (u : Fin
   exact lt_irrefl _ h
 
 theorem arithmeticIdentity_19 {F : Type} [Field F] (w : Valuation F Γ) (u : Fin 4 → F)
-    (σ : Equiv.Perm (Fin 4)) : Arithmetic.FourTermSeventhPowers.maxCoordinateValuation w (u ∘ σ) = Arithmetic.FourTermSeventhPowers.maxCoordinateValuation w u := by
-  unfold Arithmetic.FourTermSeventhPowers.maxCoordinateValuation
+    (σ : Equiv.Perm (Fin 4)) : Arithmetic.ValuationComplexes.maxCoordinateValuation w (u ∘ σ) = Arithmetic.ValuationComplexes.maxCoordinateValuation w u := by
+  unfold Arithmetic.ValuationComplexes.maxCoordinateValuation
   apply le_antisymm
   · exact Finset.sup_le fun i _ => Finset.le_sup (f := fun i => w (u i)) (Finset.mem_univ (σ i))
   · refine Finset.sup_le fun i _ => ?_
@@ -60,11 +60,11 @@ theorem arithmeticIdentity_44 {K F : Type} [Field K] [Field F] [Algebra K F] (D 
   · refine Finset.sup_le fun c _ => ?_
     exact Finset.le_sup
       (f := fun c : Fin 4 × Fin 4 => w (u c.1 * u c.2 * subringIdentity D (u c.1 / u c.2) ^ 7) /
-        Arithmetic.FourTermSeventhPowers.maxCoordinateValuation w u ^ 2) (Finset.mem_univ (σ c.1, σ c.2))
+        Arithmetic.ValuationComplexes.maxCoordinateValuation w u ^ 2) (Finset.mem_univ (σ c.1, σ c.2))
   · refine Finset.sup_le fun c _ => ?_
     have h := Finset.le_sup
       (f := fun c : Fin 4 × Fin 4 => w ((u ∘ σ) c.1 * (u ∘ σ) c.2 *
-        subringIdentity D ((u ∘ σ) c.1 / (u ∘ σ) c.2) ^ 7) / Arithmetic.FourTermSeventhPowers.maxCoordinateValuation w u ^ 2)
+        subringIdentity D ((u ∘ σ) c.1 / (u ∘ σ) c.2) ^ 7) / Arithmetic.ValuationComplexes.maxCoordinateValuation w u ^ 2)
       (Finset.mem_univ (σ.symm c.1, σ.symm c.2))
     simpa using h
 
@@ -83,10 +83,10 @@ theorem powLtMax {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F] [
   have h1 := finrankLog_3 (Equiv.refl _) (prodMemF D S.δ0 q0 u / u 0)
   simp only [Equiv.coe_refl, Function.comp_id] at h1
   have h2 := h1 (Or.inr ⟨hnot, Or.inl ⟨hallImpl 0, rfl⟩⟩)
-  have ha : Arithmetic.FourTermSeventhPowers.maxCoordinateValuation S.finsuppStrictBound u ≠ 0 := by
+  have ha : Arithmetic.ValuationComplexes.maxCoordinateValuation S.finsuppStrictBound u ≠ 0 := by
     rw [← hallImpl 0]
     exact (Valuation.ne_zero_iff _).mpr (hu.ne 0)
-  have hprodImpl : S.finsuppStrictBound (∏ i, u i) = Arithmetic.FourTermSeventhPowers.maxCoordinateValuation S.finsuppStrictBound u ^ 4 := by
+  have hprodImpl : S.finsuppStrictBound (∏ i, u i) = Arithmetic.ValuationComplexes.maxCoordinateValuation S.finsuppStrictBound u ^ 4 := by
     rw [map_prod, Fin.prod_univ_four, hallImpl 0, hallImpl 1, hallImpl 2, hallImpl 3]
     simp only [pow_succ, pow_zero, one_mul]
   have hnuImpl : isUnitIffEval S.finsuppStrictBound u (prodMemF D S.δ0 q0 u / u 0) = (S.finsuppStrictBound (prodMemF D S.δ0 q0 u) ^ 7) ^ 7 := by
@@ -1896,12 +1896,12 @@ theorem powBoundInProof_1708 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K]
   have heq : ∀ i, S.w d (u i) = S.w d (u 1) := fun i => by
     have h := (addIdentity_776 hS d i 1).1
     rwa [map_div₀, div_eq_one_iff_eq hw1] at h
-  have hnA : Arithmetic.FourTermSeventhPowers.maxCoordinateValuation (S.w d) u = S.w d (u 1) := by
-    unfold Arithmetic.FourTermSeventhPowers.maxCoordinateValuation
+  have hnA : Arithmetic.ValuationComplexes.maxCoordinateValuation (S.w d) u = S.w d (u 1) := by
+    unfold Arithmetic.ValuationComplexes.maxCoordinateValuation
     simp_rw [heq]
     exact Finset.sup_const Finset.univ_nonempty _
-  have hscImpl : Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio (S.w d) u = 1 := by
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+  have hscImpl : Arithmetic.ValuationComplexes.smallerPairValuationRatio (S.w d) u = 1 := by
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     rw [heq 0, heq 2, heq 3, max_self, min_self, hnA, div_self hw1]
   have hlt : S.w d ((u 0 + u 1) / u 3) < 1 :=
     oneStrictBound_77 (addIdentity_776 hS d 0 1).2

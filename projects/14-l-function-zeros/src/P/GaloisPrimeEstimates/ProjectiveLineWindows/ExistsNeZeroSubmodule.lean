@@ -1,6 +1,6 @@
 module
 public import P.GaloisPrimeEstimates.TowerConstants.NeZeroAlgebraMapCondition
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 public import P.GaloisPrimeEstimates.ProjectiveLineWindows.DistLeSum
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.NeZeroPrimes
 public import P.GaloisPrimeEstimates.ProfileRealization.InlConditionLeDist
@@ -19,7 +19,7 @@ public import P.GaloisPrimeEstimates.ParameterInequalities.EvalGtNcardConditionM
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 attribute [-instance] ArithmeticProofFramework.Ultralimits.instFactPrimeValNat_p
@@ -353,4 +353,4 @@ theorem PairMemDomUpperData.existsNeZeroSubmodule (L : Type) [Field L] [NumberFi
     (fun P => Finset.sum_nonneg fun v _ => rEqZero v P) he hgeImpl aevalInProof_80
   rwa [show (649 : ℝ) / S + 1 / S = 650 / S by ring] at hfin
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

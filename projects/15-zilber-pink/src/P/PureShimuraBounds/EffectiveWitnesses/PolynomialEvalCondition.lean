@@ -12,17 +12,17 @@ open PureShimura.AutomorphicForms (StarCastGtCondition)
 open PureShimura.MonodromyFramework (MatrixIsOpenConvexIsConnectedData)
 open PureShimura.InvariantKernel (matrixInProof_8)
 open SiegelModularVarieties.F (totalDegreeEqAeval)
-local notation "artinLSeries_9" => (Polynomial.X : Polynomial ℕ)
+local notation "natPolyX" => (Polynomial.X : Polynomial ℕ)
 set_option maxSynthPendingDepth 3
 variable {D : Dt}
-theorem submoduleFderiv {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (c : MatrixIsOpenConvexIsConnectedData D) (_ : D.n ≤ submoduleInProof_30) (_ : c.N ≤ submoduleInProof_30) (rangeLeStar : PureShimuraBounds.ReplaceNormAddLeOfLeTheory.EvalGtCondition D submoduleInProof_30 c) (hS : ∀ g, StarCastGtCondition D g → ∀ i j,
+theorem submoduleFderiv {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (c : MatrixIsOpenConvexIsConnectedData D) (_ : D.n ≤ submoduleInProof_30) (_ : c.N ≤ submoduleInProof_30) (rangeLeStar : PureShimuraBounds.ReplaceNormAddLeOfLeTheory.EvalGtCondition D submoduleInProof_30 c) (hS : ∀ g, StarCastGtCondition D g → ∀ i j,
     |g i j| ≤ submoduleInProof_30 * (1 + ‖g *ᵥ D.y₀‖) ∧ |g⁻¹ i j| ≤ submoduleInProof_30 * (1 + ‖g *ᵥ D.y₀‖)) (hB : ∀ i j, ‖c.B i j‖ ≤ submoduleInProof_30) :
     ∃ k ≤ PureShimuraBounds.A 30 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.valuationLePow (fun _ : True => existsMvPolynomialSingle c) k := by
   obtain ⟨Φ, T, ε0, K0, fderivInProof_4, hFderiv_3, hFiniteIUnionIdentity, hFderiv_4⟩ := rangeLeStar
   have : submoduleInProof_30 ≤ submoduleInProof_30 := le_rfl
-  obtain ⟨k, k1Impl, hk⟩ := PureShimuraBounds.ValInvImpTheory.aevalLePow (4 * artinLSeries_9 ^ 2 + 2 * (D.n * (submoduleInProof_30 * artinLSeries_9) * (D.n * (D.n * (2 * artinLSeries_9 ^ 2) + 1) ^ D.n * (submoduleInProof_30 * artinLSeries_9))) *
-    (4 * artinLSeries_9 ^ 2) * (submoduleInProof_30 + submoduleInProof_30 * artinLSeries_9) + D.n * (D.n.factorial * artinLSeries_9 ^ D.n) * (D.n * (submoduleInProof_30 * artinLSeries_9) * (c.N * submoduleInProof_30 *
-      (artinLSeries_9 * (c.N * (c.N.factorial * (6 * artinLSeries_9) ^ c.N) * D.n)))))
+  obtain ⟨k, k1Impl, hk⟩ := PureShimuraBounds.ValInvImpTheory.aevalLePow (4 * natPolyX ^ 2 + 2 * (D.n * (submoduleInProof_30 * natPolyX) * (D.n * (D.n * (2 * natPolyX ^ 2) + 1) ^ D.n * (submoduleInProof_30 * natPolyX))) *
+    (4 * natPolyX ^ 2) * (submoduleInProof_30 + submoduleInProof_30 * natPolyX) + D.n * (D.n.factorial * natPolyX ^ D.n) * (D.n * (submoduleInProof_30 * natPolyX) * (c.N * submoduleInProof_30 *
+      (natPolyX * (c.N * (c.N.factorial * (6 * natPolyX) ^ c.N) * D.n)))))
   simp only [map_add, map_mul, map_pow, map_natCast, map_ofNat, map_one, Polynomial.aeval_X] at hk
   simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_natCast, Polynomial.eval_X, Polynomial.eval_ofNat,
     Polynomial.eval_one, Nat.cast_id] at k1Impl
@@ -169,13 +169,13 @@ theorem submoduleOnePosGt {m c : ℕ} (grImpl : PureShimuraBounds.ValInvImpTheor
 end PureShimura.SpecialClosureComplexity.PrimrecPredEncCondition
 namespace PureShimura.SpecialClosureComplexity.PrimrecPredEncCondition
 open Matrix MvPolynomial Metric
-local notation "artinLSeries_9" => (Polynomial.X : Polynomial ℕ)
+local notation "natPolyX" => (Polynomial.X : Polynomial ℕ)
 set_option maxSynthPendingDepth 3
 variable {D : Dt}
-theorem existsSubmodule_62 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (grImpl : ∀ e, PureShimuraBounds.ValInvImpTheory.valuationLePow (fun h : MvPolynomialExpCondition_2 => h e) (2 * e + 3)) (k₀ : ℕ) (_ : k₀ ≤ submoduleInProof_30) (_ : D.n ≤ submoduleInProof_30) :
+theorem existsSubmodule_62 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (grImpl : ∀ e, PureShimuraBounds.ValInvImpTheory.valuationLePow (fun h : MvPolynomialExpCondition_2 => h e) (2 * e + 3)) (k₀ : ℕ) (_ : k₀ ≤ submoduleInProof_30) (_ : D.n ≤ submoduleInProof_30) :
     ∃ c ≤ PureShimuraBounds.A 30 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.valuationLePow (fun h : MvPolynomialExpCondition_2 => valueEqZero_346 (D := D) h k₀) c := by
   have h0 := fun m => submoduleOnePosGt (grImpl m)
-  obtain ⟨c, k1Impl, hc⟩ := PureShimuraBounds.ValInvImpTheory.aevalLePow (k₀ + D.n * (2 * (artinLSeries_9 * (12 + 3 * artinLSeries_9 + 2 * artinLSeries_9 + artinLSeries_9 ^ (2 * D.n + 3) + 1) + artinLSeries_9)))
+  obtain ⟨c, k1Impl, hc⟩ := PureShimuraBounds.ValInvImpTheory.aevalLePow (k₀ + D.n * (2 * (natPolyX * (12 + 3 * natPolyX + 2 * natPolyX + natPolyX ^ (2 * D.n + 3) + 1) + natPolyX)))
   simp only [map_add, map_mul, map_pow, map_natCast, map_ofNat, map_one, Polynomial.aeval_X] at hc
   simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_natCast, Polynomial.eval_X, Polynomial.eval_ofNat,
     Polynomial.eval_one, Nat.cast_id] at k1Impl
@@ -232,16 +232,16 @@ end PureShimura.SpecialClosureComplexity.PrimrecPredEncCondition
 namespace PureShimura.SpecialClosureComplexity.PrimrecPredEncCondition
 open Matrix Filter PureShimura.L PureShimura.H
 open Module (finrank)
-local notation "artinLSeries_9" => (Polynomial.X : Polynomial ℕ)
+local notation "natPolyX" => (Polynomial.X : Polynomial ℕ)
 set_option maxSynthPendingDepth 3
 def PolynomialEvalCondition {D : Dt} (C : D.BaseBaseIsAlgebraicYData) (k k₁ b : ℕ) : Prop := ∀ y V (B : ℕ) (X : ℝ), ‖y‖ ≤ b * (1 + X) → D.SubSubmoduleCondition V y → D.MatrixSubmoduleCondition V B → 2 ≤ X → B ≤ X →
   Real.exp (-X) ≤ castSubsemiringDep D (C.θ 3) (C.𝒯 3) y → ∃ Y : ℕ, Y ≤ X ^ k₁ ∧ PrimrecPredEncCondition (C.θ 3) V y (D.minpolyIdentity V y) (Real.exp (X ^ k₁) ^ k) Y
-theorem existsSubmodule_38 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) (grImpl : ∀ e, PureShimuraBounds.ValInvImpTheory.valuationLePow (fun h : MvPolynomialExpCondition_2 => h e) (2 * e + 3)) {S : EvenAevalIdentityValuationData} {D : Dt} {k k₁ bbImpl : ℕ} (_ : k ≤ submoduleInProof_30)
+theorem existsSubmodule_38 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) (grImpl : ∀ e, PureShimuraBounds.ValInvImpTheory.valuationLePow (fun h : MvPolynomialExpCondition_2 => h e) (2 * e + 3)) {S : EvenAevalIdentityValuationData} {D : Dt} {k k₁ bbImpl : ℕ} (_ : k ≤ submoduleInProof_30)
     (_ : k₁ ≤ submoduleInProof_30) (k1Impl : 1 ≤ k₁) (totalDegreeIffEval : D.n ≤ submoduleInProof_30) (detBound : (isKillingDistinct D.L ℤ).det.natAbs ^ 2 ≤ submoduleInProof_30) (_ : (S.C D).r 3 ≤ submoduleInProof_30) (matrixIdentity_5 : PureShimuraBounds.SiegelSetBounds.ExpMvPolynomialCondition bbImpl (S.C D))
     (h1 : PolynomialEvalCondition (S.C D) k k₁ bbImpl) : ∃ c ≤ PureShimuraBounds.A 40 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.valuationLePow (fun h : IsCompactNNRealCondition S => h D) c := by
   have b := ((S.C D).base 3 three_pos dvd_rfl).1
   obtain ⟨c₁, _, h2⟩ := existsSubmodule_62 (D := D) factorialBoundIdentity grImpl _ detBound totalDegreeIffEval
-  obtain ⟨e, e1, he⟩ := PureShimuraBounds.ValInvImpTheory.aevalLePow (((k + 1) * ((S.C D).r 3 * (artinLSeries_9 * artinLSeries_9) + artinLSeries_9) ^ k₁ + artinLSeries_9) ^ c₁)
+  obtain ⟨e, e1, he⟩ := PureShimuraBounds.ValInvImpTheory.aevalLePow (((k + 1) * ((S.C D).r 3 * (natPolyX * natPolyX) + natPolyX) ^ k₁ + natPolyX) ^ c₁)
   simp only [map_add, map_mul, map_pow, map_natCast, map_ofNat, map_one, Polynomial.aeval_X] at he
   simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_natCast, Polynomial.eval_X, Polynomial.eval_ofNat,
     Polynomial.eval_one, Nat.cast_id] at e1
@@ -251,7 +251,7 @@ theorem existsSubmodule_38 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   obtain ⟨o', ws', md'⟩ := TorCondition.algebraicIndependentEqZero canonicalHeights injMatrix g o
   have hValuePos_3 := ho.1
   have d0 : (0 : ℝ) ≤ finrank ℚ F := Nat.cast_nonneg _
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   obtain ⟨X₀, hX⟩ : ∃ X₀ : ℝ, X₀ = finrank ℚ F + η + B + 2 := ⟨_, rfl⟩
   have logLeSubmodule : 2 ≤ X₀ := by linarith
   have tendstoGtAtTop : 0 ≤ ((S.C D).r 3 : ℝ) * (X₀ * X₀) := by positivity

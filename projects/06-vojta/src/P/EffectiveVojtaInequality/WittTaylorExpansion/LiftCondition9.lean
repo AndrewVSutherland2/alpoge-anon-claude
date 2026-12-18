@@ -63,33 +63,33 @@ theorem liftCondition_44 : LiftCondition_93 := by
             (fun b => Units.map (wittVectorIdealCarrier p S s n t) (u b))).coeff 0 := by
       rw [mvPolynomialEqFrame, mvPolynomialEqFrame, hv'' _ 0 hn, hv'' _ 0 hn]
     rw [e, mvPolynomialIdentity_83, mvPolynomialIdentity_69, WittVector.mul_coeff_zero, wittVectorIdealCarrier, WittVector.map_coeff]
-  have htow : ev (ResidueGeometry.PrimeFieldClosure p) _ (κ.towerImpl 𝓜 v' (fun b => Units.map (wittVectorIdealCarrier p S s n t) (u b))) R =
-      ev (ResidueGeometry.PrimeFieldClosure p) _ (fun i => wittVectorIdealCarrier p S s n t (κ.towerImpl 𝓜 v u i) *
-        κ.towerImpl 𝓜 (wittVectorEval_2 ρ (fun f => wittVectorIdealCarrier p S s n t (v f)) (idealCarrier p S s n t)) 1 i) R := by
-    have h := evalIdentity_5 (K := ResidueGeometry.PrimeFieldClosure p) (dep := fun _ : TowerConstantsImpl Φ s => n)
+  have htow : ev (ResidueGeometry.PrimeFieldClosure p) _ (κ.evalPoint 𝓜 v' (fun b => Units.map (wittVectorIdealCarrier p S s n t) (u b))) R =
+      ev (ResidueGeometry.PrimeFieldClosure p) _ (fun i => wittVectorIdealCarrier p S s n t (κ.evalPoint 𝓜 v u i) *
+        κ.evalPoint 𝓜 (wittVectorEval_2 ρ (fun f => wittVectorIdealCarrier p S s n t (v f)) (idealCarrier p S s n t)) 1 i) R := by
+    have h := evalIdentity_5 (K := ResidueGeometry.PrimeFieldClosure p) (dep := fun _ : FrameCoordIndex Φ s => n)
       (fun i => wittVectorIdentity_31 𝓜 κ n (fun b => Units.map (wittVectorIdealCarrier p S s n t) (u b))
         (fun g => DepWittVectorTheory.wittVectorIffCoeff.2 (hv'' g)) i)
-    rw [h, mulLePow_14, show κ.towerImpl 𝓜 (fun f => wittVectorIdealCarrier p S s n t (v f)) (fun b => Units.map (wittVectorIdealCarrier p S s n t) (u b))
-      = fun i => wittVectorIdealCarrier p S s n t (κ.towerImpl 𝓜 v u i) from funext (towerIdentity_3 𝓜 κ _ v u)]
+    rw [h, mulLePow_14, show κ.evalPoint 𝓜 (fun f => wittVectorIdealCarrier p S s n t (v f)) (fun b => Units.map (wittVectorIdealCarrier p S s n t) (u b))
+      = fun i => wittVectorIdealCarrier p S s n t (κ.evalPoint 𝓜 v u i) from funext (towerIdentity_3 𝓜 κ _ v u)]
     rfl
   have hIdealSpanIdentity_2 : idealSpan_6 𝓜 t κ v u (towerConstants_4 p 𝓜 κ n l E ρ R) =
       (κ.mvPolynomialInProof_4 𝓜 l E (wittVectorEval_2 ρ (fun f => wittVectorIdealCarrier p S s n t (v f)) (idealCarrier p S s n t)) 1).coeff 0 ^
-          p ^ (n - 1) * ev (ResidueGeometry.PrimeFieldClosure p) _ (fun i => wittVectorIdealCarrier p S s n t (κ.towerImpl 𝓜 v u i) *
-        κ.towerImpl 𝓜 (wittVectorEval_2 ρ (fun f => wittVectorIdealCarrier p S s n t (v f)) (idealCarrier p S s n t)) 1 i) R := by
+          p ^ (n - 1) * ev (ResidueGeometry.PrimeFieldClosure p) _ (fun i => wittVectorIdealCarrier p S s n t (κ.evalPoint 𝓜 v u i) *
+        κ.evalPoint 𝓜 (wittVectorEval_2 ρ (fun f => wittVectorIdealCarrier p S s n t (v f)) (idealCarrier p S s n t)) 1 i) R := by
     have hw : (fun f => WittVector.map (idealSpan_6 (K := ResidueGeometry.PrimeFieldClosure p) (n := n) 𝓜 t κ v u).toRingHom (towerConstants p n ρ f)) =
         wittVectorEval_2 ρ (fun f => wittVectorIdealCarrier p S s n t (v f)) (idealCarrier p S s n t) :=
       funext fun f => wittVectorIdealSpan 𝓜 κ v u ρ f
     have hUnitsGt : (fun b => Units.map (WittVector.map (p := p) (idealSpan_6 (K := ResidueGeometry.PrimeFieldClosure p) (n := n) 𝓜 t κ v u).toRingHom :
-        WittVector p (idealMvPowerSeries (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Φ => n) fun _ : TowerConstantsImpl Φ s => n) fun _ : Fin s => n) →*
+        WittVector p (idealMvPowerSeries (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Φ => n) fun _ : FrameCoordIndex Φ s => n) fun _ : Fin s => n) →*
           WittVector p (IdealCarrier p S s n t))
-        ((1 : Bool → (WittVector p (idealMvPowerSeries (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Φ => n) fun _ : TowerConstantsImpl Φ s => n)
+        ((1 : Bool → (WittVector p (idealMvPowerSeries (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Φ => n) fun _ : FrameCoordIndex Φ s => n)
           fun _ : Fin s => n))ˣ) b)) = 1 := funext fun b => by simp
     have e1 : idealSpan_6 𝓜 t κ v u ((κ.mvPolynomialInProof_4 𝓜 l E (towerConstants p n ρ) 1).coeff 0) =
         (WittVector.map (idealSpan_6 (K := ResidueGeometry.PrimeFieldClosure p) (n := n) 𝓜 t κ v u).toRingHom (κ.mvPolynomialInProof_4 𝓜 l E (towerConstants p n ρ) 1)).coeff 0 :=
       (WittVector.map_coeff _ _ _).symm
     rw [towerConstants_4, map_mul, map_pow, e1, ← mvPolynomialIdentity_69, hw, hUnitsGt, subfieldIdentity]
     congr 1
-    refine DFunLike.congr_fun (evalIdentity_5 (K := ResidueGeometry.PrimeFieldClosure p) (dep := fun _ : TowerConstantsImpl Φ s => n) fun i => ?_) R
+    refine DFunLike.congr_fun (evalIdentity_5 (K := ResidueGeometry.PrimeFieldClosure p) (dep := fun _ : FrameCoordIndex Φ s => n) fun i => ?_) R
     simp only [Pt.map, Pi.mul_apply, map_mul, ← AlgHom.toRingHom_eq_coe]
     rw [wittVectorTruncate, ← towerIdentity_3 𝓜 κ (WittVector.map (p := p)
       (idealSpan_6 (K := ResidueGeometry.PrimeFieldClosure p) (n := n) 𝓜 t κ v u).toRingHom) (towerConstants p n ρ) 1 i, hw, hUnitsGt]
@@ -114,13 +114,13 @@ theorem liftCondition_44 : LiftCondition_93 := by
   have hmkImpl : Ideal.Quotient.mk (idealInProof_13 p S s n t) (ev (ResidueGeometry.PrimeFieldClosure p) _ (Pt.map C T + aevalIdentity p _ S) Q) =
       Ideal.Quotient.mk _ (C ((κ.mvPolynomialInProof_4 𝓜 l E v u).coeff 0 ^ p ^ (n - 1)) *
         MvPolynomial.map (towerConstants_3 (K := ResidueGeometry.PrimeFieldClosure p) 𝓜 n κ v u :
-          (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Φ => n) fun _ : TowerConstantsImpl Φ s => n) →+* S) (towerConstants_4 p 𝓜 κ n l E ρ R)) := by
+          (idealMvPowerSeries (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Φ => n) fun _ : FrameCoordIndex Φ s => n) →+* S) (towerConstants_4 p 𝓜 κ n l E ρ R)) := by
     rw [← hL, hform, hg0, htow, map_mul, idealEqAlgebraMap, map_pow, mul_pow, mul_assoc]
     congr 1
     rw [← hIdealSpanIdentity_2]
     rfl
   have hcoeff : ev (ResidueGeometry.PrimeFieldClosure p) _ T (D p _ J Q) = (κ.mvPolynomialInProof_4 𝓜 l E v u).coeff 0 ^ p ^ (n - 1) *
-      aevalTower (ev (ResidueGeometry.PrimeFieldClosure p) _ v) (fun x => (κ.towerImpl 𝓜 v u x.1.1).coeff x.1.2)
+      aevalTower (ev (ResidueGeometry.PrimeFieldClosure p) _ v) (fun x => (κ.evalPoint 𝓜 v u x.1.1).coeff x.1.2)
         ((towerConstants_4 p 𝓜 κ n l E ρ R).coeff J) := by
     have := coeffIdentity_18 hmkImpl hJImpl
     rw [fieldRangeInProof_3, coeff_C_mul, coeff_map] at this
@@ -135,6 +135,6 @@ theorem liftCondition_44 : LiftCondition_93 := by
     rw [← Nat.mul_assoc, ← pow_mul, ← pow_mul, mul_comm (n * N * t) (p ^ (n - 1)), ← mul_pow, hinv, one_pow]
   rw [hcoeff, hClear_2 S v u, mvPolynomialIdentity_49, WittVector.mul_coeff_zero, hpowImpl]
   linear_combination (-((κ.mvPolynomialInProof_4 𝓜 l E v u).coeff 0 ^ p ^ (n - 1) * aevalTower (ev (ResidueGeometry.PrimeFieldClosure p) _ v)
-    (fun x => (κ.towerImpl 𝓜 v u x.1.1).coeff x.1.2) ((towerConstants_4 p 𝓜 κ n l E ρ R).coeff J))) * hab
+    (fun x => (κ.evalPoint 𝓜 v u x.1.1).coeff x.1.2) ((towerConstants_4 p 𝓜 κ n l E ρ R).coeff J))) * hab
 
 end Arithmetic.V.EffectiveForm.ModelProximityRelations

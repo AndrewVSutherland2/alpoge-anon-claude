@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
 
 @[expose] public section
 
@@ -20,13 +20,13 @@ theorem expIntegral_2 (τ : Fin 3 → ℕ) :
   refine sum_congr rfl fun w _ => ?_
   split_ifs <;> rfl
 
-theorem cutAndInteriorCoordinates_3 [DecidableEq Q] (h : L 0 + L 1 + L 2 = cutAndInteriorCoordinates Q) :
-    cutAndInteriorCoordinates (Fin k → Q) = ∑ w : Fin k → Fin 3, matrixNeNatAbs L w := by
+theorem cutAndInteriorCoordinates_3 [DecidableEq Q] (h : L 0 + L 1 + L 2 = cellIndicator Q) :
+    cellIndicator (Fin k → Q) = ∑ w : Fin k → Fin 3, matrixNeNatAbs L w := by
   funext z
-  have hsum : ∀ y, ∑ c, L c y = cutAndInteriorCoordinates Q y := fun y => by rw [Fin.sum_univ_three, ← h]; rfl
+  have hsum : ∀ y, ∑ c, L c y = cellIndicator Q y := fun y => by rw [Fin.sum_univ_three, ← h]; rfl
   simp only [Finset.sum_apply, matrixNeNatAbs]
   rw [← Fintype.prod_sum fun (i : Fin k) c => L c fun l => z l i]
-  simp only [hsum, cutAndInteriorCoordinates, Fintype.prod_boole]
+  simp only [hsum, cellIndicator, Fintype.prod_boole]
   congr 1
   exact propext ⟨fun H i d => congrFun (H d) i, fun H d => funext fun i => H i d⟩
 

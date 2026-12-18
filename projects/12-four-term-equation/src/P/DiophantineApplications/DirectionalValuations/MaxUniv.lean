@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace equivSwap
@@ -936,7 +936,7 @@ theorem valGtSubringIdentity : AlgImpl → EquivPermCondition_2 → Val fun D u 
     rw [h]
     exact mul_le_mul_left (hep 1 3) _
   have hscImpl : smallerPairValuationRatio w u * maxCoordinateValuation w u = min (w (u 0)) (w (u 3)) := by
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     rw [hw1, hw2Impl, max_self, max_self]
     exact div_mul_cancel₀ _ inlInr
   have hScNeZero : smallerPairValuationRatio w u ≠ 0 := by
@@ -1119,7 +1119,7 @@ theorem subringIdentityBound_9 {K F : Type} [Field K] [Field F] [Algebra K F]
     (hc : c ≠ 0) (hz : z ≠ 0) (hDrestrict : D c = 0) (hwc : w c = 1) (hδ : w (δ c) ≤ w 2) :
     w (jjImpl D δ c z) ≤ w (subringIdentity D z) := by
   have e : jjImpl D δ c z = δ c / (2 * c) * subringIdentity D z := by
-    unfold jjImpl Arithmetic.FourTermSeventhPowers.symbol subringIdentity
+    unfold jjImpl Arithmetic.ValuationComplexes.symbol subringIdentity
     rw [hDrestrict]
     field_simp
     ring
@@ -1135,7 +1135,7 @@ theorem mulLeSubringIdentity_6 {K F : Type} [Field K] [Field F] [Algebra K F]
     w (jjImpl D δ (x * y) z - jjImpl D δ x z - jjImpl D δ y z) ≤ w (subringIdentity D z) := by
   have e : jjImpl D δ (x * y) z - jjImpl D δ x z - jjImpl D δ y z =
       (δ (x * y) - x * δ y - y * δ x) / (2 * (x * y)) * subringIdentity D z := by
-    unfold jjImpl Arithmetic.FourTermSeventhPowers.symbol subringIdentity
+    unfold jjImpl Arithmetic.ValuationComplexes.symbol subringIdentity
     rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
     field_simp
     ring
@@ -1150,13 +1150,13 @@ theorem mulLeSubringIdentity_6 {K F : Type} [Field K] [Field F] [Algebra K F]
 
 theorem unfoldArithmeticEq_11 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (δ : F → F) (x y : F) : jjImpl D δ x y = -jjImpl D δ y x := by
-  unfold jjImpl Arithmetic.FourTermSeventhPowers.symbol
+  unfold jjImpl Arithmetic.ValuationComplexes.symbol
   rw [mul_comm y x]
   ring
 
 theorem valueEqZero_1356 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (δ : F → F) (x : F) : jjImpl D δ x x = 0 := by
-  unfold jjImpl Arithmetic.FourTermSeventhPowers.symbol
+  unfold jjImpl Arithmetic.ValuationComplexes.symbol
   simp
 
 theorem subringIdentityIdentity_103 {K F : Type} [Field K] [Field F] [Algebra K F]
@@ -1378,19 +1378,19 @@ theorem algVal : AlgImpl → EquivPermCondition_2 → Val fun D u w δ q => ∀ 
   have hbe := maxLeAdd_13 w (toFunInvFun i u) hsvImpl.eq (by rw [hv0Impl, hEquivIdentity_9, h0])
     (fun hb => hnn i ⟨hi.trans_eq hEquivIdentity_6.symm, hb⟩)
   have hsne : smallerPairValuationRatio w (toFunInvFun i u) ≠ 0 := by
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     refine div_ne_zero (ne_of_gt (lt_min ?_ ?_)) ?_
     · exact lt_max_of_lt_left (zero_lt_iff.2 ((Valuation.ne_zero_iff w).2 (hsvImpl.ne 0)))
     · exact lt_max_of_lt_left (zero_lt_iff.2 ((Valuation.ne_zero_iff w).2 (hsvImpl.ne 2)))
     · rw [hEquivIdentity_9, ← h0]
       exact (Valuation.ne_zero_iff w).2 h00Impl
   have hsbImpl : smallerPairValuationRatio w (toFunInvFun i u) ≤ w (toFunInvFun i u 0 + toFunInvFun i u 1) / maxCoordinateValuation w (toFunInvFun i u) := by
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     exact div_le_div_of_nonneg_right ((min_le_right _ _).trans hbe) zero_le
   have hcs : ∀ c : Fin 4, w (u c) ≤ max (w (toFunInvFun i u 2)) (w (toFunInvFun i u 3)) →
       w (u c / u 0) ≤ smallerPairValuationRatio w (toFunInvFun i u) := by
     intro c hc
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     rw [map_div₀, h0, ← hEquivIdentity_9]
     refine div_le_div_of_nonneg_right (le_min ?_ hc) zero_le
     rw [hv0Impl]
@@ -2115,7 +2115,7 @@ theorem equivBound_7 {K F : Type} [Field K] [Field F] [Algebra K F]
       · rw [max_eq_right h]
         exact le_antisymm (hle'.trans (max_eq_right h).le) h31
   have hMaxIdentity_32 : smallerPairValuationRatio w u = max (w (u 0)) (w (u 1)) / maxCoordinateValuation w u := by
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     rw [h2, h3, max_self, min_eq_left hmxImpl]
   have hscImpl : w (u 0 + u 1) / maxCoordinateValuation w u = smallerPairValuationRatio w u := by rw [hMaxIdentity_32, hbe]
   have hScNeZero : smallerPairValuationRatio w u ≠ 0 := by
@@ -2204,7 +2204,7 @@ theorem equivBound_3 {K F : Type} [Field K] [Field F] [Algebra K F]
   have hsum : w (toFunInvFun 2 u 0 + toFunInvFun 2 u 1) = maxCoordinateValuation w u := by
     rw [hv0Impl, hv1, Valuation.map_add_eq_of_lt_right w (h3 ▸ h0), h3]
   have hscv : smallerPairValuationRatio w (toFunInvFun 2 u) = 1 := by
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     rw [hEquivIdentity_9, hv0Impl, hv1, hv2Impl, hOneIdentity_14, h3, h2, max_eq_right h0.le, max_eq_left (unfoldLeSupLe w u 1),
       min_self, div_self hN]
   have hscImpl : w (toFunInvFun 2 u 0 + toFunInvFun 2 u 1) / maxCoordinateValuation w (toFunInvFun 2 u) = smallerPairValuationRatio w (toFunInvFun 2 u) := by
@@ -2269,7 +2269,7 @@ theorem equivBound_5 {K F : Type} [Field K] [Field F] [Algebra K F]
   have hsum : w (toFunInvFun 1 u 0 + toFunInvFun 1 u 1) = maxCoordinateValuation w u := by
     rw [hv0Impl, hv1, Valuation.map_add_eq_of_lt_right w (h2 ▸ h0), h2]
   have hscv : smallerPairValuationRatio w (toFunInvFun 1 u) = 1 := by
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     rw [hEquivIdentity_9, hv0Impl, hv1, hv2Impl, hOneIdentity_14, h3, h2, hb, max_eq_right h0.le, max_self, min_self,
       div_self hN]
   have hscImpl : w (toFunInvFun 1 u 0 + toFunInvFun 1 u 1) / maxCoordinateValuation w (toFunInvFun 1 u) = smallerPairValuationRatio w (toFunInvFun 1 u) := by
@@ -3119,16 +3119,16 @@ theorem powLeOne_22 {F : Type} [Field F] (w : Valuation F Γ) (q : F → F) (g :
   exact hb g
 
 theorem sqrtLeMax_2 {F : Type} [Field F] (w : Valuation F Γ)
-    (b sqrtInProof rangeLeStar j realInProof_82 AlgebraicNumbersImpl P A : F) (M : Γ) (hb : w b ≤ 1) (h1b : w (1 + b) = 1)
+    (b sqrtInProof rangeLeStar j realInProof_82 argumentInProof_130 P A : F) (M : Γ) (hb : w b ≤ 1) (h1b : w (1 + b) = 1)
     (hU : w (b * sqrtInProof) ≤ M) (hobImpl : w (b * rangeLeStar) ≤ M) (hj : w (b * j) ≤ M)
-    (mvPowerSeriesPderiv_2 : w realInProof_82 ≤ 1) (hQb : w AlgebraicNumbersImpl ≤ 1) (hP : b * (sqrtInProof - rangeLeStar) = -P) (hA : w (P * sqrtInProof) = w A) :
+    (mvPowerSeriesPderiv_2 : w realInProof_82 ≤ 1) (hQb : w argumentInProof_130 ≤ 1) (hP : b * (sqrtInProof - rangeLeStar) = -P) (hA : w (P * sqrtInProof) = w A) :
     w (-2 * (b * (1 + 2 * b + 3 * b ^ 2 + b ^ 3) * sqrtInProof * (sqrtInProof - rangeLeStar) +
-      b ^ 2 * (1 + b) ^ 2 * rangeLeStar ^ 2 + b ^ 3 * (j ^ 2 + realInProof_82 * rangeLeStar ^ 2 + AlgebraicNumbersImpl * sqrtInProof ^ 2 + sqrtInProof * rangeLeStar)) /
+      b ^ 2 * (1 + b) ^ 2 * rangeLeStar ^ 2 + b ^ 3 * (j ^ 2 + realInProof_82 * rangeLeStar ^ 2 + argumentInProof_130 * sqrtInProof ^ 2 + sqrtInProof * rangeLeStar)) /
       (1 + b) ^ 2) ≤ w 2 * max (w A) (M ^ 2) := by
   have e : b * (1 + 2 * b + 3 * b ^ 2 + b ^ 3) * sqrtInProof * (sqrtInProof - rangeLeStar) +
-      b ^ 2 * (1 + b) ^ 2 * rangeLeStar ^ 2 + b ^ 3 * (j ^ 2 + realInProof_82 * rangeLeStar ^ 2 + AlgebraicNumbersImpl * sqrtInProof ^ 2 + sqrtInProof * rangeLeStar) =
+      b ^ 2 * (1 + b) ^ 2 * rangeLeStar ^ 2 + b ^ 3 * (j ^ 2 + realInProof_82 * rangeLeStar ^ 2 + argumentInProof_130 * sqrtInProof ^ 2 + sqrtInProof * rangeLeStar) =
       -((1 + 2 * b + 3 * b ^ 2 + b ^ 3) * (P * sqrtInProof)) + ((1 + b) ^ 2 * (b * rangeLeStar) ^ 2 +
-        (b * (b * j) ^ 2 + b * realInProof_82 * (b * rangeLeStar) ^ 2 + b * AlgebraicNumbersImpl * (b * sqrtInProof) ^ 2 +
+        (b * (b * j) ^ 2 + b * realInProof_82 * (b * rangeLeStar) ^ 2 + b * argumentInProof_130 * (b * sqrtInProof) ^ 2 +
           b * (b * sqrtInProof) * (b * rangeLeStar))) := by
     linear_combination ((1 + 2 * b + 3 * b ^ 2 + b ^ 3) * sqrtInProof) * hP
   have hM2 : ∀ x y : F, w x ≤ M → w y ≤ M → w (x * y) ≤ M ^ 2 := fun x y hx hy => by
@@ -3142,7 +3142,7 @@ theorem sqrtLeMax_2 {F : Type} [Field F] (w : Valuation F Γ)
     rw [map_mul]; refine (mul_le_mul' hQ (hsq c hc)).trans ?_
     rw [one_mul]
   have hX : w (b * (1 + 2 * b + 3 * b ^ 2 + b ^ 3) * sqrtInProof * (sqrtInProof - rangeLeStar) +
-      b ^ 2 * (1 + b) ^ 2 * rangeLeStar ^ 2 + b ^ 3 * (j ^ 2 + realInProof_82 * rangeLeStar ^ 2 + AlgebraicNumbersImpl * sqrtInProof ^ 2 + sqrtInProof * rangeLeStar)) ≤
+      b ^ 2 * (1 + b) ^ 2 * rangeLeStar ^ 2 + b ^ 3 * (j ^ 2 + realInProof_82 * rangeLeStar ^ 2 + argumentInProof_130 * sqrtInProof ^ 2 + sqrtInProof * rangeLeStar)) ≤
       max (w A) (M ^ 2) := by
     rw [e]
     refine w.map_add_le ?_ ?_
@@ -3156,7 +3156,7 @@ theorem sqrtLeMax_2 {F : Type} [Field F] (w : Valuation F Γ)
       · refine w.map_add_le (w.map_add_le (w.map_add_le ?_ ?_) ?_) ?_
         · exact hbMImpl _ (hsq _ hj)
         · exact hQdisj realInProof_82 _ mvPowerSeriesPderiv_2 hobImpl
-        · exact hQdisj AlgebraicNumbersImpl _ hQb hU
+        · exact hQdisj argumentInProof_130 _ hQb hU
         · rw [mul_assoc]; exact hbMImpl _ (hM2 _ _ hU hobImpl)
   rw [map_div₀, map_pow, h1b, one_pow, div_one, map_mul, Valuation.map_neg]
   exact mul_le_mul' le_rfl hX
@@ -3253,7 +3253,7 @@ theorem valGtSubringIdentity_7 : Val fun D u w δ _ => CondSuccCondition D w u �
   have hValuationSubringEqMul_2 : w (u 2 / u 3) = 1 := by rw [map_div₀, h23, div_self (hNeInProof 3)]
   have hnA : maxCoordinateValuation w u = max (w (u 1)) (w (u 3)) := by
     apply le_antisymm
-    · unfold Arithmetic.FourTermSeventhPowers.maxCoordinateValuation
+    · unfold Arithmetic.ValuationComplexes.maxCoordinateValuation
       refine Finset.sup_le fun i _ => ?_
       fin_cases i <;> simp [h01Impl, h23]
     · exact max_le (unfoldLeSupLe w u 1) (unfoldLeSupLe w u 3)
@@ -3290,7 +3290,7 @@ theorem valGtSubringIdentity_7 : Val fun D u w δ _ => CondSuccCondition D w u �
       _ ≤ maxWronskianRatio D w u * pairedWronskianRatio D w u := mul_le_mul' (hep 1 3) (le_max_left _ _)
   · have hk : maxCoordinateValuation w u = w (u 1) := by rw [hnA, max_eq_left hga.le]
     have hscImpl : smallerPairValuationRatio w u = w (u 3 / u 1) := by
-      unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+      unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
       rw [h01Impl, h23, max_self, max_self, min_eq_right hga.le, hk, map_div₀]
     have hidImpl := subringIdentityIdentity_116 D u            hu
     rcases le_or_gt (w (u 0 * subringIdentity D (u 0 / u 1))) (w (u 2 * subringIdentity D (u 2 / u 3))) with hle | hlt
@@ -3436,15 +3436,15 @@ theorem valGtSubringIdentity_6 : Val fun D u w δ _ => CondSuccCondition D w u �
   have epsInProof_12 : w (u 2) = w (u 3) := by
     have : u 2 = (u 2 + u 3) - u 3 := by ring
     rw [this, Valuation.map_sub_eq_of_lt_right w (by rw [hs2Impl, Valuation.map_neg]; exact hAddNeZero_2)]
-  have hnA : Arithmetic.FourTermSeventhPowers.maxCoordinateValuation w u = max (w (u 1)) (w (u 3)) := by
-    unfold Arithmetic.FourTermSeventhPowers.maxCoordinateValuation
+  have hnA : Arithmetic.ValuationComplexes.maxCoordinateValuation w u = max (w (u 1)) (w (u 3)) := by
+    unfold Arithmetic.ValuationComplexes.maxCoordinateValuation
     apply le_antisymm
     · refine Finset.sup_le fun i _ => ?_
       fin_cases i <;> simp [hPermIdentity, epsInProof_12]
     · exact max_le (Finset.le_sup (f := fun i => w (u i)) (Finset.mem_univ 1))
         (Finset.le_sup (f := fun i => w (u i)) (Finset.mem_univ 3))
-  have hscImpl : Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio w u = min (w (u 1)) (w (u 3)) / Arithmetic.FourTermSeventhPowers.maxCoordinateValuation w u := by
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+  have hscImpl : Arithmetic.ValuationComplexes.smallerPairValuationRatio w u = min (w (u 1)) (w (u 3)) / Arithmetic.ValuationComplexes.maxCoordinateValuation w u := by
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     rw [hPermIdentity, epsInProof_12, max_self, max_self]
   have hep : Arithmetic.LevelSeven.pp D w u 1 3 ≤ Arithmetic.LevelSeven.maxWronskianRatio D w u :=
     Finset.le_sup (f := fun c : Fin 4 × Fin 4 => Arithmetic.LevelSeven.pp D w u c.1 c.2)
@@ -3705,12 +3705,12 @@ theorem subringIdentityIdentity_223 {K F : Type} [Field K] [Field F] [Algebra K 
 
 theorem unfoldArithmeticEq_4 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (δ : F → F) (g h : F) : jjImpl D δ h g = -jjImpl D δ g h := by
-  unfold Arithmetic.LevelSeven.jjImpl Arithmetic.FourTermSeventhPowers.symbol
+  unfold Arithmetic.LevelSeven.jjImpl Arithmetic.ValuationComplexes.symbol
   ring
 
 theorem valueEqZero_1035 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (δ : F → F) (g : F) : jjImpl D δ g g = 0 := by
-  unfold Arithmetic.LevelSeven.jjImpl Arithmetic.FourTermSeventhPowers.symbol
+  unfold Arithmetic.LevelSeven.jjImpl Arithmetic.ValuationComplexes.symbol
   simp
 
 theorem unfoldArithmeticEq_13 {K F : Type} [Field K] [Field F] [Algebra K F]
@@ -3730,7 +3730,7 @@ theorem subringIdentityBound_33 {K F : Type} [Field K] [Field F] [Algebra K F]
     (hc : D c = 0) (hwc : w c = 1) (hδ : w (δ c) ≤ w 2) :
     w (jjImpl D δ c h) ≤ w (subringIdentity D h) := by
   have e : jjImpl D δ c h = δ c * subringIdentity D h / c / 2 := by
-    unfold Arithmetic.LevelSeven.jjImpl Arithmetic.FourTermSeventhPowers.symbol Arithmetic.LevelSeven.subringIdentity
+    unfold Arithmetic.LevelSeven.jjImpl Arithmetic.ValuationComplexes.symbol Arithmetic.LevelSeven.subringIdentity
     simp only [hc, mul_zero, sub_zero]
     ring
   rw [e, map_div₀, map_div₀, map_mul, hwc]
@@ -3742,7 +3742,7 @@ theorem mulLeSubringIdentity_4 {K F : Type} [Field K] [Field F] [Algebra K F]
     w (jjImpl D δ (g * g') h - jjImpl D δ g h - jjImpl D δ g' h) ≤ w (subringIdentity D h) := by
   have e : jjImpl D δ (g * g') h - jjImpl D δ g h - jjImpl D δ g' h =
       (δ (g * g') - g * δ g' - g' * δ g) * subringIdentity D h / (g * g') / 2 := by
-    unfold Arithmetic.LevelSeven.jjImpl Arithmetic.FourTermSeventhPowers.symbol Arithmetic.LevelSeven.subringIdentity
+    unfold Arithmetic.LevelSeven.jjImpl Arithmetic.ValuationComplexes.symbol Arithmetic.LevelSeven.subringIdentity
     rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
     field_simp
     ring
@@ -4331,7 +4331,7 @@ theorem subringIdentityIdentity_162 : ModelCondition → Val fun {_ F} _ _ _ D _
     mul_le_mul_right (powBoundInProof_1255 (max_le ha hb)) _
   have hfg := powBoundInProof_1574 D w δ q hfr g k B hg hk hOrderEqBy subringIdentity_58 hok
   refine ⟨?_, hfg, ?_, ?_⟩
-  · unfold Arithmetic.LevelSeven.natDegreeIdentity Arithmetic.LevelSeven.jjImpl Arithmetic.FourTermSeventhPowers.symbol
+  · unfold Arithmetic.LevelSeven.natDegreeIdentity Arithmetic.LevelSeven.jjImpl Arithmetic.ValuationComplexes.symbol
     ring
   · have e1 := (primeFactorsInProof_7 g k g⁻¹ hg hk (inv_ne_zero hg)).1
     rw [mul_inv_cancel₀ hg] at e1
@@ -4609,7 +4609,7 @@ theorem subringIdentityBound_21 : ModelCondition → Val fun {_ F} _ _ _ D _ w �
 theorem unfoldArithmeticEq_14 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (δ q : F → F) (g k : F) :
     natDegreeIdentity D δ q g k = natDegreeIdentity D δ q k g := by
-  unfold Arithmetic.LevelSeven.natDegreeIdentity Arithmetic.LevelSeven.jjImpl Arithmetic.FourTermSeventhPowers.symbol
+  unfold Arithmetic.LevelSeven.natDegreeIdentity Arithmetic.LevelSeven.jjImpl Arithmetic.ValuationComplexes.symbol
   ring
 
 theorem subringIdentityIdentity_73 {K F : Type} [Field K] [Field F] [Algebra K F]
@@ -4645,7 +4645,7 @@ theorem negOneMulValuationLe {K F : Type} [Field K] [Field F] [Algebra K F]
     rw [Valuation.map_neg]
     exact h1.trans hok
   · have e : jjImpl D δ k g = -jjImpl D δ g k := by
-      unfold Arithmetic.LevelSeven.jjImpl Arithmetic.FourTermSeventhPowers.symbol
+      unfold Arithmetic.LevelSeven.jjImpl Arithmetic.ValuationComplexes.symbol
       ring
     rw [e, Valuation.map_neg]
     exact hj
@@ -4736,7 +4736,7 @@ theorem equivBound_6 : ModelCondition → Val fun D u w δ q => ∀ B : Γ, (∀
 
 theorem unfoldArithmeticEq_10 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (δ : F → F) (g h : F) : jjImpl D δ g h = -jjImpl D δ h g := by
-  unfold Arithmetic.LevelSeven.jjImpl Arithmetic.FourTermSeventhPowers.symbol
+  unfold Arithmetic.LevelSeven.jjImpl Arithmetic.ValuationComplexes.symbol
   ring
 
 theorem unfoldArithmeticEq_5 {K F : Type} [Field K] [Field F] [Algebra K F]
@@ -6040,7 +6040,7 @@ theorem maxLeMul_5 {K F : Type} [Field K] [Field F] [Algebra K F]
   have hM : M ≤ N := max_le (unfoldLeSupLe w v 2) (unfoldLeSupLe w v 3)
   have hmax : max (w (v 0)) (w (v 1)) = N := by rw [h0]; exact max_eq_left (unfoldLeSupLe w v 1)
   have hscImpl : smallerPairValuationRatio w v = M / N := by
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     rw [hmax, min_eq_right hM]
   have hMulEqDivMulCancel_3 : smallerPairValuationRatio w v * N = M := by rw [hscImpl]; exact div_mul_cancel₀ M inlInr
   have e : v 0 + v 1 = -(v 2 + v 3) := by linear_combination hsum
@@ -7476,12 +7476,12 @@ theorem subringIdentityLeEquiv : Val fun D u w δ q => w (u 2) = maxCoordinateVa
         rw [mul_pow (w 2) W 7, mul_left_comm _ (w 2 ^ 7),
           mul_pow (w 2 ^ 7), ← pow_mul]
 
-theorem maxBound_177 (X Y Ox maxBoundMaxNonnegative_2 maxBoundMaxNonnegative_3 J maxBoundMaxNonnegative maxWronskianRatio nn s maxNonnegative : Γ) (hX : X ≤ 1) (hYLeS : Y ≤ s)
-    (hXs : X ≤ s) (h13 : Y * maxBoundMaxNonnegative_2 ^ 7 ≤ maxWronskianRatio) (hAddNeZero_2 : X * Ox ^ 7 ≤ maxWronskianRatio)
+theorem maxBound_177 (X Y Ox maxBoundMaxNonnegative_2 maxBoundMaxNonnegative_3 J maxBoundMaxNonnegative epImpl nn s maxNonnegative : Γ) (hX : X ≤ 1) (hYLeS : Y ≤ s)
+    (hXs : X ≤ s) (h13 : Y * maxBoundMaxNonnegative_2 ^ 7 ≤ epImpl) (hAddNeZero_2 : X * Ox ^ 7 ≤ epImpl)
     (h01Impl : X * Y * maxBoundMaxNonnegative_3 ^ 7 ≤ nn)
     (hjs : X * Y * J ^ 7 ≤ maxNonnegative) (hJImpl : maxBoundMaxNonnegative ≤ max J (max Ox maxBoundMaxNonnegative_2)) :
     X * Y ^ 2 * max (maxBoundMaxNonnegative_2 * maxBoundMaxNonnegative_3) (X * max maxBoundMaxNonnegative (max Ox maxBoundMaxNonnegative_2) ^ 2) ^ 7 ≤
-      max (maxWronskianRatio * nn) (max ((s * maxWronskianRatio) ^ 2) (maxNonnegative ^ 2)) := by
+      max (epImpl * nn) (max ((s * epImpl) ^ 2) (maxNonnegative ^ 2)) := by
   have hM : max maxBoundMaxNonnegative (max Ox maxBoundMaxNonnegative_2) ≤ max J (max Ox maxBoundMaxNonnegative_2) := max_le hJImpl (le_max_right _ _)
   rcases le_total (maxBoundMaxNonnegative_2 * maxBoundMaxNonnegative_3) (X * max maxBoundMaxNonnegative (max Ox maxBoundMaxNonnegative_2) ^ 2) with h | h
   · rw [max_eq_right h]
@@ -7492,23 +7492,23 @@ theorem maxBound_177 (X Y Ox maxBoundMaxNonnegative_2 maxBoundMaxNonnegative_3 J
             simp only [pow_succ, pow_zero, one_mul]; ac_rfl
         _ ≤ maxNonnegative ^ 2 * 1 := mul_le_mul' (pow_le_pow_left' hjs 2) (pow_le_one' hX 6)
         _ ≤ _ := by rw [mul_one]; exact le_max_of_le_right (le_max_right _ _)
-    · have hs2Impl : maxWronskianRatio ^ 2 * (1 * s ^ 2) ≤ max (maxWronskianRatio * nn) (max ((s * maxWronskianRatio) ^ 2) (maxNonnegative ^ 2)) := by
+    · have hs2Impl : epImpl ^ 2 * (1 * s ^ 2) ≤ max (epImpl * nn) (max ((s * epImpl) ^ 2) (maxNonnegative ^ 2)) := by
         rw [one_mul, mul_pow, mul_comm]; exact le_max_of_le_right (le_max_left _ _)
       rcases max_choice Ox maxBoundMaxNonnegative_2 with e' | e' <;> rw [e']
       · calc X * Y ^ 2 * (X * Ox ^ 2) ^ 7 = (X * Ox ^ 7) ^ 2 * (X ^ 6 * Y ^ 2) := by
               simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-          _ ≤ maxWronskianRatio ^ 2 * (1 * s ^ 2) := mul_le_mul' (pow_le_pow_left' hAddNeZero_2 2)
+          _ ≤ epImpl ^ 2 * (1 * s ^ 2) := mul_le_mul' (pow_le_pow_left' hAddNeZero_2 2)
               (mul_le_mul' (pow_le_one' hX 6) (pow_le_pow_left' hYLeS 2))
           _ ≤ _ := hs2Impl
       · calc X * Y ^ 2 * (X * maxBoundMaxNonnegative_2 ^ 2) ^ 7 = (Y * maxBoundMaxNonnegative_2 ^ 7) ^ 2 * (X ^ 6 * X ^ 2) := by
               simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-          _ ≤ maxWronskianRatio ^ 2 * (1 * s ^ 2) := mul_le_mul' (pow_le_pow_left' h13 2)
+          _ ≤ epImpl ^ 2 * (1 * s ^ 2) := mul_le_mul' (pow_le_pow_left' h13 2)
               (mul_le_mul' (pow_le_one' hX 6) (pow_le_pow_left' hXs 2))
           _ ≤ _ := hs2Impl
   · rw [max_eq_left h]
     calc X * Y ^ 2 * (maxBoundMaxNonnegative_2 * maxBoundMaxNonnegative_3) ^ 7 = (Y * maxBoundMaxNonnegative_2 ^ 7) * (X * Y * maxBoundMaxNonnegative_3 ^ 7) := by
           simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-      _ ≤ maxWronskianRatio * nn := mul_le_mul' h13 h01Impl
+      _ ≤ epImpl * nn := mul_le_mul' h13 h01Impl
       _ ≤ _ := le_max_left _ _
 
 theorem maxIdentity_82 : Val fun D u w δ _ => pairedWronskianRatio D w u < maxWronskianRatio D w u → ¬ CondSuccCondition D w u →
@@ -7559,7 +7559,7 @@ theorem maxIdentity_82 : Val fun D u w δ _ => pairedWronskianRatio D w u < maxW
   have hs : w (u 0 + u 1) / maxCoordinateValuation w u = w (u 0 / u 3 + u 1 / u 3) := by
     rw [← add_div, map_div₀, h3Impl]
   have hscImpl : smallerPairValuationRatio w u = w (u 0 / u 3 + u 1 / u 3) := by
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     rw [h2', h3Impl, max_self, min_eq_left (max_lt h0 h1).le, hb, map_div₀, map_div₀, h3Impl]
     rcases le_total (w (u 0)) (w (u 1)) with h | h
     · rw [max_eq_right h, max_eq_right (by
@@ -7584,18 +7584,18 @@ theorem maxIdentity_82 : Val fun D u w δ _ => pairedWronskianRatio D w u < maxW
     unfold Arithmetic.LevelSeven.maxNonnegative
     rw [if_neg hN, if_neg (ne_of_lt h0)]
     unfold Arithmetic.LevelSeven.matrixIdentityEqToP
-    have hac : Arithmetic.FourTermSeventhPowers.existsFrameFlat u =
+    have hac : Arithmetic.ValuationComplexes.existsFrameFlat u =
         u ∘ ⇑(Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) := by
       funext i
       fin_cases i <;> rfl
-    have hnA : maxCoordinateValuation w (Arithmetic.FourTermSeventhPowers.existsFrameFlat u) = maxCoordinateValuation w u := by rw [hac, leAntisymmUnfoldEq_2]
-    have hprodImpl : (∏ i, Arithmetic.FourTermSeventhPowers.existsFrameFlat u i) = u 0 * u 1 * u 2 * u 3 := by
+    have hnA : maxCoordinateValuation w (Arithmetic.ValuationComplexes.existsFrameFlat u) = maxCoordinateValuation w u := by rw [hac, leAntisymmUnfoldEq_2]
+    have hprodImpl : (∏ i, Arithmetic.ValuationComplexes.existsFrameFlat u i) = u 0 * u 1 * u 2 * u 3 := by
       rw [Fin.prod_univ_four]
       show u 2 * u 3 * u 0 * u 1 = _
       ring
-    have a1 : Arithmetic.FourTermSeventhPowers.existsFrameFlat u 1 = u 3 := rfl
-    have a2 : Arithmetic.FourTermSeventhPowers.existsFrameFlat u 2 = u 0 := rfl
-    have a3 : Arithmetic.FourTermSeventhPowers.existsFrameFlat u 3 = u 1 := rfl
+    have a1 : Arithmetic.ValuationComplexes.existsFrameFlat u 1 = u 3 := rfl
+    have a2 : Arithmetic.ValuationComplexes.existsFrameFlat u 2 = u 0 := rfl
+    have a3 : Arithmetic.ValuationComplexes.existsFrameFlat u 3 = u 1 := rfl
     have hPowEqZpowNeg : u 3 / u 1 = 1 / (u 1 / u 3) := by field_simp
     have hPermIdentity : u 0 / u 1 = u 0 / u 3 / (u 1 / u 3) := by field_simp
     have key : ∀ j : F, u 0 * u 1 * u 2 * u 3 * j ^ 7 / u 3 ^ 4 =

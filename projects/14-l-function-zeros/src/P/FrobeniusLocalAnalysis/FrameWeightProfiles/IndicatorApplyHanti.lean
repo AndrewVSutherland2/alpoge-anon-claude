@@ -217,7 +217,7 @@ theorem idealInclusionBound_8 (E : LocalResolutionData L) {σ : (L ≃ₐ[ℚ] L
 end NLeMToNNRealZeroTheory
 
 open NLeMToNNRealZeroTheory in
-theorem localResolutionDataSubring_4 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataSubring_4 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (f : ι → MvPolynomialSubringCondition L) (n m F : ℕ) (Λ : ℝ), E.NLeMDepthLeDisjointNLeMData f n m F Λ →
       MeasurableBddAboveCarrier.subringInProof_3 E.g m (E.coneAckMembershipNe (E.logToNNReal (E.localStarCondition (artinLSeriesLocalResolutionData_3 f)) F)) ∧
         E.NeZeroSubmoduleCondition m F (E.Z ^ k)⁻¹ (E.coneAckMembershipNe (E.logToNNReal (E.localStarCondition (artinLSeriesLocalResolutionData_3 f)) F)) := by

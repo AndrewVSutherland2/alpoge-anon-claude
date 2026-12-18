@@ -110,7 +110,7 @@ theorem valuationIdentityIdentity_33 (t : Matrix ι' ι O) (X : (strictIso_2 B).
 theorem valuationIdentityIdentity_42 (t : Matrix ι' ι O) (X : (strictIso_2 B).Sub ι') :
     valuationIdentity_6 B (X.comap t) = B.isRelPrimeBind t (valuationIdentity_6 B X) ⊓ B.T.o.pow ι := by
   obtain ⟨Y, hY⟩ := (MapRelIffMapInfTheory.up ι').surjective (CompleteMeasuredSubmoduleSystem.lift X)
-  rw [valuationIdentityEqIso, valuationIdentityEqIso, CompleteMeasuredSubmoduleSystem.liftIdentity_6, ← hY, ← MapRelIffMapInfTheory.comapSubmoduleIdentity_17, ← MapRelIffMapInfTheory.powLeAdd_3,
+  rw [valuationIdentityEqIso, valuationIdentityEqIso, CompleteMeasuredSubmoduleSystem.liftIdentity_6, ← hY, ← MapRelIffMapInfTheory.comapIdentity_17, ← MapRelIffMapInfTheory.powLeAdd_3,
     ← OrderIso.map_inf, OrderIso.symm_apply_apply, OrderIso.symm_apply_apply, OrderIso.map_inf, isoIdentity,
     OrderIso.apply_symm_apply]
   simp only [PairCondition.isRelPrimeBind, OrderIso.symm_apply_apply]

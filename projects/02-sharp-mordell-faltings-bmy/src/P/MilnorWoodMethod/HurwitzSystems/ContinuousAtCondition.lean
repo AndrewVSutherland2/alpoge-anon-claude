@@ -50,14 +50,14 @@ def ArithmeticGeneratorsCondition_33 : Prop := ∀ k d n : ℕ, 0 < k → k ≤ 
 
 open Classical in
 def ContinuousAllCondition : Prop := ∀ (k d n : ℕ) (Q : AllAllEqColData k d n), Continuous Q.all ∧ ∀ u, UnivCondition_3 (Q.ε' u) ∧
-  (∀ v, ¬ClosedImpl (Q.ε u.aevalEqAlgebraMap) .univ v ∧ ¬ClosedImpl (Q.ε' u) .univ v) ∧ ∀ a b h v, IntegralIdentityLogCondition u.1.1 a b h → Q.S.M u.1.1 a b h v =
+  (∀ v, ¬HasTrivialCocyclePower (Q.ε u.aevalEqAlgebraMap) .univ v ∧ ¬HasTrivialCocyclePower (Q.ε' u) .univ v) ∧ ∀ a b h v, IntegralIdentityLogCondition u.1.1 a b h → Q.S.M u.1.1 a b h v =
     subalgebraMatrixInl (Q.ε' u) v (cardLeAdd {p | (Q.R'.y (Q.all u) p).re ∈ Ioo a b ∧ (Q.R'.y (Q.all u) p).im < h})
 
 def NullConditionAllCondition : Prop := ∀ (k d n : ℕ) (Q : AllAllEqColData k d n),
   (∀ u, ∀ᶠ u' in 𝓝 u, NullCondition (Q.R'.K (Q.all u) (Q.all u')) (Q.ε' u) (Q.ε' u')) ∧ ∀ (x : ℝ → AtTopMeasureCondition k (d + 2) n) φ,
     Continuous x → OpensDifferentiableAtToMulData Q.R'.K (Q.all ∘ x) φ → NullCondition φ (Q.ε' (x 0)) (Q.ε' (x (2 * Real.pi)))
 
-def AllAllEqColData.ProdCoeSortCondition_2 (Q : AllAllEqColData k d n) (A : TowerConstantsImpl (AtTopMeasureCondition k (d + 2) n)) (Ω : Set (AtTopMeasureCondition k (d + 2) n)) (v : Fin k) : Prop :=
+def AllAllEqColData.ProdCoeSortCondition_2 (Q : AllAllEqColData k d n) (A : CoveringTower (AtTopMeasureCondition k (d + 2) n)) (Ω : Set (AtTopMeasureCondition k (d + 2) n)) (v : Fin k) : Prop :=
   IsClopen Ω ∧ ∀ (x : ℝ → AtTopMeasureCondition k (d + 2) n) φ g, Continuous x → x 0 ∈ Ω → OpensDifferentiableAtToMulData Q.R'.K (Q.all ∘ x) φ → ContinuousCondition A x g →
     (g = 1 ↔ ArithmeticAbelianHeightsCondition_2 φ (Q.ε' (x 0))) ∧ ∀ w (l : ℤ), subalgebraMvPolynomial (Q.ε' (x 0)) .univ v w →
       φ w = (cardLeAdd .univ ^ (k * l))⁻¹ * w * cardLeAdd .univ ^ (k * l) → ∃ b, ∀ t, A.c t (g • b) = A.c t b - l
@@ -82,7 +82,7 @@ def CondSuccCondition (P : ∀ {k d n : ℕ}, AllAllEqColData k d n → Topologi
 def ColAllCondition : Prop := CondSuccCondition fun Q u₀ L a β u => (∃ col, MonotoneColCondition (Q.R'.y (Q.all u)) L a col) ∧
   ∀ col, MonotoneColCondition (Q.R'.y (Q.all u)) L a col → LawsCondition Q.R u.aevalEqAlgebraMap L a (col ∘ Q.j u) ∧
     (∀ i, β (col (Q.m u i)) = (u₀.2 i).1) ∧
-    ∀ t < L, (u₀.1.InlLeadCondition (β t) ↔ ∀ v, ClosedImpl (Q.ε u.aevalEqAlgebraMap) {i | col (Q.j u i) = t} v)
+    ∀ t < L, (u₀.1.InlLeadCondition (β t) ↔ ∀ v, HasTrivialCocyclePower (Q.ε u.aevalEqAlgebraMap) {i | col (Q.j u i) = t} v)
 
 def ColAllCondition_3 : Prop := CondSuccCondition fun Q u₀ L a _ u => ∀ col t i i', MonotoneColCondition (Q.R'.y (Q.all u)) L a col → col (Q.m u i) = t →
   col (Q.m u i') = t → ∀ v ∈ Q.ε' u (Q.m u i), ∀ g ∈ intermediateFieldGt {p | col p = t}, subalgebraMatrixInl (Q.ε' u) v g ∈ Q.ε' u (Q.m u i') →
@@ -92,13 +92,13 @@ def SeparableCondition_5 : Prop := CondSuccCondition fun Q u₀ _ _ _ u => ∀ i
   Q.ε' u (Q.m u i) = Q.ε' u (Q.m u i')
 
 def ColAllCondition_2 : Prop := CondSuccCondition fun Q u₀ L a _ u => ∀ col, MonotoneColCondition (Q.R'.y (Q.all u)) L a col →
-  (u₀.SubMatrixLowRelEqCases → ∀ p v, ClosedImpl (Q.ε' u) (elimEqMatrix col p) v) ∧ (u₀.CharZeroIntermediateFieldCondition → (∀ p v, ClosedImpl (Q.ε' u) (elimEqMatrix col p) v) → u₀.SubMatrixLowRelEqCases)
+  (u₀.SubMatrixLowRelEqCases → ∀ p v, HasTrivialCocyclePower (Q.ε' u) (elimEqMatrix col p) v) ∧ (u₀.CharZeroIntermediateFieldCondition → (∀ p v, HasTrivialCocyclePower (Q.ε' u) (elimEqMatrix col p) v) → u₀.SubMatrixLowRelEqCases)
 
 def ContinuousAtColCondition : Prop := ∀ (k d n : ℕ) (Q : AllAllEqColData k d n) (u : ℂ → TopologicalSpaceCarrier k (d + 2) n) L a β v, ContinuousAt u 0 →
   ArithmeticGeneratorsCondition (u 0) L a β → ¬TopologicalSpaceCarrier.TopologicalSpaceCondition u → ∀ᶠ s in 𝓝 (0 : ℂ), ∀ w col, w.1 = u s → MonotoneColCondition (Q.R'.y (Q.all w)) L a col →
     ∃ l t : ℕ, subalgebraMvPolynomial (Q.ε' w) .univ v (cardLeAdd .univ ^ l * cardLeAdd {p | col p ≤ t})
 
-def ArithmeticGeneratorsCondition_38 (P : ∀ {k d n : ℕ}, TowerConstantsImpl (AtTopMeasureCondition k d n) → Set (AtTopMeasureCondition k d n) → Prop) : Prop :=
+def ArithmeticGeneratorsCondition_38 (P : ∀ {k d n : ℕ}, CoveringTower (AtTopMeasureCondition k d n) → Set (AtTopMeasureCondition k d n) → Prop) : Prop :=
   ∀ (k d n : ℕ) (Q : AllAllEqColData k d n) A Ω v, Q.ProdCoeSortCondition_2 A Ω v → P A Ω
 
 def ContinuousConditionCondition_2 : Prop := ArithmeticGeneratorsCondition_38 fun {k d n} A Ω => ∀ u₀ : TopologicalSpaceCarrier k d n, u₀.SubMatrixLowRelEqCases → ∃ O ∈ 𝓝 u₀,

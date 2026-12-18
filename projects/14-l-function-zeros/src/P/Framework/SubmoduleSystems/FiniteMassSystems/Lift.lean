@@ -25,14 +25,14 @@ theorem lowBound_5 (t : Matrix κ ι ℤ) : (low T ι).map t ≤ low T κ := by
   rw [lowIdentity_13, lowIdentity_13]
   exact arithmeticActionSumMemLe t _
 theorem lowIdentity_3 : low T (ι ⊕ κ) = (low T ι).directSum (low T κ) := by
-  rw [lowIdentity_13, lowIdentity_13, lowIdentity_13, directSumSubmodulesIdentity_2]
+  rw [lowIdentity_13, lowIdentity_13, lowIdentity_13, directSumIdentity_2]
 theorem relDistinct_7 {S : T.Sub ι} (ho : S ≤ T.o.pow ι) : T.rel S (low T ι) ≠ ∞ :=
   ne_top_of_le_ne_top (T.fin _ (ClosedSubmoduleSystem.hSTendstoMem 1 (T.pow_mem ι))).2 (T.relBound_3 ho _)
 theorem monoIdentityLe (t : Matrix κ ι ℤ) {S : T.Sub ι} (ho : S ≤ T.o.pow ι) : S.map t ≤ T.o.pow κ :=
   (monoIdentity t ho).trans (arithmeticActionSumMemLe t _)
-theorem directSumSubmodulesBound_2 {S : T.Sub ι} {B : T.Sub κ} (ho : S ≤ T.o.pow ι) (ho' : B ≤ T.o.pow κ) :
+theorem directSumBound_2 {S : T.Sub ι} {B : T.Sub κ} (ho : S ≤ T.o.pow ι) (ho' : B ≤ T.o.pow κ) :
     S.directSum B ≤ T.o.pow (ι ⊕ κ) :=
-  (directSumSubmodulesBound ho ho').trans_eq (directSumSubmodulesIdentity_2 _).symm
+  (directSumBound ho ho').trans_eq (directSumIdentity_2 _).symm
 theorem hSMem {S : T.Sub ι} (hS : S ∈ T.C ι) : T.subInProof 1 S ∈ T.C ι := (T.C ι).sup_mem hS lowMembership
 theorem matrixGt_10 {S : T.Sub ι} (ho : S ≤ T.o.pow ι) : T.subInProof 1 S ≤ T.o.pow ι := sup_le ho lowBound
 theorem sIdentity_30 {S : T.Sub ι} (h : low T ι ≤ S) : T.subInProof 1 S = S := sup_eq_left.2 h
@@ -86,8 +86,8 @@ theorem aboveIdentity_3 (X : l.M.Sub ι) (Y : l.M.Sub κ) :
     l.above (X.directSum Y : l.M.Sub (ι ⊕ κ)) = (l.above X).directSum (l.above Y) := by
   have hs : ∀ {α β : Type} (f : α → β), intMatrixCast R (selImpl ℤ f) = selImpl R f := fun f =>
     Matrix.ext fun _ _ => by simp only [intMatrixCast, selImpl, Matrix.map_apply]; split_ifs <;> simp
-  rw [directSumSubmodulesEqComap, ← hs, ← hs, l.aboveIdentity_2, l.comap, l.comap, inf_inf_inf_comm, inf_idem, directSumSubmodulesEqComap,
-    inf_eq_left.2 (directSumSubmodulesEqComap (l.above X) (l.above Y) ▸ directSumSubmodulesBound_2 (l.aboveBound X) (l.aboveBound Y))]
+  rw [directSumEqComap, ← hs, ← hs, l.aboveIdentity_2, l.comap, l.comap, inf_inf_inf_comm, inf_idem, directSumEqComap,
+    inf_eq_left.2 (directSumEqComap (l.above X) (l.above Y) ▸ directSumBound_2 (l.aboveBound X) (l.aboveBound Y))]
 theorem eNNRealLeMetric : l.M.mass = 1 := by
   rw [FiniteMassSubmoduleSystem.mass, l.logLeNatAbs, l.subEqCastSucc, ClosedSubmoduleSystem.cardIdentity_5.2]
   simp
@@ -141,7 +141,7 @@ theorem valuationIdentityIdentity_33 (t : Matrix κ ι ℤ) (X : (submoduleMembe
 theorem valuationIdentityIdentity_42 (t : Matrix κ ι ℤ) (X : (submoduleMembership_2 T).Sub κ) :
     valuationIdentity_6 (X.comap t : (submoduleMembership_2 T).Sub ι) = (valuationIdentity_6 X).comap t ⊓ T.o.pow ι :=
   (MapRelIffMapInfTheory.up ι).injective (by
-    rw [valuationIdentityEqLift, CompleteMeasuredSubmoduleSystem.liftIdentity_6, OrderIso.map_inf, MapRelIffMapInfTheory.comapSubmoduleIdentity_17, valuationIdentityEqLift, MapRelIffMapInfTheory.powLeAdd_3])
+    rw [valuationIdentityEqLift, CompleteMeasuredSubmoduleSystem.liftIdentity_6, OrderIso.map_inf, MapRelIffMapInfTheory.comapIdentity_17, valuationIdentityEqLift, MapRelIffMapInfTheory.powLeAdd_3])
 theorem relEqSubmoduleMembership (X Y : (submoduleMembership_2 T).Sub ι) : T.rel (valuationIdentity_6 X) (valuationIdentity_6 Y) = (submoduleMembership_2 T).rel X Y := by
   rw [← MapRelIffMapInfTheory.relIdentity_16 T.toMeasuredSubmoduleSystem (valuationIdentity_6 X) (valuationIdentity_6 Y), valuationIdentityEqLift, valuationIdentityEqLift]
   rfl

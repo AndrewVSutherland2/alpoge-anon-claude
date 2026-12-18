@@ -10,7 +10,7 @@ section
 open IntermediateField Submodule Set Filter Module MvPowerSeries UniformBounds.EssFiniteTypeIffFgTopIffTheory
 def TrdegSubmoduleCondition (n₀ c : ℕ) : Prop := CharZeroCondition_5 fun k K _ _ _ => IntermediateFieldCharZeroCondition k K → NumberFieldHeightOneSpectrum k K → ∀ n ≤ n₀, Algebra.trdeg k K = (n : ℕ) → ∀ (U B : Submodule k K) b i, U.FG → B.FG → B ≠ ⊥ → AdjoinDerivationCondition k (B : Set K) →
   0 < b → 0 < i → b ^ n < finrank k U → ∃ F : IntermediateField k K, F ≠ ⊥ ∧ NumberFieldHeightOneSpectrum F K ∧ ∃ j > 0, ∃ N, Box k F (((U ^ i * B) ^ j :) : Set K) N ∧ b * i * j ≤ c * N
-theorem powBoundCastInjective (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (aevalIdentity_6 : UniformBounds.AlgebrCondition) (ptsLeDetIdentity : UniformBounds.SubmoduleTrdegCondition) (uniformBoundsArtinLSeries : UniformBounds.ArtinLSeriesImpl) (ord : UniformBounds.BasisIntermediateFieldCondition) (completionIdentity : UniformBounds.OrderIntermediateFieldCondition) (isAlgebraicIff_2 : UniformBounds.MatrixZModCondition_3) (cn : UniformBounds.MvPowerSeriesOrderCondition) (n₀ : ℕ) : TrdegSubmoduleCondition n₀ (2 ^ n₀ * (3 * n₀ * (2 * isNonarchimedeanFactorial n₀))) := by
+theorem powBoundCastInjective (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (aevalIdentity_6 : UniformBounds.AlgebrCondition) (ptsLeDetIdentity : UniformBounds.SubmoduleTrdegCondition) (argumentInProof_164 : UniformBounds.ArtinLSeriesImpl) (ord : UniformBounds.BasisIntermediateFieldCondition) (completionIdentity : UniformBounds.OrderIntermediateFieldCondition) (isAlgebraicIff_2 : UniformBounds.MatrixZModCondition_3) (cn : UniformBounds.MvPowerSeriesOrderCondition) (n₀ : ℕ) : TrdegSubmoduleCondition n₀ (2 ^ n₀ * (3 * n₀ * (2 * isNonarchimedeanFactorial n₀))) := by
   intro k K _ _ _ _ f aMemIntermediateField n hn aevalLeMul U B b i fU specInProof_3 powBoundInProof_14 gBImpl b0Impl i0 hb
   obtain ⟨n', t, ht, e⟩ := isTranscendenceBasisEqQ f
   obtain rfl : n' = n := Nat.cast_injective (e.symm.trans aevalLeMul)
@@ -38,7 +38,7 @@ theorem powBoundCastInjective (vEqZero : UniformBounds.MatrixIsHomogeneousCondit
   obtain ⟨D', hD', -⟩ := (vEqZero k F submoduleZMod_2 _ t' ht').1
   obtain ⟨τ', ty'⟩ := (aevalIdentity_6.1 k F submoduleZMod_2 _ t' D' hD').1
   have ad : Algebra.trdeg k F + Algebra.trdeg F K ≤ n₀ := ((trdeg_add_eq k F).trans aevalLeMul).le.trans (Nat.cast_le.2 hn)
-  obtain ⟨j', p', N, powBoundCastInjective, l⟩ := low ptsLeDetIdentity uniformBoundsArtinLSeries isAlgebraicIff_2 cn f aMemIntermediateField ty' hn (Nat.cast_le.1 (e'.ge.trans (le_self_add.trans ad))) (le_add_self.trans ad) (fVImpl.pow j) (pow_ne_zero j nV)
+  obtain ⟨j', p', N, powBoundCastInjective, l⟩ := low ptsLeDetIdentity argumentInProof_164 isAlgebraicIff_2 cn f aMemIntermediateField ty' hn (Nat.cast_le.1 (e'.ge.trans (le_self_add.trans ad))) (le_add_self.trans ad) (fVImpl.pow j) (pow_ne_zero j nV)
     (existsEqAddOneOfNeZeroNe_2 nV (existsMemNeZeroOfNeBotTopUnique instIsUltrametricDistMatrix gBImpl) j0Impl) a0 (hF _ t' D' τ' ty').1 ((hF _ t' D' τ' ty').2 _ cp)
   refine ⟨F, hLamEqLamSubmodule, equivFinInProof, j * j', Nat.mul_pos j0Impl p', N, by rwa [pow_mul], ?_⟩
   calc b * i * (j * j') = b * i * j * j' := by ring
@@ -107,7 +107,7 @@ theorem coeffEqSupport (cp : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactor
   have k : Primrec EssFiniteTypeIffFgTopIffTheory.isNonarchimedeanFactorial := mu _ _ (mu _ _ ((cp id id).1 .id .id).2.2.2 (mu _ _ (.const 2) (finrankEqSubmodule _ _ (.const 3) .id)))
     (finrankEqSubmodule _ _ (ad _ _ (mu _ _ (mu _ _ (.const 2) (finrankEqSubmodule _ _ (.const 2) .id)) (.const 3)) (.const 1)) .id)
   exact ⟨_, ad _ _ (.const 1) (mu _ _ (.const 2) (mu _ _ (finrankEqSubmodule _ _ (.const 2) .id) (mu _ _ (mu _ _ (.const 3) .id) (mu _ _ (.const 2) k)))), fun _ => rfl⟩
-theorem uniformPoints_35 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (aevalIdentity_6 : UniformBounds.AlgebrCondition) (ptsLeDetIdentity : UniformBounds.SubmoduleTrdegCondition) (uniformBoundsArtinLSeries : UniformBounds.ArtinLSeriesImpl) (ord : UniformBounds.BasisIntermediateFieldCondition) (completionIdentity : UniformBounds.OrderIntermediateFieldCondition) (isAlgebraicIff_2 : UniformBounds.MatrixZModCondition_3) (cn : UniformBounds.MvPowerSeriesOrderCondition) (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (elimEqMonomial : UniformBounds.IntermediateFieldInrInlCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition)
+theorem uniformPoints_35 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (aevalIdentity_6 : UniformBounds.AlgebrCondition) (ptsLeDetIdentity : UniformBounds.SubmoduleTrdegCondition) (argumentInProof_164 : UniformBounds.ArtinLSeriesImpl) (ord : UniformBounds.BasisIntermediateFieldCondition) (completionIdentity : UniformBounds.OrderIntermediateFieldCondition) (isAlgebraicIff_2 : UniformBounds.MatrixZModCondition_3) (cn : UniformBounds.MvPowerSeriesOrderCondition) (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (elimEqMonomial : UniformBounds.IntermediateFieldInrInlCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition)
     (tow : UniformBounds.BoxConditionLamCondition) (cp : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition) : UniformPoints.ComputableGeneralTypeCondition := by
   obtain ⟨a, pa, ha⟩ := coeffEqSupport cp
   have q : Primrec fun p : ℕ × ℕ => a p.1 := pa.comp .fst
@@ -116,7 +116,7 @@ theorem uniformPoints_35 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
     (Primrec.succ.comp (Primrec.nat_mul.comp (Primrec.nat_mul.comp x .snd) .fst)) q)) (Primrec.succ.comp .fst)).to_comp, ?_⟩
   intro n m m0 h k K _ _ _ _ fg σ _ _ z D f _ idealSpan_3 g gt cd μ valueNeZero_2 w b b0Impl l r
   obtain ⟨i, i0, ne, -⟩ := (uniformBounds_3 k K fg σ z D f 0).2.2.2.2.2 gt
-  exact subringGt_4 sub elimEqMonomial uniformBounds_3 tow (powBoundCastInjective vEqZero aevalIdentity_6 ptsLeDetIdentity uniformBoundsArtinLSeries ord completionIdentity isAlgebraicIff_2 cn n) (ha n) m0 h (n + 1) k k K σ z D idealSpan_3 f g gt g n n.lt_succ_self le_rfl
+  exact subringGt_4 sub elimEqMonomial uniformBounds_3 tow (powBoundCastInjective vEqZero aevalIdentity_6 ptsLeDetIdentity argumentInProof_164 ord completionIdentity isAlgebraicIff_2 cn n) (ha n) m0 h (n + 1) k k K σ z D idealSpan_3 f g gt g n n.lt_succ_self le_rfl
     (f.tb.cardinalMk_eq_trdeg.symm.trans ((Cardinal.mk_fintype σ).trans (congrArg _ cd))) μ valueNeZero_2 ⟨i, i0, i, i0, Nat.le_mul_of_pos_left _ valueNeZero_2, (elimEqMonomial k k K _ i).1 ne⟩
     ⟨w, b, b0Impl, l, by rwa [finrankLeMinpoly, span_eq]⟩
 end UniformPoints.TowLtSuccSelfTheory

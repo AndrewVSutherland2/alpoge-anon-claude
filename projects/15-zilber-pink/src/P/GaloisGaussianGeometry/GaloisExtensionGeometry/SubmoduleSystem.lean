@@ -21,7 +21,7 @@ theorem submoduleSystem_11 (I : Finset MixedAlphabetIndex) {κ : Type} [Fintype 
   | gen hU =>
     obtain ⟨x, a, hx, hxI, rfl⟩ := hU
     rw [h.hStepIdentity x a hx, h.zEqW]
-    exact SubmoduleSystem.GeneratedBy.productSubmodules fun _ => SubmoduleSystem.GeneratedBy.gen ⟨x, a, hx, hxI, rfl⟩
+    exact SubmoduleSystem.GeneratedBy.pi fun _ => SubmoduleSystem.GeneratedBy.gen ⟨x, a, hx, hxI, rfl⟩
   | bot ι => rw [map_bot]; exact SubmoduleSystem.GeneratedBy.bot _
   | inf _ _ hIhy ihBImpl => rw [map_inf]; exact SubmoduleSystem.GeneratedBy.inf hIhy ihBImpl
   | sup _ _ hIhy ihBImpl => rw [map_sup]; exact SubmoduleSystem.GeneratedBy.sup hIhy ihBImpl

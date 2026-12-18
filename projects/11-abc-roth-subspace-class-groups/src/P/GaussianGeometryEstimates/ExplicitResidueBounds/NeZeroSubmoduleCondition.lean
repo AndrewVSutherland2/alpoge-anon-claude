@@ -82,7 +82,7 @@ theorem finsuppIdentityZMod : NeZeroSubmoduleCondition_15 := by
     fun ω ω' e => funext fun α =>
       congrArg (fun z : ℤ => (z : ZMod q)) (hZImpl α fun i hi => e i (by simp [hi]))
   have mulMemToSubmodule : Loc fun ω α => Z α ω % (q : ℤ) :=
-    (ResidueGeometry.Loc.productSubmodules fun α => ⟨I, hZImpl α⟩).comp fun x α => x α % (q : ℤ)
+    (ResidueGeometry.Loc.pi fun α => ⟨I, hZImpl α⟩).comp fun x α => x α % (q : ℤ)
   have lv : Loc fun ω α => ((E₀ ω α).val : ℤ) := distInProof_12.1.comp fun x α => ((x α).val : ℤ)
   obtain ⟨g, hg, hgp⟩ := ResidueGeometry.renamingBound hDependsOnIdentity_3 hZc
     (ε := fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => measureInProof_6 q)) fun A => by
@@ -113,7 +113,7 @@ theorem addBoundAddLeAdd : NeZeroSubmoduleCondition_21 := by
 theorem locZMod : NeZeroSubmoduleCondition_14 := by
   intro σ _ _ q _ Z E p h hl g
   have hA : Loc fun ω => ∃ α, E α ω ≠ (Z α ω : ZMod q) :=
-    (h.1.1.evalEqZero (ResidueGeometry.Loc.productSubmodules hl)).comp
+    (h.1.1.evalEqZero (ResidueGeometry.Loc.pi hl)).comp
       fun x : (σ → ZMod q) × (σ → ℤ) => ∃ α, x.1 α ≠ (x.2 α : ZMod q)
   exact ⟨h.1.locInProof g, (ResidueGeometry.locIdentity_2 g hA).le.trans h.2⟩
 

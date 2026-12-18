@@ -5,7 +5,7 @@ public import P.BoxTileEstimates.ModulusFrames.Frame
 public import P.ResidueBoxFamilies.UniformVariables.AlgebraMapCondition
 public import P.ResidueBoxFamilies.OrderReduction.BoxValCastOfLt
 public import P.ResidueBoxFamilies.RampProfiles.QLePow
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.OrderReduction.FamZMod
 public import P.ResidueBoxFamilies.ProductApproximation.ULeMvPolynomial
@@ -47,7 +47,7 @@ theorem uLeMvPolynomial_3 (hH : NeZeroMeasurableConditionCondition) : ∃ natura
   intro Θ B x w sc h η n m τ _ _ _ M N e P U hN D R o ε δ hD0 transcendentalZMod hR0Impl hRBound_2 hONonneg_2 hOLePow hε0 hSubMemPow hValueNonneg hU s hAlgebraMapIffValuation
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
-  have listHeightLog : 0 < h := lt_of_lt_of_le (pow_pos hT0Impl _) hN.isDedekindDomainNeIsIntegral.hPowLeH
+  have listHeightLog : 0 < h := lt_of_lt_of_le (pow_pos hT0Impl _) hN.scales.hPowLeH
   obtain ⟨subfieldIdentity_2, -⟩ := hLeTransLeMaxRight_3 c (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hc) Θ B x w sc h η n m τ
     M N e P (fun _ => e) U listHeightLog hN.step.subringMembershipIdentity (by linarith [hN.step.arithmeticPos]) hN
   obtain ⟨-, -, -, hfQImpl, hPowEqOneLePow_5, hPowIdentity_29, -⟩ :=
@@ -79,13 +79,13 @@ theorem uLeMvPolynomial_3 (hH : NeZeroMeasurableConditionCondition) : ∃ natura
     unfold o₁ ResidueFamilyEstimates.oneInProof
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   refine ⟨ActProdCommTheory.famZMod_9 N s.y, ?_, fun J X hX => ?_, ?_⟩
-  · have := rationalPointComapSubmodule (FamilyOperations.uniqueApplySymmApply (ActProdCommTheory.zMod_111 N τ (2 ^ e))) s'.rat
+  · have := rationalPointComap (FamilyOperations.uniqueApplySymmApply (ActProdCommTheory.zMod_111 N τ (2 ^ e))) s'.rat
     rw [hLeTransLeMaxLeft_4] at this
     exact this
   · refine (SqrtMulSqrtMulTheory.distLeSqrt_9 subfieldIdentity_2 N s hε0 (hPowIdentity_29 (Classical.arbitrary τ)) hQ J X hX).trans ?_
     exact mul_le_mul_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
-  · have := ActProdCommTheory.comapSubmoduleGt_5 (p := fun α => (P α).of_applyInProof h η) hLeTransLeMaxLeft_3
+  · have := ActProdCommTheory.comapGt_5 (p := fun α => (P α).of_applyInProof h η) hLeTransLeMaxLeft_3
     rw [hLeTransLeMaxLeft_4] at this
-    exact artinLSeriesAct le_rfl (by linarith) this
+    exact productApprox_mono le_rfl (by linarith) this
 
 end ArtinLSeries.RampProfiles.SqrtRpowLeRpowOfExponentLeTheory.ToExtBigOperatorsTheory

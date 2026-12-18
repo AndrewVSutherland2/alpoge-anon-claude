@@ -44,7 +44,7 @@ theorem grpOverEqUniv (U : ι → A.M.Sub Unit) : A.B.grpOver ℓ (BinaryForms.p
   rw [show BinaryForms.piSubspace U = Finset.univ.inf fun j => (U j).comap (matrixInProof_76 A.F fun _ : Unit => j) from
     (Finset.inf_univ_eq_iInf _).symm, h]
   refine inf_eq_right.2 fun x hx => aevalMemSubmodule_3.2 fun j => ?_
-  have := (A.B.hGrpOverIdentity ℓ (U j)).1.2.1 (comapSubmoduleIff_4.1
+  have := (A.B.hGrpOverIdentity ℓ (U j)).1.2.1 (comapIff_4.1
       (infIff.1 hx j (Finset.mem_univ j)))
   rwa [nIdentity] at this
 
@@ -121,7 +121,7 @@ theorem relLeENNReal_3 {H : A.M.Sub (Fin n)} (hN : H.map (intMatrixCast A.F (shi
         (Nat.cast_nonneg _)
     (fun i => ?_) n
   · rwa [(A.B.hGrpOverIdentity ℓ _).2, (A.B.hGrpOverIdentity ℓ _).2, last, ← MeasuredSubmoduleSystem.relIdentity_6] at h
-  · refine ((A.B.grpOver ℓ).mono inf_le_right).trans (comapSubmoduleIff.1 ?_)
+  · refine ((A.B.grpOver ℓ).mono inf_le_right).trans (comapIff.1 ?_)
     rw [grpOverEqUniv]
     refine univLeZ _ _ fun j => ?_
     rw [depIdentity_2, A.B.normLeN ℓ _ (A.B.hGrpOverIdentity ℓ _).1.1 _ (pow_ne_zero _ hu), padicValIntIdentity_2]
@@ -129,7 +129,7 @@ theorem relLeENNReal_3 {H : A.M.Sub (Fin n)} (hN : H.map (intMatrixCast A.F (shi
   · have pure := (A.B.hGrpOverIdentity ℓ (F (i + 1))).1
     rw [← A.B.normLeN ℓ _ pure.1 u hu, ← add_sub_cancel (shift n) (u • 1)]
     refine (addBound_21 _ _ _).trans (sup_le_sup ((toLinearMapIdentity A ℓ _ _).trans ((A.B.grpOver ℓ).mono ?_))
-        (comapSubmoduleIff.1 ?_))
+        (comapIff.1 ?_))
     · refine (leInfInfLeLeftLe _ _ _).trans (inf_le_inf hN ?_)
       rw [shiftIdentity_3]
       exact addBound_108 U n i
@@ -250,8 +250,8 @@ theorem submoduleSystemIdentity_35 (A : SubmoduleMaskElimMaskData) {k : ℕ} (E 
     · have hvImpl := hp.2 v
       simp only [Data.natDegreeNeEval] at h hvImpl
       exact hvImpl (by linear_combination -h)
-  rw [matrixIdentity_797, submoduleSystemSub_2 hp.1, matrixIdentity_831, Int.cast_neg, ← E.comapSubmoduleIdentity_5 off j,
-    SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_comm]
+  rw [matrixIdentity_797, submoduleSystemSub_2 hp.1, matrixIdentity_831, Int.cast_neg, ← E.comapIdentity_5 off j,
+    SubmoduleSystem.Sub.comapEqSub, inf_comm]
 
 theorem addEqStepInProof (A : SubmoduleMaskElimMaskData) {k : ℕ} (E : A.B.SupportMonomialDataMatrixDegData k) {p : ℤ × ℤ}
     (hp : E.subalgebraMvPolynomial ((p.1 : A.F), (p.2 : A.F)))

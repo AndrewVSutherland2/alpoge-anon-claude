@@ -24,7 +24,7 @@ variable {B : Type} [CommRing B] [IsDomain B] [Algebra ℂ B] [Algebra (expAeval
   (e3Impl : ∀ k f, mvPowerSeries_2 D Γ 1 k f → ∃ b, ∀ x t, ev x t b = t ^ k * f x) (l : MatrixZModCondition D Γ Y)
 include e1 e2 finsuppStrictBound e3Impl l
 end
-theorem mulIdentity_744 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (subIsSymm : HeckeWronskians.SubmoduleMvPolynomialCondition_2) (boundedDegreePolynomial : SubringBaseCondition) (bp : MvPolynomialTopCondition_35) (fs : FixedLocusForms.SubringMatrixCondition_4) (mulIdentity_28 : MvPolynomialTopCondition_64)
+theorem mulIdentity_744 (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (subIsSymm : HeckeWronskians.SubmoduleMvPolynomialCondition_2) (boundedDegreePolynomial : SubringBaseCondition) (bp : MvPolynomialTopCondition_35) (fs : FixedLocusForms.SubringMatrixCondition_4) (mulIdentity_28 : MvPolynomialTopCondition_64)
     (d0 : MatrixSubringCondition_31) (h0 : E.submoduleField) : MatrixSubringCondition_2 := by
   intro D₀ s₀ n
   obtain ⟨c₁, H₁⟩ := bp n

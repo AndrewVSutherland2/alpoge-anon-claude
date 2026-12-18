@@ -32,7 +32,7 @@ theorem fMemP {k K : Type} [Field k] [Field K] [Algebra k K] (φ f : K) :
 
 theorem algebraMapEqZero_4 {k K : Type} [Field k] [Field K] [Algebra k K] (j : K →ₐ[k] k⸨X⸩)
     (a : k) : (j (algebraMap k K a)).order = 0 := by
-  rw [j.commutes, MilnorWood.GenusImpl.algebraMapEqHahnSeries]
+  rw [j.commutes, MilnorWood.PointedCurveNormalForms.algebraMapEqHahnSeries]
   exact HahnSeries.order_C
 
 theorem orderIdentity_18 {k K : Type} [Field k] [Field K] [Algebra k K] (j : K →ₐ[k] k⸨X⸩) {f h : K}
@@ -56,7 +56,7 @@ theorem orderIdentity_19 {k K : Type} [Field k] [Field K] [Algebra k K] (j : K �
 
 theorem hahnSeriesCoeffSmulEq {k K : Type} [Field k] [Field K] [Algebra k K] (j : K →ₐ[k] k⸨X⸩) (a : k)
     (f : K) : j (a • f) = a • j f := by
-  rw [Algebra.smul_def, map_mul, j.commutes, MilnorWood.GenusImpl.algebraMapIdentity_7]
+  rw [Algebra.smul_def, map_mul, j.commutes, MilnorWood.PointedCurveNormalForms.algebraMapIdentity_7]
 
 def finrankIffProjectiveVarieties {k K : Type} [Field k] [Field K] [Algebra k K] (j : K →ₐ[k] k⸨X⸩) (N : ℕ) :
     Submodule k K where

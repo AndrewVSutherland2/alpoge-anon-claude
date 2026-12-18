@@ -101,8 +101,8 @@ theorem localResolutionDataLeTrans (E : LocalResolutionData L) {m q : ℕ} (h : 
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right hP (Nat.mul_div_le m 2))
 
 
-theorem addLtCard {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
-    (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl) (hx : 3 ≤ subalgebraInProof.x) (p : R.supp) (hp : p ∈ R.logLeFinrank) :
+theorem addLtCard {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
+    (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152) (hx : 3 ≤ subalgebraInProof.x) (p : R.supp) (hp : p ∈ R.logLeFinrank) :
     1 ≤ subalgebraInProof.mvPolynomialInProof_5 ∧ (subalgebraInProof.mvPolynomialInProof_5 : ℝ) ≤ R.Z ∧ (subalgebraInProof.I : ℝ) ≤ R.Z ∧ ((p.1.1.P : ℕ) : ℝ) ≤ R.Z ∧ 0 < subalgebraInProof.bMembership p.1 ∧
       subalgebraInProof.bMembership p.1 ≤ ((R.L' p).A : ℝ) ∧ (R.L' p).g.β ≤ subalgebraInProof.bMembership p.1 ∧
       (R.L' p).g.β * ((R.L' p).Z ^ 1)⁻¹ ≤ subalgebraInProof.bMembership p.1 * subalgebraInProof.x ^ (-8 : ℝ) := by
@@ -189,9 +189,9 @@ theorem addLtCard {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : Qua
 
 end HfdisjHflattenTheory
 
-theorem expIdentityMemSubmoduleZMod_2 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem expIdentityMemSubmoduleZMod_2 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ v : R.supp → Fin subalgebraInProof.I → LocalResolutionData.PrimesResLargeErrData L, (∀ p b, (R.L' p).SubringLocalResolutionDataCondition subalgebraInProof.mvPolynomialInProof_5 (subalgebraInProof.bMembership p.1) (v p b)) →
     ∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb →
       ∀ p ∈ R.logLeFinrank,
@@ -205,13 +205,13 @@ theorem expIdentityMemSubmoduleZMod_2 (hH : ZeroFreeHalfPlane.Field.Quantitative
   obtain ⟨algebraMapInProof, hL⟩ := LeOfMaxLeRightLeOfMaxLeLeftTheory.matrixInProof_137 hH β₀ A a K₀ Q cH
   obtain ⟨k', mvPolynomialBound, hC⟩ := LocalResolutionData.infinitePlaceLocalResolutionData_3 hH 9 1
   obtain ⟨cUImpl, hU⟩ := LocalResolutionData.localResolutionDataSubring hH k'
-  refine ⟨max (max cF algebraMapInProof) (max mvPolynomialBound cUImpl), fun gamPrimitiveElementConstant_8 hc gam_2 primitiveElementConstantImpl c B => ?_⟩
+  refine ⟨max (max cF algebraMapInProof) (max mvPolynomialBound cUImpl), fun gamPrimitiveElementConstant_8 hc gam_2 argumentInProof_152 c B => ?_⟩
   have hcF : cF ≤ gamPrimitiveElementConstant_8 := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hc
   have hAlgebraMapLeT : algebraMapInProof ≤ gamPrimitiveElementConstant_8 := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hc
   have hcCImpl : mvPolynomialBound ≤ gamPrimitiveElementConstant_8 := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hc
   have hcU : cUImpl ≤ gamPrimitiveElementConstant_8 := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hc
-  obtain ⟨x₁, hx₁⟩ := hF gamPrimitiveElementConstant_8 hcF gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₂, hx₂⟩ := hL gamPrimitiveElementConstant_8 hAlgebraMapLeT gam_2 primitiveElementConstantImpl c B
+  obtain ⟨x₁, hx₁⟩ := hF gamPrimitiveElementConstant_8 hcF gam_2 argumentInProof_152 c B
+  obtain ⟨x₂, hx₂⟩ := hL gamPrimitiveElementConstant_8 hAlgebraMapLeT gam_2 argumentInProof_152 c B
   refine ⟨max (max x₁ x₂) 3, fun subalgebraInProof R hx v hvImpl X Xb hJU p hp => ?_⟩
   have hx1 : x₁ ≤ subalgebraInProof.x := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hx
   have hx2 : x₂ ≤ subalgebraInProof.x := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hx

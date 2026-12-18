@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField
 
@@ -89,4 +89,4 @@ theorem NumberFieldIsGaloisCondition_43.mono {C C' : ℝ} (h : NumberFieldIsGalo
 
 end
 
-end DeductionImpl
+end ClassFieldTheory

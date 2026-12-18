@@ -21,7 +21,7 @@ private theorem injectiveGt_9 (A : Type) [Ring A] (p : ℕ) [CharP A p] {k : ℕ
     (a.2.trans_le hk) (b.2.trans_le hk))
 
 theorem stepConditionNeToReal (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J)
-    (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : TowerConstantsImpl W n s.lam s.subringMembership) (L : SubBoundedLatticeHomData W.M W.mass) (j : ℕ),
+    (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : DigitLevelRules W n s.lam s.subringMembership) (L : SubBoundedLatticeHomData W.M W.mass) (j : ℕ),
     j < n → ∀ E₁ E₂, IsUniformLocal (pairVariables E₁ E₂) →
     ∃ χ : L2Filtration L.S, StepCondition χ (s.lam ^ 2) ∧ L.stepSub_2 χ ≠ ∞ ∧ (L.stepSub_2 χ).toReal ≤ s.lam ^ 4 ∧ ∀ i : ℤ,
       dist (L.evalIdentity_14 (i : AlgebraicClosure (ZMod (p.1 : ℕ))) χ)
@@ -54,7 +54,7 @@ theorem stepConditionNeToReal (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀�
   nlinarith [mul_le_mul_of_nonneg_left hl (pow_nonneg (show 0 ≤ s.lam by linarith) 3)]
 
 private theorem submoduleMatrixLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ) : ∀ᶠ s : Sc in subIff_2,
-    ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : TowerConstantsImpl W n s.lam s.subringMembership)
+    ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : DigitLevelRules W n s.lam s.subringMembership)
     (L : SubBoundedLatticeHomData W.M W.mass) (j : ℕ), j < n →
     ∀ {q' : ℕ} (X : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) (Y : MixedSampleSpace → ZMod q')
     (E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n)) yo (δ : ℝ)

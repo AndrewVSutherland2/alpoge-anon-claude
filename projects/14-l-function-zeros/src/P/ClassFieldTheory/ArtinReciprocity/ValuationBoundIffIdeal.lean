@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ArtinReciprocity.IsArithFrobAtValuationBound
 import P.ClassFieldTheory.ArtinReciprocity.IdealEqIntermediateField
 import P.ClassFieldTheory.ArtinReciprocity.IsArithFrobAtRestrictNormal
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -61,4 +61,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

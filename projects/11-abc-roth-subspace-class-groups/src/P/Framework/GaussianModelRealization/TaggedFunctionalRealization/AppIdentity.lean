@@ -41,10 +41,10 @@ theorem matrixIdentity_65 [DecidableEq κ] (K : κ → M.Sub Unit) :
     ext k l
     simp [Matrix.sum_apply, mul_apply, one_apply]
 
-theorem comapSubmoduleEqMul (p : Matrix κ μ ℚ) (q : Matrix μ ι ℚ) (K : κ → M.Sub Unit) :
+theorem comapEqMul (p : Matrix κ μ ℚ) (q : Matrix μ ι ℚ) (K : κ → M.Sub Unit) :
     (mvPolynomialIffEval p K).comap q = mvPolynomialIffEval (p * q) K := by
   unfold mvPolynomialIffEval
-  rw [Finset.apply_inf_eq_inf_comp (Sub.comap q) (Sub.comapSubmoduleIdentity_3 q) (Sub.subEqTop_2 q)]
+  rw [Finset.apply_inf_eq_inf_comp (Sub.comap q) (Sub.comapIdentity_3 q) (Sub.subEqTop_2 q)]
   refine Finset.inf_congr rfl fun i _ => ?_
   exact Sub.comapEqV _ q (K i)
 

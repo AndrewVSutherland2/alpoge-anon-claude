@@ -58,7 +58,7 @@ lemma elimBound_4 (hZImpl : Z.ModelCondition) (s : ℝ) (hs : 0 ≤ s) (D : N) :
     mul_nonneg hh (by linarith : 0 ≤ -(Z.B D D + 2 * (-(r : ℝ)) * Z.B Z.H D
       + (-(r : ℝ)) ^ 2 * Z.B Z.H Z.H))]
 
-lemma coneImpl (hZImpl : Z.ModelCondition) (P D : N) (hP : 0 < Z.B P P) (hfP : 0 < Z.B Z.f P)
+lemma B_f_pos_of_sq_pos (hZImpl : Z.ModelCondition) (P D : N) (hP : 0 < Z.B P P) (hfP : 0 < Z.B Z.f P)
     (hD : 0 < Z.B D D) (hdInProof : 0 ≤ Z.B P D) : 0 < Z.B Z.f D := by
   obtain ⟨t, ht⟩ := hZImpl.rat D
   obtain ⟨p, hp⟩ := hZImpl.rat P
@@ -135,6 +135,6 @@ end index
 
 theorem index : CardCarrierCondition_2 := by
   intro K W N _ _ _ _ _ Z hZImpl
-  exact ⟨index.valuePos Z hZImpl, index.elimBound_4 Z hZImpl, index.coneImpl Z hZImpl, index.mprInProof Z hZImpl⟩
+  exact ⟨index.valuePos Z hZImpl, index.elimBound_4 Z hZImpl, index.B_f_pos_of_sq_pos Z hZImpl, index.mprInProof Z hZImpl⟩
 
 end Arithmetic.Parshin.PowBoundAddBoundLamSqLeData

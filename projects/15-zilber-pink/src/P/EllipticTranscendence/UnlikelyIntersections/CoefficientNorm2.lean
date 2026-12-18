@@ -306,13 +306,13 @@ theorem heightBound_16 (K : Type*) [Field K] [NumberField K] (x : K) :
   linarith
 
 theorem minpolyLeAffineHeight (α : ℂ) (hα0 : α ≠ 0) (hα : IsAlgebraic ℚ α) (hnr : ∀ m : ℕ, 0 < m → α ^ m ≠ 1) :
-    1 / (50 * ((minpoly ℚ α).natDegree : ℝ) ^ 3) ≤ IsogenyEstimates.affineHeightImpl α := by
+    1 / (50 * ((minpoly ℚ α).natDegree : ℝ) ^ 3) ≤ IsogenyEstimates.absoluteLogHeight α := by
   have hint : IsIntegral ℚ α := hα.isIntegral
   have hfd : FiniteDimensional ℚ ℚ⟮α⟯ := IntermediateField.adjoin.finiteDimensional hint
   have hnfImpl : NumberField ℚ⟮α⟯ := {}
   have he : 1 ≤ (minpoly ℚ α).natDegree := minpoly.natDegree_pos hint
   have hfin : Module.finrank ℚ ℚ⟮α⟯ = (minpoly ℚ α).natDegree := IntermediateField.adjoin.finrank hint
-  have hh : IsogenyEstimates.affineHeightImpl α = Height.logHeight₁ (AdjoinSimple.gen ℚ α) /
+  have hh : IsogenyEstimates.absoluteLogHeight α = Height.logHeight₁ (AdjoinSimple.gen ℚ α) /
       ((minpoly ℚ α).natDegree : ℝ) := by
     show NumberField.absLogHeight₁ α = _
     unfold NumberField.absLogHeight₁ NumberField.absMulHeight₁
@@ -429,6 +429,6 @@ end UnlikelyIntersections.HeightInequalities.FilterLtEqIoiVandermondeTransposeTh
 
 namespace UnlikelyIntersections.HeightInequalities
 
-theorem coefficientNormInProof_2 : UnlikelyIntersections.HeightInequalities.coefficientNormImpl := fun α hα0 hα hnr => FilterLtEqIoiVandermondeTransposeTheory.minpolyLeAffineHeight α hα0 hα hnr
+theorem coefficientNormInProof_2 : UnlikelyIntersections.HeightInequalities.NonTorsionHeightLowerBound := fun α hα0 hα hnr => FilterLtEqIoiVandermondeTransposeTheory.minpolyLeAffineHeight α hα0 hα hnr
 
 end UnlikelyIntersections.HeightInequalities

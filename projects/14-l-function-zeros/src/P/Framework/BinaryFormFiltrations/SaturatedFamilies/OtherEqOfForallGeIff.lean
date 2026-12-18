@@ -47,7 +47,7 @@ theorem addIdentity_442 {D D' : Data M k} (hg : D'.g = D.g) (hz : D'.z = D.z) {v
     funext fun j => by simp only [lab, hz, hw w hw']
   have hv0Impl : lab D' v 0 = ⊥ := by simpa [lab, hz, hvImpl] using (D.int v).2.2
   have hvs : ∀ j, lab D' v (j + 1) = lab D v j := fun j => by simp [lab, hz, hvImpl]
-  have hsecImpl := fun w (hw' : w ≠ v) => comapSubmoduleIdentity_41 (D.det w) (D.pairwise_point_ne hw') (monotoneLab D w) e
+  have hsecImpl := fun w (hw' : w ≠ v) => comapIdentity_41 (D.det w) (D.pairwise_point_ne hw') (monotoneLab D w) e
   have hsvImpl := addIdentity_199 (g := D.g v) hv0Impl hvs e
   ext x
   rw [arithmeticActionIff_2, specIffTop]
@@ -85,8 +85,8 @@ private theorem stepIdentity_63 {D D' : Data M k} (hg : D'.g = D.g) (hz : D'.z =
     have hl : (D.g v 0 0, D.g v 0 1) ≠ 0 := fun h0 => D.det v (by simp_all [Matrix.det_fin_two])
     have hG := addIdentity_442 hg hz hvImpl hw (D.sectionCoeffCountAt a)
     refine le_antisymm (iffLeRfl.2 ?_) (iffLeRfl.2 ?_)
-    · rw [hG, comapSubmoduleIff, (D.saturatedHull _).sat _ _ _ hl]; exact iffLeRfl.1 le_rfl
-    · rw [← (D'.saturatedHull _).sat _ _ _ hl, ← comapSubmoduleIff, ← hG]; exact iffLeRfl.1 le_rfl
+    · rw [hG, comapIff, (D.saturatedHull _).sat _ _ _ hl]; exact iffLeRfl.1 le_rfl
+    · rw [← (D'.saturatedHull _).sat _ _ _ hl, ← comapIff, ← hG]; exact iffLeRfl.1 le_rfl
   · rw [h0, h0Impl]
     exact SaturatedFamily.ext (funext fun e' => (D'.botIdentity_3 e').trans (D.botIdentity_3 e').symm)
 

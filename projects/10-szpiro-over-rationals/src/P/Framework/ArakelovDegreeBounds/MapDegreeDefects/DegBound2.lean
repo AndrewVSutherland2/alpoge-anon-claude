@@ -56,13 +56,13 @@ theorem integralIdentityLeLog_2 [DecidableEq ι] (hS : A.IsStepGenerated S) {g :
       one_smul]
   have := d.rationalImage g S hS inj
   have := mul_le_mul_of_nonneg_left (logBound_122 hq) (FiniteMassSubmoduleSystem.valueNonneg_5 S)
-  rw [ArakelovDegree.integralMapDegreeDefect, restrictedKernel, comapSubmoduleEqBot hs', inf_bot_eq, degEqZero]
+  rw [ArakelovDegree.integralMapDegreeDefect, restrictedKernel, comapEqBot hs', inf_bot_eq, degEqZero]
   linarith
 
 theorem integralIdentityLeCard {X : A.M.Sub (ι ⊕ κ)} (hX : A.IsStepGenerated X) :
     d.integralMapDegreeDefect X (projLeftMatrix ι κ) ≤ Fintype.card (ι ⊕ κ) * Real.log 2 := by
   have := d.cut X hX
-  rw [ArakelovDegree.integralMapDegreeDefect, matrixEqEvalDistinct, d.directSum _ _ subInProof_21 (comapSubmoduleSub _ hX), degEqZero]
+  rw [ArakelovDegree.integralMapDegreeDefect, matrixEqEvalDistinct, d.directSum _ _ subInProof_21 (comapSub _ hX), degEqZero]
   linarith
 
 theorem integralIdentityEqLog (hS : A.IsStepGenerated S) {q : ℤ} (hq : q ≠ 0) :
@@ -117,9 +117,9 @@ theorem degBoundInProof [DecidableEq ι] (hS : A.IsStepGenerated S) (hS' : A.IsS
   have cast : intMatrixCast ℚ g = fromBlocks 1 1 0 1 := by
     ext (k | k) (i | i) <;> simp [g, one_apply]
   have himageInProof : firstProjection (rationalImage g (directSumSubspace S S')) = S ⊔ S' := by
-    rw [firstProjection, ← rationalImage, ← evalDistinctIdentity, proj, rationalImage, matrixIdentity_118, oneIdentity_8, directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS]
+    rw [firstProjection, ← rationalImage, ← evalDistinctIdentity, proj, rationalImage, matrixIdentity_118, oneIdentity_8, directSumIdentity, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS]
   have hflatImpl : flat (rationalImage g (directSumSubspace S S')) = S ⊓ S' := aEqB fun y => by
-    simp only [submoduleSystemIffArithmeticAction, specIffTop, iffIff, directSumSubmodulesIffInl, arithmeticActionCastRingHom, cast, arithmeticActionEqElim_2, arithmeticActionEqEval, arithmeticActionEqZero, zero_add]
+    simp only [submoduleSystemIffArithmeticAction, specIffTop, iffIff, directSumIffInl, arithmeticActionCastRingHom, cast, arithmeticActionEqElim_2, arithmeticActionEqEval, arithmeticActionEqZero, zero_add]
     constructor
     · rintro ⟨x, ⟨h, h'⟩, e⟩
       have e₁ : ((fun i => x (.inl i)) + fun i => x (.inr i)) = 0 := funext fun i => congrFun e (.inl i)

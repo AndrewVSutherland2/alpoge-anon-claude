@@ -38,7 +38,7 @@ theorem _root_.Arithmetic.ScaleRegime.zModLeFinrankBound_2 (n : ℕ) {C₀ : ℕ
     _ ≤ s.J⁻¹ ^ 3 := mul_le_of_le_one_right (by positivity) (by rw [← div_eq_mul_inv, div_le_one]        <;> linarith)
 theorem _root_.Arithmetic.ScaleRegime.distBound_63 (n C₀ : ℕ)
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)), ∀ j < n, ∀ L L', IsUniformLocal L → IsUniformLocal L' → eventProbability (fun ω => L ω ≠ L' ω) ≤ s.J⁻¹ ^ 3 →
+    (T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)), ∀ j < n, ∀ L L', IsUniformLocal L → IsUniformLocal L' → eventProbability (fun ω => L ω ≠ L' ω) ≤ s.J⁻¹ ^ 3 →
     dist (T.q j L) (T.q j L') ≤ 1 := by
   filter_upwards [Arithmetic.ScaleRegime.nLeLam 2 (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega)),
     Arithmetic.ScaleRegime.logBound_50 n C₀,
@@ -58,7 +58,7 @@ theorem _root_.Arithmetic.ScaleRegime.distBound_63 (n C₀ : ℕ)
   nlinarith
 theorem _root_.Arithmetic.ScaleRegime.distBound_64 (n C₀ : ℕ)
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)), ∀ j < n, ∀ a : ℝ≥0, s.lam * (Arithmetic.ScaleRegime.sumIffAeval s) ≤ a → a ≤ s.lam ^ 17 → ∀ E₁ E₂ c, IsUniformLocal (pairVariables E₁ E₂) →
+    (T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)), ∀ j < n, ∀ a : ℝ≥0, s.lam * (Arithmetic.ScaleRegime.sumIffAeval s) ≤ a → a ≤ s.lam ^ 17 → ∀ E₁ E₂ c, IsUniformLocal (pairVariables E₁ E₂) →
     dist (polynomialInProof_2 T j E₁ E₂ c) ((polynomialInProof_2 T j E₁ E₂ c).truncate a) ≤ s.tiImpl 17 := by
   filter_upwards [Arithmetic.ScaleRegime.distBound_23 17 (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega)),
     Arithmetic.ScaleRegime.lamBound_16,

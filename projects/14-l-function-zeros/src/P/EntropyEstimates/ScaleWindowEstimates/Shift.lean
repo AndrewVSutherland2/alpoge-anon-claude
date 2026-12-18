@@ -27,7 +27,7 @@ private theorem actInProof_25 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ Δ
 
 private theorem pushEqFam_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ Δ : Type} [Fintype Γ] [Fintype Δ] (y : FamImpl w (Γ × Δ))
     (X : MixedSampleSpace → Δ) :
-    (FamilyOperations.push (FamilyOperations.comapSubmodule (Equiv.prodComm Δ Γ) (FamilyOperations.uniqueApplySymmApply _) y)).Y X = (FamImpl.proj y).Y X := by
+    (FamilyOperations.push (FamilyOperations.comap (Equiv.prodComm Δ Γ) (FamilyOperations.uniqueApplySymmApply _) y)).Y X = (FamImpl.proj y).Y X := by
   classical
   by_cases h : ∃ U : MixedSampleSpace → Γ, IsUniformLocal (pairVariables X U)
   · obtain ⟨U, hU⟩ := h
@@ -180,8 +180,8 @@ theorem shift (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w 
   intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 _ qInProof _ _ Q _ _ hLogLePow_11 J N₁ _ hN₁
   classical
   set hat : FamImpl w (AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N) :=
-    FamilyOperations.comapSubmodule (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun
-      (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    FamilyOperations.comap (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun
+      (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
   let hMap_290 : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N → (matrixInProof_2 κ m → ZMod N₁) → AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N := fun p D =>
     (fun α => p.1 α + ((matrixInProof_47 𝓔 N p.2 α - matrixInProof_47 𝓔 N (zMod_15 p.2 D) α : ℤ) : ZMod (Q α.2)), zMod_15 p.2 D)
   let act : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N → (matrixInProof_2 κ m → ZMod N₁) → AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N := fun p D =>
@@ -228,8 +228,8 @@ theorem shift (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w 
       push_cast
       ring
     have e : hat.Y (fun o => hMap_290 (A o) (X o)) = hat.Y A := by
-      show (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (hMap_290 (A o) (X o)).1 (hMap_290 (A o) (X o)).2) =
-        (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (A o).1 (A o).2)
+      show (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (hMap_290 (A o) (X o)).1 (hMap_290 (A o) (X o)).2) =
+        (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (A o).1 (A o).2)
       simp only [hg]
     rw [e, dist_self]
   have hoff : ∀ p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N, ∀ D : matrixInProof_2 κ m → ZMod N₁,

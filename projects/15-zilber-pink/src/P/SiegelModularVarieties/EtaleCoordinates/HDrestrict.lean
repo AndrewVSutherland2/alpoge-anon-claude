@@ -39,7 +39,7 @@ private lemma derivEqMatrix (L : Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ) {F :
   rw [h.deriv]
   rfl
 
-private lemma mulMemV_2 (extInProof : U1Impl) (hU2Impl : U2Impl) (hB0 : constantZeroImpl)
+private lemma mulMemV_2 (extInProof : U1Impl) (hU2Impl : U2Impl) (hB0 : LinearODEUniqueness)
     {𝔥 V : Submodule ℂ (Matrix n n ℂ)} {b : Matrix n n ℂ}
     (hV : ∀ a ∈ 𝔥, ∀ z ∈ V, a * z - z * a ∈ V) (hb : ∀ a ∈ 𝔥, a * b - b * a ∈ V)
     {C Ω : ℂ → Matrix n n ℂ} {T : Set ℂ} (isOpenInProof_32 : IsOpen T) (isPreconnectedInProof_12 : IsPreconnected T)

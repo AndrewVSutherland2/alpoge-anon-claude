@@ -8,7 +8,7 @@ namespace EffectiveDefinability
 open MvPolynomial Filter DynamicalSetting ErgodicHeights.A AnalyticAtCondition_3
 abbrev Pt (N : ℕ) := Fin (N + 1) → ℂ
 abbrev valuationSubringTotalDegree (N M : ℕ) := Fin (N + 1) ⊕ Fin (M + 1) → ℂ
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {ι : Type} (b : ℕ)
 def CsImpl (U Z : Set (ι → ℂ)) : Prop := ∃ A : Fin b → valuationSubringInProof ι, (∀ i, (A i).totalDegree ≤ b) ∧ Z = {x ∈ U | ∀ i, eval x (A i) = 0}
 def ValuationSubringTotalDegreeCondition_2 (r : ℕ) (S : Set (ι → ℂ)) : Prop := ∀ π : Fin r → valuationSubringInProof ι, (∀ i, (π i).totalDegree ≤ 1) →
@@ -39,7 +39,7 @@ def SizedSubfieldCondition (f : MvPolynomialIsHomogeneousAlgebraic ℂ N d) (Y Z
 def IsAlgebraicCoeffCondition (g : valuationSubringInProof ι) : Prop := (∀ m, IsAlgebraic ℚ (g.coeff m)) ∧ ∃ e, g.IsHomogeneous e
 def detLog (x : ι → ℂ) : Set (ι → ℂ) := {y | y ≠ 0 ∧ ∀ g, IsAlgebraicCoeffCondition g → eval x g = 0 → eval y g = 0}
 def subalgebraInProof_20 (y : ι → ℂ) : Prop := ∀ i, IsAlgebraic ℚ (y i)
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 def ValuationSubringIsTranscendenc (k : ℕ) (P : ∀ {N d : ℕ}, MvPolynomialIsHomogeneousAlgebraic ℂ N d → Set (Pt N) → Prop) : Prop := ∀ N d (f : MvPolynomialIsHomogeneousAlgebraic ℂ N d) Y, QuantitativeComputableCondition k f → SizedImpl k Y → P f Y
 def SubringContainsSpecialLinear : Prop := ∀ (ι : Type) [Fintype ι] (p : Ideal (valuationSubringInProof ι)) r, elimInr p r → ∀ x ∉ idealMvPolynomial_9 p, ∃ (π : Fin (r + 1) → valuationSubringInProof ι) (A₀ : valuationSubringInProof (Fin (r + 1))), (∀ i, (π i).totalDegree ≤ 1) ∧
   eval (ev π x) A₀ ≠ 0 ∧ ∀ A, bind₁ π A ∈ p ↔ A₀ ∣ A
@@ -54,7 +54,7 @@ def matrixInProof_191 : Prop := ∀ M d (θ : MvPolynomialIsHomogeneousAlgebraic
 def AevalConditionSubringCondition : Prop := ∀ A M d (θ : MvPolynomialIsHomogeneousAlgebraic ℂ M d) S b, 2 ≤ d → IrredInlCondition S → ValuationSubringUnivCondition b θ S → DistBoundValuationSubringCondition A θ S
 def AevalCondition_15 : Prop := ∀ N d (f : MvPolynomialIsHomogeneousAlgebraic ℂ N d) Y b, 2 ≤ d → subringInProof_5 b f Y → MvPolynomialEvalCondition_8 f.cardLeFinrank Y
 section hom
-variable {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Pt M)} (H : HomogeneousImpl θ B) (l : ℕ) (c : ErgodicHeights.V.V H →ₗ[ℂ] ℂ)
+variable {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Pt M)} (H : GroupUniformization θ B) (l : ℕ) (c : ErgodicHeights.V.V H →ₗ[ℂ] ℂ)
 def evalGtIdentity (p : ErgodicHeights.V.V H × ErgodicHeights.V.U H) : Pt M := Complex.exp (c p.1) • H.Φ ((l : ℂ) • p.1, (l : ℂ) ^ 2 • p.2)
 def M1Impl : Prop := ∀ z₀ ∈ weierstrassPIdentity H, ∀ (a : ErgodicHeights.V.V H →ᵃ[ℂ] ErgodicHeights.V.U H) (b : ErgodicHeights.V.V H →ᵃ[ℂ] ℂ), ErgodicHeights.V.matrixInProof_9 H z₀ a b → ∃ χ : ℂ, ∀ z u,
   evalGtIdentity H l c (z + z₀, u + a z) = (χ * Complex.exp (l ^ 2 * b z)) • evalGtIdentity H l c (z, u)
@@ -96,7 +96,7 @@ def ComputableSizedCondition_3 : Prop := ∃ G T : ℕ → ℕ, Computable G ∧
     SizedImpl (G σ) Z ∧ Z ⊆ Y ∧ MvPolynomialEvalCondition_8 f.cardLeFinrank Z ∧ Y ∩ f.small (1 / (G σ + 1)) ⊆ Z
 def SubmoduleQuantitativeCondition : Prop := submoduleInProof_44 → NumberFieldHeightCondition → SubalgebraAtTopCondition → ComputableSizedCondition_2 → ComputableSizedCondition_3
 def QuantitativeCondition_4 : Prop := ComputableSizedCondition_3 → ComputableSizedCondition
-theorem rangeEqIdeal (h : ComputableSizedCondition_3) : QuantitativeImpl := by
+theorem rangeEqIdeal (h : ComputableSizedCondition_3) : ComputablePreperiodicClosure := by
   obtain ⟨G, T, a, b, -, c⟩ := h
   exact ⟨G, T, a, b, c⟩
 end EffectiveDefinability

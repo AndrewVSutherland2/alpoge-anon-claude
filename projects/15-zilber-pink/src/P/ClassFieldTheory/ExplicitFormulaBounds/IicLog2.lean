@@ -7,7 +7,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.VonMangoldtArithmeticFunction
 import P.ClassFieldTheory.ExplicitFormulaBounds.IicLeLog
 import P.ClassFieldTheory.ExplicitFormulaBounds.IicBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -157,4 +157,4 @@ theorem iicLog_4 {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ) (c : ι �
   · linarith [hU, hm2Impl, hMulEqMulNonneg_22, hP']
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

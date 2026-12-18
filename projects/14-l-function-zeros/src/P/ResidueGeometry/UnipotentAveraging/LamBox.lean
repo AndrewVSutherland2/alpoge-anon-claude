@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 public import P.ResidueGeometry.ResidueFamilies.SumLeData2
 public import P.ResidueGeometry.UnipotentAveraging.AppStepCondition
 
@@ -25,7 +25,7 @@ def ex (n j : ℕ) : ℕ := 50 + 2 * (n - j)
 def boxSubmoduleZMod_2 (K : Type) [Field K] {m : ℕ} (i : Fin (m + 1)) : K := (((i : ℕ) + 1 : ℕ) : K)
 def Box.submoduleZMod_5 {q q' : ℕ} (B : Box q q') : MixedSampleSpace → ZMod q := moveVar (B.g 6) B.X
 
-variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} {n : ℕ} {lam η : ℝ} (T : TowerConstantsImpl W n lam η)
+variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} {n : ℕ} {lam η : ℝ} (T : DigitLevelRules W n lam η)
 variable {q : ℕ} [NeZero q]
 
 structure submoduleInProof_7 (j : ℕ) (δ : ℝ) (yo : (MixedSampleSpace → ZMod q) → W.M.F) : Prop where

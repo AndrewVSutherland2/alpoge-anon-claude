@@ -118,11 +118,11 @@ theorem computableInProof_135 : Computable arithmeticInProof_20 := by
   have step : Computable (arithmeticAbelianHeights_37 G) := coeffIdentity depEqQ_2 parts
   exact coeffIdentity (step.comp (coeffIdentity (step.comp (step.comp (step.comp step))) hN)) (computableGtFactorial_4 (coeffIdentity parts depEqQ_2))
 
-theorem computableFinrankBound_2 {zilberPinkHeightsIdentity : ℕ → ℕ} {finrankBound_3 : ℕ → ℕ → ℕ} (hk : Computable zilberPinkHeightsIdentity) (ht : Computable₂ finrankBound_3) :
-    Computable₂ (finrankBoundTower zilberPinkHeightsIdentity finrankBound_3) := by
+theorem computableFinrankBound_2 {argumentInProof_168 : ℕ → ℕ} {finrankBound_3 : ℕ → ℕ → ℕ} (hk : Computable argumentInProof_168) (ht : Computable₂ finrankBound_3) :
+    Computable₂ (finrankBoundTower argumentInProof_168 finrankBound_3) := by
   obtain ⟨hZImpl, hH, hD, -, -, -, -, -, -, -, hF⟩ := computableFactorial_32
   have hG : Computable (towerInProof_5 PrimeCharPCondition.arithmeticSubmoduleMatrix_3 NumberFieldLogHeightCondition_5.mulHeightInProof arithmeticInProof_20
-      fun b => zilberPinkHeightsIdentity (submoduleExtInl b)) :=
+      fun b => argumentInProof_168 (submoduleExtInl b)) :=
     computableGtRange_15 (coeffIdentity (coeffIdentity (coeffIdentity (coeffIdentity (coeffIdentity hD hZImpl) hH) computableInProof_135) (hk.comp hF))
       (coeffMemW (computableGtC 100) (computableGtPow (coeffIdentity depEqQ_2 (computableGtC 1)) (computableGtC 5))))
   have hF₁ : Computable fun p : ℕ × ℕ => submoduleExtInl p.1 := hF.comp Computable.fst
@@ -132,8 +132,8 @@ theorem computableFinrankBound_2 {zilberPinkHeightsIdentity : ℕ → ℕ} {finr
     coeffIdentity (coeffIdentity Computable.fst (coeffMemW (computableGtC 2) Computable.snd)) (computableGtC 5)
   exact Computable₂.mk ((computableFinrankBound_3 hG hT).comp Computable.fst hb)
 
-theorem abcStatement_9 {zilberPinkHeightsIdentity : ℕ → ℕ} {finrankBound_3 : ℕ → ℕ → ℕ} (hV : ModelCardCondition zilberPinkHeightsIdentity finrankBound_3) (hk : Computable zilberPinkHeightsIdentity)
+theorem abcStatement_9 {argumentInProof_168 : ℕ → ℕ} {finrankBound_3 : ℕ → ℕ → ℕ} (hV : ModelCardCondition argumentInProof_168 finrankBound_3) (hk : Computable argumentInProof_168)
     (ht : Computable₂ finrankBound_3) : AbcStatement.ComputableSharpInequalityAtCondition :=
-  ⟨finrankBoundTower zilberPinkHeightsIdentity finrankBound_3, computableFinrankBound_2 hk ht, abcStatementSharpInequalityAt_3 hV⟩
+  ⟨finrankBoundTower argumentInProof_168 finrankBound_3, computableFinrankBound_2 hk ht, abcStatementSharpInequalityAt_3 hV⟩
 
 end Arithmetic.WittVectorMethod.ArithmeticCondition_3

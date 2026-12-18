@@ -170,13 +170,13 @@ variable (q : ℕ) (ι : ℕ ↪ ℕ)
 def linearForm (a : ℕ →₀ ZMod q) : MixedSampleSpace → ZMod q := fun ω => a.sum fun l c => c * coordVar q (ι l) ω
 def coordIndices (n : ℕ) : Finset MixedAlphabetIndex := (Finset.range n).image fun l => coordIndex q (ι l)
 private theorem renamingArithmeticAction_2 (hq : 2 ≤ q) {g : stableGL (ZMod q)} {n : ℕ} (h : stableGL.ActsBelow g n) :
-    Renaming (SymmCompCompSymmTheory.arithmeticActionImpl ι hq g.1) (coordIndices q ι n) :=
+    Renaming (SymmCompCompSymmTheory.glToPerm ι hq g.1) (coordIndices q ι n) :=
   SymmCompCompSymmTheory.renamingGt_2 ι hq (SymmCompCompSymmTheory.arithmeticActionIdentity_71 ι hq g.1) (fun ω _ => SymmCompCompSymmTheory.arithmeticActionIdentity_67 ι hq g.1 ω)
     (fun l hl => h.1 l (by simpa using hl)) fun l hl => h.2 l (Finset.mem_range.1 hl)
 theorem existsSubgroupZMod_2 : ∃ ρ : stableGL (ZMod q) →* mixedRenamingGroup, 2 ≤ q → ∀ g, (∀ a, moveVar (ρ g) (linearForm q ι a) = linearForm q ι (g.1 a)) ∧
     ∀ n, stableGL.ActsBelow g n → Renaming (ρ g).1 (coordIndices q ι n) := by
   by_cases hq : 2 ≤ q
-  · refine ⟨((SymmCompCompSymmTheory.arithmeticActionImpl ι hq).comp (stableGL (ZMod q)).subtype).codRestrict (renamingGroup MixedAlphabetIndex) fun g => ?_,
+  · refine ⟨((SymmCompCompSymmTheory.glToPerm ι hq).comp (stableGL (ZMod q)).subtype).codRestrict (renamingGroup MixedAlphabetIndex) fun g => ?_,
       fun _ g => ⟨fun a => funext fun ω => SymmCompCompSymmTheory.arithmeticActionIdentity_71 ι hq g.1 ω a, fun n => renamingArithmeticAction_2 q ι hq⟩⟩
     obtain ⟨n, hn⟩ := (stableGL.atTopSubgroup g).exists
     exact ⟨_, renamingArithmeticAction_2 q ι hq hn⟩

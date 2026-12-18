@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven.Field
 
-open Classical MvPolynomial Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven.ExplicitInequalitiesImpl IntermediateField NumberField Height Module
+open Classical MvPolynomial Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven.ExplicitInequalitiesImpl IntermediateField NumberField Height Module
 open IsDedekindDomain TwoAdicEighthPowers
 
 namespace andAssoc
@@ -1353,8 +1353,8 @@ theorem polynomialDistinct_12 {L : Type} [Field L] [Algebra ℂ L] (π : L)
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
     obtain ⟨colIdentityMemValuationSubring, s1, hs1, e1⟩ := hp
-    obtain ⟨BinaryPolynomialImpl, s2, hs2Impl, e2⟩ := hq
-    refine ⟨Polynomial.C s2 * colIdentityMemValuationSubring + Polynomial.C s1 * BinaryPolynomialImpl, s1 * s2, by simp [hs1, hs2Impl], ?_⟩
+    obtain ⟨argumentInProof_136, s2, hs2Impl, e2⟩ := hq
+    refine ⟨Polynomial.C s2 * colIdentityMemValuationSubring + Polynomial.C s1 * argumentInProof_136, s1 * s2, by simp [hs1, hs2Impl], ?_⟩
     simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_C, e1, e2, map_mul]
     simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     ring

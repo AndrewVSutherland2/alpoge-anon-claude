@@ -16,7 +16,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem rangeLeIdealInclusion (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem rangeLeIdealInclusion (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (f : ι → MvPolynomialSubringCondition L) (n m F : ℕ) (Λ : ℝ) (q : ℕ) [NeZero q]
       (X : MixedSampleSpace → expIdentity E.w.D q) (a : ι) (τ : L ≃ₐ[ℚ] L) (i : ℕ), E.NLeMDepthLeDisjointNLeMData f n m F Λ → f a τ i ≠ 0 →
       IntegralIdentityLogCondition E.w E.sc m q → E.TopCondition m (2 * F) q → (q : ℝ) * E.Υ ≤ Real.exp (E.Z ^ 2) → IsUniformLocal X →

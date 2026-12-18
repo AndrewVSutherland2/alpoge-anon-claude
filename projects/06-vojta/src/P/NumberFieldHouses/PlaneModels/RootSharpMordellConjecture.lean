@@ -78,7 +78,7 @@ private lemma cardLePow (δ N d : ℕ) (hN : N ≤ δ) :
       · exact Nat.le_self_pow (by norm_num) d
     _ = (15 * δ * d) ^ 10 := by ring
 
-theorem rootSharpMordellConjecture_8 : ExplicitConstantsFormCondition_3 := by
+theorem planeBound_of_modelBound : ExplicitConstantsFormCondition_3 := by
   intro hdInProof smoothCurve_4 d δ K _ _ i G H hd hG hasLargeHeightMvPolynomial hH P hP j
   obtain ⟨N, hNatDegreeBound_2, G', α, β, lam, dataLam, hsum, hpts⟩ := hdInProof δ K i G H hG hasLargeHeightMvPolynomial hH
   rw [hd] at hsum hpts

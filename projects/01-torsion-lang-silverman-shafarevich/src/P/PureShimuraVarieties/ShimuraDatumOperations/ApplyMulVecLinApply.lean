@@ -119,7 +119,7 @@ theorem matrixIdentity_241 (o : D.SubSubmoduleCondition (D.cenImpl U) y) (h : x 
   simp only [matrixInProof_21, add_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec]
   rw [e z hz, e _ (submoduleMembership_21 o hz)]
 
-theorem addBoundSubmoduleBound (s2 : SiegelModularVarieties.S2Impl) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (fd : F.RelBoundSubmoduleSubmoduleCondition_2) : F.RelBoundSubmoduleSubmoduleCondition := by
+theorem addBoundSubmoduleBound (s2 : SiegelModularVarieties.S2Impl) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (fd : F.RelBoundSubmoduleSubmoduleCondition_2) : F.RelBoundSubmoduleSubmoduleCondition := by
   intro D P c U y c0 o
   obtain ⟨⟨N, d⟩, -, ⟨a, ha, hz⟩, optionEquivLeftEqPolynomial, -⟩ := addBound_3 D U y o
   obtain ⟨s, z, idealEqTop, sp⟩ := submoduleBound_45 (D.cenImpl U)
@@ -178,7 +178,7 @@ theorem valuePos_239 {K : Set (MatrixMvPolynomialCondition D.n ℝ)} (kX : K ⊆
         rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; nlinarith)
     refine (mul_le_mul (min_le_left _ _) s (by positivity) (by positivity)).trans (le_trans (le_of_eq ?_) this)
     field_simp
-theorem evalEqFderiv (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (o : D.SubSubmoduleCondition U y)
+theorem evalEqFderiv (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (o : D.SubSubmoduleCondition U y)
     (f : ∀ K ⊆ D.X, IsCompact K → (D.relBound_6 (D.submoduleSubmodule U y) K).Finite) {U' : CoeffConstantZeroCondition D.n} (o' : D.SubSubmoduleCondition U' x) {O : Set (MatrixMvPolynomialCondition D.n ℝ)}
     (op : IsOpen O) (hXMemValuationSubring : x ∈ O) (p : memPts D.n → Prop) (a : ∀ γ, p γ → ArithmeticActionCondition_2 D.L D.y₀ γ)
     (h : ∀ v ∈ O ∩ D.submoduleSubmodule U' x, ∃ γ, p γ ∧ v ∈ arithmeticAction γ '' D.submoduleSubmodule U y) : ∃ γ, p γ ∧ D.submoduleSubmodule U' x ⊆ arithmeticAction γ '' D.submoduleSubmodule U y := by
@@ -189,14 +189,14 @@ theorem evalEqFderiv (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmodul
       obtain ⟨γ, b, c⟩ := h v ⟨hvImpl.1.1, hvImpl.2⟩
       exact ⟨_, ⟨⟨⟨γ, a γ b, rfl⟩, v, c, Metric.ball_subset_closedBall hvImpl.1.2, hvImpl.2.1⟩, γ, b, rfl⟩, c⟩
   exact ⟨γ, b, c⟩
-theorem isCompactRelBound (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (submoduleInProof_37 : F.RelBoundSubmoduleSubmoduleCondition) : F.IsCompactRelBoundCondition := by
+theorem isCompactRelBound (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (submoduleInProof_37 : F.RelBoundSubmoduleSubmoduleCondition) : F.IsCompactRelBoundCondition := by
   intro D U y o
   have f : ∀ K ⊆ D.X, IsCompact K → (D.relBound_6 (D.submoduleSubmodule U y) K).Finite := fun K a b =>
     let ⟨c, c0, h⟩ := valuePos_239 a b
     (submoduleInProof_37 D 1 c U y c0 o).subset fun _ m => ⟨m.1, m.2.mono (Set.inter_subset_inter_right _ h)⟩
   exact ⟨f, fun M U' y' o' s => evalEqFderiv lv dimInProof_3 mulVecLinArithmeticAction ch o f o' isOpen_univ trivial (· ∈ D.subMembership M)
     (fun γ h => (((lv D M).1 γ).1 h).1) fun v hvImpl => let ⟨γ, a, w, b, e⟩ := s hvImpl.2; ⟨γ, a, w, b, e.symm⟩⟩
-theorem isOfFinAddOrderInProof (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (fkImpl : F.IsCompactRelBoundCondition) : F.IsOpenSubmoduleSubmoduleCondition := by
+theorem isOfFinAddOrderInProof (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (fkImpl : F.IsCompactRelBoundCondition) : F.IsOpenSubmoduleSubmoduleCondition := by
   rintro D U y O o op ⟨x, hXMemValuationSubring, hx⟩
   by_contra ne
   have auImpl : ∀ γ ∈ D.subMembership 3, ArithmeticActionCondition_2 D.L D.y₀ γ := fun γ h => (((lv D 3).1 γ).1 h).1

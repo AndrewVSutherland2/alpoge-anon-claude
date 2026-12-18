@@ -232,7 +232,7 @@ theorem cellIff : ∃ C : MeasurableSpaceMeasureFinCellData ℝ (M.Sub Unit), C.
   have comm : L2Filtration.TopComapBoundConstData (fun _ : Unit => n.up) fun _ => n.totalDegreeIffEval :=
     ⟨fun _ => n.topInProof, fun _ _ => ⟨n.topInProof.constSmul, n.topInProof.constSmulConst⟩⟩
   obtain ⟨C₀, coord, comapBound⟩ := comm.cellIff
-  let C := C₀.comapSubmodule (fun q => q ()) (measurable_pi_apply ())
+  let C := C₀.map (fun q => q ()) (measurable_pi_apply ())
   have up : ∀ a, C.cell (Set.Ici a) = n.up.step a := fun a => (coord () a).1
   have totalDegreeIffEval : ∀ a, C.cell (Set.Iic (-a)) = n.totalDegreeIffEval.step a := fun a =>
     (congrArg C₀.cell (Set.ext fun q => le_neg)).trans (coord () a).2
@@ -266,7 +266,7 @@ theorem measurableIdCellIdentityEq {Φ : M.toSubmoduleSystem.Hom M'.toSubmoduleS
   · rw [instMulIdentityCard, instMulIdentityCard, valueEqZero_616 hf, valueEqZero_616 hf, map_zero]
 theorem measurableNegFramePreGt (f : ℝ → K) : n.existsCharZeroIsAlgClosed.instMulIdentityCard f = n.instMulIdentityCard fun a => f (-a) := by
   by_cases hf : MeasurableSetRangeCountableCellData f
-  · refine algHomCellIdentityEq measurable_neg (fun E hE => n.existsCharZeroIsAlgClosed.framePreEqCell (C := n.framePre.comapSubmodule _ measurable_neg)
+  · refine algHomCellIdentityEq measurable_neg (fun E hE => n.existsCharZeroIsAlgClosed.framePreEqCell (C := n.framePre.map _ measurable_neg)
       (fun a => ?_) (fun a => ?_) hE) hf
     · exact (congrArg n.framePre.cell (Set.ext fun b => le_neg)).trans (n.framePreEqStep_2 a)
     · exact (congrArg n.framePre.cell (Set.ext fun b => neg_le)).trans (n.framePreEqStep (-a))
@@ -366,8 +366,8 @@ private theorem stepEqCell_2 (a : ℝ) : (subMembershipMem hh).up.step a = C.cel
   C.subMembershipEqCell _ hh.measurableGtENNReal hh.mem.coeFn_toLp a
 private theorem stepEqCell_3 (a : ℝ) : (subMembershipMem hh).totalDegreeIffEval.step a = C.cell {x | a ≤ -h x} :=
   C.subMembershipEqCell _ hh.measurableGtENNReal.neg ((Lp.coeFn_neg _).trans hh.mem.coeFn_toLp.neg) a
-theorem comapSubmoduleCellEq {f : ℝ → K} (hf : MeasurableSetRangeCountableCellData f) : (subMembershipMem hh).instMulIdentityCard f = addIdentity_57 C (f ∘ h) :=
-  algHomCellIdentityEq hh.measurableGtENNReal (fun _ => (subMembershipMem hh).framePreEqCell (C := C.comapSubmodule h hh.measurableGtENNReal) (fun a => (stepEqCell_2 hh a).symm)
+theorem mapCellEq {f : ℝ → K} (hf : MeasurableSetRangeCountableCellData f) : (subMembershipMem hh).instMulIdentityCard f = addIdentity_57 C (f ∘ h) :=
+  algHomCellIdentityEq hh.measurableGtENNReal (fun _ => (subMembershipMem hh).framePreEqCell (C := C.map h hh.measurableGtENNReal) (fun a => (stepEqCell_2 hh a).symm)
     fun a => (congrArg C.cell (Set.ext fun _ => neg_le_neg_iff.symm)).trans (stepEqCell_3 hh (-a)).symm) hf
 theorem nIdentity_8 {n : MatrixZModCondition M} (h₁ : ∀ a, C.cell {x | a ≤ h x} = n.up.step a)
     (h₂ : ∀ a, C.cell {x | a ≤ -h x} = n.totalDegreeIffEval.step a) : subMembershipMem hh = n :=

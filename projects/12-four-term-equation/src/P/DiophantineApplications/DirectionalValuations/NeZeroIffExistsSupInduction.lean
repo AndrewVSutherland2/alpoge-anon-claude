@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace subalgebraElim_2
@@ -134,7 +134,7 @@ theorem arithmeticMemR_4 (hD : ∀ g ∈ R, D g ∈ R) {g : F} (hg : U R g) : Ar
 
 theorem arithmeticMemR_2 (hD : ∀ g ∈ R, D g ∈ R) (hδ : ∀ g ∈ R, δ g ∈ R) {g h : F} (hg : U R g)
     (hh : U R h) : Arithmetic.LevelSeven.jjImpl D δ g h ∈ R := by
-  unfold Arithmetic.LevelSeven.jjImpl Arithmetic.FourTermSeventhPowers.symbol
+  unfold Arithmetic.LevelSeven.jjImpl Arithmetic.ValuationComplexes.symbol
   rw [div_eq_mul_inv, div_eq_mul_inv]
   exact mul_mem (mul_mem (sub_mem (mul_mem (hδ g hg.1) (hD h hh.1))
     (mul_mem (hδ h hh.1) (hD g hg.1))) (mulMemMulInv hg hh).2) algebraMapMemMapOfNat.2
@@ -171,13 +171,13 @@ theorem rMembership_22 {x y : F} (hx : x ∈ R) (hy : U R y) : x / y ∈ R := by
   rw [div_eq_mul_inv]; exact mul_mem hx hy.2
 
 theorem primrecSuccEqZero_149 (hw : ∀ g ∈ R, 0 ≤ primrecSucc (w g)) (hvImpl : elimInProof_6 R v) : primrecSucc (maxCoordinateValuation w v) = 0 := by
-  unfold Arithmetic.FourTermSeventhPowers.maxCoordinateValuation
+  unfold Arithmetic.ValuationComplexes.maxCoordinateValuation
   have h1 := primrecSuccNonneg_27 Finset.univ (fun i => w (v i)) fun i => (primrecSuccEqZero_166 hw (hvImpl i i).1).ge
   have h2 := primrecSuccNonpos_3 Finset.univ (fun i => w (v i)) fun i => (primrecSuccEqZero_166 hw (hvImpl i i).1).le
   omega
 
 theorem primrecSuccEqZero_37 (hw : ∀ g ∈ R, 0 ≤ primrecSucc (w g)) (hvImpl : elimInProof_6 R v) : primrecSucc (smallerPairValuationRatio w v) = 0 := by
-  unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+  unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
   have a : ∀ i, primrecSucc (w (v i)) = 0 := fun i => primrecSuccEqZero_166 hw (hvImpl i i).1
   have n := primrecSuccEqZero_149 hw hvImpl
   have h1 := primrecSuccNonneg_64 (primrecSuccNonneg_37 (primrecSuccNonneg_4 (a 0).ge (a 1).ge) (primrecSuccNonneg_4 (a 2).ge (a 3).ge)) n.le

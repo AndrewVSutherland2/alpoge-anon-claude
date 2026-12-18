@@ -96,7 +96,7 @@ theorem fullEqSingle (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRang
   obtain ⟨δ, hδ, P', hP', r'⟩ := re x a1.1
   exact ⟨_, Finset.mem_biUnion.2 ⟨P', hP', hQ P' t' x a1 δ hδ a3 (a4Impl ▸ tr) r'⟩, _, ((m0 D (linExpSym C) σ y₁ x u' a2).2.2.1 δ hδ).1⟩
 
-theorem cardBound_62 (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) {γ : memPts D.n} (hγ : γ ∈ D.subMembership 3) {X : ℝ} : mulIdentity D X y y' → mulIdentity D X (arithmeticAction γ y) y' := by
+theorem cardBound_62 (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) {γ : memPts D.n} (hγ : γ ∈ D.subMembership 3) {X : ℝ} : mulIdentity D X y y' → mulIdentity D X (arithmeticAction γ y) y' := by
   rintro ⟨U, N, tiImpl, le, de, hN, δ, hδ, w, hw, rfl⟩
   have auImpl := (((lv D 3).1 γ).1 hγ).1
   obtain ⟨-, im, -, cm, t⟩ := mulVecLinArithmeticAction D D _ U y ((lv D 3).2 γ auImpl) tiImpl.1

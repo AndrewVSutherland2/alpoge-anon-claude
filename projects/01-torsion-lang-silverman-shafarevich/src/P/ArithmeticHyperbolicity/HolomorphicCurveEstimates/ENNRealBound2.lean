@@ -298,7 +298,7 @@ theorem eNNRealBound_24 (hW : SpaceContDiffCondition) {Ω : Set (Space n)} (mvPo
         refine Finset.sum_congr rfl fun j _ => ?_
         linear_combination (α y j * endInProof_2 θ y (tendstoGtAtTop_3 j) + θ y * (α y j * d j y)) * hOneLeMul_5
       · simp [hValueEqZero_53 y hy]
-    have BinaryPolynomialImpl : ∀ y, t y * ϑ y * (Real.exp (-(φ y - 2 * ψ y)) : ℂ) = t y * θ y * (Real.exp (hMapNegIdentity y) : ℂ) := by
+    have argumentInProof_136 : ∀ y, t y * ϑ y * (Real.exp (-(φ y - 2 * ψ y)) : ℂ) = t y * θ y * (Real.exp (hMapNegIdentity y) : ℂ) := by
       intro y
       by_cases hy : y ∈ C
       · have h1 : χ y = 1 := (hloc y hy).self_of_nhds
@@ -313,7 +313,7 @@ theorem eNNRealBound_24 (hW : SpaceContDiffCondition) {Ω : Set (Space n)} (mvPo
     have key : ∫ y, (∑ j, α y j * endInProof_2 θ y (tendstoGtAtTop_3 j) + θ y * ∑ j, α y j * d j y) =
         ∫ y, t y * θ y * (Real.exp (hMapNegIdentity y) : ℂ) := by
       have := hT ϑ hMulRightIdentity
-      rwa [integral_congr_ae (Eventually.of_forall colIdentityMemValuationSubring), integral_congr_ae (Eventually.of_forall BinaryPolynomialImpl)] at this
+      rwa [integral_congr_ae (Eventually.of_forall colIdentityMemValuationSubring), integral_congr_ae (Eventually.of_forall argumentInProof_136)] at this
     have SubDegCondition : Integrable fun y => ∑ j, α y j * endInProof_2 θ y (tendstoGtAtTop_3 j) :=
       integrable_finsetSum _ fun j _ =>
         integrableGtMul_5 (hHouseEqBy_2 j) (continuousGt_29 hθs _) (hasCompactSupportGt hPolynomialEqZero_3 _)

@@ -39,8 +39,8 @@ variable (w : PairMemDomUpperData)
 
 theorem PairMemDomUpperData.matrixEqZero_40 (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a)
     {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) {Γ : Type} {Z : MixedSampleSpace → Γ} (hEZ : Indep E Z) :
-    conePairing (entropyFiltration (w.A.res P) Z) (w.coneImpl P n a E) = 0 := by
-  unfold PairMemDomUpperData.coneImpl
+    conePairing (entropyFiltration (w.A.res P) Z) (w.localDigitFiltration P n a E) = 0 := by
+  unfold PairMemDomUpperData.localDigitFiltration
   split_ifs with h
   · rw [← (w.core P).rangeStepEq hEZ.2.1, ((w.core P).isometryDistEqEq_2 _ _).1, matrixIdentity]
     have hConeIdentity_3 := ZeroFreeHalfPlane.Cone.spanRange_4 (w.sys P h) ha

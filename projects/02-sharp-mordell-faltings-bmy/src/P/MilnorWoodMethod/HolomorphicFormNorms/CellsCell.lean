@@ -3,7 +3,7 @@ import P.MilnorWoodMethod.HolomorphicFormNorms.BirationalData
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition
 
 open NormalForms (TopIntSmulSubData)
 open RootMonodromy (MonicNatDegreeCondition AnalyticAtSeparableCondition)
@@ -78,4 +78,4 @@ theorem cellsCell_2 : ArithmeticGenusCondition_26 := by
     (O.valuation_eq_one_iff _).2 (by rw [hcoe]; exact hl)
   exact (hunit.map ev).ne_zero
 
-end Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+end Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition

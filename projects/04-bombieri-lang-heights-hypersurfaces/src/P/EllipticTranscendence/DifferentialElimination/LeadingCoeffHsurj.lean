@@ -23,23 +23,23 @@ theorem coeffIdentity_310 {R : Type*} [CommRing R] (p : R[X]) (a : R) (n : ℕ) 
     · simp
 
 open scoped IntermediateField.algebraAdjoinAdjoin in
-theorem leadingCoeffHsurj {zilberPinkHeightsIdentity FractionRingMvPolynomialCarrier : Type} [Field zilberPinkHeightsIdentity] [CharZero zilberPinkHeightsIdentity] [Field FractionRingMvPolynomialCarrier]
-    [Algebra zilberPinkHeightsIdentity FractionRingMvPolynomialCarrier] {σ : FractionRingMvPolynomialCarrier} (hK : FiniteDimensional (IntermediateField.adjoin zilberPinkHeightsIdentity {σ}) FractionRingMvPolynomialCarrier)
-    (A : Subalgebra zilberPinkHeightsIdentity FractionRingMvPolynomialCarrier) (hA : A = Algebra.adjoin zilberPinkHeightsIdentity {σ})
+theorem leadingCoeffHsurj {argumentInProof_168 FractionRingMvPolynomialCarrier : Type} [Field argumentInProof_168] [CharZero argumentInProof_168] [Field FractionRingMvPolynomialCarrier]
+    [Algebra argumentInProof_168 FractionRingMvPolynomialCarrier] {σ : FractionRingMvPolynomialCarrier} (hK : FiniteDimensional (IntermediateField.adjoin argumentInProof_168 {σ}) FractionRingMvPolynomialCarrier)
+    (A : Subalgebra argumentInProof_168 FractionRingMvPolynomialCarrier) (hA : A = Algebra.adjoin argumentInProof_168 {σ})
     {ValuationSubringOverCondition : Type} [CommRing ValuationSubringOverCondition] [IsDomain ValuationSubringOverCondition] [UniqueFactorizationMonoid ValuationSubringOverCondition]
     (ι : ValuationSubringOverCondition →+* A) (hι : Function.Injective ι)
     (Z : Submonoid ValuationSubringOverCondition) (hZImpl : ∀ d ∈ Z, d ≠ 0 → IsUnit (ι d))
     (hlift : ∀ a : A, ∃ d ∈ Z, d ≠ 0 ∧ ∃ x : ValuationSubringOverCondition, ι x = ι d * a)
     (P : ValuationSubringOverCondition[X]) (hP : Irreducible P) (hdegImpl : 1 ≤ P.natDegree) (φ : FractionRingMvPolynomialCarrier)
     (hφ : aeval φ (P.map ι) = 0) (N : ValuationSubringOverCondition)
-    (hN : ∀ (v : AddValuation FractionRingMvPolynomialCarrier (WithTop ℤ)) (π : FractionRingMvPolynomialCarrier), IsogenyEstimates.G.AlgebraMapCondition_10 (κ := zilberPinkHeightsIdentity) σ v π →
+    (hN : ∀ (v : AddValuation FractionRingMvPolynomialCarrier (WithTop ℤ)) (π : FractionRingMvPolynomialCarrier), IsogenyEstimates.G.AlgebraMapCondition_10 (κ := argumentInProof_168) σ v π →
       0 < v ((ι N : A) : FractionRingMvPolynomialCarrier) → 0 ≤ v φ) :
     ∃ x y d : ValuationSubringOverCondition, d ∈ Z ∧ d ≠ 0 ∧ x * N + y * P.leadingCoeff = d := by
   classical
   have hsurj : Function.Surjective
-      (aeval (⟨σ, hA ▸ Algebra.self_mem_adjoin_singleton zilberPinkHeightsIdentity σ⟩ : A) : zilberPinkHeightsIdentity[X] →ₐ[zilberPinkHeightsIdentity] A) := by
+      (aeval (⟨σ, hA ▸ Algebra.self_mem_adjoin_singleton argumentInProof_168 σ⟩ : A) : argumentInProof_168[X] →ₐ[argumentInProof_168] A) := by
     rintro ⟨a, ha⟩
-    have ha' : a ∈ Algebra.adjoin zilberPinkHeightsIdentity {σ} := hA ▸ ha
+    have ha' : a ∈ Algebra.adjoin argumentInProof_168 {σ} := hA ▸ ha
     rw [Algebra.adjoin_singleton_eq_range_aeval] at ha'
     obtain ⟨p, rfl⟩ := ha'
     exact ⟨p, Subtype.ext (by simp [Polynomial.aeval_subalgebra_coe])⟩

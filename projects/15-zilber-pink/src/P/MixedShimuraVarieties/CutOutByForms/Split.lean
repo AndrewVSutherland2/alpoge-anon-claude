@@ -4,7 +4,7 @@ import P.MixedShimuraVarieties.CutOutByForms.Forms
 
 set_option autoImplicit false
 noncomputable section
-namespace MixedShimuraBounds.IsSaturatedImpl
+namespace MixedShimuraBounds.UnipotentReduction
 open Matrix Complex PureShimura PureShimura.L MixedShimura MixedShimura.S Set SiegelModularVarieties.F
 open MixedShimura.SeparatingForms (isUnitIffEval oneIdentity_76 EncArrTopEncData ValuationAlgebraMapCondition subNeZeroCastInjective sMembership_4 addLePow_6 comapIdentityMembership singleIdentity_9)
 open OptimalSubvarieties (eeImpl)
@@ -21,7 +21,7 @@ theorem zInclusion_4 (cl : ∀ W, ClosedImpl X 𝓖 W → ClosedImpl X 𝓕 W) {
   exact ⟨_, ⟨⟨_, fun _ u => u.1, rfl⟩, w.2.1.mono s, fun Y Z y z u =>
     (w.2.2 Y Z (cl Y y) (cl Z z) (s.trans u)).imp (k Y y) (k Z z)⟩, s, k⟩
 theorem closedSInf (cl : ∀ W, ClosedImpl X 𝓖 W → ClosedImpl X 𝓕 W) (constantCoeffEqAdd : ∀ W, Subvariety X 𝓖 W → Subvariety X 𝓕 W)
-    (zilberPinkConjectureEqToL : ∀ W, Subvariety X 𝓖 W → dim X 𝓕 W = dim X 𝓖 W + c ∧ BddAbove (chains X 𝓕 W)) (top : subalgebraInProof_3 X)
+    (argumentInProof_167 : ∀ W, Subvariety X 𝓖 W → dim X 𝓕 W = dim X 𝓖 W + c ∧ BddAbove (chains X 𝓕 W)) (top : subalgebraInProof_3 X)
     (s1 : ∀ S, subalgebraInProof_3 S → submoduleAddSubmonoid S ∧ Subvariety X 𝓖 S) (s2 : ∀ S W, submoduleAddSubmonoid S → Subvariety X 𝓖 W → W ⊆ S → subalgebraInProof_3 S) {V W} (v : ClosedImpl X 𝓖 V)
     (o : Optimal X 𝓖 subalgebraInProof_3 V W) : Optimal X 𝓕 submoduleAddSubmonoid V W := by
   have sd : ∀ Y Y', W ⊆ Y → Y ⊆ Y' → Y' ⊆ X → (∀ Z, ClosedImpl X 𝓖 Z → Y ⊆ Z → Y' ⊆ Z) →
@@ -29,17 +29,17 @@ theorem closedSInf (cl : ∀ W, ClosedImpl X 𝓖 W → ClosedImpl X 𝓕 W) (co
     obtain ⟨S, p, q, e⟩ := Nat.sInf_mem (s := {n | ∃ S, subalgebraInProof_3 S ∧ Y' ⊆ S ∧ dim X 𝓖 S = n}) ⟨_, X, top, x, rfl⟩
     obtain ⟨S', p', q', e'⟩ := Nat.sInf_mem (s := {n | ∃ S, submoduleAddSubmonoid S ∧ Y ⊆ S ∧ dim X 𝓕 S = n}) ⟨_, X, (s1 X top).1, b.trans x, rfl⟩
     have t := s2 S' W p' o.1 (a.trans q')
-    refine le_antisymm (Nat.sInf_le ⟨S, (s1 S p).1, b.trans q, by rw [(zilberPinkConjectureEqToL S (s1 S p).2).1, e]⟩) ?_
-    rw [← e', (zilberPinkConjectureEqToL S' (s1 S' t).2).1]
+    refine le_antisymm (Nat.sInf_le ⟨S, (s1 S p).1, b.trans q, by rw [(argumentInProof_167 S (s1 S p).2).1, e]⟩) ?_
+    rw [← e', (argumentInProof_167 S' (s1 S' t).2).1]
     refine Nat.add_le_add_right (Nat.sInf_le ?_) c
     exact ⟨S', t, k S' (s1 S' t).2.1 q', rfl⟩
   refine ⟨constantCoeffEqAdd W o.1, o.2.1, fun W' w l m => ?_⟩
   obtain ⟨W'', u1, primrecGtUnpair, wittVector⟩ := zInclusion_4 cl w
   have := o.2.2 W'' u1 (l.trans_subset primrecGtUnpair) (wittVector V v m)
-  have d : dim X 𝓕 W' ≤ dim X 𝓕 W'' := csSup_le_csSup' (zilberPinkConjectureEqToL _ u1).2 (SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.monotoneInclusion primrecGtUnpair)
+  have d : dim X 𝓕 W' ≤ dim X 𝓕 W'' := csSup_le_csSup' (argumentInProof_167 _ u1).2 (SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.monotoneInclusion primrecGtUnpair)
   unfold SiegelModularVarieties.F.defect at this ⊢
-  rw [sd W W subset_rfl subset_rfl (wSubsetX o.1.1) fun _ _ => id, sd W' W'' l.1 primrecGtUnpair (wSubsetX u1.1) wittVector, (zilberPinkConjectureEqToL W o.1).1]
-  rw [(zilberPinkConjectureEqToL _ u1).1] at d
+  rw [sd W W subset_rfl subset_rfl (wSubsetX o.1.1) fun _ _ => id, sd W' W'' l.1 primrecGtUnpair (wSubsetX u1.1) wittVector, (argumentInProof_167 W o.1).1]
+  rw [(argumentInProof_167 _ u1).1] at d
   omega
 end
 
@@ -174,4 +174,4 @@ theorem valuationLeCard (a : MixedShimura.DimCondition D μ₀ Γ) (w : Subvarie
   ⟨h.1, w.2.1, fun _ _ y z l => (w.2.2 _ _ (closedForms_2 c y) (closedForms_2 c z) fun _ m =>
     unionMembership c y z (wInclusion_8 (wSubsetX w.1) (mvPolynomialInProof_2.oneMemMatrix h.2) l m)).imp (·.trans zInclusion_3) (·.trans zInclusion_3)⟩
 
-end MixedShimuraBounds.IsSaturatedImpl
+end MixedShimuraBounds.UnipotentReduction

@@ -11,7 +11,7 @@ attribute [local irreducible] A
 theorem psImpl {σ : Type} {P : MvPolynomial σ ℂ} {x y : ℕ} (p : matrixInProof_9 x P) (l : x ≤ y) : matrixInProof_9 y P := ⟨p.1.trans l, fun i => impOfNatLe_2 (p.2 i) l⟩
 section
 variable {D : Dt} {M k r j N m c : ℕ} {θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} {𝒯 : Finset (Finset (Fin r))} {Γ : Subgroup (memPts D.n)}
-theorem mvPolynomialInProof_774 (g2 : ContainsSpecialLinearCardCondition_35) (factorialBound_4 : NumberFieldGeneralPositionCondition) (algebraMapEqSingle : BijectiveFderivCondition) {F : ℕ → ℕ} (g : submoduleCompletion F) {R : ℕ} (b : ContainsSpecialLinearImpl R) {ι : Type} {_ : Fintype ι} {Z : MatrixMvPolynomialCondition D.n ℝ → ι → ℂ}
+theorem mvPolynomialInProof_774 (g2 : ContainsSpecialLinearCardCondition_35) (factorialBound_4 : NumberFieldGeneralPositionCondition) (algebraMapEqSingle : BijectiveFderivCondition) {F : ℕ → ℕ} (g : submoduleCompletion F) {R : ℕ} (b : IsLarge R) {ι : Type} {_ : Fintype ι} {Z : MatrixMvPolynomialCondition D.n ℝ → ι → ℂ}
     {η : MatrixMvPolynomialCondition D.n ℝ → Fin m → ℂ} {r' l n : ℕ} {carrierInProof : Fin r' → FrameMatrix D.L D.y₀ → ℂ} {θ' : Fin n → FrameMatrix D.L D.y₀ → ℂ} {carrierInProof_13 a ζ ζ₁}
     (d1 : ElimCardValuationSubringCondition ((monoMvPolynomial g b).mvPolynomialInProof_3 20) (MatrixCardCondition D.X η Z)) (ch : MatrixIsOpenConvexIsConnectedData D η carrierInProof carrierInProof_13 1 l a) (i2Impl : IsAlgebraicInlIdentityCondition D.X η fun y => matrixInProof_44 a (η y)) (i3Impl : IsAlgebraicInlIdentityCondition D.X Z carrierInProof_13) (x : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D)
     (li : AnalyticOnNhd ℂ (fun v => η (x.pt v)) x.Ω ∧ topIdentity_9 x.Ω (fun v => η (x.pt v)) ∧ AnalyticOnNhdDifferentiableOn x.Ω fun v => η (x.pt v))
@@ -45,7 +45,7 @@ theorem mvPolynomialInProof_774 (g2 : ContainsSpecialLinearCardCondition_35) (fa
     fun h => p2 (funext (f.surjective.forall.2 fun i => congrFun h i))⟩
 variable (M0 : 0 < M) (M3Impl : 3 ∣ M) (B : D.Base M θ 𝒯) (wt : mvPolynomialInProof_2.submoduleInProof_3 D M θ k)
 include M0 M3Impl B wt
-theorem subMembershipBound (coeffIffRange : mvPolynomialInProof_154) (re : IsOfFinAddOrderLinearIndependent) (minpolyIdentity : ContainsSpecialLinearSubMembership) (one : ∀ T ∈ 𝒯, T.card = 1) (le : D.subMembership M ≤ D.subMembership 1) (z : ContainsSpecialLinearImpl c) (l : r + 1 + 0 ≤ c) (l' : k ≤ c)
+theorem subMembershipBound (coeffIffRange : mvPolynomialInProof_154) (re : IsOfFinAddOrderLinearIndependent) (minpolyIdentity : ContainsSpecialLinearSubMembership) (one : ∀ T ∈ 𝒯, T.card = 1) (le : D.subMembership M ≤ D.subMembership 1) (z : IsLarge c) (l : r + 1 + 0 ≤ c) (l' : k ≤ c)
     (valueEqZero_14 : ElimCardValuationSubringCondition c (· ∈ addSubgroupLam D.X θ)) : ∃ (n : ℕ) (f : Fin n ≃ {p : Fin r // {p} ∈ 𝒯} × (Fin r ⊕ Fin 0)) (θ' : Fin n → FrameMatrix D.L D.y₀ → ℂ) (ζ : ℂ),
       ProjectiveModel D.L D.y₀ θ' (D.subMembership M) (A 20 (A 1 c)) ζ ∧ ∀ y ∈ D.X, cone D.L D.y₀ θ' {y} = addSubgroupLam {y} fun x => toSubmoduleInProof 𝒯 1 (θ x) Fin.elim0 ∘ f := by
   obtain ⟨c2, p2, powBoundInProof⟩ := SepSmulRightInjectiveTheory.OfNatLeRelIndexTheory.triv (D := D) (M := M) (k := k) (j := 1) (θ := θ) z
@@ -57,13 +57,13 @@ theorem subMembershipBound (coeffIffRange : mvPolynomialInProof_154) (re : IsOfF
     (re D M k r θ 𝒯 M0 M3Impl B wt one 1 1 0 (fun _ _ => Fin.elim0) _ 0 one_pos c2)
   exact ⟨n, e, θ', ζ, ofNatCond_2, dvdRflAlg⟩
 theorem evalEqFderiv (jt : SubMembershipContainsSpecialLinear) (sh : SubMembershipRelIndexCondition_2) {F : ℕ → ℕ} {R R' : ℕ} (Q : CanonicalModels.SubgroupSubgroupOfCarrier F D R) (h : R ≤ R') (v : InvariantKernel.MatrixZModCondition D Γ R') (le : Γ ≤ D.subMembership M)
-    (i0 : Γ.relIndex (D.subMembership M) ≠ 0) (z : ContainsSpecialLinearImpl c) (l₁ : D.n ≤ c) (l₂ : r ≤ c) (l₃ : k ≤ c) (l₄ : A 1 c ≤ j) :
+    (i0 : Γ.relIndex (D.subMembership M) ≠ 0) (z : IsLarge c) (l₁ : D.n ≤ c) (l₂ : r ≤ c) (l₃ : k ≤ c) (l₄ : A 1 c ≤ j) :
     ∃ m ≤ F R' * (k * j + 1) ^ W.existsFderivContDiff D, ∃ (u : _ → Fin (Γ.relIndex (D.subMembership M)) → Fin m → ℂ), ∃ o,
       submonoidEnd_2 D M (k * j) u Γ o ∧ MvPolynomialMemEvalIsPrimeData D Γ (k * j) (u · o) :=
   sh D M (k * j) _ Γ le M3Impl i0 (fun n f => Q.dim R' h Γ _ n f v)
     (jt D M k r θ 𝒯 M0 M3Impl B wt Γ le c _ z l₁ l₂ l₃ (l₄.trans (Nat.le_mul_of_pos_left j wt.1)))
 theorem mid (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (jt : SubMembershipContainsSpecialLinear) (coeffIffRange : mvPolynomialInProof_154) (re : IsOfFinAddOrderLinearIndependent) (minpolyIdentity : ContainsSpecialLinearSubMembership) (sh : SubMembershipRelIndexCondition_2) (smImpl : SubmoduleSubalgebraCondition_4) (injSubMembership : SubmonoidEndAnalyticOnNhdCondition) (matrixFull : CardSubMembershipCondition_2) (g1 : ContainsSpecialLinearMatrixCondition) (g2 : ContainsSpecialLinearCardCondition_35)
-    (factorialBound_4 : NumberFieldGeneralPositionCondition) (algebraMapEqSingle : BijectiveFderivCondition) {F : ℕ → ℕ} (g : submoduleCompletion F) {R : ℕ} (b : ContainsSpecialLinearImpl R) (one : ∀ T ∈ 𝒯, T.card = 1) (le : ∀ a, a ∣ M → D.subMembership M ≤ D.subMembership a)
+    (factorialBound_4 : NumberFieldGeneralPositionCondition) (algebraMapEqSingle : BijectiveFderivCondition) {F : ℕ → ℕ} (g : submoduleCompletion F) {R : ℕ} (b : IsLarge R) (one : ∀ T ∈ 𝒯, T.card = 1) (le : ∀ a, a ∣ M → D.subMembership M ≤ D.subMembership a)
     (Q : CanonicalModels.SubgroupSubgroupOfCarrier F D ((monoMvPolynomial g b).mvPolynomialInProof_3 1)) (ixImpl : Index D.L D.y₀ Γ R) (l : M ≤ R) (l' : D.n ≤ R) (n1 : r ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 2) (n2Impl : k ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 2)
     (valueEqZero_14 : ElimCardValuationSubringCondition ((monoMvPolynomial g b).mvPolynomialInProof_3 9) (· ∈ addSubgroupLam D.X θ)) {s r' : ℕ} {Θ : Fin r' → FrameMatrix D.L D.y₀ → ℂ} {ζ : ℂ} (hs : s ≤ R)
     (mG : ProjectiveModel D.L D.y₀ Θ (Γ ⊓ D.subMembership M) s ζ) : KeepKeepData D.L D.y₀ Θ (Γ ⊓ D.subMembership M) M ((monoMvPolynomial g b).mvPolynomialInProof_3 40) := by
@@ -116,7 +116,7 @@ theorem mid (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (jt :
 end
 theorem starIdentity (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) : MatrixConditionMulActionCondition := fun jt coeffIffRange re minpolyIdentity sh smImpl injSubMembership matrixFull g1 g2 factorialBound_4 algebraMapEqSingle F ok al n L J M s m sl M0 M3Impl l Γ ixImpl r' Θ ζ mG => by
   have g := ok.grImpl.1.tosubmoduleCompletion
-  have b : ContainsSpecialLinearImpl (s + 65536) := le_add_self
+  have b : IsLarge (s + 65536) := le_add_self
   have o : ∀ i, s ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 i := fun i => le_self_add.trans ((monoMvPolynomial g b).up (Nat.zero_le i))
   have subgroupZMod_6 : ∀ i, MatrixDerivationCondition L ((monoMvPolynomial g b).mvPolynomialInProof_3 i) := fun i => ⟨sl.1.trans (o i), fun a j k => (sl.2 a j k).trans (Int.ofNat_le.2 (o i))⟩
   obtain ⟨J', j1Impl, j2Impl⟩ := ok.y0Impl n L _ b (subgroupZMod_6 0) J m

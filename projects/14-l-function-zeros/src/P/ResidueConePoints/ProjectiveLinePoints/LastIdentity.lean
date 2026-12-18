@@ -10,8 +10,8 @@ public import P.GaloisPrimeEstimates.ParameterInequalities.EvalGtNcardConditionM
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LastCasesCastSuccTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.LogZeroIsGaloisTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LastCasesCastSuccTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LogZeroIsGaloisTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -116,4 +116,4 @@ theorem lastIdentity_2 (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_2
   rw [hh] at key
   exact key
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LastCasesCastSuccTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LastCasesCastSuccTheory

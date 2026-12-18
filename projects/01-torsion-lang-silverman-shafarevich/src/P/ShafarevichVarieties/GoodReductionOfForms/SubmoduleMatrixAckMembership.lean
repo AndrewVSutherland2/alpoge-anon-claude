@@ -10,6 +10,6 @@ theorem submoduleMatrixAckMembership : MvPolynomialIsHomogeneousCondition_3 := f
     fun Y I q => submoduleMatrix_4.co Y F (I q), fun g x j => submoduleMatrix_4.evalIdentity_271 g F (RingHom.id A) x j, fun S g => submoduleMatrix_4.intermediateFieldGt g F S,
     fun _ _ _ D => ⟨submoduleMatrix_4.supportEqUpdate F D, fun _ H α o => H fun z => o ((submoduleMatrix_4.supportEqUpdate F D α).trans (by rw [z, map_zero])), fun g => submoduleMatrix_4.aevalEqPolynomial g F D fun p => submoduleMatrix_4.supportEqUpdate p D,
       fun g => (submoduleMatrix_4.aevalEqPolynomial g.val F D (Δ := coeffIdentity_6 D) fun p => submoduleMatrix_4.supportEqUpdate p D).trans (congrArg _ (by
-        rw [arithmeticActionImpl, submoduleMatrix_4.ac, Units.mul_inv_cancel_left]
+        rw [lieAction, submoduleMatrix_4.ac, Units.mul_inv_cancel_left]
         rfl))⟩⟩
 end SmoothHypersurfaces

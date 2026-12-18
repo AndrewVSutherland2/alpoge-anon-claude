@@ -72,7 +72,7 @@ import P.ShafarevichVarieties.CompactComplexManifolds.ActLinMap
 import P.ShafarevichVarieties.CompactComplexManifolds.DfBinaryPolynomialMap
 import P.ShafarevichVarieties.CompactComplexManifolds.CompletionIsOpen
 import P.ShafarevichVarieties.CompactComplexManifolds.LocTopLocMap
-import P.ShafarevichVarieties.ModuliHyperbolicity.ScalarColumnImage
+import P.ShafarevichVarieties.ModuliHyperbolicity.NormMulSqEqSumColumns
 import P.ShafarevichVarieties.ModuliHyperbolicity.ValueNonnegFieldIdentity
 import P.ShafarevichVarieties.ModuliHyperbolicity.SmoothHypersurfaces
 import P.ShafarevichVarieties.ModuliHyperbolicity.InlIdentityMap
@@ -144,7 +144,7 @@ theorem mvPolynomialIffEval : TruncCarrier where
   GcdCondition_2 := evalBoundAckMembershipMap
   hMap_34 := etaleCoordinatesTargetMap_2
   K1 := addBoundEtaleCoordinatesMap
-  BinaryPolynomialImpl := sourceCondition_3
+  exists_isometric_pullback := sourceCondition_3
   subIff := heHxMap
   ModelSpecCondition := isoHeMap
   Vleft := equivFinExistsMaxMap

@@ -240,7 +240,7 @@ theorem logHeightLeCount_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} (hA : CastR
     linarith
   linarith [logHeightBound_102 x y 0, logHeightBound_102 x y 1, logHeightBound_102 x y 2, logHeightBound_102 x y 3, (logHeightBound_78 hx hy g).1]
 
-open Arithmetic.V.EffectiveForm Corollaries VojtaEffective.ClosedImpl LevelSeven.ExplicitInequalitiesImpl in
+open Arithmetic.V.EffectiveForm Corollaries VojtaEffective.AckermannConstant LevelSeven.ExplicitInequalitiesImpl in
 theorem logHeightLeAck_2 {s : Fin 4 → F} (p : IsNondegenerateZeroSum s) (i : Fin 4) (h : ∀ v ∉ S, ∀ k,
       (∀ j, v.valuation F (s j) ≤ v.valuation F (s k)) → v.valuation F (s i / s k) ≠ exp (-8 : ℤ) ∧
         ∀ j, v.valuation F (s j / s k) = 1 ∨ v.valuation F (s j / s k) ≤ exp (-7 : ℤ)) :

@@ -168,7 +168,7 @@ theorem isOfFinOrderLeSpan [IsDomain R] {r : ℕ} (tr : Algebra.trdeg ℂ R = r)
       rwa [_root_.funext hc])
   exact ⟨b, n, hb, g⟩
 
-theorem nonnegativeInProof (_ : IdealValuationSubringCondition_2) : ErgodicHeights.A.nonUnitalSubalgebra := by
+theorem exists_rootOfUnity_reduction (_ : IdealValuationSubringCondition_2) : ErgodicHeights.A.nonUnitalSubalgebra := by
   rintro ι _ p r ⟨pp, tr⟩ κ _ s a ⟨k₀, -⟩
   obtain ⟨b, n, h1, h2⟩ := isOfFinOrderLeSpan tr k₀ (fun k => Ideal.Quotient.mk p (s k)) fun i => a i.1 i.2
   refine ⟨fun i k => b (i, k) - a i k, fun i k => h1 (i, k), n, h2.trans_eq (congrArg (fun q => span ℂ (range q) * aevalIdentity_2 p s ^ n) (_root_.funext fun i => ?_))⟩

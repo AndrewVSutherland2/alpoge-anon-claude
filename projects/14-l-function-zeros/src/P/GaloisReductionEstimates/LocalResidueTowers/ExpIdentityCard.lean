@@ -3,16 +3,16 @@ module
 public import P.GaloisReductionEstimates.LocalResidueTowers.RedDataGt
 public import P.GaloisReductionEstimates.LocalResidueTowers.CoordEqAlgebraMap
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
 noncomputable section
 open scoped BigOperators
 
-namespace ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.NatCastDivCoeCastSuccTheory
+namespace ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.NatCastDivCoeCastSuccTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ZeroFreeHalfPlane.Field ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ZeroFreeHalfPlane.Field ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory
 
 variable {S : LogCondition_3} {D : Type} [Fintype D] [DecidableEq D]
 
@@ -140,4 +140,4 @@ theorem injectiveGt_6 : ∃ (m : ℕ) (C : MixedSampleSpace → Fin m),
   rw [equivFinIdentity_7, equivFinIdentity_7]
   exact e
 
-end ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.NatCastDivCoeCastSuccTheory
+end ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.NatCastDivCoeCastSuccTheory

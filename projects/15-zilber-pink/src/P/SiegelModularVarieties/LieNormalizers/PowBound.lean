@@ -1,6 +1,6 @@
 import P.SiegelThetaBounds.ThetaNullValues.Shift
 import P.SiegelModularVarieties.ProductLieSubalgebras.MsHT
-import P.SiegelModularVarieties.LieNormalizers.StatementEqProofType
+import P.SiegelModularVarieties.LieNormalizers.IsEquivComapOfComapEq
 set_option autoImplicit false
 noncomputable section
 
@@ -82,7 +82,7 @@ theorem mulEqDiagonal_3 (l : submoduleFrame) (g r : ℕ) : ∃ 𝔥 : Lie ((g + 
   let d : matrixSymplecticGroup (g + r) ℚ →ₗ[ℚ] matrixSymplecticGroup ((g + g) + (r + r)) ℚ :=
     ⟨⟨fun a => mvPolynomialIdentity_20 fun _ => a, fun a b => yEqZ fun s t => by simp only [addIdentity_256, mulIdentitySubmatrixApplyEq]; split_ifs <;> simp⟩,
       fun c a => yEqZ fun s t => by simp only [matrixMapZeroEq, mulIdentitySubmatrixApplyEq]; split_ifs <;> simp⟩
-  have zilberPinkConjectureEqToL : ∀ a b, d (a * b) = d a * d b := fun a b => yEqZ fun s t => by
+  have argumentInProof_167 : ∀ a b, d (a * b) = d a * d b := fun a b => yEqZ fun s t => by
     change constantCoeffEqAdd s t (mvPolynomialIdentity_20 fun _ => a * b) = constantCoeffEqAdd s t ((mvPolynomialIdentity_20 fun _ => a) * mvPolynomialIdentity_20 fun _ => b)
     rw [mulIdentity_202, mulIdentitySubmatrixApplyEq, mulIdentitySubmatrixApplyEq]; split_ifs <;> simp
   have gb : ∀ {S S' : Pt (g + r)}, S ∈ detEqUniv g r → S' ∈ detEqUniv g r →
@@ -91,7 +91,7 @@ theorem mulEqDiagonal_3 (l : submoduleFrame) (g r : ℕ) : ∃ 𝔥 : Lie ((g + 
   refine ⟨lieInProof_8 (fun A => ∃ a ∈ 𝔭, A = d a) ⟨0, zero_mem _, (map_zero d).symm⟩
     (by rintro _ _ ⟨a, h, rfl⟩ ⟨b, k, rfl⟩; exact ⟨_, add_mem h k, (map_add d a b).symm⟩)
     (by rintro c _ ⟨a, h, rfl⟩; exact ⟨_, 𝔭.smul_mem c h, (map_smul d c a).symm⟩)
-    (by rintro _ _ ⟨a, h, rfl⟩ ⟨b, k, rfl⟩; exact ⟨a * b - b * a, 𝔭.lie_mem h k, by rw [map_sub, zilberPinkConjectureEqToL, zilberPinkConjectureEqToL]⟩),
+    (by rintro _ _ ⟨a, h, rfl⟩ ⟨b, k, rfl⟩; exact ⟨a * b - b * a, 𝔭.lie_mem h k, by rw [map_sub, argumentInProof_167, argumentInProof_167]⟩),
     ⟨1, baseVarInProof_6, ?_⟩, fun T hT => ⟨(gb hT hT).1, ?_, algebraMapIff_5.2 fun f => ?_⟩, fun S hS S' hS' h => ⟨hS', algebraMapIff_5.2 fun f => ?_⟩⟩
   · rintro _ ⟨a, h, rfl⟩
     refine Submodule.mem_comap.1 ((Submodule.span_le (p := Submodule.comap d _)).2 ?_ (aMemSubmodule_17 ((p1 a).1 h)))

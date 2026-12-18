@@ -8,7 +8,7 @@ namespace Arithmetic.Parshin.CanonicalClassInequality
 open Module FunctionFieldCurves
 open scoped NNReal Classical
 
-namespace BoundedDegreeImpl
+namespace ExistsRescalingTestSet
 
 variable {L Ω F : Type} [Field L] [Field Ω] [Field F] [Algebra L Ω] [Algebra Ω F] {ρ r : ℕ} {t : Ω}
 
@@ -146,9 +146,9 @@ theorem imageMembership {d : Finset (ExplicitConstantsFormCarrier Ω F ρ)} {V :
     rw [e]
     exact Submodule.smul_mem _ a hx
 
-end BoundedDegreeImpl
+end ExistsRescalingTestSet
 
-open BoundedDegreeImpl in
+open ExistsRescalingTestSet in
 theorem adjoinSimpleGen : BoundedDegreeCondition_4 := by
   intro _ prodEqZero _ L Ω F _ _ _ _ _ _ t _ _ ρ r E η ξ _ b₀ n d d' hd hd'
   have hG : ∀ i ∈ d', ∃ A : Finset Ω, ∀ (V : ValuationSubring F) (c : F), c ∈ V →

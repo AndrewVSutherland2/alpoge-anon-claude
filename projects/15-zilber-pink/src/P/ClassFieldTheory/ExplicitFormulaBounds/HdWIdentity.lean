@@ -10,7 +10,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.WIdentity
 import P.ClassFieldTheory.ExplicitFormulaBounds.AsIdealDvdDifferentIdeal
 import P.ClassFieldTheory.IdealLSeries.LogBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField IsDedekindDomain IicPrimeCardCondition
 
@@ -161,4 +161,4 @@ theorem hdWIdentity {C : ℝ} (hC : 0 ≤ C) (h : NumberFieldIsGaloisCondition_4
 
 end
 
-end DeductionImpl
+end ClassFieldTheory

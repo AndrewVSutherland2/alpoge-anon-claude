@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.AuxNatCast
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -27,4 +27,4 @@ theorem dimRange : BoundedDegreeCondition_6 := by
   have := hf.valuationBound_2.1
   rwa [AtTopMeasureCondition, ← a7] at this
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

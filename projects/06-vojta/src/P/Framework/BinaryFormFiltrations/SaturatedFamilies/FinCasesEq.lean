@@ -103,11 +103,11 @@ theorem pullEqFam {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (n : ℕ) :
   have hg' : (g.map Λ.φ).det ≠ 0 := (Matrix.isUnit_det_of_left_inverse hinv).ne_zero
   refine aEqB_9 (iSup_le fun e => ?_) ?_
   · refine (monotoneGtTrunc (chartImpl _ hg) n (Nat.le_mul_of_pos_left e Λ.q_pos)).trans ?_
-    refine ((congrArg (SubmoduleSystem.Sub.map _) (comapSubmoduleEqMatrix hg _)).trans (SubmoduleSystem.Sub.hIdentity _ _ _)).trans_le ?_
+    refine ((congrArg (SubmoduleSystem.Sub.map _) (comapEqMatrix hg _)).trans (SubmoduleSystem.Sub.hIdentity _ _ _)).trans_le ?_
     refine pullBound Λ.q_pos fun r' r => ?_
     rw [truncEqCoeff, ← Matrix.inv_eq_left_inv hinv]
     refine (matrixLeS _ _ _).trans ?_
-    rw [← SubmoduleSystem.Sub.hIdentity, ← comapSubmoduleEqMatrix hg']
+    rw [← SubmoduleSystem.Sub.hIdentity, ← comapEqMatrix hg']
     exact le_iSup (fun e => ((𝔟.b e).comap (symPowMatrix (g.map Λ.φ) e)).map (trunc K _ e)) _
   · simp only [pullEqSum_2 Λ.q_pos, mulIdentity_17 _ hg, mulIdentity_17 _ hg', pullIdentity_11, ← Finset.sum_mul, ← Nat.cast_sum,
       icoEqExp Λ.q_pos, le_refl]

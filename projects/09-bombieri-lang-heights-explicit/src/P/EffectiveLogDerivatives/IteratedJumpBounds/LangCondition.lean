@@ -32,8 +32,8 @@ def ArithmeticVariantsCondition_37 : Prop := ValuationConditionCardCondition 8 S
 
 def ArithmeticVariantsCondition_53 : Prop := ValuationConditionCardCondition 8 SystemLeadCondition
 
-def LangCondition_19 : Prop := ValuationConditionCardCondition 8 LangImpl.NumberFieldPolynomialCondition
+def LangCondition_19 : Prop := ValuationConditionCardCondition 8 PairHeightBounds.NumberFieldPolynomialCondition
 
-def LangCondition_9 : Prop := ValuationConditionCardCondition 8 fun G => LangImpl.PairAlgebraicIndependentCondition_4 G (atSum G)
+def LangCondition_9 : Prop := ValuationConditionCardCondition 8 fun G => PairHeightBounds.PairAlgebraicIndependentCondition_4 G (atSum G)
 
 end Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory

@@ -12,7 +12,7 @@ open HahnSeries (single)
 
 
 namespace Arithmetic.MilnorWood.PlaneCurves.ParamCrossApplyTheory
-open GenusImpl RangeSToSubsemiringTheory
+open PointedCurveNormalForms RangeSToSubsemiringTheory
 
 variable {R : Type} [CommRing R]
 
@@ -110,7 +110,7 @@ private lemma coeffEqAlgebraMap_3 (hR : IsField R) {δ : ℕ} {G : SubfieldWittV
       ← coeffIdentity_249 h l]
     ring
 
-private lemma coeffConditionIdentity_6 (cells : GenusImpl.NormalForms.TopIntSmulSubData) {G : SubfieldWittVectorCondition R} {x : Fin 3 → R}
+private lemma coeffConditionIdentity_6 (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) {G : SubfieldWittVectorCondition R} {x : Fin 3 → R}
     {Y Y' : Fin 3 → R⸨X⸩} {i j k : Fin 3} (hl : ∀ l, l = i ∨ l = j ∨ l = k) (hjk : j ≠ k)
     (hik : i ≠ k) (hY : ∀ l, Y l ∈ subalgebraInProof_108 R ∧ (Y l).coeff 0 = x l)
     (hY' : ∀ l, Y' l ∈ subalgebraInProof_108 R ∧ (Y' l).coeff 0 = x l)
@@ -171,7 +171,7 @@ private lemma addDistinct_16 (i : Fin 3) :
     (∀ l, l = i ∨ l = i + 1 ∨ l = i + 2) ∧ i + 1 ≠ i + 2 ∧ i ≠ i + 2 ∧ i ≠ i + 1 := by
   fin_cases i <;> decide
 
-theorem coeffConditionIdentity_5 (cells : GenusImpl.NormalForms.TopIntSmulSubData) (hR : IsField R) {δ : ℕ} {G : SubfieldWittVectorCondition R}
+theorem coeffConditionIdentity_5 (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) (hR : IsField R) {δ : ℕ} {G : SubfieldWittVectorCondition R}
     (hG : G.IsHomogeneous δ) {x : Fin 3 → R} {X X' : Fin 3 → R⸨X⸩} {ρ ρ' : R⸨X⸩}
     (hX : AevalCoeffCondition G x X ρ) (hX' : AevalCoeffCondition G x X' ρ') (hx : x ≠ 0) (hg : evalLeUniv G x ≠ 0) :
     ∃ (μ : Rˣ) (Φ : R⸨X⸩ ≃ₐ[R] R⸨X⸩), CoeffCondition_4 μ Φ ∧

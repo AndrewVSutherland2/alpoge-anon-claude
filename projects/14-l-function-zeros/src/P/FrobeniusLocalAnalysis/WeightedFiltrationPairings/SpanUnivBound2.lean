@@ -98,7 +98,7 @@ theorem SumMapToListFoldrConsTheory_2.linearIndependentGtPow_2 {Z : ℝ} (hZImpl
     nlinarith [mul_le_mul_of_nonneg_left h4 hi.le]
 
 set_option maxHeartbeats 800000 in
-theorem matrixBound_209 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem matrixBound_209 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
       ∀ j : Fin F.M, (E.A : ℝ) * F.distBound_89 - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b (F.matrixInProof_23 j) (F.commuteIdentity j) - E.S.b F.subgroupEquiv_3 (F.commuteIdentity j) := by
   intro κ k
   obtain ⟨κ', cN, submoduleCondition_69⟩ := SumMapToListFoldrConsTheory_2.powEqSpanUniv (L := L) κ
@@ -236,7 +236,7 @@ theorem matrixBound_209 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
   linarith
 
 set_option maxHeartbeats 800000 in
-theorem spanUnivBound_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem spanUnivBound_2 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
       E.S.b F.spanUniv_3 F.x' ≤ (E.A : ℝ) * radius F.spanUniv_3 ^ 2 + E.g.β * (E.Z ^ k)⁻¹ := by
   intro κ k
   obtain ⟨κ', cN, submoduleCondition_69⟩ := SumMapToListFoldrConsTheory_2.powEqSpanUniv (L := L) κ

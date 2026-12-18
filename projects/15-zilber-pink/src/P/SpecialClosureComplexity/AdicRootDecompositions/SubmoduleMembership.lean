@@ -81,7 +81,7 @@ theorem mvPolynomialIffMatrix (h : subalgebraValuationSubring L S e) (s : Subrin
     e *ᵥ k.1 *ᵥ e *ᵥ b = k.1 *ᵥ e *ᵥ b :=
   h.min (LinearMap.eqLocus (e.mulVecLin ∘ₗ k.1.mulVecLin) k.1.mulVecLin) (fun x u b v r => by
     change e *ᵥ k.1 *ᵥ _ = k.1 *ᵥ _
-    rw [h.arithmeticActionImpl s (s.sub x u) r, colIdentity, MvPolynomialIsHomogeneousCondition.colIdentity (show MvPolynomialIsHomogeneousCondition L k.1 from g.1.1)]
+    rw [h.ad_apply_eq_ad_proj_apply s (s.sub x u) r, colIdentity, MvPolynomialIsHomogeneousCondition.colIdentity (show MvPolynomialIsHomogeneousCondition L k.1 from g.1.1)]
     exact m x _ v) a (by change e *ᵥ k.1 *ᵥ a = k.1 *ᵥ a; rw [f, a1]) a1 a0 b
 theorem vMemSubmodule_5 {m m' : ℕ} {A : Matrix (Fin m) (Fin n) ℚ} {B : Matrix (Fin m') (Fin n) ℚ} (h : ∀ b, A *ᵥ b = 0 → B *ᵥ b = 0)
     (k : matrixInProof_8 A *ᵥ y = 0) : matrixInProof_8 B *ᵥ y = 0 :=

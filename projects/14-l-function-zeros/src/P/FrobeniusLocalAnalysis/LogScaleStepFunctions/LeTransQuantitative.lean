@@ -14,11 +14,11 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem leTransQuantitative {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {c₁ c c' : ℕ} (h : NeZeroExpCondition L w c₁ c) (hc : c ≤ c') :
+theorem leTransQuantitative {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {c₁ c c' : ℕ} (h : NeZeroExpCondition L w c₁ c) (hc : c ≤ c') :
     NeZeroExpCondition L w c₁ c' := by
   intro β sc g hW a q hq0Impl hst hon ha1Impl hq hLogLePow_13
   have hT : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
-  have hWcImpl : w.AlgebraMapCondition_4 c sc g sc.T := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.AlgebraMapCondition_4.oneLePowOneLeMulOfOneLeOfOneLe w hW hT hc
+  have hWcImpl : w.AlgebraMapCondition_4 c sc g sc.T := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.AlgebraMapCondition_4.oneLePowOneLeMulOfOneLeOfOneLe w hW hT hc
   have hβ : 1 ≤ g.β := (one_le_pow₀ hT).trans hW.1.2.2.1
   have logInProof_149 : 1 ≤ g.β * sc.T := one_le_mul_of_one_le_of_one_le hβ hT
   have hS : sc.ω.S.Nonempty := by

@@ -31,16 +31,16 @@ theorem monoDep (h : InrGtCondition S) (g : submoduleCompletion F) (co : TotalDe
   obtain ⟨subalgebraMatrixOfReal, _, en⟩ : IsUltrametricDistFderivIdentity (F^[2] R) _ := en D n _ (c.mono (idLeG g R)) l
   obtain ⟨spanBoundSubmodule, _, is⟩ := IsUltrametricDistFderivIdentity.up (is D R c) (depInProof_8 g R 1 2)
   have : n ≤ F^[2] R := l.trans (depInProof_8 g R 1 2)
-  have factorialBoundIdentity : ContainsSpecialLinearImpl (F^[2] R) := (ofRealIdentity c).1.trans (depInProof_8 g R 0 2)
+  have factorialBoundIdentity : IsLarge (F^[2] R) := (ofRealIdentity c).1.trans (depInProof_8 g R 0 2)
   have m := depInProof_8 g R 0 3
   exact IsUltrametricDistFderivIdentity.mulEqDiagonal g 4 99 (h D U D' U' _ n subalgebraMatrixOfReal spanBoundSubmodule (factorialBoundIdentity.trans (depInProof_8 g R 2 4)) en is (co _ (F^[3] R) m (st' (j := 9) g 2 3 (by repeat' first | exact powIdentity_2 ‹_› | exact up ‹_› | exact coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply ValInvImpTheory.ad factorialBoundIdentity | apply evalGtIdentity factorialBoundIdentity | apply finrankEqSubmodule factorialBoundIdentity | apply traceEqZero factorialBoundIdentity)))
     (pl D D' U U' _ _ (c.mono m) (s.mono m) (s'.mono m) (st' (j := 9) g 2 3 (by repeat' first | exact powIdentity_2 ‹_› | exact up ‹_› | exact coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply ValInvImpTheory.ad factorialBoundIdentity | apply mu factorialBoundIdentity | apply finrankEqSubmodule factorialBoundIdentity | apply traceEqZero factorialBoundIdentity))))
-theorem subalgebraInProof_88 (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (h : SubmoduleContainsSpecialLinear_5 S) (g : submoduleCompletion F) (em : SubmoduleCardCondition_8 F) (ssImpl : ComplexityBounds.SSImpl F) (totalDegreeEqElim : MvPolynomialSubgroupCondition_6 F) (hm : MatrixNatCastNatAbsTheory.ProjectiveVarietiesCondition_4 F S)
+theorem subalgebraInProof_88 (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (h : SubmoduleContainsSpecialLinear_5 S) (g : submoduleCompletion F) (em : SubmoduleCardCondition_8 F) (ssImpl : ComplexityBounds.SSImpl F) (totalDegreeEqElim : MvPolynomialSubgroupCondition_6 F) (hm : MatrixNatCastNatAbsTheory.ProjectiveVarietiesCondition_4 F S)
     (polynomialMvPolynomial : impTra F S) (r1 : SubalgebraCondition_16 F S) (pa : SubmoduleSubalgebraValuationBound F S) : X.subalgebraInProof_25 (casesZero F) S := fun D R s => by
   obtain ⟨ι, _, E, α, β, l, a, b⟩ := em D R s
   have m := depInProof_8 g R 1 2
   have m' := depInProof_8 g R 1 3
-  have factorialBoundIdentity : ContainsSpecialLinearImpl (F^[2] R) := s.1.trans (depInProof_8 g R 0 2)
+  have factorialBoundIdentity : IsLarge (F^[2] R) := s.1.trans (depInProof_8 g R 0 2)
   refine IsUltrametricDistFderivIdentity.mulEqDiagonal g 4 99 (h D (F^[2] R) (F^[4] R) ι E α β (fun j => {W | ComplexityBounds.SubmoduleForAllDataCondition (F^[3] R) (E j) W}) factorialBoundIdentity (depInProof_8 g R 2 4)
     (s.2.1.1.trans (depInProof_8 g R 0 2)) (l.trans m) (fun j => ?_) b)
   obtain ⟨a1, c, a2, a3, U₀, u, a4Impl⟩ := a j

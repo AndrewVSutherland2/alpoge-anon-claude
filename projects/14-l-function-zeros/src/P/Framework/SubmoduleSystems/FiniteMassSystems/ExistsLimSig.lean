@@ -116,7 +116,7 @@ theorem selIdentity_5 {f : M.toSubmoduleSystem.subalgebraEnd} {G : M.Sub (Unit �
     rank (G.map (selImpl R Sum.inl) : M.Sub Unit) = rank G := by
   have hk : G ⊓ SubmoduleSystem.Sub.comap (selImpl R Sum.inl) (⊥ : M.Sub Unit) = ⊥ := by
     refine eq_bot_iff.2 (SubmoduleSystem.Sub.xMembership_4.2 fun x hx => SubmoduleSystem.Sub.subIff_3.2 ?_)
-    rw [SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.subIff_3] at hx
+    rw [SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.subIff_3] at hx
     have h0 : x (.inl ()) = 0 := congrFun hx.2 ()
     have h1 := SubmoduleSystem.comapSubmoduleIffInr.1 (SubmoduleSystem.Sub.xMembership_4.1 h _ hx.1)
     ext (⟨⟨⟩⟩ | ⟨⟨⟩⟩) <;> simp [h1, h0]
@@ -135,7 +135,7 @@ theorem inrIff_2 (Γ : M.Sub (Unit ⊕ Unit)) (h₁ : rank (Γ.map (selImpl R Su
       (aEqB_4 le_top h₁.ge).ge _ (SubmoduleSystem.Sub.xMemSub fun _ : Unit => w))
     exact ⟨x, hx, congrFun hxw ()⟩
   · have hx' := SubmoduleSystem.Sub.xMembership_4.1 hkerImpl.le x
-      (SubmoduleSystem.Sub.iffIff.2 ⟨hx, SubmoduleSystem.Sub.comapSubmoduleIff_2.2 (SubmoduleSystem.Sub.subIff_3.2 (funext fun _ => h0))⟩)
+      (SubmoduleSystem.Sub.iffIff.2 ⟨hx, SubmoduleSystem.Sub.comapIff_2.2 (SubmoduleSystem.Sub.subIff_3.2 (funext fun _ => h0))⟩)
     exact congrFun (SubmoduleSystem.Sub.subIff_3.1 hx') _
 
 theorem subMeet (f g : M.toSubmoduleSystem.subalgebraEnd) : RealValuedLattice.rankDistance (L := M.Sub (Unit ⊕ Unit)) (evalDistinctEqComapSubmodule f) (evalDistinctEqComapSubmodule g) =

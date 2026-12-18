@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SymplecticEmbeddingZilberPink.SmulOfPreconnectedSpaceTheory
 open Matrix SubdomainZilberPink SymplecticEmbeddingZilberPink.B
-open SiegelModularVarieties (Pt matrixSymplecticGroup pNeEval ofRealIdentity submoduleInProof_2 SubringIsHomogeneousOneData coefficientNormImpl ModelSequenceOfBlowupsCondition)
+open SiegelModularVarieties (Pt matrixSymplecticGroup pNeEval ofRealIdentity submoduleInProof_2 SubringIsHomogeneousOneData ComplexStructureFacts ModelSequenceOfBlowupsCondition)
 open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain)
 
 lemma coneImpl {X V : Type} [TopologicalSpace X] [NormedAddCommGroup V] [NormedSpace ℝ V] [ProperSpace V]
@@ -181,7 +181,7 @@ lemma aMemSubmodule_10 (h : J₀ ∈ pts L) (φ : (Fin n → ℝ) →ₗ[ℝ] �
     exact this))
   rw [hvImpl, this, mulVec_zero, dotProduct_zero]
 
-theorem gEqInl (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) : ForAllDataFrameCondition_2 := by
+theorem gEqInl (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) : ForAllDataFrameCondition_2 := by
   intro g n m L J₀ c h x hx
   haveI : PreconnectedSpace (hermitianDomain L J₀) := Subtype.preconnectedSpace isPreconnected_connectedComponentIn
   obtain ⟨𝔰, s1, s2⟩ := (logLeMul g).2.1

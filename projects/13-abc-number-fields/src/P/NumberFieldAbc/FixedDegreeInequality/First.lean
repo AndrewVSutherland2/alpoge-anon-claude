@@ -106,9 +106,9 @@ def InfinitePlaceShiftConditionCondition (K D W : ℕ) (x : ι → F) (J : ℝ) 
       finrank ℚ F * (10 * (K + 1) ^ 2 * J)
 end Defs
 
-def MatrixRelativeInequalityAtCondition : Prop := ∀ (F : Type) [Field F] [NumberField F] (s r g : ℕ)
+def MatrixEtalePointTangentFramesCondition : Prop := ∀ (F : Type) [Field F] [NumberField F] (s r g : ℕ)
   (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F) (x : Fin s ⊕ Fin r → F) V A, 𝓛.CardNatAbsCondition g → s + r ≤ g →
-  RelativeInequalityAt 𝓛 c x V A → ∀ a l, QuotOfSize ((g + 1) ^ 3) (Sum.elim c x) (V a l)
+  EtalePointTangentFrames 𝓛 c x V A → ∀ a l, QuotOfSize ((g + 1) ^ 3) (Sum.elim c x) (V a l)
 
 def NumberFieldInfinitePlaceCondition_6 : Prop := ∀ (F ι : Type) [Field F] [NumberField F] [Fintype ι] [DecidableEq ι]
   (K D W : ℕ) (x : ι → F) (J : ℝ) (u : Bool → F) (infinitePlaceInProof : InfinitePlace F → DepTauCardDepData ι)
@@ -140,7 +140,7 @@ def NumberFieldInfinitePlaceCondition_29 (G : ℕ → ℕ) : Prop := ∀ (F : Ty
   (ν : Matrix (Fin s ⊕ Fin r) (Fin s) F) (L : Fin s → ℝ),
   0 < k → 0 < s → s + r ≤ K → D + 1 ≤ T → T ≤ W → (K + 1) ^ K ≤ W → r * T + 3 ≤ θ + y →
   20 * k * (K + 1) ^ 2 * (2 ^ s * (s + 2).factorial * (y + 12 * (K + 1))) ≤ T → W ≤ g →
-  𝓛.CardNatAbsCondition g → RelativeInequalityAt 𝓛 c x V A → G g * (heightImpl c + cfInProof_2 F) ≤ J → ∑ l, ht (x l) ≤ K * J →
+  𝓛.CardNatAbsCondition g → EtalePointTangentFrames 𝓛 c x V A → G g * (heightImpl c + cfInProof_2 F) ≤ J → ∑ l, ht (x l) ≤ K * J →
   ¬ MatrixVecMulCondition_2 x V (J / k) → (∀ a l, QuotOfSize ((g + 1) ^ 3) (Sum.elim c x) (V a l)) →
   InfinitePlaceShiftConditionCondition K D W x J u infinitePlaceInProof κ₁ S → MatrixDetCondition_13 x V (fun w => matrixInProof_138 (κ₁ w) (u false)) ν L →
   (∀ a, J / k < L a) →
@@ -174,9 +174,9 @@ def NumberFieldMatrixCondition_11 : Prop := ∀ (F : Type) [Field F] [NumberFiel
   (V : Matrix (Fin s) (Fin s ⊕ Fin 0) F) (X : ℝ), 0 < s → 0 ≤ X → (∀ l, x l ≠ 0) →
   (∀ i j, V i (.inl j) = if i = j then 1 else 0) → MatrixVecMulCondition_2 x V X
 
-def NumberFieldRelativeInequalityAt_2 : Prop := MonotoneConditionCondition → NumberFieldAbcStatementCondition → NumberFieldQuotOfSizeCondition (existsLogCard 0 1) →
+def NumberFieldEtalePointTangentFrames_2 : Prop := MonotoneConditionCondition → NumberFieldAbcStatementCondition → NumberFieldQuotOfSizeCondition (existsLogCard 0 1) →
   ∀ (F : Type) [Field F] [NumberField F] (k s r g : ℕ) (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r) (c : 𝓛.γ → F)
-    (x : Fin s ⊕ Fin r → F) V A (J : ℝ), 0 < k → 0 < s → k ≤ g → s + r ≤ g → RelativeInequalityAt 𝓛 c x V A →
+    (x : Fin s ⊕ Fin r → F) V A (J : ℝ), 0 < k → 0 < s → k ≤ g → s + r ≤ g → EtalePointTangentFrames 𝓛 c x V A →
     (∀ a l, QuotOfSize ((g + 1) ^ 3) (Sum.elim c x) (V a l)) →
     (existsLogCard 0 2 g : ℝ) * (heightImpl c + cfInProof_2 F) ≤ J → ¬ MatrixVecMulCondition_2 x V (J / k) →
     ∃ l, J ≤ existsLogCard 0 2 g * ht (x l)
@@ -207,7 +207,7 @@ namespace Arithmetic.FixedDegree
 open NumberField Arithmetic.V.GrowthSteps Arithmetic.RelativeForm
 open Arithmetic.One (AbsoluteValueMatrixCondition)
 
-theorem hbalancedNeZero (hq : MatrixRelativeInequalityAtCondition) (hf : NumberFieldInfinitePlaceCondition_6)
+theorem hbalancedNeZero (hq : MatrixEtalePointTangentFramesCondition) (hf : NumberFieldInfinitePlaceCondition_6)
     (hm : ArithmeticFixedDegreeCondition_18) (hc : CardShiftConditionCondition) (hs : ArithmeticFixedDegreeCondition_21) (hp : ArithmeticFixedDegreeCondition_6) :
     CardConditionLenConditionCondition := by
   intro hF hB hBD hQ hP hLK hM hD F _ _ K k s r D W T θ y g 𝓛 c x V A J hk hs0 hK hbalanced hTSubsetIcc hKW

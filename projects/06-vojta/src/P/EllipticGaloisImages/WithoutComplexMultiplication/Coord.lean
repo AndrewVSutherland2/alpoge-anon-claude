@@ -133,7 +133,7 @@ theorem polynomialIdentity_2 (S : SubmoduleLiftCondition) (C : ClosedConditionDi
   obtain ⟨-, i3Impl, M', b1Impl, b2Impl⟩ := r _ (by simp) n1 powBoundInProof
   refine ⟨?_, fun fx ne => ?_⟩
   · rintro rfl
-    exact ⟨Q, Q, M, 1, rfl, rfl, a1, by rcases (statement_eq_proof_type S p1 oneMemPow co rfl a1 i1Impl).2.1 rfl with t | t <;> simp [t]⟩
+    exact ⟨Q, Q, M, 1, rfl, rfl, a1, by rcases (matrix_pow_six_and_eq_iff_of_same_tau S p1 oneMemPow co rfl a1 i1Impl).2.1 rfl with t | t <;> simp [t]⟩
   obtain ⟨g, rfl⟩ := GenElimCondition.zModEqM (by omega) a2
   obtain ⟨R, r1, r2⟩ := existsAlgebraMapRange g P
   have two : ∀ n : ℕ, 2 < n → (2 : ZMod n) ≠ 0 := fun n t z => absurd (Nat.le_of_dvd two_pos

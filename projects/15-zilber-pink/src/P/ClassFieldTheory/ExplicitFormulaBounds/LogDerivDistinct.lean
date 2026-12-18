@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtCore
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogDerivEqSub2
 import P.ClassFieldTheory.ExplicitFormulaBounds.CountableIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace AnalyticOrderNatAtLogDerivTheory
 
@@ -117,4 +117,4 @@ theorem logDerivDistinct (F : ℂ → ℂ) (hF : Differentiable ℂ F) (hG : Exp
 
 end AnalyticOrderNatAtLogDerivTheory
 end Core
-end DeductionImpl
+end ClassFieldTheory

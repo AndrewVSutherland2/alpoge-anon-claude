@@ -9,7 +9,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.CoreLeLog
 import P.ClassFieldTheory.ExplicitFormulaBounds.IntegralBound
 import P.ClassFieldTheory.ExplicitFormulaBounds.LSeriesLeMul
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -224,4 +224,4 @@ theorem coreLeLog_2 {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ) (c : �
   exact coreLeLog S F c m a b Q hF hsym α (by linarith)
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

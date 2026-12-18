@@ -8,8 +8,8 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
-open Arithmetic.MilnorWood.GenusImpl MvPolynomial CoeffSingleMulAddNonemptyOfNeEmptyTheory MvPolynomialCoeffCondition_5 InstIsTorsionFreeCharpolyNatDegreeTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
+open Arithmetic.MilnorWood.PointedCurveNormalForms MvPolynomial CoeffSingleMulAddNonemptyOfNeEmptyTheory MvPolynomialCoeffCondition_5 InstIsTorsionFreeCharpolyNatDegreeTheory
 
 variable {R : Type} [CommRing R]
 
@@ -253,4 +253,4 @@ theorem hFFIdentity : AvoidsCentersCondition_2 := by
       have := hdom
       exact existsFractionRingAlgebraMap_2 genusInProof extensionsInProof ha hab hy hz C hC hyCImpl hzC⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

@@ -24,7 +24,7 @@ theorem existsIsIntegralFunctionField (evalEqPow : CMFieldPropertiesCentreSmooth
     ∀ U h ϑ U' h' sumSubtypeAddSumSubtype y, MonicSubalgebraMetricCondition C f i U h ϑ → MonicSubalgebraMetricCondition C f i U' h' sumSubtypeAddSumSubtype → y ∈ U → y ∈ U' →
       ∃ c, IsUnitAt y c ∧ ϑ = e c • sumSubtypeAddSumSubtype := by
   obtain ⟨_, e, hg, hc, hr, -⟩ := hI E A C 𝒳 f i hM
-  have hf := (evalEqPow.uniformMordellCountSharpEqRoot E C).1.1
+  have hf := (evalEqPow.functionFieldGenusAndPoints E C).1.1
   obtain ⟨-, ⟨t, ht⟩, hb⟩ := evalEqPow.mvPolynomialInProof_17 E C.field hf
   replace hb := hb t ht
   have kill : ∀ r : Base f, D E C.field (e (algebraMap (Base f) 𝒳.functionField r)) = 0 := fun r => by

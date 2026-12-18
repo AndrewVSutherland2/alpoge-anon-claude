@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.Matrix
-public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.ComapSubmodule
+public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.Comap
 
 @[expose] public section
 
@@ -126,7 +126,7 @@ theorem addLeMul_3 (f : ∀ v, Y v → Fin n → X v) (p : ∀ v, Y v → Prop)
     (hR0Impl : ∀ x, ¬(∀ v, p v (x v)) → R x = 0)
     (hw : ∀ x : ∀ v, Y v, (∀ v, p v (x v)) → w ≤ ∑ v, ∑ i, wt v (f v (x v) i)) (h0 : R ≠ 0) :
     φ.val R + w ≤ n * φ.sSupInProof_2 T wt :=
-  φ.addLeMul_5 ((PolynomialCondition.reflImpl _ _).comapSubmodule f p hR hR0Impl hw) h0
+  φ.addLeMul_5 ((PolynomialCondition.reflImpl _ _).comap f p hR hR0Impl hw) h0
 
 theorem sBound_5 (h0 : T ≠ 0) (h : ∀ n τ, zMemRange (fun _ a => a) T n τ ≠ 0 →
     φ.val (zMemRange (fun _ a => a) T n τ) + gNonneg wt τ ≤ n * s) : φ.sSupInProof_2 T wt ≤ s := by
@@ -144,7 +144,7 @@ theorem _root_.ArithmeticProofFramework.FlatRealization.PolynomialCondition.zMem
     (β : ∀ v, Λ v → ℝ) {τ : ∀ v, Λ v → ℕ} {U : (∀ v, Y v) → ℚ} {isUnitInProof : (∀ v, Y v) → ℝ}
     (h : PolynomialCondition (tensorPower n T) (fun z => ∑ v, ∑ i, β v (c v (z v i))) U isUnitInProof) :
     PolynomialCondition (zMemRange c T n τ) (fun _ => gNonneg β τ) U isUnitInProof :=
-  h.comapSubmodule (fun _ a => a) (fun v a => logLeFinrank (c v) a = τ v) (fun _ hx => iteEqLeftEq c T hx)
+  h.comap (fun _ a => a) (fun v a => logLeFinrank (c v) a = τ v) (fun _ hx => iteEqLeftEq c T hx)
     (fun _ hx => valueEqZero_70 c T hx) fun _ hx => (sumIdentity_38 β hx).le
 
 theorem LogCondition_17.sBound_5 {φ : GNonnegMonoGNonnegData V} (h : φ.LogCondition_17 T wt s C) (h0 : T ≠ 0) :

@@ -1,5 +1,5 @@
 import P.NumberFieldAbc.NumberFieldGaussianGeometry.BoundedDegreeCardIdentity
-import P.NumberFieldAbc.RelativeForm.Height
+import P.NumberFieldAbc.RelativeForm.EtalePointTangentFrames
 import P.NumberFieldAbc.WittAuxiliaryPolynomials.EvalIdentityAevalCoeff
 import P.NumberFieldAbc.CharPElimination.DenCof
 import P.NumberFieldAbc.HasseDerivatives.SuccIterateSuccApply
@@ -71,7 +71,7 @@ structure IntegerSimpleRootIffGateData : Prop where
   matrixCard : NumberFieldMatrixCondition_6
   height : NumberFieldFinrankCondition_26
   mono : NumberFieldMatrixCondition_3
-  step : AbcRelativeFixedDegreeCondition_2
+  step : CharpolyHypersurfaceOfSteps
   algebraicIndependentGtIdeal : AbcRelativeFixedDegreeCondition
   normLeEval : TowerFactorialCondition
 

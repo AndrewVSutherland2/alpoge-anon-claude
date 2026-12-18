@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition ArtinLSeries.RampProfiles
 
@@ -136,4 +136,4 @@ theorem sideBoundMax (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
   exact hW2Impl E _ _ _ _ (sc.T ^ (1 / 1000 : ℝ) / 4 / 2) _ _ _ S ζ hE0 hAddBound_21 le_rfl le_rfl le_rfl le_rfl
     (by linarith) (by linarith) hLe_104 hPowIdentity_569 hζ hMaxEqBy_11 valuationAlgebraMap_5
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier

@@ -6,7 +6,7 @@ import P.SiegelThetaBounds.ThetaNullValues.IdealMvPolynomialCondition
 import P.SiegelModularVarieties.AnalyticDiscs.ISqEval
 import P.SiegelModularVarieties.AnalyticDiscs.NormOneClassToC
 import P.SiegelModularVarieties.AnalyticDiscs.AddBoundCard
-import P.SiegelModularVarieties.AnalyticDiscs.RowCoordinates
+import P.SiegelModularVarieties.AnalyticDiscs.UncurryLinearMap
 import P.SiegelModularVarieties.AnalyticDiscs.PropGramCard
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.MbFour
 import P.SiegelModularVarieties.AnalyticDiscs.AMemIntermediateField
@@ -15,7 +15,7 @@ noncomputable section
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas.AddValuationCondition
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open SiegelModularVarieties.GaloisOrbitLemmas.G
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
@@ -85,11 +85,11 @@ end
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas.AddValuationCondition
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open SiegelModularVarieties.GaloisOrbitLemmas.G
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
-theorem coefficientNormPolynomialCondition : coefficientNormImpl → ContainsSpecialLinearAevalIdentity → CoreConditionSpanInsertCondition → PolynomialCondition_4 → ContainsSpecialLinearSubmodule_9 := by
+theorem coefficientNormPolynomialCondition : ComplexStructureFacts → ContainsSpecialLinearAevalIdentity → CoreConditionSpanInsertCondition → PolynomialCondition_4 → ContainsSpecialLinearSubmodule_9 := by
   intro l1 valuationEqOne_5 _ ⟨r₀, r₁, b₁, b₂, ops⟩ g R₀ hR hg₀
   obtain ⟨C, b₀, hC, hE⟩ := valuationEqOne_5 g R₀ hR hg₀
   set m : ℝ := (Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) : ℝ) with hm
@@ -203,7 +203,7 @@ section
 set_option linter.deprecated false
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 open SiegelModularVarieties.GaloisOrbitLemmas.G
 theorem mEqPow (A B : ℕ) : ∃ m, m = 2 * (2 * A + B) ∧ A * m + B ≤ 2 ^ m := by
@@ -348,12 +348,12 @@ end
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas.AddValuationCondition
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open SiegelModularVarieties.GaloisOrbitLemmas.G
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
 open Pointwise in
-theorem coefficientNormInProof_11 : coefficientNormImpl → TendstoFilterCondition → ContainsSpecialLinearCardCondition_12 → CoreConditionSpanInsertCondition → ContainsSpecialLinearCondition_8 → FamClosureCondition → ContainsSpecialLinearFamCondition_2 := by
+theorem coefficientNormInProof_11 : ComplexStructureFacts → TendstoFilterCondition → ContainsSpecialLinearCardCondition_12 → CoreConditionSpanInsertCondition → ContainsSpecialLinearCondition_8 → FamClosureCondition → ContainsSpecialLinearFamCondition_2 := by
   intro l1 l2Impl gram _ aevalEqSpan proveClosedDistanceConstraints_2 g R₀ hR hg₀
   obtain ⟨c₁, b₁, hs⟩ := aevalEqSpan g R₀ hR hg₀
   obtain ⟨c₂, b₂, hg⟩ := gram ((idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) × (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g)) (SiegelOptimalBounds.E 1 R₀) (hR.E 1) (SiegelOptimalBounds.integralBoundEqMin hR (SiegelOptimalBounds.Le.cardInProof_26 (SiegelOptimalBounds.Le.subInProof_2 hg₀)))
@@ -474,7 +474,7 @@ end
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas.AddValuationCondition
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open SiegelModularVarieties.GaloisOrbitLemmas.G
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
@@ -638,11 +638,11 @@ end
 section
 namespace SiegelModularVarieties.GaloisOrbitLemmas.G
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open scoped Kronecker
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
-theorem existsSubmonoidClosure (aevalEqSpan : ContainsSpecialLinearCondition_8) (gp : ContainsSpecialLinearSubmonoid) (g c₁ c₂ R₀ : ℕ) (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg₀ : g ≤ R₀) (b₁ : c₁ ≤ SiegelOptimalBounds.E 4 R₀)
+theorem existsSubmonoidClosure (aevalEqSpan : ContainsSpecialLinearCondition_8) (gp : ContainsSpecialLinearSubmonoid) (g c₁ c₂ R₀ : ℕ) (hR : SiegelOptimalBounds.IsLarge R₀) (hg₀ : g ≤ R₀) (b₁ : c₁ ≤ SiegelOptimalBounds.E 4 R₀)
     (b₂ : c₂ ≤ SiegelOptimalBounds.E 4 R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 5 R₀ ∧ ∀ (G : Type) [Group G] (σ σ' : G →* submoduleAddSubmonoid g) (A : Set G)
     (y : DerivationConstLinOrdCases g ℤ) (Y : ℝ) (K m : ℕ), Submonoid.closure A = ⊤ → (∀ γ, CoreCondition 4 (σ γ).1 1) → (∀ γ, CoreCondition 4 (σ' γ).1 1) →
     2 ≤ Y → 2 ≤ Real.exp Y ^ c₁ → Bd (Real.exp Y ^ c₁) y → submoduleInProof_7 σ A (Real.exp Y ^ c₁) → submoduleInProof_7 σ' A (Real.exp Y ^ c₁) → 0 < m →
@@ -700,7 +700,7 @@ theorem existsSubmonoidClosure (aevalEqSpan : ContainsSpecialLinearCondition_8) 
     exact add_le_add (le_mul_of_one_le_right (by positivity) h2) (mul_le_mul_of_nonneg_left h1 (by positivity))
   · refine (toNNRealSubmodule l hl (fun k => hd (k.mul_left _)) (AddMonoidHom.mulRight v - AddMonoidHom.mulLeft v')).elim
       (fun k => (hd ((h k).mul_right _)).elim) (ncardLeNcardToFiniteMap (fun _ k => k) (by omega))
-theorem existsExpCore (en : SubringAffineHeightCondition) (genIdentity : ContainsSpecialLinearExpCondition_2) (g c₀ R₀ : ℕ) (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg₀ : g ≤ R₀) (hLe_138 : c₀ ≤ R₀) :
+theorem existsExpCore (en : SubringAffineHeightCondition) (genIdentity : ContainsSpecialLinearExpCondition_2) (g c₀ R₀ : ℕ) (hR : SiegelOptimalBounds.IsLarge R₀) (hg₀ : g ≤ R₀) (hLe_138 : c₀ ≤ R₀) :
     ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 5 R₀ ∧ ∀ (G : Type) [Group G] (ρ : Bool → G →* submoduleAddSubmonoid g) 𝒯 A a τ₀ (Y : ℝ),
     TwoFamGenSymData c₀ ρ 𝒯 A a τ₀ Y → Bd (Real.exp Y) (ofRealIdentity (τ₀ false)) → ∀ s ∈ 𝒯, ∀ 𝔥, LieValuationPrimesCondition_3 𝔥 (s false) →
     Core (ρ false) 𝔥 (s false) → MatrixDerivationCondition (s false) (Y ^ c) := by
@@ -955,7 +955,7 @@ section
 set_option linter.deprecated false
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 variable {g : ℕ}
 theorem submoduleConditionWittVectorMap : SequenceOfBlowupsCondition.NumberFieldIsCMCondition → MapsToCondition → ContainsSpecialLinearMvPolynomial_3 → ContainsSpecialLinearExpCondition → ContainsSpecialLinearExpCondition_3 → IdealMvPolynomialCondition_13 := by

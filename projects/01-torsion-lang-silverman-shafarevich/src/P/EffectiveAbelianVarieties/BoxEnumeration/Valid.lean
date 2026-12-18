@@ -1,6 +1,6 @@
 import P.EffectiveAbelianVarieties.BoxEnumeration.IffInjectiveFinFunctionFinEquiv
 import P.EffectiveAbelianVarieties.BoxEnumeration.AlgebraicNumbersEvalIdentity
-import P.EffectiveAbelianVarieties.BoxEnumeration.ExplicitConstantsForm
+import P.EffectiveAbelianVarieties.BoxEnumeration.EncodedEquations
 import P.EffectiveAbelianVarieties.BoxEnumeration.SumIffSpan
 import P.EffectiveAbelianVarieties.AbelianVarietyEnumeration.PrimcodableAlgebraicNumbersCondition
 

@@ -19,7 +19,7 @@ abbrev lieInProof (𝔥 : Lie g) (B : Submodule ℚ (idealMvPowerSeries_2 g → 
   mk true 𝔥 (B.map (matrixInProof_582 ℚ (idealMvPowerSeries_2 g) n)) (subInProof_13 L)
 theorem submoduleSubmoduleIff_8 {𝔪 : Lie (g + r)} {T₀ : Pt (g + r)} (h : IntegralIdentityLogCondition 𝔪 T₀) (T : Pt (g + r)) : T ∈ submoduleSubmodule 𝔪 T₀ ↔ IntegralIdentityLogCondition 𝔪 T :=
   ⟨fun a => ⟨a.1, h.2.1, by simpa using add_mem a.2 h.2.2⟩, fun a => ⟨a.1, sub_mem a.2.2 h.2.2⟩⟩
-theorem arithmeticMem (l1 : coefficientNormImpl) {𝔥 : Lie g} {τ : Pt g} : τ ∈ existsSurjectiveMapRingHom 𝔥 ↔ τ ∈ pNeEval g ∧ ofRealIdentity τ ∈ submoduleInProof_2 𝔥 :=
+theorem arithmeticMem (l1 : ComplexStructureFacts) {𝔥 : Lie g} {τ : Pt g} : τ ∈ existsSurjectiveMapRingHom 𝔥 ↔ τ ∈ pNeEval g ∧ ofRealIdentity τ ∈ submoduleInProof_2 𝔥 :=
   and_congr_right fun h => ⟨fun ⟨J, a, b⟩ => ((((l1 g).1 τ h).2.2.2.2 J).1 b) ▸ a,
     fun a => ⟨_, a, (((l1 g).1 τ h).2.2.2.2 _).2 rfl⟩⟩
 theorem aevalIdentityExpNeZero {𝔥 : Lie g} {B v₀ L w₀} : existsMvPolynomialIdeal (n := n) 𝔥 B v₀ L w₀ ⊆ aevalIdentity_23 g n := by
@@ -28,7 +28,7 @@ theorem aevalIdentityExpNeZero {𝔥 : Lie g} {B v₀ L w₀} : existsMvPolynomi
 
 structure filterInProof_5 : Prop where
   H : LstSubgroupCondition
-  l1 : coefficientNormImpl
+  l1 : ComplexStructureFacts
   logLeMul : ModelSequenceOfBlowupsCondition
   dimInProof_5 : LieSubmoduleSubmoduleCondition_3
   mulVecLinArithmeticAction : SymplecticGroupSubDepCondition

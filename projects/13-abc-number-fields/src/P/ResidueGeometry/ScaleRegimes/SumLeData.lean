@@ -225,13 +225,13 @@ theorem _root_.Arithmetic.ScaleRegime.bLeIsRat_3 (c : ℕ)
     ∃ w, IsRat d w (R + 1) (B + s.lam ^ C') ∧ dist w (spanToList u N) ≤ s.tiImpl c ∧
       EvalGtNcardCondition (s.tiImpl c) fun p : submoduleInProof_12 C₀ s.J => dist (A.reduceFiltration p.1 w) (spanToList (fun i => A.reduceFiltration p.1 (u i)) N) ≤
           s.tiImpl c) := by
-  obtain ⟨C', hArithmetic_2, sumsImpl⟩ := Arithmetic.ScaleRegime.bLeIsRat_4 hA h₀ c (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega))
+  obtain ⟨C', hArithmetic_2, argumentInProof_160⟩ := Arithmetic.ScaleRegime.bLeIsRat_4 hA h₀ c (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega))
   refine ⟨C', by omega, ?_⟩
-  filter_upwards [sumsImpl,
+  filter_upwards [argumentInProof_160,
     Arithmetic.ScaleRegime.lamBound_4 1 c c (Arithmetic.ScaleRegime.xLeSubring (by norm_num)),
-    Arithmetic.ScaleRegime.antitoneStrictBound] with s sumsImpl small ⟨_, _, pos, anti⟩ u N R B N₀ hu hN hR hB
+    Arithmetic.ScaleRegime.antitoneStrictBound] with s argumentInProof_160 small ⟨_, _, pos, anti⟩ u N R B N₀ hu hN hR hB
   clear hAddLeArithmetic hArithmetic_2
-  obtain ⟨w, rat, isOpenMemTarget, algebraMapGt⟩ := sumsImpl u N R B hu hN hR hB
+  obtain ⟨w, rat, isOpenMemTarget, algebraMapGt⟩ := argumentInProof_160 u N R B hu hN hR hB
   have cancel : ∀ r : ℝ, (((N : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) * (N * r) = r := fun r => by
     rw [NNReal.coe_inv, NNReal.coe_natCast, inv_mul_cancel_left₀ (Nat.cast_ne_zero.2 N₀.ne')]
   have mean : ∀ r : ℝ, r ≤ N * s.tiImpl (2 * c + 1) → (((N : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) * r ≤ s.tiImpl c :=

@@ -133,8 +133,8 @@ theorem submoduleSystemEqBot {e : ℕ} {l : Matrix (Fin (e + 1)) (Fin e) A.ideal
     refine Ne.isUnit ?_
     push_cast
     exact pow_ne_zero _ (Nat.cast_ne_zero.2 hQ.ne')
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIdentity_2, SubmoduleSystem.Sub.comapEqV, ← mulIdentity_230, hr, matrixIdentity_269,
-    SubmoduleSystem.Sub.comapSubmoduleIdentity_6 hu, SubmoduleSystem.Sub.comapIffValuation_4, inf_bot_eq, SubmoduleSystem.Sub.subEqBot_2]
+  rw [← SubmoduleSystem.Sub.comapIdentity_2, SubmoduleSystem.Sub.comapEqV, ← mulIdentity_230, hr, matrixIdentity_269,
+    SubmoduleSystem.Sub.comapIdentity_6 hu, SubmoduleSystem.Sub.comapIffValuation_4, inf_bot_eq, SubmoduleSystem.Sub.subEqBot_2]
 
 theorem eNNRealIdentity_14 (hM : IsCoprimeMatrixCondition) {s : A.idealMvPowerSeries} {Q : ℕ} (hQ : 0 < Q)
     (hc : IsCoprime s (Q : A.idealMvPowerSeries)) {e : ℕ}

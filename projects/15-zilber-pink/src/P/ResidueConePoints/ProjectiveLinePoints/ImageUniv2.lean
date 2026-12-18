@@ -11,8 +11,8 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LogZeroIsGaloisTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LogZeroIsGaloisTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -85,4 +85,4 @@ theorem coneRangeEqLab_2 (hW : IooCondition) {p n : ℕ} [Fact p.Prime] {σ₀ �
   rw [Finset.sum_congr rfl fun m _ => hMeasurePrimeGtLab m]
   ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LogZeroIsGaloisTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LogZeroIsGaloisTheory

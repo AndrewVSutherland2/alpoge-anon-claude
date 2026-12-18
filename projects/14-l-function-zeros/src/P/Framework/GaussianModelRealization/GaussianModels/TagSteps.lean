@@ -24,11 +24,11 @@ theorem relIdentity_82 (ρ : PreorderSubMonotoneTagData r) (ρ' : PreorderSubMon
   let traceEqZero := hom fun y : Subtype (TagCondition I) => A.pc y
   let fr := hom fun y : Subtype (TagCondition I) => A.pr y
   let k₀ : Tag (Subtype (TagCondition I)) := ⟨⟨_, aevalIff_10 I⟩, 0⟩
-  have statement_eq_proof_type := PreorderSubMonotoneTagData.SubInfinitePlaceBasicTagCases.idealIdentity_5 (c := 1) (fun b a m => (A.agree (val ∘ b) (val ∘ a) m
+  have argumentInProof_159 := PreorderSubMonotoneTagData.SubInfinitePlaceBasicTagCases.idealIdentity_5 (c := 1) (fun b a m => (A.agree (val ∘ b) (val ∘ a) m
     (fun k => (b k).c.2) fun i => (a i).c.2).trans (one_mul _).symm)
     (univInductionOnGt v fun i => (ρ.pull val val).readGt (ρ'.pull traceEqZero fr) k₀
       (fun y => ⟨aevalIffEvalIff (x i) y, (hx i).aevalIffEvalIff y⟩) 0 (b i)) (basicEmptyGt k₀)
-  rwa [ENNReal.coe_one, one_mul] at statement_eq_proof_type
+  rwa [ENNReal.coe_one, one_mul] at argumentInProof_159
 
 theorem stepIdentity_37 {ρ : PreorderSubMonotoneTagData r} (m : AevalIffStepReadTagData ρ) (ρ' : PreorderSubMonotoneTagData A.r) (v : Matrix σ ι ℤ)
     {x : ι → PartitionPath BinaryIndex}

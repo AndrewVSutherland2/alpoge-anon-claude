@@ -14,7 +14,7 @@ theorem powLeDist_2 : PureShimura.ProjectiveEmbedding.padicAlgCl :=
 theorem ofRealIdentity (h : ∀ S, PureShimura.ContainsSpecialLinearCondition S) : ∃ S, PureShimura.ToRCondition S := Nonempty.elim (subgroupSubalgebraSubring ⟨⟩) fun S =>
   ⟨S, subgroupZModSubIff ⟨⟩ S (h S) (spanBound_14 ⟨⟩ S (h S)) (subgroupZModFindLie ⟨⟩ S)⟩
 
-theorem coeffEqConstantCoeff (h : ∀ S, PureShimura.ContainsSpecialLinearCondition S) : PureShimura.RothCondition := PureShimura.ProjectiveEmbedding.addSubmonoidInProof_3 powLeDist_2 (mvPolynomialInProof_66 ⟨⟩) (linearIndependentIff h) (ofRealIdentity h)
+theorem coeffEqConstantCoeff (h : ∀ S, PureShimura.ContainsSpecialLinearCondition S) : PureShimura.SpecialSubvarietyFacts := PureShimura.ProjectiveEmbedding.addSubmonoidInProof_3 powLeDist_2 (mvPolynomialInProof_66 ⟨⟩) (linearIndependentIff h) (ofRealIdentity h)
 theorem coeffIdentity_3 (h : ∀ S, PureShimura.ContainsSpecialLinearCondition S) : PureShimura.MatrixHcritCondition := PureShimura.ProjectiveEmbedding.finiteness powLeDist_2 (mvPolynomialInProof_66 ⟨⟩) (linearIndependentIff h) (ofRealIdentity h)
 
 end PureShimuraFromComplexityBound

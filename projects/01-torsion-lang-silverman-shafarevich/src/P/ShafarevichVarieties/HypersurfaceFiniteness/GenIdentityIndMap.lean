@@ -1,4 +1,4 @@
-import P.ShafarevichVarieties.HypersurfaceFiniteness.ExplicitBounds
+import P.ShafarevichVarieties.HypersurfaceFiniteness.HyperbolicityInputs
 import P.ShafarevichVarieties.HypersurfaceFiniteness.Forms
 
 open MvPolynomial Arithmetic Arithmetic.V.SchemeSetting Arithmetic.Hyperbolic

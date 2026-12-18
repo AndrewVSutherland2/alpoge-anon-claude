@@ -164,12 +164,12 @@ private theorem bound {I : Fin B → Finset MixedAlphabetIndex} (hI : Pairwise f
     (hy : StepLogCondition y 1 R) : -d.suppLog ν y ≤
       5 * (B : ℝ) ^ (3 / 4 : ℝ) * a * radius y.shiftByNegFirstMoment + C * (B : ℝ) ^ (3 / 2 : ℝ) * R * Real.log (2 + R *
           B * a) := by
-  have constantZeroImpl : 0 < B := Nat.pos_of_ne_zero fun h => by
+  have argumentInProof_141 : 0 < B := Nat.pos_of_ne_zero fun h => by
     subst h
     exact (c ⟨2, Nat.prime_two⟩).elim0
-  have : NeZero B := ⟨constantZeroImpl.ne'⟩
-  have B1Impl : (1 : ℝ) ≤ B := Nat.one_le_cast.2 constantZeroImpl
-  have a0 : 0 ≤ a := (CastRingHomSeparableCondition.sizeNonneg ν c ⟨0, constantZeroImpl⟩).trans (hs _)
+  have : NeZero B := ⟨argumentInProof_141.ne'⟩
+  have B1Impl : (1 : ℝ) ≤ B := Nat.one_le_cast.2 argumentInProof_141
+  have a0 : 0 ≤ a := (CastRingHomSeparableCondition.sizeNonneg ν c ⟨0, argumentInProof_141⟩).trans (hs _)
   have e2 : (B : ℝ) ^ (3 / 2 : ℝ) = ((B : ℝ) ^ (3 / 4 : ℝ)) ^ 2 := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by linarith)]
     norm_num

@@ -14,8 +14,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.OrTrueTrueOrTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.OrTrueTrueOrTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
@@ -50,7 +50,7 @@ theorem spanIdentity_109 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCo
   simp [Finset.mem_toList]
 
 theorem evalEqZero_40 (W : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (n : ℕ) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) :
-    W.coneImpl P n 0 E = 0 := by
+    W.localDigitFiltration P n 0 E = 0 := by
   have h0 : (0 : ℕ → ℝ → ℝ≥0) = fun m μ =>
       ∑ i ∈ (∅ : Finset Unit), (fun _ => (1 : ℝ≥0)) i * (fun _ => (0 : ℕ → ℝ → ℝ≥0)) i m μ := by
     funext m μ
@@ -63,11 +63,11 @@ theorem ofApplyEqZero_6 {g : TendstoFinsetSumCondition} (σ : L ≃ₐ[ℚ] L) (
   funext m μ
   simp [DepTauCardDepData.of_applyInProof, leRfl_2, h1, hσ]
 
-theorem ofApplyIdentity_12 (g : TendstoFinsetSumCondition) {Lp : ℕ} (finiteTypeEqSpec : TowerConstantsImpl g Lp) (iA tA : ℕ) :
+theorem ofApplyIdentity_12 (g : TendstoFinsetSumCondition) {Lp : ℕ} (finiteTypeEqSpec : AntitoneWindowProfile g Lp) (iA tA : ℕ) :
     (leRfl_2 (1 : L ≃ₐ[ℚ] L) (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) 1).of_applyInProof =
       (g.leRfl iA tA).of_applyInProof + (finiteTypeEqSpec.cardBoundLeRfl iA).of_applyInProof := by
   funext m μ
-  simp only [DepTauCardDepData.of_applyInProof, leRfl_2, TendstoFinsetSumCondition.leRfl, TowerConstantsImpl.cardBoundLeRfl, if_true, Pi.add_apply]
+  simp only [DepTauCardDepData.of_applyInProof, leRfl_2, TendstoFinsetSumCondition.leRfl, AntitoneWindowProfile.cardBoundLeRfl, if_true, Pi.add_apply]
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
   by_cases h : i < iA
@@ -75,20 +75,20 @@ theorem ofApplyIdentity_12 (g : TendstoFinsetSumCondition) {Lp : ℕ} (finiteTyp
     simp [h, hn]
   · simp [h]
 
-theorem spanEqDerivation (P : Nat.Primes) (n : ℕ) (g : TendstoFinsetSumCondition) (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : TowerConstantsImpl g Lp)
+theorem spanEqDerivation (P : Nat.Primes) (n : ℕ) (g : TendstoFinsetSumCondition) (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : AntitoneWindowProfile g Lp)
     (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K) (hA : MeasurableCondition n (g.icoIndicator iA tA))
     (hB : MeasurableCondition n (finiteTypeEqSpec.rangeCardBound iA)) (E : Unit × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n))
     (hE : ∀ i, IsUniformLocal (E i)) :
     (boxSum Finset.univ fun i : Unit × (L ≃ₐ[ℚ] L) =>
-        w.derivationInProof.coneImpl P n (leRfl_2 σ (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) i.2).of_applyInProof (E i)) =
-      w.derivationInProof.coneImpl P n (g.icoIndicator iA tA) (E ((), 1)) ⊞₂ w.derivationInProof.coneImpl P n (finiteTypeEqSpec.rangeCardBound iA) (E ((), σ)) := by
+        w.derivationInProof.localDigitFiltration P n (leRfl_2 σ (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) i.2).of_applyInProof (E i)) =
+      w.derivationInProof.localDigitFiltration P n (g.icoIndicator iA tA) (E ((), 1)) ⊞₂ w.derivationInProof.localDigitFiltration P n (finiteTypeEqSpec.rangeCardBound iA) (E ((), σ)) := by
   classical
   have hILeK : iA ≤ g.K := hIABound.trans htA
   by_cases hσ : σ = 1
   · subst hσ
     rw [LevelLift.spanIdentity_9 (a := ((), 1)) (Finset.mem_univ _) fun i _ hi => ?_]
-    · show w.derivationInProof.coneImpl P n (leRfl_2 1 (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) 1).of_applyInProof (E ((), 1)) = _
-      rw [ofApplyIdentity_12, TendstoFinsetSumCondition.leRflEqIcoIndicator g htA, TowerConstantsImpl.ofApplyIdentity finiteTypeEqSpec hILeK]
+    · show w.derivationInProof.localDigitFiltration P n (leRfl_2 1 (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) 1).of_applyInProof (E ((), 1)) = _
+      rw [ofApplyIdentity_12, TendstoFinsetSumCondition.leRflEqIcoIndicator g htA, AntitoneWindowProfile.ofApplyIdentity finiteTypeEqSpec hILeK]
       have hsum : g.icoIndicator iA tA + finiteTypeEqSpec.rangeCardBound iA = fun m μ =>
           ∑ i ∈ (Finset.univ : Finset (Fin 2)), (fun _ => (1 : ℝ≥0)) i *
             (![g.icoIndicator iA tA, finiteTypeEqSpec.rangeCardBound iA] : Fin 2 → ℕ → ℝ → ℝ≥0) i m μ := by
@@ -98,7 +98,7 @@ theorem spanEqDerivation (P : Nat.Primes) (n : ℕ) (g : TendstoFinsetSumConditi
         LevelLift.spanIdentity_6]
       simp
     · have h1 : i.2 ≠ 1 := fun h => hi (Prod.ext rfl h)
-      show w.derivationInProof.coneImpl P n (leRfl_2 1 (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) i.2).of_applyInProof (E i) = 0
+      show w.derivationInProof.localDigitFiltration P n (leRfl_2 1 (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) i.2).of_applyInProof (E i) = 0
       rw [ofApplyEqZero_6 _ _ _ h1 h1]
       exact evalEqZero_40 _ P n (hE i)
   · have hab : ((), (1 : L ≃ₐ[ℚ] L)) ≠ ((), σ) := fun h => hσ (congrArg Prod.snd h).symm
@@ -108,14 +108,14 @@ theorem spanEqDerivation (P : Nat.Primes) (n : ℕ) (g : TendstoFinsetSumConditi
         simp [DepTauCardDepData.of_applyInProof, leRfl_2, TendstoFinsetSumCondition.leRfl, Ne.symm hσ]
       have e2 : (leRfl_2 σ (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) σ).of_applyInProof = (finiteTypeEqSpec.cardBoundLeRfl iA).of_applyInProof := by
         funext m μ
-        simp [DepTauCardDepData.of_applyInProof, leRfl_2, TowerConstantsImpl.cardBoundLeRfl, hσ]
-      show w.derivationInProof.coneImpl P n (leRfl_2 σ (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) 1).of_applyInProof (E ((), 1)) ⊞₂
-          w.derivationInProof.coneImpl P n (leRfl_2 σ (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) σ).of_applyInProof (E ((), σ)) = _
-      rw [e1, e2, TendstoFinsetSumCondition.leRflEqIcoIndicator g htA, TowerConstantsImpl.ofApplyIdentity finiteTypeEqSpec hILeK]
+        simp [DepTauCardDepData.of_applyInProof, leRfl_2, AntitoneWindowProfile.cardBoundLeRfl, hσ]
+      show w.derivationInProof.localDigitFiltration P n (leRfl_2 σ (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) 1).of_applyInProof (E ((), 1)) ⊞₂
+          w.derivationInProof.localDigitFiltration P n (leRfl_2 σ (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) σ).of_applyInProof (E ((), σ)) = _
+      rw [e1, e2, TendstoFinsetSumCondition.leRflEqIcoIndicator g htA, AntitoneWindowProfile.ofApplyIdentity finiteTypeEqSpec hILeK]
     · have ha : i.2 ≠ 1 := fun h => h1 (Prod.ext rfl h)
       have hb : i.2 ≠ σ := fun h => h2 (Prod.ext rfl h)
-      show w.derivationInProof.coneImpl P n (leRfl_2 σ (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) i.2).of_applyInProof (E i) = 0
+      show w.derivationInProof.localDigitFiltration P n (leRfl_2 σ (g.leRfl iA tA) (finiteTypeEqSpec.cardBoundLeRfl iA) i.2).of_applyInProof (E i) = 0
       rw [ofApplyEqZero_6 _ _ _ ha hb]
       exact evalEqZero_40 _ P n (hE i)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.OrTrueTrueOrTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.OrTrueTrueOrTheory

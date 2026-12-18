@@ -15,7 +15,7 @@ import P.ClassFieldTheory.IdealLSeries.MulIdentity
 import P.ClassFieldTheory.IdealLSeries.CoreGtMvPolynomial
 import P.ClassFieldTheory.IdealLSeries.SubmonoidDepEqMvPolynomial
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain NumberField.InfinitePlace
@@ -102,4 +102,4 @@ theorem submonoidDepEqFinrank (hFE : NumberFieldDifferentiableCondition_2) (hope
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

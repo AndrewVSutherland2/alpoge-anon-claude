@@ -9,7 +9,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ECardPiTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -202,4 +202,4 @@ theorem spanLeCard_4 (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS)
     (spanUnivLab ST s₀ G)
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

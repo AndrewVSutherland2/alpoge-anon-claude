@@ -403,10 +403,10 @@ theorem mvPolynomialLeEqn {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : Ar
   · intro α
     obtain ⟨submoduleGt_4, formHeightInProof_11⟩ := (eq.symm α).2.2.2.2.2.1
     choose efImpl hef using fun j => (hf j).2.2
-    obtain ⟨zilberPinkConjectureEqToL, hdm⟩ := matrixGtPderiv_4 (w := P.expBound)
+    obtain ⟨argumentInProof_167, hdm⟩ := matrixGtPderiv_4 (w := P.expBound)
       (fun j : cardCarrier_2 P (chartImpl α).2.1 => (j : P.CardCarrier)) (fun i => f ((eq.symm α).1.2.1 i))
       (fun i => efImpl ((eq.symm α).1.2.1 i)) fun i => hef _
-    refine ⟨0 + (4 ^ g + (g + 2) + arithmeticAbelianHeights_2 g + zilberPinkConjectureEqToL + submoduleGt_4), ?_⟩
+    refine ⟨0 + (4 ^ g + (g + 2) + arithmeticAbelianHeights_2 g + argumentInProof_167 + submoduleGt_4), ?_⟩
     rw [hΔ]
     exact (isWeightedHomogeneous_C _ _).mul ((((etaleInProof_15 _).mul (isHomogeneousTotalDegree_4 _)).mul (etaleInProof_14 _)).mul hdm |>.mul formHeightInProof_11)
   · intro α

@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ComapSubmodule
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ScalarColumnImage2
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Comap
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Column
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pattern
 
 @[expose] public section
@@ -74,7 +74,7 @@ theorem mulIdentity_69 (t u : mvPolynomialMatrix A) (t' u' : mvPolynomialMatrix 
     mulIdentity_289 F s G t u t' u' (fun β α => aevalIdentity_3 (β = α)) fun β α => aevalIdentity_3 (β = α), expIdentity_49]
   ring
 
-theorem productSubmodulesEqProd_2 (Y : P → kroneckerMapTraceEnd) : (IteNeRightIffFlatTheory.productSubmodules Y).ex F G = ∏ p, (Y p).ex F G := by
+theorem productSubmodulesEqProd_2 (Y : P → kroneckerMapTraceEnd) : (IteNeRightIffFlatTheory.pi Y).ex F G = ∏ p, (Y p).ex F G := by
   by_cases h : ∀ p, (Y p).T ≠ 0
   · rw [kroneckerMapTraceEnd.expIdentity_20 F G (IteNeRightIffFlatTheory.productSubmodulesNeZero h), IteNeRightIffFlatTheory.productSubmodulesEqSum_2 F Y h,
       Finset.sum_div, Real.exp_sum]
@@ -88,26 +88,26 @@ variable [DecidableEq P] {𝒜 ℬ : P → Type} [∀ p, Fintype (𝒜 p)] [∀ 
   (t : ∀ p, mvPolynomialMatrix (ℬ p)) (u : ∀ p, mvPolynomialMatrix (𝒜 p)) (k : ∀ p, ℬ p → 𝒜 p → ℚ)
 
 private theorem productSubmodulesEqInl (z) :
-    (integralIdentityIdentity_2 s (mvPolynomialMatrix.productSubmodules t) (mvPolynomialMatrix.productSubmodules u) fun β α => ∏ p, k p (β p) (α p)).T z =
+    (integralIdentityIdentity_2 s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u) fun β α => ∏ p, k p (β p) (α p)).T z =
     ∏ p, ∑ β, ∑ α, k p β α * (t p).T β (fun l => z (.inl ⟨p, l⟩)) *
       (u p).T α fun l => z (.inr ⟨p, l⟩) := by
-  simp only [integralIdentityIdentity_2, mvPolynomialMatrix.productSubmodules]
+  simp only [integralIdentityIdentity_2, mvPolynomialMatrix.pi]
   rw [Fintype.prod_sum]
   refine sum_congr rfl fun β _ => ?_
   rw [Fintype.prod_sum]
   refine sum_congr rfl fun α _ => ?_
   rw [prod_mul_distrib, prod_mul_distrib]
 
-private theorem productSubmodulesEqInl_3 (K) (z) : (integralIdentityIdentity_2 s (mvPolynomialMatrix.productSubmodules t) (mvPolynomialMatrix.productSubmodules u) K).supportLeUniv z =
+private theorem productSubmodulesEqInl_3 (K) (z) : (integralIdentityIdentity_2 s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u) K).supportLeUniv z =
     ∑ p, ((t p).supportLeUniv (fun l => z (.inl ⟨p, l⟩)) + (u p).supportLeUniv fun l => z (.inr ⟨p, l⟩)) :=
   (inlIdentity_5 ..).trans <|
     (congrArg₂ (· + ·) (mvPolynomialMatrix.productSubmodulesEqSum ..) (mvPolynomialMatrix.productSubmodulesEqSum ..)).trans sum_add_distrib.symm
 
-private theorem productSubmodulesEqInl_2 (z) : (IteNeRightIffFlatTheory.productSubmodules fun p => integralIdentityIdentity_2 s (t p) (u p) (k p)).supportLeUniv z =
+private theorem productSubmodulesEqInl_2 (z) : (IteNeRightIffFlatTheory.pi fun p => integralIdentityIdentity_2 s (t p) (u p) (k p)).supportLeUniv z =
     ∑ p, ((t p).supportLeUniv (fun l => z ⟨p, .inl l⟩) + (u p).supportLeUniv fun l => z ⟨p, .inr l⟩) :=
   (IteNeRightIffFlatTheory.productSubmodulesEqSum ..).trans (sum_congr rfl fun _ _ => inlIdentity_5 ..)
 
-theorem productSubmodulesEqProd_3 : (integralIdentityIdentity_2 s (mvPolynomialMatrix.productSubmodules t) (mvPolynomialMatrix.productSubmodules u) fun β α => ∏ p, k p (β p) (α p)).ex F G =
+theorem productSubmodulesEqProd_3 : (integralIdentityIdentity_2 s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u) fun β α => ∏ p, k p (β p) (α p)).ex F G =
     ∏ p, (integralIdentityIdentity_2 s (t p) (u p) (k p)).ex F G := by
   rw [← productSubmodulesEqProd_2]
   refine kroneckerMapTraceEnd.notNotIteTrueEq F G
@@ -134,7 +134,7 @@ theorem expIdentity_56 (h : ∀ p, Nonempty (𝒜 p)) :
     ← Real.exp_sum, Finset.mul_sum, ← Finset.sum_neg_distrib, Finset.sum_div]
 
 theorem productSubmodulesEqProd (t u : ∀ p, mvPolynomialMatrix (𝒜 p)) :
-    (evalEqZero s (mvPolynomialMatrix.productSubmodules t) (mvPolynomialMatrix.productSubmodules u)).ex F G = ∏ p, (evalEqZero s (t p) (u p)).ex F G := by
+    (evalEqZero s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u)).ex F G = ∏ p, (evalEqZero s (t p) (u p)).ex F G := by
   by_cases h : ∀ p, Nonempty (𝒜 p)
   · have hk : (fun β α : (∀ p, 𝒜 p) => aevalIdentity_3 (β = α)) = fun β α => ∏ p, aevalIdentity_3 (β p = α p) :=
       funext fun _ => funext fun _ => (congrArg aevalIdentity_3 (propext funext_iff)).trans (aevalIdentityIdentity_16 _)

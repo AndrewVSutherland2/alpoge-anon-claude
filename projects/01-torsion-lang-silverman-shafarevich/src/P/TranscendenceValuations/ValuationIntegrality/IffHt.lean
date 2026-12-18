@@ -4,11 +4,11 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.ZeroLtIffLeSupTheory
 open MvPolynomial Set
-open UniformBounds (RelativeInequalityAt TwoFamGenSymData ratFuncSubmodule ht)
+open UniformBounds (BoundedByJacobianPow TwoFamGenSymData ratFuncSubmodule ht)
 open UniformBoundedness.ReductionModP.J (evalInProof)
 open Fintype (card)
 
-theorem gam (matrixInProof_23 : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) (logLeFinrank : UniformPoints.BinaryPolynomialTopCondition) (pts_3 : UniformPoints.SubringCharZeroCondition_5) : UniformPoints.CardValuationCondition := by
+theorem gam (matrixInProof_23 : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) (logLeFinrank : UniformPoints.BinaryPolynomialTopCondition) (pts_3 : UniformPoints.SubringCharZeroCondition_5) : UniformPoints.CardValuationCondition := by
   obtain ⟨c, cc, hc⟩ := logLeFinrank
   refine ⟨fun s => c s * (2 * s + 1), ((matrixInProof_23 c fun s => 2 * s + 1).2 cc (Computable.succ.comp ((matrixInProof_23 (fun _ => 2) id).2 (.const 2) .id).2.1)).2.1, ?_⟩
   intro s k K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity _ _ M ModelElimCondition x l u x1 _ _ _ existsAnalyticAtMulPos normedFieldEqNorm m m0 matrixIdentity_5 O b J π pd efImpl un

@@ -1,6 +1,6 @@
 module
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
-import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TendstoCofinite
+import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapEqBot3
 public import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.MaximalIdealMembership
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubInfBotEq
 
@@ -27,7 +27,7 @@ private theorem succPowSucc_35 {α β : K} (h : (α, β) ≠ 0) (n : ℕ) :
   | zero => exact ValCastSuccValSuccTheory.ConsDirectedCases.one
   | succ n ih => exact pow_succ' (C α * X + C β) n ▸ ValCastSuccValSuccTheory.ConsDirectedCases.cons h ih
 
-private theorem comapSubmoduleIdentity_103 {a : GradedFamily M} (ha : a.IsSaturated) {q : K[X]} {m : ℕ} (hq : ValCastSuccValSuccTheory.ConsDirectedCases q m)
+private theorem comapIdentity_103 {a : GradedFamily M} (ha : a.IsSaturated) {q : K[X]} {m : ℕ} (hq : ValCastSuccValSuccTheory.ConsDirectedCases q m)
     (n : ℕ) : (a (n + m)).comap (polyMulMatrix q n (n + m)) = a n := by
   induction hq with
   | one =>
@@ -76,8 +76,8 @@ theorem isSaturatedHs (𝔟 : SaturatedFamily M) (e : ℕ) : FiniteMassSubmodule
   obtain ⟨p, hp⟩ := evalNeZero_10 D
   have hq : ((-p.1, -p.2) : K × K) ≠ 0 := neg_ne_zero.2 hp.1
   have hoff : D.subalgebraMvPolynomial (-((-p.1, -p.2) : K × K).1, -((-p.1, -p.2) : K × K).2) := by simpa using hp
-  have key := ValCastSuccValSuccTheory.comapSubmoduleEq (M := M) hq (𝔟.b (e + 1) ⊓ D.sections (e + 1))
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_3, 𝔟.sat _ _ _ (ValCastSuccValSuccTheory.valueNeZero_37 hq), D.comapSubmoduleIdentity_5 hoff] at key
+  have key := ValCastSuccValSuccTheory.comapEq (M := M) hq (𝔟.b (e + 1) ⊓ D.sections (e + 1))
+  rw [SubmoduleSystem.Sub.comapIdentity_3, 𝔟.sat _ _ _ (ValCastSuccValSuccTheory.valueNeZero_37 hq), D.comapIdentity_5 hoff] at key
   have hSLeUniv : _ ≤ (𝔟.degreeOfLeN (D.saturatedHull (e + 1))).fiber (-p.1, -p.2) :=
     (SubmoduleSystem.Sub.monoIdentity _ (inf_le_inf_left _ (D.leRflMonotoneLe le_rfl))).trans (le_iSup_of_le (e + 1) le_rfl)
   linarith [(FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe hSLeUniv).trans_eq (SaturatedFamily.tendstoNhdsUniqueEq _ hq)]
@@ -101,7 +101,7 @@ theorem stepLeIsSaturated (j : Fin k → ℕ) (p : K × K) :
       exact (succPowSucc_35 (valueNeZero_82 D v) (j v)).mul ih
   intro x hx
   have h1 : (fun _ : Fin 1 => x ()) ∈ ((D.saturatedHull (1 + ∑ v, j v)).b 1).1 := by
-    rw [← comapSubmoduleIdentity_103 (D.saturatedHull _).sat (hF Finset.univ) 1, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction]
+    rw [← comapIdentity_103 (D.saturatedHull _).sat (hF Finset.univ) 1, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction]
     convert SubmoduleSystem.Sub.iffIffConst.1 (D.leRflMonotoneLe le_rfl)
       (submoduleMemSum D j (w := x ()) fun v => FiniteMassSubmoduleSystem.iffIInfLeOfFinite.1 hx v) using 1
     · rfl

@@ -12,13 +12,13 @@ theorem ackBoundContainsSpecialLinear {S : EvenAevalIdentityValuationData} {D : 
   refine ⟨c, l, r, z, fun D ι X M a b c d e f => ?_⟩
   obtain ⟨⟨w, h1, h2, h3⟩, h4⟩ := hz D ι X M a b c d e f
   exact ⟨⟨w, h1, h2⟩, fun Ξ powerSeriesCoeff_13 => let ⟨s, 𝔇, _, _, h5, _⟩ := h3 Ξ powerSeriesCoeff_13; ⟨s, 𝔇, h5⟩, h4⟩
-theorem ackBound_5 {R : ℕ} (b : ContainsSpecialLinearImpl R) : (ack 6)^[T.mvPolynomialInProof_3 8] R ≤ ack 8 R := by
+theorem ackBound_5 {R : ℕ} (b : IsLarge R) : (ack 6)^[T.mvPolynomialInProof_3 8] R ≤ ack 8 R := by
   have t : ∀ c, (ack 6)^[c] R ≤ ack 7 (R + c) := fun c => by
     induction c with
     | zero => exact (lt_ack_right 7 R).le
     | succ c h => rw [Function.iterate_succ_apply', ← add_assoc, ack_succ_succ]; exact ack_mono_right 6 h
-  obtain ⟨r, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (n := R) (by unfold ContainsSpecialLinearImpl at b; omega)
-  have p : T.mvPolynomialInProof_3 8 ≤ 2 ^ r := le_trans (by norm_num [T.mvPolynomialInProof_3]) (Nat.pow_le_pow_right two_pos (show 2700 ≤ r by unfold ContainsSpecialLinearImpl at b; omega))
+  obtain ⟨r, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (n := R) (by unfold IsLarge at b; omega)
+  have p : T.mvPolynomialInProof_3 8 ≤ 2 ^ r := le_trans (by norm_num [T.mvPolynomialInProof_3]) (Nat.pow_le_pow_right two_pos (show 2700 ≤ r by unfold IsLarge at b; omega))
   have q := @Nat.lt_two_pow_self r
   rw [ack_succ_succ]
   refine (t _).trans (ack_mono_right 7 (le_trans ?_ (ack_mono_left r (show 3 ≤ 7 + 1 by decide))))

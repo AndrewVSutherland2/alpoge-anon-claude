@@ -5,7 +5,7 @@ namespace Arithmetic.FunctionFieldCurves.LocalImpl
 theorem valDual (h1 : GroundRedConditionCondition_2) (h2 : GroundRedConditionCondition_3) (h3 : GroundRedConditionCondition_4) (h4 : GroundRedConditionCondition_5) (h5 : GroundRedConditionCondition) (h6Impl : GroundAvoidsCentersCondition)
     (h7 : GroundAvoidsCentersCondition_8) (h8Impl : AvoidsCentersCondition) (h9Impl : ArithmeticAllDegreesFormCondition_3) (h10Impl : GroundAvoidsCentersCondition_3) (h11Impl : GroundAvoidsCentersCondition_9) (h12 : GroundAvoidsCentersCondition_6) (h13 : LiftConeConditionCondition)
     (depCondition_6 : ArithmeticConditionCondition_4) (depInProof_131 : GroundAvoidsCentersCondition_2) (expInProof_148 : ProConditionAvoidsCentersCondition) (depInProof_132 : GroundAvoidsCentersCondition_7) (memComplSingletonIff_4 : GroundAvoidsCentersCondition_5) (memComplSingletonIff_6 : GroundAvoidsCentersCondition_4)
-    (memComplSingletonIff : GroundLiftCondition) (h21 : GroundLiftCondition_2) (memComplSingletonIff_2 : LocalCondition) (G : GroundImpl) : ValuationSubringOverCondition_2 :=
+    (memComplSingletonIff : GroundLiftCondition) (h21 : GroundLiftCondition_2) (memComplSingletonIff_2 : LocalCondition) (G : ReductionFoundations) : ValuationSubringOverCondition_2 :=
   have sk := h2 G.aevalEqAlgebraMap (h1 G.aevalEqAlgebraMap)
   have matrixVandermondeEq := h4 G
   have fractionRingAlgebraMap := h5 G matrixVandermondeEq

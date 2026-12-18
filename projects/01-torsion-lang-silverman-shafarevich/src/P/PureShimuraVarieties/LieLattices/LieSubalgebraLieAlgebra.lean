@@ -83,7 +83,7 @@ structure IntermediateFieldMatrixSubmoduleData (J : Fin n → ℝ) (E : Intermed
   colLeSpan : ∀ W : Submodule ℂ (Fin n → ℂ), Sub L W → (∀ i, e i ∈ W ∧ f i ∈ W) → ∀ (σ : ℂ ≃+* ℂ) i j,
     colIdentity L ℂ (σ ∘ e i) (e j) ∈ W
 variable {L}
-def IntermediateFieldMatrixSubmoduleData.FullImpl {J E r U} {A : Matrix (Fin r) (Fin r) ℤ} (P : IntermediateFieldMatrixSubmoduleData L J E A U) : Prop := ∀ σ : ℂ ≃+* ℂ,
+def IntermediateFieldMatrixSubmoduleData.ConjugatesCommute {J E r U} {A : Matrix (Fin r) (Fin r) ℤ} (P : IntermediateFieldMatrixSubmoduleData L J E A U) : Prop := ∀ σ : ℂ ≃+* ℂ,
   (∀ a ∈ E, star a = a → σ a = a) ∨ ∀ i j, colIdentity L ℂ (σ ∘ P.e i) (P.e j) = 0 ∧ colIdentity L ℂ (σ ∘ P.e i) (P.f j) = 0
 variable (L)
 def SubmoduleColIdentityCondition : Prop := 0 < n ∧ ∀ U : Submodule ℚ (Fin n → ℚ), (∀ x, ∀ y ∈ U, colIdentity L ℚ x y ∈ U) → U = ⊥ ∨ U = ⊤
@@ -94,25 +94,25 @@ def PtsCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L, SubmoduleC
   ∃ P : IntermediateFieldMatrixSubmoduleData L J' E (r := r) A ⊤, ∀ σ, TwoNegCondition_2 A (P.μ σ)
 def PtsMatrixCondition : Prop := ∀ m (L' : LieLattice m), ∀ J' ∈ pts L', ∀ E' r A (P' : IntermediateFieldMatrixSubmoduleData L' J' E' (r := r) A ⊤) E, FiniteDimensionalStarCondition E' → FiniteDimensionalStarCondition E → E' ≤ E →
   ∃ (n : ℕ) (L : LieLattice n) (φ : Matrix (Fin n) (Fin m) ℤ), RankMatrixCondition L L' φ ∧ matrixInProof_65 φ *ᵥ J' ∈ pts L ∧
-    ∃ P : IntermediateFieldMatrixSubmoduleData L (matrixInProof_65 φ *ᵥ J') E A ⊤, P.FullImpl ∧ P.μ = P'.μ
-def IsAlgClosedCharZeroCondition_3 : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L, ∀ E r A (P : IntermediateFieldMatrixSubmoduleData L J E (r := r) A ⊤), FiniteDimensionalStarCondition E → P.FullImpl →
+    ∃ P : IntermediateFieldMatrixSubmoduleData L (matrixInProof_65 φ *ᵥ J') E A ⊤, P.ConjugatesCommute ∧ P.μ = P'.μ
+def IsAlgClosedCharZeroCondition_3 : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L, ∀ E r A (P : IntermediateFieldMatrixSubmoduleData L J E (r := r) A ⊤), FiniteDimensionalStarCondition E → P.ConjugatesCommute →
   ∀ μ : (ℂ ≃+* ℂ) → Fin r → ℤ, (∀ σ, TwoNegCondition A (P.μ σ) (μ σ)) → (∀ σ σ', (∀ a ∈ E, σ' a = star (σ a)) → μ σ' = -μ σ) →
-    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.FullImpl ∧ P'.μ = μ
+    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.ConjugatesCommute ∧ P'.μ = μ
 def SubringCharZeroCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L, ∀ E r A (P : IntermediateFieldMatrixSubmoduleData L J E (r := r) A ⊤), FiniteDimensionalStarCondition E →
   ((J = 0 ∨ Ab A (Set.range P.μ)) ↔ ∃ g m, Nonempty (SymplecticEmbeddingZilberPink.UniformlyEncardCondition L J g m))
 structure IntermediateFieldSubmoduleMatrixData (J : Fin n → ℝ) (E : IntermediateField ℚ ℂ) (U : Submodule ℚ (Fin n → ℚ)) : Prop where
-  fullEqSingle : ∃ (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (P : IntermediateFieldMatrixSubmoduleData L J E A U), 3 ≤ r ∧ P.FullImpl ∧ Ab A (Set.range P.μ) ∧
+  fullEqSingle : ∃ (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (P : IntermediateFieldMatrixSubmoduleData L J E A U), 3 ≤ r ∧ P.ConjugatesCommute ∧ Ab A (Set.range P.μ) ∧
     ∃ σ v w, SubmonoidMatrixSubmoduleIdealData A v ∧ SubmonoidMatrixSubmoduleIdealData A w ∧ v ⬝ᵥ P.μ σ = 1 ∧ w ⬝ᵥ P.μ σ = 1 ∧ v ≠ w ∧ ¬ SubmonoidMatrixSubmoduleIdealData A (v - w)
   inv : ∃ t : Matrix (Fin n) (Fin n) ℚ, IsUnitCondition L t ∧ t * t = 1 ∧ (∀ x ∈ U, t *ᵥ x = x) ∧ ∀ x ∈ hermitianDomain L J,
     t.map (Rat.cast : ℚ → ℝ) *ᵥ x = x ↔ x - J ∈ Submodule.span ℝ ((fun (y : Fin n → ℚ) k => (y k : ℝ)) '' U)
-def PtsFullCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L, ∀ E r A (P : IntermediateFieldMatrixSubmoduleData L J E (r := r) A ⊤), FiniteDimensionalStarCondition E → P.FullImpl → J ≠ 0 →
+def PtsFullCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L, ∀ E r A (P : IntermediateFieldMatrixSubmoduleData L J E (r := r) A ⊤), FiniteDimensionalStarCondition E → P.ConjugatesCommute → J ≠ 0 →
   ¬ Ab A (Set.range P.μ) → ∃ J' ∈ hermitianDomain L J, ∃ U₁ U₂, IntermediateFieldSubmoduleMatrixData L J' E U₁ ∧ IntermediateFieldSubmoduleMatrixData L J' E U₂ ∧ ∃ y, colIdentity L ℝ y J' = 0 ∧
     let S := fun U : Submodule ℚ (Fin n → ℚ) => Submodule.span ℝ ((fun (x : Fin n → ℚ) k => (x k : ℝ)) '' U)
     pp L J' ≤ S U₁ ⊔ (S U₂).map (mulVecLin (NormedSpace.exp (ad L ℝ y)))
 def PtsMatrixCondition_3 : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L, ∀ E r A U (P : IntermediateFieldMatrixSubmoduleData L J E (r := r) A U), FiniteDimensionalStarCondition E →
   ∃ (m : ℕ) (L' : LieLattice m) (φ : Matrix (Fin n) (Fin m) ℤ), ∃ J' ∈ pts L', RankMatrixCondition L L' φ ∧ ad L ℝ (J - matrixInProof_65 φ *ᵥ J') * matrixInProof_65 φ = 0 ∧
     (∀ x, zeroLocusGt x ∈ U ↔ ∃ y, x = φ *ᵥ y) ∧ (fun y => J + matrixInProof_65 φ *ᵥ (y - J')) '' hermitianDomain L' J' = {x ∈ hermitianDomain L J | x - J ∈ submoduleInProof_2 U} ∧
-    (∃ q : ℚ, 0 < q ∧ (matrixInProof_65 φ)ᵀ * isKillingDistinct L ℝ * matrixInProof_65 φ = q • isKillingDistinct L' ℝ) ∧ ∃ P' : IntermediateFieldMatrixSubmoduleData L' J' E A ⊤, P'.μ = P.μ ∧ (P.FullImpl → P'.FullImpl)
+    (∃ q : ℚ, 0 < q ∧ (matrixInProof_65 φ)ᵀ * isKillingDistinct L ℝ * matrixInProof_65 φ = q • isKillingDistinct L' ℝ) ∧ ∃ P' : IntermediateFieldMatrixSubmoduleData L' J' E A ⊤, P'.μ = P.μ ∧ (P.ConjugatesCommute → P'.ConjugatesCommute)
 
 section
 variable {𝔤 : Type} [LieRing 𝔤] [LieAlgebra ℂ 𝔤] {H : LieSubalgebra ℂ 𝔤} {r : ℕ} (b : LieAlgebra.Basis (Fin r) H)

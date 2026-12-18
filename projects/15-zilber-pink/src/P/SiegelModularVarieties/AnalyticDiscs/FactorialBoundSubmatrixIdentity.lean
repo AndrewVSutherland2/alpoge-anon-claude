@@ -1,6 +1,6 @@
 import P.SiegelModularVarieties.AnalyticDiscs.ContainsSpecialLinearLieCondition
 import P.SiegelModularVarieties.AnalyticDiscs.PolynomialCondition
-import P.SiegelModularVarieties.AnalyticDiscs.SubmoduleSystem
+import P.SiegelModularVarieties.AnalyticDiscs.FixesLowWithBlock
 import P.SiegelModularVarieties.ProductLieSubalgebras.GLin
 set_option autoImplicit false
 noncomputable section
@@ -95,7 +95,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd AnalyticOnNhdBallMapsToKroneck
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 open SiegelModularVarieties.GaloisOrbitLemmas.G
-theorem factorialBoundCardSum (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (adm : SubringSubalgebraCondition_7) (logLeFinrank : BinaryPolynomialTopCondition_2) (singleSubmoduleIdentity : SubringLieCondition_4) : ContainsSpecialLinearSubmodule_4 := by
+theorem factorialBoundCardSum (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (adm : SubringSubalgebraCondition_7) (logLeFinrank : BinaryPolynomialTopCondition_2) (singleSubmoduleIdentity : SubringLieCondition_4) : ContainsSpecialLinearSubmodule_4 := by
   intro g r R₀ hF₀
   obtain ⟨e₁, k₁, h₁⟩ := singleSubmoduleIdentity g r R₀ hF₀
   obtain ⟨e₂, k₂, h₂⟩ := logLeFinrank (idealMvPowerSeries_2 g) (Fin r) R₀ hF₀.factorialBound (by
@@ -294,7 +294,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd AnalyticOnNhdBallMapsToKroneck
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 open SiegelModularVarieties.GaloisOrbitLemmas.G
-theorem logPos_47 (c₀ p R₀ : ℕ) (hR₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (k₁ : c₀ ≤ R₀) (k₂ : p ≤ R₀) : ∃ m c : ℕ, m ≤ SiegelOptimalBounds.E 1 R₀ ∧ c ≤ SiegelOptimalBounds.E 1 R₀ ∧
+theorem logPos_47 (c₀ p R₀ : ℕ) (hR₀ : SiegelOptimalBounds.IsLarge R₀) (k₁ : c₀ ≤ R₀) (k₂ : p ≤ R₀) : ∃ m c : ℕ, m ≤ SiegelOptimalBounds.E 1 R₀ ∧ c ≤ SiegelOptimalBounds.E 1 R₀ ∧
     ∀ Y Z R : ℝ, 2 ≤ Y → Y ≤ Z → Real.exp (-Y) ≤ R → ∃ Q J : ℕ, 0 < Q ∧ J ≤ Q ∧
     (∀ j < J, (j : ℝ) / Q ≤ R / 18) ∧ (Y + Real.log Q) ^ c₀ ≤ Z ^ c ∧ (Y + Real.log Q) ^ c₀ ≤ Real.exp Z ^ (m + 1) ∧
     (Real.exp Z ^ (m + 1)) ^ p * Real.exp Z ≤ J := by
@@ -704,7 +704,7 @@ theorem factorialBoundSubmatrixIdentity (en : GaloisOrbitLemmas.ContainsSpecialL
   rw [← (arithmeticActionIdentity_52 l2Impl prodEqMul modelInProof hγ hδ (D.mem hT₀)).2] at hG
   generalize γ * δ = κ at pp hJImpl z0 hG
   generalize γ₀ * δ₀ = infinitePlaceInProof at pp
-  have pc : ∀ ω, SubmoduleSystem (mulAutConj κ ρ ω) (mulAutConj infinitePlaceInProof π ω) := fun ω => (pp.mul l2Impl prodEqMul (D.baseVarInProof_4 ω)).mul l2Impl prodEqMul (pp.fderivIdentity l2Impl prodEqMul)
+  have pc : ∀ ω, FixesLowWithBlock (mulAutConj κ ρ ω) (mulAutConj infinitePlaceInProof π ω) := fun ω => (pp.mul l2Impl prodEqMul (D.baseVarInProof_4 ω)).mul l2Impl prodEqMul (pp.fderivIdentity l2Impl prodEqMul)
   have singleIdentity : ∀ ω, arithmeticActionImpl (mulAutConj κ ρ ω).1 (arithmeticActionImpl κ.1 (tLeNatAbs lam (a.β t₀))) = arithmeticActionImpl κ.1 (arithmeticActionImpl (ρ ω).1 (tLeNatAbs lam (a.β t₀))) := fun ω => by
     rw [← (arithmeticActionIdentity_52 l2Impl prodEqMul modelInProof (pc ω).1 pp.1 (D.mem hT₀)).2, ← (arithmeticActionIdentity_52 l2Impl prodEqMul modelInProof pp.1 (D.baseVarInProof_4 ω).1 (D.mem hT₀)).2,
       GaloisOrbitLemmas.mulIdentity_386, inv_mul_cancel_right]

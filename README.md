@@ -10,12 +10,13 @@ development is a code such as `w911996` or `P.M00010`; those archives are kept u
 7 December 2026 and published as Lean files at <https://alpo.ge/statements_only.tar.gz>; a copy is in
 [`statements/`](statements/). This repository is a readable edition of the proofs:
 
-* every coded identifier and module name is replaced by a readable one ([`names/`](names/)). For 2,193
+* every coded identifier and module name is replaced by a readable one ([`names/`](names/)). For 3,438
   declarations, namespaces and fields a name was chosen individually ([`names/renames.tsv`](names/renames.tsv)):
   504 are the names the published statements give to the same definitions, and the others were chosen by reading
   the declaration and what it is used for, each with a written description. All other names are machine-made: a
   dictionary assigns one word to each of the release's 282,317 codes, inferred mostly from a declaration's
-  signature or a variable's role;
+  signature or a variable's role. A code stands for a spelling, and the source uses one spelling for unrelated
+  things, so a machine-made word can fit one declaration better than another;
 * a small number of proofs are edited so that every independent proof checker accepts them, without changing any
   statement ([`edits/`](edits/EDITS.md));
 * the files are reorganised into directories of related files, by their import structure; each module of the
@@ -317,7 +318,7 @@ projects; the Lean text itself is read from the files in `projects/`, so the pag
 From the list of statements, open a proof to see everything it depends on: as one zoomable map of its files and
 declarations, as nested dependency graphs below the theorem that proves the statement, or as an outline, with the
 Lean text of each declaration, every identifier linked. Each declaration also shows its name in the release as
-received and, if its name was chosen in the final renaming, the description from
+received and, if its name was chosen or confirmed individually, the description from
 [`names/renames.tsv`](names/renames.tsv) and what the name is based on; files changed by the edits are marked. The [atlas](https://math.mit.edu/~drew/alpoge-anon-claude/explorer/atlas.html) shows all the proofs at once: every file
 that some proof imports on one map, coloured by how many of the 56 proofs use it (or by which of two chosen statements
 do), with, for every file and declaration, the list of proofs that use it; each proof's view lists the same for any of
@@ -335,7 +336,7 @@ its declarations.
    and [`tools/relayout.py`](tools/relayout.py) moves the files and rewrites every `import` accordingly. This is the
    first layout ([`names/directory-layout.tsv`](names/directory-layout.tsv)); the tree of steps 1–3 was built
    and verified on 15 December, before the final names.
-4. **Final names.** On top of the dictionary, 2,193 names were chosen deliberately
+4. **Final names.** On top of the dictionary, 2,193 names were chosen deliberately on 16 December
    ([`names/renames.tsv`](names/renames.tsv)): counterparts of the published statements' own names, names chosen by
    readers of the Lean source (for the core vocabulary, the fields of the central structures, the namespaces and the
    declarations cited by the proof files), in two reviews and after a second reading of every description, names for
@@ -372,8 +373,50 @@ its declarations.
    indentation of a few continuation lines (Lean's layout rules), and in a space after `∂` before a name that begins
    with R or L (Mathlib has the notation tokens `∂R` and `∂L`).
 
-   The final tree was then built and verified in full on 16 December; those are the results reported under
-   [Verification](#verification).
+   The final tree was then built and verified in full on 16 December.
+
+5. **Inherited words.** The edition as first published (16 December) had a defect in its names. A dictionary
+   word replaces its code wherever the code occurs, and 480 of the dictionary's words had been written for one
+   identified declaration: a published definition or theorem, or a definition named in review. Every other
+   declaration, field, local name and file with the same code carried that word too, whatever it was:
+   `abc_and_logarithmicRadicalBound` was the abc theorem in one namespace and a ring of integers in ten others.
+   Step 4 named declarations one at a time and did not look at where their dictionary words also sat. Only names
+   were affected; they play no part in any check.
+
+   On 17 December every declaration, namespace and structure field that carries such a word, or a machine-made
+   word built from a published name, was read against the Lean source: 2,290 items carrying 414 words. A first
+   reader decided for each whether the word is true of it (it is the declaration the word was written for, a
+   parallel copy of it, or an accurate description) and otherwise named it from what its code says; a second
+   reader then checked every decision, name and description independently, changed 45 names and corrected 763
+   descriptions. 1,246 items were renamed and 1,044 keep their word; both are in
+   [`names/renames.tsv`](names/renames.tsv) with their descriptions. With them:
+
+   * 608 machine-made words that were built on a replaced word follow the new name of the declaration they refer
+     to, where every declaration they depend on that carried the word received the same new name;
+   * a word that names a local variable or a hypothesis in a proof says nothing about it: in about 14,700 places
+     such uses now have a neutral machine-style word (`argumentInProof_130`), four section labels became
+     `Auxiliary`, and one local notation was renamed;
+   * project 12 has 17 words of its own ([`names/scoped.tsv`](names/scoped.tsv)). They also sat on 17 declarations
+     that project 12 shares with other projects and on local names; those are now spelled as in the other
+     projects. One namespace was `FourTermSeventhPowers` in project 12 and `ChildParentTheory` in project 04; it
+     is `ValuationComplexes` in both;
+   * 397 files that were named after a declaration that was renamed are renamed with it
+     ([`names/final-modules.tsv`](names/final-modules.tsv)); the directories are unchanged;
+   * eight of the standalone statements in [`further/`](further/) copy a definition that was renamed in the
+     source (`evalVec`); the copies and their bridges follow.
+
+   The names were applied as in step 4, per occurrence and from the tree before the final names
+   ([`tools/inherited-words/`](tools/inherited-words/README.md)), and
+   [`tools/check_final.py`](tools/check_final.py) again reproduces all 100,481 files from the release and the
+   tables: 103,959 lines in 25,241 files differ from the edition of 16 December, in identifier words and module
+   names only. The whole verification was then repeated on these files on 17 December; those are the results
+   reported under [Verification](#verification).
+
+   What this review did not cover: machine-made words that were not built from an identified declaration (each
+   was inferred from one signature or role, and it can still fit one declaration better than another); the
+   declarations of the 137 library files that no proof file imports, which Lean's records of the builds do not
+   reach ([`VERIFICATION.md`](VERIFICATION.md#files-that-no-proof-file-imports)); and file names, except where a
+   file is named after a declaration that was renamed.
 
 ## License
 

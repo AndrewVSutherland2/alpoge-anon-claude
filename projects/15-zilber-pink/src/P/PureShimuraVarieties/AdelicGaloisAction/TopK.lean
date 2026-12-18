@@ -8,7 +8,7 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.HeckeFrobenius.ProdInductionNonemptyIsAlgebraicTheory
 open Matrix PureShimura.LT PureShimura.LT.A PureShimura.L Complex Submodule PureShimura.matrixInProof_3.TopAdjoinIUnionTheory
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv DimFinrankCondition ValuationPrimesFinrankCondition ContainsSpecialLinearImpl)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv DimFinrankCondition ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian)
 
 section
 variable {I V : Type} [Fintype I] [AddCommGroup V] [Module ℂ V] (β : Module.Basis I ℂ V) {f : V →ₗ[ℂ] V} {χ : I → ℂ} {y : V} {j : I}

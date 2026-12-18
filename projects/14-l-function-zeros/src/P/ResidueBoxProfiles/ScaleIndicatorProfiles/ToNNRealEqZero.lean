@@ -8,7 +8,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl
+namespace ArtinLSeries.ProductFamilyEstimates
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -43,11 +43,11 @@ theorem cexpNonneg (hN : PowBoundAddBoundLamSqLeData h η β r k₀) : 0 ≤ cex
   unfold cexpInProof_2
   exact div_nonneg (mul_nonneg (by linarith) (Nat.cast_nonneg _)) (by positivity)
 
-theorem mulBoundInProof_71 (hh : 0 < h) (hr : 1 ≤ r) {l : ℕ} (hl : l ≤ artinLSeriesCutOutInWeight β r) (μ : ℝ) {b₁ b₂ : ℝ}
+theorem mulBoundInProof_71 (hh : 0 < h) (hr : 1 ≤ r) {l : ℕ} (hl : l ≤ stepCount β r) (μ : ℝ) {b₁ b₂ : ℝ}
     (hb : b₁ ≤ b₂) : maxMin_4 h β r b₁ (r * b₁) l μ ≤ maxMin_4 h β r b₂ (r * b₂) l μ := by
   have ha := valuePos_94 hh
   have hD : 0 < 3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) := mul_pos (mul_pos (by norm_num) ha) (unfoldLt_2 hr)
-  have hl' : (l : ℝ) ≤ artinLSeriesCutOutInWeight β r := by exact_mod_cast hl
+  have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
   have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   have hT := minLeSub (μ := μ) ha.le hb
@@ -57,9 +57,9 @@ theorem mulBoundInProof_71 (hh : 0 < h) (hr : 1 ≤ r) {l : ℕ} (hl : l ≤ art
   generalize max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b₁) μ - 3 * artinLSeriesCutOutInWeight_3 h * b₁ - 2 * μ) = T₁ at hT ⊢
   generalize max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b₂) μ - 3 * artinLSeriesCutOutInWeight_3 h * b₂ - 2 * μ) = T₂ at hT ⊢
   obtain ⟨coefficientNormInProof, hT2Impl⟩ := hT
-  have h1 : 0 ≤ (T₂ - T₁ + 3 * artinLSeriesCutOutInWeight_3 h * (b₂ - b₁)) * (((artinLSeriesCutOutInWeight β r : ℝ) / 2 - l) + (artinLSeriesCutOutInWeight β r : ℝ) / 2) :=
+  have h1 : 0 ≤ (T₂ - T₁ + 3 * artinLSeriesCutOutInWeight_3 h * (b₂ - b₁)) * (((stepCount β r : ℝ) / 2 - l) + (stepCount β r : ℝ) / 2) :=
     mul_nonneg (by linarith) (by linarith)
-  have h2 : 0 ≤ (3 * artinLSeriesCutOutInWeight_3 h * (b₂ - b₁) - (T₂ - T₁)) * ((artinLSeriesCutOutInWeight β r : ℝ) / 2 - ((artinLSeriesCutOutInWeight β r : ℝ) / 2 - l)) :=
+  have h2 : 0 ≤ (3 * artinLSeriesCutOutInWeight_3 h * (b₂ - b₁) - (T₂ - T₁)) * ((stepCount β r : ℝ) / 2 - ((stepCount β r : ℝ) / 2 - l)) :=
     mul_nonneg (by linarith) (by linarith)
   have h3 : 0 ≤ artinLSeriesCutOutInWeight_3 h * r * (b₂ - b₁) := mul_nonneg (mul_nonneg ha.le hr0) (by linarith)
   linarith
@@ -70,37 +70,37 @@ theorem mulLeOne_5 (hh : 0 < h) (hr : 1 ≤ r) (l : ℕ) (μ : ℝ) {b : ℝ} (h
   have hD : 0 < 3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) := mul_pos (mul_pos (by norm_num) ha) (unfoldLt_2 hr)
   have hT := maxLeMul_2 (μ := μ) (mul_nonneg ha.le hb0Impl)
   have hT0Impl := le_max_left (0 : ℝ) (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ)
-  have hErrEqMulLeMulOfNonnegRight : (artinLSeriesCutOutInWeight_2 β r : ℝ) = artinLSeriesCutOutInWeight β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
-  have hR0Impl : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r := Nat.cast_nonneg _
+  have hErrEqMulLeMulOfNonnegRight : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
+  have hR0Impl : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg _
   have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg _
   unfold maxMin_4
   rw [div_le_one hD, hErrEqMulLeMulOfNonnegRight]
   generalize max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ) = T at hT hT0Impl ⊢
-  have e1 : T * ((artinLSeriesCutOutInWeight β r : ℝ) / 2 - l) ≤ T * ((artinLSeriesCutOutInWeight β r : ℝ) / 2) := mul_le_mul_of_nonneg_left (by linarith) hT0Impl
-  have e2 : T * ((artinLSeriesCutOutInWeight β r : ℝ) / 2) ≤ artinLSeriesCutOutInWeight_3 h * b * ((artinLSeriesCutOutInWeight β r : ℝ) / 2) := mul_le_mul_of_nonneg_right hT (by linarith)
+  have e1 : T * ((stepCount β r : ℝ) / 2 - l) ≤ T * ((stepCount β r : ℝ) / 2) := mul_le_mul_of_nonneg_left (by linarith) hT0Impl
+  have e2 : T * ((stepCount β r : ℝ) / 2) ≤ artinLSeriesCutOutInWeight_3 h * b * ((stepCount β r : ℝ) / 2) := mul_le_mul_of_nonneg_right hT (by linarith)
   have e3Impl : 0 ≤ artinLSeriesCutOutInWeight_3 h * r * (1 - b) := mul_nonneg (mul_nonneg ha.le hr0) (by linarith)
-  have e4 : 0 ≤ artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight β r * (1 - b) := mul_nonneg (mul_nonneg ha.le hR0Impl) (by linarith)
+  have e4 : 0 ≤ artinLSeriesCutOutInWeight_3 h * stepCount β r * (1 - b) := mul_nonneg (mul_nonneg ha.le hR0Impl) (by linarith)
   have e5 : 0 ≤ artinLSeriesCutOutInWeight_3 h * r := mul_nonneg ha.le hr0
-  have e6 : 0 ≤ artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight β r := mul_nonneg ha.le hR0Impl
+  have e6 : 0 ≤ artinLSeriesCutOutInWeight_3 h * stepCount β r := mul_nonneg ha.le hR0Impl
   linarith
 
-theorem mulNonneg_9 (hh : 0 < h) (hr : 1 ≤ r) {l : ℕ} (hl : l ≤ artinLSeriesCutOutInWeight β r) (μ : ℝ) {b : ℝ} (hb0Impl : 0 ≤ b) :
+theorem mulNonneg_9 (hh : 0 < h) (hr : 1 ≤ r) {l : ℕ} (hl : l ≤ stepCount β r) (μ : ℝ) {b : ℝ} (hb0Impl : 0 ≤ b) :
     0 ≤ maxMin_4 h β r b (r * b) l μ := by
   have ha := valuePos_94 hh
   have hD : 0 < 3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) := mul_pos (mul_pos (by norm_num) ha) (unfoldLt_2 hr)
   have hT := maxLeMul_2 (μ := μ) (mul_nonneg ha.le hb0Impl)
   have hT0Impl := le_max_left (0 : ℝ) (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ)
-  have hl' : (l : ℝ) ≤ artinLSeriesCutOutInWeight β r := by exact_mod_cast hl
-  have hR0Impl : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r := Nat.cast_nonneg _
+  have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
+  have hR0Impl : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg _
   unfold maxMin_4
   refine div_nonneg ?_ hD.le
   generalize max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ) = T at hT hT0Impl ⊢
-  have e1 : 0 ≤ T * ((artinLSeriesCutOutInWeight β r : ℝ) - l) := mul_nonneg hT0Impl (by linarith)
-  have e2 : T * ((artinLSeriesCutOutInWeight β r : ℝ) / 2) ≤ artinLSeriesCutOutInWeight_3 h * b * ((artinLSeriesCutOutInWeight β r : ℝ) / 2) := mul_le_mul_of_nonneg_right hT (by linarith)
+  have e1 : 0 ≤ T * ((stepCount β r : ℝ) - l) := mul_nonneg hT0Impl (by linarith)
+  have e2 : T * ((stepCount β r : ℝ) / 2) ≤ artinLSeriesCutOutInWeight_3 h * b * ((stepCount β r : ℝ) / 2) := mul_le_mul_of_nonneg_right hT (by linarith)
   have e3Impl : 0 ≤ artinLSeriesCutOutInWeight_3 h * r * b := mul_nonneg (mul_nonneg ha.le hr0) hb0Impl
-  have e4 : 0 ≤ artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight β r * b := mul_nonneg (mul_nonneg ha.le hR0Impl) hb0Impl
+  have e4 : 0 ≤ artinLSeriesCutOutInWeight_3 h * stepCount β r * b := mul_nonneg (mul_nonneg ha.le hR0Impl) hb0Impl
   linarith
 
 theorem valueEqZero_323 (l : ℕ) {μ : ℝ} (hμ : 0 < μ) : maxMin_4 h β r 0 0 l μ = 0 := by
@@ -120,7 +120,7 @@ theorem submoduleMatrixEqToNNReal (ω : MatrixInProof) (l j : ℕ) (k : ℤ) :
     submoduleMatrix_50 h η β r ω l j k = Real.toNNReal (maxMin_4 h β r (ω j k) (r * ω j k) l (measureUnitAddTorus h η k)) :=
   mulEqToNNReal ω l j k
 
-theorem toNNRealBound_9 (hh : 0 < h) (hr : 1 ≤ r) {l : ℕ} (hl : l ≤ artinLSeriesCutOutInWeight β r) (μ : ℝ) {x y : ℝ≥0} (hxy : x ≤ y) :
+theorem toNNRealBound_9 (hh : 0 < h) (hr : 1 ≤ r) {l : ℕ} (hl : l ≤ stepCount β r) (μ : ℝ) {x y : ℝ≥0} (hxy : x ≤ y) :
     Real.toNNReal (maxMin_4 h β r x (r * x) l μ) ≤ Real.toNNReal (maxMin_4 h β r y (r * y) l μ) :=
   Real.toNNReal_le_toNNReal (mulBoundInProof_71 hh hr hl μ (by exact_mod_cast hxy))
 
@@ -136,5 +136,5 @@ theorem toNNRealEqZero_5 (hh : 0 < h) (l : ℕ) (k : ℤ) :
 
 end ToNNRealOneToNNRealLeToNNRealTheory
 
-end ArtinLSeries.CutOutInWeightImpl
+end ArtinLSeries.ProductFamilyEstimates
 

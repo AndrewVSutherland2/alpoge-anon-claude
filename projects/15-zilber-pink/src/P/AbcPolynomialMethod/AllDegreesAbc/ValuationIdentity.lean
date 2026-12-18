@@ -4,7 +4,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport mvPolynomialSupport_3 zilberPinkHeightsIdentity traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
+open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport mvPolynomialSupport_3 varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
 
 namespace RenameMonomialCoeAevalEqEvalTheory
 
@@ -61,16 +61,16 @@ theorem valuationIdentity_70 (n k q : ℕ) (J : ℝ) (τ : ι → ℝ) (z : ι �
 
 theorem valuationIdentity_96 (n k q : ℕ) (J : ℝ) (τ : ι → ℝ) (z : ι → 𝓞 F) (u : ℕ → ι) (c : ℕ → 𝓞 F) (l : ι) :
     valuationIdentity_4 (s := s) n k q J τ z u c (Sum.inl l) =
-      (z l : F) * valuationIdentity_4 (s := s) n k q J τ z u c aevalIff_5 ^ zilberPinkHeightsIdentity n k τ l := by
+      (z l : F) * valuationIdentity_4 (s := s) n k q J τ z u c aevalIff_5 ^ varWeight n k τ l := by
   rw [valuationIdentity_70, div_pow, one_pow, mul_one_div, ← pow_mul]
   rfl
 
 theorem aevalValuationIdentity {n k q : ℕ} {J : ℝ} {τ : ι → ℝ} {z : ι → 𝓞 F} {u : ℕ → ι} {c : ℕ → 𝓞 F}
     {ρ : κ → MvPolynomial ι (𝓞 F)} (hρ : ∀ i, eval z (ρ i) = 0) (i : κ) :
-    aeval (valuationIdentity_4 (s := s) n k q J τ z u c) (mvPolynomialInProof_76 (s := s) (zilberPinkHeightsIdentity n k τ) (supportSup_2 n k τ ρ i) (ρ i)) = 0 := by
-  have hE : ∀ a ∈ (ρ i).support, Finsupp.weight (zilberPinkHeightsIdentity n k τ) a ≤ supportSup_2 n k τ ρ i := fun a ha =>
-    Finset.le_sup (f := fun a => Finsupp.weight (zilberPinkHeightsIdentity n k τ) a) ha
-  rw [aevalMvPolynomial_8 (zilberPinkHeightsIdentity n k τ) (supportSup_2 n k τ ρ i) (ρ i) _ (fun l => (z l : F)) (valuationIdentity_96 n k q J τ z u c) hE,
+    aeval (valuationIdentity_4 (s := s) n k q J τ z u c) (mvPolynomialInProof_76 (s := s) (varWeight n k τ) (supportSup_2 n k τ ρ i) (ρ i)) = 0 := by
+  have hE : ∀ a ∈ (ρ i).support, Finsupp.weight (varWeight n k τ) a ≤ supportSup_2 n k τ ρ i := fun a ha =>
+    Finset.le_sup (f := fun a => Finsupp.weight (varWeight n k τ) a) ha
+  rw [aevalMvPolynomial_8 (varWeight n k τ) (supportSup_2 n k τ ρ i) (ρ i) _ (fun l => (z l : F)) (valuationIdentity_96 n k q J τ z u c) hE,
     aevalIdentity_159, hρ i]
   simp
 
@@ -101,7 +101,7 @@ theorem castNeZeroNeZero_3 : NumberFieldMvPolynomialCondition_50 := by
   intro F _ _ ι κ n s k J z ρ u τ q c hq hρ
   have hq0Impl : (q : F) ≠ 0 := Nat.cast_ne_zero.mpr hq.ne_zero
   refine ⟨fun i => ?_, fun j hj => ?_⟩
-  · change aeval (valuationIdentity_4 n k q J τ z u c) (relativeLogHeightImpl n k τ (supportSup_2 n k τ ρ) ρ u i) = 0
+  · change aeval (valuationIdentity_4 n k q J τ z u c) (homogenizedSystem n k τ (supportSup_2 n k τ ρ) ρ u i) = 0
     rcases i with i | ⟨⟨j, f⟩, a⟩
     · exact aevalValuationIdentity hρ i
     · cases f

@@ -39,7 +39,7 @@ private theorem tendstoGtMatrix_18 {x z : S.filterInProof_6} {y y'} (h : S.InlCo
 variable (H : ∀ᶠ i in (R.U : Filter ℕ), (T i).ModelCondition)
 include H
 
-private theorem subfieldIdentity_30 (g : ProjectiveVarietiesImpl) (x : S.X) : subfieldInProof_6 H (g • x).1 = g • subfieldInProof_6 H x.1 := by
+private theorem subfieldIdentity_30 (g : RenamingSeq) (x : S.X) : subfieldInProof_6 H (g • x).1 = g • subfieldInProof_6 H x.1 := by
   obtain ⟨-, b, e⟩ := S.inlConditionRep x
   obtain ⟨-, b', e'⟩ := ((S.inlConditionRep x).valuationStrictBound g).1
   change subfieldInProof_6 H (S.filterInProof_13 g x.1) = _
@@ -83,7 +83,7 @@ private theorem tendstoLimUnderEqGe (t : ℝ≥0) (x : S.filterInProof_6) (p : s
     (((tendstoGtLam_12 H y q).const_mul (t : ℝ)).congr' (H.mono fun i hi => ?_))
   simp only [separationQuotientUltrafilter.distTendstoNhdsUnique, hi.natAbsEqMul, mul_div_assoc]
 
-private theorem lamIdentity_55 (g : ProjectiveVarietiesImpl) (x : S.X) (p : subfieldInProof_3 S T) : lamInProof_26 (g • x).1 (g • p) = lamInProof_26 x.1 p := by
+private theorem lamIdentity_55 (g : RenamingSeq) (x : S.X) (p : subfieldInProof_3 S T) : lamInProof_26 (g • x).1 (g • p) = lamInProof_26 x.1 p := by
   obtain ⟨-, b, e⟩ := S.inlConditionRep x
   obtain ⟨-, b', e'⟩ := ((S.inlConditionRep x).valuationStrictBound g).1
   obtain ⟨q, rfl⟩ := separationQuotientUltrafilter.surjectiveInProof_2 p

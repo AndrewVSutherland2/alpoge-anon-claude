@@ -9,7 +9,7 @@ namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.Residue
 export _root_.ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory (dependsOnInProof)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.Loc
-export _root_.ArithmeticProofFramework.ResidueGeometry.Loc (rootSharpMordellConjecture)
+export _root_.ArithmeticProofFramework.ResidueGeometry.Loc (of_isDeterminedBy)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.Loc
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory
 export _root_.ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory (qBound submoduleInjective indepInProof_2)
@@ -41,7 +41,7 @@ omit [NeZero q] [NeZero q'] in
 theorem zModEqE {s : Sc} (B : Box q q') {E₀ : MixedSampleSpace → ZMod m} (h₀ : FilterPrimesPrimesCondition s E₀ (lieLeNorm B.Y)) :
     ∃ E : MixedSampleSpace → ZMod m, FilterPrimesPrimesCondition s E (lieLeNorm B.Y) ∧ Indep B.X (pairVariables B.Y E) ∧ ∀ v, moveVar (B.g v) E = E := by
   obtain ⟨E, U, hd, hu, -, hp, hf⟩ := disjointBound (Z := fun _ => ()) (V := submoduleInProof_2 m (lieLeNorm B.Y))
-    (Loc.rootSharpMordellConjecture (Z := B.Y) ⟨_, dependsOnCoord _ _⟩ fun ω ω' h => by simp [submoduleInProof_2, lieLeNorm, h]) h₀.1
+    (Loc.of_isDeterminedBy (Z := B.Y) ⟨_, dependsOnCoord _ _⟩ fun ω ω' h => by simp [submoduleInProof_2, lieLeNorm, h]) h₀.1
     ⟨h₀.1.1, ⟨∅, fun _ _ _ => rfl⟩, fun _ _ => by simp [eventProbability]⟩ B.I
   have hF : IsDeterminedBy E (pairVariables B.Y (submoduleSize U)) := fun ω ω' h => hf ω ω' (by simp_all [submoduleInProof_2, lieLeNorm, Prod.ext_iff])
   have hDerivativeIdentity_3 : Disjoint {coordIndex q B.naturalInProof_3} ({coordIndex q' B.naturalInProof_2} ∪ U) := Finset.disjoint_union_right.2
@@ -92,7 +92,7 @@ theorem zModLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ 
   nlinarith [hE.2, mul_le_mul_of_nonneg_left hx (by positivity : (0 : ℝ) ≤ s.J⁻¹ ^ 3)]
 
 theorem distBound_63 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership), ∀ j < n, ∀ L L', IsUniformLocal L → IsUniformLocal L' →
+    (T : DigitLevelRules W n s.lam s.subringMembership), ∀ j < n, ∀ L L', IsUniformLocal L → IsUniformLocal L' →
     eventProbability (fun ω => L ω ≠ L' ω) ≤ s.J⁻¹ ^ 3 → dist (T.q j L) (T.q j L') ≤ 1 := by
   filter_upwards [nLeLam 1, logBound_50 n C₀, lamBound_16, cBound 2, cLeLam 8]
     with s hf differentiableOnEqExp hw hJImpl hl p W _ T j hj L L' hL hL' hτ
@@ -108,7 +108,7 @@ theorem distBound_63 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submod
   nlinarith
 
 theorem distBound_64 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership), ∀ j < n, ∀ a : ℝ≥0, s.lam * s.t ≤ a → a ≤ s.lam ^ 17 →
+    (T : DigitLevelRules W n s.lam s.subringMembership), ∀ j < n, ∀ a : ℝ≥0, s.lam * s.t ≤ a → a ≤ s.lam ^ 17 →
     ∀ E₁ E₂ c, IsUniformLocal (pairVariables E₁ E₂) →
     dist (polynomialInProof_2 T j E₁ E₂ c) ((polynomialInProof_2 T j E₁ E₂ c).truncate a) ≤ s.tiImpl 17 := by
   filter_upwards [distBound_23 17, lamBound_16, evalEqDep (1600 * ((n : ℝ) + 1)), cLeLam 0, evalEqDep 0]

@@ -92,7 +92,7 @@ theorem addEqSpan_2 (F : E.LocalLogConditionRLeTopLeData) {m : ℕ} (C : MixedSa
   obtain ⟨j0Impl, hr⟩ : ∃ j0Impl, F.S.r = j0Impl + 1 := ⟨F.S.r - 1, by have := F.S.hOneLeR; omega⟩
   have hj0 : j0Impl < F.S.r := by omega
   have u1 : IsUniformLocal (fun ω => (F.X.finrankBound (j0Impl + 1) ω, F.X.V ω, F.X.A ω)) := by
-    refine equivOfCardEqSubmoduleIndep (LocalImpl.ZeroEmodSubEmodTheory.MeasureSubgroupEquivCondition.finrankBoundGt_3 F.X) (fun ω ω' => ?_) ?_
+    refine equivOfCardEqSubmoduleIndep (ResidueTowers.ZeroEmodSubEmodTheory.MeasureSubgroupEquivCondition.finrankBoundGt_3 F.X) (fun ω ω' => ?_) ?_
     · simp only [Prod.mk.injEq]
       rw [ModOneModMulRightDivSelfTheory.finrankBoundIffCenterInvariant, ModOneModMulRightDivSelfTheory.finrankBoundIffCenterInvariant]
       exact and_congr (forall_congr' fun c => by rw [hr]) Iff.rfl
@@ -100,8 +100,8 @@ theorem addEqSpan_2 (F : E.LocalLogConditionRLeTopLeData) {m : ℕ} (C : MixedSa
       congr 1
       simp only [Fintype.card_fun, ZMod.card, hr]
   have primrecGtUnpair : IsUniformLocal (fun ω => ((fun i : Fin (j0Impl + 1) => F.X.δ i ω), F.X.V ω, F.X.A ω)) := by
-    refine equivOfCardEqSubmoduleIndep u1 (fun ω ω' => ⟨fun e => LocalImpl.ZeroEmodSubEmodTheory.IndicatorIdentitySubmoduleZModLink.finrankBoundGt F.X j0Impl hj0 ω ω' e,
-      fun e => LocalImpl.ZeroEmodSubEmodTheory.IndicatorIdentitySubmoduleZModLink.finrankBoundGt_2 F.X j0Impl hj0 ω ω' e⟩) ?_
+    refine equivOfCardEqSubmoduleIndep u1 (fun ω ω' => ⟨fun e => ResidueTowers.ZeroEmodSubEmodTheory.IndicatorIdentitySubmoduleZModLink.finrankBoundGt F.X j0Impl hj0 ω ω' e,
+      fun e => ResidueTowers.ZeroEmodSubEmodTheory.IndicatorIdentitySubmoduleZModLink.finrankBoundGt_2 F.X j0Impl hj0 ω ω' e⟩) ?_
     simp only [Fintype.card_prod]
     congr 1
     simp only [Fintype.card_fun, ZMod.card, Fintype.card_fin]
@@ -110,7 +110,7 @@ theorem addEqSpan_2 (F : E.LocalLogConditionRLeTopLeData) {m : ℕ} (C : MixedSa
     ((indepIff (E := F.X.finrankBound (j0Impl + 1)) (E' := fun ω => (F.X.V ω, F.X.A ω))).1 u1).2.1
   have hkerImpl : ∀ ω ω', (F.X.V ω, F.X.A ω) = (F.X.V ω', F.X.A ω') ↔
       ((fun j : Fin F.S.r => F.X.H j ω), C ω) = ((fun j : Fin F.S.r => F.X.H j ω'), C ω') :=
-    fun ω ω' => ⟨fun e => Prod.ext (LocalImpl.ZeroEmodSubEmodTheory.RedData.redDataGt F.X ω ω' e) (hC ω ω' e),
+    fun ω ω' => ⟨fun e => Prod.ext (ResidueTowers.ZeroEmodSubEmodTheory.RedData.redDataGt F.X ω ω' e) (hC ω ω' e),
       fun e => hAlgebraMapMemA ω ω' e⟩
   have hcard := cardIdentity_133 hFoldr_3 hU hkerImpl
   have wittVector : IsUniformLocal (fun ω => ((fun i : Fin (j0Impl + 1) => F.X.δ i ω), ((fun j : Fin F.S.r => F.X.H j ω), C ω))) := by

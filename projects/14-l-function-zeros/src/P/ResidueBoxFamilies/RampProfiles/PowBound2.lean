@@ -113,7 +113,7 @@ theorem powBoundInProof_339 : ∀ c₀ : ℕ, ∃ naturalInProof_34 : ℕ, ∀ C
   set S : ℝ := ∑ i : σ₀, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (g (Sum.inr i))) η m 0 (logInProof_3 η) with hSdef
   have hwt : ∀ i : σ₀, 0 ≤ MatrixInProof.wt (MatrixInProof.matrixInProof_42 (g (Sum.inr i))) η m 0 (logInProof_3 η) ∧
       MatrixInProof.wt (MatrixInProof.matrixInProof_42 (g (Sum.inr i))) η m 0 (logInProof_3 η) ≤ m := fun i =>
-    ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.logLeM hValueNonneg_21 (extInProof_4.arithmeticPos.trans (by norm_num)) fun j k => by
+    ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.logLeM hValueNonneg_21 (extInProof_4.arithmeticPos.trans (by norm_num)) fun j k => by
       simp only [MatrixInProof.matrixInProof_42]; split_ifs <;> norm_num
   have hS0 : 0 ≤ S := Finset.sum_nonneg fun i _ => (hwt i).1
   have hSM : S ≤ Fintype.card (σ₁ ⊕ σ₀) * sc.n := by
@@ -125,7 +125,7 @@ theorem powBoundInProof_339 : ∀ c₀ : ℕ, ∃ naturalInProof_34 : ℕ, ∀ C
           exact mul_le_mul (by exact_mod_cast h1) h2 (by positivity) (by positivity)
   have hIsSaturatedIdentity : ∑ i : σ₀, rangeIoi_8 sc.n ((MatrixInProof.matrixInProof_42 (g (Sum.inr i))).of_applyInProof h η) = h * S := by
     rw [hSdef, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun i _ => ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.artinLSeriesEqLog (by linarith) hValueNonneg_21 hmn
+    exact Finset.sum_congr rfl fun i _ => ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.artinLSeriesEqLog (by linarith) hValueNonneg_21 hmn
       (matrixLog_3 hValueNonneg_21 (hgm _) (hIcoInclusion _))
   have hl1Impl : Real.log ((2 ^ side : ℕ) : ℝ) = z := by
     rw [hz, Nat.cast_pow, Real.log_pow]; norm_num

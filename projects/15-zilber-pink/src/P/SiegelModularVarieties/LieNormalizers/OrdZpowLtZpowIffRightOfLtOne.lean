@@ -1,4 +1,4 @@
-import P.SiegelModularVarieties.LieNormalizers.StatementEqProofType
+import P.SiegelModularVarieties.LieNormalizers.IsEquivComapOfComapEq
 set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.ThetaGaloisOrbits.subgroupInProof_6
@@ -184,7 +184,7 @@ theorem mPosValuePos (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) 
         rw [← add_mul, ← hW]; exact Nat.mul_le_mul_right _ (by have := isBigOInProof x; have := isBigOInProof (none, c₁); omega))
     obtain ⟨ξ, yz, hOrd_3, -, -, hLogBound_4, hOrd_7, hOrd_5, hOrd_8, hallImpl⟩ := hI k z ⟨_, hy.2.1⟩ 0 0 u u
       (fun x => u x ^ o (none, c₁) / z ^ o x) fun x => (u x ^ o (none, c₁) / z ^ o x)⁻¹
-    have hat : RelativeInequalityAt I c₀ T₁ T₁ fun i => ξ i := ⟨w₁.1, w₁.1, d₁ ▸ d, d₁ ▸ d, by simp only [hOrd_3],
+    have hat : EncodesThetaRatios I c₀ T₁ T₁ fun i => ξ i := ⟨w₁.1, w₁.1, d₁ ▸ d, d₁ ▸ d, by simp only [hOrd_3],
       fun x => ⟨by simp only [hLogBound_4, euImpl], by simp only [hOrd_7, euImpl]⟩⟩
     have his : Is I C P ξ (.inr (Finset.univ.filter fun x => u x = 0, o, c₁)) := by
       refine ⟨by simpa [valuationEqOne_12] using z0, starIdentitySubEqAddNeg, fun x => (isBigOInProof x).trans (by omega), by rw [yz, hLogBound_4, valuationEqOne_12], fun x => by rw [hLogBound_4, hOrd_7],
@@ -225,7 +225,7 @@ theorem mPosValuePos (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) 
     · rcases un x with e | e
       · rw [e, _root_.inv_zero]; exact zero_mem O
       · rw [← O.valuation_le_one_iff, IntermediateField.coe_inv, map_inv₀, e, _root_.inv_one]
-    have s := statement_eq_proof_type e
+    have s := isEquiv_comap_of_comap_eq e
     obtain ⟨N, s', k1Impl, k2Impl, k3, k4⟩ := h2 g r M lw c₀ T₁ k _ (subInProof_28 r) p j (o (none, c₁)) O' z π p₁ (d₁ ▸ d) submoduleSpanInduction_2 pp (by omega)
       (by rw [map_mul, valuationEqOne_49 e valuationInProof_88, vp, one_mul]) π.2 (fun e => hAlgebraMapNeZero_2 (Subtype.ext e)) ((s.lt_one_iff_lt_one (x := π)).1 isUnitInProof_122)
       (fun x hx h => (s ⟨x, hx⟩ π).1 (valuationBound ⟨x, hx⟩ ((s.lt_one_iff_lt_one (x := ⟨x, hx⟩)).2 h)))

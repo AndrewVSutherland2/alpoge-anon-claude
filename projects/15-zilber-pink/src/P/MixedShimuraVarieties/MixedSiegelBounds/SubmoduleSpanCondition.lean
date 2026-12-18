@@ -8,7 +8,7 @@ namespace OptimalSubvarieties.ThetaGaloisOrbits
 open Matrix Complex SiegelModularVarieties NumberField
 open MixedSiegelBounds (subringInProof repEqTop MatrixPosCardBitsData SubringCondition_11 NumberFieldFinrankCondition_4 MatrixAttributeFromColsData ZModTailDistSigData SubringSubCondition_7)
 open MixedSiegelBounds.P (prodMemF matrixInProof_16 CoeffWeightedHomogeneousComponent matrixLeT sumLeCardNsmulNsmulEqMul heightLogHeight_6 pNeNatDegree mvPolynomialCastRingHom_2 submoduleInProof_170 invNeZeroDivEqInvMul)
-open SiegelOptimalBounds (E ContainsSpecialLinearImpl Le polynomialIdentity_2 integralBoundEqMin rBound up addIdentity_3)
+open SiegelOptimalBounds (E IsLarge Le polynomialIdentity_2 integralBoundEqMin rBound up addIdentity_3)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 def SubringConditionSubmoduleSubmodule : Prop := SubringCondition_11 6 fun g r M 𝔲 D R => ∀ p ∈ detEqUniv g r, ∃ T ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p, matrixInProof_2 M 𝔲 T ∧
@@ -20,12 +20,12 @@ def SubmoduleSpanCondition_15 : Prop := ∀ g r (𝔲 : Sub r) R, SubmoduleSpanC
 lemma leTransSubmodule {g r M R R' : ℕ} {𝔲 : Sub r} {D : distLeAdd g r M 𝔲} (h : MatrixPosCardBitsData D R) (l : R ≤ R') : MatrixPosCardBitsData D R' :=
   ⟨⟨h.1.1.trans l, h.1.2.trans l⟩, h.2.1.trans l, fun i => (h.2.2.1 i).trans l, h.2.2.2.trans (Submodule.span_mono
     fun _ ⟨a, B, b, c⟩ => ⟨a, B, fun i j => (b i j).trans (Nat.cast_le.2 l), c⟩)⟩
-lemma addBound_467 {R c : ℕ} (hAckBound : ContainsSpecialLinearImpl R) (h : c ≤ E 130 R) : 2 * (c + 1) ≤ E 131 R ∧ E 130 R ≤ E 30 (E 131 R) ∧
+lemma addBound_467 {R c : ℕ} (hAckBound : IsLarge R) (h : c ≤ E 130 R) : 2 * (c + 1) ≤ E 131 R ∧ E 130 R ≤ E 30 (E 131 R) ∧
     E 170 (E 1 (E 30 (E 131 R))) + R ≤ E 350 R ∧ E 1 (E 1 (E 30 (E 131 R))) ≤ E 350 R := by
   simp only [addIdentity_3, Nat.reduceAdd]
   exact ⟨polynomialIdentity_2 hAckBound (Le.mul Le.ackBound (Le.add (Le.subInProof_2 h) Le.ackBound)), up le_rfl,
     up (polynomialIdentity_2 hAckBound (Le.add (Le.subInProof_2 le_rfl) (Le.subInProof_2 (rBound _ _)))), up le_rfl⟩
-lemma powBoundInProof_1069 {U c M μ n B : ℕ} (containsSpecialLinear_16 : ContainsSpecialLinearImpl U) (h1 : c ≤ U) (h2 : M ≤ U) (h3 : μ ≤ U) (h4 : n ≤ U)
+lemma powBoundInProof_1069 {U c M μ n B : ℕ} (containsSpecialLinear_16 : IsLarge U) (h1 : c ≤ U) (h2 : M ≤ U) (h3 : μ ≤ U) (h4 : n ≤ U)
     (hB : B = 2 + 2 * U * (U ^ 3 * (1 + 4 * U) + U)) : B ^ 2 ≤ E 1 U ∧ 8 * M ^ 2 ≤ E 1 U ∧ 2 * c + 2 + 1 ≤ E 1 U ∧
       μ + n * n ≤ E 1 U ∧ U + 2 * U * (5 + ((U ^ 3 + U) * ((2 * B) ^ 2) ^ c + 1)) + 2 ≤ E 1 U := by
   subst hB
@@ -43,7 +43,7 @@ theorem idealMembershipMatrixCons (G : DomIntegralIdentityFinFaceData) (l : subm
   have powerSeriesCardLe : subringInProof 7 g M := lv.mono (by norm_num) le_rfl
   obtain ⟨c₀, 𝒯, hg⟩ := go g M lv
   have CoreConditionGeneralPosition : M ≤ R := (rBound 95 M).trans finiteTypeEqSpec.1.1
-  have hAckBound : ContainsSpecialLinearImpl R := lv.arithmeticAllDegreesForm_3.mono CoreConditionGeneralPosition
+  have hAckBound : IsLarge R := lv.arithmeticAllDegreesForm_3.mono CoreConditionGeneralPosition
   have A := SiegelModularVarieties.hPowIdentity_8.invMemNonunitsIff G.f.coeffX_5
   have hu : IsSymmSubCondition 𝔲 := D.symm
   have cut := mvPolynomialCastRingHom_2 (detEqUniv g r) D.θ pr (rBound 131 R) (a := a) (K := ⊤) fun _ => trivial
@@ -52,7 +52,7 @@ theorem idealMembershipMatrixCons (G : DomIntegralIdentityFinFaceData) (l : subm
   have hPowIdentity_145 : ∀ σ : ℂ ≃+* ℂ, (∀ o, σ (a' o) = a' o) → σ (ex (1 / (2 * M ^ 2))) = ex (1 / (2 * M ^ 2)) := fun σ h => by
     rw [powEqMvPolynomial M0, map_zpow₀]; exact congrArg (· ^ (4 : ℤ)) (h none)
   have cf : ∀ σ : ℂ ≃+* ℂ, (∀ o, σ (a' o) = a' o) → ∀ q q', F.ClosedConditionDimCondition_2 (detEqUniv g r) D.θ σ q q' → q ∈ ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a →
-      ¬ D.ClosedConditionDimCondition (ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a) q → q' ∈ ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a ∧ D.zilberPinkConjectureEqToL (D.aevalIdentity_2 q') = D.zilberPinkConjectureEqToL (D.aevalIdentity_2 q) ∧
+      ¬ D.ClosedConditionDimCondition (ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a) q → q' ∈ ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a ∧ D.algDim (D.aevalIdentity_2 q') = D.algDim (D.aevalIdentity_2 q) ∧
         ¬ D.ClosedConditionDimCondition (ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a) q' := fun σ s q q' c m n => by
     obtain ⟨j1Impl, j2Impl⟩ := ((G.f.subIff_5 _ _ _ D.θ D.𝒯 _ _ _ _ D.model (al g M lv r 𝔲 D).1).2.2 σ (hPowIdentity_145 σ s)).2 q q' c
     obtain ⟨hValuationSubringGtPowerSeries, hPowerSeriesGt⟩ := (j2Impl ((σ : ℂ →+* ℂ).eqLocusField (RingHom.id ℂ)) fun y h => h).2 _
@@ -186,11 +186,11 @@ theorem idealMembershipMatrixCons (G : DomIntegralIdentityFinFaceData) (l : subm
       · exact ((idealMembership _ (hPowIdentity_619 i).2 (R + ⌈(B * 2 ^ i) ^ 2⌉₊) (Nat.le_add_right _ _) ((Nat.le_ceil _).trans (Nat.cast_le.2
           (Nat.le_add_left _ _))) 𝔲 T T' k₃ _ _ hu p1 p2).1.resolve_right fun x => instValuationSubringMax ⟨T', ⟨_, s1, cjImpl⟩, e', x⟩).mono
           (fun O x => x) le
-  have constantZeroImpl : 0 < B := by linarith
+  have argumentInProof_141 : 0 < B := by linarith
   have e2 : submoduleInProof_3 k (DimFinrankCondition M 𝔲 T) (U * (ht y / B + Y)) := ((wt k).2.2.2 k₁ _ _ U hSnocLastNumberField_2).2 hSnocLastNumberField
     (((hIdealMembershipIdentity 𝔲 T T k₁ y y hu pts pts).2.resolve_right (hRec (RingEquiv.refl ℂ) T (fun _ => rfl) ⟨hT, hT, 1, one_ne_zero,
       (one_smul _ _).symm⟩)).mono (fun O x => ⟨⟨RingEquiv.refl ℂ, fun a _ _ => by simp, rfl⟩, .inr x⟩)
-      (add_le_add (div_le_div_of_nonneg_left h0Impl constantZeroImpl (by rw [pow_zero, mul_one]; nlinarith)) (hPowIdentity_8 0 (Nat.zero_le _))))
+      (add_le_add (div_le_div_of_nonneg_left h0Impl argumentInProof_141 (by rw [pow_zero, mul_one]; nlinarith)) (hPowIdentity_8 0 (Nat.zero_le _))))
   have e3Impl := hb k k₁ (fun i => ⟨a i, mk (.inl (some i))⟩) T IsCMConditionUniformBoundsCondition y _ aevalIdentity_14 (fun i => mk (.inr i)) pts nm (fun Φ a1 a2 a3 a4Impl => by
     by_contra! x
     have := recInProof_15 g M lv r 𝔲 D _ Φ hV' a1 a3 a4Impl (by rwa [a2])
@@ -203,7 +203,7 @@ theorem idealMembershipMatrixCons (G : DomIntegralIdentityFinFaceData) (l : subm
   rw [hY, ← hδ] at e1 e3Impl
   have hOneLeCastIdentity_4 : (1 : ℝ) ≤ δ := Nat.one_le_cast.2 naturalInProof_38
   have e5 := ackBound (L := logDiscr_2 k + H) (continuousGtFderiv := Real.log 4 + Real.log (1 : ℕ) + H) (W := ((2 * B) ^ 2) ^ c) (c := c) (lamIdentity := lamIdentity) h0Impl
-    (add_nonneg mulMemToSubmodule H0) (Nat.cast_nonneg U) constantZeroImpl hOneLeCastIdentity_4 (by linarith) (by positivity) (Nat.cast_le.2 cS) sj hB
+    (add_nonneg mulMemToSubmodule H0) (Nat.cast_nonneg U) argumentInProof_141 hOneLeCastIdentity_4 (by linarith) (by positivity) (Nat.cast_le.2 cS) sj hB
     (by rw [add_mul _ H, add_right_comm]; exact add_le_add e1 (le_mul_of_one_le_right H0 (one_le_pow₀ hOneLeCastIdentity_4)))
     (e3Impl.trans (mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg U)))
   rw [hl] at e5

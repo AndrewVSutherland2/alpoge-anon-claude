@@ -108,7 +108,7 @@ theorem asIdealIdentity (W : GaussianGeometry K) :
       W.F x ∈ Set.range (FiniteMassSubmoduleSystem.mapFiltration (W.M.genInProof_3 W.stepSubspaces) (FiniteMassSubmoduleSystem.genInProof_4 Unit)) := by
     rw [FiniteMassSubmoduleSystem.rangeEqStep]; exact fun a => FiniteMassSubmoduleSystem.aMembership_7 (SubmoduleSystem.GeneratedBy.gen ⟨x, a, hx, rfl⟩)
   obtain ⟨act, hact⟩ := FiniteMassSubmoduleSystem.ClosedAppSubAppData.appIdentity_2 (𝒰 := W.stepSubspaces) (⟨W.act, W.rank_act⟩ : FiniteMassSubmoduleSystem.ClosedAppSubAppData _ W.M)
-    fun g U hU => FiniteMassSubmoduleSystem.aMembership_7 (GaussianGeometry.IsStepGenerated.arithmeticActionImpl (SubmoduleSystem.GeneratedBy.gen hU) g)
+    fun g U hU => FiniteMassSubmoduleSystem.aMembership_7 (GaussianGeometry.IsStepGenerated.act_app (SubmoduleSystem.GeneratedBy.gen hU) g)
   exact ⟨⟨W.M.gen W.stepSubspaces, W.M.genInProof_3 W.stepSubspaces, FiniteMassSubmoduleSystem.genInProof_4,
     fun x => if h : x.IsFinitelySupportedFiltration then (hF x h).choose else 0,
     fun x hx => by simpa [hx] using (hF x hx).choose_spec, act, hact⟩,

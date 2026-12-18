@@ -9,17 +9,17 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+namespace ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl ArtinLSeries.IndicatorProfiles
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates ArtinLSeries.IndicatorProfiles
 
 theorem expLeLog : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ]
     [DecidableEq Φ] {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    ∀ P ∈ sc.ω.S, artinLSeriesCutOutInWeight β r < (P : ℕ) ∧ 3 * artinLSeriesCutOutInWeight_3 h ≤ ((P : ℕ) : ℝ) * 2 ∧ 2 ≤ h * Real.exp (k₀ * η) ∧
+    ∀ P ∈ sc.ω.S, stepCount β r < (P : ℕ) ∧ 3 * artinLSeriesCutOutInWeight_3 h ≤ ((P : ℕ) : ℝ) * 2 ∧ 2 ≤ h * Real.exp (k₀ * η) ∧
       (∀ μ : ℝ, h * Real.exp (k₀ * η) < μ → μ ≤ 3 * h → μ ∈ windowRange (P : ℕ)) ∧
       Real.exp (logInProof_13 η * η) ≤ 3 ∧ (sc.n : ℝ) * Real.log (P : ℕ) ≤ Θ ∧
-      2 * ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) + 1) * Real.sqrt (leTransPushNeg (P : ℕ) (artinLSeriesCutOutInWeight β r) sc.n) ≤
+      2 * ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) + 1) * Real.sqrt (leTransPushNeg (P : ℕ) (stepCount β r) sc.n) ≤
         ResidueFamilyEstimates.oneInProof sc 1 * (3 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) := by
   refine ⟨10, ?_⟩
   intro w sc h η β r Φ _ _ k₀ Θ z lo U envInProof US zc hN hR P hP
@@ -69,12 +69,12 @@ theorem expLeLog : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} 
     have := Real.log_le_log hP0 hPY
     exact (mul_le_mul_of_nonneg_left this (Nat.cast_nonneg _)).trans hE.hLogBound_7
   refine ⟨?_, ?_, by linarith, ?_, ?_, hLogLeS, ?_⟩
-  · have : ((artinLSeriesCutOutInWeight β r : ℕ) : ℝ) < ((P : ℕ) : ℝ) := by linarith [hR.realInProof_8]
+  · have : ((stepCount β r : ℕ) : ℝ) < ((P : ℕ) : ℝ) := by linarith [hR.realInProof_8]
     exact_mod_cast this
   · unfold artinLSeriesCutOutInWeight_3
     linarith
   · intro μ h1 h2
-    rw [w.fueterPolyaConjectureStatement.1]
+    rw [w.window_spec.1]
     exact ⟨by linarith, by linarith⟩
   · have hSupportMembership_2 : η ≤ 1 / 2000 := by linarith [hN.hLe_3, hN.hLe_12]
     have hk : ((logInProof_13 η : ℤ) : ℝ) *  η ≤ Real.log 2 + η := by
@@ -95,33 +95,33 @@ theorem expLeLog : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} 
       have h1 := Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (show (1 / 100000 : ℝ) ≤ 1 by norm_num)
       rw [Real.rpow_one] at h1
       exact hR.card_le.trans h1
-    have hLeTransIdentity_107 : ((artinLSeriesCutOutInWeight β r : ℕ) : ℝ) ≤ sc.T := hR.realInProof_8.trans hPowBound_3
+    have hLeTransIdentity_107 : ((stepCount β r : ℕ) : ℝ) ≤ sc.T := hR.realInProof_8.trans hPowBound_3
     have hnl0 : 0 ≤ (sc.n : ℝ) * Real.log ((P : ℕ) : ℝ) :=
       mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by linarith))
     have hLogIdentity_335 : (sc.n : ℝ) * Real.log ((P : ℕ) : ℝ) ≤ sc.T := hLogLeS.trans hPowBound_3
-    have hErrBound : leTransPushNeg (P : ℕ) (artinLSeriesCutOutInWeight β r) sc.n ≤ (2 * sc.T ^ 2) ^ 2 := by
-      have e : leTransPushNeg (P : ℕ) (artinLSeriesCutOutInWeight β r) sc.n =
-          (((artinLSeriesCutOutInWeight β r : ℕ) : ℝ) + 1) * ((artinLSeriesCutOutInWeight β r : ℕ) : ℝ) ^ 2 * ((sc.n : ℝ) * Real.log ((P : ℕ) : ℝ)) := by
+    have hErrBound : leTransPushNeg (P : ℕ) (stepCount β r) sc.n ≤ (2 * sc.T ^ 2) ^ 2 := by
+      have e : leTransPushNeg (P : ℕ) (stepCount β r) sc.n =
+          (((stepCount β r : ℕ) : ℝ) + 1) * ((stepCount β r : ℕ) : ℝ) ^ 2 * ((sc.n : ℝ) * Real.log ((P : ℕ) : ℝ)) := by
         unfold leTransPushNeg
         push_cast
         ring
-      have h0 : (0 : ℝ) ≤ ((artinLSeriesCutOutInWeight β r : ℕ) : ℝ) := Nat.cast_nonneg _
-      have hA : (((artinLSeriesCutOutInWeight β r : ℕ) : ℝ) + 1) * ((artinLSeriesCutOutInWeight β r : ℕ) : ℝ) ^ 2 ≤ (2 * sc.T) * sc.T ^ 2 := by
-        have h3 : ((artinLSeriesCutOutInWeight β r : ℕ) : ℝ) + 1 ≤ 2 * sc.T := by linarith
-        have h4 : ((artinLSeriesCutOutInWeight β r : ℕ) : ℝ) ^ 2 ≤ sc.T ^ 2 := pow_le_pow_left₀ h0 hLeTransIdentity_107 2
+      have h0 : (0 : ℝ) ≤ ((stepCount β r : ℕ) : ℝ) := Nat.cast_nonneg _
+      have hA : (((stepCount β r : ℕ) : ℝ) + 1) * ((stepCount β r : ℕ) : ℝ) ^ 2 ≤ (2 * sc.T) * sc.T ^ 2 := by
+        have h3 : ((stepCount β r : ℕ) : ℝ) + 1 ≤ 2 * sc.T := by linarith
+        have h4 : ((stepCount β r : ℕ) : ℝ) ^ 2 ≤ sc.T ^ 2 := pow_le_pow_left₀ h0 hLeTransIdentity_107 2
         exact mul_le_mul h3 h4 (by positivity) (by linarith)
       rw [e]
       calc _ ≤ (2 * sc.T) * sc.T ^ 2 * sc.T := mul_le_mul hA hLogIdentity_335 hnl0 (by positivity)
         _ = 2 * sc.T ^ 4 := by ring
         _ ≤ 4 * sc.T ^ 4 := by linarith [pow_pos hLtOfLtOfLeIdentity 4]
         _ = (2 * sc.T ^ 2) ^ 2 := by ring
-    have hs : Real.sqrt (leTransPushNeg (P : ℕ) (artinLSeriesCutOutInWeight β r) sc.n) ≤ 2 * sc.T ^ 2 := by
-      calc Real.sqrt (leTransPushNeg (P : ℕ) (artinLSeriesCutOutInWeight β r) sc.n) ≤ Real.sqrt ((2 * sc.T ^ 2) ^ 2) := Real.sqrt_le_sqrt hErrBound
+    have hs : Real.sqrt (leTransPushNeg (P : ℕ) (stepCount β r) sc.n) ≤ 2 * sc.T ^ 2 := by
+      calc Real.sqrt (leTransPushNeg (P : ℕ) (stepCount β r) sc.n) ≤ Real.sqrt ((2 * sc.T ^ 2) ^ 2) := Real.sqrt_le_sqrt hErrBound
         _ = 2 * sc.T ^ 2 := Real.sqrt_sq (by positivity)
     have hM1 : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) + 1 ≤ 2 * sc.T := by linarith
-    have hLHS : 2 * ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) + 1) * Real.sqrt (leTransPushNeg (P : ℕ) (artinLSeriesCutOutInWeight β r) sc.n) ≤
+    have hLHS : 2 * ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) + 1) * Real.sqrt (leTransPushNeg (P : ℕ) (stepCount β r) sc.n) ≤
         8 * sc.T ^ 3 := by
-      calc 2 * ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) + 1) * Real.sqrt (leTransPushNeg (P : ℕ) (artinLSeriesCutOutInWeight β r) sc.n)
+      calc 2 * ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) + 1) * Real.sqrt (leTransPushNeg (P : ℕ) (stepCount β r) sc.n)
           ≤ 2 * (2 * sc.T) * (2 * sc.T ^ 2) :=
             mul_le_mul (by linarith) hs (Real.sqrt_nonneg _) (by linarith)
         _ = 8 * sc.T ^ 3 := by ring
@@ -133,7 +133,7 @@ theorem expLeLog : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} 
       have hr1 : (1 : ℝ) ≤ (r : ℝ) := by exact_mod_cast hN.hOneLeR
       unfold artinLSeriesCutOutInWeight_2
       push_cast
-      linarith [(Nat.cast_nonneg (artinLSeriesCutOutInWeight β r) : (0 : ℝ) ≤ _)]
+      linarith [(Nat.cast_nonneg (stepCount β r) : (0 : ℝ) ≤ _)]
     have h6Impl : (2 : ℝ) ≤ sc.T ^ 6 := by
       have := pow_le_pow_right₀ coefficientNormInProof (show 1 ≤ 6 by norm_num)
       rw [pow_one] at this
@@ -157,4 +157,4 @@ theorem expLeLog : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} 
       _ ≤ ResidueFamilyEstimates.oneInProof sc 1 * (3 * artinLSeriesCutOutInWeight_3 h * ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ)) :=
         mul_le_mul hLogEqBy_7 hA (by linarith) hUnfoldIdentity_2
 
-end ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+end ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory

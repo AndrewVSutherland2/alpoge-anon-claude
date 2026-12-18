@@ -38,7 +38,7 @@ import P.SpecialClosureComplexity.AdicGaloisRepresentations.DifferentiableAtEqEv
 set_option autoImplicit false
 namespace PureShimura.SpecialClosureComplexity.ForAllDataInProof
 open GaloisRepresentations
-theorem absoluteValueEqNorm (_ : F.CanonicalHeightsImpl) (_ : F.LieSubmoduleCondition) (_ : F.LieValuationPrimesCondition) (_ : F.SymplecticGroupSubDepCondition) (_ : SubmoduleIsHomogeneousCondition) (_ : LieDerivationCondition) (_ : AdelicGaloisAction.MatrixCondition_3) (p : ToMonoidHomUnderTheory.ValuationSubringComapCondition) (d : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (r : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition)
+theorem absoluteValueEqNorm (_ : F.MemCongruenceSubgroupIff) (_ : F.LieSubmoduleCondition) (_ : F.LieValuationPrimesCondition) (_ : F.SymplecticGroupSubDepCondition) (_ : SubmoduleIsHomogeneousCondition) (_ : LieDerivationCondition) (_ : AdelicGaloisAction.MatrixCondition_3) (p : ToMonoidHomUnderTheory.ValuationSubringComapCondition) (d : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (r : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition)
     {S : EvenAevalIdentityValuationData} (x : Ext S) (_ : SubalgebraPrimeCondition_2 S) (_ : AevalIdentitySubmoduleSubmodule) : R1Impl S ∧ MatrixSubmoduleCondition_7 S := by
   have := x.ar.2.2.1
   have := fullCondition_4; have := B.oneIdentity_20; have := B.submoduleBound_3; have := fullCondition_2; have := fullCondition_3; have := fullCondition_5; have := matrixLim
@@ -62,7 +62,7 @@ theorem absoluteValueEqNorm (_ : F.CanonicalHeightsImpl) (_ : F.LieSubmoduleCond
   have : ExtArtinLSeriesCondition_2 S := by apply B.factorialBoundFactorial_2 <;> with_reducible assumption
   have : CasesZeroCondition S := by apply MvPowerSeriesMonomialCondition.factorialBoundCut <;> with_reducible assumption
   have : IsProbabilityMeasureCondition S := by apply MonoCondition.fixedFieldMemIcc <;> with_reducible assumption
-  have : ArtinLSeriesCondition_6 S := by apply subgroupInProof_6.uniformBoundsArtinLSeries <;> with_reducible assumption
+  have : FrobeniusCongruenceStep S := by apply subgroupInProof_6.exists_frobenius_congruence_class <;> with_reducible assumption
   have : ArtinLSeriesCondition_8 S := by apply subgroupInProof_6.valuationBound_5 <;> with_reducible assumption
   have : ArtinLSeriesCondition_10 S := by apply MvPowerSeriesMonomialCondition.matrixAckMembership <;> with_reducible assumption
   have : GaloisRepresentations.CoefficientNormFamCondition_2 S := by apply MvPowerSeriesMonomialCondition.residueIffSub <;> with_reducible assumption

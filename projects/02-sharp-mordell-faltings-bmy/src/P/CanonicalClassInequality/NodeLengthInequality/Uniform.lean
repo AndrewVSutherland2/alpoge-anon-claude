@@ -10,7 +10,7 @@ open scoped NNReal Classical Matrix
 
 set_option linter.unusedVariables false
 
-section CMFieldPropertiesImpl
+section Auxiliary
 
 variable {L Ω F : Type} [Field L] [Field Ω] [Field F] [Algebra L Ω] [Algebra Ω F] {ρ r : ℕ} {t : Ω}
 
@@ -35,7 +35,7 @@ def polynomialInProof_5 : IsPrimeTrdegCondition K := continuousGtFderiv K d + al
 variable (L) in
 def FormsNcardCondition (n : ℤ) (z : FieldPointAbsoluteValueStrictData L t → ℝ) (q : F) : Prop := ∀ b, ∃ μ, PlaceValuationSubringCondition_2 t E b.1 d μ ∧ sumInProof_4 E.X μ n q ≤ z b
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
 def AlgebraMapCondition_21 (p : ∀ (L Ω F K : Type) [Field L] [Field Ω] [Field F] [Field K] [Algebra L Ω] [Algebra Ω F] [Algebra Ω K]
     [Algebra F K] [IrreducibleSubmoduleCondition Ω F] (_ : Ω) (ρ r : ℕ), Ext Ω F ρ r → (IsPrimeTrdegCondition K →ₗ[ℚ] IsPrimeTrdegCondition K →ₗ[ℚ] ℝ) → Prop) : Prop :=
@@ -60,7 +60,7 @@ def DistConditionImageCondition : Prop := GenusExtCondition fun L Ω F _ _ _ _ _
     ∀ z y, MatrixTailGtCondition E b'.1 d z y → MatrixTailGtCondition E b.1 (d.image (ExplicitConstantsFormCarrier.valuationStrictBound j)) z y
 
 def DistConditionCountCondition : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ j, E.DistCondition L t j → ∀ (b b' : FieldPointAbsoluteValueStrictData L t) n d μ 𝒱 z,
-  b.MatrixAlgCondition j.τ b' → CountImpl t E n b'.1 d μ 𝒱 z → ∃ μ' subInProof_60, CountImpl t E n b.1 (d.image (ExplicitConstantsFormCarrier.valuationStrictBound j)) μ' subInProof_60 z ∧
+  b.MatrixAlgCondition j.τ b' → PlaceWeightBounds t E n b'.1 d μ 𝒱 z → ∃ μ' subInProof_60, PlaceWeightBounds t E n b.1 (d.image (ExplicitConstantsFormCarrier.valuationStrictBound j)) μ' subInProof_60 z ∧
     ∀ (k : ℤ) q, q ≠ 0 → sumInProof_4 E.X μ' k (j.σ q) = sumInProof_4 E.X μ k q
 
 def MonoFamIsClosedIInterData : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (b : FieldPointAbsoluteValueStrictData L t) n d d' y, ValuationCondition L t E n b.1 d y →
@@ -69,13 +69,13 @@ def MonoFamIsClosedIInterData : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _
 def UltrafilterTendstoAtTopRepData : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (b : FieldPointAbsoluteValueStrictData L t) n d y (c : Ω), c ≠ 0 →
   ValuationCondition L t E n b.1 d y → ValuationCondition L t E n b.1 (d.image (ExplicitConstantsFormCarrier.smImpl c)) y
 
-def BoundedDegreeImpl : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (b₀ : FieldPointAbsoluteValueStrictData L t) n d d', SubfieldWittVectorCondition L t E n b₀.1 d →
+def ExistsRescalingTestSet : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (b₀ : FieldPointAbsoluteValueStrictData L t) n d d', SubfieldWittVectorCondition L t E n b₀.1 d →
   IntegralIdentityLogCondition E n d' → ∃ A : Finset Ω, ∀ (b : FieldPointAbsoluteValueStrictData L t) (c c' : Ω), c ≠ 0 → b.1 c' ≤ b.1 c → (∀ a ∈ A, b.1 (c' * a) ≤ b.1 c) →
     ∀ i ∈ d', SubmoduleMvPolynomialCondition b.1 (d.image (ExplicitConstantsFormCarrier.smImpl c)) (i.smImpl c')
 
 def TailGtCountCondition : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ n d, IntegralIdentityLogCondition E n d → CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t =>
   tailGt b.1 d = {v | ∀ j, b.1 (v j) ≤ 1} ∧ MatrixTailGtCondition E b.1 d 0 0 ∧ (∀ v ∈ tailGt b.1 d, b.1 (E.κ ⬝ᵥ v * t) ≤ 1) ∧
-  CountImpl t E n b.1 d 0 ∅ 0 ∧ ∀ V, ValuationConditionConjCondition b.1 V → injectiveIdentity d V ≠ 0 ∧ mvPolynomialPolynomial_3 d V ≠ 0 ∧
+  PlaceWeightBounds t E n b.1 d 0 ∅ 0 ∧ ∀ V, ValuationConditionConjCondition b.1 V → injectiveIdentity d V ≠ 0 ∧ mvPolynomialPolynomial_3 d V ≠ 0 ∧
     mvPolynomialPolynomial_3 d V ^ 3 * mapDomainEqDegree t E V = injectiveIdentity d V ^ 3 * E.l.sup V.valuation
 
 def MvPolynomialLenData : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (b₀ : FieldPointAbsoluteValueStrictData L t) n d, SubfieldWittVectorCondition L t E n b₀.1 d →
@@ -94,7 +94,7 @@ def TopIdentityGenusCondition : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _
   (∀ b : FieldPointAbsoluteValueStrictData L t, ∃ (S : FintFieldAlgRedData L) (M : EtaleCoordinates Ω F S), ModelRangeBoundGenParData E.X b.1 M ∅) ∧ CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t =>
     ∃ (S : FintFieldAlgRedData L) (M : EtaleCoordinates Ω F S), ModelRangeBoundGenParData E.X b.1 M ∅ ∧ S.rangeBound = ∅ ∧ dimInProof E.X b.1 M ∅ ξ ≤ 0
 
-def UniformImpl : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (φ : FieldPointAbsoluteValueStrictData L t → ℝ) (ε : ℝ), SubmoduleColIdentityCondition φ →
+def GoodRulesAtAllPlaces : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (φ : FieldPointAbsoluteValueStrictData L t → ℝ) (ε : ℝ), SubmoduleColIdentityCondition φ →
   (∀ b, EtaleCoordinatesGenusCondition L E.X b.1 ξ (φ b)) → 0 < ε → ∃ (y : FieldPointAbsoluteValueStrictData L t → ℝ) (n : ℕ), SubmoduleColIdentityCondition y ∧ eNNRealLeBall y ≤ eNNRealLeBall φ + ε ∧
     ∀ b, ∃ d, ValuationCondition L t E n b.1 d (y b)
 
@@ -118,8 +118,8 @@ def IntermediateFieldAlgebraicClosure : Prop := GenusExtCondition fun L Ω F _ _
       EvalGtNcardCondition L Ω (fun q : E.l => q.1) (FormsNcardCondition L t E d 3 0)
 
 def FilterExpCondition_3 : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ n d, IntegralIdentityLogCondition E n d → ∀ y : PlaceImpl Ω F,
-  ∃ ψ : FieldPointAbsoluteValueStrictData L t → ℝ, SubmoduleColIdentityCondition ψ ∧ 3 * eNNRealLeBall ψ = 3 * affineHeightImpl L (fun i : d => i.1.s) t y + affineHeightImpl L (fun q : E.l => q.1) t y -
-    E.k - 3 * affineHeightImpl L (fun i : d => i.1.g.2) t y ∧ ∀ b μ, PlaceValuationSubringCondition_2 t E b.1 d μ → ψ b ≤ μ y
+  ∃ ψ : FieldPointAbsoluteValueStrictData L t → ℝ, SubmoduleColIdentityCondition ψ ∧ 3 * eNNRealLeBall ψ = 3 * heightAt L (fun i : d => i.1.s) t y + heightAt L (fun q : E.l => q.1) t y -
+    E.k - 3 * heightAt L (fun i : d => i.1.g.2) t y ∧ ∀ b μ, PlaceValuationSubringCondition_2 t E b.1 d μ → ψ b ≤ μ y
 
 def FinrankPolynomialCondition : Prop := AlgebraMapCondition_21 fun L Ω F K _ _ _ _ _ _ _ _ _ t ρ r E B => ∀ n d, IntegralIdentityLogCondition E n d → ∀ (ι : Type) [Fintype ι]
   (s : ι → F) (k : ℤ) (z : FieldPointAbsoluteValueStrictData L t → ℝ), s ≠ 0 → aMemB Ω s = k • E.X.K → SubmoduleColIdentityCondition z → EvalGtNcardCondition L Ω s (FormsNcardCondition L t E d k z) →
@@ -136,10 +136,10 @@ def SpaceAnalyticAtCondition : Prop := AlgebraMapCondition_21 fun L Ω F K _ _ _
   (∀ f, A (algebraMap F K f) = algebraMap F K (E.a f) ∧ A' (algebraMap F K f) = algebraMap F K (E.X.D f)) →
   (∀ b : FieldPointAbsoluteValueStrictData L t, SubfieldWittVectorCondition L t E n b.1 d) → SubmoduleSpanCondition_2 ν (⊤ : Submodule Ω (Fin ρ → Ω)) →
   (∀ b v, ν b v ≤ 1 ↔ v ∈ tailGt b.1 d) →
-    EffectiveFormImpl L Ω (polynomialInProof_5 t K E d) ∧ ∃ G, submoduleInProof_7 A A' E.κ ν (mvPolynomialSubring d) G (continuousGtFderiv K d) (algebraMapInProof t K E) (polynomialInProof_5 t K E d)
+    IsEffective L Ω (polynomialInProof_5 t K E d) ∧ ∃ G, submoduleInProof_7 A A' E.κ ν (mvPolynomialSubring d) G (continuousGtFderiv K d) (algebraMapInProof t K E) (polynomialInProof_5 t K E d)
 
 def PrimeCondition_16 : Prop := AlgebraMapCondition_21 fun L Ω F K _ _ _ _ _ _ _ _ _ t ρ r E B => ∀ n d (z : FieldPointAbsoluteValueStrictData L t → ℝ) (k : ℕ), IntegralIdentityLogCondition E n d →
-  SubmoduleColIdentityCondition z → EffectiveFormImpl L Ω (polynomialInProof_5 t K E d) → EvalGtNcardCondition L Ω (fun i : d => i.1.g.2) (FormsNcardCondition L t E d (n + 1) z) →
+  SubmoduleColIdentityCondition z → IsEffective L Ω (polynomialInProof_5 t K E d) → EvalGtNcardCondition L Ω (fun i : d => i.1.g.2) (FormsNcardCondition L t E d (n + 1) z) →
   EvalGtNcardCondition L Ω (fun i : d => i.1.s) (FormsNcardCondition L t E d n 0) → EvalGtNcardCondition L Ω (fun q : E.l => q.1) (FormsNcardCondition L t E d 3 0) →
     LamLowDepData L t B (continuousGtFderiv K d + (k : ℚ) • ringHomBound K t) (algebraMapInProof t K E) (polynomialInProof_5 t K E d) (eNNRealLeBall z / finrank Ω⟮E.X.x⟯ F)
 
@@ -150,13 +150,13 @@ def BoundedDegreeCondition_12 : Prop := SchemeBranchSmoothCurveIntegralData → 
 def BoundedDegreeCondition_13 : Prop := SchemeBranchSmoothCurveIntegralData → DistConditionCountCondition
 def BoundedDegreeRulesConditionCondition : Prop := SchemeBranchSmoothCurveIntegralData → MonoFamIsClosedIInterData
 def SubmoduleCoreCondition : Prop := SchemeBranchSmoothCurveIntegralData → UltrafilterTendstoAtTopRepData
-def BoundedDegreeCondition_4 : Prop := SchemeBranchSmoothCurveIntegralData → UnderRingsCentreRedData → ValuationSubringIntermediateField → BoundedDegreeImpl
+def BoundedDegreeCondition_4 : Prop := SchemeBranchSmoothCurveIntegralData → UnderRingsCentreRedData → ValuationSubringIntermediateField → ExistsRescalingTestSet
 def RulesConditionUniformCondition_3 : Prop := SchemeBranchSmoothCurveIntegralData → UnderRingsCentreRedData → ValuationSubringIntermediateField → TailGtCountCondition
 def ArithmeticCondition_43 : Prop := SchemeBranchSmoothCurveIntegralData → UnderRingsCentreRedData → ValuationSubringIntermediateField → TailGtCountCondition → MvPolynomialLenData
 def ArithmeticCondition_37 : Prop := SchemeBranchSmoothCurveIntegralData → MaxCandidateOrderCondition
 def RulesConditionUniformCondition_2 : Prop := SchemeBranchSmoothCurveIntegralData → UnderRingsCentreRedData → TopIdentityGenusCondition
-def RulesConditionUniformCondition : Prop := SchemeBranchSmoothCurveIntegralData → CharZeroInjectiveCondition → RulesCondition → SubmoduleConditionCondition_25 → DistConditionImageCondition → DistConditionCountCondition → TopIdentityGenusCondition → UniformImpl
-def InterPositivityCondition : Prop := SchemeBranchSmoothCurveIntegralData → SubmoduleConditionCondition_25 → DistConditionImageCondition → DistConditionCountCondition → MonoFamIsClosedIInterData → UltrafilterTendstoAtTopRepData → BoundedDegreeImpl → TailGtCountCondition → MvPolynomialLenData → MaxCandidateOrderCondition →
+def RulesConditionUniformCondition : Prop := SchemeBranchSmoothCurveIntegralData → CharZeroInjectiveCondition → RulesCondition → SubmoduleConditionCondition_25 → DistConditionImageCondition → DistConditionCountCondition → TopIdentityGenusCondition → GoodRulesAtAllPlaces
+def InterPositivityCondition : Prop := SchemeBranchSmoothCurveIntegralData → SubmoduleConditionCondition_25 → DistConditionImageCondition → DistConditionCountCondition → MonoFamIsClosedIInterData → UltrafilterTendstoAtTopRepData → ExistsRescalingTestSet → TailGtCountCondition → MvPolynomialLenData → MaxCandidateOrderCondition →
   NumberFieldFinrankCondition_13
 def ArithmeticCondition_239 : Prop := CharZeroTrdegCondition
 def ArithmeticCondition_214 : Prop := SchemeBranchSmoothCurveIntegralData → ValuationSubringIntermediateField

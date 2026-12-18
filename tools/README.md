@@ -1,7 +1,7 @@
 # Tools
 
 The scripts that produced this repository from the release, and the explorer's data from builds of it. They are
-included for the record; paths are given on the command line (except in `final/`).
+included for the record; paths are given on the command line (except in `final/` and `inherited-words/`).
 
 | Script | |
 | --- | --- |
@@ -13,6 +13,7 @@ included for the record; paths are given on the command line (except in `final/`
 | `check_tree.py` | renders every Lean file of the release and compares it with a tree of projects, writing the differences as a patch; run on the tree before the final renaming (the first version of this repository's `projects/`), it wrote `edits/edits.patch` |
 | `check_final.py` | renders every Lean file of the release in the edition's words and the first layout, substitutes the edited files (`edits/base/`), applies the recorded final names (`names/occurrences/`) and compares the result with `projects/`, without building anything |
 | `final/` | the scripts of the final renaming (names applied per occurrence from the positions Lean records, and the final layout); they read working data that is not in this repository, see [`final/README.md`](final/README.md) |
+| `inherited-words/` | the scripts of the review of inherited words (step 5: the inventory, the packets for the readers and for the second check, the merged map, the extended renamer), with the same caveat; see [`inherited-words/README.md`](inherited-words/README.md) |
 | `extras/` | for the theorems outside the 41 published statements: per project, a Lean file that prints the statement and the axioms of each, and its output from the final verification run |
 | `projects.tsv` | the release's project names and this repository's directory names |
 | `explorer/` | the explorer's data: `Extract.lean` (run inside a built project) dumps every constant with its dependencies; `build_data.py`, `build_views.py`, `build_graph.py`, `metrics.py` turn that into the per-statement views; `build_index.py` writes the landing page; `build_usage.py` writes which proofs use each file and declaration, for the atlas and the “across all the proofs” lists; `build_names.py` writes the chosen names' descriptions for the inspector; `orig_names.py` mapped names back to the release for the first version of this repository (for the final names, `final/orig_names_final.py`) |

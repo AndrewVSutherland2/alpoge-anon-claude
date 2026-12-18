@@ -20,7 +20,7 @@ theorem powBoundInProof_635 {ce C c : ℕ} {B x : ℝ} {sc : UltrafilterTendstoA
       (κ : ℝ) * ⌈(toNNRealInProof_12 h : ℝ) * sc.G ^ 2⌉₊ ≤ sc.G ^ 4 ∧
       ∀ (subringMvPolynomial_2 cf : ℕ) (β : ℝ), subringMvPolynomial_2 ≤ C → cf ≤ c → 0 < β → β ≤ h →
         (subringMvPolynomial_2 : ℝ) ^ m * sc.Y ^ sc.n * (β * sc.T) ^ cf ≤ 2 ^ e := by
-  have hs := hS.isDedekindDomainNeIsIntegral
+  have hs := hS.scales
   have hc1 : 1 ≤ c := le_trans (by norm_num) hc
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hT0Impl : 0 < sc.T := lt_of_lt_of_le (by norm_num) hTBound_2

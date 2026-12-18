@@ -1,5 +1,5 @@
 import P.MixedShimuraVarieties.ThetaFormComparison.ComapIdentityOfRealCondition
-import P.MixedShimuraVarieties.ThetaFormComparison.ScalarColumnImage
+import P.MixedShimuraVarieties.ThetaFormComparison.ColMap
 import P.MixedShimuraVarieties.ThetaFormComparison.StarRankTranspose
 import P.MixedShimuraVarieties.MixedShimuraData.SubgroupZModSpanIdentityDerivation
 

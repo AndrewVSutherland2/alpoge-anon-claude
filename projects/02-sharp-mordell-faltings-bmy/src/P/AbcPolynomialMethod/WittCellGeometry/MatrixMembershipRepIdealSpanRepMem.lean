@@ -54,11 +54,11 @@ def repMem (I : submoduleInProof_39 p j s) (h : B → ℕ) : B → ℕ := fun β
 
 theorem statementEqProofTypeMemOfPredEqEq (d : B → ℕ) (x : submoduleInProof_39 p j s → M.toSubmoduleSystem.W) (I : submoduleInProof_39 p j s) :
     linearMapProj (w.ringHomEqSupport s d) x I = (w.G.degreeOfEqMinpoly {h | repMem I h = d}).1 (x I) := by
-  have statement_eq_proof_type : {h : B → ℕ | ∀ β, h β * p ^ j β + s β = d β + WittCoordinatePolynomials.mapDomainEqDegree p I.1 β} = {h | repMem I h = d} := by
+  have argumentInProof_159 : {h : B → ℕ | ∀ β, h β * p ^ j β + s β = d β + WittCoordinatePolynomials.mapDomainEqDegree p I.1 β} = {h | repMem I h = d} := by
     ext h
     simp only [Set.mem_ofPred_eq, repMem, funext_iff]
     exact forall_congr' fun β => by have := I.2 β; omega
-  rw [powIdentity_518, statement_eq_proof_type]
+  rw [powIdentity_518, argumentInProof_159]
 
 omit [Fintype B] [Fact p.Prime] in
 theorem powLeRepMem (I : submoduleInProof_39 p j s) (h : B → ℕ) (β : B) :

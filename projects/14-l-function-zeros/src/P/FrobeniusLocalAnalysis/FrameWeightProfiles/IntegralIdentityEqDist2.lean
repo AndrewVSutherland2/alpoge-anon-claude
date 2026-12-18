@@ -26,8 +26,8 @@ theorem integralIdentityEqDist_2 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E
   refine ⟨0, fun E _ m r q _ t X _ hr ht hSubEqBy _ hX => ⟨(E.S.surjectiveIffValuation.integralIdentityIdentity _ 0).2.1, ?_⟩⟩
   haveI : NeZero (E.P ^ r) := ⟨pow_ne_zero _ E.p.1.P.prop.ne_zero⟩
   have hZImpl : (1 : ℝ) ≤ E.Z := by linarith [E.hZBound]
-  have hloc : Loc (E.finrankBound r X) := hX.1.rootSharpMordellConjecture fun ω ω' h => by
-    simp only [LocalResolutionData.finrankBound, QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, h]
+  have hloc : Loc (E.finrankBound r X) := hX.1.of_isDeterminedBy fun ω ω' h => by
+    simp only [LocalResolutionData.finrankBound, GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, h]
   have hH : H (E.finrankBound r X) ≤ Real.log (Fintype.card (expIdentity E.w.D (E.P ^ r))) :=
     ArithmeticProofFramework.Ultralimits.NatCastModDivLtOfLtMulTheory.logBound_28 hloc
   have hP : (0 : ℝ) < (E.P : ℝ) := by exact_mod_cast E.p.1.P.prop.pos

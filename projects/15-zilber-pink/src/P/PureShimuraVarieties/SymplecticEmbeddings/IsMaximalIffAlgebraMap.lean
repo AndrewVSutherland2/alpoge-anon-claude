@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.FreeAlgebraN
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix Complex PureShimura.BinaryPolynomialImpl Polynomial
+open Matrix Complex PureShimura.MatrixLieAlgebras Polynomial
 
 theorem comapIffValuation_9 {Γ : Type} [LinearOrderedCommGroupWithZero Γ] {a b : Γ} (h : a ≤ 1) (h' : b < 1) : a * b < 1 :=
   (mul_le_of_le_one_left' h).trans_lt h'

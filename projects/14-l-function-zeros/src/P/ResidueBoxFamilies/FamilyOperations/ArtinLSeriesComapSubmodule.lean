@@ -16,7 +16,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory.SumUniqueHITheory
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory.SumUniqueHITheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
@@ -33,18 +33,18 @@ private theorem spanIdentity_69 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ 
   rw [Finset.sum_congr rfl fun j _ => hK.matrixBound_2 hz fun β _ => hu _]
   simp only [Fintype.sum_prod_type, Fintype.sum_unique] <;> rfl
 
-theorem artinLSeriesComapSubmodule {w : ZeroFreeHalfPlane.PairMemDomUpperData} {m κ q' N₁ : ℕ} [NeZero q'] [NeZero N₁]
+theorem artinLSeriesComap {w : ZeroFreeHalfPlane.PairMemDomUpperData} {m κ q' N₁ : ℕ} [NeZero q'] [NeZero N₁]
     (ξ : FamImpl w (Unit × Fin (m + 1) → ZMod q')) (ζ : Unit × Fin (m + 1) → FamImpl w (ZMod N₁)) (c s : ℝ≥0) {δ : ℝ}
-    (h : Le (zMod_2 (Q := fun _ : ArtinLSeries.CoefficientNets.ArtinLSeriesCarrier_2 Unit κ m => q') (q := fun _ : ArtinLSeries.CoefficientNets.ArtinLSeriesCarrier_2 Unit κ m => N₁))
-      (FamilyOperations.comapSubmodule (ShiftedCoefficientFamilies.boxInProof_5 fun _ : (Unit × Fin κ) × Fin (m + 1) => q')
+    (h : Le (zMod_2 (Q := fun _ : ArtinLSeries.CoefficientNets.CoeffIndex Unit κ m => q') (q := fun _ : ArtinLSeries.CoefficientNets.CoeffIndex Unit κ m => N₁))
+      (FamilyOperations.comap (ShiftedCoefficientFamilies.boxInProof_5 fun _ : (Unit × Fin κ) × Fin (m + 1) => q')
         (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 fun _ : (Unit × Fin κ) × Fin (m + 1) => q'))
-        (FamImpl.productSubmodules fun _ : Unit × Fin κ => ξ))
-      (FamilyOperations.add (FamImpl.filterLocal c) (FamImpl.smul s (FamImpl.productSubmodules fun α : ArtinLSeries.CoefficientNets.ArtinLSeriesCarrier_2 Unit κ m => ζ ((), α.2)))) δ) :
+        (FamImpl.pi fun _ : Unit × Fin κ => ξ))
+      (FamilyOperations.add (FamImpl.filterLocal c) (FamImpl.smul s (FamImpl.pi fun α : ArtinLSeries.CoefficientNets.CoeffIndex Unit κ m => ζ ((), α.2)))) δ) :
     Le (fun (a : Fin κ → Unit × Fin (m + 1) → ZMod q') (d : Fin κ → Unit × Fin (m + 1) → ZMod N₁) j =>
         zMod_2 (a j) (d j))
-      (FamImpl.productSubmodules fun _ : Fin κ => ξ)
-      (FamImpl.productSubmodules fun _ : Fin κ => FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal c)
-        (FamImpl.smul s (FamImpl.productSubmodules ζ))) δ := by
+      (FamImpl.pi fun _ : Fin κ => ξ)
+      (FamImpl.pi fun _ : Fin κ => FamImpl.famInProof_4 (FamImpl.pi fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal c)
+        (FamImpl.smul s (FamImpl.pi ζ))) δ := by
   obtain ⟨-, h2⟩ := h
   have hbij : ∀ d : Fin κ → Unit × Fin (m + 1) → ZMod N₁,
       Function.Bijective fun a : Fin κ → Unit × Fin (m + 1) → ZMod q' => fun j => zMod_2 (a j) (d j) := by
@@ -70,18 +70,18 @@ theorem artinLSeriesComapSubmodule {w : ZeroFreeHalfPlane.PairMemDomUpperData} {
   have hIndepIffIdentity : IsUniformLocal X' := (indepIff.mp hU').2.1
   have key := h2 A' X' hU'
   have E1Impl : ∀ B : MixedSampleSpace → Fin κ → Unit × Fin (m + 1) → ZMod q', IsUniformLocal B →
-      (FamImpl.productSubmodules fun _ : Fin κ => ξ).Y B =
-        (FamilyOperations.comapSubmodule (ShiftedCoefficientFamilies.boxInProof_5 fun _ : (Unit × Fin κ) × Fin (m + 1) => q')
+      (FamImpl.pi fun _ : Fin κ => ξ).Y B =
+        (FamilyOperations.comap (ShiftedCoefficientFamilies.boxInProof_5 fun _ : (Unit × Fin κ) × Fin (m + 1) => q')
           (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 fun _ : (Unit × Fin κ) × Fin (m + 1) => q'))
-          (FamImpl.productSubmodules fun _ : Unit × Fin κ => ξ)).Y (fun o α => B o α.1.2 ((), α.2)) := by
+          (FamImpl.pi fun _ : Unit × Fin κ => ξ)).Y (fun o α => B o α.1.2 ((), α.2)) := by
     intro B hB
     obtain ⟨hU, hI⟩ := (iffCardSubmoduleIndep (E := fun j ω => B ω j)).mp hB
     obtain ⟨K, hK, hmem, -⟩ := matrixConditionMembership hI (x := fun j => ξ.Y fun ω => B ω j)
       fun j => ⟨matrixCondition_4 w.A.prod (ξ.mean _ (hU j)), ξ.fix _ (hU j)⟩
     exact spanIdentity_150 hK _ hmem
-  have E2 : (FamImpl.productSubmodules fun _ : Fin κ => FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal c)
-        (FamImpl.smul s (FamImpl.productSubmodules ζ))).Y X =
-      (FamilyOperations.add (FamImpl.filterLocal c) (FamImpl.smul s (FamImpl.productSubmodules fun α : ArtinLSeries.CoefficientNets.ArtinLSeriesCarrier_2 Unit κ m => ζ ((), α.2)))).Y X' := by
+  have E2 : (FamImpl.pi fun _ : Fin κ => FamImpl.famInProof_4 (FamImpl.pi fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal c)
+        (FamImpl.smul s (FamImpl.pi ζ))).Y X =
+      (FamilyOperations.add (FamImpl.filterLocal c) (FamImpl.smul s (FamImpl.pi fun α : ArtinLSeries.CoefficientNets.CoeffIndex Unit κ m => ζ ((), α.2)))).Y X' := by
     obtain ⟨hU', hI'⟩ := (iffCardSubmoduleIndep (E := fun α ω => X' ω α)).mp hIndepIffIdentity
     obtain ⟨hPullEqCover, hIj⟩ := (iffCardSubmoduleIndep (E := fun j ω => X ω j)).mp hX
     have logHeightInProof_10 : entropyFiltration w.A.toGaussianGeometry X' = boxSum Finset.univ fun α => entropyFiltration w.A.toGaussianGeometry fun o => X' o α :=
@@ -91,31 +91,31 @@ theorem artinLSeriesComapSubmodule {w : ZeroFreeHalfPlane.PairMemDomUpperData} {
     obtain ⟨K₂, hK₂, hm₂, -⟩ := matrixConditionMembership hI' (x := fun α => s • (ζ ((), α.2)).Y fun o => X' o α)
       fun α => ⟨matrixCondition_4 w.A.prod ((FamImpl.smul s (ζ ((), α.2))).mean _ (hU' α)),
         (FamImpl.smul s (ζ ((), α.2))).fix _ (hU' α)⟩
-    have hP : ∀ j, (FamImpl.productSubmodules fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal (w := w) c).Y (fun o => X o j) ∈
+    have hP : ∀ j, (FamImpl.pi fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal (w := w) c).Y (fun o => X o j) ∈
         submoduleMatrix_14 w.A (fun o => X o j) :=
-      fun j => ⟨(FamImpl.productSubmodules fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal (w := w) c).fix _ (hPullEqCover j),
-        (FamImpl.productSubmodules fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal (w := w) c).mean _ (hPullEqCover j)⟩
-    have hQ : ∀ j, (FamImpl.smul s (FamImpl.productSubmodules ζ)).Y (fun o => X o j) ∈ submoduleMatrix_14 w.A (fun o => X o j) :=
-      fun j => ⟨(FamImpl.smul s (FamImpl.productSubmodules ζ)).fix _ (hPullEqCover j), (FamImpl.smul s (FamImpl.productSubmodules ζ)).mean _ (hPullEqCover j)⟩
+      fun j => ⟨(FamImpl.pi fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal (w := w) c).fix _ (hPullEqCover j),
+        (FamImpl.pi fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal (w := w) c).mean _ (hPullEqCover j)⟩
+    have hQ : ∀ j, (FamImpl.smul s (FamImpl.pi ζ)).Y (fun o => X o j) ∈ submoduleMatrix_14 w.A (fun o => X o j) :=
+      fun j => ⟨(FamImpl.smul s (FamImpl.pi ζ)).fix _ (hPullEqCover j), (FamImpl.smul s (FamImpl.pi ζ)).mean _ (hPullEqCover j)⟩
     have hsplit := (distIdentity_18 w.A hIj hP hQ).2
-    have hAevalIdentity_9 : boxSum Finset.univ (fun j => (FamImpl.productSubmodules fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal (w := w) c).Y
+    have hAevalIdentity_9 : boxSum Finset.univ (fun j => (FamImpl.pi fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal (w := w) c).Y
         (fun o => X o j)) = c • entropyFiltration w.A.toGaussianGeometry X' := by
       rw [logHeightInProof_10, ArithmeticProofFramework.ResidueGeometry.spanIdentity_3]
       exact (spanIdentity_69 hK₁ _ hm₁).symm
-    have hSpanIdentity_3 : boxSum Finset.univ (fun j => (FamImpl.smul s (FamImpl.productSubmodules ζ)).Y (fun o => X o j)) =
+    have hSpanIdentity_3 : boxSum Finset.univ (fun j => (FamImpl.smul s (FamImpl.pi ζ)).Y (fun o => X o j)) =
         s • boxSum Finset.univ (fun α : (Unit × Fin κ) × Fin (m + 1) => (ζ ((), α.2)).Y fun o => X' o α) := by
       rw [ArithmeticProofFramework.ResidueGeometry.spanIdentity_3, spanIdentity_69 hK₂ _ hm₂]
       refine spanIdentity fun j _ => ?_
       show s • boxSum Finset.univ (fun β => (ζ β).Y fun o => X o j β) = _
       exact ArithmeticProofFramework.ResidueGeometry.spanIdentity_3 _ _ _
     show boxSum Finset.univ (fun j : Fin κ =>
-        (FamImpl.productSubmodules fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal (w := w) c).Y (fun o => X o j) ⊞₂
-          (FamImpl.smul s (FamImpl.productSubmodules ζ)).Y (fun o => X o j)) =
+        (FamImpl.pi fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal (w := w) c).Y (fun o => X o j) ⊞₂
+          (FamImpl.smul s (FamImpl.pi ζ)).Y (fun o => X o j)) =
       c • entropyFiltration w.A.toGaussianGeometry X' ⊞₂ s • boxSum Finset.univ (fun α : (Unit × Fin κ) × Fin (m + 1) => (ζ ((), α.2)).Y fun o => X' o α)
     rw [← hsplit, hAevalIdentity_9, hSpanIdentity_3]
   rw [E1Impl A hA, E1Impl (fun o j => zMod_2 (A o j) (X o j)) hM, E2]
   exact key
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory.SumUniqueHITheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory.SumUniqueHITheory
 
 end

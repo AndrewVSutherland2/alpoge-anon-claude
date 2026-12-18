@@ -7,7 +7,7 @@ public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
@@ -119,21 +119,21 @@ theorem logIdentity_82 : ∀ c₀ ce : ℕ, ∃ C₀ : ℕ, ∀ (C c : ℕ), 8 �
           ((C : ℝ) / ε) ^ m * sc.T ^ c ≤ N₁ →
           ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
             Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
-              (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))
+              (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl))
               (C * m ^ 3 * √(ε * κ) + ResidueFamilyEstimates.oneInProof sc 7)) →
-    ∀ (G : Type) [Fintype G] [DecidableEq G] [Nonempty G] (q : ArtinLSeriesCarrier_2 G κ m → ℕ) [∀ α, NeZero (q α)]
+    ∀ (G : Type) [Fintype G] [DecidableEq G] [Nonempty G] (q : CoeffIndex G κ m → ℕ) [∀ α, NeZero (q α)]
     (x : SpecAlgebraicClosureCarrier → FamImpl w (∀ α, ZMod (q α))) (ρ : SpecAlgebraicClosureCarrier → ℕ) (δ' S Λ e : ℝ), (Fintype.card G : ℝ) ≤ sc.T →
     S ≤ sc.T ^ (1 / 1000 : ℝ) → Λ ≤ sc.T ^ (1 / 100 : ℝ) → (∀ v, (ρ v : ℝ) ≤ Θ) →
     (∀ α, (N : ℝ) * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C * sc.T ^ 4 ≤ q α) →
     (∀ v, FamilyOperations.distLeAdd (x v) S Λ e) → ∀ (Rx : ℕ) (o : ℝ), (∀ v, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (x v)) (Rx / ϖ) o) →
     (∀ v, Le (zMod_51 𝓔 N) (x v)
-      (FamImpl.productSubmodules fun _ : G => FamilyOperations.distDistBound (ρ v : ℝ≥0) id (famInProof (w := w) m v (matrixInProof_47 𝓔 N))) (δ' * √(Fintype.card (ArtinLSeriesCarrier_2 G κ m)))) →
+      (FamImpl.pi fun _ : G => FamilyOperations.distDistBound (ρ v : ℝ≥0) id (famInProof (w := w) m v (matrixInProof_47 𝓔 N))) (δ' * √(Fintype.card (CoeffIndex G κ m)))) →
     ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C * sc.T ^ c ≤ N →
       ((C : ℝ) / ε) ^ m * sc.T ^ c ≤ N₁ →
-    ∀ ζ : ∀ α : ArtinLSeriesCarrier_2 G κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap (α.1.2, α.2)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+    ∀ ζ : ∀ α : CoeffIndex G κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap (α.1.2, α.2)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
       Le (zMod_2 (q := fun _ => N₁)) (famInProof_3 ϖ Rx x)
-    (FamilyOperations.add (FamImpl.filterLocal (5 * m + sumInProof_4 fun v => (ρ v : ℝ≥0))) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)))
-    (C₀ * (C * m ^ 3 * √ε + δ' + e + o + ResidueFamilyEstimates.oneInProof sc 7) * √(Fintype.card (ArtinLSeriesCarrier_2 G κ m))) := by
+    (FamilyOperations.add (FamImpl.filterLocal (5 * m + sumInProof_4 fun v => (ρ v : ℝ≥0))) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)))
+    (C₀ * (C * m ^ 3 * √ε + δ' + e + o + ResidueFamilyEstimates.oneInProof sc 7) * √(Fintype.card (CoeffIndex G κ m))) := by
   intro c₀ ce
   obtain ⟨C₁, hC₁⟩ := topBound_6 c₀ ce
   refine ⟨2 * C₁ + 100, ?_⟩
@@ -155,13 +155,13 @@ theorem logIdentity_82 : ∀ c₀ ce : ℕ, ∃ C₀ : ℕ, ∀ (C c : ℕ), 8 �
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
   have hLeMaxRightIdentity : (1 : ℝ) ≤ κ := by exact_mod_cast hOneStrictBound_3
   have hG1Impl : (1 : ℝ) ≤ Fintype.card G := by exact_mod_cast Fintype.card_pos
-  have hENNRealIdentity : (Fintype.card (ArtinLSeriesCarrier_2 G κ m) : ℝ) = Fintype.card G * κ * (m + 1) := by
-    simp only [ArtinLSeriesCarrier_2, Fintype.card_prod, Fintype.card_fin]; push_cast; ring
-  obtain ⟨P, hP⟩ : ∃ P : ℝ, P = √(Fintype.card (ArtinLSeriesCarrier_2 G κ m) : ℝ) := ⟨_, rfl⟩
+  have hENNRealIdentity : (Fintype.card (CoeffIndex G κ m) : ℝ) = Fintype.card G * κ * (m + 1) := by
+    simp only [CoeffIndex, Fintype.card_prod, Fintype.card_fin]; push_cast; ring
+  obtain ⟨P, hP⟩ : ∃ P : ℝ, P = √(Fintype.card (CoeffIndex G κ m) : ℝ) := ⟨_, rfl⟩
   rw [← hP] at h1 ⊢
   have hAStrictBound : (1 : ℝ) ≤ m + 1 := le_add_of_nonneg_left (Nat.cast_nonneg m)
   have realInProof_62 : (1 : ℝ) ≤ κ * (m + 1) := one_le_mul_of_one_le_of_one_le hLeMaxRightIdentity hAStrictBound
-  have hM1 : (1 : ℝ) ≤ Fintype.card (ArtinLSeriesCarrier_2 G κ m) := by
+  have hM1 : (1 : ℝ) ≤ Fintype.card (CoeffIndex G κ m) := by
     rw [hENNRealIdentity]; exact one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le hG1Impl hLeMaxRightIdentity) hAStrictBound
   have hP1 : 1 ≤ P := by
     rw [hP, show (1 : ℝ) = √1 from Real.sqrt_one.symm]; exact Real.sqrt_le_sqrt hM1
@@ -218,9 +218,9 @@ theorem logIdentity_82 : ∀ c₀ ce : ℕ, ∃ C₀ : ℕ, ∀ (C c : ℕ), 8 �
     (z := fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (x (artinLSeriesFilter_2 i))) hz
   have hM := FamilyOperations.smulInProof 3 hPolynomialMembership
   have inlInr : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
-  obtain ⟨hSmulLe, hInrEqLog⟩ : ∃ hSmulLe : ℝ, hSmulLe = ((Fintype.card (ArtinLSeriesCarrier_2 G κ m) * N₁ : ℕ) : ℝ) / N := ⟨_, rfl⟩
+  obtain ⟨hSmulLe, hInrEqLog⟩ : ∃ hSmulLe : ℝ, hSmulLe = ((Fintype.card (CoeffIndex G κ m) * N₁ : ℕ) : ℝ) / N := ⟨_, rfl⟩
   have hRpowNonneg_3 : 0 ≤ hSmulLe := by rw [hInrEqLog]; positivity
-  have hCardEqDivMulCancel : ((Fintype.card (ArtinLSeriesCarrier_2 G κ m) * N₁ : ℕ) : ℝ) ≤ hSmulLe * N := by rw [hInrEqLog]; exact (div_mul_cancel₀ _ inlInr.ne').ge
+  have hCardEqDivMulCancel : ((Fintype.card (CoeffIndex G κ m) * N₁ : ℕ) : ℝ) ≤ hSmulLe * N := by rw [hInrEqLog]; exact (div_mul_cancel₀ _ inlInr.ne').ge
   have hByIdentity_627 : hSmulLe ≤ 2 / sc.T := by
     rw [hInrEqLog, div_le_div_iff₀ inlInr hLtOfLtOfLeIdentity]
     push_cast
@@ -237,7 +237,7 @@ theorem logIdentity_82 : ∀ c₀ ce : ℕ, ∃ C₀ : ℕ, ∀ (C c : ℕ), 8 �
       _ ≤ 2 * N := by linarith
   have hDivLeOneIdentity_9 : hSmulLe ≤ 1 := hByIdentity_627.trans (by rw [div_le_one hLtOfLtOfLeIdentity]; linarith)
   have hInrGt_2 := univLeCard_3 (N := N) (N₁ := N₁) 𝓔 q hCardEqDivMulCancel
-  have hact : ∀ d : ArtinLSeriesCarrier_2 G κ m → ZMod N₁,
+  have hact : ∀ d : CoeffIndex G κ m → ZMod N₁,
       Function.Bijective fun a : (∀ α, ZMod (q α)) => zMod_2 (q := fun _ => N₁) a d := by
     intro d
     have : (fun a : (∀ α, ZMod (q α)) => zMod_2 (q := fun _ => N₁) a d) =

@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicOcticApproximation.TwoNotation
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 variable {K : Type} {F : Type} [NormedField K] [Field F] [Algebra K F] {t : F} [ValuationTacticClass K t]
 local notation "A" => subringInProof_32 K t
@@ -22,8 +22,8 @@ theorem starIdentity_2 (N : matrixInProof_2 C μ φ a δ) : ∃ r, C.x ^ 4 + 1 -
   exact ⟨r, by linear_combination hr + μ ^ 2 * r * N.two⟩
 
 theorem nonnegativeLeMax (N : matrixInProof_2 C μ φ a δ) (k₀ : A) :
-    pairedWronskianRatio (g0Impl C.x C.z * C.p - k₀ * (T ^ 4 * (C.x ^ 5 * C.z) - C.x * C.z ^ 5) - (T ^ 7 * -(T * C.p) + C.p)) ≤
-      max (pairedWronskianRatio (μ ^ 8 * φ ^ 4)) (pairedWronskianRatio (C.p - k₀ * C.x * C.z)) := by
+    subringNorm (g0Impl C.x C.z * C.p - k₀ * (T ^ 4 * (C.x ^ 5 * C.z) - C.x * C.z ^ 5) - (T ^ 7 * -(T * C.p) + C.p)) ≤
+      max (subringNorm (μ ^ 8 * φ ^ 4)) (subringNorm (C.p - k₀ * C.x * C.z)) := by
   obtain ⟨r, he⟩ := N.starIdentity_2
   have hP := N.powIdentity_1197
   have e1 : g0Impl C.x C.z * C.p - k₀ * (T ^ 4 * (C.x ^ 5 * C.z) - C.x * C.z ^ 5) - (T ^ 7 * -(T * C.p) + C.p) =

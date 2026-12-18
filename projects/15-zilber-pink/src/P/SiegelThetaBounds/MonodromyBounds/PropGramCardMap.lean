@@ -23,7 +23,7 @@ theorem expPos (c₀ n K : ℕ) [mulIdentity s c₀ 0] [mulIdentity s n 1] [mulI
   obtain ⟨m, _, hm⟩ := matrixGtPow_2 s (c₀ * (n + 4)) ((K + c₀) * (n + 4) + n + 6)
   obtain ⟨p, hp⟩ : ∃ p, p = (m + 1) * c₀ + K := ⟨_, rfl⟩
   obtain ⟨d, hd⟩ : ∃ d, d = (p + 1) * n + p * 4 := ⟨_, rfl⟩
-  have zilberPinkConjectureEqToL : (d + 6 : ℝ) ≤ 2 ^ m := by
+  have argumentInProof_167 : (d + 6 : ℝ) ≤ 2 ^ m := by
     have : d + 6 ≤ 2 ^ m := le_trans (le_of_eq (by rw [hd, hp]; ring)) hm
     exact_mod_cast this
   have : mulIdentity s p 55 := ⟨hp ▸ subgroupEquivEval s _ _⟩
@@ -60,7 +60,7 @@ theorem expPos (c₀ n K : ℕ) [mulIdentity s c₀ 0] [mulIdentity s n 1] [mulI
     linarith
   · rw [hp, pow_add E, pow_mul E, pow_succ E m]
     exact mul_le_mul_of_nonneg_right (a.trans (pow_le_pow_left₀ (by positivity) (mul_le_mul
-      (zilberPinkConjectureEqToL.trans (pow_le_pow_left₀ zero_le_two (by linarith) m)) (by linarith) (by linarith) (by positivity)) _)) (by positivity)
+      (argumentInProof_167.trans (pow_le_pow_left₀ zero_le_two (by linarith) m)) (by linarith) (by linarith) (by positivity)) _)) (by positivity)
 theorem propGramCardMap (addBound_3 : F.LieSubmoduleCondition) (algebraMapIdentity_3 : SiegelModularVarieties.GaloisOrbitLemmas.DifferentiableOnBallCondition_2) {c₀ subalgebraMatrixOfReal cH countablePolynomial cF : ℕ} [mulIdentity s D.n 0] [mulIdentity s c₀ 0] [mulIdentity s subalgebraMatrixOfReal 15] [mulIdentity s cH 0] [mulIdentity s countablePolynomial 15] [mulIdentity s cF 25]
     [mulIdentity s c₂ 25] (hE : subgroupSubalgebra_4 D subalgebraMatrixOfReal) (hH : subgroupSubalgebraSubmonoid D cH) (hP : mulIdentity_169 D countablePolynomial) (hF : mulIdentityMatrix D cF) (h₂ : mulIdentityMatrix_2 D c₂) : matrixInProof_7 s 70 (submonoidSubgroupSubalgebra D c₀) := by
   obtain ⟨K, hK⟩ : ∃ K, K = (cH + 1) * (2 * c₂ + 2) := ⟨_, rfl⟩

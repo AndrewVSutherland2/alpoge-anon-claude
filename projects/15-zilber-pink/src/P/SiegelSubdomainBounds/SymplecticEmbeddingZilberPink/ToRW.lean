@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SymplecticEmbeddingZilberPink.FiniteIndexOfFiniteQuotientZeroTheory
 open Matrix Complex SubdomainZilberPink Finset SymplecticEmbeddingZilberPink.B SymplecticEmbeddingZilberPink.VecDotProductVecVecEqZeroIffTheory SymplecticEmbeddingZilberPink.MapLieAddMemIffLeftTheory
-open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData coefficientNormImpl TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule CoreCondition)
+open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData ComplexStructureFacts TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule CoreCondition)
 open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame ArithmeticActionCondition_2 DimCondition)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ}
@@ -92,7 +92,7 @@ theorem mulIdentity_969 (h : subalgebraInProof_9 c a M) (x : Fin n → ℝ) : M 
   obtain ⟨w'', e''⟩ := h (ad L ℝ x *ᵥ y) 0
   rw [map_zero, add_zero, ← addIdentity_90 c x y 0 0, map_sub, mulIdentity_51, mulIdentity_51, e, e', addIdentity_90, mulVec_mulVec, mulVec_mulVec] at e''
   exact xEqY_11 c h₀ (commuteInProof_5 c w'') (fun _ => Commute.zero_left _) (e''.symm.trans (add_zero _).symm))
-theorem arithmeticActionInProof_9 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (p : FamIsAlgClosedCondition) (h : subalgebraInProof_9 c a M) {τ : Pt g} {x : Fin n → ℝ} (o : c.subringMvPolynomial_3 τ x) :
+theorem arithmeticActionInProof_9 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (p : FamIsAlgClosedCondition) (h : subalgebraInProof_9 c a M) {τ : Pt g} {x : Fin n → ℝ} (o : c.subringMvPolynomial_3 τ x) :
     c.subringMvPolynomial_3 (arithmeticActionImpl a.1 τ) (M *ᵥ x) := by
   obtain ⟨s, e⟩ := arithmeticActionIdentity_170 l2Impl a o.1.1
   obtain ⟨w, e'⟩ := h ((2 : ℝ) • x) c.t
@@ -169,7 +169,7 @@ theorem existsSubgroupCoreCondition (expLeNorm : SubmoduleFinrankCondition) : �
   refine congrArg (· + _) (sum_congr rfl fun j _ => ?_)
   rw [map_smul, hX, map_smul, map_smul, smul_add]
 
-theorem subalgebraElim (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (p : FamIsAlgClosedCondition) (o : ForAllDataFrameCondition_2) (z : a ∈ subgroupInProof_19 c.prodMemF) {γ : GL (Fin n) ℤ} (h : subalgebraInProof_9 c a (idealIdentity ℝ γ)) :
+theorem subalgebraElim (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (p : FamIsAlgClosedCondition) (o : ForAllDataFrameCondition_2) (z : a ∈ subgroupInProof_19 c.prodMemF) {γ : GL (Fin n) ℤ} (h : subalgebraInProof_9 c a (idealIdentity ℝ γ)) :
     ArithmeticActionCondition_2 L J₀ γ := by
   have k : ∀ {a M}, subalgebraInProof_9 c a M → ∀ x ∈ hermitianDomain L J₀, M *ᵥ x ∈ hermitianDomain L J₀ := fun h x d =>
     (o g n m L J₀ c h₀ x d).elim fun _ v => xMembership_13 p h₀ (arithmeticActionInProof_9 h₀ l1 l2Impl p h v)
@@ -188,7 +188,7 @@ theorem subalgebraElim (l1 : coefficientNormImpl) (l2Impl : TendstoFilterConditi
     rw [mulVec_mulVec, (idealIdentityIdentity γ).1, one_mulVec]
 
 omit h₀
-theorem uniformBounds_7 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (p : FamIsAlgClosedCondition) (o : ForAllDataFrameCondition_2) : SubringSpanCondition := fun g n m L J₀ c h₀ Γ a ⟨_, T, hT, evalEqFderiv⟩ ha => by
+theorem uniformBounds_7 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (p : FamIsAlgClosedCondition) (o : ForAllDataFrameCondition_2) : SubringSpanCondition := fun g n m L J₀ c h₀ Γ a ⟨_, T, hT, evalEqFderiv⟩ ha => by
   obtain ⟨N, inlInr_2, hN⟩ := existsSubgroupCoreCondition c h₀ expLeNorm
   let Λ : Subgroup (subgroupInProof_19 c.prodMemF) :=
     { carrier := {δ | ∃ γ ∈ Γ, subalgebraInProof_9 c δ.1 (idealIdentity ℝ γ)}

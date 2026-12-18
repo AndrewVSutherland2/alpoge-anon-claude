@@ -121,7 +121,7 @@ theorem spanUnivSqrt {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype 
           _ ≤ N * z := mul_le_mul_of_nonneg_left (hz P hP) (by positivity)
     have h3 : dist (w.lNeCard P sc.n a E) (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y (X α))) ≤ N * sc.e := by
       calc dist (w.lNeCard P sc.n a E) (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y (X α)))
-          ≤ ∑ α ∈ Finset.univ, dist (w.coneImpl P sc.n (a α) (E α)) (w.A.reduceFiltration P ((J α).Y (X α))) :=
+          ≤ ∑ α ∈ Finset.univ, dist (w.localDigitFiltration P sc.n (a α) (E α)) (w.A.reduceFiltration P ((J α).Y (X α))) :=
             distBound_7 _ _ _
         _ ≤ ∑ _α ∈ (Finset.univ : Finset σ), sc.e := Finset.sum_le_sum fun α _ => by
             rw [dist_comm]; exact hCardEqStep α (Finset.mem_univ α) (E α) (hIs α)

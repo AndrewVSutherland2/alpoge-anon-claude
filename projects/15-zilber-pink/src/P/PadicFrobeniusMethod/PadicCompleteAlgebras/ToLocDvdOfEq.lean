@@ -92,7 +92,7 @@ theorem powDivisibility_17 {E₀} {a a' : MvPolynomialTotalDegreeCondition e (3 
   obtain ⟨-, ξ, finiteIndexInProof, _, _, _, _, -, rfl, rfl, -, rfl, -⟩ := submonoidClosure r c h h' o t
   exact (powerSeriesIff e.ι (k α y _ _ _ o t)).trans (unfoldSearchProcedureGt _ _ _ _ _ f).dvd
 theorem etaleLamMatrix (w : SubringCountableCondition) (el : IdealIsAdicCompleteCondition) (epImpl : EtaleIsNoetherianRingCondition) (cl : ValuationSubringCondition_2) (toAffinePoint : PrimeMatrixCondition) (rtImpl : LogHeightCondition) (etaleLam : SubmoduleSystemOverCondition) (up : MatrixRangeCondition) : MatrixOverCondition_2 :=
-  submoduleAbsLeGt rtImpl <| submoduleAbsLeGt etaleLam <| submoduleAbsLeGt up <| langSilvermanConjectureCanonical fun D 𝒞 p _ e _ h3 _ up _ etaleLam _ ⟨E₀, rtImpl⟩ M countableMvPolynomial a m O _ j φ ⟨o, _, _, k⟩ N a' m' c matrixInProof_8 η g κ x _ x' Γ pMemIdeal _ _ _ P i f h => by
+  submoduleAbsLeGt rtImpl <| submoduleAbsLeGt etaleLam <| submoduleAbsLeGt up <| largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 _ up _ etaleLam _ ⟨E₀, rtImpl⟩ M countableMvPolynomial a m O _ j φ ⟨o, _, _, k⟩ N a' m' c matrixInProof_8 η g κ x _ x' Γ pMemIdeal _ _ _ P i f h => by
   obtain ⟨U, x₀, t₀, u⟩ := submoduleMembership_2 toAffinePoint (valuationSubringInProof_3 w e.toLoc) ⟨a'.aevalMemSubmodule_2, a'.tendstoGtCompletion⟩ (valuationMembership a')
   obtain ⟨y₀, y1Impl, rfl⟩ := u O j (x'.comp η) o.2
   obtain ⟨B, _, ι, ζ, h1, h2, h4, h5⟩ := toAffinePoint p _ _ U.S η mvPolynomialIsHomogeneous ⟨c.aevalMemSubmodule_2, c.tendstoGtCompletion⟩ (etaleLam M countableMvPolynomial c matrixInProof_8 M countableMvPolynomial a' m' η g 1 submoduleSystem_7 pMemIdeal) x₀ U.pad.1
@@ -125,7 +125,7 @@ theorem etaleLamMatrix (w : SubringCountableCondition) (el : IdealIsAdicComplete
 def IsMaximalCondition : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _ => PrimeMvPolynomialCondition_3 e fun {L} a => ∀ a' ∈ e.𝒜 L, ∀ N κ (O : Type) [CommRing O] (j : e.W →+* O) x x' Γ,
   IsRegularIsAdicCompleteCondition p O → (idealValuationSubring p O).IsMaximal → matrixPowerSeries e N a a' κ j x x' Γ → PrImpl e a j x
 theorem valuationSubringToLoc_2 (w : SubringCountableCondition) (el : IdealIsAdicCompleteCondition) (epImpl : EtaleIsNoetherianRingCondition) (cl : ValuationSubringCondition_2) (toAffinePoint : PrimeMatrixCondition) (mvPolynomialSubring : ProdSymCondition) (rtImpl : LogHeightCondition) (nb : mulIdentityEqMatrix) : IsMaximalCondition :=
-  submoduleAbsLeGt rtImpl <| submoduleAbsLeGt nb <| langSilvermanConjectureCanonical fun D 𝒞 p _ e _ h3 _ nb _ ⟨E₀, rtImpl⟩ M countableMvPolynomial a m a' m' N κ O _ j x x' Γ o k P => by
+  submoduleAbsLeGt rtImpl <| submoduleAbsLeGt nb <| largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 _ nb _ ⟨E₀, rtImpl⟩ M countableMvPolynomial a m a' m' N κ O _ j x x' Γ o k P => by
   obtain ⟨U, x₀, t₀, u⟩ := submoduleMembership_2 toAffinePoint (valuationSubringInProof_3 w e.toLoc) ⟨a.aevalMemSubmodule_2, a.tendstoGtCompletion⟩ (valuationMembership a)
   obtain ⟨y₀, rfl, rfl⟩ := u O j x o.2
   obtain ⟨V, π, y, h1, h2, rfl⟩ := aevalIdentity_5 (valuationSubringInProof_3 w e.toLoc) mvPolynomialSubring o.2 k.isPrime y₀
@@ -142,7 +142,7 @@ def RingHomIsUnitCondition : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _ =>
   PrImpl e a j x → MatrixLiftCondition e a φ x G → IsUnit (coeffEqSum e.H e.μ G) → ∃ (J : supportSup e) (φ₀ : _) (I : subringMvPowerSeries_4 a J φ₀ k) (T : Type) (_ : CommRing T) (ψ : T →+* T)
     (i : O →+* T) (z : J.S →+* T), matrixInProof_3.Lift a φ₀ ∧ mulIdentity a J I.x ∧ PrimeAlgebraicNumbersCondition p φ ψ i ∧ i.comp x = z.comp I.x ∧ i.comp j = z.comp J.j
 theorem toj (w : SubringCountableCondition) (mvPolynomialSubring : ProdSymCondition) (e3Impl : IsHausdorffCondition) (un : IsIntegralComapCondition) (nb : mulIdentityEqMatrix) (hf : filterInProof_11) : RingHomIsUnitCondition :=
-  submoduleAbsLeGt nb <| submoduleAbsLeGt hf <| langSilvermanConjectureCanonical fun D 𝒞 p _ e _ h3 _ hf _ nb M countableMvPolynomial a m O _ j φ x G k o P F u => by
+  submoduleAbsLeGt nb <| submoduleAbsLeGt hf <| largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 _ hf _ nb M countableMvPolynomial a m O _ j φ x G k o P F u => by
   obtain ⟨-, ⟨U, x₀, n₀, q⟩, nb⟩ := nb M countableMvPolynomial a m
   obtain ⟨y, ⟨rfl, rfl⟩, -⟩ := q O j x o.1.2 P
   obtain ⟨φ₀, l, -⟩ := id F

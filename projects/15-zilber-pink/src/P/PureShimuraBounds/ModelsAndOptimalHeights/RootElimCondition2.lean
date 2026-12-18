@@ -9,7 +9,7 @@ namespace PureShimuraBounds.SubgroupEqDivIffTheory.IsHomogeneousMaxSizeTheory
 open Matrix PureShimura SymplecticEmbeddingZilberPink.B SymplecticEmbeddingZilberPink.ToROfAssociativeAlgebraTheory B.subringInProof_13 MvPolynomial
 open PureShimura.mvPolynomialInProof_2 (subgroupEquiv_2 arithmeticActionMembership arithmeticActionIdentity arithmeticActionIdentity_2)
 variable {D : Dt} {Γ N : Subgroup (memPts D.n)} {M R k w r r' : ℕ} {θ : Fin r → FrameMatrix D.L D.y₀ → ℂ} {Θ : Fin r' → FrameMatrix D.L D.y₀ → ℂ} {ζ : ℂ}
-  (lv : F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition) {Q : Type} [Fintype Q] {o : Q → memPts D.n} (oneMemPow : ∀ q, o q ∈ D.subMembership M)
+  (lv : F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition) {Q : Type} [Fintype Q] {o : Q → memPts D.n} (oneMemPow : ∀ q, o q ∈ D.subMembership M)
   (powBoundInProof : ∀ μ ∈ D.subMembership M, (∃ q, o q * μ ∈ Γ) ∧ ∃ π : Q ≃ Q, ∀ q, o (π q) * μ * (o q)⁻¹ ∈ Γ)
 include lv fr isHomogeneousIdentity evalEqOne oneMemPow powBoundInProof in
 theorem totalDegreeEqAeval (m : ModelInProof D.L D.y₀ θ M R ζ) (a : DimCondition D.L D.y₀ (D.subMembership M)) (h : ∀ i, IsForm D.L D.y₀ (D.subMembership M) k (θ i))

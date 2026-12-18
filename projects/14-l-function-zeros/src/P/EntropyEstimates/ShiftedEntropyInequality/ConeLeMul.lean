@@ -2,7 +2,7 @@ module
 
 public import P.EntropyEstimates.ShiftedEntropyInequality.IcoIndicator
 public import P.EntropyEstimates.ScaleWindowEstimates.ExpMulPos
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.RationalPointApproximation.FamilyOperations.PointsHy
 public import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixDerivationCondition

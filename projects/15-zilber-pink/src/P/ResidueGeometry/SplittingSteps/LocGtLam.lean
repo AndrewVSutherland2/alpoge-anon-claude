@@ -26,7 +26,7 @@ theorem submoduleInjectiveSubmodule : IsDeterminedBy Z Z := fun _ _ e => e
 end Vars
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ}
-  {T : TowerConstantsImpl W n lam η} {q : ℕ} [NeZero q] {j : ℕ} {δ : ℝ} {yo : (MixedSampleSpace → ZMod q) → W.M.F} {Θ : Type}
+  {T : DigitLevelRules W n lam η} {q : ℕ} [NeZero q] {j : ℕ} {δ : ℝ} {yo : (MixedSampleSpace → ZMod q) → W.M.F} {Θ : Type}
   {X : MixedSampleSpace → ZMod q} {Z : MixedSampleSpace → Θ}
 
 theorem distBound_176 (h : submoduleInProof_7 T j δ yo) (hX : IsUniformLocal X) (hi : Indep X Z) {X' : MixedSampleSpace → ZMod q}

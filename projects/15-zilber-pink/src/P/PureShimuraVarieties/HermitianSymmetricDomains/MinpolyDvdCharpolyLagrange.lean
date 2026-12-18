@@ -1,5 +1,5 @@
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
-import P.PureShimuraVarieties.HermitianSymmetricDomains.ScalarColumnImage
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
 import P.PureShimuraVarieties.HermitianSymmetricDomains.InjMatrix
 import P.PureShimuraVarieties.HermitianSymmetricDomains.CanonicalHeights
 

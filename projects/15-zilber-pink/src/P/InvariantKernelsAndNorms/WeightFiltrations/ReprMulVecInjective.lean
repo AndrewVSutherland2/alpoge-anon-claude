@@ -42,7 +42,7 @@ theorem isOpenMemTarget (hy : y ∈ D.X) (hu : u ∈ pts D.L) (d : 𝐐[D, y] (u
     generalize 𝐐[D, y] (y - z) (y - z) = ε at k4 ⊢
     simp only [map_sub, LinearMap.sub_apply, C.matrixIdentity_166, C.matrixIdentity_134 (matrixGtEval D y u) u, C.matrixIdentity_134 u z] at psImpl k3 k4
     linarith
-  refine statement_eq_proof_type p b t fun k => ?_
+  refine eq_of_ad_sq_eq_of_det_ne_zero p b t fun k => ?_
   obtain ⟨v, v0, k⟩ := exists_mulVec_eq_zero_iff.2 k
   rw [← subIdentity, add_mulVec, ofNat_mulVec, pow_two, ← mulVec_mulVec, add_comm, add_eq_zero_iff_eq_neg, ← neg_smul] at k
   have k6 := C.mvPowerSeriesDvdDiagonal (y - z) ⁅y - z, v⁆

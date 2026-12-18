@@ -8,7 +8,7 @@ namespace PureShimura.GaloisRepresentations
 open Matrix
 open Polynomial SpecialClosureComplexity.MaxStepsIsLeTheory PureShimura.L
 open SubgroupZModCondition (isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
-theorem existsSubmodule_35 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (D : Dt) (hn : D.n ≤ submoduleInProof_30) {mm : ℕ} (_ : mm ≤ submoduleInProof_30) (submoduleInProof_688 : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.addBoundEvalGt ((mm + 1) * (1 + D.n + D.n)) c) :
+theorem existsSubmodule_35 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (D : Dt) (hn : D.n ≤ submoduleInProof_30) {mm : ℕ} (_ : mm ≤ submoduleInProof_30) (submoduleInProof_688 : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.addBoundEvalGt ((mm + 1) * (1 + D.n + D.n)) c) :
     ∃ c ≤ PureShimuraBounds.A 14 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.selMinpolyIdentity_3 D mm c := by
   obtain ⟨c, _, submoduleInProof_688⟩ := submoduleInProof_688
   obtain ⟨e1, he1⟩ : ∃ e, e = (c + 1) + c + (c + 1) * c := ⟨_, rfl⟩

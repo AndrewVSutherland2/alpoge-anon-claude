@@ -15,8 +15,8 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
-open ArithmeticProofFramework ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.SumSubtypeEqSumFilterOneLtDivTheory ZeroFreeHalfPlane.Field.QuantitativeImpl.FinrankEqCardBasisSumSubtypeEqSumTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
+open ArithmeticProofFramework ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.SumSubtypeEqSumFilterOneLtDivTheory ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FinrankEqCardBasisSumSubtypeEqSumTheory
 
 set_option maxHeartbeats 800000 in
 theorem oneLePrimes (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : NeZeroMeasurableConditionCondition L)
@@ -94,8 +94,8 @@ theorem oneLePrimes (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : 
     rw [← (finiteTypeEqSpec α).ofApplyIdentity (iA := iA α) (hb.2.2.2.2.1.trans hb.2.2.2.2.2)]
     refine sinInProof_4 w σ P.sc P.g P.T' P.hLe_28 P.hLe_30 P.depthLe_2 P.hPowBound_29 P.hPowBound_23 P.hLe_29 _ _
       (DepTauCardDepData.measurableConditionOfApply _ (fun i => ?_)) (DepTauCardDepData.ofApply_2 _) (DepTauCardDepData.ofApplyLeOne _) ?_ hCardIdentity_39
-    · rw [P.n_eq]; unfold TowerConstantsImpl.cardBoundLeRfl TowerConstantsImpl.cardBound_2; dsimp only
-      have := (finiteTypeEqSpec α).anti (Nat.zero_le i); have := hb.2.2.1; unfold TowerConstantsImpl.n at *; split_ifs <;> omega
+    · rw [P.n_eq]; unfold AntitoneWindowProfile.cardBoundLeRfl AntitoneWindowProfile.cardBound_2; dsimp only
+      have := (finiteTypeEqSpec α).anti (Nat.zero_le i); have := hb.2.2.1; unfold AntitoneWindowProfile.n at *; split_ifs <;> omega
     · rw [P.n_eq]; exact P.hPowBound_27
   have adjoinMembership_3 := fun α => (hJA α).some
   have JB := fun α => (hJB α).some
@@ -375,4 +375,4 @@ theorem oneLePrimes (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : 
     (le_of_eq (by ring))
   exact hSEqRange.trans (hI'.trans (add_le_add (add_le_add le_rfl hRHSImpl) le_rfl))
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

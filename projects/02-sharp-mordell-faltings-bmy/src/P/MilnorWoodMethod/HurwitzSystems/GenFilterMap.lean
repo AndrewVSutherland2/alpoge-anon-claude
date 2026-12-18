@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.HurwitzSystems.OrderAndNormalFormInputs
+import P.MilnorWoodMethod.HurwitzSystems.TranspositionSystemFacts
 
 namespace Arithmetic.MilnorWood.MarkedCurves.TranspositionSystemsProof
 open Arithmetic.MilnorWood.Order Arithmetic.MilnorWood.TranspositionSystems Function
@@ -113,7 +113,7 @@ private theorem finRangeIdentity_5 (j : Fin d ↪o Fin D) (S : Finset (Fin D)) :
       exact ⟨j i, hi, partialInv_left j.injective i⟩
 
 theorem genFilterMap : CMFieldPropertiesCondition_3 := by
-  intro uniformMordellCountSharpEqRoot d D V _ _ j ε ε' h
+  intro argumentInProof_166 d D V _ _ j ε ε' h
   let π := orderDualNumber_6 (orderDualNumber_5 j) (mulEqOne_106 j)
   let σ := orderDualNumber_6 (fun i => gen (j i)) fun i => genEqOrder (j i)
   have hπ : ∀ l, π (matrixNeNatAbs l) = matrixNeNatAbs (l.filterMap (partialInv j)) := by
@@ -125,8 +125,8 @@ theorem genFilterMap : CMFieldPropertiesCondition_3 := by
     rw [genIdentity_35]
     simp only [σ, genIdentity_39, matrixNeNatAbs, List.map_map]
     rfl
-  have hw := uniformMordellCountSharpEqRoot.arithmeticCondition_4 (d := d) V ε
-  have hw' := uniformMordellCountSharpEqRoot.arithmeticCondition_4 (d := D) V ε'
+  have hw := argumentInProof_166.arithmeticCondition_4 (d := d) V ε
+  have hw' := argumentInProof_166.arithmeticCondition_4 (d := D) V ε'
   refine ⟨π, σ, fun i => ⟨?_, ?_⟩, fun p hp => ?_, fun S => ?_, fun v => ⟨fun g => ?_, fun g => ?_⟩⟩
   · simp only [π, genIdentity_39, orderDualNumber_5, partialInv_left j.injective, Option.map_some, Option.getD_some]
   · simp only [σ, genIdentity_39]
@@ -136,11 +136,11 @@ theorem genFilterMap : CMFieldPropertiesCondition_3 := by
       · exact absurd ⟨i, (j.injective.isPartialInv i p).1 hq⟩ hp
     simp only [π, genIdentity_39, orderDualNumber_5, hn, Option.map_none, Option.getD_none]
   · rw [cardLeAdd, cardLeAdd, hπ, finRangeIdentity_5]
-  · obtain ⟨l, rfl⟩ := powIdentity_17 uniformMordellCountSharpEqRoot.normalForm g
+  · obtain ⟨l, rfl⟩ := powIdentity_17 argumentInProof_166.normalForm g
     rw [hπ, ((hw v).1 _).1, ((hw v).1 _).2, ((hw' v).1 l).1, ((hw' v).1 l).2, hπ,
       filterMapIdentity j ε ε' h]
     exact ⟨rfl, rfl⟩
-  · obtain ⟨l, rfl⟩ := powIdentity_17 uniformMordellCountSharpEqRoot.normalForm g
+  · obtain ⟨l, rfl⟩ := powIdentity_17 argumentInProof_166.normalForm g
     rw [hσ, ((hw' v).1 _).1, ((hw' v).1 _).2, ((hw v).1 l).1, ((hw v).1 l).2, hσ,
       nilConsEq_12 j ε ε' h]
     exact ⟨rfl, rfl⟩

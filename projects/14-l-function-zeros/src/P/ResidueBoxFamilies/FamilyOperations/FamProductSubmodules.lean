@@ -2,7 +2,7 @@ module
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.FamilyOperations.EquivArrowProdEquivProdArrow
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
 public import P.GaloisReductionEstimates.EquivariantFamilies.SubmoduleMatrix2
 
@@ -40,13 +40,13 @@ private theorem zMod_224 (n m : ℕ) [NeZero n] [NeZero m] : SubmoduleCondition_
 
 private def famZMod_24 (θ : ℝ≥0) (F : ∀ α, FamImpl w (ZMod (q α))) (α : σ) : FamImpl w (ZMod (q α) × ZMod (q' α)) :=
   toExtLeMatrix 2 Prod.fst Prod.snd
-    (distDistBound θ Prod.snd (comapSubmodule (zMod_198 (q α) (q' α)) (zMod_224 (q α) (q' α)) (F α)))
+    (distDistBound θ Prod.snd (comap (zMod_198 (q α) (q' α)) (zMod_224 (q α) (q' α)) (F α)))
 
-private theorem famEqComapSubmodule (θ : ℝ≥0) (F : ∀ α, FamImpl w (ZMod (q α)))
+private theorem famEqComap (θ : ℝ≥0) (F : ∀ α, FamImpl w (ZMod (q α)))
     (V : MixedSampleSpace → (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α))) (hV : IsUniformLocal V) :
-    (toExtLeMatrix 2 Prod.fst Prod.snd (famZMod_7 θ q' (FamImpl.productSubmodules F))).Y V =
-      (comapSubmodule (equivArrowProdEquivProdArrow (Γ := fun α => ZMod (q α)) (Φ := fun α => ZMod (q' α))) (FamilyOperations.uniqueApplySymmApply _)
-        (FamImpl.productSubmodules (famZMod_24 θ F))).Y V := by
+    (toExtLeMatrix 2 Prod.fst Prod.snd (famZMod_7 θ q' (FamImpl.pi F))).Y V =
+      (comap (equivArrowProdEquivProdArrow (Γ := fun α => ZMod (q α)) (Φ := fun α => ZMod (q' α))) (FamilyOperations.uniqueApplySymmApply _)
+        (FamImpl.pi (famZMod_24 θ F))).Y V := by
   have hW : IsUniformLocal fun o α => ((V o).1 α, (V o).2 α) := ExportDependsOnTheory.submoduleIndep hV equivArrowProdEquivProdArrow
   obtain ⟨hIsUnitEqBy, coeffReverse⟩ := iffCardSubmoduleIndep.1 hW
   have hX : IsUniformLocal fun o α => (V o).1 α := ExportDependsOnTheory.submoduleSubmoduleHA (E' := fun o => (V o).2) hV
@@ -73,7 +73,7 @@ private theorem famEqComapSubmodule (θ : ℝ≥0) (F : ∀ α, FamImpl w (ZMod 
       boxSum Finset.univ fun α => entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1 α) :=
     (spanIdentity_11 w.A singleInProof_50 fun α => (hXLeExp α).1).symm
   have hP : IsUniformLocal fun o => equivArrowProdEquivProdArrow (Γ := fun α => ZMod (q α)) (Φ := fun α => ZMod (q' α)) (V o) := hW
-  show aevalEqRange w.A.toGaussianGeometry 2 _ = (FamImpl.productSubmodules fun α => univCard 2 _).Y _
+  show aevalEqRange w.A.toGaussianGeometry 2 _ = (FamImpl.pi fun α => univCard 2 _).Y _
   rw [← univCardEqFam 2 _ _ hP]
   show aevalEqRange w.A.toGaussianGeometry 2 _ = aevalEqRange w.A.toGaussianGeometry 2 _
   congr 1
@@ -93,15 +93,15 @@ theorem famProductSubmodules_3 (θ : ℝ≥0) {F G : ∀ α, FamImpl w (ZMod (q 
       dist (projFixedByStabilizer Z (aevalEqRange w.A.toGaussianGeometry 2
         ((F α).Y (fun o => Z o + ((X' o).val : ZMod (q α))) ⊞₂ θ • entropyFiltration w.A.toGaussianGeometry X' ⊞₂
           (2 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry Z ⊞₂ (2 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry X'))) ((G α).Y Z) ≤ e α) :
-    CondSuccCondition (famZMod_2 θ q' (FamImpl.productSubmodules F)) (FamImpl.productSubmodules G) (√(∑ α, e α ^ 2)) := by
+    CondSuccCondition (famZMod_2 θ q' (FamImpl.pi F)) (FamImpl.pi G) (√(∑ α, e α ^ 2)) := by
   have hpushImpl : ∀ X : MixedSampleSpace → (∀ α, ZMod (q α)), IsUniformLocal X →
-      (famZMod_2 θ q' (FamImpl.productSubmodules F)).Y X = (FamImpl.productSubmodules fun α => push (famZMod_24 (q' := q') θ F α)).Y X := by
+      (famZMod_2 θ q' (FamImpl.pi F)).Y X = (FamImpl.pi fun α => push (famZMod_24 (q' := q') θ F α)).Y X := by
     intro X hX
     rw [← pushEqFam (famZMod_24 (q' := q') θ F) X hX]
     show submoduleInProof_145 _ X = submoduleInProof_145 _ X
     unfold submoduleInProof_145
     split_ifs with hU
-    · rw [famEqComapSubmodule θ F _ hU.choose_spec]
+    · rw [famEqComap θ F _ hU.choose_spec]
     · rfl
   have valuationAlgebraMap_5 : ∀ α, CondSuccCondition (push (famZMod_24 (q' := q') θ F α)) (G α) (e α) := by
     intro α Z hZImpl
@@ -111,6 +111,6 @@ theorem famProductSubmodules_3 (θ : ℝ≥0) {F G : ∀ α, FamImpl w (ZMod (q 
     exact h α Z X' setoidInProof_19
   intro X hX
   rw [hpushImpl X hX]
-  exact CondSuccCondition.productSubmodules valuationAlgebraMap_5 X hX
+  exact CondSuccCondition.pi valuationAlgebraMap_5 X hX
 
 end ArtinLSeries.ResidueFamilyEstimates.TilesHXTheory

@@ -1,6 +1,6 @@
 module
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI
-import P.GaloisGaussianGeometry.BaseGeometryExistence.RelEqPadicValInt
+import P.GaloisGaussianGeometry.BaseGeometryExistence.ComapEqBot9
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.HasSumLogMulPadicValInt
 
 @[expose] public section
@@ -50,7 +50,7 @@ private theorem matrixLeUniv_3 {K : Type} [Field K] {M : FiniteMassSubmoduleSyst
     (U j).map (matrixInProof_76 K fun _ : Unit => j).transpose ≤
       Finset.univ.inf fun k => (U k).comap (matrixInProof_76 K fun _ : Unit => k) := by
   rintro _ ⟨x, hx, rfl⟩
-  refine infIff.2 fun k _ => comapSubmoduleIff_4.2 ?_
+  refine infIff.2 fun k _ => comapIff_4.2 ?_
   by_cases h : k = j
   · subst h
     simpa [arithmeticActionEqSum, matrixInProof_76] using hx
@@ -82,14 +82,14 @@ theorem grpOverEqSubmoduleSystem {J : Type} [Fintype J] (S : J → A.M.Sub ι) :
   classical
   rw [subEqUniv, grpOverEqInf, productSubmodulesEqUniv]
   refine inf_eq_right.2 fun x hx => aevalMemSubmodule_3.2 fun p => ?_
-  have hj := comapSubmoduleIff_4.mp ((infIff.mp hx) p.2 (Finset.mem_univ _))
+  have hj := comapIff_4.mp ((infIff.mp hx) p.2 (Finset.mem_univ _))
   exact aevalMemSubmodule_3.1 ((A.isPure_and_localRank_eq_rank ℓ (S p.2)).1.2.1 hj) p.1
 open Classical in
 theorem grpOverEqUniv (U : ι → A.M.Sub Unit) : A.realize ℓ (BinaryForms.piSubspace U) =
     Finset.univ.inf fun j => (A.realize ℓ (U j)).comap fun (_ : Unit) i => if i = j then 1 else 0 := by
   rw [equivIdentity_4, grpOverEqInf]
   refine inf_eq_right.2 fun x hx => aevalMemSubmodule_3.2 fun j => ?_
-  have hj := comapSubmoduleIff_4.mp ((infIff.mp hx) j (Finset.mem_univ j))
+  have hj := comapIff_4.mp ((infIff.mp hx) j (Finset.mem_univ j))
   exact aevalMemSubmodule_3.1 ((A.isPure_and_localRank_eq_rank ℓ (U j)).1.2.1 hj) ()
 theorem grpOverIdentity_3 [DecidableEq ι] {t : Matrix κ ι ℤ} {s : Matrix ι κ ℤ} (h : s * t = 1) (S : A.M.Sub ι) :
     A.realize ℓ (rationalImage t S) = (A.realize ℓ S).map t := by
@@ -103,8 +103,8 @@ theorem grpOverIdentity_3 [DecidableEq ι] {t : Matrix κ ι ℤ} {s : Matrix ι
       oneIdentity_8]
   have e : rationalImage t S = ((⊤ : A.M.Sub κ) ⊓ Sub.comap (intMatrixCast ℚ s) S) ⊓ Sub.comap (intMatrixCast ℚ (1 - t * s)) ⊥ := by
     change map (intMatrixCast ℚ t) S = _
-    rw [comapSubmoduleIdentity_13 hq, hsub, top_inf_eq, inf_comm]
-  rw [e, A.realize_inf_comap, A.realize_inf_comap, subEqBot, comapSubmoduleIdentity_13 h]
+    rw [comapIdentity_13 hq, hsub, top_inf_eq, inf_comm]
+  rw [e, A.realize_inf_comap, A.realize_inf_comap, subEqBot, comapIdentity_13 h]
   exact le_inf inf_le_right (inf_le_left.trans inf_le_right)
 theorem relEqENNReal_14 (t : Matrix κ ι ℤ) (S : A.M.Sub ι) {ϑ : ℝ} (h : 0 ≤ ϑ) :
     (A.pl ℓ).T.rel ((A.realize ℓ S).map t) ((A.pl ℓ).T.scale ϑ ((A.realize ℓ S).map t)) =
@@ -141,7 +141,7 @@ theorem relEqEvalDistinct (s : Matrix μ κ ℤ) (t : Matrix κ ι ℤ) (S : A.M
     A.localImageDefectENNReal ℓ (s * t) S + (A.pl ℓ).T.rel (A.realize ℓ (restrictedKernel s (rationalImage t S))) ((A.realize ℓ (restrictedKernel (s * t) S)).map t) =
       A.localImageDefectENNReal ℓ s (rationalImage t S) + A.localImageDefectENNReal ℓ t S := by
   have hK : (A.realize ℓ (restrictedKernel (s * t) S)).map t = (A.realize ℓ S).map t ⊓ SubmoduleSystem.Sub.comap s ⊥ := by
-    rw [submoduleSystemIdentity_4, ← SubmoduleSystem.Sub.comapEqV, comapSubmoduleIdentity_2]
+    rw [submoduleSystemIdentity_4, ← SubmoduleSystem.Sub.comapEqV, comapIdentity_2]
   have htX : (A.realize ℓ S).map t ≤ A.realize ℓ (rationalImage t S) := A.map_realize_le ℓ t S
   have hsY : (A.realize ℓ (rationalImage t S)).map s ≤ A.realize ℓ (rationalImage s (rationalImage t S)) := A.map_realize_le ℓ s _
   unfold localImageDefectENNReal
@@ -174,7 +174,7 @@ theorem localImageDefectENNReal_blockDiagonal {ι' κ' : Type} [Fintype ι'] [Fi
     (S : A.M.Sub ι) (S' : A.M.Sub ι') :
     A.localImageDefectENNReal ℓ (Matrix.fromBlocks t 0 0 t') (directSumSubspace S S') = A.localImageDefectENNReal ℓ t S + A.localImageDefectENNReal ℓ t' S' := by
   unfold localImageDefectENNReal
-  rw [matrixIdentity_140, directSumSubmodulesIdentity_6, A.realize_directSum, A.realize_directSum, directSumSubmodulesIdentity_6, MeasuredSubmoduleSystem.relIdentity_13]
+  rw [matrixIdentity_140, directSumIdentity_6, A.realize_directSum, A.realize_directSum, directSumIdentity_6, MeasuredSubmoduleSystem.relIdentity_13]
 theorem submatrixIdentity_4 {ι' κ' : Type} [Fintype ι'] [Fintype κ'] (e : ι ≃ ι') (f : κ ≃ κ') (t : Matrix κ ι ℤ)
     (S : A.M.Sub ι) : A.localImageDefectENNReal ℓ (t.submatrix f.symm e.symm) (reindexSubspace e S) = A.localImageDefectENNReal ℓ t S := by
   classical
@@ -213,7 +213,7 @@ theorem actIdentity_5 (g : renamingGroup MixedAlphabetIndex) (t : Matrix κ ι �
     (A.localAct ℓ).rel g _ (hC _) _ ((A.pl ℓ).T.map_mem_C t _ (hC S))]
 theorem matrixIdentity_86 [DecidableEq ι] (S S' : A.M.Sub ι) :
     A.localJoinDefect ℓ S S' = A.localImageDefect ℓ (Matrix.fromCols (1 : Matrix ι ι ℤ) 1) (directSumSubspace S S') := by
-  simp only [localJoinDefect, localImageDefect, directSumSubspace, matrixIdentity_118, oneIdentity_8, directSumSubmodulesIdentity,
+  simp only [localJoinDefect, localImageDefect, directSumSubspace, matrixIdentity_118, oneIdentity_8, directSumIdentity,
     Sub.matrixEqS, A.realize_directSum]
 theorem toRealIdentity (t : Matrix κ ι ℤ) (S : A.M.Sub ι) : A.localImageDefect ℓ t S = (A.localImageDefectENNReal ℓ t S).toReal :=
   rfl
@@ -255,8 +255,8 @@ private theorem redEqUniv {J α : Type} [Fintype J] [Fintype α] [DecidableEq ι
     (hU : ∀ j, (U j).map (intMatrixCast ℚ (i j)) ≤ Finset.univ.inf fun k => (U k).comap (intMatrixCast ℚ (p k))) :
     A.red P (Finset.univ.inf fun j => (U j).comap (intMatrixCast ℚ (p j))) =
       Finset.univ.inf fun j => (A.red P (U j)).comap (intMatrixCast _ (p j)) := by
-  refine le_antisymm (Finset.le_inf fun j _ => comapSubmoduleIff_3.1 (redBound_2 P
-      (comapSubmoduleIff_3.2
+  refine le_antisymm (Finset.le_inf fun j _ => comapIff_3.1 (redBound_2 P
+      (comapIff_3.2
     (Finset.inf_le (f := fun k => (U k).comap (intMatrixCast ℚ (p k))) (Finset.mem_univ j))))) ?_
   refine univLeB _ (fun j => intMatrixCast _ (i j)) ?_ fun j => redBound_2 P (hU j)
   have e := congrArg (Int.castRingHom (AlgebraicClosureZMod P)).mapMatrix hs
@@ -285,7 +285,7 @@ theorem redEqSubmoduleSystem {J : Type} [Fintype J] (S : J → A.M.Sub ι) :
 theorem redBound (t : Matrix κ ι ℤ) (S : A.M.Sub ι) (S' : A.M.Sub κ) :
     A.red P (S ⊓ S'.comap (intMatrixCast ℚ t)) ≤ A.red P S ⊓ (A.red P S').comap (intMatrixCast _ t) :=
   le_inf ((A.red P).monotone inf_le_left)
-    (comapSubmoduleIff_3.1 (redBound_2 P (comapSubmoduleIff_3.2 inf_le_right)))
+    (comapIff_3.1 (redBound_2 P (comapIff_3.2 inf_le_right)))
 theorem redBound_5 (t : Matrix κ ι ℤ) (S : A.M.Sub ι) (X : (A.res P).M.Sub ι) (h : A.localImageDefectENNReal P t S ≠ ∞) :
     RealValuedLattice.rankDistance (A.red P (rationalImage t S)) (X.map (intMatrixCast _ t) : (A.res P).M.Sub κ) +
       RealValuedLattice.rankDistance (A.red P (restrictedKernel t S)) (X ⊓ SubmoduleSystem.Sub.comap (intMatrixCast _ t) ⊥) ≤
@@ -297,9 +297,9 @@ theorem redBound_5 (t : Matrix κ ι ℤ) (S : A.M.Sub ι) (X : (A.res P).M.Sub 
     rw [FiniteMassSubmoduleSystem.subIdentity_3 hI, ← FiniteMassSubmoduleSystem.relEqSub hI, toRealIdentity]
     exact ENNReal.toReal_mono h hrel
   have hK : A.red P (restrictedKernel t S) ≤ T ⊓ SubmoduleSystem.Sub.comap c ⊥ := by
-    refine le_inf ((A.red P).monotone inf_le_left) (comapSubmoduleIff_3.1 ?_)
+    refine le_inf ((A.red P).monotone inf_le_left) (comapIff_3.1 ?_)
     rw [← redEqBot (A := A) P]
-    exact redBound_2 P (comapSubmoduleIff_3.2 inf_le_right)
+    exact redBound_2 P (comapIff_3.2 inf_le_right)
   have hKle : RealValuedLattice.rankDistance (A.red P (restrictedKernel t S)) (T ⊓ SubmoduleSystem.Sub.comap c ⊥) ≤ A.localImageDefect P t S := by
     have := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (intMatrixCast ℚ t) S
     have := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker c T

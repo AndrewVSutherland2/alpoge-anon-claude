@@ -3,15 +3,15 @@ import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 
 open NumberField Module Arithmetic.V.EffectiveForm
 
-namespace Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms
 open Cone
 
-theorem mulLeMulOfNonnegLeftCastNonneg (sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {g r r' : ℕ} {ε ε' B B' : ℝ} (h : PointHeightAt g r ε B)
+theorem mulLeMulOfNonnegLeftCastNonneg (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {g r r' : ℕ} {ε ε' B B' : ℝ} (h : PointHeightAt g r ε B)
     (hr : r' ≤ r) (hε : ε ≤ ε') (hB : B ≤ B') : PointHeightAt g r' ε' B' := by
   intro F _ _ hF A S hA hS
   obtain ⟨E, _, _, _, μ, ν, h₁, h₂, h₃, h₄⟩ := h F (hF.trans hr) A S hA hS
   refine ⟨E, inferInstance, inferInstance, inferInstance, μ, ν, h₁, h₂, h₃, h₄.trans ?_⟩
-  have p := (sumsImpl.1 F S S).1
+  have p := (argumentInProof_160.1 F S S).1
   have d : 0 ≤ Real.log |(NumberField.discr F : ℝ)| := by
     rw [Real.log_abs]
     exact Real.log_intCast_nonneg _
@@ -30,7 +30,7 @@ theorem addLeFactorial {H : ℕ → ℕ} (hH : ValuationCondition H) {g s : ℕ}
   have c : 4 ≤ H^[4] s := hH.up four (by norm_num)
   exact ⟨hH.powLeExp (hH.derivIdealSheafIterate_pow_le b (by omega)), hH.factorialLeExp (hH.derivIdealSheafIterate_pow_le (x := 4 * g + 2) (by omega) c)⟩
 
-theorem jumpInProof_15 (sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (existsMvPolynomialAeval_3 : PrimeCharPCondition_20) (bGt : CellCondition System.ModelCondition)
+theorem jumpInProof_15 (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (existsMvPolynomialAeval_3 : PrimeCharPCondition_20) (bGt : CellCondition System.ModelCondition)
     (formsImpl : CellCondition System.SubgroupCoreConditionCondition) (cellInProof_5 : CellSmallCondition) {G : ℕ → ℕ} (hG : ValuationCondition G) (height : SystemCondition G)
     {s g : ℕ} (pos : 0 < g) (hg : g ≤ s) : PointHeightAt g s (1 / (s + 1)) (jump (jump G) s) := by
   have hH := hG.jumpImpl
@@ -38,7 +38,7 @@ theorem jumpInProof_15 (sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCon
   have h := cellInProof_5 g (jump G s) (1 / ((jump G s : ℕ) + 1)) (G (jump G s)) pos fun S hS => by
     obtain ⟨Q, co, cell, hQ, size⟩ := existsMvPolynomialAeval_3 G (jump G) ⟨hG, fun _ => le_rfl⟩ g S pos hS
     exact ⟨Q, co, cell, hQ, height _ Q (sizeBound_2 size (hH.1 hg)) (bGt g S Q co cell pos hQ) (formsImpl g S Q co cell pos hQ)⟩
-  refine mulLeMulOfNonnegLeftCastNonneg sumsImpl h le (by gcongr) ?_
+  refine mulLeMulOfNonnegLeftCastNonneg argumentInProof_160 h le (by gcongr) ?_
   obtain ⟨c₁, c₂⟩ := addLeFactorial hH hg
   have one : jump G s ≤ (jump G)^[1] s := le_rfl
   have a : G (jump G s) ≤ (jump G)^[2] s := (hG.xLeJump _).trans (hH.powBoundInProof_4 one)
@@ -49,12 +49,12 @@ theorem jumpInProof_15 (sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCon
   rw [← two_mul] at d
   exact_mod_cast d
 
-theorem posExistsNatOneDivLt_2 (sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {H : ℕ → ℕ}
+theorem posExistsNatOneDivLt_2 (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {H : ℕ → ℕ}
     (h : ∀ s g, 0 < g → g ≤ s → PointHeightAt g s (1 / (s + 1)) (H s)) : ArithmeticCondition_68 := by
   intro g r pos ε hε
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt hε
-  refine ⟨_, mulLeMulOfNonnegLeftCastNonneg sumsImpl (h (g + r + n) g pos (by omega)) (by omega) (le_trans ?_ hn.le) le_rfl⟩
+  refine ⟨_, mulLeMulOfNonnegLeftCastNonneg argumentInProof_160 (h (g + r + n) g pos (by omega)) (by omega) (le_trans ?_ hn.le) le_rfl⟩
   gcongr
   omega
 
-end Arithmetic.MilnorWood.GenusImpl
+end Arithmetic.MilnorWood.PointedCurveNormalForms

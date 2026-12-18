@@ -2,7 +2,7 @@ module
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
 public import P.ResidueBoxFamilies.ProductApproximation.ExistsMatrixNeZero
 public import P.ResidueBoxFamilies.ProductApproximation.DBound
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.ProductApproximation.FamIdentity
 public import P.ResidueBoxFamilies.ProductApproximation.CardCardProdGt
@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition
 
@@ -42,15 +42,15 @@ theorem ofApplyGt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
     rw [h1]
     have key : ∀ a' (ha : a' = a), (X a').val = (X a).val := by rintro _ rfl; rfl
     exact (key _ (d.symm_apply_apply a)).symm
-  refine ⟨⟨fun a => s.ζ (d a), fun a => s.good (d a), FamilyOperations.comapSubmodule g (FamilyOperations.uniqueApplySymmApply g) s.y,
-    FamilyOperations.rationalPointComapSubmodule (FamilyOperations.uniqueApplySymmApply g) s.rat, ?_⟩, ?_⟩
+  refine ⟨⟨fun a => s.ζ (d a), fun a => s.good (d a), FamilyOperations.comap g (FamilyOperations.uniqueApplySymmApply g) s.y,
+    FamilyOperations.rationalPointComap (FamilyOperations.uniqueApplySymmApply g) s.rat, ?_⟩, ?_⟩
   · intro X hX
     have hZImpl : IsUniformLocal fun o => g (X o) := FamilyOperations.comapGt (FamilyOperations.uniqueApplySymmApply g) X hX
     have h1 := s.isOpenMemTarget _ hZImpl
     have h2 := famIdentity d (fun α => (s.ζ α).toFamImpl) _ hZImpl
     have h3 : (fun o a => g (X o) (d a)) = X := funext fun o => hgd (X o)
     rw [h3] at h2
-    show dist (s.y.Y fun o => g (X o)) ((FamImpl.productSubmodules fun a => (s.ζ (d a)).toFamImpl).Y X) ≤ _
+    show dist (s.y.Y fun o => g (X o)) ((FamImpl.pi fun a => (s.ζ (d a)).toFamImpl).Y X) ≤ _
     rw [← h2, hcard]
     exact h1
   · intro lo U δ hA Q' _ hQ' hQInProof_7 J'
@@ -68,15 +68,15 @@ theorem ofApplyGt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
     let eQImpl : (∀ a, ZMod (Q' a)) ≃ ∀ α, ZMod (Q' (d.symm α)) :=
       (Equiv.piCongrLeft (fun a => ZMod (Q' a)) d.symm).symm
     have h2 := actGt_3 h1 eQImpl
-    have valuationAlgebraMap_5 : CondSuccCondition (FamilyOperations.comapSubmodule eQImpl (FamilyOperations.uniqueApplySymmApply eQImpl) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
-        (FamImpl.productSubmodules fun a => (J' a).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := by
+    have valuationAlgebraMap_5 : CondSuccCondition (FamilyOperations.comap eQImpl (FamilyOperations.uniqueApplySymmApply eQImpl) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        (FamImpl.pi fun a => (J' a).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := by
       intro A hYMembership
       have h4 := famIdentity d.symm (fun a => (J' a).toNeZeroSubmoduleZModDigitsData.toFamImpl) A hYMembership
-      have hpi : (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) = FamImpl.productSubmodules fun α => (J' (d.symm α)).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
+      have hpi : (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) = FamImpl.pi fun α => (J' (d.symm α)).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
         congr 1
         funext α
         exact hJImpl α
-      show dist ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => eQImpl (A o)) _ ≤ 0
+      show dist ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => eQImpl (A o)) _ ≤ 0
       rw [hpi, h4]
       exact le_of_eq (dist_eq_zero.mpr rfl)
     have h3 := actInProof_3 h2 valuationAlgebraMap_5
@@ -228,6 +228,6 @@ theorem oneBound_137 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
   have h4 : ResidueFamilyEstimates.AlgebraMapCondition_2 sc (matrixOfApply_3 h η m fun α : Fin N × Λ => f α.2) s3Impl.y lo (U - 10 * Real.log sc.T)
       (δ + o₁ sc) := h3
   rw [hSBound_4]
-  exact artinLSeriesAct (by linarith) (by linarith) h4
+  exact productApprox_mono (by linarith) (by linarith) h4
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition
+end ArtinLSeries.ProductFamilyEstimates.PermCondition

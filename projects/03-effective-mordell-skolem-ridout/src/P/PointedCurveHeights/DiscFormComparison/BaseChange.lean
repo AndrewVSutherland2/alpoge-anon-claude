@@ -7,7 +7,7 @@ open NumberField Module MeasureTheory Metric
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.DiscFormComparison
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 def OrderEncardCondition {F : Type} [Field F] (g : ℕ) (A : Subalgebra F F⸨X⸩) : Prop :=
   (∀ f ∈ A, f.order ≤ 0) ∧ {k : ℕ | ∀ f ∈ A, f.order ≠ -k}.encard = g

@@ -12,7 +12,7 @@ public import P.RationalPointApproximation.BoxShearEstimates.ExistsIsRatAlgebraM
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -37,4 +37,4 @@ theorem resLeSum (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondition) 
   exact GoodReductionSumAttachTheory.existsIsRatAlgebraMap w ω hS hω hc hδ hδ₁ existsIsUnitFactorial hdetImpl hap hH hp hoff hHn differentiableOnEqExp hFinrankIdentity hy hρ hB
     hΛ
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

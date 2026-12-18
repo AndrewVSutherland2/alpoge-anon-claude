@@ -9,9 +9,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.ToNNRealEqZeroHPosTheory
+namespace ArtinLSeries.ProductFamilyEstimates.ToNNRealEqZeroHPosTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl ArtinLSeries.IndicatorProfiles
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates ArtinLSeries.IndicatorProfiles
 
 variable {h η β : ℝ} {r : ℕ} {k₀ : ℤ}
 
@@ -168,9 +168,9 @@ private theorem maxBound_91 {a R t μ : ℝ} (X : ℝ≥0) (hμ : 0 < μ) :
   simp only [mul_zero, zero_add, zero_div, zero_mul]
   exact X.2
 
-theorem matrixLeToNNReal_2 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) (l : Fin (artinLSeriesCutOutInWeight β r + 1)) (j : ℕ) {μ : ℝ}
+theorem matrixLeToNNReal_2 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) (l : Fin (stepCount β r + 1)) (j : ℕ) {μ : ℝ}
     (hμ : μ ∈ artinLSeries_5 (artinLSeriesCutOutInWeight_3 h)) :
-    indicatorMatrixZMod (artinLSeriesCutOutInWeight β r) (artinLSeriesCutOutInWeight_3 h) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
+    indicatorMatrixZMod (stepCount β r) (artinLSeriesCutOutInWeight_3 h) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
             ((countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η) l j μ ≤ (Real.toNNReal (3 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η j μ +
             (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * η)) μ else 0)) := by
   have hh := hN.h_pos
@@ -182,15 +182,15 @@ theorem matrixLeToNNReal_2 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i 
   have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
   have hμ0 : 0 < μ := lt_of_lt_of_le (by positivity) hABound_4
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
-  have hR : (0 : ℝ) < artinLSeriesCutOutInWeight β r := by
+  have hR : (0 : ℝ) < stepCount β r := by
     have relIndexInProof_2 : (0 : ℝ) < 60 * (r : ℝ) / β := div_pos (by linarith) hβ
     exact Nat.cast_pos.mpr (Nat.ceil_pos.mpr relIndexInProof_2)
-  have hρ : (artinLSeriesCutOutInWeight β r : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; push_cast; linarith
-  have logInProof_159 : ((l : ℕ) : ℝ) ≤ artinLSeriesCutOutInWeight β r := by exact_mod_cast Nat.lt_succ_iff.mp l.2
-  have hMulBound_33 : 60 * (r : ℝ) ≤ β * artinLSeriesCutOutInWeight β r := by
+  have hρ : (stepCount β r : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; push_cast; linarith
+  have logInProof_159 : ((l : ℕ) : ℝ) ≤ stepCount β r := by exact_mod_cast Nat.lt_succ_iff.mp l.2
+  have hMulBound_33 : 60 * (r : ℝ) ≤ β * stepCount β r := by
     have := Nat.le_ceil (60 * (r : ℝ) / β)
     rw [div_le_iff₀ hβ] at this
-    unfold artinLSeriesCutOutInWeight; linarith
+    unfold stepCount; linarith
   have hOneBound_22 : η ≤ 1 := by linarith
   obtain ⟨t1, t2⟩ := expStrictBound_5 hh hη hμ0
   simp only [indicatorMatrixZMod, Set.indicator_of_mem hμ, MatrixInProof.of_applyInProof, hμ0, ↓reduceIte, toFunInvFun_3, ProjectiveLineCones.matrixZMod]
@@ -246,4 +246,4 @@ theorem matrixLeToNNReal_2 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i 
     · simp only [hW, ↓reduceIte]
       exact maxBound_91 _ hμ0
 
-end ArtinLSeries.CutOutInWeightImpl.ToNNRealEqZeroHPosTheory
+end ArtinLSeries.ProductFamilyEstimates.ToNNRealEqZeroHPosTheory

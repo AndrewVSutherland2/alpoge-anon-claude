@@ -220,14 +220,14 @@ theorem idealInProof_2 (fractionRingAlgebraMap : SiegelModularVarieties.Submodul
   refine ⟨C + 8 * e * 2, fun D l r τ B n1 s1 k1Impl h => ?_⟩
   obtain ⟨m, V, R, z, m1⟩ := cardIdentityEqZero h
   refine ⟨m, V, R, z, fun Z => ?_⟩
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   have SubalgebraAddBoundMatrixIdentityData : (0 : ℝ) ≤ Z := Z.cast_nonneg
   have q0 : (0 : ℝ) < q := by exact_mod_cast h.inv.2.2.2.2
   obtain ⟨x, hx⟩ : ∃ x : ℝ, x = B + Z + 2 := ⟨_, rfl⟩
   have t : 2 ≤ x := by linarith
   have x1 : ∀ k, 0 < k → x ≤ x ^ k := fun k mvPolynomialInProof => le_self_pow₀ (by linarith) mvPolynomialInProof.ne'
   have prodEqMul : (m : ℝ) ≤ x ^ e := (Nat.cast_le.2 m1).trans (by
-    rw [Nat.cast_pow]; exact (pow_le_pow_left₀ constantZeroImpl (by linarith) _).trans (idealBound t (by omega)))
+    rw [Nat.cast_pow]; exact (pow_le_pow_left₀ argumentInProof_141 (by linarith) _).trans (idealBound t (by omega)))
   have q1Impl : (B : ℝ) + q ≤ x ^ e := (add_le_add (le_trans (by linarith) (x1 _ (Nat.succ_pos ⌈q⌉₊))) (le_trans
     (by exact_mod_cast Nat.le_ceil q) ((powBoundInProof_239 t _).trans (idealBound t (Nat.le_succ _))))).trans ((subInProof_7 t _).trans (idealBound t e3Impl))
   have l1 : x ^ e ≤ x ^ (C + 8 * e * 2) := idealBound t (by omega)

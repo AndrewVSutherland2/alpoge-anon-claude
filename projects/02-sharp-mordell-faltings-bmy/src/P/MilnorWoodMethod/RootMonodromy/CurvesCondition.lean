@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.RootMonodromy.Curves
+import P.MilnorWoodMethod.RootMonodromy.RootMonodromyInputs
 
 open Set Arithmetic.MilnorWood.Order Arithmetic.MilnorWood.TranspositionSystems Arithmetic.MilnorWood.RootMonodromy
 
@@ -7,10 +7,10 @@ namespace Arithmetic.MilnorWood.MarkedCurves.InjectiveElimCondition
 variable {k d n : ℕ}
 
 private lemma notClosedUniv (hW : ForAllDataGenCondition) (hF : IsDiagCardCondition) (Q : SchemeBranchSmoothCurveIntegralData k (d + 2)) (u : ValuationCondition k (d + 2))
-    (v : Fin k) : ¬ClosedImpl (Q.ε u) .univ v := by
+    (v : Fin k) : ¬HasTrivialCocyclePower (Q.ε u) .univ v := by
   intro hvImpl
   have hEdgesIdentity : IsDiagUnivCondition (Q.ε u) := (Q.edges u).1
-  have hallImpl : ∀ w, ClosedImpl (Q.ε u) .univ w := by
+  have hallImpl : ∀ w, HasTrivialCocyclePower (Q.ε u) .univ w := by
     intro w
     obtain ⟨m, hm⟩ := hEdgesIdentity.2 v w
     obtain ⟨n, hn, hn1⟩ := hvImpl
@@ -29,7 +29,7 @@ private lemma notClosedUniv (hW : ForAllDataGenCondition) (hF : IsDiagCardCondit
     have : Nonempty (Quot fun v w => subalgebraMatrixInl (Q.ε u) v (cardLeAdd (Finset.univ : Finset (Fin (d + 2)))) = w) :=
       ⟨Quot.mk _ ⟨0, Q.pos⟩⟩
     exact Nat.card_pos
-  have hk := Q.genusImpl
+  have hk := Q.sheets_le_branch_points
   simp only [Finset.card_univ, Fintype.card_fin] at h
   omega
 
@@ -59,7 +59,7 @@ theorem curvesCondition_16 : CurvesCondition_3 := by
     congr 1
     ext i
     simp
-  have hNeInProof : ∀ v, ¬ClosedImpl (Q.ε u.aevalEqAlgebraMap) .univ v :=
+  have hNeInProof : ∀ v, ¬HasTrivialCocyclePower (Q.ε u.aevalEqAlgebraMap) .univ v :=
     notClosedUniv fieldEqCorollaries.orderFilter.cardEqPos fieldEqCorollaries.orderFilter.arithmeticCondition_12 Q.toSchemeBranchSmoothCurveIntegralData u.aevalEqAlgebraMap
   refine ⟨fun v w => ?_, fun v => ⟨hNeInProof v, ?_⟩, fun a b h v hadm => ?_⟩
   · obtain ⟨m, hm⟩ := hEdgesIdentity.2 v w

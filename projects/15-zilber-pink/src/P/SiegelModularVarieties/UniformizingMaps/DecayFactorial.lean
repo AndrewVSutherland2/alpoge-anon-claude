@@ -54,9 +54,9 @@ theorem memSym : MatrixIsPreconnectedCondition_3 := by
   have hu : u ∈ HsInProof := h0
   have b1Impl : u.im ≤ Real.exp (K * u.im) := by nlinarith [Real.add_one_le_exp (K * u.im)]
   have b0Impl := Real.exp_pos (K * u.im)
-  have b2Impl : zilberPinkHeightsIdentity u ≤ 5 * Real.exp (K * u.im) := by
+  have b2Impl : halfPlaneWeight u ≤ 5 * Real.exp (K * u.im) := by
     refine le_trans ?_ (mul_le_mul_of_nonneg_left b1Impl (by norm_num))
-    rw [zilberPinkHeightsIdentity, div_le_iff₀ h0, Complex.sq_norm, normSq_apply]
+    rw [halfPlaneWeight, div_le_iff₀ h0, Complex.sq_norm, normSq_apply]
     simp only [add_re, I_re, add_zero, add_im, I_im]
     nlinarith [abs_le.1 hx]
   have b3Impl : ‖u + I‖ ≤ 3 * Real.exp (K * u.im) := by
@@ -64,7 +64,7 @@ theorem memSym : MatrixIsPreconnectedCondition_3 := by
     have := norm_le_abs_re_add_abs_im u
     rw [norm_I, abs_of_pos h0] at *
     linarith
-  have b4Impl : ∀ c : ℝ, c * zilberPinkHeightsIdentity u ≤ |c| * 5 * Real.exp (K * u.im) := fun c => by
+  have b4Impl : ∀ c : ℝ, c * halfPlaneWeight u ≤ |c| * 5 * Real.exp (K * u.im) := fun c => by
     rw [mul_assoc]; exact mul_le_mul (le_abs_self c) b2Impl (valueNonneg_23 hu) (abs_nonneg c)
   refine ⟨⟨fun p => ((hC'' u hu).1 p).trans ((b4Impl _).trans (mul_le_mul_of_nonneg_right k5 b0Impl.le)),
     mulBoundInProof_455 (hs u hu).2 (fun i j => ((hC'' u hu).2 (.inr i) (.inl j)).trans (b4Impl _)) ?_ (by positivity)⟩,

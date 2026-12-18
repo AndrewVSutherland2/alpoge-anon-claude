@@ -8,20 +8,20 @@ namespace Arithmetic.AllDegreesForm.GaussianGeometryMethod
 
 def HeightTransferCondition_16 : Prop := NumberFieldPrimesCondition → NumberFieldCondition_3
 def HeightTransferCondition_22 : Prop := NumberFieldExpCondition_2
-def HeightTransferCondition : Prop := NumberFieldCondition_3 → HeightTransferImpl
+def HeightTransferCondition : Prop := NumberFieldCondition_3 → ReductionTransfer
 def HeightTransferCondition_23 : Prop := ArithmeticAllDegreesFormCondition_12
 def HeightTransferCondition_8 : Prop := TypCondition_2
 def HeightTransferCondition_11 : Prop := SubmoduleDecCondition
 def HeightTransferCondition_14 : Prop := SubmoduleFamCondition
 def HeightTransferCondition_15 : Prop := SubmoduleElimCondition
-def HeightTransferCondition_26 : Prop := NumberFieldCondition_3 → HeightTransferImpl → TypCondition_2 → SubmoduleFamCondition_2
-def HeightTransferCondition_9 : Prop := NumberFieldCondition_3 → HeightTransferImpl → TypCondition_2 → SubmoduleDecCondition → SubmoduleCardCondition_7
+def HeightTransferCondition_26 : Prop := NumberFieldCondition_3 → ReductionTransfer → TypCondition_2 → SubmoduleFamCondition_2
+def HeightTransferCondition_9 : Prop := NumberFieldCondition_3 → ReductionTransfer → TypCondition_2 → SubmoduleDecCondition → SubmoduleCardCondition_7
 def HeightTransferCondition_12 : Prop := NumberFieldCondition_3 → NumberFieldExpCondition_2 → PminInjectiveCondition
 def HeightTransferCondition_13 : Prop := NumberFieldCondition_3 → TypCondition_2 → PminInjectiveCondition → SubmoduleTopCondition
-def HeightTransferCondition_10 : Prop := NumberFieldCondition_3 → HeightTransferImpl → TypCondition_2 → SubmoduleLocCondition_2
+def HeightTransferCondition_10 : Prop := NumberFieldCondition_3 → ReductionTransfer → TypCondition_2 → SubmoduleLocCondition_2
 def HeightTransferCondition_19 : Prop := SubmoduleLocCondition_4
-def HeightTransferCondition_27 : Prop := NumberFieldCondition_3 → HeightTransferImpl → SubmoduleLocCondition_4 → SubgroupEquivCardCondition
-def HeightTransferCondition_20 : Prop := HeightTransferImpl → SubgroupEquivCardCondition → SubgroupEquivCondition
+def HeightTransferCondition_27 : Prop := NumberFieldCondition_3 → ReductionTransfer → SubmoduleLocCondition_4 → SubgroupEquivCardCondition
+def HeightTransferCondition_20 : Prop := ReductionTransfer → SubgroupEquivCardCondition → SubgroupEquivCondition
 def HeightTransferCondition_18 : Prop := PlaceMatrixCondition
 def HeightTransferCondition_17 : Prop := TypCondition_2 → SubmoduleDecCondition → SubmoduleCondition_15
 def TypConditionCardConditionCondition_2 : Prop := MetricSpaceDistCondition
@@ -214,7 +214,7 @@ theorem oneBoundBoundedDegree : HeightTransferCondition := by
     calc S.c₀ * S.ratFuncSubmodule * Real.log (2 * S.ratFuncSubmodule) ≤ S.c₀ * S.ratFuncSubmodule * (2 * S.ratFuncSubmodule) := by gcongr
       _ = S.lamBinEntropy := by rw [SubReadSurjReadData.lamBinEntropy]; ring
   have hLeTransIdentity_16 : 0 ≤ S.lamBinEntropy := by rw [SubReadSurjReadData.lamBinEntropy]; positivity
-  have hX : PrimePadicValNatCondition (fun ℓ => A.B.scalarColumnImage ℓ y y') (2 * S.TrdegOverCondition + S.lamBinEntropy) := arithmeticAllDegreesForm_51 hcol (by linarith)
+  have hX : PrimePadicValNatCondition (fun ℓ => A.B.localBoxSumDefect ℓ y y') (2 * S.TrdegOverCondition + S.lamBinEntropy) := arithmeticAllDegreesForm_51 hcol (by linarith)
   have hempty := hcol.2 ∅
   rw [Finset.sum_empty] at hempty
   refine ⟨by linarith, div_nonneg (by linarith) hη.le, ?_⟩

@@ -14,37 +14,37 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-def eighthPowerGapRatio {α : Type} [Fintype α] (p : α → Prop) : ℕ := #{x | p x}
-lemma depIdentity_3 {α : Type} [Fintype α] (p : α → Prop) [DecidablePred p] : eighthPowerGapRatio p = #{x | p x} := by
-  unfold eighthPowerGapRatio; congr
-lemma sumIdentity_17 {α : Type} [Fintype α] (p : α → Prop) [DecidablePred p] : eighthPowerGapRatio p = ∑ x, if p x then 1 else 0 := by
+def subgroupEquivEval {α : Type} [Fintype α] (p : α → Prop) : ℕ := #{x | p x}
+lemma depIdentity_3 {α : Type} [Fintype α] (p : α → Prop) [DecidablePred p] : subgroupEquivEval p = #{x | p x} := by
+  unfold subgroupEquivEval; congr
+lemma sumIdentity_17 {α : Type} [Fintype α] (p : α → Prop) [DecidablePred p] : subgroupEquivEval p = ∑ x, if p x then 1 else 0 := by
   rw [depIdentity_3, card_filter]
-lemma cardIdentity_73 {α : Type} [Fintype α] (p : α → Prop) [Fintype {x // p x}] : eighthPowerGapRatio p = card {x // p x} :=
+lemma cardIdentity_73 {α : Type} [Fintype α] (p : α → Prop) [Fintype {x // p x}] : subgroupEquivEval p = card {x // p x} :=
   (Fintype.card_of_subtype _ (by simp)).symm
 lemma depLePow {α β : Type} [Fintype α] [Fintype β] {p : α → Prop} {q : β → Prop} (f : β → α)
-    (h : ∀ a, p a → ∃ b, q b ∧ f b = a) : eighthPowerGapRatio p ≤ eighthPowerGapRatio q :=
+    (h : ∀ a, p a → ∃ b, q b ∧ f b = a) : subgroupEquivEval p ≤ subgroupEquivEval q :=
   card_le_card_of_surjOn f fun a ha => by simpa using h a (by simpa using ha)
-@[simp] lemma cardIdentity_67 {α : Type} [Fintype α] : eighthPowerGapRatio (fun _ : α => True) = card α := by simp [eighthPowerGapRatio]
-@[simp] lemma valueEqZero_410 {α : Type} [Fintype α] : eighthPowerGapRatio (fun _ : α => False) = 0 := by simp [eighthPowerGapRatio]
+@[simp] lemma cardIdentity_67 {α : Type} [Fintype α] : subgroupEquivEval (fun _ : α => True) = card α := by simp [subgroupEquivEval]
+@[simp] lemma valueEqZero_410 {α : Type} [Fintype α] : subgroupEquivEval (fun _ : α => False) = 0 := by simp [subgroupEquivEval]
 lemma inlEqInr_4 {α β : Type} (x : α ⊕ β) : (∃ a, x = .inl a) ∨ ∃ b, x = .inr b := by cases x <;> simp
 
 structure ZeroRelativeInequalityAtSubmodule where
   W : Type
   [i1Impl : Fintype W] [i2Impl : Zero W]
-  RelativeInequalityAt : ∀ Λ : Type, ((Λ → W) → submoduleInProof_3) → Prop
-  supportEqAlgebraMap : ∀ {Λ Λ' f}, RelativeInequalityAt Λ f → ∀ r : Λ → Option Λ', RelativeInequalityAt Λ' fun a => f fun i => (r i).elim 0 a
-  eq : ∀ {Λ} (i j : Λ), RelativeInequalityAt Λ fun a => adjoinEqTop (a i = a j)
-  coeffEqSupport : ∀ {Λ} (c : submoduleInProof_3), c = 0 ∨ c = 1 → RelativeInequalityAt Λ fun _ => c
+  Mem : ∀ Λ : Type, ((Λ → W) → submoduleInProof_3) → Prop
+  supportEqAlgebraMap : ∀ {Λ Λ' f}, Mem Λ f → ∀ r : Λ → Option Λ', Mem Λ' fun a => f fun i => (r i).elim 0 a
+  eq : ∀ {Λ} (i j : Λ), Mem Λ fun a => adjoinEqTop (a i = a j)
+  coeffEqSupport : ∀ {Λ} (c : submoduleInProof_3), c = 0 ∨ c = 1 → Mem Λ fun _ => c
 attribute [instance] ZeroRelativeInequalityAtSubmodule.i1Impl ZeroRelativeInequalityAtSubmodule.i2Impl
 variable {𝓦 : ZeroRelativeInequalityAtSubmodule} {Λ Λ' ι V P J : Type} [Fintype V] {N N' : ℕ} {en : P → Bool → V} {n n' : P → ℕ}
   {g g' : (V → Λ → 𝓦.W) → submoduleInProof_3}
-lemma ZeroRelativeInequalityAtSubmodule.comp {f} (h : 𝓦.RelativeInequalityAt Λ f) (r : Λ → Λ') : 𝓦.RelativeInequalityAt Λ' fun a => f fun i => a (r i) :=
+lemma ZeroRelativeInequalityAtSubmodule.comp {f} (h : 𝓦.Mem Λ f) (r : Λ → Λ') : 𝓦.Mem Λ' fun a => f fun i => a (r i) :=
   𝓦.supportEqAlgebraMap h fun i => some (r i)
 
 def evalEqZero_2 (en : P → Bool → V) (k : P ⊕ V) (v : V) : Prop := k.elim (fun p => ∃ b, en p b = v) (· = v)
 def subsemiringMvPolynomial (N : ℕ) (en : P → Bool → V) (n : P → ℕ) (g : (V → Λ → 𝓦.W) → submoduleInProof_3) : Prop :=
   ∃ (Θ C : Type) (_ : Fintype Θ) (_ : Fintype C) (k : Θ → P ⊕ V) (h : C → V) (A : C → (Λ ⊕ Θ → 𝓦.W) → submoduleInProof_3),
-    card Θ + card C ≤ N ∧ (∀ p, eighthPowerGapRatio (k · = .inl p) ≤ n p) ∧ (∀ c, 𝓦.RelativeInequalityAt _ (A c)) ∧
+    card Θ + card C ≤ N ∧ (∀ p, subgroupEquivEval (k · = .inl p) ≤ n p) ∧ (∀ c, 𝓦.Mem _ (A c)) ∧
     (∀ c x θ θ', (∀ t, evalEqZero_2 en (k t) (h c) → θ t = θ' t) → A c (Sum.elim x θ) = A c (Sum.elim x θ')) ∧
     ∀ x, g x = ∑ θ : Θ → 𝓦.W, ∏ c, A c (Sum.elim (x (h c)) θ)
 
@@ -69,9 +69,9 @@ lemma subsemiringMvPolynomial.mul (h : subsemiringMvPolynomial N en n g) (h' : s
     subsemiringMvPolynomial (N + N') en (fun p => n p + n' p) fun x => g x * g' x := by
   simpa using subsemiringMvPolynomial.inlMemInr (ι := Bool) (g := fun b => cond b g g') (n := fun b => cond b n n')
     (N := fun b => cond b N N') (by rintro (_ | _); exacts [h', h])
-lemma subsemiringMvPolynomial.detLog (v : V) {f : (Λ → 𝓦.W) → submoduleInProof_3} (h : 𝓦.RelativeInequalityAt _ f) : subsemiringMvPolynomial 1 en n fun x => f (x v) :=
+lemma subsemiringMvPolynomial.detLog (v : V) {f : (Λ → 𝓦.W) → submoduleInProof_3} (h : 𝓦.Mem _ f) : subsemiringMvPolynomial 1 en n fun x => f (x v) :=
   ⟨Empty, Unit, inferInstance, inferInstance, Empty.elim, fun _ => v, fun _ w => f fun i => w (.inl i),
-    by simp, by simp [eighthPowerGapRatio], fun _ => ZeroRelativeInequalityAtSubmodule.comp h _, fun _ _ _ _ _ => rfl, fun x => by simp⟩
+    by simp, by simp [subgroupEquivEval], fun _ => ZeroRelativeInequalityAtSubmodule.comp h _, fun _ _ _ _ _ => rfl, fun x => by simp⟩
 lemma subsemiringMvPolynomial.hideImpl [Fintype Λ'] {g : (V → Λ ⊕ Λ' → 𝓦.W) → submoduleInProof_3} (h : subsemiringMvPolynomial N en n g) (hm : Λ' → V) :
     subsemiringMvPolynomial (card Λ' + N) en n fun x => ∑ y : Λ' → 𝓦.W, g fun v => Sum.elim (x v) fun l => if hm l = v then y l else 0 := by
   obtain ⟨Θ, C, _, _, k, h, A, h1, h2, h3, h4, h5⟩ := h
@@ -120,7 +120,7 @@ lemma Wf.trans (h : Wf 𝓦 N en n a b) (h' : Wf 𝓦 N' en n' b c) :
     exact (sumIdentity_19 (fun y h j => (h.1 j).trans (h.2 j)) fun h =>
       ⟨_, ⟨h, fun _ => rfl⟩, fun y h => funext h.2⟩).symm
 lemma Wf.cardGt_3 (k : J → Option P) (hk : ∀ j, (k j).elim (a j = b j) fun p => ∃ o o', en p o = a j ∧ en p o' = b j) :
-    Wf 𝓦 (3 * card J) en (fun p => eighthPowerGapRatio (k · = some p)) a b := fun Λ cl hContinuousEqContinuousOfFinite => by
+    Wf 𝓦 (3 * card J) en (fun p => subgroupEquivEval (k · = some p)) a b := fun Λ cl hContinuousEqContinuousOfFinite => by
   refine ⟨J, J × Bool, _, inferInstance, fun j => (k j).elim (.inr (a j)) .inl, fun c => cond c.2 a b c.1,
     fun c w => adjoinEqTop (w (.inl (cond c.2 cl hContinuousEqContinuousOfFinite c.1)) = w (.inr c.1)), by simp; omega, fun p => le_of_eq ?_,
     fun c => 𝓦.eq .., fun c x θ θ' H => ?_, fun x => ?_⟩
@@ -136,7 +136,7 @@ lemma Wf.cardGt_3 (k : J → Option P) (hk : ∀ j, (k j).elim (a j = b j) fun p
 
 def RelativeInequalityAtElimCondition {U C : Type} [Fintype U] [Fintype C] {z : ℕ} (N : ℕ) (en : P → Bool → V) (n : P → ℕ)
     (g : (V → Λ → 𝓦.W) → submoduleInProof_3) (cl : P × Fin z → U) (lv : V → U → Prop) (op : V → C → (Λ ⊕ U → 𝓦.W) → submoduleInProof_3) : Prop :=
-  (∀ v c, 𝓦.RelativeInequalityAt _ (op v c)) ∧ ∑ v, (eighthPowerGapRatio (lv v) + eighthPowerGapRatio (op v · ≠ 1)) ≤ N ∧
+  (∀ v c, 𝓦.Mem _ (op v c)) ∧ ∑ v, (subgroupEquivEval (lv v) + subgroupEquivEval (op v · ≠ 1)) ≤ N ∧
     ∀ x, g x = ∑ y : V → U → 𝓦.W, (∏ v, adjoinEqTop (∀ u, ¬ lv v u → y v u = 0) *
       ∏ c, op v c (Sum.elim (x v) (y v))) * adjoinEqTop (submoduleCompletion en n fun v s => y v (cl s))
 

@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.ArithmeticCondition
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 
 def GenusTranscendentalCondition : Prop := ∀ (L : Type) [Field L] [Algebra ℂ L] (u : Fin 4 → L), IsCurveFunctionField ℂ L → functionFieldGenus ℂ L ≤ 1 →
   ∑ i, u i = 0 → (∀ i, u i ≠ 0) → (∀ i j, i ≠ j → u i + u j ≠ 0) → (∃ i j, Transcendental ℂ (u i / u j)) →

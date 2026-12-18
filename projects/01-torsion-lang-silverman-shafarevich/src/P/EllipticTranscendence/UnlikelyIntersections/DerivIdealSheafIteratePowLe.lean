@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.UnlikelyIntersections.ContainsSpecialLinear
+import P.EllipticTranscendence.UnlikelyIntersections.IsLarge
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -24,13 +24,13 @@ theorem succPowLePowRightLe (k : ℕ) {x y : ℕ} (h : x ≤ y) : iteratedTower 
   | zero => exact h
   | succ k ih => rw [addEqPow, addEqPow]; exact Nat.pow_le_pow_right (by norm_num) ih
 
-theorem ContainsSpecialLinearImpl.mono {M M' : ℕ} (h : ContainsSpecialLinearImpl M) (h' : M ≤ M') : ContainsSpecialLinearImpl M' := le_trans h h'
+theorem IsLarge.mono {M M' : ℕ} (h : IsLarge M) (h' : M ≤ M') : IsLarge M' := le_trans h h'
 
-theorem ContainsSpecialLinearImpl.mapDomainEqDegree {M : ℕ} (h : ContainsSpecialLinearImpl M) (k : ℕ) : ContainsSpecialLinearImpl (iteratedTower k M) := h.mono (xBound k M)
+theorem IsLarge.mapDomainEqDegree {M : ℕ} (h : IsLarge M) (k : ℕ) : IsLarge (iteratedTower k M) := h.mono (xBound k M)
 
-theorem ContainsSpecialLinearImpl.isNonarchimedeanIff {M : ℕ} (h : ContainsSpecialLinearImpl M) : (65536 : ℝ) ≤ M := by exact_mod_cast (show 65536 ≤ M from h)
+theorem IsLarge.isNonarchimedeanIff {M : ℕ} (h : IsLarge M) : (65536 : ℝ) ≤ M := by exact_mod_cast (show 65536 ≤ M from h)
 
-theorem ContainsSpecialLinearImpl.derivIdealSheafIterate_pow_le {M : ℕ} (h : ContainsSpecialLinearImpl M) {c : ℕ} (hc : c ≤ 1000) : M ^ c ≤ 2 ^ M := by
+theorem IsLarge.derivIdealSheafIterate_pow_le {M : ℕ} (h : IsLarge M) {c : ℕ} (hc : c ≤ 1000) : M ^ c ≤ 2 ^ M := by
   have h' : 65536 ≤ M := h
   obtain ⟨q, hq⟩ : ∃ q, q = M / 1000 := ⟨_, rfl⟩
   have hExp_8 : 65 ≤ q := by omega
@@ -44,10 +44,10 @@ theorem ContainsSpecialLinearImpl.derivIdealSheafIterate_pow_le {M : ℕ} (h : C
     _ = 2 ^ (q * c) := by rw [← pow_mul]
     _ ≤ 2 ^ M := Nat.pow_le_pow_right (by norm_num) (by nlinarith [Nat.div_mul_le_self M 1000])
 
-theorem up {M k c a : ℕ} (h : ContainsSpecialLinearImpl M) (hc : c ≤ 1000) (ha : a ≤ iteratedTower k M ^ c) : a ≤ iteratedTower (k + 1) M :=
+theorem up {M k c a : ℕ} (h : IsLarge M) (hc : c ≤ 1000) (ha : a ≤ iteratedTower k M ^ c) : a ≤ iteratedTower (k + 1) M :=
   le_trans ha (by rw [addEqPow]; exact (h.mapDomainEqDegree k).derivIdealSheafIterate_pow_le hc)
 
-theorem powLeAdd_3 {M k c a b : ℕ} (h : ContainsSpecialLinearImpl M) (hc : c ≤ 999) (ha : a ≤ iteratedTower (k + 1) M)
+theorem powLeAdd_3 {M k c a b : ℕ} (h : IsLarge M) (hc : c ≤ 999) (ha : a ≤ iteratedTower (k + 1) M)
     (hb : b ≤ iteratedTower k M ^ c) : a ^ b ≤ iteratedTower (k + 2) M := by
   rw [addEqPow] at ha
   calc a ^ b ≤ (2 ^ iteratedTower k M) ^ b := Nat.pow_le_pow_left ha b
@@ -59,15 +59,15 @@ theorem powLeAdd_3 {M k c a b : ℕ} (h : ContainsSpecialLinearImpl M) (hc : c �
 theorem minIdentity (M : ℕ) : T 0 M = M := rfl
 theorem addIdentity_647 (a b M : ℕ) : T a (iteratedTower b M) = T (a + b) M := by unfold T; rw [addIdentity_19]
 theorem addEqMax (k M : ℕ) : T (k + 1) M = 2 ^ iteratedTower k M := by unfold T; rw [addEqPow]; push_cast; rfl
-theorem mulLeSubring_3 {M : ℕ} (h : ContainsSpecialLinearImpl M) (k : ℕ) : (65536 : ℝ) ≤ T k M := (h.mapDomainEqDegree k).isNonarchimedeanIff
+theorem mulLeSubring_3 {M : ℕ} (h : IsLarge M) (k : ℕ) : (65536 : ℝ) ≤ T k M := (h.mapDomainEqDegree k).isNonarchimedeanIff
 theorem unfoldContainsSpecialLinearLe_2 {a b : ℕ} (h : a ≤ b) (M : ℕ) : T a M ≤ T b M := by
   unfold T; exact_mod_cast monotoneNatOfLeSuccAddBoundLe h M
 theorem unfoldContainsSpecialLinearLe (k : ℕ) {x y : ℕ} (h : x ≤ y) : T k x ≤ T k y := by
   unfold T; exact_mod_cast succPowLePowRightLe k h
-theorem powLeAdd_38 {M k c : ℕ} (h : ContainsSpecialLinearImpl M) (hc : c ≤ 1000) : T k M ^ c ≤ T (k + 1) M := by
+theorem powLeAdd_38 {M k c : ℕ} (h : IsLarge M) (hc : c ≤ 1000) : T k M ^ c ≤ T (k + 1) M := by
   unfold T; exact_mod_cast up h hc le_rfl
 
-theorem expLeAdd_5 {M k c : ℕ} {x : ℝ} (h : ContainsSpecialLinearImpl M) (hc : c ≤ 999) (hx : x ≤ T k M ^ c) :
+theorem expLeAdd_5 {M k c : ℕ} {x : ℝ} (h : IsLarge M) (hc : c ≤ 999) (hx : x ≤ T k M ^ c) :
     Real.exp x ≤ T (k + 2) M := by
   have h3 : (3 : ℕ) ≤ iteratedTower (k + 1) M := le_trans (by norm_num) (show 65536 ≤ _ from h.mapDomainEqDegree (k + 1))
   have h1 : 3 ^ (iteratedTower k M ^ c) ≤ iteratedTower (k + 2) M := powLeAdd_3 h hc h3 le_rfl

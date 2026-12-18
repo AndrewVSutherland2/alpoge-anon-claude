@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.UltrafilterRec
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ComapSubmodule
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Comap
 import P.Framework.GaussianModelRealization.PlanarTensorFamilies.RecLoc
 import P.Framework.GaussianModelRealization.PlanarTensorFamilies.PropextHl
 

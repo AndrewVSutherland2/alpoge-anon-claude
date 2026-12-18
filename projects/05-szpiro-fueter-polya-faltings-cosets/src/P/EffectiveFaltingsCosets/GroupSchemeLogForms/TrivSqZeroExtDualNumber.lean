@@ -97,12 +97,12 @@ end Thickening
 
 variable {k : Type} [Field k] {r : ℕ} {ι : Type} {ρ : ι → MvPolynomial (Fin (r + 1)) k} (T : MvPolynomialGroupMapIdDualNumberData ρ)
 
-theorem relativeInequalityAtGtInl {o : Fin (r + 1)} {e : Fin (r + 1) → k} (h0 : T.RelativeInequalityAt (0 : T.Pt k) o e) {b : Fin (r + 1)}
+theorem relativeInequalityAtGtInl {o : Fin (r + 1)} {e : Fin (r + 1) → k} (h0 : T.HasChartCoords (0 : T.Pt k) o e) {b : Fin (r + 1)}
     (hb : T.CommGroupTopologicalSpaceOpenData b) :
     ∃ c : Fin (r + 1) → Fin (r + 1) → MvPolynomial (Fin (r + 1)) k,
       ∀ (R : Type) [CommRing R] [Algebra k R] (x y : Fin (r + 1) → R) (P Q : T.Pt (DualNumber R)),
-        T.RelativeInequalityAt P b (fun l => inl (x l) + inr (y l)) → T.RelativeInequalityAt Q b (fun l => inl (x l)) →
-        T.RelativeInequalityAt (P - Q) o fun a => inl (algebraMap k R (e a)) + inr (∑ l, aeval x (c a l) * y l) := by
+        T.HasChartCoords P b (fun l => inl (x l) + inr (y l)) → T.HasChartCoords Q b (fun l => inl (x l)) →
+        T.HasChartCoords (P - Q) o fun a => inl (algebraMap k R (e a)) + inr (∑ l, aeval x (c a l) * y l) := by
   classical
   let J : Ideal (MvPolynomial (Fin (r + 1)) k) := Ideal.span (insert (X b - 1) (Set.range ρ))
   let A := MvPolynomial (Fin (r + 1)) k ⧸ J

@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.LieLattices.ScalarColumnImage
+import P.PureShimuraVarieties.LieLattices.MulVecEqSumSmulColumn
 
 set_option autoImplicit false
 noncomputable section

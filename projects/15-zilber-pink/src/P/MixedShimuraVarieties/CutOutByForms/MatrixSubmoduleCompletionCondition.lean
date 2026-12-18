@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds
 open Matrix PureShimura MixedShimura MixedShimura.SubmoduleFinAttributeCandData
-open PureShimuraBounds (ContainsSpecialLinearImpl A submoduleCompletion SubmoduleCompletionPairIdentityData MatrixCondition_22)
+open PureShimuraBounds (IsLarge A submoduleCompletion SubmoduleCompletionPairIdentityData MatrixCondition_22)
 open SiegelOptimalBounds (MvPolynomialEvalCondition_5)
 open SiegelModularVarieties (IdealIndRenameBindData Pt)
 open SiegelModularVarieties.F (isHomogeneousIdentity)
@@ -23,14 +23,14 @@ def mvPolynomialInProof_6 (c : ℕ → ℕ) : Prop := ∀ δ Z, MvPolynomialEval
 def ModelCondition_15 : Prop := ∀ x ∈ grImpl D.L D.w ℚ 0, (∀ v ∈ grImpl D.L D.w ℚ 1 ∪ grImpl D.L D.w ℚ 2, ad D.L ℚ x *ᵥ v = 0) → x = 0
 end
 def ModelSubmoduleCondition_7 : Prop := ValuationSubringIsTranscendenc fun _ D μ₀ => ∀ Γ (P κ : Type) [Fintype κ] X (Θ : P → κ → ℂ) 𝒯 subMembershipSubalgebra σ b (c c' : ℕ → ℕ), MixedShimura.DimCondition D μ₀ Γ →
-  SiegelModularVarieties.F.ModelInProof X Θ 𝒯 → SiegelModularVarieties.F.ClosedConditionIsLeastCondition X (isHomogeneousIdentity Θ) subMembershipSubalgebra → submoduleInProof_31 D μ₀ Γ X Θ subMembershipSubalgebra σ → ContainsSpecialLinearImpl b → Fintype.card κ ≤ b → Monotone c → (∀ x, x ≤ c x) →
+  SiegelModularVarieties.F.ModelInProof X Θ 𝒯 → SiegelModularVarieties.F.ClosedConditionIsLeastCondition X (isHomogeneousIdentity Θ) subMembershipSubalgebra → submoduleInProof_31 D μ₀ Γ X Θ subMembershipSubalgebra σ → IsLarge b → Fintype.card κ ≤ b → Monotone c → (∀ x, x ≤ c x) →
   MvPolynomialIsHomogeneousCondition_2 D μ₀ Γ X Θ σ c → mvPolynomialInProof_6 D μ₀ Γ X Θ σ c → UnivSubmoduleCondition X Θ subMembershipSubalgebra c' → OptimalBound D.numberFieldEqOne μ₀ Γ fun δ => c (A 1 (c' (c δ) + b))
 def SubmoduleSymCondition_2 : Prop := ValuationSubringCondition_4 fun _ D μ₀ _ r B _ e M _ _ Θ Γ => SiegelModularVarieties.F.ClosedConditionIsLeastCondition (B.X r) (isHomogeneousIdentity Θ) (subMembershipSubalgebra M ⊥) ∧ submoduleInProof_31 D μ₀ Γ (B.X r) Θ (subMembershipSubalgebra M ⊥) e.σ ∧
-  ∀ c, ConstantFamilyImpl e Θ M Γ c → MvPolynomialIsHomogeneousCondition_2 D μ₀ Γ (B.X r) Θ e.σ c ∧ mvPolynomialInProof_6 D μ₀ Γ (B.X r) Θ e.σ c
+  ∀ c, TransfersClosedSets e Θ M Γ c → MvPolynomialIsHomogeneousCondition_2 D μ₀ Γ (B.X r) Θ e.σ c ∧ mvPolynomialInProof_6 D μ₀ Γ (B.X r) Θ e.σ c
 def SubringCondition_26 : Prop := SubringBaseCondition → MinpolyIdentityFinrankCondition → AddSubgroupMatrixCondition → BaseMatrixCondition → ModelSubmoduleCondition_7 → SubmoduleSymCondition_2 → IsAlgClosedIntermediateField → OneCardCondition → MonotoneConstantFamilyCondition → ∀ S, MatrixMonotoneCondition S → SubgroupPtsCondition_2
 def SubringContainsSpecialLinear_8 (F : ℕ → ℕ) (S : EvenAevalIdentityValuationData) : Prop := ∀ g r M R (B : SubmoduleFinAttributeCandData g), MixedSiegelBounds.subringInProof 9 g M → MixedSiegelBounds.repEqTop g r M R → genSubgroupEquiv B R →
   UnivSubmoduleCondition (B.X r) (intermediateFieldIdentity (OptimalSubvarieties.co M) ((S.C B.D).θ M)) (subMembershipSubalgebra M ⊥) fun δ => F (δ + R)
-def ExplicitConstantsFormCondition : Prop := SubringBaseCondition_2 → ModelSubmoduleCondition_7 → SubmoduleSymCondition_2 → IsAlgClosedIntermediateField → OneCardCondition → ∀ F S, SubmoduleCompletionPairIdentityData F → (∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 23 R) → PureShimuraBounds.ExplicitInequalitiesImpl F S →
+def ExplicitConstantsFormCondition : Prop := SubringBaseCondition_2 → ModelSubmoduleCondition_7 → SubmoduleSymCondition_2 → IsAlgClosedIntermediateField → OneCardCondition → ∀ F S, SubmoduleCompletionPairIdentityData F → (∀ R, IsLarge R → F R ≤ ack 23 R) → PureShimuraBounds.ExplicitInequalitiesImpl F S →
   SubmoduleCardCondition_8 F → FactorialCardCarrierCondition F → SubringConstantFamilyCondition F S → SubringContainsSpecialLinear_8 F S → EffectiveBound
 
 section
@@ -51,6 +51,6 @@ def MvPolynomialSubmoduleCondition_6 : Prop := IsAlgClosedIsTranscendenceBasis f
   mvPolynomialInProof_6 D μ₀ Γ (OptimalSubvarieties.detEqUniv (g + g') (r + 0)) (OptimalSubvarieties.co M) (mvPolynomialPolynomial_3 e τ) fun δ => F (δ + R + M)
 def SubmoduleMatrixCondition_16 : Prop := IsAlgClosedIsTranscendenceBasis fun _ D μ₀ g r _ _ e g' τ M R => ∀ Γ, FrameCondition e τ M Γ → submoduleInProof_31 D μ₀ Γ (OptimalSubvarieties.detEqUniv (g + g') (r + 0)) (OptimalSubvarieties.co M) (OptimalSubvarieties.matrixInProof_45.FinModelModelPData M) (mvPolynomialPolynomial_3 e τ) →
   MvPolynomialIsHomogeneousCondition_2 D μ₀ Γ (OptimalSubvarieties.detEqUniv (g + g') (r + 0)) (OptimalSubvarieties.co M) (mvPolynomialPolynomial_3 e τ) fun δ => F (δ + R + M)
-def MatrixSubmoduleCompletionCondition : Prop := ModelSubmoduleCondition_7 → IsAlgClosedIntermediateField → OneCardCondition → PureShimuraBounds.B.CardConditionSubmonoidEndCondition_2 → OptimalSubvarieties.matrixInProof_45.SubringAevalIdentityCondition → ∀ F, submoduleCompletion F → (∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 11 R) →
+def MatrixSubmoduleCompletionCondition : Prop := ModelSubmoduleCondition_7 → IsAlgClosedIntermediateField → OneCardCondition → PureShimuraBounds.B.CardConditionSubmonoidEndCondition_2 → OptimalSubvarieties.matrixInProof_45.SubringAevalIdentityCondition → ∀ F, submoduleCompletion F → (∀ R, IsLarge R → F R ≤ ack 11 R) →
   SubmoduleCardCondition_8 F → SubringCharZeroCondition F → MatrixMorGtCondition F → MvPolynomialSubmoduleCondition_6 F → SubmoduleMatrixCondition_16 F → SubgroupPtsCondition_3
 end MixedShimuraBounds

@@ -8,7 +8,7 @@ public import P.ResidueBoxFamilies.FamilyOperations.FamEqSpan
 public import P.BoxTileEstimates.ModulusFrames.DistLeCard
 public import P.BoxTileEstimates.ModulusFrames.IndepIffRationalPointEq
 public import P.BoxTileEstimates.ModulusFrames.ZModSubmoduleGt
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 
 @[expose] public section
 
@@ -41,8 +41,8 @@ theorem neZeroMemPow (hH : NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ,
       (∀ α ∈ ch, (submoduleInProof_35 α : ℝ) * q' α * (g.β * sc.T) ^ (2 * c) ≤ q α) →
     ∀ (C : MixedSampleSpace → MatrixDimDimData N ch q submoduleInProof_35) (Z : MixedSampleSpace → finrankIdentityLowRange N ch q q'), IsUniformLocal (pairVariables C Z) →
       dist (projFixedByStabilizer Z (pre N ch q q' submoduleInProof_35 y (S ^ 10).toNNReal C Z))
-          ((FamImpl.box (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
-            (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)).Y Z) ≤
+          ((FamImpl.box (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
+            (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)).Y Z) ≤
         (ε + S ^ 10 * sc.T ^ (-(1 / 4 : ℝ))) * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ) := by
   obtain ⟨c₀, hc₀⟩ := PrimeFiveProdAssocTheory.powLeSubmodule_3 hH
   refine ⟨c₀, ?_⟩
@@ -82,8 +82,8 @@ theorem neZeroMemPow (hH : NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ,
     unfold SqrtFrameTheory.pre
     rw [hSubmoduleIdentity_148, logHeightInProof_10]
   have hcan := NeZeroMeanTheory.indepIffRationalPointEq (w := w)
-    (FamImpl.box (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
-      (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)) C Z hAddLeZ_2 ρ
+    (FamImpl.box (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
+      (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)) C Z hAddLeZ_2 ρ
   have hn0Impl : (0 : ℝ) ≤ ((Fintype.card σ * N : ℕ) : ℝ) := Nat.cast_nonneg _
   have hsq : (sc.T ^ (-(1 / 4 : ℝ))) ^ 2 = (Real.sqrt sc.T)⁻¹ := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hT.le, Real.sqrt_eq_rpow, ← Real.rpow_neg hT.le]
@@ -109,15 +109,15 @@ theorem neZeroMemPow (hH : NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ,
       ε * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ) :=
     (ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory.distBound_18 _ _ _).trans distInProof_13
   calc dist (projFixedByStabilizer Z (SqrtFrameTheory.pre N ch q q' submoduleInProof_35 y ρ C Z))
-        ((FamImpl.box (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
-          (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)).Y Z)
+        ((FamImpl.box (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
+          (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)).Y Z)
       = dist (projFixedByStabilizer Z (SqrtFrameTheory.pre N ch q q' submoduleInProof_35 y ρ C Z))
-        (projFixedByStabilizer Z ((FamImpl.box (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
-          (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)).Y Z ⊞₂ ρ • entropyFiltration w.A.toGaussianGeometry C)) := by
+        (projFixedByStabilizer Z ((FamImpl.box (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
+          (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)).Y Z ⊞₂ ρ • entropyFiltration w.A.toGaussianGeometry C)) := by
         rw [hcan]
     _ ≤ dist (SqrtFrameTheory.pre N ch q q' submoduleInProof_35 y ρ C Z)
-        ((FamImpl.box (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
-          (FamImpl.productSubmodules fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)).Y Z ⊞₂ ρ • entropyFiltration w.A.toGaussianGeometry C) :=
+        ((FamImpl.box (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∈ ch} => (ζ' k.1.1 k.2).toFamImpl)
+          (FamImpl.pi fun k : {k : σ × Fin N // k.1 ∉ ch} => (J k.1.1).toFamImpl)).Y Z ⊞₂ ρ • entropyFiltration w.A.toGaussianGeometry C) :=
         ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory.distBound_12 Z _ _
     _ ≤ dist (y.Y (fun o k => submoduleZMod_41 ch X₁ E X' k o) ⊞₂ ρ • w.spanUniv_15 ch X₁ E)
           (w.spanUniv_7 N J (submoduleZMod_41 ch X₁ E X') ⊞₂ ρ • w.spanUniv_15 ch X₁ E) +

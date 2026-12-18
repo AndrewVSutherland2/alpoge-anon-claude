@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.ProjectiveEmbedding
 open Matrix Set PureShimura.mvPolynomialInProof_2
-open SubdomainZilberPink.DiffContDiffOnDifferentiableOnData (closedIffMvPolynomial wSubsetX GeneralPositionImpl)
+open SubdomainZilberPink.DiffContDiffOnDifferentiableOnData (closedIffMvPolynomial wSubsetX CountablyIrreducible)
 open SiegelModularVarieties.F (isHomogeneousIdentity EmptyClosedUnionDimData ClosedConditionIsLeastCondition)
 
 structure padicAlgCl : Prop where
@@ -15,14 +15,14 @@ structure padicAlgCl : Prop where
   k2Impl : SiegelModularVarieties.F.ModelClosedConditionCondition_2
   kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition
   k3 : SiegelModularVarieties.F.subgroupInProof_7
-  p2 : SiegelModularVarieties.F.BinaryPolynomialImpl
+  p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg
   p3Impl : SiegelModularVarieties.F.subIff
   primrecGtPair : SiegelModularVarieties.F.ModelSpecCondition
   mulVecAddMulVecSmul : SiegelModularVarieties.F.AlgebraicNumbersSubgroupCondition
   tr : SiegelModularVarieties.F.FlipClosedCondition
   auImpl : SiegelModularVarieties.F.SubfieldCountableCondition
   a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2
-  lv : F.CanonicalHeightsImpl
+  lv : F.MemCongruenceSubgroupIff
   addBound_3 : F.LieSubmoduleCondition
   dimInProof_3 : F.LieSubmoduleSubmoduleCondition
   dimInProof_2 : F.LieValuationPrimesCondition
@@ -82,7 +82,7 @@ structure subringInProof (D : Dt) (Γ : Subgroup (memPts D.n)) (𝓕 : Set (Matr
   e : Closed D.L D.y₀ Γ = SiegelModularVarieties.F.ClosedImpl D.X 𝓕
   cl : ∀ W, SiegelModularVarieties.F.ClosedImpl D.X 𝓕 W ↔ SiegelModularVarieties.F.ClosedImpl D.X D.castGtDet W ∧ fixedFieldMemIcc Γ W = W
   n : EmptyClosedUnionDimData D.X 𝓕
-  gen : GeneralPositionImpl D.X 𝓕
+  gen : CountablyIrreducible D.X 𝓕
   natDegreeEqQ : ∀ U y, D.SubSubmoduleCondition U y → SiegelModularVarieties.F.Subvariety D.X 𝓕 (fixedFieldMemIcc Γ (D.submoduleSubmodule U y)) ∧ SiegelModularVarieties.F.dim D.X 𝓕 (fixedFieldMemIcc Γ (D.submoduleSubmodule U y)) = D.minpolyIdentity U y
 
 variable {D : Dt} {Γ : Subgroup (memPts D.n)} {𝓕 𝓕' : Set (MatrixMvPolynomialCondition D.n ℝ → ℂ)} {V W S : Set (MatrixMvPolynomialCondition D.n ℝ)} {p : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n}
@@ -90,7 +90,7 @@ theorem subringInProof.congr (h : subringInProof D Γ 𝓕) (c : ∀ W, SiegelMo
   have e : SiegelModularVarieties.F.ClosedImpl D.X 𝓕 = SiegelModularVarieties.F.ClosedImpl D.X 𝓕' := funext fun W => propext ((h.cl W).trans (c W).symm)
   obtain ⟨a, b, d, -, ⟨n1, n2Impl, toNNRealSubmodule, powBoundInProof_3⟩, g, l⟩ := h
   unfold SiegelModularVarieties.F.chains SiegelModularVarieties.F.Subvariety at powBoundInProof_3
-  unfold GeneralPositionImpl SiegelModularVarieties.F.Subvariety at g
+  unfold CountablyIrreducible SiegelModularVarieties.F.Subvariety at g
   unfold SiegelModularVarieties.F.dim SiegelModularVarieties.F.chains SiegelModularVarieties.F.Subvariety at l
   rw [e] at d n1 n2Impl toNNRealSubmodule powBoundInProof_3 g l
   exact ⟨a, b, d, c, ⟨n1, n2Impl, toNNRealSubmodule, powBoundInProof_3⟩, g, l⟩
@@ -112,7 +112,7 @@ theorem maxIdentity (v : padicAlgCl) (ar : DimCondition D.L D.y₀ Γ) : subring
       (v.al D 3 _ θ 𝒯 three_pos dvd_rfl B U y u).2] at b
     rw [topIdentity_2, equivMulRight le] at a
     exact ⟨a, b⟩
-theorem isIntegralDistinct (lv : F.CanonicalHeightsImpl) (f : AddSubgroupEncardCondition D 1 Γ) : DimCondition D.L D.y₀ Γ := by
+theorem isIntegralDistinct (lv : F.MemCongruenceSubgroupIff) (f : AddSubgroupEncardCondition D 1 Γ) : DimCondition D.L D.y₀ Γ := by
   have := f.2
   refine ⟨fun _ g => subgroupEquiv_2 lv (f.1 g), _, finite_range fun a : D.subMembership 1 ⧸ Γ.subgroupOf (D.subMembership 1) => a.out.1, fun γ g => ?_⟩
   obtain ⟨ρ, e⟩ := QuotientGroup.mk_out_eq_mul (Γ.subgroupOf (D.subMembership 1)) ⟨γ, subMembershipMembership lv g⟩

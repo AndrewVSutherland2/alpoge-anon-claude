@@ -330,7 +330,7 @@ open Arithmetic.G (FamElimInrDepNilData matrixInProof_2)
 
 private theorem locGt_3 {σ : Type} [Finite σ] (Z : σ → submoduleInProof_16) (hZImpl : ∀ α, Loc (Z α))
     (f : (σ → ℤ) → ℤ) : Loc fun ω => f fun α => Z α ω :=
-  (ResidueGeometry.Loc.productSubmodules hZImpl).comp f
+  (ResidueGeometry.Loc.pi hZImpl).comp f
 
 private theorem submoduleIdentity_100 {σ τ : Type} (g : subgroupEquiv) (φ : (σ → ℤ) → τ → ℤ) (Z : σ → submoduleInProof_16) :
     submoduleInProof_21 g (eNNRealIdentity φ Z) = eNNRealIdentity φ (submoduleInProof_21 g Z) :=

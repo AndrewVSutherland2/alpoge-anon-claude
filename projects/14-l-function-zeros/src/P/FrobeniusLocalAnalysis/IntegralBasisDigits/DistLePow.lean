@@ -13,7 +13,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
   (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
 
 namespace FoldrConsFoldrTheory
@@ -124,7 +124,7 @@ theorem distLeMul_106 (hc : 1 ≤ c) {m q q' : ℕ} [NeZero q] [NeZero q'] {a : 
     intro _
     show _ ≤ sc.τ / 2
     linarith
-  exact ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubmoduleZModCondition.filterLeDist (w := w) (sc := UltrafilterTendstoAtTopRepData.depth sc m) t1 t2 hIn hcTImpl hVV expIdentityBound
+  exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubmoduleZModCondition.filterLeDist (w := w) (sc := UltrafilterTendstoAtTopRepData.depth sc m) t1 t2 hIn hcTImpl hVV expIdentityBound
 
 theorem pBound_8 (sc : UltrafilterTendstoAtTopRepData) : 20 * sc.e ≤ sc.e * sc.T ^ 2 := by
   have hT := sc.tEqLeSelfPowLe

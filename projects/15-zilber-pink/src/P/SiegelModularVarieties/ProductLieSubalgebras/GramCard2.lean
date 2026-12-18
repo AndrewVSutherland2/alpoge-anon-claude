@@ -2,7 +2,7 @@ import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.SubringAffineHeightCond
 import P.MumfordTateHeights.ThetaFunctions.ContainsSpecialLinearCardCondition
 import P.SiegelModularVarieties.ProductLieSubalgebras.Matrix2
 import P.SiegelModularVarieties.ProductLieSubalgebras.Matrix
-import P.SiegelModularVarieties.ProductLieSubalgebras.RowCoordinates
+import P.SiegelModularVarieties.ProductLieSubalgebras.CurryEquiv
 import P.SiegelModularVarieties.ProductLieSubalgebras.GramCard
 import P.SiegelModularVarieties.AnalyticDiscs.ContainsSpecialLinearValuation
 import P.SiegelModularVarieties.ProductLieSubalgebras.GLin
@@ -398,7 +398,7 @@ open OptimalSubvarieties.ThetaGaloisOrbits.G (matrixInProof_23 submoduleMatrixMe
 open scoped Kronecker
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
-theorem factorialBoundCardProd (l1 : coefficientNormImpl) (e1 : ThetaFunctions.ContainsSpecialLinearCardCondition_28) : ExpLieCondition.SubringLieCondition_4 := by
+theorem factorialBoundCardProd (l1 : ComplexStructureFacts) (e1 : ThetaFunctions.ContainsSpecialLinearCardCondition_28) : ExpLieCondition.SubringLieCondition_4 := by
   intro g r R₀ hF₀
   obtain ⟨c, k₁, e1⟩ := e1 (idealMvPowerSeries_2 g × Fin r) R₀ hF₀.factorialBound (by
     rw [Fintype.card_prod, Fintype.card_sum, Fintype.card_fin, Fintype.card_fin]; exact hF₀.c (by omega) (by omega))
@@ -436,11 +436,11 @@ theorem factorialBoundCardProd (l1 : coefficientNormImpl) (e1 : ThetaFunctions.C
       rintro _ ⟨A, hA, rfl⟩
       exact vMembership_3 ⟨⟨(matrixInProof_23 ℝ A * ·), fun _ _ => Matrix.mul_add _ _ _⟩, fun _ _ => Matrix.mul_smul _ _ _⟩ _
         (fun b hb => (matrixIdentity_79 (K := ℝ) A b).subst (motive := (· ∈ submoduleMatrix_6 ℝ B)) (submoduleMatrixMembership (hB A hA b hb))) y hy)
-  have keep' : ∀ Y ∈ submoduleInProof_2 𝔥, ∀ x ∈ (submoduleMatrix_6 ℝ B).comap (rowCoordinates g r ℝ).toLinearMap,
-      (Y ⊗ₖ (1 : Matrix (Fin r) (Fin r) ℝ)) *ᵥ x ∈ (submoduleMatrix_6 ℝ B).comap (rowCoordinates g r ℝ).toLinearMap := fun Y hY x hx => by
-    show rowCoordinates g r ℝ _ ∈ submoduleMatrix_6 ℝ B
-    rw [rowCoordinatesIdentity]; exact keep Y hY _ hx
-  obtain ⟨P, p1, p2, p3Impl, -, primrecGt⟩ := e1 (J (Fin g) ℤ ⊗ₖ 1) (ofRealIdentity τ ⊗ₖ 1) ((submoduleMatrix_6 ℝ B).comap (rowCoordinates g r ℝ).toLinearMap) X
+  have keep' : ∀ Y ∈ submoduleInProof_2 𝔥, ∀ x ∈ (submoduleMatrix_6 ℝ B).comap (curryEquiv g r ℝ).toLinearMap,
+      (Y ⊗ₖ (1 : Matrix (Fin r) (Fin r) ℝ)) *ᵥ x ∈ (submoduleMatrix_6 ℝ B).comap (curryEquiv g r ℝ).toLinearMap := fun Y hY x hx => by
+    show curryEquiv g r ℝ _ ∈ submoduleMatrix_6 ℝ B
+    rw [curryEquivIdentity]; exact keep Y hY _ hx
+  obtain ⟨P, p1, p2, p3Impl, -, primrecGt⟩ := e1 (J (Fin g) ℤ ⊗ₖ 1) (ofRealIdentity τ ⊗ₖ 1) ((submoduleMatrix_6 ℝ B).comap (curryEquiv g r ℝ).toLinearMap) X
     ⟨by rw [matrixIdentity_839, J_transpose, matrixIdentity_773], isUnit_det_of_left_inverse (B := -(J (Fin g) ℤ ⊗ₖ 1)) (by rw [neg_mul, EEImpl, neg_neg]),
       by rw [matrixEqMul_37, a1, matrixIdentity_773, one_kronecker_one], fun x y => by
         rw [hSubmoduleIdentity, hSubmoduleIdentity, q1Impl, dotProduct_mulVec, ← mulVec_transpose, (isHermitian_iff_isSymm.1 q2Impl.1).eq, dotProduct_comm],
@@ -451,16 +451,16 @@ theorem factorialBoundCardProd (l1 : coefficientNormImpl) (e1 : ThetaFunctions.C
       split_ifs
       · rw [mul_one]; exact hb _ _
       · rw [mul_zero, abs_zero]; linarith)
-    (fun x hx => vMembership_3 (rowCoordinates g r ℝ).symm.toLinearMap _ (fun b hb => by
+    (fun x hx => vMembership_3 (curryEquiv g r ℝ).symm.toLinearMap _ (fun b hb => by
       obtain ⟨F, hF, z, hz⟩ := colIdentityMemValuationSubring.cardIdentityEqSingle fun p : idealMvPowerSeries_2 g × Fin r => b p.1 p.2
-      have e : ThetaFunctions.toSubmoduleInProof z = (F : ℝ) • (rowCoordinates g r ℝ).symm (matrixInProof_23 ℝ b) := funext fun p => by
+      have e : ThetaFunctions.toSubmoduleInProof z = (F : ℝ) • (curryEquiv g r ℝ).symm (matrixInProof_23 ℝ b) := funext fun p => by
         show (z p : ℝ) = F * (b p.1 p.2 : ℝ)
         exact_mod_cast (hz p).symm
       refine (Submodule.smul_mem_iff _ (Nat.cast_ne_zero.2 hF.ne' : (F : ℝ) ≠ 0)).1 (Submodule.subset_span ⟨?_, z, e.symm⟩)
       exact Submodule.smul_mem _ _ (submoduleMatrixMembership (K := ℝ) hb)) _ hx) (keep' _ hLowIff.2.2)
   have cast : ∀ x : OptimalSubvarieties.subringInProof_9 g r ℚ, matrixInProof_23 ℝ (matrixInProof_44 (fun j k => of fun p q => P (p, j) (q, k)) x) =
-      rowCoordinates g r ℝ (ThetaFunctions.matrixInProof_4 P *ᵥ (rowCoordinates g r ℝ).symm (matrixInProof_23 ℝ x)) := fun x => by
-    rw [show x = rowCoordinates g r ℚ ((rowCoordinates g r ℚ).symm x) from rfl, matrixEqRowCoordinates]
+      curryEquiv g r ℝ (ThetaFunctions.matrixInProof_4 P *ᵥ (curryEquiv g r ℝ).symm (matrixInProof_23 ℝ x)) := fun x => by
+    rw [show x = curryEquiv g r ℚ ((curryEquiv g r ℚ).symm x) from rfl, matrixEqCurryEquiv]
     ext p j
     exact RingHom.map_mulVec (Rat.castHom ℝ) P _ (p, j)
   refine ⟨fun j k => of fun p q => P (p, j) (q, k), fun x => aMemU (K := ℝ) (by rw [cast]; exact p1 _),

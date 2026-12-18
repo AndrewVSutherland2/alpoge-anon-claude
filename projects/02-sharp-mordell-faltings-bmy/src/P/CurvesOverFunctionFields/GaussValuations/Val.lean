@@ -38,7 +38,7 @@ open FunctionFieldCurves
 theorem bGt : CardInjectiveSupportMonomialPrimes → FrameDerivationCondition → NodalReduction.IsAlgebraicValuationCondition_2 → NodalReduction.FramePlaceCondition → ModelCondition :=
   valDual valuationInProof_33 taylorIdentityGaussNormEqZeroIff algebraMapInProof_42 fIdentityAlgebraicClosure algebraicClosureMultiset finrankHcoef
     finiteDimensionalSumMax infinitePlaceInProof_13 isAlgClosedCharZero_3 unfoldVAddPlace_2 unfoldFrameCondition succPosHaveI
-    placePlaceCondition hTToFinset constantHInProof charZeroFiniteDimensional rootSharpMordellConjecture_9 algebraMapHtdef
+    placePlaceCondition hTToFinset constantHInProof charZeroFiniteDimensional gaussValuation_le_traceBound algebraMapHtdef
     formHeightCharZero_4 pushNotInProof_28 prodMax factorialMinpoly resHuHcard keyProdCongr
     submoduleInProof_417 unfoldQBound sumCongrMulAssoc injSubmodule formHeightSubmodule matrixMvPolynomial_21
     nNRealCoeNonneg_3

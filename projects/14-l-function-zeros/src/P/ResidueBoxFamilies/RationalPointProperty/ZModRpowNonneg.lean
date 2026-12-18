@@ -71,8 +71,8 @@ theorem famGtCard_4 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : σ → ℕ →
     (ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (a α)) (ζ' : ∀ α, NeZeroFamZModCellData w sc (q' α) (a α)) (hζ : ∀ α, NeZeroSubmoduleZModData (ζ α))
     (hζ' : ∀ α, NeZeroSubmoduleZModData (ζ' α)) (hq : ∀ α, (q' α : ℝ) * sc.T ^ 4 ≤ q α) (hQ : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α)
     (hLogLePow_11 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ)) (_J : ∀ α, w.AtTopMeasureCondition sc (Q α) (a α)) :
-    CondSuccCondition (famZMod_4 θ q' (distDistBound θ id (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)))
-      (FamImpl.box (FamImpl.filterLocal θ) (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl)) (oneInProof sc 3 * √(Fintype.card σ)) :=
+    CondSuccCondition (famZMod_4 θ q' (distDistBound θ id (FamImpl.pi fun α => (ζ α).toFamImpl)))
+      (FamImpl.box (FamImpl.filterLocal θ) (FamImpl.pi fun α => (ζ' α).toFamImpl)) (oneInProof sc 3 * √(Fintype.card σ)) :=
   TsubSelfAddTsubCancelRightTheory.famGtCard_4 hθ₀ hθ hT hσ ζ ζ' hζ hζ' hq hQ hLogLePow_11 _J
 
 end ArtinLSeries.ResidueFamilyEstimates

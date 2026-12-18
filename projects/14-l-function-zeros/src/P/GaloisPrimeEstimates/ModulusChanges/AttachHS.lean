@@ -8,7 +8,7 @@ import P.RationalPointApproximation.PlaceApproximation.IsRatExt
 
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -133,4 +133,4 @@ theorem IsHomogeneousSubalgebraCondition.evalBoundInProof_4 {x x' : w.W.M.F} {R 
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

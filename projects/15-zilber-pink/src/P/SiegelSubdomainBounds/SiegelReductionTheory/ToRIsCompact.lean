@@ -32,7 +32,7 @@ def NumberFieldFinrankCondition_7 : Prop := ∀ (κ : Type) [Fintype κ] [Decida
   ∀ (Q : Matrix κ κ ℝ) (χ : κ → ℝ) (ν : ℝ) (𝒜 : Set (Matrix κ κ ℤ)), submoduleInProof_3 c Q χ → 0 < ν →
     (∀ A ∈ 𝒜, ((matrixInProof_33 A)ᵀ * Q * matrixInProof_33 A * Q⁻¹).trace ≤ ν) →
     ∀ A ∈ 𝒜, Q⁻¹ * (matrixInProof_33 A)ᵀ * Q ∈ Submodule.span ℝ (matrixInProof_33 '' 𝒜) → ∀ i j, |(A i j : ℝ)| ≤ C * ν
-def CoefficientNormMatrixCondition : Prop := coefficientNormImpl → SubmoduleFinrankCondition → LieSubmoduleCondition → matrixInProof_59 → NumberFieldIndepConditionCondition → mvPolynomialInProof_18 → NumberFieldFinrankCondition_7 → LieDerivationCondition
+def CoefficientNormMatrixCondition : Prop := ComplexStructureFacts → SubmoduleFinrankCondition → LieSubmoduleCondition → matrixInProof_59 → NumberFieldIndepConditionCondition → mvPolynomialInProof_18 → NumberFieldFinrankCondition_7 → LieDerivationCondition
 def CharZeroSubmoduleCondition : Prop := ∀ g (c : ℝ), 0 < c → {γ : submoduleAddSubmonoid g | ∃ τ, MatrixIsSymmHermiteHermiteData c τ ∧ MatrixIsSymmHermiteHermiteData c (arithmeticActionImpl γ.1 τ)}.Finite
 def SubmoduleCondition_9 : Prop := ∀ g, (∀ B : Matrix (Fin g) (Fin g) ℤ, B.IsSymm → ∃ γ : submoduleAddSubmonoid g, ∀ τ,
     arithmeticActionImpl γ.1 τ = τ + B.map (Int.cast : ℤ → ℂ) ∧ den γ.1 τ = 1) ∧

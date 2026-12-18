@@ -70,14 +70,14 @@ theorem factorialMulPos_2 : PrimeMatrixCondition_18 := fun charPIsLocalRing_2 mv
     simp only [valuationLtOne_3, pow_succ'] at this
     exact this
   choose! B hB eB using ex
-  have constantZeroImpl : ∀ a ∈ rtImpl δ, B a ≠ 0 := fun a m z => pow_ne_zero _ (a0 a m) (by rw [← eB a m, z, zero_pow e0.ne'])
+  have argumentInProof_141 : ∀ a ∈ rtImpl δ, B a ≠ 0 := fun a m z => pow_ne_zero _ (a0 a m) (by rw [← eB a m, z, zero_pow e0.ne'])
   obtain ⟨P, hP⟩ := mvPolynomialEqEval_4 (minpoly ℚ δ) (fun a => B a ^ w) fun σ a m => (map_pow _ _ _).trans
-    (hw L fr _ (st σ _ (hB a m)) _ (hB _ (onePointSubfield_5 σ m)) e e0 (constantZeroImpl _ (onePointSubfield_5 σ m)) (by rw [← map_pow, eB a m, eB _ (onePointSubfield_5 σ m), map_pow]))
-  refine ⟨P, ?_, fun a m => ⟨hP a m ▸ pow_ne_zero _ (constantZeroImpl a m), fun b m' m'' => ?_⟩⟩
+    (hw L fr _ (st σ _ (hB a m)) _ (hB _ (onePointSubfield_5 σ m)) e e0 (argumentInProof_141 _ (onePointSubfield_5 σ m)) (by rw [← map_pow, eB a m, eB _ (onePointSubfield_5 σ m), map_pow]))
+  refine ⟨P, ?_, fun a m => ⟨hP a m ▸ pow_ne_zero _ (argumentInProof_141 a m), fun b m' m'' => ?_⟩⟩
   · have := minpoly.dvd_iff.1 ((map_dvd_map' (algebraMap ℚ ℂ)).1 (polynomialDvdP s (P := (P ^ e - X ^ (n.factorial * w)).map _) fun a m => by
       rw [eval_map_algebraMap, map_sub, map_pow, map_pow, aeval_X, hP a m, pow_right_comm, eB a m, pow_mul, sub_self]))
     rwa [map_sub, map_pow, map_pow, aeval_X, sub_eq_zero] at this
   · rw [hP a m, hP b m', hP _ m'', ← mul_pow]
-    exact hw L fr _ (hB _ m'') _ (mul_mem (hB a m) (hB b m')) e e0 (mul_ne_zero (constantZeroImpl a m) (constantZeroImpl b m'))
+    exact hw L fr _ (hB _ m'') _ (mul_mem (hB a m) (hB b m')) e e0 (mul_ne_zero (argumentInProof_141 a m) (argumentInProof_141 b m'))
       (by rw [mul_pow, eB a m, eB b m', eB _ m'', mul_pow])
 end PureShimura.SpecialPointFrobenius.SubgroupMatRangeMatData

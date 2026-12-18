@@ -41,7 +41,7 @@ def InjectiveSupportMonomialCondition : Prop := ∀ (F K : Type) [Field F] [Perf
 def NumberFieldSmoothCurveCondition_46 (g r : ℕ) (ε B : ℝ) : Prop := ∀ (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E]
   [Algebra F E] (C : SmoothCurve F) (x : C.Point) (j : C.field →ₐ[F] F⸨X⸩)
   (S : Finset (IsDedekindDomain.HeightOneSpectrum (𝓞 F))), finrank ℚ F ≤ r → C.genus = g → OrderLocalRingCondition x j →
-  C.PrimeIsDedekindDomainCondition S → ∀ m : ℕ, 0 < m → InfinitePlaceFinitePlaceCondition_5 m (extend (regularOff j) E) (m * finrank F E *
+  C.IsGoodOutside S → ∀ m : ℕ, 0 < m → InfinitePlaceFinitePlaceCondition_5 m (extend (regularOff j) E) (m * finrank F E *
     ((1 + ε) * (∑ l ∈ S, Real.log (Ideal.absNorm l.asIdeal) + Real.log |(discr F : ℝ)|) + B))
 
 end Arithmetic.SmoothCurve

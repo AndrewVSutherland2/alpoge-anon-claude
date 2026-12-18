@@ -81,19 +81,19 @@ theorem evalDistinct (c : subalgebraInProof_5 D β cd) (totalDegreeIffEval : Ide
   exact subringIdentityDistinct S b.model (fun j f => (hk j f).1) (fun P hP => hx.1 P (evalIff_5.2 hP)) (i := 0) (left_ne_zero_of_mul (left_ne_zero_of_mul h2) :)
     (fun e => right_ne_zero_of_mul (left_ne_zero_of_mul h2) (congrFun e j)) ⟨T, t1, right_ne_zero_of_mul h2⟩
 
-theorem comapIdentity_2 : IsHomogeneousCondition_7 := fun bs totalDegreeIffEval colIdentity f1 D M w κ _ s M0 d3 finsuppStrictBound ⟨isHomogeneousIdentity, zilberPinkConjectureEqToL⟩ => by
+theorem comapIdentity_2 : IsHomogeneousCondition_7 := fun bs totalDegreeIffEval colIdentity f1 D M w κ _ s M0 d3 finsuppStrictBound ⟨isHomogeneousIdentity, argumentInProof_167⟩ => by
   obtain ⟨r', θ, 𝒯, b⟩ := bs D M M0 d3
   obtain ⟨β, hβ⟩ := (colIdentity D).1
   obtain ⟨cd, c⟩ := ex colIdentity hβ
   have nz : ∀ y ∈ D.X, s y ≠ 0 := fun y hy e => by
     obtain ⟨k, mvPolynomialInProof, hk⟩ := b.full
     obtain ⟨j, hj⟩ := Function.ne_iff.1 (b.model.ne y hy)
-    obtain ⟨C, h⟩ := zilberPinkConjectureEqToL k _ (mul_one k ▸ subringGtPow ((hk 1 (θ · j)).2 ⟨X j, isHomogeneous_X _ j, fun _ _ => (eval_X _).symm⟩) w)
+    obtain ⟨C, h⟩ := argumentInProof_167 k _ (mul_one k ▸ subringGtPow ((hk 1 (θ · j)).2 ⟨X j, isHomogeneous_X _ j, fun _ _ => (eval_X _).symm⟩) w)
     have := h y hy
     rw [e, norm_zero, zero_pow mvPolynomialInProof.ne', mul_zero, norm_le_zero_iff] at this
     exact pow_ne_zero w hj this
   let e := Fintype.equivFin κ
-  obtain ⟨L, l1, l2Impl⟩ := f1 D M w _ (fun y => s y ∘ e.symm) M0 d3 finsuppStrictBound (fun _ => isHomogeneousIdentity _) fun k f h => (zilberPinkConjectureEqToL k f h).imp fun C h y hy => by
+  obtain ⟨L, l1, l2Impl⟩ := f1 D M w _ (fun y => s y ∘ e.symm) M0 d3 finsuppStrictBound (fun _ => isHomogeneousIdentity _) fun k f h => (argumentInProof_167 k f h).imp fun C h y hy => by
     rw [e.symm.surjective.pi_norm_comp]; exact h y hy
   have eL : (fun y => L *ᵥ (s y ∘ e.symm)) = fun y => L.submatrix id e *ᵥ s y := funext fun y => (submatrix_mulVec_equiv L (s y) id e).symm
   rw [eL] at l1 l2Impl

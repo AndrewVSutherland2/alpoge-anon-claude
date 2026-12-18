@@ -7,26 +7,26 @@ public import P.GaloisReductionEstimates.LiftingModels.RangeLeCard
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory_4
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory_4
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem matrixIdentity_340 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L}
     {κ : Type} [Fintype κ] [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ) {ν : Type} [Fintype ν]
-    [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
-    (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (hX : IsUniformLocal (fun o γ => X γ o)) (finiteTypeEqSpec : κ → ν)
-    (hinj : Function.Injective finiteTypeEqSpec) (hzeroImpl : ∀ α, Λ.part (finiteTypeEqSpec α) = 0) (hft : ∀ α, K.CardLogCondition (AlgebraicNumbersImpl (finiteTypeEqSpec α)))
-    (X₀ : ∀ α, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl (finiteTypeEqSpec α))) (hValuationIdentity_3 : IsUniformLocal (fun o => ((fun γ => X γ o), fun α => X₀ α o))) :
-    conePairing (w.resInProof p (Λ.mvPolynomialEqAeval X)) (w.resInProof p (K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (finiteTypeEqSpec α)) (K.inlInrLeSelfPow hft) fun α => X (finiteTypeEqSpec α))) =
-      conePairing (w.resInProof p (Λ.mvPolynomialEqAeval X)) (w.resInProof p (K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (finiteTypeEqSpec α)) (K.inlInrLeSelfPow hft) X₀)) := by
+    [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
+    (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (hX : IsUniformLocal (fun o γ => X γ o)) (finiteTypeEqSpec : κ → ν)
+    (hinj : Function.Injective finiteTypeEqSpec) (hzeroImpl : ∀ α, Λ.part (finiteTypeEqSpec α) = 0) (hft : ∀ α, K.CardLogCondition (argumentInProof_130 (finiteTypeEqSpec α)))
+    (X₀ : ∀ α, MixedSampleSpace → expIdentity w.D (argumentInProof_130 (finiteTypeEqSpec α))) (hValuationIdentity_3 : IsUniformLocal (fun o => ((fun γ => X γ o), fun α => X₀ α o))) :
+    conePairing (w.resInProof p (Λ.mvPolynomialEqAeval X)) (w.resInProof p (K.U.rationalPointEqOne (fun α => argumentInProof_130 (finiteTypeEqSpec α)) (K.inlInrLeSelfPow hft) fun α => X (finiteTypeEqSpec α))) =
+      conePairing (w.resInProof p (Λ.mvPolynomialEqAeval X)) (w.resInProof p (K.U.rationalPointEqOne (fun α => argumentInProof_130 (finiteTypeEqSpec α)) (K.inlInrLeSelfPow hft) X₀)) := by
   classical
   have hCardEqMulLeMulRight_2 : ∀ γ, IsUniformLocal (X γ) := (iffCardSubmoduleIndep.1 hX).1
   let S := {γ : ν // γ ∉ Set.range finiteTypeEqSpec}
-  let f : (∀ γ, expIdentity w.D (AlgebraicNumbersImpl γ)) → (∀ γ : S, expIdentity w.D (AlgebraicNumbersImpl γ.1)) × (∀ α, expIdentity w.D (AlgebraicNumbersImpl (finiteTypeEqSpec α))) :=
+  let f : (∀ γ, expIdentity w.D (argumentInProof_130 γ)) → (∀ γ : S, expIdentity w.D (argumentInProof_130 γ.1)) × (∀ α, expIdentity w.D (argumentInProof_130 (finiteTypeEqSpec α))) :=
     fun x => (fun γ => x γ.1, fun α => x (finiteTypeEqSpec α))
-  have hcast : ∀ (b : ∀ α, expIdentity w.D (AlgebraicNumbersImpl (finiteTypeEqSpec α))) (α α' : κ) (e : finiteTypeEqSpec α' = finiteTypeEqSpec α),
-      cast (congrArg (fun γ => expIdentity w.D (AlgebraicNumbersImpl γ)) e) (b α') = b α := by
+  have hcast : ∀ (b : ∀ α, expIdentity w.D (argumentInProof_130 (finiteTypeEqSpec α))) (α α' : κ) (e : finiteTypeEqSpec α' = finiteTypeEqSpec α),
+      cast (congrArg (fun γ => expIdentity w.D (argumentInProof_130 γ)) e) (b α') = b α := by
     intro b α α' e
     obtain rfl := hinj e
     rfl
@@ -40,7 +40,7 @@ theorem matrixIdentity_340 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : Ultraf
       · exact congrFun (congrArg Prod.fst hxy) ⟨γ, h⟩
     · rintro ⟨a', b⟩
       refine ⟨fun γ => if h : γ ∈ Set.range finiteTypeEqSpec then
-          cast (congrArg (fun γ => expIdentity w.D (AlgebraicNumbersImpl γ)) h.choose_spec) (b h.choose) else a' ⟨γ, h⟩, ?_⟩
+          cast (congrArg (fun γ => expIdentity w.D (argumentInProof_130 γ)) h.choose_spec) (b h.choose) else a' ⟨γ, h⟩, ?_⟩
       refine Prod.ext (funext fun γ => ?_) (funext fun α => ?_)
       · simp only [f, dif_neg γ.2]
         rfl
@@ -50,7 +50,7 @@ theorem matrixIdentity_340 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : Ultraf
   let iooCarrier := Equiv.ofBijective f hf
   have hAB : IsUniformLocal (pairVariables (fun o (γ : S) => X γ.1 o) (fun o α => X (finiteTypeEqSpec α) o)) :=
     ExportDependsOnTheory.submoduleIndep hX iooCarrier
-  let e2 := (iooCarrier.prodCongr (Equiv.refl (∀ α, expIdentity w.D (AlgebraicNumbersImpl (finiteTypeEqSpec α))))).trans
+  let e2 := (iooCarrier.prodCongr (Equiv.refl (∀ α, expIdentity w.D (argumentInProof_130 (finiteTypeEqSpec α))))).trans
     ((Equiv.prodAssoc _ _ _).trans
       (((Equiv.refl _).prodCongr (Equiv.prodComm _ _)).trans (Equiv.prodAssoc _ _ _).symm))
   have hProdAssoc : IsUniformLocal (pairVariables (pairVariables (fun o (γ : S) => X γ.1 o) (fun o α => X₀ α o)) (fun o α => X (finiteTypeEqSpec α) o)) :=
@@ -68,8 +68,8 @@ theorem matrixIdentity_340 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : Ultraf
     · obtain ⟨α, rfl⟩ := h
       simp [hzeroImpl α]
     · exact congrArg (Λ.part γ) (hoff γ h)
-  have hAlgebraicNumbersIdentity_6 : k • K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (finiteTypeEqSpec α)) (K.inlInrLeSelfPow hft) (fun α => X (finiteTypeEqSpec α)) =
-      K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (finiteTypeEqSpec α)) (K.inlInrLeSelfPow hft) X₀ := by
+  have hAlgebraicNumbersIdentity_6 : k • K.U.rationalPointEqOne (fun α => argumentInProof_130 (finiteTypeEqSpec α)) (K.inlInrLeSelfPow hft) (fun α => X (finiteTypeEqSpec α)) =
+      K.U.rationalPointEqOne (fun α => argumentInProof_130 (finiteTypeEqSpec α)) (K.inlInrLeSelfPow hft) X₀ := by
     unfold PairMemDomUpperData.NeZeroCardLogPartData.rationalPointEqOne
     rw [spanIdentity_2]
     congr 1
@@ -78,4 +78,4 @@ theorem matrixIdentity_340 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : Ultraf
   have hred : ∀ y : w.W.M.F, w.resInProof p (k • y) = k • w.resInProof p y := fun y => SubmoduleMaskElimMaskData.resIdentity_5 _ _ k y
   rw [← matrixIdentity_11 k (w.resInProof p (Λ.mvPolynomialEqAeval X)), ← hred, ← hred, hptImpl, hAlgebraicNumbersIdentity_6]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory_4
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory_4

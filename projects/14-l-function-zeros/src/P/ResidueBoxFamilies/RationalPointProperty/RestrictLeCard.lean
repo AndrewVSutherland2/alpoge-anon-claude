@@ -94,12 +94,12 @@ private theorem xLeAdd_8 {sc : UltrafilterTendstoAtTopRepData} (hT : TendstoNhds
 private theorem famLeCard_6 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {TrdegOverCondition : σ → ℕ} [∀ α, NeZero (TrdegOverCondition α)]
     {p' : σ → ℕ → ℝ → ℝ≥0} {ζ : ∀ α, NeZeroFamZModCellData w sc (TrdegOverCondition α) (p' α)} (hζ : ∀ α, NeZeroSubmoduleZModData (ζ α))
     {E : MixedSampleSpace → ∀ α, ZMod (TrdegOverCondition α)} (hE : IsUniformLocal E) :
-    radius ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y E) ^ 2 ≤
+    radius ((FamImpl.pi fun α => (ζ α).toFamImpl).Y E) ^ 2 ≤
       ∑ α, rangeIoi sc.n (p' α) (p' α) + Fintype.card σ * (1 / sc.T) := by
   have hDs := (iffCardSubmoduleIndep (E := fun α o => E o α)).1 hE
   have mZ : ∀ α, (ζ α).Y (fun o => E o α) ∈ submoduleMatrix_14 w.A (fun o => E o α) :=
     fun α => ⟨(ζ α).toFamImpl.fix _ (hDs.1 α), (ζ α).toFamImpl.mean _ (hDs.1 α)⟩
-  have hZ2 : radius ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y E) ^ 2 = ∑ α, radius ((ζ α).Y fun o => E o α) ^ 2 := by
+  have hZ2 : radius ((FamImpl.pi fun α => (ζ α).toFamImpl).Y E) ^ 2 = ∑ α, radius ((ζ α).Y fun o => E o α) ^ 2 := by
     rw [← matrixEqPow]
     simp only [← matrixEqPow]
     exact InvLeInvMulLtMulTheory.matrixIdentity_82 hDs.2 mZ mZ
@@ -119,7 +119,7 @@ theorem restrictLeCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
     (v : FamImpl w (∀ α, ZMod (q α)))
     (submoduleZMod_125 : ∀ X : MixedSampleSpace → ∀ α, ZMod (q α), IsUniformLocal X → radius (v.Y X) ≤ sc.T ^ (1 / 2 : ℝ))
     {rpowLeRpowOfExponentLe_3 : ∀ α, NeZeroFamZModCellData w sc (D α) (p' α)} (rpowLeRpowOfExponentLe_2 : ∀ α, NeZeroSubmoduleZModData (rpowLeRpowOfExponentLe_3 α))
-    (hle : Le zMod_2 v (FamImpl.productSubmodules fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl) (δ' * √(Fintype.card σ))) (hmodImpl : distLeAdd v S Λ e₀)
+    (hle : Le zMod_2 v (FamImpl.pi fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl) (δ' * √(Fintype.card σ))) (hmodImpl : distLeAdd v S Λ e₀)
     {X : MixedSampleSpace → ∀ α, ZMod (q' α)} (hX : IsUniformLocal X) :
     radius ((restrictImpl 1 q' v).Y X) ≤ √(∑ α, rangeIoi sc.n (p' α) (p' α)) +
       ((δ' + artinLSeries_4 sc / 2) * √(Fintype.card σ) + e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) := by
@@ -154,9 +154,9 @@ theorem restrictLeCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
   have hsq : conePairing (v.Y PrimeValuationSubringCondition ⊞₂ F') u = radius u ^ 2 := by
     rw [hvImpl]
     exact (projIdentity_6 (SmulBoxSpanDisjointUnionRightData.projIdentitySmul hcone.1 hcone.2) hcone.1.smul _).1
-  set famProductSubmodules_9 : w.A.M.F := (FamImpl.productSubmodules fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl).Y Dv with famProductSubmodules_7
-  have hIsPrimitiveRootIdentity : IsPolarToInvariants famProductSubmodules_9 := matrixCondition_2 ((FamImpl.productSubmodules fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl).mean Dv hValuationEqOne)
-  have hFMembership : IsFixedByStabilizer Dv famProductSubmodules_9 := (FamImpl.productSubmodules fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl).fix Dv hValuationEqOne
+  set famProductSubmodules_9 : w.A.M.F := (FamImpl.pi fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl).Y Dv with famProductSubmodules_7
+  have hIsPrimitiveRootIdentity : IsPolarToInvariants famProductSubmodules_9 := matrixCondition_2 ((FamImpl.pi fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl).mean Dv hValuationEqOne)
+  have hFMembership : IsFixedByStabilizer Dv famProductSubmodules_9 := (FamImpl.pi fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl).fix Dv hValuationEqOne
   have hMatrixIdentity_6 : conePairing u famProductSubmodules_9 = 0 := matrixEqZero_3 hDX.symm isUnitSubmoduleSubfield huF hFMembership
   have hstep1 : radius u ^ 2 ≤ conePairing u ((v.Y PrimeValuationSubringCondition ⊞₂ F') ⊞₂ famProductSubmodules_9) := by
     have h := matrixBound u (v.Y PrimeValuationSubringCondition ⊞₂ F') famProductSubmodules_9
@@ -173,7 +173,7 @@ theorem restrictLeCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
     rw [boxMidIdentityEq, h, boxMidIdentityEq famProductSubmodules_9]
   set act' : (∀ α, ZMod (q α)) → (∀ α, ZMod (D α)) → ∀ α, ZMod (q α) :=
     fun a d α => a α - (((d α).val : ℕ) : ZMod (q α)) with hBijectiveGtAct
-  have hle' : Le act' v (FamImpl.productSubmodules fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl) (δ' * √(Fintype.card σ)) :=
+  have hle' : Le act' v (FamImpl.pi fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl) (δ' * √(Fintype.card σ)) :=
     actInProof_13 hle (fun a d => by funext α; simp [act', zMod_2]) (fun a d => by funext α; simp [act', zMod_2])
   set X₁ : MixedSampleSpace → ∀ α, ZMod (q α) := fun o => act' (PrimeValuationSubringCondition o) (Dv o) with submoduleZMod_153
   have hd1Impl : dist (v.Y PrimeValuationSubringCondition ⊞₂ famProductSubmodules_9) (v.Y X₁ ⊞₂ famProductSubmodules_9) ≤ δ' * √(Fintype.card σ) := hle'.2 PrimeValuationSubringCondition Dv hIndepIffIdentity_47

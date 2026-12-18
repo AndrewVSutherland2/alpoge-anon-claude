@@ -43,8 +43,8 @@ theorem totalDegreeBound_10 {ι : Type} (w : ι → ℕ) (U : MvPolynomial ι �
 theorem powIdentity_111 (n k : ℕ) : (mvPolynomialSupport n k : ℝ) = 4 * ((n : ℝ) + 1) * (k : ℝ) ^ 2 := by
   simp [mvPolynomialSupport]
 
-theorem powLePowRightLeTransLe {ι : Type} (n k : ℕ) (τ : ι → ℝ) (l : ι) (h : τ l ≤ 1 / 4) : zilberPinkHeightsIdentity n k τ l ≤ (n + 1) * k ^ 2 := by
-  unfold zilberPinkHeightsIdentity
+theorem powLePowRightLeTransLe {ι : Type} (n k : ℕ) (τ : ι → ℝ) (l : ι) (h : τ l ≤ 1 / 4) : varWeight n k τ l ≤ (n + 1) * k ^ 2 := by
+  unfold varWeight
   rw [Nat.ceil_le, powIdentity_111]
   push_cast
   have : (0 : ℝ) ≤ 4 * ((n : ℝ) + 1) * (k : ℝ) ^ 2 := by positivity
@@ -115,11 +115,11 @@ theorem logNonneg_4 : CardMvPolynomialCondition_3 := by
   have hw : ∀ l, 0 ≤ inlSubgroup (s := s) n k τ u l ∧ inlSubgroup (s := s) n k τ u l ≤ 1 / 4 := by
     intro l
     rcases l with l | _ | ⟨⟨j, f⟩, a⟩
-    · show 0 ≤ (zilberPinkHeightsIdentity n k τ l : ℝ) * subgroupInProof_14 n k ∧ (zilberPinkHeightsIdentity n k τ l : ℝ) * subgroupInProof_14 n k ≤ 1 / 4
-      have realInProof_51 : (zilberPinkHeightsIdentity n k τ l : ℝ) ≤ ((n : ℝ) + 1) * (k : ℝ) ^ 2 := by
+    · show 0 ≤ (varWeight n k τ l : ℝ) * subgroupInProof_14 n k ∧ (varWeight n k τ l : ℝ) * subgroupInProof_14 n k ≤ 1 / 4
+      have realInProof_51 : (varWeight n k τ l : ℝ) ≤ ((n : ℝ) + 1) * (k : ℝ) ^ 2 := by
         exact_mod_cast powLePowRightLeTransLe n k τ l (hz l).2
       refine ⟨mul_nonneg (Nat.cast_nonneg _) hT0Impl, ?_⟩
-      calc (zilberPinkHeightsIdentity n k τ l : ℝ) * subgroupInProof_14 n k ≤ ((n : ℝ) + 1) * (k : ℝ) ^ 2 * subgroupInProof_14 n k :=
+      calc (varWeight n k τ l : ℝ) * subgroupInProof_14 n k ≤ ((n : ℝ) + 1) * (k : ℝ) ^ 2 * subgroupInProof_14 n k :=
             mul_le_mul_of_nonneg_right realInProof_51 hT0Impl
         _ ≤ 1 / 4 := by linarith
     · show 0 ≤ subgroupInProof_14 n k ∧ subgroupInProof_14 n k ≤ 1 / 4
@@ -129,14 +129,14 @@ theorem logNonneg_4 : CardMvPolynomialCondition_3 := by
       · show 0 ≤ 1 / (4 * (mvPolynomialSupport_2 k : ℝ)) ∧ 1 / (4 * (mvPolynomialSupport_2 k : ℝ)) ≤ 1 / 4
         rw [hscImpl]
         exact ⟨by positivity, one_div_le_one_div_of_le (by norm_num) (by linarith)⟩
-      · show 0 ≤ (supportSup (zilberPinkHeightsIdentity n k τ) (u j f) : ℝ) * subgroupInProof_14 n k ∧ (supportSup (zilberPinkHeightsIdentity n k τ) (u j f) : ℝ) * subgroupInProof_14 n k ≤ 1 / 4
-        have hSupportSupLeMul : (supportSup (zilberPinkHeightsIdentity n k τ) (u j f) : ℝ) ≤ (k : ℝ) * (((n : ℝ) + 1) * (k : ℝ) ^ 2) := by
-          have h1 := totalDegreeBound_10 (zilberPinkHeightsIdentity n k τ) (u j f) ((n + 1) * k ^ 2) (fun l => powLePowRightLeTransLe n k τ l (hz l).2)
+      · show 0 ≤ (supportSup (varWeight n k τ) (u j f) : ℝ) * subgroupInProof_14 n k ∧ (supportSup (varWeight n k τ) (u j f) : ℝ) * subgroupInProof_14 n k ≤ 1 / 4
+        have hSupportSupLeMul : (supportSup (varWeight n k τ) (u j f) : ℝ) ≤ (k : ℝ) * (((n : ℝ) + 1) * (k : ℝ) ^ 2) := by
+          have h1 := totalDegreeBound_10 (varWeight n k τ) (u j f) ((n + 1) * k ^ 2) (fun l => powLePowRightLeTransLe n k τ l (hz l).2)
           have h2 : (u j f).totalDegree ≤ k := ((hu j j.isLt).1 f).1.1
           have h3 := Nat.mul_le_mul_right ((n + 1) * k ^ 2) h2
           exact_mod_cast h1.trans h3
         refine ⟨mul_nonneg (Nat.cast_nonneg _) hT0Impl, ?_⟩
-        calc (supportSup (zilberPinkHeightsIdentity n k τ) (u j f) : ℝ) * subgroupInProof_14 n k ≤ (k : ℝ) * (((n : ℝ) + 1) * (k : ℝ) ^ 2) * subgroupInProof_14 n k :=
+        calc (supportSup (varWeight n k τ) (u j f) : ℝ) * subgroupInProof_14 n k ≤ (k : ℝ) * (((n : ℝ) + 1) * (k : ℝ) ^ 2) * subgroupInProof_14 n k :=
               mul_le_mul_of_nonneg_right hSupportSupLeMul hT0Impl
           _ = (k : ℝ) * (((n : ℝ) + 1) * (k : ℝ) ^ 2 * subgroupInProof_14 n k) := by ring
           _ ≤ (k : ℝ) * (3 / (40 * (k : ℝ))) := mul_le_mul_of_nonneg_left hT hK0.le

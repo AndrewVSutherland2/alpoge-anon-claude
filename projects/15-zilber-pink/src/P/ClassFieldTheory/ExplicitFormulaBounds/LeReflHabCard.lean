@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.ExplicitFormulaBounds.HabCard
 import P.ClassFieldTheory.ExplicitFormulaBounds.LeOrGtFinrankLog
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField IsDedekindDomain
 
@@ -15,4 +15,4 @@ theorem leReflHabCard (H : OrderReductionHypotheses) : NumberFieldIsGaloisCondit
   norm_num at h
   exact h
 
-end DeductionImpl
+end ClassFieldTheory

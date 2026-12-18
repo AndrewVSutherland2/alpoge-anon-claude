@@ -15,7 +15,7 @@ theorem matrixEqRel (A : SubmoduleMaskElimMaskData) (ℓ : Nat.Primes) (U U' : A
   have cast : intMatrixCast A.F (Matrix.fromCols (1 : Matrix Unit Unit ℤ) (1 : Matrix Unit Unit ℤ)) =
       Matrix.fromCols 1 1 := by
     ext i (j | j) <;> simp
-  simp only [NumberFieldPrimesPlaceDegData.relGrpOver, cast, A.B.subInProof_17, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS]
+  simp only [NumberFieldPrimesPlaceDegData.relGrpOver, cast, A.B.subInProof_17, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.matrixEqS]
 
 theorem primesENNRealDistinct_2 (A : SubmoduleMaskElimMaskData) {U U' : A.M.Sub Unit} (hU : A.SubGenBotBotMemCases U) (hU' : A.SubGenBotBotMemCases U') :
     A.B.primesENNReal (Matrix.fromCols (1 : Matrix Unit Unit ℤ) 1) (U.directSum U') ≠ ∞ :=

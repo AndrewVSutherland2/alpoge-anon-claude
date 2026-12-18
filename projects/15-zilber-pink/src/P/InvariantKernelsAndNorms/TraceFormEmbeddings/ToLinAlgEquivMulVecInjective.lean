@@ -181,9 +181,9 @@ theorem mulIdentity_8 : SubsemiringDepMatrixCondition_3 := fun _ => ⟨6, fun D 
   have l : T * (X * B) ^ 2 * B ≤ (X + B + T + 2) ^ 6 := by
     rw [show ∀ S : ℕ, S ^ 6 = S * (S * S) ^ 2 * S from fun S => by ring]
     gcongr <;> omega
-  have constantZeroImpl : 0 < B := h.elim fun _ k => k.1.trans_le k.2.1
+  have argumentInProof_141 : 0 < B := h.elim fun _ k => k.1.trans_le k.2.1
   refine ⟨⟨⟨(isUnit_iff_isUnit_det _).1 (IsUnit.of_mul_eq_one _ (secEqProd a).e), (secEqProd a).h⟩, a.2.2.2⟩, subsemiringDep_3 a, impDenIdentity i ?_,
-    fun t => mulLeMulOfNonnegRightCastLe (aevalIff_32 a i t) ((Nat.le_mul_of_pos_right _ constantZeroImpl).trans l), fun t => impGcongrSubset (aevalIff_21 a h i t) l,
+    fun t => mulLeMulOfNonnegRightCastLe (aevalIff_32 a i t) ((Nat.le_mul_of_pos_right _ argumentInProof_141).trans l), fun t => impGcongrSubset (aevalIff_21 a h i t) l,
     fun e j => ⟨fun t => by simpa using aevalIff_32 a j t, fun t => by simpa [e] using aevalIff_21 a h j t⟩⟩
   exact (Nat.mul_le_mul (by omega) (by omega)).trans ((pow_two (X + B + 2)).ge.trans (Nat.pow_le_pow_right (by omega) (by omega)))⟩
 end PureShimura.FixedLocusForms.Bc

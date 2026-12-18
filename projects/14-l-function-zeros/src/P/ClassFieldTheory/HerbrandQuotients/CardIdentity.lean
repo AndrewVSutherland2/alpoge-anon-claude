@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.HerbrandQuotients.SubmoduleFieldCondition
 import P.ClassFieldTheory.HerbrandQuotients.RangeLeKer
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -14,7 +14,7 @@ open scoped TensorProduct
 
 open NumberField NumberField.InfinitePlace
 
-open DeductionImpl.ArtinReciprocity.AddMonoidEndTheory
+open ClassFieldTheory.ArtinReciprocity.AddMonoidEndTheory
 
 private theorem powMemR_2 {X : Type*} [AddCommGroup X] (σ : AddMonoid.End X)
     (submoduleExpIdentity_4 : ℕ → AddSubgroup X) (hMem_33 : ∀ r x, x ∈ submoduleExpIdentity_4 r → σ x ∈ submoduleExpIdentity_4 r) (r i : ℕ) (y : X)
@@ -130,4 +130,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

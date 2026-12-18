@@ -39,7 +39,7 @@ private theorem logInProof_102 (hT : TendstoNhdsCondition sc) {Q : ℕ} [NeZero 
     rw [he]; exact hpr
   have h := hpi (f ∘ X) (f ∘ X') (hu X hX) (hu X' hX') τ h0 h1 hpr'
   have hY : ∀ Z : MixedSampleSpace → ZMod Q,
-      (FamImpl.productSubmodules fun _ : Unit => J.toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (f ∘ Z) = J.toNeZeroSubmoduleZModDigitsData.toFamImpl.Y Z := by
+      (FamImpl.pi fun _ : Unit => J.toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (f ∘ Z) = J.toNeZeroSubmoduleZModDigitsData.toFamImpl.Y Z := by
     intro Z
     show boxSum Finset.univ (fun α : Unit => J.toNeZeroSubmoduleZModDigitsData.toFamImpl.Y fun o => (f ∘ Z) o α) = _
     rw [LevelLift.spanIdentity_9 (Finset.mem_univ ()) (fun i _ hi => absurd (Subsingleton.elim i ()) hi)]
@@ -190,8 +190,8 @@ theorem existsNeZeroLog_6 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUp
   have hBijectiveGtAct : ∀ d : ZMod q', Function.Bijective fun A : ZMod q => zMod_29 q q' A d :=
     fun d => (Equiv.addRight (((d.val : ℕ) : ZMod q))).bijective
   have valuationAlgebraMap_5 : FamilyOperations.CondSuccCondition (FamilyOperations.distDistBound 1 Prod.fst
-      (FamilyOperations.comapSubmodule (fun p : ZMod Q × ZMod q => zMod_29 Q q p.1 p.2) (zModGt_22 Q q) J.toNeZeroSubmoduleZModDigitsData.toFamImpl))
-      (FamilyOperations.distDistBound 1 Prod.fst (FamilyOperations.comapSubmodule Prod.snd FamilyOperations.toFunInvFunMap ζ.toFamImpl)) (1 / sc.T) := by
+      (FamilyOperations.comap (fun p : ZMod Q × ZMod q => zMod_29 Q q p.1 p.2) (zModGt_22 Q q) J.toNeZeroSubmoduleZModDigitsData.toFamImpl))
+      (FamilyOperations.distDistBound 1 Prod.fst (FamilyOperations.comap Prod.snd FamilyOperations.toFunInvFunMap ζ.toFamImpl)) (1 / sc.T) := by
     intro P hP
     have hP' : IsUniformLocal fun o => ((P o).1, (P o).2) := hP
     have h := ζ.cell Q hqQ hLogIdentity_174 J (fun o => (P o).1) (fun o => (P o).2) hP'

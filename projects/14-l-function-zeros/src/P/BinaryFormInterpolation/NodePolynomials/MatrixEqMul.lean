@@ -63,7 +63,7 @@ theorem matrixEqMul_42 (F : NodeInjInjectiveNodeData A k) :
     fin_cases i <;> fin_cases j <;> simp [ArtinLSeries.NodeInterpolation.zMod_9, intMatrixCast]
   have hG : F.E.sections (k * (2 * F.intermediateFieldFrame)) = ⨅ v, (mulEqPrime (F.E.z v) F.intermediateFieldFrame).comap
       (intMatrixCast ℚ (ArtinLSeries.NodeInterpolation.NodePrimesTheory.matrixInProof_304 (F.node v) (2 * F.intermediateFieldFrame) (k * (2 * F.intermediateFieldFrame)))) := by
-    rw [BinaryForms.Data.comapSubmoduleIdentity_11]
+    rw [BinaryForms.Data.comapIdentity_11]
     refine iInf_congr fun v => ?_
     rw [F.arrIdentityIdentity v, F.E.cast v, F.hZModIdentity_3 v, hs, ArtinLSeries.NodeInterpolation.NodePrimesTheory.matrixIdentity_409]
   obtain ⟨L, hL⟩ := ArtinLSeries.NodeInterpolation.QuotKerEquivRangeSymmApplyImageTheory.matrixEqOne_78 F

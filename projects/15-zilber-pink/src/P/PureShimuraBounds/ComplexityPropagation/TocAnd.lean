@@ -18,7 +18,7 @@ theorem toc (h : SubringCoeffCondition R U) : integralBound U ≤ span ℂ {x �
   (integralBoundLeSpan h).trans (span_mono (by rintro _ ⟨x, p, rfl⟩; exact ⟨integralBoundIff.2 p.1, submoduleInProof_572 p.2⟩))
 theorem subgroupZModFactorial (h : SubringCoeffCondition R U) : AdelicGaloisAction.SubmoduleSpanCondition U (R.factorial * R) := subgroupZMod_77 h R.factorial_pos fun _ p i => cardEqAlgebraMap (p i)
 section
-variable (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R)
+variable (g : submoduleCompletion F) (b : IsLarge R)
 include g b
 theorem pairEqBase : R.factorial ≤ F R := (subgroupEquivEval (sAImpl b) _ 9).trans (g.le R)
 theorem pairEqInt : R.factorial * R ≤ F R := (subgroupEquivEval (sAImpl b) _ 9).trans (g.le R)

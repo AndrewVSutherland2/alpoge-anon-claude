@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.RiemannForms.FlatLeCard
-import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.TowerConst
+import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.DiscrBoundConst
 import P.EffectiveAbelianVarieties.ComputableUniformBounds.Tangent
 
 namespace BotLtDvdMulTheory
@@ -80,7 +80,7 @@ theorem liftNumberField {K M : snocLast} [NumberField K] [NumberField M] {A : Ga
     (lift : ∀ γ : DualCondition K, γ.1 (ε (1 / 8)) = ε (1 / 8) →
       (∀ P : AllData.MatrixMvPolynomialMatrixZeroLocus (comapIffValuation A), (8 * m) • P = 0 → γ • P = P) → KInProof ε π φ γ) :
     ∃ (L : snocLast) (_ : NumberField L) (y : ExplicitAbelianVarieties.MatrixRootIntermediateFieldData g R L), y.Ω = W ∧ finrank ℚ L ≤ factorialInProof_4 n ∧
-      Real.log |(discr L : ℝ)| ≤ towerConstImpl (factorialInProof_4 n) *
+      Real.log |(discr L : ℝ)| ≤ discrBoundConst (factorialInProof_4 n) *
         (∑ w ∈ S, Real.log (Ideal.absNorm w.asIdeal) + Real.log |(discr K : ℝ)| + 1) := by
   obtain ⟨L, _, y, h₁, h₂, -, h₃⟩ := liftNumberField_2 hK hA hR idealAbsNorm_16 hRDivisibility_2 good z hg hm hmn lift
   exact ⟨L, _, y, h₁, h₂, logLeTowerConst h₂ S h₃⟩

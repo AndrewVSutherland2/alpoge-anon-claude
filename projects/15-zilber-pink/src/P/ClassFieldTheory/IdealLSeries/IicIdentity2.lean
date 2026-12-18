@@ -6,7 +6,7 @@ import P.ClassFieldTheory.IdealLSeries.LogBound
 import P.ClassFieldTheory.IdealLSeries.AckMembershipIdentity
 import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -195,4 +195,4 @@ theorem iicIdentity_2 (σ : Gal(L/K)) (x : ℝ) :
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

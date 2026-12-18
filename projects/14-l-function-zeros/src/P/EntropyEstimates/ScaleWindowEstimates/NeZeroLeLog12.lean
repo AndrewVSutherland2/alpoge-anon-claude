@@ -35,16 +35,16 @@ theorem neZeroLeLog_12 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
     ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * sc.T ^ 10 ≤ N → ((C : ℝ) / ε) ^ r * sc.T ^ c ≤ N₁ →
     ∀ (X₀ : MixedSampleSpace → CoeffEvalCondition 𝓔 N) (D : MixedSampleSpace → (matrixInProof_2 κ m → ZMod N₁)) (B' : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q),
       IsUniformLocal (fun o => (X₀ o, D o, B' o)) →
-      conePairing ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
+      conePairing ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
             (fun o => zMod_2 (Q := fun α : matrixInProof_2 κ m => Q α.2) (q := fun _ => N₁) (zMod_19 1 (B' o) (X₀ o)) (D o)))
                (entropyFiltration w.A.toGaussianGeometry (fun o => zMod_19 1 (B' o) (X₀ o))) ≤ ResidueFamilyEstimates.oneInProof sc 1 ∧
-      conePairing ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
+      conePairing ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
             (fun o => zMod_2 (Q := fun α : matrixInProof_2 κ m => Q α.2) (q := fun _ => N₁) (zMod_19 1 (B' o) (X₀ o)) (D o)))
                (entropyFiltration w.A.toGaussianGeometry X₀) = 0 ∧
-      conePairing ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
+      conePairing ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
             (fun o => zMod_2 (Q := fun α : matrixInProof_2 κ m => Q α.2) (q := fun _ => N₁) (zMod_19 1 (B' o) (X₀ o)) (D o)))
                (entropyFiltration w.A.toGaussianGeometry (pairVariables (fun o => zMod_19 1 (B' o) (X₀ o)) X₀)) =
-        conePairing ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
+        conePairing ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
                  (fun o => zMod_2 (Q := fun α : matrixInProof_2 κ m => Q α.2) (q := fun _ => N₁) (zMod_19 1 (B' o) (X₀ o)) (D o)))
           (entropyFiltration w.A.toGaussianGeometry (fun o => zMod_19 1 (B' o) (X₀ o))) := by
   classical
@@ -174,9 +174,9 @@ theorem neZeroLeLog_12 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
     have h := IsUniformLocal.addGt hBEqIndepIff (fun d : matrixInProof_2 κ m → ZMod N₁ =>
       (fun α => (((d α).val : ℕ) : ZMod (Q α.2)) : AffineHeightSubfieldCondition (κ := κ) Q))
     exact ((indepIff).1 h).1
-  set f := (FamImpl.productSubmodules F).Y Vf with eNNReal_17
-  have hfN : IsPolarToInvariants f := matrixCondition_2 ((FamImpl.productSubmodules F).mean Vf hByIdentity_307)
-  have hSubmoduleMatrixIdentity_118 : IsFixedByStabilizer (pairVariables B'' D) f := IsFixedByStabilizer.mono ((FamImpl.productSubmodules F).fix Vf hByIdentity_307) (fun ω ω' h => by
+  set f := (FamImpl.pi F).Y Vf with eNNReal_17
+  have hfN : IsPolarToInvariants f := matrixCondition_2 ((FamImpl.pi F).mean Vf hByIdentity_307)
+  have hSubmoduleMatrixIdentity_118 : IsFixedByStabilizer (pairVariables B'' D) f := IsFixedByStabilizer.mono ((FamImpl.pi F).fix Vf hByIdentity_307) (fun ω ω' h => by
     simp only [pairVariables, Prod.mk.injEq] at h
     simp only [Vf, h.1, h.2])
   have logInProof_160 : Loc X₀ := hIndepIff_11.1

@@ -35,8 +35,8 @@ theorem aEqB_12 {V : ValuationSubring K} {a b : V.ValueGroup} {n : ℕ} (hn : n 
 theorem powIff_8 {V : ValuationSubring K} {a b : V.ValueGroup} {n : ℕ} (hn : n ≠ 0) : a ^ n ≤ b ^ n ↔ a ≤ b :=
   pow_le_pow_iff_left₀ zero_le zero_le hn
 
-theorem existsMemNeZeroOfNeBotTopUnique {D D' : IsPrimeTrdegCondition K} {V : ValuationSubring K} {u u' : K} (h : GeneralPositionImpl D V u) (h' : GeneralPositionImpl D' V u') :
-    GeneralPositionImpl (D + D') V (u * u') := by
+theorem existsMemNeZeroOfNeBotTopUnique {D D' : IsPrimeTrdegCondition K} {V : ValuationSubring K} {u u' : K} (h : IsLocalEquation D V u) (h' : IsLocalEquation D' V u') :
+    IsLocalEquation (D + D') V (u * u') := by
   obtain ⟨n, m, hn, hm, hu⟩ := h
   obtain ⟨n', m', hn', hm', hu'⟩ := h'
   refine ⟨n * n', n' • m + n • m', Nat.mul_pos hn hn', fun S => by simp [hm, hm']; ring, ?_⟩
@@ -44,7 +44,7 @@ theorem existsMemNeZeroOfNeBotTopUnique {D D' : IsPrimeTrdegCondition K} {V : Va
   change _ = idealSpan V _ at hu hu'
   rw [idealSpanIdentity_35, idealSpanIdentity_28, idealSpanIdentity_28, ← hu, ← hu', map_mul, mul_pow, ← pow_mul, ← pow_mul, mul_comm n' n]
 
-theorem valuationIdentity_171 {D : IsPrimeTrdegCondition K} {V : ValuationSubring K} {u u' : K} (h : GeneralPositionImpl D V u) (h' : GeneralPositionImpl D V u') :
+theorem valuationIdentity_171 {D : IsPrimeTrdegCondition K} {V : ValuationSubring K} {u u' : K} (h : IsLocalEquation D V u) (h' : IsLocalEquation D V u') :
     V.valuation u = V.valuation u' := by
   obtain ⟨n, m, hn, hm, hu⟩ := h
   obtain ⟨n', m', hn', hm', hu'⟩ := h'
@@ -56,19 +56,19 @@ theorem valuationIdentity_171 {D : IsPrimeTrdegCondition K} {V : ValuationSubrin
   apply aEqB_12 (Nat.mul_pos hn hn').ne'
   rw [pow_mul, hu, mul_comm n n', pow_mul, hu', ← idealSpanIdentity_28, ← idealSpanIdentity_28, e]
 
-theorem generalPosition_21 {D : IsPrimeTrdegCondition K} {V : ValuationSubring K} {u u' : K} (h : GeneralPositionImpl D V u)
-    (e : V.valuation u' = V.valuation u) : GeneralPositionImpl D V u' := by
+theorem generalPosition_21 {D : IsPrimeTrdegCondition K} {V : ValuationSubring K} {u u' : K} (h : IsLocalEquation D V u)
+    (e : V.valuation u' = V.valuation u) : IsLocalEquation D V u' := by
   obtain ⟨n, m, hn, hm, hu⟩ := h
   exact ⟨n, m, hn, hm, e ▸ hu⟩
 
-theorem uNeZero {D : IsPrimeTrdegCondition K} {V : ValuationSubring K} {u : K} (h : GeneralPositionImpl D V u) : u ≠ 0 := by
+theorem uNeZero {D : IsPrimeTrdegCondition K} {V : ValuationSubring K} {u : K} (h : IsLocalEquation D V u) : u ≠ 0 := by
   obtain ⟨n, m, hn, -, hu⟩ := h
   rintro rfl
   exact idealSpanIffValuation V m (by rw [idealSpan, ← hu]; simp [hn.ne'])
 
 variable [IsAlgClosed K]
 
-theorem appIdentity_2 (D : IsPrimeTrdegCondition K) (V : ValuationSubring K) : ∃ u, GeneralPositionImpl D V u := by
+theorem appIdentity_2 (D : IsPrimeTrdegCondition K) (V : ValuationSubring K) : ∃ u, IsLocalEquation D V u := by
   induction D using Finsupp.induction_linear with
   | zero => exact ⟨1, 1, 0, one_pos, by simp, by simp⟩
   | add D D' h h' => exact ⟨_, existsMemNeZeroOfNeBotTopUnique h.choose_spec h'.choose_spec⟩
@@ -80,7 +80,7 @@ theorem appIdentity_2 (D : IsPrimeTrdegCondition K) (V : ValuationSubring K) : �
     · subst h; simp [Rat.den_mul_eq_num]
     · simp [h]
 
-theorem gEqZero {D : IsPrimeTrdegCondition K} {V : ValuationSubring K} {u : K} : GeneralPositionImpl D V u ↔ V.valuation u = logHeightLeFinrank_2 D V :=
+theorem gEqZero {D : IsPrimeTrdegCondition K} {V : ValuationSubring K} {u : K} : IsLocalEquation D V u ↔ V.valuation u = logHeightLeFinrank_2 D V :=
   ⟨fun h => valuationIdentity_171 h (Classical.epsilon_spec (appIdentity_2 D V)),
     generalPosition_21 (Classical.epsilon_spec (appIdentity_2 D V))⟩
 
@@ -145,22 +145,22 @@ theorem idealInclusionEqUniv {ι : Type} [Fintype ι] {s : ι → K} (h : s ≠ 
   obtain ⟨S, h1, h2⟩ := univIdentity_7 h
   rw [h2, finsuppEqSup, h1, Finset.sup_image]; rfl
 
-theorem valuationBound_29 {D : IsPrimeTrdegCondition K} : EffectiveFormImpl L Ω D ↔ ∃ s : K, s ≠ 0 ∧ ∀ V, Over L Ω V → V.valuation s ≤ logHeightLeFinrank_2 D V := by
+theorem valuationBound_29 {D : IsPrimeTrdegCondition K} : IsEffective L Ω D ↔ ∃ s : K, s ≠ 0 ∧ ∀ V, Over L Ω V → V.valuation s ≤ logHeightLeFinrank_2 D V := by
   refine exists_congr fun s => and_congr_right fun _ => forall₂_congr fun V _ => ⟨fun h => ?_, fun h u hu => ?_⟩
   · obtain ⟨u, hu⟩ := appIdentity_2 D V
     have := (V.valuation_le_one_iff _).mpr (h u hu)
     rwa [map_div₀, gEqZero.mp hu, div_le_one₀ (valuePos_32 D V)] at this
   · rwa [← V.valuation_le_one_iff, map_div₀, gEqZero.mp hu, div_le_one₀ (valuePos_32 D V)]
 
-theorem effectiveForm_19 : EffectiveFormImpl L Ω (0 : IsPrimeTrdegCondition K) := valuationBound_29.mpr ⟨1, one_ne_zero, fun V _ => by simp [oneIdentity_51]⟩
+theorem effectiveForm_19 : IsEffective L Ω (0 : IsPrimeTrdegCondition K) := valuationBound_29.mpr ⟨1, one_ne_zero, fun V _ => by simp [oneIdentity_51]⟩
 
-theorem effectiveForm_10 {D D' : IsPrimeTrdegCondition K} (h : EffectiveFormImpl L Ω D) (h' : EffectiveFormImpl L Ω D') : EffectiveFormImpl L Ω (D + D') := by
+theorem effectiveForm_10 {D D' : IsPrimeTrdegCondition K} (h : IsEffective L Ω D) (h' : IsEffective L Ω D') : IsEffective L Ω (D + D') := by
   obtain ⟨s, h0, hs⟩ := valuationBound_29.mp h
   obtain ⟨s', h0Impl, hs'⟩ := valuationBound_29.mp h'
   exact valuationBound_29.mpr ⟨s * s', mul_ne_zero h0 h0Impl, fun V hV => by
     rw [map_mul, addBound_14]; exact mul_le_mul' (hs V hV) (hs' V hV)⟩
 
-theorem effectiveForm_7 {q : ℚ} (hq : 0 ≤ q) {D : IsPrimeTrdegCondition K} (h : EffectiveFormImpl L Ω D) : EffectiveFormImpl L Ω (q • D) := by
+theorem effectiveForm_7 {q : ℚ} (hq : 0 ≤ q) {D : IsPrimeTrdegCondition K} (h : IsEffective L Ω D) : IsEffective L Ω (q • D) := by
   obtain ⟨s, h0, hs⟩ := valuationBound_29.mp h
   obtain ⟨u, hu⟩ := IsAlgClosed.exists_pow_nat_eq (s ^ q.num.toNat) q.pos
   refine valuationBound_29.mpr ⟨u, ?_, fun V hV => ?_⟩
@@ -212,13 +212,13 @@ theorem ProjectiveVarietiesCondition_3.mprInProof {ι : Type} (s : Finset ι) {D
     rw [Finset.sum_insert hi, Finset.sum_insert hi]
     exact (h i (by simp)).add (ih fun j hj => h j (by simp [hj]))
 
-theorem ProjectiveVarietiesCondition_3.effectiveForm_2 {D D' : IsPrimeTrdegCondition K} (h : ProjectiveVarietiesCondition_3 L Ω D D') (h' : EffectiveFormImpl L Ω D') : EffectiveFormImpl L Ω D := by
+theorem ProjectiveVarietiesCondition_3.effectiveForm_2 {D D' : IsPrimeTrdegCondition K} (h : ProjectiveVarietiesCondition_3 L Ω D D') (h' : IsEffective L Ω D') : IsEffective L Ω D := by
   obtain ⟨s, h0, hs⟩ := h
   obtain ⟨s', h0Impl, hs'⟩ := valuationBound_29.mp h'
   exact valuationBound_29.mpr ⟨s * s', mul_ne_zero h0 h0Impl, fun V hV => by
     rw [hs V hV, map_mul]; exact mul_le_mul' le_rfl (hs' V hV)⟩
 
-theorem ProjectiveVarietiesCondition_3.effectiveForm_13 {D D' : IsPrimeTrdegCondition K} (h : ProjectiveVarietiesCondition_3 L Ω D D') : EffectiveFormImpl L Ω (D - D') :=
+theorem ProjectiveVarietiesCondition_3.effectiveForm_13 {D D' : IsPrimeTrdegCondition K} (h : ProjectiveVarietiesCondition_3 L Ω D D') : IsEffective L Ω (D - D') :=
   (h.intermediateFieldGt ProjectiveVarietiesCondition_3.rfl).effectiveForm_2 (by simpa using effectiveForm_19)
 
 variable {t : Ω} {x : K} {B : IsPrimeTrdegCondition K →ₗ[ℚ] IsPrimeTrdegCondition K →ₗ[ℚ] ℝ}

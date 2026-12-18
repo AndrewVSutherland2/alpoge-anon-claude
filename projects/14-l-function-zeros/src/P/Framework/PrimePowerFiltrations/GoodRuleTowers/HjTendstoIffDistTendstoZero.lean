@@ -1,5 +1,5 @@
 module
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator
 import P.Framework.PrimePowerFiltrations.GoodRuleTowers.DropMaps
 @[expose] public section
 open Filter Topology

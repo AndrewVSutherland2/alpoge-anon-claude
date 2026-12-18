@@ -1,7 +1,7 @@
 import P.TranscendenceValuations.BoundedComplexityLifts.Grp
 import P.TranscendenceValuations.MordellLangCurves.ValuationSubringIdealCondition
 import P.TranscendenceValuations.MordellLangCurves.IsAlgClosedCharZeroCondition
-import P.TranscendenceValuations.MordellLangCurves.MvPolynomial
+import P.TranscendenceValuations.MordellLangCurves.DynamicalMordellLang
 set_option autoImplicit false
 open Filter IntermediateField FunctionFieldHeights GrpAlgebraicClosureTheory
 open scoped ENNReal Classical

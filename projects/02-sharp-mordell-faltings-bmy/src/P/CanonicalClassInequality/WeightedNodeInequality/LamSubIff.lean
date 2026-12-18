@@ -111,7 +111,7 @@ theorem valuationIdentity_128 [IrreducibleSubmoduleCondition Ω F] (k : SchemeBr
 
 theorem matrixLogMemV_2 [IrreducibleSubmoduleCondition Ω F] (k : SchemeBranchSmoothCurveIntegralData) (prodEqZero : UnderRingsCentreRedData) {t : Ω} (hB : ElimInrCondition L t) {E : Ext Ω F ρ r} {b : FieldPointAbsoluteValueStrictData L t}
     {S : FintFieldAlgRedData L} {M : EtaleCoordinates Ω F S} {P : Finset S.endInProof} (hP : ModelRangeBoundGenParData E.X b.1 M P) {io : S.endInProof → Fin ρ}
-    {f : Fin ρ → F} {lam : S.endInProof → Fin ρ → F} (hF : FramesImpl E M P io f lam) {V : ValuationSubring F} {β : S.endInProof}
+    {f : Fin ρ → F} {lam : S.endInProof → Fin ρ → F} (hF : LocalExpansionsWithJumps E M P io f lam) {V : ValuationSubring F} {β : S.endInProof}
     (hc : V = ⊤ ∨ ∃ y : PlaceImpl Ω F, y.R = V ∧ M.sp y = β) (β' : S.endInProof) (hβ' : β' = β ∨ β' = S.topInProof β)
     (j : Fin ρ) : matrixLog M P β' / M.gen E.X β' * (lam β' j - E.prodMemF V j) ∈ V := by
   rcases hc with rfl | ⟨y, rfl, rfl⟩
@@ -134,8 +134,8 @@ theorem matrixLogMemV_2 [IrreducibleSubmoduleCondition Ω F] (k : SchemeBranchSm
 theorem subIff_2 [IrreducibleSubmoduleCondition Ω F] (k : SchemeBranchSmoothCurveIntegralData) (prodEqZero : UnderRingsCentreRedData) (trivSqZeroExt_11 : GenusFrameCondition_2) {t : Ω} (hB : ElimInrCondition L t) (hg : 2 ≤ genusImpl Ω F)
     {E : Ext Ω F ρ r} (hcan : ValuationSubringValuationIdentity L t E.X E.l E.k) {b : FieldPointAbsoluteValueStrictData L t} {S : FintFieldAlgRedData L} {M : EtaleCoordinates Ω F S}
     {P : Finset S.endInProof} (hP : ModelRangeBoundGenParData E.X b.1 M P) {io : S.endInProof → Fin ρ} {f : Fin ρ → F} {lam : S.endInProof → Fin ρ → F}
-    {n : ℕ} {G : S.endInProof → F} {τ : Ω} {d : Finset (ExplicitConstantsFormCarrier Ω F ρ)} (hF : FramesImpl E M P io f lam)
-    (hG : ContainsSpecialLinearImpl E.X M n G) (hBuImpl : LamInsertRangeParData E.X M P τ lam G d) : IntegralIdentityLogCondition E n d := by
+    {n : ℕ} {G : S.endInProof → F} {τ : Ω} {d : Finset (ExplicitConstantsFormCarrier Ω F ρ)} (hF : LocalExpansionsWithJumps E M P io f lam)
+    (hG : PluricanonicalFrame E.X M n G) (hBuImpl : LamInsertRangeParData E.X M P τ lam G d) : IntegralIdentityLogCondition E n d := by
   have pre := hP.model.pre
   refine ⟨⟨?_, ?_⟩, fun V hV => ?_⟩
   · obtain ⟨i, hi, -⟩ : ∃ i ∈ d, i.e = 0 := by

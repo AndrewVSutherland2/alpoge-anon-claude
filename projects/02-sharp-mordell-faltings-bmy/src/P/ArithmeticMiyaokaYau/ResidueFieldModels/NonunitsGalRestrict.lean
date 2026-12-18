@@ -511,9 +511,9 @@ theorem closedCondition_12 : ClosedCondition_5 := by
     ∀ a ∈ Q, (v a ≤ 1 ↔ ρ (algebraMap AlgebraicClosureCarrier K a) ∈ valueEqZero_27)
   let SubmoduleGenCondition : (K → Prop) → K → Prop := fun P x =>
     ∃ Q, closedCondition_12.FiniteDimensionalNormalCondition Q ∧ ∀ ρ, ValuationCondition Q ρ → P (ρ x)
-  have two : ∀ (colIdentityMemValuationSubring BinaryPolynomialImpl subIff : K → Prop) (x y z : K), SubmoduleGenCondition colIdentityMemValuationSubring x → SubmoduleGenCondition BinaryPolynomialImpl y →
-      (∀ ρ : K ≃ₐ[K'] K, colIdentityMemValuationSubring (ρ x) → BinaryPolynomialImpl (ρ y) → subIff (ρ z)) → SubmoduleGenCondition subIff z := by
-    rintro colIdentityMemValuationSubring BinaryPolynomialImpl subIff x y z ⟨IsNoetherianRingIsAlgebraicCondition, hQ1Impl, h1⟩ ⟨valuationSubringInProof_4, hQ2Impl, h2⟩ h
+  have two : ∀ (colIdentityMemValuationSubring argumentInProof_136 subIff : K → Prop) (x y z : K), SubmoduleGenCondition colIdentityMemValuationSubring x → SubmoduleGenCondition argumentInProof_136 y →
+      (∀ ρ : K ≃ₐ[K'] K, colIdentityMemValuationSubring (ρ x) → argumentInProof_136 (ρ y) → subIff (ρ z)) → SubmoduleGenCondition subIff z := by
+    rintro colIdentityMemValuationSubring argumentInProof_136 subIff x y z ⟨IsNoetherianRingIsAlgebraicCondition, hQ1Impl, h1⟩ ⟨valuationSubringInProof_4, hQ2Impl, h2⟩ h
     exact ⟨IsNoetherianRingIsAlgebraicCondition ⊔ valuationSubringInProof_4, closedCondition_12.finitePlaceGtHasFiniteMulSupport hQ1Impl hQ2Impl, fun ρ hρ =>
       h ρ (h1 ρ fun a ha => hρ a (le_sup_left (a := IsNoetherianRingIsAlgebraicCondition) ha))
         (h2 ρ fun a ha => hρ a (le_sup_right (a := IsNoetherianRingIsAlgebraicCondition) ha))⟩

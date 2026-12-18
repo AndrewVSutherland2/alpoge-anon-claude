@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -35,10 +35,10 @@ theorem SubmoduleZModCondition.reindexImpl {sc : UltrafilterTendstoAtTopRepData}
   have hd := hQ (fun k => E (e'.symm k)) ⟨by convert hEImpl, hp'⟩
   have hb := ZeroFreeHalfPlane.HpIndepTheory.spanIdentity_51 w.derivationInProof P sc.n e' hs hEImpl
   simp only [Equiv.symm_apply_apply] at hb
-  have hb' : (boxSum Finset.univ fun i : ν' × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P sc.n (a (e.symm i.1, i.2)) (E i)) =
-      boxSum Finset.univ fun k => w.derivationInProof.coneImpl P sc.n (a k) (E (e'.symm k)) := hb
+  have hb' : (boxSum Finset.univ fun i : ν' × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P sc.n (a (e.symm i.1, i.2)) (E i)) =
+      boxSum Finset.univ fun k => w.derivationInProof.localDigitFiltration P sc.n (a k) (E (e'.symm k)) := hb
   exact (congrArg (dist (w.polynomialIdentity P x)) hb').le.trans hd
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

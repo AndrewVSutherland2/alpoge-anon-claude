@@ -30,9 +30,9 @@ theorem injectiveLeMul_2 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C → c�
     FamilyOperations.CondSuccCondition (MvPolynomialIsHomogeneousCondition (w := w) matrixInProof_962 submoduleInProof_18 ϖ R) (FamilyOperations.distDistBound (5 * k : ℝ≥0) id (mulNotMemNonunits matrixInProof_962 submoduleInProof_18 ϖ R)) (ResidueFamilyEstimates.oneInProof sc 6) → 0 ≤ δ →
     ∀ ζ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl hMap β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ β)) →
     Le (zMod_15 (𝓔 := matrixInProof_962) (N₁ := q')) (mulNotMemNonunits (w := w) matrixInProof_962 submoduleInProof_18 ϖ R)
-      (FamImpl.smul (5 * k : ℝ≥0) (FamImpl.productSubmodules fun β => (ζ β).toFamImpl)) δ →
+      (FamImpl.smul (5 * k : ℝ≥0) (FamImpl.pi fun β => (ζ β).toFamImpl)) δ →
     Le (matrixZMod_8 (k := k) 𝓔 N (N₁ := q')) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
-      (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun β => (ζ β).toFamImpl)))
+      (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.pi fun β => (ζ β).toFamImpl)))
       (C₁ * (δ + (m + 1) * ResidueFamilyEstimates.oneInProof sc 7)) := by
   obtain ⟨Co, honeImpl⟩ := CoefficientNets.existsSubmoduleNeZero
   refine ⟨3 * Co + 108, 12, ?_⟩

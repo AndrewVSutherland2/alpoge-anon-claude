@@ -240,7 +240,7 @@ end PureShimura.PadicFrobenius.submoduleInProof_18
 namespace PureShimura.PadicFrobenius.submoduleInProof_18
 open Matrix FrobeniusMatrices IsLocalRing
 open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
-theorem existsMatrix_37 {ℱ : ℕ → ℕ} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) {n l R₀ : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} (σ : ChevalleyGroups.Std H) (B : PureShimuraBounds.ContainsSpecialLinearImpl R₀) (s₀ : PureShimuraBounds.subalgebraInProof_2.Sc R₀ H.L) :
+theorem existsMatrix_37 {ℱ : ℕ → ℕ} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) {n l R₀ : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} (σ : ChevalleyGroups.Std H) (B : PureShimuraBounds.IsLarge R₀) (s₀ : PureShimuraBounds.subalgebraInProof_2.Sc R₀ H.L) :
     ∃ c ≤ 2 * ℱ R₀, matrixInProof_61 H c := by
   obtain ⟨c, _, -, h⟩ := PureShimuraBounds.subalgebraInProof_2.existsSubgroupIsUnit (σ := σ) (s := s₀) (h := PureShimuraBounds.subalgebraInProof_2.rBound_8 B)
   have := PureShimuraBounds.subalgebraInProof_2.subgroupAckBound (k := 3) equivFinInProof B

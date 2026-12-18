@@ -4,9 +4,9 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
-open Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 
 variable {R : Type} [CommRing R]
 
@@ -214,4 +214,4 @@ theorem pairInProof_10 : Pair := by
   intro n
   exact key ((n + b).toNat + 1) n (by omega)
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

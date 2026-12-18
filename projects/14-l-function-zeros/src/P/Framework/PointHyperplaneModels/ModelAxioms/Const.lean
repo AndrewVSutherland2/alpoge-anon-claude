@@ -58,7 +58,7 @@ private theorem appEqCls_2 : ∃ φ : (SubmoduleSystem.productSubmodules fun i =
   · show U.cls _ (SubmoduleSystem.subInProof_52 _) = (U.cls _ (SubmoduleSystem.subInProof_52 _)).map t
     simpa only [← SubmoduleSystem.subTheoreGt, SubmoduleSystem.sIdentity_10] using U.idealInclusionIdentity_4 t S
   · show U.cls _ (SubmoduleSystem.subInProof_52 _) = (U.cls _ (SubmoduleSystem.subInProof_52 _)).comap t
-    simpa only [← SubmoduleSystem.comapSubmoduleIdentity_9, SubmoduleSystem.sIdentity_10] using U.idealInclusionIdentity_6 t S
+    simpa only [← SubmoduleSystem.comapIdentity_9, SubmoduleSystem.sIdentity_10] using U.idealInclusionIdentity_6 t S
 include h in
 theorem limIdentity_8 : ∃ V : FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct 𝒰 N Ω, (∀ ι [Fintype ι] S, V.idealInclusion S = U.cls ι S) ∧
     ∀ x, valuationPrimes 𝒰 x → V.mvPolynomialIffHyperfilter x = U.lim x := by

@@ -23,7 +23,7 @@ theorem rationalPointGtCard {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [F
     (hS : 100 ≤ S) (hΛ : S ^ 10 ≤ sc.ω.Λ) (hK0 : 0 ≤ K)
     (hRS : (Fintype.card σ : ℝ) * (sc.G + 1) ≤ S) (hBS : (Fintype.card σ : ℝ) * (sc.G + K) ≤ S)
     (hK : 10 ^ 4 * ((Fintype.card σ : ℝ) * (sc.G + 1) + 1) * Real.log S ≤ K) :
-    RationalPointInProof (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (Fintype.card σ * (sc.G + 1))
+    RationalPointInProof (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (Fintype.card σ * (sc.G + 1))
       (Fintype.card σ * (sc.G + K)) (Fintype.card σ * (sc.e + 1 / S)) := by
   intro X hX
   have hHyx_2 : ∀ α, IsUniformLocal fun o => X o α := ZeroFreeHalfPlane.volumeIco (X := fun α o => X o α) hX

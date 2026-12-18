@@ -118,7 +118,7 @@ theorem toC (h : subringInProof c υ a j) : ∃ f : MvPolynomial τ ℂ, matrixI
     rw [coeff_map]; exact algebraMapIff_2 _ (p.2 m)⟩, fun ψ => (comp_aeval_apply υ ψ.toIntAlgHom f).trans (eval₂_eq_eval_map _ _ _)⟩
 end subringInProof
 
-theorem normLePow (colLeSpan : ContainsSpecialLinearCardCondition) {α : Type} [LstSubgroupCondition ℂ α] (g : ContainsSpecialLinearImpl R) (n : contDiffAtEqFderiv ℂ α ≤ R) (n' : Fintype.card τ ≤ R) {S : α × (τ → ℂ) → Prop} (h : ElimCardValuationSubringCondition R S)
+theorem normLePow (colLeSpan : ContainsSpecialLinearCardCondition) {α : Type} [LstSubgroupCondition ℂ α] (g : IsLarge R) (n : contDiffAtEqFderiv ℂ α ≤ R) (n' : Fintype.card τ ≤ R) {S : α × (τ → ℂ) → Prop} (h : ElimCardValuationSubringCondition R S)
     {a : α} {b : MvPolynomial τ ℂ} (b0Impl : b ≠ 0) (hb : ∀ x, eval x b ≠ 0 → S (a, x)) :
     ∃ x : τ → ℕ, (∀ t, x t ≤ A 4 R) ∧ S (a, Nat.cast ∘ x) := by
   classical
@@ -131,7 +131,7 @@ theorem normLePow (colLeSpan : ContainsSpecialLinearCardCondition) {α : Type} [
   · choose y v w using fun t => Finset.mem_image.1 (u t)
     obtain rfl : Nat.cast ∘ y = x := funext w
     exact q.1 _ (o y fun t => Finset.mem_range_succ_iff.1 (v t))
-theorem algebraMapLocalization_4 (colLeSpan : ContainsSpecialLinearCardCondition) (g : ContainsSpecialLinearImpl R) (h : MatrixRootCondition R υ) {e : U} (he : IsIdempotentElem e) :
+theorem algebraMapLocalization_4 (colLeSpan : ContainsSpecialLinearCardCondition) (g : IsLarge R) (h : MatrixRootCondition R υ) {e : U} (he : IsIdempotentElem e) :
     MatrixRootCondition (A 20 R) (algebraMap U (Localization.Away e) ∘ υ) := by
   classical
   obtain ⟨n, top, supportEqUpdate⟩ := h

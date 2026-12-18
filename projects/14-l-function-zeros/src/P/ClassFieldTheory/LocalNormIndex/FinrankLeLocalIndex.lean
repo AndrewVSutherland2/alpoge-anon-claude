@@ -3,7 +3,7 @@ import P.ClassFieldTheory.KummerIndexBounds.LocalIndex
 import P.ClassFieldTheory.ArtinReciprocity.InertiaIffRamificationIdx
 import P.ClassFieldTheory.LocalNormIndex.IndexNeZero
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -136,7 +136,7 @@ theorem finrankLeLocalIndex (p : Ideal (𝓞 K)) (hp : p.IsMaximal)
     have := Q.2.2
     have : Q.1.IsMaximal := Ideal.IsMaximal.of_liesOver_isMaximal Q.1 p
     rw [Ideal.ramificationIdxIn_eq_ramificationIdx p Q.1 Gal(M/K)]
-    apply (DeductionImpl.IicPrimeCardCondition.inertiaIffRamificationIdx (K := K)).mp
+    apply (ClassFieldTheory.IicPrimeCardCondition.inertiaIffRamificationIdx (K := K)).mp
     by_contra h
     exact hunr ⟨Q.1, inferInstance, Q.2.2.over.symm, h⟩
   have hIdealIdentity_16 := Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn p (𝓞 M) Gal(M/K)
@@ -213,4 +213,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

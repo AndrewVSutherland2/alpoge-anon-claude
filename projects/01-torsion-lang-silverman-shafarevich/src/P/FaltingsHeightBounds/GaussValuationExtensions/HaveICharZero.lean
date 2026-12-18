@@ -36,16 +36,16 @@ public theorem haveICharZero_4 : ValuationNumberFieldCondition_2 := by
   let f : L₁ →+* F := (algebraMap AlgebraicClosureCarrier F).comp a₁
   let G : Finset F := Finset.univ.image (fun i => ψ₁ (T₁ i)) ∪ Finset.univ.image (fun k => ψ₁ (wittVector_5 k)) ∪
     Finset.univ.image (fun k => f (bQ k))
-  obtain ⟨artinLSeries, π, hBallMembership_3, hπ, -, -, hvalImpl⟩ := hvImpl.level G
-  have hByIdentity_754 : ∀ c : L₁, f c ∈ artinLSeries := by
+  obtain ⟨argumentInProof_132, π, hBallMembership_3, hπ, -, -, hvalImpl⟩ := hvImpl.level G
+  have hByIdentity_754 : ∀ c : L₁, f c ∈ argumentInProof_132 := by
     intro c
     rw [← bQ.sum_repr c, map_sum]
     exact sum_mem fun k _ => by
       rw [map_rat_smul]
-      exact SubfieldClass.qsmul_mem artinLSeries _ (hBallMembership_3 (by simp [G]))
-  have hByIdentity_803 : ∀ y : K₁, ψ₁ y ∈ artinLSeries := by
-    let P : IntermediateField L₁ K₁ := (artinLSeries.comap ψ₁).toIntermediateField fun c => by
-      show ψ₁ (algebraMap L₁ K₁ c) ∈ artinLSeries
+      exact SubfieldClass.qsmul_mem argumentInProof_132 _ (hBallMembership_3 (by simp [G]))
+  have hByIdentity_803 : ∀ y : K₁, ψ₁ y ∈ argumentInProof_132 := by
+    let P : IntermediateField L₁ K₁ := (argumentInProof_132.comap ψ₁).toIntermediateField fun c => by
+      show ψ₁ (algebraMap L₁ K₁ c) ∈ argumentInProof_132
       rw [← RingHom.comp_apply, hIsClosedEqIsClosedOfMemIrreducible.1]
       exact hByIdentity_754 c
     have hM : IntermediateField.adjoin L₁ (Set.range T₁) ≤ P := by
@@ -65,11 +65,11 @@ public theorem haveICharZero_4 : ValuationNumberFieldCondition_2 := by
   have hLeSupLeftIdentity_2 : L₁ ≤ L' := le_sup_left
   have hLeSupRightIdentity_7 : π ∈ L' := (le_sup_right : IntermediateField.adjoin ℚ {π} ≤ L₁ ⊔ IntermediateField.adjoin ℚ {π})
     (IntermediateField.mem_adjoin_simple_self ℚ π)
-  have hAlgebraMapEqBy_46 : ∀ c : L', algebraMap AlgebraicClosureCarrier F (c : AlgebraicClosureCarrier) ∈ artinLSeries := by
-    let Q : IntermediateField ℚ AlgebraicClosureCarrier := (artinLSeries.comap (algebraMap AlgebraicClosureCarrier F)).toIntermediateField fun r => by
-      show algebraMap AlgebraicClosureCarrier F (algebraMap ℚ AlgebraicClosureCarrier r) ∈ artinLSeries
+  have hAlgebraMapEqBy_46 : ∀ c : L', algebraMap AlgebraicClosureCarrier F (c : AlgebraicClosureCarrier) ∈ argumentInProof_132 := by
+    let Q : IntermediateField ℚ AlgebraicClosureCarrier := (argumentInProof_132.comap (algebraMap AlgebraicClosureCarrier F)).toIntermediateField fun r => by
+      show algebraMap AlgebraicClosureCarrier F (algebraMap ℚ AlgebraicClosureCarrier r) ∈ argumentInProof_132
       rw [eq_ratCast (algebraMap ℚ AlgebraicClosureCarrier) r, map_ratCast]
-      exact SubfieldClass.ratCast_mem artinLSeries r
+      exact SubfieldClass.ratCast_mem argumentInProof_132 r
     have hQ : L' ≤ Q := sup_le (fun c hc => hByIdentity_754 ⟨c, hc⟩) (IntermediateField.adjoin_simple_le_iff.mpr hπ)
     exact fun c => hQ c.2
   let b : L →+* L' := a.codRestrict L' fun x => hLeSupLeftIdentity_2 (hra ⟨x, rfl⟩)
@@ -87,7 +87,7 @@ public theorem haveICharZero_4 : ValuationNumberFieldCondition_2 := by
         (show (L₁ : Set AlgebraicClosureCarrier) ⊆ Set.range a' from fun c hc => ⟨⟨c, hLeSupLeftIdentity_2 hc⟩, rfl⟩))) h1
     exact RingHom.mem_fieldRange.mp h2
   · intro x
-    have hx : ψ' x ∈ artinLSeries := by
+    have hx : ψ' x ∈ argumentInProof_132 := by
       have h1 : ψ' x ∈ ψ'.fieldRange := RingHom.mem_fieldRange.mpr ⟨x, rfl⟩
       rw [hrange] at h1
       refine (Subfield.closure_le.mpr ?_) h1

@@ -19,7 +19,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -73,9 +73,9 @@ theorem existsValuationSubringNeZero (hH : NeZeroMeasurableConditionCondition L)
   obtain ⟨c₂, hc₂, hR⟩ := divisorsImageBound_2 hH
   refine ⟨c₂, fun c hc cF w sc g realInProof σ p κ _ _ K α₀ N N' _ _ hN hN' hS hS' hNN' Ls submoduleExpIdentity_33 hBaseChangeIdentity_2 rootsInProof _ Z hLogLeZ reflInProof_9 hU hU'
     m hm houseInProof_8 hpr => ?_⟩
-  let AlgebraicNumbersImpl : κ ⊕ Unit → ℕ := PhaseMapZeroEvenPhaseData.topBound_3 N rootsInProof
+  let argumentInProof_130 : κ ⊕ Unit → ℕ := PhaseMapZeroEvenPhaseData.topBound_3 N rootsInProof
   let naturalInProof_60 : κ ⊕ Unit → ℕ := PhaseMapZeroEvenPhaseData.topBound_3 N' rootsInProof
-  let X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ) := PhaseMapZeroEvenPhaseData.liftInProof_4 Ls Z
+  let X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ) := PhaseMapZeroEvenPhaseData.liftInProof_4 Ls Z
   let X' : ∀ γ, MixedSampleSpace → expIdentity w.D (naturalInProof_60 γ) := PhaseMapZeroEvenPhaseData.liftInProof_4 submoduleExpIdentity_33 Z
   let x : κ ⊕ Unit := .inl α₀
   let y : κ ⊕ Unit := .inr ()
@@ -96,7 +96,7 @@ theorem existsValuationSubringNeZero (hH : NeZeroMeasurableConditionCondition L)
   have hτ : 0 ≤ sc.τ / 4 := by
     have := le_trans (inv_pos.2 g.hValuePos).le K.logBound.1.1.2
     positivity
-  have hQ : (AlgebraicNumbersImpl y : ℝ) * sc.T ^ c ≤ AlgebraicNumbersImpl x := by
+  have hQ : (argumentInProof_130 y : ℝ) * sc.T ^ c ≤ argumentInProof_130 x := by
     show (rootsInProof : ℝ) * sc.T ^ c ≤ N α₀
     have h3 : (100 : ℝ) ^ 3 ≤ realInProof ^ 3 := pow_le_pow_left₀ (by norm_num) isOpenInProof_32 3
     have hb2 : 1 ≤ g.β ^ 2 := one_le_pow₀ hAddBound_15
@@ -115,7 +115,7 @@ theorem existsValuationSubringNeZero (hH : NeZeroMeasurableConditionCondition L)
     have := K.card
     have : realInProof ≤ realInProof ^ 4 := le_self_pow₀ (by linarith) (by norm_num)
     linarith
-  have hK : K.MeasurableConditionAlgebraic AlgebraicNumbersImpl _ := ExtendApplyExtendApplyTheory_2.algebraicNumbersInl K AlgebraicNumbersImpl (by rintro (α | _); exacts [hS α, hLogLeZ])
+  have hK : K.MeasurableConditionAlgebraic argumentInProof_130 _ := ExtendApplyExtendApplyTheory_2.algebraicNumbersInl K argumentInProof_130 (by rintro (α | _); exacts [hS α, hLogLeZ])
   have hK' : K.MeasurableConditionAlgebraic naturalInProof_60 _ := ExtendApplyExtendApplyTheory_2.algebraicNumbersInl K naturalInProof_60 (by rintro (α | _); exacts [hS' α, hLogLeZ])
   obtain ⟨lo, hi, hlo, hLoLeHi_2, hhi, logHeightLeNum, hPowEqBy_7⟩ := TEqExtendApplyTheory.primeLeIcc K α₀
   obtain ⟨divisorsImage, numInProof_5⟩ := IsGaloisNeZeroTheory.existsDivisorsImageAlgebraicNumbers K K.hCFBound (by omega) hK hν hX hxy hQ σ le_rfl
@@ -127,7 +127,7 @@ theorem existsValuationSubringNeZero (hH : NeZeroMeasurableConditionCondition L)
     (by rw [← hcard]; exact logHeightLeNum) c₀ ul gMemMvPolynomial hcard evalEvalInProof_14 (by rw [numInProof_5.1]; exact hinj)
     (by rw [numInProof_5.1]; exact hneg) logMax_18
   subst hD
-  obtain ⟨Λ, hΛ, -⟩ := K.good (κ ⊕ Unit) AlgebraicNumbersImpl Sum.inl Sum.inl_injective hN
+  obtain ⟨Λ, hΛ, -⟩ := K.good (κ ⊕ Unit) argumentInProof_130 Sum.inl Sum.inl_injective hN
   obtain ⟨Λ', hValueNonneg_27, -⟩ := K.good (κ ⊕ Unit) naturalInProof_60 Sum.inl Sum.inl_injective hN'
   have e₀ : Λ.mvPolynomialEqAeval X = K.U.rationalPointEqOne N hN Ls := hΛ X hValueNonneg_33
   have e₁ : Λ'.mvPolynomialEqAeval X' = K.U.rationalPointEqOne N' hN' submoduleExpIdentity_33 := hValueNonneg_27 X' hU'
@@ -162,4 +162,4 @@ theorem existsValuationSubringNeZero (hH : NeZeroMeasurableConditionCondition L)
   rw [e₀, e₁] at key
   exact key
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

@@ -34,7 +34,7 @@ theorem mulIdentity_7 (A : PrimrecConstCondition m n ℤ) (B : PrimrecConstCondi
 theorem mulIdentity_4 (A : PrimrecConstCondition m n ℚ) (B : PrimrecConstCondition n k ℚ) : matrixInProof_4 (A * B) = matrixInProof_4 A * matrixInProof_4 B := Matrix.map_mul (f := Rat.castHom ℝ)
 theorem isUnitIdentity {α : FlipCondition n ℚ} (h : α.rank = n) : IsUnit α.det := (isUnit_iff_isUnit_det _).1 (mulVec_surjective_iff_isUnit.1
   (LinearMap.range_eq_top.1 (Submodule.eq_top_of_finrank_eq (h.trans (Module.finrank_fin_fun ℚ).symm))))
-theorem subtypeSubring (lv : F.CanonicalHeightsImpl) : CastMatrixCondition_2 := fun D => by
+theorem subtypeSubring (lv : F.MemCongruenceSubgroupIff) : CastMatrixCondition_2 := fun D => by
   refine ⟨fun g ⟨⟨w, e⟩, a⟩ y u v => ?_, fun γ g y u e => congrArg Subtype.val (AutomorphicForms.P.vEqAlgebraicIndependent lv dvd_rfl u ⟨γ, g⟩ e)⟩
   have d := congrArg det (MvPolynomialIsHomogeneousCondition.isKillingDistinct a (e ▸ w.mul_inv))
   rw [det_mul, det_mul, det_transpose, mul_right_comm, mul_eq_right₀ (detNeZero D.mem), ← Int.cast_det] at d
@@ -124,7 +124,7 @@ theorem neIffReplaceGt {ι : Type} {x : ι → ℂ} (x0 : x ≠ 0) {σ : ℂ ≃
   have b := (map_ne_zero σ).2 a
   exact ⟨σ (x j) / x j, div_ne_zero b a, funext fun i => by
     rw [Pi.smul_apply, smul_eq_mul, div_mul_comm, ← f, map_div₀, div_mul_cancel₀ _ b]⟩
-theorem mulMembership (lv : F.CanonicalHeightsImpl) (matrixInProof_26 : CoreConditionSpanInsertCondition) (S : EvenAevalIdentityValuationData) : AddSubgroupMatrixCondition S := fun D ℓ _ y m => by
+theorem mulMembership (lv : F.MemCongruenceSubgroupIff) (matrixInProof_26 : CoreConditionSpanInsertCondition) (S : EvenAevalIdentityValuationData) : AddSubgroupMatrixCondition S := fun D ℓ _ y m => by
   classical
   generalize S.C D = C
   have co : ∀ {σ u}, C.SrcTgtCoreConditionToRData σ y y u → ExpSymMatrixCondition u := fun t => (C.wf _ _ _ _ t).2.2.2.1

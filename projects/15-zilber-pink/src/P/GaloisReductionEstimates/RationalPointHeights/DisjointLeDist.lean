@@ -7,7 +7,7 @@ public import P.GaloisReductionEstimates.RationalPointHeights.ValueNonneg
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.BinEntropyLogCondition
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -17,7 +17,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L)
@@ -53,4 +53,4 @@ theorem disjointLeDist {algebraMapInProof : ℝ} {m0 : ℕ} (hL : ModelCondition
     rw [hDw]
     nlinarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep

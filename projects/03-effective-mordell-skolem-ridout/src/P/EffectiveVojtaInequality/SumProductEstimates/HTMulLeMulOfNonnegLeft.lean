@@ -184,7 +184,7 @@ private lemma submoduleEqTop_23 {k : ℕ} (v : Fin k → K) (hvImpl : Algebra.ad
 
 private theorem finrankLeLog (r : ℕ) (K : Type) [Field K] [NumberField K] (k : ℕ) (u : Fin k → K) (T : ℝ)
     (hr : finrank ℚ K ≤ r) (hT : 0 ≤ T) (hu : IntermediateField.adjoin ℚ (Set.range u) = ⊤)
-    (hT' : ∀ j, affineHeightImpl (u j) ≤ T) :
+    (hT' : ∀ j, absoluteLogHeight (u j) ≤ T) :
     Real.log |(discr K : ℝ)| ≤ finrank ℚ K * (4 * r ^ 2 * T + 2 * Real.log r.factorial) := by
   classical
   set d := finrank ℚ K with hd
@@ -195,7 +195,7 @@ private theorem finrankLeLog (r : ℕ) (K : Type) [Field K] [NumberField K] (k :
   have hH : ∀ j, mulHeight₁ (u j) ≤ Real.exp (d * T) := by
     intro j
     have h := hT' j
-    rw [affineHeightImpl, div_le_iff₀ hdR] at h
+    rw [absoluteLogHeight, div_le_iff₀ hdR] at h
     rw [← Real.exp_log (mulHeight₁_pos (u j))]
     exact Real.exp_le_exp.2 (by rw [← logHeight₁_eq_log_mulHeight₁]; linarith)
   set R := Real.exp (2 * d * T) with hSubmoduleConditionEqMaxSubmodule

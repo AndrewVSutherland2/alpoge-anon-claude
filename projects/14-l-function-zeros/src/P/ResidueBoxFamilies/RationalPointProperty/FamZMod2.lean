@@ -40,13 +40,13 @@ theorem cellLeExp (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : 
       RationalPointInProof y R' D o → distLeAdd y S Λ e →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_230 η m α.2).of_applyInProof h η) y (3 * sc.n * Real.log sc.Y) U δ →
       (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((matrixInProof_223 kl hMap m α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
-        Le zMod_2 y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) e₁) →
+        Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl) e₁) →
       RationalPointInProof (famZMod_23 W y) (5 * R' + Θ ^ C) (5 * D + sc.T ^ c) (5 * o + sc.T ^ (-(49 / 50 : ℝ))) ∧
       distLeAdd (famZMod_23 W y) (sc.T ^ (1 / 1000 : ℝ)) (5 * Λ + 100) (5 * e) ∧
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_128 η m α.2).of_applyInProof h η) (famZMod_23 W y) (3 * sc.n * Real.log sc.Y) (U - 10 * Real.log sc.T)
         (5 * δ + oneInProof sc 9) ∧
       ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
-        Le zMod_2 (famZMod_23 W y) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (5 * e₁ + 5 * e + oneInProof sc 9) := by
+        Le zMod_2 (famZMod_23 W y) (FamImpl.pi fun α => (ζ α).toFamImpl) (5 * e₁ + 5 * e + oneInProof sc 9) := by
   obtain ⟨a1, k1Impl⟩ := BaseBoxTheory.sLePow_5 hH
   obtain ⟨a2, k2Impl⟩ := BaseBoxTheory.sLePow_6 hH
   obtain ⟨a3, k3⟩ := BaseBoxTheory.sLePow_7 hH

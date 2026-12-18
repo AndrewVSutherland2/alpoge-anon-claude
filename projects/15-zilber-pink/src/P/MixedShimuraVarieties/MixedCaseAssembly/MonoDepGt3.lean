@@ -141,14 +141,14 @@ theorem monoDepGt (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanonica
       exact (mul_eq_zero.1 ((ev w).symm.trans this)).resolve_left (pow_ne_zero _ (inv_ne_zero hk))
     have hCountableRange := al b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)
     have evalEqFderiv := (finsuppStrictBound b.r b.𝔲 b.𝒟 h3 b.B _ _ _ (bs _)).2
-    have statement_eq_proof_type : ∀ x z x', submoduleInProof_25 l lieInProof_139 t x x' → submoduleInProof_25 l lieInProof_139 t z x' → z ∈ submoduleSubmodule l x := fun x z x' c d =>
+    have argumentInProof_159 : ∀ x z x', submoduleInProof_25 l lieInProof_139 t x x' → submoduleInProof_25 l lieInProof_139 t z x' → z ∈ submoduleSubmodule l x := fun x z x' c d =>
       ⟨⟨d.1.1.1, by simpa using sub_mem c.2.1.2 d.2.1.2⟩, d.1.2.1, by simpa using sub_mem c.2.2.2.1.2 d.2.2.2.1.2⟩
     obtain ⟨_, ⟨x', d, x, ⟨q, w⟩, rfl⟩, hZImpl⟩ := evalEqFderiv _ {Z | ∃ x' ∈ fixedFieldMemIcc (B := b.B.up h) M {p'}, ∃ x, (OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 x.1 ∧ submoduleInProof_25 l lieInProof_139 t x x') ∧ Z = fixedFieldMemIcc M (submoduleSubmodule l x)} s0
       ((Set.countable_range fun q : SiegelModularVarieties.submoduleAddSubmonoid (g + b.r) × memPts b.B.E.n =>
         fixedFieldMemIcc M {x | submoduleInProof_25 l lieInProof_139 t x (valuationStrictBound (B := b.B.up h) q.1 q.2 p')}).mono (by
           rintro _ ⟨_, ⟨γ, -, δ, -, p₀, e, rfl⟩, x, ⟨-, w⟩, rfl⟩
           rw [show p₀ = p' from e] at w
-          exact ⟨(γ, δ), congrArg _ (Set.ext fun z => ⟨statement_eq_proof_type x z _ w, w.move l1⟩)⟩))
+          exact ⟨(γ, δ), congrArg _ (Set.ext fun z => ⟨argumentInProof_159 x z _ w, w.move l1⟩)⟩))
       (by rintro _ ⟨_, -, x, w, rfl⟩; exact (hCountableRange l x w.2.1 u).1.1) fun w hw => by
         obtain ⟨c1, -, x, c, x', d, q⟩ := hAlgOfSize w hw
         obtain ⟨w₀, e, o, -⟩ := xMembership_5 a (Set.singleton_subset_iff.2 c1) c

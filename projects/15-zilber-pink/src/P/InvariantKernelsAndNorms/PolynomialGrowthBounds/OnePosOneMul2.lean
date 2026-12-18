@@ -34,8 +34,8 @@ theorem onePosOneMul_3 (k : ModelClosedConditionCondition) (fractionRingAlgebraM
     have k1Impl : |(isKillingDistinct D.L ℤ).det| ≤ (B + (isKillingDistinct D.L ℤ).det.natAbs : ℕ) := by push_cast; omega
     obtain ⟨B₀, hB⟩ := AutomorphicForms.P.fieldIdentity (D := D)
     obtain ⟨C', P⟩ := existsAddSubmonoid h hB k a C0 e
-    obtain ⟨y, hy, Z, -, s⟩ := (mvPolynomialTop_11 polynomialMvPolynomial topEquivFin n g q).matrixRelativeInequalityAt D l r τ _ n1 s1 k1Impl h x hx
-    obtain ⟨_, _, _, -, t⟩ := (matrixSubring_5 fractionRingAlgebraMap nu morSubalgebraEndGt mvPolynomialInProof_15 sp n g q).matrixRelativeInequalityAt D l r τ _ n1 s1 k1Impl h
+    obtain ⟨y, hy, Z, -, s⟩ := (mvPolynomialTop_11 polynomialMvPolynomial topEquivFin n g q).matrixSizeBoundAt D l r τ _ n1 s1 k1Impl h x hx
+    obtain ⟨_, _, _, -, t⟩ := (matrixSubring_5 fractionRingAlgebraMap nu morSubalgebraEndGt mvPolynomialInProof_15 sp n g q).matrixSizeBoundAt D l r τ _ n1 s1 k1Impl h
     obtain ⟨_, _, -, t1, t2⟩ := (t Z _ le_rfl).2 y hy s
     exact comapAlgebraMap_2 h hB P hy t1.1 t2.1 ⟨(γ, δ), m, c1, c2, c3Impl⟩ hx⟩
 end PureShimura.InvariantKernel.R

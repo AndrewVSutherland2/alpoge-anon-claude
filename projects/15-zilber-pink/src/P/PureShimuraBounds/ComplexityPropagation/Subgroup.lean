@@ -7,7 +7,7 @@ open Matrix PureShimura.L PureShimura.Lie Complex
 variable {n m r : ℕ} {L : LieLattice n} {L' : LieLattice m} {E E' : IntermediateField ℚ ℂ} {A : Matrix (Fin r) (Fin r) ℤ} {J : MatrixMvPolynomialCondition m ℝ}
 theorem fullIdentity_3 {e f : Fin r → MatrixMvPolynomialCondition n ℂ} {c : Fin r → ℂ} (t : ConstVarSaturationData L E A e f c) (cm : FiniteDimensionalStarCondition E) (aevalIff_3 : TwoNegPosLieSubalgebraData A ∧ 0 < r) (F : BaseBaseInjAckData L E e f) {J : MatrixMvPolynomialCondition n ℝ} {μ : valuationSubringArithmeticAction → Fin r → ℤ}
     (h : ∀ σ i, B L (comapIdentity J) (S σ (e i)) = (I * μ σ i) • S σ (e i))
-    (g : ∀ W, Lie.Sub L W → (∀ σ, ∀ x ∈ submoduleInProof_24 L e f, S σ x ∈ W) → ⊤ ≤ W) : ∃ P : IntermediateFieldMatrixSubmoduleData L J E A ⊤, P.FullImpl ∧ P.μ = μ ∧ P.e = e ∧ P.f = f := by
+    (g : ∀ W, Lie.Sub L W → (∀ σ, ∀ x ∈ submoduleInProof_24 L e f, S σ x ∈ W) → ⊤ ≤ W) : ∃ P : IntermediateFieldMatrixSubmoduleData L J E A ⊤, P.ConjugatesCommute ∧ P.μ = μ ∧ P.e = e ∧ P.f = f := by
   have evalEqSuccAbove : ∀ x, x ∈ integralBound (⊤ : CoeffConstantZeroCondition n) := fun x => toCMemIntegralBound.2 fun _ => trivial
   refine ⟨⟨e, f, c, μ, aevalIff_3, fun i => ⟨t.e0 i, fun k => ⟨t.toSubmoduleInProof_2 i k, t.memSupportIffCoeffSum i k⟩, t.starIdentity_2 i⟩, fun i j =>
     ⟨(t.he i j).trans (Int.cast_smul_eq_zsmul ℂ _ _), t.efImpl i j⟩, h, fun σ i j => ?_, ⟨⟨fun _ _ _ _ => evalEqSuccAbove _, fun _ _ => evalEqSuccAbove _⟩,
@@ -93,7 +93,7 @@ theorem existsMatrixMatrix_2 (a2 : SiegelModularVarieties.F.SubfieldCountableCon
       (∀ σ x, Θ *ᵥ S σ (matrixInProof_49 φ *ᵥ x) = π (S σ x)) ∧ ∀ (σ : valuationSubringArithmeticAction) x, Θ *ᵥ S σ (ι x) = if σ θ = θ then π (S σ x) else 0) ∧
     RankMatrixCondition L L' φ ∧ matrixInProof_65 φ *ᵥ J ∈ pts L ∧ (⊤ ≤ Submodule.span ℚ {v | ∃ (ω : FlipCondition n ℚ) (x : MatrixMvPolynomialCondition m ℚ), (∀ z, ω * ad L ℚ z = ad L ℚ z * ω) ∧
       v = ω *ᵥ φ.map (Int.cast : ℤ → ℚ) *ᵥ x}) ∧
-    ∃ P' : IntermediateFieldMatrixSubmoduleData L (matrixInProof_65 φ *ᵥ J) E A ⊤, P'.FullImpl ∧ P'.μ = P.μ ∧ P'.e = ι ∘ P.e ∧ P'.f = ι ∘ P.f := by
+    ∃ P' : IntermediateFieldMatrixSubmoduleData L (matrixInProof_65 φ *ᵥ J) E A ⊤, P'.ConjugatesCommute ∧ P'.μ = P.μ ∧ P'.e = ι ∘ P.e ∧ P'.f = ι ∘ P.f := by
   obtain ⟨L, Θ, φ, Ω, hβ, inj, hm, hφ, mvPowerSeriesPderiv, ind⟩ := injectiveMemN primrecGtPair valueNeZero_6 l β
   have ex : ∀ u v, (∀ σ, Θ *ᵥ S σ u = Θ *ᵥ S σ v) → u = v := fun u v a =>
     sub_eq_zero.1 (algebraMapIdentity_4 a2 inj _ fun σ => by rw [map_sub, mulVec_sub, a, sub_self])

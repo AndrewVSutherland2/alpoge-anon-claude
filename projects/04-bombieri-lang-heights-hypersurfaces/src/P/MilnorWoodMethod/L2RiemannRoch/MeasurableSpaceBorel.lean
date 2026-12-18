@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -54,4 +54,4 @@ theorem measurableSpaceBorel : ModelConditionCondition_65 := by
     g x * ENNReal.ofReal (1 + detIdentity ((U.slice a).p x)) < ⊤
   exact lt_of_eq_of_lt (lintegral_congr fun z => measurableSpaceBorel.sliceEqCons_4 U a g z) ha
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

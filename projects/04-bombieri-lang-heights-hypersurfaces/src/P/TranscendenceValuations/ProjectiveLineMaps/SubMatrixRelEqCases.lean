@@ -47,7 +47,7 @@ theorem supportIdentity_33 (m0 : mvPolynomialInProof_2.modelInProof_2) {K : Type
   obtain ⟨-, -, -, -, -, hact, -⟩ := m0 K de g
   apply MvPolynomial.funext
   intro v
-  have e1 : MvPolynomial.eval v (![g.F, g.G] i) = g.arithmeticActionImpl v i := by fin_cases i <;> rfl
+  have e1 : MvPolynomial.eval v (![g.F, g.G] i) = g.evalVec v i := by fin_cases i <;> rfl
   rw [e1, hact v i, mvPolynomialEqSum_3]
 
 def mNePolynomial (de : ℕ) (a : Fin (de + 1) → E) : E[X] := ∑ k : Fin (de + 1), C (a k) * X ^ (k : ℕ)
@@ -255,7 +255,7 @@ theorem mvPolynomialInProof_598 (m0 : mvPolynomialInProof_2.modelInProof_2) : mv
   choose y hy using hMvPolynomialIdentity_32
   have hSizeEqBy_3 : ∀ x ∈ T, SubMatrixRelEqCases de comapIffValuation (homogeneousCoords (x.map s)) (fun i => s (homogeneousCoords (y x) i)) := by
     intro x hx
-    have h1 := mulIdentity_826 (g.arithmeticActionImpl (homogeneousCoords (x.map s))) _ (hy x hx)
+    have h1 := mulIdentity_826 (g.evalVec (homogeneousCoords (x.map s))) _ (hy x hx)
     rw [finCasesGt_4 s (y x)] at h1
     unfold SubMatrixRelEqCases
     rw [← hact (homogeneousCoords (x.map s)) 0, ← hact (homogeneousCoords (x.map s)) 1]

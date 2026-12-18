@@ -18,9 +18,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.HNcardDvdAbsTheory
+namespace ArtinLSeries.ProductFamilyEstimates.HNcardDvdAbsTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl ArtinLSeries.CutOutInWeightImpl.matrixInProof_102 ArtinLSeries.IndicatorProfiles
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates ArtinLSeries.ProductFamilyEstimates.matrixInProof_102 ArtinLSeries.IndicatorProfiles
 
 private theorem idealInclusionEqU (p : ℕ) [NeZero p] (u : OnePoint (ZMod p)) : ∃ s : SpecAlgebraicClosureCarrier, s.idealInclusion p = u := by
   induction u using OnePoint.rec with
@@ -52,12 +52,12 @@ private theorem matrixCore_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {m n : 
   exact spanIdentity_8 _ _
 
 private theorem matrixMulVec_3 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hr : 1 ≤ r) (i : ℕ) :
-    ShiftedCoefficientFamilies.mulVecInProof (2 * r : ℝ≥0) (fun b : Unit × Fin (artinLSeriesCutOutInWeight β r + 1) => dotProductInProof h η β r k₀ i (b.2 : ℕ)) () =
-      GaloisConjugateShifts.artinLSeries_2 (artinLSeriesCutOutInWeight β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
+    ShiftedCoefficientFamilies.mulVecInProof (2 * r : ℝ≥0) (fun b : Unit × Fin (stepCount β r + 1) => dotProductInProof h η β r k₀ i (b.2 : ℕ)) () =
+      GaloisConjugateShifts.artinLSeries_2 (stepCount β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
         ((countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η) := by
   funext l j μ
   have hr0 : (0 : ℝ≥0) < r := by exact_mod_cast hr
-  have hpos : (((artinLSeriesCutOutInWeight β r - (l : ℕ) : ℕ) : ℝ≥0) + 2 * r) ≠ 0 :=
+  have hpos : (((stepCount β r - (l : ℕ) : ℕ) : ℝ≥0) + 2 * r) ≠ 0 :=
     (add_pos_of_nonneg_of_pos (by positivity) (by positivity)).ne'
   simp only [ShiftedCoefficientFamilies.mulVecInProof, dotProductInProof, matrixInProof_329, MatrixInProof.of_applyInProof, GaloisConjugateShifts.artinLSeries_2, Pi.smul_apply, smul_eq_mul]
   split_ifs
@@ -73,10 +73,10 @@ theorem existsOnePointZMod_3 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDo
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
     ∀ P ∈ sc.ω.S, ∀ i : ℕ, ∃ (h7 : 7 ≤ (P : ℕ)) (L : PolynomialAPosMeasurableCondition (P : ℕ) sc.n) (B : Set ℝ)
       (N : Finset (OnePoint (ZMod (P : ℕ)))) (ℓ : OnePoint (ZMod (P : ℕ)) → SpecAlgebraicClosureCarrier) (s : SpecAlgebraicClosureCarrier),
-      1 ≤ sc.n ∧ artinLSeriesCutOutInWeight β r < (P : ℕ) ∧ N.card = 3 ∧ (∀ v, (ℓ v).idealInclusion (P : ℕ) = v) ∧ MeasurableSetPolynomialCondition L B ∧
-      ∀ E : MixedSampleSpace → Unit × Fin (artinLSeriesCutOutInWeight β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
+      1 ≤ sc.n ∧ stepCount β r < (P : ℕ) ∧ N.card = 3 ∧ (∀ v, (ℓ v).idealInclusion (P : ℕ) = v) ∧ MeasurableSetPolynomialCondition L B ∧
+      ∀ E : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
         coreInProof_34 h η β r k₀ w sc.n i P E = (((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r)⁻¹ •
-          coneRevIdealInclusion (w.sys P h7) L (artinLSeriesCutOutInWeight β r) N ℓ (fun _ => 0) (fun o l => E o ((), l)) s := by
+          coneRevIdealInclusion (w.sys P h7) L (stepCount β r) N ℓ (fun _ => 0) (fun o l => E o ((), l)) s := by
   classical
   obtain ⟨c, hc⟩ := HPosCoeInvTheory.subalgebraLeCard
   refine ⟨c, ?_⟩
@@ -111,11 +111,11 @@ theorem existsOnePointZMod_3 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDo
     simp only [N]
     rw [Finset.card_image_of_injective _ (injectiveGtIdealInclusion naturalInProof_35)]
     simp
-  have hHNcard : MeasurableConditionCondition sc.n (GaloisConjugateShifts.artinLSeries_2 (artinLSeriesCutOutInWeight β r) L.b L.c) := fun l =>
+  have hHNcard : MeasurableConditionCondition sc.n (GaloisConjugateShifts.artinLSeries_2 (stepCount β r) L.b L.c) := fun l =>
     measurableCondition_13 (GaloisConjugateShifts.MeasureTheoryBigOperatorsTheory.measurableCondition_15 L.measurableConditionPolynomial_2 L.measurableConditionPolynomial l) (by rw [hderivLift]; exact hrn)
   refine ⟨naturalInProof_35, L, expLog_3 h η k₀, N, ℓ, some 0, sc.nBound, asIdealInProof_4, hNcard, hℓ, finrankLog_3, fun E hE => ?_⟩
   have hZImpl : IsUniformLocal fun o l => E o ((), l) :=
-    hE.comp (ArithmeticProofFramework.ResidueGeometry.uniqueApplySymmApply (Equiv.arrowCongr (Equiv.punitProd (Fin (artinLSeriesCutOutInWeight β r + 1))) (Equiv.refl _)))
+    hE.comp (ArithmeticProofFramework.ResidueGeometry.uniqueApplySymmApply (Equiv.arrowCongr (Equiv.punitProd (Fin (stepCount β r + 1))) (Equiv.refl _)))
   have hptImpl : ShiftedCoefficientFamilies.onePointZMod_21 (P : ℕ) (0, 1) = SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some 0) := by
     simp [ShiftedCoefficientFamilies.onePointZMod_21, SpecAlgebraicClosureCarrier.idealInclusion]
   unfold coreInProof_34 IndicatorProfiles.coneRevIdealInclusion
@@ -130,4 +130,4 @@ theorem existsOnePointZMod_3 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDo
   rw [dif_pos hex, hIdealInclusionEqDifPos, coneRevEq (w.sys P naturalInProof_35) hHNcard L.a hZImpl, matrixCore_3 P naturalInProof_35, matrixMulVec_3 hN.hOneLeR,
     ← hLbImpl, ← hLc, hL1Impl]
 
-end ArtinLSeries.CutOutInWeightImpl.HNcardDvdAbsTheory
+end ArtinLSeries.ProductFamilyEstimates.HNcardDvdAbsTheory

@@ -93,7 +93,7 @@ section spec
 variable {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k : ℕ} {p : ℕ} [Fact p.Prime]
 
 private theorem addBound_32 (hn : 0 < n) (l : subgroupInProof ι κ φ s) : subgroupInProof_11 ι κ φ n s l ≤ n := by
-  rcases l with m | c | castGt | maxScaledMinorRatio | u <;> simp [subgroupInProof_11] <;> omega
+  rcases l with m | c | castGt | matrixMvPolynomial | u <;> simp [subgroupInProof_11] <;> omega
 
 theorem inrMemSubgroup (i j : Fin s) (f : φ) :
     (.inr (.inr (.inl (j, f))) : subgroupInProof ι κ φ s) ∈ (subgroupInProof_10 κ i : Finset (subgroupInProof ι κ φ s)) := by

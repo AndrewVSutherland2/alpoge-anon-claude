@@ -72,7 +72,7 @@ theorem relInProof_5 {r : ℕ} (hr : 2 ≤ r) (i : Fin 7) : Bd (rel r i) (6 * r 
   have submoduleInProof_41 := fun y : LtImpl r => (x y).valuationLePow (n' := 6 * r ^ 4) (by omega)
   fin_cases i
   · have := ((submoduleInProof_41 LtImpl.aevalEqCoeff).intermediateFieldGt (((finrankEqSubmodule 0).mul ((finrankEqSubmodule 2).mul (x (LtImpl.q 1)))).valuationLePow (by omega))).intermediateFieldGt
-      (((finrankEqSubmodule 0).mul ((((x LtImpl.eighthPowerDifference).pow r).mul (finrankEqSubmodule 1)).mul (x (LtImpl.q 2)))).valuationLePow (by omega))
+      (((finrankEqSubmodule 0).mul ((((x LtImpl.equivPerm_2).pow r).mul (finrankEqSubmodule 1)).mul (x (LtImpl.q 2)))).valuationLePow (by omega))
     convert this.mono (c' := 3) (by norm_num) using 1
     simp only [rel, Fin.zero_eta, Matrix.cons_val_zero]
     ring
@@ -82,7 +82,7 @@ theorem relInProof_5 {r : ℕ} (hr : 2 ≤ r) (i : Fin 7) : Bd (rel r i) (6 * r 
     simp only [rel, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero]
     ring
   · exact ((submoduleInProof_41 LtImpl.a).intermediateFieldGt ((((x LtImpl.coeffGt).pow r).mul (x LtImpl.aevalEqCoeff)).valuationLePow (by omega))).mono (by norm_num)
-  · exact ((submoduleInProof_41 LtImpl.b).intermediateFieldGt ((((x LtImpl.eighthPowerDifference).pow r).mul (x LtImpl.b0Impl)).valuationLePow (by omega))).mono (by norm_num)
+  · exact ((submoduleInProof_41 LtImpl.b).intermediateFieldGt ((((x LtImpl.equivPerm_2).pow r).mul (x LtImpl.b0Impl)).valuationLePow (by omega))).mono (by norm_num)
   · have := ((submoduleInProof_41 LtImpl.c).intermediateFieldGt (submoduleInProof_41 LtImpl.a)).intermediateFieldGt (submoduleInProof_41 LtImpl.b)
     rw [sub_sub] at this
     exact this

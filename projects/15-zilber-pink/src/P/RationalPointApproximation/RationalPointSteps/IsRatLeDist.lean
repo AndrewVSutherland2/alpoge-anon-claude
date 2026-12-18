@@ -15,8 +15,8 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl.MulNonnegIffOfPosLeftHRTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MulNonnegIffOfPosLeftHRTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -300,4 +300,4 @@ theorem isRatLeDist_3 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
     show dist y z ≤ dist (w.resInProof (w.pairNode P hAttach_2) y) (w.resInProof (w.pairNode P hAttach_2) z) + δ
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

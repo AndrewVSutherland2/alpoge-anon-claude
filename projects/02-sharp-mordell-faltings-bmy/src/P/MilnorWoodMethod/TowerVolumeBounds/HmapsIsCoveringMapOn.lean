@@ -97,11 +97,11 @@ section Tower
 
 variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 
-private def principalInProof (A : TowerConstantsImpl X) (ι : Y → X) (g : A.G) (q : {q : Y × A.Z // ι q.1 = A.π q.2}) :
+private def principalInProof (A : CoveringTower X) (ι : Y → X) (g : A.G) (q : {q : Y × A.Z // ι q.1 = A.π q.2}) :
     {q : Y × A.Z // ι q.1 = A.π q.2} :=
   ⟨(q.1.1, g • q.1.2), by rw [A.principal.inv]; exact q.2⟩
 
-private theorem continuousPrincipal (A : TowerConstantsImpl X) (ι : Y → X) (g : A.G) :
+private theorem continuousPrincipal (A : CoveringTower X) (ι : Y → X) (g : A.G) :
     Continuous (principalInProof A ι g) :=
   Continuous.subtype_mk ((continuous_fst.comp continuous_subtype_val).prodMk
     ((A.principal.cont g).comp (continuous_snd.comp continuous_subtype_val))) _

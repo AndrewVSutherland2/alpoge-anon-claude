@@ -220,7 +220,7 @@ open Polynomial (aeval)
 variable {D : Dt} {R b : ℕ}
 theorem ValuationMatrixCondition.sNeMass {n H B : ℕ} {β : FlipCondition n ℚ} : ValuationMatrixCondition H β → H ≤ B → subalgebraInProof_3 B β
   | ⟨_, _, d0, a, b⟩, l => fun i j => AckLeAckLtAckRightTheory.subringMono (R := H) (pNeNatDegree_3 d0 a (b i j).1 (b i j).2) l
-theorem coneImpl (D : Dt) : ∀ᶠ u : ℝ in atTop, ‖D.y₀‖ ≤ u ∧ ∀ v : MatrixMvPolynomialCondition D.n ℝ, ‖v - u • D.y₀‖ ≤ 1 → ∃ x ∈ D.X, ad D.L ℝ x *ᵥ v = 0 := by
+theorem eventually_exists_ad_mulVec_eq_zero (D : Dt) : ∀ᶠ u : ℝ in atTop, ‖D.y₀‖ ≤ u ∧ ∀ v : MatrixMvPolynomialCondition D.n ℝ, ‖v - u • D.y₀‖ ≤ 1 → ∃ x ∈ D.X, ad D.L ℝ x *ᵥ v = 0 := by
   obtain ⟨c, -, h⟩ := SupportMonomialDegCondition.evalGt D.n
   have k : Continuous fun v => c * InvariantKernel.derivLogDeriv D D.y₀ v := by unfold InvariantKernel.derivLogDeriv InvariantKernel.instValuationSubringMax; fun_prop
   obtain ⟨ε, ε0, e⟩ := Metric.eventually_nhds_iff.1 ((k.tendsto D.y₀).eventually (gt_mem_nhds (a := 1) (by simp [InvariantKernel.derivLogDeriv, InvariantKernel.instValuationSubringMax])))

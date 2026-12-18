@@ -69,7 +69,7 @@ theorem idealEqLog {R S : Type} [CommRing R] [CommRing S] [Algebra R S] [Module.
   · rintro ⟨θ, rfl, rfl⟩
     rw [← Polynomial.hom_eval₂, ← Polynomial.aeval_def, Algebra.aeval_self_charpoly_lmul, map_zero]
 
-theorem towerImpl {R ι : Type} [CommRing R] (P : ι → Polynomial R) (hP : ∀ i, (P i).Monic) (U : Finset ι) :
+theorem exists_adjoin_roots {R ι : Type} [CommRing R] (P : ι → Polynomial R) (hP : ∀ i, (P i).Monic) (U : Finset ι) :
     ∃ (S : Type) (_ : CommRing S) (_ : Algebra R S) (β : ι → S), Module.Free R S ∧ Module.Finite R S ∧
       (∀ i ∈ U, Polynomial.aeval (β i) (P i) = 0) ∧ ∀ (χ : R →+* ℂ) (b : ι → ℂ), (∀ i ∈ U, (P i).eval₂ χ (b i) = 0) →
         ∃ θ : S →+* ℂ, θ.comp (algebraMap R S) = χ ∧ ∀ i ∈ U, θ (β i) = b i := by
@@ -98,7 +98,7 @@ theorem elim {R R₀ ι : Type} [CommRing R] [CommRing R₀] [Fintype ι] (c : R
     (Q : Polynomial (MvPolynomial ι R₀)) (hQ : Q.Monic) (r : R) (j : ℕ) : ∃ N : Polynomial R, N.Monic ∧ ∀ (χ : R →+* ℂ) τ,
       N.eval₂ χ τ = 0 ↔ ∃ (b : ι → ℂ) (a : ℂ), (∀ i, (P i).eval₂ χ (b i) = 0) ∧ Q.eval₂ (eval₂Hom (χ.comp c) b) a = 0 ∧
         χ r * a ^ j = τ := by
-  obtain ⟨S, _, _, β, _, _, h1, h2⟩ := towerImpl P hP Finset.univ
+  obtain ⟨S, _, _, β, _, _, h1, h2⟩ := exists_adjoin_roots P hP Finset.univ
   let Q' := Q.map (eval₂Hom ((algebraMap R S).comp c) β)
   have := (hQ.map (eval₂Hom ((algebraMap R S).comp c) β)).free_adjoinRoot
   have := (hQ.map (eval₂Hom ((algebraMap R S).comp c) β)).finite_adjoinRoot

@@ -95,7 +95,7 @@ theorem sizesEqSubringMembership (sizesInProof_7 : PrimesCardCondition_4) (isInt
   have hlift : ∀ (z : ℝ) (j : Fin n), ∃ (y : A.M.F) (B : Finset Nat.Primes),
       W.t ^ 2 ≤ z ∧ z ≤ 2 * W.J →
       A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y W.subringMembership_7 ∧
-        d.D y ≤ (1 + W.subringMembership_2) * ((j : ℕ) + 1) * LeFloorIffPrimesTheory.zilberPinkHeightsIdentity W.t W.Λ * z + W.subringMembershipCard_2 ∧
+        d.D y ≤ (1 + W.subringMembership_2) * ((j : ℕ) + 1) * LeFloorIffPrimesTheory.windowSecondMoment W.t W.Λ * z + W.subringMembershipCard_2 ∧
         (B.card : ℝ) ≤ 2 * W.t⁻¹ ^ 3 * BoundedDegreeCondition.idealNeZero W.J + 2 * W.J ^ 4 ∧
         ∀ P ∈ primesInProof W.J, P ∉ B → ∃ E,
           ZModCondition ((P : ℕ) ^ n) (fun _ : Unit => ResidueGeometry.submoduleInProof_60 z 0) E (W.J⁻¹ ^ 4) ∧
@@ -125,7 +125,7 @@ theorem sizesEqSubringMembership (sizesInProof_7 : PrimesCardCondition_4) (isInt
       obtain ⟨-, -, hceil, differentiableOnEqExp⟩ := hIcoInclusion P (hsub hP)
       exact ⟨hceil, differentiableOnEqExp.trans (by linarith [hB.logBound_7])⟩
     lam := (leCeilPrimes W.b W.t : ℝ≥0)
-    κ := LeFloorIffPrimesTheory.zilberPinkHeightsIdentity W.t W.Λ
+    κ := LeFloorIffPrimesTheory.windowSecondMoment W.t W.Λ
     κ₁ := LeFloorIffPrimesTheory.subringMembership_3 W.t W.Λ
     κ' := PrimePowerModules.zetaInProof (subringMembership W.t) W.Λ
     hValueNonneg_3 := le_trans (by positivity) hKW.1
@@ -170,7 +170,7 @@ theorem sizesEqSubringMembership (sizesInProof_7 : PrimesCardCondition_4) (isInt
       memOfValuationLeOne := rfl
       c₀ := hB.hLe_6.2.2
       lam := NNReal.coe_natCast _
-      zilberPinkHeightsIdentity := ?_
+      kappa_bounds := ?_
       eXImpl := ?_
       hLamNonneg := ?_
       naturalInProof_4 := Nat.floor_le (pow_nonneg ht0Impl _)

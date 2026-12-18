@@ -9,7 +9,7 @@ open DynamicalSetting
 def arithmeticAbelianHeights_3 {g : ℕ} (q : (Fin g → ℂ) → ℝ) : Prop := ∃ (B : (Fin g → ℂ) →ₗ[ℝ] (Fin g → ℂ) →ₗ[ℝ] ℝ) (l : (Fin g → ℂ) →ᵃ[ℝ] ℝ), ∀ z, q z = B z z + l z
 def fderivInProof {g : ℕ} (q : (Fin g → ℂ) → ℝ) (v : Fin g → ℂ) : ℝ := q v + q (-v) + q (Complex.I • v) + q (-(Complex.I • v)) - 4 * q 0
 section hom
-variable {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : HomogeneousImpl θ B)
+variable {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : GroupUniformization θ B)
 def weierstrassPIdentity : Submodule ℤ (Fin H.g → ℂ) := .span ℤ (Set.range H.basis)
 def IsGreatestFderivCondition (q : (Fin H.g → ℂ) → ℝ) (κ : (Fin H.g → ℂ) → Fin H.t → ℝ) : Prop := arithmeticAbelianHeights_3 q ∧ (∀ j, arithmeticAbelianHeights_3 (κ · j)) ∧ (∀ z, κ (H.φ z) = (D : ℝ) • κ z) ∧
   (∀ z u, IsGreatest {x | ∃ i, H.ϑ i z ≠ 0 ∧ x = ∑ j, H.χ i j * ((u j).re - κ z j)} (grImpl θ.F D (H.Φ (z, u)) - q z)) ∧
@@ -20,11 +20,11 @@ def differentiableOnIdentity (z : Fin H.g → ℂ) : Fin (M + 1) → ℂ := fun 
 def aevalDistinct (o : Fin H.g → ℂ) : Set (Fin 3 → Fin (M + 1) → ℂ) := {x | ∃ (z z' : _) (c : Fin 3 → ℂ), x = ![c 0 • differentiableOnIdentity H z, c 1 • differentiableOnIdentity H z', c 2 • differentiableOnIdentity H (z - z' + o)]}
 def Std : Prop := (∀ i j, 0 ≤ H.χ i j) ∧ (∀ z, differentiableOnIdentity H z ≠ 0 ∧ (∀ z' (c : ℂ), differentiableOnIdentity H z' = c • differentiableOnIdentity H z → z' - z ∈ weierstrassPIdentity H) ∧ ∀ j, ∃ i, H.χ i = Pi.single j 1 ∧ H.ϑ i z ≠ 0) ∧
   (∀ q κ, IsGreatestFderivCondition H q κ → ∀ z, κ (Complex.I • z) = κ z) ∧ (∀ z v, v ≠ 0 → LinearIndependent ℂ ![differentiableOnIdentity H z, fderiv ℂ (differentiableOnIdentity H) z v]) 
-def subgroupInProof : Prop := ∀ τ : IsUnitCondition, ∃ (θ' : MvPolynomialIsHomogeneousAlgebraic ℂ M D) (H' : HomogeneousImpl θ' ((τ ∘ ·) '' B)), θ'.F = mapDomainEqDegree τ θ.F ∧ Std H' ∧ ∀ i, H'.χ i = 0 ↔ H.χ i = 0
+def subgroupInProof : Prop := ∀ τ : IsUnitCondition, ∃ (θ' : MvPolynomialIsHomogeneousAlgebraic ℂ M D) (H' : GroupUniformization θ' ((τ ∘ ·) '' B)), θ'.F = mapDomainEqDegree τ θ.F ∧ Std H' ∧ ∀ i, H'.χ i = 0 ↔ H.χ i = 0
 def ZcImpl (T : Set (Fin (M + 1) → ℂ)) : Set (Fin (M + 1) → ℂ) := {x | x ≠ 0 ∧ ∀ P, (∀ y ∈ T, ∀ c : ℂ, eval (c • y) P = 0) → eval x P = 0}
 end hom
-def HomogeneousIntermediateField (P : ∀ {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)}, HomogeneousImpl θ B → Prop) : Prop :=
-  ∀ M D (θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D) B (H : HomogeneousImpl θ B), 2 ≤ D → P H
+def HomogeneousIntermediateField (P : ∀ {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)}, GroupUniformization θ B → Prop) : Prop :=
+  ∀ M D (θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D) B (H : GroupUniformization θ B), 2 ≤ D → P H
 def intermediateFieldInProof {g : ℕ} (b : Module.Basis (Fin (2 * g)) ℝ (Fin g → ℂ)) (β : Fin (2 * g) → (Fin g → ℂ) →ᵃ[ℂ] ℂ) : Set ((Fin g → ℂ) → ℂ) :=
   {η | Differentiable ℂ η ∧ ∀ l z, η (z + b l) = Complex.exp (β l z) * η z}
 def IntermediateFieldFderivCondition : Prop := ∀ g b β, ∀ η ∈ intermediateFieldInProof (g := g) b β, η ≠ 0 → ∃ q, arithmeticAbelianHeights_3 q ∧ (∀ l z, q (z + b l) = q z + (β l z).re) ∧ (∀ v, 0 ≤ fderivInProof q v) ∧
@@ -47,7 +47,7 @@ def ValuationSubringAevalCondition_5 : Prop := ∀ (A : NumberFieldFinrankCondit
 def BasisDifferentiableCondition : Prop := ∀ g n m (b : Module.Basis (Fin (2 * g)) ℝ (Fin g → ℂ)) (ϑ : Fin n → (Fin g → ℂ) → Fin m → ℂ), (∀ i, Differentiable ℂ (ϑ i) ∧ (∀ z, ϑ i z ≠ 0) ∧
   ∀ l, ∃ β : (Fin g → ℂ) →ᵃ[ℂ] ℂ, ∀ z, ϑ i (z + b l) = Complex.exp (β z) • ϑ i z) → let E := {x : Fin n × Fin m → ℂ | ∃ (z : _) (c : Fin n → ℂ), ∀ i j, x (i, j) = c i * ϑ i z j}
   dim E ≤ g + n ∧ (dim E = g + n → Closed Set.univ E)
-def StdHomogeneousCondition : Prop := HomogeneousIntermediateField fun {M D θ B} H => Std H → ∀ (τ : IsUnitCondition) (θ' : MvPolynomialIsHomogeneousAlgebraic ℂ M D) (H' : HomogeneousImpl θ' ((τ ∘ ·) '' B)), θ'.F = mapDomainEqDegree τ θ.F → Std H' → (∀ i, H'.χ i = 0 ↔ H.χ i = 0) →
+def StdHomogeneousCondition : Prop := HomogeneousIntermediateField fun {M D θ B} H => Std H → ∀ (τ : IsUnitCondition) (θ' : MvPolynomialIsHomogeneousAlgebraic ℂ M D) (H' : GroupUniformization θ' ((τ ∘ ·) '' B)), θ'.F = mapDomainEqDegree τ θ.F → Std H' → (∀ i, H'.χ i = 0 ↔ H.χ i = 0) →
   ∃ o, aevalDistinct H' o = (fun x i => τ ∘ x i) '' aevalDistinct H 0
 def StdSingleCondition : Prop := HomogeneousIntermediateField fun {_ _ _ B} H => Std H → ∀ x ∈ B, (∃ i, H.χ i = 0 ∧ x i ≠ 0) → (∀ j, ∃ i, H.χ i = Pi.single j 1 ∧ x i ≠ 0) → ∃ p, ∃ c : ℂ, x = c • H.Φ p
 def IdealValuationSubringCondition_10 : Prop := ∀ (A : NumberFieldFinrankCondition_4) (κ κ' : Type) [Fintype κ] [Fintype κ'] (J : Ideal (valuationSubringInProof (κ ⊕ κ'))) (J' : Ideal (valuationSubringInProof κ)),

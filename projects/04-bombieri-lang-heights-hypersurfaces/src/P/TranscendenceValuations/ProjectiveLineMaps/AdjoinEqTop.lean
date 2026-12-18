@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 
-namespace ProjectiveLineDynamics.SchemeSettingImpl
+namespace ProjectiveLineDynamics.PairedDifferenceHeights
 open Finset
 
 noncomputable def adjoinEqTop (t x : ℝ) : ℝ := if x ≤ t then 1 else 0
@@ -87,4 +87,4 @@ theorem cardBound_2 {α β : Type} [Fintype α] [Fintype β] (Ψ : (α → β �
   rw [hΨ]
   nlinarith [mul_nonneg hκ hPolynomialGtAlgebraMap]
 
-end ProjectiveLineDynamics.SchemeSettingImpl
+end ProjectiveLineDynamics.PairedDifferenceHeights

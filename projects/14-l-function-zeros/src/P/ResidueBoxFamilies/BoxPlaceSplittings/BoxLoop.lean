@@ -93,8 +93,8 @@ theorem boxLeCard {st' : σ → ℕ → ℝ → ℝ≥0} (J' : ∀ α, w.AtTopMe
     (hδ : ∀ π, 50 * sc.e + 20 * binEntropyBound (2 * (1 / (M (e.lo π) : ℝ)) + 2 * sc.τ) sc.T ≤ δ₁)
     (hH : H (pairVariables (fun o => e.boxInProof_4 (A o)) (fun o => e.boxInProof_4 (X o))) ≤ sc.G) (s : Finset Pl) :
     IsUniformLocal (pairVariables (fun o => boxInProof_25 e a s (A o) (X o)) X) ∧
-      dist ((distDistBound 1 e.boxInProof_4 (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A ⊞₂ (distDistBound 1 e.boxInProof_4 y₀).Y X)
-        ((distDistBound 1 e.boxInProof_4 (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (fun o => boxInProof_25 e a s (A o) (X o)) ⊞₂
+      dist ((distDistBound 1 e.boxInProof_4 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A ⊞₂ (distDistBound 1 e.boxInProof_4 y₀).Y X)
+        ((distDistBound 1 e.boxInProof_4 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (fun o => boxInProof_25 e a s (A o) (X o)) ⊞₂
           (distDistBound 1 e.boxInProof_4 y₀).Y X) ≤ s.card * δ₁ := by
   induction s using Finset.induction_on with
   | empty =>
@@ -116,10 +116,10 @@ theorem boxLeCard {st' : σ → ℕ → ℝ → ℝ≥0} (J' : ∀ α, w.AtTopMe
       (fun c => by push_cast; rw [abs_neg]; exact emodNonnegNe e ha c.1 c.2 π) (hM π) hHImpl
     rw [Finset.card_insert_of_notMem hπ]
     push_cast
-    linarith [dist_triangle ((distDistBound 1 e.boxInProof_4 (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A ⊞₂ (distDistBound 1 e.boxInProof_4 y₀).Y X)
-      ((distDistBound 1 e.boxInProof_4 (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (fun o => boxInProof_25 e a s (A o) (X o)) ⊞₂
+    linarith [dist_triangle ((distDistBound 1 e.boxInProof_4 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A ⊞₂ (distDistBound 1 e.boxInProof_4 y₀).Y X)
+      ((distDistBound 1 e.boxInProof_4 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (fun o => boxInProof_25 e a s (A o) (X o)) ⊞₂
           (distDistBound 1 e.boxInProof_4 y₀).Y X)
-      ((distDistBound 1 e.boxInProof_4 (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y
+      ((distDistBound 1 e.boxInProof_4 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y
           (fun o => boxInProof_21 e π (fun c => -artinLSeries_35 e a c.1 c.2 π) (boxInProof_25 e a s (A o) (X o)) (X o)) ⊞₂
           (distDistBound 1 e.boxInProof_4 y₀).Y X), hδ π]
 

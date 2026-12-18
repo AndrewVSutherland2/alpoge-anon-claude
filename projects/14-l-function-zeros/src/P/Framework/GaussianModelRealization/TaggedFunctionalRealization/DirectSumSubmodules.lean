@@ -51,7 +51,7 @@ theorem subDirectSumSubmodules (t : Matrix κ ι R) (hA : e.SubInfinitePlaceBasi
   classical
   have key : ∀ {M : SubmoduleSystem.{u} R} (X : M.Sub ι) (Y : M.Sub κ),
       (X.directSum Y).map (Matrix.fromCols t 1) = X.map t ⊔ Y := fun X Y => by
-    rw [directSumSubmodulesEqMatrix, SubmoduleSystem.Sub.subDirectSumSubmodules, SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.hIdentity, Matrix.fromCols_mul_fromRows,
+    rw [directSumEqMatrix, SubmoduleSystem.Sub.subDirectSumSubmodules, SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.hIdentity, Matrix.fromCols_mul_fromRows,
       Matrix.fromCols_mul_fromRows]
     simp
   simpa only [key] using map (matrixFromCols t) (directSumSubmodules hA hC)
@@ -86,7 +86,7 @@ theorem eval {T : Type} {U : T → N.toSubmoduleSystem.Sub Unit} {U' : T → N'.
 end SubInfinitePlaceBasicTagCases
 
 theorem gen {T : Type} {U : T → N.toSubmoduleSystem.Sub Unit} {U' : T → N'.toSubmoduleSystem.Sub Unit}
-    (hU : ∀ a, e.SubInfinitePlaceBasicTagCases (U a) (U' a)) (h : N.GeneralPositionImpl U) : N'.GeneralPositionImpl U' := by
+    (hU : ∀ a, e.SubInfinitePlaceBasicTagCases (U a) (U' a)) (h : N.DenselyGenerates U) : N'.DenselyGenerates U' := by
   refine ⟨fun a => (hU a).zModIff, fun ι _ S hS ε hε => ?_⟩
   let A := (e.e ι).symm ⟨S, hS⟩
   have hA : e.SubInfinitePlaceBasicTagCases A.1 S := ⟨A.2, congrArg Subtype.val ((e.e ι).apply_symm_apply ⟨S, hS⟩)⟩

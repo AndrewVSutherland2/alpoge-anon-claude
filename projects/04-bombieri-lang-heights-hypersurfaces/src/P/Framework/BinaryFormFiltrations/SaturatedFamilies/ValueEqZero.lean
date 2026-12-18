@@ -4,7 +4,7 @@ public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.LimUnderLeMatrix
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SqrtBound
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.StepBound
-import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TendstoCofinite
+import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapEqBot3
 import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.SqEqSqValueNonnegLe
 
 @[expose] public section
@@ -71,7 +71,7 @@ theorem tendstoGt_34 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) : Ten
   have lim := (matrixNeZero.sub h.tendstoGtAtTop_5).sub_const (D.sumR * 𝔟.rank)
   rw [← tendsto_add_atTop_iff_nat (∑ v, 2 * D.R v)]
   convert lim using 2 with e
-  · rw [comapSubmoduleIdentity_11, ← Finset.mul_sum, sumR]
+  · rw [comapIdentity_11, ← Finset.mul_sum, sumR]
     push_cast
     ring
   · simp only [matrixInProof_240, SaturatedFamily.matrixLimUnder, sumR, Finset.sum_sub_distrib, ← Finset.sum_mul, Nat.cast_sum]

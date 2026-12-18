@@ -5,7 +5,7 @@ import P.EffectiveAbelianVarieties.ThetaValueHeights.Computable
 
 namespace ExplicitAbelianVarieties.ThetaHeights
 
-open ExplicitAbelianVarieties.ClosedImpl
+open ExplicitAbelianVarieties.IterateBounds
 
 theorem sqrtBound : PairFilterLogUpdateCommData := fun e C => ⟨PairFilterLogUpdateCommData.computableInProof_48, fun G hG he hC g d => by
   have : IterateClass (jump G) C := ⟨fun n d => (hC n d).trans (hG.xLeJump _)⟩

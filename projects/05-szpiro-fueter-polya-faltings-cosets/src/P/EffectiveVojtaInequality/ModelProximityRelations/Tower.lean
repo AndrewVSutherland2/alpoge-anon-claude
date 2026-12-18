@@ -18,12 +18,12 @@ structure FrameTopSideSideData (Φ B : Type) (s : ℕ) where
   ε : ℕ
   N : ℕ
 
-abbrev TowerConstantsImpl (Φ : Type) (s : ℕ) : Type := Option Φ ⊕ Option (Fin s) ⊕ Fin s
+abbrev FrameCoordIndex (Φ : Type) (s : ℕ) : Type := Option Φ ⊕ Option (Fin s) ⊕ Fin s
 
 namespace FrameTopSideSideData
 variable {γ Φ B : Type} {s : ℕ} (𝓜 : ModelInProof γ s Φ B) (κ : FrameTopSideSideData Φ B s)
 
-def towerImpl {S : Type} [CommRing S] (v : Φ → S) (u : Bool → Sˣ) : TowerConstantsImpl Φ s → S :=
+def evalPoint {S : Type} [CommRing S] (v : Φ → S) (u : Bool → Sˣ) : FrameCoordIndex Φ s → S :=
   Sum.elim (fun o => o.elim 1 v * v (𝓜.inv κ.top))
     (Sum.elim (fun o => o.elim (u κ.side : S) fun i => v (𝓜.fr κ.frame i) * (u κ.side ^ (-κ.e i) : Sˣ))
       fun i => v (𝓜.inv (𝓜.fr κ.frame i)) * (u κ.side ^ (κ.e i + κ.ε) : Sˣ))
@@ -36,13 +36,13 @@ def NatAbsMinCondition (l c W A : ℕ) : Prop := (∀ i, (κ.e i).natAbs ≤ A) 
     (κ.ε = 1 ∧ κ.N = W))
 
 def SubfieldWittVectorCondition (l D : ℕ) (p : ℕ) [Fact p.Prime] (n : ℕ) (c : γ → WittVector p (ResidueGeometry.PrimeFieldClosure p))
-    (Q : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Fin s => n) (R : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : TowerConstantsImpl Φ s => n) : Prop :=
+    (Q : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Fin s => n) (R : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : FrameCoordIndex Φ s => n) : Prop :=
   ∀ (S : Type) [CommRing S] [Algebra (ResidueGeometry.PrimeFieldClosure p) S] (T : Pt p (Fin s) S) (Θ : WittVector p S) (v : Pt p Φ S)
     (u : Bool → (WittVector p S)ˣ), let c' := fun g => WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) S) (c g)
     IsUnit (derivationInProof_2 c' T 𝓜.dl) → evalDerivation c' T Θ 𝓜.W = 0 →
     (∀ f, derivationInProof_2 c' T 𝓜.dl * v f = evalDerivation c' T Θ (𝓜.el f)) →
     ev (ResidueGeometry.PrimeFieldClosure p) _ T Q =
-      (κ.mvPolynomialInProof_4 𝓜 l D v u).coeff 0 ^ p ^ (n - 1) * ev (ResidueGeometry.PrimeFieldClosure p) _ (κ.towerImpl 𝓜 v u) R
+      (κ.mvPolynomialInProof_4 𝓜 l D v u).coeff 0 ^ p ^ (n - 1) * ev (ResidueGeometry.PrimeFieldClosure p) _ (κ.evalPoint 𝓜 v u) R
 end FrameTopSideSideData
 
 def RootGenCondition {γ Φ B Λ 𝒜 : Type} {s g ρ : ℕ} [CommRing Λ] [CommRing 𝒜] [Algebra Λ 𝒜] (𝓜 : ModelInProof γ s Φ B) (c : γ → Λ)
@@ -66,7 +66,7 @@ def ModelIdealCondition_5 : Prop := ∀ (γ Φ B : Type) [Fintype Φ] (s : ℕ) 
     ∃ R, R ∈ submoduleDep p _ _ 1 (D + k : ℕ) ∧ κ.SubfieldWittVectorCondition 𝓜 l D p (m + 1) c Q R
 
 def ModelTowerConstantsCondition : Prop := ∀ (γ Φ B : Type) (s : ℕ) (𝓜 : ModelInProof γ s Φ B) (φ : Type) [Fintype φ] (κ : φ → FrameTopSideSideData Φ B s)
-  (l D : ℕ), ∃ 𝒜 : UniformlyEncardCondition γ (Fin s ⊕ Bool) (TowerConstantsImpl Φ s) φ,
+  (l D : ℕ), ∃ 𝒜 : UniformlyEncardCondition γ (Fin s ⊕ Bool) (FrameCoordIndex Φ s) φ,
     (∀ I, AevalConditionIsUnitCondition 𝓜 I → 𝒜.CharZeroMvPolynomialCondition_2 I) ∧
     (∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (c : γ → WittVector p (ResidueGeometry.PrimeFieldClosure p)) (f : φ) Q R,
       (κ f).SubfieldWittVectorCondition 𝓜 l D p n c Q R → 𝒜.SubfieldWittVectorCondition p n c f Q R) ∧
@@ -74,7 +74,7 @@ def ModelTowerConstantsCondition : Prop := ∀ (γ Φ B : Type) (s : ℕ) (𝓜 
       derivationInProof_2 c t 𝓜.dl ≠ 0 → evalDerivation c t ϑ 𝓜.W = 0 → (∀ f, derivationInProof_2 c t 𝓜.dl * v f = evalDerivation c t ϑ (𝓜.el f)) →
       let x : Fin s ⊕ Bool → F := Sum.elim t fun j => u j
       derivationInProof_2 c x 𝒜.D ≠ 0 ∧ evalDerivation c x ϑ 𝒜.W = 0 ∧
-        (∀ f i, evalDerivation c x ϑ (𝒜.z f i) / derivationInProof_2 c x 𝒜.D = (κ f).towerImpl 𝓜 v u i) ∧
+        (∀ f i, evalDerivation c x ϑ (𝒜.z f i) / derivationInProof_2 c x 𝒜.D = (κ f).evalPoint 𝓜 v u i) ∧
         ∀ f, evalDerivation c x ϑ (𝒜.β f) / derivationInProof_2 c x 𝒜.D = (κ f).mvPolynomialInProof_4 𝓜 l D v u
 
 def SideCondition_3 : Prop := ∀ (Φ B : Type) [Fintype Φ] [Fintype B] (s l c W A : ℕ),
@@ -108,13 +108,13 @@ def ModelAbsoluteValueCondition : Prop := ∀ (γ Φ B : Type) (s : ℕ) (𝓜 :
   (w : AbsoluteValue F ℝ) (v : Φ → F) (u : Bool → Fˣ) (β : B) (f : Φ) (j : Bool), (∀ g, v g * v (𝓜.inv g) = 1) →
   (∀ g, w (v g) ≤ w (v f)) → w (u j : F) ≤ 1 →
   (w (u j : F) < 1 → Real.log (w (v f)) ≤ A * -Real.log (w (u j : F)) → ∃ κ : FrameTopSideSideData Φ B s, κ.NatAbsMinCondition l c W A ∧
-    (∀ i, w (κ.towerImpl 𝓜 v u i) ≤ 1) ∧ Real.log (w (κ.mvPolynomialInProof_4 𝓜 l D v u)) ≤
+    (∀ i, w (κ.evalPoint 𝓜 v u i) ≤ 1) ∧ Real.log (w (κ.mvPolynomialInProof_4 𝓜 l D v u)) ≤
       l * Real.log (w (v (𝓜.primrecGtUnpair_2 β))) + D * Real.log (w (v f)) + W * -Real.log (w (u j : F))) ∧
-  ((∀ i, w (v (𝓜.fr β i)) = 1) → ∃ κ : FrameTopSideSideData Φ B s, κ.NatAbsMinCondition l c W A ∧ (∀ i, w (κ.towerImpl 𝓜 v u i) ≤ 1) ∧
+  ((∀ i, w (v (𝓜.fr β i)) = 1) → ∃ κ : FrameTopSideSideData Φ B s, κ.NatAbsMinCondition l c W A ∧ (∀ i, w (κ.evalPoint 𝓜 v u i) ≤ 1) ∧
     Real.log (w (κ.mvPolynomialInProof_4 𝓜 l D v u)) = l * Real.log (w (v (𝓜.primrecGtUnpair_2 β))) + D * Real.log (w (v f))) ∧
   (w (u j : F) < 1 → Real.log (w (v f)) ≤ A * -Real.log (w (u j : F)) →
     (∀ i, ∃ e : ℤ, w (v (𝓜.fr β i)) = w (u j : F) ^ e) → ∃ κ : FrameTopSideSideData Φ B s, κ.NatAbsMinCondition l c W A ∧
-    (∀ i, w (κ.towerImpl 𝓜 v u i) ≤ 1) ∧ Real.log (w (κ.mvPolynomialInProof_4 𝓜 l D v u)) ≤
+    (∀ i, w (κ.evalPoint 𝓜 v u i) ≤ 1) ∧ Real.log (w (κ.mvPolynomialInProof_4 𝓜 l D v u)) ≤
       l * (Real.log (w (v (𝓜.primrecGtUnpair_2 β))) + -Real.log (w (u j : F))) + (D + c + s) * Real.log (w (v f)))
 
 def NumberFieldLogCondition_9 : Prop := ∀ (F : Type) [Field F] [NumberField F] (m : ℕ), m ≠ 0 →
@@ -125,8 +125,8 @@ def ModelNumberFieldCondition : Prop := ∀ (γ Φ B : Type) [Fintype Φ] [Finty
     (∀ g, v g * v (𝓜.inv g) = 1) →
     ∃ (u : Bool → Fˣ) (a' : InfinitePlace F → FrameTopSideSideData Φ B s) (b' : FinitePlace F → FrameTopSideSideData Φ B s),
       (∀ j, ht (u j : F) ≤ 2 * ∑ f, logHeight₁ (v f) + 1) ∧
-      (∀ w, (a' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((a' w).towerImpl 𝓜 v u i) ≤ 1) ∧
-      (∀ w, (b' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((b' w).towerImpl 𝓜 v u i) ≤ 1) ∧
+      (∀ w, (a' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((a' w).evalPoint 𝓜 v u i) ≤ 1) ∧
+      (∀ w, (b' w).NatAbsMinCondition l c W A ∧ ∀ i, w ((b' w).evalPoint 𝓜 v u i) ≤ 1) ∧
       l * infinitePlaceMult (fun β => (v (𝓜.primrecGtUnpair_2 β))⁻¹) (fun β i => v (𝓜.fr β i)) a b - (D + c + s) * ∑ f, logHeight₁ (v f) -
         W * finrank ℚ F * (3 * (∑ f, logHeight₁ (v f)) / A + (1 + Real.log |(discr F : ℝ)|)) ≤
         infinitePlaceMult_2 (fun κ : FrameTopSideSideData Φ B s => κ.mvPolynomialInProof_4 𝓜 l D v u) a' b'

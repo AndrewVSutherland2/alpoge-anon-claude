@@ -8,7 +8,7 @@ namespace Arithmetic.V.SharpForm
 open MvPolynomial NumberField Arithmetic.CompleteVarieties
 open Arithmetic.WittVectorMethod.NumberFieldSide (MatrixDerivationCondition NatDegreeCoeffCondition supportCoeff)
 
-namespace LangCondition_2
+namespace PlaceNonvanishingBound
 variable {F μ : Type} [Field F] (v : AbsoluteValue F ℝ) {x : μ → F} {M : ℝ} {e : ℕ}
 
 theorem depBound_2 (hM : 1 ≤ M) (hx : ∀ m, v (x m) ≤ M) {q : MvPolynomial μ ℤ} (hq : q.totalDegree ≤ e) {s : μ →₀ ℕ}
@@ -99,10 +99,10 @@ theorem normLeB [NumberField F] (bGt : NumberFieldPlaceCondition) (w : Place F) 
     exact (mul_le_of_le_one_right (by positivity) (nat k)).trans (key.trans ((one_mul _).trans_le
       (pow_le_pow_right₀ submoduleMatrix (by omega))))
 
-end LangCondition_2
+end PlaceNonvanishingBound
 
-open LangCondition_2 in
-theorem langCondition_5 : LangCondition_2 := by
+open PlaceNonvanishingBound in
+theorem langCondition_5 : PlaceNonvanishingBound := by
   intro bGt reg kerEqIdeal F α β _ _ _ _ 𝒢 a L y b ready card hy hb cover w N hw
   have norm := (bGt F).1 w
   have unit := fun j => (reg F 𝒢 a 2 L).2.2.2.2.1 (b j) ready (hb j)

@@ -12,7 +12,7 @@ universe u
 section Span
 variable {R : Type} [CommRing R] {M : SubmoduleSystem.{u} R} {ρ κ : Type} [Fintype ρ] [Fintype κ]
 
-private theorem scalarColumnImageIff {v : ρ → R} {U : M.Sub Unit} {x : ρ → M.W} :
+private theorem columnImageIff {v : ρ → R} {U : M.Sub Unit} {x : ρ → M.W} :
     x ∈ (columnImage v U).1 ↔ ∃ y ∈ U.1, (fun k => v k • y ()) = x := by
   simp [columnImage, Sub.map, funext_iff, arithmeticActionEqSum]
 
@@ -22,7 +22,7 @@ theorem matrixIdentity_133 [DecidableEq ρ] (V : M.Sub Unit) : isUnitGtElim (1 :
     rfl
   apply le_antisymm
   · refine Finset.sup_le fun i _ x hx => ?_
-    obtain ⟨y, hy, rfl⟩ := scalarColumnImageIff.1 hx
+    obtain ⟨y, hy, rfl⟩ := columnImageIff.1 hx
     exact (hpowImpl _).2 fun k => V.1.smul_mem ((1 : Matrix ρ ρ R) k i) hy
   · intro x hx
     rw [show x = ∑ k, fun j => (1 : Matrix ρ ρ R) j k • x k by
@@ -30,7 +30,7 @@ theorem matrixIdentity_133 [DecidableEq ρ] (V : M.Sub Unit) : isUnitGtElim (1 :
       simp [Finset.sum_apply, Matrix.one_apply]]
     refine Submodule.sum_mem _ fun k _ => ?_
     exact Finset.le_sup (f := fun i => columnImage (fun j => (1 : Matrix ρ ρ R) j i) V) (Finset.mem_univ k)
-      (scalarColumnImageIff.2 ⟨_, (hpowImpl x).1 hx k, rfl⟩)
+      (columnImageIff.2 ⟨_, (hpowImpl x).1 hx k, rfl⟩)
 
 theorem matrixIdentity_663 [DecidableEq ρ] (v : Matrix ρ κ R) (U : κ → M.Sub Unit) (V : M.Sub Unit) :
     isUnitGtElim (Matrix.fromCols v (1 : Matrix ρ ρ R)) (Sum.elim U fun _ => V) = isUnitGtElim v U ⊔ V.pow ρ := by
@@ -51,7 +51,7 @@ theorem aIdentityAppIdentityGt_2 (v : Matrix ρ κ R) (U : ∀ p, κ → (N p).S
     (congrArg productSubmodulesSub (funext fun p => Finset.sup_apply _ _ p))
 
 theorem aIdentityAppIdentityGt (V : ∀ p, (N p).Sub Unit) : (productSubmodulesSub V).pow ρ = productSubmodulesSub fun p => (V p).pow ρ := by
-  simp only [powEqENNReal, ← comapSubmoduleIdentity_9]
+  simp only [powEqENNReal, ← comapIdentity_9]
   exact (map_finset_inf (⟨⟨productSubmodulesSub, mapInfSubEq⟩, subEqTop_8⟩ : InfTopHom (∀ p, (N p).Sub ρ) _) _ _).symm.trans
     (congrArg productSubmodulesSub (funext fun p => Finset.inf_apply _ _ p))
 end Span

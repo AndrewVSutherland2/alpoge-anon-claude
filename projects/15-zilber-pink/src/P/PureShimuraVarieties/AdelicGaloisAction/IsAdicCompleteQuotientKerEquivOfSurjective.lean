@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.SenTheory.ProveClosedDistanceConstraints
+import P.PadicFrobeniusMethod.SenTheory.MemOfForallFinsetExistsEqOn
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.UVal
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.SubalgebraDerivationCondition
 

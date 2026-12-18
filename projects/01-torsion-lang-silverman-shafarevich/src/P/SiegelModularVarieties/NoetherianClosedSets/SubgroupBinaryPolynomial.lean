@@ -73,7 +73,7 @@ private lemma isAlgClosedAlgebraicNumbers : IsAlgClosed AlgebraicNumbersImpl :=
 
 end SiegelModularVarieties.F
 
-theorem SiegelModularVarieties.F.subgroupBinaryPolynomial_2 : SiegelModularVarieties.F.MvPolynomialSubfieldCondition → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.subgroupInProof_7 → SiegelModularVarieties.F.colIdentityMemValuationSubring → SiegelModularVarieties.F.BinaryPolynomialImpl → SiegelModularVarieties.F.subIff → SiegelModularVarieties.F.ModelSpecCondition := by
+theorem SiegelModularVarieties.F.subgroupBinaryPolynomial_2 : SiegelModularVarieties.F.MvPolynomialSubfieldCondition → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.subgroupInProof_7 → SiegelModularVarieties.F.colIdentityMemValuationSubring → SiegelModularVarieties.F.GenericPointDimEqTrdeg → SiegelModularVarieties.F.subIff → SiegelModularVarieties.F.ModelSpecCondition := by
   intro hS2 hK2 subgroupInProof_124 _ hP2 _ A κ _ X θ 𝒯 subMembershipSubalgebra sp EncArrTopEncData ζ hM hSp hValueNonneg_34 s
   obtain ⟨c, k, hTotalDegreeLePow⟩ := hValueNonneg_34
   obtain ⟨e, he⟩ := hS2 s

@@ -3,7 +3,7 @@ import P.SiegelModularVarieties.SiegelSpaceAction.SymFromRows
 
 set_option autoImplicit false
 noncomputable section
-namespace OptimalSubvarieties.BinaryPolynomialImpl.ProjectiveVarietiesImpl
+namespace OptimalSubvarieties.AlgebraicPointDeformations.AnalyticDeformation
 open Filter Topology MvPolynomial
 
 variable {n : ℕ} (K : Subfield ℂ) (a : Fin n → ℂ)
@@ -269,4 +269,4 @@ theorem evalEqZero_82 (hC0Impl : SiegelModularVarieties.SequenceOfBlowupsConditi
     rw [← hrel, ← Germ.coe_zero, Germ.coe_eq] at h1
     exact h1
 
-end OptimalSubvarieties.BinaryPolynomialImpl.ProjectiveVarietiesImpl
+end OptimalSubvarieties.AlgebraicPointDeformations.AnalyticDeformation

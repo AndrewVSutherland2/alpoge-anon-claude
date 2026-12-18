@@ -10,7 +10,7 @@ public import P.ResidueBoxFamilies.RampProfiles.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.BoxSideParameters.MulBound
 public import P.ResidueBoxFamilies.RationalPointProperty.MinGt
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroLeLog
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.RampProfiles.LogLeArtinLSeries
 public import P.ResidueBoxFamilies.RampProfiles.OfApplyIdentity
 
@@ -147,7 +147,7 @@ theorem matrixGt_26 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
         _ ≤ 100 ^ c := h2
         _ ≤ Θ ^ c := h1
         _ ≤ sc.T := H.step.pow_le
-    · rw [H.isDedekindDomainNeIsIntegral.fderivEqElim, show (-20 : ℝ) = -((20 : ℕ) : ℝ) by norm_num, Real.rpow_neg hT0Impl.le, Real.rpow_natCast]
+    · rw [H.scales.fderivEqElim, show (-20 : ℝ) = -((20 : ℕ) : ℝ) by norm_num, Real.rpow_neg hT0Impl.le, Real.rpow_natCast]
       exact inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof hLeTransIdentity_26)
   have hσ : (Fintype.card (σ₀ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by linarith [H.step.names]
   have hU' : U + 30 * Real.log sc.T ≤ sc.T ^ (1 / 1000 : ℝ) := by linarith [H.monotoneLe]
@@ -183,7 +183,7 @@ theorem matrixGt_26 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
       funext fun j => funext fun μ => hg j μ
     subst hgeImpl
     have key := (hc₁ c (by omega) B x w sc h η m (fun j k => f (matrixInProof_111 (matrixInProof_103 r (g α.1) α.2) (1 / 2) j k))
-      H.isDedekindDomainNeIsIntegral hη existsCongr hSubBound_2 hmn (MinLeMinRightTsubLeTsubRightTheory.matrixGt_15 (forAllData_2 α) f hf rEqZero hf1)).1 Q ?_ (by linarith)
+      H.scales hη existsCongr hSubBound_2 hmn (MinLeMinRightTsubLeTsubRightTheory.matrixGt_15 (forAllData_2 α) f hf rEqZero hf1)).1 Q ?_ (by linarith)
     · rwa [MinLeMinRightTsubLeTsubRightTheory.matrixEqOfApply_2 _ _ rEqZero] at key
     · calc sc.Y ^ sc.n * (h * sc.T) ^ c ≤ q₁ := H.hPowBound_35
         _ ≤ q := c1
@@ -223,16 +223,16 @@ theorem matrixGt_26 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
     obtain ⟨PrImpl, primeInProof_32⟩ :=
       Finset.nonempty_of_sum_ne_zero (s := sc.ω.S) (f := sc.ω.w) (by rw [sc.ω.expLeAdd]; norm_num)
     exact ((sc.existsComputableEffectiveCase PrImpl primeInProof_32).1).trans (sc.existsComputableEffectiveCase PrImpl primeInProof_32).2
-  have hh1Impl : 1 ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) H.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : 1 ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) H.scales.hPowLeH
   have hhT : sc.T ≤ h * sc.T := le_mul_of_one_le_left hT0Impl.le hh1Impl
   have hPowEqLeTrans_19 : (5 : ℝ) ≤ sc.Y := by
     have : h * sc.T ≤ (h * sc.T) ^ c := le_self_pow₀ (by linarith) (by omega)
-    linarith [H.isDedekindDomainNeIsIntegral.mulBoundInProof_2]
+    linarith [H.scales.mulBoundInProof_2]
   have hcell : ∀ α : σ₀ × Fin (r + 1), ∃ ζ : NeZeroFamZModCellData w sc q₁
       (fun j μ => (matrixInProof_111 (matrixInProof_103 r (g α.1) α.2) (1 / 2)).of_applyInProof h η j μ - 1 / 10), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
     intro α
     have key := (hc₁ c (by omega) B x w sc h η m (matrixInProof_111 (matrixInProof_111 (matrixInProof_103 r (g α.1) α.2) (1 / 2)) (1 / 10))
-      H.isDedekindDomainNeIsIntegral hη existsCongr hSubBound_2 hmn (PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.matrixInProof_324 (forAllData_2 α) _)).2 q₁ ?_ ?_
+      H.scales hη existsCongr hSubBound_2 hmn (PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.matrixInProof_324 (forAllData_2 α) _)).2 q₁ ?_ ?_
     · rwa [PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.ofApplyIdentity_3] at key
     · calc (5 : ℝ) ^ m * sc.T ^ c ≤ sc.Y ^ sc.n * (h * sc.T) ^ c := by
             refine mul_le_mul ?_ (pow_le_pow_left₀ hT0Impl.le hhT c) (pow_nonneg hT0Impl.le _)
@@ -262,7 +262,7 @@ theorem matrixGt_26 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
     simp [Pi.smul_apply, smul_eq_mul]
   have hy : famBox_8 q₁ Y.y = FamImpl.smul 10 (famZMod_2 (1 / 10) (fun _ : σ₀ × Fin (r + 1) => q₁) Y.y) := rfl
   rw [hfunImpl, hy]
-  refine BoxShearEstimates.artinLSeriesAct ?_ ?_ key2Impl
+  refine BoxShearEstimates.productApprox_mono ?_ ?_ key2Impl
   · have h10Impl : (10 : ℝ) ≤ c := by exact_mod_cast (show 10 ≤ c by omega)
     have := mul_le_mul_of_nonneg_right h10Impl hL0Impl
     linarith

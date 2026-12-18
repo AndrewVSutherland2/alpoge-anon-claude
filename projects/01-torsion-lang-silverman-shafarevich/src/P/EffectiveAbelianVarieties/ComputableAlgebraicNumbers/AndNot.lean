@@ -1,4 +1,4 @@
-import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.RelativeInequalityAt
+import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.SingletonFamily
 
 namespace ComputableAlgebraicNumbers
 

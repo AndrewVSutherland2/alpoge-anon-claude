@@ -58,15 +58,15 @@ theorem sIdentity_26 [DecidableEq ι] {l : Matrix κ ι ℤ} {t : Matrix ι κ �
 theorem submoduleSystemEqBot [DecidableEq ι] {l : Matrix κ ι ℤ} {t : Matrix ι κ ℤ} {q : ℤ} (hq : q ≠ 0)
     (h : t * l = q • 1) (S : A.M.Sub ι) :
     S.map (intMatrixCast A.F l) ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F t) (⊥ : A.M.Sub ι) = ⊥ := by
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIdentity_2, SubmoduleSystem.Sub.comapEqV, ← mulIdentity_45, h, matrixIdentity_165,
-    SubmoduleSystem.Sub.comapSubmoduleIdentity_6 (Int.cast_ne_zero.2 hq).isUnit, SubmoduleSystem.Sub.comapIffValuation_4, inf_bot_eq, SubmoduleSystem.Sub.subEqBot_2]
+  rw [← SubmoduleSystem.Sub.comapIdentity_2, SubmoduleSystem.Sub.comapEqV, ← mulIdentity_45, h, matrixIdentity_165,
+    SubmoduleSystem.Sub.comapIdentity_6 (Int.cast_ne_zero.2 hq).isUnit, SubmoduleSystem.Sub.comapIffValuation_4, inf_bot_eq, SubmoduleSystem.Sub.subEqBot_2]
 
 theorem submoduleSystemBound_13 [DecidableEq ι] {l : Matrix κ ι ℤ} {t s : Matrix ι κ ℤ} {q : ℤ}
     (h : t * l = q • 1) (hs : s * l = 1) (S : A.M.Sub ι) :
     S.map (intMatrixCast A.F l) ≤ SubmoduleSystem.Sub.comap (intMatrixCast A.F t - intMatrixCast A.F (q • s)) (⊥ : A.M.Sub ι) := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff_3, SubmoduleSystem.Sub.comapEqV, ← PrimesMatrixCondition_7.subIdentity_48, ← mulIdentity_45, Matrix.sub_mul, h,
+  rw [SubmoduleSystem.Sub.comapIff_3, SubmoduleSystem.Sub.comapEqV, ← PrimesMatrixCondition_7.subIdentity_48, ← mulIdentity_45, Matrix.sub_mul, h,
     Matrix.smul_mul, hs, sub_self, show intMatrixCast A.F (0 : Matrix ι ι ℤ) = 0 from Matrix.map_zero _ Int.cast_zero,
-    SubmoduleSystem.Sub.comapSubmoduleEqTop]
+    SubmoduleSystem.Sub.comapEqTop]
   exact le_top
 
 theorem padicValIntLeToReal [DecidableEq ι] (ℓ : Nat.Primes) {l : Matrix κ ι ℤ} {t s : Matrix ι κ ℤ} {q : ℤ}

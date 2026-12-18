@@ -132,7 +132,7 @@ def BoundedDegreeCondition_16 : Prop := SchemeBranchSmoothCurveIntegralData → 
 def BoundedDegreeCondition_6 : Prop := SchemeBranchSmoothCurveIntegralData → SubalgebraValuationSubringCondition
 def LiftConeConditionCondition_2 : Prop := SchemeBranchSmoothCurveIntegralData → NumberFieldFinitePlaceCondition_24 → SubalgebraValuationSubringCondition → PrimeSubfieldCondition_3
 def BoundedDegreeMvPolynomialCondition : Prop := SchemeBranchSmoothCurveIntegralData → ArithmeticSchemeSettingCondition_34
-def ArithmeticCondition_38 : Prop := SchemeBranchSmoothCurveIntegralData → PrimeSubfieldCondition_3 → ArithmeticSchemeSettingCondition_34 → BoundedDegreeImpl → ModelSubmoduleCondition
+def ArithmeticCondition_38 : Prop := SchemeBranchSmoothCurveIntegralData → PrimeSubfieldCondition_3 → ArithmeticSchemeSettingCondition_34 → LocallyBoundedSubmoduleFG → ModelSubmoduleCondition
 def FinrankConditionCutOutInWeight : Prop := SchemeBranchSmoothCurveIntegralData → ValuationSubringSmoothCurveCondition → IsOpenValuationConditionCondition → ProjectiveVarietiesCondition_2
 def MvPolynomialCardCarrierCondition_3 : Prop := SchemeBranchSmoothCurveIntegralData → SubalgebraValuationSubringCondition → ModelValuationSubringCondition → PrimeSubfieldCondition_3 → ValuationSubringSubmoduleCondition_2
 def MvPolynomialCardCarrierCondition : Prop := SchemeBranchSmoothCurveIntegralData → mvPolynomialInProof_6
@@ -142,8 +142,8 @@ def IntegralPointsCondition_5 : Prop := AlgebraMapIdealCondition
 def IntegralPointsCondition_2 : Prop := SchemeBranchSmoothCurveIntegralData → MvPolynomialElimCondition
 def IntegralPointsCondition : Prop := SchemeBranchSmoothCurveIntegralData → EtaleCoordinatesSourceCondition
 def IntegralPointsCondition_3 : Prop := SchemeBranchSmoothCurveIntegralData → AlgebraMapIdealCondition → SchemeSpecCondition_3 → ValuationSubringIsDiscreteCondition_2
-def IntegralPointsCondition_4 : Prop := SchemeBranchSmoothCurveIntegralData → Integral → cardCharZero → NodeIdentities → PointsImpl → NumberFieldSmoothCurveCondition_25
-def IntegralPointsCondition_7 : Prop := SchemeBranchSmoothCurveIntegralData → Integral → cardCharZero → NodeIdentities → PointsImpl → EtaleCoordinatesSourceCondition → ValuationSubringIsDiscreteCondition_2 → NumberFieldSmoothCurveCondition_25 → NumberFieldSmoothCurveCondition_18
+def IntegralPointsCondition_4 : Prop := SchemeBranchSmoothCurveIntegralData → Integral → cardCharZero → NodeIdentities → NonSmoothPointsEmbedNodes → NumberFieldSmoothCurveCondition_25
+def IntegralPointsCondition_7 : Prop := SchemeBranchSmoothCurveIntegralData → Integral → cardCharZero → NodeIdentities → NonSmoothPointsEmbedNodes → EtaleCoordinatesSourceCondition → ValuationSubringIsDiscreteCondition_2 → NumberFieldSmoothCurveCondition_25 → NumberFieldSmoothCurveCondition_18
 def LocConditionCondition_3 : Prop := NodeIdentities → NumberFieldSmoothCurveCondition_18 → LocCondition → MatrixConditionFinrankCondition
 
 end Arithmetic.Parshin.SchemeSetting

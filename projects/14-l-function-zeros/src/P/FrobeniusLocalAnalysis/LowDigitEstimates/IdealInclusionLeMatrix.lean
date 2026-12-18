@@ -16,7 +16,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem idealInclusionLeMatrix (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c cF : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem idealInclusionLeMatrix (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c cF : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m r : ℕ) (F : ℕ → LocalResolutionData.MvPolynomialSubringCondition L), 1 ≤ m → (m : ℝ) ≤ E.Z → m ≤ E.sc.n → 1 ≤ r → (r : ℝ) ≤ E.Z ^ 3 →
       E.SubmoduleLenCondition m r F → ∀ hAlgebraicClosureIdentity : ℕ, cF ≤ hAlgebraicClosureIdentity → ∀ (K : LocalResolutionDataLabAlgebraMapData E m r F hAlgebraicClosureIdentity) (j : Fin 2),
       rangeIoi_5 m (E.idealInclusion (F r)) (E.idealInclusion (F r)) - (E.Z ^ k)⁻¹ / 3 ≤ conePairing (E.S.polynomialIdentity (spanRange_19 E.ℛ K.G K.C.coneAckMembershipNe)) (E.rangeInclusion (E.idealInclusion (F r)) (K.G.M 0) (fun ω => expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (K.G.M 0) (K.G.factorialBound 0 ω))) := by

@@ -110,7 +110,7 @@ def LiftHeightTransferCondition_11 : Prop := DerivationCharZeroTheory.CharZeroIn
   SizeCalculus.MatrixMvPolynomialCondition_2 G → DerivationPointCondition G'
 def LiftHeightTransferCondition_10 : Prop := EtaleCoordinatesValuationCondition → EtaleCoordinatesChartCondition → NumberFieldPrimesCondition_5 → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → DerivationValuationCondition G →
   EffectiveLogDerivatives.mvPolynomialMatrix.EtaleCoordinatesCharZeroCondition G → HeightTransferImpl.EtaleCoordinatesCharZeroCondition_3 G → EtaleCoordinatesPrimesCondition_11 G → DerivationPointCondition G → EtaleCoordinatesNumberFieldCondition G'
-def LiftLangCondition_6 : Prop := EffectiveLogDerivatives.mvPolynomialMatrix.NumberFieldMinpolyCondition → ∀ G G', Lift G G' → LangImpl.NumberFieldPolynomialCondition G → NumberFieldFinrankCondition_286 G'
+def LiftLangCondition_6 : Prop := EffectiveLogDerivatives.mvPolynomialMatrix.NumberFieldMinpolyCondition → ∀ G G', Lift G G' → PairHeightBounds.NumberFieldPolynomialCondition G → NumberFieldFinrankCondition_286 G'
 def DualConditionCondition_2 : Prop := TopologicalSpaceENNRealCondition.EtaleCoordinatesCondition_7 → EffectiveLogDerivatives.mvPolynomialMatrix.NumberFieldMinpolyCondition → ∀ G H G', ValuationCondition G → (∀ b, G b ≤ H b) →
   Lift H G' → EtaleCoordinatesCardCondition G H → EtaleCoordinatesNumberFieldCondition G → NumberFieldFinrankCondition_286 H → NumberFieldCardCondition_19 G'
 def LiftCondition_229 : Prop := NumberFieldFinitePlaceCondition_4 → ∀ G G', Lift G G' → NumberFieldFinrankCondition_286 G → NumberFieldCardCondition_19 G → NumberFieldCardCondition_17 G'

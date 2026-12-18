@@ -546,7 +546,7 @@ theorem isIntegralTowerTop (minpolyInProof_5 : K.ContainsSpecialLinearNcardCondi
     intro h0; apply hNeInProof; rw [h0, map_zero]
   have hByIdentity_875 : 0 < A 1 R := by
     have : R ≤ A 1 R := by simpa [A] using (lt_ack_right 6 R).le
-    unfold ContainsSpecialLinearImpl at hR; omega
+    unfold IsLarge at hR; omega
   have eReal_13 : ∀ i, ((minpoly ℤ ζ).coeff i).natAbs ≤ (A 1 R + 1 + 1) ^ (minpoly ℤ ζ).natDegree *
       2 ^ (minpoly ℤ ζ).natDegree * A 1 R ∧ ((derivative (minpoly ℤ ζ)).coeff i).natAbs ≤
       (A 1 R + 1 + 1) ^ (minpoly ℤ ζ).natDegree * 2 ^ (minpoly ℤ ζ).natDegree * A 1 R := by

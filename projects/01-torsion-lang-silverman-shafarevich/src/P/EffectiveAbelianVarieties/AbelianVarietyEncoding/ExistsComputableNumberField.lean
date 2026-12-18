@@ -94,16 +94,16 @@ theorem computableFactorial_24 (hβ : ∀ n, β n ≤ n) (h : ComputableFactoria
   obtain ⟨H, hH, h⟩ := h
   obtain ⟨Q, hQ, q⟩ := logHeightBound_5
   obtain ⟨B, hB, b⟩ : ∃ B : ℕ × ℕ → ℕ, Computable B ∧ ∀ n t, ∃ D, (((16 * t) ^ 2) ^ (2 * n)).factorial * n +
-      (16 * t) ^ 2 = D ∧ D + 3 ^ (towerConstImpl D * (n * n.factorial + n + 1)) + (factorialInProof_4 (n + t) + 3 ^
-        (towerConstImpl (factorialInProof_4 (n + t)) * (n * n.factorial + n + 1))) + (H n t + (n + n + 1 + t)) = B (n, t) := by
+      (16 * t) ^ 2 = D ∧ D + 3 ^ (discrBoundConst D * (n * n.factorial + n + 1)) + (factorialInProof_4 (n + t) + 3 ^
+        (discrBoundConst (factorialInProof_4 (n + t)) * (n * n.factorial + n + 1))) + (H n t + (n + n + 1 + t)) = B (n, t) := by
     have c₁ : Computable fun x : ℕ × ℕ => (((16 * x.2) ^ 2) ^ (2 * x.1)).factorial * x.1 + (16 * x.2) ^ 2 := by
       fun_prop
     have c₂ : Computable factorialInProof_4 := by
       unfold factorialInProof_4
       fun_prop
-    have c₃ : Computable fun x : ℕ × ℕ => x.2 + 3 ^ (towerConstImpl x.2 * (x.1 * x.1.factorial + x.1 + 1)) := by
+    have c₃ : Computable fun x : ℕ × ℕ => x.2 + 3 ^ (discrBoundConst x.2 * (x.1 * x.1.factorial + x.1 + 1)) := by
       have := computableTowerConst
-      generalize towerConstImpl = τ at this ⊢
+      generalize discrBoundConst = τ at this ⊢
       fun_prop
     exact ⟨_, affineHeightIdeal.add (affineHeightIdeal.add (c₃.comp (.pair .fst c₁)) (c₃.comp (.pair .fst (c₂.comp (affineHeightIdeal.add .fst .snd)))))
       (affineHeightIdeal.add hH (by fun_prop : Computable fun x : ℕ × ℕ => x.1 + x.1 + 1 + x.2)), fun _ _ => ⟨_, rfl, rfl⟩⟩
@@ -149,7 +149,7 @@ theorem computableFactorial_24 (hβ : ∀ n, β n ≤ n) (h : ComputableFactoria
   replace metricStrictBound := natAbsLeFactorial hK size metricStrictBound
   replace eq := eq.trans eq'
   have minpolyIdentity := eq' ▸ Y.minpolyIdentity
-  generalize 3 ^ (towerConstImpl D * _) = x₁, 3 ^ (towerConstImpl _ * _) = x₂, factorialInProof_4 _ = x₃ at b deg metricStrictBound hFix_2
+  generalize 3 ^ (discrBoundConst D * _) = x₁, 3 ^ (discrBoundConst _ * _) = x₂, factorialInProof_4 _ = x₃ at b deg metricStrictBound hFix_2
   have hL : finrank ℚ L ≤ B := deg.trans (by omega)
   have ht := q _ _ 1 M B L z _ (by omega) one_ne_zero M₀ hL z.pNeEval (eq ▸ low.mono (by omega)) (leRfl_8 _)
   obtain ⟨ω, l₁, o₁, f₁⟩ := existsRangeRingAut z.i hL (metricStrictBound.trans (by omega))

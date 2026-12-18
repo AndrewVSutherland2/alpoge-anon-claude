@@ -1,4 +1,4 @@
-import P.EffectiveAbelianVarieties.RiemannForms.IsForm
+import P.EffectiveAbelianVarieties.RiemannForms.IsNormalizedPeriodMatrix
 import P.EffectiveAbelianVarieties.RiemannForms.ComputableMatrixCondition
 import P.EffectiveAbelianVarieties.ComputableUniformBounds.FlatMapComputableGt
 import P.EffectiveAbelianVarieties.RiemannForms.DegGood
@@ -26,7 +26,7 @@ theorem finrankIdentity_147 {n b M : ℕ} (hM : M ≠ 0) (h8Impl : 8 ∣ M) (hn 
     IntermediateFieldAlgebraicClosure_2 n fun {g} Λ => ∀ (W : Matrix (Fin g) (Fin g) ℂ) (T : (Fin g → ℂ) ≃ₗ[ℂ] (Fin g → ℂ)),
       ThetaCharacteristics.K.subringMvPolynomial W → (∀ z, z ∈ addSubgroupInProof_3 W ↔ T z ∈ Λ) → ∃ (L : snocLast) (_ : NumberField L) (z : MatrixRootIntermediateFieldData g M L), z.Ω = W ∧
         finrank ℚ L ≤ factorialInProof_4 b ∧
-          Real.log |(discr L : ℝ)| ≤ (towerConstImpl (factorialInProof_4 b) * (n * n.factorial + n + 1) : ℕ) := by
+          Real.log |(discr L : ℝ)| ≤ (discrBoundConst (factorialInProof_4 b) * (n * n.factorial + n + 1) : ℕ) := by
   rintro K _ A σ U t u hK hA good x W T hW weierstrassPIdentity
   obtain ⟨S, out, size⟩ := unionEqNumberField K n
   obtain ⟨e, ε, _, _, X, ρ, k, rfl, -, q⟩ := inlInrDet (A := comapIffValuation A) (g := GaloisIsCommMonObjOfIsProperOfTheory.dim A) (u := u)

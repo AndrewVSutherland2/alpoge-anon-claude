@@ -6,7 +6,7 @@ import P.ClassFieldTheory.KummerIndexBounds.LocalIndex
 import P.ClassFieldTheory.KummerIndexBounds.AlgebraMapGalCondition
 import P.ClassFieldTheory.ArtinReciprocity.IsMaximalEqPow
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -32,4 +32,4 @@ theorem monoidHomIdealEq [IsGalois K L] (hab : ∀ a b : Gal(L/K), a * b = b * a
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

@@ -51,7 +51,7 @@ set_option maxHeartbeats 800000 in
 theorem rationalPointGtSqrt {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) {y : FamImpl w Γ} {R D o ν : ℝ} {N : ℕ}
     (hR : R ≤ S₁) (hN₁ : (N : ℝ) ≤ S₁) (hD : N * D ≤ S / 10 ^ 9) (h : RationalPointInProof y R D o) (hν : submoduleInProof_46 y ≤ ν)
     (hN : R ^ 2 ≤ N) (h1 : 1 ≤ ν + o) :
-    RationalPointInProof (FamImpl.productSubmodules fun _ : Fin N => y) (10 * Real.sqrt N * (ν + o + 1) * Real.log S₁)
+    RationalPointInProof (FamImpl.pi fun _ : Fin N => y) (10 * Real.sqrt N * (ν + o + 1) * Real.log S₁)
       (N * D + S₁ ^ 5 * Real.log S) (Real.sqrt N * o + 1 / S₁) := by
   intro X₀ hValuationIdentity_3
   obtain ⟨X, hX, u, hu, hdu, hnuImpl, hrange, spanUniv_33, hdist, expInProof_158⟩ := PairwiseDisjointTheory.existsMatrixDiagonal h N X₀ hValuationIdentity_3
@@ -67,7 +67,7 @@ theorem rationalPointGtSqrt {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) {
     rw [Real.le_log_iff_exp_le hMulNonnegIdentity]
     linarith [Real.exp_one_lt_d9]
   set B := boxSum Finset.univ u with hBdefImpl
-  set Y := (FamImpl.productSubmodules fun _ : Fin N => y).Y X
+  set Y := (FamImpl.pi fun _ : Fin N => y).Y X
   rcases Nat.eq_zero_or_pos N with inlInr | hNpos
   ·
     subst inlInr

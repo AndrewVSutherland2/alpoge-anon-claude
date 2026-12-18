@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.RootsAndWeights.ProductSubmodules
+import P.PureShimuraVarieties.RootsAndWeights.LeftInverseMulVec
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -101,7 +101,7 @@ theorem valueEqZero_660 (hc : Lie.PtsBijOnCondition) (N : ℕ) : ∀ D : Dt, D.n
         rw [mulIdentity_4, ← mulVec_mulVec]
         exact hRLeY.2 _ ((s.hom e).2 y hy)
       · obtain ⟨v, rfl⟩ := maxInProof x
-        exact ⟨ι *ᵥ v, by rw [← mulVec_mulVec, s.productSubmodules]⟩
+        exact ⟨ι *ᵥ v, by rw [← mulVec_mulVec, s.leftInverse_mulVec]⟩
     · have := powBoundInProof_2 (π *ᵥ u) (fun p hp => by
         have := k _ ⟨p, hp, rfl⟩
         rwa [← mulVec_mulVec, mulVec_add π, b w hw, add_zero] at this) _ ((s.hom e).2 y hy)

@@ -3,7 +3,7 @@ public import P.ResidueBoxFamilies.ParameterRegimes.AlgebraMapMatrixSqrtData2
 public import P.ResidueBoxFamilies.ParameterRegimes.ACondition
 public import P.ResidueBoxFamilies.OrderReduction.NeZeroMatrixCondition
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -60,7 +60,7 @@ theorem algebraMapHlowerEq (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
       hPowEqRpowLeRpowOfExponentLe intermediateFieldEqSubmodule
     refine ⟨leSupLeftLeRflMem, fun hAlgebraMapIffValuation => ?_⟩
     rw [hy2]
-    refine artinLSeriesAct (by have : (0 : ℝ) ≤ Θ ^ 3 := (by positivity); linarith) ?_ (hMvPolynomialHq _ _ _ _ hAlgebraMapIffValuation)
+    refine productApprox_mono (by have : (0 : ℝ) ≤ Θ ^ 3 := (by positivity); linarith) ?_ (hMvPolynomialHq _ _ _ _ hAlgebraMapIffValuation)
     have : 0 ≤ Θ ^ 6 * (o + o₁ sc + Real.sqrt η) := by positivity
     linarith
   set ε₀ := max ε 0 with hε₀
@@ -154,6 +154,6 @@ theorem algebraMapHlowerEq (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
   rw [← hy3Impl, finiteIndexInProof_17] at h2
   have h4 := hMvPolynomialArtinLSeries _ _ _ _ h2
   rw [← hPowEqOneLePow_16] at h4
-  exact artinLSeriesAct fU (hSubmoduleZModArrGt δ hδ) h4
+  exact productApprox_mono fU (hSubmoduleZModArrGt δ hδ) h4
 
 end ArtinLSeries.FilterExpCondition

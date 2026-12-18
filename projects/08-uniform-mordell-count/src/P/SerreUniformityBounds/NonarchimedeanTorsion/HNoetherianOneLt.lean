@@ -161,9 +161,9 @@ private lemma tLeUniqueFactorizationMonoid {n : ℕ} (P : Fin n → MvPolynomial
     simp [V, v, Q, Matrix.mulVec, dotProduct, Matrix.vandermonde_apply]
   have hPeq : P = V⁻¹ *ᵥ (V *ᵥ P) := by
     rw [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hdetImpl, Matrix.one_mulVec]
-  have constantHImpl := Multiset.mem_toFinset.mp hg
-  refine hP g (UniqueFactorizationMonoid.irreducible_of_factor g constantHImpl)
-    (UniqueFactorizationMonoid.dvd_of_mem_factors constantHImpl) fun j => ?_
+  have argumentInProof_140 := Multiset.mem_toFinset.mp hg
+  refine hP g (UniqueFactorizationMonoid.irreducible_of_factor g argumentInProof_140)
+    (UniqueFactorizationMonoid.dvd_of_mem_factors argumentInProof_140) fun j => ?_
   have hPj : P j = ∑ i, V⁻¹ j i * Q (τ i) := by
     conv_lhs => rw [hPeq, hAddBound_24]
     rfl

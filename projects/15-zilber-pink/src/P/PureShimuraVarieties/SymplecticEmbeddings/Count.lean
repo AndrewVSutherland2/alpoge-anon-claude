@@ -32,7 +32,7 @@ theorem mulIdentity_222 {a a' b b' : matrixSymplecticGroup g R} (h : x * a = b *
 end
 theorem matrixIdentity_181 (K : Type) [Field K] [CharZero K] (x : matrixSymplecticGroup g ℚ) : matrixInProof_10 K (ringHomEqSupport x) = ringHomEqSupport (matrixInProof_10 K x) := by
   rw [ringHomEqSupport, ringHomEqSupport, map_mul, map_mul, map_neg, ← Matrix.map_J _ (Rat.castHom K)]; rfl
-theorem matrixIdentity_244 (l1 : coefficientNormImpl) {τ₁ τ₂ : Pt g} (h₁ : τ₁ ∈ pNeEval g) (h₂ : τ₂ ∈ pNeEval g) {ψ : matrixSymplecticGroup g ℝ} (h : ψ * ofRealIdentity τ₁ = ofRealIdentity τ₂ * ψ) :
+theorem matrixIdentity_244 (l1 : ComplexStructureFacts) {τ₁ τ₂ : Pt g} (h₁ : τ₁ ∈ pNeEval g) (h₂ : τ₂ ∈ pNeEval g) {ψ : matrixSymplecticGroup g ℝ} (h : ψ * ofRealIdentity τ₁ = ofRealIdentity τ₂ * ψ) :
     ψᵀ * matrixInProof_17 τ₂ = matrixInProof_17 τ₁ * ringHomEqSupport ψ := by
   have := mulIdentity_222 h (iffMulNegEqNegOfAddEqZeroLeft.1 ((l1 g).1 _ h₁).2.1) (iffMulNegEqNegOfAddEqZeroLeft.1 ((l1 g).1 _ h₂).2.1)
   rw [matrixInProof_17, matrixInProof_17, ← mul_neg, ← mul_neg, ← mul_assoc, matrixInProof_181, mul_assoc, this, mul_assoc]
@@ -62,7 +62,7 @@ theorem DetToRCondition.arithmeticActionImpl (l2Impl : TendstoFilterCondition) {
     simp only [totalDegreeLeC, mIdentity_11, mul_assoc, ← mul_assoc (ringHomEqSupport y) y, hRLeY, one_mul]
     rw [trace_mul_comm x, trace_mul_comm x]
     simp only [mul_assoc, powBoundInProof_2, mul_one, e ψ m]
-theorem countImpl (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (red : SiegelModularVarieties.SubmoduleIsHomogeneousCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7) (g : ℕ) : ∃ c : ℕ, ∀ δ, 0 < δ →
+theorem countImpl (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (red : SiegelModularVarieties.SubmoduleIsHomogeneousCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7) (g : ℕ) : ∃ c : ℕ, ∀ δ, 0 < δ →
     ∀ τ₁ ∈ pNeEval g, ∃ F : Finset (Pt g), F.card ≤ (δ + 2) ^ c ∧ ∀ τ₂ ∈ pNeEval g, DetToRCondition δ τ₁ τ₂ → ∃ γ : submoduleAddSubmonoid g, SiegelModularVarieties.arithmeticActionImpl γ.1 τ₂ ∈ F := by
   obtain ⟨c₀, c0, red⟩ := red g
   obtain ⟨c₁, c1, s4Impl⟩ := s4Impl g c₀ c0

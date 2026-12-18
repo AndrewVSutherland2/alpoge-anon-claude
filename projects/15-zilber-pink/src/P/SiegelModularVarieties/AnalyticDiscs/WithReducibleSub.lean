@@ -99,13 +99,13 @@ theorem hc2Impl : ‖(2 : ℂ)⁻¹‖ ≤ 1 := by norm_num
 theorem hi2Impl : ‖(2 * I)⁻¹‖ ≤ 1 := by norm_num
 theorem hr2Impl : ‖(2 : ℝ)⁻¹‖ ≤ 1 := by norm_num
 theorem hq2Impl : ‖(2 : ℚ)⁻¹‖ ≤ 1 := by rw [← Rat.norm_cast_real]; norm_num
-theorem bLePow_9 {B : ℝ} {R : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (h : 2 ≤ B) : B ≤ B ^ R ∧ 2 ≤ B ^ R ∧ (R : ℝ) ≤ B ^ R :=
+theorem bLePow_9 {B : ℝ} {R : ℕ} (hR : SiegelOptimalBounds.IsLarge R) (h : 2 ≤ B) : B ≤ B ^ R ∧ 2 ≤ B ^ R ∧ (R : ℝ) ≤ B ^ R :=
   have a := le_self_pow₀ (one_le_two.trans h) (lt_of_lt_of_le (by norm_num) hR).ne'
   ⟨a, h.trans a, le_trans (by exact_mod_cast Nat.lt_two_pow_self.le) (pow_le_pow_left₀ zero_le_two h R)⟩
-theorem supportGtLog_2 {R c : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (h : c ≤ 65536) : R * c ≤ SiegelOptimalBounds.E 1 R :=
+theorem supportGtLog_2 {R c : ℕ} (hR : SiegelOptimalBounds.IsLarge R) (h : c ≤ 65536) : R * c ≤ SiegelOptimalBounds.E 1 R :=
   SiegelOptimalBounds.integralBoundEqMin hR (SiegelOptimalBounds.Le.mul (SiegelOptimalBounds.Le.subInProof_2 le_rfl) (SiegelOptimalBounds.Le.mvPolynomialOfNat h))
 
-theorem linSubmodule (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) : SubringLamCondition_3 := by
+theorem linSubmodule (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) : SubringLamCondition_3 := by
   intro g r R₀ hF₀
   have hl := hF₀.lin
   let ι := {x : ℝ × submoduleInProof_9 (g + r) × ℝ // x.2.1 ∈ submoduleInProof_11 (g + r) ∧ (2 ≤ x.2.2 ∧ R₀ ≤ x.2.2) ∧ |x.1| ≤ x.2.2 ∧ Bd x.2.2 (castAddNatAdd x.2.1)}
@@ -134,7 +134,7 @@ theorem linSubmodule (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition
     exact ⟨fun p q => this (.inl (.inl p)) (.inl (.inl q)), fun p q => (norm_real _).ge.trans (this (.inr p) (.inr (.inl q))),
       fun p q => (norm_real _).ge.trans (this (.inr p) (.inr (.inr q))), fun p q => this (.inl (.inr p)) (.inl (.inr q))⟩
 
-theorem existsLam_6 (l1 : coefficientNormImpl) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (g r R₀ : ℕ) (hF₀ : subringInProof_4 (g + r) R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 1 R₀ ∧
+theorem existsLam_6 (l1 : ComplexStructureFacts) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (g r R₀ : ℕ) (hF₀ : subringInProof_4 (g + r) R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 1 R₀ ∧
     ∀ T ∈ detEqUniv g r, ∀ lam B : ℝ, 2 ≤ B → |lam + 1| ≤ B →
     LamPosSemidefCondition lam T → Bd B (grImpl T) → Bd (B ^ c) (ofRealIdentity (up (lam + 1) T)) := by
   have hl := hF₀.lin
@@ -183,7 +183,7 @@ theorem existsLam_6 (l1 : coefficientNormImpl) (maxLeMaxRightMap : MorGtIsSymmCo
   rw [pow_mul]
   exact hc' ⟨(lam, T, B ^ R₀), h1, b.2, h3.trans b.1, h4, xLePow h5 b.1⟩
 
-theorem existsLamBaseVar_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (g r R₀ : ℕ) (hF₀ : subringInProof_4 (g + r) R₀) :
+theorem existsLamBaseVar_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (g r R₀ : ℕ) (hF₀ : subringInProof_4 (g + r) R₀) :
     ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 1 R₀ ∧ ∀ T ∈ detEqUniv g r, ∀ (lam B : ℝ)
     (γ : submoduleAddSubmonoid (g + r)), baseVarInProof γ → 2 ≤ B → |lam + 1| ≤ B → up lam T ∈ pNeEval (g + r) → Bd B (grImpl (arithmeticActionImpl γ.1 T)) →
     Bd (B ^ c) (ofRealIdentity (arithmeticActionImpl γ.1 (up (lam + 1) T))) := by
@@ -194,7 +194,7 @@ theorem existsLamBaseVar_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCon
   rw [up, a3 _ (isSymmInProof_6 _)] at this ⊢
   exact H _ a1 lam B h1 h2 (lamInProof_27 this) h4
 
-theorem mvPolynomialEqAlgebraMap_4 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (s4Impl : ContainsSpecialLinearSubmodule_3) (g : ℕ) {c : ℝ} (hc : 0 < c) (R₀ : ℕ) (hR₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀)
+theorem mvPolynomialEqAlgebraMap_4 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (s4Impl : ContainsSpecialLinearSubmodule_3) (g : ℕ) {c : ℝ} (hc : 0 < c) (R₀ : ℕ) (hR₀ : SiegelOptimalBounds.IsLarge R₀)
     (hg₀ : g ≤ R₀) (hc₀ : c⁻¹ ≤ R₀) : ∃ K : ℝ, K ≤ SiegelOptimalBounds.E 3 R₀ ∧ 1 ≤ K ∧ ∀ τ ∈ pNeEval g,
     ∀ (γ : submoduleAddSubmonoid g) (B : ℝ), 1 ≤ B → Bd B (ofRealIdentity τ) → MatrixIsSymmHermiteHermiteData c (arithmeticActionImpl γ.1 τ) → Bd (K * B) (castMatrix ℝ γ) := by
   obtain ⟨c', k₁, h', s4Impl⟩ := s4Impl g c hc R₀ hR₀ hg₀ hc₀
@@ -253,7 +253,7 @@ theorem mvPolynomialEqAlgebraMap_4 (l1 : coefficientNormImpl) (l2Impl : TendstoF
     (fun x => by rw [aevalIdentityIdentity_37 l2Impl γ τ hτ, one_pow, one_mul]) 1 le_rfl
   rwa [one_mul, mul_one] at this
 
-theorem factorialBoundSubmatrixIdentity_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (s4Impl : ContainsSpecialLinearSubmodule_3) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) : SubringBaseVarCondition := by
+theorem factorialBoundSubmatrixIdentity_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (s4Impl : ContainsSpecialLinearSubmodule_3) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) : SubringBaseVarCondition := by
   intro g r c hc R₁ hF₁ hc₁
   obtain ⟨K, k₀, hK, H⟩ := mvPolynomialEqAlgebraMap_4 l1 l2Impl s4Impl g hc R₁ hF₁.factorialBound hF₁.submatrixIdentity hc₁
   have hF₀ := hF₁.up 3
@@ -306,7 +306,7 @@ theorem existsArithmeticActionEqv_2 (l2Impl : TendstoFilterCondition) (valuation
   rw [(E τ h).1] at a2
   exact a2.trans (mul_le_mul_of_nonneg_right (by nlinarith) (aevalIdentityNonneg τ h _))
 
-theorem powBoundInProof_736 (c₀ c₁ c₂ c₄ : ℕ) (C : ℝ) (R₀ : ℕ) (hR₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (k₀ : c₀ ≤ R₀) (k₁ : c₁ ≤ R₀) (k₂ : c₂ ≤ R₀)
+theorem powBoundInProof_736 (c₀ c₁ c₂ c₄ : ℕ) (C : ℝ) (R₀ : ℕ) (hR₀ : SiegelOptimalBounds.IsLarge R₀) (k₀ : c₀ ≤ R₀) (k₁ : c₁ ≤ R₀) (k₂ : c₂ ≤ R₀)
     (k₄ : c₄ ≤ R₀) (h0 : 0 ≤ C) (hCBound_3 : C ≤ R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 1 R₀ ∧ ∀ X Y : ℝ, 2 ≤ X →
     Y = c₂ * ((X + X ^ c₁) ^ c₀ + X * X ^ c₁ + 1) + 4 * (X ^ c₁ + 2 * X + 2) + C → 2 * (Y + Y ^ c₄) ≤ X ^ c := by
   have hB : CoeffWeightedHomogeneousComponent 0 fun i : {X : ℝ // 2 ≤ X} => i.1 := fun i => ⟨i.2, Nat.cast_zero.trans_le (zero_le_two.trans i.2)⟩

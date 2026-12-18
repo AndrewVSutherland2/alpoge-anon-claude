@@ -12,7 +12,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 

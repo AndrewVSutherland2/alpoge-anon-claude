@@ -17,7 +17,7 @@ public import P.GaloisPrimeEstimates.ResidueVariableSplitting.PowLeMatrix
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ArithmeticProofFramework.ResidueGeometry.AbsSubLeExpectEqSumDivCardTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData}
@@ -115,4 +115,4 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.powLeMatrix_3 {β : L ≃ₐ[�
     -rangeIoi_2 sc.n a - 100 * sc.e * sc.T ^ 2 ≤ conePairing (J.Y X) (B.existsCharZeroIsAlgClosed w.W) := by
   exact HcsSetIntegralNonnegTheory.rangeIoiLeMatrix_2 w J hc hX B hB
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -71,7 +71,7 @@ include hg in
 theorem addMembership_31 (𝔟 : SaturatedFamily M) {m n : ℕ} {y : Fin (m + n) → M.W} (hy : y ∈ (𝔟.supportMemIdeal g (m + n)).1)
     (h : ∀ i : Fin (m + n), (i : ℕ) < n → y i = 0) :
     (fun j : Fin m => y ⟨n + j, by omega⟩) ∈ (𝔟.supportMemIdeal g m).1 := by
-  rw [← SaturatedFamily.comapSubmoduleIdentity_12 𝔟 hg m n]
+  rw [← SaturatedFamily.comapIdentity_12 𝔟 hg m n]
   refine SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction.2 ?_
   convert hy using 1
   funext i
@@ -106,7 +106,7 @@ theorem invNeZeroLowEq (q : ℕ) : subInProof_25 (0 : M.F) q ⊞₂ ξ⁻¹ • 
       have := (iffEquivIdentity _ y).1 hy0 i
       rw [L2Filtration.stepEqBot, ite_eq_right (by linarith), SubmoduleSystem.Sub.subEqBot_3] at this
       exact congrFun ((Submodule.mem_bot K).1 this) ()
-    obtain ⟨n, hnq, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ : ∃ n ≤ q, (∀ i : Fin q, (i : ℕ) < n → y i = 0) ∧
+    obtain ⟨n, hnq, colIdentityMemValuationSubring, argumentInProof_136⟩ : ∃ n ≤ q, (∀ i : Fin q, (i : ℕ) < n → y i = 0) ∧
         ∀ i : Fin q, n ≤ (i : ℕ) → a ≤ n := by
       refine ⟨min ⌈a⌉₊ q, min_le_right _ _, fun i hi => hz i ?_, fun i hi => ?_⟩
       · exact Nat.lt_ceil.1 (lt_of_lt_of_le hi (min_le_left _ _))
@@ -121,7 +121,7 @@ theorem invNeZeroLowEq (q : ℕ) : subInProof_25 (0 : M.F) q ⊞₂ ξ⁻¹ • 
     · rw [colIdentityMemValuationSubring i hi]
       exact Submodule.zero_mem _
     · have hinImpl : (n : ℝ) ≤ i := by exact_mod_cast not_lt.1 hi
-      have han := BinaryPolynomialImpl i (not_lt.1 hi)
+      have han := argumentInProof_136 i (not_lt.1 hi)
       have hj := hl ⟨i - n, by omega⟩
       have hyi : y ⟨n + (i - n), by     omega⟩ = y i := congrArg y (Fin.ext (by simp only; omega))
       rw [hyi] at hj

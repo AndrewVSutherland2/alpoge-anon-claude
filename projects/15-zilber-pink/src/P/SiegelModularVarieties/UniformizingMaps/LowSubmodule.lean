@@ -44,10 +44,10 @@ theorem bddBelowAbsLe : AnalyticOnNhdMapsToCondition_6 := by
     positivity)).2
   have y2 : (u0.im : ℂ) ≠ 0 := by exact_mod_cast y0Impl.ne'
   simp only [mul_div_cancel₀ _ y2, add_sub_cancel, re_add_im] at h3
-  have h4 : zilberPinkHeightsIdentity ((u - u0.re) / u0.im) ≤ 5 * u.im / u0.im := by
+  have h4 : halfPlaneWeight ((u - u0.re) / u0.im) ≤ 5 * u.im / u0.im := by
     have b1Impl : (u.re - u0.re) ^ 2 ≤ u.im ^ 2 := sq_le_sq' (by linarith [(abs_le.1 hx).1, le_abs_self u0.re])
       (by linarith [(abs_le.1 hx).2, neg_abs_le u0.re])
-    rw [zilberPinkHeightsIdentity, hz, Complex.sq_norm, normSq_apply]
+    rw [halfPlaneWeight, hz, Complex.sq_norm, normSq_apply]
     simp only [add_re, add_im, hz, div_ofReal_re, sub_re, ofReal_re, I_re, I_im, add_zero]
     field_simp
     nlinarith
@@ -67,9 +67,9 @@ theorem bddBelowAbsLe : AnalyticOnNhdMapsToCondition_6 := by
   rw [abs_le] at h7 ⊢
   constructor <;> linarith [le_abs_self (f u0).re, neg_abs_le (f u0).re]
 
-theorem oneBound_55 {u : ℂ} (hu : u ∈ HsInProof) : 1 ≤ zilberPinkHeightsIdentity u := by
+theorem oneBound_55 {u : ℂ} (hu : u ∈ HsInProof) : 1 ≤ halfPlaneWeight u := by
   have h : 0 < u.im := hu
-  rw [zilberPinkHeightsIdentity, le_div_iff₀ h, Complex.sq_norm, normSq_apply]
+  rw [halfPlaneWeight, le_div_iff₀ h, Complex.sq_norm, normSq_apply]
   simp only [add_re, add_im, I_re, I_im]
   nlinarith [mul_self_nonneg (u.re + 0)]
 
@@ -77,8 +77,8 @@ variable {g : ℕ}
 
 theorem symBound_7 (k3 : DifferentiableOnMapsToCondition) {β : ℂ → submoduleInProof_9 g} (hβ : AnalyticOnNhd ℂ β HsInProof) (hm : Set.MapsTo β HsInProof (submoduleInProof_11 g))
     (m : Fin g → ℝ) (h0 : m ≠ 0) {u : ℂ} (hu : u ∈ HsInProof) :
-    m ⬝ᵥ (sym (β I)).map im *ᵥ m ≤ zilberPinkHeightsIdentity u * (m ⬝ᵥ (sym (β u)).map im *ᵥ m) ∧
-      ‖∑ i, ∑ j, (m i : ℂ) * (sym (β u) i j * m j)‖ ≤ 2 * ‖∑ i, ∑ j, (m i : ℂ) * (sym (β I) i j * m j)‖ * zilberPinkHeightsIdentity u := by
+    m ⬝ᵥ (sym (β I)).map im *ᵥ m ≤ halfPlaneWeight u * (m ⬝ᵥ (sym (β u)).map im *ᵥ m) ∧
+      ‖∑ i, ∑ j, (m i : ℂ) * (sym (β u) i j * m j)‖ ≤ 2 * ‖∑ i, ∑ j, (m i : ℂ) * (sym (β I) i j * m j)‖ * halfPlaneWeight u := by
   have himImpl : ∀ τ : Pt g, (∑ i, ∑ j, (m i : ℂ) * (τ i j * m j)).im = m ⬝ᵥ τ.map im *ᵥ m := fun τ => by
     simp [dotProduct, mulVec, Finset.mul_sum]
   obtain ⟨h1, h2⟩ := k3 (fun z => ∑ i, ∑ j, (m i : ℂ) * (sym (β z) i j * m j))
@@ -127,7 +127,7 @@ theorem lowSubmodule : IdealConditionMatrixCondition_2 := by
   intro j1Impl j2Impl hValuationSubringGtPowerSeries k3 g β hβ hm
   have hI : I ∈ HsInProof := by simp [HsInProof]
   have low : ∀ β : ℂ → submoduleInProof_9 g, AnalyticOnNhd ℂ β HsInProof → Set.MapsTo β HsInProof (submoduleInProof_11 g) → ∀ u ∈ HsInProof, ∀ i,
-      castAddNatAdd (β u) (.inr i) (.inl i) ≤ zilberPinkHeightsIdentity u * castAddNatAdd (β I) (.inr i) (.inl i) := fun β hβ hm u hu i =>
+      castAddNatAdd (β u) (.inr i) (.inl i) ≤ halfPlaneWeight u * castAddNatAdd (β I) (.inr i) (.inl i) := fun β hβ hm u hu i =>
     mulBoundInProof_364 (hm hu).2 (hm hI).2 (by linarith [oneBound_55 hu]) (fun m h0 => (symBound_7 k3 hβ hm m h0 hu).1) i
   let γ : submoduleAddSubmonoid g := SymplecticGroup.symJ (Fin g) ℤ
   have hJImpl : castMatrix ℝ γ = Matrix.J (Fin g) ℝ := by
@@ -146,19 +146,19 @@ theorem lowSubmodule : IdealConditionMatrixCondition_2 := by
   have e3Impl : ∀ u ∈ HsInProof, ∀ i, castAddNatAdd (submoduleInProof_13 γ (β u)) (.inr i) (.inl i) = H u (.inr i) (.inr i) := fun u hu i => by
     rw [((hValuationSubringGtPowerSeries g).2.2 γ).2 _ (hm hu), castMatrixMatrix, hJImpl, hJ', e2]
     simp [Matrix.mul_apply, Matrix.J, one_apply]
-  have hd : ∀ u ∈ HsInProof, ∀ a, H u a a ≤ zilberPinkHeightsIdentity u * H I a a := by
+  have hd : ∀ u ∈ HsInProof, ∀ a, H u a a ≤ halfPlaneWeight u * H I a a := by
     rintro u hu (i | i)
     · rw [e1, e1]
       exact low β hβ hm u hu i
     · rw [← e3Impl u hu, ← e3Impl I hI]
       exact low _ (((hValuationSubringGtPowerSeries g).2.2 γ).1.comp hβ hm) (fun z hz => ((j2Impl g).2.2.2 γ _ (hm hz)).2.1) u hu i
-  have A : ∀ p, ∃ C : ℝ, ∀ u ∈ HsInProof, ‖β u p‖ ≤ C * zilberPinkHeightsIdentity u := fun p => by
+  have A : ∀ p, ∃ C : ℝ, ∀ u ∈ HsInProof, ‖β u p‖ ≤ C * halfPlaneWeight u := fun p => by
     have mNePolynomial : ∀ (τ : Pt g) (a b : Fin g), ∑ i, ∑ j, ((Pi.single a 1 + Pi.single b 1 : Fin g → ℝ) i : ℂ) *
         (τ i j * (Pi.single a 1 + Pi.single b 1 : Fin g → ℝ) j) = τ a a + τ a b + (τ b a + τ b b) := fun τ a b => by
       simp [Pi.single_apply, apply_ite ofReal, add_mul, mul_add, Finset.sum_add_distrib]
       ring
     have F : ∀ a b : Fin g, ∃ C : ℝ, ∀ u ∈ HsInProof,
-        ‖sym (β u) a a + sym (β u) a b + (sym (β u) b a + sym (β u) b b)‖ ≤ C * zilberPinkHeightsIdentity u := fun a b =>
+        ‖sym (β u) a a + sym (β u) a b + (sym (β u) b a + sym (β u) b b)‖ ≤ C * halfPlaneWeight u := fun a b =>
       ⟨_, fun u hu => mNePolynomial _ a b ▸ (symBound_7 k3 hβ hm _ (fun h => by
         have := congrFun h a
         simp only [Pi.add_apply, Pi.single_apply, if_true, Pi.zero_apply] at this
@@ -184,7 +184,7 @@ theorem lowSubmodule : IdealConditionMatrixCondition_2 := by
   obtain ⟨C2Impl, h2⟩ := (Set.finite_range fun a => H I a a).bddAbove
   refine ⟨max C1 (2 * C2Impl), fun u hu => ?_⟩
   have hk := zero_le_one.trans (oneBound_55 hu)
-  have hH : ∀ a b, |H u a b| ≤ max C1 (2 * C2Impl) * zilberPinkHeightsIdentity u := fun a b => by
+  have hH : ∀ a b, |H u a b| ≤ max C1 (2 * C2Impl) * halfPlaneWeight u := fun a b => by
     have h3 := mul_le_mul_of_nonneg_left (h2 ⟨a, rfl⟩) hk
     have h4 := mul_le_mul_of_nonneg_left (h2 ⟨b, rfl⟩) hk
     have h5 := mul_le_mul_of_nonneg_right (le_max_right C1 (2 * C2Impl)) hk

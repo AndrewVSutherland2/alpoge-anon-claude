@@ -1,4 +1,4 @@
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 import P.CanonicalClassInequality.LatticeChernInequality.FixedDegree
 
 noncomputable section
@@ -121,7 +121,7 @@ theorem placeInlIdentity : BaseValuationConditionCondition := by
     exact this
   have hAnalyticAtIdentity_23 := placeInlIdentity.addMemIcc hmem analyticAtInProof
   have hZ0 := placeInlIdentity.supportIffAevalIff hC hAnalyticAtIdentity_23 hs0
-  obtain ⟨BinaryPolynomialImpl, hP2⟩ : (evalLePow Ω (placeInlIdentity.gramEqDet Ω S analyticAtInProof) + natDegreeBound Ω S).support.Nonempty := by
+  obtain ⟨argumentInProof_136, hP2⟩ : (evalLePow Ω (placeInlIdentity.gramEqDet Ω S analyticAtInProof) + natDegreeBound Ω S).support.Nonempty := by
     rw [Finset.nonempty_iff_ne_empty, Ne, Finsupp.support_eq_empty]
     intro h
     have h1 := congrArg EqnLocallyOpensToBaseData.asIdealEqP h
@@ -144,22 +144,22 @@ theorem placeInlIdentity : BaseValuationConditionCondition := by
       ∑ i, algebraMap L Ω (l1 i) * placeInlIdentity.inlIdentity S P i ≠ 0 := fun P hP => by
     have := hzf P l1 (hl1Impl _ (Finset.mem_union_right _ (Finset.mem_image_of_mem valuationSubringValuation hP)))
     simpa only [smul_eq_mul] using this
-  have hBinaryPolynomialIdentity := hV1 BinaryPolynomialImpl hP2
-  have hp2 := (hA3 (placeInlIdentity.inlIdentity S BinaryPolynomialImpl) l1 hBinaryPolynomialIdentity).1
+  have hBinaryPolynomialIdentity := hV1 argumentInProof_136 hP2
+  have hp2 := (hA3 (placeInlIdentity.inlIdentity S argumentInProof_136) l1 hBinaryPolynomialIdentity).1
   have hcomapImpl := hQ1Impl l1 (fun z hz => hl1Impl z (Finset.mem_union_left _ hz)) _ hp2
   have hZpowNeZero := placeInlIdentity.addMemIcc hmem l1
   have hs1 : placeInlIdentity.gramEqDet Ω S l1 ≠ 0 := fun h => hBinaryPolynomialIdentity (by
-    rw [← placeInlIdentity.aevalAevalEqAlgebraMap hC hmem l1 BinaryPolynomialImpl, h, zero_mul, placeInlIdentity.valueEqZero_2 hC])
+    rw [← placeInlIdentity.aevalAevalEqAlgebraMap hC hmem l1 argumentInProof_136, h, zero_mul, placeInlIdentity.valueEqZero_2 hC])
   have groupInProof_3 : AlgebraMapCondition_6 Ω [-placeInlIdentity.gramEqDet Ω S analyticAtInProof / placeInlIdentity.gramEqDet Ω S l1] := by
     intro v hvImpl e he
     rw [List.mem_singleton] at hvImpl
     subst hvImpl
     have h1 : placeInlIdentity.gramEqDet Ω S analyticAtInProof = algebraMap Ω F (-e) * placeInlIdentity.gramEqDet Ω S l1 := by
       rw [map_neg, ← he, neg_div, neg_neg, div_mul_cancel₀ _ hs1]
-    have h2 := (hZ0 BinaryPolynomialImpl).mp hP2
-    rw [h1, mul_assoc, BinaryPolynomialImpl.algebraMapInProof_2 hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2
-      (BinaryPolynomialImpl.algebraMapInProof_4 hC.ratFunc _) (aevalIff_24 hC hZpowNeZero BinaryPolynomialImpl),
-      BinaryPolynomialImpl.algebraMapEqC hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2, placeInlIdentity.aevalAevalEqAlgebraMap hC hmem l1 BinaryPolynomialImpl] at h2
+    have h2 := (hZ0 argumentInProof_136).mp hP2
+    rw [h1, mul_assoc, argumentInProof_136.algebraMapInProof_2 hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2
+      (argumentInProof_136.algebraMapInProof_4 hC.ratFunc _) (aevalIff_24 hC hZpowNeZero argumentInProof_136),
+      argumentInProof_136.algebraMapEqC hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2, placeInlIdentity.aevalAevalEqAlgebraMap hC hmem l1 argumentInProof_136] at h2
     rcases mul_eq_zero.mp h2 with h3 | h3
     · rw [neg_eq_zero.mp h3, map_zero, div_eq_zero_iff] at he
       rcases he with h4 | h4
@@ -186,9 +186,9 @@ theorem placeInlIdentity : BaseValuationConditionCondition := by
       Finset.mul_sum, mul_assoc]
   have ha0 : placeInlIdentity.gramEqDet Ω S (fun i => analyticAtInProof i + c * l1 i) ≠ 0 := by
     intro h
-    have h1 := hsplit BinaryPolynomialImpl
-    rw [h, zero_mul, placeInlIdentity.valueEqZero_2 hC, (hZ0 BinaryPolynomialImpl).mp hP2, zero_add,
-      placeInlIdentity.aevalAevalEqAlgebraMap hC hmem l1 BinaryPolynomialImpl] at h1
+    have h1 := hsplit argumentInProof_136
+    rw [h, zero_mul, placeInlIdentity.valueEqZero_2 hC, (hZ0 argumentInProof_136).mp hP2, zero_add,
+      placeInlIdentity.aevalAevalEqAlgebraMap hC hmem l1 argumentInProof_136] at h1
     exact mul_ne_zero ((map_ne_zero _).mpr hc0) hBinaryPolynomialIdentity h1.symm
   have ham := placeInlIdentity.addMemIcc hmem (fun i => analyticAtInProof i + c * l1 i)
   refine ⟨fun i => analyticAtInProof i + c * l1 i, placeInlIdentity.gramEqDet Ω S (fun i => analyticAtInProof i + c * l1 i),
@@ -252,11 +252,11 @@ theorem placeInlIdentity : BaseValuationConditionCondition := by
     split_ifs <;> omega
   ·
     intro b
-    by_cases hb : b.1 (∑ i, algebraMap L Ω (l1 i) * placeInlIdentity.inlIdentity S BinaryPolynomialImpl i) =
-        Finset.univ.sup fun i => b.1 (placeInlIdentity.inlIdentity S BinaryPolynomialImpl i)
-    · refine ⟨BinaryPolynomialImpl, ?_⟩
-      rw [hsplit, (hZ0 BinaryPolynomialImpl).mp hP2, zero_add, placeInlIdentity.aevalAevalEqAlgebraMap hC hmem l1 BinaryPolynomialImpl, map_mul, b.2.1 c hc0,
-        one_mul, hb, placeInlIdentity.detLogEqUniv BinaryPolynomialImpl (hRangeNotMem BinaryPolynomialImpl).1]
+    by_cases hb : b.1 (∑ i, algebraMap L Ω (l1 i) * placeInlIdentity.inlIdentity S argumentInProof_136 i) =
+        Finset.univ.sup fun i => b.1 (placeInlIdentity.inlIdentity S argumentInProof_136 i)
+    · refine ⟨argumentInProof_136, ?_⟩
+      rw [hsplit, (hZ0 argumentInProof_136).mp hP2, zero_add, placeInlIdentity.aevalAevalEqAlgebraMap hC hmem l1 argumentInProof_136, map_mul, b.2.1 c hc0,
+        one_mul, hb, placeInlIdentity.detLogEqUniv argumentInProof_136 (hRangeNotMem argumentInProof_136).1]
     · refine ⟨colIdentityMemValuationSubring, ?_⟩
       rw [placeInlIdentity.aevalAevalEqAlgebraMap hC hmem _ colIdentityMemValuationSubring, placeInlIdentity.detLogEqUniv colIdentityMemValuationSubring (hRangeNotMem colIdentityMemValuationSubring).1]
       by_contra h

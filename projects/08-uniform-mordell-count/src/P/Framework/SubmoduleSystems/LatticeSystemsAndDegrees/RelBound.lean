@@ -15,12 +15,12 @@ variable {R : Type} [CommRing R] {M : SubmoduleSystem.{u} R} {ι κ : Type} [Fin
 theorem relLe {U V : M.Sub Unit} (h : U ≤ V) : pow ι U ≤ pow ι V :=
   fun _ hx => aevalMemSubmodule_3.2 fun i => h (aevalMemSubmodule_3.1 hx i)
 
-theorem directSumSubmodulesIdentity_2 (U : M.Sub Unit) : pow (ι ⊕ κ) U = (pow ι U).directSum (pow κ U) :=
-  aEqB fun x => by simp only [aevalMemSubmodule_3, directSumSubmodulesIffInl, Sum.forall]
+theorem directSumIdentity_2 (U : M.Sub Unit) : pow (ι ⊕ κ) U = (pow ι U).directSum (pow κ U) :=
+  aEqB fun x => by simp only [aevalMemSubmodule_3, directSumIffInl, Sum.forall]
 
-theorem comapSubmoduleIdentity_16 [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1) (U : M.Sub Unit) :
+theorem comapIdentity_16 [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1) (U : M.Sub Unit) :
     (pow κ U).comap t = pow ι U := by
-  refine le_antisymm (fun x hx => ?_) (comapSubmoduleIff_3.1 (arithmeticActionSumMemLe t U))
+  refine le_antisymm (fun x hx => ?_) (comapIff_3.1 (arithmeticActionSumMemLe t U))
   rw [← arithmeticActionEqEval (R := R) x, ← h, arithmeticActionIdentity]
   exact arithmeticActionSumMemLe s U ⟨_, hx, rfl⟩
 end SubmoduleSystem.Sub
@@ -45,7 +45,7 @@ theorem relEqCard (ι : Type) [Fintype ι] (U V : M.toSubmoduleSystem.Sub Unit) 
     rw [M.relIdentity_76 e, ih, Fintype.card_congr e]
   · rw [M.rel_eq_zero_of_le (sIdentity_2 _ _).le]; simp
   · intro α _ ih
-    rw [M.relIdentity_76 (Equiv.optionEquivSumPUnit.{0} α).symm, directSumSubmodulesIdentity_2, directSumSubmodulesIdentity_2, M.relIdentity_13, ih, nIdentity,
+    rw [M.relIdentity_76 (Equiv.optionEquivSumPUnit.{0} α).symm, directSumIdentity_2, directSumIdentity_2, M.relIdentity_13, ih, nIdentity,
       nIdentity, Fintype.card_option, Nat.cast_succ, add_mul, one_mul]
 
 theorem relIdentity_9 {A C : M.toSubmoduleSystem.Sub ι} (h : A ≤ C) (B : M.toSubmoduleSystem.Sub ι) : M.rel (A ⊔ B) C = M.rel B C := by

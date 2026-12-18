@@ -1,7 +1,7 @@
 import P.GaussianGeometryEstimates.PrimeResidueTransfer.ArithmeticInlConditionCondition
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MvPolynomialLog
-import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 
 namespace Arithmetic.E.InlCondition.filterInProof.SubmoduleMCondition
 open ArithmeticProofFramework Arithmetic.E Arithmetic.E.InlCondition RadialMetricAction

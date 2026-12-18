@@ -40,7 +40,7 @@ def NumberFieldProjectivizationCondition_8 : Prop := ∀ δ, 2 ≤ δ → ∃ q 
   (S : Finset (Projectivization K (Fin 3 → K))), ¬ GeneralPositionImpl D {x : MvPolynomialCarrier K 2 | x ≠ 0 ∧ f.submoduleInProof_22 x} → (∀ P ∈ S, f.PderivGtCondition P.rep) →
   c * (D + n + 1) ^ c < S.card → ∃ H₀ : ℝ, ∀ T, ∃ C : MvPolynomialReflMoveIntegerCases K q n T, ∀ ν ≤ T, SubmoduleCondition H₀ (C.Y ν)
 def NumberFieldSubmoduleCondition_18 : Prop := ∀ δ (δ0 : 0 < δ), ∃ c ≤ Q.T 2 δ, ∀ (K : Type) [Field K] [NumberField K] (f : ProjectiveDynamics.MvPolynomialIsHomogeneousAlgebraic K δ) (D : ℕ) (x : MvPolynomialCarrier K 2),
-  x ≠ 0 → ¬ f.submoduleInProof_22 x → ¬ GeneralPositionImpl D {y | ∃ j ≤ c * D ^ c, y = f.arithmeticActionImpl^[j] x} → Nonempty (FinSubfieldOverData f δ0 D (c * D ^ c) x)
+  x ≠ 0 → ¬ f.submoduleInProof_22 x → ¬ GeneralPositionImpl D {y | ∃ j ≤ c * D ^ c, y = f.evalVec^[j] x} → Nonempty (FinSubfieldOverData f δ0 D (c * D ^ c) x)
 def NumberFieldGeneralPositionCondition_3 : Prop := ∀ δ, 2 ≤ δ → ∃ c ≤ T 850 δ, ∃ κ ≤ Q.T 230 δ,
   ∀ (K : Type) [Field K] [NumberField K] (σ : Type) [Finite σ] (casesZero : σ → σ) (e m : σ → ℕ)
   (ψ : ∀ s, ProjectiveDynamics.EncPrimrecCondition K 1 (e s)) (D : ℕ) (ε : ℝ), (∃ s₀, ∀ s, ∃ j ≤ D, casesZero^[j] s₀ = s) →

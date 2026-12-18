@@ -3,13 +3,13 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.Step
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl
+namespace DynamicalSmallPoints.PreimageHeightDrop
 open ProjectiveDynamics MvPolynomial Module IntermediateField Filter ValuationHeightToolkit FunctionFieldHeights ENNReal
 noncomputable section
 variable {ν : ℕ}
 
 theorem instConjActToConjAct {Γ : Type} [LinearOrderedCommGroupWithZero Γ] {A Λ d D B P c w e J X Q : Γ} {m k a r r' p q j s t ν : ℕ}
-    (finsuppStrictBound : w ≠ 0) (constantZeroImpl : B ≠ 0) (h0 : A ≤ w ^ (2 * r') * Λ)
+    (finsuppStrictBound : w ≠ 0) (argumentInProof_141 : B ≠ 0) (h0 : A ≤ w ^ (2 * r') * Λ)
     (h1 : Λ ^ m * d * (D ^ 17) ^ (ν + 1 + (ν + 1)) * (B ^ (a * r')) ^ (ν + 1 + (ν + 1)) ≤ P)
     (h2 : D ^ (ν + 1) * B ^ (2 * (ν + 1) * a * r) = c * w ^ (k * r)) (hp : 34 * k * r = p + 2 * r' * m)
     (hq : 68 * (ν + 1) * a * r = q + 2 * (ν + 1) * a * r')
@@ -170,4 +170,4 @@ theorem containsSpecialLinear_15 (hV : DerivationIsAlgebraicCondition) (N : ℕ)
 theorem containsSpecialLinear_11 : DynamicalSmallPoints.NumberFieldFinrankCondition_111 := fun hV N hN => containsSpecialLinear_15 hV N hN
 
 end
-end DynamicalSmallPoints.ContainsSpecialLinearImpl
+end DynamicalSmallPoints.PreimageHeightDrop

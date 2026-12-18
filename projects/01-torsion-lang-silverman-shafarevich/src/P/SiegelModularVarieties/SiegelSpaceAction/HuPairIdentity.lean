@@ -312,8 +312,8 @@ theorem huPairIdentity : DifferentiableOnMapsToCondition := by
   have hK : 0 < s ^ 2 + (t + 1) ^ 2 := by positivity
   have main : t * ((x - a) ^ 2 + (y + b) ^ 2) ≤ (s ^ 2 + (t + 1) ^ 2) * b * y := by
     nlinarith [sq2Impl]
-  have realInProof_51 : zilberPinkHeightsIdentity u = (s ^ 2 + (t + 1) ^ 2) / t := by
-    unfold zilberPinkHeightsIdentity
+  have realInProof_51 : halfPlaneWeight u = (s ^ 2 + (t + 1) ^ 2) / t := by
+    unfold halfPlaneWeight
     rw [powBoundInProof_3]
   rw [realInProof_51]
   constructor

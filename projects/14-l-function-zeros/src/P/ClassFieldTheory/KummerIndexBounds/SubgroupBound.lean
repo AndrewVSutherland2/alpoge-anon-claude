@@ -11,7 +11,7 @@ import P.ClassFieldTheory.KummerIndexBounds.ValuationBoundEqOne
 import P.ClassFieldTheory.KummerIndexBounds.IsComplex
 import P.ClassFieldTheory.KummerIndexBounds.FinrankEqOne
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -74,4 +74,4 @@ theorem subgroupBound_3 {n : ℕ} (hn : 3 ≤ n) {ζ : K} (hζ : IsPrimitiveRoot
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

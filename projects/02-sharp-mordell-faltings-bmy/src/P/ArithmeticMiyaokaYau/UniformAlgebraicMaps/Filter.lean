@@ -22,7 +22,7 @@ import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.SearchProcedureProj
 import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.Cases2
 import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.PullAtom
 import P.ArithmeticMiyaokaYau.EffectiveFormEncoding.NegFilterUpwards
-import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.StatementEqProofType
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.SameIntRelationsOfRingHoms
 import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.Top
 import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.AckBound
 import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.AevalIdentity
@@ -39,7 +39,7 @@ import P.ArithmeticMiyaokaYau.FunctionDegrees.SubmoduleIdentityConst
 import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.HcomapEqModelCondition
 import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.RepRel
 import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.SubmoduleGtHQ
-import P.ArithmeticMiyaokaYau.FunctionDegrees.StatementEqProofType
+import P.ArithmeticMiyaokaYau.FunctionDegrees.IffOfIrreducibleAevalEqZero
 import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.ModelCardIdentity
 import P.ArithmeticMiyaokaYau.BranchFrames.HaBasisValuationCondition
 import P.ArithmeticMiyaokaYau.BranchFrames.Choose

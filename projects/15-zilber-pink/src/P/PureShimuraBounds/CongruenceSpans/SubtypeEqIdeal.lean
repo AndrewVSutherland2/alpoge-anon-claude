@@ -1,4 +1,4 @@
-import P.PureShimuraBounds.CongruenceSpans.RelativeInequalityAt
+import P.PureShimuraBounds.CongruenceSpans.SameValuationOrder
 
 set_option autoImplicit false
 noncomputable section
@@ -78,7 +78,7 @@ theorem subtypeEqIdeal (topIdentity_2 : PureShimura.MBImpl.FullCondition_2) (r1 
   have l2Impl : R ≤ F (F R) := l.trans (relIntermediateField g 0 (F R))
   have powBoundInProof_2 : F (F (F R)) ≤ casesZero F R := x 3 (by omega)
   have x2Impl : F (F R) ≤ casesZero F R := x 2 (by omega)
-  have b1Impl : ContainsSpecialLinearImpl (F R) := le_trans h.1 l
+  have b1Impl : IsLarge (F R) := le_trans h.1 l
   have c := cardIdentity_17.trans_le (h.2.1.trans l)
   have c' := cardIdentity_17.trans_le (h'.2.1.trans l)
   obtain ⟨-, ⟨ξ, j⟩, -⟩ := ne T m R h

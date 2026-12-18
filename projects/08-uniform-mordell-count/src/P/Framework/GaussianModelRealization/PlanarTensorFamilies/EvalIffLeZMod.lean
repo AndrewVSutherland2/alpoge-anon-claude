@@ -2,7 +2,7 @@ module
 
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.UltrafilterRec
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.TagKroneckerMap
-import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ScalarColumnImage
+import P.Framework.GaussianModelRealization.PlanarTensorFamilies.RowColumn
 
 @[expose] public section
 
@@ -57,8 +57,8 @@ theorem mvPolynomialLeLog (hδ : 0 ≤ δ) (hh : 0 ≤ h) (hc : ∃ ω, c.T ω �
 
 open Classical in
 theorem adjoinIdentityLeZMod (hδ : 0 ≤ δ) (hh : 0 ≤ h) (hc : ∃ ω, c.T ω ≠ 0) (hR : c.idealMembership ≤ R) :
-    (adjoinIdentity (δ + h) (fun _ : Unit => mvPolynomialMatrix.productSubmodules fun _ : Fin (n + 1) => mvPolynomialMatrix.subInProof_9 A)
-        (fun i : Fin (n + 1) => mvPolynomialMatrix.productSubmodules fun p => if p = i then mvPolynomialMatrix.subInProof_9 A else c) fun _ _ => 1).zMod_7 F +
+    (adjoinIdentity (δ + h) (fun _ : Unit => mvPolynomialMatrix.pi fun _ : Fin (n + 1) => mvPolynomialMatrix.subInProof_9 A)
+        (fun i : Fin (n + 1) => mvPolynomialMatrix.pi fun p => if p = i then mvPolynomialMatrix.subInProof_9 A else c) fun _ _ => 1).zMod_7 F +
       (δ + h) * (n + 1) * Real.log (Fintype.card A) ≤
     (evalEqZero δ (recInl_3 c n δ h) (mvPolynomialMatrix.subInProof_9 A)).zMod_7 F + δ * Real.log (Fintype.card A) +
       (δ + 7 * R) * Real.log (n + 1) := by

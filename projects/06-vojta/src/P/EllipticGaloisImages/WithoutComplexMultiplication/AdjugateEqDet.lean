@@ -1,5 +1,5 @@
 module
-public import P.EllipticGaloisImages.TorsionQExpansions.StatementEqProofType
+public import P.EllipticGaloisImages.TorsionQExpansions.MatrixPowSixAndEqIffOfSameTau
 
 @[expose] public section
 
@@ -101,7 +101,7 @@ theorem adjugateEqDet [Fact p.Prime] {q : ℕ} [Fact q.Prime] (q2Impl : (2 : ZMo
   have u : (X.det : ZMod p) ≠ 0 := mt (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 d
   obtain ⟨R, r, k⟩ := isPullbackSpec_2 C I hp c cm pr hX d h.1 h.2.1
   obtain ⟨B, b1Impl, b2Impl⟩ := k p M p1 u.isUnit h
-  obtain ⟨s1, s2⟩ := statement_eq_proof_type S p1 op co r b1Impl i2Impl
+  obtain ⟨s1, s2⟩ := matrix_pow_six_and_eq_iff_of_same_tau S p1 op co r b1Impl i2Impl
   have mm := outPrimeEq_3 S p1 h (zModCastHom_2 hp.pos q0.pos h')
   have minpolyIdentity : M.det = 1 := by
     have := (ZMod.castHom (dvd_mul_right p q) (ZMod p)).map_det M'
@@ -115,7 +115,7 @@ theorem adjugateEqDet [Fact p.Prime] {q : ℕ} [Fact q.Prime] (q2Impl : (2 : ZMo
   rcases hq with hq | hq
   · obtain ⟨R, a, b, f, g⟩ := pNeNatDegree_2 p1 h (upperHalfPlaneMulLeftCancelEq hX (nullCondition_4 ⟨X, hq⟩ _))
     rw [hq, Int.cast_one, eq_comm, sq_eq_one_iff] at t2
-    obtain rfl := (statement_eq_proof_type S p1 op co a (g p M p1 h) i1Impl).2.2 (t2.imp (fun t => e.trans (by simp [t]))
+    obtain rfl := (matrix_pow_six_and_eq_iff_of_same_tau S p1 op co a (g p M p1 h) i1Impl).2.2 (t2.imp (fun t => e.trans (by simp [t]))
       fun t => e.trans (by simp [t]))
     exact ne (Prod.ext b.symm f.symm)
   have e2 : (polynomialIdentity p X.adjugate * M) ^ 2 = (X.det : ZMod p) • 1 := by rw [e, smul_pow, one_pow, t2]
@@ -126,7 +126,7 @@ theorem adjugateEqDet [Fact p.Prime] {q : ℕ} [Fact q.Prime] (q2Impl : (2 : ZMo
     push_cast
     exact ((Nat.prime_iff_prime_int.1 hp).coprime_iff_not_dvd.2 d).mul_left
       ((Nat.prime_iff_prime_int.1 q0).coprime_iff_not_dvd.2 (mt (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 submoduleEqM)))) h'
-  have c3Impl := (statement_eq_proof_type S n1 o co rfl c1 i3Impl).2.1 rfl
+  have c3Impl := (matrix_pow_six_and_eq_iff_of_same_tau S n1 o co rfl c1 i3Impl).2.1 rfl
   have mp : ∀ {r : ℕ} (f : ZMod (p * q) →+* ZMod r) (s : ℤ), (polynomialIdentity _ X.adjugate * M') ^ 2 = (s : ZMod (p * q)) • 1 →
       (polynomialIdentity r X.adjugate * M'.map f) ^ 2 = (s : ZMod r) • 1 := fun f s e => by
     have := congrArg f.mapMatrix e

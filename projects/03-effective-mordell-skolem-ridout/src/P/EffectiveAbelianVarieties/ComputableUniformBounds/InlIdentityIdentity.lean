@@ -61,15 +61,15 @@ theorem addSubgroupIdentity {L : Type} [Field L] [NumberField L] (z : MatrixRoot
   have mvPowerSeriesPderiv := z.pNeEval
   have level {n : ℕ} (hn : n ≤ (4 ^ g + 1) * denseInProof_4 g 2) : 2 * n.factorial ∣ M :=
     (mul_dvd_mul_left 2 (Nat.factorial_dvd_factorial hn)).trans hM
-  have statement_eq_proof_type := valuationIdentityIdentity_36 mvPowerSeriesPderiv h M₀ ((dvd_mul_right _ _).trans hM : 2 ∣ M) k
-  have infinitePlaceInProof : κ ≠ 0 := fun q => valuationIdentityNeZero mvPowerSeriesPderiv even_two two_ne_zero _ (by rw [statement_eq_proof_type 0, q, zero_smul])
+  have argumentInProof_159 := valuationIdentityIdentity_36 mvPowerSeriesPderiv h M₀ ((dvd_mul_right _ _).trans hM : 2 ∣ M) k
+  have infinitePlaceInProof : κ ≠ 0 := fun q => valuationIdentityNeZero mvPowerSeriesPderiv even_two two_ne_zero _ (by rw [argumentInProof_159 0, q, zero_smul])
   have mulMemOfReal (l) : ∃ a, (2 : ℝ) • a = nNeValuation M l ∧ ∃ c : ℂ, periodPair 2 z.Ω (mapsToIdentity z.Ω a) = c • periodPair 2 Ω' (mapsToIdentity Ω' a) ∧
       (l = 0 → a = 0) := by
     obtain ⟨c, c₀, hc⟩ := cNeValuationIdentity mvPowerSeriesPderiv ((2 : ℝ)⁻¹ • nNeValuation M l)
     obtain ⟨c', -, hc'⟩ := cNeValuationIdentity h ((2 : ℝ)⁻¹ • nNeValuation M l)
     rw [smul_inv_smul₀ two_ne_zero] at hc hc'
     refine ⟨_, smul_inv_smul₀ two_ne_zero _, c⁻¹ * (κ * c'), ?_, fun q => by simp [q, nNeValuation, SpanBoundArithmeticActionCondition.valueEqZero_40]⟩
-    rw [mul_smul, mul_smul, ← hc', ← statement_eq_proof_type, hc, inv_smul_smul₀ c₀]
+    rw [mul_smul, mul_smul, ← hc', ← argumentInProof_159, hc, inv_smul_smul₀ c₀]
   obtain ⟨e, d, ρ, hd, free, -, hρ⟩ := leAddLeftFree leftNeZeroOfMulRightNeZeroOfMul rootInfinitePlace keyEval g 2 M L z even_two
     (fieldIdentity_3 g) M₀ (level (Nat.le_mul_of_pos_left _ (Nat.succ_pos _)))
   have he : Function.Injective e := fun s t q => X_injective (R := ℂ) (sub_eq_zero.1
@@ -92,7 +92,7 @@ theorem addSubgroupIdentity {L : Type} [Field L] [NumberField L] (z : MatrixRoot
         (level (hd.trans (Nat.le_mul_of_pos_left _ (Nat.succ_pos _)))) (fun o => o.elim b e) (fun m => z.i (ρ b m))
         (fun l => by
           have q : eval _ (Q b) = 0 := (hρ b hb).1 (nNeValuation M l)
-          rw [statement_eq_proof_type, mvPolynomialIdentity_5 (hom b), mul_eq_zero_iff_left (pow_ne_zero _ infinitePlaceInProof)] at q
+          rw [argumentInProof_159, mvPolynomialIdentity_5 (hom b), mul_eq_zero_iff_left (pow_ne_zero _ infinitePlaceInProof)] at q
           simpa [Q] using q) a
       simpa [Q] using this
     · obtain ⟨t, -, ht⟩ := cNeValuationIdentity mvPowerSeriesPderiv a

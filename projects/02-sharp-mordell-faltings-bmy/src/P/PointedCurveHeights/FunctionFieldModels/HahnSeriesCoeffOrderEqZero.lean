@@ -6,7 +6,7 @@ open NumberField Module IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 open DiscFormComparison (OrderEncardCondition)
 
 variable {k : Type} [Field k] {g : ℕ}

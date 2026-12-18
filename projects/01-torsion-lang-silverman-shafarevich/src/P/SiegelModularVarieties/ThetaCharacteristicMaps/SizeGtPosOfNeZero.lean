@@ -5,7 +5,7 @@ import P.SiegelModularVarieties.ThetaCharacteristicMaps.MvPolynomialCarrier
 set_option autoImplicit false
 
 noncomputable section
-namespace SiegelModularVarieties.SchemeSettingImpl
+namespace SiegelModularVarieties.ThetaCharacteristicMaps
 open Arithmetic.AbelianHeights Matrix Complex
 
 variable {g M : ℕ}
@@ -132,4 +132,4 @@ theorem sizeGtPosOfNeZero : GaloisOrbitLemmas.NumberFieldSubalgebraCondition := 
   rw [← he]
   exact_mod_cast hb
 
-end SiegelModularVarieties.SchemeSettingImpl
+end SiegelModularVarieties.ThetaCharacteristicMaps

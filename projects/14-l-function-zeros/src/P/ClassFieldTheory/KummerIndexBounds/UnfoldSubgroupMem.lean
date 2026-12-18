@@ -6,7 +6,7 @@ import P.ClassFieldTheory.KummerIndexBounds.LocalIndex
 import P.ClassFieldTheory.KummerIndexBounds.AlgebraMapGalCondition
 import P.ClassFieldTheory.KummerIndexBounds.EmbeddingOfIsRealIff
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -64,4 +64,4 @@ theorem unfoldSubgroupMem_2 (S : Finset (Ideal (𝓞 K))) {n : ℕ} (hn : 0 < n)
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

@@ -53,7 +53,7 @@ theorem oneLeAdd_4 (g s : ℕ) (hs : 4 * g + 3 ≤ s) :
 end sumsNorm
 
 theorem sumsNorm : ValuationConditionLiftCondition := by
-  intro sumsImpl norm G G₁ G' hG hlift hdesc oneLeExpExp g d torsionPoints F _ _ y hy
+  intro argumentInProof_160 norm G G₁ G' hG hlift hdesc oneLeExpExp g d torsionPoints F _ _ y hy
   have hr0 : 0 < finrank ℚ F := Module.finrank_pos
   have hr : (1 : ℝ) ≤ (finrank ℚ F : ℝ) := by exact_mod_cast hr0
   have hCompletionIdentityEqUnfold : (0 : ℝ) < (finrank ℚ F : ℝ) := by linarith
@@ -62,7 +62,7 @@ theorem sumsNorm : ValuationConditionLiftCondition := by
     have h1 : (1 : ℤ) ≤ |NumberField.discr F| := Int.one_le_abs (NumberField.discr_ne_zero F)
     rw [← Int.cast_abs]
     exact_mod_cast h1
-  have hP : 0 ≤ primeSum (finitePlace y) := (sumsImpl.1 F (finitePlace y) (finitePlace y)).1
+  have hP : 0 ≤ primeSum (finitePlace y) := (argumentInProof_160.1 F (finitePlace y) (finitePlace y)).1
   have ht : (1 : ℝ) ≤ 1 + Real.log (finrank ℚ F) := by
     have := Real.log_nonneg hr
     linarith

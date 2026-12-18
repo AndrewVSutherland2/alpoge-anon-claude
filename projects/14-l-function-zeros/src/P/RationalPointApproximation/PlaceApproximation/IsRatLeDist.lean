@@ -23,7 +23,7 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 namespace IsGaloisScTheory
 
-theorem isRatLeDist_8 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) {y z quantitativeInProof_31 quantitativeInProof_32 : w.W.M.F} {R₁ R₂ B₁ B₂ ε₁ ε₂ δ : ℝ}
+theorem isRatLeDist_8 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {y z quantitativeInProof_31 quantitativeInProof_32 : w.W.M.F} {R₁ R₂ B₁ B₂ ε₁ ε₂ δ : ℝ}
     (hy : w.IsRat y R₁ B₁) (hz : w.IsRat z R₂ B₂) (hR₁ : 1 ≤ R₁) (hR₂ : 1 ≤ R₂) (hN : IsPolarToInvariants (quantitativeInProof_31 ⊞₂ quantitativeInProof_32))
     (hd₁ : dist y quantitativeInProof_31 ≤ ε₁) (hd₂ : dist z quantitativeInProof_32 ≤ ε₂) (hδ : 0 < δ) (hδ1 : δ ≤ 1 / 4) :
     ∃ u : w.W.M.F, w.IsRat u (w.algebraMapInProof * (R₁ + R₂ + 1))
@@ -105,7 +105,7 @@ theorem isRatLeDist_8 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUp
   have hε' : dist x.shiftByNegFirstMoment (quantitativeInProof_31 ⊞₂ quantitativeInProof_32) ≤ ε₁ + ε₂ + 12 * δ :=
     (dist_triangle _ x _).trans (by linarith)
   obtain ⟨u, hSpecEqFromSpec, hud, hupImpl⟩ :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.HundredSubsetBiUnionOfMemTheory.isRatLeAlgebraMap w hN ⟨x.shiftByNegFirstMoment, hu', hε'⟩ (by linarith) hδ (by linarith)
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HundredSubsetBiUnionOfMemTheory.isRatLeAlgebraMap w hN ⟨x.shiftByNegFirstMoment, hu', hε'⟩ (by linarith) hδ (by linarith)
   refine ⟨u, hSpecEqFromSpec.mono le_rfl (le_of_eq (by ring)), hupImpl, hud.trans ?_⟩
   have hAlgebraMapLeT : (1 : ℝ) ≤ w.algebraMapInProof + 1 := by linarith [w.algebraMapInProof_5.hundred]
   have hε₁ : 0 ≤ ε₁ := (dist_nonneg).trans hd₁

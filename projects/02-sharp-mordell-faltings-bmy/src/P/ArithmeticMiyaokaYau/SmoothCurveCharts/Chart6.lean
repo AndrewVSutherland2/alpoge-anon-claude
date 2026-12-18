@@ -13,7 +13,7 @@ variable {E : Type} [Field E] [NumberField E] {C : SmoothCurve E} {𝒳 : Scheme
 
 theorem bijectiveGtSmoothCurve (evalEqPow : SchemeBranchSmoothCurveIntegralData) (ht : Transcendental E t) (m : ℕ) :
     Function.Bijective fun s : C.field => s • power E m (D E _ t) := by
-  have hf : IsFunctionFieldImpl E C.field := (evalEqPow.uniformMordellCountSharpEqRoot E C).1
+  have hf : IsFunctionFieldImpl E C.field := (evalEqPow.functionFieldGenusAndPoints E C).1
   have : FiniteDimensional E⟮t⟯ C.field := (evalEqPow.mvPolynomialInProof_17 E C.field hf.1).1 t ht
   exact (evalEqPow.powers E C.field hf.1 t m ⟨ht, Algebra.IsAlgebraic.isSeparable_of_perfectField⟩).1
 
@@ -103,7 +103,7 @@ theorem basicFin (evalEqPow : SchemeBranchSmoothCurveIntegralData) (hP : cardCha
       φ • power E m (D E _ t) = restrictImpl C i U h a • power E m ϑ) : φ ∈ iffLinearIndependentSubmodule d m := by
   choose U h ϑ a hy hU ha using H
   obtain ⟨n, y, B, θ, hA, hB⟩ := insertLeSpan hP hC hM h1 hD U h ϑ hy hU
-  refine (hS E C.field (evalEqPow.uniformMordellCountSharpEqRoot E C).1 d t m ht h1 hD hm φ).1 n B θ hA fun j => ?_
+  refine (hS E C.field (evalEqPow.functionFieldGenusAndPoints E C).1 d t m ht h1 hD hm φ).1 n B θ hA fun j => ?_
   have h2 := ha (y j)
   rw [(hB j).2, smoothCurveIdentity, smul_smul] at h2
   have h3 : φ = _ := (bijectiveGtSmoothCurve evalEqPow ht m).1 h2
@@ -128,7 +128,7 @@ theorem integralCondition_2 : IntegralCondition_5 := by
     exact ⟨_, _, _, a, hy y, hU y, ha⟩
   · intro H U h ϑ hU
     obtain ⟨B, θ, hB, hp, rfl⟩ := fieldEqRange hP hM h1 hD hU
-    have h2 : _ ∈ (B : Set C.field) := (hS E C.field (evalEqPow.uniformMordellCountSharpEqRoot E C).1 d t m ht h1 hD hm φ).2 B θ hp H
+    have h2 : _ ∈ (B : Set C.field) := (hS E C.field (evalEqPow.functionFieldGenusAndPoints E C).1 d t m ht h1 hD hm φ).2 B θ hp H
     rw [hB] at h2
     obtain ⟨a, ha⟩ := h2
     exact ⟨a, by rw [ha, smoothCurveIdentity, smul_smul, div_mul_cancel₀ _ (pow_ne_zero m hp.ne)]⟩

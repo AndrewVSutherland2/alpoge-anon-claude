@@ -6,7 +6,7 @@ set_option linter.all false
 noncomputable section
 namespace PureShimura.FrobeniusCongruences.addSubgroupLam
 open Matrix PureShimura.GradedRingModels PureShimura.HeckeFrobenius PureShimura.L
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero DimFinrankCondition)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero DimFinrankCondition)
 open PureShimura.IntegralExpansions
 open AdelicGaloisAction (ExpSymMatrixCondition mvPolynomialIsHomogeneous_2 idealSpan_2 mulEqSurjective ofRealHomInProof mapMatrixEqMul submonoidDepCondition existsNumMatrix subalgebraIffIdeal idealSpanIff idealSpanIdentity idealSpanEqOne injectiveIdealSpan)
 theorem cardCardFin {F : ℕ → ℕ} (G : PureShimuraBounds.submoduleCompletion F) (toPArithmeticAction : PureShimuraBounds.M.PolynomialSubringCondition F) (fkImpl : PureShimuraBounds.M.ContainsSpecialLinearExistsSingle F) : PureShimuraBounds.M.OneSubgroupZModCondition (PureShimuraBounds.casesZero F) := fun D 𝔱 R o factorialBoundIdentity => by

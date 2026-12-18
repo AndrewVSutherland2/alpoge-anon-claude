@@ -7,7 +7,7 @@ namespace PureShimura.GaloisRepresentations.MvPowerSeriesMonomialCondition
 open Matrix NumberField Module L AdicIndexBounds.NormNatCastEqOneIffPadicTheory B Filter Topology
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof MatrixTranslateIsSymmPhaseCases)
 open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition SubalgebraNumberFieldCondition ModelSequenceOfBlowupsCondition_2)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open SpecialClosureComplexity.R (valuationLeOne_6 normLeHeight coeffLeCard integralBoundLeLinearMap integralBoundBound integralBoundMembership qParamIff matrixIdentity_62 colIdentity_2 matrixIdentity_94)
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open PureShimura.LT (linearMapCompLeft algebraMapIdentity_14 algebraMapMapMulVecEq)
@@ -69,7 +69,7 @@ theorem factorialBoundCut (gen : SubfieldSubringCondition) (inrEqPow : Valuation
       exact_mod_cast (Nat.le_succ B).trans (Nat.le_mul_of_pos_right _ n0))
   have hValuePos_3 := o.1
   have d0 : (0 : ℝ) ≤ finrank ℚ k := Nat.cast_nonneg _
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   have x2Impl : ∀ p : ℝ, 0 ≤ p → 2 ≤ X + p := fun p q => by simp only [X]; linarith
   have hX : ∀ p : ℝ, 0 ≤ p → (finrank ℚ k + η + ((B + 1) * N : ℕ) + 2 + p) ^ c' ≤ (X + p) ^ ((1 + (1 * b + 1) + 1) * c') := fun p q =>
     powMulPowLePowLeft (le_of_eq_of_le (by push_cast; ring) (addLePow_6 (x2Impl p q) (valuationEqOne_3 (a := finrank ℚ k + η + 2 + p) (by simp only [X]; linarith)) (powAddMulLeMul (x2Impl p q)

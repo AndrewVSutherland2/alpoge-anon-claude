@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.DegBound2
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.Matrix
@@ -75,7 +75,7 @@ theorem huSubmoduleSystemEq (hS : A.IsStepGenerated S) {t t' : Matrix κ ι ℚ}
     d.rationalMapDegreeDefect S t = d.rationalMapDegreeDefect S t' := by
   obtain ⟨q, u, u', hq, hu, hu'⟩ := qNeMatrix t t'
   have h' : S ≤ SubmoduleSystem.Sub.comap (intMatrixCast ℚ u - intMatrixCast ℚ u') ⊥ := by
-    rwa [hu, hu', ← smul_sub, SubmoduleSystem.Sub.comapSubmoduleIdentity_6 (Int.cast_ne_zero.2 hq).isUnit]
+    rwa [hu, hu', ← smul_sub, SubmoduleSystem.Sub.comapIdentity_6 (Int.cast_ne_zero.2 hq).isUnit]
   rw [d.integralIdentityIdentity_26 hS hq hu, d.integralIdentityIdentity_26 hS hq hu', integralIdentityIdentity_7 d h', coeInjectiveImageCongrEq h]
 theorem matrixEqAdd_5 {ι' κ' : Type} [Fintype ι'] [Fintype κ'] {S' : A.M.Sub ι'} (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S')
     (t : Matrix κ ι ℚ) (t' : Matrix κ' ι' ℚ) :
@@ -84,7 +84,7 @@ theorem matrixEqAdd_5 {ι' κ' : Type} [Fintype ι'] [Fintype κ'] {S' : A.M.Sub
   have h : intMatrixCast ℚ (Matrix.fromBlocks u 0 0 u') = (q : ℚ) • Matrix.fromBlocks t 0 0 t' := by
     rw [matrixIdentity_140, hu, hu', Matrix.fromBlocks_smul, _root_.smul_zero, _root_.smul_zero]
   rw [d.integralIdentityIdentity_26 (submoduleSystemDirectSumSubmodules hS hS') hq h, d.integralIdentityIdentity_26 hS hq hu, d.integralIdentityIdentity_26 hS' hq hu', integralIdentityIdentity_14 d hS hS',
-    SubmoduleSystem.Sub.directSumSubmodulesIdentity_6, FiniteMassSubmoduleSystem.rank_directSum]
+    SubmoduleSystem.Sub.directSumIdentity_6, FiniteMassSubmoduleSystem.rank_directSum]
   ring
 theorem submatrixIdentity_6 {ι' κ' : Type} [Fintype ι'] [Fintype κ'] (e : ι ≃ ι') (f : κ ≃ κ') (hS : A.IsStepGenerated S)
     (t : Matrix κ ι ℚ) : d.rationalMapDegreeDefect (reindexSubspace e S) (t.submatrix f.symm e.symm) = d.rationalMapDegreeDefect S t := by
@@ -123,9 +123,9 @@ theorem submoduleSystemEqSub_2 (hS : A.IsStepGenerated S) (s : Matrix μ κ ℚ)
   have hmul := integralIdentityEqDet d hS v u
   rw [idealEqRingHom (Int.cast_ne_zero.2 (mul_ne_zero hq hq)) h, supportMonomialEqStep hq' hu] at hmul
   have hlg := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker s (S.map t : A.M.Sub κ)
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIdentity_2, SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.hIdentity] at hlg
+  rw [← SubmoduleSystem.Sub.comapIdentity_2, SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.hIdentity] at hlg
   rw [d.integralIdentityIdentity_26 hS (mul_ne_zero hq hq) h, d.integralIdentityIdentity_26 hS hq hu, d.integralIdentityIdentity_26 (subInProof_16 t hS) hq hvImpl,
-    d.integralIdentityIdentity_26 (submoduleSystemInf hS (comapSubmoduleSub _ subInProof_21)) hq hu, SubmoduleSystem.Sub.hIdentity, hlg, Int.cast_mul, abs_mul,
+    d.integralIdentityIdentity_26 (submoduleSystemInf hS (comapSub _ subInProof_21)) hq hu, SubmoduleSystem.Sub.hIdentity, hlg, Int.cast_mul, abs_mul,
     Real.log_mul (by simpa using hq) (by simpa using hq)]
   linarith
 theorem matrixEqSubmoduleSystem [DecidableEq μ] {S' : A.M.Sub μ} (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') (t : Matrix κ ι ℚ)
@@ -140,8 +140,8 @@ theorem matrixEqSubmoduleSystem [DecidableEq μ] {S' : A.M.Sub μ} (hS : A.IsSte
     rw [matrixIdentity_118, hu, hu']
     ext k (i | i) <;> rfl
   rw [d.integralIdentityIdentity_26 hX hq hcols, d.integralIdentityIdentity_26 hS hq hu, integralIdentityIdentity_22 d hS hS' (by rwa [supportMonomialEqStep hq' hu, supportMonomialEqStep hq' hu']),
-    idealEqRingHom hq' hcols, SubmoduleSystem.Sub.directSumSubmodulesIdentity, sup_eq_left.2 h, ← matrixEqZero_27, ← oneIdentity_8, ← matrixIdentity_118,
-    d.integralIdentityIdentity_4 (submoduleSystemInf hX (comapSubmoduleSub _ subInProof_21))]
+    idealEqRingHom hq' hcols, SubmoduleSystem.Sub.directSumIdentity, sup_eq_left.2 h, ← matrixEqZero_27, ← oneIdentity_8, ← matrixIdentity_118,
+    d.integralIdentityIdentity_4 (submoduleSystemInf hX (comapSub _ subInProof_21))]
   ring
 
 theorem logCardLe (hS : A.IsStepGenerated S) {t : Matrix κ ι ℚ} {N : ℝ} (hN : 0 < N) (ht : StepLogCondition_2 t N) :
@@ -183,7 +183,7 @@ private theorem logBound_355 [DecidableEq ι] (hS : A.IsStepGenerated S) {l : Ma
     FiniteMassSubmoduleSystem.rank S * Real.log |(c : ℝ)| - 2 * lamBinEntropy (Fintype.card κ + Fintype.card ι) ≤ d.rationalMapDegreeDefect S l := by
   have hu : IsUnit (c ^ (e + 1)) := (pow_ne_zero _ hc).isUnit
   have hmul := d.submoduleSystemEqSub_2 hS t l
-  rw [h, SubmoduleSystem.Sub.comapSubmoduleIdentity_6 hu, SubmoduleSystem.Sub.comapIffValuation_4, inf_bot_eq, d.valueEqZero_62 subInProof_21 (SubmoduleSystem.Sub.subEqBot_2 l),
+  rw [h, SubmoduleSystem.Sub.comapIdentity_6 hu, SubmoduleSystem.Sub.comapIffValuation_4, inf_bot_eq, d.valueEqZero_62 subInProof_21 (SubmoduleSystem.Sub.subEqBot_2 l),
     d.addIdentity_31 hS _ (pow_ne_zero _ hc), d.matrixEqZero_11 hS, SubmoduleSystem.Sub.matrixEqS, Rat.cast_pow, abs_pow, Real.log_pow] at hmul
   have hK := d.logCardLe (subInProof_16 l hS) (pow_pos (abs_pos.2 (Rat.cast_ne_zero.2 hc)) e) ht
   rw [SubmoduleSystem.Sub.hIdentity, h, SubmoduleSystem.Sub.smulMemMapSmulEq hu, SubmoduleSystem.Sub.matrixEqS, Real.log_pow] at hK

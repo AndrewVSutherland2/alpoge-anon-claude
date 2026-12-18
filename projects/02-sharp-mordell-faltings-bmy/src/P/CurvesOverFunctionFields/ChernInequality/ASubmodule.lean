@@ -35,7 +35,7 @@ def SubgroupEquivBoxPminData : Prop := ForAllDataInProof fun _ _ _ _ _ _ _ _ Z =
 
 def UnivFilterCondition : Prop := ForAllDataInProof fun K W _ _ _ _ _ _ Z => ∀ (Q : Submodule K W) (a : ℝ), finrank K Q = 2 → ∃ C : ℝ, 0 < C ∧
   ∀ X, 0 ≤ Z.B X X → |Z.B Z.H X| ≤ a → ∀ m : ℕ, 0 < m → ∀ l : Fin m → Submodule K W,
-    (∀ i, l i ≤ Q ∧ finrank K (l i) = 1) → ∀ E, E = (m : ℚ)⁻¹ • ∑ i, Z.c (l i) - (1 / 2 : ℚ) • Z.c Q + X → Z.EffectiveFormImpl E →
+    (∀ i, l i ≤ Q ∧ finrank K (l i) = 1) → ∀ E, E = (m : ℚ)⁻¹ • ∑ i, Z.c (l i) - (1 / 2 : ℚ) • Z.c Q + X → Z.IsEffective E →
       -C ≤ Z.B E E ∧ Z.B Z.H E ≤ C
 
 def ComputableIrreducibleCondition : Prop := ForAllDataInProof fun K W _ _ _ _ _ _ Z => ∀ Q : Submodule K W, finrank K Q = 2 → 0 < Z.B (Z.c Q) (Z.c Q) →

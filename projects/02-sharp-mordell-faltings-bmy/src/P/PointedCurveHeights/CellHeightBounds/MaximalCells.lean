@@ -1,6 +1,6 @@
 import P.PointedCurveHeights.CurvesDiscsAndForms.ArithmeticGenusCondition
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 open NormalForms
 
 def ValuationCondition_35 : Prop := TopIntSmulSubData → valuationInProof
@@ -57,4 +57,4 @@ theorem BirationalData.top (s : BirationalData)
   have maximalInProof_3 : CellConditionSystemCondition_2 := s.maximalInProof_3
   exact ⟨maximalInProof_2, tableInProof_3, tableInProof_6, maximalInProof_3⟩
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

@@ -33,7 +33,7 @@ def PtsCardCarrierCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L,
   (OptimalBound L J' Γ c → OptimalBound L J Γ c)) ∧ ∀ M R r (θ' : Fin r → FrameMatrix L J' → ℂ) ζ c k, ModelInProof L J' θ' M R ζ → NumberFieldFinrankCondition_5 L J' θ' M ζ c k →
     ∃ θ : Fin r → FrameMatrix L J → ℂ, ModelInProof L J θ M R ζ ∧ NumberFieldFinrankCondition_5 L J θ M ζ c k
 structure ContainsSpecialLinearAckMinpolyData : Prop where
-  grImpl : SubmoduleCompletionPairIdentityData F ∧ ∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 18 R
+  grImpl : SubmoduleCompletionPairIdentityData F ∧ ∀ R, IsLarge R → F R ≤ ack 18 R
   minpolyIdentity : GeneralTypeCardCondition subfieldInProof_4
   y0Impl : ContainsSpecialLinearPtsCondition F
   existsMvPolynomialIdeal : SubmoduleFilterCondition F

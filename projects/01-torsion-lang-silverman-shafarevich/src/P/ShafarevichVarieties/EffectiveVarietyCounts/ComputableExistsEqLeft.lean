@@ -9,7 +9,7 @@ noncomputable section
 open MvPolynomial NumberField SmoothHypersurfaces SmoothHypersurfaces.EffectiveFormImpl ProjectiveVarieties.E ProjectiveVarieties.B ProjectiveVarieties.C
 open Filter hiding map
 
-namespace ProjectiveVarieties.K.GeneralPositionImpl
+namespace ProjectiveVarieties.K.GoodReductionCount
 
 def HFCondition (D : CardSubMembershipCondition) (k E : ℕ) : Prop := 0 < D.a ∧ D.n + 1 ≤ D.N → (∀ j, (D.G j).IsHomogeneous D.d) →
   (∀ e ≤ k, EvalSubalgebraConditionCondition (D.N - (D.n + 1)) D.d e D.G) → TotalDegreeEvalCondition k D.G → IsHomogeneousEvalCondition_6 D.n D.d D.a D.e D.G →
@@ -180,4 +180,4 @@ theorem schemeSettingTop (o : ConductorGenConditionEffectiveData) (f : Effective
     (q.hMap_100 o)
   q.effective o sz (q.hMap_125 o sz) (q.hMap_106 o) (q.hMap_141 o) (q.hMap_91 o)
 
-end ProjectiveVarieties.K.GeneralPositionImpl
+end ProjectiveVarieties.K.GoodReductionCount

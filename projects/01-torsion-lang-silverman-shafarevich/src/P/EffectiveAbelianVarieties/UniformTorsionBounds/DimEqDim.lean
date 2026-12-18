@@ -16,7 +16,7 @@ theorem dimEqDim (torsionPoints_4 : EvalDetLogCondition) : ElimInrFrameCondition
   refine ⟨k, f, d.trans (Nat.mul_le_mul_right _ (integralBoundEqMin factorialBoundIdentity (Le.mul (Le.primrecGtFactorial (Le.pow Le.ackBound (Le.mul Le.ackBound (Le.subInProof_2 l))))
     Le.ackBound))), m, fun k' le r hr => ?_⟩
   have x := F.parameterExp
-  refine TransposeMulSingleOneDotProductTheory.sMemEval (A := comapIffValuation (avImpl A)) (e := e) (P := F.period) (v := F.exp) (t := F.torsion) torsionPoints_4 z (Φ.L.comapSubmodule r)
+  refine TransposeMulSingleOneDotProductTheory.sMemEval (A := comapIffValuation (avImpl A)) (e := e) (P := F.period) (v := F.exp) (t := F.torsion) torsionPoints_4 z (Φ.L.compHom r)
     ⟨by have := F.periodComplex.1; rw [← hj] at this; exact this, F.periodComplex.2.1,
     fun z => (F.kernel z).1, F.map_torsion, fun U s u y => ExplicitAbelianVarieties.matrixMatrix_6 (A := comapIffValuation (avImpl A)) (v := F.exp) y
       ⟨x.1, x.2, x.3, x.4⟩,

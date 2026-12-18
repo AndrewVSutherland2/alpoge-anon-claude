@@ -16,35 +16,35 @@ def LogCardCondition_4 : Prop := ∀ {A : ArithmeticGaussianGeometry} (d : Arake
       5 * (2 * Real.log J + 4) ^ n ≤ √t →
   (∀ z ∈ 𝔖, t ^ 2 ≤ z ∧ z ≤ 2 * J) → 100 * (n : ℝ) * 𝔖.card ≤ t ^ 3 → ∃ S : PrimesPminLogPminData d n,
       PowBoundAddBoundLamSqLeData S (maxInProof_5 n) J t ∧
-    ContainsSpecialLinearImpl n (maxInProof_5 n) (maxInProof_5 n * 530) S.c₀ J t ∧ S.sizes = 𝔖
+    IsAdmissibleScale n (maxInProof_5 n) (maxInProof_5 n * 530) S.c₀ J t ∧ S.sizes = 𝔖
 def LogArithmeticCondition : Prop := ∀ (n : ℕ) (Q J : ℝ), 0 < n → 1 ≤ Q →
     (Q * 3 ^ (100 * n ^ 2)) ^ (maxInProof_5 n * 530) ≤ J →
   ∃ t : ℝ, Q ≤ t ∧ t ^ (maxInProof_5 n * 530) ≤ J ∧ 5 * (2 * Real.log J + 4) ^ n ≤ √t
-def LamIdentityAbcStatementCondition : Prop := ∀ j : ℕ, 2 ≤ j → RationalAbc.logRadicalCutoff (towerConstantsSize arithmeticInProof_7) j ≤
+def LogRadicalCutoffLeTower : Prop := ∀ j : ℕ, 2 ≤ j → RationalAbc.logRadicalCutoff (towerConstantsSize arithmeticInProof_7) j ≤
     AbcStatement.tower 2 (12 * j + 65)
 
 def ArithmeticCondition_94 : Prop := MaxLogCondition → LogCardCondition_4
 def ArithmeticCondition_125 : Prop := LogArithmeticCondition → LogCardCondition_4 → MaxIdentityOrderReductionCondition arithmeticInProof_7
-def AbcStatementTowerCondition : Prop := RationalAbc.SizeDepthCondition → DepthCondition_2 → LamIdentityAbcStatementCondition
+def AbcStatementTowerCondition : Prop := RationalAbc.SizeDepthCondition → DepthCondition_2 → LogRadicalCutoffLeTower
 
 theorem cardCondition_9 (span : WittCoordinateVanishing.PrimeIsAlgClosedCondition WittCoordinateVanishing.arithmeticExplicitInequalities)
     (subfieldIff : DepCardCondition logSqrtLog)
-    (cardIdentityDepHne : AbcStatementRelativeInequalityAt_3) (loc : AbcStatementRelativeInequalityAt) (evalDistinct_2 : RationalAbc.CardConditionCondition_2) {L : ℕ → ℕ → ℕ}
+    (cardIdentityDepHne : RuleCriterionBudgetOfDepBound) (loc : CoprimeCriterionBudgetOfRuleBudget) (evalDistinct_2 : RationalAbc.CardConditionCondition_2) {L : ℕ → ℕ → ℕ}
     (rule : MaxIdentityOrderReductionCondition L) :
     RationalAbc.UniformCriterionBudget IntegerPrimeVanishingCriterion (towerConstantsSize L) :=
   evalDistinct_2 _ (loc span _ (cardIdentityDepHne subfieldIff L rule))
 
 section
 variable (idealMembership : ∀ j, 2 ≤ j → RationalAbc.LogRadicalBoundAbove j (RationalAbc.logRadicalCutoff (towerConstantsSize arithmeticInProof_7) j))
-  (towerImpl : LamIdentityAbcStatementCondition)
-include idealMembership towerImpl
+  (argumentInProof_163 : LogRadicalCutoffLeTower)
+include idealMembership argumentInProof_163
 
 theorem abcStatementNaturalInequalityAt (nat : RationalAbc.NaturalInequalityAtOfLogRadicalBound) (n : ℕ) :
     AbcStatement.NaturalInequalityAt (1 / (n + 1)) (AbcStatement.tower 3 (12 * n + 90) : ℕ) :=
-  nat n _ (12 * (n + 2) + 65) (towerImpl _ (by omega)) (idealMembership _ (by omega))
+  nat n _ (12 * (n + 2) + 65) (argumentInProof_163 _ (by omega)) (idealMembership _ (by omega))
 
 theorem towerIdealMembership (h : RationalAbc.AbcStatementTowerCondition_3) : RationalAbc.CoprimeLogbCondition (12 : ℕ) (78 : ℕ) :=
-  h 12 65 (by norm_num) fun j hj => ⟨_, towerImpl j hj, idealMembership j hj⟩
+  h 12 65 (by norm_num) fun j hj => ⟨_, argumentInProof_163 j hj, idealMembership j hj⟩
 end
 
 end Arithmetic.AbcPolynomialMethod

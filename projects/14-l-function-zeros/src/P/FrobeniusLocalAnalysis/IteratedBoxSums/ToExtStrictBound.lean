@@ -24,7 +24,7 @@ theorem topBound_8 {E : LocalResolutionData L} (F : E.LocalLogConditionRLeTopLeD
   | succ k ih =>
     intro hk
     refine le_trans ?_ (ih (by omega))
-    rw [LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3.powIdentity_26 F.S k (by omega)]
+    rw [ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3.powIdentity_26 F.S k (by omega)]
     exact Nat.le_mul_of_pos_left _ (Nat.mul_pos hP0 (Nat.pow_pos hP0))
 
 theorem logBound_35 (E : LocalResolutionData L) (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) (hk : k ≤ F.S.r) :
@@ -66,7 +66,7 @@ theorem logBound_35 (E : LocalResolutionData L) (F : E.LocalLogConditionRLeTopLe
     _ = E.Z ^ 6 + E.Z := by ring
     _ ≤ E.Z ^ 8 := by linarith
 
-theorem toExtStrictBound (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
+theorem toExtStrictBound (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
     ∀ j < F.S.r, MatrixDerivationCondition E.w.toExt E.sc.T (wt F j) := by
   obtain ⟨c₁, h₁⟩ := ToExtBigOperatorsTheory.flat (L := L) hH
   obtain ⟨c₂, h₂⟩ := LocalResolutionData.valuationPrimesBound (L := L) 8

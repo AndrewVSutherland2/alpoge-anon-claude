@@ -255,18 +255,18 @@ theorem SqLeSqSqNormTheory.finrankFinrankPos_43 (hC3 : ToAffinePointCondition_5)
   have hlh := Height.zero_le_logHeight₁ l1
   have hN1 : (1 : ℝ) ≤ Λ.N := by exact_mod_cast valuePos_7 Λ
   have hLogLePow_17 : 0 ≤ Real.log (6 * (Λ.N : ℝ)) := Real.log_nonneg (by linarith)
-  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * affineHeightImpl l1 + 26 * Real.log (6 * (Λ.N : ℝ)) := rfl
+  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * absoluteLogHeight l1 + 26 * Real.log (6 * (Λ.N : ℝ)) := rfl
   have hℓ : (46000 : ℝ) ≤ ℓ := by exact_mod_cast hLe_16
   have hm : max 1 ‖l‖ ≤ Real.exp (ℓ / 3000) := by
     rw [← hl]
     refine (maxLeExp_3 ι l1).trans (Real.exp_le_exp.mpr ?_)
     rw [hb]
-    have hg0 : 0 ≤ affineHeightImpl l1 := by
+    have hg0 : 0 ≤ absoluteLogHeight l1 := by
       by_contra hc; push Not at hc; nlinarith
     nlinarith
   have hNle : (Λ.N : ℝ) ≤ Real.exp (ℓ / 26000) := by
     have h6Impl : Real.log (6 * (Λ.N : ℝ)) ≤ ℓ / 26000 := by
-      have hg0 : 0 ≤ affineHeightImpl l1 := by
+      have hg0 : 0 ≤ absoluteLogHeight l1 := by
         by_contra hc; push Not at hc; nlinarith
       nlinarith
     calc (Λ.N : ℝ) ≤ 6 * Λ.N := by linarith
@@ -632,14 +632,14 @@ theorem SqLeSqSqNormTheory.finrankFinrankPos_46 (hC3 : ToAffinePointCondition_5)
   have hDPos : (0 : ℝ) < Module.finrank ℚ K1 := by exact_mod_cast Module.finrank_pos
   have hb := IsogenyEstimates.G.heightEqFinrank_2 K1 l1
   have hlh := Height.zero_le_logHeight₁ l1
-  have hg0 : 0 ≤ affineHeightImpl l1 := by
+  have hg0 : 0 ≤ absoluteLogHeight l1 := by
     by_contra hc; push Not at hc; nlinarith
   have hN1 : (1 : ℝ) ≤ Λ.N := by exact_mod_cast valuePos_7 Λ
   have hLogLePow_17 : 1 ≤ Real.log (6 * (Λ.N : ℝ)) := by
     rw [Real.le_log_iff_exp_le (by linarith)]
     have := Real.exp_one_lt_d9
     linarith
-  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * affineHeightImpl l1 + 26 * Real.log (6 * (Λ.N : ℝ)) := rfl
+  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * absoluteLogHeight l1 + 26 * Real.log (6 * (Λ.N : ℝ)) := rfl
   have hℓ : (46000 : ℝ) ≤ ℓ := by exact_mod_cast hLe_16
   have hLogIdentity_3 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
   have hd1Impl : (Module.finrank ℚ K1 : ℝ) * Real.log 2 ≤ ℓ / 26000 := by
@@ -656,7 +656,7 @@ theorem SqLeSqSqNormTheory.finrankFinrankPos_46 (hC3 : ToAffinePointCondition_5)
     · rw [Λ.sInfExp]
       simp [Fin.prod_univ_three, f, hl, mul_assoc]
     · rw [hb]
-      have : (Module.finrank ℚ K1 : ℝ) * affineHeightImpl l1 ≤ (Module.finrank ℚ K1 : ℝ) * canonicalHeights_2 l1 Λ.N / 3 := by
+      have : (Module.finrank ℚ K1 : ℝ) * absoluteLogHeight l1 ≤ (Module.finrank ℚ K1 : ℝ) * canonicalHeights_2 l1 Λ.N / 3 := by
         rw [listHeightLog]; nlinarith
       nlinarith
   ·

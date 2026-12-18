@@ -51,7 +51,7 @@ theorem optionEquivLeftEqZero {u : ι → L} {a : L} (i : IsIntegral (Algebra.ad
 theorem isIntegralAdjoin {s : Set L} {a : L} (h : a ∈ s) : IsIntegral (Algebra.adjoin k s) a :=
   isIntegral_algebraMap (x := (⟨a, Algebra.subset_adjoin h⟩ : Algebra.adjoin k s))
 variable [CharZero k]
-theorem nonnegativeInProof (n : ℕ) : ∀ (σ : Type) [Fintype σ] (p : σ → MvPolynomial κ k), card σ ≤ n → (∀ i, (p i).totalDegree ≤ 1) →
+theorem exists_algebraicIndependent_linear (n : ℕ) : ∀ (σ : Type) [Fintype σ] (p : σ → MvPolynomial κ k), card σ ≤ n → (∀ i, (p i).totalDegree ≤ 1) →
     (∀ l, IsIntegral (Algebra.adjoin k (range fun i => aeval w (p i))) (w l)) → ∃ (σ : Type) (_ : Fintype σ) (p : σ → MvPolynomial κ k),
       card σ ≤ n ∧ (∀ i, (p i).totalDegree ≤ 1) ∧ (∀ l, IsIntegral (Algebra.adjoin k (range fun i => aeval w (p i))) (w l)) ∧
         AlgebraicIndependent k fun i => aeval w (p i) := by
@@ -167,7 +167,7 @@ theorem qDvdA (F : AlgebraicIndependentCardCondition k g y w) {z : κ → Ω} (h
   rw [auxTerm, map_mul, ← comp_aeval_apply, s, zero_mul]
 theorem aevalEqZero_22 [IsAlgClosed Ω] (F : AlgebraicIndependentCardCondition k g y w) {z : κ → Ω} (h : ∀ P ∈ colLeSpan k w, P.totalDegree ≤ T 8 g → aeval z P = 0) : colLeSpan k w ≤ colLeSpan k z := by
   classical
-  obtain ⟨σ, _, p, c, d, i, a⟩ := nonnegativeInProof (w := w) _ κ X le_rfl (by simp) fun l => isIntegralAdjoin (k := k) ⟨l, aeval_X _ _⟩
+  obtain ⟨σ, _, p, c, d, i, a⟩ := exists_algebraicIndependent_linear (w := w) _ κ X le_rfl (by simp) fun l => isIntegralAdjoin (k := k) ⟨l, aeval_X _ _⟩
   choose M m e using fun l => optionEquivLeftEqZero (i l)
   obtain ⟨Z, hZImpl⟩ : ∃ Z : Finset (κ → Ω), ∀ x : κ → Ω, (∀ l, aeval (fun o : Option σ => o.elim (x l) fun i => aeval z (p i)) (M l) = 0) → x ∈ Z :=
     ⟨Fintype.piFinset fun l => ((optionEquivLeft k σ (M l)).map (aeval fun i => aeval z (p i) : _ →ₐ[k] Ω)).roots.toFinset, fun x o =>
@@ -197,7 +197,7 @@ theorem evalGt : CharZeroFamCondition_2 := by
   intro k L τ κ _ _ _ _ _ _ g y w F S h
   obtain ⟨s, a, b⟩ := (Submodule.fg_span_iff_fg_span_finset_subset (R := MvPolynomial κ k) {P ∈ colLeSpan k w | P.totalDegree ≤ T 8 g}).1
     (IsNoetherian.noetherian _)
-  obtain ⟨Q, d, e⟩ := open Arithmetic Arithmetic.V in PointsImpl.mvPolynomialEqD k κ (κ ⊕ s) (T 8 g) (Sum.elim (fun l => if l ∈ S then X l else 0) (·.1)) (by
+  obtain ⟨Q, d, e⟩ := open Arithmetic Arithmetic.V in ExplicitTowerBounds.mvPolynomialEqD k κ (κ ⊕ s) (T 8 g) (Sum.elim (fun l => if l ∈ S then X l else 0) (·.1)) (by
     rintro (l | P)
     · rw [Sum.elim_inl]
       split_ifs

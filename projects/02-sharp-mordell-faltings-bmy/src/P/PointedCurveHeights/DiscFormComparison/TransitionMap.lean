@@ -10,7 +10,7 @@ open NumberField Module
 open scoped LaurentSeries
 
 namespace Arithmetic.SmoothCurve.FamilyHeightBounds
-open MilnorWood MilnorWood.GenusImpl MilnorWood.GenusImpl.BaseChange MilnorWood.DiscFormComparison MilnorWood.DiscFormComparison.LinearIndepOnIffMemSpanImageIffTheory
+open MilnorWood MilnorWood.PointedCurveNormalForms MilnorWood.PointedCurveNormalForms.BaseChange MilnorWood.DiscFormComparison MilnorWood.DiscFormComparison.LinearIndepOnIffMemSpanImageIffTheory
 
 variable {F : Type} [Field F]
 

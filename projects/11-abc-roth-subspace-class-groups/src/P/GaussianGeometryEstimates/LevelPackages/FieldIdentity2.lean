@@ -21,7 +21,7 @@ namespace ValuationCondition_4
 variable {R : DepSubmoduleDisjointSpanDepData K dep τ} {q : Nat.Primes} {m : ℕ}
 
 theorem fieldIdentity_15 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDepData K dep τ) (hg : ValuationCondition_4 R q m)
-    (ω : ι → ℝ≥0) (hω : ∀ l, ω l = τ l ∨ ω l = 0) (hc : R.ScalarColumnImageLevelCondition q ω) :
+    (ω : ι → ℝ≥0) (hω : ∀ l, ω l = τ l ∨ ω l = 0) (hc : R.LocalBoxSumDefectLevelCondition q ω) :
     LevelConditionDepCondition K q (R.iffLinearIndependentSubmodule q m) R.fieldIdentity ω (R.depInProof_68 q m ω) := by
   intro x hx
   have evalEqZero_3 := (LevelLevelData.levelInProof_3 h (Z' := R.fieldIdentity) 1 R.depFilter (fun α => (depBound_10 h _).2)
@@ -103,7 +103,7 @@ theorem fieldIdentity_15 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCard
         R.inlDep.1.1
       (R.depMatrix ω).1.1 R.inlDep.1.2.1 (R.depMatrix ω).1.2.1 (h.oneLePow_3 24)
     push_cast at g2
-    have hcol : A.scalarColumnImage q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ (1 / (K.Q : ℝ) ^ 30) ^ 2 := by
+    have hcol : A.localBoxSumDefect q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ (1 / (K.Q : ℝ) ^ 30) ^ 2 := by
       refine hc.trans (h.trace.2.trans_eq ?_)
       rw [div_pow, one_pow, ← pow_mul]
     push_cast at hcol

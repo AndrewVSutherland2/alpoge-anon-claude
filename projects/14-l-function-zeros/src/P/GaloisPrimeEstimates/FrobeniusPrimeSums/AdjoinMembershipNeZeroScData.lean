@@ -9,7 +9,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.CardBoundLeRfl
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -43,7 +43,7 @@ structure AdjoinMembershipNeZeroScData (w : PairMemDomUpperData L) (c c₁ k : �
   hSubalgebraBound : (q₀ : ℝ) ≤ sc.T
   card_le : (Fintype.card κ : ℝ) ≤ sc.T
   Lp : ℕ
-  finiteTypeEqSpec : κ → TowerConstantsImpl g Lp
+  finiteTypeEqSpec : κ → AntitoneWindowProfile g Lp
   iA : κ → ℕ
   tA : κ → ℕ
   monotoneLe_2 : g.K ≤ 2 * Lp
@@ -120,4 +120,4 @@ structure AdjoinMembershipNeZeroScData (w : PairMemDomUpperData L) (c c₁ k : �
   posCardLe : sc'.T ^ c₁ ≤ N
   expBound_3 : (N : ℝ) ≤ sc'.T ^ c₁ + 1
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -35,7 +35,7 @@ theorem submoduleSystemSub_26 {J : Type} [Fintype J] (X : J → M.Sub ι) :
           · simp only [hk, ite_false]
             exact Submodule.zero_mem _
       · refine aEqB fun x => ?_
-        simp only [iffIff, submoduleSystemIff, comapSubmoduleIff_2, subIff_3]
+        simp only [iffIff, submoduleSystemIff, comapIff_2, subIff_3]
         constructor
         · rintro ⟨hx, h0⟩ k
           by_cases hk : k = j
@@ -53,14 +53,14 @@ theorem submoduleSystemSub_26 {J : Type} [Fintype J] (X : J → M.Sub ι) :
           · simpa [hk] using hx k
   simpa using key Finset.univ
 
-theorem comapSubmoduleSel_2 (e : κ ≃ ι) (X : M.Sub κ) : rank (M := M) (X.comap (selImpl R e)) = rank X := by
+theorem comapSel_2 (e : κ ≃ ι) (X : M.Sub κ) : rank (M := M) (X.comap (selImpl R e)) = rank X := by
   rw [rank_eq_rank_map_add_rank_inf_ker (selImpl R e)]
   have h₁ : (X.comap (selImpl R e)).map (selImpl R e) = X := aEqB fun y => by
-    simp only [selIff, comapSubmoduleIff_2]
+    simp only [selIff, comapIff_2]
     exact ⟨fun ⟨x, hx, h⟩ => h ▸ hx, fun hy => ⟨y ∘ e.symm, by simpa [Function.comp_assoc] using hy,
       by simp [Function.comp_assoc]⟩⟩
   have h₂ : X.comap (selImpl R e) ⊓ SubmoduleSystem.Sub.comap (selImpl R e) ⊥ = ⊥ := bot_unique fun x hx => subIff_3.2 <| by
-    have : x ∘ e = 0 := subIff_3.1 (comapSubmoduleIff_2.1 hx.2)
+    have : x ∘ e = 0 := subIff_3.1 (comapIff_2.1 hx.2)
     funext i
     simpa using congrFun this (e.symm i)
   rw [h₁, h₂, rank_bot, add_zero]
@@ -137,7 +137,7 @@ def comapDistinct (ι : Type) : ι × Fin C.n ≃ ι × Unit × Fin C.n where
 theorem submoduleSystemIdentity_45 (S : Fin C.n → M.Sub ι) : SubmoduleSystem.submoduleInProof_129 _ _ (C.submoduleInProof_402 S) =
     ((SubmoduleSystem.Sub.pi fun j => C.oneLeValuation j (S j)).comap (selImpl R (C.comapDistinct ι))).1 := by
   ext x
-  rw [comapSubmoduleIff_2, submoduleSystemIff]
+  rw [comapIff_2, submoduleSystemIff]
   constructor
   · rintro ⟨h, hx⟩
     exact (C.idealInclusionIff_2 S fun i => ⟨_, h i⟩).1 hx
@@ -186,7 +186,7 @@ theorem framePreLow (S : Fin C.n → M.Sub ι) :
   change (M.rel ⟨SubmoduleSystem.submoduleInProof_129 _ _ (C.framePre S).1, (C.framePre S).2⟩
     ⟨SubmoduleSystem.submoduleInProof_129 _ _ (C.framePre (C.low ι)).1, (C.framePre (C.low ι)).2⟩).toReal = _
   simp only [e, C.lowIdentity_14 le_rfl]
-  rw [relEqSub (monotoneSetoid _ (subBound_5 fun j => C.lowBound_4 j _)), comapSubmoduleSel_2, comapSubmoduleSel_2,
+  rw [relEqSub (monotoneSetoid _ (subBound_5 fun j => C.lowBound_4 j _)), comapSel_2, comapSel_2,
     submoduleSystemSub_26, submoduleSystemSub_26, Finset.sum_sub_distrib]
 
 theorem framePreIdentity (S S' : Fin C.n → M.Sub ι) :
@@ -213,7 +213,7 @@ theorem framePreIdentity_6 (t : Matrix κ ι R) (S : Fin C.n → M.Sub ι) :
     (C.framePre S).map t = C.framePre fun j => (S j ⊓ C.up ι j).map t := by
   have e : ∀ j, C.oneLeValuation j ((S j ⊓ C.up ι j).map t) = (S j ⊓ C.up ι j).map t ⊔ C.low κ j := fun j => by
     rw [oneLeValuation, inf_eq_left.2 ((monoIdentity t inf_le_right).trans (arithmeticActionSumMemLe t _))]
-  refine le_antisymm (comapSubmoduleIff.2 (C.aLeB_21 fun x hx => ?_)) (C.aLeB_21 fun x hx => ?_)
+  refine le_antisymm (comapIff.2 (C.aLeB_21 fun x hx => ?_)) (C.aLeB_21 fun x hx => ?_)
   · rw [submoduleSystemIffArithmeticAction, ← idealInclusionEqArithmeticAction, framePreIffMul]
     intro j
     have : (C.oneLeValuation j (S j)).map t ≤ (S j ⊓ C.up ι j).map t ⊔ C.low κ j := by
@@ -235,15 +235,15 @@ theorem framePreIdentity_8 (t : Matrix κ ι R) (S : Fin C.n → M.Sub κ) :
     (C.framePre S).comap t = C.framePre fun j => (C.oneLeValuation j (S j)).comap t := C.gIdentity_6 fun x => by
   rw [submoduleSystemIffArithmeticAction, ← idealInclusionEqArithmeticAction, framePreIffMul, framePreIffMul]
   refine forall_congr' fun j => ?_
-  have low : C.low ι j ≤ (C.oneLeValuation j (S j)).comap t := comapSubmoduleIff.1 ((arithmeticActionSumMemLe t _).trans (C.lowBound_4 j _))
+  have low : C.low ι j ≤ (C.oneLeValuation j (S j)).comap t := comapIff.1 ((arithmeticActionSumMemLe t _).trans (C.lowBound_4 j _))
   have e : C.oneLeValuation j ((C.oneLeValuation j (S j)).comap t) = (C.oneLeValuation j (S j)).comap t ⊓ C.up ι j :=
     sup_eq_left.2 (le_inf low (C.lowBound_8 j))
   rw [arithmeticActionIdentity_90, e]
   exact ⟨fun h => ⟨h, C.rangeIdentityIdealInclusionMem x j⟩, fun h => h.1⟩
 
-theorem directSumSubmodulesIdentity_24 (j : Fin C.n) (S : M.Sub ι) (T : M.Sub κ) :
+theorem directSumIdentity_24 (j : Fin C.n) (S : M.Sub ι) (T : M.Sub κ) :
     C.oneLeValuation j (S.directSum T) = (C.oneLeValuation j S).directSum (C.oneLeValuation j T) := by
-  simp only [oneLeValuation, up, low, directSumSubmodulesIdentity_2, directSumSubmodulesIdentity_3, directSumSubmodulesIdentity_5]
+  simp only [oneLeValuation, up, low, directSumIdentity_2, directSumIdentity_3, directSumIdentity_5]
 
 def mapLeCellBound : LaxHom M C.grImpl where
   app ι _ := C.subInProof_32 ι
@@ -255,12 +255,12 @@ def mapLeCellBound : LaxHom M C.grImpl where
   le_comap t B := by
     rw [framePreIdentity_2, framePreIdentity_2, framePreIdentity_8]
     refine C.framePreBound fun j => ?_
-    refine sup_le (le_sup_of_le_left (le_inf (comapSubmoduleIff.1 ?_) inf_le_right)) le_sup_right
-    exact le_sup_of_le_left (le_inf ((monoIdentity t inf_le_left).trans (comapSubmoduleLeB t B))
+    refine sup_le (le_sup_of_le_left (le_inf (comapIff.1 ?_) inf_le_right)) le_sup_right
+    exact le_sup_of_le_left (le_inf ((monoIdentity t inf_le_left).trans (comapLeB t B))
       ((monoIdentity t inf_le_right).trans (arithmeticActionSumMemLe t _)))
   app_directSum A B := C.gIdentity_6 fun x => by
-    rw [framePreIdentity_2, framePreIdentity_2, framePreIdentity_2, directSumSubmodulesIffInl, framePreIffMul]
-    simp only [directSumSubmodulesIdentity_24, directSumSubmodulesIffInl, forall_and]
+    rw [framePreIdentity_2, framePreIdentity_2, framePreIdentity_2, directSumIffInl, framePreIffMul]
+    simp only [directSumIdentity_24, directSumIffInl, forall_and]
     exact and_congr (C.framePreIffMul (x := fun i => x (.inl i))).symm (C.framePreIffMul (x := fun i => x (.inr i))).symm
 
 theorem botLe (S : M.Sub ι) : rank (M := C.grImpl) (C.subInProof_32 ι S) = rank S := (C.submoduleSystemIff_2 ι).choose_spec.1 S

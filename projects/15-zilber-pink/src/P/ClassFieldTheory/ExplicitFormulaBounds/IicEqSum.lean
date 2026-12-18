@@ -9,7 +9,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.LSeriesEqIic
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogDerivEqSum
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogDerivEqMul
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 
 open Complex MeasureTheory
@@ -82,4 +82,4 @@ theorem iicEqSum (F : ℂ → ℂ) (c : ℕ → ℂ) (m a b : ℕ) (Q : ℝ)
   ring
 
 end Core
-end DeductionImpl
+end ClassFieldTheory

@@ -205,7 +205,7 @@ theorem toFEqSupportMonomial_3 (E : h.SupportMonomialDataMatrixExtData k) (b : �
 
 theorem submoduleSystemBound_7 (z : Fin k → h.W.M.F) (b : ℕ) (q : Fin k → L[X]) :
     SubmoduleSystem.Sub.map (detEqFromCols fun v => BinaryForms.polyMulMatrix (q v) (2 * b) (2 * b)) (subInProof_38 h z b) ≤ subInProof_38 h z b := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.iffIffConst]
+  rw [SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.iffIffConst]
   intro x hx
   rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction]
   unfold subInProof_38 at hx ⊢
@@ -298,11 +298,11 @@ theorem gamEqSubmoduleSystem (E : h.SupportMonomialDataMatrixExtData k) (z : Fin
       _ = SubmoduleSystem.Sub.map (toF (isPullbackSpec E b)) (SubmoduleSystem.Sub.map D (SubmoduleSystem.Sub.map (toF (trdegEqCardinal E b)) (gam h E z b))) := by
           simp only [SubmoduleSystem.Sub.hIdentity, Matrix.mul_assoc]
       _ ≤ SubmoduleSystem.Sub.map (toF (isPullbackSpec E b)) (SubmoduleSystem.Sub.map D (subInProof_38 h z b)) :=
-          SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.comapSubmoduleIff.mpr le_rfl))
+          SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.comapIff.mpr le_rfl))
       _ ≤ SubmoduleSystem.Sub.map (toF (isPullbackSpec E b)) (subInProof_38 h z b) := SubmoduleSystem.Sub.monoIdentity _ (hD z)
-  · rw [SubmoduleSystem.Sub.comapSubmoduleIff]
+  · rw [SubmoduleSystem.Sub.comapIff]
     unfold gam
-    rw [SubmoduleSystem.Sub.comapEqV, ← SubmoduleSystem.Sub.comapSubmoduleIff, SumAntidiagonalEqSumRangeSuccMulEqTheory.toFEqSupportMonomial_3]
+    rw [SubmoduleSystem.Sub.comapEqV, ← SubmoduleSystem.Sub.comapIff, SumAntidiagonalEqSumRangeSuccMulEqTheory.toFEqSupportMonomial_3]
     exact SumAntidiagonalEqSumRangeSuccMulEqTheory.submoduleSystemBound_7 z b _
 
 theorem gamEqEvalIdentity (E : h.SupportMonomialDataMatrixExtData k) (z : Fin k → h.W.M.F) (b : ℕ) (hz : ∀ v, BinaryForms.IsIntegerStepWithin (z v) b) :
@@ -311,7 +311,7 @@ theorem gamEqEvalIdentity (E : h.SupportMonomialDataMatrixExtData k) (z : Fin k 
       (BinaryForms.piSubspace fun i : Fin (evalIdentity k b) => (z v).step ((b : ℝ) - (i : ℝ))) := by
     intro v
     unfold subInProof_90
-    rw [BinaryForms.SubSatTheory.matrixEqComapSubmodule (E.det v)]
+    rw [BinaryForms.SubSatTheory.matrixEqComap (E.det v)]
     simp only [Int.cast_natCast]
   have htop : ∀ v (i : Fin (evalIdentity k b)), 2 * b ≤ (i : ℕ) → (z v).step ((b : ℝ) - (i : ℝ)) = ⊤ := by
     intro v i hi

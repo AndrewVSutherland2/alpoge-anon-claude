@@ -59,7 +59,7 @@ theorem detLog (ap : SubmoduleFinrankCondition_6) (hη : 0 < η) (hR : 0 < R) : 
   obtain ⟨m, i, b, T, T', β, hValuePos_27, hT, tNotMem, hb⟩ := S.natDegreeNeEval
   obtain ⟨ρ, ackBound_4, realInProof_37, hρ⟩ := S.matrixEqExp
   obtain ⟨B, hB⟩ : ∃ B, B = S.c * R * (β * 2) := ⟨_, rfl⟩
-  have constantZeroImpl : 0 < B := by rw [hB]; positivity
+  have argumentInProof_141 : 0 < B := by rw [hB]; positivity
   refine ⟨S.c * (B + 2 * S.c), fun ε hε => ?_⟩
   obtain ⟨δ₁, d1, hap⟩ := ap m (ε / 2) (by positivity)
   obtain ⟨δ, d0, hAlgebraMapEqHd, ho⟩ := S.normStrictBound hη (lt_min d1 (half_pos hε))

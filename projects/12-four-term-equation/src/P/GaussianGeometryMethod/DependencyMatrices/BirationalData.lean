@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.AtomRules.Liouville
 import P.GaussianGeometryMethod.RandomIntegerVariables.SubmoduleConditionZSubmodule
 import P.ResidueGeometry.PrimeErrorTerms.PrimesErr
-import P.GaussianGeometryMethod.UltralimitSequences.HeightTransfer
+import P.GaussianGeometryMethod.UltralimitSequences.ReductionTransfer
 import P.GaussianGeometryEstimates.ShearFamilies.ArithmeticCondition2
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.LieSubringCondition
 import P.GaussianGeometryMethod.UltralimitSequences.SubmoduleConditionCondition
@@ -24,9 +24,9 @@ structure VarRepInlConditionLiouvilleData : Prop where
   steps : BoundCondition.LieSubringCondition_2
   cardBound : UnivFilterCondition.SubmoduleConditionCondition_2
   exact : ValuationSubringMvPolynomial.PostCarrier
-  uniformMordellCountSharpEqRoot : AtomRulesTheory.ArithmeticOrderReductionHypotheses_2
+  ruleTerms_spec : AtomRulesTheory.ArithmeticOrderReductionHypotheses_2
 
-def ContainsSpecialLinearCardCondition_10 : Prop := ∀ (n b C Q : ℕ) (c₀ J t : ℝ), ContainsSpecialLinearImpl n b C c₀ J t → 100 ≤ Q → n ≤ Q → (Q : ℝ) ^ 200 ≤ t →
+def ContainsSpecialLinearCardCondition_10 : Prop := ∀ (n b C Q : ℕ) (c₀ J t : ℝ), IsAdmissibleScale n b C c₀ J t → 100 ≤ Q → n ≤ Q → (Q : ℝ) ^ 200 ≤ t →
   (∀ z ∈ insertRange_5 J t Q, t ^ 2 ≤ z ∧ z ≤ 2 * J) ∧ 100 * (n : ℝ) * (insertRange_5 J t Q).card ≤ t ^ 3
 def AuxiliaryConstantSubmoduleCondition : Prop := ∀ (n m : ℕ) (J : ℝ), n ≤ m → (auxiliaryConstant m : ℝ) ≤ J →
   (submoduleInProof_72 2000 n : ℝ) ≤ J ∧ ((100 * m ^ 3 : ℕ) : ℝ) ^ 200 ≤ Real.log J ∧ (100 * m ^ 3) ^ 12 ≤ auxiliaryConstant m

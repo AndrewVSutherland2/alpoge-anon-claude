@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.ComapSubmodule
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.OfMap
 import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.Restrict
 import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.CenterInvariant
 set_option autoImplicit false
@@ -65,7 +65,7 @@ theorem StdIsUnitSepData.existsNumberFieldFinrank (hg : g ∈ G H Λ ⊤) (e : �
   obtain ⟨a, rfl⟩ := up u1
   obtain ⟨b, rfl⟩ := up v1
   obtain ⟨s', -, s4Impl, -⟩ := γ.mulEqOne s1
-  have h1 := congrArg (x H i (-a) *ᵥ ·) (Decompositions.scalarColumnImage e)
+  have h1 := congrArg (x H i (-a) *ᵥ ·) (Decompositions.mulVec_single_eq_smul_single e)
   simp only [mulVec_smul, singleIdentity_125] at h1
   rw [mulVec_mulVec, show x H i (-a) * g = s * x H i b by
     rw [f, ← mul_assoc, ← mul_assoc, γ.addIdentity_59 c.differentiableAtGtIntegral, neg_add_cancel, oneIdentity_9, one_mul], ← mulVec_mulVec, singleIdentity_125] at h1

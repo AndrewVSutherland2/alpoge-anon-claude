@@ -179,7 +179,7 @@ theorem sMemEval (r : c.CoeffEvalCondition y) (p : μ.SubalgebraAbsoluteValueCon
     exact mul_right_cancel₀ ((map_ne_zero V.valuation).2 e0) (by rw [one_mul, ← v, ← map_mul, ← h, (condInr a).1, v])
 end
 def subgroupRingAut (a : μ.M) : Prop := ∀ γ ∈ D.subMembership 3, ∀ π, μ.SubalgebraAbsoluteValueCondition (algebraMapIffMul γ) π → π a = a
-theorem rowIdentity_10 (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (lv : F.CanonicalHeightsImpl) (jt : MvPolynomialSpanBoundCondition) (optionEquivLeftInProof_2 : ∀ W : Submodule ℂ (MatrixMvPolynomialCondition D.n ℂ), (∀ x, CutOutInWeightContainsSpecial D x → x ∈ W) →
+theorem rowIdentity_10 (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (lv : F.MemCongruenceSubgroupIff) (jt : MvPolynomialSpanBoundCondition) (optionEquivLeftInProof_2 : ∀ W : Submodule ℂ (MatrixMvPolynomialCondition D.n ℂ), (∀ x, CutOutInWeightContainsSpecial D x → x ∈ W) →
       (∀ γ ∈ D.subMembership 3, ∀ x ∈ W, idealEqFinrank (algebraMapIffMul γ) *ᵥ x ∈ W) → ∀ z, ∀ x ∈ W, ad D.L ℂ z *ᵥ x ∈ W) {N : ℕ} {P : RangeIsAlgClosedCondition μ.M N n} {e Z : FlipCondition N μ.M}
     {w : Fin N → List (Fin n)} {b : Fin N → Fin n} (is : D.subsemiringDep D α) (f : matrixInProof_4 α *ᵥ y = y) {V : ValuationSubring ℂ} {ε : ℂ}
     (e0 : ε ≠ 0) (e1 : V.valuation ε < 1)

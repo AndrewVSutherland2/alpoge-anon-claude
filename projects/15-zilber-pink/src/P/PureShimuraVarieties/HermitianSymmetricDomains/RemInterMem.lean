@@ -141,7 +141,7 @@ theorem polynomialIdentity_2 (V' : CoeffConstantZeroCondition n) (V : CoeffConst
     exact mul_pos (cS j) (sg (-φ) s0 y)
   · simpa [e] using B.rem S s1
 
-theorem coneImpl : BasisAevalIdentityCondition := by
+theorem exists_flagAdaptedIntegerBasis : BasisAevalIdentityCondition := by
   intro n r V S O finsuppAntidiagIffDegree v0 h
   suffices H : ∃ (ι : Type) (_ : Fintype ι) (N : ι → MatrixMvPolynomialCondition n ℤ) (k : ι → ℕ) (c : _), BsImpl ⊥ (submoduleInProof_2 (V r)) N c ∧
       ∀ j, k j < r ∧ zeroLocusGt (N j) ∈ V (k j + 1) ∧ (∃ s : ℝ, 0 < s ∧ s • cardIdentity_2 (N j) ∈ O (k j)) ∧ 0 < c j (S (k j)) ∧

@@ -16,11 +16,11 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem cardEqGenus :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       (Fintype.card R.cardCharZero : ℝ) ≤ R.Z ∧ R.cardSubalgebra ≤ R.Z := by
   intro β₀ A a K₀ Q cH
-  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 primitiveElementConstantImpl c B => ⟨8, fun subalgebraInProof R hx => ?_⟩⟩
+  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 argumentInProof_152 c B => ⟨8, fun subalgebraInProof R hx => ?_⟩⟩
   have hx1 : (1 : ℝ) ≤ subalgebraInProof.x := by linarith
   have hx0 : (0 : ℝ) < subalgebraInProof.x := by linarith
   have ha := R.hANonneg
@@ -84,7 +84,7 @@ theorem cardEqGenus :
       mul_nonneg hValueNonneg_132 hCoeffNeEqCOfNatDegreeEqZero]
   have hd : (Fintype.card subalgebraInProof.w.D : ℝ) ≤ subalgebraInProof.x := by
     have hdc : (Fintype.card subalgebraInProof.w.D : ℝ) ≤ subalgebraInProof.w.algebraMapInProof := subalgebraInProof.w.algebraMapInProof_5.finrankPos
-    have hclImpl := subalgebraInProof.isDedekindDomainNeIsIntegral.algebraMapLeS
+    have hclImpl := subalgebraInProof.scales.algebraMapLeS
     have hLogLeLx : Real.log subalgebraInProof.x ≤ subalgebraInProof.x := by linarith [Real.log_le_sub_one_of_pos hx0]
     rcases le_or_gt 1 subalgebraInProof.w.algebraMapInProof with h1 | h1
     · have : subalgebraInProof.w.algebraMapInProof ≤ subalgebraInProof.w.algebraMapInProof ^ 10 := le_self_pow₀ h1 (by norm_num)

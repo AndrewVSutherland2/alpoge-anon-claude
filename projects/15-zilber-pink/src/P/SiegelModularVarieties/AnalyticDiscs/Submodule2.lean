@@ -11,7 +11,7 @@ open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra subm
 open MvPolynomial (eval)
 
 theorem existsMvPolynomialSubgroup (withReducibleInProof_5 : SequenceOfBlowupsCondition.SubmoduleSubalgebraSubringCondition) (analyticOnNhdInProof_2 : SequenceOfBlowupsCondition.MvPolynomialSubgroupCondition_5) (uniq : MvPolynomialSubgroupCondition_16) (mvPolynomialEqT : GaloisOrbitLemmas.SubringMatrixCondition_3) (move : IsAlgClosedCharZeroCondition_3) (two : ContainsSpecialLinearNcardCondition_2) (smImpl : MatrixCondition_3) (ch : EqvSymCondition)
-    (R₀ : ℕ) (hR₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) : ∃ C : ℕ, C ≤ SiegelOptimalBounds.E 2 R₀ ∧ ∀ (G G' : ℕ) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ)
+    (R₀ : ℕ) (hR₀ : SiegelOptimalBounds.IsLarge R₀) : ∃ C : ℕ, C ≤ SiegelOptimalBounds.E 2 R₀ ∧ ∀ (G G' : ℕ) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ)
     (S : Set (inrIdentitySubmodule G d e)) (Γ : Subgroup (submoduleAddSubmonoid G)) (b o : d → ℂ) (ρ Y R : ℝ) (f : submoduleInProof_9 G → submoduleInProof_9 G') (π : Γ →* submoduleAddSubmonoid G'),
     MvPolynomialSubgroupMemZeroLocusData h S Γ → SubgroupSubmoduleAnalyticOnNhdGData S Γ f π R → ‖b‖ + Real.exp (C * Y ^ 3) * ‖o‖ ≤ R → (evalGt h b o).Finite → (evalGt h b o).Nonempty →
     EvalGtMvPolynomialCondition (evalGt h b o) ρ → 1 ≤ Y → ((evalGt h b o).ncard : ℝ) ≤ Y → Real.exp (-Y) ≤ ρ → CardInrIdentityCondition Y S Γ → (∃ q, (b, q) ∈ S) →
@@ -300,7 +300,7 @@ open SiegelModularVarieties.InrInlCondition
 open OptimalSubvarieties.ThetaGaloisOrbits.ExpLieCondition (tLeNatAbs LamTwoExpToSubmoduleData SubringLamCondition_4)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
-theorem subringInProof_462 {g r R₀ : ℕ} (hR₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg : g ≤ R₀) (hr : r ≤ R₀) : subringInProof_4 (g + g + (r + r)) (SiegelOptimalBounds.E 1 R₀) :=
+theorem subringInProof_462 {g r R₀ : ℕ} (hR₀ : SiegelOptimalBounds.IsLarge R₀) (hg : g ≤ R₀) (hr : r ≤ R₀) : subringInProof_4 (g + g + (r + r)) (SiegelOptimalBounds.E 1 R₀) :=
   ⟨hR₀.E 1, (by
     have b0Impl := fun j => SiegelOptimalBounds.Le.subInProof_2 (j := j) (SiegelOptimalBounds.cardLeMinpoly 0 hg)
     have b1Impl := fun j => SiegelOptimalBounds.Le.subInProof_2 (j := j) (SiegelOptimalBounds.cardLeMinpoly 0 hr)
@@ -342,7 +342,7 @@ theorem subringInProof_462 {g r R₀ : ℕ} (hR₀ : SiegelOptimalBounds.Contain
       | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mvPolynomialOfNat; norm_num; done))⟩
 
 set_option maxHeartbeats 1000000 in
-theorem submoduleInProof_182 (en : ContainsSpecialLinearAevalIdentity) (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (withReducibleInProof_5 : SequenceOfBlowupsCondition.SubmoduleSubalgebraSubringCondition) (dbImpl : MapsToCondition) (sumBound : SequenceOfBlowupsCondition.MatrixIdealConditionCondition) (ht : KroneckerMapMatrixCondition)
+theorem submoduleInProof_182 (en : ContainsSpecialLinearAevalIdentity) (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (withReducibleInProof_5 : SequenceOfBlowupsCondition.SubmoduleSubalgebraSubringCondition) (dbImpl : MapsToCondition) (sumBound : SequenceOfBlowupsCondition.MatrixIdealConditionCondition) (ht : KroneckerMapMatrixCondition)
     (k4 : SequenceOfBlowupsCondition.IntermediateFieldSubgroupEquiv) (mon : SequenceOfBlowupsCondition.SubmoduleCondition_7) (coreInProof_8 : SequenceOfBlowupsCondition.SubgroupLieSubalgebraCondition) (valuationEqOne_5 : AevalIdentityArithmeticAction) (ch : EqvSymCondition) (prodEqOne : AnalyticOnNhdMapsToCondition_3) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition)
     (hCardBound_3 : LieCondition) (shortUniq : ContainsSpecialLinearMvPolynomial_4) (withReducibleInProof_7 : MvPolynomialSubgroupCondition_26) (genIdentity : SubringLamCondition_4) : ContainsSpecialLinearCardCondition_18 := by
   intro g r c₀ d _ R₀ hR₀ hg₀ hr₀ k₀ _

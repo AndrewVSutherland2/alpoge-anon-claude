@@ -25,7 +25,7 @@ private theorem divPosMulPosLt {E : LocalResolutionData L} (F : E.NeZeroSubmodul
   generalize (E.intermediateFieldAlgebraicClosure - 1 - F.i) / E.m₁ * E.m₁ = t at h ⊢
   omega
 
-theorem localResolutionDataLeMatrix (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataLeMatrix (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, ∀ j : Fin F.M,
       radius (E.ℛ.fractionRingAlgebraMap F.y F.q₁ (F.elimInProof_4 j)) ^ 2 - (E.Z ^ k)⁻¹ ≤
         conePairing (E.ℛ.fractionRingAlgebraMap F.y F.q₁ (F.elimInProof_4 j)) (E.ℛ.fractionRingAlgebraMap F.s F.q₁ (F.elimInProof_4 j)) := by

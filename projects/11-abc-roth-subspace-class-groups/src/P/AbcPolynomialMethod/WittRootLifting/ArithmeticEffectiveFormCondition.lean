@@ -130,7 +130,7 @@ def ModelCardCondition_2 : Prop :=
   ∀ (γ Φ B : Type) [Fintype γ] [Fintype Φ] [Fintype B] (s : ℕ) (𝓜 : MvPolynomialPolynomialRootClsData γ s Φ B)
     (φ : Type) [Fintype φ] (κ : φ → icc_4 Φ B s) (l D g : ℕ), CardArithmeticCondition g 𝓜 →
     l + D + card φ ≤ g → (∀ f, NatAbsCondition_5 g (κ f)) →
-    ∃ 𝒜 : MvPolynomialPolynomialMonicRootData γ (Fin s ⊕ Bool) (TowerConstantsImpl Φ s) φ, ArithmeticEffectiveFormCondition_5 (G g) 𝒜 ∧
+    ∃ 𝒜 : MvPolynomialPolynomialMonicRootData γ (Fin s ⊕ Bool) (FrameCoordIndex Φ s) φ, ArithmeticEffectiveFormCondition_5 (G g) 𝒜 ∧
       (∀ I, AevalConditionIsUnitCondition_3 𝓜 I → 𝒜.IsIntegralAlgebraMapCondition I) ∧
       (∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (c : γ → WittVector p (ResidueGeometry.PrimeFieldClosure p)) (f : φ) Q R,
         (κ f).SubfieldWittVectorCondition 𝓜 l D p n c Q R → 𝒜.NumberFieldFormConditionCondition p n c f Q R) ∧
@@ -140,7 +140,7 @@ def ModelCardCondition_2 : Prop :=
         let x : Fin s ⊕ Bool → F := Sum.elim t fun j => u j
         mvPolynomialInProof_13 c x 𝒜.D ≠ 0 ∧ evalMvPolynomial c x ϑ 𝒜.W = 0 ∧
           (∀ f i, evalMvPolynomial c x ϑ (𝒜.z f i) / mvPolynomialInProof_13 c x 𝒜.D =
-              (κ f).towerImpl 𝓜 v u i) ∧
+              (κ f).evalPoint 𝓜 v u i) ∧
           ∀ f, evalMvPolynomial c x ϑ (𝒜.β f) / mvPolynomialInProof_13 c x 𝒜.D = (κ f).mvPolynomialInProof_4 𝓜 l D v u
 
 def CardNcardCondition : Prop :=
@@ -169,8 +169,8 @@ def ModelIdealCondition_13 : Prop :=
         ht ϑ ≤ C * J → (∀ f, ht (v f) ≤ C * J) → (∀ j, ht (u j : F) ≤ C' * J) →
         mvPolynomialInProof_13 c t 𝓜.dl ≠ 0 → evalMvPolynomial c t ϑ 𝓜.W = 0 →
         (∀ f, mvPolynomialInProof_13 c t 𝓜.dl * v f = evalMvPolynomial c t ϑ (𝓜.el f)) →
-        (∀ w, a w ∈ 𝒞 ∧ ∀ i, w ((a w).towerImpl 𝓜 v u i) ≤ 1) →
-        (∀ w, b w ∈ 𝒞 ∧ ∀ i, w ((b w).towerImpl 𝓜 v u i) ≤ 1) →
+        (∀ w, a w ∈ 𝒞 ∧ ∀ i, w ((a w).evalPoint 𝓜 v u i) ≤ 1) →
+        (∀ w, b w ∈ 𝒞 ∧ ∀ i, w ((b w).evalPoint 𝓜 v u i) ≤ 1) →
         d * J ≤ ExplicitBounds.infinitePlaceMult_2
             (fun κ : icc_4 Φ B s => κ.mvPolynomialInProof_4 𝓜 l D v u) a b → ExplicitBounds.MvPolynomialTotalDegreeCondition_4 e (r * J) t
 

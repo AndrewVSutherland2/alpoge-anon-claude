@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.AdelicGaloisAction.arithmeticActionSubring
 open Matrix SymplecticEmbeddingZilberPink.B
-open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity derivationInProof toR CoreCondition coefficientNormImpl TendstoFilterCondition ModelSequenceOfBlowupsCondition addSubgroupToAffine CoreConditionRingEquivCondition InlInrCondition_3)
+open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity derivationInProof toR CoreCondition ComplexStructureFacts TendstoFilterCondition ModelSequenceOfBlowupsCondition addSubgroupToAffine CoreConditionRingEquivCondition InlInrCondition_3)
 open SiegelModularVarieties.colIdentityMemValuationSubring (fractionRingAlgebraMap matrixIff coreCondition_2 coreCondition_4 coreCondition_3 coreCondition matrixIffMulAssoc mulEqOne_16 mulEqOne_26)
 variable {g n N : ℕ} {L : LieLattice n}
 def subgroupInProof {R : Type} [CommRing R] (b : Fin n → matrixSymplecticGroup g ℤ) (w : matrixSymplecticGroup g R) (u : FlipCondition n R) : Prop :=
@@ -169,7 +169,7 @@ theorem AlgebraicNumbersMatrixIntermediate.existsIsAlgebraic (β : submoduleAddS
   · obtain ⟨τ, t, rfl⟩ := h.bij.2.2 m
     have t' := SiegelModularVarieties.colIdentityMemValuationSubring.arithmeticActionMembership l2Impl β⁻¹ t
     exact ⟨_, h.bij.1 t', by rw [← h.arithmeticActionImpl l2Impl (γ := γ) a t', SiegelModularVarieties.colIdentityMemValuationSubring.arithmeticActionIdentity_2 l2Impl β t]⟩
-theorem AlgebraicNumbersMatrixIntermediate.xIdentity_6 (l1 : coefficientNormImpl) {γ : memPts D.n} (a : ArithmeticActionCondition_2 D.L D.y₀ γ) : ∃ β : submoduleAddSubmonoid g, subgroupInProof b β.1 γ.1 :=
+theorem AlgebraicNumbersMatrixIntermediate.xIdentity_6 (l1 : ComplexStructureFacts) {γ : memPts D.n} (a : ArithmeticActionCondition_2 D.L D.y₀ γ) : ∃ β : submoduleAddSubmonoid g, subgroupInProof b β.1 γ.1 :=
   (h.subgroupEquiv_2 l1 l2Impl a).imp fun β q x => injectiveInProof_6 (by
     rw [SiegelModularVarieties.colIdentityMemValuationSubring.mulIdentity_12, SiegelModularVarieties.colIdentityMemValuationSubring.mulIdentity_12, derivationEqRangeInclusion, derivationEqRangeInclusion, ← q]
     exact congrArg (fun y => rangeInclusion ℚ b y * _) (funext fun i => ((Int.castRingHom ℚ).map_mulVec γ.1 x i).symm))
@@ -194,7 +194,7 @@ theorem rangeInclusionIffSubring {D : Dt} {b : Fin D.n → matrixSymplecticGroup
       fun N a => iffSubgroupCardIdentity.2 (r N a)⟩,
     fun ⟨τ, _, _, ⟨τ', v, β, m, e, s⟩, p, q, r⟩ => ⟨τ, τ', v, β, m, p, e ▸ q, fun N a => iffSubgroupCardIdentity.1 (s N a ▸ r N a)⟩⟩)
 
-theorem uniformPoints_3 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (c0 : addSubgroupToAffine) (subgroupInProof_2 : CoreConditionRingEquivCondition) (decayLog : InlInrCondition_3) (lv : F.CanonicalHeightsImpl) : SubringSpanBoundCondition := fun g D _ π s => by
+theorem uniformPoints_3 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (c0 : addSubgroupToAffine) (subgroupInProof_2 : CoreConditionRingEquivCondition) (decayLog : InlInrCondition_3) (lv : F.MemCongruenceSubgroupIff) : SubringSpanBoundCondition := fun g D _ π s => by
   obtain ⟨b, rfl, h⟩ := rangeInclusionIdentity s
   have un : ∀ {σ} {τ τ' : Pt g} {w N u u'}, matrixInProof_97 σ τ τ' w → 0 < N → subgroupInProof b (fractionRingAlgebraMap N (w N)) u → subgroupInProof b (fractionRingAlgebraMap N (w N)) u' → u = u' :=
     fun e p a a' => let ⟨_, i⟩ := e.mvPolynomialIdentity l2Impl c0 decayLog p; a.toPIdentity (h.injectiveRangeInclusion_2 p) i a'

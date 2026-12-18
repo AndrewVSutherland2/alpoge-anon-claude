@@ -25,7 +25,7 @@ theorem rangeLeAdd : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperDa
       (∑ v, coeffGt v * ∑ i : Fin m,
           ArithmeticProofFramework.ContinuousDifferentiableCondition.H (fun ω : E × (Fin κ → Fin (m + 1) → ZMod N) =>
             fun (k : Fin κ) (l : Fin ((i : ℕ) + 1)) =>
-              toSubmoduleAlg v (artinLSeriesFilter (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ i.2.le) l)) ≤
+              toSubmoduleAlg v (residueEncoding (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ i.2.le) l)) ≤
         m * ArithmeticProofFramework.ContinuousDifferentiableCondition.H (fun ω : E × (Fin κ → Fin (m + 1) → ZMod N) => ω) +
           κ * (subringInProof_13 m : ℝ) * gam + m * (Real.log (4 * (((m + 1) * κ : ℕ) : ℝ)) + 4)) →
     (∀ y ∈ E, ∀ k l, |((y k l : ℤ) : ℝ)| ≤ Real.exp (Θ ^ 2)) →
@@ -69,14 +69,14 @@ theorem rangeLeAdd : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperDa
       conePairing ((famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 (matrixInProof_253 E) N)).Y X) powBoundInProof_14 =
         -∑ j : Fin m, ArithmeticProofFramework.ContinuousDifferentiableCondition.H (fun ω : E × (Fin κ → Fin (m + 1) → ZMod N) =>
           fun (k : Fin κ) (l : Fin ((j : ℕ) + 1)) =>
-            toSubmoduleAlg v (artinLSeriesFilter (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ j.2.le) l)) := by
+            toSubmoduleAlg v (residueEncoding (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ j.2.le) l)) := by
     intro i v hiv
     rw [KerMkEqMkTheory.matrixInProof_565 (artinLSeriesFilter_2 i) (matrixInProof_47 (matrixInProof_253 E) N) X hX B hB, Finset.sum_range, hiv]
     congr 1
     exact Finset.sum_congr rfl fun j _ => NegMulLogZeroValCastLETheory.zModGtAdd_4 E X hX v j
   set S : Fin 3 → ℝ := fun v => ∑ j : Fin m, ArithmeticProofFramework.ContinuousDifferentiableCondition.H (fun ω : E × (Fin κ → Fin (m + 1) → ZMod N) =>
       fun (k : Fin κ) (l : Fin ((j : ℕ) + 1)) =>
-        toSubmoduleAlg v (artinLSeriesFilter (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ j.2.le) l)) with hSdef
+        toSubmoduleAlg v (residueEncoding (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ j.2.le) l)) with hSdef
   have rEqZero := hToBlocksEqSym 0 2 rfl
   have hf1 := hToBlocksEqSym 1 1 rfl
   have hf2 := hToBlocksEqSym 2 0 rfl

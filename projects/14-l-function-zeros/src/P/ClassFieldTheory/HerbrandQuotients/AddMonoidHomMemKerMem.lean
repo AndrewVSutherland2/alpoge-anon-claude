@@ -9,7 +9,7 @@ import P.ClassFieldTheory.HerbrandQuotients.SubmoduleFieldEquiv
 import P.ClassFieldTheory.HerbrandQuotients.PowEqSubmoduleField
 import P.ClassFieldTheory.HerbrandQuotients.AddMonoidEqN
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -40,7 +40,7 @@ private lemma powIdentity_458 {X ι : Type*} (π : Equiv.Perm X) (c : X → ι) 
 private lemma deductionOfEquivEq {A B : Type*} [AddCommGroup A] [AddCommGroup B] (σA : AddMonoid.End A)
     (addMonoidEndInProof_9 : AddMonoid.End B) (n : ℕ) (e : A ≃+ B) (he : ∀ a, e (σA a) = addMonoidEndInProof_9 (e a)) :
     (SubmoduleFieldCondition addMonoidEndInProof_9 n → SubmoduleFieldCondition σA n) ∧ cardSubmoduleField σA n = cardSubmoduleField addMonoidEndInProof_9 n := by
-  obtain ⟨⟨subalgebraInProof_4⟩, ⟨E1Impl⟩⟩ := DeductionImpl.ArtinReciprocity.AddMonoidEndTheory.submoduleFieldEquiv σA addMonoidEndInProof_9 n e he
+  obtain ⟨⟨subalgebraInProof_4⟩, ⟨E1Impl⟩⟩ := ClassFieldTheory.ArtinReciprocity.AddMonoidEndTheory.submoduleFieldEquiv σA addMonoidEndInProof_9 n e he
   refine ⟨fun h => ?_, ?_⟩
   · have := h.1
     have := h.2
@@ -54,8 +54,8 @@ private lemma addMonoidIdentity (d n : ℕ) (hd : 0 < d) (hn : 0 < n) (hdn : d �
   obtain ⟨e, rfl⟩ := hdn
   have he : 0 < e := Nat.pos_of_mul_pos_left hn
   obtain ⟨_, ⟨subalgebraInProof_4⟩, ⟨E1Impl⟩⟩ :=
-    DeductionImpl.ArtinReciprocity.AddMonoidEndTheory.powEqSubmoduleField (1 : AddMonoid.End ℤ) d e hd (one_pow e)
-  obtain ⟨⟨pairIdentity, f1⟩, hq⟩ := DeductionImpl.ArtinReciprocity.AddMonoidEndTheory.addMonoidEqN e he
+    ClassFieldTheory.ArtinReciprocity.AddMonoidEndTheory.powEqSubmoduleField (1 : AddMonoid.End ℤ) d e hd (one_pow e)
+  obtain ⟨⟨pairIdentity, f1⟩, hq⟩ := ClassFieldTheory.ArtinReciprocity.AddMonoidEndTheory.addMonoidEqN e he
   refine ⟨⟨Finite.of_equiv _ subalgebraInProof_4.toEquiv.symm, Finite.of_equiv _ E1Impl.toEquiv.symm⟩, ?_⟩
   unfold cardSubmoduleField
   rw [Nat.card_congr subalgebraInProof_4.toEquiv, Nat.card_congr E1Impl.toEquiv]
@@ -174,4 +174,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

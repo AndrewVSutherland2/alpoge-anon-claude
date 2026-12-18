@@ -36,7 +36,7 @@ theorem subStrictBound_4 {p : ℕ} [Fact p.Prime] (hp : 1000 ≤ p) (K : Subfiel
   set A : Subring ℂ := (v'.integer).map K.subtype with hA
   have isAlgebraicInProof_2 : ∀ {x : ℂ} (hx : x ∈ K), v' ⟨x, hx⟩ ≤ 1 → x ∈ A := fun hx h =>
     Subring.mem_map.2 ⟨⟨_, hx⟩, h, rfl⟩
-  have langSilvermanConjectureArithmetic : ∀ {x : ℂ}, x ∈ A → ∃ h : x ∈ K, v' ⟨x, h⟩ ≤ 1 := by
+  have argumentInProof_151 : ∀ {x : ℂ}, x ∈ A → ∃ h : x ∈ K, v' ⟨x, h⟩ ≤ 1 := by
     intro x hx
     obtain ⟨y, hy, rfl⟩ := Subring.mem_map.1 hx
     exact ⟨y.2, hy⟩
@@ -104,7 +104,7 @@ theorem subStrictBound_4 {p : ℕ} [Fact p.Prime] (hp : 1000 ≤ p) (K : Subfiel
     obtain ⟨B, φ, hφ, hexpImpl⟩ := prodGt_21 P _ fun ib _ =>
       (subGt_8 withTopInProof_5 0 A hSubringEqBy_14 hCoeffEqMulPos (zModNeZero_11 γ⁻¹ (he0 ib.1))
         (hCNotMemAdjoin ib.2)).pow μ₀
-    exact ⟨B, φ, hfunImpl ▸ hexpImpl, fun n => langSilvermanConjectureArithmetic (hφ n)⟩
+    exact ⟨B, φ, hfunImpl ▸ hexpImpl, fun n => argumentInProof_151 (hφ n)⟩
   · intro γ hγ
     obtain ⟨i, hmem⟩ : ∃ i : Fin 2,
         (i, (γ⁻¹.1.map ((↑) : ℤ → ZMod p)).mulVec (e i)) ∈ P := by

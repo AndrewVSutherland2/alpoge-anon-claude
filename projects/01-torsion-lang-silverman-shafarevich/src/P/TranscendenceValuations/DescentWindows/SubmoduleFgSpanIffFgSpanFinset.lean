@@ -12,7 +12,7 @@ theorem submoduleFgSpanIffFgSpanFinset : TranscendentalSubmoduleCondition := fun
     (IsNoetherian.noetherian _)
   have l := ok.le
   have t2 := D.two
-  choose h d e using fun i => Arithmetic.PointsImpl.mvPolynomialEqD AlgebraicClosureCarrier (Fin (M + 1)) (Option (Fin (M + 1)) ⊕ s) k
+  choose h d e using fun i => Arithmetic.ExplicitTowerBounds.mvPolynomialEqD AlgebraicClosureCarrier (Fin (M + 1)) (Option (Fin (M + 1)) ⊕ s) k
     (Sum.elim (fun o => o.elim (X i - 1) D.F) Subtype.val) (by
       rintro ((_ | j) | P)
       · exact (totalDegree_sub _ _).trans (max_le ((totalDegree_X _).trans_le (by omega)) (totalDegree_one.trans_le k.zero_le))

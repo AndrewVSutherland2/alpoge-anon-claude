@@ -52,7 +52,7 @@ variable (p : ℕ) [Fact p.Prime]
 
 def smoothTransitionLog {s m : ℕ} : jacInProof_2 s m → ℕ := Sum.elim (fun v => p ^ (v.2 : ℕ)) fun _ => 1
 
-def logValueImpl {s m : ℕ} {A : Type} [CommRing A] (u : WittVector p A)
+def wittCoeffValues {s m : ℕ} {A : Type} [CommRing A] (u : WittVector p A)
     (u' : Fin s → WittVector p A) (t : Fin s → A) : jacInProof_2 s m → A :=
   Sum.elim (fun v => (v.1.elim u u').coeff v.2) t
 
@@ -72,7 +72,7 @@ def GenFrRootJacData_2.MvPolynomialElimCondition {Λ 𝒜 G B : Type} [CommRing 
         WittVector.truncate (m + 1) (u ^ (e i).toNat * u' i)) →
       u.coeff 0 ^ N * ev K _ (fun i => (χ (M.gen (M.fr M.root i))).out) Q =
         (χ (M.jacGen β)).coeff 0 ^ (l * p ^ m) *
-          aeval (Sum.elim (fun a => (χ (M.gen a)).coeff 0) (logValueImpl p u u' t)) R
+          aeval (Sum.elim (fun a => (χ (M.gen a)).coeff 0) (wittCoeffValues p u u' t)) R
 
 def WittVectorCardCondition : Prop :=
   ∀ (Λ 𝒜 G B : Type) [CommRing Λ] [CommRing 𝒜] [Algebra Λ 𝒜] [Fintype B] [DecidableEq B]
@@ -102,7 +102,7 @@ def SubalgebraEndMvPolynomialCondition {R : Type} [CommRing R] [Algebra K R] {s 
       (∀ i, ∀ j ≤ m, (x i * u ^ (-e i).toNat).coeff j = (u ^ (e i).toNat * u' i).coeff j) →
       u.coeff 0 ^ N *
           eval₂ f.toRingHom (fun v => (x v.1).coeff (v.2 + 1) * x' v.1 ^ p ^ (v.2 + 1 : ℕ)) q =
-        eval₂ f.toRingHom (logValueImpl p u u' t) subalgebraEnd_3
+        eval₂ f.toRingHom (wittCoeffValues p u u' t) subalgebraEnd_3
 
 def SubmoduleCoeffCondition_3 : Prop :=
   ∀ (R : Type) [CommRing R] [Algebra K R] (s m W : ℕ) (V : Submodule K R)

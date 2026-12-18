@@ -8,7 +8,7 @@ def ChoiceCondition_2 : Prop := Choice → ForAllDataValuationIdentityCondition 
 theorem localInProof_10 (r : ValuationSubmonoidCondition) (c : ChoiceCondition) (t : AlgPlaceMaxCondition) (h1 : submoduleInProof_22 ForAllDataMaxCondition) (h2 : submoduleInProof_22 ForAllDataCondition_5) (h3 : ForAllDataValuationIdentityCondition)
     (h4 : SubmonoidEndPlaceCondition) (h5 : SubmonoidEndCondition_2) (h6Impl : submoduleInProof_22 SubalgebraPrimeSpectrumCondition_2) (h7 : submoduleInProof_22 ForAllDataTopCondition_2) (h8Impl : submoduleInProof_22 ForAllDataTopCondition) (h9Impl : submoduleInProof_22 ForAllDataFlatCondition)
     (h10Impl : submoduleInProof_22 ValuationBoundUltrafilterCarrier) (depInProof_131 : AddSubgroupSubmoduleCondition) (h11Impl : submoduleInProof_22 IsAlgClosedCharZeroCondition_11) (depCondition_6 : submoduleInProof_22 PointImpl) (g1 : ChoicePermConditionCondition) (g2 : PlaceMaxPermConditionCondition)
-    (continuousLinearMapInProof : ChoiceCondition_2) (subgroupInProof_2 : FrameGenusCondition) (liftExistsNatGe : AbcStatementRelativeInequalityAt) : LocalImpl :=
+    (continuousLinearMapInProof : ChoiceCondition_2) (subgroupInProof_2 : FrameGenusCondition) (liftExistsNatGe : NoEighthRootReductionOfCases) : NoEighthRootResiduePlace :=
   have c := c r
   have t := t r c
   have e := g1 t (h1 r c t) (h2 r c t) h3 h4 h5

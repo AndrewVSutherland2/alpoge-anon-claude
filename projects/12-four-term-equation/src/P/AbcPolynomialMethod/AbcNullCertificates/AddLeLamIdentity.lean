@@ -85,7 +85,7 @@ theorem gamNonneg_2 {d : ℕ} (hd : 1 ≤ d) (r s l m κ : ℕ) {ω : LtImpl r �
   have h1 := h LtImpl.aevalEqCoeff
   have h2 := h LtImpl.b0Impl
   have h3 := h LtImpl.coeffGt
-  have h4 := h LtImpl.eighthPowerDifference
+  have h4 := h LtImpl.equivPerm_2
   have h5 := h LtImpl.c
   have h6Impl := h LtImpl.m
   have h7 : 0 ≤ max (ω LtImpl.a) (max (ω LtImpl.b) (ω LtImpl.c)) := (h LtImpl.a).trans (le_max_left _ _)

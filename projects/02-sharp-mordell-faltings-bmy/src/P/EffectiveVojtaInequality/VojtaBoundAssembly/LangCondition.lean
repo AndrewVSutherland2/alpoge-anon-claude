@@ -9,7 +9,7 @@ public import P.EffectiveFaltingsCosets.EffectiveSpecialisation.ExistsLogHeightM
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.V.EffectiveForm.LangImpl
+namespace Arithmetic.V.EffectiveForm.PairHeightBounds
 open AbcStatement NumberField Height MvPolynomial Module
 
 private theorem boundedDegree {σ : Type} {g g' : ℕ} {P : MvPolynomial σ ℤ} (hP : Bounded g P)
@@ -271,4 +271,4 @@ theorem langCondition : LangCondition_6 := by
     _ ≤ G' g * (finrank ℚ F + logHeight pyImpl) :=
       mul_le_mul_of_nonneg_right (by exact_mod_cast hconst) (by positivity)
 
-end Arithmetic.V.EffectiveForm.LangImpl
+end Arithmetic.V.EffectiveForm.PairHeightBounds

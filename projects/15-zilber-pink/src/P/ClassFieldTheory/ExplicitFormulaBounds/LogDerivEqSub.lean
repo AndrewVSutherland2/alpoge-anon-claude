@@ -7,7 +7,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtLePow
 import P.ClassFieldTheory.ExplicitFormulaBounds.SummableGtNorm
 import P.ClassFieldTheory.ExplicitFormulaBounds.HasSumGtAnalyticOrderNatAt
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace TendstoIioCondition
 
@@ -190,4 +190,4 @@ theorem logDerivEqSub_2 (F : ℂ → ℂ) (hF : Differentiable ℂ F) (hG : ExpC
 
 end TendstoIioCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

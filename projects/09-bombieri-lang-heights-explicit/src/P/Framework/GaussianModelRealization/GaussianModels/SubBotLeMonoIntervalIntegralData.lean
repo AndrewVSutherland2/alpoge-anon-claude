@@ -154,7 +154,7 @@ theorem relLeENNReal (ha : 0 < a) (hi : Integrable fun β => a * Real.exp (a * �
     ((h.relLeENNReal_11 ha hi B b hb).trans (ENNReal.ofReal_le_ofReal ?_))
   exact setIntegral_le_integral hi (.of_forall fun β => mul_nonneg (by positivity) (h.nonneg β))
 
-theorem bogomolovMiyaokaYauEqArithmetic {V : M.toSubmoduleSystem.Sub σ} (ha : 0 < a) (hV : ∀ β, S β (a * β) ≤ V) {v : ℝ} (hvImpl : 0 ≤ v)
+theorem integrable_and_rel_eq_integral {V : M.toSubmoduleSystem.Sub σ} (ha : 0 < a) (hV : ∀ β, S β (a * β) ≤ V) {v : ℝ} (hvImpl : 0 ≤ v)
     (hrel : M.rel V K = ENNReal.ofReal v)
     (span : ∀ ε > (0 : ℝ≥0∞), ∃ B : Finset ℝ, M.rel V ((B.sup fun β => S β (a * β)) ⊔ K) ≤ ε) :
     (Integrable fun β => a * Real.exp (a * β) * f β) ∧ v = ∫ β, a * Real.exp (a * β) * f β := by

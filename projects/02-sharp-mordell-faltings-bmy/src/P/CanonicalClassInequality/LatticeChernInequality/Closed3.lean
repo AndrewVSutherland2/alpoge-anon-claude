@@ -1,5 +1,5 @@
 import P.CanonicalClassInequality.LatticeChernInequality.MapIdMulLeft
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 
 noncomputable section
 
@@ -79,7 +79,7 @@ theorem closedInProof_16 : BaseLocalCondition := by
   obtain ⟨ν₁, U₁, h1, h2, h3⟩ := up β (inlIdentity_2 Ω y B (subMembership K S₀ S α) (subMembership K S₀ S α) / 2 - integralIdentity_2 ν U)
     ⟨ν, U, e1 ▸ hI, by simpa [e1] using hr, by simp [e1]⟩ γ
   obtain ⟨ν₂, U₂, k1Impl, k2Impl, k3⟩ := dualInProof_79 L Ω K t x ht hx B hB F y hy F Unit _ _ (addGtN (isAlgClosedIsLocalRing K S₀)) z 0 _ trivial e3Impl
-    (fun _ => hP) ⟨ν₁, U₁, h1.statement_eq_proof_type e5, by simpa only [e5.natDegreeNeEval.rangeInclusion hB] using h2, by
+    (fun _ => hP) ⟨ν₁, U₁, h1.congr e5, by simpa only [e5.natDegreeNeEval.rangeInclusion hB] using h2, by
       simpa only [e5.natDegreeNeEval.inlIdentity_2 hB e5.natDegreeNeEval] using h3⟩
   have k4 := hC' 0 ν₂ U₂ (by simpa using k1Impl) (by simpa using k2Impl)
   simp only [Finset.univ_unique, Finset.sum_singleton, add_zero, e2, Nat.cast_zero, zero_mul, zero_add] at k3 k4

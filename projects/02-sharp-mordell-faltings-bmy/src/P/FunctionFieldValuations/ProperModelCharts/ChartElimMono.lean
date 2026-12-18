@@ -7,7 +7,7 @@ open AlgebraicFunctionFields.V Polynomial IntermediateField TensorProduct Catego
 open scoped Classical
 
 variable {K L : Type} [Field K] [Field L] [Algebra K L] {m : ℕ} {Q : Fin m → valuationSubringInProof K L} {d : Derivation K L L} {k : ℕ}
-  {A : GenIndexLocRedData Q d k} (S : SpaceImpl A)
+  {A : GenIndexLocRedData Q d k} (S : ProperChartModel A)
 
 theorem specIdentity : spec S.X.ι ≫ S.X.X.fromSpecStalk (genericPoint S.X.X) ≫ S.π =
     spec (algebraMap K L) ≫ spec S.T.ι ≫ S.T.X.fromSpecStalk (genericPoint S.T.X) := by

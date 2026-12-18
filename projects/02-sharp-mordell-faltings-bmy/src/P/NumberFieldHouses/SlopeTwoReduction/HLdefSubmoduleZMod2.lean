@@ -124,7 +124,7 @@ theorem valuationIdentityLeLog (S : Finset (HeightOneSpectrum (𝓞 F))) {z : �
 
 theorem logLeMax_2 {z : 𝓞 F} (hz : z ≠ 0) :
     Real.log (Ideal.absNorm (Ideal.span {z})) ≤ finrank ℚ F * varLocalHeight z := by
-  obtain ⟨-, h1, -, -, h2⟩ := BinaryForms.DataImpl.finrankFinrankPos_5 F z z hz hz
+  obtain ⟨-, h1, -, -, h2⟩ := BinaryForms.HouseEstimates.finrankFinrankPos_5 F z z hz hz
   rw [Ideal.absNorm_span_singleton, Nat.cast_natAbs, Int.cast_abs, h2]
   exact mul_le_mul_of_nonneg_left h1 (Nat.cast_nonneg _)
 
@@ -197,7 +197,7 @@ theorem infinitePlaceLeFinrank_9 {z : 𝓞 F} (hz : z ≠ 0) :
   simp only [h1, mul_sub, Finset.sum_sub_distrib]
   have h2 : 0 ≤ ∑ w : InfinitePlace F, (w.mult : ℝ) * Real.log (w (z : F)) := by
     rw [← logEqInfinitePlace_3 hz]
-    obtain ⟨h0, -, -, -, h3⟩ := BinaryForms.DataImpl.finrankFinrankPos_5 F z z hz hz
+    obtain ⟨h0, -, -, -, h3⟩ := BinaryForms.HouseEstimates.finrankFinrankPos_5 F z z hz hz
     rw [h3]
     exact mul_nonneg (Nat.cast_nonneg _) h0
   linarith [infinitePlaceLeFinrank_5 z]

@@ -41,7 +41,7 @@ theorem selInlEq (X : M.Sub (ι ⊕ κ)) (A : M.Sub ι) (hX : ∀ x ∈ X.1, x �
 
 theorem directSumSubmodules (A : M.Sub ι) (B : M.Sub κ) : l (A.directSum B) = l A + l B := by
   have hkerImpl : ∀ x : ι ⊕ κ → M.W, x ∈ (SubmoduleSystem.Sub.comap (selImpl R Sum.inr) (⊥ : M.Sub κ)).1 ↔ x ∘ Sum.inr = 0 :=
-    fun x => SubmoduleSystem.Sub.comapSubmoduleIff_2
+    fun x => SubmoduleSystem.Sub.comapIff_2
   rw [h.matrixSub_14 (selImpl R Sum.inr) (A.directSum B)]
   congr 1
   · refine h.selInlEq _ A (fun x hx _ => (hkerImpl x).1 hx.2) fun y => ⟨fun hy => ?_, ?_⟩

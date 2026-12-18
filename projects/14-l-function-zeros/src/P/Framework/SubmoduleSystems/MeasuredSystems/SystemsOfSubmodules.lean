@@ -28,7 +28,7 @@ variable {R : Type} [CommRing R] (M : SubmoduleSystem.{u} R)
 theorem coneInProof_10 (ι : Type) [Fintype ι] : ⊤ ∈ M.D ι := by
   have h := M.comap_mem (0 : Matrix ι ι R) (M.bot_mem ι)
   rwa [arithmeticActionEqZero_2, Submodule.comap_zero] at h
-theorem directSumSubmodulesMembership_2 {ι κ : Type} [Fintype ι] [Fintype κ] {A B} (hA : A ∈ M.D ι) (hB : B ∈ M.D κ) :
+theorem directSumMembership_2 {ι κ : Type} [Fintype ι] [Fintype κ] {A B} (hA : A ∈ M.D ι) (hB : B ∈ M.D κ) :
     directSum A B ∈ M.D (ι ⊕ κ) := by
   have h₁ := M.comap_mem (selImpl R (Sum.inl : ι → ι ⊕ κ)) hA
   have h₂ := M.comap_mem (selImpl R (Sum.inr : κ → ι ⊕ κ)) hB
@@ -52,7 +52,7 @@ def Sub.map (t : Matrix κ ι R) (A : M.Sub ι) : M.Sub κ := ⟨A.1.map (arithm
 def Sub.comap (t : Matrix κ ι R) (B : M.Sub κ) : M.Sub ι :=
   ⟨B.1.comap (arithmeticAction M.W t), M.comap_mem t B.2⟩
 def Sub.directSum (A : M.Sub ι) (B : M.Sub κ) : M.Sub (ι ⊕ κ) :=
-  ⟨ArithmeticProofFramework.directSum A.1 B.1, M.directSumSubmodulesMembership_2 A.2 B.2⟩
+  ⟨ArithmeticProofFramework.directSum A.1 B.1, M.directSumMembership_2 A.2 B.2⟩
 theorem comapMembership {J : Type} [Fintype J] (A : J → M.Sub ι) :
     (⨅ j, (A j).1.comap (LinearMap.funLeft R M.W fun i => (i, j))) ∈ M.D (ι × J) :=
   M.limInfMem fun j => by

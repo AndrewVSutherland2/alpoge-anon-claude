@@ -15,10 +15,10 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.MulSelfLtMulSelfPropDecidableTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
   ArithmeticProofFramework.ResidueGeometry.AbsSubLeExpectEqSumDivCardTheory
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
   (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
 
 theorem expLePow {m Q : ℕ} [NeZero Q] {a : MeasurableBddAboveCarrier L} (hc : 1 ≤ c) (ha : lamInProof w sc c B m a) (hq : IntegralIdentityLogCondition w sc m Q) (P : Nat.Primes)
@@ -90,7 +90,7 @@ theorem matrixHsupp {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc
     unfold rangeIoi_6
     refine Finset.sum_congr rfl fun τ _ => ?_
     rw [hn]
-    exact coneEqRangeIoi w.fueterPolyaConjectureStatement P (hIsSaturatedIdentity τ).1 (hsupp τ) (sc.existsComputableEffectiveCase P hP).1
+    exact coneEqRangeIoi w.window_spec P (hIsSaturatedIdentity τ).1 (hsupp τ) (sc.existsComputableEffectiveCase P hP).1
   have hT := sc.tEqLeSelfPowLe
   have hIndepGt := sc.maxBound
   have he := sc.valuePos
@@ -122,7 +122,7 @@ theorem matrixHsupp {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc
     have hε : (Fintype.card w.D : ℝ) * (((P : ℕ) ^ (UltrafilterTendstoAtTopRepData.depth sc m).n : ℕ) : ℝ) / q ≤ sc.τ / 4 := by
       rw [hn]; exact hsh.1
     obtain ⟨Θ, _, _, E, polynomialNode, dec, hinj, hGt_9, idealSpan_49, hFinrankBoundIdentity⟩ := EquivFunApplyEquivFunSymmApplyTheory.expIdentityLeCard_10 w hSp hX hm'
-    have h1 := hQ E (ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory.scCondition w idealSpan_49 (hε.trans (by linarith)))
+    have h1 := hQ E (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory.scCondition w idealSpan_49 (hε.trans (by linarith)))
     refine ⟨E, h1, ?_⟩
     classical
     have hResEqMatrixIdentity := SumMapToListSysTheory.matrixEqCone_11 w P (sc.ω.naturalInProof P hP) hA hGt_9
@@ -253,7 +253,7 @@ theorem matrixHsupp {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc
   have hdT : (Fintype.card w.D : ℝ) ≤ sc.T := le_trans w.cardLeAlgebraMap hcTImpl
   have hd0Impl : (0 : ℝ) ≤ Fintype.card w.D := Nat.cast_nonneg _
   have hc0 : (0 : ℝ) ≤ w.algebraMapInProof := le_trans hd0Impl w.cardLeAlgebraMap
-  have hSmoothHypersurfacesEqIdx := ZeroFreeHalfPlane.Field.QuantitativeImpl.HcsSetIntegralNonnegTheory.addLtOne (S := sc.G + 10 * sc.T / sc.e + 2)
+  have hSmoothHypersurfacesEqIdx := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HcsSetIntegralNonnegTheory.addLtOne (S := sc.G + 10 * sc.T / sc.e + 2)
     (K := sc.e ^ 2 / (8 * (sc.G + 10 * sc.T / sc.e + 2))) (N := √sc.T) hT hIndepGt he he1 sc.hPowBound hMapInjectiveDistinct hPowBound_92
     (Real.sqrt_nonneg _) (by linarith only [hHcone, hT]) hc0 hcTImpl hd0Impl hdT rfl rfl
   have hS1 : sc.G + 2 * sc.e ≤ sc.G + 10 * sc.T / sc.e + 2 := by linarith only [hMapInjectiveDistinct, hE1Bound]
@@ -311,7 +311,7 @@ theorem matrixLePow_22 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} 
   obtain ⟨E, hE, hEV⟩ := PropDecidableAddRightTheory.zModGt_54 w hSp (n := (UltrafilterTendstoAtTopRepData.depth sc m).n) hX
     (by rw [hn]; exact hsh.2)
   have hPeriodicIdentity : w.ScCondition P (UltrafilterTendstoAtTopRepData.depth sc m).n (UltrafilterTendstoAtTopRepData.depth sc m).τ E (fun _ => w.submoduleInProof_5 1 X) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory.scCondition w hE (by
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory.scCondition w hE (by
       show _ ≤ sc.τ
       rw [hn]
       linarith [hsh.1, sc.valuePos_2])

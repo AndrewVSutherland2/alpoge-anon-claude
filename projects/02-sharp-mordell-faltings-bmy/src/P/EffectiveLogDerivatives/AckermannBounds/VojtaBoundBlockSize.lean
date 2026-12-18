@@ -2,7 +2,7 @@ import P.EffectiveVojtaInequality.FunctionFieldDerivations.GateEtale
 import P.AbcPolynomialMethod.TowerConstants.Below
 
 namespace Arithmetic.V.EffectiveForm
-open Arithmetic.E Arithmetic.E.LamIdentityAbcStatementCondition AbcStatement
+open Arithmetic.E Arithmetic.E.ConstantTowerBounds AbcStatement
 
 theorem ackBound_8 (m n b : ℕ) : (ack m)^[n] b ≤ ack (m + 1) (n + b) := by
   induction n with
@@ -93,7 +93,7 @@ theorem vojtaBoundLeAck (g : ℕ) : vojtaBound constantZero blockSize g ≤ ack 
   exact (jumpLeAck baseBoundLeAck 7 g).trans (ackBound_8 11 5 g)
 
 theorem vojtaBoundBlockSize_2 (base : ValuationConditionBaseBoundCondition) (next : LiftCardConditionCondition) (size : CardConditionCondition_4) (gate : CardConditionCondition_3) (step : ModelConditionCondition_6)
-    (algebraicIndependentGtIdeal : ModelConditionCondition_8) (szpiroCount : ModelConditionCondition_4) {B blockSizeImpl : ℕ → ℕ} (maxInProof_9 : CardCondition_5 B) (pass : BlockSizeCardCondition blockSizeImpl) :
+    (algebraicIndependentGtIdeal : ModelConditionCondition_8) (argumentInProof_161 : ModelConditionCondition_4) {B blockSizeImpl : ℕ → ℕ} (maxInProof_9 : CardCondition_5 B) (pass : BlockSizeCardCondition blockSizeImpl) :
     ChainLiftValidData (vojtaBound B blockSizeImpl) ArithmeticAllDegreesFormCondition_8 := by
   obtain ⟨h₀, hc⟩ := base B blockSizeImpl maxInProof_9 pass
   unfold vojtaBound
@@ -103,7 +103,7 @@ theorem vojtaBoundBlockSize_2 (base : ValuationConditionBaseBoundCondition) (nex
   have hs : MvPolynomialCardCondition_22 (jump^[4] G) :=
     step _ _ (mid 3 1) (fun _ h => size _ _ ⟨h₀, h⟩) fun _ h => gate _ _ ⟨h₀, h⟩ hc
   have hn : NumberFieldCardCondition_2 (jump^[4] G) := next _ _ (ClosedConditionDimCondition.lift (i := 0) ⟨h₀, h₀.jumpLeRoot 1 3⟩)
-  exact fun _ hG => szpiroCount _ _ ⟨h₀.valuationConditionEffectiveForm 6, fun b => ((mid 6 1).2 b).trans (hG b)⟩
+  exact fun _ hG => argumentInProof_161 _ _ ⟨h₀.valuationConditionEffectiveForm 6, fun b => ((mid 6 1).2 b).trans (hG b)⟩
     (fun _ h => size _ _ ⟨h₀, fun b => (h₀.jumpLeRoot 3 3 b).trans (h b)⟩)
     fun _ h => algebraicIndependentGtIdeal _ _ ⟨h₀.valuationConditionEffectiveForm 4, fun b => ((mid 4 2).2 b).trans (h b)⟩ hn hs
 

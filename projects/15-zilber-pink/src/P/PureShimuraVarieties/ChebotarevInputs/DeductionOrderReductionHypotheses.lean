@@ -5,8 +5,8 @@ namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
 open ArithmeticProofFramework.ZerosVariant
 
-namespace DeductionImpl.mvPolynomialMatrix
+namespace ClassFieldTheory.mvPolynomialMatrix
 
-theorem deductionOrderReductionHypotheses : DeductionImpl.OrderReductionHypotheses := DeductionImpl.orderReductionHypotheses_4 ZeroFreeHalfPlane.all_regularizedZeta_zeroFree_rightOfHalf
+theorem deductionOrderReductionHypotheses : ClassFieldTheory.OrderReductionHypotheses := ClassFieldTheory.orderReductionHypotheses_4 ZeroFreeHalfPlane.all_regularizedZeta_zeroFree_rightOfHalf
 
-end DeductionImpl.mvPolynomialMatrix
+end ClassFieldTheory.mvPolynomialMatrix

@@ -4,7 +4,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.CoeffEqOne
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -93,4 +93,4 @@ theorem mvPolynomialLeExp (hFE : NumberFieldDifferentiableCondition_2) (hO : Num
 
 end InfinitePlaceIsDedekindDomainTheory
 
-end DeductionImpl
+end ClassFieldTheory

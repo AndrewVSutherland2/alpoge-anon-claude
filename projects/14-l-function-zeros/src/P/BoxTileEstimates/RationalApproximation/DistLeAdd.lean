@@ -14,9 +14,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2.HoInvEqOneDivTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2.HoInvEqOneDivTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {Q q : σ → ℕ} [∀ α, NeZero (Q α)]
   [∀ α, NeZero (q α)]
@@ -238,4 +238,4 @@ theorem distLeAdd_40 (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' 
   have hCardEqAddMem : 17 / sc.G = 17 * (1 / sc.G) := by ring
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2.HoInvEqOneDivTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2.HoInvEqOneDivTheory

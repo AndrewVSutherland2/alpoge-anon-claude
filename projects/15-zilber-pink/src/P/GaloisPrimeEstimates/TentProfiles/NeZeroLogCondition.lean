@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 def NeZeroLogCondition_2 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : Prop :=
@@ -27,4 +27,4 @@ def NeZeroLogCondition_2 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] :
             ((k : ℝ) * t)
             (Real.sqrt (2 * (Fintype.card w.D : ℝ) * Real.log ((Y * N' : ℕ) : ℝ) + 2))
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

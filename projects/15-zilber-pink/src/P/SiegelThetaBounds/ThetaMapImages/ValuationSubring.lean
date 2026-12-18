@@ -84,7 +84,7 @@ theorem addPos (t : Fin G.n → G.K) : ∃ c : ℕ, ∀ a, DepCondition Ψ N e a
   obtain ⟨y', yz, hOrd_3, hOrd_4, hLogBound_4, -, hTow_2, hTow, hallImpl⟩ := imLmEqReLm E c₀ false w (f (G.ξ none)) (fun _ => w ^ S / ∏ c ∈ T, f (G.ξ (some c)))
     (fun _ c => f (G.ξ (some c))) (fun _ => 0) (fun T => if T ∈ C.𝒯 3 then (∏ c ∈ T, f (G.ξ (some c))) / w else 0)
     (Sum.elim (fun ψ => f ψ.1) fun i => f (t i) / w ^ a (t i))
-  have hat : RelativeInequalityAt (elimCond E c₀ false) ζ (fun _ => y) fun i => y' i := ⟨by simp only [hOrd_3, hSubmoduleMatrixEqPos]; rfl, fun j => ⟨hy, n0, fun c => by
+  have hat : EncodesThetaRatios (elimCond E c₀ false) ζ (fun _ => y) fun i => y' i := ⟨by simp only [hOrd_3, hSubmoduleMatrixEqPos]; rfl, fun j => ⟨hy, n0, fun c => by
     simp only [hLogBound_4, hSubmoduleMatrixEqPos]; rfl⟩⟩
   obtain ⟨σ, spanUniv_3⟩ : ∃ σ : G.K → Fin m, ∀ ψ ∈ insert 0 Ψ, y' (σ ψ) = f ψ :=
     ⟨fun ψ => if h : _ then E (.inr (.inr (.inr (.inr (.inr (.inl ⟨ψ, h⟩)))))) else E (.inl true), fun ψ h => by simp only [dif_pos h, hTow]; rfl⟩
@@ -167,8 +167,8 @@ theorem valuationLtPow (tow : ∀ a, ∃ t : Fin G.n → G.K, DepCondition Ψ N 
   have pr := SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.const (C.r 3 + 1)
   obtain ⟨c, hc⟩ := (((((SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.const m).mul ((pr.mul (pAImpl.add (.const 1))).mul (.const g))).add (pd.mul pAImpl)).add
     (pr.mul pAImpl)).add (subringInProof_22 (pAImpl.pow Ψ.card) ((pd.mul pAImpl).mul (.const g)))).add ((pAImpl.pow Ψ.card).add (.const (c₁ + (M * G.M + 1))))
-  refine ⟨c + c₁, fun y k _ η P s pt hinImpl hValuePos_3 hs BinaryPolynomialImpl n0 hp h0 hQ => ?_⟩
-  replace hc := (hc P BinaryPolynomialImpl).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right c c₁))
+  refine ⟨c + c₁, fun y k _ η P s pt hinImpl hValuePos_3 hs argumentInProof_136 n0 hp h0 hQ => ?_⟩
+  replace hc := (hc P argumentInProof_136).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right c c₁))
   beta_reduce at hc
   generalize P ^ (c + c₁) = B at hc ⊢
   have coreInProof_2 : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 M0.ne'
@@ -202,10 +202,10 @@ theorem valuationLtPow (tow : ∀ a, ∃ t : Fin G.n → G.K, DepCondition Ψ N 
     linarith [mul_nonneg d1 M.cast_nonneg]
   obtain ⟨f, hf⟩ : ∃ f : Ψ → k₁, ∀ ψ, (f ψ : ℂ) = val pt ψ := ⟨fun ψ => ⟨_, (hb ψ (.inl (Finset.mem_insert_of_mem ψ.2))).1⟩, fun _ => rfl⟩
   have pairIdentity : ∀ ψ, f ψ ≠ 0 := fun ψ e => h0 ψ ψ.2 ((hf ψ).symm.trans (congrArg Subtype.val e))
-  have b1Impl := mulMemOfReal (n := Ψ.card) (d := d * g) hValuePos_3 BinaryPolynomialImpl (A := gAImpl _ _ P) rfl
+  have b1Impl := mulMemOfReal (n := Ψ.card) (d := d * g) hValuePos_3 argumentInProof_136 (A := gAImpl _ _ P) rfl
   have A0Impl : 0 < gAImpl Ψ.card (d * g) P := Nat.succ_pos _
   generalize gAImpl Ψ.card (d * g) P = A at hc b1Impl A0Impl
-  have b2Impl := mulMemOfReal (n := A ^ Ψ.card) (d := d * A * g) hValuePos_3 BinaryPolynomialImpl (A := gAImpl _ _ P) rfl
+  have b2Impl := mulMemOfReal (n := A ^ Ψ.card) (d := d * A * g) hValuePos_3 argumentInProof_136 (A := gAImpl _ _ P) rfl
   have A1 : 0 < gAImpl (A ^ Ψ.card) (d * A * g) P := Nat.succ_pos _
   generalize gAImpl (A ^ Ψ.card) (d * A * g) P = A' at hc b2Impl A1
   let ex : (Ψ → Fin A) → G.K → ℕ := fun a ψ => if h : ψ ∈ Ψ then a ⟨ψ, h⟩ else 0
@@ -266,10 +266,10 @@ theorem _root_.MixedShimura.R.spanBound_4 (mvPolynomialMemP : CardAlgebraicIndep
     (Function.Embedding.nonempty_of_card_le ((hm ⟨i, rfl⟩).trans_eq (Fintype.card_fin m).symm)).some (tow _)
   obtain ⟨c, hc⟩ := Finite.bddAbove_range cc
   obtain ⟨d, hd⟩ := (SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.const (C.r 3 + 1)).mul (((SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.const (C.r 3 + 1)).mul .idImpl).pow c)
-  refine ⟨m, d + c, fun y y' k _ ξ P pxImpl _ BinaryPolynomialImpl => ?_⟩
+  refine ⟨m, d + c, fun y y' k _ ξ P pxImpl _ argumentInProof_136 => ?_⟩
   have hinImpl := pxImpl.1
   have hs := fun c₀ c => factorialInProof_85 hh pxImpl c₀ c (.refl ℂ)
-  replace hd := (hd P BinaryPolynomialImpl).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right d c))
+  replace hd := (hd P argumentInProof_136).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right d c))
   beta_reduce at hd
   rw [← Nat.cast_pow]
   generalize P ^ (d + c) = B at hd ⊢
@@ -289,7 +289,7 @@ theorem _root_.MixedShimura.R.spanBound_4 (mvPolynomialMemP : CardAlgebraicIndep
       (map_ne_zero G.j).2 fun q => Finset.prod_ne_zero_iff.1 t.2 c d ((a3 (some c)).symm.trans (by rw [q, valueEqZero_2]))⟩
     have l := hc ⟨⟨(c₀, G), a1, o⟩, rfl⟩
     have l' := Nat.pow_le_pow_right (show 0 < (C.r 3 + 1) * P by omega) l
-    exact (hcc ⟨(c₀, G), a1, o⟩ y k η _ _ pt hinImpl hValuePos_3 (hs c₀) (BinaryPolynomialImpl.trans PP) n0 a3
+    exact (hcc ⟨(c₀, G), a1, o⟩ y k η _ _ pt hinImpl hValuePos_3 (hs c₀) (argumentInProof_136.trans PP) n0 a3
       (nz G pt (by rwa [funext a3])) fun p b => b.2).mono (fun _ h => h.mono hValuePos_3 (by omega) (by omega)) l'
       (add_le_add le_rfl (Nat.cast_le.2 l'))
   · have a : ((C.r 3 * ((C.r 3 + 1) * P) ^ c : ℕ) : ℝ) ≤ B := Nat.cast_le.2 (by omega)

@@ -333,7 +333,7 @@ theorem subMemSubEqZeroEq {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J �
   simpa using e.symm
 
 theorem submodulePderivGt : DiagonalFMembershipSubalgebra := by
-  rintro n L l _ ⟨J, hJImpl⟩ a π V T' g g' c submoduleInProof_36 pj sumLeMul pderivGt gg le hT zilberPinkConjectureEqToL
+  rintro n L l _ ⟨J, hJImpl⟩ a π V T' g g' c submoduleInProof_36 pj sumLeMul pderivGt gg le hT argumentInProof_167
   have p0 := tendstoGtAtTop (l := l)
   have addBound : ‖(l : ℚ_[l])‖ ^ 3 < 1 := pow_lt_one₀ p0.le residueIffSub (by norm_num)
   obtain ⟨Q, hMulLeQ, eQImpl, mQ⟩ := qMemS submoduleInProof_36
@@ -357,7 +357,7 @@ theorem submodulePderivGt : DiagonalFMembershipSubalgebra := by
     show _ *ᵥ x = 0 ↔ _ *ᵥ x = 0
     rw [subMemSubEqZeroEq hJImpl pj sumLeMul m]
   obtain ⟨a', ma', ea'⟩ := (Submodule.eq_of_le_of_finrank_le (S₁ := T'.map (1 - ad L ℚ_[l] a * Q).mulVecLin) (S₂ := V ⊓ kroneckerMapEqTrace L a)
-    (by rintro _ ⟨x, m, rfl⟩; rw [mulVecLin_apply, ePImpl]; exact endInProof_4 x (le m)) (zilberPinkConjectureEqToL.trans_eq (finrankIdentity_12 fun x m e => by
+    (by rintro _ ⟨x, m, rfl⟩; rw [mulVecLin_apply, ePImpl]; exact endInProof_4 x (le m)) (argumentInProof_167.trans_eq (finrankIdentity_12 fun x m e => by
       rw [ePImpl, sub_eq_zero] at e
       exact xEqZero_37 ((congrArg norm e).trans_le (evalMemMul x m)) addBound).symm)).ge (algebraMapIdentity_6.le ⟨aevalIdentityMembership_5 pj a, valueEqZero_5 _⟩)
   rw [mulVecLin_apply, ePImpl] at ea'
@@ -372,7 +372,7 @@ theorem submodulePderivGt : DiagonalFMembershipSubalgebra := by
     (by rw [one_pow, one_mul, ← ea', sub_sub_cancel]; exact (evalMemMul a' ma').trans (mul_le_of_le_one_right (by positivity) n2Impl))
   rw [algebraMapIdentity_6] at ev
   exact ⟨v, hvImpl, (Submodule.eq_of_le_of_finrank_le ((le_inf le (hT a' ma').2).trans ev.ge)
-    ((Submodule.finrank_map_le _ _).trans zilberPinkConjectureEqToL)).symm⟩
+    ((Submodule.finrank_map_le _ _).trans argumentInProof_167)).symm⟩
 
 theorem adjugateMatrixIffNorm {g : FlipCondition n ℚ_[l]} : adjugateMatrix L g ↔ MvPolynomialIsHomogeneousCondition L g ∧ ‖g‖ ≤ 1 ∧ ∃ g', g * g' = 1 ∧ ‖g'‖ ≤ 1 :=
   ⟨fun h => ⟨h.1.2, (normIff zero_le_one).1 h.2.1, _, mul_nonsing_inv g ((isUnit_iff_isUnit_det g).1 h.1.1), (normIff zero_le_one).1 h.2.2⟩,

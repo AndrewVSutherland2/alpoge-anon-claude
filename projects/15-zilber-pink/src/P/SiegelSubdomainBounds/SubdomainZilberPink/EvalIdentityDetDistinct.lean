@@ -22,7 +22,7 @@ theorem sqrtBound (l : MatrixZModCondition g M 𝒯) : ∃ C₁ C₂ C₃ δ : �
     1 ≤ C₁ * (‖spanBound M τ‖ ^ 4 * (τ.map im).det) ∧ ∃ t : ℝ, 0 ≤ t ∧ ‖spanBound M τ‖ ^ 4 * (τ.map im).det ≤ C₃ * (1 + t) ^ g ∧
       ∀ T ∈ 𝒯, ‖aevalIdentity_3 M T τ‖ ≤ C₂ * Real.exp (-(δ * t)) * ‖spanBound M τ‖ ^ 4 ^ g := by
   obtain ⟨M0, -, c₁, c, η, hc, cc, -, red, -, bs⟩ := id l
-  obtain ⟨B, constantZeroImpl, hB⟩ := detNonneg (g := g) SiegelModularVarieties.mvPolynomialInProof_101 hc
+  obtain ⟨B, argumentInProof_141, hB⟩ := detNonneg (g := g) SiegelModularVarieties.mvPolynomialInProof_101 hc
   obtain ⟨D, δ, δ0, hD⟩ := bs.decay
   refine ⟨B / δ ^ 4, |D| / δ ^ 4 ^ g, |D| ^ 4 * B, δ, by positivity, by positivity, by positivity, δ0, fun τ t => ?_⟩
   obtain ⟨γ, r⟩ := red τ t
@@ -109,10 +109,10 @@ theorem arithmeticActionEqCastGt_2 (l : MatrixZModCondition g M 𝒯) (h3 : 3 �
       pow_right_comm, evalIdentity.neg_one_pow, one_pow, one_mul, mul_comm]
 omit polynomialMvPolynomial m
 
-theorem lamLeExp (lv : F.CanonicalHeightsImpl) {Λ} (h : submoduleRatFunc τ M Λ) : Λ ≤ D.subMembership 1 := fun γ u =>
+theorem lamLeExp (lv : F.MemCongruenceSubgroupIff) {Λ} (h : submoduleRatFunc τ M Λ) : Λ ≤ D.subMembership 1 := fun γ u =>
   ((h.1 γ).1 u).elim fun _ v => mvPolynomialInProof_2.subMembershipMembership lv (mvPolynomialInProof_2.subgroupEquiv_2 lv v.2.1)
 
-theorem isAlgebraicInProof_9 (lv : F.CanonicalHeightsImpl) : IsFormCardIdentityCondition := by
+theorem isAlgebraicInProof_9 (lv : F.MemCongruenceSubgroupIff) : IsFormCardIdentityCondition := by
   rintro sumMemMap D g _ c τ M 𝒯 Λ p b 𝒥 natDegreeEqQ l h3 la - b0Impl evalIdentity submoduleInProof_8 polynomialMvPolynomial ω _ ⟨𝒢, hG, rfl⟩
   have m := fun y u => (natDegreeEqQ y u).1.1
   obtain ⟨C, C0, hC⟩ := detDistinct_4 polynomialMvPolynomial m
@@ -147,7 +147,7 @@ theorem isAlgebraicInProof_9 (lv : F.CanonicalHeightsImpl) : IsFormCardIdentityC
   obtain ⟨T, hT, n⟩ := bs.aevalIdentity_3 _ (m y u)
   exact (mul_eq_zero.1 ((map_mul _ _ _).symm.trans ((f2 P hP T hT).ge ⟨u, e T hT⟩).2)).resolve_left (by simpa only [map_prod, eval_X] using n)
 
-theorem evalIdentityDetDistinct (lv : F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (pts : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (vEqZero : SymplecticEmbeddingZilberPink.MatrixIsHomogeneousCondition) : VanishingIdealCondition := by
+theorem evalIdentityDetDistinct (lv : F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (pts : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (vEqZero : SymplecticEmbeddingZilberPink.MatrixIsHomogeneousCondition) : VanishingIdealCondition := by
   intro sumMemMap D g _ c τ M 𝒯 Λ p b 𝒥 natDegreeEqQ l h3 la p0 b0Impl evalIdentity submoduleInProof_8 polynomialMvPolynomial k f₀ hf
   have m := fun y u => (natDegreeEqQ y u).1.1
   obtain ⟨C, C0, hC⟩ := detDistinct_4 polynomialMvPolynomial m

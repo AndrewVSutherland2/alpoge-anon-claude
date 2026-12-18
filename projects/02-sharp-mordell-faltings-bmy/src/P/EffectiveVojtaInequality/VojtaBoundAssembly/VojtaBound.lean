@@ -42,7 +42,7 @@ attribute [instance] MvPolynomialSmallAevalIsLeftData.fintype
 def MvPolynomialSmallAevalIsLeftData.CardNatAbsCondition {σ : Type} (S : MvPolynomialSmallAevalIsLeftData σ) (g : ℕ) : Prop :=
   Fintype.card S.γ ≤ g ∧ (∀ j, Bounded g (S.H j)) ∧ ∀ i, Bounded g (S.R i)
 
-def MvPolynomialSmallAevalIsLeftData.RelativeInequalityAt {σ F : Type} [Fintype σ] [Field F] (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F) (t : σ → F) : Prop :=
+def MvPolynomialSmallAevalIsLeftData.IsEtalePoint {σ F : Type} [Fintype σ] [Field F] (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F) (t : σ → F) : Prop :=
   AevalPderivCondition S.U S.H c ∧ AevalPderivCondition S.T (fun i => (aeval (Sum.elim (fun j => C (c j)) X) (S.R i) : MvPolynomial σ F)) t
 
 def MvPolynomialSmallAevalIsLeftData.vEqAlgebraicIndependent {σ F : Type} (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F) (t : σ → F) : S.U ⊕ S.T → F :=
@@ -57,16 +57,16 @@ def MvPolynomialCardCondition_22 (G : ℕ → ℕ) : Prop :=
   ∀ (g : ℕ) (σ ν : Type) [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν] (ρ : ν → MvPolynomial (σ ⊕ ν) ℤ)
     (S : MvPolynomialSmallAevalIsLeftData σ), Fintype.card (σ ⊕ ν) ≤ g → (∀ i, Bounded g (ρ i)) → S.CardNatAbsCondition g →
     ∀ (F : Type) [Field F] [NumberField F] (g' : ℕ) (r : ℝ), g + finrank ℚ F ≤ g' → 1 ≤ g' * r →
-      ∀ (x : σ ⊕ ν → F) (v : σ → σ ⊕ ν → F) (c : S.γ → F), TangentImpl ρ x v → S.RelativeInequalityAt c (x ∘ .inl) → LogDiscrCondition g x v →
+      ∀ (x : σ ⊕ ν → F) (v : σ → σ ⊕ ν → F) (c : S.γ → F), TangentImpl ρ x v → S.IsEtalePoint c (x ∘ .inl) → LogDiscrCondition g x v →
         G g' * (1 + Real.log |(discr F : ℝ)|) ≤ ∑ l, ht (x l) → (∀ j, G g' * ht (c j) ≤ ∑ l, ht (x l)) →
         Exceptional (G g) (x ∘ .inl) ∨ Exceptional (G g) (S.vEqAlgebraicIndependent c (x ∘ .inl)) ∨
           MvPolynomialAevalCondition_2 (G g) (r * ∑ l, ht (x l)) fun i : S.T => x (.inl i)
 
 def NumberFieldCardCondition_2 (G : ℕ → ℕ) : Prop := ∀ (g : ℕ) (σ F : Type) [Fintype σ] [Field F] [NumberField F] (S : MvPolynomialSmallAevalIsLeftData σ)
-  (c : S.γ → F) (t : σ → F), Fintype.card σ ≤ g → S.CardNatAbsCondition g → S.RelativeInequalityAt c t →
-  (Exceptional g (S.vEqAlgebraicIndependent c t) → ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.RelativeInequalityAt c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
+  (c : S.γ → F) (t : σ → F), Fintype.card σ ≤ g → S.CardNatAbsCondition g → S.IsEtalePoint c t →
+  (Exceptional g (S.vEqAlgebraicIndependent c t) → ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.IsEtalePoint c' t ∧ (∀ j', ∃ j, c' j' = c j) ∧
     (S'.T.card < S.T.card ∨ S'.T = S.T ∧ S'.U.card < S.U.card)) ∧
-  ∀ r : ℝ, (MvPolynomialAevalCondition_2 g r fun i : S.T => t i) → ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.RelativeInequalityAt c' t ∧
+  ∀ r : ℝ, (MvPolynomialAevalCondition_2 g r fun i : S.T => t i) → ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G g) ∧ S'.IsEtalePoint c' t ∧
     (∀ j', (∃ j, c' j' = c j) ∨ ht (c' j') ≤ r) ∧ S'.T.card < S.T.card
 
 def MvPolynomialCardCondition_25 (G : ℕ → ℕ) : Prop :=
@@ -106,7 +106,7 @@ def ModelConditionCondition_8 : Prop := ∀ G G', ClosedConditionDimCondition 2 
 def ModelConditionCondition_4 : Prop := ∀ G G', ClosedConditionDimCondition 1 G G' → ChainLiftValidData G SizeCalculus.ModelCondition → ChainLiftValidData G MvPolynomialCardCondition_25 → ArithmeticAllDegreesFormCondition_8 G'
 
 theorem vojtaBoundBlockSize (bGt : ValuationConditionJumpCondition) (base : ValuationConditionBaseBoundCondition) (next : LiftCardConditionCondition) (size : CardConditionCondition_4) (gate : CardConditionCondition_3)
-    (step : ModelConditionCondition_6) (algebraicIndependentGtIdeal : ModelConditionCondition_8) (szpiroCount : ModelConditionCondition_4) {B blockSizeImpl : ℕ → ℕ}
+    (step : ModelConditionCondition_6) (algebraicIndependentGtIdeal : ModelConditionCondition_8) (argumentInProof_161 : ModelConditionCondition_4) {B blockSizeImpl : ℕ → ℕ}
     (maxInProof_9 : CardCondition_5 B) (pass : BlockSizeCardCondition blockSizeImpl) : ArithmeticAllDegreesFormCondition_8 (vojtaBound B blockSizeImpl) := by
   obtain ⟨h₀, hc⟩ := base B blockSizeImpl maxInProof_9 pass
   unfold vojtaBound
@@ -121,7 +121,7 @@ theorem vojtaBoundBlockSize (bGt : ValuationConditionJumpCondition) (base : Valu
   have hs : MvPolynomialCardCondition_22 (jump^[4] G) :=
     step _ _ (mid 3 1) (fun _ h => size _ _ ⟨h₀, h⟩) fun _ h => gate _ _ ⟨h₀, h⟩ hc
   have hn : NumberFieldCardCondition_2 (jump^[4] G) := next _ _ ((bGt _ h₀).2.2.2.2.2.2.2.2.2.2 0 _ (up 1 3)).1
-  exact szpiroCount _ _ (mid 6 1) (fun _ h => size _ _ ⟨h₀, fun b => ((up 3 3).2 b).trans (h b)⟩)
+  exact argumentInProof_161 _ _ (mid 6 1) (fun _ h => size _ _ ⟨h₀, fun b => ((up 3 3).2 b).trans (h b)⟩)
     fun _ h => algebraicIndependentGtIdeal _ _ ⟨good 4, fun b => ((mid 4 2).2 b).trans (h b)⟩ hn hs
 
 def BlockSizeComputableCondition_3 : Prop := ComputableJumpCondition → ∀ B blockSizeImpl : ℕ → ℕ, Computable B → Computable blockSizeImpl →

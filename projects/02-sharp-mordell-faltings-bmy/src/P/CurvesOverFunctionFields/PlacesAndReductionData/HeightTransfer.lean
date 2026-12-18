@@ -206,21 +206,21 @@ def FrameOffDiagCondition_2 : Prop := ValuationCondition_24 fun L Ω F _ _ _ _ _
 def ValuationConditionCondition_37 : Prop := CardInjectiveSupportMonomialPrimes → ValuationConditionValuationCondition_2 → ValuationConditionValuationCondition_3 → ValuationConditionTranscendental → DepSubalgebraEndDegreeDepData → ValuationConditionCondition_8 → ValuationCondition_31 →
   ValuationOffDiagCondition → ValuationAlgebraMapCondition_7 → PlaceAlgebraMapCondition_3 → OffDiagCondition_3 → FrameOffDiagCondition_2
 
-def HeightTransferImpl : Prop := ValuationCondition_29 fun L Ω F _ _ _ _ _ b S V =>
+def VanishingTransfer : Prop := ValuationCondition_29 fun L Ω F _ _ _ _ _ b S V =>
   ∀ (X : Frame Ω F) B f, V.RootParFinrankBoundJacData b X B f → ∀ π ∈ B.offDiag, ∀ β,
   (∀ β', V.ArithmeticOrderCarrier Ω f β β' → (V.AevalNormCondition β (metricStrictBound X.x π.1 π.2)⁻¹ → V.AevalNormCondition β' (metricStrictBound X.x π.1 π.2)⁻¹) ∧
     ∀ e, b (e - π.1) ≤ b (π.2 - π.1) → V.AevalNormCondition β (metricStrictBound X.x e (e + π.2 - π.1)) → V.AevalNormCondition β' (metricStrictBound X.x e (e + π.2 - π.1))) ∧
   ∀ y e, V.submoduleResidueField b f β y → y.oneLeFinrank 0 X.x → y.val X.x = e → e ∈ B → b (e - π.1) ≤ b (π.2 - π.1) →
     V.AevalNormCondition β (metricStrictBound X.x e (e + π.2 - π.1))
 
-def HeightTransferCondition : Prop := CardInjectiveSupportMonomialPrimes → ValuationConditionCondition_8 → SubmonoidIsLocalizationCondition → HeightTransferImpl
+def HeightTransferCondition : Prop := CardInjectiveSupportMonomialPrimes → ValuationConditionCondition_8 → SubmonoidIsLocalizationCondition → VanishingTransfer
 
 def FrameIdealCondition : Prop := ValuationCondition_29 fun L Ω F _ _ _ _ _ b S V =>
   ∀ (X : Frame Ω F) B f β, V.RootParFinrankBoundJacData b X B f → V.CoeffEvalCondition f β → ∃ a : Ω,
   (∀ β', V.ArithmeticOrderCarrier Ω f β β' → V.idealInProof Ω β' (X.x - algebraMap Ω F a) ≠ 0) ∧
     ∀ y, V.submoduleResidueField b f β y → y.oneLeFinrank 0 X.x → y.val X.x ∈ B → y.val X.x = a
 
-def HeightTransferCondition_52 : Prop := CardInjectiveSupportMonomialPrimes → ValuationConditionValuationCondition_2 → ValuationConditionCondition_8 → SubmonoidIsLocalizationCondition → HeightTransferImpl → FrameIdealCondition
+def HeightTransferCondition_52 : Prop := CardInjectiveSupportMonomialPrimes → ValuationConditionValuationCondition_2 → ValuationConditionCondition_8 → SubmonoidIsLocalizationCondition → VanishingTransfer → FrameIdealCondition
 
 def FramePlaceCondition : Prop :=
   ∀ (k F : Type) [Field k] [Field F] [Algebra k F] [IrreducibleSubmoduleCondition k F] (X : Frame k F) (P : PlaceImpl k F),

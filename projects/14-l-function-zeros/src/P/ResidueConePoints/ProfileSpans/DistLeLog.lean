@@ -8,8 +8,8 @@ public import P.ResidueConePoints.ProfileSpans.SqrtBound
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.IsSaturatedImpl
+namespace ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProfileConeEstimates
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W}
 
@@ -21,14 +21,14 @@ theorem distLeLog_14 (S : ArithmeticProofFramework.PrimePowerModules.PrimePowerF
     {E : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)} (hE : IsUniformLocal E) :
     dist (existsDetNatAbs S n ϖ r 0 f E) (ZeroFreeHalfPlane.Cone.lNeCard S n (matrixInProof_55 r f) E) ≤
       100 * (r + 1) * (δ + √(δ * (r * radius (entropyFiltration W E) + r * √((r + 1) * n * Real.log p) + r + 1))) := by
-  have hsq := ArtinLSeries.FullImpl.distLeCone S hW hp hr hpr hn hϖ hf hδ coneInProof_46 h0 hE
+  have hsq := ArtinLSeries.CoreApproximation.distLeCone S hW hp hr hpr hn hϖ hf hδ coneInProof_46 h0 hE
   have hhk : radius (existsDetNatAbs S n ϖ r 0 f E) ≤ radius (ZeroFreeHalfPlane.Cone.lNeCard S n (matrixInProof_55 r f) E) +
       dist (existsDetNatAbs S n ϖ r 0 f E) (ZeroFreeHalfPlane.Cone.lNeCard S n (matrixInProof_55 r f) E) := by
     show dist (existsDetNatAbs S n ϖ r 0 f E) 0 ≤ dist (ZeroFreeHalfPlane.Cone.lNeCard S n (matrixInProof_55 r f) E) 0 +
       dist (existsDetNatAbs S n ϖ r 0 f E) (ZeroFreeHalfPlane.Cone.lNeCard S n (matrixInProof_55 r f) E)
     linarith [dist_triangle (existsDetNatAbs S n ϖ r 0 f E) (ZeroFreeHalfPlane.Cone.lNeCard S n (matrixInProof_55 r f) E) 0]
   have hMle : radius (ZeroFreeHalfPlane.Cone.lNeCard S n (matrixInProof_55 r f) E) ≤ 6 * r * √((r + 1) * n * Real.log p) := by
-    have h := ZeroFreeHalfPlane.Cone.sqrtBound_2 S (A := matrixInProof_55 r f) (fun α => ArtinLSeries.IsSaturatedImpl.matrixInProof_495 hf α)
+    have h := ZeroFreeHalfPlane.Cone.sqrtBound_2 S (A := matrixInProof_55 r f) (fun α => ArtinLSeries.ProfileConeEstimates.matrixInProof_495 hf α)
       (ϱ := 6 * (r : ℝ≥0)) ?_ hE
     · simp only [Fintype.card_fin] at h
       push_cast at h
@@ -85,4 +85,4 @@ theorem distLeLog_14 (S : ArithmeticProofFramework.PrimePowerModules.PrimePowerF
     _ ≤ 100 * ((r : ℝ) + 1) * δ + 100 * ((r : ℝ) + 1) * √(δ * G) := add_le_add haaImpl hsbImpl
     _ = 100 * (r + 1) * (δ + √(δ * (r * submoduleInProof_4 + r * R + r + 1))) := by rw [hG]; ring
 
-end ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory
+end ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory

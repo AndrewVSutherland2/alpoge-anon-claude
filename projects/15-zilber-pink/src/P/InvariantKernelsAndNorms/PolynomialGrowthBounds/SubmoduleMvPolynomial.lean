@@ -30,8 +30,8 @@ theorem submoduleMvPolynomial_14 [Sc] {S : EvenAevalIdentityValuationData} (addB
     (avImpl : FixedLocusForms.MvPolynomialTopCondition_90) (fa : InvariantKernel.MatrixSubringCondition_28) (mulIdentity_9 : FixedLocusForms.MatrixSubringCondition_26) : X.submoduleInProof_61 (ValuationSubringValuationCondition (mvPolynomialInProof_3 105)) S := by
   rintro D n R ⟨y, t, c⟩ d l
   obtain ⟨cr, z⟩ := addSubgroupInProof_58 c
-  have b : ContainsSpecialLinearImpl R := (submoduleIff_6.1 z.1.1.1).1
-  have cut : InvariantKernel.CutOutInWeightImpl D y t := let ⟨_, _, _, _, _, _, h⟩ := cr; h.cut
+  have b : IsLarge R := (submoduleIff_6.1 z.1.1.1).1
+  have cut : InvariantKernel.FixingInvolutionPair D y t := let ⟨_, _, _, _, _, _, h⟩ := cr; h.cut
   have m : ∀ k x, Nat.ble k (mvPolynomialInProof_3 104) = true → ValuationSubringValuationCondition k x ≤ ValuationSubringValuationCondition (mvPolynomialInProof_3 104) x := fun k x h => monotoneInProof_5 (Nat.le_of_ble_eq_true h) le_rfl
   have m' : ∀ k, Nat.ble k (mvPolynomialInProof_3 104) = true → ValuationSubringValuationCondition k R ≤ ValuationSubringValuationCondition (mvPolynomialInProof_3 104) (ValuationSubringValuationCondition (mvPolynomialInProof_3 104) R) := fun k h => (m k R h).trans (rBound_3 _ _)
   have u : ∀ {P : ℕ → Prop} k, Nat.ble k (mvPolynomialInProof_3 104) = true → (∃ c ≤ ValuationSubringValuationCondition k R, P c) → ∃ c ≤ ValuationSubringValuationCondition (mvPolynomialInProof_3 104) (ValuationSubringValuationCondition (mvPolynomialInProof_3 104) R), P c :=

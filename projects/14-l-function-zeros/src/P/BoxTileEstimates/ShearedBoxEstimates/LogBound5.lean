@@ -232,7 +232,7 @@ theorem logBound_386 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
         funext o
         exact Subsingleton.elim _ _
       have h0 : (famBox_4 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν u) N).Y (pairVariables B' Z) = 0 := by
-        show (FamilyOperations.comapSubmodule (fun V : Box Q × Box N => zMod_2 V.1 V.2) boxGtZMod
+        show (FamilyOperations.comap (fun V : Box Q × Box N => zMod_2 V.1 V.2) boxGtZMod
             (famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν u))).Y (pairVariables B' Z) ⊞₂
             (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => (pairVariables B' Z o).1) = 0
         rw [h1, valueEqZero_20, RadialMetricAction.valueEqZero_10, boxEqTop]

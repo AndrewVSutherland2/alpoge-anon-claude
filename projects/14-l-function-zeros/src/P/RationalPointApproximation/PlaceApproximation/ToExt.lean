@@ -13,7 +13,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation
 
-open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 open scoped NNReal NumberField
 
 namespace K1HstTheory
@@ -116,7 +116,7 @@ theorem indepCondition_13 {h : SubmoduleMaskElimMaskData L} {p : valuationSubrin
     exact mul_le_mul_of_nonneg_left hdU (NNReal.coe_nonneg A)
   have hDistIdentity_25 : dist Y₀ 0 ≤ ρ := hLe_146
   have colIdentityMemValuationSubring := mul_le_mul hDistBound_10 derivationMatrixGt dist_nonneg hθ
-  have BinaryPolynomialImpl := mul_le_mul hDistIdentity_25 hDistBound_14 dist_nonneg hρ
+  have argumentInProof_136 := mul_le_mul hDistIdentity_25 hDistBound_14 dist_nonneg hρ
   have subIff := mul_le_mul hDistIdentity_25 hDistEqBy_18 dist_nonneg hρ
   have IsNoetherianRingIsAlgebraicCondition : θ * ρ ≤ A * (θ * ρ) := le_mul_of_one_le_left (mul_nonneg hθ hρ) hA
   have L1 := le_abs_self ((h.detEqFromCols p).surjectiveIffValuation.b Y₀ (mvPolynomialEqLam (h.detEqFromCols p) n (A • (U₀ ⊞₂ w))) -
@@ -125,7 +125,7 @@ theorem indepCondition_13 {h : SubmoduleMaskElimMaskData L} {p : valuationSubrin
     (h.detEqFromCols p).surjectiveIffValuation.b Y₀ (mvPolynomialEqLam (h.detEqFromCols p) n (A • U₀)))
   rw [abs_le] at E1Impl E2 E3 ⊢
   constructor <;>
-    linarith [E1Impl.1, E1Impl.2, E2.1, E2.2, E3.1, E3.2, colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff, IsNoetherianRingIsAlgebraicCondition, SubmoduleMatrixCondition_2, hK1Identity, DerivationMvPowerSeriesCondition, hAck, L1, L2]
+    linarith [E1Impl.1, E1Impl.2, E2.1, E2.2, E3.1, E3.2, colIdentityMemValuationSubring, argumentInProof_136, subIff, IsNoetherianRingIsAlgebraicCondition, SubmoduleMatrixCondition_2, hK1Identity, DerivationMvPowerSeriesCondition, hAck, L1, L2]
 
 end K1HstTheory
 
@@ -265,7 +265,7 @@ theorem toExtInProof_4 (U : IndepCondition h p ℓ A ρ o) {γ : ℝ}
         (A • σ • (inlInProof_7 h.toExt).φ (k • u))) := by
     rw [hb, logInProof_154, K1HstTheory.indepConditionEq_8 h.toExt]
   have hPolynomialBound : ∀ x : h.W.M.F, U.s.toExtInProof_2.b y (U.s.toExtInProof_2.isUnitIffEval x) = U.s.toExtInProof_2.b (k • y) (U.s.toExtInProof_2.isUnitIffEval (k • x)) :=
-    fun x => by rw [ArtinLSeries.LamDenseIsDenseLamData.artinLSeriesEq U.s.toExtInProof_2 k x, ArtinLSeries.LamDenseIsDenseLamData.sumCongrEq U.s.toExtInProof_2 k y]
+    fun x => by rw [ArtinLSeries.LamDenseIsDenseLamData.realizeCentered_equivariant U.s.toExtInProof_2 k x, ArtinLSeries.LamDenseIsDenseLamData.sumCongrEq U.s.toExtInProof_2 k y]
   have hvol : ∀ x : h.W.M.F, U.s.toExtInProof_2.integralIdentity (U.s.toExtInProof_2.isUnitIffEval x) = 0 := fun x => by
     show U.s.toExtInProof_2.surjectiveIffValuation.integralIdentity (U.s.toExtInProof_2.surjectiveIffValuation.realizeFiltration x.shiftByNegFirstMoment) = 0
     rw [ArithmeticProofFramework.GeometryPlace.integralIdentityIdentity_8]

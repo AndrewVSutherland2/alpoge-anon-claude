@@ -5,9 +5,9 @@ namespace ExplicitBounds
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticProofFramework.Ultralimits.BoundedDegreeCondition
 
 def ScaleSubringMembershipCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (W : RootAckScaleLargeScaleData d n),
-  ((leCeilPrimes W.naturalInProof_14 W.scale : ℕ) : ℝ) ^ 2 / 3 ≤ zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3 ∧
-  zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3 ≤ PrimePowerModules.zetaInProof (subringMembership W.scale) W.subringMembershipScale_3 ∧
-  PrimePowerModules.zetaInProof (subringMembership W.scale) W.subringMembershipScale_3 ≤ (1 + 3 / W.logScale_3 ^ 2) * zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3 ∧
+  ((leCeilPrimes W.naturalInProof_14 W.scale : ℕ) : ℝ) ^ 2 / 3 ≤ windowSecondMoment W.scale W.subringMembershipScale_3 ∧
+  windowSecondMoment W.scale W.subringMembershipScale_3 ≤ PrimePowerModules.zetaInProof (subringMembership W.scale) W.subringMembershipScale_3 ∧
+  PrimePowerModules.zetaInProof (subringMembership W.scale) W.subringMembershipScale_3 ≤ (1 + 3 / W.logScale_3 ^ 2) * windowSecondMoment W.scale W.subringMembershipScale_3 ∧
   PrimePowerModules.zetaInProof (subringMembership W.scale) W.subringMembershipScale_3 ≤
     2 / 5 * ((leCeilPrimes W.naturalInProof_14 W.scale : ℕ) : ℝ) ^ 2
 
@@ -36,9 +36,9 @@ theorem logScaleLarge : ScaleSubringMembershipCondition := by
     hValueNonneg_4 (by linarith) (by linarith)
   have hX := PrimePowerModules.SideWindowsTheory.sumBound_18 (Λ := W.subringMembershipScale_3) hValueNonneg_4 (by linarith)
     fun l hl => by linarith [(hmem l hl).1]
-  change |zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3 - _| ≤ _ at hs
-  change zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3 ≤ _ ∧ _ ≤ (1 + η) ^ 2 * zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3 at hX
-  set K := zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3
+  change |windowSecondMoment W.scale W.subringMembershipScale_3 - _| ≤ _ at hs
+  change windowSecondMoment W.scale W.subringMembershipScale_3 ≤ _ ∧ _ ≤ (1 + η) ^ 2 * windowSecondMoment W.scale W.subringMembershipScale_3 at hX
+  set K := windowSecondMoment W.scale W.subringMembershipScale_3
   set X := PrimePowerModules.zetaInProof η W.subringMembershipScale_3
   obtain ⟨hs₁, hs₂⟩ := abs_le.mp hs
   have hLogEqLogBound : L ≤ lam := logBound_17

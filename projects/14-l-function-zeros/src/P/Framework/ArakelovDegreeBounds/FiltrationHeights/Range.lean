@@ -27,7 +27,7 @@ theorem addEqEvalDistinct_2 (h₀ : E.subalgebraMvPolynomial (0, 1)) (e : ℕ) :
   have hbot := BinaryForms.submoduleSystemSub_2 (M := A.M) (p := ((0 : ℚ), (1 : ℚ))) (by simp) e
   simp only [neg_zero] at hbot
   simp only [restrictedKernel, rationalImage, matrixIdentity_116, Int.cast_zero, hbot, matrixIdentity_388]
-  rw [← BinaryForms.Data.comapSubmoduleIdentity_5 (D := E.toData) hoff e, SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_comm]
+  rw [← BinaryForms.Data.comapIdentity_5 (D := E.toData) hoff e, SubmoduleSystem.Sub.comapEqSub, inf_comm]
 
 theorem degBoundInProof_5 {e : ℕ} {S : A.M.Sub (Fin e)} (hS : A.IsStepGenerated S) :
     d.deg (rationalImage (renameLeAdd e) S) ≤ d.deg S + 2 * lamBinEntropy (2 * e + 1) := by

@@ -54,7 +54,7 @@ include hg
 
 theorem addIff_23 {x : Fin n → M.W} :
     (Fin.cons 0 x : Fin (n + 1) → M.W) ∈ (𝔟.supportMemIdeal g (n + 1)).1 ↔ x ∈ (𝔟.supportMemIdeal g n).1 := by
-  rw [← 𝔟.comapSubmoduleIdentity_12 hg n 1, submoduleSystemIffArithmeticAction, arithmeticActionCons]
+  rw [← 𝔟.comapIdentity_12 hg n 1, submoduleSystemIffArithmeticAction, arithmeticActionCons]
 
 theorem addEqPow_7 (h : s (N + 1) = ⊥) :
     freeAlgebraLePow 𝔟 s g (n + 1) (N + 1) = (freeAlgebraLePow 𝔟 s g n N).map (polyMulMatrix (X ^ 1) n (n + 1)) := by

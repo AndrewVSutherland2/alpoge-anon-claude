@@ -6,7 +6,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtLePow
 import P.ClassFieldTheory.ExplicitFormulaBounds.SummableGtNorm
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogDerivEqSub
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 
 open Complex
@@ -44,4 +44,4 @@ theorem logDerivEqSub (F : ℂ → ℂ) (hF : Differentiable ℂ F) (hG : ExpCon
   exact TendstoIioCondition.logDerivEqSub_2 F hF hG s s₀ hs hs₀
 
 end Core
-end DeductionImpl
+end ClassFieldTheory

@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.MvPolynomialEqAeval
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ComapSubmodule
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Comap
 
 @[expose] public section
 

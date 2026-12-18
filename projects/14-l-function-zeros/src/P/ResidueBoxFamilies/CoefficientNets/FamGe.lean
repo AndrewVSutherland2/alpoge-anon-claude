@@ -31,9 +31,9 @@ theorem famGe {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTends
     (ζ₂ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc q' (icoIndicator_2 g i₀ kl hMap β))
     (ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoRow g i₀ kl hMap m (d + 1) α.2))
     (h₁ : ∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) (h₂ : ∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₂ β)) (h : ∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) :
-    FamilyOperations.CondSuccCondition (famMatrix_3 (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ₁ α).toFamImpl))
-        (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun β => (ζ₂ β).toFamImpl))))
-      (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))
+    FamilyOperations.CondSuccCondition (famMatrix_3 (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ₁ α).toFamImpl))
+        (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.pi fun β => (ζ₂ β).toFamImpl))))
+      (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl))
       (5 * m * (ResidueFamilyEstimates.oneInProof sc 6 * √((κ * (m + 1) : ℕ) : ℝ))) := by
   have injRingHom : k ≤ m := by omega
   obtain ⟨hLamLeOne, ha, hb⟩ := RowMeasureTheoryTheory.subEqAdd_6 factorialInProof_2

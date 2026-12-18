@@ -2,10 +2,10 @@ import P.SiegelModularVarieties.PureShimuraAssembly.TopLie
 
 set_option autoImplicit false
 namespace PureShimuraBounds.M.CongruenceGeneration
-theorem szpiroModel : PureShimura.MBImpl.MatCondition := PureShimura.MBImpl.szpiro
+theorem reduction_mod_almost_all_primes : PureShimura.MBImpl.MatCondition := PureShimura.MBImpl.model_reduction_almost_all_primes
 theorem modelInProof_33 : PureShimura.AutomorphicModel.SubmoduleLamCondition := PureShimura.AutomorphicModel.W.finiteDimensionalEqFinrank
 theorem modelInProof_30 : PureShimura.AutomorphicModel.IsOpenIsPreconnectedCondition := PureShimura.AutomorphicModel.G.cardEqSum
-theorem constantZeroCardBound : PureShimura.GradedRingModels.SubgroupSubmoduleCondition := PureShimura.GradedRingModels.constantZeroImpl.cardBound
+theorem constantZeroCardBound : PureShimura.GradedRingModels.SubgroupSubmoduleCondition := PureShimura.GradedRingModels.AlmostAllPrimes.cardBound
 theorem modelInProof_21 : PureShimura.MBImpl.AlgSubfieldCondition := PureShimura.HeckeFrobenius.ValuationAlgebraMapCondition.submoduleFiniteDimensional constantZeroCardBound
 theorem modelModelStar : PureShimura.MBImpl.RangeGenCondition := PureShimura.MBImpl.vEqAlgebraicIndependent
 theorem modelInProof_17 : PureShimura.MBImpl.ForAllDataIsLocalRingCondition := PureShimura.MBImpl.powDvdIdeal
@@ -44,15 +44,15 @@ theorem submoduleMatrixCond_4 : PureShimura.HeckeFrobenius.SubringIsDomainCondit
 theorem submoduleMatrixCond_2 : PureShimura.HeckeFrobenius.MatrixSubgroupZModCondition := PureShimura.HeckeFrobenius.hRBoundIdentity.matrixIdentityOneLeMulOfOneLeOfOne
 theorem submoduleMatrixCond_3 : PureShimura.IntegralExpansions.PolynomialSubringCondition := PureShimura.IntegralExpansions.finrankH3
 theorem submoduleMatrix_144 : PureShimura.IntegralExpansions.submoduleMatrix_56 := PureShimura.IntegralExpansions.P.submoduleMatrix_86
-theorem condSubringCondition : PureShimura.IntegralExpansions.SubgroupSubmoduleCondition_3 := PureShimura.IntegralExpansions.Cc.condImpl
+theorem condSubringCondition : PureShimura.IntegralExpansions.SubgroupSubmoduleCondition_3 := PureShimura.IntegralExpansions.Cc.exists_universal_denominator
 theorem subringConditionProdGt_3 : PureShimura.IntegralExpansions.ElimMatrixCondition := PureShimura.IntegralExpansions.botIdentityAlgebraicNumbers
 theorem subringConditionProdGt : PureShimura.IntegralExpansions.CharZeroMvPolynomialCondition_3 := PureShimura.IntegralExpansions.intermediateFieldAdjoin_2
 theorem subringConditionProdGt_2 : PureShimura.IntegralExpansions.SubringSubCondition := PureShimura.IntegralExpansions.subringCondition_4
 theorem prodGtTower : PureShimura.IntegralExpansions.PrimeCharPCondition_38 := PureShimura.IntegralExpansions.prodGt_13
-theorem towerMatrixMembership_2 : PureShimura.IntegralExpansions.RangeAlgebraMapCondition := (((((((((PureShimura.IntegralExpansions.P.towerImpl matrixMembership_40 rangeGamSubmoduleMatrix_6 injMatrixMembership subringConditionProdGt subringConditionProdGt_2 prodGtTower rangeGamSubmoduleMatrix).2).2).2).2).2).2).2).2).2
+theorem towerMatrixMembership_2 : PureShimura.IntegralExpansions.RangeAlgebraMapCondition := (((((((((PureShimura.IntegralExpansions.P.conditions_of_inputs matrixMembership_40 rangeGamSubmoduleMatrix_6 injMatrixMembership subringConditionProdGt subringConditionProdGt_2 prodGtTower rangeGamSubmoduleMatrix).2).2).2).2).2).2).2).2).2
 theorem matrixMembershipSubmoduleSubmodule : PureShimura.IntegralExpansions.SubmoduleCompletionExplicitCondition_2 := PureShimura.IntegralExpansions.P.isIntegralAdjoin matrixMembership_40 rangeGamSubmoduleMatrix_6 injMatrixMembership subringConditionProdGt subringConditionProdGt_2
 theorem submoduleSubmoduleTower : PureShimura.IntegralExpansions.SubalgebraIsTranscendenceBasis := PureShimura.IntegralExpansions.IsPrimeTrdegCondition.evalLePow matrixMembershipSubmoduleSubmodule subringConditionProdGt_2
-theorem submoduleSubmodule_9 : PureShimura.IntegralExpansions.submoduleSubmodule_2 := (((((PureShimura.IntegralExpansions.P.towerImpl matrixMembership_40 rangeGamSubmoduleMatrix_6 injMatrixMembership subringConditionProdGt subringConditionProdGt_2 prodGtTower rangeGamSubmoduleMatrix).2).2).2).2).1
+theorem submoduleSubmodule_9 : PureShimura.IntegralExpansions.submoduleSubmodule_2 := (((((PureShimura.IntegralExpansions.P.conditions_of_inputs matrixMembership_40 rangeGamSubmoduleMatrix_6 injMatrixMembership subringConditionProdGt subringConditionProdGt_2 prodGtTower rangeGamSubmoduleMatrix).2).2).2).2).1
 theorem injectivePolynomialMatrix_2 : PureShimura.IntegralExpansions.BijOnClosedCondition := PureShimura.IntegralExpansions.ValuationAlgebraMapCondition.injectivePolynomial matrixMembership_40 submoduleSubmoduleTower submoduleSubmodule_9
 theorem aevalIdentityInjKey : PureShimura.IntegralExpansions.ZModPrimeCondition := PureShimura.IntegralExpansions.haveIPrime_3
 theorem aevalIdentityInjKey_3 : PureShimura.IntegralExpansions.PrimeZModCondition_9 := PureShimura.IntegralExpansions.zeroDotProduct
@@ -86,7 +86,7 @@ theorem canonicalHeightsUniformBounds_3 : PureShimura.HeckeFrobenius.FullConditi
 theorem canonicalHeightsUniformBounds_4 : PureShimura.HeckeFrobenius.ValuationSubringCondition_5 := PureShimura.HeckeFrobenius.P.aevalEqSubring
 theorem canonicalHeightsUniformBounds_2 : PureShimura.HeckeFrobenius.AddSubgroupMatrixCondition_4 := PureShimura.HeckeFrobenius.P.canonicalHeights_5 injMatrixMembership_3
 theorem uniformBoundsMatrixMembership : PureShimura.FrobeniusCongruences.SubgroupZModModelCondition_2 := PureShimura.FrobeniusCongruences.submoduleEqM
-theorem uniformBounds_88 : PureShimura.FrobeniusCongruences.UniformBoundsImpl := PureShimura.FrobeniusCongruences.mvPolynomialLeValuationSubring matrixMembership_40 rangeGamSubmoduleMatrix_6 injMatrixMembership injMatrixMembership_3
+theorem uniformBounds_88 : PureShimura.FrobeniusCongruences.UniqueFrobeniusCoset := PureShimura.FrobeniusCongruences.mvPolynomialLeValuationSubring matrixMembership_40 rangeGamSubmoduleMatrix_6 injMatrixMembership injMatrixMembership_3
 theorem matrixMembershipSubgroup_2 : PureShimura.HeckeFrobenius.MatrixSubringCondition_6 := PureShimura.HeckeFrobenius.P.mulStrictBound_2 injMatrixMembership_3
 theorem matrixMembershipSubgroup_4 : PureShimura.FrobeniusCongruences.MatrixIsUnitCondition_2 := PureShimura.FrobeniusCongruences.colIdentitySubringValuation matrixMembership_40 injMatrixMembership injMatrixMembership_3 submoduleMatrixCond_4 matrixMembershipSubgroup_2
 theorem subgroupThe : PureShimura.FrobeniusCongruences.ExtMatrixConditionCondition := PureShimura.FrobeniusCongruences.subgroupInProof_5
@@ -146,7 +146,7 @@ theorem valuationCenSubringSubtype : PureShimura.HeckeFrobenius.ValuationRationa
 theorem topSubmoduleTorMatrix : PureShimura.NumberFieldValuationCondition_2.IsHomogeneousAevalCondition := PureShimura.NumberFieldValuationCondition_2.X.mvPolynomialIdentity_8 (PureShimuraProof.subgroupZModHscalar o) (topSubmodule_2 o) aevalIdentityInjKey aevalIdentityInjKey_3 (topSubmoduleLie o) torMatrix
 theorem subringSubtypeDen : PureShimura.NumberFieldValuationCondition_2.ProConditionFamCondition_2 := PureShimura.NumberFieldValuationCondition_2.orIffNotImpLeftFix injMatrixMembership_3 rangeGamSubmoduleMatrix_2 submoduleMatrixCond_4 (valuationCenSubringSubtype_2 o) subringSubtype_10 rangeGamSubmoduleMatrix
 theorem denMatrix_2 : PureShimura.NumberFieldValuationCondition_2.IsAlgClosedMvPolynomialCondition_2 := PureShimura.NumberFieldValuationCondition_2.den (subringSubtypeDen o) matrixInProof_538
-theorem dynamicalSetting_2 : PureShimura.HeckeFrobenius.DynamicalSettingImpl := PureShimura.NumberFieldValuationCondition_2.CommuteFourTheory.inlLeExp (submoduleMatrixAppIdentity o) (topSubmoduleLie o) (lieTheorMvPolynomial o) submoduleSubmoduleTower torMatrix (topSubmoduleTorMatrix o) (denMatrix_2 o) (modelMatrixModel o) (modelSubgroupZMod_4 o) modelInProof_20
+theorem dynamicalSetting_2 : PureShimura.HeckeFrobenius.HeckeOrbitDenseModP := PureShimura.NumberFieldValuationCondition_2.CommuteFourTheory.inlLeExp (submoduleMatrixAppIdentity o) (topSubmoduleLie o) (lieTheorMvPolynomial o) submoduleSubmoduleTower torMatrix (topSubmoduleTorMatrix o) (denMatrix_2 o) (modelMatrixModel o) (modelSubgroupZMod_4 o) modelInProof_20
 theorem modelFilterModel_3 : PureShimura.HeckeFrobenius.SubgroupExtCondition_2 := PureShimura.HeckeFrobenius.KerIsOfFinAddOrderRangeKerData.secExpIdentity (modelFilter o) modelInProof_30
 theorem modelFilterModel : PureShimura.HeckeFrobenius.SubalgebraTopCondition := PureShimura.HeckeFrobenius.IsIntegralElemRingHomTheory.msInProof (modelFilter o) modelInProof_30 (modelInProof_14 o) (PureShimuraProof.subgroupZMod_22 o) (PureShimuraProof.subgroupZMod_17 o) (PureShimuraProof.subgroupZModTypCondition o) (PureShimuraProof.subgroupZMod_14 o) (PureShimuraProof.subgroupZMod_48 o) (modelFilterModel_3 o)
 theorem fullConditionMatrixMembership : PureShimura.HeckeFrobenius.CoprimeCondition := (lieTheorCanonicalHeights_3 o) (modelSubgroupZMod_6 o) subringSubtypeDerivationIdentity_4 fullCondition_25 matrixMembership_40 succPosMatrixMembership subringSubtype_11 injMatrixMembership_3 submoduleMatrixCond_3 aevalIdentityInjKey_2 rangeGamSubmoduleMatrix_2 subringSubtypeDerivationIdentity_3 (valuationCenSubringSubtype o) subringSubtypeDerivationIdentity_2 derivationIdentityMatrix (dynamicalSetting_2 o) (modelSubgroupZMod_4 o) matrixInProof_567 (matrixModel o) (subgroupZModTopSubmodule_2 o) matrixCanonicalHeights (modelFilterModel o) (modelMatrixModel o)

@@ -23,7 +23,7 @@ theorem valuationEqOne_9 : matrixInProof_24 (s' :: s :: Γ) s fun (_ : AddBoundP
 theorem matrixGt_12 : matrixInProof_24 (s'' :: s' :: s :: Γ) s fun (_ : AddBoundPderivGtSubmoduleAndData L) e => e.2.2.1 := matrixInProof_24.tendstoGtCoeff s'' (valuationEqOne_9 (L := L) (Γ := Γ) (s := s) (s' := s'))
 end
 
-abbrev R (M : AlgebraicNumbersMatrixIntermediate) (φ : subringInProof_4) : M.T .n → M.T .e → Prop := M.pderivGt (a := .n) (b := .e) (φ.IsSaturatedImpl ℂ)
+abbrev R (M : AlgebraicNumbersMatrixIntermediate) (φ : subringInProof_4) : M.T .n → M.T .e → Prop := M.pderivGt (a := .n) (b := .e) (φ.Realize ℂ)
 abbrev A (M : AlgebraicNumbersMatrixIntermediate) : M.T .e → M.T .n → M.T .k := M.ap (a := .e) (b := .n) (c := .k) fun e i => e i
 abbrev N (M : AlgebraicNumbersMatrixIntermediate) (f : ℕ → ℕ → ℕ) : M.T .n → M.T .n → M.T .n := M.ap (a := .n) (b := .n) (c := .n) f
 abbrev I (M : AlgebraicNumbersMatrixIntermediate) : M.T .e → M.T .e → M.T .e := M.ap (a := .e) (b := .e) (c := .e) (ilImpl (α := ℂ))
@@ -39,7 +39,7 @@ theorem tendstoAtTop : matrixInProof_24 Γ .n fun (M : AlgebraicNumbersMatrixInt
 theorem linearIndependentIff : matrixInProof_24 Γ .n fun (M : AlgebraicNumbersMatrixIntermediate) _ => dNotMemAdjoin M 1 := (matrixGt_3 (fun a _ => a + 1) (tendstoAtTop (Γ := Γ)) tendstoAtTop :)
 theorem spanIff : matrixInProof_24 Γ .n fun (M : AlgebraicNumbersMatrixIntermediate) _ => dNotMemAdjoin M 2 := (matrixGt_3 (fun a _ => a + 1) (linearIndependentIff (Γ := Γ)) linearIndependentIff :)
 end
-theorem differentiableOnGtEval (φ : subringInProof_4) {χ : ∀ M : AlgebraicNumbersMatrixIntermediate, padicAlgCl M [subInProof_46.e, subInProof_46.n] → Prop} (h : MatrixPderivGtNotAndCases [subInProof_46.e, subInProof_46.n] χ) (t : ∀ (a : ℕ) (e : E), φ.IsSaturatedImpl ℂ a e ↔ χ (submoduleInProof_24 AnalyticOnNhdBallMapsToKroneckerData) (e, a, ())) :
+theorem differentiableOnGtEval (φ : subringInProof_4) {χ : ∀ M : AlgebraicNumbersMatrixIntermediate, padicAlgCl M [subInProof_46.e, subInProof_46.n] → Prop} (h : MatrixPderivGtNotAndCases [subInProof_46.e, subInProof_46.n] χ) (t : ∀ (a : ℕ) (e : E), φ.Realize ℂ a e ↔ χ (submoduleInProof_24 AnalyticOnNhdBallMapsToKroneckerData) (e, a, ())) :
     subringInProof_10 fun M : AlgebraicNumbersMatrixIntermediate => ∀ x e, R M φ x e ↔ χ M (e, x, ()) := (ev (iffAndIffDef (submoduleZMod_10 φ valuationEqOne_9 valueEqZero_36) h).all.all t).mono fun _ u => u
 
 theorem mulIdentity_1227 {α : Type} (e e' : ℕ → α) (i : ℕ) : ilImpl e e' (2 * i) = e i := by
@@ -49,7 +49,7 @@ theorem addIdentity_1112 {α : Type} (e e' : ℕ → α) (i : ℕ) : ilImpl e e'
 theorem divLeSelfTransLtLt {α : Type} {e e' v v' : ℕ → α} {m : ℕ} (h : ∀ i < m, e i = v i) (h' : ∀ i < m, e' i = v' i) : ∀ i < m, ilImpl e e' i = ilImpl v v' i := fun i l => by
   rw [ilImpl, ilImpl, h _ ((Nat.div_le_self i 2).trans_lt l), h' _ ((Nat.div_le_self i 2).trans_lt l)]
 
-theorem fin (K : Type) [Field K] (φ : subringInProof_4) : ∀ n, ∃ m, ∀ e v : ℕ → K, (∀ i < m, e i = v i) → (φ.IsSaturatedImpl K n e ↔ φ.IsSaturatedImpl K n v) := by
+theorem fin (K : Type) [Field K] (φ : subringInProof_4) : ∀ n, ∃ m, ∀ e v : ℕ → K, (∀ i < m, e i = v i) → (φ.Realize K n e ↔ φ.Realize K n v) := by
   induction φ with
   | add => exact fun n => ⟨3, fun e v h => show e 0 + e 1 = e 2 ↔ v 0 + v 1 = v 2 by rw [h 0 (by omega), h 1 (by omega), h 2 (by omega)]⟩
   | mul => exact fun n => ⟨3, fun e v h => show e 0 * e 1 = e 2 ↔ v 0 * v 1 = v 2 by rw [h 0 (by omega), h 1 (by omega), h 2 (by omega)]⟩
@@ -104,7 +104,7 @@ theorem repDetIdentity_2 : EncCondition := by
   | ex φ ih =>
     refine ((differentiableOnGtEval φ.ex (existsSubring_4 (s := subInProof_46.e) (submoduleZMod_10 φ matrixGt_12 (addBoundGt valuationEqOne_9 valueEqZero_36))) fun _ _ => Iff.rfl).depGt (ih.depGt ((subringIdentity_19 rep).depGt detIdentity_2))).mono fun M h F f a e => (h.1 _ e).trans ?_
     obtain ⟨m, hm⟩ := @fin _ F φ a
-    have k : ∀ e', R M φ (dNotMemAdjoin M a) (I M e e') ↔ @subringInProof_4.IsSaturatedImpl _ F φ a (ilImpl (polynomialMvPolynomial_3 M e) (polynomialMvPolynomial_3 M e')) := fun e' => by
+    have k : ∀ e', R M φ (dNotMemAdjoin M a) (I M e e') ↔ @subringInProof_4.Realize _ F φ a (ilImpl (polynomialMvPolynomial_3 M e) (polynomialMvPolynomial_3 M e')) := fun e' => by
       rw [← h.2.2.1 e e']
       exact h.2.1 F f a _
     refine ⟨fun ⟨e', u⟩ => ⟨_, (k e').1 u⟩, fun ⟨v, u⟩ => ?_⟩
@@ -116,7 +116,7 @@ theorem repDetIdentity_2 : EncCondition := by
         fun M h F f a e => (h.1 _ e).trans ?_
     have l : ∀ y, M.pderivGt (a := .n) (b := .n) (fun x y : ℕ => x < y) y (N M (fun a _ => a.unpair.2) (dNotMemAdjoin M a) (dNotMemAdjoin M a)) ↔ ∃ i < a.unpair.2, y = dNotMemAdjoin M i := fun y =>
       (iff_of_eq (congrArg (M.pderivGt (a := .n) (b := .n) (fun x y : ℕ => x < y) y) (h.2.2.2.1 a a))).trans (h.2.2.1 y _)
-    have k : ∀ i, R M φ (N M (fun a i => Nat.pair a.unpair.1 i) (dNotMemAdjoin M a) (dNotMemAdjoin M i)) e ↔ @subringInProof_4.IsSaturatedImpl _ F φ (Nat.pair a.unpair.1 i) (polynomialMvPolynomial_3 M e) := fun i =>
+    have k : ∀ i, R M φ (N M (fun a i => Nat.pair a.unpair.1 i) (dNotMemAdjoin M a) (dNotMemAdjoin M i)) e ↔ @subringInProof_4.Realize _ F φ (Nat.pair a.unpair.1 i) (polynomialMvPolynomial_3 M e) := fun i =>
       (iff_of_eq (congrArg (fun x => R M φ x e) (h.2.2.2.2 a i))).trans (h.2.1 F f _ e)
     refine ⟨fun u i b => (k i).1 (u _ ((l _).2 ⟨i, b, rfl⟩)), fun u y b => ?_⟩
     obtain ⟨i, c, rfl⟩ := (l y).1 b
@@ -125,5 +125,5 @@ theorem repDetIdentity_2 : EncCondition := by
     refine ((differentiableOnGtEval (.supportEqAlgebraMap g r hg hr φ) (submoduleZMod_10 φ (matrixGt_3 (fun a _ => g a) valuationEqOne_9 valuationEqOne_9) (mvPowerSeries_4 r valuationEqOne_9 valueEqZero_36)) fun _ _ => Iff.rfl).depGt (ih.depGt ((mvPolynomialInProof_206 rep hr).depGt (rep.1 _ (primrecGt hg))))).mono
       fun M h F f a e => (h.1 _ e).trans ?_
     exact (iff_of_eq (congrArg (fun x => R M φ x (S M r (dNotMemAdjoin M a) e)) (h.2.2.2 a a))).trans ((h.2.1 F f _ _).trans
-      (iff_of_eq (congrArg (@subringInProof_4.IsSaturatedImpl _ F φ (g a)) (h.2.2.1 a e))))
+      (iff_of_eq (congrArg (@subringInProof_4.Realize _ F φ (g a)) (h.2.2.1 a e))))
 end EffectiveDefinability.NatDoubleNatDoubleSuccTheory

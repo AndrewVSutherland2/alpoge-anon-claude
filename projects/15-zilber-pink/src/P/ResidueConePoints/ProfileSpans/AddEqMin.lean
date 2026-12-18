@@ -1,7 +1,7 @@
 module
 public import P.LogMeasureWeights.WeightFamilyBounds.SpanRangeIdentity
 public import P.GaloisReductionEstimates.LiftingModels.MatrixSubmoduleZMod
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.GaloisReductionEstimates.LiftingModels.Surjective
 import P.PrimeDigitModels.DigitModelConstruction.SpanUnivGtAdd
 

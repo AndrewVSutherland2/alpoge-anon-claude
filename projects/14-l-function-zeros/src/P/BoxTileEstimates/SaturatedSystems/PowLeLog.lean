@@ -11,7 +11,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
+namespace ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
@@ -208,4 +208,4 @@ theorem powLeLog_19 (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondi
     (hNeZeroMeasurableCondition _ (q * q') hMinLeMinRight_14 hMinLeMinRight_2 hMinLeMinRight_9 hMulEqBy_145 hLogIdentity_310) hMinEqBy_2 hArtinLSeriesMin
     (hNeZeroMeasurableCondition _ q' hMinLeMinRight_14 hMinLeMinRight_2 hMinLeMinRight_9 le_rfl hLogIdentity_387) J J'
 
-end ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
+end ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory

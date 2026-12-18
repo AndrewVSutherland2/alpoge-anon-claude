@@ -295,7 +295,7 @@ theorem qMemIdealDep (h : y ∈ D.X) {U : CoeffConstantZeroCondition D.n} (s : D
   rw [← mul_assoc, trace_mul_comm, ← mul_assoc, ← mul_assoc, ← pow_three', (yMemPts h).1, neg_mul, trace_neg, neg_eq_zero] at k
   rw [hz, traceIdentity, k]
 
-theorem torMulIdentity (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (lv : F.CanonicalHeightsImpl) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) (c2 : F.C2Impl) : IsAlgebraicSubDepCondition := by
+theorem torMulIdentity (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (lv : F.MemCongruenceSubgroupIff) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) (c2 : F.C2Impl) : IsAlgebraicSubDepCondition := by
   refine fun D => ⟨fun y h => ⟨(tor a2 h).1, subDepMemClosure a2 h⟩, fun g h => ⟨invEqRightInvMemPtsEq h, subsemiringDepIffMvPolynomial.1 h.1, fun _ => mulIdentity_35 h,
     fun _ _ _ => matrixInProof_516 h⟩, fun γ m => ?_, fun c h Z m => ?_, fun U t e c h => ?_⟩
   · have y0Impl : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem

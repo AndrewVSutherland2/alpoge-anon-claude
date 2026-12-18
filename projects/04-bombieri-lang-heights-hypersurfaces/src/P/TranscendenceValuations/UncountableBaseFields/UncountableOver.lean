@@ -6,14 +6,14 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.W
 open MvPolynomial IntermediateField Set GT Module
-open UniformBounds (CharZeroCondition_5 IsAlgClosedCharZeroCondition_5 DerivationSubringCondition FrameElimCondition_2 BGtPrimePrimeSetoidData subringInProof_4 IntermediateFieldCharZeroCondition RelativeInequalityAt TwoFamGenSymData KillKillData IsTranscendenceBasisValuation IooCarrierCondition DifferentiableOnIccCondition ratFuncSubmodule subringInProof NumberFieldHeightOneSpectrum ht submoduleInProof_153)
+open UniformBounds (CharZeroCondition_5 IsAlgClosedCharZeroCondition_5 DerivationSubringCondition FrameElimCondition_2 BGtPrimePrimeSetoidData subringInProof_4 IntermediateFieldCharZeroCondition BoundedByJacobianPow TwoFamGenSymData KillKillData IsTranscendenceBasisValuation IooCarrierCondition DifferentiableOnIccCondition ratFuncSubmodule subringInProof NumberFieldHeightOneSpectrum ht submoduleInProof_153)
 open ValuationHeightToolkit (colLeSpan Over valueGroupInProof)
 open UniformBoundedness.ReductionModP.J (evalInProof)
 open Fintype (card)
 open DynamicalSetting (AlgebraicClosureCarrier)
 open scoped Classical
 def submoduleInProof_53 (d : ℕ) (P : ℕ → ℕ → Prop) : Prop := ∃ c : ℕ → ℕ, (∀ s, c s ≤ E (100 ^ d) s) ∧ ∀ s, P s (c s)
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable (k : Type) {K ι κ : Type} [Field k] [Field K] [Algebra k K] [Fintype ι] [Fintype κ]
 def TrdegOverCondition (z : ι → K) (c : ℕ) (x : κ → K) : Prop := ∃ φ ≠ (0 : K), ∀ O, Over k O → O.valuation φ * ht x O ≤ ht z O ^ c
 def subalgebraInProof (A : Finset K) (a : K) : Prop := ∀ O : ValuationSubring K, Over k O → (∀ b ∈ A, b ∈ O) → a ∈ O
@@ -29,8 +29,8 @@ variable (σ) in
 def submonoidEnd_2 (T Ξ : Set K) : Prop := ∀ O : ValuationSubring K, Over k O → ∃ (A : Finset K) (β : K) (h : σ → K), ↑A ⊆ Ξ ∧ (∀ b ∈ A, b ∈ O) ∧ MvPolynomialTotalDegreeCondition k T A β h
 def RelativeInequalityAtElimCondition (x : ι → K) (O : ValuationSubring K) (b : ι) (J : σ → ι) : Prop := let y := fun a => x (J a) / x b; RangeIsAlgClosedCondition k x σ O b ∧ (SubringUnivCondition k O y ∨ range y ⊆ range x ∧ ∃ i, IsTranscendenceBasisValuation k O y i)
 variable {k}
-def matrixInProof_24 (D : σ → Derivation k K K) (x : ι → K) : Prop := ∀ m g, (∀ O b (J : σ → ι), RelativeInequalityAtElimCondition k x O b J → RelativeInequalityAt D O m g 1) → g ∈ ratFuncSubmodule D m
-end uniformMordellCountSharpEqRoot
+def matrixInProof_24 (D : σ → Derivation k K K) (x : ι → K) : Prop := ∀ m g, (∀ O b (J : σ → ι), RelativeInequalityAtElimCondition k x O b J → BoundedByJacobianPow D O m g 1) → g ∈ ratFuncSubmodule D m
+end Auxiliary
 
 def RangeInsertCondition : Prop := CharZeroCondition_5 fun k K _ _ _ => ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (z : ι → K) (x : κ → K) c c', (range x ⊆ insert 1 (range z) → TrdegOverCondition k z 1 x) ∧ (TrdegOverCondition k z c x → (c ≤ c' → TrdegOverCondition k z c' x) ∧
   (∀ i, TrdegOverCondition k z c ![x i]) ∧ ∀ (μ : Type) [Fintype μ] (w : μ → K), TrdegOverCondition k x c' w → TrdegOverCondition k z (c * c') w) ∧ ((∀ i, TrdegOverCondition k z c ![x i]) → TrdegOverCondition k z (card κ * c) x ∧ TrdegOverCondition k z (card κ * c) fun I : Finset κ => ∏ i ∈ I, x i) ∧
@@ -63,7 +63,7 @@ def NumberFieldSubmoduleCondition : Prop := FinrankConditionDimCondition fun k K
 def EncArrCondition : Prop := FrameElimCondition_2 fun k K σ _ _ _ _ _ _ D => ∀ O (v h : σ → K) i N, IsTranscendenceBasisValuation k O v i → IooCarrierCondition O (v i) → (∀ j, h j ∈ O ∧ O.valuation (v i) ^ N ≤ O.valuation (h j)) →
   O.valuation (evalInProof D h) ≤ O.valuation (evalInProof D v * ∏ j, h j) ∨ ∃ (i₀ : σ) (y : σ → K), IsTranscendenceBasisValuation k O y i₀ ∧ y i₀ = h i₀ ∧ ∀ j ≠ i₀, ∃ p ≤ N, ∃ q ≤ N, y j = h j ^ p / h i₀ ^ q
 def RangeSubmonoidEndCondition : Prop := FinrankConditionDimCondition fun k K σ _ _ _ _ _ _ _ D ξ => ∀ s m g, 1 ∈ range ξ → ValuationSubmonoidCondition k s ξ → submonoidEnd_2 k σ ∅ (range ξ) → (∀ O (u y : σ → K) i, IsTranscendenceBasisValuation k O u i →
-  ((∀ j ≠ i, u j ∈ range ξ) ∧ range y ⊆ range ξ ∧ SubringUnivCondition k O y) ∨ (∀ j, ∃ a b, ∃ p ≤ s ^ 4, ∃ q ≤ s ^ 4, u j = ξ a ^ p / ξ b ^ q) → RelativeInequalityAt D O m g 1) → g ∈ ratFuncSubmodule D m
+  ((∀ j ≠ i, u j ∈ range ξ) ∧ range y ⊆ range ξ ∧ SubringUnivCondition k O y) ∨ (∀ j, ∃ a b, ∃ p ≤ s ^ 4, ∃ q ≤ s ^ 4, u j = ξ a ^ p / ξ b ^ q) → BoundedByJacobianPow D O m g 1) → g ∈ ratFuncSubmodule D m
 def SubmoduleCardCondition_11 : Prop := submoduleInProof_53 1 fun s C => FinrankConditionDimCondition fun k K σ ι _ _ _ _ _ _ D ξ => card ι ≤ s → 1 ∈ range ξ → ValuationSubmonoidCondition k s ξ → submonoidEnd_2 k σ ∅ (range ξ) →
   ∃ M ≤ C, ∃ x : Fin M → K, range ξ ⊆ range x ∧ TrdegOverCondition k ξ C x ∧ matrixInProof_24 D x
 

@@ -84,9 +84,9 @@ private theorem distLeAdd_62 {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} 
       (Indep.mvPolynomialDvdAeval squarefreeInProof_10 hEZ fun c => Equiv.addRight ((infinitePlaceInProof c : ℤ) : ZMod ((P : ℕ) ^ sc.n))).1
     have d₁ := h₁ E'' ⟨hE''.1, by linarith [hE''.2]⟩
     have d₂ := h₂ E ⟨squarefreeInProof_10, by linarith⟩
-    have hcone : w.coneImpl P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
-        ϱ • entropyFiltration (w.A.res P) Z = w.coneImpl P sc.n a E ⊞₂ ϱ • entropyFiltration (w.A.res P) Z := by
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+    have hcone : w.localDigitFiltration P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂
+        ϱ • entropyFiltration (w.A.res P) Z = w.localDigitFiltration P sc.n a E ⊞₂ ϱ • entropyFiltration (w.A.res P) Z := by
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
       rw [← (w.core P).rangeStepEq hZImpl, ← (w.core P).isometryDistEqEq, ← (w.core P).coneIdentityMatrixEq, ← (w.core P).coneIdentityMatrixEq]
       congr 1
       have := ZeroFreeHalfPlane.Cone.spanRangeIdentity_3 (w.sys P h7) (fun c => ((infinitePlaceInProof c : ℤ) : ZMod ((P : ℕ) ^ sc.n))) J.of_applyInProof
@@ -117,9 +117,9 @@ private theorem distLeAdd_62 {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} 
         Real.binEntropy (2 * τ₀ + 2 * sc.τ) :=
       Real.binEntropy_strictMonoOn.monotoneOn ⟨hp0, by linarith⟩ ⟨by linarith, by linarith⟩ hp
     have hmul := mul_le_mul hp logInProof_153 hLogIdentity_28 (by linarith)
-    have hmodImpl : dist (w.coneImpl P sc.n a E'') (w.coneImpl P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n)))) ≤
+    have hmodImpl : dist (w.localDigitFiltration P sc.n a E'') (w.localDigitFiltration P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n)))) ≤
         4 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := by
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
       rw [(w.core P).isometryInProof.dist_eq]
       refine le_trans (ZeroFreeHalfPlane.Cone.distLeMul_5 (w.sys P h7) J.of_applyInProof (ϱ := ϱ) (fun μ _ => realInProof_140 μ) hE''.1 hInfinitePlaceIdentity) ?_
       have hs := Real.sqrt_le_sqrt (show H (fun ω => E'' ω - (E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n)))) ≤
@@ -131,10 +131,10 @@ private theorem distLeAdd_62 {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} 
       nlinarith
     rw [w.A.resIdentity, resIdentity_4 P hZImpl]
     calc dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (infinitePlaceInProof ∘ Z))) ⊞₂ ϱ • entropyFiltration (w.A.res P) Z) (w.A.reduceFiltration P (J.Y X) ⊞₂ ϱ • entropyFiltration (w.A.res P) Z)
-        ≤ dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (infinitePlaceInProof ∘ Z))) ⊞₂ ϱ • entropyFiltration (w.A.res P) Z) (w.coneImpl P sc.n a E'' ⊞₂ ϱ • entropyFiltration (w.A.res P) Z) +
-          dist (w.coneImpl P sc.n a E'' ⊞₂ ϱ • entropyFiltration (w.A.res P) Z)
-            (w.coneImpl P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ ϱ • entropyFiltration (w.A.res P) Z) +
-          dist (w.coneImpl P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ ϱ • entropyFiltration (w.A.res P) Z)
+        ≤ dist (w.A.reduceFiltration P (J.Y (mvPolynomialPolynomial_2 X (infinitePlaceInProof ∘ Z))) ⊞₂ ϱ • entropyFiltration (w.A.res P) Z) (w.localDigitFiltration P sc.n a E'' ⊞₂ ϱ • entropyFiltration (w.A.res P) Z) +
+          dist (w.localDigitFiltration P sc.n a E'' ⊞₂ ϱ • entropyFiltration (w.A.res P) Z)
+            (w.localDigitFiltration P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ ϱ • entropyFiltration (w.A.res P) Z) +
+          dist (w.localDigitFiltration P sc.n a (fun ω => E ω + ((infinitePlaceInProof (Z ω) : ℤ) : ZMod ((P : ℕ) ^ sc.n))) ⊞₂ ϱ • entropyFiltration (w.A.res P) Z)
             (w.A.reduceFiltration P (J.Y X) ⊞₂ ϱ • entropyFiltration (w.A.res P) Z) := dist_triangle4 _ _ _ _
       _ ≤ (sc.e + 0) + (4 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T + 0) + (sc.e + 0) := by
           refine add_le_add (add_le_add (le_trans (distBound _ _ _ _) ?_) (le_trans (distBound _ _ _ _) ?_)) ?_

@@ -26,7 +26,7 @@ theorem distBound_44 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsComple
     exact (distBound _ _ _ _).trans (add_le_add le_rfl ih)
 
 theorem famProductSubmodules {w : PairMemDomUpperData} {N : ℕ} {Γ : Type} [Fintype Γ] {F : Fin N → FamImpl w Γ} {S Λ e : ℝ}
-    (h : ∀ l, distLeAdd (F l) S Λ e) : distLeAdd (FamImpl.productSubmodules F) S (N * Λ) (N * e) := by
+    (h : ∀ l, distLeAdd (F l) S Λ e) : distLeAdd (FamImpl.pi F) S (N * Λ) (N * e) := by
   intro X X' hX hX' τ inlInProof_57 hτ1 hpr
   have hExpLeMul_4 : ∀ l, IsUniformLocal fun o => X o l := fun l =>
     ((iffCardSubmoduleIndep (E := fun l o => X o l)).mp hX).1 l
@@ -47,16 +47,16 @@ theorem famGtSqrt_2 {w : PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepDa
     (hσ : (Fintype.card σ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) {Q : ℕ} [NeZero Q]
     (hQ : Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ)) {a : σ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc Q (a α)) {S : ℝ}
     (hS : Fintype.card σ * Real.log Q ≤ S) :
-    distLeAdd (famBox_5 r (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) S (8 * ((r : ℝ) + 1) * r)
+    distLeAdd (famBox_5 r (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) S (8 * ((r : ℝ) + 1) * r)
       (((r : ℝ) + 1) * r * (ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card σ))) := by
   set E : ℝ := ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card σ) with hE
   have hE0 : 0 ≤ E := mul_nonneg (Real.rpow_nonneg (by linarith [sc.tEqLeSelfPowLe]) _) (Real.sqrt_nonneg _)
   have hS' : ∑ _α : σ, Real.log Q ≤ S := by
     simpa [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] using hS
-  have hy : distLeAdd (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) S 8 E :=
+  have hy : distLeAdd (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) S 8 E :=
     ResidueFamilyEstimates.famGtCard (Q := fun _ => Q) hT hσ (fun _ => hQ) J hS'
   have mulLeAdd : ∀ l : Fin (r + 1),
-      distLeAdd (FamImpl.smul ((r - (l : ℕ) : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) S (8 * r) (r * E) := by
+      distLeAdd (FamImpl.smul ((r - (l : ℕ) : ℕ) : ℝ≥0) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) S (8 * r) (r * E) := by
     intro l
     have hc : (((r - (l : ℕ) : ℕ) : ℝ≥0) : ℝ) ≤ r := by
       rw [NNReal.coe_natCast]; exact_mod_cast Nat.sub_le r l

@@ -101,7 +101,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g S hi q J P s cS)
     (hOneBound_33 α) (hXIdentity_5 α)
   choose C Y' hCf indepInProof_40 hXInProof_6 xInProof_15 hIndepEqIndepIff cf cg hcf hcg using hcvImpl
   have hLocIdentity_50 : ∀ α, Loc (pairVariables (fun ω => X'' ω α) (fun ω => Y₀ ω α)) := fun α => (hXIdentity_5 α).1
-  have hM : ∀ α, ∃ M : ℕ, ∀ ω, C α ω ≤ M := fun α => mBound_38 ((hLocIdentity_50 α).rootSharpMordellConjecture (hCf α))
+  have hM : ∀ α, ∃ M : ℕ, ∀ ω, C α ω ≤ M := fun α => mBound_38 ((hLocIdentity_50 α).of_isDeterminedBy (hCf α))
   choose M hM using hM
   let subringMvPolynomial_2 : ∀ α, MixedSampleSpace → Fin (M α + 1) := fun α ω => ⟨C α ω, Nat.lt_succ_of_le (hM α ω)⟩
   have hIntegrableGtMul : ∀ α, IsDeterminedBy (subringMvPolynomial_2 α) (C α) := fun α ω ω' h => Fin.ext h
@@ -170,7 +170,7 @@ theorem spanUnivBound (ST : LabNeZeroOfApplyScData w sc g S hi q J P s cS)
   have ho : ∀ α, -(200 * (Fintype.card σ : ℝ) * ST.scInProof.e * sc.T) ≤
       conePairing (w.spanUniv_2 J (fun α ω => X ω α)) (entropyFiltration w.A.toGaussianGeometry (subringMvPolynomial_2 α)) := by
     intro α
-    have hLoc : Loc (subringMvPolynomial_2 α) := (hLocIdentity_50 α).rootSharpMordellConjecture (hXIdentity_17 α)
+    have hLoc : Loc (subringMvPolynomial_2 α) := (hLocIdentity_50 α).of_isDeterminedBy (hXIdentity_17 α)
     have hH : H (subringMvPolynomial_2 α) ≤ ST.scInProof.T := by
       have a1 := logIdentityCardBoundLe (hLocIdentity_50 α) (hXIdentity_17 α)
       have a2 := (hXIdentity_5 α).H

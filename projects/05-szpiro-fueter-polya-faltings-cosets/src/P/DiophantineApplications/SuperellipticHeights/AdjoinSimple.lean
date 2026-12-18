@@ -28,7 +28,7 @@ private theorem logNonneg (K : Type) [Field K] [NumberField K] :
   have h := Int.one_le_abs (discr_ne_zero K)
   exact_mod_cast h
 
-private theorem abcStatementLeLog_5 {F K Ω : Type} [Field F] [NumberField F] [Field K] [NumberField K]
+private theorem ht_root_le {F K Ω : Type} [Field F] [NumberField F] [Field K] [NumberField K]
     [Field Ω] [Algebra F Ω] (φ : F →+* K) (ι : K →+* Ω) (hι : ι.comp φ = algebraMap F Ω)
     {f : F[X]} (hf : f ≠ 0) {n : ℕ} (hfnImpl : f.natDegree ≤ n) {x : K} (hx : aeval (ι x) f = 0) :
     ht x ≤ (n + 2) * (1 + rangeNatDegree_4 f) := by
@@ -210,7 +210,7 @@ private theorem mulDistinct_24 (hD : NumberFieldIntermediateField_2) (d n : ℕ)
       ι.comp φ = algebraMap F (AlgebraicClosure F) → ∀ x : K, (∃ i, ι x = a i) →
         ht x ≤ (n + 2) * (1 + rangeNatDegree_4 f) := by
     rintro K _ _ φ ι hι x ⟨i, hx⟩
-    exact abcStatementLeLog_5 φ ι hι hf hfnImpl (by rw [hx]; exact ha i)
+    exact ht_root_le φ ι hι hf hfnImpl (by rw [hx]; exact ha i)
   obtain ⟨hm₁, hPowBound_73⟩ := finrankLeLog_8 (d := d) hD hS hf hfnImpl (ha 0) (by rw [hd]; simpa using hdn 0 (by norm_num))
     (hFinrankIdentity φ₁ _ hφ₁ _ ⟨0, AdjoinSimple.algebraMap_gen F (a 0)⟩)
   have hd₁ : finrank ℚ K₁ ≤ d * n := by

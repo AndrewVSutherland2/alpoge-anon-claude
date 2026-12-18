@@ -13,13 +13,13 @@ variable {F G : Sc} {R R' k n : ℕ} {σ τ υ ι K K' : Type} {L : LieLattice n
 
 theorem monotoneSubmoduleCompletion (g : submoduleCompletion F) (R : ℕ) (h : k ≤ 9 := by omega) : A k R ≤ F R := (monotoneInProof_5 h R).trans (g.le R)
 theorem le1Impl (g : submoduleCompletion F) (R : ℕ) : R ≤ F R := monotoneSubmoduleCompletion g R (k := 0)
-theorem factorialBoundIdentity (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) : ContainsSpecialLinearImpl (F R) := b.trans (le1Impl g R)
-theorem submoduleCompletionMonotoneIterate (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (h : k ≤ 16384 := by omega) : finrankEqSubmodule^[k] R ≤ F R := (powBoundUnfold b h).trans (monotoneSubmoduleCompletion g R)
+theorem factorialBoundIdentity (g : submoduleCompletion F) (b : IsLarge R) : IsLarge (F R) := b.trans (le1Impl g R)
+theorem submoduleCompletionMonotoneIterate (g : submoduleCompletion F) (b : IsLarge R) (h : k ≤ 16384 := by omega) : finrankEqSubmodule^[k] R ≤ F R := (powBoundUnfold b h).trans (monotoneSubmoduleCompletion g R)
 theorem up (g : submoduleCompletion F) (R j k : ℕ) (h : j ≤ k := by omega) : F^[j] R ≤ F^[k] R := Function.monotone_iterate_of_id_le (le1Impl g) h R
-theorem containsSpecialLinear_2 (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (k : ℕ) : ContainsSpecialLinearImpl (F^[k] R) := b.trans (up g R 0 k)
+theorem containsSpecialLinear_2 (g : submoduleCompletion F) (b : IsLarge R) (k : ℕ) : IsLarge (F^[k] R) := b.trans (up g R 0 k)
 theorem WithTopCondition.valuationBound_10 (h : WithTopCondition F G) (R k : ℕ) (l : k ≤ 99 := by omega) : F^[k] R ≤ G R := (up h.1 R k 99).trans (h.2 R)
 theorem WithTopCondition.valuationBoundContainsSpecialLe (h : WithTopCondition F G) (R : ℕ) : A 9 R ≤ G R := (h.1.le R).trans (h.valuationBound_10 R 1)
-theorem b2Impl (b : ContainsSpecialLinearImpl R) (h : k ≤ 65536 := by omega) : k ≤ R := h.trans b
+theorem b2Impl (b : IsLarge R) (h : k ≤ 65536 := by omega) : k ≤ R := h.trans b
 
 section
 variable (l : R ≤ R')
@@ -64,13 +64,13 @@ theorem algebraMapIff_2 (f : K →+* K') (h : IsAlgebraicSubringCondition R x) :
   (Polynomial.aeval_algHom_apply f.toIntAlgHom x P).trans ((congrArg _ p.2.2.2).trans (map_zero _))⟩
 theorem memLiftsLiftsIffCoeffLifts (f : K →+* K') (i : Function.Injective f) (h : IsAlgebraicSubringCondition R (f x)) : IsAlgebraicSubringCondition R x := h.imp fun P p => ⟨p.1, p.2.1, p.2.2.1,
   i (((Polynomial.aeval_algHom_apply f.toIntAlgHom x P).symm.trans p.2.2.2).trans (map_zero f).symm)⟩
-theorem filterIff_2 (b : ContainsSpecialLinearImpl R) : IsAlgebraicSubringCondition R (1 : K) := Int.cast_one (R := K) ▸ subringInProof_14 (Int.ofNat_le.2 (b2Impl b (k := 1))) (b2Impl b)
+theorem filterIff_2 (b : IsLarge R) : IsAlgebraicSubringCondition R (1 : K) := Int.cast_one (R := K) ▸ subringInProof_14 (Int.ofNat_le.2 (b2Impl b (k := 1))) (b2Impl b)
 theorem rBound_9 {c : ℤ} (h : IsAlgebraicSubringCondition R c) : |c| ≤ R := by
   simpa using ((denIsIntegral R c (algebraMapIff_2 (Int.castRingHom ℂ) h)).2.2.2.2.2.2 c (by simp)).2
-theorem submoduleSingle [DecidableEq σ] (b : ContainsSpecialLinearImpl R) (i : σ) : submoduleInProof_32 R (Pi.single i 1 : σ → K) := fun j => by
+theorem submoduleSingle [DecidableEq σ] (b : IsLarge R) (i : σ) : submoduleInProof_32 R (Pi.single i 1 : σ → K) := fun j => by
   rw [Pi.single_apply]; split_ifs; exacts [filterIff_2 b, subringCard (b2Impl b)]
 theorem subringInProof_5.map (f : K →+* K') {M : Matrix σ τ K} (h : subringInProof_5 R M) : subringInProof_5 R (M.map f) := fun i j => algebraMapIff_2 f (h i j)
-variable (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R)
+variable (g : submoduleCompletion F) (b : IsLarge R)
 include g b
 theorem subringMonoSubringCard_2 (h : IsAlgebraicSubringCondition R x) (h' : IsAlgebraicSubringCondition R y) : IsAlgebraicSubringCondition (F R) (x + y) := subringMono (subringCard_3 h h' (b2Impl b)) (submoduleCompletionMonotoneIterate g b)
 theorem subringMonoSubringCard (h : IsAlgebraicSubringCondition R x) (h' : IsAlgebraicSubringCondition R y) : IsAlgebraicSubringCondition (F R) (x * y) := subringMono (subringCard_2 h h' (b2Impl b)) (submoduleCompletionMonotoneIterate g b)

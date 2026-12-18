@@ -259,7 +259,7 @@ theorem comapIdentity_56 {x y : MatrixMvPolynomialCondition D.n ℝ} (a : x ∈ 
     refine Submodule.smul_mem _ _ (neg_mem (vMemSubgroup_2 (i := 1) one_pos ?_))
     rw [matrixMapSmulEq, smul_mulVec, show ad D.L ℂ (comapIdentity _) *ᵥ _ = _ from comapIdentityIdentity_16 (yMemPts b) c, smul_smul]; simp
 
-theorem measureMem (l1 : SiegelModularVarieties.coefficientNormImpl) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (fullEqSingle : PtsCondition) (evalEqFderiv : SubringCharZeroCondition) (minpolyIdentity : CharZeroCardCondition) (mulMemToSubmodule : RangeBoundLieSubalgebraCondition) : PrimeIntermediateFieldCondition := by
+theorem measureMem (l1 : SiegelModularVarieties.ComplexStructureFacts) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (fullEqSingle : PtsCondition) (evalEqFderiv : SubringCharZeroCondition) (minpolyIdentity : CharZeroCardCondition) (mulMemToSubmodule : RangeBoundLieSubalgebraCondition) : PrimeIntermediateFieldCondition := by
   intro D l _ ε U a measureInProof_2 h V y hy smImpl notBallCountable ⟨e1, e2, e3Impl⟩ H ht
   obtain ⟨J, j1Impl, E, r, A, cm, P, -⟩ := fullEqSingle D.n D.L D.y₀ D.mem ⟨Nat.pos_of_ne_zero fun z => smImpl.1
     (funext fun i => (Fin.cast z i).elim0), smImpl.2⟩

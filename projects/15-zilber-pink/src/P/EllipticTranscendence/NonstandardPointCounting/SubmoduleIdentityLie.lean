@@ -10,7 +10,7 @@ noncomputable section
 
 open Filter Topology UnlikelyIntersections.F UnlikelyIntersections.GL
 
-theorem filterInProof_21 {α : Type} {T : ℕ → ℝ} {S : ArgCarrier α} (hT : submoduleInProof_26 T) (hB : ContainsSpecialLinearImpl T S) :
+theorem filterInProof_21 {α : Type} {T : ℕ → ℝ} {S : ArgCarrier α} (hT : submoduleInProof_26 T) (hB : PolynomiallyLarge T S) :
     ∀ᶠ m in filterInProof_5, (S m).Nonempty := by
   obtain ⟨η, -, h⟩ := hB
   refine h.mono fun m hm => ?_
@@ -54,7 +54,7 @@ theorem subringInProof_335 {D : CardSubMembershipCondition} {T : ℕ → ℝ} {S
     DisjointSubgroupEquivCondition D T S' g I aaImpl ddImpl :=
   ⟨h.1, h.2.1, subringInProof_58 h.2.2 hs⟩
 
-theorem andFilter {n : ℕ} {T : ℕ → ℝ} {S : SequenceOfBlowups_2 n 0} {g : ZetaCarrier_2 n} (hT : submoduleInProof_26 T) (hB : ContainsSpecialLinearImpl T S)
+theorem andFilter {n : ℕ} {T : ℕ → ℝ} {S : SequenceOfBlowups_2 n 0} {g : ZetaCarrier_2 n} (hT : submoduleInProof_26 T) (hB : PolynomiallyLarge T S)
     (h : ZetaCondition S g ∅) : False := by
   obtain ⟨δ, hδ⟩ := h
   obtain ⟨m, ⟨G, hG0Impl, hEqInProof_36, -, mvPolynomialEval_42⟩, ⟨x, hx⟩⟩ := (hδ.and (filterInProof_21 hT hB)).exists
@@ -164,11 +164,11 @@ theorem hRInProof_2 : UnlikelyIntersections.GL.SubgroupModelCondition_4 := decay
 theorem submoduleIdentityLie : UnlikelyIntersections.GL.ModelSequenceOfBlowupsCondition := by
   intro hL D T N S g hT hR hB
   classical
-  have h0 : ∀ (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n), SubringCondition_2 D T N S g → ContainsSpecialLinearImpl T S → CardCondition_29 S g 0 → False := by
+  have h0 : ∀ (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n), SubringCondition_2 D T N S g → PolynomiallyLarge T S → CardCondition_29 S g 0 → False := by
     intro S g hR hB hK
     obtain ⟨_, _, _, h1, _⟩ := hL D T N S g 0 ∅ hT hR hB hK Finset.card_empty
     omega
-  have key : ∀ (k : ℕ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n), SubringCondition_2 D T N S g → ContainsSpecialLinearImpl T S →
+  have key : ∀ (k : ℕ) (S : SequenceOfBlowups_2 D.n 0) (g : ZetaCarrier_2 D.n), SubringCondition_2 D T N S g → PolynomiallyLarge T S →
       CardCondition_29 S g k → False := by
     intro k
     induction k with
@@ -176,7 +176,7 @@ theorem submoduleIdentityLie : UnlikelyIntersections.GL.ModelSequenceOfBlowupsCo
     | succ k ih =>
       intro S g hR hB hK
       have step : ∀ 𝒥 : Finset (Finset (ContinuousDifferentiableCondition D.n)), (∀ J ∈ 𝒥, J.card = k + 1) →
-          ∃ (S' : SequenceOfBlowups_2 D.n 0) (δ : ℕ), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ 1 ≤ δ ∧
+          ∃ (S' : SequenceOfBlowups_2 D.n 0) (δ : ℕ), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ 1 ≤ δ ∧
             ∀ J ∈ 𝒥, FilterMvPolynomialCondition δ S' g J := by
         intro 𝒥
         refine Finset.induction_on 𝒥 ?_ ?_

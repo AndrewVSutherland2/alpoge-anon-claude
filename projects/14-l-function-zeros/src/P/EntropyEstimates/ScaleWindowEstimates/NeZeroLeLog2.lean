@@ -26,7 +26,7 @@ theorem neZeroLeLog_5 (hH : NeZeroMeasurableConditionCondition) (c₁ : ℕ) : �
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
     ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
     ∀ (B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N), IsUniformLocal (pairVariables B X) →
-      conePairing ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B o) (X o)))
+      conePairing ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B o) (X o)))
         (entropyFiltration w.A.toGaussianGeometry B) ≤ (sc.T ^ c₁)⁻¹ := by
   classical
   obtain ⟨cF, hHsnIdentity⟩ := ArtinLSeries.MatrixDimDimData.existsPrimeExp hH (c₁ + 1)

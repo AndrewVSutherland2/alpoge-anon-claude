@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ValuationSubringSubfieldDerivation
-open GenusImpl (CoeffCondition_2 LowStepFtopData)
+open PointedCurveNormalForms (CoeffCondition_2 LowStepFtopData)
 
 theorem hahnSeriesCoeff : SubringCoeffConditionCondition := by
   intro E _ S k u hu hS

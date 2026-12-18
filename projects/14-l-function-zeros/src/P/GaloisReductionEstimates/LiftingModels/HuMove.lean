@@ -9,7 +9,7 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 
 noncomputable section
 open scoped NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L}
@@ -51,4 +51,4 @@ theorem QuantitativeCondition.distIdentity_36 (hI : ValuationSubringDistConditio
     dist ((h.surjectiveIffValuation p).isUnitIffEval (t • u)) ((h.surjectiveIffValuation p).isUnitIffEval (t • u')) = t * dist u u' := by
   rw [(hu.smul t).topEqAlg hI p (hu'.smul t), RadialMetricAction.distIdentity]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

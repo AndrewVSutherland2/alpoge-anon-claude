@@ -59,7 +59,7 @@ theorem rationalPointGtFam {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
       (((Fintype.card σ + 1 : ℕ) : ℝ) * (K * sc.G) + 2000 * ((Fintype.card σ + 1 : ℕ) : ℝ) *
         (((Fintype.card σ + 1 : ℕ) : ℝ) * (K * sc.G + 2)) *
         Real.log (2 * (((Fintype.card σ + 1 : ℕ) : ℝ) * (K * sc.G + 2)) / (K * e₀))) / 1 ^ 3 ≤ sc.ω.Λ) :
-    FamilyOperations.RationalPointInProof (FamImpl.productSubmodules fun α => FamImpl.smul (c α) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    FamilyOperations.RationalPointInProof (FamImpl.pi fun α => FamImpl.smul (c α) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       (2 * (((Fintype.card σ + 1 : ℕ) : ℝ) * (K * sc.G + 2)))
       (((Fintype.card σ + 1 : ℕ) : ℝ) * (K * sc.G) + 2000 * ((Fintype.card σ + 1 : ℕ) : ℝ) *
         (((Fintype.card σ + 1 : ℕ) : ℝ) * (K * sc.G + 2)) *

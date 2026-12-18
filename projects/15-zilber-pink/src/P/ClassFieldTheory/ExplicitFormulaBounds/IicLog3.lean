@@ -6,7 +6,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.IicLog4
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogBound2
 import P.ClassFieldTheory.ExplicitFormulaBounds.IicLog
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -27,4 +27,4 @@ theorem iicLog (a b : ℕ → ℝ) (l n : ℝ) (hl : 0 ≤ l) (hn : 1 ≤ n)
       (logBound_351 l                       n x hl hn h.le)
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

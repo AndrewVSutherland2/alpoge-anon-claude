@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.LocalNormIndex.XEqZero
 import P.ClassFieldTheory.LocalNormIndex.ValuedLeMultiplicative
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -77,4 +77,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

@@ -105,12 +105,12 @@ theorem hasSumEqPeriodic (hl : l.Prime) {c : ℕ → ℤ}
   have hW (b : ℕ) : powerSeries_34 c ζ l b ∈ subringPowerSeries_3 :=
     gMembership_22 hJImpl fun n ↦ by
       simp [powerSeries_34, powerSeries_17, hprim.norm'_eq_one hAlgebraMapNeZero]
-  let artinLSeries : subringPowerSeries_3 := (kroneckerMapEqTrace l ⟨_, powerSeriesMembership_3⟩ ⟨_, hE⟩ ⟨_, hEE⟩
+  let argumentInProof_132 : subringPowerSeries_3 := (kroneckerMapEqTrace l ⟨_, powerSeriesMembership_3⟩ ⟨_, hE⟩ ⟨_, hEE⟩
     fun b ↦ ⟨_, hW b⟩).coeff k
   have derivationInProof_134 := coeffIdentity_268 (l := l) subringPowerSeries_3.subtype ⟨_, powerSeriesMembership_3⟩
     ⟨_, hE⟩ ⟨_, hEE⟩ (fun b ↦ ⟨_, hW b⟩) k
   simp only [Subring.subtype_apply] at derivationInProof_134
-  refine ⟨subalgebraInProof_103 T hT artinLSeries, by rw [powerSeries_49, ← derivationInProof_134]; exact hasSumPowerSeries_3 hT artinLSeries, ?_⟩
+  refine ⟨subalgebraInProof_103 T hT argumentInProof_132, by rw [powerSeries_49, ← derivationInProof_134]; exact hasSumPowerSeries_3 hT argumentInProof_132, ?_⟩
   have hmemL : ((l, 0, 1) : ℕ × ℕ × ℕ) ∈ divisorsAntidiagonalBiUnion l :=
     mulIff_5.mpr ⟨mul_one l, hAlgebraMapNeZero, zero_lt_one⟩
   have hmemB {b : ℕ} (hb : b < l) : ((1, b, l) : ℕ × ℕ × ℕ) ∈ divisorsAntidiagonalBiUnion l :=
@@ -200,13 +200,13 @@ theorem derivationEqAlgebraMap (hl : l.Prime) {k : ℕ} (hk : k ≤ l) : ∃ e :
       rw [mul_right_cancel₀ (pow_ne_zero k hT) h2]
       field_simp
       ring
-  obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff⟩ := natDegreeEqPolynomial_2 (Ideal.span {1 - ζ}) hl.pos
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136, subIff⟩ := natDegreeEqPolynomial_2 (Ideal.span {1 - ζ}) hl.pos
     (fun γ τ ↦ by simp only [hD, discriminantIdentity]) (fun n ↦ powerSeriesMemIdeal hl c rfl k _) hE
   have hP : D.map (Int.castRingHom ℂ) = P.map (algebraMap _ ℂ) :=
     pEqQ_4 fun τ ↦ by rw [← hD, subIff, eval_map_algebraMap]
   have hc' (i : ℕ) : ((D.coeff i : ℤ) : integralClosure ℤ ℂ) = P.coeff i := Subtype.ext <| by
     simpa using congrArg (coeff · i) hP
-  have hdvd (i : ℕ) : (l : ℤ) ∣ D.coeff i := nDivisibility_2 hl (ζ := ζ) rfl (hc' i ▸ BinaryPolynomialImpl i)
+  have hdvd (i : ℕ) : (l : ℤ) ∣ D.coeff i := nDivisibility_2 hl (ζ := ζ) rfl (hc' i ▸ argumentInProof_136 i)
   choose e he using hdvd
   refine ⟨e, fun h ↦ ?_, fun τ ↦ ?_⟩
   · have : P.natDegree < l := colIdentityMemValuationSubring.trans_lt (Nat.div_lt_of_lt_mul (by omega))

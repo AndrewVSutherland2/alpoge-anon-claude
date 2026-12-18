@@ -72,7 +72,7 @@ theorem addIdentity_224 (a : ι → mvPolynomialMatrix A) (g : ι → ℝ) (z) :
 
 variable (a : ι → mvPolynomialMatrix A) (c : ι → M) (Y : M → kroneckerMapTraceEnd)
 
-def comapIdentity_2 : mvPolynomialMatrix (ι × A) := ((detEqFromCols fun i => (a i).up (Y (c i)).finsuppStrictBound).mul (hidImpl Y)).comapSubmodule fun ω => (ω, c
+def comapIdentity_2 : mvPolynomialMatrix (ι × A) := ((detEqFromCols fun i => (a i).up (Y (c i)).finsuppStrictBound).mul (hidImpl Y)).comap fun ω => (ω, c
     ω.1)
 
 theorem comapSubmoduleGt_3 (hc : ∀ i j, (Y (c j)).V → c j = c i → j = i) :

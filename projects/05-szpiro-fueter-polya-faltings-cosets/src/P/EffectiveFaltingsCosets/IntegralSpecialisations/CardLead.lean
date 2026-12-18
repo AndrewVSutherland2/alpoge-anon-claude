@@ -1,6 +1,6 @@
 module
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.LamMatrixDetCondition
-public import P.EffectiveFaltingsCosets.IntegralSpecialisations.GenGenIdentity
+public import P.EffectiveFaltingsCosets.IntegralSpecialisations.GPointConditionConditionGenerator
 public import P.EffectiveFaltingsCosets.GenericPointSpecialisation.CoeffConditionMemSubmodule
 public import P.EffectiveVojtaInequality.SizeCalculusRules.GenEqAeval
 public import P.EffectiveFaltingsCosets.EffectiveSpecialisation.ExistsLogHeightMvPolynomial
@@ -141,9 +141,9 @@ theorem algebraMapEqMatrixDependent {G : ℕ → ℕ} (hL : SizeCalculus.ModelCo
   have hEquivFinIdentity_7 : ∀ s' s, Dt s (finrankEqLogHeight c ξ y ((vEqAlgebraicIndependent U T Y Φ.n).equivFin.symm s')) = if s' = s then 1 else 0 := by
     intro s' s
     have h := congrArg (algebraMap (gen (finrankEqLogHeight c ξ y)) K) (hSpanGtWithLp s' s)
-    have hx : algebraMap (gen (finrankEqLogHeight c ξ y)) K ((rootSharpMordellConjecture_2 (finrankEqLogHeight c ξ y) aevalEqPolynomial).x (cardInProof_19 (vEqAlgebraicIndependent U T Y Φ.n) s')) =
+    have hx : algebraMap (gen (finrankEqLogHeight c ξ y)) K ((pairOfGenerators (finrankEqLogHeight c ξ y) aevalEqPolynomial).x (cardInProof_19 (vEqAlgebraicIndependent U T Y Φ.n) s')) =
         finrankEqLogHeight c ξ y ((vEqAlgebraicIndependent U T Y Φ.n).equivFin.symm s') := hcoord _ (hValuationIdentity_21 s')
-    have h2 := (hDt s ((rootSharpMordellConjecture_2 (finrankEqLogHeight c ξ y) aevalEqPolynomial).x (cardInProof_19 (vEqAlgebraicIndependent U T Y Φ.n) s'))).trans h
+    have h2 := (hDt s ((pairOfGenerators (finrankEqLogHeight c ξ y) aevalEqPolynomial).x (cardInProof_19 (vEqAlgebraicIndependent U T Y Φ.n) s'))).trans h
     rw [hx] at h2
     rw [h2]
     by_cases hs : s' = s
@@ -193,24 +193,24 @@ theorem algebraMapEqMatrixDependent {G : ℕ → ℕ} (hL : SizeCalculus.ModelCo
     | inr t =>
       simp only [Sum.elim_inr, IntermediateField.algebraMap_apply]
       exact hcoord (Sum.inr (f, σ₀ t)) (show y f (σ₀ t) ≠ 0 from hy0 f (σ₀ t))
-  refine ⟨rootSharpMordellConjecture_2 (finrankEqLogHeight c ξ y) aevalEqPolynomial, cardInProof_19 (vEqAlgebraicIndependent U T Y Φ.n), algebraMap (gen (finrankEqLogHeight c ξ y)) K, e, u, σ₀,
+  refine ⟨pairOfGenerators (finrankEqLogHeight c ξ y) aevalEqPolynomial, cardInProof_19 (vEqAlgebraicIndependent U T Y Φ.n), algebraMap (gen (finrankEqLogHeight c ξ y)) K, e, u, σ₀,
     (algebraMap (gen (finrankEqLogHeight c ξ y)) K).injective, logHeightInProof_8, hSpanGtWithLp, fun i => (hcoord _ (hValuationIdentity_21 i)).trans (hEquivFinEqDep i),
     ?_, ?_, ?_, ?_⟩
   ·
     intro F _ _ z
     refine (Arithmetic.V.LastSumUnivCastSuccTheory.heightBound_2 _).trans ?_
     rw [Fin.sum_univ_succ]
-    have h0 : algebraMap (gen (finrankEqLogHeight c ξ y)) K ((rootSharpMordellConjecture_2 (finrankEqLogHeight c ξ y) aevalEqPolynomial).x 0) = 1 := by
+    have h0 : algebraMap (gen (finrankEqLogHeight c ξ y)) K ((pairOfGenerators (finrankEqLogHeight c ξ y) aevalEqPolynomial).x 0) = 1 := by
       show cardInProof_20 (finrankEqLogHeight c ξ y) 0 = 1
       simp [cardInProof_20]
     erw [h0]
     rw [valuationEqOne, logHeight₁_one, zero_add]
     refine le_of_eq_of_le (Equiv.sum_comp (Fintype.equivFin (CardCarrier γ r Y Φ.n)) (fun b =>
-      logHeight₁ (z.val (algebraMap (gen (finrankEqLogHeight c ξ y)) K ((rootSharpMordellConjecture_2 (finrankEqLogHeight c ξ y) aevalEqPolynomial).x b.succ))))).symm
+      logHeight₁ (z.val (algebraMap (gen (finrankEqLogHeight c ξ y)) K ((pairOfGenerators (finrankEqLogHeight c ξ y) aevalEqPolynomial).x b.succ))))).symm
       (Finset.sum_le_sum fun i _ => ?_)
     by_cases hi : finrankEqLogHeight c ξ y i = 0
     · have h1 : algebraMap (gen (finrankEqLogHeight c ξ y)) K
-          ((rootSharpMordellConjecture_2 (finrankEqLogHeight c ξ y) aevalEqPolynomial).x ((Fintype.equivFin (CardCarrier γ r Y Φ.n)) i).succ) = 1 := by
+          ((pairOfGenerators (finrankEqLogHeight c ξ y) aevalEqPolynomial).x ((Fintype.equivFin (CardCarrier γ r Y Φ.n)) i).succ) = 1 := by
         show cardInProof_20 (finrankEqLogHeight c ξ y) ((Fintype.equivFin (CardCarrier γ r Y Φ.n)) i).succ = 1
         simp [cardInProof_20, corollariesLogCotangent_2, hi]
       rw [h1, valuationEqOne, logHeight₁_one]
@@ -218,7 +218,7 @@ theorem algebraMapEqMatrixDependent {G : ℕ → ℕ} (hL : SizeCalculus.ModelCo
     · exact le_of_eq (congrArg (fun x => logHeight₁ (z.val x)) (hcoord i hi))
   ·
     intro f s
-    obtain ⟨b₀, hb₀⟩ : ∃ b₀ : Fin ((rootSharpMordellConjecture_2 (finrankEqLogHeight c ξ y) aevalEqPolynomial).M + 1), u f s = (rootSharpMordellConjecture_2 (finrankEqLogHeight c ξ y) aevalEqPolynomial).x b₀ :=
+    obtain ⟨b₀, hb₀⟩ : ∃ b₀ : Fin ((pairOfGenerators (finrankEqLogHeight c ξ y) aevalEqPolynomial).M + 1), u f s = (pairOfGenerators (finrankEqLogHeight c ξ y) aevalEqPolynomial).x b₀ :=
       ⟨(Fintype.equivFin (CardCarrier γ r Y Φ.n)
         (Sum.elim (fun j : U => Sum.inl (Sum.inl j.1)) (fun t : T => Sum.inr (f, σ₀ t)) (e s))).succ,
         by rw [starProjectionInProof]; rfl⟩
@@ -234,7 +234,7 @@ theorem algebraMapEqMatrixDependent {G : ℕ → ℕ} (hL : SizeCalculus.ModelCo
     | inr t => exact .inr ⟨σ₀ t, h⟩
   ·
     intro f
-    have differentiableOnEqExp : algebraMap (gen (finrankEqLogHeight c ξ y)) K ((rootSharpMordellConjecture_2 (finrankEqLogHeight c ξ y) aevalEqPolynomial).matrixDet (u f)) =
+    have differentiableOnEqExp : algebraMap (gen (finrankEqLogHeight c ξ y)) K ((pairOfGenerators (finrankEqLogHeight c ξ y) aevalEqPolynomial).matrixDet (u f)) =
         (Matrix.of fun a b : U ⊕ T => Dt (e.symm b)
           (Sum.elim (fun j : U => algebraMap k K (c j)) (fun t : T => y f (σ₀ t)) a) /
           Sum.elim (fun j : U => algebraMap k K (c j)) (fun t : T => y f (σ₀ t)) a).det := by

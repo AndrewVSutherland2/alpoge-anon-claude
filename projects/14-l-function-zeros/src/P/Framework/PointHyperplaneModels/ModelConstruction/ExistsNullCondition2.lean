@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.PointHyperplaneModels.ModelConstruction.Approx
-import P.Framework.PointHyperplaneModels.ModelConstruction.TowerConstants
+import P.Framework.PointHyperplaneModels.ModelConstruction.LevelUltraproduct
 
 @[expose] public section
 

@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TrdegIntermediateFields.ScalarColumnImage
+import P.TranscendenceValuations.TrdegIntermediateFields.ProdMulDetMem
 set_option autoImplicit false
 
 noncomputable section
@@ -168,7 +168,7 @@ theorem optionEquivLeftEqZero {c : M} (s : M) (a : ℕ) (h : δ y = s * y) : δ 
   rw [Derivation.leibniz, Derivation.leibniz_pow, h]
   cases a <;> simp <;> ring
 variable {σ : Type} [Fintype σ] [DecidableEq σ]
-def rootsInProof (E : σ → Derivation k M M) (Θ : M) (O : ValuationSubring M) : Prop := KillKillData k O ∧ ∀ g, RelativeInequalityAt E O 1 g 1 → O.valuation g ≤ O.valuation Θ
+def rootsInProof (E : σ → Derivation k M M) (Θ : M) (O : ValuationSubring M) : Prop := KillKillData k O ∧ ∀ g, BoundedByJacobianPow E O 1 g 1 → O.valuation g ≤ O.valuation Θ
 theorem valuationSubringInProof_2 {E : σ → Derivation k M M} {ϖ s : M} (h : W ϖ = exp (-1)) (o : ∀ c, W (algebraMap k M c) ≤ 1) (T : Matrix σ σ M)
     (mvPolynomialIff : ∀ r x, W x ≤ 1 → W (∑ a, T r a * E a x) ≤ 1) (s0 : s ≠ 0) (l : W s ≤ W T.det) : rootsInProof E s⁻¹ W.valuationSubring := by
   refine ⟨⟨isDiscreteValuationRingNeTop W h, o⟩, fun g ⟨u, m, b⟩ => (W.isEquiv_valuation_valuationSubring _ _).1 ?_⟩
@@ -236,7 +236,7 @@ theorem degreeOfLeN : ∃ W : Valuation M ℤᵐ⁰, rootsInProof E (y ^ 2)⁻¹
     · simp [n]
     · exact mul_le_mul_left (by rw [Valuation.one_apply_of_ne_zero n]; exact Valuation.one_apply_le_one _) _
 
-theorem coneImpl (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) {P : ValuationSubring K} {u : σ → K} {i : σ} (natDegreeBound : IsTranscendenceBasisValuation k P u i) (un : IooCarrierCondition P (u i)) (μ : ℕ) :
+theorem exists_valuation_mul_pow_le_one_iff (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) {P : ValuationSubring K} {u : σ → K} {i : σ} (natDegreeBound : IsTranscendenceBasisValuation k P u i) (un : IooCarrierCondition P (u i)) (μ : ℕ) :
     ∃ W : Valuation M ℤᵐ⁰, rootsInProof E (y ^ 2)⁻¹ W.valuationSubring ∧ subgroupInProof_8 K y W ∧ ∀ c (a : ℕ) π, IooCarrierCondition P π →
       (P.valuation (c * π ^ (a - a ⌈/⌉ μ)) ≤ P.valuation (evalInProof D u ^ a) ↔ W (algebraMap K M c * y ^ a) ≤ 1) := by
   classical

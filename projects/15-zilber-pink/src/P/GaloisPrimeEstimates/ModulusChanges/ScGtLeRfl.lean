@@ -20,8 +20,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
@@ -35,8 +35,8 @@ theorem submoduleGt_100 (sc : UltrafilterTendstoAtTopRepData) (σ : L ≃ₐ[ℚ
     (a : Unit × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) {G₀ e₀ : ℝ}
     (J₁ : w.NeZeroSubmoduleZModDigitsData sc.ω 1 q sc.n a₁ G₀ G₀ e₀ sc.τ e₀) (J₂ : w.NeZeroSubmoduleZModDigitsData sc.ω σ q sc.n a₂ G₀ G₀ e₀ sc.τ e₀)
     (hcone : ∀ (P : Nat.Primes) (E : Unit × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n)), (∀ i, IsUniformLocal (E i)) →
-      (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i)) =
-        w.derivationInProof.coneImpl P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.coneImpl P sc.n a₂ (E ((), σ)))
+      (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i)) =
+        w.derivationInProof.localDigitFiltration P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.localDigitFiltration P sc.n a₂ (E ((), σ)))
     (hω : w.subalgebraInProof sc.ω) (he₀ : 0 < e₀) (he : 60 * e₀ ≤ sc.e) (hG₀ : 1 ≤ G₀)
     (logInProof_163 : Real.log (G₀ / e₀) ≤ sc.T) (hG : 200 * w.algebraMapInProof * sc.T * G₀ ≤ sc.G)
     (Y : MixedSampleSpace → expIdentity w.D q) (hY : IsUniformLocal Y) :
@@ -135,7 +135,7 @@ theorem submoduleGt_100 (sc : UltrafilterTendstoAtTopRepData) (σ : L ≃ₐ[ℚ
   rintro P _ ⟨⟨h₁, h₂⟩, hm⟩ E hE
   have hHyx : ∀ i, IsUniformLocal (E i) := quantitativeInProof_22 w hE
   convert_to dist (w.polynomialIdentity P (J₁.Y Y ⊞₂ J₂.Y Y))
-      (w.derivationInProof.coneImpl P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.coneImpl P sc.n a₂ (E ((), σ))) ≤ sc.e using 2
+      (w.derivationInProof.localDigitFiltration P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.localDigitFiltration P sc.n a₂ (E ((), σ))) ≤ sc.e using 2
   · exact hcone P E hHyx
   have hh₁ : w.DigitsCondition P sc.n sc.τ (E ((), 1)) (fun o => lieLeNorm (w.linearIndependentMemSubmodule 1) (Y o)) :=
     ⟨hHyx _, by simpa only [one_smul] using hE.2 () 1⟩
@@ -147,16 +147,16 @@ theorem submoduleGt_100 (sc : UltrafilterTendstoAtTopRepData) (σ : L ≃ₐ[ℚ
   have hvImpl : (boxSum Finset.univ fun i => w.polynomialIdentity P (u i)) = w.polynomialIdentity P (J₁.Y Y) ⊞₂ w.polynomialIdentity P (J₂.Y Y) :=
     LevelLift.spanIdentity_6 _
   have hlip := distBound_7 (Finset.univ : Finset (Fin 2)) (fun i => w.polynomialIdentity P (u i))
-    ![w.derivationInProof.coneImpl P sc.n a₁ (E ((), 1)), w.derivationInProof.coneImpl P sc.n a₂ (E ((), σ))]
+    ![w.derivationInProof.localDigitFiltration P sc.n a₁ (E ((), 1)), w.derivationInProof.localDigitFiltration P sc.n a₂ (E ((), σ))]
   rw [hvImpl, LevelLift.spanIdentity_6, Fin.sum_univ_two] at hlip
-  have hd₁ : dist (w.polynomialIdentity P (J₁.Y Y)) (w.derivationInProof.coneImpl P sc.n a₁ (E ((), 1))) ≤ e₀ := h₁ _ hh₁
-  have hd₂ : dist (w.polynomialIdentity P (J₂.Y Y)) (w.derivationInProof.coneImpl P sc.n a₂ (E ((), σ))) ≤ e₀ := h₂ _ hh₂
+  have hd₁ : dist (w.polynomialIdentity P (J₁.Y Y)) (w.derivationInProof.localDigitFiltration P sc.n a₁ (E ((), 1))) ≤ e₀ := h₁ _ hh₁
+  have hd₂ : dist (w.polynomialIdentity P (J₂.Y Y)) (w.derivationInProof.localDigitFiltration P sc.n a₂ (E ((), σ))) ≤ e₀ := h₂ _ hh₂
   rw [hvImpl] at hm
   calc dist (w.polynomialIdentity P (J₁.Y Y ⊞₂ J₂.Y Y))
-        (w.derivationInProof.coneImpl P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.coneImpl P sc.n a₂ (E ((), σ)))
+        (w.derivationInProof.localDigitFiltration P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.localDigitFiltration P sc.n a₂ (E ((), σ)))
       ≤ dist (w.polynomialIdentity P (J₁.Y Y ⊞₂ J₂.Y Y)) (w.polynomialIdentity P (J₁.Y Y) ⊞₂ w.polynomialIdentity P (J₂.Y Y)) +
           dist (w.polynomialIdentity P (J₁.Y Y) ⊞₂ w.polynomialIdentity P (J₂.Y Y))
-            (w.derivationInProof.coneImpl P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.coneImpl P sc.n a₂ (E ((), σ))) := dist_triangle _ _ _
+            (w.derivationInProof.localDigitFiltration P sc.n a₁ (E ((), 1)) ⊞₂ w.derivationInProof.localDigitFiltration P sc.n a₂ (E ((), σ))) := dist_triangle _ _ _
     _ ≤ (20 * ((2 : ℕ) : ℝ) * e₀ + sc.e / 4) + (e₀ + e₀) := by
         refine add_le_add hm (hlip.trans ?_)
         exact add_le_add (by simpa [hu] using hd₁) (by simpa [hu] using hd₂)
@@ -168,7 +168,7 @@ theorem scGtLeRfl (sc sc₁ sc' : UltrafilterTendstoAtTopRepData) (g : TendstoFi
     (hτ' : sc'.τ ≤ sc.τ) (heImpl : 60 * (Fintype.card w.D : ℝ) * sc.e ≤ sc'.e)
     (cardInProof_134 : (Fintype.card w.D : ℝ) * sc.e + sc'.e / 2 ≤ 1 / 10)
     (hG' : 50 * w.algebraMapInProof * ((Fintype.card w.D : ℝ) + 2) ^ 2 * sc'.T * sc.G ≤ sc'.G) (differentiableOnEqExp : Real.log (sc.G / sc.e) ≤ sc'.T)
-    (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : TowerConstantsImpl g Lp) (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K) {adjoinMembership : ℕ} [NeZero adjoinMembership]
+    (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : AntitoneWindowProfile g Lp) (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K) {adjoinMembership : ℕ} [NeZero adjoinMembership]
     (prodMulDistribHprod : 10 * (Fintype.card w.D : ℝ) * sc.Y ^ sc.n ≤ sc'.τ * adjoinMembership)
     (adjoinMembership_3 : w.AtTopMeasureCondition sc₁ 1 adjoinMembership (g.icoIndicator iA tA)) (adjoinMembership_35 : w.AtTopMeasureCondition sc σ adjoinMembership (finiteTypeEqSpec.rangeCardBound iA))
     (Y : MixedSampleSpace → expIdentity w.D adjoinMembership) (hYLePow : IsUniformLocal Y) :
@@ -215,4 +215,4 @@ theorem scGtLeRfl (sc sc₁ sc' : UltrafilterTendstoAtTopRepData) (g : TendstoFi
   rw [hK₁, hK₂] at hres
   exact hres
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory

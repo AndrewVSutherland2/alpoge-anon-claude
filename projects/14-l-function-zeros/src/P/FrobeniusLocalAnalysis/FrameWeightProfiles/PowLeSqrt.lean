@@ -195,7 +195,7 @@ theorem distLePow_26 : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionDa
     rw [← NNReal.coe_pos, normAddLe]
     exact mul_pos (mul_pos (lt_of_lt_of_le (mul_pos (pow_pos hP0 3) (pow_pos hPowEqPowPos_16 30)) hPowBound_80) hP0)
       (mul_pos hP0 (pow_pos hPowEqPowPos_16 7))
-  have hsecImpl := ArtinLSeries.LamDenseIsDenseLamData.sectorImpl E.S.surjectiveIffValuation hy hz n hvol ht0Impl
+  have hsecImpl := ArtinLSeries.LamDenseIsDenseLamData.b_add_sub_le_b_box E.S.surjectiveIffValuation hy hz n hvol ht0Impl
   have hD1 := mulLeMatrix_16 E hy hz t
   have hD2Impl := mulLeMatrix_16 E hz hy t
   rw [matrixIdentity (E.S.polynomialIdentity z), matrixIdentity z] at hD2Impl

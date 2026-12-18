@@ -7,7 +7,7 @@ import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.IdealLSeries.SubmonoidDepEqAsIdeal
 import P.ClassFieldTheory.IdealLSeries.HeightOneSpectrumIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -59,4 +59,4 @@ theorem submonoidDepIdentity_2 (hr : NumberFieldIsGaloisCondition) (hab : ∀ a 
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

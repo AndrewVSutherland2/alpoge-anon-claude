@@ -152,7 +152,7 @@ theorem monoIdentity_2 {σ : Type} [Fintype σ] (M : σ → IsPrimeTrdegConditio
 
 variable {t : Ω} {x : K} {B : IsPrimeTrdegCondition K →ₗ[ℚ] IsPrimeTrdegCondition K →ₗ[ℚ] ℝ}
 
-theorem valueNonneg_82 (hB : FinEffectiveFormFinsuppBundleData L t x B) {S : Finset F} (h : rootsInProof S) {D : IsPrimeTrdegCondition K} (hD : EffectiveFormImpl L Ω D) : 0 ≤ B (isAlgClosedIsLocalRing K S) D := by
+theorem valueNonneg_82 (hB : FinEffectiveFormFinsuppBundleData L t x B) {S : Finset F} (h : rootsInProof S) {D : IsPrimeTrdegCondition K} (hD : IsEffective L Ω D) : 0 ≤ B (isAlgClosedIsLocalRing K S) D := by
   obtain ⟨T, -, e⟩ := univIdentity_7 (h.integrableGtNorm (K := K))
   rw [isAlgClosedIsLocalRing, e]
   exact hB.finInProof_2 T D hD
@@ -215,7 +215,7 @@ theorem readConditionGtProd {J : Type} [Fintype J] {S : J → Finset F} (h : ∀
   rw [prodLeDegree, prodIdentity_122 _ fun j _ => (h j).pow _]
   exact Finset.prod_congr rfl fun j _ => (powIdentity_473 (h j) _ V).symm
 
-theorem effectiveForm_6 {S : Finset F} (h : rootsInProof S) : EffectiveFormImpl L Ω (isAlgClosedIsLocalRing K S) :=
+theorem effectiveForm_6 {S : Finset F} (h : rootsInProof S) : IsEffective L Ω (isAlgClosedIsLocalRing K S) :=
   let ⟨s, hs, h0⟩ := h
   valuationBound_29.mpr ⟨algebraMap F K s, by simpa using h0, fun V _ => valuationBound_27 h V hs⟩
 
@@ -263,7 +263,7 @@ theorem submoduleInProof_412 (l : List F) : submoduleInProof_43 L Ω F (sumInPro
   let ⟨_, h, e⟩ := existsReadCondition_2 (L := L) (Ω := Ω) (K := K) l
   (submoduleInProof_139 h).congr e
 
-theorem effectiveForm_22 (l : List F) : EffectiveFormImpl L Ω (sumInProof_7 K l) :=
+theorem effectiveForm_22 (l : List F) : IsEffective L Ω (sumInProof_7 K l) :=
   let ⟨_, h, e⟩ := existsReadCondition_2 (L := L) (Ω := Ω) (K := K) l
   e.natDegreeNeEval.effectiveForm_2 (effectiveForm_6 h)
 
@@ -290,7 +290,7 @@ theorem closedInProof_12 (N : IsPrimeTrdegCondition K) : ClosedImpl Ω (aevalNeI
 
 omit [IsScalarTower Ω F K] in
 theorem addGtN (N : IsPrimeTrdegCondition K) : CharZeroInjectiveCondition L Ω F (fun D => aevalNeIdeal F (N + D)) fun _ : Unit => N where
-  statement_eq_proof_type D D' h V hV := by simp only [aevalNeIdeal, addBound_14, h V hV]
+  congr D D' h V hV := by simp only [aevalNeIdeal, addBound_14, h V hV]
   down D u V φ h h' := by
     simp only [aevalNeIdeal, Set.mem_setOf_eq, ← add_assoc, addBound_14 (N + D), maxIdentity_8, smul_eq_mul, map_mul] at h h' ⊢
     rcases le_total (V.valuation (algebraMap F K u)) 1 with hu | hu

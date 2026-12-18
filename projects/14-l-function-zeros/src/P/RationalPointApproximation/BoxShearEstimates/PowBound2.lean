@@ -4,7 +4,7 @@ public import Mathlib
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GoodReductionSumAttachTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GoodReductionSumAttachTheory
 
 theorem logBound_203 {c r ρ H t : ℝ} (hc : 0 ≤ c) (hr0 : 0 ≤ r) (hr : r ≤ ρ) (hLe_69 : 3 ≤ ρ) (hH : 1 ≤ H)
     (ht0Impl : 0 ≤ t) (ht : t ≤ Real.log H) :
@@ -103,4 +103,4 @@ theorem powBoundInProof_306 {S δ r X Λ : ℝ} (hS : 100 ≤ S) (hδ : 1 / S �
       _ = δ * (δ ^ 2 * Λ) := by ring
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GoodReductionSumAttachTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GoodReductionSumAttachTheory

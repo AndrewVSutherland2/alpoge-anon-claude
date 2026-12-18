@@ -1,7 +1,7 @@
 module
 
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.SubmoduleSystemIdentity
-public import P.BinaryFormInterpolation.NodeTaylorMatrices.DegBound
+public import P.BinaryFormInterpolation.NodeTaylorMatrices.DirectSumBound3
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.AddBound
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.IntegralFinsetSumMeasureBotUnique
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.DirectedE
@@ -9,7 +9,7 @@ public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.Matrix2
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.RelBound
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubBound
 public import P.GaloisGaussianGeometry.BaseGeometryExistence.HdiagDiagonal
-public import P.Framework.GaussianModels.StepRankIntegrals.MatrixEqInl
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound5
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.FromRowsFromCols
 
 @[expose] public section
@@ -103,8 +103,8 @@ theorem degBoundInProof_15 (d : ArakelovDegree A) (hk : 1 ≤ k) (E : Arithmetic
     exact ArithmeticGaussianGeometry.submoduleSystem fun _ => hW.word _
   have hle : SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2)) ≤
       ArithmeticGaussianGeometry.directSumSubspace (subInProof_20 E s n (2 * ∑ v, s v + 1)) Z := by
-    rw [SubmoduleSystem.Sub.directSumSubmodulesIdentity_2]
-    refine SubmoduleSystem.Sub.directSumSubmodulesBound (le_iInf fun v => submoduleSystemBound_19 E v _ _ fun i => ?_) ?_
+    rw [SubmoduleSystem.Sub.directSumIdentity_2]
+    refine SubmoduleSystem.Sub.directSumBound (le_iInf fun v => submoduleSystemBound_19 E v _ _ fun i => ?_) ?_
     · have h1 : W (n + 2) ≤ W (n + 1) := hW.anti (by omega)
       have h2 := hW.le v n
       have h3 : (E.z v).step ((n : ℝ) * s v) ≤ (E.z v).step (((n * s v : ℤ) : ℝ) - (i : ℕ)) :=

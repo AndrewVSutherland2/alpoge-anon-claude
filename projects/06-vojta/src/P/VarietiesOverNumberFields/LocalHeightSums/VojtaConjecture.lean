@@ -29,10 +29,10 @@ theorem mvPolynomialBoundedDegree_6 (σ : Type) [Finite σ] (e : ℕ) : {H : MvP
     refine abs_le.1 ?_
     rw [← Int.natCast_natAbs]
     exact_mod_cast small hH _
-  · intro H hH H' hHImpl statement_eq_proof_type
+  · intro H hH H' hHImpl argumentInProof_159
     ext s
     by_cases hs : s ∈ H.support ∨ s ∈ H'.support
-    · have h := congrFun statement_eq_proof_type fun i => ⟨s i, hs.elim (low hH · i) (low hHImpl · i)⟩
+    · have h := congrFun argumentInProof_159 fun i => ⟨s i, hs.elim (low hH · i) (low hHImpl · i)⟩
       simpa only [Fin.val_mk, Finsupp.equivFunOnFinite_symm_coe] using h
     · rw [not_or, MvPolynomial.mem_support_iff, MvPolynomial.mem_support_iff, not_not, not_not] at hs
       rw [hs.1, hs.2]
@@ -299,11 +299,11 @@ theorem posClosed_2 {G : ℕ → ℕ} {T : ℕ → ℕ → ℕ} (h : VojtaExplic
 open Arithmetic.V.SharpForm
 
 theorem towerAbcStatementLe (b b' j j' : ℕ) (hb : b ≤ b') (hj : j ≤ j') : threeFold b j ≤ threeFold b' j' := by
-  have towerImpl (h : ℕ) {x y : ℕ} (le : x ≤ y) : AbcStatement.tower h x ≤ AbcStatement.tower h y := by
+  have argumentInProof_163 (h : ℕ) {x y : ℕ} (le : x ≤ y) : AbcStatement.tower h x ≤ AbcStatement.tower h y := by
     induction h with
     | zero => exact le
     | succ h ih => exact Nat.pow_le_pow_right two_pos ih
-  exact towerImpl 3 ((Nat.pow_le_pow_left (Nat.add_le_add_right hj 2) _).trans (Nat.pow_le_pow_right (Nat.succ_pos _)
+  exact argumentInProof_163 3 ((Nat.pow_le_pow_left (Nat.add_le_add_right hj 2) _).trans (Nat.pow_le_pow_right (Nat.succ_pos _)
     (Nat.pow_le_pow_right two_pos (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (Nat.add_le_add_right hb 1) 5)))))
 
 open Arithmetic.V.SchemeSetting in

@@ -50,14 +50,14 @@ theorem mulNeZeroSmulSmul_2 (u0 : U0Impl) (matrixMembership : FinrankValuationCo
   choose ψ q1Impl q2Impl using hψ
   have q3Impl : ∀ b, constantCoeff (MvPowerSeries.X b ^ p + p • ψ b) = 0 := fun b => by
     simp only [q2Impl, map_sub, map_mul, algebraMapIdentity_3, ex, h3, constantCoeff_C, mul_one, sub_self]
-  have q4Impl : ∀ b d, coeff (.single d 1) (ψ b) = ((p : ℂ)⁻¹ • zilberPinkConjectureEqToL x I τ Φ) b d := fun b d => by
+  have q4Impl : ∀ b d, coeff (.single d 1) (ψ b) = ((p : ℂ)⁻¹ • linearPartMatrix x I τ Φ) b d := fun b d => by
     have a := congrArg (coeff (.single d 1)) (q2Impl b)
     have a' := congrArg (coeff (.single d 1)) h2
     rw [map_add, coeff_X_pow, if_neg (fun e => G.1.one_lt.ne (by simpa using congrArg Finsupp.degree e)), map_nsmul, map_sub,
       coeffEqZero_50, coeffEqConstantCoeff_2, algebraMapIdentity_3, ex, h3, t1, nsmul_eq_mul] at a
     rw [coeffEqConstantCoeff_2, algebraMapIdentity_3, ex, x1, h3, t1, ← map_one C, coeffEqZero_50] at a'
     refine (eq_inv_mul_iff_mul_eq₀ p0).2 ?_
-    rw [zilberPinkConjectureEqToL, of_apply]
+    rw [linearPartMatrix, of_apply]
     linear_combination a + T.ev x (m.z (I b.succ)) * a'
   obtain ⟨ε, e1, e2, e3Impl⟩ := new V p T.n π ψ S₀ (sublatticeSub S _) G.1 lt pi (fun F => sublatticeSubIffCoeff.trans ((forall_congr' fun a => hs _).trans forall_and))
     (fun b => ⟨q1Impl b, by simpa [G.1.ne_zero] using q3Impl b, (hS b).1, (hS b).2.1, by simp only [q4Impl]; exact (hS b).2.2⟩)

@@ -34,7 +34,7 @@ theorem matrixBindEmpty (z : modelInProof_2 m R) (h : elimInProof_4 m R x) (k : 
   exact subringMono e ((powBoundUnfold z.1).trans grImpl.iterateAttributeLe)
 theorem containsSpecialLinearSubringMono (z : modelInProof_2 m R) (h : elimInProof_4 m R x) (k : SubringMonoCondition m R f) : IsAlgebraicSubringCondition (F (F R)) (T.ev x f) := by
   obtain ⟨Q, a, b, c, e⟩ := k
-  have B : ContainsSpecialLinearImpl (F R) := z.1.trans (grImpl.auxTerm R)
+  have B : IsLarge (F R) := z.1.trans (grImpl.auxTerm R)
   refine subringMono (rangeInProof_17 (p := Q.map (T.ev x : T.R →+* ℂ)) (K.P.starIdentity B) (a.map _).ne_zero (Polynomial.natDegree_map_le.trans (b.trans (grImpl.auxTerm R)))
     (fun i => ?_) ?_) ((powBoundUnfold B).trans grImpl.iterateAttributeLe)
   · rw [Polynomial.coeff_map]; exact matrixBindEmpty grImpl z h (c i)
@@ -73,9 +73,9 @@ theorem matInProof_3 (colIdentityIntegrableGt : CoprimeSubalgebraConditionCondit
   exact a c _ ((Nat.Prime.coprime_iff_not_dvd hp).2 fun t => (b j).2 p hp t (Dvd.intro _ rfl)).symm (.inl (b j)) η k η
     (Subgroup.mem_zpowers η)
 
-theorem obta (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (rangeLeStar : N.NumberFieldSubmoduleCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (tm : HeckeFrobenius.MBImpl.ForAllDataIsLocalRingCondition) (injSubringIdentity : HeckeFrobenius.SubringIsDomainCondition) (u0 : IntegralExpansions.U0Impl) (sub : IntegralExpansions.GeneralTypeIsAlgebraicCondition) (inj : IntegralExpansions.ValuationSubringAevalCondition)
+theorem obta (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (rangeLeStar : N.NumberFieldSubmoduleCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (tm : HeckeFrobenius.MBImpl.ForAllDataIsLocalRingCondition) (injSubringIdentity : HeckeFrobenius.SubringIsDomainCondition) (u0 : IntegralExpansions.U0Impl) (sub : IntegralExpansions.GeneralTypeIsAlgebraicCondition) (inj : IntegralExpansions.ValuationSubringAevalCondition)
     (matrixMemSubgroup : HeckeFrobenius.SubmoduleValuationCondition) (valuationCen : HeckeFrobenius.ValuationRationalPointCondition_2) (secInProof_10 : HeckeFrobenius.MvPolynomialSubgroupCondition) (derivationIdentity_6 : HeckeFrobenius.SubgroupExtCondition) (pderivGt : HeckeFrobenius.matrixInProof_72) (iffNeZero : HeckeFrobenius.SubmoduleCompletionCoprimeCondition) (ext : HeckeFrobenius.PtsMatrixCondition) (detMatrix : SubgroupMvPolynomialCondition F S) (submoduleFiniteDimensional : AlgSubfieldCondition F)
-    (cardEqNatDegree : PolynomialSubringCondition F) (cp : UltrafilterFilterCondition F S) (oneLtLog : MvPolynomialSubgroupCondition F) (inlLeExp : DynamicalSettingImpl F S) (adjoinIffDetMatrix : ElimMvPolynomialCondition F S) (valuationLeFinrank : SubalgebraCastCondition F) (msInProof : SubalgebraTopCondition_2 F S) (colIdentityIntegrableGt : CoprimeSubalgebraConditionCondition_2 F S)
+    (cardEqNatDegree : PolynomialSubringCondition F) (cp : UltrafilterFilterCondition F S) (oneLtLog : MvPolynomialSubgroupCondition F) (inlLeExp : HeckeOrbitDenseModP F S) (adjoinIffDetMatrix : ElimMvPolynomialCondition F S) (valuationLeFinrank : SubalgebraCastCondition F) (msInProof : SubalgebraTopCondition_2 F S) (colIdentityIntegrableGt : CoprimeSubalgebraConditionCondition_2 F S)
     (al : PrimeValuationSubringCondition_2 F S) (aevalIdentity_6 : AlgebrCondition F) (subMembership : SubringSubCondition) : CoprimeCondition (casesZero F) S := by
   intro D c 𝔱 M T o m R factorialBoundIdentity zzImpl
   classical
@@ -89,7 +89,7 @@ theorem obta (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (r
   obtain ⟨ρ, hSec_6⟩ := cardEqNatDegree _ _ _ l.one.1 b₁
   obtain ⟨T', m', e, L, -, ms, leCiSupBddAboveRangeLe, lb, lp, differentiableAtGtTop⟩ := msInProof _ _ _ _ o m (F (F R)) zzImpl.up _ _ _ _ o₁ m₁ _ z z₁ (powBoundInProof_34 subalgebraInProof_272) (subringMonoMatrix sz) l.natDegreeEqQ.1
   refine withReducibleLeRfl_3 (inlLeExp _ _ ρ _ _ _ o₁ m₁ _ hSec_6 z₁) fun r _ hr colIdentity den x pxImpl submatrixInProof I => ?_
-  have := grImpl.subMemSubmodule (show ContainsSpecialLinearImpl r from show 65536 ≤ r by omega)
+  have := grImpl.subMemSubmodule (show IsLarge r from show 65536 ≤ r by omega)
   have c1 : c = matrixInProof_4 (φ.map Int.cast) *ᵥ D₁.y₀ + z := matrixEqCast_5 (φ := φ) ▸ l.pt.1
   obtain ⟨y, a, t₀, ry, pyImpl, e1, e2⟩ : ∃ (y : T'.X) (a : _) (t : ℂˣ), elimInProof_4 m' (F (F (F (F (F r))))) y ∧ o₁.pr (e.x y) = D₁.y₀ ∧
       t.1 = L.s a y ∧ x = t • L.l y := by
@@ -182,7 +182,7 @@ theorem casesZero_5 (secInProof_7 : IntegralExpansions.FinrankValuationCondition
   obtain ⟨x₀, hContinuousIdentity_3, hx₀⟩ := (adjoinIffDetMatrix _ _ _ _ o m _ zzImpl).1 c hValueNonneg_31 factorialBoundIdentity.2.2.1
   obtain ⟨s₀, hs₀⟩ : ∃ s : ℂˣ, x₀ = s • o.sec c := (o.im.2 _ _).1 ((o.sc c hValueNonneg_31.1).1.trans hContinuousIdentity_3.symm)
   refine withReducibleLeRfl_3 (detMatrixInj D c 𝔱 M T o m R factorialBoundIdentity zzImpl) fun r _ hr colIdentity hLr => ?_
-  have := grImpl.subMemSubmodule (show ContainsSpecialLinearImpl r from show 65536 ≤ r by omega)
+  have := grImpl.subMemSubmodule (show IsLarge r from show 65536 ≤ r by omega)
   choose W _ hIsIntegralIdentity_19 hWEqPolynomial toLexInProof_11 using fun q : hfInProof_3 c 𝔱 × toLexInProof m => hLr q.1.1 q.1.2 x₀ hContinuousIdentity_3 hx₀.up q.2
   refine impValuationSubring (maxGt (maxGt (maxGtLeISup toLexInProof_11) (matInProof_3 grImpl colIdentityIntegrableGt al zzImpl.up hr)) (maxGt (maxGt (impPrime (adjoinIffDetMatrix _ _ _ _ o m _ zzImpl).2) (impPrimeGt_2 hx₀.mvPolynomialEqAeval))
     (impPrimeFactorialPosLt (F (F r))))) fun p v hp ⟨⟨h1, h3Impl⟩, ⟨⟨differentiableAtInProof_33, _⟩, h5⟩, h6Impl⟩ Δ x hΔ hxc h3InProof => ?_

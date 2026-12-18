@@ -31,7 +31,7 @@ theorem up (a : ∀ i, R.A i ≠ 0 ↔ ∀ᶠ k in 𝒰, (S k).A i ≠ 0)
 end EventuallyExistsIffDvdIffTheory
 
 open EventuallyExistsIffDvdIffTheory in
-theorem boundedDegree_43 (h : ValuationSubringData_2) : LaurentExpansions.BoundedDegreeImpl := by
+theorem boundedDegree_43 (h : ValuationSubringData_2) : LaurentExpansions.UniformExpansionBound := by
   intro Φ g m hg
   unfold IsAlgClosedCharZeroCondition_9
   by_contra! H

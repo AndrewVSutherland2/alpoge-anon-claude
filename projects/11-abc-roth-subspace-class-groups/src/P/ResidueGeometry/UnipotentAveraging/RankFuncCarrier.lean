@@ -132,15 +132,15 @@ theorem distBound_56 (P : Nat.Primes) {m k : ℕ} (hk : 8 * k ≤ (P : ℕ)) (hm
       3 * √(𝔼 i : Fin (m + 1), dist (g (i + 1) • z₀) (ξ (boxSubmoduleZMod_2 ℚ i)) ^ 2) + 2 * δ := by
   obtain ⟨i, i', off, e, sum⟩ := addEqPow_4 (K := AlgebraicClosureZMod P) P P.2.pos hk hm c
     fun i => dist (g (i + 1) • z₀) (ξ (boxSubmoduleZMod_2 ℚ i))
-  have statement_eq_proof_type : (((i' : ℕ) + 1 : ℕ) : AlgebraicClosureZMod P) = (((i : ℕ) + 1 : ℕ) : AlgebraicClosureZMod P) := by
+  have argumentInProof_159 : (((i' : ℕ) + 1 : ℕ) : AlgebraicClosureZMod P) = (((i : ℕ) + 1 : ℕ) : AlgebraicClosureZMod P) := by
     rw [e, add_right_comm, Nat.cast_add _ (P : ℕ), CharP.cast_eq_zero (AlgebraicClosureZMod P) P, add_zero]
   have h₁ : dist (A.reduceFiltration P (ξ (boxSubmoduleZMod_2 ℚ i))) (finiteIndexInProof _) ≤ δ := h _ off
-  have h₂ : dist (A.reduceFiltration P (ξ (boxSubmoduleZMod_2 ℚ i'))) (finiteIndexInProof _) ≤ δ := h _ (statement_eq_proof_type ▸ off)
+  have h₂ : dist (A.reduceFiltration P (ξ (boxSubmoduleZMod_2 ℚ i'))) (finiteIndexInProof _) ≤ δ := h _ (argumentInProof_159 ▸ off)
   have d₁ := distBound_3 P (ξ (boxSubmoduleZMod_2 ℚ i)) (g (i + 1) • z₀)
   have d₂ := distBound_3 P (g (i' + 1) • z₀) (ξ (boxSubmoduleZMod_2 ℚ i'))
   have shift : dist (g (i' + 1) • A.reduceFiltration P z₀) (g (i + 1) • A.reduceFiltration P z₀) = dist (g P • A.reduceFiltration P z₀) (A.reduceFiltration P z₀) := by
     rw [e, add_right_comm, hg, mul_smul, _root_.dist_smul]
-  rw [statement_eq_proof_type] at h₂
+  rw [argumentInProof_159] at h₂
   rw [resIdentity_7, dist_comm (ξ _)] at d₁
   rw [resIdentity_7] at d₂
   have t₁ := dist_triangle4 (g (i' + 1) • A.reduceFiltration P z₀) (A.reduceFiltration P (ξ (boxSubmoduleZMod_2 ℚ i'))) (finiteIndexInProof ((i : ℕ) + 1 : ℕ))

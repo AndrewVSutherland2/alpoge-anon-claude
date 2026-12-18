@@ -14,7 +14,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticPro
 
 theorem cRkRange {M n : ℕ} {c₀ J t : ℝ} (hM : c₀ ≤ M) (hT : 10 ^ 6 * ((maxInProof_2 M n : ℝ) + 1) ^ 3 ≤ t)
     (hK : t ^ maxSubmodule M n ≤ J) (differentiableOnEqExp : Real.log J ≤ t) :
-    ContainsSpecialLinearImpl n (rootsInProof_2 M n) (maxInProof_13 M n) c₀ J t ∧ ∀ k ≤ maxSubmodule M n, t ^ k ≤ J := by
+    IsAdmissibleScale n (rootsInProof_2 M n) (maxInProof_13 M n) c₀ J t ∧ ∀ k ≤ maxSubmodule M n, t ^ k ≤ J := by
   have m0 : (0 : ℝ) ≤ maxInProof_2 M n := Nat.cast_nonneg _
   have m1 : (n : ℝ) ≤ maxInProof_2 M n := Nat.cast_le.2 (le_trans (le_max_left n 10) (le_max_left _ _))
   have maxLeMaxRightMap : (M : ℝ) ≤ maxInProof_2 M n := Nat.cast_le.2 (le_max_right _ _)
@@ -36,7 +36,7 @@ theorem cRkRange {M n : ℕ} {c₀ J t : ℝ} (hM : c₀ ≤ M) (hT : 10 ^ 6 * (
 theorem containsSpecialLinearIdentity {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {c₀ : ℝ} {M n : ℕ} {J t : ℝ} (hc : d.NumberFieldAlgebraMapCondition c₀) (hM : c₀ ≤ M)
     (hT : 10 ^ 6 * ((maxInProof_2 M n : ℝ) + 1) ^ 3 ≤ t) (hK : t ^ maxSubmodule M n ≤ J) (differentiableOnEqExp : Real.log J ≤ t) (𝔖 : Finset ℝ)
     (h𝔖 : ∀ z ∈ 𝔖, t ^ 2 ≤ z ∧ z ≤ 2 * J) (card : 100 * (n : ℝ) * 𝔖.card ≤ t ^ 3) :
-    ∃ S : PrimesPminLogPminData d n, PowBoundAddBoundLamSqLeData S (rootsInProof_2 M n) J t ∧ ContainsSpecialLinearImpl n (rootsInProof_2 M n) (maxInProof_13 M n) S.c₀ J t ∧ S.sizes = 𝔖 ∧ S.c₀ = c₀ := by
+    ∃ S : PrimesPminLogPminData d n, PowBoundAddBoundLamSqLeData S (rootsInProof_2 M n) J t ∧ IsAdmissibleScale n (rootsInProof_2 M n) (maxInProof_13 M n) S.c₀ J t ∧ S.sizes = 𝔖 ∧ S.c₀ = c₀ := by
   obtain ⟨hB, finrankEqSubmodule⟩ := cRkRange hM hT hK differentiableOnEqExp
   have m1 : n ≤ maxInProof_2 M n := le_trans (le_max_left n 10) (le_max_left _ _)
   have prodEqMul : 10 ≤ maxInProof_2 M n := le_trans (le_max_right n 10) (le_max_left _ _)

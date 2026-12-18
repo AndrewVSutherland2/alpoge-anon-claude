@@ -16,7 +16,7 @@ theorem matrixIdentity_183 {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDe
       (∀ x ∈ ℒ, IsPolarToInvariants x ∧ IsFixedByStabilizer (fun ω α => Z α ω) x) ∧ ∀ x x' : σ → W.M.F, (∀ α, x α ∈ 𝒦 α) → (∀ α, x' α ∈ 𝒦 α) →
         conePairing (boxSum Finset.univ x) (boxSum Finset.univ x') = ∑ α, conePairing (x α) (x' α) := by
   classical
-  obtain ⟨Z', -, ind⟩ := isRatLeSqrt Unit (Loc.productSubmodules h.1)
+  obtain ⟨Z', -, ind⟩ := isRatLeSqrt Unit (Loc.pi h.1)
   have prod := fun {x x' : σ → W.M.F} (hx : ∀ α, x α ∈ 𝒦 α) (hx' : ∀ α, x' α ∈ 𝒦 α) =>
     matrixConditionEqDist h ind.symm (fun α => (flat α).coneGen) hN hx hx' (submoduleMatrixIsClosed Z').1.zero (submoduleMatrixIsClosed Z').1.zero
   simp only [boxEqTop, matrixEqZero_2, add_zero] at prod

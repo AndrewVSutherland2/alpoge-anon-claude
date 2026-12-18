@@ -14,7 +14,7 @@ open RadialMetricAction ENNRealIsDenseTheory ShareDistSmulTheory
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} {Γ Δ : Type} {n : ℕ}
 namespace ShareDistSmulTheory
 variable [W.IsDense]
-variable {s : Sc} {T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {κ ℓ : ℝ} (ok : SubringLamCondition (p ^ n) s.lam (Arithmetic.ScaleRegime.subringMembership s) (2 * s.J⁻¹ ^ 4) κ ℓ)
+variable {s : Sc} {T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {κ ℓ : ℝ} (ok : SubringLamCondition (p ^ n) s.lam (Arithmetic.ScaleRegime.subringMembership s) (2 * s.J⁻¹ ^ 4) κ ℓ)
   (hp : 7 ≤ p) {j : ℕ} (hj : j < n) {q q' : ℕ} [NeZero q] [NeZero q'] (B : Box q q') (sz : PairFilterLogUpdateCommData s (p ^ n) q q')
 include ok hj
 omit hp in

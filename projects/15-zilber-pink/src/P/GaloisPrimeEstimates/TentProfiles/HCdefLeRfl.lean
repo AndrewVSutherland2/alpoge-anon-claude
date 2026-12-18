@@ -18,7 +18,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.CeilLtAddOneDivLeDivIffTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -205,4 +205,4 @@ theorem hCdefLeRfl (h : LamNeZeroCondition L) : NeZeroLogCondition L := by
     (by positivity) hf1 coeffCondition_100 unitInProof_4 hLr
   exact monoInProof_5 (evalIff_24 hSumEqZero (by linarith) hSBound_8) hAlgebraMapEqAeval_2 hfe
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

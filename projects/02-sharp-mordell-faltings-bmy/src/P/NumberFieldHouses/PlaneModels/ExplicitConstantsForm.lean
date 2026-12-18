@@ -17,7 +17,7 @@ namespace Arithmetic.PlaneModel
 open NumberField Polynomial IntermediateField Module WithZero D
 
 theorem explicitConstantsForm_13 (h : EffectiveCurveHeights.ArithmeticCondition_176) : ExplicitConstantsFormImpl :=
-  rootSharpMordellConjecture_8 (valueAlgebraMap_2 exists_planeModel_with_heightTransfer (hoverSubmodule) (unfoldHderivLift valuationSubringAlgebraicNumbers abelianSetting_2 (hRPolynomial abelianSetting_2)
+  planeBound_of_modelBound (valueAlgebraMap_2 exists_planeModel_with_heightTransfer (hoverSubmodule) (unfoldHderivLift valuationSubringAlgebraicNumbers abelianSetting_2 (hRPolynomial abelianSetting_2)
     hoverSubmodule aevalDistinct_3) valueAlgebraMap polynomialMvPolynomial_5 finiteDimensionalAlgebraicNumbers) h
 
 end Arithmetic.PlaneModel

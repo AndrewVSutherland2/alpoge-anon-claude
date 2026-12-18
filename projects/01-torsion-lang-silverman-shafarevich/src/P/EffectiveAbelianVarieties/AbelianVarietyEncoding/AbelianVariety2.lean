@@ -95,15 +95,15 @@ def CountImpl (H : ℕ → ℕ → ℕ) : Prop := ∀ b n (K : Ground) [NumberFi
   ∃ l : List (AbelianVariety K), l.length ≤ H b n ∧
     ∀ A : AbelianVariety K, A.AlgebraicNumbersFixedClassesPadic b n.factorial → ∃ B ∈ l, Nonempty (A.toGrp ≅ B.toGrp)
 
-abbrev SearchProcedureImpl (X : Type) := List X × List (List (X × List ℕ))
+abbrev EncodedProjectiveModel (X : Type) := List X × List (List (X × List ℕ))
 
-def XIdentityGetCondition {X : Type} (v : X → Algebraic) (x : SearchProcedureImpl X) (A : AbelianVariety K) : Prop := A.SmulBoxSpanDisjointUnionRightData (x.1.map v).get
+def XIdentityGetCondition {X : Type} (v : X → Algebraic) (x : EncodedProjectiveModel X) (A : AbelianVariety K) : Prop := A.SmulBoxSpanDisjointUnionRightData (x.1.map v).get
   {y | ∀ Q ∈ x.2, (Q.map fun t => v t.1 * (t.2.map ((List.ofFn y).getD · 0)).prod).sum = 0}
 
 def AbelianVarietyCondition (β : Basis (Fin n) ℚ K) (T : Fin n → Matrix (Fin n) (Fin n) ℤ) : Prop :=
   ∀ i j, β i * β j = ∑ k, T i k j • β k
 
-def GroundBasisCondition (Φ : ∀ {n}, (Fin n → Matrix (Fin n) (Fin n) ℤ) → (Fin n → ℚ) → ℕ → Part (Finset (SearchProcedureImpl (Fin n → ℚ)))) : Prop :=
+def GroundBasisCondition (Φ : ∀ {n}, (Fin n → Matrix (Fin n) (Fin n) ℤ) → (Fin n → ℚ) → ℕ → Part (Finset (EncodedProjectiveModel (Fin n → ℚ)))) : Prop :=
   ∀ (K : Ground) n (β : Basis (Fin n) ℚ K) T (δ : 𝓞 K) b, AbelianVarietyCondition β T → δ ≠ 0 → ∃ out ∈ Φ T (β.equivFun δ) b,
     (∀ x ∈ out, ∃ A : AbelianVariety K, XIdentityGetCondition (β.equivFun.symm ·) x A) ∧
       ∀ A : AbelianVariety K, A.AlgebraicNumbersFixedClassesPadic b δ ↔ ∃ x ∈ out, XIdentityGetCondition (β.equivFun.symm ·) x A
@@ -129,7 +129,7 @@ def AbelianVarietyFactsAndExamples : Prop := (∀ (K : Ground) [NumberField K], 
 def GroundNumberFieldCondition_31 (r : ℕ) : Prop := ∀ (K : Ground) [NumberField K] (A : AbelianVariety K) w, (r : 𝓞 K) ∉ w.asIdeal →
   A.MvPolynomialSubtypeCondition w → A.GrpOverCondition_2 (@IsProper ⊓ @Smooth) w
 
-def NumberFieldFinrankCondition_98 (L : (Algebraic × Algebraic) × ℕ → List (SearchProcedureImpl Algebraic)) (b : ℕ) : Prop := ∀ α (δ : 𝓞 ℚ⟮α⟯),
+def NumberFieldFinrankCondition_98 (L : (Algebraic × Algebraic) × ℕ → List (EncodedProjectiveModel Algebraic)) (b : ℕ) : Prop := ∀ α (δ : 𝓞 ℚ⟮α⟯),
   finrank ℚ ℚ⟮α⟯ ≤ b → δ ≠ 0 → (∀ x ∈ L ((α, (δ : ℚ⟮α⟯)), b), ∃ A : AbelianVariety ℚ⟮α⟯, XIdentityGetCondition id x A) ∧
     (∀ A : AbelianVariety ℚ⟮α⟯, A.AlgebraicNumbersFixedClassesPadic b δ ↔ ∃ x ∈ L ((α, (δ : ℚ⟮α⟯)), b), XIdentityGetCondition id x A) ∧
       (L ((α, (δ : ℚ⟮α⟯)), b)).Pairwise fun x y => ∀ A : AbelianVariety ℚ⟮α⟯, XIdentityGetCondition id x A → ¬ XIdentityGetCondition id y A

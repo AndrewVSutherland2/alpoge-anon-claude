@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicOcticApproximation.NonnegativeLtOne
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 namespace submoduleCompletion
 variable {κ : Type} [Field κ] {G : submoduleCompletion κ}
@@ -58,13 +58,13 @@ local notation "T" => sumIffAeval K t
 theorem toSubringEqAlgebraMap {c : K} {h : ‖c‖ ≤ 1} : ((toSubringInProof c h : A) : F) = algebraMap K F c := rfl
 theorem tIdentity_18 : ((T : A) : F) = t := rfl
 
-theorem nonnegativeLeR_2 {f c w : A} {r : ℝ} (hc : pairedWronskianRatio c ≤ r) (hw : pairedWronskianRatio w ≤ r ^ 2) (h : pairedWronskianRatio (f ^ 2 + c * f - w) < r ^ 2)
-    (hr : 0 ≤ r) : pairedWronskianRatio f ≤ r := by
+theorem nonnegativeLeR_2 {f c w : A} {r : ℝ} (hc : subringNorm c ≤ r) (hw : subringNorm w ≤ r ^ 2) (h : subringNorm (f ^ 2 + c * f - w) < r ^ 2)
+    (hr : 0 ≤ r) : subringNorm f ≤ r := by
   by_contra b
   push_neg at b
-  have existsNumberFieldFinrank : pairedWronskianRatio (f ^ 2) = pairedWronskianRatio f ^ 2 := primrecSuccNonneg_2 f 2
-  have b2Impl : r ^ 2 < pairedWronskianRatio (f ^ 2) := by rw [existsNumberFieldFinrank]; nlinarith
-  have e2 : pairedWronskianRatio (f ^ 2 + c * f - w) = pairedWronskianRatio (f ^ 2) := nonnegativeIdentity_2 (by
+  have existsNumberFieldFinrank : subringNorm (f ^ 2) = subringNorm f ^ 2 := primrecSuccNonneg_2 f 2
+  have b2Impl : r ^ 2 < subringNorm (f ^ 2) := by rw [existsNumberFieldFinrank]; nlinarith
+  have e2 : subringNorm (f ^ 2 + c * f - w) = subringNorm (f ^ 2) := nonnegativeIdentity_2 (by
     have e3Impl : f ^ 2 + c * f - w - f ^ 2 = c * f - w := by ring
     rw [e3Impl]
     refine nonnegativeLtR_2 (lt_of_le_of_lt (primrecSuccNonneg_3 c f) ?_) (lt_of_le_of_lt hw b2Impl)

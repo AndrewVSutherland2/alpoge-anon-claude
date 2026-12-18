@@ -33,7 +33,7 @@ theorem torZModCommuteRefl [PureShimuraBounds.T.Sc] (hE : PtsMatrixCondition) : 
   replace he := t.mulEqZero_17.2 he
   replace r : subalgebraInProof_9 b v e i.e := r
   have natDegreeEqQ {y₀} (p : s.ε *ᵥ y₀ = y₀) (g : ∀ j, y₀ j ∈ s.L) : ∃ y, polynomialMvPolynomial b v y = y₀ ∧ e₁ *ᵥ y = y :=
-    (artinLSeries_25 b p fun ρ d a => funext fun j => sp ρ d (fun z m => a z m.2) _ (g j)).imp fun y h => ⟨h.1, t.valueEqZero_400.2 h.2⟩
+    (exists_lift_of_fixed b p fun ρ d a => funext fun j => sp ρ d (fun z m => a z m.2) _ (g j)).imp fun y h => ⟨h.1, t.valueEqZero_400.2 h.2⟩
   have algebraMapEqSingle {y} (h : y ∈ Set.range s.R.z) (j) : y j ∈ s.L := by obtain ⟨k, rfl⟩ := h; exact (s.rtImpl.1.pr k).2.2.2.1 j
   obtain ⟨st, hL⟩ := s.rtImpl.1.grImpl c _ M.1 T.cardIdentityEqZero.1
   obtain ⟨h, h1, h2⟩ := natDegreeEqQ (ev T.mem.1) hL

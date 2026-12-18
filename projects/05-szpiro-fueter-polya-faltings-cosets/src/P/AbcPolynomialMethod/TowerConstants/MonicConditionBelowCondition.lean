@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.TowerConstants.MonicConditionBlockSize
 import P.AbcPolynomialMethod.TowerConstants.DegreeBelow
 
 namespace Arithmetic.Variants.ExplicitInequalities.LtTwoPowSelfSubLeTheory.SubfieldWittVectorCondition
-open Arithmetic.BinaryForms Arithmetic.E.LamIdentityAbcStatementCondition Arithmetic.TowerConstantsImpl
+open Arithmetic.BinaryForms Arithmetic.E.ConstantTowerBounds Arithmetic.TowerConstantsImpl
 
 def CardConditionCondition_24 : Prop := ∀ B : ℕ → ℕ → ℕ, CardCondition_6 IntegerPrimeVanishingCriterion B → ∀ d q t : ℕ, 3 ≤ q →
   NumberFieldFinrankCondition_23 d q (1 / (t + 1)) (monicConditionBlockSize B d q t)

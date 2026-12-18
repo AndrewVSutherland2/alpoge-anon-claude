@@ -52,7 +52,7 @@ theorem subIdentity_39 (s₀ : IsStarProjectionCondition D₀) (D : Dt) (ι) (X 
   rw [one_apply]
   split_ifs
   exacts [⟨this, this⟩, ⟨R.zero_le, this⟩]
-theorem mulIdentityPolynomialIdentity (toAffinePoint : FixedLocusForms.ContainsSpecialLinearAevalIff) (hk : FixedLocusForms.SubsemiringDepMatrixCondition_3) {y₀ t₀} (c : InvariantKernel.CutOutInWeightImpl D₀ y₀ t₀) (ay : MvPolynomialMatrixCondition ℝ R y₀) (sq : ∀ i, subalgebraInProof_3 R (t₀ i)) (D : Dt) (ι X t) (s : IsStarProjectionCondition D)
+theorem mulIdentityPolynomialIdentity (toAffinePoint : FixedLocusForms.ContainsSpecialLinearAevalIff) (hk : FixedLocusForms.SubsemiringDepMatrixCondition_3) {y₀ t₀} (c : InvariantKernel.FixingInvolutionPair D₀ y₀ t₀) (ay : MvPolynomialMatrixCondition ℝ R y₀) (sq : ∀ i, subalgebraInProof_3 R (t₀ i)) (D : Dt) (ι X t) (s : IsStarProjectionCondition D)
     (l' : D.n ≤ n) (b : PrimeMatrixCondition D₀ D ι X X) (e : W.matrixInProof_7 D ι t₀ t) (i : Fin 2) : FixedLocusForms.MatrixCondition_45 (A 892 R) D X t i := by
   intro B Z k f mvPolynomialInProof hf u natDegreeEqQ x m valuationLePow polynomialMvPolynomial
   obtain ⟨_, _, -, hB⟩ := toAffinePoint D₀ y₀ t₀ c n

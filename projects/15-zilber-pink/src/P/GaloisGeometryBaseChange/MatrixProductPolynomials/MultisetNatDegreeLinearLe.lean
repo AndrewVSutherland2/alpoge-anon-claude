@@ -49,10 +49,10 @@ theorem multisetIdentity {e : ℕ} (he : e ≤ 2 * D.sumR + 1) : subInProof_77 D
 
 theorem matrixLeAdd_7 {e e' : ℕ} (he : e ≤ e') (α β : K) :
     (D.generatedSections e e').map (linearMulMatrix α β e') ≤ D.generatedSections e (e' + 1) := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff_3, BinaryForms.Data.generatedSections, BinaryForms.Data.generatedSections]
+  rw [SubmoduleSystem.Sub.comapIff_3, BinaryForms.Data.generatedSections, BinaryForms.Data.generatedSections]
   refine iSup_le fun i => ?_
   have hi := i.isLt
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIff_3, SubmoduleSystem.Sub.hIdentity, matrixIdentity_30,
+  rw [← SubmoduleSystem.Sub.comapIff_3, SubmoduleSystem.Sub.hIdentity, matrixIdentity_30,
     eIdentity_2 _ (by rw [natDegree_X_pow]; omega)]
   have hsplit : (C α * X + C β) * X ^ (i : ℕ) = C α * X ^ ((i : ℕ) + 1) + C β * X ^ (i : ℕ) := by ring
   rw [hsplit, addIdentity_326, mulIdentity_392, mulIdentity_392]
@@ -67,7 +67,7 @@ theorem matrixIdentity_1117 (F : K[X]) {N j : ℕ} (hF : F.natDegree ≤ j) (α 
   have h1 := natDegree_linear_le (a := α) (b := β)
   rw [matrixIdentity_30, matrixIdentity_30, eIdentity_2 _ (by omega), eIdentity_2 _ (by omega), mul_comm F]
 
-theorem comapSubmoduleIdentity_46 (e : ℕ) (v : Fin k) (m : Multiset (Fin k)) (N : ℕ) :
+theorem comapIdentity_46 (e : ℕ) (v : Fin k) (m : Multiset (Fin k)) (N : ℕ) :
     subInProof_77 D e (v ::ₘ m) N = (subInProof_77 D e m (N + 1)).comap (linearMulMatrix (D.g v 0 0) (D.g v 0 1) N) := by
   have h1 := natDegree_linear_le (a := D.g v 0 0) (b := D.g v 0 1)
   have aevalEqEvalEval : rowPolynomial (D.g v) 0 * (m.map fun w => rowPolynomial (D.g w) 0).prod =
@@ -79,19 +79,19 @@ theorem comapSubmoduleIdentity_46 (e : ℕ) (v : Fin k) (m : Multiset (Fin k)) (
 
 theorem matrixLeAdd {e N : ℕ} {m : Multiset (Fin k)} (he : e ≤ N + Multiset.card m) (α β : K) :
     (subInProof_77 D e m N).map (linearMulMatrix α β N) ≤ subInProof_77 D e m (N + 1) := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff_3, subInProof_77, subInProof_77, SubmoduleSystem.Sub.comapEqV,
+  rw [SubmoduleSystem.Sub.comapIff_3, subInProof_77, subInProof_77, SubmoduleSystem.Sub.comapEqV,
     show N + 1 + Multiset.card m = N + Multiset.card m + 1 by omega,
     matrixIdentity_1117 _ (natDegreeLeMultiset D m), ← SubmoduleSystem.Sub.comapEqV]
-  exact SubmoduleSystem.Sub.monotoneSetoid _ (SubmoduleSystem.Sub.comapSubmoduleIff_3.1 (matrixLeAdd_7 D he α β))
+  exact SubmoduleSystem.Sub.monotoneSetoid _ (SubmoduleSystem.Sub.comapIff_3.1 (matrixLeAdd_7 D he α β))
 
 theorem submoduleSystemSubLe_2 {e N : ℕ} {m : Multiset (Fin k)} (he : e ≤ N + Multiset.card m) (v : Fin k) :
     subInProof_77 D e m N ≤ subInProof_77 D e (v ::ₘ m) N := by
-  rw [comapSubmoduleIdentity_46, ← SubmoduleSystem.Sub.comapSubmoduleIff_3]
+  rw [comapIdentity_46, ← SubmoduleSystem.Sub.comapIff_3]
   exact matrixLeAdd D he _ _
 
 variable [Infinite K]
 
-theorem comapSubmoduleIdentity_96 {α β : K} (h : D.subalgebraMvPolynomial (β, -α)) {e e' : ℕ} (he : e ≤ e') :
+theorem comapIdentity_96 {α β : K} (h : D.subalgebraMvPolynomial (β, -α)) {e e' : ℕ} (he : e ≤ e') :
     (D.generatedSections e (e' + 1)).comap (linearMulMatrix α β e') = D.generatedSections e e' := by
   have hab : (α, β) ≠ 0 := by
     rintro h0
@@ -105,26 +105,26 @@ theorem comapSubmoduleIdentity_96 {α β : K} (h : D.subalgebraMvPolynomial (β,
     have h0Impl := congrArg (fun f => f.coeff 0) h0
     simp at h1 h0Impl
     simp [h1, h0Impl]
-  refine le_antisymm ?_ (SubmoduleSystem.Sub.comapSubmoduleIff_3.1 (matrixLeAdd_7 D he α β))
+  refine le_antisymm ?_ (SubmoduleSystem.Sub.comapIff_3.1 (matrixLeAdd_7 D he α β))
   have hC : (D.generatedSections e (e' + 1)).comap (linearMulMatrix α β e') ≤ D.sections e' := by
-    rw [← D.comapSubmoduleIdentity_5 h e']
+    rw [← D.comapIdentity_5 h e']
     exact SubmoduleSystem.Sub.monotoneSetoid _ (D.famLe (by omega))
   have hmapImpl : ((D.generatedSections e (e' + 1)).comap (linearMulMatrix α β e')).map (linearMulMatrix α β e') ≤
       (D.generatedSections e e').map (linearMulMatrix α β e') := by
     rw [← D.addIdentity_271 hab he]
-    exact le_inf (SubmoduleSystem.Sub.comapSubmoduleLeB _ _) (SubmoduleSystem.Sub.monoIdentity _ hC)
+    exact le_inf (SubmoduleSystem.Sub.comapLeB _ _) (SubmoduleSystem.Sub.monoIdentity _ hC)
   have hinj : SubmoduleSystem.Sub.comap (M := M.toSubmoduleSystem) (linearMulMatrix α β e') ⊥ = ⊥ := by
     rw [matrixIdentity_30]
     exact submoduleSystemSub_5 hq e' 1 natDegree_linear_le
   calc (D.generatedSections e (e' + 1)).comap (linearMulMatrix α β e')
-      ≤ ((D.generatedSections e e').map (linearMulMatrix α β e')).comap (linearMulMatrix α β e') := SubmoduleSystem.Sub.comapSubmoduleIff_3.1 hmapImpl
+      ≤ ((D.generatedSections e e').map (linearMulMatrix α β e')).comap (linearMulMatrix α β e') := SubmoduleSystem.Sub.comapIff_3.1 hmapImpl
     _ = D.generatedSections e e' := by rw [SubmoduleSystem.Sub.algebraMapEqI, hinj, sup_bot_eq]
 
-theorem comapSubmoduleIdentity_25 {α β : K} (h : D.subalgebraMvPolynomial (β, -α)) {e N : ℕ} {m : Multiset (Fin k)}
+theorem comapIdentity_25 {α β : K} (h : D.subalgebraMvPolynomial (β, -α)) {e N : ℕ} {m : Multiset (Fin k)}
     (he : e ≤ N + Multiset.card m) :
     (subInProof_77 D e m (N + 1)).comap (linearMulMatrix α β N) = subInProof_77 D e m N := by
   rw [subInProof_77, subInProof_77, SubmoduleSystem.Sub.comapEqV,
     show N + 1 + Multiset.card m = N + Multiset.card m + 1 by omega,
-    matrixIdentity_1117 _ (natDegreeLeMultiset D m), ← SubmoduleSystem.Sub.comapEqV, comapSubmoduleIdentity_96 D h he]
+    matrixIdentity_1117 _ (natDegreeLeMultiset D m), ← SubmoduleSystem.Sub.comapEqV, comapIdentity_96 D h he]
 
 end ZeroFreeHalfPlane

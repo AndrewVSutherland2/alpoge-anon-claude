@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.HurwitzSystems.OrderAndNormalFormInputs
+import P.MilnorWoodMethod.HurwitzSystems.TranspositionSystemFacts
 
 open Arithmetic.MilnorWood.Order Arithmetic.MilnorWood.TranspositionSystems
 

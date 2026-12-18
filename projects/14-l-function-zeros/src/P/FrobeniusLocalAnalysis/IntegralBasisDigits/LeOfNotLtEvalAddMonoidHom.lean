@@ -194,7 +194,7 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem finrankBoundEqZMod_3 (E : LocalResolutionData L) (r : ℕ) {q : ℕ} (X : MixedSampleSpace → expIdentity E.w.D q) (o : MixedSampleSpace) (j : E.w.D) :
     E.finrankBound r X o j = (((X o j).val : ℤ) : ZMod (E.P ^ r)) := by
-  simp only [LocalResolutionData.finrankBound, expIdentity_2, QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, reprIdentity]
+  simp only [LocalResolutionData.finrankBound, expIdentity_2, GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, reprIdentity]
 
 theorem leSelfPowLeTransLe (E : LocalResolutionData L) (hE : E.SubringLamCondition 2) : E.Z ≤ E.sc.T :=
   (le_self_pow₀ (le_trans (by norm_num) E.hZBound) (by norm_num)).trans hE.2.1
@@ -333,7 +333,7 @@ theorem mulLeSubmodule_3 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.Subring
       (B := fun o => ∃ j ∈ (Finset.univ : Finset E.w.D), q - q₁ ≤ (X o j).val) fun o ho => ?_).trans hW
     by_contra hn
     apply ho
-    simp only [QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, hvImpl o hn, Nat.cast_add, add_smul, Finset.sum_add_distrib]
+    simp only [GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, hvImpl o hn, Nat.cast_add, add_smul, Finset.sum_add_distrib]
   · refine (ZeroFreeHalfPlane.MulModMulRightOfPredOrTheory.unfoldMeasureRealMonoLe_4
       (B := fun o => ∃ j ∈ (Finset.univ : Finset E.w.D), q - q₁ ≤ (X o j).val) fun o ho => ?_).trans hW
     by_contra hn

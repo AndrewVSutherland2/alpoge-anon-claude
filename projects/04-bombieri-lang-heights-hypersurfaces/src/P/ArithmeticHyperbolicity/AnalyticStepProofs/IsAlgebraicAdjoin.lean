@@ -1,6 +1,6 @@
-import P.ArithmeticHyperbolicity.BranchedCovers.Algebraic
+import P.ArithmeticHyperbolicity.BranchedCovers.BranchedCoverInputs
 import P.ArithmeticHyperbolicity.StalksLocalRings.BaseCondition
-import P.ArithmeticHyperbolicity.LogGeneralType.ComapSubmodule
+import P.ArithmeticHyperbolicity.LogGeneralType.Comap
 import P.ArithmeticHyperbolicity.LogGeneralType.LeRfl
 import P.ArithmeticHyperbolicity.AnalyticStepProofs.SpecCommRingCat
 import P.ArithmeticHyperbolicity.AnalyticStepProofs.HaveIIsNoetherian
@@ -16,7 +16,7 @@ import P.ArithmeticHyperbolicity.AnalyticStepProofs.PushNot
 namespace Arithmetic.MilnorWood.CoversAndRothBounds
 open Hyperbolic
 
-theorem isAlgebraicAdjoin : AlgebraicImpl where
+theorem isAlgebraicAdjoin : BranchedCoverInputs where
   logInProof_20 := Log.baseCondition_2 Log.hstepMat Log.haveIIsNoetherian_2 projSpec
     (Log.leRfl_12 haveIIsNoetherian)
   spanBound_3 := equivFinHstart

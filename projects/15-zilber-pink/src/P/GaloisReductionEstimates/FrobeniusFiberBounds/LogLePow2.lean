@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 noncomputable section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ZpowNonnegZpowLeOneOfNonposTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ZpowNonnegZpowLeOneOfNonposTheory
 
 theorem tEqLeSelfPowLe {realInProof : ℝ} (hT : 100 ≤ realInProof) : 100 ≤ realInProof ^ 30 :=
   hT.trans (le_self_pow₀ (by linarith) (by norm_num))
@@ -88,4 +88,4 @@ theorem logLePow_24 {T h : ℝ} (hT : 100 ≤ T) (h0 : 0 ≤ h) (hh : h ≤ T ^ 
   push_cast at h2
   nlinarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ZpowNonnegZpowLeOneOfNonposTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ZpowNonnegZpowLeOneOfNonposTheory

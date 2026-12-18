@@ -9,7 +9,7 @@ import P.AbcPolynomialMethod.TowerConstants.Below
 namespace Arithmetic.Roth.Subspace
 
 theorem factorialInProof_5 : PrimeCharPCondition_104 := fun S N₁ =>
-  ⟨Arithmetic.E.MonicCondition.inlInProof_14 S N₁, Arithmetic.E.LamIdentityAbcStatementCondition.monicConditionLePow S N₁, Arithmetic.E.MonicCondition.filterInProof.algebraicClosureCharP S N₁⟩
+  ⟨Arithmetic.E.MonicCondition.inlInProof_14 S N₁, Arithmetic.E.ConstantTowerBounds.monicConditionLePow S N₁, Arithmetic.E.MonicCondition.filterInProof.algebraicClosureCharP S N₁⟩
 
 theorem monotoneDepFactorial : PrimeCharPCondition_95 := monotoneDep_4 factorialInProof_5 mvPolynomialCoeff_12 depSubfield_5 wittVectorConstantCoeff_6 sumMemUnfold
 

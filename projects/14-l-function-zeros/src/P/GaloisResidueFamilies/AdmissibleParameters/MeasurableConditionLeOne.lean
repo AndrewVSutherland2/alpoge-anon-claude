@@ -13,7 +13,7 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.ExistsNeZeroMeasur
 
 namespace ArtinLSeries.SubTranscendentalCondition
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -37,7 +37,7 @@ theorem coefficientNormPowLePowRight_2 {w : PairMemDomUpperData L} {c c' : ℕ} 
   have hG1Impl : 1 ≤ sc.G := coefficientNormInProof.trans sc.maxBound
   refine ⟨⟨(pow_le_pow_right₀ hx hc).trans hs.tEqLeSelfPowLe, hs.n_eq, hs.addLeLog.trans hinv, hs.hLe_13, hs.hMulBound_14,
     hpowImpl.trans hs.hPowLeH, hp2.trans hs.mulBoundInProof_2, hp2.trans hs.hPowBound, hs.realInProof_7, ?_, hs.powBoundInProof_17, hs.hLogBound_5, hp2.trans hs.hPowBound_5,
-    (pow_le_pow_right₀ hG1Impl hc).trans hs.hPowBound_15⟩, ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubalgebraIdealCondition.mono w hinv hs.thinInProof, hs.algebraMapLeS⟩
+    (pow_le_pow_right₀ hG1Impl hc).trans hs.hPowBound_15⟩, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubalgebraIdealCondition.mono w hinv hs.thinInProof, hs.algebraMapLeS⟩
   intro P hP
   exact ⟨(hs.thin P hP).1,
     (hs.thin P hP).2.trans (mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _))⟩

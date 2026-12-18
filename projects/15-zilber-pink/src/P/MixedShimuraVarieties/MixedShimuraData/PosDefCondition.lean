@@ -6,7 +6,7 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace MixedShimura.SiegelModel
 open Matrix PureShimura PureShimura.L MixedShimura.S
-open SiegelModularVarieties (matrixSymplecticGroup SubringIsHomogeneousOneData pNeEval ofRealIdentity coefficientNormImpl Pt)
+open SiegelModularVarieties (matrixSymplecticGroup SubringIsHomogeneousOneData pNeEval ofRealIdentity ComplexStructureFacts Pt)
 open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition subringInProof_9 subalgebraInProof_3)
 variable {n g r : ℕ} {𝔲 : OptimalSubvarieties.Sub r} {D : Datum n} {ρ : MatrixMvPolynomialCondition n ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} {τ : Pt g} {x y : MatrixMvPolynomialCondition n ℝ} {a : matrixSymplecticGroup g ℝ}
 
@@ -68,7 +68,7 @@ theorem natDegreeIdentity {Q : matrixSymplecticGroup (g + r) ℝ} (h : Q.PosDef)
     generalize (finrankLeMinpoly ρ ℝ u)ᵀ = U, (finrankLeMinpoly ρ ℝ x)ᵀ = X, Q⁻¹ = Q' at *
     refine congrArg trace ?_
     linear_combination (norm := noncomm_ring) U * q * finrankLeMinpoly ρ ℝ v * Q' - U * Q * finrankLeMinpoly ρ ℝ v * (Q' * q * Q' - Q' * X * i - i' * finrankLeMinpoly ρ ℝ x' * Q')
-theorem appIdentity_4 (M : SubringSubalgebraCondition) (l : coefficientNormImpl) (h : PosDefCondition ρ τ y) : SubRelCondition D y := by
+theorem appIdentity_4 (M : SubringSubalgebraCondition) (l : ComplexStructureFacts) (h : PosDefCondition ρ τ y) : SubRelCondition D y := by
   obtain ⟨x2Impl, xs, normEqCastGt, -⟩ := (l g).1 τ h.1
   have e := h.2
   rw [SiegelModularVarieties.matrixInProof_17] at normEqCastGt

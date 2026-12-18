@@ -10,9 +10,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+namespace ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl ArtinLSeries.IndicatorProfiles
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates ArtinLSeries.IndicatorProfiles
 
 theorem valueEqZero_1108 {r : ℕ} {η : ℝ} {k₀ : ℤ} (hr : 1 ≤ r) {ω : MatrixInProof} {i : ℕ}
     (hle : ∀ j k, ω j k ≤ RampProfiles.logbPrimeSmul r η k₀ i j k) : (∀ j k, ω j k ≤ 1) ∧ ∀ j k, r ≤ j → ω j k = 0 := by
@@ -90,4 +90,4 @@ theorem addIdentity_580 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUppe
   · rw [hAlgebraMapLeT]
     exact ofApplyEqZero_7 hh hη (fun j k hk => by simp [hb α j k hk]) hμ' j
 
-end ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory
+end ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory

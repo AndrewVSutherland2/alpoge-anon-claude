@@ -25,7 +25,7 @@ def PrimesResLargeErrData (S : Set (ℚ × ℚ)) : Prop := ∃ P : List cardChar
 def BijOnRangeCondition (f : BinaryPolynomial) (S : Set (ℚ × ℚ)) : Prop :=
   Set.BijOn (val f) {z | ((z.1 : ℚ), (z.2 : ℚ)) ∈ S} (Set.range (Nat.cast : ℕ → ℚ))
 
-def CutOutInWeightImpl : Prop := ∀ s t : ℝ, s < t → PrimesResLargeErrData {z | ((z.1 : ℝ), (z.2 : ℝ)) ∈ sector s t}
+def SectorDecomposition : Prop := ∀ s t : ℝ, s < t → PrimesResLargeErrData {z | ((z.1 : ℝ), (z.2 : ℝ)) ∈ sector s t}
 
 def BinaryPolynomialTotalDegreeCondition_14 : Prop := ∀ (f : BinaryPolynomial) (S : Set (ℚ × ℚ)), PrimesResLargeErrData S → BijOnRangeCondition f S → 3 ≤ f.totalDegree → IsHomogeneousEvalCondition_2 f S
 
@@ -42,6 +42,6 @@ def BinaryPolynomialTotalDegreeCondition_15 : Prop := ∀ (f : BinaryPolynomial)
 
 def EvalConditionCondition_4 : Prop := EvalCondition_3 → BinaryPolynomialTotalDegreeCondition_14 → BinaryPolynomialEvalCondition → BinaryPolynomialTotalDegreeCondition_15
 
-def CutOutInWeightDegreeTwoCondition : Prop := CutOutInWeightImpl → BinaryPolynomialTotalDegreeCondition_15 → DegreeTwo
+def CutOutInWeightDegreeTwoCondition : Prop := SectorDecomposition → BinaryPolynomialTotalDegreeCondition_15 → DegreeTwo
 
 end Arithmetic.Deduction.AnySector

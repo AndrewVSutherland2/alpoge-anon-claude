@@ -77,7 +77,7 @@ theorem subringEqSubmodule_2 {ω : subalgebraEnd_2 l} (h : ω ∈ tailIdentity_2
     obtain ⟨g', w', b1Impl, b2Impl, b3Impl⟩ := b R A γ
     exact ⟨_, _, a1.mul b1Impl, fun v => by rw [AddEquiv.trans_apply, a2, b2Impl]; rfl, a3.mul matrixEqZero_15 b3Impl⟩
 variable (H) in
-theorem uniformMordellCountSharpEqRoot : ∃ N, ∀ (Λ : LtImpl l) (R : Type) [CommRing R] [Nontrivial R] (A : Subring R), StdIsUnitSepKaData H A → ∀ g ∈ rangeFilter H Λ A,
+theorem exists_bounded_root_decomposition : ∃ N, ∀ (Λ : LtImpl l) (R : Type) [CommRing R] [Nontrivial R] (A : Subring R), StdIsUnitSepKaData H A → ∀ g ∈ rangeFilter H Λ A,
     submoduleInProof_6 H A (LatticeSubmoduleCondition H A {i | H.wt i ∈ Λ}) N g := by
   let P : Set (Fin n) × (Fin n → Fin n) → ℕ → Prop := fun p N => ∀ (R : Type) [CommRing R] (A : Subring R), StdIsUnitSepKaData H A →
     ∃ (g : FlipCondition n R) (w : diagonalFMembershipDiagonal l), ProjectiveVarietiesCondition H w g ∧ (∀ j, H.wt (p.2 j) = w (H.wt j)) ∧ submoduleInProof_6 H A (LatticeSubmoduleCondition H A p.1) N g
@@ -106,7 +106,7 @@ theorem aMembership_20 (γ : TwoFamGenSymData H R) (γ' : TwoFamGenSymData H A) 
 
 theorem factorialBoundHaveI (factorialBound : NumberFieldFinrankCondition_2) : ForAllDataValuationSubringCondition_4 := fun n l H σ => by
   obtain ⟨c, hc⟩ := existsIsLocalRingIsUnit factorialBound σ
-  obtain ⟨N, hN⟩ := uniformMordellCountSharpEqRoot H
+  obtain ⟨N, hN⟩ := exists_bounded_root_decomposition H
   refine ⟨c + N + 5 * n + 1, by omega, fun Λ K _ O ϖ hϖ ok ν k hk h => ?_⟩
   haveI : IsLocalRing O.toSubring := inferInstanceAs (IsLocalRing O)
   obtain ⟨γ', b⟩ := hc _ (by omega) _ ok.mvPolynomialIdentity

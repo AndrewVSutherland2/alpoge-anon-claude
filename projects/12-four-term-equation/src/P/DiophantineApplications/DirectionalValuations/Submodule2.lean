@@ -2,7 +2,7 @@ import P.DiophantineApplications.DirectionalValuations.PadicAlgClLogLtLog
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 namespace baseSubalgebra
 
 

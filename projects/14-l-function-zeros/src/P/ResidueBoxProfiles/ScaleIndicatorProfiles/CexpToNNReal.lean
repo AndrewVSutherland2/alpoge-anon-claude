@@ -8,31 +8,31 @@ open scoped NNReal
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition
 
-open ArtinLSeries.CutOutInWeightImpl
+open ArtinLSeries.ProductFamilyEstimates
 
-theorem mulBoundInProof_343 (β : ℝ) (r : ℕ) : 60 * (r : ℝ) / β ≤ artinLSeriesCutOutInWeight β r := by
-  unfold artinLSeriesCutOutInWeight
+theorem mulBoundInProof_343 (β : ℝ) (r : ℕ) : 60 * (r : ℝ) / β ≤ stepCount β r := by
+  unfold stepCount
   exact Nat.le_ceil _
 
-theorem mulBoundInProof_358 {β : ℝ} (hβ : 0 < β) (r : ℕ) : 6 * (r : ℝ) ≤ β * artinLSeriesCutOutInWeight β r := by
+theorem mulBoundInProof_358 {β : ℝ} (hβ : 0 < β) (r : ℕ) : 6 * (r : ℝ) ≤ β * stepCount β r := by
   have h1 := (div_le_iff₀ hβ).1 (mulBoundInProof_343 β r)
   have h0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
   nlinarith
 
 theorem maxLeMul_6 {h β : ℝ} {r : ℕ} (hh : 0 < h) (hβ : 0 < β) (hβ' : β ≤ 1 / 20) {b : ℝ}
     (hb1 : b ≤ 1) (l : ℕ) {μ : ℝ} (hμ : artinLSeriesCutOutInWeight_3 h * (1 + β) ≤ μ ∨ μ ≤ artinLSeriesCutOutInWeight_3 h * (1 - β / 2)) :
-    3 * artinLSeriesCutOutInWeight_3 h * ((r : ℝ) * b + artinLSeriesCutOutInWeight β r * b / 2) +
-        max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ) * ((artinLSeriesCutOutInWeight β r : ℝ) / 2 - l) ≤
-      (2 - β / 2) * artinLSeriesCutOutInWeight β r * artinLSeriesCutOutInWeight_3 h := by
+    3 * artinLSeriesCutOutInWeight_3 h * ((r : ℝ) * b + stepCount β r * b / 2) +
+        max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ) * ((stepCount β r : ℝ) / 2 - l) ≤
+      (2 - β / 2) * stepCount β r * artinLSeriesCutOutInWeight_3 h := by
   have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
   have hrrImpl := mulBoundInProof_358 hβ r
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
-  have hValueNonneg_55 : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r := Nat.cast_nonneg _
+  have hValueNonneg_55 : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
   have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
   set a := artinLSeriesCutOutInWeight_3 h
-  set r' := (artinLSeriesCutOutInWeight β r : ℝ)
+  set r' := (stepCount β r : ℝ)
   set T := max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ)
   have hT0Impl : 0 ≤ T := le_max_left _ _
   have hSubmoduleLeH : T * (r' / 2 - l) ≤ T * (r' / 2) := by nlinarith
@@ -76,17 +76,17 @@ theorem mulLeCexp_3 {h β : ℝ} {r : ℕ} (hh : 0 < h) (hβ : 0 < β) (hβ' : �
     (hb1 : b ≤ 1) (l : ℕ) {μ : ℝ} (hμ : artinLSeriesCutOutInWeight_3 h * (1 + β) ≤ μ ∨ μ ≤ artinLSeriesCutOutInWeight_3 h * (1 - β / 2)) :
     maxMin_4 h β r b (r * b) l μ ≤ cexpInProof_2 β r := by
   have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
-  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = artinLSeriesCutOutInWeight β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
+  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hr
   have hDominantModulusEqLtOfLeOfNe : 0 < (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
-    rw [hρ]; have : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r := Nat.cast_nonneg _
+    rw [hρ]; have : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
     linarith
   have hN := maxLeMul_6 (r := r) hh hβ hβ' hb1 l hμ
   unfold maxMin_4 cexpInProof_2
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  have : (3 * artinLSeriesCutOutInWeight_3 h * ((r : ℝ) * b + artinLSeriesCutOutInWeight β r * b / 2) +
-        max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ) * ((artinLSeriesCutOutInWeight β r : ℝ) / 2 - l)) * (3 * artinLSeriesCutOutInWeight_2 β r) ≤
-      (2 - β / 2) * artinLSeriesCutOutInWeight β r * artinLSeriesCutOutInWeight_3 h * (3 * artinLSeriesCutOutInWeight_2 β r) := by nlinarith
+  have : (3 * artinLSeriesCutOutInWeight_3 h * ((r : ℝ) * b + stepCount β r * b / 2) +
+        max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ) * ((stepCount β r : ℝ) / 2 - l)) * (3 * artinLSeriesCutOutInWeight_2 β r) ≤
+      (2 - β / 2) * stepCount β r * artinLSeriesCutOutInWeight_3 h * (3 * artinLSeriesCutOutInWeight_2 β r) := by nlinarith
   linarith
 
 theorem expConditionBound {h η β : ℝ} (hh : 0 < h) (hη : 0 < η) (hβ' : β ≤ 1 / 20) {k : ℤ} (hI : ExpCondition_10 h η β k) :
@@ -145,7 +145,7 @@ theorem addLeMul_58 {h η β : ℝ} (hh : 0 < h) (hη : 0 < η) (hLe_63 : η ≤
 theorem cexpNonneg_2 (β : ℝ) (hβ' : β ≤ 1 / 20) (r : ℕ) : 0 ≤ cexpInProof_2 β r := by
   unfold cexpInProof_2
   apply div_nonneg
-  · have : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r := Nat.cast_nonneg _
+  · have : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
     nlinarith
   · positivity
 
@@ -190,9 +190,9 @@ theorem cexpToNNReal_3 {h η β : ℝ} {r : ℕ} {Φ : Type} {k₀ : ℤ} (hh : 
     apply Real.toNNReal_le_toNNReal
     unfold cexpInProof_2
     apply div_le_div_of_nonneg_right _ (by positivity)
-    have : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r := Nat.cast_nonneg _
+    have : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
     nlinarith [mul_nonneg hβ.le this]
   · exact zero_tsub _
   · exact zero_tsub _
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition
+end ArtinLSeries.ProductFamilyEstimates.PermCondition

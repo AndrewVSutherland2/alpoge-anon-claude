@@ -61,7 +61,7 @@ theorem ringHomKerEq_2 (p : valuationSubringInProof L) {τ τ' : L ≃ₐ[ℚ] L
 
 theorem idealBound_41 (E : LocalResolutionData L) (τ : L ≃ₐ[ℚ] L) :
     (Ideal.absNorm (residualByPow E.p τ).1.isPrimeIffEval : ℝ) ≤ E.Z := by
-  obtain ⟨hN, -, hfd⟩ := QuantitativeImpl.FrobeniusPrimeWitnesses.idealEqLogIdeal (residualByPow E.p τ)
+  obtain ⟨hN, -, hfd⟩ := GaloisPrimeEstimates.FrobeniusPrimeWitnesses.idealEqLogIdeal (residualByPow E.p τ)
   have hd : Module.finrank ℚ L = Fintype.card E.w.D := Module.finrank_eq_card_basis E.w.b
   have hP1 : (1 : ℝ) ≤ (E.p.1.P : ℕ) := by exact_mod_cast E.p.1.P.2.one_lt.le
   rw [hN]
@@ -129,7 +129,7 @@ theorem existsLocalResolutionDataRingHom : ∃ c : ℕ, ∀ E : LocalResolutionD
   classical
   refine ⟨1, fun E hE τ τ' hkerImpl => ?_⟩
   have hb := ModelCondition.algebraMapInProof_12 E.w.algebraMapInProof_5 1
-  obtain ⟨C, hC, c₀, ul, h0, hinj, hsurj, hcard, -, logMax_18, hneg⟩ := QuantitativeImpl.FrobeniusPrimeWitnesses.numberFieldDistinct _ hb (residualByPow E.p τ)
+  obtain ⟨C, hC, c₀, ul, h0, hinj, hsurj, hcard, -, logMax_18, hneg⟩ := GaloisPrimeEstimates.FrobeniusPrimeWitnesses.numberFieldDistinct _ hb (residualByPow E.p τ)
   obtain ⟨v₁, hv₁⟩ := hsurj 1
   rw [map_one] at hv₁
   obtain ⟨hZ1, hZT⟩ := oneBound_334 E hE

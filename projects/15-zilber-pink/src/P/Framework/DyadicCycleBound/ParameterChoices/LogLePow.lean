@@ -61,7 +61,7 @@ lemma subgroupIffMatrix {b μ e A E D k₀ W₀ v₁ : ℕ} (H : GenElimConditio
 lemma evalEqDerivative {e x c : ℕ} (a d : ℕ) (a0 : 0 < a) (d0 : 0 < d) (x2Impl : 2 ≤ x) (h : c ^ e ≤ x) :
     ∃ r μ, 0 < r ∧ 2 ≤ μ ∧ d * μ ≤ x ^ r ∧ (a * c ^ r) ^ e ≤ μ ^ 2 := by
   obtain ⟨m, hm⟩ : ∃ m, m = a ^ e * d := ⟨_, rfl⟩
-  have zilberPinkConjectureEqToL : d ≤ m := hm ▸ Nat.le_mul_of_pos_left d (pow_pos a0 e)
+  have argumentInProof_167 : d ≤ m := hm ▸ Nat.le_mul_of_pos_left d (pow_pos a0 e)
   obtain ⟨μ, hμ⟩ : ∃ μ, μ = x ^ (2 * m) / d := ⟨_, rfl⟩
   have prodEqMul : 2 * m ≤ μ := by
     rw [hμ, Nat.le_div_iff_mul_le d0]

@@ -135,12 +135,12 @@ variable {Pl rInProof_4 σ : Type} [Fintype Pl] [Fintype rInProof_4] [DecidableE
 
 theorem famIdentity_31 (e : InjectiveElimCondition Pl rInProof_4 σ) {Q : σ → ℕ} [∀ α, NeZero (Q α)] (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ)
     (X : MixedSampleSpace → Box Q) (hX : IsUniformLocal X) :
-    (famBox e J u).Y X = (FamImpl.productSubmodules (famInlBox e J u)).Y (fun o => zMod_8 e Q (X o)) := by
+    (famBox e J u).Y X = (FamImpl.pi (famInlBox e J u)).Y (fun o => zMod_8 e Q (X o)) := by
   set p : σ → w.A.M.F := fun α => (J α).Y (fun o => e.mvPolynomialDvdAeval u (X o) α) with hp
   have hU : ∀ α, IsUniformLocal (fun o => e.mvPolynomialDvdAeval u (X o) α) := fun α =>
     (iffCardSubmoduleIndep.mp (FamilyOperations.comapGt (e.submoduleCondition_3 u) X hX)).1 α
   have hL : (famBox e J u).Y X = sumIdentity_5 (Finset.univ : Finset σ).toList p := rfl
-  have hR : (FamImpl.productSubmodules (famInlBox e J u)).Y (fun o => zMod_8 e Q (X o)) =
+  have hR : (FamImpl.pi (famInlBox e J u)).Y (fun o => zMod_8 e Q (X o)) =
       sumIdentity_5 (Finset.univ : Finset (Pl ⊕ rInProof_4)).toList
         (fun k => (famInlBox e J u k).Y (fun o => zMod_8 e Q (X o) k)) := rfl
   have hind : ∀ k, Indep (fun o (β : {β // detEqFromCols e β = k}) => X o β) (fun o (β : {β // ¬ detEqFromCols e β = k}) => X o β) :=
@@ -192,7 +192,7 @@ theorem famIdentity_14 (e : InjectiveElimCondition Pl rInProof_4 σ) {Q : σ →
     {k : ℕ} {ν : Fin k → ℤ} (hν : Function.Injective ν) (pt : ℤ × ℤ) (t : ℝ≥0) (R : ℕ) (X : MixedSampleSpace → Box Q)
     (hX : IsUniformLocal X) :
     (FamilyOperations.aevalEqAlgebraMap hν pt t R fun v => famBox e J (ν v)).Y X =
-      (FamilyOperations.aevalEqAlgebraMap hν pt t R fun v => FamImpl.productSubmodules (famInlBox e J (ν v))).Y (fun o => zMod_8 e Q (X o)) := by
+      (FamilyOperations.aevalEqAlgebraMap hν pt t R fun v => FamImpl.pi (famInlBox e J (ν v))).Y (fun o => zMod_8 e Q (X o)) := by
   show FamilyOperations.relationsInProof hν pt t R _ X = FamilyOperations.relationsInProof hν pt t R _ _
   unfold FamilyOperations.relationsInProof FamilyOperations.supportMonomialData_2
   simp only [famIdentity_31 e J _ X hX]

@@ -1,5 +1,5 @@
 module
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 
 @[expose] public section

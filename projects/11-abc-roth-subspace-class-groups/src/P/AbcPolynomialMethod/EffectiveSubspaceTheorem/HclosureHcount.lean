@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.NcardConditionCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.WittWeight
 import P.AbcPolynomialMethod.WittCoordinatePolynomials.MvPolynomialIffAeval
 import Q.WittVectorsAndTensors.WittAuxiliaryPolynomial.ArithmeticAction
 
@@ -91,24 +91,24 @@ private theorem finsuppEqInl {R : Type} [AddCommMonoid R] (w : elimInr (fun _ : 
 variable {p : ℕ} [Fact p.Prime]
 
 private theorem finsuppEqSum_31 (a : ProjectiveVarietiesCondition fun _ : Fin N => m + 1) :
-    Finsupp.weight (elimInrDep_3 p) a = ((∑ k, explicitBoundsRothTheorem_2 p (finsuppEquivFunOnFinite_20 a k) : ℕ) : ℤ) := by
+    Finsupp.weight (elimInrDep_3 p) a = ((∑ k, wittWeight p (finsuppEquivFunOnFinite_20 a k) : ℕ) : ℤ) := by
   rw [finsuppEqInl]
-  simp only [explicitBoundsRothTheorem_2, Nat.cast_sum, Nat.cast_mul, Nat.cast_pow]
+  simp only [wittWeight, Nat.cast_sum, Nat.cast_mul, Nat.cast_pow]
   refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => ?_
   simp [elimInrDep_3, explicitBoundsEq_6, mul_comm]
 
 private theorem sumIdentity_836 (ω : Fin N → ℝ) (a : ProjectiveVarietiesCondition fun _ : Fin N => m + 1) :
-    asIdealEqP p ω a = (∑ k, ω k * (explicitBoundsRothTheorem_2 p (finsuppEquivFunOnFinite_20 a k) : ℝ)) / (p : ℝ) ^ m := by
+    asIdealEqP p ω a = (∑ k, ω k * (wittWeight p (finsuppEquivFunOnFinite_20 a k) : ℝ)) / (p : ℝ) ^ m := by
   have hp : (p : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   rw [asIdealEqP, finsuppEqInl, Finset.sum_div]
   refine Finset.sum_congr rfl fun k _ => ?_
-  simp only [explicitBoundsRothTheorem_2, Nat.cast_sum, Nat.cast_mul, Nat.cast_pow, Finset.mul_sum, Finset.sum_div]
+  simp only [wittWeight, Nat.cast_sum, Nat.cast_mul, Nat.cast_pow, Finset.mul_sum, Finset.sum_div]
   refine Finset.sum_congr rfl fun j _ => ?_
   simp only [natDegreeBound, explicitBoundsEq_6, nsmul_eq_mul, pow_succ]
   field_simp
 
 private theorem powIdentity_1133 (i : Fin N) (a : ProjectiveVarietiesCondition fun _ : Fin N => m + 1) :
-    asIdealEqP p (valuationLtOne_2 {i}) a = (explicitBoundsRothTheorem_2 p (finsuppEquivFunOnFinite_20 a i) : ℝ) / (p : ℝ) ^ m := by
+    asIdealEqP p (valuationLtOne_2 {i}) a = (wittWeight p (finsuppEquivFunOnFinite_20 a i) : ℝ) / (p : ℝ) ^ m := by
   rw [sumIdentity_836]
   congr 1
   simp [valuationLtOne_2]
@@ -119,24 +119,24 @@ theorem hclosureHcount : NcardConditionCondition_14 := by
   intro hclosureImpl p _ K _ _ N q b X m θ subringMvPolynomial_2 hN hb hX hm hθ
   obtain ⟨S, hS, hcountImpl⟩ := hclosureImpl p N q b X m θ (Fact.out : p.Prime).two_le hN hb hX hm hθ
   have hq : (0 : ℝ) < (p : ℝ) ^ m := pow_pos (Nat.cast_pos.2 (Fact.out : p.Prime).pos) m
-  have hfin : {a : Fin N → Fin (m + 1) → ℕ | ∑ k, explicitBoundsRothTheorem_2 p (a k) = S}.Finite :=
+  have hfin : {a : Fin N → Fin (m + 1) → ℕ | ∑ k, wittWeight p (a k) = S}.Finite :=
     Set.finite_of_ncard_pos (lt_of_le_of_lt (Nat.zero_le _) hcountImpl)
-  have hfsImpl : ∀ i : Fin N, {a : Fin N → Fin (m + 1) → ℕ | ∑ k, explicitBoundsRothTheorem_2 p (a k) = S ∧
-      (explicitBoundsRothTheorem_2 p (a i) : ℝ) < (m + 1) * (1 - 1 / X) * θ * p ^ m}.Finite := fun i =>
+  have hfsImpl : ∀ i : Fin N, {a : Fin N → Fin (m + 1) → ℕ | ∑ k, wittWeight p (a k) = S ∧
+      (wittWeight p (a i) : ℝ) < (m + 1) * (1 - 1 / X) * θ * p ^ m}.Finite := fun i =>
     hfin.subset fun a ha => by
       simp only [Set.mem_setOf_eq] at ha ⊢
       exact ha.1
   obtain ⟨matrixInProof_20, hMatrixBound_2, hMatrixIdentity_27⟩ : ∃ matrixInProof_20 : Finset (ProjectiveVarietiesCondition fun _ : Fin N => m + 1),
-      (∀ a, a ∈ matrixInProof_20 ↔ ∑ k, explicitBoundsRothTheorem_2 p (finsuppEquivFunOnFinite_20 a k) = S) ∧
-      matrixInProof_20.card = Set.ncard {a : Fin N → Fin (m + 1) → ℕ | ∑ k, explicitBoundsRothTheorem_2 p (a k) = S} :=
+      (∀ a, a ∈ matrixInProof_20 ↔ ∑ k, wittWeight p (finsuppEquivFunOnFinite_20 a k) = S) ∧
+      matrixInProof_20.card = Set.ncard {a : Fin N → Fin (m + 1) → ℕ | ∑ k, wittWeight p (a k) = S} :=
     ⟨hfin.toFinset.map finsuppEquivFunOnFinite_20.symm.toEmbedding, fun a => by
       simp only [Finset.mem_map_equiv, Equiv.symm_symm, Set.Finite.mem_toFinset, Set.mem_setOf_eq],
       by rw [Finset.card_map, Set.ncard_eq_toFinset_card _ hfin]⟩
   obtain ⟨subringInProof_5, hValuationIdentity_2, hSubring_14⟩ : ∃ subringInProof_5 : Fin N → Finset (ProjectiveVarietiesCondition fun _ : Fin N => m + 1),
-      (∀ i a, a ∈ subringInProof_5 i ↔ ∑ k, explicitBoundsRothTheorem_2 p (finsuppEquivFunOnFinite_20 a k) = S ∧
-        (explicitBoundsRothTheorem_2 p (finsuppEquivFunOnFinite_20 a i) : ℝ) < (m + 1) * (1 - 1 / X) * θ * p ^ m) ∧
-      ∀ i, (subringInProof_5 i).card = Set.ncard {a : Fin N → Fin (m + 1) → ℕ | ∑ k, explicitBoundsRothTheorem_2 p (a k) = S ∧
-        (explicitBoundsRothTheorem_2 p (a i) : ℝ) < (m + 1) * (1 - 1 / X) * θ * p ^ m} :=
+      (∀ i a, a ∈ subringInProof_5 i ↔ ∑ k, wittWeight p (finsuppEquivFunOnFinite_20 a k) = S ∧
+        (wittWeight p (finsuppEquivFunOnFinite_20 a i) : ℝ) < (m + 1) * (1 - 1 / X) * θ * p ^ m) ∧
+      ∀ i, (subringInProof_5 i).card = Set.ncard {a : Fin N → Fin (m + 1) → ℕ | ∑ k, wittWeight p (a k) = S ∧
+        (wittWeight p (a i) : ℝ) < (m + 1) * (1 - 1 / X) * θ * p ^ m} :=
     ⟨fun i => (hfsImpl i).toFinset.map finsuppEquivFunOnFinite_20.symm.toEmbedding, fun i a => by
       simp only [Finset.mem_map_equiv, Equiv.symm_symm, Set.Finite.mem_toFinset, Set.mem_setOf_eq],
       fun i => by rw [Finset.card_map, Set.ncard_eq_toFinset_card _ (hfsImpl i)]⟩
@@ -196,7 +196,7 @@ theorem hclosureHcount : NcardConditionCondition_14 := by
     have hw : Finsupp.weight (elimInrDep_3 p) a = (S : ℤ) := hQ (mem_support_iff.1 ha)
     rw [finsuppEqSum_31, Nat.cast_inj] at hw
     by_contra hsmImpl
-    have hlt' : (explicitBoundsRothTheorem_2 p (finsuppEquivFunOnFinite_20 a i) : ℝ) < (m + 1) * (1 - 1 / X) * θ * p ^ m := by
+    have hlt' : (wittWeight p (finsuppEquivFunOnFinite_20 a i) : ℝ) < (m + 1) * (1 - 1 / X) * θ * p ^ m := by
       rw [← div_lt_iff₀ hq, ← powIdentity_1133 i a]
       exact not_le.1 hsmImpl
     have h0 := congrFun hc ⟨(f, i), ⟨a, (hValuationIdentity_2 i a).2 ⟨hw, hlt'⟩⟩⟩

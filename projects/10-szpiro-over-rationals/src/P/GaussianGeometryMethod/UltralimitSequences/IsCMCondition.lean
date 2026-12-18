@@ -117,7 +117,7 @@ theorem existsProjectiveVarietiesReal_2 {σ ι : Type} [Fintype σ] [DecidableEq
     (detEqFromCols : σ → ι) (c : κ → ι) (Q : κ → ℕ → ℕ) (hQ : ∀ᶠ i in (R.U : Filter ℕ), (∀ b, 2 ≤ Q b i) ∧
       Pairwise fun b b' => Nat.Coprime (Q b i) (Q b' i))
     (hu : R.MeasureUniformOnCondition_3 Z fun α i => ∏ b with c b = detEqFromCols α, Q b i) :
-    ∃ H : κ → Set ProjectiveVarietiesImpl, ProjectiveVarietiesPairwiseCondition H ∧ ∀ b, ∀ g ∈ H b, ∀ α, detEqFromCols α = c b → R.RealZMODCondition (Q b) (Z α) (g • Z α) := by
+    ∃ H : κ → Set RenamingSeq, ProjectiveVarietiesPairwiseCondition H ∧ ∀ b, ∀ g ∈ H b, ∀ α, detEqFromCols α = c b → R.RealZMODCondition (Q b) (Z α) (g • Z α) := by
   obtain ⟨idx⟩ := nonempty_embedding_nat (κ × σ)
   let I : κ → ℕ → Finset MixedAlphabetIndex := fun b i => Finset.univ.image fun α => ResidueGeometry.coordIndex (Q b i) (idx (b, α))
   choose! g hg using fun i (hi : (∀ b, 2 ≤ Q b i) ∧ Pairwise fun b b' => Nat.Coprime (Q b i) (Q b' i)) =>

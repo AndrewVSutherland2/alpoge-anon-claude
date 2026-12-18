@@ -4,7 +4,7 @@ noncomputable section
 namespace Arithmetic.A
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial Arithmetic.modularFormCard
 
-def mvPolynomialInProof_269 (r : ℕ) : MvPolynomial (LtImpl r) ℤ := finrankEqSubmodule r 0 * (finrankEqSubmodule r 2 * X (LtImpl.q 1) + X LtImpl.eighthPowerDifference ^ r * finrankEqSubmodule r 1 * X (LtImpl.q 2))
+def mvPolynomialInProof_269 (r : ℕ) : MvPolynomial (LtImpl r) ℤ := finrankEqSubmodule r 0 * (finrankEqSubmodule r 2 * X (LtImpl.q 1) + X LtImpl.equivPerm_2 ^ r * finrankEqSubmodule r 1 * X (LtImpl.q 2))
 def mvPolynomialInProof_246 (r : ℕ) : MvPolynomial (LtImpl r) ℤ := finrankEqSubmodule r 1 * (finrankEqSubmodule r 2 * X (LtImpl.q 0) - X LtImpl.coeffGt ^ r * finrankEqSubmodule r 0 * X (LtImpl.q 2))
 
 section
@@ -41,7 +41,7 @@ def PrimeSubfieldCondition_39 : Prop := ∀ (p : ℕ) [Fact p.Prime] (r s l m : 
   (Pt : idealMvPowerSeries (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (arithmeticInProof_2 r m)), 2 ≤ r → 2 * s + 1 ≤ l → r ^ 2 < p →
   P ∈ submoduleInProof_14 p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) m (r ^ 2) l ((8 * (m + 1) ^ 2 : ℕ) : ℝ) s →
   ev (p := p) (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (depInProof 2 (m + 1)) (aevalIdentityCoeffGt p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) r m) P =
-      (grpOver_2 p _ r m LtImpl.coeffGt * grpOver_2 p _ r m LtImpl.eighthPowerDifference) ^ submoduleUniv_2 r s l m * Pt →
+      (grpOver_2 p _ r m LtImpl.coeffGt * grpOver_2 p _ r m LtImpl.equivPerm_2) ^ submoduleUniv_2 r s l m * Pt →
   ∀ a ∈ (isoLin p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) r m Pt).support, SubmoduleElimInrCondition p r s l m a
 
 def PrimeSubfieldCondition_34 : Prop := PrimeCharPCondition_15 → PrimeMvPolynomialCondition_57 → ∀ (p : ℕ) [Fact p.Prime] (r s l m k : ℕ) (Q : idealMvPowerSeries (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (arithmeticInProof_2 r m)),
@@ -56,13 +56,13 @@ def PrimeSubfieldCondition_35 : Prop := ∀ (p : ℕ) [Fact p.Prime] (r s l m : 
   2 ≤ r → 2 * s + 1 ≤ l → Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 {LtImpl.aevalEqCoeff}) ((submoduleInProof_26 m * (l + s) : ℕ) : ℝ) →
   Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 {LtImpl.b0Impl}) ((submoduleInProof_26 m * (l + s) : ℕ) : ℝ) →
   Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 {LtImpl.coeffGt}) ((submoduleInProof_26 m * (l + 2 * s * r) : ℕ) : ℝ) →
-  Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 {LtImpl.eighthPowerDifference}) ((submoduleInProof_26 m * (l + 2 * s * r) : ℕ) : ℝ) →
-  Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.eighthPowerDifference}ᶜ)) 0 →
+  Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 {LtImpl.equivPerm_2}) ((submoduleInProof_26 m * (l + 2 * s * r) : ℕ) : ℝ) →
+  Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.equivPerm_2}ᶜ)) 0 →
   Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ 1 (((r + 1) * (2 * submoduleInProof_26 m * (l + s)) : ℕ) : ℝ) ∧
     Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 {LtImpl.aevalEqCoeff, LtImpl.b0Impl}) ((2 * submoduleInProof_26 m * (l + s) : ℕ) : ℝ)
 
 def PrimeSubfieldCondition_37 : Prop := ∀ (p : ℕ) [Fact p.Prime] (r m g : ℕ) (Pt succPos_3 : idealMvPowerSeries (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (arithmeticInProof_2 r m)),
-  (grpOver_2 p _ r m LtImpl.coeffGt * grpOver_2 p _ r m LtImpl.eighthPowerDifference) ^ g * Pt = (grpOver_2 p _ r m LtImpl.coeffGt * grpOver_2 p _ r m LtImpl.eighthPowerDifference) ^ g * succPos_3 → Pt = succPos_3
+  (grpOver_2 p _ r m LtImpl.coeffGt * grpOver_2 p _ r m LtImpl.equivPerm_2) ^ g * Pt = (grpOver_2 p _ r m LtImpl.coeffGt * grpOver_2 p _ r m LtImpl.equivPerm_2) ^ g * succPos_3 → Pt = succPos_3
 
 theorem hESubmoduleUniv (hR : PrimeCharPCondition_15) (depInProof_133 : PrimeMvPolynomialCondition_57) (factInProof_2 : PrimeSubfieldCondition_39) (hA : PrimeSubfieldCondition_34) (hF : PrimeSubfieldCondition_19) (hcomapEq : PrimeSubfieldCondition_35)
     (hU : PrimeSubfieldCondition_37) : PrimeSubfieldCondition_24 := by

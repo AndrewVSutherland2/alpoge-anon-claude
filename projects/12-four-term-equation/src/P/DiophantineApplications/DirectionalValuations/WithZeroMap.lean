@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.FourTermEighthPowers
 
 open Arithmetic.PadicValuationGraphs
-open Classical Arithmetic.FourTermSeventhPowers
+open Classical Arithmetic.ValuationComplexes
 
 namespace IrreflCompSupEqSupCompOfIsTotalTheory
 

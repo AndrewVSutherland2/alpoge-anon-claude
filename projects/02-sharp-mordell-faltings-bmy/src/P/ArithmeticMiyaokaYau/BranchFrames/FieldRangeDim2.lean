@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Box
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl.SubringOrderExponentTestData
+namespace Arithmetic.Parshin.BranchFrames.SubringOrderExponentTestData
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -178,4 +178,4 @@ theorem finish (hp : PluricanonicalDegree.NumberFieldPlaceCondition) (sp : UnivF
       fun i j => RingHom.mem_fieldRange.mp (h3 i j)
     exact ⟨h1, h4 ⟨⟨hy, hl⟩, hvol, hinf, hfin⟩⟩
 
-end Arithmetic.Parshin.DataImpl.SubringOrderExponentTestData
+end Arithmetic.Parshin.BranchFrames.SubringOrderExponentTestData

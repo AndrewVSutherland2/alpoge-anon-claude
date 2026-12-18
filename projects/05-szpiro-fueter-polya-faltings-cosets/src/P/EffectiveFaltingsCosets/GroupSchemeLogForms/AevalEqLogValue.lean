@@ -14,14 +14,14 @@ variable {k : Type} [Field k] {r : ℕ} {ι : Type} {ρ : ι → MvPolynomial (F
   {c : Fin (r + 1) → Fin (r + 1) → Fin (r + 1) → MvPolynomial (Fin (r + 1)) k}
 
 theorem relativeInequalityAtGtInl_3 (groupInProof_3 : T.DualNumberRelativeInequalityAt o e c) {P : T.Pt L} {b : Fin (r + 1)} {x : Fin (r + 1) → L}
-    (hP : T.RelativeInequalityAt P b x) (D : Derivation k L L) :
-    T.RelativeInequalityAt (T.map (dualNumber_15 D) P - T.map (inlAlgHom k L L) P) o
+    (hP : T.HasChartCoords P b x) (D : Derivation k L L) :
+    T.HasChartCoords (T.map (dualNumber_15 D) P - T.map (inlAlgHom k L L) P) o
       fun a => inl (algebraMap k L (e a)) + inr (∑ l, aeval x (c a b l) * D (x l)) :=
   groupInProof_3 L b x (fun l => D (x l)) _ _ (T.relativeInequalityAtIff_2 _ hP) (T.relativeInequalityAtIff_2 _ hP)
 
-theorem aevalIdentity_88 (h0 : T.RelativeInequalityAt (0 : T.Pt k) o e) (ht : T.DualNumberRelativeInequalityAt_2 o e) (groupInProof_3 : T.DualNumberRelativeInequalityAt o e c)
-    {P Q : T.Pt L} {b₁ b₂ b₃ : Fin (r + 1)} {x y z : Fin (r + 1) → L} (hx : T.RelativeInequalityAt P b₁ x) (hy : T.RelativeInequalityAt Q b₂ y)
-    (hz : T.RelativeInequalityAt (P - Q) b₃ z) (a : Fin (r + 1)) (D : Derivation k L L) :
+theorem aevalIdentity_88 (h0 : T.HasChartCoords (0 : T.Pt k) o e) (ht : T.DualNumberRelativeInequalityAt_2 o e) (groupInProof_3 : T.DualNumberRelativeInequalityAt o e c)
+    {P Q : T.Pt L} {b₁ b₂ b₃ : Fin (r + 1)} {x y z : Fin (r + 1) → L} (hx : T.HasChartCoords P b₁ x) (hy : T.HasChartCoords Q b₂ y)
+    (hz : T.HasChartCoords (P - Q) b₃ z) (a : Fin (r + 1)) (D : Derivation k L L) :
     ∑ l, aeval z (c a b₃ l) * D (z l) =
       ∑ l, aeval x (c a b₁ l) * D (x l) - ∑ l, aeval y (c a b₂ l) * D (y l) := by
   have h1 := relativeInequalityAtGtInl_2 T h0 ht (relativeInequalityAtGtInl_3 T groupInProof_3 hx D) (relativeInequalityAtGtInl_3 T groupInProof_3 hy D)
@@ -33,8 +33,8 @@ theorem aevalIdentity_88 (h0 : T.RelativeInequalityAt (0 : T.Pt k) o e) (ht : T.
   rw [h3] at h2
   simpa using congrArg TrivSqZeroExt.snd (congrFun (xEqY_13 T h2 h1) a)
 
-theorem dEqZero (h0 : T.RelativeInequalityAt (0 : T.Pt k) o e) (groupInProof_3 : T.DualNumberRelativeInequalityAt o e c) {P : T.Pt L}
-    {b : Fin (r + 1)} {x : Fin (r + 1) → L} (hP : T.RelativeInequalityAt P b x) (D : Derivation k L L)
+theorem dEqZero (h0 : T.HasChartCoords (0 : T.Pt k) o e) (groupInProof_3 : T.DualNumberRelativeInequalityAt o e c) {P : T.Pt L}
+    {b : Fin (r + 1)} {x : Fin (r + 1) → L} (hP : T.HasChartCoords P b x) (D : Derivation k L L)
     (hD : ∀ a, ∑ l, aeval x (c a b l) * D (x l) = 0) (l : Fin (r + 1)) : D (x l) = 0 := by
   have h1 := relativeInequalityAtGtInl_3 T groupInProof_3 hP D
   have h2 : T.map (dualNumber_15 D) P - T.map (inlAlgHom k L L) P = 0 :=
@@ -79,7 +79,7 @@ theorem linearIndependentIdentity (hρ : Homogeneous ρ) (hT : ∀ j, T.CommGrou
   have hw : (s b' * Z b) * (s b • Z) b' = 1 := by
     calc (s b' * Z b) * (s b • Z) b' = (s b * Z b) * (s b' * Z b') := by simp only [Pi.smul_apply, smul_eq_mul]; ring
       _ = 1 := by rw [hs b hb, hs b' hb', one_mul]
-  have hP' : T.RelativeInequalityAt P b' (s b' • Z) := by
+  have hP' : T.HasChartCoords P b' (s b' • Z) := by
     have h := T.smul (hT b') hP hw
     have hIsIntegralIdentity_3 : (s b' * Z b) • s b • Z = s b' • Z := by
       funext l

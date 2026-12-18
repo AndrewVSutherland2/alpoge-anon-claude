@@ -1,4 +1,4 @@
-import P.NumberFieldAbc.RelativeForm.Height
+import P.NumberFieldAbc.RelativeForm.EtalePointTangentFrames
 import P.NumberFieldAbc.RelativeForm.BoundedDegree
 import P.NumberFieldAbc.RelativeForm.IsIntegralIsIntegralEq
 import P.NumberFieldAbc.RelativeForm.MaxLeRange
@@ -71,7 +71,7 @@ theorem bLePow {b : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition b G) (n m : �
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply']; exact ih.trans (nLeAdd hG _).1
 
-theorem heightLogHeight [NumberField k] {b : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition b G) (oneLeExpExp : LangImpl.NumberFieldPolynomialCondition G)
+theorem heightLogHeight [NumberField k] {b : ℕ} {G : ℕ → ℕ} (hG : MonotoneCondition b G) (oneLeExpExp : PairHeightBounds.NumberFieldPolynomialCondition G)
     (hparImpl : CharZeroMvPolynomialCondition_4 b G) {d g : ℕ} {𝓛 : IsAlgClosedCharZeroCondition_2 (Fin d) 0} {c : 𝓛.γ → k} {a : Fin d → k}
     (hd : d ≤ b)
     (hsize : 𝓛.CardNatAbsCondition g) (hst : LamAevalCondition 𝓛 c a) (hs : 𝓛.s = 0) (l : Fin d) :

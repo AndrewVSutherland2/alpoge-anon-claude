@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.Z.hMap_28
 open MvPolynomial Finset AckLeAckLtAckRightTheory Filter Topology
-open SiegelModularVarieties.IntegralClosureBounds (colIdentityMemValuationSubring BinaryPolynomialImpl subIff)
+open SiegelModularVarieties.IntegralClosureBounds (colIdentityMemValuationSubring GrowthBoundOfCoeffBound subIff)
 open SiegelModularVarieties.F (AlgebraicNumbersImpl idealMvPolynomial_5 SubfieldCountableCondition_2)
 theorem aevalEqOptionEquivLeft_10 {σ A : Type} [CommRing A] [Algebra ℤ A] (w : σ → A) (z : A) (Q : MvPolynomial (Option σ) ℤ) :
     aeval (fun o : Option σ => o.elim z w) Q = (optionEquivLeft ℤ σ Q).eval₂ (aeval w : MvPolynomial σ ℤ →ₐ[ℤ] A) z := by
@@ -69,7 +69,7 @@ theorem valuationStrictBound (a2 : SubfieldCountableCondition_2) {s : ℕ} {w : 
     ∃ τ : ℂ ≃+* ℂ, (∀ a ∈ AlgebraicNumbersImpl, τ a = a) ∧ ∀ i, τ (w i) = t i + ε * w i :=
   (a2 AlgebraicNumbersImpl ((Algebraic.countable ℚ ℂ).mono fun _ m => mem_algebraicClosure_iff.1 m).to_subtype).1 s _ _ h.algebraicClosure
     (shift h t e).algebraicClosure
-theorem logHeightBound (a2 : SubfieldCountableCondition_2) (p1 : colIdentityMemValuationSubring) (p2 : BinaryPolynomialImpl) : IsAlgClosedMvPolynomialCondition := fun s κ _ η I R factorialBound n pre => by
+theorem logHeightBound (a2 : SubfieldCountableCondition_2) (p1 : colIdentityMemValuationSubring) (p2 : GrowthBoundOfCoeffBound) : IsAlgClosedMvPolynomialCondition := fun s κ _ η I R factorialBound n pre => by
   choose Q q1Impl q2Impl q3Impl using pre.2
   have isUnitLead : 65536 ≤ R := factorialBound
   have matrixInProof_54 : s ≤ R := (Fintype.card_fin s).ge.trans ((Fintype.card_le_of_injective I pre.1.injective.of_comp).trans n)

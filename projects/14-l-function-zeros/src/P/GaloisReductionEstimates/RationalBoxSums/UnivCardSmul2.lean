@@ -7,7 +7,7 @@ import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCong
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VarInsertSubsetIff
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Subgroup
 import P.Framework.SubmoduleSystems.CAT0Geometry.ProdMkLeftHn
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2

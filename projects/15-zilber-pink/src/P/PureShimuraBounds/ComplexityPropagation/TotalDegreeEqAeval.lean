@@ -15,7 +15,7 @@ theorem valuationBoundContainsSpecialLe (k R : ℕ) : A (9 * k) R ≤ F^[k] R :=
   | succ k ih => rw [Function.iterate_succ_apply', mul_add, add_comm, ← addIdentity_4]; exact (g.le _).trans (g.mono ih)
 omit g in
 theorem mulEqDiagonal (j : ℕ) : F (F^[j] R) ≤ F^[j + 1] R := (Function.iterate_succ_apply' F j R).ge
-variable (b : ContainsSpecialLinearImpl R)
+variable (b : IsLarge R)
 include b
 omit g in
 theorem polynomialXSubCNeZero {K : Type} [CommRing K] (l : c ≤ R) : IsAlgebraicSubringCondition R (c : K) := by

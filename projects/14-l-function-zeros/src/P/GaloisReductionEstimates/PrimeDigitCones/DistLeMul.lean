@@ -2,7 +2,7 @@ module
 
 public import P.EntropyEstimates.ScaleWindowEstimates.PairFilterLogUpdateCommData
 public import P.GaloisReductionEstimates.RationalPointHeights.DistLeMul
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistBound
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VarInsertSubsetIff
 public import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
@@ -77,7 +77,7 @@ private theorem distLeMul_99 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ G :
     rw [inv_one, one_smul]
     exact (IsFixedByStabilizer.renamingZIdentity hSubmoduleMatrixIdentity hDependsOnIdentity_19).mono Finset.subset_union_right
   have hneg : negCoordinateFiltration w.A.toGaussianGeometry I = entropyFiltration w.A.toGaussianGeometry A ⊞₂ negCoordinateFiltration w.A.toGaussianGeometry (I ∪ J) :=
-    LevelLift.GeneralPositionImpl.unionIdentity ⟨hA, dependsOnInProof_17⟩ hIJ
+    LevelLift.IsUniformEncoding.unionIdentity ⟨hA, dependsOnInProof_17⟩ hIJ
   have hu0 : y.Y E ⊞₂ θ • negCoordinateFiltration w.A.toGaussianGeometry I =
       ((FamImpl.filterLocal θ).Y A ⊞₂ y.Y E) ⊞₂ θ • negCoordinateFiltration w.A.toGaussianGeometry (I ∪ J) := by
     have key := LevelLift.boxIdentityElimEq hSubringEqAdd hSubringIdentity_17 θ

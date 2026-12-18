@@ -146,7 +146,7 @@ theorem matrixEqZero_135 (a : ℕ) (c : Fin k) : F.matrixInProof_456 a c 0 = 0 :
   simp [matrixInProof_456]
 
 theorem submoduleIdentity_259 (a : ℕ) (c : Fin k) : F.submoduleInProof_106 a c 0 = F.S := by
-  simp [submoduleInProof_106, matrixEqZero_135, SubmoduleSystem.Sub.comapSubmoduleEqTop]
+  simp [submoduleInProof_106, matrixEqZero_135, SubmoduleSystem.Sub.comapEqTop]
 
 theorem submoduleIdentity_263 (a : ℕ) (c : Fin k) (n : Fin (k * (2 * F.intermediateFieldFrame))) :
     F.submoduleInProof_106 a c ((n : ℕ) + 1) = F.submoduleInProof_106 a c n ⊓ SubmoduleSystem.Sub.comap (F.matrixInProof_372 a c n) (⊥ : A.M.Sub Unit) := by
@@ -157,7 +157,7 @@ theorem submoduleEqMatrix_7 (a : ℕ) (c : Fin k) (n : ℕ) :
     (F.submoduleInProof_106 a c n).map (matrixInProof_702 F a c) = subInProof_134 (F.S.map (matrixInProof_702 F a c)) n := by
   unfold subInProof_134
   simp only [submoduleInProof_106]
-  rw [submoduleSystemIdentity_61, SubmoduleSystem.Sub.comapSubmoduleIdentity_2]
+  rw [submoduleSystemIdentity_61, SubmoduleSystem.Sub.comapIdentity_2]
 
 theorem submoduleEqBot_3 (a : ℕ) (c : Fin k) :
     ((F.submoduleInProof_106 a c (k * (2 * F.intermediateFieldFrame))).map (matrixInProof_702 F a c) : A.M.Sub (Fin (k * (2 * F.intermediateFieldFrame)) × Unit)) = ⊥ := by
@@ -204,7 +204,7 @@ theorem degLeLog : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arakel
   refine ⟨8 + 4 * max C0 0, ?_⟩
   intro A d k F a ha hu c
   have hS := AbsZpowCastZpowTheory.unfoldSubmoduleSystem_3 F
-  have hSn : ∀ n : ℕ, A.IsStepGenerated (F.submoduleInProof_106 a c n) := fun n => submoduleSystemInf hS (comapSubmoduleSub _ subInProof_21)
+  have hSn : ∀ n : ℕ, A.IsStepGenerated (F.submoduleInProof_106 a c n) := fun n => submoduleSystemInf hS (comapSub _ subInProof_21)
   have hper : ∀ n : Fin (k * (2 * F.intermediateFieldFrame)), tor d (F.submoduleInProof_106 a c n) (F.matrixInProof_372 a c n) =
       (d.rationalMapDegreeDefect (F.submoduleInProof_106 a c n) (AbsZpowCastZpowTheory.matrixInProof_702 F a c) -
           d.rationalMapDegreeDefect (F.submoduleInProof_106 a c ((n : ℕ) + 1)) (AbsZpowCastZpowTheory.matrixInProof_702 F a c)) +

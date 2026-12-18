@@ -175,7 +175,7 @@ theorem expIdentity (h : SubRelCondition D J) (h' : SubRelCondition D J') (q : m
   refine aEqB_2 fun v => ?_
   rw [← mulEqSubring (D := D) v]
   simp only [mulVec_add, neg_mulVec, z _ (matrixEqZero_4 v), z2Impl _ (prodEqMul v)]
-  rw [pow_succ, ← mulVec_mulVec, ← mulVec_mulVec (BinaryPolynomialImpl D ℝ *ᵥ v), z _ (matrixEqZero_4 v), z2Impl _ (prodEqMul v), ← pow_succ]
+  rw [pow_succ, ← mulVec_mulVec, ← mulVec_mulVec (weightTwoProjector D ℝ *ᵥ v), z _ (matrixEqZero_4 v), z2Impl _ (prodEqMul v), ← pow_succ]
   rw [mulIdentity_3, valueEqZero, subIdentity] at c
   have a1 := congrArg (ad D.L ℝ J *ᵥ ·) (h.2.2.1.choose_spec _ (matrixEqOne_4 v)).1
   have a2 := (h.2.2.1.choose_spec _ (addMembership_2 (j := 0) h'.1 (matrixEqOne_4 v))).1

@@ -23,7 +23,7 @@ theorem finiteDimensionalNeIsIntegral {n R : ℕ} (l : n ≤ R) (r : 65536 ≤ R
     _ = 32768 * 1 * R ^ 2 := by ring
     _ ≤ R * R * R ^ 2 := by gcongr <;> omega
     _ = R ^ 4 := by ring
-theorem derivationEqTop (kroneckerMapEqTrace : ModelClosedConditionCondition) (sp : submoduleInProof_47.ComputableTrdegCondition) (toAffinePoint : FixedLocusForms.ContainsSpecialLinearAevalIff) {η : ℝ} (hValuePos_3 : 0 < η) {D₀ : Dt} {y₀ t₀} (C : InvariantKernel.CutOutInWeightImpl D₀ y₀ t₀) {n R : ℕ} (b : PureShimuraBounds.ContainsSpecialLinearImpl R)
+theorem derivationEqTop (kroneckerMapEqTrace : ModelClosedConditionCondition) (sp : submoduleInProof_47.ComputableTrdegCondition) (toAffinePoint : FixedLocusForms.ContainsSpecialLinearAevalIff) {η : ℝ} (hValuePos_3 : 0 < η) {D₀ : Dt} {y₀ t₀} (C : InvariantKernel.FixingInvolutionPair D₀ y₀ t₀) {n R : ℕ} (b : PureShimuraBounds.IsLarge R)
     (s : ((ZcImpl D₀ y₀ t₀).depGt ((subringInProof_5 n).depGt (idealMvPolynomial_2 η))).p R) (D : Dt) (ι X t) (a : IsStarProjectionCondition D) (l : D.n ≤ n) (u : PrimeMatrixCondition D₀ D ι X X) (v : W.matrixInProof_7 D ι t₀ t) :
     matrixInProof_34 (A 1 (A 1 R)) η D (aevalIff_2 ι y₀) fun i => matrixInProof_6 (t i) := by
   obtain ⟨_, _, -, toAffinePoint⟩ := toAffinePoint D₀ y₀ t₀ C n

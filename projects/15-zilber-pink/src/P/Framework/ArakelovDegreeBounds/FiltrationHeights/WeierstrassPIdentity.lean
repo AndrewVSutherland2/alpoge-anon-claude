@@ -77,7 +77,7 @@ theorem grpOverMembership_3 {ι : Type} [Fintype ι] {U : ι → A.M.Sub Unit} {
     (fun _ : Unit => x j) ∈ (A.realize ℓ (U j)).1 := by
   classical
   rw [grpOverEqUniv] at hx
-  exact (comapSubmoduleIff_4 (f := fun _ => j)).1 (infIff.1 hx j (Finset.mem_univ j))
+  exact (comapIff_4 (f := fun _ => j)).1 (infIff.1 hx j (Finset.mem_univ j))
 theorem grpOverIdentity_24 {g : Matrix (Fin 2) (Fin 2) ℤ} (hg : g.det = 1) :
     A.realize ℓ (existsIdealMvPolynomial (intMatrixCast ℚ g) y R₀ e) = (A.realize ℓ (aevalEqZero_4 y R₀ e)).map (BinaryForms.symPowMatrix g e) := by
   have h : BinaryForms.symPowMatrix (adjugate g) e * BinaryForms.symPowMatrix g e = 1 := by
@@ -104,7 +104,7 @@ theorem padicValIntLeFromCols (hΓ : A.IsStepGenerated Γ) (hy : A.IsFiniteStepG
   have h0 := ((A.pl ℓ).integralIdentityIdentity ((q : ℝ≥0) • y) 0).2.1
   have hX : (A.realize ℓ (directSumSubspace Γ (BinaryForms.mulEqPrime z R₁))).map (fromCols r 1) ≤
       (A.realize ℓ (aevalEqZero_4 y R₀ e)).map (r * BinaryForms.symPowMatrix g e) ⊔ A.realize ℓ (BinaryForms.mulEqPrime z R₁) := by
-    rw [directSumSubspace, A.realize_directSum, directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS, ← SubmoduleSystem.Sub.hIdentity, ← grpOverIdentity_24 ℓ hg]
+    rw [directSumSubspace, A.realize_directSum, directSumIdentity, SubmoduleSystem.Sub.matrixEqS, ← SubmoduleSystem.Sub.hIdentity, ← grpOverIdentity_24 ℓ hg]
     exact sup_le_sup_right (SubmoduleSystem.Sub.monoIdentity _ ((A.realize ℓ).mono le)) _
   have hs := ((A.pl ℓ).T.relBound_50 (A.pl ℓ).T.o
     (fun j : Fin (2 * R₁) => weierstrassPIdentity ℓ q y R₀ j ⊔ A.realize ℓ (z.step (R₁ - j))) fun x hx j => by

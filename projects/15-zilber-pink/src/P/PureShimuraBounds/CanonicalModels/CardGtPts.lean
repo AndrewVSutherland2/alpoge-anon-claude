@@ -37,7 +37,7 @@ theorem cardGtPts (cn : AutomorphicForms.BasisAevalIdentityCondition) (kronecker
   have t1 := g.mono t
   have t2 := t1.trans (succHG g _)
   have t0 := (succHG g R).trans t2
-  have factorialBoundIdentity : ContainsSpecialLinearImpl (F (F B)) := onePointValuationBound.1.trans t0
+  have factorialBoundIdentity : IsLarge (F (F B)) := onePointValuationBound.1.trans t0
   have naturalInProof_38 := (toF g (ValInvImpTheory.detBound_2 onePointValuationBound.1 ⟨onePointValuationBound.2.1.1, fun i k m => Nat.cast_le.1 ((Int.natCast_natAbs _).trans_le (onePointValuationBound.2.1.2 i k m))⟩)).trans t2
   have q1Impl : R.factorial ≤ F (F B) := (toF g (j := 1) (traceEqZero onePointValuationBound.1 (j := 0) le_rfl)).trans t2
   have submoduleMatrix : e * (isKillingDistinct H.L ℤ).det.natAbs ^ 2 * R.factorial * R.factorial ≤ A 4 (F (F B)) :=
@@ -64,7 +64,7 @@ theorem cardGtPts (cn : AutomorphicForms.BasisAevalIdentityCondition) (kronecker
   have l := FixedLocusForms.ModCastBetaReduceTheory.maxIdentity (D := H) (mul_pos M0 q0) (M3Impl.mul_right q')
   have l' := Subgroup.relIndex_dvd_of_le_left (H.subMembership 3) (show _ ≤ isPullbackSpec (subgroupInProof φ) (H.subMembership M) (D.subMembership (M * L * (d * q))) from fun γ m =>
     normIff_5.2 ⟨subMembershipLePow (((dvd_mul_right M L).mul_right _).mul_right q') m, natDegreeEqQ γ m⟩)
-  have pointSubmoduleLePow : ContainsSpecialLinearImpl (F (F (F (F (F B))))) := (f2 (j := 0) factorialBoundIdentity (by omega)).trans (succHG g _)
+  have pointSubmoduleLePow : IsLarge (F (F (F (F (F B))))) := (f2 (j := 0) factorialBoundIdentity (by omega)).trans (succHG g _)
   have hh : H.Hom D φ := ⟨b.2.2.1, b.2.2.2.1⟩
   have q3Impl : q' ≤ A 2 (F (F B)) := q2Impl.trans (finrankEqSubmodule factorialBoundIdentity (ValInvImpTheory.ad factorialBoundIdentity (j := 0) le_rfl (coeffEqSupport factorialBoundIdentity (by omega))) (coeffEqSupport factorialBoundIdentity (by omega)))
   have v1 : (M * L * (d * q) * q') ^ H.n ^ 2 ≤ A 12 (F (F B)) :=

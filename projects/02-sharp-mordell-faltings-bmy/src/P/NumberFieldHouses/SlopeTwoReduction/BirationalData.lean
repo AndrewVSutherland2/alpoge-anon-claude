@@ -15,7 +15,7 @@ structure BirationalData : Prop where
   base : ArithmeticCondition_30
   finite : FactorialOrderCondition_2
   infinite : FactorialOrderCondition_3
-  sumsImpl : NumberFieldHeightOneSpectrum_6
+  place_sum_bounds : NumberFieldHeightOneSpectrum_6
   cover : FactorialOrderCondition
   slope : OrderCountCondition
 
@@ -29,7 +29,7 @@ theorem slopeOneWithGtOrder (h : ConductorElementArchElementData) (s : Birationa
   have form := s.formula (h.elementInProof element (h.arch hc) (h.place hb hr)) h.grpOver
     (s.values h.ring (h.values h.ring (h.inlDerivative hc)) (h.inlDerivative hc) (s.line hb hr)) (s.first s.extend)
     s.second
-  s.slope (s.cover element (s.base hb) (s.finite (finrankCastPos hc)) (s.infinite hb) s.sumsImpl s.eqOrNeValuationSubring cert) _
+  s.slope (s.cover element (s.base hb) (s.finite (finrankCastPos hc)) (s.infinite hb) s.place_sum_bounds s.eqOrNeValuationSubring cert) _
     (fun t => arithmeticFlat (B (order (t + 1)) (7 * countImpl (t + 1)))) (fun _ => hE _ (Nat.succ_pos _)) fun t =>
       have three : 3 ≤ countImpl (t + 1) := le_max_of_le_left (by
         have : 0 < cellInProof (t + 1) ^ 2 := pow_pos (Nat.mul_pos (by norm_num) (Nat.succ_pos _)) 2

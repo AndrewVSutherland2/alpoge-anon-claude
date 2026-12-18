@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 
 @[expose] public section
 
@@ -31,7 +31,7 @@ theorem InrInlCondition_4.disjointUnionImpl {Γ : M.Sub (Unit ⊕ Unit)} {f} (h 
 theorem InrInlCondition_4.derivativeEqHahnSeries {Γ : M.Sub (Unit ⊕ Unit)} {f} (h : InrInlCondition_4 Γ f) :
     Γ ⊓ Sub.comap (selImpl R Sum.inl) ⊥ = ⊥ := by
   refine Sub.ext fun x => ?_
-  simp only [Sub.subMatrixEq, Submodule.mem_inf, Sub.comapSubmoduleIff_2, Sub.subEqBot_3, Submodule.mem_bot,
+  simp only [Sub.subMatrixEq, Submodule.mem_inf, Sub.comapIff_2, Sub.subEqBot_3, Submodule.mem_bot,
     h x]
   refine ⟨fun ⟨h1, h0⟩ => funext fun u => ?_, fun hx => by simp [hx]⟩
   have : x (.inl ()) = 0 := congrFun h0 ()
@@ -72,7 +72,7 @@ def evalEqZero (Γ : M.Sub (Unit ⊕ Unit)) (a b : μ) : M.Sub μ :=
 theorem InrInlCondition_4.iffSub_6 {Γ : M.Sub (Unit ⊕ Unit)} {f} (h : InrInlCondition_4 Γ f) {a b : μ} {x} :
     x ∈ (evalEqZero Γ a b).1 ↔ x b = f (x a) := by
   unfold evalEqZero
-  exact Sub.comapSubmoduleIff_2.trans (h _)
+  exact Sub.comapIff_2.trans (h _)
 
 theorem appIdentity_50 (φ : M.Hom N) (Γ : M.Sub (Unit ⊕ Unit)) (a b : μ) :
     φ.app μ (evalEqZero Γ a b) = evalEqZero (φ.app _ Γ) a b :=
@@ -141,7 +141,7 @@ include hG
 theorem submoduleSubEq (A : M.Sub ι) : (subInProof_128 G A).1 = A.1.map F := by
   ext y
   simp only [subInProof_128, Sub.selIff, Submodule.mem_map, Sub.subMatrixEq, Submodule.mem_inf,
-    Sub.comapSubmoduleIff_2]
+    Sub.comapIff_2]
   constructor
   · rintro ⟨x, ⟨hx, hA⟩, rfl⟩
     exact ⟨_, hA, ((hG x).1 hx).symm⟩
@@ -151,7 +151,7 @@ theorem submoduleSubEq (A : M.Sub ι) : (subInProof_128 G A).1 = A.1.map F := by
 theorem comapIdentity_12 (B : M.Sub κ) : (subInProof_126 G B).1 = B.1.comap F := by
   ext x
   simp only [subInProof_126, Sub.selIff, Submodule.mem_comap, Sub.subMatrixEq, Submodule.mem_inf,
-    Sub.comapSubmoduleIff_2]
+    Sub.comapIff_2]
   constructor
   · rintro ⟨z, ⟨hz, hB⟩, rfl⟩
     exact (hG z).1 hz ▸ hB
@@ -235,7 +235,7 @@ theorem recDistinct {A B : M.Sub Unit} (h : IsCompl A B) :
     exact Sub.selIff.2 ⟨Sum.elim (a + b) a, (mem _).2 ⟨ha, by simpa using hb⟩, rfl⟩
   have single : Γ ⊓ Sub.comap (selImpl R Sum.inl) ⊥ = ⊥ := by
     refine Sub.ext fun x => ?_
-    simp only [Sub.subMatrixEq, Submodule.mem_inf, Sub.comapSubmoduleIff_2, mem, Sub.subEqBot_3,
+    simp only [Sub.subMatrixEq, Submodule.mem_inf, Sub.comapIff_2, mem, Sub.subEqBot_3,
       Submodule.mem_bot]
     refine ⟨fun ⟨⟨ha, hb⟩, h0⟩ => ?_, fun hx => by simp [hx]⟩
     rw [h0, zero_sub, neg_mem_iff] at hb

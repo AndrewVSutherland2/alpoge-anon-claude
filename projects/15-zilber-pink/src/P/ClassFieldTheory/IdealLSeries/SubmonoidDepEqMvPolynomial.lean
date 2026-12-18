@@ -8,7 +8,7 @@ import P.ClassFieldTheory.IdealLSeries.NotMemEmptyIffFalse
 import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqSubmonoidDep
 import P.ClassFieldTheory.IdealLSeries.SubmonoidDepEqGamma
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -77,4 +77,4 @@ theorem submonoidDepEqMvPolynomial (hFE : NumberFieldDifferentiableCondition_2) 
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

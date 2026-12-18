@@ -26,12 +26,12 @@ theorem uniformBounds_9 : ValuationCondition_19 := by
   have pa := SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.idImpl.mul (.const a)
   obtain ⟨d, hd⟩ := (((SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.const (m * ((C.r 3 + 6) * (a + 1)) + 1)).mul (pa.pow 2)).add
     ((SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.const (C.r 3)).mul ((SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.const (2 ^ C.r 3)).mul (pa.mul (.const (C.r 3)))))).add (.const a)
-  refine ⟨m, d + c, fun y k η U N P v 𝒬 hinImpl hs sumBound hpr BinaryPolynomialImpl hk hQ => ?_⟩
+  refine ⟨m, d + c, fun y k η U N P v 𝒬 hinImpl hs sumBound hpr argumentInProof_136 hk hQ => ?_⟩
   have := hinImpl.2.1
   have : NumberField k := NumberField.of_module_finite ℚ _
   obtain ⟨k₁, _, le, aevalIdentity_14, r⟩ := detIdentity_2 k
   replace r := r.trans (Nat.mul_le_mul_right a hk)
-  replace hd := (hd P BinaryPolynomialImpl).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right d c))
+  replace hd := (hd P argumentInProof_136).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right d c))
   beta_reduce at hd
   rw [← Nat.cast_pow]
   generalize P ^ (d + c) = B at hd ⊢

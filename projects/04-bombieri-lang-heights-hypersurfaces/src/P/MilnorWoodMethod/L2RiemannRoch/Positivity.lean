@@ -13,7 +13,7 @@ theorem groupInProof : EtaleCoordinatesCoordConstPrimesData := (L2Extension.filt
 
 theorem filterTopBGt : TopologicalSpaceCharpolyIdentity := (L2Extension.filterInProof_2.topBGt bGt).2
 
-theorem cardEqGenus : GeneratorsCondition := CountImpl.filterInProof_2.top bGt groupInProof filterTopBGt
+theorem cardEqGenus : GeneratorsCondition := L2RiemannRoch.filterInProof_2.top bGt groupInProof filterTopBGt
 
 theorem orderFilter_2 : EtaleCoordinatesCharZeroCondition := Order.bGtNormalForm Order.filterInProof_2 bGt
 

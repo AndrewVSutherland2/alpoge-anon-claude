@@ -65,10 +65,10 @@ theorem zeroLocusGt {σ : Type} {η : σ → Y → ℂ} {e} (h : ∀ i, η i ∈
 theorem pEqSupport (p : ring A) : p = ∑ k ∈ p.1.support, finsuppAntidiagIffDegree (p.2 k) :=
   Subtype.ext (by rw [AddSubmonoidClass.coe_finsetSum]; exact p.1.as_sum_support)
 
-theorem normLeB_11 {ι : Type} [Fintype ι] {t : ι → ℂ} {j : ℕ} (j0Impl : 0 < j) {B : ℝ} (constantZeroImpl : 0 ≤ B) (h : ∀ i, ‖t i ^ j‖ ≤ B) :
+theorem normLeB_11 {ι : Type} [Fintype ι] {t : ι → ℂ} {j : ℕ} (j0Impl : 0 < j) {B : ℝ} (argumentInProof_141 : 0 ≤ B) (h : ∀ i, ‖t i ^ j‖ ≤ B) :
     ‖t‖ ^ j ≤ B := by
   obtain z | ⟨i, -, z⟩ := Finset.univ.eq_empty_or_nonempty.imp_right (Finset.exists_max_image _ fun i => ‖t i‖)
-  · rw [Pi.norm_def, z]; simpa [j0Impl.ne'] using constantZeroImpl
+  · rw [Pi.norm_def, z]; simpa [j0Impl.ne'] using argumentInProof_141
   · exact (pow_le_pow_left₀ (norm_nonneg _) ((pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun l =>
       z l (Finset.mem_univ _)) j).trans ((norm_pow _ _).ge.trans (h i))
 

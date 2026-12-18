@@ -11,7 +11,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 theorem matrixIdentity_887 (P : MatrixInProof) {h : ℝ} (hh : 0 < h) (η : ℝ) (j : ℕ) (μ : ℝ) :
     MatrixInProof.of_applyInProof P h η j μ = MatrixInProof.of_applyInProof P 1 η j (μ / h) := by

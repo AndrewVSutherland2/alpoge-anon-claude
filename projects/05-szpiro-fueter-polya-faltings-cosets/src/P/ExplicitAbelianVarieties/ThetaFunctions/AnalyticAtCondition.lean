@@ -169,11 +169,11 @@ theorem isUnitLeMatrix_2 (ih : ∀ (Y : Matrix (Fin g) (Fin g) ℝ), Y.IsSymm �
     nlinarith [mul_nonneg (half_pos p).le y0Impl]
   have A : c ^ 2 ≤ 2 * (c + z) ^ 2 + g / 2 * n := by nlinarith [sq_nonneg (c + 2 * z)]
   have B : μ * (c + z) ^ 2 ≤ Y 0 0 * (c + z) ^ 2 := mul_le_mul_of_nonneg_right a (sq_nonneg _)
-  have constantZeroImpl : 0 ≤ Y 0 0 * (c + z) ^ 2 := mul_nonneg (p.trans_le a).le (sq_nonneg _)
+  have argumentInProof_141 : 0 ≤ Y 0 0 * (c + z) ^ 2 := mul_nonneg (p.trans_le a).le (sq_nonneg _)
   have D : μ / 2 * n ≤ (g + 2) ^ g * q := k.trans (mul_le_mul_of_nonneg_right C2Impl q0)
   have D' := mul_le_mul_of_nonneg_left D (by linarith : (0 : ℝ) ≤ g + 2)
   have E : (2 : ℝ) ≤ (g + 2) ^ g * (g + 2) := by nlinarith
-  have E' := mul_le_mul_of_nonneg_right E constantZeroImpl
+  have E' := mul_le_mul_of_nonneg_right E argumentInProof_141
   have A' := mul_le_mul_of_nonneg_left A p.le
   rw [pow_succ ((g : ℝ) + 2)]
   nlinarith

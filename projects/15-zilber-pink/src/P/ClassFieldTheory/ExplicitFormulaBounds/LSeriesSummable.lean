@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 
 open Complex
@@ -146,4 +146,4 @@ theorem lSeriesSummable_3 (c : ℕ → ℂ) (d : ℝ)
     exact hc n
 
 end Core
-end DeductionImpl
+end ClassFieldTheory

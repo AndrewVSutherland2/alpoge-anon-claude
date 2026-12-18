@@ -26,7 +26,7 @@ theorem matrixDim_5 {J : Type} [Fintype J] [DecidableEq J] {L : List (MaxSynthPe
 variable {D : Dt} {a b r q R Z M c₀ : ℕ} {O : Set (MatrixMvPolynomialCondition D.n ℝ)} {ψ : MatrixMvPolynomialCondition D.n ℝ → V r}
   {G : MatrixMvPolynomialCondition D.n ℝ → matrixDim D.n q} {G' : MatrixMvPolynomialCondition D.n ℝ → matrixDim q D.n} {S₀ : PrimrecConstCondition q} {S₁ : matrixDim q D.n} {φ : V a → V r}
 
-theorem addGt_156 (H : filterInProof_5) {J : Type} [Fintype J] [DecidableEq J] {L : List (MaxSynthPendingDepthDifferentiableTheory.submoduleInProof_4 J)} {c : ℕ} (B : ContainsSpecialLinearImpl b) (n : D.n ≤ b)
+theorem addGt_156 (H : filterInProof_5) {J : Type} [Fintype J] [DecidableEq J] {L : List (MaxSynthPendingDepthDifferentiableTheory.submoduleInProof_4 J)} {c : ℕ} (B : IsLarge b) (n : D.n ≤ b)
     (no : MaxSynthPendingDepthDifferentiableTheory.SubringPullCondition_3 (A 3 b) L) (toSubringInProof : SubmoduleCardCondition_3 L c (A 3 b)) {P : (J → ℝ) → FlipCondition D.n ℂ} {y : (J → ℝ) → MatrixMvPolynomialCondition D.n ℝ} (w : ∀ i j, StdElimCondition L (A 3 b) fun t => P t i j)
     (s : ∀ t, P t * D.natDegreeNeEval_2 D.y₀ = P t ∧ submoduleAddSubmonoid (P t) (y t)) : ∃ L', (∀ u ∈ L, u ∈ L') ∧ MaxSynthPendingDepthDifferentiableTheory.SubringPullCondition_3 (A 6 b) L' ∧ SubmoduleCardCondition_3 L' (c + 1) (A 6 b) ∧
       ∀ i, StdElimCondition L' (A 6 b) fun t => D.co D.y₀ (y t) i := by
@@ -66,14 +66,14 @@ theorem oneLeValuation (c : MatrixDimDimData ζ R 1000 φ) (mp : Set.MapsTo φ (
     (∀ γ ∈ D.subMembership M, subalgebraMatrix D θ Z fun x => 𝔉 (arithmeticAction γ x)) ∧ ∀ x ∈ subalgebraInProof a, ∃ w ∈ O, 𝔉 w ∧ subringInProof_35 (A 8 (F^[2] R)) w ∧ ψ w = φ x := by
   obtain ⟨K, -⟩ := H.addBound_2 D
   have analyticAtGtPolynomial := c.1.analyticAtGtPolynomial
-  have submoduleInProof_70 : ContainsSpecialLinearImpl R := le_trans g.smImpl.1 l
+  have submoduleInProof_70 : IsLarge R := le_trans g.smImpl.1 l
   have gp : ∀ k, ∀ x ∈ RangeIsAlgClosedCondition 900 a, ‖φ x k‖ * ∏ j, ‖x j‖ ^ R ≤ (F^[2] R : ℕ) := fun k =>
     subInProof_6 s ζ F R o submoduleInProof_70 a c.1.1 (φ · k) (fun x u => analyticAt_pi_iff.1 (analyticAtGtPolynomial x u) k) (c.1.elimMono k)
   have MvPolynomialTotalDegreeCondition_18 : R ≤ F^[2] R := ackBound_7 o (j := 0) zero_le_two R
   generalize F^[2] R = S at gp MvPolynomialTotalDegreeCondition_18 hZImpl
   obtain ⟨⟨constantSizeCInProof, -, m, matrixInProof_60, f, oneLtValuation, elimMono, hk⟩, im⟩ := c
   choose ι hι using hk
-  have B : ContainsSpecialLinearImpl S := le_trans submoduleInProof_70 MvPolynomialTotalDegreeCondition_18
+  have B : IsLarge S := le_trans submoduleInProof_70 MvPolynomialTotalDegreeCondition_18
   have matrixOfApply := l.trans MvPolynomialTotalDegreeCondition_18
   have boxSubmoduleZMod := g.smImpl.2.1.trans matrixOfApply
   have oneMemPow : (1 : V a) ∈ subalgebraInProof a := fun j => ⟨one_ne_zero, norm_one.le⟩
@@ -194,7 +194,7 @@ theorem valuationIdentity_6 (ce : ContainsSpecialLinearUnivCondition) (sg : Line
   have MvPolynomialTotalDegreeCondition_18 : R ≤ F^[2] R := ackBound_7 o (j := 0) zero_le_two R
   generalize F^[2] R = S at L k' MvPolynomialTotalDegreeCondition_18
   have matrixOfApply : b ≤ A 8 S := ValInvImpTheory.powIdentity_2 (l.trans MvPolynomialTotalDegreeCondition_18)
-  have IsStrictTotalOrderCondition : ContainsSpecialLinearImpl (A 8 S) := le_trans B matrixOfApply
+  have IsStrictTotalOrderCondition : IsLarge (A 8 S) := le_trans B matrixOfApply
   have hMulEqLeTrans := g.smImpl.2.1.trans matrixOfApply
   obtain ⟨Γ, submonoidInProof, G2⟩ := AppendBijTheory.cardIff D.n (AckLeAckLtAckRightTheory.finrankEqSubmodule^[10] (A 2 (A 8 S)))
   have hCardEqSubmonoid : Γ.card ≤ Z := (submonoidInProof.trans (ExistsLtCardFiberOfNsmulLtCardOfTheory.addBound_2 ((ValInvImpTheory.powIdentity_2 hMulEqLeTrans).trans (AckLeAckLtAckRightTheory.xLePow_2 10 _)))).trans ((Function.iterate_add_apply AckLeAckLtAckRightTheory.finrankEqSubmodule 2 10 _).ge.trans

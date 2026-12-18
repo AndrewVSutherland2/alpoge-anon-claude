@@ -22,7 +22,7 @@ def matrixInProof_128 (η : ℝ) (m i : ℕ) : MatrixInProof := fun j k => if Ra
 def matrixInProof_230 (η : ℝ) (m i : ℕ) : MatrixInProof := fun j k => matrixInProof_128 η m i j k / 5
 
 structure InjectiveMulVecCondition (ce C c : ℕ) (B x : ℝ) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) : Prop where
-  isDedekindDomainNeIsIntegral : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c B x sc h
+  scales : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c B x sc h
   hh : 0 < h
   hη : 0 < η
   existsCongr : η ≤ 1 / 50

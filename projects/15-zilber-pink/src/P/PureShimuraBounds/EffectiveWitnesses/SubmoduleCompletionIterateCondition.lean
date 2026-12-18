@@ -29,7 +29,7 @@ theorem monotoneIterateOfIdLeLtAckRight_4 (h : 6 ≤ m) (b : i ≤ 9000) : Le (m
   exact (ackBound_14 ..).trans (polynomialEqMatrix _ (sNeMass (by omega) w (k (by decide : 0 ≤ 3) R) u t))
 theorem frameInProof.framePowBound (M : MonoFamIsClosedIInterData X) (k : ℕ) (h : submoduleCompletion (B m) → X (casesZero^[k] (PureShimuraBounds.mvPolynomialPolynomial (casesZero^[i] (B m))))) (a : 6 ≤ m := by decide) (b : i ≤ 9000 := by decide) :
     frameInProof (m + 1) k X := fun _ _ l => M _ _ (powBoundInProof_27 (submoduleCompletion_5 (submoduleCompletion_4 (submoduleCompletion_7 a) i)) ((monotoneIterateOfIdLeLtAckRight_4 a b).B.trans l) k) (h (submoduleCompletion_7 a))
-theorem powLeAck (a : 6 ≤ m) (b : i ≤ 9000) (R : ℕ) (h : ContainsSpecialLinearImpl R) : casesZero^[i] (B m) R ≤ ack (m + 2) R := by
+theorem powLeAck (a : 6 ≤ m) (b : i ≤ 9000) (R : ℕ) (h : IsLarge R) : casesZero^[i] (B m) R ≤ ack (m + 2) R := by
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' (le_trans (by decide : 3 ≤ 65536) h)
   refine (ltAckRightAck_2 a b _).trans ?_
   rw [ack_succ_succ (m + 1) (r + 2), ack_succ_succ (m + 1) (r + 1), ack_succ_succ (m + 1) r]
@@ -42,7 +42,7 @@ theorem frameInProof.frameSubmoduleCompletion (h : ∀ F G, submoduleCompletion 
   h _ G (submoduleCompletion_7 a) le_rfl (by have := (monotoneIterateOfIdLeLtAckRight_4 a b).B.trans l; rwa [Function.iterate_succ_apply'] at this)
 theorem subfieldSubmoduleCompletion_2 (h : frameInProof m i GeneralTypeCardCondition) (a : 6 ≤ m ∧ m ≤ 11 := by decide) (b : i ≤ 9000 := by decide) : GeneralTypeCardCondition subfieldInProof_4 :=
   (h _ (submoduleCompletion_7 a.1) le_rfl).imp fun _ n => explicitInequalities_6 n fun R r => (powLeAck a.1 b R r).trans (ack_mono_left R (by omega))
-theorem containsSpecialLinearAck (e : F = B m) (i : ℕ) (a : 6 ≤ m ∧ m ≤ 16 := by decide) (b : i ≤ 9000 := by decide) (R : ℕ) (r : ContainsSpecialLinearImpl R) :
+theorem containsSpecialLinearAck (e : F = B m) (i : ℕ) (a : 6 ≤ m ∧ m ≤ 16 := by decide) (b : i ≤ 9000 := by decide) (R : ℕ) (r : IsLarge R) :
     casesZero^[i] F R ≤ ack 18 R := e ▸ (powLeAck a.1 b R r).trans (ack_mono_left R (by omega))
 theorem powBoundInProof_12 (G : Sc) : casesZero^[5] G = casesZero (casesZero (casesZero (casesZero (casesZero G)))) := by rw [Function.iterate_succ_apply', i4Impl]
 theorem powDivisibility (G : Sc) : casesZero^[6] G = casesZero (casesZero (casesZero (casesZero (casesZero (casesZero G))))) := by rw [Function.iterate_succ_apply', powBoundInProof_12]

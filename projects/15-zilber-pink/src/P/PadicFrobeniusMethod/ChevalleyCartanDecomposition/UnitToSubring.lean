@@ -150,7 +150,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.rangeFilterEqMul : argInPro
     exact ⟨u, a, s, rangeFilter.N γ.toTwoFamGenSymData b, r⟩
   · obtain ⟨a1, _, a2, -⟩ := γ.gMemRangeFilter a
     obtain ⟨b1Impl, _, b2Impl, -⟩ := γ.gMemRangeFilter b
-    exact γ.statement_eq_proof_type (logBoundDiagonal γ.toTwoFamGenSymData a1) (by simpa only [map_zero] using a2.aevalIff_3 0) b1Impl b2Impl p q e
+    exact γ.eq_of_unipotent_mul_eq_mul_unipotent (logBoundDiagonal γ.toTwoFamGenSymData a1) (by simpa only [map_zero] using a2.aevalIff_3 0) b1Impl b2Impl p q e
   · obtain ⟨r, r1, r2⟩ := γ.submoduleZModEqAlg (Λ := Λ) (hc _ (by omega) _ ok.mvPolynomialIdentity).two
     refine ⟨Finset.univ.image r, Finset.card_image_le.trans (by simp only [Finset.card_univ, Fintype.card_fun, Fintype.card_fin]; omega),
       fun g hg => ?_, fun g hg => ?_⟩
@@ -215,7 +215,7 @@ open Matrix PureShimura.L
 open PureShimuraBounds.subalgebraInProof_2 (argInProof_2 subgroupInProof Sc subgroupBound existsSubgroupNatAbs existsSubgroupIsUnit existsSubgroupIsUnit_2 existsSubgroupIsUnit_3 existsIsUnitFactorial_6 submoduleMemPow)
 open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 open IsLocalRing
-theorem _root_.PureShimuraBounds.subalgebraInProof_2.existsSubgroupIsLocalRing {n l : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} (σ : Std H) {R₀ : ℕ} (hR : PureShimuraBounds.ContainsSpecialLinearImpl R₀) (sz : Sc R₀ H.L) : ∃ c₀ ≤ 2 * subgroupInProof R₀ 3, ∀ c : ℕ, c₀ ≤ c → ∀ (R : Type) [CommRing R] [IsLocalRing R],
+theorem _root_.PureShimuraBounds.subalgebraInProof_2.existsSubgroupIsLocalRing {n l : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} (σ : Std H) {R₀ : ℕ} (hR : PureShimuraBounds.IsLarge R₀) (sz : Sc R₀ H.L) : ∃ c₀ ≤ 2 * subgroupInProof R₀ 3, ∀ c : ℕ, c₀ ≤ c → ∀ (R : Type) [CommRing R] [IsLocalRing R],
     IsUnit (c.factorial : R) → StdIsUnitSepKaData H R ∧ ∀ Λ, SubringIsUnitCondition H R Λ := by
   obtain ⟨c1, _, h1⟩ := existsSubgroupIsUnit_2 σ sz (PureShimuraBounds.subalgebraInProof_2.rBound_8 hR)
   obtain ⟨c2, _ : c2 ≤ subgroupInProof R₀ 3, -, h2⟩ := PureShimuraBounds.subalgebraInProof_2.factorialBound n l H σ R₀ hR sz

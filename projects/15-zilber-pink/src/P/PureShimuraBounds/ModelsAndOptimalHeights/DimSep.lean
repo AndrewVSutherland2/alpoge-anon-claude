@@ -39,7 +39,7 @@ theorem isUnitGtElim {A : Type} (Y : Set A) (S : (A → ℂ) → Prop) (d : ℕ)
   obtain ⟨c, e⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).1 m
   exact ⟨c, fun y hy => (congrFun e ⟨y, hy⟩).symm.trans (by simp)⟩
 
-theorem dimSep (cn : BasisAevalIdentityCondition) (mulBoundInProof : SubalgebraCastGtCondition) (lv : F.CanonicalHeightsImpl) : SubMembershipRelIndexCondition := fun D M w d Γ le _ ixImpl dim sep => by
+theorem dimSep (cn : BasisAevalIdentityCondition) (mulBoundInProof : SubalgebraCastGtCondition) (lv : F.MemCongruenceSubgroupIff) : SubMembershipRelIndexCondition := fun D M w d Γ le _ ixImpl dim sep => by
   have auImpl : ∀ g : D.subMembership M, ArithmeticActionCondition_2 D.L D.y₀ g.1 := fun g => (((lv D M).1 g.1).1 g.2).1
   obtain ⟨m, minpolyIdentity, f, a, b⟩ := isUnitGtElim D.X (fun φ => φ ∈ D.castGtDet ∧ matrixInProof_18 D Γ w φ) d fun n f a b => dim n f (fun i =>
     let ⟨⟨p, B, c, q⟩, l⟩ := a i

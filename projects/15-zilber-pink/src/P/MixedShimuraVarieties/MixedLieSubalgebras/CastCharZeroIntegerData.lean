@@ -43,7 +43,7 @@ theorem submoduleSubmoduleGt (h : MixedShimuraBounds.BinaryPolynomialTopConditio
   refine ⟨x, u1, m, primrecGtUnpair, fun k v w => tendstoBound_5 (wittVector k v w) (Nat.add_le_add_left ?_ 1)⟩
   obtain ⟨⟨v1, v2⟩, v3, gLePow⟩ := And.intro (submoduleSubmoduleIdentity_4 a v n2Impl) (submoduleSubmoduleIdentity_4 a v ((L _ _).1 ((l1 g r B).1 𝔲 subIsSymm _ (hF _ m).1.zModIff).1).1)
   refine minpolyIdentityBound_4 l1 v1 v3 ?_
-  rw [v2, gLePow, toNNRealSubmodule, ← statement_eq_proof_type a l1 subIsSymm (hF _ m').1.zModIff (b3Impl p' m' u) ((hF _ m').2.2.1.trans (hF _ m).2.2.1.symm).le]
+  rw [v2, gLePow, toNNRealSubmodule, ← slice_eq_of_mem_of_dim_le a l1 subIsSymm (hF _ m').1.zModIff (b3Impl p' m' u) ((hF _ m').2.2.1.trans (hF _ m).2.2.1.symm).le]
   exact Set.inter_subset_inter_right _ (b3Impl p' m')
 theorem mvPolynomialSubmoduleMatrixGt (y₀ : SubgroupZModSpanIdentityDerivation) (two : MeasurableSpaceMeasureCondition) (h : MixedShimuraBounds.SubringSubgroupZModCondition Φ 𝒮) (lv : MixedSiegelBounds.subringInProof 6 g M) (φ : AddSubgroupDiffDifferentiableData 𝒮 ⟨r, 𝔲, 𝒟, B⟩) (finiteTypeEqSpec : MixedShimuraBounds.repEqTop ⟨r, 𝔲, 𝒟, B⟩ d)
     {B₂ : SubmoduleFinAttributeCandData (g + g)} {e : Fin B.D.n ⊕ Fin B.D.n ≃ Fin B₂.D.n} (q : AdelicGaloisAction.SubgroupZModCondition_2 e) (mulBoundInProof : MixedShimuraBounds.genSubgroupEquiv B₂ d) : CastCharZeroIntegerData (intermediateFieldIdentity (OptimalSubvarieties.co M) ((𝒮.C B.D).θ M)) 𝔲
@@ -65,7 +65,7 @@ theorem mvPolynomialSubmoduleMatrixGt (y₀ : SubgroupZModSpanIdentityDerivation
   obtain ⟨⟨k₂, k1Impl, k2Impl, -⟩, k₃, k3, k4, k5⟩ := And.intro (mapDomainEqDegree s hs.zModIff k _ v) (mapDomainEqDegree s hs.zModIff _ _ v3)
   obtain ⟨v1, v2⟩ := submoduleSubmoduleIdentity_4 a k1Impl n2Impl
   refine tendstoBound_5 (wittVector k₂ k1Impl fun t o => k2Impl.ge ⟨_, w t o, rfl⟩) (Nat.add_le_add_left ((minpolyIdentityBound_4 l1 v1 k3 ?_).trans k5.le) 1)
-  rw [v2, k2Impl, k4, gLePow, ← statement_eq_proof_type a l1 subIsSymm (hF _ m').1.zModIff (b3Impl p' m' _ (hF _ m).1.zModIff ad) ((hF _ m').2.2.1.trans (hF _ m).2.2.1.symm).le]
+  rw [v2, k2Impl, k4, gLePow, ← slice_eq_of_mem_of_dim_le a l1 subIsSymm (hF _ m').1.zModIff (b3Impl p' m' _ (hF _ m).1.zModIff ad) ((hF _ m').2.2.1.trans (hF _ m).2.2.1.symm).le]
   rintro _ ⟨⟨o, oneMemPow, rfl⟩, powBoundInProof⟩
   exact ⟨o, ⟨oneMemPow, b3Impl p' m' o ((((l1 g r B).2 _ _).2 v).2.1 oneMemPow) ((toNNRealSubmodule _).1 powBoundInProof)⟩, rfl⟩
 include x₀ traceMemSpan

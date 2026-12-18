@@ -49,9 +49,9 @@ theorem cNePolynomial : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : Loc
   have hloc : Loc (fun o k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o) := hUT'.1
   have hNoetherian : IsPolarToInvariants (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := matrixCondition hloc
   have hNB : IsPolarToInvariants (E.spanUniv_21 detEqFromCols f q' Xb) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.ModModOfDvdNatCastModTheory.matrixConditionSpan E.w Finset.univ _ fun b => E.ℛ.topInProof_2 (Xb b) (hTB b) hHnormal (hUbImpl b)
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ModModOfDvdNatCastModTheory.matrixConditionSpan E.w Finset.univ _ fun b => E.ℛ.topInProof_2 (Xb b) (hTB b) hHnormal (hUbImpl b)
   have hLogBound_64 : IsPolarToInvariants (E.spanUniv Θ (fun _ => q') Xb) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.ModModOfDvdNatCastModTheory.matrixConditionSpan E.w Finset.univ _ fun b => E.ℛ.topInProof_2 (Xb b) (hExpBound_12 b) hHnormal (hUbImpl b)
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ModModOfDvdNatCastModTheory.matrixConditionSpan E.w Finset.univ _ fun b => E.ℛ.topInProof_2 (Xb b) (hExpBound_12 b) hHnormal (hUbImpl b)
   have hmAImpl := ArtinLSeries.LocalResolutionData.REqIsGaloisTheory.IsGaloisPiOptionEquivProdTheory.ExtIsGaloisTheory.valueEqZero_194 E.w.toExt hNoetherian
   have hmBImpl := ArtinLSeries.LocalResolutionData.REqIsGaloisTheory.IsGaloisPiOptionEquivProdTheory.ExtIsGaloisTheory.valueEqZero_194 E.w.toExt hNB
   have hMBound_6 := ArtinLSeries.LocalResolutionData.REqIsGaloisTheory.IsGaloisPiOptionEquivProdTheory.ExtIsGaloisTheory.valueEqZero_194 E.w.toExt hLogBound_64

@@ -200,14 +200,14 @@ abbrev addSubgroupSubmodule_2 (x w : ℕ) (h : Bool) : Bool × (addSubgroupInPro
   Sum.elim (fun q => q.2.elim (fun _ => false) fun r => !q.1 && r.1 == h) fun q => q.1 == h
 
 lemma cutOutInWeightGtIsDisjointFrom (h : Bool) (m : Bool × Fin (x + 2) → F) :
-    CutOutInWeightImpl (addSubgroupSubmodule_2 x w h) 0 fun Y => ∏ b, adjoinEqTop (IsDisjointFromCenters m fun q => Y (.inl (b, .inr q))) := by
-  refine (CutOutInWeightImpl.inlMemInr (b := fun _ => 0) fun b => ?_).mono (by simp)
-  refine CutOutInWeightImpl.congr ((CutOutInWeightImpl.inlMemInr (b := fun _ => 0) fun q : submoduleInProof_7 x w =>
-    CutOutInWeightImpl.detLog (T := fun Y => adjoinEqTop (m (q.1, q.2.1) = 0 → Y (.inl (b, .inr q)) = 0))
+    SplitRankLe (addSubgroupSubmodule_2 x w h) 0 fun Y => ∏ b, adjoinEqTop (IsDisjointFromCenters m fun q => Y (.inl (b, .inr q))) := by
+  refine (SplitRankLe.inlMemInr (b := fun _ => 0) fun b => ?_).mono (by simp)
+  refine SplitRankLe.congr ((SplitRankLe.inlMemInr (b := fun _ => 0) fun q : submoduleInProof_7 x w =>
+    SplitRankLe.detLog (T := fun Y => adjoinEqTop (m (q.1, q.2.1) = 0 → Y (.inl (b, .inr q)) = 0))
       (addSubgroupSubmodule_2 x w h (.inl (b, .inr q))) fun Y Y' e => by simp only [e _ rfl]).mono (by simp)) fun Y => ?_
   rw [prodIdentity]; rfl
 
-lemma cutOutInWeightGtSubmodule_4 (h : Bool) (c : Fin (x + 1)) : CutOutInWeightImpl (addSubgroupSubmodule_2 x w h) ((x + 1 - idealInclusion c h) * w + w) fun Y =>
+lemma cutOutInWeightGtSubmodule_4 (h : Bool) (c : Fin (x + 1)) : SplitRankLe (addSubgroupSubmodule_2 x w h) ((x + 1 - idealInclusion c h) * w + w) fun Y =>
     ∑ θ, ∏ b, submoduleInProof_371 S c b θ (fun q => Y (.inl (b, .inl q))) (fun q => Y (.inl (b, .inr (depInProof_11 c q))))
       (fun q => Y (.inl (b, .inr (submoduleInProof_422 c q)))) fun q => Y (.inr q) := by
   refine (cutOutInWeightGtSum (b := (↑x + 1 - ↑↑(idealInclusion c h)) * ↑w) fun θ => ?_).mono (by simp)
@@ -221,7 +221,7 @@ lemma cutOutInWeightGtSubmodule_4 (h : Bool) (c : Fin (x + 1)) : CutOutInWeightI
       (cutOutInWeightGtR (sd := addSubgroupSubmodule_2 x w false) (fun q => .inl (false, .inl q)) (fun q => .inr (true, q))
         (fun q => .inl (false, .inr (depInProof_11 c q))) false (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
         fun a b d => ∑ t₀ : addSubgroupInProof (x + 1 - c) w → F, S.P c 0 (fun k => θ ((), k)) a f₀ t₀ * S.P c 3 (fun k => θ ((), k)) b d t₀)
-    refine CutOutInWeightImpl.congr (((cutOutInWeightGtSum A).mul B).mono ?_) fun Y => ?_
+    refine SplitRankLe.congr (((cutOutInWeightGtSum A).mul B).mono ?_) fun Y => ?_
     · simp only [idealInclusion, Bool.cond_false, addSubgroupInProof, Fintype.card_prod, Fintype.card_fin]
       push_cast [Nat.cast_sub (show (c : ℕ) ≤ x + 1 by omega)]
       exact le_of_eq (by ring)
@@ -233,7 +233,7 @@ lemma cutOutInWeightGtSubmodule_4 (h : Bool) (c : Fin (x + 1)) : CutOutInWeightI
       (cutOutInWeightGtR (sd := addSubgroupSubmodule_2 x w true) (fun q => .inl (false, .inl q)) (fun q => .inr (false, q))
         (fun q => .inl (false, .inr (submoduleInProof_422 c q))) false (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
         fun a b d => ∑ f₀ : addSubgroupInProof c w → F, S.P c 0 (fun k => θ ((), k)) a f₀ t₀ * S.P c 1 (fun k => θ ((), k)) b f₀ d)
-    refine CutOutInWeightImpl.congr (((cutOutInWeightGtSum A).mul B).mono ?_) fun Y => ?_
+    refine SplitRankLe.congr (((cutOutInWeightGtSum A).mul B).mono ?_) fun Y => ?_
     · simp only [idealInclusion, Bool.cond_true, addSubgroupInProof, Fintype.card_prod, Fintype.card_fin]
       push_cast [Nat.cast_sub (show (c : ℕ) ≤ x + 1 by omega)]
       exact le_of_eq (by ring)
@@ -241,11 +241,11 @@ lemma cutOutInWeightGtSubmodule_4 (h : Bool) (c : Fin (x + 1)) : CutOutInWeightI
       conv_rhs => rw [Finset.sum_comm]
       exact Finset.sum_congr rfl fun f₀ _ => Finset.sum_congr rfl fun t₀ _ => by ring
 
-lemma cutOutInWeightGtAddSubgroup (h : Bool) (G : (Fin 4 → addSubgroupInProof x w → F) → submoduleInProof_3) : CutOutInWeightImpl (addSubgroupSubmodule_2 x w h) (x * w) fun Y =>
+lemma cutOutInWeightGtAddSubgroup (h : Bool) (G : (Fin 4 → addSubgroupInProof x w → F) → submoduleInProof_3) : SplitRankLe (addSubgroupSubmodule_2 x w h) (x * w) fun Y =>
     G (addSubgroupInProof_41 (fun b q => Y (.inl (b, .inl q))) fun q => Y (.inr q)) := by
-  refine (CutOutInWeightImpl.congr (cutOutInWeightGt_2 (T := fun u Y => G (addSubgroupInProof_41 (fun b q => Y (.inl (b, .inl q)))
+  refine (SplitRankLe.congr (cutOutInWeightGt_2 (T := fun u Y => G (addSubgroupInProof_41 (fun b q => Y (.inl (b, .inl q)))
       fun q => if q.1 = h then u q.2 else Y (.inr q))) (fun q : addSubgroupInProof x w => .inr (h, q)) true (by simp [addSubgroupSubmodule_2])
-      fun u => CutOutInWeightImpl.detLog false fun Y Y' e => ?_) fun Y => ?_).mono (by simp [addSubgroupInProof])
+      fun u => SplitRankLe.detLog false fun Y Y' e => ?_) fun Y => ?_).mono (by simp [addSubgroupInProof])
   · have e1 : (fun b q => Y (.inl (b, .inl q))) = fun b q => Y' (.inl (b, .inl q)) :=
       funext₂ fun b q => e _ rfl
     have e2 : (fun q : Bool × addSubgroupInProof x w => if q.1 = h then u q.2 else Y (.inr q)) =
@@ -333,7 +333,7 @@ theorem inlGtInl (hs : w ≤ s) : AddSubgroupSubmoduleCondition_3 D i p x w (100
       _ = _ := sumEqElim_2 st _ _
   · by_cases hu : ∃ finsuppAntidiagIffDegree, Sum.elim a m = elimLast_2 finsuppAntidiagIffDegree
     · obtain ⟨c | h', hmo⟩ := hu <;> obtain ⟨rfl, rfl⟩ := aIdentity_87 hmo
-      · refine CutOutInWeightImpl.congr (((cutOutInWeightGtIsDisjointFrom h (idealInclusionIsDisjointFrom c)).mul (cutOutInWeightGtSubmodule_4 S h c)).mono ?_) fun Y =>
+      · refine SplitRankLe.congr (((cutOutInWeightGtIsDisjointFrom h (idealInclusionIsDisjointFrom c)).mul (cutOutInWeightGtSubmodule_4 S h c)).mono ?_) fun Y =>
           submoduleEqIsDisjointFromCenters_2 S (fun b q => Y (.inl (b, .inl q))) (fun b q => Y (.inl (b, .inr q))) (fun q => Y (.inr q)) c
         have e : (∑ c' : Fin (x + 2), if idealInclusionIsDisjointFrom c (h, c') = 1 then ((c' : ℕ) * w : ℝ) else 0) = (idealInclusion c h : ℕ) * w := by
           simp only [idealInclusionIsDisjointFrom, pIff_2]
@@ -341,10 +341,10 @@ theorem inlGtInl (hs : w ≤ s) : AddSubgroupSubmoduleCondition_3 D i p x w (100
           simp
         rw [e]
         exact le_of_eq (by ring)
-      · refine CutOutInWeightImpl.congr (((cutOutInWeightGtIsDisjointFrom h 0).mul (cutOutInWeightGtAddSubgroup h (S.G h'))).mono ?_) fun Y =>
+      · refine SplitRankLe.congr (((cutOutInWeightGtIsDisjointFrom h 0).mul (cutOutInWeightGtAddSubgroup h (S.G h'))).mono ?_) fun Y =>
           submoduleEqIsDisjointFromCenters S (fun b q => Y (.inl (b, .inl q))) (fun b q => Y (.inl (b, .inr q))) (fun q => Y (.inr q)) h'
         simp
-    · refine CutOutInWeightImpl.congr CutOutInWeightImpl.aevalIff fun Y => Finset.sum_eq_zero fun θ _ => Finset.prod_eq_zero (Finset.mem_univ true) ?_
+    · refine SplitRankLe.congr SplitRankLe.aevalIff fun Y => Finset.sum_eq_zero fun θ _ => Finset.prod_eq_zero (Finset.mem_univ true) ?_
       by_contra hNeInProof
       exact hu (inlEqElimLast S hNeInProof).2.2
 

@@ -125,12 +125,12 @@ theorem ioiLeRange_3 (E : LocalResolutionData L) {a₀ : ℝ} (ha : 0 < a₀) {g
     push_cast at this; linarith
   have rangeConst : ∀ j ∈ G, (c F j : ℝ) ≤ n ∧ (c τ (j + k * E.m₁) : ℝ) ≤ n := by
     intro j hj
-    obtain ⟨hJLeM, constantHImpl, hLamBound_5⟩ := Finset.mem_filter.1 hj
+    obtain ⟨hJLeM, argumentInProof_140, hLamBound_5⟩ := Finset.mem_filter.1 hj
     obtain ⟨hj1, hj2⟩ := hJLeK j (Finset.mem_range.1 hJLeM)
     have hmem : ∀ i, E.expInProof_12 i * Real.exp E.localResolutionData_2 ∈ E.framePre_2 i := fun i => by
       rw [iocIdentity_19]
       exact ⟨by have := mul_lt_mul_of_pos_left hExpEqExpLog (hlowImpl i); linarith, le_rfl⟩
-    exact ⟨by rw [← hgood F j hj1 constantHImpl _ (hmem j)]; exact hgn _ _,
+    exact ⟨by rw [← hgood F j hj1 argumentInProof_140 _ (hmem j)]; exact hgn _ _,
       by rw [← hgood τ _ hj2 hLamBound_5 _ (hmem _)]; exact hgn _ _⟩
 
   have hind : ∀ a b C : ℝ, Integrable ((Set.Ioc a b).indicator (fun _ : ℝ => C)) := fun a b C =>

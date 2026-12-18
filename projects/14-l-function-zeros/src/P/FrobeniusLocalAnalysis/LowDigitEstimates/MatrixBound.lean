@@ -25,13 +25,13 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem lab_12 {w : QuantitativeImpl.PairMemDomUpperData L} {G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof} {c c' : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {p₀ : valuationSubringInProof L}
+theorem lab_12 {w : GaloisPrimeEstimates.PairMemDomUpperData L} {G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof} {c c' : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {p₀ : valuationSubringInProof L}
     {lab : ℕ → (L ≃ₐ[ℚ] L)} (hc : c ≤ c') (h : AlgebraMapValuationSubringLabSize w G c' sc g p₀ lab) : AlgebraMapValuationSubringLabSize w G c sc g p₀ lab := by
   have hT : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
   obtain ⟨⟨⟨⟨he, hArithmeticActionMemSubmodule⟩, hW⟩, withTopInProof_6⟩, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl⟩ := h
   have hβ : 1 ≤ g.β := (one_le_pow₀ hT).trans hW.2.2.1
   have logInProof_149 : 1 ≤ g.β * sc.T := one_le_mul_of_one_le_of_one_le hβ hT
-  refine ⟨⟨⟨⟨le_trans he ?_, hArithmeticActionMemSubmodule⟩, SubringOrderExponentTestData.oneLePowOneLeMulOfOneLeOfOneLe hW hT hc⟩, ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.AlgebraMapCondition_4.oneLePowOneLeMulOfOneLeOfOneLe w withTopInProof_6 hT hc⟩,
+  refine ⟨⟨⟨⟨le_trans he ?_, hArithmeticActionMemSubmodule⟩, SubringOrderExponentTestData.oneLePowOneLeMulOfOneLeOfOneLe hW hT hc⟩, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.AlgebraMapCondition_4.oneLePowOneLeMulOfOneLeOfOneLe w withTopInProof_6 hT hc⟩,
     h2, h3, h4, h5, le_trans (pow_le_pow_right₀ hT hc) h6Impl, h7, h8Impl, ?_, h10Impl⟩
   · exact inv_anti₀ (pow_pos (lt_of_lt_of_le one_pos hT) _) (pow_le_pow_right₀ hT hc)
   · exact le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ logInProof_149 hc) (pow_nonneg sc.valueNonneg_42 _)) h9Impl
@@ -143,7 +143,7 @@ theorem spanLeMul_2 {E : LocalResolutionData L} (n : ℕ) (u : ℕ → E.w.W.M.F
 
 theorem polynomialIdentityIdentity_70 (E : LocalResolutionData L) (g : mixedRenamingGroup) (x : E.w.W.M.F) : radius (g • E.S.polynomialIdentity x) = radius (E.S.polynomialIdentity x) := by
   rw [← ArtinLSeries.LamDenseIsDenseLamData.polynomialIdentityEqRes (S := E.S) g x, ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes, ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes,
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.PiSplitAtPowLeftInjTheory.matrixIdentityPowLeftInjEq]
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.PiSplitAtPowLeftInjTheory.matrixIdentityPowLeftInjEq]
 
 end ArtinLSeries.NEqAdmTheory.NEqToNNRealPosTheory
 
@@ -152,7 +152,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem matrixBound_178 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c cF : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem matrixBound_178 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c cF : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m r : ℕ) (F : ℕ → LocalResolutionData.MvPolynomialSubringCondition L), 1 ≤ m → (m : ℝ) ≤ E.Z → m ≤ E.sc.n → 1 ≤ r → (r : ℝ) ≤ E.Z ^ 3 →
       E.SubmoduleLenCondition m r F → ∀ hAlgebraicClosureIdentity : ℕ, cF ≤ hAlgebraicClosureIdentity → ∀ (K : LocalResolutionDataLabAlgebraMapData E m r F hAlgebraicClosureIdentity) (j : Fin 2),
       conePairing (E.S.polynomialIdentity (spanRange_19 E.ℛ K.G K.C.coneAckMembershipNe)) (E.rangeInclusion (E.idealInclusion (F r)) (K.G.M 0) (fun ω => expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (K.G.M 0) (K.G.factorialBound 0 ω))) - (E.Z ^ k)⁻¹ / 3 ≤ conePairing (E.S.polynomialIdentity (spanRange_14 E.ℛ K.G K.C.coneAckMembershipNe)) (K.g j • (E.rangeInclusion (E.idealInclusion (F r)) (K.G.M 0) (fun ω => expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (K.G.M 0) (K.G.factorialBound 0 ω)))) := by
@@ -201,8 +201,8 @@ theorem matrixBound_178 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
   set X := spanRange_14 E.ℛ K.G K.C.coneAckMembershipNe with hAlgebraMapEqEval
   set KerIsOfFinAddOrderRangeKerData := spanRange_19 E.ℛ K.G K.C.coneAckMembershipNe with hBdefImpl
   set y0Impl := E.rangeInclusion (E.idealInclusion (F r)) (K.G.M 0) (fun ω => expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (K.G.M 0) (K.G.factorialBound 0 ω)) with hy0
-  have hClosedBallMembership : X.firstMoment = 0 := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.spanEqZero_5 E.w _ _ fun i hi => (hXm i (Finset.mem_range.mp hi)).1
-  have hB0 : KerIsOfFinAddOrderRangeKerData.firstMoment = 0 := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.spanEqZero_5 E.w _ _ fun i hi => (hMatrixBound_2 i (Finset.mem_range.mp hi)).1
+  have hClosedBallMembership : X.firstMoment = 0 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.spanEqZero_5 E.w _ _ fun i hi => (hXm i (Finset.mem_range.mp hi)).1
+  have hB0 : KerIsOfFinAddOrderRangeKerData.firstMoment = 0 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.spanEqZero_5 E.w _ _ fun i hi => (hMatrixBound_2 i (Finset.mem_range.mp hi)).1
   have hValuePos_32 : radius X ≤ E.Z ^ 4 := by
     refine (NEqToNNRealPosTheory.spanLeMul_2 (E := E) _ _ fun i hi => (hXm i hi).2).trans ?_
     calc (K.G.n : ℝ) * E.Z ≤ E.Z ^ 3 * E.Z := mul_le_mul_of_nonneg_right hnr hZ0
@@ -243,7 +243,7 @@ theorem matrixBound_178 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
   have hd2Impl : dist (E.S.polynomialIdentity (K.g j • X)) (E.S.polynomialIdentity X) ≤ δ := by
     have hm' : (K.g j • X).firstMoment = 0 := (E.w.W.subgroupEquivMatrixEq (K.g j) X).trans hClosedBallMembership
     have h := NEqToNNRealPosTheory.distLeAdd_65 E.S hm' hClosedBallMembership ht0Impl hsh
-    rw [hc0, ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.PiSplitAtPowLeftInjTheory.matrixIdentityPowLeftInjEq] at h
+    rw [hc0, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ValuationSubringAlgebraicNumbersNe_2.PiSplitAtPowLeftInjTheory.matrixIdentityPowLeftInjEq] at h
     refine NEqToNNRealPosTheory.aLeB_7 dist_nonneg hValueNonneg (h.trans ?_)
     exact NEqToNNRealPosTheory.addLePow_182 k hZImpl hZT hn0Impl hnr he0 he1 logInProof_149 (valueNonneg _) hValuePos_32 (valueNonneg _) hValuePos_32 hw2Impl le_rfl
   have hΦ : dist (E.S.polynomialIdentity KerIsOfFinAddOrderRangeKerData) ((K.g j)⁻¹ • E.S.polynomialIdentity X) ≤ 2 * δ := by

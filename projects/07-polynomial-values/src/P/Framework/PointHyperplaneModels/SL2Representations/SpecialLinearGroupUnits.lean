@@ -53,7 +53,7 @@ theorem oneIdentity_144 : (p.powerSeriesEqTeichmuller (0 : R) : R ⊗[K] A) = 1 
 
 theorem addEqMul_47 [Infinite K] (a b : R) : (p.powerSeriesEqTeichmuller (a + b) : R ⊗[K] A) = p.powerSeriesEqTeichmuller a * p.powerSeriesEqTeichmuller b := by
   obtain ⟨φ, -, -, a', b', -, -, rfl, rfl⟩ := ncardEqAlgebraMap (K := K) 1 1 a b
-  have : (p.powerSeriesEqTeichmuller (a' + b') : GeneralPositionImpl K ⊗[K] A) = p.powerSeriesEqTeichmuller a' * p.powerSeriesEqTeichmuller b' := haveICharZero_2.ext fun ψ => by
+  have : (p.powerSeriesEqTeichmuller (a' + b') : DenLocalization K ⊗[K] A) = p.powerSeriesEqTeichmuller a' * p.powerSeriesEqTeichmuller b' := haveICharZero_2.ext fun ψ => by
     simp [pushIdentity_9, inlConditionEq, p.toLinearMapRingHomInProof]
   simpa [pushIdentity_9] using congrArg (push A φ) this
 
@@ -142,15 +142,15 @@ theorem constIdentity_8 (t : Kˣ) : r.n₀ t = const K (r.ρ (inlCondition_10 sp
 
 theorem mulEqPow_24 (t : Rˣ) (a : R) : r.n₀ t * r.u.mvPolynomialIdentity a = r.v.mvPolynomialIdentity (-a * (t⁻¹ : Rˣ) ^ 2) * r.n₀ t := by
   obtain ⟨φ, -, t', a', -, -, rfl, rfl, -⟩ := ncardEqAlgebraMap (K := K) 1 t a 0
-  have : r.n₀ t' * r.u.mvPolynomialIdentity a' = r.v.mvPolynomialIdentity (-a' * (t'⁻¹ : (GeneralPositionImpl K)ˣ) ^ 2) * r.n₀ t' := haveICharZero_2.zIdentity_32 fun ψ => by
-    have := congrArg (fun g => const (K := K) K (r.ρ g)) (mulEqPow_28 (Units.map (ψ : GeneralPositionImpl K →* K) t') (ψ a'))
+  have : r.n₀ t' * r.u.mvPolynomialIdentity a' = r.v.mvPolynomialIdentity (-a' * (t'⁻¹ : (DenLocalization K)ˣ) ^ 2) * r.n₀ t' := haveICharZero_2.zIdentity_32 fun ψ => by
+    have := congrArg (fun g => const (K := K) K (r.ρ g)) (mulEqPow_28 (Units.map (ψ : DenLocalization K →* K) t') (ψ a'))
     simpa [unitsPushEqUnits, RangeSpecialLinearGroupData.unitsPushIdentity, constIdentity_8, RangeSpecialLinearGroupData.constIdentity_9, r.hEqInProof_16, r.hEqInProof_19] using this
   simpa [unitsPushEqUnits, RangeSpecialLinearGroupData.unitsPushIdentity] using congrArg (unitsPush A φ) this
 
 theorem mulEqPow_29 (t : Rˣ) (b : R) : r.n₀ t * r.v.mvPolynomialIdentity b = r.u.mvPolynomialIdentity (-(t ^ 2 * b)) * r.n₀ t := by
   obtain ⟨φ, -, t', b', -, -, rfl, rfl, -⟩ := ncardEqAlgebraMap (K := K) 1 t b 0
   have : r.n₀ t' * r.v.mvPolynomialIdentity b' = r.u.mvPolynomialIdentity (-(t' ^ 2 * b')) * r.n₀ t' := haveICharZero_2.zIdentity_32 fun ψ => by
-    have := congrArg (fun g => const (K := K) K (r.ρ g)) (mulEqPow_31 (Units.map (ψ : GeneralPositionImpl K →* K) t') (ψ b'))
+    have := congrArg (fun g => const (K := K) K (r.ρ g)) (mulEqPow_31 (Units.map (ψ : DenLocalization K →* K) t') (ψ b'))
     simpa [unitsPushEqUnits, RangeSpecialLinearGroupData.unitsPushIdentity, constIdentity_8, RangeSpecialLinearGroupData.constIdentity_9, r.hEqInProof_16, r.hEqInProof_19] using this
   simpa [unitsPushEqUnits, RangeSpecialLinearGroupData.unitsPushIdentity] using congrArg (unitsPush A φ) this
 
@@ -172,13 +172,13 @@ theorem sumIdentity_134 (I : Finset ℤ) (w : ℤ → ℤ) (π : ℤ → A)
     (h : ∀ t : Kˣ, (r.ρ (specialLinearGroup_2 t)).1 = ∑ i ∈ I, (t : K) ^ w i • π i) (t : Rˣ) :
     (r.h₀ t).1 = ∑ i ∈ I, ((t ^ w i : Rˣ) : R) ⊗ₜ π i := by
   obtain ⟨φ, -, t', -, -, -, rfl, -, -⟩ := ncardEqAlgebraMap (K := K) 1 t 0 0
-  have hp : ∀ {S : Type} [CommRing S] [Algebra K S] (ψ : GeneralPositionImpl K →ₐ[K] S),
-      push A ψ (∑ i ∈ I, ((t' ^ w i : (GeneralPositionImpl K)ˣ) : GeneralPositionImpl K) ⊗ₜ π i) =
-        ∑ i ∈ I, ((Units.map (ψ : GeneralPositionImpl K →* S) t' ^ w i : Sˣ) : S) ⊗ₜ π i := by
+  have hp : ∀ {S : Type} [CommRing S] [Algebra K S] (ψ : DenLocalization K →ₐ[K] S),
+      push A ψ (∑ i ∈ I, ((t' ^ w i : (DenLocalization K)ˣ) : DenLocalization K) ⊗ₜ π i) =
+        ∑ i ∈ I, ((Units.map (ψ : DenLocalization K →* S) t' ^ w i : Sˣ) : S) ⊗ₜ π i := by
     intro S _ _ ψ
     simp only [map_sum, pushIdentity_3, ← map_zpow]
     rfl
-  have : (r.h₀ t').1 = ∑ i ∈ I, ((t' ^ w i : (GeneralPositionImpl K)ˣ) : GeneralPositionImpl K) ⊗ₜ π i := haveICharZero_2.ext fun ψ => by
+  have : (r.h₀ t').1 = ∑ i ∈ I, ((t' ^ w i : (DenLocalization K)ˣ) : DenLocalization K) ⊗ₜ π i := haveICharZero_2.ext fun ψ => by
     rw [hp, ← unitsPushEqPush, unitsPushEqUnits_2, constIdentity_11, algebraMapIdentity_75, h, TensorProduct.tmul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← TensorProduct.smul_tmul, Units.val_zpow_eq_zpow_val, smul_eq_mul, mul_one]

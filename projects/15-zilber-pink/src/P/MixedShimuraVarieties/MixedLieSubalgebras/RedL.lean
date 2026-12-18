@@ -23,7 +23,7 @@ theorem ringHomBound (l2Impl : MinpolyIdentityIsOpenCondition) (expLeNorm : IsOp
     ⟨0, c3Impl, Filter.eventually_of_mem (c1.mem_nhds c3Impl) fun w m => let ⟨γ, u, δ, v, p, o, e⟩ := s (ofNatCond.le ⟨w, m, rfl⟩)
       ⟨_, ⟨(γ, δ), ⟨OptimalSubvarieties.baseVarInProof_2 a.l u, subMembershipLePow x₀.lv _ h3 v⟩, rfl⟩, p, o, e.symm⟩⟩
   replace v := (ofNatCond.ge.trans v).trans (t γ u).2.1.le
-  exact v.trans (statement_eq_proof_type a l1 subIsSymm (t γ u).1 (v n1) (t γ u).2.2.le).le
+  exact v.trans (slice_eq_of_mem_of_dim_le a l1 subIsSymm (t γ u).1 (v n1) (t γ u).2.2.le).le
 
 theorem top [Fintype κ] {c₀ 𝒯} (hg : OptimalSubvarieties.ValuationCondition g M c₀ 𝒯) (D : OptimalSubvarieties.distLeAdd g r M 𝔲) {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} (n0 : ∀ y ∈ B.D.X, θ y ≠ 0)
     (M0 : 0 < M) {Θ : B.P r → κ' → ℂ} (finsuppAntidiagIffDegree : ∀ x ∈ B.X r, ∀ z ∈ B.X r, IdealIndRenameBindData (Θ x) (Θ z) ↔ z ∈ fixedFieldMemIcc M (submoduleSubmodule (detNeAlgebraMap g 𝔲, ⊥) x))

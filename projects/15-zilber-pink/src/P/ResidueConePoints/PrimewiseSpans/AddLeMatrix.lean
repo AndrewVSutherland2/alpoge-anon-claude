@@ -23,7 +23,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 private theorem coreEqRes_2 (W : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (evalFinrankIdentity : FamElimInrDepNilData) :
@@ -266,7 +266,7 @@ theorem addLeMatrix_4 (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20
       (submoduleZMod_3 E (none, lab) (some (.inr j), lab) ((cN v : ℤ) : ZMod ((P : ℕ) ^ n))) := ⟨_, rfl⟩
   have algebraMapInProof_150 : dist (w.polynomialIdentity P (D.z v)) IsOpenIsConnectedCondition ≤ e₁ := by rw [hLc]; exact hd
   have hENNRealGt : ∑ i, Cone.eNNRealLeMetric P n (b i) = rangeIoi_3 n b :=
-    (rangeIoiIdentity w.fueterPolyaConjectureStatement b hI.hb (fun i m' μ h =>
+    (rangeIoiIdentity w.window_spec b hI.hb (fun i m' μ h =>
       ⟨(hI.hsupp i m' μ h).1, lt_of_lt_of_le (hI.hsupp i m' μ h).2 (hI.realInProof_4 P errInProof_14)⟩)).2
   have hMatrixInr : -rangeIoi_3 n b ≤ conePairing IsOpenIsConnectedCondition (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) := by
     rw [hLc, ← hENNRealGt]; exact coneLeMatrix_9 w.derivationInProof P h7 hI.hb hU evalFinrankIdentity
@@ -334,4 +334,4 @@ theorem addLeMatrix_4 (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20
   have hTe : e₁ * T + T + 1 ≤ 10 * (e₁ + 3) * T := by nlinarith only [hLeTransIdentity_2, coefficientNormInProof]
   linarith only [hMatrixInr, h2', h4Impl, h5', hMatrixEqBy_24, hA', hAEqLeTrans, hB', hTe]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

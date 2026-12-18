@@ -6,7 +6,7 @@ set_option linter.unusedSectionVars false
 noncomputable section
 namespace PureShimura.H.IsPrimeMvPolynomialCondition
 open SiegelModularVarieties.IntegralClosureBounds PureShimura.N PureShimuraBounds.IdealMvPolynomialCondition_6
-open SiegelOptimalBounds (E rBound addIdentity_3 monotoneNatOfLeSuccXBoundLe ContainsSpecialLinearImpl)
+open SiegelOptimalBounds (E rBound addIdentity_3 monotoneNatOfLeSuccXBoundLe IsLarge)
 attribute [local irreducible] SiegelOptimalBounds.E
 variable {K : Type} [Field K] [CharZero K] [IsAlgClosed K] {n X Y : ℕ}
 
@@ -29,7 +29,7 @@ theorem existsCardSubring {x : Fin n → K} {φ : K} (h : subringInProof_5 x φ 
   obtain ⟨r, hr⟩ := (IsAlgClosed.splits _).mem_range_of_isRoot p0 z
   exact ⟨r, (s2 r).2 ((eval_map _ _).symm.trans ((isRoot_map_iff j.injective).1 (hr ▸ z))), hr⟩
 
-theorem mvPolynomialEqProd_12 {x : Fin (n + 1) → K} (hx : AlgebraicIndependent ℚ x) {F : MvPolynomial (Fin (n + 1)) ℤ} (subfieldInProof_4 : F ≠ 0) (hX : ContainsSpecialLinearImpl X)
+theorem mvPolynomialEqProd_12 {x : Fin (n + 1) → K} (hx : AlgebraicIndependent ℚ x) {F : MvPolynomial (Fin (n + 1)) ℤ} (subfieldInProof_4 : F ≠ 0) (hX : IsLarge X)
     (toExtInProof : n + 1 ≤ X) (hF : hMap_9.matrixInProof_9 F X) : ∃ (x' : Fin n → K) (P : Finset K) (y : K) (N : ℕ) (S : Multiset K) (μ : ℕ) (ν : ℤ) (k : ℕ), 0 < N ∧
       (N ≤ E 5 X ∧ P.card ≤ E 5 X ∧ ∀ i, subringInProof_5 (fun o : Option (Fin n) => o.elim y x') (μ * x i) (E 5 X)) ∧
       (∀ i, subringInProof_5 x (x' i) (E 5 X)) ∧ subringInProof_5 x y (E 5 X) ∧ y ∈ P ∧ (∀ p ∈ P, p ≠ 0 ∧ subringInProof_5 x' (p - y) (E 5 X)) ∧
@@ -107,7 +107,7 @@ theorem mvPolynomialEqProd_12 {x : Fin (n + 1) → K} (hx : AlgebraicIndependent
 
 end
 
-theorem subfieldHcoordEach {x : Fin n → K} {Φ : Finset K} (hX : ContainsSpecialLinearImpl X) (l : E 1 (E 1 (E 1 X)) ≤ Y)
+theorem subfieldHcoordEach {x : Fin n → K} {Φ : Finset K} (hX : IsLarge X) (l : E 1 (E 1 (E 1 X)) ≤ Y)
     (H : ∀ F, F ≠ 0 → hMap_9.matrixInProof_9 F (E 1 (E 1 X)) → CardSubringCondition x {mvPolynomialInProof_8 x F} Y) (actionInProof_14 : Φ.card ≤ X) (hΦ : ∀ φ ∈ Φ, φ ≠ 0 ∧ subringInProof_5 x φ X) : CardSubringCondition x Φ (E 1 Y) := by
   classical
   choose! s s0 s1 s2 using fun φ (h : φ ∈ Φ) => existsCardSubring (hΦ φ h).2
@@ -156,7 +156,7 @@ theorem subfieldHcoordEach {x : Fin n → K} {Φ : Finset K} (hX : ContainsSpeci
     rw [← mul_div_cancel₀ (mvPolynomialInProof_8 x F) (hΦ φ m').1, map_mul, map_mul]
     exact mul_le_of_le_one_right' (comapIffValuation_5 (az O o _ (hF φ (Finset.mem_union_left _ m'))))
 
-theorem mvPolynomialInProof_819 (hX : ContainsSpecialLinearImpl X) (x : Fin 0 → K) (F : MvPolynomial (Fin 0) ℤ) (subfieldInProof_4 : F ≠ 0) (hF : hMap_9.matrixInProof_9 F X) : CardSubringCondition x {mvPolynomialInProof_8 x F} (E 1 X) := by
+theorem mvPolynomialInProof_819 (hX : IsLarge X) (x : Fin 0 → K) (F : MvPolynomial (Fin 0) ℤ) (subfieldInProof_4 : F ≠ 0) (hF : hMap_9.matrixInProof_9 F X) : CardSubringCondition x {mvPolynomialInProof_8 x F} (E 1 X) := by
   obtain ⟨c, rfl⟩ := MvPolynomial.C_surjective (Fin 0) F
   have c0 : c ≠ 0 := MvPolynomial.C_ne_zero.1 subfieldInProof_4
   have s : subringInProof_5 x (mvPolynomialInProof_8 x (.C c)) (E 1 X) := (adjoinIffIdeal hX hF).up 1
@@ -168,7 +168,7 @@ theorem mvPolynomialInProof_819 (hX : ContainsSpecialLinearImpl X) (x : Fin 0 �
   rw [Finset.mem_singleton.1 h, map_intCast, pow_zero]
   exact monicEqZero_2 (k.submoduleMatrix O o) (Int.natAbs_pos.2 c0) (Int.dvd_natAbs.2 dvd_rfl)
 
-theorem mvPolynomialInProof_975 (hX : ContainsSpecialLinearImpl X) (toExtInProof : n + 1 ≤ X) (l : E 1 (E 5 X) ≤ Y) (ih : ∀ (x : Fin n → K) (Φ : Finset K), AlgebraicIndependent ℚ x →
+theorem mvPolynomialInProof_975 (hX : IsLarge X) (toExtInProof : n + 1 ≤ X) (l : E 1 (E 5 X) ≤ Y) (ih : ∀ (x : Fin n → K) (Φ : Finset K), AlgebraicIndependent ℚ x →
     Φ.card ≤ E 1 (E 5 X) → (∀ φ ∈ Φ, φ ≠ 0 ∧ subringInProof_5 x φ (E 1 (E 5 X))) → CardSubringCondition x Φ Y) {x : Fin (n + 1) → K} (hx : AlgebraicIndependent ℚ x)
     (F : MvPolynomial (Fin (n + 1)) ℤ) (subfieldInProof_4 : F ≠ 0) (hF : hMap_9.matrixInProof_9 F X) : CardSubringCondition x {mvPolynomialInProof_8 x F} (E 1 (E 1 (E 1 (E 1 Y)))) := by
   classical
@@ -252,7 +252,7 @@ theorem mvPolynomialInProof_975 (hX : ContainsSpecialLinearImpl X) (toExtInProof
   simp only [map_mul, map_pow, map_intCast, monicEqZero_2 h inlInr_2 d1, monicEqZero_2 h inlInr_2 d2, one_pow, one_mul] at this
   exact this.trans (sumProd_2 S (fun q m => hImpRight q (hS q m)) O o)
 
-theorem containsSpecialLinearAlgebraic (n : ℕ) : ∀ (X : ℕ), ContainsSpecialLinearImpl X → n ≤ X → ∀ (x : Fin n → K) (Φ : Finset K), AlgebraicIndependent ℚ x → Φ.card ≤ X →
+theorem containsSpecialLinearAlgebraic (n : ℕ) : ∀ (X : ℕ), IsLarge X → n ≤ X → ∀ (x : Fin n → K) (Φ : Finset K), AlgebraicIndependent ℚ x → Φ.card ≤ X →
     (∀ φ ∈ Φ, φ ≠ 0 ∧ subringInProof_5 x φ X) → CardSubringCondition x Φ (E (13 * n + 4) X) := by
   induction n with
   | zero => exact fun X hX _ x _ _ c h => by simpa only [addIdentity_3] using subfieldHcoordEach hX le_rfl (mvPolynomialInProof_819 ((hX.E 1).E 1) x) c h
@@ -270,7 +270,7 @@ theorem _root_.PureShimuraBounds.IdealMvPolynomialCondition_6.mono : PureShimura
   intro n K _ _ _ x Φ X Y hX toExtInProof l hx actionInProof_14 hΦ
   classical
   obtain ⟨Ψ, B, N, A₁, sub, inlInr_2, ⟨A0Impl, z1Impl, z2Impl, powMemAddSubmonoid⟩, hΨ, hB, H⟩ := containsSpecialLinearAlgebraic n X hX toExtInProof x Φ hx actionInProof_14 hΦ
-  have hZImpl := ContainsSpecialLinearImpl.E hX (13 * n + 4)
+  have hZImpl := IsLarge.E hX (13 * n + 4)
   have hInlEqBy_3 := toExtInProof.trans (rBound (13 * n + 4) X)
   replace l : E 1 (E 1 (E 1 (E (13 * n + 4) X))) ≤ Y := le_trans (by simp only [addIdentity_3]; exact monotoneNatOfLeSuccXBoundLe (by omega) X) l
   generalize E (13 * n + 4) X = Z at *

@@ -1,7 +1,7 @@
 import Mathlib
 
 noncomputable section
-namespace Arithmetic.FourTermSeventhPowers
+namespace Arithmetic.ValuationComplexes
 open Classical
 
 abbrev Γ := WithZero (Multiplicative (ℝ ×ₗ ℤ))
@@ -112,4 +112,4 @@ def PrimeCharZeroCondition : Prop := ∀ (p : ℕ) [Fact p.Prime] (F : Type) [Fi
 
 def ZetaCondition : Prop := PrimeIsAlgClosedCondition_12 ∧ PrimeCharZeroCondition
 
-end Arithmetic.FourTermSeventhPowers
+end Arithmetic.ValuationComplexes

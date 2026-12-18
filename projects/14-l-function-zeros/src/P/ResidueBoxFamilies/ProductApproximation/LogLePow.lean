@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowNonnegRpowAddTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowNonnegRpowAddTheory
 
 theorem logBound_250 {n cS cg : ℕ} {h T : ℝ} (hT : 1 ≤ T) (hh : 1 ≤ h) (hc : cg + 1 ≤ cS)
     (hcnImpl : (cS : ℝ) * Real.log (h * T) ≤ n) (hn : 2 ≤ n) :
@@ -28,7 +28,7 @@ theorem logBound_250 {n cS cg : ℕ} {h T : ℝ} (hT : 1 ≤ T) (hh : 1 ≤ h) (
     (mul_le_mul hcg hLogBound_42 hValueNonneg_49 (Nat.cast_nonneg _)).trans hcnImpl
   have hn2 : (2 : ℝ) ≤ n := by exact_mod_cast hn
   have colIdentityMemValuationSubring := mul_le_mul_of_nonneg_left hLogEqLogLeSubOneOfPos (by linarith : (0 : ℝ) ≤ (n : ℝ) + 1)
-  have BinaryPolynomialImpl := mul_nonneg (by linarith : (0 : ℝ) ≤ 4 * (n : ℝ) - 3) (by linarith : (0 : ℝ) ≤ Real.log 2 - 0.6931471803)
+  have argumentInProof_136 := mul_nonneg (by linarith : (0 : ℝ) ≤ 4 * (n : ℝ) - 3) (by linarith : (0 : ℝ) ≤ Real.log 2 - 0.6931471803)
   push_cast
   rw [h5]
   nlinarith
@@ -170,4 +170,4 @@ theorem logLePow_11 {x C subringInProof_43 h T : ℝ} {n eq : ℕ} (hx : 3 ≤ x
     _ ≤ (n : ℝ) * n := mul_le_mul_of_nonneg_left hK hn0Impl.le
     _ = (n : ℝ) ^ 2 := by ring
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowNonnegRpowAddTheory
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowNonnegRpowAddTheory

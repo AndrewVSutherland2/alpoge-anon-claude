@@ -10,9 +10,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.CeilNonnegToNNRealEqZeroTheory
+namespace ArtinLSeries.ProductFamilyEstimates.CeilNonnegToNNRealEqZeroTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 theorem mulIdentity_458 (n : ℕ) (c d : ℝ≥0) (a b : ℕ → ℝ → ℝ≥0) :
     rangeIoi n (c • a) (d • b) = (c : ℝ) * d * rangeIoi n a b := by
@@ -138,4 +138,4 @@ theorem measurableBddAbove {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBound
     refine unfoldLeTransLe_4 (r := r) hN.hValuePos_2 hN.hValueNonpos i j k fun h0 => hP ?_
     exact le_antisymm ((hle j k).trans h0.le) (by positivity)
 
-end ArtinLSeries.CutOutInWeightImpl.CeilNonnegToNNRealEqZeroTheory
+end ArtinLSeries.ProductFamilyEstimates.CeilNonnegToNNRealEqZeroTheory

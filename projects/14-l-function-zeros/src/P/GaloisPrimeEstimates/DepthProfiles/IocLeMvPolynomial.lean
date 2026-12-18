@@ -185,9 +185,9 @@ private theorem DepTauCardDepData.rangeIndicatorNonneg {g : TendstoFinsetSumCond
     0 ≤ S.rangeIndicator_5 μ * min (S.stepSub_3 μ * μ) s / μ :=
   div_nonneg (mul_nonneg (S.rangeIndicatorNonneg_2 μ).1 (le_min (mul_nonneg (S.stepSubNonneg μ) hμ.le) hs)) hμ.le
 
-private theorem TowerConstantsImpl.unfoldTowerConstantsEq {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) {j : ℕ} {μ : ℝ} (hμ : μ ∈ g.tendstoGtElimDistinct j) :
+private theorem AntitoneWindowProfile.unfoldTowerConstantsEq {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) {j : ℕ} {μ : ℝ} (hμ : μ ∈ g.tendstoGtElimDistinct j) :
     t.rangeIndicator μ = t.finiteTypeEqSpec j := by
-  unfold TowerConstantsImpl.rangeIndicator
+  unfold AntitoneWindowProfile.rangeIndicator
   split_ifs with hle
   · exact absurd hle (not_le.mpr (memIocExpLt hμ))
   by_cases hj : j < g.K
@@ -196,7 +196,7 @@ private theorem TowerConstantsImpl.unfoldTowerConstantsEq {g : TendstoFinsetSumC
       t.zero j (not_lt.mp hj)]
     simp
 
-theorem iocLeMvPolynomial {g : TendstoFinsetSumCondition} {L : ℕ} (finiteTypeEqSpec : TowerConstantsImpl g L) {iA tA : ℕ} (hK : g.K ≤ 2 * L) (hL : L ≤ iA)
+theorem iocLeMvPolynomial {g : TendstoFinsetSumCondition} {L : ℕ} (finiteTypeEqSpec : AntitoneWindowProfile g L) {iA tA : ℕ} (hK : g.K ≤ 2 * L) (hL : L ≤ iA)
     (hIABound : iA ≤ tA) (htA : tA ≤ g.K) (h1 : ∀ i, iA ≤ i → i < tA → finiteTypeEqSpec.finiteTypeEqSpec i = 1) (h0 : ∀ i, tA ≤ i → finiteTypeEqSpec.finiteTypeEqSpec i = 0)
     {r m c M j₀ vr a top : ℝ} {F : ℝ → ℝ} (hD : TopRLeMonotoneOnDepthData r finiteTypeEqSpec.n F finiteTypeEqSpec.rangeIndicator m c M j₀ vr a top)
     (hVrEqExp : vr = Real.exp (L * g.η)) (hMulLeAdd : j₀ = g.β * vr) (hH : r * a = g.β * Real.exp (tA * g.η))
@@ -223,7 +223,7 @@ theorem iocLeMvPolynomial {g : TendstoFinsetSumCondition} {L : ℕ} (finiteTypeE
       (finiteTypeEqSpec.cardBoundLeRfl iA).stepSub_3 μ = if i < iA then (finiteTypeEqSpec.cardBound_2 i : ℝ) else 0 := by
     intro i hi μ hμ
     rw [DepTauCardDepData.stepSubIdentity_2 _ hi hμ]
-    by_cases h' : i < iA <;> simp [TowerConstantsImpl.cardBoundLeRfl, h']
+    by_cases h' : i < iA <;> simp [AntitoneWindowProfile.cardBoundLeRfl, h']
   have hAlgebraMapEqAeval_2 : ∀ i < g.K, ∀ μ ∈ g.tendstoGtElimDistinct i,
       (g.leRfl iA tA).stepSub_3 μ = if iA ≤ i ∧ i < tA then (1 : ℝ) else 0 := by
     intro i hi μ hμ
@@ -291,27 +291,27 @@ theorem iocLeMvPolynomial {g : TendstoFinsetSumCondition} {L : ℕ} (finiteTypeE
     apply mul_le_mul_of_nonneg_left _ hμ0.le
     by_cases hμβ : μ ≤ g.β
     · have hTμ : finiteTypeEqSpec.rangeIndicator μ = finiteTypeEqSpec.n := by
-        unfold TowerConstantsImpl.rangeIndicator
+        unfold AntitoneWindowProfile.rangeIndicator
         rw [if_pos hμβ]
         rfl
       have hTvImpl : finiteTypeEqSpec.rangeIndicator (vr * μ) = finiteTypeEqSpec.n := by
         by_cases hvImpl : vr * μ ≤ g.β
-        · unfold TowerConstantsImpl.rangeIndicator; rw [if_pos hvImpl]; rfl
+        · unfold AntitoneWindowProfile.rangeIndicator; rw [if_pos hvImpl]; rfl
         · have hv' : vr * μ ≤ g.β * Real.exp (L * g.η) := by
             rw [hVrEqExp]
             nlinarith [Real.exp_pos (L * g.η)]
           obtain ⟨j, -, hjL, hj⟩ := existsIco g (a := 0) (b := L) (by simpa using not_le.mp hvImpl) hv'
-          rw [TowerConstantsImpl.unfoldTowerConstantsEq finiteTypeEqSpec hj, finiteTypeEqSpec.flat j hjL]
+          rw [AntitoneWindowProfile.unfoldTowerConstantsEq finiteTypeEqSpec hj, finiteTypeEqSpec.flat j hjL]
           rfl
       rw [hTμ, hTvImpl, sub_self]
       exact rEqZero μ
     · obtain ⟨i, -, hi, hValuePos_29⟩ := existsIco g (a := 0) (b := tA) (by simpa using not_le.mp hμβ)
         (hArtinLSeriesNotMem.trans_eq hH)
       have hILeK : i < g.K := by omega
-      rw [TowerConstantsImpl.unfoldTowerConstantsEq finiteTypeEqSpec hValuePos_29, hVrEqExp, TowerConstantsImpl.unfoldTowerConstantsEq finiteTypeEqSpec (expMemAdd L hValuePos_29), hFLNePolynomial i hILeK μ hValuePos_29,
+      rw [AntitoneWindowProfile.unfoldTowerConstantsEq finiteTypeEqSpec hValuePos_29, hVrEqExp, AntitoneWindowProfile.unfoldTowerConstantsEq finiteTypeEqSpec (expMemAdd L hValuePos_29), hFLNePolynomial i hILeK μ hValuePos_29,
         hAlgebraMapEqAeval_2 i hILeK μ hValuePos_29]
       by_cases hILtIA : i < iA
-      · rw [if_pos hILtIA, if_neg (by omega), add_zero]; unfold TowerConstantsImpl.cardBound_2
+      · rw [if_pos hILtIA, if_neg (by omega), add_zero]; unfold AntitoneWindowProfile.cardBound_2
         rw [Nat.cast_sub (finiteTypeEqSpec.anti (Nat.le_add_right i L))]
       · rw [if_neg hILtIA, if_pos ⟨not_lt.mp hILtIA, hi⟩, h1 i (not_lt.mp hILtIA) hi, h0 (i + L) (by omega)]
         norm_num

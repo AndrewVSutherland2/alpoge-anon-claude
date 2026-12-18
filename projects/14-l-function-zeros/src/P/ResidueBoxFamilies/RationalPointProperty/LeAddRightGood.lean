@@ -56,7 +56,7 @@ theorem leAddRightGood (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
   have hx0 : 0 ≤ x := by linarith
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hε0 : 0 < ε := hS.ε_pos
-  have hh1Impl : (1 : ℝ) ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) hS.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) hS.scales.hPowLeH
   have hMulEqOneLeMulOfOneLeOfOneLe : (1 : ℝ) ≤ h * sc.T := one_le_mul_of_one_le_of_one_le hh1Impl coefficientNormInProof
   have hS₁ : InjectiveMulVecCondition ce C₁ c₁ B x sc h η ε Θ n κ kl hMap subringInProof_13 R := hS.mono hx0 le_rfl (le_max_left _ _)
   have hCardIdentity_4 : InjectiveMulVecCondition ce C₁ c₀ B x sc h η ε Θ n κ kl hMap subringInProof_13 R := hS.mono hx0 le_rfl (le_max_right _ _)
@@ -72,7 +72,7 @@ theorem leAddRightGood (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
       Real.exp (3 * sc.n * Real.log sc.Y) :=
     le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hMulEqOneLeMulOfOneLeOfOneLe (le_max_left _ _)) (by positivity)) hY
   obtain ⟨I⟩ := hO B x w sc h η ε Θ U β n κ kl hMap subringInProof_13 R W q q₁ hS₁ hx0 hβ hβ' existsCongr hR realInProof_85 hq hPolynomialMonicIntegral hLeTransIdentity_40 hY' hU₁ hU₂
-  exact hM x w sc h η ε Θ U β n κ subringInProof_13 N q q₁ hx₁ hCardIdentity_4.isDedekindDomainNeIsIntegral hε hS.hPowIdentity hn₁ hn₂ hn₃ hn₄ hXBound hCardIdentity_4.hPowBound_11 hLogBound hU₁ hU₂
+  exact hM x w sc h η ε Θ U β n κ subringInProof_13 N q q₁ hx₁ hCardIdentity_4.scales hε hS.hPowIdentity hn₁ hn₂ hn₃ hn₄ hXBound hCardIdentity_4.hPowBound_11 hLogBound hU₁ hU₂
     hN₁ hK₁ hK₂ I
 
 end ArtinLSeries.Base

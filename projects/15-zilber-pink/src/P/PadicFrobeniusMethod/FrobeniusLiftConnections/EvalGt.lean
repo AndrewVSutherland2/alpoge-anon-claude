@@ -11,7 +11,7 @@ open PureShimura PureShimura.PadicFrobenius PureShimura.PowerSeriesExpansions Pu
 open Module (finrank)
 
 open NumberField Height IntermediateField in
-theorem constantZeroNumberField_2 (r : ℕ) : valuationLePow (fun h : SpecialClosureComplexity.IntermediateFieldFiniteDimensional_8 => h r) (r + 2) := fun k x B f constantZeroImpl h => by
+theorem constantZeroNumberField_2 (r : ℕ) : valuationLePow (fun h : SpecialClosureComplexity.IntermediateFieldFiniteDimensional_8 => h r) (r + 2) := fun k x B f argumentInProof_141 h => by
   have : NumberField k := { to_finiteDimensional := f }
   have a : ∀ i, mulHeight₁ (⟨x i, (h i).1⟩ : k) ≤ Real.exp (finrank ℚ k * B) := fun i => by
     obtain ⟨d, d0, c⟩ := (h i).2
@@ -24,7 +24,7 @@ theorem constantZeroNumberField_2 (r : ℕ) : valuationLePow (fun h : SpecialClo
   have b : ∀ t : ℕ, t ≤ 2 ^ r → t * (finrank ℚ k * B) ≤ (finrank ℚ k + B + 2) ^ (r + 2) := fun t c => by
     rw [pow_add]
     exact mul_le_mul ((show (t : ℝ) ≤ 2 ^ r by exact_mod_cast c).trans (pow_le_pow_left₀ zero_le_two (by linarith) r))
-      (by nlinarith [mul_nonneg D0Impl constantZeroImpl]) (by positivity) (by positivity)
+      (by nlinarith [mul_nonneg D0Impl argumentInProof_141]) (by positivity) (by positivity)
   refine ⟨∏ i, s i, prod_pos fun i _ => Nat.pos_of_ne_zero (s0 i), ?_, fun i => ⟨?_, fun σ => ?_⟩⟩
   · rw [Nat.cast_prod, Real.log_prod fun i _ => Nat.cast_ne_zero.2 (s0 i)]
     refine (sum_le_card_nsmul _ _ _ fun i _ => (Real.log_le_iff_le_exp (Nat.cast_pos.2 (Nat.pos_of_ne_zero (s0 i)))).2
@@ -72,7 +72,7 @@ theorem powGt_59 (d J : ℕ) : valuationLePow (fun h : MatrixConditionSubringCon
   exact fun ν l => u (Nat.mul_le_mul_left _ (Nat.succ_le_succ (c ν l))) (all ν l)
 
 section
-variable {σ : Type} [Fintype σ] {R n a : ℕ} {P Q : MvPolynomial σ ℚ} (b : ContainsSpecialLinearImpl R) (c : Fintype.card σ ≤ R)
+variable {σ : Type} [Fintype σ] {R n a : ℕ} {P Q : MvPolynomial σ ℚ} (b : IsLarge R) (c : Fintype.card σ ≤ R)
 include b
 omit [Fintype σ] in
 theorem linearMapAddApply (h : matrixInProof_9 (finrankEqSubmodule^[a] R) P) (k : matrixInProof_9 (finrankEqSubmodule^[a] R) Q) : matrixInProof_9 (finrankEqSubmodule^[4 + a] R) (P + Q) := by
@@ -110,7 +110,7 @@ theorem matrixGtMvPolynomial_4 {l r : ℕ} (H : SubgroupZModCondition.SingleSubm
 end
 
 open MvPolynomial in
-theorem isRegularIff (sl : NumberFieldCardCondition_11) (ι n : Type) [Fintype ι] [Fintype n] {R : ℕ} (b : ContainsSpecialLinearImpl R) (c : Fintype.card ((ι × n × n) ⊕ n) ≤ R)
+theorem isRegularIff (sl : NumberFieldCardCondition_11) (ι n : Type) [Fintype ι] [Fintype n] {R : ℕ} (b : IsLarge R) (c : Fintype.card ((ι × n × n) ⊕ n) ≤ R)
     (k : IntermediateField ℚ ℂ) (E : ℝ) (L : ι → Matrix n n ℂ) [FiniteDimensional ℚ k] (e : 2 ≤ E) (h : ∀ l i j, addSubgroupInProof_12 E.exp (L l i j))
     (g : ∀ σ : ℂ ≃+* ℂ, (∀ a ∈ k, σ a = a) → ∀ z, (∀ l, L l *ᵥ z = 0) → ∀ l, L l *ᵥ (σ ∘ z) = 0) :
     ∃ M : Matrix n n ℂ, (∀ i j, M i j ∈ k ∧ addSubgroupInProof_12 (E ^ A 3 (A 1 R)).exp (M i j)) ∧ (∀ l, L l * M = 0) ∧ ∀ z, (∀ l, L l *ᵥ z = 0) → M *ᵥ z = z := by
@@ -149,7 +149,7 @@ theorem isRegularIff (sl : NumberFieldCardCondition_11) (ι n : Type) [Fintype �
       u _ _ (fun l => by rw [mulVec_mulVec, m, zero_mulVec]) a fun i m => by simp [mulVec, dotProduct, v3 _ i m]⟩
   simp [v3 j i m, apply_ite σ]
 
-theorem evalGtBound (sl : NumberFieldCardCondition_11) (s : submoduleInProof_7) {R₀ : ℕ} (b₀ : ContainsSpecialLinearImpl R₀) (smImpl : MatrixDerivationCondition s.H.L R₀) : ∃ c ≤ A 15 R₀, ∃ r ≤ A 9 R₀, evalGt_3 (fun h : NumberFieldValuationSubringCondition => h s) c r := by
+theorem evalGtBound (sl : NumberFieldCardCondition_11) (s : submoduleInProof_7) {R₀ : ℕ} (b₀ : IsLarge R₀) (smImpl : MatrixDerivationCondition s.H.L R₀) : ∃ c ≤ A 15 R₀, ∃ r ≤ A 9 R₀, evalGt_3 (fun h : NumberFieldValuationSubringCondition => h s) c r := by
   classical
   obtain ⟨c₀, c0, -, submoduleInProof_59⟩ := (subalgebraInProof_2.localResolutionDataNeZero ⟨(ack_mono_right 6).iterate 9, fun _ => le_rfl⟩).subgroupInProof_55 _ _ s.H s.hH.1 R₀ b₀ smImpl
   obtain ⟨c₁, -, pderivGt⟩ := PureShimura.ChevalleyGroups.genSubmodule _ _ s.H s.hH.1
@@ -167,7 +167,7 @@ theorem evalGtBound (sl : NumberFieldCardCondition_11) (s : submoduleInProof_7) 
   change c₀ ≤ A 9 R₀ at c0
   generalize A 9 R₀ = S at *
   have t1 : 4 * (S * S) ≤ A 1 S ∧ 99 * S ≤ S * S ∧ s.s.N * s.s.N ≤ S * S ∧ 99 ≤ S := by
-    unfold ContainsSpecialLinearImpl at reindexFromBlocks
+    unfold IsLarge at reindexFromBlocks
     exact ⟨le_trans (Nat.mul_le_mul_right _ (by nlinarith)) tb, Nat.mul_le_mul_right _ (by omega), Nat.mul_le_mul hDepthEqBy hDepthEqBy, by omega⟩
   clear tb
   generalize A 1 S = T' at *

@@ -5,7 +5,7 @@ import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LangCondition_3
+namespace Arithmetic.CompleteVarieties.PlaceLogJacobianBound
 open AbcStatement NumberField Height Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl Arithmetic.V.SchemeSetting
 open MvPolynomial
 
@@ -89,4 +89,4 @@ theorem algOfSizeMatrixDet {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : S
   rw [Function.iterate_succ_apply']
   exact (hL.1 E (G^[3] g) _ _ (algOfSize_4 h3 hb) hjacImpl).2.1
 
-end Arithmetic.CompleteVarieties.LangCondition_3
+end Arithmetic.CompleteVarieties.PlaceLogJacobianBound

@@ -2,7 +2,7 @@ import P.DiophantineApplications.WronskianRatioBounds.BinaryPolynomial2
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 section
 theorem mulStrictBound_3 {a b c : Γ} (h : a < b) (hc : c ≠ 0) : a * c < b * c := by
@@ -151,7 +151,7 @@ end
 end Arithmetic.TwoAdicEighthPowers
 
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}

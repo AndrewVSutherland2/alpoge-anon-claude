@@ -37,7 +37,7 @@ theorem ofRealHomInProof_2 (h : mvPowerSeries_3 D R) {k : Type} [Field k] (f : k
   P.memLiftsLiftsIffCoeffLifts f (submoduleCardGt_2 h (c.map f).id (fun x => ((c.map f).r x).trans ((c.map f).l x).symm) i j)
 theorem ofRealHomInProof_3 (epsilonMulVecMulVec : GaloisActionOnPoints.OfRealCondition) : SubringAevalIffCondition_2 (A 20) := fun _ R _ h e i j => impOfNatLe (ofRealHomInProof_2 h Complex.ofRealHom (GaloisActionOnPoints.EventuallyMemNhdsWithinIffEqOrNeTheory.ofRealIdentity_6 epsilonMulVecMulVec e) i j) (monotoneIterateOfIdLeLtAckRightLe_2 (by omega) R)
 
-theorem rel {ι τ : Type} [Fintype ι] (b : ContainsSpecialLinearImpl R) (l : Fintype.card (Option ι) ≤ R) (w : Option ι → τ → ℚ) (hw : ∀ o t, IsAlgebraicSubringCondition R (w o t))
+theorem rel {ι τ : Type} [Fintype ι] (b : IsLarge R) (l : Fintype.card (Option ι) ≤ R) (w : Option ι → τ → ℚ) (hw : ∀ o t, IsAlgebraicSubringCondition R (w o t))
     {c : ι → ℚ} (e : ∀ t, ∑ j, c j * w (some j) t = w none t) :
     ∃ c : ι → ℚ, (∀ t, ∑ j, c j * w (some j) t = w none t) ∧ ∀ j, ∃ z : ℤ, ((A 1 R).factorial : ℚ) * c j = z := by
   have u : ∀ x : Option ι → ℚ, (∀ l ∈ Set.range fun t o => (w o t : ℂ), l ⬝ᵥ (fun i => (x i : ℂ)) = 0) ↔
@@ -121,13 +121,13 @@ theorem casesZero_3 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : Exi
   have totalDegreeEqElim : ∀ (S : Type) [CommRing S], (isKillingDistinct D.L S).det = ((isKillingDistinct D.L ℤ).det : ℤ) := fun S _ => (Int.cast_det (isKillingDistinct D.L ℤ)).symm
   have powBoundInProof_3 := ((ForAllDataInProof.denIsIntegral _ _ toNNRealSubmodule).2.2.2.2.2.2 ((isKillingDistinct D.L ℤ).det : ℤ) ((totalDegreeEqElim ℂ).trans (Rat.cast_intCast _).symm)).2
   rw [Rat.num_intCast] at powBoundInProof_3
-  have b4Impl : ContainsSpecialLinearImpl (A 4 R) := (sAImpl h.1).factorialBoundIdentity 4
+  have b4Impl : IsLarge (A 4 R) := (sAImpl h.1).factorialBoundIdentity 4
   have addLePow : ∀ i a b, IsAlgebraicSubringCondition (A 5 R) (ad D.L ℚ (π *ᵥ Pi.single i 1) a b) := fun i a b => by
     have : submoduleInProof_25 (cardGt b4Impl) D.L 0 := ⟨(ofNatLeSubsemiringDep h (rBound_3 4 R)).2.1⟩
     have : CsImpl ℚ (cardGt b4Impl) π 0 := .sNeMass (ofRealHomInProof_2 h (Rat.castHom ℂ) p.ce)
     exact impOfNatLe (K.integralBound (K := ℚ) (cardGt b4Impl) 99 (b := ad D.L ℚ (π *ᵥ Pi.single i 1)) (by decide) (a, b, ())) ((cardGtMvPolynomial b4Impl 99).trans_eq (addIdentity_20 1 4 R))
   have mulLePow_4 : ∀ j a b, IsAlgebraicSubringCondition (A 5 R) (g j a b) := fun j a b => by
-    have b1Impl : ContainsSpecialLinearImpl (A 1 R) := (sAImpl h.1).factorialBoundIdentity 1
+    have b1Impl : IsLarge (A 1 R) := (sAImpl h.1).factorialBoundIdentity 1
     have : ∀ x y, mulIdentity (cardGt b1Impl) ((γ j).1 x y).natAbs 0 := fun x y => .mulIdentityNatAbs (((gcdInProof_2 j).2 x y).trans (Int.ofNat_le.2 n2Impl))
     have : mulIdentity (cardGt b1Impl) D.n 0 := ⟨h.2.1.1.trans (rBound_3 1 R)⟩
     rw [← gcdInProof_3]
@@ -147,7 +147,7 @@ theorem casesZero_3 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : Exi
     Nat.mul_pos (Nat.factorial_pos _) (mul_self_pos.2 (Int.natAbs_ne_zero.2 (Int.cast_ne_zero.1 (totalDegreeEqElim ℚ ▸ d0))))
   refine ⟨_, inlInr_2, ?_, MapTraceIntCastEqIntCastIffDvdSubTheory.ValMulIsPreconnectedConnectedTheory.powerSeriesMulPos epImpl epsilonMulVecMulVec el fx mapDomainEqDegree dimInProof_2 lieClosure t s p coeffIffRange (g := fun _ => g) (γ := fun _ => γ) c1 (fun _ j => (gcdInProof_2 j).1)
     (fun _ => gcdInProof_3) inlInr_2 (C := fun i j => (z i j * (isKillingDistinct D.L ℤ).det) • (isKillingDistinct D.L ℤ).adjugate) fun i j => ?_⟩
-  · have phiInProof : ContainsSpecialLinearImpl (A 6 R) := (sAImpl h.1).factorialBoundIdentity 6
+  · have phiInProof : IsLarge (A 6 R) := (sAImpl h.1).factorialBoundIdentity 6
     have : mulIdentity (cardGt phiInProof) (isKillingDistinct D.L ℤ).det.natAbs 0 := .mulIdentityNatAbs (powBoundInProof_3.trans (Int.ofNat_le.2 (monotoneIterateOfIdLeLtAckRightLe_2 (j := 1) (k := 6) (by omega) R)))
     exact (containsSpecialLinearIntermediate phiInProof _).trans_eq (addIdentity_20 1 6 R)
   · rw [map_zsmul, RingHom.map_adjugate, show (Int.castRingHom ℚ).mapMatrix (isKillingDistinct D.L ℤ) = isKillingDistinct D.L ℚ from rfl, inv_def, Ring.inverse_eq_inv',

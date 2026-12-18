@@ -64,7 +64,7 @@ theorem valuationCondition_30 {W : Wf AlgebraicClosureCarrier} {S σ σ' : Type}
   intro p h _ C c
   exact h C (genMapSumEq (u := submoduleInProof_2 (W S p) ∘ w) ε c)
 
-theorem injectiveIdentityFinrankIdentity (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (lim : UniformBounds.SubringCharZeroCondition_2) (hres : UniformBounds.MvPolynomialExpCondition) : ValuationSubringSurjectiveCondition_3 := by
+theorem injectiveIdentityFinrankIdentity (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (lim : UniformBounds.SubringCharZeroCondition_2) (hres : UniformBounds.MvPolynomialExpCondition) : ValuationSubringSurjectiveCondition_3 := by
   intro L S σ σ' _ _ _ _ _ _ _ _ O φ i ε u E w Δ injectiveIdentity lo cs f natDegreeBound un hw f' v P A n r g η z n0 finrankIdentity_2 γ hγ hg hη
   obtain ⟨W, red⟩ := UniformBoundedness.RelativeReductionModP.isIntegralIdeal (k := AlgebraicClosureCarrier)
   have := coeffIffRange f.fg
@@ -92,6 +92,6 @@ theorem injectiveIdentityFinrankIdentity (uniformBounds : UniformBounds.UpdateSu
     (subset_span ⟨⟨_, hη.1⟩, ⟨η, mem_span_singleton_self η, rfl⟩, hη.2⟩))
   exact ⟨m, e, fun U logDetGt a β hValuePos_27 x y => l U logDetGt a β hValuePos_27 (.inr ⟨aevalEqSpan x logDetGt.2, aevalEqSpan y logDetGt.2⟩) m q⟩
 
-theorem maxLeRange (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (rel : UniformBounds.MvPolynomialCardCondition) (log : UniformBounds.EncArrCondition) (lim : UniformBounds.SubringCharZeroCondition_2) (hres : UniformBounds.MvPolynomialExpCondition) : UniformBounds.RangeAlgebraMapCondition :=
+theorem maxLeRange (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (rel : UniformBounds.MvPolynomialCardCondition) (log : UniformBounds.EncArrCondition) (lim : UniformBounds.SubringCharZeroCondition_2) (hres : UniformBounds.MvPolynomialExpCondition) : UniformBounds.RangeAlgebraMapCondition :=
   uniformBounds_111 vEqZero uniformBounds_2 rel log (injectiveIdentityFinrankIdentity uniformBounds uniformBounds_2 lim hres)
 end UniformBounds.MonLinTheory

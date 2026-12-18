@@ -1,4 +1,4 @@
-import P.ShafarevichVarieties.HormanderL2Estimates.QualitativeNaturalAbc8
+import P.ShafarevichVarieties.HormanderL2Estimates.HyperbolicityAndL2Inputs
 import P.ShafarevichVarieties.HormanderL2Estimates.CircleMapCircleAverage
 set_option autoImplicit false
 
@@ -6,7 +6,7 @@ open Metric Filter Topology Arithmetic.Hyperbolic
 
 namespace ProjectiveVarieties
 
-theorem qualitativeNaturalAbc_16 : QualitativeNaturalAbc → CompletionCondition → SpaceContDiffAtCondition_3 → MvPolynomialEvalCondition_21 := fun z _ T p => by
+theorem qualitativeNaturalAbc_16 : HyperbolicityAndL2Inputs → CompletionCondition → SpaceContDiffAtCondition_3 → MvPolynomialEvalCondition_21 := fun z _ T p => by
   refine ⟨_, fun v w₀ r K B Δ tendstoGtAtTop hK hAevalGt hvImpl => LintegralMapOfRealLeEnormTheory.sMemEval tendstoGtAtTop hK hAevalGt hvImpl fun G EvalEvalCondition hG u hu => ?_⟩
   have c : ∀ y ∈ ball w₀ r, ContinuousAt (fun y => Real.log (G y)) y := fun y hy => (hG y hy).1.log (EvalEvalCondition y).ne'
   have wt : ExpCondition (ball w₀ r) fun y => Real.log (G y) :=

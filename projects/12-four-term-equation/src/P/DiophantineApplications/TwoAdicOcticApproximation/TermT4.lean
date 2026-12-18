@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicOcticApproximation.NonnegativeLtOne
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 theorem powIdentity_895 {B : Type} [CommRing B] (m e f v s t : B) (h : 2 = m ^ 4 * (e * f) ^ 8) : ∃ w,
     (v * (1 + t) + e * s) ^ 8 + (e * f) ^ 8 * (v * (1 + t) + e * s) ^ 4 =
@@ -54,27 +54,27 @@ theorem submoduleCompletion.powEqOne_70 {κ : Type} [Field κ] {G : submoduleCom
 
 variable {K : Type} {F : Type} [NormedField K] [IsAlgClosed K] [Field F] [Algebra K F] {t : F} [ValuationTacticClass K t]
 local notation "T" => sumIffAeval K t
-theorem matrixInProof_2.ackMembership {C : RealDepData K t} {μ φ a δ n : subringInProof_32 K t} (N : matrixInProof_2 C μ φ a δ) (hφ : pairedWronskianRatio φ < 1) (ha : ¬ pairedWronskianRatio a < 1) (hn : addSubgroupLam n)
-    (hσ : pairedWronskianRatio (μ * a - n * (1 + T)) < 1) (h : n = 0 ∧ pairedWronskianRatio μ < 1 ∨ pairedWronskianRatio n = 1 ∧ pairedWronskianRatio (1 + n) = 1) : pairedWronskianRatio μ < 1 ∧ ∃ v c g s, addSubgroupLam v ∧
-      addSubgroupLam c ∧ addSubgroupLam g ∧ pairedWronskianRatio v = 1 ∧ a = (v - φ * (c + g)) * T + (v - φ * g) + φ * s ∧ pairedWronskianRatio (s ^ 2 - v * T) < 1 := by
+theorem matrixInProof_2.ackMembership {C : RealDepData K t} {μ φ a δ n : subringInProof_32 K t} (N : matrixInProof_2 C μ φ a δ) (hφ : subringNorm φ < 1) (ha : ¬ subringNorm a < 1) (hn : addSubgroupLam n)
+    (hσ : subringNorm (μ * a - n * (1 + T)) < 1) (h : n = 0 ∧ subringNorm μ < 1 ∨ subringNorm n = 1 ∧ subringNorm (1 + n) = 1) : subringNorm μ < 1 ∧ ∃ v c g s, addSubgroupLam v ∧
+      addSubgroupLam c ∧ addSubgroupLam g ∧ subringNorm v = 1 ∧ a = (v - φ * (c + g)) * T + (v - φ * g) + φ * s ∧ subringNorm (s ^ 2 - v * T) < 1 := by
   have ga := N.ga
   have gp := C.gp
   have twoInProof := N.twoInProof
   obtain ⟨v, comapIffValuation, -, ho⟩ := C.nonnegativeLtOne_2 (f := 1 + T) (by gg) (fun R v => by
     rw [map_add, map_one]; exact submoduleCompletion.inrNeZero_2 (R.submoduleMembership_4 v)) ga
   obtain ⟨e, f, s, ce, cf, valuationLtIsAlgebraic, singleIdentity, rfl, hf⟩ : ∃ e f s, addSubgroupLam e ∧ addSubgroupLam f ∧ subgroupEquiv 1 s ∧ a - v * (1 + T) = e * s ∧ φ = e * f ∧
-      (f = 1 ∨ pairedWronskianRatio f < 1 ∧ ¬ pairedWronskianRatio s < 1) := by
-    rcases le_or_gt (pairedWronskianRatio (a - v * (1 + T))) (pairedWronskianRatio φ) with b | b
+      (f = 1 ∨ subringNorm f < 1 ∧ ¬ subringNorm s < 1) := by
+    rcases le_or_gt (subringNorm (a - v * (1 + T))) (subringNorm φ) with b | b
     · obtain ⟨s, mvPolynomialSubring, -, valuationLtIsAlgebraic⟩ := N.twoInProof_2.mulIdentity_10 b
       exact ⟨φ, 1, s, N.twoInProof_2, addSubgroupLam.ackMembership, valuationLtIsAlgebraic 1 (by gg), mvPolynomialSubring, (mul_one _).symm, Or.inl rfl⟩
     · obtain ⟨e, ce, he⟩ := nonnegativeIdentity_4 (a - v * (1 + T))
       obtain ⟨s, mvPolynomialSubring, -, valuationLtIsAlgebraic⟩ := ce.mulIdentity_10 he.ge
       obtain ⟨f, efImpl, cf, -⟩ := ce.mulIdentity_10 (b.le.trans he.ge)
-      exact ⟨e, f, s, ce, cf N.twoInProof_2, valuationLtIsAlgebraic 1 (by gg), mvPolynomialSubring, efImpl, Or.inr ⟨ce.nonnegativeLtOne (((congrArg pairedWronskianRatio efImpl.symm).trans_lt b).trans_eq he.symm),
-        fun z => (ce.valuationStrictBound_2 (nonnegativeNeZero (((isOfFinOrderLeSpan _).trans_lt b).trans_eq he.symm)) z).ne ((congrArg pairedWronskianRatio mvPolynomialSubring.symm).trans he.symm)⟩⟩
+      exact ⟨e, f, s, ce, cf N.twoInProof_2, valuationLtIsAlgebraic 1 (by gg), mvPolynomialSubring, efImpl, Or.inr ⟨ce.nonnegativeLtOne (((congrArg subringNorm efImpl.symm).trans_lt b).trans_eq he.symm),
+        fun z => (ce.valuationStrictBound_2 (nonnegativeNeZero (((isOfFinOrderLeSpan _).trans_lt b).trans_eq he.symm)) z).ne ((congrArg subringNorm mvPolynomialSubring.symm).trans he.symm)⟩⟩
   have e0 : e ≠ 0 := left_ne_zero_of_mul N.toOverBaseChange
-  have smImpl : ∀ (k : ℕ) (x w : subringInProof_32 K t), x = e ^ k * (e * f * w) → pairedWronskianRatio x < pairedWronskianRatio (e ^ k) := fun k x w hx =>
-    (congrArg pairedWronskianRatio hx).trans_lt ((ce.pow k).valuationStrictBound_2 (pow_ne_zero k e0) ((nonnegativeBound _ _).trans_lt hφ))
+  have smImpl : ∀ (k : ℕ) (x w : subringInProof_32 K t), x = e ^ k * (e * f * w) → subringNorm x < subringNorm (e ^ k) := fun k x w hx =>
+    (congrArg subringNorm hx).trans_lt ((ce.pow k).valuationStrictBound_2 (pow_ne_zero k e0) ((nonnegativeBound _ _).trans_lt hφ))
   obtain ⟨c, cc, rfl⟩ := comapIffValuation.pNeNatDegree two_pos
   obtain rfl : a = c ^ 2 * (1 + T) + e * s := by linear_combination singleIdentity
   obtain ⟨w, hw⟩ := powIdentity_895 μ e f (c ^ 2) s T N.two
@@ -97,7 +97,7 @@ theorem matrixInProof_2.ackMembership {C : RealDepData K t} {μ φ a δ n : subr
     have := R.z hσ v
     simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at this
     exact sub_eq_zero.1 this
-  have maxWronskianRatio : ∀ v, R.ρ v C.p = (R.T v + R.ρ v n * (1 + R.T v)) * (1 + R.ρ v n * (1 + R.T v)) := fun v => by
+  have epImpl : ∀ v, R.ρ v C.p = (R.T v + R.ρ v n * (1 + R.T v)) * (1 + R.ρ v n * (1 + R.T v)) := fun v => by
     have := R.z C.speed v
     rw [N.hx, N.hz] at this
     simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at this
@@ -111,9 +111,9 @@ theorem matrixInProof_2.ackMembership {C : RealDepData K t} {μ φ a δ n : subr
       exact sub_eq_zero.1 (pow_eq_zero_iff four_ne_zero |>.1 this)) (by
       have := e1 v
       simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at this
-      rwa [mvPolynomialSubring v, maxWronskianRatio v] at this) (by
+      rwa [mvPolynomialSubring v, epImpl v] at this) (by
       have := e2 R v
-      rw [map_mul, map_add, map_mul, map_pow, map_pow, maxWronskianRatio v] at this
+      rw [map_mul, map_add, map_mul, map_pow, map_pow, epImpl v] at this
       exact this)
   have key : ∀ j, addSubgroupLam j → (∀ v, k v = R.ρ v j) → ∃ g, addSubgroupLam g ∧ ∀ v, k' v = R.ρ v g ^ 4 := fun j cjImpl hj => by
     have hs' : R.ValuationCondition 1 fun v => R.ρ v s := hs
@@ -132,7 +132,7 @@ theorem matrixInProof_2.ackMembership {C : RealDepData K t} {μ φ a δ n : subr
     exact ⟨g', cg', fun v => by rw [hg v, map_pow]⟩
   rcases hf with rfl | ⟨hf, hs1⟩
   · simp only [mul_one, map_one, one_mul, one_pow] at *
-    have notBallCountable : pairedWronskianRatio (c ^ 2) = 1 := le_antisymm (succGt _) (le_of_not_gt fun b =>
+    have notBallCountable : subringNorm (c ^ 2) = 1 := le_antisymm (succGt _) (le_of_not_gt fun b =>
       ha (nonnegativeLtR ((nonnegativeBound _ _).trans_lt b) ((nonnegativeBound _ _).trans_lt hφ)))
     rcases h with ⟨rfl, hμ⟩ | ⟨h1, h2⟩
     · have algebraMapIdentity_6 : ∀ v, k v = R.ρ v (c ^ 4) := fun v => (R.G v).xEqY_15 (by

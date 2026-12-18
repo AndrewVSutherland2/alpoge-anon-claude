@@ -159,7 +159,7 @@ theorem addSubgroupMembership_16 (r a : ℕ) : ∃ s : Finset (subgroupInProof_7
 theorem lamInProof_50 {P : FlipCondition D.n ℚ → Prop} : lamInProof_5 (l := l) {α ∈ subfieldCanonicalHeights D M ε | P α} ↔ ∃ r, ∀ g : subgroupInProof_70 o, P g.1.1 → g ∈ addSubgroupInProof o r :=
   exists_congr fun _ => ⟨fun h g p => coefficientNormIffAddSubgroup.2 (h _ ⟨g.2, p⟩), fun h _ m => by
     obtain ⟨g, rfl⟩ := mk o m.1; exact coefficientNormIffAddSubgroup.1 (h g m.2)⟩
-theorem generalPosition_6 (g : subgroupInProof_70 o) (h : GeneralPositionImpl D M ε y) : GeneralPositionImpl D M ε (g • y) := by
+theorem generalPosition_6 (g : subgroupInProof_70 o) (h : BoundedStabilizers D M ε y) : BoundedStabilizers D M ε (g • y) := by
   obtain ⟨s, e⟩ := addSubgroupGt g
   have k : ∀ {P P' : FlipCondition D.n ℚ → Prop}, lamInProof_5 (l := l) {α ∈ subfieldCanonicalHeights D M ε | P α} → (∀ u : subgroupInProof_70 o, P' u.1.1 → P (g⁻¹ * u * g).1.1) →
       lamInProof_5 (l := l) {α ∈ subfieldCanonicalHeights D M ε | P' α} := fun b c => let ⟨r, b⟩ := (lamInProof_50 (o := o)).1 b

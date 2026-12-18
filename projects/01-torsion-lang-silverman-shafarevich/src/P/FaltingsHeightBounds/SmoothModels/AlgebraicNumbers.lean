@@ -1,4 +1,4 @@
-import P.FaltingsHeightBounds.SmoothModels.ArithmeticAbelianHeightsCondition
+import P.FaltingsHeightBounds.SmoothModels.IsUnitHasHomogeneousCoordsCondition
 import P.EffectiveAbelianVarieties.ComplexUniformization.OutEqCondition
 import P.EffectiveAbelianVarieties.AnalyticCones.FinInf
 

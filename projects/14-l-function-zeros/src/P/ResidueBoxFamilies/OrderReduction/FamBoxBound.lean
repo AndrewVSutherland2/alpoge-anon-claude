@@ -61,7 +61,7 @@ theorem famBoxBound {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl rInProof_
       radius ((aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun v => e.famBox_2 (ν v) y).Y fun o => e.ex a wi (X o)) +
         Real.sqrt (2 * Fintype.card Pl) * ϖ := by
   have h1 := submoduleMatrixFixLe (w := w) 1 e.boxInProof_4 e.mvPowerSeries_5 (injectiveGt_15 e)
-    (distDistBound 1 (e.boxInProof_6 a wi) (comapSubmodule (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi)
+    (distDistBound 1 (e.boxInProof_6 a wi) (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi)
       (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun v => e.famBox_2 (ν v) y))) X hX
     (indepGt_25 e X hX)
   have hF : radius (entropyFiltration w.A.toGaussianGeometry fun o => e.boxInProof_6 a wi (X o)) ≤

@@ -16,7 +16,7 @@ namespace ArtinLSeries
 open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
-variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
+variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
 
 namespace QuantitativeNeZeroStartScData
 
@@ -43,7 +43,7 @@ def LocalResolutionData.SubringLocalResolutionDataCondition (E : LocalResolution
 
 namespace SubalgebraGamPrimitiveElementData
 
-variable (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl)
+variable (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152)
 
 def shiftLastCoord : ℝ := Real.log R.q₀
 
@@ -83,7 +83,7 @@ end SubalgebraGamPrimitiveElementData
 
 namespace SubalgebraGamPrimitiveElementData
 
-variable (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl)
+variable (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152)
 
 instance instNeZero_17 : NeZero R.q' := ⟨by
   unfold q'; exact mul_ne_zero (pow_ne_zero _ R.primeInProof_3.ne_zero) (pow_ne_zero _ R.primeInProof_2.ne_zero)⟩
@@ -114,7 +114,7 @@ end SubalgebraGamPrimitiveElementData
 
 namespace SubalgebraGamPrimitiveElementData
 
-variable (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl)
+variable (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152)
 
 def logLeFinrank : Finset R.supp := R.supp.attach.filter fun p => K₀ < (p.1.1.P : ℕ)
 

@@ -11,8 +11,8 @@ import P.BoxTileEstimates.SaturatedSystems.TransitionMap
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory
-open ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory
+open ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 def ArtinLSeriesFullCondition : Prop := ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
@@ -30,7 +30,7 @@ def ArtinLSeriesFullCondition : Prop := ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ c
       0 < τ' ∧ τ' ≤ sc.τ ∧ 10 * sc.Y ^ sc.n ≤ τ' * q₁ ∧ Real.log q₁ ≤ Z ∧
       (q₁ : ℝ) ≤ τ' * Q ∧ Real.log Q ≤ Z ∧
       ((((5 * r - k : ℕ) : ℝ≥0)) : ℝ) ≤ Z ∧ (Fintype.card (Unit × Fin (m + 1)) : ℝ) ≤ Z ∧
-      Le zMod_2 ξ (FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal ((5 * r - k : ℕ) : ℝ≥0)) y) δ ∧
+      Le zMod_2 ξ (FamImpl.famInProof_4 (FamImpl.pi fun _ : Unit × Fin (m + 1) => FamImpl.filterLocal ((5 * r - k : ℕ) : ℝ≥0)) y) δ ∧
       o ≤ sc.T ^ (-(1 / 400 : ℝ)) ∧ FamilyOperations.RationalPointInProof ξ (sc.G ^ 5) (sc.G ^ 31) o ∧ FamilyOperations.RationalPointInProof y (sc.G ^ 5) (sc.G ^ 31) o ∧
       ArithmeticSearchHeightsCondition sc τ' ξ (coreInProof sc.n ϖ m k g f) ε ∧
       ArithmeticSearchHeightsCondition sc τ' y (fun P E => if h : 7 ≤ (P : ℕ) then ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h) sc.n
@@ -60,7 +60,7 @@ theorem existsLogExp_9 (polynomialPadicAlgCl_2 : ArtinLSeriesFullCondition) : �
   have hmn' : m ≤ sc.n := by omega
   have eqvInProof_54 := fun P => eqvCore (w := w) sc.n ϖ m k g hf P
   have isAlgebraicInProof_148 := fun P => zModGtCone (w := w) sc.n m hmn' g i₀ ⌈C * Real.log Θ / g.η⌉₊ ⌈Real.log 2 / g.η⌉₊ P
-  have hD := ContainsSpecialLinearImpl.addGtSpan_2 (σ := Unit × Fin (m + 1)) (Q := fun _ => Q) (q := fun _ => q₁) hByIdentity he hΛ hZImpl hZT
+  have hD := Rescaling.addGtSpan_2 (σ := Unit × Fin (m + 1)) (Q := fun _ => Q) (q := fun _ => q₁) hByIdentity he hΛ hZImpl hZT
     hLogIdentity_198 hτ tendstoAtTop_25 cardInProof_127 (fun _ => hq1Impl) (fun _ => hSubalgebraIdentity_13) (fun _ => hQ) (fun _ => logInProof_156) _ hθ hle ho rationalPoint_11 hyR eqvInProof_54 isAlgebraicInProof_148 hξ hy
   have hToRealEqENNReal : 0 < Θ ^ (-(A : ℝ)) := Real.rpow_pos_of_pos (by linarith) _
   have hmn : m ≤ sc.n := by omega
@@ -79,4 +79,4 @@ theorem existsLogExp_9 (polynomialPadicAlgCl_2 : ArtinLSeriesFullCondition) : �
     simp only [coreInProof, coreInProof_21, dif_neg h7, dist_self]
     exact hToRealEqENNReal.le
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory

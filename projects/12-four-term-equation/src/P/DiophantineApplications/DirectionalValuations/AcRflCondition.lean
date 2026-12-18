@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 
@@ -360,8 +360,8 @@ theorem arithmeticIdentity_46 {K F : Type} [Field K] [Field F] [Algebra K F]
     show (-1 : F) ^ 7 = -1 by norm_num, neg_one_mul, mul_neg, Valuation.map_neg, mul_comm (u j)]
 
 theorem arithmeticIdentity_26 {F : Type} [Field F] (w : Valuation F Γ) (u : Fin 4 → F)
-    (σ : Equiv.Perm (Fin 4)) : Arithmetic.FourTermSeventhPowers.maxCoordinateValuation w (u ∘ σ) = Arithmetic.FourTermSeventhPowers.maxCoordinateValuation w u := by
-  unfold Arithmetic.FourTermSeventhPowers.maxCoordinateValuation
+    (σ : Equiv.Perm (Fin 4)) : Arithmetic.ValuationComplexes.maxCoordinateValuation w (u ∘ σ) = Arithmetic.ValuationComplexes.maxCoordinateValuation w u := by
+  unfold Arithmetic.ValuationComplexes.maxCoordinateValuation
   apply le_antisymm
   · exact Finset.sup_le fun i _ => Finset.le_sup (f := fun i => w (u i)) (Finset.mem_univ (σ i))
   · refine Finset.sup_le fun i _ => ?_
@@ -414,8 +414,8 @@ theorem cNeEquiv : ∀ a b c d : Fin 4, a ≠ b → a ≠ c → a ≠ d → b �
 theorem arithmeticIdentity_57 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (w : Valuation F Γ) (u : Fin 4 → F) (σ : Equiv.Perm (Fin 4))
     (i : Fin 3) : ∃ j : Fin 3,
-      Arithmetic.LevelSeven.pairedWronskianRatio D w (Arithmetic.FourTermSeventhPowers.toFunInvFun i (u ∘ σ)) =
-        Arithmetic.LevelSeven.pairedWronskianRatio D w (Arithmetic.FourTermSeventhPowers.toFunInvFun j u) := by
+      Arithmetic.LevelSeven.pairedWronskianRatio D w (Arithmetic.ValuationComplexes.toFunInvFun i (u ∘ σ)) =
+        Arithmetic.LevelSeven.pairedWronskianRatio D w (Arithmetic.ValuationComplexes.toFunInvFun j u) := by
   have hf : (σ : Fin 4 → Fin 4) = ![σ 0, σ 1, σ 2, σ 3] := by
     funext k
     fin_cases k <;> rfl
@@ -425,7 +425,7 @@ theorem arithmeticIdentity_57 {K F : Type} [Field K] [Field F] [Algebra K F]
     (hd 2 3 (by decide)) i
   refine ⟨j, ?_⟩
   rw [← hf] at hj
-  unfold Arithmetic.LevelSeven.pairedWronskianRatio Arithmetic.FourTermSeventhPowers.toFunInvFun
+  unfold Arithmetic.LevelSeven.pairedWronskianRatio Arithmetic.ValuationComplexes.toFunInvFun
   rw [arithmeticIdentity_48 D w (u ∘ σ) (Equiv.swap 1 i.succ) 0 1,
     arithmeticIdentity_48 D w (u ∘ σ) (Equiv.swap 1 i.succ) 2 3, arithmeticIdentity_48 D w u σ,
     arithmeticIdentity_48 D w u σ, arithmeticIdentity_48 D w u (Equiv.swap 1 j.succ) 0 1,
@@ -559,12 +559,12 @@ theorem maxIdentity_289 (E A B X Y m : Γ) (hX : X ≤ max Y m) (hY : Y ≤ max 
 
 theorem unfoldArithmeticEq_2 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (δ : F → F) (g h : F) : jjImpl D δ g h = -jjImpl D δ h g := by
-  unfold Arithmetic.LevelSeven.jjImpl Arithmetic.FourTermSeventhPowers.symbol
+  unfold Arithmetic.LevelSeven.jjImpl Arithmetic.ValuationComplexes.symbol
   ring
 
 theorem unfoldArithmeticEq_15 {F : Type} [Field F] (w : Valuation F Γ) (u : Fin 4 → F)
     (π : Equiv.Perm (Fin 4)) : maxCoordinateValuation w (u ∘ π) = maxCoordinateValuation w u := by
-  unfold Arithmetic.FourTermSeventhPowers.maxCoordinateValuation
+  unfold Arithmetic.ValuationComplexes.maxCoordinateValuation
   apply le_antisymm
   · exact Finset.sup_le fun i _ => Finset.le_sup (f := fun i => w (u i)) (Finset.mem_univ (π i))
   · refine Finset.sup_le fun i _ => ?_
@@ -1594,45 +1594,45 @@ theorem maxNonnegativeIdentity_8 {K F : Type} [Field K] [IsAlgClosed K] [CharZer
   rw [hep, hnn, hscImpl, hbe, hnA]
   exact maxIdentity_63 _ _ _ _ _ _ hn.le hT hJImpl
 
-theorem powBoundInProof_1958 (maxWronskianRatio nn sc j : Γ) (hNeInProof : nn ≤ maxWronskianRatio) (hscImpl : sc ≤ 1) (hj : j ≤ nn) :
-    (sc * maxWronskianRatio) ^ 6 * j ^ 8 ≤ (maxWronskianRatio * nn) ^ 7 ∧ j ^ 14 ≤ (maxWronskianRatio * nn) ^ 7 := by
+theorem powBoundInProof_1958 (epImpl nn sc j : Γ) (hNeInProof : nn ≤ epImpl) (hscImpl : sc ≤ 1) (hj : j ≤ nn) :
+    (sc * epImpl) ^ 6 * j ^ 8 ≤ (epImpl * nn) ^ 7 ∧ j ^ 14 ≤ (epImpl * nn) ^ 7 := by
   constructor
-  · calc (sc * maxWronskianRatio) ^ 6 * j ^ 8 ≤ (1 * maxWronskianRatio) ^ 6 * nn ^ 8 := by gcongr
-      _ = maxWronskianRatio ^ 6 * nn ^ 7 * nn := by rw [one_mul, pow_succ nn      7, mul_assoc]
-      _ ≤ maxWronskianRatio ^ 6 * nn ^ 7 * maxWronskianRatio := by gcongr
-      _ = (maxWronskianRatio * nn) ^ 7 := by rw [mul_pow, pow_succ maxWronskianRatio 6, mul_right_comm]
+  · calc (sc * epImpl) ^ 6 * j ^ 8 ≤ (1 * epImpl) ^ 6 * nn ^ 8 := by gcongr
+      _ = epImpl ^ 6 * nn ^ 7 * nn := by rw [one_mul, pow_succ nn      7, mul_assoc]
+      _ ≤ epImpl ^ 6 * nn ^ 7 * epImpl := by gcongr
+      _ = (epImpl * nn) ^ 7 := by rw [mul_pow, pow_succ epImpl 6, mul_right_comm]
   · calc j ^ 14 ≤ nn ^ 14 := by gcongr
       _ = nn ^ 7 * nn ^ 7 := by rw [← pow_add]
-      _ ≤ maxWronskianRatio ^ 7 * nn ^ 7 := by gcongr
-      _ = (maxWronskianRatio * nn) ^ 7 := by rw [mul_pow]
+      _ ≤ epImpl ^ 7 * nn ^ 7 := by gcongr
+      _ = (epImpl * nn) ^ 7 := by rw [mul_pow]
 
-theorem powBoundInProof_1491 (maxWronskianRatio sc j γ : Γ) (hscImpl : sc ≠ 0) (hγ : γ ≤ sc)
-    (hj : j * sc ^ 6 ≤ γ ^ 7 * maxWronskianRatio) :
-    (sc * maxWronskianRatio) ^ 6 * j ^ 8 ≤ (γ ^ 7 * maxWronskianRatio ^ 2 / sc ^ 5) ^ 7 ∧
-      j ^ 14 ≤ (γ ^ 7 * maxWronskianRatio ^ 2 / sc ^ 5) ^ 7 := by
+theorem powBoundInProof_1491 (epImpl sc j γ : Γ) (hscImpl : sc ≠ 0) (hγ : γ ≤ sc)
+    (hj : j * sc ^ 6 ≤ γ ^ 7 * epImpl) :
+    (sc * epImpl) ^ 6 * j ^ 8 ≤ (γ ^ 7 * epImpl ^ 2 / sc ^ 5) ^ 7 ∧
+      j ^ 14 ≤ (γ ^ 7 * epImpl ^ 2 / sc ^ 5) ^ 7 := by
   have hs : (0 : Γ) < sc := zero_lt_iff.2 hscImpl
   have dualCondition_5 : (0 : Γ) < sc ^ 35 := pow_pos hs 35
-  have e : (γ ^ 7 * maxWronskianRatio ^ 2 / sc ^ 5) ^ 7 = γ ^ 49 * maxWronskianRatio ^ 14 / sc ^ 35 := by
+  have e : (γ ^ 7 * epImpl ^ 2 / sc ^ 5) ^ 7 = γ ^ 49 * epImpl ^ 14 / sc ^ 35 := by
     rw [div_pow, mul_pow, ← pow_mul, ← pow_mul, ← pow_mul]
   rw [e]
   constructor
   · rw [le_div_iff₀ dualCondition_5]
     refine (mul_le_mul_iff_of_pos_right (pow_pos hs 7)).1 ?_
-    calc (sc * maxWronskianRatio) ^ 6 * j ^ 8 * sc ^ 35 * sc ^ 7 = maxWronskianRatio ^ 6 * (j * sc ^ 6) ^ 8 := by
+    calc (sc * epImpl) ^ 6 * j ^ 8 * sc ^ 35 * sc ^ 7 = epImpl ^ 6 * (j * sc ^ 6) ^ 8 := by
           apply Additive.ofMul.injective; simp only [ofMul_mul, ofMul_pow]; abel
-      _ ≤ maxWronskianRatio ^ 6 * (γ ^ 7 * maxWronskianRatio) ^ 8 := by gcongr
-      _ = γ ^ 49 * maxWronskianRatio ^ 14 * γ ^ 7 := by
+      _ ≤ epImpl ^ 6 * (γ ^ 7 * epImpl) ^ 8 := by gcongr
+      _ = γ ^ 49 * epImpl ^ 14 * γ ^ 7 := by
           apply Additive.ofMul.injective; simp only [ofMul_mul, ofMul_pow]; abel
-      _ ≤ γ ^ 49 * maxWronskianRatio ^ 14 * sc ^ 7 := by gcongr
+      _ ≤ γ ^ 49 * epImpl ^ 14 * sc ^ 7 := by gcongr
   · rw [le_div_iff₀ dualCondition_5]
     refine (mul_le_mul_iff_of_pos_right (pow_pos hs 49)).1 ?_
     calc j ^ 14 * sc ^ 35 * sc ^ 49 = (j * sc ^ 6) ^ 14 := by
           apply Additive.ofMul.injective; simp only [ofMul_mul, ofMul_pow]; abel
-      _ ≤ (γ ^ 7 * maxWronskianRatio) ^ 14 := by gcongr
-      _ = γ ^ 49 * γ ^ 49 * maxWronskianRatio ^ 14 := by
+      _ ≤ (γ ^ 7 * epImpl) ^ 14 := by gcongr
+      _ = γ ^ 49 * γ ^ 49 * epImpl ^ 14 := by
           apply Additive.ofMul.injective; simp only [ofMul_mul, ofMul_pow]; abel
-      _ ≤ γ ^ 49 * sc ^ 49 * maxWronskianRatio ^ 14 := by gcongr
-      _ = γ ^ 49 * maxWronskianRatio ^ 14 * sc ^ 49 := by rw [mul_right_comm]
+      _ ≤ γ ^ 49 * sc ^ 49 * epImpl ^ 14 := by gcongr
+      _ = γ ^ 49 * epImpl ^ 14 * sc ^ 49 := by rw [mul_right_comm]
 
 theorem univIdentity_93 {α : Type} [SemilatticeSup α] [OrderBot α] (f : Fin 4 → α)
     (σ : Equiv.Perm (Fin 4)) : (Finset.univ.sup fun i => f (σ i)) = Finset.univ.sup f := by
@@ -2541,51 +2541,51 @@ theorem maxNonnegativeIdentity_5 {K F : Type} [Field K] [IsAlgClosed K] [CharZer
       (k1Impl.trans (by rw [Valuation.map_mul, mul_comm]; exact mul_le_mul' (lo 0 3) le_rfl))
       (k2Impl.trans (by rw [Valuation.map_mul, mul_comm]; exact mul_le_mul' (lo 1 3) le_rfl))
 
-theorem maxBound_104 (maxWronskianRatio normedFieldEqNorm mvPolynomialInProof_9 τ j : Γ) (hNeInProof : normedFieldEqNorm ≤ maxWronskianRatio) (hs1 : mvPolynomialInProof_9 ≤ 1) (hτ : τ ≤ mvPolynomialInProof_9)
-    (hs0 : mvPolynomialInProof_9 ≠ 0) (hj : j ≤ max normedFieldEqNorm ((τ / mvPolynomialInProof_9) ^ 7 * (mvPolynomialInProof_9 * maxWronskianRatio))) :
-    max ((mvPolynomialInProof_9 * maxWronskianRatio) ^ 6 * j ^ 8) (j ^ 14) ≤ max ((maxWronskianRatio * normedFieldEqNorm) ^ 7) ((τ ^ 7 * maxWronskianRatio ^ 2 / mvPolynomialInProof_9 ^ 5) ^ 7) := by
+theorem maxBound_104 (epImpl normedFieldEqNorm mvPolynomialInProof_9 τ j : Γ) (hNeInProof : normedFieldEqNorm ≤ epImpl) (hs1 : mvPolynomialInProof_9 ≤ 1) (hτ : τ ≤ mvPolynomialInProof_9)
+    (hs0 : mvPolynomialInProof_9 ≠ 0) (hj : j ≤ max normedFieldEqNorm ((τ / mvPolynomialInProof_9) ^ 7 * (mvPolynomialInProof_9 * epImpl))) :
+    max ((mvPolynomialInProof_9 * epImpl) ^ 6 * j ^ 8) (j ^ 14) ≤ max ((epImpl * normedFieldEqNorm) ^ 7) ((τ ^ 7 * epImpl ^ 2 / mvPolynomialInProof_9 ^ 5) ^ 7) := by
   have h0 : 0 < mvPolynomialInProof_9 := zero_lt_iff.2 hs0
   obtain ⟨ρ, rfl⟩ : ∃ ρ, τ = ρ * mvPolynomialInProof_9 := ⟨τ / mvPolynomialInProof_9, (div_mul_cancel₀ τ hs0).symm⟩
   have algebraMapInProof_148 : ρ ≤ 1 := by
     have : ρ * mvPolynomialInProof_9 ≤ 1 * mvPolynomialInProof_9 := by rwa [one_mul]
     exact (mul_le_mul_iff_of_pos_right h0).1 this
   have hq : ρ * mvPolynomialInProof_9 / mvPolynomialInProof_9 = ρ := by field_simp
-  have hT : ((ρ * mvPolynomialInProof_9) ^ 7 * maxWronskianRatio ^ 2 / mvPolynomialInProof_9 ^ 5) ^ 7 = (ρ ^ 7) ^ 7 * (mvPolynomialInProof_9 * maxWronskianRatio) ^ 14 := by field_simp
+  have hT : ((ρ * mvPolynomialInProof_9) ^ 7 * epImpl ^ 2 / mvPolynomialInProof_9 ^ 5) ^ 7 = (ρ ^ 7) ^ 7 * (mvPolynomialInProof_9 * epImpl) ^ 14 := by field_simp
   rw [hq] at hj
   rw [hT]
-  have constantZeroNumberField : mvPolynomialInProof_9 * maxWronskianRatio ≤ maxWronskianRatio := by simpa using mul_le_mul_left hs1 maxWronskianRatio
+  have constantZeroNumberField : mvPolynomialInProof_9 * epImpl ≤ epImpl := by simpa using mul_le_mul_left hs1 epImpl
   rcases le_max_iff.1 hj with h | h
   · apply le_max_of_le_left
     apply max_le
-    · calc (mvPolynomialInProof_9 * maxWronskianRatio) ^ 6 * j ^ 8 ≤ maxWronskianRatio ^ 6 * (normedFieldEqNorm ^ 7 * normedFieldEqNorm) := by
+    · calc (mvPolynomialInProof_9 * epImpl) ^ 6 * j ^ 8 ≤ epImpl ^ 6 * (normedFieldEqNorm ^ 7 * normedFieldEqNorm) := by
             rw [← pow_succ]; exact mul_le_mul' (pow_le_pow_left' constantZeroNumberField 6) (pow_le_pow_left' h 8)
-        _ ≤ maxWronskianRatio ^ 6 * (normedFieldEqNorm ^ 7 * maxWronskianRatio) := mul_le_mul_right (mul_le_mul_right hNeInProof _) _
-        _ = (maxWronskianRatio * normedFieldEqNorm) ^ 7 := by field_simp
+        _ ≤ epImpl ^ 6 * (normedFieldEqNorm ^ 7 * epImpl) := mul_le_mul_right (mul_le_mul_right hNeInProof _) _
+        _ = (epImpl * normedFieldEqNorm) ^ 7 := by field_simp
     · calc j ^ 14 ≤ normedFieldEqNorm ^ 7 * normedFieldEqNorm ^ 7 := by rw [← pow_add]; exact pow_le_pow_left' h 14
-        _ ≤ maxWronskianRatio ^ 7 * normedFieldEqNorm ^ 7 := mul_le_mul_left (pow_le_pow_left' hNeInProof 7) _
-        _ = (maxWronskianRatio * normedFieldEqNorm) ^ 7 := (mul_pow _ _ _).symm
+        _ ≤ epImpl ^ 7 * normedFieldEqNorm ^ 7 := mul_le_mul_left (pow_le_pow_left' hNeInProof 7) _
+        _ = (epImpl * normedFieldEqNorm) ^ 7 := (mul_pow _ _ _).symm
   · apply le_max_of_le_right
     have hr : ρ ^ 7 ≤ 1 := pow_le_one' algebraMapInProof_148 7
     apply max_le
-    · calc (mvPolynomialInProof_9 * maxWronskianRatio) ^ 6 * j ^ 8 ≤ (mvPolynomialInProof_9 * maxWronskianRatio) ^ 6 * (ρ ^ 7 * (mvPolynomialInProof_9 * maxWronskianRatio)) ^ 8 :=
+    · calc (mvPolynomialInProof_9 * epImpl) ^ 6 * j ^ 8 ≤ (mvPolynomialInProof_9 * epImpl) ^ 6 * (ρ ^ 7 * (mvPolynomialInProof_9 * epImpl)) ^ 8 :=
             mul_le_mul_right (pow_le_pow_left' h 8) _
-        _ = (ρ ^ 7) ^ 7 * (ρ ^ 7 * (mvPolynomialInProof_9 * maxWronskianRatio) ^ 14) := by field_simp
-        _ ≤ (ρ ^ 7) ^ 7 * (1 * (mvPolynomialInProof_9 * maxWronskianRatio) ^ 14) := mul_le_mul_right (mul_le_mul_left hr _) _
-        _ = (ρ ^ 7) ^ 7 * (mvPolynomialInProof_9 * maxWronskianRatio) ^ 14 := by rw [one_mul]
-    · calc j ^ 14 ≤ (ρ ^ 7 * (mvPolynomialInProof_9 * maxWronskianRatio)) ^ 14 := pow_le_pow_left' h 14
-        _ = (ρ ^ 7) ^ 7 * ((ρ ^ 7) ^ 7 * (mvPolynomialInProof_9 * maxWronskianRatio) ^ 14) := by field_simp
-        _ ≤ 1 * ((ρ ^ 7) ^ 7 * (mvPolynomialInProof_9 * maxWronskianRatio) ^ 14) := mul_le_mul_left (pow_le_one' hr 7) _
-        _ = (ρ ^ 7) ^ 7 * (mvPolynomialInProof_9 * maxWronskianRatio) ^ 14 := one_mul _
+        _ = (ρ ^ 7) ^ 7 * (ρ ^ 7 * (mvPolynomialInProof_9 * epImpl) ^ 14) := by field_simp
+        _ ≤ (ρ ^ 7) ^ 7 * (1 * (mvPolynomialInProof_9 * epImpl) ^ 14) := mul_le_mul_right (mul_le_mul_left hr _) _
+        _ = (ρ ^ 7) ^ 7 * (mvPolynomialInProof_9 * epImpl) ^ 14 := by rw [one_mul]
+    · calc j ^ 14 ≤ (ρ ^ 7 * (mvPolynomialInProof_9 * epImpl)) ^ 14 := pow_le_pow_left' h 14
+        _ = (ρ ^ 7) ^ 7 * ((ρ ^ 7) ^ 7 * (mvPolynomialInProof_9 * epImpl) ^ 14) := by field_simp
+        _ ≤ 1 * ((ρ ^ 7) ^ 7 * (mvPolynomialInProof_9 * epImpl) ^ 14) := mul_le_mul_left (pow_le_one' hr 7) _
+        _ = (ρ ^ 7) ^ 7 * (mvPolynomialInProof_9 * epImpl) ^ 14 := one_mul _
 
-theorem powLeMax_60 (a c t n acRflInProof acRflInProof_2 acRflInProof_6 acRflInProof_3 W maxWronskianRatio normedFieldEqNorm : Γ) (ha : a ≠ 0) (hc : c ≠ 0)
+theorem powLeMax_60 (a c t n acRflInProof acRflInProof_2 acRflInProof_6 acRflInProof_3 W epImpl normedFieldEqNorm : Γ) (ha : a ≠ 0) (hc : c ≠ 0)
     (hn : n = max a c) (hPowBound_94 : a * a * acRflInProof ^ 7 / n ^ 2 ≤ normedFieldEqNorm)
-    (hPowBound_93 : c * c * acRflInProof_2 ^ 7 / n ^ 2 ≤ normedFieldEqNorm) (coprimeInProof_18 : a * c * acRflInProof_6 ^ 7 / n ^ 2 ≤ maxWronskianRatio)
-    (hPowBound_90 : a * c * acRflInProof_3 ^ 7 / n ^ 2 ≤ maxWronskianRatio) (hr1 : a * acRflInProof ≤ max (c * acRflInProof_2) (t * acRflInProof_3))
+    (hPowBound_93 : c * c * acRflInProof_2 ^ 7 / n ^ 2 ≤ normedFieldEqNorm) (coprimeInProof_18 : a * c * acRflInProof_6 ^ 7 / n ^ 2 ≤ epImpl)
+    (hPowBound_90 : a * c * acRflInProof_3 ^ 7 / n ^ 2 ≤ epImpl) (hr1 : a * acRflInProof ≤ max (c * acRflInProof_2) (t * acRflInProof_3))
     (hr2Impl : c * acRflInProof_2 ≤ max (a * acRflInProof) (t * acRflInProof_3))
     (hW : a * c ^ 2 * W ≤
       max (max (c * a * acRflInProof) (c ^ 2 * acRflInProof_2)) (max (t * c * acRflInProof_3) (t * c * acRflInProof_6))) :
     a * a * c * c * W ^ 7 * n ^ 3 ≤
-      max normedFieldEqNorm ((t / n / (min a c / n)) ^ 7 * (min a c / n * maxWronskianRatio)) := by
+      max normedFieldEqNorm ((t / n / (min a c / n)) ^ 7 * (min a c / n * epImpl)) := by
   have ha0 : 0 < a := zero_lt_iff.2 ha
   have hc0 : 0 < c := zero_lt_iff.2 hc
   have hn0Impl : n ≠ 0 := (lt_of_lt_of_le ha0 (hn ▸ le_max_left a c)).ne'
@@ -2594,8 +2594,8 @@ theorem powLeMax_60 (a c t n acRflInProof acRflInProof_2 acRflInProof_6 acRflInP
     rcases le_total a c with h | h
     · rw [hn, max_eq_right h, min_eq_left h, mul_comm]
     · rw [hn, max_eq_left h, min_eq_right h]
-  have hPowLeMul_8 : ∀ O, a * c * O ^ 7 / n ^ 2 ≤ maxWronskianRatio → a * c ^ 2 * W ≤ t * c * O →
-      a * a * c * c * W ^ 7 * n ^ 3 ≤ (t / n / (min a c / n)) ^ 7 * (min a c / n * maxWronskianRatio) := by
+  have hPowLeMul_8 : ∀ O, a * c * O ^ 7 / n ^ 2 ≤ epImpl → a * c ^ 2 * W ≤ t * c * O →
+      a * a * c * c * W ^ 7 * n ^ 3 ≤ (t / n / (min a c / n)) ^ 7 * (min a c / n * epImpl) := by
     intro O hO h
     have h1 : a * c * W ≤ t * O := by
       have : a * c * W * c ≤ t * O * c := by
@@ -2607,8 +2607,8 @@ theorem powLeMax_60 (a c t n acRflInProof acRflInProof_2 acRflInProof_6 acRflInP
           field_simp
       _ ≤ (t * O) ^ 7 * n ^ 3 / (a ^ 5 * c ^ 5) := by gcongr; exact zero_le
       _ = t ^ 7 * (a * c * O ^ 7 / n ^ 2) * n ^ 5 / (a * c) ^ 6 := by field_simp
-      _ ≤ t ^ 7 * maxWronskianRatio * n ^ 5 / (a * c) ^ 6 := by gcongr; exact zero_le
-      _ = (t / n / (min a c / n)) ^ 7 * (min a c / n * maxWronskianRatio) := by rw [hm]; field_simp
+      _ ≤ t ^ 7 * epImpl * n ^ 5 / (a * c) ^ 6 := by gcongr; exact zero_le
+      _ = (t / n / (min a c / n)) ^ 7 * (min a c / n * epImpl) := by rw [hm]; field_simp
   have generalType_3 : n = c → c * W ≤ acRflInProof → a * a * c * c * W ^ 7 * n ^ 3 ≤ normedFieldEqNorm := by
     intro hnc h
     calc a * a * c * c * W ^ 7 * n ^ 3 = a * a * (c * W) ^ 7 / n ^ 2 := by rw [hnc]; field_simp
@@ -3180,33 +3180,33 @@ theorem maxNonnegativeIdentity_2 {K F : Type} [Field K] [IsAlgClosed K] [CharZer
       simp only [ne_of_lt h2, h0, haaImpl, ↓reduceIte]
   simp only [maxNonnegative_2, hep, hnn, hnA, hscImpl, hs, hjs]
 
-theorem maxBound_125 (nn maxWronskianRatio b sc x : Γ) (h1 : nn < maxWronskianRatio) (h2 : b < sc) (h3 : sc ≤ 1)
-    (hx : x ≤ max nn (b ^ 7 * maxWronskianRatio / sc ^ 6)) :
-    max ((sc * maxWronskianRatio) ^ 6 * x ^ 8) (x ^ 14) ≤
-      max ((maxWronskianRatio * nn) ^ 7) ((b ^ 7 * maxWronskianRatio ^ 2 / sc ^ 5) ^ 7) := by
+theorem maxBound_125 (nn epImpl b sc x : Γ) (h1 : nn < epImpl) (h2 : b < sc) (h3 : sc ≤ 1)
+    (hx : x ≤ max nn (b ^ 7 * epImpl / sc ^ 6)) :
+    max ((sc * epImpl) ^ 6 * x ^ 8) (x ^ 14) ≤
+      max ((epImpl * nn) ^ 7) ((b ^ 7 * epImpl ^ 2 / sc ^ 5) ^ 7) := by
   have hscImpl : sc ≠ 0 := ne_of_gt (lt_of_le_of_lt zero_le h2)
   have hbs : b / sc ≤ 1 := by
     rw [div_le_iff₀ (zero_lt_iff.mpr hscImpl), one_mul]; exact h2.le
   rcases le_max_iff.mp hx with hx | hx
-  · have hNeInProof : nn ≤ maxWronskianRatio := h1.le
+  · have hNeInProof : nn ≤ epImpl := h1.le
     refine max_le (le_max_of_le_left ?_) (le_max_of_le_left ?_)
-    · calc (sc * maxWronskianRatio) ^ 6 * x ^ 8 ≤ (1 * maxWronskianRatio) ^ 6 * nn ^ 8 := by gcongr
-        _ = maxWronskianRatio ^ 6 * nn ^ 7 * nn := by rw [one_mul, mul_assoc, ←     pow_succ]
-        _ ≤ maxWronskianRatio ^ 6 * nn ^ 7 * maxWronskianRatio := by gcongr
-        _ = (maxWronskianRatio * nn) ^ 7 := by
-          rw [mul_pow, pow_succ maxWronskianRatio 6]; simp only [mul_assoc, mul_comm]
+    · calc (sc * epImpl) ^ 6 * x ^ 8 ≤ (1 * epImpl) ^ 6 * nn ^ 8 := by gcongr
+        _ = epImpl ^ 6 * nn ^ 7 * nn := by rw [one_mul, mul_assoc, ←     pow_succ]
+        _ ≤ epImpl ^ 6 * nn ^ 7 * epImpl := by gcongr
+        _ = (epImpl * nn) ^ 7 := by
+          rw [mul_pow, pow_succ epImpl 6]; simp only [mul_assoc, mul_comm]
     · calc x ^ 14 ≤ nn ^ 14 := by gcongr
         _ = nn ^ 7 * nn ^ 7 := by rw [← pow_add]
-        _ ≤ maxWronskianRatio ^ 7 * nn ^ 7 := by gcongr
-        _ = (maxWronskianRatio * nn) ^ 7 := by rw [mul_pow]
+        _ ≤ epImpl ^ 7 * nn ^ 7 := by gcongr
+        _ = (epImpl * nn) ^ 7 := by rw [mul_pow]
   · refine max_le (le_max_of_le_right ?_) (le_max_of_le_right ?_)
-    · calc (sc * maxWronskianRatio) ^ 6 * x ^ 8 ≤ (sc * maxWronskianRatio) ^ 6 * (b ^ 7 * maxWronskianRatio / sc ^ 6) ^ 8 := by gcongr
-        _ = (b ^ 7 * maxWronskianRatio ^ 2 / sc ^ 5) ^ 7 * (b / sc) ^ 7 := by field_simp
-        _ ≤ (b ^ 7 * maxWronskianRatio ^ 2 / sc ^ 5) ^ 7 * 1 := by gcongr; exact pow_le_one' hbs 7
+    · calc (sc * epImpl) ^ 6 * x ^ 8 ≤ (sc * epImpl) ^ 6 * (b ^ 7 * epImpl / sc ^ 6) ^ 8 := by gcongr
+        _ = (b ^ 7 * epImpl ^ 2 / sc ^ 5) ^ 7 * (b / sc) ^ 7 := by field_simp
+        _ ≤ (b ^ 7 * epImpl ^ 2 / sc ^ 5) ^ 7 * 1 := by gcongr; exact pow_le_one' hbs 7
         _ = _ := mul_one _
-    · calc x ^ 14 ≤ (b ^ 7 * maxWronskianRatio / sc ^ 6) ^ 14 := by gcongr
-        _ = (b ^ 7 * maxWronskianRatio ^ 2 / sc ^ 5) ^ 7 * (b / sc) ^ 49 := by field_simp
-        _ ≤ (b ^ 7 * maxWronskianRatio ^ 2 / sc ^ 5) ^ 7 * 1 := by gcongr; exact pow_le_one' hbs 49
+    · calc x ^ 14 ≤ (b ^ 7 * epImpl / sc ^ 6) ^ 14 := by gcongr
+        _ = (b ^ 7 * epImpl ^ 2 / sc ^ 5) ^ 7 * (b / sc) ^ 49 := by field_simp
+        _ ≤ (b ^ 7 * epImpl ^ 2 / sc ^ 5) ^ 7 * 1 := by gcongr; exact pow_le_one' hbs 49
         _ = _ := mul_one _
 
 theorem symbolEqSubringIdentity_3 {K F : Type} [Field K] [Field F] [Algebra K F]
@@ -3351,11 +3351,11 @@ theorem mulLeMax_22 {K F : Type} [Field K] [Field F] [CharZero F] [Algebra K F]
   · rw [map_mul]
     exact (mul_le_of_le_one_right' hb').trans (le_max_right _ _)
 
-theorem powLeMax_66 (m1 maxLeMaxRightMap A sc j hMap_4 hMap_6 nn maxWronskianRatio b : Γ) (hm1 : m1 ≠ 0) (hMBound : maxLeMaxRightMap ≠ 0)
+theorem powLeMax_66 (m1 maxLeMaxRightMap A sc j hMap_4 hMap_6 nn epImpl b : Γ) (hm1 : m1 ≠ 0) (hMBound : maxLeMaxRightMap ≠ 0)
     (hA : A = max m1 maxLeMaxRightMap) (hscImpl : sc = min m1 maxLeMaxRightMap / A)
     (hj : j * (m1 * maxLeMaxRightMap) ≤ max hMap_4 hMap_6) (hHahnSeriesIdentity : hMap_4 ^ 7 ≤ nn * (sc ^ 5 * A ^ 7))
-    (hOneIdentity_12 : hMap_6 ^ 7 ≤ b ^ 7 * maxWronskianRatio / sc ^ 6 * (sc ^ 5 * A ^ 7)) :
-    (m1 * maxLeMaxRightMap) ^ 2 * j ^ 7 * A ^ 3 ≤ max nn (b ^ 7 * maxWronskianRatio / sc ^ 6) := by
+    (hOneIdentity_12 : hMap_6 ^ 7 ≤ b ^ 7 * epImpl / sc ^ 6 * (sc ^ 5 * A ^ 7)) :
+    (m1 * maxLeMaxRightMap) ^ 2 * j ^ 7 * A ^ 3 ≤ max nn (b ^ 7 * epImpl / sc ^ 6) := by
   have hA0Impl : A ≠ 0 := by rw [hA]; rcases le_total m1 maxLeMaxRightMap with h | h <;> simp [h, hm1, hMBound]
   have hminImpl : min m1 maxLeMaxRightMap ≠ 0 := by rcases le_total m1 maxLeMaxRightMap with h | h <;> simp [h, hm1, hMBound]
   have hScNeZero : sc ≠ 0 := by rw [hscImpl]; exact div_ne_zero hminImpl hA0Impl
@@ -3370,7 +3370,7 @@ theorem powLeMax_66 (m1 maxLeMaxRightMap A sc j hMap_4 hMap_6 nn maxWronskianRat
       _ ≤ nn * (sc ^ 5 * A ^ 7) := hHahnSeriesIdentity
       _ ≤ _ := by gcongr; exact le_max_left _          _
   · calc (j * (m1 * maxLeMaxRightMap)) ^ 7 ≤ hMap_6 ^ 7 := by gcongr
-      _ ≤ b ^ 7 * maxWronskianRatio / sc ^ 6 * (sc ^ 5 * A ^     7) := hOneIdentity_12
+      _ ≤ b ^ 7 * epImpl / sc ^ 6 * (sc ^ 5 * A ^     7) := hOneIdentity_12
       _ ≤ _ := by gcongr; exact le_max_right           _ _
 
 theorem powBoundInProof_1261 (m A o nn : Γ) (hA0Impl : A ≠ 0) (hp : m * m * o ^ 7 / A ^ 2 ≤ nn) :
@@ -3378,9 +3378,9 @@ theorem powBoundInProof_1261 (m A o nn : Γ) (hA0Impl : A ≠ 0) (hp : m * m * o
   calc (m * o) ^ 7 = m * m * o ^ 7 / A ^ 2 * ((m / A) ^ 5 * A ^ 7) := by field_simp
     _ ≤ _ := by gcongr
 
-theorem powBoundInProof_1906 (m1 maxLeMaxRightMap A sc o be maxWronskianRatio : Γ) (hA0Impl : A ≠ 0) (hScNeZero : sc ≠ 0)
-    (hm : m1 * maxLeMaxRightMap = sc * A ^ 2) (hp : m1 * maxLeMaxRightMap * o ^ 7 / A ^ 2 ≤ maxWronskianRatio) :
-    (be * o) ^ 7 ≤ (be / A) ^ 7 * maxWronskianRatio / sc ^ 6 * (sc ^ 5 * A ^ 7) := by
+theorem powBoundInProof_1906 (m1 maxLeMaxRightMap A sc o be epImpl : Γ) (hA0Impl : A ≠ 0) (hScNeZero : sc ≠ 0)
+    (hm : m1 * maxLeMaxRightMap = sc * A ^ 2) (hp : m1 * maxLeMaxRightMap * o ^ 7 / A ^ 2 ≤ epImpl) :
+    (be * o) ^ 7 ≤ (be / A) ^ 7 * epImpl / sc ^ 6 * (sc ^ 5 * A ^ 7) := by
   calc (be * o) ^ 7 = (be / A) ^ 7 * (m1 * maxLeMaxRightMap * o ^ 7 / A ^ 2) / sc ^ 6 * (sc ^ 5 * A ^ 7) := by
         rw [hm]; field_simp
     _ ≤ _ := by gcongr; exact zero_le

@@ -3,7 +3,7 @@ import P.DiophantineApplications.DirectionalValuations.SrcEdge
 
 noncomputable section
 namespace Arithmetic.LevelSeven
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 section
 variable {F : Type} [Field F] (t : F) (A B C : F → F)

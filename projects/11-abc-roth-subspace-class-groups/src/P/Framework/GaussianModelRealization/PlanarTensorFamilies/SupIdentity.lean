@@ -91,10 +91,10 @@ theorem supIdentityMembership (a : ι → mvPolynomialMatrix A) (i : ι) :
       · rw [supIdentityEqNone y hj, supIdentityEqNone y' hj]
   simp only [e, h o rfl]
 
-theorem comapSubmoduleLoc (a : ι → mvPolynomialMatrix A) (i : ι) : ((detEqFromCols a).comapSubmodule (Prod.mk i)).Loc (a i) :=
+theorem comapLoc (a : ι → mvPolynomialMatrix A) (i : ι) : ((detEqFromCols a).comap (Prod.mk i)).Loc (a i) :=
   ⟨_, supIdentityMembership a i, fun ω z => supIdentityIdentity_2 a (i, ω) z, fun _ _ y _ h => (aevalIdentityIffP.1 h).symm ▸ (supIdentityIdentity_3 y).le⟩
 
-theorem locComapSubmodule_2 (a : ι → mvPolynomialMatrix A) (i : ι) : (a i).Loc ((detEqFromCols a).comapSubmodule (Prod.mk i)) := by
+theorem locComap_2 (a : ι → mvPolynomialMatrix A) (i : ι) : (a i).Loc ((detEqFromCols a).comap (Prod.mk i)) := by
   refine Loc.locInProof_5 (fun _ => supIdentity a i) (a i).T (fun ω z => supIdentityIdentity_2 a (i, ω) z) (submonoidMembership_3 (supIdentityMembership a i))
     (fun ω y => ?_) fun ω y y' _ h => ?_
   · simp only [injectiveSupIdentity.eq_iff, aevalIdentityIdentity_8]
@@ -111,7 +111,7 @@ theorem Loc.locInProof_28 {a : ι → mvPolynomialMatrix A} {e : mvPolynomialMat
   obtain rfl := (h _ _ _).1 (aevalIdentityIffP.1 hx)
   exact (hw _ y).trans (supIdentityIdentity_3 y).ge
 
-theorem comapSubmoduleGt (a : ι → mvPolynomialMatrix A) (g : P → ι) : ((detEqFromCols a).comapSubmodule (Prod.map g id)).Loc (detEqFromCols fun p => a (g p)) := by
+theorem comapGt (a : ι → mvPolynomialMatrix A) (g : P → ι) : ((detEqFromCols a).comap (Prod.map g id)).Loc (detEqFromCols fun p => a (g p)) := by
   refine Loc.locInProof_28 (fun p => supIdentity a (g p)) (fun ω => supIdentityIdentity_2 a _) (fun _ y => (supIdentityIdentity_3 y).le)
     (J := Option ((Σ p, (a (g p)).L) ⊕ Σ i, (a i).L))
     (fun o => o.elim 0 (Sum.elim (fun q => (a (g q.1)).d q.2) fun q => (a q.1).d q.2))

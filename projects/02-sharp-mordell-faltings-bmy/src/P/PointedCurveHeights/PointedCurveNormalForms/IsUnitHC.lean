@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 open HahnSeries (single)
 
 variable {R : Type} [CommRing R] {g : ℕ}
@@ -101,4 +101,4 @@ theorem isUnitHC : ArithmeticGenusCondition_15 := by
       · simp [b, hh]
     refine ⟨b, ⟨fun h hh => by simp [b, hh], hC', rfl, Φ, hiso, ?_⟩, ?_⟩ <;> rw [hfnImpl, polynomialAeval_27]
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

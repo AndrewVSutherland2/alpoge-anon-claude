@@ -29,10 +29,10 @@ theorem valueNeZero_103 {X ι : Type} [TopologicalSpace X] [Fintype ι] {S : Set
   exact p (Finset.mem_filter.1 (e.le (Finset.mem_filter.2 ⟨Finset.mem_univ i, q⟩))).2
 
 theorem relIntermediateField (o : SubmoduleCompletionMvPolynomialData ζ F) {j : ℕ} (p : x ≤ A j T) (l : j ≤ 9 := by decide) : x ≤ F^[1] T := p.trans ((ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe l).trans (o.grImpl.le T))
-theorem sNeMass (o : SubmoduleCompletionMvPolynomialData ζ F) (b : ContainsSpecialLinearImpl T) (p : x ≤ T) (q : y ≤ T) : x * y ≤ F^[1] T := relIntermediateField o (ValInvImpTheory.evalGtIdentity b (j := 0) p q)
-theorem aevalEqPolynomial_2 (o : SubmoduleCompletionMvPolynomialData ζ F) (b : ContainsSpecialLinearImpl T) (p : x ≤ T) : x + 1 ≤ F^[1] T := relIntermediateField o (ValInvImpTheory.ad b (j := 0) p (ValInvImpTheory.coeffEqSupport b (by norm_num)))
+theorem sNeMass (o : SubmoduleCompletionMvPolynomialData ζ F) (b : IsLarge T) (p : x ≤ T) (q : y ≤ T) : x * y ≤ F^[1] T := relIntermediateField o (ValInvImpTheory.evalGtIdentity b (j := 0) p q)
+theorem aevalEqPolynomial_2 (o : SubmoduleCompletionMvPolynomialData ζ F) (b : IsLarge T) (p : x ≤ T) : x + 1 ≤ F^[1] T := relIntermediateField o (ValInvImpTheory.ad b (j := 0) p (ValInvImpTheory.coeffEqSupport b (by norm_num)))
 
-theorem logGtRec (cmp : IntermediateFieldGeneralType) (o : SubmoduleCompletionMvPolynomialData ζ F) (b : ContainsSpecialLinearImpl T) {h : V a → V k} {β : V a → V r} (p : Lst ζ T ρ h) (q : Lst ζ T ρ β) (i : Fin k) :
+theorem logGtRec (cmp : IntermediateFieldGeneralType) (o : SubmoduleCompletionMvPolynomialData ζ F) (b : IsLarge T) {h : V a → V k} {β : V a → V r} (p : Lst ζ T ρ h) (q : Lst ζ T ρ β) (i : Fin k) :
     Lst ζ (F^[4] T) ρ fun x => (Fin.cons (h x i) (β x) : V (r + 1)) := by
   have u := (cmp _ ζ F T o b _ _ _ _ p).2.2.2.1 _ _ q
   refine u.existsEncArr (le_trans (by have := i.2; omega) u.2.1) fun j => ?_
@@ -48,7 +48,7 @@ def ValuationSubringOverCondition (β : V a → V r) (h : V a → V k) : Prop :=
   ((∀ x ∈ RangeIsAlgClosedCondition ρ a, ∀ Y, (ringHomBound P (β x)).eval Y = 0 → Y ∈ Set.range (h x)) ∧
     ∀ i, (∀ x ∈ RangeIsAlgClosedCondition ρ a, (ringHomBound P (β x)).eval (h x i) = 0) ∨ ∀ x ∈ RangeIsAlgClosedCondition ρ a, (ringHomBound P (β x)).eval (h x i) ≠ 0)
 
-theorem tailMemSubalgebra (cmp : IntermediateFieldGeneralType) (fb : IdealMvPolynomialCondition_3) (o : SubmoduleCompletionMvPolynomialData ζ F) (b : ContainsSpecialLinearImpl T) {β : V a → V r} {h : V a → V k} (c : MatrixDimDimData ζ T 1000 β) (l : Lst ζ T 1000 h)
+theorem tailMemSubalgebra (cmp : IntermediateFieldGeneralType) (fb : IdealMvPolynomialCondition_3) (o : SubmoduleCompletionMvPolynomialData ζ F) (b : IsLarge T) {β : V a → V r} {h : V a → V k} (c : MatrixDimDimData ζ T 1000 β) (l : Lst ζ T 1000 h)
     (inj : ∀ x ∈ RangeIsAlgClosedCondition 1000 a, Function.Injective (h x)) (H : ValuationSubringOverCondition 1000 𝒮 β h) :
     MvPolynomialSubmoduleSubgroupData ζ (F^[69] T) {p : V (r + 1) | Fin.tail p ∈ β '' subalgebraInProof a} (TwoFamGenSymData 𝒮) := by
   have b1Impl := o.factorialBound b 60
@@ -90,7 +90,7 @@ theorem tailMemSubalgebra (cmp : IntermediateFieldGeneralType) (fb : IdealMvPoly
 theorem monoEqPow (n : ℕ) (w : V a) : mono (Matrix.diagonal fun _ => n) w = w ^ n := funext fun j =>
   (Finset.prod_eq_single j (fun i _ e => by rw [Matrix.diagonal_apply_ne' _ e, pow_zero]) (by simp)).trans (by simp)
 
-theorem sMemEval (cmp : IntermediateFieldGeneralType) (ref : SubringSubalgebraCondition_5) (ord : BasisIntermediateFieldCondition) (cardEqNatDegree : PolynomialSubringCondition) (fb : IdealMvPolynomialCondition_3) (o : SubmoduleCompletionMvPolynomialData ζ F) (b : ContainsSpecialLinearImpl T) {φ : V a → V r} (c : MatrixDimDimData ζ T 1000 φ)
+theorem sMemEval (cmp : IntermediateFieldGeneralType) (ref : SubringSubalgebraCondition_5) (ord : BasisIntermediateFieldCondition) (cardEqNatDegree : PolynomialSubringCondition) (fb : IdealMvPolynomialCondition_3) (o : SubmoduleCompletionMvPolynomialData ζ F) (b : IsLarge T) {φ : V a → V r} (c : MatrixDimDimData ζ T 1000 φ)
     (traceEqZero : T₀.factorial ≤ T) (cl : ∀ P ∈ 𝒮, ∀ p, (ringHomBound P p).natDegree ≠ 0 → pderiv none P ∈ 𝒮) (zp : ∀ 𝒬 ⊆ 𝒮, MvPolynomialAevalCondition_8 ζ T₀ (∏ P ∈ 𝒬, P))
     (coeffEqSupport : ∀ Q, MvPolynomialAevalCondition_8 ζ T₀ Q → ∀ x ∈ RangeIsAlgClosedCondition 1000 a, ∀ x' ∈ RangeIsAlgClosedCondition 1000 a, (ringHomBound Q (φ x)).degree = (ringHomBound Q (φ x')).degree ∧
       (ringHomBound Q (φ x)).roots.toFinset.card = (ringHomBound Q (φ x')).roots.toFinset.card) :
@@ -190,7 +190,7 @@ theorem sMemEval (cmp : IntermediateFieldGeneralType) (ref : SubringSubalgebraCo
       (pow_le_one_iff_of_nonneg (norm_nonneg _) d.factorial_ne_zero).1 (by rw [← norm_pow, hw]; exact (m j).2)⟩
     exact ⟨i, v, mv, (congrArg φ (funext fun j => (congrArg (fun u : V a => u j ^ d.factorial) e).trans (hw j))).trans q⟩
 
-theorem evalEqZero_3 (o : SubmoduleCompletionMvPolynomialData ζ F) (b : ContainsSpecialLinearImpl T) (l : r ≤ T) : ∃ 𝒮 : Finset (MvPolynomial (Option (Fin r)) ℂ),
+theorem evalEqZero_3 (o : SubmoduleCompletionMvPolynomialData ζ F) (b : IsLarge T) (l : r ≤ T) : ∃ 𝒮 : Finset (MvPolynomial (Option (Fin r)) ℂ),
     (∀ Q, MvPolynomialAevalCondition_8 ζ T Q → rename (finSuccEquiv r) Q ∈ 𝒮) ∧ (∀ P ∈ 𝒮, ∀ p, (ringHomBound P p).natDegree ≠ 0 → pderiv none P ∈ 𝒮) ∧
       ∀ 𝒬 ⊆ 𝒮, MvPolynomialAevalCondition_8 ζ (F^[3] T) (∏ P ∈ 𝒬, P) := by
   have b1Impl := o.factorialBound b 1
@@ -223,7 +223,7 @@ theorem evalEqZero_3 (o : SubmoduleCompletionMvPolynomialData ζ F) (b : Contain
 theorem polynomialIdentity_2 (cmp : IntermediateFieldGeneralType) (ref : SubringSubalgebraCondition_5) (ord : BasisIntermediateFieldCondition) (continuousLinearMapProj : SubmoduleTransposeCondition) (cardEqNatDegree : PolynomialSubringCondition) (fb : IdealMvPolynomialCondition_3) : SubmoduleIsSaturatedCondition := fun s ζ F R R₁ r o b l u comapIffValuation => by
   obtain ⟨𝒮, h1, h2, h3⟩ := evalEqZero_3 o b l
   have b3Impl := o.factorialBound b 3
-  have b1Impl : ContainsSpecialLinearImpl R₁ := le_trans (o.factorialBound b 5) u
+  have b1Impl : IsLarge R₁ := le_trans (o.factorialBound b 5) u
   have traceEqZero : (F^[3] R).factorial ≤ R₁ := ((relIntermediateField o (ValInvImpTheory.traceEqZero b3Impl (j := 0) le_rfl)).trans_eq (powBoundInProof_347 F 1 3 R)).trans ((o.mono R (by omega)).trans u)
   refine comapIffValuation.accCard (R₁ := F^[83] R₁) Fin.tail (Set.mapsTo_univ _ _) (fun a φ c q => ?_) (o.mono R₁ (by omega))
     (((sNeMass o (o.factorialBound b1Impl 83) (o.le 83 R₁) le_rfl).trans_eq (powBoundInProof_347 F 1 83 R₁)).trans (o.mono R₁ (by omega)))

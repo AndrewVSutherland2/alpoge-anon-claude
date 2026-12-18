@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.LieLattices.CutOutInWeight
+import P.PureShimuraVarieties.LieLattices.FixingInvolutionPair
 
 set_option autoImplicit false
 noncomputable section
@@ -71,19 +71,19 @@ def BallDifferentiableOnCondition_2 : Prop := ModelClosedConditionCondition → 
 def SubmoduleCardCondition_2 : Prop := ∀ (e : ℕ), ∀ ε > 0, ∃ δ > 0, ∀ Ψ : (Fin e → ℂ) → ℂ, (∀ x, ‖Ψ x‖ ≤ 1) → (∀ x ∈ ball 0 2, ∀ j, ∃ φ : ℂ → ℂ,
   DifferentiableOn ℂ φ (ball 0 2) ∧ ∀ s ∈ ball (0 : ℂ) 2, ‖Ψ (Function.update x j s) - φ s‖ ≤ δ) →
     ∃ Φ, DifferentiableOn ℂ Φ (ball 0 1) ∧ ∀ x ∈ ball 0 1, ‖Ψ x - Φ x‖ ≤ ε
-def artinLSeriesFilter (D : Dt) (t : Fin 2 → FlipCondition D.n ℝ) : Prop := (∀ i, IsAlgebraicInlIdentityCondition D (t i) D.y₀) ∧ ∀ v ∈ D.pp D.y₀, (∀ i, t i *ᵥ v = -v) → v = 0
-def NhdsSubgroupCondition : Prop := ∀ D t, artinLSeriesFilter D t → ∃ C : ℝ, ∀ᶠ u in nhds (1 : Fin 2 → FlipCondition D.n ℝ), (∀ i, u i ∈ subgroupInProof_4 D) → ∃ x,
+def TransverseInvolutions (D : Dt) (t : Fin 2 → FlipCondition D.n ℝ) : Prop := (∀ i, IsAlgebraicInlIdentityCondition D (t i) D.y₀) ∧ ∀ v ∈ D.pp D.y₀, (∀ i, t i *ᵥ v = -v) → v = 0
+def NhdsSubgroupCondition : Prop := ∀ D t, TransverseInvolutions D t → ∃ C : ℝ, ∀ᶠ u in nhds (1 : Fin 2 → FlipCondition D.n ℝ), (∀ i, u i ∈ subgroupInProof_4 D) → ∃ x,
   (∀ i, x ∈ (u i *ᵥ ·) '' subgroupRingAut D (t i)) ∧ derivLogDeriv D D.y₀ x ≤ C * ∑ i, derivLogDeriv D D.y₀ (u i *ᵥ D.y₀)
 def SubringSubmoduleCondition_2 (D : Dt) (t : Fin 2 → FlipCondition D.n ℝ) (η : ℝ) (k : ℕ)
     (P : ∀ {ι : Type}, (ι → FlipCondition D.n ℝ) → (ι → MatrixMvPolynomialCondition D.n ℝ → ℂ) → MatrixMvPolynomialCondition D.n ℝ → Prop) (r : ℝ) : Prop :=
   ∀ Ω (ι : Type) s l K (f : ι → MatrixMvPolynomialCondition D.n ℝ → ℂ), IntermediateFieldLargePosCoeMkData D t Ω η (1 / k) s l K →
     (∀ a, D.OpensDifferentiableAtToMulData (f a) ∧ ∀ y ∈ subgroupRingAut D (l a), idealEqLog D k (f a) y ≤ 1) → (∀ a b, ∀ y ∈ K a b, f a y = f b y) →
     ∀ y ∈ D.X, (∀ x, submoduleResidueField D r x y → x ∈ Ω) → P l f y
-def NhdsCondition_3 : Prop := ∀ D t η, artinLSeriesFilter D t → 0 < η → ∀ C : ℝ, ∀ ε > 0, ∃ c : ℕ, ∀ k ≥ c, SubringSubmoduleCondition_2 D t η k (fun l f y => ∀ a b,
+def NhdsCondition_3 : Prop := ∀ D t η, TransverseInvolutions D t → 0 < η → ∀ C : ℝ, ∀ ε > 0, ∃ c : ℕ, ∀ k ≥ c, SubringSubmoduleCondition_2 D t η k (fun l f y => ∀ a b,
   ∀ x ∈ subgroupRingAut D (l a), ∀ x' ∈ subgroupRingAut D (l b), k ^ 2 * derivLogDeriv D y x ≤ C → k ^ 2 * derivLogDeriv D y x' ≤ C →
     ‖comapIffValuation D k (f a) y x - comapIffValuation D k (f b) y x'‖ ≤ ε) 0
 def NhdsConditionCondition : Prop := FlipClosedCondition → ModelClosedConditionCondition → IsHomogeneousAevalCondition → PrimrecPrimrecRelCondition_2 → ValuationSubringOverCondition_3 → NhdsSubgroupCondition → NhdsCondition_3
-def CharZeroIsAlgClosedCondition_15 : Prop := ∀ D t η, artinLSeriesFilter D t → 0 < η → ∀ R : ℝ, ∃ C : ℝ, ∀ ε > 0, ∃ c : ℕ, ∀ k ≥ c, SubringSubmoduleCondition_2 D t η k (fun l f y => ∃ φ,
+def CharZeroIsAlgClosedCondition_15 : Prop := ∀ D t η, TransverseInvolutions D t → 0 < η → ∀ R : ℝ, ∃ C : ℝ, ∀ ε > 0, ∃ c : ℕ, ∀ k ≥ c, SubringSubmoduleCondition_2 D t η k (fun l f y => ∃ φ,
   DifferentiableOnMatrixCondition_2 D y {x ∈ D.X | k * derivLogDeriv D y x < R} φ ∧ ∀ x ∈ D.X, k * derivLogDeriv D y x < R → ‖φ x‖ ≤ C ∧
     ∀ a, x ∈ subgroupRingAut D (l a) → ‖comapIffValuation D k (f a) y x - φ x‖ ≤ ε) 1
 def SubmoduleMeasurableCondition : Prop := FlipClosedCondition → ModelClosedConditionCondition → IsHomogeneousAevalCondition → PrimrecPrimrecRelCondition_2 → ValuationSubringOverCondition_3 → SubmoduleCardCondition_2 → NhdsCondition_3 → CharZeroIsAlgClosedCondition_15

@@ -7,7 +7,7 @@ public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.PsiLeSupp
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -81,4 +81,4 @@ theorem logIsRat (hI : ValuationSubringDistCondition w.toSubmoduleMaskElimMaskDa
     have := Finset.sum_le_sum htermImpl
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

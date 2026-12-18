@@ -118,7 +118,7 @@ omit v in
 theorem isLeastSubDep {y} (m : y ∈ D.X) : IsLeast {U | ValuationConditionConjCondition D.L U y} (D.subDep y) := ⟨(L.subDep_2 m).2, fun _ a => subDepLeU ⟨m, a⟩⟩
 
 theorem all (fb : IdealMvPolynomialCondition_3) (sc : SubsemiringDepAlgebraMapCondition) (comapIffValuation : SubringCharZeroCondition) (finrankEqProd : PtsTailGtCondition) (supportEqUpdate : SubMembershipIsFormCondition) (subInProof_11 : AddSubgroupMatrixCondition_2) (ms : ContainsSpecialLinearMinpoly) (cr : ElimInrInjectiveCondition) (dg : BinaryPolynomialIsAlgClosedCondition) (c2 : SubgroupInrBoundCondition)
-    (toAffinePoint : BaseCutOutInWeightCondition) (zp : ZilberPink) (ofRealIdentity : ∃ S, ToRCondition S) : RothCondition := fun n L J Γ m ar => by
+    (toAffinePoint : BaseCutOutInWeightCondition) (zp : ZilberPink) (ofRealIdentity : ∃ S, ToRCondition S) : SpecialSubvarietyFacts := fun n L J Γ m ar => by
   obtain ⟨S, ofRealIdentity⟩ := ofRealIdentity
   have h := maxIdentity v (D := ⟨n, L, J, m⟩) ar
   refine ⟨(ackInProof_3 v zp h).1, (ackInProof_3 v zp h).2, submoduleSpanInterSubsetInterLeft v zp h, iocLeB v zp fb sc comapIffValuation finrankEqProd supportEqUpdate dg c2 toAffinePoint S h.ar, existsSubalgebraDistCondition v finrankEqProd supportEqUpdate cr S h.ar,

@@ -18,7 +18,7 @@ public import P.GaloisReductionEstimates.RationalPointHeights.MonoSubsetUnionLef
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 
@@ -55,7 +55,7 @@ theorem existsPrimesCard (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (
     ∀ (σ : L ≃ₐ[ℚ] L) (q₀ : Nat.Primes) (p₀ : valuationSubringInProof L), p₀.1.P = q₀ → (q₀ : ℕ) ∈ identityFrobeniusPrimes L →
       (q₀ : ℝ) ≤ sc.T →
     ∀ (κ : Type) [Fintype κ] [DecidableEq κ], (Fintype.card κ : ℝ) ≤ sc.T →
-    ∀ (Lp : ℕ) (finiteTypeEqSpec : κ → TowerConstantsImpl g Lp) (iA tA : κ → ℕ), g.K ≤ 2 * Lp →
+    ∀ (Lp : ℕ) (finiteTypeEqSpec : κ → AntitoneWindowProfile g Lp) (iA tA : κ → ℕ), g.K ≤ 2 * Lp →
       Real.exp (Lp * g.η) ≤ q₀ * (1 - 1 / sc.T) →
       (∀ α, Lp ≤ iA α ∧ iA α ≤ tA α ∧ tA α ≤ g.K) →
       (∀ α i, iA α ≤ i → i < tA α → (finiteTypeEqSpec α).finiteTypeEqSpec i = 1) → (∀ α i, tA α ≤ i → (finiteTypeEqSpec α).finiteTypeEqSpec i = 0) →
@@ -211,7 +211,7 @@ theorem existsPrimesCard (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (
     ⟨hS1, hS2, frameInProof_2⟩ hIsRatEqBy_2 hFa hcap hip sqrtLog_7 hOneBound_56 hValueNonneg_72 hValueNonneg_78 hValueNonneg_86 hδ hδ1 hδ hδ1 hρ hAlgebraMapIdentity_83 hValueNonneg_69
   have hG' : Real.log (D.g.β * D.sc'.G) ≤ D.sc'.T := InnerScTheory.logBound_352 hc₁ hin'.2.2.2.2.2.2.2.2.2.2.2.2.1
   exact D.scLog (mapDomainEqDegree := w.suppLog_2 (D.ν X)) hScInProof_37 (by omega) hCNotMemAdjoin rfl rfl (Nat.le_ceil _) hValueNonneg_78 hB₁ hValueNonneg_86 hB₂
-    hValueNonneg_69 le_rfl (ZeroFreeHalfPlane.Field.QuantitativeImpl.valueNonneg_25 _) (D.suppLogLeMin hX) hG' (fun p hp α => D.expLeLeRfl hp α)
+    hValueNonneg_69 le_rfl (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.valueNonneg_25 _) (D.suppLogLeMin hX) hG' (fun p hp α => D.expLeLeRfl hp α)
     D.sumEqLog_2 D.disjointInProof_5 hc₁ hOneBound_56 hPowIdentity_141 hValueNonneg_72 hPowEqBy_218 hMonoIdentity_16
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

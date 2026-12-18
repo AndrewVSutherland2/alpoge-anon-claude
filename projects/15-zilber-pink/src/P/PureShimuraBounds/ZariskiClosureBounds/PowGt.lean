@@ -7,8 +7,8 @@ import P.PureShimuraVarieties.ShimuraDatumOperations.Coord
 set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.EqFalseIffHqTheory
-open PureShimura PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.SubmoduleSystem Matrix
-open PureShimuraBounds (submoduleInProof_31 ContainsSpecialLinearImpl submoduleCompletion ElimCardValuationSubringCondition)
+open PureShimura PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.ShimuraDatumOperations Matrix
+open PureShimuraBounds (submoduleInProof_31 IsLarge submoduleCompletion ElimCardValuationSubringCondition)
 variable {D D' E E' : Dt} {e : Fin D.n ⊕ Fin D'.n ≃ Fin E.n}
 theorem addIdentity_917 (h : SubgroupZModCondition_2 e) (x y : MatrixMvPolynomialCondition D.n ℚ) (x' y' : MatrixMvPolynomialCondition D'.n ℚ) :
     degreeOfEqMinpoly e x x' ⬝ᵥ isKillingDistinct E.L ℚ *ᵥ degreeOfEqMinpoly e y y' = x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ y + x' ⬝ᵥ isKillingDistinct D'.L ℚ *ᵥ y' := by
@@ -18,7 +18,7 @@ theorem wittVector_3 {e' : Fin D.n ⊕ Fin E.n ≃ Fin E'.n} (h : SubgroupZModCo
     ∃ U : CoeffConstantZeroCondition E'.n, E'.Sub U ∧ E'.MatrixSubmoduleCondition U 2 ∧ ∀ a b c, degreeOfEqMinpoly e' a (degreeOfEqMinpoly e b c) ∈ submoduleInProof_2 U ↔ a = b := by
   obtain ⟨U, m⟩ : ∃ U : CoeffConstantZeroCondition E'.n, ∀ a b c, degreeOfEqMinpoly e' a (degreeOfEqMinpoly e b c) ∈ U ↔ a = b :=
     ⟨LinearMap.eqLocus (LinearMap.funLeft ℚ ℚ fun i => e' (.inl i)) (LinearMap.funLeft ℚ ℚ fun i => e' (.inr (e (.inl i)))), fun a b c => by
-      simp only [LinearMap.mem_eqLocus, funext_iff, LinearMap.funLeft_apply, SubmoduleSystem.inlIdentity_8, SubmoduleSystem.inrIdentity_3]⟩
+      simp only [LinearMap.mem_eqLocus, funext_iff, LinearMap.funLeft_apply, ShimuraDatumOperations.inlIdentity_8, ShimuraDatumOperations.inrIdentity_3]⟩
   have o : ∀ {α : Type} (z : MatrixMvPolynomialCondition E'.n α), ∃ a b c, z = degreeOfEqMinpoly e' a (degreeOfEqMinpoly e b c) := fun z => by
     obtain ⟨a, y, rfl⟩ := uIdentity_2 (e := e') z
     obtain ⟨b, c, rfl⟩ := uIdentity_2 (e := e) y
@@ -34,8 +34,8 @@ theorem wittVector_3 {e' : Fin D.n ⊕ Fin E.n ≃ Fin E'.n} (h : SubgroupZModCo
     obtain ⟨a', b', c', rfl⟩ := o x
     rw [show _ - _ = degreeOfEqMinpoly e' (zeroLocusGt a - zeroLocusGt b) (degreeOfEqMinpoly e (zeroLocusGt b - zeroLocusGt a) 0) from funext fun i => by
       obtain ⟨j | j, rfl⟩ := e'.surjective i
-      · simp [zeroLocusGt, SubmoduleSystem.inlIdentity_8]; ring
-      · obtain ⟨j | j, rfl⟩ := e.surjective j <;> simp [zeroLocusGt, SubmoduleSystem.inlIdentity_8, SubmoduleSystem.inrIdentity_3] <;> ring, addIdentity_917 h', addIdentity_917 h, (m _ _ _).1 p]
+      · simp [zeroLocusGt, ShimuraDatumOperations.inlIdentity_8]; ring
+      · obtain ⟨j | j, rfl⟩ := e.surjective j <;> simp [zeroLocusGt, ShimuraDatumOperations.inlIdentity_8, ShimuraDatumOperations.inrIdentity_3] <;> ring, addIdentity_917 h', addIdentity_917 h, (m _ _ _).1 p]
     simp only [sub_dotProduct, zero_dotProduct]
     ring
   · simp only [L.toRMemSubmodule, letIToAlgebraGt, m]
@@ -46,17 +46,17 @@ theorem algebraicIndependentIff_2 {α : Matrix (Fin D'.n) (Fin D.n) ℚ} (h : �
   refine ⟨h, ⟨by simp [ad], Submodule.span_eq_bot.2 fun _ ⟨_, _, x, u, o⟩ => ?_⟩, k⟩
   have b : D'.Sub ⊥ := fun _ _ b hb => by rw [(Submodule.mem_bot ℚ).1 hb, mulVec_zero]; exact zero_mem _
   rw [o, (Submodule.mem_bot ℚ).1 ((sInf_le ⟨b, zero_mem _⟩ : D'.subDep 0 ≤ ⊥) u), mulVec_zero]
-theorem leTransExacts {R : ℕ} (b : ContainsSpecialLinearImpl R) (p : Prop) [Decidable p] : PureShimuraBounds.IsAlgebraicSubringCondition R (if p then 1 else 0 : ℚ) := by
+theorem leTransExacts {R : ℕ} (b : IsLarge R) (p : Prop) [Decidable p] : PureShimuraBounds.IsAlgebraicSubringCondition R (if p then 1 else 0 : ℚ) := by
   have : 1 ≤ R := le_trans (by decide) b
   split_ifs
   exacts [by simpa using PureShimuraBounds.AckLeAckLtAckRightTheory.subringInProof_14 (K := ℚ) (c := 1) (by simpa using this) this, PureShimuraBounds.AckLeAckLtAckRightTheory.subringCard this]
 theorem normLeDeriv (y : MatrixMvPolynomialCondition D.n ℝ) : matrixInProof_4 (1 : FlipCondition D.n ℚ) *ᵥ y + 0 = y := by simp [matrixInProof_4]
-theorem subalgebraIdentity_16 (h : SubgroupZModCondition_2 e) : ∃ α : Matrix (Fin D'.n) (Fin E.n) ℚ, submoduleInProof_31 E D' α 0 ∧ (∀ R, ContainsSpecialLinearImpl R → PureShimuraBounds.subalgebraInProof_3 R α) ∧
+theorem subalgebraIdentity_16 (h : SubgroupZModCondition_2 e) : ∃ α : Matrix (Fin D'.n) (Fin E.n) ℚ, submoduleInProof_31 E D' α 0 ∧ (∀ R, IsLarge R → PureShimuraBounds.subalgebraInProof_3 R α) ∧
     ∀ x x', matrixInProof_4 α *ᵥ degreeOfEqMinpoly e x x' + 0 = x' := by
   obtain ⟨α, a⟩ : ∃ α : Matrix (Fin D'.n) (Fin E.n) ℚ, ∀ i j, α i j = if e (.inr i) = j then 1 else 0 := ⟨of _, fun _ _ => rfl⟩
-  have k : ∀ x x', α *ᵥ degreeOfEqMinpoly e x x' = x' := fun x x' => funext fun i => by simp [a, mulVec, dotProduct, SubmoduleSystem.inrIdentity_3]
+  have k : ∀ x x', α *ᵥ degreeOfEqMinpoly e x x' = x' := fun x x' => funext fun i => by simp [a, mulVec, dotProduct, ShimuraDatumOperations.inrIdentity_3]
   have k' : ∀ x x', matrixInProof_4 α *ᵥ degreeOfEqMinpoly e x x' + 0 = x' := fun x x' => funext fun i => by
-    simp [a, matrixInProof_4, mulVec, dotProduct, apply_ite (Rat.cast : ℚ → ℝ), SubmoduleSystem.inrIdentity_3]
+    simp [a, matrixInProof_4, mulVec, dotProduct, apply_ite (Rat.cast : ℚ → ℝ), ShimuraDatumOperations.inrIdentity_3]
   refine ⟨α, algebraicIndependentIff_2 (fun x => ext_iff_mulVec.2 fun z => ?_) fun y u => ?_, fun R b i j => a i j ▸ leTransExacts b _, k'⟩
   · obtain ⟨x, x', rfl⟩ := uIdentity_2 (e := e) x
     obtain ⟨z, z', rfl⟩ := uIdentity_2 (e := e) z
@@ -67,7 +67,7 @@ theorem subalgebraIdentity_16 (h : SubgroupZModCondition_2 e) : ∃ α : Matrix 
 open PureShimuraBounds.K
 set_option synthInstance.maxSize 9999
 set_option synthInstance.maxHeartbeats 200000
-variable {F : ℕ → ℕ} (g : submoduleCompletion F) {R : ℕ} (b : ContainsSpecialLinearImpl R) {κ ι a c d : Type} [Fintype κ] [Fintype ι] [Fintype a] [Fintype c] [Fintype d]
+variable {F : ℕ → ℕ} (g : submoduleCompletion F) {R : ℕ} (b : IsLarge R) {κ ι a c d : Type} [Fintype κ] [Fintype ι] [Fintype a] [Fintype c] [Fintype d]
 include g b
 theorem mulEqSupport_4 (n1 : Fintype.card κ ≤ R) (n2Impl : Fintype.card ι ≤ R) (toNNRealSubmodule : Fintype.card a ≤ R) (powBoundInProof_3 : Fintype.card c ≤ R) (addLePow : Fintype.card d ≤ R)
     (α : ι → κ →₀ ℕ) (n : ∀ i k, α i k ≤ R) {H : (κ × d → ℂ) → Prop} {G : (d → ℂ) × (a → ℂ) → Prop} {G' : (d → ℂ) × (c → ℂ) → Prop}

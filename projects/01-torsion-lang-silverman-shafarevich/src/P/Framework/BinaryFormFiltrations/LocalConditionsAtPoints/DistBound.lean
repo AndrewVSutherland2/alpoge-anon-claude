@@ -55,7 +55,7 @@ include hg in
 theorem addMembership_31 (𝔟 : SaturatedFamily M) {m n : ℕ} {y : Fin (m + n) → M.W} (hy : y ∈ (𝔟.supportMemIdeal g (m + n)).1)
     (h : ∀ i : Fin (m + n), (i : ℕ) < n → y i = 0) :
     (fun j : Fin m => y ⟨n + j, by omega⟩) ∈ (𝔟.supportMemIdeal g m).1 := by
-  rw [← 𝔟.comapSubmoduleIdentity_12 hg m n, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction]
+  rw [← 𝔟.comapIdentity_12 hg m n, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction]
   convert hy using 1
   funext r
   simp only [arithmeticActionEqSum, polyMulMatrix, ← pow_add, coeff_X_pow]

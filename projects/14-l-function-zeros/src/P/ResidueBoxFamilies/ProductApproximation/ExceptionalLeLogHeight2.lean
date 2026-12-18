@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -8,7 +8,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowNonnegRpowAddTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowNonnegRpowAddTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition
 
@@ -27,7 +27,7 @@ theorem matrixMatrixUnfold {w : PairMemDomUpperData} {sc : UltrafilterTendstoAtT
   obtain ⟨S', hy⟩ := mvPolynomialInProof_2.mono hD hR ho hε S
   refine ⟨S', ?_⟩
   rw [hy]
-  exact artinLSeriesAct hU hδ hS
+  exact productApprox_mono hU hδ hS
 
 theorem xLePow_32 {ϑ : ℝ} (hValuePos_4 : 0 < ϑ) (X Y : ℝ) : ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → X ≤ x ∧ Y ≤ x ^ ϑ := by
   refine ⟨max X (max 1 ((max Y 1) ^ ϑ⁻¹)), fun x hx => ⟨le_trans (le_max_left _ _) hx, ?_⟩⟩
@@ -109,4 +109,4 @@ theorem exceptionalLeLogHeight {K C' : ℝ} {n : ℕ} (hK : 1 ≤ K) (hC' : 0 < 
     have h7 : 0 ≤ (n : ℝ) * Real.log n := mul_nonneg (by linarith) (by linarith)
     nlinarith
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowNonnegRpowAddTheory
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowNonnegRpowAddTheory

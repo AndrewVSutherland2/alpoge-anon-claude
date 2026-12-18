@@ -65,20 +65,20 @@ theorem unfoldMemSetOfEqGt {Γ Γ' : Type} {f : Γ → Γ'} (hf : Function.Injec
 theorem spanEqZero_22 (u : ℕ → w.A.M.F) : boxSum (Finset.range 0) u = 0 := by
   simp [boxSum]
 
-theorem comapSubmoduleZMod {σ : Type} [Fintype σ] [DecidableEq σ] {Q Q' : ℕ} [NeZero Q] [NeZero Q']
+theorem comapZMod {σ : Type} [Fintype σ] [DecidableEq σ] {Q Q' : ℕ} [NeZero Q] [NeZero Q']
     (y : FamImpl w (σ → ZMod Q')) (X : MixedSampleSpace → (σ → ZMod Q)) :
-    (FamilyOperations.comapSubmodule (zMod_251 σ Q) (FamilyOperations.uniqueApplySymmApply (zMod_251 σ Q))
+    (FamilyOperations.comap (zMod_251 σ Q) (FamilyOperations.uniqueApplySymmApply (zMod_251 σ Q))
         (ShiftedCoefficientFamilies.evalIdentity_2 (r := 0) (q := fun _ : σ × Fin 1 => Q') (fun _ : σ × Fin 1 => Q) none 1
-          (FamilyOperations.comapSubmodule (zMod_251 σ Q').symm (FamilyOperations.uniqueApplySymmApply (zMod_251 σ Q').symm) y))).Y X =
+          (FamilyOperations.comap (zMod_251 σ Q').symm (FamilyOperations.uniqueApplySymmApply (zMod_251 σ Q').symm) y))).Y X =
       (FamilyOperations.restrictImpl 1 (fun _ : σ => Q) y).Y X := by
-  dsimp only [FamilyOperations.comapSubmodule, FamImpl.comapSubmodule, ShiftedCoefficientFamilies.evalIdentity_2, FamilyOperations.restrictImpl]
+  dsimp only [FamilyOperations.comap, FamImpl.comap, ShiftedCoefficientFamilies.evalIdentity_2, FamilyOperations.restrictImpl]
   by_cases hU : ∃ U' : MixedSampleSpace → (σ → ZMod Q'), IsUniformLocal (pairVariables X U')
   · obtain ⟨U', hU'⟩ := hU
     have hU2Impl : IsUniformLocal (pairVariables (fun o => zMod_251 σ Q (X o)) (fun o => zMod_251 σ Q' (U' o))) :=
       FamilyOperations.comapGt (FamilyOperations.uniqueApplySymmApply ((zMod_251 σ Q).prodCongr (zMod_251 σ Q'))) _ hU'
     rw [FamilyOperations.pushIdentity _ _ _ hU2Impl, FamilyOperations.pushIdentity _ _ _ hU', unfoldMemSetOfEqGt (zMod_251 σ Q).injective]
     congr 1
-    dsimp only [ShiftedCoefficientFamilies.famZMod_10, ShiftedCoefficientFamilies.zModLift, FamilyOperations.famZMod_5, FamilyOperations.comapSubmodule, FamImpl.comapSubmodule, pairVariables]
+    dsimp only [ShiftedCoefficientFamilies.famZMod_10, ShiftedCoefficientFamilies.zModLift, FamilyOperations.famZMod_5, FamilyOperations.comap, FamImpl.comap, pairVariables]
     rw [spanEqZero_22, xIdentity, eqIffGt (zMod_251 σ Q').injective U']
     congr 2
     funext o α
@@ -131,7 +131,7 @@ theorem zModGt_79 {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEstim
     (hLogLePow_22 : Real.log Q' ≤ sc.T ^ (1 / 1000 : ℝ)) (J' : ∀ α, w.AtTopMeasureCondition sc Q' (p α))
     (J : ∀ α, w.AtTopMeasureCondition sc Q (p α)) (t : Γ → σ → ℤ) (ht : ∀ γ α, (|t γ α| : ℝ) * sc.T ^ 4 ≤ Q)
     (ρ : ℝ≥0) (hρ : 1 ≤ ρ) :
-    Le (fun (B : σ → ZMod Q) γ α => B α + ((t γ α : ℤ) : ZMod Q)) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    Le (fun (B : σ → ZMod Q) γ α => B α + ((t γ α : ℤ) : ZMod Q)) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       (ShiftedCoefficientFamilies.famInProof_14 (w := w) ρ t) (ResidueFamilyEstimates.oneInProof sc 6) := by
   have hLtOfLtOfLeIdentity : 0 < sc.T := lt_of_lt_of_le (by positivity) hT.1
   have coefficientNormInProof : 1 ≤ sc.T := le_trans (by norm_num) (powBoundInProof_1606 hT (x := 1) (by norm_num) |>.trans_eq (Real.rpow_one _))
@@ -143,7 +143,7 @@ theorem zModGt_79 {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEstim
   have hleInProof : Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ) := by linarith
   have hcell := fun α => ResidueFamilyEstimates.existsOneDivInvAnti hT hleInProof (J α)
   choose ζ hClosureIdentity hcellInProof using hcell
-  have hFamIdentity_10 : (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) = FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
+  have hFamIdentity_10 : (FamImpl.pi fun α => (ζ α).toFamImpl) = FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
     congr 1
     funext α
     exact hClosureIdentity α
@@ -174,21 +174,21 @@ theorem zModGt_79 {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEstim
     simpa [Fintype.card_prod] using hσ
   have hE := ShiftedCoefficientFamilies.zModGt_26 (w := w) (Φ := σ) (r := 0) (q := fun _ : σ × Fin (0 + 1) => Q')
     (q' := fun _ : σ × Fin (0 + 1) => Q) (Γ := Γ) hT none 1 (by push_cast; linarith)
-    (FamilyOperations.comapSubmodule (zMod_251 σ Q').symm (FamilyOperations.uniqueApplySymmApply (zMod_251 σ Q').symm)
-      (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+    (FamilyOperations.comap (zMod_251 σ Q').symm (FamilyOperations.uniqueApplySymmApply (zMod_251 σ Q').symm)
+      (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
     (fun γ p => t γ p.1) (fun γ p => ht γ p.1) hq hLe_67 hnm
   have hL := FamilyOperations.actGt_3 hE (zMod_251 σ Q)
-  have hN2 : FamilyOperations.CondSuccCondition (FamilyOperations.comapSubmodule (zMod_251 σ Q) (FamilyOperations.uniqueApplySymmApply (zMod_251 σ Q))
+  have hN2 : FamilyOperations.CondSuccCondition (FamilyOperations.comap (zMod_251 σ Q) (FamilyOperations.uniqueApplySymmApply (zMod_251 σ Q))
         (ShiftedCoefficientFamilies.evalIdentity_2 (r := 0) (q := fun _ : σ × Fin 1 => Q') (fun _ : σ × Fin 1 => Q) none 1
-          (FamilyOperations.comapSubmodule (zMod_251 σ Q').symm (FamilyOperations.uniqueApplySymmApply (zMod_251 σ Q').symm)
-            (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))))
-      (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ResidueFamilyEstimates.oneInProof sc 1 * √(Fintype.card σ)) := by
+          (FamilyOperations.comap (zMod_251 σ Q').symm (FamilyOperations.uniqueApplySymmApply (zMod_251 σ Q').symm)
+            (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))))
+      (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ResidueFamilyEstimates.oneInProof sc 1 * √(Fintype.card σ)) := by
     intro X hX
-    rw [comapSubmoduleZMod]
+    rw [comapZMod]
     exact hN1 X hX
   have hL2 := FamilyOperations.actInProof_3 hL hN2
   have hL3 : Le (fun (B : σ → ZMod Q) γ α => B α + ((t γ α : ℤ) : ZMod Q))
-      (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ShiftedCoefficientFamilies.famInProof_14 (w := w) 1 t) (ResidueFamilyEstimates.oneInProof sc 6) := by
+      (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ShiftedCoefficientFamilies.famInProof_14 (w := w) 1 t) (ResidueFamilyEstimates.oneInProof sc 6) := by
     refine actInProof_21 hL2 ?_ ?_ ?_
     · funext B γ
       funext α
@@ -217,7 +217,7 @@ theorem zModGt_55 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
       ∀ α, Nonempty (w.AtTopMeasureCondition sc Q' (p α)))
     (J : ∀ α, w.AtTopMeasureCondition sc Q (p α)) (t : Γ → σ → ℤ) (ht : ∀ γ α, (|t γ α| : ℝ) * sc.T ^ 4 ≤ Q)
     (ρ : ℝ≥0) (hρ : 1 ≤ ρ) :
-    Le (fun (B : σ → ZMod Q) γ α => B α + ((t γ α : ℤ) : ZMod Q)) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    Le (fun (B : σ → ZMod Q) γ α => B α + ((t γ α : ℤ) : ZMod Q)) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       (ShiftedCoefficientFamilies.famInProof_14 (w := w) ρ t) (ResidueFamilyEstimates.oneInProof sc 6) := by
   have hLtOfLtOfLeIdentity : 0 < sc.T := lt_of_lt_of_le (by positivity) hT.1
   have hBind : (1024 : ℝ) ≤ sc.T :=

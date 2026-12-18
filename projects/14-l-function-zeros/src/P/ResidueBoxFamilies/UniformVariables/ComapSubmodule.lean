@@ -79,8 +79,8 @@ private theorem distLeAdd_32 {sc : UltrafilterTendstoAtTopRepData} {q q' : ℕ} 
     have hZModConditionEqBy : ZModCondition_2 sc.τ E' (lieLeNorm X') := ⟨hInfinitePlaceIdentity, by linarith⟩
     have d₁ := h₁ E₀ (ZModCondition_2.mono distInProof_12 (by linarith))
     have d₂ := h₂ E' hZModConditionEqBy
-    have hcone : w.coneImpl P sc.n a E ⊞₂ entropyFiltration (w.A.res P) c = w.coneImpl P sc.n a E' ⊞₂ entropyFiltration (w.A.res P) c := by
-      simp only [PairMemDomUpperData.coneImpl, h7, ↓reduceDIte]
+    have hcone : w.localDigitFiltration P sc.n a E ⊞₂ entropyFiltration (w.A.res P) c = w.localDigitFiltration P sc.n a E' ⊞₂ entropyFiltration (w.A.res P) c := by
+      simp only [PairMemDomUpperData.localDigitFiltration, h7, ↓reduceDIte]
       rw [← (w.core P).rangeStepEq hc, ← (w.core P).coneIdentityMatrixEq, ← (w.core P).coneIdentityMatrixEq]
       congr 1
       have hs := ZeroFreeHalfPlane.Cone.spanRangeIdentity_3 (w.sys P h7) (fun d => ((κ d : ℤ) : ZMod ((P : ℕ) ^ sc.n))) J.of_applyInProof
@@ -90,9 +90,9 @@ private theorem distLeAdd_32 {sc : UltrafilterTendstoAtTopRepData} {q q' : ℕ} 
       exact hs
     rw [resIdentity_4 P hc]
     calc dist (w.A.reduceFiltration P (J.Y X) ⊞₂ entropyFiltration (w.A.res P) c) (w.A.reduceFiltration P (J'.Y X') ⊞₂ entropyFiltration (w.A.res P) c)
-        ≤ dist (w.A.reduceFiltration P (J.Y X) ⊞₂ entropyFiltration (w.A.res P) c) (w.coneImpl P sc.n a E₀ ⊞₂ entropyFiltration (w.A.res P) c) +
-          dist (w.coneImpl P sc.n a E₀ ⊞₂ entropyFiltration (w.A.res P) c) (w.coneImpl P sc.n a E ⊞₂ entropyFiltration (w.A.res P) c) +
-          dist (w.coneImpl P sc.n a E ⊞₂ entropyFiltration (w.A.res P) c) (w.A.reduceFiltration P (J'.Y X') ⊞₂ entropyFiltration (w.A.res P) c) :=
+        ≤ dist (w.A.reduceFiltration P (J.Y X) ⊞₂ entropyFiltration (w.A.res P) c) (w.localDigitFiltration P sc.n a E₀ ⊞₂ entropyFiltration (w.A.res P) c) +
+          dist (w.localDigitFiltration P sc.n a E₀ ⊞₂ entropyFiltration (w.A.res P) c) (w.localDigitFiltration P sc.n a E ⊞₂ entropyFiltration (w.A.res P) c) +
+          dist (w.localDigitFiltration P sc.n a E ⊞₂ entropyFiltration (w.A.res P) c) (w.A.reduceFiltration P (J'.Y X') ⊞₂ entropyFiltration (w.A.res P) c) :=
           dist_triangle4 _ _ _ _
       _ ≤ (sc.e + 0) + (4 * binEntropyBound (τ₀ + sc.τ) sc.T + 0) + (sc.e + 0) := by
           refine add_le_add (add_le_add ?_ ?_) ?_
@@ -208,8 +208,8 @@ theorem comapSubmodule_6 (_hT : TendstoNhdsCondition sc) (cardInProof_142 : (Fin
     [∀ α, NeZero (Q₀ α)] [∀ α, NeZero (Q α)] {a : σ → ℕ → ℝ → ℝ≥0} (hQ : ∀ α, (Q α : ℝ) * sc.T ^ 4 ≤ Q₀ α)
     (logInProof_167 : ∀ α, Real.log (Q₀ α) ≤ sc.T ^ (1 / 1000 : ℝ)) (J₀ : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (a α))
     (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (a α)) :
-    CondSuccCondition (distDistBound 1 Prod.fst (comapSubmodule _ (zModGt_10 (Q₀ := Q₀) (Q := Q)) (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
-      (distDistBound 1 Prod.fst (comapSubmodule Prod.snd toFunInvFunMap (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+    CondSuccCondition (distDistBound 1 Prod.fst (comap _ (zModGt_10 (Q₀ := Q₀) (Q := Q)) (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+      (distDistBound 1 Prod.fst (comap Prod.snd toFunInvFunMap (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
       (Fintype.card σ * (50 * sc.e + 4 * binEntropyBound (2 * (sc.T ^ 4)⁻¹ + sc.τ) sc.T)) := by
   intro Z hZImpl
   have one : ∀ x : w.A.M.F, (1 : ℝ≥0) • x = x := fun x => by simp

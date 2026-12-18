@@ -106,47 +106,47 @@ theorem multBound_3 {k : ℕ} (T : Finset (FinitePlace K))
     (Finset.prod_le_prod₀ (fun v _ => hvImpl v) hQ) (Finset.prod_nonneg fun v _ => hvImpl v)
     (Finset.prod_nonneg fun w _ => pow_nonneg ((hw w).trans (hP w)) _)
 
-theorem logBound_134 {k d R₁ R₂ : ℕ} {relativeLogHeightImpl logBoundRelativeLogHeight Θ Δ D CastCharZeroIntegerData Bd ρ hSingleIdentity_10 M c₂ subalgebraInProof_5 completionIdentity : ℝ}
-    (hrel0 : 0 < relativeLogHeightImpl) (hCompletionIdentityPos : 0 < completionIdentity) (hCwImpl : 0 < CastCharZeroIntegerData) (hBd : 0 < Bd) (kInProof : 0 ≤ ρ)
+theorem logBound_134 {k d R₁ R₂ : ℕ} {argumentInProof_157 logBoundRelativeLogHeight Θ Δ D CastCharZeroIntegerData Bd ρ hSingleIdentity_10 M c₂ subalgebraInProof_5 completionIdentity : ℝ}
+    (hrel0 : 0 < argumentInProof_157) (hCompletionIdentityPos : 0 < completionIdentity) (hCwImpl : 0 < CastCharZeroIntegerData) (hBd : 0 < Bd) (kInProof : 0 ≤ ρ)
     (hValueNonneg_68 : 0 ≤ hSingleIdentity_10) (hM0Impl : 0 < M) (hc₂ : 0 < c₂) (carrierInProof_16 : 0 < subalgebraInProof_5) (hFrameIdentity_4 : 0 ≤ Θ) (hD0 : 0 ≤ D)
-    (hrel : relativeLogHeightImpl ≤ logBoundRelativeLogHeight) (hΘ : logBoundRelativeLogHeight ≤ Θ * (c₂ ^ d * relativeLogHeightImpl) ^ R₁) (hΔ : 1 ≤ Δ)
+    (hrel : argumentInProof_157 ≤ logBoundRelativeLogHeight) (hΘ : logBoundRelativeLogHeight ≤ Θ * (c₂ ^ d * argumentInProof_157) ^ R₁) (hΔ : 1 ≤ Δ)
     (hD : 1 ≤ D * (subalgebraInProof_5 ^ d) ^ R₂) (hmainImpl : D ^ k * Δ * Θ ≤ CastCharZeroIntegerData ^ d * Bd ^ d * ρ ^ d * hSingleIdentity_10 ^ k)
     (hM : hSingleIdentity_10 ≤ M) (hρ : ρ * completionIdentity ≤ 1) :
-    Real.log relativeLogHeightImpl + d * Real.log completionIdentity ≤ d * Real.log CastCharZeroIntegerData + d * Real.log Bd + k * Real.log M +
-      R₁ * (d * Real.log c₂ + Real.log relativeLogHeightImpl) + k * (R₂ * (d * Real.log subalgebraInProof_5)) := by
-  have hq₁ : 0 < (c₂ ^ d * relativeLogHeightImpl) ^ R₁ := by positivity
+    Real.log argumentInProof_157 + d * Real.log completionIdentity ≤ d * Real.log CastCharZeroIntegerData + d * Real.log Bd + k * Real.log M +
+      R₁ * (d * Real.log c₂ + Real.log argumentInProof_157) + k * (R₂ * (d * Real.log subalgebraInProof_5)) := by
+  have hq₁ : 0 < (c₂ ^ d * argumentInProof_157) ^ R₁ := by positivity
   have hq₂ : 0 < (subalgebraInProof_5 ^ d) ^ R₂ := by positivity
-  have h1 : relativeLogHeightImpl ≤ (D ^ k * Δ * Θ) * (c₂ ^ d * relativeLogHeightImpl) ^ R₁ * ((subalgebraInProof_5 ^ d) ^ R₂) ^ k := by
+  have h1 : argumentInProof_157 ≤ (D ^ k * Δ * Θ) * (c₂ ^ d * argumentInProof_157) ^ R₁ * ((subalgebraInProof_5 ^ d) ^ R₂) ^ k := by
     have honeImpl : (1 : ℝ) ≤ Δ * (D * (subalgebraInProof_5 ^ d) ^ R₂) ^ k :=
       one_le_mul_of_one_le_of_one_le hΔ (one_le_pow₀ hD)
-    calc relativeLogHeightImpl ≤ Θ * (c₂ ^ d * relativeLogHeightImpl) ^ R₁ := hrel.trans hΘ
-      _ ≤ Θ * (c₂ ^ d * relativeLogHeightImpl) ^ R₁ * (Δ * (D * (subalgebraInProof_5 ^ d) ^ R₂) ^ k) :=
+    calc argumentInProof_157 ≤ Θ * (c₂ ^ d * argumentInProof_157) ^ R₁ := hrel.trans hΘ
+      _ ≤ Θ * (c₂ ^ d * argumentInProof_157) ^ R₁ * (Δ * (D * (subalgebraInProof_5 ^ d) ^ R₂) ^ k) :=
         le_mul_of_one_le_right (mul_nonneg hFrameIdentity_4 hq₁.le) honeImpl
       _ = _ := by ring
-  have h2 : relativeLogHeightImpl ≤ (CastCharZeroIntegerData ^ d * Bd ^ d * ρ ^ d * M ^ k) * (c₂ ^ d * relativeLogHeightImpl) ^ R₁ *
+  have h2 : argumentInProof_157 ≤ (CastCharZeroIntegerData ^ d * Bd ^ d * ρ ^ d * M ^ k) * (c₂ ^ d * argumentInProof_157) ^ R₁ *
       ((subalgebraInProof_5 ^ d) ^ R₂) ^ k := by
     refine h1.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
       (hmainImpl.trans ?_) hq₁.le) (by positivity))
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hValueNonneg_68 hM k) (by positivity)
-  have h3 : relativeLogHeightImpl * completionIdentity ^ d ≤
-      CastCharZeroIntegerData ^ d * Bd ^ d * M ^ k * (c₂ ^ d * relativeLogHeightImpl) ^ R₁ * ((subalgebraInProof_5 ^ d) ^ R₂) ^ k := by
-    calc relativeLogHeightImpl * completionIdentity ^ d ≤ (CastCharZeroIntegerData ^ d * Bd ^ d * ρ ^ d * M ^ k) * (c₂ ^ d * relativeLogHeightImpl) ^ R₁ *
+  have h3 : argumentInProof_157 * completionIdentity ^ d ≤
+      CastCharZeroIntegerData ^ d * Bd ^ d * M ^ k * (c₂ ^ d * argumentInProof_157) ^ R₁ * ((subalgebraInProof_5 ^ d) ^ R₂) ^ k := by
+    calc argumentInProof_157 * completionIdentity ^ d ≤ (CastCharZeroIntegerData ^ d * Bd ^ d * ρ ^ d * M ^ k) * (c₂ ^ d * argumentInProof_157) ^ R₁ *
           ((subalgebraInProof_5 ^ d) ^ R₂) ^ k * completionIdentity ^ d := mul_le_mul_of_nonneg_right h2 (by positivity)
-      _ = (CastCharZeroIntegerData ^ d * Bd ^ d * M ^ k * (c₂ ^ d * relativeLogHeightImpl) ^ R₁ * ((subalgebraInProof_5 ^ d) ^ R₂) ^ k) *
+      _ = (CastCharZeroIntegerData ^ d * Bd ^ d * M ^ k * (c₂ ^ d * argumentInProof_157) ^ R₁ * ((subalgebraInProof_5 ^ d) ^ R₂) ^ k) *
           (ρ * completionIdentity) ^ d := by ring
-      _ ≤ (CastCharZeroIntegerData ^ d * Bd ^ d * M ^ k * (c₂ ^ d * relativeLogHeightImpl) ^ R₁ * ((subalgebraInProof_5 ^ d) ^ R₂) ^ k) * 1 :=
+      _ ≤ (CastCharZeroIntegerData ^ d * Bd ^ d * M ^ k * (c₂ ^ d * argumentInProof_157) ^ R₁ * ((subalgebraInProof_5 ^ d) ^ R₂) ^ k) * 1 :=
           mul_le_mul_of_nonneg_left (pow_le_one₀ (mul_nonneg kInProof hCompletionIdentityPos.le) hρ) (by positivity)
       _ = _ := mul_one _
   have h4 := Real.log_le_log (by positivity) h3
-  rw [Real.log_mul (by positivity : relativeLogHeightImpl ≠ 0) (by positivity : completionIdentity ^ d ≠ 0),
-    Real.log_mul (by positivity : CastCharZeroIntegerData ^ d * Bd ^ d * M ^ k * (c₂ ^ d * relativeLogHeightImpl) ^ R₁ ≠ 0)
+  rw [Real.log_mul (by positivity : argumentInProof_157 ≠ 0) (by positivity : completionIdentity ^ d ≠ 0),
+    Real.log_mul (by positivity : CastCharZeroIntegerData ^ d * Bd ^ d * M ^ k * (c₂ ^ d * argumentInProof_157) ^ R₁ ≠ 0)
       (by positivity : ((subalgebraInProof_5 ^ d) ^ R₂) ^ k ≠ 0),
     Real.log_mul (by positivity : CastCharZeroIntegerData ^ d * Bd ^ d * M ^ k ≠ 0)
-      (by positivity : (c₂ ^ d * relativeLogHeightImpl) ^ R₁ ≠ 0),
+      (by positivity : (c₂ ^ d * argumentInProof_157) ^ R₁ ≠ 0),
     Real.log_mul (by positivity : CastCharZeroIntegerData ^ d * Bd ^ d ≠ 0) (by positivity : M ^ k ≠ 0),
     Real.log_mul (by positivity : CastCharZeroIntegerData ^ d ≠ 0) (by positivity : Bd ^ d ≠ 0)] at h4
   simp only [Real.log_pow] at h4
-  rw [Real.log_mul (by positivity : c₂ ^ d ≠ 0) (by positivity : relativeLogHeightImpl ≠ 0), Real.log_pow] at h4
+  rw [Real.log_mul (by positivity : c₂ ^ d ≠ 0) (by positivity : argumentInProof_157 ≠ 0), Real.log_pow] at h4
   linarith
 
 theorem logLePow_18 {n k R : ℕ} (hk : k ≤ n) (hR : 1 ≤ R) {h₁ : ℝ} (hh₁ : 0 ≤ h₁) :

@@ -66,7 +66,7 @@ theorem toLexIdentity (k : SchemeBranchSmoothCurveIntegralData) (prodEqZero : Un
     adapted := pointsCondition_3 k prodEqZero (pointsCondition_4 k prodEqZero), frames := modelPre_2 k prodEqZero (pointsCondition_4 k prodEqZero) (hTsubHTcard k prodEqZero)
     parInProof_11 := spanCondition k prodEqZero (genTop k prodEqZero mapDomainEqDegree) keep, span := finiteDimensionalHspan k prodEqZero keep, ideal := spanCondition_3 k prodEqZero
     parInProof_2 := spanCondition_2 k prodEqZero mapDomainEqDegree (finiteDimensionalHspan k prodEqZero keep) (spanCondition_3 k prodEqZero) (spanCondition_5 k prodEqZero), arithmeticCondition_134 := lamSubIff k prodEqZero can
-    zeros := ringsOver k prodEqZero, parInProof_15 := arithmeticCondition_34 k, isDedekindDomainNeIsIntegral := hliftMulIdentity k prodEqZero, closure := isAlgClosedCharZero_2 k
+    zeros := ringsOver k prodEqZero, parInProof_15 := arithmeticCondition_34 k, exists_ext := hliftMulIdentity k prodEqZero, closure := isAlgClosedCharZero_2 k
     repIdentity_3 := familyLift k, parInProof_9 := valuationSubringSup k, bounded := adjoinSimpleGen k prodEqZero aMemB
     parInProof_6 := meanHd k prodEqZero aMemB, glue := domHmono k, elimExtend := familyMean k prodEqZero, idealIdentity_8 := hoverNeIff, aMemB := aMemB
     parInProof_12 := finInProof_2, parInProof_13 := integralIdentity, vert := meanAnalyticAt k (isAlgClosedCharZero_2 k) aMemB (meanInfinite k hoverNeIff aMemB (meanSubmodule k prodEqZero aMemB)) finInProof_2 integralIdentity }

@@ -12,7 +12,7 @@ open PureShimura PureShimura.Dt Matrix MvPolynomial
 open SiegelOptimalBounds (MvPolynomialEvalCondition_5 SubfieldWittVectorCondition)
 open MixedSiegelBounds (MvPolynomialUnivCondition)
 
-def mvPowerSeries_3 (D : Dt) (R : ℕ) : Prop := ContainsSpecialLinearImpl R ∧ MatrixDerivationCondition D.L R ∧ MvPolynomialMatrixCondition ℝ R D.y₀
+def mvPowerSeries_3 (D : Dt) (R : ℕ) : Prop := IsLarge R ∧ MatrixDerivationCondition D.L R ∧ MvPolynomialMatrixCondition ℝ R D.y₀
 def subalgebraInProof_3 {σ τ : Type} (R : ℕ) (α : Matrix σ τ ℚ) : Prop := ∀ i j, IsAlgebraicSubringCondition R (α i j)
 def subringMvPolynomial {n : ℕ} (R : ℕ) (γ : memPts n) : Prop := ∀ i j, |γ.1 i j| ≤ R ∧ |γ⁻¹.1 i j| ≤ R
 def subringInProof (M R : ℕ) : Prop := 0 < M ∧ 3 ∣ M ∧ M ≤ R
@@ -60,12 +60,12 @@ structure ExplicitInequalitiesImpl : Prop where
   grImpl : ∀ D D' α z M M' R, mvPowerSeries_3 D R → mvPowerSeries_3 D' R → subringInProof M R → subringInProof M' R → subalgebraInProof_3 R α → MvPolynomialMatrixCondition ℝ R z → submoduleInProof_31 D D' α z →
     ElimCardValuationSubringCondition (F R) (MatrixCardCondition D.X ((S.C D).θ M) fun y => (S.C D').θ M' (matrixInProof_4 α *ᵥ y + z))
 def GeneralTypeCardCondition : Prop := ∃ S, ExplicitInequalitiesImpl F S
-def ContainsSpecialLinearPtsCondition : Prop := ∀ n (L : LieLattice n) R, ContainsSpecialLinearImpl R → MatrixDerivationCondition L R → ∀ J ∈ pts L, ∃ J' ∈ hermitianDomain L J, MvPolynomialMatrixCondition ℝ (F R) J'
+def ContainsSpecialLinearPtsCondition : Prop := ∀ n (L : LieLattice n) R, IsLarge R → MatrixDerivationCondition L R → ∀ J ∈ pts L, ∃ J' ∈ hermitianDomain L J, MvPolynomialMatrixCondition ℝ (F R) J'
 def SubmoduleIsHomogeneousCondition : Prop := ∀ D R, mvPowerSeries_3 D R → SubMembershipArithmeticAction_5 D (F R) ∧ FlipConditionCondition D R (F R) ∧ ∀ M, 0 < M → M ≤ R → SubMembershipSubgroupCondition D M (F R)
 def ContainsSpecialLinearCondition : Prop := ∀ D R, mvPowerSeries_3 D R → SubalgebraSubIffCondition (S.C D) (F R)
 def AffineHeightInlIdentityCondition : Prop := ∀ D R, mvPowerSeries_3 D R → SubalgebraSubIffCondition_2 (S.C D) (F R)
 def ContainsSpecialLinearPderivCondition : Prop := ∀ D R, mvPowerSeries_3 D R → SubalgebraValuationPrimesCondition_2 (S.C D) (F R)
-def ToRCondition : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) b, ContainsSpecialLinearImpl b → D.n ≤ b → IsAlgebraicSubringCondition b (C.ζ 3) → SubalgebraSubIffCondition C b → SubalgebraSubIffCondition_2 C b → SubalgebraValuationPrimesCondition_2 C b → SubMembershipUnivCondition C (A 1 b)
+def ToRCondition : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) b, IsLarge b → D.n ≤ b → IsAlgebraicSubringCondition b (C.ζ 3) → SubalgebraSubIffCondition C b → SubalgebraSubIffCondition_2 C b → SubalgebraValuationPrimesCondition_2 C b → SubMembershipUnivCondition C (A 1 b)
 def pderivDivisibility (n b δ e : ℕ) : ℕ := iteratedTower (n ^ 2 + 60) (δ + e + b)
 def BinaryPolynomialTopCondition : Prop := ∀ D R, mvPowerSeries_3 D R → NormedAddCommGroupNormedSpace_2 D ((S.C D).θ 3) (F R) (pderivDivisibility D.n (F R))
 def SubmoduleCardCondition_6 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData), ∃ b, NormedAddCommGroupNormedSpace_2 D (C.θ 3) b (pderivDivisibility D.n b)
@@ -75,13 +75,13 @@ def NcardDimCondition (D : Dt) {κ : Type} (θ : MatrixMvPolynomialCondition D.n
   {W | SiegelModularVarieties.F.Optimal D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) D.subMembershipSubalgebra V W}.Finite ∧ ({W | SiegelModularVarieties.F.Optimal D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) D.subMembershipSubalgebra V W}.ncard : ℝ) ≤ ω ∧
     ∀ W, SiegelModularVarieties.F.Optimal D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) D.subMembershipSubalgebra V W → ∀ c : Fin (SiegelModularVarieties.F.dim D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) W + 2) → κ, ∃ (e : ℕ) (P : MvPolynomial _ ℂ),
       (e : ℝ) ≤ ω ∧ P ≠ 0 ∧ SubfieldWittVectorCondition K e P ∧ ∀ y ∈ W, eval (θ y ∘ c) P = 0
-def ContainsSpecialLinearCondition_15 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) b c, ContainsSpecialLinearImpl b → D.n ≤ b → C.r 3 ≤ b → IsAlgebraicSubringCondition b (C.ζ 3) → SubMembershipUnivCondition C b → NormedAddCommGroupNormedSpace_2 D (C.θ 3) b c →
+def ContainsSpecialLinearCondition_15 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) b c, IsLarge b → D.n ≤ b → C.r 3 ≤ b → IsAlgebraicSubringCondition b (C.ζ 3) → SubMembershipUnivCondition C b → NormedAddCommGroupNormedSpace_2 D (C.θ 3) b c →
   ∀ δ d e K V, 0 < e → FinitelyGeneratedOfDegree d K → MvPolynomialEvalCondition_5 D.X (C.θ 3) K δ V →
     NcardDimCondition D (C.θ 3) K ((iteratedTower 3 b * (c (δ + 1) (iteratedTower 2 b * e) + 1)) ^ 8 * (d : ℝ) ^ (1 / (e : ℝ))) V ∧
     ∀ W, SiegelModularVarieties.F.Optimal D.X (SiegelModularVarieties.F.isHomogeneousIdentity (C.θ 3)) D.subMembershipSubalgebra V W → ∃ U y, D.IntegralIdentityLogCondition U y ∧ IsLeast {S | D.subMembershipSubalgebra S ∧ W ⊆ S} (fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U y)) ∧
       AdelicGaloisAction.SubmoduleSpanCondition U ((iteratedTower 3 b * (c (δ + 1) (iteratedTower 2 b) + 1) * d) ^ iteratedTower 2 b)
 structure polynomialInProof_3 {D : Dt} (C : D.BaseBaseIsAlgebraicYData) (M b : ℕ) : Prop where
-  factorialBound : ContainsSpecialLinearImpl b ∧ D.n ≤ b ∧ subringInProof M b
+  factorialBound : IsLarge b ∧ D.n ≤ b ∧ subringInProof M b
   nm : matrixInProof_2 C 3 b ∧ matrixInProof_2 C M b
   grImpl : ∀ γ ∈ D.subMembership 1, ElimCardValuationSubringCondition b (MatrixCardCondition D.X (C.θ M) fun y => C.θ M (arithmeticAction γ y)) ∧ ElimCardValuationSubringCondition b (MatrixCardCondition D.X (C.θ M) (C.θ 3))
   gen : SubMembershipSubgroupCondition D M b
@@ -92,7 +92,7 @@ def PolynomialMonotoneCondition : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebrai
 def PolynomialMonotoneConditionCondition : Prop := ∀ (D : Dt) M, 0 < M → 3 ∣ M → ∃ (C : D.BaseBaseIsAlgebraicYData) (b : ℕ), polynomialInProof_3 C M b
 def MonotoneConditionUniformCondition : Prop := PolynomialMonotoneConditionCondition → PolynomialMonotoneCondition → (MonotoneCondition_8 → UniformImpl) ∧ (SubmoduleCardCondition_6 → ExplicitConstantsFormImpl)
 structure SubringLamCondition : Prop where
-  grImpl : submoduleCompletion F ∧ ∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 10 R
+  grImpl : submoduleCompletion F ∧ ∀ R, IsLarge R → F R ≤ ack 10 R
   nm : ExplicitInequalitiesImpl F S
   y0Impl : ContainsSpecialLinearPtsCondition F
   red : SubmoduleIsHomogeneousCondition F

@@ -33,7 +33,7 @@ def RedAlgebraMapMapAlgebraMapOnFunData (C : ℕ) (l : Λ) (j : Fin n) (z : ℝ)
       dist (A.reduceFiltration p y) ((𝒥 p h h').comb (fun _ : Unit => E) fun q => if q.2 = (l, j) then 1 else 0) ≤
         2 * t⁻¹ ^ 5
 
-abbrev zilberPinkHeightsIdentity (t : ℝ) (Λ : Finset ℝ) : ℝ := ∑ l ∈ Λ, ResidueGeometry.lo (subringMembership t) l ^ 2 * ResidueGeometry.windowMass (subringMembership t)
+abbrev windowSecondMoment (t : ℝ) (Λ : Finset ℝ) : ℝ := ∑ l ∈ Λ, ResidueGeometry.lo (subringMembership t) l ^ 2 * ResidueGeometry.windowMass (subringMembership t)
 abbrev subringMembership_3 (t : ℝ) (Λ : Finset ℝ) : ℝ := ∑ l ∈ Λ, ResidueGeometry.lo (subringMembership t) l * ResidueGeometry.windowMass (subringMembership t)
 
 structure PrimesResLargeErrData (b C : ℕ) (J t : ℝ) (Λ : Finset ℝ) (ζ : ∀ P : Nat.Primes, BotStepLinesCases (p := P) (A.res P) n) : Prop where
@@ -79,7 +79,7 @@ theorem RedAlgebraMapMapAlgebraMapOnFunData.polynomialIdentity (h : RedAlgebraMa
 
 theorem PrimesResLargeErrData.existsErrLog {c : ℝ} (hA : d.NumberFieldAlgebraMapCondition c) {b : ℕ} {ζ} (h : PrimesResLargeErrData d b C J t Λ ζ) (j : Fin n)
     (hz : C * t ≤ z) (hz' : z ≤ 2 * J) (size : ResidueGeometry.MeasureUniformOnCondition J z L) : ∃ y supportLeLog err,
-      (A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y ⌊t ^ (b + 5)⌋₊) ∧ PrimesResSubmoduleErrData d c b C J t (zilberPinkHeightsIdentity t Λ) ζ j z L y supportLeLog err := by
+      (A.IsFiniteStepGenerated y ∧ BinaryForms.IsIntegerStepWithin y ⌊t ^ (b + 5)⌋₊) ∧ PrimesResSubmoduleErrData d c b C J t (windowSecondMoment t Λ) ζ j z L y supportLeLog err := by
   classical
   obtain ⟨ht, mem, card, 𝒥, hζ, h⟩ := h
   obtain ⟨hη, existsCongr⟩ := valueNonneg_19 ht

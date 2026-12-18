@@ -2,7 +2,7 @@ import P.DiophantineApplications.WronskianRatioBounds.Arithmetic
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 theorem powIdentity_1001 (y N : Γ) : y * N ^ 9 = N * y * (N * N * N * N) ^ 2 := by
   first
@@ -200,7 +200,7 @@ theorem powIdentity_1047 [CharZero F] (w : Valuation F Γ) (δ : F → F) {a : F
     rw [map_mul, ← hee]
     exact mul_le_mul' (hla 0 1) (w.map_add_le (w.map_sub_le (hla 0 1) (hla 0 2)) (hla 0 3))
 
-theorem binaryPolynomial_12 : binaryPolynomialBinaryPolynomial_4.BinaryPolynomialImpl := by
+theorem binaryPolynomial_12 : binaryPolynomialBinaryPolynomial_4.EqualValuationWronskianBound := by
   intro K F _ _ _ _ D w δ a ζ X h2 hz s hO hu
   exact powIdentity_1047 w δ h2 hz s hO hu
 

@@ -61,12 +61,12 @@ theorem RenamingDisjointCondition.comapBound [W.IsDense] {y : W.M.F} (h : Renami
   obtain ⟨α, h₀, h₁⟩ := GaussianGeometry.IsDense.exists_ne_zero_ne_one (W := W)
   refine ((submoduleSize_3 I).sEqStep y).2 ((isClosedInProof_6 _ _).closure_subset
     (Metric.mem_closure_iff.2 fun ε hε => ?_))
-  obtain ⟨J, z, isOpenMemTarget, -, uniformMordellCountSharpEqRoot⟩ := distLeRange_2 y (half_pos hε)
+  obtain ⟨J, z, isOpenMemTarget, -, argumentInProof_166⟩ := distLeRange_2 y (half_pos hε)
   obtain ⟨D, hd, hJImpl⟩ : ∃ D, Disjoint I D ∧ J ⊆ I ∪ D := ⟨J \ I, Finset.disjoint_sdiff, by grind⟩
   have topInProof := submoduleSize_3 (W := W) (I ∪ D)
   have cc := isClosedProjIdentity topInProof
   have hz : IdealIndRenameBindData (entropyFiltration W (submoduleSize (I ∪ D))) (negCoordinateFiltration W (I ∪ D)) z := (topInProof.sEqStep z).1 fun t =>
-    submoduleSize_10 (FiniteMassSubmoduleSystem.impMonoSubset (moveSubset hJImpl) (FiniteMassSubmoduleSystem.sMembership_3 (uniformMordellCountSharpEqRoot t)))
+    submoduleSize_10 (FiniteMassSubmoduleSystem.impMonoSubset (moveSubset hJImpl) (FiniteMassSubmoduleSystem.sMembership_3 (argumentInProof_166 t)))
   have top : L2Filtration.PairingsCancelOnSteps (entropyFiltration W (submoduleSize D)) (negCoordinateFiltration W D) (entropyFiltration W (submoduleSize (I ∪ D))) := by
     have := W.valuationBound_40 (valuationBound_102 D) (valuationBound_102 I) hd.symm
     rwa [addIdentity_13, Finset.union_comm] at this

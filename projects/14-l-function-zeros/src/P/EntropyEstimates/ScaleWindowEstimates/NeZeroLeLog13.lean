@@ -78,7 +78,7 @@ theorem neZeroLeLog_15 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
     ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
     ∀ (B' : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N), IsUniformLocal (pairVariables B' X) →
       dist ((arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X ⊞₂ entropyFiltration w.A.toGaussianGeometry B')
-        ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤
+        ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤
         ResidueFamilyEstimates.oneInProof sc 2 := by
   obtain ⟨C₁, c₁, hS⟩ := neZeroLeLog_3 hH
   refine ⟨C₁, 27 * c₁ + 600, ?_⟩

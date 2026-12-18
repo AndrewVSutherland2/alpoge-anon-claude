@@ -10,7 +10,7 @@ open ValuationHeightToolkit (Over valueGroupInProof)
 open Fintype (card)
 open UniformBoundedness.ReductionModP.J (evalInProof)
 
-theorem cardBound_37 (fixedFieldMemIcc : UniformPoints.W.NumberFieldSubmoduleCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (fix : UniformPoints.W.CharZeroIsAlgClosedCondition) (s e B C : ℕ)
+theorem cardBound_37 (fixedFieldMemIcc : UniformPoints.W.NumberFieldSubmoduleCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (fix : UniformPoints.W.CharZeroIsAlgClosedCondition) (s e B C : ℕ)
     (tb : (fun s B : ℕ => DerivationSubringCondition fun k K σ _ _ _ _ _ => IsAlgClosed k → Uncountable k → ∀ M ≤ s, ∀ x : Fin M → K, 1 ∈ range x → adjoin k (range x) = ⊤ → ValuationSubmonoidCondition k s x → ∀ U : Fin (B + 1) → Fin s → K,
   (∀ i, U i ≠ 0 ∧ ∀ l, U i l ∈ UniformBounds.aevalIdentity_2 k x ^ s) → ∃ i j, i < j ∧ ∃ g, ∀ J, ∃ φ ≠ (0 : K), ∀ O b, RangeIsAlgClosedCondition k x σ O b → O.valuation φ * valueGroupInProof O (U j) ^ J ≤ valueGroupInProof O (U i) ^ J * ht x O ^ g) (B + s) C)
     (gam : (fun s e : ℕ => UniformPoints.W.IsTranscendenceBasisSubringCondition s fun k K σ _ _ _ _ _ D M x l => ∀ m > 0, m < l → ∀ O b (J : σ → Fin M) π, RelativeInequalityAtElimCondition k x O b J → IooCarrierCondition O π → singleIdentityLeD D (l * (2 * s + 1)) O π ∨
@@ -103,7 +103,7 @@ theorem cardBound_37 (fixedFieldMemIcc : UniformPoints.W.NumberFieldSubmoduleCon
   have h0 := mul_ne_zero (mul_ne_zero toOverBaseChange (pow_ne_zero (l * (g + 1)) (div_ne_zero (castAddEqEval j) (castAddEqEval i)))) (pow_ne_zero ((δ + 1) * (g + 1)) existsAnalyticAtMulPos.2.1)
   exact isHomogeneousIdentity.tb.1.transcendental ne.some (vanishingIdealIff top x1 h0 al _)
 
-theorem sMemEval (tb : UniformPoints.W.IsAlgClosedRangeCondition) (gam : UniformPoints.W.CardValuationCondition) (emb : UniformPoints.W.IsAlgClosedAlgCondition) (fix : UniformPoints.W.CharZeroIsAlgClosedCondition) (fixedFieldMemIcc : UniformPoints.W.NumberFieldSubmoduleCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) : UniformPoints.W.SubringPullCondition := by
+theorem sMemEval (tb : UniformPoints.W.IsAlgClosedRangeCondition) (gam : UniformPoints.W.CardValuationCondition) (emb : UniformPoints.W.IsAlgClosedAlgCondition) (fix : UniformPoints.W.CharZeroIsAlgClosedCondition) (fixedFieldMemIcc : UniformPoints.W.NumberFieldSubmoduleCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) : UniformPoints.W.SubringPullCondition := by
   obtain ⟨gam_2, idealMvPolynomial_4, tb⟩ := tb
   obtain ⟨cG, morMvPolynomialGt, gam⟩ := gam
   obtain ⟨subalgebraMatrixOfReal, pE, emb⟩ := emb

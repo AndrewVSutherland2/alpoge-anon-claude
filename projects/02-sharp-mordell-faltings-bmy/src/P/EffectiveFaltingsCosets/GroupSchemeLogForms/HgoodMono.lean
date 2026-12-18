@@ -30,7 +30,7 @@ theorem hgoodMono : LiftPairCondition := by
   have hEImpl : ∀ (L : Type) [Field L] [Algebra k L] (P : ω.Point L) x, P.SrcCompatAevalIffTgtData x → T.SrcCompatAevalIffTgtData ((E L).symm P) x :=
     fun L _ _ P x h => (hE L _ x).mp (by rwa [Equiv.apply_symm_apply])
   have hat : ∀ (L : Type) [Field L] [Algebra k L] (P : T.Pt L) (b : Fin (r + 1)) x, T.SrcCompatAevalIffTgtData P x → ω.AevalCondition b x →
-      T.RelativeInequalityAt P b x := fun L _ _ P b x h hb => by
+      T.HasChartCoords P b x := fun L _ _ P b x h hb => by
     simpa [hb.2.1] using MvPolynomialLawCondition.relativeInequalityAt_4 T h (hT b) (by simp [hb.2.1])
   let grp : ∀ (L : Type) [Field L] [Algebra k L], AddCommGroup (ω.Point L) := fun L _ _ => (E L).symm.addCommGroup
   have hsub : ∀ (L : Type) [Field L] [Algebra k L] (P Q : ω.Point L),

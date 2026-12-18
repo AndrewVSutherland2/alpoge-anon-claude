@@ -240,11 +240,11 @@ theorem expBound_3 {ℓ : ℕ} {K1 : Type} [Field K1] [NumberField K1] {ι : K1 
     {r : Fin 3 → K1} (H : OrderReductionHypotheses Λ ℓ K1 ι l1 r) : (Λ.N : ℝ) ≤ Real.exp (ℓ / 26000) := by
   have hN1 : (1 : ℝ) ≤ Λ.N := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (valueNeZero_622 Λ)
   have differentiableOnEqExp : 0 ≤ Real.log (6 * (Λ.N : ℝ)) := Real.log_nonneg (by linarith)
-  have hh : 0 ≤ affineHeightImpl l1 := IsogenyEstimates.TranscendenceMethod.IsUnitAbsMulHeightTheory.affineHeightNonneg l1
+  have hh : 0 ≤ absoluteLogHeight l1 := IsogenyEstimates.TranscendenceMethod.IsUnitAbsMulHeightTheory.affineHeightNonneg l1
   have hd1Impl : (1 : ℝ) ≤ (Module.finrank ℚ K1 : ℝ) := by
     exact_mod_cast Nat.one_le_iff_ne_zero.2 (Module.finrank_pos (R := ℚ) (M := K1)).ne'
   have hd := H.hd
-  have h0 : canonicalHeights_2 l1 Λ.N = 3 * affineHeightImpl l1 + 26 * Real.log (6 * (Λ.N : ℝ)) := rfl
+  have h0 : canonicalHeights_2 l1 Λ.N = 3 * absoluteLogHeight l1 + 26 * Real.log (6 * (Λ.N : ℝ)) := rfl
   rw [h0] at hd
   have hFinrankIdentity_3 : Real.log (6 * (Λ.N : ℝ)) ≤ ℓ / 26000 := by nlinarith
   have h6Impl : 6 * (Λ.N : ℝ) ≤ Real.exp (ℓ / 26000) := by

@@ -89,7 +89,7 @@ def LieSubmoduleCondition_2 : Prop := ∀ (g r : ℕ) (d : Type) [Fintype d] [De
 def LieSubmoduleCondition_6 : Prop := U1Impl → U2Impl → SubringSubalgebraCondition → LieSubmoduleCondition_2
 def MvPolynomialSubgroupCondition : Prop := ∀ (g r : ℕ) (𝔫 : Lie g) τ (N : Submodule ℂ (subringInProof_9 g r ℂ)) (x : subringInProof_9 g r ℂ), SiegelModularVarieties.SubSubmoduleCondition 𝔫 τ →
   (∀ a ∈ OptimalSubvarieties.integralBound 𝔫, a * x ∈ N ∧ ∀ y ∈ N, a * y ∈ N) → ∃ y, x - y ∈ N ∧ ∀ a ∈ OptimalSubvarieties.integralBound 𝔫, a * y = 0
-def SymMvPolynomialCondition : Prop := coefficientNormImpl → LieSubmoduleCondition → MvPolynomialSubgroupCondition
+def SymMvPolynomialCondition : Prop := ComplexStructureFacts → LieSubmoduleCondition → MvPolynomialSubgroupCondition
 def LieToCCondition : Prop := ∀ (g : ℕ) (𝔫 : Lie g) τ (a : matrixSymplecticGroup g ℂ), SiegelModularVarieties.SubSubmoduleCondition 𝔫 τ → SubringIsHomogeneousOneData a →
   (∀ z : matrixSymplecticGroup g ℚ, (∀ b ∈ 𝔫, z * b = b * z) → a * OptimalSubvarieties.toC z = OptimalSubvarieties.toC z * a) → (∀ b ∈ OptimalSubvarieties.integralBound 𝔫, a * b - b * a ∈ OptimalSubvarieties.integralBound 𝔫) →
     ∃ ζ, a - ζ ∈ OptimalSubvarieties.integralBound 𝔫 ∧ SubringIsHomogeneousOneData ζ ∧ ζ * matrixInProof_12 (ofRealIdentity τ) = matrixInProof_12 (ofRealIdentity τ) * ζ ∧ (∀ b ∈ OptimalSubvarieties.integralBound 𝔫, ζ * b = b * ζ) ∧

@@ -3,7 +3,7 @@ public import Mathlib
 
 @[expose] public section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisNeZeroTheory_6
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisNeZeroTheory_6
 
 theorem submoduleNonneg_12 {T β submoduleInProof_35 algebraMapInProof R : ℝ} (hT : 100 ≤ T) (hβ : 1 ≤ β) (hN1 : 1 ≤ submoduleInProof_35) (cardInProof_125 : submoduleInProof_35 ≤ T)
     (hc0 : 0 ≤ algebraMapInProof) (hcTImpl : algebraMapInProof ≤ T) (hR : 1 ≤ R) :
@@ -143,4 +143,4 @@ theorem matrixLePow_17 {T β submoduleInProof_35 algebraMapInProof matrixInProof
   rw [e]
   exact mul_le_mul_of_nonneg_right hb (by positivity)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisNeZeroTheory_6
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisNeZeroTheory_6

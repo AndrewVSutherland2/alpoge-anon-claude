@@ -57,7 +57,7 @@ theorem PivotHeightOneSpectrumInfiniteData.sizeLeMul (overInProof_24 : IdealMvPo
 
 private def PivotHeightOneSpectrumInfiniteData.restrictImpl {V : LamLogCardBoundAdmissibleData hT s d Ω} {pivot : Fin (branchInProof s.σ.g 4)} {A : ℕ}
     {c δ : ℝ} {p : Ω → Prop} {o : Subtype p} (h : PivotHeightOneSpectrumInfiniteData V pivot A c δ o.1) :
-    PivotHeightOneSpectrumInfiniteData (V.comapSubmodule Subtype.val) pivot A c δ o where
+    PivotHeightOneSpectrumInfiniteData (V.comap Subtype.val) pivot A c δ o where
   q := h.q
   U := h.U
   t := h.t
@@ -85,7 +85,7 @@ theorem LamLogCardBoundAdmissibleData.sizeLeLam (overInProof_24 : IdealMvPolynom
     (fun ρ ρ' pl _ hLe_82 hP o hle => hP o
       (hle.trans (mul_le_mul_of_nonneg_right hLe_82 (by linarith [V.logBound_2 o.1]))))
     (fun pl => by
-      obtain ⟨ρ, hρ, hP⟩ := PivotHeightOneSpectrumInfiniteData.sizeLeMul overInProof_24 hs (V := V.comapSubmodule Subtype.val) hδ
+      obtain ⟨ρ, hρ, hP⟩ := PivotHeightOneSpectrumInfiniteData.sizeLeMul overInProof_24 hs (V := V.comap Subtype.val) hδ
         (Λ := pl.2)
         (fun (o : {o : Ω // ∃ h : PivotHeightOneSpectrumInfiniteData V pl.1 A c δ o, h.onePointInfinite = pl.2}) =>
           PivotHeightOneSpectrumInfiniteData.restrictImpl (Classical.choose o.2))

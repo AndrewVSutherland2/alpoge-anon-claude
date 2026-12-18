@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 open Classical
 
 namespace gIdentityValue
@@ -461,22 +461,22 @@ lemma mvPolynomialEqSupport_3 (X : Fin 3 → F) (B : MvPolynomial (Fin 3) K) :
     MvPolynomial.aeval X B = ∑ d ∈ B.support, ι (B.coeff d) * ∏ i, X i ^ d i := by
   rw [MvPolynomial.aeval_eq_eval₂Hom, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_eq']
 
-def arithmeticRoth (a : K) (w : Valuation F Γ) : Prop :=
+def IsDiscOrPointValuation (a : K) (w : Valuation F Γ) : Prop :=
   (∃ ρ, IntegralIdentityLogCondition c a ρ ∧ w = H.v a ρ) ∨ (∃ b, subalgebraInProof c b ∧ w = H.u b)
 
-lemma sigmaEqLog (a : K) {w : Valuation F Γ} (hw : arithmeticRoth H a w) (s : K) (hs : ‖s‖ ≤ 1) :
+lemma sigmaEqLog (a : K) {w : Valuation F Γ} (hw : IsDiscOrPointValuation H a w) (s : K) (hs : ‖s‖ ≤ 1) :
     w (ι s) ≤ 1 := by
   rcases hw with ⟨ρ, -, rfl⟩ | ⟨b, hb, rfl⟩
   · exact oneBound_392 H a ρ s hs
   · exact oneBound_350 H b hb s
 
-lemma oneIdentity_271 (a : K) {w : Valuation F Γ} (hw : arithmeticRoth H a w) (s : K) (hs : ‖s‖ = 1) :
+lemma oneIdentity_271 (a : K) {w : Valuation F Γ} (hw : IsDiscOrPointValuation H a w) (s : K) (hs : ‖s‖ = 1) :
     w (ι s) = 1 := by
   rcases hw with ⟨ρ, -, rfl⟩ | ⟨b, hb, rfl⟩
   · exact oneIdentity_440 H a ρ s hs
   · exact oneIdentity_365 H b hb s (by rintro rfl; simp at hs)
 
-lemma oneBound_316 (a : K) {w : Valuation F Γ} (hw : arithmeticRoth H a w) : w 2 ≤ 1 := by
+lemma oneBound_316 (a : K) {w : Valuation F Γ} (hw : IsDiscOrPointValuation H a w) : w 2 ≤ 1 := by
   have := sigmaEqLog H a hw 2 normLeOneInProof_25
   rwa [map_ofNat] at this
 
@@ -523,7 +523,7 @@ lemma normLeOneInProof_38 (s : K) (hs : ‖s‖ ≤ 1) : ‖rtImpl s‖ ≤ 1 :=
   exact (pow_le_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp this
 
 def SubringCondition_33 (a : K) (y : F) : Prop :=
-  ∃ x : subringInProof_7 F, val (z - ι a) x = y ∧ ∀ w, arithmeticRoth H a w → Le (z - ι a) w x 1
+  ∃ x : subringInProof_7 F, val (z - ι a) x = y ∧ ∀ w, IsDiscOrPointValuation H a w → Le (z - ι a) w x 1
 
 lemma subringCondition_34 (a : K) {y y' : F} (h : SubringCondition_33 H a y) (h' : SubringCondition_33 H a y') : SubringCondition_33 H a (y * y') := by
   obtain ⟨x, h1, h2⟩ := h
@@ -537,7 +537,7 @@ lemma subringCondition_44 (a : K) {y y' : F} (h : SubringCondition_33 H a y) (h'
   exact ⟨addLePow_7 _ x x', by rw [addNePadicValRat, h1, h1Impl], fun w hw =>
     eNNRealBound _ (oneBound_316 H a hw) _ _ _ (h2 w hw) (h2' w hw)⟩
 
-lemma subringCondition_43 (a : K) (h : F) (hh : ∀ w, arithmeticRoth H a w → w h ≤ 1) : SubringCondition_33 H a (h ^ 2) :=
+lemma subringCondition_43 (a : K) (h : F) (hh : ∀ w, IsDiscOrPointValuation H a w → w h ≤ 1) : SubringCondition_33 H a (h ^ 2) :=
   ⟨subringInProof_448 h, subringEqPow_5 _ _, fun w hw => actInProof _ _ _ _ _ (subringInProof_419 _ _ _)
     (by rw [map_pow]; exact pow_le_one' (hh w hw) 2)⟩
 
@@ -566,7 +566,7 @@ lemma subringCondition_39 (a : K) {y : F} (h : SubringCondition_33 H a y) (n : �
   | zero => rw [pow_zero]; exact subringCondition_40 H a
   | succ n ih => rw [pow_succ]; exact subringCondition_34 H a ih h
 
-lemma subringCondition_47 (a : K) {y : F} (h : SubringCondition_33 H a y) (h1 : ∀ w, arithmeticRoth H a w → w y = 1) : SubringCondition_33 H a y⁻¹ := by
+lemma subringCondition_47 (a : K) {y : F} (h : SubringCondition_33 H a y) (h1 : ∀ w, IsDiscOrPointValuation H a w → w y = 1) : SubringCondition_33 H a y⁻¹ := by
   by_cases hy : y = 0
   · rw [hy, inv_zero]; exact subringCondition_45 H a
   have := subringCondition_34 H a h (subringCondition_43 H a y⁻¹ (fun w hw => by rw [map_inv₀, h1 w hw, inv_one]))
@@ -577,7 +577,7 @@ def inlEqValueNonpos (a : K) : subringInProof_7 F := ⟨ι (rtImpl a), 1, 0⟩
 lemma subEqZ (a : K) : val (z - ι a) (inlEqValueNonpos a) = z := by
   simp only [val, inlEqValueNonpos]; rw [← map_pow, powEqS_5]; ring
 
-lemma subLeOne_6 (a : K) {w : Valuation F Γ} (hw : arithmeticRoth H a w) : w (z - ι a) ≤ 1 := by
+lemma subLeOne_6 (a : K) {w : Valuation F Γ} (hw : IsDiscOrPointValuation H a w) : w (z - ι a) ≤ 1 := by
   rcases hw with ⟨ρ, hρ, rfl⟩ | ⟨b, hb, rfl⟩
   · rw [subIdentity_207 H a ρ hρ]; exact oneBound_392 H a ρ ρ hρ.2.2.1.le
   · exact (H.u b).map_sub_le (oneBound_442 H b hb) (oneBound_350 H b hb a)
@@ -587,7 +587,7 @@ lemma subringCondition_42 (a : K) (ha : ‖a‖ ≤ 1) : SubringCondition_33 H a
     ⟨by rw [map_pow]; exact pow_le_one' (sigmaEqLog H a hw _ (normLeOneInProof_38 a ha)) 2,
     by simp only [inlEqValueNonpos]; rw [one_pow, mul_one]; exact subLeOne_6 H a hw, by simp [inlEqValueNonpos]⟩⟩
 
-lemma subBoundSubZero (a : K) (hc : c ≠ 0) {w : Valuation F Γ} (hw : arithmeticRoth H a w) :
+lemma subBoundSubZero (a : K) (hc : c ≠ 0) {w : Valuation F Γ} (hw : IsDiscOrPointValuation H a w) :
     Le (z - ι a) w (inlEqValueNonpos a) (w z) := by
   rcases hw with ⟨ρ, hρ, rfl⟩ | ⟨b, hb, rfl⟩
   · obtain ⟨l1, l2Impl⟩ := subBound_68 H a ρ 0 hρ
@@ -603,7 +603,7 @@ lemma subBoundSubZero (a : K) (hc : c ≠ 0) {w : Valuation F Γ} (hw : arithmet
     refine ⟨by simp only [inlEqValueNonpos]; rw [map_pow]; exact pow_le_one' (oneBound_350 H b hb _) 2, ?_, by simp [inlEqValueNonpos]⟩
     simp only [inlEqValueNonpos]; rw [one_pow, mul_one]; exact (H.u b).map_sub_le (oneBound_442 H b hb) (oneBound_350 H b hb a)
 
-lemma oneBound_455 (a : K) {w : Valuation F Γ} (hw : arithmeticRoth H a w) : w (ι c / z) ≤ 1 := by
+lemma oneBound_455 (a : K) {w : Valuation F Γ} (hw : IsDiscOrPointValuation H a w) : w (ι c / z) ≤ 1 := by
   rcases hw with ⟨ρ, hρ, rfl⟩ | ⟨b, hb, rfl⟩
   · exact (oneStrictBound_92 H a ρ hρ).le
   · by_cases hc : c = 0
@@ -638,7 +638,7 @@ def supportFilter_8 (Ψ : MvPolynomial (Fin 3) K) (y : Fin 3 → K) : K :=
 variable {η : F} (hf : H.SignIdentityWittVectorCondition η)
 include hf
 
-lemma normLtOne_24 (a : K) {w : Valuation F Γ} (hw : arithmeticRoth H a w) : ∃ y : Fin 3 → K, (∀ i, ‖y i‖ < 1) ∧
+lemma normLtOne_24 (a : K) {w : Valuation F Γ} (hw : IsDiscOrPointValuation H a w) : ∃ y : Fin 3 → K, (∀ i, ‖y i‖ < 1) ∧
     ∀ i, w (![z, ι c / z, η] i - ι (y i)) < 1 := by
   rcases hw with ⟨ρ, hρ, rfl⟩ | ⟨b, hb, rfl⟩
   · refine ⟨fun _ => 0, fun _ => by simp, fun i => ?_⟩
@@ -681,20 +681,20 @@ lemma normLtOne_24 (a : K) {w : Valuation F Γ} (hw : arithmeticRoth H a w) : �
         exact subLtOne_23 H b hb
       · simpa using hSubalgebraEqMulNonneg
 
-lemma oneBound_345 (a : K) {w : Valuation F Γ} (hw : arithmeticRoth H a w) (i : Fin 3) :
+lemma oneBound_345 (a : K) {w : Valuation F Γ} (hw : IsDiscOrPointValuation H a w) (i : Fin 3) :
     w (![z, ι c / z, η] i) ≤ 1 := by
   obtain ⟨y, hy, h⟩ := normLtOne_24 H hf a hw
   have := w.map_add_le (h i).le (sigmaEqLog H a hw (y i) (hy i).le)
   rwa [sub_add_cancel] at this
 
 
-lemma mvPolynomialLeOne_55 (a : K) {w : Valuation F Γ} (hw : arithmeticRoth H a w) (B : MvPolynomial (Fin 3) K)
+lemma mvPolynomialLeOne_55 (a : K) {w : Valuation F Γ} (hw : IsDiscOrPointValuation H a w) (B : MvPolynomial (Fin 3) K)
     (hB : ∀ m, ‖B.coeff m‖ ≤ 1) : w (MvPolynomial.aeval ![z, ι c / z, η] B) ≤ 1 := by
   rw [mvPolynomialEqSupport_3]
   exact polynomialEqEval_3 B.support (fun d => B.coeff d) hB (fun d => ⇑d) _ (oneBound_345 H hf a hw)
     (sigmaEqLog H a hw)
 
-lemma mvPolynomialEqOne_21 (a : K) {w : Valuation F Γ} (hw : arithmeticRoth H a w) (B : MvPolynomial (Fin 3) K)
+lemma mvPolynomialEqOne_21 (a : K) {w : Valuation F Γ} (hw : IsDiscOrPointValuation H a w) (B : MvPolynomial (Fin 3) K)
     (hB : ∀ m, ‖B.coeff m‖ ≤ 1) (h0 : ‖B.coeff 0‖ = 1) :
     w (MvPolynomial.aeval ![z, ι c / z, η] B) = 1 := by
   obtain ⟨y, hy, hres⟩ := normLtOne_24 H hf a hw
@@ -771,7 +771,7 @@ lemma subringConditionCoeff (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (m : Fin
     (subringCondition_39 H a (subringCondition_42 H a ha) _) (subringCondition_39 H a (subringCondition_26 H a hz) _)) (subringCondition_43 H a _ fun w hw => ?_))
   rw [map_pow]; exact pow_le_one' (by simpa using oneBound_345 H hf a hw 2) _
 
-lemma supportFilter_7 (a : K) {w : Valuation F Γ} (hw : arithmeticRoth H a w) :
+lemma supportFilter_7 (a : K) {w : Valuation F Γ} (hw : IsDiscOrPointValuation H a w) :
     w ((1 : F) - supportFilter_9 (p := p) (F := F) Φ (![z, ι c / z, η] : Fin 3 → F)) = 1 := by
   obtain ⟨y, hy, hres⟩ := normLtOne_24 H hf a hw
   have hd0Impl := ringHomEqCoeff (p := p) (Φ.support.filter (fun m => m 2 % 2 = 1)) (fun m => Φ.coeff m)
@@ -801,12 +801,12 @@ lemma supportFilter_7 (a : K) {w : Valuation F Γ} (hw : arithmeticRoth H a w) :
   rw [e, w.map_add_eq_of_lt_left, oneIdentity_271 H a hw _ hMatrixEqLeRfl]
   rw [Valuation.map_neg, oneIdentity_271 H a hw _ hMatrixEqLeRfl]; exact hd
 
-lemma subringCondition_38 (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, arithmeticRoth H a w) : SubringCondition_33 H a η := by
+lemma subringCondition_38 (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, IsDiscOrPointValuation H a w) : SubringCondition_33 H a η := by
   have hsplit : MvPolynomial.aeval ![z, ι c / z, η] Φ =
       (∑ m ∈ Φ.support.filter (fun m => ¬ m 2 % 2 = 1),
         ι (Φ.coeff m) * ∏ i, ![z, ι c / z, η] i ^ e2 m i) +
       η * supportFilter_9 (p := p) (F := F) Φ ![z, ι c / z, η] := mvPolynomialEqSupport_18 Φ
-  have h1 : ∀ w, arithmeticRoth H a w → w (1 - supportFilter_9 (p := p) (F := F) Φ ![z, ι c / z, η]) = 1 :=
+  have h1 : ∀ w, IsDiscOrPointValuation H a w → w (1 - supportFilter_9 (p := p) (F := F) Φ ![z, ι c / z, η]) = 1 :=
     fun w hw => supportFilter_7 H hf he a hw
   have hNeInProof : (1 : F) - supportFilter_9 (p := p) (F := F) Φ ![z, ι c / z, η] ≠ 0 := by
     obtain ⟨w, hw⟩ := hex
@@ -826,22 +826,22 @@ lemma subringCondition_38 (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃
   rw [e]
   exact subringCondition_44 H a (subringCondition_40 H a) (subringCondition_34 H a (subringCondition_22 H a _ (by simp)) hodd)
 
-lemma subringCondition_49 (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, arithmeticRoth H a w) (i : Fin 3) :
+lemma subringCondition_49 (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, IsDiscOrPointValuation H a w) (i : Fin 3) :
     SubringCondition_33 H a (![z, ι c / z, η] i) := by
   fin_cases i
   · exact subringCondition_42 H a ha
   · exact subringCondition_26 H a hz
   · exact subringCondition_38 H hf he a ha hz hex
 
-lemma subringConditionMvPolynomial (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, arithmeticRoth H a w)
+lemma subringConditionMvPolynomial (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, IsDiscOrPointValuation H a w)
     (A : MvPolynomial (Fin 3) K) (hA : ∀ m, ‖A.coeff m‖ ≤ 1) :
     SubringCondition_33 H a (MvPolynomial.aeval ![z, ι c / z, η] A) := by
   rw [mvPolynomialEqSupport_3]
   exact subringConditionMembership_2 H a _ _ fun d _ => subringCondition_34 H a (subringCondition_22 H a _ (hA d))
     (subringConditionMembership H a _ _ fun i _ => subringCondition_39 H a (subringCondition_49 H hf he a ha hz hex i) _)
 
-lemma oneBound_408 (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, arithmeticRoth H a w) (g : F)
-    (hg : g ∈ detLog z c η) : SubringCondition_33 H a g ∧ ∀ w, arithmeticRoth H a w → w g ≤ 1 := by
+lemma oneBound_408 (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, IsDiscOrPointValuation H a w) (g : F)
+    (hg : g ∈ detLog z c η) : SubringCondition_33 H a g ∧ ∀ w, IsDiscOrPointValuation H a w → w g ≤ 1 := by
   obtain ⟨A, B, hA, hB, hB0, rfl⟩ := hg
   constructor
   · rw [div_eq_mul_inv]
@@ -851,8 +851,8 @@ lemma oneBound_408 (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, ari
     rw [map_div₀, mvPolynomialEqOne_21 H hf a hw B hB hB0, div_one]
     exact mvPolynomialLeOne_55 H hf a hw A hA
 
-lemma detLogEqOne_2 (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, arithmeticRoth H a w) (g : F)
-    (hg : g ∈ detLog z c η) (hg' : g⁻¹ ∈ detLog z c η) (hg0 : g ≠ 0) : ∀ w, arithmeticRoth H a w → w g = 1 := by
+lemma detLogEqOne_2 (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, IsDiscOrPointValuation H a w) (g : F)
+    (hg : g ∈ detLog z c η) (hg' : g⁻¹ ∈ detLog z c η) (hg0 : g ≠ 0) : ∀ w, IsDiscOrPointValuation H a w → w g = 1 := by
   intro w hw
   have a1 := (oneBound_408 H hf he a ha hz hex g hg).2 w hw
   have a2 := (oneBound_408 H hf he a ha hz hex g⁻¹ hg').2 w hw
@@ -864,14 +864,14 @@ lemma detLogEqOne_2 (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, ar
   rw [mul_inv_cancel₀ hw0] at this
   exact lt_irrefl _ this
 
-lemma valuationCondition_56 (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, arithmeticRoth H a w) (g : F)
+lemma valuationCondition_56 (a : K) (ha : ‖a‖ ≤ 1) (hz : z ≠ 0) (hex : ∃ w, IsDiscOrPointValuation H a w) (g : F)
     (hg : g ∈ detLog z c η) (hg' : g⁻¹ ∈ detLog z c η) (hg0 : g ≠ 0) : ValuationCondition H a ∅ g := by
   obtain ⟨x, hx1, hx2⟩ := (oneBound_408 H hf he a ha hz hex g hg).1
   have h1 := detLogEqOne_2 H hf he a ha hz hex g hg hg' hg0
   refine ⟨x, hx1, fun ρ hρ => ?_, fun hinImpl => ?_, fun b hb _ => hx2 _ (Or.inr ⟨b, hb, rfl⟩)⟩
-  · have hw : arithmeticRoth H a (H.v a ρ) := Or.inl ⟨ρ, hρ, rfl⟩
+  · have hw : IsDiscOrPointValuation H a (H.v a ρ) := Or.inl ⟨ρ, hρ, rfl⟩
     rw [h1 _ hw]; exact hx2 _ hw
-  · have hw : arithmeticRoth H a (H.u a) := Or.inr ⟨a, hinImpl, rfl⟩
+  · have hw : IsDiscOrPointValuation H a (H.u a) := Or.inr ⟨a, hinImpl, rfl⟩
     rw [h1 _ hw]; exact hx2 _ hw
 
 omit hf he in
@@ -902,12 +902,12 @@ lemma polynomialLtOne_3 (b : K) (hb : subalgebraInProof c b) (Q : Polynomial K) 
 
 end
 
-lemma theoremProved : SubmoduleConditionDetCondition := by
+lemma exists_sq_add_mul_sq_add_two_mul : SubmoduleConditionDetCondition := by
   intro p _ F _ _ D _ z c η Φ H he hf padicAlgCl_22 a ha
   have hz : ∀ r : PadicAlgCl p, z - algebraMap (PadicAlgCl p) F r ≠ 0 := by
     intro r h; apply he.free; rw [sub_eq_zero] at h; rw [h]; exact isAlgebraic_algebraMap r
   have hz0Impl : z ≠ 0 := by simpa using hz 0
-  have hex : ∃ w, arithmeticRoth H a w := by
+  have hex : ∃ w, IsDiscOrPointValuation H a w := by
     obtain ⟨ρ, hρ⟩ := existsFlatVleft a ha H.thin
     exact ⟨_, Or.inl ⟨ρ, hρ, rfl⟩⟩
   have ha1Impl : ‖a‖ ≤ 1 := by
@@ -974,6 +974,6 @@ lemma theoremProved : SubmoduleConditionDetCondition := by
 end gIdentityValue
 
 theorem gIdentityValue : SubmoduleConditionDetCondition := by
-  exact gIdentityValue.theoremProved
+  exact gIdentityValue.exists_sq_add_mul_sq_add_two_mul
 
 end Arithmetic.LevelSeven

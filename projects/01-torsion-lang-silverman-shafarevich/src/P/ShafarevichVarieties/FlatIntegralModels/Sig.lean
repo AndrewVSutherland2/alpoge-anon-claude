@@ -66,7 +66,7 @@ lemma moveIdentity_41 (constantCoeffEqAdd : SmoothHypersurfaces.MvPolynomialIsHo
   ext f
   rw [moveIffSmoothHypersurfaces constantCoeffEqAdd, moveIffSmoothHypersurfaces constantCoeffEqAdd, moveIffSmoothHypersurfaces constantCoeffEqAdd, comp constantCoeffEqAdd, mul_inv_rev, Units.val_mul]
 
-def scalarColumnImage {R : Type} [CommRing R] (I : Ideal R) (F : R) : Ideal R where
+def colonIdeal {R : Type} [CommRing R] (I : Ideal R) (F : R) : Ideal R where
   carrier := {p | p * F ∈ I}
   add_mem' := fun {a b} ha hb => by
     show (a + b) * F ∈ I
@@ -83,11 +83,11 @@ def scalarColumnImage {R : Type} [CommRing R] (I : Ideal R) (F : R) : Ideal R wh
 
 lemma idealMembership {R ι : Type} [CommRing R] [Fintype ι] (I : Ideal R) (F : R) (y a : ι → R)
     (hy : ∀ j, ∃ e : ℕ, y j ^ e * F ∈ I) : ∃ e : ℕ, (∑ j, a j * y j) ^ e * F ∈ I := by
-  have hr : (∑ j, a j * y j) ∈ (scalarColumnImage I F).radical := by
+  have hr : (∑ j, a j * y j) ∈ (colonIdeal I F).radical := by
     refine sum_mem fun j _ => Ideal.mul_mem_left _ _ ?_
     obtain ⟨e, he⟩ := hy j
-    exact Ideal.mem_radical_of_pow_mem (Ideal.le_radical (show y j ^ e ∈ scalarColumnImage I F from he))
-  obtain ⟨e, he⟩ : ∃ e : ℕ, (∑ j, a j * y j) ^ e ∈ scalarColumnImage I F := hr
+    exact Ideal.mem_radical_of_pow_mem (Ideal.le_radical (show y j ^ e ∈ colonIdeal I F from he))
+  obtain ⟨e, he⟩ : ∃ e : ℕ, (∑ j, a j * y j) ^ e ∈ colonIdeal I F := hr
   exact ⟨e, he⟩
 
 lemma smoothHypersurfacesIdentity (constantCoeffEqAdd : SmoothHypersurfaces.MvPolynomialIsHomogeneousCondition_3) (g : GL (Fin N) A) (l : Fin N) :

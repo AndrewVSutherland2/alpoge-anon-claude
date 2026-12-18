@@ -1,7 +1,7 @@
 module
 public import P.Framework.DyadicCycleBound.SumProductFormulas.StarCastGtConditionMono
 import P.Framework.DyadicCycleBound.SumProductFormulas.ConsToNat
-import P.Framework.DyadicCycleBound.SumProductFormulas.ComapSubmodule
+import P.Framework.DyadicCycleBound.SumProductFormulas.Comap
 
 @[expose] public section
 

@@ -8,7 +8,7 @@ public import P.BoxTileEstimates.SaturatedSystems.ExpLeMul
 public import P.BoxTileEstimates.SaturatedSystems.PowLeLog
 public import P.BoxTileEstimates.SaturatedSystems.PowBound2
 public import P.ResidueBoxFamilies.UniformVariables.PowLeLog2
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMeasurableCondition
 
 @[expose] public section
@@ -16,8 +16,8 @@ public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMeasurableCondition
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 theorem castIdentity_39 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {q : ℕ} [NeZero q] {a b : ℕ → ℝ → ℝ≥0} (h : a = b)
     (J : w.AtTopMeasureCondition sc q a) : (cast (congrArg (fun c => w.AtTopMeasureCondition sc q c) h) J).toNeZeroSubmoduleZModDigitsData.toFamImpl = J.toNeZeroSubmoduleZModDigitsData.toFamImpl := by
@@ -38,7 +38,7 @@ theorem existsLogExp_7 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
       Real.log q + Real.log q' ≤ sc.T ^ (1 / 1000 : ℝ) → (C : ℝ) ^ r * sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ q' →
     ∀ (J : w.AtTopMeasureCondition sc q (rangeIndicator_2 g f)) (J' : ∀ l : Fin (r + 1), w.AtTopMeasureCondition sc q' (rangeIndicator_3 g f r l)),
       FamilyOperations.CondSuccCondition (famZMod_6 r 0 J q' ϖ R)
-        (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (Θ ^ (-(A : ℝ)))) :
     ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c₀ sc g →
@@ -55,7 +55,7 @@ theorem existsLogExp_7 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
     ∀ (J : w.AtTopMeasureCondition sc q (rangeIndicator_2 g fun i => if i ∈ U then n' else 0))
       (J' : ∀ l : Fin (r + 1), w.AtTopMeasureCondition sc q' (filterIndicator g U r l)),
       FamilyOperations.CondSuccCondition (FamilyOperations.univCard (5 * r : ℝ≥0) (famZMod_6 r 0 J q' ϖ R))
-        (FamImpl.smul (r : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        (FamImpl.smul (r : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (Θ ^ (-(A : ℝ))) := by
   obtain ⟨hHfull, hF⟩ := hfull
   obtain ⟨hHdropHyp_2, hR⟩ := TsubLeTsubRightTsubLeSelfTheory.powLeLog_19 hdropHyp
@@ -145,7 +145,7 @@ theorem existsLogExp_7 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
     (fun i => if i ∈ U then n' else 0) hf_le hHfLe_2 R hR1 hR2Impl q q' hqqImpl differentiableOnEqExp hPowEqBy_219 J labOfApply
   have hUnivCardIdentity := FamilyOperations.CondSuccCondition.univCard (5 * r : ℝ≥0) hA
   have hB := TsubLeTsubRightTsubLeSelfTheory.univCardFam (w := w) (10 * r : ℝ≥0) (1 / 2)
-    (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (labOfApply α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    (FamImpl.pi fun α : Unit × Fin (r + 1) => (labOfApply α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)
   rw [show (10 * r : ℝ≥0) * (1 / 2) = 5 * r by apply NNReal.eq; push_cast; ring] at hB
   have hHfLe : ParWidthFactorialBoundTestData hHdropHyp_2 sc g := TsubLeTsubRightTsubLeSelfTheory.coefficientNormLeTrans_3 (by omega) hAddLeFoldl
   have hLogLeR : SubringOrderExponentTestData matrixInProof_11 sc g sc.T := TsubLeTsubRightTsubLeSelfTheory.coefficientNormOneLePow (by omega) hCardEqBy_6
@@ -167,9 +167,9 @@ theorem existsLogExp_7 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
   have hD := RpowAddOneIooSubsetIccSelfTheory.famGtCard_2 (10 : ℝ≥0) (fun α : Unit × Fin (r + 1) => hHfLe_3 α.2)
     (fun α => cast (congrArg (fun b => w.AtTopMeasureCondition sc q' b) (hminImpl α.2)) (J' α.2))
   have hD' := FamilyOperations.CondSuccCondition.smul (r : ℝ≥0) hD
-  have hFamGt_6 : (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) =>
+  have hFamGt_6 : (FamImpl.pi fun α : Unit × Fin (r + 1) =>
       (cast (congrArg (fun b => w.AtTopMeasureCondition sc q' b) (hminImpl α.2)) (J' α.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl) =
-      FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
+      FamImpl.pi fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
     congr 1
     funext α
     exact castIdentity_39 (hminImpl α.2) (J' α.2)
@@ -179,8 +179,8 @@ theorem existsLogExp_7 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
   have e3Impl := hC' X hX
   have e4 := hD' X hX
   rw [hFamGt_6] at e4
-  have hd : (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (hHfLe_3 α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X =
-      (FamImpl.smul (r : ℝ≥0) (FamImpl.smul 10 (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (hHfLe_3 α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))).Y X := by
+  have hd : (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (hHfLe_3 α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X =
+      (FamImpl.smul (r : ℝ≥0) (FamImpl.smul 10 (FamImpl.pi fun α : Unit × Fin (r + 1) => (hHfLe_3 α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))).Y X := by
     show (10 * r : ℝ≥0) • _ = (r : ℝ≥0) • (10 : ℝ≥0) • _
     rw [smul_smul, mul_comm]
   rw [← hd] at e4
@@ -189,13 +189,13 @@ theorem existsLogExp_7 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
   have hEImpl := hE sc ce (by omega) he Θ r realInProof_61 hΘ ((pow_le_pow_right₀ hOneStrictBound_2 (by omega)).trans hPowBound_3)
   have htriImpl := dist_triangle4 ((FamilyOperations.univCard (5 * r : ℝ≥0) (famZMod_6 r 0 J q' ϖ R)).Y X)
     ((FamilyOperations.univCard (5 * r : ℝ≥0) (FamImpl.smul (10 * r : ℝ≥0)
-      (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (labOfApply α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))).Y X)
+      (FamImpl.pi fun α : Unit × Fin (r + 1) => (labOfApply α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))).Y X)
     ((FamImpl.smul (10 * r : ℝ≥0) (FamilyOperations.univCard (1 / 2)
-      (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (labOfApply α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))).Y X)
-    ((FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (hHfLe_3 α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X)
+      (FamImpl.pi fun α : Unit × Fin (r + 1) => (labOfApply α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))).Y X)
+    ((FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (hHfLe_3 α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X)
   have hIsUpperTriangularEqBlockTriangular := dist_triangle ((FamilyOperations.univCard (5 * r : ℝ≥0) (famZMod_6 r 0 J q' ϖ R)).Y X)
-    ((FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (hHfLe_3 α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X)
-    ((FamImpl.smul (r : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X)
+    ((FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (hHfLe_3 α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X)
+    ((FamImpl.smul (r : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X)
   linarith
 
-end ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory
+end ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory

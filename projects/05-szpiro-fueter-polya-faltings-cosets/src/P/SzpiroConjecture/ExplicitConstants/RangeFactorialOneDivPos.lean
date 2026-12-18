@@ -31,7 +31,7 @@ public theorem rangeFactorialOneDivPos : RangeFactorialCondition_2 := by
   have hD : (0 : ℝ) < (maxRangeFactorial K : ℝ) := hL.trans_le hRangeFactorialEqHderivLift
   have hg : (0 : ℝ) < (corollariesInProof_136 (corollariesInProof_61 K) : ℝ) := by
     exact_mod_cast valuePos_199 (corollariesInProof_61 K)
-  unfold jumpVojtaConst
+  unfold canonicalHeightLowerConst
   refine ⟨one_div_pos.mpr hD, fun A B hΔ hred P hP ↦ ?_⟩
   have hJImpl := logMaxNonneg_3 A B
   by_cases hbig : (corollariesInProof_61 K : ℝ) ≤ logCurveHeight A B

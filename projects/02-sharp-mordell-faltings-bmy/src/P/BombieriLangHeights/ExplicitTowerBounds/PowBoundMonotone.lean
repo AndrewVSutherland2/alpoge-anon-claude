@@ -30,8 +30,8 @@ private theorem quotBase {a : ℕ} {G G' : ℕ → ℕ} (h : ∀ g, G g ≤ G' g
     intro g D x h1 h2
     exact algOfSize (h g) (hG.deriv g D x h1 h2)
 
-private theorem langInProof_11 {G G' : ℕ → ℕ} (h : ∀ g, G g ≤ G' g) (hG : LangImpl.NumberFieldPolynomialCondition G) :
-    LangImpl.NumberFieldPolynomialCondition G' := by
+private theorem langInProof_11 {G G' : ℕ → ℕ} (h : ∀ g, G g ≤ G' g) (hG : PairHeightBounds.NumberFieldPolynomialCondition G) :
+    PairHeightBounds.NumberFieldPolynomialCondition G' := by
   intro g F τ _ _ _ w x R hR hk hx
   refine (hG g F τ w x R hR hk hx).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast h g) ?_)
   exact add_nonneg zero_le_one (Finset.sum_nonneg fun l _ => valueNonneg_2 (w l))

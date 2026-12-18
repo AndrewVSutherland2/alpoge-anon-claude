@@ -2,7 +2,7 @@ import P.DiophantineApplications.DirectionalValuations.PadicAlgClLogLtLog
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 namespace baseSubalgebra
 
 section Star
@@ -167,7 +167,7 @@ theorem KillKillData.mprInProof (g : F) (hg : g ≠ 0) : (Function.support fun d
     exact ⟨f1.subset fun d hd e => hd (by simp only [e, neg_zero]), rfl⟩
 
 theorem KillKillData.size (d : KillKillData a ρ pick) (g : F) : logLeNatAbs (KillKillData.valuationInProof_2 H h pick h1 d g) = logLeNatAbs (H.v a ρ g) := by
-  rw [H.statement_eq_proof_type a ρ _ ρ h (KillKillData.subIff_2 h pick h1 d).1 rfl (KillKillData.subIff_2 h pick h1 d).2]
+  rw [H.v_eq_of_same_disc a ρ _ ρ h (KillKillData.subIff_2 h pick h1 d).1 rfl (KillKillData.subIff_2 h pick h1 d).2]
   exact mapZeroEq_4 H _ _ g
 
 include h2 in

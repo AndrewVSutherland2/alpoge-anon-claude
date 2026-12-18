@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.HurwitzSystems.OrderAndNormalFormInputs
+import P.MilnorWoodMethod.HurwitzSystems.TranspositionSystemFacts
 import P.MilnorWoodMethod.HurwitzSystems.ColOrder
 
 open Equiv Arithmetic.MilnorWood.Order Arithmetic.MilnorWood.TranspositionSystems Arithmetic.MilnorWood.TranspositionSystems.MetricBallTheory.submoduleMatrix_2.PairwiseLeFinRangePowApplyEqSelfOfTheory
@@ -45,7 +45,7 @@ private theorem oneIdentity_316 (hW : ForAllDataGenCondition) (ε : Fin (d + 2) 
     (((hW d V ε y).2.2.2.2 (matrixNeNatAbs l)).2.2.2.2.2 _ (toFinsetMembership l)).1
 
 private theorem closedUniv_4 (hW : ForAllDataGenCondition) (ε : Fin (d + 2) → Sym2 V) (w : V) {z : ℤ}
-    (hz : z ≠ 0) (h : endInProof_2 ε w (cardLeAdd Finset.univ ^ z) = 1) : ClosedImpl ε Finset.univ w := by
+    (hz : z ≠ 0) (h : endInProof_2 ε w (cardLeAdd Finset.univ ^ z) = 1) : HasTrivialCocyclePower ε Finset.univ w := by
   rcases lt_or_gt_of_ne hz with hneg | hpos
   · refine ⟨(-z).toNat, by omega, ?_⟩
     have hd : subalgebraMatrixInl ε w (cardLeAdd Finset.univ ^ z) = w := by rw [← arithmeticSubmoduleMatrixEq hW, h, wIdentity_17 hW]
@@ -73,8 +73,8 @@ private theorem powIdentity_920 (hW : ForAllDataGenCondition) (ε : Fin (d + 2) 
 end Paths
 
 theorem eraseFIdentity : CMFieldPropertiesCondition_10 := by
-  intro uniformMordellCountSharpEqRoot erase d D V _ _ j ε ε' fIdentity col v hcyc hnc hcol H
-  have hW := uniformMordellCountSharpEqRoot.arithmeticCondition_4
+  intro argumentInProof_166 erase d D V _ _ j ε ε' fIdentity col v hcyc hnc hcol H
+  have hW := argumentInProof_166.arithmeticCondition_4
   obtain ⟨π, σ, -, -, hclImpl, hvImpl⟩ := erase d D V j ε ε' fIdentity
   have hUnivIdentity_23 : π (cardLeAdd (Finset.univ : Finset (Fin (D + 2)))) = cardLeAdd (Finset.univ : Finset (Fin (d + 2))) := by
     rw [hclImpl]; congr 1; ext; simp

@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.KummerIndexBounds.LocalIndex
 import P.ClassFieldTheory.KummerIndexBounds.AlgebraMapGalCondition
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -152,4 +152,4 @@ theorem existsSubgroupZMod_2 (n : ℕ) (S : Finset (Ideal (𝓞 K))) (k : ℕ) (
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

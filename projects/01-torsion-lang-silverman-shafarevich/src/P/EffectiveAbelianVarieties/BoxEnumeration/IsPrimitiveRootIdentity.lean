@@ -76,7 +76,7 @@ theorem isAdmissibleEncodableEncode (table : ∀ i j, β i * β j = ∑ k, T i k
     (small.2 _ (.inr (.inr ⟨_, c.formsImpl.get_mem i, μ, rfl⟩)))
   have formsImpl : c.formsImpl = List.ofFn fun i => encodableEncode β ∘ F i :=
     (List.ofFn_get _).symm.trans (congrArg _ (funext fun i => funext fun μ => (e₄ i μ).symm))
-  have statement_eq_proof_type : classesTable φ ζ y c.classes.toFinset v (fun a => ∑ i, o a i • κ i) (fun a μ => ∑ i, F a μ i • κ i) = c := by
+  have argumentInProof_159 : classesTable φ ζ y c.classes.toFinset v (fun a => ∑ i, o a i • κ i) (fun a μ => ∑ i, F a μ i • κ i) = c := by
     have lt {i : Fin 8} : 2 * k * i < 16 * k := by nlinarith [i.2, k₀.bot_lt]
     refine (SpacePtsConditionCondition.mk.injEq ..).mpr ⟨Set.coe_toFinset _, funext₂ fun l a => (elimIdentity_4 ..).trans (matrixEqAeval l a).symm,
       funext fun a => ?_, funext₂ e₂, funext fun i => (num _).trans (e₃ i),
@@ -91,9 +91,9 @@ theorem isAdmissibleEncodableEncode (table : ∀ i j, β i * β j = ∑ k, T i k
   have size := small.1
   refine ⟨_, ⟨(m, c.formsImpl.length), ⟨le_add_self.trans (le_self_add.trans size), le_add_self.trans size⟩, ((o, F), v),
     ⟨⟨⟨finsuppAntidiagIffDegree, mF⟩, mv⟩, _, fun a ha => Set.mem_toFinset.2 (valuationBound_2.exponent a ha), y, my,
-      intValid real hκ ne (num δ ▸ int) ((iffMapPowMapEqOneIff real.injective).1 null) (statement_eq_proof_type.symm ▸ valid) ?_ ?_⟩,
+      intValid real hκ ne (num δ ▸ int) ((iffMapPowMapEqOneIff real.injective).1 null) (argumentInProof_159.symm ▸ valid) ?_ ?_⟩,
     rfl⟩, originMapOfFn (funext e₃).symm formsImpl⟩
-  all_goals rwa [statement_eq_proof_type, num]
+  all_goals rwa [argumentInProof_159, num]
 
 omit [NumberField K] in
 theorem isPrimitiveRootIdentity_2 (table : ∀ i j, β i * β j = ∑ k, T i k j • β k) (k₀ : k ≠ 0)

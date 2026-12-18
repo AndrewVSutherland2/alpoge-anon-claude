@@ -173,13 +173,13 @@ theorem isRatLeDist_3 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
   have hDominantModulusEqLtOfLeOfNe : 0 < ρ := lt_of_lt_of_le hd0Impl hNormBound_5
   have prodMulDistribHprod := hA.box y' z' (δ / 40) ρ hd0Impl hNormBound_5 xEqZero subringInProof_8 hTopLeIffIdentity_2 hTopLeIffIdentity
   have hsum := d.summableGtLog_2 hd0Impl xEqZero subringInProof_8 hTopLeIffIdentity_2 hTopLeIffIdentity
-  have hULtSubalgebra : ∀ P : Nat.Primes, 0 ≤ A.scalarColumnImage P y' z' := fun P => ArithmeticGaussianGeometry.scalarColumnImageNonneg P y' z'
+  have hULtSubalgebra : ∀ P : Nat.Primes, 0 ≤ A.localBoxSumDefect P y' z' := fun P => ArithmeticGaussianGeometry.localBoxSumDefectNonneg P y' z'
   have hLogLeS : ∀ P : Nat.Primes, 0 ≤ Real.log P := fun P =>
     Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)
-  have hPrimesIdentity_6 : 0 ≤ ∑' ℓ : Nat.Primes, Real.log ℓ * A.scalarColumnImage ℓ y' z' :=
+  have hPrimesIdentity_6 : 0 ≤ ∑' ℓ : Nat.Primes, Real.log ℓ * A.localBoxSumDefect ℓ y' z' :=
     tsum_nonneg fun ℓ => mul_nonneg (hLogLeS ℓ) (hULtSubalgebra ℓ)
   have hD0 := d.valueNonneg_4 (xEqZero.box subringInProof_8)
-  have key : d.D (y' ⊞₂ z') + ∑' ℓ : Nat.Primes, Real.log ℓ * A.scalarColumnImage ℓ y' z' ≤
+  have key : d.D (y' ⊞₂ z') + ∑' ℓ : Nat.Primes, Real.log ℓ * A.localBoxSumDefect ℓ y' z' ≤
       B + B' + 2000 * ρ * Real.log (2 * ρ / (δ / 40)) := by
     unfold ArakelovDegree.primesLog at prodMulDistribHprod; linarith
   have hLogBound_40 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
@@ -230,19 +230,19 @@ theorem isRatLeDist_3 (hA : d.NumberFieldAlgebraMapCondition 2000) (ω : TotalDe
     simp only [L2Filtration.natAbsEqStep] at h
     exact h
   have hCoefficientNormEqMulPos : 0 < δ ^ 2 / (32 * ρ) := by positivity
-  have hFinitePlaceEqLog : ∑ P ∈ ω.S, A.scalarColumnImage P y' z' * Real.log P ≤ B + B' + 2000 * ρ * Real.log (2 * ρ / (δ / 40)) := by
-    have hs : Summable fun P : Nat.Primes => A.scalarColumnImage P y' z' * Real.log P :=
+  have hFinitePlaceEqLog : ∑ P ∈ ω.S, A.localBoxSumDefect P y' z' * Real.log P ≤ B + B' + 2000 * ρ * Real.log (2 * ρ / (δ / 40)) := by
+    have hs : Summable fun P : Nat.Primes => A.localBoxSumDefect P y' z' * Real.log P :=
       hsum.congr fun P => mul_comm _ _
-    calc ∑ P ∈ ω.S, A.scalarColumnImage P y' z' * Real.log P ≤ ∑' P : Nat.Primes, A.scalarColumnImage P y' z' * Real.log P :=
+    calc ∑ P ∈ ω.S, A.localBoxSumDefect P y' z' * Real.log P ≤ ∑' P : Nat.Primes, A.localBoxSumDefect P y' z' * Real.log P :=
           hs.sum_le_tsum ω.S fun P _ => mul_nonneg (hULtSubalgebra P) (hLogLeS P)
-      _ = ∑' ℓ : Nat.Primes, Real.log ℓ * A.scalarColumnImage ℓ y' z' := tsum_congr fun P => mul_comm _ _
+      _ = ∑' ℓ : Nat.Primes, Real.log ℓ * A.localBoxSumDefect ℓ y' z' := tsum_congr fun P => mul_comm _ _
       _ ≤ _ := by linarith
-  have hmkImpl := ω.mulGt (fun P => A.scalarColumnImage P y' z') hULtSubalgebra hCoefficientNormEqMulPos hFinitePlaceEqLog
+  have hmkImpl := ω.mulGt (fun P => A.localBoxSumDefect P y' z') hULtSubalgebra hCoefficientNormEqMulPos hFinitePlaceEqLog
   have hε := powBoundInProof_605 hS hδ hDominantModulusEqLtOfLeOfNe realInProof_79 hB0 hB0' hB hB' hL0Impl differentiableOnEqExp hΛ
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω hmkImpl hε fun P _ hP => ?_
-  have hP' : A.scalarColumnImage P y' z' < δ ^ 2 / (32 * ρ) := hP
-  have hb := d.distLeScalarColumnImage hd0Impl xEqZero subringInProof_8 hTopLeIffIdentity_2 hTopLeIffIdentity P
-  have hfK : 8 * ρ * A.scalarColumnImage P y' z' < δ ^ 2 / 4 := by
+  have hP' : A.localBoxSumDefect P y' z' < δ ^ 2 / (32 * ρ) := hP
+  have hb := d.distLeLocalBoxSumDefect hd0Impl xEqZero subringInProof_8 hTopLeIffIdentity_2 hTopLeIffIdentity P
+  have hfK : 8 * ρ * A.localBoxSumDefect P y' z' < δ ^ 2 / 4 := by
     have h1 := mul_lt_mul_of_pos_left hP' (by positivity : (0 : ℝ) < 8 * ρ)
     have h2 : 8 * ρ * (δ ^ 2 / (32 * ρ)) = δ ^ 2 / 4 := by field_simp; ring
     linarith

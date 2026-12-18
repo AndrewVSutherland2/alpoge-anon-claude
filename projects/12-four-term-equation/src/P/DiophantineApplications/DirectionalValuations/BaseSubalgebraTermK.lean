@@ -3,7 +3,7 @@ import P.DiophantineApplications.DirectionalValuations.CoeffCondition
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 namespace baseSubalgebra
 
 section padicAlgCl_25
@@ -87,8 +87,8 @@ theorem ifNegNormPosIff (hc : A.c j ≠ 0) (h : IntegralIdentityLogCondition (A.
           exact ⟨min_lt_of_left_lt ((Real.log_lt_log_iff tendstoGtAtTop s0).1 (by linarith [t2.1])), lt_max_of_lt_right t1⟩
         · rw [abs_of_pos (sub_pos.2 (Real.log_lt_log p0 r1)), abs_lt] at t2
           exact ⟨min_lt_of_right_lt t1, lt_max_of_lt_left ((Real.log_lt_log_iff s0 tendstoGtAtTop).1 (by linarith [t2.2]))⟩
-      have zilberPinkConjectureEqToL := dom _ (r2 σ this.1 this.2).2
-      exact polynomialGerm.algebraMapNeLog (A.H j).tosubmoduleInProof_22 padicAlgCl_21 hValueNonneg_22 hst σ s g hg P Q (hs 0 σ s) k k' zilberPinkConjectureEqToL.1 zilberPinkConjectureEqToL.2 τ hτ
+      have argumentInProof_167 := dom _ (r2 σ this.1 this.2).2
+      exact polynomialGerm.algebraMapNeLog (A.H j).tosubmoduleInProof_22 padicAlgCl_21 hValueNonneg_22 hst σ s g hg P Q (hs 0 σ s) k k' argumentInProof_167.1 argumentInProof_167.2 τ hτ
     obtain ⟨-, -, -, x0, -⟩ := ev.denumerableIdentity h
     refine ⟨x0, not_lt.1 fun hlt => ?_⟩
     generalize D g / g - ι (padicAlgCl_21 * τ) = x at *

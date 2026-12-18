@@ -2,7 +2,7 @@ import Mathlib
 
 open MvPolynomial
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.InvSelfMulInvSelfTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.InvSelfMulInvSelfTheory
 
 private theorem aevalIdentity_238 {σ W B : Type} [CommRing B] (δ : σ → B) (q : MvPolynomial σ ℤ) :
     aeval (C ∘ δ : σ → MvPolynomial W B) q = C (aeval δ q) := by
@@ -56,4 +56,4 @@ theorem surjectiveAeval {σ V B : Type} [CommRing B] {δ : σ → B} (γ : V →
   obtain ⟨q, rfl⟩ := h b
   exact ⟨rename e q, by rw [aeval_rename, he]⟩
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.InvSelfMulInvSelfTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.InvSelfMulInvSelfTheory

@@ -68,7 +68,7 @@ theorem hcellOfApply : MatrixNeZeroCondition_3 := by
     cases s with
     | inl a => exact st.good a
     | inr b => exact hζ₂ b
-  refine ⟨{ ζ := ζ, good := good, y := ResidueFamilyEstimates.famZMod_19 d.symm st.y, rat := rationalPointComapSubmodule _ st.rat, isOpenMemTarget := ?_ }⟩
+  refine ⟨{ ζ := ζ, good := good, y := ResidueFamilyEstimates.famZMod_19 d.symm st.y, rat := rationalPointComap _ st.rat, isOpenMemTarget := ?_ }⟩
   intro X hX
   obtain ⟨hXLeExp, singleInProof_50⟩ := (iffCardSubmoduleIndep (E := fun α ω => X ω α)).1 hX
   let x : σ → w.A.M.F := fun α => (ζ α).Y (fun o => X o α)
@@ -89,7 +89,7 @@ theorem hcellOfApply : MatrixNeZeroCondition_3 := by
   let X' : MixedSampleSpace → Box fun _ : σ' => q := fun o => (ResidueFamilyEstimates.zModInl d.symm (fun _ => q) (X o)).1
   have hX' : IsUniformLocal X' := comapGt (ResidueFamilyEstimates.zModGt_64 d.symm) X hX
   have valuationAlgebraMap_5 := st.isOpenMemTarget X' hX'
-  have hptImpl : (FamImpl.productSubmodules fun a => (st.ζ a).toFamImpl).Y X' = boxSum Finset.univ fun a : σ' => x (d (Sum.inl a)) := by
+  have hptImpl : (FamImpl.pi fun a => (st.ζ a).toFamImpl).Y X' = boxSum Finset.univ fun a : σ' => x (d (Sum.inl a)) := by
     show boxSum _ _ = _
     refine spanIdentity fun a _ => ?_
     simp only [x, hζ]

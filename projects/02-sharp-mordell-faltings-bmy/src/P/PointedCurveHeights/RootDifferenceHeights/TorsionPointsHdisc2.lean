@@ -147,11 +147,11 @@ theorem torsionPointsHdisc_2 : LiftConditionProCondition := by
     rw [measurableEquivPiFinSuccAbove, hpdegInProof, mul_one_div, div_le_div_iff₀ (by positivity) (by positivity)]
     push_cast
     nlinarith
-  set constantZeroImpl : ℝ := (G g' : ℝ) with constantZeroInProof_9
-  have hB0 : 1 ≤ constantZeroImpl := by
+  set argumentInProof_141 : ℝ := (G g' : ℝ) with constantZeroInProof_9
+  have hB0 : 1 ≤ argumentInProof_141 := by
     rw [constantZeroInProof_9]
     exact_mod_cast (Nat.one_le_pow _ _ (by omega)).trans (hL.1.2 g')
-  have hConstantZeroIdentity_3 : 0 < constantZeroImpl := by linarith
+  have hConstantZeroIdentity_3 : 0 < argumentInProof_141 := by linarith
   set K : ℝ := c0 ^ 2 * (3 * c0) ^ n with hK
   have hK1 : 1 ≤ K := one_le_mul_of_one_le_of_one_le (one_le_pow₀ hc0) (one_le_pow₀ (by linarith))
   have hCoefficientNormEqMulPos : 0 < K := by linarith
@@ -254,16 +254,16 @@ theorem torsionPointsHdisc_2 : LiftConditionProCondition := by
     exact lt_min hD0 (mul_pos (lt_of_lt_of_le one_pos (oneLeIdealMembership f.discr))
       (Real.rpow_pos_of_pos hD0 _))
   have hTe : 0 < T ^ (1 / ((g : ℝ) + 1)) := Real.rpow_pos_of_pos (by linarith) _
-  have hP : ‖β' a - β' b‖ ≤ constantZeroImpl * minDiscr f * (K * T ^ (1 / ((g : ℝ) + 1))) := by
-    calc ‖β' a - β' b‖ ≤ constantZeroImpl * minDiscr f * idealMembership (V * f.discr) ^ e := hupImpl
-      _ ≤ constantZeroImpl * minDiscr f * (K * T ^ (1 / ((g : ℝ) + 1))) :=
+  have hP : ‖β' a - β' b‖ ≤ argumentInProof_141 * minDiscr f * (K * T ^ (1 / ((g : ℝ) + 1))) := by
+    calc ‖β' a - β' b‖ ≤ argumentInProof_141 * minDiscr f * idealMembership (V * f.discr) ^ e := hupImpl
+      _ ≤ argumentInProof_141 * minDiscr f * (K * T ^ (1 / ((g : ℝ) + 1))) :=
           mul_le_mul_of_nonneg_left hpowImpl (mul_pos hConstantZeroIdentity_3 hMinDiscrEqBy).le
   have h2 := hlowImpl.trans hP
   rw [div_le_iff₀ (mul_pos (mul_pos two_pos (pow_pos hy0 2)) hm)] at h2
-  have hC : 2 * constantZeroImpl * K ≤ (G' g : ℝ) := torsionPointsHdisc_2.expIdentityBound_10 hL.1 hL.2 n g torsionPoints
-  have hCPos : 0 < 2 * constantZeroImpl * K := by positivity
+  have hC : 2 * argumentInProof_141 * K ≤ (G' g : ℝ) := torsionPointsHdisc_2.expIdentityBound_10 hL.1 hL.2 n g torsionPoints
+  have hCPos : 0 < 2 * argumentInProof_141 * K := by positivity
   rw [div_le_iff₀ (mul_pos (mul_pos hMinDiscrEqBy (pow_pos hy0 2)) hTe)]
-  calc (G' g : ℝ)⁻¹ ≤ (2 * constantZeroImpl * K)⁻¹ := inv_anti₀ hCPos hC
+  calc (G' g : ℝ)⁻¹ ≤ (2 * argumentInProof_141 * K)⁻¹ := inv_anti₀ hCPos hC
     _ ≤ ‖α - q‖ * (minDiscr f * (q.den : ℝ) ^ 2 * T ^ (1 / ((g : ℝ) + 1))) := by
       rw [inv_eq_one_div, div_le_iff₀ hCPos]
       exact h2.trans_eq (by ring)

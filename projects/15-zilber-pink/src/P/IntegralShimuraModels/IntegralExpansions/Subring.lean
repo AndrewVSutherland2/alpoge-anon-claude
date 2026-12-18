@@ -123,7 +123,7 @@ theorem subringEqToSubring_2 [Finite σ] {i i' : σ} (ne : i ≠ i') (j : ℕ) :
       rw [mapSmulToAlgHomEq, e2, inv_smul_smul₀ hValuePos_3]
       exact mul_mem ho (iffIsFractionRingInjective.mpr ((pr i N).mul (pr i' _)).1)
   set u := X i ^ j * q with euImpl
-  have zilberPinkConjectureEqToL := u.divMonomial_add_modMonomial (Finsupp.single i N)
+  have argumentInProof_167 := u.divMonomial_add_modMonomial (Finsupp.single i N)
   have minpolyIdentity : u.modMonomial (Finsupp.single i N) = η • (r'.divMonomial (Finsupp.single i' N')).modMonomial (Finsupp.single i N) := by
     ext d
     by_cases h : Finsupp.single i N ≤ d
@@ -141,7 +141,7 @@ theorem subringEqToSubring_2 [Finite σ] {i i' : σ} (ne : i ≠ i') (j : ℕ) :
   · by_cases h : Finsupp.single i N ≤ d
     · simp [coeff_modMonomial_of_le _ h]
     · rw [coeff_modMonomial_of_not_le _ h, coeff_divMonomial]; exact hr' _
-  · rw [← smul_div_assoc, ← mapSmulToAlgHomEq, ← minpolyIdentity, eq_sub_of_add_eq' zilberPinkConjectureEqToL, ← X_pow_eq_monomial]
+  · rw [← smul_div_assoc, ← mapSmulToAlgHomEq, ← minpolyIdentity, eq_sub_of_add_eq' argumentInProof_167, ← X_pow_eq_monomial]
     show _ - ι _ * _ = _
     generalize u.divMonomial _ = y
     simp only [euImpl, map_sub, map_mul, map_pow]

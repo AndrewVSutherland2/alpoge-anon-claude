@@ -107,7 +107,7 @@ theorem primesRes_3 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} (hB 
     ∃ (b C : ℕ) (Λ : ℝ → Finset ℝ) (ζ ζ' : ℝ → ∀ P : Nat.Primes, BotStepLinesCases (p := P) (A.res P) n), 3 ≤ b ∧
       (∀ᶠ J in atTop, PrimesResLargeErrData d b C J (Λ J) (ζ J) ∧ ∀ P : Nat.Primes, J ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * J ^ 10 →
         PrimeNeZeroLamSideData (subringMembership J) (Λ J) (leCeilPrimes b J) (ζ' J P) (ζ J P)) ∧
-      Tendsto (fun J => zilberPinkHeightsIdentity J (Λ J) / (leCeilPrimes b J : ℝ) ^ 2) atTop (𝓝 ((1 - θ ^ 2) / 2)) ∧
+      Tendsto (fun J => windowSecondMoment J (Λ J) / (leCeilPrimes b J : ℝ) ^ 2) atTop (𝓝 ((1 - θ ^ 2) / 2)) ∧
       Tendsto (fun J => subringMembership_3 J (Λ J) / leCeilPrimes b J) atTop (𝓝 (1 - θ)) := by
   classical
   obtain ⟨b₀, hb₀⟩ := hB n 10 2 le_rfl

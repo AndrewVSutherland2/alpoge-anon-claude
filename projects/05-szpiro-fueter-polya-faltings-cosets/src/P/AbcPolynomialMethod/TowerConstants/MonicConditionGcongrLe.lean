@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.TowerConstants.MonicConditionBelowCondition
 import P.AbcPolynomialMethod.TowerConstants.TwoPosLeAddRight
 
 namespace Arithmetic.Variants.ExplicitInequalities.LtTwoPowSelfSubLeTheory.SubfieldWittVectorCondition
-open Arithmetic.BinaryForms Arithmetic.E.LamIdentityAbcStatementCondition Arithmetic.TowerConstantsImpl
+open Arithmetic.BinaryForms Arithmetic.E.ConstantTowerBounds Arithmetic.TowerConstantsImpl
 
 namespace MonicConditionBelowCondition_2
 

@@ -26,7 +26,7 @@ theorem neZeroLeLog_11 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
       (∀ i, Real.log (Q i) ≤ sc.T ^ (1 / 1000 : ℝ) / 2) →
     ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
     ∀ (B' : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N), IsUniformLocal (pairVariables B' X) →
-      |conePairing ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)))
+      |conePairing ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)))
         (entropyFiltration w.A.toGaussianGeometry B')| ≤ ResidueFamilyEstimates.oneInProof sc 5 := by
   obtain ⟨C₀, c₀, hF⟩ := ArtinLSeries.Filter.PowLeOfLeOneInvAntiTheory.neZeroLeLog_5 hH 1
   refine ⟨C₀, max c₀ 4, ?_⟩
@@ -54,7 +54,7 @@ theorem neZeroLeLog_11 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
     unfold ResidueFamilyEstimates.oneInProof
     rw [← Real.rpow_neg_one]
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
-  have hLogBound_50 : conePairing ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)))
+  have hLogBound_50 : conePairing ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)))
       (entropyFiltration w.A.toGaussianGeometry B') ≤ ResidueFamilyEstimates.oneInProof sc 5 := by
     refine hupImpl.trans (le_trans (le_of_eq ?_) fullCondition)
     simp

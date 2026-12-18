@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.GeneralPosition.YU
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 open Matrix Complex
 open Lie (colIdentity)
 open E (snocLast DualCondition PushLamCondition)
@@ -92,4 +92,4 @@ def ExtCondition : Prop := ValuationSubringComapCondition → CastGtCardConditio
 def AddSubgroupCondition_9 : Prop := ValuationSubringComapCondition → CastGtCardCondition → SubfieldOverCondition → SubmoduleAdjoinCondition → IsCompactSpanBoundCondition → AdelicGaloisAction.ValuationPrimesExpSymCondition → E.subalgebraInProof_25 S → SubalgebraSubfieldCondition S → SubfieldSubringCondition S → TorsionPointsIsOfFinAddOrder S → ContainsSpecialLinearNcardCondition S → AddSubgroupFamCondition S
 def FullConditionSubmonoidCondition : Prop := CastGtCardCondition → E.subalgebraInProof_25 S → SubmoduleValuationSubringCondition S → AddSubgroupFamCondition S → Top.SubmoduleCondition_17 S
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

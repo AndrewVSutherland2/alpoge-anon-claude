@@ -2,7 +2,7 @@ module
 
 public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.DetGtFromBlocks2
 public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.InlInrIdentity
-import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.ScalarColumnImage
+import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.Column
 import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.IteApplyRes
 
 @[expose] public section

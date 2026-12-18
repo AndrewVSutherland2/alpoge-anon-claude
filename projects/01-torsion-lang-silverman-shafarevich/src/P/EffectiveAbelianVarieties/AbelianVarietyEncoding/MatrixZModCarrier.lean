@@ -1,4 +1,4 @@
-import P.EffectiveAbelianVarieties.AbelianVarietyEncoding.BoundedDegree
+import P.EffectiveAbelianVarieties.AbelianVarietyEncoding.AbelianSearchBounds
 
 open private exists_liftImpl from P.EffectiveAbelianVarieties.RiemannForms.MatrixRingAut in
 theorem existsLift_4.algebraMapIdentity_146 : type_of% @exists_liftImpl := @exists_liftImpl

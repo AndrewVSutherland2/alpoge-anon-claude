@@ -4,7 +4,7 @@ noncomputable section
 
 open PowerSeries Finset
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.HPQHsuccTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.HPQHsuccTheory
 
 variable {R : Type} [CommRing R]
 
@@ -149,4 +149,4 @@ theorem constantCoeffEqPowerSeries (a b : ℕ) (t : R) {Y : PowerSeries R} (hY :
       CoeffCondition_37.mul (fun _ _ => rfl) (CoeffCondition_37.intermediateFieldGt (CoeffCondition_37.intermediateFieldGt (fun _ _ => rfl) hmainImpl) hsum)
     exact hallImpl
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.HPQHsuccTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.HPQHsuccTheory

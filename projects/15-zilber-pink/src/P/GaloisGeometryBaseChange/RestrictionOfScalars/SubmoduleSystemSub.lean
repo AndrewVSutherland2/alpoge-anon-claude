@@ -72,7 +72,7 @@ theorem submoduleSystemEqTop {κ : Type} [Fintype κ] : subInProof_108 b A (⊤ 
 theorem subtypeSubmoduleIdentityEq {κ κ' : Type} [Fintype κ] [Fintype κ'] (t : Matrix κ' κ L) (S : (submoduleSystem_9 b A).Sub κ) :
     subInProof_108 b A (S.map t) = (subInProof_108 b A S).map (idealMemAdjoin b t) := Subtype.ext (submoduleIdentity_43 b t S.1)
 
-theorem comapSubmoduleIdentity_21 {κ κ' : Type} [Fintype κ] [Fintype κ'] (t : Matrix κ' κ L) (S : (submoduleSystem_9 b A).Sub κ') :
+theorem comapIdentity_21 {κ κ' : Type} [Fintype κ] [Fintype κ'] (t : Matrix κ' κ L) (S : (submoduleSystem_9 b A).Sub κ') :
     subInProof_108 b A (S.comap t) = (subInProof_108 b A S).comap (idealMemAdjoin b t) := Subtype.ext (submoduleIdentity_38 b t S.1)
 
 theorem arithmeticActionLeS {κ : Type} [Fintype κ] [DecidableEq κ] (a : L) (S : Submodule L (κ → MvPolynomialNumberFieldCondition b W)) :

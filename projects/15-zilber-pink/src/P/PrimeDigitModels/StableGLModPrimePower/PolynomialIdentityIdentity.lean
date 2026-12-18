@@ -1,5 +1,5 @@
 module
-public import P.PrimeDigitModels.GoodRuleTowers.LamLow
+public import P.PrimeDigitModels.GoodRuleTowers.SpanGenerator2
 import P.PrimeDigitModels.GoodRuleTowers.Submodule
 import P.GaloisReductionEstimates.RationalBoxSums.PolynomialIdentityBound
 import P.GaloisReductionEstimates.RationalBoxSums.IInfCongrConeEq

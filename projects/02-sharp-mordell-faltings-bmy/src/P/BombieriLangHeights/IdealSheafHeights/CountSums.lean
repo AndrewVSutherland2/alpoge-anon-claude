@@ -15,20 +15,20 @@ variable {d : ℕ}
 private def sizeZMod (a : Fin (d + 2)) : MvPolynomial (Fin (d + 1)) ℤ := Fin.cases 0 X a
 
 variable (d) in
-private def boundaryImpl : MvPolynomial (Fin (d + 1)) ℤ := ∏ p ∈ Finset.univ.offDiag, (sizeZMod p.1 - sizeZMod p.2)
+private def pairwiseDiffProd : MvPolynomial (Fin (d + 1)) ℤ := ∏ p ∈ Finset.univ.offDiag, (sizeZMod p.1 - sizeZMod p.2)
 
 private theorem boundaryMemUniv :
-    (boundaryImpl d).IsHomogeneous (∑ _ ∈ (Finset.univ : Finset (Fin (d + 2))).offDiag, 1) :=
+    (pairwiseDiffProd d).IsHomogeneous (∑ _ ∈ (Finset.univ : Finset (Fin (d + 2))).offDiag, 1) :=
   have h : ∀ a : Fin (d + 2), (sizeZMod a).IsHomogeneous 1 :=
     Fin.cases (isHomogeneous_zero _ _ _) fun b => isHomogeneous_X _ b
   IsHomogeneous.prod _ _ _ fun p _ => (h p.1).sub (h p.2)
 
 private theorem mvPolynomialEqMul_9 {F : Type} [CommRing F] {y : Fin (d + 2) → F} (h₀ : y 0 = 0) :
-    aeval (y ∘ Fin.succ) (boundaryImpl d) = ∏ p ∈ Finset.univ.offDiag, (y p.1 - y p.2) := by
+    aeval (y ∘ Fin.succ) (pairwiseDiffProd d) = ∏ p ∈ Finset.univ.offDiag, (y p.1 - y p.2) := by
   have h : ∀ a, aeval (y ∘ Fin.succ) (sizeZMod a) = y a := Fin.cases (by simp [sizeZMod, h₀]) fun b => by simp [sizeZMod]
-  simp [boundaryImpl, h]
+  simp [pairwiseDiffProd, h]
 
-private theorem boundedDegreeBoundary : Bounded ((d + 2) * (d + 2) * 2) (boundaryImpl d) := by
+private theorem boundedDegreeBoundary : Bounded ((d + 2) * (d + 2) * 2) (pairwiseDiffProd d) := by
   have h : ∀ a : Fin (d + 2), Bounded 1 (sizeZMod a) :=
     Fin.cases (boundedDegree_2 _ Unit 1 1 0 0).2.1 (boundedDegree_2 _ Unit 1 1 0 0).2.2.1
   refine boundedDegree ?_ ((boundedDegree_2 _ _ 2 2 0 0).2.2.2.2.2.2.2.2.2.2.2.2.1 _ _ fun p _ => ?_).2
@@ -36,13 +36,13 @@ private theorem boundedDegreeBoundary : Bounded ((d + 2) * (d + 2) * 2) (boundar
   · rw [sub_eq_add_neg]
     exact (boundedDegree_2 _ Unit 1 1 _ _).2.2.2.2.2.1 (h _) ((boundedDegree_2 _ Unit 1 1 _ 0).2.2.2.2.1 (h _))
 
-private theorem aevalNeZero_74 (X : LocMeasureCondition d) : aeval (X.y ∘ Fin.succ) (boundaryImpl d) ≠ 0 := by
+private theorem aevalNeZero_74 (X : LocMeasureCondition d) : aeval (X.y ∘ Fin.succ) (pairwiseDiffProd d) ≠ 0 := by
   rw [mvPolynomialEqMul_9 X.zero]
   exact Finset.prod_ne_zero_iff.2 fun p hp => sub_ne_zero.2 (X.injective.ne (Finset.mem_offDiag.1 hp).2.2)
 
 private theorem valuationCondition_50 (X : LocMeasureCondition d) (O : ValuationSubring X.K) (hO : ∀ q : ℚ, (q : X.K) ∈ O) (c : X.K)
     (hx : ∀ i : Fin (d + 1), X.y i.succ / c ∈ O)
-    (h : O.valuation (aeval (fun i : Fin (d + 1) => X.y i.succ / c) (boundaryImpl d)) = 1) : X.ValuationCondition O := by
+    (h : O.valuation (aeval (fun i : Fin (d + 1) => X.y i.succ / c) (pairwiseDiffProd d)) = 1) : X.ValuationCondition O := by
   have mem : ∀ a, X.y a / c ∈ O := Fin.cases (by simp [X.zero]) hx
   rw [show (fun i : Fin (d + 1) => X.y i.succ / c) = (fun a => X.y a / c) ∘ Fin.succ from rfl,
     mvPolynomialEqMul_9 (by simp [X.zero]), map_prod, Finset.prod_eq_one_iff_of_le_one' fun p _ =>
@@ -54,7 +54,7 @@ private theorem valuationCondition_50 (X : LocMeasureCondition d) (O : Valuation
   · simpa [← sub_div, hc] using h (a, b) (by simpa using hab)
 
 private theorem wMembership_29 {F : Type} [Field F] [NumberField F] {y : Fin (d + 2) → F} (h₀ : y 0 = 0) (h₁ : y 1 = 1)
-    (w : FinitePlace F) (b : Fin (d + 1)) (e : ℕ) (h : w (aeval (y ∘ Fin.succ) (boundaryImpl d)) < w (y b.succ) ^ e) :
+    (w : FinitePlace F) (b : Fin (d + 1)) (e : ℕ) (h : w (aeval (y ∘ Fin.succ) (pairwiseDiffProd d)) < w (y b.succ) ^ e) :
     w ∈ finitePlace y := by
   by_contra hw
   simp only [finitePlace, Set.mem_setOf_eq, not_exists, not_and, not_lt] at hw
@@ -64,7 +64,7 @@ private theorem wMembership_29 {F : Type} [Field F] [NumberField F] {y : Fin (d 
   rw [mvPolynomialEqMul_9 h₀, map_prod, Finset.prod_eq_one fun p hp => one _ _ (Finset.mem_offDiag.1 hp).2.2, hb] at h
   simp at h
 
-private theorem sMemEval (count : PairForm.PairNumberFieldCondition) (sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {G : ℕ → ℕ} (hG : ValuationCondition G)
+private theorem sMemEval (count : PairForm.PairNumberFieldCondition) (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {G : ℕ → ℕ} (hG : ValuationCondition G)
     (bGt : SizeCalculus.ModelCondition G) (small : FamAlgOfSizeCondition_3 G) {e : ℕ → ℕ → ℕ} {err : ℕ → ℕ → ℕ → ℝ → ℝ} (impArithmeticGt : DivisorialModels.IsCMConditionIsAlgebraicCondition e err)
     {g : ℕ} (X : LocMeasureCondition d) (hy : X.FamImpl g X.y) : ∃ m : ℕ, 0 < m ∧ ∀ (F : Type) [Field F] [NumberField F]
       (y : Fin (d + 2) → F), Function.Injective y → Specialises X.y y →
@@ -135,8 +135,8 @@ private theorem sMemEval (count : PairForm.PairNumberFieldCondition) (sumsImpl :
   have hr : (0 : ℝ) < finrank ℚ F := Nat.cast_pos.2 finrank_pos
   have hcountImpl : P.heightOneSpectrumValuation (y ∘ Fin.succ) ≤ primeSum (finitePlace y) / finrank ℚ F := by
     rw [(count P F _).1]
-    refine div_le_div_of_nonneg_right ((sumsImpl.1 F {w | PairForm.AevalDegCondition P (y ∘ Fin.succ) w} _).2
-      (sumsImpl.2.1 F _ y hinj) fun w hw => ?_) hr.le
+    refine div_le_div_of_nonneg_right ((argumentInProof_160.1 F {w | PairForm.AevalDegCondition P (y ∘ Fin.succ) w} _).2
+      (argumentInProof_160.2.1 F _ y hinj) fun w hw => ?_) hr.le
     obtain ⟨b, hb⟩ := hw 0
     exact wMembership_29 h₀ h₁ w b _ hb
   rw [hpowImpl, htail, mul_div_assoc] at h
@@ -159,10 +159,10 @@ private theorem sMemEval (count : PairForm.PairNumberFieldCondition) (sumsImpl :
   nlinarith
 
 theorem countSums : LiftLogConditionCondition_2 := by
-  intro count sumsImpl G₀ G G' le hL bGt small
+  intro count argumentInProof_160 G₀ G G' le hL bGt small
   have hG := hL.1
   refine ⟨fun v g d X hy F _ _ y hinj hspec => ?_, fun v g d X hy F _ _ y hinj hspec => ?_⟩ <;>
-    obtain ⟨m, hm, h⟩ := sMemEval count sumsImpl hG bGt small v X hy <;>
+    obtain ⟨m, hm, h⟩ := sMemEval count argumentInProof_160 hG bGt small v X hy <;>
     have hm' : (1 : ℝ) ≤ m := Nat.one_le_cast.2 hm
   · have hb : G₀ (G^[5] g + finrank ℚ F) ≤ G' (g + finrank ℚ F) := (le _).trans (hL.le (hG.powBoundInProof_4 (hG.add_memInProof
       (hG.powLeSize le_rfl (Nat.le_add_right _ _)) ((Nat.le_add_left _ _).trans (hG.bLePow 5 _)))) (by norm_num))

@@ -1,6 +1,6 @@
 import P.CurvesOverFunctionFields.LieDerivativeTraces.RangeIdentity
 
-namespace Arithmetic.FunctionFieldCurves.VariantsImpl
+namespace Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula
 
 open Module LieDerivativeTraces
 open scoped Classical
@@ -164,4 +164,4 @@ theorem mulEqAdd_26 (fl : EndCondition_3) (hb : EndCondition_2) (hc : EtaleCoord
   rw [show ofSupportFiniteCoe 1 = 1 from rfl, Int.cast_one] at e3Impl e4
   linear_combination 6 * e2 + e3Impl + e4
 
-end Arithmetic.FunctionFieldCurves.VariantsImpl
+end Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula

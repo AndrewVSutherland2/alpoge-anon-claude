@@ -32,7 +32,7 @@ theorem sLePow_6 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : �
       RationalPointInProof y R' D o → distLeAdd y S Λ e →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_230 η m α.2).of_applyInProof h η) y (3 * sc.n * Real.log sc.Y) U δ →
       (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((matrixInProof_223 kl hMap m α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
-        Le zMod_2 y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) e₁) →
+        Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl) e₁) →
       distLeAdd (FamImpl.smul 5 (famZMod_2 (1 / 5) (fun _ : matrixInProof_2 κ m => W) y)) (sc.T ^ (1 / 1000 : ℝ)) (5 * Λ + 100) (5 * e) := by
   refine ⟨0, fun ce _ => ⟨0, 4000, fun C c _ hc => ?_⟩⟩
   intro B x w sc h η ε Θ m κ kl hMap N R _ H W _ hWDvdN _ y R' D o U δ e₁ S Λ e _ _ _ _ _ _ _ _ hValueNonneg_23 _ hS _ _ _

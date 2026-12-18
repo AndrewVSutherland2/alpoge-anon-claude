@@ -78,13 +78,13 @@ theorem subringInProof_64.homogeneousComponentMemGen {Ω Ω' : Type*} {F : Ω �
     simp only [subringEqAevalAeval, Polynomial.map_map, Polynomial.mapRingHom_comp]
     rfl
   exact ⟨P.map (mapRingHom ψ), Q.map (mapRingHom ψ), fun o => by rw [logHeightLeFinrank, logHeightLeFinrank]; exact h (φ o)⟩
-theorem MemBijectiveKerBoundedLaData.comapSubmodule {g : ℕ} {Ω Ω' : Type} {X : Ω → BaseRedAlgebraMapOnFunData g d} {J : Ω → ℝ}
+theorem MemBijectiveKerBoundedLaData.comap {g : ℕ} {Ω Ω' : Type} {X : Ω → BaseRedAlgebraMapOnFunData g d} {J : Ω → ℝ}
     {e : ∀ o, Fin (corollariesLogCotangent g d) → (X o).K} {c : ℕ} {la : Fin 3 → Fin (corollariesLogCotangent g d) → Fin (c + 1)} {k : ℕ}
     {t : ∀ o, (X o).K} (h : MemBijectiveKerBoundedLaData X J e la k t) (φ : Ω' → Ω) :
     MemBijectiveKerBoundedLaData (fun o => X (φ o)) (fun o => J (φ o)) (fun o => e (φ o)) la k fun o => t (φ o) :=
   ⟨fun o => h.mem (φ o), subringInProof_64.homogeneousComponentMemGen φ 1 (fun _ => aLeMax_3 _) h.bounded⟩
 
-def SizeLeSizeAdmissibleAdmissibleData.comapSubmodule {Ω Ω' : Type} (V : SizeLeSizeAdmissibleAdmissibleData s d Ω) (φ : Ω' → Ω) : SizeLeSizeAdmissibleAdmissibleData s d Ω' where
+def SizeLeSizeAdmissibleAdmissibleData.comap {Ω Ω' : Type} (V : SizeLeSizeAdmissibleAdmissibleData s d Ω) (φ : Ω' → Ω) : SizeLeSizeAdmissibleAdmissibleData s d Ω' where
   normLePow := V.normLePow
   X o := V.X (φ o)
   J o := V.J (φ o)
@@ -97,15 +97,15 @@ def SizeLeSizeAdmissibleAdmissibleData.comapSubmodule {Ω Ω' : Type} (V : SizeL
   isRightMembership i := subringInProof_31.homogeneousComponentMemGen (F := fun o => (V.X o).F) (H' := fun o => V.J (φ o))
     (x := fun o => (V.C o).a i) φ 1 (fun _ => aLeMax_3 _) (V.isRightMembership i)
 
-def LamLogCardBoundAdmissibleData.comapSubmodule {hT : LogConditionLeafData} {Ω Ω' : Type} (V : LamLogCardBoundAdmissibleData hT s d Ω) (φ : Ω' → Ω) :
+def LamLogCardBoundAdmissibleData.comap {hT : LogConditionLeafData} {Ω Ω' : Type} (V : LamLogCardBoundAdmissibleData hT s d Ω) (φ : Ω' → Ω) :
     LamLogCardBoundAdmissibleData hT s d Ω' where
-  toSizeLeSizeAdmissibleAdmissibleData := V.toSizeLeSizeAdmissibleAdmissibleData.comapSubmodule φ
+  toSizeLeSizeAdmissibleAdmissibleData := V.toSizeLeSizeAdmissibleAdmissibleData.comap φ
   f o := V.f (φ o)
   lam o := V.lam (φ o)
   logInProof := V.logInProof
   cardBound := V.cardBound
   reduced o := V.reduced (φ o)
-  bounded i := (V.bounded i).comapSubmodule φ
+  bounded i := (V.bounded i).comap φ
   lamStrictBound o := V.lamStrictBound (φ o)
   logLeT o := V.logLeT (φ o)
 

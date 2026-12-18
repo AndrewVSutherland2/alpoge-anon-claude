@@ -99,7 +99,7 @@ theorem zModEqSubmoduleMatrix {N : ℕ} (Ω : σ → ℕ) (P : Nat.Primes) (X : 
     intro ω ω' h
     dsimp only
     rw [h]
-  have hL : Loc (fun ω => (((X k ω).val : ZMod (P : ℕ)), (X k ω).val / Ω k.1)) := Loc.rootSharpMordellConjecture (hU k).1 hfunImpl
+  have hL : Loc (fun ω => (((X k ω).val : ZMod (P : ℕ)), (X k ω).val / Ω k.1)) := Loc.of_isDeterminedBy (hU k).1 hfunImpl
   have hm : (entropyFiltration w.A.toGaussianGeometry (fun ω => (((X k ω).val : ZMod (P : ℕ)), (X k ω).val / Ω k.1))).firstMoment = 0 :=
     (w.A.toGaussianGeometry.normIdentity (setoidKer hL)).1
   refine ⟨by rw [L2Filtration.mulIdentity_2, hm, mul_zero], (submoduleMatrixIsClosed _).1.smul _ _ ((submoduleMatrix_3 hL).mono hfunImpl), hL, hfunImpl⟩

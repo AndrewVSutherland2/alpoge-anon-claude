@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.PadicValuationGraphs
 
-open Classical Arithmetic.FourTermSeventhPowers Polynomial IntermediateField Module
+open Classical Arithmetic.ValuationComplexes Polynomial IntermediateField Module
 
 namespace valuationIdentityEqAlgebraMap_2
 
@@ -2943,7 +2943,7 @@ theorem unfoldOver : OverSubmoduleCondition := by
   have e1 := congrArg (aeval z) ePImpl
   have e2 := congrArg (aeval z) eQImpl
   simp only [map_mul, hP0, hAevalGtElim, aeval_C, map_pow, aeval_X] at e1 e2
-  have maxWronskianRatio : aeval z (P0 / GCDMonoid.gcd P0 LatticeSubmoduleCondition) = algebraMap (PadicAlgCl p) F κ * aeval z Ps * z ^ kt /
+  have epImpl : aeval z (P0 / GCDMonoid.gcd P0 LatticeSubmoduleCondition) = algebraMap (PadicAlgCl p) F κ * aeval z Ps * z ^ kt /
       aeval z (GCDMonoid.gcd P0 LatticeSubmoduleCondition) := by
     rw [eq_div_iff ha, mul_comm]; exact e1
   have eq : aeval z (LatticeSubmoduleCondition / GCDMonoid.gcd P0 LatticeSubmoduleCondition) = aeval z Pt * z ^ flipCondition / aeval z (GCDMonoid.gcd P0 LatticeSubmoduleCondition) := by
@@ -2951,10 +2951,10 @@ theorem unfoldOver : OverSubmoduleCondition := by
   refine ⟨P0 / GCDMonoid.gcd P0 LatticeSubmoduleCondition, LatticeSubmoduleCondition / GCDMonoid.gcd P0 LatticeSubmoduleCondition, isCoprime_div_gcd_div_gcd hAevalDistinct_13, hP, hQ,
     ?_, ?_⟩
   · convert valuationIdentityEqAlgebraMap_2.mulMemDetLog p h1 h4 using 1
-    rw [maxWronskianRatio, eq]
+    rw [epImpl, eq]
     field_simp
   · convert valuationIdentityEqAlgebraMap_2.mulMemDetLog p h2 h3 using 1
-    rw [maxWronskianRatio, eq]
+    rw [epImpl, eq]
     field_simp
 
 end Arithmetic.PadicValuationGraphs

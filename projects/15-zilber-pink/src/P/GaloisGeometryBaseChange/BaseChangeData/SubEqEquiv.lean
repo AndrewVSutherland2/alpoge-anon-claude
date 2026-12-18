@@ -71,15 +71,15 @@ end CoeffEvalCondition
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem directSumSubmodulesEqEquiv (h : Ext L) {κ κ' : Type} [Fintype κ] [Fintype κ'] [DecidableEq κ] [DecidableEq κ']
+theorem directSumEqEquiv (h : Ext L) {κ κ' : Type} [Fintype κ] [Fintype κ'] [DecidableEq κ] [DecidableEq κ']
     (S : h.W.M.Sub κ) (S' : h.W.M.Sub κ') :
     h.e (κ ⊕ κ') (S.directSum S') =
       ArithmeticGaussianGeometry.reindexSubspace (Equiv.sumProdDistrib κ κ' h.D).symm (ArithmeticGaussianGeometry.directSumSubspace (h.e κ S) (h.e κ' S')) := by
   dsimp only [ArithmeticGaussianGeometry.reindexSubspace, ArithmeticGaussianGeometry.directSumSubspace]
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (s := reindexMatrix ℚ (Equiv.sumProdDistrib κ κ' h.D))
+  rw [SubmoduleSystem.Sub.comapIdentity (s := reindexMatrix ℚ (Equiv.sumProdDistrib κ κ' h.D))
       (by simpa using mulEqOne_17 (Equiv.sumProdDistrib κ κ' h.D).symm)
       (mulEqOne_17 (Equiv.sumProdDistrib κ κ' h.D)),
-    SubmoduleSystem.Sub.directSumSubmodulesEqComap, SubmoduleSystem.Sub.directSumSubmodulesEqComap, map_inf, h.matrixSub, h.matrixSub, SubmoduleSystem.Sub.comapSubmoduleIdentity_3, SubmoduleSystem.Sub.comapEqV,
+    SubmoduleSystem.Sub.directSumEqComap, SubmoduleSystem.Sub.directSumEqComap, map_inf, h.matrixSub, h.matrixSub, SubmoduleSystem.Sub.comapIdentity_3, SubmoduleSystem.Sub.comapEqV,
     SubmoduleSystem.Sub.comapEqV, selInl, selInr]
 
 
@@ -101,7 +101,7 @@ theorem subEqEquiv (h : Ext L) {κ κ' : Type} [Fintype κ] [Fintype κ'] [Decid
     (S' : h.W.M.Sub κ') :
     h.e (κ ⊕ κ') ((⊤ : h.W.M.Sub κ).directSum S') =
       ArithmeticGaussianGeometry.reindexSubspace (Equiv.sumProdDistrib κ κ' h.D).symm (ArithmeticGaussianGeometry.directSumSubspace ⊤ (h.e κ' S')) := by
-  rw [directSumSubmodulesEqEquiv, map_top]
+  rw [directSumEqEquiv, map_top]
 
 end SumProdDistribMapInfTheory
 

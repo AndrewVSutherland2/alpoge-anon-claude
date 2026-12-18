@@ -22,7 +22,7 @@ theorem sMemEval {A : ArithmeticGaussianGeometry} {σ : Type} [Fintype σ] [Deci
     {N : Fin k → ℤ} {π' : ℝ} (F : BaseRedAlgebraMapOnFunData Z α γ y ρ k N H π') {d : ArakelovDegree A} {n : ℕ} (S : PrimesPminLogPminData d n)
     (b C : ℕ)
     (J t X : ℝ) (a : σ × Fin n → ℝ≥0) (e p m : ℝ) (s : ℤ × ℤ)
-    (hN : PowBoundAddBoundLamSqLeData S b J t) (hB : ContainsSpecialLinearImpl n b C S.c₀ J t) (hClosedBallMembership : 0 ≤ X) (algebraicClosureInProof_18 : X ≤ t)
+    (hN : PowBoundAddBoundLamSqLeData S b J t) (hB : IsAdmissibleScale n b C S.c₀ J t) (hClosedBallMembership : 0 ≤ X) (algebraicClosureInProof_18 : X ≤ t)
     (ha : ∑ x, (a x : ℝ) ≤ X ^ 3) (hk0Impl : 0 < k) (realInProof_48 : (k : ℝ) ≤ X ^ 9) (hH : (H : ℝ) ≤ X ^ 10)
     (hρ : (ρ : ℝ) ≤ X ^ (b + 16)) (hD : d.D y ≤ J ^ (5 / 4 : ℝ)) (htsImpl : ht s ≤ J ^ (3 / 2 : ℝ))
     (hENNRealGt : eNNRealLeMetric n S.κ (fun j => a (α, j)) - eNNRealLeMetric n S.κ (fun j => a (γ, j)) ≤ n * S.κ)
@@ -159,7 +159,7 @@ theorem sMemEval {A : ArithmeticGaussianGeometry} {σ : Type} [Fintype σ] [Deci
       have h1 : (e + 1) * (k : ℝ) = k * e + k := by ring
       rw [h1]
       linarith only [hr, hk1Impl]
-    obtain ⟨-, hκκ', -, hκ'⟩ := hN.zilberPinkHeightsIdentity
+    obtain ⟨-, hκκ', -, hκ'⟩ := hN.kappa_bounds
     obtain ⟨-, hcb⟩ := hN.hLamNonneg k (∑ x, (a x : ℝ))
         (hku.trans (by rw [formallyUnramifiedInProof_5]; simpa using hIdealGtElim 1 20 (by norm_num)))
       (Finset.sum_nonneg fun x _ => (a x).coe_nonneg)

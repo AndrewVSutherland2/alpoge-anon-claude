@@ -55,7 +55,7 @@ theorem finrankFactorial [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl
       exact matrixMemIntegralBound_3 (fun a m => mapDomainEqDegree.iso.1.le ⟨a, m, rfl⟩) _ (caImpl g _ u')
   obtain ⟨A, A0Impl, A1, A2⟩ := adjoinLeSubmodule d ((Units.coeHom _).comp ((matrixValuationSubring (τ.v l)).comp ϱ)) (fun g => (iffSubmoduleMemIInf.1 (kroneckerMapEqTrace h _ g).1).1)
     fun g => mapMatrixIdentity_5 (kroneckerMapEqTrace h _ g).1 (caImpl g)
-  obtain ⟨B, constantZeroImpl, B1Impl, B2Impl⟩ := adjoinLeSubmodule (detNeZero D'.mem) ((Units.coeHom _).comp ((matrixValuationSubring (τ.v l)).comp realInProof_38)) (fun g => (iffSubmoduleMemIInf.1 (kroneckerMapEqTrace h' _ g).1).1)
+  obtain ⟨B, argumentInProof_141, B1Impl, B2Impl⟩ := adjoinLeSubmodule (detNeZero D'.mem) ((Units.coeHom _).comp ((matrixValuationSubring (τ.v l)).comp realInProof_38)) (fun g => (iffSubmoduleMemIInf.1 (kroneckerMapEqTrace h' _ g).1).1)
     fun g => mapMatrixIdentity_5 (kroneckerMapEqTrace h' _ g).1 (ca' g)
   have toSubmoduleInProof_2 := mulVecMulVecValuationSubring psImpl.1 (valuationSubringInProof_3 mapDomainEqDegree.fac.1)
   have ce : ∀ g ∈ A, i.e * (matrixValuationSubring (τ.v l) (ϱ g)).1 = (matrixValuationSubring (τ.v l) (ϱ g)).1 * i.e := fun g m => A2 g m _ toSubmoduleInProof_2
@@ -86,7 +86,7 @@ theorem finrankFactorial [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl
       rintro _ ⟨σ, rfl⟩
       exact A2 g m.2.1 _ (toSubmoduleInProof_2.map σ integralBoundMembership_2))⟩, lieSubalgebra g (aevalEqU h _ g (f g).2.1)⟩, m.1⟩
   rw [← Subgroup.relIndex_mul_index inf_le_right] at natDegreeBound
-  have ne := mul_ne_zero expSymElim (Subgroup.index_inf_ne_zero A0Impl constantZeroImpl)
+  have ne := mul_ne_zero expSymElim (Subgroup.index_inf_ne_zero A0Impl argumentInProof_141)
   exact ⟨ne_zero_of_dvd_ne_zero ne natDegreeBound, (Nat.le_of_dvd (Nat.pos_of_ne_zero ne) natDegreeBound).trans
     (Nat.mul_le_mul SubDegCondition (Subgroup.index_inf_le.trans (Nat.mul_le_mul A1 B1Impl)))⟩⟩⟩
 end PureShimura.AdicIndexBounds.subsemiringDep

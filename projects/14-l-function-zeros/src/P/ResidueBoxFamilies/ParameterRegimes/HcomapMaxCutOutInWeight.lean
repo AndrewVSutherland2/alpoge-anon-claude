@@ -17,9 +17,9 @@ namespace ArtinLSeries
 
 theorem hcomapMaxCutOutInWeight : ArtinLSeriesCondition_7 :=
   RpowLeRpowOfExponentLeRpowOneTheory.hcomapMax coefficientNormLamNon
-    (CutOutInWeightImpl.PermCondition.artinLSeries_60 coefficientNormLamNon (CoefficientNets.hcomapLogIdentity (Filter.filter' coefficientNormLamNon) coefficientNormLamNon))
+    (ProductFamilyEstimates.PermCondition.artinLSeries_60 coefficientNormLamNon (CoefficientNets.hcomapLogIdentity (Filter.filter' coefficientNormLamNon) coefficientNormLamNon))
     (FilterExpCondition.algebraMapHlowerEq coefficientNormLamNon (BoxShearEstimates.shiftUncurry coefficientNormLamNon))
-    (CutOutInWeightImpl.PostCarrier.sideBoundMax coefficientNormLamNon (CoefficientNets.hcomapLogIdentity (Filter.filter' coefficientNormLamNon) coefficientNormLamNon)
+    (ProductFamilyEstimates.PostCarrier.sideBoundMax coefficientNormLamNon (CoefficientNets.hcomapLogIdentity (Filter.filter' coefficientNormLamNon) coefficientNormLamNon)
       (Filter.filter' coefficientNormLamNon))
 
 end ArtinLSeries

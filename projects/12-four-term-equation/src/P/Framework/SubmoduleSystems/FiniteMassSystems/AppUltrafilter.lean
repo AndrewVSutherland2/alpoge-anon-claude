@@ -75,10 +75,10 @@ theorem idealInclusionIdentity_4 (t : Matrix κ ι R) (S : ∀ i, (M i).Sub ι) 
   (congrArg _ (SubmoduleSystem.subTheoreGt t S)).trans (U.hom.app_map _ _)
 theorem idealInclusionIdentity_6 (t : Matrix κ ι R) (S : ∀ i, (M i).Sub κ) :
     U.idealInclusion (fun i => (S i).comap t) = (U.idealInclusion S).comap t :=
-  (congrArg _ (SubmoduleSystem.comapSubmoduleIdentity_9 t S)).trans (U.hom.app_comap _ _)
+  (congrArg _ (SubmoduleSystem.comapIdentity_9 t S)).trans (U.hom.app_comap _ _)
 theorem idealInclusionIdentity_12 (S : ∀ i, (M i).Sub ι) (T : ∀ i, (M i).Sub κ) :
     U.idealInclusion (fun i => (S i).directSum (T i)) = (U.idealInclusion S).directSum (U.idealInclusion T) := by
-  simp only [SubmoduleSystem.Sub.directSumSubmodulesEqComap, ← idealInclusionIdentity_6, ← idealInclusionIdentity_2]; rfl
+  simp only [SubmoduleSystem.Sub.directSumEqComap, ← idealInclusionIdentity_6, ← idealInclusionIdentity_2]; rfl
 theorem idealInclusionIdentity_9 (S : ∀ i, (M i).Sub Unit) : U.idealInclusion (fun i => (S i).pow ι) = (U.idealInclusion S).pow ι :=
   (congrArg _ (UltrafilterLeNhdsLimTheory.subForallCongrGt S)).trans (U.hom.appIdentity_11 _)
 include U in

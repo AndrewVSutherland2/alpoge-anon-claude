@@ -16,7 +16,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation.IsGaloisREqTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 open scoped NNReal NumberField
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L} {p : valuationSubringInProof L} {ι : Type}
@@ -66,7 +66,7 @@ theorem matrixBound_142 (U : IndepCondition h p ℓ A ρ o) (i : ι) {J : Finset
     conePairing (U.s.toExtInProof_2.polynomialIdentity (U.hMap_8 i).1).shiftByNegFirstMoment (L2Filtration.ofLatticeElement (U.s.toExtInProof_2.res.red (x.step a))).shiftByNegFirstMoment ≤ U.e := by
   have hm1 := ZeroFreeHalfPlane.Field.IntegralNonposBasicTheory.matrixIdentity_7 h.toExt
   rw [← ArtinLSeries.LamDenseIsDenseLamData.matrixIdentity_336 U.s.toExtInProof_2.res (U.hMap_8 i).1 (x.step a)]
-  have hvImpl : U.s.toExtInProof_2.integralIdentity (U.s.toExtInProof_2.isUnitIffEval (L2Filtration.ofLatticeElement (x.step a))) = 0 := ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory.integralIdentityEqZero_2 _ _
+  have hvImpl : U.s.toExtInProof_2.integralIdentity (U.s.toExtInProof_2.isUnitIffEval (L2Filtration.ofLatticeElement (x.step a))) = 0 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory.integralIdentityEqZero_2 _ _
   change U.s.toExtInProof_2.b (U.hMap_8 i).1 (U.s.toExtInProof_2.isUnitIffEval (L2Filtration.ofLatticeElement (x.step a))) ≤ U.e
   rw [U.s.toExtEqPairCondition (U.hMap_8 i).1 hvImpl, U.s.toExtEqInl]
   obtain ⟨J₀, hJ₀⟩ := existsNilCons_5 U.s.logDetEqMax (fun z hz => let ⟨I', _, hI'⟩ := U.s.signIdentity z hz; ⟨I', hI'⟩)

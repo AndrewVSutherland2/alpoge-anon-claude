@@ -67,7 +67,7 @@ theorem matrixLePow_41 (k : ℕ) (E : LocalResolutionData L) (hE : E.SubringLamC
 
 theorem matrixIdentity_1115 (E : LocalResolutionData L) {ι : Type} [Fintype ι] [DecidableEq ι] (m : ℕ) (q : ι → ℕ)
     [∀ z, NeZero (q z)] (X : ∀ z, MixedSampleSpace → expIdentity E.w.D (q z)) (hJImpl : E.LocalResolutionDataCondition X) (x : ι) :
-    ∃ n : E.w.W.M.F, QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W (X x)) ∧ QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData n ∧
+    ∃ n : E.w.W.M.F, GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W (X x)) ∧ GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData n ∧
       L2Filtration.IsOpposite (entropyFiltration E.w.W (X x)) n ∧ ∀ a : ι → MeasurableBddAboveCarrier L, (∀ z, E.MatrixPosCardBitsData m (a z) (q z)) →
         L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W (X x)) n (E.spanUniv a q X) ∧
         conePairing (entropyFiltration E.w.W (X x)) (E.spanUniv a q X) = conePairing (entropyFiltration E.w.W (X x)) (E.ℛ.fractionRingAlgebraMap (a x) (q x) (X x)) := by
@@ -76,7 +76,7 @@ theorem matrixIdentity_1115 (E : LocalResolutionData L) {ι : Type} [Fintype ι]
     ExportDependsOnTheory.submoduleIndep hJImpl (Equiv.piSplitAt x (fun z => expIdentity E.w.D (q z)))
   have singleInProof_50 : ∀ z, IsUniformLocal (X z) := fun z => ((ArithmeticProofFramework.ResidueGeometry.iffCardSubmoduleIndep (E := X)).1 hJImpl).1 z
   have hLoc : Loc (X x) := (singleInProof_50 x).1
-  have hF : QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W (X x)) := QuantitativeImpl.setoidKer_2 hLoc
+  have hF : GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W (X x)) := GaloisPrimeEstimates.setoidKer_2 hLoc
   obtain ⟨n, hn, ho, realInProof_48, hValuationIdentity_9⟩ := ArtinLSeries.LamDenseIsDenseLamData.algebraMapMemCardIdentity (h := E.w.toSubmoduleMaskElimMaskData) hP (1 : ℝ≥0)
   simp only [one_smul] at ho realInProof_48 hValuationIdentity_9
   have overIndep_2 : ArithmeticProofFramework.ResidueGeometry.Indep (X x) Z' := ArithmeticProofFramework.ResidueGeometry.IsUniformLocal.pEqZero hP
@@ -99,9 +99,9 @@ theorem matrixIdentity_1115 (E : LocalResolutionData L) {ι : Type} [Fintype ι]
   rw [show E.spanUniv a q X = boxSum Finset.univ (fun z => E.ℛ.fractionRingAlgebraMap (a z) (q z) (X z)) from rfl, prodMulDistribHprod.2]
   rw [Finset.sum_eq_single x]
   · intro z _ hz
-    have h2 := ZeroFreeHalfPlane.Field.QuantitativeImpl.ProdUniqueHunivTheory.matrixIdentity_182 E.w.toSubmoduleMaskElimMaskData overIndep_2 (a := entropyFiltration E.w.W (X x)) (a' := 0) (b := 0)
+    have h2 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProdUniqueHunivTheory.matrixIdentity_182 E.w.toSubmoduleMaskElimMaskData overIndep_2 (a := entropyFiltration E.w.W (X x)) (a' := 0) (b := 0)
       (b' := E.ℛ.fractionRingAlgebraMap (a z) (q z) (X z)) ⟨submoduleMatrix_3 hLoc, hF.topInProof_2⟩
-      (ZeroFreeHalfPlane.Field.QuantitativeImpl.ProdUniqueHunivTheory.zeroMembership E.w.toSubmoduleMaskElimMaskData (X x)) (ZeroFreeHalfPlane.Field.QuantitativeImpl.ProdUniqueHunivTheory.zeroMembership E.w.toSubmoduleMaskElimMaskData Z')
+      (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProdUniqueHunivTheory.zeroMembership E.w.toSubmoduleMaskElimMaskData (X x)) (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProdUniqueHunivTheory.zeroMembership E.w.toSubmoduleMaskElimMaskData Z')
       ⟨hSubmoduleMatrixIdentity_82 z hz, hN z⟩
     simpa using h2
   · intro h; exact absurd (Finset.mem_univ x) h
@@ -109,7 +109,7 @@ theorem matrixIdentity_1115 (E : LocalResolutionData L) {ι : Type} [Fintype ι]
 end PiSplitAtMulSemiringActionTheory
 
 open Classical in
-theorem localResolutionDataNeZero_10 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataNeZero_10 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (m r₁ r₂ : ℕ) (F F' : ℕ → MvPolynomialSubringCondition L) (t : ι → ℕ × ℕ) (x y : ι)
       (i j Q : ℕ) (q : ι → ℕ) [∀ z, NeZero (q z)] (X : ∀ z, MixedSampleSpace → expIdentity E.w.D (q z))
       (τ τ' : L ≃ₐ[ℚ] L) (j₁ j₂ : ℕ),
@@ -123,8 +123,8 @@ theorem localResolutionDataNeZero_10 (hH : QuantitativeImpl.NeZeroMeasurableCond
       RingHom.ker (E.p.1.ι.comp (MulSemiringAction.toRingHom (L ≃ₐ[ℚ] L) (𝓞 L) τ)) =
         RingHom.ker (E.p.1.ι.comp (MulSemiringAction.toRingHom (L ≃ₐ[ℚ] L) (𝓞 L) τ')) →
     ∃ toExtInProof oneLeMulOfOneLeOfOneLe : E.w.W.M.F,
-      QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W (X x)) ∧ QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData toExtInProof ∧
-      QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W (X y)) ∧ QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData oneLeMulOfOneLeOfOneLe ∧
+      GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W (X x)) ∧ GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData toExtInProof ∧
+      GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W (X y)) ∧ GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData oneLeMulOfOneLeOfOneLe ∧
       L2Filtration.IsOpposite (entropyFiltration E.w.W (X x)) toExtInProof ∧ L2Filtration.IsOpposite (entropyFiltration E.w.W (X y)) oneLeMulOfOneLeOfOneLe ∧
       L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W (X x)) toExtInProof (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q X) ∧ L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W (X x)) toExtInProof (E.spanUniv (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X) ∧
       L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W (X y)) oneLeMulOfOneLeOfOneLe (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q X) ∧ L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W (X y)) oneLeMulOfOneLeOfOneLe (E.spanUniv (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X) ∧

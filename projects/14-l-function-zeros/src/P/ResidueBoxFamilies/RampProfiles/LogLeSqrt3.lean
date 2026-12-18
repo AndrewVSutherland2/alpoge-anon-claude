@@ -34,7 +34,7 @@ theorem logLeSqrt_3 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
     ∀ S : NeZeroMvPolynomialMatrixBoxData w sc h η σ₀ g q D R o ε (3 * sc.n * Real.log sc.Y) U δ,
       (∃ ζ : ∀ α : σ₀ × Fin (r + 1), NeZeroFamZModCellData w sc q' ((matrixInProof_103 r (g α.1) α.2).of_applyInProof h η),
         (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) ∧
-        CondSuccCondition (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)
+        CondSuccCondition (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair) (FamImpl.pi fun α => (ζ α).toFamImpl)
           ((C * ε + C * r ^ 2 * o + Θ ^ (-A)) * Real.sqrt (Fintype.card (σ₀ × Fin (r + 1))))) ∧
       ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun α : σ₀ × Fin (r + 1) => (matrixInProof_103 r (g α.1) α.2).of_applyInProof h η)
         (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair) (3 * sc.n * Real.log sc.Y) (U - C * sc.n - c * Real.log sc.T)

@@ -101,7 +101,7 @@ theorem zModGt_74 (X : MixedSampleSpace → (∀ k : σ × Fin N, ZMod (isClosed
 
 def famZMod_26 {w : PairMemDomUpperData} (y : FamImpl w (∀ k : σ × Fin N, ZMod (q k.1))) (ρ : ℝ≥0) :
     FamImpl w ((∀ k : σ × Fin N, ZMod (isClosedLe N ch q q' k)) × ZModSubmoduleCarrier N ch q submoduleInProof_35) :=
-  FamilyOperations.add (y.comapSubmodule (zMod_240 N ch q q' submoduleInProof_35) (zModGt_74 N ch q q' submoduleInProof_35))
+  FamilyOperations.add (y.comap (zMod_240 N ch q q' submoduleInProof_35) (zModGt_74 N ch q q' submoduleInProof_35))
     (FamilyOperations.distDistBound ρ Prod.snd FamilyOperations.aevalIff)
 
 theorem pushEqSubmodule {w : PairMemDomUpperData} (y : FamImpl w (∀ k : σ × Fin N, ZMod (q k.1))) (ρ : ℝ≥0)
@@ -139,7 +139,7 @@ theorem zModSubmodule_2 {w : PairMemDomUpperData} (N : ℕ) {σ : Type} [Fintype
   have hb : ∀ d : Δ, Function.Bijective fun a => BijectiveIffHasInverseBijectiveIdTheory.zModSubmodule_3 N ch q q' submoduleInProof_35 t a d :=
     fun d => (BijectiveIffHasInverseBijectiveIdTheory.bijectiveGtZMod_4 t d).prodMap Function.bijective_id
   have hF : Le (BijectiveIffHasInverseBijectiveIdTheory.zModSubmodule_3 N ch q q' submoduleInProof_35 t)
-      (y.comapSubmodule (BijectiveIffHasInverseBijectiveIdTheory.zMod_240 N ch q q' submoduleInProof_35) (BijectiveIffHasInverseBijectiveIdTheory.zModGt_74 N ch q q' submoduleInProof_35)) η δ := by
+      (y.comap (BijectiveIffHasInverseBijectiveIdTheory.zMod_240 N ch q q' submoduleInProof_35) (BijectiveIffHasInverseBijectiveIdTheory.zModGt_74 N ch q q' submoduleInProof_35)) η δ := by
     refine ⟨hb, fun A X modInProof => ?_⟩
     obtain ⟨hA, hX, hi⟩ := indepIff.mp modInProof
     have hgA : IsUniformLocal (pairVariables (fun o => BijectiveIffHasInverseBijectiveIdTheory.zMod_240 N ch q q' submoduleInProof_35 (A o)) X) :=
@@ -178,7 +178,7 @@ theorem zModSubmodule_5 {w : PairMemDomUpperData} (N : ℕ) {σ : Type} [Fintype
     fun p => BijectiveIffHasInverseBijectiveIdTheory.bijectiveGtZMod_8 ch p.1
   have hF : Le (fun (a : ∀ k, ZMod (Q k))
       (p : (∀ k : σ × Fin N, ZMod (isClosedLe N ch q q' k)) × ZModSubmoduleCarrier N ch q submoduleInProof_35) => zMod_238 ch a p.1) ξ
-      (y.comapSubmodule (BijectiveIffHasInverseBijectiveIdTheory.zMod_240 N ch q q' submoduleInProof_35) (BijectiveIffHasInverseBijectiveIdTheory.zModGt_74 N ch q q' submoduleInProof_35)) δ := by
+      (y.comap (BijectiveIffHasInverseBijectiveIdTheory.zMod_240 N ch q q' submoduleInProof_35) (BijectiveIffHasInverseBijectiveIdTheory.zModGt_74 N ch q q' submoduleInProof_35)) δ := by
     refine ⟨hb, fun A X modInProof => ?_⟩
     obtain ⟨hA, hX, hi⟩ := indepIff.mp modInProof
     have hSubmoduleSubfieldIdentity_2 : IsUniformLocal (pairVariables A fun o => BijectiveIffHasInverseBijectiveIdTheory.zMod_240 N ch q q' submoduleInProof_35 (X o)) :=

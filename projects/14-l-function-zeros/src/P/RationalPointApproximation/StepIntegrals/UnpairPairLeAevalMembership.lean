@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 import P.RationalPointApproximation.FamilyOperations.SupportMonomialLeDist3
 import P.RationalPointApproximation.FamilyOperations.OneLeLog
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValueEqZero
-import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.RBound
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 import P.Framework.SubmoduleSystems.L2Filtrations.IsClosedMembership

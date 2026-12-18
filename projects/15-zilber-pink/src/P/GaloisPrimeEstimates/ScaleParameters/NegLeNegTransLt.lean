@@ -21,8 +21,8 @@ variable (w : PairMemDomUpperData)
 theorem PairMemDomUpperData.distLeMul_7 (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a)
     (ha1Impl : ∀ m μ, a m μ ≤ 1) {E E' : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) (hEImpl : IsUniformLocal E') {τ₀ T : ℝ}
     (hτ : eventProbability (fun ω => E ω ≠ E' ω) ≤ τ₀) (isSymmInProof_32 : τ₀ ≤ 1 / 2) (hT : n * Real.log P ≤ T) :
-    dist (w.coneImpl P n a E) (w.coneImpl P n a E') ≤ 4 * binEntropyBound τ₀ T := by
-  unfold PairMemDomUpperData.coneImpl
+    dist (w.localDigitFiltration P n a E) (w.localDigitFiltration P n a E') ≤ 4 * binEntropyBound τ₀ T := by
+  unfold PairMemDomUpperData.localDigitFiltration
   split_ifs with h7
   · rw [(w.core P).isometryInProof.dist_eq]
     have hm := Cone.distLeMul_5 (w.sys P h7) ha (ϱ := 1) (fun μ _ => ha1Impl 0 μ) hE hEImpl
@@ -65,8 +65,8 @@ theorem PairMemDomUpperData.NameSpanChartKindData.negLeNegTransLt {ω : TotalDeg
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω h le_rfl fun P hP hQ E' hEImpl => ?_
   obtain ⟨E, hE⟩ := hex P hP
   have hd := w.distLeMul_7 P ha ha1Impl hE.valuationIdentity_2 hEImpl.valuationIdentity_2 (hE.integralBoundEqZero hEImpl) hτ (hT P hP)
-  calc dist (w.A.reduceFiltration P x) (w.coneImpl P n a E')
-      ≤ dist (w.A.reduceFiltration P x) (w.coneImpl P n a E) + dist (w.coneImpl P n a E) (w.coneImpl P n a E') := dist_triangle _ _ _
+  calc dist (w.A.reduceFiltration P x) (w.localDigitFiltration P n a E')
+      ≤ dist (w.A.reduceFiltration P x) (w.localDigitFiltration P n a E) + dist (w.localDigitFiltration P n a E) (w.localDigitFiltration P n a E') := dist_triangle _ _ _
     _ ≤ e + 4 * binEntropyBound (τ + τ') T := add_le_add (hQ E hE) hd
 
 end ZeroFreeHalfPlane

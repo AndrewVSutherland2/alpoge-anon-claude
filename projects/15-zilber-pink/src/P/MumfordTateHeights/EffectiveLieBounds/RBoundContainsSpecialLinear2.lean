@@ -167,7 +167,7 @@ theorem rBoundContainsSpecialLinear (G : DomIntegralIdentityFinFaceData) (l : su
   classical
   intro g M lv r 𝔲 D R ⟨finiteTypeEqSpec, hn, hα, sp⟩
   have hM : M ≤ R := (SiegelOptimalBounds.rBound 95 M).trans finiteTypeEqSpec.1
-  have hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R := le_trans (Nat.le_add_left _ g) ((SiegelOptimalBounds.rBound 7 _).trans ((Nat.self_le_factorial _).trans
+  have hR : SiegelOptimalBounds.IsLarge R := le_trans (Nat.le_add_left _ g) ((SiegelOptimalBounds.rBound 7 _).trans ((Nat.self_le_factorial _).trans
     ((Nat.le_of_dvd lv.1 lv.2).trans hM)))
   have hg : g ≤ R := (Nat.le_add_right g r).trans finiteTypeEqSpec.2
   have hr : r ≤ R := (Nat.le_add_left r g).trans finiteTypeEqSpec.2

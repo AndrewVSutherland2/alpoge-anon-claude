@@ -9,7 +9,7 @@ noncomputable section
 namespace PureShimuraBounds.K.R
 open MvPolynomial Matrix Function AckLeAckLtAckRightTheory P
 variable {R n : ℕ} {β σ τ : Type} [LstSubgroupCondition ℂ β] [Fintype σ] [Fintype τ]
-instance {b : ContainsSpecialLinearImpl R} : FInProof intermediateFieldInProof_21 (sAImpl b) := subringInProof_34.intermediateFieldValuationSubring.sAImpl b
+instance {b : IsLarge R} : FInProof intermediateFieldInProof_21 (sAImpl b) := subringInProof_34.intermediateFieldValuationSubring.sAImpl b
 theorem liftMatrixIff {a : σ → ℂ} {c : β} (h : SubmoduleMatrixCondition ℂ n a c) (x) : subsemiringMvPolynomial n a (LstSubgroupCondition.e (K := ℂ) c x) := by
   obtain ⟨P, s, z, t, o⟩ := h x
   obtain ⟨Q, -, rfl⟩ := lift s
@@ -26,7 +26,7 @@ theorem impMatrix_3 (h : subsemiringMvPolynomial n a c) (l : n ≤ R) : subsemir
 theorem subMembershipIff_4 {ψ : B →ₐ[AlgebraicNumbersImpl] C} (i : Injective ψ) : subsemiringMvPolynomial n (ψ ∘ a) (ψ c) ↔ subsemiringMvPolynomial n a c := exists_congr fun p => by
   rw [(evalEqAeval_9 ψ a p).1, (evalEqAeval_9 ψ a p).2, map_eq_zero_iff ψ i, Polynomial.map_ne_zero_iff i]
 end
-variable (b : ContainsSpecialLinearImpl R) (s : Fintype.card σ ≤ R)
+variable (b : IsLarge R) (s : Fintype.card σ ≤ R)
 include b s
 theorem detLog (colLeSpan : ContainsSpecialLinearCardCondition) (t : Fintype.card τ ≤ R) {S : (σ → ℂ) → Prop} (h : ElimCardValuationSubringCondition R S) {a} (m : S a)
     (l : ∀ w, S w → ∀ P : MvPolynomial σ AlgebraicNumbersImpl, aeval a P = 0 → aeval w P = 0) {c : τ → ℂ} (u : ∀ x, subsemiringMvPolynomial R a (c x)) (P : MvPolynomial (σ ⊕ τ) AlgebraicNumbersImpl)

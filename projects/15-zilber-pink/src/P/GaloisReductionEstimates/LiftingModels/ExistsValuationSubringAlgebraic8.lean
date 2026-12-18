@@ -15,8 +15,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -24,10 +24,10 @@ theorem existsValuationSubringAlgebraic_3 (hH : NeZeroMeasurableConditionConditi
     ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ, c ≤ cF →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (realInProof : ℝ) (σ : L ≃ₐ[ℚ] L) (p : valuationSubringInProof L) (κ : Type) [Fintype κ]
       [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ),
-    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof)
-      (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
-      ValuationSubringAlgebraicNumbersNe K AlgebraicNumbersImpl a Λ X pos ω W →
+    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
+      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
+      (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
+      ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W →
     ∀ (k : mixedRenamingGroup) (TrdegSubmoduleCondition BallEvalCondition : FamElimInrDepNilData), (∀ γ, moveVar k (X γ) = submoduleExpIdentity w X pos W γ) → (∀ α, moveVar k (W α) = W α) →
       TrdegSubmoduleCondition.Is (fun o α => X (pos α) o) → BallEvalCondition.Is (fun o α => W α o) → BallEvalCondition.LocSetoidCondition (fun o γ => X γ o) →
       TrdegSubmoduleCondition.LocSetoidCondition (fun o => ((fun γ : {γ // γ ∉ Set.range pos} => X γ.1 o), fun α => W α o)) →
@@ -44,7 +44,7 @@ theorem existsValuationSubringAlgebraic_3 (hH : NeZeroMeasurableConditionConditi
   obtain ⟨ofNatCond_2, h5⟩ := ResNeZeroTheory.existsValuationSubringAlgebraic_9 hH
   obtain ⟨dvdRflAlg, h6Impl⟩ := ResNeZeroTheory.existsValuationSubringAlgebraic_8 hH
   refine ⟨c1 + c2 + c3Impl + ofNatCond + ofNatCond_2 + dvdRflAlg, ?_⟩
-  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ AlgebraicNumbersImpl _ a bindInProof Λ X pos ω _ W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt
-  exact ⟨h1 c (by omega) cF hcF w sc g realInProof σ p κ K ν AlgebraicNumbersImpl a bindInProof Λ X pos ω W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt, h2 c (by omega) cF hcF w sc g realInProof σ p κ K ν AlgebraicNumbersImpl a bindInProof Λ X pos ω W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt, h3 c (by omega) cF hcF w sc g realInProof σ p κ K ν AlgebraicNumbersImpl a bindInProof Λ X pos ω W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt, h4 c (by omega) cF hcF w sc g realInProof σ p κ K ν AlgebraicNumbersImpl a bindInProof Λ X pos ω W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt, h5 c (by omega) cF hcF w sc g realInProof σ p κ K ν AlgebraicNumbersImpl a bindInProof Λ X pos ω W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt, h6Impl c (by omega) cF hcF w sc g realInProof σ p κ K ν AlgebraicNumbersImpl a bindInProof Λ X pos ω W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt⟩
+  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ argumentInProof_130 _ a bindInProof Λ X pos ω _ W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt
+  exact ⟨h1 c (by omega) cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X pos ω W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt, h2 c (by omega) cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X pos ω W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt, h3 c (by omega) cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X pos ω W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt, h4 c (by omega) cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X pos ω W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt, h5 c (by omega) cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X pos ω W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt, h6Impl c (by omega) cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X pos ω W hG k TrdegSubmoduleCondition BallEvalCondition realInProof_48 hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition

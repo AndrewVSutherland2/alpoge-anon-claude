@@ -90,12 +90,12 @@ lemma submoduleGt_26 : subgroupEquivEval (fun p : X × _ => ∃ t, submoduleInPr
 
 variable [Fintype W] [Zero W]
 lemma iteratedPreimage (x : submoduleInProof_23 → W) (y : D × X × Fin z → W) (v : X) :
-    ∑ w, adjoinEqTop (∀ i, IsSaturatedImpl (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (w i)) * ∏ c, submoduleInProof_274 π cl m op v c w =
-      ∑ w, adjoinEqTop (∀ i, IsSaturatedImpl x (st v i) (w i)) * (∏ c, op v c w) *
+    ∑ w, adjoinEqTop (∀ i, SatisfiesConstraint (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (w i)) * ∏ c, submoduleInProof_274 π cl m op v c w =
+      ∑ w, adjoinEqTop (∀ i, SatisfiesConstraint x (st v i) (w i)) * (∏ c, op v c w) *
         adjoinEqTop (∀ k b (j : Fin z), j < m k (equivPerm_11 π k b v) → w (cl k b j) = y (k, equivPerm_11 π k b v, j)) := by
-  have e1 : ∀ s w, IsSaturatedImpl (Sum.elim x fun t : _ × Bool => y t.1) (Option.map (·.map .inl) s) w ↔ IsSaturatedImpl x s w := by
+  have e1 : ∀ s w, SatisfiesConstraint (Sum.elim x fun t : _ × Bool => y t.1) (Option.map (·.map .inl) s) w ↔ SatisfiesConstraint x s w := by
     rintro (_ | _ | t) w <;> rfl
-  have e2 : ∀ i t w, IsSaturatedImpl (Sum.elim x fun t : _ × Bool => y t.1) (submoduleInProof_250 π submoduleInProof_23 v i t) w ↔
+  have e2 : ∀ i t w, SatisfiesConstraint (Sum.elim x fun t : _ × Bool => y t.1) (submoduleInProof_250 π submoduleInProof_23 v i t) w ↔
       w = if i.2.2 < t then y (i.1, equivPerm_11 π i.1 i.2.1 v, i.2.2) else 0 := by
     intro i t w
     unfold submoduleInProof_250
@@ -130,11 +130,11 @@ lemma equivPermSubmodule (a : X → Λ → W) :
   · split_ifs with e
     exacts [(hy.2 t.2.1 t.1 false t.2.2 e).symm, hy.1 t e]
 
-lemma valueImpl (x : submoduleInProof_23 → W) :
-    ∑ a : X → Λ → W, (∏ v, adjoinEqTop (∀ i, IsSaturatedImpl x (st v i) (a v i)) * ∏ j, op v j (a v)) *
+lemma sum_constraint_eq_sum_gadgets (x : submoduleInProof_23 → W) :
+    ∑ a : X → Λ → W, (∏ v, adjoinEqTop (∀ i, SatisfiesConstraint x (st v i) (a v i)) * ∏ j, op v j (a v)) *
       adjoinEqTop (∀ k o (j : Fin z), j < m k o → a (valuationLtOne_3 π k false o) (cl k false j) = a (valuationLtOne_3 π k true o) (cl k true j)) =
     ∑ y : D × X × Fin z → W, adjoinEqTop (∀ t, (∀ b v i, submoduleInProof_242 π m st v i ≠ some (some (.inr (t, b)))) → y t = 0) *
-      ∏ v, ∑ w, adjoinEqTop (∀ i, IsSaturatedImpl (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (w i)) *
+      ∏ v, ∑ w, adjoinEqTop (∀ i, SatisfiesConstraint (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (w i)) *
         ∏ c, submoduleInProof_274 π cl m op v c w := by
   simp only [iteratedPreimage, submoduleIff_44, ← sumIdentity_8, mul_sum]
   rw [sum_comm]

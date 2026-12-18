@@ -5,7 +5,7 @@ noncomputable section
 open NumberField Module Polynomial MeasureTheory Height IntermediateField Filter
 open scoped LaurentSeries ENNReal Real
 namespace Arithmetic.MilnorWood.SharpnessExamples
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 section
 variable {k K K' κ L M : Type} [Field k] [Field K] [Field K'] [Field κ] [Field L] [Algebra k K] [Algebra K K']

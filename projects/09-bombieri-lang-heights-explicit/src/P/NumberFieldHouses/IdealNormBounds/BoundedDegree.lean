@@ -74,7 +74,7 @@ def NumberFieldAbcStatementCondition_3 : Prop := ∀ (F : Type) [Field F] [Numbe
 def ArithmeticCondition_161 : Prop := ∀ (d : ℕ) (z : ℂ) (i j : ℕ), i < j → j ≤ i + d → (2 : ℝ) * 16 ^ d < ‖mvPolynomialChart^[i] z‖ →
   ‖mvPolynomialChart^[j] z‖ ≤ (2 : ℝ) * 16 ^ d
 
-def BoundedDegreeImpl : Prop := ∀ (F : Type) [Field F] [NumberField F] (x : F) (δ : ℝ), 0 ≤ δ → δ ≤ 1 →
+def ArchimedeanBoundedReduction : Prop := ∀ (F : Type) [Field F] [NumberField F] (x : F) (δ : ℝ), 0 ≤ δ → δ ≤ 1 →
   AbcStatement.logarithmicRadical x ≤ (1 - δ) * AbcStatement.ht x → 5 ≤ AbcStatement.ht x →
   ∃ X : F, X ≠ 0 ∧ X ≠ 1 ∧ (∀ w : InfinitePlace F, w X ≤ Real.exp (3 * finrank ℚ F + 1)) ∧
     AbcStatement.ht x ≤ AbcStatement.ht X ∧
@@ -87,7 +87,7 @@ def RedData : Prop := ∀ (F : Type) [Field F] [NumberField F] (r : ℕ), 2 ≤ 
   ∃ z : LtImpl r → 𝓞 F, RelAevalAllRelData (finrank ℚ F) r δ (AbcStatement.ht X) (arithmeticInProof_18 (finrank ℚ F) r * logDiscr F) z
 
 def BoundedDegreeCondition_14 : Prop := NumberFieldAlgebraMapCondition → NumberFieldAbcStatementCondition_8
-def BoundedDegreeCondition_4 : Prop := NumberFieldAbcStatementCondition_8 → NumberFieldAbcStatementCondition_3 → ArithmeticCondition_161 → BoundedDegreeImpl
+def BoundedDegreeCondition_4 : Prop := NumberFieldAbcStatementCondition_8 → NumberFieldAbcStatementCondition_3 → ArithmeticCondition_161 → ArchimedeanBoundedReduction
 def ArithmeticConditionCondition_43 : Prop := NumberFieldIdealCondition_8 → NumberFieldFinrankCondition_62 → MaxDerivationCondition → NumberFieldInfinitePlaceCondition_25
 def ArithmeticConditionCondition_4 : Prop := PairwiseCoprimeCondition → NumberFieldIdealCondition_8 → MaxDerivationCondition → ArithmeticCondition
 def ArithmeticCondition_272 : Prop := NumberFieldIdealCondition_8 → MaxDerivationCondition → NumberFieldLogCondition_30

@@ -132,14 +132,14 @@ theorem IsAlgebraicInlIdentityCondition.fin (h : IsAlgebraicInlIdentityCondition
   simpa [idealInProof, w] using h.evalBoundInProof j (mem_univ j) z u (z j + t) (by simp) (by simpa using r)
 
 variable {f : V a → V m} {G : V a → matrixDim n q} {v : Fin n → V a → ℂ}
-def GeneralPositionImpl (f : V a → V m) (G : V a → matrixDim n q) (d : ℕ) (v : Fin n → V a → ℂ) : Prop :=
+def IsPolynomialCombination (f : V a → V m) (G : V a → matrixDim n q) (d : ℕ) (v : Fin n → V a → ℂ) : Prop :=
   ∃ A : Fin q → V a → ℂ, (∀ t, valuationSubringInProof d (U a) f (A t)) ∧ ∀ i, ∀ z ∈ U a, v i z = ∑ t, G z i t * A t z
 variable (g : ∀ i k, AnalyticOnNhd ℂ (G · i k) (U a)) (oneLtValuation : PrimrecPredEncCondition R (U a) f) (subIsSymm : EvenAevalIdentityValuationData R f G)
 include g oneLtValuation
-theorem GeneralPositionImpl.analyticAtGtPolynomial (h : GeneralPositionImpl f G d v) (i : Fin n) : AnalyticOnNhd ℂ (v i) (U a) := h.elim fun _ h =>
+theorem IsPolynomialCombination.analyticAtGtPolynomial (h : IsPolynomialCombination f G d v) (i : Fin n) : AnalyticOnNhd ℂ (v i) (U a) := h.elim fun _ h =>
   AnalyticOnNhd.congr isOpenMatrix_2 (fun z c => Finset.analyticAt_fun_sum _ fun t _ => (g i t z c).mul ((h.1 t).analyticAtGtPolynomial isOpenMatrix_2 oneLtValuation.1 z c)) fun z c => (h.2 i z c).symm
 include subIsSymm
-theorem GeneralPositionImpl.disjointCen (h : GeneralPositionImpl f G d v) : GeneralPositionImpl f G (d + R) fun i => arithmeticInProof_15 j (v i) := by
+theorem IsPolynomialCombination.disjointCen (h : IsPolynomialCombination f G d v) : IsPolynomialCombination f G (d + R) fun i => arithmeticInProof_15 j (v i) := by
   obtain ⟨A, s, u⟩ := h
   obtain ⟨Ω, o, w⟩ := subIsSymm j
   refine ⟨_, fun t => (valuationSubringInProof.mprInProof univ fun k _ => (s k).mul (o t k)).add ((s t).aevalEqPolynomial isOpenMatrix_2 oneLtValuation j), fun i z c => ?_⟩
@@ -151,8 +151,8 @@ theorem GeneralPositionImpl.disjointCen (h : GeneralPositionImpl f G d v) : Gene
   rw [add_comm, sum_comm]
   congr 1
   exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
-theorem GeneralPositionImpl.generalPositionGt (h : GeneralPositionImpl f G d v) (dp : ∀ i, (p i).natDegree ≤ 3) (mulMemAdjoin : valuationSubringInProof R (U a) f (· j)) : GeneralPositionImpl f G (d + (N + 3) * R) fun i => idealUpdateMembership N p j (v i) := by
-  have : ∀ k, GeneralPositionImpl f G (d + k * R) fun i => (arithmeticInProof_15 j)^[k] (v i) := fun k => by
+theorem IsPolynomialCombination.generalPositionGt (h : IsPolynomialCombination f G d v) (dp : ∀ i, (p i).natDegree ≤ 3) (mulMemAdjoin : valuationSubringInProof R (U a) f (· j)) : IsPolynomialCombination f G (d + (N + 3) * R) fun i => idealUpdateMembership N p j (v i) := by
+  have : ∀ k, IsPolynomialCombination f G (d + k * R) fun i => (arithmeticInProof_15 j)^[k] (v i) := fun k => by
     induction k with
     | zero => simpa using h
     | succ k u => simpa only [iterate_succ_apply', add_mul, one_mul, add_assoc] using u.disjointCen g oneLtValuation subIsSymm (j := j)
@@ -162,9 +162,9 @@ theorem GeneralPositionImpl.generalPositionGt (h : GeneralPositionImpl f G d v) 
   rw [sum_comm]
   exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
 theorem rangeEqIdeal (o : One K N p κ) (dp : ∀ i, (p i).natDegree ≤ 3) (evalIdentity_4 : ∀ u : Polynomial ℂ, u.natDegree < 3 → ∀ ξ, rangeEval_2 N p u.eval ξ = u.eval 0)
-    (mulMemAdjoin : ∀ j, valuationSubringInProof R (U a) f (· j)) (h : GeneralPositionImpl f G d v) {θ : Fin n → V a → ℂ} (t : ∀ i z j, ∃ u : Polynomial ℂ, u.natDegree < 3 ∧ idealInProof (θ i) z j = u.eval)
+    (mulMemAdjoin : ∀ j, valuationSubringInProof R (U a) f (· j)) (h : IsPolynomialCombination f G d v) {θ : Fin n → V a → ℂ} (t : ∀ i z j, ∃ u : Polynomial ℂ, u.natDegree < 3 ∧ idealInProof (θ i) z j = u.eval)
     (b : ∀ i, IsAlgebraicInlIdentityCondition K ∅ C fun z => v i z - θ i z) (S : Finset (Fin a)) :
-    ∃ v, GeneralPositionImpl f G (d + S.card * ((N + 3) * R)) v ∧ ∀ i, IsAlgebraicInlIdentityCondition K S (κ ^ S.card * C) fun z => v i z - θ i (S.piecewise 0 z) := by
+    ∃ v, IsPolynomialCombination f G (d + S.card * ((N + 3) * R)) v ∧ ∀ i, IsAlgebraicInlIdentityCondition K S (κ ^ S.card * C) fun z => v i z - θ i (S.piecewise 0 z) := by
   induction S using Finset.induction_on with
   | empty => exact ⟨v, by simpa using h, by simpa using b⟩
   | insert l S c u =>

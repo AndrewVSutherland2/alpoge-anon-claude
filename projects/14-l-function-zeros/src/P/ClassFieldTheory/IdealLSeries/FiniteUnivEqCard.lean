@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 
@@ -78,4 +78,4 @@ theorem finiteUnivEqCard_2 (hab : ∀ a b : G, a * b = b * a) (I : Subgroup G) (
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

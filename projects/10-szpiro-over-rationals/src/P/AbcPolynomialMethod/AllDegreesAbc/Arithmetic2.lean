@@ -44,7 +44,7 @@ theorem arithmeticInProof_355 (hS : CardCondition_43) (hP : CardMvPolynomialCond
   arithmeticInProof_341 hS hP hVa hVbImpl (hC h1 h2 h3 h4 h5 hBC hCNImpl) hzeroZMOD hKs
 
 theorem arithmeticInProof_218 (hS : CardCondition_43) (hP : CardMvPolynomialCondition_3) (hVa : CardMvPolynomialCondition_17) (hVbImpl : CardMvPolynomialCondition_16) (h1 : PrimeSubmoduleCondition) (h2 : PrimeRestrictSupportCondition) (hB : PrimeWittVectorCondition_5)
-    (hW : PrimeWittVectorCondition_7) (hRP : MvPolynomialPrimeCondition_6) (nhdsInProof : MvPolynomialPrimeCondition_8) (hRT : ArithmeticCondition_230) (hBC : MvPolynomialPrimeCondition_5) (hPdimT : LangCondition_2)
+    (hW : PrimeWittVectorCondition_7) (hRP : MvPolynomialPrimeCondition_6) (nhdsInProof : MvPolynomialPrimeCondition_8) (hRT : ArithmeticCondition_230) (hBC : MvPolynomialPrimeCondition_5) (hPdimT : WittSubstDegreeBound)
     (h5 : MvPolynomialPrimeCondition_4) (hCNImpl : CardMvPolynomialCondition_19) (hC : ArithmeticCondition_330) (hzeroZMOD : MvPolynomialPrimeCondition_12) (hKs : ArithmeticCondition_329) : Arithmetic.E.ConstantHAbcStatementCondition :=
   arithmeticInProof_341 hS hP hVa hVbImpl
     (hC h1 h2 (hRT h1 h2 hB hW hRP nhdsInProof) (hPdimT h1 h2 hBC) h5 hBC hCNImpl) hzeroZMOD hKs

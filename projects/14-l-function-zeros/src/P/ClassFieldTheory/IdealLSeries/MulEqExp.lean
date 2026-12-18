@@ -5,7 +5,7 @@ import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 import P.ClassFieldTheory.IdealLSeries.LogBound
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex IsDedekindDomain
 
@@ -220,4 +220,4 @@ theorem mulEqExp (c : NumberFieldToFunIdealModulusData K) (T : Finset ℕ) (hT :
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.GaloisShiftParameters.LogBound2
 public import P.ResidueBoxFamilies.GaloisShiftParameters.PowLeLog
 

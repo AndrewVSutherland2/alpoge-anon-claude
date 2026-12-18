@@ -408,7 +408,7 @@ theorem fibreWide : ArithmeticCondition_89 := by
   have m₁ : (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
   have m₀ : (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩
   have one : (fun p => (𝒮 p).T.ValuationMvPolynomialCondition j 1) = fun p => (𝒮 p).T.G (j + 1) := funext fun p => addIdentity_35 _ j
-  have zero : ∀ p, (𝒮 p).T.ValuationMvPolynomialCondition j 0 = (𝒮 p).T.G j := fun p => by funext E; simp [TowerConstantsImpl.ValuationMvPolynomialCondition, toNNRealInProof_10]
+  have zero : ∀ p, (𝒮 p).T.ValuationMvPolynomialCondition j 0 = (𝒮 p).T.G j := fun p => by funext E; simp [DigitLevelRules.ValuationMvPolynomialCondition, toNNRealInProof_10]
   set k := sumIdentity_11 (sumIffAeval s) + 2 with hk
   have nonnegativeStarIdentity := submoduleInProof_83 (J := s.J) (z := z / 2 + s.logSubIff n 10) (by linarith) (by linarith) 0
   have sY := submoduleInProof_83 (J := s.J) (z := z - Real.log (expSubIff z)) (by linarith) (by linarith) 1

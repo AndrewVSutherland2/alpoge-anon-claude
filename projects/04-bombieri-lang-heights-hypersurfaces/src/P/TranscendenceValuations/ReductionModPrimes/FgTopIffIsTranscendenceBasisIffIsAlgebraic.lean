@@ -57,7 +57,7 @@ theorem matrixEqExp : IsAlgClosedCharZeroCondition_3 := by
   have := hZImpl.fin
   have memSupMapAddMem : IsTranscendenceBasis ℚ Z := hZImpl.ind.isTranscendenceBasis_iff_isAlgebraic.2
     (IntermediateField.isAlgebraic_adjoin_iff_top.1 inferInstance)
-  obtain ⟨al, e, j, j0Impl, hj⟩ := RangeFinSuccSubAddSubCommTheory.isDedekindDomainNeIsIntegral memSupMapAddMem hZImpl.dual cr.tb cr.dual hy
+  obtain ⟨al, e, j, j0Impl, hj⟩ := RangeFinSuccSubAddSubCommTheory.isAlgebraic_and_jacobianDet_ne_zero memSupMapAddMem hZImpl.dual cr.tb cr.dual hy
   refine ⟨j, j0Impl, fun O u ⟨hk, u0, ht, hw⟩ => ?_⟩
   have submoduleInProof_36 := RangeFinSuccSubAddSubCommTheory.isTranscendenceBasisInProof_8 cr.tb u0 ht hw
   obtain ⟨u', isTranscendenceBasisInProof_34, h1, h2, pr⟩ := RangeFinSuccSubAddSubCommTheory.comapEqValuation memSupMapAddMem e hk u0 ht hw
@@ -87,7 +87,7 @@ theorem existsSubgroup : ∃ (R : Type) (_ : Field R) (_ : Algebra Ω R) (ℓ : 
   have : Φ.I.IsPrime := by
     have := Φ.aMemIntermediateField Ω
     rwa [show MvPolynomial.map (algebraMap Ω Ω) = RingHom.id _ from RingHom.ext fun P => MvPolynomial.map_id P, Ideal.map_id] at this
-  obtain ⟨K, _, _, ξ, k, t, d⟩ := coneImpl Φ.I
+  obtain ⟨K, _, _, ξ, k, t, d⟩ := exists_genericPoint Φ.I
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap Ω K).injective
   rw [Φ.dim] at d
   obtain ⟨c, -, i⟩ := spanBound_3 (k := ℚ) (K := Ω) ξ (Φ.κ + 1) (by rw [algebraicIndependentEqZero, t, topEquiv.trdeg_eq, d]) 1 one_ne_zero

@@ -16,8 +16,8 @@ import P.ResidueConePoints.ProfileSpans.ArtinLSeries
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl.ValRevEqOneOfDvdOneTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.IsSaturatedImpl ArtinLSeries.MatrixCommuteCondition
+namespace ArtinLSeries.ProfileConeEstimates.ValRevEqOneOfDvdOneTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProfileConeEstimates ArtinLSeries.MatrixCommuteCondition
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
 
@@ -35,7 +35,7 @@ private def cardInProof_68 (m : ℕ) (ϖ : ℝ≥0) (f : ℝ → ℕ) : FinSignT
 private theorem addEqCard_4 : (ϖ • artinLSeriesIsSaturated (fun i : Fin (m + 1) => 3 * (m - (i : ℕ))) f) = cardInProof_68 m ϖ f := by
   funext i j μ
   simp only [cardInProof_68, artinLSeriesIsSaturated, Pi.smul_apply, smul_eq_mul, nsmul_eq_mul]
-  unfold ArtinLSeries.IsSaturatedImpl.adjoinEqTop
+  unfold ArtinLSeries.ProfileConeEstimates.adjoinEqTop
   by_cases h : j < f μ <;> simp [h]
 
 private theorem toNNRealInProof_21 (hf : OfSupportFiniteCoeCondition p n ϖ f) : MeasurableConditionCondition n (toNNRealInProof_25 m k f) :=
@@ -138,7 +138,7 @@ private theorem addEqToNNReal (hf : OfSupportFiniteCoeCondition p n ϖ f) :
     (ϖ • artinLSeriesIsSaturated (fun i : Fin (m + 1) => 4 * (m - (i : ℕ) + k)) f) = toNNRealInProof_25 m k f + elimInr_47 m k ϖ f := by
   funext i j μ
   simp only [artinLSeriesIsSaturated, Pi.smul_apply, Pi.add_apply, toNNRealInProof_25, elimInr_47]
-  simp only [ArtinLSeries.IsSaturatedImpl.adjoinEqTop, smul_eq_mul, nsmul_eq_mul]
+  simp only [ArtinLSeries.ProfileConeEstimates.adjoinEqTop, smul_eq_mul, nsmul_eq_mul]
   by_cases h : j < f μ
   · simp only [h, if_true, mul_one]
     have hμ := iccMembership_10 hf (by omega : 0 < f μ)
@@ -303,4 +303,4 @@ theorem coneLeMatrix_6 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (hn 
   calc coneInProof_3 p n (polynomialInProof_3 r m k f) (polynomialInProof_3 r m k f) * ϖ = ϖ * coneInProof_3 p n (polynomialInProof_3 r m k f) (polynomialInProof_3 r m k f) := mul_comm _ _
     _ ≤ _ := key
 
-end ArtinLSeries.IsSaturatedImpl.ValRevEqOneOfDvdOneTheory
+end ArtinLSeries.ProfileConeEstimates.ValRevEqOneOfDvdOneTheory

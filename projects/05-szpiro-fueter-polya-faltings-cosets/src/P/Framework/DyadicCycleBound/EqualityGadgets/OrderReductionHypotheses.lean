@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.EqualityGadgets.RelativeInequalityAt
+public import P.Framework.DyadicCycleBound.EqualityGadgets.Mem
 
 @[expose] public section
 
@@ -38,7 +38,7 @@ def SubmoduleElimCondition_3 {W : Type} [Fintype W] (D j : ℕ) (p : AddMonoidAl
       s.elim (ψ (.inl false) x + ψ (.inl true) x) fun b => ψ (.inr b) x) ∧
     ∀ row s x, ψ s x = ∑ θ, ∏ side, A row s side (Sum.elim (fun p => x (condSide row side p.1) p.2) θ)
 def submoduleZModIdentity (𝓕 : ZeroRelativeInequalityAtSubmodule_2) (p : AddMonoidAlgebraData) (j : ℕ) : Prop :=
-  ∃ A : IsCompactIsOpenCondition 𝓕.W, SubmoduleElimCondition_3 𝓕.D j p A ∧ ∀ row s side, 𝓕.RelativeInequalityAt (j + 1) _ (A row s side)
+  ∃ A : IsCompactIsOpenCondition 𝓕.W, SubmoduleElimCondition_3 𝓕.D j p A ∧ ∀ row s side, 𝓕.Mem (j + 1) _ (A row s side)
 
 def elimCard_5 (h β ld : ℕ) (s : addMonoidAlgebra) : ℕ := s.elim (ld + 1) fun _ => 2 * β * h
 abbrev LogHeightCondition (W H G : Type) [Fintype H] (β ld : ℕ) :=
@@ -49,7 +49,7 @@ def ElimCardCardCondition {W H G : Type} [Fintype W] [Fintype H] [Fintype G] (D 
     ∑ θ : H × G → Fin (elimCard_5 (card H) β ld s) → W, ∏ v, A s v (Sum.elim (x v) fun q =>
       θ (cond q.1.1 ((fl q.1.2)⁻¹ v) v, q.1.2) q.2)
 def RelativeInequalityAtEquivCondition (𝓕 : ZeroRelativeInequalityAtSubmodule_2) (p : AddMonoidAlgebraData) (j : ℕ) {H G : Type} [Fintype H] [Fintype G] [AddCommGroup H] (fl : G → Equiv.Perm H)
-    (β ld : ℕ) : Prop := ∀ q : H, ∃ A : LogHeightCondition 𝓕.W H G β ld, ElimCardCardCondition 𝓕.D j p fl (· + q) A ∧ ∀ s v, 𝓕.RelativeInequalityAt (j + 1) _ (A s v)
+    (β ld : ℕ) : Prop := ∀ q : H, ∃ A : LogHeightCondition 𝓕.W H G β ld, ElimCardCardCondition 𝓕.D j p fl (· + q) A ∧ ∀ s v, 𝓕.Mem (j + 1) _ (A s v)
 def condInProof {H G : Type} (fl : G → Equiv.Perm H) (p : H × G) (b : Bool) : H := cond b (fl p.2 p.1) p.1
 
 def submoduleResidueField {H G₁ : Type} [Fintype H] [Fintype G₁] [AddCommGroup H] (f₁ : G₁ → Equiv.Perm H) (d β ld lam : ℕ) : Prop :=

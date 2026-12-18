@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.RootMonodromy.Curves
+import P.MilnorWoodMethod.RootMonodromy.RootMonodromyInputs
 
 namespace Arithmetic.MilnorWood.MarkedCurves.InjectiveElimCondition
 open _root_.Arithmetic.MilnorWood.Order TranspositionSystems RootMonodromy Filter Topology

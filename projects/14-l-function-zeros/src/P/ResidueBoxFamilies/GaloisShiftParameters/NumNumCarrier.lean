@@ -9,7 +9,7 @@ public import P.GaloisReductionEstimates.EquivariantFamilies.HXSubmoduleIndep
 
 namespace ArtinLSeries.SubTranscendentalCondition
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open scoped NNReal
 
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]

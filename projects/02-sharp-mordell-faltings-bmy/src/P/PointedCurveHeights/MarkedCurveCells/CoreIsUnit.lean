@@ -3,7 +3,7 @@ import P.PointedCurveHeights.MarkedCurveCells.TableLinear
 noncomputable section
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open GenusImpl
+open PointedCurveNormalForms
 
 private theorem cIdentity_71 {R : Type} [CommRing R] {g : ℕ} {C C' : MvPolynomialPolynomialConstBallData R g} (h₁ : C.cardLeDistBound = C'.cardLeDistBound)
     (h₂ : ∀ j w, C.c j w = C'.c j w) : C = C' := by

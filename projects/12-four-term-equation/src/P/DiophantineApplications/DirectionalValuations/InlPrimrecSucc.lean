@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 
 namespace inlPrimrecSucc
@@ -292,8 +292,8 @@ theorem fullAlgebraMap_2 (hC : Choice) (hE : SubmonoidEndCondition_2) (K F : Typ
     (C : Complex 2 K F D B fun δ => algebraMapIff D δ a (algebraMap K F z)) (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a)
     (X : Γ) (x x' : C.V) (d : (C.S x).Dir) (d' : (C.S x').Dir) (he : C.Edge ⟨x, d⟩ ⟨x', d'⟩)
     (htop : Top (C.S x') a (algebraMap K F z) X) (i : Fin 3)
-    (h : FullImpl D ((C.S x).w d) ((C.S x).δ d) (evalEqZero_3 (algebraMap K F z) i a) X) :
-    FullImpl D ((C.S x').w d') ((C.S x').δ d') (evalEqZero_3 (algebraMap K F z) i a) X := by
+    (h : FlatAt D ((C.S x).w d) ((C.S x).δ d) (evalEqZero_3 (algebraMap K F z) i a) X) :
+    FlatAt D ((C.S x').w d') ((C.S x').δ d') (evalEqZero_3 (algebraMap K F z) i a) X := by
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap K F).injective
   obtain ⟨hδ, len, -, homogeneousComponentMemMove⟩ := C.edge _ _ he
   have hz' : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
@@ -1206,7 +1206,7 @@ theorem inlPrimrecSucc : PlaceMaxPermConditionCondition := by
       exact subgroupZMod_3.1 ⟨(q.1, s), (inlPrimrecSucc.algebraMapIff_56 coreInProof_94 K F D a z B C hz ha x x' d d' he (q.1, s)).2 hs⟩
     intro x d
     exact hO K F D (C.S x) a z X hz ha (hAlgebraMapEqBy_5 x).2 (hAlgebraMapEqBy_5 x).1 d
-  · by_cases hfull : FullImpl D (C.S x0).finsuppStrictBound (C.S x0).δ0 (evalEqZero_3 (algebraMap K F z) i a) X
+  · by_cases hfull : FlatAt D (C.S x0).finsuppStrictBound (C.S x0).δ0 (evalEqZero_3 (algebraMap K F z) i a) X
     · right
       have hflatImpl : ∀ x, Flat (C.S x) (evalEqZero_3 (algebraMap K F z) i a) X := by
         refine inlPrimrecSucc.backRelation C _ ?_ x0 (hFu K F D (C.S x0) a z X hz ha hTopEqPosOfNeZero i hfull)
@@ -1216,7 +1216,7 @@ theorem inlPrimrecSucc : PlaceMaxPermConditionCondition := by
         have hFiniteDimensionalIdentity_4 := inlPrimrecSucc.fullAlgebraMap_2 hC coreInProof_94 K F D a z B C hz ha X x x' d d' he ht' i hfd
         obtain ⟨s, hs, -, -⟩ := hFiniteDimensionalIdentity_4.1
         have hz' := inlPrimrecSucc.algebraMapInProof_110 hC hT hO K F D (C.S x') a z X hz ha ht' i s d' hs
-        have hFullEqBy : FullImpl D (C.S x').finsuppStrictBound (C.S x').δ0 (evalEqZero_3 (algebraMap K F z) i a) X := by
+        have hFullEqBy : FlatAt D (C.S x').finsuppStrictBound (C.S x').δ0 (evalEqZero_3 (algebraMap K F z) i a) X := by
           by_contra hn
           exact (hNu K F D (C.S x') a z X hz ha ht' i hz' hn).2.1 d' hFiniteDimensionalIdentity_4
         exact hFu K F D (C.S x') a z X hz ha ht' i hFullEqBy
@@ -1255,7 +1255,7 @@ theorem inlPrimrecSucc : PlaceMaxPermConditionCondition := by
           Φ x = logLeNatAbs (smallerPairValuationRatio (C.S x).finsuppStrictBound (evalEqZero_3 (algebraMap K F z) i a) * maxWronskianRatio D (C.S x).finsuppStrictBound a) := ⟨_, fun _ => rfl⟩
       obtain ⟨Z, hZImpl⟩ : ∃ Z : C.V → Prop, ∀ x, Z x ↔ (Top (C.S x) a (algebraMap K F z) X ∧
           MaxNonnegativeFullCondition D (C.S x).finsuppStrictBound (C.S x).δ0 (evalEqZero_3 (algebraMap K F z) i a) X ∧
-          ¬ FullImpl D (C.S x).finsuppStrictBound (C.S x).δ0 (evalEqZero_3 (algebraMap K F z) i a) X) := ⟨_, fun _ => Iff.rfl⟩
+          ¬ FlatAt D (C.S x).finsuppStrictBound (C.S x).δ0 (evalEqZero_3 (algebraMap K F z) i a) X) := ⟨_, fun _ => Iff.rfl⟩
       have hnext : ∀ x d x' d', Z x → C.Edge ⟨x, d⟩ ⟨x', d'⟩ →
           xi2 D ((C.S x).w d) ((C.S x).δ d) a (algebraMap K F z) = X ^ 2 → Z x' := by
         intro x d x' d' hx he hxi

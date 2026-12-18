@@ -8,7 +8,7 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocal
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.PiSplitAtProdAssocTheory
+namespace ArtinLSeries.CoreApproximation.PiSplitAtProdAssocTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction
 
 theorem addGt_2 {Γ : Type} [Fintype Γ] [AddCommGroup Γ] {E E' : MixedSampleSpace → Γ} (h : IsUniformLocal (pairVariables E E')) :
@@ -34,4 +34,4 @@ theorem hgLoc {K : Type} [Field K] {W : GaussianGeometry K} {Γ : Type} [Fintype
   simp only [GaussianGeometry.arithmeticActionLeftMulMatrix, ← GaussianGeometry.subgroupEquivNatAbsEq_2, (W.isometryInProof_2 g).dist_eq]
   exact hd
 
-end ArtinLSeries.FullImpl.PiSplitAtProdAssocTheory
+end ArtinLSeries.CoreApproximation.PiSplitAtProdAssocTheory

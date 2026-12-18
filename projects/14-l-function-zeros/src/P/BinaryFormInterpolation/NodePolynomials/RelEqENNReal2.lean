@@ -3,7 +3,7 @@ module
 public import P.BinaryFormInterpolation.NodePolynomials.NodePolynomial
 public import P.BinaryFormInterpolation.NodePolynomials.MatrixEqCoeff
 public import P.BinaryFormInterpolation.NodePolynomials.CoeffIdentity
-public import P.GaloisGaussianGeometry.BaseGeometryExistence.RelEqPadicValInt
+public import P.GaloisGaussianGeometry.BaseGeometryExistence.ComapEqBot9
 public import P.Framework.GaussianModels.StepRankIntegrals.DirectSumSubmodules
 
 @[expose] public section
@@ -27,9 +27,9 @@ open SubmoduleSystem SubmoduleSystem.Sub matrixSymplecticGroup Poly in
 theorem eqZeroOrPosSubsingletonLe (ℓ : Nat.Primes) {b : ℕ} {L : (A.pl ℓ).T.Sub (Fin b)}
     (hX : L.map (polyMulMatrix (Polynomial.X : ℤ[X]) b b) ≤ L) (p : ℤ[X]) : L.map (polyMulMatrix p b b) ≤ L := by
   letI : Module ℤ (A.pl ℓ).T.W := (A.pl ℓ).T.mod
-  have hX' := Sub.comapSubmoduleIff.1 hX
-  rw [Sub.comapSubmoduleIff]
-  have hC : ∀ c : ℤ, L ≤ L.comap (polyMulMatrix (C c) b b) := fun c => Sub.comapSubmoduleIff.1 (by
+  have hX' := Sub.comapIff.1 hX
+  rw [Sub.comapIff]
+  have hC : ∀ c : ℤ, L ≤ L.comap (polyMulMatrix (C c) b b) := fun c => Sub.comapIff.1 (by
     rw [matrixIdentity_496]
     exact (Sub.matrixLeS c 1 L).trans (Sub.matrixEqS L).le)
   induction p using Polynomial.induction_on with

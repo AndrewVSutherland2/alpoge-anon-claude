@@ -1,5 +1,5 @@
 import P.ResidueGeometry.ResidueBoundAssembly.DisjointUnion
-import P.AbcPolynomialMethod.AtomRules.RelativeInequalityAt
+import P.AbcPolynomialMethod.AtomRules.Atom
 import P.ResidueGeometry.PrimeErrorTerms.ContainsSpecialLinearIdentity
 import P.AbcPolynomialMethod.WittExtensionAxioms.LamCondition
 
@@ -37,13 +37,13 @@ def DepCardCondition_3 (D : ℕ → ℕ) : Prop :=
 def NormFinrankPrimeCondition (F : Type) [Field F] [NumberField F] (T : FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) (m Q : ℕ) (J : ℝ) : Prop :=
   ∀ M : 𝓞 F, M ≠ 0 → normFinrank M ≤ m * J → ∃ q : ℕ, q.Prime ∧ (q : ℝ) ≤ 2 * J ^ 10 ∧
     ∀ y e, AdmLogSmallMachineData T Q J q M y e →
-    ∃ L : RelativeInequalityAtArithmeticData T s m (fun v l => normFinrank (y v l) / J) (35 * m ^ 3) (1 / (1200 * (m : ℝ) ^ 6)),
+    ∃ L : AtomArithmeticData T s m (fun v l => normFinrank (y v l) / J) (35 * m ^ 3) (1 / (1200 * (m : ℝ) ^ 6)),
       ∃ (p : ℕ) (_ : Fact p.Prime) (_ : NeZero p) (W : ResidueGeometry.ResidueGaussianGeometry p) (ζ : BotStepLinesCases W T.n) (ξ : SubmoduleZModCarrier W T.n) (σ : ℝ)
         (l : ℝ≥0) (τ : 𝓞 F →+* WittVectorSubfieldCarrier p) (A : Type) (_ : Fintype A) (_ : DecidableEq A) (Z : A → MixedSampleSpace → ZMod (p ^ T.n))
         (w : G.matrixInProof_2 T.dep → A → WittVectorSubfieldCarrier p), p ≠ q ∧ IsUnit (τ M) ∧ ModFibreTransportBotData ζ ξ (σ ^ 2) l ∧ IsUniformLocal (fun ω α => Z α ω) ∧
         OrthonormalCondition (Matrix.of w) ∧ (m : ℝ) ≤ σ ∧ σ ^ 3 ≤ p ∧
         ∀ y' : T.V → T.ι → WittVectorSubfieldCarrier p, (∀ v l, (q : WittVectorSubfieldCarrier p) ^ e v l * y' v l = τ (y v l)) →
-          ∀ x ∈ uniformMordellCountSharpEqRoot T s, |RealValuedLattice.val (x.eval L.val) -
+          ∀ x ∈ ruleTerms T s, |RealValuedLattice.val (x.eval L.val) -
             RealValuedLattice.val ((x.map (G.DepTightData.map fun v : Pt T => y' v.1)).eval (subInProof_29 ξ Z w σ))| ≤
               subalgebraMvPolynomial_2 x * (1 / (1200 * (m : ℝ) ^ 6))
 
@@ -51,7 +51,7 @@ def NumberFieldOrderReductionCondition_8 (P : ℕ → ℕ) : Prop :=
   ∀ (F : Type) [Field F] [NumberField F] (T : FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) (m : ℕ) (J : ℝ), OrderReductionHypotheses T s m → RulesCondition T →
     sizeMvPolynomial (P m) F ≤ J → NormFinrankPrimeCondition F T s m (P m) J
 
-def AbcStatementRelativeInequalityAt_3 : Prop := ∀ D P : ℕ → ℕ, DepCardCondition_3 D → NumberFieldOrderReductionCondition_8 P → NumberFieldRulesConditionCondition (constantM D P)
+def RuleCriterionBudgetOfDepBound : Prop := ∀ D P : ℕ → ℕ, DepCardCondition_3 D → NumberFieldOrderReductionCondition_8 P → NumberFieldRulesConditionCondition (constantM D P)
 
 open Classical in
 def PrimeNeZeroCondition_61 : Prop :=
@@ -65,7 +65,7 @@ def MaxLogCondition_3 : Prop :=
   ∀ {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) (n : ℕ) (J t : ℝ) (𝔖 : Finset ℝ), 0 < n → 10 ^ 6 * ((maxInProof_2 2000 n : ℝ) + 1) ^ 3 ≤ t →
     t ^ (E.WidthExponentTheory.maxInProof_5 n * 530) ≤ J → 5 * (2 * Real.log J + 4) ^ n ≤ √t →
     (∀ z ∈ 𝔖, t ^ 2 ≤ z ∧ z ≤ 2 * J) → 100 * (n : ℝ) * 𝔖.card ≤ t ^ 3 →
-    ∃ S : PrimesPminLogPminData d n, PowBoundAddBoundLamSqLeData S (E.WidthExponentTheory.maxInProof_5 n) J t ∧ ContainsSpecialLinearImpl n (E.WidthExponentTheory.maxInProof_5 n) (E.WidthExponentTheory.maxInProof_5 n * 530) S.c₀ J t ∧
+    ∃ S : PrimesPminLogPminData d n, PowBoundAddBoundLamSqLeData S (E.WidthExponentTheory.maxInProof_5 n) J t ∧ IsAdmissibleScale n (E.WidthExponentTheory.maxInProof_5 n) (E.WidthExponentTheory.maxInProof_5 n * 530) S.c₀ J t ∧
       S.sizes = 𝔖 ∧ S.c₀ = 2000 ∧
       ∃ ξ : ∀ P : Nat.Primes, SubmoduleZModCarrier (p := P) (A.res P) n, ∀ P ∈ S.W, ModFibreTransportBotData (S.ζ' P) (ξ P) S.κ' S.lam
 

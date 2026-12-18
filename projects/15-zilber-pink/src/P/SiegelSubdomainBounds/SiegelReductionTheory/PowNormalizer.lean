@@ -8,7 +8,7 @@ set_option linter.deprecated false
 noncomputable section
 namespace OptimalSubvarieties.PolynomialBounds
 open Matrix Complex SiegelModularVarieties Filter Topology Kronecker
-open SiegelOptimalBounds (E ContainsSpecialLinearImpl Le)
+open SiegelOptimalBounds (E IsLarge Le)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 
@@ -45,7 +45,7 @@ theorem valuationSubringCardFactorial (R : ℕ) (κ : Type) [Fintype κ] (h : Fi
   ((valuationSubringConst R κ).comp ((valuationSubringInProof.const R (Fintype.card κ)).mul ((valuationSubringInProof.idImpl R).mul (valuationSubringInProof.idImpl R)))).mono
 def subalgebraInProof_5 (g r R : ℕ) : Prop := Fintype.card (idealMvPowerSeries_2 g) ≤ R ∧ Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) ≤ R ∧ Fintype.card (idealMvPowerSeries_2 g × Fin r) ≤ R ∧
   Fintype.card (Fin r × Fin r) ≤ R ∧ Fintype.card (idealMvPowerSeries_2 (g + r)) ≤ R ∧ Fintype.card (idealMvPowerSeries_2 (g + r) × idealMvPowerSeries_2 (g + r)) ≤ R
-theorem subalgebraInProof_51 {R₀ R : ℕ} (hB : ContainsSpecialLinearImpl R₀) (hg : g ≤ R₀) (hr : r ≤ R₀) (h : E 1 R₀ ≤ R) : subalgebraInProof_5 g r R := by
+theorem subalgebraInProof_51 {R₀ R : ℕ} (hB : IsLarge R₀) (hg : g ≤ R₀) (hr : r ≤ R₀) (h : E 1 R₀ ≤ R) : subalgebraInProof_5 g r R := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> refine le_trans (SiegelOptimalBounds.integralBoundEqMin hB ?_) h <;>
     simp only [Fintype.card_prod, Fintype.card_sum, Fintype.card_fin] <;>
     repeat' first | exact Le.subInProof_2 hg | exact Le.subInProof_2 hr | apply Le.mul | apply Le.add
@@ -125,7 +125,7 @@ theorem existsValuationSubringLieSubalgebra (n : Type) [Fintype n] [DecidableEq 
     · exact Submodule.span_le (p := 𝔪.toSubmodule.comap (LinearMap.mulLeft ℚ x - LinearMap.mulRight ℚ x)) |>.2
         (fun z hz => (h2 _).2 fun l hl => hx _ ⟨l, hl, z, hz.1, hz.2, rfl⟩) (h hy)
 theorem existsValuationSubringMatrix (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (m n : Type) [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] {c : ℝ}
-    (hc : 0 < c) (R₀ R : ℕ) (hB : ContainsSpecialLinearImpl R₀) (d0 : Fintype.card (m × n) ≤ R₀) (d1 : (c ^ 2)⁻¹ ≤ R₀) (hR : SiegelOptimalBounds.E 5 R₀ ≤ R) :
+    (hc : 0 < c) (R₀ R : ℕ) (hB : IsLarge R₀) (d0 : Fintype.card (m × n) ≤ R₀) (d1 : (c ^ 2)⁻¹ ≤ R₀) (hR : SiegelOptimalBounds.E 5 R₀ ≤ R) :
     ∃ f, valuationSubringInProof 11 R f ∧ ∀ (Q : Matrix m m ℝ) χ (Q' : Matrix n n ℝ) χ' (E : Matrix m m ℤ) (E' : Matrix n n ℤ)
       (U : Submodule ℚ (Matrix m n ℚ)) (𝒢 : Set (Matrix m n ℤ)) (X : ℕ), submoduleInProof_3 c Q χ → submoduleInProof_3 c Q' χ' →
       (∀ x ∈ 𝒢, aevalIdentity_14 ℚ x ∈ U) → U ≤ Submodule.span ℚ (aevalIdentity_14 ℚ '' 𝒢) → (∀ x ∈ 𝒢, ∀ y ∈ 𝒢, |((E * x * E')ᵀ * y).trace| ≤ X) →
@@ -176,9 +176,9 @@ theorem existsValuationSubringMatrix (s1 : matrixInProof_59) (s3Impl : NumberFie
   have := (h8Impl (i, j) k).trans (mul_le_mul_of_nonneg_right (Nat.le_ceil C) (Nat.cast_nonneg _))
   show |H (i, j) k| ≤ _
   exact_mod_cast this
-theorem normalizerMembership_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (lieInProof_5 : IsSymmSubDepCondition)
+theorem normalizerMembership_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (lieInProof_5 : IsSymmSubDepCondition)
     (g r : ℕ) {c : ℝ} (hc : 0 < c)
-    (R₀ : ℕ) (hB : ContainsSpecialLinearImpl R₀) (hg : g ≤ R₀) (hr₀ : r ≤ R₀) (hc' : c⁻¹ ≤ R₀) (R : ℕ) (hR : E 9 R₀ ≤ R) : ∃ f, valuationSubringInProof 29 R f ∧ ∀ (𝔨 𝔪 : Lie (g + r)) T (γ : submoduleAddSubmonoid g) b s N, s.IsSymm →
+    (R₀ : ℕ) (hB : IsLarge R₀) (hg : g ≤ R₀) (hr₀ : r ≤ R₀) (hc' : c⁻¹ ≤ R₀) (R : ℕ) (hR : E 9 R₀ ≤ R) : ∃ f, valuationSubringInProof 29 R f ∧ ∀ (𝔨 𝔪 : Lie (g + r)) T (γ : submoduleAddSubmonoid g) b s N, s.IsSymm →
       numberFieldHeight (mulMembership (derivationInProof γ.1) b s) 𝔨 𝔪 → SubmoduleSpanCondition 𝔪.toSubmodule N → SubSubmoduleCondition 𝔨 T → MatrixIsSymmHermiteHermiteData c (rankLeMinpoly T) → submatrixIdentity_2 g r ∈ 𝔨.normalizer →
       SubmoduleSpanCondition (valuationBound_7 𝔨).toSubmodule (f N) ∧ SubmoduleSpanCondition (valuationEqOne_3 𝔨) (f N) ∧ SubmoduleSpanCondition (subInProof_7 𝔨) (f N) := by
   have hd : subalgebraInProof_5 g r R := subalgebraInProof_51 hB hg hr₀ ((SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by decide) _).trans hR)
@@ -328,9 +328,9 @@ def LieSubringCondition_3 (g r : ℕ) (c : ℝ) (e : ℕ) : Prop := ∀ (𝔩 : 
     numberFieldHeight (mulMembership 1 ((q : ℚ)⁻¹ • v₀.map Int.cast) ((q : ℚ)⁻¹ • s₀.map Int.cast)) lieInProof_138 𝔩 ∧ submatrixIdentity_2 g r ∈ lieInProof_138.normalizer ∧
     (IntegralIdentityLogCondition 𝔩 T → submatrixIdentity_2 g r ∈ lieInProof_138) ∧ SubmoduleSpanCondition (valuationBound_7 lieInProof_138).toSubmodule ((N + 2) ^ e) ∧ SubmoduleSpanCondition (valuationEqOne_3 lieInProof_138) ((N + 2) ^ e) ∧
     SubmoduleSpanCondition (subInProof_7 lieInProof_138) ((N + 2) ^ e)
-theorem existsSubalgebraValuationIdentity (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition)
+theorem existsSubalgebraValuationIdentity (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition)
     (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (modelInProof_3 : SubDerivationCondition) (lieInProof_5 : IsSymmSubDepCondition) (g r : ℕ) {c : ℝ} (hc : 0 < c)
-    (R₀ : ℕ) (hB : ContainsSpecialLinearImpl R₀) (hg : g ≤ R₀) (hr₀ : r ≤ R₀) (hc' : c⁻¹ ≤ R₀) (R : ℕ) (hR : E 9 R₀ ≤ R) :
+    (R₀ : ℕ) (hB : IsLarge R₀) (hg : g ≤ R₀) (hr₀ : r ≤ R₀) (hc' : c⁻¹ ≤ R₀) (R : ℕ) (hR : E 9 R₀ ≤ R) :
     ∃ e, Le 55 R e ∧ LieSubringCondition_3 g r c e := by
   have hd : subalgebraInProof_5 g r R := subalgebraInProof_51 hB hg hr₀ ((SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by decide) _).trans hR)
   obtain ⟨d1, d2, d3, mulLePow, valuationIdentity_8, valueEqZero_18⟩ := id hd
@@ -341,9 +341,9 @@ theorem existsSubalgebraValuationIdentity (l1 : coefficientNormImpl) (l2Impl : T
   obtain ⟨singleMembership, pi, hi⟩ := existsValuationSubring_2 m1 R hd (𝔭 := 𝔭.toSubmodule) hp1
   have P0 := (valuationSubringInProof.idImpl R).add (pi.comp existsIsUnitFactorial_2)
   have colIdentityMemValuationSubring := (valuationSubringInProof.const R (Fintype.card (idealMvPowerSeries_2 g × Fin r))).mul ((valuationSubringCardFactorial R (idealMvPowerSeries_2 g × Fin r)).comp (pp.comp P0))
-  have BinaryPolynomialImpl := (valuationSubringInProof.const R (Fintype.card (Fin r × Fin r))).mul ((valuationSubringCardFactorial R (Fin r × Fin r)).comp (pp.comp P0))
+  have argumentInProof_136 := (valuationSubringInProof.const R (Fintype.card (Fin r × Fin r))).mul ((valuationSubringCardFactorial R (Fin r × Fin r)).comp (pp.comp P0))
   have n0 := valuationSubringInProof.const R (Fintype.card (idealMvPowerSeries_2 g))
-  obtain ⟨e, heImpl, he⟩ := (((valuationSubringInProof.const R 2).mul ((pf1Impl.comp P0).pow 2)).mul ((((valuationSubringInProof.const R 1).add colIdentityMemValuationSubring).add BinaryPolynomialImpl).add
+  obtain ⟨e, heImpl, he⟩ := (((valuationSubringInProof.const R 2).mul ((pf1Impl.comp P0).pow 2)).mul ((((valuationSubringInProof.const R 1).add colIdentityMemValuationSubring).add argumentInProof_136).add
     (n0.mul (n0.mul (((valuationSubringInProof.const R 1).add colIdentityMemValuationSubring).mul colIdentityMemValuationSubring))))).add pp
   refine ⟨e, heImpl.mono (by decide), fun 𝔩 T N hT hN hS => ?_⟩
   replace he := he N
@@ -557,10 +557,10 @@ theorem existsValuationSubringLie_2 (l2Impl : TendstoFilterCondition) (m1 : Subr
     by rw [← b1Impl.2.2.1, w2Impl, b2Impl], fun 𝔲 h => (iffDerivationMatrix hu (dvdRflAlg 𝔲) c2).1 fun A hA => ?_⟩
   obtain ⟨S, -, rfl⟩ := ((m1 g r).2.2.1 𝔲 A).1 hA
   exact (hm _).2 ⟨0, fun _ => rfl, 0, zero_mem _, 0, zero_mem _, S, (iffSubmoduleSpanLe m1).2 ((iffDerivationMatrix hu (dvdRflAlg 𝔲) cjImpl).2 h hA), rfl⟩
-theorem hcAddBound (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition)
+theorem hcAddBound (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition)
     (modelInProof_3 : SubDerivationCondition) (lieInProof_5 : IsSymmSubDepCondition) : ContainsSpecialLinearLieCondition_4 := fun g r _ hc R₀ hB hg hr hc' =>
   (existsSubalgebraValuationIdentity l1 l2Impl addBound_3 s1 s3Impl m1 prodEqMul maxLeMaxRightMap modelInProof sizeInProof modelInProof_3 lieInProof_5 g r hc R₀ hB hg hr hc' _ le_rfl).imp fun _ h => ⟨SiegelOptimalBounds.polynomialIdentity_2 hB h.1.mono, h.2⟩
-theorem hcSubalgebra (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition)
+theorem hcSubalgebra (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition)
     (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (modelInProof_3 : SubDerivationCondition) (lieInProof_5 : IsSymmSubDepCondition) : ContainsSpecialLinearLieCondition := by
   intro g r c hc R₀ hB hg hr hc'
   have hd : subalgebraInProof_5 g r (E 9 R₀) := subalgebraInProof_51 hB hg hr (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by decide) _)

@@ -130,7 +130,7 @@ private theorem submoduleSubfieldMemSubring_5 (r m : ℕ) (α : Fin (r + 1)) : s
   exact Finsupp.single_mem_supported _ _ (finsuppSingleEqR_2 r l)
 
 private theorem finsuppSingleSubmoduleSubfield_2 (r m : ℕ) (α : Fin (r + 1)) (i : ℕ) :
-    ConstantHAbcStatementCondition (finsuppSingle_49 r) (isHomogeneousMemAlgebraMap (submoduleSubfield_47 p r m α) i) := by
+    IsHomogeneous (finsuppSingle_49 r) (isHomogeneousMemAlgebraMap (submoduleSubfield_47 p r m α) i) := by
   refine le_antisymm (le_trans (le_inf le_rfl ?_) (le_iSup (fun d => isHomogeneousMemAlgebraMap (submoduleSubfield_47 p r m α) i ⊓ subringInProof_44 p m _ d)
     (r : ℤ))) (iSup_le fun _ => inf_le_left)
   exact Submodule.span_le.2 (Set.singleton_subset_iff.2 (Submodule.smul_mem _ _ (submoduleSubfieldMemSubring_5 r m α)))

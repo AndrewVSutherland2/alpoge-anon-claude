@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.TowerFactorials
 open AbcStatement NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SharpForm Arithmetic.ExplicitHeights Arithmetic.DivisorialModels ArithmeticAllDegreesFormCondition_37
 
-namespace AbcStatementCondition
+namespace TowerBoundsOfExplicitBounds
 variable {S C N E E' : ℕ → ℕ} {T : ℕ → ℕ → ℕ}
 
 theorem addBound_733 {T S C l A E d : ℕ} {L ℓ : ℝ} (hT : 1 ≤ T) (hA : S ≤ A) (hE : S * (C + l + 3) * T ≤ E)
@@ -43,9 +43,9 @@ theorem addGt_47 (mono : Monotone E) (hE : ∀ g, E ((g + 2) ^ 2) ≤ E' g)
     fun hH => hH.trans (add_le_add (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (hE g))
       (div_nonneg (PairLiftTheory.logNonneg_2 F) (Nat.cast_nonneg _))) (Nat.cast_le.2 (le g _)))
 
-end AbcStatementCondition
+end TowerBoundsOfExplicitBounds
 
-theorem towerUnfold : TowerFactorials.AbcStatementCondition := by
+theorem towerUnfold : TowerFactorials.TowerBoundsOfExplicitBounds := by
   intro hT
   have hB : ∀ a β, 1 ≤ towerInProof a β := fun a β => by unfold towerInProof; exact oneLeTower _ (by norm_num)
   have mono : Monotone towerInProof_3 := fun a b hab => by
@@ -56,9 +56,9 @@ theorem towerUnfold : TowerFactorials.AbcStatementCondition := by
   exact ⟨elimInProof_3 (S := fun g => size (depth g)) (C := fun g => size (countImpl g + 1)) (N := fun g => logSize g)
       (T := fun g d => towerInProof (g + 1 + d) (sizeDepth_2 g)) (fun _ _ => hB _ _) (fun g => (hT g 0).2.2.1)
       fun g d => (hT g d).2.1,
-    AbcStatementCondition.valuationLtOne_14 (S := fun g => size (depth g)) (C := fun g => size (countImpl g + 1)) (N := fun g => logSize g)
+    TowerBoundsOfExplicitBounds.valuationLtOne_14 (S := fun g => size (depth g)) (C := fun g => size (countImpl g + 1)) (N := fun g => logSize g)
       (T := fun g d => towerInProof (g + 1 + d) (sizeDepth_2 g)) (fun _ _ => hB _ _) (fun g => (hT g 0).2.2.1)
       fun g d => (hT g d).2.1,
-    AbcStatementCondition.addGt_47 mono fun g => (hT g 0).2.2.2⟩
+    TowerBoundsOfExplicitBounds.addGt_47 mono fun g => (hT g 0).2.2.2⟩
 
 end Arithmetic.TowerFactorials

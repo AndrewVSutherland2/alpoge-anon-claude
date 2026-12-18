@@ -24,7 +24,7 @@ theorem torIdentity_3 {S : A.M.Sub ι} (hS : A.IsStepGenerated S) (t : Matrix κ
   have hkerImpl : S ⊓ SubmoduleSystem.Sub.comap (t' * t) ⊥ ⊓ SubmoduleSystem.Sub.comap t ⊥ = S ⊓ SubmoduleSystem.Sub.comap t ⊥ := by
     rw [inf_assoc, inf_eq_right.mpr hle]
   have hmapImpl : (S ⊓ SubmoduleSystem.Sub.comap (t' * t) ⊥).map t = (S.map t : A.M.Sub κ) ⊓ SubmoduleSystem.Sub.comap t' ⊥ := by
-    rw [hc, SubmoduleSystem.Sub.comapSubmoduleIdentity_2]
+    rw [hc, SubmoduleSystem.Sub.comapIdentity_2]
   have hmm : (S.map (t' * t) : A.M.Sub μ) = (S.map t : A.M.Sub κ).map t' := (SubmoduleSystem.Sub.hIdentity t' t S).symm
   simp only [tor, hkerImpl, hmapImpl, hmm]
   linarith
@@ -95,7 +95,7 @@ theorem evalDistinctIdentity_14 [DecidableEq ι] {S : A.M.Sub ι} (hS : A.IsStep
   have hl : ∀ ℓ, A.localImageDefectENNReal ℓ u (ArithmeticGaussianGeometry.rationalImage t S) = 0 ∧ A.localImageDefectENNReal ℓ t S = 0 := by
     intro ℓ
     have hm := ArithmeticGaussianGeometry.relEqEvalDistinct ℓ u t S
-    rw [MatrixDegreeCalculus.grpOverComapSubmoduleEq ℓ (t' := 1) (by rw [← ValuationSubringNeZeroUnitGermData.subIdentity_48]; exact h),
+    rw [MatrixDegreeCalculus.grpOverComapEq ℓ (t' := 1) (by rw [← ValuationSubringNeZeroUnitGermData.subIdentity_48]; exact h),
       ArithmeticGaussianGeometry.localImageDefectENNReal_eq_zero_of_leftInverse ℓ (mul_one (1 : Matrix ι ι ℤ)) S, ValuationSubringNeZeroUnitGermData.mulEqBot t u h,
       ValuationSubringNeZeroUnitGermData.evalDistinctEqBot_2 t u h, ArithmeticGaussianGeometry.subEqBot,
       (A.pl ℓ).T.rel_eq_zero_of_le bot_le, add_zero] at hm

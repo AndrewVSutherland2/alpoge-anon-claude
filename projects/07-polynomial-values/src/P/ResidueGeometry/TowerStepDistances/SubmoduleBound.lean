@@ -30,7 +30,7 @@ private theorem lamIdentity_22 {s : Sc} {n C₀ p : ℕ} (h : PowBoundAddBoundLa
 variable (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀)
 include h₀
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.arithmeticSubIff_13
-    [Arithmetic.AbsoluteValueCastCondition.Bd (n : ℝ)] [Arithmetic.AbsoluteValueCastCondition.Bd (C₀ : ℝ)] : ∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : TowerConstantsImpl W n s.lam s.subringMembership)
+    [Arithmetic.AbsoluteValueCastCondition.Bd (n : ℝ)] [Arithmetic.AbsoluteValueCastCondition.Bd (C₀ : ℝ)] : ∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : DigitLevelRules W n s.lam s.subringMembership)
     (j : ℕ), j < n → ∀ (δ : ℝ) (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → W.M.F), submoduleInProof_7 T j δ yo →
     PderivGtCondition T s j δ (s.logHeightLeFinrank_2 n C₀ (ex n j)) yo → SubmoduleZModIndepLamData T j (10 * δ + 1) (2 * s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) yo := by
   filter_upwards [Arithmetic.AbsoluteValueCastCondition.subIff_12 n h₀,
@@ -50,7 +50,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.arithmeticSubIff_13
     exact_mod_cast h.powBoundInProof_144 _
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.existsSubIffIsDense (a' : ℕ)
     [Arithmetic.AbsoluteValueCastCondition.Bd (n : ℝ)] [Arithmetic.AbsoluteValueCastCondition.Bd (C₀ : ℝ)] (hAddLeArithmetic_2 : 6 * a' + 9 ≤ Arithmetic.AbsoluteValueCastCondition.subringInProof.al) : ∃ r a : ℕ, r = 2 * a' + 2 ∧ a = 6 * a' + 8 ∧ (∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership) (j : ℕ), j < n → ∀ (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → W.M.F)
+    (T : DigitLevelRules W n s.lam s.subringMembership) (j : ℕ), j < n → ∀ (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → W.M.F)
     (X : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) (X' : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))),
     submoduleInProof_7 T j (s.erImpl a * s.lam) yo → SubmoduleZModIndepLamData T j (s.erImpl a * s.lam) (2 * s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) yo →
     IsUniformLocal (pairVariables X X') →
@@ -92,7 +92,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.existsSubIffIsDense (a' : �
   exact ⟨yh, hM.mono fin, fun E hE => (hd E hE).trans fin⟩
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.distLeLam_4 (a' : ℕ)
     [Arithmetic.AbsoluteValueCastCondition.Bd (n : ℝ)] [Arithmetic.AbsoluteValueCastCondition.Bd (C₀ : ℝ)] (hAddLeArithmetic_2 : 2 * a' + 3 ≤ Arithmetic.AbsoluteValueCastCondition.subringInProof.al) : ∃ r : ℕ, r = 2 * a' + 2 ∧ (∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership) (j : ℕ), j < n → ∀ (X' : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))) (V : MixedSampleSpace → ℤ),
+    (T : DigitLevelRules W n s.lam s.subringMembership) (j : ℕ), j < n → ∀ (X' : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))) (V : MixedSampleSpace → ℤ),
     IsUniformLocal X' → Indep X' V → MatrixPosCardBitsData s n C₀ V → (∀ ω, |(V ω : ℝ)| ≤ s.logHeightLeFinrank_2 n C₀ (ex n (j + 1))) →
     ∃ E₀, FilterPrimesPrimesCondition s E₀ (lieLeNorm X') ∧ ∀ E, FilterPrimesPrimesCondition s E V →
       dist (projFixedByStabilizer V (s.matrixZMod r • T.q j E₀ ⊞₂ s.lamIdentity • entropyFiltration W (mvPolynomialPolynomial_2 X' V))) (s.lamIdentity • T.G (j + 1) E) ≤ s.erImpl a' * s.lam) := by

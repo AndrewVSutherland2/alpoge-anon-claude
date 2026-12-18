@@ -69,7 +69,7 @@ theorem distLeAdd_38 {Γ Δ : Type} [Fintype Γ] [Fintype Δ] {k : ℕ} {ν : Fi
     (hy : ∀ v, CoeffCondition_3 (y v) (R' / t) o) {B : MixedSampleSpace → Γ} {X : MixedSampleSpace → Δ} (hBX : IsUniformLocal (pairVariables B X)) :
     dist ((aevalEqAlgebraMap hν pt t R ξ).Y B ⊞₂ (aevalEqAlgebraMap hν pt t R' y).Y X)
       ((aevalEqAlgebraMap hν pt t (R + R') fun v =>
-        add (comapSubmodule Prod.fst toFunInvFunMap_2 (ξ v)) (comapSubmodule Prod.snd toFunInvFunMap (y v))).Y (pairVariables B X)) ≤
+        add (comap Prod.fst toFunInvFunMap_2 (ξ v)) (comap Prod.snd toFunInvFunMap (y v))).Y (pairVariables B X)) ≤
       4 * o + 44 / t := by
   classical
   have hm : totalRank (w.A.M.Sub Unit) = 1 := subEqOne w.A
@@ -132,7 +132,7 @@ theorem distLeAdd_38 {Γ Δ : Type} [Fintype Γ] [Fintype Δ] {k : ℕ} {ν : Fi
     rw [f1, f2] at hg
     simp at hg
   set logDetEqMax : Fin k → FamImpl w (Γ × Δ) := fun v =>
-    add (comapSubmodule Prod.fst toFunInvFunMap_2 (ξ v)) (comapSubmodule Prod.snd toFunInvFunMap (y v))
+    add (comap Prod.fst toFunInvFunMap_2 (ξ v)) (comap Prod.snd toFunInvFunMap (y v))
   have h10Impl : dist ((supportMonomialData (fun v => matrixInProof_13 (ν v)) (fun v => onePointNeZero (ν v)) (pairwiseNeOnePoint hν)
         (fun v => BinaryForms.roundedTruncation R (t • (ξ v).Y B) ⊞₂ BinaryForms.roundedTruncation R' (t • (y v).Y X)) (R + R') hs).saturatedFiltration.fiber
           ((pt.1 : ℚ), (pt.2 : ℚ)))

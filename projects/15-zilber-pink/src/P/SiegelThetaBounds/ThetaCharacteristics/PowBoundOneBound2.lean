@@ -1,4 +1,4 @@
-import P.SiegelThetaBounds.ThetaCharacteristics.StatementEqProofType2
+import P.SiegelThetaBounds.ThetaCharacteristics.ThetaValueEqOfDvdSub
 import P.SiegelThetaBounds.ThetaCharacteristics.PowBoundOneBound
 set_option autoImplicit false
 

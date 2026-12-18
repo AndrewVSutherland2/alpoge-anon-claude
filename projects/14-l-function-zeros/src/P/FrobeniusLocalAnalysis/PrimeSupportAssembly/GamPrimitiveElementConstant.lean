@@ -18,9 +18,9 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem gamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem gamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ p ∈ R.suppInProof_2, ∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb →
       haveI := subalgebraInProof.neZeroInProof
       ∑ k, (R.valuationSubringSubalgebra p.1).b (R.ℛ.fractionRingAlgebraMap ((R.L' p).idealInclusion ((R.L' p).flat subalgebraInProof.a₀ (R.S k))) subalgebraInProof.q (X k))
@@ -30,10 +30,10 @@ theorem gamPrimitiveElementConstant (hH : ZeroFreeHalfPlane.Field.QuantitativeIm
   obtain ⟨c₁, h₁⟩ := SInfEmptyIPosTheory.gamPrimitiveElementConstant_7 hH β₀ A a K₀ Q cH
   obtain ⟨c₂, h₂⟩ := SInfEmptyIPosTheory.expIdentityEqDist (L := L) β₀ A a K₀ Q cH
   obtain ⟨c₃, h₃⟩ := ArtinLSeries.IsLittleOConstIdAtTopIPosTheory.gamPrimitiveElementConstant_2 (L := L) β₀ A a K₀ Q cH
-  refine ⟨max c₁ (max c₂ c₃), fun gamPrimitiveElementConstant_8 hc gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨x₁, hx₁⟩ := h₁ gamPrimitiveElementConstant_8 (le_trans (le_max_left _ _) hc) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₂, hx₂⟩ := h₂ gamPrimitiveElementConstant_8 (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hc) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₃, hx₃⟩ := h₃ gamPrimitiveElementConstant_8 (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hc) gam_2 primitiveElementConstantImpl c B
+  refine ⟨max c₁ (max c₂ c₃), fun gamPrimitiveElementConstant_8 hc gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨x₁, hx₁⟩ := h₁ gamPrimitiveElementConstant_8 (le_trans (le_max_left _ _) hc) gam_2 argumentInProof_152 c B
+  obtain ⟨x₂, hx₂⟩ := h₂ gamPrimitiveElementConstant_8 (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hc) gam_2 argumentInProof_152 c B
+  obtain ⟨x₃, hx₃⟩ := h₃ gamPrimitiveElementConstant_8 (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hc) gam_2 argumentInProof_152 c B
   refine ⟨max 16 (max x₁ (max x₂ x₃)), fun subalgebraInProof R hx p hp X Xb hJImpl => ?_⟩
   have hSubalgebraEqLeTrans_3 : (16 : ℝ) ≤ subalgebraInProof.x := le_trans (le_max_left _ _) hx
   have hxm : max x₁ (max x₂ x₃) ≤ subalgebraInProof.x := le_trans (le_max_right _ _) hx

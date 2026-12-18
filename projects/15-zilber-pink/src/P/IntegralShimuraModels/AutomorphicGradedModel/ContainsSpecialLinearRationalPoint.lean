@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.MulSemiringActionCarrier
 open Matrix PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.IntegralExpansions PureShimura.HeckeFrobenius
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ContainsSpecialLinearImpl isAlgebraicIff)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv IsAdaptedMaximalAbelian isAlgebraicIff)
 
 def ValuationSubalgebraCarrierCondition {p : ℕ} (v : valuationSubringInProof p) (K : IntermediateField ℚ ℂ) : Prop := ∀ a ∈ K, a ∈ v.V → v.V.valuation (a ^ p - a) < 1
 structure SubalgebraCarrier {T : subgroupInProof} {D : Dt} (o : SubgroupMatRangeMatData T D) (m : T.AlgebraicNumbersMatrixIntermediate) (V : ValuationSubring ℂ) (p : ℕ) (δ : T.G) (x : T.X) : Prop where
@@ -16,7 +16,7 @@ structure SubalgebraCarrier {T : subgroupInProof} {D : Dt} (o : SubgroupMatRange
   colIdentity : ∃ s Φ I τ, endInProof m V p s δ Φ x I τ
   totalDegreeIffEval : ∃ Δ : Subgroup T.G, (∀ g ∈ Δ, ∃ d : ℕ, d.Coprime p ∧ DenEqvCondition D D d (o.mat g) ∧ Eqv d 3 (o.mat g) 1) ∧ MvPolynomialIsHomogeneousCondition_2 m V Δ x
 def SubalgebraEndCondition (S : EvenAevalIdentityValuationData) (P : ∀ (D : Dt) (_ : CoeffConstantZeroCondition D.n) (T : subgroupInProof), SubgroupMatRangeMatData T D → T.AlgebraicNumbersMatrixIntermediate → T.X → Prop) : Prop :=
-  ∀ D 𝔱 T o m x, ContainsSpecialLinearImpl D (SubgroupMatRangeMatData.pr o x) 𝔱 → Is o 1 (S.C D) 3 m → m.RationalPointInProof AlgebraicNumbersImpl x → P D 𝔱 T o m x
+  ∀ D 𝔱 T o m x, IsAdaptedMaximalAbelian D (SubgroupMatRangeMatData.pr o x) 𝔱 → Is o 1 (S.C D) 3 m → m.RationalPointInProof AlgebraicNumbersImpl x → P D 𝔱 T o m x
 def MeasurableSpaceMeasureCondition_3 (S : EvenAevalIdentityValuationData) : Prop := SubalgebraEndCondition S fun D 𝔱 _ o m x => ∀ m₀ : ℕ, 0 < m₀ → ∃ (r N : ℕ) (K : IntermediateField ℚ ℂ), r.Prime ∧
   ¬ r ∣ 3 * m₀ ∧ 0 < N ∧ FiniteDimensional ℚ K ∧ ∀ p, p.Prime → ¬ p ∣ N → ∀ v : valuationSubringInProof p, (∀ M ∈ matrixInProof_3.ActValidCondition D.n p, matrixInProof_3.ValuationSubringIdealCondition v (S.C D) M 0) ∧
     (ValuationSubalgebraCarrierCondition v K → ∃ δ, matrixInProof_3.SubMembershipCoprimeRedUData v (S.C D) r (3 * m₀) (o.pr x) 𝔱 (o.mat δ) ∧ SubalgebraCarrier o m v.V p δ x)
@@ -26,7 +26,7 @@ def IntermediateFieldFiniteDimensional_19 (S : EvenAevalIdentityValuationData) :
     matrixInProof_3.placeMax (S.C D) s 𝒢 ∧ ∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ N₀ → ∀ v : valuationSubringInProof p, ValuationSubalgebraCarrierCondition v K → ∀ r m₀ δ,
       matrixInProof_3.SubMembershipCoprimeRedUData v (S.C D) r (3 * m₀) (o.pr x) 𝔱 (o.mat δ) → SubalgebraCarrier o m v.V p δ x → IsAdicComplete (Ideal.span {(p : v.V)}) v.V →
         ∃ 𝒜 Φ, matrixInProof_3.IntermediateFieldLiftCoprimeData v (S.C D) s H 𝒜 Φ 𝒢 (o.pr x) (o.mat δ)
-def ContainsSpecialLinearRationalPoint (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱 T (o : SubgroupMatRangeMatData T D) m, ContainsSpecialLinearImpl D c 𝔱 → Is o 1 (S.C D) 3 m → ∃ x, o.pr x = c ∧ m.RationalPointInProof AlgebraicNumbersImpl x
+def ContainsSpecialLinearRationalPoint (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱 T (o : SubgroupMatRangeMatData T D) m, IsAdaptedMaximalAbelian D c 𝔱 → Is o 1 (S.C D) 3 m → ∃ x, o.pr x = c ∧ m.RationalPointInProof AlgebraicNumbersImpl x
 
 theorem botLtIdentity (D : Dt) : DenEqvCondition D D 1 1 := by
   have h : D.Hom D 1 := ⟨by simp, fun y hy => by simpa using hy⟩

@@ -112,8 +112,8 @@ theorem impSymInjInd : AnaConditionCondition := by
       exact ⟨bas.1, fun j => ((subMembership D C M _ 𝒜 c₀ L p hp p0).2 c₁ j p1).adjoin_of_forall_isAlgebraic
         (by rintro _ ⟨⟨j, rfl⟩, -⟩; exact bas.2 j)⟩
     obtain ⟨f, pairIdentity, hf⟩ := sec s _ _ _ b
-    obtain ⟨β, h, v, -⟩ := hf _ artinLSeriesLocalResolutionDataEq pairIdentity
-    obtain ⟨e, z, l, r⟩ := uniformBounds_33 (c := c) mvPolynomialEqT subMembership L A0Impl hp p0 h (v.self_of_nhds artinLSeriesLocalResolutionDataEq).symm
+    obtain ⟨β, h, v, -⟩ := hf _ mem_zeroLocus_vanishingIdeal_self pairIdentity
+    obtain ⟨e, z, l, r⟩ := uniformBounds_33 (c := c) mvPolynomialEqT subMembership L A0Impl hp p0 h (v.self_of_nhds mem_zeroLocus_vanishingIdeal_self).symm
     rw [e] at h l
     exact ⟨c₀, p0, b, β, z, h, l, r⟩
   obtain ⟨_, M₁, 𝒜₁, m1, a1, l1, -⟩ := conclusionInProof D 1 one_pos
@@ -131,17 +131,17 @@ theorem impSymInjInd : AnaConditionCondition := by
   obtain ⟨u, J⟩ := hj (1 + 2 * T.card) C₀ C0
   obtain ⟨a, M₀, 𝒜, m0, A0Impl, L, evalEqFderiv⟩ := conclusionInProof D q q0
   have f1 := selfOfNhdsMonoEq (θ := C.θ 3) (g := g) (P := P) (σ := σ) (T := T) (c₁ := c₁) n
-  have statement_eq_proof_type := fun z' (b : endInProof c (C.θ 3) c₁ p I z') γ => eventuallyCongrMonoEq (W := D.submoduleSubmodule U p) f1
+  have argumentInProof_159 := fun z' (b : endInProof c (C.θ 3) c₁ p I z') γ => eventuallyCongrMonoEq (W := D.submoduleSubmodule U p) f1
     ((pairIdentitySecEq sec mvPolynomialEqT (b3Impl C) hp p1 bas colIdentity b).fun_comp fun v => c.cd (arithmeticAction γ (c.pt v)))
   obtain ⟨M, M0, d, nz⟩ := computableGtTail (a := fun γ => matrixGtCoeff c (D.submoduleSubmodule U p) (hcoordEachInl (C.θ 3) g P σ T c₁ n) (arithmeticActionBij c γ z) (totalDegreeEqAeval (C.θ 3) c₁ p ∘ I)) m0 (by
     obtain ⟨c₀, -, -, β, z', h, l, b⟩ := ex (L _ m0 dvd_rfl) A0Impl
     obtain ⟨v, mvPolynomialInProof_9, hvImpl⟩ := summableBound K J (L _ m0 dvd_rfl) A0Impl evalEqFderiv p1 h l
-    exact mvPolynomialInProof_9.of_norm_bounded fun γ => (congrArg norm (statement_eq_proof_type z' b γ).symm).trans_le (hvImpl.self_of_nhds γ)) (by
+    exact mvPolynomialInProof_9.of_norm_bounded fun γ => (congrArg norm (argumentInProof_159 z' b γ).symm).trans_le (hvImpl.self_of_nhds γ)) (by
     rw [eventuallyCongrMonoEq (z := arithmeticActionBij c 1 z) (z' := z) f1 ((colIdentity.1.continuousAt.eventually (c.op.1.mem_nhds idealEqTop)).mono fun w h =>
       (congrArg c.cd (AutomorphicForms.P.arithmeticActionEqEval _)).trans (c.bij.1 _ h).2), matrixGtCoeff, if_pos hDenThreePos, hcoordEachInl, colIdentity.2.1, v2]
     exact mul_ne_zero (mul_ne_zero p1 (pow_ne_zero 2 t0)) (pow_ne_zero n finsuppStrictBound))
   obtain ⟨c₀, p0, b, -⟩ := ex (L M M0 d) A0Impl
   exact ⟨M, a, s, 𝒜, c₀, I, A0Impl, L M M0 d, p0, b, inrGt_2 K J (L M M0 d) A0Impl evalEqFderiv p1 mvPolynomialEqT subMembership hp p0 f1 (analyticAtInProof_28 minpolyIdentity cn (b3Impl C) n)
-    fun z' b' => (tsum_congr fun γ : D.subMembership M => statement_eq_proof_type z' b' γ).trans_ne nz⟩
+    fun z' b' => (tsum_congr fun γ : D.subMembership M => argumentInProof_159 z' b' γ).trans_ne nz⟩
 
 end PureShimura.Z.valuationSubringInProof

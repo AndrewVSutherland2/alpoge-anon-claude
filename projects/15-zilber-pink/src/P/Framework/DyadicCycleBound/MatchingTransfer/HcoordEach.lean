@@ -31,7 +31,7 @@ variable {A}
 lemma sumEqElim_2 {R : Type} {a : Bool ⊕ R → F} (h : hvImpl a ≤ 1) (k : Bool → ℕ) :
     ∑ st : addMonoidAlgebra, adjoinEqTop ((fun c => if st = some c then 1 else 0) = k) * adjoinEqTop (InlCondition_2 a st) =
       (adjoinEqTop ((fun c => if a (.inl c) = 1 then 1 else 0) = k) : submoduleInProof_3) := by
-  obtain ⟨s, hs⟩ := HeightTransferImpl.existsTwoInl (a := Sum.elim (fun c => a (.inl c)) Empty.elim) h
+  obtain ⟨s, hs⟩ := MatchingTransfer.existsTwoInl (a := Sum.elim (fun c => a (.inl c)) Empty.elim) h
   have hs' : ∀ st, InlCondition_2 a st ↔ st = s := hs
   simp only [hs', mul_comm _ (adjoinEqTop (_ = s)), sumIdentity_4, (hs' s).2 rfl _, pIff]
 

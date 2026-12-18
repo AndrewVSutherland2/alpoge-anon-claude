@@ -32,7 +32,7 @@ theorem sumEqZero_24 (pp : ProjectiveLineBounds.PreperiodicPolyBound) {d : ℕ} 
     let ρ : AlgebraicClosure E →ₐ[E] AlgebraicClosureCarrier := IsAlgClosed.lift
     refine (map_eq_zero ρ).1 (congrFun (nz (fun i => ρ (y i)) fun i => (eval_map _ _ _).trans ?_) i)
     exact (comp_aeval_apply y ρ _).symm.trans ((congrArg ρ (w i)).trans (map_zero ρ))⟩
-  obtain ⟨r, aevalMemSubmodule⟩ : ∃ r : ProjectiveLineEndomorphism E d, r.arithmeticActionImpl = g.arithmeticActionImpl := ⟨⟨matrixInProof_953 0, matrixInProof_953 1, g.hom 0, g.hom 1, fun v hvImpl => by
+  obtain ⟨r, aevalMemSubmodule⟩ : ∃ r : ProjectiveLineEndomorphism E d, r.evalVec = g.evalVec := ⟨⟨matrixInProof_953 0, matrixInProof_953 1, g.hom 0, g.hom 1, fun v hvImpl => by
     by_contra h
     rw [not_or, not_not, not_not] at h
     exact hvImpl (g.wEqZero v (Fin.forall_fin_two.2 h))⟩, funext fun v => funext (Fin.forall_fin_two.2 ⟨rfl, rfl⟩)⟩
@@ -63,16 +63,16 @@ theorem sumEqZero_24 (pp : ProjectiveLineBounds.PreperiodicPolyBound) {d : ℕ} 
     exact (mul_eq_zero.1 ((mvPolynomialIdentity_13 hG _ _).symm.trans this)).resolve_left
       (pow_ne_zero _ ((map_ne_zero τ).2 (mul_ne_zero (pow_ne_zero _ a0) (c0 _))))
   refine ⟨k i, k j, mono lt, c (k j) / c (k i), div_ne_zero (c0 _) (c0 _), ?_⟩
-  have w : ∀ n, r.arithmeticActionImpl^[n] (homogeneousCoords x) = c n • homogeneousCoords (p n) := fun n => by
+  have w : ∀ n, r.evalVec^[n] (homogeneousCoords x) = c n • homogeneousCoords (p n) := fun n => by
     rw [aevalMemSubmodule]; exact (g.arithmeticActionIdentity_35 _ _).symm.trans (hp n)
   rw [w, w, show p (k i) = p (k j) from q, smul_smul, div_mul_cancel₀ _ (c0 _)]
 
 theorem evalEqZero_22 {δ m N b l : ℕ} (F : EncPrimrecCondition L 2 δ) {ι : Fin 3 → addSubmonoidInProof L 1} (hι : ∀ i, (ι i).IsHomogeneous m)
     {Y : Set (MvPolynomialCarrier L 1)} (gen : GeneralPositionImpl N Y) (analyticAtInProof : 0 < l)
-    (pre : ∀ t ∈ Y, mvPolynomialEqAeval ι t ≠ 0 ∧ ∃ (a p : ℕ) (c : L), 0 < p ∧ F.arithmeticActionImpl^[a + p] (mvPolynomialEqAeval ι t) = c • F.arithmeticActionImpl^[a] (mvPolynomialEqAeval ι t))
+    (pre : ∀ t ∈ Y, mvPolynomialEqAeval ι t ≠ 0 ∧ ∃ (a p : ℕ) (c : L), 0 < p ∧ F.evalVec^[a + p] (mvPolynomialEqAeval ι t) = c • F.evalVec^[a] (mvPolynomialEqAeval ι t))
     {R : Finset I} {P : I → MvPolynomial ContainsSpecialLinearCardCondition_6 L} (hP : ∀ i ∈ R, ∃ e : ℕ × ℕ, e.1 ≤ b ∧ IsWeightedHomogeneousElimCondition_2 (P i) e)
-    {ψ : (Fin 2 → L) → Fin 2 → L} (fwd : ∀ y s, EvalElimCondition R P y s → EvalElimCondition R P (F.arithmeticActionImpl^[l] y) (ψ s))
-    (base : ∀ y s, (∀ s, EvalElimCondition R P (F.arithmeticActionImpl^[l] y) s) → EvalElimCondition R P y s) {A : Fin 2 → MvPolynomial ContainsSpecialLinearCardCondition_6 L} {e : ℕ × ℕ}
+    {ψ : (Fin 2 → L) → Fin 2 → L} (fwd : ∀ y s, EvalElimCondition R P y s → EvalElimCondition R P (F.evalVec^[l] y) (ψ s))
+    (base : ∀ y s, (∀ s, EvalElimCondition R P (F.evalVec^[l] y) s) → EvalElimCondition R P y s) {A : Fin 2 → MvPolynomial ContainsSpecialLinearCardCondition_6 L} {e : ℕ × ℕ}
     (hA : ∀ i, IsWeightedHomogeneousElimCondition_2 (A i) e) {T : Finset (Fin 2 → L)} (powerSeries : ∀ c ∈ T, c ≠ 0)
     (hT : ∀ t ∈ Y, (EvalElimCondition R P (mvPolynomialEqAeval ι t) fun i => eval (Sum.elim (mvPolynomialEqAeval ι t) t) (A i)) ∧
       ((valuationSubringInProof_8 ψ fun i => eval (Sum.elim (mvPolynomialEqAeval ι t) t) (A i)) → ∃ c ∈ T, ∑ i, c i * eval (Sum.elim (mvPolynomialEqAeval ι t) t) (A i) = 0))
@@ -105,13 +105,13 @@ theorem evalEqZero_22 {δ m N b l : ℕ} (F : EncPrimrecCondition L 2 δ) {ι : 
   have on := (hT t ht).1
   generalize (fun i => eval (Sum.elim (mvPolynomialEqAeval ι t) t) (A i)) = s at on ⊢
   generalize mvPolynomialEqAeval ι t = y at on y0Impl mapsToIdentity nb
-  have f1 : ∀ k, EvalElimCondition R P (F.arithmeticActionImpl^[l * k] y) (ψ^[k] s) := fun k => by
+  have f1 : ∀ k, EvalElimCondition R P (F.evalVec^[l * k] y) (ψ^[k] s) := fun k => by
     induction k with
     | zero => exact on
     | succ k ih =>
       rw [Function.iterate_succ_apply', mul_add_one, add_comm, Function.iterate_add_apply]
       exact fwd _ _ ih
-  have f2 : ∀ k, ¬ ∀ s, EvalElimCondition R P (F.arithmeticActionImpl^[l * k] y) s := fun k => by
+  have f2 : ∀ k, ¬ ∀ s, EvalElimCondition R P (F.evalVec^[l * k] y) s := fun k => by
     induction k with
     | zero => exact fun q => nb (q s₀ i₀ r₀)
     | succ k ih =>
@@ -123,11 +123,11 @@ theorem evalEqZero_22 {δ m N b l : ℕ} (F : EncPrimrecCondition L 2 δ) {ι : 
   push Not at f3Impl
   obtain ⟨s₁, i₁, r₁, n₁⟩ := f3Impl
   obtain ⟨e₁, -, h₁⟩ := hP i₁ r₁
-  have a3 : ∀ s : Fin 2 → L, eval s (bind₁ (Sum.elim (fun j => C (F.arithmeticActionImpl^[a + i] y j)) X) (P i₁)) =
-      eval (Sum.elim (F.arithmeticActionImpl^[a + i] y) s) (P i₁) := fun s => (evalIdentity_47 _ _ _ s).trans
+  have a3 : ∀ s : Fin 2 → L, eval s (bind₁ (Sum.elim (fun j => C (F.evalVec^[a + i] y j)) X) (P i₁)) =
+      eval (Sum.elim (F.evalVec^[a + i] y) s) (P i₁) := fun s => (evalIdentity_47 _ _ _ s).trans
     (congrArg₂ (fun (u : Fin 3 → L) (v : Fin 2 → L) => eval (Sum.elim u v) (P i₁)) (funext fun _ => eval_C _)
       (funext fun _ => eval_X _))
-  refine ⟨_, _, fun k => a + k * p, h₁.accCard (fun j => isHomogeneous_C _ (F.arithmeticActionImpl^[a + i] y j)) (isHomogeneous_X L),
+  refine ⟨_, _, fun k => a + k * p, h₁.accCard (fun j => isHomogeneous_C _ (F.evalVec^[a + i] y j)) (isHomogeneous_X L),
     fun z => n₁ ((a3 _).symm.trans (by rw [z, map_zero])),
     fun _ _ lt => Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_right lt p0) _, fun k => (a3 _).trans ?_⟩
   obtain ⟨c', q⟩ := arithmeticActionIdentity_119 F mapsToIdentity i (l * k)

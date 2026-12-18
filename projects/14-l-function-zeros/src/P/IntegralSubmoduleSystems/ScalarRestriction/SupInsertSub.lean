@@ -62,7 +62,7 @@ theorem leAntisymmUnivEq (B : ClosedBasisSubPureData T ω f) (κ : Type) [Fintyp
         have h1 : isoInProof_2.J Unit (((isoInProof_2.subInProof_41 B).pow κ).map (selImpl ℤ fun _ : Unit => i)) ≤ B.u Unit := by
           rw [← isoInProof_2.sIdentityEq_6 B]
           refine (isoInProof_2.J Unit).monotone ?_
-          rw [SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.powEqENNReal]
+          rw [SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.powEqENNReal]
           exact Finset.inf_le (Finset.mem_univ i)
         exact (SubmoduleSystem.Sub.monoIdentity _ h1 : subInProof_33 T ω _ _ ≤ subInProof_33 T ω _ _).trans (B.op _)
   · have hX := isoInProof_2.sIdentity_21 (B.intermediateFieldAlgebraicNumbers κ)
@@ -70,7 +70,7 @@ theorem leAntisymmUnivEq (B : ClosedBasisSubPureData T ω f) (κ : Type) [Fintyp
     refine (isoInProof_2.J κ).monotone ?_
     rw [SubmoduleSystem.Sub.powEqENNReal]
     refine Finset.le_inf fun i _ => ?_
-    rw [← SubmoduleSystem.Sub.comapSubmoduleIff, ← (isoInProof_2.J Unit).le_iff_le, isoInProof_2.castInProof_5, hX, isoInProof_2.sIdentityEq_6]
+    rw [← SubmoduleSystem.Sub.comapIff, ← (isoInProof_2.J Unit).le_iff_le, isoInProof_2.castInProof_5, hX, isoInProof_2.sIdentityEq_6]
     exact B.op _
 
 end ClosedBasisSubIsoData

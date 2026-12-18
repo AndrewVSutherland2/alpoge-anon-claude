@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.PfaffianZeroCounting.SzpiroCount
+import P.EllipticTranscendence.PfaffianZeroCounting.PfaffianZeroCountBounds
 import P.EllipticTranscendence.UnlikelyIntersections.PowerSeriesEqTeichmuller
 import P.EllipticTranscendence.UnlikelyIntersections.PowBound
 import P.EllipticTranscendence.UnlikelyIntersections.MatrixDetFinTwo

@@ -1,5 +1,5 @@
 import P.CanonicalClassInequality.LatticeChernInequality.Count
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 
 noncomputable section
 
@@ -95,7 +95,7 @@ theorem factorialClosed : MatrixContainsSpecialLinearCondition_5 := by
   obtain ⟨w, N, k1Impl, k2Impl⟩ := hFactorialEqBy_2 L Ω K t x ht hx W o G e M hc m _ φ h0 hφ
   have k3 : ProjectiveVarietiesCondition_3 L Ω (∑ i, c (K ∙ w i)) (∑ i, (N i - D)) := ProjectiveVarietiesCondition_3.mprInProof _ fun i _ => by
     simpa [hclImpl.bot.1] using (hclImpl.step _ _ _ (k1Impl i)).1
-  have k4 : EffectiveFormImpl L Ω (∑ i, c (K ∙ w i) - (m : ℚ) • ((1 / 2 : ℚ) • c ⊤ - X')) := by
+  have k4 : IsEffective L Ω (∑ i, c (K ∙ w i) - (m : ℚ) • ((1 / 2 : ℚ) • c ⊤ - X')) := by
     convert effectiveForm_10 (effectiveForm_10 k3.effectiveForm_13 k2Impl) (effectiveForm_7 (q := m / 2) (by positivity) s1.symm.effectiveForm_13) using 1
     rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin]
     module

@@ -3,7 +3,7 @@ module
 public import P.Framework.GaussianModelRealization.GaussianModels.AevalIff
 import P.Framework.GaussianModelRealization.GaussianModels.TagMove
 import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.MatrixIdentity
-import P.Framework.GaussianModelRealization.GaussianModels.UnivInductionOnGt
+import P.Framework.GaussianModelRealization.GaussianModels.ColumnImageBound4
 
 @[expose] public section
 

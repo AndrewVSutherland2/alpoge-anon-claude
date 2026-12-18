@@ -33,20 +33,20 @@ theorem submoduleInProof_133 (h : k b = k a) (q : ZMod (p ^ (m + 1))) :
     · exact absurd h hl
     · simp [Finsupp.erase_apply, Finsupp.single_apply, hb.symm])
 
-theorem leAntisymmLeISupOfLe {w : ℤ} (h : N ≤ subringInProof_44 p m k w) : ConstantHAbcStatementCondition k N := PrimePowerModules.leAntisymmLeISupOfLe h
+theorem leAntisymmLeISupOfLe {w : ℤ} (h : N ≤ subringInProof_44 p m k w) : IsHomogeneous k N := PrimePowerModules.leAntisymmLeISupOfLe h
 
-theorem leAntisymmSupLe_2 (h : ConstantHAbcStatementCondition k N) (h' : ConstantHAbcStatementCondition k N') : ConstantHAbcStatementCondition k (N ⊔ N') :=
+theorem leAntisymmSupLe_2 (h : IsHomogeneous k N) (h' : IsHomogeneous k N') : IsHomogeneous k (N ⊔ N') :=
   le_antisymm (sup_le (h.le.trans (iSup_mono fun _ => inf_le_inf_right _ le_sup_left))
     (h'.le.trans (iSup_mono fun _ => inf_le_inf_right _ le_sup_right)))
     (iSup_le fun _ => inf_le_left)
 
-theorem finsuppSingle_15 (h : N ≤ hyp 1 a) : ConstantHAbcStatementCondition (Finsupp.single a 1) N :=
+theorem finsuppSingle_15 (h : N ≤ hyp 1 a) : IsHomogeneous (Finsupp.single a 1) N :=
   leAntisymmLeISupOfLe (w := 0) fun v hvImpl => valueEqZero_110.2 fun l hl => by
     have := subgroupZModIff.1 (h hvImpl)
     by_cases e : a = l <;> simp_all [Finsupp.single_apply]
 
 theorem finsuppSingle_20 (k : ℕ →₀ ℤ) (q : ZMod (p ^ (m + 1))) (a : ℕ) :
-    ConstantHAbcStatementCondition k (aevalIdentity_2 (q • basisVec a : VectorModPow p m)) :=
+    IsHomogeneous k (aevalIdentity_2 (q • basisVec a : VectorModPow p m)) :=
   leAntisymmLeISupOfLe ((Submodule.span_singleton_le_iff_mem _ _).2
     (Submodule.smul_mem _ q (Finsupp.single_mem_supported _ _ (rfl : k a = k a))))
 
@@ -63,7 +63,7 @@ theorem supLeLe_2 (ha : c ≠ a) (hb : c ≠ b) : primrecGtUnpair_2 i a b s ≤ 
   sup_le (aevalIdentityBound (by simp [Finsupp.single_apply, ha.symm, hb.symm]))
     (aevalIdentityBound (by simp [Finsupp.single_apply, hb.symm]))
 
-theorem zMod_93 (k : ℕ →₀ ℤ) : ConstantHAbcStatementCondition k (primrecGtUnpair_2 i a b (0 : ZMod (p ^ (m + 1)))) := by
+theorem zMod_93 (k : ℕ →₀ ℤ) : IsHomogeneous k (primrecGtUnpair_2 i a b (0 : ZMod (p ^ (m + 1)))) := by
   rw [inlIdentity_26, zero_smul, add_zero]
   exact leAntisymmSupLe_2 (finsuppSingle_20 _ _ _) (finsuppSingle_20 _ _ _)
 
@@ -76,7 +76,7 @@ theorem submoduleEqAdd (h : a ≠ b) (s q : ZMod (p ^ (m + 1))) :
 def natDegreeNeEval_2 (q : ZMod (p ^ (m + 1))) (c d : ℕ) : subringInProof_5 p m := aevalIdentity_2 (q • basisVec c) ⊔ aevalIdentity_2 (q • basisVec d)
 
 theorem aevalIdentitySup_2 : (natDegreeNeEval_2 q c d).FG := (aevalIdentity_141 _).sup (aevalIdentity_141 _)
-theorem finsuppSingleSupLe (k : ℕ →₀ ℤ) : ConstantHAbcStatementCondition k (natDegreeNeEval_2 q c d) :=
+theorem finsuppSingleSupLe (k : ℕ →₀ ℤ) : IsHomogeneous k (natDegreeNeEval_2 q c d) :=
   leAntisymmSupLe_2 (finsuppSingle_20 _ _ _) (finsuppSingle_20 _ _ _)
 theorem supLeSubmoduleSubfieldLe (hc : a ≠ c) (hd : a ≠ d) : natDegreeNeEval_2 q c d ≤ hyp 1 a :=
   sup_le (aevalIdentityBound (by simp [Finsupp.single_apply, hc.symm]))

@@ -257,9 +257,9 @@ theorem valuationLtOne_7 {ν : Type} (hk : ∀ c : k, algebraMap k L c ∈ O) {�
       rw [hC, Polynomial.eval₂_C] at this
       simpa using this
     exact hFinrankIdentityDistinct (by rw [hC, (map_eq_zero _).1 h0, map_zero])
-  have zilberPinkConjectureEqToL := EuclideanDomain.div_add_mod q' r'
+  have argumentInProof_167 := EuclideanDomain.div_add_mod q' r'
   have cm : (q' % r').eval₂ (algebraMap (adjoin k (range ζ')) L') θ' = 0 := by
-    have := congrArg (Polynomial.eval₂ (algebraMap (adjoin k (range ζ')) L') θ') zilberPinkConjectureEqToL
+    have := congrArg (Polynomial.eval₂ (algebraMap (adjoin k (range ζ')) L') θ') argumentInProof_167
     rwa [Polynomial.eval₂_add, Polynomial.eval₂_mul, rr, zero_mul, zero_add, qq] at this
   have c0 : q' % r' = 0 := by
     by_contra n
@@ -269,12 +269,12 @@ theorem valuationLtOne_7 {ν : Type} (hk : ∀ c : k, algebraMap k L c ∈ O) {�
     have h2 := Polynomial.natDegree_mod_lt q' fractionRingAlgebraMap
     have h3 : r'.natDegree ≤ e := hr ▸ Polynomial.natDegree_map_le.trans hd
     omega
-  rw [c0, add_zero] at zilberPinkConjectureEqToL
+  rw [c0, add_zero] at argumentInProof_167
   have matrixInProof_65 : R.eval₂ ψ ⟨θ, hθ⟩ = 0 := Subtype.ext ((co R).trans tendstoGtAtTop)
   have z0 : φ (Q.eval₂ ψ ⟨θ, hθ⟩) = 0 := by
     have a := primrecGtUnpair_2 R
     rw [matrixInProof_65, map_zero, ← hr] at a
-    rw [primrecGtUnpair_2 Q, ← hq, ← zilberPinkConjectureEqToL, Polynomial.eval₂_mul, ← a, zero_mul]
+    rw [primrecGtUnpair_2 Q, ← hq, ← argumentInProof_167, Polynomial.eval₂_mul, ← a, zero_mul]
   rw [← co Q]
   exact (ValuationSubring.valuation_lt_one_iff O _).1 ((IsLocalRing.mem_maximalIdeal _).2 fun u => (u.map φ).ne_zero z0)
 end UniformPoints.MapEvalPushNegTheory.Y

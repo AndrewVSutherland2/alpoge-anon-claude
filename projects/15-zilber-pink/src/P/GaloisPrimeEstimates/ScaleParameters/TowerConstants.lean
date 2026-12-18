@@ -73,14 +73,14 @@ def SubringOrderExponentTestData (c : ℕ) (sc : UltrafilterTendstoAtTopRepData)
 
 def ParWidthFactorialBoundTestData (c : ℕ) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) : Prop := (sc.e ≤ (sc.T ^ c)⁻¹ ∧ g.β⁻¹ ≤ sc.τ) ∧ SubringOrderExponentTestData c sc g sc.T
 
-structure TowerConstantsImpl (g : TendstoFinsetSumCondition) (L : ℕ) where
+structure AntitoneWindowProfile (g : TendstoFinsetSumCondition) (L : ℕ) where
   finiteTypeEqSpec : ℕ → ℕ
   anti : Antitone finiteTypeEqSpec
   flat : ∀ i < L, finiteTypeEqSpec i = finiteTypeEqSpec 0
   zero : ∀ i, g.K ≤ i → finiteTypeEqSpec i = 0
 
-namespace TowerConstantsImpl
-variable {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L)
+namespace AntitoneWindowProfile
+variable {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L)
 
 def n : ℕ := t.finiteTypeEqSpec 0
 
@@ -92,7 +92,7 @@ def rangeIndicator (μ : ℝ) : ℝ :=
 def rangeCardBound (iA : ℕ) : ℕ → ℝ → ℝ≥0 := fun m μ =>
   ∑ i ∈ Finset.range iA, if m < t.cardBound_2 i then (g.tendstoGtElimDistinct i).indicator 1 μ else 0
 
-end TowerConstantsImpl
+end AntitoneWindowProfile
 
 def TendstoFinsetSumCondition.icoIndicator (g : TendstoFinsetSumCondition) (i₀ i₁ : ℕ) : ℕ → ℝ → ℝ≥0 := fun m μ =>
   if m = 0 then ∑ i ∈ Finset.Ico i₀ i₁, (g.tendstoGtElimDistinct i).indicator 1 μ else 0
@@ -143,7 +143,7 @@ def SubmoduleZModCondition (sc : UltrafilterTendstoAtTopRepData) (a : σ → ℕ
   x.firstMoment = 0 ∧ w.IsHomogeneousSubalgebraCondition x sc.G sc.G sc.e ∧ sc.ω.EvalGtNcardCondition (1 / 10) fun P =>
     ∀ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (fun ω α => E α ω) →
       (∀ α, eventProbability (fun ω => E α ω ≠ submoduleInProof_2 _ (V α) ω) ≤ sc.τ) →
-      dist (w.A.reduceFiltration P x) (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E α)) ≤ sc.e
+      dist (w.A.reduceFiltration P x) (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E α)) ≤ sc.e
 
 end PairMemDomUpperData
 

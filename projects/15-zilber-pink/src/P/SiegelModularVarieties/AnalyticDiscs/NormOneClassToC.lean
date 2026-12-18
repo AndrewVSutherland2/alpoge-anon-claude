@@ -3,7 +3,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SiegelModularVarieties.GaloisOrbitLemmas.AddValuationCondition
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open SiegelModularVarieties.GaloisOrbitLemmas.G
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
@@ -71,7 +71,7 @@ theorem fromBlocksInProof_15 {τ : Pt g} (h : τ.IsSymm) : SubringIsHomogeneousO
   rw [SubringIsHomogeneousOneData, fromBlocksInProof, J, fromBlocks_transpose, fromBlocks_multiply, fromBlocks_multiply, fromBlocks_add]
   simp [h.eq]
 
-theorem fromBlocksEqToC (l1 : coefficientNormImpl) {τ : Pt g} (hτ : τ ∈ pNeEval g) :
+theorem fromBlocksEqToC (l1 : ComplexStructureFacts) {τ : Pt g} (hτ : τ ∈ pNeEval g) :
     fromBlocksInProof τ * toC (ofRealIdentity τ) - toC (ofRealIdentity τ) * fromBlocksInProof τ = (2 * I) • (toC (ofRealIdentity τ) - fromBlocksInProof τ) := by
   obtain ⟨-, hspImpl, -, -, hc⟩ := (l1 g).1 τ hτ
   have h1 : toC (ofRealIdentity τ) * fromRows τ (1 : Pt g) = I • fromRows τ (1 : Pt g) := (hc _).2 rfl

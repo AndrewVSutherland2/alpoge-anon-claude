@@ -31,7 +31,7 @@ theorem diagonalFMembershipCountable (Q : FlipCondition D.n ℝ) (J) : {π | dia
   rwa [transpose_mul, (h π a).2.1, (h π' b).2.1, k π' π b a (norm_sub_rev (T π) _ ▸ d)] at this
 theorem totalDegreeEqAeval {q : ℚ} (h : IsAlgebraicSubringCondition R (q : ℝ)) : IsAlgebraicSubringCondition R q := P.memLiftsLiftsIffCoeffLifts (Rat.castHom ℝ) h
 theorem coeffGt (s : Sc) (n : ℕ) {q : ℚ} {j : ℕ} [MvPolynomialCarrier_3 ℚ s (fun _ : Unit => q) j] (l : j ≤ n := by decide) : IsAlgebraicSubringCondition (s.mvPolynomialInProof_3 n) q := K.integralBound (K := ℚ) (b := q) s n l ()
-theorem bindEqAdd {σ τ : Type} [Fintype σ] (B : ContainsSpecialLinearImpl R) (c : Fintype.card (Option σ) ≤ R) {M : τ → σ → ℚ} {g : τ → ℚ} (m : ∀ t s, IsAlgebraicSubringCondition R (M t s))
+theorem bindEqAdd {σ τ : Type} [Fintype σ] (B : IsLarge R) (c : Fintype.card (Option σ) ≤ R) {M : τ → σ → ℚ} {g : τ → ℚ} (m : ∀ t s, IsAlgebraicSubringCondition R (M t s))
     (h : ∀ t, IsAlgebraicSubringCondition R (g t)) {z : σ → ℚ} (e : ∀ t, M t ⬝ᵥ z + g t = 0) : ∃ z', (∀ t, M t ⬝ᵥ z' + g t = 0) ∧ ∀ s, IsAlgebraicSubringCondition (A 1 R) (z' s) := by
   have k : ∀ t (x : Option σ → ℚ), (fun o => ((o.elim (g t) (M t) : ℚ) : ℂ)) ⬝ᵥ (fun i => (x i : ℂ)) = 0 ↔
       g t * x none + M t ⬝ᵥ (fun i => x (some i)) = 0 := fun t x => by

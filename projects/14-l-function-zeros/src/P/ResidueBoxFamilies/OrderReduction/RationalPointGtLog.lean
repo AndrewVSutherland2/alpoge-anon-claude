@@ -28,7 +28,7 @@ theorem distBound_44 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsComple
 theorem rationalPointGtLog {S S₁ δ : ℝ} (hS : 100 ≤ S) (hS₁ : 10 ^ 9 ≤ S₁) (hSBound_8 : S₁ ≤ S) (hδ : 1 / S₁ ≤ δ)
     (hδ₁ : δ ≤ 1) (ω : TotalDegreeRegularCondition) (hΛ : S ^ 140 ≤ ω.Λ) {N : ℕ} (hN : 1 ≤ N) {y : FamImpl w Γ} {R D o : ℝ}
     (hR : N * (R + 1) ≤ S₁) (hD : N * D + N * S₁ ^ 6 * Real.log S ≤ S) (h : RationalPointInProof y R D o) :
-    RationalPointInProof (FamImpl.productSubmodules fun _ : Fin N => y) (N * (R + δ)) (N * D + N * S₁ ^ 6 * Real.log S) (N * (o + δ)) := by
+    RationalPointInProof (FamImpl.pi fun _ : Fin N => y) (N * (R + δ)) (N * D + N * S₁ ^ 6 * Real.log S) (N * (o + δ)) := by
   have hS0 : (0 : ℝ) < S := by linarith
   have hMulNonnegIdentity : (0 : ℝ) < S₁ := by linarith
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN

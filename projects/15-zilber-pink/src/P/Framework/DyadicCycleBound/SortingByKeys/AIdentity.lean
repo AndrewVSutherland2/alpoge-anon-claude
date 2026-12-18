@@ -1,5 +1,5 @@
 module
-public import P.Framework.DyadicCycleBound.SortingByKeys.SubmoduleSystem
+public import P.Framework.DyadicCycleBound.SortingByKeys.SumProductDefinableOn
 
 @[expose] public section
 

@@ -1,4 +1,4 @@
-import P.SiegelThetaBounds.ThetaMapImages.StatementEqProofType
+import P.SiegelThetaBounds.ThetaMapImages.ExistsEqActOfSameImage
 import P.SiegelThetaBounds.ThetaNullValues.OddIsLeft
 import P.SiegelModularVarieties.ThetaValueFields.IsIntegralDistinct
 

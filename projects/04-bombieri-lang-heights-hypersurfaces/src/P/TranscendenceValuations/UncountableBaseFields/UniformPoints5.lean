@@ -5,7 +5,7 @@ namespace UniformPoints.ValueGroupValuationLeOneIffTheory.W
 open UniformPoints.W UniformBounds Set
 open UniformBoundedness.ReductionModP.J (evalInProof)
 
-theorem uniformPoints_63 (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) (symGt : UniformPoints.W.SubalgebraValuationCondition_3) (fixedFieldMemIcc : UniformPoints.W.NumberFieldSubmoduleCondition) (log : UniformPoints.W.EncArrCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) : UniformPoints.W.RangeSubmonoidEndCondition := by
+theorem uniformPoints_63 (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) (symGt : UniformPoints.W.SubalgebraValuationCondition_3) (fixedFieldMemIcc : UniformPoints.W.NumberFieldSubmoduleCondition) (log : UniformPoints.W.EncArrCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) : UniformPoints.W.RangeSubmonoidEndCondition := by
   intro k K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity ι _ ξ top s m g one rel comapIffValuation H
   refine submoduleIff_5.2 fun O hO => ?_
   have s0 : s ≠ 0 := aIdentity (rel 1 (by omega) ![1] fun i => by rw [Matrix.cons_val_fin_one]; exact Submodule.subset_span one)

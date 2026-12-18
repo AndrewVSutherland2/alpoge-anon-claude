@@ -7,7 +7,7 @@ import P.ClassFieldTheory.KummerIndexBounds.AlgebraMapGalCondition
 import P.ClassFieldTheory.ArtinReciprocity.FinrankLocalIndex
 import P.ClassFieldTheory.ArtinReciprocity.IsMaximalEqIdeal
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -103,4 +103,4 @@ theorem finrankEqOne [IsGalois K L] (hcyc : IsCyclic Gal(L/K))
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

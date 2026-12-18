@@ -3,12 +3,12 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.SemiconjByUnitsInvSymmLeft
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix BinaryPolynomialImpl Polynomial
+open Matrix MatrixLieAlgebras Polynomial
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 variable {D : Dt} {g : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ} {τ : Pt g} {i : matrixSymplecticGroup g ℚ}
   {c c₁ c₂ c₃ : numberFieldHeight y U ρ i}
 
-theorem submoduleInProof_218 (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (red : SiegelModularVarieties.SubmoduleIsHomogeneousCondition) (s1 : SiegelModularVarieties.matrixInProof_59) (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCondition) (s4Impl : SiegelModularVarieties.mvPolynomialInProof_18) (cardGt : SiegelModularVarieties.NumberFieldFinrankCondition_7) (base : SiegelModularVarieties.SubringBaseCondition)
+theorem submoduleInProof_218 (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (red : SiegelModularVarieties.SubmoduleIsHomogeneousCondition) (s1 : SiegelModularVarieties.matrixInProof_59) (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCondition) (s4Impl : SiegelModularVarieties.mvPolynomialInProof_18) (cardGt : SiegelModularVarieties.NumberFieldFinrankCondition_7) (base : SiegelModularVarieties.SubringBaseCondition)
     (a1 : SiegelModularVarieties.FromBlocksUCondition) (dbImpl : SiegelModularVarieties.MumfordTateBounds.StdIntermediateFieldCondition) (c2 : ThetaFunctions.MatrixIntermediateFieldCondition) (f1 : ThetaFunctions.hcoordEach) (elimMono : CoreConditionSubmoduleCondition) (r1 : SubfieldSubringCondition_2) (primrecGtUnpair : SubfieldCardCondition) (existsCastSubmatrix : SubfieldCardCondition_2) (gp : IsHomogeneousAevalCondition) (is : ContainsSpecialLinearCardCondition_2)
     (bp : MvPolynomialBallCondition) (S : EvenAevalIdentityValuationData) (cjImpl : idealInProof_17 S) : SubalgebraSubfieldCondition S := fun D g => by
   classical

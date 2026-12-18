@@ -23,7 +23,7 @@ theorem PosTopCardEventuallyCurryIffData.sumBound_96 [Nonempty ρ] {φ : GNonneg
     nlinarith [h.top, mul_nonneg (sub_nonneg.2 hc) (abs_nonneg K), le_abs_self K]
   linarith
 
-theorem logBound_254 (hs : s.IsAdmissible (LocalImpl I E)) :
+theorem logBound_254 (hs : s.IsAdmissible (IsStepFiltration I E)) :
     ∃ K : ℝ, ∀ (F : Flat) (j n : ℕ) (L : ℝ) τ (π : ρ → κ → ℕ),
     #I ≤ j → 1 ≤ L → 0 < n → moveCarrier s I E j n τ ≠ 0 → MatrixSuppRowEventuallyCurryIffData s.v τ π →
     logCard_8 (polynomialGNonneg F.toTensorValuation (inlInr_8 E j L)) s I j L n τ ≤
@@ -34,7 +34,7 @@ theorem logBound_254 (hs : s.IsAdmissible (LocalImpl I E)) :
   rw [logCard_8, polynomialGNonnegEqPolynomial, hπ.negMulLogIdentity, sub_le_iff_le_add, div_le_iff₀ (Nat.cast_pos.2 hn)]
   linarith [hK F j n L τ hj hL hn h]
 
-theorem primesLePadicValInt [Nonempty ρ] (F : Flat) (hs : s.IsAdmissible (LocalImpl I E))
+theorem primesLePadicValInt [Nonempty ρ] (F : Flat) (hs : s.IsAdmissible (IsStepFiltration I E))
     (Φ : ℕ × ℕ → GNonnegMonoGNonnegData (MoveCarrier E))
     (hΦ : ∀ p {X : MoveCarrier E → Type} [∀ v, Fintype (X v)] (T : (∀ v, X v) → ℚ), Integral T → T ≠ 0 →
       (Φ p).val T ≤ F.val (labelledTensor T (inlInr_8 E p.2 p.1)))
@@ -70,7 +70,7 @@ theorem primesLePadicValInt [Nonempty ρ] (F : Flat) (hs : s.IsAdmissible (Local
   simp only [hπ.sumIdentity_165, mul_sub, sum_sub_distrib, mul_assoc, ← mul_sum]
   linarith [cardBound_85 (Φ p) s p.1 ht.pos ht.ne β, ht.top, mul_one_div (Fintype.card ρ : ℝ) p.1]
 
-theorem flatIdentity_5 [Nonempty ρ] (C : LiouvilleFlatCertificate) (hs : s.IsAdmissible (LocalImpl I E)) (K₀ : ℝ) :
+theorem flatIdentity_5 [Nonempty ρ] (C : LiouvilleFlatCertificate) (hs : s.IsAdmissible (IsStepFiltration I E)) (K₀ : ℝ) :
     ∃ K : ℝ, ∀ (j : ℕ) (L : ℝ), #I ≤ j → 2 ≤ L →
       -K₀ ≤ cardSSup (polynomialGNonneg C.F.toTensorValuation (inlInr_8 E j L)) s I j L →
       ∃ n τ π, PosTopCardEventuallyCurryIffData (polynomialGNonneg C.F.toTensorValuation (inlInr_8 E j L)) s I j L n τ ∧ MatrixSuppRowEventuallyCurryIffData s.v τ π ∧

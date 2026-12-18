@@ -5,7 +5,7 @@ noncomputable section
 open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.LogCondition_10
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.LogCondition_10
 open LeInductionIterateTheory
 
 variable {R : Type} [CommRing R] {g : ℕ}
@@ -209,4 +209,4 @@ theorem powBoundInProof_841 (atTopInProof_3 : ArithmeticFixedDegreeCarrier_3) (s
   rw [powIdentity_424, hs₁, show ex s₀ = ex^[1] s₀ from rfl, powIdentity_424, hs₀, powIdentity_424]
   exact powBoundInProof_6 (by omega) g
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.LogCondition_10
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.LogCondition_10

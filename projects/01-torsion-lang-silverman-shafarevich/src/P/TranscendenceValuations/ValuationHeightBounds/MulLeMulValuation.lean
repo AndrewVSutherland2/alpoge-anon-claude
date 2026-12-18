@@ -1,11 +1,11 @@
 import P.TranscendenceValuations.ValuationIntegrality.OverValuation
-import P.TranscendenceValuations.TrdegIntermediateFields.ScalarColumnImage
+import P.TranscendenceValuations.TrdegIntermediateFields.ProdMulDetMem
 
 set_option autoImplicit false
 namespace UniformPoints.ValuationLeOneIffPowLePowLeftTheory
 open UniformBounds ValuationHeightToolkit UniformBoundedness.ReductionModP.J Set
 
-theorem pts_3 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) : UniformPoints.SubringCharZeroCondition_5 := by
+theorem pts_3 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) : UniformPoints.SubringCharZeroCondition_5 := by
   rintro k K _ _ _ _ fg σ _ _ z D f ι _ x O b J π m c e g w ⟨a, x1⟩ ⟨b0Impl, submoduleInProof_8, u, i, d, hu⟩ efImpl un valuationLtOne le
   obtain ⟨o, -, -, up, -⟩ := uniformBounds k K fg σ O u i d
   obtain ⟨finsuppStrictBound, polynomialInProof, -⟩ := uniformPoints_11 k K fg σ z D f O _ o.2 efImpl

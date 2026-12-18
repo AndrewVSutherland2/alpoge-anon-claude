@@ -42,10 +42,10 @@ theorem submonoidMembership_8 {x : ι → MatrixMvPolynomialCondition n ℝ} (h 
 
 def prodMemF (D : Datum n) (x : MatrixMvPolynomialCondition n ℝ) : MatrixMvPolynomialCondition n ℝ := subgroupEquiv_4 D ℝ *ᵥ x - mapDomainEqDegree D ℝ x • ofRealIdentity_3 ℝ D.w
 def atTopElim (D : Datum n) (χ : MatrixMvPolynomialCondition n ℚ) (y x : MatrixMvPolynomialCondition n ℝ) : ℝ := -(prodMemF D x ⬝ᵥ (isKillingDistinct D.L ℝ * matrixInProof_21 D.L y) *ᵥ prodMemF D x) + mapDomainEqDegree D ℝ x ^ 2 +
-  ofRealIdentity_3 ℝ χ ⬝ᵥ (ad D.L ℝ (colIdentityMemValuationSubring D ℝ *ᵥ x) * ad D.L ℝ y) *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ x + (BinaryPolynomialImpl D ℝ *ᵥ x) ⬝ᵥ BinaryPolynomialImpl D ℝ *ᵥ x
-def AddSubgroupEncardCondition (D : Datum n) (χ : MatrixMvPolynomialCondition n ℚ) : FlipCondition n ℝ := isKillingDistinct D.L ℝ + matrixInProof_9 D ℝ χ + (BinaryPolynomialImpl D ℝ)ᵀ * BinaryPolynomialImpl D ℝ
+  ofRealIdentity_3 ℝ χ ⬝ᵥ (ad D.L ℝ (colIdentityMemValuationSubring D ℝ *ᵥ x) * ad D.L ℝ y) *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ x + (weightTwoProjector D ℝ *ᵥ x) ⬝ᵥ weightTwoProjector D ℝ *ᵥ x
+def AddSubgroupEncardCondition (D : Datum n) (χ : MatrixMvPolynomialCondition n ℚ) : FlipCondition n ℝ := isKillingDistinct D.L ℝ + matrixInProof_9 D ℝ χ + (weightTwoProjector D ℝ)ᵀ * weightTwoProjector D ℝ
 theorem binaryPolynomialIdentity_5 (u z : MatrixMvPolynomialCondition n ℝ) : u ⬝ᵥ AddSubgroupEncardCondition D χ *ᵥ z = u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ z - ofRealIdentity_3 ℝ χ ⬝ᵥ ad D.L ℝ (colIdentityMemValuationSubring D ℝ *ᵥ u) *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ z +
-    (BinaryPolynomialImpl D ℝ *ᵥ u) ⬝ᵥ BinaryPolynomialImpl D ℝ *ᵥ z := by
+    (weightTwoProjector D ℝ *ᵥ u) ⬝ᵥ weightTwoProjector D ℝ *ᵥ z := by
   rw [AddSubgroupEncardCondition, add_mulVec, add_mulVec, dotProduct_add, dotProduct_add, matrixIdentity_442, ← mulVec_mulVec z, dotProduct_mulVec u _ᵀ, vecMul_transpose,
     sub_eq_add_neg]
 section
@@ -59,14 +59,14 @@ theorem valuePos_191 {x : MatrixMvPolynomialCondition n ℝ} (z : x ≠ 0) : 0 <
   have a' : prodMemF D x ⬝ᵥ (isKillingDistinct D.L ℝ * matrixInProof_21 D.L y) *ᵥ prodMemF D x ≤ 0 := (eq_or_ne (prodMemF D x) 0).elim (fun e => by simp [e]) fun e => (a e).le
   have b' : 0 ≤ ofRealIdentity_3 ℝ χ ⬝ᵥ (ad D.L ℝ (colIdentityMemValuationSubring D ℝ *ᵥ x) * ad D.L ℝ y) *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ x :=
     (eq_or_ne (colIdentityMemValuationSubring D ℝ *ᵥ x) 0).elim (fun e => by simp [e, -mulVec_mulVec]) fun e => (b e).le
-  have c' : 0 ≤ (BinaryPolynomialImpl D ℝ *ᵥ x) ⬝ᵥ BinaryPolynomialImpl D ℝ *ᵥ x := Finset.sum_nonneg fun _ _ => mul_self_nonneg _
+  have c' : 0 ≤ (weightTwoProjector D ℝ *ᵥ x) ⬝ᵥ weightTwoProjector D ℝ *ᵥ x := Finset.sum_nonneg fun _ _ => mul_self_nonneg _
   have d := sq_nonneg (mapDomainEqDegree D ℝ x)
   refine not_le.1 fun q => z ?_
   rw [atTopElim] at q
   have e0 : prodMemF D x = 0 := by_contra fun e => by linarith [a e]
   rw [prodMemF, pow_eq_zero_iff (n := 2) two_ne_zero |>.1 (show mapDomainEqDegree D ℝ x ^ 2 = 0 by linarith), zero_smul, sub_zero] at e0
   rw [← mulEqSubring (D := D) x, e0, show colIdentityMemValuationSubring D ℝ *ᵥ x = 0 from by_contra fun e => by linarith [b e],
-    dotProduct_self_eq_zero.1 (show (BinaryPolynomialImpl D ℝ *ᵥ x) ⬝ᵥ BinaryPolynomialImpl D ℝ *ᵥ x = 0 by linarith), add_zero, add_zero]
+    dotProduct_self_eq_zero.1 (show (weightTwoProjector D ℝ *ᵥ x) ⬝ᵥ weightTwoProjector D ℝ *ᵥ x = 0 by linarith), add_zero, add_zero]
 theorem addBound_691 : ∃ ε > 0, ∀ x i, |x i| ≤ 1 + ε * atTopElim D χ y x := by
   obtain ⟨ε, e, q⟩ := (isCompact_sphere (0 : MatrixMvPolynomialCondition n ℝ) 1).exists_forall_le' (f := atTopElim D χ y) (a := 0)
     (Continuous.continuousOn (by unfold atTopElim prodMemF mapDomainEqDegree; fun_prop)) fun x m => valuePos_191 h p (by rintro rfl; simp at m)
@@ -91,7 +91,7 @@ theorem isUnitDet_19 : IsUnit (AddSubgroupEncardCondition D χ).det := (isUnit_i
   have t : mapDomainEqDegree D ℝ z = 0 := by rw [tailIdentity, traceIdentityTraceMulCommEq z, k, mul_zero]
   have m := mulVecMulVecMulVecSmulMem h.1 (matrixEqOne_4 z)
   have f1 := f (ad D.L ℝ y *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ z)
-  have f2 := f (BinaryPolynomialImpl D ℝ *ᵥ z)
+  have f2 := f (weightTwoProjector D ℝ *ᵥ z)
   rw [k, (subgroupEquivEqBinaryPolynomial m).2.1, (subgroupEquivEqBinaryPolynomial m).2.2, mulVecDotProductEq] at f1
   rw [k, (mulEqE (prodEqMul z)).2.1, (mulEqE (prodEqMul z)).2.2, valueEqZero] at f2
   rw [atTopElim, prodMemF, t, zero_smul, sub_zero, ← mulVec_mulVec, ← mulVec_mulVec, traceIdentityTraceMulCommEq, mvPolynomialInProof, k]
@@ -100,7 +100,7 @@ theorem isUnitDet_19 : IsUnit (AddSubgroupEncardCondition D χ).det := (isUnit_i
 end
 theorem completionEqU (h : SubRelCondition D y) (hc : MvPolynomialIsHomogeneousCondition D.L c) (e : c * c' = 1) (w : c *ᵥ ofRealIdentity_3 ℝ D.w = ofRealIdentity_3 ℝ D.w) (f : ∀ s ∈ G D ℝ 2, c *ᵥ s = s) :
     (∀ x, atTopElim D χ (c *ᵥ y) (c *ᵥ x) = atTopElim D χ y x) ∧ cᵀ * AddSubgroupEncardCondition D χ * c = AddSubgroupEncardCondition D χ := by
-  have p : ∀ x, subgroupEquiv_4 D ℝ *ᵥ c *ᵥ x = c *ᵥ subgroupEquiv_4 D ℝ *ᵥ x ∧ colIdentityMemValuationSubring D ℝ *ᵥ c *ᵥ x = c *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ x ∧ BinaryPolynomialImpl D ℝ *ᵥ c *ᵥ x = BinaryPolynomialImpl D ℝ *ᵥ x := fun x => by
+  have p : ∀ x, subgroupEquiv_4 D ℝ *ᵥ c *ᵥ x = c *ᵥ subgroupEquiv_4 D ℝ *ᵥ x ∧ colIdentityMemValuationSubring D ℝ *ᵥ c *ᵥ x = c *ᵥ colIdentityMemValuationSubring D ℝ *ᵥ x ∧ weightTwoProjector D ℝ *ᵥ c *ᵥ x = weightTwoProjector D ℝ *ᵥ x := fun x => by
     have := toPIdentity (lieInProof_4 hc w (matrixEqZero_4 x)) (lieInProof_4 hc w (matrixEqOne_4 x)) (lieInProof_4 hc w (prodEqMul x))
     rwa [← mulVec_add, ← mulVec_add, mulEqSubring, f _ (prodEqMul x)] at this
   have k : ∀ u v, (c *ᵥ u) ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ c *ᵥ v = u ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v := fun u v => by
@@ -113,7 +113,7 @@ theorem completionEqU (h : SubRelCondition D y) (hc : MvPolynomialIsHomogeneousC
   · rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
     simp only [binaryPolynomialIdentity_5, p, k, ← hc.colIdentity, f _ (mulVecMulVecMulVecSmulMem_2 (matrixEqOne_4 u) (matrixEqOne_4 z))]
 theorem imLmEqReLm (h : SubRelCondition D y) (hvImpl : v ∈ G D ℝ 1) (hs : s ∈ G D ℂ 2) : (-imLm : ℂ →ₗ[ℝ] ℝ) ∘ (subgroupEquiv_4 D ℂ *ᵥ matrixMvPolynomial_3 D y v s) = y ∧
-    ((2 : ℝ) • reLm : ℂ →ₗ[ℝ] ℝ) ∘ (colIdentityMemValuationSubring D ℂ *ᵥ matrixMvPolynomial_3 D y v s) = v ∧ reLm ∘ (BinaryPolynomialImpl D ℂ *ᵥ matrixMvPolynomial_3 D y v s) = reLm ∘ s := by
+    ((2 : ℝ) • reLm : ℂ →ₗ[ℝ] ℝ) ∘ (colIdentityMemValuationSubring D ℂ *ᵥ matrixMvPolynomial_3 D y v s) = v ∧ reLm ∘ (weightTwoProjector D ℂ *ᵥ matrixMvPolynomial_3 D y v s) = reLm ∘ s := by
   obtain ⟨a, b, c⟩ := subgroupEquivEqComapIdentity h hvImpl hs
   rw [a, b, c, comapIdentityIdentity_24, comapIdentityIdentity_24]
   refine ⟨?_, ?_, ?_⟩ <;> funext i <;> simp [comapIdentity, ofRealIdentity_3]
@@ -147,7 +147,7 @@ theorem size (h₀ : μ₀ ∈ pts D) (q : μ ∈ hermitianDomain D μ₀) :
   let ρ := fun a : {a // ArithmeticActionCondition_2 D (matrixMvPolynomial_3 D y₀ v₀ s₀) a} => matrixInProof_12 a.1 *ᵥ matrixMvPolynomial_3 D y v s
   have k : ∀ a, ∃ c c' : FlipCondition n ℝ, (∀ i j, |c' i j| ≤ 1 + ε * atTopElim D χ ((-imLm : ℂ →ₗ[ℝ] ℝ) ∘ (subgroupEquiv_4 D ℂ *ᵥ ρ a)) (Pi.single j 1)) ∧
       c = (AddSubgroupEncardCondition D χ)⁻¹ * (c'ᵀ * AddSubgroupEncardCondition D χ) ∧ ∀ v' t, v' = ((2 : ℝ) • reLm : ℂ →ₗ[ℝ] ℝ) ∘ (colIdentityMemValuationSubring D ℂ *ᵥ ρ a) →
-        t = reLm ∘ s - reLm ∘ (BinaryPolynomialImpl D ℂ *ᵥ ρ a) → a.1 = erImpl D v' * erImpl D (-t) * c * erImpl D (-v) ∧
+        t = reLm ∘ s - reLm ∘ (weightTwoProjector D ℂ *ᵥ ρ a) → a.1 = erImpl D v' * erImpl D (-t) * c * erImpl D (-v) ∧
           a.1⁻¹ = erImpl D v * c' * erImpl D t * erImpl D (-v') := fun a => by
     obtain ⟨y', m', v', b', s', d', e⟩ := (normLeExp h hvImpl hs).1 (matrixMembership_13 a.2 q)
     obtain ⟨c0, c1, c2⟩ := imLmEqReLm (affineHeightIdeal.appIdentity_4 m') b' d'
@@ -177,7 +177,7 @@ theorem size (h₀ : μ₀ ∈ pts D) (q : μ ∈ hermitianDomain D μ₀) :
   choose c c' k1Impl k2Impl k3 using k
   have Y := submonoidMembership_7 (D := D) ρ (-imLm) (subgroupEquiv_4 D ℂ)
   have V := submonoidMembership_8 ρ (submonoidMembership_7 (D := D) ρ ((2 : ℝ) • reLm) (colIdentityMemValuationSubring D ℂ))
-  have T := submonoidMembership_8 (D := D) ρ (x := fun a => reLm ∘ s - reLm ∘ (BinaryPolynomialImpl D ℂ *ᵥ ρ a)) (by
+  have T := submonoidMembership_8 (D := D) ρ (x := fun a => reLm ∘ s - reLm ∘ (weightTwoProjector D ℂ *ᵥ ρ a)) (by
     simp only [subIdentity]; exact sub_mem (submonoidMembership_9 ρ _) (submonoidMembership_7 ρ _ _))
   have n1 : c' ∈ submonoidInProof_3 ρ := fun i j => fMembership_24 ρ (add_mem (one_mem _) (mul_mem (algebraMapMemSumFnMem ρ ε) (add_mem (add_mem (add_mem (neg_mem (sumMembershipMulMemMem ρ
     (mul_mem (submonoidMembership_9 ρ _) (add_mem (one_mem _) ((submonoidInProof_3 ρ).smul_mem (pow_mem Y 2) 2))) _ _)) (algebraMapMemSumFnMem ρ _))

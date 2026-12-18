@@ -3,7 +3,7 @@ import P.NumberFieldHouses.IdealNormBounds.FinrankBoundFinrankNonneg
 import P.NumberFieldHouses.IdealNormBounds.Split
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 open scoped nonZeroDivisors
 
@@ -122,12 +122,12 @@ theorem hnormFractionalIdeal (hB : NumberFieldFractionalIdealCondition) (hR : Nu
     push_cast at this
     linarith
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 
 end
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module MvPolynomial Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 
 variable {F : Type} [Field F] [NumberField F]
@@ -261,12 +261,12 @@ theorem hcoeffHnorm_2 (hB : NumberFieldInfinitePlaceCondition_10) (hC : NumberFi
         (mul_le_mul_of_nonneg_left hjR (by norm_num : (0 : ℝ) ≤ 2))
     nlinarith
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 
 end
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module MvPolynomial Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.PrimePowerModules.RadicalEqProdPrimeFactorsRadicalTheory (ex)
 
@@ -367,6 +367,6 @@ theorem hcoefHlead : ∀ (_ : NumberFieldLogCondition_3) (_ : NumberFieldNormFin
   · show varLocalHeight (x ^ K * ψ) ≤ K * varLocalHeight x + normFinrank Y + r ^ 4 * logInProof_25 F
     linarith
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 
 end

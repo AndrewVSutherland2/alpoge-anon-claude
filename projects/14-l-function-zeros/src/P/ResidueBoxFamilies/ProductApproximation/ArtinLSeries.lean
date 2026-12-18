@@ -17,7 +17,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition ArtinLSeries.RpowLeRpowOfExponentLeRpowOneTheory
 
@@ -58,7 +58,7 @@ theorem artinLSeries_60 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
   refine ⟨1000 * b + 2 * realInProof_101 + |hClog_4| + 2 * |C₁| + 20, max cBImpl (cS * ⌈b⌉₊), ?_⟩
   intro B
   obtain ⟨hClog_7, hB⟩ := hB B
-  obtain ⟨hSubringConditionLogBound, -, hS⟩ := ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.logBound_198 realInProof_138 cS ϑ (10 ^ 6 * (C + P + 2)) B hValuePos_4 hLeMaxRightIdentity_31 (by omega)
+  obtain ⟨hSubringConditionLogBound, -, hS⟩ := ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.logBound_198 realInProof_138 cS ϑ (10 ^ 6 * (C + P + 2)) B hValuePos_4 hLeMaxRightIdentity_31 (by omega)
   obtain ⟨hMaxExp, hN⟩ := RpowNonnegRpowAddTheory.xLePow_32 hValuePos_4 (max (max (10 ^ 4) (Real.exp 1)) (max C' (max C (4 * K))))
     (max (max (Real.exp 700) (10 ^ 5)) (10 * K))
   refine ⟨max hClog_7 (max hSubringConditionLogBound hMaxExp), ?_⟩
@@ -121,7 +121,7 @@ theorem artinLSeries_60 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
     hMulIdentity_546 hC' hXBound_7 hbnImpl
   have hG : (⌈C₂ * Real.log n⌉₊ : ℝ) + 1 ≤ C₂ * Real.log n + 2 := by
     linarith [Nat.ceil_lt_add_one (mul_nonneg hC₂ hL0Impl)]
-  have edgeInProof_6 : Nonempty (ArtinLSeriesCutOutInWeightCarrier_2 (1 / 20) n (Nat.clog 2 (n ^ P))) := cardCardPosIff h2h
+  have edgeInProof_6 : Nonempty (StepCountCarrier_2 (1 / 20) n (Nat.clog 2 (n ^ P))) := cardCardPosIff h2h
   refine ⟨n, Fin ⌈(x ^ b) ^ 1000⌉₊ × ArtinLSeriesCutOutInWeightCarrier (Fin ⌈((n : ℝ) ^ (-realInProof_101))⁻¹ ^ 2⌉₊ × Fin mulIdentity) (1 / 20) n
       (Nat.clog 2 (n ^ P)), inferInstance, inferInstance,
     ⟨(⟨0, hPowIdentity_576⟩, ((⟨0, hOneStrictBound_3⟩, ⟨0, hSqrtEqOneLeSqrt⟩), Classical.choice edgeInProof_6))⟩,
@@ -137,8 +137,8 @@ theorem artinLSeries_60 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
   · exact (RpowNonnegRpowAddTheory.exceptionalLeLogHeight hK1 hC' hLeTransIdentity_3 (by linarith)).2
   intro w sc h hs hscImpl
   subst hscImpl
-  have hsB : AddBoundThinThinData ce cBImpl B x sc h := ArtinLSeries.CutOutInWeightImpl.PostCarrier.leTransMaxBound hx1 (le_max_left _ _) hs
-  have hsS : AddBoundThinThinData ce (cS * ⌈b⌉₊) B x sc h := ArtinLSeries.CutOutInWeightImpl.PostCarrier.leTransMaxBound hx1 (le_max_right _ _) hs
+  have hsB : AddBoundThinThinData ce cBImpl B x sc h := ArtinLSeries.ProductFamilyEstimates.PostCarrier.leTransMaxBound hx1 (le_max_left _ _) hs
+  have hsS : AddBoundThinThinData ce (cS * ⌈b⌉₊) B x sc h := ArtinLSeries.ProductFamilyEstimates.PostCarrier.leTransMaxBound hx1 (le_max_right _ _) hs
   obtain ⟨hSt, hKs⟩ := hS (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hx) hsS hn1 hn2 hLtOfLeOfLtIdentity_7 hAbsNonnegIdentity_12 hab
     hAddIdentity_16 hSBound_7 hnm.1
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
@@ -150,7 +150,7 @@ theorem artinLSeries_60 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
       linarith [Real.exp_one_lt_d9, sc.tEqLeSelfPowLe]
     have := Real.log_le_log (Real.exp_pos 1) h1
     rwa [Real.log_exp] at this
-  have hArtinLSeriesIdentity_8 := ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.MetricSpaceCountablePolynomialDep.mono hx1 (show cW ≤ cS by omega) hLeMaxLeftIdentity_24 le_rfl hSt
+  have hArtinLSeriesIdentity_8 := ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.MetricSpaceCountablePolynomialDep.mono hx1 (show cW ≤ cS by omega) hLeMaxLeftIdentity_24 le_rfl hSt
   have ht0Impl : 0 ≤ sc.T ^ (1 / 1000 : ℝ) := Real.rpow_nonneg (by linarith) _
   obtain ⟨ci⟩ := hB w sc h (2 / 5 * sc.T ^ (1 / 1000 : ℝ)) hsB le_rfl (by omega) (by linarith) le_rfl
   have hcop := RpowNonnegRpowAddTheory.powLeSqrt_5 hSt.step.ge (show 3000000 ≤ cS by omega) hSt.step.pow_le
@@ -187,4 +187,4 @@ theorem artinLSeries_60 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
     rw [Real.sq_sqrt (mul_nonneg (mul_nonneg (mul_nonneg hC'.le (Nat.cast_nonneg _)) (Nat.cast_nonneg _)) hL0Impl)]
     exact le_of_eq (by ring)
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition
+end ArtinLSeries.ProductFamilyEstimates.PermCondition

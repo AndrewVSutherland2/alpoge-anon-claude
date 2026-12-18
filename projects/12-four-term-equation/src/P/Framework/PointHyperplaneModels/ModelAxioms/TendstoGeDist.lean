@@ -50,15 +50,15 @@ theorem valueEqZero_297 (h : Compatible X Y) {i j : ℕ} (hij : i ≠ j) : coneP
 
 section Two
 variable {L : Type*} [CompleteRankLattice L] {n n' m m' x y : L2Filtration L} (hn : L2Filtration.IsOpposite n n') (hm : L2Filtration.IsOpposite m m')
-  (scaledMinorValuationRatio : L2Filtration.PairingsCancelOnSteps m m' n) (casesZero : L2Filtration.PairingsCancelOnSteps n n' x) (ny : L2Filtration.PairingsCancelOnSteps n n' y) (valuationBound : L2Filtration.PairingsCancelOnSteps m m' x)
+  (aevalEqZero : L2Filtration.PairingsCancelOnSteps m m' n) (casesZero : L2Filtration.PairingsCancelOnSteps n n' x) (ny : L2Filtration.PairingsCancelOnSteps n n' y) (valuationBound : L2Filtration.PairingsCancelOnSteps m m' x)
   (my : L2Filtration.PairingsCancelOnSteps m m' y)
-include hn hm scaledMinorValuationRatio casesZero ny valuationBound my
+include hn hm aevalEqZero casesZero ny valuationBound my
 theorem valuationBoundEq : (n ⊞₂ m) ⊞₂ (x ⊞₂ y) = (n ⊞₂ x) ⊞₂ (m ⊞₂ y) := by
   rw [boxMidIdentityEq n x, boxMidIdentityEq m y, boxMidIdentityEq (n ⊞₂ m),
-    IdealIndRenameBindData.elimBoxEq_2 hn hm (hn.evalIffAeval casesZero) (hn.evalIffAeval ny) (hm.evalIffAeval valuationBound) (hm.evalIffAeval my) (hm.evalIffAeval scaledMinorValuationRatio)]
+    IdealIndRenameBindData.elimBoxEq_2 hn hm (hn.evalIffAeval casesZero) (hn.evalIffAeval ny) (hm.evalIffAeval valuationBound) (hm.evalIffAeval my) (hm.evalIffAeval aevalEqZero)]
 theorem valueEqZero_237 (h₁ : conePairing n x = 0) (h₂ : conePairing n y = 0) (h₃ : conePairing m x = 0) (h₄ : conePairing m y = 0) :
     conePairing (n ⊞₂ m) (x ⊞₂ y) = 0 := by
-  rw [matrixIdentity, hm.matrixBound scaledMinorValuationRatio (hm.stepInProof valuationBound my), matrixIdentity _ n, matrixIdentity _ m, hn.matrixIdentity_15 casesZero ny,
+  rw [matrixIdentity, hm.matrixBound aevalEqZero (hm.stepInProof valuationBound my), matrixIdentity _ n, matrixIdentity _ m, hn.matrixIdentity_15 casesZero ny,
     hm.matrixIdentity_15 valuationBound my, h₁, h₂, h₃, h₄]
   simp
 end Two

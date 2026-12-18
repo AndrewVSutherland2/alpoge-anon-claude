@@ -48,7 +48,7 @@ theorem xLeStep {X : M.Sub (Fin 2)} {U : M.Sub Unit} {v : OnePoint K} (h : X.map
   calc X = (X.map (symPowMatrix (toZeroMatrix v) 2)⁻¹).map (symPowMatrix (toZeroMatrix v) 2) := by
         rw [SubmoduleSystem.Sub.hIdentity, hs, SubmoduleSystem.Sub.matrixEqS]
     _ ≤ _ := SubmoduleSystem.Sub.monoIdentity _ (le_iInf fun j => ?_)
-  refine SubmoduleSystem.Sub.comapSubmoduleIff.1 ?_
+  refine SubmoduleSystem.Sub.comapIff.1 ?_
   fin_cases j
   · intro y hy
     obtain ⟨_, ⟨x, hx, rfl⟩, rfl⟩ := hy
@@ -98,7 +98,7 @@ def inlIdentity (s : OnePoint K) : Fin 2 → K := ![(homogeneousCoords s).2, (ho
 private theorem flatEqSub_3 (s : OnePoint K) : flat (aevalNeIdeal M s : (M.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent (Fin 2)).Sub Unit) =
     (⊤ : M.Sub Unit).columnImage fun q : Unit × Fin 2 => inlIdentity s q.2 := by
   refine (SubmoduleSystem.flat_map (M := M.toSubmoduleSystem) (monomialRow (homogeneousCoords s) 2) (subInProof_138 M)).trans ?_
-  rw [subInProof_138, flat.apply_symm_apply, SubmoduleSystem.Sub.scalarColumnImageIdentity_3]
+  rw [subInProof_138, flat.apply_symm_apply, SubmoduleSystem.Sub.columnImageIdentity_3]
   congr 1
   funext ⟨u, k⟩
   fin_cases k <;> simp [Matrix.mulVec, dotProduct, matrixInProof_307, monomialRow, inlIdentity, Fintype.sum_prod_type]
@@ -106,7 +106,7 @@ private theorem flatEqSub_3 (s : OnePoint K) : flat (aevalNeIdeal M s : (M.toSub
 theorem inlIdentityIff_2 {s : OnePoint K} {x : Unit → Fin 2 → M.W} :
     x ∈ (aevalNeIdeal M s).1 ↔ ∃ w : M.W, x = fun _ k => inlIdentity s k • w := by
   show (fun p : Unit × Fin 2 => x p.1 p.2) ∈ (flat (aevalNeIdeal M s : (M.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent (Fin 2)).Sub Unit)).1 ↔ _
-  rw [flatEqSub_3, SubmoduleSystem.Sub.scalarColumnImageIff]
+  rw [flatEqSub_3, SubmoduleSystem.Sub.columnImageIff]
   simp [funext_iff]
 
 theorem inlIdentityNeZero {s s' : OnePoint K} (h : s ≠ s') : inlIdentity s 0 * inlIdentity s' 1 - inlIdentity s 1 * inlIdentity s' 0 ≠ 0 := by

@@ -236,11 +236,11 @@ theorem logBound_333 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     have e4 : radius (matrixInProof_56 (Fin.last k)) ≤ lo * sc.T := by
       rw [hQl, valuationIdentity_3, Real.coe_toNNReal _ ht0Impl]; exact mul_le_mul_of_nonneg_left hn2 ht0Impl
     linarith [h1 (Fin.last k)]
-  have sumsImpl := SumUnivCastSuccCastSuccTheory.sumBound_97 hCastSucc_9 (fun u => radius (D₁.z u)) algebraMapInProof_146 hε0.le hT0Impl ht0Impl mulIdentity_19 traceInProof_6 hMapAlgebraMapIdentity hCastSuccEqBy hLastEqBy
-  have hAddBound_16 := (PrimeNeZeroLamSideData.sumBound_89 D₁ hp0).trans sumsImpl.2
+  have argumentInProof_160 := SumUnivCastSuccCastSuccTheory.sumBound_97 hCastSucc_9 (fun u => radius (D₁.z u)) algebraMapInProof_146 hε0.le hT0Impl ht0Impl mulIdentity_19 traceInProof_6 hMapAlgebraMapIdentity hCastSuccEqBy hLastEqBy
+  have hAddBound_16 := (PrimeNeZeroLamSideData.sumBound_89 D₁ hp0).trans argumentInProof_160.2
   have completionEqZero := HFLeSupTheory.addLePow_74 (k := k) (K := ((k + 1 : ℕ) : ℝ)) (M := Fintype.card σ) (c := c)
     (e₀ := e₀) (D := 4) hk1Impl (Nat.cast_nonneg _) (by push_cast; exact le_refl _) (valueNonneg _) hSurjOn hLastCases_6 hA1 hA2
-    hA3 frameInProof_4 hPowIdentity_34 hε0.le hSubMemPow hEquivMapDomain hT he₀ (by norm_num) (by norm_num) (valueNonneg _) hnx sumsImpl.1 hAddBound_16
+    hA3 frameInProof_4 hPowIdentity_34 hε0.le hSubMemPow hEquivMapDomain hT he₀ (by norm_num) (by norm_num) (valueNonneg _) hnx argumentInProof_160.1 hAddBound_16
   linarith
 
 theorem logBound_381 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
@@ -363,11 +363,11 @@ theorem logBound_381 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     have e4 : radius (matrixInProof_56 (Fin.last k)) ≤ hi * sc.T := by
       rw [hQl, valuationIdentity_3, Real.coe_toNNReal _ ht0Impl]; exact mul_le_mul_of_nonneg_left hn2 ht0Impl
     linarith [h1 (Fin.last k)]
-  have sumsImpl := SumUnivCastSuccCastSuccTheory.sumBound_97 hCastSucc_9 (fun u => radius (D₁.z u)) algebraMapInProof_146 hε0.le hT0Impl ht0Impl mulIdentity_19 traceInProof_6 hMapAlgebraMapIdentity hCastSuccEqBy hLastEqBy
-  have hAddBound_16 := (PrimeNeZeroLamSideData.sumBound_89 D₁ hp0).trans sumsImpl.2
+  have argumentInProof_160 := SumUnivCastSuccCastSuccTheory.sumBound_97 hCastSucc_9 (fun u => radius (D₁.z u)) algebraMapInProof_146 hε0.le hT0Impl ht0Impl mulIdentity_19 traceInProof_6 hMapAlgebraMapIdentity hCastSuccEqBy hLastEqBy
+  have hAddBound_16 := (PrimeNeZeroLamSideData.sumBound_89 D₁ hp0).trans argumentInProof_160.2
   have completionEqZero := HFLeSupTheory.addLePow_74 (k := k) (K := ((k + 1 : ℕ) : ℝ)) (M := Fintype.card σ) (c := c)
     (e₀ := e₀) (D := 4) hk1Impl (Nat.cast_nonneg _) (by push_cast; exact le_refl _) (valueNonneg _) hSurjOn hLastCases_6 hA1 hA2
-    hA3 frameInProof_4 hPowIdentity_34 hε0.le hSubMemPow hEquivMapDomain hT he₀ (by norm_num) (by norm_num) (valueNonneg _) hnx sumsImpl.1 hAddBound_16
+    hA3 frameInProof_4 hPowIdentity_34 hε0.le hSubMemPow hEquivMapDomain hT he₀ (by norm_num) (by norm_num) (valueNonneg _) hnx argumentInProof_160.1 hAddBound_16
   linarith
 
 end ArtinLSeries.BoxTileEstimates.BoxNeZeroTheory

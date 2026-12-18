@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.LabelSpaceGeometry.DivNatMid
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapSubmodule
+public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationComap
 
 @[expose] public section
 

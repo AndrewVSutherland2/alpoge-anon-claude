@@ -79,7 +79,7 @@ theorem vIdentity_2 {E₂ : Dt} {e₂} (p₂ : SubgroupZModCondition_2 (E := E�
     (and_congr (iff_of_true s fun v c w d => Submodule.mem_comap.2 (by rw [mulVecLin_apply, h.colIdentity]; exact s _ c _ d)) ?_)
   rw [h.filterInProof_4 a.l m1 prodEqMul, ← matrixCast_4]
   exact submoduleIffMatrix.symm
-theorem baseVarIdentity_2 (lv : F.CanonicalHeightsImpl) (m : p ∈ B.X r) {γ} (u : OptimalSubvarieties.baseVarInProof γ) {δ} (v : δ ∈ B.D.subMembership 3) :
+theorem baseVarIdentity_2 (lv : F.MemCongruenceSubgroupIff) (m : p ∈ B.X r) {γ} (u : OptimalSubvarieties.baseVarInProof γ) {δ} (v : δ ∈ B.D.subMembership 3) :
     ∃ γ', OptimalSubvarieties.baseVarInProof γ' ∧ ∃ δ' ∈ B₂.D.subMembership 3, ∀ w ∈ B.X r, jjImpl e p (valuationStrictBound γ δ w) = valuationStrictBound γ' δ' (jjImpl e p w) := by
   obtain ⟨γ', i, -, j⟩ := (a.l.lieCondition g r g r).2.1 1 γ (fun _ => one_mulVec _) u
   refine ⟨γ', i, _, (subMembershipIff_2 valuationLtOne_3 lv dvd_rfl _).2 ⟨1, one_mem _, δ, v, rfl⟩, fun w k => Prod.ext ?_ ?_⟩

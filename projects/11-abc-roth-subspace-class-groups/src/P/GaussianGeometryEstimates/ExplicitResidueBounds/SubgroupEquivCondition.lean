@@ -51,7 +51,7 @@ theorem hZDependsOn_2 : DependsOnSubgroupEquivCondition := by
 
 theorem hZRealBound : LocSubgroupEquivCondition := by
   intro σ _ Z Z' π hZImpl hZ' hπ
-  obtain ⟨g, hg⟩ := realBound_2 (ResidueGeometry.Loc.productSubmodules hZImpl) (ResidueGeometry.Loc.productSubmodules hZ')
+  obtain ⟨g, hg⟩ := realBound_2 (ResidueGeometry.Loc.pi hZImpl) (ResidueGeometry.Loc.pi hZ')
   exact ⟨g, unfoldLeOfEqOfLe g Z Z' π (hg.trans hπ)⟩
 
 theorem analyticAtLoc : SubgroupEquivLocCondition_4 := by

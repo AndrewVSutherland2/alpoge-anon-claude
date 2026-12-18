@@ -59,11 +59,11 @@ private theorem inlInrCastPos {K : Type} [Field K] {M : FiniteMassSubmoduleSyste
     (h : BinaryForms.IsIntegerStepWithin y R) : StepLogCondition y (N : ℝ)⁻¹ R := by
   refine ⟨fun a => ?_, (supportMonomialIff.2 h).2⟩
   have inlInr_2 : (0 : ℝ) < N := Nat.cast_pos.2 hN
-  have statement_eq_proof_type : ⌈(⌈a * N⌉ : ℝ) / N⌉ = ⌈a⌉ := eq_of_forall_ge_iff fun k => by
+  have argumentInProof_159 : ⌈(⌈a * N⌉ : ℝ) / N⌉ = ⌈a⌉ := eq_of_forall_ge_iff fun k => by
     rw [Int.ceil_le, Int.ceil_le, div_le_iff₀ inlInr_2, ← Int.cast_natCast, ← Int.cast_mul,
         Int.cast_le, Int.ceil_le,
       Int.cast_mul, Int.cast_natCast, mul_le_mul_iff_left₀ inlInr_2]
-  rw [h.1 a, h.1 (_ * _), div_inv_eq_mul, inv_mul_eq_div, statement_eq_proof_type]
+  rw [h.1 a, h.1 (_ * _), div_inv_eq_mul, inv_mul_eq_div, argumentInProof_159]
 
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) (ν : A.CharZeroInjectiveCondition) {B : ℕ} (c : Nat.Primes → Fin B)
     {a : ℝ} {y : A.M.F}

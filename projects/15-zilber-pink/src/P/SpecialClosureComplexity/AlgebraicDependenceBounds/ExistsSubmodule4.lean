@@ -6,7 +6,7 @@ set_option linter.all false
 noncomputable section
 namespace PureShimura.AlgebraicCoordinates.H.ValuationMapSumLtTheory
 open Matrix W
-theorem existsSubmodule_26 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (jac : CharZeroMvPolynomialCondition_3) {n : ℕ} (mulMemOfReal : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : MatrixAckCondition => h n) c) :
+theorem existsSubmodule_26 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (jac : CharZeroMvPolynomialCondition_3) {n : ℕ} (mulMemOfReal : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : MatrixAckCondition => h n) c) :
     ∃ c ≤ PureShimuraBounds.A 2 submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : LamDetCondition => h n) c := by
   obtain ⟨c, s₀, H⟩ := mulMemOfReal
   replace H := fun D => H D

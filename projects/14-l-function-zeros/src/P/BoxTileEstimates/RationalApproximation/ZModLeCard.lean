@@ -31,7 +31,7 @@ theorem zModLeCard_4 {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ} [∀
     sc.ω.EvalGtNcardCondition (1 / 8) fun P =>
       ∀ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (fun ω α => E α ω) →
         (∀ α, eventProbability (fun ω => E α ω ≠ submoduleInProof_2 _ (lieLeNorm (X α)) ω) ≤ sc.τ) →
-        dist (w.A.reduceFiltration P (w.spanUniv_2 J X)) (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E α)) ≤
+        dist (w.A.reduceFiltration P (w.spanUniv_2 J X)) (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E α)) ≤
           22 * Fintype.card σ * sc.e := by
   classical
   set N := Fintype.card σ with denInProof_14
@@ -49,7 +49,7 @@ theorem zModLeCard_4 {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ} [∀
     have hSpanUnivIdentity_2 : w.spanUniv_2 J X = 0 := by
       unfold PairMemDomUpperData.spanUniv_2 boxSum
       simp [Finset.univ_eq_empty]
-    have hC0Impl : (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E α)) = 0 := by
+    have hC0Impl : (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E α)) = 0 := by
       unfold boxSum
       simp [Finset.univ_eq_empty]
     have inlInr : (N : ℝ) = 0 := by simp [denInProof_14, Fintype.card_eq_zero]
@@ -76,20 +76,20 @@ theorem zModLeCard_4 {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ} [∀
   simp only [one_smul] at hcomm
   have hCardEqStep : sc.ω.EvalGtNcardCondition (∑ _α ∈ Finset.univ, sc.e) fun P => ∀ α ∈ Finset.univ,
       ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm (X α)) →
-        dist (w.A.reduceFiltration P ((J α).Y (X α))) (w.coneImpl P sc.n (a α) E) ≤ sc.e :=
+        dist (w.A.reduceFiltration P ((J α).Y (X α))) (w.localDigitFiltration P sc.n (a α) E) ≤ sc.e :=
     TotalDegreeRegularCondition.inductionOnEmptyMem sc.ω Finset.univ (fun _ => sc.e)
       (fun α P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm (X α)) →
-        dist (w.A.reduceFiltration P ((J α).Y (X α))) (w.coneImpl P sc.n (a α) E) ≤ sc.e)
+        dist (w.A.reduceFiltration P ((J α).Y (X α))) (w.localDigitFiltration P sc.n (a α) E) ≤ sc.e)
       fun α _ => (J α).names (X α) (hHyx_2 α)
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← denInProof_14] at hCardEqStep
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω hCardEqStep hcomm) (by linarith) ?_
   rintro P - ⟨hSumMemRange, hPc⟩ E squarefreeInProof_10 hOneLeMul_5
-  set C := boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (E α) with hvalidInProof
+  set C := boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (E α) with hvalidInProof
   set subringInProof_71 := boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y (X α)) with subringCard_8
   have subfieldInvFun : dist C subringInProof_71 ≤ N * sc.e := by
     have h1 := ArtinLSeries.LeDivSelfDistTriangleRightTheory.distBound_60 Finset.univ
-      (fun α => w.coneImpl P sc.n (a α) (E α)) (fun α => w.A.reduceFiltration P ((J α).Y (X α)))
-    have h2 : ∑ α ∈ Finset.univ, dist (w.coneImpl P sc.n (a α) (E α)) (w.A.reduceFiltration P ((J α).Y (X α))) ≤
+      (fun α => w.localDigitFiltration P sc.n (a α) (E α)) (fun α => w.A.reduceFiltration P ((J α).Y (X α)))
+    have h2 : ∑ α ∈ Finset.univ, dist (w.localDigitFiltration P sc.n (a α) (E α)) (w.A.reduceFiltration P ((J α).Y (X α))) ≤
         ∑ _α ∈ Finset.univ, sc.e := Finset.sum_le_sum fun α hα => by
       rw [dist_comm]
       exact hSumMemRange α hα (E α) ⟨volumeIco squarefreeInProof_10 α, hOneLeMul_5 α⟩

@@ -52,7 +52,7 @@ theorem logBound_199 {ce c c₀ : ℕ} {B x h η logBound_714 realInProof_101 M 
     rintro rfl
     norm_num at realInProof_113
     linarith
-  have hS0 := ArtinLSeries.CutOutInWeightImpl.PostCarrier.leTransMaxBound hx1 hCBound_8 hS
+  have hS0 := ArtinLSeries.ProductFamilyEstimates.PostCarrier.leTransMaxBound hx1 hCBound_8 hS
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
   have hxTImpl : x ≤ sc.T := (le_self_pow₀ hx1 hc0).trans hS.tEqLeSelfPowLe
@@ -130,15 +130,15 @@ theorem logBound_199 {ce c c₀ : ℕ} {B x h η logBound_714 realInProof_101 M 
   unfold SubringOrderExponentTestData
   exact ⟨hOneLeMul_2, expInProof_150, hPowBound_72, logInProof_149.trans hS0.mulBoundInProof_2, logInProof_149.trans hS0.hPowBound, hS0.realInProof_7, hS0.thin, hS0.powBoundInProof_17⟩
 
-theorem logBound_13 {A realInProof_101 PosLinMonLinData ℓ colIdentityMemValuationSubring BinaryPolynomialImpl IsNoetherianRingIsAlgebraicCondition valuationSubringInProof_4 powerSeries AbsNormPosOfNonZeroDivisorsExistsTheory : ℝ} {k₁ u : ℕ} (hA : A = |PosLinMonLinData| + 2 * realInProof_101 + 4) (hValueNonneg_48 : 0 < realInProof_101)
+theorem logBound_13 {A realInProof_101 PosLinMonLinData ℓ colIdentityMemValuationSubring argumentInProof_136 IsNoetherianRingIsAlgebraicCondition valuationSubringInProof_4 powerSeries AbsNormPosOfNonZeroDivisorsExistsTheory : ℝ} {k₁ u : ℕ} (hA : A = |PosLinMonLinData| + 2 * realInProof_101 + 4) (hValueNonneg_48 : 0 < realInProof_101)
     (hValueNonneg_25 : 0 ≤ ℓ) (rpowAddOne : (A + 5) * Real.log 2 ≤ ℓ) (hk1Impl : A ≤ k₁) (hk2Impl : (k₁ : ℝ) ≤ A + 1)
     (hu1 : ℓ ≤ u * Real.log 2) (hu2 : (u : ℝ) * Real.log 2 ≤ ℓ + Real.log 2)
-    (hP1 : colIdentityMemValuationSubring ≤ Real.exp ((1 + realInProof_101) * ℓ)) (hP2 : BinaryPolynomialImpl ≤ Real.exp ((2 + 2 * realInProof_101) * ℓ))
+    (hP1 : colIdentityMemValuationSubring ≤ Real.exp ((1 + realInProof_101) * ℓ)) (hP2 : argumentInProof_136 ≤ Real.exp ((2 + 2 * realInProof_101) * ℓ))
     (hQ1Impl : IsNoetherianRingIsAlgebraicCondition ≤ Real.exp (ℓ / 8)) (hQ2Impl : valuationSubringInProof_4 ≤ Real.exp (ℓ / 8)) (hT0Impl : powerSeries ≤ Real.exp (ℓ / 8))
-    (hExpBound_10 : AbsNormPosOfNonZeroDivisorsExistsTheory ≤ Real.exp (ℓ / 8)) (hBinaryPolynomialNonneg : 0 ≤ BinaryPolynomialImpl) (hAevalNeZero_4 : 0 ≤ IsNoetherianRingIsAlgebraicCondition) (hValuationSubringNonneg_3 : 0 ≤ valuationSubringInProof_4) (hPowerSeriesNonneg : 0 ≤ powerSeries) :
+    (hExpBound_10 : AbsNormPosOfNonZeroDivisorsExistsTheory ≤ Real.exp (ℓ / 8)) (hBinaryPolynomialNonneg : 0 ≤ argumentInProof_136) (hAevalNeZero_4 : 0 ≤ IsNoetherianRingIsAlgebraicCondition) (hValuationSubringNonneg_3 : 0 ≤ valuationSubringInProof_4) (hPowerSeriesNonneg : 0 ≤ powerSeries) :
     ((k₁ : ℝ) + 3) * (u * Real.log 2) ≤ (A + 7) * ℓ ∧
       ((2 ^ (k₁ * u + u + 2 * u) : ℕ) : ℝ) = Real.exp (((k₁ : ℝ) + 3) * (u * Real.log 2)) ∧
-      BinaryPolynomialImpl * valuationSubringInProof_4 * powerSeries ≤ ((2 ^ (k₁ * u + u + 2 * u) : ℕ) : ℝ) ∧
+      argumentInProof_136 * valuationSubringInProof_4 * powerSeries ≤ ((2 ^ (k₁ * u + u + 2 * u) : ℕ) : ℝ) ∧
       colIdentityMemValuationSubring * powerSeries ≤ ((2 ^ (k₁ * u) : ℕ) : ℝ) ∧
       ((2 ^ (k₁ * u) : ℕ) : ℝ) * AbsNormPosOfNonZeroDivisorsExistsTheory ≤ ((2 ^ (k₁ * u + u) : ℕ) : ℝ) ∧
       ((2 ^ (k₁ * u + u) : ℕ) : ℝ) * AbsNormPosOfNonZeroDivisorsExistsTheory ≤ ((2 ^ (k₁ * u + u + u) : ℕ) : ℝ) ∧
@@ -164,7 +164,7 @@ theorem logBound_13 {A realInProof_101 PosLinMonLinData ℓ colIdentityMemValuat
   · rw [hLogBound]
     have h1 : (2 + 2 * realInProof_101) * ℓ + ℓ / 8 + ℓ / 8 ≤ (A + 3) * ℓ := by rw [hA]; nlinarith [abs_nonneg PosLinMonLinData]
     have h2 : (A + 3) * ℓ ≤ ((k₁ : ℝ) + 3) * (u * Real.log 2) := mul_le_mul (by linarith) hu1 hValueNonneg_25 (by linarith)
-    calc BinaryPolynomialImpl * valuationSubringInProof_4 * powerSeries ≤ Real.exp ((2 + 2 * realInProof_101) * ℓ) * Real.exp (ℓ / 8) * Real.exp (ℓ / 8) :=
+    calc argumentInProof_136 * valuationSubringInProof_4 * powerSeries ≤ Real.exp ((2 + 2 * realInProof_101) * ℓ) * Real.exp (ℓ / 8) * Real.exp (ℓ / 8) :=
           mul_le_mul (mul_le_mul hP2 hQ2Impl hValuationSubringNonneg_3 (Real.exp_pos _).le) hT0Impl hPowerSeriesNonneg (by positivity)
       _ = Real.exp ((2 + 2 * realInProof_101) * ℓ + ℓ / 8 + ℓ / 8) := by simp only [Real.exp_add]
       _ ≤ _ := Real.exp_le_exp.2 (by linarith)

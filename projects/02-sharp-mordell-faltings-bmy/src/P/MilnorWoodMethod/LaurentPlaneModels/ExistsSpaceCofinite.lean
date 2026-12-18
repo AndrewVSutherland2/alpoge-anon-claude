@@ -7,7 +7,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem existsSpaceCofinite : LiftPairCondition_2 := by
   intro hL hF B γ k d φ f u hB hk hφ hf he hN

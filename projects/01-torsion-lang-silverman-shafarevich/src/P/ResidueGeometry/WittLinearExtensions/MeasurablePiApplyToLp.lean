@@ -48,7 +48,7 @@ theorem torInProof_5 {p D : ℕ} (hp : p ≠ 0) {N₁ N₂ : MatrixZModCondition
       (fun b a => by simp only; rw [sub_add_eq_sub_sub, back])
       (fun a b => by simp only; rw [add_sub_right_comm, hper])
     rw [add_zero] at sh
-    rw [comapSubmoduleCellEq H₂ hf]
+    rw [mapCellEq H₂ hf]
     convert sh using 2
     funext q
     simp

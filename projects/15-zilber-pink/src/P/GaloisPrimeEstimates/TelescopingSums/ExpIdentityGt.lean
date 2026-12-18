@@ -13,7 +13,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
@@ -105,7 +105,7 @@ theorem expIdentityGt_3 (cardCondition_63 : CardCondition_12 L) :
     show (if i < D.iA a.1 then (D.finiteTypeEqSpec a.1).cardBound_2 i else 0) ≤ s.n
     split_ifs
     · rw [hsn]
-      unfold TowerConstantsImpl.cardBound_2
+      unfold AntitoneWindowProfile.cardBound_2
       exact (Nat.sub_le _ _).trans (((D.finiteTypeEqSpec a.1).anti (Nat.zero_le i)).trans (D.hLe_23 a.1))
     · exact Nat.zero_le _
   have rEqZero : ∀ (a : κ × Fin D.N) i, D.iA a.1 ≤ i → ((D.finiteTypeEqSpec a.1).cardBoundLeRfl (D.iA a.1)).f i = 0 := by
@@ -212,4 +212,4 @@ theorem expIdentityGt_3 (cardCondition_63 : CardCondition_12 L) :
     simp only [Nat.card_eq_fintype_card, mul_assoc]
 
 end TilesIsGaloisTheory
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

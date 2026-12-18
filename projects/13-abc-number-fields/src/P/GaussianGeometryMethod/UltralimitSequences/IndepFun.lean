@@ -59,7 +59,7 @@ theorem locExpGt {τ : Type} [Fintype τ] {X T : submoduleProjectiveVarieties} {
   exact measureFIdentityFIdentity (Z₁ := fun i ω => T i ω / Q i) (Z₀ := fun i ω => X i ω % Q i) (V := V)
     (fun i => (locInProof_64 i).comp (· / (Q i : ℤ))) (fun i => (naturalInProof_3 i).comp (· % (Q i : ℤ))) l (hX.2.1 ()) Q hQ
     (FilterRealCondition.mono' ((hT.measureGt.add hn).add (FilterRealCondition.add hj hn)) (Eventually.of_forall fun _ => valueNonneg_27 _ _)
-      (hQ.mono fun i hQ => prodLeMeasure (locInProof_64 i) (naturalInProof_3 i) (ResidueGeometry.Loc.productSubmodules fun β => l β i) (x i) hQ.1 (hi i)))
+      (hQ.mono fun i hQ => prodLeMeasure (locInProof_64 i) (naturalInProof_3 i) (ResidueGeometry.Loc.pi fun β => l β i) (x i) hQ.1 (hi i)))
 
 theorem updateInProof_9 {A : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 A z) (α : σ) {X : submoduleProjectiveVarieties} (hX : R.MeasureUniformOnCondition X (z α))
     (hi : R.ProdRealCondition X fun β : {β // β ≠ α} => A β) : R.LocMeasureCondition_2 (Function.update A α X) z := by

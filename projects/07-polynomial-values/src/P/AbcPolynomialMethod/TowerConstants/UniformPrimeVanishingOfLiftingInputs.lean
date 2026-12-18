@@ -26,9 +26,9 @@ theorem abcStatementAbcInequality
   ⟨abcStatementNaturalInequalityAt above (sizeHeight size depthSuccLeSucc) nat, fun a b c ha hb hab e hc hl => by
     simpa using towerIdealMembership above (sizeHeight size depthSuccLeSucc) h a b c ha hb hab e hc (by simpa using hl)⟩
 
-theorem abcStatementExplicitRelativeAbc (towerImpl : LamIdentityAbcStatementCondition_2) : AbcStatement.ExplicitRelativeAbc := fun d t F _ _ hF x h0 h1 =>
+theorem abcStatementExplicitRelativeAbc (argumentInProof_163 : LamIdentityAbcStatementCondition_2) : AbcStatement.ExplicitRelativeAbc := fun d t F _ _ hF x h0 h1 =>
   (abcStatementRelativeInequalityAt (ChartVanishingPolynomial.detRemMap WittCoordinateVanishing.elim) (uniformPrimeVanishing_of_lifting_inputs @subfieldIff @lifts) d t F hF x h0
-    h1).trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (towerImpl d t))
+    h1).trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (argumentInProof_163 d t))
       (zero_le_one.trans (modularFormCard.oneBound_5 F))))
 
 end Arithmetic.AbcPolynomialMethod

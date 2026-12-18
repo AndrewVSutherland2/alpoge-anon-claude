@@ -31,7 +31,7 @@ private theorem matrixEqUniv_2 {κ : Type} [Fintype κ] {M : SubmoduleSystem.{0}
   Finset.inf_congr rfl fun k _ =>
     (congrArg (fun t : Matrix Unit Unit ℚ => (K k).comap t) matrixEqOne_131).trans (SubmoduleSystem.Sub.comapIffValuation_4 _)
 
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {C R : Type} [Preorder C] [Preorder R] {r r' : PreorderMatrixColTagData C R} {ι κ infinitePlaceInProof : Type}
   [Fintype ι] [Fintype κ] [Fintype infinitePlaceInProof]
 
@@ -123,7 +123,7 @@ theorem relIdentity_44 (k₀ k₁ k : R) (u : C) (a : ι → C) (i : ι) (hi : u
       (sup_le inf_le_right inf_le_right) le_sup_left
   rw [key ρ', key ρ, PreorderSubMonotoneTagData.SubInfinitePlaceBasicTagCases.idealIdentity_5 hN (lowInProof_8 ρ ρ' _ _ k)
     ((lowInProof_8 ρ ρ' _ a k₀).sup (lowInProof_8 ρ ρ' _ a k₁)), ENNReal.coe_one, one_mul]
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 
 def tagInProof_5 (C : Type) (c : ℝ) : Tag C →o Tag C :=
   ⟨Tag.up c, fun _ _ h => ⟨h.1, add_le_add_left h.2 c⟩⟩

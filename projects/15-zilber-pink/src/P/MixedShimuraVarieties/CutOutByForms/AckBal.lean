@@ -10,16 +10,16 @@ noncomputable section
 namespace MixedShimuraBounds.MapsIsHomogeneousXPowTheory
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower
 open PureShimuraBounds (submoduleCompletion IsAlgebraicSubringCondition mvPowerSeries_3)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le rBound)
+open SiegelOptimalBounds (IsLarge E Le rBound)
 open SiegelOptimalBounds.U (A)
-theorem ackBound {F : ℕ → ℕ} (g : submoduleCompletion F) (hF : ∀ R, PureShimuraBounds.ContainsSpecialLinearImpl R → F R ≤ ack 11 R) {s g₀ g' r R M b δ : ℕ} (hR : R = E 8 (F (F (s + 65536))))
+theorem ackBound {F : ℕ → ℕ} (g : submoduleCompletion F) (hF : ∀ R, PureShimuraBounds.IsLarge R → F R ≤ ack 11 R) {s g₀ g' r R M b δ : ℕ} (hR : R = E 8 (F (F (s + 65536))))
     (l : g₀ + r ≤ R) (l' : g' ≤ R) (hM : M = (E 9 (g₀ + g' + 65536) + F R).factorial)
     (hb : b ≤ ((r + 0) * (r + 0) + 1) * M ^ (g₀ + g' + (g₀ + g'))) : ack 6 (F (ack 6 (ack 8 (F (ack 6 (δ + F (R + M)) + R + M) + M +
       (r + 0)) + (b + 65536)) + R + M) + F (R + M)) ≤ ack 14 (δ + s + 1) := by
   refine le_trans ?_ ((ack_le_ack (show 12 ≤ 13 by norm_num) ((lt_ack_right 10 _).le.trans ((PureShimuraBounds.B.fin (δ + s)).trans
     ((ack_succ_right_le_ack_succ_left 12 _).trans (ack_le_ack (show 13 ≤ 13 + 1 by norm_num) le_rfl))))).trans_eq (ack_succ_succ 13 _).symm)
   obtain ⟨x, hx⟩ : ∃ x, δ + s + 65536 = x := ⟨_, rfl⟩
-  obtain ⟨powBoundCastInjective, d, t⟩ : ContainsSpecialLinearImpl x ∧ δ ≤ x ∧ s + 65536 ≤ x := ⟨(Nat.le_add_left _ _).trans_eq hx, by omega, by omega⟩
+  obtain ⟨powBoundCastInjective, d, t⟩ : IsLarge x ∧ δ ≤ x ∧ s + 65536 ≤ x := ⟨(Nat.le_add_left _ _).trans_eq hx, by omega, by omega⟩
   rw [hx]
   have f : ∀ {k a}, A 6 x k a → A 6 x (k + 1) (F a) := fun h => (g.mono h).trans ((hF _ (A.factorialBound powBoundCastInjective)).trans (SiegelOptimalBounds.U.ackBound_19 11 le_rfl))
   have a0 : A 6 x 18 R := hR.trans_le (PureShimuraBounds.B.aE powBoundCastInjective (f (f (A.subInProof_2 (k := 0) t))) 8)

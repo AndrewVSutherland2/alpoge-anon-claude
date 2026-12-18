@@ -1,6 +1,6 @@
 import P.MixedShimuraVarieties.MixedLieSubalgebras.InfDistCondition
 import P.MixedShimuraVarieties.MixedLieSubalgebras.MatrixIdentity
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ContinuousContinuous
 
 set_option autoImplicit false

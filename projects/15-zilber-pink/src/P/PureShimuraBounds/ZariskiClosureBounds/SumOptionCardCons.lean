@@ -11,7 +11,7 @@ open PureShimura.SpecialClosureComplexity.MaxStepsIsLeTheory (aevalIff_12 interm
 variable {R d : ℕ}
 
 open MvPolynomial Matrix in
-theorem rel (mvPolynomialInProof_15 : K.ContainsSpecialLinearCardCondition_4) {σ : Type} [Fintype σ] (b : ContainsSpecialLinearImpl R) (n : Fintype.card σ ≤ R) (x w : σ → ℚ) (h : ∑ i, w i * x i ≠ 0) :
+theorem rel (mvPolynomialInProof_15 : K.ContainsSpecialLinearCardCondition_4) {σ : Type} [Fintype σ] (b : IsLarge R) (n : Fintype.card σ ≤ R) (x w : σ → ℚ) (h : ∑ i, w i * x i ≠ 0) :
     ∃ y : σ → ℤ, (∀ i, |y i| ≤ A 1 R) ∧ 0 < ∑ i, w i * y i ∧ (∀ l : σ → ℤ, (∀ i, |l i| ≤ R) → ∑ i, l i * x i = 0 → ∑ i, l i * y i = 0) ∧
       (∀ i j k, x i + x j = x k → y i + y j = y k) ∧ ∀ i j, x i = x j → y i = y j := by
   classical
@@ -41,7 +41,7 @@ theorem rel (mvPolynomialInProof_15 : K.ContainsSpecialLinearCardCondition_4) {�
     simp only [Pi.neg_apply, ← hAddEqCastAdd i j k q, neg_add]
   · exact ⟨y, y2, c, maxInProof, hAddEqCastAdd, hMulEqCastMul⟩
 
-theorem sumIdentity_407 (mvPolynomialInProof_15 : K.ContainsSpecialLinearCardCondition_4) (b : ContainsSpecialLinearImpl R) (n : d ≤ R) (T : Set (Fin d × Fin d × Fin d)) : ∃ (m s : ℕ) (e : Fin d → Fin d → ℕ),
+theorem sumIdentity_407 (mvPolynomialInProof_15 : K.ContainsSpecialLinearCardCondition_4) (b : IsLarge R) (n : d ≤ R) (T : Set (Fin d × Fin d × Fin d)) : ∃ (m s : ℕ) (e : Fin d → Fin d → ℕ),
     s ≤ A 4 R ∧ (∀ a j, e a j ≤ A 4 R) ∧ 0 < m ∧
     (∀ a b c, (a, b, c) ∈ T → ∀ j, e c j + s = e a j + e b j) ∧ (∀ π, intermediateFieldAlgebraicClosure T π → ∀ a j, e (π a) (π j) = e a j) ∧
     ∀ v : Fin d → ℂ, (∀ a b c, (a, b, c) ∈ T → v a + v b = v c) → ∀ a, ∑ j, e a j * v j = ∑ j, s * v j + m * v a := by
@@ -157,7 +157,7 @@ theorem subgroupEquivEval : polynomialInProof_4 2 (mulIdentity (d := d)) := by
     exact (norm_add_le_of_le (s B r h) (t B r h)).trans ((mul_two _).symm.trans_le (mul_le_mul_of_nonneg_left (o B) (by positivity)))
   · rw [map_mul, norm_mul]
     exact (mul_le_mul (s B r h) (t B r h) (norm_nonneg _) (by positivity)).trans ((pow_add ..).ge.trans (m B (by omega)))
-theorem mvPolynomialLePow_2 (b : ContainsSpecialLinearImpl R) (n : d ≤ R) {e : Fin d → Fin d → ℕ} {s : ℕ} (he : ∀ a j, e a j ≤ A 4 R) (hs : s ≤ A 4 R) :
+theorem mvPolynomialLePow_2 (b : IsLarge R) (n : d ≤ R) {e : Fin d → Fin d → ℕ} {s : ℕ} (he : ∀ a j, e a j ≤ A 4 R) (hs : s ≤ A 4 R) :
     KInProof (KInProof mulIdentity) (12 ^ A 6 R) (hcoordEachInl (C ∘ C ∘ MvPolynomial.X) (C X) X e) ∧ KInProof mulIdentity (12 ^ A 6 R) (rangeCast (C ∘ (MvPolynomial.X : Fin d → _)) X s) ∧
       (rangeCastGermFilter (C ∘ MvPolynomial.X) (X : (MvPolynomial (Fin d) ℤ)[X]) e s).natDegree ≤ 12 ^ A 6 R := by
   have l : A 4 R + 3 * d + 9 ≤ A 6 R := ad b (ad b le_rfl (evalGtIdentity b (coeffEqSupport b (by norm_num)) (powIdentity_2 n))) (coeffEqSupport b (by norm_num))

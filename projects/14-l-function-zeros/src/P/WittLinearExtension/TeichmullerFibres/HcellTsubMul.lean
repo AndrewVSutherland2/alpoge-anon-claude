@@ -3,11 +3,11 @@ public import P.WittLinearExtension.TeichmullerFibres.PowBoundFinsuppSingle
 public import P.WittLinearExtension.TeichmullerFibres.SubmoduleZModFixOnePointData
 public import P.WittLinearExtension.TeichmullerFibres.SubgroupSubGt2
 public import P.ResidueGeometry.FiltrationSystems.WittVector
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 public import P.ResidueGeometry.FiltrationSystems.SubmoduleZMod
 public import P.ResidueGeometry.FiltrationSystems.SubmoduleSubfield
 public import P.ResidueGeometry.FiltrationSystems.WittVectorLow
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.MvPolynomialEqAeval
 public import P.CellFunctionalCalculus.CellStabilisers.TorCell
 public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe

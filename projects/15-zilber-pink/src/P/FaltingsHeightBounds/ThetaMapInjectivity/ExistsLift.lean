@@ -4,7 +4,7 @@ import P.FaltingsHeightBounds.ThetaMapInjectivity.HpropInlIdentity
 set_option autoImplicit false
 
 noncomputable section
-namespace SiegelModularVarieties.SchemeSettingImpl
+namespace SiegelModularVarieties.ThetaCharacteristicMaps
 open Arithmetic.AbelianHeights Matrix Complex MvPolynomial
 
 theorem monicEqZero (g N : ℕ) (hN : 0 < N) : ∃ k : ℕ, ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
@@ -151,4 +151,4 @@ theorem cardHprop : MatrixSiegelCondition_103 := by
   refine HomBindEvenIffTwoDvdTheory.hpropInlIdentity g τ' _ _ hτ' ⟨κ₁ / κ₂, div_ne_zero hκ₁ hκ₂, ?_⟩
   rw [e₁, e₂, smul_smul, div_mul_cancel₀ _ hκ₂]
 
-end SiegelModularVarieties.SchemeSettingImpl
+end SiegelModularVarieties.ThetaCharacteristicMaps

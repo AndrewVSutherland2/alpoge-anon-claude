@@ -13,7 +13,7 @@ theorem evalIff_9 {κ : Type} {a b : κ → ℂ} {i : κ} (n : a i ≠ 0) (h : �
 theorem lam : YUConditionCondition_3 := fun colIdentity pr li n => by
   obtain ⟨c₁, li⟩ := li n
   obtain ⟨c, nu⟩ := ackBound n c₁
-  refine ⟨c, fun D r M w z Δ totalDegreeIffEval constantZeroMvPolynomial E r' u β Q S B constantZeroImpl hβ hQ starIdentity_2 valuationEqOne_8 sp hS => ?_⟩
+  refine ⟨c, fun D r M w z Δ totalDegreeIffEval constantZeroMvPolynomial E r' u β Q S B argumentInProof_141 hβ hQ starIdentity_2 valuationEqOne_8 sp hS => ?_⟩
   obtain ⟨cd, ch⟩ := ex colIdentity hβ
   obtain ⟨-, M0, M3Impl, finsuppStrictBound, wr'⟩ := E.pos
   have en : existsFderivContDiff D ≤ n := ((Fintype.card_fin _).symm.trans_le (hβ.1.fintype_card_le_finrank.trans_eq (Module.finrank_fin_fun ℂ))).trans totalDegreeIffEval
@@ -28,7 +28,7 @@ theorem lam : YUConditionCondition_3 := fun colIdentity pr li n => by
   have eZ : existsFderivContDiff D + 1 ≤ zzImpl n Δ := (Nat.le_mul_of_pos_right _ (by positivity)).trans hZImpl
   have derivationInProof_3 : Δ + 1 ≤ zzImpl n Δ := ((Nat.le_self_pow (by omega) _).trans ((Nat.le_mul_of_pos_right _ (by positivity)).trans
     ((mul_one _).ge.trans (Nat.le_mul_of_pos_left _ (by omega))))).trans hZImpl
-  obtain ⟨V, SubringMatrixCondition_6, hExpEqLeTrans, hV⟩ := nu Δ B constantZeroImpl
+  obtain ⟨V, SubringMatrixCondition_6, hExpEqLeTrans, hV⟩ := nu Δ B argumentInProof_141
   obtain ⟨V₀, hLeRfl_8, hLeRfl_5, locInl⟩ := nu Δ 0 le_rfl
   generalize zzImpl n Δ = Z at hZImpl eZ derivationInProof_3 SubringMatrixCondition_6 hLeRfl_8
   have hasStrictFDerivAtInProof : w ≤ Z := by omega
@@ -49,13 +49,13 @@ theorem lam : YUConditionCondition_3 := fun colIdentity pr li n => by
     rZ eZ fun J => (submoduleInProof_37 J).1.1
   have detBound := Nat.mul_le_mul hasStrictFDerivAtInProof (Nat.mul_le_mul hasStrictFDerivAtInProof d1)
   have primeInProof : ∀ i, D.subringInProof_4 M _ (u · i) := fun i => (sp _).2 ⟨Pi.single i 1, fun y _ => (single_one_dotProduct i _).symm⟩
-  have zilberPinkConjectureEqToL := E.dim M _ _ _ M0 primeInProof valuationEqOne_8
-  have valueEqZero_27 := constantZeroImpl.trans hExpEqLeTrans
+  have argumentInProof_167 := E.dim M _ _ _ M0 primeInProof valuationEqOne_8
+  have valueEqZero_27 := argumentInProof_141.trans hExpEqLeTrans
   have comapIffValuation : ∀ {a : ℕ}, a ≤ Z → (a : ℝ) ≤ V := fun h => (Nat.cast_le.2 h).trans SubringMatrixCondition_6
   have Vleft : 1 ≤ V := Nat.cast_one.symm.trans_le (comapIffValuation (by omega))
   have rangeIff_2 : ((w * (existsFderivContDiff D + 1) + 1 : ℕ) : ℝ) ≤ V * V + 1 := (Nat.cast_le.2 mZ).trans (by push_cast; gcongr)
   have kV : ((w * (w * (existsFderivContDiff D + 1) + 1) : ℕ) : ℝ) ≤ V * (V * V + 1) := (Nat.cast_le.2 hSetoidIdentity).trans (by push_cast; gcongr)
-  have hValuationBoundIdentity : (r' : ℝ) ≤ V * V ^ n ^ 2 * (V * (V * V + 1) + 1) ^ n := (Nat.cast_le.2 zilberPinkConjectureEqToL).trans (by
+  have hValuationBoundIdentity : (r' : ℝ) ≤ V * V ^ n ^ 2 * (V * (V * V + 1) + 1) ^ n := (Nat.cast_le.2 argumentInProof_167).trans (by
     rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_pow, Nat.cast_pow, Nat.cast_succ]
     exact mul_le_mul (mul_le_mul (comapIffValuation (by omega)) ((pow_le_pow_left₀ (by positivity) (comapIffValuation (by omega)) _).trans (pow_le_pow_right₀ Vleft
       (Nat.pow_le_pow_left totalDegreeIffEval 2))) (by positivity) valueEqZero_27) ((pow_le_pow_left₀ (by positivity) (add_le_add kV le_rfl) _).trans
@@ -88,7 +88,7 @@ theorem lam : YUConditionCondition_3 := fun colIdentity pr li n => by
   obtain ⟨l₁, n₁, h₁⟩ := L (Fin r) (fun y i => z y i ^ (w * (existsFderivContDiff D + 1) + 1)) (fun y i => z y i ^ (w * (existsFderivContDiff D + 1) + 1)) (w * (existsFderivContDiff D + 1) + 1)
     (by rw [Fintype.card_fin]; exact (comapIffValuation rZ).trans (le_self_pow₀ Vleft n.succ_ne_zero)) (by omega) (fun i => ⟨⟨subringInProof_8 i, fun y m => by
       rw [← mul_pow]
-      exact W.ConsInjectiveIffLinearIndependentTheory.mono (W.ConsInjectiveIffLinearIndependentTheory.pow (ht y m i) _) ((mul_le_mul rangeIff_2 hExpEqLeTrans constantZeroImpl (by positivity)).trans (le_add_of_nonneg_left p1))⟩, subringInProof_8 i⟩)
+      exact W.ConsInjectiveIffLinearIndependentTheory.mono (W.ConsInjectiveIffLinearIndependentTheory.pow (ht y m i) _) ((mul_le_mul rangeIff_2 hExpEqLeTrans argumentInProof_141 (by positivity)).trans (le_add_of_nonneg_left p1))⟩, subringInProof_8 i⟩)
     (fun y hy => (instMaxInProof_2 y hy).imp fun i o => ⟨pow_ne_zero _ o, fun l => mul_comm _ _⟩) ⟨x, hx, (instMaxInProof_2 x hx).imp fun i o => pow_ne_zero _ o⟩
   obtain ⟨l₂, n₂, h₂⟩ := L (Fin (existsFderivContDiff D + 1) → Fin r) (fun y J => pderivDivisibility D β (fun x => z x ∘ J) y ^ w) (fun y J => G J y ^ w) (w * d) (by
       rw [Fintype.card_fun, Fintype.card_fin, Fintype.card_fin, Nat.cast_pow]

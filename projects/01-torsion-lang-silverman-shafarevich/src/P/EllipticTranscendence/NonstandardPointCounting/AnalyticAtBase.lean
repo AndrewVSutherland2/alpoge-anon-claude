@@ -9,7 +9,7 @@ noncomputable section
 
 open Filter Topology
 
-def zilberPinkHeightsIdentity {ArithmeticSubmoduleMatrixCarrier : Type} {ℓ : ℕ} (κ : ArithmeticSubmoduleMatrixCarrier → Fin ℓ → ℚ) (β : ArithmeticSubmoduleMatrixCarrier →₀ ℕ) : Fin ℓ → ℚ :=
+def monoWeight {ArithmeticSubmoduleMatrixCarrier : Type} {ℓ : ℕ} (κ : ArithmeticSubmoduleMatrixCarrier → Fin ℓ → ℚ) (β : ArithmeticSubmoduleMatrixCarrier →₀ ℕ) : Fin ℓ → ℚ :=
   β.sum fun j n => (n : ℚ) • κ j
 
 def mono {ι : Type} (v : ι → ℂ) (α : ι →₀ ℕ) : ℂ := α.prod fun i n => v i ^ n
@@ -28,12 +28,12 @@ def IsStrictTotalOrderCondition_2 : Prop :=
     (∀ a b c, lt a b → lt (a + c) (b + c)) → (∀ b, b ≠ 0 → lt 0 b) →
     ∀ κ : ArithmeticSubmoduleMatrixCarrier → Fin ℓ → ℚ,
     ∃ (r : ℕ) (β β' : Fin r → (ArithmeticSubmoduleMatrixCarrier →₀ ℕ)),
-      (∀ i, lt (β' i) (β i) ∧ zilberPinkHeightsIdentity κ (β i) = zilberPinkHeightsIdentity κ (β' i)) ∧
+      (∀ i, lt (β' i) (β i) ∧ monoWeight κ (β i) = monoWeight κ (β' i)) ∧
       ∀ Φ : (Λ → ℂ) × (I → ℂ) × (ArithmeticSubmoduleMatrixCarrier → ℂ) → ℂ, AnalyticAt ℂ Φ 0 →
         ∃ (A : Finset ((I →₀ ℕ) × (ArithmeticSubmoduleMatrixCarrier →₀ ℕ)))
           (a : (I →₀ ℕ) × (ArithmeticSubmoduleMatrixCarrier →₀ ℕ) → (Λ → ℂ) × (Fin r → ℂ) → ℂ)
           (U : (I →₀ ℕ) × (ArithmeticSubmoduleMatrixCarrier →₀ ℕ) → (Λ → ℂ) × (Fin r → ℂ) × (I → ℂ) × (ArithmeticSubmoduleMatrixCarrier → ℂ) → ℂ),
-          Set.InjOn (zilberPinkHeightsIdentity κ) (Prod.snd '' (A : Set ((I →₀ ℕ) × (ArithmeticSubmoduleMatrixCarrier →₀ ℕ)))) ∧
+          Set.InjOn (monoWeight κ) (Prod.snd '' (A : Set ((I →₀ ℕ) × (ArithmeticSubmoduleMatrixCarrier →₀ ℕ)))) ∧
           (∀ q ∈ A, AnalyticAt ℂ (a q) 0 ∧ AnalyticAt ℂ (U q) 0 ∧ U q 0 = 1) ∧
           ∀ᶠ w in 𝓝 (0 : (Λ → ℂ) × (Fin r → ℂ) × (I → ℂ) × (ArithmeticSubmoduleMatrixCarrier → ℂ)),
             (∀ i, mono w.2.2.2 (β i) = w.2.1 i * mono w.2.2.2 (β' i)) →
@@ -62,27 +62,27 @@ def AnalyticAtCondition_10 : Prop := AnalyticAtAnalyticOrderAtCondition ∧ IsSt
 
 def TendstoFilterCondition_5 : Prop :=
   ∀ (α : Type) (T : ℕ → ℝ), Tendsto T filterInProof_5 atTop → ∀ (S : ArgCarrier α) (ι : Type) [Fintype ι]
-    (F : ι → ArgCarrier α), ContainsSpecialLinearImpl T S → (∀ᶠ m in filterInProof_5, ∀ x ∈ S m, ∃ i, x ∈ F i m) →
-    ∃ (i : ι) (S' : ArgCarrier α), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ ArgCondition_2 S' (F i)
+    (F : ι → ArgCarrier α), PolynomiallyLarge T S → (∀ᶠ m in filterInProof_5, ∀ x ∈ S m, ∃ i, x ∈ F i m) →
+    ∃ (i : ι) (S' : ArgCarrier α), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ ArgCondition_2 S' (F i)
 
 def TendstoFilterCondition_11 : Prop :=
   ∀ (α : Type) (T : ℕ → ℝ), Tendsto T filterInProof_5 atTop → ∀ (S : ArgCarrier α) (η : ℝ), 0 < η →
     (∀ᶠ m in filterInProof_5, T m ^ η ≤ ((S m).card : ℝ)) →
     ∀ evalEqFderiv : ℕ → Finset (Finset α),
       (∀ᶠ m in filterInProof_5, ((evalEqFderiv m).card : ℝ) ≤ T m ^ (η / 2) ∧ ∀ x ∈ S m, ∃ B ∈ evalEqFderiv m, x ∈ B) →
-      ∃ S' : ArgCarrier α, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ ∀ᶠ m in filterInProof_5, ∃ B ∈ evalEqFderiv m, S' m ⊆ B
+      ∃ S' : ArgCarrier α, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ ∀ᶠ m in filterInProof_5, ∃ B ∈ evalEqFderiv m, S' m ⊆ B
 
 theorem existsSequenceOfBlowupsContains (h : TendstoFilterCondition_5) (N ℓ : ℕ) (T : ℕ → ℝ) (hT : Tendsto T filterInProof_5 atTop) (S : SequenceOfBlowups_2 N ℓ)
-    (ι : Type) [Fintype ι] (F : ι → SequenceOfBlowups_2 N ℓ) (hS : ContainsSpecialLinearImpl T S)
+    (ι : Type) [Fintype ι] (F : ι → SequenceOfBlowups_2 N ℓ) (hS : PolynomiallyLarge T S)
     (hF : ∀ᶠ m in filterInProof_5, ∀ x ∈ S m, ∃ i, x ∈ F i m) :
-    ∃ (i : ι) (S' : SequenceOfBlowups_2 N ℓ), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ ArgCondition_2 S' (F i) :=
+    ∃ (i : ι) (S' : SequenceOfBlowups_2 N ℓ), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ ArgCondition_2 S' (F i) :=
   h (X N ℓ) T hT S ι F hS hF
 
 theorem containsSpecialLinearMembership (h : TendstoFilterCondition_11) (N ℓ : ℕ) (T : ℕ → ℝ) (hT : Tendsto T filterInProof_5 atTop) (S : SequenceOfBlowups_2 N ℓ)
     (η : ℝ) (hη : 0 < η) (hS : ∀ᶠ m in filterInProof_5, T m ^ η ≤ ((S m).card : ℝ))
     (evalEqFderiv : ℕ → Finset (Finset (X N ℓ)))
     (hc : ∀ᶠ m in filterInProof_5, ((evalEqFderiv m).card : ℝ) ≤ T m ^ (η / 2) ∧ ∀ x ∈ S m, ∃ B ∈ evalEqFderiv m, x ∈ B) :
-    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ ∀ᶠ m in filterInProof_5, ∃ B ∈ evalEqFderiv m, S' m ⊆ B :=
+    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ ∀ᶠ m in filterInProof_5, ∃ B ∈ evalEqFderiv m, S' m ⊆ B :=
   h (X N ℓ) T hT S η hη hS evalEqFderiv hc
 
 def TendstoFilterCondition_10 : Prop :=
@@ -171,9 +171,9 @@ def SequenceOfBlowupsCondition_2 : Prop :=
 def TendstoFilterCondition_19 : Prop :=
   AnalyticAtCondition_10 → ∀ (N ℓ s : ℕ) (T : ℕ → ℝ), Tendsto T filterInProof_5 atTop → ∀ (S : SequenceOfBlowups_2 N ℓ) (π : IdealIndRenameBindData ℓ)
     (A : (Fin N → ℂ) ≃ₗ[ℂ] (Fin N → ℂ)) (P : Fin s → π.W N → ℂ) (f : ℕ → X N ℓ → ℂ),
-    ContainsSpecialLinearImpl T S → Base T S → AnalyticAtSubringCondition T S s π A P → ArgCondition_3 T S f →
+    PolynomiallyLarge T S → Base T S → AnalyticAtSubringCondition T S s π A P → ArgCondition_3 T S f →
     subringInProof_3 S (fun m x => f m x = 0 ∧ ∃ᶠ y in 𝓝[ZsImpl π P m] x, f m y ≠ 0) →
-    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ (FilterSubmoduleCondition T S' ∨ TowerConstantsImpl T S' (s + 1))
+    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ (FilterSubmoduleCondition T S' ∨ TriangularAnalyticEquations T S' (s + 1))
 
 def NumberFieldLamCondition : Prop :=
   ∀ (T : ℕ → ℝ), Tendsto T filterInProof_5 atTop → ∀ (p : ℕ) (v : ℕ → Fin p → ℝ),
@@ -209,9 +209,9 @@ def AnalyticAtCondition_12 : Prop :=
 def SubgroupFiniteIndexCondition : Prop :=
   AnalyticAtCondition_10 → ∀ (N ℓ s : ℕ) (T : ℕ → ℝ), Tendsto T filterInProof_5 atTop → ∀ (S : SequenceOfBlowups_2 N ℓ) (π : IdealIndRenameBindData ℓ)
     (A : (Fin N → ℂ) ≃ₗ[ℂ] (Fin N → ℂ)) (P : Fin s → π.W N → ℂ) (Φ : π.W N → ℂ),
-    ContainsSpecialLinearImpl T S → Base T S → AnalyticAtSubringCondition T S s π A P → AnalyticAt ℂ Φ 0 → MvPolynomialInlCarrier A s Φ →
+    PolynomiallyLarge T S → Base T S → AnalyticAtSubringCondition T S s π A P → AnalyticAt ℂ Φ 0 → MvPolynomialInlCarrier A s Φ →
     subringInProof_3 S (fun m x => Φ (π.arg m x) = 0 ∧ ∃ᶠ y in 𝓝 x, Φ (π.arg m y) ≠ 0) →
-    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ (FilterSubmoduleCondition T S' ∨ TowerConstantsImpl T S' (s + 1))
+    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ (FilterSubmoduleCondition T S' ∨ TriangularAnalyticEquations T S' (s + 1))
 
 def AnalyticAtCondition_15 : Prop := NumberFieldLamCondition → AnalyticAtCondition_11 → AnalyticAtCondition_12 → SubgroupFiniteIndexCondition → AnalyticAtCondition_10 → TendstoFilterCondition_19
 
@@ -270,21 +270,21 @@ def TendstoFilterCondition : Prop :=
 def TendstoFilterCondition_8 : Prop :=
   AnalyticAtCondition_10 → ∀ (N ℓ : ℕ) (T : ℕ → ℝ), Tendsto T filterInProof_5 atTop → ∀ (S : SequenceOfBlowups_2 N ℓ) (π : IdealIndRenameBindData ℓ)
     (A : (Fin N → ℂ) ≃ₗ[ℂ] (Fin N → ℂ)) (P : Fin N → π.W N → ℂ),
-    ℓ = 0 → ContainsSpecialLinearImpl T S → Base T S → AnalyticAtSubringCondition T S N π A P → False
+    ℓ = 0 → PolynomiallyLarge T S → Base T S → AnalyticAtSubringCondition T S N π A P → False
 
 def TendstoFilterCondition_9 : Prop :=
   AnalyticAtCondition_10 → ∀ (N ℓ : ℕ) (T : ℕ → ℝ), Tendsto T filterInProof_5 atTop → ∀ (S : SequenceOfBlowups_2 N ℓ) (π : IdealIndRenameBindData ℓ)
     (A : (Fin N → ℂ) ≃ₗ[ℂ] (Fin N → ℂ)) (P : Fin N → π.W N → ℂ),
-    ContainsSpecialLinearImpl T S → Base T S → AnalyticAtSubringCondition T S N π A P →
-    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧
+    PolynomiallyLarge T S → Base T S → AnalyticAtSubringCondition T S N π A P →
+    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧
       ∀ C : ℝ, ∀ᶠ m in filterInProof_5, ∃ t0 : Fin N → ℂ, ∀ x ∈ S' m, ‖x.1 - t0‖ ≤ T m ^ (-C)
 
 def TendstoFilterCondition_2 : Prop :=
-  ∀ (N ℓ a embInProof_3 k : ℕ) (T : ℕ → ℝ), Tendsto T filterInProof_5 atTop → ∀ S : SequenceOfBlowups_2 N ℓ, ContainsSpecialLinearImpl T S → Base T S →
+  ∀ (N ℓ a embInProof_3 k : ℕ) (T : ℕ → ℝ), Tendsto T filterInProof_5 atTop → ∀ S : SequenceOfBlowups_2 N ℓ, PolynomiallyLarge T S → Base T S →
     ∀ f : Fin a → ℕ → X N ℓ → ℂ, (∀ i, ArgCondition_3 T S (f i)) → (∀ i, subringInProof_3 S (fun m x => f i m x = 0)) →
     ∀ h : ℕ → X N ℓ →ₗ[ℂ] (Fin embInProof_3 → ℂ), embInProof_3 ≤ ℓ →
     ∀ J : Fin k → Fin N, Function.Injective J → subringInProof_3 S (AnalyticAtCondition_4 T J) →
-    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧
+    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧
       (FilterSubmoduleCondition T S' ∨
        (1 ≤ k ∧ ∃ D : ℕ, ∀ᶠ m in filterInProof_5, ∃ G : MvPolynomial (Fin k) ℂ, G ≠ 0 ∧ G.totalDegree ≤ D ∧
           ∀ x ∈ S' m, MvPolynomial.eval (fun i => x.1 (J i)) G = 0) ∨

@@ -102,9 +102,9 @@ theorem aevalIdentity_145 : ∃ s ∈ T, ∀ i, ∃ p : K[X], R.π i = aeval (ad
         exact e (congrArg some (R.inj i j fun s m => sub_eq_zero.1 (by_contra fun z => c ⟨s, m, z⟩))))
   have j : Set.InjOn (β · s) (Finset.univ : Finset (Option (Fin R.m))) := fun x _ y _ e => by_contra fun n => h ⟨(x, y), n⟩ (sub_eq_zero.2 e)
   refine ⟨s, m, fun i => ⟨Lagrange.interpolate Finset.univ (β · s) fun o => if o = some i then 1 else 0, aEqB_51 R (fun y p => ?_) fun k => ?_⟩⟩
-  · rw [arithmeticActionImpl (μ := β none s) (((R.mulEqDiagonal_2 s m).1 y p).trans (zero_smul K y).symm), Lagrange.eval_interpolate_at_node _ j (Finset.mem_univ _),
+  · rw [aeval_mulVec_of_mulVec_eq_smul (μ := β none s) (((R.mulEqDiagonal_2 s m).1 y p).trans (zero_smul K y).symm), Lagrange.eval_interpolate_at_node _ j (Finset.mem_univ _),
       (R.continuousLinearMapProj i).2.2.2 y p, if_neg (by simp), zero_smul]
-  · rw [arithmeticActionImpl (μ := β (some k) s) ((R.mulEqDiagonal_2 s m).2 k).1, Lagrange.eval_interpolate_at_node _ j (Finset.mem_univ _)]
+  · rw [aeval_mulVec_of_mulVec_eq_smul (μ := β (some k) s) ((R.mulEqDiagonal_2 s m).2 k).1, Lagrange.eval_interpolate_at_node _ j (Finset.mem_univ _)]
     by_cases e : k = i
     · rw [e, if_pos rfl, one_smul, (R.continuousLinearMapProj i).2.1]
     · rw [if_neg (by simpa using e), zero_smul, (R.continuousLinearMapProj k).2.2.1 i (Ne.symm e)]

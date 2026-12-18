@@ -10,7 +10,7 @@ import P.ClassFieldTheory.ArtinReciprocity.IdealRelNorm
 import P.ClassFieldTheory.ArtinReciprocity.IsComplex
 import P.ClassFieldTheory.ArtinReciprocity.NormEqOne
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -217,4 +217,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

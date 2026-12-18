@@ -21,11 +21,11 @@ theorem mvPolynomialTop_25 (w : MvPolynomialTopCondition_8) (z : MatrixSubringCo
   obtain ⟨c, w⟩ := mvPolynomialTop_6 w n
   obtain ⟨c1, z1Impl⟩ := matrixSubring_6 z n 4
   obtain ⟨c2, z2Impl⟩ := matrixSubring_6 z n (4 + c1)
-  refine ⟨c * c2, fun D X l s d B α x constantZeroImpl h k => ?_⟩
+  refine ⟨c * c2, fun D X l s d B α x argumentInProof_141 h k => ?_⟩
   obtain ⟨c0, w⟩ := w D X l s d
   obtain ⟨P, S⟩ := w B x k
   have x0 : (0 : ℝ) ≤ X := X.cast_nonneg
-  have b1Impl : (1 : ℝ) ≤ B := Nat.one_le_cast.2 constantZeroImpl
+  have b1Impl : (1 : ℝ) ≤ B := Nat.one_le_cast.2 argumentInProof_141
   have tb : (B : ℝ) ≤ ((X + B + 2) ^ c) ^ 1 := by
     linarith [pow_one ((X + B + 2 : ℝ) ^ c), le_self_pow₀ (show (1 : ℝ) ≤ X + B + 2 by linarith) c0.ne']
   rw [pow_mul]

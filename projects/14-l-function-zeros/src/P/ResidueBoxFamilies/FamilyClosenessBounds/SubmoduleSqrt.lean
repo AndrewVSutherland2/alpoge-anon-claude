@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.ProductApproximation.CardCardPosIff
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.OrderReduction.BoxValCastOfLt
 public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoi
@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.RestrictRestrictContinuousOnInvTheory_2
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.RestrictRestrictContinuousOnInvTheory_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.FilterExpCondition
 
@@ -155,21 +155,21 @@ theorem submoduleSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
       linarith
     show radius ((s.ζ α).Y X) ≤ _
     exact (le_abs_self _).trans (Real.abs_le_sqrt h3)
-  have hpi := CondSuccCondition.productSubmodules hcell
+  have hpi := CondSuccCondition.pi hcell
   unfold submoduleInProof_46
   split_ifs with hX
   · have hy := s.isOpenMemTarget _ hX.choose_spec
     have hp := hpi _ hX.choose_spec
-    have hz : (FamImpl.productSubmodules fun _ : ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1) => (FamilyOperations.aevalIff : FamImpl w (ZMod qs))).Y
+    have hz : (FamImpl.pi fun _ : ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1) => (FamilyOperations.aevalIff : FamImpl w (ZMod qs))).Y
         hX.choose = 0 := spanEqZero_9 _
     have hsum : ∑ _ : ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1), Real.sqrt (n + 1) ^ 2 =
         Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1)) * ((n : ℝ) + 1) := by
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.sq_sqrt (by positivity)]
     rw [hz, hsum] at hp
     calc radius (s.y.Y hX.choose) = dist (s.y.Y hX.choose) 0 := rfl
-      _ ≤ dist (s.y.Y hX.choose) ((FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y hX.choose) +
-          dist ((FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y hX.choose) 0 := dist_triangle _ _ _
+      _ ≤ dist (s.y.Y hX.choose) ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y hX.choose) +
+          dist ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y hX.choose) 0 := dist_triangle _ _ _
       _ ≤ _ := add_le_add hy hp
   · positivity
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.RestrictRestrictContinuousOnInvTheory_2
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.RestrictRestrictContinuousOnInvTheory_2

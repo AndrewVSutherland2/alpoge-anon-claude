@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven.Field
 
-open Classical MvPolynomial Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven.ExplicitInequalitiesImpl IntermediateField NumberField Height Module
+open Classical MvPolynomial Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven.ExplicitInequalitiesImpl IntermediateField NumberField Height Module
 open IsDedekindDomain TwoAdicEighthPowers
 
 namespace PolynomialCertificates
@@ -1542,16 +1542,16 @@ theorem fieldInf {n : ℕ} {c : Fin 4 → Fin 3 → ℤ} {f : Polynomial ℤ} {�
     rw [hfx, hW, map_mul, ← hres, Polynomial.eval₂_mul, Polynomial.eval₂_mul, Polynomial.eval₂_C,
       hP1]
     ring
-  set BinaryPolynomialImpl := Polynomial.C W * q * colIdentityMemValuationSubring
+  set argumentInProof_136 := Polynomial.C W * q * colIdentityMemValuationSubring
   have hZeroLeIdentity_5 : subalgebraInProof_8 ≠ 1 := by
     intro h1; rw [h1, Polynomial.eval₂_one] at hPolynomialIdentity_50; exact one_ne_zero hPolynomialIdentity_50
-  have hlt : (BinaryPolynomialImpl %ₘ subalgebraInProof_8).natDegree < Φ.totalDegree :=
-    (Polynomial.natDegree_modByMonic_lt BinaryPolynomialImpl hSubalgebraEqPolynomialCoeff hZeroLeIdentity_5).trans_le
+  have hlt : (argumentInProof_136 %ₘ subalgebraInProof_8).natDegree < Φ.totalDegree :=
+    (Polynomial.natDegree_modByMonic_lt argumentInProof_136 hSubalgebraEqPolynomialCoeff hZeroLeIdentity_5).trans_le
       ((Polynomial.natDegree_C_mul_le _ _).trans hRenameIdentity.le)
-  have hmodImpl : Polynomial.eval₂ φ y (BinaryPolynomialImpl %ₘ subalgebraInProof_8) = Polynomial.eval₂ φ y BinaryPolynomialImpl := by
-    conv_rhs => rw [← Polynomial.modByMonic_add_div BinaryPolynomialImpl subalgebraInProof_8]
+  have hmodImpl : Polynomial.eval₂ φ y (argumentInProof_136 %ₘ subalgebraInProof_8) = Polynomial.eval₂ φ y argumentInProof_136 := by
+    conv_rhs => rw [← Polynomial.modByMonic_add_div argumentInProof_136 subalgebraInProof_8]
     rw [Polynomial.eval₂_add, Polynomial.eval₂_mul, hPolynomialIdentity_50, zero_mul, add_zero]
-  obtain ⟨P, hPs, hPe⟩ := supportEqPolynomial_2 x y (BinaryPolynomialImpl %ₘ subalgebraInProof_8) Φ.totalDegree hlt
+  obtain ⟨P, hPs, hPe⟩ := supportEqPolynomial_2 x y (argumentInProof_136 %ₘ subalgebraInProof_8) Φ.totalDegree hlt
   exact ⟨P, hPs, by rw [hPe, hmodImpl, key]⟩
 
 theorem monomialEqTotalDegree (P : MvPolynomial (Fin 2) ℂ) (D : ℕ) (hNatDegreeLeN : P.totalDegree ≤ D)

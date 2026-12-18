@@ -91,7 +91,7 @@ def ExplicitBoundsCondition_43 (z : E) (y : ι → algebraicClosureInProof) : Pr
   ∃ c : ℂ, c ≠ 0 ∧ f z = c • fun i => e (y i)
 
 section
-variable (h : SiegelAlgebraMapCondition e Λ f) {z w : E} {y y' : ι → algebraicClosureInProof}
+variable (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) {z w : E} {y y' : ι → algebraicClosureInProof}
 include h
 omit [FiniteDimensional ℂ E]
 
@@ -147,7 +147,7 @@ private theorem injectiveZeroSmulGt {σ : RingAut ℂ} {φ : E ⧸ Λ →+ E ⧸
 
 end
 
-private theorem existsAddSubgroup_6 (h : SiegelAlgebraMapCondition e Λ f) :
+private theorem existsAddSubgroup_6 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) :
     ∃ G : AddSubgroup (E ⧸ Λ), ∀ z : E, (z : E ⧸ Λ) ∈ G ↔ ∃ y, ExplicitBoundsCondition_43 e f z y := by
   let T : (Fin 2 → E) →L[ℂ] E := .proj 0 - .proj 1
   refine ⟨AddSubgroup.ofSub {a | ∃ y, ExplicitBoundsCondition_43 e f a.out y} ⟨0, ?_⟩ fun a ⟨y, hy⟩ b ⟨y',
@@ -166,7 +166,7 @@ private theorem existsAddSubgroup_6 (h : SiegelAlgebraMapCondition e Λ f) :
     show _ = ((a.out - b.out : E) : E ⧸ Λ)
     rw [QuotientAddGroup.mk_sub, QuotientAddGroup.out_eq', QuotientAddGroup.out_eq', sub_eq_add_neg]
 
-private theorem evalEqZero_123 (h : SiegelAlgebraMapCondition e Λ f)
+private theorem evalEqZero_123 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f)
     {p : MvPolynomial ι algebraicClosureInProof}
     (k : ∀ z y, ExplicitBoundsCondition_43 e f z y → ∀ c : algebraicClosureInProof, eval (c • y) p = 0) (c : ℂ) (z : E) :
     eval₂ e (c • f z) p = 0 := by
@@ -193,7 +193,7 @@ private theorem evalEqZero_123 (h : SiegelAlgebraMapCondition e Λ f)
   rw [hy, smul_smul, ← hQ, this, Polynomial.eval_zero]
 
 omit [FiniteDimensional ℂ E] in
-private theorem evalEqZero_112 (h : SiegelAlgebraMapCondition e Λ f)
+private theorem evalEqZero_112 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f)
     {p q : MvPolynomial ι algebraicClosureInProof}
     (k : ∀ (c : ℂ) z, eval₂ e (c • f z) (p * q) = 0) :
     (∀ (c : ℂ) z, eval₂ e (c • f z) p = 0) ∨ ∀ (c : ℂ) z, eval₂ e (c • f z) q = 0 := by
@@ -242,7 +242,7 @@ private theorem evalEqZero_207 (fl : ∀ P Q, ∃ z w, ∀ j : Fin 3, ∃ a : �
   ext s
   exact congrFun (ha s.1) s.2
 
-variable (h : SiegelAlgebraMapCondition e Λ f) (t2 : ∀ P, c.PrimeValCondition P.specInProof_2 (x P))
+variable (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) (t2 : ∀ P, c.PrimeValCondition P.specInProof_2 (x P))
   (fl : ∀ P Q, ∃ z w, ∀ j : Fin 3, ∃ a : ℂ, (fun i => e (x (![P, Q, P + Q] j) i)) = a • f (![z, w,
     z + w] j))
   (hu : ∀ z, c.PrimeValCondition (u z).specInProof_2 (f z))
@@ -334,7 +334,7 @@ private theorem existsAlgebraMap_6 :
 
 end
 
-theorem SiegelAlgebraMapCondition.existsAlgebraMapAlgebraicNumbers (h : SiegelAlgebraMapCondition e Λ f) (K : intermediateFieldAlgebraicClosure_2)
+theorem IsProjectiveEmbeddingWithAlgTorsion.existsAlgebraMapAlgebraicNumbers (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) (K : intermediateFieldAlgebraicClosure_2)
     (hK : ∀ σ : RingAut ℂ, (∀ x ∈ K, σ (e x) = e x) → ∃ φ : E ⧸ Λ →+ E ⧸ Λ, ExplicitBoundsCondition_6 f σ φ) :
     ∃ (A : IrredInlCondition K) (c : OverSpecOpensFromSpecData A.X ι) (u : E →+ AdditiveOverSpecCarrier_2 A
       (e.comp (algebraMap K algebraicClosureInProof))),

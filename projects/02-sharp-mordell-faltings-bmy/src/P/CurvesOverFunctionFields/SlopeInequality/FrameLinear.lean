@@ -15,7 +15,7 @@ def box (U : Submodule k V) (U' : Submodule k V') : Submodule k (V ⊗[k] V') :=
   Submodule.map₂ (TensorProduct.mk k V V') U U'
 
 variable (k) in
-def sumsImpl (A : Set V) (A' : Set V') : AddSubgroup (V ⊗[k] V') :=
+def tmulClosure (A : Set V) (A' : Set V') : AddSubgroup (V ⊗[k] V') :=
   .closure (Set.image2 (fun v v' => v ⊗ₜ[k] v') A A')
 
 def tailGt (ν : V → ℝ≥0) (W : Submodule k V) : Set V := {v | v ∈ W ∧ ν v ≤ 1}
@@ -39,7 +39,7 @@ def detLog (P : PlaceImpl k F) (n : ℤ) : Submodule k F := .span k {f | P.oneLe
 def MatrixCondition_6 (X : Frame k F) (a b : ℤ) (i : ℕ) : Prop :=
   ∀ e ∈ box ⊤ (X.R b 0) ⊓ valuationBound_4 X.D i, e ∈ Submodule.span F (SSImpl X a b i : Set (F ⊗[k] F))
 
-def FullImpl (X : Frame k F) (a b : ℤ) (i : ℕ) : Prop := (SSImpl X a b i).map (idealIdentity X.D i) = X.R (a + b + i) 0
+def MulDerivSurjective (X : Frame k F) (a b : ℤ) (i : ℕ) : Prop := (SSImpl X a b i).map (idealIdentity X.D i) = X.R (a + b + i) 0
 
 def ValuationIdentityAevalIffCondition (y : PlaceImpl k F) (d : Derivation ℤ k k) (a : Derivation ℤ F F) : Prop :=
   RedAlgebraMapMapAlgebraMapOnFunData d a ∧ y.valuationIdentity (a y.aevalIff_4) = -1 ∧ ∀ P : PlaceImpl k F, P ≠ y → P.oneLeFinrank 0 (a P.aevalIff_4)
@@ -48,7 +48,7 @@ def CondSuccCondition (b : Valuation k ℝ≥0) (m : Valuation F ℝ≥0) (ξ : 
   {a | ∃ α : ℤ →₀ k, (∀ j, b (α j) ≤ ρ ^ j.natAbs) ∧ m (a - α.sum fun j e => e • ξ ^ j) ≤ ρ ^ n}
 
 def sumsTailGt (X : Frame k F) (b : Valuation k ℝ≥0) (a a' : ℤ) (i : ℕ) : Set (F ⊗[k] F) :=
-  {s | s ∈ sumsImpl k (tailGt (sSupInProof X a b) (X.R a 0)) (tailGt (sSupInProof X a' b) (X.R a' 0)) ∧ s ∈ valuationBound_4 X.D i}
+  {s | s ∈ tmulClosure k (tailGt (sSupInProof X a b) (X.R a 0)) (tailGt (sSupInProof X a' b) (X.R a' 0)) ∧ s ∈ valuationBound_4 X.D i}
 
 def logInProof (X : Frame k F) (b : Valuation k ℝ≥0) (a a' : ℤ) (i : ℕ) : ℝ := drop (sSupInProof X (a + a' + i) b)
   (adjoinRootMaximalIdeal (expLenTailGt b (sSupInProof X a b) (sSupInProof X a' b) (X.R a 0) (X.R a' 0)) (idealIdentity X.D i) (SSImpl X a a' i)) (X.R (a + a' + i) 0)

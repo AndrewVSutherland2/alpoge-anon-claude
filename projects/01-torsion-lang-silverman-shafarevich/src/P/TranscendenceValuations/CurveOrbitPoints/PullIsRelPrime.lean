@@ -71,7 +71,7 @@ def finrankIdentity (A B : addSubmonoidInProof κ 2) : frameInProof κ := algebr
 def intermediateFieldFrame (κ : Type) [Field κ] : IntermediateField κ (frameInProof κ) := adjoin κ (Set.range fun i : Fin 3 × Fin 3 => finrankIdentity (X i.1) (X i.2))
 structure MatrixSymCondition (f : EncPrimrecCondition κ 2) (T : Set (addSubmonoidInProof κ 2)) (O : IntermediateField κ (frameInProof κ)) : Prop where
   lt : O < intermediateFieldFrame κ
-  proveClosedDistanceConstraints : ∀ a ∈ intermediateFieldFrame κ, IsAlgebraic O a → a ∈ O
+  mem_of_isAlgebraic : ∀ a ∈ intermediateFieldFrame κ, IsAlgebraic O a → a ∈ O
   pull : ∀ A B, finrankIdentity A B ∈ O → finrankIdentity (f.pull A) (f.pull B) ∈ O
   boundedDegreeRename_2 : ∀ (r m : ℕ) (A : Fin (r + 1) → addSubmonoidInProof κ 2), (∀ i, A i ∈ T ∧ A i ≠ 0 ∧ (A i).IsHomogeneous m) → ∑ i, A i = 0 →
     LinearIndependent κ (fun i : Fin r => A i.succ) → ∀ i, finrankIdentity (A i) (A 0) ∈ O
@@ -93,7 +93,7 @@ structure lamInProof_5 (f : EncPrimrecCondition κ 2) (kt : Subfield κ) (b : �
 structure subgroupInProof_3 (f : EncPrimrecCondition κ 2) (kt : Subfield κ) (subfieldInProof_130 : Subfield Ω) (b : ℕ) (m : ℕ → ℕ) (ι : ℕ → Fin 3 → addSubmonoidInProof Ω 1)
     (q : ℕ → addSubmonoidInProof Ω 2) (φ : ℕ → EncPrimrecCondition Ω 1) : Prop where
   chartAtEqFderiv : AddSubmonoidStepPullPullData f b m ι q φ
-  proveClosedDistanceConstraints : IsAlgebraicSubfieldCondition subfieldInProof_130
+  mem_of_isAlgebraic : IsAlgebraicSubfieldCondition subfieldInProof_130
   subfieldIdentity_2 : ∀ j i, subalgebraInProof subfieldInProof_130 ((φ j).F i)
   pts : MvPolynomialAevalCondition kt (Subtype.val : subfieldInProof_130 → Ω)
   gen : ∀ G : addSubmonoidInProof κ 2, q 0 ∣ map (algebraMap κ Ω) G → G = 0

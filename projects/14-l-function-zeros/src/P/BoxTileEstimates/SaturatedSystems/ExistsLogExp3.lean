@@ -12,7 +12,7 @@ public import P.BoxTileEstimates.SaturatedSystems.SysOnePoint
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.SomeEqIffExistsFinSuccTheory
 
 theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c sc g →
@@ -103,7 +103,7 @@ theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
     rcases finCasesUnfoldEq g f r m k i α with h | h <;> rw [h]
     · simp
     · rw [rangeIndicatorEqIsSaturated]
-      unfold IsSaturatedImpl.adjoinEqTop
+      unfold ProfileConeEstimates.adjoinEqTop
       split_ifs <;> simp
   have hnm : (Fintype.card (Unit × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
     have h3 := mulLePow_72 hΘ hPowBound_3
@@ -128,7 +128,7 @@ theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
       ((0 : Fin 3 → ℝ≥0) i) (ShiftedCoefficientFamilies.famZMod (Q := fun _ => Q) ((0 : Fin 3 → ℝ≥0) i) (J i)))) (R / ϖ) (ResidueFamilyEstimates.oneInProof sc 5) := by
     intro i
     have hValueNeZero_16 : (0 : ℝ) < ϖ := by linarith [sc.tEqLeSelfPowLe]
-    refine ArtinLSeries.CutOutInWeightImpl.MeasureTheoryMonoTheory.coeffCondition_4 (ShiftedCoefficientFamilies.coeffConditionFam hscImpl (artinLSeriesFilter_2 i) (hnd i) _ _ (hc i) (J i)
+    refine ArtinLSeries.ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4 (ShiftedCoefficientFamilies.coeffConditionFam hscImpl (artinLSeriesFilter_2 i) (hnd i) _ _ (hc i) (J i)
       hQ' (fun _ => hLogLePow_12) hnm) ?_
     rw [le_div_iff₀ hValueNeZero_16]
     linarith [hR1]
@@ -165,10 +165,10 @@ theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
     · have : (r : ℝ) < ((P : ℕ) : ℝ) := by linarith
       exact_mod_cast this
     · linarith
-  have hIsSaturatedIdentity : ∀ j μ, rangeIndicator_2 g f j μ = IsSaturatedImpl.adjoinEqTop (rangeInProof_7 g f) j μ := rangeIndicatorEqIsSaturated g f
-  have hAddBound_23 : ∀ P ∈ sc.ω.S, IsSaturatedImpl.OfSupportFiniteCoeCondition (P : ℕ) sc.n ϖ (rangeInProof_7 g f) := by
+  have hIsSaturatedIdentity : ∀ j μ, rangeIndicator_2 g f j μ = ProfileConeEstimates.adjoinEqTop (rangeInProof_7 g f) j μ := rangeIndicatorEqIsSaturated g f
+  have hAddBound_23 : ∀ P ∈ sc.ω.S, ProfileConeEstimates.OfSupportFiniteCoeCondition (P : ℕ) sc.n ϖ (rangeInProof_7 g f) := by
     intro P hP
-    have hIooIdentity : ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) = Set.Ioo 1 ((P : ℕ) : ℝ) := w.fueterPolyaConjectureStatement.1 P
+    have hIooIdentity : ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) = Set.Ioo 1 ((P : ℕ) : ℝ) := w.window_spec.1 P
     refine ⟨?_, rangeLeN g f hfnImpl, fun μ hμ => ?_, ?_⟩
     · classical
       unfold rangeInProof_7
@@ -219,4 +219,4 @@ theorem existsLogExp_3 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
   · intro P _ _
     exact sc.ω.nonneg P
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

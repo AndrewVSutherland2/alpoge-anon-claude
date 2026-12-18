@@ -24,7 +24,7 @@ theorem submoduleSystemEqCard (S T : M.Sub ι) :
 
 theorem subIdentity_125 (S T : M.Sub κ) :
     RealValuedLattice.rankDistance ((⊤ : M.Sub ι).directSum S : M.Sub (ι ⊕ κ)) ((⊤ : M.Sub ι).directSum T) = RealValuedLattice.rankDistance S T := by
-  simp only [RealValuedLattice.rankDistance, FiniteMassSubmoduleSystem.subCardEq, ← directSumSubmodulesIdentity_5, directSumSubmodulesIdentity_3, FiniteMassSubmoduleSystem.rank_directSum, sup_idem, inf_idem,
+  simp only [RealValuedLattice.rankDistance, FiniteMassSubmoduleSystem.subCardEq, ← directSumIdentity_5, directSumIdentity_3, FiniteMassSubmoduleSystem.rank_directSum, sup_idem, inf_idem,
     add_sub_add_left_eq_sub]
 end Sums
 
@@ -136,7 +136,7 @@ theorem comapSubmodule (t : Matrix ι κ ℤ) (h : SubResPrimesWordData d S X ε
     · by_cases h : k = i <;> simp [h]
     · simp
   have placeForm := ((h.subGtRes κ).cardEqLinearMap (RedDisjointEmptyLeftTheory.evalDistinctElim t) hN gate).evalDistinct _ le_rfl proj
-  simp only [ArithmeticGaussianGeometry.rationalImage, RedDisjointEmptyLeftTheory.topEqMatrix_4, cast, RedDisjointEmptyLeftTheory.oneApplyEq, RedDisjointEmptyLeftTheory.fromColsEqComapSubmodule, Fintype.card_sum] at placeForm
+  simp only [ArithmeticGaussianGeometry.rationalImage, RedDisjointEmptyLeftTheory.topEqMatrix_4, cast, RedDisjointEmptyLeftTheory.oneApplyEq, RedDisjointEmptyLeftTheory.fromColsEqComap, Fintype.card_sum] at placeForm
   exact ⟨_, placeForm⟩
 
 end SubResPrimesWordData

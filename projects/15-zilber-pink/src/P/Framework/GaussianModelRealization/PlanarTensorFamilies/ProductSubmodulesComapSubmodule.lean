@@ -104,7 +104,7 @@ section mul
 variable {ι' : Type} [Fintype ι'] (a : ι → mvPolynomialMatrix A) (a' : ι' → mvPolynomialMatrix B)
 
 def comapSubmodule_7 : mvPolynomialMatrix ((ι × ι') × A × B) :=
-  ((detEqFromCols a).mul (detEqFromCols a')).comapSubmodule fun ω => ((ω.1.1, ω.2.1), (ω.1.2, ω.2.2))
+  ((detEqFromCols a).mul (detEqFromCols a')).comap fun ω => ((ω.1.1, ω.2.1), (ω.1.2, ω.2.2))
 
 private def recInProof_8 (p : ι × ι') (y : ∀ l, ((a p.1).mul (a' p.2)).X l) :
     ∀ l, (comapSubmodule_7 a a').X l :=
@@ -166,15 +166,15 @@ section pi
 variable {P : Type} [Fintype P] [DecidableEq P] (a : ι → mvPolynomialMatrix A)
 
 def productSubmodulesComapSubmodule (P : Type) [Fintype P] : mvPolynomialMatrix ((P → ι) × (P → A)) :=
-  (mvPolynomialMatrix.productSubmodules fun _ : P => detEqFromCols a).comapSubmodule fun ω p => (ω.1 p, ω.2 p)
+  (mvPolynomialMatrix.pi fun _ : P => detEqFromCols a).comap fun ω p => (ω.1 p, ω.2 p)
 
 omit [DecidableEq P] in
-private def supIdentity_14 (f : P → ι) (y : ∀ l, (mvPolynomialMatrix.productSubmodules fun p => a (f p)).X l) : ∀ l, (productSubmodulesComapSubmodule a P).X l :=
+private def supIdentity_14 (f : P → ι) (y : ∀ l, (mvPolynomialMatrix.pi fun p => a (f p)).X l) : ∀ l, (productSubmodulesComapSubmodule a P).X l :=
   fun l => supIdentity a (f l.1) (fun l' => y ⟨l.1, l'⟩) l.2
 
 omit [DecidableEq P] in
 private theorem aevalIdentityIdentity_75 (ω : (P → ι) × (P → A)) (x) : (productSubmodulesComapSubmodule a P).T ω x =
-    ∑ y, aevalIdentity_3 (x = supIdentity_14 a ω.1 y) * (mvPolynomialMatrix.productSubmodules fun p => a (ω.1 p)).T ω.2 y := by
+    ∑ y, aevalIdentity_3 (x = supIdentity_14 a ω.1 y) * (mvPolynomialMatrix.pi fun p => a (ω.1 p)).T ω.2 y := by
   classical
   refine (prod_congr rfl fun p _ => supIdentityIdentity_2 a _ _).trans ((Fintype.prod_sum _).trans
     (Fintype.sum_equiv (Equiv.piCurry _).symm _ _ fun Y => ?_))
@@ -185,11 +185,11 @@ private theorem aevalIdentityIdentity_75 (ω : (P → ι) × (P → A)) (x) : (p
 
 omit [DecidableEq P] in
 private theorem supIdentityEqProductSubmodules (f : P → ι) (y) :
-    (productSubmodulesComapSubmodule a P).supportLeUniv (supIdentity_14 a f y) = (mvPolynomialMatrix.productSubmodules fun p => a (f p)).supportLeUniv y :=
+    (productSubmodulesComapSubmodule a P).supportLeUniv (supIdentity_14 a f y) = (mvPolynomialMatrix.pi fun p => a (f p)).supportLeUniv y :=
   (mvPolynomialMatrix.productSubmodulesEqSum (fun _ : P => detEqFromCols a) (supIdentity_14 a f y)).trans
     ((sum_congr rfl fun p _ => supIdentityIdentity_3 fun l => y ⟨p, l⟩).trans (mvPolynomialMatrix.productSubmodulesEqSum _ y).symm)
 
-theorem productSubmodulesGt_3 : (productSubmodulesComapSubmodule a P).Loc (detEqFromCols fun f : P → ι => mvPolynomialMatrix.productSubmodules fun p => a (f p)) := by
+theorem productSubmodulesGt_3 : (productSubmodulesComapSubmodule a P).Loc (detEqFromCols fun f : P → ι => mvPolynomialMatrix.pi fun p => a (f p)) := by
   refine locInProof_47 (supIdentity_14 a) (aevalIdentityIdentity_75 a) (fun f y => (supIdentityEqProductSubmodules a f y).le)
     (fun q => ⟨q.2.1, some ⟨q.1 q.2.1, q.2.2⟩⟩) (fun _ => rfl) (fun _ v => some v)
     (fun _ _ l => supIdentityIdentity_4 _ l.2)

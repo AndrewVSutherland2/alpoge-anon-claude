@@ -1,5 +1,5 @@
 module
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.StepBound
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ToFunElim
 public import P.GaloisGaussianGeometry.RelativeSizeBounds.FoundationsLemmas2
@@ -29,7 +29,7 @@ theorem SubmoduleSystem.Sub.submoduleSystemEqUniv {R : Type} [CommRing R] {M : S
     (SubmoduleSystem.Sub.pi U).map (fun (_ : Unit) (_ : Unit × J) => (1 : R)) = Finset.univ.sup U := by
   classical
   show (SubmoduleSystem.Sub.pi U).map (Matrix.of fun (_ : Unit) (_ : Unit × J) => (1 : R)) = _
-  refine le_antisymm (SubmoduleSystem.Sub.comapSubmoduleIff.2 fun v hvImpl => ?_) (Finset.sup_le fun j _ w hw => ?_)
+  refine le_antisymm (SubmoduleSystem.Sub.comapIff.2 fun v hvImpl => ?_) (Finset.sup_le fun j _ w hw => ?_)
   · show arithmeticAction M.W _ v ∈ (Finset.univ.sup U).1
     rw [show arithmeticAction M.W (Matrix.of fun (_ : Unit) (_ : Unit × J) => (1 : R)) v = ∑ j, fun _ => v ((), j) by
       funext ⟨⟩; simp [arithmeticActionEqSum, Fintype.sum_prod_type, Finset.sum_apply], SubmoduleSystem.Sub.supIdentity_2]
@@ -88,7 +88,7 @@ theorem stepIdentity_5 {y : A.M.F} (hy : (range y.step).Finite) {n : A.X ℓ} (h
 theorem matrixEqRel [DecidableEq ι] (S S' : A.M.Sub ι) :
     A.localImageDefectENNReal ℓ (Matrix.fromCols (1 : Matrix ι ι ℤ) 1) (directSumSubspace S S') =
       (A.pl ℓ).T.rel (A.realize ℓ (S ⊔ S')) (A.realize ℓ S ⊔ A.realize ℓ S') := by
-  simp [localImageDefectENNReal, intMatrixCast, Matrix.fromCols_map, Matrix.map_one, SubmoduleSystem.Sub.directSumSubmodulesIdentity, A.realize_directSum]
+  simp [localImageDefectENNReal, intMatrixCast, Matrix.fromCols_map, Matrix.map_one, SubmoduleSystem.Sub.directSumIdentity, A.realize_directSum]
 
 theorem addBound_86 (d : ArakelovDegree A) {S S' : A.M.Sub ι} (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') (n : A.X ℓ) :
     A.grpOverPrimes ℓ S n + A.grpOverPrimes ℓ S' n - A.localJoinDefect ℓ S S' ≤ A.grpOverPrimes ℓ (S ⊔ S') n + A.grpOverPrimes ℓ (S ⊓ S') n := by
@@ -134,9 +134,9 @@ theorem relBound_59 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subrin
   rw [StepLogCondition.stepEqIcc hδ hy hz i] at hfin ⊢; rw [← FiniteMassSubmoduleSystem.relIdentity_4]
   exact ENNReal.toReal_mono hfin (resLeRel P _ _)
 
-theorem measureLeScalarColumnImage (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
+theorem measureLeLocalBoxSumDefect (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
     (P : Nat.Primes) :
-    ∫ p, |p.1 - p.2| ∂ L2Filtration.jointRankMeasure (A.reduceFiltration P (y ⊞₂ z)) (A.reduceFiltration P y ⊞₂ A.reduceFiltration P z) ≤ 2 * A.scalarColumnImage P y z := by
+    ∫ p, |p.1 - p.2| ∂ L2Filtration.jointRankMeasure (A.reduceFiltration P (y ⊞₂ z)) (A.reduceFiltration P y ⊞₂ A.reduceFiltration P z) ≤ 2 * A.localBoxSumDefect P y z := by
   have hX := resInProof_11 P (StepLogCondition.box hδ (StepLogCondition.leOrGtNegDiv hδ hy) (StepLogCondition.leOrGtNegDiv hδ hz))
   have hY := StepLogCondition.box hδ (resInProof_11 P (StepLogCondition.leOrGtNegDiv hδ hy)) (resInProof_11 P (StepLogCondition.leOrGtNegDiv hδ hz))
   have hI := integralEqIoc (r := 2 * ⌊R / δ⌋₊)
@@ -148,7 +148,7 @@ theorem measureLeScalarColumnImage (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGener
         RealValuedLattice.rel])
     (fun a ha => by simp [hX.2.2 a (by push_cast at ha; linarith), RealValuedLattice.rel])
   simp only [Nat.cast_mul, Nat.cast_ofNat] at hI
-  rw [L2Filtration.measureEqRel (by simp only [resIdentity_2, L2Filtration.addIdentity]), hI, scalarColumnImageEqIoc P hδ hy hz]
+  rw [L2Filtration.measureEqRel (by simp only [resIdentity_2, L2Filtration.addIdentity]), hI, localBoxSumDefectEqIoc P hδ hy hz]
   gcongr with i; exact relBound_59 d hδ xEqZero subringInProof_8 hy hz P i
 
 end ArakelovDegree

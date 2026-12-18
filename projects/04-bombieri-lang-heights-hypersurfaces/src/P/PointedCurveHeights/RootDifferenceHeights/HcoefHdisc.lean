@@ -2,7 +2,7 @@ import P.PointedCurveHeights.RootDifferenceHeights.FinitePlaceDiscr
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CurvesImpl
+namespace Arithmetic.MilnorWood.SuperellipticBounds
 
 open NumberField Height Module Polynomial
 open CoversAndRothBounds
@@ -198,4 +198,4 @@ theorem hcoefHdisc : ArithmeticCurvesCondition_5 := by
   unfold openImmersionRestriction
   rw [hnum, hden, div_one, hinv]
 
-end Arithmetic.MilnorWood.CurvesImpl
+end Arithmetic.MilnorWood.SuperellipticBounds

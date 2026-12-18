@@ -46,10 +46,10 @@ private theorem towerLeOne (𝓜 : SharpInequalityReduction.MvPolynomialPolynomi
     (hf : ∀ g, w (v g) ≤ w (v κ.top)) (hu : w (u κ.side : F) ≤ 1)
     (h₁ : ∀ i, w (v (𝓜.fr κ.frame i)) * w (u κ.side : F) ^ (-κ.e i) ≤ 1)
     (h₂ : ∀ i, w (u κ.side : F) ^ (κ.e i + κ.ε) ≤ w (v (𝓜.fr κ.frame i))) :
-    ∀ i, w (κ.towerImpl 𝓜 v u i) ≤ 1 := by
+    ∀ i, w (κ.evalPoint 𝓜 v u i) ≤ 1 := by
   have hpos := valuePos_286 𝓜 w hvImpl
   rintro ((_ | g) | (_ | i) | i) <;>
-    simp only [towerImpl, Sum.elim_inl, Sum.elim_inr, Option.elim, one_mul, map_mul,
+    simp only [evalPoint, Sum.elim_inl, Sum.elim_inr, Option.elim, one_mul, map_mul,
       Units.val_zpow_eq_zpow_val, map_zpow₀, eqInvOfMulEqOneRightMapMulEq 𝓜 w hvImpl]
   · exact inv_le_one_of_one_le₀ (oneBound_297 𝓜 w hvImpl hf)
   · rw [← div_eq_mul_inv, div_le_one (hpos _)]
@@ -69,16 +69,16 @@ theorem icc_4.logBound_272 (γ Φ B : Type) (s : ℕ) (𝓜 : SharpInequalityRed
     (j : Bool)
     (hvImpl : ∀ g, v g * v (𝓜.inv g) = 1) (hf : ∀ g, w (v g) ≤ w (v f)) (hu : w (u j : F) ≤ 1) :
     (w (u j : F) < 1 → Real.log (w (v f)) ≤ A * -Real.log (w (u j : F)) →
-      ∃ κ : icc_4 Φ B s, κ.NatAbsMinCondition l c W A ∧ (∀ i, w (κ.towerImpl 𝓜 v u i) ≤ 1) ∧
+      ∃ κ : icc_4 Φ B s, κ.NatAbsMinCondition l c W A ∧ (∀ i, w (κ.evalPoint 𝓜 v u i) ≤ 1) ∧
         Real.log (w (κ.mvPolynomialInProof_4 𝓜 l D v u)) ≤
           l * Real.log (w (v (𝓜.primrecGtUnpair_2 β))) + D * Real.log (w (v f)) + W * -Real.log (w (u j : F))) ∧
     ((∀ i, w (v (𝓜.fr β i)) = 1) → ∃ κ : icc_4 Φ B s, κ.NatAbsMinCondition l c W A ∧
-      (∀ i, w (κ.towerImpl 𝓜 v u i) ≤ 1) ∧
+      (∀ i, w (κ.evalPoint 𝓜 v u i) ≤ 1) ∧
       Real.log (w (κ.mvPolynomialInProof_4 𝓜 l D v u)) = l * Real.log (w (v (𝓜.primrecGtUnpair_2 β))) + D * Real.log (w (v f))) ∧
     (w (u j : F) < 1 → Real.log (w (v f)) ≤ A * -Real.log (w (u j : F)) →
       (∀ i, ∃ e : ℤ, w (v (𝓜.fr β i)) = w (u j : F) ^ e) →
       ∃ κ : icc_4 Φ B s, κ.NatAbsMinCondition l c W A ∧
-      (∀ i, w (κ.towerImpl 𝓜 v u i) ≤ 1) ∧ Real.log (w (κ.mvPolynomialInProof_4 𝓜 l D v u)) ≤
+      (∀ i, w (κ.evalPoint 𝓜 v u i) ≤ 1) ∧ Real.log (w (κ.mvPolynomialInProof_4 𝓜 l D v u)) ≤
         l * (Real.log (w (v (𝓜.primrecGtUnpair_2 β))) + -Real.log (w (u j : F))) +
           (D + c + s) * Real.log (w (v f))) := by
   have hpos := valuePos_286 𝓜 w hvImpl
@@ -90,7 +90,7 @@ theorem icc_4.logBound_272 (γ Φ B : Type) (s : ℕ) (𝓜 : SharpInequalityRed
     linarith
   have hρ : 0 < w (u j : F) := w.pos_iff.2 (Units.ne_zero _)
   have valueGroupInProof_2 : (∀ i, w (v (𝓜.fr β i)) = 1) → ∃ κ : icc_4 Φ B s, κ.NatAbsMinCondition l c W A ∧
-      (∀ i, w (κ.towerImpl 𝓜 v u i) ≤ 1) ∧
+      (∀ i, w (κ.evalPoint 𝓜 v u i) ≤ 1) ∧
       Real.log (w (κ.mvPolynomialInProof_4 𝓜 l D v u)) = l * Real.log (w (v (𝓜.primrecGtUnpair_2 β))) + D * Real.log (w (v f)) := by
     intro hξ
     refine ⟨⟨β, f, j, 0, 0, 0⟩, ⟨fun i => by simp, Or.inl ⟨rfl, rfl, rfl⟩⟩,

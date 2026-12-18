@@ -10,7 +10,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g r : ℕ}
 open MixedSiegelBounds (MorGtSubringCondition SubringMvPolynomialCondition_5 subringInProof repEqTop SubringSubCondition_2 SubringConditionUnivCondition)
 open MixedSiegelBounds.S (ad evalIdentity_4 mulBoundInProof_14)
-open SiegelOptimalBounds (E ContainsSpecialLinearImpl Le)
+open SiegelOptimalBounds (E IsLarge Le)
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower
 
 theorem inrIdentity_2 {M : ℕ} {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) (T : Pt (g + r)) :
@@ -46,9 +46,9 @@ theorem mvPolynomialIffArithmeticAction (G : DomIntegralIdentityFinFaceData) (l 
     rw [arithmeticActionIdentity_2 G l hγ a.1]
     exact a.2 P.1 P.2
 
-theorem ofRealPosDef {R : ℕ} (hR : ContainsSpecialLinearImpl R) : (0 : ℝ) < 1 / E 1 R :=
+theorem ofRealPosDef {R : ℕ} (hR : IsLarge R) : (0 : ℝ) < 1 / E 1 R :=
   one_div_pos.2 (Nat.cast_pos.2 (lt_of_lt_of_le (by norm_num) (hR.E 1)))
-theorem yEqZero_3 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (finrankIdentity_2 : SiegelModularVarieties.N.ArithmeticActionPolynomialIdentity) {R : ℕ} (hR : ContainsSpecialLinearImpl R) (h : g ≤ R) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem yEqZero_3 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (finrankIdentity_2 : SiegelModularVarieties.N.ArithmeticActionPolynomialIdentity) {R : ℕ} (hR : IsLarge R) (h : g ≤ R) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
     ∃ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ ∧ MorGtSubringCondition (arithmeticActionImpl γ.1 T) ∧ MorGtSubmoduleCondition (1 / E 1 R) (arithmeticActionImpl γ.1 T) :=
   (OptimalSubvarieties.PolynomialBounds.mvPolynomialEqAlgebraMap_4 G.f.coeffX l.extInProof_7 l.extInProof_10 l.extInProof_8 finrankIdentity_2 hT).imp fun _ a => ⟨a.1, a.2, a.2.1, hcMulLeMulOfNonnegRight (ofRealPosDef hR)
     (one_div_le_one_div_of_le (by unfold SiegelModularVarieties.N.polynomialIdentity; positivity) (Nat.cast_le.2 (mulBoundInProof_14 hR h))) ((finrankIdentity_2 g).2 _ a.2.2.1), a.2.2.2⟩
@@ -65,7 +65,7 @@ theorem powBoundInProof_1822 (R N m : ℕ) {e : ℕ} (h : 0 < e) : ((((R + 3) * 
     mul_inv_cancel_left₀ (by positivity), Nat.cast_mul, Real.mul_rpow (Nat.cast_nonneg _) (Nat.cast_nonneg _), one_div]
   exact mul_le_mul_of_nonneg_right ((Real.rpow_le_rpow_of_exponent_le (Nat.one_le_cast.2 (by omega))
     (inv_le_one_of_one_le₀ (Nat.one_le_cast.2 h))).trans_eq (Real.rpow_one _)) (by positivity)
-theorem addLeNonnegative {R n M i x r e m c B ι : ℕ} (hR : ContainsSpecialLinearImpl R) (hn : n ≤ R + R) (hM : M ≤ R) (hi : i ≤ R) (hr : r ≤ R)
+theorem addLeNonnegative {R n M i x r e m c B ι : ℕ} (hR : IsLarge R) (hn : n ≤ R + R) (hM : M ≤ R) (hi : i ≤ R) (hr : r ≤ R)
     (hx : x ≤ r * r + 1) (he : e ≤ R) (hm : m ≤ E 11 R) (hc : c ≤ i.factorial * (4 * M) ^ (x * i)) (hB : B = 4 * (n * n) + 1)
     (hι : ι = (n + n) * (n + n) * ((n + n) * (n + n))) : c * i ^ x * (B * B) *
       intermediateFieldInProof_13 ι (R * R + 4 * M + (B + B + 1) * 3 + (m + 1) * e) R * (R + 3) ≤ E 30 R := by
@@ -97,7 +97,7 @@ theorem cutHs (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b : MvP
   obtain ⟨finiteTypeEqSpec, -, f2, isUnitEqMul⟩ := finiteTypeEqSpec
   have hg := (idealIdentity g M addLePow_2).good
   obtain ⟨m1, prodEqMul⟩ := (idealIdentity g M addLePow_2).pure.1.1.le
-  have hR : ContainsSpecialLinearImpl R := lv.arithmeticAllDegreesForm_3.mono (m1.trans finiteTypeEqSpec.1)
+  have hR : IsLarge R := lv.arithmeticAllDegreesForm_3.mono (m1.trans finiteTypeEqSpec.1)
   have matrixGeneralLinearGroup_2 : g ≤ R := le_self_add.trans finiteTypeEqSpec.2
   have rR : r ≤ R := le_add_self.trans finiteTypeEqSpec.2
   have R2Impl : R + R ≤ E 1 R := SiegelOptimalBounds.integralBoundEqMin hR (Le.add (.subInProof_2 le_rfl) (.subInProof_2 le_rfl))
@@ -142,7 +142,7 @@ theorem cutHs (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b : MvP
   clear nu eB hCardEqSubmonoid
   obtain ⟨x, S', t1, t2, t3Impl⟩ := logPos_2 (β := (Γ.filter baseVarInProof × (Ox r → toLexInProof g M)) × Fin B × Fin B) (fun _ => (K : ℝ)) (fun x p => ∃ q ∈ detEqUniv g r, IdealIndRenameBindData (D.θ p) (D.θ q) ∧ arithmeticActionImpl x.1.1.1.1 q ∈ (Z x.1.1 x.1.2).idealMvPowerSeries ∧
       (MorGtSubringCondition (arithmeticActionImpl x.1.1.1.1 q) ∧ MorGtSubmoduleCondition (1 / E 1 R) (arithmeticActionImpl x.1.1.1.1 q)) ∧ arithmeticActionImpl x.1.1.1.1 q ∈ arithmeticActionImpl x.1.1.1.1 '' V ∩ (Z x.1.1 x.1.2).Z ∧
-      D.zilberPinkConjectureEqToL (D.aevalIdentity_2 (arithmeticActionImpl x.1.1.1.1 q)) = n ∧ ∃ 𝔥, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl x.1.1.1.1 q)) ∧ TotalDegreeCondition 𝔥 ((1 + R) * N) ∧
+      D.algDim (D.aevalIdentity_2 (arithmeticActionImpl x.1.1.1.1 q)) = n ∧ ∃ 𝔥, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl x.1.1.1.1 q)) ∧ TotalDegreeCondition 𝔥 ((1 + R) * N) ∧
         bMemV (integralBound 𝔥) (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl x.1.1.1.1 q)) = x.2.1 ∧ rNeDistBound (integralBound 𝔥) (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) (arithmeticActionImpl x.1.1.1.1 q)) = x.2.2 ∧
         ∀ T ∈ detEqUniv g r, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) T) → T ∈ D.aevalIdentity_2 (arithmeticActionImpl x.1.1.1.1 q)) (fun p hp => by
     obtain ⟨a1, a2, 𝔥, a3, a4Impl, ackBound_2⟩ := h1 p hp

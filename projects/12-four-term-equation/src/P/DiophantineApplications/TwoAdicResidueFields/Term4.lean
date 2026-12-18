@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.DirLen
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers.SupportMonomialCondition_2
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.TwoAdicEighthPowers Arithmetic.TwoAdicEighthPowers.elimInProof_16 Arithmetic.TwoAdicEighthPowers.StdElimCondition
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.TwoAdicEighthPowers Arithmetic.TwoAdicEighthPowers.elimInProof_16 Arithmetic.TwoAdicEighthPowers.StdElimCondition
 
 variable {K F : Type} [NormedField K] [Field F] [Algebra K F] {D : Derivation K F F}
 local notation "ι" => algebraMap K F

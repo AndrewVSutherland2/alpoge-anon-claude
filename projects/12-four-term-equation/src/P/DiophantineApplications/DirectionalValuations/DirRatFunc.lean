@@ -2,7 +2,7 @@ import P.DiophantineApplications.PadicValuationGraphs.BaseConditionCondition
 
 noncomputable section
 namespace Arithmetic.LevelSeven
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 
 def IrreducibleNatDegreeCondition_2 (k : Type) [Field k] : Prop := ∀ (u : Fin 4 → k[X]) (m : k[X]) (d r : ℕ), ∑ i, u i = 0 →
   (∀ i, u i ≠ 0) → (∀ i j, i ≠ j → u i + u j ≠ 0) → (∀ π, Irreducible π → ∃ i, ¬ π ∣ u i) → 0 < d →
@@ -148,7 +148,7 @@ def AlgPlaceMaxCondition_2 : Prop := AlgImpl → EquivPermCondition_2 → Height
 def AlgPlaceMaxCondition_3 : Prop := AlgImpl → EquivPermCondition_2 → HeightOneSpectrumValuationCondition → InsertUnionCondition
 def ArithmeticPointsCondition : Prop := AlgImpl → EquivPermCondition_2 → FilterConditionLogBoundCondition
 def PlaceMaxPadicAlgClCondition : Prop := EquivPermCondition_2 → ForAllDataSubCondition → ForAllDataSubCondition_3 → ForAllDataSubCondition_2 → ForAllDataNonnegativeCondition → InfinitePlaceFinitePlaceCondition_7
-def AbcStatementRelativeInequalityAt : Prop := IsAlgClosedCharZeroCondition → IsAlgClosedCharZeroCondition_23 → placeMax → IrreducibleNatDegreeCondition_2 (PadicAlgCl 2)
+def FourTermDegreeBoundPadicCase : Prop := IsAlgClosedCharZeroCondition → IsAlgClosedCharZeroCondition_23 → placeMax → IrreducibleNatDegreeCondition_2 (PadicAlgCl 2)
 def SpanCondition_4 : Prop := IrreducibleNatDegreeCondition_2 (PadicAlgCl 2) → NumberFieldFinrankCondition_16
 def LiftPairConditionCondition : Prop := PermCondition → NumberFieldMvPolynomialCondition_53 → UnivPermCondition → PermNonnegativeCondition → ArithmeticLevelSevenCondition_3 → ArithmeticLevelSevenCondition_4 → SubmonoidEndCondition_2 → PointImpl → SubmonoidEndBaseConditionCondition_4 ∧ SubmonoidEndBaseConditionCondition
 def LocPointCondition_3 : Prop := Loc → ForAllDataSubCondition
@@ -167,7 +167,7 @@ def PlaceMaxCondition_7 : Prop := placeMax → SubmonoidEndDualNumberCondition �
 theorem hyperbolicGtAck (l : IsAlgClosedCharZeroCondition) (a1 : IsAlgClosedCharZeroCondition_23) (a2 : SubmonoidEndValuationCondition) (a3 : ModelCondition) (a4Impl : CenterInvariantDualCondition) (ackBound_2 : ForAllDataSizeCondition) (b1Impl : LiftCondition_81)
     (b2Impl : AlgPlaceMaxCondition) (b3Impl : AlgPlaceMaxCondition_2) (b4Impl : AlgPlaceMaxCondition_3) (pointSubmoduleLePow : ArithmeticPointsCondition) (c1 : LocPointCondition_3) (c2 : LocPointCondition)
     (c3Impl : LocPointCondition_2) (ofNatCond : LocPointCondition_4) (ofNatCond_2 : PlaceMaxPadicAlgClCondition) (d1 : ForAllDataValuationIdentityCondition) (d2 : SubmonoidEndPlaceCondition) (d3 : ForAllDataPrimrecSuccCondition)
-    (mulLePow : SubmonoidEndCondition_2) (e1 : AbcStatementRelativeInequalityAt) (e2 : SpanCondition_4) (f1 : SubmonoidEndDualNumberCondition) (f2 : LocPointCondition_5) (f3Impl : LocPointCondition_6)
+    (mulLePow : SubmonoidEndCondition_2) (e1 : FourTermDegreeBoundPadicCase) (e2 : SpanCondition_4) (f1 : SubmonoidEndDualNumberCondition) (f2 : LocPointCondition_5) (f3Impl : LocPointCondition_6)
     (g1 : PlaceMaxPermConditionCondition) (g2 : ArithmeticCondition_159) (continuousLinearMapInProof : PlaceMaxCondition_4) (subgroupInProof_2 : PlaceMaxCondition_3)
     (decayLog : PlaceMaxCondition_8) (liftExistsNatGe : PlaceMaxCondition_7) (impLieMem : LiftPairConditionCondition) : NumberFieldFinrankCondition_16 ∧ SubmonoidEndBaseConditionCondition_4 ∧ SubmonoidEndBaseConditionCondition :=
   have A : AlgImpl := ⟨a2, a3, a4Impl a3, ackBound_2⟩

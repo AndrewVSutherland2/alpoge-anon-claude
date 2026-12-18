@@ -104,7 +104,7 @@ theorem oneLePowLeMulOfOneLeRightLe {Q M : ℕ} {H S J : ℝ} (hH : 1 ≤ H) (hS
 
 end NumberFieldFinrankCondition_24
 
-theorem hsizePowBound : AbcRelativeFixedDegreeCondition_2 := by
+theorem hsizePowBound : CharpolyHypersurfaceOfSteps := by
   intro hSLImpl hSubmoduleLeM hTB supportCoeff_37 factorialInProof_190 hCLeH_2 hGLeMul withTopInProof_4 htraceInProof k F _ _ _ _ _ d n L Q x₀ 𝓛 c hd hx0 hx1 hsize ofPowerSeriesInProof hs hL hContradiction
     hJImpl
   have toAffineInProof_5 : 6 ≤ factorialInProof_3 d := NumberFieldFinrankCondition_24.unfoldFactorialLe d

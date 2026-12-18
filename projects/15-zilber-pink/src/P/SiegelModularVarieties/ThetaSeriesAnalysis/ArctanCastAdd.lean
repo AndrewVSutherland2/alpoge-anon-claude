@@ -336,7 +336,7 @@ theorem step2Impl (adj : SiegelOptimalBounds.OneTraceCondition) (lin : SiegelOpt
     exact mul_le_mul_of_nonneg_right (by linarith) (by positivity)
 
 theorem sMemEval (adj : SiegelOptimalBounds.OneTraceCondition) (lin : SiegelOptimalBounds.CardCondition_2) (casesOnInProof_4 : SiegelOptimalBounds.SubmoduleSubmoduleExtCondition) (logHeightBound : IsAlgClosedMvPolynomialCondition) {R s : ℕ} {ζ : V s} (h : BsImpl L z R) (hK : SubmoduleCardCondition_3 L c B)
-    (hB : A 3 R ≤ B) {f : V a → V m} {G : V a → matrixDim n q} {G' : V a → matrixDim q n} {T : Fin a → PrimrecConstCondition n} {κ : PrimrecConstCondition n} (hR : ContainsSpecialLinearImpl R) (hm : m ≤ R)
+    (hB : A 3 R ≤ B) {f : V a → V m} {G : V a → matrixDim n q} {G' : V a → matrixDim q n} {T : Fin a → PrimrecConstCondition n} {κ : PrimrecConstCondition n} (hR : IsLarge R) (hm : m ≤ R)
     (hN : PrimrecPredEncCondition R (RangeIsAlgClosedCondition 1000 a) f) (hA : ∀ i, ValuationAlgebraMapCondition ζ R (RangeIsAlgClosedCondition 1000 a) (f · i)) (hM : distLeAdd R G G' T)
     (hS : EvenAevalIdentityValuationData R (fun z => Fin.append (f (eeImpl z)) (eeImpl z)) G) (hκ : κ.det ≠ 0)
     (hΓ : ∀ i k, valuationSubringInProof R (matrixInProof_55 (3 / 4) a) (fun z => f (eeImpl z)) fun z => ((G z)ᵀ * κ * G z : PrimrecConstCondition q) i k) :
@@ -347,13 +347,13 @@ theorem sMemEval (adj : SiegelOptimalBounds.OneTraceCondition) (lin : SiegelOpti
   have r1 : R + 1 ≤ A 1 (R + 1) := (lt_ack_right 6 _).le
   have r2 : A 1 (A 1 (R + 1)) ≤ B := le_trans (ack_mono_right 6 (ack_mono_right 6 (lt_ack_right 6 R))) hB
   generalize A 1 (R + 1) = b at *
-  have hb : 16 ≤ b := by unfold ContainsSpecialLinearImpl at hR; omega
+  have hb : 16 ≤ b := by unfold IsLarge at hR; omega
   have addBound : 16 * (b * (b * b)) ≤ B := ((Nat.mul_le_mul_right _ hb).trans_eq (by ring)).trans
     ((a4Impl ((MaxSynthPendingDepthDifferentiableTheory.A.subsetAppendLeftSubsetAppendRight.2.2 0 0 b 0).2.2 hb)).trans r2)
   have b1Impl : 16 * b ≤ b * b := Nat.mul_le_mul_right b hb
   have b2Impl : 16 * (b * b) ≤ b * (b * b) := Nat.mul_le_mul_right _ hb
   have h' : BsImpl L z b := h.up (fun _ => id) (by omega) (casesOnInProof h.mvPolynomialMemP (by omega))
-  have zilberPinkConjectureEqToL := hM.dim
+  have argumentInProof_167 := hM.dim
   obtain ⟨L₁, l1, l2Impl, expLeNorm, logLeMul⟩ := step1Impl adj casesOnInProof_4 h' hK hb (by omega) r1 hm hN hA
   obtain ⟨L', k1Impl, k2Impl, k3, k4⟩ := step2Impl adj lin casesOnInProof_4 h' hb addBound (by omega) (by omega) r1 oneLtValuation.1 (fun i k => (hM.analyticAtGtPolynomial i k).1) (impValuationSubring_2 hS) hκ
     (fun i k => valuationSubringInProof_108 _ castAddIdentity_19 R.le_succ (hΓ i k)) hAevalEqDFunLike hCardEqPolynomialIdentity l1 l2Impl expLeNorm logLeMul

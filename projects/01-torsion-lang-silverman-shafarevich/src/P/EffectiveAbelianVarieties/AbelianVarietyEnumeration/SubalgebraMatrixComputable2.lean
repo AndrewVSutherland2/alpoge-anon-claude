@@ -61,17 +61,17 @@ theorem subalgebraMatrixComputable (h : ∀ [Primcodable AlgebraicNumbers], Comp
   have H := computableGtRange (add (snd (Computable.snd (α := (AlgebraicNumbers × AlgebraicNumbers) × ℕ) (β := ℕ × ℕ))) (const 1))
   have L := computableGtFlatMap_2 (computableGt_19 H (computableGt_19 H H)) (computableGtSearchProcedure_2 π
     (computableGt .snd) (computableGt (snd .snd)) (snd (snd .snd)) (mul T T) (computableGtMul_3 π (computableGt .snd)) (hS.comp (snd (snd .fst))))
-  have x : Computable fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ × ℕ) × SearchProcedureImpl => x.2.2 := snd .snd
-  have v : ComputablePred fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ × ℕ) × SearchProcedureImpl =>
+  have x : Computable fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ × ℕ) × EncodedClassesTable => x.2.2 := snd .snd
+  have v : ComputablePred fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ × ℕ) × EncodedClassesTable =>
       (classesTable_2 x.1.2.1 x.2).IsAdmissibleImpl ℚ⟮x.1.1.1.1⟯ x.1.1.2 :=
     computablePredGtClassesTable (h c) (computableGt (snd .fst)) (computableGt (computableGt .snd)) (snd (computableGt .snd)) (snd (computableGt .fst)) (computableGt (computableGt x))
       (computableGt (snd (computableGt x))) (computableGt (snd x)) (snd (snd (snd x))) (snd (snd (computableGt x))) (computableGt (snd (snd x)))
         (computableGt (computableGt (computableGt .fst)))
-  have w : ComputablePred fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ × ℕ) × SearchProcedureImpl =>
+  have w : ComputablePred fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ × ℕ) × EncodedClassesTable =>
       (classesTable_2 x.1.2.1 x.2).AlgebraicNumbersFixedClassesPadic ℚ⟮x.1.1.1.1⟯ (2 * x.1.1.1.2) :=
     computablePredGtClassesTable_2 (computableGt (snd .fst)) (computableGtMul_2 (const 2) (snd (computableGt (computableGt .fst)))) (computableGt (computableGt .snd)) (snd (computableGt .snd))
       (computableGt (computableGt (computableGt .fst))) (computableGt (computableGt x)) (computableGt (snd x)) (snd (snd (computableGt x)))
-  have u : ComputablePred fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ × ℕ) × SearchProcedureImpl =>
+  have u : ComputablePred fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ × ℕ) × EncodedClassesTable =>
       (classesTable_2 x.1.2.1 x.2).AlgebraicNumbersDistIdentityTable ℚ⟮x.1.1.1.1⟯ (3 * x.1.1.1.2) :=
     computablePredGtClassesTable_5 (computableGt (snd .fst)) (computableGtMul_2 (const 3) (snd (computableGt (computableGt .fst)))) (computableGt (snd (computableGt x)))
       (computableGt (computableGt .snd)) (snd (computableGt .snd)) (computableGt (computableGt (computableGt .fst))) (computableGt (computableGt x)) (computableGt (snd x))

@@ -84,7 +84,7 @@ theorem hNeBoundedDegree {K : Type} [Field K] [CharZero K] (f : BinaryPolynomial
     simp only [gBImpl]
     rw [eval₂_sub, eval₂_X_pow, eval₂_C, RingHom.comp_apply, map_mul, hjE, map_mul, ← hs']
     linear_combination (-(s ^ 3)) * h1
-  have constantHImpl : gBImpl.eval₂ discriminantInProof (p 2) = 0 := by
+  have argumentInProof_140 : gBImpl.eval₂ discriminantInProof (p 2) = 0 := by
     simp only [gBImpl]
     rw [eval₂_sub, eval₂_X_pow, eval₂_C, map_mul, hRangeNeSubtype, hAevalAevalIdentity_7]
     rw [hAevalAevalIdentity_9] at hDiscriminantIdentity
@@ -107,7 +107,7 @@ theorem hNeBoundedDegree {K : Type} [Field K] [CharZero K] (f : BinaryPolynomial
   have := RingHom.congr_fun hF R
   simp only [RingHom.comp_apply, coe_eval₂RingHom, AlgHom.toRingHom_eq_coe,
     AlgHom.coe_toRingHom] at this
-  rw [← this, ← hdivImpl, hr0, zero_add, eval₂_mul, constantHImpl, zero_mul]
+  rw [← this, ← hdivImpl, hr0, zero_add, eval₂_mul, argumentInProof_140, zero_mul]
 
 end UniformlyEncardCondition
 

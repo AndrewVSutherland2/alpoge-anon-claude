@@ -120,7 +120,7 @@ theorem liftCondition_27 : LiftCondition_31 := by
   have hPowEqLeRfl_5 : constInProof_2 ≤ G^[12] g' := addLePow_95 hG hGIdentity_3 (heG.trans (hG.powLeSize le_rfl hgg'))
   have hConstIdentity_5 : g' ≤ constInProof_2 := by omega
   have hsum : n + max e p₀ + e + d + Fintype.card γ + Fintype.card (Fin s) + Fintype.card Bool +
-      Fintype.card (TowerConstantsImpl Φ s) + Fintype.card 𝒞 ≤ constInProof_2 := by
+      Fintype.card (FrameCoordIndex Φ s) + Fintype.card 𝒞 ≤ constInProof_2 := by
     have hmax : max e p₀ ≤ e + p₀ := max_le (by omega) (by omega)
     simp only [Fintype.card_sum, Fintype.card_option, Fintype.card_fin, Fintype.card_bool]
     omega
@@ -133,7 +133,7 @@ theorem liftCondition_27 : LiftCondition_31 := by
     have h2 : (g' : ℝ) ≤ constInProof_2 := Nat.cast_le.2 hConstIdentity_5
     exact max_le (max_le (by linarith) (by linarith)) (Nat.cast_nonneg _)
   have asIdealInProof_4 : 1 ≤ (constInProof_2 : ℝ) * r := hr.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hConstIdentity_5) hr0.le)
-  obtain ⟨ρ, hGBound_2, hDenIdentity_3⟩ := product γ (Fin s) Bool (TowerConstantsImpl Φ s) 𝒞 𝒜 I n (max e p₀) e d constInProof_2 1 (max (max C C') 0) r
+  obtain ⟨ρ, hGBound_2, hDenIdentity_3⟩ := product γ (Fin s) Bool (FrameCoordIndex Φ s) 𝒞 𝒜 I n (max e p₀) e d constInProof_2 1 (max (max C C') 0) r
     trivial hn (hEt I elimPos) unitInProof_2 hsum (boundedDegree_12 hFormHeightCover (by omega)) (by rw [mul_one]; exact_mod_cast
       (show 1 ≤ constInProof_2 by omega)) scaleInProof_5 asIdealInProof_4
   have hρ : 0 < ρ := by

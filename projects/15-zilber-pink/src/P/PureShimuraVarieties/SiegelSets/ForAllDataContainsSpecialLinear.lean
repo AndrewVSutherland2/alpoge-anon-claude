@@ -57,7 +57,7 @@ theorem forAllDataContainsSpecialLinear_2 {F : ℕ → ℕ} (g : submoduleComple
   intro D R b h l
   have := SubringEqvCondition.sAImpl ForAllDataInProof.intermediateFieldSubalgebraGt h.1
   have : Dd (sAImpl h.1) D 0 := ⟨h⟩
-  have B : ContainsSpecialLinearImpl (A 200 R) := (sAImpl h.1).factorialBoundIdentity 200
+  have B : IsLarge (A 200 R) := (sAImpl h.1).factorialBoundIdentity 200
   have submoduleSubfield_3 : A 1 (A 200 R) ≤ b := (addIdentity_1268 200).trans_le ((powBoundInProof_22 g R (j := 201) (i := 0) (k := 99)).trans (powBoundInProof_31 g l))
   have d : elimCard (A 200 R) fun u : ℝ => (∀ y ∈ D.X, (∀ x, ‖x‖ ^ 2 ≤ u * (1 + ‖y‖) ^ 2 * (x ⬝ᵥ D.summableGtExp y *ᵥ x)) ∧
       (∀ i j, |D.summableGtExp y i j| ≤ u * (1 + ‖y‖) ^ 2) ∧ ∀ a, N.IsUnitCondition D a → ∀ i j, |a i j| ≤ u * ((1 + ‖a *ᵥ y‖) * (1 + ‖y‖))) ∧

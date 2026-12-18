@@ -21,7 +21,7 @@ theorem divEqInvMulNormDiv {m n : Type} {q N : ℕ} {z : Matrix m n ℤ} (hq : 0
   refine (div_le_self (abs_nonneg _) (by exact_mod_cast hq)).trans (le_trans ?_ hX)
   exact_mod_cast h i j
 
-theorem coeffIdentity_3 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (adm : SubringSubalgebraCondition_7) (logLeFinrank : BinaryPolynomialTopCondition) (singleSubmoduleIdentity : LieSubmoduleCondition_3) : C2Impl := by
+theorem coeffIdentity_3 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (adm : SubringSubalgebraCondition_7) (logLeFinrank : BinaryPolynomialTopCondition) (singleSubmoduleIdentity : LieSubmoduleCondition_3) : C2Impl := by
   intro g r
   obtain ⟨e₁, h₁⟩ := singleSubmoduleIdentity g r
   obtain ⟨e₂, h₂⟩ := logLeFinrank (idealMvPowerSeries_2 g) (Fin r)

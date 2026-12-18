@@ -66,8 +66,8 @@ def idealAbsNorm_10 {ι κ : Type} (detEqFromCols : κ → ι) (Γ : Type) : (�
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem topEqv (w : QuantitativeImpl.PairMemDomUpperData L) {x y : w.W.M.F} (hx : IsPolarToInvariants x) (hy : IsPolarToInvariants y) : IsPolarToInvariants (x ⊞₂ y) := by
-  have := QuantitativeImpl.ModModOfDvdNatCastModTheory.matrixConditionSpan w Finset.univ ![x, y] (fun i => by fin_cases i <;> simpa)
+theorem topEqv (w : GaloisPrimeEstimates.PairMemDomUpperData L) {x y : w.W.M.F} (hx : IsPolarToInvariants x) (hy : IsPolarToInvariants y) : IsPolarToInvariants (x ⊞₂ y) := by
+  have := GaloisPrimeEstimates.ModModOfDvdNatCastModTheory.matrixConditionSpan w Finset.univ ![x, y] (fun i => by fin_cases i <;> simpa)
   simpa [spanIdentity_23] using this
 
 variable (E : LocalResolutionData L)
@@ -145,7 +145,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry Arithmeti
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem toRingHomEqFinrank (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem toRingHomEqFinrank (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
       E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
@@ -252,7 +252,7 @@ theorem toRingHomEqFinrank (hH : QuantitativeImpl.NeZeroMeasurableConditionCondi
     rw [← Fintype.sum_fiberwise detEqFromCols]
     exact Finset.sum_congr rfl fun b _ => (hK.matrixBound_2 hz fun k₁ _ => hmem k₁.1).symm
   have isUnitSubmoduleSubfield : ∀ b, IsPolarToInvariants (u b) ∧ IsFixedByStabilizer (fun o => (Xb b o, fun k : {k // detEqFromCols k = b} => X k.1 o)) (u b) := fun b =>
-    ⟨QuantitativeImpl.ModModOfDvdNatCastModTheory.matrixConditionSpan E.w _ _ fun k₁ => (hMatrixConditionIdentity_33 k₁.1).1,
+    ⟨GaloisPrimeEstimates.ModModOfDvdNatCastModTheory.matrixConditionSpan E.w _ _ fun k₁ => (hMatrixConditionIdentity_33 k₁.1).1,
       submoduleMatrixGtSpan _ fun k₁ => (hMatrixConditionIdentity_33 k₁.1).2.mono fun o o' h => congrFun (congrArg Prod.snd h) k₁⟩
   have hNMembership : ∀ b, IsPolarToInvariants (v b) ∧ IsFixedByStabilizer (fun o => (Xb b o, fun k : {k // detEqFromCols k = b} => X k.1 o)) (v b) := by
     intro b
@@ -260,7 +260,7 @@ theorem toRingHomEqFinrank (hH : QuantitativeImpl.NeZeroMeasurableConditionCondi
     have h1 : Xb b o = Xb b o' := congrArg Prod.fst h
     have h2 : ∀ k₁ : {k // detEqFromCols k = b}, X k₁.1 o = X k₁.1 o' := fun k₁ => congrFun (congrArg Prod.snd h) k₁
     funext k₁
-    simp only [QuantitativeImpl.PairMemDomUpperData.submoduleSubfieldZMod, QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, h1, h2 k₁]
+    simp only [GaloisPrimeEstimates.PairMemDomUpperData.submoduleSubfieldZMod, GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, h1, h2 k₁]
   have hrN : ∀ b, IsPolarToInvariants (r b) ∧ IsFixedByStabilizer (fun o => (Xb b o, fun k : {k // detEqFromCols k = b} => X k.1 o)) (r b) := fun b =>
     ⟨E.ℛ.topInProof_2 (Xb b) (hFactorialIdentity_2 b) hq' (eqnsInProof_3 b),
       (E.ℛ.fix (Xb b) (hFactorialIdentity_2 b) hq' (eqnsInProof_3 b)).mono fun o o' h => congrArg Prod.fst h⟩

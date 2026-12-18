@@ -35,7 +35,7 @@ theorem submoduleBound_49 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.Subrin
       simp only [supportEqAlgebraMap, LocalResolutionData.coeffIdentity]
       rw [ZMod.val_add, ZMod.val_natCast, Nat.mod_eq_of_lt (by omega : (F.elimInProof_4 j o d).val < F.q),
         Nat.mod_eq_of_lt (by omega)]
-    simp only [QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, hvImpl, Nat.cast_add, add_smul, Finset.sum_add_distrib]
+    simp only [GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, hvImpl, Nat.cast_add, add_smul, Finset.sum_add_distrib]
     ring
   refine (ZeroFreeHalfPlane.MulModMulRightOfPredOrTheory.unfoldMeasureRealMonoLe_4 himp).trans ?_
   refine (ZeroFreeHalfPlane.Field.ENatCastValTheory.sumBound_4 _ _).trans ?_

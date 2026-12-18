@@ -12,7 +12,7 @@ def HFCondition (K : Type) [Field K] (de B : ℕ) : Prop :=
   ∀ (f : ProjectiveLineEndomorphism K de) (T : Finset (Option K)), (∀ x ∈ T, IsPreperiodicPt f x) → T.card ≤ B
 omit [NumberField K] in
 theorem existsAdjoinRange {de B : ℕ} (pp : HFCondition K de B) (f : ProjectiveLineEndomorphism K de) {A : Set (Option K)} (hA : A.Finite)
-    (h : ∀ x ∈ A, ∃ x' ∈ A, ∃ c : K, f.arithmeticActionImpl (homogeneousCoords x) = c • homogeneousCoords x') (V : Finset (subfieldInProof K))
+    (h : ∀ x ∈ A, ∃ x' ∈ A, ∃ c : K, f.evalVec (homogeneousCoords x) = c • homogeneousCoords x') (V : Finset (subfieldInProof K))
     (hV : ∀ c ∈ V, ∃ a, some a ∈ A ∧ algebraMap K _ a = c) : V.card ≤ B := by
   classical
   choose! g g1 c g2 using h
@@ -24,7 +24,7 @@ theorem existsAdjoinRange {de B : ℕ} (pp : HFCondition K de B) (f : Projective
     refine (f.no_common_zero (up (homogeneousCoords x)) fun s => ?_).elim (· (h2 _ (congrFun h1 0))) (· (h2 _ (congrFun h1 1)))
     rcases x with _ | x
     exacts [one_ne_zero ((map_eq_zero _).1 (congrFun s 0)), one_ne_zero ((map_eq_zero _).1 (congrFun s 1))]
-  have it : ∀ x ∈ A, ∀ n, g^[n] x ∈ A ∧ ∃ s : K, s ≠ 0 ∧ f.arithmeticActionImpl^[n] (homogeneousCoords x) = s • homogeneousCoords (g^[n] x) := by
+  have it : ∀ x ∈ A, ∀ n, g^[n] x ∈ A ∧ ∃ s : K, s ≠ 0 ∧ f.evalVec^[n] (homogeneousCoords x) = s • homogeneousCoords (g^[n] x) := by
     intro x hx n
     induction n with
     | zero => exact ⟨hx, 1, one_ne_zero, (one_smul _ _).symm⟩
@@ -150,13 +150,13 @@ theorem subIdentity_227 (d : logDet P') (n' : subringInProof_45 P') {O : PlaceIm
   exact ⟨k5, k6, by simpa [k6] using k1Impl.symm⟩
 
 theorem matrixMapApplyGt (p q r : K) (h : ∀ a : subfieldInProof K, a ^ 3 + algebraMap K _ p * a ^ 2 + algebraMap K _ q * a + algebraMap K _ r = 0 →
-    3 * a ^ 2 + 2 * algebraMap K _ p * a + algebraMap K _ q ≠ 0) : ∃ ψ : ProjectiveLineEndomorphism K 4, ψ.arithmeticActionImpl ![1, 0] = ![1, 0] ∧
-      ∀ a, ψ.arithmeticActionImpl ![a, 1] = ![(3 * a ^ 2 + 2 * p * a + q) ^ 2 - 4 * (a ^ 3 + p * a ^ 2 + q * a + r) * (p + 2 * a),
+    3 * a ^ 2 + 2 * algebraMap K _ p * a + algebraMap K _ q ≠ 0) : ∃ ψ : ProjectiveLineEndomorphism K 4, ψ.evalVec ![1, 0] = ![1, 0] ∧
+      ∀ a, ψ.evalVec ![a, 1] = ![(3 * a ^ 2 + 2 * p * a + q) ^ 2 - 4 * (a ^ 3 + p * a ^ 2 + q * a + r) * (p + 2 * a),
         4 * (a ^ 3 + p * a ^ 2 + q * a + r)] := by
   have hm := fun (c : K) (i j : ℕ) => ((isHomogeneous_X_pow (R := K) (0 : Fin 2) i).mul (isHomogeneous_X_pow 1 j)).C_mul c
   refine ⟨⟨_, _, (((hm 1 4 0).add (hm (-2 * q) 2 2)).add (hm (-8 * r) 1 3)).add (hm (q ^ 2 - 4 * p * r) 0 4),
     (((hm 4 3 1).add (hm (4 * p) 2 2)).add (hm (4 * q) 1 3)).add (hm (4 * r) 0 4), fun v v0 => ?_⟩,
-    by simp [ProjectiveLineEndomorphism.arithmeticActionImpl], fun a => ?_⟩
+    by simp [ProjectiveLineEndomorphism.evalVec], fun a => ?_⟩
   · by_contra z
     simp only [not_or, not_not, map_add, map_mul, aeval_C, map_pow, aeval_X, map_ofNat, map_neg, map_sub, map_one] at z
     have v1 : v 1 ≠ 0 := fun s => v0 (_root_.funext (Fin.forall_fin_two.2 ⟨by simpa [s] using z.1, s⟩))
@@ -165,7 +165,7 @@ theorem matrixMapApplyGt (p q r : K) (h : ∀ a : subfieldInProof K, a ^ 3 + alg
     exact h a (mul_left_cancel₀ (mul_ne_zero (by norm_num : (4 : subfieldInProof K) ≠ 0) (pow_ne_zero 4 v1)) (by linear_combination z.2))
       ((pow_eq_zero_iff two_ne_zero).1 (mul_left_cancel₀ (pow_ne_zero 4 v1)
         (by linear_combination z.1 + (algebraMap K (subfieldInProof K) p + 2 * a) * z.2)))
-  · simp only [ProjectiveLineEndomorphism.arithmeticActionImpl, map_add, map_mul (eval _), eval_C, map_pow (eval _), eval_X, Matrix.cons_val_zero,
+  · simp only [ProjectiveLineEndomorphism.evalVec, map_add, map_mul (eval _), eval_C, map_pow (eval _), eval_X, Matrix.cons_val_zero,
       Matrix.cons_val_one]
     congr 1
     · ring
@@ -327,7 +327,7 @@ theorem cardLeAdd_22 {B : ℕ} (pp : HFCondition K 2 B) (hf : ∀ i, ∃ F, f.F 
     linear_combination ξ * s2 + mul_inv_cancel₀ (valueEqZero_27 ζ h) - mul_inv_cancel₀ (valueEqZero_27 ξ s1)
   · rintro _ ⟨a, ⟨ζ, s, e⟩, rfl⟩
     refine ⟨_, ⟨a ^ 2 - 2, ⟨ζ ^ 2, (pow_right_comm _ _ _).trans (by rw [s, one_pow]), ?_⟩, rfl⟩, 1, by
-      simp [ψ, ProjectiveLineEndomorphism.arithmeticActionImpl, homogeneousCoords, sub_eq_add_neg]⟩
+      simp [ψ, ProjectiveLineEndomorphism.evalVec, homogeneousCoords, sub_eq_add_neg]⟩
     rw [map_sub, map_pow, map_ofNat, ← e]
     linear_combination -2 * mul_inv_cancel₀ (z0 s)
   · obtain ⟨ζ, h, rfl⟩ := Finset.mem_image.1 hb

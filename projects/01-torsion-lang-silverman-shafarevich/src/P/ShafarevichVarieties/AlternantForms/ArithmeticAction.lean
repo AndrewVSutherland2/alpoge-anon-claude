@@ -41,7 +41,7 @@ theorem co (F : LieSubmoduleSubmoduleCondition_2 s N k) (q : elimInr s N) (α : 
     rw [X_mul_pderiv_monomial, coeff_smul, coeff_monomial, nsmul_eq_mul]
     split_ifs with h <;> simp [h]
   | add p q a b => simp [mul_add, a, b]
-theorem arithmeticActionImpl (F : LieSubmoduleSubmoduleCondition_2 s N k) (y : Fin N → k) (α : elimInr s N →₀ ℕ) : (instMulActionInProof (diagonal y) F).coeff α = (∑ i, (∑ l, (α (l, i) : k)) * y i) * F.coeff α := by
+theorem coeff_lieAction_diagonal (F : LieSubmoduleSubmoduleCondition_2 s N k) (y : Fin N → k) (α : elimInr s N →₀ ℕ) : (instMulActionInProof (diagonal y) F).coeff α = (∑ i, (∑ l, (α (l, i) : k)) * y i) * F.coeff α := by
   have e : ∀ l i, ∑ j, C (diagonal y i j) * (X (l, j) * pderiv (l, i) F) = C (y i) * (X (l, i) * pderiv (l, i) F) := fun l i => by
     rw [Finset.sum_eq_single i (fun j _ n => by rw [diagonal_apply_ne' _ n, C_0, zero_mul]) fun n => (n (Finset.mem_univ i)).elim, diagonal_apply_eq]
   simp only [instMulActionInProof, e, coeff_sum, coeff_C_mul, co, Finset.sum_mul]
@@ -79,6 +79,6 @@ theorem ProjectiveVarieties.projectiveVarieties_44 : ProjectiveVarieties.AevalCo
     rw [map_inv₀, _root_.inv_zpow, inv_le_one₀ (zpow_pos p _)] at a
     exact (zpow_eq_one_iff_right₀ p.le t1).1 ((le t t0 i).antisymm a)
   · refine h k y (Finset.prod_ne_zero_iff.1 n _ (Finset.mem_powerset.2 m)) (funext fun α => ?_)
-    have a := arithmeticActionImpl F y α
+    have a := coeff_lieAction_diagonal F y α
     rw [z] at a
     simpa [mulVec, dotProduct] using (mul_eq_zero.1 a.symm).resolve_right (mem_support_iff.1 α.2)

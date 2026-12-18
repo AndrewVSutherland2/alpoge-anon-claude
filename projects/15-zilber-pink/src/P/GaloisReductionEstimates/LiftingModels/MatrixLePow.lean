@@ -4,7 +4,7 @@ public import P.GaloisReductionEstimates.LiftingModels.PowIdentity
 public import P.GaloisReductionEstimates.LiftingModels.ResTop
 public import P.GaloisReductionEstimates.LiftingModels.TopToExt
 public import P.GaloisReductionEstimates.LiftingModels.HuMove
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MoveMulUnionComm
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 public import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
@@ -25,9 +25,9 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.quantitativeInProof_30.NegLeTEqTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.quantitativeInProof_30.NegLeTEqTheory
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -54,9 +54,9 @@ theorem matrixIdentity_265 {K : Type} [Field K] {W : GaussianGeometry K} {Ξ hyI
   rw [matrixIdentity (boxSum s u) Ξ, matrixIdentity (boxSum s u) hyInProof_2] at hb
   linarith
 
-theorem topEqMatrix_3 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} {ν : Type} [Fintype ν] [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ}
-    [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {o : ℝ} (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a o)
-    {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hU : ∀ γ, IsUniformLocal (X γ)) (z : ν) {B : FamElimInrDepNilData} (hB : B.Is (X z))
+theorem topEqMatrix_3 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} {ν : Type} [Fintype ν] [DecidableEq ν] {argumentInProof_130 : ν → ℕ}
+    [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {o : ℝ} (Λ : w.FamImpl sc ν argumentInProof_130 a o)
+    {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hU : ∀ γ, IsUniformLocal (X γ)) (z : ν) {B : FamElimInrDepNilData} (hB : B.Is (X z))
     (hoff : B.LocSetoidCondition (fun o (γ : {γ // γ ≠ z}) => X γ.1 o)) :
     L2Filtration.PairingsCancelOnSteps (B.top w.W) (B.existsCharZeroIsAlgClosed w.W) (Λ.mvPolynomialEqAeval X) ∧ conePairing (B.existsCharZeroIsAlgClosed w.W) (Λ.mvPolynomialEqAeval X) = conePairing (B.existsCharZeroIsAlgClosed w.W) (Λ.part z (X z)) := by
   classical
@@ -131,11 +131,11 @@ theorem powBoundInProof_561 {realInProof T : ℝ} (hT : T = realInProof ^ 30) (c
   rw [h1]
   exact zpow_le_zpow_right₀ coefficientNormInProof (by norm_num)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.quantitativeInProof_30.NegLeTEqTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.quantitativeInProof_30.NegLeTEqTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -143,11 +143,11 @@ namespace quantitativeInProof_30
 
 variable {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L} {κ : Type}
   [Fintype κ] [DecidableEq κ] {K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ} {ν : Type} [Fintype ν] [DecidableEq ν]
-  {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof}
-  {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} {x y : ν} {lo hi : ℝ} {pos : κ → ν} {α₀ : κ} {lo' hi' : ℝ}
-  {I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi'} {hLEquiv : L ≃ₐ[ℚ] L} (Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv)
+  {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof}
+  {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {x y : ν} {lo hi : ℝ} {pos : κ → ν} {α₀ : κ} {lo' hi' : ℝ}
+  {I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi'} {hLEquiv : L ≃ₐ[ℚ] L} (Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv)
 
-theorem NegLeTEqTheory.resIdentity_36 (z : ν) (hz : K.NumberFieldCloseLogHeightSetupData (AlgebraicNumbersImpl z)) (mvPolynomialEval_44 : IsUniformLocal (X z)) {B : FamElimInrDepNilData} (hB : B.Is (X z)) :
+theorem NegLeTEqTheory.resIdentity_36 (z : ν) (hz : K.NumberFieldCloseLogHeightSetupData (argumentInProof_130 z)) (mvPolynomialEval_44 : IsUniformLocal (X z)) {B : FamElimInrDepNilData} (hB : B.Is (X z)) :
     entropyFiltration (w.A.res p.1.P) (X z) = w.resInProof p (B.top w.W) ∧ radius (B.top w.W) ^ 2 ≤ sc.T ^ 2 := by
   have coefficientNormInProof : (1 : ℝ) ≤ realInProof := by linarith [K.hRealBound]
   have htop : entropyFiltration w.W (X z) = B.top w.W := by
@@ -157,7 +157,7 @@ theorem NegLeTEqTheory.resIdentity_36 (z : ν) (hz : K.NumberFieldCloseLogHeight
   · rw [← htop]
     exact (resIdentity_4 w.toSubmoduleMaskElimMaskData p (FamElimInrDepNilData.Is.detLog hB)).symm
   · rw [← htop, radius_sq_entropyFiltration_eq_entropy (W := w.W) mvPolynomialEval_44.1, mvPolynomialEval_44.H]
-    have hcard : (Fintype.card (expIdentity w.D (AlgebraicNumbersImpl z)) : ℝ) = (AlgebraicNumbersImpl z : ℝ) ^ Fintype.card w.D := by
+    have hcard : (Fintype.card (expIdentity w.D (argumentInProof_130 z)) : ℝ) = (argumentInProof_130 z : ℝ) ^ Fintype.card w.D := by
       simp [expIdentity, Fintype.card_fun, ZMod.card]
     rw [hcard, Real.log_pow]
     have hs := hz.2.2.2
@@ -233,4 +233,4 @@ theorem matrixLePow_13 : conePairing (w.resInProof p Bd.u') (Bd.D.repEqZero Bd.D
 
 end quantitativeInProof_30
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

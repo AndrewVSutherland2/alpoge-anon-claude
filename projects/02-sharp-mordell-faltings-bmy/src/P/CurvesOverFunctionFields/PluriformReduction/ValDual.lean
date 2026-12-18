@@ -4,8 +4,8 @@ namespace Arithmetic.FunctionFieldCurves.VertexZpowNeZeroTheory
 
 theorem valDual (h1 : EndConditionCondition_2) (h2 : GroundCondition_15) (h3 : GroundCondition_16) (h4 : ArithmeticCondition_39) (h5 : GroundCondition) (h6Impl : FinrankConditionCutOutInWeight_2)
     (h7 : GroundCondition_17) (h8Impl : GroundCondition_30) (h9Impl : GroundValConditionCondition_3) (h10Impl : GroundValConditionCondition) (h11Impl : GroundValConditionCondition_2) (h12 : ValConditionGroundCondition)
-    (h13 : AbcRelativeFixedDegreeCondition) (depCondition_6 : ValCondition_7) (depInProof_131 : GroundCondition_9) (expInProof_148 : GroundCondition_4) (depInProof_132 : GroundCondition_3) (memComplSingletonIff_4 : FinrankConditionCutOutInWeight)
-    (memComplSingletonIff_6 : GroundCondition_33) (memComplSingletonIff : GroundCondition_2) (h21 : GroundCondition_13) (G : GroundImpl) (K : ValuationSubringOverCondition_2) :
+    (h13 : InvariantSubspaceDescent) (depCondition_6 : ValCondition_7) (depInProof_131 : GroundCondition_9) (expInProof_148 : GroundCondition_4) (depInProof_132 : GroundCondition_3) (memComplSingletonIff_4 : FinrankConditionCutOutInWeight)
+    (memComplSingletonIff_6 : GroundCondition_33) (memComplSingletonIff : GroundCondition_2) (h21 : GroundCondition_13) (G : ReductionFoundations) (K : ValuationSubringOverCondition_2) :
     SpaceContinuousOnCondition ∧ (GenusConditionEtaleCoordinates_2 → GenusConditionSubmoduleCondition) :=
   have ev := h1 G.aevalEqAlgebraMap
   have existsCastSubmatrix := h2 G.aevalEqAlgebraMap K.skel ev

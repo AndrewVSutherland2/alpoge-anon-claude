@@ -20,7 +20,7 @@ def RangeValuationCondition {A T I : Type} [CommRing A] [Fintype I] [DecidableEq
       O.valuation (eval₂ φ ((x i (l i))⁻¹ • x i) (adjugateEqPerm G (ι i) (κ i))) = 1) → O.valuation g ≤ O.valuation
         (Matrix.of fun u v : I × Fin n => D (.inr u) (x v.1 (S v.1 v.2) / x v.1 (l v.1))).det ^ M
 
-structure IsFormImpl (κ : ℕ) (τ : Fin p → E) (y : Fin m → E) (η : Fin r × Fin n → L)
+structure IsRegularFormFrame (κ : ℕ) (τ : Fin p → E) (y : Fin m → E) (η : Fin r × Fin n → L)
     (D : Fin p ⊕ Fin r × Fin n → Derivation k L L) (ω : L) : Prop where
   fg : (⊤ : IntermediateField E L).FG
   basis : IsTranscendenceBasis E η
@@ -68,7 +68,7 @@ def AlgebraicNumbersDerivationCondition (Q : ∀ (N _n _d p : ℕ) (E J H : Type
 def SubalgebraAlgebraicNumbersCondition : Prop := AlgebraicNumbersDerivationCondition fun N n d p E _ H _ _ _ τ δ G => ∀ (m κ : ℕ) (y : Fin m → E) (A : Subalgebra AlgebraicNumbersImpl E),
   SignTypeCondition_2 τ δ y A → (∀ j α, (G none j).coeff α ∈ A) → ∃ (r : ℕ) (L : Type) (_ : Field L) (_ : Algebra AlgebraicNumbersImpl L)
     (_ : Algebra E L) (_ : IsScalarTower AlgebraicNumbersImpl E L) (η : Fin r × Fin n → L) (D : Fin p ⊕ Fin r × Fin n → Derivation AlgebraicNumbersImpl L L)
-    (ω : L) (x : Option H → Fin r → Fin N → L), IsFormImpl κ τ y η D ω ∧ (∀ h, ArithmeticHeightTransferCondition d (G h) (x h) D ω) ∧
+    (ω : L) (x : Option H → Fin r → Fin N → L), IsRegularFormFrame κ τ y η D ω ∧ (∀ h, ArithmeticHeightTransferCondition d (G h) (x h) D ω) ∧
       ∀ O : ValuationSubring L, Over AlgebraicNumbersImpl O → (∀ i, algebraMap E L (y i) ∈ O) → RangeValuationCondition (algebraMap E L) (G none) (x none) D 1 ω O
 
 def DerivationSubalgebraCondition_3 (Q : ∀ (k E L J : Type) [Field k] [Algebra k ℂ] [Field E] [Field L] [Algebra k E] [Algebra k L] [Algebra E L]
@@ -76,7 +76,7 @@ def DerivationSubalgebraCondition_3 (Q : ∀ (k E L J : Type) [Field k] [Algebra
     (_ : Fin p ⊕ Fin r × Fin n → Derivation k L L) (_ : L), Prop) : Prop :=
   ∀ (k E L J : Type) [Field k] [Algebra k ℂ] [Field E] [Field L] [Algebra k E] [Algebra k L] [Algebra E L]
     [IsScalarTower k E L] [Fintype J] (n r m p κ : ℕ) (τ : Fin p → E) (δ : Fin p → Derivation k E E) (y : Fin m → E)
-    (A : Subalgebra k E) η D ω, ElimInrCondition τ δ → SignTypeCondition_2 τ δ y A → IsFormImpl κ τ y η D ω → Q k E L J n r m p κ τ y A D ω
+    (A : Subalgebra k E) η D ω, ElimInrCondition τ δ → SignTypeCondition_2 τ δ y A → IsRegularFormFrame κ τ y η D ω → Q k E L J n r m p κ τ y A D ω
 
 def ProjectiveVarietiesCondition_39 : Prop := DerivationSubalgebraCondition_3 fun _ E L J _ _ _ _ _ _ _ n r _ _ _ _ _ _ D ω => ∀ (N d : ℕ) (H : Type) [Fintype H]
   (G : H → J → AddSubmonoidSubmoduleCarrier N E) (x : H → Fin r → Fin N → L), (∀ h, ArithmeticHeightTransferCondition d (G h) (x h) D ω) →

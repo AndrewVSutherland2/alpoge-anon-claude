@@ -78,7 +78,7 @@ theorem evalEqZero_6 (hT : ProjectiveVarietiesCondition_11) {E L : Type} [Field 
   have h0 : 0 ≤ aevalLeTotalDegree_2 A (fun p => fromBlocks (a p) 0 0 (c p)) fun J : Fin 3 → Fin s ⊕ Fin r => T (J 0) (J 1) (J 2) := by
     rw [aevalLeTotalDegree_2, ← finsum_neg_distrib]
     refine finsum_nonneg fun p => neg_nonneg.2 (Real.log_nonpos (Real.iSup_nonneg fun I => (A.v p).nonneg _) (Real.iSup_le (fun I => ?_) zero_le_one))
-    simp only [arithmeticActionImpl, Fin.prod_univ_three, Function.comp_apply]
+    simp only [tensorPowerMulVec, Fin.prod_univ_three, Function.comp_apply]
     rw [sumLeCard_21 fun x y w => fromBlocks (a p) 0 0 (c p) (I 0) x * fromBlocks (a p) 0 0 (c p) (I 1) y * fromBlocks (a p) 0 0 (c p) (I 2) w * A.e p (T x y w)]
     rcases I 0 with x | x <;> rcases I 1 with y | y <;> rcases I 2 with w | w <;> simp [T, Fintype.sum_sum_type]
     have := hβ p y w x

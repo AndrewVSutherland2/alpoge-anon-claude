@@ -9,7 +9,7 @@ set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace PureShimuraBounds.M.CoeToMvPowerSeriesFiniteSetOfIsTheory
 open MvPolynomial Matrix K K.P AckLeAckLtAckRightTheory PureShimura PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.IntegralExpansions PureShimura.SubmoduleEqvCondition
-open scoped PureShimura.GradedRingModels.constantZeroImpl
+open scoped PureShimura.GradedRingModels.AlmostAllPrimes
 variable {T : subgroupInProof} {m : T.AlgebraicNumbersMatrixIntermediate} {ξ : T.X} {F : ℕ → ℕ}
 theorem aevalIdentity_104 (x : T.X) (P : MvPolynomial m.κ AlgebraicNumbersImpl) : aeval (inlEqPow m x) P = T.ev x (aeval m.z P) := (comp_aeval_apply _ _ _).symm
 theorem spec (h : GeneralPositionImpl ξ) (w) (u : w ∈ Set.range (inlEqPow m)) (P : MvPolynomial m.κ AlgebraicNumbersImpl) (z : aeval (inlEqPow m ξ) P = 0) : aeval w P = 0 := by
@@ -51,7 +51,7 @@ theorem val (id : ContainsSpecialLinearCardCondition) : FiniteDimensionalFinrank
 omit g in
 theorem isAlgebraicAdjoin_26 {x I τ} (n : T.ev x (m.z (I 0) * m.J I) ≠ 0) (t : inrInl m x I τ) (f : T.R) :
     IsAlgebraic (Algebra.adjoin AlgebraicNumbersImpl (Set.range (m.z ∘ I))) f := by
-  obtain ⟨-, -, -, -, k⟩ := constantZeroImpl.chartImpl m I fun z => n (by rw [z, map_zero])
+  obtain ⟨-, -, -, -, k⟩ := AlmostAllPrimes.chartImpl m I fun z => n (by rw [z, map_zero])
   refine isAlgebraicAdjoin_2 T.ι injectiveInProof_4 (algebraicIndependent_iff.2 fun P z => map_injective _ (algebraMap AlgebraicNumbersImpl ℂ).injective
     (MvPolynomial.funext fun w => ?_)) fun D d z => ?_
   · have : ((coeToMvPowerSeries.algHom ℂ).restrictScalars AlgebraicNumbersImpl).comp (aeval fun b => C (inlEqPow m x (I b)) + X b) = τ.comp (aeval (m.z ∘ I)) :=
@@ -63,7 +63,7 @@ theorem isAlgebraicAdjoin_26 {x I τ} (n : T.ev x (m.z (I 0) * m.J I) ≠ 0) (t 
   · have d' : PolynomialIdentityCondition T.ι (D ∘ T.ι) := ⟨fun a b => (congrArg D (map_add _ a b)).trans (d.1 _ _), fun a b => (congrArg D (map_mul _ a b)).trans (d.2 _ _)⟩
     obtain ⟨ψ, e⟩ := d'.hom
     exact d'.vanishingIdealIff (A := m.A ⊤ ⊤) injectiveInProof_4 (fun a => (e _).2.symm.trans (congrArg TrivSqZeroExt.snd (m.powBoundInProof_5
-      (S := ψ.eqLocus ((TrivSqZeroExt.inlHom _ _).comp T.ι)) (fun c _ => TrivSqZeroExt.ext (e _).1 ((e _).2.trans (constantZeroImpl.algebraMapEqZero_7 d c)))
+      (S := ψ.eqLocus ((TrivSqZeroExt.inlHom _ _).comp T.ι)) (fun c _ => TrivSqZeroExt.ext (e _).1 ((e _).2.trans (AlmostAllPrimes.algebraMapEqZero_7 d c)))
       (fun i => TrivSqZeroExt.ext (e _).1 ((e _).2.trans (k D d z i))) a.2))) (m.isIntegralInProof_2 f).isAlgebraic
 theorem aevalIdentity_6 (mvPolynomialMemP : CardAlgebraicIndependentCondition F) (existsNeZeroInjective : GeneralPositionMatrixCondition F) (existsAddSubgroup : AddSubgroupMatrixCondition_2 F) : AlgebrCondition (casesZero F) := fun T m R h x I τ f b xs n t sf => by
   classical
@@ -118,7 +118,7 @@ theorem aevalEqPolynomial (id : ContainsSpecialLinearCardCondition) (rtImpl : Su
   have matrixInProof_26 : ∀ a (Q : {Q // matrixInProof_9 (s.mvPolynomialInProof_3 12) Q ∧ eval (Sum.elim (inlEqPow m ξ) fun l => e (c (.inr l))) Q = 0}),
       ∑ l, e (D a (c l)) * eval (Sum.elim (inlEqPow m ξ) fun l => e (c (.inr l))) (pderiv l Q.1) = 0 := fun a ⟨_, u, z⟩ => by
     obtain ⟨Q, rfl⟩ := lift u
-    have := congrArg e (differentialEqAevalAeval (d1 a) (constantZeroImpl.algebraMapEqZero_7 (d1 a)) c Q)
+    have := congrArg e (differentialEqAevalAeval (d1 a) (AlmostAllPrimes.algebraMapEqZero_7 (d1 a)) c Q)
     rw [(map_eq_zero E).1 ((polynomialEqMvPolynomial Q).symm.trans z), (d1 a).aevalIff, map_zero, map_sum] at this
     exact (Finset.sum_congr rfl fun l _ => by rw [pderiv_map, polynomialEqMvPolynomial, map_mul]; rfl).trans this.symm
   have t1 : ∀ a b, e (D a (c (.inr (.inl b)))) = (1 : Matrix _ _ ℂ) a b := fun a b => by
@@ -136,7 +136,7 @@ theorem aevalEqPolynomial (id : ContainsSpecialLinearCardCondition) (rtImpl : Su
     exact congrArg (·.det ^ _) (Matrix.ext fun a b => congrArg e (d2 a (t' b)).symm)
   · rintro _ ⟨V, v1, v2, rfl⟩
     refine congrArg (·.det ^ _) (Matrix.ext fun a b => sub_eq_zero.1 (fderivEqZero_3 E c (fun l => V a l - e (D a (c l))) (fun P z => ?_) (.inr (.inr b))
-      fun D' d k => constantZeroImpl.aevalElim (hN ▸ d0 :) d (fun b => k (.inr (.inl b)) (sub_eq_zero.2 ((v2 a b).trans (t1 a b).symm))) _))
+      fun D' d k => AlmostAllPrimes.aevalElim (hN ▸ d0 :) d (fun b => k (.inr (.inl b)) (sub_eq_zero.2 ((v2 a b).trans (t1 a b).symm))) _))
     simp only [← polynomialEqMvPolynomial, ← pderiv_map]
     have := lc P ((eval_map _ _ _).symm.trans ((polynomialEqMvPolynomial P).trans (by rw [z, map_zero])))
     generalize map (algebraMap AlgebraicNumbersImpl ℂ) P = Q at this

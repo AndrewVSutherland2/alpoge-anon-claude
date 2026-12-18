@@ -15,13 +15,13 @@ open SubmoduleSystem SubmoduleSystem.Sub
 section Closed
 variable {T : ClosedSubmoduleSystem} {ρ : Type} [Fintype ρ]
 
-theorem scalarColumnImageMembership (v : ρ → ℤ) {U : T.Sub Unit} (h : U ∈ T.C Unit) : U.columnImage v ∈ T.C ρ := T.map_mem_C _ U h
+theorem columnImageMembership (v : ρ → ℤ) {U : T.Sub Unit} (h : U ∈ T.C Unit) : U.columnImage v ∈ T.C ρ := T.map_mem_C _ U h
 
 theorem hSSIdentityMem : T.o ∈ T.C Unit := by
   have h : T.o.pow Unit ∈ T.C Unit := ClosedSubmoduleSystem.hSSIdentityMem
   rwa [nIdentity] at h
 
-theorem scalarColumnImageIdentity_2 (t : ℝ) (v : ρ → ℤ) {U : T.Sub Unit} (h : U ∈ T.C Unit) :
+theorem columnImageIdentity_2 (t : ℝ) (v : ρ → ℤ) {U : T.Sub Unit} (h : U ∈ T.C Unit) :
     T.scale t (U.columnImage v) = (T.scale t U).columnImage v := ClosedSubmoduleSystem.mapMatrixEqUnits t _ h
 
 theorem relIdentity_64 {P P' V : T.Sub ρ} (hP : T.IsPure P) (hP' : T.IsPure P') (hV : V ∈ T.C ρ) (hVo : V ≤ T.o.pow ρ)
@@ -112,7 +112,7 @@ theorem grpOverEqENNReal {s : FilteredColumnSystem MixedAlphabetIndex ρ κ} (hs
     have h₁ : D.R.U (s.x i) ≤ D.R.U (s.x i) ⊓ (D.R.T.scale (s.β i) B).comap (Matrix.of fun j _ => s.v j i) := by
       refine hsup.2.2 _ (D.R.T.inf_comap_mem_C _ _ hU _ hB') ?_
       rintro _ ⟨a, rfl⟩
-      refine le_inf (hsup.2.1 _ ⟨a, rfl⟩) (comapSubmoduleIff.1 ?_)
+      refine le_inf (hsup.2.1 _ ⟨a, rfl⟩) (comapIff.1 ?_)
       have hb := (D.grpOverPrimes_2.pure ((Z.F (s.x i)).step a)).1.1
       have hS := (D.grpOverPrimes_2.pure (subInProof_19 s.v (fun i => Z.F (s.x i)) s.β (a + s.β i))).1.1
       have h₂ : (D.grpOverPrimes_2.grpOver ((Z.F (s.x i)).step a)).columnImage (fun j => s.v j i) ≤
@@ -121,17 +121,17 @@ theorem grpOverEqENNReal {s : FilteredColumnSystem MixedAlphabetIndex ρ κ} (hs
         simpa only [add_sub_cancel_right] using stepBoundInProof_18 s.v (fun i => Z.F (s.x i)) s.β (a + s.β i) i
       calc columnImage (fun j => s.v j i) (D.R.T.scale (-a) (D.R.mvPolynomialEqLam (s.x i) a))
           = D.R.T.scale (-a) ((D.grpOverPrimes_2.grpOver ((Z.F (s.x i)).step a)).columnImage fun j => s.v j i) := by
-            rw [scalarColumnImageIdentity_2 _ _ hb, D.hGrpOverIdentity_3 _ _ (hs.1 i)]
+            rw [columnImageIdentity_2 _ _ hb, D.hGrpOverIdentity_3 _ _ (hs.1 i)]
         _ ≤ D.R.T.scale (-a) (D.grpOverPrimes_2.grpOver (subInProof_19 s.v (fun i => Z.F (s.x i)) s.β (a + s.β i))) :=
-            (ClosedSubmoduleSystem.monotoneInProof _ (scalarColumnImageMembership _ hb) hS).2 h₂
+            (ClosedSubmoduleSystem.monotoneInProof _ (columnImageMembership _ hb) hS).2 h₂
         _ = D.R.T.scale (s.β i) (D.R.T.scale (-(a + s.β i)) _) := by
             rw [← ClosedSubmoduleSystem.singleEqMul _ _ hS]
             congr 1
             ring
         _ ≤ _ := (ClosedSubmoduleSystem.monotoneInProof _ (D.R.T.scale_mem_C _ _ hS) hB.1).2 (hupImpl _)
-    have h₃ : (D.R.U (s.x i)).columnImage (fun j => s.v j i) ≤ D.R.T.scale (s.β i) B := comapSubmoduleIff.2 (h₁.trans inf_le_right)
-    rw [← scalarColumnImageIdentity_2 _ _ hU]
-    refine ((ClosedSubmoduleSystem.monotoneInProof _ (scalarColumnImageMembership _ hU) hB').2 h₃).trans_eq ?_
+    have h₃ : (D.R.U (s.x i)).columnImage (fun j => s.v j i) ≤ D.R.T.scale (s.β i) B := comapIff.2 (h₁.trans inf_le_right)
+    rw [← columnImageIdentity_2 _ _ hU]
+    refine ((ClosedSubmoduleSystem.monotoneInProof _ (columnImageMembership _ hU) hB').2 h₃).trans_eq ?_
     rw [← ClosedSubmoduleSystem.singleEqMul _ _ hB.1, neg_add_cancel, ClosedSubmoduleSystem.sIdentity hB.1]
   refine ⟨B, hupImpl, ?_⟩
   have hidx := ClosedSubmoduleSystem.comapDistinctEqIntegralIdentity hAlgebraMapIdentity_8 hn

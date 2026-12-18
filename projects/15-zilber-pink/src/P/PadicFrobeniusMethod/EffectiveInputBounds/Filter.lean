@@ -3,7 +3,7 @@ import P.PadicFrobeniusMethod.FrobeniusLiftConnections.EvalGt
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.IdealInclusionFactorial
 import P.PureShimuraBounds.EffectiveWitnesses.CardMatrix
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.MemOffDiagDetNeZeroOfLeftInverse
-import P.PadicFrobeniusMethod.FrobeniusEigenvalues.RelativeInequalityAt
+import P.PadicFrobeniusMethod.FrobeniusEigenvalues.LargePrimePredAt
 import P.PureShimuraBounds.ZariskiClosureBounds.AffineHeight
 import P.PadicFrobeniusMethod.EffectiveInputBounds.SubalgebraCondition
 import P.PadicFrobeniusMethod.EffectiveInputBounds.DetMatrixCondition
@@ -30,7 +30,7 @@ class filterInProof_5 : Prop where
 namespace endInProof
 theorem valuationIdentityForAllData (o : PowerSeriesExpansions.SubmoduleMvPowerSeriesCondition) : SubmoduleMatrixCondition_13 := fun s a => natDegreeNeEval_2 9 (o s a) fun R b h => MvPowerSeriesSliceCondition.matrixHK s R b h a
 theorem valuationIdentity_10 (o : PowerSeriesExpansions.NumberFieldValuationSubringCondition) : SubmoduleMatrixCondition_14 := fun s => matrixGt_32 15 (o s) fun _ b h =>
-  let ⟨c, a, r, d, e⟩ := EvalMonomialProdPUnitTheory.evalGtBound (EvalMonomialProdPUnitTheory.bindEqAdd K.ForAllDataInProof.intermediateFieldInProof_10 K.ForAllDataInProof.affineHeightImpl aevalIff_2) s b (s.hH.2.1 ▸ h); ⟨c, a, r, ValInvImpTheory.up d, e⟩
+  let ⟨c, a, r, d, e⟩ := EvalMonomialProdPUnitTheory.evalGtBound (EvalMonomialProdPUnitTheory.bindEqAdd K.ForAllDataInProof.intermediateFieldInProof_10 K.ForAllDataInProof.size_bound_of_algebraic_over aevalIff_2) s b (s.hH.2.1 ▸ h); ⟨c, a, r, ValInvImpTheory.up d, e⟩
 theorem powGtAddGt (_ : PowerSeriesExpansions.MatrixConditionSubringCondition) : MatrixSubringCondition_22 := fun d J => ⟨(2 * d + 2 * (J + 1) ^ d + 6) * ((J + 1) ^ d + 1), EvalMonomialProdPUnitTheory.powGt_59 d J⟩
 theorem addGtAevalIdentity (_ : PowerSeriesExpansions.FiniteDimensionalNumberField_2) : MatrixSubringCondition_38 := fun n => ⟨n * n + n + 4 + (2 * (n + 2) + 3), EvalMonomialProdPUnitTheory.addGt_90 n⟩
 theorem topEquivFin (o : IntegralBoundCenCondition) : SubalgebraStdCondition := fun n l H σ => natDegreeNeEval_2 9 (o n l H σ) fun R b h => TotalDegreeOneMemRangeSuccIffTheory.idealInclusionFactorial o n l H σ R b h.2.2

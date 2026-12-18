@@ -188,7 +188,7 @@ theorem grpProperLift {K M : intermediateFieldAlgebraicClosure_2} [NumberField K
         IsAlgClosedValuationPrimesCondition.SubmoduleCondition_41 ε π φ γ) :
     ∃ (L : intermediateFieldAlgebraicClosure_2) (_ : NumberField L) (y : ExplicitAbelianVarieties.MatrixRootIntermediateFieldData g R L), y.Ω = W ∧
       finrank ℚ L ≤ factorialInProof_4 n ∧
-      Real.log |(discr L : ℝ)| ≤ towerConstImpl (factorialInProof_4 n) *
+      Real.log |(discr L : ℝ)| ≤ discrBoundConst (factorialInProof_4 n) *
         (∑ w ∈ S, Real.log (Ideal.absNorm w.asIdeal) + Real.log |(discr K : ℝ)| + 1) := by
   obtain ⟨L, _, y, h₁, h₂, -, h₃⟩ :=
     liftNumberField_2 hK hA hR idealAbsNorm_16 hRDivisibility_2 good z hg hm hmn lift

@@ -10,7 +10,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.ProdGt
 import P.ClassFieldTheory.ExplicitFormulaBounds.ProdEqSum
 import P.ClassFieldTheory.ExplicitFormulaBounds.LSeriesSummable
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace AnalyticOrderNatAtLogDerivTheory
 
@@ -156,4 +156,4 @@ theorem sumEqLSeries {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ) (c : 
 
 end AnalyticOrderNatAtLogDerivTheory
 end Core
-end DeductionImpl
+end ClassFieldTheory

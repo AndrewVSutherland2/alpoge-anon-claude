@@ -14,7 +14,7 @@ def TendstoFinsetSumCondition.leRfl (g : TendstoFinsetSumCondition) (i₀ i₁ :
   hOneBound_4 := fun _ => le_rfl
   φ_one := fun _ _ => rfl
 
-def TowerConstantsImpl.cardBoundLeRfl {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) (iA : ℕ) : DepTauCardDepData g where
+def AntitoneWindowProfile.cardBoundLeRfl {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) (iA : ℕ) : DepTauCardDepData g where
   φ := fun _ => 1
   f := fun i => if i < iA then t.cardBound_2 i else 0
   hOneBound_4 := fun _ => le_rfl
@@ -74,10 +74,10 @@ theorem TendstoFinsetSumCondition.leRflEqIcoIndicator (g : TendstoFinsetSumCondi
     rw [if_neg]
     split_ifs <;> omega
 
-theorem TowerConstantsImpl.ofApplyIdentity {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) {iA : ℕ} (h : iA ≤ g.K) :
+theorem AntitoneWindowProfile.ofApplyIdentity {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) {iA : ℕ} (h : iA ≤ g.K) :
     (t.cardBoundLeRfl iA).of_applyInProof = t.rangeCardBound iA := by
   funext m μ
-  simp only [DepTauCardDepData.of_applyInProof, TowerConstantsImpl.rangeCardBound, TowerConstantsImpl.cardBoundLeRfl, one_mul]
+  simp only [DepTauCardDepData.of_applyInProof, AntitoneWindowProfile.rangeCardBound, AntitoneWindowProfile.cardBoundLeRfl, one_mul]
   rw [← Finset.sum_range_add_sum_Ico _ h]
   have hz : ∑ i ∈ Finset.Ico iA g.K, (if m < (if i < iA then t.cardBound_2 i else 0) then
       (g.tendstoGtElimDistinct i).indicator (1 : ℝ → ℝ≥0) μ else 0) = 0 := by
@@ -130,18 +130,18 @@ theorem DepTauCardDepData.measurableConditionOfApply {g : TendstoFinsetSumCondit
     intro i _
     rw [if_neg (by have := h i; omega)]
 
-theorem icoIndicatorIdentity {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) {iA tA : ℕ} (hK : g.K ≤ 2 * L)
+theorem icoIndicatorIdentity {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) {iA tA : ℕ} (hK : g.K ≤ 2 * L)
     (hL : L ≤ iA) (hIABound : iA ≤ tA) (htA : tA ≤ g.K) (h1 : ∀ i, iA ≤ i → i < tA → t.finiteTypeEqSpec i = 1)
     (h0 : ∀ i, tA ≤ i → t.finiteTypeEqSpec i = 0) : g.icoIndicator iA tA + t.rangeCardBound iA = t.rangeCardBound g.K := by
   funext m μ
-  simp only [Pi.add_apply, TowerConstantsImpl.rangeCardBound, TendstoFinsetSumCondition.icoIndicator]
+  simp only [Pi.add_apply, AntitoneWindowProfile.rangeCardBound, TendstoFinsetSumCondition.icoIndicator]
   rw [← Finset.sum_range_add_sum_Ico _ (hIABound.trans htA), add_comm]
   congr 1
   have complexInProof_14 : ∀ i ∈ Finset.Ico iA g.K, t.cardBound_2 i = if i < tA then 1 else 0 := by
     intro i hi
     obtain ⟨hi1, hi2Impl⟩ := Finset.mem_Ico.mp hi
     have hz : t.finiteTypeEqSpec (i + L) = 0 := t.zero _ (by omega)
-    simp only [TowerConstantsImpl.cardBound_2, hz, Nat.sub_zero]
+    simp only [AntitoneWindowProfile.cardBound_2, hz, Nat.sub_zero]
     split_ifs with hc
     · exact h1 i hi1 hc
     · exact h0 i (not_lt.mp hc)

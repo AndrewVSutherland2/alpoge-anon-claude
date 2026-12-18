@@ -65,9 +65,9 @@ private theorem depBound_27 {t : WittCoordinatePolynomials.elimInr dep → ℕ} 
       S.existsAlgebraicIndepOnInjective t (S.X.M S.P ⊓ Y ((aevalEqZero_3 dep T).card * S.P.A - θ) ⊔ S.X.idealMvPowerSeries S.P) := by
   obtain ⟨x, e, realInProof_21, tr, mv⟩ := hY.move
   rw [← realInProof_21.2 _ S.cutValuePosLe]
-  refine singleIdentityIffScalarColumnImage.2 ?_
+  refine singleIdentityIffColumnImage.2 ?_
   rintro _ ⟨_, ⟨φ, hφ, rfl⟩, rfl⟩
-  exact S.scalarColumnImageBound_8 h φ le_sup_right (depLeLift_2 S h T θ tr mv hφ)
+  exact S.columnImageBound_8 h φ le_sup_right (depLeLift_2 S h T θ tr mv hφ)
 
 private theorem depBound_29 {y : ι → WittVectorSubfieldCarrier S.p} {T : Finset ι} {Y : ℝ → S.Ω.Sub Unit} (hY : SubLenAevalIdentityDepData S y T Y)
     {θ θ' : ℝ} (hθ : θ ≤ θ') :

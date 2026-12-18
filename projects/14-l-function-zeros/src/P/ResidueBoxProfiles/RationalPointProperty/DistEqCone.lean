@@ -120,7 +120,7 @@ theorem PairMemDomUpperData.distEqCone_2 (w : PairMemDomUpperData) {P : Nat.Prim
   have mkRep : ∀ C : σ → ℕ → ℝ → ℝ≥0, w.lNeCard P n C E =
       (w.core P).evalEqZero_2 (Cone.lNeCard (w.sys P hP) n C fun o α => E α o) := fun C => by
     unfold PairMemDomUpperData.lNeCard Cone.lNeCard
-    simp only [PairMemDomUpperData.coneImpl, dif_pos hP]
+    simp only [PairMemDomUpperData.localDigitFiltration, dif_pos hP]
     exact (ArithmeticProofFramework.ResidueGeometry.DisjointLeftFactTheory.spanIdentity_16 _ _ _ _).symm
   rw [mkRep A, mkRep B, (w.core P).isometryInProof.dist_eq]
   exact Cone.distEqCone (w.sys P hP) hA hB hE

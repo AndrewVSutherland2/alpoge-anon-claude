@@ -30,16 +30,16 @@ theorem submoduleMatrixSubring_3 (G : DomIntegralIdentityFinFaceData) (l : submo
         exact aevalEqZero_26 y mvPolynomialSubring (toCIdentity_2 M p ▸ hp.2 P x)
       · rwa [toCIdentity_2, tIdentity_3 (inv_mul_cancel₀ n)]
       · rw [tIdentity_3 (inv_mul_cancel₀ n)]; exact oneNeZeroOneSmul _⟩
-  have sub : {W | OptimalSubvarieties.Optimal (detEqUniv g r) (zilberPinkConjectureEqForms Γ) (SubmoduleSpanSubgroupCondition Γ) V W} ⊆ (fun W' => isGaloisLeFinrank (ArithmeticActionSubgroupCondition Γ)
+  have sub : {W | OptimalSubvarieties.Optimal (detEqUniv g r) (jacobiForms Γ) (SubmoduleSpanSubgroupCondition Γ) V W} ⊆ (fun W' => isGaloisLeFinrank (ArithmeticActionSubgroupCondition Γ)
       {p ∈ detEqUniv g r | aevalEqPolynomial_2 (M : ℚ)⁻¹ p ∈ W'}) '' {W | NcardUnivCondition M _ W} := fun W o => let ⟨⟨W', x, y, _⟩, _⟩ := supportEqUpdate W o; ⟨W', x, y.symm⟩
   refine ⟨(w1Impl.image _).subset sub, ((Set.ncard_le_ncard sub (w1Impl.image _)).trans (Set.ncard_image_le w1Impl)).trans
     (w2Impl.trans ((Nat.le_mul_self ω).trans n2Impl)), fun W o c => ?_⟩
   obtain ⟨-, powBoundInProof_8⟩ := supportEqUpdate W o
   obtain ⟨j, P, p1, p2, p3Impl, primrecGtPair⟩ := mulNeIsHomogeneous (x := fun T => co M T ∘ c) (w1Impl.subset (Set.sep_subset _ fun W' =>
-    F.dim (detEqUniv g r) (F.isHomogeneousIdentity (co M)) W' = OptimalSubvarieties.dim (detEqUniv g r) (zilberPinkConjectureEqForms Γ) W))
+    F.dim (detEqUniv g r) (F.isHomogeneousIdentity (co M)) W' = OptimalSubvarieties.dim (detEqUniv g r) (jacobiForms Γ) W))
     ((Set.ncard_le_ncard (Set.sep_subset _ _) w1Impl).trans w2Impl) fun W' h => by
       have := submoduleExpSym W' h.1
-      rw [matrixInProof_45.zilberPinkConjectureEqToL, h.2] at this
+      rw [matrixInProof_45.algDim, h.2] at this
       exact this c
   refine ⟨j, P, by exact_mod_cast p1.trans n2Impl, p2, p3Impl, fun T t => ?_⟩
   obtain ⟨W', y1Impl, y2, hRLeY⟩ := powBoundInProof_8 T t
@@ -105,7 +105,7 @@ theorem ratFunc_34 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k 
     F.dim (detEqUniv g (n + 1)) (F.isHomogeneousIdentity (co M)) W' = OptimalSubvarieties.dim (aevalIdentity_23 g n) (fromRowsInProof Γ n) W + 1))
     ((Set.ncard_le_ncard (Set.sep_subset _ _) w1Impl).trans w2Impl) fun W' h => by
       have := submoduleExpSym W' h.1
-      rw [matrixInProof_45.zilberPinkConjectureEqToL, h.2] at this
+      rw [matrixInProof_45.algDim, h.2] at this
       exact this c
   refine ⟨j, Q, by exact_mod_cast p1.trans n2Impl, p2, p3Impl, fun p hp t => ?_⟩
   obtain ⟨W', y1Impl, y2, hRLeY⟩ := powBoundInProof_8 p hp

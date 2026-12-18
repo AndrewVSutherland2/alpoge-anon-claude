@@ -90,7 +90,7 @@ theorem matrixEqOne_69 (F : Type) [Field F] (e : ℕ) :
   ext i j
   simp [Matrix.mul_apply, inclRightMatrix, Matrix.one_apply, eq_comm]
 
-theorem comapSubmoduleEqA_4 {R : Type} [CommRing R] {M : SubmoduleSystem.{u} R} {ι κ : Type} [Fintype ι]
+theorem comapEqA_4 {R : Type} [CommRing R] {M : SubmoduleSystem.{u} R} {ι κ : Type} [Fintype ι]
     [Fintype κ]
     [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1) (A : M.Sub ι) :
         (A.map t).comap t = A := by
@@ -120,7 +120,7 @@ theorem matrixSubmoduleSystem : SubDegCondition_5 := by
       (S.map (intMatrixCast A.F (inclRightMatrix (Fin 1) (Fin e)))).map (reindexMatrix A.F (mvPolynomialInProof_275 e)) := by
     rw [SubmoduleSystem.Sub.hIdentity, matrixIdentity_547]
   have cut := A.dg.cut _ hY
-  rw [comapSubmoduleEqA_4 (matrixEqOne_69 A.F e)] at cut
+  rw [comapEqA_4 (matrixEqOne_69 A.F e)] at cut
   have left := A.dg.nonpos _ (SubmoduleSystem.GeneratedBy.map (intMatrixCast A.F (projLeftMatrix (Fin 1) (Fin e))) hY)
   have tau : 0 ≤ A.B.rankLeMinpoly (projLeftMatrix (Fin 1) (Fin e)) (S.map (intMatrixCast A.F (inclRightMatrix (Fin 1) (Fin e)))) :=
     tsum_nonneg fun ℓ => mul_nonneg (Real.log_nonneg (by exact_mod_cast ℓ.2.one_lt.le))
@@ -160,8 +160,8 @@ theorem subIdentity_115 (A : SubmoduleMaskElimMaskData) {k : ℕ} (E : A.B.Suppo
     E.sections (e + 1) ⊓ (⊥ : A.M.Sub Unit).comap (intMatrixCast A.F (PadicValIntPureTheory.ev 0 (e + 1))) =
       (E.sections e).map (intMatrixCast A.F (PadicValIntPureTheory.renameLeAdd e)) := by
   have off : E.subalgebraMvPolynomial (0, -1) := ⟨by simp, fun v => by simpa [Data.natDegreeNeEval] using h₀.2 v⟩
-  rw [matrixIdentity_525, matrixIdentity_388, submoduleSystemSub_2 (by simp), neg_zero, ← E.comapSubmoduleIdentity_5 off e,
-      SubmoduleSystem.Sub.comapSubmoduleEqSub,
+  rw [matrixIdentity_525, matrixIdentity_388, submoduleSystemSub_2 (by simp), neg_zero, ← E.comapIdentity_5 off e,
+      SubmoduleSystem.Sub.comapEqSub,
     inf_comm]
 
 theorem addEqStepInProof_2 (A : SubmoduleMaskElimMaskData) {k : ℕ} (E : A.B.SupportMonomialDataMatrixDegData k) (h₀ : E.subalgebraMvPolynomial (0, 1)) (e : ℕ) :

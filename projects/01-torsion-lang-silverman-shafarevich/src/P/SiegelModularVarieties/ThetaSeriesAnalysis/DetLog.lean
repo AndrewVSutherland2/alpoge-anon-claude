@@ -12,13 +12,13 @@ open SiegelModularVarieties.N (MatrixDiagonalCondition)
 open scoped ContDiff
 variable {g : ℕ}
 
-theorem powLeNonnegative (g : ℕ) : 4 * ((g + 1 : ℝ) ^ (g + 1) * 4 ^ g) ^ 2 ≤ nonnegativeInProof g ∧ (7 * g + 1 : ℝ) ^ g ≤ nonnegativeInProof g ∧
-    4 * ((g + 1 : ℝ) * 4 ^ g) ≤ nonnegativeInProof g ∧ (16 : ℝ) ≤ nonnegativeInProof g := by
-  have h1 : 4 * ((g + 1) * 4 ^ g) ≤ nonnegativeInProof g := le_trans (Nat.mul_le_mul_left 4 ((Nat.mul_le_mul_right _
+theorem powLeNonnegative (g : ℕ) : 4 * ((g + 1 : ℝ) ^ (g + 1) * 4 ^ g) ^ 2 ≤ siegelSetConst g ∧ (7 * g + 1 : ℝ) ^ g ≤ siegelSetConst g ∧
+    4 * ((g + 1 : ℝ) * 4 ^ g) ≤ siegelSetConst g ∧ (16 : ℝ) ≤ siegelSetConst g := by
+  have h1 : 4 * ((g + 1) * 4 ^ g) ≤ siegelSetConst g := le_trans (Nat.mul_le_mul_left 4 ((Nat.mul_le_mul_right _
     (Nat.le_self_pow (Nat.succ_ne_zero g) _)).trans (Nat.le_self_pow two_ne_zero _))) (topEqLam g).1
-  have h2 : 2 ^ 4 ≤ nonnegativeInProof g := Nat.pow_le_pow_right two_pos (by nlinarith)
-  have h3 : _ ≤ nonnegativeInProof g := (topEqLam g).1
-  have h4 : _ ≤ nonnegativeInProof g := (topEqLam g).2
+  have h2 : 2 ^ 4 ≤ siegelSetConst g := Nat.pow_le_pow_right two_pos (by nlinarith)
+  have h3 : _ ≤ siegelSetConst g := (topEqLam g).1
+  have h4 : _ ≤ siegelSetConst g := (topEqLam g).2
   exact ⟨by exact_mod_cast h3, by exact_mod_cast h4, by exact_mod_cast h1, by exact_mod_cast h2⟩
 
 theorem symLeMin (v : submoduleInProof_9 g) {i j : Fin g} (h : i ≤ j) : sym v i j = v ⟨(i, j), h⟩ := dif_pos h
@@ -45,30 +45,30 @@ theorem matrixBound_109 {t : EncArrTopEncData g → ℝ} {v : submoduleInProof_9
   rw [matrixInProof_43, symLeMin v l, ← pointSubmoduleIdentity_3 t ⟨(i, j), l⟩, ← sub_im]
   exact (abs_im_le_norm _).trans ((norm_le_pi_norm (v - mvPolynomialPolynomial_3 t) _).trans (mem_closedBall_iff_norm.1 h))
 
-theorem matrixBound_61 {t : EncArrTopEncData g → ℝ} {v : submoduleInProof_9 g} (h : v ∈ closedBall (mvPolynomialPolynomial_3 t) (1 / (nonnegativeInProof g : ℝ) ^ 3)) :
+theorem matrixBound_61 {t : EncArrTopEncData g → ℝ} {v : submoduleInProof_9 g} (h : v ∈ closedBall (mvPolynomialPolynomial_3 t) (1 / (siegelSetConst g : ℝ) ^ 3)) :
     v ∈ mvPowerSeries g ∧ ∀ i, ddImpl i t ≤ 2 * matrixInProof_43 v i i := by
   obtain ⟨a, b, c, d⟩ := isOpenMemTarget (Y := matrixInProof_43 v) (aevalIdentity t) (one_le_pow₀ (by norm_num)) (ptsLeDetIdentity t) (powLeNonnegative g).1 (matrixBound_109 h)
   refine ⟨⟨b, c, d, fun p => ?_⟩, a⟩
   have h1 := (abs_re_le_norm _).trans ((norm_le_pi_norm (v - mvPolynomialPolynomial_3 t) p).trans (mem_closedBall_iff_norm.1 h))
-  have h2 : 1 / (nonnegativeInProof g : ℝ) ^ 3 ≤ 1 := div_le_one_of_le₀ (one_le_pow₀ (by linarith [(powLeNonnegative g).2.2.2])) (by positivity)
+  have h2 : 1 / (siegelSetConst g : ℝ) ^ 3 ≤ 1 := div_le_one_of_le₀ (one_le_pow₀ (by linarith [(powLeNonnegative g).2.2.2])) (by positivity)
   rw [Pi.sub_apply, sub_re, matrixLogIdentity] at h1
   linarith [abs_sub_abs_le_abs_sub (v p).re (matrixLog p t), show |matrixLog p t| < 1 from oneStrictBound_14 _]
 
 theorem nonnegativeBound_11 {v Δ : submoduleInProof_9 g} {a : ℝ} (a0 : 0 ≤ a) (h : ∀ p : matrixInProof_34 g, ‖Δ p‖ ≤ a * min (matrixInProof_43 v p.1.1 p.1.1) (matrixInProof_43 v p.1.2 p.1.2) ^ 2) :
-    minAnalyticAt v Δ ≤ (nonnegativeInProof g : ℝ) ^ 2 / 2 * a := by
+    minAnalyticAt v Δ ≤ (siegelSetConst g : ℝ) ^ 2 / 2 * a := by
   refine (sum_le_card_nsmul _ _ a fun p _ => div_le_of_le_mul₀ (sq_nonneg _) a0 (h p)).trans ?_
   rw [nsmul_eq_mul]
   refine mul_le_mul_of_nonneg_right ((Nat.cast_le.2 (cardLeMul_5 g)).trans ?_) a0
   have h1 := (powLeNonnegative g).2.2.1
   have h2 : (1 : ℝ) ≤ 4 ^ g := one_le_pow₀ (by norm_num)
   have h3 : (0 : ℝ) ≤ g := g.cast_nonneg
-  have h4 : 4 * (g : ℝ) ≤ nonnegativeInProof g := by nlinarith
+  have h4 : 4 * (g : ℝ) ≤ siegelSetConst g := by nlinarith
   push_cast
   nlinarith
 
-theorem nonnegativeLeMul {v Δ : submoduleInProof_9 g} (hvImpl : v ∈ mvPowerSeries g) {a : ℝ} (a0 : 0 ≤ a) (h : ∀ p, ‖Δ p‖ ≤ a) : 1 / (nonnegativeInProof g : ℝ) ^ 4 * minAnalyticAt v Δ ≤ 1 / 2 * a := by
-  have inlInr_2 : (0 : ℝ) < nonnegativeInProof g := by linarith [(powLeNonnegative g).2.2.2]
-  refine (mul_le_mul_of_nonneg_left (nonnegativeBound_11 (a := a * (nonnegativeInProof g : ℝ) ^ 2) (by positivity) fun p => (h p).trans ?_)
+theorem nonnegativeLeMul {v Δ : submoduleInProof_9 g} (hvImpl : v ∈ mvPowerSeries g) {a : ℝ} (a0 : 0 ≤ a) (h : ∀ p, ‖Δ p‖ ≤ a) : 1 / (siegelSetConst g : ℝ) ^ 4 * minAnalyticAt v Δ ≤ 1 / 2 * a := by
+  have inlInr_2 : (0 : ℝ) < siegelSetConst g := by linarith [(powLeNonnegative g).2.2.2]
+  refine (mul_le_mul_of_nonneg_left (nonnegativeBound_11 (a := a * (siegelSetConst g : ℝ) ^ 2) (by positivity) fun p => (h p).trans ?_)
     (by positivity)).trans_eq (by field_simp)
   rw [mul_assoc, ← mul_pow, mul_min_of_nonneg _ _ inlInr_2.le]
   exact le_mul_of_one_le_right a0 (one_le_pow₀ (le_min (hvImpl.1 _).le (hvImpl.1 _).le))
@@ -77,30 +77,30 @@ theorem contDiffGt_7 (p : matrixInProof_34 g) : ContDiff ℝ ω fun t => mvPolyn
   contDiffInProof_5 (by simp only [matrixLogIdentity]; exact contDiffInProof_4 (addMemContDiff g).2 (powBoundInProof_348 (expMemSubmodule (.inl p))))
     (by simp only [pointSubmoduleIdentity_3]; exact contDiffInProof_4 (addMemContDiff g).2 (intermediateFieldGt (List.subset_append_right _ (SubmoduleFinrankCondition g)) (pointSubmoduleMemPow p.1.1 p.1.2)))
 
-theorem detLog {ψ : submoduleInProof_9 g → submoduleInProof_9 g} {δ : matrixInProof_34 g → submoduleInProof_9 g → submoduleInProof_9 g} (hs : ∀ p, matrixInProof_24 (fun _ => 1 / (nonnegativeInProof g : ℝ) ^ 4) fun v => ψ v p)
+theorem detLog {ψ : submoduleInProof_9 g → submoduleInProof_9 g} {δ : matrixInProof_34 g → submoduleInProof_9 g → submoduleInProof_9 g} (hs : ∀ p, matrixInProof_24 (fun _ => 1 / (siegelSetConst g : ℝ) ^ 4) fun v => ψ v p)
     (hd : ∀ k, ∀ v ∈ mvPowerSeries g, δ k v + fderiv ℂ ψ v (δ k v) = Pi.single k 1) :
     ∃ T : (EncArrTopEncData g → ℝ) → submoduleInProof_9 g, ContDiff ℝ ω T ∧ (∀ t, T t ∈ mvPowerSeries g ∧ T t + ψ (T t) = mvPolynomialPolynomial_3 t) ∧
       (∀ p, MatrixDiagonalCondition p → ∃ t, sym (T t) = p) ∧
       (∀ t ξ, fderiv ℝ T t ξ = ∑ k, fderiv ℝ (fun t => mvPolynomialPolynomial_3 t k) t ξ • δ k (T t)) ∧
       ∀ t ξ Λ, 0 ≤ Λ → (∀ p, |fderiv ℝ (matrixLog p) t ξ| ≤ Λ) → (∀ i j, |fderiv ℝ (isUnitIffEval i j) t ξ| ≤ Λ) →
-        (∀ k : Fin g, |fderiv ℝ (eeImpl (k + 1)) t ξ| ≤ Λ) → minAnalyticAt (T t) (fderiv ℝ T t ξ) ≤ (nonnegativeInProof g : ℝ) ^ 7 * Λ := by
+        (∀ k : Fin g, |fderiv ℝ (eeImpl (k + 1)) t ξ| ≤ Λ) → minAnalyticAt (T t) (fderiv ℝ T t ξ) ≤ (siegelSetConst g : ℝ) ^ 7 * Λ := by
   obtain ⟨-, n2Impl, toNNRealSubmodule, powBoundInProof_3⟩ := powLeNonnegative g
-  have inlInr_2 : (0 : ℝ) < nonnegativeInProof g := by linarith
+  have inlInr_2 : (0 : ℝ) < siegelSetConst g := by linarith
   have c1 : (1 : ℝ) ≤ 4 ^ g := one_le_pow₀ (by norm_num)
   have g0Impl : (0 : ℝ) ≤ g := g.cast_nonneg
-  have cN : 4 * (4 : ℝ) ^ g ≤ nonnegativeInProof g := by nlinarith
-  have constInProof : 3 * (g : ℝ) + 1 ≤ nonnegativeInProof g := by nlinarith
-  have e0 : 0 < 1 / (nonnegativeInProof g : ℝ) ^ 4 := by positivity
-  have e1 : 1 / (nonnegativeInProof g : ℝ) ^ 3 = nonnegativeInProof g * (1 / (nonnegativeInProof g : ℝ) ^ 4) := by field_simp
-  have e2 : (nonnegativeInProof g : ℝ) ^ 2 * ((nonnegativeInProof g : ℝ) ^ 2 * (1 / (nonnegativeInProof g : ℝ) ^ 4)) = 1 := by field_simp
+  have cN : 4 * (4 : ℝ) ^ g ≤ siegelSetConst g := by nlinarith
+  have constInProof : 3 * (g : ℝ) + 1 ≤ siegelSetConst g := by nlinarith
+  have e0 : 0 < 1 / (siegelSetConst g : ℝ) ^ 4 := by positivity
+  have e1 : 1 / (siegelSetConst g : ℝ) ^ 3 = siegelSetConst g * (1 / (siegelSetConst g : ℝ) ^ 4) := by field_simp
+  have e2 : (siegelSetConst g : ℝ) ^ 2 * ((siegelSetConst g : ℝ) ^ 2 * (1 / (siegelSetConst g : ℝ) ^ 4)) = 1 := by field_simp
   have analyticAtGtPolynomial : ∀ v ∈ mvPowerSeries g, AnalyticAt ℂ ψ v := fun v hvImpl => AnalyticAt.pi fun p => (hs p v hvImpl).1
-  have dp : ∀ v ∈ mvPowerSeries g, ∀ Δ p, ‖fderiv ℂ ψ v Δ p‖ ≤ 1 / (nonnegativeInProof g : ℝ) ^ 4 * minAnalyticAt v Δ := fun v hvImpl Δ p => by
+  have dp : ∀ v ∈ mvPowerSeries g, ∀ Δ p, ‖fderiv ℂ ψ v Δ p‖ ≤ 1 / (siegelSetConst g : ℝ) ^ 4 * minAnalyticAt v Δ := fun v hvImpl Δ p => by
     rw [show fderiv ℂ ψ v = _ from fderiv_pi fun p => (hs p v hvImpl).1.differentiableAt]
     exact (hs p v hvImpl).2.2 Δ
   have hf : ∀ v ∈ mvPowerSeries g, ∀ Δ, ‖fderiv ℂ ψ v Δ‖ ≤ 1 / 2 * ‖Δ‖ := fun v hvImpl Δ => (pi_norm_le_iff_of_nonneg (by positivity)).2
     fun p => (dp v hvImpl Δ p).trans (nonnegativeLeMul hvImpl (norm_nonneg _) (norm_le_pi_norm Δ))
-  have smImpl : ∀ v ∈ mvPowerSeries g, ‖ψ v‖ ≤ 1 / (nonnegativeInProof g : ℝ) ^ 4 := fun v hvImpl => (pi_norm_le_iff_of_nonneg e0.le).2 fun p => (hs p v hvImpl).2.1
-  obtain ⟨τ, hτ⟩ := fderivIdentity (R := mvPowerSeries g) (ψ := ψ) (ρ := 1 / (nonnegativeInProof g : ℝ) ^ 3) (by positivity) fun v hvImpl =>
+  have smImpl : ∀ v ∈ mvPowerSeries g, ‖ψ v‖ ≤ 1 / (siegelSetConst g : ℝ) ^ 4 := fun v hvImpl => (pi_norm_le_iff_of_nonneg e0.le).2 fun p => (hs p v hvImpl).2.1
+  obtain ⟨τ, hτ⟩ := fderivIdentity (R := mvPowerSeries g) (ψ := ψ) (ρ := 1 / (siegelSetConst g : ℝ) ^ 3) (by positivity) fun v hvImpl =>
     ⟨analyticAtGtPolynomial v hvImpl, (smImpl v hvImpl).trans (by rw [e1]; nlinarith), hf v hvImpl⟩
   replace hτ := fun t => hτ (mvPolynomialPolynomial_3 t) fun v hvImpl => (matrixBound_61 hvImpl).1
   have mulBoundInProof : ContDiff ℝ ω (mvPolynomialPolynomial_3 (g := g)) := contDiff_pi.2 contDiffGt_7
@@ -127,18 +127,18 @@ theorem detLog {ψ : submoduleInProof_9 g → submoduleInProof_9 g} {δ : matrix
       (fun q => (s2 _ _).trans_lt (by norm_num)) a1 a3 a4Impl ackBound_2 ackBound_3 (fun i => by linarith [a4Impl i]) fun i j h => by simp [analyticAtInProof i j h]
     have e := maxIdentity_10 b1Impl b3Impl
     have dfInProof : isTranscendenceBasisEqTrdeg p ∈ mvPowerSeries g := (matrixBound_61 (t := t0) (by rw [e]; exact mem_closedBall_self (by positivity))).1
-    have nb : isTranscendenceBasisEqTrdeg p + ψ (isTranscendenceBasisEqTrdeg p) ∈ closedBall (mvPolynomialPolynomial_3 t0) (1 / (nonnegativeInProof g : ℝ) ^ 4) := by
+    have nb : isTranscendenceBasisEqTrdeg p + ψ (isTranscendenceBasisEqTrdeg p) ∈ closedBall (mvPolynomialPolynomial_3 t0) (1 / (siegelSetConst g : ℝ) ^ 4) := by
       rw [e, mem_closedBall, dist_self_add_left]; exact smImpl _ dfInProof
-    have dl : ∀ i, 8 * (nonnegativeInProof g * (1 / (nonnegativeInProof g : ℝ) ^ 4)) ≤ d i := fun i => by
+    have dl : ∀ i, 8 * (siegelSetConst g * (1 / (siegelSetConst g : ℝ) ^ 4)) ≤ d i := fun i => by
       have := (ptsLeDetIdentity t0).one i
       simp only [b2Impl, analyticAtInProof i i le_rfl, a1, mul_one] at this
       refine le_of_mul_le_mul_left ?_ inlInr_2
-      have k : 0 < (nonnegativeInProof g : ℝ) ^ 2 * (1 / (nonnegativeInProof g : ℝ) ^ 4) := by positivity
-      nlinarith [mul_le_mul_of_nonneg_right cN (a4Impl i).le, mul_le_mul_of_nonneg_right (show 2 ≤ (nonnegativeInProof g : ℝ) ^ 2 by nlinarith) k.le]
+      have k : 0 < (siegelSetConst g : ℝ) ^ 2 * (1 / (siegelSetConst g : ℝ) ^ 4) := by positivity
+      nlinarith [mul_le_mul_of_nonneg_right cN (a4Impl i).le, mul_le_mul_of_nonneg_right (show 2 ≤ (siegelSetConst g : ℝ) ^ 2 by nlinarith) k.le]
     have η := mul_le_mul_of_nonneg_right n2Impl e0.le
     obtain ⟨t, c1, -, c3Impl⟩ := pointSubmoduleIdentity_2 (Y := matrixInProof_43 (isTranscendenceBasisEqTrdeg p + ψ (isTranscendenceBasisEqTrdeg p))) (fun q => ((isTranscendenceBasisEqTrdeg p + ψ (isTranscendenceBasisEqTrdeg p)) q).re) (fun q => by
         have k1Impl := (abs_re_le_norm _).trans ((norm_le_pi_norm _ q).trans (smImpl _ dfInProof))
-        have k2Impl : 1 / (nonnegativeInProof g : ℝ) ^ 4 < 1 / 2 := one_div_lt_one_div_of_lt two_pos
+        have k2Impl : 1 / (siegelSetConst g : ℝ) ^ 4 < 1 / 2 := one_div_lt_one_div_of_lt two_pos
           (lt_of_lt_of_le (by linarith) (le_self_pow₀ (by linarith) four_ne_zero))
         rw [Pi.add_apply, add_re]
         exact (abs_add_le _ _).trans_lt (by linarith [show |(isTranscendenceBasisEqTrdeg p q).re| ≤ 1 / 2 from s2 _ _])) a1 a3 a4Impl ackBound_2 ackBound_3 dl
@@ -155,18 +155,18 @@ theorem detLog {ψ : submoduleInProof_9 g → submoduleInProof_9 g} {δ : matrix
     have k2Impl : minAnalyticAt (τ (mvPolynomialPolynomial_3 t)) Δ ≤ minAnalyticAt (τ (mvPolynomialPolynomial_3 t)) (Δ + fderiv ℂ ψ (τ (mvPolynomialPolynomial_3 t)) Δ) + minAnalyticAt (τ (mvPolynomialPolynomial_3 t)) (fderiv ℂ ψ (τ (mvPolynomialPolynomial_3 t)) Δ) := by
       simp only [minAnalyticAt, ← sum_add_distrib, ← add_div]
       exact sum_le_sum fun p _ => div_le_div_of_nonneg_right (norm_le_add_norm_add _ _) (sq_nonneg _)
-    have k3 := nonnegativeBound_11 (v := τ (mvPolynomialPolynomial_3 t)) (Δ := fun k => fderiv ℝ (fun t => mvPolynomialPolynomial_3 t k) t ξ) (a := (nonnegativeInProof g : ℝ) ^ 5 * Λ)
+    have k3 := nonnegativeBound_11 (v := τ (mvPolynomialPolynomial_3 t)) (Δ := fun k => fderiv ℝ (fun t => mvPolynomialPolynomial_3 t k) t ξ) (a := (siegelSetConst g : ℝ) ^ 5 * Λ)
       (by positivity) fun p => by
         have differentiableOnGtEval : ∀ {f : MaxSynthPendingDepthDifferentiableTheory.submoduleInProof_4 (EncArrTopEncData g)} {D}, f ∈ MaxSynthPendingDepthDifferentiableTheory.W (ModelSequenceOfBlowupsCondition g) ^ D → DifferentiableAt ℝ f t := fun h =>
           ((contDiffInProof_4 (addMemContDiff g).2 h).differentiable (by simp)) t
         refine (fderivBound_2 (x := matrixLog p) (differentiableOnGtEval (powBoundInProof_348 (expMemSubmodule (.inl p)))) (differentiableOnGtEval (intermediateFieldGt (List.subset_append_right _ (SubmoduleFinrankCondition g))
           (pointSubmoduleMemPow p.1.1 p.1.2)))).trans ((add_le_add (h1 p) (fderivPointSubmodule h2 h3 _ _)).trans ?_)
         have g1 := (ptsLeDetIdentity t).one p.1.1
-        have m : 4 ^ g * ddImpl p.1.1 t ≤ (nonnegativeInProof g : ℝ) ^ 2 * min (matrixInProof_43 (τ (mvPolynomialPolynomial_3 t)) p.1.1 p.1.1) (matrixInProof_43 (τ (mvPolynomialPolynomial_3 t)) p.1.2 p.1.2) := by
-          have : ∀ j, p.1.1 ≤ j → 4 ^ g * ddImpl p.1.1 t ≤ (nonnegativeInProof g : ℝ) ^ 2 * matrixInProof_43 (τ (mvPolynomialPolynomial_3 t)) j j := fun j hj => by
+        have m : 4 ^ g * ddImpl p.1.1 t ≤ (siegelSetConst g : ℝ) ^ 2 * min (matrixInProof_43 (τ (mvPolynomialPolynomial_3 t)) p.1.1 p.1.1) (matrixInProof_43 (τ (mvPolynomialPolynomial_3 t)) p.1.2 p.1.2) := by
+          have : ∀ j, p.1.1 ≤ j → 4 ^ g * ddImpl p.1.1 t ≤ (siegelSetConst g : ℝ) ^ 2 * matrixInProof_43 (τ (mvPolynomialPolynomial_3 t)) j j := fun j hj => by
             have q1Impl := mul_le_mul_of_nonneg_left ((ptsLeDetIdentity t).le _ j hj) (zero_le_one.trans c1)
-            have q2Impl := mul_le_mul_of_nonneg_left ((FlipClosedCondition t).2 j) (sq_nonneg (nonnegativeInProof g : ℝ))
-            have q3Impl := mul_le_mul_of_nonneg_right (show 2 * ((4 : ℝ) ^ g * 4 ^ g) ≤ (nonnegativeInProof g : ℝ) ^ 2 by nlinarith) ((ptsLeDetIdentity t).pos j).le
+            have q2Impl := mul_le_mul_of_nonneg_left ((FlipClosedCondition t).2 j) (sq_nonneg (siegelSetConst g : ℝ))
+            have q3Impl := mul_le_mul_of_nonneg_right (show 2 * ((4 : ℝ) ^ g * 4 ^ g) ≤ (siegelSetConst g : ℝ) ^ 2 by nlinarith) ((ptsLeDetIdentity t).pos j).le
             linarith
           rw [mul_min_of_nonneg _ _ (sq_nonneg _)]
           exact le_min (this _ le_rfl) (this _ p.2)

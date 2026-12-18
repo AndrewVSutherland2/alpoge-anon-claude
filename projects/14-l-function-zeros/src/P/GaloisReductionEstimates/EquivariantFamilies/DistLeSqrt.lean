@@ -6,7 +6,7 @@ public import P.GaloisReductionEstimates.PrimeDigitCones.DigitsCore
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsCenteredEquivariant
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Matrix
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixDerivationCondition
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp

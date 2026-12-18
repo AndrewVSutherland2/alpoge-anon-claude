@@ -34,7 +34,7 @@ theorem cutOutInWeightGtSqrt {sc : UltrafilterTendstoAtTopRepData} {σ₁ σ₀ 
     (hLoLeLog_2 : ∀ j, lo ≤ Real.log (Q₀ j) ∧ Real.log (Q₀ j) ≤ U) (J₀ : ∀ j, w.AtTopMeasureCondition sc (Q₀ j) (p (Sum.inr j)))
     {Q : σ₁ × Fin N → ℕ} [∀ k, NeZero (Q k)] (hQ : ∀ k, (q (Sum.inl k.1) : ℝ) * sc.T ^ 10 ≤ Q k)
     (hQl : ∀ k, lo ≤ Real.log (Q k) ∧ Real.log (Q k) ≤ U) (J : ∀ k, w.AtTopMeasureCondition sc (Q k) (p (Sum.inl k.1))) :
-    Le CutOutInWeightImpl.IsAlgebraicCondition.zMod_65 (FamImpl.productSubmodules fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl) y
+    Le ProductFamilyEstimates.IsAlgebraicCondition.zMod_65 (FamImpl.pi fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl) y
       (δ * Real.sqrt (Fintype.card ((σ₁ ⊕ σ₀) × Fin N))) := by
   let matrixInProof_56 : (σ₁ ⊕ σ₀) × Fin N → ℕ := fun k => Sum.elim (fun s => Q (s, k.2)) Q₀ k.1
   have hQf : ∀ k, NeZero (matrixInProof_56 k) := fun k => by
@@ -58,7 +58,7 @@ theorem cutOutInWeightGtSqrt {sc : UltrafilterTendstoAtTopRepData} {σ₁ σ₀ 
   have h3 := actGt_3 hLe e
   have hfst : ∀ (pr : (∀ a, ZMod (matrixInProof_56 (d (Sum.inl a)))) × (∀ b, ZMod (matrixInProof_56 (d (Sum.inr b)))))
       (ddImpl : ∀ k : (σ₁ ⊕ σ₀) × Fin N, ZMod (q k.1)),
-      (e.symm (zMod_2 (e pr) ddImpl)).1 = CutOutInWeightImpl.IsAlgebraicCondition.zMod_65 (Q := Q) pr.1 ddImpl := by
+      (e.symm (zMod_2 (e pr) ddImpl)).1 = ProductFamilyEstimates.IsAlgebraicCondition.zMod_65 (Q := Q) pr.1 ddImpl := by
     intro pr ddImpl
     funext a
     have h1 : e pr (d (Sum.inl a)) = pr.1 a :=
@@ -67,16 +67,16 @@ theorem cutOutInWeightGtSqrt {sc : UltrafilterTendstoAtTopRepData} {σ₁ σ₀ 
     rw [h1]
     rfl
   have h4 := pushInProof (hMap_290 := fun (B : ∀ a, ZMod (Q a)) (ddImpl : ∀ k : (σ₁ ⊕ σ₀) × Fin N, ZMod (q k.1)) =>
-      CutOutInWeightImpl.IsAlgebraicCondition.zMod_65 (Q := Q) B ddImpl)
+      ProductFamilyEstimates.IsAlgebraicCondition.zMod_65 (Q := Q) B ddImpl)
     (fun ddImpl => bijectiveGt_3 (fun a : σ₁ × Fin N => ddImpl (Sum.inl a.1, a.2))) hfst h3
-  have hn : FamilyOperations.CondSuccCondition (push (comapSubmodule e (FamilyOperations.uniqueApplySymmApply e) (FamImpl.productSubmodules fun k => (matrixMorGt k).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
-      (FamImpl.productSubmodules fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := by
+  have hn : FamilyOperations.CondSuccCondition (push (comap e (FamilyOperations.uniqueApplySymmApply e) (FamImpl.pi fun k => (matrixMorGt k).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+      (FamImpl.pi fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := by
     intro X hX
-    have hpushImpl : push (comapSubmodule e (FamilyOperations.uniqueApplySymmApply e) (FamImpl.productSubmodules fun k => (matrixMorGt k).toNeZeroSubmoduleZModDigitsData.toFamImpl)) =
-        BoxShearEstimates.famZMod_12 d (FamImpl.productSubmodules fun k => (matrixMorGt k).toNeZeroSubmoduleZModDigitsData.toFamImpl) := by
+    have hpushImpl : push (comap e (FamilyOperations.uniqueApplySymmApply e) (FamImpl.pi fun k => (matrixMorGt k).toNeZeroSubmoduleZModDigitsData.toFamImpl)) =
+        BoxShearEstimates.famZMod_12 d (FamImpl.pi fun k => (matrixMorGt k).toNeZeroSubmoduleZModDigitsData.toFamImpl) := by
       unfold BoxShearEstimates.famZMod_12
       congr 1
-      exact BoxShearEstimates.comapSubmoduleIdentity_79 (BoxShearEstimates.surjectiveInlIdentity d).symm _ _ _
+      exact BoxShearEstimates.comapIdentity_79 (BoxShearEstimates.surjectiveInlIdentity d).symm _ _ _
     rw [hpushImpl, BoxShearEstimates.famIdentity_2 d (fun k => (matrixMorGt k).toNeZeroSubmoduleZModDigitsData.toFamImpl) X hX]
     exact le_of_eq (dist_self _)
   have h6Impl := actInProof_3 h4 hn

@@ -9,15 +9,15 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.HcLeDsimpTheory
+namespace ArtinLSeries.ProductFamilyEstimates.HcLeDsimpTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 variable {Φ : Type}
 
 def matrixInProof_441 (h η β : ℝ) (r : ℕ) (k₀ : ℤ) (x : SubringOrderExponentTestData Φ β r) : MatrixInProof := fun j k =>
-  (((artinLSeriesCutOutInWeight β r - (x.2 : ℕ) : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ x.1.2) j k +
-      countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ x.1.2) j k) / (((artinLSeriesCutOutInWeight β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + 2 * r)
+  (((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ x.1.2) j k +
+      countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ x.1.2) j k) / (((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + 2 * r)
 
 theorem valueEqZero_1215 {η : ℝ} {r : ℕ} {k₀ : ℤ} (hr : 1 ≤ r) (i : ℕ) :
     (∀ j k, RampProfiles.logbPrimeSmul r η k₀ i j k ≤ 1) ∧ (∀ k, Antitone fun j => RampProfiles.logbPrimeSmul r η k₀ i j k) ∧
@@ -87,8 +87,8 @@ theorem matrixInProof_618 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBoundA
   obtain ⟨hle, hanti, hzeroImpl⟩ := valueEqZero_1215 (η := η) (k₀ := k₀) hN.hOneLeR (x.1.2 : ℕ)
   have hr := hN.hOneLeR
   have hvalImpl : ∀ j k, matrixInProof_441 h η β r k₀ x j k =
-      (((artinLSeriesCutOutInWeight β r - (x.2 : ℕ) : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ x.1.2) j k +
-        countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ x.1.2) j k) / (((artinLSeriesCutOutInWeight β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + 2 * r) :=
+      (((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ x.1.2) j k +
+        countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ x.1.2) j k) / (((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + 2 * r) :=
     fun j k => rfl
   have hAntitoneEqBy : ∀ k, Antitone fun j => matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ x.1.2) j k := by
     intro k j j' hjj
@@ -155,17 +155,17 @@ theorem matrixInProof_618 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBoundA
     simp [hI, hW]
 
 theorem matrixIdentity_477 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (x : SubringOrderExponentTestData Φ β r) :
-    ((((artinLSeriesCutOutInWeight β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + 2 * r) • matrixInProof_441 h η β r k₀ x) =
+    ((((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + 2 * r) • matrixInProof_441 h η β r k₀ x) =
       (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) • matrixInProof_93 (β := β) h η k₀ x := by
   have hr := hN.hOneLeR
   have hAddNeZero : (0 : ℝ≥0) < 2 * r := by
     have : (0 : ℝ≥0) < r := by exact_mod_cast hr
     positivity
-  have hc : (((artinLSeriesCutOutInWeight β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + 2 * r) ≠ 0 :=
+  have hc : (((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + 2 * r) ≠ 0 :=
     (add_pos_of_nonneg_of_pos (zero_le) hAddNeZero).ne'
   have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) ≠ 0 := Nat.cast_ne_zero.mpr (by unfold artinLSeriesCutOutInWeight_2; omega)
   funext j k
   simp only [Pi.smul_apply, smul_eq_mul, matrixInProof_441, matrixInProof_93, matrixInProof_102]
   rw [mul_div_cancel₀ _ hc, mul_div_cancel₀ _ hρ]
 
-end ArtinLSeries.CutOutInWeightImpl.HcLeDsimpTheory
+end ArtinLSeries.ProductFamilyEstimates.HcLeDsimpTheory

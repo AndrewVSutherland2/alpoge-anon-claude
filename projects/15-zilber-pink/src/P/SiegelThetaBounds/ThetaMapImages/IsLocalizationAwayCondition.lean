@@ -16,9 +16,9 @@ open Classical in
 def IsLocalizationAwayCondition : Prop := SubmonoidEndCondition fun D C ζ => ∀ (m₀ n N e M X : ℕ) (K : Type) [Field K] [CharZero K] [IsAlgClosed K] (j : K →+* ℂ)
   (Ψ : Finset K) (t : Fin n → K) (b : Option (Fin (C.r 3)) → K) c₀, ∀ p ∈ D.X, 0 < N → 0 < e → 0 < M → C.θ 3 p c₀ ≠ 0 →
   IsTranscendenceBasis ℚ t → (∀ o, b o ∈ insert 0 Ψ ∧ j (b o) = M * o.elim ζ (totalDegreeEqAeval (C.θ 3) c₀ p)) →
-  PureShimuraBounds.ContainsSpecialLinearImpl X → C.r 3 + m₀ + n + N + e + M + Ψ.card < X → PureShimuraBounds.IdealMvPolynomialCondition_6.ValuationSubringValuationCondition_3 C ζ m₀ X → (∀ ψ ∈ Ψ, PureShimuraBounds.IdealMvPolynomialCondition_6.subringInProof_5 t (N * ψ) X) →
+  PureShimuraBounds.IsLarge X → C.r 3 + m₀ + n + N + e + M + Ψ.card < X → PureShimuraBounds.IdealMvPolynomialCondition_6.ValuationSubringValuationCondition_3 C ζ m₀ X → (∀ ψ ∈ Ψ, PureShimuraBounds.IdealMvPolynomialCondition_6.subringInProof_5 t (N * ψ) X) →
   ∀ a m (I : CardZModCondition C m) (s : K → Fin m) (s' : Fin n → Fin m) x (k : snocLast) [NumberField k] (y : Fin m → k) (P : ℕ) (𝒬 : valuationSubringInProof),
-    DepCondition Ψ N e a t → I.c₀ = c₀ → ¬ I.t → RelativeInequalityAt I ζ x (fun i => y i) → SiegelOptimalBounds.E 9 X ≤ P → y I.z ≠ 0 →
+    DepCondition Ψ N e a t → I.c₀ = c₀ → ¬ I.t → EncodesThetaRatios I ζ x (fun i => y i) → SiegelOptimalBounds.E 9 X ≤ P → y I.z ≠ 0 →
     (∀ f : MvPolynomial ↥(insert 0 Ψ) ℤ, aeval Subtype.val f = 0 → aeval (fun ψ => y (s ψ.1)) f = 0) →
     (∀ o, y (s (b o)) = M * y (o.elim I.ζ (I.u false))) → (∀ i, y (s (t i)) = y I.z ^ a (t i) * y (s' i)) →
     (∀ O, 𝒬 O → let w := O.comap (algebraMap k ℂ); (∀ i, y i ∈ w) ∧

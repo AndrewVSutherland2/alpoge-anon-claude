@@ -2,7 +2,7 @@ module
 
 public import P.Framework.GaussianModels.StepRankIntegrals.TendstoGtDist
 import P.Framework.GaussianModels.StepRankIntegrals.TendstoGtAtTop
-import P.Framework.GaussianModels.StepRankIntegrals.MatrixEqInl
+import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound5
 import P.Framework.GaussianModels.CentralLimitModels.ExistsSubmoduleEval
 import P.Framework.GaussianModels.StepRankIntegrals.TendstoGtStep
 
@@ -59,7 +59,7 @@ theorem stepEqNorm_2 (hx : x.IsNonnegativeFiltration) (ne : x ≠ zero) (b : ℝ
       (continuousAtGt_2 pos c).comp (continuousAt_const.prodMk continuousAt_id)) (fun c => ?_) b
   refine ((continuousAtGt_2 pos c).tendsto.comp
     ((tendstoGtPull_3 hx).prodMk_nhds tendsto_const_nhds)).congr fun k => ?_
-  exact (m.rep.stepEqNorm leTopImpMap m.uniformMordellCountSharpIffRoot (pullInProof_2 hx k) c).symm
+  exact (m.rep.stepEqNorm leTopImpMap m.gaussianFunctionalAxioms (pullInProof_2 hx k) c).symm
 
 structure IsHomogeneousSubalgebraCondition (y : ℕ → PartitionPath BinaryIndex) (x : PartitionPath MixedAlphabetIndex) : Prop where
   chain : x.IsNonnegativeFiltration

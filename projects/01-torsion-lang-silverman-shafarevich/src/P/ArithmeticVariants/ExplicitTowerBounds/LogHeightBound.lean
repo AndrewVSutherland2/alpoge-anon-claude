@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.MvPolynomial
 
 noncomputable section
-namespace Arithmetic.PointsImpl.MvPolynomialCardCondition_8
+namespace Arithmetic.ExplicitTowerBounds.MvPolynomialCardCondition_8
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V.EffectiveForm
 open Arithmetic.V.BoundedDegreeImpl (mvPolynomialInProof_150 mvPolynomialIsHomogeneous_4 evalIdentity_43
   maxLeFinrank)
@@ -78,4 +78,4 @@ theorem logHeightBound_60 {τ : Type} [Fintype τ] (w : τ → F) {g : ℕ}
 
 end HyperbolicUniformPointsCondition
 
-end Arithmetic.PointsImpl.MvPolynomialCardCondition_8
+end Arithmetic.ExplicitTowerBounds.MvPolynomialCardCondition_8

@@ -103,7 +103,7 @@ instance instNeZeroElim {σ : Type} {q q' : σ → ℕ} [∀ α, NeZero (q α)] 
     NeZero (Sum.elim q q' s) := by
   cases s <;> simp only [Sum.elim_inl, Sum.elim_inr] <;> infer_instance
 
-theorem elimGtComapSubmodule {σ : Type} [Fintype σ] [DecidableEq σ] {q q' : σ → ℕ} [∀ α, NeZero (q α)]
+theorem elimGtComap {σ : Type} [Fintype σ] [DecidableEq σ] {q q' : σ → ℕ} [∀ α, NeZero (q α)]
     [∀ α, NeZero (q' α)] {p : σ → ℕ → ℝ → ℝ≥0} {lo U δ : ℝ} {θ : ℝ≥0} (hT : TendstoNhdsCondition sc)
     (hσ : (Fintype.card σ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) (hU : U + 30 * Real.log sc.T ≤ sc.T ^ (1 / 1000 : ℝ))
     (hθ : θ ≤ 1) (hValuePos_26 : (sc.T)⁻¹ ≤ θ) (hq : ∀ α, (q' α : ℝ) * sc.T ^ 4 ≤ q α)
@@ -118,7 +118,7 @@ theorem elimGtComapSubmodule {σ : Type} [Fintype σ] [DecidableEq σ] {q q' : �
         Nonempty (w.AtTopMeasureCondition sc (Q α) ((1 / 2 : ℝ≥0) • (p α + fun m μ => p α m μ - θ))))
     (h : AlgebraMapCondition_2 sc p y lo U δ) :
     AlgebraMapCondition_2 sc (Sum.elim (fun α m μ => min (p α m μ) θ) fun α m μ => p α m μ - θ)
-      (comapSubmodule (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (ResidueGeometry.uniqueApplySymmApply _)
+      (comap (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (ResidueGeometry.uniqueApplySymmApply _)
         (univCard θ (distDistBound θ Prod.fst (toExtLeMatrix 2 Prod.fst Prod.snd (famZMod_7 θ q' y))))) lo
       (U - 10 * Real.log sc.T) (δ + oneInProof sc 4) := by
   intro intermediateFieldInProof_8 _ elimInProof_170 hLoLeLog_3 J
@@ -182,8 +182,8 @@ theorem elimGtComapSubmodule {σ : Type} [Fintype σ] [DecidableEq σ] {q q' : �
     (hq α).trans ((le_mul_of_one_le_right (Nat.cast_nonneg _) hExpBound_10).trans (hM α).2.2.2.1)
   have h2 := MeanFixTheory.zModGt_68 hT hσ logInProof_167 hq hLeMulOfOneLeRightIdentity_2 θ (fun α => (hRpowNeg_3 α).1.some) y h1
   have h3 : CondSuccCondition (univCard θ (distDistBound θ Prod.fst (toExtLeMatrix 2 Prod.fst Prod.snd
-      (famZMod_7 θ Q' (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)))))
-      (FamImpl.box (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl) (FamImpl.productSubmodules fun α => (minInProof_12 α).toFamImpl)) (√(∑ _α : σ, oneInProof sc 3 ^ 2)) :=
+      (famZMod_7 θ Q' (FamImpl.pi fun α => (ζ α).toFamImpl)))))
+      (FamImpl.box (FamImpl.pi fun α => (hMinGt α).toFamImpl) (FamImpl.pi fun α => (minInProof_12 α).toFamImpl)) (√(∑ _α : σ, oneInProof sc 3 ^ 2)) :=
     MeanFixTheory.univCardFamZMod θ (e := fun _ => oneInProof sc 3) (fun _ => hExpIdentity_2) fun α Z X' setoidInProof_19 =>
       MeanFixTheory.distBound_179 hValuePos_26 hθ hT (hPowIdentity_885 α) (hLogIdentity_313 α) (hM α).2.2.2.2.2.2.1 (hMulIdentity_437 α).1.some
         (hMulIdentity_437 α).2.1.some (hMulIdentity_437 α).2.2.1.some (hMulIdentity_437 α).2.2.2.1.some (hMulIdentity_437 α).2.2.2.2.1.some

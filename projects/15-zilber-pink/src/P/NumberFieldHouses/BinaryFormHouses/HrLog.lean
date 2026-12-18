@@ -1,7 +1,7 @@
 import P.NumberFieldHouses.BinaryFormHouses.NumberFieldMvPolynomialCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 open scoped nonZeroDivisors
 
@@ -165,4 +165,4 @@ by
     rw [e1]
     nlinarith [mul_nonneg hr'.le hLogIdentity_23]
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates

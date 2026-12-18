@@ -1,17 +1,17 @@
 import P.MixedShimuraVarieties.ThetaFormComparison.Module
-import P.MixedShimuraVarieties.ThetaFormComparison.ScalarColumnImage2
+import P.MixedShimuraVarieties.ThetaFormComparison.OfMulVecSingle
 import P.MixedShimuraVarieties.ThetaFormComparison.MvPolynomialPowBound
 
 set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.Q
-open Matrix PureShimura MixedShimura MixedShimura.ProjectiveVarietiesImpl AddSubgroup
+open Matrix PureShimura MixedShimura MixedShimura.SymplecticEmbedding AddSubgroup
 def SubringFactorialCondition_2 (F : ℕ → ℕ) : Prop := MvPolynomialSubringCondition_3 fun _ D μ₀ g r B 𝔲 e => ∀ R N, AevalIffMatrixCondition e R → 0 < N → N ≤ R → ∃ e' : RankMatrixCondition D μ₀ r B 𝔲, AevalIffMatrixCondition e' (F R) ∧
   ∀ M Λ, MixedSiegelBounds.subringInProof 9 g M → (F R).factorial ∣ M → e'.SubgroupSubMembershipCondition M Λ → ∀ γ ∈ Λ, ∀ i j, (N : ℤ) ∣ (γ.1 - 1) i j
 namespace InvInvZpowNegOneTheory
 open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup submoduleAddSubmonoid derivationInProof)
 open OptimalSubvarieties (e3Impl low baseVarInProof)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le)
+open SiegelOptimalBounds (IsLarge E Le)
 variable {g r : ℕ}
 
 section
@@ -80,13 +80,13 @@ theorem linearIndependentAdjoin {C : Matrix (Fin n) (idealMvPowerSeries_2 (g + r
   rw [Matrix.mul_assoc] at h
   replace h := h.trans (Matrix.mul_one _).symm
   ext i k
-  have := ProjectiveVarietiesImpl.inj e (x := (C * Φ e) *ᵥ Pi.single k 1) (y := (1 : FlipCondition n ℚ) *ᵥ Pi.single k 1) (Matrix.ext fun a b => by rw [← primrecGtUnpair_2, ← primrecGtUnpair_2, h]) (by
+  have := SymplecticEmbedding.inj e (x := (C * Φ e) *ᵥ Pi.single k 1) (y := (1 : FlipCondition n ℚ) *ᵥ Pi.single k 1) (Matrix.ext fun a b => by rw [← primrecGtUnpair_2, ← primrecGtUnpair_2, h]) (by
     rw [mulVec_mulVec, mulVec_mulVec, show e.α * (C * Φ e) = e.α * (1 : FlipCondition n ℚ) from Matrix.ext fun a => congrFun (congrFun h (.inr a))])
   rw [mulVec_single_one, mulVec_single_one] at this
   exact congrFun this i
 theorem sMemEval {c d : ℚ} {G : FlipCondition n ℚ} {β : matrixSymplecticGroup (g + r) ℚ} {δ : FlipCondition B.D.n ℚ} {ε : ℤ} (s : subalgebraInProof d (Φ e)) (i : subalgebraInProof 1 G) (u : (ε : ℚ) * ε = 1)
     (y : subalgebraInProof c (β - (ε : ℚ) • (1 : matrixSymplecticGroup (g + r) ℚ)))
-    (z : subalgebraInProof c (δ - 1)) (h : ProjectiveVarietiesImpl.ValuationSubmonoidCondition e β δ G) : subalgebraInProof (c * d) (Φ e * (G - 1)) := by
+    (z : subalgebraInProof c (δ - 1)) (h : SymplecticEmbedding.ValuationSubmonoidCondition e β δ G) : subalgebraInProof (c * d) (Φ e * (G - 1)) := by
   rintro (⟨a, b⟩ | a) k
   · have v : ∀ X : FlipCondition n ℚ, subalgebraInProof 1 X → subalgebraInProof d (e.ρ (X *ᵥ Pi.single k 1)) := fun X x a b => by rw [← primrecGtUnpair_2]; exact s.matrixInProof_6 x _ _
     have := zsmul_mem ((y.mul (v 1 submoduleEqElim)).intermediateFieldGt (((v G i).mul y).mono 1 (by rw [Int.cast_one,       one_mul, mul_comm])) a b) ε
@@ -100,13 +100,13 @@ theorem valuationBound_44 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCan
   intro n D μ₀ _ g r B 𝔲 e R N s inlInr_2 subringInProof_45
   obtain ⟨⟨nR, -⟩, matrixGeneralLinearGroup_2, ⟨⟨b, ⟨valuationSubringInProof_125, -⟩, -⟩, -⟩, sα, subalgebraInProof_270, -⟩ := id s
   have l : E 4 (E 1 R) ≤ F R := (SiegelOptimalBounds.addIdentity_3 4 1 R).trans_le (ackBoundPowBound (m := 0) f b le_rfl)
-  replace b : ContainsSpecialLinearImpl R := b
+  replace b : IsLarge R := b
   have factorialBoundIdentity := Fact.mk (b.E 1)
-  have : ProjectiveVarietiesImpl.N.subalgebraInProof_5 (E 1 R) (Fin n) := ⟨(Fintype.card_fin n).trans_le (nR.trans (SiegelOptimalBounds.rBound 1 R))⟩
-  have : ProjectiveVarietiesImpl.N.subalgebraInProof_5 (E 1 R) (idealMvPowerSeries_2 (g + r) × idealMvPowerSeries_2 (g + r) ⊕ Fin B.D.n) := ⟨by
+  have : SymplecticEmbedding.N.subalgebraInProof_5 (E 1 R) (Fin n) := ⟨(Fintype.card_fin n).trans_le (nR.trans (SiegelOptimalBounds.rBound 1 R))⟩
+  have : SymplecticEmbedding.N.subalgebraInProof_5 (E 1 R) (idealMvPowerSeries_2 (g + r) × idealMvPowerSeries_2 (g + r) ⊕ Fin B.D.n) := ⟨by
     simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
     exact SiegelOptimalBounds.integralBoundEqMin b (.add (.mul (.add (.subInProof_2 matrixGeneralLinearGroup_2) (.subInProof_2 matrixGeneralLinearGroup_2)) (.add (.subInProof_2 matrixGeneralLinearGroup_2) (.subInProof_2 matrixGeneralLinearGroup_2))) (.subInProof_2 valuationSubringInProof_125))⟩
-  have hMvPolynomialAeval : ∀ ν, ProjectiveVarietiesImpl.N.TotalDegreeCondition ν (E 1 R) (Φ e) := fun ν => .mvPolynomialIffEval (fun p k => VecInjInvEqSymplecticInvTheory.castHomToIntAlgHom denIsIntegral (subalgebraInProof_270 k) ν p.1 p.2) (VecInjInvEqSymplecticInvTheory.castHomToIntAlgHom denIsIntegral sα ν)
+  have hMvPolynomialAeval : ∀ ν, SymplecticEmbedding.N.TotalDegreeCondition ν (E 1 R) (Φ e) := fun ν => .mvPolynomialIffEval (fun p k => VecInjInvEqSymplecticInvTheory.castHomToIntAlgHom denIsIntegral (subalgebraInProof_270 k) ν p.1 p.2) (VecInjInvEqSymplecticInvTheory.castHomToIntAlgHom denIsIntegral sα ν)
   obtain ⟨C, hC, intermediateFieldSubmatrix⟩ := (hMvPolynomialAeval 0).cardEqA
   have hd : (E 1 (E 1 R)).factorial ≤ E 2 (E 1 R) := SiegelOptimalBounds.polynomialIdentity_2 factorialBoundIdentity.1 (Le.primrecGtFactorial (.subInProof_2 le_rfl))
   have d0 := (E 1 (E 1 R)).factorial_pos

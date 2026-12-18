@@ -9,9 +9,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.ToNNRealEqZeroHPosTheory
+namespace ArtinLSeries.ProductFamilyEstimates.ToNNRealEqZeroHPosTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl ArtinLSeries.IndicatorProfiles
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates ArtinLSeries.IndicatorProfiles
 
 variable {h η β : ℝ} {r : ℕ} {k₀ : ℤ}
 
@@ -348,4 +348,4 @@ theorem polynomialIdentity_73 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) 
     dsimp only
     exact_mod_cast ofApplyLeENNReal _ (2 * (r : ℝ≥0)) (countablePolynomialLeMul i) j μ
 
-end ArtinLSeries.CutOutInWeightImpl.ToNNRealEqZeroHPosTheory
+end ArtinLSeries.ProductFamilyEstimates.ToNNRealEqZeroHPosTheory

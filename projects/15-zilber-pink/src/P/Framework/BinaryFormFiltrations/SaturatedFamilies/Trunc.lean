@@ -48,8 +48,8 @@ theorem addIdentity_212 (hg : g.det ≠ 0) {q : ℕ} {X : ℕ → M.Sub Unit} (h
   have hJImpl := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)) (𝔟.supportMemIdeal g (q + 1))
   rw [𝔟.truncIdentity hg q.le_succ, 𝔟.mulIdentity_17 hg, 𝔟.mulIdentity_17 hg] at hJImpl
   unfold truncInProof
-  rw [hD, FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)) (𝔟.supportMemIdeal g (q + 1) ⊓ _), SubmoduleSystem.Sub.comapSubmoduleIdentity_2,
-    𝔟.truncIdentity hg q.le_succ, inf_assoc, ← SubmoduleSystem.Sub.comapSubmoduleIdentity_3, inf_bot_eq]
+  rw [hD, FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)) (𝔟.supportMemIdeal g (q + 1) ⊓ _), SubmoduleSystem.Sub.comapIdentity_2,
+    𝔟.truncIdentity hg q.le_succ, inf_assoc, ← SubmoduleSystem.Sub.comapIdentity_3, inf_bot_eq]
   push_cast at hJImpl
   linarith
 
@@ -71,8 +71,8 @@ theorem addIdentity_150 (hg : g.det ≠ 0) {q : ℕ} {X : ℕ → M.Sub Unit} (h
     replace h0 : y 0 = 0 := congrFun h0 ()
     exact ⟨Fin.tail y, SubmoduleSystem.Sub.xMemSub _, by rw [arithmeticActionCons, ← h0, Fin.cons_self_tail]⟩
   unfold truncInProof
-  rw [hD, ← 𝔟.comapSubmoduleIdentity_12 hg q 1, ← SubmoduleSystem.Sub.comapSubmoduleIdentity_3, ← FiniteMassSubmoduleSystem.subInfBotEq hinj,
-    SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_eq_right.2 (inf_le_right.trans hle)]
+  rw [hD, ← 𝔟.comapIdentity_12 hg q 1, ← SubmoduleSystem.Sub.comapIdentity_3, ← FiniteMassSubmoduleSystem.subInfBotEq hinj,
+    SubmoduleSystem.Sub.comapEqSub, inf_eq_right.2 (inf_le_right.trans hle)]
 
 theorem addIdentity_177 (hg : g.det ≠ 0) {q : ℕ} {X : ℕ → M.Sub Unit} (h : ∀ i ≥ q, X i = ⊤) (n : ℕ) :
     𝔟.truncInProof g (q + n) X = 𝔟.truncInProof g q X + n * 𝔟.rank := by
@@ -102,7 +102,7 @@ theorem arithmeticActionCoordEq (hg : g.det ≠ 0) (X : ℕ → M.Sub Unit) :
   have hD : (piSubspace fun i : Fin 1 => X i) = (X 0).comap (coordImpl K 1 0) :=
     SubmoduleSystem.Sub.aEqB fun x => by simp [iffEquivIdentity, hact, Fin.forall_fin_one]
   unfold truncInProof
-  rw [← FiniteMassSubmoduleSystem.subInfBotEq hinj, hD, SubmoduleSystem.Sub.comapSubmoduleIdentity_2, 𝔟.coordIdentity hg]
+  rw [← FiniteMassSubmoduleSystem.subInfBotEq hinj, hD, SubmoduleSystem.Sub.comapIdentity_2, 𝔟.coordIdentity hg]
 
 end SaturatedFamily
 end BinaryForms

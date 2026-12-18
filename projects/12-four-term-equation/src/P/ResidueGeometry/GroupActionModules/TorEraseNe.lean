@@ -91,11 +91,11 @@ theorem isCMConditionSubmodule_2 (h : SubIffFamCondition a b c d) : AtTopConditi
   exact base.smul fun _ _ => X.a (subgroupZMod_16 q a b c d)
 
 theorem aevalIffIdentity_9 (h : SubIffFamCondition a b c d) (hi : i ≤ m) (t : (PrimeFieldClosure p)ˣ) :
-    aevalIff_5 X a c (valuationStrictBound (subgroupZMod_16 ((p : ZMod (p ^ (m + 1))) ^ i) a b c d) (primrecGtUnpair_2 0 c d s)) D t ⊞₂ X.ζ (coordinateWronskian 1 c d) =
-      aevalIff_5 X a c (primrecGtUnpair_2 i a b s) D t ⊞₂ X.ζ (coordinateWronskian (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (coordinateWronskian 1 c d) := by
-  have fix : ∀ q, subgroupSub ((X.powBoundInProof_16 (starIdentity a c)).tor p D t)⁻¹ • X.ζ (coordinateWronskian q c d) = X.ζ (coordinateWronskian q c d) := fun q =>
+    aevalIff_5 X a c (valuationStrictBound (subgroupZMod_16 ((p : ZMod (p ^ (m + 1))) ^ i) a b c d) (primrecGtUnpair_2 0 c d s)) D t ⊞₂ X.ζ (natDegreeNeEval_2 1 c d) =
+      aevalIff_5 X a c (primrecGtUnpair_2 i a b s) D t ⊞₂ X.ζ (natDegreeNeEval_2 (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (natDegreeNeEval_2 1 c d) := by
+  have fix : ∀ q, subgroupSub ((X.powBoundInProof_16 (starIdentity a c)).tor p D t)⁻¹ • X.ζ (natDegreeNeEval_2 q c d) = X.ζ (natDegreeNeEval_2 q c d) := fun q =>
     torEqY_2 (X.powBoundInProof_24 (.inl aevalIdentitySup_2) (finsuppSingleSupLe _)) D t
-  have finSuccEquivGtScalarColumnImage : Disjoint (primrecGtUnpair_2 i a b s) (coordinateWronskian ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d) :=
+  have finSuccEquivGtScalarColumnImage : Disjoint (primrecGtUnpair_2 i a b s) (natDegreeNeEval_2 ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d) :=
     (isComplSubring h.cd).disjoint.symm.mono
       (le_inf (supLeLe_2 h.ac.symm h.toAffinePoint.symm) (supLeLe_2 h.ad.symm h.valuationLePow.symm)) oneSmulSupLeSupLe
   rw [← fix 1, ← fix (p ^ (m + 1 - i)), aevalIff_5, aevalIff_5, ← subgroupInProof_17.boxIdentity, ← subgroupInProof_17.boxIdentity, ← subgroupInProof_17.boxIdentity,
@@ -104,13 +104,13 @@ theorem aevalIffIdentity_9 (h : SubIffFamCondition a b c d) (hi : i ≤ m) (t : 
     X.bGt.mod (_ ⊔ _) _ (.inl ((aevalIdentitySup _ _ _ _).sup aevalIdentitySup_2)) (.inl aevalIdentitySup_2), subgroupZModIdentity_4 h, subgroupZModEqZMod h hi, disjointMonoLeftEq h,
     sup_assoc, sup_eq_right.2 oneSmulSupLeSupLe]
 
-theorem submoduleIdentity_117 (h : SubIffFamCondition a b c d) : X.a (submoduleInProof_42 a (basisVec b) * submoduleInProof_42 c (basisVec d)) • X.ζ (coordinateWronskian q c d) = X.ζ (coordinateWronskian q c d) := by
+theorem submoduleIdentity_117 (h : SubIffFamCondition a b c d) : X.a (submoduleInProof_42 a (basisVec b) * submoduleInProof_42 c (basisVec d)) • X.ζ (natDegreeNeEval_2 q c d) = X.ζ (natDegreeNeEval_2 q c d) := by
   rw [X.zModSubfieldEq _ (.inl aevalIdentitySup_2), mulIdentity_18, submoduleIdentity_64 h.cd, submoduleEqN _ (supLeSubmoduleSubfieldLe h.ac h.ad)]
 
 theorem isCMConditionSubmodule (h : SubIffFamCondition a b c d) (hi : i ≤ m) : AtTopCondition p (ι := IsCMCondition p)
-    (fun D x => X.a (submoduleInProof_42 a (basisVec b)) • X.argInProof_4 i a b (-1) D x.1.1 ⊞₂ X.ζ (coordinateWronskian (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (coordinateWronskian 1 c d))
-    fun D x => X.argInProof_4 i a b 1 D x.1.2 ⊞₂ X.ζ (coordinateWronskian (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (coordinateWronskian 1 c d) := by
-  have r := (isCMConditionSubmodule_2 X (q := p ^ i) h).box (AtTopCondition.reflImpl fun _ _ => X.ζ (coordinateWronskian 1 c d))
+    (fun D x => X.a (submoduleInProof_42 a (basisVec b)) • X.argInProof_4 i a b (-1) D x.1.1 ⊞₂ X.ζ (natDegreeNeEval_2 (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (natDegreeNeEval_2 1 c d))
+    fun D x => X.argInProof_4 i a b 1 D x.1.2 ⊞₂ X.ζ (natDegreeNeEval_2 (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (natDegreeNeEval_2 1 c d) := by
+  have r := (isCMConditionSubmodule_2 X (q := p ^ i) h).box (AtTopCondition.reflImpl fun _ _ => X.ζ (natDegreeNeEval_2 1 c d))
   conv at r => enter [2, D, x]; rw [← submoduleIdentity_117 X h, ← subgroupInProof_17.boxIdentity]
   simp only [aevalIffIdentity_9 X h hi, subgroupInProof_17.boxIdentity, submoduleIdentity_117 X h] at r
   have l := (aevalIffGt_2 X (i := i) h isUnit_one.neg fun x : IsCMCondition p => x.1.1).smul
@@ -166,10 +166,10 @@ theorem SubringSubfieldCondition_2.over (h : SubIffFamCondition a b c d) (hx : S
 
 theorem subringBGt (h : SubIffFamCondition a b c d) (hi : i ≤ m) {x y : ℕ → ι → Ω.F} (hx : ∀ D l, SubringSubfieldCondition_2 X a c d (x D l))
     (hy : ∀ D l, SubringSubfieldCondition_2 X a c d (y D l))
-    (r : AtTopCondition p (fun D l => x D l ⊞₂ X.ζ (coordinateWronskian (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (coordinateWronskian 1 c d))
-      fun D l => y D l ⊞₂ X.ζ (coordinateWronskian (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (coordinateWronskian 1 c d)) : AtTopCondition p x y := by
+    (r : AtTopCondition p (fun D l => x D l ⊞₂ X.ζ (natDegreeNeEval_2 (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (natDegreeNeEval_2 1 c d))
+      fun D l => y D l ⊞₂ X.ζ (natDegreeNeEval_2 (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (natDegreeNeEval_2 1 c d)) : AtTopCondition p x y := by
   let n := X.oneLtLog aevalIdentitySup_2 subringInProof_263 (isComplSubring h.cd)
-  have z : n.DifferentiableOnIccCondition (X.ζ (coordinateWronskian (p ^ (m + 1 - i)) c d)) :=
+  have z : n.DifferentiableOnIccCondition (X.ζ (natDegreeNeEval_2 (p ^ (m + 1 - i)) c d)) :=
     X.bGt.toSubfieldSubringMassModulesData.comapBoundHA aevalIdentitySup_2 subringInProof_263 (isComplSubring h.cd) (.inl aevalIdentitySup_2) (.inl oneSmulSupLeSupLe)
   obtain ⟨e, he⟩ := AtTopCondition.equivEqZero n.topInProof (fun D l => n.topInProof.stepInProof ((hx D l).comapBound h) z)
     (fun D l => n.topInProof.stepInProof ((hy D l).comapBound h) z) r

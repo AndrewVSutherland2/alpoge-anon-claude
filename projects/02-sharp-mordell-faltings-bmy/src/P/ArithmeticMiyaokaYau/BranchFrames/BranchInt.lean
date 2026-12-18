@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.Parshin.SlopeInequality.MatrixAddRightEmbeddingData
 
-open Module FunctionFieldCurves SpecialisationHeights UnivFilterCondition DataImpl DynamicalSetting Filter IntermediateField NumberField
+open Module FunctionFieldCurves SpecialisationHeights UnivFilterCondition BranchFrames DynamicalSetting Filter IntermediateField NumberField
 open scoped Classical
 
 variable {g s M N : ℕ}

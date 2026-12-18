@@ -22,7 +22,7 @@ theorem REqIsGaloisTheory_2.artinLSeriesLocalResolutionData_13 {E : LocalResolut
   intro q q' _ _ X X' hq hq' hX hX' hpr
   exact le_trans (h q q' X X' hq hq' hX hX' hpr) hδ
 
-theorem localResolutionDataBound (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataBound (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       E.S.b F.B (E.S.isUnitIffEval F.u) - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b F.B (E.S.isUnitIffEval F.spanUniv_14) := by
   intro k

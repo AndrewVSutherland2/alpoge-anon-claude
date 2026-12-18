@@ -19,7 +19,7 @@ def MaxLogCondition_4 : Prop :=
   ∀ {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) (n : ℕ) (J t : ℝ) (𝔖 : Finset ℝ), 0 < n → 10 ^ 6 * ((maxInProof_2 2000 n : ℝ) + 1) ^ 3 ≤ t →
     t ^ (E.WidthExponentTheory.maxInProof_5 n * 530) ≤ J → 5 * (2 * Real.log J + 4) ^ n ≤ √t →
     (∀ z ∈ 𝔖, t ^ 2 ≤ z ∧ z ≤ 2 * J) → 100 * (n : ℝ) * 𝔖.card ≤ t ^ 3 →
-    ∃ S : PrimesPminLogPminData d n, PowBoundAddBoundLamSqLeData S (E.WidthExponentTheory.maxInProof_5 n) J t ∧ ContainsSpecialLinearImpl n (E.WidthExponentTheory.maxInProof_5 n) (E.WidthExponentTheory.maxInProof_5 n * 530) S.c₀ J t ∧
+    ∃ S : PrimesPminLogPminData d n, PowBoundAddBoundLamSqLeData S (E.WidthExponentTheory.maxInProof_5 n) J t ∧ IsAdmissibleScale n (E.WidthExponentTheory.maxInProof_5 n) (E.WidthExponentTheory.maxInProof_5 n * 530) S.c₀ J t ∧
       S.sizes = 𝔖 ∧ S.c₀ = 2000 ∧
       ∃ ξ : ∀ P : Nat.Primes, SubmoduleZModCarrier (p := P) (A.res P) n, ∀ P ∈ S.W, ModFibreTransportBotData (S.ζ' P) (ξ P) S.κ' S.lam
 

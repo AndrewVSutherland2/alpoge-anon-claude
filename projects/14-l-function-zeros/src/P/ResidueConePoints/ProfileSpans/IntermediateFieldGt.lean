@@ -8,7 +8,7 @@ public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.WeightedProje
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl
+namespace ArtinLSeries.ProfileConeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {D : PrimeDigitModel W}
@@ -53,4 +53,4 @@ def rangeSup_3 (r k : ℕ) (f : ℝ → ℕ) : FinSignTypeAttributeData r :=
 def intermediateFieldGt (r k m : ℕ) {R : Type*} [CommRing R] (Z : Fin (r + 1) → R) : Fin (m + 1) → R :=
   fun l => if h : (l : ℕ) + k ≤ r then ((((l : ℕ) + k).choose k : ℕ) : R) * Z ⟨(l : ℕ) + k, by omega⟩ else 0
 
-end ArtinLSeries.IsSaturatedImpl
+end ArtinLSeries.ProfileConeEstimates

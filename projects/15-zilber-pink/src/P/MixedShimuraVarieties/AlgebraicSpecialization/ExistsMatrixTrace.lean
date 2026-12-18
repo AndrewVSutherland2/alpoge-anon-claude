@@ -168,7 +168,7 @@ theorem pullSubsetSubmoduleSubmodule (maxLeMaxRightMap : MorGtIsSymmCondition) (
   rw [e2, e2', existsAevalCompAevalApply _ _ _ _ _ _ _ _ m1, ← Matrix.sub_mul, ← Matrix.sub_mul, ← Matrix.mul_sub, comapAdjoinLeIffMem]
   exact mulMembership_85 D this
 
-theorem minpolyIdentityBound_8 (l1 : coefficientNormImpl) (expLeNorm : SiegelModularVarieties.SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (lieInProof_5 : IsSymmSubDepCondition) (h : SubSubmoduleCondition 𝔩 T)
+theorem minpolyIdentityBound_8 (l1 : ComplexStructureFacts) (expLeNorm : SiegelModularVarieties.SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (lieInProof_5 : IsSymmSubDepCondition) (h : SubSubmoduleCondition 𝔩 T)
     (hw : submatrixIdentity_2 g r ∈ subDep T) : submoduleSubmodule (natDegreeNeEval_2 D 𝔩) (pull D T) ⊆ pull D '' submoduleSubmodule 𝔩 T ∧ ∀ 𝔢 : Sub r, detNeAlgebraMap g 𝔢 ≤ 𝔩 →
       (∀ S ∈ 𝔢, Dᵀ * S * D = 0) → minpolyIdentity (natDegreeNeEval_2 D 𝔩) (pull D T) + Module.finrank ℚ 𝔢 ≤ minpolyIdentity 𝔩 T := by
   have hp := h.2.1
@@ -272,7 +272,7 @@ theorem pullEqMulMembership (l2Impl : TendstoFilterCondition) (prodEqMul : CharZ
     Matrix.mul_add, Matrix.add_mul _ _ (matrixInProof_12 _)]
   rfl
 omit m1 in
-theorem cellsHCring (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (expLeNorm : SiegelModularVarieties.SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition)
+theorem cellsHCring (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SiegelModularVarieties.SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition)
     (sizeInProof : LieIntegralBoundCondition) (modelInProof_3 : SubDerivationCondition) (lieInProof_5 : IsSymmSubDepCondition) : MatrixPullCondition := by
   refine fun g r r' D => ⟨fun T hT => ?_, fun 𝔩 hp A => mulIff_16 D m1 hp⟩
   have e := ((maxLeMaxRightMap g r).1 T hT).1

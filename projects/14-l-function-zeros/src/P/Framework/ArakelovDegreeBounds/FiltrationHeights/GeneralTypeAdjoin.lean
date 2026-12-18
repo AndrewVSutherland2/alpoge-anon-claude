@@ -72,7 +72,7 @@ theorem evalDistinctBound (ν : CharZeroInjectiveCondition A) {e m : ℕ} (hR : 
         (generalTypeAdjoin E e) (numMemSpan E e) -
       90 * m ^ 2 * Real.log (2 * E.H * m) ≤ d.degSupp ν (E.sections e) := by
   have hH : (1 : ℝ) ≤ E.H := by exact_mod_cast oneBound_4 E hR
-  have key := evalDistinctLeComapSubmodule (co E.existsIsUnitFactorial E.R e) d ν (lamInProof_20 E)
+  have key := evalDistinctLeComap (co E.existsIsUnitFactorial E.R e) d ν (lamInProof_20 E)
     (one_le_pow₀ (by linarith : (1 : ℝ) ≤ 2 * E.H)) (adjAdjugate E e) s hs
   rw [lamEqSum, ← lamIdentity_21, Fintype.card_fin, cardEqSum_2] at key
   have := logBound_9 (R := ∑ v, E.R v) (H := E.H) he hm (hR.trans hm) (by exact_mod_cast hH)

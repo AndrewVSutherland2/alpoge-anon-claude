@@ -4,13 +4,13 @@ public import P.GaloisReductionEstimates.RationalPointHeights.ValuationSubringDi
 public import P.GaloisReductionEstimates.RationalPointHeights.ModelCondition
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 
 @[expose] public section
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L)
@@ -33,4 +33,4 @@ theorem differentialEqAevalAeval {algebraMapInProof : ℝ} {m0 : ℕ} (hL : Mode
   simp only [SubmoduleMaskElimMaskData.suppLog, boundedDegreeMembership, hsupp, Finset.sum_union hdisj] at h1 h2 ⊢
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep

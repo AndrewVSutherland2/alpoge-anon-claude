@@ -15,12 +15,12 @@ theorem matrixInProof_747 {K : Type} [Field K] {w : diagonalFMembershipDiagonal 
   have i : g' * g = 1 := mul_eq_one_comm.1 s.inv
   ⟨δ, s.hm.fderivIdentity s.inv, fun a p =>
     have z : H.wt (r a) ≠ 0 := fun z => p (w.map_eq_zero_iff.1 ((e a).symm.trans z))
-    have c := m.scalarColumnImage z (i := a) (by rw [e, w.symm_apply_apply])
+    have c := m.apply_eq_zero_of_ne z (i := a) (by rw [e, w.symm_apply_apply])
     ⟨z, let ⟨b, f⟩ := Decompositions.valueNeZero_27 i (r a); not_not.1 (mt (c b) f) ▸ f, c, fun j f => m a j fun u =>
       f (H.one _ _ (by rw [e, u, w.apply_symm_apply]) z).symm⟩,
   fun a j p q => m a j fun u => q (w.symm.map_eq_zero_iff.1 (u.symm.trans p)), fun a k p => by
     have := congrFun₂ i a a
-    rwa [mul_apply, Finset.sum_eq_single_of_mem (r a) (Finset.mem_univ _) fun c _ u => by rw [s.mon.scalarColumnImage (by simp [p]) (e a) c u, mul_zero],
+    rwa [mul_apply, Finset.sum_eq_single_of_mem (r a) (Finset.mem_univ _) fun c _ u => by rw [s.mon.apply_eq_zero_of_ne (by simp [p]) (e a) c u, mul_zero],
       s.idealEqLog _ a k p (e a), mul_one, one_apply_eq] at this⟩
 theorem existsIsUnitFactorial_5 (σ : Std H) (s : Sc R H.L) (h : 99 ≤ R) {w : diagonalFMembershipDiagonal l} (d : ∀ b, ∃ a, H.wt a = w (H.wt b)) (c : ℕ) (e : subgroupInProof R 6 ≤ c) : ∃ δ δ' : FlipCondition N ℤ,
     (∃ (k : Type) (_ : Field k), IsUnit (c.factorial : k) ∧ ∃ g g' : FlipCondition N k, SubMatrixRelEqCases H w g g') →

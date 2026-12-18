@@ -9,23 +9,23 @@ open Corollaries IsogenyEstimates IsogenyEstimates.TranscendenceMethod IsogenyEs
 variable {K : Type} [Field K] [NumberField K] {W : WeierstrassCurve K} [W.IsElliptic] {N : ℕ}
 
 theorem nLeLog_2 (hW : PeriodPairLatticeCondition_2 W) (hst : AddOrderOfAlgebraicClosureCondition W N) {l : AlgebraicClosure K} (hValueNeZero_21 : SubmonoidEndWeierstrassCurve W l) :
-    N ≤ logInProof_39 (finrank ℚ K) (affineHeightImpl l) N ^ 90 := by
+    N ≤ logInProof_39 (finrank ℚ K) (absoluteLogHeight l) N ^ 90 := by
   rcases Nat.eq_zero_or_pos N with rfl | hN
   · exact Nat.zero_le _
   obtain ⟨ι, Λ, hMulEqMulNonneg_10, K1, _, _, complexInProof_18, l1, r, hl1Impl, hg, hd1Impl⟩ := mapB K W N l hValueNeZero_21 hst hN
-  have hHiLeMul : affineHeightImpl l1 = affineHeightImpl l := by rw [← maxSynthPendingDepthInProof K1 ℂ complexInProof_18 l1, hl1Impl, maxSynthPendingDepthInProof _ ℂ ι l]
-  have hnn : 0 ≤ affineHeightImpl l := AbsLogHeightAbsMulHeightTheory.affineHeightNonneg_3 l
+  have hHiLeMul : absoluteLogHeight l1 = absoluteLogHeight l := by rw [← maxSynthPendingDepthInProof K1 ℂ complexInProof_18 l1, hl1Impl, maxSynthPendingDepthInProof _ ℂ ι l]
+  have hnn : 0 ≤ absoluteLogHeight l := AbsLogHeightAbsMulHeightTheory.affineHeightNonneg_3 l
   have hdR : (1 : ℝ) ≤ (finrank ℚ K : ℝ) := Nat.one_le_cast.2 finrank_pos
   have hFinrankIdentity_9 : (finrank ℚ K1 : ℝ) ≤ 36 * (finrank ℚ K : ℝ) := by exact_mod_cast hd1Impl
   have hLogBound_38 : 0 ≤ Real.log (N : ℝ) := Real.log_natCast_nonneg N
   have hLogIdentity_127 : Real.log (6 * (N : ℝ)) = Real.log 6 + Real.log (N : ℝ) :=
     Real.log_mul (by norm_num) (by positivity)
   have h6Impl := AbsLogHeightAbsMulHeightTheory.logStrictBound_3
-  have hH : 26 ≤ 3 * affineHeightImpl l + 26 * Real.log (6 * (N : ℝ)) := by linarith
-  have hceil : 36000 * (finrank ℚ K : ℝ) * (3 * affineHeightImpl l + 26 * Real.log (6 * (N : ℝ))) ≤
-      (logInProof_39 (finrank ℚ K) (affineHeightImpl l) N : ℝ) := Nat.le_ceil _
-  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * affineHeightImpl l + 26 * Real.log (6 * (N : ℝ)) := by rw [canonicalHeights_2, hHiLeMul, hMulEqMulNonneg_10]
-  have hLe_16 : (46000 : ℝ) ≤ (logInProof_39 (finrank ℚ K) (affineHeightImpl l) N : ℝ) := by nlinarith
+  have hH : 26 ≤ 3 * absoluteLogHeight l + 26 * Real.log (6 * (N : ℝ)) := by linarith
+  have hceil : 36000 * (finrank ℚ K : ℝ) * (3 * absoluteLogHeight l + 26 * Real.log (6 * (N : ℝ))) ≤
+      (logInProof_39 (finrank ℚ K) (absoluteLogHeight l) N : ℝ) := Nat.le_ceil _
+  have listHeightLog : canonicalHeights_2 l1 Λ.N = 3 * absoluteLogHeight l + 26 * Real.log (6 * (N : ℝ)) := by rw [canonicalHeights_2, hHiLeMul, hMulEqMulNonneg_10]
+  have hLe_16 : (46000 : ℝ) ≤ (logInProof_39 (finrank ℚ K) (absoluteLogHeight l) N : ℝ) := by nlinarith
   have hFinrankIdentity := maxSynthPendingDepthInProof_2 (ι l) Λ K1 complexInProof_18 l1 r hl1Impl hg
   obtain ⟨_, hvImpl⟩ := hValueNeZero_21
   refine hMulEqMulNonneg_10.ge.trans (degreeOfDef (ι l) Λ _ K1 complexInProof_18 l1 r hl1Impl hg ?_ ?_ (by exact_mod_cast hLe_16)
@@ -36,7 +36,7 @@ theorem nLeLog_2 (hW : PeriodPairLatticeCondition_2 W) (hst : AddOrderOfAlgebrai
     nlinarith
 
 theorem finrankBound_99 (hW : PeriodPairLatticeCondition_2 W) (hst : AddOrderOfAlgebraicClosureCondition W N) :
-    (N : ℝ) ≤ 10 ^ 1800 * ((finrank ℚ K : ℝ) * (1 + affineHeightImpl W.j)) ^ (180 : ℝ) := by
+    (N : ℝ) ≤ 10 ^ 1800 * ((finrank ℚ K : ℝ) * (1 + absoluteLogHeight W.j)) ^ (180 : ℝ) := by
   obtain ⟨l, hValueNeZero_21⟩ := IsUnitAbsMulHeightTheory.existsAlgebraicClosure_3 W
   exact IsUnitAbsMulHeightTheory.addBound_69 _ _ _ _ finrank_pos (AbsLogHeightAbsMulHeightTheory.affineHeightNonneg_3 _) (submonoidEndHcoverAdm K W l hValueNeZero_21)
     (nLeLog_2 hW hst hValueNeZero_21)

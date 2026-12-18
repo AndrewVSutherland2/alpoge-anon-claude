@@ -8,7 +8,7 @@ public import P.Framework.PointHyperplaneModels.ModelAxioms.MatrixBound
 public import P.Framework.SubmoduleSystems.L2Filtrations.IsClosedMembership
 public import P.Framework.SubmoduleSystems.CAT0Geometry.RadialMetricAction
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.WeightedProjectiveModel
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 
 @[expose] public section
 

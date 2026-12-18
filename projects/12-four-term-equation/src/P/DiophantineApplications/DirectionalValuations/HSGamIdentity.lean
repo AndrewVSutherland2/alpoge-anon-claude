@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 open Classical Arithmetic.PadicValuationGraphs Equiv
 
 namespace hSGamIdentity
@@ -1144,7 +1144,7 @@ theorem maxLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
   have hbUImpl : b = h * U := by rw [hb, hH, hU]; field_simp; try ring
   set j := jjImpl D δ (u 1 / u 3) b with hj
   set m := max (w j) (w (subringIdentity D b)) with hm
-  have hbbImpl : jjImpl D δ b b = 0 := by simp [Arithmetic.LevelSeven.jjImpl, Arithmetic.FourTermSeventhPowers.symbol]
+  have hbbImpl : jjImpl D δ b b = 0 := by simp [Arithmetic.LevelSeven.jjImpl, Arithmetic.ValuationComplexes.symbol]
   have hm1 : w (jjImpl D δ (-1) b) ≤ w (subringIdentity D b) := by
     rw [hanti, Valuation.map_neg]
     exact (honeImpl b).2
@@ -1277,7 +1277,7 @@ theorem maxLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
   have hscImpl : smallerPairValuationRatio w u = w (u 3 / u 0) := by
     have hmax : max (w (u 0)) (w (u 1)) = maxCoordinateValuation w u := by rw [h0, h1, max_self]
     have hPowEqExp : w (u 3) ≤ maxCoordinateValuation w u := Finset.le_sup (f := fun i => w (u i)) (Finset.mem_univ 3)
-    rw [Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio, hmax, h23, max_self, min_eq_right hPowEqExp, map_div₀, h0]
+    rw [Arithmetic.ValuationComplexes.smallerPairValuationRatio, hmax, h23, max_self, min_eq_right hPowEqExp, map_div₀, h0]
   have hC' : (c * w (b * subringIdentity D U) ^ 14) ^ 7 ≤ Arithmetic.LevelSeven.dEqAdd D w δ u := by
     have hSubringIdentityEqLeMaxOfLeRight : subringIdentity D U = subringIdentity D (u 1 / u 3) := by
       rw [hU, neg_div]
@@ -1523,7 +1523,7 @@ theorem powLtArithmetic_2 {K F : Type} [Field K] [Field F] [Algebra K F] (D : De
     exact (Valuation.ne_zero_iff w).2 hu0
   have hm : max (w (u 2)) (w (u 3)) < maxCoordinateValuation w u := max_lt h2' h3Impl
   have hsN : smallerPairValuationRatio w u * maxCoordinateValuation w u = max (w (u 2)) (w (u 3)) := by
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     rw [h0, h1, max_self, min_eq_right hm.le, div_mul_cancel₀ _ reflInProof_9]
   have derivationInProof_133 : w h = smallerPairValuationRatio w u := by
     rw [hH, map_div₀, Valuation.map_neg, hscImpl, h1, mul_div_cancel_right₀ _ reflInProof_9]
@@ -1833,7 +1833,7 @@ theorem maxBound_193 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivat
     rwa [Fin.sum_univ_four] at this
   have inlInr : maxCoordinateValuation w u ≠ 0 := by rw [← h0]; exact (Valuation.ne_zero_iff w).2 n0
   have hm : w (u 0 + u 1) = max (w (u 2)) (w (u 3)) := by
-    rw [hscImpl, Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio, h0, h1, max_self, min_eq_right (max_le h2'.le h3Impl.le),
+    rw [hscImpl, Arithmetic.ValuationComplexes.smallerPairValuationRatio, h0, h1, max_self, min_eq_right (max_le h2'.le h3Impl.le),
       div_mul_cancel₀ _ inlInr]
   have eB : B = -(u 2 / u 3) := by rw [hB, neg_div]
   have toFunFinsupp : U = -(u 1 / u 3) := by rw [hU, neg_div]
@@ -1972,7 +1972,7 @@ theorem maxLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
   have inlInr : maxCoordinateValuation w u ≠ 0 := by rw [← h0]; exact (Valuation.ne_zero_iff w).2 n0
   have hNpos : 0 < maxCoordinateValuation w u := zero_lt_iff.2 inlInr
   have hscv : smallerPairValuationRatio w u = max (w (u 2)) (w (u 3)) / maxCoordinateValuation w u := by
-    rw [Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio, h0, h1, max_self, min_eq_right (max_le h2'.le h3Impl.le)]
+    rw [Arithmetic.ValuationComplexes.smallerPairValuationRatio, h0, h1, max_self, min_eq_right (max_le h2'.le h3Impl.le)]
   have hScNeZero : smallerPairValuationRatio w u ≠ 0 := by
     intro e
     rw [e, zero_mul] at hscImpl

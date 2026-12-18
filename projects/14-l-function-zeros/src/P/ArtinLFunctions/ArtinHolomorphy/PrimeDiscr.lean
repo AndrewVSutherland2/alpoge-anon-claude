@@ -14,7 +14,7 @@ namespace ArtinLSeries
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
 
 open Classical in
-theorem primeDiscr_4 (hw : ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapCondition_11 L) (hq : ArtinLSeriesCondition_7)
+theorem primeDiscr_4 (hw : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AlgebraMapCondition_11 L) (hq : ArtinLSeriesCondition_7)
     (hD : Nonempty (MatrixInProof_3 (ZeroFreeHalfPlane.frobeniusWeight L))) : PowerSeriesCondition (ZeroFreeHalfPlane.frobeniusWeight L) :=
   primeDiscr_5 L hw hq
     (cardLog_7 L (quantitativeInProof_19 L) PlaceApproximation.algebraMapInl_2 (hcomapOneLeRpow (ZeroFreeHalfPlane.primeConditionPrimeDiscr L) hD))

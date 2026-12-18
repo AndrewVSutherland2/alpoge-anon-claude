@@ -52,12 +52,12 @@ theorem vIdentity_81 {V : (L ≃ₐ[ℚ] L) × ℕ} (hV : V ∈ E.kernelInProof)
   · exact Nat.sub_add_cancel h3
 
 theorem localBound {V : (L ≃ₐ[ℚ] L) × ℕ} (hV : V ∈ E.kernelInProof) (f : MvPolynomialSubringCondition L) :
-    LocalImpl.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V) ≤ E.univRange f V := by
+    ResidueTowers.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V) ≤ E.univRange f V := by
   have hm := E.hOneBound_2
   have hT := addStrictBound_20 E hV
-  have e1 : LocalImpl.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V) =
+  have e1 : ResidueTowers.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V) =
       ∑ k ∈ Finset.range (E.artinLSeriesLocalResolutionData_10 V), f (E.iteratedPreimageCoord V k).1 (E.iteratedPreimageCoord V k).2 := by
-    unfold LocalImpl.StarCondition.rangeInProof_59
+    unfold ResidueTowers.StarCondition.rangeInProof_59
     refine Finset.sum_congr rfl fun k hk => ?_
     unfold artinLSeriesLocalResolutionData_9
     exact if_pos (Finset.mem_range.mp hk)
@@ -105,15 +105,15 @@ theorem addMembership_43 : ∀ x ∈ univRange_2 E, E.logInProof_8 (x.1, x.2.1 +
 
 theorem rangeEqUnivRange {V : (L ≃ₐ[ℚ] L) × ℕ} (hV : V ∈ E.kernelInProof) (f : MvPolynomialSubringCondition L) :
     ∑ k ∈ Finset.range (E.artinLSeriesLocalResolutionData_10 V),
-        (E.artinLSeriesLocalResolutionData_9 f V k : ℝ) * E.expInProof_68 f V k * (LocalImpl.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) k : ℝ) =
+        (E.artinLSeriesLocalResolutionData_9 f V k : ℝ) * E.expInProof_68 f V k * (ResidueTowers.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) k : ℝ) =
       ∑ x ∈ (univRange_2 E).filter (fun x => E.logInProof_8 (x.1, x.2.1 + x.2.2 * E.m₁) = V), frameInProof_91 E f x := by
   have hm := E.hOneBound_2
   have hT := addStrictBound_20 E hV
   have step : ∀ k ∈ Finset.range (E.artinLSeriesLocalResolutionData_10 V),
-      (E.artinLSeriesLocalResolutionData_9 f V k : ℝ) * E.expInProof_68 f V k * (LocalImpl.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) k : ℝ) =
+      (E.artinLSeriesLocalResolutionData_9 f V k : ℝ) * E.expInProof_68 f V k * (ResidueTowers.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) k : ℝ) =
         ∑ k' ∈ Finset.range k, (E.artinLSeriesLocalResolutionData_9 f V k : ℝ) * E.expInProof_12 (V.2 - k * E.m₁) * E.artinLSeriesLocalResolutionData_9 f V k' := by
     intro k _
-    simp only [LocalImpl.StarCondition.rangeInProof_59, Nat.cast_sum, Finset.mul_sum]
+    simp only [ResidueTowers.StarCondition.rangeInProof_59, Nat.cast_sum, Finset.mul_sum]
     refine Finset.sum_congr rfl fun k' hk' => ?_
     by_cases hz : E.artinLSeriesLocalResolutionData_9 f V k' = 0
     · simp [hz]
@@ -194,7 +194,7 @@ end SumSigmaAddMulDivRightTheory
 open Classical in
 theorem rangeIdentity_196 (f : MvPolynomialSubringCondition L) :
     E.localResolutionData_2 * ∑ V ∈ E.kernelInProof, ∑ k ∈ Finset.range (E.artinLSeriesLocalResolutionData_10 V),
-      (E.artinLSeriesLocalResolutionData_9 f V k : ℝ) * E.expInProof_68 f V k * (LocalImpl.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) k : ℝ) = E.CardZModCondition f := by
+      (E.artinLSeriesLocalResolutionData_9 f V k : ℝ) * E.expInProof_68 f V k * (ResidueTowers.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) k : ℝ) = E.CardZModCondition f := by
   rw [SumSigmaAddMulDivRightTheory.univRangeIdentity_2 E f, ← Finset.sum_fiberwise_of_maps_to
     (g := fun x : (L ≃ₐ[ℚ] L) × ℕ × ℕ => E.logInProof_8 (x.1, x.2.1 + x.2.2 * E.m₁)) (SumSigmaAddMulDivRightTheory.addMembership_43 E)]
   congr 1
@@ -224,40 +224,40 @@ theorem rangeBound_62 (f : MvPolynomialSubringCondition L) {F : ℕ} (hF : ∀ V
   have key : ∀ V ∈ E.kernelInProof,
       ∑ j ∈ Finset.range F, E.localStarCondition f V j +
           ∑ k ∈ Finset.range (E.artinLSeriesLocalResolutionData_10 V),
-            (E.artinLSeriesLocalResolutionData_9 f V k : ℝ) * E.expInProof_68 f V k * (LocalImpl.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) k : ℝ) -
+            (E.artinLSeriesLocalResolutionData_9 f V k : ℝ) * E.expInProof_68 f V k * (ResidueTowers.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) k : ℝ) -
           E.g.β / E.sc.T * (E.univRange f V : ℝ) ≤
         ∑ k ∈ Finset.range (E.artinLSeriesLocalResolutionData_10 V), ∑ j ∈ Finset.range (E.artinLSeriesLocalResolutionData_9 f V k), E.localStarCondition_2 f V k j := by
     intro V hV
     simp only [localStarCondition, localStarCondition_2]
     have hSubmoduleSpan : ∀ i < E.artinLSeriesLocalResolutionData_10 V, 0 ≤ E.expInProof_68 f V i := fun i _ => hμ V i
-    have hMatrixBound := LocalImpl.StarCondition.rangeIdentity_156 (h := E.artinLSeriesLocalResolutionData_10 V) (f := E.artinLSeriesLocalResolutionData_9 f V) (μ := E.expInProof_68 f V) hSubmoduleSpan
+    have hMatrixBound := ResidueTowers.StarCondition.rangeIdentity_156 (h := E.artinLSeriesLocalResolutionData_10 V) (f := E.artinLSeriesLocalResolutionData_9 f V) (μ := E.expInProof_68 f V) hSubmoduleSpan
     have hlowImpl : ∀ k ∈ Finset.range (E.artinLSeriesLocalResolutionData_10 V),
         ∑ j ∈ Finset.range (E.artinLSeriesLocalResolutionData_9 f V k),
-            LocalImpl.StarCondition.tangentImpl (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) k j -
+            ResidueTowers.StarCondition.tangentImpl (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) k j -
           (E.artinLSeriesLocalResolutionData_9 f V k : ℝ) * (E.g.β / E.sc.T) ≤
         ∑ j ∈ Finset.range (E.artinLSeriesLocalResolutionData_9 f V k),
-          LocalImpl.StarCondition.maxDrop (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) (E.g.β / E.sc.T) k j :=
-      fun k _ => LocalImpl.StarCondition.rangeBound_50 ht (hμ V k)
+          ResidueTowers.StarCondition.maxDrop (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) (E.g.β / E.sc.T) k j :=
+      fun k _ => ResidueTowers.StarCondition.rangeBound_50 ht (hμ V k)
     have hLowIdentity_3 := Finset.sum_le_sum hlowImpl
     rw [Finset.sum_sub_distrib, ← Finset.sum_mul] at hLowIdentity_3
     have hc : (∑ k ∈ Finset.range (E.artinLSeriesLocalResolutionData_10 V), (E.artinLSeriesLocalResolutionData_9 f V k : ℝ)) =
-        (LocalImpl.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V) : ℝ) := by
-      simp [LocalImpl.StarCondition.rangeInProof_59]
+        (ResidueTowers.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V) : ℝ) := by
+      simp [ResidueTowers.StarCondition.rangeInProof_59]
     rw [hc] at hLowIdentity_3
-    have hcs : (LocalImpl.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V) : ℝ) ≤ E.univRange f V := by
+    have hcs : (ResidueTowers.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V) : ℝ) ≤ E.univRange f V := by
       exact_mod_cast SumSigmaAddMulDivRightTheory.localBound E hV f
     have hct := mul_le_mul_of_nonneg_left hcs ht.le
-    have hσ : ∑ j ∈ Finset.range F, LocalImpl.StarCondition.matrixGt_2 (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) j ≤
-        ∑ j ∈ Finset.range (LocalImpl.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V)),
-          LocalImpl.StarCondition.matrixGt_2 (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) j := by
-      rcases le_total F (LocalImpl.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V)) with hle | hle
+    have hσ : ∑ j ∈ Finset.range F, ResidueTowers.StarCondition.matrixGt_2 (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) j ≤
+        ∑ j ∈ Finset.range (ResidueTowers.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V)),
+          ResidueTowers.StarCondition.matrixGt_2 (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) j := by
+      rcases le_total F (ResidueTowers.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V)) with hle | hle
       · exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hle)
-          fun j _ _ => LocalImpl.StarCondition.matrixGtNonneg hSubmoduleSpan j
+          fun j _ _ => ResidueTowers.StarCondition.matrixGtNonneg hSubmoduleSpan j
       · have e := Finset.sum_range_add_sum_Ico
-          (fun j => LocalImpl.StarCondition.matrixGt_2 (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) j) hle
-        have hz : ∑ j ∈ Finset.Ico (LocalImpl.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V)) F,
-            LocalImpl.StarCondition.matrixGt_2 (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) j = 0 :=
-          Finset.sum_eq_zero fun j hj => LocalImpl.StarCondition.matrixGtEqZero (Finset.mem_Ico.mp hj).1
+          (fun j => ResidueTowers.StarCondition.matrixGt_2 (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) j) hle
+        have hz : ∑ j ∈ Finset.Ico (ResidueTowers.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V)) F,
+            ResidueTowers.StarCondition.matrixGt_2 (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) j = 0 :=
+          Finset.sum_eq_zero fun j hj => ResidueTowers.StarCondition.matrixGtEqZero (Finset.mem_Ico.mp hj).1
         linarith
     linarith
   have hsum := Finset.sum_le_sum key

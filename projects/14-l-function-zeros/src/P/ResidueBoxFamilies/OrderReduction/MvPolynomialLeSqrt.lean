@@ -9,7 +9,7 @@ public import P.ResidueBoxFamilies.OrderReduction.RIsCoprimeIffGcdEqOne
 public import P.ResidueBoxFamilies.OrderReduction.FamBoxBound
 public import P.ResidueBoxFamilies.OrderReduction.ArtinLSeries3
 public import P.ResidueBoxProfiles.RationalPointProperty.CoeffConditionGtCard2
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.OrderReduction.LamEqMul
 public import P.ResidueBoxProfiles.RampProfileBounds.CoeffCondition
 public import P.RationalPointApproximation.FamilyOperations.DistLeMul
@@ -65,12 +65,12 @@ theorem coeffCondition_16 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type
 theorem famProductSubmodules_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ]
     {TrdegOverCondition : σ → ℕ} [∀ α, NeZero (TrdegOverCondition α)] {p' : σ → ℕ → ℝ → ℝ≥0} {ζ : ∀ α, NeZeroFamZModCellData w sc (TrdegOverCondition α) (p' α)}
     (hζ : ∀ α, NeZeroSubmoduleZModData (ζ α)) {E : MixedSampleSpace → ∀ α, ZMod (TrdegOverCondition α)} (hE : IsUniformLocal E) :
-    |radius ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y E) ^ 2 - ∑ α, rangeIoi sc.n (p' α) (p' α)| ≤
+    |radius ((FamImpl.pi fun α => (ζ α).toFamImpl).Y E) ^ 2 - ∑ α, rangeIoi sc.n (p' α) (p' α)| ≤
       Fintype.card σ * (1 / sc.T) := by
   have hDs := (iffCardSubmoduleIndep (E := fun α o => E o α)).1 hE
   have mZ : ∀ α, (ζ α).Y (fun o => E o α) ∈ submoduleMatrix_14 w.A (fun o => E o α) :=
     fun α => ⟨(ζ α).toFamImpl.fix _ (hDs.1 α), (ζ α).toFamImpl.mean _ (hDs.1 α)⟩
-  have hZ2 : radius ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y E) ^ 2 = ∑ α, radius ((ζ α).Y fun o => E o α) ^ 2 := by
+  have hZ2 : radius ((FamImpl.pi fun α => (ζ α).toFamImpl).Y E) ^ 2 = ∑ α, radius ((ζ α).Y fun o => E o α) ^ 2 := by
     rw [← matrixEqPow]
     simp only [← matrixEqPow]
     exact InvLeInvMulLtMulTheory.matrixIdentity_82 hDs.2 mZ mZ
@@ -164,7 +164,7 @@ theorem mvPolynomialLeSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
     Real.sqrt_le_sqrt (by linarith [cardBound_152 e, (Nat.cast_nonneg (Fintype.card Pl) : (0 : ℝ) ≤ _)])
   have hSqrtEqMulNonneg : BoxTileEstimates.rangeIoi_4 sc.n (ofApply h η (matrixInProof_118 A f)) =
       ∑ α, rangeIoi sc.n ((matrixInProof_118 A f α).of_applyInProof h η) ((matrixInProof_118 A f α).of_applyInProof h η) := rfl
-  have hFamBound : ∀ X : MixedSampleSpace → Box q, IsUniformLocal X → radius ((FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y X) ≤
+  have hFamBound : ∀ X : MixedSampleSpace → Box q, IsUniformLocal X → radius ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y X) ≤
       Real.sqrt (BoxTileEstimates.rangeIoi_4 sc.n (ofApply h η (matrixInProof_118 A f))) + Real.sqrt (Fintype.card σ : ℝ) * s2 := by
     intro X hX
     have h1 := (abs_le.1 (SqrtEqZeroNodesTheory.famProductSubmodules_4 s.good hX)).2
@@ -194,7 +194,7 @@ theorem mvPolynomialLeSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
     simp only [NNReal.coe_one, one_mul]
     linarith
   have hN := SqrtEqZeroNodesTheory.distBound_74 (s.y.Y fun o => e.mvPolynomialDvdAeval (ν v) (X₀ o))
-    ((FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y fun o => e.mvPolynomialDvdAeval (ν v) (X₀ o))
+    ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y fun o => e.mvPolynomialDvdAeval (ν v) (X₀ o))
   have valuationAlgebraMap_5 := s.isOpenMemTarget _ hX'
   have hpi := hFamBound _ hX'
   have hz := SqrtEqZeroNodesTheory.distBound_74 (mvPolynomialInProof_7 v) (t • (e.famBox_2 (ν v) s.y).Y X₀)

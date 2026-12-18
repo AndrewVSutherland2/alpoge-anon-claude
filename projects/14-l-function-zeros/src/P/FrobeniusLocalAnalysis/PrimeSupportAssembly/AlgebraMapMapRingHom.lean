@@ -22,8 +22,8 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem SubalgebraGamPrimitiveElementData.algebraMapMapRingHom :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       (∀ p : R.supp, ∀ b : Fin subalgebraInProof.I,
         (R.L' p).LocalResolutionDataNatSumLeFlatData subalgebraInProof.a₀ (fun k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b} => R.S k.1) subalgebraInProof.sc.n ⌈subalgebraInProof.x ^ (a + 3)⌉₊) ∧
       (∀ (p : R.supp) (b : Fin subalgebraInProof.I) (τ : L ≃ₐ[ℚ] L) (u : ℝ),
@@ -47,15 +47,15 @@ theorem SubalgebraGamPrimitiveElementData.algebraMapMapRingHom :
   obtain ⟨c₄, h₄⟩ := NEqNumLeTheory.subIff_2 (L := L) β₀ A a K₀ Q cH
   obtain ⟨diagonalInProof_6, h₅⟩ := NEqNumLeTheory.topBound_3 (L := L) β₀ A a K₀ Q cH
   obtain ⟨c₆, h₆⟩ := NEqNumLeTheory.cardEqGenus (L := L) β₀ A a K₀ Q cH
-  refine ⟨max c₁ (max c₂ (max c₃ (max c₄ (max diagonalInProof_6 c₆)))), fun gamPrimitiveElementConstant_8 hc gam_2 primitiveElementConstantImpl c B => ?_⟩
+  refine ⟨max c₁ (max c₂ (max c₃ (max c₄ (max diagonalInProof_6 c₆)))), fun gamPrimitiveElementConstant_8 hc gam_2 argumentInProof_152 c B => ?_⟩
   simp only [max_le_iff] at hc
   obtain ⟨hc₁, hc₂, hc₃, hc₄, hAddIdentity_14, hValueNeZero_19⟩ := hc
-  obtain ⟨x₁, g₁⟩ := h₁ gamPrimitiveElementConstant_8 hc₁ gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₂, g₂⟩ := h₂ gamPrimitiveElementConstant_8 hc₂ gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₃, g₃⟩ := h₃ gamPrimitiveElementConstant_8 hc₃ gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₄, g₄⟩ := h₄ gamPrimitiveElementConstant_8 hc₄ gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₅, zMod_276⟩ := h₅ gamPrimitiveElementConstant_8 hAddIdentity_14 gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₆, realInProof_135⟩ := h₆ gamPrimitiveElementConstant_8 hValueNeZero_19 gam_2 primitiveElementConstantImpl c B
+  obtain ⟨x₁, g₁⟩ := h₁ gamPrimitiveElementConstant_8 hc₁ gam_2 argumentInProof_152 c B
+  obtain ⟨x₂, g₂⟩ := h₂ gamPrimitiveElementConstant_8 hc₂ gam_2 argumentInProof_152 c B
+  obtain ⟨x₃, g₃⟩ := h₃ gamPrimitiveElementConstant_8 hc₃ gam_2 argumentInProof_152 c B
+  obtain ⟨x₄, g₄⟩ := h₄ gamPrimitiveElementConstant_8 hc₄ gam_2 argumentInProof_152 c B
+  obtain ⟨x₅, zMod_276⟩ := h₅ gamPrimitiveElementConstant_8 hAddIdentity_14 gam_2 argumentInProof_152 c B
+  obtain ⟨x₆, realInProof_135⟩ := h₆ gamPrimitiveElementConstant_8 hValueNeZero_19 gam_2 argumentInProof_152 c B
   refine ⟨max x₁ (max x₂ (max x₃ (max x₄ (max x₅ x₆)))), fun subalgebraInProof R hx => ?_⟩
   simp only [max_le_iff] at hx
   obtain ⟨hx₁, hx₂, hx₃, hSubalgebraEqLeTrans_4, hSubalgebraEqLeTrans_8, hSubalgebraEqLeTrans_9⟩ := hx

@@ -18,7 +18,7 @@ theorem isAdmissibleInProof_3 [DecidableEq ρ] [DecidableEq ρ'] {Q : PartitionP
   · obtain ⟨i, hi⟩ := hs'.2 r
     exact ⟨.inr i, by rintro (r' | r') <;> simp [FilteredColumnSystem.directSum, FilteredColumnSystem.blockUpperTriangular, hi]⟩
 
-theorem ePosInProof_3 [DecidableEq ρ] [Nonempty ρ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (LocalImpl I E)) : ∀ e ∈ E, 0 < e :=
+theorem ePosInProof_3 [DecidableEq ρ] [Nonempty ρ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (IsStepFiltration I E)) : ∀ e ∈ E, 0 < e :=
   let ⟨i, _⟩ := hs.2 (Classical.arbitrary ρ)
   (hs.1 i).2.2.1
 

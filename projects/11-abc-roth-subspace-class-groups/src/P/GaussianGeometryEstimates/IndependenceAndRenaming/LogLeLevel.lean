@@ -97,7 +97,7 @@ theorem logLeLevel {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {J c 
       2 * eL + eg + J * (dist (g • x) x + 2 * dist x x') := by
   have hm : ArithmeticProofFramework.totalRank (A.M.Sub Unit) = 1 := A.mass
   have extInProof_4 := sIdentity_38 g S
-  have hS' : A.IsStepGenerated (PrimesStepTheory.subInProof_99 A g⁻¹ S) := hS.arithmeticActionImpl g⁻¹
+  have hS' : A.IsStepGenerated (PrimesStepTheory.subInProof_99 A g⁻¹ S) := hS.act_app g⁻¹
   have hsup := (PrimesStepTheory.sumCongrMatrixBound.primesInProof_12 A d q p S K hS hK).2
   have hEvalIdentityIdentity_3 := (PrimesStepTheory.sumCongrMatrixBound.evalIdentity_25 A d q g p).2.1 _ hS'
   have hEvalIdentityIdentity_2 := (PrimesStepTheory.sumCongrMatrixBound.evalIdentity_25 A d q g Λ).2.1 _ hS'

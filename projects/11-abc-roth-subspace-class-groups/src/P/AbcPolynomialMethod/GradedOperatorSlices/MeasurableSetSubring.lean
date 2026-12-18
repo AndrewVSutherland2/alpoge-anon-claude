@@ -32,7 +32,7 @@ private theorem submoduleMatrixMembership_6 (X : MatrixMvPolynomialMatrixZeroLoc
     (X.subLeS.2.2.2.2 _).1 (X.C.cellInProof_2 (P.measurableSetSubring.diff P.measurableSetSubring_2)) E hE⟩
 
 private def subalgebraEnd_12 (X : MatrixMvPolynomialMatrixZeroLocus p Ω j κ) (P : IdealIndRenameBindData) (E : Set (subringInProof B)) : (X.FlipCondition P).toSubmoduleSystem.subalgebraEnd :=
-  SumMapRangeIndexPolyTheory.arithmeticActionImpl (X.diffSdiffSubsetLe P) (X.e E)
+  SumMapRangeIndexPolyTheory.subquotientEnd (X.diffSdiffSubsetLe P) (X.e E)
 
 private theorem subEqCell_3 (X : MatrixMvPolynomialMatrixZeroLocus p Ω j κ) (P : IdealIndRenameBindData) {E : Set (subringInProof B)}
     (hE : MeasurableSet E) :

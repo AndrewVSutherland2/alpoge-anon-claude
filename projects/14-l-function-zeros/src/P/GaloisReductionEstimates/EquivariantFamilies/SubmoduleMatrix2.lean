@@ -7,9 +7,9 @@ import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MatrixIdentity
 import P.Framework.PointHyperplaneModels.ModelAxioms.DistLeMeasure
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
 import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixDerivationCondition
-import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
@@ -32,7 +32,7 @@ theorem distIdentity_18 {κ : Type} [Fintype κ] {Γ : κ → Type} {submoduleEx
     dist (boxSum Finset.univ x) (boxSum Finset.univ x') ^ 2 = ∑ k, dist (x k) (x' k) ^ 2 ∧
       boxSum Finset.univ x ⊞₂ boxSum Finset.univ x' = boxSum Finset.univ fun k => x k ⊞₂ x' k := by
   obtain ⟨-, hd, -, hb⟩ := matrixConditionEqDist (W := A.toGaussianGeometry) (Z' := fun _ : MixedSampleSpace => ()) hX
-    (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.productSubmodules hX.1)) (fun k => submoduleMatrix_19 A (submoduleExpIdentity_31 k))
+    (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.pi hX.1)) (fun k => submoduleMatrix_19 A (submoduleExpIdentity_31 k))
     (fun k y hy => ⟨matrixCondition_2 hy.2, hy.1⟩) hx hx' (y := 0) (y' := 0) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _)
   refine ⟨?_, hb⟩
   simpa using hd

@@ -172,7 +172,7 @@ theorem aevalEqPolynomial (G : TwoFamGenSymData m V p) (c : OverValuationConditi
     change _ = T.ev y f * _ + T.ev y g * _
     rw [h.1, k.1]; ring) (fun a => sub_eq_zero.2 ((h.2 a).trans (k.2 a).symm)) (fun b => sub_eq_zero.2 (k' b).symm) f
   exact (sub_eq_zero.1 ((mul_eq_zero.1 (show T.ev y (prodMemF m d I ^ N) * (v f - fderivEqAdd τ _ f) = 0 from q)).resolve_left
-    ((map_pow _ _ _).trans_ne (pow_ne_zero N (hNeInProof u).1)))).trans (coeffIdentity_163 _ f)
+    ((map_pow _ _ _).trans_ne (pow_ne_zero N (prodMemF_ne_zero_of_valuation_eq_one u).1)))).trans (coeffIdentity_163 _ f)
 theorem valuationStrictBound_6 (G : TwoFamGenSymData m V p) (c : OverValuationCondition m V y I τ) (h : RangeIsAlgClosedCondition y v) (i : subringInProof_21 V (τ f)) : ((∀ b, v (m.z (I b)) ∈ V) → v f ∈ V) ∧
     ((∀ b, V.valuation (v (m.z (I b))) < 1) → V.valuation (v f) < 1) := by
   rw [aevalEqPolynomial G c h f]

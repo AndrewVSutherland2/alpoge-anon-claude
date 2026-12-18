@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.ComputableDegreeBounds.ScalarColumnImage
+import P.TranscendenceValuations.ComputableDegreeBounds.PairBlock
 import P.TranscendenceValuations.ComputableDegreeBounds.FieldRangeEqMapEncard
 
 set_option autoImplicit false

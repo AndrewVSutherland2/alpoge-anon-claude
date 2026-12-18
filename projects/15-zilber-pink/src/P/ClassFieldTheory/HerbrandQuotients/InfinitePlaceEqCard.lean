@@ -8,7 +8,7 @@ import P.ClassFieldTheory.HerbrandQuotients.AddMonoidEqN
 import P.ClassFieldTheory.HerbrandQuotients.AddMonoidEnd
 import P.ClassFieldTheory.HerbrandQuotients.AddMonoidHomMemKerMem
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -180,4 +180,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

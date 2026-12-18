@@ -8,7 +8,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem absurdRange_2 : ArithmeticCondition_441 := by
   intro cl existsCastSubmatrix fl avImpl dg g k C hC hn hk

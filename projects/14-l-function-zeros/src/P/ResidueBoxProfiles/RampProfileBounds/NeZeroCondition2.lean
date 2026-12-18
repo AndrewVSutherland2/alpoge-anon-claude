@@ -15,7 +15,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.HPosCardEqZeroIffTheory
+namespace ArtinLSeries.ProductFamilyEstimates.HPosCardEqZeroIffTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -23,13 +23,13 @@ def NeZeroCondition_5 : Prop :=
   ∃ c : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ}
     {Θ z lo U envInProof US zc : ℝ} {FixMemMvPolynomialSymplecticGroup Q Q₂ q₂ : ℕ} [NeZero FixMemMvPolynomialSymplecticGroup] [NeZero Q] [NeZero Q₂] [NeZero q₂] {R₀ : ℕ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → h * sc.T ^ 2 * Q₂ ≤ Q → envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup →
+    4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → h * sc.T ^ 2 * Q₂ ≤ Q → envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup →
     Real.log FixMemMvPolynomialSymplecticGroup ≤ US → 2 * Real.log FixMemMvPolynomialSymplecticGroup ≤ sc.T ^ (1 / 1000 : ℝ) → zc ≤ Real.log Q₂ → envInProof ≤ Real.log Q₂ →
     Real.log Q₂ ≤ US → 10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q₂ → zc ≤ Real.log q₂ → (q₂ : ℝ) * sc.T ^ 10 ≤ Q₂ →
     artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
     ∀ J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η),
       ∀ ζ₂ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc q₂ ((matrixInProof_145 (β := β) h η k₀ x).of_applyInProof h η), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₂ x)) →
-        Le zMod_2 (famBox_3 h Q R₀ (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (FamImpl.productSubmodules fun x => (ζ₂ x).toFamImpl)
+        Le zMod_2 (famBox_3 h Q R₀ (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (FamImpl.pi fun x => (ζ₂ x).toFamImpl)
           ((C * ResidueFamilyEstimates.oneInProof sc 8 + C * η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)))
 
 set_option maxHeartbeats 800000 in
@@ -45,7 +45,7 @@ theorem gamSublatticeSub : NeZeroCondition_5 := by
   have hRS := ParWidthFactorialBoundTestData.mono (le_max_of_le_right (le_max_right _ _)) hR
   obtain ⟨h1, -, h3⟩ := hH hN nhdsInProof hOneLeMul_3 hQ hA1 hA2 hA3 hB1 hB2 frameInProof_3 hY hR₀ hPowBound_89 J
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
-  have hMod := hrUnfold (q' := Q) hN.h_pos hN.hOneLeR R₀ (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl) le_rfl
+  have hMod := hrUnfold (q' := Q) hN.h_pos hN.hOneLeR R₀ (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl) le_rfl
   have ha : 0 ≤ 2 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) := by
     have hh := hN.h_pos
     unfold artinLSeriesCutOutInWeight_3
@@ -107,4 +107,4 @@ theorem gamSublatticeSub : NeZeroCondition_5 := by
   refine FamilyOperations.actInProof hTsubC ?_
   linarith [a1, a2, a3, a4Impl, ackBound_2]
 
-end ArtinLSeries.CutOutInWeightImpl.HPosCardEqZeroIffTheory
+end ArtinLSeries.ProductFamilyEstimates.HPosCardEqZeroIffTheory

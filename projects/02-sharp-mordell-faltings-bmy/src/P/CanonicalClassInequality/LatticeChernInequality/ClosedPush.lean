@@ -1,5 +1,5 @@
 import P.CanonicalClassInequality.LatticeChernInequality.Count
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 
 noncomputable section
 
@@ -67,10 +67,10 @@ theorem closedPush : ContainsSpecialLinearCondition_12 := by
     have : (q : ℝ) * |β| < 1 * B (ringHomBound K t) P := by rw [← hq1Impl]; nlinarith
     nlinarith [le_abs_self β]
   have hP' := containsSpecialLinearLog L Ω K t x ht hx B hB _ k1Impl k2Impl
-  have h1 : EffectiveFormImpl L Ω (c l - q • subalgebraInProof_4) := by
+  have h1 : IsEffective L Ω (c l - q • subalgebraInProof_4) := by
     have := effectiveForm_10 hE hP'
     rwa [show c l - P + (P - q • subalgebraInProof_4) = c l - q • subalgebraInProof_4 by abel] at this
-  have h2 : EffectiveFormImpl L Ω ((m : ℚ) • c l - subalgebraInProof_4) := by
+  have h2 : IsEffective L Ω ((m : ℚ) • c l - subalgebraInProof_4) := by
     have := effectiveForm_7 (q := (m : ℚ)) (by positivity) h1
     rwa [smul_sub, smul_smul, hq, mul_one_div_cancel hmqImpl, one_smul] at this
   have hlinImpl : ProjectiveVarietiesCondition_3 L Ω ((m : ℚ) • (M - D) - subalgebraInProof_4) ((m : ℚ) • c l - subalgebraInProof_4) := by

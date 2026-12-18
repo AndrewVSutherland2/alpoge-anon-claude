@@ -8,7 +8,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.FamZMod
 public import P.GaloisReductionEstimates.EquivariantFamilies.MvPolynomialGt
 public import P.ResidueBoxFamilies.ProductApproximation.CardLog
 public import P.BoxTileEstimates.TiledBoxFamilies.DistIdentity
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -16,7 +16,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -55,7 +55,7 @@ theorem existsMatrixCard_5 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
   intro B x carrierInProof_13 Θ w sc h η σ _ _ _ P m e f D R o ε N hx hst hR0Impl hRBound_2 hD0 hDLeMul_2 hONonneg_2 hOLePow hm he hlo hε0 hSubMemPow hP
     hPostCarrier hf2 hN1 hN2 s
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
-  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans hst.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans hst.scales.hPowLeH
   have hh : 0 < h := by linarith
   have hη : 0 < η := hst.hValuePos_2
   have existsCongr : η ≤ 1 / 50 := hst.step.arithmeticPos.trans (by norm_num)
@@ -143,4 +143,4 @@ theorem existsMatrixCard_5 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
     leMaxIff_3 leMaxIff le_rfl st
   exact ⟨st'⟩
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2

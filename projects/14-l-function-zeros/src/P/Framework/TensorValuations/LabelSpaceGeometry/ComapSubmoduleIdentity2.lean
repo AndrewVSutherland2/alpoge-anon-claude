@@ -41,7 +41,7 @@ theorem existsExpMatrix : ∃ ψ : DerivationConstLinOrdCases ℚ (P ⊕ Z) → 
       simpa [hψ.one, IndepCondition.φ, D.F.push _ _ _ hx] using hR _ (Or.inl (Or.inr ⟨x, hx, rfl⟩)),
     fun S T h => by simpa using hR _ (Or.inr ⟨S, T, h, rfl⟩)⟩
 
-theorem comapSubmoduleIdentity_20 : ∃ G : TensorValuation (P ⊕ Z), G.distLeAdd D.O ∧ G.comapSubmodule Sum.inl = D.F ∧
+theorem comapIdentity_20 : ∃ G : TensorValuation (P ⊕ Z), G.distLeAdd D.O ∧ G.comap Sum.inl = D.F ∧
     ∀ x, G.val x ≤ eNNRealLeBall D.F D.w D.σ x := by
   obtain ⟨ψ, hψ, hu, hF, hmodImpl⟩ := D.existsExpMatrix
   obtain ⟨F, hVolumeIdentity⟩ := TensorValuation.logIdentity_8 hψ

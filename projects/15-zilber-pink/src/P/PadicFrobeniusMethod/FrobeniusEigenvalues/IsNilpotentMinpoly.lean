@@ -23,7 +23,7 @@ def submoduleInProof_49 {C : D.BaseBaseIsAlgebraicYData} (e : padicAlgCl D C p) 
   a ∈ existsSingle D p 3 ∧ (∃ x, DetTopCondition_2 D 𝔱 x) ∧ ∀ g ∈ e.subfieldOneMem, (g * γ = γ * g ∧ g * matrixInProof_10 p θ = matrixInProof_10 p θ * g ↔ subalgebraExpSym a 𝔱 g) ∧
     ∀ g' ∈ e.subfieldOneMem, subalgebraExpSym a 𝔱 g → subalgebraExpSym a 𝔱 g' → g * g' = g' * g
 def submoduleInProof_120 (p : ℕ) (U : CoeffConstantZeroCondition D.n) : Submodule (expAevalIdentity p) (MatrixMvPolynomialCondition D.n (expAevalIdentity p)) := Submodule.span (expAevalIdentity p) (isAdicCompleteIdeal_2 p '' (U : Set (MatrixMvPolynomialCondition D.n ℚ)))
-def leRflLtPowSelf : Prop := SubgroupTopCondition_2 fun {D C p _} e _ => ∀ (r₀ : ℕ) U t y u γ θ N a 𝔱 x δ (f : ℕ), r₀.Prime → 2 < r₀ → r₀ ≠ p → GeneralPositionImpl D U t y →
+def leRflLtPowSelf : Prop := SubgroupTopCondition_2 fun {D C p _} e _ => ∀ (r₀ : ℕ) U t y u γ θ N a 𝔱 x δ (f : ℕ), r₀.Prime → 2 < r₀ → r₀ ≠ p → CentralInSubalgebraContainingCentralizer D U t y →
   C.SrcTgtCoreConditionToRData e.v.σ y y u → subfieldInProof_3 u γ → expSym r₀ (u r₀) 1 → CoeffEvalCondition r₀ u t → intermediateFieldInProof D t θ N → a ∈ existsSingle D p 3 → DetTopCondition_2 D 𝔱 x → subalgebraExpSym a 𝔱 γ → 0 < f →
   DetTopCondition D 𝔱 δ → matrixInProof_10 p δ * a = a * γ ^ f → (∃ (m : ℕ) (θ' : FlipCondition D.n ℚ), 0 < m ∧ DetTopCondition D 𝔱 θ' ∧ matrixInProof_10 p θ' * a = a * matrixInProof_10 p θ ^ m) →
   submoduleInProof_49 e γ θ a 𝔱 ∧ (∀ z ∈ 𝔱, a⁻¹ *ᵥ isAdicCompleteIdeal_2 p z ∈ submoduleInProof_120 p U) ∧ ∀ g ∈ e.subfieldOneMem, subalgebraExpSym a 𝔱 g → g *ᵥ isAdicCompleteIdeal_2 p (zeroLocusGt t) = isAdicCompleteIdeal_2 p (zeroLocusGt t) ∧
@@ -50,7 +50,7 @@ def IsAlgClosedMvPolynomialCondition_2 : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ �
     (0 < N' → IsIntegral ℤ ((N' : ℚ) • δ) → ∃ d ≤ (N + 2) ^ c, MvPolynomialIsHomogeneousCondition_2 (d * N') δ)
 
 def BoxSubmoduleCondition (S : EvenAevalIdentityValuationData) : Prop := NumberFieldDifferentiableOnCondition → ∀ D, Top.CastAddCondition D → Lie.SubmoduleColIdentityCondition D.L → ∀ (r₀ : ℕ) [Fact r₀.Prime], 2 < r₀ → ∃ c c' : ℕ, 0 < c ∧
-  ∀ y k η U (t : MatrixMvPolynomialCondition D.n ℤ) (B : ℕ), subringInProof_5 D r₀ y → (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η → GeneralPositionImpl D U t y → D.MatrixSubmoduleCondition U B →
+  ∀ y k η U (t : MatrixMvPolynomialCondition D.n ℤ) (B : ℕ), subringInProof_5 D r₀ y → (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η → CentralInSubalgebraContainingCentralizer D U t y → D.MatrixSubmoduleCondition U B →
   (∀ i, |t i| ≤ B) → let X : ℝ := Module.finrank ℚ k + η + B + 2
   ∃ (r : ℕ) (k₁ : IntermediateField ℚ ℂ) (_ : NumberField k₁), 0 < r ∧ Real.log r ≤ X ^ c' ∧
     Module.finrank ℚ ↥(k ⊔ k₁) ≤ c' * Module.finrank ℚ k ∧ (∀ q : ℕ, q.Prime → (q : ℤ) ∣ discr k₁ → q ∣ r) ∧

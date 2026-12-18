@@ -35,25 +35,25 @@ open MvPolynomial TrivSqZeroExt PrimeCharPCondition_21 MvPolynomialRelativeInequ
 theorem derivationRelativeInequalityAt : MvPolynomialRelativeInequalityAt := by
   intro k _ r ι ρ T o e c h0 ht hc L _ _ b x hb hxb aevalInProof_91 a D D'
   obtain ⟨P, hP⟩ := T.existsRelativeInequalityAt hb hxb aevalInProof_91
-  have homogeneousComponentMemMove : ∀ D : Derivation k L L, T.RelativeInequalityAt (T.map (dualNumber_15 D) P - T.map (inlAlgHom k L L) P) o
+  have homogeneousComponentMemMove : ∀ D : Derivation k L L, T.HasChartCoords (T.map (dualNumber_15 D) P - T.map (inlAlgHom k L L) P) o
       fun a => inl (algebraMap k L (e a)) + inr (∑ l, aeval x (c a b l) * D (x l)) := fun D =>
     hc L b x (fun l => D (x l)) _ _ (T.relativeInequalityAtIff_2 _ hP) (T.relativeInequalityAtIff_2 _ hP)
-  have hQ' : T.RelativeInequalityAt (T.map (inlAlgHom k (DualNumber L) (DualNumber L)) (T.map (dualNumber_15 D') P)) b
+  have hQ' : T.HasChartCoords (T.map (inlAlgHom k (DualNumber L) (DualNumber L)) (T.map (dualNumber_15 D') P)) b
       fun l => inl (dualNumber_15 D' (x l)) := T.relativeInequalityAtIff_2 _ (T.relativeInequalityAtIff_2 _ hP)
-  have hP1 : T.RelativeInequalityAt (T.map (dualNumber_21 D) (T.map (dualNumber_15 D') P)) b
+  have hP1 : T.HasChartCoords (T.map (dualNumber_21 D) (T.map (dualNumber_15 D') P)) b
       fun l => inl (dualNumber_15 D' (x l)) + inr (inl (D (x l)) + inr (D (D' (x l)))) :=
     eqUpdateIffEq T (T.relativeInequalityAtIff_2 _ (T.relativeInequalityAtIff_2 _ hP)) (by funext l; ext <;> simp [dualNumber_21, dualNumberEqInl_3, dualNumberEqInl])
-  have hP2 : T.RelativeInequalityAt (T.map (dualNumber_13 D') (T.map (dualNumber_15 D) P)) b
+  have hP2 : T.HasChartCoords (T.map (dualNumber_13 D') (T.map (dualNumber_15 D) P)) b
       fun l => inl (dualNumber_15 D' (x l)) + inr (dualNumber_15 D' (D (x l))) :=
     eqUpdateIffEq T (T.relativeInequalityAtIff_2 _ (T.relativeInequalityAtIff_2 _ hP)) (by funext l; ext <;> simp [dualNumber_13, dualNumberEqInl_3, dualNumberEqInl])
   have h12 := relativeInequalityAtGtInl_2 T h0 ht (hc _ b _ _ _ _ hP1 hQ') (hc _ b _ _ _ _ hP2 hQ')
   rw [sub_sub_sub_cancel_right] at h12
-  have hX1 : T.RelativeInequalityAt (T.map (swap L) (T.map (dualNumber_21 D) (T.map (dualNumber_15 D') P - T.map (inlAlgHom k L L) P))) o
+  have hX1 : T.HasChartCoords (T.map (swap L) (T.map (dualNumber_21 D) (T.map (dualNumber_15 D') P - T.map (inlAlgHom k L L) P))) o
       fun a => inl (algebraMap k (DualNumber L) (e a)) +
         inr (inl (∑ l, aeval x (c a b l) * D' (x l)) + inr (D (∑ l, aeval x (c a b l) * D' (x l)))) :=
     eqUpdateIffEq T (T.relativeInequalityAtIff_2 _ (T.relativeInequalityAtIff_2 _ (homogeneousComponentMemMove D')))
       (by funext a; ext <;> simp [swapInProof, dualNumber_21, dualNumberEqInl_3, algebraMap_eq_inl'])
-  have hX2 : T.RelativeInequalityAt (T.map (swap L) (T.map (inlAlgHom k (DualNumber L) (DualNumber L))
+  have hX2 : T.HasChartCoords (T.map (swap L) (T.map (inlAlgHom k (DualNumber L) (DualNumber L))
       (T.map (dualNumber_15 D') P - T.map (inlAlgHom k L L) P))) o
       fun a => inl (algebraMap k (DualNumber L) (e a)) + inr (inl (∑ l, aeval x (c a b l) * D' (x l))) :=
     eqUpdateIffEq T (T.relativeInequalityAtIff_2 _ (T.relativeInequalityAtIff_2 _ (homogeneousComponentMemMove D'))) (by funext a; ext <;> simp [swapInProof, algebraMap_eq_inl'])
@@ -64,12 +64,12 @@ theorem derivationRelativeInequalityAt : MvPolynomialRelativeInequalityAt := by
   rw [map_sub, mapMapAlgHomEq T (swap L) (swap L) (AlgHom.id k _) (fun s => by ext <;> simp [swapInProof]),
     mapMapAlgHomEq T (swap L) (swap L) (AlgHom.id k _) (fun s => by ext <;> simp [swapInProof]), T.map_id,
     T.map_id] at hValuationIdentity_27
-  have varsX : T.RelativeInequalityAt (T.map (dualNumber_13 D') (T.map (dualNumber_15 D) P - T.map (inlAlgHom k L L) P)) o
+  have varsX : T.HasChartCoords (T.map (dualNumber_13 D') (T.map (dualNumber_15 D) P - T.map (inlAlgHom k L L) P)) o
       fun a => inl (algebraMap k (DualNumber L) (e a)) +
         inr (inl (∑ l, aeval x (c a b l) * D (x l)) + inr (D' (∑ l, aeval x (c a b l) * D (x l)))) :=
     eqUpdateIffEq T (T.relativeInequalityAtIff_2 _ (homogeneousComponentMemMove D))
       (by funext a; ext <;> simp [dualNumber_13, dualNumberEqInl_3, dualNumberEqInl, algebraMap_eq_inl'])
-  have hMulLeMulLeftIdentity : T.RelativeInequalityAt (T.map (dualNumber_2 L) (T.map (dualNumber_15 D) P - T.map (inlAlgHom k L L) P)) o
+  have hMulLeMulLeftIdentity : T.HasChartCoords (T.map (dualNumber_2 L) (T.map (dualNumber_15 D) P - T.map (inlAlgHom k L L) P)) o
       fun a => inl (algebraMap k (DualNumber L) (e a)) + inr (inl (∑ l, aeval x (c a b l) * D (x l))) :=
     eqUpdateIffEq T (T.relativeInequalityAtIff_2 _ (homogeneousComponentMemMove D)) (by funext a; ext <;> simp [dualNumber_14, algebraMap_eq_inl'])
   have hV := relativeInequalityAtGtInl_2 T h0 ht hValuationIdentity_27 (relativeInequalityAtGtInl_2 T h0 ht varsX hMulLeMulLeftIdentity)

@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped BigOperators NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.IndepHsplitTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IndepHsplitTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 theorem quantitativeInProof_10 {κ : Type} [Fintype κ] [DecidableEq κ] {Θ : κ → Type} [∀ α, Fintype (Θ α)]
@@ -30,4 +30,4 @@ theorem indepGt_14 {Γ₁ : Type} {W₁ : MixedSampleSpace → Γ₁} {κ : Type
       (ExportDependsOnTheory.submoduleInjectiveSubmodule W₁)).symm
   exact (h.elimInProof h').2
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.IndepHsplitTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IndepHsplitTheory

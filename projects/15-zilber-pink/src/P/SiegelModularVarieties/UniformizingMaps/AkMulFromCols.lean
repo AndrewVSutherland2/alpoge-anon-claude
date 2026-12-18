@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.GaloisActionOnPoints.ScalarColumnImage
+import P.PureShimuraVarieties.GaloisActionOnPoints.TransposeMulApplyEqMulVec
 
 set_option autoImplicit false
 noncomputable section

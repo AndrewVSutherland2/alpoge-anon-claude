@@ -84,7 +84,7 @@ theorem rangeInProof_36 (hWeightedHomogeneousComponent : 𝔭.SubringLamConditio
       (by simp)).mono_left nhdsWithin_le_nhds
   exact ge_of_tendsto lim (eventually_nhdsWithin_of_forall fun ς renamingInProof_10 => bound ς renamingInProof_10)
 
-theorem rangeInProof_61 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {g : ProjectiveVarietiesImpl} (hg : ∀ a, g • W.K Z a = W.K Z' a)
+theorem rangeInProof_61 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {g : RenamingSeq} (hg : ∀ a, g • W.K Z a = W.K Z' a)
     (h : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z))) : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z')) := by
   rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
   rw [← hg a, ← hg b, W.subgroupEquivMatrixIdentityEq hWeightedHomogeneousComponent]

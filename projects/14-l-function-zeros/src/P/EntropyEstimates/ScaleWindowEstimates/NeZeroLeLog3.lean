@@ -30,7 +30,7 @@ theorem neZeroLeLog_8 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
     ∀ J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl hMap α),
     ∀ (ξ : FamImpl w (AffineHeightSubfieldCondition (κ := κ) Q')) (y : FamImpl w (CoeffEvalCondition 𝓔 N)) (δ : ℝ), Le (zMod_19 1) ξ y δ →
     ∀ (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N) (B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q'), IsUniformLocal X → IsUniformLocal B →
-      conePairing (ξ.Y B) ((FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) - δ * Θ ^ C -
+      conePairing (ξ.Y B) ((FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) - δ * Θ ^ C -
                ResidueFamilyEstimates.oneInProof sc 5 * (1 + FamilyOperations.submoduleInProof_46 ξ + FamilyOperations.submoduleInProof_46 y) ≤
         conePairing (y.Y X) ((arithmeticSearchHeights 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X) := by
   classical
@@ -47,7 +47,7 @@ theorem neZeroLeLog_8 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
   have hMod := hMdImpl _ _ hC₂ (le_max_right c₁ c₂) w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15
     Q hQ hLogLePow_11 J Q' hQ' hLogLePow_19 J'
   have hPowEqBy := hMaxEqBy_2.subfieldIdentity_2.1
-  set G' : FamImpl w (AffineHeightSubfieldCondition (κ := κ) Q') := FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl with hG'
+  set G' : FamImpl w (AffineHeightSubfieldCondition (κ := κ) Q') := FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl with hG'
   set W' := arithmeticSearchHeights (N := N) 𝓔 fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl with hW'
   set W := arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl with hW
   obtain ⟨B₀, hP1InProof_2, hPowBound_119⟩ := ResidueGeometry.isRatLeSqrt (AffineHeightSubfieldCondition (κ := κ) Q') hXLeExp.1
@@ -74,8 +74,8 @@ theorem neZeroLeLog_8 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
     refine matrixCondition_2 (A := w.A) ?_
     rw [L2Filtration.addIdentity, ξ.mean B₀ hP1InProof_2, linkInProof_3.eNNRealLeBall, add_zero]
   have colIdentityMemValuationSubring := (distIdentity_2 hPowBound_119 hMeanIdentity_4 linkInProof_3 hMatrixConditionEqBy_10 (ξ.fix B₀ hP1InProof_2) hSubmoduleMatrixIdentity (y.fix X hXLeExp) (W'.fix X hXLeExp)).2.1
-  have BinaryPolynomialImpl := (distIdentity_2 hPowBound_119 hMeanIdentity_4 linkInProof_3 hMatrixConditionEqBy_10 (ξ.fix B₀ hP1InProof_2) hSubmoduleMatrixIdentity (y.fix X hXLeExp) (ResidueFamilyEstimates.InvLeInvMulLtMulTheory.submoduleMatrix_12 X)).2.1
-  rw [boxEqTop, matrixEqZero, add_zero] at BinaryPolynomialImpl
+  have argumentInProof_136 := (distIdentity_2 hPowBound_119 hMeanIdentity_4 linkInProof_3 hMatrixConditionEqBy_10 (ξ.fix B₀ hP1InProof_2) hSubmoduleMatrixIdentity (y.fix X hXLeExp) (ResidueFamilyEstimates.InvLeInvMulLtMulTheory.submoduleMatrix_12 X)).2.1
+  rw [boxEqTop, matrixEqZero, add_zero] at argumentInProof_136
   have hMatrixConditionIdentity_16 : IsPolarToInvariants (ξ.Y BtImpl) := matrixCondition_2 (A := w.A) (ξ.mean BtImpl hIsUnitEqMatrix_3)
   have hMatrixConditionIdentity_7 : IsPolarToInvariants (G'.Y BtImpl) := matrixCondition_2 (A := w.A) (G'.mean BtImpl hIsUnitEqMatrix_3)
   have hMatrixConditionEqBy_6 : IsPolarToInvariants (ξ.Y BtImpl ⊞₂ G'.Y BtImpl) := by

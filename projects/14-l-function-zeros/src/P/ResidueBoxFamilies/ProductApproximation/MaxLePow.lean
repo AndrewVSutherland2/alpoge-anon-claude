@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.OneLeLog
 
 @[expose] public section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.RpowNegOneLeLogIffExpLeTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.RpowNegOneLeLogIffExpLeTheory
 
 theorem powLeLog_4 {h T : ℝ} (hh : 1 ≤ h) (hT : 100 ≤ T) : 1 ≤ Real.log (h * T) := by
   rw [Real.le_log_iff_exp_le (mul_pos (by linarith) (by linarith))]
@@ -199,4 +199,4 @@ theorem maxLePow_11 {D h T₁ Q C E n : ℝ} (hh : 0 ≤ h) (hT₁ : 0 ≤ T₁)
   · rw [max_eq_right hD]; nlinarith
   · rw [max_eq_left hD]; nlinarith
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.RpowNegOneLeLogIffExpLeTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.RpowNegOneLeLogIffExpLeTheory

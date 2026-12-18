@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.LabelSpaceGeometry.FlatAndLiouvilleCertificate
-public import P.Framework.TensorValuations.LabelSpaceGeometry.EvalLePow
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapIdentity31
 public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationSpec
 public import P.Framework.TensorValuations.LabelledTensors.MulLeAdd
 import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsBetweenMulPos
@@ -78,11 +78,11 @@ theorem compactSpaceFlat : CompactSpace Flat := by
 
 instance : CompactSpace Flat := compactSpaceFlat
 
-theorem existsFlatComapSubmodule (f : EuclideanPlane → EuclideanPlane) {c : ℝ} (hc : 0 < c) (hf : ∀ p q, dist (f p) (f q) = c * dist p q) :
-    ∃ G : Flat, (∀ x : LabelledTensor EuclideanPlane, c * G.val x = (F.comapSubmodule f).val x) ∧ ∀ O, F.distLeAdd O → G.distLeAdd O :=
-  ⟨⟨(F.comapSubmodule f).evalIff c⁻¹ (inv_nonneg.2 hc.le), fun p q => by
-      rw [TensorValuation.evalIffEqMul, TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist, hf, inv_mul_cancel_left₀ hc.ne']⟩,
-    fun _ => mul_inv_cancel_left₀ hc.ne' _, fun _ hO => TensorValuation.distLeAdd.evalIff (TensorValuation.distLeAdd.comapSubmodule hO f) _ (inv_nonneg.2 hc.le)⟩
+theorem existsFlatComap (f : EuclideanPlane → EuclideanPlane) {c : ℝ} (hc : 0 < c) (hf : ∀ p q, dist (f p) (f q) = c * dist p q) :
+    ∃ G : Flat, (∀ x : LabelledTensor EuclideanPlane, c * G.val x = (F.comap f).val x) ∧ ∀ O, F.distLeAdd O → G.distLeAdd O :=
+  ⟨⟨(F.comap f).evalIff c⁻¹ (inv_nonneg.2 hc.le), fun p q => by
+      rw [TensorValuation.evalIffEqMul, TensorValuation.comapIdentity_4, F.d_eq_dist, hf, inv_mul_cancel_left₀ hc.ne']⟩,
+    fun _ => mul_inv_cancel_left₀ hc.ne' _, fun _ hO => TensorValuation.distLeAdd.evalIff (TensorValuation.distLeAdd.comap hO f) _ (inv_nonneg.2 hc.le)⟩
 
 theorem idealIdentity_6 : ∃ G : Flat, G.IsPositivelyHomogeneous ∧ G.PointwiseLE F.toTensorValuation ∧ ∀ O, F.distLeAdd O → G.distLeAdd O := by
   obtain ⟨G, h1, h2, h3⟩ := F.toTensorValuation.existsFlat_2 id Set.univ convex_univ 0 univ_mem fun p _ q _ => F.d_eq_dist p q

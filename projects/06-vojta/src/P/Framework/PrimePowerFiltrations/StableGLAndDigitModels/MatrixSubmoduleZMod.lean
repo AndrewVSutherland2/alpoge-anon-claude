@@ -21,7 +21,7 @@ def submoduleZModMatrix_2 (W : ResidueGaussianGeometry p) (j m m' : ℕ) : W.M.F
 def submoduleZModMatrix (j : ℕ) (θ : ℝ≥0) (u : W.M.F) (i : ℕ) : W.M.F := u ⊞₂ θ • submoduleZMod_24 W j (2 * i + 2) (2 * i + 3)
 def matrixSubmoduleZMod_2 (W : ResidueGaussianGeometry p) (j : ℕ) : W.M.F := truncEntropySum W (j + 1) (submoduleZMod_6 p j 0) ⊞₂ truncEntropySum W (j + 1) (submoduleZMod_6 p j 1)
 
-theorem generalPositionSubmoduleZMod_3 {a b : ℕ} (h : a ≠ b) : GeneralPositionImpl (flatInProof p j a b) (submoduleZMod_60 p j a b) :=
+theorem generalPositionSubmoduleZMod_3 {a b : ℕ} (h : a ≠ b) : IsUniformEncoding (flatInProof p j a b) (submoduleZMod_60 p j a b) :=
   (generalPositionSubmoduleZMod h).bijectiveGtSmoothCurve ((zMod_30 p (j + 1)).prodCongr (zMod_30 p (j + 1))).bijective
 theorem singleIdentityEqSubmoduleZMod (D : PrimeDigitModel W) (γ γ' : ℕ → ℝ → ℝ≥0) (a b : ℕ) : singleIdentity_2 (zMod_16 D γ) (zMod_16 D γ') (submoduleZMod_60 p j a b) =
     digitFiltration D (j + 1) γ (submoduleZMod_6 p j a) ⊞₂ digitFiltration D (j + 1) γ' (submoduleZMod_6 p j b) := by
@@ -56,7 +56,7 @@ theorem SubmoduleMatrixCondition_3.submoduleZModGt_11 (R : SubmoduleMatrixCondit
     IsAsymptotic Ξ (entropyFiltration W fun ω => submoduleZMod_6 p j a ω + submoduleZMod_6 p j b ω) (entropyFiltration W (natDegreeNeEval_2 1 1 (submoduleZMod_6 p j a) (submoduleZMod_6 p j b))) := by
   have g := generalPositionSubmoduleZMod (p := p) (j := j) hab
   have on : ∀ {Z : MixedSampleSpace → ZMod (p ^ (j + 1))}, IsDeterminedBy Z (submoduleZMod_9 p j a b) → RenamingDisjointCondition (flatInProof p j a b) (entropyFiltration W Z) := fun f =>
-    g.renamingZIdentity ((submoduleMatrix_3 (g.valuationIdentity_2.1.rootSharpMordellConjecture f)).mono f)
+    g.renamingZIdentity ((submoduleMatrix_3 (g.valuationIdentity_2.1.of_isDeterminedBy f)).mono f)
   exact (R.two a ha b hb hab _ _ (on (dependsOnGt (submoduleZMod_9 p j a b) fun x => x.1 + x.2))
     (on (dependsOnGt (submoduleZMod_9 p j a b) fun x => (zMod_30 p _).symm (1 • zMod_30 p _ x.1 + 1 • zMod_30 p _ x.2)))).trans
     (matrixGtAdd_2 hp g.valuationIdentity_2)

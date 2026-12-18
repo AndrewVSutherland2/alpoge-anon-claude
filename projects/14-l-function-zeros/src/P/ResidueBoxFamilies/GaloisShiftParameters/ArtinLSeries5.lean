@@ -8,7 +8,7 @@ public import P.GaloisResidueFamilies.AdmissibleParameters.MeasurableConditionLe
 
 namespace ArtinLSeries.SubTranscendentalCondition
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.GSuppStartTheory
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.GSuppStartTheory
 open scoped NNReal
 
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]

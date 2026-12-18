@@ -1,4 +1,4 @@
-import P.MixedShimuraVarieties.MixedShimuraData.RelativeInequalityAt
+import P.MixedShimuraVarieties.MixedShimuraData.ComplexStructureMatches
 import P.MixedShimuraVarieties.MixedShimuraData.Subalgebra
 import P.SiegelModularVarieties.UniformizingMaps.SymNatAdd
 

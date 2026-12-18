@@ -30,7 +30,7 @@ theorem logNonneg_2 (F : Type) [Field F] [NumberField F] : 0 ≤ Real.log |(disc
   rw [← Int.cast_abs]
   exact_mod_cast Int.one_le_abs (discr_ne_zero F)
 
-theorem specialisesLeLogHeight {G : ℕ → ℕ} (hS : LangImpl.PairAlgebraicIndependentCondition_2 G) {g : ℕ} {P : Pair}
+theorem specialisesLeLogHeight {G : ℕ → ℕ} (hS : PairHeightBounds.PairAlgebraicIndependentCondition_2 G) {g : ℕ} {P : Pair}
     {T : Fin P.n → Fin (P.M + 1)} {m : ℕ} {f : Fin (P.n + 1) → P.K} (hf : QuotOfSizeMatrixDetCondition g P T m 0 f)
     (hind : AlgebraicIndependent ℚ fun i : Fin P.n => f i.succ / f 0) :
     ∃ (p : Fin (P.n + 1) → MvPolynomial (Fin (P.M + 1)) ℤ) (q : P.K),
@@ -56,7 +56,7 @@ theorem finrankBound_16 {G : ℕ → ℕ} (hG : ValuationCondition G) (g : ℕ) 
   have h2 := mulBoundInProof_125 hG (2 * g)
   exact ⟨2 * G (2 * g) - 1, by omega, by omega, by omega⟩
 
-theorem hgHgg_2 {G G' : ℕ → ℕ} (hL : Lift G G') (hS : LangImpl.PairAlgebraicIndependentCondition_2 G)
+theorem hgHgg_2 {G G' : ℕ → ℕ} (hL : Lift G G') (hS : PairHeightBounds.PairAlgebraicIndependentCondition_2 G)
     (hV : RegularConditionCondition G) : RegularCondition G' := by
   intro g P T m f distCone hLinearIndependentGt hind F _ _ y hy
   obtain ⟨p, q, hpq, hyS⟩ := specialisesLeLogHeight hS distCone hind
@@ -82,7 +82,7 @@ theorem hgHgg_2 {G G' : ℕ → ℕ} (hL : Lift G G') (hS : LangImpl.PairAlgebra
   have h8Impl : (0 : ℝ) ≤ G (2 * g) * Real.log |(discr F : ℝ)| := mul_nonneg hA.le hL0Impl
   nlinarith
 
-theorem hgHgg_3 {G G' : ℕ → ℕ} (hL : Lift G G') (hS : LangImpl.PairAlgebraicIndependentCondition_2 G)
+theorem hgHgg_3 {G G' : ℕ → ℕ} (hL : Lift G G') (hS : PairHeightBounds.PairAlgebraicIndependentCondition_2 G)
     (hV : PairMvPolynomialCondition G) : RegularPairCondition G' := by
   intro g P T m f distCone hLinearIndependentGt hind F _ _ y hy
   obtain ⟨p, q, hpq, hyS⟩ := specialisesLeLogHeight hS distCone hind

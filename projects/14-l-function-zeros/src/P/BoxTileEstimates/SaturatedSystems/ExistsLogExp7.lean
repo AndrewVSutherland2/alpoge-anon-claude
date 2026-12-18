@@ -9,7 +9,7 @@ import P.BoxTileEstimates.SaturatedSystems.LogBoundHdropHyp
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 theorem existsLogExp_10 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
@@ -25,4 +25,4 @@ theorem existsLogExp_10 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp 
         DistSubmoduleCondition (Θ ^ (-(A : ℝ))) (coreInProof sc.n ϖ m k g f P) (coreInProof_21 (w := w) r m k sc.n g i₀ ⌈C * Real.log Θ / g.η⌉₊ ⌈Real.log 2 / g.η⌉₊ P) := by
   exact SysMeasurableSumTheory.existsLogExp_9 (SysMeasurableSumTheory.logBoundHdropHyp hTS hdropHyp)
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

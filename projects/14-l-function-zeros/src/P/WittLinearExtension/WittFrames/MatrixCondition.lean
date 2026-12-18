@@ -7,7 +7,7 @@ public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.PrimePowerFiltrat
 public import P.Framework.GaussianModelRealization.PartitionPaths.ResidueGaussianGeometry
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.WeightedProjectiveModel
 public import P.Framework.SubmoduleSystems.MeasuredSystems.FiniteMassSubmoduleSystemSub
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
 
 @[expose] public section

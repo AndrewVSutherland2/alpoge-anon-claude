@@ -30,7 +30,7 @@ def NumberFieldIdealCondition_17 : Prop := ∀ (F R : Type) [Field F] [NumberFie
     (B : Subalgebra O R), (∀ a, a ∈ O ↔ w a ≤ 1) → B = Algebra.adjoin O (T : Set R) →
       Module.Finite O (B ⧸ I.comap B.val) ∧ Algebra.FormallyUnramified O (B ⧸ I.comap B.val)
 
-def GenusCondition_13 : Prop := GenusImpl.NormalForms.TopIntSmulSubData → PlaneCurves.IsDomainIsIntegrallyClosedCondition_2 → NumberFieldSubalgebraCondition_31
+def GenusCondition_13 : Prop := PointedCurveNormalForms.NormalForms.TopIntSmulSubData → PlaneCurves.IsDomainIsIntegrallyClosedCondition_2 → NumberFieldSubalgebraCondition_31
 
 theorem posEventuallyCofinite (existsSubalgebraDistCondition : NumberFieldSubalgebraCondition_31) (points : NumberFieldAdjoinCondition_2) (divisor : NumberFieldIdealCondition_17) (finrankEqA : SubalgebraIsIntegrallyClosed_3) :
     NumberFieldSubalgebraCondition_16 := by

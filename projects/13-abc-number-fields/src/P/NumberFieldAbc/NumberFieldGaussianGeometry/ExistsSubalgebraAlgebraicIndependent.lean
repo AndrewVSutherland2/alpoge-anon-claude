@@ -58,8 +58,8 @@ theorem flatIdentity_4 (A : (M.existsSubalgebraAlgebraicIndependent n).Sub ι) (
     flat (A.directSum B) = ((flat A).directSum (flat B)).comap
         (selImpl R (Equiv.sumProdDistrib ι κ n).symm) := by
   refine Sub.ext fun x => flatIffElim.trans <|
-      (Sub.directSumSubmodulesIffInl (M := M.existsSubalgebraAlgebraicIndependent n) (x := fun i k => x (i, k))).trans ?_
-  exact Iff.symm (Sub.comapSubmoduleIff_2.trans Sub.directSumSubmodulesIffInl)
+      (Sub.directSumIffInl (M := M.existsSubalgebraAlgebraicIndependent n) (x := fun i k => x (i, k))).trans ?_
+  exact Iff.symm (Sub.comapIff_2.trans Sub.directSumIffInl)
 
 omit [Fintype ι] in
 theorem selEqOne [DecidableEq ι] (e : κ ≃ ι) : selImpl R e.symm * selImpl R e = 1 := by
@@ -155,13 +155,13 @@ end CompleteMeasuredSubmoduleSystem
 section Equiv
 variable (N : LatticeSystem.{0} ℤ) {ι κ : Type} [Fintype ι] [Fintype κ]
 
-theorem SubSublatticeFinMapMemData.comapSubmoduleMembership_2 (e : κ ≃ ι) {X : N.toSubmoduleSystem.Sub κ} (hX : X ∈ N.L κ) :
+theorem SubSublatticeFinMapMemData.comapMembership_2 (e : κ ≃ ι) {X : N.toSubmoduleSystem.Sub κ} (hX : X ∈ N.L κ) :
     X.comap (selImpl ℤ e) ∈ N.L ι := by
   classical
   exact (N.map_mem' _ _ (selEqOne e)).2 X hX
 
 theorem SubSublatticeFinMapMemData.shiftIdentity_23 (s : ℝ) (e : κ ≃ ι) (X : N.L κ) :
-    (N.shift s ι ⟨_, SubSublatticeFinMapMemData.comapSubmoduleMembership_2 N e X.2⟩).1 =
+    (N.shift s ι ⟨_, SubSublatticeFinMapMemData.comapMembership_2 N e X.2⟩).1 =
         (N.shift s κ X).1.comap (selImpl ℤ e) := by
   classical
   exact (N.shift_map_and_comap s _ _ (selEqOne e) X).2
@@ -232,7 +232,7 @@ theorem relFlatDistinct (A : (N.toSubmoduleSystem.existsSubalgebraAlgebraicIndep
   exact N.fin _ hA
 
 omit [DecidableEq n] [Nonempty n] in
-theorem comapSubmoduleMemSublatticeSub (t : Matrix κ ι ℤ) (A : (N.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_5 N n ι)
+theorem comapMemSublatticeSub (t : Matrix κ ι ℤ) (A : (N.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_5 N n ι)
     (B : (N.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub κ) (hB : B ∈ sublatticeSub_5 N n κ) : A ⊓ B.comap t ∈ sublatticeSub_5 N n ι := by
   rw [sublatticeSubIffFlat, OrderIso.map_inf, flatIdentity_2]
   exact N.inf_comap_mem _ _ hA _ hB
@@ -254,11 +254,11 @@ theorem sublatticeSubMembership_16 [DecidableEq κ] (t : Matrix κ ι ℤ) (s : 
     exact (N.map_mem' _ _ (matrixEqOne_47 h)).2 _ hA
 
 omit [DecidableEq n] [Nonempty n] in
-theorem directSumSubmodulesMemSublattice_2 (A : (N.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_5 N n ι)
+theorem directSumMemSublattice_2 (A : (N.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (hA : A ∈ sublatticeSub_5 N n ι)
     (B : (N.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub κ)
     (hB : B ∈ sublatticeSub_5 N n κ) : A.directSum B ∈ sublatticeSub_5 N n (ι ⊕ κ) := by
   rw [sublatticeSubIffFlat, flatIdentity_4]
-  exact SubSublatticeFinMapMemData.comapSubmoduleMembership_2 N _ (N.directSum_mem _ hA _ hB)
+  exact SubSublatticeFinMapMemData.comapMembership_2 N _ (N.directSum_mem _ hA _ hB)
 
 omit [DecidableEq n] in
 theorem bMemSublatticeSub (A : ℕ → (N.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι) (B : (N.toSubmoduleSystem.existsSubalgebraAlgebraicIndependent n).Sub ι)
@@ -308,7 +308,7 @@ theorem sublatticeSubIdentity_3 (s : ℝ) (t : Matrix κ ι ℤ) (A : sublattice
 
 omit [DecidableEq n] [Nonempty n] in
 theorem sublatticeSubIdentity_2 (s : ℝ) (t : Matrix κ ι ℤ) (A : sublatticeSub_5 N n ι) (B : sublatticeSub_5 N n κ) :
-    (sublatticeSub_7 N n s ι ⟨_, comapSubmoduleMemSublatticeSub N n t A.1 A.2 B.1 B.2⟩).1 =
+    (sublatticeSub_7 N n s ι ⟨_, comapMemSublatticeSub N n t A.1 A.2 B.1 B.2⟩).1 =
       (sublatticeSub_7 N n s ι A).1 ⊓ (sublatticeSub_7 N n s κ B).1.comap t := flat.injective <| by
   rw [flatEqShift]
   refine (SubSublatticeFinMapMemData.shiftIdentity_4 N s (by rw [OrderIso.map_inf, flatIdentity_2]) _
@@ -337,11 +337,11 @@ theorem sublatticeSubIdentity_4 (r : ℝ) [DecidableEq κ] (t : Matrix κ ι ℤ
 
 omit [DecidableEq n] [Nonempty n] in
 theorem sublatticeSubIdentity_5 (r : ℝ) (A : sublatticeSub_5 N n ι) (B : sublatticeSub_5 N n κ) :
-    (sublatticeSub_7 N n r (ι ⊕ κ) ⟨_, directSumSubmodulesMemSublattice_2 N n A.1 A.2 B.1 B.2⟩).1 =
+    (sublatticeSub_7 N n r (ι ⊕ κ) ⟨_, directSumMemSublattice_2 N n A.1 A.2 B.1 B.2⟩).1 =
       (sublatticeSub_7 N n r ι A).1.directSum (sublatticeSub_7 N n r κ B).1 := flat.injective <| by
   rw [flatEqShift]
   refine (SubSublatticeFinMapMemData.shiftIdentity_4 N r (flatIdentity_4 A.1 B.1) _
-    (SubSublatticeFinMapMemData.comapSubmoduleMembership_2 N _ (N.directSum_mem (flat A.1) A.2 (flat B.1) B.2))).trans
+    (SubSublatticeFinMapMemData.comapMembership_2 N _ (N.directSum_mem (flat A.1) A.2 (flat B.1) B.2))).trans
     ((SubSublatticeFinMapMemData.shiftIdentity_23 N r (Equiv.sumProdDistrib ι κ n).symm
       ⟨_, N.directSum_mem (flat A.1) A.2 (flat B.1) B.2⟩).trans ?_)
   rw [N.shift_directSum r ⟨flat A.1, A.2⟩ ⟨flat B.1, B.2⟩, flatIdentity_4, flatEqShift, flatEqShift]
@@ -352,10 +352,10 @@ def SubSublatticeFinMapMemData.existsSubalgebraAlgebraicIndependent : LatticeSys
   L := sublatticeSub_5 N n
   pow_mem := sublatticeSubMembership_3 N n
   fin := relFlatDistinct N n
-  inf_comap_mem := comapSubmoduleMemSublatticeSub N n
+  inf_comap_mem := comapMemSublatticeSub N n
   map_sup_mem := sublatticeSubMembership_5 N n
   map_mem' := sublatticeSubMembership_16 N n
-  directSum_mem := directSumSubmodulesMemSublattice_2 N n
+  directSum_mem := directSumMemSublattice_2 N n
   closed := bMemSublatticeSub N n
   shift := sublatticeSub_7 N n
   shift_add := sublatticeSubIdentity_6 N n

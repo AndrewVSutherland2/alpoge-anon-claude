@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.TorusFrobeniusComparison.RelativeInequalityAt2
+import P.PadicFrobeniusMethod.TorusFrobeniusComparison.HoldsForSomeConstAt
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
 import P.PadicFrobeniusMethod.LocalFrobeniusData.MvPolynomialTopCondition7
 import P.PadicFrobeniusMethod.FormalEtaleness.MvPowerSeriesConstantCoeff
@@ -76,17 +76,17 @@ theorem coeffIffRange (q : (idealValuationSubring p A).IsPrime) : ∃ x : FlipCo
     (gInProof (mulNonsingInvCancelRightMulAssoc u o) (κ.mvPolynomialNeAeval P l b u f t o))).imp fun _ h =>
       gInProof_2 (spanIffG_2 (nonsing_inv_mul_cancel_right _ _ (isUnitDet u)).symm) (spanIffMapMul ε h)
 omit P l b u f t o
-theorem trans (s : z ∈ J.U.mvPowerSeries_2) (s' : z' ∈ J'.U.mvPowerSeries_2) (hβ : SubmoduleSystem D p β) (on : J.subringInProof_3 z y E) (hcovInProof : J'.subringInProof_3 z' (algebraicIndependentEqZero β y) E')
+theorem trans (s : z ∈ J.U.mvPowerSeries_2) (s' : z' ∈ J'.U.mvPowerSeries_2) (hβ : PIntegralAutomorphism D p β) (on : J.subringInProof_3 z y E) (hcovInProof : J'.subringInProof_3 z' (algebraicIndependentEqZero β y) E')
     (hc : E' * idealEqFinrank β = padicIntDistinct e c * E) (hh : affineHeightIdeal p k (J'.I.e.map z' * c) (h * J.I.e.map z)) (hg : affineHeightIdeal p k (h * g) g')
     (L : subInProof_13 J.U (submoduleSystemSubring J.I E₀ g) z) : subInProof_13 J'.U (submoduleSystemSubring J'.I E₀ g') z' := by
   obtain ⟨_, sp⟩ := κ.span
   obtain ⟨_, n⟩ := κ.nb
   obtain ⟨_, matrixInProof_23⟩ := κ.subfieldNat
   obtain ⟨_, cn⟩ := κ.subringEqRingHom
-  obtain ⟨M, countableMvPolynomial, -, b, hb, η, g₁, η', g₂, E₁, T, π, ρ, x, w, ws, o, o', hπ, zilberPinkConjectureEqToL, hRowIdentityIdentity, t1, t2, hPad_3, hPad_2, rfl, rfl, hBoxIdentity⟩ :=
+  obtain ⟨M, countableMvPolynomial, -, b, hb, η, g₁, η', g₂, E₁, T, π, ρ, x, w, ws, o, o', hπ, argumentInProof_167, hRowIdentityIdentity, t1, t2, hPad_3, hPad_2, rfl, rfl, hBoxIdentity⟩ :=
     (sp _ J.countableMvPolynomial _ J.ha _ J'.countableMvPolynomial _ J'.ha).2 β _ _ _ _ y E E' z s z' s' hβ J.nb J'.nb on hcovInProof 1 (Nat.coprime_one_left p)
   have nb : ∀ v : T.S →+* e.w.V, v.comp T.j = e.ι → ∃ y E, b.subringInProof_3 (v.comp x) y E := fun v j => b.ex _ _ _ _ hBoxIdentity fun r d => by
-    obtain ⟨t, u⟩ := ((n M countableMvPolynomial b hb).1 r d).2 T.S T.j x T.pad zilberPinkConjectureEqToL
+    obtain ⟨t, u⟩ := ((n M countableMvPolynomial b hb).1 r d).2 T.S T.j x T.pad argumentInProof_167
     exact (congrArg v u).symm.trans ((DFunLike.congr_fun j t).trans (congrArg e.ι ((DFunLike.congr_fun ws t).symm.trans (congrArg w u))))
   obtain ⟨-, ⟨u1, -⟩, f1, -, c1, -⟩ := (sp M countableMvPolynomial b hb _ J.countableMvPolynomial _ J.ha).1 η g₁ 1 ⟨T.S, T.j, x ∘ b.t, T.pad, t2⟩ x (submoduleSystem_12 botLtIdentity) o ⟨fun _ => rfl, nb⟩
   obtain ⟨-, ⟨primrecGtUnpair, -⟩, f2, -, c2, -⟩ := (sp M countableMvPolynomial b hb _ J'.countableMvPolynomial _ J'.ha).1 η' g₂ β ⟨T.S, T.j, x ∘ b.t, T.pad, t2⟩ x hβ o' ⟨fun _ => rfl, nb⟩
@@ -102,7 +102,7 @@ theorem trans (s : z ∈ J.U.mvPowerSeries_2) (s' : z' ∈ J'.U.mvPowerSeries_2)
     rw [← hPad_2] at hPadSubalgebraSubring; exact hPadSubalgebraSubring⟩
   replace primrecGtUnpair : IsUnit (g₂.1.map x) := primrecGtUnpair
   obtain ⟨m, hm⟩ := κ.coeffIffRange T.pad natDegreeEqQ hPadSubalgebraSubring ((I.fr.1.1.1.mul u1).mul (isUnit_nonsing_inv_iff.2 primrecGtUnpair))
-    (mulEqSubmodule (mulEqSubmodule I.fr.2.1 f1) (insertDistinct f2 (isUnitDet primrecGtUnpair))) I.ok.2.2 (gInProof (mulNonsingInvCancelRightMulAssoc primrecGtUnpair c2) (gInProof c1 c0)) zilberPinkConjectureEqToL
+    (mulEqSubmodule (mulEqSubmodule I.fr.2.1 f1) (insertDistinct f2 (isUnitDet primrecGtUnpair))) I.ok.2.2 (gInProof (mulNonsingInvCancelRightMulAssoc primrecGtUnpair c2) (gInProof c1 c0)) argumentInProof_167
   have q2Impl := nonsing_inv_mul_cancel_right _ (g₁.1.map x) (isUnitDet primrecGtUnpair)
   rw [mul_assoc I.e, i2Impl] at hm
   generalize g₁.1.map x * (g₂.1.map x)⁻¹ = q at hm q2Impl
@@ -125,7 +125,7 @@ theorem trans (s : z ∈ J.U.mvPowerSeries_2) (s' : z' ∈ J'.U.mvPowerSeries_2)
     have := spanIffMapMul (J.I.e.map (w.comp π))⁻¹ (gInProof_2 (spanIffG (spanIffMapMul c (ev w))) hh)
     rwa [mul_assoc _ _ c, mul_assoc _ _ c, injectiveInProof_11 (gIdentity on (a3.trans (by rw [oneIdentity_28, Matrix.one_mul]))), mul_one,
       mul_nonsing_inv_cancel_right _ _ (J.detNeAlgebraMap _), mul_nonsing_inv_cancel_right _ _ (J.detNeAlgebraMap _)] at this
-  refine push κ.valuationInProof_2 𝔥.mvPolynomialSubring 𝔥.zMod_11 (V := ⟨T.S, T.j, ρ ∘ J'.U.t, T.pad, t1⟩) ⟨hRowIdentityIdentity, fun _ => rfl⟩ zilberPinkConjectureEqToL ?_ (pull κ.valuationInProof_2 𝔥.mvPolynomialSubring 𝔥.zMod_11 hπ L)
+  refine push κ.valuationInProof_2 𝔥.mvPolynomialSubring 𝔥.zMod_11 (V := ⟨T.S, T.j, ρ ∘ J'.U.t, T.pad, t1⟩) ⟨hRowIdentityIdentity, fun _ => rfl⟩ argumentInProof_167 ?_ (pull κ.valuationInProof_2 𝔥.mvPolynomialSubring 𝔥.zMod_11 hπ L)
   rintro (v : T.S →+* e.W) (s : v.comp T.j = _) ⟨-, β₀, E₂, ε, b₀, hLamIdentity_9, e₂, c₂⟩
   obtain ⟨y₂, E₃, hBoxIdentity_2⟩ := nb (e.ι.comp v) (by rw [RingHom.comp_assoc, s, RingHom.comp_id])
   obtain ⟨F, F', a1, a2, a3⟩ := pt v _ _ hBoxIdentity_2

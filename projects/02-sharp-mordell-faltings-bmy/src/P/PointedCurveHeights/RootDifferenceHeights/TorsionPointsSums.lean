@@ -57,7 +57,7 @@ end torsionPointsSums
 
 theorem torsionPointsSums : LiftConditionCondition_11 := by
   intro G G' hL hP g d torsionPoints y hy hg a b
-  have sumsImpl := univIdentity_4
+  have argumentInProof_160 := univIdentity_4
   have hd0Impl : 0 < d := by
     rcases Nat.eq_zero_or_pos d with rfl | h
     · simp at hg
@@ -83,9 +83,9 @@ theorem torsionPointsSums : LiftConditionCondition_11 := by
     ext p
     simp
   have hS : primeSum (finitePlace fun i => (y i : ℚ)) ≤ Real.log (idealMembership P) := by
-    obtain ⟨hfin, hsum⟩ := sumsImpl.2.2.2 P hP0
+    obtain ⟨hfin, hsum⟩ := argumentInProof_160.2.2.2 P hP0
     rw [← hsum]
-    refine (sumsImpl.1 ℚ _ _).2 hfin ?_
+    refine (argumentInProof_160.1 ℚ _ _).2 hfin ?_
     intro w hw
     obtain ⟨i, j, a', b', hij, hlt⟩ := hw
     obtain ⟨c, hc⟩ := CoversAndRothBounds.sumsPoints.subDvdIoi y hij

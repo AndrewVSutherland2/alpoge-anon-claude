@@ -6,7 +6,7 @@ public import P.GaloisPrimeEstimates.ResidueCoordinates.CardLeMatrix
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -85,4 +85,4 @@ theorem cardLeMatrix_6 (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS)
   rw [hsum, e4] at key
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

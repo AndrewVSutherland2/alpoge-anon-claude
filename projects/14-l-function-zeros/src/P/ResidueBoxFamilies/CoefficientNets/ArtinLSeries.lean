@@ -15,9 +15,9 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
-abbrev ArtinLSeriesCarrier_2 (G : Type) (κ m : ℕ) : Type := (G × Fin κ) × Fin (m + 1)
+abbrev CoeffIndex (G : Type) (κ m : ℕ) : Type := (G × Fin κ) × Fin (m + 1)
 
-def zMod_51 {G : Type} {κ m : ℕ} (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (N : ℕ) {q : ArtinLSeriesCarrier_2 G κ m → ℕ}
+def zMod_51 {G : Type} {κ m : ℕ} (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (N : ℕ) {q : CoeffIndex G κ m → ℕ}
     (Z : ∀ α, ZMod (q α)) (γ : G → CoeffEvalCondition 𝓔 N) : ∀ α, ZMod (q α) :=
   ShiftedCoefficientFamilies.zMod_23 Z fun α => matrixInProof_47 𝓔 N (γ α.1.1) (α.1.2, α.2)
 
@@ -42,8 +42,8 @@ def zMod_181 (q q' : σ → ℕ) : ((∀ α, ZMod (q α)) × (∀ α, ZMod (q' �
 def famZMod_18 (lam c : ℝ≥0) (y₁ : FamImpl w (∀ α, ZMod (q α))) (y₂ : FamImpl w (∀ α, ZMod (q' α))) :
     FamImpl w ((∀ α, ZMod (q α)) × (∀ α, ZMod (q' α))) :=
   FamilyOperations.distDistBound lam Prod.snd
-    (FamilyOperations.add (FamilyOperations.comapSubmodule (zMod_181 q q') (FamilyOperations.uniqueApplySymmApply _) (FamilyOperations.comapSubmodule Prod.fst FamilyOperations.toFunInvFunMap_2 y₁))
-      (FamilyOperations.comapSubmodule Prod.snd FamilyOperations.toFunInvFunMap (FamImpl.smul c y₂)))
+    (FamilyOperations.add (FamilyOperations.comap (zMod_181 q q') (FamilyOperations.uniqueApplySymmApply _) (FamilyOperations.comap Prod.fst FamilyOperations.toFunInvFunMap_2 y₁))
+      (FamilyOperations.comap Prod.snd FamilyOperations.toFunInvFunMap (FamImpl.smul c y₂)))
 
 end ModelValuationSubringCondition
 

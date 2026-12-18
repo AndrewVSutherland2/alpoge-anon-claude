@@ -30,9 +30,9 @@ def NumberFieldExpCondition_2 : Prop := ∀ {F : Type} [Field F] [NumberField F]
   (∀ (N : ℤ) (X : ℝ), 0 ≤ X → |(N : ℝ)| ≤ Real.exp X → varLocalHeight (N : 𝓞 F) ≤ X) ∧ 0 ≤ logFinrank_2 F ∧
   ∀ {ι : Type} [Fintype ι] (f : ι → 𝓞 F) (X : ℝ), 0 ≤ X → (∀ i, varLocalHeight (f i) ≤ X) →
     varLocalHeight (∑ i, f i) ≤ X + Real.log (Fintype.card ι + 1) ∧ varLocalHeight (∏ i, f i) ≤ Fintype.card ι * X
-def HeightTransferImpl : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (S : SubReadSurjReadData A n) (y y' : A.M.F), S.SubmoduleCondition y → S.SubmoduleCondition y' →
+def ReductionTransfer : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} (S : SubReadSurjReadData A n) (y y' : A.M.F), S.SubmoduleCondition y → S.SubmoduleCondition y' →
   A.D (y ⊞₂ y') ≤ A.D y + A.D y' + S.lamBinEntropy ∧ 0 ≤ S.lamBinEntropy_2 ∧ S.EvalGtNcardCondition S.lamBinEntropy_2 fun P =>
-      A.B.scalarColumnImage P.1 y y' ≤ S.η ∧
+      A.B.localBoxSumDefect P.1 y y' ≤ S.η ∧
     dist (A.resInProof P (y ⊞₂ y')) (A.resInProof P y ⊞₂ A.resInProof P y') ≤ S.algebraicIndependentEqZero ∧
     dist y y' ≤ dist (A.resInProof P y) (A.resInProof P y') + S.algebraicIndependentEqZero ∧ conePairing (A.resInProof P y) (A.resInProof P y') ≤
         conePairing y y' + S.algebraicIndependentEqZero ^ 2 / 2

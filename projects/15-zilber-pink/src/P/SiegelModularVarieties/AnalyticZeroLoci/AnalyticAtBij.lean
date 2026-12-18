@@ -120,7 +120,7 @@ def endInProof (I : Fin s → κ) (z : CsImpl s → CsImpl c.N) : Prop := Analyt
 lemma pairIdentitySecEq (sec : ValuationConditionSubCondition) (mvPolynomialEqT : CardAlgOfSizeCondition) (b : D.Base 3 θ 𝒯) (hp : p ∈ D.X) (n : θ p c₁ ≠ 0) {I : Fin s → κ} (bas : MvPolynomialMemEvalIsPrimeData (totalDegreeEqAeval θ c₁ p) I)
     {z' : CsImpl s → CsImpl c.N} (h : endInProof c θ c₁ p I z) (h' : endInProof c θ c₁ p I z') : z' =ᶠ[𝓝 (totalDegreeEqAeval θ c₁ p ∘ I)] z := by
   obtain ⟨f, pairIdentity, hf⟩ := sec s κ _ I bas
-  obtain ⟨β, -, u, -⟩ := hf _ artinLSeriesLocalResolutionDataEq pairIdentity
+  obtain ⟨β, -, u, -⟩ := hf _ mem_zeroLocus_vanishingIdeal_self pairIdentity
   obtain ⟨p1, p2, -⟩ := c.bij.2 p hp
   exact toPIdentity mvPolynomialEqT three_pos dvd_rfl b h.1 h'.1 (h.2.1 ▸ p1) (by rwa [h.2.1, p2]) (h'.2.1.trans h.2.1.symm)
     ((h'.2.2.toPIdentity (β' := β) (by simpa only [h'.2.1, p2] using u)).trans (h.2.2.toPIdentity (by simpa only [h.2.1, p2] using u)).symm)

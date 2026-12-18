@@ -11,8 +11,8 @@ class logDet {K : Type} [Field K] (T : intermediateFieldInProof K) (s : Sc) {α 
   h : EqvAddSubmonoidCondition T (s.mvPolynomialInProof_3 j) S
 class FInProof {K : Type} [Field K] (T : intermediateFieldInProof K) (s : Sc) : Prop where
   h : subringInProof_3 K fun α β _ _ R => ∀ w (a : α) w' a', Eqv T (s.F R) w a w' a' → ∀ b : β, ∃ b', Eqv T R w (a, b) w' (a', b')
-theorem SubringEqvCondition.sAImpl (h : SubringEqvCondition T) {R : ℕ} (b : ContainsSpecialLinearImpl R) : FInProof T (sAImpl b) := ⟨h⟩
-theorem SubringEqvCondition.monoMvPolynomial (h : SubringEqvCondition T) {F : ℕ → ℕ} (g : submoduleCompletion F) {R : ℕ} (b : ContainsSpecialLinearImpl R) : FInProof T (monoMvPolynomial g b) :=
+theorem SubringEqvCondition.sAImpl (h : SubringEqvCondition T) {R : ℕ} (b : IsLarge R) : FInProof T (sAImpl b) := ⟨h⟩
+theorem SubringEqvCondition.monoMvPolynomial (h : SubringEqvCondition T) {F : ℕ → ℕ} (g : submoduleCompletion F) {R : ℕ} (b : IsLarge R) : FInProof T (monoMvPolynomial g b) :=
   ⟨fun α β _ _ R b n n' w a w' a' e => h α β R b n n' w a w' a' (eqvInProof_4 e ((rBound_3 8 _).trans (g.le R)))⟩
 variable (T) in
 class IntermediateFieldLeAntisymmIffClass : Prop where h : ∀ w x, x = 0 ↔ T.r w x 0 ∧ T.r w 0 x
@@ -119,7 +119,7 @@ theorem mvPolynomialInProof_181 (s : Sc) (n : ℕ) {α : Type} [LstSubgroupCondi
 section
 set_option synthInstance.maxSize 9999
 set_option synthInstance.maxHeartbeats 200000
-variable {R n : ℕ} (b : ContainsSpecialLinearImpl R) (l : n ≤ R)
+variable {R n : ℕ} (b : IsLarge R) (l : n ≤ R)
 example (coeffEqSign : SubringAddSubmonoidCondition_2) (c : Fin n → Matrix (Fin n) (Fin n) ℤ) (h : ∀ i j k, (c i j k).natAbs ≤ R) :
     IntermediateFieldValuationSubring (A 30 R) fun O (x : Fin n → ℂ) => ∀ g : Matrix (Fin n) (Fin n) ℂ, (∀ i j, g i j ∈ O) → g.det ≠ 0 → ∃ t : ℂ, O.valuation t < 1 ∧
       g *ᵥ x = t • x + ∑ i, x i • (fun j => (c i j j : ℂ)) ∧ ¬(g * g - 1).trace = 2 := by

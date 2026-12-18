@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 namespace SiegelModularVarieties.N
-open SiegelModularVarieties.SchemeSettingImpl Arithmetic.AbelianHeights Matrix Complex MvPolynomial
+open SiegelModularVarieties.ThetaCharacteristicMaps Arithmetic.AbelianHeights Matrix Complex MvPolynomial
 
 theorem addBoundZModGt : ThetaEmbeddingBounds.ArithmeticAbelianHeightsCondition_26 fun g => 1 / (polynomialIdentity g : ℝ) := fun g =>
   ⟨by have := polynomialIdentityPos g; positivity, fun τ hτ => by

@@ -9,7 +9,7 @@ public import P.GaloisPrimeEstimates.ResidueCoordinates.AlgebraMap
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -32,8 +32,8 @@ theorem monoLeRflGt (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRep
   have hd := hQ (fun k => E (e'.symm k)) ⟨by convert hEImpl, hp'⟩
   have hb := ZeroFreeHalfPlane.HpIndepTheory.spanIdentity_51 w.derivationInProof P sc.n e' ha hEImpl
   simp only [Equiv.symm_apply_apply] at hb
-  have hb' : (boxSum Finset.univ fun t : τ × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P sc.n (a (e t.1, t.2)) (E t)) =
-      boxSum Finset.univ fun k => w.derivationInProof.coneImpl P sc.n (a k) (E (e'.symm k)) := hb
+  have hb' : (boxSum Finset.univ fun t : τ × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P sc.n (a (e t.1, t.2)) (E t)) =
+      boxSum Finset.univ fun k => w.derivationInProof.localDigitFiltration P sc.n (a k) (E (e'.symm k)) := hb
   exact (congrArg (dist (w.polynomialIdentity P x)) hb').le.trans hd
 
 theorem zModBound_4 (w : PairMemDomUpperData L) (lab : L ≃ₐ[ℚ] L) {hLogBound_2 qYImpl : ℕ} [NeZero hLogBound_2] [NeZero qYImpl]
@@ -84,4 +84,4 @@ def submoduleZMod_59 (w : PairMemDomUpperData L) (lab : L ≃ₐ[ℚ] L) (π : �
   | .inl β => if β ∈ A then w.submoduleSubfieldZMod lab (U β) (fun o => -(π * w.submoduleInProof_5 lab (Yv β) o)) else U β
   | .inr β => Yv β
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.HpIndepTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HpIndepTheory

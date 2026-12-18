@@ -124,7 +124,7 @@ private lemma valuationLeOne_84 (q : (w.valuation L).integer[X])
 
 end hbcInProof_2
 
-section Curves
+section CurvesImpl
 
 private lemma unfoldWeierstrassCurveEq {R S : Type} [CommRing R] [CommRing S] (φ : R →+* S) (j₀ : ℤ)
     (t : R) : (weierstrassCurve_2 j₀ t).map φ = weierstrassCurve_2 j₀ (φ t) := by
@@ -207,7 +207,7 @@ private lemma xRepIdentity_29 {K : Type} [Field K] (W : WeierstrassCurve K)
     field_simp
     linear_combination 2 * e₁ + 2 * e₂
 
-end Curves
+end CurvesImpl
 
 section Reduction
 

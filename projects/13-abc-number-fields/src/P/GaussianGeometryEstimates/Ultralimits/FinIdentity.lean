@@ -46,11 +46,11 @@ theorem matrixPos_3 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R)
   refine AsymptoticsMeasureRealNonnegTheory.xLeY_5 (W.limUnderAtTop 𝔭 x (W.ν 𝔭 (W.K Z a)) - matrixInProof x (W.K Z a)) fun ε pos le => ?_
   have mem : (ε : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨ε.coe_nonneg, le⟩
   have ne : (ε : ℝ) ≠ 0 := (NNReal.coe_pos.2 pos).ne'
-  have fueterPolyaConjectureStatement := W.distEqMul_7 hWeightedHomogeneousComponent h hc a b (zero_le (a := ε⁻¹))
+  have argumentInProof_144 := W.distEqMul_7 hWeightedHomogeneousComponent h hc a b (zero_le (a := ε⁻¹))
   have first := W.distEqMul_7 hWeightedHomogeneousComponent h hc a b zero_le_one
   have second := W.distEqMul_7 hWeightedHomogeneousComponent h hc a b ((one_le_inv₀ pos).2 le)
-  have aMemIntermediateField := IsCompleteCAT0.pIdentity mem (first.trans (by rw [fueterPolyaConjectureStatement]; push_cast; field_simp; ring)).le
-    (second.trans (by rw [fueterPolyaConjectureStatement]; push_cast; field_simp; ring)).le
+  have aMemIntermediateField := IsCompleteCAT0.pIdentity mem (first.trans (by rw [argumentInProof_144]; push_cast; field_simp; ring)).le
+    (second.trans (by rw [argumentInProof_144]; push_cast; field_simp; ring)).le
   have parInProof_4 := W.distSubZero 𝔭 x hWeightedHomogeneousComponent (W.ν 𝔭 (W.K Z (a + (0 : ℝ≥0) • b))) (W.ν 𝔭 (W.K Z (a + ε⁻¹ • b))) ε mem
   rw [← aMemIntermediateField, zero_smul, add_zero, one_smul, W.addIdentity_24 h a b] at parInProof_4
   have signIdentity : matrixInProof x (W.K Z a) + (ε : ℝ)⁻¹ * matrixInProof x (W.K Z b) ≤ W.limUnderAtTop 𝔭 x (W.ν 𝔭 (W.K Z (a + ε⁻¹ • b))) := by

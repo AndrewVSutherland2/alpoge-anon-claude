@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.AuxNatCast
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -49,4 +49,4 @@ theorem famCondition : FamCondition := by
   exact ⟨d1.trans (mul_le_mul_of_nonneg_right le (Real.iSup_nonneg fun j => mul_nonneg (v.nonneg _) (pos w hw j).le)),
     d2.trans (mul_le_mul_of_nonneg_right le (Real.iSup_nonneg fun j => v.nonneg _))⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

@@ -57,7 +57,7 @@ theorem summableGtExp : ∃ (F' : MatrixMvPolynomialCondition n ℂ → FrameMat
       ← ofReal_pow, ← Real.exp_nat_mul, norm_real, Real.norm_eq_abs, Real.abs_exp, Real.exp_le_exp]
     exact ((mul_le_mul (le_abs_self c) (a4Impl _ (n1 u m)) (norm_nonneg _) (abs_nonneg c)).trans_eq (mul_assoc _ _ _).symm).trans
       (mul_le_mul_of_nonneg_right (Nat.le_ceil _) (by positivity))
-  have x2Impl : ConstAlgebraMapMemCondition (ex mulEqDiagonal) fun u => I • comapIdentity (t (ν u)) := .smul (.productSubmodules fun i => .subringLinearMap (x1 1 _ fun u _ => ((norm_real _).trans_le
+  have x2Impl : ConstAlgebraMapMemCondition (ex mulEqDiagonal) fun u => I • comapIdentity (t (ν u)) := .smul (.pi fun i => .subringLinearMap (x1 1 _ fun u _ => ((norm_real _).trans_le
     (norm_le_pi_norm _ i)).trans (by linarith [Real.add_one_le_exp (1 * ‖t (ν u)‖)]))) I
   have powBoundInProof_2 : ConstAlgebraMapMemCondition (ex mulEqDiagonal) fun u => (A (ν u)).map ofReal *ᵥ μ₀ := ((t1.natDegreeNeEval l).intermediateFieldGt x2Impl).evalInProof_2 fun u m => by
     rw [← (hi _ (n1 u m)).1]; exact eq_sub_of_add_eq (a3 _ (n1 u m)).symm

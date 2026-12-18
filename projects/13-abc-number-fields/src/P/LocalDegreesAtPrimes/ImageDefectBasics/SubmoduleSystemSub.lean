@@ -35,7 +35,7 @@ theorem evalDistinctMulLeMulOfNonnegLeft (zero : DegSubCondition) : MatrixSubCon
   intro A ι κ _ _ _ g s c q S hS hc hs hq
   have himgImpl := A.dg.evalDistinct g S hS (MatrixSubCondition_4.injectiveMulVec_2 hc hs)
   have differentiableOnEqExp := mul_le_mul_of_nonneg_left (MatrixDegreeCalculus.logBound_122 hq) (FiniteMassSubmoduleSystem.valueNonneg_5 S)
-  rw [addLeCard, SubmoduleSystem.Sub.comapSubmoduleEqBot (MatrixSubCondition_4.mulEqOne_67 hc hs), inf_bot_eq, (zero A).1]
+  rw [addLeCard, SubmoduleSystem.Sub.comapEqBot (MatrixSubCondition_4.mulEqOne_67 hc hs), inf_bot_eq, (zero A).1]
   linarith
 
 end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SubBigOperatorsTheory.ElimConditionValuationCondition
@@ -70,7 +70,7 @@ theorem submoduleSystemIdentity_41 (A : SubmoduleMaskElimMaskData) {ι κ : Type
     X ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F (projLeftMatrix ι κ)) (⊥ : A.M.Sub ι) =
       SubmoduleSystem.Sub.directSum (⊥ : A.M.Sub ι) (X.comap (intMatrixCast A.F (inclRightMatrix ι κ))) := by
   ext x
-  simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.subEqBot_3,
+  simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.subEqBot_3,
     Submodule.mem_bot, arithmeticActionEqInl_2, arithmeticActionMatrix_4]
   have elim : ∀ h : (fun i => x (.inl i)) = 0, Sum.elim (0 : ι → A.M.W) (fun k => x (.inr k)) = x :=
       fun h => by
@@ -86,7 +86,7 @@ theorem submoduleSystemIdentity_41 (A : SubmoduleMaskElimMaskData) {ι κ : Type
 end SubMatrixCondition_2
 
 open SubMatrixCondition_2 in
-theorem cutDirectSumSubmodules : ∀ (_ : DegSubCondition), SubMatrixCondition_2 := by
+theorem cutDirectSum : ∀ (_ : DegSubCondition), SubMatrixCondition_2 := by
   intro zero A ι κ _ _ X hX
   have cut := A.dg.cut X hX
   have hkerImpl := A.dg.directSumSubmodules (⊥ : A.M.Sub ι) (X.comap (intMatrixCast A.F (inclRightMatrix ι κ))) (SubmoduleSystem.GeneratedBy.bot ι)
@@ -119,7 +119,7 @@ private theorem arithmeticActionCastRingHom (x : ι → A.M.W) :
 private theorem matrixEqSub_2 (K : A.M.Sub ι) : K.map (intMatrixCast A.F (inclRightMatrix κ ι)) =
     (⊥ : A.M.Sub κ).directSum K :=
   SubmoduleSystem.Sub.aEqB fun y => by
-    simp only [SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.subIff_3, arithmeticActionCastRingHom]
+    simp only [SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.subIff_3, arithmeticActionCastRingHom]
     constructor
     · rintro ⟨x, hx, rfl⟩
       exact ⟨rfl, hx⟩

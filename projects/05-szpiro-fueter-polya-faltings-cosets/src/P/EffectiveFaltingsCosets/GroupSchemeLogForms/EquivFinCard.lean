@@ -40,7 +40,7 @@ theorem subGtAeval_2 (b b' : Fin (r + 1)) :
   let g : Fin (r + 1) → A := fun j => (μ j : A)
   have hsum : ∑ j, g j = 1 := hμ
   have hloc : ∀ j, ∃ (N : ℕ) (z : Fin (r + 1) → A), ∀ {L : Type} [Field L] [Algebra k L] (f : A →ₐ[k] L),
-      f (g j) ≠ 0 → T.RelativeInequalityAt (T.map f (P₀ - Q₀)) j fun l => f (z l) / f (g j) ^ N := by
+      f (g j) ≠ 0 → T.HasChartCoords (T.map f (P₀ - Q₀)) j fun l => f (z l) / f (g j) ^ N := by
     intro j
     let S := Localization.Away (g j)
     obtain ⟨w, hw⟩ := (hJImpl j S (IsScalarTower.toAlgHom k A S)).mpr

@@ -7,7 +7,7 @@ import P.ClassFieldTheory.LSeriesContinuation.FractionalIdealIdentity2
 import P.ClassFieldTheory.LSeriesContinuation.FractionalIdealEqNorm
 import P.ClassFieldTheory.LSeriesContinuation.FractionalIdealDistinct
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -99,4 +99,4 @@ theorem fractionalIdealIdentity_4 (K : Type*) [Field K] [NumberField K] :
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

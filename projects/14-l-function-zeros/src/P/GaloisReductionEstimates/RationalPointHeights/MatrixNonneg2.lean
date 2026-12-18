@@ -4,7 +4,7 @@ public import P.GaloisReductionEstimates.RationalPointHeights.ValuationSubringDi
 public import P.GaloisReductionEstimates.RationalPointHeights.ModelCondition
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.GaloisReductionEstimates.RationalPointHeights.SuppIntegralIdentity
 public import P.GaloisReductionEstimates.RationalPointHeights.MatrixNonneg
 public import P.GaloisReductionEstimates.RationalPointHeights.MonoSubsetUnionLeft
@@ -15,7 +15,7 @@ public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L)
@@ -79,4 +79,4 @@ theorem matrixNonneg_17 {algebraMapInProof : ℝ} {m0 : ℕ} (hL : ModelConditio
   rw [Finset.sum_congr rfl e1, Finset.sum_congr rfl e2, sumCongrDistEq h ν t hn g] at key
   exact key
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep

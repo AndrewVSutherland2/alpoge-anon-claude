@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.SubalgebraMatrixField
-import P.EffectiveAbelianVarieties.EffectiveNumberFieldBounds.SearchProcedure
+import P.EffectiveAbelianVarieties.EffectiveNumberFieldBounds.EncodedClassesTable
 import P.EffectiveAbelianVarieties.AbelianVarietyEncoding.FieldBGt
 import P.EffectiveAbelianVarieties.CoordinateChartHeights.Isomorphic2
 

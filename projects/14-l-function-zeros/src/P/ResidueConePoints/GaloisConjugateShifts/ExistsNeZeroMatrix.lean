@@ -27,7 +27,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -40,7 +40,7 @@ theorem existsNeZeroMatrix (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : 
     ∀ {n N k M r : ℕ} (f : Fin N → ℤ → ℕ) (h η : ℝ) {c₀ : ℝ≥0}, 0 < c₀ → c₀ ≤ 1 →
     (Fintype.card (((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) : ℝ) ≤ S →
     (∀ P ∈ ω.S, r < (P : ℕ)) → ∀ {β₀ : ℝ}, AddMonoidAlgebraCondition ω n k f β₀ h η →
-    ∀ {q₁ q₂ m : ℕ} [NeZero q₁] [NeZero q₂], q₂ = q₁ * m → C ^ r * S ^ 30 ≤ m → ContainsSpecialLinearImpl ω S n q₁ →
+    ∀ {q₁ q₂ m : ℕ} [NeZero q₁] [NeZero q₂], q₂ = q₁ * m → C ^ r * S ^ 30 ≤ m → PrimePowersLe ω S n q₁ →
     w.MatrixPosCardBitsData ω S n (fun _ : (Fin N × Fin k × Fin M) × Fin (r + 1) => q₁) →
     w.MatrixPosCardBitsData ω S n (fun _ : (Fin N × Fin k × Fin M) × Fin (r + 1) => q₂) →
     MeasurableConditionCardCondition ω S n (fun _ (ν : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) =>
@@ -352,7 +352,7 @@ theorem existsNeZeroMatrix (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : 
   obtain ⟨g, hg0, hgeImpl, hm⟩ := hc₂
   have hε : ∀ P ∈ ω.S, (Fintype.card w.D : ℝ) * (((P : ℕ) ^ n : ℕ) : ℝ) / q₁ ≤ ZeroFreeHalfPlane.rankLeMinpoly S := fun P hP => by
     unfold ZeroFreeHalfPlane.rankLeMinpoly; exact (hε₁ P hP).trans (hpowImpl 20 30 (by norm_num))
-  have hLoc : ∀ α, Loc (eqvInProof_8 w X₀ α) := fun α => (hU.computableGt).1.rootSharpMordellConjecture (fun o o' hIsOpenIdentity => by
+  have hLoc : ∀ α, Loc (eqvInProof_8 w X₀ α) := fun α => (hU.computableGt).1.of_isDeterminedBy (fun o o' hIsOpenIdentity => by
     have h' : X₀ α.1 o = X₀ α.1 o' := congrFun hIsOpenIdentity α.1
     simp only [eqvInProof_8, PairMemDomUpperData.submoduleInProof_5, h'])
   have zeroRe : ∀ P ∈ ω.S, ∃ E : (Fin (r + 1) × (Fin N × Fin k × Fin M)) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n),

@@ -34,7 +34,7 @@ theorem existsNeIffBase (h : C.subalgebraInProof k y) : ∃ η, C.DerivationMvPo
       (by linarith [le_abs_self B, Real.add_one_le_exp |B|])⟩⟩
   exact (Polynomial.aeval_algHom_apply σ.toRingHom.toIntAlgHom _ _).trans (by rw [minpoly.aeval, map_zero])
 
-theorem generalPositionEqOne (h : C.subalgebraInProof k y) : ∃ k₀, H.GeneralPositionImpl C k₀ y := by
+theorem generalPositionEqOne (h : C.subalgebraInProof k y) : ∃ k₀, H.IsFieldOfDefinition C k₀ y := by
   haveI := h.2.1
   have l : ∀ k', C.subalgebraInProof k' y → sInf {k' | C.subalgebraInProof k' y} ≤ k' := fun _ h => sInf_le h
   exact ⟨_, ⟨h.1, .of_injective (IntermediateField.inclusion (l k h)).toLinearMap (IntermediateField.inclusion_injective (l k h)),

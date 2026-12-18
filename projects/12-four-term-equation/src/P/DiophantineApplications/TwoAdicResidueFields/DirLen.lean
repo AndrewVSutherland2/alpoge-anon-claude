@@ -2,7 +2,7 @@ import P.DiophantineApplications.WronskianRatioBounds.FieldIdentity
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers.StdElimCondition
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.TwoAdicEighthPowers Arithmetic.TwoAdicEighthPowers.elimInProof_16
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.TwoAdicEighthPowers Arithmetic.TwoAdicEighthPowers.elimInProof_16
 
 def idealIdentity (x : ℝ) (k : ℤ) : Γ := ((Multiplicative.ofAdd (toLex (x, k)) : Multiplicative (ℝ ×ₗ ℤ)) : Γ)
 theorem idealIdentityIdentity_2 (x y : ℝ) (k j : ℤ) : idealIdentity x k * idealIdentity y j = idealIdentity (x + y) (k + j) := by

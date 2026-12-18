@@ -58,7 +58,7 @@ def IntermediateFieldModelCondition : Prop := ∀ S, CorollariesCondition_674 S 
   ∃ (grpOver : K →+* K) (φ : ℤ × ℤ →+ K) (c : K), Function.Injective φ ∧
     ∀ ξ ∈ S, (φ ξ - c) * grpOver (φ ξ - c) = 1 ∧ ∀ v : InfinitePlace K, v (φ ξ - c) = 1
 
-def HeightTransferImpl : Prop := ∀ (K : Type) [AddCommGroup K] (φ : ℤ × ℤ →+ K) (c : K) (S : Finset (ℤ × ℤ)) (A : Finset K)
+def EnergyTransfer : Prop := ∀ (K : Type) [AddCommGroup K] (φ : ℤ × ℤ →+ K) (c : K) (S : Finset (ℤ × ℤ)) (A : Finset K)
   (l : ℕ) (L : ℝ), Function.Injective φ → (∀ ξ ∈ S, φ ξ - c ∈ A ∧ -(φ ξ - c) ∈ A) → NumberFieldFinrankCondition_5 (2 * l) A L →
   ∀ b : ℤ × ℤ → ℝ, (∀ ξ, 0 ≤ b ξ) → ballDetIdentity l S b ≤ L * (∑ ξ ∈ S, b ξ ^ 2) ^ l
 
@@ -85,7 +85,7 @@ def ValuationConditionHeightTransfer_3 : Prop := ValuationConditionJumpCondition
 def ValuationConditionHeightTransfer_2 : Prop := NumberFieldAlgebraMapCondition → NumberFieldGrpOverCondition
 def ValuationConditionHeightTransfer : Prop := ValuationConditionJumpCondition → MvPolynomialBoundedDegreeCondition → NumberFieldAlgebraMapCondition → NumberFieldHeightOneSpectrum_27 → NumberFieldGrpOverCondition → NumberFieldFinrankCondition_332 →
   ∀ G, ValuationCondition G → InfinitePlaceFinitePlaceCondition_2 G → TendstoFinsetSumCondition G^[9] → NumberFieldFinrankCondition_176 G^[9] → NumberFieldFinrankCondition_326 G^[50]
-def HeightTransferValuationCondition : Prop := ValuationConditionJumpCondition → NumberFieldAlgebraMapCondition → CorollariesCondition_573 → IntermediateFieldModelCondition → HeightTransferImpl → PrimeAlgebraicNumbersPadicAlgClMul →
+def HeightTransferValuationCondition : Prop := ValuationConditionJumpCondition → NumberFieldAlgebraMapCondition → CorollariesCondition_573 → IntermediateFieldModelCondition → EnergyTransfer → PrimeAlgebraicNumbersPadicAlgClMul →
   ∀ G, ValuationCondition G → NumberFieldFinrankCondition_326 G^[50] → CorollariesCondition_432 G^[90]
 def ExpConditionCondition_19 : Prop := ExpCondition_32 → ∀ K K' : ℕ → ℕ, (∀ l, K l < K' l) → CorollariesCondition_432 K → ExpCondition_30 K'
 def ExpConditionCondition_18 : Prop := LinearIndependentContDiffCondition_3 → LinearIndependentContDiffCondition_2
@@ -124,7 +124,7 @@ structure BirationalData : Prop where
   momentInProof_21 : ValuationConditionHeightTransfer
   momentInProof_5 : CorollariesCondition_573
   embed : IntermediateFieldModelCondition
-  transfer : HeightTransferImpl
+  transfer : EnergyTransfer
   momentInProof_17 : HeightTransferValuationCondition
   expCondition_6 : ExpCondition_32
   momentInProof_2 : ExpConditionCondition_19
@@ -139,7 +139,7 @@ theorem BirationalData.fderivEqMul (s : BirationalData) : PrimeAlgebraicNumbersP
     (s.momentInProof_6 (s.momentInProof_9 s.birationalInProof_3 d (s.momentInProof_18 (s.shortPrimes s.momentInProof_22 (s.momentInProof_4 s.valuationDistinct_2))
       (s.momentInProof_10 s.birationalInProof_3) (s.momentInProof_3 s.birationalInProof_3 d (s.momentInProof_11 s.valuationDistinct_2))))))
 
-theorem BirationalData.szpiroCount (s : BirationalData) (bGt : ValuationConditionJumpCondition) (sizes : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (h : ValuationCondition G)
+theorem BirationalData.circle_lattice_moment_bounds (s : BirationalData) (bGt : ValuationConditionJumpCondition) (sizes : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (h : ValuationCondition G)
     (frames : MvPolynomialCardCondition_7 G G) :
     CorollariesCondition_432 (jump G) ∧ ExpCondition_30 (jump G) ∧ LinearIndependentContDiffCondition (jump G) := by
   have ballDetIdentity := s.momentInProof_17 bGt s.finrankFinrankPos_2 s.momentInProof_5 s.embed s.transfer s.fderivEqMul G h

@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition
 open scoped Classical
 
 theorem toNatFin : LiftLamConditionCondition := by

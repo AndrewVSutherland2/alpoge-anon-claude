@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.LSeriesContinuation.SummableUnitAddTorus
 import P.ClassFieldTheory.LSeriesContinuation.UnitAddTorusEqExp
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open Complex MeasureTheory
 
@@ -37,4 +37,4 @@ theorem expInProof_87 {ι : Type*} [Fintype ι] (F : (ι → ℝ) → ℂ) (hF :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   ring
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

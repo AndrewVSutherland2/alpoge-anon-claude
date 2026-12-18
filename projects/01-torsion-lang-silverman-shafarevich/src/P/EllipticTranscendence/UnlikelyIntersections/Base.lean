@@ -26,7 +26,7 @@ structure Base : Prop where
   res : MvPolynomialExpCondition
   axImpl : CharZeroIsAlgClosedCondition_10
   p1 : colIdentityMemValuationSubring
-  p2 : BinaryPolynomialImpl
+  p2 : NonUnitPlaceNormBounds
   p3Impl : subIff
   primrecGtPair : ModelSpecCondition
   baseInProof : logLeFinrank_2
@@ -127,9 +127,9 @@ def onePoint_2 : Prop :=
 def AlgebraicNumbersIsCMCondition_2 : Prop :=
   (PhiCondition_3 → ∃ j : ℕ, ∀ (ι : Type) [Fintype ι] (P : ι → AlgebraicNumbersImpl) (i k : ι),
     (∀ N, ¬ IsCMImpl (P i) → DiscriminantCondition N (P i) (P k) → N ≤ (ringHomEqSupport P + 2) ^ j) ∧
-    (IsCMImpl (P i) → affineHeightImpl (P i) ≤ ((ringHomEqSupport P : ℝ) + 2) ^ j ∧ ∃ N, 2 ≤ N ∧ N ≤ (ringHomEqSupport P + 2) ^ j ∧ DiscriminantCondition N (P i) (P i))) ∧
+    (IsCMImpl (P i) → absoluteLogHeight (P i) ≤ ((ringHomEqSupport P : ℝ) + 2) ^ j ∧ ∃ N, 2 ≤ N ∧ N ≤ (ringHomEqSupport P + 2) ^ j ∧ DiscriminantCondition N (P i) (P i))) ∧
   ∀ (F : Type) [Field F] [CharZero F] [Algebra.IsAlgebraic ℚ F] (l : F), l ≠ 0 → l ≠ 1 →
-    affineHeightImpl (UnlikelyIntersections.S.symInProof l) ≤ 20 * (affineHeightImpl l + 1) ∧ affineHeightImpl l ≤ 100 * (affineHeightImpl (UnlikelyIntersections.S.symInProof l) + 1)
+    absoluteLogHeight (UnlikelyIntersections.S.symInProof l) ≤ 20 * (absoluteLogHeight l + 1) ∧ absoluteLogHeight l ≤ 100 * (absoluteLogHeight (UnlikelyIntersections.S.symInProof l) + 1)
 
 def U0Impl : Prop := NumberFieldFinrankCondition_114 → PhiCondition_3
 
@@ -271,9 +271,9 @@ def AlgebraicNumbersSubgroupCondition_2 : Prop :=
       (∀ G : MvPolynomial (α ⊕ ι) ℤ,
         MvPolynomial.aeval (mulEqDiagonal (degreeOfEqMinpoly ξ η)) G = 0 ↔ MvPolynomial.aeval (mulEqDiagonal (degreeOfEqMinpoly x y)) G = 0) ∧
       ∀ j : ℕ, ∃ j' : ℕ, ∀ᶠ m in hyp, (∀ b : ι → ℤ, (∀ i, |b i| ≤ (X m : ℤ) ^ j) →
-        (aevalEqZero b (y m) = 1 → aevalEqZero b (η m) = 1) ∧ (b ∈ submoduleInProof_411 AlgebraicNumbersImpl (η m) → affineHeightImpl (aevalEqZero b (y m)) ≤ (X m : ℝ) ^ j')) ∧
+        (aevalEqZero b (y m) = 1 → aevalEqZero b (η m) = 1) ∧ (b ∈ submoduleInProof_411 AlgebraicNumbersImpl (η m) → absoluteLogHeight (aevalEqZero b (y m)) ≤ (X m : ℝ) ^ j')) ∧
         (∀ i k N, N ≤ X m ^ j → (DiscriminantCondition N (x m i) (x m k) ↔ DiscriminantCondition N (ξ m i) (ξ m k))) ∧
-        ∀ i, IsAlgebraic ℚ (ξ m i) → affineHeightImpl (x m i) ≤ (X m : ℝ) ^ j'
+        ∀ i, IsAlgebraic ℚ (ξ m i) → absoluteLogHeight (x m i) ≤ (X m : ℝ) ^ j'
 
 def AlgebraicNumbersProjCondition : Prop :=
   PhiCondition_3 → ∀ (a n : ℕ) (x : ℕ → Fin a → AlgebraicNumbersImpl) (y : ℕ → Fin n → AlgebraicNumbersImpl) (A : ℕ → Fin n → Fin n → ℤ)
@@ -281,19 +281,19 @@ def AlgebraicNumbersProjCondition : Prop :=
     (∀ k m, finrankEqSubmodule (A m) (cjImpl (σ k m) (y m)) = finrankEqSubmodule (A m) (y m)) →
       ∃ i, 1 ≤ i ∧ i ≤ a + n + 1 ∧ ∃ r φ j, ∀ᶠ m in hyp,
         AffineHeightCondition_2 (logLeSubmodule x y) (fun k m => cjImpl (σ k m) (y m)) i r φ j m (cjImpl (σ i m) (y m)) ∧
-        ∀ l, affineHeightImpl (x m l) ≤ (logLeSubmodule x y m : ℝ) ^ j ∨
+        ∀ l, absoluteLogHeight (x m l) ≤ (logLeSubmodule x y m : ℝ) ^ j ∨
           ∃ k < i, ∃ l', ∃ N ≤ r, DiscriminantCondition N (σ k m (x m l') : AlgebraicNumbersImpl) (σ i m (x m l) : AlgebraicNumbersImpl)
 
 def AlgebraicNumbersProjCondition_3 : Prop :=
   PhiCondition_3 → ∀ (a n : ℕ) (x : ℕ → Fin a → AlgebraicNumbersImpl) (y : ℕ → Fin n → AlgebraicNumbersImpl) (A : ℕ → Fin n → Fin n → ℤ), SubgroupSubmoduleCondition_7 x y →
     Proj y (logLeSubmodule x y) A → ∃ t0 j : ℕ, ∀ᶠ m in hyp, ∃ cl : singleIdentityLeD → Fin (t0 + 1), ∀ σ τ : singleIdentityLeD,
       finrankEqSubmodule (A m) (cjImpl σ (y m)) = finrankEqSubmodule (A m) (y m) → finrankEqSubmodule (A m) (cjImpl τ (y m)) = finrankEqSubmodule (A m) (y m) → cl σ = cl τ →
-        (∀ l, affineHeightImpl (σ (y m l) / τ (y m l)) ≤ (logLeSubmodule x y m : ℝ) ^ j) ∧
-          ∀ l, affineHeightImpl (x m l) ≤ (logLeSubmodule x y m : ℝ) ^ j ∨ σ (x m l) = τ (x m l)
+        (∀ l, absoluteLogHeight (σ (y m l) / τ (y m l)) ≤ (logLeSubmodule x y m : ℝ) ^ j) ∧
+          ∀ l, absoluteLogHeight (x m l) ≤ (logLeSubmodule x y m : ℝ) ^ j ∨ σ (x m l) = τ (x m l)
 
 def algebraicNumbers_18 {a n : ℕ} (x : Fin a → AlgebraicNumbersImpl) (y u : Fin n → AlgebraicNumbersImpl) (Y : ℝ) : Set (Fin a ⊕ Fin n → AlgebraicNumbersImpl) :=
   (fun σ => cjImpl σ (Sum.elim x y)) ''
-    {σ | σ ∈ submoduleMatrix_2 y u Y ∧ ∀ (τ : singleIdentityLeD) (l : Fin a), affineHeightImpl (x l) ≤ Y → σ (τ (x l)) = τ (x l)}
+    {σ | σ ∈ submoduleMatrix_2 y u Y ∧ ∀ (τ : singleIdentityLeD) (l : Fin a), absoluteLogHeight (x l) ≤ Y → σ (τ (x l)) = τ (x l)}
 
 def AlgebraicNumbersProjCondition_2 : Prop :=
   PhiCondition_3 → ∀ (a n : ℕ) (x : ℕ → Fin a → AlgebraicNumbersImpl) (y : ℕ → Fin n → AlgebraicNumbersImpl) (A : ℕ → Fin n → Fin n → ℤ), SubgroupSubmoduleCondition_7 x y →
@@ -307,7 +307,7 @@ def BaseCondition_5 : Prop := Base → M3Impl → AlgebraicNumbersProjCondition_
 
 def LamAlgebraicNumbersCondition : Prop :=
   ∀ subalgebraInProof_15 : ℕ, 1024 ≤ subalgebraInProof_15 → ∃ M : ℕ, ∀ (lam x' : AlgebraicNumbersImpl) (N : ℕ), lam ≠ 0 → lam ≠ 1 →
-    ¬ IsCMImpl (UnlikelyIntersections.S.symInProof lam : AlgebraicNumbersImpl) → DiscriminantCondition N (UnlikelyIntersections.S.symInProof lam : AlgebraicNumbersImpl) x' → (M : ℝ) < affineHeightImpl lam → M < N →
+    ¬ IsCMImpl (UnlikelyIntersections.S.symInProof lam : AlgebraicNumbersImpl) → DiscriminantCondition N (UnlikelyIntersections.S.symInProof lam : AlgebraicNumbersImpl) x' → (M : ℝ) < absoluteLogHeight lam → M < N →
     ∃ ZsImpl : Finset AlgebraicNumbersImpl, ∀ (submoduleInProof : Type) [Field submoduleInProof] [NumberField submoduleInProof] [IsGalois ℚ submoduleInProof] (φ : submoduleInProof →+* AlgebraicNumbersImpl)
       (K : IntermediateField ℚ submoduleInProof) (l l' : K) (μ : ℕ) (H : Subgroup (submoduleInProof ≃ₐ[ℚ] submoduleInProof)),
       (∀ z ∈ ZsImpl, z ∈ Set.range φ) → φ l = lam → φ l' = x' → K.fixingSubgroup ≤ H →
@@ -317,13 +317,13 @@ def LamAlgebraicNumbersCondition : Prop :=
           ∃ w : HeightOneSpectrum (𝓞 submoduleInProof), w.asIdeal.LiesOver v.asIdeal ∧
             ∃ σ ∈ H, σ ∈ Ideal.inertia (submoduleInProof ≃ₐ[ℚ] submoduleInProof) w.asIdeal ∧ σ (l : submoduleInProof) ≠ (l : submoduleInProof)) →
         ∑ v ∈ T, Real.log (Ideal.absNorm v.asIdeal : ℝ) ≤ (Module.finrank ℚ K : ℝ) * (μ : ℝ) ^ 2 *
-          ((10 * (affineHeightImpl lam + 1) + 50 * Real.log (6 * N)) / subalgebraInProof_15 + M)
+          ((10 * (absoluteLogHeight lam + 1) + 50 * Real.log (6 * N)) / subalgebraInProof_15 + M)
 
 def NumberFieldIsCMCondition : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (φ : K →+* ℂ) (l l' : K) (N : ℕ), l ≠ 0 → l ≠ 1 →
     ¬ IsCMImpl (φ (UnlikelyIntersections.S.symInProof l)) → DiscriminantCondition N (φ (UnlikelyIntersections.S.symInProof l)) (φ l') →
       HeightOneSpectrumValuationCondition K ![l, 1 - l] (Real.log (2 * N) +
-        24 * (N : ℝ) ^ (-(1 / 6 : ℝ)) * (2 * (affineHeightImpl l + 1) + 20 * Real.log (2 * N)))
+        24 * (N : ℝ) ^ (-(1 / 6 : ℝ)) * (2 * (absoluteLogHeight l + 1) + 20 * Real.log (2 * N)))
 
 def SubmoduleNumberFieldCondition_3 : Prop :=
   ∀ (submoduleInProof : Type) [Field submoduleInProof] [NumberField submoduleInProof] [IsGalois ℚ submoduleInProof] (K : IntermediateField ℚ submoduleInProof) (μ : ℕ)
@@ -344,14 +344,14 @@ def NumberFieldAlgebraicNumbersCondition_19 {a n : ℕ} (x : Fin a → Algebraic
   ∃ (K : Type) (_ : Field K) (_ : NumberField K) (φ : K →+* AlgebraicNumbersImpl) (x' : Fin a → K) (y' : Fin n → K)
     (K1 : IntermediateField ℚ K), (∀ i, φ (x' i) = x i) ∧ (∀ i, φ (y' i) = y i) ∧
       Module.finrank ℚ K ≤ c * ringHomEqSupport (Sum.elim x y) ∧ Module.finrank K1 K ≤ c ∧ logNumberField_2 K1 ≤ E1Impl ∧
-      logNumberField_2 K ≤ E ∧ HeightOneSpectrumValuationCondition K y' E ∧ ∀ l, affineHeightImpl (x l) ≤ E ∨
+      logNumberField_2 K ≤ E ∧ HeightOneSpectrumValuationCondition K y' E ∧ ∀ l, absoluteLogHeight (x l) ≤ E ∨
         ∃ lam : K, lam ≠ 0 ∧ lam ≠ 1 ∧ UnlikelyIntersections.S.symInProof lam = x' l ∧ HeightOneSpectrumValuationCondition K ![lam, 1 - lam] E
 
 def AlgebraicNumbersSubgroupCondition : Prop :=
   ∀ a n μ : ℕ, ∃ c : ℕ, ∀ subalgebraInProof_15 : ℕ, 1024 ≤ subalgebraInProof_15 → ∃ M : ℕ, ∀ (IsNoetherianRingIsAlgebraicCondition valuationSubringInProof_4 realInProof_175 subalgebraValuationSubring_2 : ℕ) (x : Fin a → AlgebraicNumbersImpl)
     (y : Fin n → AlgebraicNumbersImpl) (A : Fin n → Fin n → ℤ) (Y : ℝ), subgroupInProof_19 y → 1 ≤ IsNoetherianRingIsAlgebraicCondition → 1 ≤ valuationSubringInProof_4 → M ≤ realInProof_175 → (M : ℝ) ≤ Y →
     SubmoduleSubringIdentityCondition y (IsNoetherianRingIsAlgebraicCondition ^ (n * n)) → SubmoduleSubringIdentityCondition (finrankEqSubmodule A y) (valuationSubringInProof_4 ^ (n * n)) → (algebraicNumbers_18 x y (finrankEqSubmodule A y) Y).ncard ≤ μ →
-    (∀ l, affineHeightImpl (x l) ≤ Y ∨ (¬ IsCMImpl (x l) ∧ ∃ l' N, realInProof_175 ≤ N ∧ N ≤ subalgebraValuationSubring_2 ∧ DiscriminantCondition N (x l) (x l'))) →
+    (∀ l, absoluteLogHeight (x l) ≤ Y ∨ (¬ IsCMImpl (x l) ∧ ∃ l' N, realInProof_175 ≤ N ∧ N ≤ subalgebraValuationSubring_2 ∧ DiscriminantCondition N (x l) (x l'))) →
       NumberFieldAlgebraicNumbersCondition_19 x y c (((ringHomEqSupport (Sum.elim x y) : ℝ) + 2) ^ c * (Y + evalIdentity_7 (finrankEqSubmodule A y) / valuationSubringInProof_4 + subalgebraValuationSubring_2 + 1))
         (((ringHomEqSupport (Sum.elim x y) : ℝ) + 2) ^ c * (Y + evalIdentity_7 (finrankEqSubmodule A y) / valuationSubringInProof_4 + subalgebraValuationSubring_2 + 1) +
           c * (evalIdentity_7 x + evalIdentity_7 y) * (1 / IsNoetherianRingIsAlgebraicCondition + 1 / subalgebraInProof_15 + (realInProof_175 : ℝ) ^ (-(1 / 6 : ℝ))))

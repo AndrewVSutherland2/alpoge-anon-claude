@@ -16,7 +16,7 @@ theorem elimCardIdentity_3 {D : Dt} {R : ℕ} (hs : mvPowerSeries_3 D R) :
   exact mvPolynomialValuationSubring (sAImpl hs.1) 99
 
 theorem containsSpecialLinearCard {F : ℕ → ℕ} (g : submoduleCompletion F) : NumberFieldDifferentiableOnCondition (casesZero F) := fun D R b hs l => by
-  have B : ContainsSpecialLinearImpl (A 99 R) := (sAImpl hs.1).factorialBoundIdentity 99
+  have B : IsLarge (A 99 R) := (sAImpl hs.1).factorialBoundIdentity 99
   have c : contDiffAtEqFderiv ℝ (MatrixMvPolynomialCondition D.n ℝ) ≤ A 99 R := by
     show Fintype.card (Fin D.n × Unit) ≤ _
     rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_unit, mul_one]

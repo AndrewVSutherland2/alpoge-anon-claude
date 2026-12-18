@@ -2,7 +2,7 @@ import P.DiophantineApplications.DirectionalValuations.FalseNeTrueSide
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 namespace baseSubalgebra
 
 theorem baseInProof_19 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (PadicAlgCl p) F]

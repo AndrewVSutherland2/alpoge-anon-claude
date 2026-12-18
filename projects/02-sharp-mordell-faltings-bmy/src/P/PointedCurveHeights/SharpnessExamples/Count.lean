@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField Filter
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 namespace indepConditionToNat
 
@@ -252,7 +252,7 @@ def IndepCondition.I (S : IndepCondition k K g e i j f) (m : ℕ) : Ideal (regul
     subst this
     rw [orderTopIdentity_2]; exact le_add_of_nonneg_of_le (S.orderTopNonneg hxo) (ha y hy)
 
-theorem IndepCondition.countImpl (S : IndepCondition k K g e i j f) (a d : ℕ)
+theorem IndepCondition.finrank_V_add_finrank_quot_eq (S : IndepCondition k K g e i j f) (a d : ℕ)
     (hd' : finrank k (regularOff j ⧸ S.I a) + 3 * g ≤ d) :
     finrank k (V i j (-(a : ℤ)) (d : ℤ)) + g + finrank k (regularOff j ⧸ S.I a) = d + 1 := by
   have hAlgebraMapMemA : ∀ h ∈ V i j (-(a : ℤ)) (d : ℤ), ValuationSubringAlgebraMapCondition j h := by
@@ -323,8 +323,8 @@ theorem IndepCondition.finrankEqA (S : IndepCondition k K g e i j f) (a : ℕ) :
     rw [← hcnImpl, this]
     exact finrank_zero_of_subsingleton
   have E : ∀ n ≤ M, finrank k (V i j (-(n : ℤ)) ((d + M : ℕ) : ℤ)) + g + c n = d + M + 1 :=
-    fun n hn => by rw [← hcnImpl]; exact S.countImpl n (d + M) (by rw [hcnImpl]; have := hcd n hn; omega)
-  have subalgebraInProof_4 := S.countImpl 0 d (by rw [hcnImpl, c0]; have := hcd 0 (Nat.zero_le _); omega)
+    fun n hn => by rw [← hcnImpl]; exact S.finrank_V_add_finrank_quot_eq n (d + M) (by rw [hcnImpl]; have := hcd n hn; omega)
+  have subalgebraInProof_4 := S.finrank_V_add_finrank_quot_eq 0 d (by rw [hcnImpl, c0]; have := hcd 0 (Nat.zero_le _); omega)
   rw [hcnImpl, c0] at subalgebraInProof_4
   have hsh : finrank k (V i j (-((0 : ℕ) : ℤ)) (d : ℤ)) =
       finrank k (V i j (-(M : ℤ)) ((d + M : ℕ) : ℤ)) :=
@@ -377,7 +377,7 @@ theorem indepConditionToNat : ArithmeticCondition_506 := by
   have h1 : finrank k (indepConditionToNat.V i j α β) =
       finrank k (indepConditionToNat.V i j (-(a : ℤ)) (d : ℤ)) :=
     S.finrankIdentity_73 α.toNat (by rw [ha]; ring) hd'
-  have h2 := S.countImpl a d (by rw [S.finrankEqA a]; omega)
+  have h2 := S.finrank_V_add_finrank_quot_eq a d (by rw [S.finrankEqA a]; omega)
   rw [S.finrankEqA a] at h2
   have hpos : 0 < finrank k (indepConditionToNat.V i j α β) := by omega
   refine ⟨Module.finite_of_finrank_pos hpos, ?_⟩

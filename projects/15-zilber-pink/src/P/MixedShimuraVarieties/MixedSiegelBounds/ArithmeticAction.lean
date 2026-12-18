@@ -4,7 +4,7 @@ import P.MixedShimuraVarieties.MixedShimuraData.ConjOfAssociativeAlgebra
 
 set_option autoImplicit false
 noncomputable section
-namespace MixedSiegelBounds.ProjectiveVarietiesImpl
+namespace MixedSiegelBounds.PresentationBounds
 open Matrix Complex MvPolynomial Filter Topology
 open SiegelModularVarieties OptimalSubvarieties SiegelModularVarieties.MumfordTateBounds.T
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -150,4 +150,4 @@ theorem isSymmEqMatrix (l : submoduleFrame) {𝔩 lieInProof_138 : Lie (g + r)} 
   · obtain ⟨m, a1, a2, a3, -⟩ := (l.extInProof_8 g r).2.1 τ a.1.1 v s hs
     exact e τ a.1.1 v s hs ▸ (((l.extInProof_20 g r α natDegreeEqEval).2.2.2 _ _ cjImpl).2.2 _ m).2.1 ((k2Impl _ m).2 (by rwa [a1, a2, a3]))
 
-end MixedSiegelBounds.ProjectiveVarietiesImpl
+end MixedSiegelBounds.PresentationBounds

@@ -123,7 +123,7 @@ theorem constantCoeffMemSubalgebra (subIsSymm : ∀ P Q : Pt e, subringInProof_1
   have a := aevalIdentity_7 (⟨f1, fun _ _ _ => trivial⟩ : DerivationSubmoduleDiagonalCondition e.H ⊤ Δ.k) constantCoeff
   obtain ⟨c, G₁, x, m⟩ := E.toSubmoduleInProof_3 m
   obtain ⟨_, _, v, casesZero⟩ := existsXH E.submoduleSubgroup u (subIsSymm _ _ n).1 m.2.1
-  obtain ⟨x', j, G', rfl, j1Impl, m'⟩ := E.uEqSubalgebra m oneMembership_2 ((congrArg (RelativeInequalityAt · Δ.c _ _) (hk1Impl P)).mpr v)
+  obtain ⟨x', j, G', rfl, j1Impl, m'⟩ := E.uEqSubalgebra m oneMembership_2 ((congrArg (PresentedInChart · Δ.c _ _) (hk1Impl P)).mpr v)
   rw [hk1Impl] at m'
   obtain ⟨Y, y, -⟩ := ((E.K ⊤).ty _ _ _ (subalgebraSubring u.1) _ _ _ _ _ E.pderivEqTotalDegree (E.isIntegralIdeal casesZero)).1
   have z : Δ.h * padicIntDistinct e (Δ.k.map constantCoeff) = h * padicIntDistinct e j * padicIntDistinct e Y :=
@@ -187,7 +187,7 @@ theorem polynomialMemExistsSingle_2 {matrixMulVec : DerivationConditionMConditio
   have e1 : (κ * Δ.k.map ξ).map constantCoeff * Y' = κ.map constantCoeff * Y * Δ.k.map constantCoeff := by
     rw [← hY, Matrix.map_mul, Matrix.mul_assoc, Matrix.mul_assoc _ Y, Matrix.mul_assoc _ Y]
     exact congrArg _ (mul_nonsing_inv_cancel_left (Δ.k.map (constantCoeff.comp ξ)) _ (analyticAtGtDet (aevalIdentity_7 ackBound_6 _)))
-  obtain ⟨P', r', v⟩ := existsRelativeInequalityAt_2 E.submoduleSubgroup u (subIff_9.1 t.valuationStrictBound_2) (matrixInProof_23 e (h₃ * padicIntDistinct e ((κ * Δ.k.map ξ).map constantCoeff)))
+  obtain ⟨P', r', v⟩ := existsPresentedInChart_2 E.submoduleSubgroup u (subIff_9.1 t.valuationStrictBound_2) (matrixInProof_23 e (h₃ * padicIntDistinct e ((κ * Δ.k.map ξ).map constantCoeff)))
   have n' : subringInProof_13 P P' := E.trans n (resInProof_10 r' (by
     rw [show comapIffValuation e (Y'.map e.ι) = matrixInProof_23 e (padicIntDistinct e Y') from rfl, ← map_mul (matrixInProof_23 e), Matrix.mul_assoc, ← map_mul (padicIntDistinct e), e1, map_mul (padicIntDistinct e) (_ * _),
       ← Matrix.mul_assoc, ← s3Impl, map_mul (matrixInProof_23 e)]
@@ -198,7 +198,7 @@ theorem polynomialMemExistsSingle_2 {matrixMulVec : DerivationConditionMConditio
     exact mul_mem (mul_mem j1Impl k1Impl) (E.subgroupEquiv_2 (.id _) y1Impl).2.1
   refine ⟨ξ, κ, _, fa.1, fa.2.1, polynomialInProof_122, y.1, subringInProof_140 n' s, isNonarchimedeanFactorial, ?_, ⟨φ, f, evalEqZero_3⟩, E', on, rfl⟩
   obtain ⟨-, b2Impl, F', b3Impl, b4Impl⟩ := evalEqZero_3
-  exact ⟨_, E.subInProof_6.2 ⟨_, k2Impl, rfl⟩, kerRange (kerRange b2Impl _) _, mul_mem (adjoinEqTop_4 w.1) ((E.subgroupEquiv_2 (.id _) k2Impl).2.2 _), Δ.c, _, relativeInequalityAtIff v s, φ, _, f,
+  exact ⟨_, E.subInProof_6.2 ⟨_, k2Impl, rfl⟩, kerRange (kerRange b2Impl _) _, mul_mem (adjoinEqTop_4 w.1) ((E.subgroupEquiv_2 (.id _) k2Impl).2.2 _), Δ.c, _, presentedInChartIff v s, φ, _, f,
     ringHomCompAssoc_2 b3Impl _ q, differentiableAtEqToP w.2.2 (mvPolynomialInProof_41 b4Impl _ q)⟩
 
 end PureShimura.PadicFrobenius.Y

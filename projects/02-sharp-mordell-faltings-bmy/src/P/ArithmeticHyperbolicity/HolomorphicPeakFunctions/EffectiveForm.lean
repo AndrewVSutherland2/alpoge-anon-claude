@@ -84,7 +84,7 @@ def IsCoveringMapOnCondition (φ : X → ℝ) : Prop := ∃ B B', U.LinearIndepe
 
 def ContinuousOnClosedBallCondition (φ : X → ℝ) : Prop := φ ∈ Submodule.span ℝ {B | U.LinearIndependentCondition B}
 
-def EffectiveFormImpl (β : X → ℝ) : Prop := ∃ k : ℕ, 0 < k ∧ ∃ h ∈ U.isBoundedAtImInftyGtModularForm ((k : ℝ) • β), h ≠ 0
+def IsEffective (β : X → ℝ) : Prop := ∃ k : ℕ, 0 < k ∧ ∃ h ∈ U.isBoundedAtImInftyGtModularForm ((k : ℝ) • β), h ≠ 0
 
 def integralIdentity (φ : X → ℝ) : ℝ := ⨅ ε : Ioi (0 : ℝ),
   limsup (fun s : ℝ => (n.factorial * dim (U.countableLeIntermediateField (s • (φ + (ε : ℝ) • U.α))) : ℝ) / s ^ n) atTop

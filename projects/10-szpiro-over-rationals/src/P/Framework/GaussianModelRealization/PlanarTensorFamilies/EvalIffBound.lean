@@ -30,8 +30,8 @@ theorem idealMembershipEqZero : (mvPolynomialMatrix.subInProof_9 A).idealMembers
   simp [mvPolynomialMatrix.subInProof_9, mvPolynomialMatrix.idealMembership]
 
 theorem productSubmodulesIdentity {P : Type} [Fintype P] {B : P → Type} (e : ∀ p, mvPolynomialMatrix (B p)) (c : P → ℝ) :
-    (mvPolynomialMatrix.productSubmodules fun p => (e p).up (c p)) = (mvPolynomialMatrix.productSubmodules e).up (∑ p, c p) := by
-  simp only [mvPolynomialMatrix.productSubmodules, mvPolynomialMatrix.up, sum_add_distrib]
+    (mvPolynomialMatrix.pi fun p => (e p).up (c p)) = (mvPolynomialMatrix.pi e).up (∑ p, c p) := by
+  simp only [mvPolynomialMatrix.pi, mvPolynomialMatrix.up, sum_add_distrib]
   rfl
 
 theorem valueNeZero_43 [Nonempty A] : ∃ ω, (mvPolynomialMatrix.subInProof_9 A).T ω ≠ 0 := by

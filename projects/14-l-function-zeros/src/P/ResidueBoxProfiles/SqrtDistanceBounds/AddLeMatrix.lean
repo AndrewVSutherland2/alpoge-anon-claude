@@ -140,8 +140,8 @@ theorem PairMemDomUpperData.addLeMatrix_2 {q hLogBound_2 : ℕ} [NeZero q] [NeZe
   set Q := radius x ^ 2 + radius z ^ 2 - 2 * rangeIoi sc.n b a + 2 * ρ with hcposInProof_4
   have hN := TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω (J.names X hX) (lab_2.names U₀ hUuImpl)) hDepGtIdentity
   have hstepImpl : ∀ P ∈ sc.ω.S, ((∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm X) →
-      dist (w.A.reduceFiltration P x) (w.coneImpl P sc.n b E) ≤ sc.e) ∧ (∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm U₀) →
-      dist (w.A.reduceFiltration P (lab_2.Y U₀)) (w.coneImpl P sc.n a E) ≤ sc.e)) ∧
+      dist (w.A.reduceFiltration P x) (w.localDigitFiltration P sc.n b E) ≤ sc.e) ∧ (∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm U₀) →
+      dist (w.A.reduceFiltration P (lab_2.Y U₀)) (w.localDigitFiltration P sc.n a E) ≤ sc.e)) ∧
       (dist (w.A.reduceFiltration P wz) (w.A.reduceFiltration P maxMatrix ⊞₂ w.A.reduceFiltration P depGtSubring) ≤ sc.e ∧
         dist maxMatrix depGtSubring ≤ dist (w.A.reduceFiltration P maxMatrix) (w.A.reduceFiltration P depGtSubring) + sc.e) →
       dist (w.A.reduceFiltration P x) (w.A.reduceFiltration P z) ^ 2 ≤ Q := fun P hP h =>

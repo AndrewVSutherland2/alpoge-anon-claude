@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FrobeniusCongruences.addSubgroupLam
 open Matrix PureShimura.GradedRingModels PureShimura.HeckeFrobenius PureShimura.L
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero DimFinrankCondition)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero DimFinrankCondition)
 
 section
 variable {P Q : ∀ p, valuationSubringInProof p → Prop} {p : ℕ} {v : valuationSubringInProof p} {a x : ℂ}

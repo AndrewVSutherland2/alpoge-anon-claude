@@ -101,7 +101,7 @@ theorem matrixIdentity_91 (addBound_3 : F.LieSubmoduleCondition) (sp : AdelicGal
     rw [normEqCastGt.valuationStrictBound w, ← mulVec_mulVec]
     refine (span_le (p := (D.aevalEqPolynomial _).comap (ω.mulVecLin ∘ₗ ι.mulVecLin ∘ₗ φ₀.mulVecLin))).2 ?_ ((topIdentity_41 Y.S.hom.1).ge (mem_top (x := matrixInProof_953 *ᵥ x)))
     rintro _ ⟨u, -, v, -, rfl⟩
-    refine subset_span ⟨_, mU ω w u, _, mU 1 coneImpl v, show ω *ᵥ ι *ᵥ φ₀ *ᵥ _ = _ from ?_⟩
+    refine subset_span ⟨_, mU ω w u, _, mU 1 one_mem_commutant v, show ω *ᵥ ι *ᵥ φ₀ *ᵥ _ = _ from ?_⟩
     rw [mulVec_mulVec v, (Y.S.hom.2.2 u).1, ← mulVec_mulVec, mulVec_mulVec _ ι, b.2.2.1, ← mulVec_mulVec, (Bc.ofRealIdentity_6 w).ad, one_mulVec,
       ← mulVec_mulVec])
   obtain ⟨H, Φ, i1Impl, i2Impl, i3Impl, i4Impl⟩ := Top.MulVecNegTopTheory.valueEqZero_126 addBound_3 sp inlEqMvPolynomial aevalEqPolynomial

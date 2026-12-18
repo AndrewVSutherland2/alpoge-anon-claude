@@ -48,10 +48,10 @@ theorem natAbsEqMul_2 (t : ℝ≥0) (x : S.X) : S.D (t • x) = t * S.D x := by
   · have back := S.mulBoundInProof_193 t⁻¹ (t • x)
     rw [inv_smul_smul₀ ht, NNReal.coe_inv] at back
     exact (le_inv_mul_iff₀ (NNReal.coe_pos.2 ht.bot_lt)).1 back
-private theorem repLeastLe_2 (g : ProjectiveVarietiesImpl) (x : S.X) : S.D (g • x) ≤ S.D x := by
+private theorem repLeastLe_2 (g : RenamingSeq) (x : S.X) : S.D (g • x) ≤ S.D x := by
   obtain ⟨y, rep, least⟩ := S.inlConditionIdentity x
   exact (S.csInfLeInlConditionLe (x := g • x) (rep.valuationStrictBound g).1).trans_eq ((rep.valuationStrictBound g).2.trans least)
-theorem antisymmInvSmulSmulEq (g : ProjectiveVarietiesImpl) (x : S.X) : S.D (g • x) = S.D x :=
+theorem antisymmInvSmulSmulEq (g : RenamingSeq) (x : S.X) : S.D (g • x) = S.D x :=
   (S.repLeastLe_2 g x).antisymm (by simpa only [inv_smul_smul] using S.repLeastLe_2 g⁻¹ (g • x))
 theorem addBound_47 (x z : S.X) : S.D (x ⊞ z) ≤ S.D x + S.D z := by
   obtain ⟨y, rep, least⟩ := S.inlConditionIdentity x

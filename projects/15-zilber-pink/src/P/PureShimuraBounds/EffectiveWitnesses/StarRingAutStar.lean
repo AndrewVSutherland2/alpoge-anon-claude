@@ -10,10 +10,10 @@ namespace PureShimuraBounds.ComplexityBounds.AutLinTheory
 open PureShimura Matrix Complex PureShimura.L PureShimura.Lie PureShimura.LT.A PureShimuraBounds.AckLeAckLtAckRightTheory Submodule
 variable {F G : Sc} {R R' k n r : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} {E : Top.dualNumber} {M : ElimZeroCondition r} {U : CoeffConstantZeroCondition n} {x y : MatrixMvPolynomialCondition n ℂ} {z : ℂ}
 
-theorem b2Impl (b : ContainsSpecialLinearImpl R) (h : k ≤ 65536 := by omega) : k ≤ R := h.trans b
+theorem b2Impl (b : IsLarge R) (h : k ≤ 65536 := by omega) : k ≤ R := h.trans b
 theorem relIntermediateField (g : submoduleCompletion F) (R : ℕ) : A 1 R ≤ F R := (monotoneInProof_5 (by omega) R).trans (g.le R)
 theorem le1Impl (g : submoduleCompletion F) (R : ℕ) : R ≤ F R := (rBound_3 1 R).trans (relIntermediateField g R)
-theorem morGt_2 (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (k : ℕ) (h : k ≤ 16384 := by omega) : finrankEqSubmodule^[k] R ≤ F R := (powBoundUnfold b h).trans (relIntermediateField g R)
+theorem morGt_2 (g : submoduleCompletion F) (b : IsLarge R) (k : ℕ) (h : k ≤ 16384 := by omega) : finrankEqSubmodule^[k] R ≤ F R := (powBoundUnfold b h).trans (relIntermediateField g R)
 theorem up (g : submoduleCompletion F) (R j k : ℕ) (h : j ≤ k := by omega) : F^[j] R ≤ F^[k] R := Function.monotone_iterate_of_id_le (le1Impl g) h R
 theorem submoduleInProof_660 {σ K : Type} [CommRing K] {x : σ → K} (h : submoduleInProof_32 R x) (l : R ≤ R') : submoduleInProof_32 R' x := fun i => subringMono (h i) l
 theorem submoduleInProof_269 (h : submoduleInProof_25 R L) (l : R ≤ R') : submoduleInProof_25 R' L := ⟨h.1.trans l, h.2.1.trans l, fun i j k => (h.2.2 i j k).trans (Int.ofNat_le.2 l)⟩
@@ -131,7 +131,7 @@ theorem triPts (g : submoduleCompletion F) (h : ∀ R, casesZero F R ≤ G R) (l
   exact subringMono (inlIdentity_2 (b2Impl (sl 4).1) (c.trans (up g R 0 4)) v2 fun a => subringMono ((u1 a).2 l) (up g R 2 4))
     ((morGt_2 g (sl 4).1 8).trans (hPowLeG 5 (by omega)))
 
-theorem subgroupInProof_35 (b : ContainsSpecialLinearImpl R) : ∃ E, FiniteDimensionalStarCondition E ∧ SubringMonoCondition R E ∧ ∀ l, IsAlgebraicSubringCondition R l → (∀ σ : valuationSubringArithmeticAction, star (σ l) = -σ l) → l ∈ E := by
+theorem subgroupInProof_35 (b : IsLarge R) : ∃ E, FiniteDimensionalStarCondition E ∧ SubringMonoCondition R E ∧ ∀ l, IsAlgebraicSubringCondition R l → (∀ σ : valuationSubringArithmeticAction, star (σ l) = -σ l) → l ∈ E := by
   have m : ∀ l, IsAlgebraicSubringCondition R l → (∀ σ : valuationSubringArithmeticAction, star (σ l) = -σ l) → l ∈ IntermediateField.adjoin ℚ {l : ℂ | IsAlgebraicSubringCondition R l ∧ ∀ σ : valuationSubringArithmeticAction, star (σ l) = -σ l} :=
     fun l a c => IntermediateField.subset_adjoin ℚ _ (by exact ⟨a, c⟩)
   have : Finite {l : ℂ | IsAlgebraicSubringCondition R l ∧ ∀ σ : valuationSubringArithmeticAction, star (σ l) = -σ l} := (K.ForAllDataInProof.detIdentity_2 R _ b fun _ a => a.1).1
@@ -150,7 +150,7 @@ end PureShimuraBounds.ComplexityBounds.AutLinTheory
 namespace PureShimuraBounds.ComplexityBounds.AutLinTheory
 open PureShimura Matrix Complex PureShimura.L PureShimura.Lie PureShimura.LT PureShimuraBounds.AckLeAckLtAckRightTheory Module
 variable {F G : Sc} {R n : ℕ} {L : LieLattice n} {y : MatrixMvPolynomialCondition n ℝ} {E : Top.dualNumber}
-def ContainsSpecialLinearSubring_3 (F : Sc) : Prop := ∀ R n (M : FlipCondition n ℂ) (l : ℂ) x, ContainsSpecialLinearImpl R → n ≤ R → subringInProof_5 R M → x ≠ 0 → M *ᵥ x = l • x → IsAlgebraicSubringCondition (F R) l
+def ContainsSpecialLinearSubring_3 (F : Sc) : Prop := ∀ R n (M : FlipCondition n ℂ) (l : ℂ) x, IsLarge R → n ≤ R → subringInProof_5 R M → x ≠ 0 → M *ᵥ x = l • x → IsAlgebraicSubringCondition (F R) l
 variable (L y E) in
 def inrInl (H : Submodule ℂ (MatrixMvPolynomialCondition n ℂ)) (Q : MatrixMvPolynomialCondition n ℂ → Prop) : Prop := comapIdentity y ∈ H ∧ (∀ σ : ℂ ≃+* ℂ, ∀ x ∈ H, σ ∘ x ∈ H) ∧
   (∀ x ∈ H, ∀ z ∈ H, ad L ℂ x *ᵥ z = 0) ∧ (∀ z, (∀ x ∈ H, ad L ℂ x *ᵥ ad L ℂ x *ᵥ z = 0) → z ∈ H) ∧

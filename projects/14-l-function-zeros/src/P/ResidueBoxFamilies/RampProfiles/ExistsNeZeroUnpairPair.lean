@@ -40,19 +40,19 @@ theorem existsNeZeroUnpairPair (hTS : ArtinLSeriesCondition) : ∃ c₀ : ℕ, �
       (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)) → hMap = ⌈Real.log 2 / g.η⌉₊ →
       kl = ⌈Real.log ε⁻¹ / g.η⌉₊ →
     ∀ (G : Type) [Fintype G] [DecidableEq G] [Nonempty G] (q q' : ℕ) [NeZero q] [NeZero q']
-      (Y : SpecAlgebraicClosureCarrier → FamImpl w (ArtinLSeriesCarrier_2 G κ m → ZMod q)) (ρ : SpecAlgebraicClosureCarrier → ℕ),
+      (Y : SpecAlgebraicClosureCarrier → FamImpl w (CoeffIndex G κ m → ZMod q)) (ρ : SpecAlgebraicClosureCarrier → ℕ),
       (Fintype.card G : ℝ) ≤ sc.T → (∀ v, (ρ v : ℝ) ≤ Θ) → (q' : ℝ) ≤ q → Real.log q ≤ Θ →
-      (Fintype.card (ArtinLSeriesCarrier_2 G κ m) : ℝ) ≤ Θ →
+      (Fintype.card (CoeffIndex G κ m) : ℝ) ≤ Θ →
     ∀ (Rx : ℕ) (o : ℝ),
       (∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i))
-        (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : ArtinLSeriesCarrier_2 G κ m => q') (artinLSeriesFilter_2 i) (ρ (artinLSeriesFilter_2 i) : ℝ≥0) (Y (artinLSeriesFilter_2 i)))) (Rx / ϖ) o) →
+        (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') (artinLSeriesFilter_2 i) (ρ (artinLSeriesFilter_2 i) : ℝ≥0) (Y (artinLSeriesFilter_2 i)))) (Rx / ϖ) o) →
     ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (C : ℝ) ^ (2 * m) * ((κ : ℝ) * m) ^ (2 * C) * sc.T ^ (2 * c) ≤ q' →
       ((C : ℝ) / ε) ^ (2 * m) * sc.T ^ c ≤ N₁ →
-    ∀ ζ : ∀ α : ArtinLSeriesCarrier_2 G κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap (α.1.2, α.2)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-      Le (zMod_2 (q := fun _ => N₁)) (famInProof_3 ϖ Rx fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : ArtinLSeriesCarrier_2 G κ m => q') v (ρ v : ℝ≥0) (Y v))
+    ∀ ζ : ∀ α : CoeffIndex G κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap (α.1.2, α.2)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
+      Le (zMod_2 (q := fun _ => N₁)) (famInProof_3 ϖ Rx fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') v (ρ v : ℝ≥0) (Y v))
         (FamilyOperations.add (FamImpl.filterLocal (5 * m + sumInProof_4 fun v => (ρ v : ℝ≥0)))
-          (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)))
-        (C₀ * (C * m ^ 3 * √ε + ResidueFamilyEstimates.oneInProof sc 5 + o + ResidueFamilyEstimates.oneInProof sc 7) * √(Fintype.card (ArtinLSeriesCarrier_2 G κ m))) := by
+          (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)))
+        (C₀ * (C * m ^ 3 * √ε + ResidueFamilyEstimates.oneInProof sc 5 + o + ResidueFamilyEstimates.oneInProof sc 7) * √(Fintype.card (CoeffIndex G κ m))) := by
   classical
   obtain ⟨c₀, hbaseInProof_3⟩ := hTS
   refine ⟨c₀, fun ce hce => ?_⟩
@@ -110,7 +110,7 @@ theorem existsNeZeroUnpairPair (hTS : ArtinLSeriesCondition) : ∃ c₀ : ℕ, �
     have h3 : (ϖ : ℝ) * (Θ ^ TorsionValuationSubringCondition * 100) ≤ ϖ * sc.T := mul_le_mul_of_nonneg_left hPowEqBy_543 hValueNeZero_16
     linarith [h1, h3, hLe_57]
   obtain ⟨-, -, -, hupImpl⟩ := hallImpl _ hR1 hR2Impl
-  have hM1 : (1 : ℝ) ≤ √(Fintype.card (ArtinLSeriesCarrier_2 G κ m) : ℝ) := by
+  have hM1 : (1 : ℝ) ≤ √(Fintype.card (CoeffIndex G κ m) : ℝ) := by
     haveI : Nonempty (Fin κ) := ⟨⟨0, by omega⟩⟩
     rw [Real.one_le_sqrt]
     exact_mod_cast Fintype.card_pos
@@ -123,38 +123,38 @@ theorem existsNeZeroUnpairPair (hTS : ArtinLSeriesCondition) : ∃ c₀ : ℕ, �
     convert this using 2 <;> norm_num
   have hMulEqMulLeMulOfNonnegRight_2 : Θ ^ 2 ≤ sc.T := (pow_le_pow_right₀ hOneStrictBound_2 (by omega)).trans hPowBound_3
   obtain ⟨hPowEqMulLeMulOfNonnegRight, hPowIdentity_389, hBCInProof, hPowLeT⟩ := mulLePow_143 hLe_50
-  have hM : (Fintype.card (ArtinLSeriesCarrier_2 G κ m) : ℝ) * (2 * Θ) ≤ sc.T ^ (1 / 1000 : ℝ) :=
+  have hM : (Fintype.card (CoeffIndex G κ m) : ℝ) * (2 * Θ) ≤ sc.T ^ (1 / 1000 : ℝ) :=
     ((mul_le_mul_of_nonneg_right hMBound_10 (by linarith)).trans hPowIdentity_389).trans hPowEqLeTrans
   have hr : ∀ v, (m : ℝ) + (ρ v : ℝ) ≤ sc.T := fun v => by linarith [hMvPolynomialIdentity_46 v]
-  have hS : Real.log (∏ _α : ArtinLSeriesCarrier_2 G κ m, (q : ℝ)) ≤ sc.T ^ (1 / 1000 : ℝ) := by
+  have hS : Real.log (∏ _α : CoeffIndex G κ m, (q : ℝ)) ≤ sc.T ^ (1 / 1000 : ℝ) := by
     rw [Finset.prod_const, Real.log_pow, Finset.card_univ]
     refine le_trans ?_ hPowEqLeTrans
     have hAlgebraMapNeZero : 0 ≤ Real.log q := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q))
-    have h1 : (Fintype.card (ArtinLSeriesCarrier_2 G κ m) : ℝ) * Real.log q ≤ Θ * Θ := mul_le_mul hMBound_10 logInProof_150 hAlgebraMapNeZero (by linarith)
+    have h1 : (Fintype.card (CoeffIndex G κ m) : ℝ) * Real.log q ≤ Θ * Θ := mul_le_mul hMBound_10 logInProof_150 hAlgebraMapNeZero (by linarith)
     linarith
   have hΛ : 2 * (Θ + Θ) ≤ sc.T ^ (1 / 100 : ℝ) := by linarith
-  have hmodImpl : ∀ v, FamilyOperations.distLeAdd (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : ArtinLSeriesCarrier_2 G κ m => q') v (ρ v : ℝ≥0) (Y v))
-      (Real.log (∏ _α : ArtinLSeriesCarrier_2 G κ m, (q : ℝ))) (2 * (Θ + Θ)) 0 := by
+  have hmodImpl : ∀ v, FamilyOperations.distLeAdd (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') v (ρ v : ℝ≥0) (Y v))
+      (Real.log (∏ _α : CoeffIndex G κ m, (q : ℝ))) (2 * (Θ + Θ)) 0 := by
     intro v
-    refine FamilyOperations.hXValueNonneg (ShiftedCoefficientFamilies.evalIdentity_53 (q' := fun _ : ArtinLSeriesCarrier_2 G κ m => q') v (ρ v : ℝ≥0) (Y v) le_rfl) ?_ le_rfl
+    refine FamilyOperations.hXValueNonneg (ShiftedCoefficientFamilies.evalIdentity_53 (q' := fun _ : CoeffIndex G κ m => q') v (ρ v : ℝ≥0) (Y v) le_rfl) ?_ le_rfl
     push_cast
     linarith [hMvPolynomialIdentity_46 v]
-  have hle : ∀ v, Le (zMod_51 𝓔 N) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : ArtinLSeriesCarrier_2 G κ m => q') v (ρ v : ℝ≥0) (Y v))
-      (FamImpl.productSubmodules fun _ : G => FamilyOperations.distDistBound (ρ v : ℝ≥0) id (famInProof (w := w) m v (matrixInProof_47 𝓔 N)))
-      (ResidueFamilyEstimates.oneInProof sc 5 * √(Fintype.card (ArtinLSeriesCarrier_2 G κ m) : ℝ)) := fun v =>
+  have hle : ∀ v, Le (zMod_51 𝓔 N) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') v (ρ v : ℝ≥0) (Y v))
+      (FamImpl.pi fun _ : G => FamilyOperations.distDistBound (ρ v : ℝ≥0) id (famInProof (w := w) m v (matrixInProof_47 𝓔 N)))
+      (ResidueFamilyEstimates.oneInProof sc 5 * √(Fintype.card (CoeffIndex G κ m) : ℝ)) := fun v =>
     FamilyOperations.actInProof (RangeFactorizationToNatEqMaxTheory.zMod_124 hByIdentity v 𝓔 N _ Θ hinj heightLeFinrank hNB realInProof_54 logInProof_150 hLe_50 (ρ v)
       (hMvPolynomialIdentity_46 v) (hr v) hM (Y v)) (le_mul_of_one_le_right hUnfoldIdentity_22 hM1)
   have hValueNonneg_23 : (0 : ℝ) ≤ 2 * (Θ + Θ) := by linarith
   let conditionInProof : SpecAlgebraicClosureCarrier → Prop := fun v => ∃ i : Fin 3, artinLSeriesFilter_2 i = v
-  let x : SpecAlgebraicClosureCarrier → FamImpl w (∀ _ : ArtinLSeriesCarrier_2 G κ m, ZMod q') := fun v =>
-    if conditionInProof v then ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : ArtinLSeriesCarrier_2 G κ m => q') v (ρ v : ℝ≥0) (Y v) else FamilyOperations.aevalIff
+  let x : SpecAlgebraicClosureCarrier → FamImpl w (∀ _ : CoeffIndex G κ m, ZMod q') := fun v =>
+    if conditionInProof v then ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') v (ρ v : ℝ≥0) (Y v) else FamilyOperations.aevalIff
   have hxB : ∀ i : Fin 3, x (artinLSeriesFilter_2 i) =
-      ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : ArtinLSeriesCarrier_2 G κ m => q') (artinLSeriesFilter_2 i) (ρ (artinLSeriesFilter_2 i) : ℝ≥0) (Y (artinLSeriesFilter_2 i)) :=
+      ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') (artinLSeriesFilter_2 i) (ρ (artinLSeriesFilter_2 i) : ℝ≥0) (Y (artinLSeriesFilter_2 i)) :=
     fun i => if_pos ⟨i, rfl⟩
-  have discriminantInProof_6 : ∀ v, FamilyOperations.distLeAdd (x v) (Real.log (∏ _α : ArtinLSeriesCarrier_2 G κ m, (q : ℝ))) (2 * (Θ + Θ)) 0 := by
+  have discriminantInProof_6 : ∀ v, FamilyOperations.distLeAdd (x v) (Real.log (∏ _α : CoeffIndex G κ m, (q : ℝ))) (2 * (Θ + Θ)) 0 := by
     intro v
     by_cases hvImpl : conditionInProof v
-    · have hxv : x v = ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : ArtinLSeriesCarrier_2 G κ m => q') v (ρ v : ℝ≥0) (Y v) := if_pos hvImpl
+    · have hxv : x v = ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') v (ρ v : ℝ≥0) (Y v) := if_pos hvImpl
       rw [hxv]
       exact hmodImpl v
     · have hxv : x v = FamilyOperations.aevalIff := if_neg hvImpl
@@ -163,11 +163,11 @@ theorem existsNeZeroUnpairPair (hTS : ArtinLSeriesCondition) : ∃ c₀ : ℕ, �
       simp only [FamilyOperations.aevalIff, dist_self, zero_add]
       exact mul_nonneg hValueNonneg_23 (by unfold toFunToLex; positivity)
   have hle' : ∀ v, Le (zMod_51 𝓔 N) (x v)
-      (FamImpl.productSubmodules fun _ : G => FamilyOperations.distDistBound (ρ v : ℝ≥0) id (famInProof (w := w) m v (matrixInProof_47 𝓔 N)))
-      (ResidueFamilyEstimates.oneInProof sc 5 * √(Fintype.card (ArtinLSeriesCarrier_2 G κ m) : ℝ)) := by
+      (FamImpl.pi fun _ : G => FamilyOperations.distDistBound (ρ v : ℝ≥0) id (famInProof (w := w) m v (matrixInProof_47 𝓔 N)))
+      (ResidueFamilyEstimates.oneInProof sc 5 * √(Fintype.card (CoeffIndex G κ m) : ℝ)) := by
     intro v
     by_cases hvImpl : conditionInProof v
-    · have hxv : x v = ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : ArtinLSeriesCarrier_2 G κ m => q') v (ρ v : ℝ≥0) (Y v) := if_pos hvImpl
+    · have hxv : x v = ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') v (ρ v : ℝ≥0) (Y v) := if_pos hvImpl
       rw [hxv]
       exact hle v
     · have hxv : x v = FamilyOperations.aevalIff := if_neg hvImpl
@@ -186,19 +186,19 @@ theorem existsNeZeroUnpairPair (hTS : ArtinLSeriesCondition) : ∃ c₀ : ℕ, �
       intro X hX
       obtain ⟨u, -, hu⟩ := hCoeffConditionFam 0 X hX
       refine ⟨0, ArithmeticProofFramework.ResidueGeometry.ExpectSumCommExpectConstTheory.negNonposTransLt (by positivity), ?_⟩
-      have h0 : (FamImpl.smul (padicIntDistinct v) (FamilyOperations.aevalIff : FamImpl w (∀ _ : ArtinLSeriesCarrier_2 G κ m, ZMod q'))).Y X = 0 := by
+      have h0 : (FamImpl.smul (padicIntDistinct v) (FamilyOperations.aevalIff : FamImpl w (∀ _ : CoeffIndex G κ m, ZMod q'))).Y X = 0 := by
         simp [FamImpl.smul, FamilyOperations.aevalIff]
       rw [h0, dist_self]
       exact dist_nonneg.trans hu
-  have hx := hupImpl G (fun _ => q') x ρ (ResidueFamilyEstimates.oneInProof sc 5) (Real.log (∏ _α : ArtinLSeriesCarrier_2 G κ m, (q : ℝ))) (2 * (Θ + Θ)) 0
+  have hx := hupImpl G (fun _ => q') x ρ (ResidueFamilyEstimates.oneInProof sc 5) (Real.log (∏ _α : CoeffIndex G κ m, (q : ℝ))) (2 * (Θ + Θ)) 0
     hGT hS hΛ hMvPolynomialIdentity_46 (fun _ => hNB) discriminantInProof_6 Rx o hCoeffConditionEqBy_6 hle' N₁ hNatAbs hHle_4 ζ hζ
-  have hInjBound : famInProof_3 ϖ Rx x = famInProof_3 ϖ Rx fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : ArtinLSeriesCarrier_2 G κ m => q') v (ρ v : ℝ≥0) (Y v) := by
+  have hInjBound : famInProof_3 ϖ Rx x = famInProof_3 ϖ Rx fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') v (ρ v : ℝ≥0) (Y v) := by
     unfold famInProof_3
     simp only [hxB]
   rw [hInjBound] at hx
   refine FamilyOperations.actInProof hx ?_
   have h1 : (TorsionValuationSubringCondition : ℝ) * m ^ 3 * √ε ≤ (C : ℝ) * m ^ 3 * √ε := by gcongr
-  have hM0Impl : (0 : ℝ) ≤ √(Fintype.card (ArtinLSeriesCarrier_2 G κ m) : ℝ) := Real.sqrt_nonneg _
+  have hM0Impl : (0 : ℝ) ≤ √(Fintype.card (CoeffIndex G κ m) : ℝ) := Real.sqrt_nonneg _
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _)) hM0Impl
 
 end ArtinLSeries.CoefficientNets

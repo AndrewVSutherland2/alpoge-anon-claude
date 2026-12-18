@@ -206,10 +206,10 @@ theorem hcardPar : CardConditionCondition_10 := by
     exact (hNIdentity_2 30 (by norm_num)).trans ((le_self_pow₀ ht1Impl (by norm_num)).trans hlam)
   · change (S.lam : ℝ) ^ 2 / 3 ≤ S.κ
     rw [hCardEquiv, hAbove_3]
-    linarith [hN.zilberPinkHeightsIdentity.1, hN.zilberPinkHeightsIdentity.2.1]
+    linarith [hN.kappa_bounds.1, hN.kappa_bounds.2.1]
   · change S.κ ≤ 2 / 5 * (S.lam : ℝ) ^ 2
     rw [hCardEquiv, hAbove_3]
-    exact hN.zilberPinkHeightsIdentity.2.2.2
+    exact hN.kappa_bounds.2.2.2
   · change U ^ 15 * ⌈(U : ℝ) ^ 9 * S.lam⌉₊ ≤ S.ratFuncSubmodule
     have hx : 1 ≤ (U : ℝ) ^ 9 * S.lam := one_le_mul_of_one_le_of_one_le (one_le_pow₀ hu1) hl1Impl
     have hc : (⌈(U : ℝ) ^ 9 * S.lam⌉₊ : ℝ) ≤ 2 * ((U : ℝ) ^ 9 * S.lam) := by

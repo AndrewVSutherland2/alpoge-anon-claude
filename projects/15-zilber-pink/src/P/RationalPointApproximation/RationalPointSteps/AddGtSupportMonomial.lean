@@ -10,7 +10,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -162,4 +162,4 @@ theorem addGtSupportMonomial (w : PairMemDomUpperData L) (ω : TotalDegreeRegula
     · simpa [pt] using hP none (Finset.mem_univ _) hSp E' hEImpl
     · simpa [pt] using hP (some v) (Finset.mem_univ _) hSp E' hEImpl
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

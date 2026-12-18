@@ -6,7 +6,7 @@ namespace Arithmetic.EffectiveFormImpl
 
 open V.SchemeSetting SearchHeights
 
-theorem rangeAll : RothConditionUniformCondition := by
+theorem rangeAll : WitnessBoundOfCompactness := by
   intro T hK hC α _ S hS hallImpl
   obtain ⟨F, -, hF⟩ := hC (α × ℕ) S hS
   have hD : ComputableEncodeBoundCondition fun (q : α × ℕ) (x : ℕ → ℂ) => ∀ c ∈ List.range (q.2 + 1), ¬S (q.1, c) x :=

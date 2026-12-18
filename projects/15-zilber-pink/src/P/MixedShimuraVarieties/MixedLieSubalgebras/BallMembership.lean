@@ -52,7 +52,7 @@ theorem ballMembership_8 (G : DomIntegralIdentityFinFaceData) (l : submoduleFram
     (hg : ValuationCondition g M c₀ 𝒯) {𝔲 : Sub r} {D : distLeAdd g r M 𝔲} (ha : D.AlgImpl) {V : Set (Pt (g + r))}
     (hV : F.ClosedImpl (detEqUniv g r) D.isHomogeneousIdentity V) (Z : mvPowerSeries_2 g r M 𝔲) (g₁ r₁ : ℕ) {c ε : ℝ} (hc : 0 < c) (hε : 0 < ε) (μ μ' : ℕ) :
     ∃ C : ℝ, ∀ s : Pt (g₁ + r₁), MorGtSubmoduleCondition c s → ∀ (k N : ℕ) (S : Finset (Pt (g + r))), 1 ≤ N →
-      (∀ p ∈ S, MorGtSubmoduleCondition c p ∧ p ∈ V ∩ Z.Z ∧ D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p) = k ∧ ∃ 𝔥, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s p) ∧ TotalDegreeCondition 𝔥 N ∧ bMemV (integralBound 𝔥) (boundedDegreeMembership s p) = μ ∧
+      (∀ p ∈ S, MorGtSubmoduleCondition c p ∧ p ∈ V ∩ Z.Z ∧ D.algDim (D.aevalIdentity_2 p) = k ∧ ∃ 𝔥, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s p) ∧ TotalDegreeCondition 𝔥 N ∧ bMemV (integralBound 𝔥) (boundedDegreeMembership s p) = μ ∧
         rNeDistBound (integralBound 𝔥) (boundedDegreeMembership s p) = μ' ∧ ∀ T ∈ detEqUniv g r, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s T) → T ∈ D.aevalIdentity_2 p) → C * (N : ℝ) ^ ε < S.card →
       ∃ T : ℂ → Pt (g + r), T 0 ∈ S ∧ MetricBallCondition_3 T ∧ (∀ t ∈ ball (0 : ℂ) 1, T t ∈ V ∩ Z.Z) ∧ (∃ t ∈ ball (0 : ℂ) 1, T t ≠ T 0) ∧
         ∀ 𝔩, SubSubmoduleCondition 𝔩 (T 0) → (∀ t ∈ ball (0 : ℂ) 1, T t ∈ submoduleSubmodule 𝔩 (T 0)) → MvPolynomialMetricCondition (1 + minpolyIdentity (𝔩 ⊓ lieInProof_2 𝔲 (T 0)) (T 0)) (existsNeZeroInjective T) := by

@@ -58,7 +58,7 @@ def subInProof (φ : ℝ) (v : Matrix ρ κ ℤ) (t : ∀ i, (X i).matrixSymplec
 
 theorem inlIff_6 {J : ℕ} {x} :
     x ∈ ((matrixGtTop ρ X).S J).1 ↔ ∀ i, (fun b => x (.inl ⟨i, b⟩)) ∈ ((X i).S J).1 :=
-  directSumSubmodulesIffInl.trans ((and_iff_left (xMemSub _)).trans submoduleAddSubmonoid.matrixGtIff)
+  directSumIffInl.trans ((and_iff_left (xMemSub _)).trans submoduleAddSubmonoid.matrixGtIff)
 
 theorem matrixGt_43 (φ : ℝ) (v : Matrix ρ κ ℤ) :
     MatrixFilterCondition 0 (submoduleAddSubmonoid.matrixGt_2 X) (evalEqZero_3 v t) (matrixGtTop ρ X) (subInProof φ v t) := MatrixFilterCondition.fromColsGt _ _ _ _
@@ -146,7 +146,7 @@ theorem integralIdentityIdentity_16 (d : ArakelovDegree A) {X : κ ⊕ κ' → s
   let e : _ ≃ _ := ⟨f, g, by rintro ((⟨_, _⟩ | _) | (⟨_, _⟩ | _)) <;> rfl,
     by rintro (⟨_ | _, _⟩ | _ | _) <;> rfl⟩
   refine submoduleSystemSubEq d e (submoduleSystemDirectSumSubmodules ((matrixGtTop ρ _).word J) ((matrixGtTop ρ' _).word J)) (fun x => ?_) ?_
-  · rw [inlIff_6, directSumSubmodulesIffInl, inlIff_6, inlIff_6]
+  · rw [inlIff_6, directSumIffInl, inlIff_6, inlIff_6]
     exact ⟨fun h => ⟨fun k => h (.inl k), fun k => h (.inr k)⟩, fun h => Sum.rec h.1 h.2⟩
   · rintro (k | k) ((⟨c, b⟩ | j) | (⟨c, b⟩ | j)) <;>
       simp [e, f, subInProof, evalEqZero_3, detNeZero_2, singleIdentity_2, matrixIdentity_384] <;> split_ifs <;> simp_all

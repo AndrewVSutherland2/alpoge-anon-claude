@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.PowLeOne
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowZeroLeSqrtTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowZeroLeSqrtTheory
 
 theorem addLePow_15 {Θ P M n : ℝ} (hΘ : 100 ≤ Θ) (hP0 : 0 ≤ P) (hP : P ≤ Θ) (hM0Impl : 0 ≤ M) (hM : M ≤ Θ) (hn0Impl : 0 ≤ n)
     (hn : n ≤ Θ) : P * 2 * (M * (1200 * n + 1)) ≤ Θ ^ 40 := by
@@ -258,4 +258,4 @@ theorem powLeN_2 {Θ T N : ℝ} (hΘ : 100 ≤ Θ) (coefficientNormInProof : 1 �
   calc _ ≤ (2 * Θ ^ 160) ^ 2 := by gcongr
     _ ≤ N := e2.trans hN
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowZeroLeSqrtTheory
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowZeroLeSqrtTheory

@@ -58,7 +58,7 @@ theorem elimGtMemS {submoduleInProof : Type} [Field submoduleInProof] [CharZero 
 
 theorem affineHeightLam (coreInProof_100 : Core.Core) (hL3 : IsogenyEstimates.L.SubmoduleFinrankCondition) (hdInProof : G.ValuationNumberFieldCondition) : NumberFieldWeierstrassCurveCondition_62 := by
   intro K _ _ W _ N T hS extInProof_19 fr subalgebraInProof_15 hKBound_3
-  by_cases h1 : affineHeightImpl fr.lam ≤ (Core.coreInProof_2 subalgebraInProof_15 : ℝ)
+  by_cases h1 : absoluteLogHeight fr.lam ≤ (Core.coreInProof_2 subalgebraInProof_15 : ℝ)
   · exact Or.inl h1
   by_cases h2 : (N : ℝ) ≤ 16 * (Core.coreInProof_2 subalgebraInProof_15 : ℝ) ^ 9
   · exact Or.inr (Or.inl h2)
@@ -159,7 +159,7 @@ theorem affineHeightLam (coreInProof_100 : Core.Core) (hL3 : IsogenyEstimates.L.
   have hyv : (fun i => ι (y0Impl i)) = elimGt lL C := funext hy0
   have hgood : ValuationCondition y0Impl := (IsogenyEstimates.G.absNormInProof_2 (intermediateFieldAlgebraicClosure W) (KInProof fr T) ι y0Impl 0).1.mp (by
     rw [hyv]; exact IsogenyEstimates.V.maxSynthPendingDepthInProof_16 _ lL hAlgebraMapNeZero hl1Impl C)
-  have affineHeightFinsupp : ¬ affineHeightImpl (y0Impl 0) ≤ (Core.coreInProof_2 subalgebraInProof_15 : ℝ) := by
+  have affineHeightFinsupp : ¬ absoluteLogHeight (y0Impl 0) ≤ (Core.coreInProof_2 subalgebraInProof_15 : ℝ) := by
     rw [hZeroMulDistinct, CardDvdOfLeAbsNormNeZeroOfNonZeroTheory.affineHeightIdentity_6]; exact h1
   have coreInProof_95 : ¬ Core.IntermediateFieldSubmoduleMatrixData y0Impl (Core.coreInProof_2 subalgebraInProof_15) := by
     intro hL
@@ -167,9 +167,9 @@ theorem affineHeightLam (coreInProof_100 : Core.Core) (hL3 : IsogenyEstimates.L.
     rw [hyv] at hL'
     have := hL3 (KInProof fr T) N (Core.coreInProof_2 subalgebraInProof_15) lL x1 y1Impl h hAlgebraMapNeZero hl1Impl extInProof_19 hAddOrderOfIdentity hL'
     exact h2 (by exact_mod_cast this)
-  have hLogEqMulNonneg_2 : affineHeightImpl lL = affineHeightImpl fr.lam := (IsogenyEstimates.G.coreInProof_30 (KInProof fr T) (AlgebraicClosure K) φ lL).symm
+  have hLogEqMulNonneg_2 : absoluteLogHeight lL = absoluteLogHeight fr.lam := (IsogenyEstimates.G.coreInProof_30 (KInProof fr T) (AlgebraicClosure K) φ lL).symm
   have hB : Height.logHeight (G.coreInProof_40 y0Impl) / (Module.finrank ℚ (intermediateFieldAlgebraicClosure W) : ℝ) ≤
-      5 * affineHeightImpl fr.lam + 25 * Real.log (6 * N) := by
+      5 * absoluteLogHeight fr.lam + 25 * Real.log (6 * N) := by
     have h3 := IsogenyEstimates.G.heightDistinct_2 (intermediateFieldAlgebraicClosure W) (KInProof fr T) ι (Fin 6) (G.coreInProof_40 y0Impl) (valueNeZero_248 y0Impl)
     rw [finCasesGt, hyv, elimGtEqSubmodule] at h3
     rw [← h3]
@@ -210,7 +210,7 @@ theorem affineHeightLam (coreInProof_100 : Core.Core) (hL3 : IsogenyEstimates.L.
     have : complexInProof_31 p = Classical.choose (key p hp) := dif_pos hp
     rw [this]
     exact Classical.choose_spec (key p hp)
-  have hH0 : 0 ≤ affineHeightImpl fr.lam := AbsLogHeightAbsMulHeightTheory_2.affineHeightNonneg _
+  have hH0 : 0 ≤ absoluteLogHeight fr.lam := AbsLogHeightAbsMulHeightTheory_2.affineHeightNonneg _
   have hLogNonneg : 0 ≤ Real.log (6 * N) := Real.log_nonneg (by
     have : (1 : ℝ) ≤ N := by exact_mod_cast hN
     linarith)
@@ -267,9 +267,9 @@ theorem affineHeightLam (coreInProof_100 : Core.Core) (hL3 : IsogenyEstimates.L.
         hKBound_3 affineHeightFinsupp coreInProof_95 _ hB _ heightOneSpectrum_38 hinj (fun p hp => (hw p hp).2.1) (fun p hp => (hw p hp).2.2)
       have hdegImpl : (Module.finrank ℚ (LtImpl ι τ) : ℝ) ≤ (Module.finrank ℚ (intermediateFieldAlgebraicClosure W) : ℝ) ^ 2 := by
         exact_mod_cast finrankBound_69 ι τ
-      have h2B : 2 * (5 * affineHeightImpl fr.lam + 25 * Real.log (6 * N)) / subalgebraInProof_15 + (Core.coreInProof_2 subalgebraInProof_15 : ℝ) ≤
+      have h2B : 2 * (5 * absoluteLogHeight fr.lam + 25 * Real.log (6 * N)) / subalgebraInProof_15 + (Core.coreInProof_2 subalgebraInProof_15 : ℝ) ≤
           (10 * fr.H + 50 * Real.log (6 * N)) / subalgebraInProof_15 + (Core.coreInProof_2 subalgebraInProof_15 : ℝ) := by
-        have : 2 * (5 * affineHeightImpl fr.lam + 25 * Real.log (6 * N)) ≤ 10 * fr.H + 50 * Real.log (6 * N) := by
+        have : 2 * (5 * absoluteLogHeight fr.lam + 25 * Real.log (6 * N)) ≤ 10 * fr.H + 50 * Real.log (6 * N) := by
           unfold Frame.H; linarith
         have := div_le_div_of_nonneg_right this hK.le
         linarith

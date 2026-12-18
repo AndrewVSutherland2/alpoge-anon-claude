@@ -4,7 +4,7 @@ import P.DiophantineApplications.WronskianRatioBounds.IsEquivEdge
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 theorem powEqMul_95 (X m N : Γ) (hm : m ≠ 0) (hN : N ≠ 0) : X / N ^ 2 / (m / N) = X / (m * N) := by
   have hmN : m / N ≠ 0 := div_ne_zero hm hN

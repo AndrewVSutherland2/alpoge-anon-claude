@@ -8,7 +8,7 @@ import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.HeightOneSpectrumIdeal
 import P.ClassFieldTheory.IdealLSeries.AckMembershipIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open NumberField IsDedekindDomain
@@ -85,4 +85,4 @@ theorem finrankBound_58 (σ : Gal(L/K)) (x : ℝ) (hx : 0 ≤ x) :
   split_ifs at this ⊢ <;> simpa using this
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

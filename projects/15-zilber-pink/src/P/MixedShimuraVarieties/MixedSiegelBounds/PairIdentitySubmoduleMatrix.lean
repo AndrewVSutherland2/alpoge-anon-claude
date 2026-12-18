@@ -111,7 +111,7 @@ theorem pairIdentitySubmoduleMatrix_2 (pairIdentity : CoefficientNormConjData) (
   obtain ⟨D⟩ := mu' r ⊥ s0
   have submoduleInProof_8 := hb g r M c 𝒯 G
   obtain ⟨⟨finiteSet, md'⟩, -⟩ := finsuppAntidiagIffDegree g r M c 𝒯 G
-  obtain ⟨sp, zilberPinkConjectureEqToL⟩ := al r ⊥ D
+  obtain ⟨sp, argumentInProof_167⟩ := al r ⊥ D
   have n : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.2 inlInr_2.ne'
   have i1Impl := tIdentity_3 (g := g) (r := r) (inv_mul_cancel₀ n)
   have i2Impl := tIdentity_3 (g := g) (r := r) (mul_inv_cancel₀ n)
@@ -193,7 +193,7 @@ theorem pairIdentitySubmoduleMatrix_2 (pairIdentity : CoefficientNormConjData) (
     (fun _ _ _ => Iff.rfl) (fun γ a W h => closedGtArithmeticAction H b1Impl submoduleInProof_8 hM natDegreeBound (hΓ.1 γ a) h)
     (singleMembership.imp fun S h => ⟨h.1, fun γ a => (h.2 γ a).imp fun _ b => ⟨b.1, b.2.1, b.2.2.2⟩⟩) (fun p a q b h => ?_) ?_ ?_
     {Y | ∃ 𝔥 T, IntegralIdentityLogCondition 𝔥 T ∧ Y = submoduleSubmodule 𝔥 T} ?_ (fun S => ⟨?_, ?_⟩) fun S' _ => s1 S'
-  · have := zilberPinkConjectureEqToL 𝔭 _ p1 (u0 _)
+  · have := argumentInProof_167 𝔭 _ p1 (u0 _)
     rw [finrank_bot, add_zero, p2, p3Impl, e1] at this
     rw [subgroupIdentity_3 H submoduleInProof_8 (smImpl _), ← this]
     congr 2

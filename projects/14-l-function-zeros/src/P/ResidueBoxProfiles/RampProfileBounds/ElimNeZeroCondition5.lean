@@ -16,7 +16,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl
+namespace ArtinLSeries.ProductFamilyEstimates
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -24,11 +24,11 @@ def ElimNeZeroCondition_2 : Prop :=
   ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ}
     {Θ z lo U envInProof US zc : ℝ} {q₁ elimInProof_9 q₂ : ℕ} [NeZero q₁] [NeZero elimInProof_9] [NeZero q₂] {R₀ : ℕ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁ → (q₂ : ℝ) * sc.T ^ 10 ≤ elimInProof_9 → zc ≤ Real.log q₁ →
+    4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁ → (q₂ : ℝ) * sc.T ^ 10 ≤ elimInProof_9 → zc ≤ Real.log q₁ →
     zc ≤ Real.log q₂ → Real.log q₁ ≤ z → artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
     ∀ ζ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc q₁ ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ x)) →
       ∀ ζ₂ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc q₂ ((matrixInProof_145 (β := β) h η k₀ x).of_applyInProof h η), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₂ x)) →
-        Le zMod_2 (famBox_3 h elimInProof_9 R₀ (FamImpl.productSubmodules fun x => (ζ x).toFamImpl)) (FamImpl.productSubmodules fun x => (ζ₂ x).toFamImpl)
+        Le zMod_2 (famBox_3 h elimInProof_9 R₀ (FamImpl.pi fun x => (ζ x).toFamImpl)) (FamImpl.pi fun x => (ζ₂ x).toFamImpl)
           ((C * ResidueFamilyEstimates.oneInProof sc 8 + C * η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)))
 
 set_option maxHeartbeats 800000 in
@@ -66,11 +66,11 @@ theorem etaleCoordinatesCardHMdef : ElimNeZeroCondition_2 := by
   have locInProof_63 := hA hN hRA m1 prodEqMul modelInProof_3 modelInProof_4 modelInProof_5 hAddLeC hMapMax hModelSize sizeInProof hz₂ hSubmoduleMatrixEqAddBound hR₀ hPowBound_89 J ζ₂ hζ₂
   have hlowerEq := hB hN hAlgebraMapMemO hM1 m1 hq₁ maxLeMaxRightMap modelInProof modelInProof_3 lieInProof_5 modelInProof_4 modelInProof_5 hz₁ modelInProof_8 hCardBound_3 hNormStrictBound hR₀ hPowBound_89 J ζ hζ
   have hT0Impl : 0 < sc.T := by linarith [sc.tEqLeSelfPowLe]
-  have hn : CondSuccCondition (distDistBound 1 Prod.fst (comapSubmodule (fun p : (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q) ×
+  have hn : CondSuccCondition (distDistBound 1 Prod.fst (comap (fun p : (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q) ×
         (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9) => zMod_2 p.1 p.2)
         (OneDivLeOneDivOfLeCoeNonnegTheory.zModGt_19 (q := fun _ : SubringOrderExponentTestData Φ β r => Q) (fun _ => elimInProof_9))
-        (famBox_3 h Q R₀ (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl))))
-      (distDistBound 1 Prod.fst (comapSubmodule Prod.snd toFunInvFunMap (famBox_3 h elimInProof_9 R₀ (FamImpl.productSubmodules fun x => (ζ x).toFamImpl))))
+        (famBox_3 h Q R₀ (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl))))
+      (distDistBound 1 Prod.fst (comap Prod.snd toFunInvFunMap (famBox_3 h elimInProof_9 R₀ (FamImpl.pi fun x => (ζ x).toFamImpl))))
       (CardBoxCondition * ResidueFamilyEstimates.oneInProof sc 8 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) := by
     intro X hX
     have h1 := hlowerEq (fun o => (X o).1) (fun o => (X o).2) hX
@@ -81,7 +81,7 @@ theorem etaleCoordinatesCardHMdef : ElimNeZeroCondition_2 := by
   have hLogEqLogLeLog_4 : 0 ≤ Real.log (FixMemMvPolynomialSymplecticGroup : ℝ) := Real.log_nonneg (by exact_mod_cast hCastPosIdentity_8)
   have hSeq : Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (FixMemMvPolynomialSymplecticGroup : ℝ)) = Fintype.card (SubringOrderExponentTestData Φ β r) * Real.log FixMemMvPolynomialSymplecticGroup := by
     rw [Finset.prod_const, Finset.card_univ, Real.log_pow]
-  have hMod := hrUnfold (q' := Q) hN.h_pos hN.hOneLeR R₀ (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl) le_rfl
+  have hMod := hrUnfold (q' := Q) hN.h_pos hN.hOneLeR R₀ (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl) le_rfl
   have hM0Impl : (0 : ℝ) ≤ Fintype.card (SubringOrderExponentTestData Φ β r) := Nat.cast_nonneg _
   have hS0 : 0 ≤ Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (FixMemMvPolynomialSymplecticGroup : ℝ)) := by rw [hSeq]; positivity
   have hS1 : Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (FixMemMvPolynomialSymplecticGroup : ℝ)) ≤ Fintype.card (SubringOrderExponentTestData Φ β r) * sc.T ^ (1 / 1000 : ℝ) := by
@@ -111,4 +111,4 @@ theorem etaleCoordinatesCardHMdef : ElimNeZeroCondition_2 := by
     mul_nonneg (mul_nonneg (mul_nonneg (by linarith) hη) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
   linarith [toBlocksInProof_2, hx]
 
-end ArtinLSeries.CutOutInWeightImpl
+end ArtinLSeries.ProductFamilyEstimates

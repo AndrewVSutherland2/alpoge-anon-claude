@@ -36,9 +36,9 @@ theorem pMemIdeal (cn : AutomorphicForms.BasisAevalIdentityCondition) {u : T.R} 
     exact v.symm.trans (mul_comm _ _)⟩
   obtain ⟨l, c, g, hg, e⟩ := (o.isHomogeneousIdentity 3 j G three_pos).1 isHomogeneousIdentity
   obtain ⟨j', A, B, dA, dBImpl, q⟩ := (T.rangeIff _).1 ⟨f, rfl⟩
-  by_cases constantZeroImpl : B = 0
-  · exact ⟨0, fun _ _ => map_zero _, matrixInProof_537 j, by rw [q, constantZeroImpl, map_zero, div_zero, zero_mul]⟩
-  have b0Impl : T.ι B ≠ 0 := (map_ne_zero_iff _ injectiveInProof_4).2 constantZeroImpl
+  by_cases argumentInProof_141 : B = 0
+  · exact ⟨0, fun _ _ => map_zero _, matrixInProof_537 j, by rw [q, argumentInProof_141, map_zero, div_zero, zero_mul]⟩
+  have b0Impl : T.ι B ≠ 0 := (map_ne_zero_iff _ injectiveInProof_4).2 argumentInProof_141
   have q' : T.φ f * T.ι B = T.ι A := by rw [q]; exact div_mul_cancel₀ _ b0Impl
   obtain ⟨A', hA⟩ := KInProof.ex μ (idealMembershipHMMem o (j := j') dA)
   obtain ⟨B', hB⟩ := KInProof.ex μ (idealMembershipHMMem o (j := j') dBImpl)

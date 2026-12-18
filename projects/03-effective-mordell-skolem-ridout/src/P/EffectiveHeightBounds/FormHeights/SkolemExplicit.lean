@@ -39,7 +39,7 @@ theorem powBoundInProof_964 {N' N : ℕ} (h : N' ≤ N) : N' ^ N' ≤ N ^ N := b
 theorem unfoldPowLePowRightLe_3 {n e d n' e' d' : ℕ} (hn : n ≤ n') (he : e ≤ e') (hd : d ≤ d') :
     abcStatementTower_3 n e d ≤ abcStatementTower_3 n' e' d' := by
   unfold abcStatementTower_3
-  exact Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (LamIdentityAbcStatementCondition.monotoneTower 4 (by omega)))
+  exact Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (ConstantTowerBounds.monotoneTower 4 (by omega)))
 
 theorem skolemPeriodBound {N' N : ℕ} (h : N' ≤ N) : skolemPeriod N' ≤ skolemPeriod N := by
   unfold skolemPeriod torsionBound

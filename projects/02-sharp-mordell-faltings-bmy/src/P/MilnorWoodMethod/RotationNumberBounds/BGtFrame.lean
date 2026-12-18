@@ -69,7 +69,7 @@ private theorem pullInProof_14 {X Z G : Type} [TopologicalSpace X] [TopologicalS
     ((hf O τ hτ).differentiableAt (hτ.1.mem_nhds (hA ▸ hO))).comp ξ (gam_3 ξ)
   exact (hd.congr_of_eventuallyEq heq).differentiableWithinAt
 
-private theorem quotientMk {X : Type} [TopologicalSpace X] (A : TowerConstantsImpl X) (i : ℕ) (σ : ℂ → A.GenElimCondition i) (m : ℝ)
+private theorem quotientMk {X : Type} [TopologicalSpace X] (A : CoveringTower X) (i : ℕ) (σ : ℂ → A.GenElimCondition i) (m : ℝ)
     (h : A.MonoFamIsClosedIInterData (A.proj i ∘ σ) (A.TowerConstantsCondition_2 m)) :
     ContinuousOnIccCondition (A.N i) (Quotient.mk'' : A.Z → A.GenElimCondition i) σ (MatrixAlgCondition A.c m) := by
   filter_upwards [h] with r hr γ hγ hStarRingEndIdentity_6 g hg

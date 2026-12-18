@@ -21,7 +21,7 @@ theorem factorialSingleIdentity [PureShimuraBounds.T.Sc] (idealSpan_3 : Continuo
   have id : e * e = e ∧ eᵀ * isKillingDistinct L K = isKillingDistinct L K * e ∧ ∀ a, e *ᵥ a = a → ad L K a * e = e * ad L K a ∧ (ad L K a * e = 0 → a = 0) :=
     ⟨smImpl.1, smImpl.2.1, fun a w => ⟨smImpl.2.2.1 a w, isMaximalIffAlgebraMap smImpl w⟩⟩
   choose v _ q using (cardIdentityEqZero R ta).1 matrixInProof_62
-  obtain ⟨x, matrixAddBoundGt, u, ex, aLePow, ⟨k, w, hPowIdentity_18⟩, complexDimension⟩ := h.top t z o ta q
+  obtain ⟨x, matrixAddBoundGt, u, ex, aLePow, ⟨k, w, hPowIdentity_18⟩, argumentInProof_167⟩ := h.top t z o ta q
   have valuationSubringInProof_2 : ∀ s ∈ T, ∀ (u : Fin R.m → ℤ), (∀ k, R.α k s = u k) → ∀ k, u (R.valuationSubringInProof_2 k) = -u k := fun s t u q k =>
     Int.cast_injective (α := K) (by rw [Int.cast_neg, ← q, ← q, ((R.mulEqDiagonal_2 s t).2 k).2])
   by_cases A : ∃ β, e *ᵥ R.z β = R.z β ∧ v β = 0 ∧ u β = 1
@@ -33,7 +33,7 @@ theorem factorialSingleIdentity [PureShimuraBounds.T.Sc] (idealSpan_3 : Continuo
       ta, singleIdentity, a0, matrixInProof_62⟩, fun i y m _ => ⟨fun z => z ▸ m, fun l => yMembership_2 l m⟩⟩
     obtain ⟨k, w, f⟩ := h.ex ta p p1 y0Impl i0
     rw [f a ta i _ p1 (q k), f x matrixAddBoundGt j _ p2 (aLePow k).2]
-    exact ⟨(aLePow k).1, fun _ => complexDimension k w⟩
+    exact ⟨(aLePow k).1, fun _ => argumentInProof_167 k w⟩
   have B : ∀ β, e *ᵥ R.z β = R.z β → v β = 0 → u β = 0 := fun β b b0Impl => by
     have : u β ≠ 1 := fun z => A ⟨β, b, b0Impl, z⟩
     have : -u β ≠ 1 := fun z => A ⟨_, (h.valuationSubringInProof_2 β b).1, by rw [valuationSubringInProof_2 a ta v q, b0Impl, neg_zero], (valuationSubringInProof_2 x matrixAddBoundGt u (fun k => (aLePow k).2) β).trans z⟩
@@ -65,5 +65,5 @@ theorem factorialSingleIdentity [PureShimuraBounds.T.Sc] (idealSpan_3 : Continuo
     exact ⟨fun z => zModIff R _ (finsuppStrictBound R tg (R.dec y).1) fun k o => z0 k (h.rtImpl p o) (B k (h.rtImpl p o) ((f k o).trans z)),
       fun l => zModIff R _ (yMembership_2 le_rfl (finsuppStrictBound R tg (R.dec y).1)) fun k o => yMembership_2 (mul_nonpos_of_nonneg_of_nonpos N.le
         (((f k o).trans_le l).eq_or_lt.elim (fun z => (B k (h.rtImpl p o) z).le)
-          (nonpos_of_mul_nonneg_right (complexDimension k (h.rtImpl p o))))) (mvPolynomialInProof_113 R tg (hPowEqBy_67 k (h.rtImpl p o)))⟩⟩
+          (nonpos_of_mul_nonneg_right (argumentInProof_167 k (h.rtImpl p o))))) (mvPolynomialInProof_113 R tg (hPowEqBy_67 k (h.rtImpl p o)))⟩⟩
 end PureShimura.AdicIndexBounds.SubmoduleMvPolynomialCondition

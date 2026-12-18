@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.LabelSpaceGeometry.FlatAndLiouvilleCertificate
-public import P.Framework.TensorValuations.LabelSpaceGeometry.EvalLePow
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapIdentity31
 public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationSpec
 public import P.Framework.TensorValuations.LabelledTensors.MulLeAdd
 import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsBetweenMulPos
@@ -84,12 +84,12 @@ theorem compactSpaceFlat : CompactSpace Flat := by
 
 instance : CompactSpace Flat := compactSpaceFlat
 
-theorem existsFlatComapSubmodule (f : EuclideanPlane → EuclideanPlane) {c : ℝ} (hc : 0 < c)
+theorem existsFlatComap (f : EuclideanPlane → EuclideanPlane) {c : ℝ} (hc : 0 < c)
     (hf : ∀ p q, dist (f p) (f q) = c * dist p q) :
-    ∃ G : Flat, (∀ x : LabelledTensor EuclideanPlane, c * G.val x = (F.comapSubmodule f).val x) ∧ ∀ O, F.distLeAdd O → G.distLeAdd O := by
-  refine ⟨⟨(F.comapSubmodule f).evalIff c⁻¹ (inv_nonneg.2 hc.le), fun p q => ?_⟩, fun x => ?_,
-    fun O h => TensorValuation.distLeAdd.evalIff (h.comapSubmodule f) c⁻¹ (inv_nonneg.2 hc.le)⟩
-  · rw [TensorValuation.evalIffEqMul, TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist, hf, inv_mul_cancel_left₀ hc.ne']
+    ∃ G : Flat, (∀ x : LabelledTensor EuclideanPlane, c * G.val x = (F.comap f).val x) ∧ ∀ O, F.distLeAdd O → G.distLeAdd O := by
+  refine ⟨⟨(F.comap f).evalIff c⁻¹ (inv_nonneg.2 hc.le), fun p q => ?_⟩, fun x => ?_,
+    fun O h => TensorValuation.distLeAdd.evalIff (h.comap f) c⁻¹ (inv_nonneg.2 hc.le)⟩
+  · rw [TensorValuation.evalIffEqMul, TensorValuation.comapIdentity_4, F.d_eq_dist, hf, inv_mul_cancel_left₀ hc.ne']
   · exact mul_inv_cancel_left₀ hc.ne' _
 
 theorem idealIdentity_6 : ∃ G : Flat, G.IsPositivelyHomogeneous ∧ G.PointwiseLE F.toTensorValuation ∧ ∀ O, F.distLeAdd O → G.distLeAdd O := by

@@ -9,7 +9,7 @@ public import P.ResidueConePoints.ProfileLinks.SpanRangeIdentity
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -33,4 +33,4 @@ theorem PairMemDomUpperData.indicatorIdentityLeSqrt (w : PairMemDomUpperData L) 
     radius (w.derivationInProof.indicatorIdentity P γ e) ≤ Real.sqrt (Real.log P) :=
   ZeroFreeHalfPlane.PairMemDomUpperData.indicatorIdentityLeSqrt w.derivationInProof P measurableInProof_42 hγ he
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -7,10 +7,10 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 
 def LogPrimesLogCondition : Prop :=
   ∀ (A : SubmoduleMaskElimMaskData) (y z : A.M.F) (R : ℕ), 1 ≤ R → A.RangeStepCondition y → A.RangeStepCondition z → BinaryForms.IsIntegerStepWithin y R → BinaryForms.IsIntegerStepWithin z R →
-    PrimePadicValNatCondition (fun ℓ => A.B.scalarColumnImage ℓ y z) (A.D y + A.D z - A.D (y ⊞₂ z) + 2000 * R * Real.log (2 * R)) ∧
+    PrimePadicValNatCondition (fun ℓ => A.B.localBoxSumDefect ℓ y z) (A.D y + A.D z - A.D (y ⊞₂ z) + 2000 * R * Real.log (2 * R)) ∧
     A.BelowInProof (fun P => dist (A.resInProof P (y ⊞₂ z)) (A.resInProof P y ⊞₂ A.resInProof P z) ^ 2)
-        (fun ℓ => 8 * R * A.B.scalarColumnImage ℓ y z) ∧
-    A.BelowInProof (fun P => conePairing (A.resInProof P y) (A.resInProof P z) - conePairing y z) (fun ℓ => 4 * R * A.B.scalarColumnImage ℓ y z)
+        (fun ℓ => 8 * R * A.B.localBoxSumDefect ℓ y z) ∧
+    A.BelowInProof (fun P => conePairing (A.resInProof P y) (A.resInProof P z) - conePairing y z) (fun ℓ => 4 * R * A.B.localBoxSumDefect ℓ y z)
 
 def SubBelowCondition : Prop :=
   ∀ (A : SubmoduleMaskElimMaskData) (U U' : A.M.Sub Unit), A.SubGenBotBotMemCases U → A.SubGenBotBotMemCases U' →

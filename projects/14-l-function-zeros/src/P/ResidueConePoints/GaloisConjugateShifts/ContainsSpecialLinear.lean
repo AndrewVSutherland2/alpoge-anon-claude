@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ArtinLSeries
+public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ShiftedStepProfile
 public import P.WittLinearExtension.TeichmullerWords.EvalEqZero
 public import P.ResidueBoxFamilies.GaloisShiftParameters.QuantitativeLogCondition
 
@@ -13,7 +13,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -34,7 +34,7 @@ def CondSuccCondition (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
         (∀ P ∈ ω.S, w.ScCondition P n (rankLeMinpoly S) (E P) fun ν => w.submoduleInProof_5 1 (Z ν)) →
           PrimeAlgebraicNumbersPadicAlgClMul w ω y (fun P => resInProof_7 w P n A (s P) (E P)) e δ
 
-def ContainsSpecialLinearImpl (ω : TotalDegreeRegularCondition) (S : ℝ) (n q : ℕ) : Prop := ∀ P ∈ ω.S, ((P : ℕ) : ℝ) ^ n * S ^ 80 ≤ q
+def PrimePowersLe (ω : TotalDegreeRegularCondition) (S : ℝ) (n q : ℕ) : Prop := ∀ P ∈ ω.S, ((P : ℕ) : ℝ) ^ n * S ^ 80 ≤ q
 
 def AddMonoidAlgebraCondition (ω : TotalDegreeRegularCondition) (n k : ℕ) {N : ℕ} (f : Fin N → ℤ → ℕ) (β₀ h η : ℝ) : Prop :=
   0 < h ∧ 0 < η ∧ 1 ≤ n ∧ k ≤ n ∧ (∀ t, ArtinLSeriesCondition_3 β₀ η k (f t)) ∧ β₀ ≤ 1 / 100 ∧ 1 ≤ h ∧

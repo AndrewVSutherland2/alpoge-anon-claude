@@ -1,7 +1,7 @@
 module
 
 public import P.GaussianGeometryMethod.UltralimitSequences.DistLePow
-public import P.GaussianGeometryMethod.UltralimitSequences.TowerConstants
+public import P.GaussianGeometryMethod.UltralimitSequences.StepShiftsMem
 import P.GaussianGeometryMethod.UltralimitSequences.IndepFun
 import P.GaussianGeometryMethod.UltralimitSequences.PowBound
 
@@ -33,7 +33,7 @@ theorem realZMODConditionLeMul {σ : Type} [Fintype σ] (T : ℝ) {ε : ℝ} (h�
     ∀ᶠ r : ℕ in atTop,
     ∀ (o : σ → Fin R.n) (k : σ → ℕ) {𝔖} {P : ℕ → ℕ} {z : σ → ℕ → ℝ} {Z Z₂ : σ → submoduleProjectiveVarieties},
       (∀ α, (k α : ℝ) ≤ r * T) →
-      (∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) → W.ValuationCondition 𝔖 P → (∀ α, TowerConstantsImpl R 𝔖 (z α)) →
+      (∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) → W.ValuationCondition 𝔖 P → (∀ α, StepShiftsMem R 𝔖 (z α)) →
       R.LocMeasureCondition_2 Z z → R.LocMeasureCondition_2 Z₂ z → (∀ α, R.RealZMODCondition (fun i => P i ^ k α) (Z α) (Z₂ α)) →
       dist (W.ν (.fin P) (W.K Z (elimInProof_19 o fun α => k α)))
         (W.ν (.fin P) (W.K Z₂ (elimInProof_19 o fun α => k α))) ≤ ε * r := by

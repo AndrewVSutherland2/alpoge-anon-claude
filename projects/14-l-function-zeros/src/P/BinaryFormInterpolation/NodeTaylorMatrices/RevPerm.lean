@@ -83,7 +83,7 @@ theorem revPermEqMatrix {A : ArithmeticGaussianGeometry} (E : SupportMonomialDat
   obtain ⟨d, hd⟩ : ∃ d, 2 * R * k - 1 - n = d := ⟨_, rfl⟩
   rw [hd]
   have hDLeN : d < 2 * R * k := by omega
-  have hP := pullEqComapSubmodule E node hg hR
+  have hP := pullEqComap E node hg hR
   have hsymm : (revPermInProof R).symm ⟨n, hn⟩ = (finProdFinEquivInProof_5 R).symm ⟨d, hDLeN⟩ := by
     rw [Equiv.symm_apply_eq]
     ext
@@ -133,7 +133,7 @@ theorem oneLeDeg : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arakel
     calc 2 = 2 * 1 * 1 := rfl
       _ ≤ 2 * R * k := by gcongr
   have hMvPolynomialEqZero_2 : A.IsStepGenerated (pull node R (subInProof_64 E.z R)) :=
-    ArithmeticGaussianGeometry.comapSubmoduleSub _ (ArithmeticGaussianGeometry.submoduleSystemSub_3 fun v => ArithmeticGaussianGeometry.submoduleSystem fun m => (E.fin v).2 _)
+    ArithmeticGaussianGeometry.comapSub _ (ArithmeticGaussianGeometry.submoduleSystemSub_3 fun v => ArithmeticGaussianGeometry.submoduleSystem fun m => (E.fin v).2 _)
   have submoduleInProof_679 : A.IsStepGenerated (ArithmeticGaussianGeometry.reindexSubspace (revPermInProof R) (pull node R (subInProof_64 E.z R))) := ArithmeticGaussianGeometry.subInProof_16 _ hMvPolynomialEqZero_2
   have hToBlocksEqSym := ZeroFreeHalfPlane.degLeRange_3 d submoduleInProof_679
   rw [d.reindex _ _ hMvPolynomialEqZero_2] at hToBlocksEqSym

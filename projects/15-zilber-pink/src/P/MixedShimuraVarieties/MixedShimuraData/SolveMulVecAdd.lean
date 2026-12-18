@@ -8,14 +8,14 @@ set_option linter.all false
 noncomputable section
 namespace MixedShimura.ComapIdentityIsGaloisCondition
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S MixedShimura.ModelSequenceOfBlowupsCondition
-open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup Pt SubringIsHomogeneousOneData pNeEval ofRealIdentity coefficientNormImpl matrixInProof_36 matrixInProof_37)
+open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup Pt SubringIsHomogeneousOneData pNeEval ofRealIdentity ComplexStructureFacts matrixInProof_36 matrixInProof_37)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (isTranscendenceBasisEqTrdeg sym)
 open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl detEqUniv subringInProof_9 subalgebraInProof_3 e3Impl)
 section
 variable {ι a b : Type} {R : Subalgebra ℂ (ι → ℂ)} {F : ι → Matrix a b ℂ}
 theorem valuationBound (h : ConstAlgebraMapMemCondition R F) : PrimrecConstCondition R F := fun i j => h (entryLinearMap ℂ ℂ i j)
 theorem PrimrecConstCondition.zMod_7 [Fintype a] [Fintype b] [DecidableEq a] [DecidableEq b] (h : PrimrecConstCondition R F) : ConstAlgebraMapMemCondition R F :=
-  ConstAlgebraMapMemCondition.productSubmodules (E := b → ℂ) fun i => .productSubmodules fun j => .subringLinearMap (h i j)
+  ConstAlgebraMapMemCondition.pi (E := b → ℂ) fun i => .pi fun j => .subringLinearMap (h i j)
 end
 variable {n g r : ℕ} {D : Datum n} {μ₀ μ s ξ : MatrixMvPolynomialCondition n ℂ} {B : SubmoduleFinAttributeCandData g} {𝔲 : OptimalSubvarieties.Sub r} (e : RankMatrixCondition D μ₀ r B 𝔲) {F : FrameMatrix D μ₀}
 section
@@ -63,7 +63,7 @@ theorem finrankIdentity {a a' : FlipCondition n ℂ} (h : MvPolynomialIsHomogene
   rw [← Matrix.mul_assoc, ← transpose_mul, h.1, mulVec_mulVec, h.2, one_mulVec, transpose_mul, Matrix.mul_assoc, f.2.1, Matrix.mul_neg]
 theorem mvPolynomialEqAeval (m : μ ∈ hermitianDomain D μ₀) : (e.σ μ).1 ∈ detEqUniv g r ∧ (e.σ μ).2 ∈ B.D.X ∧ comapIdentity (e.σ μ).2 = I • mvPolynomialInProof_5 ℂ e.α *ᵥ μ ∧
     OptimalSubvarieties.grImpl (e.σ μ).1 = (2 * I) • toPArithmeticAction e ℂ μ := have := (e.pt μ _).1 ⟨m, rfl⟩; ⟨this.1.1, this.1.2, this.2⟩
-variable (l : coefficientNormImpl) (M : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ pts D)
+variable (l : ComplexStructureFacts) (M : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) (auImpl : SubfieldCountableCondition) (h₀ : μ₀ ∈ pts D)
 include auImpl h₀ in
 theorem cardEqLinearMap (f : IsFrame D μ₀ μ F) {x} (h : (of F)ᵀ *ᵥ x = 0) : ∃ z, x = ad D.L ℂ μ *ᵥ z + z := by
   obtain ⟨a, s, ha, hs, q⟩ := ((auImpl n D μ₀ h₀).2.1 μ f.1).2.1
@@ -179,7 +179,7 @@ theorem evalIdentity_58 (ch : N.EqvSymCondition) (polynomialInProof : N.Subfield
   let V := fun z => (OptimalSubvarieties.grImpl (e.σ μ₀).1 + I • 1 + (2 * I) • toPArithmeticAction e ℂ (A *ᵥ η z)) * matrixInProof_37 (e.σ μ₀).1
   have hValuationBoundIdentity : PrimrecConstCondition R V := (valuationBound ((ConstAlgebraMapMemCondition.const _).add (mulIdentity_772.natDegreeNeEval ((2 * I) • toPArithmeticAction e ℂ ∘ₗ A.mulVecLin)))).mul (valuationBound (.const _))
   refine ⟨fun i j => ConstAlgebraMapMemCondition.solve (M := fun z => (V z).toRows₂ᵀ) (b := fun z => (V z).toRows₁ i) (η := fun z => (e.σ z.1).1 i)
-    (PrimrecConstCondition.zMod_7 fun p q => hValuationBoundIdentity (.inr q) p) (.productSubmodules fun p => .subringLinearMap (hValuationBoundIdentity (.inl i) p)) (fun z f => ?_) (LinearMap.proj j),
+    (PrimrecConstCondition.zMod_7 fun p q => hValuationBoundIdentity (.inr q) p) (.pi fun p => .subringLinearMap (hValuationBoundIdentity (.inl i) p)) (fun z f => ?_) (LinearMap.proj j),
     matrixLinearMapGt ch polynomialInProof b2Impl (mem_connectedComponentIn B.D.mem) (fun z f => (mvPolynomialEqAeval e f.1).2.1)
       (.solve (.const 1) (mulIdentity_772.natDegreeNeEval ((mvPolynomialInProof_5 ℂ e.α).mulVecLin ∘ₗ A.mulVecLin)) fun z f => ⟨by simp, ?_⟩)⟩
   · exact row NumberFieldValuationCondition (mvPolynomialEqAeval e f.1).1 b1Impl (k z f).1 (by simpa only [one_smul] using (k z f).2.1) i

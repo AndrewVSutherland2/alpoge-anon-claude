@@ -5,8 +5,8 @@ noncomputable section
 open scoped LaurentSeries
 open Classical Polynomial
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.SubalgebraOrderCondition.OrderMulOrderLeOfCoeffNeZeroTheory
-open Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.SubalgebraOrderCondition.OrderMulOrderLeOfCoeffNeZeroTheory
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 
 variable {K : Type} [Field K]
 
@@ -266,4 +266,4 @@ theorem isAdmissibleEqRange {A : Subalgebra K K⸨X⸩} {g : ℕ} (hA : ∀ f �
     · exact (hE j h).2.1 _ (by omega)
     · simp
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.SubalgebraOrderCondition.OrderMulOrderLeOfCoeffNeZeroTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.SubalgebraOrderCondition.OrderMulOrderLeOfCoeffNeZeroTheory

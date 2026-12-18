@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ArtinReciprocity.QuotientCarrierDistinct
 import P.ClassFieldTheory.ArtinReciprocity.SumEqCard
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -76,4 +76,4 @@ end AlgebraMapCondition_5
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

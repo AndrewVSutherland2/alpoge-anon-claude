@@ -8,8 +8,8 @@ noncomputable section
 open MvPolynomial
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.CoprimeMulRightAddRightCoprimeOneTheory
-open Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.CoprimeMulRightAddRightCoprimeOneTheory
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 
 variable {R : Type} [CommRing R] {g : ℕ}
 
@@ -173,4 +173,4 @@ theorem coeffConditionLeRfl (atTopInProof_3 : ArithmeticFixedDegreeCarrier_3) {C
   · rw [hweqImpl, hyeq]
     exact (hAtTopPowPos_2 F₃ h₃).1 R' ρ _ _ (coeffCondition_21 ρ hy) (coeffCondition_21 ρ hw) fun _ _ => ⟨rfl, rfl⟩
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.CoprimeMulRightAddRightCoprimeOneTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.CoprimeMulRightAddRightCoprimeOneTheory

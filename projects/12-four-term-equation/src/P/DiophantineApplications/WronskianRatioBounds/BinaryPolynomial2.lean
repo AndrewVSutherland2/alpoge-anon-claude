@@ -2,7 +2,7 @@ import P.DiophantineApplications.WronskianRatioBounds.SubStrictBound
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 section
 variable {K F : Type} [Field K] [Field F] [Algebra K F]
@@ -23,7 +23,7 @@ def binaryPolynomialBinaryPolynomial_4.colIdentityMemValuationSubring : Prop := 
   (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F) (X : Γ), w 2 < 1 → ζ ^ 8 = -1 → FourTermEighthPowers.SubMatrixRelEqCases D a →
   FourTermEighthPowers.PostCarrier D w δ a ζ X → (∀ q, ¬ FourTermEighthPowers.firstPairValuationRatio w (FourTermEighthPowers.subMemSubmodule a ζ q) < 1) ∧ maxWronskianRatio D w a ^ 2 ≤ X
 
-def binaryPolynomialBinaryPolynomial_4.BinaryPolynomialImpl : Prop := ∀ (K F : Type) [Field K] [Field F] [CharZero F] [Algebra K F] (D : Derivation K F F)
+def binaryPolynomialBinaryPolynomial_4.EqualValuationWronskianBound : Prop := ∀ (K F : Type) [Field K] [Field F] [CharZero F] [Algebra K F] (D : Derivation K F F)
   (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (ζ : F) (X : Γ), w 2 < 1 → ζ ^ 8 = -1 → FourTermEighthPowers.SubMatrixRelEqCases D a →
   FourTermEighthPowers.PostCarrier D w δ a ζ X → (∀ i, w (a i) = maxCoordinateValuation w a) →
   FourTermEighthPowers.maxScaledMinorRatio D w δ a ≤ maxWronskianRatio D w a ∧ maxWronskianRatio D w a ^ 2 = X ∧ w ((la D a 0 1 + la D a 2 3) ^ 2) ≤ w 2 * X

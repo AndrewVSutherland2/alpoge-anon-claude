@@ -52,7 +52,7 @@ private theorem prodIdentityEqAdd : ∀ q, (prodIdentity_108 d q).up = ζ E (inr
   | (β, true) => isHomogeneousEqAdd_4 d β le_rfl
 
 private def subInProof_185 : MeasurableSpaceMeasureFinCellData (σ × Bool → ℝ) (W.M.Sub Unit) :=
-  d.C.comapSubmodule (flat σ) (flat σ).measurable
+  d.C.map (flat σ) (flat σ).measurable
 
 private theorem subMembershipEqAdd_5 : ∃ f : σ × Bool → Lp ℝ 2 (subInProof_185 d).ν,
     (∀ q, f q =ᵐ[(subInProof_185 d).ν] fun x => x q) ∧

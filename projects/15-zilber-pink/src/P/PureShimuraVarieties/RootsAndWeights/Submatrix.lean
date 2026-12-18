@@ -10,7 +10,7 @@ noncomputable section
 namespace PureShimura.MinusculeWeights
 open Matrix Complex Finset Lie
 open W (aevalIff_2 matrixInProof_6 IsStarProjectionCondition)
-open InvariantKernel (matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition MatrixRankEvalDistinctSpanData ContainsSpecialLinearImpl MatrixLieCondition_3)
+open InvariantKernel (matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition MatrixRankEvalDistinctSpanData HasNonscalarCommutant MatrixLieCondition_3)
 open LT.A (valuationSubringArithmeticAction finsuppIdentity_13 endIdentityTorsionPointsEq)
 variable {n r : ℕ} {L : LieLattice n} {J : MatrixMvPolynomialCondition n ℝ} {E : dualNumber} {A : Matrix (Fin r) (Fin r) ℤ}
 
@@ -54,7 +54,7 @@ def submatrixInProof (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (e :
     fun σ i j => P.tor σ _ _, ⟨⟨P.gen.1.1, fun σ i => P.gen.1.2 σ _⟩, fun _ h => P.gen.2 ⟨h.1, fun σ =>
       e.surjective.forall.2 (h.2 σ)⟩⟩, fun W a b σ i j => P.colLeSpan W a (e.surjective.forall.2 b) σ _ _⟩
 theorem existsMatrixFull (mv : IsAlgClosedCharZeroCondition_3) (tb : MatrixSubmoduleZModCondition) {D : Dt} (a : IsStarProjectionCondition D) (b : MatrixLieCondition_3 D) : ∃ J ∈ D.X, ∃ (E : dualNumber) (r : ℕ)
-    (A : Matrix (Fin r) (Fin r) ℤ) (P : IntermediateFieldMatrixSubmoduleData D.L J E A ⊤), FiniteDimensionalStarCondition E ∧ P.FullImpl ∧ MatrixInProof A (Set.range P.μ) := by
+    (A : Matrix (Fin r) (Fin r) ℤ) (P : IntermediateFieldMatrixSubmoduleData D.L J E A ⊤), FiniteDimensionalStarCondition E ∧ P.ConjugatesCommute ∧ MatrixInProof A (Set.range P.μ) := by
   classical
   obtain ⟨J, x, E, r, A, P, cm, F, subIsSymm, r2⟩ := b
   have x' := connectedComponentIn_subset _ _ x

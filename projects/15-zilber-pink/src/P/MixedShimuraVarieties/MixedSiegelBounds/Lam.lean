@@ -3,7 +3,7 @@ import P.MixedShimuraVarieties.MixedSiegelBounds.WithReducibleBack
 
 set_option autoImplicit false
 noncomputable section
-namespace MixedSiegelBounds.ProjectiveVarietiesImpl
+namespace MixedSiegelBounds.PresentationBounds
 open Matrix Complex MvPolynomial Filter Topology
 open SiegelModularVarieties OptimalSubvarieties SiegelModularVarieties.MumfordTateBounds.T
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -54,7 +54,7 @@ theorem lamInProof_73 {N q : ℕ} (y1Impl : MatrixCastCondition ((q : ℝ) • y
     push_cast
     module
 
-theorem subIffLeY (h1 : coefficientNormImpl) {N Y : ℕ} {X : ℝ} (inlInr_2 : (N : ℝ) ≠ 0) {u : matrixSymplecticGroup g ℝ} (z : MatrixCastCondition ((N : ℝ) • u)) (x1 : addSubgroupLam 1 u)
+theorem subIffLeY (h1 : ComplexStructureFacts) {N Y : ℕ} {X : ℝ} (inlInr_2 : (N : ℝ) ≠ 0) {u : matrixSymplecticGroup g ℝ} (z : MatrixCastCondition ((N : ℝ) • u)) (x1 : addSubgroupLam 1 u)
     (x2Impl : ∀ i j, |u i j| ≤ X) (s3Impl : (Fintype.card (idealMvPowerSeries_2 g) * (Fintype.card (idealMvPowerSeries_2 g) * (N * X * (N * X))) : ℝ) ≤ Y) {τ : Pt g}
     (h : SubIffCondition_2 u τ) : ∃ t : matrixSymplecticGroup g ℤ, SubringIsHomogeneousOneData t ∧ MumfordTateBounds.IntermediateFieldMatrixSubmoduleData ⊤ t τ ∧ |(t * t).trace| ≤ Y := by
   obtain ⟨t, ht⟩ := z
@@ -300,4 +300,4 @@ theorem normLePow {R : ℕ} (lv : subringInProof 6 g M) (finiteTypeEqSpec : repE
   exact ⟨_, _, s1, Nat.mul_pos (Nat.mul_pos two_pos LatticeSubmoduleCondition) q0, s2, evalEqZero_196 f b1Impl expLeNorm (Nat.cast_ne_zero.2 LatticeSubmoduleCondition.ne') y1Impl c1 d1 d2 a2 (e2 ℝ)
     (prodEqMul ℂ) submoduleInProof_2 isSymmInProof_35 rel t1 hw box elimInProof_5 s3Impl⟩
 
-end MixedSiegelBounds.ProjectiveVarietiesImpl
+end MixedSiegelBounds.PresentationBounds

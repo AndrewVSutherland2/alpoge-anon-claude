@@ -32,22 +32,22 @@ theorem stepIffWIdentityLe (k : ℕ) {R R' : ℕ} (h : R ≤ R') : E k R ≤ E k
   induction k with
   | zero => exact h
   | succ k ih => exact (monotoneNatOfLeSuccAddBoundLe ih _).trans (succPowLePowRightLe _ ih)
-theorem ContainsSpecialLinearImpl.mono {R R' : ℕ} (h : ContainsSpecialLinearImpl R) (h' : R ≤ R') : ContainsSpecialLinearImpl R' := le_trans h h'
-theorem ContainsSpecialLinearImpl.E {R : ℕ} (h : ContainsSpecialLinearImpl R) (k : ℕ) : ContainsSpecialLinearImpl (E k R) := h.mono (rBound k R)
+theorem IsLarge.mono {R R' : ℕ} (h : IsLarge R) (h' : R ≤ R') : IsLarge R' := le_trans h h'
+theorem IsLarge.E {R : ℕ} (h : IsLarge R) (k : ℕ) : IsLarge (E k R) := h.mono (rBound k R)
 theorem up {a j k R : ℕ} (h : a ≤ E j R) (hjk : j ≤ k := by norm_num) : a ≤ E k R := h.trans (monotoneNatOfLeSuccXBoundLe hjk R)
 theorem cardLeMinpoly {a R : ℕ} (k : ℕ) (h : a ≤ R) : a ≤ E k R := h.trans (rBound k R)
 theorem castLeRBound {x : ℝ} {j k R : ℕ} (h : x ≤ E j R) (hjk : j ≤ k := by norm_num) : x ≤ E k R :=
   h.trans (Nat.cast_le.2 (monotoneNatOfLeSuccXBoundLe hjk R))
 theorem xBound_4 {x : ℝ} {R : ℕ} (k : ℕ) (h : x ≤ R) : x ≤ E k R := h.trans (Nat.cast_le.2 (rBound k R))
 
-def Le (j R a : ℕ) : Prop := ContainsSpecialLinearImpl R → a ≤ iteratedTower j R
-theorem idealLeValuationBound {x : ℕ} (h : ContainsSpecialLinearImpl x) : x * x ≤ 2 ^ x := by
+def Le (j R a : ℕ) : Prop := IsLarge R → a ≤ iteratedTower j R
+theorem idealLeValuationBound {x : ℕ} (h : IsLarge x) : x * x ≤ 2 ^ x := by
   have h4 : 4 ≤ x := le_trans (by norm_num) h
   clear h
   induction x, h4 using Nat.le_induction with
   | base => norm_num
   | succ n hn ih => rw [pow_succ]; nlinarith
-theorem ContainsSpecialLinearImpl.mapDomainEqDegree {R : ℕ} (h : ContainsSpecialLinearImpl R) (j : ℕ) : ContainsSpecialLinearImpl (iteratedTower j R) := h.mono (xBound j R)
+theorem IsLarge.mapDomainEqDegree {R : ℕ} (h : IsLarge R) (j : ℕ) : IsLarge (iteratedTower j R) := h.mono (xBound j R)
 namespace Le
 variable {j R a b : ℕ}
 theorem subInProof_2 (h : a ≤ R) : Le j R a := fun _ => h.trans (xBound j R)
@@ -72,10 +72,10 @@ theorem mprInProof {ι : Type} {s : Finset ι} {f : ι → ℕ} (hs : Le j R s.c
   (Finset.sum_le_card_nsmul s f _ fun i hi => hf i hi hR).trans
     ((Nat.mul_le_mul_right _ (hs hR)).trans (idealLeValuationBound (hR.mapDomainEqDegree j)))
 end Le
-theorem polynomialIdentity_2 {k R a : ℕ} (hR : ContainsSpecialLinearImpl R) (h : Le 99 (E k R) a) : a ≤ E (k + 1) R :=
+theorem polynomialIdentity_2 {k R a : ℕ} (hR : IsLarge R) (h : Le 99 (E k R) a) : a ≤ E (k + 1) R :=
   (h (hR.E k)).trans (monotoneNatOfLeSuccAddBoundLe (le_trans (by norm_num) (hR.E k)) _)
-theorem integralBoundEqMin {R a : ℕ} (hR : ContainsSpecialLinearImpl R) (h : Le 99 R a) : a ≤ E 1 R := polynomialIdentity_2 (k := 0) hR h
-theorem isHomogeneousEqMatrix {R n : ℕ} (hR : ContainsSpecialLinearImpl R) (hn : n ≤ R) : iteratedTower (99 * n) R ≤ E 2 R :=
+theorem integralBoundEqMin {R a : ℕ} (hR : IsLarge R) (h : Le 99 R a) : a ≤ E 1 R := polynomialIdentity_2 (k := 0) hR h
+theorem isHomogeneousEqMatrix {R n : ℕ} (hR : IsLarge R) (hn : n ≤ R) : iteratedTower (99 * n) R ≤ E 2 R :=
   (monotoneNatOfLeSuccAddBoundLe (integralBoundEqMin hR ((Le.mul Le.ackBound (Le.subInProof_2 hn) : Le 1 R _).mono)) R).trans (succPowLePowRightLe _ (rBound 1 R))
 
 def AbsOfNonnegLeRflCondition (j R : ℕ) (x : ℝ) : Prop := ∃ a : ℕ, |x| ≤ a ∧ Le j R a
@@ -109,16 +109,16 @@ theorem exp (hx : AbsOfNonnegLeRflCondition j R x) : AbsOfNonnegLeRflCondition (
 theorem primeLogbPrime (hx : AbsOfNonnegLeRflCondition j R x) : Le j R ⌈x⌉₊ :=
   let ⟨_, h1, h2⟩ := hx; h2.lamInProof_2 (Nat.ceil_le.2 ((le_abs_self x).trans h1))
 end AbsOfNonnegLeRflCondition
-theorem xLeAdd {k R : ℕ} {x : ℝ} (hR : ContainsSpecialLinearImpl R) (h : AbsOfNonnegLeRflCondition 99 (E k R) x) : x ≤ E (k + 1) R :=
+theorem xLeAdd {k R : ℕ} {x : ℝ} (hR : IsLarge R) (h : AbsOfNonnegLeRflCondition 99 (E k R) x) : x ≤ E (k + 1) R :=
   let ⟨_, h1, h2⟩ := h; ((le_abs_self x).trans h1).trans (Nat.cast_le.2 (polynomialIdentity_2 hR h2))
 
-example {R a b : ℕ} (hR : ContainsSpecialLinearImpl R) (ha : a ≤ R) (hb : b ≤ E 3 R) : (a + 2) ^ b * b.factorial + 7 ≤ E 5 R := by
+example {R a b : ℕ} (hR : IsLarge R) (ha : a ≤ R) (hb : b ≤ E 3 R) : (a + 2) ^ b * b.factorial + 7 ≤ E 5 R := by
   have ha := cardLeMinpoly 4 ha
   have hb : b ≤ E 4 R := up hb
   refine polynomialIdentity_2 hR ?_
   repeat' first | exact Le.subInProof_2 ha | exact Le.subInProof_2 hb | (apply Le.mvPolynomialOfNat; decide) | apply Le.add | apply Le.mul | apply Le.pow | apply Le.primrecGtFactorial
 
-theorem ValuationCondition.factorialBound {g M b : ℕ} (h : ValuationCondition g M b) : ContainsSpecialLinearImpl b :=
+theorem ValuationCondition.factorialBound {g M b : ℕ} (h : ValuationCondition g M b) : IsLarge b :=
   le_trans (le_trans (show 65536 ≤ iteratedTower 2 4 from le_rfl) ((succPowLePowRightLe 2 (by omega)).trans (monotoneNatOfLeSuccAddBoundLe (by norm_num) _)))
     (h.low.trans h.le.1)
 theorem ValuationCondition.subalgebraBound_2 {g M b : ℕ} (h : ValuationCondition g M b) : g ≤ b :=

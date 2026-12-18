@@ -1,9 +1,9 @@
-import P.DiophantineApplications.TwoAdicResidueFields.MaxWronskianRatio
+import P.DiophantineApplications.TwoAdicResidueFields.DeltaLogDeriv
 import P.DiophantineApplications.TwoAdicResidueFields.TacticOfNat
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers.LastcLtIffLtOfLeIffLeTheory
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 
 variable {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F)
 
@@ -209,7 +209,7 @@ theorem powBoundInProof_1835 (ap : IsHomogeneousSubalgebraCondition 2 w δ) (mem
   have core := derivationSubmoduleLePow hε hμ ap memComplSingletonIff (le 1) matrixInProof_86 hPowBound_133 derivationSubmodule derivationSubmodule_6 (by linear_combination e8)
   have hh' : prodMemF δ a = 4 * (a 0 ^ 7 * δ (a 0) + 1 ^ 7 * δ 1 - a 1 ^ 7 * δ (a 1) - a 2 ^ 7 * δ (a 2)) := by
     have n0 := ne 0; have n1 := ne 1; have n2Impl := ne 2
-    simp only [SubgroupMemPtsMulActionEquivMapOf.prodMemF, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, one]
+    simp only [SubgroupMemPtsMulActionEquivMapOf.prodMemF, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, one]
     field_simp
   have hMulEqMulInvCancel_3 : (2 : F) * 2⁻¹ = 1 := mul_inv_cancel₀ memComplSingletonIff
   set P := a 0 ^ 4 - a 1 ^ 4
@@ -287,7 +287,7 @@ theorem addIdentity_1073 (D : Derivation K F F) (δ : F → F) {a : Fin 4 → F}
       D (a 1) * δ (a 2) * a 0 - D (a 2) * δ (a 0) * a 1 + D (a 2) * δ (a 1) * a 0) := by
   have h0 := n 0; have h1 := n 1; have h2 := n 2
   show a 0 * a 1 * a 2 * a 3 * (4 * SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a 0 2 1 2) = _
-  simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10]
+  simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10]
   field_simp
   ring
 
@@ -296,14 +296,14 @@ theorem addIdentity_1221 (D : Derivation K F F) (δ : F → F) {a : Fin 4 → F}
       D (a 2) * δ (a 3) * a 0 - D (a 3) * δ (a 0) * a 2 + D (a 3) * δ (a 2) * a 0) := by
   have h0 := n 0; have h2 := n 2; have h3 := n 3
   show a 0 * a 1 * a 2 * a 3 * (4 * SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a 2 3 0 3) = _
-  simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10]
+  simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10]
   field_simp
   ring
 
 theorem subgroupEquivIdentity_2 (δ : F → F) {a : Fin 4 → F} (n : ∀ i, a i ≠ 0) :
     SubgroupMemPtsMulActionEquivMapOf.prodMemF δ a = 4 * (a 0 ^ 7 * δ (a 0) + a 3 ^ 7 * δ (a 3) - a 1 ^ 7 * δ (a 1) - a 2 ^ 7 * δ (a 2)) := by
   have h0 := n 0; have h1 := n 1; have h2 := n 2; have h3 := n 3
-  simp only [SubgroupMemPtsMulActionEquivMapOf.prodMemF, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio]
+  simp only [SubgroupMemPtsMulActionEquivMapOf.prodMemF, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv]
   field_simp
 
 theorem mulEqPow_77 {D : Derivation K F F} {a : Fin 4 → F} (hs : FourTermEighthPowers.SubMatrixRelEqCases D a) (δ : F → F) :
@@ -339,13 +339,13 @@ theorem addIdentity_1127 (D : Derivation K F F) (δ : F → F) {a : Fin 4 → F}
   have h0 := n 0; have h1 := n 1; have h2 := n 2; have h3 := n 3
   fin_cases i
   · show a 0 * a 1 * a 2 * a 3 * (4 * SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a 2 3 1 3) = _
-    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
+    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
   · show a 0 * a 1 * a 2 * a 3 * (4 * SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a 2 3 0 3) = _
-    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
+    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
   · show a 0 * a 1 * a 2 * a 3 * (4 * SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a 0 1 1 3) = _
-    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
+    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
   · show a 0 * a 1 * a 2 * a 3 * (4 * SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a 0 2 1 2) = _
-    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
+    simp only [SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, coordinateWronskian]; field_simp; simp; ring
 
 theorem addLeMul_20 {x e1 e2 e3Impl p1 p2 p3Impl : F} {r s : Γ} (hx : w x ≤ 1) (h1 : w e1 ≤ r) (h2 : w e2 ≤ r) (h3 : w e3Impl ≤ r)
     (q1Impl : w p1 ≤ s) (q2Impl : w p2 ≤ s) (q3Impl : w p3Impl ≤ s) :
@@ -458,8 +458,8 @@ variable {D : Derivation K F F} {a : Fin 4 → F} {la : K}
 
 theorem divEqMulInvMulMemMem (R : Subalgebra K F) (δ : F → F) (hR : ∀ g ∈ R, D g ∈ R ∧ δ g ∈ R)
     (ha : ∀ i, a i ∈ R ∧ (a i)⁻¹ ∈ R) (i : Fin 4) : SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a i ∈ R ∧ SubgroupMemPtsMulActionEquivMapOf.prodMemF δ a ∈ R := by
-  have hep : ∀ i, SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio δ a i ∈ R := fun i => by
-    rw [SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio, div_eq_mul_inv]; exact R.mul_mem (hR _ (ha i).1).2 (ha i).2
+  have hep : ∀ i, SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv δ a i ∈ R := fun i => by
+    rw [SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv, div_eq_mul_inv]; exact R.mul_mem (hR _ (ha i).1).2 (ha i).2
   have hdl : ∀ i, SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10 D a i ∈ R := fun i => by
     rw [SubgroupMemPtsMulActionEquivMapOf.matrixIdentity_10, div_eq_mul_inv]; exact R.mul_mem (hR _ (ha i).1).1 (ha i).2
   have hb : ∀ i j k l, SubgroupMemPtsMulActionEquivMapOf.singleIdentity_5 D δ a i j k l ∈ R := fun i j k l =>
@@ -474,7 +474,7 @@ theorem divEqMulInvMulMemMem (R : Subalgebra K F) (δ : F → F) (hR : ∀ g ∈
     · exact hb 2 3 0 3
     · exact hb 0 1 1 3
     · exact hb 0 2 1 2
-  · have t : ∀ k, a k ^ 8 * SubgroupMemPtsMulActionEquivMapOf.maxWronskianRatio δ a k ∈ R := fun k => R.mul_mem (R.pow_mem (ha k).1 8) (hep k)
+  · have t : ∀ k, a k ^ 8 * SubgroupMemPtsMulActionEquivMapOf.deltaLogDeriv δ a k ∈ R := fun k => R.mul_mem (R.pow_mem (ha k).1 8) (hep k)
     exact R.mul_mem h4 (R.sub_mem (R.sub_mem (R.add_mem (t 0) (t 3)) (t 1)) (t 2))
 
 theorem placeMaxMembership (h : IndepCondition D a la) (i : Fin 4) : a i ∈ placeMax K (a 1) 1 := fun u hu => by

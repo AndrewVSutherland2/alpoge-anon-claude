@@ -114,7 +114,7 @@ theorem pEqZero_56 [IsEmpty (elimInr dep)] {ω : ι → ℝ} {P : idealMvPowerSe
     linarith
 end submoduleInProof_82
 
-section sums
+section Auxiliary
 
 theorem sumLeRange_5 {d j : ℕ} (hj : j ≤ d) (f : ℕ → ℝ) {x : ℝ} (hx : 0 ≤ x) :
     ∑ i : Fin d, (if (i : ℕ) < j then f i else x) ≤ ∑ i ∈ Finset.range j, f i + d * x := by
@@ -130,7 +130,7 @@ theorem sumLeRange_5 {d j : ℕ} (hj : j ≤ d) (f : ℕ → ℝ) {x : ℝ} (hx 
         rw [h1, Finset.sum_const, nsmul_eq_mul]
         gcongr
         exact_mod_cast (Finset.card_filter_le _ _).trans (Finset.card_range d).le
-end sums
+end Auxiliary
 
 
 section frobenius

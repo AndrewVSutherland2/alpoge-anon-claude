@@ -15,7 +15,7 @@ open Matrix Complex PureShimura PureShimura.L MixedShimura.S MvPolynomial
 open MixedShimura hiding toLexInProof
 open SiegelModularVarieties (Pt toLexInProof idealMvPowerSeries_2 pNeEval spanBound MatrixZModCondition univFilter_2)
 open OptimalSubvarieties (co detEqUniv ssImpl rankLeMinpoly elimAddCases Ox)
-open SiegelOptimalBounds (E Le ContainsSpecialLinearImpl polynomialIdentity_2 integralBoundEqMin cardLeMinpoly)
+open SiegelOptimalBounds (E Le IsLarge polynomialIdentity_2 integralBoundEqMin cardLeMinpoly)
 open PureShimuraBounds.B
 variable {g M R : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))}
 

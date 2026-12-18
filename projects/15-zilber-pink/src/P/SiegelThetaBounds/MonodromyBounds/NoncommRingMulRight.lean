@@ -116,7 +116,7 @@ theorem Bc.ad (st : Stab (Dd y y) Λ) (h : Bc Λ x) : Bc Λ (ad D.L ℝ y *ᵥ x
   linear_combination (norm := noncomm_ring) PureShimura.ad D.L ℝ y * a - a * PureShimura.ad D.L ℝ y - b
 def addSubgroupInProof_2 (𝒯 : Set (Bool → MatrixMvPolynomialCondition D.n ℝ)) (v : FlipCondition D.n ℤ) (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := ∃ V W, D.valuationPrimes V y ∧ V ≠ ⊥ ∧ V ≤ W ∧ submoduleInProof_2 W ⊓ D.pp y ≤ submoduleInProof_2 V ∧
   (∀ t ∈ 𝒯, D.SubSubmoduleCondition W (t false)) ∧ ∀ a ∈ submoduleInProof_2 V, Dd a a (spanInsert v) = 0
-theorem fderivEqZero (lv : F.CanonicalHeightsImpl) (F : FamImpl ρ 𝒯) {s} (hs : s ∈ 𝒯) (i : IsAlgebraicInlIdentityCondition (ρ false) (ρ false) Λ) (st : Stab (Dd (s false) (s false)) Λ)
+theorem fderivEqZero (lv : F.MemCongruenceSubgroupIff) (F : FamImpl ρ 𝒯) {s} (hs : s ∈ 𝒯) (i : IsAlgebraicInlIdentityCondition (ρ false) (ρ false) Λ) (st : Stab (Dd (s false) (s false)) Λ)
     (t : D.valuationPrimes V (s false)) (e : ∀ a ∈ D.pp (s false), a ∈ submoduleInProof_2 V ↔ Bc Λ a) (b : Bc Λ x) (ne : ad D.L ℝ (s false) *ᵥ x ≠ 0)
     (z : ∀ a ∈ submoduleInProof_2 V, Dd a a (spanInsert v) = 0) : addSubgroupInProof_2 𝒯 v (s false) := by
   obtain ⟨W, m⟩ := submoduleIff_78 Λ

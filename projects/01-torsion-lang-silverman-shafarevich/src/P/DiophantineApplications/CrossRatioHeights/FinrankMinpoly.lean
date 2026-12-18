@@ -8,7 +8,7 @@ import P.DiophantineApplications.CrossRatioHeights.AlgebraMapInjective
 import P.DiophantineApplications.CrossRatioHeights.HAMax
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 open NumberField Module Polynomial Height
 open AbcStatement (ht)
 
@@ -84,7 +84,7 @@ theorem finrankMinpoly : NumberFieldFiniteDimensional_3 := by
   have hM : (0 : ℝ) < finrank ℚ M := by exact_mod_cast Module.finrank_pos
   have differentiableOnEqExp : ∀ y : M, logHeight₁ y = finrank ℚ M * ht y := fun y => by
     unfold ht; field_simp
-  have hbound := Arithmetic.SuperellipticCurves.Frame.HyperbolicUniformPointsCondition.coeffHeightImpl M (fun i => e (c i)) k
+  have hbound := Arithmetic.SuperellipticCurves.Frame.HyperbolicUniformPointsCondition.logHeight_coeff_prod_X_sub_C_le M (fun i => e (c i)) k
   rw [← hcM, coeff_map, differentiableOnEqExp, toAlgebraFinrankEq (algebraMap F M)] at hbound
   simp only [differentiableOnEqExp, hej, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at hbound
   have hFinrankIdentity : ht ((LinearMap.charpoly (Algebra.lmul F E x)).coeff k) ≤ d * (ht x + Real.log 2) := by
@@ -98,4 +98,4 @@ theorem finrankMinpoly : NumberFieldFiniteDimensional_3 := by
   calc ht ((LinearMap.charpoly (Algebra.lmul F E x)).coeff k) ≤ d * (ht x + Real.log 2) := hFinrankIdentity
     _ ≤ d * (ht x + 1) := by gcongr
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3

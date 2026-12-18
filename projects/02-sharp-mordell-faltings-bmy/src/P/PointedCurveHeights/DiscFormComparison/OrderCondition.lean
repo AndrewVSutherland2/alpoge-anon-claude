@@ -6,7 +6,7 @@ noncomputable section
 open scoped LaurentSeries TensorProduct
 
 namespace Arithmetic.MilnorWood.DiscFormComparison.LinearIndepOnIffMemSpanImageIffTheory
-open GenusImpl GenusImpl.BaseChange
+open PointedCurveNormalForms PointedCurveNormalForms.BaseChange
 
 variable {F : Type} [Field F]
 

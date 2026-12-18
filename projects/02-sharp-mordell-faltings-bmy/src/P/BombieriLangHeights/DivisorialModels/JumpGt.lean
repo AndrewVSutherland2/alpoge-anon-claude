@@ -69,8 +69,8 @@ theorem denNum {G : ℕ → ℕ} (h₀ : ValuationCondition G) (bGt : ChainLiftV
       ((bGt.next h₀).at h₁ 0) ((toPArithmeticAction.next h₀).at h₁ 0) ((auxTerm.next h₀).at h₁ 0),
     h₁.effectiveFormJump fun _ h => l.model _ _ h ((bGt.next h₀).at h₁ 0) ((al.next h₀).at h₁ 0) ((siImpl.next h₀).at h₁ 0)⟩
 
-theorem jumpGt (p : TupleHeightInequality.BirationalData) (s : BoundCondition) (sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (stepBoundInProof_2 : CurvesImpl.NumberFieldInjectiveCondition_2)
-    (lower : CurvesImpl.NumberFieldInjectiveCondition_4) (formsImpl : BasisDerivationCondition) {G₀ G : ℕ → ℕ} (h₀ : ValuationCondition G) (hLe_70 : ∀ b, G₀ b ≤ G b) :
+theorem jumpGt (p : TupleHeightInequality.BirationalData) (s : BoundCondition) (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (stepBoundInProof_2 : SuperellipticBounds.NumberFieldInjectiveCondition_2)
+    (lower : SuperellipticBounds.NumberFieldInjectiveCondition_4) (formsImpl : BasisDerivationCondition) {G₀ G : ℕ → ℕ} (h₀ : ValuationCondition G) (hLe_70 : ∀ b, G₀ b ≤ G b) :
     (DivisorialModels.PairMvPolynomialCondition G₀ → ChainLiftValidData (jump^[11] G) (ArithmeticCondition_3 ArithmeticCondition_179)) ∧
       (LogCondition_18 G₀ → ChainLiftValidData (jump^[11] G) (ArithmeticCondition_3 fun d _ => NumberFieldInjectiveCondition_5 d)) := by
   have t := denNum (h₀.valuationConditionEffectiveForm 3) fun _ h => liftConditionHmonoHG _ _ ⟨h₀, h⟩
@@ -82,7 +82,7 @@ theorem jumpGt (p : TupleHeightInequality.BirationalData) (s : BoundCondition) (
   have h₈ := h₄.jumpImpl.jumpImpl.jumpImpl.jumpImpl
   have up := fun b => (((h₄.xLeJump b).trans (h₄.jumpImpl.xLeJump b)).trans (h₄.jumpImpl.jumpImpl.xLeJump b)).trans
     (h₄.jumpImpl.jumpImpl.jumpImpl.xLeJump b)
-  have evalIdentity_4 := jumpGt_4 t p sumsImpl h₈ (fun b => (le b).trans (up b)) up (jumpInProof_17 t p formsImpl)
+  have evalIdentity_4 := jumpGt_4 t p argumentInProof_160 h₈ (fun b => (le b).trans (up b)) up (jumpInProof_17 t p formsImpl)
   exact ⟨fun v => jumpInProof_27 s stepBoundInProof_2 lower h₈.jumpImpl.jumpImpl (evalIdentity_4.1 v),
     fun v _ h => evalIdentity_4.2 v _ fun b => (h₈.jumpImpl.jumpImpl.powLeJump (by norm_num) b).trans (h b)⟩
 

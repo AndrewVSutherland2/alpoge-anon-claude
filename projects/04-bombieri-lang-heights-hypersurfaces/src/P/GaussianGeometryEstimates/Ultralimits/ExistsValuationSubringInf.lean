@@ -33,7 +33,7 @@ theorem existsValuationSubringInf (u : ℕ → ℕ) : ∃ v : S.MetricSpaceBotGt
     obtain ⟨ι, hι, isMaximalIffAlgebraMap, val⟩ := mvPolynomialEqAeval_6 P
     exact ⟨haveIInProof_3 P ι, fun _ => ⟨haveIInProof_5 hι isMaximalIffAlgebraMap val, haveIInProof_4 hι val⟩⟩
   · let : IsCompleteCAT0 PUnit := { exists_mid_dist_sq_le := fun x _ => ⟨x, fun z => by simp⟩ }
-    let : IsIsometricSMul ProjectiveVarietiesImpl PUnit := ⟨fun _ => Isometry.of_dist_eq fun _ _ => rfl⟩
+    let : IsIsometricSMul RenamingSeq PUnit := ⟨fun _ => Isometry.of_dist_eq fun _ _ => rfl⟩
     exact ⟨{ B := PUnit, ν := fun _ => ⟨⟩, limUnderAtTop := fun _ _ => 0 }, fun h' => absurd h' h⟩
 end IndepCondition
 

@@ -3,7 +3,7 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.ExistsBasisHomogeneousS
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl
+namespace DynamicalSmallPoints.PreimageHeightDrop
 open ProjectiveDynamics
 variable {ν : ℕ}
 open MvPolynomial Module ValuationHeightToolkit
@@ -1017,4 +1017,4 @@ theorem step2Impl (hν : 1 ≤ ν) (hO : ∀ q : ℚ, (q : L) ∈ O) (h : Valuat
 end
 
 end
-end DynamicalSmallPoints.ContainsSpecialLinearImpl
+end DynamicalSmallPoints.PreimageHeightDrop

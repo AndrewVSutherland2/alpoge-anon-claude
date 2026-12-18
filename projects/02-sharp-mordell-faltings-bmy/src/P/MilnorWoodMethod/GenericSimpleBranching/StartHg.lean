@@ -8,7 +8,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem hCHg : ArithmeticCondition_152 := by
   intro cl existsCastSubmatrix pf sc nm sp isUnitComap g k d N e C C' a y hg hd hM hb hy

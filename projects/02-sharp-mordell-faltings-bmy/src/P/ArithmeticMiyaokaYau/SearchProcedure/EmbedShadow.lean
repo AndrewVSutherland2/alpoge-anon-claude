@@ -1,5 +1,5 @@
 import P.ArithmeticMiyaokaYau.SearchProcedure.ExistsTranscendentalIntermediate
-import P.ArithmeticMiyaokaYau.SearchProcedure.ContainsSpecialLinear
+import P.ArithmeticMiyaokaYau.SearchProcedure.AlgClosureFracMvPolynomial
 namespace Arithmetic.EffectiveFormImpl
 open MkRatCardinalMkAdjoinLeTheory
 

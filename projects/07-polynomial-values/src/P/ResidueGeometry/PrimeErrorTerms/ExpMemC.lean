@@ -49,12 +49,12 @@ theorem matrixBound_62 (T : Finset (ZMod p)) (z : ZMod p → W.M.F) (s : ZMod p)
 omit [NeZero p] in
 theorem evalIdentityEqUniv {k : ℕ} {N : Fin k → ZMod p} (hN : Injective N) (z : ZMod p → W.M.F) (s : ZMod p) :
     evalIdentity_7 p (fun v => onePointAlgebraicClosure (N v)) (fun v => z (N v)) (onePointAlgebraicClosure s) = expMemC (Finset.univ.map ⟨N, hN⟩) z s := by
-  have statement_eq_proof_type : ∀ inst : DecidableEq (OnePoint (AlgebraicClosure (ZMod p))),
+  have argumentInProof_159 : ∀ inst : DecidableEq (OnePoint (AlgebraicClosure (ZMod p))),
       (Finset.univ.image fun v => onePointAlgebraicClosure (N v)) = rangeBound (Finset.univ.map ⟨N, hN⟩) := by
     intro _
     ext v
     simp [rangeBound]
-  rw [evalIdentity_7, statement_eq_proof_type _, expMemC]
+  rw [evalIdentity_7, argumentInProof_159 _, expMemC]
   refine rangeConditionOnePointEq p _ _ _ _ fun v hvImpl => ?_
   obtain ⟨_, ht, rfl⟩ := Finset.mem_map.1 hvImpl
   obtain ⟨t, -, rfl⟩ := Finset.mem_map.1 ht
@@ -113,7 +113,7 @@ theorem toNNRealComb_2 (hK : 𝒥.SubmoduleZModCondition_2) (l : Λ) (j : Fin n)
     dist (expMemC T q s) ((T.card : ℝ≥0) • q s) ^ 2 = hiEnd η l ^ 2 - lo η l ^ 2 := by
   intro q
   have := hK l j (E α) (E γ) (T.map ⟨(↑), OnePoint.coe_injective⟩) s (coordGt_2 hE hNeInProof) (by rwa [Finset.card_map])
-  have statement_eq_proof_type : frobeniusLimit p ((T.map ⟨(↑), OnePoint.coe_injective⟩).map (onePointEmbedding p))
+  have argumentInProof_159 : frobeniusLimit p ((T.map ⟨(↑), OnePoint.coe_injective⟩).map (onePointEmbedding p))
       (fun v => (lo η l).toNNReal • 𝒥.polynomialInProof_2 l j (E α) (E γ) (invFun (onePointEmbedding p) v)) (onePointEmbedding p s) = expMemC T q s := by
     rw [Finset.map_map]
     refine rangeConditionOnePointEq p _ _ _ _ fun v hvImpl => ?_
@@ -121,7 +121,7 @@ theorem toNNRealComb_2 (hK : 𝒥.SubmoduleZModCondition_2) (l : Λ) (j : Fin n)
     refine Eq.trans ?_ (invFunIdentity q t).symm
     rw [Embedding.trans_apply, leftInverse_invFun (onePointEmbedding p).injective]
     exact congrArg _ (polynomialEqComb 𝒥 hE hNeInProof l j t)
-  simp only [statement_eq_proof_type, Finset.card_map, polynomialEqComb 𝒥 hE hNeInProof, mul_smul] at this
+  simp only [argumentInProof_159, Finset.card_map, polynomialEqComb 𝒥 hE hNeInProof, mul_smul] at this
   exact this
 
 theorem matrixIdentity_574 (l : Λ) (j : Fin n) {R : σ × Λ × Fin n → ℝ≥0} (hR : ∀ l m, 0 ≤ completionIdentity α γ R l m)

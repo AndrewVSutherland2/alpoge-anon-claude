@@ -47,10 +47,10 @@ theorem toRIdentity (l2Impl : TendstoFilterCondition) {α : matrixSymplecticGrou
 theorem arithmeticActionIdentity_16 (l2Impl : TendstoFilterCondition) (γ : submoduleAddSubmonoid g) {τ : Pt g} (hτ : τ ∈ pNeEval g) :
     arithmeticActionImpl γ.1 τ ∈ pNeEval g ∧ matrixInProof_6 γ.1 * ofRealIdentity τ = ofRealIdentity (arithmeticActionImpl γ.1 τ) * matrixInProof_6 γ.1 := by
   rw [(l2Impl g).1, ← toRCast]; exact toRIdentity l2Impl ((l2Impl g).2.1 γ).1 hτ
-theorem arithmeticActionDistinct (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (γ : submoduleAddSubmonoid g) {τ : Pt g} (hτ : τ ∈ pNeEval g) (hχ : ∀ m, aevalIdentity_3 (γ.1 *ᵥ m) = aevalIdentity_3 m) :
+theorem arithmeticActionDistinct (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (γ : submoduleAddSubmonoid g) {τ : Pt g} (hτ : τ ∈ pNeEval g) (hχ : ∀ m, aevalIdentity_3 (γ.1 *ᵥ m) = aevalIdentity_3 m) :
     ∃ κ : ℂ, κ ≠ 0 ∧ ∀ y, intermediateFieldInProof_2 τ y = κ * intermediateFieldInProof_2 (arithmeticActionImpl γ.1 τ) (matrixInProof_8 γ.1 *ᵥ y) :=
   matrixDistinct_9 (subgroupGtArithmeticAction l1 hτ) (subgroupGtArithmeticAction l1 (arithmeticActionIdentity_16 l2Impl γ hτ).1) (SymplecticGroup.mem_iff'.1 γ.2) hχ (arithmeticActionIdentity_16 l2Impl γ hτ).2
-theorem aevalIdentityIdentity_15 (l1 : coefficientNormImpl) {γ : matrixSymplecticGroup g ℤ} {N : ℕ} (h : CoreCondition (2 * N) γ 1 ∨ CoreCondition (2 * N) γ (-1)) (m : idealMvPowerSeries_2 g → ℤ) :
+theorem aevalIdentityIdentity_15 (l1 : ComplexStructureFacts) {γ : matrixSymplecticGroup g ℤ} {N : ℕ} (h : CoreCondition (2 * N) γ 1 ∨ CoreCondition (2 * N) γ (-1)) (m : idealMvPowerSeries_2 g → ℤ) :
     aevalIdentity_3 (γ *ᵥ m) = aevalIdentity_3 m := by
   obtain ⟨τ, hτ⟩ := (l1 g).2.2.2
   have h2 : expSym 2 γ 1 := by
@@ -64,14 +64,14 @@ theorem aevalIdentityIdentity_15 (l1 : coefficientNormImpl) {γ : matrixSymplect
   have : γ = 1 + (Matrix.of K + Matrix.of K) := by
     ext i j; have := hK i j; simp only [Matrix.sub_apply, Matrix.add_apply, of_apply] at this ⊢; push_cast at this; linarith
   rw [this, add_mulVec, add_mulVec, one_mulVec, (subgroupGtArithmeticAction l1 hτ).addIdentity_393]
-theorem ringEquivGt (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (γ : submoduleAddSubmonoid g) {τ : Pt g} (hτ : τ ∈ pNeEval g) (hχ : ∀ m, aevalIdentity_3 (γ.1 *ᵥ m) = aevalIdentity_3 m) :
+theorem ringEquivGt (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (γ : submoduleAddSubmonoid g) {τ : Pt g} (hτ : τ ∈ pNeEval g) (hχ : ∀ m, aevalIdentity_3 (γ.1 *ᵥ m) = aevalIdentity_3 m) :
     SrcTgtCoreConditionToRData (RingEquiv.refl ℂ) τ (arithmeticActionImpl γ.1 τ) fun _ => γ.1 :=
   iffPosOfDvdOfPosCastNeZero.2 ⟨hτ, (arithmeticActionIdentity_16 l2Impl γ hτ).1, ringEquivGt_2 (SymplecticGroup.mem_iff'.1 γ.2) (arithmeticActionDistinct l1 l2Impl γ hτ hχ)⟩
 
-theorem srcTgt (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) : CoreConditionRingEquivCondition := fun _ =>
+theorem srcTgt (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) : CoreConditionRingEquivCondition := fun _ =>
   ⟨fun _ _ _ _ _ _ _ h h' => iffPosOfDvdOfPosCastNeZero.2 ⟨h.src, h'.tgt, (iffPosOfDvdOfPosCastNeZero.1 h).2.2.trans (iffPosOfDvdOfPosCastNeZero.1 h').2.2⟩,
     fun γ _ hτ h => ringEquivGt l1 l2Impl γ hτ (aevalIdentityIdentity_15 l1 (N := 2) h)⟩
-theorem uAevalIdentity (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) : USymplecticGroupCondition := by
+theorem uAevalIdentity (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) : USymplecticGroupCondition := by
   intro g σ τ τ' τ'' u u'' α hα h h'
   obtain ⟨D, A, hD, hA⟩ := aevalIdentity_34 α
   have h0 : (D : ℚ) ≠ 0 := by exact_mod_cast hD.ne'
@@ -88,7 +88,7 @@ theorem uAevalIdentity (l1 : coefficientNormImpl) (l2Impl : TendstoFilterConditi
   refine ⟨_, hβ, ⟨D, A, B, hD, hA, (smul_inv_smul₀ h0 _).symm, b2Impl⟩, (l1 g).2.1 h'.tgt c1 ?_⟩
   refine ((isUnit_iff_isUnit_det _).2 (isUnitToR hβ)).mul_right_cancel ?_
   rw [← c2, toRIdentity_3, toRCast, smul_mul_assoc, mul_smul_comm, b3Impl]
-theorem fderivIdentityTgt (l1 : coefficientNormImpl) : CoreConditionToRCondition := by
+theorem fderivIdentityTgt (l1 : ComplexStructureFacts) : CoreConditionToRCondition := by
   intro g σ τ τ' u h
   refine ⟨?_, fun φ hφ => ?_⟩
   · obtain ⟨w, a, b⟩ := (iffPosOfDvdOfPosCastNeZero.1 h).2.2.fderivIdentity (subgroupGtArithmeticAction l1 h.tgt)

@@ -5,7 +5,7 @@ import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.LogEqHeightOneSpectrum
 import P.ClassFieldTheory.IdealLSeries.LogBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -183,4 +183,4 @@ theorem divisorsEqCoeff (c : NumberFieldToFunIdealModulusData K) (n : ℕ) :
 
 end NumberFieldToFunIdealModulusData
 
-end DeductionImpl
+end ClassFieldTheory

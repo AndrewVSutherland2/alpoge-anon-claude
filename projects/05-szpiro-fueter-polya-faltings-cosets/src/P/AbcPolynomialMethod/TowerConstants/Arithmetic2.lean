@@ -11,7 +11,7 @@ theorem naturalInequalityAt {ε K K' : ℝ} (hK : K ≤ K') (h : NaturalInequali
   exact mul_le_mul_of_nonneg_right hK (Real.rpow_nonneg (Nat.cast_nonneg _) _)
 
 theorem towerBoundInProof_32 (x : ℕ) : 2 * tower 3 x ≤ tower 3 (x + 1) := by
-  have h : tower 2 x + 1 ≤ tower 2 (x + 1) := E.LamIdentityAbcStatementCondition.towerBoundInProof_2 2 x 1
+  have h : tower 2 x + 1 ≤ tower 2 (x + 1) := E.ConstantTowerBounds.towerBoundInProof_2 2 x 1
   calc 2 * tower 3 x = 2 ^ (tower 2 x + 1) := by
         rw [pow_succ, mul_comm]; rfl
     _ ≤ 2 ^ tower 2 (x + 1) := Nat.pow_le_pow_right two_pos h

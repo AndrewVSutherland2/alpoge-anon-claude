@@ -35,7 +35,7 @@ private theorem htermInProof {g M : ℕ} {η : Type} [DecidablePred (ArithmeticA
     rw [this, zero_smul]
   rw [hzeroImpl, add_zero]
 
-theorem rootSharpMordellConjecture_2 : LiftPairCondition_4 := by
+theorem pair_of_lift : LiftPairCondition_4 := by
   classical
   intro G G' hL hT g M s P hg hP
   have filterInProof_55 : ValuationCondition G := hL.1

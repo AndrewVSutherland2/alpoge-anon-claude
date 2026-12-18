@@ -51,8 +51,8 @@ theorem spanBound_4 : SubmoduleConditionTorsionPoints := by
     (Function.Embedding.nonempty_of_card_le ((hm ⟨i, rfl⟩).trans_eq (Fintype.card_fin m).symm)).some (tow _)
   obtain ⟨c, hc⟩ := Finite.bddAbove_range cc
   obtain ⟨d, hd⟩ := (SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.const (C.r 3 + 1)).mul (((SiegelModularVarieties.GaloisOrbitLemmas.CardBallCondition.PbImpl.const (C.r 3 + 1)).mul .idImpl).pow c)
-  refine ⟨m, d + c, fun y k η U N₀ P v 𝒬 hinImpl hs sumBound hpr BinaryPolynomialImpl hk hQ => ?_⟩
-  replace hd := (hd P BinaryPolynomialImpl).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right d c))
+  refine ⟨m, d + c, fun y k η U N₀ P v 𝒬 hinImpl hs sumBound hpr argumentInProof_136 hk hQ => ?_⟩
+  replace hd := (hd P argumentInProof_136).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right d c))
   beta_reduce at hd
   rw [← Nat.cast_pow]
   generalize P ^ (d + c) = B at hd ⊢
@@ -71,7 +71,7 @@ theorem spanBound_4 : SubmoduleConditionTorsionPoints := by
       (map_ne_zero G.j).2 fun q => Finset.prod_ne_zero_iff.1 t.2 c d ((a3 (some c)).symm.trans (by rw [q, valueEqZero_2]))⟩
     have l := hc ⟨⟨(c₀, G), a1, o⟩, rfl⟩
     have l' := Nat.pow_le_pow_right (show 0 < (C.r 3 + 1) * P by omega) l
-    exact (hcc ⟨(c₀, G), a1, o⟩ y k η U N₀ v _ s pt hinImpl hs sumBound hpr (BinaryPolynomialImpl.trans PP) (hk.trans PP) (g p b).1 a3
+    exact (hcc ⟨(c₀, G), a1, o⟩ y k η U N₀ v _ s pt hinImpl hs sumBound hpr (argumentInProof_136.trans PP) (hk.trans PP) (g p b).1 a3
       (nz G pt (by rwa [funext a3])) fun p b => (g p b).2).mono (fun _ h => h.mono hValuePos_3 (by omega) (by omega)) l'
       (add_le_add le_rfl (Nat.cast_le.2 l'))
   · have a : ((C.r 3 * ((C.r 3 + 1) * P) ^ c : ℕ) : ℝ) ≤ B := Nat.cast_le.2 (by omega)

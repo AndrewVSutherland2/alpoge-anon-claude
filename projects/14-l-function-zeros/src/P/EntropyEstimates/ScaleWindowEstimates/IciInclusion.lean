@@ -71,7 +71,7 @@ theorem iciInclusion (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, 
     ∀ (𝒥 : Set ℝ), MeasurableSet 𝒥 → 𝒥 ⊆ Set.Ici (10 * (ϖ : ℝ)) →
     ∀ J : ∀ i, w.AtTopMeasureCondition sc (Q i) (ZeroFreeHalfPlane.Cone.coneInProof_2 sc.n (𝒥.indicator fun _ => (1 : ℝ≥0))),
       FamilyOperations.CondSuccCondition (famInProof_3 ϖ R fun v => famInProof_7 (κ := κ) J v)
-        (FamImpl.smul ((5 * m : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        (FamImpl.smul ((5 * m : ℕ) : ℝ≥0) (FamImpl.pi fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (ResidueFamilyEstimates.oneInProof sc 4) := by
   obtain ⟨-, c₁, hsh⟩ := existsNeZeroLog_5
   obtain ⟨c₂, htu⟩ := MeasureTheoryBigOperatorsTheory_2.existsNeZeroSubmodule_5
@@ -148,7 +148,7 @@ theorem iciInclusion (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, 
   have parInProof_21 : sc.ω.EvalGtNcardCondition (1 / 8 + 1 / 8) fun P =>
       dist (w.A.reduceFiltration P ((famInProof_3 ϖ R fun v => famInProof_7 (κ := κ) J v).Y X))
         (w.A.reduceFiltration P ((FamImpl.smul ((5 * m : ℕ) : ℝ≥0)
-          (FamImpl.productSubmodules fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X)) ≤ 3 * ResidueFamilyEstimates.oneInProof sc 3 := by
+          (FamImpl.pi fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X)) ≤ 3 * ResidueFamilyEstimates.oneInProof sc 3 := by
     refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω hS hU) le_rfl ?_
     rintro P hP ⟨hPs, hAsIdealIff⟩
     obtain ⟨hMStrictBound_2, naturalInProof_40, -⟩ := hprime P hP

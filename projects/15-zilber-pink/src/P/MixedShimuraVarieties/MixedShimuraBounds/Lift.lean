@@ -10,11 +10,11 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.H.OfNatLePowThreeTheory
 open Matrix PureShimura PureShimuraBounds.K PureShimuraBounds.K.P
-open PureShimuraBounds (ContainsSpecialLinearImpl A submoduleCompletion casesZero ElimCardValuationSubringCondition mvPowerSeries_3 ExplicitInequalitiesImpl MatrixCardCondition intermediateFieldInProof_2 LstSubgroupCondition)
+open PureShimuraBounds (IsLarge A submoduleCompletion casesZero ElimCardValuationSubringCondition mvPowerSeries_3 ExplicitInequalitiesImpl MatrixCardCondition intermediateFieldInProof_2 LstSubgroupCondition)
 open SiegelModularVarieties (IdealIndRenameBindData spanBound)
 open SiegelModularVarieties.F (isHomogeneousIdentity dim)
 
-theorem ackMembership {P κ ι : Type} [Fintype κ] [Countable ι] {X W : Set P} {θ : P → κ → ℂ} {𝒯} (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) (k3 : SiegelModularVarieties.F.subgroupInProof_7)
+theorem ackMembership {P κ ι : Type} [Fintype κ] [Countable ι] {X W : Set P} {θ : P → κ → ℂ} {𝒯} (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (k3 : SiegelModularVarieties.F.subgroupInProof_7)
     (m : SiegelModularVarieties.F.ModelInProof X θ 𝒯) (w : SiegelModularVarieties.F.Subvariety X (isHomogeneousIdentity θ) W) (C : ι → Set P) {d : ℕ}
     (h : ∀ p ∈ W, ∃ i, p ∈ C i ∧ SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity θ) (C i) ∧ dim X (isHomogeneousIdentity θ) (C i) ≤ d) : ∃ i, W ⊆ C i ∧ dim X (isHomogeneousIdentity θ) (C i) ≤ d := by
   choose! s hs using fun i (c : SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity θ) (C i)) => ((k3 _ _ X θ).1 _ c).1
@@ -45,7 +45,7 @@ theorem lift {s : PureShimuraBounds.K.Sc} {β : Type} [LstSubgroupCondition ℂ 
     (j : ℕ) [MvPolynomialCarrier_3 ℂ s f j] : logDet intermediateFieldInProof_2 s (fun _ a => C (f a)) (max 9 j + 1) := logDet.comp (S := fun _ => C) ⟨c, eqvAddSubmonoid h s.up⟩ α f j
 set_option synthInstance.maxSize 4000 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem coneImpl {s : PureShimuraBounds.K.Sc} [FInProof intermediateFieldInProof_2 s] {κ infinitePlaceInProof μ ν ν' : Type} [Fintype κ] [Fintype infinitePlaceInProof] [Fintype μ] [Fintype ν] [Fintype ν']
+theorem outerProduct_complexity_le {s : PureShimuraBounds.K.Sc} [FInProof intermediateFieldInProof_2 s] {κ infinitePlaceInProof μ ν ν' : Type} [Fintype κ] [Fintype infinitePlaceInProof] [Fintype μ] [Fintype ν] [Fintype ν']
     [mulIdentity s (Fintype.card κ) 4] [mulIdentity s (Fintype.card infinitePlaceInProof) 4] [mulIdentity s (Fintype.card μ) 4] [mulIdentity s (Fintype.card ν) 4] [mulIdentity s (Fintype.card ν') 4]
     {C : (κ → ℂ) → Prop} {Q : (ν → ℂ) → Prop} {G₁ : (ν → ℂ) × (ν' → ℂ) → Prop} {G₂ : (ν → ℂ) × (μ → ℂ) → Prop}
     {G : (infinitePlaceInProof → ℂ) × (ν' → ℂ) → Prop} (ι : infinitePlaceInProof → κ) (c : ElimCardValuationSubringCondition (s.mvPolynomialInProof_3 4) C) (q : ElimCardValuationSubringCondition (s.mvPolynomialInProof_3 4) Q) (g₁ : ElimCardValuationSubringCondition (s.mvPolynomialInProof_3 4) G₁) (g₂ : ElimCardValuationSubringCondition (s.mvPolynomialInProof_3 4) G₂)
@@ -58,7 +58,7 @@ theorem coneImpl {s : PureShimuraBounds.K.Sc} [FInProof intermediateFieldInProof
   have g := lift g (subgroupEquivEval s _ _)
   exact aMembership_2 s 40
 
-open MixedShimura MixedShimura.SubmoduleFinAttributeCandData PureShimura.AdelicGaloisAction.SubmoduleSystem
+open MixedShimura MixedShimura.SubmoduleFinAttributeCandData PureShimura.AdelicGaloisAction.ShimuraDatumOperations
 theorem cmpCon (a : SubmoduleFrameSubalgebraEmbGraphData) (xs : LieCanonicalHeightsAddBoundGraphData) (lp : AdelicGaloisAction.SubMembershipMemPtsCondition) : SubmoduleCompletionExplicitCondition_10 := by
   rintro cmp con aevalIdentityElim powDvdEval monoBaseVar F S g0Impl N subMembershipAddBound addBoundMinpolyIdentity_2 tgt g M lv ⟨r, 𝔲, 𝒟, B⟩ - R ⟨⟨finiteTypeEqSpec, -⟩, mulBoundInProof⟩ l x ad sz
   dsimp only at finiteTypeEqSpec mulBoundInProof l x ad sz ⊢
@@ -114,7 +114,7 @@ theorem cmpCon (a : SubmoduleFrameSubalgebraEmbGraphData) (xs : LieCanonicalHeig
     simp only [B.prodIdentity_2.1, surjectiveMulVecEq, inrIdentity_3]) fun z m => by
       obtain ⟨x, x', rfl⟩ := uIdentity_2 B.e z
       simpa only [inrIdentity_3] using ((B.prodIdentity_2.2.1 _ _).1 m).2
-  have detLaw := coneImpl (s := s) (fun c => (none, c)) (eqvAddSubmonoid (con g M lv r R finiteTypeEqSpec _ _ ad.1 sz.1) (powBoundInProof_5 g0Impl (n := 4) (by omega) R))
+  have detLaw := outerProduct_complexity_le (s := s) (fun c => (none, c)) (eqvAddSubmonoid (con g M lv r R finiteTypeEqSpec _ _ ad.1 sz.1) (powBoundInProof_5 g0Impl (n := 4) (by omega) R))
     (eqvAddSubmonoid (subMembershipAddBound B.E (F R) ⟨s.factorialBoundIdentity 1, ⟨mulBoundInProof.2.2.1.2.1.1.trans u0, fun i j k => (mulBoundInProof.2.2.1.2.1.2 i j k).trans (Int.ofNat_le.2 u0)⟩,
       fun j => PureShimuraBounds.AckLeAckLtAckRightTheory.subringMono (mulBoundInProof.2.2.1.2.2 j) u0⟩ U _ valueNeZero_26.2 totalDegreeIffEval) (s.up (i := 2))) (eqvAddSubmonoid g1 u1) (eqvAddSubmonoid g2 u1) (eqvAddSubmonoid instLogDetMax u1)
   refine eqvAddSubmonoid (cmp _ _ _ _ 𝒯 (s.mvPolynomialInProof_3 40) _ _ finsuppAntidiagIffDegree (s.factorialBoundIdentity 40) (subgroupEquivEval s _ _) ratFunc_6 ⟨⟨posOfNeZero.1, fun z h => ?_⟩, fun W ⟨w, intermediateFieldSubsetAdjoin_3⟩ inrEqPow => ?_⟩

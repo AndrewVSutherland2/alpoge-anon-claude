@@ -7,7 +7,7 @@ public import P.RationalPointApproximation.BoxShearEstimates.SupportMonomialData
 public import P.GaloisReductionEstimates.FiltrationReduction.ResIdentity
 public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.AppRangeCondition
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValueEqZero
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 public import P.ResidueGeometry.UnipotentAveraging.DistBound
 
@@ -16,7 +16,7 @@ public import P.ResidueGeometry.UnipotentAveraging.DistBound
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GoodReductionSumAttachTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GoodReductionSumAttachTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -348,4 +348,4 @@ theorem existsIsRatAlgebraMap (w : PairMemDomUpperData L) (ω : TotalDegreeRegul
         simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GoodReductionSumAttachTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GoodReductionSumAttachTheory

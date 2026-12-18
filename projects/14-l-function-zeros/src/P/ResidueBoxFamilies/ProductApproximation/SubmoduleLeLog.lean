@@ -8,7 +8,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory
 
 theorem submoduleLeLog {h n r eA e' H M₀ N₃ W submoduleInProof_53 Wf E₁ D ε₁ C₂ Θ : ℝ}
     (hh : 1 ≤ h) (hn : 2 ≤ n) (hr : 0 ≤ r) (hrn : r ≤ n) (hE : 0 ≤ E₁) (hN₃ : 1 ≤ N₃) (hOneBound_23 : 1 ≤ M₀) (hH : 1 ≤ H)
@@ -97,4 +97,4 @@ theorem submoduleLeLog {h n r eA e' H M₀ N₃ W submoduleInProof_53 Wf E₁ D 
   rw [addBound]
   linarith only [p2, p3Impl, f1, q6, hOfRealEqDet, zMod_4]
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.SExpBoundDivOneSubOfIntervalTheory

@@ -81,7 +81,7 @@ theorem singleIdentity_15 [DecidableEq ι] (hK : ∃ α : K, α ≠ 0 ∧ α ≠
     unfold normLeBoundedContinuousFunction
     simp
   have logHeightInProof_10 : entropyFiltration W (fun ω k => moveVar g (Z (e k)) ω) = g • entropyFiltration W (fun ω k => Z (e k) ω) :=
-    (locIdentity g (Loc.productSubmodules fun k => hL (e k))).symm
+    (locIdentity g (Loc.pi fun k => hL (e k))).symm
   have hMatrixGt_2 : ∀ t : ι → ℝ≥0, normLeBoundedContinuousFunction W (fun j => moveVar g (Z j)) t = g • normLeBoundedContinuousFunction W Z t := by
     intro t
     unfold normLeBoundedContinuousFunction

@@ -36,7 +36,7 @@ theorem mulEqOfReal (o : D.SubSubmoduleCondition U y) : ∃ π : FlipCondition D
   exact add_mem (comapIdentityIffSubmodule ((k _).1 ((MonodromyFramework.AlgImpl.comapIdentityEqA _ _).symm.trans (by rw [q, map_zero])))) (Submodule.smul_mem _ _
     (comapIdentityIffSubmodule ((k _).1 ((MonodromyFramework.AlgImpl.sublatticeSubEqB _ _).symm.trans (by rw [q, map_zero])))))
 open scoped Matrix.Norms.Operator in
-theorem submoduleMembership_130 (G : GeneralPositionImpl D U t y) (h : a ∈ integralBound U) (k : b ∈ submoduleInProof_65 U t y) : ad D.L ℂ a *ᵥ b ∈ submoduleInProof_65 U t y := by
+theorem submoduleMembership_130 (G : CentralInSubalgebraContainingCentralizer D U t y) (h : a ∈ integralBound U) (k : b ∈ submoduleInProof_65 U t y) : ad D.L ℂ a *ᵥ b ∈ submoduleInProof_65 U t y := by
   refine integralBoundLeLinearMap ((mulVecBilin ℂ ℂ).flip b ∘ₗ matrixInProof_14 D.L ℂ) (fun u m => ?_) h
   obtain ⟨l, hl⟩ := (matrixInProof_14 D.L ℂ).exists_leftInverse_of_injective (LinearMap.ker_eq_bot'.2 fun z e => vEqZero_5 fun w => by
     rw [traceIdentity, show ad D.L ℂ z = 0 from e, mul_zero, trace_zero])
@@ -67,7 +67,7 @@ theorem submoduleMembership_130 (G : GeneralPositionImpl D U t y) (h : a ∈ int
   rw [← mulIdentity_3] at this
   replace this := (congrArg ((π.map ofReal * D.pm x) *ᵥ ·) (hl _)).symm.trans this
   rwa [← mulVec_mulVec, p, mulVecDotProductEq, mulVec_neg, neg_mem_iff] at this
-theorem submoduleMembership_90 (G : GeneralPositionImpl D U t y) (h : a ∈ submoduleInProof_65 U t y) (k : b ∈ submoduleInProof_65 U t y) : ad D.L ℂ a *ᵥ b ∈ submoduleInProof_65 U t y := by
+theorem submoduleMembership_90 (G : CentralInSubalgebraContainingCentralizer D U t y) (h : a ∈ submoduleInProof_65 U t y) (k : b ∈ submoduleInProof_65 U t y) : ad D.L ℂ a *ᵥ b ∈ submoduleInProof_65 U t y := by
   refine submoduleIffComapIdentity.2 ⟨(arithmeticEqMvPolynomial _ _ b).trans (by rw [(submoduleIffComapIdentity.1 h).1, (submoduleIffComapIdentity.1 k).1, valueEqZero]; simp), fun x n => ?_⟩
   have h1 := (submoduleIffComapIdentity.1 h).2 x n
   have k1Impl := (submoduleIffComapIdentity.1 k).2 x n
@@ -132,7 +132,7 @@ theorem valuationEqAeval_2 (V : Submodule ℝ (MatrixMvPolynomialCondition D.n �
   simp only [← fun v : V => valueEqZero_969 i (c v v.2)] at h ⊢
   exact ⟨analyticAtGtPolynomial.continuous.continuousAt.eventually_ne h, fun b => not_eventually.1 fun e =>
     h (congrFun (analyticAtGtPolynomial.eq_of_eventuallyEq analyticOnNhd_const e) a)⟩
-theorem algebIdentity (G : GeneralPositionImpl D U t y) : ∃ b ∈ submoduleInProof_2 U, ad D.L ℝ y *ᵥ b = 0 ∧
+theorem algebIdentity (G : CentralInSubalgebraContainingCentralizer D U t y) : ∃ b ∈ submoduleInProof_2 U, ad D.L ℝ y *ᵥ b = 0 ∧
     ∀ v, ad D.L ℂ (comapIdentity b) *ᵥ v = 0 → v ∈ integralBound U ∧ D.ofRealIdentity_2 y *ᵥ v = 0 := by
   obtain ⟨π, i, -, p, c⟩ := mulEqOfReal (submoduleSpanInduction G.1)
   obtain ⟨⟨m, injectiveIdentity, my⟩, -, -, -, a, a1, a2⟩ := G
@@ -156,7 +156,7 @@ theorem algebIdentity (G : GeneralPositionImpl D U t y) : ∃ b ∈ submoduleInP
   have := add_mem (r _ ((MonodromyFramework.AlgImpl.comapIdentityEqA _ _).symm.trans (by rw [q, map_zero]))) (Submodule.smul_mem _ I
     (r _ ((MonodromyFramework.AlgImpl.sublatticeSubEqB _ _).symm.trans (by rw [q, map_zero]))))
   rwa [← MonodromyFramework.AlgImpl.xEqComapIdentity v] at this
-theorem valueEqZero_577 (G : GeneralPositionImpl D U t y) (h : a ∈ integralBound U) (k : ∀ u ∈ U, ad D.L ℂ (comapIdentity (isAdicCompleteIdeal u)) *ᵥ a = 0)
+theorem valueEqZero_577 (G : CentralInSubalgebraContainingCentralizer D U t y) (h : a ∈ integralBound U) (k : ∀ u ∈ U, ad D.L ℂ (comapIdentity (isAdicCompleteIdeal u)) *ᵥ a = 0)
     (e : ad D.L ℂ (comapIdentity (isAdicCompleteIdeal (zeroLocusGt t))) *ᵥ b = 0) : ad D.L ℂ a *ᵥ b = 0 := by
   have primrecGtUnpair_2 : ∀ (φ : ℂ →ₗ[ℚ] ℚ) u v, ad D.L ℂ (comapIdentity (isAdicCompleteIdeal u)) *ᵥ v = 0 → ad D.L ℚ u *ᵥ (φ ∘ v) = 0 := fun φ u v e => funext fun i => by
     have := congrArg φ (congrFun e i)

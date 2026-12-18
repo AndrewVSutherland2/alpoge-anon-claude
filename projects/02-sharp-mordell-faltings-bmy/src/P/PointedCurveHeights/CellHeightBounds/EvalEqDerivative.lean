@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.CoeffToSubringMapToSubringTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.CoeffToSubringMapToSubringTheory
 
 theorem evalEqDerivative {L K k : Type} [Field L] [Field K] [Field k] [Algebra L K] (O : ValuationSubring L)
     (V : ValuationSubring K) (red : V →+* k⸨X⸩) (ρ : O →+* k)
@@ -109,4 +109,4 @@ theorem evalEqDerivative {L K k : Type} [Field L] [Field K] [Field k] [Algebra L
   congr 1
   rw [← RingHom.comp_apply red ψ, hRedEqHahnSeries, RingHom.comp_apply, hCalg]
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.CoeffToSubringMapToSubringTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.CoeffToSubringMapToSubringTheory

@@ -1,6 +1,6 @@
 import P.ShafarevichVarieties.RegularPluriforms.TangentTangentSmoothHypersurfaces
 import P.ShafarevichVarieties.RegularPluriforms.IsHomogeneousEqEval
-import P.ShafarevichVarieties.DerivationsAtValuations.RelativeInequalityAt2
+import P.ShafarevichVarieties.DerivationsAtValuations.SpecializesTo
 import P.TranscendenceValuations.MordellLangCurves.AddSubmonoidSquarefreeCondition
 set_option autoImplicit false
 

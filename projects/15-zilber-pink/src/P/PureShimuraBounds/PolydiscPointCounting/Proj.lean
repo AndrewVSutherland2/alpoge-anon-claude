@@ -59,7 +59,7 @@ theorem leTransLeAddSelf : ContainsSpecialLinearCondition_7 := fun s ζ R b l a 
   refine ⟨⟨fun x y h => (ack_mono_right 6).iterate 10 (Nat.add_le_add_right h R),
     fun t => ValInvImpTheory.up (j := 9) ((ack_mono_right 6).iterate 9 le_self_add) (by decide)⟩,
     ⟨ValInvImpTheory.powIdentity_2 (l.trans le_add_self), fun i => (K.OptMemAlgebraicClosureIffTheory.denIsIntegral R _ (a i)).1.trans (g 0 R (le_add_self.trans (xLePow_2 _ _)))⟩, fun t P p z => ?_⟩
-  have b' : 2 ≤ t + R := by unfold ContainsSpecialLinearImpl at b; omega
+  have b' : 2 ≤ t + R := by unfold IsLarge at b; omega
   have q := (matrixBind (σ := Empty) (R := t + R) (f := fun i => C (ζ i)) (T := map (Int.castRingHom ℂ) P) (by simp)
     (by rw [Fintype.card_fin]; omega) b' (fun i => matrixMvPolynomial_4 (subringMono (a i) le_add_self))
     ⟨(Finset.sup_mono (support_map_subset _ P)).trans (p.1.trans le_self_add), fun m => by

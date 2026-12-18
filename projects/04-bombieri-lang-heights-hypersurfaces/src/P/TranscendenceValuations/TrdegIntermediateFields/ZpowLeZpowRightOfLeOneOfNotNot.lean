@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TrdegIntermediateFields.ScalarColumnImage
+import P.TranscendenceValuations.TrdegIntermediateFields.ProdMulDetMem
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

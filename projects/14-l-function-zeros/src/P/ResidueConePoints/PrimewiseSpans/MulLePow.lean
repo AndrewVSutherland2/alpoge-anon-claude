@@ -4,7 +4,7 @@ public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.RpowLeRpowOfExponentGeInvLeOfInvLeTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.RpowLeRpowOfExponentGeInvLeOfInvLeTheory
 open ZeroFreeHalfPlane
 
 theorem mulLePow_28 {S τ' h : ℝ} (hS : 100 ≤ S) (isSymmInProof_32 : 0 ≤ τ') (hτ : τ' ≤ 5 * S * rankLeMinpoly S)
@@ -55,4 +55,4 @@ theorem mulLePow_28 {S τ' h : ℝ} (hS : 100 ≤ S) (isSymmInProof_32 : 0 ≤ �
   calc 4 * S * S * toFunToLex τ' h ≤ 4 * S * S * (u ^ 6 / 4) := by gcongr
     _ = u ^ 4 := by rw [factInProof_2]; field_simp
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.RpowLeRpowOfExponentGeInvLeOfInvLeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.RpowLeRpowOfExponentGeInvLeOfInvLeTheory

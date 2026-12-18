@@ -67,7 +67,7 @@ theorem pullIdentity_18 (hq : 2 ≤ q) (f f' : Module.End (ZMod q) (ℕ →₀ Z
   coordIffNotExistsEq ι hq (fun l => by simp only [← singleEqCoord, evalIdentity_57 ι hq, Module.End.mul_apply])
     fun n hn => by simp only [pull, diteEqRightNotExistsEq ι _ _ hn]
 
-def arithmeticActionImpl (hq : 2 ≤ q) : ((ℕ →₀ ZMod q) ≃ₗ[ZMod q] (ℕ →₀ ZMod q)) →* Equiv.Perm MixedSampleSpace where
+def glToPerm (hq : 2 ≤ q) : ((ℕ →₀ ZMod q) ≃ₗ[ZMod q] (ℕ →₀ ZMod q)) →* Equiv.Perm MixedSampleSpace where
   toFun g :=
     { toFun := pull ι g.symm.toLinearMap
       invFun := pull ι g.toLinearMap
@@ -79,10 +79,10 @@ def arithmeticActionImpl (hq : 2 ≤ q) : ((ℕ →₀ ZMod q) ≃ₗ[ZMod q] (�
   map_mul' g h := Equiv.ext (pullIdentity_18 ι hq h.symm.toLinearMap g.symm.toLinearMap)
 
 theorem arithmeticActionIdentity_71 (hq : 2 ≤ q) (g : (ℕ →₀ ZMod q) ≃ₗ[ZMod q] (ℕ →₀ ZMod q)) (ω : MixedSampleSpace)
-    (a : ℕ →₀ ZMod q) : ev q ι ((arithmeticActionImpl ι hq g).symm ω) a = ev q ι ω (g a) := evalIdentity_57 ι hq _ ω a
+    (a : ℕ →₀ ZMod q) : ev q ι ((glToPerm ι hq g).symm ω) a = ev q ι ω (g a) := evalIdentity_57 ι hq _ ω a
 
 theorem arithmeticActionIdentity_67 (hq : 2 ≤ q) (g : (ℕ →₀ ZMod q) ≃ₗ[ZMod q] (ℕ →₀ ZMod q)) (ω : MixedSampleSpace) {n : MixedAlphabetIndex}
-    (h : ∀ l, coordIndex q (ι l) ≠ n) : (arithmeticActionImpl ι hq g).symm ω n = ω n :=
+    (h : ∀ l, coordIndex q (ι l) ≠ n) : (glToPerm ι hq g).symm ω n = ω n :=
   show pull ι g.toLinearMap ω n = ω n from diteEqRightNotExistsEq ι ω _ h
 
 theorem renamingGt_2 (hq : 2 ≤ q) {π : Equiv.Perm MixedSampleSpace} {g : (ℕ →₀ ZMod q) → ℕ →₀ ZMod q}

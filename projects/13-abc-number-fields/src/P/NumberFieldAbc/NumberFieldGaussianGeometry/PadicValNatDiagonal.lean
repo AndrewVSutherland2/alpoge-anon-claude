@@ -446,7 +446,7 @@ theorem matrixBound_74 (X : M.Sub (ι × n)) {A : Matrix n n K} (hA : V * A = 0)
         FiniteMassSubmoduleSystem.rank X := by
   have h := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker ((1 : Matrix ι ι K) ⊗ₖ V) X
   have hle : X.map ((1 : Matrix ι ι K) ⊗ₖ A) ≤ X ⊓ SubmoduleSystem.Sub.comap ((1 : Matrix ι ι K) ⊗ₖ V) ⊥ := by
-    refine le_inf modInProof (SubmoduleSystem.Sub.comapSubmoduleIff.1 ?_)
+    refine le_inf modInProof (SubmoduleSystem.Sub.comapIff.1 ?_)
     rw [SubmoduleSystem.Sub.hIdentity, ← matrixIdentity_697, hA, kronecker_zero, SubmoduleSystem.Sub.matrixEqBot]
   linarith [FiniteMassSubmoduleSystem.strictMono_rank.monotone hle]
 

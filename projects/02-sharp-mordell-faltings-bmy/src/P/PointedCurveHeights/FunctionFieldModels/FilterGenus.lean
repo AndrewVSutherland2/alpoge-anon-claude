@@ -9,7 +9,7 @@ open MilnorWood
 
 theorem filterGenus : CellsGenusHaveIPrimeDimensionData :=
   have s := Field.filterInProof_2
-  have c := GenusImpl.NormalForms.framePre
+  have c := PointedCurveNormalForms.NormalForms.framePre
   have p := s.haveIPrime s.closure
   ⟨coreInProof_3, c, p, s.dimensionInProof_3 s.closure p, s.cardLeDistBound c s.closure p (s.dimensionInProof_3 s.closure p),
     s.dimension s.closure s.regular,

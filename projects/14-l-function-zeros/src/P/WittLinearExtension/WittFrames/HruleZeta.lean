@@ -8,7 +8,7 @@ public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.WeightedProje
 public import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 public import P.Framework.SubmoduleSystems.CAT0Geometry.RadialMetricAction
 public import P.WittLinearExtension.WittFrames.DepthClip
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 
 @[expose] public section
 

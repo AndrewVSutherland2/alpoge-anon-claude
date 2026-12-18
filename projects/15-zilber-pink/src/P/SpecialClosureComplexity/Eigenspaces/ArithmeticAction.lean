@@ -54,11 +54,11 @@ theorem ValuationSubmonoidCondition.pp (x : MatrixMvPolynomialCondition n K) : �
 theorem ValuationSubmonoidCondition.linearIndependentAdjoin {x : MatrixMvPolynomialCondition n K} (h : π *ᵥ x = x) : ad L K x ∈ nonUnitalSubalgebra π π' := h ▸ ⟨r.sub x, r.cenImpl x⟩
 theorem ValuationSubmonoidCondition.colIdentity {x y : MatrixMvPolynomialCondition n K} (h : ad L K y * π = π * ad L K y) (m : π *ᵥ x = x) : π *ᵥ ad L K y *ᵥ x = ad L K y *ᵥ x := by
   rw [mulVec_mulVec, ← h, ← mulVec_mulVec, m]
-theorem ValuationSubmonoidCondition.arithmeticActionImpl {y : MatrixMvPolynomialCondition n K} (h : ad L K y * π = π * ad L K y) : ad L K (y - π *ᵥ y) * π = 0 := ext_iff_mulVec.2 fun x => by
+theorem ValuationSubmonoidCondition.ad_sub_mulVec_mul_eq_zero {y : MatrixMvPolynomialCondition n K} (h : ad L K y * π = π * ad L K y) : ad L K (y - π *ᵥ y) * π = 0 := ext_iff_mulVec.2 fun x => by
   rw [← mulVec_mulVec, subIdentity, sub_mulVec, mulVecDotProductEq (π *ᵥ y), mulVec_mulVec y, r.sub, ← mulVec_mulVec, mulVecDotProductEq (π *ᵥ x), mulVec_neg,
     neg_neg, r.colIdentity h (r.pp x), sub_self, zero_mulVec]
 theorem ValuationSubmonoidCondition.act' {x y : MatrixMvPolynomialCondition n K} (h : ad L K y * π = π * ad L K y) (m : π *ᵥ x = x) : ad L K (π *ᵥ y) *ᵥ x = ad L K y *ᵥ x := by
-  have := congrArg (· *ᵥ x) (r.arithmeticActionImpl h)
+  have := congrArg (· *ᵥ x) (r.ad_sub_mulVec_mul_eq_zero h)
   simp only [← mulVec_mulVec, m, subIdentity, sub_mulVec, zero_mulVec] at this
   exact (sub_eq_zero.1 this).symm
 theorem ValuationSubmonoidCondition.lamNeZero_2 (x y : MatrixMvPolynomialCondition n K) : (π *ᵥ x) ⬝ᵥ isKillingDistinct L K *ᵥ y = x ⬝ᵥ isKillingDistinct L K *ᵥ π *ᵥ y := by
@@ -227,7 +227,7 @@ theorem maxMem (S : EvenAevalIdentityValuationData) (base : SubringBaseCondition
   have le : U'.map (algebraMapIffMul ε).mulVecLin ≤ U := ((dimInProof_2 D _ _).2 ((iso ε a).2.2.2.2 (tiImpl x' hx').1)).2.1.ge.trans (Submodule.span_le.2 (by
     rintro _ ⟨v, m, v', m', rfl⟩
     have e := congrArg (· *ᵥ (v' - π *ᵥ v')) (li v m).2
-    simp only [← mulVec_mulVec, r.hCIdentity_2 _ (r.arithmeticActionImpl (li v' m').1), zero_mulVec] at e
+    simp only [← mulVec_mulVec, r.hCIdentity_2 _ (r.ad_sub_mulVec_mul_eq_zero (li v' m').1), zero_mulVec] at e
     rw [mulVec_sub, sub_eq_zero] at e
     exact (mU _).2 (by rw [e]; exact r.colIdentity (li v m).1 (r.pp v'))))
   obtain ⟨γ, m, s⟩ := (fkImpl D U' x' (tiImpl x' hx').1.1).2 3 U y ht.1 ((xInclusion _ _).trans ((submoduleInProof_90.2.2 _ _ (alg U' x' (tiImpl x' hx').1.1).1.1

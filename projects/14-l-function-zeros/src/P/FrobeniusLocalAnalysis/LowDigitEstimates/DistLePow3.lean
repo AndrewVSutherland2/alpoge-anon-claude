@@ -11,7 +11,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
   (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
 
 theorem distLePow_63 {m q q' : ℕ} [NeZero q] [NeZero q'] {a : MeasurableBddAboveCarrier L} (hc : 1 ≤ c)
@@ -44,7 +44,7 @@ theorem distLePow_63 {m q q' : ℕ} [NeZero q] [NeZero q'] {a : MeasurableBddAbo
       have hDepthIdentity : (P : ℕ) ^ (UltrafilterTendstoAtTopRepData.depth sc m).n ≤ q := by rw [hn]; exact realInProof_31
       have hb' : (Fintype.card w.D : ℝ) * ((P : ℕ) ^ (UltrafilterTendstoAtTopRepData.depth sc m).n : ℕ) / q ≤ 7 / 8 * sc.τ := by
         rw [hn]; exact hb
-      obtain ⟨E₀, distInProof_12, hIndepIdentity_18⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory.zModGtSubmodule w hSp _ hDepthIdentity hX hZImpl hIndepIff_75
+      obtain ⟨E₀, distInProof_12, hIndepIdentity_18⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory.zModGtSubmodule w hSp _ hDepthIdentity hX hZImpl hIndepIff_75
       exact ⟨E₀, ⟨distInProof_12.1, fun α σ => (distInProof_12.2 α σ).trans hb'⟩, hIndepIdentity_18⟩)
   simp only [Finset.univ_unique, spanIdentity_8, one_smul] at key
   exact key

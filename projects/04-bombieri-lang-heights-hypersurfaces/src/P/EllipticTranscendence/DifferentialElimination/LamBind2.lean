@@ -71,7 +71,7 @@ lemma valuePos_7 {l : ℂ} (Λ : PeriodPairMatrixPrimData l) : 1 ≤ Λ.N := by
   have := (hind 1 0 (by simp [hw])).1
   exact one_ne_zero this
 
-lemma affineHeightNonneg {K1 : Type} [Field K1] [NumberField K1] (x : K1) : 0 ≤ IsogenyEstimates.affineHeightImpl x := by
+lemma affineHeightNonneg {K1 : Type} [Field K1] [NumberField K1] (x : K1) : 0 ≤ IsogenyEstimates.absoluteLogHeight x := by
   have h := IsogenyEstimates.G.heightEqFinrank_2 K1 x
   have h0 := Height.zero_le_logHeight₁ x
   have hd : (0 : ℝ) < Module.finrank ℚ K1 := by exact_mod_cast Module.finrank_pos

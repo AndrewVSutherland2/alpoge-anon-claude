@@ -14,7 +14,7 @@ public import P.GaloisPrimeEstimates.ResidueVariableSplitting.SubmoduleElimZMod
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.InrApplyIntegrableOnIocTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.InrApplyIntegrableOnIocTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -92,4 +92,4 @@ theorem topEqRes (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {T 
       simp only [PairMemDomUpperData.submoduleSubfieldZMod, expIdentity_3, hf o, hf o', h1] at hX
       exact add_right_cancel hX
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.InrApplyIntegrableOnIocTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.InrApplyIntegrableOnIocTheory

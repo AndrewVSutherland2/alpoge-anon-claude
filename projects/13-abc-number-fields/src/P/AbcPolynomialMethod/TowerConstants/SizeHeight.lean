@@ -13,7 +13,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticPro
 
 theorem containsSpecialLinearMax {n : ℕ} {J t : ℝ} (hT : 10 ^ 6 * ((maxInProof_2 2000 n : ℝ) + 1) ^ 3 ≤ t)
     (hJImpl : t ^ (maxInProof_5 n * 530) ≤ J)
-    (differentiableOnEqExp : Real.log J ≤ t) : ContainsSpecialLinearImpl n (maxInProof_5 n) (maxInProof_5 n * 530) 2000 J t := by
+    (differentiableOnEqExp : Real.log J ≤ t) : IsAdmissibleScale n (maxInProof_5 n) (maxInProof_5 n * 530) 2000 J t := by
   have m0 : (0 : ℝ) ≤ maxInProof_2 2000 n := Nat.cast_nonneg _
   have m1 : (n : ℝ) ≤ maxInProof_2 2000 n := Nat.cast_le.2 (le_trans (le_max_left n 10) (le_max_left _ _))
   have prodEqMul : 2000 ≤ maxInProof_2 2000 n := le_max_right _ _
@@ -94,12 +94,12 @@ theorem maxUnfold : LogArithmeticCondition := by
     rw [e]
     exact pow_le_pow_left₀ (Real.exp_pos _).le (by linarith [Real.exp_one_lt_d9]) _
   have p1 : (1 : ℝ) ≤ 3 ^ (100 * n ^ 2) := one_le_pow₀ (by norm_num)
-  have constantZeroImpl : 0 < Q * 3 ^ (100 * n ^ 2) := by positivity
-  have J0Impl : 0 < J := (pow_pos constantZeroImpl _).trans_le hJImpl
+  have argumentInProof_141 : 0 < Q * 3 ^ (100 * n ^ 2) := by positivity
+  have J0Impl : 0 < J := (pow_pos argumentInProof_141 _).trans_le hJImpl
   obtain ⟨y, hy⟩ : ∃ y, Real.log J = K * y := ⟨Real.log J / K, by field_simp⟩
   have hB : Q * 3 ^ (100 * n ^ 2) ≤ Real.exp y := by
-    rw [← Real.exp_log constantZeroImpl, Real.exp_le_exp]
-    have := Real.log_le_log (pow_pos constantZeroImpl _) hJImpl
+    rw [← Real.exp_log argumentInProof_141, Real.exp_le_exp]
+    have := Real.log_le_log (pow_pos argumentInProof_141 _) hJImpl
     rw [Real.log_pow, hy] at this
     exact le_of_mul_le_mul_left this (by linarith)
   have hPowEqExpLeExp : 100 * (n : ℝ) ^ 2 ≤ y := Real.exp_le_exp.1 (three.trans (le_trans (by nlinarith) hB))

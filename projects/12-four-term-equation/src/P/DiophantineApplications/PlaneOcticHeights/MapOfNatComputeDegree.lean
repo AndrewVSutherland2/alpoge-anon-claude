@@ -270,7 +270,7 @@ lemma separableInProof_7 [CharZero K] : (irreducibleInProof_14 K).Separable := b
       47660270564229120)
     (by simp only [irreducibleInProof_14, map_ofNat]; ring)
 
-lemma orderLeAbcStatement (regularCondition_11 : PlaneOcticParametrization) [CharZero K] [IsAlgClosed K] {f g : MvPolynomial (Fin 3) K}
+lemma eight_le_totalDegree_of_vanishing (regularCondition_11 : PlaneOcticParametrization) [CharZero K] [IsAlgClosed K] {f g : MvPolynomial (Fin 3) K}
     (hfg : optionEquivLeftEqPolynomial K = f * g) (hf : ∀ P ∈ ellipticAffinePoints K, MvPolynomial.eval (idealSpan P.1 P.2) f = 0) :
     8 ≤ f.totalDegree := by
   let w : Fin 3 → K[X] := ![X, 40 - X, -8]
@@ -372,9 +372,9 @@ lemma irreducibleInProof_20 (regularCondition_11 : PlaneOcticParametrization) (s
       refine (isUnit_iff_ne_zero.2 fun hc => h0 ?_).map MvPolynomial.C
       rw [hc, map_zero]
     rcases mvPolynomialIdentity_639 regularCondition_11 submonoidCondition_6 hfg with h | h
-    · have := orderLeAbcStatement regularCondition_11 hfg h
+    · have := eight_le_totalDegree_of_vanishing regularCondition_11 hfg h
       exact Or.inr (isUnitIdentity g hg0 (by omega))
-    · have := orderLeAbcStatement regularCondition_11 (hfg.trans (mul_comm f g)) h
+    · have := eight_le_totalDegree_of_vanishing regularCondition_11 (hfg.trans (mul_comm f g)) h
       exact Or.inl (isUnitIdentity f rEqZero (by omega))
 
 lemma sumEqConjIdentity [CharZero K] : Function.Injective fun j : Fin 3 =>

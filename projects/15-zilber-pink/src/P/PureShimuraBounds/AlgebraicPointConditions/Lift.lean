@@ -55,12 +55,12 @@ theorem lift (ζ : ℂ) {N d k : ℕ} {f : MvPolynomial κ ℂ} (h : f.totalDegr
     rw [← mul_assoc, e, Finset.sum_mul]
     exact Finset.sum_congr rfl fun i _ => (mul_assoc _ _ _).symm
 attribute [local irreducible] PureShimuraBounds.A
-theorem aevalIffEval_4 (denIsIntegral : IsIntegralFactorialCondition) (detIdentity_2 : ContainsSpecialLinearNcardCondition) (b : ContainsSpecialLinearImpl R) (c : Fintype.card κ ≤ R) : ∃ ζ : ℂ, NumberFieldFinrankCondition_4 (fun _ : Fin 1 => ζ) (A 1 R) (A 1 R) ∧
+theorem aevalIffEval_4 (denIsIntegral : IsIntegralFactorialCondition) (detIdentity_2 : ContainsSpecialLinearNcardCondition) (b : IsLarge R) (c : Fintype.card κ ≤ R) : ∃ ζ : ℂ, NumberFieldFinrankCondition_4 (fun _ : Fin 1 => ζ) (A 1 R) (A 1 R) ∧
     ∀ (f : MvPolynomial κ ℂ) k, matrixInProof_9 R f → f.IsHomogeneous k → ∃ F : MvPolynomial (Fin 1 ⊕ κ) ℤ, MatrixAttributeFromColsData (A 1 (A 1 R)) {F} ∧
       ∀ w, aeval (Sum.elim (fun _ => ζ) w) F = 0 ↔ eval w f = 0 := by
   obtain ⟨-, -, ζ, z1Impl, z2Impl, powMemAddSubmonoid, finCasesExacts, connInProof⟩ := detIdentity_2 R {z | IsAlgebraicSubringCondition R z} b fun _ h => h
   have l2Impl := AckLeAckLtAckRightTheory.rBound_3 1 R
-  have Bd : ContainsSpecialLinearImpl (A 1 R) := b.trans l2Impl
+  have Bd : IsLarge (A 1 R) := b.trans l2Impl
   generalize A 1 R = d at *
   have l1 := le_refl d
   refine ⟨ζ, ?_, fun g k ⟨g2, continuousLinearMapInProof⟩ w => ?_⟩
@@ -102,7 +102,7 @@ theorem matrixEqEval_2 (p1 : SiegelModularVarieties.IntegralClosureBounds.colIde
     exact ((show F.IsHomogeneous k from i).map _).rename_isHomogeneous
   · rw [eval_rename, eval_map, aeval_def, show θ p ∘ Sum.elim Fin.elim0 id = Sum.elim (0 : Fin 0 → ℂ) (θ p) from funext (Sum.rec (·.elim0) fun _ => rfl)]
 
-variable (coeffEqSign : SubringAddSubmonoidCondition) (b : ContainsSpecialLinearImpl R) (c : Fintype.card κ ≤ R) (c' : Fintype.card κ' ≤ R)
+variable (coeffEqSign : SubringAddSubmonoidCondition) (b : IsLarge R) (c : Fintype.card κ ≤ R) (c' : Fintype.card κ' ≤ R)
 include coeffEqSign b c c'
 theorem self (ε : κ' ≃ κ) (e : ∀ p i, θ' p i = θ p (ε i)) (g : ElimCardValuationSubringCondition R fun x => ∃ p ∈ X, IdealIndRenameBindData (θ' p) x) : ElimCardValuationSubringCondition (A 9 R) (MatrixCardCondition X θ θ) := by
   have := SubringEqvCondition.sAImpl coeffEqSign b

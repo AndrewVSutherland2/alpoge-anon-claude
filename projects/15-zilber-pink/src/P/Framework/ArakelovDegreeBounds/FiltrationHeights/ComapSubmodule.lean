@@ -24,7 +24,7 @@ theorem submoduleSystemEqCard (S T : M.Sub ι) :
   ring
 theorem subIdentity_125 (S T : M.Sub κ) :
     RealValuedLattice.rankDistance ((⊤ : M.Sub ι).directSum S : M.Sub (ι ⊕ κ)) ((⊤ : M.Sub ι).directSum T) = RealValuedLattice.rankDistance S T := by
-  simp only [RealValuedLattice.rankDistance, ← directSumSubmodulesIdentity_5, directSumSubmodulesIdentity_3, FiniteMassSubmoduleSystem.subCardEq, FiniteMassSubmoduleSystem.rank_directSum, sup_idem, inf_idem]
+  simp only [RealValuedLattice.rankDistance, ← directSumIdentity_5, directSumIdentity_3, FiniteMassSubmoduleSystem.subCardEq, FiniteMassSubmoduleSystem.rank_directSum, sup_idem, inf_idem]
   ring
 end Sums
 
@@ -119,11 +119,11 @@ theorem comapSubmodule (t : Matrix ι κ ℤ) (h : SubResPrimesWordData d S X ε
       split_ifs <;> simp [hN, zero_le_one.trans hN])).evalDistinct (fromCols (1 : Matrix κ κ ℤ) 0) le_rfl (by
     rintro k (j | j) <;> simp [Matrix.one_apply]
     split_ifs <;> simp)
-  rw [RedDisjointEmptyLeftTheory.topEqMatrix_4, ArithmeticGaussianGeometry.rationalImage, matrixEqFromCols_2, RedDisjointEmptyLeftTheory.fromColsEqComapSubmodule,
+  rw [RedDisjointEmptyLeftTheory.topEqMatrix_4, ArithmeticGaussianGeometry.rationalImage, matrixEqFromCols_2, RedDisjointEmptyLeftTheory.fromColsEqComap,
     Fintype.card_sum] at h2
   refine ⟨_, h2.congr fun P i => ?_⟩
   rw [RedDisjointEmptyLeftTheory.oneApplyEq, matrixEqFromCols_2]
-  exact (RedDisjointEmptyLeftTheory.fromColsEqComapSubmodule _ _).symm
+  exact (RedDisjointEmptyLeftTheory.fromColsEqComap _ _).symm
 end SubResPrimesWordData
 end ResTrivTheory
 end ArithmeticProofFramework

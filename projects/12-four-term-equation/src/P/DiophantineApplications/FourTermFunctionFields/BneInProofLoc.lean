@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermFunctionFields
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 open Equiv
 
 namespace bneInProof

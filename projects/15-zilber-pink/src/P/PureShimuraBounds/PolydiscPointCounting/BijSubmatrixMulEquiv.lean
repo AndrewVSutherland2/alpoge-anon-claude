@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.PolydiscPointCounting.BijNormLePiNorm
-import P.PureShimuraBounds.PolydiscPointCounting.RowCoordinates2
+import P.PureShimuraBounds.PolydiscPointCounting.OfNatCast
 
 set_option autoImplicit false
 noncomputable section
@@ -14,12 +14,12 @@ theorem hom {r d : ℕ} {P : MvPolynomial (Fin r) ℂ} (h : P.IsHomogeneous d) (
   refine Finset.sum_congr rfl fun m hm => ?_
   have : ∑ i, m i = d := by rw [← h (mem_support_iff.1 hm)]; simp [Finsupp.weight_apply, Finsupp.sum_fintype]
   rw [this]; ring
-theorem ackBound {b : ℕ} (h : ContainsSpecialLinearImpl b) : 2 ^ (400 * b) ≤ A 1 b := by
+theorem ackBound {b : ℕ} (h : IsLarge b) : 2 ^ (400 * b) ≤ A 1 b := by
   have := Nat.two_mul_sq_add_one_le_two_pow_two_mul (b / 2 + 1)
   have l : 2 ^ (2 * (b / 2 + 1)) ≤ 2 ^ (b + 5) := Nat.pow_le_pow_right two_pos (by omega)
   have : 400 * b ≤ 2 * (b / 2 + 1) ^ 2 := by
     have a : b ≤ 2 * (b / 2 + 1) := by omega
-    have c : 400 ≤ b / 2 + 1 := by unfold ContainsSpecialLinearImpl at h; omega
+    have c : 400 ≤ b / 2 + 1 := by unfold IsLarge at h; omega
     nlinarith [Nat.mul_le_mul c a]
   exact (Nat.pow_le_pow_right two_pos (by omega)).trans (N.factorialBound b)
 theorem powBoundInProof_782 {b c j : ℕ} {x : ℝ} (h : 1 ≤ b) (l : b ≤ c) (l' : j ≤ c) (x0 : 0 ≤ x) : (b * (1 + x)) ^ j ≤ finrankEqSubmodule c x := by
@@ -40,7 +40,7 @@ theorem vEqZero (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition)
   have hLe_110 : 65536 ≤ b := hb
   have N := (expBound_3 K).trans smImpl.1
   have n := smImpl.1
-  obtain ⟨s, constantCoeffEqAdd, h1, sU, sZ, sh, co, ht, nz, hd⟩ := isDedekindDomainNeIsIntegral K J minpolyIdentity (by omega) smImpl.1 matrixValuationSubring cardFactorial (fun i => (isHomogeneousIdentity i).1) wf.1 nu
+  obtain ⟨s, constantCoeffEqAdd, h1, sU, sZ, sh, co, ht, nz, hd⟩ := exists_polydiscCountingData K J minpolyIdentity (by omega) smImpl.1 matrixValuationSubring cardFactorial (fun i => (isHomogeneousIdentity i).1) wf.1 nu
   obtain ⟨e, Ψ, m1, prodEqMul, maxLeMaxRightMap, modelInProof, sizeInProof⟩ := matrixValuationSubring.mid
   have m : SubmoduleSubmoduleConditionCondition e Ψ := ⟨m1, prodEqMul, maxLeMaxRightMap, modelInProof⟩
   have bbImpl : (b : ℝ) ≤ s.b := by rw [constantCoeffEqAdd]; exact_mod_cast b.le_succ
@@ -80,14 +80,14 @@ theorem vEqZero (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition)
       mvPolynomialEqSubring_2 K auImpl ofRealIdentity (τ := fun q y => θ y (J q.succ) / θ y (J 0)) a tiImpl ((U v).1 hvImpl).1 (fun q => (ht q).analyticAtGtPolynomial v hvImpl) fun q => (ht q).analyticAtGtPolynomial _ (valueNeZero_26 v hvImpl)
     have pderivGt := fun v (hvImpl : v ∈ s.U) => rel K m (P v hvImpl) (P _ (valueNeZero_26 v hvImpl)) z1Impl.2 u (by
       rw [mulIdentity_62 (mulIdentity_777 K).1, mulIdentity_62 (mulIdentity_777 K).1, Matrix.mul_assoc, Matrix.mul_assoc]; exact starIdentity_2 v hvImpl) (by
-      rw [rangeIdentity_8 K auImpl (cjImpl.zilberPinkConjectureEqToL (valueNeZero_26 v hvImpl)) (nz _ (valueNeZero_26 v hvImpl)), rangeIdentity_8 K auImpl (cjImpl.zilberPinkConjectureEqToL hvImpl) (nz v hvImpl), mulVec_smul, mulVec_sum]
+      rw [rangeIdentity_8 K auImpl (cjImpl.differentiableAt (valueNeZero_26 v hvImpl)) (nz _ (valueNeZero_26 v hvImpl)), rangeIdentity_8 K auImpl (cjImpl.differentiableAt hvImpl) (nz v hvImpl), mulVec_smul, mulVec_sum]
       refine congrArg _ (Finset.sum_congr rfl fun i _ => ?_)
-      rw [δ v hvImpl (morSubalgebraEndGt K auImpl (d := 0) (cjImpl.zilberPinkConjectureEqToL hvImpl)).1 (morSubalgebraEndGt K auImpl (d := 0) (cjImpl.zilberPinkConjectureEqToL (valueNeZero_26 v hvImpl))).1
-        (mem_of_superset (s.op.mem_nhds hvImpl) starIdentity_2) i, scalarColumnImage])
+      rw [δ v hvImpl (morSubalgebraEndGt K auImpl (d := 0) (cjImpl.differentiableAt hvImpl)).1 (morSubalgebraEndGt K auImpl (d := 0) (cjImpl.differentiableAt (valueNeZero_26 v hvImpl))).1
+        (mem_of_superset (s.op.mem_nhds hvImpl) starIdentity_2) i, transpose_mul_apply_eq_mulVec])
     refine ⟨_, fun v hvImpl => ⟨valueNeZero_26 v hvImpl, fun h => ?_, (pderivGt v hvImpl).2⟩, fun v hvImpl q => ?_⟩
     · rw [mul_sub, mulEqE_3 m.c m.y0Impl (r := γ.1.map Int.cast) (by ext i j; simp [AutomorphicForms.adjoinEqA]) (MvPolynomialIsHomogeneousCondition.isKillingDistinct z1Impl.2 u) (pderivGt v hvImpl).1 h, mul_one,
         sub_add_cancel]
-    · rw [submoduleInProof, δ v hvImpl (cG.zilberPinkConjectureEqToL hvImpl) (cG.zilberPinkConjectureEqToL (valueNeZero_26 v hvImpl)) (mem_of_superset (s.op.mem_nhds hvImpl) fun w hw => (pderivGt w hw).2.1) q]
+    · rw [submoduleInProof, δ v hvImpl (cG.differentiableAt hvImpl) (cG.differentiableAt (valueNeZero_26 v hvImpl)) (mem_of_superset (s.op.mem_nhds hvImpl) fun w hw => (pderivGt w hw).2.1) q]
       exact mulIdentity_62 (pderivGt v hvImpl).2.2.1 _
   have Y : b + 1 ≤ 2 ^ b := Nat.lt_two_pow_self
   have nm := ackBound hb
@@ -186,7 +186,7 @@ theorem vEqZero (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition)
       rw [Matrix.smul_apply, map_apply, of_apply, map_sum, Finset.smul_sum]
       refine Finset.sum_congr rfl fun q hq => ?_
       rw [← (Finset.mem_filter.1 hq).2, dt, ← polyInProof_19 q _ _ _ h, Matrix.mul_smul]; rfl
-    refine ((cG.zilberPinkConjectureEqToL hvImpl i (σ j)).hasFDerivAt.comp_hasDerivAt 0 natDegreeBound).deriv.trans (Eq.symm ?_)
+    refine ((cG.differentiableAt hvImpl i (σ j)).hasFDerivAt.comp_hasDerivAt 0 natDegreeBound).deriv.trans (Eq.symm ?_)
     refine (congrArg (fun X : PrimrecConstCondition _ => ((SubringSubtypeCondition K (sumIffAeval K θ J) e (K.cd (β 0))).submatrix id σ * X : matrixDim _ _) i j) smImpl).trans ?_
     beta_reduce
     rw [submatrix_mul_equiv, mulIdentity_62 (show SubringSubtypeCondition K _ e _ * matrixSubmodule_10 K _ e Ψ _ = 1 from ackMembership K m (P _ hvImpl)), Matrix.one_mul]; rfl

@@ -72,7 +72,7 @@ theorem valuationPrimesEqPow : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalResolutio
     ∀ w : Fin F.M → ℝ≥0, w ≤ 1 → E.valuationPrimes (F.CastCharZeroIntegerData w) ∧ (F.CastCharZeroIntegerData w).firstMoment = 0 ∧ radius (F.CastCharZeroIntegerData w) ≤ E.Z ^ (κ + 1) :=
   DivAddModMLeNTheory.PUnitSumMapToListTheory.padicIntDistinct
 
-theorem localResolutionData_4 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k' : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
+theorem localResolutionData_4 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k' : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
     E.NeZeroSubmoduleCondition F.m (2 * F.r) (E.Z ^ k')⁻¹ F.c ∧ E.NeZeroSubmoduleCondition F.m (2 * F.r) (E.Z ^ k')⁻¹ F.y :=
   DivAddModMLeNTheory.MLeNLemmasTheory.subInProof_8 hH
 

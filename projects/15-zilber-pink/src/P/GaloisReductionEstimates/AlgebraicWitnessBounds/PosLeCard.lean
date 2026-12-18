@@ -17,18 +17,18 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.SubMemKerIffFiniteQuotientOfFreeOfTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.SubMemKerIffFiniteQuotientOfFreeOfTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem posLeCard (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {κ ν : Type} [Fintype κ] [DecidableEq κ] [Fintype ν]
-    [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ))
+    [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ))
     (hX : IsUniformLocal (fun o γ => X γ o)) (pos : κ → ν) (hpos : Function.Injective pos) (t : κ → ℝ≥0)
     (ht : ∀ α, t α ≤ 1) :
     radius (resInProof_3 w p X pos t) ^ 2 ≤ Fintype.card κ * Real.log (Nat.card (𝓞 L ⧸ RingHom.ker p.1.ι)) := by
   classical
-  let r : (∀ γ, expIdentity w.D (AlgebraicNumbersImpl γ)) →+ (∀ α : κ, expIdentity w.D (AlgebraicNumbersImpl (pos α))) :=
+  let r : (∀ γ, expIdentity w.D (argumentInProof_130 γ)) →+ (∀ α : κ, expIdentity w.D (argumentInProof_130 (pos α))) :=
     { toFun := fun y α => y (pos α)
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
@@ -36,7 +36,7 @@ theorem posLeCard (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {�
     intro z
     refine ⟨fun γ => if h : ∃ α, pos α = γ then h.choose_spec ▸ z h.choose else 0, ?_⟩
     funext α
-    have key : ∀ β (e : pos β = pos α), (e ▸ z β : expIdentity w.D (AlgebraicNumbersImpl (pos α))) = z α := by
+    have key : ∀ β (e : pos β = pos α), (e ▸ z β : expIdentity w.D (argumentInProof_130 (pos α))) = z α := by
       intro β e
       obtain rfl := hpos e
       rfl
@@ -81,4 +81,4 @@ theorem posLeCard (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {�
         mul_le_mul_of_nonneg_right httImpl h0
     _ ≤ q := by rw [one_mul]; exact hH α
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.SubMemKerIffFiniteQuotientOfFreeOfTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.SubMemKerIffFiniteQuotientOfFreeOfTheory

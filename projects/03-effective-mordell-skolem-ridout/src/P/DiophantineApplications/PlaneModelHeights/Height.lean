@@ -125,7 +125,7 @@ lemma pointEq {b : L} (h : b ∈ z.A) : z.val b = z.φ ⟨b, h⟩ := by
   unfold PointImpl.val
   simp [h]
 
-lemma LamInsertRangeParData.heightImpl [NumberField F] {K₀ : ℕ} {c : ℝ}
+lemma LamInsertRangeParData.mem_and_ht_val_le [NumberField F] {K₀ : ℕ} {c : ℝ}
     (hgen : ∀ k ≤ K₀, ∀ a ∈ gen k, a ∈ z.A ∧ ht (z.val a) ≤ c)
     (hinv : ∀ a ∈ z.A, z.val a ≠ 0 → a⁻¹ ∈ z.A) (hc : 1 ≤ c)
     (h : LamInsertRangeParData z gen k n a) (hk : k ≤ K₀) : a ∈ z.A ∧ ht (z.val a) ≤ n * c := by

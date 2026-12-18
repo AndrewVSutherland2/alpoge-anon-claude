@@ -9,9 +9,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 theorem valueNonneg_13 (sc : UltrafilterTendstoAtTopRepData) (k : ℕ) : 0 ≤ ResidueFamilyEstimates.oneInProof sc k := by
   unfold ResidueFamilyEstimates.oneInProof
@@ -79,14 +79,14 @@ theorem valuationLeOne_9 {c : ℕ} (hc : 2000 ≤ c) {w : ZeroFreeHalfPlane.Pair
   have hT : (10 : ℝ) ^ 5000 ≤ sc.T := hR.env.subfieldIdentity_2.1
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT
   have hT0Impl : (0 : ℝ) < sc.T := lt_of_lt_of_le zero_lt_one coefficientNormInProof
-  have hr : (2 * r : ℝ) ≤ artinLSeriesCutOutInWeight β r := by
+  have hr : (2 * r : ℝ) ≤ stepCount β r := by
     have hβ := hN.hValuePos
     have hβ' := hN.hLe_12
-    have relIndexInProof_2 : 60 * (r : ℝ) / β ≤ artinLSeriesCutOutInWeight β r := Nat.le_ceil _
+    have relIndexInProof_2 : 60 * (r : ℝ) / β ≤ stepCount β r := Nat.le_ceil _
     have : 2 * (r : ℝ) ≤ 60 * (r : ℝ) / β := by
       rw [le_div_iff₀ hβ]; have : (0 : ℝ) ≤ r := Nat.cast_nonneg _; nlinarith
     linarith
-  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = artinLSeriesCutOutInWeight β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
+  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
   have hΘ : Θ ≤ sc.T ^ (1 / 2000 : ℝ) := powBoundInProof_1416 coefficientNormInProof hc hR.env.hPowBound_10
   have h2 : (2 : ℝ) ≤ sc.T ^ (1 / 2000 : ℝ) := by
     have : ((10 : ℝ) ^ 5000) ^ (1 / 2000 : ℝ) ≤ sc.T ^ (1 / 2000 : ℝ) :=
@@ -150,4 +150,4 @@ theorem sqrtBound_3 {A P S evalTaylor_4 δ ε t e5 e6 M CardBoxCondition sublatt
     nlinarith [le_abs_self subringConditionYPairCondition]
   nlinarith
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2

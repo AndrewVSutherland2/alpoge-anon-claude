@@ -71,7 +71,7 @@ theorem subIdentity_128 {f : M.toSubmoduleSystem.subalgebraEnd} (hf : Function.I
   obtain ⟨Γ, hΓ, mem⟩ := f.2
   let G : M.Sub (Unit ⊕ Unit) := ⟨Γ, hΓ⟩ ⊓ S.comap (selImpl R Sum.inl)
   have hG : ∀ x, x ∈ G.1 ↔ x (.inr ()) = f.1 (x (.inl ())) ∧ (fun _ : Unit => x (.inl ())) ∈ S.1 := fun x =>
-    and_congr (mem x) Sub.comapSubmoduleIff_2
+    and_congr (mem x) Sub.comapIff_2
   have left : G.map (selImpl R Sum.inl) = S := Sub.ext fun y => Sub.selIff.trans
     ⟨fun ⟨x, hx, e⟩ => e ▸ ((hG x).1 hx).2, fun hy => ⟨Sum.elim y fun _ => f.1 (y ()), (hG _).2 ⟨rfl, hy⟩, rfl⟩⟩
   have right : G.map (selImpl R Sum.inr) = S.subInProof_3 f := Sub.ext fun y => Sub.selIff.trans
@@ -81,10 +81,10 @@ theorem subIdentity_128 {f : M.toSubmoduleSystem.subalgebraEnd} (hf : Function.I
     | .inl () => h
     | .inr () => by rw [((hG x).1 hx).1, h, map_zero]; rfl
   have hSubEqLeBotIff : G ⊓ Sub.comap (selImpl R Sum.inl) (⊥ : M.Sub Unit) = ⊥ := le_bot_iff.1 fun x hx =>
-    zero x hx.1 (congrFun (Sub.subIff_3.1 (Sub.comapSubmoduleIff_2.1 hx.2)) ())
+    zero x hx.1 (congrFun (Sub.subIff_3.1 (Sub.comapIff_2.1 hx.2)) ())
   have hSubEqLeBotIff_2 : G ⊓ Sub.comap (selImpl R Sum.inr) (⊥ : M.Sub Unit) = ⊥ := le_bot_iff.1 fun x hx =>
     zero x hx.1 (hf (((hG x).1 hx.1).1.symm.trans
-      ((congrFun (Sub.subIff_3.1 (Sub.comapSubmoduleIff_2.1 hx.2)) ()).trans (map_zero f.1).symm)))
+      ((congrFun (Sub.subIff_3.1 (Sub.comapIff_2.1 hx.2)) ()).trans (map_zero f.1).symm)))
   have h₁ := rank_eq_rank_map_add_rank_inf_ker (selImpl R Sum.inl) G
   have h₂ := rank_eq_rank_map_add_rank_inf_ker (selImpl R Sum.inr) G
   rw [left, hSubEqLeBotIff] at h₁

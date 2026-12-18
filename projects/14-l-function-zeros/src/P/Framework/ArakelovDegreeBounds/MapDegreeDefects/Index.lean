@@ -73,7 +73,7 @@ theorem ArithmeticCondition.indexIdentity_9 (ℓ : Nat.Primes) (S : A.M.Sub ι) 
 
 theorem ArithmeticCondition.indexIdentity_5 (ℓ : Nat.Primes) (T' T : A.M.Sub κ) (u : κ → ℤ) :
     index ℓ (T'.comap (intMatrixCast ℚ s)) (T.comap (intMatrixCast ℚ s)) (r.mulVec u) = index ℓ T' T u := by
-  rw [index, index, grpOverIdentity, grpOverIdentity, ← h.scalarColumnImageEqComapSubmodule]
+  rw [index, index, grpOverIdentity, grpOverIdentity, ← h.columnImageEqComapSubmodule]
   exact h.relIdentity_54 _ _ (stepLeN ℓ _) _
 
 theorem ArithmeticCondition.evalDistinctEqSubmoduleSystem (S : A.M.Sub ι) :
@@ -84,14 +84,14 @@ theorem ArithmeticCondition.evalDistinctEqSubmoduleSystem (S : A.M.Sub ι) :
 theorem ArithmeticCondition.submoduleSystemEqComapSubmodule (T : A.M.Sub κ) (u : κ → ℤ) :
     (T ⊔ SubmoduleSystem.Sub.columnImage (fun j => (u j : ℚ)) ⊤).comap (intMatrixCast ℚ s) =
       T.comap (intMatrixCast ℚ s) ⊔ SubmoduleSystem.Sub.columnImage (fun k => (r.mulVec u k : ℚ)) ⊤ := by
-  have := (h.ofRealIdentity_3 (Int.castRingHom ℚ)).scalarColumnImageEqComapSubmodule (M := A.M.toSubmoduleSystem) ⊤ T fun j => (u j : ℚ)
+  have := (h.ofRealIdentity_3 (Int.castRingHom ℚ)).columnImageEqComapSubmodule (M := A.M.toSubmoduleSystem) ⊤ T fun j => (u j : ℚ)
   rw [subEqTop_15, top_inf_eq, top_inf_eq] at this
   convert this using 3
   ext k; simp [Matrix.mulVec, dotProduct]
 
-theorem ArithmeticCondition.comapSubmoduleMass (hc : Fintype.card ι = Fintype.card κ + 1) (T : A.M.Sub κ) :
+theorem ArithmeticCondition.comapMass (hc : Fintype.card ι = Fintype.card κ + 1) (T : A.M.Sub κ) :
     FiniteMassSubmoduleSystem.rank (M := A.M) (T.comap (intMatrixCast ℚ s)) = FiniteMassSubmoduleSystem.rank T + 1 := by
-  rw [← A.mass]; exact (h.ofRealIdentity_3 (Int.castRingHom ℚ)).comapSubmoduleEqSub_2 A.M hc T
+  rw [← A.mass]; exact (h.ofRealIdentity_3 (Int.castRingHom ℚ)).comapEqSub_2 A.M hc T
 
 end Step
 
@@ -123,7 +123,7 @@ theorem SubMatrixLamScoreData.logGtRec [DecidableEq ι] [DecidableEq κ] (e : Op
     SubMatrixLamScoreData S a c (A.globalImageDefectENNReal s S + X) (y + a (e none) * (FiniteMassSubmoduleSystem.rank S - FiniteMassSubmoduleSystem.rank (rationalImage s S)) - Real.log (1 + c (e none)))
       (matrixInProof_686 e u v) (fun i => i.rec S fun i _ => (T i).comap (intMatrixCast ℚ s)) (Fin.cons (a (e none)) lam) := by
   have hc : Fintype.card ι = Fintype.card κ + 1 := by rw [← Fintype.card_option, Fintype.card_congr e]
-  have hComapSubmoduleEqAdd (k : ℕ) : FiniteMassSubmoduleSystem.rank (M := A.M) ((T k).comap (intMatrixCast ℚ s)) = FiniteMassSubmoduleSystem.rank (T k) + 1 := hs.comapSubmoduleMass hc _
+  have hComapSubmoduleEqAdd (k : ℕ) : FiniteMassSubmoduleSystem.rank (M := A.M) ((T k).comap (intMatrixCast ℚ s)) = FiniteMassSubmoduleSystem.rank (T k) + 1 := hs.comapMass hc _
   refine ⟨rfl, fun i => ?_, ?_, fun j i hji => ?_, ?_, ?_⟩
   · refine Fin.cases ?_ (fun i => ?_) i
     · simp only [Fin.val_zero, matrixEqElimMatrix]

@@ -50,7 +50,7 @@ theorem zModEvalIdentity {sc : UltrafilterTendstoAtTopRepData} (hscImpl : Residu
     have h1 : (1 : ℝ) ≤ 10 ^ 5000 := one_le_pow₀ (by norm_num)
     exact h1.trans hscImpl.1
   have hτ1 : sc.T ^ (-3 : ℝ) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos coefficientNormInProof (by norm_num)
-  have hA := NeZeroMeasureTheoryTheory_3.actComapSubmodule_3 h hξ (τ := sc.T ^ (-3 : ℝ)) (by positivity) hτ1
+  have hA := NeZeroMeasureTheoryTheory_3.actComap_3 h hξ (τ := sc.T ^ (-3 : ℝ)) (by positivity) hτ1
     (fun p : (∀ α, ZMod (Q' α)) × (∀ α, ZMod (Q α)) => zMod_23 p.2 (polynomialIdentityGt_2 v (lift p.1)))
     (NeZeroMeasureTheoryTheory_3.zModGt_60 v)
     (fun p : (∀ α, ZMod (q' α)) × (∀ α, ZMod (q α)) => zMod_23 p.2 (polynomialIdentityGt_2 v (lift p.1)))
@@ -65,7 +65,7 @@ theorem zModEvalIdentity {sc : UltrafilterTendstoAtTopRepData} (hscImpl : Residu
       (δ + e + Λ * toFunToLex (sc.T ^ (-3 : ℝ)) S + 0) := by
     refine ⟨hAB.1, fun A X modInProof => ?_⟩
     have h2 := hAB.2 A X modInProof
-    simpa only [add, FamImpl.famInProof_4, comapSubmodule, FamImpl.comapSubmodule, aevalIff, famZMod_10, zModLift, RadialMetricAction.xIdentity] using h2
+    simpa only [add, FamImpl.famInProof_4, comap, FamImpl.comap, aevalIff, famZMod_10, zModLift, RadialMetricAction.xIdentity] using h2
   have hP := pushInProof_4 (hbij (a := Q') (b := q')) (fun _ _ => rfl) hE
   have hErrBound : 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := by unfold ResidueFamilyEstimates.oneInProof; positivity
   exact actInProof hP (by linarith)

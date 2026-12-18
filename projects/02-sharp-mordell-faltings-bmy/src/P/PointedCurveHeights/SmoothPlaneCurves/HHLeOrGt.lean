@@ -98,13 +98,13 @@ theorem hHLeOrGt : ArithmeticCondition_481 := by
     rw [subalgebraIff_8] at this ⊢
     exact fun s hs hs1 => StepProofs.IsHomogeneousIsSmoothFormCondition.DerivZpowDifferentiableAtZpowTheory.summableGtLaurentSeries this hs hs1
   have evalInProof_32 : aeval W G = 0 := by
-    rw [hWdef, StepProofs.IsHomogeneousIsSmoothFormCondition.HomogeneousImpl.aevalEqAlgebraMap_2 hG, hMvPolynomialEqDegree, mul_zero]
+    rw [hWdef, StepProofs.IsHomogeneousIsSmoothFormCondition.PowerSeriesEval.aevalEqAlgebraMap_2 hG, hMvPolynomialEqDegree, mul_zero]
   have argumentInProof_12 : y * aeval W H' = z * aeval W H := by
-    rw [hWdef, StepProofs.IsHomogeneousIsSmoothFormCondition.HomogeneousImpl.aevalEqAlgebraMap_2 hH,
-      StepProofs.IsHomogeneousIsSmoothFormCondition.HomogeneousImpl.aevalEqAlgebraMap_2 hHImpl]
+    rw [hWdef, StepProofs.IsHomogeneousIsSmoothFormCondition.PowerSeriesEval.aevalEqAlgebraMap_2 hH,
+      StepProofs.IsHomogeneousIsSmoothFormCondition.PowerSeriesEval.aevalEqAlgebraMap_2 hHImpl]
     linear_combination c ^ n * hHInProof_3
   have hAevalDistinct_42 : aeval W H' ≠ 0 := by
-    rw [hWdef, StepProofs.IsHomogeneousIsSmoothFormCondition.HomogeneousImpl.aevalEqAlgebraMap_2 hHImpl]
+    rw [hWdef, StepProofs.IsHomogeneousIsSmoothFormCondition.PowerSeriesEval.aevalEqAlgebraMap_2 hHImpl]
     exact mul_ne_zero (pow_ne_zero _ hc) hValuePos_6
   have hLaurentSeriesIdentity_3 : (fun j => LaurentSeries.derivative ℂ (W j)) =
       LaurentSeries.derivative ℂ c • X + c • fun j => LaurentSeries.derivative ℂ (X j) := by
@@ -114,7 +114,7 @@ theorem hHLeOrGt : ArithmeticCondition_481 := by
   have hPowIdentity_708 : evalLeUniv G W = c ^ (e + 2) • evalLeUniv G X := by
     funext j
     simp only [evalLeUniv, hWdef, Pi.smul_apply, smul_eq_mul]
-    rw [StepProofs.IsHomogeneousIsSmoothFormCondition.HomogeneousImpl.aevalEqAlgebraMap_2 (hG.pderiv (i := j))]
+    rw [StepProofs.IsHomogeneousIsSmoothFormCondition.PowerSeriesEval.aevalEqAlgebraMap_2 (hG.pderiv (i := j))]
     rfl
   have hLaurentSeriesEqPow : W ⨯₃ (fun j => LaurentSeries.derivative ℂ (W j)) = (c ^ 2 * ρ) • evalLeUniv G X := by
     rw [hLaurentSeriesIdentity_3, hWdef]
@@ -138,9 +138,9 @@ theorem hHLeOrGt : ArithmeticCondition_481 := by
     · exact hPowerSeries_16 n hn
     · exact hCoeffIdentity_68 i n hn
   have hCoeffIdentity_93 : ∀ n < 0, σ.coeff n = 0 := fun n hn => by
-    rw [hσ]; exact StepProofs.IsHomogeneousIsSmoothFormCondition.HomogeneousImpl.aevalEqZero_67 _ _ hCoeffIdentity_82 hn
+    rw [hσ]; exact StepProofs.IsHomogeneousIsSmoothFormCondition.PowerSeriesEval.aevalEqZero_67 _ _ hCoeffIdentity_82 hn
   have algebraMapInProof_146 : σ.coeff 0 = ρ.coeff 0 * x i ^ e := by
-    rw [hσ, StepProofs.IsHomogeneousIsSmoothFormCondition.HomogeneousImpl.powerSeriesEqAeval_2 _ _ hCoeffIdentity_82]
+    rw [hσ, StepProofs.IsHomogeneousIsSmoothFormCondition.PowerSeriesEval.powerSeriesEqAeval_2 _ _ hCoeffIdentity_82]
     simp [(hClosedBallMembership i).1]
   have hValuationNeInvNeZero : x i ≠ 0 := by
     intro h0
@@ -155,7 +155,7 @@ theorem hHLeOrGt : ArithmeticCondition_481 := by
     exact hHahnSeriesDistinct (HahnSeries.coeff_order_eq_zero.mp (hCoeffIdentity_93 _ h))
   have hfx : (fun j => (X j).coeff 0) = x := funext fun j => (hClosedBallMembership j).1
   have hSubalgebraEqLeTrans : eval x G = 0 := by
-    have := StepProofs.IsHomogeneousIsSmoothFormCondition.HomogeneousImpl.powerSeriesEqAeval_2 G X hCoeffIdentity_68
+    have := StepProofs.IsHomogeneousIsSmoothFormCondition.PowerSeriesEval.powerSeriesEqAeval_2 G X hCoeffIdentity_68
     rw [hMvPolynomialEqDegree, HahnSeries.coeff_zero, hfx] at this
     exact this.symm
   obtain ⟨j, hj⟩ : ∃ j, eval x (pderiv j G) ≠ 0 := by
@@ -163,7 +163,7 @@ theorem hHLeOrGt : ArithmeticCondition_481 := by
     push Not at hcon
     exact hx (hMvPolynomialEqZero ℂ (RingHom.id ℂ) x hSubalgebraEqLeTrans hcon)
   have hCoeffNePolynomial : (evalLeUniv G X j).coeff 0 ≠ 0 := by
-    have := StepProofs.IsHomogeneousIsSmoothFormCondition.HomogeneousImpl.powerSeriesEqAeval_2 (pderiv j G) X hCoeffIdentity_68
+    have := StepProofs.IsHomogeneousIsSmoothFormCondition.PowerSeriesEval.powerSeriesEqAeval_2 (pderiv j G) X hCoeffIdentity_68
     rw [hfx] at this
     simp only [evalLeUniv]
     rw [this]
@@ -256,7 +256,7 @@ theorem hHLeOrGt : ArithmeticCondition_481 := by
     intro s t hs hPowEqLeSqrtOfSqLe ht hLogIdentity_12 hhs hFinrankIdentity hWs _ hst
     have hs1 : ‖s‖ < 1 := by linarith
     have ht1Impl : ‖t‖ < 1 := by linarith
-    obtain ⟨τ, hτ⟩ := StepProofs.IsHomogeneousIsSmoothFormCondition.HomogeneousImpl.vIdentity_33 hWs hst
+    obtain ⟨τ, hτ⟩ := StepProofs.IsHomogeneousIsSmoothFormCondition.PowerSeriesEval.vIdentity_33 hWs hst
     rw [(aevalEqEval_42 H' hWcImpl hs hs1).2] at hhs
     rw [(aevalEqEval_42 H' hWcImpl ht ht1Impl).2] at hFinrankIdentity
     have e1 := hNormStrictBound_3 s hs hs1
@@ -265,7 +265,7 @@ theorem hHLeOrGt : ArithmeticCondition_481 := by
         eval (Wf t) Q = τ ^ n * eval (Wf s) Q := by
       intro Q hQ
       rw [hτ, ← mvPolynomialIdentity_119, ← mvPolynomialIdentity_119,
-        StepProofs.IsHomogeneousIsSmoothFormCondition.HomogeneousImpl.aevalEqAlgebraMap_2 hQ]
+        StepProofs.IsHomogeneousIsSmoothFormCondition.PowerSeriesEval.aevalEqAlgebraMap_2 hQ]
     rw [hscImpl H' hHImpl, hscImpl H hH] at e2
     rw [hscImpl H' hHImpl] at hFinrankIdentity
     have hPowNeLeftNeZeroOfMul : τ ^ n ≠ 0 := left_ne_zero_of_mul hFinrankIdentity

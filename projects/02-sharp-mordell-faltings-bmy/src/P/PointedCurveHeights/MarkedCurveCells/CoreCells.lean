@@ -6,7 +6,7 @@ open scoped LaurentSeries
 open HahnSeries (single)
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open GenusImpl NormalForms
+open PointedCurveNormalForms NormalForms
 
 variable {R : Type} [CommRing R] {g n : ℕ}
 
@@ -113,7 +113,7 @@ private lemma CellData.subsemiringDepAlgEquiv (pl : MetricDistPData) (cells : To
   · exact (((pl R g M.toMvPolynomialPolynomialConstBallData hM.1).2 (M.val i) (hM.2 i)).2.1 j).symm
 
 private lemma CellData.genEqAlgebraMap (pl : MetricDistPData) (cells : TopIntSmulSubData) {M : CellData R g n} (hM : M.IsAdmissibleImpl) (μ : Rˣ) :
-    ∃ M' Φ, M'.IsAdmissibleImpl ∧ M.OrderTacticData μ M' ∧ M.subsemiringDep M' μ Φ ∧ ∀ S, M.IsFormImpl S → M'.IsFormImpl S := by
+    ∃ M' Φ, M'.IsAdmissibleImpl ∧ M.OrderTacticData μ M' ∧ M.subsemiringDep M' μ Φ ∧ ∀ S, M.IsNormalForm S → M'.IsNormalForm S := by
   obtain ⟨C', Φ, hC', hscImpl, hiso, hΦ, -, hN, hE⟩ := (cells.rootIff.genusInProof R g M.toMvPolynomialPolynomialConstBallData hM.1).2.2.2.2.1 μ
   have hvImpl : (⟨C', fun i j => (μ : R) ^ j * M.val i j⟩ : CellData R g n).IsAdmissibleImpl :=
     ⟨hC', fun i => isPointGtPow hscImpl hΦ (hM.2 i)⟩

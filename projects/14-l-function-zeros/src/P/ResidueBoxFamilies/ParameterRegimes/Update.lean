@@ -1,7 +1,7 @@
 module
 public import P.ResidueBoxFamilies.ParameterRegimes.IntermediateFieldMvPolynomial
 public import P.ResidueBoxFamilies.ParameterRegimes.FoldlReplicate
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -137,7 +137,7 @@ theorem mulGeSt (zetaInProof_5 : LogIntermediateFieldCondition w sc h η m f θ 
       (by simp) (by simp) (by simp) (by simp) st
     refine ⟨s', fun δ hδ => ?_⟩
     rw [hs']
-    exact artinLSeriesAct (by simp) (by simp) hδ
+    exact productApprox_mono (by simp) (by simp) hδ
   | succ k ih =>
     have hkS : k < S := hk
     obtain ⟨sk, hsk⟩ := ih hkS.le
@@ -200,7 +200,7 @@ theorem mulGeSt (zetaInProof_5 : LogIntermediateFieldCondition w sc h η m f θ 
       (by push_cast; linarith) s1
     refine ⟨s2, fun δ hδ => ?_⟩
     rw [hs2Impl]
-    exact artinLSeriesAct (by push_cast; linarith) (by push_cast; linarith) (hs1 (δ + k * hFieldSimp) (hsk δ hδ))
+    exact productApprox_mono (by push_cast; linarith) (by push_cast; linarith) (hs1 (δ + k * hFieldSimp) (hsk δ hδ))
 
 end SupportMonomialCondition
 

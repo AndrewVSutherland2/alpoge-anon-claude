@@ -79,7 +79,7 @@ def MatrixAnalyticOnNhdCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} 
   ∀ x₁ x₂ Γ (g : FlipCondition e.s.N O), MatrixLiftCondition e a φ x G → IsUnit (coeffEqSum e.H e.μ G) → IsUnit g → matrixPowerSeries e N a a₁ κ₁ j x x₁ Γ →
     matrixPowerSeries e N a a₂ κ₂ j x x₂ (g * Γ) → matrixPowerSeries e 0 a₁ a₂ (κ₂ * κ₁⁻¹) j x₁ x₂ g
 theorem aevalIdentity (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) (mvPolynomialSubring : IsHausdorffCondition) (toAffinePoint : PrimeMatrixCondition) (unitsEqMul : coneInProof_6) (psImpl : InjectiveCondition) (pr : IsMaximalCondition) (tj : RingHomIsUnitCondition) (st : NormedAddCommGroupNormedSpace_12) (mapDomainEqDegree : submoduleInProof_47) : MatrixAnalyticOnNhdCondition :=
-  submoduleAbsLeGt unitsEqMul <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt pr <| submoduleAbsLeGt tj <| submoduleAbsLeGt st <| submoduleAbsLeGt mapDomainEqDegree <| langSilvermanConjectureCanonical fun D 𝒞 p _ e _ h3 _ mapDomainEqDegree _ st _ tj _ pr _ psImpl _ unitsEqMul M countableMvPolynomial a m O _ j φ o N x G
+  submoduleAbsLeGt unitsEqMul <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt pr <| submoduleAbsLeGt tj <| submoduleAbsLeGt st <| submoduleAbsLeGt mapDomainEqDegree <| largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 _ mapDomainEqDegree _ st _ tj _ pr _ psImpl _ unitsEqMul M countableMvPolynomial a m O _ j φ o N x G
     a₁ m₁ a₂ m₂ κ₁ k₁ κ₂ k₂ x₁ x₂ Γ g F h inlInrSubmodule P₁ P₂ => by
   have k := valuationSubringInProof_3 w e.toLoc
   obtain ⟨J, φ₀, I, T, _, ψ, i, z, l, nb, u, e1, e2⟩ := tj M countableMvPolynomial a m O j φ x G (4 * N + 1) (ringHomInProof_2 o)
@@ -117,7 +117,7 @@ def ExistsSinglePowerSeriesCondition : Prop := SubgroupTopCondition_2 fun {D _ p
       (Γ.map PowerSeries.constantCoeff) → matrixPowerSeries e N a a' κ (PowerSeries.C.comp j) x x' Γ
 theorem toEToP (w : SubringCountableCondition) (el : IdealIsAdicCompleteCondition) (mvPolynomialSubring : IsHausdorffCondition) (sr : PrimeLiftCondition) (matrixMulVec : DerivationConditionMCondition) (distIdentity_6 : IsAlgClosedCharZeroCondition_4) (matrixInProof_23 : MatrixLiftCondition_2) (unitsEqMul : coneInProof_6) (psImpl : InjectiveCondition) (pr : IsMaximalCondition) (tj : RingHomIsUnitCondition) (st : NormedAddCommGroupNormedSpace_12)
     (isHomogeneousIdentity : SubgroupEquivMatrixCondition) : ExistsSinglePowerSeriesCondition := submoduleAbsLeGt (toE (toP matrixMulVec)) <| submoduleAbsLeGt (toE (toP distIdentity_6)) <| submoduleAbsLeGt matrixInProof_23 <| submoduleAbsLeGt unitsEqMul <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt pr <| submoduleAbsLeGt tj <| submoduleAbsLeGt st <| submoduleAbsLeGt isHomogeneousIdentity <|
-  langSilvermanConjectureCanonical fun D 𝒞 p _ e _ h3 _ isHomogeneousIdentity _ st _ tj _ pr _ psImpl _ unitsEqMul _ matrixInProof_23 _ distIdentity_6 _ matrixMulVec M countableMvPolynomial a m O _ j φ o N a' m' κ k φ' x x' G G' Γ p1 p2 ⟨isLocalizationAway_4, la, f1⟩
+  largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 _ isHomogeneousIdentity _ st _ tj _ pr _ psImpl _ unitsEqMul _ matrixInProof_23 _ distIdentity_6 _ matrixMulVec M countableMvPolynomial a m O _ j φ o N a' m' κ k φ' x x' G G' Γ p1 p2 ⟨isLocalizationAway_4, la, f1⟩
     ⟨abcAndLogarithmicRadicalBound_7, lb, f2⟩ h cm singleMembership P => by
   have c0 : PowerSeries.constantCoeff.comp φ' = φ.comp PowerSeries.constantCoeff := RingHom.ext fun s => by
     rw [s.eq_X_mul_shift_add_const]; simp [p1, p2, mvPolynomialIsHomogeneous.ne_zero]

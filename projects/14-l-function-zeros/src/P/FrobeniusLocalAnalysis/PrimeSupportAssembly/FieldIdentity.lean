@@ -18,8 +18,8 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 set_option maxHeartbeats 800000 in
 theorem fieldIdentity :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ p : R.supp,
       haveI := subalgebraInProof.neZeroInProof
       (∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb →
@@ -30,8 +30,8 @@ theorem fieldIdentity :
       0 ≤ subalgebraInProof.bMembership p.1 := by
   intro β₀ A a K₀ Q cH
   obtain ⟨c₀, hF⟩ := SubalgebraGamPrimitiveElementData.algebraMapMapRingHom (L := L) β₀ A a K₀ Q cH
-  refine ⟨c₀, fun gamPrimitiveElementConstant_8 hc gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨x₀, hstalk⟩ := hF gamPrimitiveElementConstant_8 hc gam_2 primitiveElementConstantImpl c B
+  refine ⟨c₀, fun gamPrimitiveElementConstant_8 hc gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨x₀, hstalk⟩ := hF gamPrimitiveElementConstant_8 hc gam_2 argumentInProof_152 c B
   refine ⟨max x₀ 3, fun subalgebraInProof R hx p => ?_⟩
   have hx0 : x₀ ≤ subalgebraInProof.x := le_trans (le_max_left _ _) hx
   have hx3 : (3 : ℝ) ≤ subalgebraInProof.x := le_trans (le_max_right _ _) hx

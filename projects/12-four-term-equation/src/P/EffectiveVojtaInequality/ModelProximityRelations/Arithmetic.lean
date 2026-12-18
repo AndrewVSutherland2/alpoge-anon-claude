@@ -1,5 +1,5 @@
 module
-public import P.EffectiveVojtaInequality.VojtaBoundAssembly.CutOutInWeight
+public import P.EffectiveVojtaInequality.VojtaBoundAssembly.JacobianExchange
 
 public section
 
@@ -61,7 +61,7 @@ private theorem dLeMul {R r h s : ℝ} (hR : 1 ≤ R * r) (hr : 0 ≤ r) (hh : 0
     _ = r * (R * h) := by ring
     _ ≤ r * s := mul_le_mul_of_nonneg_left hs hr
 
-theorem arithmeticInProof_12 : AbcStatementRelativeInequalityAt_2 := by
+theorem arithmeticInProof_12 : EliminationStepOfTrichotomy := by
   intro G G' hJImpl next step g σ ν _ _ _ _ ρ S hcard hρ hS F _ _ g' r hg' hr x v c hSubmoduleCompletionWitt isIntegralInProof_181 hV hdisc hc
   have hG := hJImpl.1
   have hCardEqCardLeOfInjective : Fintype.card σ ≤ g := by rw [Fintype.card_sum] at hcard; omega
@@ -89,10 +89,10 @@ theorem arithmeticInProof_12 : AbcStatementRelativeInequalityAt_2 := by
   have hr₁ : 1 ≤ ((G^[2 * g + 1] g' : ℕ) : ℝ) * r :=
     hr.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast bLePow hG _ g') hr0.le)
   have round : ∀ k (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F), k ≤ g → S.CardNatAbsCondition (G^[2 * k] g) →
-      S.RelativeInequalityAt c (x ∘ .inl) → (∀ j, (G' g' : ℝ) * ht (c j) ≤ ∑ l, ht (x l)) →
+      S.IsEtalePoint c (x ∘ .inl) → (∀ j, (G' g' : ℝ) * ht (c j) ≤ ∑ l, ht (x l)) →
       (Exceptional (G' g) (x ∘ .inl) ∨ ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧
-          S'.RelativeInequalityAt c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ r * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card) ∨
-        ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G^[2 * (k + 1)] g) ∧ S'.RelativeInequalityAt c' (x ∘ .inl) ∧
+          S'.IsEtalePoint c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ r * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card) ∨
+        ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G^[2 * (k + 1)] g) ∧ S'.IsEtalePoint c' (x ∘ .inl) ∧
           (∀ j, (G' g' : ℝ) * ht (c' j) ≤ ∑ l, ht (x l)) ∧ S'.T = S.T ∧ S'.U.card < S.U.card := by
     intro k S c hk hS isIntegralInProof_181 hc
     have hgk : g ≤ G^[2 * k] g := bLePow hG _ _
@@ -128,9 +128,9 @@ theorem arithmeticInProof_12 : AbcStatementRelativeInequalityAt_2 := by
         exact elimPos _ (hc j)
       · exact hj
   have key : ∀ m k (S : MvPolynomialSmallAevalIsLeftData σ) (c : S.γ → F), S.U.card ≤ m → k + m ≤ g →
-      S.CardNatAbsCondition (G^[2 * k] g) → S.RelativeInequalityAt c (x ∘ .inl) → (∀ j, (G' g' : ℝ) * ht (c j) ≤ ∑ l, ht (x l)) →
+      S.CardNatAbsCondition (G^[2 * k] g) → S.IsEtalePoint c (x ∘ .inl) → (∀ j, (G' g' : ℝ) * ht (c j) ≤ ∑ l, ht (x l)) →
       Exceptional (G' g) (x ∘ .inl) ∨ ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧
-        S'.RelativeInequalityAt c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ r * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card := by
+        S'.IsEtalePoint c' (x ∘ .inl) ∧ (∀ j, ht (c' j) ≤ r * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card := by
     intro m
     induction m with
     | zero =>

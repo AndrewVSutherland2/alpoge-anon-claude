@@ -52,7 +52,7 @@ theorem starIdentity {T V A S S' : Submodule Ω R} {N m c l J q : ℕ} (a : T * 
   rw [mul_left_comm]
   exact mul_le_mul' le_rfl p'
 variable [CharZero Ω] [Fintype κ] [DecidableEq κ] [Finite ι] {y : κ → R} {D : κ → Derivation Ω R R}
-theorem frames (coeffMembership : UniformBounds.OverRelativeInequalityAtCondition) (isHomogeneousIdentity : subringInProof_4 y D) {m : ℕ} (m0 : 0 < m) (s : ι → R) (h : ∀ j, s j ∈ ratFuncSubmodule D m) : ∃ W : Finset R, ∀ j (O : ValuationSubring R), (∀ c, algebraMap Ω R c ∈ O) →
+theorem frames (coeffMembership : UniformBounds.OverBoundedByJacobianPowCondition) (isHomogeneousIdentity : subringInProof_4 y D) {m : ℕ} (m0 : 0 < m) (s : ι → R) (h : ∀ j, s j ∈ ratFuncSubmodule D m) : ∃ W : Finset R, ∀ j (O : ValuationSubring R), (∀ c, algebraMap Ω R c ∈ O) →
     ∃ (u : κ → R) (a : R), a * evalInProof D u ^ m = s j ∧ (a ∈ O ∧ a ∈ W) ∧ ∀ i, u i ∈ O ∧ u i ∈ W := by
   choose U hU using fun j => UniformBoundedness.Val.existsValuationSubringAlgebraMap (k := Ω) (fun (p : (κ → R) × R) O => p.2 * evalInProof D p.1 ^ m = s j ∧ p.2 ∈ O ∧ ∀ i, p.1 i ∈ O) fun O o => by
     obtain ⟨u, k, l⟩ := coeffMembership Ω R isHomogeneousIdentity.fg κ y D isHomogeneousIdentity m m0 _ (submoduleIff_5.1 (h j)) O o
@@ -81,7 +81,7 @@ theorem powMemUniformBounds (g : R) (z : ι → R) (l : ℕ) {a : R} (h : a ∈ 
     ((mul_pow (span Ω {g}) (span Ω (range z)) l).ge (mul_mem_mul (pow_mem_pow _ (mem_span_singleton_self g) l) h))
   rintro _ ⟨_, rfl, _, ⟨j, rfl⟩, rfl⟩
   exact ⟨j, rfl⟩
-theorem spanLeAevalIdentity (coeffMembership : UniformBounds.OverRelativeInequalityAtCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) (isHomogeneousIdentity : subringInProof_4 y D) (z : ι → R) {l : ℕ} (analyticAtInProof : 0 < l) {g : R} (g0Impl : g ≠ 0) (gt : GT.GeneralType Ω R) (h : ∀ a ∈ insert 1 (range z), g * a ∈ ratFuncSubmodule D l) :
+theorem spanLeAevalIdentity (coeffMembership : UniformBounds.OverBoundedByJacobianPowCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) (isHomogeneousIdentity : subringInProof_4 y D) (z : ι → R) {l : ℕ} (analyticAtInProof : 0 < l) {g : R} (g0Impl : g ≠ 0) (gt : GT.GeneralType Ω R) (h : ∀ a ∈ insert 1 (range z), g * a ∈ ratFuncSubmodule D l) :
     ∃ e, ∀ J, ∃ (M : ℕ) (x : Fin M → R) (θ : R) (N : ℕ), AlgebraicNumbersMatrixIntermediate Ω y (D ·) x θ (e + l * J) N ∧ span Ω (insert 1 (range z)) ^ J ≤ aevalIdentity_2 Ω x := by
   classical
   obtain ⟨Z₀, hZImpl⟩ := id isHomogeneousIdentity.fg

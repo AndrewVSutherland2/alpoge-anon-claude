@@ -24,7 +24,7 @@ theorem exactsGt {α : Type} [LstSubgroupCondition ℂ α] [Fintype κ] {a : α}
 
 set_option synthInstance.maxSize 9999 in
 set_option synthInstance.maxHeartbeats 200000 in
-theorem algebraMapMemEval [Fintype κ] [Fintype κ'] {F : ℕ → ℕ} (r1 : SubringMatrixCondition_5 F) (b : ContainsSpecialLinearImpl R) (l : A 1 R ≤ R') {n k : ℕ} (n1 : Fintype.card κ ≤ R)
+theorem algebraMapMemEval [Fintype κ] [Fintype κ'] {F : ℕ → ℕ} (r1 : SubringMatrixCondition_5 F) (b : IsLarge R) (l : A 1 R ≤ R') {n k : ℕ} (n1 : Fintype.card κ ≤ R)
     (n2Impl : Fintype.card κ' ≤ R) (toNNRealSubmodule : n ≤ R) (powBoundInProof_3 : k ≤ R) {P : MvPolynomial κ ℂ} {P' : MvPolynomial κ' ℂ} (p : matrixInProof_9 R P) (p' : matrixInProof_9 R P')
     {w : κ → ℂ} {w' : κ' → ℂ} {δ c : ℂ} (h : SubmoduleMatrixCondition ℂ R' w w') (h' : SubmoduleMatrixCondition ℂ R' w δ) (i : κ) (j : κ') (z : eval w' P' * w i ^ (k * (n + 1)) ≠ 0)
     (e : c * (eval w' P' * w i ^ (k * (n + 1))) = δ * eval w P * w' j) : SubmoduleMatrixCondition ℂ (F R') w c := by
@@ -41,7 +41,7 @@ theorem algebraMapMemEval [Fintype κ] [Fintype κ'] {F : ℕ → ℕ} (r1 : Sub
 
 section
 variable [Fintype κ] [Fintype κ'] [Fintype ρ] [Fintype ρ'] {G : (ρ → ℂ) × (ρ' → ℂ) → Prop} {Y : (κ' → ℂ) → Prop} {ι' : Φ' → ρ' → κ'}
-  {l : κ'} {w' : κ' → ℂ} (b : ContainsSpecialLinearImpl R) (n2Impl : Fintype.card κ' ≤ R) (toNNRealSubmodule : Fintype.card ρ ≤ R) (powBoundInProof_3 : Fintype.card ρ' ≤ R) (g : ElimCardValuationSubringCondition R G) (y : ElimCardValuationSubringCondition R Y)
+  {l : κ'} {w' : κ' → ℂ} (b : IsLarge R) (n2Impl : Fintype.card κ' ≤ R) (toNNRealSubmodule : Fintype.card ρ ≤ R) (powBoundInProof_3 : Fintype.card ρ' ≤ R) (g : ElimCardValuationSubringCondition R G) (y : ElimCardValuationSubringCondition R Y)
 include b n2Impl toNNRealSubmodule powBoundInProof_3 g y
 
 set_option synthInstance.maxSize 9999 in
@@ -180,7 +180,7 @@ theorem dEq {T : subgroupInProof} (o : SubgroupMatRangeMatData T D) (t : ℂˣ) 
 end
 
 abbrev D0Impl : Dt := ⟨0, ⟨0, (·.elim0), (·.elim0)⟩, 0, Subsingleton.elim _ _, (congrArg PosDef (Matrix.ext (·.elim0))).mp PosDef.one⟩
-theorem zeroLe_5 (b : ContainsSpecialLinearImpl R) : mvPowerSeries_3 D0Impl R := ⟨b, ⟨Nat.zero_le _, (·.elim0)⟩, (·.1.elim0)⟩
+theorem zeroLe_5 (b : IsLarge R) : mvPowerSeries_3 D0Impl R := ⟨b, ⟨Nat.zero_le _, (·.elim0)⟩, (·.1.elim0)⟩
 
 variable {F : ℕ → ℕ} {S : EvenAevalIdentityValuationData}
 theorem mvPolynomialEqAeval (N : ExplicitInequalitiesImpl F S) {D : Dt} {M : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} (s : mvPowerSeries_3 D R) (l : subringInProof M R) (c : D.FiniteDimensionalStarCondition y) (a : MvPolynomialMatrixCondition ℝ R y) :
@@ -194,7 +194,7 @@ theorem mvPolynomialEqAeval (N : ExplicitInequalitiesImpl F S) {D : Dt} {M : ℕ
   exact ⟨s, s0, by simp only [e]⟩
 
 theorem containsSpecialLinearLeTrans_3 (g : submoduleCompletion F) (N : ExplicitInequalitiesImpl F S) : SubringCondition_13 (casesZero F) S := fun D M R y s l c a i j => by
-  have b : ContainsSpecialLinearImpl (F R) := le_trans s.1 (relIntermediateField g 0 R)
+  have b : IsLarge (F R) := le_trans s.1 (relIntermediateField g 0 R)
   obtain z | z := eq_or_ne ((S.C D).θ M y j) 0
   · rw [z, div_zero]; exact subringCard ((starIdentity b).trans (rangeIdentity_2 g 1))
   obtain ⟨G, g1, g2, continuousLinearMapInProof⟩ := mvPolynomialEqAeval N s l c a
@@ -212,7 +212,7 @@ theorem mulIdentity_8 (g : submoduleCompletion F) (N : ExplicitInequalitiesImpl 
   obtain ⟨a, e, v, -⟩ := h.is.aevalIdentity_18
   obtain ⟨ι, v1, v2⟩ := inrGt_3 (θ := fun x => (S.C D').θ M (algebraicIndependentEqZero α (o.pr x))) e v
   have l1 : R ≤ F R := relIntermediateField g 0 R
-  have b : ContainsSpecialLinearImpl (F R) := le_trans s'.1 l1
+  have b : IsLarge (F R) := le_trans s'.1 l1
   have n := (Fintype.card_fin _).trans_le (N.nm D' M R s' lv).r
   refine ⟨fun D'' β M' m' γ η h' sq eq j => ?_, fun y c al => ?_⟩
   · obtain ⟨-, s'', natAbsInProof_2, ms', d', hk'⟩ := h'.sz

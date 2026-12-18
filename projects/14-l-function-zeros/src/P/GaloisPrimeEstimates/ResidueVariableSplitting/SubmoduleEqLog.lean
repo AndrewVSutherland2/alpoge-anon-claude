@@ -67,9 +67,9 @@ theorem distLeCard_19 (hK : ∃ a : K, a ≠ 0 ∧ a ≠ 1) (hq : ∀ α, q α =
   classical
   obtain ⟨hXLeExp, hIsUnitEqBy, hIndep_12⟩ := indepIff.mp indepInProof_38
   obtain ⟨hOneStrictBound_4, hXI⟩ := iffCardSubmoduleIndep.mp hXLeExp
-  set arithmeticRoth : σ → MixedSampleSpace → ℤ := fun α ω => ((submoduleInProof_3 ω k α).val : ℤ) with hAlgebraMapCoeff
-  set Z : ∀ α, MixedSampleSpace → ZMod (P : ℕ) × ZMod (v α) := fun α => pairVariables (submoduleInProof_2 (P : ℕ) (lieLeNorm (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α))))
-    (submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α))) with hZImpl
+  set argumentInProof_131 : σ → MixedSampleSpace → ℤ := fun α ω => ((submoduleInProof_3 ω k α).val : ℤ) with hAlgebraMapCoeff
+  set Z : ∀ α, MixedSampleSpace → ZMod (P : ℕ) × ZMod (v α) := fun α => pairVariables (submoduleInProof_2 (P : ℕ) (lieLeNorm (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α))))
+    (submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α))) with hZImpl
   set Z' : ∀ α, MixedSampleSpace → ZMod (P : ℕ) × ZMod (v α) := fun α => pairVariables (submoduleElimZMod (P : ℕ) n Ω v X submoduleInProof_3 (.inl (k, α)))
     (submoduleElimZMod (P : ℕ) n Ω v X submoduleInProof_3 (.inr α)) with hZ'
   have hIntegrableGt_2 := submoduleGt_12 indepInProof_38
@@ -102,9 +102,9 @@ theorem distLeCard_19 (hK : ∃ a : K, a ≠ 0 ∧ a ≠ 1) (hq : ∀ α, q α =
     nlinarith
   have hper : ∀ α, dist (entropyFiltration W (Z α)) (entropyFiltration W (Z' α)) ≤ 2 * binEntropyBound (2 * τ) T := by
     intro α
-    have overIndep_2 : Indep (X α) (arithmeticRoth α) :=
+    have overIndep_2 : Indep (X α) (argumentInProof_131 α) :=
       Indep.mono hIndep_12 (fun ω ω' h => congrFun h α) (fun ω ω' h => by simp only [hAlgebraMapCoeff, h])
-    have hB := submoduleBound_31 (P := (P : ℕ)) (hOneStrictBound_4 α) (arithmeticRoth := arithmeticRoth α)
+    have hB := submoduleBound_31 (P := (P : ℕ)) (hOneStrictBound_4 α) (argumentInProof_131 := argumentInProof_131 α)
       (fun ω => ⟨by positivity, by simp only [hAlgebraMapCoeff]; exact_mod_cast (submoduleInProof_3 ω k α).val_lt⟩)
     have hC := zModBound_9 (hq α) (hOneStrictBound_4 α) overIndep_2 (B := (P : ℕ))
       (fun ω => ⟨by positivity, by simp only [hAlgebraMapCoeff]; exact_mod_cast (submoduleInProof_3 ω k α).val_lt⟩)

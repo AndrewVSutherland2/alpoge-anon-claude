@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 namespace mulLeOne_8
 
@@ -119,17 +119,17 @@ theorem powBoundInProof_1172 {u : Valuation F Γ} (hu : PlaceImpl K u) (hreg : �
   obtain ⟨y', rfl⟩ : ∃ y', y = z * y' := ⟨y / z, by field_simp⟩
   have hx1 : u x' ≤ 1 := aLeOne_2 hDistLeO (by rw [← map_mul]; exact hxz)
   have hy1 : u y' ≤ 1 := aLeOne_2 hDistLeO (by rw [← map_mul]; exact hyz)
-  have maxWronskianRatio : existsMatrixTrace D γ (z * x') (z * y') z = existsMatrixTrace D γ x' y' 1 / z ^ 5 := by
+  have epImpl : existsMatrixTrace D γ (z * x') (z * y') z = existsMatrixTrace D γ x' y' 1 / z ^ 5 := by
     rw [← mulEqPow_84 D γ hz, mul_one]
   have hp := lamBound_34 D hu hreg hγ hx1 hy1
   have e5 : ∀ a c : F, a / z ^ 5 * (z * c) ^ 5 = a * c ^ 5 := by
     intro a c; rw [mul_pow]; field_simp
   refine ⟨?_, ?_, ?_⟩
-  · rw [maxWronskianRatio, e5, map_mul, map_pow]
+  · rw [epImpl, e5, map_mul, map_pow]
     exact mul_le_one' hp (pow_le_one' hx1 _)
-  · rw [maxWronskianRatio, e5, map_mul, map_pow]
+  · rw [epImpl, e5, map_mul, map_pow]
     exact mul_le_one' hp (pow_le_one' hy1 _)
-  · rw [maxWronskianRatio, div_mul_cancel₀ _ (pow_ne_zero _ hz)]
+  · rw [epImpl, div_mul_cancel₀ _ (pow_ne_zero _ hz)]
     exact hp
 
 theorem powBoundInProof_1249 [CharZero K] {u : Valuation F Γ} (hu : PlaceImpl K u)

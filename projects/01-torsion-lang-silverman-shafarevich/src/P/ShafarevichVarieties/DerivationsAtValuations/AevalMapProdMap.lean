@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.DerivationsAtValuations.RingsPatchesGlobalData
-import P.ShafarevichVarieties.DerivationsAtValuations.RelativeInequalityAt2
+import P.ShafarevichVarieties.DerivationsAtValuations.SpecializesTo
 set_option autoImplicit false
 
 noncomputable section

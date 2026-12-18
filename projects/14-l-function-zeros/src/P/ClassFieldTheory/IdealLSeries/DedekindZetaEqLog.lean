@@ -7,7 +7,7 @@ import P.ClassFieldTheory.IdealLSeries.AckMembershipIdentity
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 import P.ClassFieldTheory.ArtinReciprocity.HasSumGtIdeal
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -269,5 +269,5 @@ end AlgebraMapCondition_5
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory
 

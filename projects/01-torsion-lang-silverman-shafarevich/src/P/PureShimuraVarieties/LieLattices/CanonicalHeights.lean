@@ -32,7 +32,7 @@ def BaseBaseIsAlgebraicYData.GeneralPositionArithmeticAction (σ : ℂ ≃+* ℂ
   ∀ N, 0 < N → ∀ x ∈ B, ∃ x' ∈ S, C.CoreConditionGeneralPosition σ u N x x'
 end Dt
 namespace F
-def CanonicalHeightsImpl : Prop := ∀ (D : Dt) (M : ℕ), (∀ γ, γ ∈ D.subMembership M ↔ ArithmeticActionCondition_2 D.L D.y₀ γ ∧ expSym M γ.1 1) ∧
+def MemCongruenceSubgroupIff : Prop := ∀ (D : Dt) (M : ℕ), (∀ γ, γ ∈ D.subMembership M ↔ ArithmeticActionCondition_2 D.L D.y₀ γ ∧ expSym M γ.1 1) ∧
   ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → D.subsemiringDep D (algebraMapIffMul γ)
 def LieSubmoduleCondition : Prop := ∀ (D : Dt) U y, D.SubSubmoduleCondition U y → (∃ N, D.MatrixSubmoduleCondition U N) ∧ (∀ N, D.MatrixSubmoduleCondition U N ↔ ∃ v, D.AddSubmonoidFormIsHomogeneousData U N v) ∧
   (∃ a ∈ submoduleInProof_2 U, y - a ∈ submoduleInProof_2 (D.cenImpl U)) ∧ D.SubSubmoduleCondition (D.cenImpl U) y ∧ D.IntegralIdentityLogCondition (D.subDep y) y ∧

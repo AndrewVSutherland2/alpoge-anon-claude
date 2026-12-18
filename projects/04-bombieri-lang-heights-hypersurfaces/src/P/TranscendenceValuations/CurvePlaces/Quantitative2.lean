@@ -30,5 +30,5 @@ def UniformlyEncardCondition : Prop := ∀ μ : ℕ → ℕ, Computable μ → U
 def CountImpl : Prop := UniformlyImpl fun {k _ N} σ B K X => (∀ (L : Type) [Field L] [Algebra k L] (ξ : Fin N → L),
   (∀ P, (∀ x ∈ X, eval x P = 0) → aeval ξ P = 0) → GenElimCondition σ k (adjoin k (Set.range ξ))) → (points K X).encard ≤ B
 
-def QuantitativeImpl : Prop := UniformImpl ∧ SmoothImpl ∧ UniformlyEncardCondition ∧ CountImpl
+def UniformSmoothLangCount : Prop := UniformImpl ∧ SmoothImpl ∧ UniformlyEncardCondition ∧ CountImpl
 end UniformPoints

@@ -25,7 +25,7 @@ structure DualDualConditionExpansionData : Prop where
 structure BirationalData : Prop where
   heightConjectureIffRoot_3 : IsNeronSubalgebraCondition
   proper : IsProperValuationSubringCondition
-  localRingImpl : SubalgebraFunctionFieldCondition
+  localRing_formallySmooth : SubalgebraFunctionFieldCondition
   maximalIdealEqLog : NumberFieldSubalgebraCondition_6
   ackGt : ProConditionLogConditionCondition
   up : NumberFieldSubalgebraCondition_2
@@ -62,7 +62,7 @@ theorem hyperbolicGtAck (K : DualDualConditionExpansionData) (S : BirationalData
     (hC : ∀ g M, Real.log (N g M * (δ g M)! ^ (6 * g) : ℕ) - Real.log ((2 * Real.pi) ^ g * √(b g M)) ≤ C₂ g M)
     {C : ℕ → ℕ → ℕ → ℕ} (le : ∀ g n d, rootAck M₁ (fun g => L g * L g) C₁ C₂ g n d ≤ C g n d) :
     IsNeronIsProperCondition ∧ EventuallyFunctionFieldCondition C ∧ NumberFieldAbelianVarietyCondition_7 C :=
-  have ackGt := S.ackGt S.heightConjectureIffRoot_3 S.proper S.localRingImpl S.maximalIdealEqLog
+  have ackGt := S.ackGt S.heightConjectureIffRoot_3 S.proper S.localRing_formallySmooth S.maximalIdealEqLog
   have smooth := S.smooth S.down (S.inlDerivative K.cover K.span K.level K.field K.model S.down) K.factorialCondition_12 K.field
     K.model K.discriminant K.relations _ _ _ _ hθ ((S.theta (S.relationsInProof_2 K.algebraicIndependentIdentity K.spanBound_3 K.form S.formallyUnramifiedLocalization S.up
       (S.powDvdIdeal K.algebraicIndependentIdentity S.formallyUnramifiedLocalization) (S.powEqOne_4 K.abelianSetting_2 (S.taylor S.formallyUnramifiedLocalization))) S.degree S.down L L N δ b hI

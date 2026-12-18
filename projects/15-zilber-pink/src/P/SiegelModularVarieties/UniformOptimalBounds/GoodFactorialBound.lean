@@ -95,7 +95,7 @@ theorem pNeTotalDegree {r k : ℕ} {P : MvPolynomial (Fin (r + 1)) ℂ} (hP : P.
   · simp [h0]
   · rw [map_mul, evalIdentity_382 hP h0, h, mul_zero, mul_zero, map_zero]
 theorem generalPosition_12 (K : Subfield ℂ) {e : ℕ} {P : MvPolynomial (Fin 2) ℂ} (h0 : P ≠ 0) (hP : SubfieldWittVectorCondition K e P) {x : Fin 2 → ℂ}
-    (hx : x 0 ≠ 0) (h : eval x P = 0) : IntermediateFieldAdjoinCondition.GeneralPositionImpl K e {x 1 / x 0} := by
+    (hx : x 0 ≠ 0) (h : eval x P = 0) : IntermediateFieldAdjoinCondition.InExtensionOfDegreeLe K e {x 1 / x 0} := by
   obtain ⟨⟨k, ke, hk⟩, hc⟩ := hP
   let p : Polynomial K := ∑ m ∈ P.support, Polynomial.monomial (m 1) ⟨P.coeff m, hc m⟩
   have ev : ∀ y : Fin 1 → ℂ, Polynomial.aeval (y 0) p = eval (Fin.cons 1 y) P := fun y => by
@@ -111,8 +111,8 @@ theorem generalPosition_12 (K : Subfield ℂ) {e : ℕ} {P : MvPolynomial (Fin 2
   refine (Polynomial.natDegree_le_of_dvd (minpoly.dvd K _ p1) p0).trans (Polynomial.natDegree_sum_le_of_forall_le _ _
     fun m hm => (Polynomial.natDegree_monomial_le _).trans ?_)
   exact ((Finsupp.le_degree 1 m).trans (le_totalDegree hm)).trans (hk.totalDegree_le.trans ke)
-theorem generalPositionCard (K : Subfield ℂ) {ι : Type} (s : Finset ι) (x : ι → ℂ) {n : ℕ} (h : ∀ i, IntermediateFieldAdjoinCondition.GeneralPositionImpl K n {x i}) :
-    IntermediateFieldAdjoinCondition.GeneralPositionImpl K (n ^ s.card) (x '' s) := by
+theorem generalPositionCard (K : Subfield ℂ) {ι : Type} (s : Finset ι) (x : ι → ℂ) {n : ℕ} (h : ∀ i, IntermediateFieldAdjoinCondition.InExtensionOfDegreeLe K n {x i}) :
+    IntermediateFieldAdjoinCondition.InExtensionOfDegreeLe K (n ^ s.card) (x '' s) := by
   classical
   induction s using Finset.induction_on with
   | empty => exact ⟨⊥, inferInstance, by simp, by simp⟩
@@ -239,7 +239,7 @@ theorem rootInProof_14 (x : subgroupRingAut) (zp : SubgroupFormsCondition) (hl :
   have f := (b Γ hΓ V hV).2 δ D e K he hK hc
   exact ⟨rootInProof_7 h f, toFinsetFilter_2 x hl hG hΓ h f, formsToFinset h (x.coeffX_7 g M 𝒯 hl).ne f⟩
 
-theorem abcStatementUniform (x : subgroupRingAut) (zp : SubgroupFormsCondition) (hG : FromBlocksUCondition) (u : SiegelOptimalBounds.UniformImpl) : UniformImpl := fun g => by
+theorem uniform_specialBounds (x : subgroupRingAut) (zp : SubgroupFormsCondition) (hG : FromBlocksUCondition) (u : SiegelOptimalBounds.UniformImpl) : UniformImpl := fun g => by
   obtain ⟨M₀, h₀, h⟩ := ((x.coeffX_16 g).depGt (hG g)).depGt (u g)
   refine ⟨M₀, h₀, fun M hM hd => ?_⟩
   obtain ⟨⟨⟨𝒯, l⟩, ga⟩, C, κ, b⟩ := h M hM hd
@@ -262,13 +262,13 @@ theorem goodFactorialBound (x : subgroupRingAut) (hq : ∀ g M, 0 < M → ∀ T,
   have residueEqZero : (0 : ℝ) < N.polynomialIdentity g := by exact_mod_cast N.polynomialIdentityPos g
   have leCiSupBddAboveRangeLe : FlipConditionCondition g (1 / N.polynomialIdentity g) (E (3 + (40 + 30)) b) := (powBoundInProof_36 g _ b factorialBoundIdentity valuationLtOne.subalgebraBound_2 (one_div_pos.2 residueEqZero)
     (by rw [one_div, inv_inv]; exact_mod_cast valuationLtOne.red.2.2)).mono (castLeRBound le_rfl)
-  have k : 2 * E (3 + (40 + 30)) b + 3 ≤ zilberPinkHeightsIdentity M := by
+  have k : 2 * E (3 + (40 + 30)) b + 3 ≤ ackermannBound M := by
     refine le_trans (polynomialIdentity_2 factorialBoundIdentity (Le.add (Le.mul Le.ackBound (Le.subInProof_2 le_rfl)) Le.ackBound)) ?_
     rw [← hb, addIdentity_3]
     exact (ackBound_12 (lt_ack_right 5 M).le _).trans (ack_le_ack le_rfl (by norm_num))
   clear h e1 e2 hb
   generalize E (3 + (40 + 30)) b = B at c leCiSupBddAboveRangeLe k
-  generalize zilberPinkHeightsIdentity M = κ at k
+  generalize ackermannBound M = κ at k
   obtain ⟨𝔥, n, h1, h2, h3, h4⟩ := c d τ hτ hdegImpl
   obtain ⟨-, t1, t2⟩ := x.coeffX_9 g M _ valuationLtOne.maxIdentity
   obtain ⟨l, -, t3Impl⟩ := t2 τ hτ

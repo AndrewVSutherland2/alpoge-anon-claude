@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.OrderReduction.OrderReductionHypotheses
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.OrderReduction.PadicAlgCl
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.RationalPointApproximation.FamilyOperations.PointsHy
 
 @[expose] public section
@@ -30,7 +30,7 @@ theorem rInProof_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl rInProof_4
     linear_combination h
   have h1 := pointsInProof_2 hν hcp hk ht hR (fun v => e.famBox_2 (ν v) y) hy
   have hlab : ∀ v, CondSuccCondition (e.famBox_2 (ν v) y) (e.famBox_2 (ν v) y') d := fun v =>
-    (hd.comapSubmodule (e.submoduleCondition_3 (ν v))).distDistBound 1 (e.boxInProof_7 (ν v))
+    (hd.comap (e.submoduleCondition_3 (ν v))).distDistBound 1 (e.boxInProof_7 (ν v))
   have h2 := CondSuccCondition.aevalEqAlgebraMap hν hcp hk ht R'' hlab
   have h3 : CondSuccCondition (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R' fun v => e.famBox_2 (ν v) y)
       (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R'' fun v => e.famBox_2 (ν v) y') (d + 4 * o' + 10 / t) := by
@@ -39,6 +39,6 @@ theorem rInProof_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl rInProof_4
     have := (dist_triangle _ _ _).trans (add_le_add (h1 X hX) (h2 X hX))
     have h10Impl : (10 : ℝ) / t = 4 / t + 2 / t + 4 / t := by ring
     linarith
-  exact ((h3.comapSubmodule (e.bijectiveBijectiveIffInjectiveAnd ha wi)).distDistBound 1 (e.boxInProof_6 a wi)).toExtLeMatrix 1 e.boxInProof_4 e.mvPowerSeries_5
+  exact ((h3.comap (e.bijectiveBijectiveIffInjectiveAnd ha wi)).distDistBound 1 (e.boxInProof_6 a wi)).toExtLeMatrix 1 e.boxInProof_4 e.mvPowerSeries_5
 
 end ArtinLSeries.BoxShearEstimates

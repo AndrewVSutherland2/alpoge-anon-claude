@@ -41,7 +41,7 @@ theorem logBound_20 {b₀ b k κ : ℕ} (n δ e : ℕ) (h : 16 ≤ b) (l₀ : b�
 
 theorem top : HImageDisjointAckConditionCondition := fun sp fl _ fr mv lieLeNorm smImpl aevalMemSubmodule_2 F ok n L J M s m sl M0 M3Impl l r θ ζ finsuppAntidiagIffDegree => by
   have g := ok.grImpl.1.tosubmoduleCompletion
-  have b : ContainsSpecialLinearImpl (s + 65536) := le_add_self
+  have b : IsLarge (s + 65536) := le_add_self
   have o : ∀ i, s ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 i := fun i => le_self_add.trans ((monoMvPolynomial g b).up (Nat.zero_le i))
   have subgroupZMod_6 : ∀ i, MatrixDerivationCondition L ((monoMvPolynomial g b).mvPolynomialInProof_3 i) := fun i => ⟨sl.1.trans (o i), fun a j k => (sl.2 a j k).trans (Int.ofNat_le.2 (o i))⟩
   obtain ⟨J', j1Impl, j2Impl⟩ := ok.y0Impl n L _ b (subgroupZMod_6 0) J m

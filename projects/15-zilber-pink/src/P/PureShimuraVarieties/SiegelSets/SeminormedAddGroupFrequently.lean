@@ -54,7 +54,7 @@ theorem powBoundInProof_53 (h : ‖y‖ ≤ a) (l : (a' * (1 + a)) ^ a' ≤ b) :
   le_trans (by unfold natDegreeNeEval_2; push_cast; gcongr) (Nat.cast_le.2 l)
 end
 
-variable (B : ContainsSpecialLinearImpl R)
+variable (B : IsLarge R)
 include B
 theorem asIdealIdentity_2 {S : ℝ → Prop} (h : elimCard R S) (e : ∀ᶠ u in atTop, S u) (l : A 1 R ≤ b) {u : ℝ} (k : b ≤ u := by rfl) : S u :=
   (ForAllDataInProof.mvPolynomialEqLam R B).1 S h e.frequently u ((Nat.cast_le.2 l).trans k)

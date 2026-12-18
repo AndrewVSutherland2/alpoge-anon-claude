@@ -319,9 +319,9 @@ theorem logLeMatrix_4 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperD
     ∀ (ζ₁ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoRow g i₀ kl hMap m m α.2))
       (ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap α)),
     (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) → (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-    Le (zMod_15 (𝓔 := 𝓔) (N₁ := Q)) ξ (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ₁ α).toFamImpl)) δ →
+    Le (zMod_15 (𝓔 := 𝓔) (N₁ := Q)) ξ (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ₁ α).toFamImpl)) δ →
     FamilyOperations.distLeAdd ξ S Λ e → 0 ≤ τ → τ ≤ 1 → ((κ * (m + 1) * N₁ : ℕ) : ℝ) ≤ τ * Q →
-    Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) ξ (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))
+    Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) ξ (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl))
       (2 * δ + 2 * (5 * m * (ResidueFamilyEstimates.oneInProof sc 2 * √((κ * (m + 1) : ℕ) : ℝ))) + e + Λ * toFunToLex τ S) := by
   obtain ⟨c₀, hc₀⟩ := ResidueFamilyEstimates.existsNeZeroLog_2
   refine ⟨c₀, ?_⟩
@@ -340,11 +340,11 @@ theorem logLeMatrix_4 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperD
     exact hc₀ (icoRowLeIcoIndicator α) (hIsRatBound.1 Q' hScIdentity_5 hLtOfLtOfLeIdentity_2).some (hSb.1 Q' hScIdentity_5 hLtOfLtOfLeIdentity_2).some
       (hIsRatBound.1 Q₂ hLogEqLogLeLog_3 hByIdentity_99).some (hζ₁ α) (hζ α) idealAbsNorm_17 hQQ' hByIdentity_785 hByIdentity_99 hLtOfLtOfLeIdentity_2 hByIdentity
   have hpi : Le (fun (a : matrixInProof_2 κ m → ZMod Q) (d : matrixInProof_2 κ m → ZMod N₁) α => ResidueFamilyEstimates.zMod_29 Q N₁ (a α) (d α))
-      (FamImpl.productSubmodules fun α => (ζ₁ α).toFamImpl) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)
+      (FamImpl.pi fun α => (ζ₁ α).toFamImpl) (FamImpl.pi fun α => (ζ α).toFamImpl)
       (Real.sqrt (∑ _α : matrixInProof_2 κ m, ResidueFamilyEstimates.oneInProof sc 2 ^ 2)) :=
     FamilyOperations.actGt_2 (act := fun _ => ResidueFamilyEstimates.zMod_29 Q N₁) hper
   have hch : Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) ξ
-      (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))
+      (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl))
       (2 * δ + 2 * (((5 * m : ℝ≥0) : ℝ) * Real.sqrt (∑ _α : matrixInProof_2 κ m, ResidueFamilyEstimates.oneInProof sc 2 ^ 2)) + e +
         Λ * toFunToLex τ S) :=
     FamilyOperations.actMemRange (act := fun x d => zMod_15 (N₁ := Q) x d)

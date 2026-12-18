@@ -40,26 +40,26 @@ theorem subEqDeg (J : Type) [Fintype J] : ∀ S : J → A.M.Sub ι, (∀ j, A.B.
   · intro J J' _ e ih S hS
     let := Fintype.ofEquiv J' e.symm
     rw [← e.sum_comp, ← ih _ fun j => hS (e j)]
-    refine degIdentity_8 A ((Equiv.refl ι).prodCongr e) (SubmoduleSystem.GeneratedBy.productSubmodules fun j => hS (e j)) fun x => ?_
+    refine degIdentity_8 A ((Equiv.refl ι).prodCongr e) (SubmoduleSystem.GeneratedBy.pi fun j => hS (e j)) fun x => ?_
     rw [submoduleSystemIff, submoduleSystemIff]
     exact (e.forall_congr_right (q := fun j => (fun i => x (i, j)) ∈ (S j).1)).symm
   · exact fun S _ => (degEqZero_3 A _).trans Finset.sum_empty.symm
   · intro J _ ih S hS
     have hS' : ∀ j, A.B.toGaussianGeometry.IsStepGenerated (S (some j)) := fun j => hS _
-    rw [Fintype.sum_option, ← ih _ hS', ← A.dg.directSumSubmodules _ _ (hS none) (SubmoduleSystem.GeneratedBy.productSubmodules hS')]
+    rw [Fintype.sum_option, ← ih _ hS', ← A.dg.directSumSubmodules _ _ (hS none) (SubmoduleSystem.GeneratedBy.pi hS')]
     let e : ι ⊕ ι × J ≃ ι × Option J :=
       { toFun := Sum.elim (fun i => (i, none)) fun p => (p.1, some p.2)
         invFun := fun p => p.2.elim (.inl p.1) fun j => .inr (p.1, j)
         left_inv := by rintro (i | p) <;> rfl
         right_inv := by rintro ⟨i, _ | j⟩ <;> rfl }
-    refine degIdentity_8 A e (SubmoduleSystem.GeneratedBy.directSumSubmodules (hS none) (SubmoduleSystem.GeneratedBy.productSubmodules hS')) fun x => ?_
-    rw [submoduleSystemIff, directSumSubmodulesIffInl, submoduleSystemIff, Option.forall]
+    refine degIdentity_8 A e (SubmoduleSystem.GeneratedBy.directSumSubmodules (hS none) (SubmoduleSystem.GeneratedBy.pi hS')) fun x => ?_
+    rw [submoduleSystemIff, directSumIffInl, submoduleSystemIff, Option.forall]
     rfl
 
 theorem degIdentity_3 {U : ι → A.M.Sub Unit} (h : ∀ j, A.B.toGaussianGeometry.IsStepGenerated (U j)) :
     A.dg.deg (BinaryForms.piSubspace U) = ∑ j, A.dg.deg (U j) := by
   rw [← subEqDeg A ι U h]
-  refine degIdentity_8 A (Equiv.uniqueProd ι Unit) (SubmoduleSystem.GeneratedBy.productSubmodules h) fun x => ?_
+  refine degIdentity_8 A (Equiv.uniqueProd ι Unit) (SubmoduleSystem.GeneratedBy.pi h) fun x => ?_
   rw [submoduleSystemIff, BinaryForms.iffEquivIdentity]
   rfl
 

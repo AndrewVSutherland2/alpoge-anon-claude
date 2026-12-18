@@ -20,7 +20,7 @@ theorem spanInProof_4 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
   exact key _ fun α hα => hu α (Finset.mem_toList.1 hα)
 
 theorem finsuppSingle_23 {p m : ℕ} (a c : ℕ) (i : ℕ) :
-    ConstantHAbcStatementCondition (Finsupp.single a 1) (isHomogeneousMemAlgebraMap (basisVec c : VectorModPow p m) i) := by
+    IsHomogeneous (Finsupp.single a 1) (isHomogeneousMemAlgebraMap (basisVec c : VectorModPow p m) i) := by
   refine le_antisymm (le_trans (le_inf le_rfl ?_) (le_iSup (fun d => isHomogeneousMemAlgebraMap (basisVec c : VectorModPow p m) i ⊓ subringInProof_44 p m _ d)
     ((Finsupp.single a 1 : ℕ →₀ ℤ) c))) (iSup_le fun _ => inf_le_left)
   refine Submodule.span_le.2 (Set.singleton_subset_iff.2 (Submodule.smul_mem _ _ ?_))

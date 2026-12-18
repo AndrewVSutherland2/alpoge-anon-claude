@@ -8,7 +8,7 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsCenteredEquiv
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ → ℕ} [∀ α, NeZero (q α)]
@@ -31,4 +31,4 @@ def rangeIndicator_3 (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) (r : ℕ)
 def filterIndicator (g : TendstoFinsetSumCondition) (U : Finset ℕ) (r : ℕ) (l : ℕ) : ℕ → ℝ → ℝ≥0 := fun j μ =>
   ∑ i ∈ U.filter (· < g.K), ((r - (l + j) : ℕ) : ℝ≥0) / (r : ℝ≥0) • (g.tendstoGtElimDistinct i).indicator 1 μ
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

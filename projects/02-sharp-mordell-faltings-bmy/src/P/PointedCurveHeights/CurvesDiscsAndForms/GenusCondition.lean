@@ -65,7 +65,7 @@ def PerfectFieldTranscendentalCondition : Prop := ∀ (k K : Type) [Field k] [Pe
       ∀ u : K, k⟮u⟯ = ⊤ → (j u).order < 0 → ValuationSubringAlgebraMapCondition j u ∧ (j u).order = -1
 
 def StepSubmoduleSystemCondition : Prop := NumberFieldFinitePlaceCondition_44 fun {F K} _ _ _ _ g w _ j => ∀ (V : ValuationSubring K) (φ : V), EqvSetoidCondition g w.1 φ →
-  ∃ (μ : Fˣ) (Φ : F⸨X⸩ ≃ₐ[F] F⸨X⸩), GenusImpl.CoeffCondition_4 μ Φ ∧
+  ∃ (μ : Fˣ) (Φ : F⸨X⸩ ≃ₐ[F] F⸨X⸩), PointedCurveNormalForms.CoeffCondition_4 μ Φ ∧
     (∀ f, ValuationSubringAlgebraMapCondition j f → (f ∈ V ↔ ∀ n, w ((Φ (j f)).coeff n) ≤ 1)) ∧ ∀ n : ℕ, 2 * g ≤ n → ∃ f : V, ValuationSubringAlgebraMapCondition j f.1 ∧
       (Φ (j f.1)).order = -(n : ℤ) ∧ (Φ (j f.1)).leadingCoeff = 1 ∧ (0 < n → OrderCondition g w.1 j f)
 

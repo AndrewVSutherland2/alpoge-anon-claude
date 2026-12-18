@@ -8,7 +8,7 @@ import P.ClassFieldTheory.IdealLSeries.NotSubgroupGal
 import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqSubmonoidDep
 import P.ClassFieldTheory.IdealLSeries.DifferentiableNeValuationIdentity
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -60,4 +60,4 @@ theorem idealGal_5 {K L : Type} [Field K] [NumberField K] [Field L] [NumberField
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

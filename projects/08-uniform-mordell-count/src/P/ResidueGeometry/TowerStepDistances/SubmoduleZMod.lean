@@ -44,7 +44,7 @@ theorem submoduleZModIdentity_29 [W.IsDense] {Γ : Type} {Z : MixedSampleSpace �
   rw [distBoundUIdentityEq hi (submoduleInjective_2 _ _) hN ha (submoduleMatrix_75 l ρ hy hu), submoduleZModIdentity_10 l ρ hy hu]
 end Defs
 
-variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ} {T : TowerConstantsImpl W n lam η}
+variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ} {T : DigitLevelRules W n lam η}
   {j : ℕ} (hj : j < n) {q : ℕ} [NeZero q] {δ m : ℝ} {yo : (MixedSampleSpace → ZMod q) → W.M.F} (hy : Eqv yo)
   (hP : SubmoduleZModIndepLamData T j δ m yo) (hm : 2 * (p : ℝ) ^ (n + 1) ≤ m) (l ρ : ℝ≥0)
 include hj hP hm
@@ -92,11 +92,11 @@ theorem submoduleZModSubmodule_3 : DistSubmoduleCondition (ρ * δ) (submoduleZM
     rw [mvPolynomialEqDet, indepIndepGtEq hi hLamEqLamSubmodule submoduleZMod_2 (submoduleMatrix_33 hy (posGt_3 hY) (by traceDivisibilityY) ρ)
       (submoduleMatrix_33 eqvSubmodule (indepIff.1 hY).1 (submoduleInjective _ _) l), (entropyFiltration_pair_and_orthogonal_of_indep (indepInProof_2 hi (submoduleInjective _ _))).1,
       boxIdentity]
-  have statement_eq_proof_type : entropyFiltration W (pairVariables E₀ (mvPolynomialPolynomial_2 X (lieLeNorm E₀))) = entropyFiltration W (pairVariables E₀ X) := by
+  have argumentInProof_159 : entropyFiltration W (pairVariables E₀ (mvPolynomialPolynomial_2 X (lieLeNorm E₀))) = entropyFiltration W (pairVariables E₀ X) := by
     refine leAntisymmSetoidBoundEq (by traceDivisibilityY) fun ω ω' e => ?_
     simp only [pairVariables, Prod.mk.injEq, mvPolynomialPolynomial_2, lieLeNorm] at e ⊢
     exact ⟨e.1, by simpa [e.1] using e.2⟩
-  rw [merge p₁ i₁, merge p₀ i₀, statement_eq_proof_type]
+  rw [merge p₁ i₁, merge p₀ i₀, argumentInProof_159]
   refine (distBound_18 _ _ _).trans ?_
   rw [RadialMetricAction.distIdentity]
   refine mul_le_mul_of_nonneg_left ?_ ρ.coe_nonneg

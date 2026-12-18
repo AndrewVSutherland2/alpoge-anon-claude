@@ -11,7 +11,7 @@ public import P.GaloisPrimeEstimates.ModulusChanges.ZModLeCard
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -25,7 +25,7 @@ theorem zModLeMatrix_4 (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTop
       sc.ω.EvalGtNcardCondition (1 / 10) fun P =>
         ∀ E : ν × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.ScCondition P sc.n sc.τ E V →
           dist (w.polynomialIdentity P (matrixInProof_19.toNNReal • x))
-            (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n ((matrixInProof_19.toNNReal • a) i) (E i)) ≤ matrixInProof_19 * sc.e := by
+            (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n ((matrixInProof_19.toNNReal • a) i) (E i)) ≤ matrixInProof_19 * sc.e := by
   letI : DecidableEq ν := fun a b => Classical.propDecidable (a = b)
   letI : DecidableEq (L ≃ₐ[ℚ] L) := fun a b => Classical.propDecidable (a = b)
   obtain ⟨spanUniv_33, ⟨y, hy, hdy⟩, hDepGtIdentity⟩ := hx
@@ -55,7 +55,7 @@ theorem zModLeMatrix_4 (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTop
 theorem submoduleZMod_66 {w : PairMemDomUpperData L} {c : ℕ} (hc : 2 ≤ c) {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} (hAddLeFoldl : w.RpowNonnegCondition c sc g)
     (hω : w.subalgebraInProof sc.ω) {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀] [Fintype σ₁] [DecidableEq σ₁]
     {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14] {N : ℕ} [NeZero N]
-    {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl) :
+    {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130) :
     ∀ P ∈ sc.ω.S, ∃ E : Option (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
       w.ScCondition P sc.n (sc.τ / 4) E divisorsImage.V := by
   classical
@@ -94,23 +94,23 @@ theorem submoduleZMod_66 {w : PairMemDomUpperData L} {c : ℕ} (hc : 2 ≤ c) {s
     have : (1 : ℝ) ≤ ((P : ℕ) : ℝ) := by exact_mod_cast (P.2.one_lt).le
     exact one_le_pow₀ this
   obtain ⟨hQ, hLogEqMulLeMulOfNonnegLeft⟩ := hQb (.inr j)
-  have hAevalGtElim : (0 : ℝ) ≤ (AlgebraicNumbersImpl (.inr j) : ℝ) := by positivity
-  have polynomialCondition_12 : (AlgebraicNumbersImpl (.inr j) : ℝ) ≤ N := le_trans (le_mul_of_one_le_right hAevalGtElim isPreconnectedInProof_12) algebraicNumbersInr
-  have hPQ : ((P : ℕ) : ℝ) ^ sc.n * (g.β * sc.T) ^ c ≤ AlgebraicNumbersImpl (.inr j) := by
+  have hAevalGtElim : (0 : ℝ) ≤ (argumentInProof_130 (.inr j) : ℝ) := by positivity
+  have polynomialCondition_12 : (argumentInProof_130 (.inr j) : ℝ) ≤ N := le_trans (le_mul_of_one_le_right hAevalGtElim isPreconnectedInProof_12) algebraicNumbersInr
+  have hPQ : ((P : ℕ) : ℝ) ^ sc.n * (g.β * sc.T) ^ c ≤ argumentInProof_130 (.inr j) := by
     calc ((P : ℕ) : ℝ) ^ sc.n * (g.β * sc.T) ^ c ≤ sc.Y ^ sc.n * (g.β * sc.T) ^ c := by gcongr
-      _ ≤ AlgebraicNumbersImpl (.inr j) := hQ
+      _ ≤ argumentInProof_130 (.inr j) := hQ
   have hMaxEqPowLePowRight_2 : (0 : ℝ) ≤ (g.β * sc.T) ^ c := by positivity
   have hm : (P : ℕ) ^ sc.n ≤ N := by
     have : ((P : ℕ) : ℝ) ^ sc.n ≤ N := by
       calc ((P : ℕ) : ℝ) ^ sc.n = ((P : ℕ) : ℝ) ^ sc.n * 1 := (mul_one _).symm
         _ ≤ ((P : ℕ) : ℝ) ^ sc.n * (g.β * sc.T) ^ c := by gcongr; exact one_le_pow₀ logInProof_149
-        _ ≤ AlgebraicNumbersImpl (.inr j) := hPQ
+        _ ≤ argumentInProof_130 (.inr j) := hPQ
         _ ≤ N := polynomialCondition_12
     exact_mod_cast this
   obtain ⟨E', hInfinitePlaceIdentity, hZMod_19, hDerivation⟩ := zModLeCard hZImpl hm (w.linearIndependentMemSubmodule 1)
     (fun τ' : L ≃ₐ[ℚ] L => (w.primesZMod P errInProof_14 sc.n).comp (MulSemiringAction.toRingHom (L ≃ₐ[ℚ] L) (𝓞 L) τ'))
     (w.bijectiveGtMulSemiringAction errInProof_14 sc.n) hX hXZ hV (by convert squarefreeInProof_10)
-  have hQe : Real.exp 1 ≤ (AlgebraicNumbersImpl (.inr j) : ℝ) := by
+  have hQe : Real.exp 1 ≤ (argumentInProof_130 (.inr j) : ℝ) := by
     have hExpIdentity_2 : Real.exp 1 ≤ 3 := by
       have := Real.exp_one_lt_d9
       linarith
@@ -119,14 +119,14 @@ theorem submoduleZMod_66 {w : PairMemDomUpperData L} {c : ℕ} (hc : 2 ≤ c) {s
       _ ≤ g.β * sc.T := le_mul_of_one_le_left (by linarith) hAddBound_15
       _ ≤ (g.β * sc.T) ^ c := hBaseIdentity_6
       _ ≤ ((P : ℕ) : ℝ) ^ sc.n * (g.β * sc.T) ^ c := le_mul_of_one_le_left hMaxEqPowLePowRight_2 hAddEqHsucc
-      _ ≤ AlgebraicNumbersImpl (.inr j) := hPQ
-  have logInProof_152 : (1 : ℝ) ≤ Real.log (AlgebraicNumbersImpl (.inr j)) := by
+      _ ≤ argumentInProof_130 (.inr j) := hPQ
+  have logInProof_152 : (1 : ℝ) ≤ Real.log (argumentInProof_130 (.inr j)) := by
     rw [Real.le_log_iff_exp_le (by linarith [Real.exp_pos 1])]
     exact hQe
   have hd0Impl : (0 : ℝ) ≤ (Fintype.card w.D : ℝ) := by positivity
   have hdT : (Fintype.card w.D : ℝ) ≤ sc.T := by
     calc (Fintype.card w.D : ℝ) = (Fintype.card w.D : ℝ) * 1 := (mul_one _).symm
-      _ ≤ (Fintype.card w.D : ℝ) * Real.log (AlgebraicNumbersImpl (.inr j)) := mul_le_mul_of_nonneg_left logInProof_152 hd0Impl
+      _ ≤ (Fintype.card w.D : ℝ) * Real.log (argumentInProof_130 (.inr j)) := mul_le_mul_of_nonneg_left logInProof_152 hd0Impl
       _ ≤ sc.T := hLogEqMulLeMulOfNonnegLeft
   have hNpos : (0 : ℝ) < N := by
     have : (0 : ℝ) < (N : ℕ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
@@ -142,7 +142,7 @@ theorem submoduleZMod_66 {w : PairMemDomUpperData L} {c : ℕ} (hc : 2 ≤ c) {s
       _ = ((P : ℕ) : ℝ) ^ sc.n * (4 * g.β * sc.T) := by ring
       _ ≤ ((P : ℕ) : ℝ) ^ sc.n * ((g.β * sc.T) ^ c * sc.T ^ c) := by gcongr
       _ = (((P : ℕ) : ℝ) ^ sc.n * (g.β * sc.T) ^ c) * sc.T ^ c := by ring
-      _ ≤ (AlgebraicNumbersImpl (.inr j) : ℝ) * sc.T ^ c := by gcongr
+      _ ≤ (argumentInProof_130 (.inr j) : ℝ) * sc.T ^ c := by gcongr
       _ ≤ N := algebraicNumbersInr
   have hErrBound : (Fintype.card w.D : ℝ) * (((P : ℕ) ^ sc.n : ℕ) : ℝ) / N ≤ sc.τ / 4 := by
     push_cast
@@ -192,4 +192,4 @@ theorem submoduleZMod_66 {w : PairMemDomUpperData L} {c : ℕ} (hc : 2 ≤ c) {s
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

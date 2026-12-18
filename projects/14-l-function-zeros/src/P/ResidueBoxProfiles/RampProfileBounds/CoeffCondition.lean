@@ -8,7 +8,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.MeasureTheoryMonoTheory
+namespace ArtinLSeries.ProductFamilyEstimates.MeasureTheoryMonoTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework RadialMetricAction ArtinLSeries.FamilyOperations
 
@@ -18,4 +18,4 @@ theorem coeffCondition_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type}
   obtain ⟨u, hu, hd⟩ := h X hX
   exact ⟨u, hu.mono hR, hd⟩
 
-end ArtinLSeries.CutOutInWeightImpl.MeasureTheoryMonoTheory
+end ArtinLSeries.ProductFamilyEstimates.MeasureTheoryMonoTheory

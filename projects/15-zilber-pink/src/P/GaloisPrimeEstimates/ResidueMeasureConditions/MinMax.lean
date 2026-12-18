@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LeMulOfOneLeLeftMinTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeMulOfOneLeLeftMinTheory
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.InvAntiLeMulOfOneLeRightTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -80,4 +80,4 @@ def minMax_6 (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumConditio
   hPowBound_2 := (min_le_right _ _).trans (powBoundInProof_188 sc.tEqLeSelfPowLe cS).2
   hPowBound := hΛ
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LeMulOfOneLeLeftMinTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeMulOfOneLeLeftMinTheory

@@ -130,7 +130,7 @@ theorem boxGtPow (c₁ : ℕ) :
   obtain ⟨κ, hLogIdentity_6⟩ : ∃ κ : ℝ, κ = sc.e + 4 * toFunToLex (2 * τ') sc.T := ⟨_, rfl⟩
   obtain ⟨SubgroupSubgroupOfCarrier, hNatDegreeEqLeAntisymm⟩ : ∃ SubgroupSubgroupOfCarrier : σ → Nat.Primes → Prop, SubgroupSubgroupOfCarrier = fun (α : σ) (P : Nat.Primes) => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
       ZModCondition_2 τ' E (lieLeNorm fun o => e.mvPolynomialDvdAeval u (B o) α) →
-        dist (w.A.reduceFiltration P ((J α).Y fun o => e.mvPolynomialDvdAeval u (B o) α)) (w.coneImpl P sc.n (st α) E) ≤ κ := ⟨_, rfl⟩
+        dist (w.A.reduceFiltration P ((J α).Y fun o => e.mvPolynomialDvdAeval u (B o) α)) (w.localDigitFiltration P sc.n (st α) E) ≤ κ := ⟨_, rfl⟩
   have hMatrixBound_9 : ∀ α ∈ (Finset.univ : Finset σ), sc.ω.EvalGtNcardCondition sc.e (SubgroupSubgroupOfCarrier α) := by
     intro α _
     have h := (realInProof_100 α).names _ (submoduleConditionGt_5 e u hB α)
@@ -159,17 +159,17 @@ theorem boxGtPow (c₁ : ℕ) :
       E' = fun α o => e.mvPolynomialDvdAeval (q := fun _ => (P : ℕ) ^ sc.n) u (fun β => E β o) α := ⟨_, rfl⟩
   have hZModConditionEqMono : IsUniformLocal fun o α => E' α o := by rw [hEImpl]; exact hSupportSupLeMul
   have hd1Impl : ∀ α, dist (w.A.reduceFiltration P ((J α).Y fun o => e.mvPolynomialDvdAeval u (B o) α))
-      (w.coneImpl P sc.n (st α) (E' α)) ≤ κ := by
+      (w.localDigitFiltration P sc.n (st α) (E' α)) ≤ κ := by
     intro α
     have h := hnm α (Finset.mem_univ α)
     simp only [hNatDegreeEqLeAntisymm] at h
     refine h (E' α) ⟨artinLSeriesGt hZModConditionEqMono α, ?_⟩
     rw [hEImpl]
     exact (hValuePos_60 α).trans isSymmInProof_33
-  have hc : ∀ α, w.coneImpl P sc.n (st α) (E' α) =
+  have hc : ∀ α, w.localDigitFiltration P sc.n (st α) (E' α) =
       (w.core P).evalEqZero_2 (spanRange (w.sys P naturalInProof_35) sc.n (st α) (E' α)) := by
     intro α
-    simp [PairMemDomUpperData.coneImpl, naturalInProof_35]
+    simp [PairMemDomUpperData.localDigitFiltration, naturalInProof_35]
   obtain ⟨ℒ, coneInProof_45, hmem, -, -⟩ := (w.sys P naturalInProof_35).matrixEqZero_5 hZModConditionEqMono
   have hSpanRangeIdentity_10 : ∀ α, spanRange (w.sys P naturalInProof_35) sc.n (st α) (E' α) ∈ ℒ := fun α =>
     hmem α _ (Cone.coneSpanRange _ (J α).of_applyInProof)
@@ -194,13 +194,13 @@ theorem boxGtPow (c₁ : ℕ) :
             (fun ω => E (e.up π) ω + ((u : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E (e.lo π) ω) ⊞₂
           spanRange (w.sys P naturalInProof_35) sc.n (st (e.lo π)) (E (e.lo π)))
         (fun i => spanRange (w.sys P naturalInProof_35) sc.n (st (e (Sum.inr i))) (E (e (Sum.inr i)))))) =
-      boxSum Finset.univ fun α => w.coneImpl P sc.n (st α) (E' α) := by
+      boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (st α) (E' α) := by
     simp only [hc]
     rw [← spanIdentity_10, spanIdentity_128 coneInProof_45 e _ hSpanRangeIdentity_10]
     simp only [hupImpl, hlo, hidImpl]
   rw [hEqImpl, hY]
   have h2 : dist (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y fun o => e.mvPolynomialDvdAeval u (B o) α))
-      (boxSum Finset.univ fun α => w.coneImpl P sc.n (st α) (E' α)) ≤ ∑ _α ∈ (Finset.univ : Finset σ), κ :=
+      (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (st α) (E' α)) ≤ ∑ _α ∈ (Finset.univ : Finset σ), κ :=
     (distBound_28 _ _ _).trans (Finset.sum_le_sum fun α _ => hd1Impl α)
   have hk := powBoundInProof_466 hT hM1
   have hk0Impl : 0 ≤ toFunToLex (2 * τ') sc.T := Real.sqrt_nonneg _
@@ -215,7 +215,7 @@ theorem boxGtPow (c₁ : ℕ) :
   have h4 := logLePow_12 c₁ hT
   have htriImpl := dist_triangle (w.A.reduceFiltration P (boxSum Finset.univ fun α => (J α).Y fun o => e.mvPolynomialDvdAeval u (B o) α))
     (boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y fun o => e.mvPolynomialDvdAeval u (B o) α))
-    (boxSum Finset.univ fun α => w.coneImpl P sc.n (st α) (E' α))
+    (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (st α) (E' α))
   linarith
 
 end ArtinLSeries.BoxTileEstimates.LeDivSelfInvLeCommTheory

@@ -22,7 +22,7 @@ theorem subEqCard_2 (X : M.Sub Unit) : rank (M := M) (X.pow ι) = Fintype.card �
   simpa [rank, subEqBot_8, ENNReal.toReal_mul] using
     congrArg ENNReal.toReal (M.toMeasuredSubmoduleSystem.relEqCard ι X ⊥)
 
-theorem comapSubmoduleInfLeInfLeft (X : M.Sub Unit) (t : Matrix κ ι R) (A : M.Sub ι) :
+theorem comapInfLeInfLeft (X : M.Sub Unit) (t : Matrix κ ι R) (A : M.Sub ι) :
     rank (M := M) (A ⊓ X.pow ι) ≤
       rank (M := M) (A ⊓ comap t ⊥ ⊓ X.pow ι) + rank (M := M) (A.map t ⊓ X.pow κ) := by
   rw [inf_right_comm]
@@ -31,20 +31,20 @@ theorem comapSubmoduleInfLeInfLeft (X : M.Sub Unit) (t : Matrix κ ι R) (A : M.
   rw [subCardEq, subCardEq] at h
   linarith [rank_eq_rank_map_add_rank_inf_ker t (A ⊓ X.pow ι)]
 
-theorem comapSubmoduleEqSub_2 (t : Matrix κ ι R) (B : M.Sub κ) :
+theorem comapEqSub_2 (t : Matrix κ ι R) (B : M.Sub κ) :
     rank (M := M) (⊤ : M.Sub ι) + rank (M := M) (B ⊓ map t ⊤) =
       rank (M := M) (B.comap t) + rank (M := M) (map t ⊤) := by
   have h₁ := rank_eq_rank_map_add_rank_inf_ker t (⊤ : M.Sub ι)
   have h₂ := rank_eq_rank_map_add_rank_inf_ker t (comap t B)
-  rw [← top_inf_eq (comap t B), comapSubmoduleIdentity_2, inf_assoc, ← comapSubmoduleIdentity_3, inf_bot_eq] at h₂
+  rw [← top_inf_eq (comap t B), comapIdentity_2, inf_assoc, ← comapIdentity_3, inf_bot_eq] at h₂
   simp only [top_inf_eq, inf_comm _ B] at h₁ h₂
   linarith
 
-theorem comapSubmoduleLeInf (X : M.Sub Unit) (t : Matrix κ ι R) (B : M.Sub κ) :
+theorem comapLeInf (X : M.Sub Unit) (t : Matrix κ ι R) (B : M.Sub κ) :
     rank (M := M) (⊤ ⊓ X.pow ι) + rank (M := M) (B ⊓ map t ⊤ ⊓ X.pow κ) ≤
       rank (M := M) (B.comap t ⊓ X.pow ι) + rank (M := M) (map t ⊤ ⊓ X.pow κ) := by
   have h₂ := rank_eq_rank_map_add_rank_inf_ker t (X.pow ι ⊓ comap t B)
-  rw [comapSubmoduleIdentity_2, inf_assoc, ← comapSubmoduleIdentity_3, inf_bot_eq, inf_comm _ B] at h₂
+  rw [comapIdentity_2, inf_assoc, ← comapIdentity_3, inf_bot_eq, inf_comm _ B] at h₂
   have h₃ := RealValuedLattice.subLeAdd B (le_inf (monoIdentity t le_top) (arithmeticActionSumMemLe t X))
   simp only [subCardEq] at h₃
   rw [top_inf_eq, inf_comm (comap t B), inf_assoc B]
@@ -178,16 +178,16 @@ theorem addBound_281 (x : M.F) (A B : M.Sub ι) :
   linarith [FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe (sup_le (inf_le_inf_right (SubmoduleSystem.Sub.pow ι X) (le_sup_left (b := B)))
     (inf_le_inf_right (SubmoduleSystem.Sub.pow ι X) (le_sup_right (a := A))))]
 
-theorem comapSubmoduleBound_8 (x : M.F) (t : Matrix κ ι R) (A : M.Sub ι) :
+theorem comapBound_8 (x : M.F) (t : Matrix κ ι R) (A : M.Sub ι) :
     stepSub x A ≤ stepSub x (A ⊓ comap t ⊥ : M.Sub ι) + stepSub x (A.map t : M.Sub κ) := by
   simpa [subEqZero_17] using integralAdd (x := x) (B := (⊥ : M.Sub ι))
-    (fun X => by simpa [FiniteMassSubmoduleSystem.rank_bot] using comapSubmoduleInfLeInfLeft X t A)
+    (fun X => by simpa [FiniteMassSubmoduleSystem.rank_bot] using comapInfLeInfLeft X t A)
     (by rw [FiniteMassSubmoduleSystem.rank_bot, FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker t A]; ring)
 
-theorem subLeComapSubmodule (x : M.F) (t : Matrix κ ι R) (B : M.Sub κ) :
+theorem subLeComap (x : M.F) (t : Matrix κ ι R) (B : M.Sub κ) :
     stepSub x (⊤ : M.Sub ι) + stepSub x (B ⊓ map t ⊤ : M.Sub κ) ≤
       stepSub x (B.comap t : M.Sub ι) + stepSub x (map t ⊤ : M.Sub κ) :=
-  integralAdd (fun X => comapSubmoduleLeInf X t B) (comapSubmoduleEqSub_2 t B)
+  integralAdd (fun X => comapLeInf X t B) (comapEqSub_2 t B)
 
 theorem valueEqZero_301 {𝒰 : Set (M.Sub Unit)} {x : M.F} (hm : x.firstMoment = 0)
     (le : ∀ (ι : Type) [Fintype ι] (S : M.Sub ι), GeneratedBy 𝒰 ι S → stepSub x S ≤ 0)
@@ -198,13 +198,13 @@ theorem valueEqZero_301 {𝒰 : Set (M.Sub Unit)} {x : M.F} (hm : x.firstMoment 
   | @inf ι _ A B hA hB hIhy ihBImpl | @sup ι _ A B hA hB hIhy ihBImpl =>
     linarith [addBound_281 x A B, le _ _ (hA.sup hB), le _ _ (hA.inf hB)]
   | @map ι κ _ _ t A hA hIhy =>
-    linarith [comapSubmoduleBound_8 x t A, le _ _ (SubmoduleSystem.GeneratedBy.map t hA),
+    linarith [comapBound_8 x t A, le _ _ (SubmoduleSystem.GeneratedBy.map t hA),
       le _ _ (hA.inf (SubmoduleSystem.GeneratedBy.comap t (SubmoduleSystem.GeneratedBy.bot _)))]
   | @comap ι κ _ _ t B hB ihBImpl =>
     have htop := subEqCard_5 (ι := ι) x
     have hT : SubmoduleSystem.GeneratedBy 𝒰 κ (SubmoduleSystem.Sub.map t ⊤) := SubmoduleSystem.GeneratedBy.map t (SubmoduleSystem.GeneratedBy.top ι)
     rw [hm, mul_zero] at htop
-    linarith [subLeComapSubmodule x t B, addBound_281 x B (SubmoduleSystem.Sub.map t ⊤),
+    linarith [subLeComap x t B, addBound_281 x B (SubmoduleSystem.Sub.map t ⊤),
       le _ _ hT, le _ _ (hB.sup hT), le _ _ (SubmoduleSystem.GeneratedBy.comap t hB)]
 
 private theorem matrixEqZero_168 {𝒰 : Set (M.Sub Unit)} {x : M.F}

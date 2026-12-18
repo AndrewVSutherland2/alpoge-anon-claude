@@ -60,7 +60,7 @@ structure RootParFinrankBoundJacData.Pt {R : Type} [CommRing R] [Algebra K R] {s
   f : R →ₐ[K] A
   x : B → Fin s → WittVector p A
   subMembership : ∀ β i, (x β i).coeff 0 = f (𝒯.ξ β i)
-  statement_eq_proof_type : ∀ β ≠ 𝒯.root, ∀ i ≠ 𝒯.pos β, ∀ j ≤ m, (x (𝒯.par β) i).coeff j = (x β i).coeff j
+  par_coeff_eq : ∀ β ≠ 𝒯.root, ∀ i ≠ 𝒯.pos β, ∀ j ≤ m, (x (𝒯.par β) i).coeff j = (x β i).coeff j
   rel : ∀ β h, ∀ j ≤ m, (wittVector_22 p K (fun o : Option (Fin s) => o.elim (x (𝒯.par β) (𝒯.pos β)) (x β))
       (𝒯.E β h).P).coeff j = 0
 def aevalInlIdentity (R : Type) [CommRing R] {s : ℕ} (m : ℕ) (e : Fin s → ℤ) (i₀ : Fin s) :

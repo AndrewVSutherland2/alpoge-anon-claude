@@ -15,7 +15,7 @@ public import P.ResidueConePoints.ProfileSpans.MeasurableGe
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl
+namespace ArtinLSeries.ProfileConeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
@@ -194,4 +194,4 @@ theorem measurableGe_2 (hf : OfSupportFiniteCoeCondition p n ϖ f) {k : ℕ} (hk
         min (centerInvariantNeNoneIffExists r (k + 1) (polynomialInProof_3 r (r - (k + 1)) (k + 1) f) i j μ) (c i μ) :=
   MeasurableFromNatMinLeMinRightTheory.measurableGe_2 hf hk
 
-end ArtinLSeries.IsSaturatedImpl
+end ArtinLSeries.ProfileConeEstimates

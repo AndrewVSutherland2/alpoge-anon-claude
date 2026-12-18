@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermFunctionFields
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 open Equiv
 
 namespace TwoAdicUniformBounds
@@ -5595,14 +5595,14 @@ theorem addLeMax_39 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivati
     rw [map_mul]; exact mul_le_mul' le_rfl h
   · exact le_max_of_le_right (mul_le_mul' le_rfl h)
 
-theorem powLeMax_28 {L artinLSeriesFilter f mu Θ H0 H2 J0Impl NumberFieldIsCMCondition TrdegOverCondition G CutOutInWeightContainsSpecial : Γ} (hL : L ≠ 0) (rEqZero : f ≠ 0)
-    (hf1 : f < 1) (hT : artinLSeriesFilter < L) (hmuImpl : mu ≤ 1) (hMuNeZero : mu ≠ 0)
+theorem powLeMax_28 {L argumentInProof_135 f mu Θ H0 H2 J0Impl NumberFieldIsCMCondition TrdegOverCondition G CutOutInWeightContainsSpecial : Γ} (hL : L ≠ 0) (rEqZero : f ≠ 0)
+    (hf1 : f < 1) (hT : argumentInProof_135 < L) (hmuImpl : mu ≤ 1) (hMuNeZero : mu ≠ 0)
     (hG : (mu * G) ^ 2 = Θ * mu * L ^ 2)
-    (hJ2 : NumberFieldIsCMCondition ≤ max (G ^ 2) (max (artinLSeriesFilter ^ 2) ((f * L) ^ 2)))
-    (countInProof : f * L ^ 2 ≤ max H2 (max NumberFieldIsCMCondition (max (artinLSeriesFilter ^ 2) (max (f ^ 2 * L ^ 2)
-      (max (f * L * artinLSeriesFilter) (L * artinLSeriesFilter))))))
-    (hMaxBound_2 : TrdegOverCondition ≤ max (mu * f * L) (mu * artinLSeriesFilter)) (hJ0Impl : J0Impl ≤ max ((mu * G) ^ 2) (TrdegOverCondition ^ 2))
-    (expSymElim : L * (mu * artinLSeriesFilter) ≤ max H0 (max J0Impl (max (TrdegOverCondition ^ 2) (max ((mu * f) ^ 2 * L ^ 2)
+    (hJ2 : NumberFieldIsCMCondition ≤ max (G ^ 2) (max (argumentInProof_135 ^ 2) ((f * L) ^ 2)))
+    (countInProof : f * L ^ 2 ≤ max H2 (max NumberFieldIsCMCondition (max (argumentInProof_135 ^ 2) (max (f ^ 2 * L ^ 2)
+      (max (f * L * argumentInProof_135) (L * argumentInProof_135))))))
+    (hMaxBound_2 : TrdegOverCondition ≤ max (mu * f * L) (mu * argumentInProof_135)) (hJ0Impl : J0Impl ≤ max ((mu * G) ^ 2) (TrdegOverCondition ^ 2))
+    (expSymElim : L * (mu * argumentInProof_135) ≤ max H0 (max J0Impl (max (TrdegOverCondition ^ 2) (max ((mu * f) ^ 2 * L ^ 2)
       (mu * f * L * TrdegOverCondition)))))
     (inlInr_2 : H0 ^ 7 ≤ CutOutInWeightContainsSpecial * (L ^ 2) ^ 7 * mu ^ 4) (N2 : mu ^ 4 * H2 ^ 7 ≤ CutOutInWeightContainsSpecial * (L ^ 2) ^ 7) :
     (mu * f) ^ 7 ≤ max CutOutInWeightContainsSpecial (Θ ^ 7) := by
@@ -5620,19 +5620,19 @@ theorem powLeMax_28 {L artinLSeriesFilter f mu Θ H0 H2 J0Impl NumberFieldIsCMCo
         _ = (mu * G) ^ 2 := (mul_pow mu G 2).symm
         _ = Θ * (mu * L ^ 2) := by rw [hG, mul_assoc]
     exact le_of_mul_le_mul_right h' (zero_lt_iff.2 (mul_ne_zero hMuNeZero hL2))
-  have matrixMembership_3 : f * L ^ 2 ≤ H2 ∨ f * L ^ 2 ≤ G ^ 2 ∨ f * L ^ 2 ≤ L * artinLSeriesFilter := by
+  have matrixMembership_3 : f * L ^ 2 ≤ H2 ∨ f * L ^ 2 ≤ G ^ 2 ∨ f * L ^ 2 ≤ L * argumentInProof_135 := by
     have supportLeLog : f ^ 2 * L ^ 2 < f * L ^ 2 := by
       have : f ^ 2 < f := by
         calc f ^ 2 = f * f := sq f
           _ < f * 1 := mul_lt_mul_of_pos_left hf1 (zero_lt_iff.2 rEqZero)
           _ = f := mul_one f
       exact mul_lt_mul_of_pos_right this (zero_lt_iff.2 hL2)
-    have hPowEqBy_556 : artinLSeriesFilter ^ 2 ≤ L * artinLSeriesFilter := by
-      calc artinLSeriesFilter ^ 2 = artinLSeriesFilter * artinLSeriesFilter := sq artinLSeriesFilter
-        _ ≤ L * artinLSeriesFilter := mul_le_mul' hT.le le_rfl
-    have hMulEqBy_190 : f * L * artinLSeriesFilter ≤ L * artinLSeriesFilter := by
+    have hPowEqBy_556 : argumentInProof_135 ^ 2 ≤ L * argumentInProof_135 := by
+      calc argumentInProof_135 ^ 2 = argumentInProof_135 * argumentInProof_135 := sq argumentInProof_135
+        _ ≤ L * argumentInProof_135 := mul_le_mul' hT.le le_rfl
+    have hMulEqBy_190 : f * L * argumentInProof_135 ≤ L * argumentInProof_135 := by
       rw [mul_assoc]; exact mul_le_of_le_one_left' hf1.le
-    have key : f * L ^ 2 ≤ max (max H2 (max (G ^ 2) (L * artinLSeriesFilter))) (f ^ 2 * L ^ 2) := by
+    have key : f * L ^ 2 ≤ max (max H2 (max (G ^ 2) (L * argumentInProof_135))) (f ^ 2 * L ^ 2) := by
       refine countInProof.trans (max_le ?_ (max_le ?_ (max_le ?_ (max_le ?_ (max_le ?_ ?_)))))
       · exact le_max_of_le_left (le_max_left _ _)
       · refine hJ2.trans (max_le ?_ (max_le ?_ ?_))
@@ -5650,33 +5650,33 @@ theorem powLeMax_28 {L artinLSeriesFilter f mu Θ H0 H2 J0Impl NumberFieldIsCMCo
         · exact Or.inr (Or.inl h)
         · exact Or.inr (Or.inr h)
     · exact absurd (lt_of_le_of_lt h supportLeLog) (lt_irrefl _)
-  have withBotRecBotCoe : artinLSeriesFilter ≠ 0 →
-      L * (mu * artinLSeriesFilter) ≤ max H0 (max ((mu * G) ^ 2) ((mu * f) ^ 2 * L ^ 2)) := by
+  have withBotRecBotCoe : argumentInProof_135 ≠ 0 →
+      L * (mu * argumentInProof_135) ≤ max H0 (max ((mu * G) ^ 2) ((mu * f) ^ 2 * L ^ 2)) := by
     intro hT0Impl
-    have hMulLeT : mu * artinLSeriesFilter ≠ 0 := mul_ne_zero hMuNeZero hT0Impl
-    have hMulNeMulNeZero_8 : L * (mu * artinLSeriesFilter) ≠ 0 := mul_ne_zero hL hMulLeT
-    have b1Impl : (mu * artinLSeriesFilter) ^ 2 < L * (mu * artinLSeriesFilter) := by
-      calc (mu * artinLSeriesFilter) ^ 2 = (mu * artinLSeriesFilter) * (mu * artinLSeriesFilter) := sq _
-        _ < (mu * artinLSeriesFilter) * L := mul_lt_mul_of_pos_left
+    have hMulLeT : mu * argumentInProof_135 ≠ 0 := mul_ne_zero hMuNeZero hT0Impl
+    have hMulNeMulNeZero_8 : L * (mu * argumentInProof_135) ≠ 0 := mul_ne_zero hL hMulLeT
+    have b1Impl : (mu * argumentInProof_135) ^ 2 < L * (mu * argumentInProof_135) := by
+      calc (mu * argumentInProof_135) ^ 2 = (mu * argumentInProof_135) * (mu * argumentInProof_135) := sq _
+        _ < (mu * argumentInProof_135) * L := mul_lt_mul_of_pos_left
             (lt_of_le_of_lt (mul_le_of_le_one_left' hmuImpl) hT) (zero_lt_iff.2 hMulLeT)
-        _ = L * (mu * artinLSeriesFilter) := mul_comm _ _
-    have b2Impl : mu * f * L * (mu * artinLSeriesFilter) < L * (mu * artinLSeriesFilter) := by
-      calc mu * f * L * (mu * artinLSeriesFilter) = (mu * f) * (L * (mu * artinLSeriesFilter)) := by ac_rfl
-        _ < 1 * (L * (mu * artinLSeriesFilter)) := mul_lt_mul_of_pos_right hMulEqLtOfLeOfLt_2 (zero_lt_iff.2 hMulNeMulNeZero_8)
-        _ = L * (mu * artinLSeriesFilter) := one_mul _
-    have hW : max ((mu * artinLSeriesFilter) ^ 2) (mu * f * L * (mu * artinLSeriesFilter)) < L * (mu * artinLSeriesFilter) := max_lt b1Impl b2Impl
+        _ = L * (mu * argumentInProof_135) := mul_comm _ _
+    have b2Impl : mu * f * L * (mu * argumentInProof_135) < L * (mu * argumentInProof_135) := by
+      calc mu * f * L * (mu * argumentInProof_135) = (mu * f) * (L * (mu * argumentInProof_135)) := by ac_rfl
+        _ < 1 * (L * (mu * argumentInProof_135)) := mul_lt_mul_of_pos_right hMulEqLtOfLeOfLt_2 (zero_lt_iff.2 hMulNeMulNeZero_8)
+        _ = L * (mu * argumentInProof_135) := one_mul _
+    have hW : max ((mu * argumentInProof_135) ^ 2) (mu * f * L * (mu * argumentInProof_135)) < L * (mu * argumentInProof_135) := max_lt b1Impl b2Impl
     have sq1Impl : (mu * f * L) ^ 2 = (mu * f) ^ 2 * L ^ 2 := mul_pow _ _ 2
-    have ptsEqSub : TrdegOverCondition ^ 2 ≤ max ((mu * f) ^ 2 * L ^ 2) ((mu * artinLSeriesFilter) ^ 2) := by
+    have ptsEqSub : TrdegOverCondition ^ 2 ≤ max ((mu * f) ^ 2 * L ^ 2) ((mu * argumentInProof_135) ^ 2) := by
       rw [← sq1Impl]; exact powLeMax_61 hMaxBound_2
-    have matrixInProof_243 : mu * f * L * TrdegOverCondition ≤ max ((mu * f) ^ 2 * L ^ 2) (mu * f * L * (mu * artinLSeriesFilter)) := by
+    have matrixInProof_243 : mu * f * L * TrdegOverCondition ≤ max ((mu * f) ^ 2 * L ^ 2) (mu * f * L * (mu * argumentInProof_135)) := by
       rcases le_max_iff.1 hMaxBound_2 with h | h
       · refine le_max_of_le_left ?_
         calc mu * f * L * TrdegOverCondition ≤ mu * f * L * (mu * f * L) := mul_le_mul' le_rfl h
           _ = (mu * f * L) ^ 2 := (sq _).symm
           _ = _ := sq1Impl
       · exact le_max_of_le_right (mul_le_mul' le_rfl h)
-    have key : L * (mu * artinLSeriesFilter) ≤ max (max H0 (max ((mu * G) ^ 2) ((mu * f) ^ 2 * L ^ 2)))
-        (max ((mu * artinLSeriesFilter) ^ 2) (mu * f * L * (mu * artinLSeriesFilter))) := by
+    have key : L * (mu * argumentInProof_135) ≤ max (max H0 (max ((mu * G) ^ 2) ((mu * f) ^ 2 * L ^ 2)))
+        (max ((mu * argumentInProof_135) ^ 2) (mu * f * L * (mu * argumentInProof_135))) := by
       refine expSymElim.trans (max_le ?_ (max_le ?_ (max_le ?_ (max_le ?_ ?_))))
       · exact le_max_of_le_left (le_max_left _ _)
       · refine hJ0Impl.trans (max_le ?_ ?_)
@@ -5704,45 +5704,45 @@ theorem powLeMax_28 {L artinLSeriesFilter f mu Θ H0 H2 J0Impl NumberFieldIsCMCo
         _ = CutOutInWeightContainsSpecial * (L ^ 2) ^ 7 := one_mul _
     exact le_trans (le_of_mul_le_mul_right h7 (zero_lt_iff.2 hPowNePowNeZero_7)) (le_max_left _ _)
   · exact hMaxIdentity_64 (hMulEqBy_232 h)
-  · have hFLNePolynomial : f * L ≤ artinLSeriesFilter := by
-      have : (f * L) * L ≤ artinLSeriesFilter * L := by
+  · have hFLNePolynomial : f * L ≤ argumentInProof_135 := by
+      have : (f * L) * L ≤ argumentInProof_135 * L := by
         calc (f * L) * L = f * L ^ 2 := by rw [sq L, mul_assoc]
-          _ ≤ L * artinLSeriesFilter := h
-          _ = artinLSeriesFilter * L := mul_comm _ _
+          _ ≤ L * argumentInProof_135 := h
+          _ = argumentInProof_135 * L := mul_comm _ _
       exact le_of_mul_le_mul_right this (zero_lt_iff.2 hL)
-    have hT0Impl : artinLSeriesFilter ≠ 0 := fun h0 => by
+    have hT0Impl : argumentInProof_135 ≠ 0 := fun h0 => by
       rw [h0] at hFLNePolynomial
       exact mul_ne_zero rEqZero hL (le_antisymm hFLNePolynomial zero_le)
     rcases le_max_iff.1 (withBotRecBotCoe hT0Impl) with h' | h'
     · have h7 : (mu * f) ^ 7 * (L ^ 2) ^ 7 ≤ CutOutInWeightContainsSpecial * (L ^ 2) ^ 7 := by
         calc (mu * f) ^ 7 * (L ^ 2) ^ 7 = (mu * (f * L) * L) ^ 7 := by
               rw [← mul_pow]; congr 1; rw [sq L]; ac_rfl
-          _ ≤ (L * (mu * artinLSeriesFilter)) ^ 7 := by
+          _ ≤ (L * (mu * argumentInProof_135)) ^ 7 := by
               apply pow_le_pow_left₀ zero_le
-              calc mu * (f * L) * L ≤ mu * artinLSeriesFilter * L := by gcongr
-                _ = L * (mu * artinLSeriesFilter) := by ac_rfl
+              calc mu * (f * L) * L ≤ mu * argumentInProof_135 * L := by gcongr
+                _ = L * (mu * argumentInProof_135) := by ac_rfl
           _ ≤ H0 ^ 7 := pow_le_pow_left₀ zero_le h' 7
           _ ≤ CutOutInWeightContainsSpecial * (L ^ 2) ^ 7 * mu ^ 4 := inlInr_2
           _ ≤ CutOutInWeightContainsSpecial * (L ^ 2) ^ 7 := mul_le_of_le_one_right' (pow_le_one₀ zero_le hmuImpl)
       exact le_trans (le_of_mul_le_mul_right h7 (zero_lt_iff.2 hPowNePowNeZero_7)) (le_max_left _ _)
     · rcases le_max_iff.1 h' with h'' | h''
       · refine hMaxIdentity_64 ?_
-        have h3 : artinLSeriesFilter * (mu * L) ≤ (Θ * L) * (mu * L) := by
-          calc artinLSeriesFilter * (mu * L) = L * (mu * artinLSeriesFilter) := by ac_rfl
+        have h3 : argumentInProof_135 * (mu * L) ≤ (Θ * L) * (mu * L) := by
+          calc argumentInProof_135 * (mu * L) = L * (mu * argumentInProof_135) := by ac_rfl
             _ ≤ (mu * G) ^ 2 := h''
             _ = (Θ * L) * (mu * L) := by rw [hG, sq           L]; ac_rfl
-        have hTvImpl : artinLSeriesFilter ≤ Θ * L :=
+        have hTvImpl : argumentInProof_135 ≤ Θ * L :=
           le_of_mul_le_mul_right h3 (zero_lt_iff.2 (mul_ne_zero hMuNeZero hL))
         have hf : f ≤ Θ := le_of_mul_le_mul_right (hFLNePolynomial.trans hTvImpl) (zero_lt_iff.2 hL)
         exact hmf.trans hf
       · exfalso
-        have h4 : (mu * f) ^ 2 * L ^ 2 < L * (mu * artinLSeriesFilter) := by
+        have h4 : (mu * f) ^ 2 * L ^ 2 < L * (mu * argumentInProof_135) := by
           calc (mu * f) ^ 2 * L ^ 2 = (mu * f) * (L * (mu * (f * L))) := by
                 rw [sq (mu * f), sq L]; ac_rfl
-            _ ≤ (mu * f) * (L * (mu * artinLSeriesFilter)) := by gcongr
-            _ < 1 * (L * (mu * artinLSeriesFilter)) := mul_lt_mul_of_pos_right hMulEqLtOfLeOfLt_2
+            _ ≤ (mu * f) * (L * (mu * argumentInProof_135)) := by gcongr
+            _ < 1 * (L * (mu * argumentInProof_135)) := mul_lt_mul_of_pos_right hMulEqLtOfLeOfLt_2
                 (zero_lt_iff.2 (mul_ne_zero hL (mul_ne_zero hMuNeZero hT0Impl)))
-            _ = L * (mu * artinLSeriesFilter) := one_mul _
+            _ = L * (mu * argumentInProof_135) := one_mul _
         exact absurd (lt_of_le_of_lt h'' h4) (lt_irrefl _)
 
 theorem powLeMax_50 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
@@ -8291,8 +8291,8 @@ theorem gamLePow_3 (hG : placeMax) {K F : Type} [Field K] [IsAlgClosed K] [CharZ
     rw [hMulIdentity_353, map_div₀, hlam, div_pow] at ofNatCond_2
     have hPowIdentity_463 : w (((u 0 + u 1) / u 3) * jjImpl D δ (u 1 / u 3) ((u 0 + u 1) / u 3)) ^ 2 = Θ * L ^ 2 :=
       (div_eq_iff (pow_ne_zero 2 hL0Impl)).1 ofNatCond_2
-    have maxMinorValuationRatio := subLeSubringIdentity_9 D degreeEqPow hw2Impl (div_ne_zero h1 h3) filterInProof_54
-    rw [← neg_div] at maxMinorValuationRatio
+    have elimBound_2 := subLeSubringIdentity_9 D degreeEqPow hw2Impl (div_ne_zero h1 h3) filterInProof_54
+    rw [← neg_div] at elimBound_2
     have hle2 : w ((u 0 + u 1) / u 3) * w (jjImpl D δ (-u 1 / u 3) ((u 0 + u 1) / u 3)) ≤
         max (w (((u 0 + u 1) / u 3) * jjImpl D δ (u 1 / u 3) ((u 0 + u 1) / u 3))) (w (((u 0 + u 1) / u
             3) * subringIdentity D ((u 0 + u 1) / u 3))) := by
@@ -8303,7 +8303,7 @@ theorem gamLePow_3 (hG : placeMax) {K F : Type} [Field K] [IsAlgClosed K] [CharZ
               + u 1) / u 3)) := by ring
       rw [e]
       refine (w.map_add _ _).trans (max_le_max le_rfl ?_)
-      rw [map_mul, map_mul]; exact mul_le_mul' le_rfl maxMinorValuationRatio
+      rw [map_mul, map_mul]; exact mul_le_mul' le_rfl elimBound_2
     refine (pow_le_pow_left₀ zero_le hle2 14).trans ?_
     rcases le_total (w (((u 0 + u 1) / u 3) * jjImpl D δ (u 1 / u 3) ((u 0 + u 1) / u 3))) (w (((u 0 +
         u 1) / u 3) * subringIdentity D ((u 0 + u 1) / u 3))) with hh | hh

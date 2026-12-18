@@ -241,7 +241,7 @@ theorem powBoundInProof_460 {j S c m e n l k V : ℕ} (a : e ≤ n) (b : j ≤ S
     _ ≤ _ := (Nat.mul_le_mul_left _ ((powBoundInProof_11 _ _).trans (Nat.mul_le_mul_left _ h))).trans_eq (by
       generalize k + 1 = u, 2 * n + 1 = v; ring)
 
-theorem singleMembershipMulIdentity (ch : N.EqvSymCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (cn : BasisAevalIdentityCondition) (matrixInProof_30 : IsCompactIsOpenCondition) (valuationLePow : ComputableUniformlyCondition) (co : IntermediateFieldAdjoinCondition.SubMembershipArithmeticAction) (ackBound_3 : SiegelModularVarieties.CardBallCondition) : ConeConditionSubringCondition := by
+theorem singleMembershipMulIdentity (ch : N.EqvSymCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (cn : BasisAevalIdentityCondition) (matrixInProof_30 : IsCompactIsOpenCondition) (valuationLePow : ComputableUniformlyCondition) (co : IntermediateFieldAdjoinCondition.SubMembershipArithmeticAction) (ackBound_3 : SiegelModularVarieties.CardBallCondition) : ConeConditionSubringCondition := by
   intro tr normLeR _ nu hl singleMembership polynomialMvPolynomial supportEqUpdate nd mulIdentity_5 addBound_2 D₀ s₀ n
   obtain ⟨c₁, H₁⟩ := subIdentity_39 cn tr singleMembership nd s₀ n
   obtain ⟨c₂, -, H₂⟩ := nu n

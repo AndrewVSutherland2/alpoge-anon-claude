@@ -53,11 +53,11 @@ theorem nullConditionMatrix_4 {z : A.M.F} {r : ℕ} (hz : BinaryForms.IsIntegerS
       rw [hz.1 a]
       refine le_bot_iff.1 ((z.anti ?_).trans hz.2.2.le)
       exact_mod_cast Int.add_one_le_iff.2 ha
-    exact nullConditionIffSub.2 ⟨SubmoduleSystem.Sub.comapSubmoduleIff.2 (hbot.trans bot_le), hbot.trans bot_le⟩
+    exact nullConditionIffSub.2 ⟨SubmoduleSystem.Sub.comapIff.2 (hbot.trans bot_le), hbot.trans bot_le⟩
   refine nullConditionIffSub.2 ⟨?_, ?_⟩
   · rw [subInProof_37, BinaryForms.piSubspace]
     refine le_iInf fun j => ?_
-    rw [SubmoduleSystem.Sub.comapSubmoduleIff]
+    rw [SubmoduleSystem.Sub.comapIff]
     erw [SubmoduleSystem.Sub.comapEqV]
     have e : @HMul.hMul (Matrix Unit (Fin (2 * r + 1)) ℚ) (Matrix (Fin (2 * r + 1)) Unit ℚ) (Matrix Unit Unit ℚ) _
         (fun _ i => @ite ℚ (i = j) (Classical.propDecidable _) 1 0) (matrixInProof_626 x r a N) =
@@ -77,7 +77,7 @@ theorem nullConditionMatrix_4 {z : A.M.F} {r : ℕ} (hz : BinaryForms.IsIntegerS
       refine SubmoduleSystem.Sub.xMembership_4.2 fun y hy => ?_
       rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, actIdentity, arithmeticActionEqEval]
       exact (z.step _).1.smul_mem _ (SubmoduleSystem.Sub.xMembership_4.1 (hS.trans hle) y hy)
-    · rw [zero_smul, SubmoduleSystem.Sub.comapSubmoduleEqTop]
+    · rw [zero_smul, SubmoduleSystem.Sub.comapEqTop]
       exact le_top
   · have e : matrixInProof_110 x r * matrixInProof_626 x r a N = N • 1 := by
       ext u v
@@ -90,7 +90,7 @@ theorem nullConditionMatrix_4 {z : A.M.F} {r : ℕ} (hz : BinaryForms.IsIntegerS
         simp only [matrixInProof_626, Matrix.of_apply]
         rw [ite_eq_right fun h => hNeInProof (Fin.ext (by simp only; omega)), mul_zero]
       · simp
-    rw [e, sub_self, SubmoduleSystem.Sub.comapSubmoduleEqTop]
+    rw [e, sub_self, SubmoduleSystem.Sub.comapEqTop]
     exact le_top
 
 variable {lam r : ℕ → ℕ} {c : ℕ} {z : ℕ → A.M.F} {x : ℕ → ℚ} {ξ : ℝ}

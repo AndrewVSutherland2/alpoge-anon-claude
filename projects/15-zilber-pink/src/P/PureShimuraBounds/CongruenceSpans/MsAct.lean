@@ -54,7 +54,7 @@ theorem inrGt_3 {D : Dt} {o : SubgroupMatRangeMatData T D} {C : D.BaseBaseIsAlge
     exact ⟨fun z => let ⟨i, n⟩ := m.valueNeZero_12 x; n (by rw [q, z, zero_mul]), q⟩
 set_option synthInstance.maxSize 9999 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem matrixGt_84 (B : ContainsSpecialLinearImpl R) (L : matrixInProof_25 T T') {e : m.κ → ℕ} {Y : Type} {U : Set Y} {r r' a a' : ℕ} {θ : Y → Fin r → ℂ} {θ' : Y → Fin r' → ℂ}
+theorem matrixGt_84 (B : IsLarge R) (L : matrixInProof_25 T T') {e : m.κ → ℕ} {Y : Type} {U : Set Y} {r r' a a' : ℕ} {θ : Y → Fin r → ℂ} {θ' : Y → Fin r' → ℂ}
     {f : m.κ → Fin a → Fin r} {f' : m'.κ → Fin a' → Fin r'} {π : T'.X → Y} (p : ∀ x, π x ∈ U) (injectiveIdentity : ∀ y ∈ U, ∃ x, ∀ u : ℂˣ, π (u • x) = y)
     (v : ∀ x, ∃ s ≠ 0, ∀ i, inlEqPow m (L.l x) i = s * ∏ k, θ (π x) (f i k)) (v' : ∀ x, ∃ s ≠ 0, ∀ i, inlEqPow m' x i = s * ∏ k, θ' (π x) (f' i k))
     (g : ElimCardValuationSubringCondition R (MatrixCardCondition U θ' θ)) (l : r ≤ R ∧ r' ≤ R ∧ a ≤ R ∧ a' ≤ R ∧ Fintype.card m.κ ≤ R ∧ Fintype.card m'.κ ≤ R ∧ ∀ i, e i ≤ R) :

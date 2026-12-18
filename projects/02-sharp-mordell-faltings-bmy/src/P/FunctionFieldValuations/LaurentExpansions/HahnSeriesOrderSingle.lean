@@ -1,5 +1,5 @@
 import P.FunctionFieldValuations.LaurentExpansions.Points
-import P.PointedCurveHeights.CurvesAndFunctionFields.AbcAndLogarithmicRadicalBound
+import P.PointedCurveHeights.CurvesAndFunctionFields.PowerSeriesValuationSubring
 
 noncomputable section
 namespace Arithmetic.FunctionFieldValuations.LaurentExpansions

@@ -23,8 +23,8 @@ theorem addLeN_2 (H : SpaceIsCompactCondition.OrderReductionHypotheses e x y w n
 theorem minIdentity (H : SpaceIsCompactCondition.OrderReductionHypotheses e x y w n i₀) {i : ℕ} (hi : n ≤ i) : SpaceIsCompactCondition.T e x y w i = 0 :=
   (SpaceIsCompactCondition.valueEqZero_114 H).2 i (by omega)
 
-theorem valueEqZero_460 (H : SpaceIsCompactCondition.OrderReductionHypotheses e x y w n i₀) {i : ℕ} (hi : n ≤ i) : SpaceIsCompactCondition.zilberPinkHeightsIdentity e x y w i = 0 := by
-  unfold SpaceIsCompactCondition.zilberPinkHeightsIdentity
+theorem valueEqZero_460 (H : SpaceIsCompactCondition.OrderReductionHypotheses e x y w n i₀) {i : ℕ} (hi : n ≤ i) : SpaceIsCompactCondition.cappedT e x y w i = 0 := by
+  unfold SpaceIsCompactCondition.cappedT
   rw [minIdentity H hi]
   split_ifs
   · rfl

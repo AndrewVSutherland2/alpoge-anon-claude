@@ -2,7 +2,7 @@ import P.DiophantineApplications.FourTermFunctionFields.OddGcd
 
 noncomputable section
 namespace Arithmetic.LevelSeven.ExplicitInequalitiesImpl
-open Classical MvPolynomial Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField NumberField Height Module
+open Classical MvPolynomial Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField NumberField Height Module
 
 section SectionsConesFramesSeparatesData
 def Bounded (g : ℕ) {σ : Type} (P : MvPolynomial σ ℤ) : Prop :=

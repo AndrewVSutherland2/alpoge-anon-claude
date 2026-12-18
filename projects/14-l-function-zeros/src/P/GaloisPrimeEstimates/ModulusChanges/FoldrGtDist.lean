@@ -9,8 +9,8 @@ public import P.GaloisPrimeEstimates.ModulusChanges.LogBound
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.NestShrinkNestData
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NestShrinkNestData
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
@@ -140,4 +140,4 @@ theorem foldrGtDist {ι : Type} (l : List ι) {N : ℕ} (hl : l.length ≤ N) (h
           ((l.map f).sum + l.length * (2 * e₀)) := add_le_add (add_le_add h1 hP) h3
       _ ≤ 2 * (l.map f).sum + 20 * N * e₀ + e₁ := by nlinarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.NestShrinkNestData
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NestShrinkNestData

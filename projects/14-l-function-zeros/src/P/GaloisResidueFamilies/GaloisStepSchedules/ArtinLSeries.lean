@@ -8,7 +8,7 @@ import P.GaloisPrimeEstimates.ModulusChanges.CardStrictBound2
 noncomputable section
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance.ProdMapInjectiveIdTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -37,8 +37,8 @@ private theorem monoLeRfl_13 {w : PairMemDomUpperData L} {sc : UltrafilterTendst
     rintro ⟨j, τ⟩ hβ
     refine ha0 j (fun i hi => hβ (i, τ) (Finset.mem_univ _) ?_) τ
     simp only [e₀, hi]
-  have hsum : (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a' i) (E' i)) =
-      boxSum Finset.univ fun p => w.derivationInProof.coneImpl P sc.n (a p) (E' (e₀ p)) := by
+  have hsum : (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a' i) (E' i)) =
+      boxSum Finset.univ fun p => w.derivationInProof.localDigitFiltration P sc.n (a p) (E' (e₀ p)) := by
     rw [← w.spanIdentity_20 P sc.n a' hs E' hEImpl.1 Finset.univ e₀ (fun i _ j _ hij => he₀ hij) hIdealEqHa]
     refine congrArg (boxSum Finset.univ) (funext fun p => ?_)
     obtain ⟨i, τ⟩ := p

@@ -118,12 +118,12 @@ theorem yInProof_3 (c : M.Coprime p) (h : submoduleAddSubmonoid e.w C (3 * M) 0 
   exact aMemSpectrum oneMemPow powBoundInProof (n1.euclideanSpace_2 n2Impl)
 theorem arithmeticActionInProof (c : M.Coprime p) (g : γ ∈ D.subMembership 3) (h : submoduleAddSubmonoid e.w C (3 * M) 0 y y') : submoduleAddSubmonoid e.w C (3 * M) 0 (arithmeticAction γ y) (arithmeticAction γ y') := by
   rw [← arithmeticActionMulIdentity, ← arithmeticActionMulIdentity]
-  exact (e.oneLtLog.towerImpl M 0 c).2.2 1 (Nat.coprime_one_left p) _ y y' (subMembershipAddIff g) (by rwa [one_pow, mul_one])
+  exact (e.oneLtLog.prime_to_p_levels M 0 c).2.2 1 (Nat.coprime_one_left p) _ y y' (subMembershipAddIff g) (by rwa [one_pow, mul_one])
 theorem powDvdIdeal (c : M.Coprime p) (g : γ ∈ D.subMembership 3) (g' : γ' ∈ D.subMembership 3) (h : submoduleAddSubmonoid e.w C (3 * M) 0 (arithmeticAction γ y) (arithmeticAction γ' y)) :
     SubfieldCoprimeCondition (3 * M) (matrixInProof_10 p (algebraMapIffMul γ)) (matrixInProof_10 p (algebraMapIffMul γ')) := by
   have := arithmeticActionInProof e c (inv_mem g') h
   rw [arithmeticActionIdentity_2, ← arithmeticActionIdentity] at this
-  have := mulSubZeroLeOne (fun _ => matrixInProof_127 γ') (matrixInProof_200 (((e.oneLtLog.towerImpl M 0 c).1 y y (matrixInProof_272 (powZeroInProof (matrixInProof_187 this)))).2 _
+  have := mulSubZeroLeOne (fun _ => matrixInProof_127 γ') (matrixInProof_200 (((e.oneLtLog.prime_to_p_levels M 0 c).1 y y (matrixInProof_272 (powZeroInProof (matrixInProof_187 this)))).2 _
     (mul_mem (inv_mem g') g) this).1 (mvPolynomialIsHomogeneous (p := p)))
   rwa [← matrixIdentity_17, ← mulIdentity_35, mul_inv_cancel_left, mul_one] at this
 def intermediateFieldFrame (y : MatrixMvPolynomialCondition D.n ℝ) (a : FlipCondition D.n (expAevalIdentity p)) (y' : MatrixMvPolynomialCondition D.n ℝ) (a' : FlipCondition D.n (expAevalIdentity p)) : Prop := ∀ M, 0 < M → M.Coprime p →
@@ -188,9 +188,9 @@ theorem intermediateFieldFrame.existsDetNatAbs (h : intermediateFieldFrame e y a
     (adjugateMatrix_2 h3 (matrixMemSubgroupZMod hk) v v' (monoOneDivisibility (Dvd.intro M rfl) A) B)
   refine ⟨γ', g', ?_, t ▸ A⟩
   rw [← arithmeticActionMulIdentity, ← t, ← mulIdentity_6, mul_assoc, mulEqOne_2 h1, mul_one, mulIdentity_6, arithmeticActionMulIdentity]
-  exact (e.oneLtLog.towerImpl M 0 c).2.2 d' c2 _ _ _ h2 (impGcongrSubset ⟨M * d' ^ 2, by ring⟩ ⟨d ^ 2, by ring⟩ (by positivity) s)
+  exact (e.oneLtLog.prime_to_p_levels M 0 c).2.2 d' c2 _ _ _ h2 (impGcongrSubset ⟨M * d' ^ 2, by ring⟩ ⟨d ^ 2, by ring⟩ (by positivity) s)
 theorem existsCoprimeTower (s : submoduleAddSubmonoid e.w C 3 0 y y') (u : a ∈ existsSingle D p 3) : ∃ a', intermediateFieldFrame e y a y' a' := by
-  choose! γ g t using fun M (c : Nat.Coprime M p) => ((e.oneLtLog.towerImpl M 0 c).1 y y' s).1
+  choose! γ g t using fun M (c : Nat.Coprime M p) => ((e.oneLtLog.prime_to_p_levels M 0 c).1 y y' s).1
   have k : ∀ M M', 0 < M' → M'.Coprime p → M ∣ M' → SubfieldCoprimeCondition (3 * M) (matrixInProof_10 p (algebraMapIffMul (γ M)) * a) (matrixInProof_10 p (algebraMapIffMul (γ M')) * a) := fun M M' m c l =>
     have c' := c.coprime_dvd_left l
     expSym_7 (fun _ => existsSingleNormNonneg u) (powDvdIdeal e c' (g M c') (g M' c) (yInProof_3 e c' (t M c')

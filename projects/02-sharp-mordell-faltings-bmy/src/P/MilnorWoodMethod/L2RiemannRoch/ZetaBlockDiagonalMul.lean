@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -387,4 +387,4 @@ theorem hcardAevalIdentity : CardDifferentiableAtCondition := by
     (hF a i).1 (hF a i).2
   exact hcardAevalIdentity.rangeEqIdeal e ν F he hcard g C hT hind
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

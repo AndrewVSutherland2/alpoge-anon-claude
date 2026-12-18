@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.NcardConditionCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.WittWeight
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.WittVectorTeichmuller2
 
 noncomputable section

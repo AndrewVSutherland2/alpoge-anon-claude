@@ -31,18 +31,18 @@ private theorem logLePolynomial_4 {Q : Type} [Fintype Q] [DecidableEq Q] [Nonemp
     (hu : Real.log 2 ≤ ε * Real.log (Fintype.card Q)) (hβ : hkjInProof ε m q (ρ + 2) + 1 ≤ β) (F : Flat)
     (hF : F.MemUnivCondition)
     (hc₁ : ∀ D : (weierstrassCurveSubmodule → Q) → ℚ,
-      (F.comapSubmodule withLpToLp).val (labelledTensor (framePre m D) id) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) + c)
+      (F.comap withLpToLp).val (labelledTensor (framePre m D) id) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) + c)
     (hc₂ : ∀ u : ℝ, 0 ≤ u →
-      (F.comapSubmodule withLpToLp).val (labelledTensor (expLen (liouvilleInProof_71 m) distInProof_3 u) id) ≤ u + c) :
+      (F.comap withLpToLp).val (labelledTensor (expLen (liouvilleInProof_71 m) distInProof_3 u) id) ≤ u + c) :
     (8 * m + 8 * √2 * q) * (ρ + 2 : ℕ) * Real.log (Fintype.card Q) ≤
       (2 * m + 1) * (F.val (labelledTensor (L 0) euclideanSpaceSingle_2) + c) + β * (Real.log (Fintype.card Q) + c) := by
   obtain ⟨D, hDi, hD0, hDv⟩ := coeffEqMvPolynomial (L 0)
   have h₁ : Integral (framePre m D) ∧ framePre m D ≠ 0 := ⟨integralFramePre hDi, framePreNeZero hm hD0⟩
-  have h := polynomialBound_31 (TensorValuation.distLeAdd.comapSubmodule hF withLpToLp) h₁
+  have h := polynomialBound_31 (TensorValuation.distLeAdd.comap hF withLpToLp) h₁
     ⟨integralExpLen, expLenNeZero (injectivePos hm)⟩ (memUniv_2 hL hErrBound
       (fun _ _ hh p G => logBound_92 hb hm hh hε hu L (fun G y => (hDv _ G y).ge) p G) h₁
       ⟨integralExpLen, expLenNeZero (injectivePos hm)⟩ hε hm hβ)
-  have h0 := logLeComapSubmodule (A := Fin (ρ + 2) → Q) (B := Fin ((ρ + 2) * q) → Q) hm F
+  have h0 := logLeComap (A := Fin (ρ + 2) → Q) (B := Fin ((ρ + 2) * q) → Q) hm F
   simp only [Fintype.card_fun, Fintype.card_fin, Nat.cast_pow, Real.log_pow] at h0
   have h3 :=
     mul_le_mul_of_nonneg_left ((hc₁ D).trans_eq (by rw [hDv])) (Nat.cast_nonneg (2 * m + 1))
@@ -51,10 +51,10 @@ private theorem logLePolynomial_4 {Q : Type} [Fintype Q] [DecidableEq Q] [Nonemp
   push_cast at h h0 h3 ⊢
   linarith
 
-theorem cutAndInteriorCoordinatesLe (K ε : ℝ) (hε : 0 < ε) : ∃ q₀ : ℕ,
+theorem cellIndicatorLe (K ε : ℝ) (hε : 0 < ε) : ∃ q₀ : ℕ,
     ∀ (Q : Type) [Fintype Q] [DecidableEq Q], q₀ ≤ Fintype.card Q → ∀ F : Flat, F.MemUnivCondition →
       ∀ (D : (weierstrassCurveSubmodule → Q) → ℚ) (Z : (weierstrassCurveSubmodule → Q) → ℤ),
-      (∀ z, |(cutAndInteriorCoordinates Q z : ℝ) / 2 - D z - Z z| ≤ 1 / (Fintype.card Q : ℝ) ^ 6) →
+      (∀ z, |(cellIndicator Q z : ℝ) / 2 - D z - Z z| ≤ 1 / (Fintype.card Q : ℝ) ^ 6) →
       (∀ z, |(D z : ℝ)| ≤ (Fintype.card Q : ℝ) ^ K) →
       (4 - ε) * Real.log (Fintype.card Q) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) := by
   set ρ := 2 * (⌈K⌉₊ + 7) + 1

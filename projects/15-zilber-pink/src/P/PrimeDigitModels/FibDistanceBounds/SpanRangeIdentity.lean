@@ -128,8 +128,8 @@ theorem matrixEqFamBox (AlgebraicNumbersMatrixIntermediate : SubmoduleZModFinLam
     have hc := (lamEqCoeffGt h (hpos μ hμ) n).2.2.2 le_rfl
     have hy := orderReductionHypothesesCoeffGt h (hpos μ hμ)
     have hT := (SpaceIsCompactCondition.valueEqZero_114 hy).2 n (Nat.sub_le n 1)
-    have hk : SpaceIsCompactCondition.zilberPinkHeightsIdentity e (coeffGt t μ) (primrecGtUnpair_2 lam μ) (iioIffEval om μ) n = 0 := by
-      unfold SpaceIsCompactCondition.zilberPinkHeightsIdentity
+    have hk : SpaceIsCompactCondition.cappedT e (coeffGt t μ) (primrecGtUnpair_2 lam μ) (iioIffEval om μ) n = 0 := by
+      unfold SpaceIsCompactCondition.cappedT
       rw [hT]
       split_ifs
       · rfl
@@ -210,7 +210,7 @@ theorem submoduleZModLeSubmoduleSize (AlgebraicNumbersMatrixIntermediate : Submo
   set X : MixedSampleSpace → ZMod (p ^ (n + 1)) × ZMod (p ^ n) × AlgebraicNumbersMatrixIntermediate.ρ × AlgebraicNumbersMatrixIntermediate.ρ := fun o => (AlgebraicNumbersMatrixIntermediate.E₁ o, submoduleZMod_136 o, AlgebraicNumbersMatrixIntermediate.R o, AlgebraicNumbersMatrixIntermediate.R' o)
     with hAlgebraMapEqEval
   have hX : Loc X := by
-    refine Loc.rootSharpMordellConjecture AlgebraicNumbersMatrixIntermediate.valuationIdentity_2.1 fun ω ω' h => ?_
+    refine Loc.of_isDeterminedBy AlgebraicNumbersMatrixIntermediate.valuationIdentity_2.1 fun ω ω' h => ?_
     simp only [Prod.mk.injEq] at h
     obtain ⟨h1, h2, h3, h4⟩ := h
     simp only [hAlgebraMapEqEval, Prod.mk.injEq, h1, h3, h4, and_true, true_and]
@@ -225,7 +225,7 @@ theorem submoduleZModLeSubmoduleSize (AlgebraicNumbersMatrixIntermediate : Submo
     exact_mod_cast (ZMod.natCast_eq_natCast_iff _ _ _).2 h'
   have key : ∀ {Δ : Type} (Z : MixedSampleSpace → Δ), IsDeterminedBy Z X → radius (entropyFiltration W Z) ≤ radius (entropyFiltration W (submoduleSize I₀)) + η := by
     intro Δ Z hZImpl
-    have locInProof_66 : Loc Z := Loc.rootSharpMordellConjecture hX hZImpl
+    have locInProof_66 : Loc Z := Loc.of_isDeterminedBy hX hZImpl
     have h1 : radius (entropyFiltration W Z) ≤ radius (entropyFiltration W X) := by
       have hsq : radius (entropyFiltration W Z) ^ 2 ≤ radius (entropyFiltration W X) ^ 2 := by
         rw [radius_sq_entropyFiltration_eq_entropy locInProof_66, radius_sq_entropyFiltration_eq_entropy hX]

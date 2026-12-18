@@ -66,7 +66,7 @@ theorem matrixIdentity_423 (g : Matrix (Fin 2) (Fin 2) K) {q : K[X]} {d : ℕ} (
   simp only [ValInjValAddNatTheory.prodGt, ComapEqTruncTheory.detNeZero_2]
   rw [coeffIdentity_377 _ _ _ hq j.2]
 
-theorem comapSubmoduleIdentity_105 {U : ℕ → M.Sub Unit} (hU : Monotone U) {q : K[X]} (hq : q.coeff 0 ≠ 0)
+theorem comapIdentity_105 {U : ℕ → M.Sub Unit} (hU : Monotone U) {q : K[X]} (hq : q.coeff 0 ≠ 0)
     (e d : ℕ) :
     (DetFinTwoValSuccTheory.maximalIdealMembership U (e + d)).comap (polyMulMatrix q e (e + d)) = DetFinTwoValSuccTheory.maximalIdealMembership U e := by
   apply le_antisymm
@@ -103,12 +103,12 @@ theorem comapSubmoduleIdentity_105 {U : ℕ → M.Sub Unit} (hU : Monotone U) {q
         rw [add_sub_cancel_right, hm0] at hdiff
         exact (Submodule.smul_mem_iff _ hq).1 hdiff
     exact fun m => key m m rfl
-  · rw [← SubmoduleSystem.Sub.comapSubmoduleIff]
+  · rw [← SubmoduleSystem.Sub.comapIff]
     refine DetFinTwoValSuccTheory.sumArithmeticActionLe hU fun i j hij => ?_
     show (q * X ^ (j : ℕ)).coeff i = 0
     rw [coeff_mul_X_pow', if_neg (by omega)]
 
-theorem comapSubmoduleIdentity_90 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {U : ℕ → M.Sub Unit}
+theorem comapIdentity_90 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {U : ℕ → M.Sub Unit}
     (hU : Monotone U) {f : K[X]} {d : ℕ} (hf : f.natDegree ≤ d)
     (h0 : ∑ i ∈ Finset.range (d + 1), f.coeff i * (onePointMatrix g).1 ^ i * (onePointMatrix g).2 ^ (d - i) ≠ 0) (e : ℕ) :
     (DetFinTwoValSuccTheory.existsIdealMvPolynomial g U (e + d)).comap (polyMulMatrix f e (e + d)) = DetFinTwoValSuccTheory.existsIdealMvPolynomial g U e := by
@@ -149,9 +149,9 @@ theorem comapSubmoduleIdentity_90 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠
       _ = polyMulMatrix q e (e + d) * (symPowMatrix g e)⁻¹ := by
           rw [← key, ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ (hF (e + d)), Matrix.one_mul]
   simp only [DetFinTwoValSuccTheory.existsIdealMvPolynomial]
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (Matrix.mul_nonsing_inv _ (hF (e + d))) (Matrix.nonsing_inv_mul _ (hF (e + d))),
-    SubmoduleSystem.Sub.comapSubmoduleIdentity (Matrix.mul_nonsing_inv _ (hF e)) (Matrix.nonsing_inv_mul _ (hF e)),
-    SubmoduleSystem.Sub.comapEqV, keyImpl, ← SubmoduleSystem.Sub.comapEqV, comapSubmoduleIdentity_105 hU hq0Impl]
+  rw [SubmoduleSystem.Sub.comapIdentity (Matrix.mul_nonsing_inv _ (hF (e + d))) (Matrix.nonsing_inv_mul _ (hF (e + d))),
+    SubmoduleSystem.Sub.comapIdentity (Matrix.mul_nonsing_inv _ (hF e)) (Matrix.nonsing_inv_mul _ (hF e)),
+    SubmoduleSystem.Sub.comapEqV, keyImpl, ← SubmoduleSystem.Sub.comapEqV, comapIdentity_105 hU hq0Impl]
 
 end DegreeLeOfNatDegreeLeSumIcoEqSumTheory
 
@@ -176,7 +176,7 @@ theorem submoduleSystemIdentity_57 (E : h.SupportMonomialDataMatrixExtData k) (z
     unfold rangeCoeff
     simp only [Polynomial.coeff_map]
   rw [hmapImpl]
-  exact DegreeLeOfNatDegreeLeSumIcoEqSumTheory.comapSubmoduleIdentity_90 (E.det v) hU hdegImpl h0Impl e
+  exact DegreeLeOfNatDegreeLeSumIcoEqSumTheory.comapIdentity_90 (E.det v) hU hdegImpl h0Impl e
 
 theorem submoduleSystemIdentity_59 (E : h.SupportMonomialDataMatrixExtData k) (z : Fin k → h.W.M.F) (v : Fin k) (a : ℤ) (e : ℕ) :
     SubmoduleSystem.Sub.comap (toF (BinaryForms.polyMulMatrix (normLeN E v) e (e + 1))) (subInProof_90 E z v (a + 1) (e + 1)) = subInProof_90 E z v a e := by

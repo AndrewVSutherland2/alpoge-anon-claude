@@ -38,7 +38,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.zModLeFinrankBound_2 (n : �
     _ ≤ s.J⁻¹ ^ 3 := mul_le_of_le_one_right (by positivity) (by rw [← div_eq_mul_inv, div_le_one]        <;> linarith)
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.distBound_63 (n C₀ : ℕ)
     [Arithmetic.AbsoluteValueCastCondition.Bd (n : ℝ)] [Arithmetic.AbsoluteValueCastCondition.Bd (C₀ : ℝ)] : ∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership), ∀ j < n, ∀ L L', IsUniformLocal L → IsUniformLocal L' → eventProbability (fun ω => L ω ≠ L' ω) ≤ s.J⁻¹ ^ 3 →
+    (T : DigitLevelRules W n s.lam s.subringMembership), ∀ j < n, ∀ L L', IsUniformLocal L → IsUniformLocal L' → eventProbability (fun ω => L ω ≠ L' ω) ≤ s.J⁻¹ ^ 3 →
     dist (T.q j L) (T.q j L') ≤ 1 := by
   filter_upwards [Arithmetic.AbsoluteValueCastCondition.nLeLam 2 (Arithmetic.AbsoluteValueCastCondition.mvPolynomialInProof_3 (by intro _ _; omega)),
     Arithmetic.AbsoluteValueCastCondition.logBound_50 n C₀,
@@ -58,7 +58,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.distBound_63 (n C₀ : ℕ)
   nlinarith
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.distBound_64 (n C₀ : ℕ)
     [Arithmetic.AbsoluteValueCastCondition.Bd (n : ℝ)] : ∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership), ∀ j < n, ∀ a : ℝ≥0, s.lam * s.t ≤ a → a ≤ s.lam ^ 17 → ∀ E₁ E₂ c, IsUniformLocal (pairVariables E₁ E₂) →
+    (T : DigitLevelRules W n s.lam s.subringMembership), ∀ j < n, ∀ a : ℝ≥0, s.lam * s.t ≤ a → a ≤ s.lam ^ 17 → ∀ E₁ E₂ c, IsUniformLocal (pairVariables E₁ E₂) →
     dist (polynomialInProof_2 T j E₁ E₂ c) ((polynomialInProof_2 T j E₁ E₂ c).truncate a) ≤ s.tiImpl 17 := by
   filter_upwards [Arithmetic.AbsoluteValueCastCondition.distBound_23 17 (Arithmetic.AbsoluteValueCastCondition.mvPolynomialInProof_3 (by intro _ _; omega)),
     Arithmetic.AbsoluteValueCastCondition.lamBound_16,

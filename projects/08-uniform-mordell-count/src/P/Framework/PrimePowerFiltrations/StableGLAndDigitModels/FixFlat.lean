@@ -88,7 +88,7 @@ theorem flatMem (hZImpl : MutuallyIndependent fun i : s => Z i) (hx : ∀ i ∈ 
 theorem matrixConditionEqMatrix_2 (hZImpl : MutuallyIndependent fun i : s => Z i) (hx : ∀ i ∈ s, SubmoduleTopMatrixConditionFixData (Z i) (x i) (x' i)) :
     IsPolarToInvariants (boxSum s x) ∧ conePairing (boxSum s x) (boxSum s x') = ∑ i ∈ s, conePairing (x i) (x' i) ∧
       boxSum s x ⊞₂ boxSum s x' = boxSum s fun i => x i ⊞₂ x' i := by
-  have loc : Loc fun ω (i : s) => Z i ω := Loc.productSubmodules hZImpl.1
+  have loc : Loc fun ω (i : s) => Z i ω := Loc.pi hZImpl.1
   obtain ⟨E, -, ind⟩ := isRatLeSqrt Unit loc
   have flat := fun i : s => smulBoxIdentityGe (x i) (x' i)
   have mem : ∀ i : s, ∀ y ∈ {y | ∃ a b : ℝ≥0, y = a • x i ⊞₂ b • x' i}, IsPolarToInvariants y ∧ IsFixedByStabilizer (Z i) y := by

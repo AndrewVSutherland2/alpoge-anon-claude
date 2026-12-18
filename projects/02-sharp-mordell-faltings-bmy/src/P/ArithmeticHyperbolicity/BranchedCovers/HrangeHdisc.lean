@@ -1,4 +1,4 @@
-import P.ArithmeticHyperbolicity.BranchedCovers.Algebraic
+import P.ArithmeticHyperbolicity.BranchedCovers.BranchedCoverInputs
 import P.ArithmeticHyperbolicity.PlurisubharmonicWeights.DifferentiableAtGtEval
 import P.ArithmeticHyperbolicity.PlurisubharmonicWeights.SeminormedAddCommGroupNormLeInsert
 

@@ -7,7 +7,7 @@ open HahnSeries (single)
 open MvPolynomial
 
 namespace Arithmetic.MilnorWood.PlaneCurves.StepProofs.IsHomogeneousEvalCondition_3.CoeffSingleMulChooseOneRightTheory
-open Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 
 variable {R : Type} [CommRing R]
 

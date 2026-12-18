@@ -108,7 +108,7 @@ theorem neZeroLeSc_4 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, 
     ∀ J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl hMap α),
     ∀ B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q', IsUniformLocal B →
       5 * κ * (subringInProof_13 m : ℝ) * (gam - ε / 2) - 1 ≤
-        conePairing ((famInProof_10 (κ := κ) ϖ R' K).Y B) ((FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) := by
+        conePairing ((famInProof_10 (κ := κ) ϖ R' K).Y B) ((FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) := by
   obtain ⟨MatrixConditionCondition, caImpl, ha⟩ := RLeScTheory.neZeroLeSc hH
   obtain ⟨affineHeightIdeal, cp, hp⟩ := RLeScTheory.neZeroLeSc_6 hH
   obtain ⟨cs, hs⟩ := powBoundInProof_253 (MatrixConditionCondition + 2) 0

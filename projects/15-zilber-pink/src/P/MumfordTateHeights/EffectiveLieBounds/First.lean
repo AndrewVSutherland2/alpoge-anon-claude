@@ -96,7 +96,7 @@ theorem existsBaseVarDerivation {𝔩 : Lie (g + r)} {N : ℕ} (l2Impl : Tendsto
   rintro A ⟨a1, B, a2, a3⟩
   exact Submodule.subset_span ⟨(c _).1 a1, B, a2, a3.trans (congrArg _ (mulEqOne_9 γ).symm)⟩
 
-theorem mvPolynomialIdentity_20 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition)
+theorem mvPolynomialIdentity_20 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCondition) (s1 : matrixInProof_59) (s3Impl : NumberFieldIndepConditionCondition) (s4Impl : mvPolynomialInProof_18) (cardGt : NumberFieldFinrankCondition_7) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition)
     (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (modelInProof_3 : SubDerivationCondition) (lieInProof_5 : IsSymmSubDepCondition) : submoduleFrame_5 := by
   intro g r c hc
   obtain ⟨fpImpl, pp, hp⟩ := evalEqUniv_2 l1 l2Impl addBound_3 s1 s3Impl s4Impl cardGt m1 prodEqMul lieInProof_5 g r hc
@@ -106,9 +106,9 @@ theorem mvPolynomialIdentity_20 (l1 : coefficientNormImpl) (l2Impl : TendstoFilt
   obtain ⟨singleMembership, pi, hi⟩ := existsPoly 𝔭.toSubmodule
   have P0 := Poly.idImpl.add (pi.comp existsIsUnitFactorial_2)
   have colIdentityMemValuationSubring := (Poly.const (Fintype.card (idealMvPowerSeries_2 g × Fin r))).mul ((polyCardFactorial (idealMvPowerSeries_2 g × Fin r)).comp (pp.comp P0))
-  have BinaryPolynomialImpl := (Poly.const (Fintype.card (Fin r × Fin r))).mul ((polyCardFactorial (Fin r × Fin r)).comp (pp.comp P0))
+  have argumentInProof_136 := (Poly.const (Fintype.card (Fin r × Fin r))).mul ((polyCardFactorial (Fin r × Fin r)).comp (pp.comp P0))
   have n0 := Poly.const (Fintype.card (idealMvPowerSeries_2 g))
-  obtain ⟨e, he⟩ := (((Poly.const 2).mul ((pf1Impl.comp P0).pow 2)).mul ((((Poly.const 1).add colIdentityMemValuationSubring).add BinaryPolynomialImpl).add
+  obtain ⟨e, he⟩ := (((Poly.const 2).mul ((pf1Impl.comp P0).pow 2)).mul ((((Poly.const 1).add colIdentityMemValuationSubring).add argumentInProof_136).add
     (n0.mul (n0.mul (((Poly.const 1).add colIdentityMemValuationSubring).mul colIdentityMemValuationSubring))))).add pp
   refine ⟨e, fun 𝔩 T N hT hN hS => ?_⟩
   replace he := he N

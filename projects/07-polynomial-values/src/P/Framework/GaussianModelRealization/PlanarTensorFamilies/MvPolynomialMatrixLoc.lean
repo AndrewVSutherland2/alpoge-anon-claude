@@ -66,7 +66,7 @@ theorem Loc.natDegreeNeEval [Fintype A] {e e' : mvPolynomialMatrix A} (h : e.Loc
   · obtain ⟨α, -, hα⟩ := exists_ne_zero_of_sum_ne_zero h
     exact hw α x x' (right_ne_zero_of_mul hα) h'
 
-theorem Loc.comapSubmodule {e e' : mvPolynomialMatrix A} (h : e.Loc e') (f : B → A) : (e.comapSubmodule f).Loc (e'.comapSubmodule f) :=
+theorem Loc.comap {e e' : mvPolynomialMatrix A} (h : e.Loc e') (f : B → A) : (e.comap f).Loc (e'.comap f) :=
   let ⟨K, hK, hT, hw⟩ := h
   ⟨K, hK, fun β => hT (f β), fun β => hw (f β)⟩
 
@@ -115,8 +115,8 @@ theorem Loc.mul {e e' : mvPolynomialMatrix A} {f f' : mvPolynomialMatrix B} (h :
       (hw' _ _ _ (right_ne_zero_of_mul h) (right_ne_zero_of_mul h'))
 
 theorem productSubmodulesEqSum {P : Type} [Fintype P] {A : P → Type} (e : ∀ p, mvPolynomialMatrix (A p)) (x) :
-    (productSubmodules e).supportLeUniv x = ∑ p, (e p).supportLeUniv fun l => x ⟨p, l⟩ := by
-  refine (congrArg (· + ∑ p, (e p).finsuppStrictBound) (Fintype.sum_sigma fun l => (productSubmodules e).wt l (x l))).trans ?_
+    (pi e).supportLeUniv x = ∑ p, (e p).supportLeUniv fun l => x ⟨p, l⟩ := by
+  refine (congrArg (· + ∑ p, (e p).finsuppStrictBound) (Fintype.sum_sigma fun l => (pi e).wt l (x l))).trans ?_
   exact sum_add_distrib.symm
 
 theorem CramerGeneratesSolutionsGlobalData.mul {A' B' : Type} {e : mvPolynomialMatrix A} {e' : mvPolynomialMatrix A'} {f : mvPolynomialMatrix B} {f' : mvPolynomialMatrix B'} (h : e.CramerGeneratesSolutionsGlobalData e') (h' : f.CramerGeneratesSolutionsGlobalData f') :

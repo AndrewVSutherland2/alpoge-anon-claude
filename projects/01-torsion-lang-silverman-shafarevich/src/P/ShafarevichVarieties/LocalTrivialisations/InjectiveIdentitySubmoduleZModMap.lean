@@ -70,7 +70,7 @@ theorem injectiveIdentitySubmoduleZModMap : SubmonoidConditionSourceData → Pro
     rw [e, e', c2 _ _ β β' f f' _ _ expLeNorm, (of n _ 𝒢 _ (K (G' y)) _ β' f' _ _
       (fun x => (expLeNorm x).elim fun _ u => u.elim fun W u => ⟨_, W, u.2⟩) k').2.1 b4Impl]
     exact congrArg (fun r : ℕ => (√(r : ℝ))⁻¹ * _) c1.symm
-  · obtain ⟨B, e, constantZeroImpl, hB⟩ := w.hMap_43 n N d
+  · obtain ⟨B, e, argumentInProof_141, hB⟩ := w.hMap_43 n N d
     refine ⟨n * B, e, 2, fun k U G F y hy v R ρ R1Impl ackBound_4 h1 h2 => ?_⟩
     have intermediateFieldFrame : 0 ≤ R := zero_le_one.trans R1Impl
     rcases ackBound_4.eq_or_lt with rfl | realInProof_37

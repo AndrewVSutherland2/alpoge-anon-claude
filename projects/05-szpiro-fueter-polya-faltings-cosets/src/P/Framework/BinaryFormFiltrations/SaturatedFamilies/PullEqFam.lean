@@ -21,14 +21,14 @@ theorem constIdentity (S : M.Sub Unit) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.de
 section
 variable {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0)
 include hg
-theorem monotoneGtComapSubmodule (q : ℕ) : Monotone fun e => ((𝔟.b e).comap (symPowMatrix g e)).map (trunc K q e) :=
+theorem monotoneGtComap (q : ℕ) : Monotone fun e => ((𝔟.b e).comap (symPowMatrix g e)).map (trunc K q e) :=
   ComapEqTruncTheory.monotoneGtTrunc (ComapEqTruncTheory.chartImpl 𝔟 hg) q
 theorem mulIdentity_17 (q : ℕ) : FiniteMassSubmoduleSystem.rank (𝔟.supportMemIdeal g q) = q * 𝔟.rank := ComapEqTruncTheory.mulIdentity_17 𝔟 hg q
 theorem coordIdentity : (𝔟.supportMemIdeal g 1).map (coordImpl K 1 0) = 𝔟.fiber (onePointMatrix g) := ComapEqTruncTheory.coordIdentity 𝔟 hg
 theorem truncIdentity {q q' : ℕ} (h : q ≤ q') : (𝔟.supportMemIdeal g q').map (trunc K q q') = 𝔟.supportMemIdeal g q :=
   ComapEqTruncTheory.truncIdentity_6 (ComapEqTruncTheory.chartImpl 𝔟 hg) h
-theorem comapSubmoduleIdentity_12 (q i : ℕ) : (𝔟.supportMemIdeal g (q + i)).comap (polyMulMatrix (X ^ i) q (q + i)) = 𝔟.supportMemIdeal g q :=
-  ComapEqTruncTheory.comapSubmoduleIdentity_45 (ComapEqTruncTheory.chartImpl 𝔟 hg) q i
+theorem comapIdentity_12 (q i : ℕ) : (𝔟.supportMemIdeal g (q + i)).comap (polyMulMatrix (X ^ i) q (q + i)) = 𝔟.supportMemIdeal g q :=
+  ComapEqTruncTheory.comapIdentity_45 (ComapEqTruncTheory.chartImpl 𝔟 hg) q i
 theorem chartMatrixLe (r : K[X]) (q : ℕ) : (𝔟.supportMemIdeal g q).map (polyMulMatrix r q q) ≤ 𝔟.supportMemIdeal g q :=
   ComapEqTruncTheory.powBoundLeReflLe (ComapEqTruncTheory.chartImpl 𝔟 hg) r q
 end
@@ -63,10 +63,10 @@ theorem algebraMapIdentity_41 (γ : GL (Fin 2) K) (g : Matrix (Fin 2) (Fin 2) K)
     (𝔟.algebraMapInProof_7 γ).supportMemIdeal (g * γ) q = 𝔟.supportMemIdeal g q := by
   refine iSup_congr fun e => congrArg (SubmoduleSystem.Sub.map _) ?_
   rw [matrixIdentity_16, ← SubmoduleSystem.Sub.comapEqV]
-  exact congrArg (SubmoduleSystem.Sub.comap _) (ComapEqTruncTheory.comapSubmoduleEqA (matrixNeZero_2 γ.det_ne_zero e) _)
+  exact congrArg (SubmoduleSystem.Sub.comap _) (ComapEqTruncTheory.comapEqA (matrixNeZero_2 γ.det_ne_zero e) _)
 theorem algebraMapIdentity_32 (γ : GL (Fin 2) K) :
     (𝔟.algebraMapInProof_7 γ).rank = 𝔟.rank ∧ ((𝔟.algebraMapInProof_7 γ).HasFiniteDegree ↔ 𝔟.HasFiniteDegree) ∧ (𝔟.algebraMapInProof_7 γ).degree = 𝔟.degree :=
-  ComapEqTruncTheory.iffAndSelf fun e => ComapEqTruncTheory.subInfBotEq (ComapEqTruncTheory.comapSubmoduleEqBot_2 (matrixNeZero_2 γ.det_ne_zero e)) _
+  ComapEqTruncTheory.iffAndSelf fun e => ComapEqTruncTheory.subInfBotEq (ComapEqTruncTheory.comapEqBot_2 (matrixNeZero_2 γ.det_ne_zero e)) _
 theorem pullIdentity_3 (Λ : Frobenius K) (p : K × K) (hp : p ≠ 0) : (𝔟.pull Λ).fiber p = 𝔟.fiber (Λ.φ p.1, Λ.φ p.2) :=
   ComapEqTruncTheory.pullIdentity_3 𝔟 Λ hp
 theorem pullIdentity_2 (Λ : Frobenius K) :

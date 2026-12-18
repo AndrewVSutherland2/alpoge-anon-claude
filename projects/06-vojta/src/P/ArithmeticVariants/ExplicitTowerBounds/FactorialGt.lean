@@ -8,7 +8,7 @@ open MvPolynomial NumberField Module Height Arithmetic.V.EffectiveForm LangCondi
 open AbcStatement (ht)
 open Fintype (card)
 
-private theorem logHeightLeFinrank_46 (hAlgebraMapIdentity_8 : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (hG : LangImpl.NumberFieldPolynomialCondition G) {F σ ν : Type} [Field F]
+private theorem logHeightLeFinrank_46 (hAlgebraMapIdentity_8 : MvPolynomialBoundedDegreeCondition) {G : ℕ → ℕ} (hG : PairHeightBounds.NumberFieldPolynomialCondition G) {F σ ν : Type} [Field F]
     [NumberField F] [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν] {R : ν → MvPolynomial (Option σ) ℤ}
     {x : σ ⊕ ν → F} {v : σ → σ ⊕ ν → F} (htan : TangentImpl (dualNumber_3 R) x v) {b : ℕ} (l : ν) (hR : Bounded b (R l)) :
     logHeight₁ (x (.inr l)) ≤ G b * (finrank ℚ F + ∑ i, logHeight₁ (x (.inl i))) := by
@@ -35,8 +35,8 @@ private theorem logHeightLeFinrank_46 (hAlgebraMapIdentity_8 : MvPolynomialBound
   refine h.trans (le_of_eq ?_)
   field_simp
 
-theorem factorialGt_4 (hAlgebraMapIdentity_8 : MvPolynomialBoundedDegreeCondition) {G E : ℕ → ℕ} (hG : LangImpl.NumberFieldPolynomialCondition G)
-    (hE : PointsImpl.MvPolynomialCardCondition_4 E) : MvPolynomialCardCondition_34 (fun n β _ => E (factorialInProof_31 G n β)) fun n β d L =>
+theorem factorialGt_4 (hAlgebraMapIdentity_8 : MvPolynomialBoundedDegreeCondition) {G E : ℕ → ℕ} (hG : PairHeightBounds.NumberFieldPolynomialCondition G)
+    (hE : ExplicitTowerBounds.MvPolynomialCardCondition_4 E) : MvPolynomialCardCondition_34 (fun n β _ => E (factorialInProof_31 G n β)) fun n β d L =>
       E (factorialInProof_31 G n β) * (d * (1 + Real.log d) ^ E (factorialInProof_31 G n β) + L) + d := by
   intro n β σ ν _ _ _ _ R hσ hν hR F _ _ x v htan
   have hDepPos_3 := fun l => logHeightLeFinrank_46 hAlgebraMapIdentity_8 hG htan l (hR l)

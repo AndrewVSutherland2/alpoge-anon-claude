@@ -9,7 +9,7 @@ import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.LowOnePoint
 set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.ArithmeticActionDenCondition
-open Matrix Complex PureShimura PureShimura.L MixedShimura MixedShimura.S MixedShimura.ProjectiveVarietiesImpl
+open Matrix Complex PureShimura PureShimura.L MixedShimura MixedShimura.S MixedShimura.SymplecticEmbedding
 open SiegelModularVarieties (Pt matrixSymplecticGroup Lie ofRealIdentity pNeEval)
 open OptimalSubvarieties (rootMultiplicityEqD boundedDegreeMembership detEqUniv matrixInProof_12 submoduleInProof_88)
 open SymplecticEmbeddingZilberPink.B (continuousLinearMapProj_2 lowOnePoint castInProof_3 castInProof_10 xEqY_11 commuteInProof_5)
@@ -68,18 +68,18 @@ def EmbeddingDimAddSubgroupToOverData (D : Datum n) (U : CoeffConstantZeroCondit
 theorem mulVecZeroLie : EmbeddingDimAddSubgroupToOverData D ⊤ := fun _ _ _ _ => trivial
 theorem infinitePlaceDistinct : EmbeddingDimAddSubgroupToOverData D ⊥ := by rintro _ - _ rfl; exact mulVec_zero _
 variable {U : CoeffConstantZeroCondition n} (u : EmbeddingDimAddSubgroupToOverData D U)
-def hUImpl : Lie (g + g' + (r + 0)) := { (U.prod ⊤).map (dEqAdd e c ℚ) with
+def imageLieSubalgebra : Lie (g + g' + (r + 0)) := { (U.prod ⊤).map (dEqAdd e c ℚ) with
   lie_mem' := by
     rintro _ _ ⟨p, a, rfl⟩ ⟨q, b, rfl⟩
     exact ⟨(_, 0), ⟨u _ a.1 _ b.1, trivial⟩, (lieDefMulIdentityEq_2 e c p.1 p.2 q.1 q.2).symm⟩ }
-theorem iffIntegralBoundSubmodule {A} : A ∈ hUImpl e c u ↔ ∃ x ∈ U, ∃ w, dEqAdd e c ℚ (x, w) = A :=
+theorem iffIntegralBoundSubmodule {A} : A ∈ imageLieSubalgebra e c u ↔ ∃ x ∈ U, ∃ w, dEqAdd e c ℚ (x, w) = A :=
   ⟨fun ⟨p, a, h⟩ => ⟨p.1, a.1, p.2, h⟩, fun ⟨x, a, w, h⟩ => ⟨(x, w), ⟨a, trivial⟩, h⟩⟩
-theorem integralBoundIffSubmodule {x w} : dEqAdd e c ℂ (x, w) ∈ OptimalSubvarieties.integralBound (hUImpl e c u) ↔ x ∈ submoduleInProof_88 ℂ (U : Set (MatrixMvPolynomialCondition n ℚ)) := by
+theorem integralBoundIffSubmodule {x w} : dEqAdd e c ℂ (x, w) ∈ OptimalSubvarieties.integralBound (imageLieSubalgebra e c u) ↔ x ∈ submoduleInProof_88 ℂ (U : Set (MatrixMvPolynomialCondition n ℚ)) := by
   rw [OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3.toCMemIntegralBound, fEqFinrank.iffSubmodule_2]
   refine forall_congr' fun φ => ?_
   rw [addIdentityMapZeroEq, iffIntegralBoundSubmodule]
   exact ⟨fun ⟨y, a, v, h⟩ => xEqY_34 e c h ▸ a, fun a => ⟨_, a, _, rfl⟩⟩
-theorem integralBoundLeLinearMap : OptimalSubvarieties.integralBound (hUImpl e c u) ≤ LinearMap.range (dEqAdd e c ℂ) := Submodule.span_le.2 (by
+theorem integralBoundLeLinearMap : OptimalSubvarieties.integralBound (imageLieSubalgebra e c u) ≤ LinearMap.range (dEqAdd e c ℂ) := Submodule.span_le.2 (by
   rintro _ ⟨_, ⟨p, -, rfl⟩, rfl⟩
   refine ⟨(ofRealIdentity_3 ℂ p.1, ofRealIdentity_3 ℂ p.2), mEqN fun φ => ?_⟩
   have k : ∀ {N} (x : MatrixMvPolynomialCondition N ℚ), φ ∘ ofRealIdentity_3 ℂ x = φ 1 • x := fun x => funext fun i =>
@@ -87,7 +87,7 @@ theorem integralBoundLeLinearMap : OptimalSubvarieties.integralBound (hUImpl e c
   rw [addIdentityMapZeroEq, k, k, ← Prod.smul_mk, map_smul, ← mvPolynomialIdentity_39, one_smul]; rfl)
 variable (a : SubmoduleFrameSubalgebraEmbGraphData)
 include a
-theorem evalIffAeval : ∀ A ∈ hUImpl e c u, OptimalSubvarieties.LowLieCondition A := fun A h => by
+theorem evalIffAeval : ∀ A ∈ imageLieSubalgebra e c u, OptimalSubvarieties.LowLieCondition A := fun A h => by
   obtain ⟨x, -, w, rfl⟩ := (iffIntegralBoundSubmodule e c u).1 h
   obtain ⟨s, t, k⟩ := (e.colIdentity x).1
   rw [SubmoduleMatrixCondition_4]
@@ -102,12 +102,12 @@ theorem addEqComapIdentity (h : μ ∈ hermitianDomain D μ₀) : mvPolynomialPo
   have s := k.2 ⟨x.1, mulIdentity_453.2 o.1.1⟩
   refine ⟨s, (k' s).trans ?_⟩
   rw [isDomainIdeal a o.1.1, o.2, matrixEqComapIdentity_3, starIdentity.2 p, q]; rfl
-theorem subIff_2 (h : μ ∈ hermitianDomain D μ₀) : OptimalSubvarieties.IntegralIdentityLogCondition (hUImpl e c u) (mvPolynomialPolynomial_3 e τ μ) ↔ μ ∈ submoduleInProof_88 ℂ (U : Set (MatrixMvPolynomialCondition n ℚ)) := by
+theorem subIff_2 (h : μ ∈ hermitianDomain D μ₀) : OptimalSubvarieties.IntegralIdentityLogCondition (imageLieSubalgebra e c u) (mvPolynomialPolynomial_3 e τ μ) ↔ μ ∈ submoduleInProof_88 ℂ (U : Set (MatrixMvPolynomialCondition n ℚ)) := by
   obtain ⟨p, q⟩ := addEqComapIdentity e a natDegreeEqQ h
   rw [OptimalSubvarieties.IntegralIdentityLogCondition, and_iff_right p, and_iff_right (evalIffAeval e c u a), q, integralBoundIffSubmodule, Submodule.smul_mem_iff _ (by simp)]
 variable (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition)
 include pt
-theorem gEqInl {T} (h : OptimalSubvarieties.IntegralIdentityLogCondition (hUImpl e c u) T) : T ∈ mvPolynomialPolynomial_3 e τ '' hermitianDomain D μ₀ := by
+theorem gEqInl {T} (h : OptimalSubvarieties.IntegralIdentityLogCondition (imageLieSubalgebra e c u) T) : T ∈ mvPolynomialPolynomial_3 e τ '' hermitianDomain D μ₀ := by
   obtain ⟨⟨ν, w⟩, k⟩ := integralBoundLeLinearMap e c u h.2.2
   obtain ⟨μ, rfl⟩ : ∃ μ, (2 * I) • μ = ν := ⟨(2 * I)⁻¹ • ν, smul_inv_smul₀ (by simp) _⟩
   obtain ⟨s, σ, rfl⟩ := OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3.detEqFromCols (g := g') (r := 0) a.l.extInProof_9 h.1 k.symm
@@ -122,14 +122,14 @@ theorem gEqInl {T} (h : OptimalSubvarieties.IntegralIdentityLogCondition (hUImpl
   refine ⟨μ, z.1, ?_⟩
   rw [mvPolynomialPolynomial_3, ← z.2]
   exact congrArg (boundedDegreeMembership (g := g') (r := 0) s) ((a.G.f.coefficientNormInProof_4 g').2.1 (natDegreeEqQ x hx).1.1 prodEqMul.2 ((natDegreeEqQ x hx).2.trans o.2.symm))
-theorem evalDistinct (h : μ ∈ existsSurjectiveMapRingHom D μ₀ U) : OptimalSubvarieties.IntegralIdentityLogCondition (hUImpl e c u) (mvPolynomialPolynomial_3 e τ μ) ∧ OptimalSubvarieties.submoduleSubmodule (hUImpl e c u) (mvPolynomialPolynomial_3 e τ μ) = mvPolynomialPolynomial_3 e τ '' existsSurjectiveMapRingHom D μ₀ U := by
+theorem evalDistinct (h : μ ∈ existsSurjectiveMapRingHom D μ₀ U) : OptimalSubvarieties.IntegralIdentityLogCondition (imageLieSubalgebra e c u) (mvPolynomialPolynomial_3 e τ μ) ∧ OptimalSubvarieties.submoduleSubmodule (imageLieSubalgebra e c u) (mvPolynomialPolynomial_3 e τ μ) = mvPolynomialPolynomial_3 e τ '' existsSurjectiveMapRingHom D μ₀ U := by
   have k := (subIff_2 e u a natDegreeEqQ h.1).2 h.2
   refine ⟨k, Set.ext fun T => k.submoduleSubmoduleIff.trans ⟨fun t => ?_, ?_⟩⟩
   · obtain ⟨ν, p, rfl⟩ := gEqInl e u a natDegreeEqQ pt t
     exact ⟨ν, ⟨p, (subIff_2 e u a natDegreeEqQ p).1 t⟩, rfl⟩
   · rintro ⟨ν, p, rfl⟩
     exact (subIff_2 e u a natDegreeEqQ p.1).2 p.2
-theorem top (h : μ ∈ hermitianDomain D μ₀) : OptimalSubvarieties.IntegralIdentityLogCondition (hUImpl e c mulVecZeroLie) (mvPolynomialPolynomial_3 e τ μ) ∧ OptimalSubvarieties.submoduleSubmodule (hUImpl e c mulVecZeroLie) (mvPolynomialPolynomial_3 e τ μ) = mvPolynomialPolynomial_3 e τ '' hermitianDomain D μ₀ := by
+theorem top (h : μ ∈ hermitianDomain D μ₀) : OptimalSubvarieties.IntegralIdentityLogCondition (imageLieSubalgebra e c mulVecZeroLie) (mvPolynomialPolynomial_3 e τ μ) ∧ OptimalSubvarieties.submoduleSubmodule (imageLieSubalgebra e c mulVecZeroLie) (mvPolynomialPolynomial_3 e τ μ) = mvPolynomialPolynomial_3 e τ '' hermitianDomain D μ₀ := by
   have k : existsSurjectiveMapRingHom D μ₀ ⊤ = hermitianDomain D μ₀ := Set.ext fun _ => and_iff_left (fEqFinrank.iffSubmodule_2.2 fun _ => trivial)
   exact k ▸ evalDistinct e mulVecZeroLie a natDegreeEqQ pt (k.ge h)
 theorem pNeNatDegree_2 {𝔩 T} (h : OptimalSubvarieties.IntegralIdentityLogCondition 𝔩 T) (s : OptimalSubvarieties.submoduleSubmodule 𝔩 T ⊆ mvPolynomialPolynomial_3 e τ '' hermitianDomain D μ₀) :
@@ -149,14 +149,14 @@ theorem pNeNatDegree_2 {𝔩 T} (h : OptimalSubvarieties.IntegralIdentityLogCond
   obtain ⟨-, mt, finrankEqProd, nz, -, un⟩ := (a.l.extInProof_3 _ _).2.2 _ h.1
   obtain ⟨-, u1, primrecGtUnpair, -⟩ := un ⊥ (by rintro _ rfl; exact isSymm_zero)
   have hDepthEqBy := fun 𝔩 h => (a.l.extInProof_12 (g + g') (r + 0) 𝔩 (mvPolynomialPolynomial_3 e τ μ) h).2.2.2.1
-  have ce : ∀ A ∈ hUImpl e c mulVecZeroLie, ∀ Z ∈ hUImpl e c infinitePlaceDistinct, ⁅A, Z⁆ = 0 := fun A p Z q => by
+  have ce : ∀ A ∈ imageLieSubalgebra e c mulVecZeroLie, ∀ Z ∈ imageLieSubalgebra e c infinitePlaceDistinct, ⁅A, Z⁆ = 0 := fun A p Z q => by
     obtain ⟨x, -, w, rfl⟩ := (iffIntegralBoundSubmodule e c _).1 p
     obtain ⟨_, rfl, v, rfl⟩ := (iffIntegralBoundSubmodule e c _).1 q
     rw [lieDefMulIdentityEq_2, mulVec_zero]; exact map_zero _
   have z1Impl := (nz _ (evalIffAeval e c infinitePlaceDistinct a)).2 ((mt _ t1.2.2).trans fun A p =>
     (LieSubalgebra.mem_normalizer_iff _ _).2 fun Z q => ce A p Z q ▸ zero_mem _)
   have z2Impl := ((hDepthEqBy _ z1Impl _ u1).2.2.2.1.1 fun T t => by
-    obtain ⟨ν, q, rfl⟩ := t2.le (OptimalSubvarieties.submoduleSubmoduleInclusion (show hUImpl e c infinitePlaceDistinct ≤ hUImpl e c mulVecZeroLie from fun _ ⟨p, _, k⟩ => ⟨p, ⟨trivial, trivial⟩, k⟩) _ t)
+    obtain ⟨ν, q, rfl⟩ := t2.le (OptimalSubvarieties.submoduleSubmoduleInclusion (show imageLieSubalgebra e c infinitePlaceDistinct ≤ imageLieSubalgebra e c mulVecZeroLie from fun _ ⟨p, _, k⟩ => ⟨p, ⟨trivial, trivial⟩, k⟩) _ t)
     have := t.2
     rw [(addEqComapIdentity e a natDegreeEqQ q).2, (addEqComapIdentity e a natDegreeEqQ p.1).2, ← map_sub, Prod.mk_sub_mk, integralBoundIffSubmodule, ← smul_sub, Submodule.smul_mem_iff _ (by simp),
       fEqFinrank.iffSubmodule_2] at this
@@ -171,6 +171,6 @@ theorem pNeNatDegree_2 {𝔩 T} (h : OptimalSubvarieties.IntegralIdentityLogCond
   obtain ⟨x, k', w, rfl⟩ := (iffIntegralBoundSubmodule e c u).1 k
   obtain ⟨v, k⟩ := (hU' x).1 k'
   rw [show (x, w) = (x, v) + (0, w - v) by simp, map_add]
-  exact add_mem ((le_sup_left : _ ≤ _ ⊔ hUImpl e c infinitePlaceDistinct) ⟨k, _, ⟨trivial, trivial⟩, rfl⟩)
-    ((le_sup_right : _ ≤ (𝔩 ⊓ hUImpl e c mulVecZeroLie) ⊔ _) ⟨(0, _), ⟨rfl, trivial⟩, rfl⟩)
+  exact add_mem ((le_sup_left : _ ≤ _ ⊔ imageLieSubalgebra e c infinitePlaceDistinct) ⟨k, _, ⟨trivial, trivial⟩, rfl⟩)
+    ((le_sup_right : _ ≤ (𝔩 ⊓ imageLieSubalgebra e c mulVecZeroLie) ⊔ _) ⟨(0, _), ⟨rfl, trivial⟩, rfl⟩)
 end MixedShimuraBounds.ArithmeticActionDenCondition

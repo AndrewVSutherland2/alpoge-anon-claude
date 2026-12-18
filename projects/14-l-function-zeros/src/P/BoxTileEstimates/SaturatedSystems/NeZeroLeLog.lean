@@ -10,8 +10,8 @@ public import P.ResidueConePoints.ProjectiveLinePoints.BinEntropyBound
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.LtIffAddOneLeMeasurableZeroTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl ArtinLSeries.FullImpl.ToListSingletonMeasurableFromNatTheory
+namespace ArtinLSeries.CoreApproximation.LtIffAddOneLeMeasurableZeroTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation ArtinLSeries.CoreApproximation.ToListSingletonMeasurableFromNatTheory
 
 theorem measurableCondition_76 (n : ℕ) : MeasurableCondition n (0 : ℕ → ℝ → ℝ≥0) :=
   ⟨fun _ => measurable_zero, ⟨0, fun _ _ => by simp⟩, fun _ _ => by simp, fun _ _ => rfl⟩
@@ -244,4 +244,4 @@ theorem neZeroLeLog_2 (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCon
   · exact ⟨fun α => Classical.choice (hJImpl (isSaturatedPolynomial r k g f α) q₀ (measurableCondition_37 k g hf α)
       (unfoldIsSaturated r k g f α) (oneBound_115 hr hk g f α) hPowIdentity_802 hLBound)⟩
 
-end ArtinLSeries.FullImpl.LtIffAddOneLeMeasurableZeroTheory
+end ArtinLSeries.CoreApproximation.LtIffAddOneLeMeasurableZeroTheory

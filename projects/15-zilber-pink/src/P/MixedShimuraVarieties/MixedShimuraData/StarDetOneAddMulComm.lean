@@ -26,7 +26,7 @@ theorem starIdentity_27 (x y : MatrixMvPolynomialCondition n ℂ) : star (ad D.L
   funext fun i => by simp [ad, mulVec, dotProduct, Matrix.sum_apply]
 theorem starEqComapIdentity_3 (v : MatrixMvPolynomialCondition n ℝ) : star (comapIdentity v) = comapIdentity v := funext fun _ => conj_ofReal _
 theorem starMembership_2 (h : x ∈ G D ℂ k) : star x ∈ G D ℂ k := generalLinearGroupMembership (starRingEnd ℂ) h
-theorem matrixEqSubgroupEquiv : matrixInProof_12 (subgroupEquiv_4 D ℝ) = subgroupEquiv_4 D ℂ ∧ matrixInProof_12 (colIdentityMemValuationSubring D ℝ) = colIdentityMemValuationSubring D ℂ ∧ matrixInProof_12 (BinaryPolynomialImpl D ℝ) = BinaryPolynomialImpl D ℂ := ⟨subgroupEquivIdentity_5 ofRealHom, mapMatrixMapMulEq ofRealHom, binaryPolynomialIdentity ofRealHom⟩
+theorem matrixEqSubgroupEquiv : matrixInProof_12 (subgroupEquiv_4 D ℝ) = subgroupEquiv_4 D ℂ ∧ matrixInProof_12 (colIdentityMemValuationSubring D ℝ) = colIdentityMemValuationSubring D ℂ ∧ matrixInProof_12 (weightTwoProjector D ℝ) = weightTwoProjector D ℂ := ⟨subgroupEquivIdentity_5 ofRealHom, mapMatrixMapMulEq ofRealHom, binaryPolynomialIdentity ofRealHom⟩
 theorem comapIdentityIdentity_30 : comapIdentity (ofRealIdentity_3 ℝ D.w) = ofRealIdentity_3 ℂ D.w := mapRatCastMatrixEq_2 ofRealHom _
 theorem comapIdentityIdentity_18 (u v : MatrixMvPolynomialCondition n ℝ) : ad D.L ℂ (comapIdentity u) *ᵥ comapIdentity v = comapIdentity (ad D.L ℝ u *ᵥ v) := by rw [comapIdentityEqOfRealHom, comapIdentityEqOfReal]
 theorem comapIdentityIdentity_15 (h : x ∈ G D ℂ k) : ∃ p ∈ G D ℝ k, ∃ q ∈ G D ℝ k, x = comapIdentity p + I • comapIdentity q := by
@@ -81,7 +81,7 @@ theorem valuationSubringArithmeticAction.valuationEqOne_3 (A : valuationSubringA
     colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 a *ᵥ ad D.L ℂ y *ᵥ x = ad D.L ℂ (subgroupEquiv_4 D ℂ *ᵥ matrixInProof_12 a *ᵥ y) *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 a *ᵥ x := by
   rw [A.colIdentity, (singleIdentity_5 _ _).2.1, A.valuationBound_7 u, mulVec_zero, add_zero]
 theorem valuationSubringArithmeticAction.relIndexIdentity (A : valuationSubringArithmeticAction D a) (u : x ∈ G D ℂ 1) : rangeInProof_4 D χ (colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 a *ᵥ x) = rangeInProof_4 D χ x := by
-  have := congrArg (BinaryPolynomialImpl D ℂ *ᵥ ·) (A.colIdentity x (star x))
+  have := congrArg (weightTwoProjector D ℂ *ᵥ ·) (A.colIdentity x (star x))
   simp only [A.fix _ (addMembershipMatrixMem u (starMembership_2 u)), (mulEqE (addMembershipMatrixMem u (starMembership_2 u))).2.2, (singleIdentity_5 (matrixInProof_12 a *ᵥ x) _).2.2, A.valuationBound_7 u, A.valuationBound_7 (starMembership_2 u), valueEqZero, zero_mulVec,
     mulVec_zero, add_zero, zero_add] at this
   rw [rangeInProof_4, rangeInProof_4, this, ← matrixEqSubgroupEquiv.2.1, starEqMatrix_2, starEqMatrix_2]
@@ -122,20 +122,20 @@ theorem comapIdentityPowThreeEq (u : x ∈ G D ℂ 0) : ad D.L ℂ (comapIdentit
   linear_combination (norm := module) I_mul_I • (I • ad D.L ℂ (comapIdentity J) *ᵥ x)
 theorem endInProof_4 (x : MatrixMvPolynomialCondition n ℂ) : subgroupEquiv_4 D ℂ *ᵥ ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ x = ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ subgroupEquiv_4 D ℂ *ᵥ x ∧
     colIdentityMemValuationSubring D ℂ *ᵥ ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ x = ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ colIdentityMemValuationSubring D ℂ *ᵥ x ∧
-    BinaryPolynomialImpl D ℂ *ᵥ ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ x = ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ BinaryPolynomialImpl D ℂ *ᵥ x := by
+    weightTwoProjector D ℂ *ᵥ ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ x = ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ weightTwoProjector D ℂ *ᵥ x := by
   simpa only [subgroupEquivEqBinaryPolynomial_2 (subMemSubmoduleMem_2 h), valueEqZero, zero_mulVec, add_zero] using singleIdentity_5 (D := D) (comapIdentityMvPolynomial D J) x
 theorem valueEqZero_573 (u : ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ x = -x) (v : s ∈ G D ℂ 2) : ad D.L ℂ x *ᵥ s = 0 := by
   rw [← neg_neg x, ← u, matrixMapNegEq, neg_mulVec, mulIdentity_77 (minAnalyticAt h) _ v, valueEqZero_154, mul_zero, zero_smul, neg_zero]
 theorem algebraicIndependentIdentity (A : valuationSubringArithmeticAction D a) (B : valuationSubringArithmeticAction D b) (e : a * b = 1) {η : MatrixMvPolynomialCondition n ℂ} (t : ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ η = -η)
     (f : ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ matrixInProof_12 b *ᵥ (comapIdentityMvPolynomial D J + η) = ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ matrixInProof_12 b *ᵥ (comapIdentityMvPolynomial D J + η)) :
-    transLeExpLeExpLe D J (colIdentityMemValuationSubring D ℂ *ᵥ η) ∧ (∀ χ, addSubmonoidInProof D J χ → -rangeInProof_4 D χ (colIdentityMemValuationSubring D ℂ *ᵥ η) ≤ 4 * (comapIdentity χ ⬝ᵥ BinaryPolynomialImpl D ℂ *ᵥ η).im) ∧
+    transLeExpLeExpLe D J (colIdentityMemValuationSubring D ℂ *ᵥ η) ∧ (∀ χ, addSubmonoidInProof D J χ → -rangeInProof_4 D χ (colIdentityMemValuationSubring D ℂ *ᵥ η) ≤ 4 * (comapIdentity χ ⬝ᵥ weightTwoProjector D ℂ *ᵥ η).im) ∧
       ad D.L ℂ (subgroupEquiv_4 D ℂ *ᵥ matrixInProof_12 a *ᵥ comapIdentityMvPolynomial D J) *ᵥ (colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 a *ᵥ ofRealIdentity_3 ℂ D.w + colIdentityMemValuationSubring D ℂ *ᵥ η) = 0 := by
   have P : addSubmonoidInProof D J h.2.2.1.choose := fun v m => (h.2.2.1.choose_spec v m).2
   have differentiableOnIdentity : ∀ x, matrixInProof_12 a *ᵥ matrixInProof_12 b *ᵥ x = x := fun x => by rw [mulVec_mulVec, ← matrixIdentity_185, e, matrixEqOne_18, one_mulVec]
   have t0 : ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ subgroupEquiv_4 D ℂ *ᵥ η = -(subgroupEquiv_4 D ℂ *ᵥ η) := by rw [← (endInProof_4 h η).1, t, mulVec_neg]
   have t1 : transLeExpLeExpLe D J (colIdentityMemValuationSubring D ℂ *ᵥ η) := ⟨matrixEqOne_4 η, by rw [← (endInProof_4 h η).2.1, t, mulVec_neg]⟩
   obtain ⟨c0, c1, c2⟩ : subgroupEquiv_4 D ℂ *ᵥ (comapIdentityMvPolynomial D J + η) = comapIdentityMvPolynomial D J + subgroupEquiv_4 D ℂ *ᵥ η ∧ colIdentityMemValuationSubring D ℂ *ᵥ (comapIdentityMvPolynomial D J + η) = colIdentityMemValuationSubring D ℂ *ᵥ η ∧
-    BinaryPolynomialImpl D ℂ *ᵥ (comapIdentityMvPolynomial D J + η) = BinaryPolynomialImpl D ℂ *ᵥ η := by simp only [mulVec_add, subgroupEquivEqBinaryPolynomial_2 (subMemSubmoduleMem_2 h), zero_add, and_self]
+    weightTwoProjector D ℂ *ᵥ (comapIdentityMvPolynomial D J + η) = weightTwoProjector D ℂ *ᵥ η := by simp only [mulVec_add, subgroupEquivEqBinaryPolynomial_2 (subMemSubmoduleMem_2 h), zero_add, and_self]
   have y2 : ∀ s ∈ G D ℂ 2, ad D.L ℂ (comapIdentityMvPolynomial D J + η) *ᵥ s = -s ∧ ad D.L ℂ (subgroupEquiv_4 D ℂ *ᵥ (comapIdentityMvPolynomial D J + η)) *ᵥ s = -s := fun s u => by
     rw [c0, addIdentity_2, addIdentity_2, add_mulVec, add_mulVec, mulIdentityMvPolynomialEq h u, valueEqZero_573 h t u, valueEqZero_573 h t0 u, add_zero, and_self]
   have y1Impl : ∀ x ∈ G D ℂ 1, transLeExpLeExpLe D J (ad D.L ℂ (subgroupEquiv_4 D ℂ *ᵥ (comapIdentityMvPolynomial D J + η)) *ᵥ x) := fun x u => ⟨addMembershipMatrixMem_2 (matrixEqZero_4 _) u, by
@@ -146,8 +146,8 @@ theorem algebraicIndependentIdentity (A : valuationSubringArithmeticAction D a) 
     rw [c0, addIdentity_2, add_mulVec, mulVec_add, j, (mvPolynomialInProof_469 h u).1.2]
     linear_combination (norm := module) -(2 : ℂ)⁻¹ • r⟩
   generalize comapIdentityMvPolynomial D J + η = y at f c0 c1 c2 y2 y1Impl
-  have z2Impl : BinaryPolynomialImpl D ℂ *ᵥ matrixInProof_12 b *ᵥ y = 0 := by
-    have := congrArg (BinaryPolynomialImpl D ℂ *ᵥ ·) f
+  have z2Impl : weightTwoProjector D ℂ *ᵥ matrixInProof_12 b *ᵥ y = 0 := by
+    have := congrArg (weightTwoProjector D ℂ *ᵥ ·) f
     simp only [(endInProof_4 h _).2.2, mulIdentityMvPolynomialEq h (prodEqMul _), mulVec_neg, neg_neg] at this
     linear_combination (norm := module) (2 : ℂ)⁻¹ • this
   have z1Impl : mvPolynomialInProof_274 D J (colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 b *ᵥ y) := ⟨matrixEqOne_4 _, by
@@ -158,7 +158,7 @@ theorem algebraicIndependentIdentity (A : valuationSubringArithmeticAction D a) 
   rw [differentiableOnIdentity, ← mulEqSubring (D := D) (matrixInProof_12 b *ᵥ y), z2Impl, add_zero, ← W, mulVec_add, iffSubmoduleMemIInf.1 (matrixEqZero_4 _), iffSubmoduleMemIInf.1 (matrixEqOne_4 _), Nat.cast_zero, zero_smul, zero_add,
     Nat.cast_one, one_smul] at k
   have k1Impl := congrArg (colIdentityMemValuationSubring D ℂ *ᵥ ·) k
-  have k2Impl := congrArg (BinaryPolynomialImpl D ℂ *ᵥ ·) k
+  have k2Impl := congrArg (weightTwoProjector D ℂ *ᵥ ·) k
   simp only [(singleIdentity_5 (matrixInProof_12 a *ᵥ _) y).2, A.w, ← W.eq_1, c1, c2, iffSubmoduleMemIInf.1 (matrixEqOne_4 _), iffSubmoduleMemIInf.1 (prodEqMul _), Nat.cast_one, one_smul,
     mulVecDotProductEq _ (subgroupEquiv_4 D ℂ *ᵥ y), (y2 _ (prodEqMul _)).2, neg_neg] at k1Impl k2Impl
   have hTopIdentity_15 := A.topInProof P z1Impl (k1Impl ▸ ⟨add_mem (matrixEqOne_4 _) (neg_mem (y1Impl _ (matrixEqOne_4 _)).1), by
@@ -172,11 +172,11 @@ theorem algebraicIndependentIdentity (A : valuationSubringArithmeticAction D a) 
   have U := add_mem (matrixEqOne_4 (D := D) (matrixInProof_12 a *ᵥ ofRealIdentity_3 ℂ D.w)) (matrixEqOne_4 η)
   have u0 : ad D.L ℂ (subgroupEquiv_4 D ℂ *ᵥ y) *ᵥ (colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 a *ᵥ ofRealIdentity_3 ℂ D.w + colIdentityMemValuationSubring D ℂ *ᵥ η) = 0 := by
     rw [mulVec_add, ← add_neg_eq_zero.1 k1Impl.symm, c0, addIdentity_2, add_mulVec, t1.2, tt, add_zero, add_neg_cancel]
-  have hvImpl : ∀ χ, rangeInProof_4 D χ (colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 a *ᵥ ofRealIdentity_3 ℂ D.w + colIdentityMemValuationSubring D ℂ *ᵥ η) - rangeInProof_4 D χ (colIdentityMemValuationSubring D ℂ *ᵥ η) = 4 * (comapIdentity χ ⬝ᵥ BinaryPolynomialImpl D ℂ *ᵥ η).im := fun χ => by
+  have hvImpl : ∀ χ, rangeInProof_4 D χ (colIdentityMemValuationSubring D ℂ *ᵥ matrixInProof_12 a *ᵥ ofRealIdentity_3 ℂ D.w + colIdentityMemValuationSubring D ℂ *ᵥ η) - rangeInProof_4 D χ (colIdentityMemValuationSubring D ℂ *ᵥ η) = 4 * (comapIdentity χ ⬝ᵥ weightTwoProjector D ℂ *ᵥ η).im := fun χ => by
     have r : ∀ M : FlipCondition n ℝ, matrixInProof_12 M *ᵥ matrixInProof_12 a *ᵥ ofRealIdentity_3 ℂ D.w = comapIdentity (M *ᵥ a *ᵥ ofRealIdentity_3 ℝ D.w) := fun M => by rw [comapIdentityEqOfReal, comapIdentityEqOfReal, comapIdentityIdentity_30]; rfl
     obtain ⟨p, -, q, -, o⟩ := comapIdentityIdentity_15 (matrixEqOne_4 (D := D) η)
     have k3 := congrArg (fun v => (comapIdentity χ ⬝ᵥ v).im) k2Impl
-    generalize BinaryPolynomialImpl D ℂ *ᵥ η = ζ at k3 ⊢
+    generalize weightTwoProjector D ℂ *ᵥ η = ζ at k3 ⊢
     rw [o, ← matrixEqSubgroupEquiv.2.1, r] at k3 ⊢
     rw [← add_assoc, show comapIdentity _ + comapIdentity _ = comapIdentity (_ + _) from funext fun _ => (ofReal_add _ _).symm, rangeEqMul_19, rangeEqMul_19, addIdentity_2, add_mulVec, dotProduct_add]
     simp only [← matrixEqSubgroupEquiv.2.2, r, mulVec_add, mulVec_smul, comapIdentityIdentity_18, dotProduct_add, dotProduct_smul, smul_eq_mul,
@@ -235,16 +235,16 @@ theorem matrixEqOne_11 (B : valuationSubringArithmeticAction D b) : 1 ≤ ‖(1 
   have := v.oneLeFinrank P
   have := lt_of_not_ge (mt (u.existsCharZeroIsAlgClosed P) x0)
   exact (one_le_sq_iff_one_le_abs _).1 (by nlinarith) |>.trans (abs_norm c).le
-theorem binaryPolynomialEqMatrix (B : valuationSubringArithmeticAction D b) : (1 + (matrixEqZero_15 D J + q1Impl D J + BinaryPolynomialImpl D ℂ) * (matrixInProof_12 b - 1)).det = (1 + matrixEqZero_15 D J * (matrixInProof_12 b - 1)).det * (1 + q1Impl D J * (matrixInProof_12 b - 1)).det := by
+theorem binaryPolynomialEqMatrix (B : valuationSubringArithmeticAction D b) : (1 + (matrixEqZero_15 D J + q1Impl D J + weightTwoProjector D ℂ) * (matrixInProof_12 b - 1)).det = (1 + matrixEqZero_15 D J * (matrixInProof_12 b - 1)).det * (1 + q1Impl D J * (matrixInProof_12 b - 1)).det := by
   have z1Impl : matrixEqZero_15 D J * (matrixInProof_12 b - 1) * q1Impl D J = 0 := aEqB_2 fun v => by
     have u := neg_mem (addMembershipMatrixMem_2 (subMemSubmoduleMem_2 h) (matrixEqOne_4 v))
     simp only [matrixEqZero_15, q1Impl, ← mulVec_mulVec, neg_mulVec, sub_mulVec (matrixInProof_12 b), one_mulVec, mulVec_sub (subgroupEquiv_4 D ℂ), B.valuationBound_7 u, (subgroupEquivEqBinaryPolynomial u).1, sub_zero,
       mulVec_zero, zero_mulVec]
-  have z2Impl : (matrixInProof_12 b - 1) * BinaryPolynomialImpl D ℂ = 0 := aEqB_2 fun v => by rw [← mulVec_mulVec, sub_mulVec, B.fix _ (prodEqMul v), one_mulVec, sub_self, zero_mulVec]
+  have z2Impl : (matrixInProof_12 b - 1) * weightTwoProjector D ℂ = 0 := aEqB_2 fun v => by rw [← mulVec_mulVec, sub_mulVec, B.fix _ (prodEqMul v), one_mulVec, sub_self, zero_mulVec]
   generalize matrixInProof_12 b - 1 = c at z1Impl z2Impl
-  rw [show 1 + (matrixEqZero_15 D J + q1Impl D J + BinaryPolynomialImpl D ℂ) * c = (1 + matrixEqZero_15 D J * c) * (1 + q1Impl D J * c) * (1 + BinaryPolynomialImpl D ℂ * c) by
-    linear_combination (norm := noncomm_ring) -(z1Impl * c * (1 + BinaryPolynomialImpl D ℂ * c)) - (matrixEqZero_15 D J + q1Impl D J) * z2Impl * c, det_mul, det_mul,
-    det_one_add_mul_comm (BinaryPolynomialImpl D ℂ), z2Impl, add_zero, det_one, mul_one]
+  rw [show 1 + (matrixEqZero_15 D J + q1Impl D J + weightTwoProjector D ℂ) * c = (1 + matrixEqZero_15 D J * c) * (1 + q1Impl D J * c) * (1 + weightTwoProjector D ℂ * c) by
+    linear_combination (norm := noncomm_ring) -(z1Impl * c * (1 + weightTwoProjector D ℂ * c)) - (matrixEqZero_15 D J + q1Impl D J) * z2Impl * c, det_mul, det_mul,
+    det_one_add_mul_comm (weightTwoProjector D ℂ), z2Impl, add_zero, det_one, mul_one]
 theorem matrixNeZero_6 (cone : AutomorphicForms.BasisAevalIdentityCondition) : ∃ C : ℝ, ∀ a b J', valuationSubringArithmeticAction D a → valuationSubringArithmeticAction D b → a * b = 1 → J' ∈ affineHeightIdeal D J → subgroupEquiv_4 D ℂ *ᵥ matrixInProof_12 a *ᵥ comapIdentityMvPolynomial D J = comapIdentityMvPolynomial D J' →
     1 ≤ ‖(1 + matrixEqZero_15 D J * (matrixInProof_12 b - 1)).det‖ ∧ ‖J'‖ ≤ C * ‖(1 + matrixEqZero_15 D J * (matrixInProof_12 b - 1)).det‖ ^ 2 := by
   obtain ⟨m, L', α, β, A⟩ := countableLeIntermediateField D

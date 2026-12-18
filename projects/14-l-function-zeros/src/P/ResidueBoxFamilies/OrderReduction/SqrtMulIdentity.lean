@@ -11,7 +11,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl
+namespace ArtinLSeries.ProductFamilyEstimates
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -33,7 +33,7 @@ theorem mulIdentityLePow_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
     RationalPointInProof v R D o → ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η P) v lo U δ →
     (∀ X : MixedSampleSpace → ∀ α, ZMod (q α), IsUniformLocal X → radius (v.Y X) ≤ sc.T ^ (1 / 2 : ℝ)) →
     (∀ ζ : ∀ α, NeZeroFamZModCellData w sc (q₂ α) (ofApply h η P α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-      Le zMod_2 v (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (δ' * Real.sqrt (Fintype.card σ))) →
+      Le zMod_2 v (FamImpl.pi fun α => (ζ α).toFamImpl) (δ' * Real.sqrt (Fintype.card σ))) →
     distLeAdd v S Λ e₀ →
     ElimBoundHRData SubmoduleSystemMatrixCondition S₁ realInProof_39 → 1 ≤ s → s ≤ S₁ → Real.log (∏ α, (q α : ℝ)) ≤ s ^ 2 →
     R + 20 * s * (1 + Real.log (s / realInProof_39)) + 2 ≤ S₁ → D ≤ SubmoduleSystemMatrixCondition / 10 ^ 9 →
@@ -88,4 +88,4 @@ theorem mulIdentityLePow_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
     rw [← Real.sqrt_mul (div_nonneg hE0 hcR.le), div_mul_cancel₀ _ hcR.ne']
     exact le_trans (le_abs_self _) (Real.abs_le_sqrt hd)
 
-end ArtinLSeries.CutOutInWeightImpl
+end ArtinLSeries.ProductFamilyEstimates

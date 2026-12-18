@@ -7,7 +7,7 @@ public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.MatrixIdentity
 public import P.Framework.SubmoduleSystems.L2Filtrations.MonotoneMapRelIff
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.GaussianGeometryIsDense
 
 @[expose] public section

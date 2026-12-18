@@ -36,11 +36,11 @@ theorem boxGtZMod {Q N : σ → ℕ} [∀ α, NeZero (Q α)] [∀ α, NeZero (N 
   rw [Nat.card_congr f, Nat.card_eq_fintype_card, Fintype.card_prod, mul_comm]
 
 def famBox {Q : σ → ℕ} [∀ α, NeZero (Q α)] (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ) : FamImpl w (Box Q) :=
-  FamilyOperations.comapSubmodule (e.mvPolynomialDvdAeval u) (e.submoduleCondition_3 u) (FamImpl.productSubmodules J)
+  FamilyOperations.comap (e.mvPolynomialDvdAeval u) (e.submoduleCondition_3 u) (FamImpl.pi J)
 
 def subInProof_30 {Q : σ → ℕ} [∀ α, NeZero (Q α)] (J : ∀ α, FamImpl w (ZMod (Q α))) (u : ℤ) (N : σ → ℕ)
     [∀ α, NeZero (N α)] : FamImpl w (Box N) :=
-  FamImpl.proj (FamilyOperations.distDistBound 1 Prod.fst (FamilyOperations.comapSubmodule (fun V : Box Q × Box N => zMod_2 V.1 V.2) boxGtZMod
+  FamImpl.proj (FamilyOperations.distDistBound 1 Prod.fst (FamilyOperations.comap (fun V : Box Q × Box N => zMod_2 V.1 V.2) boxGtZMod
     (famBox e J u)))
 
 def ArtinLSeriesCondition_2 (N : σ → ℕ) (H J : ℝ) : Prop := ∀ π, H * J * N (e.lo π) ≤ N (e.up π)

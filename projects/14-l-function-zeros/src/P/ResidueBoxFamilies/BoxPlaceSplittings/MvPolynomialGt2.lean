@@ -51,8 +51,8 @@ theorem mvPolynomialGt_33 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultr
     (hLogLePow_11 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ)) {st' : σ → ℕ → ℝ → ℝ≥0}
     (J' : ∀ α, w.AtTopMeasureCondition sc (e.matrixInProof_10 a Q α) (st' α)) (famZMod_32 : ∀ π, w.AtTopMeasureCondition sc (Q (e.lo π)) (st' (e.lo π))) (Z : FamImpl w (Box q)) :
     Le (fun b c => mvPolynomialInProof_92 e 1 (fun π => -artinLSeries_35 e a b c π) b)
-      (distDistBound 1 e.boxInProof_4 (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
-      (distDistBound 1 e.boxInProof_4 (distDistBound 1 (e.boxInProof_6 a wi) (comapSubmodule (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z)))
+      (distDistBound 1 e.boxInProof_4 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+      (distDistBound 1 e.boxInProof_4 (distDistBound 1 (e.boxInProof_6 a wi) (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z)))
       (ResidueFamilyEstimates.oneInProof sc 2 * Real.sqrt (Fintype.card σ)) := by
   classical
   have ha1Impl : 1 ≤ a := ha.1
@@ -145,7 +145,7 @@ theorem mvPolynomialGt_33 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultr
         nlinarith
       have hc0 : (0 : ℝ) ≤ Fintype.card σ := by positivity
       nlinarith [sc.maxBound]
-    obtain ⟨-, hd⟩ := boxLeCard e J' (distDistBound 1 (e.boxInProof_6 a wi) (comapSubmodule (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z)) ha1Impl
+    obtain ⟨-, hd⟩ := boxLeCard e J' (distDistBound 1 (e.boxInProof_6 a wi) (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z)) ha1Impl
       (A := A) (X := X) modInProof varsX_2 hδ hH Finset.univ
     have hfunImpl : (fun o => boxInProof_25 e a Finset.univ (A o) (X o)) =
         fun o => mvPolynomialInProof_92 e 1 (fun π => -artinLSeries_35 e a (A o) (X o) π) (A o) :=

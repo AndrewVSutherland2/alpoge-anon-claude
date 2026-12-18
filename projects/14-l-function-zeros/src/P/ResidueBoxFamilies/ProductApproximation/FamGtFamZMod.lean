@@ -8,7 +8,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BoxSqrtSqEqAbsTheory.SqrtSqEqAbsNotIsEmptyIffTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BoxSqrtSqEqAbsTheory.SqrtSqEqAbsNotIsEmptyIffTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
 
@@ -57,7 +57,7 @@ theorem valueNonneg_430 {Γ Δ : Type} [Fintype Γ] [Fintype Δ] [Nonempty Γ] [
 
 theorem famIdentity_32 {σ : Type} [Fintype σ] [DecidableEq σ] (N : ℕ) {Γ : σ × Fin N → Type}
     [∀ k, Fintype (Γ k)] (F : ∀ k, FamImpl w (Γ k)) (X : MixedSampleSpace → ∀ k, Γ k) (hX : IsUniformLocal X) :
-    (FamImpl.productSubmodules fun l : Fin N => FamImpl.productSubmodules fun i : σ => F (i, l)).Y (fun o l i => X o (i, l)) = (FamImpl.productSubmodules F).Y X := by
+    (FamImpl.pi fun l : Fin N => FamImpl.pi fun i : σ => F (i, l)).Y (fun o l i => X o (i, l)) = (FamImpl.pi F).Y X := by
   obtain ⟨hU, hI⟩ := (iffCardSubmoduleIndep (E := fun k ω => X ω k)).mp hX
   have hx : ∀ k : σ × Fin N, IsPolarToInvariants ((F k).Y fun ω => X ω k) ∧ IsFixedByStabilizer (fun ω => X ω k) ((F k).Y fun ω => X ω k) :=
     fun k => ⟨matrixCondition_4 w.A.prod ((F k).mean _ (hU k)), (F k).fix _ (hU k)⟩
@@ -75,11 +75,11 @@ theorem sqrtIdentity_9 (σ : Type) [Fintype σ] (N : ℕ) (δ : ℝ) :
   rw [show (N : ℝ) * (δ ^ 2 * (Fintype.card σ : ℝ)) = δ ^ 2 * ((Fintype.card σ * N : ℕ) : ℝ) by push_cast; ring]
   rw [Real.sqrt_mul (sq_nonneg δ), Real.sqrt_sq_eq_abs]
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BoxSqrtSqEqAbsTheory.SqrtSqEqAbsNotIsEmptyIffTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BoxSqrtSqEqAbsTheory.SqrtSqEqAbsNotIsEmptyIffTheory
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BoxSqrtSqEqAbsTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BoxSqrtSqEqAbsTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.EnvRpowLeOneOfOneLeOfNonposTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.EnvRpowLeOneOfOneLeOfNonposTheory
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
@@ -88,12 +88,12 @@ theorem famGtFamZMod {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ : Ty
     (topIdentity_2 : MatrixMvPolynomialElimPowLeData w sc h η σ θ K P e ex e₃ D R o ε S Λ em lo U δ δ₁) (N : ℕ) :
     (∀ (Q : σ × Fin N → ℕ) [∀ k, NeZero (Q k)], (∀ k, ((2 ^ ex : ℕ) : ℝ) * sc.T ^ 10 ≤ Q k) →
         (∀ k, lo ≤ Real.log (Q k) ∧ Real.log (Q k) ≤ U) → ∀ J : ∀ k, w.AtTopMeasureCondition sc (Q k) (ofApply h η P k.1),
-          Le IsAlgebraicCondition.zMod_65 (FamImpl.productSubmodules fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+          Le IsAlgebraicCondition.zMod_65 (FamImpl.pi fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl)
             (famZMod_9 N (famBox_11 (fun _ : σ => 2 ^ e) (fun _ : σ => 2 ^ ex) topIdentity_2.st.y))
             (δ * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ))) ∧
       ∀ ζ : ∀ k : σ × Fin N, NeZeroFamZModCellData w sc (2 ^ e₃) (ofApply h η P k.1), (∀ k, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ k)) →
         Le (zMod_50 (IsAlgebraicCondition.elimAlgebraMap_2 (σ₀ := σ) fun (d : ∀ k : σ × Fin N, ZMod (2 ^ e₃)) k => ((d k).val : ℤ)))
-          (famZMod_9 N (famBox_11 (fun _ : σ => 2 ^ e) (fun _ : σ => 2 ^ ex) topIdentity_2.st.y)) (FamImpl.productSubmodules fun k => (ζ k).toFamImpl)
+          (famZMod_9 N (famBox_11 (fun _ : σ => 2 ^ e) (fun _ : σ => 2 ^ ex) topIdentity_2.st.y)) (FamImpl.pi fun k => (ζ k).toFamImpl)
           (δ₁ * Real.sqrt ((Fintype.card σ * N : ℕ) : ℝ)) := by
   classical
   let f : (∀ k : (σ ⊕ σ) × Fin N, ZMod (Sum.elim (fun _ : σ => 2 ^ ex) (fun _ : σ => 2 ^ e) k.1)) ≃
@@ -126,7 +126,7 @@ theorem famGtFamZMod {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ : Ty
     have hlt : δ' < 0 := lt_of_not_ge hneg
     nlinarith
   refine ⟨fun Q _ hQ1Impl hQ2Impl J => ?_, fun ζ hζ => ?_⟩
-  · have hl : ∀ l : Fin N, Le zMod_130 (FamImpl.productSubmodules fun i => (J (i, l)).toNeZeroSubmoduleZModDigitsData.toFamImpl) topIdentity_2.st.y
+  · have hl : ∀ l : Fin N, Le zMod_130 (FamImpl.pi fun i => (J (i, l)).toNeZeroSubmoduleZModDigitsData.toFamImpl) topIdentity_2.st.y
         (δ * Real.sqrt (Fintype.card σ)) := fun l =>
       topIdentity_2.comapBoundZeroLeOneLe (fun i => Q (i, l)) (fun i => hQ1Impl (i, l)) (fun i => hQ2Impl (i, l)) (fun i => J (i, l))
     have hP := FamilyOperations.actGt_2 hl
@@ -136,13 +136,13 @@ theorem famGtFamZMod {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ : Ty
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl }
     have hT := SqrtSqEqAbsNotIsEmptyIffTheory.actInProof_20 hP c f
-      (act' := IsAlgebraicCondition.zMod_65) (finiteIndexInProof := FamImpl.productSubmodules fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+      (act' := IsAlgebraicCondition.zMod_65) (finiteIndexInProof := FamImpl.pi fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       (y' := famZMod_9 N (famBox_11 (fun _ : σ => 2 ^ e) (fun _ : σ => 2 ^ ex) topIdentity_2.st.y))
       (fun a d => rfl)
       (fun A hA => (SqrtSqEqAbsNotIsEmptyIffTheory.famIdentity_32 N (fun k => (J k).toNeZeroSubmoduleZModDigitsData.toFamImpl) A hA).symm)
       (fun X _ => rfl)
     exact FamilyOperations.actInProof hT (hbound δ (hcaseImpl δ fun l _ => SqrtSqEqAbsNotIsEmptyIffTheory.valueNonneg_430 (hl l)))
-  · have hl : ∀ l : Fin N, Le zMod_132 topIdentity_2.st.y (FamImpl.productSubmodules fun i => (ζ (i, l)).toFamImpl)
+  · have hl : ∀ l : Fin N, Le zMod_132 topIdentity_2.st.y (FamImpl.pi fun i => (ζ (i, l)).toFamImpl)
         (δ₁ * Real.sqrt (Fintype.card σ)) := fun l =>
       topIdentity_2.upper (fun i => ζ (i, l)) (fun i => hζ (i, l))
     have hP := FamilyOperations.actGt_2 hl
@@ -154,7 +154,7 @@ theorem famGtFamZMod {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ : Ty
     have hT := SqrtSqEqAbsNotIsEmptyIffTheory.actInProof_20 hP f c
       (act' := zMod_50 (IsAlgebraicCondition.elimAlgebraMap_2 (σ₀ := σ) fun (d : ∀ k : σ × Fin N, ZMod (2 ^ e₃)) k => ((d k).val : ℤ)))
       (finiteIndexInProof := famZMod_9 N (famBox_11 (fun _ : σ => 2 ^ e) (fun _ : σ => 2 ^ ex) topIdentity_2.st.y))
-      (y' := FamImpl.productSubmodules fun k => (ζ k).toFamImpl)
+      (y' := FamImpl.pi fun k => (ζ k).toFamImpl)
       (fun a d => by
         funext l s
         cases s with
@@ -168,4 +168,4 @@ theorem famGtFamZMod {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ : Ty
       (fun X hX => (SqrtSqEqAbsNotIsEmptyIffTheory.famIdentity_32 N (fun k => (ζ k).toFamImpl) X hX).symm)
     exact FamilyOperations.actInProof hT (hbound δ₁ (hcaseImpl δ₁ fun l _ => SqrtSqEqAbsNotIsEmptyIffTheory.valueNonneg_430 (hl l)))
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.BoxSqrtSqEqAbsTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.BoxSqrtSqEqAbsTheory

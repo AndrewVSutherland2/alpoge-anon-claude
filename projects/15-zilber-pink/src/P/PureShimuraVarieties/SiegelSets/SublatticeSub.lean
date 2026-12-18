@@ -10,7 +10,7 @@ namespace PureShimuraBounds.SiegelSetBounds
 open Matrix PureShimura PureShimura.L
 open SiegelModularVarieties (matrixInProof_33 submoduleInProof_3)
 
-theorem singleMulVecSingleOne {D : Dt} {R : ℕ} (hR : ContainsSpecialLinearImpl R) (hn : D.n ≤ R) {U : CoeffConstantZeroCondition D.n} {y : MatrixMvPolynomialCondition D.n ℝ} {N : ℕ} {v : FlipCondition D.n ℤ}
+theorem singleMulVecSingleOne {D : Dt} {R : ℕ} (hR : IsLarge R) (hn : D.n ≤ R) {U : CoeffConstantZeroCondition D.n} {y : MatrixMvPolynomialCondition D.n ℝ} {N : ℕ} {v : FlipCondition D.n ℤ}
     {P : memPts D.n} (hP : subringMvPolynomial R P) (hr : D.KillingFormToSubmoduleCondition P (1 / R) y) (o : D.SubSubmoduleCondition U y) (d : D.AddSubmonoidFormIsHomogeneousData U N v) (i j : Fin D.n) :
     |(v i j : ℝ)| ≤ (D.n : ℝ) ^ 2 * ((R : ℝ) * (A 1 R * ((D.n + 1) * N ^ 2)) * R) := by
   obtain ⟨hy, χ, w⟩ := hr

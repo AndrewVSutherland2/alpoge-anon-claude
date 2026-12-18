@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
-namespace ArtinLSeries.LocalImpl.FloorAddFractCastChooseTwoTheory
+namespace ArtinLSeries.ResidueTowers.FloorAddFractCastChooseTwoTheory
 
 theorem rangeEqMul_2 (n : ℕ) : ∑ j ∈ Finset.range n, (j : ℝ) = (n.choose 2 : ℝ) := by
   induction n with
@@ -90,5 +90,5 @@ theorem maxIdentity_42 {I μ t : ℝ} (ht : 0 < t) (htμ : t ≤ μ) (j : ℕ) (
     · rw [max_eq_right hy.le, max_eq_left (by linarith), sub_zero]
       exact ⟨key hy hy', hy'.le⟩
 
-end ArtinLSeries.LocalImpl.FloorAddFractCastChooseTwoTheory
+end ArtinLSeries.ResidueTowers.FloorAddFractCastChooseTwoTheory
 

@@ -36,7 +36,7 @@ def CardMatrixCondition (D i : ℕ) (p : AddMonoidAlgebraData) (x w s C : ℕ) :
       (fun _ a c => wt fun j => a (f₂ c j)) ∧
     (∀ z z', nm z = nm z' → (∀ j, r z (j, .inl (.inl true)) = r z' (j, .inl (.inl true))) ∧
       ∀ c j, z (.inl (.inr (f₁ c j))) = z' (.inl (.inr (f₁ c j))) ∧ z (.inr (f₂ c j)) = z' (.inr (f₂ c j))) ∧
-    ∀ ν, ∃ b : Bool → ℝ, (∀ h, CutOutInWeightImpl (Sum.elim (fun _ => false) fun q : Bool × J × addSubgroupInProof x w => q.1 == h) (b h)
+    ∀ ν, ∃ b : Bool → ℝ, (∀ h, SplitRankLe (Sum.elim (fun _ => false) fun q : Bool × J × addSubgroupInProof x w => q.1 == h) (b h)
         fun z : submoduleInProof_16 J submoduleSubmonoidEnd x w → F => ∑ a₁, ∑ a₂, adjoinEqTop (nm (Sum.elim (Sum.elim z a₁) a₂) = ν) *
           (IsOpenIsConnectedCondition (Sum.elim (Sum.elim z a₁) a₂) * PrImpl (r (Sum.elim (Sum.elim z a₁) a₂)))) ∧
       ∀ z, nm z = ν → IsOpenIsConnectedCondition z * PrImpl (r z) ≠ 0 → b false + b true ≤ 2 * (card J * (x * w)) + 9 * N * w -

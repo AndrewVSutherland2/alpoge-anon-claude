@@ -13,9 +13,9 @@ variable {K L : Type} [Field K] [Field L] {N e e' k l m : ℕ} {X Y : Set (MvPol
 
 variable [NumberField K] {σ : K →+* AlgebraicClosureCarrier} {U V : ℝ}
 theorem aevalIdentityBound_8 {f : EncPrimrecCondition K N e} (e1 : 1 ≤ e) (h : f.IdealMvPolynomialBaseDenData X Y) (g : GeneralPositionImpl (2 * (ProjectiveDynamics.X.submoduleInProof_8 N e + e)) X) (a : SubmoduleCondition U X)
-    (b : SubmoduleCondition U Y) {z : MvPolynomialCarrier AlgebraicClosureCarrier N} (z0 : z ≠ 0) : e * aevalIdentity_28 z ≤ aevalIdentity_28 ((f.map σ).arithmeticActionImpl z) + coeffEqSupport N (ProjectiveDynamics.X.submoduleInProof_8 N e + e) * (U + 1) := by
+    (b : SubmoduleCondition U Y) {z : MvPolynomialCarrier AlgebraicClosureCarrier N} (z0 : z ≠ 0) : e * aevalIdentity_28 z ≤ aevalIdentity_28 ((f.map σ).evalVec z) + coeffEqSupport N (ProjectiveDynamics.X.submoduleInProof_8 N e + e) * (U + 1) := by
   obtain ⟨L, _, _, j, s, z, rfl, rfl⟩ := existsNumberField_7 σ z
-  rw [show (f.map (j.comp s)).arithmeticActionImpl (j ∘ z) = j ∘ (f.map s).arithmeticActionImpl z from funext fun i =>
+  rw [show (f.map (j.comp s)).evalVec (j ∘ z) = j ∘ (f.map s).evalVec z from funext fun i =>
     (congrArg _ (map_map s j _).symm).trans (evalEqAeval _ _ _), ProjectiveDynamics.X.aevalIdentityEqLogHeight, ProjectiveDynamics.X.aevalIdentityEqLogHeight]
   exact mulLeArithmeticAction (fun i => by
       obtain ⟨A, -, w⟩ := ProjectiveDynamics.X.matrixInProof_125 (f.map s) e1 (Nat.le_add_right _ _) (isHomogeneous_X_pow i _)
@@ -76,7 +76,7 @@ theorem isUnitIffEqCOfIsReducedIsUnitDvd {m' : ℕ} (C : IdealIndRenameBindData 
   rw [map_mul, map_C, map_div₀, ← coeff_map, ← coeff_map, ← h, e, mul_comm _ (MvPolynomial.C r), coeff_C_mul,
     mul_div_cancel_right₀ _ n, mul_comm]
 theorem arithmeticActionIdentity_92 {δ b D n J : ℕ} {f : MvPolynomialIsHomogeneousAlgebraic K δ} (C : StepBindBindData f σ b D n J) {j : ℕ} (h : j < J) (t : MvPolynomialCarrier AlgebraicClosureCarrier 1) :
-    ∃ c : AlgebraicClosureCarrier, (C.C (j + 1)).mvPolynomialEqAeval (((C.φ j).map σ).arithmeticActionImpl t) = c • f.up σ ((C.C j).mvPolynomialEqAeval t) :=
+    ∃ c : AlgebraicClosureCarrier, (C.C (j + 1)).mvPolynomialEqAeval (((C.φ j).map σ).evalVec t) = c • f.up σ ((C.C j).mvPolynomialEqAeval t) :=
   let ⟨c, e⟩ := (C.step j h).2.2.2
   ⟨σ c, funext fun i => by
     have := congrArg (eval₂Hom σ t) (e i)

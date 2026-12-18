@@ -36,7 +36,7 @@ theorem valueNeZero_248 {E : Type} [Field E] (y : Fin 5 → E) : G.coreInProof_4
 theorem logLeFinrank_14 (coreInProof_100 : Core.Core) (coreInProof_104 : G.NumberFieldHeightCondition_10) (coreInProof_94 : G.NumberFieldValuationCondition_4)
     {E L : Type} [Field E] [NumberField E] [Field L] [NumberField L] (ι τ : E →+* L)
     (y0Impl : Fin 5 → E) (hgood : ValuationCondition y0Impl) (ht : τ (y0Impl 0) ≠ ι (y0Impl 0)) (subalgebraInProof_15 : ℕ) (hKBound_3 : 1024 ≤ subalgebraInProof_15)
-    (hh : ¬ affineHeightImpl (y0Impl 0) ≤ (Core.coreInProof_2 subalgebraInProof_15 : ℝ)) (coreInProof_95 : ¬ Core.IntermediateFieldSubmoduleMatrixData y0Impl (Core.coreInProof_2 subalgebraInProof_15)) (mvPolynomialInProof_1023 : ℝ)
+    (hh : ¬ absoluteLogHeight (y0Impl 0) ≤ (Core.coreInProof_2 subalgebraInProof_15 : ℝ)) (coreInProof_95 : ¬ Core.IntermediateFieldSubmoduleMatrixData y0Impl (Core.coreInProof_2 subalgebraInProof_15)) (mvPolynomialInProof_1023 : ℝ)
     (hB : Height.logHeight (G.coreInProof_40 y0Impl) / (Module.finrank ℚ E : ℝ) ≤ mvPolynomialInProof_1023)
     (P : Finset ℕ) (finsuppStrictBound : ℕ → HeightOneSpectrum (𝓞 (LtImpl ι τ))) (hinj : Set.InjOn finsuppStrictBound P)
     (differentiableOnEqExp : ∀ p ∈ P, Real.log p ≤

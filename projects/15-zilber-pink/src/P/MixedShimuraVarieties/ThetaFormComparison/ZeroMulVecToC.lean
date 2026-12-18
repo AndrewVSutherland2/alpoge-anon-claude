@@ -88,7 +88,7 @@ theorem evalIffAeval (x : MatrixMvPolynomialCondition n ℂ) : ∃ c a v S, Subr
   obtain ⟨p, c, q⟩ := evalIff_9 e x
   obtain ⟨a, v, S, h, -, h'⟩ := ((M g r).2.1 ℂ _ c).1 ⟨p, q⟩
   exact ⟨c, a, v, S, h, h'⟩
-theorem artinLSeriesCutOutInWeight {c a v S} (p : SubringIsHomogeneousOneData a) (h : matrixZModIdentity e x = analyticAtIdentity c a v S) : matrixZModIdentity e (W D ℂ *ᵥ x) = analyticAtIdentity 0 0 v ((2 : ℂ) • S) := by
+theorem map_W_mulVec {c a v S} (p : SubringIsHomogeneousOneData a) (h : matrixZModIdentity e x = analyticAtIdentity c a v S) : matrixZModIdentity e (W D ℂ *ᵥ x) = analyticAtIdentity 0 0 v ((2 : ℂ) • S) := by
   have : matrixZModIdentity e (ofRealIdentity_3 ℂ D.w) = analyticAtIdentity (-1) 0 0 0 := by
     rw [mvPolynomialIdentity_299, e.inj.2.2.1, mvPolynomialInProof_5, Matrix.map_neg _ Rat.cast_neg, ← neg_one_smul ℂ, OptimalSubvarieties.submatrixIdentity_2,
       show Matrix.map _ Rat.cast = _ from mulIdentitySurjectiveEq (Rat.castHom ℂ) _ _ _ _, mulIdentity_239 _ _ _ _ M]
@@ -97,10 +97,10 @@ theorem artinLSeriesCutOutInWeight {c a v S} (p : SubringIsHomogeneousOneData a)
   simp [bkImpl]
 theorem cartanMatrixIdentity (h : x ∈ G D ℂ 1) : ∃ v S, matrixZModIdentity e x = analyticAtIdentity 0 0 v S := by
   obtain ⟨c, a, v, S, p, q⟩ := evalIffAeval e M x
-  exact ⟨_, _, by rw [← artinLSeriesCutOutInWeight e M p q, iffSubmoduleMemIInf.1 h, Nat.cast_one, one_smul]⟩
+  exact ⟨_, _, by rw [← map_W_mulVec e M p q, iffSubmoduleMemIInf.1 h, Nat.cast_one, one_smul]⟩
 theorem univIdentity_2 (h : x ∈ G D ℂ 2) : ∃ S, matrixZModIdentity e x = analyticAtIdentity 0 0 0 S := by
   obtain ⟨c, a, v, S, p, q⟩ := evalIffAeval e M x
-  have b := artinLSeriesCutOutInWeight e M p q
+  have b := map_W_mulVec e M p q
   rw [iffSubmoduleMemIInf.1 h, map_smul, Nat.cast_ofNat] at b
   obtain rfl : v = 0 := Matrix.ext fun i j => by
     have := congrFun (congrFun b (e3Impl g r (.inl i))) (e3Impl g r (.inr (.inr j)))
@@ -112,7 +112,7 @@ theorem mvPolynomialEqComapIdentity (h : μ ∈ hermitianDomain D μ₀) : (e.σ
     OptimalSubvarieties.grImpl (e.σ μ).1 = (2 * I) • matrixZModIdentity e μ := by
   obtain ⟨a, b, c⟩ := (e.pt μ _).1 ⟨h, rfl⟩
   exact ⟨a.1, a.2, by rw [b, smul_smul]; simp [mvPolynomialInProof_5], c⟩
-theorem matrixInProof_471 (l : SiegelModularVarieties.coefficientNormImpl) (h : μ ∈ hermitianDomain D μ₀) : SubringIsHomogeneousOneData (matrixInProof_12 (SiegelModularVarieties.ofRealIdentity (OptimalSubvarieties.rankLeMinpoly (e.σ μ).1))) :=
+theorem matrixInProof_471 (l : SiegelModularVarieties.ComplexStructureFacts) (h : μ ∈ hermitianDomain D μ₀) : SubringIsHomogeneousOneData (matrixInProof_12 (SiegelModularVarieties.ofRealIdentity (OptimalSubvarieties.rankLeMinpoly (e.σ μ).1))) :=
   mapMatrixIdentity_5 ofRealHom ((l g).1 _ (mvPolynomialEqComapIdentity e h).1.2).2.1
 theorem countInProof : (2 * I : ℂ) ≠ 0 := mul_ne_zero two_ne_zero I_ne_zero
 theorem mulIdentity_238 (h : μ ∈ hermitianDomain D μ₀) (x : MatrixMvPolynomialCondition n ℂ) :
@@ -180,7 +180,7 @@ theorem valueEqZero_676 (a : ad D.L ℂ μ *ᵥ x = -x) (b : Y e (e.σ μ).1 x =
     rw [← mulVec_mulVec, zero_mulVec]; exact k _ (by rw [mulVec_mulVec, mulVec_mulVec, b, zero_mulVec])
   exact aEqB_2 fun u => (k u (by rw [mulVec_mulVec, l, z]; simp)).trans (zero_mulVec u).symm
 include e in
-theorem valuationBound_18 (M' : SubringSubalgebraCondition) (l : SiegelModularVarieties.coefficientNormImpl) (m : s ∈ G D ℂ 2) : ad D.L ℂ μ *ᵥ s = -s := by
+theorem valuationBound_18 (M' : SubringSubalgebraCondition) (l : SiegelModularVarieties.ComplexStructureFacts) (m : s ∈ G D ℂ 2) : ad D.L ℂ μ *ᵥ s = -s := by
   obtain ⟨S, q⟩ := univIdentity_2 e M' m
   refine inj e (smul_right_injective _ countInProof ((mulIdentity_238 e h s).symm.trans ?_)) (by rw [mvPolynomialIdentity_220, mulVec_neg, mvPolynomialEqZero_17 e m]; simp)
   rw [(M g r _ (mvPolynomialEqComapIdentity e h).1).2.2.1, q, ((M' g r).1 ℂ _ _ 0 _ _ _ _ _ _).2.2.2.2 (matrixInProof_471 e l h) spanIdentity_13]

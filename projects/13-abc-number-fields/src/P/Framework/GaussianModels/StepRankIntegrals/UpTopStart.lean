@@ -27,7 +27,7 @@ private theorem distIdentity_86 {I I' : Finset MixedAlphabetIndex} {x y x' y' : 
     (upTop : x'.IsNonnegativeFiltration) (upTop_2 : y'.IsNonnegativeFiltration) (hx : x.IsFiltrationOn I) (hy : y.IsFiltrationOn I) (hx' : x'.IsFiltrationOn I') (hy' : y'.IsFiltrationOn I')
     (hd : Disjoint I I') :
     dist (m.F (x.add x')) (m.F (y.add y')) ^ 2 = dist (m.F x) (m.F y) ^ 2 + dist (m.F x') (m.F y') ^ 2 := by
-  have mean := fun {z : PartitionPath MixedAlphabetIndex} (hz : z.IsNonnegativeFiltration) => (m.rep.addEqRange leTopImpMap m.uniformMordellCountSharpIffRoot hz).1
+  have mean := fun {z : PartitionPath MixedAlphabetIndex} (hz : z.IsNonnegativeFiltration) => (m.rep.addEqRange leTopImpMap m.gaussianFunctionalAxioms hz).1
   rw [m.add I I' x x' ofRealIdentity upTop hx hx' hd, m.add I I' y y' subIffAsIdeal upTop_2 hy hy' hd]
   exact FiniteMassSubmoduleSystem.Indep.distIdentity_29 (m.prod.pEqZero hd) (SubmoduleSystem.submoduleSystemGt _) (SubmoduleSystem.submoduleSystemGt _) m.mass
     (fun a => .gen ⟨x, a, ofRealIdentity, hx, rfl⟩) (fun a => .gen ⟨x', a, upTop, hx', rfl⟩) (fun a => .gen ⟨y, a, subIffAsIdeal, hy, rfl⟩)
@@ -37,7 +37,7 @@ private theorem liftMemIcc_2 {I : Finset MixedAlphabetIndex} {x x' : PartitionPa
     (h : LeOfTendstoOfTendstoCongrTheory.ChainLiftValidData realInProof_75 I fun b : Bool => if b then x' else x) (hLamBound_3 : realInProof_75 ≤ ϱ) (ϑ : ℝ) :
     integratedColumnRank m.F (FilteredColumnSystem.twoColumnTest (x.lift ϱ I) (x'.lift ϱ I) ϑ) - ϑ ∈
       Set.Icc 0 (integratedColumnRank m.F (FilteredColumnSystem.twoColumnTest (x.lift realInProof_75 I) (x'.lift realInProof_75 I) ϑ) - ϑ) := by
-  have low := m.uniformMordellCountSharpIffRoot.columnFunctionalAxioms.sumBound_24 _ (fun _ => true)
+  have low := m.gaussianFunctionalAxioms.columnFunctionalAxioms.sumBound_24 _ (fun _ => true)
     (LeOfTendstoOfTendstoCongrTheory.isAdmissibleInProof_5 (h.chain ϱ hLamBound_3 false) (h.chain ϱ hLamBound_3 true) ϑ) fun _ _ => rfl
   have sFiniteInProof := LeOfTendstoOfTendstoCongrTheory.antitoneOnGtIci m (s := FilteredColumnSystem.twoColumnTest x x' ϑ) h (fun _ => ⟨true, fun _ => rfl⟩)
     Set.self_mem_Ici hLamBound_3 hLamBound_3
@@ -62,7 +62,7 @@ theorem IsAdmissibleSubringCondition.tendstoGtDist {I : Finset MixedAlphabetInde
       rintro (_ | _)
       exacts [start.chain ϱ hLamBound_3 true, start.chain ϱ hLamBound_3 false]⟩
   have formula := fun ϱ hLamBound_3 =>
-    m.rep.integrableOnEqIoi leTopImpMap m.uniformMordellCountSharpIffRoot (start.chain ϱ hLamBound_3 false) (start.chain ϱ hLamBound_3 true)
+    m.rep.integrableOnEqIoi leTopImpMap m.gaussianFunctionalAxioms (start.chain ϱ hLamBound_3 false) (start.chain ϱ hLamBound_3 true)
   have lim : Tendsto (fun ϱ : ℝ => ∫ ϑ in Set.Ioi 0, integralIdentityCoeffIdentity (integratedColumnRank m.F) (x.lift ϱ I) (x'.lift ϱ I) ϑ) atTop
       (𝓝 (∫ ϑ in Set.Ioi 0, integralIdentityCoeffIdentity J x x' ϑ)) := by
     refine tendsto_integral_filter_of_dominated_convergence (integralIdentityCoeffIdentity (integratedColumnRank m.F) (x.lift realInProof_75 I) (x'.lift realInProof_75 I))

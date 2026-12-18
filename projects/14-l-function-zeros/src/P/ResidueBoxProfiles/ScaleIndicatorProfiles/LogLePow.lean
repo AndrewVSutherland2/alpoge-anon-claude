@@ -5,9 +5,9 @@ public import P.ResidueBoxProfiles.ScaleIndicatorProfiles.BoxMap
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.OneSubInvLeLogOfPosLeSqrtTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.OneSubInvLeLogOfPosLeSqrtTheory
 
-open ArtinLSeries.CutOutInWeightImpl
+open ArtinLSeries.ProductFamilyEstimates
 
 theorem logBound_294 {T : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) : (5000 : ℝ) ≤ Real.log T := by
   have h10Impl : (1 : ℝ) ≤ Real.log 10 := by
@@ -34,15 +34,15 @@ theorem powBoundInProof_127 {T : ℝ} (hT : 0 < T) (differentiableOnEqExp : 0 �
   linarith
 
 theorem addBound_341 {n : ℕ} {carrierInProof_13 : ℝ} (hn : (n : ℝ) * 5000 ≤ carrierInProof_13) (cardInProof_129 : 100 ≤ carrierInProof_13) :
-    (artinLSeriesCutOutInWeight (1 / 20) n : ℝ) + 1 ≤ carrierInProof_13 := by
-  have h1 : (artinLSeriesCutOutInWeight (1 / 20) n : ℝ) < 60 * (n : ℝ) / (1 / 20) + 1 := Nat.ceil_lt_add_one (by positivity)
+    (stepCount (1 / 20) n : ℝ) + 1 ≤ carrierInProof_13 := by
+  have h1 : (stepCount (1 / 20) n : ℝ) < 60 * (n : ℝ) / (1 / 20) + 1 := Nat.ceil_lt_add_one (by positivity)
   have h2 : 60 * (n : ℝ) / (1 / 20) = 1200 * n := by ring
   linarith
 
 theorem cardLePow_60 {Φ : Type} [Fintype Φ] {n : ℕ} {Θ : ℝ}
-    (hM : (Fintype.card (Φ × Fin (n + 1)) : ℝ) ≤ Θ) (hr : (artinLSeriesCutOutInWeight (1 / 20) n : ℝ) + 1 ≤ Θ) :
+    (hM : (Fintype.card (Φ × Fin (n + 1)) : ℝ) ≤ Θ) (hr : (stepCount (1 / 20) n : ℝ) + 1 ≤ Θ) :
     (Fintype.card (SubringOrderExponentTestData Φ (1 / 20) n) : ℝ) ≤ Θ ^ 2 := by
-  show (Fintype.card ((Φ × Fin (n + 1)) × Fin (artinLSeriesCutOutInWeight (1 / 20) n + 1)) : ℝ) ≤ Θ ^ 2
+  show (Fintype.card ((Φ × Fin (n + 1)) × Fin (stepCount (1 / 20) n + 1)) : ℝ) ≤ Θ ^ 2
   simp only [Fintype.card_prod, Fintype.card_fin] at hM ⊢
   push_cast at hM ⊢
   rw [pow_two]
@@ -298,6 +298,6 @@ theorem logLePow_56 {R o θ s T Θ : ℝ} (hR : R ≤ (Θ ^ 2) ^ 6) (ho : o ≤ 
   have hSqrtEqMulNonneg_4 : (10 : ℝ) ≤ Θ ^ 13 := le_trans (by linarith) (le_self_pow₀ hOneStrictBound_2 (by norm_num : (13 : ℕ) ≠ 0))
   nlinarith
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.OneSubInvLeLogOfPosLeSqrtTheory
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.OneSubInvLeLogOfPosLeSqrtTheory
 
 end

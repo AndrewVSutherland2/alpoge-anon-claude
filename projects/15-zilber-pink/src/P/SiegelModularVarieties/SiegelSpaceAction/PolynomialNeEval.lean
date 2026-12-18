@@ -1,7 +1,7 @@
 import P.SiegelModularVarieties.SiegelSpaceAction.GermCoeRingHom
 set_option autoImplicit false
 noncomputable section
-namespace OptimalSubvarieties.BinaryPolynomialImpl.ProjectiveVarietiesImpl
+namespace OptimalSubvarieties.AlgebraicPointDeformations.AnalyticDeformation
 open Filter Topology MvPolynomial
 variable {n : ℕ} {K : Subfield ℂ} {a : Fin n → ℂ}
 
@@ -26,4 +26,4 @@ theorem polynomialNeEval_2 (hind : AlgebraicIndependent K a) {κ : Type} (x : κ
   rw [Polynomial.aeval_def] at hPe
   exact hPe
 
-end OptimalSubvarieties.BinaryPolynomialImpl.ProjectiveVarietiesImpl
+end OptimalSubvarieties.AlgebraicPointDeformations.AnalyticDeformation

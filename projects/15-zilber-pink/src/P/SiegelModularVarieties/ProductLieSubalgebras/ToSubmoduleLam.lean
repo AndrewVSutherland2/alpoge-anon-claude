@@ -25,7 +25,7 @@ structure LamTwoExpToSubmoduleData {Γ : Type} [Group Γ] (c₀ : ℕ) (ρ : Γ 
   ch : ∃ k : ℕ, (k : ℝ) ≤ Y ∧ ∀ γ ∈ A, BoundCondition InrInlCondition_2 k a (a.map (submoduleInProof_13 (ρ γ)))
   evalMemMul : ∀ m Q : ℕ, 0 < Q → m ≤ Q → (m : ℝ) / Q < a.R → tLeNatAbs lam (a.β (m / Q)) ∈ 𝒯 ∧
     ∃ N : ℕ, TotalDegreeCondition (closedBallMembership ⊥ (tLeNatAbs lam (a.β (m / Q)))) N ∧ (N : ℝ) ≤ (Y + Real.log Q) ^ c₀
-def ArtinLSeriesCarrier_2 : Prop := ∀ g r c₀, ∃ c : ℕ, ∀ (Γ : Type) [Group Γ] (ρ : Γ →* submoduleAddSubmonoid (g + r)) π 𝒯 A a (lam Y : ℝ) (δ : submoduleAddSubmonoid (g + r)),
+def ExistsBoundedNormalizerPoint : Prop := ∀ g r c₀, ∃ c : ℕ, ∀ (Γ : Type) [Group Γ] (ρ : Γ →* submoduleAddSubmonoid (g + r)) π 𝒯 A a (lam Y : ℝ) (δ : submoduleAddSubmonoid (g + r)),
   LamTwoExpToSubmoduleData c₀ ρ π 𝒯 A a lam Y → baseVarInProof δ → Bd (Real.exp Y) (castAddNatAdd (submoduleInProof_13 δ (a.β 0))) → ∃ T ∈ 𝒯, ∃ N N' : ℕ, (N : ℝ) ≤ Y ^ c ∧
     (N' : ℝ) ≤ Real.exp (Y ^ c) ∧ TotalDegreeCondition (closedBallMembership ⊥ T) N ∧ SubmoduleSpanCondition (closedBallMembership ⊥ (arithmeticActionImpl δ.1 T)).toSubmodule N' ∧ ∀ P ∈ 𝒯, OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ T) P
 

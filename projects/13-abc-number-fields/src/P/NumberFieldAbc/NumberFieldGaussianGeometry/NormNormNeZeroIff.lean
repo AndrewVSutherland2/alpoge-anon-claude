@@ -60,7 +60,7 @@ private theorem evalIdentityIdentity_2 {ι κ : Type} [Fintype ι] [Fintype κ] 
     E.ext κ (U.map t) = (E.ext ι U).map (t.map (algebraMap ℚ 𝔽)) :=
   E.injectiveInProof_7 (by rw [E.st.map, E.zEqW, E.zEqW, algebraMapEqMatrix, BasisTensorProductTheory.subIdentity_30])
 
-private theorem comapSubmoduleIdentity_51 {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι ℚ) (U : A.M.Sub κ) :
+private theorem comapIdentity_51 {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι ℚ) (U : A.M.Sub κ) :
     E.ext ι (U.comap t) = (E.ext κ U).comap (t.map (algebraMap ℚ 𝔽)) :=
   E.injectiveInProof_7 (by rw [E.st.comap, E.zEqW, E.zEqW, algebraMapEqMatrix, submoduleSystemIdentity_50])
 
@@ -135,7 +135,7 @@ private theorem submoduleSystemFinrank {ι : Type} [Fintype ι] {S : E.B.M.Sub �
   | gen hU =>
     obtain ⟨x, a, hx, rfl⟩ := hU
     rw [E.step, E.zEqW]
-    exact SubmoduleSystem.GeneratedBy.productSubmodules fun _ => SubmoduleSystem.GeneratedBy.gen ⟨x, a, hx, rfl⟩
+    exact SubmoduleSystem.GeneratedBy.pi fun _ => SubmoduleSystem.GeneratedBy.gen ⟨x, a, hx, rfl⟩
   | bot => rw [map_bot]; exact SubmoduleSystem.GeneratedBy.bot _
   | inf _ _ a b => rw [map_inf]; exact a.inf b
   | sup _ _ a b => rw [map_sup]; exact a.sup b
@@ -153,7 +153,7 @@ private theorem submoduleSystem_3 {ι : Type} [Fintype ι] {U : A.M.Sub ι} (h :
   | inf _ _ a b => rw [E.algebraMapIdentity_42]; exact a.inf b
   | sup _ _ a b => rw [E.injectiveMapSupEq]; exact a.sup b
   | map t _ a => rw [E.evalIdentityIdentity_2]; exact a.map _
-  | comap t _ a => rw [E.comapSubmoduleIdentity_51]; exact a.comap _
+  | comap t _ a => rw [E.comapIdentity_51]; exact a.comap _
 
 private theorem submoduleSystemStrictBound {ι : Type} [Fintype ι] (S : E.B.M.Sub ι) (ε : ℝ) (hε : 0 < ε) :
     ∃ S', SubmoduleSystem.GeneratedBy E.B.stepSubspaces ι S' ∧ RealValuedLattice.rankDistance S S' < ε := by

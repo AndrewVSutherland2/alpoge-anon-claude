@@ -25,7 +25,7 @@ theorem valDual (h1 : ValuationConditionProCondition) (h2 : ValuationConditionCo
   have traceForm : PrimeCharPCondition_10 := h12 c cardIffValuationIdentity rangeNatDegree_6 valuationInProof_7 valuationInProof_15
   have hParent_2 : FrameConditionDerivationCondition := h13 c cardIffValuationIdentity
   have valuationInProof_13 : FrameDerivationCondition_3 := depCondition_6 c p cardIffValuationIdentity traceForm hParent_2
-  have evalDistinct_2 : ConstantHAbcStatementCondition := depInProof_131 cardIffValuationIdentity mvPolynomialInProof_55
+  have evalDistinct_2 : LocalSizeHomogeneous := depInProof_131 cardIffValuationIdentity mvPolynomialInProof_55
   have valuationInProof_12 : FrameConditionValuationCondition_9 := expInProof_148 valuationCondition_5 hValuationConditionIdentity_10 valuationInProof_39 cardIffValuationIdentity mvPolynomialInProof_55
   have below : BelowInProof := depInProof_132 valuationCondition_5 orderOfCard cardIffValuationIdentity mvPolynomialInProof_55
   have valInProof_5 : ValuationValuationSubringCondition_2 := memComplSingletonIff_4 valuationCondition_5

@@ -87,7 +87,7 @@ private theorem sMemTailGt (hE : S.SubmoduleDegreeLeFrameTrivData E k n D) {c : 
   have hcc : c' = c := by rw [hc] at hc'; exact hc'
   rw [hcc]
   have hb := hE.isBounded c s hs
-  refine hW.uMemAbcAndLogarithmicRadicalBound hb.1 fun j hj i => ?_
+  refine hW.uMemIntegralClosureAtPlace hb.1 fun j hj i => ?_
   by_cases hi : i ≤ D + n
   · exact h j hj i hi
   rw [coeff_eq_zero_of_natDegree_lt, map_zero]

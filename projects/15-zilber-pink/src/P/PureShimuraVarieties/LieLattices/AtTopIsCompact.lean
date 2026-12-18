@@ -7,7 +7,7 @@ noncomputable section
 namespace PureShimura.AutomorphicForms
 open Matrix Complex Filter Topology Metric
 open SiegelModularVarieties (IdealIndRenameBindData ex)
-open SiegelModularVarieties.SequenceOfBlowupsCondition (HsInProof zilberPinkHeightsIdentity AnalyticOnNhdMatrixCondition matrixInProof_35 PolynomialMvPolynomialCondition_2)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (HsInProof halfPlaneWeight AnalyticOnNhdMatrixCondition matrixInProof_35 PolynomialMvPolynomialCondition_2)
 
 section
 variable (D : Dt)
@@ -39,7 +39,7 @@ def BasisAevalIdentityCondition : Prop := ∀ D : Dt,
   ∃ (C : ℝ) (c : ℕ), (∀ y ∈ D.X, 0 < cardEqT D y ∧ cardEqT D y ≤ 1 ∧ ‖y‖ * cardEqT D y ≤ C ∧ 1 ≤ C * (1 + ‖y‖) ^ c * cardEqT D y ∧
     ‖D.co D.y₀ y‖ ≤ C) ∧ ∀ g, StarCastGtCondition D g → ∀ i j, |g i j| ≤ C * (1 + ‖g *ᵥ D.y₀‖) ∧ |g⁻¹ i j| ≤ C * (1 + ‖g *ᵥ D.y₀‖)
 def MapsToAnalyticOnNhdCondition : Prop := ∀ (D : Dt) (β : ℂ → MatrixMvPolynomialCondition D.n ℝ), Set.MapsTo β HsInProof D.X →
-  AnalyticOnNhd ℂ (fun u => D.co D.y₀ (β u)) HsInProof → ∃ (C : ℝ) (c : ℕ), ∀ u ∈ HsInProof, ‖β u‖ ≤ C * zilberPinkHeightsIdentity u ^ c
+  AnalyticOnNhd ℂ (fun u => D.co D.y₀ (β u)) HsInProof → ∃ (C : ℝ) (c : ℕ), ∀ u ∈ HsInProof, ‖β u‖ ≤ C * halfPlaneWeight u ^ c
 def UltrafilterFilterCondition_2 : Prop := ∀ (D : Dt) P (c : ℝ) U y₁ (𝒰 : Ultrafilter (MatrixMvPolynomialCondition D.n ℝ)), 0 < c → D.SubSubmoduleCondition U y₁ →
   (∀ᶠ y in (𝒰 : Filter _), y ∈ D.submoduleSubmodule U y₁ ∧ D.KillingFormToSubmoduleCondition P c y) → ∃ (a b : D.IsCompactIndLinearIndependentYData) (x₀ h : MatrixMvPolynomialCondition D.n ℝ), MemTriSubalgebraGtAtTopData b x₀ h ∧
     (∀ j, zeroLocusGt (a.N j) ∈ U ∧ ad D.L ℝ h *ᵥ isAdicCompleteIdeal (zeroLocusGt (a.N j)) = isAdicCompleteIdeal (zeroLocusGt (a.N j))) ∧ a.K ⊆ D.submoduleSubmodule U y₁ ∧ x₀ ∈ a.K ∧

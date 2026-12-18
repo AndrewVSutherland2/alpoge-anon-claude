@@ -5,7 +5,7 @@ import P.NumberFieldHouses.SlopeTwoReduction.FinrankBoundValueNonneg
 noncomputable section
 namespace Arithmetic.Flat
 open NumberField Module Arithmetic.modularFormCard Arithmetic.AllDegreesForm
-open Arithmetic.AllDegreesForm.BinaryForms.DataImpl.NumberFieldInfinitePlaceCondition_14 (houseLeR houseBound logBound_76)
+open Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.NumberFieldInfinitePlaceCondition_14 (houseLeR houseBound logBound_76)
 open scoped nonZeroDivisors
 
 namespace ArithmeticFlatCondition_6
@@ -170,7 +170,7 @@ open ArithmeticFlatCondition_6 in
 theorem finrankFinrankPos_33 : ArithmeticFlatCondition_6 := by
   intro hB hR F _ _ a b Δ θ hΔ ha hb hLogIdentity_200 hθ hab hN
   have hd : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast Module.finrank_pos
-  have hC := BinaryForms.DataImpl.finrankBoundValueNonneg F
+  have hC := BinaryForms.HouseEstimates.finrankBoundValueNonneg F
   have hL0Impl : 0 ≤ varLocalHeight Δ := modularFormCard.valueNonneg_7 Δ
   have hValuePos_26 : 0 ≤ θ := by linarith
   have hFinrankEqRpowInvNatCastPow : 2 * (finrank ℚ F : ℝ) ≤ finrankExp F := by

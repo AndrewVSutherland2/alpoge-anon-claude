@@ -119,7 +119,7 @@ theorem locLeMul_3 {K : Type} [Field K] (W : GaussianGeometry K) {Pl Γ : Type} 
       (fun π _ => hb π)).trans hτ
   obtain ⟨extInProof, hU2Impl, hI⟩ := ArithmeticProofFramework.ResidueGeometry.LevelLift.indepGt_5 hV
   refine ⟨k, Prod.snd ∘ V, hU2Impl.1, ?_⟩
-  have hExpLeMul_4 : Loc X := Loc.rootSharpMordellConjecture h.1 (submoduleInjective X Y)
+  have hExpLeMul_4 : Loc X := Loc.of_isDeterminedBy h.1 (submoduleInjective X Y)
   have hd1Impl : dist (entropyFiltration W (pairVariables X Y)) (entropyFiltration W (ψ ∘ V)) ≤ 2 * binEntropyBound τ L := by
     refine distLeMul_3 W h.1 (Loc.comp hV.1 ψ) ((measureRealMonoMeasureNeTopLe ?_).trans hRangeEqBy_23) hτ2 hL
     intro ω hNeInProof hmem

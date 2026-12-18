@@ -15,22 +15,22 @@ noncomputable section
 
 lemma prodGt_58 {ValuationSubringValuationCondition Λ A matrixInProof_2 : Type} [Fintype ValuationSubringValuationCondition] [Fintype A] [Fintype matrixInProof_2] {sd : Λ → Bool} (G : (Λ → F) → A → submoduleInProof_3)
     (nm : (Λ → F) → A → matrixInProof_2 → F) (b : (matrixInProof_2 → F) → ℝ)
-    (hb : ∀ ν, CutOutInWeightImpl sd (b ν) fun z => ∑ a, adjoinEqTop (nm z a = ν) * G z a) (P : (ValuationSubringValuationCondition → Λ → F) → (ValuationSubringValuationCondition → A) → Prop)
+    (hb : ∀ ν, SplitRankLe sd (b ν) fun z => ∑ a, adjoinEqTop (nm z a = ν) * G z a) (P : (ValuationSubringValuationCondition → Λ → F) → (ValuationSubringValuationCondition → A) → Prop)
     (hP : ∀ z a z' a', (∀ t, nm (z t) (a t) = nm (z' t) (a' t)) → P z a → P z' a') {B : ℝ}
     (hB : ∀ z a, P z a → (∀ t, G (z t) (a t) ≠ 0) → ∑ t, b (nm (z t) (a t)) ≤ B) :
-    CutOutInWeightImpl (fun p : ValuationSubringValuationCondition × Λ => sd p.2) (B + (card ValuationSubringValuationCondition * card matrixInProof_2 : ℕ)) fun z =>
+    SplitRankLe (fun p : ValuationSubringValuationCondition × Λ => sd p.2) (B + (card ValuationSubringValuationCondition * card matrixInProof_2 : ℕ)) fun z =>
       ∑ a : ValuationSubringValuationCondition → A, adjoinEqTop (P (fun t l => z (t, l)) a) * ∏ t, G (fun l => z (t, l)) (a t) := by
   let IsDisjointFromCenters : (ValuationSubringValuationCondition → matrixInProof_2 → F) → Prop := fun ν =>
     ∃ z a, (∀ t, nm (z t) (a t) = ν t) ∧ P z a ∧ ∀ t, G (z t) (a t) ≠ 0
-  have one : ∀ ν, CutOutInWeightImpl (fun p : ValuationSubringValuationCondition × Λ => sd p.2) B fun z => adjoinEqTop (IsDisjointFromCenters ν) *
+  have one : ∀ ν, SplitRankLe (fun p : ValuationSubringValuationCondition × Λ => sd p.2) B fun z => adjoinEqTop (IsDisjointFromCenters ν) *
       ∏ t, ∑ a, adjoinEqTop (nm (fun l => z (t, l)) a = ν t) * G (fun l => z (t, l)) a := fun ν => by
     by_cases hν : IsDisjointFromCenters ν
     · obtain ⟨z, a, e, p, g⟩ := id hν
-      refine ((CutOutInWeightImpl.inlMemInr fun t => (hb (ν t)).supportEqAlgebraMap (t, ·) fun _ => rfl).mono ?_).congr fun _ => by
+      refine ((SplitRankLe.inlMemInr fun t => (hb (ν t)).supportEqAlgebraMap (t, ·) fun _ => rfl).mono ?_).congr fun _ => by
         rw [oneIdentity_2 hν, one_mul]
       simpa only [e] using hB z a p g
-    · exact CutOutInWeightImpl.aevalIff.congr fun _ => by rw [valueEqZero_9 hν, zero_mul]
-  refine (CutOutInWeightImpl.algebraMapIff (by simp [← pow_mul, mul_comm]) one).congr fun z => ?_
+    · exact SplitRankLe.aevalIff.congr fun _ => by rw [valueEqZero_9 hν, zero_mul]
+  refine (SplitRankLe.algebraMapIff (by simp [← pow_mul, mul_comm]) one).congr fun z => ?_
   simp only [← sumIdentity_8, mul_sum, prod_mul_distrib, prodIdentity, ← funext_iff]
   rw [sum_comm]
   refine sum_congr rfl fun a _ => ?_
@@ -47,7 +47,7 @@ def supIdentity (q : Q) : Λ ⊕ Bool × S → Q × Λ ⊕ Bool × Q × S := Sum
 def isAlgebraicIntermediateField_3 (x : zMod T → Q × Λ ⊕ Bool × Q × S → F) (t : zMod T × Q) : Λ ⊕ Bool × S → F := fun v => x t.1 (supIdentity t.2 v)
 
 lemma condGt [Fintype Q] [Fintype S] {Δ : ℕ} {B : ℝ} {Φ : ((zMod T × Q) × (Λ ⊕ Bool × S) → F) → submoduleInProof_3} (c : Bool)
-    (H : CutOutInWeightImpl (fun p => Sum.elim (fun _ => false) (fun q : Bool × S => q.1 == c) p.2) B Φ)
+    (H : SplitRankLe (fun p => Sum.elim (fun _ => false) (fun q : Bool × S => q.1 == c) p.2) B Φ)
     (hB : B ≤ (card (Q × S) * 2 ^ T : ℕ) - Δ) :
     idealMvPowerSeries_6 (card (zMod T → Q × S → F) / 2 ^ Δ) (fun (q : (zMod T → Q × Λ → F) × (zMod T → Q × S → F)) b =>
       Φ fun p => isAlgebraicIntermediateField_3 (algebraicIndependentAlgebraic q.1 (cond c q.2 b) (cond c b q.2)) p.1 p.2) := by
@@ -63,7 +63,7 @@ lemma frameGtSum [Fintype Q] [Fintype Λ] [Fintype S] {A matrixInProof_2 : Type}
     (nm : (Λ ⊕ Bool × S → F) → A → matrixInProof_2 → F) (b : (matrixInProof_2 → F) → Bool → ℝ)
     (hG : ∀ z a, CoeffSupportCondition 0 i (G z a) ∧ idealEqLog frameInProof.D (G z a) ≤ 2 ^ m) (hA : card A ≤ 2 ^ m')
     (hc : c + card (zMod T × Q) * (m' + m) ≤ h)
-    (hb : ∀ ν c, CutOutInWeightImpl (Sum.elim (fun _ => false) fun q : Bool × S => q.1 == c) (b ν c)
+    (hb : ∀ ν c, SplitRankLe (Sum.elim (fun _ => false) fun q : Bool × S => q.1 == c) (b ν c)
       fun z => ∑ a, adjoinEqTop (nm z a = ν) * G z a)
     (Bd TwoFamGenSymData : (zMod T × Q → Λ ⊕ Bool × S → F) → (zMod T × Q → A) → Prop)
     (hP : ∀ z a z' a', (∀ t, nm (z t) (a t) = nm (z' t) (a' t)) → (Bd z a → Bd z' a') ∧ (TwoFamGenSymData z' a' → TwoFamGenSymData z a))
@@ -86,8 +86,8 @@ lemma frameGtSum [Fintype Q] [Fintype Λ] [Fintype S] {A matrixInProof_2 : Type}
       rw [sum_add_distrib] at this
       cases c <;> simp only [sd, decide_eq_true_eq, decide_eq_false_iff_not, not_le] at e <;> linarith)
     (by linarith)
-  have maxWronskianRatio : ∀ (R : (zMod T × Q → A) → Prop) (z : zMod T × Q → _), CoeffSupportCondition 0 i (∑ y, adjoinEqTop (R y) * ∏ t, G (z t) (y t)) :=
-    fun R z => CoeffSupportCondition.mprInProof fun _ _ => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul (CoeffSupportCondition.inlMemInr fun _ _ => (hG _ _).1)
+  have epImpl : ∀ (R : (zMod T × Q → A) → Prop) (z : zMod T × Q → _), CoeffSupportCondition 0 i (∑ y, adjoinEqTop (R y) * ∏ t, G (z t) (y t)) :=
+    fun R z => CoeffSupportCondition.mprInProof fun _ _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (CoeffSupportCondition.inlMemInr fun _ _ => (hG _ _).1)
   have finrankEqProd : ∀ (R : (zMod T × Q → A) → Prop) (z : zMod T × Q → _),
       idealEqLog frameInProof.D (∑ y, adjoinEqTop (R y) * ∏ t, G (z t) (y t)) ≤ 2 ^ (card (zMod T × Q) * (m' + m)) := fun R z => by
     refine (sumBound_2 _ _).trans ((sum_le_card_nsmul _ _ ((2 ^ m) ^ card (zMod T × Q)) fun y _ => ?_).trans ?_)
@@ -99,7 +99,7 @@ lemma frameGtSum [Fintype Q] [Fintype Λ] [Fintype S] {A matrixInProof_2 : Type}
       exact_mod_cast Nat.pow_le_pow_left hA _
   refine SubmoduleSpanCondition_3.drop (endInProof_3 := fun z a a' => ∑ y, adjoinEqTop (P false (isAlgebraicIntermediateField_3 (algebraicIndependentAlgebraic z a a')) y) * ∏ t, G (isAlgebraicIntermediateField_3 (algebraicIndependentAlgebraic z a a') t) (y t))
     (KillKillData := fun z a a' => ∑ y, adjoinEqTop (P true (isAlgebraicIntermediateField_3 (algebraicIndependentAlgebraic z a a')) y) * ∏ t, G (isAlgebraicIntermediateField_3 (algebraicIndependentAlgebraic z a a') t) (y t)) hF
-    (fun z a a' => ?_) (fun _ _ _ => ⟨maxWronskianRatio _ _, maxWronskianRatio _ _, maxWronskianRatio _ _⟩) (fun _ _ _ => ⟨finrankEqProd _ _, finrankEqProd _ _⟩) hc (cut false).swap
+    (fun z a a' => ?_) (fun _ _ _ => ⟨epImpl _ _, epImpl _ _, epImpl _ _⟩) (fun _ _ _ => ⟨finrankEqProd _ _, finrankEqProd _ _⟩) hc (cut false).swap
     (cut true)
   rw [← sum_add_distrib, ← sum_add_distrib]
   refine sum_congr rfl fun y _ => ?_

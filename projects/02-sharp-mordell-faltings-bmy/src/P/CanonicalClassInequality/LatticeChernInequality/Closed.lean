@@ -1,5 +1,5 @@
 import P.CanonicalClassInequality.LatticeChernInequality.MapIdMulLeft
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 
 noncomputable section
 
@@ -32,7 +32,7 @@ theorem closedInProof_14 : ConeTangentCondition := by
       exact p1 α hα r hr V hV
   let _ := idealMvPowerSeries_8 o I
   obtain ⟨ν', U', e1, e2, k, -⟩ := hTopInProof_4 L Ω K t x ht hx B hB F y hy _ I _ _ _ _ _ hgr g1
-  have key := fun α : I => hC α.1 (ν' α) (U' α) ((k α).1.statement_eq_proof_type (readConditionGtImage hH S₀ (hI α α.2).1)) fun s hs => by
+  have key := fun α : I => hC α.1 (ν' α) (U' α) ((k α).1.congr (readConditionGtImage hH S₀ (hI α α.2).1)) fun s hs => by
     obtain ⟨q1Impl, q2Impl⟩ := g2 (φ α s) (Finset.mem_coe.mpr (Finset.mem_biUnion.mpr ⟨α, α.2, Finset.mem_image_of_mem _ hs⟩))
     obtain ⟨q3Impl, q4Impl⟩ := (k α).2 _ q1Impl fun β hβ => p2 α α.2 s hs β hβ
     have : (lcoeff F α.1).restrictScalars Ω (φ α s) = s := p3Impl α α.2 s hs

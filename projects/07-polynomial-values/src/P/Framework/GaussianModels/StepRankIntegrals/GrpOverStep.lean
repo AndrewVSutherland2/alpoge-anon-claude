@@ -36,7 +36,7 @@ theorem distCardUnit {S : T.Sub Unit} (hS : T.IsPure S) (F G : T.toLatticeSystem
 theorem integralIdentityIdentity_10 {n : T.Sub Unit} (hn : n ∈ T.L Unit) : T.limUnderAtTop_2 T.o n = T.toLatticeSystem.logIndex n := by
   simpa [nIdentity] using cardIdentity_6 (ι := Unit) hn
 
-theorem boundedDegree_80 {φ : ℝ} (hφ : 0 ≤ φ) : T.BoundedDegreeImpl T.o φ :=
+theorem boundedDegree_80 {φ : ℝ} (hφ : 0 ≤ φ) : T.NearUnitLattice T.o φ :=
   ⟨T.scale_le φ hφ _ lubMem, (sIdentity lubMem).ge.trans (subAddCancelSubNonnegLe (neg_nonpos.2 hφ) lubMem)⟩
 
 theorem pureSubNonnegEq {S : T.Sub Unit} (hS : T.IsPure S) {φ M : ℝ} (h : φ ≤ M) :
@@ -47,7 +47,7 @@ theorem pureSubNonnegEq {S : T.Sub Unit} (hS : T.IsPure S) {φ M : ℝ} (h : φ 
     ← infMemHSEq _ hS.1 (T.scale_mem_C _ _ lubMem), pure]
 
 private theorem integralIdentityIdentity_28 {S G n : T.Sub Unit} {φ M : ℝ} (hS : T.IsPure S) (hG : G ∈ T.L Unit) (hn : n ∈ T.L Unit)
-    (hb : T.BoundedDegreeImpl n φ) (hM : φ ≤ M) (low : T.scale (-φ) S ≤ G) (high : G ≤ T.scale (-M) S ⊔ T.scale φ T.o) :
+    (hb : T.NearUnitLattice n φ) (hM : φ ≤ M) (low : T.scale (-φ) S ≤ G) (high : G ≤ T.scale (-M) S ⊔ T.scale φ T.o) :
     T.toLatticeSystem.logIndex (n ⊓ G) = T.limUnderAtTop_2 S n + (T.toLatticeSystem.logIndex (G ⊓ T.scale φ T.o) - T.toLatticeSystem.logIndex (T.scale φ T.o) +
       T.toLatticeSystem.logIndex (T.scale (-φ) S ⊔ T.scale φ T.o) - φ * T.localRank S) := by
   have hE : T.scale φ T.o ∈ T.L Unit := hSTendstoMem φ nIdentityMem
@@ -71,7 +71,7 @@ private theorem integralIdentityIdentity_28 {S G n : T.Sub Unit} {φ M : ℝ} (h
 variable {𝔏 : Type} [CompleteRankLattice 𝔏] {P : T.ClosedMatrixIdentityGrpOverCmpData 𝔏} {s : ℝ → 𝔏} {G n : T.Sub Unit}
 
 theorem RangeStepCondition_3.integralIdentityEqGrpOver (h : P.RangeStepCondition_3 s G) (hs : AntiAntitoneLowAntiData s) (hn : n ∈ T.L Unit) {φ : ℝ} (hφ : 0 ≤ φ)
-    (hb : T.BoundedDegreeImpl n φ) (e : s (-φ) = s φ) :
+    (hb : T.NearUnitLattice n φ) (e : s (-φ) = s φ) :
     T.toLatticeSystem.logIndex (n ⊓ G) - T.toLatticeSystem.logIndex (T.o ⊓ G) = T.limUnderAtTop_2 (P.grpOver (s φ)) n := by
   obtain ⟨R, hR, -, top⟩ := hs.filterLePow
   have high : G ≤ T.scale (-(R + φ)) (P.grpOver (s φ)) ⊔ T.scale φ T.o := h.xLeY fun β => by
@@ -143,7 +143,7 @@ private theorem stepSubmonoidEnd (F H : T.toLatticeSystem.X) (ξ : ℝ≥0) (a :
 variable {y : L2Filtration 𝔏} {F : T.toLatticeSystem.X} {ξ : ℝ≥0} {φ : ℝ}
 
 private theorem coneEqSum (hy : (range y.step).Finite) (h : P.RangeStepCondition_3 (ξ • y).step F.pt.1) (hξ : 0 < ξ)
-    (hn : n ∈ T.L Unit) (hφ : 0 ≤ φ) (hb : T.BoundedDegreeImpl n φ) {a : ℝ} (e₁ : y.step (a - φ / ξ) = y.step a)
+    (hn : n ∈ T.L Unit) (hφ : 0 ≤ φ) (hb : T.NearUnitLattice n φ) {a : ℝ} (e₁ : y.step (a - φ / ξ) = y.step a)
     (e₂ : y.step (a + φ / ξ) = y.step a) : stepInProof_9 F n ξ a = P.grpOverStep y n a := by
   have hAevalIffEval : (ξ : ℝ) ≠ 0 := NNReal.coe_ne_zero.2 hξ.ne'
   have hs := stepInProof_2 (rangeStep_3 hy ξ)
@@ -159,7 +159,7 @@ private theorem coneEqSum (hy : (range y.step).Finite) (h : P.RangeStepCondition
 variable {γ : ℝ≥0 → T.toLatticeSystem.X} {c : ℝ}
 
 private theorem integralIdentity_23 (hy : (range y.step).Finite) (h : ∀ ξ, P.RangeStepCondition_3 (ξ • y).step (γ ξ).pt.1)
-    (h₀ : γ 0 = L2Point.o) (H : T.toLatticeSystem.X) (hφ : 0 ≤ φ) (hb : T.BoundedDegreeImpl H.pt.1 φ) :
+    (h₀ : γ 0 = L2Point.o) (H : T.toLatticeSystem.X) (hφ : 0 ≤ φ) (hb : T.NearUnitLattice H.pt.1 φ) :
     limUnderAtTop γ H = ∫ β, P.grpOverStep y H.pt.1 β := by
   obtain ⟨R, hR, low, high⟩ := (stepInProof_2 hy).filterLePow
   have small : Tendsto (fun ξ : ℝ≥0 => φ / ξ) atTop (𝓝 0) :=

@@ -35,7 +35,7 @@ def mulVecInProof (ρ₀ : ℝ≥0) (g : Φ × Fin (r + 1) → ℕ → ℝ → �
 
 def famZMod {sc : UltrafilterTendstoAtTopRepData} (ρ₀ : ℝ≥0) {g : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (g α)) :
     FamImpl w (∀ α, ZMod (Q α)) :=
-  FamImpl.productSubmodules fun α => FamImpl.smul (((r - (α.2 : ℕ) : ℕ) : ℝ≥0) + ρ₀) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl
+  FamImpl.pi fun α => FamImpl.smul (((r - (α.2 : ℕ) : ℕ) : ℝ≥0) + ρ₀) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl
 
 def coreInProof_5 (P : Nat.Primes) (n : ℕ) (a : Φ → FinSignTypeAttributeData r) (E : MixedSampleSpace → Φ × Fin (r + 1) → ZMod ((P : ℕ) ^ n))
     (v : SpecAlgebraicClosureCarrier) : (w.core P).W'.M.F :=
@@ -49,9 +49,9 @@ theorem fullGtCore_2 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     (hQ' : ∀ α, 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' α)
     (differentiableOnEqExp : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) :
-    FullImpl.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (evalIdentity_2 Q' v ρ₀ (famZMod ρ₀ J))
+    CoreApproximation.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (evalIdentity_2 Q' v ρ₀ (famZMod ρ₀ J))
       (fun P E => coreInProof_5 P sc.n (mulVecInProof ρ₀ g) E v) (ResidueFamilyEstimates.oneInProof sc 5) := by
-  show FullImpl.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (evalIdentity_2 Q' v ρ₀ (famZMod_11 ρ₀ J))
+  show CoreApproximation.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (evalIdentity_2 Q' v ρ₀ (famZMod_11 ρ₀ J))
     (fun P E => coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v) (ResidueFamilyEstimates.oneInProof sc 5)
   obtain ⟨frameInProof_10, hExpIdentity_2, hExpIdentity_6, hB, hMatrixIdentity_4⟩ := logEqExp_2 hscImpl
   have hExpPosIdentity_2 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := by rw [hExpIdentity_6]; exact (Real.exp_pos _).le

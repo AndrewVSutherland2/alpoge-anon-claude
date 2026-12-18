@@ -167,7 +167,7 @@ theorem pullIsSaturated (hq : ExpandCondition K q) {a : GradedFamily M} (h : a.I
   refine le_antisymm ?_ ?_
   · refine pullInProof_4 fun r hr => ?_
     have hNeInProof : (α ^ q, β ^ q) ≠ 0 := by simpa [hq0Impl.ne'] using hαβ
-    rw [← h (α ^ q) (β ^ q) _ hNeInProof, ← SubmoduleSystem.Sub.comapSubmoduleIff, matrixIdentity_30, matrixIdentity_180,
+    rw [← h (α ^ q) (β ^ q) _ hNeInProof, ← SubmoduleSystem.Sub.comapIff, matrixIdentity_30, matrixIdentity_180,
       matrixIdentity_367 _ _ _ fun i hi =>
         degreeStrictBound_2 hr (degreeLtE_2 hi) fun j hj => (addIff_16 hr e j).2 hj]
     have hopImpl : LinearMap.mulLeft K (C (α ^ q) * X + C (β ^ q)) ∘ₗ basisMonomialsConstr K q r =
@@ -177,11 +177,11 @@ theorem pullIsSaturated (hq : ExpandCondition K q) {a : GradedFamily M} (h : a.I
       simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply]
       rw [← mul_assoc, ← pow_succ, Nat.sub_add_cancel hq0Impl, hq.2, expandEqMul_3 hq0Impl]
     rw [hopImpl, ← matrixIdentity_367 _ _ _ hlinImpl, ← matrixIdentity_180, ← matrixIdentity_30]
-    refine le_trans (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.comapSubmoduleIff.2 le_rfl))
+    refine le_trans (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.comapIff.2 le_rfl))
       (pullBound_6 hq0Impl hm _ hr ((natDegree_pow_le_of_le _ natDegree_linear_le).trans_eq
         (Nat.mul_one _)) ?_)
     rw [show e + 1 + (q - 1) + q - 1 - r = (e + q - 1 - r) + q by omega, Nat.add_div_right _ hq0Impl]
-  · rw [← SubmoduleSystem.Sub.comapSubmoduleIff, matrixIdentity_30]
+  · rw [← SubmoduleSystem.Sub.comapIff, matrixIdentity_30]
     exact pullBound_3 hq0Impl hm (by have := natDegree_linear_le (a := α) (b := β); omega)
 
 private theorem supportMonomialEqMatrix (hq : 0 < q) (p : K × K) (e : ℕ) :

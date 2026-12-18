@@ -593,7 +593,7 @@ theorem polynomialIffSubring (S : TwoLeIdealMvPolynomialTrdegData k) : ∃ a : �
     exact (logHeightLeFinrank Ω y).trans ((h3 χ).2 dvd_rfl)
 
 theorem aevalEqRange (S : TwoLeIdealMvPolynomialTrdegData k) : ∃ a : ℕ, ∀ (K : Type) [Field K] [Algebra k K] [IsAlgClosed K] (z : S.ι → K) (i : ℕ),
-    CutOutInWeightImpl (S.mvPolynomialEqAeval '' {w | S.subringInProof_3 w ∧ S.eNNRealIdentity^[i] w = z}) (a * S.d ^ i) := by
+    DegreeClosureFinite (S.mvPolynomialEqAeval '' {w | S.subringInProof_3 w ∧ S.eNNRealIdentity^[i] w = z}) (a * S.d ^ i) := by
   classical
   obtain ⟨a, ha⟩ := polynomialIffSubring S
   obtain ⟨C₀, hC⟩ := subringLeC S

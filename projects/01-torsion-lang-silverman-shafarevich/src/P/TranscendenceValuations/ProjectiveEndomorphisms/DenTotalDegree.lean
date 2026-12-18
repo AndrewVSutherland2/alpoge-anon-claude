@@ -41,13 +41,13 @@ def CastMatrixCondition.equivPerm_2 (μ : CastMatrixCondition E p₀ D θ) (c : 
 def ExpExpSymCondition (E : IntermediateField ℚ AlgebraicClosureCarrier) (T : ℕ) (ψ : (Fin N → AlgebraicClosureCarrier) → AlgebraicClosureCarrier) (B : colIdentityMemValuationSubring N) : Prop := ∃ A : colIdentityMemValuationSubring N, subringMvPolynomial_3 E A ∧ subringMvPolynomial_3 E B ∧
   A.totalDegree ≤ T ∧ B.totalDegree ≤ T ∧ ∀ y, eval y B ≠ 0 → ψ y = eval y A / eval y B
 def BinaryPolynomialTotalDegreeCondition_2 {Ω : Type} [Field Ω] [Algebra AlgebraicClosureCarrier Ω] (ξ η : Fin N → Ω) (k : ℕ) (P : (Fin N → AlgebraicClosureCarrier) → (Fin N → AlgebraicClosureCarrier) → Prop) : Prop :=
-  ∀ q : BinaryPolynomialImpl N, q.totalDegree ≤ k → aeval (Sum.elim ξ η) q ≠ 0 → ∃ a b, P a b ∧
+  ∀ q : PairMvPolynomial N, q.totalDegree ≤ k → aeval (Sum.elim ξ η) q ≠ 0 → ∃ a b, P a b ∧
     colLeSpan AlgebraicClosureCarrier (Sum.elim ξ η) ≤ colLeSpan AlgebraicClosureCarrier (Sum.elim a b) ∧ eval (Sum.elim a b) q ≠ 0
-def subringInProof_5 (Φ : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (H : ℝ) (a : Fin N → AlgebraicClosureCarrier) : Prop := den Φ a ≠ 0 ∧ computableGt_8 a ≤ H ∧ computableGt_8 (arithmeticActionImpl Φ a) ≤ H
-def matrixInProof_24 (Φ : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (U : ℝ) (a : Fin N → AlgebraicClosureCarrier) : Prop := den Φ a ≠ 0 ∧ computableGt_8 a ≤ computableGt_8 (arithmeticActionImpl Φ a) + U
+def subringInProof_5 (Φ : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (H : ℝ) (a : Fin N → AlgebraicClosureCarrier) : Prop := den Φ a ≠ 0 ∧ computableGt_8 a ≤ H ∧ computableGt_8 (affineChartMap Φ a) ≤ H
+def matrixInProof_24 (Φ : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (U : ℝ) (a : Fin N → AlgebraicClosureCarrier) : Prop := den Φ a ≠ 0 ∧ computableGt_8 a ≤ computableGt_8 (affineChartMap Φ a) + U
 def fderivEqAdd (f : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (A : colIdentityMemValuationSubring N) (m : ℕ) (y : Fin N → AlgebraicClosureCarrier) : AlgebraicClosureCarrier := eval y A / den f y ^ m
 def SubmoduleLiftCondition (f : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (n₀ : ℕ) {n : ℕ} (A : Fin n → colIdentityMemValuationSubring N) (m : ℕ) : Prop := ∀ v : AbsoluteValue AlgebraicClosureCarrier ℝ,
-  IsNonarchimedean v → (∀ j : ℕ, 1 ≤ j → j ≤ n₀ → v j = 1) → ∀ y y', den f y ≠ 0 → den f y' ≠ 0 → arithmeticActionImpl f y = arithmeticActionImpl f y' →
+  IsNonarchimedean v → (∀ j : ℕ, 1 ≤ j → j ≤ n₀ → v j = 1) → ∀ y y', den f y ≠ 0 → den f y' ≠ 0 → affineChartMap f y = affineChartMap f y' →
     (∀ i, ∃ u, v (fderivEqAdd f (A i) m y - u) < v u ∧ v (fderivEqAdd f (A i) m y' - u) < v u) → y = y'
 def Lift {K : Type} [Field K] {e : ℕ} (σ : K →+* AlgebraicClosureCarrier) (f : EncPrimrecCondition K N e) (g : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) : Prop :=
   g.d = e ∧ ∀ i, g.F i = map σ (f.F i)
@@ -84,19 +84,19 @@ def ExceptionalGeneralPositionCondition : Prop := ∀ E p₀ D θ (μ : CastMatr
 def MatrixDetCondition_7 : Prop := ∀ N, ∃ c : ℕ, ∀ E p₀ D θ (μ : CastMatrixCondition E p₀ D θ) [FiniteDimensional ℚ E]
   (Φ Φ' : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω] (ξ η : Fin N → Ω) (R : ℕ) (H β₀ : ℝ) (cc : μ.X → AlgebraicClosureCarrier) ψ B,
   2 ≤ R → R ^ c ≤ Φ.d → Φ'.d = Φ.d → finrank ℚ E ≤ R → 1 ≤ H → H ≤ θ * R → AlgebraicIndependentIntermediate ξ → ExpExpSymCondition E R ψ B → aeval η B ≠ 0 →
-  BinaryPolynomialTotalDegreeCondition_2 ξ η (Φ.d ^ c) (fun a b => subringInProof_5 Φ H a ∧ subringInProof_5 Φ' H b ∧ μ.equivPerm_2 cc ψ a b ≤ β₀) → ∃ q : BinaryPolynomialImpl N, q.totalDegree ≤ Φ.d ^ c ∧
+  BinaryPolynomialTotalDegreeCondition_2 ξ η (Φ.d ^ c) (fun a b => subringInProof_5 Φ H a ∧ subringInProof_5 Φ' H b ∧ μ.equivPerm_2 cc ψ a b ≤ β₀) → ∃ q : PairMvPolynomial N, q.totalDegree ≤ Φ.d ^ c ∧
     aeval (Sum.elim ξ η) q ≠ 0 ∧ ∀ a b, colLeSpan AlgebraicClosureCarrier (Sum.elim ξ η) ≤ colLeSpan AlgebraicClosureCarrier (Sum.elim a b) → eval (Sum.elim a b) q ≠ 0 →
       subringInProof_5 Φ H a → subringInProof_5 Φ' H b → μ.equivPerm_2 cc ψ a b ≤ β₀ + 1 / R
-def PlaceGenusCondition : Prop := ∀ N, ∃ c : ℕ, ∀ (S : Set (BinaryPolynomialImpl N)) (Φ Φ' : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω]
+def PlaceGenusCondition : Prop := ∀ N, ∃ c : ℕ, ∀ (S : Set (PairMvPolynomial N)) (Φ Φ' : FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (Ω : Type) [Field Ω] [Algebra AlgebraicClosureCarrier Ω]
   (ξ η : Fin N → Ω) (R : ℕ) (U h₀ : ℝ), 2 ≤ R → R ^ c ≤ Φ.d → Φ'.d = Φ.d → 1 ≤ U → 0 ≤ h₀ → TotalDegreeTopCondition S R → Top S (Sum.elim ξ η) →
   AlgebraicIndependentIntermediate ξ → (∀ l, AlgImpl AlgebraicClosureCarrier ξ (η l)) →
-  BinaryPolynomialTotalDegreeCondition_2 ξ η (Φ.d ^ c) (fun a b => matrixInProof_24 Φ U a ∧ matrixInProof_24 Φ' U b ∧ computableGt_8 (arithmeticActionImpl Φ a) ≤ U ∧ ∀ l, affineHeightEqLogHeight (arithmeticActionImpl Φ' b l) ≤ h₀) →
-  ∃ q : BinaryPolynomialImpl N, q.totalDegree ≤ Φ.d ^ c ∧ aeval (Sum.elim ξ η) q ≠ 0 ∧ ∀ a b,
+  BinaryPolynomialTotalDegreeCondition_2 ξ η (Φ.d ^ c) (fun a b => matrixInProof_24 Φ U a ∧ matrixInProof_24 Φ' U b ∧ computableGt_8 (affineChartMap Φ a) ≤ U ∧ ∀ l, affineHeightEqLogHeight (affineChartMap Φ' b l) ≤ h₀) →
+  ∃ q : PairMvPolynomial N, q.totalDegree ≤ Φ.d ^ c ∧ aeval (Sum.elim ξ η) q ≠ 0 ∧ ∀ a b,
     colLeSpan AlgebraicClosureCarrier (Sum.elim ξ η) ≤ colLeSpan AlgebraicClosureCarrier (Sum.elim a b) → eval (Sum.elim a b) q ≠ 0 → matrixInProof_24 Φ U a → matrixInProof_24 Φ' U b →
-      ∀ l, affineHeightEqLogHeight (arithmeticActionImpl Φ' b l) ≤ (1 + 1 / R) * h₀ + R ^ c * (U + computableGt_8 (arithmeticActionImpl Φ a))
+      ∀ l, affineHeightEqLogHeight (affineChartMap Φ' b l) ≤ (1 + 1 / R) * h₀ + R ^ c * (U + computableGt_8 (affineChartMap Φ a))
 def NumberFieldGeneralPositionCondition : Prop := ∀ N, ∃ c : ℕ, ∀ (K : Type) [Field K] [NumberField K] (e : ℕ) (f : EncPrimrecCondition K N e) (X Y : Set (MvPolynomialCarrier K N)) (U : ℝ),
   2 ≤ e → 1 ≤ U → f.IdealMvPolynomialBaseDenData X Y → SubmoduleCondition U X → SubmoduleCondition U Y → GeneralPositionImpl (e ^ c) X → ∀ σ g, Lift σ f g → ∀ a, den g a ≠ 0 →
-    e * computableGt_8 a ≤ computableGt_8 (arithmeticActionImpl g a) + e ^ c * U
+    e * computableGt_8 a ≤ computableGt_8 (affineChartMap g a) + e ^ c * U
 def PolynomialNatDegreeCondition : Prop := ∀ N, ∃ c : ℕ, ∀ (K : Type) [Field K] [NumberField K] (e : ℕ) (f : EncPrimrecCondition K N e) (X Y : Set (MvPolynomialCarrier K N)) (U : ℝ),
   2 ≤ e → 1 ≤ U → f.IdealMvPolynomialBaseDenData X Y → SubmoduleCondition U X → SubmoduleCondition U Y → GeneralPositionImpl (e ^ c) X → ∃ (n m : ℕ) (A : Fin n → MvPolynomial (Fin N) K),
     n ≤ e ^ c ∧ m ≤ e ^ c ∧ (∀ i, A i ≠ 0 ∧ (A i).totalDegree ≤ e ^ c) ∧ ∀ σ g, Lift σ f g →
@@ -104,7 +104,7 @@ def PolynomialNatDegreeCondition : Prop := ∀ N, ∃ c : ℕ, ∀ (K : Type) [F
         affineHeightEqLogHeight (fderivEqAdd g (map σ (A i)) m (σ ∘ a)) ≤ e ^ c * U
 
 def fixedFieldMemIcc {Ω : Type} [Field Ω] [Algebra AlgebraicClosureCarrier Ω] (f : ℕ → FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (j : ℕ) (a : Fin N → Ω) (n : ℕ) : Fin N → Ω :=
-  Nat.rec a (fun n b => arithmeticActionImpl (f (j + n)) b) n
+  Nat.rec a (fun n b => affineChartMap (f (j + n)) b) n
 def SubringLamCondition {Ω : Type} [Field Ω] [Algebra AlgebraicClosureCarrier Ω] (f : ℕ → FunctionFieldHeights.EncPrimrecCondition AlgebraicClosureCarrier N) (j n : ℕ) (a : Fin N → Ω) : Prop :=
   ∀ i < n, den (f (j + i)) (fixedFieldMemIcc f j a i) ≠ 0
 structure AddMonoidAlgebraCondition (N L W c₀ p₀ : ℕ) where
@@ -119,8 +119,8 @@ structure AddMonoidAlgebraCondition (N L W c₀ p₀ : ℕ) where
   hFinrankBound_2 : finrank ℚ E ≤ W ∧ finrank ℚ E ^ 2 ≤ D
   hU : 1 ≤ U ∧ U ≤ θ * W ^ c₀
   deg : ∀ j < L, W ≤ (f j).d ∧ (f j).d ≤ W ^ 2 ∧ (f' j).d = (f j).d ∧ ∀ i, subringMvPolynomial_3 E ((f' j).F i)
-  cr : ∀ j < L, ∀ a, (den (f j) a ≠ 0 → W * computableGt_8 a ≤ computableGt_8 (arithmeticActionImpl (f j) a) + U) ∧
-    (den (f' j) a ≠ 0 → W * computableGt_8 a ≤ computableGt_8 (arithmeticActionImpl (f' j) a) + U)
+  cr : ∀ j < L, ∀ a, (den (f j) a ≠ 0 → W * computableGt_8 a ≤ computableGt_8 (affineChartMap (f j) a) + U) ∧
+    (den (f' j) a ≠ 0 → W * computableGt_8 a ≤ computableGt_8 (affineChartMap (f' j) a) + U)
   ringHomDFunLike : ∀ j < L, n j ≤ W ^ c₀ ∧ m j ≤ W ^ c₀ ∧ SubmoduleLiftCondition (f' j) (W ^ c₀) (A j) (m j) ∧
     ∀ i, subringMvPolynomial_3 E (A j i) ∧ (A j i).totalDegree ≤ W ^ c₀
   dg : ∀ a b, Dg a b → SubringLamCondition f 0 L a ∧ SubringLamCondition f' 0 L b ∧ ∀ j ≤ L, computableGt_8 (fixedFieldMemIcc f 0 a j) ≤ U ∧ computableGt_8 (fixedFieldMemIcc f' 0 b j) ≤ U ∧

@@ -163,7 +163,7 @@ theorem numberFieldNonneg {k : ℕ} (hk : 1 ≤ k) (a s n : ℕ) :
   generalize RationalAbc.towerConstantsSize_2 a s n k = R at h
   exact_mod_cast h
 
-theorem letILarge : AbcStatementRelativeInequalityAt := by
+theorem letILarge : CoprimeCriterionBudgetOfRuleBudget := by
   intro hS F hF ι κ φ _ _ _ n s a k hι hκ hφ ha hak hn hnk hs
   letI := RationalAbc.factorialBoundPowLePowRight a s n
   have hk : 1 ≤ k := hn.trans_le hnk

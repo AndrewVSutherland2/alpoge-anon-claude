@@ -10,7 +10,7 @@ noncomputable section
 
 namespace ArtinLSeries.Base
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.Filter ArtinLSeries.CoefficientNets ArtinLSeries.FullImpl ArtinLSeries.RampProfiles
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.Filter ArtinLSeries.CoefficientNets ArtinLSeries.CoreApproximation ArtinLSeries.RampProfiles
 
 variable {h η : ℝ} (hh : 0 < h) (hη : 0 < η) (existsCongr : η ≤ 1 / 50) (kl hMap : ℕ)
 

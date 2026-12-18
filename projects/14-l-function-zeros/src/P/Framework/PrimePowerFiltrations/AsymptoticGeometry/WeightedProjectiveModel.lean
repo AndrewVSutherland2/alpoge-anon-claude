@@ -316,7 +316,7 @@ theorem flatIdentity {σ : Type} [Fintype σ] [DecidableEq σ] (d : σ → FpSpa
 theorem coneImpl {𝒦 : Set M.F} (spanInProof_19 : ConeClosedIsClosedConeData 𝒦) (i : ℕ) (hF : ∀ d, ¬ IsSupportedBelow p i d → B.F 1 d ∈ 𝒦)
     (hH : ∀ φ, IsNonzeroFinitelySupported p φ → FinsuppSingleCondition_2 p i φ → B.H 1 φ ∈ 𝒦) {γ} (hγ : IsBoundedWeight p γ) :
     (∀ d, d ≠ 0 → B.F γ d ∈ 𝒦) ∧ ∀ φ, IsNonzeroFinitelySupported p φ → FinsuppSingleCondition_2 p i φ → B.H γ φ ∈ 𝒦 := by
-  have hS := ClosedIsClosedSmulMemSpanPairData.comapSubmodule (closedPreimageMem spanInProof_19) B.φ (B.rank_app Unit) B.φ
+  have hS := ClosedIsClosedSmulMemSpanPairData.preimage (closedPreimageMem spanInProof_19) B.φ (B.rank_app Unit) B.φ
     (B.rank_app Unit)
   have key := ClosedIsClosedSmulMemSpanPairData.all hS B.mass B.mass (constInProof_18 B.B) (constInProof_18 B.B) (i := i)
     (fun φ hφ hInjectiveEqMvPolynomial => by have := hH φ hφ hInjectiveEqMvPolynomial; rwa [oneNeZeroMulOne B constIndicatorBase] at this)
@@ -327,7 +327,7 @@ theorem pullIffPullMem {𝒦 : Set M.F} (spanInProof_19 : ConeClosedIsClosedCone
     (hi : IsSupportedBelow p i d₀)
     (hF : ∀ (c : ZMod p) (d : FpSpace p), d ≠ 0 → (∀ l ∈ d.support, i ≤ l) → B.F 1 (c • d₀ + d) ∈ 𝒦)
     (hH : ∀ φ, IsNonzeroFinitelySupported p φ → FinsuppSingleCondition_2 p i φ → B.H 1 φ ∈ 𝒦) {γ} (hγ : IsBoundedWeight p γ) : B.F γ d₀ ∈ 𝒦 := by
-  have hS := ClosedIsClosedSmulMemSpanPairData.comapSubmodule (closedPreimageMem spanInProof_19) B.φ (B.rank_app Unit) B.φ
+  have hS := ClosedIsClosedSmulMemSpanPairData.preimage (closedPreimageMem spanInProof_19) B.φ (B.rank_app Unit) B.φ
     (B.rank_app Unit)
   rw [coneIdentity_58 B hγ]
   exact ClosedIsClosedSmulMemSpanPairData.aevalNeIdeal hS B.mass B.mass (constInProof_18 B.B) (constInProof_18 B.B) (i := i)
@@ -340,8 +340,8 @@ theorem toLinearMapMembership (B' : WeightedProjectiveModel p M') {𝒦 : Set (M
         (hγ : IsBoundedWeight p γ) :
     (∀ d, d ≠ 0 → (B.F γ d, B'.F γ (g.1 d)) ∈ 𝒦) ∧
       ∀ φ, IsNonzeroFinitelySupported p φ → FinsuppSingleCondition_2 p i φ → (B.H γ φ, B'.H γ (φ ∘ₗ g.1.symm.toLinearMap)) ∈ 𝒦 := by
-  have hS := ClosedIsClosedSmulMemSpanPairData.arithmeticActionImpl (a := B.a) (b := B'.a)
-    (ClosedIsClosedSmulMemSpanPairData.comapSubmodule (closedSmul spanInProof_19) B.φ (B.rank_app Unit) B'.φ
+  have hS := ClosedIsClosedSmulMemSpanPairData.preimage_smul (a := B.a) (b := B'.a)
+    (ClosedIsClosedSmulMemSpanPairData.preimage (closedSmul spanInProof_19) B.φ (B.rank_app Unit) B'.φ
       (B'.rank_app Unit)) 1 g
   have key := ClosedIsClosedSmulMemSpanPairData.all hS B.mass B'.mass (constInProof_18 B.B) (constInProof_18 B'.B)
     (i := i) (fun φ hφ hInjectiveEqMvPolynomial => by

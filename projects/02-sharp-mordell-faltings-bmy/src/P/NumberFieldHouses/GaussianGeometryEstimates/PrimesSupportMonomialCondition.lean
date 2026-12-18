@@ -43,6 +43,6 @@ def PrimesMatrixCondition_6 : Prop :=
 def PrimesSupportMonomialCondition_2 : Prop :=
   ∀ (A : SubmoduleMaskElimMaskData) (q : Nat.Primes) (w Θ : A.M.F) (R N : ℕ) (m : ℝ≥0), A.RangeStepCondition w → A.RangeStepCondition Θ → BinaryForms.IsIntegerStepWithin w R →
     BinaryForms.IsIntegerStepWithin Θ R → 0 < N →
-    A.B.matrixSupportMonomial q (m • Θ) (m • w) ≤ m * (A.B.scalarColumnImage q ((N : ℝ≥0) • w) Θ + m * radius Θ.shiftByNegFirstMoment ^ 2 / (2 * N))
+    A.B.matrixSupportMonomial q (m • Θ) (m • w) ≤ m * (A.B.localBoxSumDefect q ((N : ℝ≥0) • w) Θ + m * radius Θ.shiftByNegFirstMoment ^ 2 / (2 * N))
 
 end Arithmetic.AllDegreesForm.GaussianGeometryEstimates

@@ -1,7 +1,7 @@
 module
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.IsRatExt
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.LogCardLeAdd
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.IsUnitGtElim
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.DWord
@@ -74,7 +74,7 @@ theorem addLeSupportMonomial : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ} (E : h.Sup
   set S := E.sections (e + 1) with hS
   set σ := toFunInl_3 e
   have hMvPolynomialEqZero_2 : h.W.IsStepGenerated (S.map (reindexMatrix L σ)) := SubmoduleSystem.GeneratedBy.map _ hw
-  have hCutEqMin := h.toExt.matrixLeComapSubmodule (κ := Unit) (κ' := Fin e) (S.map (reindexMatrix L σ)) hMvPolynomialEqZero_2
+  have hCutEqMin := h.toExt.matrixLeComap (κ := Unit) (κ' := Fin e) (S.map (reindexMatrix L σ)) hMvPolynomialEqZero_2
   have hreImpl : h.onePoint (S.map (reindexMatrix L σ)) = h.onePoint S := h.toExt.matrixIdentity_135 σ S hw
   have onePointInfty_2 : E.subalgebraMvPolynomial (0, -(1 : L)) := by
     refine ⟨by simp, fun v => ?_⟩
@@ -82,10 +82,10 @@ theorem addLeSupportMonomial : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ} (E : h.Sup
     simp only [BinaryForms.Data.natDegreeNeEval, mul_zero, zero_add, mul_one, mul_neg] at this ⊢
     exact neg_ne_zero.mpr this
   have hcomap : (S.map (reindexMatrix L σ)).comap ((inclRightMatrix Unit (Fin e)).map (Int.castRingHom L)) = E.sections e := by
-    rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (matrixEqOne_41 σ)
+    rw [SubmoduleSystem.Sub.comapIdentity (matrixEqOne_41 σ)
       (by simpa using matrixEqOne_41 (L := L) σ.symm), SubmoduleSystem.Sub.comapEqV,
       matrixEqSupportMonomial, hS]
-    exact E.toData.comapSubmoduleIdentity_5 onePointInfty_2 e
+    exact E.toData.comapIdentity_5 onePointInfty_2 e
   have hmapImpl : (S.map (reindexMatrix L σ)).map ((projLeftMatrix Unit (Fin e)).map (Int.castRingHom L)) =
       S.map (BinaryForms.monomialRow ((0 : L), (1 : L)) (e + 1)) := by
     rw [SubmoduleSystem.Sub.hIdentity, matrixEqSupportMonomial_3]

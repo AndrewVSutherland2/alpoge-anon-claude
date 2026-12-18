@@ -63,7 +63,7 @@ theorem tailIdentity (k x : ℕ) : iteratedTower k x = SiegelOptimalBounds.itera
   induction k with
   | zero => rfl
   | succ k ih => exact congrArg (2 ^ ·) ih
-theorem ackBound {b : ℕ} (δ e : ℕ) (B : ContainsSpecialLinearImpl b) (h : n ≤ b) : ∃ x, n * n + b ≤ x ∧ 2 * (δ * b) ≤ x ∧ 1 + 2 * b + (1 + 2 * b) ≤ x ∧ e ≤ x ∧
+theorem ackBound {b : ℕ} (δ e : ℕ) (B : IsLarge b) (h : n ≤ b) : ∃ x, n * n + b ≤ x ∧ 2 * (δ * b) ≤ x ∧ 1 + 2 * b + (1 + 2 * b) ≤ x ∧ e ≤ x ∧
     MaxSynthPendingDepthDifferentiableTheory.iteratedTower (n * n + 14 + 11) x ≤ iteratedTower (n ^ 2 + 40) (δ + e + b) := by
   obtain ⟨x, hx⟩ : ∃ x, δ + e + b = x := ⟨_, rfl⟩
   have b1Impl : 65536 ≤ b := B

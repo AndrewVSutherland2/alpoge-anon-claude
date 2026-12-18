@@ -154,14 +154,14 @@ theorem famProductSubmodules_2 {sc : UltrafilterTendstoAtTopRepData} {g : Tendst
     (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap) {Q : Fin (m + 1) → ℕ}
     [∀ i, NeZero (Q i)] (J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α))
     (B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (hB : IsUniformLocal B) :
-    radius ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ≤ Θ ^ 4 := by
+    radius ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ≤ Θ ^ 4 := by
   classical
   obtain ⟨hPowEqBy, -, hEBound⟩ := hT
   have hsmImpl := (ResidueFamilyEstimates.InvLeInvMulLtMulTheory.small sc.T sc.e hPowEqBy hEBound).1
   have hBc := (iffCardSubmoduleIndep (E := fun α ω => B ω α)).1 hB
   have prodApply : ∀ α, (J α).Y (fun o => B o α) ∈ submoduleMatrix_14 w.A (fun o => B o α) :=
     fun α => ⟨(J α).fix _ (hBc.1 α), (J α).mean _ (hBc.1 α)⟩
-  have P : radius ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ^ 2 =
+  have P : radius ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ^ 2 =
       ∑ α, radius ((J α).Y fun o => B o α) ^ 2 := by
     rw [← matrixEqPow]
     simp only [← matrixEqPow]
@@ -197,10 +197,10 @@ theorem famProductSubmodules_2 {sc : UltrafilterTendstoAtTopRepData} {g : Tendst
       _ = 4 * Θ ^ 4 := by ring
       _ ≤ Θ ^ 4 * Θ ^ 4 := ackBound_3
       _ = (Θ ^ 4) ^ 2 := by ring
-  have hsq : radius ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ^ 2 ≤ (Θ ^ 4) ^ 2 := by
+  have hsq : radius ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) ^ 2 ≤ (Θ ^ 4) ^ 2 := by
     rw [P]
     refine hsum.trans ((mul_le_mul_of_nonneg_right realInProof_62 (by positivity)).trans hbig)
-  have h0 := valueNonneg ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B)
+  have h0 := valueNonneg ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B)
   have h4 : (0 : ℝ) ≤ Θ ^ 4 := by positivity
   nlinarith
 

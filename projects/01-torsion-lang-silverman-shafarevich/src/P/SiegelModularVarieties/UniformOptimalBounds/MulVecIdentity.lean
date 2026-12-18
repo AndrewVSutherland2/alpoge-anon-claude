@@ -72,7 +72,7 @@ lemma isHomogeneousNeZero_3 {A κ : Type} {X : Set A} {θ : A → κ → ℂ} {S
 lemma isAlgClosedAlgebraicNumbers : IsAlgClosed AlgebraicNumbersImpl :=
   IsAlgClosure.isAlgClosed (R := ℚ) (K := algebraicClosure ℚ ℂ)
 
-theorem mulVecIdentity (hK2 : ModelClosedConditionCondition_2) (subgroupInProof_124 : subgroupInProof_7) (hP2 : BinaryPolynomialImpl) {A κ : Type} [Fintype κ] {X : Set A} {θ : A → κ → ℂ} {𝒯 subMembershipSubalgebra sp EncArrTopEncData ζ}
+theorem mulVecIdentity (hK2 : ModelClosedConditionCondition_2) (subgroupInProof_124 : subgroupInProof_7) (hP2 : GenericPointDimEqTrdeg) {A κ : Type} [Fintype κ] {X : Set A} {θ : A → κ → ℂ} {𝒯 subMembershipSubalgebra sp EncArrTopEncData ζ}
     (hM : ModelInProof X θ 𝒯) (hSp : Spec X θ subMembershipSubalgebra sp EncArrTopEncData ζ) {n B d : ℕ} (hTotalDegreeLePow : ∀ p ∈ X, IntermediateFieldFiniteDimensional ⊥ n (θ p) → ∃ N ≤ B, EncArrTopEncData (sp p) N)
     {E : Subfield ℂ} (he : ∀ (x : κ → ℂ) (c₀ : κ) (G : MvPolynomial κ ℂ), x c₀ = 1 → IntermediateFieldFiniteDimensional E d x → (∀ m, G.coeff m ∈ AlgebraicNumbersImpl) →
       eval x G ≠ 0 → ∃ x' ∈ zeroLocus ℂ (idealMvPolynomial_5 AlgebraicNumbersImpl x), eval x' G ≠ 0 ∧ IntermediateFieldFiniteDimensional ⊥ n x') {p : A} (hp : p ∈ X)

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 
 @[expose] public section
 
@@ -16,14 +16,14 @@ structure PowBoundAddBoundLamSqLeData (s : Sc) (n C₀ p : ℕ) : Prop where
   addBound_6 : (n : ℝ) + 1 ≤ s.t
   powBoundInProof_15 : s.t ≤ s.lam
   sq_le : s.t ^ 2 ≤ s.J
-  powLePowRightLeTransLe : 16 * s.lam ^ 2 * zilberPinkHeightsIdentity s ≤ 1
+  powLePowRightLeTransLe : 16 * s.lam ^ 2 * entropyDistBound s ≤ 1
   hLogBound_14 : ∀ k ≤ 2 * n + 51, Real.log (s.logHeightLeFinrank_2 n C₀ k) ≤ s.J
   hLogLePow : Real.log (p ^ n : ℕ) ≤ s.t ^ 2
   ratio : ∀ k, 2 * (s.logHeightLeFinrank_2 n C₀ k : ℝ) * s.J ^ 5 ≤ s.logHeightLeFinrank_2 n C₀ (k + 1)
   toSubmoduleBound : ∀ k, 2 * (p : ℝ) ^ (n + 1) * s.J ^ 5 ≤ s.logHeightLeFinrank_2 n C₀ (k + 1)
   hOneLeP : 1 ≤ p
 
-theorem lamBound_11 (c : ℕ) : ∀ᶠ s : Sc in subIff_2, s.lam ^ c * zilberPinkHeightsIdentity s ≤ s.tiImpl c := by
+theorem lamBound_11 (c : ℕ) : ∀ᶠ s : Sc in subIff_2, s.lam ^ c * entropyDistBound s ≤ s.tiImpl c := by
   filter_upwards [nLeLam c, cBound 0] with s h h0
   exact h _ _ (by positivity) le_rfl le_rfl
 
@@ -52,8 +52,8 @@ theorem subIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in
   have hbkImpl : ∀ k : ℕ, 1 ≤ b ^ k := fun k => one_le_pow₀ (by linarith)
   refine ⟨hJImpl, ht, hn, htlImpl, by linarith, ?_, fun k hk => ?_, ?_, fun k => ?_, fun k => ?_, hp1⟩
   · have hti : s.tiImpl 3 ≤ 1 := pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ (by linarith))
-    calc 16 * s.lam ^ 2 * zilberPinkHeightsIdentity s ≤ s.lam * s.lam ^ 2 * zilberPinkHeightsIdentity s := by gcongr; exact valueNonneg_23 s
-      _ = s.lam ^ 3 * zilberPinkHeightsIdentity s := by ring
+    calc 16 * s.lam ^ 2 * entropyDistBound s ≤ s.lam * s.lam ^ 2 * entropyDistBound s := by gcongr; exact valueNonneg_23 s
+      _ = s.lam ^ 3 * entropyDistBound s := by ring
       _ ≤ 1 := hκ.trans hti
   · have hk' : (k : ℝ) + 1 ≤ 2 * n + 52 := by exact_mod_cast (by omega : k + 1 ≤ 2 * n + 52)
     calc Real.log (s.logHeightLeFinrank_2 n C₀ k) ≤ Real.log (b ^ (k + 1)) :=
@@ -96,10 +96,10 @@ theorem expBound_2 : windowMass s.subringMembership ≤ 1 := by
 theorem matrixZModEqPow (r : ℕ) : 1 ≤ s.matrixZMod r ∧ (s.matrixZMod r : ℝ) = s.t ^ r := by
   have : 1 ≤ s.t ^ r := one_le_pow₀ (by linarith [h.hLe_6])
   exact ⟨Real.one_le_toNNReal.2 this, Real.coe_toNNReal _ (by linarith)⟩
-theorem mulLeOne_3 {ϱ : ℝ} (hLamBound_3 : ϱ ≤ 2 * s.lam) : 4 * ϱ * zilberPinkHeightsIdentity s ≤ 1 := by
+theorem mulLeOne_3 {ϱ : ℝ} (hLamBound_3 : ϱ ≤ 2 * s.lam) : 4 * ϱ * entropyDistBound s ≤ 1 := by
   have := valueNonneg_23 s
   have h1 : 1 ≤ s.lam := by linarith [h.hLe_6, h.powBoundInProof_15]
-  have : ϱ * zilberPinkHeightsIdentity s ≤ 2 * s.lam ^ 2 * zilberPinkHeightsIdentity s := by gcongr; nlinarith
+  have : ϱ * entropyDistBound s ≤ 2 * s.lam ^ 2 * entropyDistBound s := by gcongr; nlinarith
   nlinarith [h.powLePowRightLeTransLe, mul_nonneg (sq_nonneg s.lam) (valueNonneg_23 s)]
 theorem logBound_27 [NeZero p] : Real.log (Fintype.card (ZMod (p ^ n))) ≤ s.J := by
   rw [ZMod.card]

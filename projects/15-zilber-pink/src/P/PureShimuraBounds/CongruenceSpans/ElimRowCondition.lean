@@ -12,7 +12,7 @@ variable {k R κ : Type} [Field k] [CommRing R] [Algebra k R] {O : Subring k}
 section
 open AckLeAckLtAckRightTheory ValInvImpTheory
 open Fintype (card)
-variable {B b : ℕ} (o : ContainsSpecialLinearImpl B)
+variable {B b : ℕ} (o : IsLarge B)
 variable (O b) in
 def ElimRowCondition : Prop := ∀ (σ ν : Type) [Fintype σ] [Fintype ν] (M : ν → MvPolynomial σ O), card σ ≤ b → card ν ≤ b →
   (∀ l, matrixInProof_9 b (map O.subtype (M l))) → ∀ (x : ν → MvPolynomial σ k) (c : MvPolynomial σ O),

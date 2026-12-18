@@ -133,14 +133,14 @@ theorem wittVectorIdentity_108 (lim : PrimeSubfieldCondition_2) (htrImpl : Submo
     (fun _ => matrixInProof_409 hαγ _ matrixInProof_136)
   obtain ⟨c, -, -, B, hB, fib⟩ := hasFDerivAtIdentity E α γ j {t} hαγ hE
   have htBImpl : t ∉ B := Finset.disjoint_singleton_right.1 hB
-  have statement_eq_proof_type : ξ E (matrixInProof_163 α γ t' 1) (arithmeticAllDegreesForm_8 α γ j) =
+  have argumentInProof_159 : ξ E (matrixInProof_163 α γ t' 1) (arithmeticAllDegreesForm_8 α γ j) =
       ξ E (matrixInProof_163 α γ (WittVector.teichmuller p t) 1) (arithmeticAllDegreesForm_8 α γ j) :=
     (fib t htBImpl t' ht).1.symm.trans (fib t htBImpl _ (WittVector.teichmuller_coeff_zero p t)).1
   refine eq_of_forall_dist_le fun ε hε => ?_
   obtain ⟨Φ, -, hΦ, -, -, h⟩ := isOpenMemTarget (ε / 2) (half_pos hε)
   have h₁ := distBound_35 lim (half_pos hε).le (h true)
   have h₂ := distBound_35 lim (half_pos hε).le (h false)
-  simp only [ite_true, ite_false, Bool.false_eq_true, matrixIdentity_811, statement_eq_proof_type] at h₁ h₂
+  simp only [ite_true, ite_false, Bool.false_eq_true, matrixIdentity_811, argumentInProof_159] at h₁ h₂
   linarith [dist_triangle_left (ξ Z (matrixInProof_163 α γ t' w) (arithmeticAllDegreesForm_8 α γ j))
     (ξ Z (matrixInProof_163 α γ (WittVector.teichmuller p t) w) (arithmeticAllDegreesForm_8 α γ j))
     (PrimePowerModules.isHomogeneousInProof hΦ (ξ E (matrixInProof_163 α γ (WittVector.teichmuller p t) 1) (arithmeticAllDegreesForm_8 α γ j)))]

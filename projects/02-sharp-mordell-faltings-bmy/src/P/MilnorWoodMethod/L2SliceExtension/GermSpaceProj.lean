@@ -175,7 +175,7 @@ lemma differentiableAtGtTop {C : MvPolynomialSubmoduleSubgroupData Y (n + 1)} (h
     exact (hF.differentiableAt (hopen.mem_nhds hmem)).comp z (differentiableAtGtTail z)
   exact hdiff.congr_of_eventuallyEq logHeightLeFinrank
 
-lemma sumsImpl {C : MvPolynomialSubmoduleSubgroupData Y (n + 1)} (hC : C.ValuationCondition) (hG : C.RestrictIsOpenBaseSecData) (a : Space (n + 1))
+lemma tsum_wt_fiber_le_three_mul {C : MvPolynomialSubmoduleSubgroupData Y (n + 1)} (hC : C.ValuationCondition) (hG : C.RestrictIsOpenBaseSecData) (a : Space (n + 1))
     (φ : Y → ℝ) (f : Y → ℂ) {z : Space (n + 1)} (integerInProof_16 : z ∈ spaceInProof_18 C a φ) :
     ∑' x : C.p ⁻¹' {z}, wt (fun x => f (algebraMapEqA C a x)) φ x ≤
       3 * ∑' x : C.p ⁻¹' {supIdentity a (Fin.tail z)}, wt f φ x := by
@@ -214,7 +214,7 @@ theorem germSpace : ArithmeticHyperbolicCondition_4 := by
   refine ⟨germSpace.spaceInProof_18 C a φ, fun x => f (germSpace.algebraMapEqA C a x),
     germSpace.isOpenSpace hC hG hS a hφ, fun z hz => ?_,
     fun z hz hl => germSpace.zMemSpace hC hG hS a φ hz hl, germSpace.differentiableAtGtTop hC hG hS a φ hf,
-    fun x hx hl => ?_, fun z hz => germSpace.sumsImpl hC hG a φ f hz⟩
+    fun x hx hl => ?_, fun z hz => germSpace.tsum_wt_fiber_le_three_mul hC hG a φ f hz⟩
   · obtain ⟨ρ, hsub, hzb, -⟩ := hz
     exact hsub hzb
   · show f _ = f x

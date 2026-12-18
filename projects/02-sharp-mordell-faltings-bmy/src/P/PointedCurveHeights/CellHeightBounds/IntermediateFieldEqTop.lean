@@ -5,7 +5,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.SingleZeroMulEqSmulNegLtNegTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.SingleZeroMulEqSmulNegLtNegTheory
 open NormalForms LeadingCoeffEqOrderMulTheory
 
 variable {L : Type} [Field L]
@@ -21,7 +21,7 @@ private lemma aevalEqSupport_3 (p : Polynomial L) (Y : L⸨X⸩) (n : ℤ) :
     (Polynomial.aeval Y p).coeff n = ∑ k ∈ Finset.range (p.natDegree + 1), p.coeff k * (Y ^ k).coeff n := by
   rw [Polynomial.aeval_eq_sum_range, HahnSeries.coeff_sum]
   exact Finset.sum_congr rfl fun k _ => by
-    rw [Algebra.smul_def, GenusImpl.algebraMapEqHahnSeries, HahnSeries.single_zero_mul_eq_smul, HahnSeries.coeff_smul,
+    rw [Algebra.smul_def, PointedCurveNormalForms.algebraMapEqHahnSeries, HahnSeries.single_zero_mul_eq_smul, HahnSeries.coeff_smul,
       smul_eq_mul]
 
 theorem polynomialEqLeadingCoeff {a : ℕ} (ha : 0 < a) {Y : L⸨X⸩} (hY : CoeffCondition_2 a Y) (p : Polynomial L) :
@@ -178,4 +178,4 @@ theorem intermediateFieldEqTop (cells : TopIntSmulSubData) {L : Type} [Field L] 
   obtain ⟨a, b, _, rfl⟩ := IsFractionRing.div_surjective C.ring w
   exact E.div_mem (hA a) (hA b)
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.SingleZeroMulEqSmulNegLtNegTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.SingleZeroMulEqSmulNegLtNegTheory

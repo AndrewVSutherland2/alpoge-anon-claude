@@ -76,7 +76,7 @@ theorem linearMapIdentity_27 (h : SubmoduleFinrankBoundCondition p K t) (φ : Mo
     rw [← depIdentity_14, depEqLinearMap h, coeffEqGetD, algebraMapIdentity_50]
     rfl
 
-theorem mulEqSupport (h : SubmoduleFinrankBoundCondition p K t) (I J : ProjectiveVarietiesCondition dep) : t I * t J = ∑ L ∈ t.support, smallerPairValuationRatio p I J L • t L := by
+theorem mulEqSupport (h : SubmoduleFinrankBoundCondition p K t) (I J : ProjectiveVarietiesCondition dep) : t I * t J = ∑ L ∈ t.support, aevalEqPolynomial_2 p I J L • t L := by
   rw [← sub_eq_zero, ← Module.forall_dual_apply_eq_zero_iff K]
   intro φ
   have h1 := coeffIdentity_32 (p := p) I J (mNePolynomial t φ) (supportInclusion_2 φ)

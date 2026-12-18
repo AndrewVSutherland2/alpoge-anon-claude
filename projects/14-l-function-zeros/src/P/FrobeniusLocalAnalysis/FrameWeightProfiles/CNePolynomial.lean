@@ -81,13 +81,13 @@ theorem cNePolynomial : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : Loc
     have hInfinitePlaceEqOneLePow : (1 : ℝ) ≤ E.Z ^ infinitePlaceInProof := one_le_pow₀ hZ1
     nlinarith [h', ArithmeticProofFramework.RadialMetricAction.valueNonneg (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)]
   have hbmImpl : (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b))).firstMoment = 0 := by
-    rw [ZeroFreeHalfPlane.Field.QuantitativeImpl.spanEqZero_2 (h := E.w.toSubmoduleMaskElimMaskData)]
+    rw [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.spanEqZero_2 (h := E.w.toSubmoduleMaskElimMaskData)]
     exact Finset.sum_eq_zero fun b _ => hMatrixCondition_2 (E.ℛ.topInProof_2 (Xb b) (hExpBound_12 b) hHcardHstalk (eqnsInProof_3 b))
   have hbnImpl : radius (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b))) ≤
       (Fintype.card ι : ℝ) * E.Z := by
     calc radius (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)))
           ≤ ∑ b ∈ Finset.univ.filter (fun b => b ≠ detEqFromCols k₁), radius (E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) :=
-          ZeroFreeHalfPlane.Field.QuantitativeImpl.SumMapToListSqrtMulTheory.spanLeCard_3 E.w _ _
+          ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.SumMapToListSqrtMulTheory.spanLeCard_3 E.w _ _
       _ ≤ ∑ b ∈ Finset.univ.filter (fun b => b ≠ detEqFromCols k₁), E.Z :=
           Finset.sum_le_sum fun b _ => sqrtLog_7 ⟨hm1, hn, realInProof_34, hdiscInProof_2 b, hHcardHstalk⟩ (eqnsInProof_3 b)
       _ = ((Finset.univ.filter fun b => b ≠ detEqFromCols k₁).card : ℝ) * E.Z := by

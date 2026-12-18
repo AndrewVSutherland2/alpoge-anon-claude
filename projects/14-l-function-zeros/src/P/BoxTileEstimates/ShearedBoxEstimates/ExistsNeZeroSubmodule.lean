@@ -253,9 +253,9 @@ theorem existsNeZeroSubmodule_3 (c₁ : ℕ) :
     funext x
     rcases x with π | i
     · simp only [Sum.elim_inl]
-      rw [← ZeroFreeHalfPlane.CoeMinMeasurableCoeNnrealRealTheory.spanRangeIdentity_24 (w.sys P naturalInProof_35) w.fueterPolyaConjectureStatement (squarefreeInProof_10 (e.lo π)) 1, one_smul]; rfl
+      rw [← ZeroFreeHalfPlane.CoeMinMeasurableCoeNnrealRealTheory.spanRangeIdentity_24 (w.sys P naturalInProof_35) w.window_spec (squarefreeInProof_10 (e.lo π)) 1, one_smul]; rfl
     · simp only [Sum.elim_inr]
-      rw [← ZeroFreeHalfPlane.CoeMinMeasurableCoeNnrealRealTheory.spanRangeIdentity_24 (w.sys P naturalInProof_35) w.fueterPolyaConjectureStatement (squarefreeInProof_10 (e (Sum.inr i))) 1, one_smul]; rfl
+      rw [← ZeroFreeHalfPlane.CoeMinMeasurableCoeNnrealRealTheory.spanRangeIdentity_24 (w.sys P naturalInProof_35) w.window_spec (squarefreeInProof_10 (e (Sum.inr i))) 1, one_smul]; rfl
   rw [prodMulDistribHprod]
   refine hdist.trans ?_
   have hSBound_3 : (100 : ℝ) ≤ sc.T ^ (c₁ + 1) := le_trans hT (le_self_pow₀ coefficientNormInProof (by omega))

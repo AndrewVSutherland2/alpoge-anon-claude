@@ -58,7 +58,7 @@ theorem orderBound {K L : Type} [Field K] [IsAlgClosed K] [Field L] [Algebra K L
 
 end FilterApplyFinsumEqSingleTheory
 
-theorem countInProof_8 (h : ValuationSubringData_4) : LaurentExpansions.CountImpl := fun K L _ _ _ _ _ _ W hW f m Q ν powDvdIdeal i _ _ hz v1 hD =>
+theorem countInProof_8 (h : ValuationSubringData_4) : LaurentExpansions.OrderLeDivisorDegree := fun K L _ _ _ _ _ _ W hW f m Q ν powDvdIdeal i _ _ hz v1 hD =>
   FilterApplyFinsumEqSingleTheory.orderBound (h.exact K L W hW f m Q ν).2.2.1 _ (ν.hMem_4 i) (h.valuationSubringInProof_24 K L W hW f m Q ν powDvdIdeal i).2.1 hz v1 hD
 
 end Arithmetic.FunctionFieldValuations.LaurentExpansions

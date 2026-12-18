@@ -34,7 +34,7 @@ theorem symInProof (mvPolynomialEqT : CardAlgOfSizeCondition) {τ : Pt g} (h : I
 theorem topEqLam {M R b : ℕ} (valuationLtOne : SiegelOptimalBounds.ValuationCondition (g + 1) M b) (hb : b ≤ R) {n o : ℕ}
     (hn : n ≤ (g + 1) ^ 2 * M ^ (2 * g) + 2) (ho : o ≤ R * R + 1) : 2 * (6 * (g + 2) ^ 2) < M ∧ 9 * (R * R) ≤ E 4 R ∧
       o * (M ^ (g + g) * ((g + 1) * (g + 1)) + M ^ (g + g) * ((g + 1) * (g + 1)) + n) + o ≤ E 4 R := by
-  have hR : ContainsSpecialLinearImpl R := valuationLtOne.factorialBound.mono hb
+  have hR : IsLarge R := valuationLtOne.factorialBound.mono hb
   have h1 : g + 2 < 2 ^ (g + 2) := Nat.lt_two_pow_self
   have h2 : 2 ^ (4 + (g + 2) * 2) ≤ iteratedTower 2 (g + 1 + 8) := Nat.pow_le_pow_right two_pos (by
     show _ ≤ 2 ^ (g + 2 + 7); rw [pow_add 2 (g + 2)]; omega)

@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open HahnSeries (single)
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 variable {K : Type} [Field K]
 
@@ -360,4 +360,4 @@ theorem arithmeticGenus_5 : ArithmeticGenusCondition_24 := by
   exact ⟨fun C' Φ Ψ hg hs hΦ hΨ => isUnitSmallEq hS hN hC hg hs hΦ hΨ,
     fun Φ hΦ => existsIsAdmissibleSubsemiringDep hS hC hΦ, fun ι hι => coeffConditionIdentity_7 hS hC ι hι⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

@@ -197,8 +197,8 @@ theorem toRatAlgHomHfinj : LiftSubmoduleConditionCondition := by
     apply toRatAlgHomHfinj.algOfSizeGtAlgebraMap_2 (e ∘ Y.τ) W maximalIdealValuation_2 hsizeInProof_2 r
     have := hr'.eq_zero
     rwa [Polynomial.eval_map] at this
-  obtain ⟨BinaryPolynomialImpl, hP2⟩ : ∃ BinaryPolynomialImpl, 2 ^ G s = BinaryPolynomialImpl := ⟨_, rfl⟩
-  obtain ⟨g2, hMulIdentity_126⟩ : ∃ g2, g2 = 2 * G s + 1 + BinaryPolynomialImpl := ⟨_, rfl⟩
+  obtain ⟨argumentInProof_136, hP2⟩ : ∃ argumentInProof_136, 2 ^ G s = argumentInProof_136 := ⟨_, rfl⟩
+  obtain ⟨g2, hMulIdentity_126⟩ : ∃ g2, g2 = 2 * G s + 1 + argumentInProof_136 := ⟨_, rfl⟩
   have hg2 : G g2 ≤ G' s := by
     have b1Impl : G s ≤ G^[1] s := le_rfl
     have b2Impl : 2 ≤ G^[1] s := by
@@ -206,13 +206,13 @@ theorem toRatAlgHomHfinj : LiftSubmoduleConditionCondition := by
     have b3Impl : 2 * G s ≤ G^[2] s := filterInProof_55.mulLeMax b2Impl b1Impl
     have b4Impl : 1 ≤ G^[2] s := filterInProof_55.up (by omega : 1 ≤ G^[1] s) (by norm_num)
     have pointSubmoduleLePow : 2 * G s + 1 ≤ G^[3] s := filterInProof_55.add_memInProof b3Impl b4Impl
-    have phiInProof : BinaryPolynomialImpl ≤ G^[3] s := hP2 ▸ filterInProof_55.up (filterInProof_55.powLeExp b1Impl) (by norm_num)
+    have phiInProof : argumentInProof_136 ≤ G^[3] s := hP2 ▸ filterInProof_55.up (filterInProof_55.powLeExp b1Impl) (by norm_num)
     have phiInProof_2 : g2 ≤ G^[4] s := hMulIdentity_126 ▸ filterInProof_55.add_memInProof pointSubmoduleLePow phiInProof
     exact liftInProof_39.le (filterInProof_55.powBoundInProof_4 phiInProof_2) (by norm_num)
   have hcoefImpl : ∀ k, AlgOfSize (G' s) X.τ (pre k) := by
     intro k
     have hk : (k : ℕ) ≤ (g.map e).natDegree := by rw [hSupportIdentity_2]; omega
-    have hGoodIdentity : 2 ^ M ≤ BinaryPolynomialImpl := hP2 ▸ Nat.pow_le_pow_right (by norm_num) hMle
+    have hGoodIdentity : 2 ^ M ≤ argumentInProof_136 := hP2 ▸ Nat.pow_le_pow_right (by norm_num) hMle
     have hE : AlgOfSize (G g2) EB.y ((g.map e).coeff k) :=
       toRatAlgHomHfinj.algOfSizeCoeff G toSInProof EB _ hgEImpl hsplit (2 * G s + 1) M g2 oneLeExpExp hSupportIdentity_2.le
         (by omega) (hMulIdentity_126 ▸ Nat.add_le_add (by omega) hGoodIdentity) k hk

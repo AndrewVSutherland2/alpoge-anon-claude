@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 open HahnSeries (single)
 
@@ -102,7 +102,7 @@ private theorem xEqCoeff {C : MvPolynomialPolynomialConstBallData R g} (hB : IsA
     x = ∑ a : Fin g, x.coeff (-(Nat.nth (· ∉ C.cardLeDistBound) a : ℤ)) • C.f (Nat.nth (· ∉ C.cardLeDistBound) a) := by
   rw [← sub_eq_zero]
   refine yEqZero_11 hB hC (sub_mem hx (sum_mem fun a _ =>
-    GenusImpl.aMembership_4 _ _ (subsetAdjoinMem C _))) fun k hk => ?_
+    PointedCurveNormalForms.aMembership_4 _ _ (subsetAdjoinMem C _))) fun k hk => ?_
   rw [HahnSeries.coeff_sub, HahnSeries.coeff_sum]
   simp only [HahnSeries.coeff_smul, smul_eq_mul]
   by_cases hk2Impl : k < 2 * g
@@ -132,7 +132,7 @@ private theorem coeffIdentity_325 (hB : IsAdmissibleCoeffCondition) (hC : C.IsAd
       ∑ a : Fin g, x.coeff (-(Nat.nth (· ∉ C.cardLeDistBound) a : ℤ)) * matrixInProof_541 C Φ S a b := by
   conv_lhs => rw [xEqCoeff hB hC hx hxl]
   rw [map_sum, HahnSeries.coeff_sum]
-  simp only [GenusImpl.mapMulAlgEquivEq, HahnSeries.coeff_smul, smul_eq_mul, matrixInProof_541, Matrix.of_apply]
+  simp only [PointedCurveNormalForms.mapMulAlgEquivEq, HahnSeries.coeff_smul, smul_eq_mul, matrixInProof_541, Matrix.of_apply]
 
 private theorem algebraMapIffProdGt {y : R⸨X⸩} :
     y ∈ C.ring.map (Φ : R⸨X⸩ →ₐ[R] R⸨X⸩) ↔ ∃ x ∈ C.ring, Φ x = y := by
@@ -172,7 +172,7 @@ private theorem coeffIdentity_220 (hC : C.IsAdmissibleImpl) (hΦ : CoeffConditio
     set M := matrixInProof_541 C Φ S
     set c : Fin g → R := Matrix.vecMul (fun b : Fin g => z.coeff (-(Nat.nth (· ∉ S) b : ℤ))) M⁻¹ with hc
     refine ⟨∑ a, c a • Φ (C.f (Nat.nth (· ∉ C.cardLeDistBound) a)), sum_mem fun a _ =>
-      GenusImpl.aMembership_4 _ _ (algebraMapIffProdGt.2 ⟨_, subsetAdjoinMem C _, rfl⟩), fun k hk => ?_⟩
+      PointedCurveNormalForms.aMembership_4 _ _ (algebraMapIffProdGt.2 ⟨_, subsetAdjoinMem C _, rfl⟩), fun k hk => ?_⟩
     rw [HahnSeries.coeff_sum]
     simp only [HahnSeries.coeff_smul, smul_eq_mul]
     by_cases hk2Impl : k < 2 * g
@@ -203,7 +203,7 @@ private theorem coeffIdentity_220 (hC : C.IsAdmissibleImpl) (hΦ : CoeffConditio
           Units.val_one, mul_one, sub_self]
       · rw [hz k (by omega), coeffCondition_26 hΦ hFEqMvPolynomial k (by omega), mul_zero, sub_zero]
     obtain ⟨y, hy, hyz⟩ := ih (z - u) hw
-    refine ⟨y + u, add_mem hy (GenusImpl.aMembership_4 _ _
+    refine ⟨y + u, add_mem hy (PointedCurveNormalForms.aMembership_4 _ _
       (algebraMapIffProdGt.2 ⟨_, subsetAdjoinMem C _, rfl⟩)), fun k hk => ?_⟩
     rw [HahnSeries.coeff_add, hyz k hk, HahnSeries.coeff_sub, sub_add_cancel]
 
@@ -234,7 +234,7 @@ private theorem isAdmissibleEqSubsemiringDep (hB : IsAdmissibleCoeffCondition) (
       y = ∑ k ∈ Finset.range N, y.coeff (-(k : ℤ)) • f' k := by
     intro y hy N hN
     rw [← sub_eq_zero]
-    refine hzeroImpl _ (sub_mem hy (sum_mem fun k _ => GenusImpl.aMembership_4 _ _ (hmem k)))
+    refine hzeroImpl _ (sub_mem hy (sum_mem fun k _ => PointedCurveNormalForms.aMembership_4 _ _ (hmem k)))
       fun k hk => ?_
     have htermImpl : ∀ l : ℕ, y.coeff (-(l : ℤ)) * (f' l).coeff (-(k : ℤ)) =
         if k = l then y.coeff (-(k : ℤ)) else 0 := by
@@ -256,7 +256,7 @@ private theorem isAdmissibleEqSubsemiringDep (hB : IsAdmissibleCoeffCondition) (
     refine le_antisymm (fun y hy => ?_) (Algebra.adjoin_le (Set.range_subset_iff.2 hmem))
     obtain ⟨N, hN⟩ := existsCoeffCondition_9 y
     rw [hHfDim y hy N hN]
-    exact sum_mem fun k _ => GenusImpl.aMembership_4 _ _ (Algebra.subset_adjoin (Set.mem_range_self k))
+    exact sum_mem fun k _ => PointedCurveNormalForms.aMembership_4 _ _ (Algebra.subset_adjoin (Set.mem_range_self k))
   have h0 : (0 : ℕ) ∉ S := fun h => by have := (hS.2 0 h).1; omega
   refine ⟨⟨S, f'⟩, ⟨hS.1, hS.2, ?_, hS0, hcoeff, fun i j => ?_⟩, rfl, hΦ, hring⟩
   · rw [← sub_eq_zero]
@@ -300,4 +300,4 @@ theorem hCInProof_3 : LocalCondition := by
   exact ⟨isAdmissibleEqSubsemiringDep hB hC hΦ hS, fun ⟨C', hC', hOrderDistinct, hiso⟩ =>
     isUnitMatrix_16 hB hC hΦ hS hC' hOrderDistinct hiso⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

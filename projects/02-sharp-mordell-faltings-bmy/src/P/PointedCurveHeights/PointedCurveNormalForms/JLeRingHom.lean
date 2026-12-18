@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.FiniteOfFiniteTypeOfIsJacobsonRingTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.FiniteOfFiniteTypeOfIsJacobsonRingTheory
 
 variable {L A : Type} [Field L] [CommRing A] [Algebra L A]
 
@@ -15,4 +15,4 @@ theorem jLeRingHom_2 [IsAlgClosed L] [Algebra.FiniteType L A] (J : Ideal A) (hJI
   have : Ideal.Quotient.mk M x = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (argumentInProof_8 hx)
   simp [RingHom.mem_ker, this]
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.FiniteOfFiniteTypeOfIsJacobsonRingTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.FiniteOfFiniteTypeOfIsJacobsonRingTheory

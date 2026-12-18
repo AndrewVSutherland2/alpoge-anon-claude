@@ -51,7 +51,7 @@ def LieCondition_3 : Prop := Lie.PtsBijOnCondition → Lie.TailGtPolynomialCondi
 
 def PrimrecPrimrecRelCondition_2 : Prop := ∀ D : Dt, (∃ (C : ℝ) (k : ℕ), ∀ y ∈ D.X, 1 ≤ C * cardEqT D y * (1 + ‖y‖) ^ k) ∧ ∀ Γ ≤ D.subMembership 1,
   SubdomainZilberPink.submoduleInProof_10.PowBoundAddBoundLamSqLeData D.X (fun γ : Γ => arithmeticAction γ.1) (fun γ => D.castGt (adjoinEqA D γ.1)) (fun y => √(cardEqT D y)) fun y => 1 + ‖y‖
-def CanonicalHeightsSubringCondition_2 : Prop := F.CanonicalHeightsImpl → AutomorphicForms.BasisAevalIdentityCondition → SubringAddSubgroupCondition → PrimrecPrimrecRelCondition_2
+def CanonicalHeightsSubringCondition_2 : Prop := F.MemCongruenceSubgroupIff → AutomorphicForms.BasisAevalIdentityCondition → SubringAddSubgroupCondition → PrimrecPrimrecRelCondition_2
 def powerSeriesEqTeichmuller (D : Dt) (Γ : Subgroup (memPts D.n)) (k : ℕ) (h : MatrixMvPolynomialCondition D.n ℝ → ℂ) (y : MatrixMvPolynomialCondition D.n ℝ) : ℂ :=
   ∑' γ : Γ, h (arithmeticAction γ.1 y) / D.castGt (adjoinEqA D γ.1) y ^ k
 def OneCardCondition_2 : Prop := ∀ D : Dt, ∀ Γ ≤ D.subMembership 1, (∀ h ∈ D.castGtDet, ∀ᶠ k in Filter.atTop, powerSeriesEqTeichmuller D Γ k h ∈ D.castGtDet ∧
@@ -59,14 +59,14 @@ def OneCardCondition_2 : Prop := ∀ D : Dt, ∀ Γ ≤ D.subMembership 1, (∀ 
       ∀ y ∈ D.X, Summable fun γ : Γ => h (arithmeticAction γ.1 y) / D.castGt (adjoinEqA D γ.1) y ^ k) ∧
   ∀ p ∈ D.X, ∃ Q ∈ D.castGtDet, ∃ e : ℕ, 0 < e ∧ ∀ h ∈ D.castGtDet, h * Q ∈ D.castGtDet ∧
     (h p ≠ 0 → ∀ᶠ m in Filter.atTop, powerSeriesEqTeichmuller D Γ (e * m) (h * Q) p ≠ 0)
-def CanonicalHeightsSubMembership_5 : Prop := F.CanonicalHeightsImpl → BasisDifferentiableCondition → CastGtContinuousOnCondition → PrimrecPrimrecRelCondition_2 → OneCardCondition_2
+def CanonicalHeightsSubMembership_5 : Prop := F.MemCongruenceSubgroupIff → BasisDifferentiableCondition → CastGtContinuousOnCondition → PrimrecPrimrecRelCondition_2 → OneCardCondition_2
 def SubMembershipClosedCondition : Prop := ∀ D : Dt, ∀ Γ ≤ D.subMembership 1, coeffEqSign D Γ ⊆ D.castGtDet ∧
   (∀ W, SiegelModularVarieties.F.ClosedImpl D.X (coeffEqSign D Γ) W ↔ SiegelModularVarieties.F.ClosedImpl D.X D.castGtDet W ∧ fixedFieldMemIcc Γ W = W) ∧
   ∀ y ∈ D.X, ∀ T ⊆ D.X, T.Finite → y ∉ fixedFieldMemIcc Γ T → ∃ f ∈ coeffEqSign D Γ, f y ≠ 0 ∧ ∀ t ∈ T, f t = 0
-def CanonicalHeightsSubMembership_2 : Prop := F.CanonicalHeightsImpl → BasisDifferentiableCondition → CastGtContinuousOnCondition → PrimrecPrimrecRelCondition_2 → SubMembershipClosedCondition
-def CanonicalHeightsSubringCondition : Prop := F.CanonicalHeightsImpl → SubMembershipClosedCondition → CharZeroFamCondition_2
+def CanonicalHeightsSubMembership_2 : Prop := F.MemCongruenceSubgroupIff → BasisDifferentiableCondition → CastGtContinuousOnCondition → PrimrecPrimrecRelCondition_2 → SubMembershipClosedCondition
+def CanonicalHeightsSubringCondition : Prop := F.MemCongruenceSubgroupIff → SubMembershipClosedCondition → CharZeroFamCondition_2
 def MatrixIsHomogeneousCondition : Prop := ∀ D : Dt, ∀ Γ ≤ D.subMembership 1, ∀ W, Closed D.L D.y₀ Γ W ↔ SiegelModularVarieties.F.ClosedImpl D.X (coeffEqSign D Γ) W
-def CanonicalHeightsCondition_4 : Prop := F.CanonicalHeightsImpl → SubringAddSubgroupCondition → CastGtContinuousOnCondition → MatrixIsHomogeneousCondition
+def CanonicalHeightsCondition_4 : Prop := F.MemCongruenceSubgroupIff → SubringAddSubgroupCondition → CastGtContinuousOnCondition → MatrixIsHomogeneousCondition
 
 def IsCompactSpanBoundCondition : Prop := BaseCondition_4 fun D M _ _ θ 𝒯 => ∀ ε : ℝ, 0 < ε → ∃ K ⊆ D.X, IsCompact K ∧ ∀ T ∈ 𝒯, ∀ y ∈ D.X,
   ε * ‖θ y‖ ^ T.card ≤ ‖∏ i ∈ T, θ y i‖ → y ∈ fixedFieldMemIcc (D.subMembership M) K
@@ -75,23 +75,23 @@ def BaseConditionDistBoundCondition : Prop := BaseCondition fun D _ _ _ θ => �
 def SubmoduleMatrixBaseCondition : Prop := SiegelModularVarieties.F.submoduleMatrix_9 → SiegelModularVarieties.F.ModelClosedConditionCondition_2 → SiegelModularVarieties.F.ModelClosedConditionCondition → F.LieSubmoduleCondition → CharZeroFamCondition → BaseConditionDistBoundCondition
 def MvPolynomialTopCondition : Prop := BaseCondition fun D M κ _ θ => ∀ k b Λ, ∀ u ∈ D.castGtDet, submoduleInProof_3 D M θ k → AddSubgroupEncardCondition D M Λ → matrixInProof_18 D Λ (k * b) u →
   ∃ P : Polynomial (MvPolynomial κ ℂ), P.Monic ∧ ∀ s : ℂ, ∀ y ∈ D.X, (P.map (eval (s • θ y))).eval (s ^ b * u y) = 0
-def CanonicalHeightsPolynomialCondition : Prop := F.CanonicalHeightsImpl → CastGtContinuousOnCondition → PrimrecPrimrecRelCondition_2 → MvPolynomialTopCondition
+def CanonicalHeightsPolynomialCondition : Prop := F.MemCongruenceSubgroupIff → CastGtContinuousOnCondition → PrimrecPrimrecRelCondition_2 → MvPolynomialTopCondition
 def PolynomialMvPolynomialCondition_12 : Prop := ∀ (κ : Type) [Fintype κ] (S : Set (κ ⊕ Unit → ℂ)) (n : ℕ) (P : Polynomial (MvPolynomial κ ℂ)),
   (vanishingIdeal ℂ S).IsPrime → P.Monic → (∀ x ∈ S, (P.map (eval (x ∘ Sum.inl))).eval (x (.inr ())) = 0) →
     CardMonoCondition ((· ∘ Sum.inl) '' S) n → CardMonoCondition S n
 def OneCardCondition : Prop := ∀ D : Dt, (∀ M, 0 < M → AddSubgroupEncardCondition D 1 (D.subMembership M)) ∧ ∀ Γ, DimCondition D.L D.y₀ Γ → Γ ≤ D.subMembership 1 ∧
   ∃ Λ ≤ Γ, AddSubgroupEncardCondition D 1 Λ ∧ AddSubgroupEncardCondition D 3 Λ ∧ ∀ γ ∈ D.subMembership 1, ∀ s ∈ Λ, γ * s * γ⁻¹ ∈ Λ
-def CanonicalHeightsBaseCondition_2 : Prop := F.CanonicalHeightsImpl → OneCardCondition
+def CanonicalHeightsBaseCondition_2 : Prop := F.MemCongruenceSubgroupIff → OneCardCondition
 def UniformBoundsGeneralPosition : Prop := BaseCondition_4 fun D M _ _ θ 𝒯 => ∀ k b Λ U y, ∀ u ∈ D.castGtDet, submoduleInProof_3 D M θ k → AddSubgroupEncardCondition D M Λ → matrixInProof_18 D Λ (k * b) u → D.SubSubmoduleCondition U y →
   let A := distBound_5 (Sum.elim (fun _ => 1) fun _ : Unit => b) (fun x => Sum.elim (θ x) fun _ => u x) (D.submoduleSubmodule U y)
   ∀ x ∈ zeroLocus ℂ (vanishingIdeal ℂ A), x ∘ Sum.inl ≠ 0 → (∃ T ∈ 𝒯, ∏ i ∈ T, x (.inl i) ≠ 0) → x ∈ A
-def CanonicalHeightsBaseCondition : Prop := SiegelModularVarieties.IdealMvPolynomialCondition_4 → F.CanonicalHeightsImpl → F.LieSubmoduleCondition → F.LieSubmoduleSubmoduleCondition → F.IsCompactRelBoundCondition → OneCardCondition → BasisDifferentiableCondition → CastGtContinuousOnCondition → PrimrecPrimrecRelCondition_2 → BaseConditionMinpolyIdentity → IsCompactSpanBoundCondition → BaseConditionDistBoundCondition → MvPolynomialTopCondition → PolynomialMvPolynomialCondition_12 → UniformBoundsGeneralPosition
+def CanonicalHeightsBaseCondition : Prop := SiegelModularVarieties.IdealMvPolynomialCondition_4 → F.MemCongruenceSubgroupIff → F.LieSubmoduleCondition → F.LieSubmoduleSubmoduleCondition → F.IsCompactRelBoundCondition → OneCardCondition → BasisDifferentiableCondition → CastGtContinuousOnCondition → PrimrecPrimrecRelCondition_2 → BaseConditionMinpolyIdentity → IsCompactSpanBoundCondition → BaseConditionDistBoundCondition → MvPolynomialTopCondition → PolynomialMvPolynomialCondition_12 → UniformBoundsGeneralPosition
 def SubringCharZeroCondition_3 : Prop := BaseCondition fun D M _ _ _ => ∀ Λ U y, AddSubgroupEncardCondition D M Λ → D.SubSubmoduleCondition U y →
   SiegelModularVarieties.F.Subvariety D.X (coeffEqSign D Λ) (fixedFieldMemIcc Λ (D.submoduleSubmodule U y))
-def CanonicalHeightsSubgroupCondition : Prop := F.CanonicalHeightsImpl → F.LieSubmoduleCondition → PrimrecPrimrecRelCondition_2 → SubMembershipClosedCondition → UniformBoundsGeneralPosition → SubringCharZeroCondition_3
+def CanonicalHeightsSubgroupCondition : Prop := F.MemCongruenceSubgroupIff → F.LieSubmoduleCondition → PrimrecPrimrecRelCondition_2 → SubMembershipClosedCondition → UniformBoundsGeneralPosition → SubringCharZeroCondition_3
 def InlIdentityUnivCondition : Prop := ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)), J₀ ∈ pts L →
   DimCondition L J₀ Γ → WellDefined L J₀ Γ
-def SubmoduleMatrixBinaryPolynomial : Prop := SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.submoduleMatrix_16 → SiegelModularVarieties.F.SubgroupClosedCondition → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.BinaryPolynomialImpl → F.CanonicalHeightsImpl → F.LieSubmoduleCondition → F.SymplecticGroupSubDepCondition → CharZeroFamCondition → CharZeroFamCondition_2 → OneCardCondition → CastGtContinuousOnCondition →
+def SubmoduleMatrixBinaryPolynomial : Prop := SiegelModularVarieties.F.submoduleMatrix → SiegelModularVarieties.F.submoduleMatrix_16 → SiegelModularVarieties.F.SubgroupClosedCondition → SiegelModularVarieties.F.ModelClosedConditionCondition → SiegelModularVarieties.F.GenericPointDimEqTrdeg → F.MemCongruenceSubgroupIff → F.LieSubmoduleCondition → F.SymplecticGroupSubDepCondition → CharZeroFamCondition → CharZeroFamCondition_2 → OneCardCondition → CastGtContinuousOnCondition →
   SubMembershipClosedCondition → MatrixIsHomogeneousCondition → SubringCharZeroCondition_3 → (SubringBaseCondition → InlIdentityUnivCondition) ∧ BaseSubalgebraCondition
 
 end PureShimura.mvPolynomialInProof_2

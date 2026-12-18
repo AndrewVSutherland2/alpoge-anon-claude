@@ -26,7 +26,7 @@ theorem RationalAbc.sizeValueCardCondition (j : ℕ) (hj : 2 ≤ j) : LogRadical
       (hkLeSelfPow arithmeticInProof_103 (finrankBoundLeMulOfPosLeft arithmeticInProof_103 (outPrime_10 aevalIdentityAeval_2 leRflUnivSig))))
     _ cardConditionArithmetic j hj
 
-theorem leRflNaturalAbcWithCoarseTower : AbcStatement.NaturalInequalityAtTowerCondition_2 := (abcStatement_3 sizeValueCardCondition cardInProof abc_of_logRadicalBoundAbove logLogPos).1
+theorem naturalInequalityAt_tower_three : AbcStatement.NaturalInequalityAtTowerCondition_2 := (abcStatement_3 sizeValueCardCondition cardInProof abc_of_logRadicalBoundAbove logLogPos).1
 
 theorem logNatCastNonnegLogarithmicRadical : AbcStatement.CoprimeLogbCondition_2 := (abcStatement_3 sizeValueCardCondition cardInProof abc_of_logRadicalBoundAbove logLogPos).2
 

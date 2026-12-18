@@ -58,7 +58,7 @@ theorem submoduleIff {a b : ℕ} {U : CoeffConstantZeroCondition a} {V : Submodu
   (Submodule.span_le (p := V.comap A.mulVecLin)).2 (forall_mem_image.2 h) u
 theorem submoduleSubmoduleIdentity {U y} (h : D.IntegralIdentityLogCondition U y) : D.SubSubmoduleCondition U y ∧ existsSurjectiveMapRingHom D.L D.y₀ U = D.submoduleSubmodule U y :=
   ⟨L.submoduleSpanInduction h, Set.ext fun _ => and_congr_right fun _ => ((submoduleInProof_2 U).sub_mem_iff_left h.2.2).symm⟩
-theorem subIdentity_15 (lv : F.CanonicalHeightsImpl) {γ} (g : γ ∈ D.subMembership 1) {U} (h : D.Sub U) :
+theorem subIdentity_15 (lv : F.MemCongruenceSubgroupIff) {γ} (g : γ ∈ D.subMembership 1) {U} (h : D.Sub U) :
     ∃ U', D.Sub U' ∧ arithmeticAction γ '' existsSurjectiveMapRingHom D.L D.y₀ U = existsSurjectiveMapRingHom D.L D.y₀ U' := by
   have e : matrixInProof_4 (idealIdentity ℚ γ) = idealIdentity ℝ γ := Matrix.ext fun _ _ => Rat.cast_intCast _
   have k : ∀ x, x ∈ submoduleInProof_2 (U.map (idealIdentity ℚ γ).mulVecLin) ↔ ∃ y ∈ submoduleInProof_2 U, arithmeticAction γ y = x := fun x => by
@@ -92,10 +92,10 @@ structure SchemeBranchSmoothCurveIntegralData (D : Dt) {κ : Type} (θ : MatrixM
   c' : UniformlyEncardCondition (fun γ : Γ => arithmeticAction γ.1) (Λ.subgroupOf _) D.X (coeffEqSign D Λ) (coeffEqSign D Γ)
   n0 : SiegelModularVarieties.F.EmptyClosedUnionDimData D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ)
   n : SiegelModularVarieties.F.EmptyClosedUnionDimData D.X (coeffEqSign D Λ)
-  gen : SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.GeneralPositionImpl D.X (coeffEqSign D Λ)
+  gen : SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.CountablyIrreducible D.X (coeffEqSign D Λ)
   sp : ∀ U y, D.SubSubmoduleCondition U y → SiegelModularVarieties.F.Subvariety D.X (coeffEqSign D Λ) (fixedFieldMemIcc Λ (D.submoduleSubmodule U y))
   e : Closed D.L D.y₀ Γ = SiegelModularVarieties.F.ClosedImpl D.X (coeffEqSign D Γ)
-theorem evalEqPow (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) (lv : F.CanonicalHeightsImpl) (subringInProof_18 : CharZeroFamCondition_2) (ixImpl : OneCardCondition) (ho : CastGtContinuousOnCondition) (psImpl : SubMembershipClosedCondition) (isHomogeneousIdentity : MatrixIsHomogeneousCondition)
+theorem evalEqPow (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (lv : F.MemCongruenceSubgroupIff) (subringInProof_18 : CharZeroFamCondition_2) (ixImpl : OneCardCondition) (ho : CastGtContinuousOnCondition) (psImpl : SubMembershipClosedCondition) (isHomogeneousIdentity : MatrixIsHomogeneousCondition)
     (sp : SubringCharZeroCondition_3) {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒯} (B : D.Base 3 θ 𝒯) (ar : DimCondition D.L D.y₀ Γ) :
     ∃ Λ, SchemeBranchSmoothCurveIntegralData D θ Γ Λ := by
   obtain ⟨g1, Λ, le, f1, f3Impl, nm⟩ := (ixImpl D).2 Γ ar

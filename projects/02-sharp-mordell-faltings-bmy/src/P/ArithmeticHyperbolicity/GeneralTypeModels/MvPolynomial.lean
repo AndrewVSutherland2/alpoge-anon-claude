@@ -90,7 +90,7 @@ theorem aevalMembership_32 [CharZero L] {σ : Type} (F' : IntermediateField ℚ 
 
 end xZero
 
-theorem heightTransfer_3 : HeightTransferImpl := by
+theorem heightTransfer_3 : DensityTransfer := by
   intro L K _ _ _ _ X X' F _ _ _ hF hd
   classical
   obtain ⟨N, q, hq, hq0Impl, evalDerivative_2⟩ := mvPolynomialNeAeval_14 X X'

@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxProfiles.ScaleIndicatorProfiles.BoxMap
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -9,14 +9,14 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl
+namespace ArtinLSeries.ProductFamilyEstimates
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
 structure ParWidthFactorialBoundTestData (c : ℕ) (Θ : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η β : ℝ) (r : ℕ) (Φ : Type) [Fintype Φ]
     [DecidableEq Φ] (k₀ : ℤ) (z lo U envInProof US zc δ δ₁ o e Λ : ℝ) : Prop where
   env : BoxShearEstimates.padicAlgCl c Θ sc h η (Fintype.card (SubringOrderExponentTestData Φ β r))
-  realInProof_8 : (artinLSeriesCutOutInWeight β r : ℝ) ≤ Θ
+  realInProof_8 : (stepCount β r : ℝ) ≤ Θ
   mulLeDim : z ≤ Θ
   expBound_4 : Real.exp (-(k₀ * η)) ≤ Θ
   hLe_21 : 1 / β ≤ Θ
@@ -43,4 +43,4 @@ theorem ParWidthFactorialBoundTestData.mono {c c' : ℕ} {Θ : ℝ} {w : ZeroFre
     ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc δ δ₁ o e Λ :=
   { hR with env := BoxShearEstimates.padicAlgCl.mono hc hR.env }
 
-end ArtinLSeries.CutOutInWeightImpl
+end ArtinLSeries.ProductFamilyEstimates

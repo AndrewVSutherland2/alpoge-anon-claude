@@ -42,7 +42,7 @@ theorem inj (φ : K ≃ₐ[L] K) (f : K) (hf : f ≠ 0) : φ f ≠ 0 :=
 theorem subringLeCard (hC : CardInjectiveSupportMonomialPrimes) (toBlocksInProof_3 : ClosedAppSubAppData) (X : Frame L K) (P Q : PlaceImpl L K) (x : K)
     (hxP : P.valuationIdentity x = 1) (hxQ : Q.valuationIdentity x = -1) (hxR : ∀ R : PlaceImpl L K, R ≠ P → R ≠ Q → R.valuationIdentity x = 0)
     (hgen : IntermediateField.adjoin L {x} = ⊤) (φ : K ≃ₐ[L] K) :
-    (arithmeticActionImpl φ P = P → arithmeticActionImpl φ Q = Q → aevalIdentity_12 φ P * aevalIdentity_12 φ Q = 1) ∧ (arithmeticActionImpl φ P = Q → arithmeticActionImpl φ Q = P → φ ^ 2 = 1) := by
+    (mapPlace φ P = P → mapPlace φ Q = Q → aevalIdentity_12 φ P * aevalIdentity_12 φ Q = 1) ∧ (mapPlace φ P = Q → mapPlace φ Q = P → φ ^ 2 = 1) := by
   obtain ⟨-, -, hA⟩ := toBlocksInProof_3 L K X
   have hbij := (hA φ φ).2.2.2.1
   have htrImpl := (hA φ φ).2.2.2.2.1
@@ -57,13 +57,13 @@ theorem subringLeCard (hC : CardInjectiveSupportMonomialPrimes) (toBlocksInProof
     have hordImpl : ∀ R : PlaceImpl L K, R.valuationIdentity (φ x / x) = 0 := by
       intro R
       obtain ⟨R', rfl⟩ := hbij.2 R
-      rw [(arithmeticActionImpl φ R').valuationIdentityIdentity_2 hM hMapNeZeroIffDistinct_6 hx0, (htrImpl R' x).1]
+      rw [(mapPlace φ R').valuationIdentityIdentity_2 hM hMapNeZeroIffDistinct_6 hx0, (htrImpl R' x).1]
       by_cases h1 : R' = P
       · rw [h1, hP, sub_self]
       by_cases h2 : R' = Q
       · rw [h2, hQ, sub_self]
-      have hne1 : arithmeticActionImpl φ R' ≠ P := fun h => h1 (hbij.1 (h.trans hP.symm))
-      have hne2 : arithmeticActionImpl φ R' ≠ Q := fun h => h2 (hbij.1 (h.trans hQ.symm))
+      have hne1 : mapPlace φ R' ≠ P := fun h => h1 (hbij.1 (h.trans hP.symm))
+      have hne2 : mapPlace φ R' ≠ Q := fun h => h2 (hbij.1 (h.trans hQ.symm))
       rw [hxR R' h1 h2, hxR _ hne1 hne2, sub_self]
     obtain ⟨c, hc⟩ := hC.ratFunc_15 L K _ (fun R => Or.inr (hordImpl R).ge)
     have hc0 : c ≠ 0 := by
@@ -88,8 +88,8 @@ theorem subringLeCard (hC : CardInjectiveSupportMonomialPrimes) (toBlocksInProof
       · rw [h1, hP, hxP, hxQ]; norm_num
       by_cases h2 : R' = Q
       · rw [h2, hQ, hxP, hxQ]; norm_num
-      have hne1 : arithmeticActionImpl φ R' ≠ P := fun h => h2 (hbij.1 (h.trans hQ.symm))
-      have hne2 : arithmeticActionImpl φ R' ≠ Q := fun h => h1 (hbij.1 (h.trans hP.symm))
+      have hne1 : mapPlace φ R' ≠ P := fun h => h2 (hbij.1 (h.trans hQ.symm))
+      have hne2 : mapPlace φ R' ≠ Q := fun h => h1 (hbij.1 (h.trans hP.symm))
       rw [hxR R' h1 h2, hxR _ hne1 hne2]
       norm_num
     obtain ⟨c, hc⟩ := hC.ratFunc_15 L K _ (fun R => Or.inr (hordImpl R).ge)

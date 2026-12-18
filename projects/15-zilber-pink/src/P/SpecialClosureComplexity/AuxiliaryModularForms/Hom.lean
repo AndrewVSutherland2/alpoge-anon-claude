@@ -62,7 +62,7 @@ theorem coeffEqSupport (i₀ : σ) {G : σ → R} (m : ∀ i, G i ∈ V q) (e : 
 theorem submoduleMemSubring (aut : SiegelModularVarieties.F.SubfieldCountableCondition) {I : Type} (t : I → R) (H : ∀ τ : ℂ ≃+* ℂ, (∀ a ∈ subringInProof_41, τ a = a) → ∃ χ : ℂ, χ ≠ 0 ∧ ∀ i
     (P : Polynomial (MvPolynomial σ ℂ)), P.eval₂ (aeval x).toRingHom (t i) = 0 →
       (P.map (map τ.toRingHom)).eval₂ (aeval x).toRingHom (χ • t i) = 0) : ∃ ρ : ℂ, ρ ≠ 0 ∧ ∀ i, ValuationSubringValuationCondition x subringInProof_41 (ρ • t i) :=
-  isDedekindDomainNeIsIntegral h subringInProof_41 fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e e₀ => by
+  of_algebraTower h subringInProof_41 fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e e₀ => by
   have I := fun r : R => Algebra.IsIntegral.isIntegral (R := MvPolynomial σ ℂ) r
   have smImpl : ∀ (c : ℂ) (r : R), (C c : MvPolynomial σ ℂ) • r = c • r := fun c r => by simp [Algebra.smul_def, e]
   have mp : ∀ c ≠ 0, ∀ r : R, minpoly (MvPolynomial σ ℂ) (c • r) = (minpoly _ r).scaleRoots (C c) := fun c c0 r =>
@@ -116,7 +116,7 @@ theorem inlEqOne (cn : AutomorphicForms.BasisAevalIdentityCondition) (addBound_2
   obtain ⟨c, -⟩ := addBound_2 D
   have expLeNorm := lv.2.2.1.trans lv.2.2.2
   have isHomogeneousIdentity := fun Γ l k r => ((autInProof_2 D M w).2.2.2.2 Γ l k r).1
-  obtain ⟨I, _, γ, gcdInProof_2, gcdInProof_3, hzInProof_3⟩ := effectiveFaltingsIffRoot lv.1 (le_refl (D.subMembership M)) lv.2.2.2
+  obtain ⟨I, _, γ, gcdInProof_2, gcdInProof_3, hzInProof_3⟩ := exists_finite_cosetReps lv.1 (le_refl (D.subMembership M)) lv.2.2.2
   obtain ⟨ε, hε⟩ : ∃ ε : I → D.X → ℂ → subringPadicAlgCl D M w →ₐ[ℂ] ℂ, ∀ Γ ≤ D.subMembership 3, ∀ k, ∀ r ∈ submoduleInProof_9 M w Γ k, ∀ i y t,
       ε i y t r = t ^ k * GaloisActionOnPoints.idealInProof D (L.idealIdentity ℝ (γ i)) (w * k) (instMulIdentityCard r) y :=
     ⟨fun i y t => mvPolynomialGerm ⟨_, addSubgroupMembership (lv.2.2.2 (gcdInProof_2 i)) y.2⟩ (t / D.castGt ((L.idealIdentity ℝ (γ i)).map Complex.ofReal) y ^ w), fun Γ l k r m i y t => by

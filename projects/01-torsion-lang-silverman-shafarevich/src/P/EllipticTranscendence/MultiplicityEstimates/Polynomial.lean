@@ -12,7 +12,7 @@ open MvPowerSeries IsogenyEstimates.TranscendenceMethod IsogenyEstimates.Transce
 
 noncomputable section
 
-section CMFieldPropertiesImpl
+section Auxiliary
 
 variable {B : Type} [CommRing B] [Algebra ℂ B]
 
@@ -64,7 +64,7 @@ theorem valueEqZero_649 : ∀ {n : ℕ} (δ : Fin n → Derivation ℂ B B) (μ 
       rw [hj, Function.iterate_succ_apply, hk 0, powEqZero_50]
     · rw [valueEqZero_649 (fun j => δ j.succ) μ.tail b ht (fun k => hk k.succ), powEqZero_50]
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
 variable {l : ℂ} (Λ : PeriodPairMatrixPrimData l) {m : ℕ}
 

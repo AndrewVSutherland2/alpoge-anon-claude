@@ -1,5 +1,5 @@
 import Statements.SerreUniformityQuestion
-import P.EllipticGaloisImages.WithoutComplexMultiplication.SerreUniformityQuestionLargeImageAbove
+import P.EllipticGaloisImages.WithoutComplexMultiplication.UniformOfAbcBound
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false

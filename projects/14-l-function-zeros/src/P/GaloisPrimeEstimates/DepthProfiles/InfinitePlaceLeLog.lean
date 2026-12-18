@@ -7,7 +7,7 @@ open scoped BigOperators
 namespace ZeroFreeHalfPlane
 open ArithmeticProofFramework MeasureTheory
 
-theorem infinitePlaceLeLog {σ : Type} [Fintype σ] {g : TendstoFinsetSumCondition} {L : ℕ} (finiteTypeEqSpec : σ → TowerConstantsImpl g L) (iA tA : σ → ℕ)
+theorem infinitePlaceLeLog {σ : Type} [Fintype σ] {g : TendstoFinsetSumCondition} {L : ℕ} (finiteTypeEqSpec : σ → AntitoneWindowProfile g L) (iA tA : σ → ℕ)
     (hK : g.K ≤ 2 * L) (hL : ∀ α, L ≤ iA α ∧ iA α ≤ tA α ∧ tA α ≤ g.K)
     (h1 : ∀ α i, iA α ≤ i → i < tA α → (finiteTypeEqSpec α).finiteTypeEqSpec i = 1) (h0 : ∀ α i, tA α ≤ i → (finiteTypeEqSpec α).finiteTypeEqSpec i = 0)
     {r : σ → ℝ} {F : σ → ℝ → ℝ} {m c M j₀ vr w a infinitePlaceInProof B top ϑ : ℝ}

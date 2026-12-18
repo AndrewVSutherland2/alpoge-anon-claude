@@ -24,10 +24,10 @@ theorem submoduleMatrixMonoEq {K : Type} [Field K] {W : GaussianGeometry K} [W.I
   rw [← (distIdentity_3 hA sumLeMul fa modelInProof_50 (submoduleMatrixGt closeInProof hFiniteDimensionalIdentity_3)).2, ← (distIdentity_3 hA sumLeMul fa closeInProof (submoduleMatrixGt modelInProof_50 hFiniteDimensionalIdentity_3)).2,
     boxMidIdentityEq y (b ⊞₂ d), ← (distIdentity_3 hB nb fb fd xEqZero).2, boxMidIdentityEq d]
 
-variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ} {T : TowerConstantsImpl W n lam η}
+variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ} {T : DigitLevelRules W n lam η}
   {j : ℕ} {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)}
 
-abbrev polynomialInProof_2 (T : TowerConstantsImpl W n lam η) (j : ℕ) (E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)) (s : ℤ) : W.M.F :=
+abbrev polynomialInProof_2 (T : DigitLevelRules W n lam η) (j : ℕ) (E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)) (s : ℤ) : W.M.F :=
   T.q j (isHomogeneousMemAlgebraMap E₁ E₂ s) ⊞₂ hiN η lam • T.G j E₂
 
 omit [Fact p.Prime] in

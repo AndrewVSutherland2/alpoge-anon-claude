@@ -47,7 +47,7 @@ theorem den (canonicalHeights_14 : SubmoduleCardCondition_9) (valueEqZero_11 : F
 end CanonicalHeights.P.SubDivExistsPairOfOneLtCardTheory
 open CanonicalHeights CanonicalHeights.P.SubDivExistsPairOfOneLtCardTheory
 
-theorem CanonicalHeights.P.canonicalHeights_33 (canonicalHeights_6 : FactorialAckCondition) (hk : YPairCondition) (ql : IsOfFinAddOrderSubmoduleCondition) (mod : CharZeroCardCondition) (canonicalHeights_12 : SubringMonomialFinrankCondition) (canonicalHeights_14 : SubmoduleCardCondition_9) (proveClosedDistanceConstraints : ValuationSubringCondition_2) (castTrace : FiniteDimensionalFinrankCondition_3) (valueEqZero_11 : FinrankSubmoduleCondition) (canonicalHeightsCardCondition : CardCondition_24) (evalInProof_2 : MatrixDetCondition_7) (logHeightBound_8 : MatrixFiniteDimensionalCondition) : CanonicalHeights.SubringFinrankCondition := by
+theorem CanonicalHeights.P.canonicalHeights_33 (canonicalHeights_6 : FactorialAckCondition) (hk : YPairCondition) (ql : IsOfFinAddOrderSubmoduleCondition) (mod : CharZeroCardCondition) (canonicalHeights_12 : SubringMonomialFinrankCondition) (canonicalHeights_14 : SubmoduleCardCondition_9) (argumentInProof_154 : ValuationSubringCondition_2) (castTrace : FiniteDimensionalFinrankCondition_3) (valueEqZero_11 : FinrankSubmoduleCondition) (canonicalHeightsCardCondition : CardCondition_24) (evalInProof_2 : MatrixDetCondition_7) (logHeightBound_8 : MatrixFiniteDimensionalCondition) : CanonicalHeights.SubringFinrankCondition := by
   intro ι T D _ _ _ k R β x ξ τ M Z S t U ⟨t0, U1Impl, hS, hU⟩ hZImpl dense
   obtain ⟨L, G, eq, starIdentitySubEqAddNeg, -⟩ := mod ι T D k R β x ξ τ M
   have hCanonicalHeightsIdentity_2 := ql T _ (canonicalHeights_12 ι T D k R β x ξ τ M L G eq).1.2
@@ -92,10 +92,10 @@ theorem CanonicalHeights.P.canonicalHeights_33 (canonicalHeights_6 : FactorialAc
   have n2Impl : ((n : ℝ) * Dd) ^ 2 * t ≤ 1 := (mul_le_mul_of_nonneg_right (by exact_mod_cast n1) t0).trans (not_le.1 h).le
   obtain ⟨Γ, hΓ⟩ : ∃ Γ : AddSubgroup T, ∀ a, a ∈ Γ ↔ subringMvPolynomial_3 k (x a) :=
     ⟨{ carrier := {a | subringMvPolynomial_3 k (x a)}
-       add_mem' := fun a b => ((proveClosedDistanceConstraints ι T x L' cbImpl).2 k subalgebraInProof_26 _ _ a b).1
+       add_mem' := fun a b => ((argumentInProof_154 ι T x L' cbImpl).2 k subalgebraInProof_26 _ _ a b).1
        zero_mem' := starIdentitySubEqAddNeg
        neg_mem' := fun a => by
-         have := ((proveClosedDistanceConstraints ι T x L' cbImpl).2 k subalgebraInProof_26 _ _ starIdentitySubEqAddNeg a).2
+         have := ((argumentInProof_154 ι T x L' cbImpl).2 k subalgebraInProof_26 _ _ starIdentitySubEqAddNeg a).2
          rwa [zero_sub] at this }, fun _ => Iff.rfl⟩
   have good : ∀ a ∈ W, ∀ n' ≤ n, subringMvPolynomial_3 k (x (n' • a)) ∧ ht (x (n' • a)) ≤ 2 * Z := fun a ha n' hn => by
     have q1Impl := hCanonicalHeightsIdentity_2.2.2 S Dd t t0 (fun b hb => (hS b hb).2) a (w1Impl ha)
@@ -107,14 +107,14 @@ theorem CanonicalHeights.P.canonicalHeights_33 (canonicalHeights_6 : FactorialAc
     have q4Impl := (mul_le_mul_of_nonneg_left q1Impl (sq_nonneg (n' : ℝ))).trans (mul_le_mul_of_nonneg_right q3Impl (by positivity))
     rw [← mul_assoc, ← mul_pow] at q4Impl
     linarith [hU (n' • l.sum)]
-  have zilberPinkConjectureEqToL : SubmoduleMvPolynomialCondition x := mvPolynomialEqAdjoin M.mNePolynomial.vanishingIdealEqIdeal
+  have argumentInProof_167 : SubmoduleMvPolynomialCondition x := mvPolynomialEqAdjoin M.mNePolynomial.vanishingIdealEqIdeal
   obtain ⟨i0, i1Impl, ne⟩ := Fintype.exists_pair_of_one_lt_card (show 1 < card ι by omega)
   have valueNeZero_6 : (fun z => x z i0) ≠ 0 := by simpa using mulIdentity_41 x M.mNePolynomial.lin ne.symm 0
   have hSubmoduleIdentity_69 : ∀ d : Q, (fun z => x z i1Impl - d * x z i0) ∈ submoduleInProof_4 1 x := fun d => by
     have := (submoduleInProof_4 1 x).sub_mem (submoduleMembership_58 i1Impl) ((submoduleInProof_4 1 x).smul_mem d (submoduleMembership_58 i0))
     exact this
   obtain ⟨φ, v, hvImpl⟩ := normIdentity_5
-  have finrankEqSubmodule := fun d : Q => spanEqPow zilberPinkConjectureEqToL (hSubmoduleIdentity_69 d) (submoduleMembership_58 i0) K0
+  have finrankEqSubmodule := fun d : Q => spanEqPow argumentInProof_167 (hSubmoduleIdentity_69 d) (submoduleMembership_58 i0) K0
   rw [hK0] at finrankEqSubmodule
   obtain ⟨p, -, ρ, ackBound_4, gAImpl, gBImpl⟩ := metricStrictBound {a ∈ W | x a i0 ≠ 0} (w2Impl.subset fun a m => m.1) (fun a => φ (x a i1Impl / x a i0))
     (fun Y => ∃ g ∈ submoduleInProof_4 (k' + A * s) x, g ≠ 0 ∧ ∀ a ∈ Y, g a = 0) (fun Y Y' sub m => m.imp fun g q => ⟨q.1, q.2.1, fun a ha => q.2.2 a (sub ha)⟩)
@@ -123,7 +123,7 @@ theorem CanonicalHeights.P.canonicalHeights_33 (canonicalHeights_6 : FactorialAc
       rw [← φ.injective ha.2]
       exact sub_eq_zero.2 (div_mul_cancel₀ _ ha.1.2).symm) _⟩) fun Y hY sub => by
     choose g g1 g2 continuousLinearMapInProof using hY
-    have q := prodDistinct zilberPinkConjectureEqToL (submoduleMembership_58 i0) Finset.univ g g1
+    have q := prodDistinct argumentInProof_167 (submoduleMembership_58 i0) Finset.univ g g1
     rw [show (Finset.univ : Finset (Option (Fin 8 × Fin 8))).card = 65 by simp] at q
     refine q.2 valueNeZero_6 g2 (submoduleExpSym _ q.1 fun a ha => ?_)
     by_cases h0 : x a i0 = 0
@@ -134,7 +134,7 @@ theorem CanonicalHeights.P.canonicalHeights_33 (canonicalHeights_6 : FactorialAc
   replace gAImpl := fun g m q => by_contra fun q' => gAImpl ⟨g, m, q', q⟩
   replace gBImpl := fun g m q => by_contra fun q' => gBImpl ⟨g, m, q', q⟩
   obtain ⟨r, j, z, z', erImpl, idealMvPolynomial, d1, d2, sp⟩ := valueEqZero_11 T _ _ _ _ (evalEqSuccAbove (fun J z => c z * row x n ((i + 1) * A) (C * s) z J) _ _ (fun g m => gAImpl g (hc.le m)) fun g m => gBImpl g (hc.le m))
-  obtain ⟨S', T', inj, hst⟩ := mulEqDiagonal zilberPinkConjectureEqToL (k := k') (m := A * s) (fun l z => c z * row x n ((i + 1) * A) (C * s) z (j l)) _ (hSubmoduleIdentity_69 (x p i1Impl / x p i0)) (submoduleMembership_58 i0) valueNeZero_6 (fun g m => sp g (hc.ge m))
+  obtain ⟨S', T', inj, hst⟩ := mulEqDiagonal argumentInProof_167 (k := k') (m := A * s) (fun l z => c z * row x n ((i + 1) * A) (C * s) z (j l)) _ (hSubmoduleIdentity_69 (x p i1Impl / x p i0)) (submoduleMembership_58 i0) valueNeZero_6 (fun g m => sp g (hc.ge m))
     fun g m q => gBImpl g m fun a ha => q a (Or.inr ha)
   have ev : ∀ a, x a i0 ≠ 0 → v (((x a i1Impl - x p i1Impl / x p i0 * x a i0) / x a i0) ^ (A * s)) = ‖φ (x a i1Impl / x a i0) - φ (x p i1Impl / x p i0)‖ ^ (A * s) := fun a ha => by
     rw [map_pow, hvImpl, sub_div, mul_div_cancel_right₀ _ ha, map_sub]

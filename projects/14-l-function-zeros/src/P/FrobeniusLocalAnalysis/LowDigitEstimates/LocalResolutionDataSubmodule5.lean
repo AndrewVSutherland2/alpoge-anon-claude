@@ -31,7 +31,7 @@ theorem sumIdentity_506 {D O : Type} [Fintype D] [CommRing O] (b : Module.Basis 
   abel
 
 set_option maxHeartbeats 800000 in
-theorem distLePow_65 {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ} (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
+theorem distLePow_65 {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ} (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
     {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 1 ≤ c) (ha : lamInProof w sc c B m a) (hq : IntegralIdentityLogCondition w sc m q)
     {X : MixedSampleSpace → expIdentity w.D q} (hX : IsUniformLocal X) (hz : eventProbability (fun o => ∃ j, X o j = 0) ≤ sc.τ / 8) :
     dist (R.fractionRingAlgebraMap a q (fun o => -X o)) (R.fractionRingAlgebraMap a q X) ≤ sc.e * sc.T ^ 2 := by

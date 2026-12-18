@@ -8,7 +8,7 @@ public import P.GaloisPrimeEstimates.FrobeniusPrimeSums.ValuationConditionZMod
 noncomputable section
 open Filter
 open scoped BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 theorem algebraMapIdentity_71 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] {A : ℝ} (hA : 0 < A) :
@@ -105,4 +105,4 @@ theorem algebraMapIdentity_71 (L : Type) [Field L] [NumberField L] [IsGalois ℚ
     rw [hLogIdentity_37]
     exact (div_le_div_of_nonneg_left hnum.le hC₀ (le_max_left _ _)).trans hENNRealGt
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

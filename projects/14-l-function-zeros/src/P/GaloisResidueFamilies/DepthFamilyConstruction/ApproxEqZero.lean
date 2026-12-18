@@ -9,7 +9,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.CastHomApplyNatCastValTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
@@ -19,7 +19,7 @@ theorem existsEqvTop {ω : TotalDegreeRegularCondition} {β : L ≃ₐ[ℚ] L} {
   refine ⟨{ Y := J.Y, eqv := J.eqv, topInProof_2 := J.topInProof_2, fix := J.fix, approx := J.approx, names := ?_ }, rfl⟩
   intro X hX
   have hJImpl := J.names X hX
-  unfold ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NameSpanChartKindData at hJImpl ⊢
+  unfold ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NameSpanChartKindData at hJImpl ⊢
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω hJImpl le_rfl fun P _ hP E hE => ?_
   have hEImpl : IsUniformLocal E ∧ eventProbability (fun o => E o ≠ w.fractionRingAlgebraMap P n (lieLeNorm (w.linearIndependentMemSubmodule β) (X o))) ≤ τ := hE
   have hE1 : IsUniformLocal (ArithmeticProofFramework.ResidueGeometry.lowDigits (P : ℕ) j ∘ E) := hEImpl.1.comp (polynomialIdentityZMod (p := (P : ℕ)) hjn)
@@ -30,12 +30,12 @@ theorem existsEqvTop {ω : TotalDegreeRegularCondition} {β : L ≃ₐ[ℚ] L} {
     rw [ZMod.natCast_val]
     by_cases hP' : P ∈ w.submoduleAddSubmonoid
     · rw [← w.zModIdentity_19 hP' hjn, ZMod.castHom_apply]
-    · simp [ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.fractionRingAlgebraMap, hP']
+    · simp [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.fractionRingAlgebraMap, hP']
   have hpr : eventProbability (fun o => (ArithmeticProofFramework.ResidueGeometry.lowDigits (P : ℕ) j ∘ E) o ≠ w.fractionRingAlgebraMap P j (lieLeNorm (w.linearIndependentMemSubmodule β) (X o))) ≤
       eventProbability (fun o => E o ≠ w.fractionRingAlgebraMap P n (lieLeNorm (w.linearIndependentMemSubmodule β) (X o))) :=
     MeasureTheory.measureReal_mono (fun o h h' => h (hred o h')) (MeasureTheory.measure_ne_top _ _)
-  have hcone : w.derivationInProof.coneImpl P n a E = w.derivationInProof.coneImpl P j a (ArithmeticProofFramework.ResidueGeometry.lowDigits (P : ℕ) j ∘ E) := by
-    unfold ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl
+  have hcone : w.derivationInProof.localDigitFiltration P n a E = w.derivationInProof.localDigitFiltration P j a (ArithmeticProofFramework.ResidueGeometry.lowDigits (P : ℕ) j ∘ E) := by
+    unfold ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration
     by_cases h7 : 7 ≤ (P : ℕ)
     · simp only [dif_pos h7]
       rw [(Cone.submoduleMatrixEqSpanRange (w.derivationInProof.sys P h7) ha hjn hEImpl.1).2]
@@ -65,7 +65,7 @@ theorem existsAlgebraMapLog {ω : TotalDegreeRegularCondition} {β : L ≃ₐ[�
   have hst : (fun m μ => ∑ i ∈ (Finset.univ : Finset Unit), (fun _ => κ) i * (fun _ => b) i m μ) = κ • b := by
     funext m μ
     simp
-  obtain ⟨labOfApply, hMatrixConditionGt⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.mono w (R' := 2 * (R + 2))
+  obtain ⟨labOfApply, hMatrixConditionGt⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.mono w (R' := 2 * (R + 2))
     (B' := B + w.algebraMapInProof * (R + 2) * Real.log (2 * (R + 2) / e)) (e' := 30 * e + e₁) (τ' := τ) (ε' := ε + e₁) (hst ▸ J')
     (le_of_eq (by simp)) (le_of_eq (by simp)) (le_of_eq (by simp)) le_rfl (le_of_eq (by simp))
   refine ⟨labOfApply, fun X => ?_⟩

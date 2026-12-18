@@ -13,7 +13,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace MvPolynomialReflMoveIntegerCases
@@ -33,7 +33,7 @@ theorem sqrtIdentity (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] :
     CuspFormCondition w ω S l (measurableNNReal k e) β q
       (B + Real.log (Nat.sqrt q) * (2 * (l * ∫ x, (measurableNNReal k e x : ℝ)) - l * ∫ x, (e x : ℝ)) + l * Ls ^ c)
       (err + 10 / S) := by
-  obtain ⟨c, hc⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.sqrtIdentity_2 L
+  obtain ⟨c, hc⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.sqrtIdentity_2 L
   refine ⟨c, fun w ω β S G Ls l B err k b q q₀ _ _ e hreg hAlgebraMapLeT hL hLc hS hP hl hPowLeG_3 he hValueNonneg_30 hk3 hKStrictBound hb hbL hbq hq hB
     hErrBound hq₀ h => ?_⟩
   have hS0 : (0 : ℝ) < S := by linarith [hreg.1.1]
@@ -68,10 +68,10 @@ theorem sqrtIdentity (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] :
     hsupp hValueNonneg_30 hk3 hKStrictBound hb hbL hbq hq hB hErrBound hq₀ hinImpl
   rw [hElimIdentity_6] at h1
   unfold CuspFormCondition
-  refine ZeroFreeHalfPlane.Field.QuantitativeImpl.MvPolynomialReflMoveIntegerCases.monoInProof w h1 (le_of_eq ?_) le_rfl
+  refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MvPolynomialReflMoveIntegerCases.monoInProof w h1 (le_of_eq ?_) le_rfl
   rw [ZeroFreeHalfPlane.MvPolynomialReflMoveIntegerCases.measurableNNRealEqToNNReal hAlgebraMapNeZero, ZeroFreeHalfPlane.MvPolynomialReflMoveIntegerCases.toNNRealEqIntegral hAlgebraMapNeZero, ZeroFreeHalfPlane.MvPolynomialReflMoveIntegerCases.toNNRealEqIntegral hAlgebraMapNeZero]
   field_simp
 
 end MvPolynomialReflMoveIntegerCases
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -187,12 +187,12 @@ theorem equivFinLeTrans (sc : ContainsSpecialLinearCharZero_7) (re : GaloisOrbit
     have := aevalEqZero_105 ev (fun i => (⟨ξ (e i), aMembership _⟩ : subringInProof_12 T)) j
       (by convert hi using 2 with i; rw [← valInProof ev, minpolyIdentity.optionEquivLeftEqAeval]; simp)
       (fun i => by
-        obtain ⟨P, P0, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := h i
+        obtain ⟨P, P0, colIdentityMemValuationSubring, argumentInProof_136⟩ := h i
         refine ⟨P, P0, Subtype.ext ((co (fun o : Option ι => e (o.elim i j)) P).trans ?_)⟩
         rw [← aeval_rename]
         refine c2 _ L _ X X _ T ξ ev N minpolyIdentity (R2Impl.trans injectiveNeSubmatrix) le_rfl le_rfl _
           ((finrankIdentity_2 _ _ _ _ colIdentityMemValuationSubring).mono injectiveNeSubmatrix (pow_le_pow_right₀ one_le_two injectiveNeSubmatrix)) ?_
-        rw [aeval_rename, ← BinaryPolynomialImpl]
+        rw [aeval_rename, ← argumentInProof_136]
         exact congrArg (fun y => aeval y P) (funext fun o => by simp))
       f (by
         rw [← evalIdentity_13 ev, co e, ← aeval_rename, totalDegreeIffEval, aeval_rename, ← hf]

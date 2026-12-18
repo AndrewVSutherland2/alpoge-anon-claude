@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.ValuationLemmas.ProveClosedDistanceConstraints
+import P.TranscendenceValuations.ValuationLemmas.RelAlgClosure
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

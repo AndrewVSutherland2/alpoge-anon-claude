@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.LeOfAddRightLeOfNatLeTheory
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower
-open PureShimuraBounds (submoduleCompletion IsAlgebraicSubringCondition mvPowerSeries_3 ContainsSpecialLinearImpl A)
+open PureShimuraBounds (submoduleCompletion IsAlgebraicSubringCondition mvPowerSeries_3 IsLarge A)
 open SiegelOptimalBounds (E)
 section
 variable {F : ℕ → ℕ} {x i j a b : ℕ}
@@ -30,15 +30,15 @@ theorem L.evalGtIdentity (h : L F x i a) (h' : L F x j b) : L F x (max i j + 1) 
 theorem L.ad (h : L F x i a) (h' : L F x j b) : L F x (max i j + 1) (a + b) := h.mulEqDiagonal g h' fun y u v =>
   le_trans (by nlinarith) (Nat.pow_le_pow_right (n := y + 3) (i := 2) (by omega) (by omega))
 theorem L.maxFactorial (h : L F x i a) : L F x (max i i + 1) a.factorial := le_trans (Nat.factorial_le_pow a) (h.evalIdentity_4 g h)
-theorem fin (hF : ∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 23 R) (powBoundCastInjective : ContainsSpecialLinearImpl x) (i : ℕ) : F^[i] x ≤ ack 24 (x + i) := by
+theorem fin (hF : ∀ R, IsLarge R → F R ≤ ack 23 R) (powBoundCastInjective : IsLarge x) (i : ℕ) : F^[i] x ≤ ack 24 (x + i) := by
   induction i with
   | zero => exact (lt_ack_right 24 x).le
   | succ i ih =>
     have e : ack 24 (x + (i + 1)) = ack 23 (ack 24 (x + i)) := ack_succ_succ 23 _
     rw [Function.iterate_succ_apply', e]
     exact (g.mono ih).trans (hF _ (le_trans powBoundCastInjective ((Nat.le_add_right x i).trans (lt_ack_right 24 _).le)))
-theorem ackBound (hF : ∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 23 R) {s g₀ r R M R₂ δ : ℕ} (hR : R = F (s + 65536)) (l : g₀ + r ≤ R)
-    (hM : M = (E 9 (g₀ + 65536) + F R).factorial) (bM : ContainsSpecialLinearImpl M) (h₂ : R₂ = E 95 M + R) (hb : b ≤ (r * r + 1) * M ^ (g₀ + g₀) * F R₂) :
+theorem ackBound (hF : ∀ R, IsLarge R → F R ≤ ack 23 R) {s g₀ r R M R₂ δ : ℕ} (hR : R = F (s + 65536)) (l : g₀ + r ≤ R)
+    (hM : M = (E 9 (g₀ + 65536) + F R).factorial) (bM : IsLarge M) (h₂ : R₂ = E 95 M + R) (hb : b ≤ (r * r + 1) * M ^ (g₀ + g₀) * F R₂) :
     A 1 (F (A 1 (F (F (A 1 (δ + F (R + M)) + R₂) + R₂) + (b + 65536)) + R₂) + F (R + M)) ≤ ack 26 (δ + s + 1) := by
   have t : δ + s + 65536 + 19 ≤ ack 26 (δ + s) := by
     refine le_trans ?_ (ackBound_6 3 (δ + s) 23)
@@ -100,7 +100,7 @@ theorem adjoinEqTop_6 : ExplicitConstantsFormCondition := fun lm rangeIdentityPd
   have lR := (lt R).le
   have m0 := (lv 9 le_rfl).1
   have maxLeMaxRightMap : 3 ∣ M := (Nat.dvd_factorial (by norm_num) (by omega)).trans hM.symm.dvd
-  have bM : ContainsSpecialLinearImpl M := le_trans (show 65536 ≤ E 9 (g + 65536) + F R by omega) ((Nat.self_le_factorial _).trans_eq hM.symm)
+  have bM : IsLarge M := le_trans (show 65536 ≤ E 9 (g + 65536) + F R by omega) ((Nat.self_le_factorial _).trans_eq hM.symm)
   obtain ⟨Λ, gp, i1Impl⟩ := grp n D μ₀ h₀ g r B 𝔲 e R s1 M m0
     ((Nat.factorial_dvd_factorial (Nat.le_add_left _ _)).trans hM.symm.dvd)
   obtain ⟨R₂, h2⟩ : ∃ R₂, R₂ = E 95 M + R := ⟨_, rfl⟩

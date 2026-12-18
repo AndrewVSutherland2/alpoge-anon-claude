@@ -1,6 +1,6 @@
 import P.PureShimuraVarieties.ProjectiveEmbeddings.CutOutInWeight
 import P.PureShimuraVarieties.HermitianSymmetricDomains.LinearIndependentIff
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ContinuousContinuous
 
 set_option autoImplicit false

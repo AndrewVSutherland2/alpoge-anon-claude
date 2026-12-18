@@ -6,7 +6,7 @@ open NumberField Module
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open GenusImpl NormalForms Cone
+open PointedCurveNormalForms NormalForms Cone
 
 variable {g n : ℕ}
 
@@ -17,7 +17,7 @@ private theorem evalIdentityIdentity_4 {R R' : Type} [CommRing R] [CommRing R'] 
 
 private theorem pMemRangeIcc (hg : 0 < g) {p : CardCarrier n} (hp : p ∈ icc_3 g n) : p ∈ rangeIccInProof g n := by
   rcases p with ⟨j, w⟩ | ⟨i, j⟩
-  · simp only [icc_3, rangeIccInProof, Finset.inl_mem_disjSum, GenusImpl.icc_3, GenusImpl.rangeIccInProof, Finset.mem_product,
+  · simp only [icc_3, rangeIccInProof, Finset.inl_mem_disjSum, PointedCurveNormalForms.icc_3, PointedCurveNormalForms.rangeIccInProof, Finset.mem_product,
       Finset.mem_Icc, Finset.mem_range] at hp ⊢
     omega
   · simp only [icc_3, rangeIccInProof, Finset.inr_mem_disjSum, Finset.mem_product, Finset.mem_Icc, Finset.mem_univ,
@@ -26,7 +26,7 @@ private theorem pMemRangeIcc (hg : 0 < g) {p : CardCarrier n} (hp : p ∈ icc_3 
 
 private theorem expBoundPos_3 (hg : 0 < g) {p : CardCarrier n} (hp : p ∈ icc_3 g n) : 0 < p.expBound := by
   rcases p with ⟨j, w⟩ | ⟨i, j⟩
-  · simp only [icc_3, Finset.inl_mem_disjSum, GenusImpl.icc_3, Finset.mem_product, Finset.mem_Icc] at hp
+  · simp only [icc_3, Finset.inl_mem_disjSum, PointedCurveNormalForms.icc_3, Finset.mem_product, Finset.mem_Icc] at hp
     simp only [CardCarrier.expBound, Sum.elim_inl]
     omega
   · simp only [icc_3, Finset.inr_mem_disjSum, Finset.mem_product, Finset.mem_Icc, Finset.mem_univ, true_and] at hp
@@ -34,7 +34,7 @@ private theorem expBoundPos_3 (hg : 0 < g) {p : CardCarrier n} (hp : p ∈ icc_3
     omega
 
 private theorem isForm_2 (hAlgebraMapIdentity_8 : IsAdmissibleCoeffCondition) (hML : IsAdmissibleSubsemiringDepCondition) (hg : 0 < g) {R R' : Type} [CommRing R]
-    [CommRing R'] {M : CellData R g n} {S : Finset ℕ} (hM : M.IsFormImpl S) (ρ : R →+* R') : (M.map ρ).IsFormImpl S := by
+    [CommRing R'] {M : CellData R g n} {S : Finset ℕ} (hM : M.IsNormalForm S) (ρ : R →+* R') : (M.map ρ).IsNormalForm S := by
   obtain ⟨-, -, -, -, -, hmapImpl, -⟩ := hAlgebraMapIdentity_8 R g M.toMvPolynomialPolynomialConstBallData hM.1.1
   obtain ⟨hvImpl, -, hn, -⟩ := hmapImpl R' ρ
   refine ⟨⟨hvImpl, fun j w hw => ?_, hn hM.1.2.2.1, hM.1.2.2.2⟩, ((hML R g n M hg hM.2).2.2.2.2.2.2 R' ρ).1⟩
@@ -43,7 +43,7 @@ private theorem isForm_2 (hAlgebraMapIdentity_8 : IsAdmissibleCoeffCondition) (h
 
 private theorem aNeIsAdmissible (hAlgebraMapIdentity_8 : IsAdmissibleCoeffCondition) (hML : IsAdmissibleSubsemiringDepCondition) (hg : 0 < g) {S₀ : Finset ℕ} {Q : System}
     {co : Fin Q.N → CardCarrier n} {cell : Fin Q.r → Finset ℕ} (hd : DenMinpolyCondition g n S₀ Q co cell) {F E : Type} [Field F]
-    [Field E] [CharZero E] [Algebra F E] {M : CellData F g n} (hM : M.IsFormImpl S₀) (v : AbsoluteValue E ℝ) (a : E)
+    [Field E] [CharZero E] [Algebra F E] {M : CellData F g n} (hM : M.IsNormalForm S₀) (v : AbsoluteValue E ℝ) (a : E)
     (ha : Q.HermiteCondition (algebraMap F E ∘ M.evalIdentity_2 ∘ co) v a) :
     a ≠ 0 ∧ ∃ (D : CellData E g n) (Ψ : E⸨X⸩ ≃ₐ[E] E⸨X⸩), D.IsAdmissibleImpl ∧ D.SubMatrixLowRelEqCases ∧
       (M.map (algebraMap F E)).subsemiringDep D 1 Ψ ∧ ∀ p ∈ icc_3 g n, v (D.evalIdentity_2 p) ≤ v a ^ p.expBound.toNat := by
@@ -84,7 +84,7 @@ private theorem isNonarchimedeanSmall_2 (hS : NormedAddCommGroupInnerProduct_4) 
     rw [hDs.2 j w, zpow_natCast, Units.val_pow_eq_pow_val, Units.val_inv_eq_inv_val, Units.val_mk0, inv_pow,
       ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ ha), one_mul]
   have hva : 0 < v a := v.pos ha
-  have hCardEqHY : ∀ p ∈ GenusImpl.icc_3 g, v (D'.c p.1 p.2) ≤ 1 := by
+  have hCardEqHY : ∀ p ∈ PointedCurveNormalForms.icc_3 g, v (D'.c p.1 p.2) ≤ 1 := by
     intro p hp
     have h := prodMulDistribHprod (Sum.inl p) (Finset.inl_mem_disjSum.2 hp)
     change v (D.c p.1 p.2) ≤ v a ^ p.2.toNat at h

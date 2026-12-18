@@ -17,7 +17,7 @@ theorem RepresentedGaussianModel.nonempty_powerInvariantGaussianModel (P : Repre
   obtain ⟨W, hW, pow⟩ := existsUltrafilterFilter
   have h𝒰 : (hyperfilter ℕ : Filter ℕ) ≤ atTop := Nat.hyperfilter_le_atTop
   obtain ⟨J, Δ, hl⟩ := P.existsMatrixModel W (hyperfilter ℕ)
-  have h := hl.uniformMordellCountSharpIffRoot h𝒰 hW
+  have h := hl.gaussianFunctionalAxioms h𝒰 hW
   obtain ⟨M, F, r, gen⟩ := h.idealBound_2 aevalIffImpMap
   exact ⟨⟨⟨J, Δ, M, F, h, r, gen, hl.inlMemInr h𝒰 hW r, hl.add h𝒰 hW r, hl.lift h𝒰 hW r, hl.distIdentity_24 h𝒰 hW r⟩,
     hl.subEqSubmoduleSystem h𝒰 hW r, (pow P _ J Δ h𝒰 hl).1, (pow P _ J Δ h𝒰 hl).2⟩⟩

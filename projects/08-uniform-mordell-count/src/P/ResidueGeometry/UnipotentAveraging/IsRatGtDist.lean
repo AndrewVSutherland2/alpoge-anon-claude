@@ -38,7 +38,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.arithmeticSubIff_4 (n : ℕ
     Arithmetic.AbsoluteValueCastCondition.arithmeticSubIff_6] with s elimSym_2 hat k l hk using hat (elimSym_2 k l hk)
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.oneBound_15 (n : ℕ)
     [Arithmetic.AbsoluteValueCastCondition.Bd (n : ℝ)] : ∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, ∀ {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p}
-    (T : TowerConstantsImpl W n s.lam s.subringMembership), ∀ j ≤ n, ∀ E, IsUniformLocal E → radius (T.G j E) ≤ 1 := by
+    (T : DigitLevelRules W n s.lam s.subringMembership), ∀ j ≤ n, ∀ E, IsUniformLocal E → radius (T.G j E) ≤ 1 := by
   filter_upwards [Arithmetic.AbsoluteValueCastCondition.subIff_6,
     Arithmetic.AbsoluteValueCastCondition.powBoundInProof_19 n 0 0 (Arithmetic.AbsoluteValueCastCondition.xLeSubring_2 (n : ℝ))] with s hs hn p _ _ W T j hj E hE
   rw [← sq_le_one_iff₀ (valueNonneg _), (T.hPowEqMul j hj E hE).1]

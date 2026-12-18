@@ -106,7 +106,7 @@ namespace Arithmetic.Parshin.UnivFilterCondition
 
 open Arithmetic.FunctionFieldCurves Arithmetic.Parshin Filter NotLeIffExistsEventuallyNotTheory
 
-theorem rootSharpMordellConjecture_6 : MatrixConditionIndepCondition := by
+theorem exists_unique_place_lift : MatrixConditionIndepCondition := by
   intro L hC hD I U k₀ F₀ k F _ _ _ _ _ _ _ _ φ Φ hL P
   have : ∀ i, Nonempty (PlaceImpl k (F i)) := fun i => by
     have := L.ratFunc_8 k (F i)

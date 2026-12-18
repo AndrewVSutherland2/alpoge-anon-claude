@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
@@ -90,7 +90,7 @@ theorem iffCardSubmoduleIndep {σ : Type} [Fintype σ] [DecidableEq σ] {Γ : σ
       eventProbability fun ω => ∀ α, E α ω = c α := ExportDependsOnTheory.propextSubmoduleEq fun _ => funext_iff
   have hcard : (1 : ℝ) / Fintype.card ((α : σ) → Γ α) = ∏ α, (1 : ℝ) / Fintype.card (Γ α) := by
     rw [Fintype.card_pi, Nat.cast_prod, Finset.prod_div_distrib, Finset.prod_const_one]
-  refine ⟨fun h => ?_, fun ⟨hE, _, hind⟩ => ⟨Loc.productSubmodules fun α => (hE α).1, fun c => ?_⟩⟩
+  refine ⟨fun h => ?_, fun ⟨hE, _, hind⟩ => ⟨Loc.pi fun α => (hE α).1, fun c => ?_⟩⟩
   · have hE : ∀ α, IsUniformLocal (E α) := fun α =>
       ExportDependsOnTheory.submoduleSubmoduleHA (E' := fun ω (j : {j // j ≠ α}) => E j ω)
         (ExportDependsOnTheory.submoduleIndep h (Equiv.piSplitAt α Γ))
@@ -111,7 +111,7 @@ theorem Indep.locInProof {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace �
 
 theorem Indep.mono {Γ' Δ' : Type} {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} {Y : MixedSampleSpace → Γ'} {Y' : MixedSampleSpace → Δ'}
     (h : Indep Z Z') (hY : IsDeterminedBy Y Z) (hY' : IsDeterminedBy Y' Z') : Indep Y Y' := by
-  refine ⟨Loc.rootSharpMordellConjecture h.1 hY, Loc.rootSharpMordellConjecture h.2.1 hY', fun c z => ?_⟩
+  refine ⟨Loc.of_isDeterminedBy h.1 hY, Loc.of_isDeterminedBy h.2.1 hY', fun c z => ?_⟩
   obtain ⟨P, hP⟩ := ExportDependsOnTheory.existsPropext (A := (Y · = c)) fun ω ω' hω =>
     congrArg (· = c) (hY ω ω' hω)
   obtain ⟨Q, hQ⟩ := ExportDependsOnTheory.existsPropext (A := (Y' · = z)) fun ω ω' hω =>

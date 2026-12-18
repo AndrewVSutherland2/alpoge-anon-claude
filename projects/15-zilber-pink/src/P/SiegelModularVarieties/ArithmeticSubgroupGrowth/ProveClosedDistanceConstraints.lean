@@ -3,7 +3,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SiegelModularVarieties.GaloisOrbitLemmas.G
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open scoped Kronecker
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
@@ -93,7 +93,7 @@ theorem idealIdentityCard : FamClosureCondition_2 := fun idealIdentity_2 t2 t3Im
   · refine Int.natCast_dvd.1 (Finset.dvd_sum fun i _ => matrixMulApply_2 _ (fun i j => ?_) i i)
     exact Finset.dvd_sum fun p _ => matrixMulApply (matrixMulApply (matrixMulApply (hl i) _) _) _ p p
 
-theorem subEqZeroIsUnitEq (l1 : coefficientNormImpl) {τ τ' : Pt g} (h : τ ∈ pNeEval g) (h' : τ' ∈ pNeEval g) (e : ofRealIdentity τ * ofRealIdentity τ' = ofRealIdentity τ' * ofRealIdentity τ) :
+theorem subEqZeroIsUnitEq (l1 : ComplexStructureFacts) {τ τ' : Pt g} (h : τ ∈ pNeEval g) (h' : τ' ∈ pNeEval g) (e : ofRealIdentity τ * ofRealIdentity τ' = ofRealIdentity τ' * ofRealIdentity τ) :
     τ = τ' := by
   obtain ⟨a1, -, a3, -⟩ := (l1 g).1 τ h
   obtain ⟨b1Impl, -, b3Impl, -⟩ := (l1 g).1 τ' h'
@@ -102,7 +102,7 @@ theorem subEqZeroIsUnitEq (l1 : coefficientNormImpl) {τ τ' : Pt g} (h : τ ∈
   linear_combination (norm := noncomm_ring) J (Fin g) ℝ * b1Impl - J (Fin g) ℝ * a1 + J (Fin g) ℝ * e
 
 theorem proveClosedDistanceConstraints_2 : CoefficientNormCoreCondition := fun l1 l2Impl _ g => ⟨fun _ h _ h' => subEqZeroIsUnitEq l1 h h', fun G _ ρ 𝒯 F => by
-  have proveClosedDistanceConstraints : ∀ {X : Type} [TopologicalSpace X] (f : (Bool → Pt g) → X) (C : Set X),
+  have argumentInProof_154 : ∀ {X : Type} [TopologicalSpace X] (f : (Bool → Pt g) → X) (C : Set X),
       ContinuousOn f {τ | ∀ j, τ j ∈ pNeEval g} → Set.MapsTo f 𝒯 C →
       ∀ τ ∈ closure 𝒯 ∩ {τ | ∀ j, τ j ∈ pNeEval g}, f τ ∈ closure C :=
     fun f C hf hm τ hτ => ((hf τ hτ.2).mono F.mem).mem_closure hτ.1 hm
@@ -112,13 +112,13 @@ theorem proveClosedDistanceConstraints_2 : CoefficientNormCoreCondition := fun l
   refine ⟨⟨fun τ h => h.2, fun γ τ h => ⟨?_, fun j => (toRIdentity l2Impl _ (h.2 j)).1⟩,
     F.conn.subset_closure (fun τ h => ⟨subset_closure h, F.mem τ h⟩) Set.inter_subset_left, F.four,
     fun i j Λ hΛ τ h τ' h' y hy => ?_, fun j => ?_⟩, fun i j Λ hΛ τ h y hy hD γ => ?_⟩
-  · refine proveClosedDistanceConstraints (fun τ j => arithmeticActionImpl (ρ j γ).1 (τ j)) 𝒯 (continuousOn_pi.2 fun j => ?_) (F.adjoinLeSubmodule γ) τ h
+  · refine argumentInProof_154 (fun τ j => arithmeticActionImpl (ρ j γ).1 (τ j)) 𝒯 (continuousOn_pi.2 fun j => ?_) (F.adjoinLeSubmodule γ) τ h
     simp only [(l2Impl g).1]
     exact ((l2Impl g).2.2.2 _ ((l2Impl g).2.1 _).1).1.comp (continuous_apply j).continuousOn fun τ h => h j
   · obtain ⟨τ₁, h₁⟩ := closure_nonempty_iff.1 ⟨τ, h.1⟩
     have k : ∀ τ ∈ closure 𝒯 ∩ {τ | ∀ j, τ j ∈ pNeEval g},
         Dd (ofRealIdentity (τ j) - ofRealIdentity (τ₁ j)) (ofRealIdentity (τ i) - ofRealIdentity (τ₁ i)) y ∈ submoduleInProof_67 Λ := fun τ h => by
-      have := proveClosedDistanceConstraints (fun τ => kroneckerMapCast (ofRealIdentity (τ j) - ofRealIdentity (τ₁ j)) * y - y * kroneckerMapCast (ofRealIdentity (τ i) - ofRealIdentity (τ₁ i))) (submoduleInProof_67 Λ)
+      have := argumentInProof_154 (fun τ => kroneckerMapCast (ofRealIdentity (τ j) - ofRealIdentity (τ₁ j)) * y - y * kroneckerMapCast (ofRealIdentity (τ i) - ofRealIdentity (τ₁ i))) (submoduleInProof_67 Λ)
         (((caImpl.comp_continuousOn ((cc j).sub continuousOn_const)).mul continuousOn_const).sub
           (continuousOn_const.mul (caImpl.comp_continuousOn ((cc i).sub continuousOn_const))))
         (fun τ h => F.key i j Λ hΛ τ h τ₁ h₁ y hy) τ h
@@ -127,7 +127,7 @@ theorem proveClosedDistanceConstraints_2 : CoefficientNormCoreCondition := fun l
     rwa [← LinearMap.sub_apply, ← subIdentity_12, sub_sub_sub_cancel_right, sub_sub_sub_cancel_right] at this
   · obtain ⟨Z, h1, h2⟩ := F.split j
     refine ⟨Z, h1, fun U hU τ h x hx => ?_⟩
-    have := proveClosedDistanceConstraints (fun τ => (ofRealIdentity (τ j) - Z) * x - x * (ofRealIdentity (τ j) - Z)) U
+    have := argumentInProof_154 (fun τ => (ofRealIdentity (τ j) - Z) * x - x * (ofRealIdentity (τ j) - Z)) U
       ((((cc j).sub continuousOn_const).mul continuousOn_const).sub
         (continuousOn_const.mul ((cc j).sub continuousOn_const))) (fun τ h => h2 U hU τ h x hx) τ h
     rwa [U.closed_of_finiteDimensional.closure_eq] at this

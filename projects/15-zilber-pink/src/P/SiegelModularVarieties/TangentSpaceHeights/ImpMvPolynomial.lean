@@ -5,7 +5,7 @@ noncomputable section
 namespace MixedSiegelBounds.H
 open Matrix Complex SiegelModularVarieties OptimalSubvarieties Filter Topology
 open MvPolynomial (aeval eval X)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower)
+open SiegelOptimalBounds (IsLarge E iteratedTower)
 open OptimalSubvarieties.ThetaGaloisOrbits (MetricBallCondition_4 PrimrecConstCondition idealSpan_2)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition
 
@@ -25,7 +25,7 @@ theorem cEqAeval {σ : Type} {P : MvPolynomial σ ℤ} {N : ℕ} (h : IntegralCl
   rw [map_mul, map_pow, map_ofNat, norm_mul, norm_pow, Complex.norm_ofNat, show (4 : ℝ) = 2 * 2 by norm_num, mul_pow, mul_assoc]
   exact mul_le_mul_of_nonneg_left (h t ρ h1 h2) (by positivity)⟩
 
-theorem existsNatAbsIsSymm (sizeInProof : LieIntegralBoundCondition) {g r M : ℕ} {𝔲 : OptimalSubvarieties.Sub r} (D : distLeAdd g r M 𝔲) {R : ℕ} (hR : ContainsSpecialLinearImpl R) (hD : MatrixPosCardBitsData D R) {μ : ℕ}
+theorem existsNatAbsIsSymm (sizeInProof : LieIntegralBoundCondition) {g r M : ℕ} {𝔲 : OptimalSubvarieties.Sub r} (D : distLeAdd g r M 𝔲) {R : ℕ} (hR : IsLarge R) (hD : MatrixPosCardBitsData D R) {μ : ℕ}
     (𝒢 : Set (MvPolynomial (Fin μ ⊕ Fin D.n) ℤ)) (c₀ : Ox r → toLexInProof g M) (degreeEqSum_2 : MatrixAttributeFromColsData R 𝒢) :
     ∃ e : Fin D.n → Ox r → ℤ, (∀ i, PpImpl 𝔲 (e i) ∧ ∀ o, (e i o).natAbs ≤ R) ∧
     ∀ a : Fin μ → ℂ, ∀ T ∈ ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a, (∀ o, OptimalSubvarieties.co M T (o, c₀ o) ≠ 0) → ∀ (Δ : Pt (g + r)) (S : Pt r),

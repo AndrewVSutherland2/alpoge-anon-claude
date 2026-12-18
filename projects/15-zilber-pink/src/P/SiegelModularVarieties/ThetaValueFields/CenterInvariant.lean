@@ -30,10 +30,10 @@ theorem MvPolynomialSubmoduleSubgroupData.mono {I : CardZModCondition g M m} {c�
 def centerInvariant (l : ℕ) (c₀ : toLexInProof g M) (q : ZModTailDistSigData (g + g) (Fin m)) : (Fin m → ℂ) × (LtImpl g → ℂ) × (LtImpl g → ℂ) :=
   (q.2, detNeAlgebraMap l c₀ (linearIndependentIff q), detNeAlgebraMap l c₀ (spanIff q))
 
-variable (G : GeneralPositionImpl g L) (T : Fin (n + 1) → L) (ξ : Fin m → L)
-def GeneralPositionImpl.x (i : Fin m) : G.K T ξ := ⟨ξ i, IntermediateField.subset_adjoin _ _ (Or.inl (Or.inl (Or.inl ⟨i, rfl⟩)))⟩
-def GeneralPositionImpl.a (a : LtImpl g) : G.K T ξ := ⟨G.U a, IntermediateField.subset_adjoin _ _ (Or.inl (Or.inr ⟨a, rfl⟩))⟩
-def GeneralPositionImpl.b (a : LtImpl g) : G.K T ξ := ⟨G.U' a, IntermediateField.subset_adjoin _ _ (Or.inr ⟨a, rfl⟩)⟩
+variable (G : ThetaRatioPair g L) (T : Fin (n + 1) → L) (ξ : Fin m → L)
+def ThetaRatioPair.x (i : Fin m) : G.K T ξ := ⟨ξ i, IntermediateField.subset_adjoin _ _ (Or.inl (Or.inl (Or.inl ⟨i, rfl⟩)))⟩
+def ThetaRatioPair.a (a : LtImpl g) : G.K T ξ := ⟨G.U a, IntermediateField.subset_adjoin _ _ (Or.inl (Or.inr ⟨a, rfl⟩))⟩
+def ThetaRatioPair.b (a : LtImpl g) : G.K T ξ := ⟨G.U' a, IntermediateField.subset_adjoin _ _ (Or.inr ⟨a, rfl⟩)⟩
 
 theorem finrankBoundIffCenterInvariant {c₀ : toLexInProof g M} {l : ℕ} {σ σ' : L ≃ₐ[submoduleMatrix_5 T] L} {p p' : submoduleInProof_26 g n m}
     (h : SpanIffSubringCondition G c₀ l T ξ (fun a => G.j (σ a)) p) (h' : SpanIffSubringCondition G c₀ l T ξ (fun a => G.j (σ' a)) p') :

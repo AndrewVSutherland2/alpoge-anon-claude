@@ -3,7 +3,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.ValuationIdentityDistinct
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -21,4 +21,4 @@ theorem charAlg_2 : PointsTangentCondition := by
   rw [IsScalarTower.algebraMap_apply L L⟮t⟯ Ω, hd, h1]
   simp
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

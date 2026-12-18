@@ -3,7 +3,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.ValuationIdentityDistinct
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds
 
 open Module IntermediateField
 
@@ -183,4 +183,4 @@ theorem pairingInProof : CombConditionCondition_5 := by
   push_cast at hCardLeR
   omega
 
-end Arithmetic.FunctionFieldCurves.PointsImpl
+end Arithmetic.FunctionFieldCurves.ModuliBounds

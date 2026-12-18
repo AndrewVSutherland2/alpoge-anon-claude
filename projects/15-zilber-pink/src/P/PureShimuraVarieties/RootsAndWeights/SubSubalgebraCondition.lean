@@ -1,7 +1,7 @@
 import P.PureShimuraVarieties.LieLattices.LieSubalgebraLieAlgebra
 
 set_option autoImplicit false
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 def IsOfFinAddOrderLinearIndependent : Prop := Lie.LieRingLieAlgebraCondition fun {𝔤 _ _ H _} b => ∀ 𝔲 : LieSubalgebra ℂ 𝔤, Lie.Is b.A CartanMatrix.E₆ ∨ Lie.Is b.A CartanMatrix.E₇ →
   Lie.KillingFormToSubmoduleCondition H 𝔲 → LieAlgebra.IsSimple ℂ 𝔲 → (∃ μ ∈ Lie.rangeBound b 𝔲, μ ≠ 0) → H ≤ 𝔲.normalizer →
     (∀ N W : Submodule ℂ 𝔤, (∀ z : 𝔤, (∀ x ∈ 𝔲, ⁅x, z⁆ = 0) → ∀ a ∈ N, ⁅z, a⁆ ∈ N) →
@@ -10,4 +10,4 @@ def IsOfFinAddOrderLinearIndependent : Prop := Lie.LieRingLieAlgebraCondition fu
 def SubSubalgebraCondition_2 : Prop := Lie.LieRingLieAlgebraCondition fun {𝔤 _ _ H _} b => Lie.Is b.A CartanMatrix.E₆ ∨ Lie.Is b.A CartanMatrix.E₇ →
   ∀ x ∈ H, ∀ y ∈ H, LieAlgebra.ad ℂ 𝔤 x ^ 3 = LieAlgebra.ad ℂ 𝔤 x → LieAlgebra.ad ℂ 𝔤 y ^ 3 = LieAlgebra.ad ℂ 𝔤 y →
     killingForm ℂ 𝔤 x y = 0 → x = 0 ∨ y = 0
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

@@ -9,7 +9,7 @@ open NumberField IsDedekindDomain Height Module Arithmetic.LevelSeven Arithmetic
 
 namespace keyAlgebraMap
 
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 
 theorem primrecSuccIdentity {x y : Γ} (hx : x ≠ 0) (hy : y ≠ 0) : primrecSucc (x * y) = primrecSucc x + primrecSucc y := by
   obtain ⟨a, rfl⟩ := WithZero.ne_zero_iff_exists.mp hx
@@ -66,12 +66,12 @@ theorem keyAlgebraMap : GenusConditionCondition_9 := by
       (by rw [map_pow]; exact pow_ne_zero _ (hv0Impl m)) (hvImpl.1 _) (hvImpl.1 _) hle
     rw [map_pow, map_pow, keyAlgebraMap.primrecSuccIdentity_2 (hv0Impl i), keyAlgebraMap.primrecSuccIdentity_2 (hv0Impl m)] at h1
     have he : valuationIdentity v (fun i => a i ^ N) i =
-        N * (FourTermSeventhPowers.primrecSucc (v (a i)) - FourTermSeventhPowers.primrecSucc (v (a m))) := by
-      show FourTermSeventhPowers.primrecSucc (v (a i ^ N)) - FourTermSeventhPowers.primrecSucc (Finset.univ.sup fun k => v (a k ^ N)) = _
+        N * (ValuationComplexes.primrecSucc (v (a i)) - ValuationComplexes.primrecSucc (v (a m))) := by
+      show ValuationComplexes.primrecSucc (v (a i ^ N)) - ValuationComplexes.primrecSucc (Finset.univ.sup fun k => v (a k ^ N)) = _
       rw [hm, map_pow, map_pow, keyAlgebraMap.primrecSuccIdentity_2 (hv0Impl i), keyAlgebraMap.primrecSuccIdentity_2 (hv0Impl m)]
       ring
     have hN' : (7 : ℤ) ≤ N := by exact_mod_cast hN
-    have hd : 0 ≤ FourTermSeventhPowers.primrecSucc (v (a i)) - FourTermSeventhPowers.primrecSucc (v (a m)) := by nlinarith
+    have hd : 0 ≤ ValuationComplexes.primrecSucc (v (a i)) - ValuationComplexes.primrecSucc (v (a m)) := by nlinarith
     show valuationIdentity v (fun i => a i ^ N) i = 0 ∨ 7 ≤ valuationIdentity v (fun i => a i ^ N) i
     rw [he]
     rcases hd.eq_or_lt with h | h

@@ -5,7 +5,7 @@ public import P.RationalPointApproximation.RationalPointSteps.NeZeroSubmoduleZMo
 
 noncomputable section
 open scoped NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -19,4 +19,4 @@ def ValuationSubringDistCondition (h : SubmoduleMaskElimMaskData L) : Prop :=
 theorem hxDistIdentity (h : SubmoduleMaskElimMaskData L) : ValuationSubringDistCondition h := fun p _ _ hx hx' =>
   h.distIdentity_22 p hx hx'
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

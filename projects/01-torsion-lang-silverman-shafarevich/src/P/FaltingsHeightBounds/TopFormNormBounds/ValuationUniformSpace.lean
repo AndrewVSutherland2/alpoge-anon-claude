@@ -139,13 +139,13 @@ theorem valuationUniformSpace : CharZeroIntermediateFieldCondition_43 := by
   let ι : K' →+* M := UniformSpace.Completion.coeRingHom.comp (WithVal.equiv v).symm.toRingHom
   let isAlgebraicInProof_8 : Algebra K' M := ι.toAlgebra
   let aevalAdjoinSimple : Algebra L' M := (ι.comp (algebraMap L' K')).toAlgebra
-  have towerImpl : @IsScalarTower L' K' M _ isAlgebraicInProof_8.toSMul aevalAdjoinSimple.toSMul :=
+  have argumentInProof_163 : @IsScalarTower L' K' M _ isAlgebraicInProof_8.toSMul aevalAdjoinSimple.toSMul :=
     @IsScalarTower.of_algebraMap_eq L' K' M _ _ _ _ isAlgebraicInProof_8 aevalAdjoinSimple fun _ => rfl
   let _ := aevalAdjoinSimple
   have hValuedIdentity : ∀ x : K', Valued.v (ι x) = v x := fun x => Valued.valuedCompletion_apply _
   obtain ⟨ϖ, hIntermediateFieldIdentity_9, hValueNeZero_16, hOneStrictBound_5, hValuationIdentity_33⟩ := valuationIdentity_241 F O isDiscreteValuationRingComap_4
   have hValued := powStrictBound_88 v F hValueNeZero_16 hOneStrictBound_5 hValuationIdentity_33
-  let A : IntermediateField L' M := F.map (@IsScalarTower.toAlgHom L' K' M _ _ _ _ isAlgebraicInProof_8 aevalAdjoinSimple towerImpl)
+  let A : IntermediateField L' M := F.map (@IsScalarTower.toAlgHom L' K' M _ _ _ _ isAlgebraicInProof_8 aevalAdjoinSimple argumentInProof_163)
   have hAevalEqBy : ∀ a, a ∈ A ↔ ∃ y ∈ F, ι y = a := fun a => IntermediateField.mem_map F
   have hAMembership_3 : ι ϖ ∈ A := (hAevalEqBy _).2 ⟨ϖ, hIntermediateFieldIdentity_9, rfl⟩
   have hValueNeZero : ι ϖ ≠ 0 := (map_ne_zero ι).2 hValueNeZero_16
@@ -209,7 +209,7 @@ theorem valuationUniformSpace : CharZeroIntermediateFieldCondition_43 := by
       exact mul_le_of_le_one_right' h1
   obtain ⟨derivationInProof_136, hValued_3, hValued_4⟩ :=
     intermediateFieldLeValued A d hdA haddImpl hmul hsmulImpl hbound
-  refine ⟨M, inferInstance, aevalAdjoinSimple, isAlgebraicInProof_8, towerImpl,
+  refine ⟨M, inferInstance, aevalAdjoinSimple, isAlgebraicInProof_8, argumentInProof_163,
     (Valued.v : Valuation M O.ValueGroup).valuationSubring,
     intermediateFieldInProof_71 A, derivationInProof_136, ?_, aLeIntermediateField A, ?_,
     isDiscreteValuationRingValued A hAMembership_3 hValueNeZero primrecSuccPolynomial hIsUniformInducingValIdentity,

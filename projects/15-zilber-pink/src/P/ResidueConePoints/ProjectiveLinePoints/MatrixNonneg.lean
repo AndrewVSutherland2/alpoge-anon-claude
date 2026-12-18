@@ -131,7 +131,7 @@ theorem mulBoundInProof_225 {t C τ e : ℝ} (ht : 100 ≤ t) (hC0Impl : 0 ≤ C
 theorem htsInProof (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) {c' k : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀]
     [DecidableEq σ₀] [Fintype σ₁] [DecidableEq σ₁] (j : σ₁) {a : Option (σ₀ ⊕ σ₁) → ℕ → ℝ → ℝ≥0}
     (hst : ∀ α, MeasurableCondition sc.n (a α)) {matrixInProof_19 lo hi : ℝ} {N : ℕ} [NeZero N] {X : MixedSampleSpace → ZMod N}
-    {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ β, NeZero (AlgebraicNumbersImpl β)] {U : ∀ β, MixedSampleSpace → ZMod (AlgebraicNumbersImpl β)}
+    {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ β, NeZero (argumentInProof_130 β)] {U : ∀ β, MixedSampleSpace → ZMod (argumentInProof_130 β)}
     (hT : 100 ≤ sc.T) (htsInProof_2 : sc.T ^ (100 * c' + 10000) ≤ g.β)
     (htsInProof_3 : (g.β * sc.T) ^ (100 * c' + 10000) ≤ sc.ω.Λ) (hMatrixBound_12 : g.β ≤ matrixInProof_19) (hMatrixLePow_3 : matrixInProof_19 ≤ g.β * sc.T ^ 2)
     (hLogLeT_2 : hi ≤ g.β * sc.T ^ 2) (hcard : (Fintype.card (Option (σ₀ ⊕ σ₁)) : ℝ) ≤ sc.T)

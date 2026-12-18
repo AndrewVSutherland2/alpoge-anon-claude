@@ -5,7 +5,7 @@ import P.Framework.PrimePowerFiltrations.EquivariantRules.MoveMulUnionComm
 import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VarInsertSubsetIff
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Subgroup
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl

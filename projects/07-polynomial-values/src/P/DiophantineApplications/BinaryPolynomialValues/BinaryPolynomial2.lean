@@ -52,7 +52,7 @@ theorem univInProof_34 (hL : BinaryPolynomialTotalDegreeCondition_4) {g : Binary
   · exact Or.inr (Or.inl ht)
   · exact univInProof_38 hd
 
-theorem univInProof_12 (hT : MatrixCondition_5) (hL : BinaryPolynomialTotalDegreeCondition_4) (hM : QuantitativeImpl) (f : BinaryPolynomial) (a b : ℤ) (ha : a * a = 1)
+theorem univInProof_12 (hT : MatrixCondition_5) (hL : BinaryPolynomialTotalDegreeCondition_4) (hM : QuadrantPowerSaving) (f : BinaryPolynomial) (a b : ℤ) (ha : a * a = 1)
     (hb : b * b = 1) : ArithmeticActionCondition f Set.univ ∨ IsHomogeneousEvalCondition_2 f (finsuppEqAdd (binaryPolynomial_42 a b ha hb) '' arithmeticAbelianHeights_3) := by
   have ha' : (a : ℚ) * a = 1 := by exact_mod_cast ha
   have hb' : (b : ℚ) * b = 1 := by exact_mod_cast hb

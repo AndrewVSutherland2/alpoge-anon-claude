@@ -16,7 +16,7 @@ structure WittVectorMvPolynomialCondition (N : ℕ) (Ω : Matrix ν ν ℂ) (k :
   period : ∀ l, expDifferentiable k ((N : ℝ) • explicitBounds_2 l) F = F
 
 omit [DecidableEq ν] in
-theorem szpiroConjectureEqRoot (h : Ω.IsSymm) (a : FinInProof ν) (L : ν → ℂ) :
+theorem dotProduct_mulVec_shift_eq (h : Ω.IsSymm) (a : FinInProof ν) (L : ν → ℂ) :
     (fun i => L i + a.1 i) ⬝ᵥ Ω *ᵥ (fun i => L i + a.1 i) + (fun i =>
       2 * L i + a.1 i) ⬝ᵥ explicitBounds_5 a.2 =
       explicitBounds_5 a.1 ⬝ᵥ explicitBounds_3 Ω a + L ⬝ᵥ (Ω *ᵥ L + 2 • explicitBounds_3 Ω a) := by
@@ -34,7 +34,7 @@ theorem valuationIdentityIdentity_8 (h : IsSymmPosDefCondition Ω) (a : FinInPro
   simp only [valuationIdentity_4, fieldIdentity, of_apply, expDifferentiable, elimInProof_18, expInProof_6, expInProof_21, Option.elim,
     one_mul, Complex.ofReal_one, ← tsum_mul_left,
     ← expIdentity_4]
-  exact tsum_congr fun l => by rw [szpiroConjectureEqRoot h.1 (a + explicitBounds_4 b) fun i => l i]
+  exact tsum_congr fun l => by rw [dotProduct_mulVec_shift_eq h.1 (a + explicitBounds_4 b) fun i => l i]
 
 theorem valuationIdentityNeZero (h : IsSymmPosDefCondition Ω) (hN : Even N) (N₀ : N ≠ 0) (a : FinInProof ν) :
     valuationIdentity_4 N Ω a ≠ 0 := by

@@ -20,18 +20,18 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Fintype σ] [D
 
 theorem famIdentity_27 {Q : σ ⊕ σ → ℕ} [∀ s, NeZero (Q s)] (F : ∀ s, FamImpl w (ZMod (Q s)))
     (X : MixedSampleSpace → ∀ s, ZMod (Q s)) (hX : IsUniformLocal X) :
-    (FamImpl.box (FamImpl.productSubmodules fun i => F (Sum.inl i)) (FamImpl.productSubmodules fun i => F (Sum.inr i))).Y
-        (fun o => (Equiv.sumPiEquivProdPi fun s => ZMod (Q s)) (X o)) = (FamImpl.productSubmodules F).Y X := by
+    (FamImpl.box (FamImpl.pi fun i => F (Sum.inl i)) (FamImpl.pi fun i => F (Sum.inr i))).Y
+        (fun o => (Equiv.sumPiEquivProdPi fun s => ZMod (Q s)) (X o)) = (FamImpl.pi F).Y X := by
   have hZ' := (iffCardSubmoduleIndep (E := fun s o => X o s)).1 hX
   obtain ⟨K, hK, hmem, -⟩ := matrixConditionMembership (W := w.A.toGaussianGeometry) hZ'.2
     (x := fun s => (F s).Y fun o => X o s)
     (fun s => ⟨matrixCondition_4 w.A.prod ((F s).mean _ (hZ'.1 s)), (F s).fix _ (hZ'.1 s)⟩)
   have hsplit := spanIdentity_30 hK hmem
-  have hL : (FamImpl.box (FamImpl.productSubmodules fun i => F (Sum.inl i)) (FamImpl.productSubmodules fun i => F (Sum.inr i))).Y
+  have hL : (FamImpl.box (FamImpl.pi fun i => F (Sum.inl i)) (FamImpl.pi fun i => F (Sum.inr i))).Y
         (fun o => (Equiv.sumPiEquivProdPi fun s => ZMod (Q s)) (X o)) =
       boxSum Finset.univ (fun i => (F (Sum.inl i)).Y fun o => X o (Sum.inl i)) ⊞₂
         boxSum Finset.univ (fun i => (F (Sum.inr i)).Y fun o => X o (Sum.inr i)) := rfl
-  have hR : (FamImpl.productSubmodules F).Y X = boxSum Finset.univ (fun s => (F s).Y fun o => X o s) := rfl
+  have hR : (FamImpl.pi F).Y X = boxSum Finset.univ (fun s => (F s).Y fun o => X o s) := rfl
   rw [hL, hR, hsplit]
 
 theorem zModGt_88 {Q q : σ ⊕ σ → ℕ} [∀ s, NeZero (Q s)] [∀ s, NeZero (q s)] :
@@ -59,9 +59,9 @@ theorem zModGt_47 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Finty
     (F : ∀ s, FamImpl w (ZMod (Q s))) (y : FamImpl w ((∀ α, ZMod (q α)) × (∀ α, ZMod (q' α)))) {δ : ℝ}
     (h : Le (fun (b : (∀ α, ZMod (Q (Sum.inl α))) × (∀ α, ZMod (Q (Sum.inr α))))
         (d : (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α))) => (zMod_2 b.1 d.1, zMod_2 b.2 d.2))
-      (FamImpl.box (FamImpl.productSubmodules fun α => F (Sum.inl α)) (FamImpl.productSubmodules fun α => F (Sum.inr α))) y δ) :
-    Le zMod_2 (FamImpl.productSubmodules F)
-      (comapSubmodule (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (ResidueGeometry.uniqueApplySymmApply _) y) δ := by
+      (FamImpl.box (FamImpl.pi fun α => F (Sum.inl α)) (FamImpl.pi fun α => F (Sum.inr α))) y δ) :
+    Le zMod_2 (FamImpl.pi F)
+      (comap (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (ResidueGeometry.uniqueApplySymmApply _) y) δ := by
   obtain ⟨-, hle⟩ := h
   refine ⟨fun d => ?_, fun A X modInProof => ?_⟩
   · have e : (fun a : (∀ s, ZMod (Q s)) => zMod_2 a d) =

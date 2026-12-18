@@ -2,7 +2,7 @@ import P.PointedCurveHeights.CurvesDiscsAndForms.Smooth
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms
 
 variable {X : Type} {n g : ℕ}
 
@@ -22,9 +22,9 @@ def ArithmeticGenusCondition_6 (U : SpaceMvPolynomialIsCoveringMapOnData X n) (C
 
 def TopologicalSpaceEffectiveForm : Prop := ∀ (n g W : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (C : X → MvPolynomialPolynomialConstBallData ℂ g)
   (G : Finset ℕ) (ψ : X → ℝ) (P : Finset (ℕ × ℕ)), U.IsConnectedCondition → TopologicalSpacePosFibreData U C G ψ → ArithmeticGenusCondition_6 U C P W →
-    ∀ ε > (0 : ℝ), U.EffectiveFormImpl (((W * (1 + ∑ i ∈ G, i) : ℕ) : ℝ) • ψ - expInProof_48 C P W + ε • U.α)
+    ∀ ε > (0 : ℝ), U.IsEffective (((W * (1 + ∑ i ∈ G, i) : ℕ) : ℝ) • ψ - expInProof_48 C P W + ε • U.α)
 
 def TopologicalSpaceCondition_5 : Prop := ∀ (g : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X 1) (C : X → MvPolynomialPolynomialConstBallData ℂ g) (G : Finset ℕ)
   (ψ : X → ℝ), U.IsConnectedCondition → TopologicalSpacePosFibreData U C G ψ → U.Le ψ 0 → ∀ x ∈ U.Ω, ∀ x' ∈ U.Ω, C x = C x'
 
-end Arithmetic.MilnorWood.GenusImpl
+end Arithmetic.MilnorWood.PointedCurveNormalForms

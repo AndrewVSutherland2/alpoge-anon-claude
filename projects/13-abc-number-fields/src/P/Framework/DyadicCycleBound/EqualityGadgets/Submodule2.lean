@@ -66,7 +66,7 @@ lemma submoduleEqInlGt_3 (h : submonoidMatrix fl) (s : addMonoidAlgebra) (x : H 
     fun Θ => ⟨fun H => funext fun k => by rw [← H]; simp, fun H v t => by simp [H]⟩
   simp only [prod_mul_distrib, prodIdentity, prod_ite_eq', mem_univ, ite_true, key, sumIdentity_4, Equiv.symm_apply_apply]
 
-variable [Val] {T} (hd : submoduleInProof_14 1 T.TotalDegreeValuationSubringCondition_2) (hvImpl : ∀ v, submoduleInProof_14 1 (T.artinLSeriesFilter v))
+variable [Val] {T} (hd : submoduleInProof_14 1 T.TotalDegreeValuationSubringCondition_2) (hvImpl : ∀ v, submoduleInProof_14 1 (T.factorAt v))
   (hF : MatrixPosCardBitsData H G Bl matrixInProof_2 ((Bool × Fin β) × N) (Fin ld × N) κ σ R)
 
 lemma submoduleGt_91 {ι : Type} {s : ℕ} {Φ : (ι → F) → submoduleInProof_3} (h : submoduleInProof_14 s Φ) (p : Prop) [Decidable p] :

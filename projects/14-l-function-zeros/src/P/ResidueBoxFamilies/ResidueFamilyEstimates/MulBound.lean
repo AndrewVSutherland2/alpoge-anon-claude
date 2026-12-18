@@ -30,8 +30,8 @@ theorem binEntropyBound_5 {Γ Δ : Type} [Fintype Γ] {D : MixedSampleSpace → 
 
 theorem distLeMul_53 (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a)
     (ha1Impl : ∀ m μ, a m μ ≤ 1) {E E' : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) (hEImpl : IsUniformLocal E') :
-    dist (w.coneImpl P n a E) (w.coneImpl P n a E') ≤ 4 * √(H fun o => E o - E' o) := by
-  unfold PairMemDomUpperData.coneImpl
+    dist (w.localDigitFiltration P n a E) (w.localDigitFiltration P n a E') ≤ 4 * √(H fun o => E o - E' o) := by
+  unfold PairMemDomUpperData.localDigitFiltration
   split_ifs with h7
   · rw [(w.core P).isometryInProof.dist_eq]
     have hm := ZeroFreeHalfPlane.Cone.distLeMul_5 (w.sys P h7) ha (ϱ := 1) (fun μ _ => ha1Impl 0 μ) hE hEImpl
@@ -41,13 +41,13 @@ theorem distLeMul_53 (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (h
 theorem distLeMul_31 {σ : Type} [Fintype σ] [DecidableEq σ] (P : Nat.Primes) (hP : 7 ≤ (P : ℕ))
     {n : ℕ} {a : σ → ℕ → ℝ → ℝ≥0} (ha : ∀ α, MeasurableCondition n (a α)) (ha1Impl : ∀ α m μ, a α m μ ≤ 1)
     {E E' : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal fun o α => E α o) (hEImpl : IsUniformLocal fun o α => E' α o) :
-    dist (boxSum Finset.univ fun α => w.coneImpl P n (a α) (E α))
-        (boxSum Finset.univ fun α => w.coneImpl P n (a α) (E' α)) ≤
+    dist (boxSum Finset.univ fun α => w.localDigitFiltration P n (a α) (E α))
+        (boxSum Finset.univ fun α => w.localDigitFiltration P n (a α) (E' α)) ≤
       4 * √(H fun o => (fun α => E α o) - fun α => E' α o) := by
-  have mkRep : ∀ F : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n), (boxSum Finset.univ fun α => w.coneImpl P n (a α) (F α)) =
+  have mkRep : ∀ F : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n), (boxSum Finset.univ fun α => w.localDigitFiltration P n (a α) (F α)) =
       (w.core P).evalEqZero_2 (ZeroFreeHalfPlane.Cone.lNeCard (w.sys P hP) n a fun o α => F α o) := fun F => by
     unfold ZeroFreeHalfPlane.Cone.lNeCard
-    simp only [PairMemDomUpperData.coneImpl, dif_pos hP]
+    simp only [PairMemDomUpperData.localDigitFiltration, dif_pos hP]
     exact (ArithmeticProofFramework.ResidueGeometry.DisjointLeftFactTheory.spanIdentity_16 _ _ _ _).symm
   rw [mkRep E, mkRep E', (w.core P).isometryInProof.dist_eq]
   have hm := ZeroFreeHalfPlane.Cone.distLeMul_19 (w.sys P hP) ha (ϱ := 1) (fun α μ _ => ha1Impl α 0 μ) hE hEImpl

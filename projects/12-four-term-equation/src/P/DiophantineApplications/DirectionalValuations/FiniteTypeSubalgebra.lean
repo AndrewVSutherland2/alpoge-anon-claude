@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 namespace finiteTypeSubalgebra
 
@@ -1273,29 +1273,29 @@ theorem powIdentity_866 {K F : Type} [Field K] [Field F] [Algebra K F]
       (4 * (a 1 * δ (a 2) - δ (a 1) * a 2)) * hd
 
 theorem subLtPow_2 {F : Type} [Field F] (v : Valuation F Γ) (x y M M0 η P s : F)
-    (N maxWronskianRatio : Γ) (hs : s = 1 ∨ s = -1) (hx : v x = N) (hy : v y = N) (hxy : v (y - x) < N)
-    (hN : N ≠ 0) (hep : maxWronskianRatio ≠ 0) (h2 : v 2 < 1) (hM0Impl : v M0 ≤ maxWronskianRatio * N ^ 3) (hη : v η < N ^ 8)
-    (hP : v P ≤ maxWronskianRatio * N ^ 2) (hidImpl : x ^ 7 * M + s * y ^ 7 * M0 = η * P) :
-    v (M - M0) < maxWronskianRatio * N ^ 3 := by
-  have hE : 0 < maxWronskianRatio * N ^ 3 := zero_lt_iff.mpr (mul_ne_zero hep (pow_ne_zero _ hN))
-  have hE2Impl : 0 < maxWronskianRatio * N ^ 2 := zero_lt_iff.mpr (mul_ne_zero hep (pow_ne_zero _ hN))
+    (N epImpl : Γ) (hs : s = 1 ∨ s = -1) (hx : v x = N) (hy : v y = N) (hxy : v (y - x) < N)
+    (hN : N ≠ 0) (hep : epImpl ≠ 0) (h2 : v 2 < 1) (hM0Impl : v M0 ≤ epImpl * N ^ 3) (hη : v η < N ^ 8)
+    (hP : v P ≤ epImpl * N ^ 2) (hidImpl : x ^ 7 * M + s * y ^ 7 * M0 = η * P) :
+    v (M - M0) < epImpl * N ^ 3 := by
+  have hE : 0 < epImpl * N ^ 3 := zero_lt_iff.mpr (mul_ne_zero hep (pow_ne_zero _ hN))
+  have hE2Impl : 0 < epImpl * N ^ 2 := zero_lt_iff.mpr (mul_ne_zero hep (pow_ne_zero _ hN))
   have extInProof_21 : 0 < N ^ 7 := zero_lt_iff.mpr (pow_ne_zero _ hN)
   have hvs : v s = 1 := by rcases hs with rfl | rfl <;> simp
-  have e1 : N ^ 8 * (maxWronskianRatio * N ^ 2) = N ^ 7 * (maxWronskianRatio * N ^ 3) := by
+  have e1 : N ^ 8 * (epImpl * N ^ 2) = N ^ 7 * (epImpl * N ^ 3) := by
     have a1 : N ^ 8 = N ^ 7 * N := pow_succ N 7
     have a2 : N ^ 3 = N ^ 2 * N := pow_succ N 2
     rw [a1, a2]; ac_rfl
-  have hA : v (η * P) < N ^ 7 * (maxWronskianRatio * N ^ 3) := by
+  have hA : v (η * P) < N ^ 7 * (epImpl * N ^ 3) := by
     rw [map_mul, ← e1]
     exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left hP zero_le) (mul_lt_mul_of_pos_right hη hE2Impl)
-  have hB : v (s * (y ^ 7 - x ^ 7) * M0) < N ^ 7 * (maxWronskianRatio * N ^ 3) := by
+  have hB : v (s * (y ^ 7 - x ^ 7) * M0) < N ^ 7 * (epImpl * N ^ 3) := by
     rw [map_mul, map_mul, hvs, one_mul]
     have hd := powStrictBound_120 v y x N hy.le hx.le hxy 7 (by norm_num)
     exact lt_of_le_of_lt (mul_le_mul_of_nonneg_left hM0Impl zero_le) (mul_lt_mul_of_pos_right hd hE)
-  have hC : v (M + s * M0) < maxWronskianRatio * N ^ 3 := by
+  have hC : v (M + s * M0) < epImpl * N ^ 3 := by
     have e2 : x ^ 7 * (M + s * M0) = η * P - s * (y ^ 7 - x ^ 7) * M0 := by
       rw [← hidImpl]; ring
-    have h3 : v (x ^ 7 * (M + s * M0)) < N ^ 7 * (maxWronskianRatio * N ^ 3) := by
+    have h3 : v (x ^ 7 * (M + s * M0)) < N ^ 7 * (epImpl * N ^ 3) := by
       rw [e2]; exact lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt hA hB)
     rw [map_mul, map_pow, hx] at h3
     exact (mul_lt_mul_iff_right₀ extInProof_21).mp h3
@@ -5912,79 +5912,79 @@ theorem addLtB_3 {F : Type} [Field F] (w : Valuation F Γ) (h2 : w 2 < 1) {x y :
     _ < 1 * B := mul_lt_mul_of_pos_right h2 (lt_of_le_of_lt zero_le h)
     _ = B := one_mul B
 
-theorem powIdentity_570 {F : Type} [Field F] (w : Valuation F Γ) (N maxWronskianRatio : Γ)
-    (hN : 0 < N) (hep : 0 < maxWronskianRatio) (h2 : w 2 < 1)
+theorem powIdentity_570 {F : Type} [Field F] (w : Valuation F Γ) (N epImpl : Γ)
+    (hN : 0 < N) (hep : 0 < epImpl) (h2 : w 2 < 1)
     (c0 c1 c2 c3Impl hMulEqMulNonneg_44 hMulIdentity_33 hMulEqBy_93 IsNoetherianRingIsAlgebraicCondition valuationSubringInProof_4 MatrixIntermediateFieldCondition_4 m0 m1 prodEqMul maxLeMaxRightMap : F)
     (hc0 : w c0 < N) (hc1 : w c1 = N) (hc2Impl : w c2 = N) (hc3 : w c3Impl = N)
-    (hPowBound_125 : w hMulEqMulNonneg_44 ≤ maxWronskianRatio * N ^ 2) (hPowBound_103 : w hMulIdentity_33 ≤ maxWronskianRatio * N ^ 2) (hPowBound_129 : w hMulEqBy_93 ≤ maxWronskianRatio * N ^ 2)
-    (hQ1Impl : w IsNoetherianRingIsAlgebraicCondition ≤ maxWronskianRatio * N ^ 2) (hQ2Impl : w valuationSubringInProof_4 ≤ maxWronskianRatio * N ^ 2) (hPowBound_80 : w MatrixIntermediateFieldCondition_4 ≤ maxWronskianRatio * N ^ 2)
-    (regularOnAlgebraMap_2 : w hMulEqMulNonneg_44 < maxWronskianRatio * N ^ 2 → w hMulIdentity_33 < maxWronskianRatio * N ^ 2 → w hMulEqBy_93 < maxWronskianRatio * N ^ 2 →
-      w IsNoetherianRingIsAlgebraicCondition < maxWronskianRatio * N ^ 2 → w valuationSubringInProof_4 < maxWronskianRatio * N ^ 2 → w MatrixIntermediateFieldCondition_4 < maxWronskianRatio * N ^ 2 → False)
+    (hPowBound_125 : w hMulEqMulNonneg_44 ≤ epImpl * N ^ 2) (hPowBound_103 : w hMulIdentity_33 ≤ epImpl * N ^ 2) (hPowBound_129 : w hMulEqBy_93 ≤ epImpl * N ^ 2)
+    (hQ1Impl : w IsNoetherianRingIsAlgebraicCondition ≤ epImpl * N ^ 2) (hQ2Impl : w valuationSubringInProof_4 ≤ epImpl * N ^ 2) (hPowBound_80 : w MatrixIntermediateFieldCondition_4 ≤ epImpl * N ^ 2)
+    (regularOnAlgebraMap_2 : w hMulEqMulNonneg_44 < epImpl * N ^ 2 → w hMulIdentity_33 < epImpl * N ^ 2 → w hMulEqBy_93 < epImpl * N ^ 2 →
+      w IsNoetherianRingIsAlgebraicCondition < epImpl * N ^ 2 → w valuationSubringInProof_4 < epImpl * N ^ 2 → w MatrixIntermediateFieldCondition_4 < epImpl * N ^ 2 → False)
     (hValuationSubringEqMul : c1 * valuationSubringInProof_4 - c2 * IsNoetherianRingIsAlgebraicCondition = c0 * hMulEqMulNonneg_44) (hMulIdentity_105 : c1 * MatrixIntermediateFieldCondition_4 - c3Impl * IsNoetherianRingIsAlgebraicCondition = c0 * hMulIdentity_33)
     (hValuationSubringEqMul_2 : c2 * MatrixIntermediateFieldCondition_4 - c3Impl * valuationSubringInProof_4 = c0 * hMulEqBy_93)
-    (hm0 : w m0 ≤ maxWronskianRatio * N ^ 3) (hm1 : w m1 < maxWronskianRatio * N ^ 3) (hm2Impl : w prodEqMul < maxWronskianRatio * N ^ 3)
-    (hMBound : w (maxLeMaxRightMap ^ 2 + c1 * c2 * IsNoetherianRingIsAlgebraicCondition * valuationSubringInProof_4) < maxWronskianRatio ^ 2 * N ^ 6)
-    (detFinThree_20 : w (c0 * m0) < maxWronskianRatio * N ^ 4 → w (c1 * m1) < maxWronskianRatio * N ^ 4 → w (c2 * prodEqMul) < maxWronskianRatio * N ^ 4 →
-      w (c3Impl * maxLeMaxRightMap) < maxWronskianRatio * N ^ 4)
-    (hL1Impl : w (c2 ^ 7 * hMulEqMulNonneg_44 + c3Impl ^ 7 * hMulIdentity_33) < N ^ 7 * (maxWronskianRatio * N ^ 2))
-    (hL2 : w (c1 ^ 7 * hMulEqMulNonneg_44 + c3Impl ^ 7 * hMulEqBy_93) < N ^ 7 * (maxWronskianRatio * N ^ 2))
+    (hm0 : w m0 ≤ epImpl * N ^ 3) (hm1 : w m1 < epImpl * N ^ 3) (hm2Impl : w prodEqMul < epImpl * N ^ 3)
+    (hMBound : w (maxLeMaxRightMap ^ 2 + c1 * c2 * IsNoetherianRingIsAlgebraicCondition * valuationSubringInProof_4) < epImpl ^ 2 * N ^ 6)
+    (detFinThree_20 : w (c0 * m0) < epImpl * N ^ 4 → w (c1 * m1) < epImpl * N ^ 4 → w (c2 * prodEqMul) < epImpl * N ^ 4 →
+      w (c3Impl * maxLeMaxRightMap) < epImpl * N ^ 4)
+    (hL1Impl : w (c2 ^ 7 * hMulEqMulNonneg_44 + c3Impl ^ 7 * hMulIdentity_33) < N ^ 7 * (epImpl * N ^ 2))
+    (hL2 : w (c1 ^ 7 * hMulEqMulNonneg_44 + c3Impl ^ 7 * hMulEqBy_93) < N ^ 7 * (epImpl * N ^ 2))
     (hU : w (c1 ^ 8 + c2 ^ 8 + c3Impl ^ 8) < N ^ 8) :
-    ∃ e : F, w e * N ^ 8 = maxWronskianRatio ∧
-      w (hMulEqMulNonneg_44 / (c1 * c2) - e * (c1 ^ 8 + c2 ^ 8)) < maxWronskianRatio ∧
-      w (hMulIdentity_33 / (c1 * c3Impl) - e * (c1 ^ 8 + c3Impl ^ 8)) < maxWronskianRatio ∧
-      w (hMulEqBy_93 / (c2 * c3Impl) - e * (c2 ^ 8 + c3Impl ^ 8)) < maxWronskianRatio := by
+    ∃ e : F, w e * N ^ 8 = epImpl ∧
+      w (hMulEqMulNonneg_44 / (c1 * c2) - e * (c1 ^ 8 + c2 ^ 8)) < epImpl ∧
+      w (hMulIdentity_33 / (c1 * c3Impl) - e * (c1 ^ 8 + c3Impl ^ 8)) < epImpl ∧
+      w (hMulEqBy_93 / (c2 * c3Impl) - e * (c2 ^ 8 + c3Impl ^ 8)) < epImpl := by
   have inlInr : N ≠ 0 := ne_of_gt hN
-  have hPowIdentity_927 : w hMulEqMulNonneg_44 = maxWronskianRatio * N ^ 2 ∨ w hMulIdentity_33 = maxWronskianRatio * N ^ 2 ∨ w hMulEqBy_93 = maxWronskianRatio * N ^ 2 ∨
-      w IsNoetherianRingIsAlgebraicCondition = maxWronskianRatio * N ^ 2 ∨ w valuationSubringInProof_4 = maxWronskianRatio * N ^ 2 ∨ w MatrixIntermediateFieldCondition_4 = maxWronskianRatio * N ^ 2 := by
+  have hPowIdentity_927 : w hMulEqMulNonneg_44 = epImpl * N ^ 2 ∨ w hMulIdentity_33 = epImpl * N ^ 2 ∨ w hMulEqBy_93 = epImpl * N ^ 2 ∨
+      w IsNoetherianRingIsAlgebraicCondition = epImpl * N ^ 2 ∨ w valuationSubringInProof_4 = epImpl * N ^ 2 ∨ w MatrixIntermediateFieldCondition_4 = epImpl * N ^ 2 := by
     by_contra hn
     simp only [not_or] at hn
     exact regularOnAlgebraMap_2 (lt_of_le_of_ne hPowBound_125 hn.1) (lt_of_le_of_ne hPowBound_103 hn.2.1)
       (lt_of_le_of_ne hPowBound_129 hn.2.2.1) (lt_of_le_of_ne hQ1Impl hn.2.2.2.1)
       (lt_of_le_of_ne hQ2Impl hn.2.2.2.2.1) (lt_of_le_of_ne hPowBound_80 hn.2.2.2.2.2)
-  have hE0 : 0 < maxWronskianRatio * N ^ 2 := mul_pos hep (pow_pos hN 2)
-  have heightLeFinrank : ∀ P : F, w P ≤ maxWronskianRatio * N ^ 2 → w (c0 * P) < N * (maxWronskianRatio * N ^ 2) := fun P hP => by
+  have hE0 : 0 < epImpl * N ^ 2 := mul_pos hep (pow_pos hN 2)
+  have heightLeFinrank : ∀ P : F, w P ≤ epImpl * N ^ 2 → w (c0 * P) < N * (epImpl * N ^ 2) := fun P hP => by
     rw [map_mul]; exact mulStrictBound_40 hc0 hP hE0
-  have e4 : N * (maxWronskianRatio * N ^ 3) = maxWronskianRatio * N ^ 4 := by
+  have e4 : N * (epImpl * N ^ 3) = epImpl * N ^ 4 := by
     simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-  have hByIdentity_112 : w IsNoetherianRingIsAlgebraicCondition = maxWronskianRatio * N ^ 2 → w valuationSubringInProof_4 = maxWronskianRatio * N ^ 2 → False := by
+  have hByIdentity_112 : w IsNoetherianRingIsAlgebraicCondition = epImpl * N ^ 2 → w valuationSubringInProof_4 = epImpl * N ^ 2 → False := by
     intro e1 e2
-    have hT : w (c1 * c2 * IsNoetherianRingIsAlgebraicCondition * valuationSubringInProof_4) = maxWronskianRatio ^ 2 * N ^ 6 := by
+    have hT : w (c1 * c2 * IsNoetherianRingIsAlgebraicCondition * valuationSubringInProof_4) = epImpl ^ 2 * N ^ 6 := by
       rw [map_mul, map_mul, map_mul, hc1, hc2Impl, e1, e2]
       simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-    have hMulLeMulOfNonnegLeftIdentity_13 : maxWronskianRatio * N ^ 3 ≤ w maxLeMaxRightMap := by
+    have hMulLeMulOfNonnegLeftIdentity_13 : epImpl * N ^ 3 ≤ w maxLeMaxRightMap := by
       by_contra hlt
       replace hlt := not_le.mp hlt
-      have hsq : w (maxLeMaxRightMap ^ 2) < maxWronskianRatio ^ 2 * N ^ 6 := by
+      have hsq : w (maxLeMaxRightMap ^ 2) < epImpl ^ 2 * N ^ 6 := by
         rw [map_pow]
-        calc w maxLeMaxRightMap ^ 2 < (maxWronskianRatio * N ^ 3) ^ 2 := pow_lt_pow_left₀ hlt zero_le two_ne_zero
-          _ = maxWronskianRatio ^ 2 * N ^ 6 := by rw [mul_pow, ← pow_mul]
+        calc w maxLeMaxRightMap ^ 2 < (epImpl * N ^ 3) ^ 2 := pow_lt_pow_left₀ hlt zero_le two_ne_zero
+          _ = epImpl ^ 2 * N ^ 6 := by rw [mul_pow, ← pow_mul]
       have e : c1 * c2 * IsNoetherianRingIsAlgebraicCondition * valuationSubringInProof_4 = (maxLeMaxRightMap ^ 2 + c1 * c2 * IsNoetherianRingIsAlgebraicCondition * valuationSubringInProof_4) - maxLeMaxRightMap ^ 2 := by ring
       have hh := Valuation.map_sub_lt w hMBound hsq
       rw [← e, hT] at hh
       exact lt_irrefl _ hh
-    have h0 : w (c0 * m0) < maxWronskianRatio * N ^ 4 := by
+    have h0 : w (c0 * m0) < epImpl * N ^ 4 := by
       rw [map_mul, ← e4]
       exact mulStrictBound_40 hc0 hm0 (mul_pos hep (pow_pos hN 3))
-    have h1 : w (c1 * m1) < maxWronskianRatio * N ^ 4 := by
+    have h1 : w (c1 * m1) < epImpl * N ^ 4 := by
       rw [map_mul, hc1, ← e4]; exact mul_lt_mul_of_pos_left hm1 hN
-    have h2' : w (c2 * prodEqMul) < maxWronskianRatio * N ^ 4 := by
+    have h2' : w (c2 * prodEqMul) < epImpl * N ^ 4 := by
       rw [map_mul, hc2Impl, ← e4]; exact mul_lt_mul_of_pos_left hm2Impl hN
     have h3 := detFinThree_20 h0 h1 h2'
     rw [map_mul, hc3, ← e4] at h3
     exact absurd h3 (not_lt.mpr (mul_le_mul_of_nonneg_left hMulLeMulOfNonnegLeftIdentity_13 zero_le))
-  have hMaxEqBy_8 : w IsNoetherianRingIsAlgebraicCondition = maxWronskianRatio * N ^ 2 → w valuationSubringInProof_4 = maxWronskianRatio * N ^ 2 :=
+  have hMaxEqBy_8 : w IsNoetherianRingIsAlgebraicCondition = epImpl * N ^ 2 → w valuationSubringInProof_4 = epImpl * N ^ 2 :=
     eIdentity_33 w inlInr hValuationSubringEqMul hc1 hc2Impl (heightLeFinrank _ hPowBound_125)
-  have hMaxEqBy_19 : w valuationSubringInProof_4 = maxWronskianRatio * N ^ 2 → w IsNoetherianRingIsAlgebraicCondition = maxWronskianRatio * N ^ 2 :=
+  have hMaxEqBy_19 : w valuationSubringInProof_4 = epImpl * N ^ 2 → w IsNoetherianRingIsAlgebraicCondition = epImpl * N ^ 2 :=
     eIdentity_33 w inlInr (by linear_combination -hValuationSubringEqMul : c2 * IsNoetherianRingIsAlgebraicCondition - c1 * valuationSubringInProof_4 = -(c0 * hMulEqMulNonneg_44))
       hc2Impl hc1 (by rw [Valuation.map_neg]; exact heightLeFinrank _ hPowBound_125)
-  have hMaxEqBy_17 : w MatrixIntermediateFieldCondition_4 = maxWronskianRatio * N ^ 2 → w IsNoetherianRingIsAlgebraicCondition = maxWronskianRatio * N ^ 2 :=
+  have hMaxEqBy_17 : w MatrixIntermediateFieldCondition_4 = epImpl * N ^ 2 → w IsNoetherianRingIsAlgebraicCondition = epImpl * N ^ 2 :=
     eIdentity_33 w inlInr (by linear_combination -hMulIdentity_105 : c3Impl * IsNoetherianRingIsAlgebraicCondition - c1 * MatrixIntermediateFieldCondition_4 = -(c0 * hMulIdentity_33))
       hc3 hc1 (by rw [Valuation.map_neg]; exact heightLeFinrank _ hPowBound_103)
-  have hMaxEqBy_15 : w MatrixIntermediateFieldCondition_4 = maxWronskianRatio * N ^ 2 → w valuationSubringInProof_4 = maxWronskianRatio * N ^ 2 :=
+  have hMaxEqBy_15 : w MatrixIntermediateFieldCondition_4 = epImpl * N ^ 2 → w valuationSubringInProof_4 = epImpl * N ^ 2 :=
     eIdentity_33 w inlInr (by linear_combination -hValuationSubringEqMul_2 : c3Impl * valuationSubringInProof_4 - c2 * MatrixIntermediateFieldCondition_4 = -(c0 * hMulEqBy_93))
       hc3 hc2Impl (by rw [Valuation.map_neg]; exact heightLeFinrank _ hPowBound_129)
   have extInProof_21 : N ^ 7 ≠ 0 := pow_ne_zero 7 inlInr
-  have hPowIdentity_414 : w hMulEqMulNonneg_44 = maxWronskianRatio * N ^ 2 := by
+  have hPowIdentity_414 : w hMulEqMulNonneg_44 = epImpl * N ^ 2 := by
     rcases hPowIdentity_927 with h | h | h | h | h | h
     · exact h
     · exact eIdentity_33 w extInProof_21 (x' := c3Impl ^ 7) (y' := -hMulIdentity_33)
@@ -6001,8 +6001,8 @@ theorem powIdentity_570 {F : Type} [Field F] (w : Valuation F Γ) (N maxWronskia
   have hInlInrDistinct_2 : c3Impl ≠ 0 := fun h => inlInr (by rw [← hc3, h, map_zero])
   obtain ⟨e, he⟩ : ∃ e, e = hMulEqMulNonneg_44 / (c1 * c2 * c3Impl ^ 8) := ⟨_, rfl⟩
   have hP : hMulEqMulNonneg_44 = e * (c1 * c2 * c3Impl ^ 8) := by rw [he]; field_simp
-  have hwe : w e * N ^ 8 = maxWronskianRatio := by
-    have hw : w e * (N ^ 8 * N ^ 2) = maxWronskianRatio * N ^ 2 := by
+  have hwe : w e * N ^ 8 = epImpl := by
+    have hw : w e * (N ^ 8 * N ^ 2) = epImpl * N ^ 2 := by
       rw [he, map_div₀, map_mul, map_mul, map_pow, hc1, hc2Impl, hc3, hPowIdentity_414]
       rw [show N ^ 8 * N ^ 2 = N * N * N ^ 8 by simp only [pow_succ, pow_zero, one_mul]; ac_rfl]
       exact div_mul_cancel₀ _ (mul_ne_zero (mul_ne_zero inlInr inlInr) (pow_ne_zero 8 inlInr))
@@ -6013,15 +6013,15 @@ theorem powIdentity_570 {F : Type} [Field F] (w : Valuation F Γ) (N maxWronskia
     have h0 : w e = 0 := le_antisymm (not_lt.mp h) zero_le
     rw [h0, zero_mul] at hwe
     exact hep.ne hwe
-  have heU : w (e * (c1 ^ 8 + c2 ^ 8 + c3Impl ^ 8)) < maxWronskianRatio := by
+  have heU : w (e * (c1 ^ 8 + c2 ^ 8 + c3Impl ^ 8)) < epImpl := by
     rw [map_mul, ← hwe]; exact mul_lt_mul_of_pos_left hU hByIdentity_847
-  have h2InProof_5 : w (2 * (e * c3Impl ^ 8)) < maxWronskianRatio := by
+  have h2InProof_5 : w (2 * (e * c3Impl ^ 8)) < epImpl := by
     rw [map_mul, map_mul, map_pow, hc3, hwe]; exact mul_lt_of_lt_one_left hep h2
-  have hR : ∀ (R c : F), w c = N → w R < N ^ 7 * (maxWronskianRatio * N ^ 2) → w (R / (c * c3Impl ^ 8)) < maxWronskianRatio := by
+  have hR : ∀ (R c : F), w c = N → w R < N ^ 7 * (epImpl * N ^ 2) → w (R / (c * c3Impl ^ 8)) < epImpl := by
     intro R c hc hR'
     rw [map_div₀, map_mul, map_pow, hc, hc3, div_lt_iff₀ (mul_pos hN (pow_pos hN 8))]
-    calc w R < N ^ 7 * (maxWronskianRatio * N ^ 2) := hR'
-      _ = maxWronskianRatio * (N * N ^ 8) := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
+    calc w R < N ^ 7 * (epImpl * N ^ 2) := hR'
+      _ = epImpl * (N * N ^ 8) := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
   refine ⟨e, hwe, ?_, ?_, ?_⟩
   · rw [show hMulEqMulNonneg_44 / (c1 * c2) - e * (c1 ^ 8 + c2 ^ 8) =
         -(e * (c1 ^ 8 + c2 ^ 8 + c3Impl ^ 8)) + 2 * (e * c3Impl ^ 8) by rw [hP]; field_simp; ring]
@@ -6149,31 +6149,31 @@ theorem powStrictBound_102 {K F : Type} [Field K] [Field F] [Algebra K F]
 
 theorem powStrictBound_72 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) (k : Fin 4)
-    (N maxWronskianRatio : Γ) (hN : 0 < N) (hep : 0 < maxWronskianRatio) (hle : ∀ i, w (a i) ≤ N)
-    (hplImpl : ∀ i j, w (coordinateWronskian D a i j) ≤ maxWronskianRatio * N ^ 2)
+    (N epImpl : Γ) (hN : 0 < N) (hep : 0 < epImpl) (hle : ∀ i, w (a i) ≤ N)
+    (hplImpl : ∀ i j, w (coordinateWronskian D a i j) ≤ epImpl * N ^ 2)
     (hnuImpl : w (scaledDifferentialMinor D δ (equivPermLam k a) 0 ^ 2 + equivPermLam k a 1 * equivPermLam k a 2 * coordinateWronskian D (equivPermLam k a) 1 3 *
-      coordinateWronskian D (equivPermLam k a) 2 3) < maxWronskianRatio ^ 2 * N ^ 6)
-    (hsmImpl : w (equivPermLam k a 1) < N ∨ w (equivPermLam k a 2) < N) : w (scaledDifferentialMinor D δ a k) < maxWronskianRatio * N ^ 3 := by
+      coordinateWronskian D (equivPermLam k a) 2 3) < epImpl ^ 2 * N ^ 6)
+    (hsmImpl : w (equivPermLam k a 1) < N ∨ w (equivPermLam k a 2) < N) : w (scaledDifferentialMinor D δ a k) < epImpl * N ^ 3 := by
   have hb : ∀ i, w (equivPermLam k a i) ≤ N := fun i => by
     obtain ⟨j, hj⟩ := existsFinCases a k i
     rw [hj]; exact hle j
-  have hp : ∀ i j, w (coordinateWronskian D (equivPermLam k a) i j) ≤ maxWronskianRatio * N ^ 2 := fun i j => by
+  have hp : ∀ i j, w (coordinateWronskian D (equivPermLam k a) i j) ≤ epImpl * N ^ 2 := fun i j => by
     obtain ⟨i', hi⟩ := existsFinCases a k i
     obtain ⟨j', hj⟩ := existsFinCases a k j
     unfold coordinateWronskian; rw [hi, hj]; exact hplImpl i' j'
-  have hE : 0 < maxWronskianRatio * N ^ 2 := mul_pos hep (pow_pos hN 2)
+  have hE : 0 < epImpl * N ^ 2 := mul_pos hep (pow_pos hN 2)
   have h12 : w (equivPermLam k a 1 * equivPermLam k a 2) < N * N := by
     rw [map_mul]
     rcases hsmImpl with h | h
     · exact mulStrictBound_40 h (hb 2) hN
     · rw [mul_comm (w _)]; exact mulStrictBound_40 h (hb 1) hN
   have hT : w (equivPermLam k a 1 * equivPermLam k a 2 * coordinateWronskian D (equivPermLam k a) 1 3 * coordinateWronskian D (equivPermLam k a) 2 3) <
-      maxWronskianRatio ^ 2 * N ^ 6 := by
+      epImpl ^ 2 * N ^ 6 := by
     rw [map_mul, map_mul]
-    calc _ < N * N * (maxWronskianRatio * N ^ 2) * (maxWronskianRatio * N ^ 2) :=
+    calc _ < N * N * (epImpl * N ^ 2) * (epImpl * N ^ 2) :=
           mulStrictBound_40 (mulStrictBound_40 h12 (hp 1 3) hE) (hp 2 3) hE
-      _ = maxWronskianRatio ^ 2 * N ^ 6 := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-  have hsq : w (scaledDifferentialMinor D δ a k ^ 2) < maxWronskianRatio ^ 2 * N ^ 6 := by
+      _ = epImpl ^ 2 * N ^ 6 := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
+  have hsq : w (scaledDifferentialMinor D δ a k ^ 2) < epImpl ^ 2 * N ^ 6 := by
     rw [← powIdentity_1089 D δ a k,
       show scaledDifferentialMinor D δ (equivPermLam k a) 0 ^ 2 = (scaledDifferentialMinor D δ (equivPermLam k a) 0 ^ 2 + equivPermLam k a 1 * equivPermLam k a 2 *
         coordinateWronskian D (equivPermLam k a) 1 3 * coordinateWronskian D (equivPermLam k a) 2 3) - equivPermLam k a 1 * equivPermLam k a 2 *
@@ -6186,26 +6186,26 @@ theorem powStrictBound_72 {K F : Type} [Field K] [Field F] [Algebra K F]
   exact absurd hsq (not_lt.mpr h')
 
 theorem powStrictBound_111 {K F : Type} [Field K] [Field F] [Algebra K F] [CharZero F]
-    (D : Derivation K F F) (w : Valuation F Γ) (a : Fin 4 → F) (N maxWronskianRatio : Γ) (hN : 0 < N)
-    (hep : 0 < maxWronskianRatio) (h2 : w 2 < 1) (hle : ∀ i, w (a i) ≤ N)
-    (hplImpl : ∀ i j, w (coordinateWronskian D a i j) ≤ maxWronskianRatio * N ^ 2) (heq : a 0 ^ 8 + a 3 ^ 8 = a 1 ^ 8 + a 2 ^ 8)
+    (D : Derivation K F F) (w : Valuation F Γ) (a : Fin 4 → F) (N epImpl : Γ) (hN : 0 < N)
+    (hep : 0 < epImpl) (h2 : w 2 < 1) (hle : ∀ i, w (a i) ≤ N)
+    (hplImpl : ∀ i j, w (coordinateWronskian D a i j) ≤ epImpl * N ^ 2) (heq : a 0 ^ 8 + a 3 ^ 8 = a 1 ^ 8 + a 2 ^ 8)
     (r s : Fin 4) (hs : w (a s) < N) (X : F)
     (hX : X = a 0 ^ 7 * coordinateWronskian D a r 0 + a 1 ^ 7 * coordinateWronskian D a r 1 + a 2 ^ 7 * coordinateWronskian D a r 2 +
-      a 3 ^ 7 * coordinateWronskian D a r 3 - a s ^ 7 * coordinateWronskian D a r s) : w X < N ^ 7 * (maxWronskianRatio * N ^ 2) := by
-  have hE : 0 < N ^ 7 * (maxWronskianRatio * N ^ 2) := mul_pos (pow_pos hN 7) (mul_pos hep (pow_pos hN 2))
-  have htermImpl : ∀ l, w (a l ^ 7 * coordinateWronskian D a r l) ≤ N ^ 7 * (maxWronskianRatio * N ^ 2) := fun l => by
+      a 3 ^ 7 * coordinateWronskian D a r 3 - a s ^ 7 * coordinateWronskian D a r s) : w X < N ^ 7 * (epImpl * N ^ 2) := by
+  have hE : 0 < N ^ 7 * (epImpl * N ^ 2) := mul_pos (pow_pos hN 7) (mul_pos hep (pow_pos hN 2))
+  have htermImpl : ∀ l, w (a l ^ 7 * coordinateWronskian D a r l) ≤ N ^ 7 * (epImpl * N ^ 2) := fun l => by
     rw [map_mul, map_pow]
     exact mul_le_mul' (pow_le_pow_left₀ zero_le (hle l) 7) (hplImpl r l)
   have hsum : w (a 0 ^ 7 * coordinateWronskian D a r 0 + a 1 ^ 7 * coordinateWronskian D a r 1 + a 2 ^ 7 * coordinateWronskian D a r 2 +
-      a 3 ^ 7 * coordinateWronskian D a r 3) < N ^ 7 * (maxWronskianRatio * N ^ 2) := by
+      a 3 ^ 7 * coordinateWronskian D a r 3) < N ^ 7 * (epImpl * N ^ 2) := by
     rw [show a 0 ^ 7 * coordinateWronskian D a r 0 + a 1 ^ 7 * coordinateWronskian D a r 1 + a 2 ^ 7 * coordinateWronskian D a r 2 +
         a 3 ^ 7 * coordinateWronskian D a r 3 = 2 * (a 1 ^ 7 * coordinateWronskian D a r 1 + a 2 ^ 7 * coordinateWronskian D a r 2) by
         linear_combination powEqZero_59 D a heq r, map_mul]
     calc w 2 * w (a 1 ^ 7 * coordinateWronskian D a r 1 + a 2 ^ 7 * coordinateWronskian D a r 2) ≤
-          w 2 * (N ^ 7 * (maxWronskianRatio * N ^ 2)) :=
+          w 2 * (N ^ 7 * (epImpl * N ^ 2)) :=
           mul_le_mul_of_nonneg_left (Valuation.map_add_le _ (htermImpl 1) (htermImpl 2)) zero_le
-      _ < N ^ 7 * (maxWronskianRatio * N ^ 2) := mul_lt_of_lt_one_left hE h2
-  have finsuppSingle_53 : w (a s ^ 7 * coordinateWronskian D a r s) < N ^ 7 * (maxWronskianRatio * N ^ 2) := by
+      _ < N ^ 7 * (epImpl * N ^ 2) := mul_lt_of_lt_one_left hE h2
+  have finsuppSingle_53 : w (a s ^ 7 * coordinateWronskian D a r s) < N ^ 7 * (epImpl * N ^ 2) := by
     rw [map_mul, map_pow]
     exact mulStrictBound_40 (pow_lt_pow_left₀ hs zero_le (by norm_num)) (hplImpl r s)
       (mul_pos hep (pow_pos hN 2))
@@ -6229,19 +6229,19 @@ theorem powStrictBound_132 {F : Type} [Field F] (w : Valuation F Γ) (a : Fin 4 
     (by rw [map_pow]; exact pow_lt_pow_left₀ hs zero_le (by norm_num))
 
 theorem powIdentity_1066 {K F : Type} [Field K] [Field F] [Algebra K F]
-    (D : Derivation K F F) (w : Valuation F Γ) (a : Fin 4 → F) (N maxWronskianRatio : Γ) (hep : 0 < maxWronskianRatio)
-    (h2 : w 2 < 1) (e : F) (hwe : w e * N ^ 8 = maxWronskianRatio) (i j k : Fin 4) (hk : w (a k) = N)
+    (D : Derivation K F F) (w : Valuation F Γ) (a : Fin 4 → F) (N epImpl : Γ) (hep : 0 < epImpl)
+    (h2 : w 2 < 1) (e : F) (hwe : w e * N ^ 8 = epImpl) (i j k : Fin 4) (hk : w (a k) = N)
     (hU : w (a i ^ 8 + a j ^ 8 + a k ^ 8) < N ^ 8)
-    (hT : w (coordinateWronskian D a i j / (a i * a j) - e * (a i ^ 8 + a j ^ 8)) < maxWronskianRatio) :
+    (hT : w (coordinateWronskian D a i j / (a i * a j) - e * (a i ^ 8 + a j ^ 8)) < epImpl) :
     (w (a i ^ 8 + a j ^ 8) = N ^ 8 ∧
-      w (coordinateWronskian D a i j / (a i * a j) - e * (a i ^ 8 + a j ^ 8)) < maxWronskianRatio) ∧
+      w (coordinateWronskian D a i j / (a i * a j) - e * (a i ^ 8 + a j ^ 8)) < epImpl) ∧
     (w (a j ^ 8 + a i ^ 8) = N ^ 8 ∧
-      w (coordinateWronskian D a j i / (a j * a i) - e * (a j ^ 8 + a i ^ 8)) < maxWronskianRatio) := by
+      w (coordinateWronskian D a j i / (a j * a i) - e * (a j ^ 8 + a i ^ 8)) < epImpl) := by
   have hKBound_2 : w (a k ^ 8) = N ^ 8 := by rw [map_pow, hk]
   have hij : w (a i ^ 8 + a j ^ 8) = N ^ 8 := by
     rw [show a i ^ 8 + a j ^ 8 = (a i ^ 8 + a j ^ 8 + a k ^ 8) - a k ^ 8 by ring,
       Valuation.map_sub_eq_of_lt_right _ (by rw [hKBound_2]; exact hU), hKBound_2]
-  have h2InProof_5 : w (2 * (e * (a i ^ 8 + a j ^ 8))) < maxWronskianRatio := by
+  have h2InProof_5 : w (2 * (e * (a i ^ 8 + a j ^ 8))) < epImpl := by
     rw [map_mul, map_mul, hij, hwe]; exact mul_lt_of_lt_one_left hep h2
   refine ⟨⟨hij, hT⟩, ⟨by rw [add_comm]; exact hij, ?_⟩⟩
   rw [show coordinateWronskian D a j i / (a j * a i) - e * (a j ^ 8 + a i ^ 8) =
@@ -7126,10 +7126,10 @@ theorem powBoundInProof_1643 (arithmeticAllDegreesForm : ValuationSubmonoidCondi
       (by rw [hb0Impl, hb1, ← hcd, h0, mul_comm]) (hs.ne 0) (hs.ne c)   hL hR hR' hP0
       (by rw [hb0Impl, hb1, ← hcd]; exact powStrictBound_100 S a                   inlInr h1.1 c d) hpos
 
-theorem powBoundInProof_1278 (ε N m r p q maxWronskianRatio powBoundSubmodule submoduleInProof_20 X : Γ) (hN : N ≠ 0) (hm : m ≠ 0)
-    (hr : r ≠ 0) (hep : ε * N ^ 8 * m * N ≤ maxWronskianRatio * N ^ 2) (hnb : powBoundSubmodule * N ^ 8 = r ^ 2)
+theorem powBoundInProof_1278 (ε N m r p q epImpl powBoundSubmodule submoduleInProof_20 X : Γ) (hN : N ≠ 0) (hm : m ≠ 0)
+    (hr : r ≠ 0) (hep : ε * N ^ 8 * m * N ≤ epImpl * N ^ 2) (hnb : powBoundSubmodule * N ^ 8 = r ^ 2)
     (h4 : submoduleInProof_20 * m ^ 8 ≤ r ^ 2)
-    (hZImpl : maxWronskianRatio ^ 4 * powBoundSubmodule ^ 2 / ((m / N) ^ 4 * max powBoundSubmodule (submoduleInProof_20 * (m / N) ^ 8)) ≤ X ^ 2)
+    (hZImpl : epImpl ^ 4 * powBoundSubmodule ^ 2 / ((m / N) ^ 4 * max powBoundSubmodule (submoduleInProof_20 * (m / N) ^ 8)) ≤ X ^ 2)
     (hp : p ≤ N ^ 4) (hq : q ≤ N ^ 4) (hr4 : r ≤ N ^ 4) :
     ε ^ 2 * p ^ 2 * r * q ≤ X ∧ ε ^ 2 * p * r ^ 2 * q ≤ X := by
   have hNDistinct : (0 : Γ) < N ^ 8 := zero_lt_iff.mpr (pow_ne_zero _ hN)
@@ -7143,13 +7143,13 @@ theorem powBoundInProof_1278 (ε N m r p q maxWronskianRatio powBoundSubmodule s
     exact h4
   rw [hmxImpl] at hZImpl
   have ht : m / N ≠ 0 := div_ne_zero hm hN
-  have valuationEp : ε * N ^ 8 * (m / N) ≤ maxWronskianRatio := by
+  have valuationEp : ε * N ^ 8 * (m / N) ≤ epImpl := by
     have hN2 : (0 : Γ) < N ^ 2 := zero_lt_iff.mpr (pow_ne_zero _ hN)
     rw [← mul_le_mul_iff_left₀ hN2]
     calc ε * N ^ 8 * (m / N) * N ^ 2 = ε * N ^ 8 * (m / N * N) * N := by
           rw [pow_two]; ac_rfl
       _ = ε * N ^ 8 * m * N := by rw [div_mul_cancel₀ _ hN]
-      _ ≤ maxWronskianRatio * N ^ 2 := hep
+      _ ≤ epImpl * N ^ 2 := hep
   generalize m / N = t at hZImpl valuationEp ht
   have hden : (0 : Γ) < t ^ 4 * powBoundSubmodule := zero_lt_iff.mpr (mul_ne_zero (pow_ne_zero _ ht) hNbNonneg)
   have hG : (ε ^ 2 * N ^ 4 * (r * N ^ 4) * N ^ 4) ^ 2 ≤ X ^ 2 := by
@@ -7160,7 +7160,7 @@ theorem powBoundInProof_1278 (ε N m r p q maxWronskianRatio powBoundSubmodule s
           simp only [pow_succ, pow_zero, one_mul]; ac_rfl
       _ = (ε * N ^ 8 * t) ^ 4 * powBoundSubmodule ^ 2 := by
           rw [← hnb]; simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-      _ ≤ maxWronskianRatio ^ 4 * powBoundSubmodule ^ 2 := mul_le_mul' (pow_le_pow_left₀ zero_le valuationEp 4) le_rfl
+      _ ≤ epImpl ^ 4 * powBoundSubmodule ^ 2 := mul_le_mul' (pow_le_pow_left₀ zero_le valuationEp 4) le_rfl
   have hG' := (pow_le_pow_iff_left₀ zero_le zero_le two_ne_zero).mp hG
   constructor
   · refine le_trans ?_ hG'
@@ -8174,8 +8174,8 @@ theorem valueNeZero_511 {F : Type} [Field F] (w : Valuation F Γ) (a : Fin 4 →
   rw [h0] at h
   exact ha ((Valuation.zero_iff _).mp (le_antisymm h zero_le))
 
-theorem powBoundInProof_1598 (A M r maxWronskianRatio X p q : Γ) (hM : M ≠ 0) (hp : p ≤ M) (hq : q ≤ M)
-    (h1 : A * M ^ 2 ≤ maxWronskianRatio) (h2 : maxWronskianRatio ^ 4 * (r ^ 2 / M ^ 2) ≤ X ^ 2) :
+theorem powBoundInProof_1598 (A M r epImpl X p q : Γ) (hM : M ≠ 0) (hp : p ≤ M) (hq : q ≤ M)
+    (h1 : A * M ^ 2 ≤ epImpl) (h2 : epImpl ^ 4 * (r ^ 2 / M ^ 2) ≤ X ^ 2) :
     A ^ 2 * p ^ 2 * q * r ≤ X ∧ A ^ 2 * p * q ^ 2 * r ≤ X := by
   have e : (A * M ^ 2) ^ 4 * (r ^ 2 / M ^ 2) = (A ^ 2 * M ^ 2 * M * r) ^ 2 := by
     rw [← mul_div_assoc, div_eq_iff (pow_ne_zero 2 hM)]
@@ -9916,42 +9916,42 @@ theorem powLtMul_2 (r p e N : Γ) (hr : r ≠ 0) (he : e ≠ 0) (hp : p ≠ 0)
   rw [e1]
   exact mul_lt_of_lt_one_right (zero_lt_iff.mpr (mul_ne_zero (mul_ne_zero hp he) hr)) hlt
 
-theorem mulStrictBound_28 {F : Type} [Field F] (w : Valuation F Γ) (N maxWronskianRatio : Γ)
+theorem mulStrictBound_28 {F : Type} [Field F] (w : Valuation F Γ) (N epImpl : Γ)
     (n R P e m u s x y t : F) (hN : N ≠ 0) (h2 : w 2 < 1) (hR : w R = N ^ 4) (hP : w P = N ^ 4)
-    (he : w e * N ^ 8 = maxWronskianRatio) (hep : maxWronskianRatio ≠ 0) (hx : w x = N) (hy : w y = N) (ht : w t = N)
+    (he : w e * N ^ 8 = epImpl) (hep : epImpl ≠ 0) (hx : w x = N) (hy : w y = N) (ht : w t = N)
     (hx0 : x ≠ 0) (hy0 : y ≠ 0)
-    (algebraMapInProof_155 : w (n * R - P * (t * m)) < maxWronskianRatio * N ^ 7) (hm : w (m / (x * y) - e * u) < maxWronskianRatio)
+    (algebraMapInProof_155 : w (n * R - P * (t * m)) < epImpl * N ^ 7) (hm : w (m / (x * y) - e * u) < epImpl)
     (hu : u - R ^ 2 = 2 * s) (hs : w s ≤ N ^ 8) :
-    w (n - P * e * R * (x * y * t)) < maxWronskianRatio * w (x * y * t) := by
+    w (n - P * e * R * (x * y * t)) < epImpl * w (x * y * t) := by
   have hR0Impl : R ≠ 0 := by intro h0; rw [h0, map_zero] at hR; exact pow_ne_zero 4 hN hR.symm
   have hMulNeMulNeZero_9 : w (x * y * t) = N ^ 3 := by
     rw [map_mul, map_mul, hx, hy, ht]; simp only [pow_succ, pow_zero, one_mul]
   have key : n - P * e * R * (x * y * t) = ((n * R - P * (t * m)) +
       P * t * (x * y) * (m / (x * y) - e * u) + P * (x * y * t) * e * (2 * s)) / R := by
     rw [← hu]; field_simp; ring
-  have hPowEqZeroLtIff_3 : 0 < maxWronskianRatio * N ^ 7 := zero_lt_iff.mpr (mul_ne_zero hep (pow_ne_zero _ hN))
-  have b2Impl : w (P * t * (x * y) * (m / (x * y) - e * u)) < maxWronskianRatio * N ^ 7 := by
+  have hPowEqZeroLtIff_3 : 0 < epImpl * N ^ 7 := zero_lt_iff.mpr (mul_ne_zero hep (pow_ne_zero _ hN))
+  have b2Impl : w (P * t * (x * y) * (m / (x * y) - e * u)) < epImpl * N ^ 7 := by
     rw [map_mul, map_mul, map_mul, map_mul, hP, ht, hx, hy]
     calc N ^ 4 * N * (N * N) * w (m / (x * y) - e * u) = N ^ 7 * w (m / (x * y) - e * u) := by
           simp only [pow_succ, pow_zero, one_mul, mul_assoc]
-      _ < N ^ 7 * maxWronskianRatio := mul_lt_mul_of_pos_left hm (zero_lt_iff.mpr (pow_ne_zero _ hN))
-      _ = maxWronskianRatio * N ^ 7 := mul_comm _ _
-  have b3Impl : w (P * (x * y * t) * e * (2 * s)) < maxWronskianRatio * N ^ 7 := by
+      _ < N ^ 7 * epImpl := mul_lt_mul_of_pos_left hm (zero_lt_iff.mpr (pow_ne_zero _ hN))
+      _ = epImpl * N ^ 7 := mul_comm _ _
+  have b3Impl : w (P * (x * y * t) * e * (2 * s)) < epImpl * N ^ 7 := by
     rw [map_mul, map_mul, map_mul, hP, hMulNeMulNeZero_9, map_mul]
     calc N ^ 4 * N ^ 3 * w e * (w 2 * w s) ≤ N ^ 4 * N ^ 3 * w e * (w 2 * N ^ 8) :=
           mul_le_mul' le_rfl (mul_le_mul' le_rfl hs)
-      _ = w 2 * (maxWronskianRatio * N ^ 7) := by
+      _ = w 2 * (epImpl * N ^ 7) := by
           rw [← he]; simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-      _ < maxWronskianRatio * N ^ 7 := mul_lt_of_lt_one_left hPowEqZeroLtIff_3 h2
+      _ < epImpl * N ^ 7 := mul_lt_of_lt_one_left hPowEqZeroLtIff_3 h2
   have hsum : w ((n * R - P * (t * m)) + P * t * (x * y) * (m / (x * y) - e * u) +
-      P * (x * y * t) * e * (2 * s)) < maxWronskianRatio * N ^ 7 :=
+      P * (x * y * t) * e * (2 * s)) < epImpl * N ^ 7 :=
     lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt (lt_of_le_of_lt (Valuation.map_add _ _ _)
       (max_lt algebraMapInProof_155 b2Impl)) b3Impl)
   rw [key, map_div₀, hR, hMulNeMulNeZero_9, div_eq_mul_inv]
   have extInProof_11 : N ^ 4 ≠ 0 := pow_ne_zero _ hN
-  calc _ < maxWronskianRatio * N ^ 7 * (N ^ 4)⁻¹ :=
+  calc _ < epImpl * N ^ 7 * (N ^ 4)⁻¹ :=
         mul_lt_mul_of_pos_right hsum (zero_lt_iff.mpr (inv_ne_zero extInProof_11))
-    _ = maxWronskianRatio * N ^ 3 := by
+    _ = epImpl * N ^ 3 := by
       rw [show N ^ 7 = N ^ 3 * N ^ 4 by rw [← pow_add], ← mul_assoc, mul_assoc _ (N ^ 4),
         mul_inv_cancel₀ extInProof_11, mul_one]
 
@@ -11515,18 +11515,18 @@ theorem mulIdentity_1572 {F : Type} [Field F] (a : Fin 4 → F) (ζ : F) (q : Fi
   · refine ⟨![2, 1, 0, 3], ![2, 1, 0, 3], ![1, ζ, 1, ζ], ?_, ?_, ?_⟩ <;>
       intro i <;> fin_cases i <;> simp [subMemSubmodule, resultantIffRoots, evalEqZero_3, existsFrameFlat]
 
-theorem powBoundInProof_1309 (E Q N t maxWronskianRatio P : Γ) (hN : 0 < N) (ht : 0 < t)
-    (hP : P = E * N ^ 8 * (N * (t * N))) (hPl : P ≤ maxWronskianRatio * N ^ 2) (hQ : Q ≤ (t * N) ^ 4 * N ^ 12) :
-    E ^ 2 * Q ≤ (t * maxWronskianRatio) ^ 2 := by
+theorem powBoundInProof_1309 (E Q N t epImpl P : Γ) (hN : 0 < N) (ht : 0 < t)
+    (hP : P = E * N ^ 8 * (N * (t * N))) (hPl : P ≤ epImpl * N ^ 2) (hQ : Q ≤ (t * N) ^ 4 * N ^ 12) :
+    E ^ 2 * Q ≤ (t * epImpl) ^ 2 := by
   have hpos : 0 < (t * N ^ 10) ^ 2 := pow_pos (mul_pos ht (pow_pos hN 10)) 2
   rw [← mul_le_mul_iff_left₀ hpos]
   calc E ^ 2 * Q * (t * N ^ 10) ^ 2 = P ^ 2 * Q := by
         rw [hP]
         simp only [pow_succ, pow_zero, one_mul]
         ac_rfl
-    _ ≤ (maxWronskianRatio * N ^ 2) ^ 2 * ((t * N) ^ 4 * N ^ 12) :=
+    _ ≤ (epImpl * N ^ 2) ^ 2 * ((t * N) ^ 4 * N ^ 12) :=
         mul_le_mul' (pow_le_pow_left₀ zero_le hPl 2) hQ
-    _ = (t * maxWronskianRatio) ^ 2 * (t * N ^ 10) ^ 2 := by
+    _ = (t * epImpl) ^ 2 * (t * N ^ 10) ^ 2 := by
         simp only [pow_succ, pow_zero, one_mul]
         ac_rfl
 

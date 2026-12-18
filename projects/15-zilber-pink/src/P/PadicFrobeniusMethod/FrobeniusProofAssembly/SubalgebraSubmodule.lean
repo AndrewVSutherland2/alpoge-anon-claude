@@ -146,16 +146,16 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule_2 (w : 
     split_ifs with a
     · exact (Finset.mem_filter.1 a).2
     have b := hVNotMem _ (isUnitInProof_122 (evalIdentity j))
-    conv_lhs at b => rw [cd.scalarColumnImage e.hH.1 u, mulVec_smul]
+    conv_lhs at b => rw [cd.mulVec_single_eq_smul_single e.hH.1 u, mulVec_smul]
     exact by_contra fun z => a (Finset.mem_filter.2 ⟨Finset.mem_univ _, by
-      rw [cd.scalarColumnImage e.hH.1 u, smul_left_injective ℂ z (b.trans (one_smul _ _).symm), one_smul]⟩)⟩
+      rw [cd.mulVec_single_eq_smul_single e.hH.1 u, smul_left_injective ℂ z (b.trans (one_smul _ _).symm), one_smul]⟩)⟩
   have valuationLtOne_3 : ∀ j a, submoduleInProof_37 e.toLoc ((π *ᵥ Pi.single j 1) a) = (π.map (submoduleInProof_37 e.toLoc) *ᵥ evalIdentity j) a := fun j a => by simp
   have traceEqZero : subalgebraValuationSubring e.H π i := ⟨injectiveInProof_11 ((mulIdentity_33 _ _).trans (ext_iff_mulVec.2 fun x => (mulVec_mulVec _ _ _).symm.trans (hVNotMem _ (isUnitInProof_122 x)))),
     fun y => injectiveInProof_11 (by
       rw [mulIdentity_33, mulIdentity_33, show padicIntDistinct e (ad e.H.L e.W y) = ad e.H.L ℂ (submoduleInProof_37 e.toLoc ∘ y) from Matrix.ext fun a b =>
         show submoduleInProof_37 e.toLoc _ = _ by simp [ad, Matrix.sum_apply]]
       exact (cd _).eq), funext fun a => injectiveSubmodule e.toLoc (by
-        rw [valuationLtOne_3, hVNotMem _ ((Submodule.smul_mem_iff _ a₀).1 ⟨_, w2Impl, (mulVec_mulVec _ _ _).trans (q.scalarColumnImage a₀ f)⟩)]
+        rw [valuationLtOne_3, hVNotMem _ ((Submodule.smul_mem_iff _ a₀).1 ⟨_, w2Impl, (mulVec_mulVec _ _ _).trans (q.mulVec_single_eq_smul_single a₀ f)⟩)]
         by_cases b : a = i <;> simp [b])⟩
   obtain ⟨isOfFinOrderInProof_8, z1Impl, z2Impl⟩ := (valuationSubringInProof_3.2 p e.toLoc (by omega)).2.2
   obtain ⟨two, mapDomainEqDegree⟩ := (residue_ne_zero_iff_isUnit (2 : e.W)).1 (by
@@ -239,7 +239,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule_2 (w : 
       refine (sigmaInProof.inlIdentity_2 o measureInProof_22).trans (kroneckerMapEqTrace.2 j (funext fun b => injectiveSubmodule e.toLoc ((valuationLtOne_3 j b).trans ((congrFun (hDetBoundMulVecLin _ ?_) b).trans (map_zero _).symm))))
       rintro _ ⟨z, powBoundInProof_2, rfl⟩
       have := fr.lm (S σ (e.P₀ *ᵥ evalIdentity k)) z
-      rw [x2Impl z powBoundInProof_2, mulVec_zero, d.evalIdentityIdentity_25 u f₀, mulVec_smul, mulVec_mulVec, q.scalarColumnImage o (q.valueNeZero_45 o ((d.sj σ).valueNeZero_45 u f₀)), smul_smul, map_smul,
+      rw [x2Impl z powBoundInProof_2, mulVec_zero, d.evalIdentityIdentity_25 u f₀, mulVec_smul, mulVec_mulVec, q.mulVec_single_eq_smul_single o (q.valueNeZero_45 o ((d.sj σ).valueNeZero_45 u f₀)), smul_smul, map_smul,
         LinearMap.smul_apply] at this
       exact (smul_eq_zero.1 this.symm).resolve_left (mul_ne_zero u o)
     · exact x1 a (funext fun j => by simpa using o j)) constantCoeffEqAdd

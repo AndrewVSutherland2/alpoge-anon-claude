@@ -82,7 +82,7 @@ theorem hfinCompHu : ArithmeticFlatCondition_10 := by
       ring
     calc w (a : F) = w (-(N : F) - c • (u : F)) := by rw [e]; exact w.1.map_neg _
       _ ≤ _ := h
-  obtain ⟨-, coeffFinsupp_4, -⟩ := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F
+  obtain ⟨-, coeffFinsupp_4, -⟩ := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F
   have hμ : 0 < finrankExp F := by linarith
   have hB1 : 1 ≤ finrankExp F * Real.exp A := by
     have : 1 ≤ Real.exp A := Real.one_le_exp hA

@@ -4,7 +4,7 @@ public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.Specialises
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LangErrCondition
+namespace Arithmetic.CompleteVarieties.HeightLePlaceSum
 open AbcStatement MvPolynomial NumberField Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives
 
 private theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g' : ℕ}
@@ -116,4 +116,4 @@ theorem normLeBound_3 {G : ℕ → ℕ} (hl : NumberFieldPlaceCondition) (hG : V
     lt_of_le_of_ne (hN w _ 0).2.2.1 fun h => hNeInProof (((hN w _ 0).2.2.2.1).1 h.symm)
   rwa [← div_eq_mul_inv, one_le_div hpos] at hT'
 
-end Arithmetic.CompleteVarieties.LangErrCondition
+end Arithmetic.CompleteVarieties.HeightLePlaceSum

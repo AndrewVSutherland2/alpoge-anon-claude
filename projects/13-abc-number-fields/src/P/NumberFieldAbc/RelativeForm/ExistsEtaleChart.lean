@@ -10,7 +10,7 @@ import Mathlib.NumberTheory.Primorial
 import P.NumberFieldAbc.RelativeForm.Matrix3
 import P.NumberFieldAbc.HasseDerivatives.Tower
 import P.NumberFieldAbc.DenominatorBounds.Dominates
-import P.NumberFieldAbc.RelativeForm.Height
+import P.NumberFieldAbc.RelativeForm.EtalePointTangentFrames
 import P.NumberFieldAbc.RelativeForm.MvPolynomial
 import P.NumberFieldAbc.RelativeForm.Transfer
 import P.NumberFieldAbc.RelativeForm.Tangent2
@@ -143,7 +143,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {s r r' : ℕ} {𝓛 : IsAlgC
   {V : Matrix σ (σ ⊕ Fin r) F} {A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F}
   {ν : Matrix (Fin r') (σ ⊕ Fin r) F}
 
-theorem exists_etaleChart (isIntegralInProof_181 : RelativeInequalityAt 𝓛 c₀ x V A) (w : AbsoluteValue F ℝ) (infinitePlaceInProof : EtaleCoordinates σ s 𝓛.s r)
+theorem exists_etaleChart (isIntegralInProof_181 : EtalePointTangentFrames 𝓛 c₀ x V A) (w : AbsoluteValue F ℝ) (infinitePlaceInProof : EtaleCoordinates σ s 𝓛.s r)
     (u : Bool × Bool → Fˣ) (D l' : ℕ)
     {W : ℕ} (setoidInProof : infinitePlaceInProof.ShiftCondition W) (hu : ∀ b, w (u (b, infinitePlaceInProof.real)) ≤ 1)
     (hw : if infinitePlaceInProof.real then w 2 = 2 else IsNonarchimedean w)

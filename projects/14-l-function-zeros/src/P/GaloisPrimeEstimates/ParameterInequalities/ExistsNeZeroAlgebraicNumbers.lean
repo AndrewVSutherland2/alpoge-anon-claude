@@ -15,7 +15,7 @@ public import P.GaloisPrimeEstimates.ParameterInequalities.DivisorsImageLePow
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -24,12 +24,12 @@ theorem existsNeZeroAlgebraicNumbers (hH : NeZeroMeasurableConditionCondition L)
     ∃ c : ℕ, ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), w.RpowNonnegCondition c sc g →
     ∀ (σ₀ σ₁ : Type) [Fintype σ₀] [DecidableEq σ₀] [Fintype σ₁] [DecidableEq σ₁]
       (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-      (N : ℕ) [NeZero N] (AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl)
+      (N : ℕ) [NeZero N] (argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130)
       (F : Finset (𝓞 L)), F.card ≤ 2 → Nonempty (NeZeroAlgebraicNumbersDivisorsData divisorsImage F) := by
   classical
   obtain ⟨c', hOneBound_45, hL⟩ := neZeroLeDivisorsImage_2 hH
   refine ⟨2000 * (c' + 100), ?_⟩
-  intro w sc g hAddLeFoldl σ₀ σ₁ _ _ _ _ carrierInProof_13 carrierInProof_14 _ _ _ _ N _ AlgebraicNumbersImpl _ divisorsImage F hF
+  intro w sc g hAddLeFoldl σ₀ σ₁ _ _ _ _ carrierInProof_13 carrierInProof_14 _ _ _ _ N _ argumentInProof_130 _ divisorsImage F hF
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
@@ -59,13 +59,13 @@ theorem existsNeZeroAlgebraicNumbers (hH : NeZeroMeasurableConditionCondition L)
     have := (sc.existsComputableEffectiveCase P hP).2
     have : (0 : ℝ) ≤ (P : ℕ) := Nat.cast_nonneg _
     linarith
-  let algebraicNumbers_24 : NeZeroAlgebraicNumbersNoneData w sc g c' σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl :=
+  let algebraicNumbers_24 : NeZeroAlgebraicNumbersNoneData w sc g c' σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130 :=
     { divisorsImage with
       hPowLeAlgebraicNumbers := fun γ => ⟨le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ logInProof_149 (by omega))
           (by positivity)) (divisorsImage.hPowLeAlgebraicNumbers γ).1, (divisorsImage.hPowLeAlgebraicNumbers γ).2⟩
       hAlgebraicNumbersLeCard := ⟨le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ coefficientNormInProof (by omega)) (Nat.cast_nonneg _))
           divisorsImage.hAlgebraicNumbersLeCard.1, divisorsImage.hAlgebraicNumbersLeCard.2⟩ }
-  have hlab := fun v : Fin k => hL w sc g hMonoIdentity_3 hω hAlgebraMapLeT σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl algebraicNumbers_24 k realInProof_83 (cN v)
+  have hlab := fun v : Fin k => hL w sc g hMonoIdentity_3 hω hAlgebraMapLeT σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130 algebraicNumbers_24 k realInProof_83 (cN v)
     (abs_le.mpr ⟨(hcb v).1, by linarith [(hcb v).2.1]⟩)
   choose z hzintInProof hzint hzDImpl hzintInProof_8 using hlab
   let D : BinaryForms.Data w.W.M k :=
@@ -141,4 +141,4 @@ theorem existsNeZeroAlgebraicNumbers (hH : NeZeroMeasurableConditionCondition L)
     errInProof := hfi
     mean := spanUniv_33 }⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

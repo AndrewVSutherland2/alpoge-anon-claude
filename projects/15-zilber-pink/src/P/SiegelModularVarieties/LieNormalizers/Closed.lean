@@ -94,7 +94,7 @@ structure SubgroupMatrixDifferentiableOnFrom (Γ : Subgroup (submoduleAddSubmono
     (T.map im - c • (1 : Matrix (Fin (g + r)) (Fin (g + r)) ℝ)).PosSemidef →
       ‖f (arithmeticActionImpl γ.1 T)‖ ≤ C * ‖(den γ.1 T).det‖ ^ k
 
-def zilberPinkConjectureEqForms (Γ : Subgroup (submoduleAddSubmonoid (g + r))) : Set (Pt (g + r) → ℂ) :=
+def jacobiForms (Γ : Subgroup (submoduleAddSubmonoid (g + r))) : Set (Pt (g + r) → ℂ) :=
   {F | ∃ (k : ℕ) (s : Finset (Matrix (Fin r) (Fin r) ℚ)) (f : Matrix (Fin r) (Fin r) ℚ → Pt (g + r) → ℂ),
     (∀ μ ∈ s, SubgroupMatrixDifferentiableOnFrom Γ k μ (f μ)) ∧ F = ∑ μ ∈ s, f μ}
 
@@ -116,6 +116,6 @@ def BaseVarCondition (Γ : Subgroup (submoduleAddSubmonoid (g + r))) : Prop :=
 
 def SubgroupCondition_4 : Prop :=
   ∀ (g r : ℕ) (Γ : Subgroup (submoduleAddSubmonoid (g + r))), BaseVarCondition Γ →
-    ZilberPinkHolds (detEqUniv g r) (zilberPinkConjectureEqForms Γ) (SubmoduleSpanSubgroupCondition Γ) (ArithmeticActionSubgroupCondition Γ) ((g + r) * (g + r + 1) / 2)
+    ZilberPinkHolds (detEqUniv g r) (jacobiForms Γ) (SubmoduleSpanSubgroupCondition Γ) (ArithmeticActionSubgroupCondition Γ) ((g + r) * (g + r + 1) / 2)
 
 end OptimalSubvarieties

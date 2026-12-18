@@ -15,7 +15,7 @@ theorem succIterateSuccApply_7 {R j s : ℕ} (h : Le j R s) (k : ℕ) : Le (j + 
     rw [Function.iterate_succ_apply']
     exact (ih.add Le.ackBound).pow Le.ackBound
 
-theorem ackBoundLe {R N : ℕ} (hR : ContainsSpecialLinearImpl R) (hN : N ≤ R) : isPrincipalInProof N ≤ E 2 R := by
+theorem ackBoundLe {R N : ℕ} (hR : IsLarge R) (hN : N ≤ R) : isPrincipalInProof N ≤ E 2 R := by
   have a : ∀ j, Le j R N := fun _ => Le.subInProof_2 hN
   have s : Le 4 R ((N + 4) * (2 * N + 9) + 1) :=
     ((((a 1).add Le.ackBound).mul ((Le.mul Le.ackBound (a 0)).add Le.ackBound)).add Le.ackBound)

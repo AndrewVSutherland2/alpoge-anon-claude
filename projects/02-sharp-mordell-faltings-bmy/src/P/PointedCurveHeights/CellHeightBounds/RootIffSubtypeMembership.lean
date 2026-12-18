@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 
 open NormalForms
 
@@ -406,4 +406,4 @@ theorem rootIffSubtypeMembership : ValuationCondition_35 := by
     obtain ⟨a, y₀, h1, h2, h3, -⟩ := mvPolynomialDistinct_5 hS D hD y.2 (fun h => hy (Subtype.ext h))
     exact ⟨a, y₀, h1, h2, h3⟩
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

@@ -6,7 +6,7 @@ noncomputable section
 namespace Arithmetic.E.InlCondition.filterInProof.SubmoduleCondition_34
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction Arithmetic.E Arithmetic.E.InlCondition
 
-theorem hyHB_2 (hT : HeightTransferImpl) : SubmoduleCondition_34 := by
+theorem hyHB_2 (hT : ReductionTransfer) : SubmoduleCondition_34 := by
   intro A d n S σ _ _ Z w y e p m w' y' e' m' h h' hy hy'
   obtain ⟨B, hB, hw⟩ := h
   obtain ⟨B', hB', hw'⟩ := h'
@@ -26,7 +26,7 @@ theorem hyHB_2 (hT : HeightTransferImpl) : SubmoduleCondition_34 := by
     have triImpl := dist_triangle (A.reduceFiltration P (y ⊞₂ y')) (A.reduceFiltration P y ⊞₂ A.reduceFiltration P y') (w P E ⊞₂ w' P E)
     linarith
 
-theorem mHy (hT : HeightTransferImpl) : SubmoduleMCondition_2 := by
+theorem mHy (hT : ReductionTransfer) : SubmoduleMCondition_2 := by
   intro A d n S σ _ _ Z w y e p m w' y' e' m' m'' h h' hy hy' hF hlt
   obtain ⟨B, hB, hw⟩ := h
   obtain ⟨B', hB', hw'⟩ := h'

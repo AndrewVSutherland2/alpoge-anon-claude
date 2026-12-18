@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimura.HeckeWronskians.PairwiseOfForallProdEqTheory
 open Matrix Complex Polynomial PureShimura.L PureShimura.H PureShimura.H.MaxStepsIsLeTheory
 open PureShimura.N.LeOrderSmulMonomialOneEqTheory (mvPowerSeries_3 isIntegralInProof_16)
-open PureShimuraBounds (A ContainsSpecialLinearImpl)
+open PureShimuraBounds (A IsLarge)
 open PureShimuraBounds.ValInvImpTheory (up factorialBound coeffEqSupport monotoneIterateOfIdLeLtAckRightLe)
 variable {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ}
 
@@ -45,9 +45,9 @@ theorem commuteIdentity_4 (auImpl : SiegelModularVarieties.F.SubfieldCountableCo
     · rw [mvPolynomialInProof_5, Polynomial.map_map, eval_intCast_map, eq_intCast]
       rfl
   obtain ⟨fd, aevalMemSubmodule⟩ : (minpoly ℤ θ).natDegree ≤ A 1 R ∧ ∀ z : ℂ, aeval z (minpoly ℤ θ) = 0 → PureShimuraBounds.IsAlgebraicSubringCondition (A 1 R) z := by
-    obtain ⟨P, P0, colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff⟩ := t0
+    obtain ⟨P, P0, colIdentityMemValuationSubring, argumentInProof_136, subIff⟩ := t0
     have natDegreeBound := minpoly.isIntegrallyClosed_dvd t1 subIff
-    exact ⟨(natDegree_le_of_dvd natDegreeBound P0).trans colIdentityMemValuationSubring, fun z e => ⟨P, P0, colIdentityMemValuationSubring, BinaryPolynomialImpl, aeval_eq_zero_of_dvd_aeval_eq_zero natDegreeBound e⟩⟩
+    exact ⟨(natDegree_le_of_dvd natDegreeBound P0).trans colIdentityMemValuationSubring, fun z e => ⟨P, P0, colIdentityMemValuationSubring, argumentInProof_136, aeval_eq_zero_of_dvd_aeval_eq_zero natDegreeBound e⟩⟩
   have finsuppAntidiagIffDegree := minpoly.monic t1
   have evalIdentity_4 := minpoly.natDegree_pos t1
   clear mvPolynomialInProof_5
@@ -103,9 +103,9 @@ theorem commuteIdentity_4 (auImpl : SiegelModularVarieties.F.SubfieldCountableCo
     rw [e, Int.cast_mul, map_mul]
     exact (mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 (intCast_mem _ b))).trans_lt oneMemPow)
   have q0 : 0 < m₀ * 2 * N₁ * 2 * 2 * (D.n + 1) := by positivity
-  have zilberPinkConjectureEqToL : m₀ ∣ m₀ * 2 * N₁ * 2 * 2 * (D.n + 1) := ⟨2 * N₁ * 2 * 2 * (D.n + 1), by ring⟩
+  have argumentInProof_167 : m₀ ∣ m₀ * 2 * N₁ * 2 * 2 * (D.n + 1) := ⟨2 * N₁ * 2 * 2 * (D.n + 1), by ring⟩
   refine ⟨l, (m₀ * 2 * N₁ * 2 * 2 * (D.n + 1)) ^ s.length, O, l1, by have := mul_pos inlInr_2 submoduleMatrix; omega, fun d => expLeNorm (d.mul_right _),
-    dvd_pow ((hm ▸ (Int.natCast_dvd.1 a3).mul_right _ : l ∣ m₀).trans zilberPinkConjectureEqToL) (k2Impl 1).exists.choose.pos.ne', pow_pos q0 _,
+    dvd_pow ((hm ▸ (Int.natCast_dvd.1 a3).mul_right _ : l ∣ m₀).trans argumentInProof_167) (k2Impl 1).exists.choose.pos.ne', pow_pos q0 _,
     (Nat.pow_le_pow_left (inrGtEqMatrix (inrGtEqMatrix (inrGtEqMatrix (inrGtEqMatrix (inrGtEqMatrix (hm.ge.trans (inrGtEqMatrix (evalLePow_3 submoduleInProof_51 traceEqZero z a4Impl) (inrGtEqMatrix (mulIdentity_5 z 2) a4Impl))) (mulIdentity_5 z 2)) (mulIdentity_5 z _)) (mulIdentity_5 z 2))
       (mulIdentity_5 z 2)) (mulIdentity_5 z _)) _).trans_eq (pow_mul ..).symm, oneMemPow,
     powBoundInProof _ fun d => expLeNorm ((d.mul_right _).mul_left _), fun σ => ?_⟩
@@ -174,7 +174,7 @@ theorem commuteIdentity_4 (auImpl : SiegelModularVarieties.F.SubfieldCountableCo
   obtain rfl : g⁻¹ = g' := inv_eq_right_inv (map_injective (Rat.cast_injective (α := ℂ)) (((map_mul
     (Rat.castHom ℂ).mapMatrix g g').trans ((congrArg₂ _ continuousLinearMapInProof f3Impl).trans (lieLeNorm s))).trans (map_one (Rat.castHom ℂ).mapMatrix).symm))
   refine ⟨g, ⟨g1.1, f1.1, fun t h => funext fun i => Rat.cast_injective (α := ℂ) (((Rat.castHom ℂ).map_mulVec g t i).trans
-    (congrFun (?_ : idealEqFinrank g *ᵥ _ = Rat.castHom ℂ ∘ t) i))⟩, g2, g1.2, fun v u => continuousLinearMapInProof ▸ prodIdentity_95 q0 (hMulBound_43.1.up zilberPinkConjectureEqToL q0) (hMulBound_43.2.up zilberPinkConjectureEqToL q0) u s,
+    (congrFun (?_ : idealEqFinrank g *ᵥ _ = Rat.castHom ℂ ∘ t) i))⟩, g2, g1.2, fun v u => continuousLinearMapInProof ▸ prodIdentity_95 q0 (hMulBound_43.1.up argumentInProof_167 q0) (hMulBound_43.2.up argumentInProof_167 q0) u s,
       continuousLinearMapInProof ▸ Commute.list_prod_left _ _ (List.forall_mem_map.2 fun σ' _ => commuteInProof_11 c σ' π), ?_, π, _, (subgroupInProof_2 _ rfl).1, _, (f4 _ rfl).1, hAlgebraMapNeZero_2, by
       rwa [cjImpl σ τ hτ, mul_inv_cancel_left], lieLeNorm _, (subgroupInProof_2 _ rfl).2.trans (Commute.list_prod_right _ _
         (List.forall_mem_map.2 fun σ' _ => cc' π π σ σ')).eq, (f4 _ rfl).2, iffSubringMulMem.2 fun i j => (iffSubringMulMem.1 (psImpl σ).1 i j :),

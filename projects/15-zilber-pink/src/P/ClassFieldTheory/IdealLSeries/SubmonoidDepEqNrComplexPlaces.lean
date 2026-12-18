@@ -5,7 +5,7 @@ import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.IdealLSeries.NotMemEmptyIffFalse
 import P.ClassFieldTheory.IdealLSeries.FiniteUnivEqCard
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -131,4 +131,4 @@ theorem submonoidDepEqNrComplexPlaces (hr : NumberFieldIsGaloisCondition) (hab :
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

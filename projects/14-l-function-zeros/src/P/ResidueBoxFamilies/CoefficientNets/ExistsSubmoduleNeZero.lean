@@ -2,7 +2,7 @@ module
 public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.RationalPointProperty.ZsAct
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
 public import P.RationalPointApproximation.FamilyOperations.DDist
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.UnivCard
@@ -34,9 +34,9 @@ theorem existsSubmoduleNeZero : ∃ C : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemD
     FamilyOperations.CondSuccCondition (MvPolynomialIsHomogeneousCondition (w := w) matrixInProof_962 submoduleInProof_18 ϖ R) (FamilyOperations.distDistBound (5 * k : ℝ≥0) id (mulNotMemNonunits matrixInProof_962 submoduleInProof_18 ϖ R)) o →
     ∀ ζ : ∀ α : matrixInProof_2 κ k, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
     Le (zMod_15 (𝓔 := matrixInProof_962) (N₁ := N₁)) (mulNotMemNonunits (w := w) matrixInProof_962 submoduleInProof_18 ϖ R)
-      (FamImpl.smul (5 * k : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) δ →
+      (FamImpl.smul (5 * k : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)) δ →
     Le (matrixZMod_8 (k := k) 𝓔 N (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
-      (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)))
+      (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)))
       (C * (δ + δ' + e + (m + 1) * o) + 100 * m * toFunToLex τ S) := by
   refine ⟨1000, ?_⟩
   intro w sc g κ m k N submoduleInProof_18 N₁ _ _ _ 𝓔 matrixInProof_962 ϖ R R₀ i₀ kl hMap δ δ' o e S τ hT injRingHom hϖ hAevalMembershipEqMulNonneg hS hinj injectiveMatrix_36 hNeInProof submoduleInProof_709 submoduleInProof_702
@@ -129,9 +129,9 @@ theorem existsSubmoduleNeZero : ∃ C : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemD
     exact this
   have h5 : Le (zMod_15 (𝓔 := matrixInProof_962) (N₁ := N₁)) (FamilyOperations.distDistBound ((m - k : ℕ) : ℝ≥0) id (mulNotMemNonunits (w := w) matrixInProof_962 submoduleInProof_18 ϖ R))
       (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0))
-        (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))) (0 + δ) := by
+        (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl))) (0 + δ) := by
     have := FamilyOperations.actInProof_6 (FamilyOperations.eNNRealBound hp hsup)
-      (FamImpl.smul ((4 * (m - k) : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))
+      (FamImpl.smul ((4 * (m - k) : ℕ) : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl))
     rw [YTsubAddCancelOfLeTheory.famIdentity_12,
       ← YTsubAddCancelOfLeTheory.famIdentity_9 ((m - k : ℕ) : ℝ≥0) (mulNotMemNonunits (w := w) matrixInProof_962 submoduleInProof_18 ϖ R)] at this
     have hc : (5 * k : ℝ≥0) + ((4 * (m - k) : ℕ) : ℝ≥0) = ((4 * m + k : ℕ) : ℝ≥0) := by

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
 public import P.Framework.TensorValuations.LiouvilleFlats.DistNonneg
 import P.Framework.TensorValuations.LabelSpaceGeometry.EvalNeTop
 

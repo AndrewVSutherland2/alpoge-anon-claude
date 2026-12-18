@@ -8,7 +8,7 @@ public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 
 noncomputable section
 open scoped BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -240,4 +240,4 @@ theorem logBound_162 {S t : ℝ} {k Y N' n P : ℕ} (hS : 100 ≤ S) (hc : w.alg
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

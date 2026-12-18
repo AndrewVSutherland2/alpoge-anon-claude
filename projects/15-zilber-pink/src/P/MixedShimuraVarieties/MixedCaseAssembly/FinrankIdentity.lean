@@ -176,7 +176,7 @@ theorem idealIdentity_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame
               Matrix.of (B s) ∈ D.detLog F.AlgebraicNumbersImpl _)
         exact ⟨_, ⟨γ, hγ, rfl⟩, T', x1, x2Impl.symm⟩
     exact fun s hs => (arithmeticActionSubsetSubmodule G l D.symm (baseVarInProof_2 l hγ) oneMemPow).2 (y ⟨w, hw, rfl⟩) (y ⟨s, hs, rfl⟩)
-  obtain ⟨x, v1, v2, v3, gLePow⟩ : ∃ x : ContainsSpecialLinearImpl 𝒥 (z + u) ω → ℂ, (∀ k, x (inl k) = Sum.elim (𝒥.η (Matrix.of (B w))) coeffEqSupport k) ∧
+  obtain ⟨x, v1, v2, v3, gLePow⟩ : ∃ x : GermIndex 𝒥 (z + u) ω → ℂ, (∀ k, x (inl k) = Sum.elim (𝒥.η (Matrix.of (B w))) coeffEqSupport k) ∧
       (∀ j k, x (inr (inl (j, k))) = differentiableOnGtFderiv 𝒥.η (Matrix.of (B w)) (Matrix.of (fderiv ℂ B w (Pi.single j 1))) k) ∧
       (∀ s, x (inr (inr (inl s))) = t s) ∧ ∀ j k, x (inr (inr (inr (j, k)))) = lam j k :=
     ⟨Sum.elim (Sum.elim (𝒥.η (Matrix.of (B w))) coeffEqSupport)

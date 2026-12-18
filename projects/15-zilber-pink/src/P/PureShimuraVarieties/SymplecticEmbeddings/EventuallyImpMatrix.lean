@@ -2,7 +2,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.IntegrableGtNorm
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.W
+namespace PureShimura.MatrixLieAlgebras.W
 open Matrix Module PureShimura.L Filter
 open Lie (Sub)
 variable {n c₀ : ℕ} {L : LieLattice n} {K ι κ : Type} [Field K] [Fintype ι] [Fintype κ] [DecidableEq ι]
@@ -328,4 +328,4 @@ theorem fderivLeNonnegative (matrixInProof_6 : CharZeroIsAlgClosedCondition_34) 
     rw [← Rat.cast_intCast r.num, ← Rat.mul_den_eq_num]; push_cast; ring]
   exact mul_mem (mul_mem (natCast_mem _ _) (d k).aevalIdentity.1) (intCast_mem _ _)
 
-end PureShimura.BinaryPolynomialImpl.W
+end PureShimura.MatrixLieAlgebras.W

@@ -1,5 +1,5 @@
 import P.EffectiveFaltingsCosets.GroupSchemeLogForms.EtaleCoordinates
-import P.EffectiveFaltingsCosets.GroupSchemeLogForms.SpecOver
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.SpecMapOver
 
 namespace AbelianSetting.GrpOverSpecDomainData
 

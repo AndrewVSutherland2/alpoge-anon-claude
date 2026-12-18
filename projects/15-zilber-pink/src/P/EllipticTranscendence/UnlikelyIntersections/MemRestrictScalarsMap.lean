@@ -266,7 +266,7 @@ theorem hrankIntermediateField_2 (memRestrictScalars : ModularRelationBounds.Alg
         (fun j => (IntermediateField.mem_restrictScalars ℚ).1 (hPc j)) hz
       exact ⟨h1, h2.trans (Nat.mul_le_mul (hLogIdentity_165.trans hrank) (hNatDegreeLeN.trans differentiableAtInProof_33))⟩
   have hL := memRestrictScalars (A : ℝ) B (by exact_mod_cast hA) hU (Fintype.card MonotoneCharZeroCondition + r) t2 ht2Impl (D * e)
-  have key : (((2 * A * D * e) ^ zilberPinkHeightsIdentity B : ℕ) : ℝ) = (2 * (A : ℝ) * ((D * e : ℕ) : ℝ)) ^ zilberPinkHeightsIdentity B := by
+  have key : (((2 * A * D * e) ^ boundExponent B : ℕ) : ℝ) = (2 * (A : ℝ) * ((D * e : ℕ) : ℝ)) ^ boundExponent B := by
     push_cast; ring
   refine ⟨fun i c hc hallImpl => ?_, fun i k N ⟨z, hz, hznImpl⟩ hIdealIdentity_41 => ?_⟩
   · have hxi : x i = c := hallImpl x hx

@@ -219,12 +219,12 @@ open Filter Topology UnlikelyIntersections.F
 
 theorem finish (finSumFinEquivInProof_5 : TendstoFilterCondition_10) (argInProof_15 : TendstoFilterCondition_5) {N ℓ s : ℕ} {T : ℕ → ℝ} (hT : Tendsto T filterInProof_5 atTop)
     {S : SequenceOfBlowups_2 N ℓ} {π : IdealIndRenameBindData ℓ} {A : (Fin N → ℂ) ≃ₗ[ℂ] (Fin N → ℂ)} {P : Fin s → π.W N → ℂ}
-    {Φ : π.W N → ℂ} (hB : ContainsSpecialLinearImpl T S) (baseInProof_25 : Base T S) (argInProof_13 : AnalyticAtSubringCondition T S s π A P)
+    {Φ : π.W N → ℂ} (hB : PolynomiallyLarge T S) (baseInProof_25 : Base T S) (argInProof_13 : AnalyticAtSubringCondition T S s π A P)
     (hΦ : AnalyticAt ℂ Φ 0) (hD : MvPolynomialInlCarrier A s Φ) (hz : subringInProof_3 S (fun m x => Φ (π.arg m x) = 0))
     (hs : s < N) (w : Fin N → ℂ) (hw0 : A w ⟨s, hs⟩ ≠ 0)
     (hw1 : ∀ i : Fin N, (i : ℕ) < s → A w i = 0)
     (hNeInProof : ¬ (fun u : ℂ => Φ (0, 0, u • w)) =ᶠ[𝓝 0] fun _ => (0 : ℂ)) :
-    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ TowerConstantsImpl T S' (s + 1) := by
+    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ TriangularAnalyticEquations T S' (s + 1) := by
   classical
   set v0 : π.W N := (0, 0, w) with hv0Impl
   have hLogBound_36 : ∀ u : ℂ, u • v0 = ((0 : Fin π.r → ℂ), (0 : Fin π.p → ℂ), u • w) := by
@@ -356,14 +356,14 @@ theorem monoIdentity_15 {ι : Type} [Fintype ι] (u : ℂ) (v : ι → ℂ) (α 
   simp [mul_pow]
 
 theorem monoIdentity_16 {ℓ : ℕ} (π : IdealIndRenameBindData ℓ) (m : ℕ) (E : Fin ℓ → ℂ) (β : Fin π.p →₀ ℕ) :
-    mono (π.isUnitIffEval m E) β = mono (π.c m) β * eeImpl (∑ i, ((zilberPinkHeightsIdentity π.κ β i : ℚ) : ℂ) * E i) := by
+    mono (π.isUnitIffEval m E) β = mono (π.c m) β * eeImpl (∑ i, ((monoWeight π.κ β i : ℚ) : ℂ) * E i) := by
   have h1 : π.isUnitIffEval m E = fun j => π.c m j * eeImpl (∑ i, ((π.κ j i : ℚ) : ℂ) * E i) := rfl
   rw [h1, monoIdentity_3]
   congr 1
   rw [monoEqSubmodule]
   simp only [← mulEqPow_22, ← sumIdentity_264]
   congr 1
-  unfold zilberPinkHeightsIdentity
+  unfold monoWeight
   rw [Finsupp.sum_fintype _ _ (fun _ => by simp)]
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Rat.cast_sum, Rat.cast_mul,
     Rat.cast_natCast, Finset.sum_mul, Finset.mul_sum]
@@ -382,7 +382,7 @@ theorem tendstoGtFilter_9 {f : ℕ → ℝ} (h : Tendsto (fun m => |f m|) filter
     exact h.congr' (h1.mono fun m hm => abs_of_neg hm)
 
 theorem filterInProof_21 {α : Type} {T : ℕ → ℝ} (hT : Tendsto T filterInProof_5 atTop) {S : ArgCarrier α}
-    (hB : ContainsSpecialLinearImpl T S) : ∀ᶠ m in filterInProof_5, (S m).Nonempty := by
+    (hB : PolynomiallyLarge T S) : ∀ᶠ m in filterInProof_5, (S m).Nonempty := by
   obtain ⟨η, -, h⟩ := hB
   filter_upwards [h, hT.eventually_ge_atTop 1] with m hm h1
   have : 0 < T m ^ η := Real.rpow_pos_of_pos (by linarith) η
@@ -390,7 +390,7 @@ theorem filterInProof_21 {α : Type} {T : ℕ → ℝ} (hT : Tendsto T filterInP
   exact Finset.card_pos.mp this
 
 theorem eventuallyNeAnd (finSumFinEquivInProof_5 : TendstoFilterCondition_10) {N ℓ : ℕ} {T : ℕ → ℝ} (hT : Tendsto T filterInProof_5 atTop) {S : SequenceOfBlowups_2 N ℓ}
-    {π : IdealIndRenameBindData ℓ} (hB : ContainsSpecialLinearImpl T S) (baseInProof_25 : Base T S) (hA : IntegralIdentityLogCondition T π S) {Φ : π.W N → ℂ}
+    {π : IdealIndRenameBindData ℓ} (hB : PolynomiallyLarge T S) (baseInProof_25 : Base T S) (hA : IntegralIdentityLogCondition T π S) {Φ : π.W N → ℂ}
     (hΦ : ContinuousAt Φ 0) (h0 : Φ 0 ≠ 0) (hz : subringInProof_3 S (fun m x => Φ (π.arg m x) = 0)) : False := by
   have logHeightLeFinrank : ∀ᶠ y in 𝓝 (0 : π.W N), Φ y ≠ 0 := hΦ.eventually_ne h0
   have hdiscInProof_2 := finSumFinEquivInProof_5 N ℓ T hT S π _ baseInProof_25 hA logHeightLeFinrank
@@ -615,7 +615,7 @@ theorem lamAppendEqAppend {ℓ : ℕ} (π : IdealIndRenameBindData ℓ) (b : ℕ
 
 theorem tendstoDistinct (hMap_2 : NumberFieldLamCondition) (argInProof_18 : TendstoFilterCondition_13) {N ℓ s : ℕ} {T : ℕ → ℝ}
     (hT : Tendsto T filterInProof_5 atTop) {S : SequenceOfBlowups_2 N ℓ} {π : IdealIndRenameBindData ℓ} {A : (Fin N → ℂ) ≃ₗ[ℂ] (Fin N → ℂ)}
-    {Φ : π.W N → ℂ} (hB : ContainsSpecialLinearImpl T S) (hA : IntegralIdentityLogCondition T π S) (hΦ : AnalyticAt ℂ Φ 0) (hD : MvPolynomialInlCarrier A s Φ) :
+    {Φ : π.W N → ℂ} (hB : PolynomiallyLarge T S) (hA : IntegralIdentityLogCondition T π S) (hΦ : AnalyticAt ℂ Φ 0) (hD : MvPolynomialInlCarrier A s Φ) :
     ∃ (ρ : IdealIndRenameBindData ℓ) (complexInProof_23 : ρ.W N → ℂ) (x0 : ℕ → X N ℓ), DepSubmoduleSubgroupEquivDepData ρ π ∧ IntegralIdentityLogCondition T ρ S ∧
       AnalyticAt ℂ complexInProof_23 0 ∧ MvPolynomialInlCarrier A s complexInProof_23 ∧ (∀ m y, complexInProof_23 (ρ.arg m y) = Φ (π.arg m y)) ∧
       (∀ᶠ m in filterInProof_5, x0 m ∈ S m) ∧
@@ -715,7 +715,7 @@ theorem sMemEval (finSumFinEquivInProof_5 : TendstoFilterCondition_10) (argInPro
         (a : (Fin (N - s) →₀ ℕ) × (Fin ρ.p →₀ ℕ) → (Fin ρ.r → ℂ) × (Fin r' → ℂ) → ℂ)
         (U : (Fin (N - s) →₀ ℕ) × (Fin ρ.p →₀ ℕ) →
           (Fin ρ.r → ℂ) × (Fin r' → ℂ) × (Fin (N - s) → ℂ) × (Fin ρ.p → ℂ) → ℂ),
-        Set.InjOn (zilberPinkHeightsIdentity ρ.κ) (Prod.snd '' (Af : Set ((Fin (N - s) →₀ ℕ) × (Fin ρ.p →₀ ℕ)))) ∧
+        Set.InjOn (monoWeight ρ.κ) (Prod.snd '' (Af : Set ((Fin (N - s) →₀ ℕ) × (Fin ρ.p →₀ ℕ)))) ∧
         (∀ q ∈ Af, AnalyticAt ℂ (U q) 0 ∧ U q 0 = 1) ∧
         subringInProof_3 S (fun m x => ∀ᶠ y in 𝓝 x, complexInProof_23 (ρ.arg m y) =
           ∑ q ∈ Af, a q (ρ.lam m, lp m) * mono (tendstoGtCoeff s (A y.1)) q.1 * mono (ρ.isUnitIffEval m y.2) q.2 *
@@ -759,7 +759,7 @@ theorem sMemEval (finSumFinEquivInProof_5 : TendstoFilterCondition_10) (argInPro
     simp only [monoIdentity_16]
     rw [(hPowEqLeSelfPow_11 i).2]
     have h1 := monoNeZero (ρ.algebraMapDistinct_2 m) (β' i)
-    have h2 := inrNeZero (∑ l, ((zilberPinkHeightsIdentity ρ.κ (β' i) l : ℚ) : ℂ) * (x0 m).2 l)
+    have h2 := inrNeZero (∑ l, ((monoWeight ρ.κ (β' i) l : ℚ) : ℂ) * (x0 m).2 l)
     rw [div_mul_eq_mul_div, eq_div_iff (mul_ne_zero h1 h2)]
     ring
   let Z := (Fin ρ.r → ℂ) × (Fin (N - s) → ℂ) × (Fin ρ.p → ℂ)
@@ -853,20 +853,20 @@ theorem sumIdentity_449 {ℓ : ℕ} (realInProof_50 hPowEqMulLeMulLeft : Fin ℓ
 theorem monoIdentity_14 {ℓ : ℕ} (ρ : IdealIndRenameBindData ℓ) (m : ℕ) (E : Fin ℓ → ℂ) (β hValuePos_27 : Fin ρ.p →₀ ℕ) (a a0 : ℂ)
     (ha0 : a0 ≠ 0) :
     (a / a0) * (mono (ρ.c m) β / mono (ρ.c m) hValuePos_27) *
-        eeImpl (∑ l, (((zilberPinkHeightsIdentity ρ.κ β - zilberPinkHeightsIdentity ρ.κ hValuePos_27) l : ℚ) : ℂ) * E l) =
+        eeImpl (∑ l, (((monoWeight ρ.κ β - monoWeight ρ.κ hValuePos_27) l : ℚ) : ℂ) * E l) =
       a * mono (ρ.isUnitIffEval m E) β / (a0 * mono (ρ.isUnitIffEval m E) hValuePos_27) := by
   rw [sumIdentity_449, subIdentity_250, monoIdentity_16, monoIdentity_16]
   have h1 := monoNeZero (ρ.algebraMapDistinct_2 m) hValuePos_27
-  have h2 := inrNeZero (∑ i, ((zilberPinkHeightsIdentity ρ.κ hValuePos_27 i : ℚ) : ℂ) * E i)
+  have h2 := inrNeZero (∑ i, ((monoWeight ρ.κ hValuePos_27 i : ℚ) : ℂ) * E i)
   field_simp
 
 theorem subNeZeroFilterUpwards {N ℓ : ℕ} {T : ℕ → ℝ} {S : SequenceOfBlowups_2 N ℓ} (ρ : IdealIndRenameBindData ℓ) (α α0 : ℕ → ℂ)
-    (β hValuePos_27 : Fin ρ.p →₀ ℕ) (hk : zilberPinkHeightsIdentity ρ.κ β ≠ zilberPinkHeightsIdentity ρ.κ hValuePos_27) (hα : ∀ᶠ m in filterInProof_5, α m ≠ 0)
+    (β hValuePos_27 : Fin ρ.p →₀ ℕ) (hk : monoWeight ρ.κ β ≠ monoWeight ρ.κ hValuePos_27) (hα : ∀ᶠ m in filterInProof_5, α m ≠ 0)
     (hα0 : ∀ᶠ m in filterInProof_5, α0 m ≠ 0)
     (h1 : subringInProof_3 S (fun m x => ‖α m‖ * ‖mono (ρ.isUnitIffEval m x.2) β‖ ≤ ‖α0 m‖ * ‖mono (ρ.isUnitIffEval m x.2) hValuePos_27‖))
     (h2 : subringInProof_3 S (fun m x => Real.exp (-submoduleInProof_23 T m) * (‖α0 m‖ * ‖mono (ρ.isUnitIffEval m x.2) hValuePos_27‖) ≤
       ‖α m‖ * ‖mono (ρ.isUnitIffEval m x.2) β‖)) : FilterSubmoduleCondition T S := by
-  refine ⟨zilberPinkHeightsIdentity ρ.κ β - zilberPinkHeightsIdentity ρ.κ hValuePos_27, sub_ne_zero.mpr hk, ?_⟩
+  refine ⟨monoWeight ρ.κ β - monoWeight ρ.κ hValuePos_27, sub_ne_zero.mpr hk, ?_⟩
   filter_upwards [hα, hα0, h1, h2] with m ha ha0 hm1 hm2Impl
   set K1 := ‖α m‖ * ‖mono (ρ.c m) β‖ with hK1
   set K0 := ‖α0 m‖ * ‖mono (ρ.c m) hValuePos_27‖ with hK0
@@ -874,17 +874,17 @@ theorem subNeZeroFilterUpwards {N ℓ : ℕ} {T : ℕ → ℝ} {S : SequenceOfBl
   have hMulPosIdentity_10 : 0 < K0 := mul_pos (norm_pos_iff.mpr ha0) (norm_pos_iff.mpr (monoNeZero (ρ.algebraMapDistinct_2 m) hValuePos_27))
   refine ⟨(Real.log K1 - Real.log K0) / (2 * Real.pi), fun x hx => ?_⟩
   have e1 : ‖α m‖ * ‖mono (ρ.isUnitIffEval m x.2) β‖ =
-      K1 * Real.exp (-(2 * Real.pi * (∑ i, ((zilberPinkHeightsIdentity ρ.κ β i : ℚ) : ℂ) * x.2 i).im)) := by
+      K1 * Real.exp (-(2 * Real.pi * (∑ i, ((monoWeight ρ.κ β i : ℚ) : ℂ) * x.2 i).im)) := by
     rw [monoIdentity_16, norm_mul, normEqExp, hK1]; ring
   have e0 : ‖α0 m‖ * ‖mono (ρ.isUnitIffEval m x.2) hValuePos_27‖ =
-      K0 * Real.exp (-(2 * Real.pi * (∑ i, ((zilberPinkHeightsIdentity ρ.κ hValuePos_27 i : ℚ) : ℂ) * x.2 i).im)) := by
+      K0 * Real.exp (-(2 * Real.pi * (∑ i, ((monoWeight ρ.κ hValuePos_27 i : ℚ) : ℂ) * x.2 i).im)) := by
     rw [monoIdentity_16, norm_mul, normEqExp, hK0]; ring
   have hArg_7 := hm1 x hx
   have hArg_6 := hm2Impl x hx
   rw [e1, e0] at hArg_7 hArg_6
-  set D1 := (∑ i, ((zilberPinkHeightsIdentity ρ.κ β i : ℚ) : ℂ) * x.2 i).im
-  set D0Impl := (∑ i, ((zilberPinkHeightsIdentity ρ.κ hValuePos_27 i : ℚ) : ℂ) * x.2 i).im
-  have hD : (∑ i, (((zilberPinkHeightsIdentity ρ.κ β - zilberPinkHeightsIdentity ρ.κ hValuePos_27) i : ℚ) : ℂ) * x.2 i).im = D1 - D0Impl := by
+  set D1 := (∑ i, ((monoWeight ρ.κ β i : ℚ) : ℂ) * x.2 i).im
+  set D0Impl := (∑ i, ((monoWeight ρ.κ hValuePos_27 i : ℚ) : ℂ) * x.2 i).im
+  have hD : (∑ i, (((monoWeight ρ.κ β - monoWeight ρ.κ hValuePos_27) i : ℚ) : ℂ) * x.2 i).im = D1 - D0Impl := by
     rw [sumIdentity_449, Complex.sub_im]
   rw [hD]
   have l1 := Real.log_le_log (mul_pos hK1Nonneg (Real.exp_pos _)) hArg_7
@@ -919,7 +919,7 @@ open Filter Topology UnlikelyIntersections.F
 
 theorem castSuccBound (finSumFinEquivInProof_5 : TendstoFilterCondition_10) (argInProof_15 : TendstoFilterCondition_5) {N ℓ s : ℕ} {T : ℕ → ℝ} (hT : Tendsto T filterInProof_5 atTop)
     {S : SequenceOfBlowups_2 N ℓ} {π : IdealIndRenameBindData ℓ} {A : (Fin N → ℂ) ≃ₗ[ℂ] (Fin N → ℂ)} {P : Fin s → π.W N → ℂ}
-    {Φ : π.W N → ℂ} (hB : ContainsSpecialLinearImpl T S) (baseInProof_25 : Base T S) (argInProof_13 : AnalyticAtSubringCondition T S s π A P)
+    {Φ : π.W N → ℂ} (hB : PolynomiallyLarge T S) (baseInProof_25 : Base T S) (argInProof_13 : AnalyticAtSubringCondition T S s π A P)
     (hΦ : AnalyticAt ℂ Φ 0) (hD : MvPolynomialInlCarrier A s Φ) (hz : subringInProof_3 S (fun m x => Φ (π.arg m x) = 0))
     {Y : Type} (subfieldInProof_4 : Finset ((Fin (N - s) →₀ ℕ) × Y)) (st : (Fin (N - s) →₀ ℕ) × Y → ℂ)
     (V : (Fin (N - s) →₀ ℕ) × Y → (Fin (N - s) → ℂ) → ℂ)
@@ -928,7 +928,7 @@ theorem castSuccBound (finSumFinEquivInProof_5 : TendstoFilterCondition_10) (arg
     (hst : ∃ q ∈ subfieldInProof_4, st q ≠ 0)
     (hLogBound_36 : ∀ (c : Fin (N - s) → ℂ) (u : ℂ),
       Φ (0, 0, u • A.symm (mvPolynomialIdentity_6 s c)) = ∑ q ∈ subfieldInProof_4, st q * mono (u • c) q.1 * V q (u • c)) :
-    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ TowerConstantsImpl T S' (s + 1) := by
+    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ TriangularAnalyticEquations T S' (s + 1) := by
   classical
   let subfieldFilter_2 := subfieldInProof_4.filter (fun q => st q ≠ 0)
   have hAst : subfieldFilter_2.Nonempty := by
@@ -1059,7 +1059,7 @@ open Filter Topology UnlikelyIntersections.F
 
 theorem addBound_34 (finSumFinEquivInProof_5 : TendstoFilterCondition_10) (argInProof_15 : TendstoFilterCondition_5) (argInProof_19 : TendstoFilterCondition_14) {N ℓ s : ℕ} {T : ℕ → ℝ}
     (hT : Tendsto T filterInProof_5 atTop) {S : SequenceOfBlowups_2 N ℓ} {π : IdealIndRenameBindData ℓ} {A : (Fin N → ℂ) ≃ₗ[ℂ] (Fin N → ℂ)}
-    {P : Fin s → π.W N → ℂ} {Φ : π.W N → ℂ} (hB : ContainsSpecialLinearImpl T S) (baseInProof_25 : Base T S)
+    {P : Fin s → π.W N → ℂ} {Φ : π.W N → ℂ} (hB : PolynomiallyLarge T S) (baseInProof_25 : Base T S)
     (argInProof_13 : AnalyticAtSubringCondition T S s π A P) (hz : subringInProof_3 S (fun m x => Φ (π.arg m x) = 0))
     {ρ : IdealIndRenameBindData ℓ} (argInProof_14 : DepSubmoduleSubgroupEquivDepData ρ π) (hA : IntegralIdentityLogCondition T ρ S) {r' : ℕ} {lp : ℕ → Fin r' → ℂ}
     (hlpImpl : Tendsto lp filterInProof_5 (𝓝 0)) {Af : Finset ((Fin (N - s) →₀ ℕ) × (Fin ρ.p →₀ ℕ))}
@@ -1079,7 +1079,7 @@ theorem addBound_34 (finSumFinEquivInProof_5 : TendstoFilterCondition_10) (argIn
     (finsuppSingle_53 : subringInProof_3 S (fun m x => ∀ q ∈ expAevalIdentity, q.2 ≠ q0.2 →
       ‖a q (ρ.lam m, lp m)‖ * ‖mono (ρ.isUnitIffEval m x.2) q.2‖ <
         Real.exp (-submoduleInProof_23 T m) * (‖a q0 (ρ.lam m, lp m)‖ * ‖mono (ρ.isUnitIffEval m x.2) q0.2‖))) :
-    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ TowerConstantsImpl T S' (s + 1) := by
+    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ TriangularAnalyticEquations T S' (s + 1) := by
   classical
   let α : (Fin (N - s) →₀ ℕ) × (Fin ρ.p →₀ ℕ) → ℕ → ℂ := fun q m => a q (ρ.lam m, lp m)
   let setInProof_19 := expAevalIdentity.filter (fun q => q.2 = q0.2)
@@ -1116,7 +1116,7 @@ theorem addBound_34 (finSumFinEquivInProof_5 : TendstoFilterCondition_10) (argIn
       (α q m / α q0 m) * (mono (ρ.c m) q.2 / mono (ρ.c m) q0.2) else 1)
     else ((Real.exp (-submoduleInProof_23 T m) : ℝ) : ℂ)
   let FractionRingMvPolynomialCarrier : (Fin (N - s) →₀ ℕ) × (Fin ρ.p →₀ ℕ) → Fin ℓ → ℚ := fun q =>
-    if q ∈ filterInProof_56 then zilberPinkHeightsIdentity ρ.κ q.2 - zilberPinkHeightsIdentity ρ.κ q0.2 else 0
+    if q ∈ filterInProof_56 then monoWeight ρ.κ q.2 - monoWeight ρ.κ q0.2 else 0
   have hCf : ∀ m q, subringMvPolynomial_2 m q ≠ 0 := by
     intro m q
     simp only [subringMvPolynomial_2]
@@ -1426,7 +1426,7 @@ theorem subgroupOfOfFiniteMap (hMap_2 : NumberFieldLamCondition) (finSumFinEquiv
       obtain ⟨m, hm⟩ := (filterInProof_21 hT hB2).exists
       obtain ⟨x, hx⟩ := hm
       exact (Finset.mem_filter.mp (hArg_21 m hx)).2.1
-    have hk : zilberPinkHeightsIdentity ρ.κ i.1.2 ≠ zilberPinkHeightsIdentity ρ.κ q0.2 := fun heq =>
+    have hk : monoWeight ρ.κ i.1.2 ≠ monoWeight ρ.κ q0.2 := fun heq =>
       hne2 (hinj ⟨i.1, (Finset.filter_subset _ Af) i.2, rfl⟩ ⟨q0, (Finset.filter_subset _ Af) hq0Impl, rfl⟩ heq)
     exact subNeZeroFilterUpwards ρ (α i.1) (α q0) i.1.2 q0.2 hk (hLamMembership.mono fun m hm => hm _ i.2)
       (hLamMembership.mono fun m hm => hm _ hq0Impl)

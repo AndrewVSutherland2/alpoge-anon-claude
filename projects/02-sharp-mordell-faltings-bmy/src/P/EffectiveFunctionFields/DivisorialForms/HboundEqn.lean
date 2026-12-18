@@ -307,7 +307,7 @@ theorem binaryPolynomialLam (lift : CharZeroMvPolynomialCondition_5) (hszInProof
 
 end hboundEqn
 
-theorem hboundEqn : AbcRelativeFixedDegreeCondition := by
+theorem hboundEqn : TupleSpecialisationOfSteps := by
   intro lift hszInProof dual ext G hG bGt g d F _ _ y torsionPoints hy hy0 hy1
   have h01Impl : (0 : Fin (d + 2)) ≠ 1 := by
     intro h

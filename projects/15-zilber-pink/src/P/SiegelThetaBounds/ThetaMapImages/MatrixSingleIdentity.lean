@@ -77,7 +77,7 @@ section
 variable (loc : MixedShimura.R.IsLocalizationAwayCondition) (wt : OptimalSubvarieties.ThetaGaloisOrbits.kroneckerMapTraceEnd) (z : IsIntegralSubgroupCondition C ζ) (G : subalgebraInProof_8 (Option (Fin (C.r 3)))) {Ψ : Finset G.K}
   {N e : ℕ} (inlInr_2 : 0 < N) (e0 : 0 < e) (hΨ : ∀ ψ ∈ insert 0 Ψ, ψ ∈ subringInProof_15 G.x) (constantCoeffEqAdd : ∀ o, G.M * G.ξ o ∈ insert 0 Ψ) {c₀ : Fin (C.r 3)} {p₀}
   (x0 : p₀ ∈ D.X) (n₀ : C.θ 3 p₀ c₀ ≠ 0) (hj : ∀ o, G.j (G.ξ o) = o.elim ζ (totalDegreeEqAeval (C.θ 3) c₀ p₀))
-  (E : submoduleSubmoduleZMod (C.r 3) (↥(insert 0 Ψ) ⊕ Fin G.n) ↪ Fin m) {X : ℕ} (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X)
+  (E : submoduleSubmoduleZMod (C.r 3) (↥(insert 0 Ψ) ⊕ Fin G.n) ↪ Fin m) {X : ℕ} (hX : SiegelOptimalBounds.IsLarge X)
   (sz : C.r 3 + m₀ + G.n + N + e + G.M + Ψ.card < X) (fr : ValuationSubringValuationCondition_3 C ζ m₀ X)
 include loc wt z inlInr_2 e0 hΨ constantCoeffEqAdd x0 n₀ hj E hX sz fr
 theorem depConditionNumberField {c : ℕ} (polynomialEqMvPolynomial : c = SiegelOptimalBounds.E 9 X) (t : Fin G.n → G.K) (smImpl : ∀ ψ ∈ Ψ, subringInProof_5 t (N * ψ) X) :
@@ -141,7 +141,7 @@ theorem depConditionNumberField {c : ℕ} (polynomialEqMvPolynomial : c = Siegel
   obtain ⟨y', yz, hOrd_3, hOrd_4, hLogBound_4, -, hTow_2, hTow, hallImpl⟩ := imLmEqReLm E c₀ false w (f (G.ξ none)) (fun _ => w ^ S / ∏ c ∈ T, f (G.ξ (some c)))
     (fun _ c => f (G.ξ (some c))) (fun _ => 0) (fun T => if T ∈ C.𝒯 3 then (∏ c ∈ T, f (G.ξ (some c))) / w else 0)
     (Sum.elim (fun ψ => f ψ.1) fun i => f (t i) / w ^ a (t i))
-  have hat : RelativeInequalityAt (elimCond E c₀ false) ζ (fun _ => y) fun i => y' i := ⟨by simp only [hOrd_3, hSubmoduleMatrixEqPos]; rfl, fun j => ⟨hy, n0, fun c => by
+  have hat : EncodesThetaRatios (elimCond E c₀ false) ζ (fun _ => y) fun i => y' i := ⟨by simp only [hOrd_3, hSubmoduleMatrixEqPos]; rfl, fun j => ⟨hy, n0, fun c => by
     simp only [hLogBound_4, hSubmoduleMatrixEqPos]; rfl⟩⟩
   obtain ⟨σ, spanUniv_3⟩ : ∃ σ : G.K → Fin m, ∀ ψ ∈ insert 0 Ψ, y' (σ ψ) = f ψ :=
     ⟨fun ψ => if h : _ then E (.inr (.inr (.inr (.inr (.inr (.inl ⟨ψ, h⟩)))))) else E (.inl true), fun ψ h => by simp only [dif_pos h, hTow]; rfl⟩
@@ -242,9 +242,9 @@ theorem valuationLtPow_2 (subringInProof_18 : PureShimuraBounds.IdealMvPolynomia
     exact ⟨_, hValuationEqMax, ((((((PureShimuraBounds.IdealMvPolynomialCondition_6.valuationSubringInProof.const m).mul ((pr.mul (pAImpl.add (.const 1))).mul (.const g))).add (pd.mul pAImpl)).add
       (pr.mul pAImpl)).add (subringInProof_22 (pAImpl.pow Ψ.card) ((pd.mul pAImpl).mul (.const g)))).add ((pAImpl.pow Ψ.card).add
         (.const (c₁ + (M * G.M + 1))))).ex hW⟩
-  refine ⟨c + c₁, mvPolynomialBound_4, fun y k _ η P s pt hinImpl hValuePos_3 hs BinaryPolynomialImpl n0 hp h0 hQ => ?_⟩
+  refine ⟨c + c₁, mvPolynomialBound_4, fun y k _ η P s pt hinImpl hValuePos_3 hs argumentInProof_136 n0 hp h0 hQ => ?_⟩
   clear mvPolynomialBound_4 e₁ sz q₁
-  replace hc := (hc P BinaryPolynomialImpl).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right c c₁))
+  replace hc := (hc P argumentInProof_136).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right c c₁))
   beta_reduce at hc
   generalize P ^ (c + c₁) = B at hc ⊢
   have coreInProof_2 : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 M0.ne'
@@ -278,10 +278,10 @@ theorem valuationLtPow_2 (subringInProof_18 : PureShimuraBounds.IdealMvPolynomia
     linarith [mul_nonneg d1 M.cast_nonneg]
   obtain ⟨f, hf⟩ : ∃ f : Ψ → k₁, ∀ ψ, (f ψ : ℂ) = val pt ψ := ⟨fun ψ => ⟨_, (hb ψ (.inl (Finset.mem_insert_of_mem ψ.2))).1⟩, fun _ => rfl⟩
   have pairIdentity : ∀ ψ, f ψ ≠ 0 := fun ψ e => h0 ψ ψ.2 ((hf ψ).symm.trans (congrArg Subtype.val e))
-  have b1Impl := mulMemOfReal (n := Ψ.card) (d := d * g) hValuePos_3 BinaryPolynomialImpl (A := gAImpl _ _ P) rfl
+  have b1Impl := mulMemOfReal (n := Ψ.card) (d := d * g) hValuePos_3 argumentInProof_136 (A := gAImpl _ _ P) rfl
   have A0Impl : 0 < gAImpl Ψ.card (d * g) P := Nat.succ_pos _
   generalize gAImpl Ψ.card (d * g) P = A at hc b1Impl A0Impl
-  have b2Impl := mulMemOfReal (n := A ^ Ψ.card) (d := d * A * g) hValuePos_3 BinaryPolynomialImpl (A := gAImpl _ _ P) rfl
+  have b2Impl := mulMemOfReal (n := A ^ Ψ.card) (d := d * A * g) hValuePos_3 argumentInProof_136 (A := gAImpl _ _ P) rfl
   have A1 : 0 < gAImpl (A ^ Ψ.card) (d * A * g) P := Nat.succ_pos _
   generalize gAImpl (A ^ Ψ.card) (d * A * g) P = A' at hc b2Impl A1
   let ex : (Ψ → Fin A) → G.K → ℕ := fun a ψ => if h : ψ ∈ Ψ then a ⟨ψ, h⟩ else 0
@@ -323,7 +323,7 @@ theorem matrixSingleIdentity (wt : OptimalSubvarieties.ThetaGaloisOrbits.kroneck
   have R1Impl := rBound_3 3 R
   have DifferentiableOnMetricCondition : PureShimuraBounds.A 3 (PureShimuraBounds.A 3 R) ≤ PureShimuraBounds.A 9 R := (rBound_3 3 _).trans_eq (by rw [addIdentity_4, addIdentity_4])
   generalize PureShimuraBounds.A 3 R = R₁ at fr R1Impl DifferentiableOnMetricCondition
-  have h₁ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₁ := le_trans zeroLocusGt.1 R1Impl
+  have h₁ : SiegelOptimalBounds.IsLarge R₁ := le_trans zeroLocusGt.1 R1Impl
   have rR := zeroLocusGt.2.1.trans R1Impl
   obtain ⟨Y, mvPolynomialInProof_12⟩ : ∃ Y, Y = SiegelOptimalBounds.E (20 * R₁ + 20) (SiegelOptimalBounds.E ((20 * R₁ + 20 + R₁ + 9) * (R₁ + 1)) R₁) := ⟨_, rfl⟩
   have hMvPolynomialIdentity_73 : R₁ ≤ Y := mvPolynomialInProof_12 ▸ (rBound _ _).trans (rBound _ _)
@@ -338,10 +338,10 @@ theorem matrixSingleIdentity (wt : OptimalSubvarieties.ThetaGaloisOrbits.kroneck
     have := rBound 1 c
     exact ⟨SiegelOptimalBounds.E 1 c, le_trans (expIdentity_5 ((hm.mono matrixInProof_8).E 1)) (le_trans (by rw [polynomialEqMvPolynomial, em, addIdentity_3, addIdentity_3, addIdentity_3]) top),
       ((PureShimuraBounds.IdealMvPolynomialCondition_6.valuationSubringInProof.const (X := c) (C.r 3 + 1)).mul (((PureShimuraBounds.IdealMvPolynomialCondition_6.valuationSubringInProof.const (C.r 3 + 1)).mul .idImpl).pow c)).ex (hm.mono matrixInProof_8)⟩
-  refine ⟨m, d + c, by omega, supportEqUpdate, fun y y' k _ ξ P pxImpl _ BinaryPolynomialImpl => ?_⟩
+  refine ⟨m, d + c, by omega, supportEqUpdate, fun y y' k _ ξ P pxImpl _ argumentInProof_136 => ?_⟩
   have hinImpl := pxImpl.1
   have hs := fun c₀ c => factorialInProof_85 hh pxImpl c₀ c (.refl ℂ)
-  replace hd := (hd P BinaryPolynomialImpl).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right d c))
+  replace hd := (hd P argumentInProof_136).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_right d c))
   rw [← Nat.cast_pow]
   generalize P ^ (d + c) = B at hd ⊢
   have hValuePos_3 := valueNonneg_97 ξ
@@ -380,7 +380,7 @@ theorem matrixSingleIdentity (wt : OptimalSubvarieties.ThetaGaloisOrbits.kroneck
         fun i => (q.mNePolynomial i).mono analyticAtInProof⟩) fun a => (tow a).imp fun t h => ⟨h.1, fun ψ u => (h.2 ψ u).mono (l1.trans hDerivationMembership)⟩
     rw [← polynomialEqMvPolynomial] at l
     have l' := Nat.pow_le_pow_right (show 0 < (C.r 3 + 1) * P by omega) l
-    exact (hcc y k η _ _ pt hinImpl hValuePos_3 (hs c₀) (BinaryPolynomialImpl.trans PP) n0 q.ev
+    exact (hcc y k η _ _ pt hinImpl hValuePos_3 (hs c₀) (argumentInProof_136.trans PP) n0 q.ev
       (fun ψ h u => (hΨ ψ h).1 (q.completionIdentity ψ (hΨ ψ h).2 u)) fun p b => b.2).mono (fun _ h => h.mono hValuePos_3 (by omega) (by omega)) l'
       (add_le_add le_rfl (Nat.cast_le.2 l'))
   · have a : ((C.r 3 * ((C.r 3 + 1) * P) ^ c : ℕ) : ℝ) ≤ B := Nat.cast_le.2 (by omega)

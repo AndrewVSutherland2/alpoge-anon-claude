@@ -131,7 +131,7 @@ private theorem supportEqZero (v : IsUnitRealZMODConditionCarrier p) : v (v.supp
 
 theorem limUniq (digits : PrimeSubfieldCondition_4) (zero : ArithmeticAllDegreesFormCondition_33) (cancel : PrimeSubfieldCondition_17)
     (cancelInProof_2 : PrimeSubfieldCondition_15)
-    (uniformMordellCountSharpEqRoot : ArithmeticAllDegreesFormCondition_16) (existsIsAlgebraicFieldIntermediate : PrimeSubfieldCondition_12) (base : PrimeSubfieldCondition_7) (move : PrimeSubfieldCondition_11) (submoduleLeSum : PrimeSubfieldCondition_13)
+    (argumentInProof_166 : ArithmeticAllDegreesFormCondition_16) (existsIsAlgebraicFieldIntermediate : PrimeSubfieldCondition_12) (base : PrimeSubfieldCondition_7) (move : PrimeSubfieldCondition_11) (submoduleLeSum : PrimeSubfieldCondition_13)
     (spanBoundGt : PrimeSubfieldCondition_14) (cancelInProof : PrimeSubgroupZModCondition) (rangeIoc : PrimeSubfieldCondition_10) (relationGt : PrimeSubmoduleSubfieldCondition) :
         ArithmeticAllDegreesFormCondition_17 := by
   intro lim vAddRingChar traceEqZero p _ m Ω κ X _ ⟨O⟩
@@ -144,7 +144,7 @@ theorem limUniq (digits : PrimeSubfieldCondition_4) (zero : ArithmeticAllDegrees
   have hRealZMODCondition : ∀ v v' j, v 0 = 0 → v' 0 = 0 → v.RealZMODCondition (m + 1) v' →
       O.pt ((p : WittVectorSubfieldCarrier p) ^ (m + 1 - j) • v) = O.pt ((p : WittVectorSubfieldCarrier p) ^ (m + 1 - j) • v') :=
           fun v v' j h0 h0Impl hc =>
-    existsIsAlgebraicFieldIntermediate lim (uniformMordellCountSharpEqRoot digits) p m Ω κ X O _ _ (valueEqZero_360 _ h0) (valueEqZero_360 _ h0Impl)
+    existsIsAlgebraicFieldIntermediate lim (argumentInProof_166 digits) p m Ω κ X O _ _ (valueEqZero_360 _ h0) (valueEqZero_360 _ h0Impl)
             (realZMODCondition_3 _ hc)
   let C : ℕ → Set (IsUnitRealZMODConditionCarrier p) := fun i =>
       {v | v 0 = 0 → v i = 0 → ∀ j ≤ m + 1, ∃ y, OverAevalIdentityCondition O v j y ∧
@@ -243,7 +243,7 @@ namespace PrimeSubfieldCondition_17
 
 variable {p : ℕ} [Fact p.Prime] {m : ℕ} {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ} {X : SubfieldActSubgroupZModModulesData m Ω κ}
 
-theorem finsuppSingle_24 {N : subringInProof_5 p m} (h : FinrankIdentityCondition 1 0 N) : ConstantHAbcStatementCondition (Finsupp.single 0 1) N := by
+theorem finsuppSingle_24 {N : subringInProof_5 p m} (h : FinrankIdentityCondition 1 0 N) : IsHomogeneous (Finsupp.single 0 1) N := by
   rcases h with ⟨-, le⟩ | ⟨-, mem⟩
   · simpa using SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 (N' := ⊥) le bot_le 1
   · have line : aevalIdentity_2 (basisVec 0) ≤ N := (Submodule.span_singleton_le_iff_mem _ _).2 mem
@@ -257,8 +257,8 @@ theorem finsuppSingle_24 {N : subringInProof_5 p m} (h : FinrankIdentityConditio
 theorem comapBoundSubmoduleSystem {x : Ω.F} (hx : X.Over {N | FinrankIdentityCondition 1 0 N} x) : (X.nlImpl 0).DifferentiableOnIccCondition x := by
   have comapBound := hx Ω (SubmoduleSystem.Hom.idImpl Ω.toSubmoduleSystem) (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) (X.nlImpl 0) fun N hN =>
     X.powBoundInProof_24 hN.inlInr_11 (finsuppSingle_24 hN)
-  have statement_eq_proof_type : isHomogeneousInProof (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) x = x := L2Filtration.ext rfl
-  rwa [statement_eq_proof_type] at comapBound
+  have argumentInProof_159 : isHomogeneousInProof (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) x = x := L2Filtration.ext rfl
+  rwa [argumentInProof_159] at comapBound
 
 theorem evalDistinctBotLe_2 (k : ℕ) : (X.nlImpl 0).DifferentiableOnIccCondition (X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) := by
   have evalDistinct_2 := SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 (p := p) (m := m) (N := ⊥) bot_le

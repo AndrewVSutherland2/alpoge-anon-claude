@@ -137,7 +137,7 @@ theorem distLeMul_86 {K : Type} [Field K] (W : GaussianGeometry K) {Γ Δ Θ : T
     {P : MixedSampleSpace → Γ} {M M' : MixedSampleSpace → Δ} {e : MixedSampleSpace → Θ} (hP : Loc P) (hM : Loc M) (he : Loc e) (c : Θ → Δ)
     (h : ∀ o, M' o = M o + c (e o)) :
     dist (entropyFiltration W (pairVariables P M')) (entropyFiltration W (pairVariables P M)) ≤ 2 * √(H e) := by
-  have hM' : Loc M' := (hM.evalEqZero he).rootSharpMordellConjecture fun ω ω' h' => by
+  have hM' : Loc M' := (hM.evalEqZero he).of_isDeterminedBy fun ω ω' h' => by
     have h1 : M ω = M ω' := congrArg Prod.fst h'
     have h2 : e ω = e ω' := congrArg Prod.snd h'
     rw [h ω, h ω', h1, h2]
@@ -232,7 +232,7 @@ theorem zModLeMatrix_7 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {q₀ m s Q Q
           Q ≤ (B o).val + q₀ ^ m * (U o).val + (X₀ o).val) then (Q : ZMod Q₂) else 0
     rw [hs]
     linear_combination (-1 : ZMod Q₂) * key
-  have hLocIdentity_66 : Loc e := (hBUImpl.1.evalEqZero hIndepIff_11.1).rootSharpMordellConjecture (ExportDependsOnTheory.dependsOnGt (pairVariables (pairVariables B U) X₀)
+  have hLocIdentity_66 : Loc e := (hBUImpl.1.evalEqZero hIndepIff_11.1).of_isDeterminedBy (ExportDependsOnTheory.dependsOnGt (pairVariables (pairVariables B U) X₀)
     fun z => decide (z.1.1.val + q₀ ^ m * z.1.2.val < Q ∧ Q ≤ z.1.1.val + q₀ ^ m * z.1.2.val + z.2.val))
   have hdist := distLeMul_86 w.A.toGaussianGeometry (M' := fun o => B₂ o + g (pairVariables B U o)) hBUImpl.1 hIndepIdentity_161.1.1
     hLocIdentity_66 c hMulEqOne_2

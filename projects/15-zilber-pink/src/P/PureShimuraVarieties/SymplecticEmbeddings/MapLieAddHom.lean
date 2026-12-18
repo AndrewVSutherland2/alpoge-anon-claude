@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.IsKillingLieAlgebra
 
 set_option autoImplicit false
 
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 open LieModule LieAlgebra Module LieAlgebra.IsKilling
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
@@ -364,4 +364,4 @@ theorem unfoldLinearMap : DifferentiableBoundCondition := by
   apply (algebraMap F K).injective
   rw [← LinearMap.det_baseChange, hdetImpl, map_ratCast]
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

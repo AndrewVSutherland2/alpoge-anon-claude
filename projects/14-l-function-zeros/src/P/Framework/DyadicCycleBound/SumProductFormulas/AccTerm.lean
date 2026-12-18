@@ -1,5 +1,5 @@
 module
-public import P.Framework.DyadicCycleBound.SumProductFormulas.CutOutInWeight
+public import P.Framework.DyadicCycleBound.SumProductFormulas.SplitRankLe
 import P.Framework.DyadicCycleBound.SumProductFormulas.AddIdentity
 
 @[expose] public section

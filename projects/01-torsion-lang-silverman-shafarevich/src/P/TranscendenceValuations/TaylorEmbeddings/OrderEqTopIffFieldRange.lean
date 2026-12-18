@@ -22,11 +22,11 @@ theorem gramEqDet [Fintype ι] [Algebra F E] (j : E →+* M) (X : ι → M) (e :
     _ = 0 := by
       rw [Finset.sum_comm]
       exact Finset.sum_eq_zero fun l _ => by rw [← Finset.sum_mul, h, zero_mul]
-theorem rootVojtaConjecture (A N M : Type) [Field A] [Field N] [Field M] [Algebra A N] [Algebra N M] [Algebra A M] [IsScalarTower A N M] : Algebra.trdeg A N + Algebra.trdeg N M = Algebra.trdeg A M := trdeg_add_eq A N
+theorem trdeg_add_trdeg (A N M : Type) [Field A] [Field N] [Field M] [Algebra A N] [Algebra N M] [Algebra A M] [IsScalarTower A N M] : Algebra.trdeg A N + Algebra.trdeg N M = Algebra.trdeg A M := trdeg_add_eq A N
 theorem logLeFinrank [Algebra A N] [Algebra N M] [Algebra A M] [IsScalarTower A N M] {v : ι → M} (hvImpl : AlgebraicIndependent A v) (ha : ∀ i, IsAlgebraic N (v i)) : #ι ≤ Algebra.trdeg A N := by
   let v' : ι → algebraicClosure N M := fun i => ⟨v i, mem_algebraicClosure_iff.2 (ha i)⟩
   have h1 : AlgebraicIndependent A v' := .of_comp ((algebraicClosure N M).val.restrictScalars A) hvImpl
-  have h2 := rootVojtaConjecture A N (algebraicClosure N M)
+  have h2 := trdeg_add_trdeg A N (algebraicClosure N M)
   rw [trdeg_eq_zero (R := N), add_zero] at h2
   exact h1.cardinalMk_le_trdeg.trans_eq h2.symm
 theorem adjoinEqTop [Algebra A L] [Finite σ] (S : Set L) (v : σ → L) (h : ∀ s ∈ S, IsAlgebraic (adjoin A (range v)) s) (hd : #σ ≤ Algebra.trdeg A (adjoin A S)) : AlgebraicIndependent A v := by
@@ -68,10 +68,10 @@ theorem topEqAlg [Algebra k F] [Algebra F K] [Algebra k K] [IsScalarTower k F K]
   by_contra hc
   have matrixInProof_26 : Algebra.trdeg k K = n := ht.cardinalMk_eq_trdeg.symm.trans (mk_fin n)
   obtain ⟨κ, w, hw⟩ := exists_isTranscendenceBasis' F E
-  have e1 := rootVojtaConjecture k A E
+  have e1 := trdeg_add_trdeg k A E
   rw [trdeg_eq_zero (R := A), add_zero, ← ε.trdeg_eq, matrixInProof_26] at e1
-  have e2 := rootVojtaConjecture k F E
-  have e3Impl := rootVojtaConjecture k F K
+  have e2 := trdeg_add_trdeg k F E
+  have e3Impl := trdeg_add_trdeg k F K
   rw [← e1, ← hw.cardinalMk_eq_trdeg] at e2
   rw [hd, matrixInProof_26] at e3Impl
   obtain ⟨p, hp⟩ := lt_aleph0.1 (((self_le_add_right _ _).trans_eq e2).trans_lt (natCast_lt_aleph0))
@@ -100,7 +100,7 @@ theorem topEqAlg [Algebra k F] [Algebra F K] [Algebra k K] [IsScalarTower k F K]
     · exact h5 _
     · exact (congrArg (IsAlgebraic _) (castGt c)).mp (h5 _)
     · exact isAlgebraic_algebraMap (⟨_, subset_adjoin _ _ ⟨t i, rfl⟩⟩ : adjoin y.fieldRange (range ((IsScalarTower.toAlgHom k L M).comp x))))
-  rw [← rootVojtaConjecture k y.fieldRange, ← y.equivFieldRange.trdeg_eq, matrixInProof_26, mk_sum, lift_id, lift_id, hq, mk_option, mk_fin] at h6Impl
+  rw [← trdeg_add_trdeg k y.fieldRange, ← y.equivFieldRange.trdeg_eq, matrixInProof_26, mk_sum, lift_id, lift_id, hq, mk_option, mk_fin] at h6Impl
   have h7 := h6Impl.trans (add_le_add le_rfl h4)
   norm_cast at h7 e2 e3Impl
   omega
@@ -214,7 +214,7 @@ theorem completionIdentity (valuationBound_4 : UniformBounds.UniformBoundsCondit
     simp only [R, AlgHom.comp_apply, ← map_mul, ← map_sum, _root_.map_eq_zero]) (fun L _ _ x x' => ⟨fun x'' p q => p.trans valuationBound_4 T q, hMem_32 L x x'⟩) L x x' r fractionRingAlgebraMap
   refine ⟨F, fun e => ?_, equivFinInProof, fun q t' D' τ' T' => ⟨?_, fun b cp j p s ⟨m, u, c, hu, e⟩ s0 => ?_⟩⟩
   · subst e
-    have e3Impl := rootVojtaConjecture k (⊥ : IntermediateField k K) K
+    have e3Impl := trdeg_add_trdeg k (⊥ : IntermediateField k K) K
     rw [(botEquiv k K).trdeg_eq, trdeg_eq_zero (R := k) (A := k), zero_add, natStarIdentityGt, matrixInProof_26] at e3Impl
     exact totalDegreeIffEval.ne (by exact_mod_cast e3Impl)
   · let E := algebraicClosure x.fieldRange L

@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.ResidueCoordinates.LocBound
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field MulAddModSelfRightAddMulModSelfTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -237,4 +237,4 @@ theorem zModEqX (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS)
     rw [hsum]
     nlinarith [key, hCardBound_15]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

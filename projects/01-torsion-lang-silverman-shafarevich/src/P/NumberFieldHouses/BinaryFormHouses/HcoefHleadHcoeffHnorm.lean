@@ -22,7 +22,7 @@ import P.NumberFieldHouses.IdealNormBounds.FinrankCastPos
 import P.NumberFieldHouses.IdealNormBounds.Ideal
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open Arithmetic.AllDegreesForm
 
 theorem hcoefHleadHcoeffHnorm (hBEImpl : NumberFieldFractionalIdealCondition) (hSR : NumberFieldInfinitePlaceCondition) : NumberFieldMvPolynomialCondition_14 :=
@@ -36,4 +36,4 @@ theorem hcoefHleadHcoeffHnorm (hBEImpl : NumberFieldFractionalIdealCondition) (h
       (logBoundLeMaxLeft hSR finrankBoundValueNonneg) (hnormFractionalIdeal hBEImpl hSR finrankBoundValueNonneg))
     (castNonnegHr finrankBoundValueNonneg finrankFinrankPos_5)
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates

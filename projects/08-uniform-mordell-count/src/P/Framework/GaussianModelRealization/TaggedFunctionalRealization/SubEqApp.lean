@@ -72,7 +72,7 @@ theorem LamSubMonoShiftData.localResolutionDataNeZero_2 {τ : PreorderMonotoneMo
   · have logBound_15 : ∀ {M : SubmoduleSystem.{0} ℤ} (U : κ → M.Sub Unit) (O : M.Sub Unit),
         (SubmoduleSystem.Sub.isUnitGtElim v fun i => U i ⊔ O) ⊔ O.pow ρ = SubmoduleSystem.Sub.isUnitGtElim v U ⊔ O.pow ρ := fun U O => by
       rw [DepCondition.unfoldUniv, sup_assoc]
-      exact congrArg _ (sup_eq_right.2 (Finset.sup_le fun i _ => DepCondition.scalarColumnImageBound _ O))
+      exact congrArg _ (sup_eq_right.2 (Finset.sup_le fun i _ => DepCondition.columnImageBound _ O))
     have := (LatticeSystem.subsemiringDep.SubInfinitePlaceBasicTagCases.unfoldUniv v (fun i => hV (l i) φ) (e.subtypeShift φ)).integralIdentity
     simp only [ClosedSubmoduleSystem.subInProof, ClosedSubmoduleSystem.appIdentity_8] at this ⊢
     rw [← DepCondition.leAntisymmUnivIdentityEq (ι := ρ), ← DepCondition.leAntisymmUnivIdentityEq (ι := ρ), logBound_15, logBound_15, DepCondition.leAntisymmUnivIdentityEq, DepCondition.leAntisymmUnivIdentityEq] at this

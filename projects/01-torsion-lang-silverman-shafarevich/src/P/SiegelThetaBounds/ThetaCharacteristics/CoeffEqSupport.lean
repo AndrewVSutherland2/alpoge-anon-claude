@@ -185,7 +185,7 @@ theorem haveIConn (hC : SequenceOfBlowupsCondition.AddSubgroupCardCondition) (hJ
     rw [hValuationLeOne_2]; exact hom_ext_of_comp_eq fun i => by rw [mvPolynomialIdentity_55, RingHom.comp_apply, mvPolynomialIdentity_55, hjT])
   choose Z z1Impl z2Impl using fun k => h1 _ (iC _ (isAlgebraicMatrix hAlgebraMapNeZero k))
   choose V v1 v2 using fun b a => h1 _ (iU b a)
-  let G : GeneralPositionImpl g L := ⟨Z, V false, V true, j, linearIndependentIff p₀.2, spanIff p₀.2⟩
+  let G : ThetaRatioPair g L := ⟨Z, V false, V true, j, linearIndependentIff p₀.2, spanIff p₀.2⟩
   have h3 : ∀ p ∈ 𝒮, ∃ φ : subringInProof_12 T →+* ℂ, SpanIffSubringCondition G c₀ l T ξ (val φ) p ∧ ∀ a, IsAlgebraic ℚ a → val φ a = G.j a := by
     intro p hp
     obtain ⟨ψ, hψ⟩ := h2 (mvPowerSeriesCoeff ⟨p, hp⟩)

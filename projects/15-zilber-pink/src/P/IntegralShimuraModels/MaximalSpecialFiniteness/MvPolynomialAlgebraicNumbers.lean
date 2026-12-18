@@ -498,7 +498,7 @@ theorem qMemV_5 (q : ℂ) (hq : IsAlgebraic ℚ q) : ∃ N₀ : ℕ, 0 < N₀ �
 
 
 open Matrix PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof
-open matrixInProof_3 (DenEqvCondition Eqv DimFinrankCondition ValuationPrimesFinrankCondition ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero)
+open matrixInProof_3 (DenEqvCondition Eqv DimFinrankCondition ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero)
 
 theorem castRingHomIdentity_24 (D : Dt) (v : MatrixMvPolynomialCondition D.n ℤ) :
     ad D.L ℚ (zeroLocusGt v) = (Int.castRingHom ℚ).mapMatrix (ad D.L ℤ v) := by

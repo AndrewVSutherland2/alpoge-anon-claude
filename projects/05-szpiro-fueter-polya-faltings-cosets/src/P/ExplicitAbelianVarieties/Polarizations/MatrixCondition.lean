@@ -1,9 +1,9 @@
 import P.ExplicitAbelianVarieties.Polarizations.NumberFieldExpCondition3Mono
 import P.ExplicitAbelianVarieties.Polarizations.ExpKerCondition
 import P.ExplicitAbelianVarieties.Polarizations.NumberFieldDiscrDivisibility
-import P.ExplicitAbelianVarieties.Polarizations.IsForm
+import P.ExplicitAbelianVarieties.Polarizations.IsNormalizedPeriodMatrix
 import P.ExplicitAbelianVarieties.Polarizations.LeSupMemRangeSuccIffNe
-import P.ExplicitAbelianVarieties.Polarizations.BoundedDegree
+import P.ExplicitAbelianVarieties.Polarizations.AbelianSearchBounds
 
 section
 
@@ -100,13 +100,13 @@ theorem submoduleMvPolynomial_4 {M : ℕ → ℕ} {C : ℕ → ℕ → ℕ} (h :
   have hc := fun g o d (o' : d ≤ D) => ((s o').trans le_add_self).trans (q g o)
   have he := fun g o => le_self_add.trans (q g o)
   have hE : D ≤ E := le_self_add.trans p
-  have τ : BotLtDvdMulTheory.towerConstImpl D ≤ BotLtDvdMulTheory.towerConstImpl E := by
+  have τ : BotLtDvdMulTheory.discrBoundConst D ≤ BotLtDvdMulTheory.discrBoundConst E := by
     have : D ^ D ≤ E ^ E := E.eq_zero_or_pos.elim (fun o => by rw [o, show D = 0 by omega])
       fun o => (Nat.pow_le_pow_left hE _).trans (Nat.pow_le_pow_right o hE)
-    unfold BotLtDvdMulTheory.towerConstImpl
+    unfold BotLtDvdMulTheory.discrBoundConst
     generalize D ^ D = u, E ^ E = v at this ⊢
     gcongr
-  generalize y : BotLtDvdMulTheory.towerConstImpl E * _ = Y
+  generalize y : BotLtDvdMulTheory.discrBoundConst E * _ = Y
   clear p
   intro K _ A σ U t u hb hA hK good x
   have g₁ : 8 * topologicalKrullDimUnbotD A ≤ 32 * β := by omega
@@ -268,7 +268,7 @@ theorem MatrixCondition_6.mulIdentity_79 (s : MatrixCondition_6 β n S) (t : ℕ
   replace metricStrictBound := natAbsLeFactorial hK size metricStrictBound
   replace eq := eq.trans eq'
   have minpolyIdentity := eq' ▸ Y.minpolyIdentity
-  generalize 3 ^ (BotLtDvdMulTheory.towerConstImpl D * _) = x₁, 3 ^ (BotLtDvdMulTheory.towerConstImpl _ * _) = x₂,
+  generalize 3 ^ (BotLtDvdMulTheory.discrBoundConst D * _) = x₁, 3 ^ (BotLtDvdMulTheory.discrBoundConst _ * _) = x₂,
     BotLtDvdMulTheory.factorialInProof_4 _ = x₃ at b deg metricStrictBound hFix_2
   have hL : finrank ℚ L ≤ B := deg.trans (by omega)
   have ht := q _ _ 1 M B L z _ (by omega) one_ne_zero M₀ hL z.pNeEval (eq ▸ low.mono (by
@@ -482,7 +482,7 @@ namespace ExplicitAbelianVarieties.AckCondition
 
 open NumberField Module
 
-theorem MatrixCondition_6.addSubgroupInProof_10 {β n S : ℕ} (s : MatrixCondition_6 β n S) : BoundedDegreeImpl β n S := by
+theorem MatrixCondition_6.addSubgroupInProof_10 {β n S : ℕ} (s : MatrixCondition_6 β n S) : AbelianSearchBounds β n S := by
   have := AlgebraicClosure.isAlgebraic ℚ
   let e : AlgebraicClosureCarrier →+* ℂ := (IsAlgClosed.lift : AlgebraicClosureCarrier →ₐ[ℚ] ℂ)
   have key (K : intermediateFieldInProof_5) [NumberField K] (A : OverSpecGrpData K) (hd : finrank ℚ K ≤ min β n)

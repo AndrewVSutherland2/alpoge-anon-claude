@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 import P.RationalPointApproximation.FamilyOperations.CastFin
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValueEqZero
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist

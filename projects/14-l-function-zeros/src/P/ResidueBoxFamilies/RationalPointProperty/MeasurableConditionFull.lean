@@ -30,8 +30,8 @@ theorem iIdentity_22 {g : TendstoFinsetSumCondition} {i i' : ℕ} {μ : ℝ} (h 
     linarith [h.1, h'.2]
 
 theorem fullIdentity_2 {g : TendstoFinsetSumCondition} (f : ℕ → ℕ) {i : ℕ} (hi : i < g.K) {μ : ℝ} (hμ : μ ∈ g.tendstoGtElimDistinct i) (j : ℕ) :
-    FullImpl.rangeIndicator_2 g f j μ = if j < f i then 1 else 0 := by
-  simp only [FullImpl.rangeIndicator_2]
+    CoreApproximation.rangeIndicator_2 g f j μ = if j < f i then 1 else 0 := by
+  simp only [CoreApproximation.rangeIndicator_2]
   rw [Finset.sum_eq_single i]
   · by_cases hj : j < f i <;> simp [hj, hμ]
   · intro b _ hb
@@ -41,23 +41,23 @@ theorem fullIdentity_2 {g : TendstoFinsetSumCondition} (f : ℕ → ℕ) {i : �
     exact absurd (Finset.mem_range.mpr hi) hi'
 
 theorem fullEqZero_2 {g : TendstoFinsetSumCondition} (f : ℕ → ℕ) {μ : ℝ} (hμ : ∀ i < g.K, μ ∉ g.tendstoGtElimDistinct i) (j : ℕ) :
-    FullImpl.rangeIndicator_2 g f j μ = 0 := by
-  simp only [FullImpl.rangeIndicator_2]
+    CoreApproximation.rangeIndicator_2 g f j μ = 0 := by
+  simp only [CoreApproximation.rangeIndicator_2]
   refine Finset.sum_eq_zero fun i hi => ?_
   have := hμ i (Finset.mem_range.mp hi)
   simp [this]
 
 theorem measurableConditionFull {h η : ℝ} (hh : 0 < h) (hη : 0 < η) (existsCongr : η ≤ 1 / 50) {m n : ℕ} (hmn : m ≤ n) (i₀ hMap : ℕ)
     (hLogIdentity_7 : hMap = ⌈Real.log 2 / η⌉₊) :
-    ZeroFreeHalfPlane.MeasurableCondition n (FullImpl.rangeIndicator_2 (expMulPos h η hh hη existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) ∧
-      (expMulPos h η hh hη existsCongr i₀ hMap).LamCondition (FullImpl.rangeIndicator_2 (expMulPos h η hh hη existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) ∧
-      (∀ j μ, (FullImpl.rangeIndicator_2 (expMulPos h η hh hη existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) j μ ≤ 1) ∧
-      ∀ j μ, (FullImpl.rangeIndicator_2 (expMulPos h η hh hη existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) j μ ≠ 0 → (expMulPos h η hh hη existsCongr i₀ hMap).β < μ ∧ μ < 3 * h := by
+    ZeroFreeHalfPlane.MeasurableCondition n (CoreApproximation.rangeIndicator_2 (expMulPos h η hh hη existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) ∧
+      (expMulPos h η hh hη existsCongr i₀ hMap).LamCondition (CoreApproximation.rangeIndicator_2 (expMulPos h η hh hη existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) ∧
+      (∀ j μ, (CoreApproximation.rangeIndicator_2 (expMulPos h η hh hη existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) j μ ≤ 1) ∧
+      ∀ j μ, (CoreApproximation.rangeIndicator_2 (expMulPos h η hh hη existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) j μ ≠ 0 → (expMulPos h η hh hη existsCongr i₀ hMap).β < μ ∧ μ < 3 * h := by
   have hfm : ∀ i, (fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) i ≤ m := by
     intro i
     simp only
     split_ifs <;> omega
-  have hle : ∀ j μ, (FullImpl.rangeIndicator_2 (expMulPos h η hh hη existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) j μ ≤ 1 := by
+  have hle : ∀ j μ, (CoreApproximation.rangeIndicator_2 (expMulPos h η hh hη existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) j μ ≤ 1 := by
     intro j μ
     by_cases hμ : ∃ i < (expMulPos h η hh hη existsCongr i₀ hMap).K, μ ∈ (expMulPos h η hh hη existsCongr i₀ hMap).tendstoGtElimDistinct i
     · obtain ⟨i, hi, hValuePos_29⟩ := hμ
@@ -82,7 +82,7 @@ theorem measurableConditionFull {h η : ℝ} (hh : 0 < h) (hη : 0 < η) (exists
     · push_neg at hμ
       rw [fullEqZero_2 _ hμ, fullEqZero_2 _ hμ]
   · funext μ
-    simp only [FullImpl.rangeIndicator_2, Pi.zero_apply]
+    simp only [CoreApproximation.rangeIndicator_2, Pi.zero_apply]
     refine Finset.sum_eq_zero fun i _ => ?_
     have : ¬ j < (fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) i := by
       have := hfm i

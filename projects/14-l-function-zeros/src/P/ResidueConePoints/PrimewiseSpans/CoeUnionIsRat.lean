@@ -6,7 +6,7 @@ public import P.ResidueConePoints.PrimewiseSpans.InlIdentity
 public import P.ResidueConePoints.PrimewiseSpans.DistEqCone
 public import P.GaloisPrimeEstimates.ScaleParameters.NameSpanChartKindDataMono
 import P.Framework.PrimePowerFiltrations.GoodRuleTowers.Reindex
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 import P.Framework.PrimePowerFiltrations.LiftingModels.EqvPerm
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
@@ -36,7 +36,7 @@ private theorem submoduleConditionGt {m : ℕ} [NeZero m] {τ : ℝ} {E : MixedS
   ⟨singleSumEqSingleGt h.1, fun _ => h.2⟩
 
 private theorem PairMemDomUpperData.coneIdentity_9 (w : PairMemDomUpperData) (P : Nat.Primes) (n : ℕ) (a : ℕ → ℝ → ℝ≥0)
-    (E : Unit → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) : w.lNeCard P n (fun _ : Unit => a) E = w.coneImpl P n a (E ()) := by
+    (E : Unit → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) : w.lNeCard P n (fun _ : Unit => a) E = w.localDigitFiltration P n a (E ()) := by
   unfold PairMemDomUpperData.lNeCard boxSum
   simp [Finset.univ_unique, boxEqTop]
 
@@ -77,7 +77,7 @@ private theorem PairMemDomUpperData.locInProof_59 (w : PairMemDomUpperData) {ω 
   exact hQ _ hEImpl
 
 private theorem coneIdentity_83 (w : PairMemDomUpperData) (P : Nat.Primes) (n : ℕ) (a : ℕ → ℝ → ℝ≥0)
-    (E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)) : w.lNeCard P n (fun _ : Unit => a) (fun _ => E) = w.coneImpl P n a E := by
+    (E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)) : w.lNeCard P n (fun _ : Unit => a) (fun _ => E) = w.localDigitFiltration P n a E := by
   simp [PairMemDomUpperData.lNeCard, boxSum, boxEqTop]
 
 private theorem unfoldSqrtLeSqrtLe_4 {τ₁ τ₂ h₁ h₂ : ℝ} (isSymmInProof_32 : 0 ≤ τ₁) (hτ : τ₁ ≤ τ₂) (hh₀ : 0 ≤ h₁) (hh : h₁ ≤ h₂) :
@@ -143,8 +143,8 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.exit {w : PairMemDomUpperDa
     refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω hmkImpl (by linarith [one_div_pos.2 hS0]) fun P hP hfP E hE => ?_
     have hd := hfd P hP (fun _ => E) (submoduleConditionGt hE)
     rw [w.coneIdentity_9] at hd
-    calc dist (w.A.reduceFiltration P z) (w.coneImpl P n a E)
-        ≤ dist (w.A.reduceFiltration P z) (w.A.reduceFiltration P y) + dist (w.A.reduceFiltration P y) (w.coneImpl P n a E) := dist_triangle _ _ _
+    calc dist (w.A.reduceFiltration P z) (w.localDigitFiltration P n a E)
+        ≤ dist (w.A.reduceFiltration P z) (w.A.reduceFiltration P y) + dist (w.A.reduceFiltration P y) (w.localDigitFiltration P n a E) := dist_triangle _ _ _
       _ ≤ dist z y + f P := add_le_add (distBound_3 P z y) hd
       _ ≤ 1 / S + s := by rw [dist_comm]; linarith
       _ = s + 1 / S := add_comm _ _
@@ -193,8 +193,8 @@ theorem PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.unfoldEqv {w : PairMem
   have hk : toFunToLex (τ + τ') (n * Real.log P) ≤ toFunToLex (2 * τ') S :=
     unfoldSqrtLeSqrtLe_4 (by linarith) (by linarith) differentiableOnEqExp (hn P hP)
   have hValueNonneg_43 : (0 : ℝ) ≤ ϱ := ϱ.2
-  calc dist (w.A.reduceFiltration P (ζ.Y X)) (w.coneImpl P n a E')
-      ≤ dist (w.A.reduceFiltration P (ζ.Y X)) (w.coneImpl P n a E) + dist (w.coneImpl P n a E) (w.coneImpl P n a E') :=
+  calc dist (w.A.reduceFiltration P (ζ.Y X)) (w.localDigitFiltration P n a E')
+      ≤ dist (w.A.reduceFiltration P (ζ.Y X)) (w.localDigitFiltration P n a E) + dist (w.localDigitFiltration P n a E) (w.localDigitFiltration P n a E') :=
         dist_triangle _ _ _
     _ ≤ e + 4 * (ϱ : ℝ) * toFunToLex (2 * τ') S := by
         have : 4 * (ϱ : ℝ) * toFunToLex (τ + τ') (n * Real.log P) ≤ 4 * (ϱ : ℝ) * toFunToLex (2 * τ') S :=

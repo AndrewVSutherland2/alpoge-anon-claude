@@ -8,7 +8,7 @@ public import P.GaloisPrimeEstimates.FrobeniusPrimeSums.SurjectiveEqIdeal
 
 noncomputable section
 open scoped BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 open ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -284,4 +284,4 @@ theorem subEqSubmoduleSystem_2 (h : SubmoduleMaskElimMaskData L) {algebraMapInPr
             rw [hspanImpl]; exact sup_le_sup_left (Ideal.mul_le_inf.trans inf_le_right) _
         _ = Ideal.span {π, ((p.1.P : ℕ) : 𝓞 L) ^ e} := by rw [Ideal.span_insert]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

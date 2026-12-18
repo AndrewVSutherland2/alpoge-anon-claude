@@ -9,7 +9,7 @@ open PureShimura Matrix Module PureShimura.L PureShimura.AdelicGaloisAction Pure
 variable {F : ℕ → ℕ} (g : submoduleCompletion F) (lin : ComplexityBounds.CardCondition_2 F)
 include g lin
 
-theorem freeAlgebraLePow {σ : Type} [Fintype σ] {n R : ℕ} (b : ContainsSpecialLinearImpl R) (c : Fintype.card σ ≤ R) (l : n ≤ R) {M : Matrix σ (Fin n) ℚ} (a : ComplexityBounds.subringInProof_5 R M)
+theorem freeAlgebraLePow {σ : Type} [Fintype σ] {n R : ℕ} (b : IsLarge R) (c : Fintype.card σ ≤ R) (l : n ≤ R) {M : Matrix σ (Fin n) ℚ} (a : ComplexityBounds.subringInProof_5 R M)
     {W : CoeffConstantZeroCondition n} (w : ComplexityBounds.SubringCoeffCondition R W) (i : ∀ x ∈ W, M *ᵥ x = 0 → x = 0) :
     ∃ B : Matrix (Fin n) σ ℚ, ComplexityBounds.subringInProof_5 (F (F R)) B ∧ ∀ x ∈ W, B *ᵥ M *ᵥ x = x := by
   classical

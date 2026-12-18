@@ -8,7 +8,7 @@ public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.WeightedProje
 public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
 public import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 public import P.Framework.SubmoduleSystems.L2Filtrations.TopComapBoundConstData
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 
 @[expose] public section
 

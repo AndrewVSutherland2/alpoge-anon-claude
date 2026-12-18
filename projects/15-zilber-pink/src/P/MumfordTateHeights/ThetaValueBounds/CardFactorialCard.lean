@@ -520,7 +520,7 @@ end
 section
 namespace OptimalSubvarieties.ThetaValueBounds
 open Matrix SiegelModularVarieties
-theorem xMemSubmodule_18 (cardFactorial_4 : EffectiveLieBounds.ContainsSpecialLinearCardCondition_31) (κ : Type) [Fintype κ] (k : ℕ) {R₀ : ℕ} (hB₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀)
+theorem xMemSubmodule_18 (cardFactorial_4 : EffectiveLieBounds.ContainsSpecialLinearCardCondition_31) (κ : Type) [Fintype κ] (k : ℕ) {R₀ : ℕ} (hB₀ : SiegelOptimalBounds.IsLarge R₀)
     (β : Fintype.card κ ≤ R₀) (β' : k ≤ R₀) : ∃ c, c ≤ SiegelOptimalBounds.E 2 R₀ ∧ ∀ (ε : Type) (X : ℕ) (A : Matrix ε κ ℚ), IBImpl X k A →
     ∀ x, A *ᵥ x = 0 → x ∈ Submodule.span ℚ {y | A *ᵥ y = 0 ∧ ∀ i, ∃ z : ℤ, |z| ≤ (X + 2) ^ c ∧ (z : ℚ) = y i} := by
   obtain ⟨e, hAevalEqDFunLike, he⟩ := cardFactorial_4 κ R₀ hB₀ β
@@ -541,7 +541,7 @@ theorem xMemSubmodule_18 (cardFactorial_4 : EffectiveLieBounds.ContainsSpecialLi
     push_cast
     rw [pow_add]
     nlinarith
-theorem mulMemSubmodule_38 (cardFactorial_4 : EffectiveLieBounds.ContainsSpecialLinearCardCondition_31) (g r : ℕ) {R₀ : ℕ} (hB₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀)
+theorem mulMemSubmodule_38 (cardFactorial_4 : EffectiveLieBounds.ContainsSpecialLinearCardCondition_31) (g r : ℕ) {R₀ : ℕ} (hB₀ : SiegelOptimalBounds.IsLarge R₀)
     (hValuePos_27 : g ≤ R₀) (β' : r ≤ R₀) : ∃ c, c ≤ SiegelOptimalBounds.E 4 R₀ ∧ ∀ (𝔩 : Submodule ℚ (matrixSymplecticGroup g ℚ)) (U : Submodule ℚ (OptimalSubvarieties.subringInProof_9 g r ℚ)) (X : ℕ),
     SubmoduleSpanCondition 𝔩 X → SubmoduleSpanCondition U X → ∀ a ∈ 𝔩, SubringIsHomogeneousOneData a → (∀ w ∈ U, a * w ∈ U) →
       a ∈ Submodule.span ℚ {a | (a ∈ 𝔩 ∧ SubringIsHomogeneousOneData a ∧ ∀ w ∈ U, a * w ∈ U) ∧ IBImpl X c a} := by

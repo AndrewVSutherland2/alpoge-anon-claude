@@ -108,10 +108,10 @@ theorem subgroupEquivProd {ℓ : ℕ} (hT : T.SubmoduleSystemSubCondition ℓ) :
   rw [h.map, matrixIdentity_357, h.finrankEqSubmodule]
   exact hT _ ((h.mem S).1 hS) q hq
 
-theorem directSumSubmodulesEqEquiv (S : T'.Sub ι) (S' : T'.Sub κ) :
+theorem directSumEqEquiv (S : T'.Sub ι) (S' : T'.Sub κ) :
     h.e (ι ⊕ κ) (S.directSum S') = (h.e ι S).comap (selImpl ℤ (Prod.map Sum.inl (id : n → n))) ⊓
       (h.e κ S').comap (selImpl ℤ (Prod.map Sum.inr (id : n → n))) := by
-  rw [SubmoduleSystem.Sub.directSumSubmodulesEqComap, (h.e _).map_inf, h.comap, h.comap, selInProof, selInProof]
+  rw [SubmoduleSystem.Sub.directSumEqComap, (h.e _).map_inf, h.comap, h.comap, selInProof, selInProof]
 
 theorem submoduleSystemSubEq_3 : h.e Unit T'.o = T.o.pow (Unit × n) := by
   simpa only [SubmoduleSystem.Sub.nIdentity] using h.o Unit
@@ -123,16 +123,16 @@ variable {𝔽 n : Type} [Field 𝔽] [Algebra ℚ 𝔽] [Fintype n] [DecidableE
   {M : FiniteMassSubmoduleSystem.{0} ℚ}
   {N : FiniteMassSubmoduleSystem.{0} 𝔽} (st : BasisBoundedLatticeHomSubActData b M N) {ι κ : Type} [Fintype ι] [Fintype κ]
 
-theorem directSumSubmodulesEqEquiv (S : N.Sub ι) (S' : N.Sub κ) :
+theorem directSumEqEquiv (S : N.Sub ι) (S' : N.Sub κ) :
     st.e (ι ⊕ κ) (S.directSum S') = (st.e ι S).comap (selImpl ℚ (Prod.map Sum.inl (id : n → n))) ⊓
       (st.e κ S').comap (selImpl ℚ (Prod.map Sum.inr (id : n → n))) := by
-  rw [SubmoduleSystem.Sub.directSumSubmodulesEqComap, map_inf, st.comap, st.comap, selInProof_5, selInProof_5]
+  rw [SubmoduleSystem.Sub.directSumEqComap, map_inf, st.comap, st.comap, selInProof_5, selInProof_5]
 
 theorem evalDistinctIdentity_9 (t : Matrix κ ι ℤ) (S : N.Sub ι) :
     st.e κ (S.map (intMatrixCast 𝔽 t)) = (st.e ι S).map (intMatrixCast ℚ (matrixInProof_109 n t)) := by
   rw [st.map, matrixOfApplyEq_2]
 
-theorem comapSubmoduleIdentity_49 (t : Matrix κ ι ℤ) (S : N.Sub κ) :
+theorem comapIdentity_49 (t : Matrix κ ι ℤ) (S : N.Sub κ) :
     st.e ι (S.comap (intMatrixCast 𝔽 t)) = (st.e κ S).comap (intMatrixCast ℚ (matrixInProof_109 n t)) := by
   rw [st.comap, matrixOfApplyEq_2]
 
@@ -180,27 +180,27 @@ theorem keyCardEq (S : E.B.M.Sub ι) : T'.IsPure (E.subInProof_84 ℓ h ι S) �
     exact_mod_cast (Module.finrank_pos (R := ℚ) (M := 𝔽)).ne'
   exact (mul_left_cancel₀ hd key).symm
 
-theorem directSumSubmodulesIdentity_10 (S : E.B.M.Sub ι) (S' : E.B.M.Sub κ) :
+theorem directSumIdentity_10 (S : E.B.M.Sub ι) (S' : E.B.M.Sub κ) :
     E.subInProof_84 ℓ h (ι ⊕ κ) (S.directSum S') = (E.subInProof_84 ℓ h ι S).directSum (E.subInProof_84 ℓ h κ S') := by
   apply (h.e (ι ⊕ κ)).injective
-  rw [h.directSumSubmodulesEqEquiv, grpOverIdentity_10, grpOverIdentity_10, grpOverIdentity_10, E.st.directSumSubmodulesEqEquiv, ← top_inf_eq ((E.st.e ι S).comap _),
+  rw [h.directSumEqEquiv, grpOverIdentity_10, grpOverIdentity_10, grpOverIdentity_10, E.st.directSumEqEquiv, ← top_inf_eq ((E.st.e ι S).comap _),
     ← InfAssocFromRowsTheory.selIdentity_2 (R := ℚ), ← InfAssocFromRowsTheory.selIdentity_2 (R := ℚ), A.realize_inf_comap, A.realize_inf_comap,
     show A.realize ℓ ⊤ = _ from (A.grpOverPrimes_2 ℓ).subIdentity_2 A.mass, inf_assoc]
   refine inf_eq_right.2 ?_
   rw [SubmoduleSystem.Sub.iffIffConst]
   intro x hx
-  have h1 := (SubmoduleSystem.Sub.comapSubmoduleIff_2.1 hx.1)
-  have h2 := (SubmoduleSystem.Sub.comapSubmoduleIff_2.1 hx.2)
+  have h1 := (SubmoduleSystem.Sub.comapIff_2.1 hx.1)
+  have h2 := (SubmoduleSystem.Sub.comapIff_2.1 hx.2)
   rw [SubmoduleSystem.Sub.aevalMemSubmodule_3]
   rintro ⟨j | j, m⟩
   · exact SubmoduleSystem.Sub.aevalMemSubmodule_3.1 ((A.isPure_and_localRank_eq_rank ℓ (E.st.e ι S)).1.2.1 h1) (j, m)
   · exact SubmoduleSystem.Sub.aevalMemSubmodule_3.1 ((A.isPure_and_localRank_eq_rank ℓ (E.st.e κ S')).1.2.1 h2) (j, m)
 
-theorem comapSubmoduleIdentity_26 (t : Matrix κ ι ℤ) (S : E.B.M.Sub ι) (S' : E.B.M.Sub κ) :
+theorem comapIdentity_26 (t : Matrix κ ι ℤ) (S : E.B.M.Sub ι) (S' : E.B.M.Sub κ) :
     E.subInProof_84 ℓ h ι (S ⊓ S'.comap (intMatrixCast 𝔽 t)) =
         E.subInProof_84 ℓ h ι S ⊓ (E.subInProof_84 ℓ h κ S').comap t := by
   apply (h.e ι).injective
-  rw [grpOverIdentity_10, map_inf, E.st.comapSubmoduleIdentity_49, A.realize_inf_comap, map_inf, h.comap, grpOverIdentity_10, grpOverIdentity_10]
+  rw [grpOverIdentity_10, map_inf, E.st.comapIdentity_49, A.realize_inf_comap, map_inf, h.comap, grpOverIdentity_10, grpOverIdentity_10]
 
 theorem appEqAct (a : T'.Action (renamingGroup MixedAlphabetIndex))
     (ha : ∀ g ι [Fintype ι] (S : T'.Sub ι), h.e ι (a.app g S) = (A.localAct ℓ).app g (h.e ι S))
@@ -330,7 +330,7 @@ private theorem grpOverIdentity_23 (a : 𝓞 𝔽) (ha : a ≠ 0) (S : E.B.M.Sub
   set Z := O ⊓ Y.comap R
   have hZImpl : Z ∈ T.C _ := T.inf_comap_mem_C R O hordBound_2 Y hY
   have algebraMapInProof_154 : Z.map R = Y := by
-    rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_2]
+    rw [SubmoduleSystem.Sub.comapIdentity_2]
     exact inf_eq_right.2 inf_le_right
   obtain ⟨a', ha'⟩ : a ∣ (((Algebra.norm ℤ a).natAbs : ℕ) : 𝓞 𝔽) := by
     have key := Ideal.absNorm_mem (Ideal.span {a})

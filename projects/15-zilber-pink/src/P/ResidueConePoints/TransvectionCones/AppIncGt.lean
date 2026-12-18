@@ -1,7 +1,7 @@
 module
 public import P.GaloisReductionEstimates.PrimeDigitCones.DigitsCore
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.RenamingSubgroup
-public import P.GaloisPrimeEstimates.ProjectiveLineWindows.TowerConstants
+public import P.GaloisPrimeEstimates.ProjectiveLineWindows.DigitLevelRules
 import P.GaloisPrimeEstimates.ProjectiveLineWindows.MulIdentity
 
 namespace ArithmeticProofFramework.ZerosVariant

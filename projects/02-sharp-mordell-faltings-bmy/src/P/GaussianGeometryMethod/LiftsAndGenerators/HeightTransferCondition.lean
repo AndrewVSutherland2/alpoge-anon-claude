@@ -51,7 +51,7 @@ def SubgroupEquivCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : 
 
 def HeightTransferCondition_56 : Prop := NumberFieldCondition_3 → SubmoduleSubgroupEquivCondition_11
 def HeightTransferCondition_53 : Prop := SubmoduleSubgroupEquivCondition_10 → SubmoduleIndepCondition_3
-def HeightTransferCondition_55 : Prop := NumberFieldCondition_3 → HeightTransferImpl → SubmoduleSubgroupEquivCondition_10 → SubmoduleIndepCondition_3 → SubgroupEquivCardCondition_3
-def HeightTransferCondition_54 : Prop := HeightTransferImpl → SubgroupEquivCardCondition_3 → SubgroupEquivCondition_2
+def HeightTransferCondition_55 : Prop := NumberFieldCondition_3 → ReductionTransfer → SubmoduleSubgroupEquivCondition_10 → SubmoduleIndepCondition_3 → SubgroupEquivCardCondition_3
+def HeightTransferCondition_54 : Prop := ReductionTransfer → SubgroupEquivCardCondition_3 → SubgroupEquivCondition_2
 
 end Arithmetic.AllDegreesForm.GaussianGeometryMethod

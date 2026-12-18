@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem injectiveAeval_10 {T : ℂ⸨X⸩} (hT : CoeffCondition_2 1 T) :
     Function.Injective (aeval T : ℂ[X] →ₐ[ℂ] ℂ⸨X⸩) := by

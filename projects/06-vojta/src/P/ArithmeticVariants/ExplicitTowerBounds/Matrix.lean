@@ -3,7 +3,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.ExistsEtaleChart
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition
 
 noncomputable section
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open NumberField Matrix Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.RelativeForm.NumberFieldMatrixCondition_4
 open Arithmetic.RelativeForm (IdealAbsNormCondition order)
 
@@ -121,4 +121,4 @@ theorem finitePlaceLog_5 : TowerConditionCondition := by
   simp only [mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, ← Nat.cast_sum, InfinitePlace.sum_mult_eq]
   linarith
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

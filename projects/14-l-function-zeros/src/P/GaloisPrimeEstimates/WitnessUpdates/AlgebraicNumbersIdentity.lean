@@ -13,9 +13,9 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -23,9 +23,9 @@ namespace ValuationSubringAlgebraicNumbersNe_2
 
 variable {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L} {κ : Type}
   [Fintype κ] [DecidableEq κ] {K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ} {ν : Type} [Fintype ν] [DecidableEq ν]
-  {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof}
-  {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} {x y : ν} {lo hi : ℝ} {pos : κ → ν} {α₀ : κ} {lo' hi' : ℝ}
-  {I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi'} {hLEquiv : L ≃ₐ[ℚ] L} (Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv)
+  {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof}
+  {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {x y : ν} {lo hi : ℝ} {pos : κ → ν} {α₀ : κ} {lo' hi' : ℝ}
+  {I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi'} {hLEquiv : L ≃ₐ[ℚ] L} (Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv)
 
 theorem singleInProof_11 (v : Bd.C) : Bd.D.CondSuccCondition (Bd.D.ul v) (Bd.singleInProof v) := by
   obtain ⟨-, -, hXD, -, -, hUy, -, -⟩ := Bd.hD
@@ -37,7 +37,7 @@ theorem singleInProof_11 (v : Bd.C) : Bd.D.CondSuccCondition (Bd.D.ul v) (Bd.sin
 
 theorem algebraicNumbersPos (v : Bd.C) : Bd.E.CondSuccCondition (Bd.D.ul v) (Bd.unitsEqMul_2 v) := by
   obtain ⟨-, -, hXE, -, -, hHa_3, -, -⟩ := Bd.hE
-  have hK := ExtendApplyExtendApplyTheory.algebraicNumbersGt K AlgebraicNumbersImpl I.ok.2 pos I.aEqB_7
+  have hK := ExtendApplyExtendApplyTheory.algebraicNumbersGt K argumentInProof_130 I.ok.2 pos I.aEqB_7
   refine ⟨w.submoduleInProof_5 1 (Bd.D.submoduleZMod_4 v), LoUpdateEqSelfTheory.locSubmoduleZMod Bd v, ?_,
     IsGaloisNeZeroTheory.divisorsImageGtElim K hK I.valuationIdentity_2 Bd.hE Bd.famAlgebraicNumbers_2 (Bd.D.submoduleZMod_4 v) (LoUpdateEqSelfTheory.submoduleZMod_18 Bd v)⟩
   show eventProbability (fun o => w.submoduleInProof_5 1 (Bd.D.submoduleZMod_4 v) o ≠ w.submoduleInProof_5 1 Bd.E.divisorsImage.X o + Bd.D.ul v * w.submoduleInProof_5 1 (Bd.E.divisorsImage.U (.inr ())) o) ≤ _
@@ -47,7 +47,7 @@ theorem algebraicNumbersPos (v : Bd.C) : Bd.E.CondSuccCondition (Bd.D.ul v) (Bd.
 theorem algebraicNumbersPos_3 : Bd.E.FinrankNatDegreeCondition Bd.u' := by
   classical
   obtain ⟨hτ, -⟩ := Bd.hE
-  have hK := ExtendApplyExtendApplyTheory.algebraicNumbersGt K AlgebraicNumbersImpl I.ok.2 pos I.aEqB_7
+  have hK := ExtendApplyExtendApplyTheory.algebraicNumbersGt K argumentInProof_130 I.ok.2 pos I.aEqB_7
   have ha' := SwapApplyRightSwapApplyLeftTheory.updateEqPos pos I.aEqB_7 α₀ x y I.hPosEqX I.hYNotMemRange σ (quantitativeInProof_7 K)
   have ha'' : PairMemDomUpperData.extendPos (Function.update pos α₀ y) σ (quantitativeInProof_7 K) =
       PairMemDomUpperData.extendPos pos σ (quantitativeInProof_7 K) ∘ Equiv.swap (x, σ) (y, σ) := by
@@ -80,14 +80,14 @@ theorem singleIdentity_19 : Bd.singleInProof Bd.D.c₀ = Λ.mvPolynomialEqAeval 
   exact LoUpdateEqSelfTheory.singleIdentity_47 Bd
 
 theorem algebraicNumbersIdentity_5 : Bd.unitsEqMul_2 Bd.D.c₀ =
-    K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (pos α)) (K.inlInrLeSelfPow fun α => I.ok.2 (pos α)) fun α => X (pos α) := by
+    K.U.rationalPointEqOne (fun α => argumentInProof_130 (pos α)) (K.inlInrLeSelfPow fun α => I.ok.2 (pos α)) fun α => X (pos α) := by
   rw [LoUpdateEqSelfTheory.unfoldUpdateEqSelfEq Bd]
-  exact Bd.hExpIdentityGtPos X (ProdCongrCastCastTheory.posGt AlgebraicNumbersImpl pos I.aEqB_7 X I.valuationIdentity_2)
+  exact Bd.hExpIdentityGtPos X (ProdCongrCastCastTheory.posGt argumentInProof_130 pos I.aEqB_7 X I.valuationIdentity_2)
 
-theorem algebraicNumbersIdentity_4 : Bd.u' = K.U.rationalPointEqOne (fun α => AlgebraicNumbersImpl (Function.update pos α₀ y α)) (K.inlInrLeSelfPow fun α => I.ok.2 _)
+theorem algebraicNumbersIdentity_4 : Bd.u' = K.U.rationalPointEqOne (fun α => argumentInProof_130 (Function.update pos α₀ y α)) (K.inlInrLeSelfPow fun α => I.ok.2 _)
     fun α => X (Function.update pos α₀ y α) := by
-  exact Bd.hExpIdentityGtUpdate X (ProdCongrCastCastTheory.posGt AlgebraicNumbersImpl _ (LoUpdateEqSelfTheory.injectiveUpdate I.aEqB_7 I.hYNotMemRange) X I.valuationIdentity_2)
+  exact Bd.hExpIdentityGtUpdate X (ProdCongrCastCastTheory.posGt argumentInProof_130 _ (LoUpdateEqSelfTheory.injectiveUpdate I.aEqB_7 I.hYNotMemRange) X I.valuationIdentity_2)
 
 end ValuationSubringAlgebraicNumbersNe_2
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

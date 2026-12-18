@@ -3,9 +3,9 @@ module
 public import P.ResidueBoxFamilies.OrderReduction.OrderReductionHypotheses
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.OrderReduction.PadicAlgCl
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.OrderReduction.LamEqMul
 public import P.ResidueBoxFamilies.OrderReduction.LogBound3
 public import P.ResidueBoxFamilies.OrderReduction.LogLePow
@@ -147,7 +147,7 @@ theorem existsNeZeroMatrix_14 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
     1 ≤ Fintype.card σ →
     ∀ (ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (ofApply h η (matrixInProof_118 A f) α)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
       ∀ X : MixedSampleSpace → Box (e.matrixInProof_10 a q), IsUniformLocal X →
-        radius ((e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)).Y X) ≤
+        radius ((e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.pi fun α => (ζ α).toFamImpl)).Y X) ≤
           Real.sqrt (∑ α, rangeIoi sc.n (ofApply h η (matrixInProof_148 e h η lam A f) α)
             (ofApply h η (matrixInProof_148 e h η lam A f) α)) +
           Θ ^ c * (ϖ + Real.sqrt η + o₁ sc) * Real.sqrt (Fintype.card σ : ℝ) := by
@@ -230,7 +230,7 @@ theorem existsNeZeroMatrix_14 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
       _ ≤ sc.ω.Λ := hE.hPowBound_16
   have hZImpl : IsUniformLocal fun o => e.ex a wi (X o) := comapGt (e.bijectiveBijectiveIffInjectiveAnd hH.completionIdentityGt wi) X hX
   have c1 := PiEquivPiSubtypeProdSqrtMulTheory.famBoxBound (w := w) hH.completionIdentityGt hH.leSupMemUnivLe hP.1 hP.2.1 hOneLeHn hH.powBoundInProof_9 hH.completionIdentity hH.hPowEqLog_2
-    hH.hValueNonneg_7 hH.inj t R'' (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) X hX
+    hH.hValueNonneg_7 hH.inj t R'' (FamImpl.pi fun α => (ζ α).toFamImpl) X hX
   have hGcdConditionEqBy : GcdCondition ν ((a : ℤ) * wi + 1, (a : ℤ)) := by
     refine ⟨Int.isCoprime_iff_gcd_eq_one.1 ⟨1, -wi, by ring⟩, fun v => ?_⟩
     have h1 := hP.2.2 v
@@ -238,8 +238,8 @@ theorem existsNeZeroMatrix_14 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
     intro h0
     exact h1 (by linear_combination h0)
   have c2 := PowLeftInjInjectiveTheory.ptIdentity hH.inj hGcdConditionEqBy hPowIdentity_397 t R''
-    (fun v => e.famBox_2 (ν v) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) (fun o => e.ex a wi (X o)) hZImpl
-  have valuationAlgebraMap_5 : ∀ v, CondSuccCondition (e.famBox_2 (ν v) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))
+    (fun v => e.famBox_2 (ν v) (FamImpl.pi fun α => (ζ α).toFamImpl)) (fun o => e.ex a wi (X o)) hZImpl
+  have valuationAlgebraMap_5 : ∀ v, CondSuccCondition (e.famBox_2 (ν v) (FamImpl.pi fun α => (ζ α).toFamImpl))
       (BoxTileEstimates.subInProof_30 e (fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν v) q)
       (9 * ϖ * Real.sqrt (Fintype.card σ) + 20 * Real.sqrt (Fintype.card σ) / sc.T) := fun v =>
     hW (cW + cBImpl + 4) (by omega) w sc g invLeInv hExpLeMul_5 e _ m 0 k₁.toNat 5 q Q _ hCS hMatrixIdentity_15 ζ hζ

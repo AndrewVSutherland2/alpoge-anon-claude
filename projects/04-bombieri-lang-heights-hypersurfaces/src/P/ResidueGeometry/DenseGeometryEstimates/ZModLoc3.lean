@@ -18,13 +18,13 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
   have submoduleZMod : IsDeterminedBy E (pairVariables E Z) := ENNRealIsDenseTheory.submoduleInjective _ _
   have hValuationSubringEqRangeStep : IsDeterminedBy Z (pairVariables E Z) := ENNRealIsDenseTheory.submoduleInjective_2 _ _
   set X : MixedSampleSpace → ZMod Q := x ∘ Z with hX
-  set arithmeticRoth : MixedSampleSpace → ZMod Q := mvPolynomialPolynomial_2 X (lieLeNorm E) with hAlgebraMapCoeff
-  set F : W.M.F := l • entropyFiltration W arithmeticRoth with hF
-  have hArithmeticRothIdentity_3 : IsDeterminedBy arithmeticRoth (pairVariables E Z) := fun ω ω' h => by
+  set argumentInProof_131 : MixedSampleSpace → ZMod Q := mvPolynomialPolynomial_2 X (lieLeNorm E) with hAlgebraMapCoeff
+  set F : W.M.F := l • entropyFiltration W argumentInProof_131 with hF
+  have hArithmeticRothIdentity_3 : IsDeterminedBy argumentInProof_131 (pairVariables E Z) := fun ω ω' h => by
     simp only [pairVariables, Prod.mk.injEq] at h
     simp [hAlgebraMapCoeff, hX, mvPolynomialPolynomial_2, lieLeNorm, h.1, h.2]
   have fa : IsFixedByStabilizer (pairVariables E Z) a := hS.fix.mono hValuationSubringEqRangeStep
-  have submoduleZMod_2 : IsFixedByStabilizer (pairVariables E Z) F := submoduleMatrix_7 ((submoduleMatrix_3 ((subInProof_14.1.evalEqZero hS.loc).rootSharpMordellConjecture hArithmeticRothIdentity_3)).mono hArithmeticRothIdentity_3) l
+  have submoduleZMod_2 : IsFixedByStabilizer (pairVariables E Z) F := submoduleMatrix_7 ((submoduleMatrix_3 ((subInProof_14.1.evalEqZero hS.loc).of_isDeterminedBy hArithmeticRothIdentity_3)).mono hArithmeticRothIdentity_3) l
   have primeInProof : IsFixedByStabilizer (pairVariables E Z) (a ⊞₂ F) := submoduleMatrixGt fa submoduleZMod_2
   have hYE : Y E = projFixedByStabilizer E (a ⊞₂ F) := by
     rw [hY.2 E subInProof_14 (ENNRealIsDenseTheory.indepInProof_3 hEvalDistinctEqPull (ENNRealIsDenseTheory.submoduleInjective_2 A E)), eqvIndep]
@@ -51,9 +51,9 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
     simp [castAddInProof_7, h.2]
   set D : MixedSampleSpace → ZMod (p ^ j) := fun ω => A ω + -Rx ω with hD
   set κ : ZMod Q → ZMod (p ^ j) := fun w => (w.val : ZMod (p ^ j)) with hκ
-  obtain ⟨hShiftArithmeticRoth_2, hShiftArithmeticRoth⟩ := ENNRealIsDenseTheory.shift (f := fun ω => κ (arithmeticRoth ω)) uD frameFrame fun ω ω' h => congrArg κ (hArithmeticRothIdentity_3 ω ω' h)
-  have wrap : eventProbability (fun ω => A ω + E ω ≠ D ω + κ (arithmeticRoth ω)) ≤ 2 * J⁻¹ ^ 3 := by
-    have sub : ∀ ω, lieLeNorm (mvPolynomialPolynomial_2 X (lieLeNorm E)) ω = lieLeNorm X ω + lieLeNorm E ω → A ω + E ω = D ω + κ (arithmeticRoth ω) := fun ω hw => by
+  obtain ⟨hShiftArithmeticRoth_2, hShiftArithmeticRoth⟩ := ENNRealIsDenseTheory.shift (f := fun ω => κ (argumentInProof_131 ω)) uD frameFrame fun ω ω' h => congrArg κ (hArithmeticRothIdentity_3 ω ω' h)
+  have wrap : eventProbability (fun ω => A ω + E ω ≠ D ω + κ (argumentInProof_131 ω)) ≤ 2 * J⁻¹ ^ 3 := by
+    have sub : ∀ ω, lieLeNorm (mvPolynomialPolynomial_2 X (lieLeNorm E)) ω = lieLeNorm X ω + lieLeNorm E ω → A ω + E ω = D ω + κ (argumentInProof_131 ω) := fun ω hw => by
       have h2 := congrArg (Int.cast : ℤ → ZMod (p ^ j)) hw
       simp only [lieLeNorm, Int.cast_add, Int.cast_natCast, ZMod.natCast_zmod_val] at h2
       simp only [hD, hκ, castAddInProof_7, hAlgebraMapCoeff, hX]
@@ -69,7 +69,7 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
       have e : J⁻¹ ^ 5 * J ^ 5 = 1 := by rw [← mul_pow, inv_mul_cancel₀ hJ0Impl.ne', one_pow]
       have m0 : 0 ≤ m := by linarith [hS.size.1]
       nlinarith [hS.size.2.1, pow_nonneg hDivPosIdentity 5, pow_nonneg hDivPosIdentity 3]
-  have c1 : dist (r (fun ω => A ω + E ω)) (r fun ω => D ω + κ (arithmeticRoth ω)) ≤ 1 := by
+  have c1 : dist (r (fun ω => A ω + E ω)) (r fun ω => D ω + κ (argumentInProof_131 ω)) ≤ 1 := by
     refine (distLeBinEntropy_2 hr.eqv (valuationIffComap.1 hle) hZModIdentity_28 hShiftArithmeticRoth_2 wrap (by linarith)).trans ?_
     have card : Real.log (Fintype.card (ZMod (p ^ j))) ≤ J := by
       rw [ZMod.card, Nat.cast_pow, Real.log_pow]
@@ -82,9 +82,9 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
     have analyticAtInProof : (0 : ℝ) ≤ l := l.coe_nonneg
     nlinarith [Real.sqrt_nonneg (Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)]
   have boundRange := hr.isCentered D uD
-  have c2 : r (fun ω => D ω + κ (arithmeticRoth ω)) ⊞₂ (a ⊞₂ F) = (r D ⊞₂ a) ⊞₂ F := by
-    calc r (fun ω => D ω + κ (arithmeticRoth ω)) ⊞₂ (a ⊞₂ F) = r (fun ω => D ω + κ (arithmeticRoth ω)) ⊞₂ (F ⊞₂ a) := by rw [boxMidIdentityEq a F]
-      _ = (r (fun ω => D ω + κ (arithmeticRoth ω)) ⊞₂ F) ⊞₂ a :=
+  have c2 : r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ (a ⊞₂ F) = (r D ⊞₂ a) ⊞₂ F := by
+    calc r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ (a ⊞₂ F) = r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ (F ⊞₂ a) := by rw [boxMidIdentityEq a F]
+      _ = (r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ F) ⊞₂ a :=
           (distIdentity_3 hShiftArithmeticRoth (hr.isCentered _ hShiftArithmeticRoth_2) (hr.eqv.aevalEqU hShiftArithmeticRoth_2) submoduleZMod_2 fa).2
       _ = (r D ⊞₂ F) ⊞₂ a := by rw [hF, addIdentity_10 hr.eqv hle uD (ENNRealIsDenseTheory.indepInProof_2 frameFrame hArithmeticRothIdentity_3)             κ]
       _ = r D ⊞₂ (a ⊞₂ F) := by rw [← (distIdentity_3 frameFrame boundRange (hr.eqv.aevalEqU uD) submoduleZMod_2 fa).2, boxMidIdentityEq F a]
@@ -100,7 +100,7 @@ theorem zModLoc_2 : PrimeNeZeroCondition_13 := by
   rw [← proj _ hZModIdentity_28 hShiftSubmoduleZMod, ← proj _ powMemMem iA, projMonoEq (Z' := pairVariables A E) (fun ω ω' h => by
       simp only [pairVariables, Prod.mk.injEq] at h ⊢; exact ⟨by rw [h.1, h.2], h.2⟩) (fun ω ω' h => by
       simp only [pairVariables, Prod.mk.injEq] at h ⊢; exact ⟨by simpa [h.2] using h.1, h.2⟩)]
-  refine (distBound_12 _ _ _).trans ((dist_triangle _ (r (fun ω => D ω + κ (arithmeticRoth ω)) ⊞₂ (a ⊞₂ F)) _).trans ?_)
+  refine (distBound_12 _ _ _).trans ((dist_triangle _ (r (fun ω => D ω + κ (argumentInProof_131 ω)) ⊞₂ (a ⊞₂ F)) _).trans ?_)
   have hCardEqGcongr := (distBound_17 _ _ (a ⊞₂ F)).trans c1
   rw [c2] at hCardEqGcongr ⊢
   linarith

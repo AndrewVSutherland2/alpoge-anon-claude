@@ -12,7 +12,7 @@ variable {A B : Type} (F : Flat) {R : ℝ}
 
 def endInProof_10 (Y : kroneckerMapTraceEnd) : mvPolynomialMatrix Unit := { L := Y.V, X := Y.X, T := fun _ => Y.T, d := Y.y, wt := Y.wt, finsuppStrictBound := Y.finsuppStrictBound }
 
-def comapSubmodule_3 (e : mvPolynomialMatrix A) (Y : kroneckerMapTraceEnd) : mvPolynomialMatrix A := (e.mul (endInProof_10 Y)).comapSubmodule (·, ())
+def comapSubmodule_3 (e : mvPolynomialMatrix A) (Y : kroneckerMapTraceEnd) : mvPolynomialMatrix A := (e.mul (endInProof_10 Y)).comap (·, ())
 
 theorem comapSubmoduleEqInl (e : mvPolynomialMatrix A) (Y : kroneckerMapTraceEnd) (z) :
     (comapSubmodule_3 e Y).supportLeUniv z = e.supportLeUniv (fun l => z (.inl l)) + Y.supportLeUniv fun v => z (.inr v) := inlIdentity_4 e (endInProof_10 Y) z
@@ -44,8 +44,8 @@ theorem comapSubmoduleZXCondition_3 (f : mvPolynomialMatrix B) (e : mvPolynomial
   · refine ((inlIdentity_4 ..).trans ((congrArg (_ + ·) (comapSubmoduleEqInl ..)).trans ((add_assoc ..).symm.trans ?_))).le
     exact Eq.symm ((comapSubmoduleEqInl ..).trans (congrArg (· + _) (inlIdentity_4 ..)))
 
-theorem comapSubmoduleZXCondition_2 {e e' : mvPolynomialMatrix A} (h : e.ZXCondition e') (Y : kroneckerMapTraceEnd) : (comapSubmodule_3 e Y).ZXCondition (comapSubmodule_3 e' Y) :=
-  (h.mul (ZXCondition.reflImpl _)).comapSubmodule _
+theorem comapZXCondition_2 {e e' : mvPolynomialMatrix A} (h : e.ZXCondition e') (Y : kroneckerMapTraceEnd) : (comapSubmodule_3 e Y).ZXCondition (comapSubmodule_3 e' Y) :=
+  (h.mul (ZXCondition.reflImpl _)).comap _
 
 theorem comapSubmoduleZXCondition_4 (s : ℝ) (t : mvPolynomialMatrix B) (Y : kroneckerMapTraceEnd) (u : mvPolynomialMatrix A) (k : B → A → ℚ) :
     (integralIdentityIdentity_2 s (comapSubmodule_3 t Y) u k).ZXCondition ((integralIdentityIdentity_2 s t u k).mul (Y.shift !₂[0, s])) := by

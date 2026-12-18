@@ -3,12 +3,12 @@ module
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.NodeSub
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.ElimEqMatrix
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.InjectiveNode
-public import P.BinaryFormInterpolation.NodeTaylorMatrices.DegBound
+public import P.BinaryFormInterpolation.NodeTaylorMatrices.DirectSumBound3
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.AddBound
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.IntegralFinsetSumMeasureBotUnique
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubBound
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.EvalDistinctIdentity
 
 @[expose] public section
@@ -52,8 +52,8 @@ theorem univLeDist : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arak
   have hVleImpl : subInProof_96 hGt_10 ≤ subInProof_96 U := SubmoduleSystem.Sub.subBound_5 fun v => BinaryForms.subTopUniqueLe fun m => hle v m
   obtain ⟨hIntermediateFieldIdentity, dvdRefl⟩ := matrixEqPull node hinj b hU
   obtain ⟨hNodeHU_2, hNodeHU⟩ := matrixEqPull node hinj b hU''
-  have hGammaIdentity_2 : A.IsStepGenerated (pull node b (subInProof_96 U)) := ArithmeticGaussianGeometry.comapSubmoduleSub _ hMulEqBy_8
-  have hPullIdentity_9 : A.IsStepGenerated (pull node b (subInProof_96 hGt_10)) := ArithmeticGaussianGeometry.comapSubmoduleSub _ hSubmoduleSystemIdentity_9
+  have hGammaIdentity_2 : A.IsStepGenerated (pull node b (subInProof_96 U)) := ArithmeticGaussianGeometry.comapSub _ hMulEqBy_8
+  have hPullIdentity_9 : A.IsStepGenerated (pull node b (subInProof_96 hGt_10)) := ArithmeticGaussianGeometry.comapSub _ hSubmoduleSystemIdentity_9
   have hPullEqSubmoduleSystem : pull node b (subInProof_96 hGt_10) ≤ pull node b (subInProof_96 U) := SubmoduleSystem.Sub.monotoneSetoid _ hVleImpl
   have wittVector_115 : StepLogCondition_2 (intMatrixCast ℚ (PbImpl node b)) (((4 * H) ^ (20 * k * b) : ℕ) : ℝ) := by
     intro x y

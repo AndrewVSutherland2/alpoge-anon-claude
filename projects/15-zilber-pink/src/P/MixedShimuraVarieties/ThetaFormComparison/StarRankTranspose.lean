@@ -116,14 +116,14 @@ theorem mulIdentityAddIdentity (auImpl : SubfieldCountableCondition) (h₀ : μ�
     ⟨_, ((auImpl n D μ₀ h₀).2.1 μ q).1 _ (neg_mem c), (mulVec_mulVec _ _ _).trans (by rw [(addEqOne_10 c).2, one_mulVec])⟩
 theorem starEqComapIdentity {m : ℕ} (t : MatrixMvPolynomialCondition m ℝ) : star (comapIdentity t) = comapIdentity t := funext fun _ => conj_ofReal _
 section
-variable (M1Impl : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) (l1 : SiegelModularVarieties.coefficientNormImpl)
+variable (M1Impl : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) (l1 : SiegelModularVarieties.ComplexStructureFacts)
 include M1Impl NumberFieldValuationCondition l1
 theorem zzImpl (h : μ ∈ hermitianDomain D μ₀) : matrixZModIdentity e (ad D.L ℂ μ *ᵥ star μ) = analyticAtIdentity 0 0 0 ((2 * I) • matrixInProof_12 ((OptimalSubvarieties.ssImpl (e.σ μ).1).map im)) ∧
     ad D.L ℂ μ *ᵥ star μ ∈ G D ℂ 2 := by
   have a : mvPolynomialInProof_5 ℂ e.α *ᵥ ad D.L ℂ μ *ᵥ star μ = 0 := by
     rw [mvPolynomialIdentity_220, show mvPolynomialInProof_5 ℂ e.α *ᵥ star μ = star (mvPolynomialInProof_5 ℂ e.α *ᵥ μ) by ext; simp [mvPolynomialInProof_5, mulVec, dotProduct], (mvPolynomialEqComapIdentity e h).2.2.1, star_smul,
       starEqComapIdentity, matrixMapSmulEq, smul_mulVec, mulVec_smul, valueEqZero_5, smul_zero, smul_zero]
-  refine (and_iff_left_of_imp fun b => inj e ((artinLSeriesCutOutInWeight e M1Impl spanIdentity_13 b).trans ?_) ?_).2 ?_
+  refine (and_iff_left_of_imp fun b => inj e ((map_W_mulVec e M1Impl spanIdentity_13 b).trans ?_) ?_).2 ?_
   · rw [map_smul, b, mulIdentity_239 _ _ _ _ M1Impl]; simp
   · rw [W, mvPolynomialIdentity_220, mulVec_smul, a, mulVec_zero, smul_zero]
   have c : -(2 * I) • matrixZModIdentity e (star μ) = (OptimalSubvarieties.grImpl (e.σ μ).1).map (starRingEnd ℂ) := by

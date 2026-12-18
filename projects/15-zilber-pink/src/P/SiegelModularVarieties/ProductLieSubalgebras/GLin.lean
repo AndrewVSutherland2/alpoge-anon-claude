@@ -5,11 +5,11 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties
 open Matrix Complex SiegelModularVarieties Filter Topology Metric
-open SiegelOptimalBounds (E ContainsSpecialLinearImpl)
+open SiegelOptimalBounds (E IsLarge)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 structure subringInProof_4 (G R : ℕ) : Prop where
-  factorialBound : ContainsSpecialLinearImpl R
+  factorialBound : IsLarge R
   lin : 2 * G + 1 ≤ R
   sq : (G + G) * (G + G) ≤ R
 theorem subringInProof_4.up {G R : ℕ} (h : subringInProof_4 G R) (k : ℕ) : subringInProof_4 G (E k R) := ⟨h.factorialBound.E k, SiegelOptimalBounds.cardLeMinpoly k h.lin, SiegelOptimalBounds.cardLeMinpoly k h.sq⟩
@@ -21,16 +21,16 @@ theorem subringInProof_4.s {G R : ℕ} (h : subringInProof_4 G R) : G ≤ R := b
 theorem subringInProof_4.c {G R a b : ℕ} (h : subringInProof_4 G R) (ha : a ≤ G + G) (hb : b ≤ G + G) : a * b ≤ R := (Nat.mul_le_mul ha hb).trans h.sq
 theorem EEImpl {a b c R : ℕ} (h : c ≤ E a (E b R)) : c ≤ E (a + b) R := SiegelOptimalBounds.addIdentity_3 a b R ▸ h
 
-def ContainsSpecialLinearArithmetic : Prop := ∀ g R₀ : ℕ, ContainsSpecialLinearImpl R₀ → g ≤ R₀ → ∃ c : ℝ, c⁻¹ ≤ E 1 R₀ ∧ 0 < c ∧
+def ContainsSpecialLinearArithmetic : Prop := ∀ g R₀ : ℕ, IsLarge R₀ → g ≤ R₀ → ∃ c : ℝ, c⁻¹ ≤ E 1 R₀ ∧ 0 < c ∧
   ∀ τ ∈ pNeEval g, ∃ γ : submoduleAddSubmonoid g, MatrixIsSymmHermiteHermiteData c (arithmeticActionImpl γ.1 τ)
-def ContainsSpecialLinearCardCondition_32 : Prop := ∀ (κ : Type) [Fintype κ], ∀ R₀ : ℕ, ContainsSpecialLinearImpl R₀ → Fintype.card κ ≤ R₀ → ∃ e : ℕ, e ≤ E 10 R₀ ∧
+def ContainsSpecialLinearCardCondition_32 : Prop := ∀ (κ : Type) [Fintype κ], ∀ R₀ : ℕ, IsLarge R₀ → Fintype.card κ ≤ R₀ → ∃ e : ℕ, e ≤ E 10 R₀ ∧
   ∀ (ι : Type) (N : ℕ) (A : ι → κ → ℤ) (b : ι → ℤ),
   (∀ i, |b i| ≤ N ∧ ∀ k, |A i k| ≤ N) →
   (∀ x : κ → ℚ, (∀ i, ∑ k, (A i k : ℚ) * x k = 0) → x ∈ Submodule.span ℚ
     {y | ∃ z : κ → ℤ, (∀ k, |z k| ≤ (N + 2) ^ e) ∧ (∀ i, ∑ k, A i k * z k = 0) ∧ y = fun k => (z k : ℚ)}) ∧
   ((∃ x : κ → ℝ, ∀ i, ∑ k, (A i k : ℝ) * x k = b i) → ∃ (q : ℕ) (z : κ → ℤ), 0 < q ∧ q ≤ (N + 2) ^ e ∧
     (∀ k, |z k| ≤ (N + 2) ^ e) ∧ ∀ i, ∑ k, A i k * z k = q * b i)
-def ContainsSpecialLinearLieCondition_8 : Prop := ∀ g r (c : ℝ), 0 < c → ∀ R₀ : ℕ, ContainsSpecialLinearImpl R₀ → g ≤ R₀ → r ≤ R₀ → c⁻¹ ≤ R₀ → ∃ e : ℕ, e ≤ E 25 R₀ ∧
+def ContainsSpecialLinearLieCondition_8 : Prop := ∀ g r (c : ℝ), 0 < c → ∀ R₀ : ℕ, IsLarge R₀ → g ≤ R₀ → r ≤ R₀ → c⁻¹ ≤ R₀ → ∃ e : ℕ, e ≤ E 25 R₀ ∧
   ∀ (𝔩 : Lie (g + r)) T N, MorGtSubmoduleCondition c T → SubSubmoduleCondition 𝔩 T → TotalDegreeCondition 𝔩 N →
   ∃ (q : ℕ) (v₀ : subringInProof_9 g r ℤ) (s₀ : subalgebraInProof_3 r ℤ) (lieInProof_138 : Lie (g + r)), 0 < q ∧ q ≤ (N + 2) ^ e ∧ s₀.IsSymm ∧
     (∀ i j, |v₀ i j| ≤ (N + 2) ^ e) ∧ (∀ i j, |s₀ i j| ≤ (N + 2) ^ e) ∧
@@ -41,7 +41,7 @@ namespace ThetaGaloisOrbits
 section
 open SiegelModularVarieties.GaloisOrbitLemmas
 open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof)
-def ContainsSpecialLinearMvPolynomial_4 : Prop := ∀ R₀ : ℕ, ContainsSpecialLinearImpl R₀ → ∃ c : ℕ, c ≤ E 3 R₀ ∧
+def ContainsSpecialLinearMvPolynomial_4 : Prop := ∀ R₀ : ℕ, IsLarge R₀ → ∃ c : ℕ, c ≤ E 3 R₀ ∧
   ∀ (G G' : ℕ) (d e : Type) [Fintype d] [Fintype e] (X : ℝ) (h : MvPolynomial (Option d) ℤ)
   (S : Set (inrIdentitySubmodule G (Option d) e)) (Γ : Subgroup (submoduleAddSubmonoid G)) (f : submoduleInProof_9 G → submoduleInProof_9 G') (π : Γ →* submoduleAddSubmonoid G'), 2 ≤ X → CardNatAbsCondition X h →
   MvPolynomial.X none ∣ h → MvPolynomialSubgroupMemZeroLocusData (mvPolynomialInProof_16 h) S Γ → IsConnected S → CardInrIdentityCondition X S Γ → SubgroupSubmoduleAnalyticOnNhdGData S Γ f π (Real.exp (X ^ c)) →
@@ -68,7 +68,7 @@ def SubringLieCondition_6 : Prop := ∀ g r, ∀ R₀ : ℕ, subringInProof_4 (g
   (∀ N q v₀ s₀ 𝔥 B L (𝔮 : Lie (g + r)), SubalgebraEndIdemSupportIdentityData N q v₀ s₀ 𝔥 B L 𝔮 →
     SubmoduleSpanCondition 𝔮.toSubmodule ((N + 2) ^ e)) ∧ ∀ (N : ℕ) (γ : submoduleAddSubmonoid (g + r)) (𝔮 lieInProof_139 : Lie (g + r)), Bd N γ.1 → Bd N γ⁻¹.1 →
     SiegelModularVarieties.numberFieldHeight (derivationInProof γ.1) 𝔮 lieInProof_139 → SubmoduleSpanCondition lieInProof_139.toSubmodule N → SubmoduleSpanCondition 𝔮.toSubmodule ((N + 2) ^ e)
-def BinaryPolynomialTopCondition_2 : Prop := ∀ (m n : Type) [Fintype m] [Fintype n], ∀ R₀ : ℕ, ContainsSpecialLinearImpl R₀ → Fintype.card m * Fintype.card n ≤ R₀ → ∃ e : ℕ, e ≤ E 11 R₀ ∧
+def BinaryPolynomialTopCondition_2 : Prop := ∀ (m n : Type) [Fintype m] [Fintype n], ∀ R₀ : ℕ, IsLarge R₀ → Fintype.card m * Fintype.card n ≤ R₀ → ∃ e : ℕ, e ≤ E 11 R₀ ∧
   ∀ N : ℕ,
   (∃ 𝒰 : Finset (Submodule ℚ (Matrix m n ℚ)), 𝒰.card ≤ (N + 2) ^ e ∧ ∀ U, SubmoduleSpanCondition U N → U ∈ 𝒰) ∧
   ∀ (U : Submodule ℚ (Matrix m n ℚ)) x, SubmoduleSpanCondition U N → x ∉ U → ∃ l : Matrix m n ℤ, Bd ((N + 2) ^ e) l ∧ degreeOfEqMinpoly l x ≠ 0 ∧

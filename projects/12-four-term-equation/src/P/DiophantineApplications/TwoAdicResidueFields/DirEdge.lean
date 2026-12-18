@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.DirLen
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers.AlgEtaleCoordinatesCondition
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.TwoAdicEighthPowers Arithmetic.TwoAdicEighthPowers.elimInProof_16 Arithmetic.TwoAdicEighthPowers.StdElimCondition
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.TwoAdicEighthPowers Arithmetic.TwoAdicEighthPowers.elimInProof_16 Arithmetic.TwoAdicEighthPowers.StdElimCondition
 
 variable {K F : Type} [NormedField K] [Field F] [Algebra K F] {D : Derivation K F F}
 local notation "ι" => algebraMap K F
@@ -264,7 +264,7 @@ theorem oneLeSub_2 {t : F} {w : Valuation F Γ} (hw : w ∈ valuationInProof K t
 
 theorem both (S : DualNumberInProof 2 K F D) {A B : F} {M : ℝ} (hA : A ≠ 0) (phiInProof_4 : logLeNatAbs (S.finsuppStrictBound A) = M) (hM : 0 < M)
     (hB : B = 0 ∨ logLeNatAbs (S.finsuppStrictBound B) ≤ M) (hs : S.finsuppStrictBound (A + B) ≤ 1) : B ≠ 0 ∧ logLeNatAbs (S.finsuppStrictBound B) = M := by
-  have maxCoordinateValuation : S.finsuppStrictBound A ≠ 0 := (Valuation.ne_zero_iff _).2 hA
+  have hAuxBnd : S.finsuppStrictBound A ≠ 0 := (Valuation.ne_zero_iff _).2 hA
   by_contra hc
   have lt : S.finsuppStrictBound B = 0 ∨ logLeNatAbs (S.finsuppStrictBound B) < logLeNatAbs (S.finsuppStrictBound A) := by
     by_cases b0Impl : B = 0
@@ -274,7 +274,7 @@ theorem both (S : DualNumberInProof 2 K F D) {A B : F} {M : ℝ} (hA : A ≠ 0) 
       · rw [phiInProof_4]; exact lt_of_le_of_ne h fun e => hc ⟨b0Impl, e⟩
   have := (mvPolynomialEqAdjoin S hA lt).1
   rw [this] at hs
-  have := valueNonpos_10 maxCoordinateValuation hs
+  have := valueNonpos_10 hAuxBnd hs
   linarith
 
 theorem analyticAtMatrix {hMap_316 : (F → F) → F} (hF : FamImpl C submoduleInProof_94 t 3 θ) (hF' : FamImpl C hMap_316 t 3 θ) (hθ : θ < 0) (ht0Impl : t ≠ 0)

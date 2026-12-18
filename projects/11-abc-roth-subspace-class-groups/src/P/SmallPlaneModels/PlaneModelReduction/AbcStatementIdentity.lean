@@ -81,7 +81,7 @@ private theorem valueNonneg_2 {K : Type} [Field K] [NumberField K] (x : K) : 0 �
 private theorem valueEqZero_19 {K : Type} [Field K] [NumberField K] : AbcStatement.ht (0 : K) = 0 := by
   simp [AbcStatement.ht, Height.logHeight₁_zero]
 
-theorem abcStatementIdentity_3 (δ : ℕ) (K : Type) [Field K] [NumberField K] (i : K →+* AlgebraicNumbers)
+theorem exists_planeModel_of_house_le (δ : ℕ) (K : Type) [Field K] [NumberField K] (i : K →+* AlgebraicNumbers)
     (G : MvPolynomial (Fin 2) K) (H : ℝ) (hδ : G.totalDegree ≤ δ) (hG : HasLargeHeight (MvPolynomial.map i G))
     (hH : ∀ m, AbcStatement.ht (G.coeff m) ≤ H) (G₀ : MvPolynomial (Fin 2) (𝓞 K)) (c : K) (hc : c ≠ 0)
     (hG₀ : G₀.map (algebraMap (𝓞 K) K) = c • G) (L : ℝ) (hL : 0 ≤ L)

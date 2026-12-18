@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace resolveLeft_2
@@ -465,24 +465,24 @@ section SubgroupCoreConditionCondition
 
 variable {K : Type} [Field K] [Algebra K F] {D : Derivation K F F} {δ q : F → F}
 
-abbrev ComputableLangCondition (D : Derivation K F F) (δ q : F → F) (u : Fin 4 → F) : List F :=
+abbrev comparisonGenerators (D : Derivation K F F) (δ q : F → F) (u : Fin 4 → F) : List F :=
   rangeEqTop D δ u ++ (Finset.univ : Finset (Equiv.Perm (Fin 4))).toList.flatMap
     fun σ => gamEquiv D δ q (u ∘ σ)
 
-lemma memAppendLeftEquivMem {u : Fin 4 → F} {w w' : Valuation F Γ} (hA : UnivImageCondition (ComputableLangCondition D δ q u) w w') (k : Fin 4) :
+lemma memAppendLeftEquivMem {u : Fin 4 → F} {w w' : Valuation F Γ} (hA : UnivImageCondition (comparisonGenerators D δ q u) w w') (k : Fin 4) :
     (normedFieldEqNorm D w δ q u k = 0 ∧ normedFieldEqNorm D w' δ q u k = 0) ∨
       ∃ g ∈ univImageUniv D δ q u, normedFieldEqNorm D w δ q u k = w g ∧ normedFieldEqNorm D w' δ q u k = w' g := by
-  have hvImpl : TwoFamGenSymData D δ (ComputableLangCondition D δ q u) u := fun i j k =>
+  have hvImpl : TwoFamGenSymData D δ (comparisonGenerators D δ q u) u := fun i j k =>
     let h := unfoldMemAppendLeft (D := D) (δ := δ) u i j k
     ⟨List.mem_append_left _ h.1, List.mem_append_left _ h.2.1, List.mem_append_left _ h.2.2.1,
       List.mem_append_left _ h.2.2.2⟩
-  have hm : ∀ (σ : Equiv.Perm (Fin 4)), ∀ x ∈ gamEquiv D δ q (u ∘ σ), x ∈ ComputableLangCondition D δ q u :=
+  have hm : ∀ (σ : Equiv.Perm (Fin 4)), ∀ x ∈ gamEquiv D δ q (u ∘ σ), x ∈ comparisonGenerators D δ q u :=
     fun σ x hx => List.mem_append_right _
       (List.mem_flatMap.mpr ⟨⇑σ, by simp, hx⟩)
   have hP : ∀ c : Equiv.Perm (Fin 4) × F, (c.1 0 = k ∧ GamEquivCondition D w δ q (u ∘ c.1) c.2) ↔
       (c.1 0 = k ∧ GamEquivCondition D w' δ q (u ∘ c.1) c.2) :=
     fun c => and_congr_right' (iffGenIffUnfold hA (hvImpl.comp c.1) c.2)
-  have hR : R (ComputableLangCondition D δ q u) w w' 161 (normedFieldEqNorm D w δ q u k) (normedFieldEqNorm D w' δ q u k) := by
+  have hR : R (comparisonGenerators D δ q u) w w' 161 (normedFieldEqNorm D w δ q u k) (normedFieldEqNorm D w' δ q u k) := by
     unfold normedFieldEqNorm
     by_cases h : ∃ c : Equiv.Perm (Fin 4) × F, c.1 0 = k ∧ GamEquivCondition D w δ q (u ∘ c.1) c.2
     · have h' := (exists_congr hP).mp h

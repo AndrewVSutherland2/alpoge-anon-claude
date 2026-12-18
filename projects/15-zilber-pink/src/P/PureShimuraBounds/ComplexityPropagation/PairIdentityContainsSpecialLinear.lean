@@ -8,7 +8,7 @@ noncomputable section
 namespace PureShimuraBounds.F
 open PureShimura PureShimuraBounds.AlgebraicNumbersMatrixIntermediate MvPolynomial Filter
 
-theorem uniformPoints_17 (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) {D : Dt} {M k n c R : ℕ}
+theorem uniformPoints_17 (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) {D : Dt} {M k n c R : ℕ}
     {θ : MatrixMvPolynomialCondition D.n ℝ → Fin n → ℂ} {ζ' : ℂ} (M0 : 0 < M) (bs : GaloisActionOnPoints.BsImpl M k θ) (c2 : 2 ≤ c) (addBound : n * n ≤ R) (hboundaryEq : k * 2 ≤ R)
     (al : IsAlgebraicSubringCondition R ζ') (finrankIdentity_2 : ∀ r (G : MvPolynomial (Fin r) ℂ), matrixInProof_9 c G → ∃ H : MvPolynomial (Option (Fin r)) ℤ, TotalDegreeCondition R H ∧
       ∀ x, aeval (fun o => o.elim ζ' x) H = 0 ↔ eval x G = 0)
@@ -157,7 +157,7 @@ theorem wittVectorAddSubmonoid {K α : Type} [Field K] [LstSubgroupCondition K �
   fun w a w' a' e => h w a w' a' fun P Q p q => e P Q (matrixInProof_151 p l) (matrixInProof_151 q l)
 theorem wittVector_3 {K α β : Type} [Field K] [LstSubgroupCondition K α] [LstSubgroupCondition K β] {b : ℕ} (l : 1 ≤ b) : addSubmonoidInProof K b fun a : α × β => (a.2, a.2) := by
   rintro (j | j) <;> refine ⟨X (.inr j), matrixMvPolynomial_2 l _, fun a => ?_⟩ <;> rw [ev, eval_X] <;> rfl
-theorem evalEqZero_30 (evalIdentity_4 : K.MvPolynomialTotalDegreeCondition_3 ℂ) (colLeSpan : K.ContainsSpecialLinearCardCondition) {α : Type} {Y : Set α} {n b b₀ : ℕ} {θ : α → Fin n → ℂ} (B : ContainsSpecialLinearImpl b) (f : b₀ ≤ b)
+theorem evalEqZero_30 (evalIdentity_4 : K.MvPolynomialTotalDegreeCondition_3 ℂ) (colLeSpan : K.ContainsSpecialLinearCardCondition) {α : Type} {Y : Set α} {n b b₀ : ℕ} {θ : α → Fin n → ℂ} (B : IsLarge b) (f : b₀ ≤ b)
     (r1 : n ≤ b) (d : ElimCardValuationSubringCondition b₀ (MatrixCardCondition Y θ θ)) (u : Fin n → ℂ)
     (hu : ∀ G, matrixInProof_9 (A 11 b) G → (∀ y ∈ Y, ∀ s : ℂ, s ≠ 0 → eval (s • θ y) G = 0) → eval u G = 0)
     (j : ℕ) (P : MvPolynomial (Fin n) ℂ) (p : P.IsHomogeneous j) (v : ∀ y ∈ Y, eval (θ y) P = 0) : eval u P = 0 := by
@@ -185,13 +185,13 @@ theorem evalEqZero_30 (evalIdentity_4 : K.MvPolynomialTotalDegreeCondition_3 ℂ
       (congrArg (eval · P) (congrArg Prod.fst e)).trans (h y u s s0)⟩
   exact (Ideal.span_le (I := RingHom.ker (eval u))).2 (fun G q => hu G q.2 ((mem G).1 q.1))
     (I.le ((mem P).2 fun y w s _ => (OptimalSubvarieties.mvPolynomialIdentity_2 p s _).trans (mul_eq_zero_of_right _ (v y w))))
-theorem pairIdentityContainsSpecialLinear_2 (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) (denIsIntegral : K.IsIntegralFactorialCondition) (fl : K.ContainsSpecialLinearNcardCondition)
+theorem pairIdentityContainsSpecialLinear_2 (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) (denIsIntegral : K.IsIntegralFactorialCondition) (fl : K.ContainsSpecialLinearNcardCondition)
     (evalIdentity_4 : K.MvPolynomialTotalDegreeCondition_3 ℂ) (colLeSpan : K.ContainsSpecialLinearCardCondition) (F : ℕ → ℕ) (g : SubmoduleCompletionPairIdentityData F) : PureShimuraBounds.AlgebraicNumbersIsAlgebraicCondition (casesZero F) := fun D C M R sd notBallCountable l => by
   obtain ⟨S, nm, rfl, -⟩ := notBallCountable.linearIndependentEqInl notBallCountable
   obtain ⟨r1, ⟨k, k1Impl, bs⟩, -, z1Impl, -⟩ := nm.nm D M R sd l
   have d := transLeZeroLeOne nm sd l
   have f := g.pairIdentity R
-  have B : ContainsSpecialLinearImpl (F R) := le_trans (ValInvImpTheory.factorialBound (j := 9) sd.1) (g.le R)
+  have B : IsLarge (F R) := le_trans (ValInvImpTheory.factorialBound (j := 9) sd.1) (g.le R)
   have N : A (15 + 1) (F R) ≤ casesZero F R := ValInvImpTheory.leRflSuccLe g.tosubmoduleCompletion (by decide)
   generalize subfieldInProof_4 R = b₀ at d f r1 k1Impl z1Impl
   generalize casesZero F R = R' at N ⊢

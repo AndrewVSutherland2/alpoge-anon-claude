@@ -33,7 +33,7 @@ private theorem lamIdentity_22 {s : Sc} {n C₀ p : ℕ} (h : PowBoundAddBoundLa
 variable (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀)
 include h₀
 theorem arithmeticSubIff_13 : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership) (j : ℕ), j < n → ∀ (δ : ℝ)
+    (T : DigitLevelRules W n s.lam s.subringMembership) (j : ℕ), j < n → ∀ (δ : ℝ)
     (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → W.M.F), submoduleInProof_7 T j δ yo →
     PderivGtCondition T s j δ (s.logHeightLeFinrank_2 n C₀ (ex n j)) yo →
     SubmoduleZModIndepLamData T j (10 * δ + 1) (2 * s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) yo := by
@@ -57,7 +57,7 @@ theorem arithmeticSubIff_13 : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInPro
     (by linarith)
 
 theorem existsSubIffIsDense (a' : ℕ) : ∃ r a : ℕ, ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1)
-    [W.IsDense] (T : TowerConstantsImpl W n s.lam s.subringMembership) (j : ℕ), j < n →
+    [W.IsDense] (T : DigitLevelRules W n s.lam s.subringMembership) (j : ℕ), j < n →
     ∀ (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → W.M.F)
     (X : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) (X' : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))),
     submoduleInProof_7 T j (s.erImpl a * s.lam) yo →
@@ -99,7 +99,7 @@ theorem existsSubIffIsDense (a' : ℕ) : ∃ r a : ℕ, ∀ᶠ s : Sc in subIff_
   exact ⟨yh, hm.mono fin, fun E hE => (hd E hE).trans fin⟩
 
 theorem distLeLam_4 (a' : ℕ) : ∃ r : ℕ, ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1)
-    [W.IsDense] (T : TowerConstantsImpl W n s.lam s.subringMembership) (j : ℕ), j < n →
+    [W.IsDense] (T : DigitLevelRules W n s.lam s.subringMembership) (j : ℕ), j < n →
     ∀ (X' : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))) (V : MixedSampleSpace → ℤ),
     IsUniformLocal X' → Indep X' V → MatrixPosCardBitsData s n C₀ V → (∀ ω, |(V ω : ℝ)| ≤ s.logHeightLeFinrank_2 n C₀ (ex n (j + 1))) →
     ∃ E₀, FilterPrimesPrimesCondition s E₀ (lieLeNorm X') ∧ ∀ E, FilterPrimesPrimesCondition s E V →

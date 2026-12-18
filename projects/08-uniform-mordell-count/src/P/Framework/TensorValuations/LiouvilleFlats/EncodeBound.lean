@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
 
 @[expose] public section
 
@@ -15,7 +15,7 @@ namespace IntegralPushTheory
 variable {Q : Type} [Fintype Q] [DecidableEq Q]
 
 def encodeBound (D : (weierstrassCurveSubmodule → Q) → ℚ) (Z : (weierstrassCurveSubmodule → Q) → ℤ) : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ :=
-  ![(2 : ℚ) • D, fun z => cutAndInteriorCoordinates Q z - 2 * D z - 2 * Z z, fun z => 2 * Z z]
+  ![(2 : ℚ) • D, fun z => cellIndicator Q z - 2 * D z - 2 * Z z, fun z => 2 * Z z]
 
 omit [DecidableEq Q] in
 theorem sumLeCard_13 {T : (weierstrassCurveSubmodule → Q) → ℚ} {t : ℝ} (h : ∀ z, |(T z : ℝ)| ≤ t) :
@@ -23,7 +23,7 @@ theorem sumLeCard_13 {T : (weierstrassCurveSubmodule → Q) → ℚ} {t : ℝ} (
   simpa using sum_le_card_nsmul univ _ t fun z _ => h z
 
 theorem encodeBoundCard (hQ : 2 ≤ Fintype.card Q) {K : ℕ} {D : (weierstrassCurveSubmodule → Q) → ℚ} {Z : (weierstrassCurveSubmodule → Q) → ℤ}
-    (hE : ∀ z, |(cutAndInteriorCoordinates Q z : ℝ) / 2 - D z - Z z| ≤ 1 / (Fintype.card Q : ℝ) ^ 6)
+    (hE : ∀ z, |(cellIndicator Q z : ℝ) / 2 - D z - Z z| ≤ 1 / (Fintype.card Q : ℝ) ^ 6)
     (hD : ∀ z, |(D z : ℝ)| ≤ (Fintype.card Q : ℝ) ^ K) :
     ArithmeticCondition (encodeBound D Z) (1 / Fintype.card Q) ((Fintype.card Q : ℝ) ^ (K + 7)) := by
   have hc : (2 : ℝ) ≤ Fintype.card Q := by exact_mod_cast hQ
@@ -34,8 +34,8 @@ theorem encodeBoundCard (hQ : 2 ≤ Fintype.card Q) {K : ℕ} {D : (weierstrassC
     have : 8 ≤ c ^ 3 := le_trans (by norm_num) (pow_le_pow_left₀ zero_le_two hc 3)
     calc c ^ 4 * (8 * c ^ K) ≤ c ^ 4 * (c ^ 3 * c ^ K) := by gcongr
       _ = _ := by ring
-  have hW : ∀ z, |(cutAndInteriorCoordinates Q z : ℝ)| ≤ 1 := fun z => by
-    unfold cutAndInteriorCoordinates
+  have hW : ∀ z, |(cellIndicator Q z : ℝ)| ≤ 1 := fun z => by
+    unfold cellIndicator
     split_ifs <;> simp
   refine ⟨funext fun z => ?_, fun z => ⟨Z z, rfl⟩, ?_, ?_, one_le_pow₀ hc1, ?_, ?_⟩
   · simp only [encodeBound, Matrix.cons_val, Pi.add_apply, Pi.smul_apply, smul_eq_mul]

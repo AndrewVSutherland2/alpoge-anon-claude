@@ -1,5 +1,5 @@
 module
-public import P.ArithmeticVariants.EffectiveNumberFieldBounds.LangCondition
+public import P.ArithmeticVariants.EffectiveNumberFieldBounds.RootHeightLeParamHeight
 public import P.ArithmeticVariants.EffectiveNumberFieldBounds.LeadingCoeffPolynomial
 public import P.ArithmeticVariants.EffectiveNumberFieldBounds.HeightBound
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
@@ -10,7 +10,7 @@ namespace Arithmetic.V.BoundedDegreeImpl.ExplicitInequalitiesImpl
 
 open AbcStatement NumberField Height Module Arithmetic.V.EffectiveForm
 
-namespace LangCondition
+namespace RootHeightLeParamHeight
 
 theorem addBound_743 {G G' : ℕ → ℕ} (hG : Lift G G') (g : ℕ) : (g + 1) * G g + 1 ≤ G' g := by
   obtain ⟨hlt, -, -, hmono, harith, -⟩ := iterateSuccPos G hG.1
@@ -38,10 +38,10 @@ theorem logHeightLeNatDegree {F : Type} [Field F] [NumberField F] (p : Polynomia
   refine (Arithmetic.V.BoundedDegreeImpl.heightBound_6 F _ honeImpl).trans (le_of_eq ?_)
   exact Equiv.sum_comp Fin.revPerm (fun e : Fin (p.natDegree + 1) => logHeight₁ (p.coeff e / p.leadingCoeff))
 
-end LangCondition
+end RootHeightLeParamHeight
 
-open LangCondition in
-theorem hliftHquot : LangCondition := by
+open RootHeightLeParamHeight in
+theorem hliftHquot : RootHeightLeParamHeight := by
   intro G G' hlift hquot g F τ _ _ _ w x R hR ⟨k, hk⟩ hx
   obtain ⟨p, hSpanIdentity⟩ : ∃ p : Polynomial F, p = R.map (MvPolynomial.aeval w).toRingHom := ⟨_, rfl⟩
   have hcoeff : ∀ j, p.coeff j = MvPolynomial.aeval w (R.coeff j) := fun j => by

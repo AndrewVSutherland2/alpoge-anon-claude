@@ -1,6 +1,6 @@
 import P.AbcRelativeForms.GrowthFunctionSizes.MaxFieldWideLeafData
 import P.AbcPolynomialMethod.PrimitiveElementConstants.Height
-import P.NumberFieldAbc.DenominatorBounds.CutOutInWeight
+import P.NumberFieldAbc.DenominatorBounds.JacobianExchange
 import P.RationalPointApproximation.Ultralimits.DepSubmatrixIdentity
 import P.AbcPolynomialMethod.PrimitiveElementConstants.HVIh
 
@@ -10,11 +10,11 @@ open Arithmetic.V.EffectiveForm
 structure BGtHeightRootFramesData : Prop where
   bGt : MonotoneConditionCondition
   height : IntermediateFieldSubmoduleMatrixData NumberFieldQuotOfSizeCondition
-  root : IntermediateFieldSubmoduleMatrixData LangImpl.NumberFieldPolynomialCondition
+  root : IntermediateFieldSubmoduleMatrixData PairHeightBounds.NumberFieldPolynomialCondition
   kernel : IntermediateFieldSubmoduleMatrixData MvPolynomialCardCondition_10
   inverse : IntermediateFieldSubmoduleMatrixData PolynomialMvPolynomialCondition_3
-  parameters : LangCondition_4
-  factor : LangCondition_5
+  parameters : BoundedAlgebraicRelation
+  factor : FactorHeightBound
   generator : ArithmeticCondition_10
   model : ArithmeticCondition_21
 

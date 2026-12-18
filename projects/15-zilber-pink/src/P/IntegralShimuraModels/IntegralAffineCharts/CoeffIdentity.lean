@@ -23,7 +23,7 @@ theorem detLog (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (tends
   obtain ⟨η, e', -⟩ := lift tendstoGtCompletion h a'.tendstoGtCompletion (ι'.comp specCommRingCat_9)
   have c : ∀ q, η (ι q) = ι' (specCommRingCat_9 q) := RingHom.congr_fun e'
   have d := c r₀ ▸ uniformBounds η e
-  refine ⟨a', zModIff h', η, statement_eq_proof_type A P elimBound_3 h' h (specCommRingCat_9 := specCommRingCat_9) ⟨rfl, rfl, fun _ => rfl⟩ (fun _ _ t => t) e',
+  refine ⟨a', zModIff h', η, coords_compatible_of_comp_eq A P elimBound_3 h' h (specCommRingCat_9 := specCommRingCat_9) ⟨rfl, rfl, fun _ => rfl⟩ (fun _ _ t => t) e',
     matrixSubfield a'.tendstoGtCompletion ((IsLocalization.Away.algebraMap_isUnit r₀).map ι') d, fun q => ?_, fun q u => ?_, fun x y E u => ?_, fun T _ f k u => ?_⟩
   · obtain ⟨q₁, e₁⟩ := h'.cp.2.2.1 q
     obtain ⟨k, q₀, e₂⟩ := IsLocalization.Away.surj r₀ q₁
@@ -80,7 +80,7 @@ theorem subringMembership (sat : IsAlgClosedIntermediateField) (h : SrcCompatAev
     have : (p : a.R) ∣ ι (δ.φ (κ b)) - z := by_contra fun n => by
       obtain ⟨x, y, E, t, k⟩ := s1 _ n
       rw [map_sub, map_intCast] at k
-      exact zModMembership v (isUnit_of_dvd_unit (u y _ ((relativeInequalityAt h t).finrankBound δ.mulMemToSubmodule.le (κ b))) k)
+      exact zModMembership v (isUnit_of_dvd_unit (u y _ ((isEvalAt_of_chartPoint h t).finrankBound δ.mulMemToSubmodule.le (κ b))) k)
     exact ((Ideal.Quotient.eq.2 (Ideal.mem_span_singleton.2 this)).trans (map_intCast π z)).symm ▸ intCast_mem T z
   obtain ⟨e, sc⟩ := A.submoduleMemSubring δ.j
   let h₀ : W.S δ.j := ⟨_, A.evalBoundValuationSubringMem δ.j⟩

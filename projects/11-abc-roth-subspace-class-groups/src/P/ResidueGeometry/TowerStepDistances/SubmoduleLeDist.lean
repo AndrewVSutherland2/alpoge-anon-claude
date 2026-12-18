@@ -18,7 +18,7 @@ theorem _root_.Arithmetic.ScaleRegime.submoduleLeDist {x x' : (MixedSampleSpace 
     (hi : Indep E' fun ω => X ω + Q * Y ω) (hSubmoduleDistinct_2 : eventProbability (fun ω => E' ω ≠ submoduleInProof_2 _ Y ω) ≤ s.J⁻¹ ^ 5) :
     ∃ E₁ E₂, IsUniformLocal (pairVariables E₁ E₂) ∧ eventProbability (fun ω => E₁ ω ≠ submoduleInProof_2 _ X ω ∨ E₂ ω ≠ submoduleInProof_2 _ Y ω) ≤ 3 * s.J⁻¹ ^ 5 ∧
       ∀ E, FilterPrimesPrimesCondition s E (fun ω => X ω + Q * Y ω) →
-        dist (projFixedByStabilizer (fun ω => X ω + Q * Y ω) (x (isHomogeneousMemAlgebraMap E₁ E₂ Q) ⊞₂ x' E₂)) (x E) ≤ 8 * zilberPinkHeightsIdentity s := by
+        dist (projFixedByStabilizer (fun ω => X ω + Q * Y ω) (x (isHomogeneousMemAlgebraMap E₁ E₂ Q) ⊞₂ x' E₂)) (x E) ≤ 8 * entropyDistBound s := by
   obtain ⟨cardGt, s4Impl⟩ := h.ncardCard 4
   obtain ⟨hNcardCard, s3Impl⟩ := h.ncardCard 3
   set V := fun ω => X ω + Q * Y ω with hV

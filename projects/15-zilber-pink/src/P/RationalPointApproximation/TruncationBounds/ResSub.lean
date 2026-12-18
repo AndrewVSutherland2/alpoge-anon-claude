@@ -36,10 +36,10 @@ theorem redLeResSub {𝔟 : SaturatedFamily A.M} (y : A.M.F) (R m : ℕ) (s : On
   · unfold resSub_3
     rw [ite_eq_right hs]
     refine ((A.red P).monotone inf_le_left).trans ?_
-    rw [← SubmoduleSystem.Sub.comapSubmoduleIff]
+    rw [← SubmoduleSystem.Sub.comapIff]
     exact le_iSup (fun e => (famRes P 𝔟 e).map (matrixInProof_66 (toZeroMatrix s) (2 * R) e)) m
 
-theorem comapSubmoduleMatrix {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (y : A.M.F) (R m : ℕ) :
+theorem comapMatrix {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (y : A.M.F) (R m : ℕ) :
     FiniteMassSubmoduleSystem.rank (M := A.M) (𝔟.b m ⊓ (mulEqPrime y R).comap (matrixInProof_66 (toZeroMatrix (OnePoint.infty : OnePoint ℚ)) (2 * R) m)) ≤
       FiniteMassSubmoduleSystem.rank (M := (A.res P).M) ((resInProof_4 P 𝔟).b m ⊓ ⨅ i : Fin (onePoint_24 P).card,
         (resSub_3 P 𝔟 y R ((onePoint_24 P).equivFin.symm i).1).comap
@@ -122,7 +122,7 @@ theorem matrixLeRes {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (y :
     have hm : e + K' + 2 * R = e + (K' + 2 * R) := by omega
     have h12 : hcoordEach (e + (K' + 2 * R)) ≤ NumberFieldLamCondition (e + (K' + 2 * R)) := by
       simp only [hF1Impl, hMap_2, iInf_const]
-      exact comapSubmoduleMatrix P h y R _
+      exact comapMatrix P h y R _
     rw [hm]
     push_cast
     linarith

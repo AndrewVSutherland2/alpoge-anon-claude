@@ -7,7 +7,7 @@ public import P.GaloisReductionEstimates.CoordinateRenamings.HaveIIsDenseLe
 public import P.GaloisReductionEstimates.CoordinateRenamings.Matrix
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.SubmoduleElim
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.IndepGt
-public import P.GaloisReductionEstimates.EquivariantFamilies.ZilberPinkHeightsIdentity
+public import P.GaloisReductionEstimates.EquivariantFamilies.EntropyDistBound
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -19,7 +19,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.IndepHsplitTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IndepHsplitTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -52,9 +52,9 @@ theorem matrixConditionSpan_6 {σ : Type} (s : Finset σ) {u : σ → w.W.M.F} (
       exact (Ext.isClosedMatrixCondition w.toExt).2.1 _ _ (h a (by simp)) (ih fun i hi => h i (by simp [hi]))
   exact key _ fun i hi => hu i (Finset.mem_toList.1 hi)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.IndepHsplitTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IndepHsplitTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ToExtExtTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ToExtExtTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -147,4 +147,4 @@ theorem twoNeZeroSubmoduleElimLe (p : valuationSubringInProof L) {Γ₁ : Type} 
         (IsFixedByStabilizer.mono submoduleMatrix_219 hW) hΛ (s a)
   exact key Finset.univ
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ToExtExtTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ToExtExtTheory

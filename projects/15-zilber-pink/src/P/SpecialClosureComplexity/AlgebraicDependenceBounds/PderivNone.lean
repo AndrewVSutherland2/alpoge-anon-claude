@@ -51,7 +51,7 @@ theorem addEqSum_6 {v : MatrixMvPolynomialCondition D.n ℝ → Option (Fin (exi
   have smImpl := c.smImpl E M0 finsuppStrictBound (wt := 1) (u := v) stepSub starIdentity_2 hQ (B := V) (fun y m => ⟨t y, (ht y m).1, fun o => by
     rw [Pi.one_apply, pow_one]; exact hvImpl y m o⟩) hΔ
   have e1 : (fun o : Option (Fin (existsFderivContDiff D + 1)) => o.elim 1 fun _ => 1) = (1 : Option (Fin (existsFderivContDiff D + 1)) → ℕ) := _root_.funext fun o => by cases o <;> rfl
-  obtain ⟨F₀, a1, a2, -, a3⟩ := W.LtPowSelfAddOneLeExpTheory.countImpl smImpl.deg 1 X fun o => by rw [congrFun e1 o]; exact isWeightedHomogeneous_X ℂ 1 o
+  obtain ⟨F₀, a1, a2, -, a3⟩ := W.LtPowSelfAddOneLeExpTheory.exists_weightedHomogeneous_relation smImpl.deg 1 X fun o => by rw [congrFun e1 o]; exact isWeightedHomogeneous_X ℂ 1 o
   rw [e1] at a2
   rw [aeval_X_left_apply] at a3
   have ex : ∃ δ, δ ≤ Z ∧ ∃ F : MvPolynomial (Option (Fin (existsFderivContDiff D + 1))) ℂ, F ≠ 0 ∧ F.IsHomogeneous δ ∧

@@ -78,7 +78,7 @@ theorem genMembership_3 {n : ℕ} (K : Set ℂ) (δ : ℕ) (p q' : Ideal (MvPoly
   unfold gen; rw [dif_pos hx]; exact ⟨hx.choose_spec.1.1, hx.choose_spec.2⟩
 
 def submoduleInProof_86 (ν : ℕ → ℕ) (A D n e : ℕ) : ℕ := 4 * A * D * ν (e ^ ex n ^ (n + 1))
-def submoduleInProof_51 (ν : ℕ → ℕ) (A B D n e : ℕ) : ℕ := submoduleInProof_86 ν A D n e ^ (32 * zilberPinkHeightsIdentity B)
+def submoduleInProof_51 (ν : ℕ → ℕ) (A B D n e : ℕ) : ℕ := submoduleInProof_86 ν A D n e ^ (32 * boundExponent B)
 
 theorem valueNeZero (n : ℕ) : ex n ^ (n + 1) ≠ 0 := by
   apply pow_ne_zero
@@ -142,7 +142,7 @@ theorem adjoinEqTop_3 : IntermediateFieldIdealCondition_3 → IdealMvPolynomialC
     obtain ⟨r, t, K₀, -, hfd, hfr, -⟩ := hFG
     have := Module.finrank_pos (R := JInvariantUnlikelyIntersections.C.intermediateFieldInProof_8 t) (M := K₀)
     omega
-  have hk : 1 ≤ zilberPinkHeightsIdentity B := Nat.succ_le_of_lt (by unfold zilberPinkHeightsIdentity; positivity)
+  have hk : 1 ≤ boundExponent B := Nat.succ_le_of_lt (by unfold boundExponent; positivity)
   have hVleImpl : ∀ e, e ≤ submoduleInProof_86 ν A D n e := eLeSubmodule hyp.le hA hD n
   have hMonotoneEqMono : Monotone (submoduleInProof_86 ν A D n) := monotoneSubmodule_8 hyp.mono A D n
   have hfm : Monotone (submoduleInProof_51 ν A B D n) := fun a b hab => Nat.pow_le_pow_left (hMonotoneEqMono hab) _
@@ -150,12 +150,12 @@ theorem adjoinEqTop_3 : IntermediateFieldIdealCondition_3 → IdealMvPolynomialC
     (hVleImpl x).trans (Nat.le_self_pow (by omega) _)
   have hg : (fun e => submoduleInProof_51 ν A B D n e ^ 2 ^ (n + 5)) = rangeEqD ν A B D n := by
     funext e
-    show (submoduleInProof_86 ν A D n e ^ (32 * zilberPinkHeightsIdentity B)) ^ 2 ^ (n + 5) = submoduleInProof_86 ν A D n e ^ (zilberPinkHeightsIdentity B * 2 ^ (n + 10))
-    have hex : 32 * zilberPinkHeightsIdentity B * 2 ^ (n + 5) = zilberPinkHeightsIdentity B * 2 ^ (n + 10) := by
+    show (submoduleInProof_86 ν A D n e ^ (32 * boundExponent B)) ^ 2 ^ (n + 5) = submoduleInProof_86 ν A D n e ^ (boundExponent B * 2 ^ (n + 10))
+    have hex : 32 * boundExponent B * 2 ^ (n + 5) = boundExponent B * 2 ^ (n + 10) := by
       rw [pow_add 2 n 10, pow_add 2 n 5]; ring
     rw [← pow_mul, hex]
   have hSuccAbove : ∀ x, x ≤ rangeEqD ν A B D n x := fun x => by
-    show x ≤ submoduleInProof_86 ν A D n x ^ (zilberPinkHeightsIdentity B * 2 ^ (n + 10))
+    show x ≤ submoduleInProof_86 ν A D n x ^ (boundExponent B * 2 ^ (n + 10))
     exact (hVleImpl x).trans (Nat.le_self_pow (Nat.mul_pos (by omega) (by positivity)).ne' _)
   have hsep : ∀ e q', δ ≤ e → q'.IsPrime → MvPolynomialEvalCondition_10 (K : Set ℂ) e q' →
       ∃ Fs : Finset (MvPolynomial (Fin n) ℂ), Fs.card ≤ submoduleInProof_51 ν A B D n e ∧
@@ -163,11 +163,11 @@ theorem adjoinEqTop_3 : IntermediateFieldIdealCondition_3 → IdealMvPolynomialC
           ∀ q ∈ {q | NcardUnivCondition polynomialMvPolynomial_2 p q}, q' < q → ∃ F ∈ Fs, F ∈ q := by
     intro e q' he hq' hdegImpl
     have h2VImpl : 2 ≤ submoduleInProof_86 ν A D n e := (hAddEqFieldSimp_4.trans he).trans (hVleImpl e)
-    have hW : submoduleInProof_86 ν A D n e ≤ submoduleInProof_86 ν A D n e ^ (2 * zilberPinkHeightsIdentity B) := Nat.le_self_pow (by omega) _
+    have hW : submoduleInProof_86 ν A D n e ≤ submoduleInProof_86 ν A D n e ^ (2 * boundExponent B) := Nat.le_self_pow (by omega) _
     set V := submoduleInProof_86 ν A D n e with hVdef
-    set W := V ^ (2 * zilberPinkHeightsIdentity B) with hWdef
+    set W := V ^ (2 * boundExponent B) with hWdef
     have hX : Xb ν A B D n e = W := rfl
-    have hfe : submoduleInProof_51 ν A B D n e = V ^ (32 * zilberPinkHeightsIdentity B) := rfl
+    have hfe : submoduleInProof_51 ν A B D n e = V ^ (32 * boundExponent B) := rfl
     have hSubmoduleEqBy_12 : W ^ 16 ≤ submoduleInProof_51 ν A B D n e := by
       rw [hfe, hWdef, ← pow_mul]
       exact Nat.pow_le_pow_right (by omega) (by omega)
@@ -263,20 +263,20 @@ theorem adjoinEqTop_3 : IntermediateFieldIdealCondition_3 → IdealMvPolynomialC
   have hu1 : 1 ≤ u := by omega
   have hω : (rangeEqD ν A B D n)^[n + 2] δ = rangeEqD ν A B D n u := Function.iterate_succ_apply' _ _ _
   have hOneIdentity_15 : 1 ≤ submoduleInProof_86 ν A D n u := hu1.trans (hVleImpl u)
-  have hnuImpl : rangeEqD ν A B D n u = submoduleInProof_86 ν A D n u ^ (zilberPinkHeightsIdentity B * 2 ^ (n + 10)) := rfl
+  have hnuImpl : rangeEqD ν A B D n u = submoduleInProof_86 ν A D n u ^ (boundExponent B * 2 ^ (n + 10)) := rfl
   have hb1 : u ^ (n + 1) ^ 2 ≤ rangeEqD ν A B D n u := by
     rw [hnuImpl]
     calc u ^ (n + 1) ^ 2 ≤ submoduleInProof_86 ν A D n u ^ (n + 1) ^ 2 := Nat.pow_le_pow_left (hVleImpl u) _
-      _ ≤ submoduleInProof_86 ν A D n u ^ (zilberPinkHeightsIdentity B * 2 ^ (n + 10)) := Nat.pow_le_pow_right hOneIdentity_15
+      _ ≤ submoduleInProof_86 ν A D n u ^ (boundExponent B * 2 ^ (n + 10)) := Nat.pow_le_pow_right hOneIdentity_15
           ((idealLeValuationBound n).trans (Nat.le_mul_of_pos_left _ (by omega)))
-  have hb2 : (2 * A * D * u) ^ zilberPinkHeightsIdentity B ≤ rangeEqD ν A B D n u := by
+  have hb2 : (2 * A * D * u) ^ boundExponent B ≤ rangeEqD ν A B D n u := by
     rw [hnuImpl]
     have h1 : 2 * A * D * u ≤ submoduleInProof_86 ν A D n u := by
       unfold submoduleInProof_86
       have hu' : u ≤ ν (u ^ ex n ^ (n + 1)) := (Nat.le_self_pow (valueNeZero n) u).trans (hyp.le _)
       exact Nat.mul_le_mul (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by norm_num))) hu'
-    calc (2 * A * D * u) ^ zilberPinkHeightsIdentity B ≤ submoduleInProof_86 ν A D n u ^ zilberPinkHeightsIdentity B := Nat.pow_le_pow_left h1 _
-      _ ≤ submoduleInProof_86 ν A D n u ^ (zilberPinkHeightsIdentity B * 2 ^ (n + 10)) := Nat.pow_le_pow_right hOneIdentity_15
+    calc (2 * A * D * u) ^ boundExponent B ≤ submoduleInProof_86 ν A D n u ^ boundExponent B := Nat.pow_le_pow_left h1 _
+      _ ≤ submoduleInProof_86 ν A D n u ^ (boundExponent B * 2 ^ (n + 10)) := Nat.pow_le_pow_right hOneIdentity_15
           (Nat.le_mul_of_pos_right _ (by positivity))
   rw [hω]
   unfold FormsNcardCondition

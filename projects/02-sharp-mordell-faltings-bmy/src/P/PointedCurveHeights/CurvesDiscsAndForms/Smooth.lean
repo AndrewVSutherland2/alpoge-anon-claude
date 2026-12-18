@@ -1,12 +1,12 @@
 import P.PointedCurveHeights.CurvesDiscsAndForms.NotInPrime
-import P.MilnorWoodMethod.NormalCrossingCharts.TowerConstants
+import P.MilnorWoodMethod.NormalCrossingCharts.CoveringTower
 
 noncomputable section
 
 open Metric Set Filter Topology
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms
 
 variable {X : Type} {n g : ℕ}
 
@@ -27,6 +27,6 @@ def NotInPrimeIsIntegrallyClosed [TopologicalSpace X] (U : SpaceMvPolynomialIsCo
 def IsDomainCharZeroCondition_2 : Prop := ∀ (g : ℕ) (R : Type) [CommRing R] [IsDomain R] [CharZero R] [Countable R] (C : MvPolynomialPolynomialConstBallData R g),
   0 < g → C.IsAdmissibleImpl → C.SmoothImpl → ∃ h ≠ (0 : R), ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n)
     (ρ : X → R →+* ℂ) (ψ θ : X → ℝ), (∀ a, Continuous fun x => ρ x a) → (∀ x, ρ x h ≠ 0) → IsPreconnected U.Ω →
-    NotInPrimeIsIntegrallyClosed U (fun x => C.map (ρ x)) ψ θ → ∃ A : TowerConstantsImpl X, A.PlaceIsOfFinOrderCondition U ψ ∧ A.LogConditionCondition_2 U θ
+    NotInPrimeIsIntegrallyClosed U (fun x => C.map (ρ x)) ψ θ → ∃ A : CoveringTower X, A.PlaceIsOfFinOrderCondition U ψ ∧ A.LogConditionCondition_2 U θ
 
-end Arithmetic.MilnorWood.GenusImpl
+end Arithmetic.MilnorWood.PointedCurveNormalForms

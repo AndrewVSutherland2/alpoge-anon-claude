@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.ArithmeticActionDenCondition
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower
-open Matrix PureShimura PureShimura.L MixedShimura MixedShimura.S MixedShimura.ProjectiveVarietiesImpl
+open Matrix PureShimura PureShimura.L MixedShimura MixedShimura.S MixedShimura.SymplecticEmbedding
 open SiegelModularVarieties (submoduleAddSubmonoid CoreCondition IdealIndRenameBindData derivationInProof adjoinLeSubmodule)
 open OptimalSubvarieties (co subgroupInProof_5 baseVarInProof)
 open SiegelOptimalBounds (E integralBoundEqMin rBound)
@@ -23,8 +23,8 @@ theorem prodLePow (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHe
     (mul : PureShimuraBounds.B.CardFactorialCondition) (sp : CoreConditionArithmeticAction_2) {F : ℕ → ℕ} (equivFinInProof : submoduleCompletion F) (gp : FactorialCardCarrierCondition F) : MatrixMorGtCondition (casesZero F) := by
   intro n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R starIdentity_2 cs natDegreeEqQ q0 q1Impl boundedDegreePolynomial ⟨M0, _⟩ natDegreeBound
   have sd := starIdentity_2.2.2.1.1
-  have b : SiegelOptimalBounds.ContainsSpecialLinearImpl R := sd.1
-  have b' : SiegelOptimalBounds.ContainsSpecialLinearImpl (R + M) := b.mono (Nat.le_add_right _ _)
+  have b : SiegelOptimalBounds.IsLarge R := sd.1
+  have b' : SiegelOptimalBounds.IsLarge (R + M) := b.mono (Nat.le_add_right _ _)
   have i0 : ∀ k R, R ≤ F^[k] R := fun k R => powBoundInProof_28 equivFinInProof (Nat.zero_le k) R
   have bindEqAlgebraMap : 65536 ≤ F R := b.trans (i0 1 R)
   obtain ⟨L, hL⟩ : ∃ L, (F R).factorial = L := ⟨_, rfl⟩

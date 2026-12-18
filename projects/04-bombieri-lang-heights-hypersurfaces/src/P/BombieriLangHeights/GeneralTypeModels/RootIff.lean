@@ -16,7 +16,7 @@ import P.BombieriLangHeights.GeneralTypeModels.PrimeSpectrumAsIdeal
 import P.BombieriLangHeights.GeneralTypeModels.ModelCondition
 import P.BombieriLangHeights.GeneralTypeModels.ArithmeticSchemeSetting2
 import P.ArithmeticHyperbolicity.AnalyticStepProofs.IntegralFilter
-import P.BombieriLangHeights.GeneralTypeModels.KerLiftAlgHomogeneousComponent
+import P.BombieriLangHeights.GeneralTypeModels.EvalAlongLine
 import P.BombieriLangHeights.SearchProcedures.BasisDerivation
 import P.BombieriLangHeights.SearchProcedures.Derivation
 import P.BombieriLangHeights.SearchProcedures.SearchProcedureValuationBound

@@ -20,7 +20,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.BijectiveChooseEqZeroOfLtTheory.MatrixInProof
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -81,7 +81,7 @@ theorem primesZModLeCard (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P �
 theorem distLePow_33 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S G : ℝ} (hreg : w.UltrafilterFilterAtTopUniformOnData ω S G) {n r : ℕ} {κ : Type}
     [Fintype κ] [DecidableEq κ]
     (hcard : (Fintype.card ((κ × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) : ℝ) ≤ S) {q₂ : ℕ} [NeZero q₂]
-    (hbig : ContainsSpecialLinearImpl ω S n q₂) {P : Nat.Primes} (hP : P ∈ ω.S) (hnPImpl : (n : ℝ) * Real.log P ≤ S)
+    (hbig : PrimePowersLe ω S n q₂) {P : Nat.Primes} (hP : P ∈ ω.S) (hnPImpl : (n : ℝ) * Real.log P ≤ S)
     (Z : κ × Fin (r + 1) → MixedSampleSpace → expIdentity w.D q₂)
     (F₀ : κ × Fin (r + 1) → MixedSampleSpace → w.D → ZMod ((P : ℕ) ^ n))
     (Q : κ × Fin (r + 1) → MixedSampleSpace → w.D → Fin (q₂ / (P : ℕ) ^ n))
@@ -102,7 +102,7 @@ theorem distLePow_33 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularConditi
   have hPs : P ∈ w.submoduleAddSubmonoid := hreg.2.1 hP
   by_cases h7 : 7 ≤ (P : ℕ)
   swap
-  · unfold resInProof_7 ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl
+  · unfold resInProof_7 ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration
     simp only [dif_neg h7]
     rw [LevelLift.spanEqZero_4 (fun _ _ => rfl), LevelLift.spanEqZero_4 (fun _ _ => rfl), dist_self]
     exact Real.rpow_nonneg hS0.le _
@@ -154,7 +154,7 @@ theorem distLePow_33 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularConditi
     simp only [ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard, ZeroFreeHalfPlane.Cone.lNeCard, ZeroFreeHalfPlane.spanIdentity_10]
     congr 1
     funext i
-    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos h7]
+    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos h7]
   have e1' := mkRep fun o => T1 (fun y => F₀ y o)
   have e2' := mkRep fun o => toFunAevalIdentity (v : ZMod ((P : ℕ) ^ n)) (fun y => E y o)
   beta_reduce at e1' e2'

@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.TwoAdicEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 namespace MapEqTopIffOfKerLeAevalCoeTheory
 

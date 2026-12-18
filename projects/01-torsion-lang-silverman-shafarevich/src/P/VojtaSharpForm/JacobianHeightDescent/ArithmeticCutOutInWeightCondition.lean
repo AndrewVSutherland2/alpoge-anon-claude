@@ -4,7 +4,7 @@ public import P.VojtaSharpForm.JacobianHeightDescent.ArithmeticDepthCondition
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.V.SharpForm.CutOutInWeightImpl.MatrixLinearIndependentCondition_4
+namespace Arithmetic.V.SharpForm.BlockDeterminants.MatrixLinearIndependentCondition_4
 open Matrix Arithmetic.V.UltrafilterLogDerivatives Arithmetic.V.SharpForm
 open Fintype (card)
 
@@ -39,4 +39,4 @@ def MatrixPrimesCondition : Prop := ∀ (ι κ μ β : Type) [Fintype κ] [Finty
 
 def ArithmeticCutOutInWeightCondition : Prop := PlaceDeterminants.NumberFieldPlaceCondition → AbsoluteValueMatrixCondition_9 → MatrixRankCondition_2 → PrimesCoeffConditionCondition_2 → MatrixPrimesCondition
 
-end Arithmetic.V.SharpForm.CutOutInWeightImpl.MatrixLinearIndependentCondition_4
+end Arithmetic.V.SharpForm.BlockDeterminants.MatrixLinearIndependentCondition_4

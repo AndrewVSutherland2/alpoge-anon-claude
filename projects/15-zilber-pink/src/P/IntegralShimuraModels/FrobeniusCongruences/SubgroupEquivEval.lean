@@ -1,4 +1,4 @@
-import P.IntegralShimuraModels.FrobeniusCongruences.StatementEqProofType
+import P.IntegralShimuraModels.FrobeniusCongruences.ConjInvMulEntriesMem
 import P.IntegralShimuraModels.FrobeniusCongruences.FixedFieldMemIcc
 import P.PureShimuraVarieties.HermitianSymmetricDomains.EvalIff
 import P.IntegralShimuraModels.FrobeniusCongruences.ReprConsVal
@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FrobeniusCongruences.addSubgroupLam
 open Matrix PureShimura.GradedRingModels PureShimura.HeckeFrobenius PureShimura.L
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero DimFinrankCondition)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero DimFinrankCondition)
 open PureShimura.IntegralExpansions
 
 section

@@ -2,7 +2,7 @@ module
 
 public import P.Framework.GaussianModelRealization.FlatEvaluations.MatrixGeneralLinearGroup
 public import P.Framework.GaussianModelRealization.FlatEvaluations.TendstoBound
-import P.Framework.GaussianModelRealization.FlatEvaluations.StatementEqProofType
+import P.Framework.GaussianModelRealization.FlatEvaluations.PathEquivComapProduct
 import P.Framework.GaussianModelRealization.FlatEvaluations.HrWithLp
 
 @[expose] public section
@@ -30,10 +30,10 @@ theorem TagMatrixCondition_4.differentialEqAevalAeval (I : Finset BinaryIndex) (
     (fun k => (hon _).aevalIffEvalIff _) fun i => (hon _).aevalIffEvalIff _).congr' ?_
   filter_upwards [Nat.hyperfilter_le_atTop (eventually_ge_atTop #I)] with j hj
   obtain ⟨R⟩ := hR j hj
-  have statement_eq_proof_type : ∀ o (y : ℝ≥0), ReadCondition (cMFieldProperties_2 I j (aevalIffEvalIff (x o) y)) ((hend (n j) j ((y : ℝ) • ξ o)).comapSubmodule R.e) :=
-    fun o y => R.statement_eq_proof_type ((hξ o).aevalIffEvalIff y.2) ((hon o).aevalIffEvalIff y).1.1
-  exact (adjoinIdentityIdentity_4 F one_pos (fun k => (statement_eq_proof_type _ _).up _) (fun i => (statement_eq_proof_type _ _).up _) m).trans
-    (comapSubmoduleIdentity_15 F R.e 1 1 (fun k => (hend (n j) j _).up _) (fun i => (hend (n j) j _).up _) m)
+  have argumentInProof_159 : ∀ o (y : ℝ≥0), ReadCondition (cMFieldProperties_2 I j (aevalIffEvalIff (x o) y)) ((hend (n j) j ((y : ℝ) • ξ o)).comap R.e) :=
+    fun o y => R.path_equiv_comap_product ((hξ o).aevalIffEvalIff y.2) ((hon o).aevalIffEvalIff y).1.1
+  exact (adjoinIdentityIdentity_4 F one_pos (fun k => (argumentInProof_159 _ _).up _) (fun i => (argumentInProof_159 _ _).up _) m).trans
+    (comapIdentity_15 F R.e 1 1 (fun k => (hend (n j) j _).up _) (fun i => (hend (n j) j _).up _) m)
 
 theorem TagMatrixCondition_4.add (I I' : Finset BinaryIndex) (x x' : PartitionPath BinaryIndex) (hx : TagCondition I x) (hx' : TagCondition I' x') (hd : Disjoint I I') :
     EuclideanSpaceInnerCondition r (fun j => aevalIffEvalIff (![x, x', x.add x'] j)) (fun j => aevalIffEvalIff (![x, x', x.add x'] j))
@@ -72,15 +72,15 @@ theorem TagMatrixCondition_4.add (I I' : Finset BinaryIndex) (x x' : PartitionPa
   filter_upwards [Nat.hyperfilter_le_atTop ((eventually_ge_atTop #I).and (eventually_ge_atTop #I'))] with j hj
   obtain ⟨R⟩ := hR j hj.1
   obtain ⟨R'⟩ := hR' j hj.2
-  have statement_eq_proof_type : ∀ o (y : ℝ≥0), ∃ e, ReadCondition ((cMFieldProperties_2 I j (z o y).1).mul (cMFieldProperties_2 I' j (z o y).2)) e ∧
-      ReadCondition e ((hend (linearIndependentIdentity (n j) (n' j)) j ((y : ℝ) • linearIndependentIdentity (α o • ξ) (α' o • finiteIndexInProof))).comapSubmodule
+  have argumentInProof_159 : ∀ o (y : ℝ≥0), ∃ e, ReadCondition ((cMFieldProperties_2 I j (z o y).1).mul (cMFieldProperties_2 I' j (z o y).2)) e ∧
+      ReadCondition e ((hend (linearIndependentIdentity (n j) (n' j)) j ((y : ℝ) • linearIndependentIdentity (α o • ξ) (α' o • finiteIndexInProof))).comap
         ((R.e.prodCongr R'.e).trans (equivSumPiEquivProdPi (n j) (n' j)))) := fun o y => by
     rw [finSumFinEquivSurjectiveEq, smul_smul, smul_smul]
-    exact R.existsComapSubmoduleProdCongr R' (hξ.aevalIffEvalIff (mul_nonneg y.2 (hα o).1)) (hAevalIffEval.aevalIffEvalIff (mul_nonneg y.2 (hα o).2))
+    exact R.existsComapProdCongr R' (hξ.aevalIffEvalIff (mul_nonneg y.2 (hα o).1)) (hAevalIffEval.aevalIffEvalIff (mul_nonneg y.2 (hα o).2))
       (hz o y).1.1.1 (hz o y).2.1.1
-  choose e h₁ h₂ using statement_eq_proof_type
+  choose e h₁ h₂ using argumentInProof_159
   exact ((adjoinIdentityIdentity_4 F one_pos (fun k => (h₁ _ _).up _) (fun i => (h₁ _ _).up _) m).trans
     (adjoinIdentityIdentity_4 F one_pos (fun k => (h₂ _ _).up _) (fun i => (h₂ _ _).up _) m)).trans
-    (comapSubmoduleIdentity_15 F _ 1 1 (fun k => (hend _ j _).up _) (fun i => (hend _ j _).up _) m)
+    (comapIdentity_15 F _ 1 1 (fun k => (hend _ j _).up _) (fun i => (hend _ j _).up _) m)
 
 end ArithmeticProofFramework.FlatRealization

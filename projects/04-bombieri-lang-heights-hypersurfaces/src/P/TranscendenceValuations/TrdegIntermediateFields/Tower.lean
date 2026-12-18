@@ -21,7 +21,7 @@ theorem finrankEqSubmodule {a : S} {c d : ℕ} (p : a ∈ Ψ c d) (n : ℕ) : a 
     rw [_root_.pow_succ, add_one_mul, add_one_mul]
     exact mul _ _ _ _ (mul_mem_mul ih p)
 variable [Fintype σ] {ξ : σ → S} {x : ι → K}
-theorem towerImpl {q m lam W : ℕ} {X L : Fin q → K} {a : K} {G : Submodule F K} (o : 1 ∈ range x) (hx : ∀ i, algebraMap K S (x i) ∈ Ψ 0 1) (hLNonneg : ∀ i, L i ≠ 0)
+theorem exists_pow_mul_mem_filtration {q m lam W : ℕ} {X L : Fin q → K} {a : K} {G : Submodule F K} (o : 1 ∈ range x) (hx : ∀ i, algebraMap K S (x i) ∈ Ψ 0 1) (hLNonneg : ∀ i, L i ≠ 0)
     (st : ∀ i ρ c d e, (∀ v ∈ span F (range x) ^ (e + 2), ρ * algebraMap K S v ∈ Ψ c d ∧ ρ * (∏ i, ξ i) * algebraMap K S v ∈ Ψ c d) →
       ∀ v ∈ span F (range x) ^ e, ρ * algebraMap K S (L i * X i ^ 2 * v) ∈ Ψ (c + 1) d) (hg : ∀ i, ∀ f ∈ G, X i / L i ^ m * f ∈ span F (range x))
     (evalEqFderiv : ∀ c, ∃ e, span F (range x) ^ (c + e) ≤ span F (range (X ^ c)) * span F (range x) ^ e) (subringInProof_18 : ∀ B ≤ W, algebraMap K S a * (∏ i, ξ i) ^ B ∈ Ψ (lam * W) 0) :
@@ -155,7 +155,7 @@ theorem rangeEqIdeal {τ τ' : Type} {b : τ → K} {u : τ' → K} {a : K} {m w
     exact ⟨_, div_ne_zero (mul_ne_zero (mul_ne_zero analyticAtInProof t0) (div_ne_zero J0Impl (Finset.prod_ne_zero_iff.2 fun j _ => (isTranscendenceBasisInProof_5 f.tb J0Impl).1.ne_zero j))) hValueNeZero_37,
       polynomialIdentity_2 one mul tb f g ext (fun j => subset_span (Set.mem_range_self j)) o top xNeZeroIsHomogeneousXNotMem hX (iterateAttributeLe _ matrixIdentity_5) ht hε (fun j => ⟨iterateAttributeLe _ (hh j).1, iterateAttributeLe _ (hh j).2⟩) J0Impl, fun a p => iterateAttributeLe _ (hu a p)⟩
   choose L hLNonneg st hg using this
-  refine towerImpl one mul o hx hLNonneg st (fun i z p => (span_le (p := (span F (range x)).comap (LinearMap.mulLeft F (X i / L i ^ m)))).2 (fun a r => ?_) p) evalEqFderiv
+  refine exists_pow_mul_mem_filtration one mul o hx hLNonneg st (fun i z p => (span_le (p := (span F (range x)).comap (LinearMap.mulLeft F (X i / L i ^ m)))).2 (fun a r => ?_) p) evalEqFderiv
     fun B p => Finset.prod_pow Finset.univ B ξ ▸ subringInProof_18 (fun _ => B) fun _ => p
   change X i / L i ^ m * a ∈ span F (range x)
   rw [div_mul_eq_mul_div, mul_div_assoc]

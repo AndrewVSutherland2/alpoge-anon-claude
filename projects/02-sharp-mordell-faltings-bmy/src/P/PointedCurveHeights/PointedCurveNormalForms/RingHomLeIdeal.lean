@@ -2,7 +2,7 @@ import Mathlib
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.ApplyMkRestrictScalarsEquivSymmMkTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.ApplyMkRestrictScalarsEquivSymmMkTheory
 
 open MvPolynomial
 
@@ -378,4 +378,4 @@ theorem ringHomLeIdeal_4 [Algebra.FormallySmooth L A] (χ : A →ₐ[L] L)
 
 end Main
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.ApplyMkRestrictScalarsEquivSymmMkTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.IsAlgClosedIsAdmissibleCondition.ApplyMkRestrictScalarsEquivSymmMkTheory

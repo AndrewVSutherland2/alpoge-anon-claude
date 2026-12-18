@@ -125,7 +125,7 @@ theorem existsNeZeroMatrix_16 (hH : NeZeroMeasurableConditionCondition) : ∃ C 
       (∀ i, qInProof * (g'.β * sc'.T) ^ c ≤ (2 : ℝ) ^ k i) → (∀ i, sc'.n ≤ k i) →
     ∀ J : ∀ i, w.AtTopMeasureCondition sc' (2 ^ k i) (ZeroFreeHalfPlane.Cone.coneInProof_2 sc'.n ((Set.Ioc g'.β (g'.β * Real.exp (g'.K * g'.η))).indicator fun _ => (1 : ℝ≥0))),
       Le (zMod_19 (𝓔 := 𝓔) (N := N) (Q := fun i => 2 ^ k i) 1)
-        (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (MvPolynomialIsHomogeneousCondition (w := w) 𝓔 N ϖ R) (20 * ResidueFamilyEstimates.oneInProof sc' 5) := by
   obtain ⟨ch, hh⟩ := neZeroLeLast
   obtain ⟨cs, hs⟩ := GtIffLtRevTheory.coeffConditionGe

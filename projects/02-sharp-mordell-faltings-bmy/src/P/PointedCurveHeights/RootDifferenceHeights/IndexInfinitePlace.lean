@@ -2,7 +2,7 @@ import P.PointedCurveHeights.RootDifferenceHeights.FinitePlaceDiscr
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CurvesImpl
+namespace Arithmetic.MilnorWood.SuperellipticBounds
 
 open NumberField Height Module Polynomial
 open CoversAndRothBounds
@@ -149,4 +149,4 @@ theorem hsuppToFinset : NumberFieldFinitePlaceCondition_19 := by
         obtain ⟨w, -, hvImpl⟩ := Finset.mem_biUnion.mp hvImpl
         exact (Finset.mem_filter.mp hvImpl).1
 
-end Arithmetic.MilnorWood.CurvesImpl
+end Arithmetic.MilnorWood.SuperellipticBounds

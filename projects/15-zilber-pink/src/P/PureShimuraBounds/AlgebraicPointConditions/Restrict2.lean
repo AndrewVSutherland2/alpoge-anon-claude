@@ -9,7 +9,7 @@ namespace PureShimura.TorCondition.M
 open Matrix Complex MvPolynomial
 open SiegelModularVarieties (IdealIndRenameBindData PrimesPminLogPminData MvPolynomialMetricCondition existsNeZeroInjective ex)
 open PureShimura.L
-theorem mulIdentitySubmoduleSubmodule (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (dimInProof_3 : PureShimura.F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (alg : CharZeroFamCondition) : SubMembershipIsLeastCondition := by
+theorem mulIdentitySubmoduleSubmodule (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (dimInProof_3 : PureShimura.F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (alg : CharZeroFamCondition) : SubMembershipIsLeastCondition := by
   rintro D M κ _ θ 𝒯 m0 maxLeMaxRightMap b
   have mulIdentity_9 : ∀ U y, D.IntegralIdentityLogCondition U y → existsSurjectiveMapRingHom D.L D.y₀ U = D.submoduleSubmodule U y := fun U y a => Set.ext fun v => and_congr_right fun _ =>
     ⟨fun h => sub_mem h a.2.2, fun h => by have := add_mem h a.2.2; rwa [sub_add_cancel] at this⟩
@@ -25,9 +25,9 @@ theorem mulIdentitySubmoduleSubmodule (lv : PureShimura.F.CanonicalHeightsImpl) 
     obtain ⟨o, e⟩ := (dimInProof_3 D U y (submoduleSpanInduction a)).1 v hvImpl
     obtain ⟨c, d, f⟩ := algebraicIndependentEqZero lv mulVecLinArithmeticAction (((lv D M).1 γ).1 hγ).1 o
     exact ⟨γ, hγ, ⟨hp, c.2.1, arithmeticActionMemSubmodule (by simpa using add_mem hvImpl.2 a.2.2)⟩, by rw [← d, matrixIdentity_28 hvImpl.2], f.trans e⟩
-  have zilberPinkConjectureEqToL := fun U y (a : D.IntegralIdentityLogCondition U y) => (alg D M κ θ 𝒯 m0 maxLeMaxRightMap b U y (submoduleSpanInduction a)).2
+  have argumentInProof_167 := fun U y (a : D.IntegralIdentityLogCondition U y) => (alg D M κ θ 𝒯 m0 maxLeMaxRightMap b U y (submoduleSpanInduction a)).2
   have toSubmoduleInProof_2 : p ∈ subMembership_17 D M p := xInclusion _ _ (yMemSubmoduleSubmodule hp)
-  refine ⟨⟨⟨(sp _).2 ⟨_, _, am, rfl⟩, toSubmoduleInProof_2⟩, fun S h => ?_⟩, zilberPinkConjectureEqToL _ _ am, fun N => ⟨?_, ?_⟩⟩
+  refine ⟨⟨⟨(sp _).2 ⟨_, _, am, rfl⟩, toSubmoduleInProof_2⟩, fun S h => ?_⟩, argumentInProof_167 _ _ am, fun N => ⟨?_, ?_⟩⟩
   · obtain ⟨U, y, a, rfl⟩ := (sp S).1 h.1
     obtain ⟨γ, hγ, c, d, -⟩ := mv U y a h.2
     rintro _ ⟨δ, hδ, v, hvImpl, rfl⟩
@@ -35,7 +35,7 @@ theorem mulIdentitySubmoduleSubmodule (lv : PureShimura.F.CanonicalHeightsImpl) 
     exact ⟨δ * γ, mul_mem hδ hγ, w, hw, (arithmeticActionIdentity _ _ _).symm⟩
   · rintro ⟨U, y, a, d, e⟩
     obtain ⟨γ, hγ, c, -, f⟩ := mv U y a (e ▸ toSubmoduleInProof_2)
-    exact ⟨_, c, f.trans ((zilberPinkConjectureEqToL U y a).symm.trans ((congrArg _ e.symm).trans (zilberPinkConjectureEqToL _ _ am))),
+    exact ⟨_, c, f.trans ((argumentInProof_167 U y a).symm.trans ((congrArg _ e.symm).trans (argumentInProof_167 _ _ am))),
       mulVecLinInProof (((lv D M).1 γ).1 hγ).1 d⟩
   · rintro ⟨U, a, e, d⟩
     exact ⟨U, p, a, d, congrArg (fixedFieldMemIcc (D.subMembership M)) (((dimInProof_3 D _ p (submoduleSpanInduction am)).2.1 U (submoduleSpanInduction a) (le U a)).2 e.le)⟩
@@ -88,9 +88,9 @@ theorem dimGt_2 (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Impl : 
     {c₀ : κ} (h : ∀ t ∈ ball (0 : ℂ) 1, y t ∈ W ∧ θ (y t) c₀ ≠ 0) :
     MvPolynomialMetricCondition (SiegelModularVarieties.F.dim D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) W) fun t => SiegelModularVarieties.F.totalDegreeEqAeval θ c₀ (y t) := fun j => by
   have h0 : ∃ τ ∈ W, θ τ c₀ ≠ 0 := ⟨_, h 0 (mem_ball_self one_pos)⟩
-  have zilberPinkConjectureEqToL := (kroneckerMapEqTrace _ _ _ _ _ B.model).2 W c₀ uniformPointsIffValuationSubring h0
+  have argumentInProof_167 := (kroneckerMapEqTrace _ _ _ _ _ B.model).2 W c₀ uniformPointsIffValuationSubring h0
   have pr := (((k2Impl _ _ _ _ _ B.model).2 c₀).1 W uniformPointsIffValuationSubring h0).1
-  generalize SiegelModularVarieties.F.dim D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) W = d at j zilberPinkConjectureEqToL
+  generalize SiegelModularVarieties.F.dim D.X (SiegelModularVarieties.F.isHomogeneousIdentity θ) W = d at j argumentInProof_167
   by_contra e
   have : d + 1 ≤ SiegelModularVarieties.F.mulEqSum (SiegelModularVarieties.F.existsDifferentiableOnMetric θ c₀ W) := by
     refine ((k1Impl _ _ pr).1 _).2 ⟨j, fun R a => by_contra fun b => e ⟨R, b, fun t ht => ?_⟩⟩
@@ -161,7 +161,7 @@ theorem PureShimuraBounds.F.aevalEqU {σ : ℂ ≃+* ℂ} {ζ x : ℂ} (h : σ �
 namespace PureShimura.AdelicGaloisAction.CountGeneralPositionCondition
 open Matrix Module PureShimura.L PureShimura.Dt
 open SiegelModularVarieties (IdealIndRenameBindData)
-theorem replaceBase (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition_2) (k3 : SiegelModularVarieties.F.subgroupInProof_7) (lv : PureShimura.F.CanonicalHeightsImpl) (dimInProof_5 : PureShimura.F.LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (lieClosure : PureShimura.F.LieClosureCondition) (fd : PureShimura.F.RelBoundSubmoduleSubmoduleCondition_2)
+theorem replaceBase (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition_2) (k3 : SiegelModularVarieties.F.subgroupInProof_7) (lv : PureShimura.F.MemCongruenceSubgroupIff) (dimInProof_5 : PureShimura.F.LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (lieClosure : PureShimura.F.LieClosureCondition) (fd : PureShimura.F.RelBoundSubmoduleSubmoduleCondition_2)
     (t0 : SubMembershipIsLeastCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (re : IntermediateFieldAdjoinCondition_11) (al : CharZeroFamCondition) (cjImpl : LieValuationPrimesCondition_2) : IntermediateFieldAdjoinCondition_6 := by
   intro S D M M0 M3Impl ζ hz
   replace cjImpl := cjImpl S D

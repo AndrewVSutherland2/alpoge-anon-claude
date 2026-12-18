@@ -51,7 +51,7 @@ private theorem pderivEqZero_4 {σ ν : Type} (Q : MvPolynomial σ F) (j : ν) :
   obtain ⟨k, -, hk⟩ := Finset.mem_image.1 (vars_rename _ _ h)
   exact Sum.inl_ne_inr hk
 
-theorem elimInl_2 : RelativeInequalityAtBoundedDegree := by
+theorem elimInl_2 : EtalePointTangentFramesBoundedDegree := by
   intro σ γ' _ _ r g 𝓛 F _ c₀
     c' x V A hS hA
   classical

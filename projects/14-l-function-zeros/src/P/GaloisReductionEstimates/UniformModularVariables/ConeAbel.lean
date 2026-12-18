@@ -25,7 +25,7 @@ import P.GaussianGeometryEstimates.Ultralimits.NatDegreeIdentity
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl
+namespace ArtinLSeries.ProfileConeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
@@ -289,4 +289,4 @@ theorem coneInProof_32 (hW : ZeroFreeHalfPlane.IooCondition) {a b : σ → ℕ �
         (Real.sqrt_sq dist_nonneg).symm
     _ ≤ √(2 * e + 4 * δ * N) := Real.sqrt_le_sqrt hd
 
-end ArtinLSeries.IsSaturatedImpl
+end ArtinLSeries.ProfileConeEstimates

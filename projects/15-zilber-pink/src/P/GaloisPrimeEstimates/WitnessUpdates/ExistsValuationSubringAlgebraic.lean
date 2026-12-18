@@ -18,9 +18,9 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -30,16 +30,16 @@ theorem existsValuationSubringAlgebraic_14 (hH : NeZeroMeasurableConditionCondit
     ∃ c₀ : ℕ, 1000 ≤ c₀ ∧ ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ, c ≤ cF →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (realInProof : ℝ) (σ : L ≃ₐ[ℚ] L) (p : valuationSubringInProof L) (κ : Type) [Fintype κ]
       [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ),
-    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ))
-      (x y : ν) (lo hi : ℝ) (pos : κ → ν) (α₀ : κ) (lo' hi' : ℝ) (I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi')
+    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
+      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ))
+      (x y : ν) (lo hi : ℝ) (pos : κ → ν) (α₀ : κ) (lo' hi' : ℝ) (I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi')
       (hLEquiv : L ≃ₐ[ℚ] L), (hLEquiv = σ ∨ hLEquiv = 1) → InvNonnegCondition (g := g) a x y hLEquiv lo hi →
       hi ≤ (quantitativeInProof p : ℝ) ^ logIdealRingHom p * lo / 2 → ∀ quantitativeLo : ℝ, g.β ≤ quantitativeLo → quantitativeLo ≤ lo' → lo ≤ lo' →
       hi' ≤ quantitativeLo * quantitativeInProof_2 p → hi' ≤ hi * quantitativeInProof_2 p →
     ∃ Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv, Bd.D.lo = lo ∧ Bd.D.hi = hi ∧ Bd.E.lo = quantitativeLo ∧ Bd.E.hi = hi' := by
   obtain ⟨c₂, hc₂, hR⟩ := divisorsImageBound_2 hH
   refine ⟨c₂, hc₂, ?_⟩
-  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ AlgebraicNumbersImpl _ a bindInProof Λ X x y lo hi pos α₀ lo' hi' I hLEquiv hLe_98 hOne hD quantitativeLo
+  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ argumentInProof_130 _ a bindInProof Λ X x y lo hi pos α₀ lo' hi' I hLEquiv hLe_98 hOne hD quantitativeLo
     loInProof_3 loInProof_2 hlo hE1 hE2Impl
   have hc2Impl : 2 ≤ c := by omega
   obtain ⟨hΓ, hQ1Impl, hLogLePow_11, hMulLeQ_2⟩ := logBound_42 K
@@ -69,7 +69,7 @@ theorem existsValuationSubringAlgebraic_14 (hH : NeZeroMeasurableConditionCondit
   have hPowIdentity_287 : (0 : ℝ) ≤ (quantitativeInProof p : ℝ) ^ logIdealRingHom p := by positivity
   obtain ⟨C, subalgebraMatrixGt, modularFormDiscriminant_2, c₀, ul, gMemMvPolynomial, hcard, hCardIdentity_6, hcardTImpl, hτ, logMax_18⟩ := numberFieldDistinct_2 K
   have hUnivEqHcard : (Fintype.card C : ℝ) = (quantitativeInProof p : ℝ) ^ logIdealRingHom p := by rw [hCardIdentity_6]; push_cast; rfl
-  have hAlgebraicNumbersIdentity_3 : (AlgebraicNumbersImpl y : ℝ) * sc.T ^ c ≤ AlgebraicNumbersImpl x :=
+  have hAlgebraicNumbersIdentity_3 : (argumentInProof_130 y : ℝ) * sc.T ^ c ≤ argumentInProof_130 x :=
     le_trans (mul_le_mul_of_nonneg_left hΓ (Nat.cast_nonneg _)) I.ratio
   have logInProof_149 : g.β ≤ g.β * sc.T ^ 2 := le_mul_of_one_le_right hβ.le (one_le_pow₀ coefficientNormInProof)
   obtain ⟨divisorsImage, numInProof_5⟩ := IsGaloisNeZeroTheory.existsDivisorsImageAlgebraicNumbers K (c := c) hcF hc2Impl I.ok (by linarith [I.card]) I.valuationIdentity_2 I.hxy hAlgebraicNumbersIdentity_3 hLEquiv
@@ -81,8 +81,8 @@ theorem existsValuationSubringAlgebraic_14 (hH : NeZeroMeasurableConditionCondit
       _ = (quantitativeInProof p : ℝ) ^ logIdealRingHom p * (1 / 2) * lo := by ring
       _ ≤ (quantitativeInProof p : ℝ) ^ logIdealRingHom p * (1 - 1 / sc.T) * lo := by gcongr
   have hDivisorsImageIdentity_10 : divisorsImage.τ = σ ∨ divisorsImage.τ = 1 := by rw [numInProof_5.1]; exact hLe_98
-  obtain ⟨D, hLogBoundAlgebraicNumbers_3, -, hMulEqBy, hAddEqBy_2, hLogBoundAlgebraicNumbers_2, hLogBoundAlgebraicNumbers⟩ := hR c hc w sc g K.logBound (TopGoodCutEqnData x y) (ExpIdentityAlgebraicNumbersCarrier w AlgebraicNumbersImpl x y)
-    (expIdentity w.D (AlgebraicNumbersImpl y)) (AlgebraicNumbersImpl x) (rowIdealSpan AlgebraicNumbersImpl x y) divisorsImage ∅ (by simp) p lo hi I.mulBoundInProof_2 I.lo_le hLogLeT_2 hDivisorsImageIdentity_11 C hCardEqBy_72 c₀ ul gMemMvPolynomial
+  obtain ⟨D, hLogBoundAlgebraicNumbers_3, -, hMulEqBy, hAddEqBy_2, hLogBoundAlgebraicNumbers_2, hLogBoundAlgebraicNumbers⟩ := hR c hc w sc g K.logBound (TopGoodCutEqnData x y) (ExpIdentityAlgebraicNumbersCarrier w argumentInProof_130 x y)
+    (expIdentity w.D (argumentInProof_130 y)) (argumentInProof_130 x) (rowIdealSpan argumentInProof_130 x y) divisorsImage ∅ (by simp) p lo hi I.mulBoundInProof_2 I.lo_le hLogLeT_2 hDivisorsImageIdentity_11 C hCardEqBy_72 c₀ ul gMemMvPolynomial
     hcard hcardTImpl (hτ _ hDivisorsImageIdentity_10).1 (hτ _ hDivisorsImageIdentity_10).2 logMax_18
   obtain ⟨MatrixCondition_25, hSE, hMatrixCondition_3⟩ := existsDivisorsImageAlgebraicNumbers_2 K hcF hc2Impl I hlo
   have hMatrixConditionEqLeTrans : MatrixCondition_25.AddMonoidAlgebraCondition quantitativeLo hi' := fun m μ hm => ⟨le_trans loInProof_2 (hMatrixCondition_3 m μ hm).1, (hMatrixCondition_3 m μ hm).2⟩
@@ -94,10 +94,10 @@ theorem existsValuationSubringAlgebraic_14 (hH : NeZeroMeasurableConditionCondit
       _ = (quantitativeInProof p : ℝ) ^ logIdealRingHom p * (1 / 2) * quantitativeLo := by ring
       _ ≤ (quantitativeInProof p : ℝ) ^ logIdealRingHom p * (1 - 1 / sc.T) * quantitativeLo := by gcongr
   have hCardLeG_2 : MatrixCondition_25.τ = σ ∨ MatrixCondition_25.τ = 1 := by rw [hSE.1]; exact Or.inl rfl
-  obtain ⟨E, hLogBoundAlgebraicNumbers_4, -, hRealBound_6, hLamBoundIdentity, hLogBoundAlgebraicNumbers_5, modularGroup_2⟩ := hR c hc w sc g K.logBound (TopGoodCutEqnData x y) (ExpIdentityAlgebraicNumbersCarrier w AlgebraicNumbersImpl x y)
-    (expIdentity w.D (AlgebraicNumbersImpl y)) (AlgebraicNumbersImpl x) (rowIdealSpan AlgebraicNumbersImpl x y) MatrixCondition_25 ∅ (by simp) p quantitativeLo hi' loInProof_3 (le_trans loInProof_2 hLoIdentity) hHiEqBy hMatrixConditionEqLeTrans C
+  obtain ⟨E, hLogBoundAlgebraicNumbers_4, -, hRealBound_6, hLamBoundIdentity, hLogBoundAlgebraicNumbers_5, modularGroup_2⟩ := hR c hc w sc g K.logBound (TopGoodCutEqnData x y) (ExpIdentityAlgebraicNumbersCarrier w argumentInProof_130 x y)
+    (expIdentity w.D (argumentInProof_130 y)) (argumentInProof_130 x) (rowIdealSpan argumentInProof_130 x y) MatrixCondition_25 ∅ (by simp) p quantitativeLo hi' loInProof_3 (le_trans loInProof_2 hLoIdentity) hHiEqBy hMatrixConditionEqLeTrans C
     hHiEqBy_2 c₀ ul gMemMvPolynomial hcard hcardTImpl (hτ _ hCardLeG_2).1 (hτ _ hCardLeG_2).2 logMax_18
-  obtain ⟨famAlgebraicNumbers_2, hptImpl, hz⟩ := K.good ν AlgebraicNumbersImpl pos I.aEqB_7 (K.inlInrLeSelfPow fun α => I.ok.2 (pos α))
+  obtain ⟨famAlgebraicNumbers_2, hptImpl, hz⟩ := K.good ν argumentInProof_130 pos I.aEqB_7 (K.inlInrLeSelfPow fun α => I.ok.2 (pos α))
   have hinjImpl : Function.Injective (Function.update pos α₀ y) := by
     intro u v huv
     by_cases hu : u = α₀ <;> by_cases hvImpl : v = α₀
@@ -110,7 +110,7 @@ theorem existsValuationSubringAlgebraic_14 (hH : NeZeroMeasurableConditionCondit
       exact absurd ⟨u, huv⟩ I.hYNotMemRange
     · rw [Function.update_of_ne hu, Function.update_of_ne hvImpl] at huv
       exact I.aEqB_7 huv
-  obtain ⟨famAlgebraicNumbers, hpt', hz'⟩ := K.good ν AlgebraicNumbersImpl (Function.update pos α₀ y) hinjImpl (K.inlInrLeSelfPow fun α => I.ok.2 _)
+  obtain ⟨famAlgebraicNumbers, hpt', hz'⟩ := K.good ν argumentInProof_130 (Function.update pos α₀ y) hinjImpl (K.inlInrLeSelfPow fun α => I.ok.2 _)
   let Bd : ValuationSubringAlgebraicNumbersNe_2 I hLEquiv :=
     { C := C
       hCardEqPow := hCardIdentity_6
@@ -134,15 +134,15 @@ theorem existsValuationSubringAlgebraic_5 (hH : NeZeroMeasurableConditionConditi
     ∃ c₀ : ℕ, 1000 ≤ c₀ ∧ ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ, c ≤ cF →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (realInProof : ℝ) (σ : L ≃ₐ[ℚ] L) (p : valuationSubringInProof L) (κ : Type) [Fintype κ]
       [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ),
-    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ))
-      (x y : ν) (lo hi : ℝ) (pos : κ → ν) (α₀ : κ) (lo' hi' : ℝ) (I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi'),
+    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
+      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ))
+      (x y : ν) (lo hi : ℝ) (pos : κ → ν) (α₀ : κ) (lo' hi' : ℝ) (I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi'),
       InvNonnegCondition (g := g) a x y σ lo hi → hi ≤ Real.exp (-g.η) * lo' → hi' ≤ hi * quantitativeInProof_2 p →
       hi * quantitativeInProof_2 p ≤ (quantitativeInProof p : ℝ) ^ logIdealRingHom p * lo / 2 →
     ∃ Bd : ValuationSubringAlgebraicNumbersNe_2 I σ, Bd.D.lo = lo ∧ Bd.D.hi = hi ∧ Bd.E.lo = Real.exp g.η * hi ∧ Bd.E.hi = hi' := by
   obtain ⟨c₀, hc₀, H⟩ := TEqLoLeTheory.existsValuationSubringAlgebraic_14 hH
   refine ⟨c₀, hc₀, ?_⟩
-  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ AlgebraicNumbersImpl _ a bindInProof Λ X x y lo hi pos α₀ lo' hi' I hOne h1 h2 h3
+  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ argumentInProof_130 _ a bindInProof Λ X x y lo hi pos α₀ lo' hi' I hOne h1 h2 h3
   obtain ⟨-, hQ1Impl, -, -⟩ := TEqLoLeTheory.logBound_42 K
   have hβ : 0 < g.β := g.hValuePos
   have hLoNonneg_2 : 0 < lo := lt_of_lt_of_le hβ I.mulBoundInProof_2
@@ -160,7 +160,7 @@ theorem existsValuationSubringAlgebraic_5 (hH : NeZeroMeasurableConditionConditi
   have hOneIdentity_13 : Real.exp g.η * hi ≤ lo' := by
     calc Real.exp g.η * hi ≤ Real.exp g.η * (Real.exp (-g.η) * lo') := by gcongr
       _ = lo' := by rw [← mul_assoc, hee, one_mul]
-  refine H c hc cF hcF w sc g realInProof σ p κ K ν AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi' I σ (Or.inl rfl) hOne
+  refine H c hc cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi' I σ (Or.inl rfl) hOne
     (le_trans hMulEqLeMulOfOneLeRight_8 h3) (Real.exp g.η * hi) ?_ hOneIdentity_13 ?_ ?_ h2
   · calc g.β ≤ hi := le_trans I.mulBoundInProof_2 I.lo_le
       _ ≤ Real.exp g.η * hi := le_mul_of_one_le_left hHiNonneg.le he1
@@ -174,15 +174,15 @@ theorem existsValuationSubringAlgebraic_10 (hH : NeZeroMeasurableConditionCondit
     ∃ c₀ : ℕ, 1000 ≤ c₀ ∧ ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ, c ≤ cF →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (realInProof : ℝ) (σ : L ≃ₐ[ℚ] L) (p : valuationSubringInProof L) (κ : Type) [Fintype κ]
       [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ),
-    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ))
-      (x y : ν) (lo hi : ℝ) (pos : κ → ν) (α₀ : κ) (lo' hi' : ℝ) (I : ValuationSubringAlgebraicNumbersNe_3 K AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi'),
+    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
+      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof) (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ))
+      (x y : ν) (lo hi : ℝ) (pos : κ → ν) (α₀ : κ) (lo' hi' : ℝ) (I : ValuationSubringAlgebraicNumbersNe_3 K argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi'),
       InvNonnegCondition (g := g) a x y 1 lo hi → lo ≤ lo' → quantitativeInProof_2 p * hi ≤ (quantitativeInProof p : ℝ) ^ logIdealRingHom p * lo / 2 →
       hi' ≤ Real.exp (-g.η) * lo * quantitativeInProof_2 p →
     ∃ Bd : ValuationSubringAlgebraicNumbersNe_2 I 1, Bd.D.lo = lo ∧ Bd.D.hi = hi ∧ Bd.E.lo = lo' ∧ Bd.E.hi = hi' := by
   obtain ⟨c₀, hc₀, H⟩ := TEqLoLeTheory.existsValuationSubringAlgebraic_14 hH
   refine ⟨c₀, hc₀, ?_⟩
-  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ AlgebraicNumbersImpl _ a bindInProof Λ X x y lo hi pos α₀ lo' hi' I hOne h1 h2 h3
+  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ argumentInProof_130 _ a bindInProof Λ X x y lo hi pos α₀ lo' hi' I hOne h1 h2 h3
   obtain ⟨-, hQ1Impl, -, -⟩ := TEqLoLeTheory.logBound_42 K
   have hβ : 0 < g.β := g.hValuePos
   have hLoNonneg_2 : 0 < lo := lt_of_lt_of_le hβ I.mulBoundInProof_2
@@ -193,9 +193,9 @@ theorem existsValuationSubringAlgebraic_10 (hH : NeZeroMeasurableConditionCondit
     calc hi' ≤ Real.exp (-g.η) * lo * quantitativeInProof_2 p := h3
       _ ≤ 1 * lo * quantitativeInProof_2 p := by gcongr
       _ = lo * quantitativeInProof_2 p := by ring
-  refine H c hc cF hcF w sc g realInProof σ p κ K ν AlgebraicNumbersImpl a bindInProof Λ X x y lo hi pos α₀ lo' hi' I 1 (Or.inr rfl) hOne
+  refine H c hc cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X x y lo hi pos α₀ lo' hi' I 1 (Or.inr rfl) hOne
     (le_trans (le_mul_of_one_le_left hHiNonneg.le hQ1Impl) h2) lo' (le_trans I.mulBoundInProof_2 h1) le_rfl h1 ?_ ?_
   · exact le_trans hLogEqLeTrans_3 (by gcongr)
   · exact le_trans hLogEqLeTrans_3 (by gcongr; exact I.lo_le)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

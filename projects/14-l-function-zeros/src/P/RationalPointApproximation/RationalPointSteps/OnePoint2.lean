@@ -6,7 +6,7 @@ public import P.RationalPointApproximation.RationalPointSteps.OnePoint
 
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -53,4 +53,4 @@ theorem injectiveGtOnePoint_2 {k : ℕ} {existsIsUnitFactorial : Fin k → Matri
 
 end AlgebraMapInjectiveElimSomeTheory
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -9,7 +9,7 @@ open NumberField Module
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.DiscFormComparison
-open GenusImpl GenusImpl.BaseChange LinearIndepOnIffMemSpanImageIffTheory
+open PointedCurveNormalForms PointedCurveNormalForms.BaseChange LinearIndepOnIffMemSpanImageIffTheory
 
 variable {F : Type} [Field F]
 

@@ -6,7 +6,7 @@ import P.ClassFieldTheory.IdealLSeries.LogBound
 import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.IdealLSeries.HeightOneSpectrum
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -70,4 +70,4 @@ theorem heightOneSpectrumIdentity_3 (hr : NumberFieldIsGaloisCondition) (σ : Ga
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

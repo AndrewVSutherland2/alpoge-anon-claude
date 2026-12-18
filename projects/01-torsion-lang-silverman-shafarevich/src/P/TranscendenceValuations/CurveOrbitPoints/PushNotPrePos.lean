@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.CurveOrbitPoints.PowLogLeSelfSuccMul
+import P.TranscendenceValuations.CurveOrbitPoints.ExistsWindowLeMul
 import P.TranscendenceValuations.CurveOrbitPoints.GermEventuallyAll
 import P.TranscendenceValuations.CurveOrbitPoints.PrePos
 import P.TranscendenceValuations.CurveOrbitPoints.EventuallyImp

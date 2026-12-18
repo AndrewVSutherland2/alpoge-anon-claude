@@ -15,7 +15,7 @@ import P.Framework.PrimePowerFiltrations.EquivariantRules.BinEntropyLogCondition
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 import P.ResidueConePoints.PrimewiseSpans.DistLeLog
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.Framework.PrimePowerFiltrations.EquivariantRules.ShiftProj
 
 @[expose] public section
@@ -52,7 +52,7 @@ theorem hXValueNonneg {y : FamImpl w Γ} {S Λ Λ' e e' : ℝ} (h : distLeAdd y 
   nlinarith [mul_le_mul_of_nonneg_right hΛ hk]
 
 theorem comapSubmodule_4 {f : Γ' → Γ} (hf : SubmoduleCondition_3 f) {y : FamImpl w Γ} {S Λ e : ℝ} (h : distLeAdd y S Λ e) :
-    distLeAdd (comapSubmodule f hf y) S Λ e := by
+    distLeAdd (comap f hf y) S Λ e := by
   intro X X' hX hX' τ h0 h1 hτ
   refine h _ _ (comapGt hf X hX) (comapGt hf X' hX') τ h0 h1 ?_
   refine le_trans (AbsSubLeExpectEqSumDivCardTheory.measureRealMonoSubmoduleLe fun o ho => ?_) hτ
@@ -251,7 +251,7 @@ theorem zModGtRestrict_2 (ρ : ℝ≥0) (y : FamImpl w (∀ α, ZMod (q α))) {q
     {S : ℝ} (hS : Real.log (∏ α, (q α : ℝ)) ≤ S) (hS' : Real.log (∏ α, (q' α : ℝ)) ≤ S)
     (hq : ∑ α, (q'' α : ℝ) / q' α ≤ 1) :
     Le (fun (a : ∀ α, ZMod (q' α)) (d : ∀ α, ZMod (q'' α)) => zMod_2 a d) (restrictImpl ρ q' y)
-      (FamImpl.productSubmodules fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α))))
+      (FamImpl.pi fun α => (FamImpl.filterLocal ρ : FamImpl w (ZMod (q'' α))))
       (2 * ρ * toFunToLex (∑ α, (q'' α : ℝ) / q' α) S) :=
   HCValAddOfLtTheory.zModGtRestrict ρ y hS
 

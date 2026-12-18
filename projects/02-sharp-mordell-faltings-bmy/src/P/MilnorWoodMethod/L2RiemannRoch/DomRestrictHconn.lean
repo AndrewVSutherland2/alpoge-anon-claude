@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -54,11 +54,11 @@ end arithmeticCount
 
 theorem arithmeticCount : ModelConditionCondition_30 := by
   classical
-  have sumLeSumOfSubsetOfNonnegLogNonnegLe := @Arithmetic.MilnorWood.CountImpl.arithmeticCount.sumLeSumOfSubsetOfNonnegLogNonnegLe
-  have ordIdentity := @Arithmetic.MilnorWood.CountImpl.arithmeticCount.ordIdentity
-  have hfMulApply := @Arithmetic.MilnorWood.CountImpl.arithmeticCount.hfMulApply
-  have eqvIff := @Arithmetic.MilnorWood.CountImpl.arithmeticCount.eqvIff
-  have eNNRealIdentity_8 := Arithmetic.MilnorWood.CountImpl.arithmeticCount.eNNRealIdentity_8
+  have sumLeSumOfSubsetOfNonnegLogNonnegLe := @Arithmetic.MilnorWood.L2RiemannRoch.arithmeticCount.sumLeSumOfSubsetOfNonnegLogNonnegLe
+  have ordIdentity := @Arithmetic.MilnorWood.L2RiemannRoch.arithmeticCount.ordIdentity
+  have hfMulApply := @Arithmetic.MilnorWood.L2RiemannRoch.arithmeticCount.hfMulApply
+  have eqvIff := @Arithmetic.MilnorWood.L2RiemannRoch.arithmeticCount.eqvIff
+  have eNNRealIdentity_8 := Arithmetic.MilnorWood.L2RiemannRoch.arithmeticCount.eNNRealIdentity_8
   unfold ModelConditionCondition_30 TopologicalSpaceDimCondition_3
   intro l sat n X _ U φ B hV hφ hB
   obtain ⟨hs, hconn⟩ := hV
@@ -151,7 +151,7 @@ theorem arithmeticCount : ModelConditionCondition_30 := by
     · exact hidImpl y (hcont y hy.1) (fun z _ => congrFun h0 z) x hx
     · exact hy.2.1 x hx
   have hsatImpl : ∀ ψ ψ' : X → ℝ, U.ContinuousOnClosedBallCondition ψ' → (∀ x ∈ U.Ω, ψ' x = ψ x + B x) →
-      ∀ g ∈ Arithmetic.MilnorWood.CountImpl.arithmeticCount.H U,
+      ∀ g ∈ Arithmetic.MilnorWood.L2RiemannRoch.arithmeticCount.H U,
       (∀ i, ∃ h ∈ U.countableLeIntermediateField ψ', W j * h = W i * g) → ∃ u ∈ U.countableLeIntermediateField ψ, W j * u = g := by
     intro ψ ψ' hψ' hψ g hg hex
     choose h hh tendstoInProof_16 using hex
@@ -232,7 +232,7 @@ theorem arithmeticCount : ModelConditionCondition_30 := by
       rwa [← SetLike.mem_coe, hspanImpl _ (primeFactorsInProof_6 _)] at this
     · rintro ⟨y, hy, rfl⟩
       exact ⟨⟨y, Submodule.subset_span hy⟩, rfl⟩
-  obtain ⟨P, e, hP, -, hMvPolynomialEqZero_2⟩ := sat (X → ℂ) (Fin r) W (Arithmetic.MilnorWood.CountImpl.arithmeticCount.H U)
+  obtain ⟨P, e, hP, -, hMvPolynomialEqZero_2⟩ := sat (X → ℂ) (Fin r) W (Arithmetic.MilnorWood.L2RiemannRoch.arithmeticCount.H U)
     (Submodule.span ℂ (U.countableLeIntermediateField φ)) E
     (fun i g hg => eqvIff.2 ⟨hfMulApply U (hInrIdentity_10 i).1 (eqvIff.1 hg).1,
       fun x hx => by simp [(eqvIff.1 hg).2 x hx]⟩)
@@ -333,4 +333,4 @@ theorem arithmeticCount : ModelConditionCondition_30 := by
     Module.finrank ℂ Y + Module.finrank ℂ (Submodule.span ℂ (U.countableLeIntermediateField (φ - B)))
   omega
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

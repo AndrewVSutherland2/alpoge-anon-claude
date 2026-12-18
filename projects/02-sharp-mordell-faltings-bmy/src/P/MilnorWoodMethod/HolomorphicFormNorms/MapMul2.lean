@@ -3,7 +3,7 @@ import P.MilnorWoodMethod.HolomorphicFormNorms.BirationalData
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition
 
 open NormalForms (TopIntSmulSubData)
 open RootMonodromy (MonicNatDegreeCondition AnalyticAtSeparableCondition)
@@ -58,8 +58,8 @@ theorem isAdmissibleInProof_2 {C : MvPolynomialPolynomialConstBallData R g} (hC 
     rw [← map_mul']
     exact algebraMapMemSubmodule C ρ (hC.mul i j)
 
-theorem isForm_2 {S₀ : Finset ℕ} {C : MvPolynomialPolynomialConstBallData R g} (hC : C.IsFormImpl S₀) (ρ : R →+* R') :
-    (C.map ρ).IsFormImpl S₀ := by
+theorem isForm_2 {S₀ : Finset ℕ} {C : MvPolynomialPolynomialConstBallData R g} (hC : C.IsNormalForm S₀) (ρ : R →+* R') :
+    (C.map ρ).IsNormalForm S₀ := by
   refine ⟨isAdmissibleInProof_2 hC.1 ρ, ?_, ⟨?_, ?_⟩, hC.2.2.2⟩
   · intro j w hw
     show ρ (C.c j w) = 0
@@ -232,7 +232,7 @@ theorem cellLen : ArithmeticGenusCondition_2 := by
     congr 1
     funext s
     simp only [Function.comp, pow_one, ← pow_mul]
-  have monicInProof_34 : (C.map ρ').IsFormImpl S₀ := isForm_2 hC ρ'
+  have monicInProof_34 : (C.map ρ').IsNormalForm S₀ := isForm_2 hC ρ'
   obtain ⟨hEvalGtElim, hNeInProof, hAintInProof⟩ := hR G.K ρ'
   have hMvPolynomialIdentity_25 : Q.IsPointInProof ((C.map ρ').imLmEqReLm co) := hEvalGtElim
   have toBlocksInProof_2 : (C.map ρ').CellDataCondition fun a => (C' a).map hOneBound_28 :=
@@ -313,4 +313,4 @@ theorem cellLen : ArithmeticGenusCondition_2 := by
     obtain ⟨C'', hMod, h0⟩ := argumentInProof_20 G g _ 0 R C (ρ ∘ σ) ρ' D Φ hg hN hC.1 tInProof_3 hDv hDn hSubsemiringDepEqBy_2
     exact ⟨_, C'', hMod, by rw [h0]; exact hfinComp⟩
 
-end Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+end Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition

@@ -1,5 +1,5 @@
 import P.CanonicalClassInequality.LatticeChernInequality.Count
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 
 noncomputable section
 
@@ -55,7 +55,7 @@ theorem formHeightFactorial : ArithmeticCondition_271 := by
   obtain ⟨c, ch, hclImpl⟩ := hClosureMembership L Ω K t x ht hx B hB W G D (i2Impl (i1Impl.mp hS))
   obtain ⟨s1, s2⟩ := hclosedInProof L Ω K t x ht hx B hB W G D c ch hclImpl ρ o e M ho (i1Impl.mp hS)
   rw [← s2, ← s1.right hB]
-  refine hquotInProof_2 K W (IsPrimeTrdegCondition K) ⟨B, ringHomBound K t, H, EffectiveFormImpl L Ω, c, ch⟩ ⟨inferInstance, hB.symm, f1, f2,
+  refine hquotInProof_2 K W (IsPrimeTrdegCondition K) ⟨B, ringHomBound K t, H, IsEffective L Ω, c, ch⟩ ⟨inferInstance, hB.symm, f1, f2,
     hFormHeightIdentity_2 L Ω K t x ht hx B hB, effectiveForm_19, fun _ _ => effectiveForm_10, fun _ _ h => effectiveForm_7 h, fun E h => ⟨f5 E h, hH E h⟩,
     ⟨hp, (hH _ f4).trans_eq (hB.symm _ _)⟩, hclImpl.bot, fun A A' h hr => ?_,
     (argumentInProof_2 L Ω K t x ht hx B hB W G D c ch hclImpl).1, fun A A' h hs => ?_, fun Q X hQ h1 h2 => ?_,

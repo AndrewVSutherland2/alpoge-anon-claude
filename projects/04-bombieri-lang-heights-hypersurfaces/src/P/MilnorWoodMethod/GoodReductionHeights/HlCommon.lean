@@ -67,7 +67,7 @@ private lemma expMulNonnegIffOfPosRightSubset {U : SpaceMvPolynomialIsCoveringMa
     _ ≤ C * Real.exp (φ' x + D) := by gcongr; exact hD x hx
     _ = C * Real.exp D * Real.exp (φ' x) := by rw [Real.exp_add]; ring
 
-private lemma effectiveForm_12 {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ φ' : X → ℝ} (h : U.Le φ φ') (hφ : U.EffectiveFormImpl φ) : U.EffectiveFormImpl φ' := by
+private lemma effectiveForm_12 {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ φ' : X → ℝ} (h : U.Le φ φ') (hφ : U.IsEffective φ) : U.IsEffective φ' := by
   obtain ⟨k, hk, f, hf, rEqZero⟩ := hφ
   exact ⟨k, hk, f, expMulNonnegIffOfPosRightSubset (smulApplySmulEqMul_10 h k) hf, rEqZero⟩
 
@@ -84,7 +84,7 @@ private lemma hDFilterUpwards {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ
   obtain ⟨hs1, hs2Impl⟩ := hs
   constructor <;> linarith [le_abs_self D, le_abs_self D', abs_nonneg D, abs_nonneg D']
 
-private lemma arithmeticCone_2 {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ φ' : X → ℝ} (h : U.Le φ φ') (h' : U.Le φ' φ) {A : TowerConstantsImpl X}
+private lemma arithmeticCone_2 {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ φ' : X → ℝ} (h : U.Le φ φ') (h' : U.Le φ' φ) {A : CoveringTower X}
     (hA : A.PlaceIsOfFinOrderCondition U φ) : A.PlaceIsOfFinOrderCondition U φ' :=
   fun σ a hσ ho => hA σ a hσ (hDFilterUpwards h h' hσ ho)
 

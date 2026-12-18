@@ -167,7 +167,7 @@ theorem goodValuationBound : SymConditionCondition_2 := by
     simp only [co, up, this]
   obtain ⟨-, -, 𝓗, hH, -, -, hcoImpl, hpure⟩ := valuationBound g r
   let Ok : Finset (elimAddCases g r (M * M)) × (matrixInProof_34 (g + r) → elimAddCases g r M) × toLexInProof g M × (Fin g → toLexInProof g M) × (Fin r → toLexInProof g M) →
-      submoduleInProof_9 (g + r) → Prop := fun i v => (ContainsSpecialLinearImpl finiteSet i.1 ∧ up c₀ ∈ i.1 ∧ up (none, i.2.2.1) ∈ i.1) ∧
+      submoduleInProof_9 (g + r) → Prop := fun i v => (IsAdmissibleIndexSet finiteSet i.1 ∧ up c₀ ∈ i.1 ∧ up (none, i.2.2.1) ∈ i.1) ∧
     sym v ∈ elimCard_4 (detEqUniv g r) (co (M * M)) i.1 ∧ (addCasesSym M i.2.2.1 i.2.2.2.1 i.2.2.2.2 v).det ≠ 0 ∧
       Function.Injective (fderiv ℂ (fun y p => F.totalDegreeEqAeval (co M) c₀ (sym y) (i.2.1 p)) v)
   have key : ∀ i : {i // ∃ v, Ok i v}, ∃ X : MatrixIsOpenConvexIsConnectedData g r M (M * M) c₀, ∀ v, Ok i.1 v → v ∈ X.U.Ω := by

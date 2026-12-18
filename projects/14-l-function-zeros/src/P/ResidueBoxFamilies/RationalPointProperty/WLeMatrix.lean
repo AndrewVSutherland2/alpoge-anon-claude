@@ -48,7 +48,7 @@ theorem wLeMatrix_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
   have logInProof_149 : (1 : ℝ) ≤ (expMulPos h η hS.hh hS.hη hS.existsCongr kl hMap).β * sc.T :=
     one_le_mul_of_one_le_of_one_le hAddBound_15 coefficientNormInProof
   have he : sc.e ≤ (sc.T ^ mvPolynomialBound)⁻¹ := by
-    rw [hS.isDedekindDomainNeIsIntegral.fderivEqElim]
+    rw [hS.scales.fderivEqElim]
     exact inv_anti₀ (pow_pos hT0Impl _) (pow_le_pow_right₀ coefficientNormInProof hce)
   have hG : ((expMulPos h η hS.hh hS.hη hS.existsCongr kl hMap).β * sc.T) ^ mvPolynomialBound ≤ sc.G :=
     (pow_le_pow_right₀ logInProof_149 hcCImpl).trans hS.hExistsCongrBound

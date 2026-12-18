@@ -15,9 +15,9 @@ theorem rangeIdentityOverMap : EffectiveChartAtData → ValuationSubringOverCond
   have f := MvPolynomialHasSumCondition.isHomogeneousIdentity fg tb du
   have pMemIdeal : Over K (⊤ : ValuationSubring R) := fun _ => trivial
   have al : x ≠ 0 → ∀ a, a ∈ Local K x ⊤ := fun x0 a => by
-    obtain ⟨B, e, zilberPinkConjectureEqToL, -, k⟩ := instNoIndexOfNat N K R x ⊤ x0 pMemIdeal
+    obtain ⟨B, e, argumentInProof_167, -, k⟩ := instNoIndexOfNat N K R x ⊤ x0 pMemIdeal
     rw [← e]
-    exact CardinalMkEqIsTranscendenceBasisTheory.all rangeIdentity_3.2 B (fun a m => (zilberPinkConjectureEqToL a m).2) (fun l analyticAtInProof => (k l analyticAtInProof).1 fun _ => trivial) a
+    exact CardinalMkEqIsTranscendenceBasisTheory.all rangeIdentity_3.2 B (fun a m => (argumentInProof_167 a m).2) (fun l analyticAtInProof => (k l analyticAtInProof).1 fun _ => trivial) a
   obtain ⟨i, hi⟩ := ge ⊤ pMemIdeal
   have i0 : ψ i ≠ 0 := by
     have := hi z fun j => al (CardinalMkEqIsTranscendenceBasisTheory.evalIffFilter rangeIdentity_3.2 (tb.1.transcendental j)) _

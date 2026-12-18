@@ -34,7 +34,7 @@ open PureShimuraBounds.subalgebraInProof_2 (argInProof_2 subgroupInProof Sc subg
 open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 open Decompositions (ProjectiveVarietiesCondition diagonalFMembershipDiagonal StdIsUnitSepKaData subringPadicAlgCl)
 open IsLocalRing PowerSeries
-theorem _root_.PureShimuraBounds.subalgebraInProof_2.existsSubgroupIsUnit_4 {n l : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} (σ : Std H) {R₀ : ℕ} (hR : PureShimuraBounds.ContainsSpecialLinearImpl R₀) (sz : Sc R₀ H.L) : ∃ c ≤ subgroupInProof R₀ 3 + subgroupInProof R₀ 4, 0 < c ∧ ∀ c', c ≤ c' → ∀ (k : Type) [Field k], IsUnit (c'.factorial : k) →
+theorem _root_.PureShimuraBounds.subalgebraInProof_2.existsSubgroupIsUnit_4 {n l : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} (σ : Std H) {R₀ : ℕ} (hR : PureShimuraBounds.IsLarge R₀) (sz : Sc R₀ H.L) : ∃ c ≤ subgroupInProof R₀ 3 + subgroupInProof R₀ 4, 0 < c ∧ ∀ c', c ≤ c' → ∀ (k : Type) [Field k], IsUnit (c'.factorial : k) →
     StdIsUnitSepData H k ∧ StdIsUnitSepKaData H k ∧ ∀ Λ, SubringIsUnitCondition_3 H k Λ :=
   let ⟨c, p, a, b⟩ := existsSubgroupIsUnit σ sz (PureShimuraBounds.subalgebraInProof_2.rBound_8 hR); let ⟨d, q, _, e⟩ := PureShimuraBounds.subalgebraInProof_2.idealMemAdjoin n l H σ R₀ hR sz
   ⟨c + d, add_le_add p q, by omega, fun c' f k _ u => ⟨(b c' (by omega) k u).1, (b c' (by omega) k u).2, fun Λ =>

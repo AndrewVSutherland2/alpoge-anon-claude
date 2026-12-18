@@ -62,7 +62,7 @@ theorem cardEqIntermediateField (h : subringMvPolynomial Ω) {r m : ℕ} (hr : r
   have := NeZero.mk hr
   have tendstoGtAtTop : (r : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hr
   let A : Fin m → Matrix (Fin g) (Fin g) ℂ := fun i => (S i).map (↑)
-  have RelativeInequalityAt : ∀ i, (S i)ᵀ.map (↑) = (A i)ᵀ := fun _ => rfl
+  have argumentInProof_155 : ∀ i, (S i)ᵀ.map (↑) = (A i)ᵀ := fun _ => rfl
   have sAImpl : ∑ i, A i * A i = (2 * r : ℂ) • 1 := by
     have := congrArg (Int.castRingHom ℂ).mapMatrix hS
     rw [map_sum, map_zsmul, map_one, ← Int.cast_smul_eq_zsmul ℂ] at this
@@ -156,7 +156,7 @@ theorem cardEqIntermediateField (h : subringMvPolynomial Ω) {r m : ℕ} (hr : r
     have e₄ : ∑ i, castRingHomToAddMonoidHom (K i) ⬝ᵥ (A i)ᵀ *ᵥ β b.2 = castRingHomToAddMonoidHom (W K) ⬝ᵥ β b.2 := by
       simp only [← dotProductMulVecVecMulTransposeEq_4]
       rw [← sum_dotProduct, ← hW]
-    simp only [Prod.fst_add, Prod.snd_add, map_add, submoduleInProof_2, mulVecDotProductEq_28, b₁, b₂, c₁, c₂, RelativeInequalityAt]
+    simp only [Prod.fst_add, Prod.snd_add, map_add, submoduleInProof_2, mulVecDotProductEq_28, b₁, b₂, c₁, c₂, argumentInProof_155]
     change _ = _ + ∑ i, OfNatLtEdivEqZeroOfLtTheory.matrixGtEval Ω (castRingHomToAddMonoidHom (K i) + (x i + A i *ᵥ β b.1)) (y i + (A i)ᵀ *ᵥ β b.2)
       (x i + A i *ᵥ β b.1)
     simp only [show ∀ i, castRingHomToAddMonoidHom (K i) + (x i + A i *ᵥ β b.1) = castRingHomToAddMonoidHom (K i) + A i *ᵥ β b.1 + x i from

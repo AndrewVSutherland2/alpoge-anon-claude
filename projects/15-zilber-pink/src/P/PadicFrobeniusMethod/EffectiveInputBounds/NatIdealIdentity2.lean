@@ -26,9 +26,9 @@ theorem natIdealIdentity_3 : MvPolynomialTopCondition_11 := fun D C g s => (mvPo
   have E := h.2 p e q l
   have K := E.K ⊤
   refine ⟨fun P Q n => ?_, fun P h b m => ?_⟩
-  · obtain ⟨c, x, x', k, Y, u, v, t⟩ := existsRelativeInequalityAtToLoc n
+  · obtain ⟨c, x, x', k, Y, u, v, t⟩ := existsPresentedInChartToLoc n
     refine ⟨resInProof_10 (powBoundCoprimeMatrix E.submoduleSubgroup n.1) ((E.mulIdentity_493 (subalgebraSubring u.1) t).2.symm ▸ v) u (t.symm E.v K (subalgebraSubring u.1)), fun S w => w.elim (E.trans n) (subringInProof_140 n),
-      fun η i => ?_, fun g => resInProof_10 (powEqFinrankIdentity n.1 g).2 (by rw [mul_assoc]; exact relativeInequalityAtFinrank u g) (relativeInequalityAtFinrank v g) t, fun c x h c' x' h' a a' i f => ?_⟩
+      fun η i => ?_, fun g => resInProof_10 (powEqFinrankIdentity n.1 g).2 (by rw [mul_assoc]; exact presentedInChartFinrank u g) (presentedInChartFinrank v g) t, fun c x h c' x' h' a a' i f => ?_⟩
     · obtain ⟨c', z, k', w⟩ := (E.hk Q c _ _ v η i).1
       obtain ⟨z', Z, w', t'⟩ := E.valuationStrictBound n w
       exact resInProof_10 (E.comapInProof_2 P Q n.1 η (subgroupZModMembership i)) w' w t'
@@ -46,7 +46,7 @@ theorem natIdealIdentity_3 : MvPolynomialTopCondition_11 := fun D C g s => (mvPo
   have o := subalgebraSubring u.1
   have d := fun {g} (m : g ∈ ChevalleyGroups.G e.H ⊤ (⊤ : Subring e.K)) => analyticAtGtDet (E.subgroupEquiv_2 e.W.subtype m).1
   refine ⟨resInProof_10 ?_ (by rwa [map_one, mul_one]) u (.reflImpl E.v K o _), (E.subInProof m).elim fun j w => ⟨_, E.subInProof_6.2 ⟨j, w.1, rfl⟩, w.2⟩,
-    fun η i => ?_, fun g i => continuousMultilinearMap.mk (G := G) (x := x) ⟨mul_mem i m.1, by rw [map_mul]; exact relativeInequalityAtFinrank u g, m.2.2.1, ?_⟩,
+    fun η i => ?_, fun g i => continuousMultilinearMap.mk (G := G) (x := x) ⟨mul_mem i m.1, by rw [map_mul]; exact presentedInChartFinrank u g, m.2.2.1, ?_⟩,
     fun Q h' b' m' => ?_, fun Z z n => ?_⟩
   · obtain ⟨y, a, F, w, k, o⟩ := mulMemExistsSingle_2 u
     exact polynomialIdentityEqIdeal (coprimeMatrix w) (coprimeMatrix w) k (intermediateFieldFrame.reflImpl (subringMatrix_2 o))
@@ -69,10 +69,10 @@ theorem natIdealIdentity_3 : MvPolynomialTopCondition_11 := fun D C g s => (mvPo
     have s : ∀ g, matrixInProof_23 e g * matrixInProof_23 e (h' * padicIntDistinct e j) * comapIffValuation e (Y.map e.ι) = matrixInProof_23 e (g * (h' * padicIntDistinct e j * padicIntDistinct e Y)) := fun g => by
       rw [map_mul _ g, map_mul _ _ (padicIntDistinct e Y), mul_assoc]; rfl
     exact ⟨_, ⟨mul_mem m.1 (E.subgroupEquiv_2 e.W.subtype i).2.1, resInProof_10 (powEqFinrankIdentity r _).1 (by
-      rwa [s, nonsing_inv_mul_cancel_right _ _ (d i)]) (relativeInequalityAtFinrank w.2.1 _) t⟩, fun g n => by
-        rw [injectiveMatrix_2 ((E.uniformPoints_7 n.2 u (relativeInequalityAtFinrank w.2.1 g) t).trans (s g)), mul_nonsing_inv_cancel_right _ _ (d i)]⟩
+      rwa [s, nonsing_inv_mul_cancel_right _ _ (d i)]) (presentedInChartFinrank w.2.1 _) t⟩, fun g n => by
+        rw [injectiveMatrix_2 ((E.uniformPoints_7 n.2 u (presentedInChartFinrank w.2.1 g) t).trans (s g)), mul_nonsing_inv_cancel_right _ _ (d i)]⟩
   obtain ⟨x', Y, -, -, -, -, -, t, f⟩ := T.idealIdentity E.v K o (e.ι.comp x) z n
-  obtain ⟨Q, r, v⟩ := existsRelativeInequalityAt_2 E.submoduleSubgroup u (subIff_9.1 t.valuationStrictBound_2) (matrixInProof_23 e h * comapIffValuation e Y⁻¹)
+  obtain ⟨Q, r, v⟩ := existsPresentedInChart_2 E.submoduleSubgroup u (subIff_9.1 t.valuationStrictBound_2) (matrixInProof_23 e h * comapIffValuation e Y⁻¹)
   refine ⟨Q, c, x', _, resInProof_10 r ((E.mulIdentity_493 o t).1.symm ▸ u) v t, v, ?_⟩
   rwa [show e.C h = matrixInProof_23 e h * comapIffValuation e Y⁻¹ * comapIffValuation e Y from (E.mulIdentity_493 o t).1.symm, mul_assoc _ (comapIffValuation e Y), nonsing_inv_mul_cancel_left _ _
     ((isUnit_iff_isUnit_det _).1 (((E.subgroupEquiv_2 e.W.subtype m.1).1.1.1.map (matrixInProof_23 e)).mul ((isAlgebraicValuation (t.subgroupEquiv_2 E.v K o).1).1.1.map (comapIffValuation e))))]⟩
@@ -99,7 +99,7 @@ theorem natIdealIdentity_6 (algebIdentityImp : MvPolynomialTopCondition_118) (bo
         ← map_mul, mul_nonsing_inv _ (analyticAtGtDet evalFderiv), map_one, mul_smul_one, smul_mul_assoc]))
   obtain ⟨⟨F, κ⟩, ⟨f1, f2, ⟨G₁, f3Impl, f4⟩, Y, y, f5⟩, -⟩ := h3 ⊤ p _ mvPolynomialIsHomogeneous (by omega) (eNNRealLeMul e.tosubmoduleInProof_7) _ _ _ (subalgebraSubring u.1) _ n e.toRingHomSubtype a.φ x G a.G k⁻¹ finrankEqSubmodule
     (E.valuationBound ▸ inferInstance) maxLeMaxRightMap (o.wn.imp fun _ t => ⟨adjoinEqTop_5 t.1, t.2⟩) (isAlgebraicValuation ackBound_6) (mulNonsingInvCancelRightMulAssoc cm (analyticAtGtDet ackBound_6))
-  obtain ⟨Q, r, v⟩ := existsRelativeInequalityAt_2 E.submoduleSubgroup u (subIff_9.1 (E.t y).valuationStrictBound_2) (matrixInProof_23 e (h * padicIntDistinct e k) * matrixInProof_23 e (padicIntDistinct e (κ.map constantCoeff)))
+  obtain ⟨Q, r, v⟩ := existsPresentedInChart_2 E.submoduleSubgroup u (subIff_9.1 (E.t y).valuationStrictBound_2) (matrixInProof_23 e (h * padicIntDistinct e k) * matrixInProof_23 e (padicIntDistinct e (κ.map constantCoeff)))
   exact ⟨⟨n, a, ⟨o, fun i => ⟨(polynomialInProof i).1, finrankEqSubmodule.2.2.1 i⟩, finrankEqSubmodule.2.2.2⟩, c, F, κ, ⟨f1.1, f2, _, G₁, natDegreeEqQ u.1, f3Impl, f4⟩, _, i, Q, resInProof_10 r (by
     rwa [show comapIffValuation e (Y.map e.ι) = matrixInProof_23 e (padicIntDistinct e Y) from rfl, mul_assoc, ← map_mul, ← map_mul, ← map_mul,
       show κ.map constantCoeff * Y = k⁻¹ from f5, mul_assoc, ← map_mul, mul_nonsing_inv _ (analyticAtGtDet ackBound_6), map_one, mul_one]) v (E.t y), v⟩, rfl⟩
@@ -118,7 +118,7 @@ theorem natIdealIdentity_7 (matrixMulVec : MvPolynomialTopCondition_26) : MvPoly
     h2 Λ p _ mvPolynomialIsHomogeneous (by omega) (eNNRealLeMul e.tosubmoduleInProof_7) _ _ a o _ _ _ _ ⊤ n e.toRingHomSubtype a.φ (.id _) F a.G G _ (phiReplace e u.1 f)
       ⟨w.2.1, w.2.2.2.1, fun i => (polynomialInProof i).2, pc⟩ ⟨1, K.ackMembership o (factorialMemIdeal mvPolynomialIsHomogeneous E.submoduleSubgroup o.pad.1) a.φ, (one_mul _).symm⟩ f3Impl
       (mulNonsingInvCancelRightMulAssoc f4 (analyticAtGtDet ackBound_6)) _ (supportEqUpdate o.pad.1 w.2.2.2.1 w.2.2.2.2.1.2 _ (a.d i))
-  obtain ⟨U, r, v⟩ := existsRelativeInequalityAt_2 E.submoduleSubgroup u (subIff_9.1 t'.valuationStrictBound_2) (matrixInProof_23 e h * comapIffValuation e Y⁻¹ * comapIffValuation e (κ.map ev))
+  obtain ⟨U, r, v⟩ := existsPresentedInChart_2 E.submoduleSubgroup u (subIff_9.1 t'.valuationStrictBound_2) (matrixInProof_23 e h * comapIffValuation e Y⁻¹ * comapIffValuation e (κ.map ev))
   have n' : subringInProof_13 Q U := E.trans finrankEqProd (resInProof_10 r (by
     rw [evalIff_3 (analyticAtGtDet ackBound_6), evalIff_3 (analyticAtGtDet ackBound_6)] at q
     rwa [mul_assoc, ← map_mul, ← nonsing_inv_mul_cancel_right _ Y' (analyticAtGtDet (aevalIdentity_7 ackBound_6 (e.ι.comp constantCoeff))), q, ← mul_assoc,
@@ -130,7 +130,7 @@ theorem natIdealIdentity_7 (matrixMulVec : MvPolynomialTopCondition_26) : MvPoly
     ay.2)).2.1).2.2 e.w.V.subtype)
   have iffIdealMemSpanSingleton : distLeAdd I _ ev := fun f => (Ideal.span_singleton_le_iff_mem I).2 st.2.1.2.2.2.2.1 (minpolyIdentity f)
   refine ⟨_, ev, _, cardFactorial, subringInProof_140 n' s, ⟨(subringInProof_140 n' s).1, fun x => ?_, fun j => ?_, not_le.1 fun u =>
-    (r2.trans (valuationEqOne_3 (e := e.toLoc))).not_ge (one_le_pow₀ u), gi, relativeInequalityAtIff v s⟩, ?_⟩
+    (r2.trans (valuationEqOne_3 (e := e.toLoc))).not_ge (one_le_pow₀ u), gi, presentedInChartIff v s⟩, ?_⟩
   · simpa using DFunLike.congr_fun ((o.etaleLam _ I st.2.1.2.2.1 st.2.1.2.2.2.1 (e.ι.comp constantCoeff) _ fun j => subSelfZeroMem _ _).unique
       (y₁ := (ev.comp MvPowerSeries.C).comp constantCoeff) ⟨fun f => by simpa using iffIdealMemSpanSingleton (.C (constantCoeff f)), fun j => by
         simp [(polynomialInProof j).1]⟩ ⟨subSelfZeroMem _, fun _ => rfl⟩) (.C x)

@@ -34,7 +34,7 @@ theorem valuationIff_99 {p : ValuationSubring F → Prop} {q : FinitePlace F →
 include U
 
 theorem genusNotMemGoodReduction {C : SmoothCurve F} {x : C.Point} {j : C.field →ₐ[F] F⸨X⸩} (hx : OrderLocalRingCondition x j) (pos : 0 < C.genus)
-    {S : Finset (FinitePlace F)} (good : C.PrimeIsDedekindDomainCondition (idealNeZero S)) :
+    {S : Finset (FinitePlace F)} (good : C.IsGoodOutside (idealNeZero S)) :
     IsPointedCurve C.genus (regularOff j) ∧ ∀ w ∉ S, GoodReduction C.genus (regularOff j) w.1 :=
   ⟨(U.topFilter_2 F ⟨C, x, ∅, by simp, by simp⟩ j hx).1,
     (valuationIff_99 T S fun w O hO => (U.ratFunc_32 F C x w O hO).2 j pos hx).1 good⟩

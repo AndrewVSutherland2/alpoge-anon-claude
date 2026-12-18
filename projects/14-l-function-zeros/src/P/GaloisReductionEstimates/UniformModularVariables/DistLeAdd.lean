@@ -9,7 +9,7 @@ import P.Framework.PrimePowerFiltrations.EquivariantRules.DistBound
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 import P.Framework.PrimePowerFiltrations.LiftingModels.EqvPerm
 import P.Framework.PrimePowerFiltrations.EquivariantRules.BinEntropyLogCondition
-import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ICondition

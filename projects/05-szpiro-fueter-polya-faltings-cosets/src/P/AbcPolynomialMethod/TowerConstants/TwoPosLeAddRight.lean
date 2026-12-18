@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition2
 import P.AbcPolynomialMethod.TowerConstants.LamIdentityMonicConditionCondition
 
 namespace Arithmetic.TowerConstantsImpl
-open E modularFormCard E.LamIdentityAbcStatementCondition
+open E modularFormCard E.ConstantTowerBounds
 
 theorem maxSubmoduleLePow (n : ℕ) : maxSubmodule 2000 n ≤ 2 ^ (12 * n + 48) := by
   have hP : n < 2 ^ n := Nat.lt_two_pow_self

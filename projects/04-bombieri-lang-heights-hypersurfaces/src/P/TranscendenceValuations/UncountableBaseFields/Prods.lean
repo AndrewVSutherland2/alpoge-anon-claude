@@ -27,7 +27,7 @@ theorem cardIdentity {n : ℕ} [Fintype ι] (ξ : ι → K) : ∃ (μ : Type) (_
   ⟨ι ⊕ ι × ι × Fin (n + 1) × Fin (n + 1), inferInstance, Sum.elim ξ fun z => ξ z.1 ^ z.2.2.1.1 / ξ z.2.1 ^ z.2.2.2.1, by simp, range_subset_iff.2 fun a => ⟨.inl a, rfl⟩,
     fun a b p l q l' => ⟨.inr (a, b, ⟨p, Nat.lt_succ_of_le l⟩, ⟨q, Nat.lt_succ_of_le l'⟩), rfl⟩,
     fun i => i.rec (fun a => .inl ⟨a, rfl⟩) fun z => .inr ⟨_, _, _, z.2.2.1.is_le, _, z.2.2.2.is_le, rfl⟩⟩
-theorem prodsImpl [Fintype ι] (w : ι → K) : ∃ x : Fin (2 ^ Fintype.card ι) → K, (range x = range fun I : Finset ι => ∏ i ∈ I, w i) ∧ range w ⊆ range x ∧ ∀ O : ValuationSubring K,
+theorem exists_subsetProds_div_mem [Fintype ι] (w : ι → K) : ∃ x : Fin (2 ^ Fintype.card ι) → K, (range x = range fun I : Finset ι => ∏ i ∈ I, w i) ∧ range w ⊆ range x ∧ ∀ O : ValuationSubring K,
     ∃ b, x b ≠ 0 ∧ (∀ l, x l / x b ∈ O) ∧ ∀ a ∈ range w, a ∈ O → ∃ l, x l / x b = a := by
   obtain ⟨e⟩ : Nonempty (Fin (2 ^ Fintype.card ι) ≃ Finset ι) := ⟨(Fintype.equivFinOfCardEq Fintype.card_finset).symm⟩
   refine ⟨fun l => ∏ i ∈ e l, w i, e.surjective.range_comp fun I : Finset ι => ∏ i ∈ I, w i, range_subset_iff.2 fun i => ⟨e.symm {i}, by simp⟩, fun O => ?_⟩

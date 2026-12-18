@@ -19,7 +19,7 @@ def submonoidInProof : Prop := ∀ (A : ArithmeticGaussianGeometry) (q : Nat.Pri
 def idealMvPowerSeries_3 : Prop := ∀ (A : ArithmeticGaussianGeometry) (_ : ArakelovDegree A) (q : Nat.Primes) (w Θ : A.M.F) (R N : ℕ) (m : ℝ≥0),
     A.IsFiniteStepGenerated w → A.IsFiniteStepGenerated Θ →
   BinaryForms.IsIntegerStepWithin w R → BinaryForms.IsIntegerStepWithin Θ R → 0 < N →
-  contDiffAtEqFderiv q (m • Θ) (m • w) ≤ m * (A.scalarColumnImage q ((N : ℝ≥0) • w) Θ + m * radius Θ.shiftByNegFirstMoment ^ 2 / (2 * N))
+  contDiffAtEqFderiv q (m • Θ) (m • w) ≤ m * (A.localBoxSumDefect q ((N : ℝ≥0) • w) Θ + m * radius Θ.shiftByNegFirstMoment ^ 2 / (2 * N))
 
 def ArithmeticCondition_191 : Prop := C2Impl → matrixLeSubmodule
 def ArithmeticCondition_153 : Prop := MvPolynomialAlgebraicNumbers → matrixLeSubmodule → evalNeEvalEval

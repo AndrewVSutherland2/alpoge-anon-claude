@@ -6,7 +6,7 @@ import P.DiophantineApplications.WronskianRatioBounds.FieldIdentity
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 def binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltrametricDist_2 : Prop := ∀ (K F : Type) [NormedField K] [IsUltrametricDist K] [IsAlgClosed K] [CharZero K]
   [Field F] [Algebra K F] (D : Derivation K F F) (S : DualNumberInProof 2 K F D) (b : Fin 4 → F) (X L : Γ) (mvPolynomialInProof : K),
@@ -71,7 +71,7 @@ theorem TotalDegreeCondition.isomorphicImpl_2 (h : TotalDegreeCondition D b k w)
   ⟨fun i j => (e _ _).2 (h.1 i j), h.2.imp fun _ z => z.imp fun _ z => (e _ _).2 z⟩
 theorem TotalDegreeCondition.maxWronskianRatio (h : TotalDegreeCondition D b k w) (h0 : b 3 ≠ 0) (h3 : w (b 3) = maxCoordinateValuation w b) : maxWronskianRatio D w b = w (algebraMap K F k) := by
   obtain ⟨h1, i, j, h2⟩ := h
-  rw [FourTermSeventhPowers.maxWronskianRatio, ← h3, div_eq_iff (pow_ne_zero 2 (w.ne_zero_iff.2 h0)), ← map_pow, ← map_mul]
+  rw [ValuationComplexes.maxWronskianRatio, ← h3, div_eq_iff (pow_ne_zero 2 (w.ne_zero_iff.2 h0)), ← map_pow, ← map_mul]
   exact le_antisymm (Finset.sup_le fun q _ => h1 q.1 q.2) (h2.trans
     (Finset.le_sup (f := fun q : Fin 4 × Fin 4 => w (coordinateWronskian D b q.1 q.2)) (Finset.mem_univ (i, j))))
 theorem TotalDegreeCondition.evalIffFilter (h : TotalDegreeCondition D b k w) (s : FourTermEighthPowers.SubMatrixRelEqCases D b) : k ≠ 0 := by
@@ -83,13 +83,13 @@ theorem existsExistsMaxScale (S : DualNumberInProof 2 K F D) (h0 : b 3 ≠ 0) : 
   rw [map_div₀, div_eq_iff (S.finsuppStrictBound.ne_zero_iff.2 (pow_ne_zero 2 h0)), ← map_mul] at hk
   exact ⟨k, fun i' j' => (h (i', j')).trans hk.le, i, j, hk.ge⟩
 theorem powBoundInProof_53 (h0 : b 3 ≠ 0) (h3 : w (b 3) = maxCoordinateValuation w b) (i j : Fin 4) : w (coordinateWronskian D b i j / b 3 ^ 2) ≤ maxWronskianRatio D w b := by
-  rw [map_div₀, map_pow, h3, FourTermSeventhPowers.maxWronskianRatio, div_eq_mul_inv, div_eq_mul_inv]
+  rw [map_div₀, map_pow, h3, ValuationComplexes.maxWronskianRatio, div_eq_mul_inv, div_eq_mul_inv]
   exact mul_le_mul' (Finset.le_sup (f := fun q : Fin 4 × Fin 4 => w (coordinateWronskian D b q.1 q.2)) (Finset.mem_univ (i, j))) le_rfl
 end
 
 variable {K F : Type} [NormedField K] [IsUltrametricDist K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K F]
   {D : Derivation K F F}
-theorem powIdentity_557 (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMemValuationSubring) (p2 : binaryPolynomialBinaryPolynomial_4.BinaryPolynomialImpl) (S : DualNumberInProof 2 K F D) {a : Fin 4 → F} {ζ : F} {X : Γ}
+theorem powIdentity_557 (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMemValuationSubring) (p2 : binaryPolynomialBinaryPolynomial_4.EqualValuationWronskianBound) (S : DualNumberInProof 2 K F D) {a : Fin 4 → F} {ζ : F} {X : Γ}
     (hPowIdentity_39 : ζ ^ 8 = -1) (hs : FourTermEighthPowers.SubMatrixRelEqCases D a) (hd : Nonempty S.Dir) (hO : ∀ d, FourTermEighthPowers.PostCarrier D (S.w d) (S.δ d) a ζ X)
     {w : Valuation F Γ} (hw : w ∈ valuationInProof K (a 1 / a 3)) (he : S.finsuppStrictBound.IsEquiv w) :
     S.finsuppStrictBound (a 3) = maxCoordinateValuation S.finsuppStrictBound a ∧ maxWronskianRatio D S.finsuppStrictBound a ^ 2 = X := by
@@ -147,7 +147,7 @@ theorem indepConditionGt {V : Type} [Finite V] (S : V → DualNumberInProof 2 K 
   · rw [natDegreeEqEval, powIdentity_229 b (s.ne 3), div_div]
     exact (h x hx).2.2
 
-theorem interCondition_2 (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMemValuationSubring) (p2 : binaryPolynomialBinaryPolynomial_4.BinaryPolynomialImpl) (sf : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltrametricDist_2) (subringInProof_8 : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltrametricDist) (caImpl : binaryPolynomialBinaryPolynomial_4.SupportMonomialCondition)
+theorem interCondition_2 (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMemValuationSubring) (p2 : binaryPolynomialBinaryPolynomial_4.EqualValuationWronskianBound) (sf : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltrametricDist_2) (subringInProof_8 : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltrametricDist) (caImpl : binaryPolynomialBinaryPolynomial_4.SupportMonomialCondition)
     (efImpl : binaryPolynomialBinaryPolynomial_4.NormedFieldDerivationCondition_2) (zMod_11 : binaryPolynomialBinaryPolynomial_4.NormedFieldDerivationCondition) : InterCondition := by
   intro hR pderivInProof_11 hAnalyticAtLeMax W hP hboundInProof K F _ _ _ _ _ _ D a ζ h2 hζ hf hc hW hs
   haveI : CharZero F := (RingHom.charZero_iff (algebraMap K F).injective).1 inferInstance

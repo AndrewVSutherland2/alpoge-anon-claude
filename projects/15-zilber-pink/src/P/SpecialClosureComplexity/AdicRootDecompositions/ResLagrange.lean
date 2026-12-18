@@ -1,12 +1,12 @@
 import Mathlib
-import P.SpecialClosureComplexity.AdicRootDecompositions.RelativeInequalityAt
+import P.SpecialClosureComplexity.AdicRootDecompositions.StabilizerIndexBound
 
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.AdicIndexBounds
 open Matrix PureShimura.L LieModule LieAlgebra
 
-section SchemeSetting
+section Auxiliary
 variable {n : ℕ} (L : LieLattice n)
 
 def FderivIdentityFiniteDimensional_2 (_L : LieLattice n) : Type := Fin n → ℂ
@@ -72,7 +72,7 @@ theorem FderivIdentityFiniteDimensional_2.lieAlgebraIsKilling_5 (hk : (isKilling
   · intro h y _
     rw [(LieSubmodule.mem_bot x).1 h, map_zero]
 
-end SchemeSetting
+end Auxiliary
 
 section Decomp
 variable {n : ℕ} (L : LieLattice n)

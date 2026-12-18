@@ -62,8 +62,8 @@ theorem distBound_228 (x : (Fin (q + 1) → Bool) → X) : distInProof_8 x ≤ d
 theorem distLeDistUpdate (x : (Fin q → Bool) → X) : distInProof_8 x ≤ distUpdate x := by
   induction q with
   | zero =>
-    have statement_eq_proof_type (s : Fin 0 → Bool) : (fun i => !s i) = s := Subsingleton.elim _ _
-    simp [distInProof_8, distUpdate, statement_eq_proof_type]
+    have argumentInProof_159 (s : Fin 0 → Bool) : (fun i => !s i) = s := Subsingleton.elim _ _
+    simp [distInProof_8, distUpdate, argumentInProof_159]
   | succ q ih =>
     have step := distBound_228 x
     rw [distUpdateIdentity]

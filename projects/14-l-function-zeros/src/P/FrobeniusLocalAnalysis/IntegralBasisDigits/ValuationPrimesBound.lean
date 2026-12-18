@@ -19,12 +19,12 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-private theorem toExtInProof_15 {w : QuantitativeImpl.PairMemDomUpperData L} {ρ ρ' o o' : ℝ} {z : w.W.M.F} (h : subringPadicAlgCl w.toExt ρ o z) (hρ : ρ ≤ ρ')
+private theorem toExtInProof_15 {w : GaloisPrimeEstimates.PairMemDomUpperData L} {ρ ρ' o o' : ℝ} {z : w.W.M.F} (h : subringPadicAlgCl w.toExt ρ o z) (hρ : ρ ≤ ρ')
     (ho : o ≤ o') : subringPadicAlgCl w.toExt ρ' o' z := by
   obtain ⟨z', hz', hd⟩ := h
   exact ⟨z', StepCondition.mono hz' hρ, hd.trans ho⟩
 
-private theorem toExtCard {w : QuantitativeImpl.PairMemDomUpperData L} {σ : Type} (s : Finset σ) (u : σ → w.W.M.F) {ρ o : ℝ}
+private theorem toExtCard {w : GaloisPrimeEstimates.PairMemDomUpperData L} {σ : Type} (s : Finset σ) (u : σ → w.W.M.F) {ρ o : ℝ}
     (h : ∀ i ∈ s, subringPadicAlgCl w.toExt ρ o (u i)) : subringPadicAlgCl w.toExt (s.card * ρ) (s.card * o) (boxSum s u) := by
   have key : ∀ l : List σ, (∀ i ∈ l, subringPadicAlgCl w.toExt ρ o (u i)) →
       subringPadicAlgCl w.toExt (l.length * ρ) (l.length * o) ((l.map u).foldr (· ⊞₂ ·) 0) := by
@@ -45,7 +45,7 @@ private theorem toExtCard {w : QuantitativeImpl.PairMemDomUpperData L} {σ : Typ
   rw [← Finset.length_toList s]
   exact key _ fun i hi => h i (Finset.mem_toList.mp hi)
 
-private theorem spanEqZero_2 {w : QuantitativeImpl.PairMemDomUpperData L} {σ : Type} (s : Finset σ) (u : σ → w.W.M.F)
+private theorem spanEqZero_2 {w : GaloisPrimeEstimates.PairMemDomUpperData L} {σ : Type} (s : Finset σ) (u : σ → w.W.M.F)
     (h : ∀ i ∈ s, (u i).firstMoment = 0) : (boxSum s u).firstMoment = 0 := by
   have key : ∀ l : List σ, (∀ i ∈ l, (u i).firstMoment = 0) → ((l.map u).foldr (· ⊞₂ ·) 0).firstMoment = 0 := by
     intro l
@@ -58,7 +58,7 @@ private theorem spanEqZero_2 {w : QuantitativeImpl.PairMemDomUpperData L} {σ : 
   unfold boxSum
   exact key _ fun i hi => h i (Finset.mem_toList.mp hi)
 
-private theorem distBound_15 {w : QuantitativeImpl.PairMemDomUpperData L} (x y : w.W.M.F) : radius x ≤ radius y + dist x y := by
+private theorem distBound_15 {w : GaloisPrimeEstimates.PairMemDomUpperData L} (x y : w.W.M.F) : radius x ≤ radius y + dist x y := by
   have h0 : ∀ z : w.W.M.F, radius z = dist 0 z := fun z => by rw [← distIdentity_4 (0 : w.W.M.F) z, xIdentity]
   rw [h0 x, h0 y, dist_comm x y]
   exact dist_triangle _ _ _

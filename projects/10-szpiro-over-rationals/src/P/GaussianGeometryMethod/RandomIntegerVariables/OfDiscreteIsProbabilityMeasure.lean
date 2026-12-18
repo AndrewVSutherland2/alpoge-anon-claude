@@ -1,6 +1,6 @@
 import P.GaussianGeometryMethod.RandomIntegerVariables.SubmoduleConditionZSubmodule
 import P.GaussianGeometryMethod.RandomIntegerVariables.LocProductSubmodules
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 open MeasureTheory
 open scoped NNReal BigOperators
@@ -79,7 +79,7 @@ theorem inlInrAbsNonneg : SubmoduleDependsOnCondition_2 := by
   refine ⟨fun β => ?_, ?_⟩
   · by_cases hβ : β = α
     · rw [hβ, Function.update_self]
-      exact (ResidueGeometry.Loc.productSubmodules h.1).comp fun v : σ → ℤ => v α + f v
+      exact (ResidueGeometry.Loc.pi h.1).comp fun v : σ → ℤ => v α + f v
     · rw [Function.update_of_ne hβ]
       exact h.1 β
   have hPowEqMatrix : castGtNeSec (Function.update Z α fun ω => Z α ω + f fun β => Z β ω) = (castGtNeSec Z).map (updateInProof_8 α f) := by

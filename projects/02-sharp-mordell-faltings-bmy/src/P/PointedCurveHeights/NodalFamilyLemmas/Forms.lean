@@ -213,7 +213,7 @@ theorem valuationLtOne_92 (o : Over F W) (h0 : u ≠ 0) {a : F} (a0 : a ≠ 0) (
   exacts [a0 (matrixInProof_15 o h (by simpa [aevalIdentity_8] using e)), a1 (matrixInProof_15 o h (by simpa [aevalIdentity_8] using e)),
     valuationLtOne_97 h0 (uMemW_2 o h) e]
 
-theorem vojtaConjectureEqArithmetic (o : Over F W) (h0 : u ≠ 0) {j k : Fin 3} (h : W.valuation (aevalIdentity_8 u j) < 1)
+theorem eq_of_valuation_lt_one (o : Over F W) (h0 : u ≠ 0) {j k : Fin 3} (h : W.valuation (aevalIdentity_8 u j) < 1)
     (h' : W.valuation (aevalIdentity_8 u k) < 1) : j = k := by
   have a : W.valuation u < 1 → W.valuation (u - 1) < 1 → False := fun e e' =>
     zero_ne_one (matrixInProof_15 (u := u) o (a := 0) (b := 1) (by simpa using e) (by simpa using e'))
@@ -232,9 +232,9 @@ def ArithmeticGeneratorsCondition (u f : K) (W : ValuationSubring K) : Prop := f
 theorem subMemOneMem (hu : F⟮u⟯ = ⊤) (o : Over F W) (h0 : u ≠ 0) (h : u ∈ W) : ArithmeticGeneratorsCondition u (u * (u - 1)) W := by
   have h1 := sub_mem h (one_mem W)
   have a : W.valuation u < 1 → W.valuation (u - 1) = 1 := fun e =>
-    valuationEqOne_15 h1 fun e' => absurd (vojtaConjectureEqArithmetic (j := 0) (k := 1) o h0 e e') (by decide)
+    valuationEqOne_15 h1 fun e' => absurd (eq_of_valuation_lt_one (j := 0) (k := 1) o h0 e e') (by decide)
   have b : W.valuation (u - 1) < 1 → W.valuation u = 1 := fun e' =>
-    valuationEqOne_15 h fun e => absurd (vojtaConjectureEqArithmetic (j := 0) (k := 1) o h0 e e') (by decide)
+    valuationEqOne_15 h fun e => absurd (eq_of_valuation_lt_one (j := 0) (k := 1) o h0 e e') (by decide)
   refine ⟨mul_mem h h1, fun ⟨k, e⟩ => ?_, fun f hf H => presheafMemLocalRing ?_⟩ <;> rw [map_mul]
   · fin_cases k
     exacts [by rw [a e, mul_one]; exact e, by rw [b e, one_mul]; exact e, (valuationLtOne_97 h0 h e).elim]

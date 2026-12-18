@@ -43,7 +43,7 @@ theorem huInProof_2 {K : Type} [Field K] [CharZero K] {n g g' : ℕ} {z : Fin n 
 
 theorem langConditionGBound {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)} (h : AlgebraicIndependentAlgOfSize g P T) :
     IndexMatrixCondition (g + 1) (P.x ∘ T) :=
-  ⟨h.2.1, (LangCondition_3.gBound_2 h).trans (Nat.le_succ g), P.M + 1, by have := h.1; omega, P.x,
+  ⟨h.2.1, (PlaceLogJacobianBound.gBound_2 h).trans (Nat.le_succ g), P.M + 1, by have := h.1; omega, P.x,
     fun b => algOfSize (Nat.le_succ g) (h.2.2.1 b), P.hIntermediateFieldEqTop⟩
 
 theorem boundedDegree_33 {σ : Type} {g : ℕ} {p : MvPolynomial σ ℤ} (m : σ →₀ ℕ) (hp : p = monomial m 1)
@@ -63,7 +63,7 @@ theorem liftCondition_43 : LiftCondition_32 := by
   have hgood := hG.1
   have hupImpl : ∀ i, g ≤ G^[i] g := fun i => hgood.bLePow i g
   have hg1 : ∀ i, 1 ≤ i → g + 1 ≤ G^[i] g := fun i hi => by have := hgood.addLeMax i g; omega
-  have hn : P.n ≤ g := LangCondition_3.gBound_2 logHeightInProof_8
+  have hn : P.n ≤ g := PlaceLogJacobianBound.gBound_2 logHeightInProof_8
   let E := LiftLangCondition_3.indepInProof_4 P T logHeightInProof_8.2.1
   have hcard : Fintype.card E.τ = P.n := Fintype.card_fin _
   have hMapZeroDistinct_2 : arithmeticEqMvPolynomial P.aevalEqPolynomial u ≠ 0 := fun h => hJ0Impl (by rw [pairIdentity_4, h, zero_div])

@@ -7,7 +7,7 @@ public import P.GaloisReductionEstimates.LiftingModels.HuMove
 public import P.GaloisReductionEstimates.CoordinateRenamings.PairwiseLeFoldr
 public import P.GaloisReductionEstimates.LiftingModels.Indep
 public import P.GaloisReductionEstimates.AlgebraicWitnessBounds.IndepGtSub
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MoveMulUnionComm
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
@@ -25,9 +25,9 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.EqSelfIffTrueSubRightInjTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
-open ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ArithmeticProofFramework.ResidueGeometry.LevelLift ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.DisjointBiUnionLeftDisjointBiUnionTheory ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.SubLeftApplyOfSurjectiveTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.EqSelfIffTrueSubRightInjTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ArithmeticProofFramework.ResidueGeometry.LevelLift ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.DisjointBiUnionLeftDisjointBiUnionTheory ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.SubLeftApplyOfSurjectiveTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -43,9 +43,9 @@ theorem locInProof_25 {Γ Δ : Type} {Z : MixedSampleSpace → Γ} {Z' : MixedSa
   obtain ⟨I, hI⟩ := hZImpl
   exact ⟨I, fun o o' hIsOpenIdentity => h o o' (hI hIsOpenIdentity)⟩
 
-theorem updateBound_2 (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {sc : UltrafilterTendstoAtTopRepData} {ν : Type} [Fintype ν] [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ}
-    [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof)
-    (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (hX : IsUniformLocal fun o γ => X γ o) {x y : ν} (hxy : x ≠ y) (hAlgebraicNumbersDivisibility : quantitativeInProof p ∣ AlgebraicNumbersImpl y)
+theorem updateBound_2 (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {sc : UltrafilterTendstoAtTopRepData} {ν : Type} [Fintype ν] [DecidableEq ν] {argumentInProof_130 : ν → ℕ}
+    [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ} (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
+    (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (hX : IsUniformLocal fun o γ => X γ o) {x y : ν} (hxy : x ≠ y) (hAlgebraicNumbersDivisibility : quantitativeInProof p ∣ argumentInProof_130 y)
     {κ : Type} [Fintype κ] [DecidableEq κ] (pos : κ → ν) (hpos : Function.Injective pos) (α₀ : κ)
     (hα₀ : pos α₀ = x) (hy : y ∉ Set.range pos) (s : κ → ℝ≥0) :
     (w.surjectiveIffValuation p).b (Λ.mvPolynomialEqAeval X) ((w.surjectiveIffValuation p).isUnitIffEval (normLeBoundedContinuousFunction w.W (Function.update (fun α => submoduleInProof_48 p (X (pos α))) α₀
@@ -63,7 +63,7 @@ theorem updateBound_2 (w : PairMemDomUpperData L) (p : valuationSubringInProof L
   set D : MixedSampleSpace → AlgebraicClosureZMod p.1.P := fun o => submoduleInProof_48 p (X x) o - submoduleInProof_48 p (X y) o with hD
   set Z₁ : κ → MixedSampleSpace → AlgebraicClosureZMod p.1.P := Function.update (fun α => submoduleInProof_48 p (X (pos α))) α₀ D with dependsOnInProof_15
   set Z₂ : κ → MixedSampleSpace → AlgebraicClosureZMod p.1.P := Function.update (fun α => submoduleInProof_48 p (X (pos α))) α₀ (submoduleInProof_48 p (X y)) with hZNotMemLattice
-  set Z' : κ → MixedSampleSpace → Option (expIdentity w.D (AlgebraicNumbersImpl x)) := fun α o => if α = α₀ then some (X x o) else none with hZ'
+  set Z' : κ → MixedSampleSpace → Option (expIdentity w.D (argumentInProof_130 x)) := fun α o => if α = α₀ then some (X x o) else none with hZ'
   let S : κ → Finset ν := fun α => if α = α₀ then {x, y} else {pos α}
   have hS : Pairwise fun α β => Disjoint (S α) (S β) := by
     intro α β hαβ
@@ -154,8 +154,8 @@ theorem updateBound_2 (w : PairMemDomUpperData L) (p : valuationSubringInProof L
     congr 1
     exact leAntisymmSetoidBoundEq (fun o o' h => congrArg some h) (fun o o' h => Option.some_injective _ h)
   have he : normLeBoundedContinuousFunction w.W Z₁ s ⊞₂ s α₀ • B.top w.W = normLeBoundedContinuousFunction w.W Z₂ s ⊞₂ s α₀ • B.top w.W := by
-    rw [← hTopIdentity_13, ← ZeroFreeHalfPlane.Field.QuantitativeImpl.haveIToExtGt (h := w.toSubmoduleMaskElimMaskData) Z₁ Z' hP₁ hi₁ s,
-      ← ZeroFreeHalfPlane.Field.QuantitativeImpl.haveIToExtGt (h := w.toSubmoduleMaskElimMaskData) Z₂ Z' hP₂ hi₂ s]
+    rw [← hTopIdentity_13, ← ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.haveIToExtGt (h := w.toSubmoduleMaskElimMaskData) Z₁ Z' hP₁ hi₁ s,
+      ← ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.haveIToExtGt (h := w.toSubmoduleMaskElimMaskData) Z₂ Z' hP₂ hi₂ s]
     unfold normLeBoundedContinuousFunction
     refine LevelLift.spanIdentity fun j _ => ?_
     by_cases hj : j = α₀
@@ -233,14 +233,14 @@ theorem updateBound_2 (w : PairMemDomUpperData L) (p : valuationSubringInProof L
       (Finset.univ : Finset ν).toList)
   obtain ⟨ihInProof_2, hTopInProof_48⟩ := topInProof_25 w.toSubmoduleMaskElimMaskData B hs0 hkx
   have hTopIdentity_21 := (topInProof_25 w.toSubmoduleMaskElimMaskData B hs0 hTInProof).2
-  have hx : ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition w.toSubmoduleMaskElimMaskData (normLeBoundedContinuousFunction w.W Z₁ s) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.locUnfold Z₁ (locLoc_3 hX Z₁ S hS hEqSelfIffTrue_2) s
-  have hx' : ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition w.toSubmoduleMaskElimMaskData (normLeBoundedContinuousFunction w.W Z₂ s) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.locUnfold Z₂ (locLoc_3 hX Z₂ S hS hEqSelfIffTrue) s
-  have hT : ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition w.toSubmoduleMaskElimMaskData (s α₀ • B.top w.W) := by
+  have hx : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition w.toSubmoduleMaskElimMaskData (normLeBoundedContinuousFunction w.W Z₁ s) :=
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.locUnfold Z₁ (locLoc_3 hX Z₁ S hS hEqSelfIffTrue_2) s
+  have hx' : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition w.toSubmoduleMaskElimMaskData (normLeBoundedContinuousFunction w.W Z₂ s) :=
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.locUnfold Z₂ (locLoc_3 hX Z₂ S hS hEqSelfIffTrue) s
+  have hT : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition w.toSubmoduleMaskElimMaskData (s α₀ • B.top w.W) := by
     rw [htop]
-    exact (ZeroFreeHalfPlane.Field.QuantitativeImpl.setoidKer_2 (hXLeExp x).1).smul _
-  have hT' : ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition w.toSubmoduleMaskElimMaskData (s α₀ • B.existsCharZeroIsAlgClosed w.W) := (ZeroFreeHalfPlane.Field.QuantitativeImpl.renamingConditionSubmodule B).smul _
-  exact ZeroFreeHalfPlane.Field.QuantitativeImpl.hxHTLe p hx hx' hT hT' ihInProof_2 he hTopInProof_48 hTopIdentity_21 hValueNonneg_23
+    exact (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.setoidKer_2 (hXLeExp x).1).smul _
+  have hT' : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition w.toSubmoduleMaskElimMaskData (s α₀ • B.existsCharZeroIsAlgClosed w.W) := (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.renamingConditionSubmodule B).smul _
+  exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.hxHTLe p hx hx' hT hT' ihInProof_2 he hTopInProof_48 hTopIdentity_21 hValueNonneg_23
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.EqSelfIffTrueSubRightInjTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.EqSelfIffTrueSubRightInjTheory

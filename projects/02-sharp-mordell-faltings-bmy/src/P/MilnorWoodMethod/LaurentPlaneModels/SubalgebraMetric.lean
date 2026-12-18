@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 def subalgebraBall (r : ℝ) : Subalgebra ℂ (ball (0 : ℂ) r → ℂ) where
   carrier := {f | ∃ F : ℂ → ℂ, DifferentiableOn ℂ F (ball 0 r) ∧ ∀ p, f p = F p}

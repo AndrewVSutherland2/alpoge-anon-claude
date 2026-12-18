@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.DirEdge
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers.ArithmeticBoundConditionCondition
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.TwoAdicEighthPowers Arithmetic.TwoAdicEighthPowers.elimInProof_16 Arithmetic.TwoAdicEighthPowers.StdElimCondition Arithmetic.TwoAdicEighthPowers.SupportMonomialCondition_2 Arithmetic.TwoAdicEighthPowers.AlgEtaleCoordinatesCondition
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.TwoAdicEighthPowers Arithmetic.TwoAdicEighthPowers.elimInProof_16 Arithmetic.TwoAdicEighthPowers.StdElimCondition Arithmetic.TwoAdicEighthPowers.SupportMonomialCondition_2 Arithmetic.TwoAdicEighthPowers.AlgEtaleCoordinatesCondition
 
 variable {K F : Type} [NormedField K] [Field F] [Algebra K F] {D : Derivation K F F}
 local notation "ι" => algebraMap K F
@@ -115,9 +115,9 @@ theorem elimGtSubmodule (hN : ∀ x, InfDetFinDimData K (C.S x).finsuppStrictBou
   change (C.S x'.1).w d' m = max 1 ((C.S x'.1).w d' t) ∧ ∃ c : K,
     (C.S x.1).w d (submoduleInProof_94 (C.S x.1).δ0 / m ^ k - ι c) < 1 ∧ (C.S x'.1).w d' (submoduleInProof_94 (C.S x'.1).δ0 / m ^ k - ι c) < 1
   have m0 : m ≠ 0 := by rcases hm' with rfl | rfl; exacts [one_ne_zero, ht0Impl]
-  have scaledMinorValuationRatio : (C.S x.1).w d m ≠ 0 := (Valuation.ne_zero_iff _).2 m0
+  have aevalEqZero : (C.S x.1).w d m ≠ 0 := (Valuation.ne_zero_iff _).2 m0
   have start : (C.S x.1).w d (submoduleInProof_94 (C.S x.1).δ0 / m ^ k) ≤ 1 := by
-    rw [map_div₀, map_pow, div_le_one₀ (pow_pos (zero_lt_iff.2 scaledMinorValuationRatio) _), hI]
+    rw [map_div₀, map_pow, div_le_one₀ (pow_pos (zero_lt_iff.2 aevalEqZero) _), hI]
     exact submoduleLeMax hF hθ ht0Impl htbImpl hb x.2 d
   obtain ⟨c, hcvImpl⟩ := (C.S x.1).value d _ start
   have hc1 : ‖c‖ ≤ 1 := by

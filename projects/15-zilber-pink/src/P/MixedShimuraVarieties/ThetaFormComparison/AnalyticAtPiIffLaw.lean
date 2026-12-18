@@ -75,7 +75,7 @@ theorem expEqC (a : SubmoduleFrameSubalgebraEmbGraphData) (auImpl : SubfieldCoun
   rw [nsmul_eq_mul, Finset.card_fin]
   exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 sr.1) (by positivity)
 
-theorem inlLeExp (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (finrankEqProd : PtsTailGtCondition) : DynamicalSettingImpl := by
+theorem inlLeExp (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (finrankEqProd : PtsTailGtCondition) : FormZerosInThetaHypersurface := by
   intro n D μ₀ h₀ g r B 𝔲 e M κ _ t Λ Γ a₁ a₂ j b 𝒥 factorialBoundIdentity l1 l2Impl expLeNorm sr fs sc lw sp δ F ⟨k, kl, s, f, pairIdentity, f2⟩ μ₁ m₁ subfieldInProof_4
   obtain ⟨q, σ, N⟩ := finrankEqProd n D μ₀ h₀ g r B 𝔲 e
   obtain ⟨f, hf, f2⟩ : ∃ f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ, (∀ χ ∈ s, matrixInProof_38 δ χ ∧ IsForm D μ₀ Γ k χ (f χ)) ∧

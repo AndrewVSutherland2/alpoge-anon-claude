@@ -52,7 +52,7 @@ def EvenCarrierMatrixDetCondition : Prop := SiegelNumberFieldCondition M₀ fun 
   D ≠ 0 ∧ ∀ w : _ → L, ArithmeticAbelianHeightsCondition i D w →
     (g + 2 - 1 / (n + 1 : ℝ)) * logHeight y ≤ logHeight w + G (g + n + M) * finrank ℚ L
 
-def PositivityImpl : Prop := SiegelNumberFieldCondition M₀ fun g n M τ L _ _ i y => ∀ (H : EvenCarrier g M → Fin g → L)
+def FormHeightLowerBound : Prop := SiegelNumberFieldCondition M₀ fun g n M τ L _ _ i y => ∀ (H : EvenCarrier g M → Fin g → L)
   (Λ : Matrix (Fin g) (Fin g) ℂ), (∀ e, prodCexp_4 τ e = (i ∘ H e) ᵥ* Λ) → ∀ D ≤ 2 * g ^ 3,
     MvPolynomialIsHomogeneousCondition_10 H D ((D - 1 / (n + 1 : ℝ)) * logHeight y - G (g + n + M) * finrank ℚ L)
 
@@ -109,14 +109,14 @@ def arithmeticAbelianHeights_60 (g n : ℕ) : ℕ := 100 * (g + 1) ^ 8 * (n + 1)
 
 def LiftPositivityCondition_3 : Prop := MvPolynomialTotalDegreeCondition_20 M₀ ∧ ∀ G G', ClosedConditionDimCondition 1 G G' → NumberFieldAlgebraMapCondition_8 M₀ G' ∧ EvenCarrierMatrixDetCondition M₀ G'
 def LiftPositivityCondition : Prop := ∀ M₁ G G', Lift G G' → MvPolynomialTotalDegreeCondition_20 M₁ → NumberFieldAlgebraMapCondition_8 M₁ G → EvenCarrierMatrixDetCondition M₁ G →
-  PositivityImpl (fun g n => M₁ g (arithmeticAbelianHeights_60 g n)) G'
+  FormHeightLowerBound (fun g n => M₁ g (arithmeticAbelianHeights_60 g n)) G'
 def LiftSizedConditionCondition_3 : Prop := ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_321 G'
 def LiftSizedConditionCondition_2 : Prop := ∀ G G', Lift G G' → SizedCondition G'
 def LiftPositivityCondition_4 : Prop := ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_8 G → LinearOrderFamCondition G → ConeRankCondition G'
 def LiftPositivityCondition_5 : Prop := IsNoetherianRingCharZeroCondition → PrimeCharPCondition_138 → ConeCondition_6 →
   ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_8 G → ConeRankCondition G → ArithmeticAbelianHeightsCondition_381 G'
 def LiftPositivityCondition_2 : Prop := DerivationMvPolynomialCondition_3 → ∀ M₁ M₂ M₃ G G', Lift G G' →
-  (ArithmeticAbelianHeightsCondition_32 M₁ fun g n M d => G (g + n + M) * d) → EvenCarrierMatrixDetCondition M₂ G → PositivityImpl M₃ G →
+  (ArithmeticAbelianHeightsCondition_32 M₁ fun g n M d => G (g + n + M) * d) → EvenCarrierMatrixDetCondition M₂ G → FormHeightLowerBound M₃ G →
     SpaceBallCondition (fun g n => M₁ g n * M₂ g n * M₃ g n) G'
 def LiftSizedConditionCondition : Prop := MatrixSiegelCondition_47 → ModelConditionCondition → ∀ M₁ M₂ G G', Lift G G' → (∀ g n, 2 ≤ g → 0 < M₂ g n) →
   ArithmeticAbelianHeightsCondition_130 G M₁ → ArithmeticAbelianHeightsCondition_321 G → SizedCondition G → ArithmeticAbelianHeightsCondition_381 G → SpaceBallCondition M₂ G → BelowCondition G →

@@ -20,7 +20,7 @@ open Classical
 
 structure OrderReductionHypotheses (ce c : ℕ) (Θ B x : ℝ) (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) (σ : Type) [Fintype σ] (q q₁ q₁' q₂ q₃ : ℕ)
     (a b : σ → MatrixInProof) (m r : ℕ) (k₀ : ℤ) (D R o e U δ δ₁ subringInProof_5 neZeroSubring em : ℝ) : Prop where
-  isDedekindDomainNeIsIntegral : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c B x sc h
+  scales : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c B x sc h
   step : PowLeNamesEtaBoxData c Θ sc h η (Fintype.card σ)
   natAbsLeSubgroup : (m : ℝ) ≤ sc.n
   r_le : (r : ℝ) ≤ sc.n

@@ -240,7 +240,7 @@ theorem minpolyIdentityLeFinrank (D : Dt) (U : CoeffConstantZeroCondition D.n) (
 end IsLeastCondition
 
 open IsLeastCondition in
-theorem optionEquivLeftEqZero (lv : F.CanonicalHeightsImpl) (dimInProof_2 : F.LieValuationPrimesCondition) (keyHconn : MvPolynomialIsConnectedCondition_2) (subgroupZMod_3 : SubringSubmoduleConditionCondition) : SubmoduleCondition_7 := by
+theorem optionEquivLeftEqZero (lv : F.MemCongruenceSubgroupIff) (dimInProof_2 : F.LieValuationPrimesCondition) (keyHconn : MvPolynomialIsConnectedCondition_2) (subgroupZMod_3 : SubringSubmoduleConditionCondition) : SubmoduleCondition_7 := by
   intro D c M a ρ TotalDegreeValuationSubringCondition matrixInProof_24 h₁ h₂ hg d e _ _ h S Γ hcov hconn
   obtain ⟨R, r1, r2⟩ := subgroupZMod_3 D c M a ρ TotalDegreeValuationSubringCondition matrixInProof_24 h₁ h₂ hg
   have hX : ∀ x ∈ S, c.pt x.2.1 ∈ D.X := fun x hx => (c.bij.1 _ ((hcov.mem x hx).2 1 (one_mem _))).1

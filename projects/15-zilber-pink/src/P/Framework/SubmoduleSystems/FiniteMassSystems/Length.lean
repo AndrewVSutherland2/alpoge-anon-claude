@@ -165,9 +165,9 @@ theorem algebraMapIdentity_119 (t : Matrix κ ι K) (A : M.Sub ι) :
     boundedLatticeHomSub_4 K' M κ (A.map t) = (boundedLatticeHomSub_4 K' M ι A).map (t.map (algebraMap K K')) :=
   Subtype.ext (arithmeticActionIdentity_57 t A)
 
-theorem comapSubmoduleIdentity_39 (t : Matrix κ ι K) (B : M.Sub κ) :
+theorem comapIdentity_39 (t : Matrix κ ι K) (B : M.Sub κ) :
     boundedLatticeHomSub_4 K' M ι (B.comap t) = (boundedLatticeHomSub_4 K' M κ B).comap (t.map (algebraMap K K')) :=
-  Subtype.ext (comapSubmoduleEqComap_2 t B)
+  Subtype.ext (comapEqComap_2 t B)
 
 theorem cardIdentity_87 {F : IntermediateField K K'} {n : Type} [Fintype n] [DecidableEq n]
     {b : Module.Basis n K F}

@@ -152,8 +152,8 @@ def ExplicitInequalitiesImpl : Prop := ∀ e C, CosSinDistCondition e C → Abel
     ∀ c, AbelianSetting.CharZeroIntermediateFieldCondition_2 c → IsDenseSubmoduleCondition_3 fun g d => hcoeffHnorm_3 e C g d * (c (g, d, 1) + 1)
 
 def PairFilterLogUpdateCommData : Prop := ∀ e C : ℕ → ℕ → ℕ, (Computable₂ e → Computable₂ C → Computable₂ (hcoeffHnorm_3 e C)) ∧
-  ∀ G, ClosedImpl.ValuationCondition G → (∀ t n, e t n ≤ G (t + n)) → (∀ t n, C t n ≤ G (t + n)) →
-    ∀ g d, hcoeffHnorm_3 e C g d ≤ ClosedImpl.jump^[3] G (g + d)
+  ∀ G, IterateBounds.ValuationCondition G → (∀ t n, e t n ≤ G (t + n)) → (∀ t n, C t n ≤ G (t + n)) →
+    ∀ g d, hcoeffHnorm_3 e C g d ≤ IterateBounds.jump^[3] G (g + d)
 
 open AbelianSetting in
 def RealCondition_7 : Prop := ∀ c c' : ℕ → ℕ → ℕ, (∀ g d, c g d ≤ c' g d) → (AbelianVarietyCondition_2 c → AbelianVarietyCondition_2 c') ∧

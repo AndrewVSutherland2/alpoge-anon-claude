@@ -33,7 +33,7 @@ private theorem powBoundInProof_6 {G : ℕ → ℕ} (hG : ValuationCondition G) 
   monotone_nat_of_le_succ (f := fun j => G^[j] b)
     (fun j => by simpa only [Function.iterate_succ_apply'] using bBound_2 hG _) existsDenCast
 
-private theorem existsSizedSubmodule (hE : CharZeroExceptionalCondition_2) {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : HeightTransferImpl G)
+private theorem existsSizedSubmodule (hE : CharZeroExceptionalCondition_2) {G : ℕ → ℕ} (hG : ValuationCondition G) (hT : AlgebraicTransitivity G)
     (hC : PrimeCharPCondition_92 G) {ι F : Type} [Fintype ι] [DecidableEq ι] [Field F] [CharZero F] {g : ℕ}
     {S : Set (MvPolynomial ι ℤ)} {D : MvPolynomial ι ℤ} {t : ι → F} (hι : card ι ≤ g)
     (hS : BoundedDegreeCondition_7 g S) (hD : Bounded g D) (ht : AevalCondition_7 S t) (hDt : aeval t D ≠ 0)

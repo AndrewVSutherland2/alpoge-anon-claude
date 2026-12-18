@@ -236,7 +236,7 @@ theorem mvPolynomialIff (eta : UniformBounds.ValuationSubringPolynomialCondition
   exact UnreachableTacticUnusedTacticTheory.mvPolynomialIffMatrix natDegreeBound.2.1 natDegreeBound.2.2 (f.tb.1.ne_zero i) δ (fun c => q _ (.inl ⟨c, rfl⟩)) (fun l => q _ (.inr ⟨l, rfl⟩)) _ c.2 p
 variable (addBound_2 : TorsionValuationSubringCondition) (fin : UniformBounds.MvPolynomialEvalCondition_4) (evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition) (ge : NumberFieldHeightOneSpectrum k K) (fr : LeadInlCarrier F j) (f : subringInProof_4 z D) (f' : subringInProof_4 (j ∘ z) D')
 include addBound_2 fin evalEqSum ge fr f f'
-theorem transitionMapImpl (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (eta : UniformBounds.ValuationSubringPolynomialCondition) (existsMvPolynomialTotalDegree : UniformBounds.IsIntegralComapCondition) {a : K} (h : j a ∈ ratFuncSubmodule D' m) : a ∈ ratFuncSubmodule D m := submoduleIff_5.2 fun valuationSubringRatFunc_4 comapInProof => by
+theorem transitionMapImpl (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (eta : UniformBounds.ValuationSubringPolynomialCondition) (existsMvPolynomialTotalDegree : UniformBounds.IsIntegralComapCondition) {a : K} (h : j a ∈ ratFuncSubmodule D' m) : a ∈ ratFuncSubmodule D m := submoduleIff_5.2 fun valuationSubringRatFunc_4 comapInProof => by
   have cF := zeroLocusGt k F
   obtain ⟨ge', li, -⟩ := evalEqSum.1 k F L K j f.fg ge fr
   rcases valuationIff k K f.fg σ z D f valuationSubringRatFunc_4 comapInProof with t | ⟨u, i, natDegreeBound, un⟩
@@ -315,7 +315,7 @@ theorem nontrivialTensorProduct [IsAlgClosed F] {g : L} (h : g ∈ ratFuncSubmod
   refine morSubalgebraEndGt _ st g h ?_
   rw [← inv_mul_cancel_left₀ z g, ← map_inv₀]
   exact mul_mem (Algebra.subset_adjoin ⟨_, rfl⟩) (mem_div_iff_forall_mul_mem.1 t g h)
-theorem rangeEqIdeal (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (eta : UniformBounds.ValuationSubringPolynomialCondition) (existsMvPolynomialTotalDegree : UniformBounds.IsIntegralComapCondition) : ratFuncSubmodule D' m = span F (j '' ratFuncSubmodule D m) := by
+theorem rangeEqIdeal (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (eta : UniformBounds.ValuationSubringPolynomialCondition) (existsMvPolynomialTotalDegree : UniformBounds.IsIntegralComapCondition) : ratFuncSubmodule D' m = span F (j '' ratFuncSubmodule D m) := by
   refine le_antisymm (fun g h => ?_) (span_le.2 ?_)
   swap
   · rintro _ ⟨g, h, rfl⟩

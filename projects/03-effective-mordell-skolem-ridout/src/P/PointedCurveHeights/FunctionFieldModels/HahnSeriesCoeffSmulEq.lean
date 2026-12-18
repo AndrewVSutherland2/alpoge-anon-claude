@@ -39,7 +39,7 @@ theorem fMemAlgebraMap {g : ℕ} (h : AlgebraMapRangeCondition k K g) {f : K}
 variable (j : K →ₐ[k] k⸨X⸩)
 
 theorem algebraMapEqZero_4 (a : k) : (j (algebraMap k K a)).order = 0 := by
-  rw [j.commutes, GenusImpl.algebraMapEqHahnSeries]
+  rw [j.commutes, PointedCurveNormalForms.algebraMapEqHahnSeries]
   exact HahnSeries.order_C
 
 theorem orderIdentity_4 {f h : K} (hf : f ≠ 0) (hh : h ≠ 0) : (j (f * h)).order = (j f).order + (j h).order := by
@@ -83,12 +83,12 @@ theorem mvPolynomialEqAeval_7 {y : K} (hy : 0 ≤ (j y).order) :
     ∃ a, y = algebraMap k K a ∨ 0 < (j (y - algebraMap k K a)).order := by
   refine ⟨(j y).coeff 0, or_iff_not_imp_left.2 fun h => ?_⟩
   refine (HahnSeries.le_order_iff_forall (i := 1) ((map_ne_zero j).2 (sub_ne_zero.2 h))).2 fun i hi => ?_
-  rw [map_sub, j.commutes, GenusImpl.algebraMapEqHahnSeries, HahnSeries.coeff_sub, HahnSeries.coeff_single]
+  rw [map_sub, j.commutes, PointedCurveNormalForms.algebraMapEqHahnSeries, HahnSeries.coeff_sub, HahnSeries.coeff_single]
   split_ifs with h0
   · simp [h0]
   · simp [(orderIffCoeff_3 _).1 hy i (by omega)]
 
 theorem hahnSeriesCoeffSmulEq (a : k) (f : K) : j (a • f) = a • j f := by
-  rw [Algebra.smul_def, map_mul, j.commutes, GenusImpl.algebraMapIdentity_7]
+  rw [Algebra.smul_def, map_mul, j.commutes, PointedCurveNormalForms.algebraMapIdentity_7]
 
 end Arithmetic.MilnorWood.Field

@@ -25,15 +25,15 @@ theorem renamingInProof_2 {N : Type} [CoordinateAlphabet N] [DecidableEq N] {g :
 
 variable {I : Finset BinaryIndex} {E : Finset ℝ}
 
-theorem localMove {x : PartitionPath BinaryIndex} (hx : LocalImpl I E x) {g : Equiv.Perm (SampleSpace BinaryIndex)} (hg : Renaming g I) :
-    LocalImpl I E (x.move g) := by
+theorem localMove {x : PartitionPath BinaryIndex} (hx : IsStepFiltration I E x) {g : Equiv.Perm (SampleSpace BinaryIndex)} (hg : Renaming g I) :
+    IsStepFiltration I E (x.move g) := by
   have h := ElimCondition.moveInProof_3 hx.2.1 hg (renamingInProof_2 hg)
   refine ⟨⟨⟨I, h⟩, fun t ht => ?_⟩, h, hx.2.2.1, fun s t hs hst he => ?_⟩
   · rw [PartitionPath.move, hx.1.2 t ht]
     exact (ElimCondition.elimInr_8 g).map_bot
   · rw [PartitionPath.move, PartitionPath.move, hx.2.2.2 s t hs hst he]
 
-theorem localInProof {x x' : PartitionPath BinaryIndex} (hx : LocalImpl I E x) (hx' : LocalImpl I E x') : LocalImpl I E (x.add x') := by
+theorem localInProof {x x' : PartitionPath BinaryIndex} (hx : IsStepFiltration I E x) (hx' : IsStepFiltration I E x') : IsStepFiltration I E (x.add x') := by
   have neg : ∀ t ≤ 0, x.add x' t = ⊥ := fun t ht => by simp [PartitionPath.add, ht, hx.1.2 t ht, hx'.1.2 t ht]
   have pos : ∀ t, 0 < t → x.add x' t = x t ⊓ x' t := fun t ht => ite_eq_right ht.not_ge
   have h : (x.add x').IsFiltrationOn I :=

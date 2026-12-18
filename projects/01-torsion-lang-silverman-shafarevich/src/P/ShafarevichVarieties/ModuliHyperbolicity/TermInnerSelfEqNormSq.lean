@@ -18,7 +18,7 @@ theorem subIff.proj {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℂ S] 
     exact norm_nonneg _
   · exact le_of_mul_le_mul_right (by rwa [← sq]) p
 
-theorem subIff.ackBound {B T s δ : ℝ} (constantZeroImpl : 0 ≤ B) (s0 : 0 ≤ s) (d0 : 0 ≤ δ) (d1 : δ ≤ 1 / 4) (hT : T ≤ 2 * δ * B)
+theorem subIff.ackBound {B T s δ : ℝ} (argumentInProof_141 : 0 ≤ B) (s0 : 0 ≤ s) (d0 : 0 ≤ δ) (d1 : δ ≤ 1 / 4) (hT : T ≤ 2 * δ * B)
     (hs : s ≤ 7 / 3 * δ ^ 2 * B) : (T + s) ^ 2 ≤ T ^ 2 + 20 * δ ^ 3 * B ^ 2 := by
   have p : 0 ≤ δ ^ 3 * B ^ 2 := by positivity
   have h1 : T * s ≤ 2 * δ * B * (7 / 3 * δ ^ 2 * B) := mul_le_mul hT hs s0 (by positivity)
@@ -32,7 +32,7 @@ theorem smallConstantZeroMap : NormedAddCommGroupInnerProduct_4 → NormedAddCom
   obtain ⟨s2, n2Impl⟩ := powerSeriesEqTeichmuller S h.matrixGeneralLinearGroup h₁.matrixGeneralLinearGroup _ _ _ _ _ _ δ N.matrixGeneralLinearGroup β hβ
   have d0 := N.nonneg
   have d1 := N.small
-  have constantZeroImpl := norm_nonneg β
+  have argumentInProof_141 := norm_nonneg β
   have t0 : ∀ (g : ConeFintypeDecEqLabelData S) B, g.term B 0 β = β := fun g B => by simp [ConeFintypeDecEqLabelData.term]
   have lv : ∀ (X Y : Module.End ℂ S) u, ‖u‖ ≤ valuationLeOne X Y u := fun X Y u => by
     unfold valuationLeOne
@@ -122,7 +122,7 @@ theorem smallConstantZeroMap : NormedAddCommGroupInnerProduct_4 → NormedAddCom
   rw [valuationBoundContainsSpecialLe, map_zero] at c3Impl
   rw [norm_add_sq (𝕜 := ℂ) β, inner_add_right, inner_add_right, inner_sub_right, matrixInProof_78 u b3Impl, matrixInProof_78 v a3, matrixInProof_78 R tendstoGtAtTop, ackBound_5, zero_add, zero_add,
     zero_sub, map_neg, inner_self_eq_norm_sq] at c1
-  have ofNatCond := subIff.ackBound (T := ‖u + v‖) constantZeroImpl (norm_nonneg (R - A ν)) d0 d1 (by linarith [norm_add_le u v]) (by
+  have ofNatCond := subIff.ackBound (T := ‖u + v‖) argumentInProof_141 (norm_nonneg (R - A ν)) d0 d1 (by linarith [norm_add_le u v]) (by
     have h1 := norm_sub_le R (A ν)
     have h2 := mul_le_mul_of_nonneg_left a4Impl d0
     have h3 : 0 ≤ δ ^ (n + 1 + 1) * ‖β‖ := by positivity

@@ -198,16 +198,16 @@ theorem SubmoduleSystemMatrixCondition.addLeVal (S : SubmoduleSystemMatrixCondit
   rw [mvPolynomialIdentity_11 (isHomogeneousTotalDegree _ _), mul_comm _ h, pow_mul, ← pow_sub_mul_pow (σ ^ h) i.2.le]
   ring
 omit c in
-theorem pull (boundedDegreePolynomial : SubringBaseCondition) (colIdentity : AlgebraicCoordinates.ElimMvPolynomialCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition) (relIndexNeZero : FixedLocusForms.DifferentiableContinuousCondition) (f1 : FixedLocusForms.SubringMatrixCondition_4) (zilberPinkConjectureEqToL : IsHomogeneousCondition_3) (addBoundLieClosure : AlgebraicNumbersCondition_3)
+theorem pull (boundedDegreePolynomial : SubringBaseCondition) (colIdentity : AlgebraicCoordinates.ElimMvPolynomialCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition) (relIndexNeZero : FixedLocusForms.DifferentiableContinuousCondition) (f1 : FixedLocusForms.SubringMatrixCondition_4) (argumentInProof_167 : IsHomogeneousCondition_3) (addBoundLieClosure : AlgebraicNumbersCondition_3)
     {F : ℕ → ℕ} (g : submoduleCompletion F) : MatrixPullCondition F := by
   intro D R Q s B b M m v m0 m1
   obtain ⟨β, hβ⟩ := (colIdentity D).1
   obtain ⟨cd, c⟩ := AlgebraicCoordinates.K.ex colIdentity hβ
   obtain ⟨Γ, l, k, r, u, S⟩ := s B b M v
-  obtain ⟨w, r, z, S, w1Impl, r1, va⟩ := numMemSpan cn subringInProof_501 zilberPinkConjectureEqToL addBoundLieClosure g (ofNatLeSubsemiringDep Q.sd b) v (Q.gen B b M v) l S
+  obtain ⟨w, r, z, S, w1Impl, r1, va⟩ := numMemSpan cn subringInProof_501 argumentInProof_167 addBoundLieClosure g (ofNatLeSubsemiringDep Q.sd b) v (Q.gen B b M v) l S
   exact S.addLeVal c cn subringInProof_501 relIndexNeZero boundedDegreePolynomial f1 g (Q.mono (fun _ => le_rfl) b) v.2.2 m0 m1 w1Impl r1 va
 omit c in
-theorem addBoundLieClosure (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (lieClosure : PureShimura.F.LieClosureCondition) : AlgebraicNumbersCondition_3 := by
+theorem addBoundLieClosure (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (lieClosure : PureShimura.F.LieClosureCondition) : AlgebraicNumbersCondition_3 := by
   exact fun _ _ _ _ _ => MaxSizeSynthInstanceTheory.subgroupEquivArithmeticAction lv addBound_3 mulVecLinArithmeticAction lieClosure
 
 end PureShimuraBounds.CanonicalModels.BiUnionNeUnivOfTopNotMemFinsetSumTheory

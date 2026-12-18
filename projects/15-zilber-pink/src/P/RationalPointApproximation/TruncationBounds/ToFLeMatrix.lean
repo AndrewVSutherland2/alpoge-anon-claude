@@ -16,12 +16,12 @@ noncomputable section
 namespace ZeroFreeHalfPlane.Field
 open ArithmeticProofFramework RadialMetricAction BinaryForms
 
-theorem comapSubmoduleEqAdd {K : Type} [CommRing K] {M : FiniteMassSubmoduleSystem.{0} K} {ι κ : Type} [Fintype ι] [Fintype κ]
+theorem comapEqAdd {K : Type} [CommRing K] {M : FiniteMassSubmoduleSystem.{0} K} {ι κ : Type} [Fintype ι] [Fintype κ]
     (t : Matrix κ ι K) (A : M.Sub ι) (L : M.Sub κ) :
     FiniteMassSubmoduleSystem.rank (A ⊓ L.comap t) = FiniteMassSubmoduleSystem.rank A - FiniteMassSubmoduleSystem.rank (A.map t) + FiniteMassSubmoduleSystem.rank (A.map t ⊓ L) := by
   have h1 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker t (A ⊓ L.comap t)
   have h2 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker t A
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_2] at h1
+  rw [SubmoduleSystem.Sub.comapIdentity_2] at h1
   have h3 : A ⊓ L.comap t ⊓ SubmoduleSystem.Sub.comap t ⊥ = A ⊓ SubmoduleSystem.Sub.comap t ⊥ := by
     rw [inf_assoc, inf_eq_right.2 (SubmoduleSystem.Sub.monotoneSetoid t bot_le)]
   rw [h3] at h1
@@ -33,7 +33,7 @@ theorem matrixBound_43 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K
   have h1 : (symPowMatrix g e)⁻¹ * symPowMatrix g e = 1 := Matrix.nonsing_inv_mul _ hF
   have h2 : symPowMatrix g e * (symPowMatrix g e)⁻¹ = 1 := Matrix.mul_nonsing_inv _ hF
   unfold matrixInProof_66
-  rw [← SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapSubmoduleIdentity h1 h2]
+  rw [← SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapIdentity h1 h2]
   exact le_iSup (fun e => ((𝔟.b e).comap (symPowMatrix g e)).map (trunc K q e)) e
 
 theorem toFInProof_12 {O 𝔽 : Type} [CommRing O] [Field 𝔽] [Algebra O 𝔽] {g : Matrix (Fin 2) (Fin 2) O} (hg : g.det = 1) : (toF (𝔽 := 𝔽) g).det ≠ 0 := by
@@ -69,12 +69,12 @@ theorem toFLeMatrix_2 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) {g :
     have hj : matrixInProof_66 (toF (𝔽 := 𝔽) g) (2 * n) e = toF t := supportMonomialMatrix_3 hg (2 * n) e
     have hjb : matrixInProof_66 (toZeroMatrix x) (2 * n) e = t.map ι := by
       rw [← hgx]; exact supportMonomialIdentity_7 ι hg (2 * n) e
-    have e1 := comapSubmoduleEqAdd (toF (𝔽 := 𝔽) t) (𝔟.b e) (mulEqPrime z n)
+    have e1 := comapEqAdd (toF (𝔽 := 𝔽) t) (𝔟.b e) (mulEqPrime z n)
     have e2 : FiniteMassSubmoduleSystem.rank (𝔟.b e ⊓ (mulEqPrime z n).comap (toF t)) ≤
         FiniteMassSubmoduleSystem.rank (M := R) (Z.red (𝔟.b e) ⊓ (mulEqPrime (Z.resInProof z) n).comap (t.map ι)) := by
       rw [← Z.finrankBoundPolynomialIdentity (𝔟.b e ⊓ (mulEqPrime z n).comap (toF t)), ← hL]
       exact FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe (Z.redBound_10 t _ _)
-    have e3Impl := comapSubmoduleEqAdd (t.map ι) (Z.red (𝔟.b e)) (mulEqPrime (Z.resInProof z) n)
+    have e3Impl := comapEqAdd (t.map ι) (Z.red (𝔟.b e)) (mulEqPrime (Z.resInProof z) n)
     have hsub : (Z.red (𝔟.b e)).map (t.map ι) ≤ (Z.resInProof_4 𝔟).supportMemIdeal (toZeroMatrix x) (2 * n) := by
       rw [← hjb]
       exact (le_iSup (fun e => (Z.famRes 𝔟 e).map (matrixInProof_66 (toZeroMatrix x) (2 * n) e)) e).trans

@@ -23,7 +23,7 @@ namespace Arithmetic.Parshin.UnivFilterCondition
 open FunctionFieldCurves
 
 theorem bGt : CardInjectiveSupportMonomialPrimes → NodalReduction.FramePlaceCondition → Val.ModelCondition → ModelCondition :=
-  valDual elimHchain logHcard unfoldIndep placeFilterUpwards subfieldToSubfield placeInfinite rootSharpMordellConjecture_6 hSingHcoverAdm hspanAlgebraMap
-    filterUpwardsOrd degGenus placeInProof_6 injectiveInProof_131 arithmeticInProof_116 hbasisInrConst mvPolynomialInProof_283 rootSharpMordellConjecture_7 toAlgebraAlgebraMap
+  valDual elimHchain logHcard unfoldIndep placeFilterUpwards subfieldToSubfield placeInfinite exists_unique_place_lift hSingHcoverAdm hspanAlgebraMap
+    filterUpwardsOrd degGenus placeInProof_6 injectiveInProof_131 arithmeticInProof_116 hbasisInrConst mvPolynomialInProof_283 exists_of_ultraproducts toAlgebraAlgebraMap
 
 end Arithmetic.Parshin.UnivFilterCondition

@@ -31,9 +31,9 @@ theorem polynomialNeNum (hH : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
     ∀ (B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N) (D : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q₂),
       IsUniformLocal (fun o => (B o, X o, D o)) →
-      dist ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B o) (X o)) ⊞₂
+      dist ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B o) (X o)) ⊞₂
           entropyFiltration w.A.toGaussianGeometry D)
-        ((FamImpl.productSubmodules K).Y (fun o => zMod_19 1 (fun α => D o α + (((B o α).val : ℕ) : ZMod (Q₂ α.2))) (X o)) ⊞₂
+        ((FamImpl.pi K).Y (fun o => zMod_19 1 (fun α => D o α + (((B o α).val : ℕ) : ZMod (Q₂ α.2))) (X o)) ⊞₂
           entropyFiltration w.A.toGaussianGeometry D) ≤ (sc.T ^ c₁)⁻¹ := by
 
   classical
@@ -108,8 +108,8 @@ theorem polynomialNeNum (hH : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
         { toFun := fun p => (p.2.2, (p.1, p.2.1)), invFun := fun q => (q.2.1, q.2.2, q.1),
           left_inv := fun _ => rfl, right_inv := fun _ => rfl })
   have htwImpl := ArtinLSeries.HgoalCoprimeOneLeftTheory.submoduleMatrix_148 J' (Q₂ := fun α : matrixInProof_2 κ m => Q₂ α.2) J₂ matrixInProof_965 hcard matrixInProof_955 hQMembership idealMembershipAddBound B X D hU'
-  have hL1Impl : (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B o) (X o)) =
-      (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B o) (X o)) := by
+  have hL1Impl : (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B o) (X o)) =
+      (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B o) (X o)) := by
     show FamImpl.spanUniv_5 _ _ = FamImpl.spanUniv_5 _ _
     unfold FamImpl.spanUniv_5
     congr 1

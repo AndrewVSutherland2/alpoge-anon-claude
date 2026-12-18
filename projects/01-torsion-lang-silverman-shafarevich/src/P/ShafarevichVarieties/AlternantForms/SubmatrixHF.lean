@@ -104,7 +104,7 @@ theorem tor [IsAlgClosed k] (F : LieSubmoduleSubmoduleCondition_2 s N k) (y : Fi
     rw [map_inv₀, _root_.inv_zpow, inv_le_one₀ (zpow_pos p _)] at a
     exact (zpow_eq_one_iff_right₀ p.le t1).1 ((le t t0 i).antisymm a)
   · refine h k y (n q q0 ql) (funext fun α => ?_)
-    have a := arithmeticActionImpl F y α
+    have a := coeff_lieAction_diagonal F y α
     rw [z] at a
     simpa [mulVec, dotProduct] using (mul_eq_zero.1 a.symm).resolve_right (mem_support_iff.1 α.2)
 theorem sMemEval (evalEqPow : InrGtFlowData) (fl : ValuationSubringSubgroupCondition) (sf : ValuationSubringPerfectField) (hj : IsAlgClosedMatrixCondition) {n a b : ℕ} (F : LieSubmoduleSubmoduleCondition_2 s N k)

@@ -2,12 +2,12 @@ module
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.HeightLog
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.ActIdentity
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.LogCardLeAdd
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SupportMonomialEq
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.IsUnitGtElim
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.DWord
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant

@@ -139,7 +139,7 @@ end PrimesSubmoduleZModTopData
 
 namespace PrimesSubmoduleZModTopData
 
-theorem matrixLeToNNReal (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) {Lp : ℕ} (t : TowerConstantsImpl g Lp) (L : PrimesSubmoduleZModTopData)
+theorem matrixLeToNNReal (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) {Lp : ℕ} (t : AntitoneWindowProfile g Lp) (L : PrimesSubmoduleZModTopData)
     {G₀ e₀ ε₀ : ℝ} (submoduleSubmoduleZMod : ∀ r k, w.NeZeroSubmoduleZModDigitsData sc.ω (L.submoduleInProof_18 k) sc.n (t.trunc r).of_applyInProof G₀ G₀ e₀ sc.τ ε₀)
     (Jm : ∀ r k, w.NeZeroSubmoduleZModDigitsData sc.ω (L.M k) sc.n (t.trunc r).of_applyInProof G₀ G₀ e₀ sc.τ ε₀) {n' : ℕ} (hn : L.n ≤ n')
     (hk : n' ≤ 2 * L.b * L.n + L.b₀) (hn0Impl : 0 < L.n) (gc : ℕ → mixedRenamingGroup)
@@ -170,7 +170,7 @@ theorem matrixLeToNNReal (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTop
   intro j hj
   have hβ : ((g.β.toNNReal : ℝ≥0) : ℝ) = g.β := Real.coe_toNNReal _ g.hValuePos.le
   have hq0Impl : 2 ≤ (L.q₀ : ℕ) := L.q₀.2.two_le
-  have hloc : Loc (L.factorialBound 0) := Loc.rootSharpMordellConjecture L.valuationIdentity_2.1 (L.submoduleGtUnpairPair hn0Impl (L.n - 0))
+  have hloc : Loc (L.factorialBound 0) := Loc.of_isDeterminedBy L.valuationIdentity_2.1 (L.submoduleGtUnpairPair hn0Impl (L.n - 0))
   have hV : Loc (fun ω => (((submoduleInProof_2 (L.M 0) (L.factorialBound 0) ω).val / (L.q₀ : ℕ) ^ n' : ℕ) :
       ZMod ((L.q₀ : ℕ) ^ (2 * L.b * L.n + L.b₀ - n')))) :=
     hloc.comp (fun z : ℤ => ((((z : ZMod (L.M 0))).val / (L.q₀ : ℕ) ^ n' : ℕ) :

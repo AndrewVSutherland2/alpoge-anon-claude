@@ -103,7 +103,7 @@ theorem diagonalEqZero (c : MaskCondition A I) {d : s → ℂ} (h : subgroupEqui
   simp [inlGtInr, z, -univ_eq_attach]
 end submoduleInProof_90
 
-theorem mvPolynomialInProof_3 : CanonicalHeightsImpl := by
+theorem mvPolynomialInProof_3 : MinusculeLieAlgebraSimple := by
   intro r A ϖ s col E η μ w hη valuationLePow
   have MvPolynomialIsHomogeneousCondition := fun I i (a : i ∈ I) => colMembership (A := A) (ϖ := ϖ) (s := s) (col := col) (w.singleInProof_3 a).2
   have hValuePos_3 : ∀ i, (η i : ℂ) ≠ 0 := fun i => Complex.ofReal_ne_zero.2 (left_ne_zero_of_mul (hη i).2.ne')

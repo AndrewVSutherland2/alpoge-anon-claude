@@ -54,10 +54,10 @@ theorem arithmeticActionIdentity (γ δ : memPts N) (y) : arithmeticAction (γ *
   (congrArg (· *ᵥ y) (Matrix.map_mul (f := Int.castRingHom ℝ))).trans (mulVec_mulVec _ _ _).symm
 theorem arithmeticActionEqEval (y : MatrixMvPolynomialCondition N ℝ) : arithmeticAction 1 y = y :=
   (congrArg (· *ᵥ y) (Matrix.map_one _ Int.cast_zero Int.cast_one)).trans (one_mulVec y)
-theorem arithmeticActionMembership (lv : F.CanonicalHeightsImpl) {γ y} (h : γ ∈ D.subMembership M) (hy : y ∈ D.X) : arithmeticAction γ y ∈ D.X :=
+theorem arithmeticActionMembership (lv : F.MemCongruenceSubgroupIff) {γ y} (h : γ ∈ D.subMembership M) (hy : y ∈ D.X) : arithmeticAction γ y ∈ D.X :=
   (((lv D M).1 γ).1 h).1.2.subset ⟨y, hy, rfl⟩
 
-theorem subringInProof_61 (lv : F.CanonicalHeightsImpl) (h : D.subringInProof_4 M k f) (e : ∀ y ∈ D.X, f' y = f y) : D.subringInProof_4 M k f' :=
+theorem subringInProof_61 (lv : F.MemCongruenceSubgroupIff) (h : D.subringInProof_4 M k f) (e : ∀ y ∈ D.X, f' y = f y) : D.subringInProof_4 M k f' :=
   ⟨⟨h.1.1.imp fun _ a => ⟨a.1, fun y m => (e y m).trans (a.2 y m)⟩, h.1.2.imp fun _ a => a.imp fun _ a y m =>
     e y m ▸ a y m⟩, fun γ a y m => by rw [e y m, e _ (arithmeticActionMembership lv a m), h.2 γ a y m]⟩
 
@@ -211,7 +211,7 @@ def CardLinearIndependentCondition : Prop := ∀ (D : Dt) (M m : ℕ), 0 < M →
   ((∀ T ∈ 𝒯, T.card = 1) ∧ (LinearIndependent ℂ fun i (y : D.X) => θ y i) ∧ ∃ w, m ∣ w ∧ 0 < w ∧ ∀ j f, D.subringInProof_4 M (w * j) f ↔
     ∃ P : MvPolynomial (Fin r) ℂ, P.IsHomogeneous j ∧ ∀ y ∈ D.X, f y = eval (θ y) P) ∧ D.Base M θ 𝒯
 
-theorem addBoundMvPolynomial_2 (ch : PureShimura.N.EqvSymCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition) (wo : MonodromyFramework.SubringMatrixCondition) (s : SubalgebraCastGtCondition) (psImpl : CastGtAtTopCondition)
+theorem addBoundMvPolynomial_2 (ch : PureShimura.N.EqvSymCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition) (wo : MonodromyFramework.SubringMatrixCondition) (s : SubalgebraCastGtCondition) (psImpl : CastGtAtTopCondition)
     (matrixInProof_30 : IsCompactIsOpenCondition) (valuationLePow : ComputableUniformlyCondition) (a0 : SubmoduleSubmoduleMinpolyIdentity) (comapIffValuation : SubMembershipArithmeticAction) (fg : LinearIndependentMvPolynomial) : CardLinearIndependentCondition := fun D M μ M0 M3Impl valueNeZero_2 => by
   obtain ⟨c, -⟩ := addBound_2 D
   obtain ⟨k, A, mvPolynomialInProof, ev, H⟩ := varAtlas ch addBound_3 finsuppAntidiagIffDegree wo s psImpl matrixInProof_30 valuationLePow a0 c M0 M3Impl

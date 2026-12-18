@@ -10,7 +10,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 
-theorem linearCombinationDistinct {R₀ : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hκ : Fintype.card ι ≤ R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 1 R₀ ∧ ∀ (r : ℕ) (b b' : Fin r → Matrix ι ι ℤ) (x : ℝ), r ≤ Fintype.card (ι × ι) → 2 ≤ x →
+theorem linearCombinationDistinct {R₀ : ℕ} (hR : SiegelOptimalBounds.IsLarge R₀) (hκ : Fintype.card ι ≤ R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 1 R₀ ∧ ∀ (r : ℕ) (b b' : Fin r → Matrix ι ι ℤ) (x : ℝ), r ≤ Fintype.card (ι × ι) → 2 ≤ x →
     (∀ k i j, |(b k i j : ℝ)| ≤ x) → (∀ k i j, |(b' k i j : ℝ)| ≤ x) →
     (∀ y, existsMatrixTrace b (Fintype.linearCombination ℤ b' y) = 0 → y = 0) →
     ∃ (D : ℤ) (F : (Fin r → ℤ) →ₗ[ℤ] Fin r → ℤ), D ≠ 0 ∧ |(D : ℝ)| ≤ x ^ c ∧

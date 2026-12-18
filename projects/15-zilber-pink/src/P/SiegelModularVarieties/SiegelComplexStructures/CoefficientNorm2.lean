@@ -237,7 +237,7 @@ private lemma qEqZero_24 {μ Q : matrixSymplecticGroup g ℂ} {a b : Matrix (ide
     _ = 0 := by simp only [Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_assoc, k1Impl, k2Impl, k3, Matrix.mul_zero,
         sub_self]
 
-private lemma mulEqSlice (h1 : coefficientNormImpl) (h3 : SubmoduleFinrankCondition) (h5 : LieSubmoduleCondition) (h7 : IsSymmMatrixCondition) {τ₀ : Pt g}
+private lemma mulEqSlice (h1 : ComplexStructureFacts) (h3 : SubmoduleFinrankCondition) (h5 : LieSubmoduleCondition) (h7 : IsSymmMatrixCondition) {τ₀ : Pt g}
     (isSymmInProof_32 : τ₀ ∈ pNeEval g) (hD : IsUnit (τ₀ - grpOver τ₀).det) {𝔥 : Lie g} {N : ℕ} {v : DerivationConstLinOrdCases g ℤ}
     (hN : SubSubmoduleCondition 𝔥 τ₀) (hA : IntegralIdentityLogCondition 𝔥 τ₀) (hP : AddSubmonoidFormIsHomogeneousData 𝔥 N v) :
     eNNRealIdentity (v.map (Int.cast : ℤ → ℂ)) (evalGtIdentity τ₀) = (N : ℂ) • evalGtIdentity τ₀ ∧ ∀ s : Pt g, s.IsSymm →
@@ -324,7 +324,7 @@ private lemma mulEqSlice (h1 : coefficientNormImpl) (h3 : SubmoduleFinrankCondit
   exact (((h7 g τ₀ isSymmInProof_32).2.2.2 𝔥 hN).2.1 s).2 ⟨hs, hcs⟩
 
 
-theorem QuotientGroupMkOutEqMulTheory.coefficientNormInProof_17 : coefficientNormImpl → SubmoduleFinrankCondition → LieSubmoduleCondition → GrpOverDetCondition → IsSymmMatrixCondition → LieSubmoduleSubmoduleCondition_3 → comapIdentityEqU := by
+theorem QuotientGroupMkOutEqMulTheory.coefficientNormInProof_17 : ComplexStructureFacts → SubmoduleFinrankCondition → LieSubmoduleCondition → GrpOverDetCondition → IsSymmMatrixCondition → LieSubmoduleSubmoduleCondition_3 → comapIdentityEqU := by
   intro h1 h3 h5 h6Impl h7 h11Impl g τ₀ isSymmInProof_32
   obtain ⟨hcoImpl, hFrame_75, hFrame_79, -⟩ := h6Impl g τ₀ isSymmInProof_32
   have hD : IsUnit (τ₀ - grpOver τ₀).det := by

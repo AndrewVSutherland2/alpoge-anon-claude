@@ -1,6 +1,6 @@
 import P.PureShimuraVarieties.LieLattices.SubmoduleMatrixBinaryPolynomial
-import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.ProductSubmodules
-import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.ProductSubmodules2
+import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.Pi
+import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.AnalyticAt
 import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.Chart
 
 set_option autoImplicit false
@@ -289,7 +289,7 @@ theorem differentiableMulVecLin : BaseConditionMinpolyIdentity_2 := fun fr ch D 
       fun y hy => (f2 _ (a.2.le ⟨y, hy, rfl⟩)).trans (congrArg φ (k y hy).1.symm)⟩
     obtain ⟨u, u0, -, u1⟩ := (k y hy).2
     exact (AnalyticAt.comp (f := fun ξ i j => (idealIdentity ℂ γ * (D.e2 ξ * of B)) i j) ((analyticAtGtPolynomial _).2 (u1.trans_ne u0))
-      ((subringInProof_2.const _).mul ((analyticAtGt_2 _).mul (subringInProof_2.const _))).productSubmodules).differentiableAt.differentiableWithinAt
+      ((subringInProof_2.const _).mul ((analyticAtGt_2 _).mul (subringInProof_2.const _))).analyticAt).differentiableAt.differentiableWithinAt
   · choose φ f1 f3Impl using f1
     refine ⟨fun ξ => ∑' i, φ i (D.pm D.y₀ *ᵥ ξ), fun ξ u => ?_, fun y hy => tsum_congr fun i =>
       (f3Impl i y hy).trans (congrArg _ (fx _ ⟨y, hy, rfl⟩).symm)⟩

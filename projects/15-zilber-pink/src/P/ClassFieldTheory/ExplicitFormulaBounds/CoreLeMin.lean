@@ -4,7 +4,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtCore
 import P.ClassFieldTheory.ExplicitFormulaBounds.SumLeMul
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -106,4 +106,4 @@ theorem coreLeMin (x h : ℝ) (hx : 2 ≤ x) (hh : 0 < h) (ρ : ℂ) (hρ : ρ.r
     _ = _ := by ring
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

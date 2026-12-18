@@ -33,7 +33,7 @@ theorem unfoldInProof_3 {τ K : Type} [Field K] {g g' : ℕ} {y : τ → K} {S :
     FormsNcardCondition g' y S :=
   ⟨h.1.trans hg, fun x hx => algOfSize (h.2 x hx) hg⟩
 
-theorem arithmeticLangCondition {τ K F : Type} [Field K] [Field F] {e e' : ℕ} {y : τ → K} {z : PointImpl K F}
+theorem algOfSizeCondition_anti {τ K F : Type} [Field K] [Field F] {e e' : ℕ} {y : τ → K} {z : PointImpl K F}
     (h : AlgOfSizeCondition e y z) (he : e' ≤ e) : AlgOfSizeCondition e' y z :=
   fun f hf => h f (algOfSize hf he)
 
@@ -59,7 +59,7 @@ theorem arithmeticInProof_80 {N N' : ℕ} {J : ℝ} (h : X.CharZeroCondition N J
 theorem sizeDim {g g' e e' : ℕ} {J : ℝ} (h : X.IntermediateFieldValMaskMaskData g e J) (hg : g ≤ g') (he : e' ≤ e) :
     X.IntermediateFieldValMaskMaskData g' e' J :=
   ⟨sizeBound_2 X h.1 hg, mulLeMulOfNonnegRight_2 X h.2.1 hg (jNonneg X h.2.2.1), arithmeticInProof_80 X h.2.2.1 he,
-    arithmeticLangCondition h.2.2.2 he⟩
+    algOfSizeCondition_anti h.2.2.2 he⟩
 
 theorem unfoldInProof_2 {g g' : ℕ} {Φ : Finset X.K} (h : X.CharZeroCondition_2 g Φ) (hg : g ≤ g') : X.CharZeroCondition_2 g' Φ :=
   ⟨unfoldInProof_3 h.1 hg, h.2⟩

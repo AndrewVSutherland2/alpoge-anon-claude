@@ -119,7 +119,7 @@ theorem finTop (fx : CharZeroIntermediateFieldCondition_7) (mv : IsAlgClosedChar
     convert trdegEqCardinal ht (p.2.isTranscendenceBasis_iff_isAlgebraic.2 (g.oneLtValuation.vanishingIdealIff p.1 mapDomainEqDegree)) using 1
     exact _root_.funext (Sum.rec (fun _ => rfl) fun r => show ι r.1 (algebraMap Y R (S.y r.2)) = matrixInProof_43 ℓ (w r.1) r.2 by
       rw [← hι, matrixIdentity_168, ← hy]; rfl))).1
-  obtain ⟨M, sp, hM⟩ := finValuationFrame _ (a + i) n e Ω Y R S ok ((Fin.forall_fin_two (p := fun i : Fin 2 => S.FullImpl (a + i) n e)).2 ⟨pairIdentity, f1⟩ i) K m ι _
+  obtain ⟨M, sp, hM⟩ := finValuationFrame _ (a + i) n e Ω Y R S ok ((Fin.forall_fin_two (p := fun i : Fin 2 => S.StableWithDenominator (a + i) n e)).2 ⟨pairIdentity, f1⟩ i) K m ι _
     ((eNNRealIdentity Φ.F)^[ν] S.x) _ k _ Φ.b ⟨E, fr⟩ s0 (le_antisymm (by rw [pow_add]; exact mul_le_mul_left i2Impl _) hk) prodEvalIdentity
     fun O o b => (i3Impl O (fun c => IsScalarTower.algebraMap_apply ℚ Ω R c ▸ o c) b).ge
   have ne : M.Nonempty := nonempty_iff_ne_empty.2 fun t => by

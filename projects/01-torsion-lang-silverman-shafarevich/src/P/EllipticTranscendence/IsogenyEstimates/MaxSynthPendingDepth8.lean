@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.NumberFieldWeierstrassCurveCondition
 import P.EllipticTranscendence.IsogenyEstimates.IsDomainMvPolynomial
 import P.EllipticTranscendence.IsogenyEstimates.CoreMaxSynthPendingDepth

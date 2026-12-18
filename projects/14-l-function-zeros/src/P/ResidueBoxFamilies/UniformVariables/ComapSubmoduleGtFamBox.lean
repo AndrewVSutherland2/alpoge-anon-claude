@@ -25,18 +25,18 @@ theorem yIdentity_10 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fi
   obtain rfl : Y = Y' := funext h
   rfl
 
-theorem comapSubmoduleGtFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fintype Pl]
+theorem comapGtFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fintype Pl]
     [DecidableEq Pl] {e : InjectiveElimCondition Pl rInProof_4 σ} {q : σ → ℕ} [∀ α, NeZero (q α)] (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     (hσ : (Fintype.card σ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) {v : ℤ} (hvImpl : 0 ≤ v)
     (polynomialAeval_26 : ∀ π, v * q (e.lo π) ≤ q (e.up π)) {Q₀ : σ → ℕ} [∀ α, NeZero (Q₀ α)]
     (inrInProof_38 : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q₀ α) (logInProof_167 : ∀ α, Real.log (Q₀ α) ≤ sc.T ^ (1 / 1000 : ℝ))
     {st : σ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (st α)) (y : FamImpl w (Box q)) {d : ℝ}
-    (h : Le zMod_2 (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y d) :
-    Le zMod_2 (comapSubmodule (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+    (h : Le zMod_2 (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y d) :
+    Le zMod_2 (comap (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
       (e.famBox_2 v y) (d + ResidueFamilyEstimates.oneInProof sc 2 * Real.sqrt (Fintype.card σ)) := by
   classical
   set P : FamImpl w (Box q) := distDistBound 1 (e.boxInProof_7 v) aevalIff with hP
-  set u : FamImpl w (Box q) := comapSubmodule (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) y with hu
+  set u : FamImpl w (Box q) := comap (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) y with hu
   have hL1Impl : e.famBox_2 v y = add u P := yIdentity_10 fun X => by
     change u.Y X ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => e.boxInProof_7 v (X o)) =
       u.Y X ⊞₂ ((0 : w.A.M.F) ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => e.boxInProof_7 v (X o)))

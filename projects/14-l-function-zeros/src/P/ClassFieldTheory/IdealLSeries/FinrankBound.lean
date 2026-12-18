@@ -4,7 +4,7 @@ import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.LogBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -134,4 +134,4 @@ theorem finrankBound_71 (K M : Type) [Field K] [NumberField K] [Field M] [Number
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

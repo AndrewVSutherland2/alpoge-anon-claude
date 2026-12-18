@@ -29,16 +29,16 @@ theorem matrixEqFinitePlace (a : A) : ∃ (B : ℝ) (c : ℕ), 0 ≤ B ∧ ∀ (
     exact ⟨1, 1, zero_le_one, fun φ R _ l => by simpa using l i⟩
   | algebraMap r => exact ⟨_, 0, norm_nonneg (algebraMap k ℂ r), fun φ R _ _ => by simp⟩
   | add a b _ _ ha hb =>
-    obtain ⟨B, c, constantZeroImpl, ha⟩ := ha
+    obtain ⟨B, c, argumentInProof_141, ha⟩ := ha
     obtain ⟨B', c', hElimIdentity_12, hb⟩ := hb
-    refine ⟨B + B', c + c', add_nonneg constantZeroImpl hElimIdentity_12, fun φ R r l => ?_⟩
+    refine ⟨B + B', c + c', add_nonneg argumentInProof_141 hElimIdentity_12, fun φ R r l => ?_⟩
     rw [map_add, add_mul]
-    exact (norm_add_le _ _).trans (add_le_add ((ha φ R r l).trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ r (Nat.le_add_right _ _)) constantZeroImpl))
+    exact (norm_add_le _ _).trans (add_le_add ((ha φ R r l).trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ r (Nat.le_add_right _ _)) argumentInProof_141))
       ((hb φ R r l).trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ r (Nat.le_add_left _ _)) hElimIdentity_12)))
   | mul a b _ _ ha hb =>
-    obtain ⟨B, c, constantZeroImpl, ha⟩ := ha
+    obtain ⟨B, c, argumentInProof_141, ha⟩ := ha
     obtain ⟨B', c', hElimIdentity_12, hb⟩ := hb
-    refine ⟨B * B', c + c', mul_nonneg constantZeroImpl hElimIdentity_12, fun φ R r l => ?_⟩
+    refine ⟨B * B', c + c', mul_nonneg argumentInProof_141 hElimIdentity_12, fun φ R r l => ?_⟩
     rw [map_mul, norm_mul, pow_add, mul_mul_mul_comm]
     exact mul_le_mul (ha φ R r l) (hb φ R r l) (norm_nonneg _) ((norm_nonneg _).trans (ha φ R r l))
 

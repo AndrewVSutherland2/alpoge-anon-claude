@@ -23,7 +23,7 @@ theorem comp {g : β → γ} (h : valuationSubringInProof K s g i) (α : Type) [
     valuationSubringInProof K s (fun a => g (f a)) (max i j + 1) := casesZero h'.p.up.c (P.comp h'.p.up.c h.up.c (starIdentity (s.factorialBoundIdentity _)) h'.p.up.h h.up.h)
 section
 variable [Fintype σ] [Fintype τ]
-local instance (priority := 20) productSubmodules {f : α → σ → β} [mulIdentity s (contDiffAtEqFderiv K α) i] [h : ∀ x, valuationSubringInProof K s (fun a => f a x) j] : valuationSubringInProof K s f (max i j) :=
+local instance (priority := 20) pi {f : α → σ → β} [mulIdentity s (contDiffAtEqFderiv K α) i] [h : ∀ x, valuationSubringInProof K s (fun a => f a x) j] : valuationSubringInProof K s f (max i j) :=
   ⟨subgroupEquivEval s _ _, fun y => (h y.1).up.h y.2⟩
 instance (priority := 30) eNNRealIdentity {f : α → σ → β} {x : σ} [h : valuationSubringInProof K s f i] : valuationSubringInProof K s (fun a => f a x) i := ⟨h.c, fun y => h.h (x, y)⟩
 instance (priority := 30) row {f : α → Matrix σ τ β} {x : σ} [h : valuationSubringInProof K s f i] : valuationSubringInProof K s (fun a => (f a x : τ → β)) i :=
@@ -135,8 +135,8 @@ instance [CommRing E] [subringPadicAlgCl K E] : MatrixSymCondition K E E := ⟨f
 
 namespace MvPolynomialCarrier_3
 variable [Fintype σ] [Fintype τ]
-instance (priority := 20) productSubmodules {f : α → σ → β} [mulIdentity s (contDiffAtEqFderiv K α) i] [h : ∀ x, MvPolynomialCarrier_3 K s (fun a => f a x) j] : MvPolynomialCarrier_3 K s f (max i j) :=
-  ⟨.productSubmodules (h := fun x => (h x).p)⟩
+instance (priority := 20) pi {f : α → σ → β} [mulIdentity s (contDiffAtEqFderiv K α) i] [h : ∀ x, MvPolynomialCarrier_3 K s (fun a => f a x) j] : MvPolynomialCarrier_3 K s f (max i j) :=
+  ⟨.pi (h := fun x => (h x).p)⟩
 instance (priority := 20) mk' {f : α → β} {g : α → γ} [h : MvPolynomialCarrier_3 K s f i] [h' : MvPolynomialCarrier_3 K s g j] : MvPolynomialCarrier_3 K s (fun a => (f a, g a)) (max i j) :=
   ⟨.mk' (h := h.p) (h' := h'.p)⟩
 instance of' {f : α → σ → τ → β} [h : MvPolynomialCarrier_3 K s f i] : valuationSubringInProof K s (fun a => Matrix.of (f a)) i := .of' (h := h.p)

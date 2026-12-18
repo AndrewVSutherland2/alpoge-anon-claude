@@ -115,12 +115,12 @@ theorem ModelMvPolynomialDualIsHomogeneous.LeadingDenominatorCondition.primeEqSu
   have hAddEqMulLeMulRight : 4 * m ≤ p + 1 := (Nat.mul_le_mul_right m hMemIccIdentity).trans (by omega)
   have hmp : (m : ℤ) + p + 2 ≤ 4 * p := by omega
   have hD0 : (0 : ℤ) ≤ (d : ℤ) * ((d : ℤ) + 1) ^ 2 := by positivity
-  have hr' : D.valueImpl B (p + 1) ∈ Φ.F ((14 * (d * (d + 1) ^ 2) * p : ℕ) : ℤ) 1 := by
+  have hr' : D.traceResidue B (p + 1) ∈ Φ.F ((14 * (d * (d + 1) ^ 2) * p : ℕ) : ℤ) 1 := by
     refine Φ.sMemSubmodule hr ?_ le_rfl
     push_cast
     nlinarith [mul_le_mul_of_nonneg_right hmp hD0]
   rw [hΦ, subfieldCarrierIffSubmodule] at hr'
-  refine ⟨D.valueImpl B (p + 1), monotoneInProof_3 subset_rfl (le_of_eq (by ring)) hr', fun x C => ?_⟩
+  refine ⟨D.traceResidue B (p + 1), monotoneInProof_3 subset_rfl (le_of_eq (by ring)) hr', fun x C => ?_⟩
   rw [h.subfieldEqMatrix he₀ C hm]
   set ev := Pi.evalRingHom (fun _ : IsPointWittVectorCondition p A => ResidueGeometry.PrimeFieldClosure p) x with logHeightLeFinrank
   have hz : ev.comp (toFunCoeff.comp g) = toFunCoeff.comp x.matrixInProof_168 := by
@@ -133,7 +133,7 @@ theorem ModelMvPolynomialDualIsHomogeneous.LeadingDenominatorCondition.primeEqSu
   have hordle : B.map (mapRingHom ev) = (P.basisInProof_2 u c j j' m (p + 1)).map (mapRingHom x.existsPresheafStalk) := by
     rw [hBdefImpl, Polynomial.map_map, mapRingHom_comp]
     rfl
-  change _ = ev (D.valueImpl B (p + 1))
+  change _ = ev (D.traceResidue B (p + 1))
   rw [NumDenMapRingHomData.valueEqEval_2 D monicInProof_33 hm' ev B (p + 1), hDx, hordle]
 
 end Arithmetic.CurveReduction

@@ -55,7 +55,7 @@ theorem univLeZ {R : Type} [CommRing R] {M : SubmoduleSystem.{0} R} {ι : Type} 
     funext k
     simp [arithmeticActionEqSum, Finset.sum_apply]
   exact hsum ▸ Submodule.sum_mem _ fun j _ => SubmoduleSystem.Sub.iffIffConst.1 (h j) (SubmoduleSystem.Sub.specIffTop.2
-    ⟨_, SubmoduleSystem.Sub.comapSubmoduleIff_4.1 (SubmoduleSystem.Sub.infIff.1 hx j (Finset.mem_univ j)), rfl⟩)
+    ⟨_, SubmoduleSystem.Sub.comapIff_4.1 (SubmoduleSystem.Sub.infIff.1 hx j (Finset.mem_univ j)), rfl⟩)
 theorem addBound_108 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} (U : ℕ → M.Sub Unit) (n i : ℕ) :
     (piSubspace fun j : Fin n => U (j + (i + 1))).map (polyMulMatrix X n n) ≤
       piSubspace fun j : Fin n => U (j + i) := by
@@ -113,7 +113,7 @@ theorem relLeENNReal_3 {H : A.M.Sub (Fin n)} (hN : rationalImage (shift n) H ≤
     have (j : Fin n) : U (j + n) = ⊤ := top_unique (top ▸ mono (by omega))
     simp [F, this, BinaryForms.subEqTop]
   have h₀ : A.realize ℓ (F 0) ≤ 𝔫.comap (ev u n) := by
-    rw [← SubmoduleSystem.Sub.comapSubmoduleIff_3]
+    rw [← SubmoduleSystem.Sub.comapIff_3]
     refine (SubmoduleSystem.Sub.monoIdentity _ ((A.realize ℓ).monotone inf_le_right)).trans ?_
     rw [grpOverEqUniv]
     refine univLeZ _ _ fun j => ?_
@@ -130,7 +130,7 @@ theorem relLeENNReal_3 {H : A.M.Sub (Fin n)} (hN : rationalImage (shift n) H ≤
       refine (SubmoduleSystem.Sub.leInfInfLeLeftLe _ _ _).trans (inf_le_inf ?_ (addBound_108 U n i))
       simpa only [rationalImage, shiftIdentity_3] using hN
     ·
-      rw [← SubmoduleSystem.Sub.comapSubmoduleIff_3, SubmoduleSystem.Sub.hIdentity]
+      rw [← SubmoduleSystem.Sub.comapIff_3, SubmoduleSystem.Sub.hIdentity]
       refine (padicValIntBound (A.subgroupEquivProd ℓ) (pow_ne_zero n hu) (t' := 0)
         (powDvdMatrix u) (A.isPure_and_localRank_eq_rank ℓ _).1.2.1).trans ?_
       rw [SubmoduleSystem.Sub.matrixEqBot, bot_sup_eq, padicValIntIdentity_2]

@@ -59,7 +59,7 @@ def MvPolynomialExpCondition : Prop := ∀ (A : Type) (X S D : Set A) (𝓕 : Se
 def IsAlgClosedMvPolynomialCondition : Prop := ∀ g (𝔥 : Lie g) (G : Type) [Group G] (a : G → Pt g → Pt g) j w G₀ M 𝒯, mvPolynomialInProof_2 𝔥 a j w G₀ M 𝒯 →
   ∀ f ∈ formsImpl 𝔥 a j w ⊤, ∀ τ₀ ∈ existsSurjectiveMapRingHom 𝔥, f τ₀ ≠ 0 → ∃ k f', IsFormImpl 𝔥 a j w ⊤ k f' ∧ f' τ₀ ≠ 0 ∧
     (∀ τ ∈ existsSurjectiveMapRingHom 𝔥, f τ = 0 → f' τ = 0) ∧ ∃ C : ℝ, ∀ τ ∈ existsSurjectiveMapRingHom 𝔥, ‖f' τ‖ ^ 2 * (τ.map im).det ^ (w * k) ≤ C
-def HImageDisjointAckConditionCondition : Prop := LieCoreConditionCondition → LieMvPolynomialCondition_3 → PtsTailGtCondition → IsDomainHenselianLocalRingCondition → IsAlgClosedDenCondition → MvPolynomialExpCondition → QuantitativeImpl
+def HImageDisjointAckConditionCondition : Prop := LieCoreConditionCondition → LieMvPolynomialCondition_3 → PtsTailGtCondition → IsDomainHenselianLocalRingCondition → IsAlgClosedDenCondition → MvPolynomialExpCondition → ZilberPinkOnSubdomains
 
 example {A : Type} (X : Set A) 𝓕 subMembershipSubalgebra : ClosedConditionCondition_2 X 𝓕 subMembershipSubalgebra = SiegelModularVarieties.F.ClosedConditionCondition_2 X 𝓕 subMembershipSubalgebra ∧
   AtypFinite X 𝓕 subMembershipSubalgebra = SiegelModularVarieties.F.AtypFinite X 𝓕 subMembershipSubalgebra := ⟨rfl, rfl⟩

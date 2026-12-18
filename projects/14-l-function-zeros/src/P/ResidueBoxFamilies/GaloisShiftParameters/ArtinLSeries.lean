@@ -8,7 +8,7 @@ public import P.ResidueBoxFamilies.GaloisShiftParameters.MatrixEqLog
 
 namespace ArtinLSeries.SubTranscendentalCondition
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
 

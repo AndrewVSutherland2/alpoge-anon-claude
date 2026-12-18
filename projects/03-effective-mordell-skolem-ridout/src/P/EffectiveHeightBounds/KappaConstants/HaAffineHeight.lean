@@ -324,10 +324,10 @@ theorem haAffineHeight : NumberFieldFinrankCondition_64 := by
     intro w
     rw [← InfinitePlace.norm_embedding_eq, map_sub]
     exact hβ w
-  obtain ⟨g, constantHImpl⟩ : ∃ g : 𝓞 F, (g : F) = ((s : F) + t * jjImpl) * ξ₁ + t * ξ₂ :=
+  obtain ⟨g, argumentInProof_140⟩ : ∃ g : 𝓞 F, (g : F) = ((s : F) + t * jjImpl) * ξ₁ + t * ξ₂ :=
     ⟨(s + t * jjImpl) * ξ₁ + t * ξ₂, by push_cast; ring⟩
   have hμg : μ * (g : F) = N := by
-    rw [constantHImpl]
+    rw [argumentInProof_140]
     rw [hAddIdentity_109, ha, ha'] at hMonoIdentity_20
     linear_combination hMonoIdentity_20
   have hHouse_5 : ((s - β' * cc : 𝓞 F) : F) = ((s : F) / cc - β) * cc := by

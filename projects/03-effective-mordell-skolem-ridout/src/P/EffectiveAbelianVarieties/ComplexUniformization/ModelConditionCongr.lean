@@ -1,6 +1,6 @@
 import P.EffectiveAbelianVarieties.ComplexUniformization.DepCondition
 import P.EffectiveAbelianVarieties.ComplexUniformization.ProdGt
-import P.EffectiveAbelianVarieties.ComplexUniformization.RelativeInequalityAt
+import P.EffectiveAbelianVarieties.ComplexUniformization.HasHomogeneousCoords
 import P.EffectiveAbelianVarieties.ComplexUniformization.RingAutAlgebraicNumbers
 import P.EffectiveAbelianVarieties.ComplexUniformization.AMemRange
 

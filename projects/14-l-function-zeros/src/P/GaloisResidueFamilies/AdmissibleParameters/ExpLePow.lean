@@ -13,7 +13,7 @@ public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.AlgebraMapBound
 
 namespace ArtinLSeries.SubTranscendentalCondition.IsLittleOLogIdAtTopFloorNatCastTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
 

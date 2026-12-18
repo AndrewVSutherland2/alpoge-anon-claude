@@ -365,7 +365,7 @@ private theorem ackBoundCastNonneg {y : A.M.F} (hy : K.SubmoduleSubmoduleConditi
           h.valuePos_12.le
     _ ≤ K.S.TrdegOverCondition := h.low.2.1
 
-private theorem valuePosAckBound (transfer : HeightTransferImpl) : LowMidMonoBotData K := by
+private theorem valuePosAckBound (transfer : ReductionTransfer) : LowMidMonoBotData K := by
   have D0Impl := h.valuePos_12
   have ackBound_4 : (0 : ℝ) ≤ K.ρ := Nat.cast_nonneg _
   have realInProof_37 : (1 : ℝ) ≤ K.ρ := by exact_mod_cast h.matrixZModEqPow

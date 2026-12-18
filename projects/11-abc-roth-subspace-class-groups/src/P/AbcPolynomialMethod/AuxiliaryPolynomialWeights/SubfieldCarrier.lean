@@ -202,10 +202,10 @@ theorem subfieldMemSubmoduleDep_2 (hS : PrimeCharPCondition_32) {m N : ℕ}
       simp) hP
 
 theorem subfieldMemSubmoduleDep_3 (hS : PrimeCharPCondition_32) {m N : ℕ} (ω' : Fin (N + 1) → ℝ)
-    {P' : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Fin N => m + 1} {constantZeroImpl : ℝ}
-    (hP : P' ∈ submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) (fun k => (m : ℝ) * ω' 0 + ω' k.succ) constantZeroImpl) :
+    {P' : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Fin N => m + 1} {argumentInProof_141 : ℝ}
+    (hP : P' ∈ submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) (fun k => (m : ℝ) * ω' 0 + ω' k.succ) argumentInProof_141) :
     ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : Fin N => m + 1) (wittVectorAevalIdentity_3 p (ResidueGeometry.PrimeFieldClosure p) m N) P' ∈
-      submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) ω' constantZeroImpl :=
+      submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) ω' argumentInProof_141 :=
   depMemSubmoduleDep_8 ω' _ (wittVectorAevalIdentity_3 p (ResidueGeometry.PrimeFieldClosure p) m N) (fun k j hj => depIffSupport.2 fun a ha => by
     obtain ⟨h0, hk, ho⟩ := hS p (ResidueGeometry.PrimeFieldClosure p) m N k j hj a ha
     exact le_of_eq (succIdentity_9 ω' k h0 hk ho)) hP
@@ -220,15 +220,15 @@ theorem insertRangeMemSubmoduleDep (hL : PrimeWittVectorCondition_8) (hR : Prime
     (M M₀ : ℤ) (jjImpl : ℕ) (j₁ j₂ : Fin N) (i ρ : Fin d)
     (a : Fin (N - 1) → WittVector p (ResidueGeometry.PrimeFieldClosure p))
     (P : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Fin N => explicitBounds_10 N q t + 1)
-    (ω : InrCarrier N q d × Fin d → ℝ) (finsuppStrictBound : ℝ) (wn : Fin N → ℝ) (submoduleInProof_53 submoduleInProof_699 submoduleConstantZero constantZeroImpl : ℝ)
+    (ω : InrCarrier N q d × Fin d → ℝ) (finsuppStrictBound : ℝ) (wn : Fin N → ℝ) (submoduleInProof_53 submoduleInProof_699 submoduleConstantZero argumentInProof_141 : ℝ)
     (h0 : ω (InrCarrier.epImpl ρ, i) = finsuppStrictBound) (hn : ∀ k b, ω (InrCarrier.n ρ k b, i) = wn k)
     (hy : ∀ b j, ω (InrCarrier.y b j, i) = submoduleInProof_699)
     (hu : ∀ k, wn k ≤ submoduleInProof_53) (he : finsuppStrictBound + submoduleInProof_699 ≤ submoduleInProof_53) (hWr : 0 ≤ submoduleInProof_53)
     (hminImpl : ∀ l, submoduleConstantZero ≤ (Fin.cases finsuppStrictBound wn : Fin (N + 1) → ℝ) l) (hMatrixBound : submoduleConstantZero ≤ submoduleInProof_53)
     (hQ : subfieldInProof_28 p N q d t σ B i (finiteIndexInProof_15 ρ) P ∈ submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p)
-        (Fin.cases finsuppStrictBound wn : Fin (N + 1) → ℝ) constantZeroImpl) :
+        (Fin.cases finsuppStrictBound wn : Fin (N + 1) → ℝ) argumentInProof_141) :
     insertRange_2 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ i ρ a P ∈ submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) ω
-        (constantZeroImpl + (submoduleInProof_53 - submoduleConstantZero)) := by
+        (argumentInProof_141 + (submoduleInProof_53 - submoduleConstantZero)) := by
   classical
   refine Submodule.sum_mem _ fun I hI => ?_
   have hlt := (Finset.mem_filter.1 hI).2

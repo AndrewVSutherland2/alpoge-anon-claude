@@ -997,7 +997,7 @@ theorem frameHS_4 : UnlikelyIntersections.GL.SubgroupModelCondition_2 := by
   have hcov : ∀ᶠ m in filterInProof_5, ∀ x ∈ frameInProof.pull S S' m, ∃ i, x ∈ subalgebraValuationSubring i m :=
     Filter.Eventually.of_forall fun m x hx =>
       ⟨⟨col m x, Nat.lt_succ_of_le (min_le_right _ _)⟩, Finset.mem_filter.2 ⟨hx, rfl⟩⟩
-  have hContainsSpecialLinearEqBy : ContainsSpecialLinearImpl T (frameInProof.pull S S') := by
+  have hContainsSpecialLinearEqBy : PolynomiallyLarge T (frameInProof.pull S S') := by
     obtain ⟨η, hη, hc⟩ := containsSpecialLinearLog
     refine ⟨η, hη, hc.mono fun m hm => le_trans hm ?_⟩
     have hsub : S' m ⊆ (frameInProof.pull S S' m).image (frameInProof.emb m) := by

@@ -76,9 +76,9 @@ theorem logLogNatCastNonneg_2 : SpanBoundArithmeticActionCondition := by
     have hz' : StepLogCondition z 1 R := supportMonomialIff.2 hz
     have box := hC y z 1 R one_pos (by exact_mod_cast hR) xEqZero subringInProof_8 hy' hz'
     rw [div_one] at box
-    have col := mul_le_mul_of_nonneg_left (d.scalarColumnImageBound_3 one_pos xEqZero subringInProof_8 hy' hz' q n hn) differentiableOnEqExp
+    have col := mul_le_mul_of_nonneg_left (d.localBoxSumDefectBound_3 one_pos xEqZero subringInProof_8 hy' hz' q n hn) differentiableOnEqExp
     have part := (d.summableGtLog_2 one_pos xEqZero subringInProof_8 hy' hz').sum_le_tsum {q} fun ℓ _ =>
-      mul_nonneg (Real.log_natCast_nonneg _) (scalarColumnImageNonneg ℓ y z)
+      mul_nonneg (Real.log_natCast_nonneg _) (localBoxSumDefectNonneg ℓ y z)
     rw [Finset.sum_singleton] at part
     simp only [ArakelovDegree.primesLog] at box
     simp only [mul_add, mul_sub] at col

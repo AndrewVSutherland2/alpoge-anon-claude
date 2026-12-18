@@ -10,13 +10,13 @@ variable {G g r : ℕ}
 
 theorem traceIdentity_33 (H : matrixSymplecticGroup g ℝ) (x y : subringInProof_9 g r ℝ) : traceMvPolynomial H x y = (xᵀ * (H * y)).trace := by rw [traceMvPolynomial, Matrix.mul_assoc]
 
-theorem expCondition_10 {φ : ℂ → ℝ} {C : ℝ} (h : ∀ u ∈ HsInProof, φ u ^ 2 ≤ C * zilberPinkHeightsIdentity u) : ExpCondition_15 φ := fun ε hε => by
+theorem expCondition_10 {φ : ℂ → ℝ} {C : ℝ} (h : ∀ u ∈ HsInProof, φ u ^ 2 ≤ C * halfPlaneWeight u) : ExpCondition_15 φ := fun ε hε => by
   refine ⟨max 1 (5 * |C| / ε ^ 2), fun u hx hy => ?_⟩
   have a1 := (le_max_left _ _).trans hy
   have a2 := (div_le_iff₀ (by positivity)).1 ((le_max_right _ _).trans hy)
   have hu : u ∈ HsInProof := zero_lt_one.trans_le a1
-  have a3 : zilberPinkHeightsIdentity u ≤ 5 * u.im := by
-    rw [zilberPinkHeightsIdentity, div_le_iff₀ hu, Complex.sq_norm, normSq_apply]
+  have a3 : halfPlaneWeight u ≤ 5 * u.im := by
+    rw [halfPlaneWeight, div_le_iff₀ hu, Complex.sq_norm, normSq_apply]
     simp only [add_re, add_im, I_re, I_im]
     nlinarith [abs_le.1 hx]
   have a4Impl := mul_le_mul (le_abs_self C) a3 (zero_le_one.trans (oneBound_55 hu)) (abs_nonneg C)

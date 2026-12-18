@@ -34,7 +34,7 @@ structure ClsPrimesCondition : Prop where
   submoduleMatrixMem : PrimeAsIdealCondition
   infinitePlaceHy : AbelianSettingSiegelCondition
   parEven : MatrixNumberFieldCondition
-  uniformMordellCountSharpEqRoot : AddSubgroupActionCondition → EvenValuationIdentityCondition → NumberFieldLogHeightCondition_9 → DepMatrixCondition → IndexAddSubgroupCondition → RealCondition → RealCondition_3 → RealCondition_4 →
+  chart_height_facts_and_example : AddSubgroupActionCondition → EvenValuationIdentityCondition → NumberFieldLogHeightCondition_9 → DepMatrixCondition → IndexAddSubgroupCondition → RealCondition → RealCondition_3 → RealCondition_4 →
     IsAlgClosedValuationCondition → MatrixNumberFieldCondition → AbelianSetting.GroundNumberFieldCondition_9
   named : AbelianSetting.GroundNumberFieldCondition_9 → NumberFieldLogHeightCondition_9 → IndexAddSubgroupCondition → ComputableCondition_5 → RealCondition_5 → NumberFieldLogCondition_7 → IndexHcoeffHnormCondition →
     UnivFilterCondition → RealRangeCondition → RealCondition → RealCondition_3 → RealCondition_4 → IsAlgClosedValuationCondition → RingHomOpensCondition → GrpCoverCondition → PrimeAsIdealCondition →
@@ -49,7 +49,7 @@ theorem ClsPrimesCondition.soundGood (h : ClsPrimesCondition) : CMFieldPropertie
   have powIdentity_6 := h.valueNonnegMap un h.subalgebraMatrixHeight co
   have pa := h.computableCondition ex un h.subfieldInProof_32 powIdentity_6
   have starIdentity_2 := h.twoNeZeroEvenTwoMap h.valuationIdentityEquivFin ex un
-  have wo := h.uniformMordellCountSharpEqRoot un h.subfieldInProof_32 h.subalgebraMatrixHeight co powIdentity_6 h.neZeroKer h.periodLatticeIff starIdentity_2 (h.pointFractionRing starIdentity_2) h.parEven
+  have wo := h.chart_height_facts_and_example un h.subfieldInProof_32 h.subalgebraMatrixHeight co powIdentity_6 h.neZeroKer h.periodLatticeIff starIdentity_2 (h.pointFractionRing starIdentity_2) h.parEven
   ⟨wo, h.named wo h.subalgebraMatrixHeight powIdentity_6 pa h.retractSumIdentity h.natDenominatorInProof
     (h.computableCondition_13 powIdentity_6 pa (h.latticeUnfoldMap ex un (h.spanEmbMap h.valuationIdentityEquivFin ex un)) h.linearIntegral_2
       (h.uniqueFieldMap un h.subfieldInProof_32 powIdentity_6 h.fourLtOfLtOfLe (h.formComapBoundMap un h.subfieldInProof_32 powIdentity_6) h.algIsAlgebraic h.natDenominatorInProof))

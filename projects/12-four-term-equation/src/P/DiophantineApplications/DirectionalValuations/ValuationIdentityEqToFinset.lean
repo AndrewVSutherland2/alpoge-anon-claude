@@ -1,7 +1,7 @@
 import P.DiophantineApplications.DirectionalValuations.DirRatFunc
 
 namespace Arithmetic.LevelSeven
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 
 theorem multiplicativeIff {a b : Γ} (ha : a ≠ 0) (hb : b ≠ 0) : a ≤ b ↔ logLeNatAbs a < logLeNatAbs b ∨ (logLeNatAbs a = logLeNatAbs b ∧ primrecSucc b ≤ primrecSucc a) := by
   obtain ⟨x, rfl⟩ := WithZero.ne_zero_iff_exists.1 ha

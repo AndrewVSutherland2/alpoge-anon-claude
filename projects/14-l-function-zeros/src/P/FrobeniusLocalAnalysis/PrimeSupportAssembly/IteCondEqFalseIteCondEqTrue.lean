@@ -133,7 +133,7 @@ theorem maxIdentity_49 {G : Type*} [Group G] [Fintype G] {η' L : ℝ} (hη : 0 
       (⌈L / η'⌉ ≤ k + 1 ∧ (k + 1 - ⌈L / η'⌉) / (logInProof_59 η' : ℤ) = i) := by
     rw [eA, eA]
     generalize (i : ℤ) * (logInProof_59 η' : ℤ) = colIdentityMemValuationSubring at *
-    generalize ((i : ℤ) + 1) * (logInProof_59 η' : ℤ) = BinaryPolynomialImpl at *
+    generalize ((i : ℤ) + 1) * (logInProof_59 η' : ℤ) = argumentInProof_136 at *
     omega
   have hB : (L ≤ k * η' ∧ (k + 1) * η' ≤ 2 * L) ↔ (L ≤ ((k + 1 : ℤ) : ℝ) * η' ∧ (((k + 1 : ℤ) : ℝ) + 1) * η' ≤ 2 * L) := by
     rw [eB, eB]; omega

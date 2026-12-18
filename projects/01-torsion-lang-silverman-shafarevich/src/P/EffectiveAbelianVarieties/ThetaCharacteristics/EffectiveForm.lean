@@ -47,14 +47,14 @@ def VarNatNegPairCases.eval {Ω : Type} [Field Ω] (v : ℕ → Ω) : VarNatNegP
   | neg a => -a.eval v
   | inv a => (a.eval v)⁻¹
 
-def BaseIntNotPairCases.IsSaturatedImpl (p : ℕ) [Fact p.Prime] : BaseIntNotPairCases → (ℕ → PadicAlgCl p) → Prop
+def BaseIntNotPairCases.Realize (p : ℕ) [Fact p.Prime] : BaseIntNotPairCases → (ℕ → PadicAlgCl p) → Prop
   | eq a b, v => a.eval v = b.eval v
   | base a, v => ∃ x : ℚ_[p], algebraMap ℚ_[p] (PadicAlgCl p) x = a.eval v
   | int a, v => ∃ x : ℤ_[p], algebraMap ℚ_[p] (PadicAlgCl p) x = a.eval v
-  | not φ, v => ¬ φ.IsSaturatedImpl p v
-  | and φ ψ, v => φ.IsSaturatedImpl p v ∧ ψ.IsSaturatedImpl p v
-  | ex φ, v => ∃ x, φ.IsSaturatedImpl p fun i => Nat.casesOn i x v
-  | supportEqAlgebraMap l φ, v => φ.IsSaturatedImpl p fun i => v (l.getD i 0)
+  | not φ, v => ¬ φ.Realize p v
+  | and φ ψ, v => φ.Realize p v ∧ ψ.Realize p v
+  | ex φ, v => ∃ x, φ.Realize p fun i => Nat.casesOn i x v
+  | supportEqAlgebraMap l φ, v => φ.Realize p fun i => v (l.getD i 0)
 
 abbrev primeAlgebraicNumbers := ∀ (p : ℕ) [Fact p.Prime], AlgebraicNumbers →+* PadicAlgCl p
 
@@ -65,7 +65,7 @@ structure EffectiveFormImpl [Primcodable AlgebraicNumbers] (e : primeAlgebraicNu
   frob : ComputablePred fun x : (ℕ × ℕ) × List AlgebraicNumbers × List AlgebraicNumbers => ∃ (_ : Fact x.1.1.Prime)
     (g : RingAut AlgebraicNumbers), SubalgebraMatrixCondition (e x.1.1) x.1.2 g ∧ x.2.1.map g = x.2.2
   sat : ComputablePred fun x : (ℕ × ℕ) × List AlgebraicNumbers => ∃ (_ : Fact x.1.1.Prime) (φ : BaseIntNotPairCases),
-    φ.encodeBound_2 = x.1.2 ∧ φ.IsSaturatedImpl x.1.1 fun i => e x.1.1 (x.2.getD i 0)
+    φ.encodeBound_2 = x.1.2 ∧ φ.Realize x.1.1 fun i => e x.1.1 (x.2.getD i 0)
 
 def ElimExpCondition (b : ℕ) : Set AlgebraicNumbers :=
   {z | ∃ g : ℤ[X], g ≠ 0 ∧ g.natDegree ≤ b ∧ (∀ i, (g.coeff i).natAbs ≤ b) ∧ aeval z g = 0}
@@ -73,6 +73,6 @@ def ElimExpCondition (b : ℕ) : Set AlgebraicNumbers :=
 def ComputableEncodeBoundCondition {A : Type} [Primcodable A]
     (P : A → ∀ (p : ℕ) [Fact p.Prime], (ℕ → PadicAlgCl p) → Prop) : Prop :=
   ∃ φ : A → BaseIntNotPairCases, Computable (fun a => (φ a).encodeBound_2) ∧
-    ∀ (a : A) (p : ℕ) [Fact p.Prime] (v : ℕ → PadicAlgCl p), P a p v ↔ (φ a).IsSaturatedImpl p v
+    ∀ (a : A) (p : ℕ) [Fact p.Prime] (v : ℕ → PadicAlgCl p), P a p v ↔ (φ a).Realize p v
 
 end AlgebraicNumberSetting

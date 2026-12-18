@@ -212,7 +212,7 @@ theorem matrixLeLog_3 {σ : Type} [Fintype σ] [DecidableEq σ] {q Ω v : σ →
   set y := boxSum Finset.univ (fun α => S α (X α)) ⊞₂
     (n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun ω α => submoduleZMod_21 (Ω α) (v α) (X α) ω) with hydef
   have hVMemL : Loc (fun ω α => submoduleZMod_21 (Ω α) (v α) (X α) ω) :=
-    Loc.productSubmodules fun α => (hXLeExp α).1.comp (fun x : ZMod (q α) => (((x.val / Ω α : ℕ)) : ZMod (v α)))
+    Loc.pi fun α => (hXLeExp α).1.comp (fun x : ZMod (q α) => (((x.val / Ω α : ℕ)) : ZMod (v α)))
   have hSubmoduleMatrixEqFix : ResidueGeometry.IsFixedByStabilizer submoduleZModEqCol y := by
     refine PiCommSMulCommClassTheory.submoduleMatrix_149 (PiCommSMulCommClassTheory.submoduleMatrixSpan_5 _ _ fun α => ?_) (PiCommSMulCommClassTheory.submoduleMatrix_136 _ ?_)
     · exact ((hS α).aevalEqU (hXLeExp α)).mono (PiCommSMulCommClassTheory.decInProof (fun x => x α) fun _ => rfl)

@@ -21,7 +21,7 @@ structure Z (s : Sc) (D : Dt) : Prop extends SizedSubringUnivDescPochhammerClass
   toSubringInProof : Bd s.R (isKillingDistinct D.L ℂ) ∧ Bd s.R (isKillingDistinct D.L ℂ)⁻¹
   w : Bd s.R (spanInsert ((isKillingDistinct D.L ℤ).det • (isKillingDistinct D.L ℤ).adjugate))
   dt : mulIdentity s (isKillingDistinct D.L ℤ).det.natAbs 0
-theorem Z.nonnegativeInProof (z : Z s D) : mulIdentity s D.n 0 := ⟨z.sz.1⟩
+theorem Z.n_le (z : Z s D) : mulIdentity s D.n 0 := ⟨z.sz.1⟩
 theorem t3Impl {a b c : ℕ} (p : a ≤ s.mvPolynomialInProof_3 j) (q : b ≤ s.mvPolynomialInProof_3 j) (r : c ≤ s.mvPolynomialInProof_3 j) : a + (b + c) ≤ s.mvPolynomialInProof_3 (j + 1) :=
   le_trans (by omega) (subgroupEquivEval s (3 * s.mvPolynomialInProof_3 j) _)
 section
@@ -47,7 +47,7 @@ theorem MvPolynomialSubmatrixIdentity.existsArithmeticAbelianHeights (h : ∀ x 
 theorem MvPolynomialSubmatrixIdentity.wt (h : ∀ x B, w x B → Bd (m x) (M x)) : MvPolynomialSubmatrixIdentity s w m 0 M := (ExpLieCondition.wt h).up (Nat.zero_le _)
 theorem MvPolynomialSubmatrixIdentity.countableLeIntermediateField (z : Z s D) {v : X → MatrixMvPolynomialCondition D.n K} (h : ∀ x B, 2 ≤ B → w x B → ‖v x‖ ≤ s.R ∨ ‖v x‖ ≤ B) :
     MvPolynomialSubmatrixIdentity s w 1 3 fun x => ad D.L K (v x) :=
-  have := z.nonnegativeInProof
+  have := z.n_le
   have r : (1 : ℝ) ≤ s.R := Nat.one_le_cast.2 (subgroupEquivEval s 1 0)
   (ExpLieCondition.countableLeIntermediateField z.sz s.R fun x B b p => (h x B b p).elim (·.trans (by nlinarith)) (·.trans (by nlinarith))).up
     (subgroupEquivEval s (D.n * (s.mvPolynomialInProof_3 0 * s.mvPolynomialInProof_3 0) + 1) 3)

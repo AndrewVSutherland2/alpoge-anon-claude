@@ -10,7 +10,7 @@ import P.Framework.PrimePowerFiltrations.EquivariantRules.IsCenteredEquivariant
 import P.Framework.PrimePowerFiltrations.EquivariantRules.ShiftProj
 import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 import P.Framework.PrimePowerFiltrations.EquivariantRules.MoveMulUnionComm
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VarInsertSubsetIff
 

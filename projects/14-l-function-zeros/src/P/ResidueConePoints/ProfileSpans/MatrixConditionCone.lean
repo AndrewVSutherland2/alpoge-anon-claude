@@ -10,7 +10,7 @@ import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.ImageInjective
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl.IsDenseBoxTheory
+namespace ArtinLSeries.ProfileConeEstimates.IsDenseBoxTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
@@ -28,4 +28,4 @@ theorem matrixConditionCone_2 (hW : ZeroFreeHalfPlane.IooCondition) {a : σ → 
     have h := hd.box.smul t
     rwa [boxIdentity, smul_smul, mul_inv_cancel₀ ht, one_smul] at h
 
-end ArtinLSeries.IsSaturatedImpl.IsDenseBoxTheory
+end ArtinLSeries.ProfileConeEstimates.IsDenseBoxTheory

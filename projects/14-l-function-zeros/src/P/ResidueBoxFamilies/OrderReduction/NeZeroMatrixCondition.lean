@@ -8,7 +8,7 @@ public import P.ResidueBoxFamilies.OrderReduction.PowLeLog
 public import P.ResidueBoxFamilies.OrderReduction.RLeCard
 public import P.ResidueBoxFamilies.OrderReduction.RLeCard3
 public import P.ResidueBoxFamilies.OrderReduction.LamEqMul
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -227,6 +227,6 @@ theorem shiftUncurry (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition)
     rw [hPowEqOneLePow_16, hy4Impl]
     generalize s₃.y = Y at a3 ⊢
     rw [hQInProof_3] at a3
-    exact artinLSeriesAct (by linarith) (by linarith) a3
+    exact productApprox_mono (by linarith) (by linarith) a3
 
 end ArtinLSeries.BoxShearEstimates

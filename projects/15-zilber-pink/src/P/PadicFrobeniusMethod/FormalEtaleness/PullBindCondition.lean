@@ -42,7 +42,7 @@ theorem StdIsUnitSepData.subMembership (γ : StdIsUnitSepData H R) (δ : StdIsUn
   have s : SubMatrixRelEqCases H w _ _ := ⟨e2, prodEqMul, h2, fun i j c p q => by
     have j0Impl : H.wt j ≠ 0 := by simp [p]
     obtain rfl := H.one j (b c) (p.trans (hb c).symm) j0Impl
-    obtain rfl : a c = i := by_contra fun f => ha c (h1.scalarColumnImage j0Impl q _ f)
+    obtain rfl : a c = i := by_contra fun f => ha c (h1.apply_eq_zero_of_ne j0Impl q _ f)
     rw [Decompositions.logBound_4, mul_diagonal, p, Decompositions.singleIdentity_13, hz]⟩
   obtain ⟨d, d', s'⟩ := existsIsUnitFactorial_2 w _ _ s
   refine ⟨w, d, d', s', (SubMatrixRelEqCases.toPIdentity (δ.map φ) (existsSubmoduleMatrixImp h2 e2) s (s'.map φ)).2 ▸ ?_⟩
@@ -85,7 +85,7 @@ theorem IsLocalRingPrimeRegEqLocusData.zMod_3 (j : ℕ) (a : R) (h : (p : R) ^ j
 end
 theorem impCoprimeFactorialOfLt (elimBound : PadicFrobenius.SubringCountableCondition) : PadicEtaleCharts.ValuationSubringIsHomogeneous := fun s => by
   obtain ⟨c, c0, hc⟩ := s.hH.1.existsIsUnitFactorial_2
-  refine (sourceInProof_2.isDedekindDomainNeIsIntegral elimBound s c).imp fun _ h => ⟨h.1, fun p e a b N => ?_⟩
+  refine (sourceInProof_2.exists_bound_localData_good elimBound s c).imp fun _ h => ⟨h.1, fun p e a b N => ?_⟩
   obtain ⟨hp, -, P, M, L, -, co, -⟩ := h.2 p e a b
   subst a
   have w := elimBoundIdeal elimBound e

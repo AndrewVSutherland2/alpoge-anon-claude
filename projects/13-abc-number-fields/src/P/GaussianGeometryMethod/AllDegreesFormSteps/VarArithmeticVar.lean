@@ -266,7 +266,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
       refine (dist_triangle4 _ _ _ _).trans ((add_le_add (add_le_add d₀ d₂) d₁).trans ?_)
       linarith [mul_le_mul_of_nonneg_left (show 2 + 5 * L.ε ≤ L.U * L.ε by nlinarith)
           (zero_le_one.trans m1)]
-  choose f sumsImpl isOpenMemTarget using steps
+  choose f argumentInProof_160 isOpenMemTarget using steps
   have primrecInProof_3 : 0 < L.U ^ 6 := pow_pos (by have := hN.arithmeticAllDegreesFormLe.1; omega) 6
   have hObjIdentity := obj.1.smul ((L.U ^ 6 : ℕ) : ℝ≥0)
   have col := (L.S.bGt.box.box _ y' (L.U ^ 6 * L.ρ)
@@ -275,11 +275,11 @@ theorem houseMove_2 : TypConditionCondition_9 := by
   have d1 := A.one_le_dim
   obtain ⟨q, hq, small⟩ := oneStrictBound_7 (𝒬 := 𝒬) (X := L.μ₁ / 12 + A.dim * (2 * L.J))
       (g := fun q =>
-    A.B.scalarColumnImage q (((L.U ^ 6 : ℕ) : ℝ≥0) • y) y' + ∑ i, f i q + padicValInt q (Algebra.norm ℤ s)) (by
+    A.B.localBoxSumDefect q (((L.U ^ 6 : ℕ) : ℝ≥0) • y) y' + ∑ i, f i q + padicValInt q (Algebra.norm ℤ s)) (by
       simp only [add_mul, Finset.sum_add_distrib, Finset.sum_mul]
       refine add_le_add ?_ ?_
       · have a := col.2 𝒬
-        have b := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => (sumsImpl i).2 𝒬
+        have b := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => (argumentInProof_160 i).2 𝒬
         rw [scale, Nat.cast_pow (α := ℝ)] at a
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Finset.sum_comm] at b
         have powerSeries := h0.trans hT
@@ -300,11 +300,11 @@ theorem houseMove_2 : TypConditionCondition_9 := by
       linarith [mul_le_mul_of_nonneg_left hPowIdentity_41 (zero_le_one.trans d1),
         le_mul_of_one_le_left (show 0 ≤ L.μ₁ by linarith) d1]) many)
   have s₁ := col.1 q
-  have s₂ := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => (sumsImpl i).1 q
+  have s₂ := Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => (argumentInProof_160 i).1 q
   have s₃ := Nat.cast_nonneg (α := ℝ) (padicValInt q (Algebra.norm ℤ s))
   refine ⟨q, (offInProof q hq).1, (offInProof q hq).2, isCoprimeInProof_8 sne (by linarith), fun m m0 =>
       ⟨?_, fun i =>
-    isOpenMemTarget i q m m0 (by linarith [Finset.single_le_sum (fun i _ => (sumsImpl i).1 q)
+    isOpenMemTarget i q m m0 (by linarith [Finset.single_le_sum (fun i _ => (argumentInProof_160 i).1 q)
                                    (Finset.mem_univ i)])⟩⟩
   have m1 : (1 : ℝ) ≤ m := by exact_mod_cast m0
   have cross : (A.natDegreeNeEval_2 q).b ((m : ℝ≥0) • y') ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) - conePairing ((m : ℝ≥0) • y).shiftByNegFirstMoment

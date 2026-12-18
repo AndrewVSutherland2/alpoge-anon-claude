@@ -117,11 +117,11 @@ theorem submoduleSystemStrictBound {ι : Type} [Fintype ι] (S : W.M.Sub ι) {ε
   (GaussianGeometry.IsDense.dense (W := W) ι).ge (Set.mem_univ S) ε hε
 theorem distLeRange_2 (y : W.M.F) {ε : ℝ} (hε : 0 < ε) : ∃ (I : Finset MixedAlphabetIndex) (y' : W.M.F), dist y y' ≤ ε ∧
     (Set.range y'.step).Finite ∧ ∀ t, SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration W.F I) Unit (y'.step t) := by
-  obtain ⟨z, hd, fin, uniformMordellCountSharpEqRoot⟩ := Metric.dense_iff.1 (L2Filtration.denseMembership (𝒟 := {S | SubmoduleSystem.GeneratedBy W.stepSubspaces Unit S})
+  obtain ⟨z, hd, fin, argumentInProof_166⟩ := Metric.dense_iff.1 (L2Filtration.denseMembership (𝒟 := {S | SubmoduleSystem.GeneratedBy W.stepSubspaces Unit S})
     (.top _) (.bot _) (fun _ a _ b => a.sup b) fun S _ => submoduleSystemStrictBound S) y ε hε
   have on : ∀ S ∈ fin.toFinset, ∃ I, SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration W.F I) Unit S := fun S hS => by
     obtain ⟨t, rfl⟩ := fin.mem_toFinset.1 hS
-    exact existsSubmoduleSystem (uniformMordellCountSharpEqRoot t)
+    exact existsSubmoduleSystem (argumentInProof_166 t)
   choose! I hI using on
   refine ⟨fin.toFinset.biUnion I, z, (Metric.mem_ball'.1 hd).le, fin, fun t => ?_⟩
   have mem : z.step t ∈ fin.toFinset := fin.mem_toFinset.2 ⟨t, rfl⟩

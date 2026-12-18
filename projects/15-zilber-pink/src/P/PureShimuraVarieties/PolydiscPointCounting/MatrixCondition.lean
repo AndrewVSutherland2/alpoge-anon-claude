@@ -15,7 +15,7 @@ def SubmoduleSubmoduleConditionCondition (D : Dt) (e Ψ : FlipCondition D.n ℂ)
   Ψ * ((isKillingDistinct D.L ℂ)⁻¹ * (Matrix.of fun i j => (D.pm D.y₀ * ad D.L ℂ (Pi.single i 1) * D.pm D.y₀ * ad D.L ℂ (Pi.single j 1)).trace) +
     e - (2 : ℂ)⁻¹ • (D.pm D.y₀ + D.natDegreeNeEval_2 D.y₀)) = 1
 structure subalgebraInProof {D : Dt} (C : D.BaseBaseIsAlgebraicYData) (K : GaloisActionOnPoints.HasDerivAtCondition D) (M : ℕ) {s : ℕ} (ζ : V s) (b : ℕ) : Prop where
-  sz : ContainsSpecialLinearImpl b ∧ MatrixDerivationCondition D.L b ∧ subringInProof M b ∧ C.r 3 ≤ b ∧ C.r M ≤ b ∧ matrixInProof_61 D K b
+  sz : IsLarge b ∧ MatrixDerivationCondition D.L b ∧ subringInProof M b ∧ C.r 3 ≤ b ∧ C.r M ≤ b ∧ matrixInProof_61 D K b
   wr : ∃ k ≤ b, mvPolynomialInProof_2.submoduleInProof_3 D 3 (C.θ 3) k ∧ ∃ (t : ℂ) (Q : _ → MvPolynomial _ ℂ), 1 ≤ b * ‖t‖ ∧ ∀ J,
     (Q J).IsHomogeneous (k * (K.N + 1) + 1) ∧ MvPolynomialAevalCondition_8 ζ b (Q J) ∧ ∀ y ∈ D.X, matrixSingle K.toMatrixIsOpenConvexIsConnectedData (C.θ 3) k y J = t * eval (C.θ 3 y) (Q J)
   ar : SiegelSetBounds.SubMembershipArithmeticAction_6 b C ∧ SiegelSetBounds.ExpMvPolynomialCondition b C
@@ -25,9 +25,9 @@ structure subalgebraInProof {D : Dt} (C : D.BaseBaseIsAlgebraicYData) (K : Galoi
 def BijOnClosedCondition : Prop := ∀ D : Dt, ∀ y ∈ D.X, ∀ y₁ ∈ D.X, ∀ e, isSaturatedComapDistinct D y₁ (D.pm y₁ *ᵥ D.e2 (-D.co y₁ y) *ᵥ e) ≤ 65536 * isSaturatedComapDistinct D y (D.pm y *ᵥ e)
 def SubmoduleSubmoduleAnalyticAt : Prop := ∀ D, ∃ e Ψ, SubmoduleSubmoduleConditionCondition D e Ψ
 def SubalgebraContainsSpecialLinear : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) K M s (ζ : V s) b b', subalgebraInProof C K M ζ b → A 3 b ≤ b' → InsertRangeCondition D M (C.θ M) ζ b'
-def ContainsSpecialLinearMvPolynomial_2 : Prop := ∀ R, ContainsSpecialLinearImpl R → ∃ (ζ : ℂ) (N : ℕ), IsAlgebraicSubringCondition (A 1 R) ζ ∧ 0 < N ∧ N ≤ A 2 R ∧
+def ContainsSpecialLinearMvPolynomial_2 : Prop := ∀ R, IsLarge R → ∃ (ζ : ℂ) (N : ℕ), IsAlgebraicSubringCondition (A 1 R) ζ ∧ 0 < N ∧ N ≤ A 2 R ∧
   (∀ r (P : MvPolynomial (Fin r) ℂ), matrixInProof_9 R P → MvPolynomialAevalCondition_8 ![ζ] (A 2 R) ((N : ℂ) • P)) ∧ ∀ r (S : Set (V r)), ElimCardValuationSubringCondition R (· ∈ S) → EvalMatrixSingleCondition ![ζ] (A 3 R) S
-def MvPolynomialContainsSpecialLinear_3 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) (c : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D) R b k (t : ℂ) (Q : _ → MvPolynomial _ ℂ), ContainsSpecialLinearImpl R → R ≤ b → C.r 3 ≤ b → k ≤ b →
+def MvPolynomialContainsSpecialLinear_3 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) (c : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D) R b k (t : ℂ) (Q : _ → MvPolynomial _ ℂ), IsLarge R → R ≤ b → C.r 3 ≤ b → k ≤ b →
   ‖D.y₀‖ ≤ R → MvPolynomialMatrixCondition ℂ R c.B → ‖C.θ 3 D.y₀‖ = 1 → SiegelSetBounds.MvPolynomialFderivCondition R b C → SiegelSetBounds.ExpMvPolynomialCondition_2 b C →
   (∀ J, matrixInProof_9 b (Q J) ∧ matrixSingle c (C.θ 3) k D.y₀ J = t * eval (C.θ 3 D.y₀) (Q J)) → 1 ≤ A 6 b * ‖t‖
 def SubalgebraCondition_15 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) M, 0 < M → 3 ∣ M → ∃ K s ζ b, subalgebraInProof C K M (s := s) ζ b

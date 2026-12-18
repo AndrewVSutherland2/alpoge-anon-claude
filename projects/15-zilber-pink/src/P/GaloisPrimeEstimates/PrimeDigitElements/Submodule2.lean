@@ -10,7 +10,7 @@ open ArithmeticProofFramework.ZerosVariant
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {g : TendstoFinsetSumCondition} {τ₀ τ₁ : L ≃ₐ[ℚ] L} {ϑ : ℝ}
 
@@ -37,7 +37,7 @@ theorem submoduleIdentity_48 (v : ℕ → MixedSampleSpace → 𝓞 L) {r : ℕ}
 
 end inrMemDisjSum
 
-theorem distLeMul_13 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof)
+theorem distLeMul_13 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof)
     (C : MvPolynomialReflMoveIntegerCases g sc.n G.n τ₀ τ₁ ϑ) {c : ℕ} {p₀ : valuationSubringInProof L} {G₀ e₀ ε₀ : ℝ}
     (hF : G.SignIdentityWittVectorCondition w c sc g p₀ τ₀ τ₁ G₀ e₀ ε₀) (v : ℕ → MixedSampleSpace → 𝓞 L) (submoduleMatrixProjectiveVarieties : ℕ → ℕ) [∀ j, NeZero (submoduleMatrixProjectiveVarieties j)]
     (submoduleSubmoduleZMod : ∀ r k (τ' : L ≃ₐ[ℚ] L), w.NeZeroSubmoduleZModDigitsData sc.ω τ' (G.submoduleInProof_18 k) sc.n (C.S r τ').of_applyInProof G₀ G₀ e₀ sc.τ ε₀)

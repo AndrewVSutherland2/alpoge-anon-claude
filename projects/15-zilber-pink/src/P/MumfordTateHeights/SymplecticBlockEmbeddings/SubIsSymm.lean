@@ -31,7 +31,7 @@ theorem fromBlocksMatrixGt (c : ℚ) {a : ℕ → matrixSymplecticGroup g ℚ} {
 theorem mulEqAdd_128 {R : Type} [Ring R] {P E A G E' d : R} (h : G * E' = A * G) :
     P * E - A * P = (P - G * d) * E - A * (P - G * d) + G * (d * E - E' * d) := by
   rw [mul_sub G, ← mul_assoc G E', h]; noncomm_ring
-theorem mulMemOfReal (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (impLieMem : MumfordTateBounds.MinpolyIdentitySubDepCondition) (cjImpl : LieValuationPrimesCondition_2) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (hF : IdealMvPolynomialCondition_3)
+theorem mulMemOfReal (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (impLieMem : MumfordTateBounds.MinpolyIdentitySubDepCondition) (cjImpl : LieValuationPrimesCondition_2) (m1 : SubringSubalgebraCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (hF : IdealMvPolynomialCondition_3)
     (b1Impl : B1Impl) (m : SrcTgtPureClsData σ T T' u) (s : submoduleInProof_7 𝔲 T B L₀) : ∃ β B', mapMatrixIdentity_2 β ∧ rankLeMinpoly (castToBlocks β T') = rankLeMinpoly T' ∧ submoduleInProof_7 𝔲 (castToBlocks β T') B' L₀ ∧
       Module.finrank ℚ B' = Module.finrank ℚ B ∧ subalgebraInProof_7 (fun K => idealEqFinrank β * matrixInProof_8 (u K)) (sMemEval (mk true (SiegelModularVarieties.subDep (rankLeMinpoly T)) B L₀))
         (sMemEval (mk true (SiegelModularVarieties.subDep (rankLeMinpoly T')) B' L₀)) := by
@@ -83,7 +83,7 @@ theorem mulMemOfReal (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition
   have := congrArg idealEqFinrank (c1 K)
   rw [castEqMatrix, castEqMatrix] at this
   exact mulEqAdd_128 this
-theorem subIsSymm_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (g1 : FromBlocksUCondition) (impLieMem : MumfordTateBounds.MinpolyIdentitySubDepCondition) (cjImpl : LieValuationPrimesCondition_2) (m1 : SubringSubalgebraCondition)
+theorem subIsSymm_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_2 : LieValuationPrimesCondition) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (g1 : FromBlocksUCondition) (impLieMem : MumfordTateBounds.MinpolyIdentitySubDepCondition) (cjImpl : LieValuationPrimesCondition_2) (m1 : SubringSubalgebraCondition)
     (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (modelInProof_3 : SubDerivationCondition) (lieInProof_5 : IsSymmSubDepCondition) (hF : IdealMvPolynomialCondition_3) (b1Impl : B1Impl) (ga : CoeffMembershipSingleCondition) (g2 : TUCondition)
     (continuousLinearMapInProof : CoreConditionTCondition) : SubIsSymmCondition := by
   intro g r

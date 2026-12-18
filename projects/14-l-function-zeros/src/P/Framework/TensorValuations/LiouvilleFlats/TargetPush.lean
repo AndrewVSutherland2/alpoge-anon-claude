@@ -55,21 +55,21 @@ theorem distEqMul_9 (hm : 0 < m) (a b : Bool) :
   cases a <;> cases b <;> simp [Fin.sum_univ_two, withLpToLp, distBound_6, Real.dist_eq] <;> field_simp <;>
     norm_num <;> nlinarith
 
-theorem logLeComapSubmodule [Nonempty A] [Nonempty B] (hm : 0 < m) (F : Flat) :
+theorem logLeComap [Nonempty A] [Nonempty B] (hm : 0 < m) (F : Flat) :
     8 * m * Real.log (Fintype.card A) + 8 * √2 * Real.log (Fintype.card B) ≤
-      (F.comapSubmodule withLpToLp).val (labelledTensor (srcStrictBound m A B) id) := by
+      (F.comap withLpToLp).val (labelledTensor (srcStrictBound m A B) id) := by
   have hl : evalIdentity_9 (2 * m) A ≠ 0 := fun h => by
     simpa [evalIdentity_9] using congrFun h fun _ => Classical.arbitrary A
   have hd : wittVector_3 m B ≠ 0 := fun h => by
     simpa [wittVector_3, logIdentity] using congrFun h fun _ _ => Classical.arbitrary B
-  rw [srcStrictBound, (F.comapSubmodule withLpToLp).mul _ _ _ (pushNeZero hl elimCenterInvariant) hd, TensorValuation.push', polynomialEqLog_2]
+  rw [srcStrictBound, (F.comap withLpToLp).mul _ _ _ (pushNeZero hl elimCenterInvariant) hd, TensorValuation.push', polynomialEqLog_2]
   refine add_le_add ((le_of_eq ?_).trans (logLePolynomial _ _)) (le_of_eq ?_)
   · simp [F.d_eq_dist, distIdentity_106 hm]
     ring
   · have h1 := distEqMul_9 hm true true
     have h2 := distEqMul_9 hm true false
     simp only [Bool.not_true, Bool.not_false] at h1 h2
-    simp only [distBound_61, TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist, h1, h2]
+    simp only [distBound_61, TensorValuation.comapIdentity_4, F.d_eq_dist, h1, h2]
     ring
 
 end
@@ -147,8 +147,8 @@ theorem evalIffInvNonneg (F : TensorValuation (TendstoFinsetSumCondition m)) {s 
 
 theorem valuationIdentity_23 (hm : 0 < m) : ∃ c : ℝ, ∀ F : Flat,
     (∀ (Q : Type) [Fintype Q] (D : (weierstrassCurveSubmodule → Q) → ℚ),
-      (F.comapSubmodule withLpToLp).val (labelledTensor (framePre m D) id) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) + c) ∧
-    ∀ u : ℝ, 0 ≤ u → (F.comapSubmodule withLpToLp).val (labelledTensor (expLen (liouvilleInProof_71 m) distInProof_3 u) id) ≤ u + c := by
+      (F.comap withLpToLp).val (labelledTensor (framePre m D) id) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) + c) ∧
+    ∀ u : ℝ, 0 ≤ u → (F.comap withLpToLp).val (labelledTensor (expLen (liouvilleInProof_71 m) distInProof_3 u) id) ≤ u + c := by
   set K := ∑ v : TendstoFinsetSumCondition m, dist (withLpToLp (distBound_6 m false false)) (withLpToLp v)
   set L := ∑ e ∈ liouvilleInProof_71 m, distInProof_3 e
   have hK0 : 0 ≤ K := Finset.sum_nonneg fun _ _ => dist_nonneg
@@ -157,21 +157,21 @@ theorem valuationIdentity_23 (hm : 0 < m) : ∃ c : ℝ, ∀ F : Flat,
   have hO := Real.log_natCast_nonneg (liouvilleInProof_71 m).card
   refine ⟨K * Real.log (Fintype.card (LamDenseIsDenseLamData (2 * m))) + L + K * Real.log (liouvilleInProof_71 m).card,
     fun F => ?_⟩
-  have hg : (F.comapSubmodule withLpToLp).g id ≤ K :=
-    ((F.comapSubmodule withLpToLp).sumBound_31 id (distBound_6 m false false)).trans (le_of_eq (by simp [F.d_eq_dist, K]))
+  have hg : (F.comap withLpToLp).g id ≤ K :=
+    ((F.comap withLpToLp).sumBound_31 id (distBound_6 m false false)).trans (le_of_eq (by simp [F.d_eq_dist, K]))
   have eReal_11 := mul_nonneg hK0 hO
   have derivationInProof_134 := mul_nonneg hK0 hS
   refine ⟨fun Q _ D => ?_, fun u hu => ?_⟩
   · have hα : ∀ α : LamDenseIsDenseLamData (2 * m),
-        (F.comapSubmodule withLpToLp).val (labelledTensor (push (target α) D) id) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) := fun α => by
-      rw [TensorValuation.push', TensorValuation.comapSubmoduleIdentity_14]
+        (F.comap withLpToLp).val (labelledTensor (push (target α) D) id) ≤ F.val (labelledTensor D euclideanSpaceSingle_2) := fun α => by
+      rw [TensorValuation.push', TensorValuation.comapIdentity_14]
       simp only [Function.comp_def, id_eq, targetEqWithLp hm]
       exact (F.evalIdentity_10 (labelledTensor D euclideanSpaceSingle_2) _).le
-    have h1 := (F.comapSubmodule withLpToLp).logBound_24 _ id (F.valueNonneg_3 (labelledTensor D euclideanSpaceSingle_2)) hα
+    have h1 := (F.comap withLpToLp).logBound_24 _ id (F.valueNonneg_3 (labelledTensor D euclideanSpaceSingle_2)) hα
     have := mul_le_mul_of_nonneg_right hg hS
     rw [framePre]
     linarith
-  · have h2 := (F.comapSubmodule withLpToLp).polynomialExpLen hu hL0Impl (E := liouvilleInProof_71 m) (len := distInProof_3) fun e he =>
+  · have h2 := (F.comap withLpToLp).polynomialExpLen hu hL0Impl (E := liouvilleInProof_71 m) (len := distInProof_3) fun e he =>
       ⟨distPos hm e he, Finset.single_le_sum (f := distInProof_3) (fun _ _ => dist_nonneg) he,
         by simp [F.d_eq_dist, distInProof_3]⟩
     have := mul_le_mul_of_nonneg_right hg hO

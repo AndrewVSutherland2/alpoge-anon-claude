@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapSubmodule
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
+public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationComap
 import P.Framework.TensorValuations.LabelSpaceGeometry.FlatProdSum
 
 @[expose] public section

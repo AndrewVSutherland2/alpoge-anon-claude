@@ -115,7 +115,7 @@ theorem detEqFromCols (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonic
     have v := fun i => ((filterEqY a d o).2.1 _ (w i)).2
     have e2 := L.up (fun i => (filterEqY a d (n i)).1) (fun i k => by
       simpa only [sub_sub_sub_cancel_right] using sub_mem (v i) (v k)) (f x (fun i => (m i).1) ▸ filterMembership ((X x).2 m))
-    have e3Impl : ∑ i, OptimalSubvarieties.minpolyIdentity (l.1 ⊓ OptimalSubvarieties.subDep (x i).1 ⊓ nonnegativeInProof g r) (x i).1 + ∑ i, B.E.minpolyIdentity (natDegreeEqQ l ⊓ B.E.subDep (B.filterInProof_4 (x i))) (B.filterInProof_4 (x i)) ≤
+    have e3Impl : ∑ i, OptimalSubvarieties.minpolyIdentity (l.1 ⊓ OptimalSubvarieties.subDep (x i).1 ⊓ blockKernel g r) (x i).1 + ∑ i, B.E.minpolyIdentity (natDegreeEqQ l ⊓ B.E.subDep (B.filterInProof_4 (x i))) (B.filterInProof_4 (x i)) ≤
         ∑ i, minpolyIdentity (l ⊓ lieInProof_2 ⊥ (x i)) (x i) := by
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_le_sum fun i _ => ?_

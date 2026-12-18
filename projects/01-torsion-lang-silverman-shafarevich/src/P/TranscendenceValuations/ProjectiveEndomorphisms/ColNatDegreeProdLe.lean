@@ -81,9 +81,9 @@ theorem submoduleResidueField.fin {r : ℕ} {y z : Fin r → L} (a : ∀ i, subm
 theorem detLeProd_10 {r : ℕ} {A A' : Matrix (Fin r) (Fin r) L} {B : Fin r → ℝ} (a : ∀ i j, submoduleResidueField v w ε n (A i j) (A' i j))
     (b : ∀ i j, v (A i j) ≤ B i) (z : A'.det = 0) : v A.det ≤ w ^ (r * r + r * (n + 2)) * ε * ∏ i, B i := by
   have w1Impl := h.1
-  have constantZeroImpl : ∀ i, 0 ≤ B i := fun i => (v.nonneg _).trans (b i i)
+  have argumentInProof_141 : ∀ i, 0 ≤ B i := fun i => (v.nonneg _).trans (b i i)
   rw [← sub_zero A.det, ← z, det_apply, det_apply, ← sum_sub_distrib, pow_add, mul_assoc, mul_assoc]
-  refine h.2 _ _ _ _ _ (mul_nonneg (by positivity) (mul_nonneg e0 (prod_nonneg fun i _ => constantZeroImpl i))) ?_ fun σ _ => ?_
+  refine h.2 _ _ _ _ _ (mul_nonneg (by positivity) (mul_nonneg e0 (prod_nonneg fun i _ => argumentInProof_141 i))) ?_ fun σ _ => ?_
   · rw [card_univ, Fintype.card_perm, Fintype.card_fin, pow_mul]
     exact (Nat.factorial_le_pow r).trans (Nat.pow_le_pow_left Nat.lt_two_pow_self.le r)
   · rw [← smul_sub, v.map_units_int_smul, ← mul_assoc, ← Equiv.prod_comp σ B]

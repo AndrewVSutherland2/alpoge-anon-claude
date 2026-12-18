@@ -39,7 +39,7 @@ section
 variable {F : Type} [Field F] [NumberField F] {r : ℕ} (R : NumberFieldMvPolynomialRelInfinite F r)
 
 theorem coeffGtIdentity_13 : totalDegreeMul R LtImpl.coeffGt = R.α := rfl
-theorem equivPermIdentity_36 : totalDegreeMul R LtImpl.eighthPowerDifference = R.β := rfl
+theorem equivPermIdentity_36 : totalDegreeMul R LtImpl.equivPerm_2 = R.β := rfl
 theorem mulIdentity_1146 : totalDegreeMul R LtImpl.aevalEqCoeff = (R.μ : 𝓞 F) * R.U * R.a₁ := rfl
 theorem mulIdentity_936 : totalDegreeMul R LtImpl.b0Impl = (R.μ : 𝓞 F) * R.V * R.b₁ := rfl
 theorem mulIdentity_1178 : totalDegreeMul R LtImpl.a = (R.μ : 𝓞 F) * R.M₁ * R.a := rfl
@@ -63,7 +63,7 @@ theorem aevalIdentity_512 : aeval (totalDegreeMul R) (mvPolynomialInProof_4 r) =
   simp only [mvPolynomialInProof_4, Fin.prod_univ_three, map_mul, map_prod, map_pow, aeval_X]; rfl
 
 theorem aevalEqZero_135 : aeval (totalDegreeMul R) (rel r 0) = 0 := by
-  have e : rel r 0 = X LtImpl.aevalEqCoeff - finrankEqSubmodule r 0 * (finrankEqSubmodule r 2 * X (LtImpl.q 1) + X LtImpl.eighthPowerDifference ^ r * finrankEqSubmodule r 1 * X (LtImpl.q 2)) := rfl
+  have e : rel r 0 = X LtImpl.aevalEqCoeff - finrankEqSubmodule r 0 * (finrankEqSubmodule r 2 * X (LtImpl.q 1) + X LtImpl.equivPerm_2 ^ r * finrankEqSubmodule r 1 * X (LtImpl.q 2)) := rfl
   rw [e]
   simp only [map_sub, map_mul, map_add, map_pow, aeval_X, aevalIdentity_585, aevalIdentity_677, aevalIdentity_534, mulIdentity_1146, mulIdentity_1540,
     mulIdentity_1380, equivPermIdentity_36, NumberFieldMvPolynomialRelInfinite.s', NumberFieldMvPolynomialRelInfinite.t']
@@ -85,7 +85,7 @@ theorem aevalEqZero_201 : aeval (totalDegreeMul R) (rel r 2) = 0 := by
   linear_combination (-(R.μ : 𝓞 F)) * R.powEqMul
 
 theorem aevalEqZero_182 : aeval (totalDegreeMul R) (rel r 3) = 0 := by
-  have e : rel r 3 = X LtImpl.b - X LtImpl.eighthPowerDifference ^ r * X LtImpl.b0Impl := rfl
+  have e : rel r 3 = X LtImpl.b - X LtImpl.equivPerm_2 ^ r * X LtImpl.b0Impl := rfl
   rw [e]
   simp only [map_sub, map_mul, map_pow, aeval_X, mulIdentity_1045, equivPermIdentity_36, mulIdentity_936]
   linear_combination (-(R.μ : 𝓞 F)) * R.powEqMul_2

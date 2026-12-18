@@ -1,4 +1,4 @@
-import P.MumfordTateHeights.EffectiveLieBounds.ComapSubmodule
+import P.MumfordTateHeights.EffectiveLieBounds.OfMap
 
 set_option autoImplicit false
 

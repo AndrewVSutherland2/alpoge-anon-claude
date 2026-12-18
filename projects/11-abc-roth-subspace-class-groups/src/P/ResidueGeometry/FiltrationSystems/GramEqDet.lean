@@ -1,5 +1,5 @@
 module
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 public import P.ResidueGeometry.FiltrationSystems.SpanGtIndicatorIdentity
 public import P.ResidueGeometry.FiltrationSystems.CommConstSmul
 import P.ResidueGeometry.FiltrationSystems.PrimePowerFiltrationSystemLow

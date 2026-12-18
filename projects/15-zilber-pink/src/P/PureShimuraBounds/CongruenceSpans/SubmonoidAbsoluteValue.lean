@@ -60,7 +60,7 @@ theorem coeffInProof_30 (k : matrixInProof_9 R g) {ζ p h} (n : mvPolynomialIden
     rw [← evalEqMvPolynomial_5, ← e, eval_mul, eval_eq_sum_range' d1, eval_eq_sum_range' d2, Finset.sum_range, Finset.sum_range], rfl⟩
 set_option synthInstance.maxSize 9999 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem mvPolynomialEval_30 (B : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R) : ElimCardValuationSubringCondition (A 1 R) (submonoidAbsoluteValue (κ := κ) R) := by
+theorem mvPolynomialEval_30 (B : IsLarge R) (n : Fintype.card κ ≤ R) : ElimCardValuationSubringCondition (A 1 R) (submonoidAbsoluteValue (κ := κ) R) := by
   classical
   rintro w a w' a' e ⟨g, i, j, k⟩
   refine ⟨g, i, j, (?_ : ElimCardValuationSubringCondition (A 1 R) fun u : (κ → ℂ) × ℂ => ∃ p h : Fin (R + 1) → ℂ, (∀ t, (∑ k, p k * t ^ k.1) * ∑ k, h k * t ^ k.1 =

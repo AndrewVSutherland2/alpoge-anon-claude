@@ -89,7 +89,7 @@ theorem vEqZero {G : FlipCondition D.n ℂ} (h : (1 - D.natDegreeNeEval_2 y) * G
   rw [Matrix.mul_assoc (K.A.map star), e, ← Matrix.mul_assoc (K.A.map star), ← Matrix.mul_assoc (E D y * _), (starIdentity_3 K hy ch auImpl).2.1]
 end
 
-theorem linearIndependentEqInl (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.CanonicalHeightsImpl) (psImpl : AutomorphicForms.AtTopDetCondition) (it : DifferentiableAnalyticOnNhdCondition) (mvPolynomialEqEval_2 : ModelHeightCondition) (ofRealIdentity : ToRCondition) : MatrixSubmoduleCondition_2 := by
+theorem linearIndependentEqInl (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.MemCongruenceSubgroupIff) (psImpl : AutomorphicForms.AtTopDetCondition) (it : DifferentiableAnalyticOnNhdCondition) (mvPolynomialEqEval_2 : ModelHeightCondition) (ofRealIdentity : ToRCondition) : MatrixSubmoduleCondition_2 := by
   intro D K k r θ bs
   have ia := fun γ h => (((lv D 3).1 γ).1 h).1
   have d1 : ∀ γ ∈ D.subMembership 3, (adjoinEqA D γ).det = 1 := fun γ h => matrixEqOne_11 γ (((lv D 3).1 γ).1 h).2
@@ -97,7 +97,7 @@ theorem linearIndependentEqInl (ch : N.EqvSymCondition) (auImpl : N.SubfieldCoun
     bs.2.2.2.2 j f ⟨a, b⟩
   have h1 := fun m G (h : ModelEmbZetaZetaData D (k * m) G) => isHomogeneousIdentity (m * D.n) _ (detMemAdjugate h.1).1 fun γ a y b => by
     simp only [(h.2 y b).2 γ a, det_smul, det_mul, d1 γ a, one_mul, Fintype.card_fin, ← pow_mul, mul_assoc]
-  have zilberPinkConjectureEqToL := (mvPolynomialEqEval_2 D K).2.2.2.1
+  have argumentInProof_167 := (mvPolynomialEqEval_2 D K).2.2.2.1
   refine ⟨?_, fun m G h => ?_⟩
   · choose P _ hP using fun a : {a : ℕ × (MatrixMvPolynomialCondition D.n ℝ → FlipCondition D.n ℂ) // ModelEmbZetaZetaData D (k * a.1) a.2} => h1 _ _ a.2
     obtain ⟨T, t1, t2⟩ := valuationIdentity_6 P
@@ -115,7 +115,7 @@ theorem linearIndependentEqInl (ch : N.EqvSymCondition) (auImpl : N.SubfieldCoun
       ring
   refine ⟨h1 m G h, isHomogeneousIdentity _ _ (pow_mem (detMemAdjugate (F := fun y => K.A.map star * G y * K.B.map star) fun i j => rootMultiplicityEqD
     (fun l => rootMultiplicityEqD (fun _ => (subalgebraInProof_6 D).algebraMap_mem _) fun p => h.1 p l) fun _ => (subalgebraInProof_6 D).algebraMap_mem _).1 k)
-    fun γ u y v => ?_, fun a => ⟨fun i => isHomogeneousIdentity _ _ (rootMultiplicityEqD (fun l => h.1 l a) fun l => zilberPinkConjectureEqToL _ _ _ (bs.2.2.1 i).1) fun γ u y v => ?_,
+    fun γ u y v => ?_, fun a => ⟨fun i => isHomogeneousIdentity _ _ (rootMultiplicityEqD (fun l => h.1 l a) fun l => argumentInProof_167 _ _ _ (bs.2.2.1 i).1) fun γ u y v => ?_,
       fun i j => ?_⟩⟩
   · have e : K.A.map star * (adjoinEqA D γ * G y) * K.B.map star =
         K.A.map star * adjoinEqA D γ * E D y * K.B.map star * (K.A.map star * G y * K.B.map star) := by
@@ -131,7 +131,7 @@ theorem linearIndependentEqInl (ch : N.EqvSymCondition) (auImpl : N.SubfieldCoun
   have e : k * (m * (D.n + 1)) = k * m * (D.n - 1) + (k * m + k * m) := by
     rw [show D.n + 1 = D.n - 1 + 2 by have := a.pos; omega]
     ring
-  refine ⟨h6Impl _ _ _ e (fun i j => rootMultiplicityEqD (fun l => h.1 l a) fun l => zilberPinkConjectureEqToL _ _ _ (h.1 i j)) (fun y v γ u => Matrix.ext fun i j => ?_) i j,
+  refine ⟨h6Impl _ _ _ e (fun i j => rootMultiplicityEqD (fun l => h.1 l a) fun l => argumentInProof_167 _ _ _ (h.1 i j)) (fun y v γ u => Matrix.ext fun i j => ?_) i j,
     ?_, fun m' G' h' => h6Impl _ _ G' (by ring) h'.1 (fun y v => (h'.2 y v).2) i j⟩
   · simp only [(h.2 y v).2 γ u]
     exact castGtIdentity_16 K v cn it mvPolynomialEqEval_2 ofRealIdentity (ia γ u) (h.1 i j) (fun p => h.1 p j)
@@ -147,18 +147,18 @@ theorem bindEqAdd (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableConditio
     (∀ x ∈ D.X, (∀ i, AnalyticAtCondition_2 D (θ · i) x) ∧ ∀ a b, AnalyticAtCondition_2 D (G · a b) x) ∧
       ∃ Q : addSubmonoidInProof D.n r, ∀ q ∈ addSubgroupLam K D.X, aevalIdentityEqArithmeticAction K Q k m (.id ℂ) 1 θ G (subringIdentity K · q) q := by
   have h0 := fun x hx => And.intro (fun i => (it D _).1.1 (bs.2.2.1 i).1.1 x hx) fun a b => (it D _).1.1 (h.1 a b).1 x hx
-  obtain ⟨⟨colIdentityMemValuationSubring, a1, b1Impl⟩, ⟨BinaryPolynomialImpl, a2, b2Impl⟩, c⟩ := (subIsSymm D K k r θ bs).2 m G h
+  obtain ⟨⟨colIdentityMemValuationSubring, a1, b1Impl⟩, ⟨argumentInProof_136, a2, b2Impl⟩, c⟩ := (subIsSymm D K k r θ bs).2 m G h
   choose subIff a3 b3Impl using fun a => (c a).1
   choose ModelSpecCondition a4Impl b4Impl using fun a i j => ((c a).2 i j).1
   choose ModelSpecCondition_2 ackBound_2 pointSubmoduleLePow using fun a i j => ((c a).2 i j).2.1
-  refine ⟨h0, ⟨colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff, ModelSpecCondition, ModelSpecCondition_2⟩, ?_⟩
+  refine ⟨h0, ⟨colIdentityMemValuationSubring, argumentInProof_136, subIff, ModelSpecCondition, ModelSpecCondition_2⟩, ?_⟩
   rintro ⟨s, _⟩ ⟨s0, y, hy, rfl⟩
   simp only [aevalIdentityEqArithmeticAction, subringIdentity, powIdentity_125 K hy, reindexEqFromCols K hy, inrIdentity_5 K hy mvPolynomialEqEval_2 ((h0 y hy).1 _), inrIdentity_5 K hy mvPolynomialEqEval_2 ((h0 y hy).2 _ _), one_mulVec,
     mul_zero, zero_mul, zero_add]
-  refine EvenAevalIdentityValuationData.smul (Q := ⟨colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff, ModelSpecCondition, ModelSpecCondition_2⟩) (t := θ y) (g := G y) (dt := fun l i => K.derivationMvPolynomial k (Pi.single l 1) (θ · i) y)
+  refine EvenAevalIdentityValuationData.smul (Q := ⟨colIdentityMemValuationSubring, argumentInProof_136, subIff, ModelSpecCondition, ModelSpecCondition_2⟩) (t := θ y) (g := G y) (dt := fun l i => K.derivationMvPolynomial k (Pi.single l 1) (θ · i) y)
     (dg := fun l i j => K.derivationMvPolynomial (k * m) (Pi.single l 1) (G · i j) y) (ω := fun L => (L * (E D y * K.B.map star)).det)
     ⟨b1Impl y hy, fun L => ?_, (b3Impl · · y hy), (b4Impl · · · y hy), (pointSubmoduleLePow · · · y hy)⟩ a1 a2 a3 a4Impl ackBound_2 s0
-  show (L * G y * K.B.map star).det ^ k = eval (θ y) BinaryPolynomialImpl * (L * (E D y * K.B.map star)).det ^ k
+  show (L * G y * K.B.map star).det ^ k = eval (θ y) argumentInProof_136 * (L * (E D y * K.B.map star)).det ^ k
   rw [← b2Impl y hy, Matrix.mul_assoc L, vEqZero K hy ch auImpl (h.2 y hy).1, ← Matrix.mul_assoc L, det_mul, mul_pow, mul_comm]
 
 abbrev maxFactorial (k m : ℕ) (θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ) (G : MatrixMvPolynomialCondition D.n ℝ → FlipCondition D.n ℂ) (w : FlipCondition D.n ℂ) :=

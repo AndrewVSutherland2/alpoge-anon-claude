@@ -3,7 +3,7 @@ import P.DiophantineApplications.PadicValuationGraphs.IsCurveFunctionField
 
 noncomputable section
 namespace Arithmetic.LevelSeven
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D)
 

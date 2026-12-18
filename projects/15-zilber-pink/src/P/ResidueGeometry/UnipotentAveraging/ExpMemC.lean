@@ -105,14 +105,14 @@ theorem distBound_145 {c' : Fin k → K} (hc' : Function.Injective c') (U' : Fin
   cases k with
   | zero => exact v.elim0
   | succ n =>
-    have statement_eq_proof_type : (expMemC hM hc (Function.update U v ⊥)).fiber (s, 1) =
+    have argumentInProof_159 : (expMemC hM hc (Function.update U v ⊥)).fiber (s, 1) =
         (expMemC hM hc' (Function.update U' v ⊥)).fiber (s, 1) := by
       rw [updateEqSuccAboveRightInjective, updateEqSuccAboveRightInjective]
       congr 2 <;> funext w
       exacts [(h _ (v.succAbove_ne w)).1, (h _ (v.succAbove_ne w)).2]
     have signIdentity : dist ((expMemC hM hc (Function.update U v ⊥)).fiber (s, 1)) ((expMemC hM hc' U').fiber (s, 1))
         ≤ 1 := by
-      rw [statement_eq_proof_type, dist_comm]
+      rw [argumentInProof_159, dist_comm]
       exact distLeOne_5 hM hc' U' v s
     exact (dist_triangle _ _ _).trans (by linarith [distLeOne_5 hM hc U v s])
 

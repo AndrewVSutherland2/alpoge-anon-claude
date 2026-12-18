@@ -287,7 +287,7 @@ structure MulActionAlgebraicClosureInjFromData (k : intermediateFieldAlgebraicCl
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-structure SiegelAlgebraMapCondition (e : algebraicClosureInProof →+* ℂ) (Λ : AddSubgroup E) {ι : Type} [Fintype ι]
+structure IsProjectiveEmbeddingWithAlgTorsion (e : algebraicClosureInProof →+* ℂ) (Λ : AddSubgroup E) {ι : Type} [Fintype ι]
     (f : E → ι → ℂ) :
     Prop where
   diff : Differentiable ℂ f
@@ -355,8 +355,8 @@ private theorem differentiableGtProd_4 {α : Type} (s : Finset α) {g : α → E
   | empty => simp
   | cons a s ha ih => simp only [Finset.prod_cons]; exact (h a).mul ih
 
-theorem prodGt_30 (h : SiegelAlgebraMapCondition e Λ f) :
-    SiegelAlgebraMapCondition e (AddSubgroup.pi Set.univ fun _ : J => Λ)
+theorem prodGt_30 (h : IsProjectiveEmbeddingWithAlgTorsion e Λ f) :
+    IsProjectiveEmbeddingWithAlgTorsion e (AddSubgroup.pi Set.univ fun _ : J => Λ)
     fun (z : J → E) (x : J → ι) => ∏ j, f (z j) (x j) := by
   have d : ∀ j i, Differentiable ℂ fun z : J → E => f (z j) i := fun j i =>
     (differentiable_pi.1 h.diff i).comp (differentiable_apply j)

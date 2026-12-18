@@ -5,7 +5,7 @@ public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LangErrCondition
+namespace Arithmetic.CompleteVarieties.HeightLePlaceSum
 open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives
 
 variable {τ K F : Type} [Field K] [Field F] (z : PointImpl K F)
@@ -53,4 +53,4 @@ theorem specialisesInProof_7 {σ : Type} {ξ : σ → K} (hξ : ∀ i, ξ i ∈ 
   intro f hf
   rw [← mvPolynomialIdentity_3 z hξ f, hf, valueEqZero_201]
 
-end Arithmetic.CompleteVarieties.LangErrCondition
+end Arithmetic.CompleteVarieties.HeightLePlaceSum

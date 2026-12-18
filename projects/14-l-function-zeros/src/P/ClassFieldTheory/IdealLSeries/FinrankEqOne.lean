@@ -6,7 +6,7 @@ import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 import P.ClassFieldTheory.IdealLSeries.AckMembershipIdentity
 import P.ClassFieldTheory.IdealLSeries.LogBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex Filter Topology
@@ -261,4 +261,4 @@ theorem finrankEqOne_3 (K M : Type) [Field K] [NumberField K] [Field M]
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

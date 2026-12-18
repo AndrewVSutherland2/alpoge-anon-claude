@@ -118,7 +118,7 @@ theorem submoduleSystemGt_3 (h : SubmoduleSystem.SubBotInfAppData C) :
     ⟨B.map t, h.map t hB, (subBound_7 t A B).trans_lt hAB⟩
   comap t A hA ε hε :=
     have ⟨B, hB, hAB⟩ := hA ε hε
-    ⟨B.comap t, h.comap t hB, (comapSubmoduleBound t A B).trans_lt hAB⟩
+    ⟨B.comap t, h.comap t hB, (comapBound t A B).trans_lt hAB⟩
 
 theorem relGt (h : SubmoduleSystem.SubBotInfAppData C) :
     SubmoduleSystemRelSubRelMapData_2 h.linearIndependentEqInl fun A B => M.rel (h.mvPolynomialIdentity_12.app _ A) (h.mvPolynomialIdentity_12.app _ B) where

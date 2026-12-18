@@ -44,7 +44,7 @@ theorem chartImpl (M : IrredInlCondition F) {U : M.X.Opens} {A : Subring F} (h :
 variable {K L : Type} [Field K] [Field L] [Algebra K L] {m : ℕ} {Q : Fin m → AlgebraicFunctionFields.V.valuationSubringInProof K L} {d : Derivation K L L}
   {k : ℕ} {A : GenIndexLocRedData Q d k}
 
-theorem valuationIdentityEqSpec (S : SpaceImpl A) : valuationIdentity_4 S.X ≫ S.π = Spec.map (ofHom (algebraMap K L)) ≫ valuationIdentity_4 S.T := by
+theorem valuationIdentityEqSpec (S : ProperChartModel A) : valuationIdentity_4 S.X ≫ S.π = Spec.map (ofHom (algebraMap K L)) ≫ valuationIdentity_4 S.T := by
   have hs : genericPoint S.T.X ⤳ S.π (genericPoint S.X.X) := (genericPoint_spec _).specializes trivial
   rw [valuationIdentity_4, valuationIdentity_4, Category.assoc, ← Scheme.SpecMap_stalkMap_fromSpecStalk,
     ← Scheme.SpecMap_stalkSpecializes_fromSpecStalk hs, ← Spec.map_comp_assoc, ← Spec.map_comp_assoc,
@@ -153,7 +153,7 @@ theorem specIdentity_6 {X : Scheme.{0}} {A B C : Type} [CommRing A] [CommRing B]
 theorem genEqX_3 {R : Subring K} {s t : Set L} (le : gen R s ≤ gen R t) (x : gen R s) :
     ((genInProof_3 le).toRingHom x : L) = x := Subring.coe_inclusion le x
 
-theorem specIdentity_3 (S : SpaceImpl A) {R : Subring K} {s : Set L} {v : Spec (.of R) ⟶ S.T.X} {μ : Spec (.of (gen R s)) ⟶ S.X.X}
+theorem specIdentity_3 (S : ProperChartModel A) {R : Subring K} {s : Set L} {v : Spec (.of R) ⟶ S.T.X} {μ : Spec (.of (gen R s)) ⟶ S.X.X}
     (ev : Spec.map (ofHom R.subtype) ≫ v = valuationIdentity_4 S.T) (specOfHom : Spec.map (ofHom (gen R s).subtype) ≫ μ = valuationIdentity_4 S.X) :
     μ ≫ S.π = Spec.map (ofHom (algebraMap R (gen R s))) ≫ v := by
   refine ext S.T _ ?_

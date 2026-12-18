@@ -22,7 +22,7 @@ theorem isSymmInProof_9 (l : submoduleFrame) {𝔲 : Sub r} {𝔥 : Lie (g + r)}
 
 theorem detLogEqMinpolyIdentity (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {M : ℕ} {𝔲 : Sub r} {D : distLeAdd g r M 𝔲} (ha : D.AlgImpl) {T : Pt (g + r)}
     (hT : T ∈ detEqUniv g r) : D.aevalIdentitySubfield (D.detLog F.AlgebraicNumbersImpl T) = (minpolyIdentity (lieInProof_2 𝔲 T) T : ℤ) - Module.finrank ℚ 𝔲 - D.aevalLeMul T := by
-  have e : D.aevalLeMul T = D.zilberPinkConjectureEqToL (D.detLog F.AlgebraicNumbersImpl T) := rfl
+  have e : D.aevalLeMul T = D.algDim (D.detLog F.AlgebraicNumbersImpl T) := rfl
   rw [distLeAdd.dimIdentity_4 G ha.1 F.AlgebraicNumbersImpl hT, ← distLeAdd.aevalIdentityEqMinpolyIdentity l ha hT, e]; push_cast; ring
 
 theorem polynomialIdentity_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {cls : MvPolynomialSubringCondition} (st : DerivationIntermediateFieldCondition cls) {M n : ℕ} (alg : ∀ 𝔲 (D : distLeAdd g r M 𝔲), D.AlgImpl)
@@ -114,16 +114,16 @@ theorem algebraicIndependentGt (G : DomIntegralIdentityFinFaceData) (l : submodu
       have hl := (((pl 𝒰 p hp).2 𝔲 D).2 q lim).1
       have cS := distLeAdd.closedAlgebraicNumbers G hs (⟨𝔮, T₀, h₀, hu, rfl⟩ : D.subMembershipSubalgebra _)
       have sinInProof : D.detLog F.AlgebraicNumbersImpl q ⊆ fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔮 T₀) := detLogIdentity cS (lim.zModIff cS ev)
-      have BinaryPolynomialImpl := G.f.binaryPolynomial _ _ _ D.θ D.𝒯 D.model
+      have argumentInProof_136 := G.f.binaryPolynomial _ _ _ D.θ D.𝒯 D.model
       rcases 𝒰.em fun m => D.ClosedConditionDimCondition (D.detLog F.AlgebraicNumbersImpl q) (p m) with hj | hj
       · obtain ⟨a, h1, h2⟩ := existsFilter_4 (P := fun x => x ∈ D.detLog F.AlgebraicNumbersImpl q ∧ 0 < D.aevalLeMul x)
           (Q := fun m x => p m ∈ D.detLog F.AlgebraicNumbersImpl x ∧ D.aevalIdentitySubfield (D.detLog F.AlgebraicNumbersImpl x) ≤ D.aevalIdentitySubfield (D.detLog F.AlgebraicNumbersImpl (p m)))
           ((hj.and h).mono fun m hm => by
             obtain ⟨⟨W, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20, hValuationEqMax⟩, h0⟩ := hm
-            obtain ⟨x, x1, x2Impl⟩ := BinaryPolynomialImpl.1 W F.AlgebraicNumbersImpl w1Impl algebraicNumbersCountable_2
-            have e : D.zilberPinkConjectureEqToL W ≤ D.zilberPinkConjectureEqToL (D.detLog F.AlgebraicNumbersImpl x) := D.submoduleMatrixNoethLe G x2Impl
-            have e5 : D.zilberPinkConjectureEqToL (D.aevalIdentity_2 x) ≤ D.zilberPinkConjectureEqToL (D.aevalIdentity_2 (p m)) + D.zilberPinkConjectureEqToL W := hValuationEqMax x x1
-            have e0 : D.zilberPinkConjectureEqToL (D.detLog F.AlgebraicNumbersImpl (p m)) = 0 := Nat.eq_zero_of_not_pos h0
+            obtain ⟨x, x1, x2Impl⟩ := argumentInProof_136.1 W F.AlgebraicNumbersImpl w1Impl algebraicNumbersCountable_2
+            have e : D.algDim W ≤ D.algDim (D.detLog F.AlgebraicNumbersImpl x) := D.submoduleMatrixNoethLe G x2Impl
+            have e5 : D.algDim (D.aevalIdentity_2 x) ≤ D.algDim (D.aevalIdentity_2 (p m)) + D.algDim W := hValuationEqMax x x1
+            have e0 : D.algDim (D.detLog F.AlgebraicNumbersImpl (p m)) = 0 := Nat.eq_zero_of_not_pos h0
             refine ⟨x, ⟨submoduleExpSym x1, lt_of_lt_of_le submoduleInProof_20 e⟩, x2Impl w2Impl, ?_⟩
             rw [distLeAdd.dimIdentity_4 G hs F.AlgebraicNumbersImpl (submoduleExpSym x1).1, distLeAdd.dimIdentity_4 G hs F.AlgebraicNumbersImpl (hp m)]
             omega)
@@ -148,15 +148,15 @@ theorem algebraicIndependentGt (G : DomIntegralIdentityFinFaceData) (l : submodu
         obtain ⟨m₀, e₀⟩ := hS.exists
         have modularFormEta : D.subMembershipSubalgebra S := by rw [e₀]; exact (hs.least _ (hp m₀)).1.1
         have lamInProof_6 : q ∈ S := lim.zModIff (distLeAdd.closedAlgebraicNumbers G hs modularFormEta) (hS.mono fun m e => by rw [e]; exact (hs.least _ (hp m)).1.2)
-        have e1 : D.zilberPinkConjectureEqToL (D.aevalIdentity_2 q) ≤ D.zilberPinkConjectureEqToL S := D.submoduleMatrixNoethLe G ((hs.least q lim.1).2 ⟨modularFormEta, lamInProof_6⟩)
+        have e1 : D.algDim (D.aevalIdentity_2 q) ≤ D.algDim S := D.submoduleMatrixNoethLe G ((hs.least q lim.1).2 ⟨modularFormEta, lamInProof_6⟩)
         filter_upwards [hS, h] with m e h0
-        have e0 : D.zilberPinkConjectureEqToL (D.detLog F.AlgebraicNumbersImpl (p m)) = 0 := Nat.eq_zero_of_not_pos h0
+        have e0 : D.algDim (D.detLog F.AlgebraicNumbersImpl (p m)) = 0 := Nat.eq_zero_of_not_pos h0
         rw [distLeAdd.dimIdentity_4 G hs F.AlgebraicNumbersImpl lim.1, distLeAdd.dimIdentity_4 G hs F.AlgebraicNumbersImpl (hp m), ← e]
         omega
       obtain ⟨𝒩, memPts_5, subringInProof_503⟩ := algebraMapIffIntegralClosure G l hg submoduleInProof_8 h₀ c₁
       have optionEquivLeftEqAeval_2 : ∀ᶠ m in (𝒰 : Filter ℕ), ∃ hAckBound_7 ∈ 𝒩, ∃ x, (IntegralIdentityLogCondition 𝔮 x ∧ SubSubmoduleCondition hAckBound_7 x ∧ detNeAlgebraMap g 𝔲 ≤ hAckBound_7 ∧
           submoduleSubmodule hAckBound_7 x ⊆ submoduleSubmodule (lieInProof_2 𝔲 x) x ∧ Module.finrank ℚ 𝔲 < minpolyIdentity hAckBound_7 x ∧ D.aevalLeMul x = 0 ∧ x ∈ D.detLog F.AlgebraicNumbersImpl q) ∧
-          D.detLog E x = D.detLog E (p m) ∧ D.zilberPinkConjectureEqToL (D.aevalIdentity_2 x) = D.zilberPinkConjectureEqToL (D.aevalIdentity_2 (p m)) := by
+          D.detLog E x = D.detLog E (p m) ∧ D.algDim (D.aevalIdentity_2 x) = D.algDim (D.aevalIdentity_2 (p m)) := by
         filter_upwards [hl, isAlgebraicInProof_16, hj, hx] with m x1 x2Impl powBoundInProof_2 powBoundInProof_8
         simp only [not_forall] at powBoundInProof_8
         obtain ⟨σ, hσ, p', c1, d, hd, notBallCountable⟩ := powBoundInProof_8
@@ -185,7 +185,7 @@ theorem algebraicIndependentGt (G : DomIntegralIdentityFinFaceData) (l : submodu
         · exact (detLogIdentity_2 _ par).trans (e3Impl.trans d3)
         · have a1 := distLeAdd.aevalIdentityEqMinpolyIdentity l (alg 𝔲 D) g1.1
           have a2 := distLeAdd.aevalIdentityEqMinpolyIdentity l (alg 𝔲 D) n1.1
-          have a3 : D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p'') = D.zilberPinkConjectureEqToL (D.aevalIdentity_2 (p m)) := e1.trans d1
+          have a3 : D.algDim (D.aevalIdentity_2 p'') = D.algDim (D.aevalIdentity_2 (p m)) := e1.trans d1
           omega
       obtain ⟨hAckBound_7, -, subringGt_3⟩ := (Ultrafilter.eventually_exists_mem_iff memPts_5).1 optionEquivLeftEqAeval_2
       obtain ⟨a, h1, h2⟩ := existsFilter_4 subringGt_3
@@ -249,13 +249,13 @@ theorem algebraicIndependentGt (G : DomIntegralIdentityFinFaceData) (l : submodu
         by_contra hNeInProof
         have dq := (b.conjInProof_4 g r M c 𝒯 hg 𝔲 D).1
         have : D.aevalLeMul (arithmeticActionImpl γ.1 q₁) < D.aevalLeMul q := ((G.f.submoduleMatrix_13 _ _ _ (D.noeth G)).2.2.2.2 _
-          (BinaryPolynomialImpl.2 dq F.AlgebraicNumbersImpl inferInstance _ r1.1).1).2 _ (BinaryPolynomialImpl.2 dq F.AlgebraicNumbersImpl inferInstance _ lim.1).1 (sub.ssubset_of_ne hNeInProof)
+          (argumentInProof_136.2 dq F.AlgebraicNumbersImpl inferInstance _ r1.1).1).2 _ (argumentInProof_136.2 dq F.AlgebraicNumbersImpl inferInstance _ lim.1).1 (sub.ssubset_of_ne hNeInProof)
         rw [matrixZModEqEval _ r1.1, matrixZModEqEval _ lim.1] at this
         omega
       rw [← eq]
       filter_upwards [key, h2, h] with m x y h0
-      have e0 : D.zilberPinkConjectureEqToL (D.detLog F.AlgebraicNumbersImpl (p m)) = 0 := Nat.eq_zero_of_not_pos h0
-      have e1 : D.zilberPinkConjectureEqToL (D.detLog F.AlgebraicNumbersImpl (a m)) = 0 := (h1 m).2.2.2.2.2.1
+      have e0 : D.algDim (D.detLog F.AlgebraicNumbersImpl (p m)) = 0 := Nat.eq_zero_of_not_pos h0
+      have e1 : D.algDim (D.detLog F.AlgebraicNumbersImpl (a m)) = 0 := (h1 m).2.2.2.2.2.1
       have e2 := y.2
       rw [distLeAdd.dimIdentity_4 G hs F.AlgebraicNumbersImpl (a1 m).1] at x
       rw [distLeAdd.dimIdentity_4 G hs F.AlgebraicNumbersImpl (hp m)]

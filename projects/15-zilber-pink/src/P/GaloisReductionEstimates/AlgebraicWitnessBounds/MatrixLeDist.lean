@@ -13,7 +13,7 @@ variable {L : Type*} [CompleteRankLattice L]
 
 theorem distLeAdd_33 (g : L2Filtration L → L2Filtration L) (hg : Isometry g) (prodMulDistribHprod : ∀ x x', g (x ⊞₂ x') = g x ⊞₂ g x')
     (h0 : g 0 = 0) {y u F subringInProof_4 : L2Filtration L} {o finiteIndexInProof_14 : ℝ} (ihInProof_2 : L2Filtration.IsOpposite F subringInProof_4) (hy : L2Filtration.PairingsCancelOnSteps F subringInProof_4 y)
-    (hu : L2Filtration.PairingsCancelOnSteps F subringInProof_4 u) (constantHImpl : g F = F) (nonnegativeGt : conePairing y F = 0) (huF : conePairing u F = 0)
+    (hu : L2Filtration.PairingsCancelOnSteps F subringInProof_4 u) (argumentInProof_140 : g F = F) (nonnegativeGt : conePairing y F = 0) (huF : conePairing u F = 0)
     (hdy : dist (g (y ⊞₂ F)) (y ⊞₂ F) ≤ o) (hdu : dist (g (u ⊞₂ F)) (u ⊞₂ F) ≤ o)
     (hyuImpl : conePairing y u ≤ conePairing u (g y) + finiteIndexInProof_14) :
     dist ((y ⊞₂ u) ⊞₂ F) (g ((y ⊞₂ u) ⊞₂ F)) ^ 2 ≤ 2 * finiteIndexInProof_14 + 2 * o * (radius ((y ⊞₂ u) ⊞₂ F) + radius u) := by
@@ -56,7 +56,7 @@ theorem distLeAdd_33 (g : L2Filtration L → L2Filtration L) (hg : Isometry g) (
 
 theorem matrixLeDist_7 (g : L2Filtration L → L2Filtration L) (hg : Isometry g) (prodMulDistribHprod : ∀ x x', g (x ⊞₂ x') = g x ⊞₂ g x')
     (h0 : g 0 = 0) {y u F subringInProof_4 a artinLSeriesCutOutInWeight_3 C submoduleInProof_109 subringSubmodule_5 hBaseVarIdentity subringSubmodule_6 : L2Filtration L} {hVariableChangeA κ H υ : ℝ} (ihInProof_2 : L2Filtration.IsOpposite F subringInProof_4)
-    (hy : L2Filtration.PairingsCancelOnSteps F subringInProof_4 y) (hu : L2Filtration.PairingsCancelOnSteps F subringInProof_4 u) (constantHImpl : g F = F)
+    (hy : L2Filtration.PairingsCancelOnSteps F subringInProof_4 y) (hu : L2Filtration.PairingsCancelOnSteps F subringInProof_4 u) (argumentInProof_140 : g F = F)
     (isometryInProof_8 : L2Filtration.IsOpposite hBaseVarIdentity subringSubmodule_6) (isometryInProof_9 : L2Filtration.PairingsCancelOnSteps hBaseVarIdentity subringSubmodule_6 ((y ⊞₂ u) ⊞₂ F)) (isometryInProof_10 : L2Filtration.PairingsCancelOnSteps hBaseVarIdentity subringSubmodule_6 artinLSeriesCutOutInWeight_3)
     (distInProof_14 : dist (g a ⊞₂ hBaseVarIdentity) (artinLSeriesCutOutInWeight_3 ⊞₂ hBaseVarIdentity) ≤ hVariableChangeA) (hC : artinLSeriesCutOutInWeight_3 ⊞₂ C = submoduleInProof_109 ⊞₂ F) (hFV : L2Filtration.PairingsCancelOnSteps F subringInProof_4 submoduleInProof_109)
     (submoduleInProof_687 : L2Filtration.IsOpposite submoduleInProof_109 subringSubmodule_5) (h1 : 0 ≤ conePairing F a) (h2 : 0 ≤ conePairing y C) (h3 : 0 ≤ conePairing u C) (h4 : 0 ≤ conePairing u subringSubmodule_5)

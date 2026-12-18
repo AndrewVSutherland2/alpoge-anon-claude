@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pi
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.PolynomialBound2
 import P.Framework.GaussianModelRealization.PlanarTensorFamilies.SSupBound2
 

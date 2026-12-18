@@ -27,13 +27,13 @@ theorem oneBound_78 (v : AlgebraicNumbersAddMonoidEndData) {a : ℕ} (h : 0 < a)
   split_ifs
   exacts [le_rfl, Nat.one_le_cast.2 h]
 
-theorem infinitePlaceLeLogHeight (v : AlgebraicNumbersAddMonoidEndData) {α : Type} [Fintype α] (f : α → Q) (B : ℝ) (constantZeroImpl : 0 ≤ B) (h : ∀ i, v (f i) ≤ B) :
+theorem infinitePlaceLeLogHeight (v : AlgebraicNumbersAddMonoidEndData) {α : Type} [Fintype α] (f : α → Q) (B : ℝ) (argumentInProof_141 : 0 ≤ B) (h : ∀ i, v (f i) ≤ B) :
     v (∑ i, f i) ≤ wt v (card α) * B := by
   unfold wt
   split_ifs with sumLeMul
   · rw [one_mul]
     exact Finset.sum_induction f (fun a => v a ≤ B) (fun a b p q => (sumLeMul a b).trans (max_le p q))
-      ((map_zero v).trans_le constantZeroImpl) fun i _ => h i
+      ((map_zero v).trans_le argumentInProof_141) fun i _ => h i
   · refine (v.sum_le _ _).trans ((Finset.sum_le_card_nsmul _ _ B fun i _ => h i).trans_eq ?_)
     rw [nsmul_eq_mul, Finset.card_univ]
 
@@ -116,13 +116,13 @@ theorem monomialMemK (k : intermediateFieldAlgebraicNumbers_2) (a : (Fin e → �
   split_ifs
   exacts [h w, zero_mem k]
 
-theorem monomialLeCard (v : AlgebraicNumbersAddMonoidEndData) (a : (Fin e → ι) → Q) (B : ℝ) (constantZeroImpl : 0 ≤ B) (h : ∀ w, v (a w) ≤ B) (γ α : ι →₀ ℕ) :
+theorem monomialLeCard (v : AlgebraicNumbersAddMonoidEndData) (a : (Fin e → ι) → Q) (B : ℝ) (argumentInProof_141 : 0 ≤ B) (h : ∀ w, v (a w) ≤ B) (γ α : ι →₀ ℕ) :
     v ((monomial γ 1 * valuationBound_13 a).coeff α) ≤ wt v (card ι ^ e) * B := by
   have c : card (Fin e → ι) = card ι ^ e := by rw [Fintype.card_fun, Fintype.card_fin]
   rw [monomialEqAddBound, ← c]
-  refine infinitePlaceLeLogHeight v _ B constantZeroImpl fun w => ?_
+  refine infinitePlaceLeLogHeight v _ B argumentInProof_141 fun w => ?_
   split_ifs
-  exacts [h w, (map_zero v).trans_le constantZeroImpl]
+  exacts [h w, (map_zero v).trans_le argumentInProof_141]
 
 theorem sMemEval {J : Type} (t : ℕ) (s : J → MvPolynomial ι Q) (h : ∀ P : MvPolynomial ι Q, P.IsHomogeneous t → P ∈ Ideal.span (Set.range s)) :
     ∃ (W : Type) (_ : Fintype W) (_ : DecidableEq W) (c γ : W → ι →₀ ℕ) (j : W → J) (M : Matrix W W Q), card W ≤ (t + 1) ^ card ι ∧

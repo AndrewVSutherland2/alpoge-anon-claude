@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.RampProfiles.BigOperatorsElim
+public import P.ResidueBoxFamilies.RampProfiles.MiddleShifts
 public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 
 @[expose] public section
@@ -14,7 +14,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 open Classical
 
-def toFunElim_9 {m r : ℕ} {Λ : Type} (hr : r < m) : (DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ) ⊕ Λ ≃ Λ × Fin (m + 1) where
+def toFunElim_9 {m r : ℕ} {Λ : Type} (hr : r < m) : (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ) ⊕ Λ ≃ Λ × Fin (m + 1) where
   toFun := Sum.elim (Sum.elim (fun a => a.1) fun b => b.1) fun ℓ => (ℓ, 0)
   invFun α :=
     if h0 : (α.2 : ℕ) = 0 then Sum.inr α.1
@@ -39,7 +39,7 @@ def toFunElim_9 {m r : ℕ} {Λ : Type} (hr : r < m) : (DerivationParCondition m
       · simp [h0, hk]
 
 theorem cardIdentity_79 {m r : ℕ} {Λ : Type} [Fintype Λ] [DecidableEq Λ] (hr : r < m) :
-    Fintype.card (DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ) = Fintype.card Λ * m := by
+    Fintype.card (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ) = Fintype.card Λ * m := by
   have h := Fintype.card_congr (toFunElim_9 (Λ := Λ) hr)
   rw [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Nat.mul_succ] at h
   exact Nat.add_right_cancel h

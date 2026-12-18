@@ -4,7 +4,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -78,4 +78,4 @@ theorem mulIdentity_798 (hhk : NumberFieldDifferentiableCondition) (hordImpl : N
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

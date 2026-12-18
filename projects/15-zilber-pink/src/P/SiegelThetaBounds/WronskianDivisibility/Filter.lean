@@ -25,7 +25,7 @@ theorem neIffFIff {ι : Type} [Fintype ι] {J : Matrix ι ι ℂ} {u : ι → �
   simp only [w]
   rw [mul_assoc, ← mul_assoc μ, ← mul_div_assoc, this, Finset.sum_div, Finset.sum_mul, Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ => by ring
-theorem leTransMatrixGt {ι : Type} [Fintype ι] {J : Matrix ι ι ℂ} {μ : ℂ} (b : ContainsSpecialLinearImpl R) (l : Fintype.card ι ≤ R) (h : ∀ i j, IsAlgebraicSubringCondition R (J i j))
+theorem leTransMatrixGt {ι : Type} [Fintype ι] {J : Matrix ι ι ℂ} {μ : ℂ} (b : IsLarge R) (l : Fintype.card ι ≤ R) (h : ∀ i j, IsAlgebraicSubringCondition R (J i j))
     (m : IsAlgebraicSubringCondition R μ) : ElimCardValuationSubringCondition (A 1 R) fun u : ι → ℂ => J *ᵥ u = μ • u := fun _ u _ u' q k => funext fun i => by
   have r : 2 ≤ R := le_trans (by omega) (show 65536 ≤ R from b)
   have p : ∀ c j, IsAlgebraicSubringCondition R c → matrixInProof_9 (finrankEqSubmodule^[8] R) (C c * X (j, ()) : MvPolynomial (ι × Unit) ℂ) := fun c j a =>
@@ -37,7 +37,7 @@ theorem leTransMatrixGt {ι : Type} [Fintype ι] {J : Matrix ι ι ℂ} {μ : �
 theorem consIdentity {N : ℕ} (T : FlipCondition N ℂ) (s : ℂ) (v : Fin N → ℂ) : detEqFromCols 1 0 T *ᵥ Fin.cons s v = Fin.cons s (T *ᵥ v) := by
   funext i
   cases i using Fin.cases <;> simp [detEqFromCols, mulVec, dotProduct, Fin.sum_univ_succ]
-theorem mulEqDiagonal_2 (polynomialEqMvPolynomial : K.SubmoduleContainsSpecialLinear_2) (R N : ℕ) (J W : FlipCondition (N + 1) ℂ) (T : FlipCondition N ℂ) (b : ContainsSpecialLinearImpl R) (n : N < R) (hJImpl : ∀ i j, IsAlgebraicSubringCondition R (J i j))
+theorem mulEqDiagonal_2 (polynomialEqMvPolynomial : K.SubmoduleContainsSpecialLinear_2) (R N : ℕ) (J W : FlipCondition (N + 1) ℂ) (T : FlipCondition N ℂ) (b : IsLarge R) (n : N < R) (hJImpl : ∀ i j, IsAlgebraicSubringCondition R (J i j))
     (h0 : ∀ i, IsAlgebraicSubringCondition R (W i 0)) (hW : W.det ≠ 0) (e : J * W = W * detEqFromCols 1 0 T) (top : ⨆ μ, Module.End.eigenspace T.mulVecLin μ = ⊤)
     (h1 : (T - 1).det ≠ 0) : ∃ (P : FlipCondition N ℂ) (Λ : Fin N → ℂ), P.det ≠ 0 ∧ T * P = P * diagonal Λ ∧ (∀ a, IsAlgebraicSubringCondition (A 30 R) (Λ a)) ∧
       ∀ i j, IsAlgebraicSubringCondition (A 30 R) ((W * detEqFromCols 1 0 P) i j) := by
@@ -137,7 +137,7 @@ theorem valuationLtOne_21 (hP : ∀ f ∈ insert g 𝓕, addSubmonoidInProof ℂ
       obtain ⟨P, e⟩ := natDegreeEqQ (hP f (.inr m))
       rw [e, aeval_algebraMap_apply, k P (.of_forall fun ω => e _ ▸ ω.2.2 f m), map_zero]
   exact ⟨N, inlInr_2, fun V e x a c => (congrArg V.valuation (hG x)).trans_lt (k ⟨(V, x), a, c⟩ e)⟩
-theorem natDegreeBound (coeffEqSign : K.SubringAddSubmonoidCondition_2) (b : ContainsSpecialLinearImpl R) (n : Fintype.card σ ≤ R) (hP : ∀ f ∈ insert g 𝓕, addSubmonoidInProof ℂ R f) : IntermediateFieldValuationSubring (A 1 R) fun V (_ : Unit) =>
+theorem natDegreeBound (coeffEqSign : K.SubringAddSubmonoidCondition_2) (b : IsLarge R) (n : Fintype.card σ ≤ R) (hP : ∀ f ∈ insert g 𝓕, addSubmonoidInProof ℂ R f) : IntermediateFieldValuationSubring (A 1 R) fun V (_ : Unit) =>
     ∀ x, (∀ i, x i ∈ V) → (∀ f ∈ 𝓕, V.valuation (f x) < 1) → V.valuation (g x) < 1 := fun V _ V' _ q s x' a c => by
   have r : 1 ≤ R := le_trans (by omega) (show 65536 ≤ R from b)
   have one : matrixInProof_9 R (C 1 : MvPolynomial (LstSubgroupCondition.ι ℂ (σ → ℂ)) ℂ) := matrixMvPolynomial_4 (by simpa using subringInProof_14 (K := ℂ) (c := 1) (by simpa using r) r)
@@ -156,7 +156,7 @@ theorem natDegreeBound (coeffEqSign : K.SubringAddSubmonoidCondition_2) (b : Con
   have := q _ _ p one
   simp only [e, e1, Valuation.map_one, ValuationSubring.valuation_le_one_iff] at this
   exact this.1 (a i)
-theorem valuationLtOne_88 (coeffEqSign : K.SubringAddSubmonoidCondition_2) (v1 : K.Vleft) (b : ContainsSpecialLinearImpl R) (n : Fintype.card σ ≤ R) (hP : ∀ f ∈ insert g 𝓕, addSubmonoidInProof ℂ R f)
+theorem valuationLtOne_88 (coeffEqSign : K.SubringAddSubmonoidCondition_2) (v1 : K.Vleft) (b : IsLarge R) (n : Fintype.card σ ≤ R) (hP : ∀ f ∈ insert g 𝓕, addSubmonoidInProof ℂ R f)
     (h : ∀ x, (∀ i, IsAlgebraic ℚ (x i)) → (∀ f ∈ 𝓕, f x = 0) → g x = 0) (O : ValuationSubring ℂ)
     (o : O.valuation ((A 9 R).factorial : ℂ) = 1) :
     ∀ x, (∀ i, x i ∈ O) → (∀ f ∈ 𝓕, O.valuation (f x) < 1) → O.valuation (g x) < 1 := by

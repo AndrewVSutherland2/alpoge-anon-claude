@@ -11,7 +11,7 @@ public import P.GaloisPrimeEstimates.TowerConstants.CoeNonnegPrimes
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -299,4 +299,4 @@ theorem PairMemDomUpperData.FamilyCondition.mprInProof {w : PairMemDomUpperData 
   have hring : 200 * S * (S * (2 * S ^ 4)) * S = 400 * S ^ 7 := by ring
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

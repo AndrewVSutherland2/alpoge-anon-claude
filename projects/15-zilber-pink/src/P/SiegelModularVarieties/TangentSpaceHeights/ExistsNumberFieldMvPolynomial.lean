@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open SiegelModularVarieties.IntegralClosureBounds MvPolynomial Height
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower Le)
+open SiegelOptimalBounds (IsLarge iteratedTower Le)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht logDiscr_2 submoduleInProof_3)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition
 variable {γ ν : Type} [Fintype γ] [Fintype ν] {k : snocLast} [NumberField k] {X Y : ℕ} {κ : γ → k} {x : ν → k}
@@ -88,11 +88,11 @@ theorem finrankIdentity (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_
   linarith [mul_le_mul_of_nonneg_left q (Nat.cast_nonneg (α := ℝ) a), mul_le_mul_of_nonneg_left a1 a0,
     mul_le_mul_of_nonneg_left a2 a0, mul_le_mul_of_nonneg_left a3 a0]
 
-theorem subMembershipLeAck {K X : ℕ} (h : ContainsSpecialLinearImpl X) : 4 * iteratedTower K X * iteratedTower 16 X ≤ iteratedTower (4 + (K + 26)) X := by
+theorem subMembershipLeAck {K X : ℕ} (h : IsLarge X) : 4 * iteratedTower K X * iteratedTower 16 X ≤ iteratedTower (4 + (K + 26)) X := by
   refine (Le.mul (j := 13) (Le.mul (j := 12) .ackBound (.subInProof_2 (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (Nat.le_add_right K 16) X)))
     (.subInProof_2 (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (Nat.le_add_left 16 K) X)) (h.mapDomainEqDegree _)).trans_eq ?_
   rw [SiegelOptimalBounds.addIdentity_19]; congr 1; omega
-theorem logBound_20 {K X P c n : ℕ} (h : ContainsSpecialLinearImpl X) (h2 : X ≤ iteratedTower ((44 + (K + 26)) * 2 ^ c) P) (m : c ≤ n) :
+theorem logBound_20 {K X P c n : ℕ} (h : IsLarge X) (h2 : X ≤ iteratedTower ((44 + (K + 26)) * 2 ^ c) P) (m : c ≤ n) :
     1 + 2 * iteratedTower K X * (iteratedTower 20 (iteratedTower (4 + (K + 26)) X) + 2 + X) ≤ iteratedTower ((K + 99) * (2 ^ n + 1)) P := by
   have b1Impl := (SiegelOptimalBounds.monotoneNatOfLeSuccAddBoundLe (show K ≤ 4 + (K + 26) by omega) X).trans (SiegelOptimalBounds.xBound 20 _)
   have b2Impl := (SiegelOptimalBounds.xBound K X).trans b1Impl
@@ -117,7 +117,7 @@ theorem normStrictBound_2 {l t d c h z k U T Y X : ℝ} (p1 : 0 ≤ l) (p2 : 0 �
       mul_le_mul_of_nonneg_left (show 1 ≤ c + (l + t + d) by linarith) x0]
   linarith [mul_le_mul_of_nonneg_left c2 mvPolynomialInProof]
 
-theorem existsNumberFieldMvPolynomial (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (iteratedTower 20)) (hW : submoduleInProof_3 k supportLeLog t) {measureInProof_22 : Type} [Fintype measureInProof_22] (e : measureInProof_22 → ν) {P n K : ℕ} (hP : ContainsSpecialLinearImpl P)
+theorem existsNumberFieldMvPolynomial (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (iteratedTower 20)) (hW : submoduleInProof_3 k supportLeLog t) {measureInProof_22 : Type} [Fintype measureInProof_22] (e : measureInProof_22 → ν) {P n K : ℕ} (hP : IsLarge P)
     (m : Fintype.card (γ ⊕ ν) ≤ n) (instProperSpaceMatrix : n ≤ P) (inj : ∀ v ∈ submoduleInProof_186 P (Sum.elim κ x), v ∘ Sum.map id e = 0 → v = 0)
     (h : ∀ X Y (B : ℝ), P ≤ X → mvPolynomialInProof_2 X Y (Sum.elim κ x) → FinrankAbsoluteValueCondition (submoduleInProof_86 (iteratedTower 4 X) κ x) x supportLeLog B →
       ht κ + (logDiscr_2 k + t + Module.finrank ℚ k) ≤ B → ht (x ∘ e) ≤ iteratedTower K X * B) :

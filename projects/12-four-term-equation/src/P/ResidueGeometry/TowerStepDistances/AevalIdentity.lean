@@ -16,7 +16,7 @@ theorem conjHEEq_2 {K : Type} [Field K] {W : GaussianGeometry K} {Γ : Type} [Fi
   rw [← hx g E hE, (polynomialIffIdentity g _).1]
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {s : Sc} {n C₀ : ℕ} (h : PowBoundAddBoundLamSqLeData s n C₀ p)
-  {T : TowerConstantsImpl W n s.lam s.subringMembership} {j : ℕ} (hj : j < n)
+  {T : DigitLevelRules W n s.lam s.subringMembership} {j : ℕ} (hj : j < n)
 include h
 
 omit [W.IsDense] in

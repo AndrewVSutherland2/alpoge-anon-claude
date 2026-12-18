@@ -119,7 +119,7 @@ variable (X) in
 def SubringCondition_6 (k : ℕ →₀ ℤ) (B : subringInProof_5 p m) : Prop := AtTopOfForallCondition (X.powBoundInProof_16 k) p fun _ (_ : Unit) => X.ζ B
 namespace SubringCondition_6
 variable {k k' : ℕ →₀ ℤ} {B B' : subringInProof_5 p m}
-theorem subringCondition_2 (h : ModulesCondition B) (e : ConstantHAbcStatementCondition k B) : X.SubringCondition_6 k B := AtTopOfForallCondition.zeroDivStab fun _ _ => X.powBoundInProof_24 h e
+theorem subringCondition_2 (h : ModulesCondition B) (e : IsHomogeneous k B) : X.SubringCondition_6 k B := AtTopOfForallCondition.zeroDivStab fun _ _ => X.powBoundInProof_24 h e
 theorem add (h : X.SubringCondition_6 k B) (h' : X.SubringCondition_6 k' B) : X.SubringCondition_6 (k + k') B := powBoundInProof_167 h h'
 theorem squareAlt (e : ℕ) (h : X.SubringCondition_6 ((p ^ e : ℤ) • k) B) : X.SubringCondition_6 k B := powBoundGtY e h
 theorem map {g : stableGLModPow p m} (hg : SubringSubmoduleSubfieldCondition g k k') (hB : ModulesCondition B) (h : X.SubringCondition_6 k B) : X.SubringCondition_6 k' (valuationStrictBound g B) := by

@@ -16,7 +16,7 @@ def SubmonoidConditionCondition_3 : Prop := DepLamAllDepData → ConeIsCompactCo
 
 def ArithmeticHyperbolicCondition_16 : Prop := MvPolynomialPolynomialCondition_2 → ConeMvPolynomialCondition → ModelPairCondition_2
 
-def AbcRelativeFixedDegreeCondition : Prop := MvPolynomialPolynomialCondition_3 → PrimeCharPCondition
+def DominatedElementsOfGrowthDomination : Prop := MvPolynomialPolynomialCondition_3 → PrimeCharPCondition
 
 def ArithmeticHyperbolicCondition_28 : Prop := CharZeroModelCondition_4 → PolynomialMvPolynomialCondition_9 → ConePtsCondition → ModelPairCondition →
     ModelPairCondition_2 → PrimeCharPCondition → ModelPairCondition_3
@@ -91,7 +91,7 @@ structure BirationalData : Prop where
   familiesInProof_5 : ArithmeticHyperbolicCondition_49
   birationalInProof_29 : SubmonoidConditionCondition_3
   birationalInProof_27 : ArithmeticHyperbolicCondition_16
-  algebraicIndependentGtIdeal : AbcRelativeFixedDegreeCondition
+  algebraicIndependentGtIdeal : DominatedElementsOfGrowthDomination
   familiesInProof : ArithmeticHyperbolicCondition_28
   integralFilter : SmoothModelBirationalCondition
   integralExistsLift_11 : ArithmeticHyperbolicCondition_53

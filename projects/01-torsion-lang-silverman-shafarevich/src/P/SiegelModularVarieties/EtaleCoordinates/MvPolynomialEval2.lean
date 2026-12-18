@@ -82,7 +82,7 @@ private theorem mvPolynomialIff_29 {w : d → ℂ} (w' : d → ℂ) (hw : MvPoly
   refine ⟨P.roots.toFinset, fun t => ?_⟩
   rw [Multiset.mem_toFinset, Polynomial.mem_roots hP0, Polynomial.IsRoot.def, hPdef, key]
 
-private theorem siegelGtAdd (powBoundLeTrans : MatrixIntermediateFieldCondition_3) (hS : MvPolynomialSubgroupMemZeroLocusData h S Γ) (hNeInProof : S.Nonempty) (X : PderivGtCondition S Γ g')
+private theorem fibreSup_eq_max_subharmonic (powBoundLeTrans : MatrixIntermediateFieldCondition_3) (hS : MvPolynomialSubgroupMemZeroLocusData h S Γ) (hNeInProof : S.Nonempty) (X : PderivGtCondition S Γ g')
     {φ : submoduleInProof_9 g' → ℝ} (cexpInProof_23 : SubmoduleAnalyticOnNhdAnalyticAtIs φ) (hφ : ∀ γ : Γ, ∀ v ∈ submoduleInProof_11 g', φ (submoduleInProof_13 (X.π γ) v) = φ v)
     (w w' : d → ℂ) {t0 : ℂ} (ht0Impl : MvPolynomial.eval (w + t0 • (w' - w)) h ≠ 0) :
     ∃ r > 0, ∃ 𝓕 : Set (ℂ → ℝ), 𝓕.Finite ∧
@@ -329,7 +329,7 @@ private theorem sSupIdentity_13 (powBoundLeTrans : MatrixIntermediateFieldCondit
     sSupInProof_4 X φ w = sSupInProof_4 X φ w' := by
   obtain ⟨Z, hZImpl⟩ := mvPolynomialIff_29 w' hw
   have key := k2Impl Z (fun t => sSupInProof_4 X φ (w + t • (w' - w)))
-    (fun t0 ht0Impl => siegelGtAdd powBoundLeTrans hS hNeInProof X cexpInProof_23 hφ w w' (mt (hZImpl t0).2 ht0Impl))
+    (fun t0 ht0Impl => fibreSup_eq_max_subharmonic powBoundLeTrans hS hNeInProof X cexpInProof_23 hφ w w' (mt (hZImpl t0).2 ht0Impl))
     (fun _ _ _ hε => sSupLeLog_3 powBoundLeTrans coreInProof_55 hS hNeInProof X cexpInProof_23 hφ w w' Z hZImpl hε)
     (fun ε hε => sSupLeLog_4 powBoundLeTrans coreInProof_55 hS hNeInProof X cexpInProof_23 hφ w w' Z hZImpl hε)
     0 (fun h0 => hw (by simpa using (hZImpl 0).1 h0)) 1 (fun h1 => hw' (by simpa using (hZImpl 1).1 h1))

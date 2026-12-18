@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.ComputableDegreeBounds.ScalarColumnImage
+import P.TranscendenceValuations.ComputableDegreeBounds.PairBlock
 import P.TranscendenceValuations.ComputableDegreeBounds.UniformPoints11
 import P.TranscendenceValuations.ComputableDegreeBounds.AevalIdentitySubmoduleSystem
 set_option autoImplicit false
@@ -11,7 +11,7 @@ open SmoothHypersurfaces.EffectiveFormImpl.hMap_32 (notBallCountable pm)
 def NumberFieldIsCMCondition {s r : ℕ} (n : ℕ) (y : Fin n → ℂ) (u v : Fin s ⊕ Fin r → ℂ) : Prop :=
   (∃ a : Fin n → ℂ, (∀ l, AlgImpl n y (a l)) ∧ ∀ o, ValCondition n (Sum.elim a u) (v o) ∧ ValCondition n (Sum.elim a v) (u o)) ∧ (u = v ∨ ∃ P, subringMvPolynomial_2 n y P ∧ eval u P = 0 ∧ eval v P ≠ 0)
 def LamAlgebraicNumbersCondition {N s r : ℕ} (n m C : ℕ) (e : ℕ → ℂ) (ξ : Fin N → ℂ) (η : ℕ → Fin s ⊕ Fin r → ℂ) (f : ℕ → Option (Fin r) → ℂ) (i : ℕ) : Prop :=
-  ¬ filterInProof_5 m (scalarColumnImage C e i) ξ (η i) (f i) ∨ (∃ A ≠ 0, subringMvPolynomial_2 n (pre e n) A ∧ eval (fun l => f i (some l) / f i none) A = 0) ∨ (∃ o, PbImpl n (pre e n) (η i) m (f i o)) ∨
+  ¬ filterInProof_5 m (pairBlock C e i) ξ (η i) (f i) ∨ (∃ A ≠ 0, subringMvPolynomial_2 n (pre e n) A ∧ eval (fun l => f i (some l) / f i none) A = 0) ∨ (∃ o, PbImpl n (pre e n) (η i) m (f i o)) ∨
     ∃ j ≤ n, j ≠ i ∧ NumberFieldIsCMCondition n (pre e n) (η i) (η j)
 section
 variable {Γ : EncArrTopEncData} {n m C N s r i : Γ.α → ℕ} {e : Γ.α → ℕ → ℂ} {ξ : ∀ a, Fin (N a) → ℂ} {η : ∀ a, ℕ → Fin (s a) ⊕ Fin (r a) → ℂ} {f : ∀ a, ℕ → Option (Fin (r a)) → ℂ} (K : EffectiveDefinability.subalgebraInProof_5.SchemeBranchSmoothCurveIntegralData)
@@ -37,12 +37,12 @@ theorem algElimGt {y : ∀ a, Fin (n a) → ℂ} {u v : ∀ a, Fin (s a) ⊕ Fin
     have t₂ := idealSpan_4 K μ ye
     have u₁ := comapIffValuation_3 K μ hu
     have v₁ := comapIffValuation_3 K μ hvImpl
-    have b := analyticAtGtPolynomial K (tendstoGtAtTop_2 K (mvPolynomialInProof_124 K t₂ hP u₁)) (nonnegativeInProof K (tendstoGtAtTop_2 K (mvPolynomialInProof_124 K t₂ hP v₁)))
+    have b := analyticAtGtPolynomial K (tendstoGtAtTop_2 K (mvPolynomialInProof_124 K t₂ hP u₁)) (definable_not K (tendstoGtAtTop_2 K (mvPolynomialInProof_124 K t₂ hP v₁)))
     exact b
   have a := analyticAtGtPolynomial K a1 (nonnegativeOrIffNotImpLeftGt K a2 a3)
   exact a
-theorem scalarColumnImageGt (he : MatrixMvPolynomialCondition Γ e) (hi : PrimrecPredEncCondition Γ i) : MatrixMvPolynomialCondition Γ fun a => scalarColumnImage (C a) (e a) (i a) :=
-  mvPolynomialMorGt K (x := fun a => scalarColumnImage (C a) (e a) (i a)) fun Δ σ μ l hl => by
+theorem pairBlockGt (he : MatrixMvPolynomialCondition Γ e) (hi : PrimrecPredEncCondition Γ i) : MatrixMvPolynomialCondition Γ fun a => pairBlock (C a) (e a) (i a) :=
+  mvPolynomialMorGt K (x := fun a => pairBlock (C a) (e a) (i a)) fun Δ σ μ l hl => by
     have l' : PrimrecPredEncCondition Δ fun z => (l z).1 := (iffNumGt K (n := fun z => C (σ z))).1 hl
     have p := pairGt K (oneLtValuation K μ hi) l'
     have a := matrixGt_9 K μ he p
@@ -54,7 +54,7 @@ theorem nonnegativeNonnegativeGtGt (hi : PrimrecPredEncCondition Γ i) : MatrixP
   have y := preGt K (n := n) he
   have u := unfoldMatrixGtGt K hη hi
   have g := unfoldMatrixGtGt K hf hi
-  have a0 := nonnegativeInProof K (nonnegativeGt K hm hC hN hs hr (scalarColumnImageGt K he hi) hξ u g)
+  have a0 := definable_not K (nonnegativeGt K hm hC hN hs hr (pairBlockGt K he hi) hξ u g)
   have a1 := evalDistinct_18 K t hn y hr g
   have a2 := idealSpanGt K t hn y hm hs hr u g
   have a3 := traceBound K hn (Φ := fun a j => j ≠ i a ∧ NumberFieldIsCMCondition (n a) (pre (e a) (n a)) (η a (i a)) (η a j)) fun Δ σ μ j hj => by
@@ -63,7 +63,7 @@ theorem nonnegativeNonnegativeGtGt (hi : PrimrecPredEncCondition Γ i) : MatrixP
     have u₁ := comapIffValuation_3 K μ u
     have η₁ := unfoldMatrixGtGt_2 K μ hη
     have v₁ := unfoldMatrixGtGt K η₁ hj
-    have b1Impl := nonnegativeInProof K (natTheorGt K hj i₁)
+    have b1Impl := definable_not K (natTheorGt K hj i₁)
     have b2Impl := algElimGt K (oneLtValuation K μ hn) (oneLtValuation K μ hs) (oneLtValuation K μ hr) y₁ u₁ v₁
     have b := analyticAtGtPolynomial K b1Impl b2Impl
     exact b

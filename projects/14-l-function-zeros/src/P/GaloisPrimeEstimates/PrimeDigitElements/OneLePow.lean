@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.PrimeDigitElements.Small
 
 open scoped BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory
 
 theorem oneLePow_14 (q₀ : Nat.Primes) {R : ℕ} {T X W V d β : ℝ} {M : ℕ} (hR : 0 < R)
     (hT : 1 ≤ T) (hq₀ : ((q₀ : ℕ) : ℝ) ≤ T) (hX : 1 ≤ X) (hW : 0 ≤ W) (hV : 1 ≤ V) (hd : 1 ≤ d) (hβ : 1 ≤ β)
@@ -132,4 +132,4 @@ theorem oneLePow_14 (q₀ : Nat.Primes) {R : ℕ} {T X W V d β : ℝ} {M : ℕ}
     rw [hdiff]
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory

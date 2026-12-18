@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ResidueVariableSplitting.DistBound
 public import P.ResidueConePoints.PrimewiseSpans.SubmoduleZMod
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Matrix
 public import P.Framework.PointHyperplaneModels.ModelAxioms.Isomorphic
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixDerivationCondition
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.DistIdentity
 
@@ -15,7 +15,7 @@ open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
 namespace ArtinLSeries.SetoidSizeCarrier
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction IsCompleteCAT0 ArtinLSeries.FullImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction IsCompleteCAT0 ArtinLSeries.CoreApproximation
 
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {Q q : σ → ℕ} [∀ α, NeZero (Q α)] [∀ α, NeZero (q α)]
 
@@ -28,7 +28,7 @@ theorem zModGtSpan {K : Type} [Field K] {W : GaussianGeometry K} {m : ℕ} [NeZe
     hy g E hE]
   congr 1
   refine spanIdentity fun α _ => ?_
-  rw [smul_comm, locIdentity g (Loc.rootSharpMordellConjecture hE.1 fun o o' h => by rw [h])]
+  rw [smul_comm, locIdentity g (Loc.of_isDeterminedBy hE.1 fun o o' h => by rw [h])]
   rfl
 
 private theorem matrixEqZero_139 {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] {Γ Δ : Type} {Z : MixedSampleSpace → Γ}

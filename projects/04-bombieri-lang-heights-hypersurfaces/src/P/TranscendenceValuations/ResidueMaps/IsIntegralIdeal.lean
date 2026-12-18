@@ -17,7 +17,7 @@ theorem M.notAevalOneNeZero {V : ℕ → ValuationSubring AlgebraicClosureCarrie
   exact h p q (Nat.not_dvd_of_pos_of_lt n0 l) _ (hV p q)
 theorem M.coeffIffRange (k K : Type) [Field k] [Field K] [Algebra k K] [r : subringPadicAlgCl k K] : CardMonoCondition k K := ⟨r.fg, r.reg⟩
 theorem isIntegralIdeal {k : Type} [Field k] [CharZero k] [Algebra.IsAlgebraic ℚ k] : CharZeroCardCondition k := by
-  obtain ⟨_, V, _, _, hV⟩ := isDedekindDomainNeIsIntegral k
+  obtain ⟨_, V, _, _, hV⟩ := exists_embedding_placesOverPrimes k
   refine ⟨fun K _ _ => valuationSubringInProof_5 k V K, valuationBound_13 (.of_forall fun p q => (matrixValuationSubring subsingletonElimInProof_2 q (hV p q)).1.lt),
     fun K _ _ _ a => valuationBound_13 ((zModIff (powIdentityIsTranscendenceBasis (coeffIffRange k K)).2 a).mono fun p h q => h _ (matrixValuationSubring (coeffIffRange k K) q (hV p q)).1),
     fun K K' _ _ _ _ _ _ α => valuationBound_13 ((valuationEqValuationSubring (coeffIffRange k K) (notAevalOneNeZero hV) (coeffIffRange k K') α).mono fun p h q => h q (hV p q)),

@@ -8,7 +8,7 @@ public import P.GaloisPrimeEstimates.ProfileRealization.ShapesTsubZero
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -61,7 +61,7 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.powGtCardBound {w : PairMem
     simp only [Fintype.card_fin, Nat.cast_pow, Nat.cast_ofNat]
     linarith
   have h1 := h.split hreg hF (by simp only [Fintype.card_fin, Nat.cast_pow, Nat.cast_ofNat]; linarith)
-    (ZeroFreeHalfPlane.Field.QuantitativeImpl.qGt_2 inrInProof_38 _) (ZeroFreeHalfPlane.Field.QuantitativeImpl.qGt_2 hQ₁ _) (fun _ => h01Impl) (θ := t) (by linarith)
+    (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.qGt_2 inrInProof_38 _) (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.qGt_2 hQ₁ _) (fun _ => h01Impl) (θ := t) (by linarith)
     (by linarith) (by linarith)
   have hF₁ : MeasurableConditionCardCondition ω S n fun P => Sum.elim (fun (j : Fin (2 ^ r)) m μ => min (cardBound_2 (2 * t) j (a P m μ)) t)
       (fun (j : Fin (2 ^ r)) m μ => cardBound_2 (2 * t) j (a P m μ) - t) := by
@@ -75,15 +75,15 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.powGtCardBound {w : PairMem
       linarith
   have h2 := h1.split hreg hF₁
     (by simp only [Fintype.card_sum, Fintype.card_fin, Nat.cast_add, Nat.cast_pow, Nat.cast_ofNat]; linarith)
-    (ZeroFreeHalfPlane.Field.QuantitativeImpl.elimInProof_32 (ZeroFreeHalfPlane.Field.QuantitativeImpl.qGt_2 inrInProof_38 _) (ZeroFreeHalfPlane.Field.QuantitativeImpl.qGt_2 hQ₁ _))
-    (ZeroFreeHalfPlane.Field.QuantitativeImpl.qGt_2 hQ₂ _) (by rintro (x | x); exacts [hNotIdentity, h12]) (θ := 0) (by simp; linarith)
+    (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.elimInProof_32 (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.qGt_2 inrInProof_38 _) (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.qGt_2 hQ₁ _))
+    (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.qGt_2 hQ₂ _) (by rintro (x | x); exacts [hNotIdentity, h12]) (θ := 0) (by simp; linarith)
     (by linarith) (by linarith)
   have hCardEqBy_10 := hF₁.split
     (by simp only [Fintype.card_sum, Fintype.card_fin, Nat.cast_add, Nat.cast_pow, Nat.cast_ofNat]; linarith) 0
   have h4 := h2.swap hCardEqBy_10
   have h5 := h4.drop hreg hCardEqBy_10.swap
-    (ZeroFreeHalfPlane.Field.QuantitativeImpl.elimInProof_32 (ZeroFreeHalfPlane.Field.QuantitativeImpl.qGt_2 hQ₂ _)
-      (ZeroFreeHalfPlane.Field.QuantitativeImpl.elimInProof_32 (ZeroFreeHalfPlane.Field.QuantitativeImpl.qGt_2 inrInProof_38 _) (ZeroFreeHalfPlane.Field.QuantitativeImpl.qGt_2 hQ₁ _)))
+    (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.elimInProof_32 (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.qGt_2 hQ₂ _)
+      (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.elimInProof_32 (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.qGt_2 inrInProof_38 _) (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.qGt_2 hQ₁ _)))
     (by linarith) (by linarith)
   have h6Impl := h5.reindexImpl hCardEqBy_10.swap.fromColsGt (equivOfBijective_3 r) (q' := fun _ => Q₂)
   have key : ∀ P (x : Fin (2 ^ r) ⊕ Fin (2 ^ r)) m μ,
@@ -100,4 +100,4 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.powGtCardBound {w : PairMem
     exact (key P ((equivOfBijective_3 r).symm k) m μ).trans (by rw [Equiv.apply_symm_apply])
   exact h7.mono (by linarith) (by linarith)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

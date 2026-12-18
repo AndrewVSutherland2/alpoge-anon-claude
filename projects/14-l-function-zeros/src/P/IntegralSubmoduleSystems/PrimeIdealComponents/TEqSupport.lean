@@ -114,7 +114,7 @@ theorem relEqENNReal_53 {𝔽 : Type} [Field 𝔽] {M : FiniteMassSubmoduleSyste
   have hk : T.scale E (aevalEqRange b n E (G.S (N + 1))) ⊓ (⊥ : T.Sub Unit).comap (monomialRow ((u, 1) : ℤ × ℤ) (N + 1)) =
       (T.scale E (aevalEqRange b n E (G.S N))).map (linearMulMatrix (1 : ℤ) (-u) N) := by
     rw [← ClosedSubmoduleSystem.mapMatrixEqUnits E _ hFib_2, ← subEqMatrix_2 b hE hn hon hNLtE G N u]
-    have e := ClosedSubmoduleSystem.comapSubmoduleIdentity_8 E (monomialRow ((u, 1) : ℤ × ℤ) (N + 1)) hXC (T.bot_mem' Unit)
+    have e := ClosedSubmoduleSystem.comapIdentity_8 E (monomialRow ((u, 1) : ℤ × ℤ) (N + 1)) hXC (T.bot_mem' Unit)
     rw [ClosedSubmoduleSystem.subEqBot_4] at e
     exact e.symm
   rw [hk, subEqMatrix_2 b hE hn hon hNLtE G N u, relIdentity_10 _ s hs, relEqENNReal_51 b hE hn hon hNLtE _ hE,

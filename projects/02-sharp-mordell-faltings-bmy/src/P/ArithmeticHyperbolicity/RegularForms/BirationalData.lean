@@ -18,7 +18,7 @@ def ArithmeticCondition_360 : Prop := UnitIsUnitPosEuclideanDomainData → InrIn
 
 def SchemeSettingIsCMConditionCondition : Prop := UnitIsUnitPosEuclideanDomainData → SubalgebraIsFractionRingCondition_3 → CharZeroDerivationCondition_35 → DerivationConsCondition → ArithmeticCondition → CharZeroModelCondition_25 → DepSubalgebraEndDegreeDepData
 
-def BoundedDegreeCondition_4 : Prop := CharZeroModelCondition_16 → UnitIsUnitPosEuclideanDomainData → IsDomainIsNoetherianRingCondition → Dual → DerivationConsCondition → CharZeroValuationSubringCondition_26 → DepSubalgebraEndDegreeDepData → BoundedDegreeImpl
+def BoundedDegreeCondition_4 : Prop := CharZeroModelCondition_16 → UnitIsUnitPosEuclideanDomainData → IsDomainIsNoetherianRingCondition → Dual → DerivationConsCondition → CharZeroValuationSubringCondition_26 → DepSubalgebraEndDegreeDepData → ExistsSmoothModelFormRegular
 
 def FilterConditionCondition_2 : Prop := ChartAlgebraMapCondition → DerivationValuationCondition
 
@@ -106,7 +106,7 @@ structure BirationalData : Prop where
   integralExistsLift_8 : ModelConditionCondition_42
   integralExistsLift_10 : ArithmeticCondition_561
 
-theorem closedInProof_2 (bounded : BoundedDegreeImpl) (arithmeticCondition_140 : ModelDerivationCondition_5) : ClosedImpl := by
+theorem closedInProof_2 (bounded : ExistsSmoothModelFormRegular) (arithmeticCondition_140 : ModelDerivationCondition_5) : ClosedImpl := by
   have step : ∀ p, (∀ p', p = p' + 1 → DerivationModelCondition_2 p') → DerivationModelCondition_2 p := fun p ih K _ _ t c y D _ hK hn hω _ =>
     (bounded K p t c y ih hK hn hω).elim fun X hX => arithmeticCondition_140 K X p t c y D hn hX.1 hX.2
   intro p
@@ -134,7 +134,7 @@ theorem integralInProof_4 (i : SectionsConesFramesSeparatesData) (s : Birational
   have split : ArithmeticCondition := s.split
   have residueField : CharZeroModelCondition_25 := s.residueField i.discrete i.dependent
   have residue : DepSubalgebraEndDegreeDepData := s.residue i.discrete submonoidCondition_2 arithmeticCondition_49 implicitInProof_5 split residueField
-  have bounded : BoundedDegreeImpl := s.bounded i.monomial i.discrete i.qMemAlgebraMap dual implicitInProof_5 arithmeticCondition_104 residue
+  have bounded : ExistsSmoothModelFormRegular := s.bounded i.monomial i.discrete i.qMemAlgebraMap dual implicitInProof_5 arithmeticCondition_104 residue
   have dualInProof_4 : DerivationValuationCondition := s.dualInProof_4 i.idealEqZero
   have scale : UltrafilterTendstoAtTopRepData := s.scale
   have implicitInProof_2 : ModelMvPolynomialCondition_3 := s.implicitInProof_2

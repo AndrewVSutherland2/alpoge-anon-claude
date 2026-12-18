@@ -1,5 +1,5 @@
 import P.PadicFrobeniusMethod.FormalEtaleness.MvPowerSeriesIsRegular
-import P.PadicFrobeniusMethod.WeightSupportedMatrices.SubmoduleSystem
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.WeightProjectionMulSelf
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.HomExtOfCompEq
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.MonotoneMapIsLocalHom
 

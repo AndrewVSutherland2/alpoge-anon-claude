@@ -44,7 +44,7 @@ theorem powLeLog_40 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : Tendsto
     [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)] {Hc : ℝ} (hC : PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q Hc)
     (w : ZeroFreeHalfPlane.PairMemDomUpperData) {Γ : Type} {B' : MixedSampleSpace → Box Q} {Z : MixedSampleSpace → Box N} (hBZ : IsUniformLocal (pairVariables B' Z)) {V : MixedSampleSpace → Γ}
     (hV : IsDeterminedBy V (pairVariables B' Z)) : radius (entropyFiltration w.A.toGaussianGeometry V) ^ 2 ≤ 2 * ∑ α, Real.log (Q α) := by
-  rw [radius_sq_entropyFiltration_eq_entropy (hBZ.1.rootSharpMordellConjecture hV)]
+  rw [radius_sq_entropyFiltration_eq_entropy (hBZ.1.of_isDeterminedBy hV)]
   refine ((logIdentityCardBoundLe hBZ.1 hV).trans_eq hBZ.H).trans ?_
   rw [logIdentity_205]
   have := Finset.sum_le_sum fun α (_ : α ∈ Finset.univ) => logBound_668 hC α
@@ -227,8 +227,8 @@ theorem lamGe :
     rw [hBZ.H, logIdentity_205]
     have := Finset.sum_le_sum fun α (_ : α ∈ Finset.univ) => logBound_668 hC α
     linarith
-  have hA := ArtinLSeries.BoxTileEstimates.DivInvEqMulInvLeOneOfOneLeTheory.lamIdentity_28 w (submoduleZMod_36 e v Z) (submoduleZMod_36 e v B') (hBZ.1.rootSharpMordellConjecture hfVImpl)
-    (hBZ.1.rootSharpMordellConjecture hHgVIdentity) hind hT hPowEqLeSelfPow_16 ((logIdentityCardBoundLe hBZ.1 hfVImpl).trans independentInProof_2) ((logIdentityCardBoundLe hBZ.1 hHgVIdentity).trans independentInProof_2) 0
+  have hA := ArtinLSeries.BoxTileEstimates.DivInvEqMulInvLeOneOfOneLeTheory.lamIdentity_28 w (submoduleZMod_36 e v Z) (submoduleZMod_36 e v B') (hBZ.1.of_isDeterminedBy hfVImpl)
+    (hBZ.1.of_isDeterminedBy hHgVIdentity) hind hT hPowEqLeSelfPow_16 ((logIdentityCardBoundLe hBZ.1 hfVImpl).trans independentInProof_2) ((logIdentityCardBoundLe hBZ.1 hHgVIdentity).trans independentInProof_2) 0
     (by simp only [NNReal.coe_zero]; exact pow_nonneg (by linarith [sc.maxBound]) 3)
   refine ⟨?_, hA.2⟩
   rw [(entropyFiltration_pair_and_orthogonal_of_indep (W := w.A.toGaussianGeometry) hind).1, boxIdentity]

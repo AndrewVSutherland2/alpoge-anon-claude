@@ -101,7 +101,7 @@ structure BirationalData : Prop where
   model : LiftCondition_221
   unit : LiftPairConditionCondition_2
   tagInProof_2 : LiftPairConditionCondition_3
-  szpiroCount : LiftPairConditionCondition
+  lift_height_bounds : LiftPairConditionCondition
 
 variable {G} in
 theorem jumpInProof_14 (k : DualDualConditionExpansionData) (s : BirationalData) (h₀ : ValuationCondition G) (bGt : ChainLiftValidData G SizeCalculus.ModelCondition) :
@@ -135,7 +135,7 @@ theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BirationalData) 
   have h₂ := h₁.jumpImpl
   generalize jump (jump G) = H at fr low h₂
   exact ⟨fr _ (h₂.powLeJump (by norm_num)),
-    s.szpiroCount _ _ _ (h₂.liftInProof_6 1 (h₂.powLeJump (by norm_num)))
+    s.lift_height_bounds _ _ _ (h₂.liftInProof_6 1 (h₂.powLeJump (by norm_num)))
       (fun b => (low b).trans (h₂.factorialBound_2 (i := 0) (by norm_num) b)) (fr.at h₂ 1)⟩
 
 def ExplicitInequalitiesImpl : Prop := (Computable effectiveFormJump_4 ∧ PairCondition_10 effectiveFormJump_4 ∧ ProConditionPairConditionCondition effectiveFormJump_4 ∧ PairCondition_7 effectiveFormJump_4) ∧
@@ -147,7 +147,7 @@ theorem explicitInequalities (k : DualDualConditionExpansionData) (s : Birationa
     k.computablePredGtPrime _ (k.computablePredGtPrime _ (k.computablePredGtPrime _ h))
   have a := jumpInProof_8 k s w.1 fun _ h => (w.2.2 _ h).existsLift.1
   have b := jumpInProof_8 k s e.1 fun _ h => (e.2.2 _ h).weak.existsLift.1
-  unfold ArithmeticCondition_14 jumpVojtaConst at weak
+  unfold ArithmeticCondition_14 jumpAckBound13 at weak
   unfold ExplicitHeights.CosSinDistCondition effectiveFormJump_3 at elimInProof_3
   unfold ExplicitInequalitiesImpl effectiveFormJump_4 effectiveFormJump_5
   exact ⟨⟨three w.2.1, a.1, a.2.1 weak.2.1, a.2.2.2.1 weak.2.2.1⟩, three e.2.1, b.2.2.1 elimInProof_3.2.1, b.2.2.2.2 elimInProof_3.2.2⟩

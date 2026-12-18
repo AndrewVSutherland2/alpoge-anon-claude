@@ -1,5 +1,5 @@
 import Mathlib
-import P.IntegralShimuraModels.IntegralLieConnections.RelativeInequalityAt
+import P.IntegralShimuraModels.IntegralLieConnections.IsEvalAt
 
 set_option autoImplicit false
 noncomputable section
@@ -624,7 +624,7 @@ theorem subringBound_31 (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a 
   obtain ⟨b, hb, hbf⟩ := Subring.mem_map.1 ((Subring.closure_le.2 submoduleSpanInProof_54) h1)
   rwa [← T.φ.injective hbf]
 
-theorem existsRelativeInequalityAt_9 (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continuousOnFinsetSum m n) (x : T.X) (hx : T.ev x a.u ≠ 0) : ∃ ε, a.RelativeInequalityAt x ε := by
+theorem existsIsEvalAt_9 (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continuousOnFinsetSum m n) (x : T.X) (hx : T.ev x a.u ≠ 0) : ∃ ε, a.IsEvalAt x ε := by
   have hz0Impl : T.ev x (m.z (a.I 0)) ≠ 0 := by
     obtain ⟨-, c, -, u', hu, -⟩ := a.hu
     rw [hu, map_mul, map_mul, map_mul] at hx
@@ -846,8 +846,8 @@ theorem f1EqF2 (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continu
   rw [← hBEqSubtype]
   exact hb
 
-theorem existsRelativeInequalityAtToRingHom (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continuousOnFinsetSum m n) (hu0 : a.u ≠ 0) (ε : a.A →+* ℂ) :
-    ∃ (σ : ℂ ≃+* ℂ) (x : T.X), a.RelativeInequalityAt x (σ.toRingHom.comp ε) := by
+theorem existsIsEvalAtToRingHom (m : T.AlgebraicNumbersMatrixIntermediate) {n : ℕ} (a : continuousOnFinsetSum m n) (hu0 : a.u ≠ 0) (ε : a.A →+* ℂ) :
+    ∃ (σ : ℂ ≃+* ℂ) (x : T.X), a.IsEvalAt x (σ.toRingHom.comp ε) := by
   classical
   obtain ⟨S, _, ι, j, θ, σ, hι, hMapNeZeroDistinct, naturalInProof_59, hint⟩ := existsInjectiveAlgebraicNumbers (algebraicNumbers_21 T) a.A ε
   have hcst := qIdentity_32 (algebraicNumbers_21 T) ι θ hι hint
@@ -976,6 +976,6 @@ theorem existsRelativeInequalityAtToRingHom (m : T.AlgebraicNumbersMatrixInterme
 end aInProof_27
 
 theorem finiteTypeInProof : FamIsAlgClosedCondition := fun T m n =>
-  ⟨fun a => ⟨finiteTypeInProof_8 m a, existsRelativeInequalityAt_9 m a, fun hu0 ε => existsRelativeInequalityAtToRingHom m a hu0 ε⟩, fun u hu => powEqSum_13 m u hu⟩
+  ⟨fun a => ⟨finiteTypeInProof_8 m a, existsIsEvalAt_9 m a, fun hu0 ε => existsIsEvalAtToRingHom m a hu0 ε⟩, fun u hu => powEqSum_13 m u hu⟩
 
 end PureShimura.IntegralLieConnections

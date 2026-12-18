@@ -27,7 +27,7 @@ theorem PairMemDomUpperData.powGt_5 {w : PairMemDomUpperData} {ω : TotalDegreeR
   have hCardEqCardLeUniv_2 : IsUniformLocal fun o (_ : Unit) => Z o := submoduleIndep hZImpl (Equiv.funUnique Unit (ZMod q₁)).symm
   have addBoundCls : lamInProof ω S 1 (fun P (_ : Unit) => digitsInProof (f P)) (fun _ => lieLeNorm Z) :=
     lamMatrix hS unitInProof_5 elimSym_2 (X := fun _ => Z) hCardEqCardLeUniv_2
-  have hLocIdentity_11 : Loc (lieLeNorm Z) := hZImpl.1.rootSharpMordellConjecture fun ω ω' e => by simp [lieLeNorm, e]
+  have hLocIdentity_11 : Loc (lieLeNorm Z) := hZImpl.1.of_isDeterminedBy fun ω ω' e => by simp [lieLeNorm, e]
   have htjImpl : lamInProof ω S 1 (fun P => Sum.elim (fun (_ : Unit) => digitsInProof (f P)) (fun (_ : Unit) => digitsInProof (g P)))
       (Sum.elim (fun _ => lieLeNorm Z) (fun _ => V₂)) := by
     refine ⟨fun α => ?_, hst.2.1, fun P hP => ⟨(hst.1 P hP).1, (hst.1 P hP).2, hst.2.2 P hP, ?_⟩⟩

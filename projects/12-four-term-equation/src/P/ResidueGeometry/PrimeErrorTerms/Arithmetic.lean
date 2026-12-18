@@ -18,7 +18,7 @@ namespace Arithmetic.E
 open ArithmeticProofFramework
 
 theorem arithmeticInProof_278 : LogResLogCondition :=
-  fun d _ h _ _ _ _ _ _ _ h₀ scaledMinorValuationRatio hMBound_15 hMBound_14 maxInProof_6 hb hc hT hs => Arithmetic.AbsoluteValueCastCondition.resLogGt d h h₀ scaledMinorValuationRatio hMBound_15 hMBound_14 maxInProof_6 hb hc hT hs
+  fun d _ h _ _ _ _ _ _ _ h₀ aevalEqZero hMBound_15 hMBound_14 maxInProof_6 hb hc hT hs => Arithmetic.AbsoluteValueCastCondition.resLogGt d h h₀ aevalEqZero hMBound_15 hMBound_14 maxInProof_6 hb hc hT hs
 
 theorem arithmeticInProof_368 : SubmoduleMaxCondition :=
   maxLeTrans_2 PairMemDomUpperData.logCastNonneg arithmeticInProof_278 PairMemDomUpperData.unfoldLtOfLtOfLe_2

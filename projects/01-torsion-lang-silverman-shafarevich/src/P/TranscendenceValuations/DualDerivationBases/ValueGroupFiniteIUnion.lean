@@ -119,7 +119,7 @@ theorem CountGeneralPositionCondition.subringLinearMap {a : ι → L} (h0 : a �
 theorem CountGeneralPositionCondition.mul {f f'} (h : CountGeneralPositionCondition E f) (h' : CountGeneralPositionCondition E f') : CountGeneralPositionCondition E fun O => f O * f' O := by
   obtain ⟨_, a, a1, a2, a3⟩ := h
   obtain ⟨_, b, b1Impl, b2Impl, b3Impl⟩ := h'
-  simpa only [DynamicalSmallPoints.ContainsSpecialLinearImpl.valueGroupEqValuation, a3, b3Impl] using CountGeneralPositionCondition.subringLinearMap (DynamicalSmallPoints.ContainsSpecialLinearImpl.mulNeZero_7 a1 b1Impl) fun p => mul_mem (a2 p.1) (b2Impl p.2)
+  simpa only [DynamicalSmallPoints.PreimageHeightDrop.valueGroupEqValuation, a3, b3Impl] using CountGeneralPositionCondition.subringLinearMap (DynamicalSmallPoints.PreimageHeightDrop.mulNeZero_7 a1 b1Impl) fun p => mul_mem (a2 p.1) (b2Impl p.2)
 theorem CountGeneralPositionCondition.ackMembership : CountGeneralPositionCondition E fun _ => 1 := ⟨1, 1, one_ne_zero, fun _ => one_mem _, fun O => by simp [valueGroupInProof]⟩
 theorem CountGeneralPositionCondition.pow {f} (h : CountGeneralPositionCondition E f) (n : ℕ) : CountGeneralPositionCondition E fun O => f O ^ n := by
   induction n with
@@ -137,7 +137,7 @@ theorem CountGeneralPositionCondition.opt {a : ι → L} (h : ∀ i, a i ∈ E) 
 end
 
 variable {σ : UltrafilterTendstoAtTopRepData} {ι : Type} [Fintype ι]
-theorem containsSpecialLinearGtMax (a : ι → σ.Q) : DynamicalSmallPoints.ContainsSpecialLinearImpl.AffineHeightSubfieldCondition σ (fun O => max 1 (valueGroupInProof O a)) (σ.gam fun o : Option ι => o.elim 1 a) :=
+theorem containsSpecialLinearGtMax (a : ι → σ.Q) : DynamicalSmallPoints.PreimageHeightDrop.AffineHeightSubfieldCondition σ (fun O => max 1 (valueGroupInProof O a)) (σ.gam fun o : Option ι => o.elim 1 a) :=
   ⟨_, inferInstance, _, fun e => one_ne_zero (congrFun e none), fun O => valueGroupEqMax_2 O a, le_rfl⟩
 theorem algebraMapMembership_2 {O : ValuationSubring σ.Q} (h : Over AlgebraicClosureCarrier O) (q : ℚ) : (q : σ.Q) ∈ O := by simpa using h q
 theorem gamBound_5 {x : ι → σ.Q} {i} (h : x i = 1) (j) : σ.gam ![1, x j] ≤ σ.gam x := by

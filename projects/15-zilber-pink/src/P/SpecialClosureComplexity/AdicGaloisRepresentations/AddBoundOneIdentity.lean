@@ -38,7 +38,7 @@ theorem addBoundOneIdentity : CanonicalHeightsSubgroupZMod_4 := fun lv addBound_
     (filterInProof_4 (B1Impl.elimGt_9 (factorialBound a.1) dimInProof_2 D (powIdentity_2 i.sz.1) (detBound_2 a.1 i.sz)))), fun D D' U₀ factInProof_3 f R a i ⟨cr, smImpl, lm, _⟩ i' hf => ?_⟩
   have c : E.EqvSymCondition → SubmoduleFiniteDimensionalCondition := fun _ => (ch a).imp fun _ h => h.2
   have : E.EqvSymCondition → RangeFilterFiniteDimensional := fun h => subgroupInProof.haveIIntermediateField finInProof_11 (c h) fullCondition_65 oneIdentity_20
-  have st : subgroupInProof_6.N.ArtinLSeriesCondition_6 S := by apply subgroupInProof_6.N.uniformBoundsArtinLSeries <;> with_reducible assumption
+  have st : subgroupInProof_6.N.FrobeniusCongruenceStep S := by apply subgroupInProof_6.N.exists_frobenius_congruence_class <;> with_reducible assumption
   obtain ⟨r₀, b, _, r2, factorialBoundIdentity, -, prodEqZero⟩ := i.prodEqZero
   obtain ⟨_, _, _, _, _, _, _, _, d⟩ := cr
   obtain ⟨c, c', b', prodEqZero⟩ := prodEqZero ⟨by_contra fun e => d.cut.existsMvPolynomialIdeal.1.1 (funext fun i => absurd i.pos e), d.cut.existsMvPolynomialIdeal.1.2⟩

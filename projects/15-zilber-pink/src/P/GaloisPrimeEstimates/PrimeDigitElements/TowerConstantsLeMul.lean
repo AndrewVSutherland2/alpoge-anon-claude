@@ -16,11 +16,11 @@ open ArithmeticProofFramework.ZerosVariant
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem towerConstantsLeMul_2 (hR : ZeroFreeHalfPlane.Field.QuantitativeImpl.PrimesCardCondition L) : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition)
+theorem towerConstantsLeMul_2 (hR : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PrimesCardCondition L) : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition)
     (p₀ : valuationSubringInProof L) (τ₀ τ₁ : L ≃ₐ[ℚ] L) (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof)
     (C : MvPolynomialReflMoveIntegerCases g sc.n G.n τ₀ τ₁ (((G.q₀ : ℕ) : ℝ) * (1 - 1 / sc.T))) (G₀ e₀ ε₀ : ℝ),
     G.SignIdentityWittVectorCondition w c sc g p₀ τ₀ τ₁ G₀ e₀ ε₀ →
@@ -34,7 +34,7 @@ theorem towerConstantsLeMul_2 (hR : ZeroFreeHalfPlane.Field.QuantitativeImpl.Pri
     (fun j hj => G.factorialBoundGt hj.le) (fun j hj => G.factorialBoundIdentity_2 hj.le)
     (fun k hk => (hc w sc g p₀ τ₀ τ₁ G C G₀ e₀ ε₀ hF k hk).1)⟩
 
-theorem towerConstantsLeMul (hR : ZeroFreeHalfPlane.Field.QuantitativeImpl.PrimesCardCondition L) : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition)
+theorem towerConstantsLeMul (hR : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PrimesCardCondition L) : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition)
     (p₀ : valuationSubringInProof L) (τ₀ τ₁ : L ≃ₐ[ℚ] L) (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof)
     (C : MvPolynomialReflMoveIntegerCases g sc.n G.n τ₀ τ₁ (((G.q₀ : ℕ) : ℝ) * (1 - 1 / sc.T))) (G₀ e₀ ε₀ : ℝ),
     G.SignIdentityWittVectorCondition w c sc g p₀ τ₀ τ₁ G₀ e₀ ε₀ →
@@ -57,7 +57,7 @@ theorem towerConstantsLeMul (hR : ZeroFreeHalfPlane.Field.QuantitativeImpl.Prime
     intro h y
     show (w.surjectiveIffValuation p₀).isUnitIffEval (g.β.toNNReal • h • y) = (w.aevalEqValuationSubring p₀).shiftBoundSubtype h ((w.surjectiveIffValuation p₀).isUnitIffEval (g.β.toNNReal • y))
     rw [GaussianGeometry.arithmeticActionLeftMulMatrix, ← GaussianGeometry.subgroupEquivNatAbsEq]
-    exact w.toSubmoduleMaskElimMaskData.artinLSeriesEq p₀ h (g.β.toNNReal • y)
+    exact w.toSubmoduleMaskElimMaskData.realizeCentered_equivariant p₀ h (g.β.toNNReal • y)
   let x₀ := G.toAffinePoint_7 w (fun r τ' => (C.S r τ').of_applyInProof) submoduleSubmoduleZMod
   let S₀ := boxSum (Finset.range G.n ×ˢ Finset.univ) fun mulZeroInProof_2 : ℕ × (L ≃ₐ[ℚ] L) =>
     (submoduleSubmoduleZMod (G.n - mulZeroInProof_2.1) mulZeroInProof_2.1 mulZeroInProof_2.2).Y fun o => expIdentity_2 (w.linearIndependentMemSubmodule 1) (G.submoduleInProof_18 mulZeroInProof_2.1) (G.small (G.submoduleInProof_73 0) mulZeroInProof_2.1 o)

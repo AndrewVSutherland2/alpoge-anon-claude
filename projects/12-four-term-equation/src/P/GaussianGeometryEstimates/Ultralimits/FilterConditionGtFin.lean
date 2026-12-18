@@ -74,7 +74,7 @@ theorem filterConditionGtFin_3 (x z : S.X) : R.FilterCondition fun P => S.valuat
   obtain ⟨ρ', isIntegralIff, hLamBound_4⟩ := hy'.1.range
   have both : ∀ i, BinaryForms.IsIntegerStepWithin (S.rep x i) (ρ i + ρ' i + 1) ∧ BinaryForms.IsIntegerStepWithin (S.rep z i) (ρ i + ρ' i + 1) :=
     fun i => ⟨(int i).mono (by omega), (isIntegralIff i).mono (by omega)⟩
-  have small := IndepCondition.scalarColumnImageLeDist (S := S) (y := S.rep x) (y' := S.rep z) (ρ := fun i => ρ i + ρ' i + 1) (by
+  have small := IndepCondition.localBoxSumDefectLeDist (S := S) (y := S.rep x) (y' := S.rep z) (ρ := fun i => ρ i + ρ' i + 1) (by
     filter_upwards [sqrtBound_4 ((hρ.add hLamBound_4).add (TransIsBigOCeilLtAddOneTheory.filterIdentity_5 R 1)), powBoundInProof_252 (logEqFilter hy.1),
       powBoundInProof_252 (logEqFilter hy'.1)] with i h₁ h₂ h₃
     exact ⟨hy.1.fin i, hy'.1.fin i, (both i).1, (both i).2, by omega, by exact_mod_cast h₁, h₂, h₃⟩)
@@ -85,7 +85,7 @@ theorem filterConditionGtFin_3 (x z : S.X) : R.FilterCondition fun P => S.valuat
   rw [sub_zero] at left
   refine le_of_tendsto_of_tendsto left (tendstoGtLam_9 (x := x ⊞ z) hP eq (hy.box hy').1 hn) ?_
   filter_upwards [hℓ, TransIsBigOCeilLtAddOneTheory.oneBound_6 R] with i hi hJImpl
-  have col := S.d.scalarColumnImageBound_3 one_pos (hy.1.fin i) (hy'.1.fin i) (supportMonomialIff.2 (both i).1)
+  have col := S.d.localBoxSumDefectBound_3 one_pos (hy.1.fin i) (hy'.1.fin i) (supportMonomialIff.2 (both i).1)
     (supportMonomialIff.2 (both i).2) (ℓ i) (n i (ℓ i)) (hn.1 i _)
   have one : 1 / R.J i ^ 2 ≤ 1 := div_le_one_of_le₀ (one_le_pow₀ hJImpl) (by positivity)
   rw [← add_div, ← sub_div]

@@ -39,13 +39,13 @@ theorem hZDependsOn : SubmoduleDependsOnCondition_4 := by
 
 theorem hZLoc_2 : SubmoduleLocCondition_5 := by
   intro σ _ Z Z' π hZImpl hZ' hπ
-  obtain ⟨g, hg⟩ := realBound_2 (ResidueGeometry.Loc.productSubmodules hZImpl) (ResidueGeometry.Loc.productSubmodules hZ')
+  obtain ⟨g, hg⟩ := realBound_2 (ResidueGeometry.Loc.pi hZImpl) (ResidueGeometry.Loc.pi hZ')
   exact ⟨g, submoduleInProof_483 g Z Z' π (hg.trans hπ)⟩
 
 theorem hZLoc : SubmoduleSubgroupEquivCondition_5 := by
   intro σ _ Z Z' z π π' hZImpl hZ'
-  have m := measurableInProof (ResidueGeometry.Loc.productSubmodules hZImpl.1)
-  have m' := measurableInProof (ResidueGeometry.Loc.productSubmodules hZ'.1)
+  have m := measurableInProof (ResidueGeometry.Loc.pi hZImpl.1)
+  have m' := measurableInProof (ResidueGeometry.Loc.pi hZ'.1)
   haveI : IsProbabilityMeasure (castGtNeSec Z) := isProbabilityMeasureInProof_2 m
   haveI : IsProbabilityMeasure (castGtNeSec Z') := isProbabilityMeasureInProof_2 m'
   have ht : fderivEqAdd (castGtNeSec Z) (castGtNeSec Z') ≤ π + π' := by

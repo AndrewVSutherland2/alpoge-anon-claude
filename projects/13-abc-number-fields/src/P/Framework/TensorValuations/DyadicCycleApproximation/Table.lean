@@ -61,8 +61,8 @@ theorem tableGt (t : DyadicFourCycleTable u) : MaxCondition (fun z => (tableInPr
   · simp only [tableInProof_11, Int.cast_sum, Int.cast_mul, Fin.prod_univ_four]
     exact (sumIdentity_155 (A := fun i => Fin (2 ^ ![t.p, t.p, u - t.p, u - t.p] i)) _).symm
 
-theorem cutAndInteriorCoordinatesIdentity (z : weierstrassCurveSubmodule → Fin (2 ^ u)) : cutAndInteriorCoordinates _ z = oppositePairIndicator u fun v => z (loadInProof_2 v) := by
-  rw [cutAndInteriorCoordinates, oppositePairIndicator, Int.cast_ite, Int.cast_one, Int.cast_zero]
+theorem cellIndicatorIdentity (z : weierstrassCurveSubmodule → Fin (2 ^ u)) : cellIndicator _ z = oppositePairIndicator u fun v => z (loadInProof_2 v) := by
+  rw [cellIndicator, oppositePairIndicator, Int.cast_ite, Int.cast_one, Int.cast_zero]
   exact if_congr (by simp [loadInProof_2, Fin.forall_fin_two, eq_comm]) rfl rfl
 
 theorem sumLeCard_13 {T : (weierstrassCurveSubmodule → Fin (2 ^ u)) → ℚ} {b : ℝ} (h : ∀ z, |(T z : ℝ)| ≤ b) :
@@ -85,10 +85,10 @@ theorem tableIdentity {J C₀ : ℕ} (hu : 2 ≤ u) (hJImpl : (J : ℝ) ≤ 2 ^ 
     calc (4 : ℝ) = 2 ^ 2 := by norm_num
       _ ≤ 2 ^ u := pow_le_pow_right₀ one_le_two hu
   have honeImpl : ∀ n : ℕ, (1 : ℝ) ≤ 2 ^ n := fun n => one_le_pow₀ one_le_two
-  have hE : ∀ z, |((cutAndInteriorCoordinates (Fin (2 ^ u)) - D - Z' :) z : ℝ)| ≤ 2 * (1 / 2 ^ ((C₀ + 5) * u)) := fun z => by
+  have hE : ∀ z, |((cellIndicator (Fin (2 ^ u)) - D - Z' :) z : ℝ)| ≤ 2 * (1 / 2 ^ ((C₀ + 5) * u)) := fun z => by
     have := hZImpl fun v => z (loadInProof_2 v)
     rw [abs_le] at this ⊢
-    simp only [Pi.sub_apply, Rat.cast_sub, hDv, hZ', cutAndInteriorCoordinatesIdentity]
+    simp only [Pi.sub_apply, Rat.cast_sub, hDv, hZ', cellIndicatorIdentity]
     push_cast
     constructor <;> linarith [this.1, this.2]
   have hDle : ∀ z, |(D z : ℝ)| ≤ 2 * 2 ^ (3 * u) := fun z => by
@@ -103,8 +103,8 @@ theorem tableIdentity {J C₀ : ℕ} (hu : 2 ≤ u) (hJImpl : (J : ℝ) ≤ 2 ^ 
   have hZLePow : ∀ z, |(Z' z : ℝ)| ≤ 4 * 2 ^ (3 * u) := fun z => by
     have h1 := abs_le.1 (hE z)
     have h2 := abs_le.1 (hDle z)
-    have h3 : |(cutAndInteriorCoordinates _ z : ℝ)| ≤ 1 := by
-      unfold cutAndInteriorCoordinates
+    have h3 : |(cellIndicator _ z : ℝ)| ≤ 1 := by
+      unfold cellIndicator
       split_ifs <;> simp
     have h5 : (1 : ℝ) / 2 ^ ((C₀ + 5) * u) ≤ 1 := div_le_self zero_le_one (honeImpl _)
     have h6Impl : (4 : ℝ) ≤ 2 ^ (3 * u) := h4.trans (pow_le_pow_right₀ one_le_two (by omega))
@@ -114,7 +114,7 @@ theorem tableIdentity {J C₀ : ℕ} (hu : 2 ≤ u) (hJImpl : (J : ℝ) ≤ 2 ^ 
   have h8Impl : (2 : ℝ) ^ (4 * u) * (4 * 2 ^ (3 * u)) ≤ 2 ^ (8 * u) := by
     rw [show 8 * u = 4 * u + (u + 3 * u) by ring, pow_add, pow_add]
     gcongr
-  refine ⟨![D, cutAndInteriorCoordinates _ - D - Z', Z'], t, rfl, ?_, fun z => ⟨_, rfl⟩, (sumLeCard_13 hE).trans ?_,
+  refine ⟨![D, cellIndicator _ - D - Z', Z'], t, rfl, ?_, fun z => ⟨_, rfl⟩, (sumLeCard_13 hE).trans ?_,
     div_le_self zero_le_one (honeImpl _), honeImpl _, (sumLeCard_13 hDle).trans (le_trans (by gcongr; norm_num) h8Impl),
     (sumLeCard_13 hZLePow).trans h8Impl⟩
   · exact (add_assoc ..).trans (by simp)

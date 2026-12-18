@@ -99,7 +99,7 @@ theorem exists_etaleChart {Z : σ → MixedSampleSpace → ℤ} (l : ∀ α, Loc
   classical
   obtain ⟨F, lF, hF, hres⟩ := flatLeCard detEqFromCols c hQ hc idx
   have liftInProof : Loc fun ω α => Z α ω % (∏ b with c b = detEqFromCols α, Q b : ℕ) :=
-    (ResidueGeometry.Loc.productSubmodules l).comp fun x α => x α % (∏ b with c b = detEqFromCols α, Q b : ℕ)
+    (ResidueGeometry.Loc.pi l).comp fun x α => x α % (∏ b with c b = detEqFromCols α, Q b : ℕ)
   obtain ⟨g, hg⟩ := realBound_2 lF liftInProof
   rw [hF, absSubCommMeasureEq] at hg
   refine ⟨g, fun b α hb h hh => ?_⟩

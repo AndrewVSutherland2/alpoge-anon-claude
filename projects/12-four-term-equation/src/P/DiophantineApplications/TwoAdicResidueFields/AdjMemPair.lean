@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.SeventhPowerLevelAndComple
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 variable (K : Type) {F : Type} [NormedField K] [Field F] [Algebra K F] (t : F) [ValuationTacticClass K t]
 local notation "ι" => algebraMap K F

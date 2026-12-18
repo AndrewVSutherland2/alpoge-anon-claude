@@ -78,9 +78,9 @@ theorem zModEqFinsupp (l : ℕ) : reduceModP (basisVec l : VectorModPow p j) = F
   have : Fact (1 < p ^ (j + 1)) := ⟨powBoundInProof_21 p j⟩
   simp [reduceModP, digitAt, ZMod.val_one]
 theorem zModNeZero_2 (l : ℕ) : reduceModP (basisVec l : VectorModPow p j) ≠ 0 := by simp [zModEqFinsupp]
-theorem generalPositionSubmoduleZMod_2 (l : ℕ) : GeneralPositionImpl {oneLeMulOfOneLeOfOneLe_2 p j l} (submoduleZMod_6 p j l) :=
+theorem generalPositionSubmoduleZMod_2 (l : ℕ) : IsUniformEncoding {oneLeMulOfOneLeOfOneLe_2 p j l} (submoduleZMod_6 p j l) :=
   ⟨submoduleZMod_15 (zModNeZero_2 l), submoduleZModEqCoord (p := p) (j := j) l ▸ coordInProof (powBoundInProof_21 p j) _⟩
-theorem generalPositionSubmoduleZMod {a b : ℕ} (h : a ≠ b) : GeneralPositionImpl (flatInProof p j a b) (pairVariables (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) :=
+theorem generalPositionSubmoduleZMod {a b : ℕ} (h : a ≠ b) : IsUniformEncoding (flatInProof p j a b) (pairVariables (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) :=
   (generalPositionSubmoduleZMod_2 a).evalEqZero (generalPositionSubmoduleZMod_2 b) (by simpa [iffInjectivePrime] using h)
 omit [Fact p.Prime] in
 theorem disjointInProof_3 {a b c d : ℕ} (h : a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d) : Disjoint (flatInProof p j a b) (flatInProof p j c d) := by

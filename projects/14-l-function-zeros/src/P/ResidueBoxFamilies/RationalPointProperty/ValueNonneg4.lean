@@ -98,7 +98,7 @@ theorem valueNonneg_285 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
       RationalPointInProof y R' D o → distLeAdd y (sc.T ^ (1 / 1000 : ℝ)) Λ e →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_128 η m α.2).of_applyInProof h η) y (3 * sc.n * Real.log sc.Y) U δ →
       (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
-        Le zMod_2 y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) e₁) →
+        Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl) e₁) →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_128 η m α.2).of_applyInProof h η) (restrictImpl 1 (fun _ : matrixInProof_2 κ m => q) y)
         (3 * sc.n * Real.log sc.Y) (U - 10 * Real.log sc.T) (δ + oneInProof sc 2) := by
   obtain ⟨hHjj_5, hS⟩ := BaseBoxTheory.ExistsPrimeLtAndLeTwoMulFloorPosTheory.logLeOfApply_2 hH
@@ -136,7 +136,7 @@ theorem valueNonneg_285 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
         _ = s ^ 1000 := by ring
     rw [hTs]
     linarith
-  have hh1Impl : (1 : ℝ) ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) hSt.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) hSt.scales.hPowLeH
   have hLogBound_37 : Real.log sc.T ≤ Θ := by
     exact le_trans (Real.log_le_log hT0Impl (le_mul_of_one_le_left hT0Impl.le hh1Impl)) hSt.hLogBound_11
   have hLogEqLogNonneg_5 : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof

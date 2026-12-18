@@ -63,7 +63,7 @@ theorem toSubmoduleEqSubmodule {G : Type} [Group G] {π : Bool → G →* submod
     change _ * matrixInProof_23 ℝ A - matrixInProof_23 ℝ A * _ = _ * matrixInProof_23 ℝ A - matrixInProof_23 ℝ A * _
     linear_combination (norm := noncomm_ring) k2Impl
 
-theorem mulEqToSubmodule (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) {a s : Pt g} {𝒰 𝔥 : Lie g} {S : Set (matrixSymplecticGroup g ℚ)}
+theorem mulEqToSubmodule (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) {a s : Pt g} {𝒰 𝔥 : Lie g} {S : Set (matrixSymplecticGroup g ℚ)}
     (hS : 𝒰.toSubmodule = Submodule.span ℚ S) (sq : ∀ x ∈ S, x * x = 0) (sumLeMul : SiegelModularVarieties.SubSubmoduleCondition 𝒰 a) (evalEqOne : SiegelModularVarieties.SubSubmoduleCondition 𝒰 s)
     (mulBoundInProof : ∀ x ∈ S, x ∈ (SiegelModularVarieties.subDep a).normalizer) (ssImpl : ∀ x ∈ S, x ∈ (SiegelModularVarieties.subDep s).normalizer) (maxNonnegative : ofRealIdentity s ∈ submoduleInProof_2 (SiegelModularVarieties.subDep a))
     (ha : SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 a) (hn : 𝔥 ≤ (SiegelModularVarieties.subDep a).normalizer) : ∃ (ε : matrixSymplecticGroup g ℚ) (𝔨 : Lie g), CoeffSupportCondition 𝒰 ε ∧ 𝒰 ≤ 𝔥 ∧ 𝒰 ≤ 𝔨 ∧

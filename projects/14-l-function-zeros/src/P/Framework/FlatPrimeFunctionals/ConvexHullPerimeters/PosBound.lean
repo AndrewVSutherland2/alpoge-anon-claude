@@ -32,8 +32,8 @@ private theorem posBound_8 [Nonempty A] (b : B) (pos : A → R) (q : R) {pos' : 
       (sinInProof (Subtype.val '' insert q (Set.range pos)) - sinInProof (Subtype.val '' Set.range pos)) := by
   have e : Set.range (fun o : Option A => o.elim q pos) = insert q (Set.range pos) :=
     Option.range_eq _
-  have h1 := ψ.elimLePos hG (F := F.toTensorValuation.comapSubmodule Subtype.val) (fun T y => h T y) b pos q
-  simp only [TensorValuation.comapSubmoduleIdentity_18, rangeIdentity_20, Set.range_comp, e] at h1
+  have h1 := ψ.elimLePos hG (F := F.toTensorValuation.comap Subtype.val) (fun T y => h T y) b pos q
+  simp only [TensorValuation.comapIdentity_18, rangeIdentity_20, Set.range_comp, e] at h1
   linarith [posBound_10 ψ b (pos' := fun o : Option A => o.elim q pos) (e ▸ hp)]
 
 private theorem rangeLePos [Nonempty A'] (b : B) (pos' : A' → R) (Z : Finset R) :
@@ -68,7 +68,7 @@ theorem posBound_6 [Nonempty A'] (b : B) {K : Set EuclideanPlane} (hK : Bornolog
 theorem posBound_7 (b : B) (pos pos' : A → R) {δ : ℝ}
     (hd : ∀ a, dist (pos a : EuclideanPlane) (pos' a) ≤ δ) :
     ψ.I b pos ≤ ψ.I b pos' + Fintype.card A * δ := by
-  have h1 := ψ.posBound_2 hG (F := F.toTensorValuation.comapSubmodule Subtype.val) (fun T y => h T y) b pos' pos
+  have h1 := ψ.posBound_2 hG (F := F.toTensorValuation.comap Subtype.val) (fun T y => h T y) b pos' pos
   simp [F.d_eq_dist] at h1
   have h2 := Finset.sum_le_card_nsmul univ (fun a => dist (pos' a : EuclideanPlane) (pos a)) δ
     fun a _ => by rw [dist_comm]; exact hd a

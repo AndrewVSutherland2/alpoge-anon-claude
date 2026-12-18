@@ -6,7 +6,7 @@ open NumberField Module IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 theorem keyAbsoluteValue : NumberFieldSubalgebraCondition_20 := by
   intro F _ _ m A h H n η a b hp ⟨i₀, h₀⟩ hm hi hb

@@ -1,6 +1,6 @@
 import P.PureShimuraVarieties.LieLattices.Ext
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.IsNilpotentMinpoly
-import P.PureShimuraVarieties.LieLattices.CutOutInWeight
+import P.PureShimuraVarieties.LieLattices.FixingInvolutionPair
 import P.PureShimuraVarieties.GeneralPosition.YU
 
 set_option autoImplicit false

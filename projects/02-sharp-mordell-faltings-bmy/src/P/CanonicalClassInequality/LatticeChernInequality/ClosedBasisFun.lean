@@ -1,5 +1,5 @@
 import P.CanonicalClassInequality.LatticeChernInequality.Count
-import P.CanonicalClassInequality.LatticeChernInequality.StatementEqProofType
+import P.CanonicalClassInequality.LatticeChernInequality.Congr
 
 noncomputable section
 
@@ -79,7 +79,7 @@ theorem closedBasisFun : ContainsSpecialLinearCondition_6 := by
   have ha0 : a ≠ 0 := by rintro rfl; exact hφ (by rw [← ha, zero_smul])
   have hcoImpl : φ.coeff (Finsupp.single 0 m) = a := by
     rw [← ha, coeff_smul, X_pow_eq_monomial, coeff_monomial, if_pos rfl, smul_eq_mul, mul_one]
-  have hE : EffectiveFormImpl L Ω ((m : ℚ) • P) := by
+  have hE : IsEffective L Ω ((m : ℚ) • P) := by
     refine valuationBound_29.mpr ⟨a, ha0, fun V hV => ?_⟩
     have h2 := specIffTop (lcoeff K (Finsupp.single (0 : Fin 1) m)) (hsym V hV)
     rw [hsetImpl, Set.image_singleton] at h2

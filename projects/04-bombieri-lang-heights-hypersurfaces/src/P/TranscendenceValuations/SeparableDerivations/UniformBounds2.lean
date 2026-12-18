@@ -8,11 +8,11 @@ open IntermediateField GT ValuationHeightToolkit UniformBoundedness.ReductionMod
 variable {k K σ σ' ι : Type} [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] [Fintype σ'] [DecidableEq σ'] [Fintype ι]
   {z : σ → K} {D : σ → Derivation k K K} {z' : σ' → K} {D' : σ' → Derivation k K K} {m : ℕ} {g : K}
 
-theorem iffRelativeInequalityAt : g ∈ ratFuncSubmodule D m ↔ ∀ O, KillKillData k O → RelativeInequalityAt D O m g 1 := submoduleIff_5
+theorem iffBoundedByJacobianPow : g ∈ ratFuncSubmodule D m ↔ ∀ O, KillKillData k O → BoundedByJacobianPow D O m g 1 := submoduleIff_5
 theorem evalIdentity_287 (D : σ → Derivation k K K) (e : σ' ≃ σ) (u : σ → K) : evalInProof (D ∘ e) (u ∘ e) = evalInProof D u :=
   Matrix.det_submatrix_equiv_self e (Matrix.of fun a b => D a (u b))
-theorem relativeInequalityAtIff (D : σ → Derivation k K K) (e : σ' ≃ σ) {O : ValuationSubring K} {γ : O.ValueGroup} :
-    RelativeInequalityAt (D ∘ e) O m g γ ↔ RelativeInequalityAt D O m g γ :=
+theorem boundedByJacobianPowIff (D : σ → Derivation k K K) (e : σ' ≃ σ) {O : ValuationSubring K} {γ : O.ValueGroup} :
+    BoundedByJacobianPow (D ∘ e) O m g γ ↔ BoundedByJacobianPow D O m g γ :=
   ⟨fun ⟨u, p, q⟩ => ⟨u ∘ e.symm, fun _ => p _, by
       have : (u ∘ e.symm) ∘ e = u := funext fun i => congrArg u (e.symm_apply_apply i)
       rwa [← evalIdentity_287 D e, this]⟩,
@@ -26,11 +26,11 @@ theorem isAlgebraicInProof_55 {S T : IntermediateField k K} (h : S ≤ T) (a : A
   have : IsScalarTower S T K := .of_algebraMap_eq' rfl
   exact Algebra.IsAlgebraic.tower_top (K := S) T
 theorem mulIff_42 {x : ι → K} : TwoFamGenSymData D m (fun O => (ht x O)⁻¹) g ↔ g ∈ ratFuncSubmodule D m ∧ ∀ i, x i * g ∈ ratFuncSubmodule D m := by
-  simp only [iffRelativeInequalityAt]
+  simp only [iffBoundedByJacobianPow]
   refine ⟨fun h => ⟨fun O o => (h O o).mono (inv_le_one_of_one_le₀ (oneBound_2 _ _)), fun i O o => (h O o).smul
     ((mul_inv_le_iff₀ (valuePos_14 _ _)).2 (by rw [one_mul]; exact heightBound x O i))⟩, fun h O o => ?_⟩
   obtain ⟨β, hβ, b0Impl, e⟩ := valuationDistinct x O
-  have a : RelativeInequalityAt D O m (β * g) 1 := by
+  have a : BoundedByJacobianPow D O m (β * g) 1 := by
     rcases hβ with rfl | ⟨i, rfl⟩
     · rw [one_mul]; exact h.1 O o
     · exact h.2 i O o
@@ -55,13 +55,13 @@ theorem condEqMonomial (τ : K →ₐ[k] MvPowerSeries σ K) (y : σ → K) (h :
   simp only [freeAlgebraLePow, _root_.map_prod, Finset.prod_mul_distrib]
 variable [CharZero k]
 theorem differentiableAtEqToP (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (h : subringInProof_4 z D) (h' : subringInProof_4 z' D') :
-    ∃ c ≠ 0, ∀ (O : ValuationSubring K) m g γ, RelativeInequalityAt D O m g γ ↔ RelativeInequalityAt D' O m (c ^ m * g) γ := by
+    ∃ c ≠ 0, ∀ (O : ValuationSubring K) m g γ, BoundedByJacobianPow D O m g γ ↔ BoundedByJacobianPow D' O m (c ^ m * g) γ := by
   obtain ⟨e⟩ := cardinalCardinalMkEqTrdegEquiv h.tb h'.tb
   obtain ⟨c, c0, hc⟩ : ∃ c ≠ 0, ∀ u, evalInProof (D' ∘ e) u = c * evalInProof D u :=
     have := (vEqZero k K h.fg σ z h.tb).2 _ _ (subringInProof_97 h' e)
     ⟨_, this.1, this.2 D h⟩
   refine ⟨c, c0, fun O m g γ => ?_⟩
-  rw [← relativeInequalityAtIff D' e]
+  rw [← boundedByJacobianPowIff D' e]
   refine exists_congr fun u => and_congr_right fun _ => ?_
   rw [hc u, _root_.map_mul, _root_.map_mul, _root_.map_pow, mul_pow, mul_left_comm]
   exact (mul_le_mul_iff_right₀ (pow_pos (O.valuation.pos_iff.2 c0) m)).symm
@@ -80,7 +80,7 @@ theorem isTranscendenceBasisNeMul (vEqZero : UniformBounds.MatrixIsHomogeneousCo
 
 theorem uniformBounds_3 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (fin : UniformBounds.MvPolynomialEvalCondition_4) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) (aevalIdentity_6 : UniformBounds.AlgebrCondition) : UniformBounds.SubringIsAlgebraicCondition := by
   intro k K _ _ _ _ fg σ _ _ z D f m
-  refine ⟨?_, fun m' => mul_le.2 fun a ha b hb => iffRelativeInequalityAt.2 fun O o => ?_, fun σ' _ _ z' D' f' => ?_, ⟨fun h => ?_, fun ⟨h, al⟩ => ?_⟩,
+  refine ⟨?_, fun m' => mul_le.2 fun a ha b hb => iffBoundedByJacobianPow.2 fun O o => ?_, fun σ' _ _ z' D' f' => ?_, ⟨fun h => ?_, fun ⟨h, al⟩ => ?_⟩,
     fun h => ⟨fun j j0Impl => ?_, ?_⟩, fun gt => ?_⟩
   · obtain ⟨δ, d0, c, n, μ, h⟩ := fin k K fg σ z D f σ z
     have w : (span k {(δ ^ (m + 0 + 1))⁻¹} * (span k (insert 1 (range z)) ^ (c * (m + 0 + 1)) * aevalIdentity_2 k μ)).FG :=
@@ -89,11 +89,11 @@ theorem uniformBounds_3 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (
     refine (fg_iff_finiteDimensional _).2 (finiteDimensional_of_le (S₂ := span k {(δ ^ (m + 0 + 1))⁻¹} *
       (span k (insert 1 (range z)) ^ (c * (m + 0 + 1)) * aevalIdentity_2 k μ)) fun g hg => ?_)
     have := Submodule.mul_mem_mul (mem_span_singleton_self (R := k) (δ ^ (m + 0 + 1))⁻¹)
-      (h m 0 g fun O o => (iffRelativeInequalityAt.1 hg O o).mono (pow_zero _).ge)
+      (h m 0 g fun O o => (iffBoundedByJacobianPow.1 hg O o).mono (pow_zero _).ge)
     rwa [inv_mul_cancel_left₀ (pow_ne_zero _ d0)] at this
-  · exact ((iffRelativeInequalityAt.1 ha O o).mul (iffRelativeInequalityAt.1 hb O o)).mono (mul_one _).le
+  · exact ((iffBoundedByJacobianPow.1 ha O o).mul (iffBoundedByJacobianPow.1 hb O o)).mono (mul_one _).le
   · obtain ⟨c, c0, hc⟩ := differentiableAtEqToP vEqZero f f'
-    exact ⟨c, c0, fun m g => by simp only [iffRelativeInequalityAt, hc]⟩
+    exact ⟨c, c0, fun m g => by simp only [iffBoundedByJacobianPow, hc]⟩
   · obtain ⟨y, tb, g, g0Impl, h1, h2⟩ := (isTranscendenceBasisNeMul vEqZero f).1 h
     refine ⟨(Submodule.ne_bot_iff _).2 ⟨g, h1, g0Impl⟩, isAlgebraicInProof_55 (adjoin.mono k _ _ ?_) tb.isAlgebraic_field⟩
     rintro _ ⟨i, rfl⟩
@@ -121,12 +121,12 @@ theorem uniformBounds_3 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (
     · rw [← condEqMonomial τ y (hτ τ T) g]
       refine equivFinRangeSubsetIffMem τ _ _ ?_
       rintro _ ⟨p, rfl⟩
-      refine iffRelativeInequalityAt.2 fun O o => ?_
-      have := relativeInequalityAtMemProd (D := D) (O := O) Finset.univ (m := fun _ : σ => m) (g := fun i => cond (p i) g (-(y i * g)))
+      refine iffBoundedByJacobianPow.2 fun O o => ?_
+      have := boundedByJacobianPowMemProd (D := D) (O := O) Finset.univ (m := fun _ : σ => m) (g := fun i => cond (p i) g (-(y i * g)))
         (γ := fun _ => 1) fun i _ => by
           cases p i
-          · exact iffRelativeInequalityAt.1 (neg_mem (h2 i)) O o
-          · exact iffRelativeInequalityAt.1 h1 O o
+          · exact iffBoundedByJacobianPow.1 (neg_mem (h2 i)) O o
+          · exact iffBoundedByJacobianPow.1 h1 O o
       rwa [Finset.sum_const, Finset.card_univ, smul_eq_mul, Finset.prod_const_one] at this
     · rw [coeff_monomial_same]
       exact Finset.prod_ne_zero_iff.2 fun _ _ => g0Impl

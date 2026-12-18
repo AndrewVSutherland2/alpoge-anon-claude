@@ -19,7 +19,7 @@ import P.AbcPolynomialMethod.AbcOverRationals.RationalAbcTheorem
 
 namespace ExplicitBounds.SubspaceTheorem.WittAuxiliaryPolynomial
 open Arithmetic Arithmetic.Roth Arithmetic.Roth.Subspace
-open AbcPolynomialMethod E E.LamIdentityAbcStatementCondition
+open AbcPolynomialMethod E E.ConstantTowerBounds
 
 theorem arithmeticInProof_48 : NumberFieldFinrankCondition_140 kappa28Impl :=
   countablePolynomialHNsubH_2 _ _ _ sqrtDiscr_3

@@ -7,7 +7,7 @@ open Matrix Complex PureShimura PureShimura.L MixedShimura.S MvPolynomial
 open MixedShimura hiding toLexInProof
 open SiegelModularVarieties (Pt toLexInProof idealMvPowerSeries_2 pNeEval spanBound MatrixZModCondition univFilter_2)
 open OptimalSubvarieties (co detEqUniv ssImpl rankLeMinpoly elimAddCases Ox)
-open SiegelOptimalBounds (E Le ContainsSpecialLinearImpl polynomialIdentity_2 integralBoundEqMin cardLeMinpoly)
+open SiegelOptimalBounds (E Le IsLarge polynomialIdentity_2 integralBoundEqMin cardLeMinpoly)
 open PureShimuraBounds.B
 variable {g M R : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))}
 
@@ -19,7 +19,7 @@ theorem computableGt (a : SubmoduleFrameSubalgebraEmbGraphData) (go : MixedSiege
   have submoduleInProof_8 := a.b.extInProof_2 g r M _ _ G.good
   have c0 := fun (T : Pt (g + r)) t => OptimalSubvarieties.JacobiForms.spanBoundIdentity (M := M) a.b.hB1 (T := T) t
   have m : M ≤ R := (SiegelOptimalBounds.rBound 95 M).trans finiteTypeEqSpec.1
-  have hAckBound : ContainsSpecialLinearImpl R := lv.arithmeticAllDegreesForm_3.mono m
+  have hAckBound : IsLarge R := lv.arithmeticAllDegreesForm_3.mono m
   have g1 : g ≤ R := le_self_add.trans finiteTypeEqSpec.2
   have r1 : r ≤ R := le_add_self.trans finiteTypeEqSpec.2
   have M0 := lv.1

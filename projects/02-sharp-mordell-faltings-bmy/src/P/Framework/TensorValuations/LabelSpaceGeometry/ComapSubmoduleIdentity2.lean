@@ -37,7 +37,7 @@ theorem existsExpMatrix : ∃ ψ : DerivationConstLinOrdCases ℚ (P ⊕ Z) → 
   · simpa [hψ.one] using H _ (.inr (.inl ⟨x, hx, rfl⟩))
   · simpa using H _ (.inr (.inr ⟨S, T, h, rfl⟩))
 
-theorem comapSubmoduleIdentity_20 : ∃ G : TensorValuation (P ⊕ Z), G.distLeAdd D.O ∧ G.comapSubmodule Sum.inl = D.F ∧ ∀ x, G.val x ≤ eNNRealLeBall D.F D.w D.σ x := by
+theorem comapIdentity_20 : ∃ G : TensorValuation (P ⊕ Z), G.distLeAdd D.O ∧ G.comap Sum.inl = D.F ∧ ∀ x, G.val x ≤ eNNRealLeBall D.F D.w D.σ x := by
   obtain ⟨ψ, hψ, hu, hφ, hmodImpl⟩ := D.existsExpMatrix
   obtain ⟨G, hG⟩ := TensorValuation.logIdentity_8 hψ
   have hpos : ∀ x : LabelledTensor (P ⊕ Z), x.T ≠ 0 → 0 < ψ (matrixInProof_26 (push x.y x.T)) := fun x hx =>

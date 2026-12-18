@@ -21,7 +21,7 @@ theorem zModDependsOn : NeZeroSubmoduleCondition_12 := by
     funext α
     exact congrArg (fun z : ℤ => (z : ZMod q)) (hZImpl α fun i hi => e i (by simp [hi]))
   have l : ∀ α, Loc (Z α) := fun α => ⟨I, hZImpl α⟩
-  have mulMemToSubmodule : Loc fun ω α => Z α ω % (q : ℤ) := (ArithmeticProofFramework.ResidueGeometry.Loc.productSubmodules l).comp fun x α => x α % (q : ℤ)
+  have mulMemToSubmodule : Loc fun ω α => Z α ω % (q : ℤ) := (ArithmeticProofFramework.ResidueGeometry.Loc.pi l).comp fun x α => x α % (q : ℤ)
   have lv : Loc fun ω α => ((E₀ ω α).val : ℤ) := distInProof_12.1.comp fun x α => ((x α).val : ℤ)
   obtain ⟨g, hg, hgp⟩ := ArithmeticProofFramework.ResidueGeometry.renamingBound hDependsOnIdentity_3 hZc
     (ε := fderivEqAdd (productUniformMeasure.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => measureInProof_6 q)) fun A => by

@@ -6,7 +6,7 @@ noncomputable section
 open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.SupportMulXAddRightEmbeddingApplyTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.SupportMulXAddRightEmbeddingApplyTheory
 open NormalForms
 open HahnSeries (single)
 
@@ -158,4 +158,4 @@ theorem cardBound_153 {N : ℕ} (co : Fin N → ℕ × ℤ) (hcoImpl : Function.
 
 end Bounded
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells.SupportMulXAddRightEmbeddingApplyTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells.SupportMulXAddRightEmbeddingApplyTheory

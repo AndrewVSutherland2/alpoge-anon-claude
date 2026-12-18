@@ -11,7 +11,7 @@ open W (IsStarProjectionCondition)
 open InvariantKernel (isAlgebraicIff mvPowerSeries_2 MatrixZModCondition ModelClosedConditionCondition)
 open AutomorphicForms.P (mvPolynomialEqSum normLeC)
 section
-variable {S j n : ℕ} (b : ContainsSpecialLinearImpl S) {K : Type} [Field K] {x y : K} {H D : Dt}
+variable {S j n : ℕ} (b : IsLarge S) {K : Type} [Field K] {x y : K} {H D : Dt}
 include b
 theorem mulEqDiagonal : AckLeAckLtAckRightTheory.finrankEqSubmodule^[4] (A j S) ≤ A (j + 1) S := (AckLeAckLtAckRightTheory.powBoundUnfold (ValInvImpTheory.factorialBound b)).trans_eq ValInvImpTheory.addEqAck.symm
 theorem addMemIsUnitNonsingInvIff (h : IsAlgebraicSubringCondition (A j S) x) (k : IsAlgebraicSubringCondition (A j S) y) : IsAlgebraicSubringCondition (A (j + 1) S) (x * y) := impOfNatLe (AckLeAckLtAckRightTheory.subringCard_2 h k (ValInvImpTheory.coeffEqSupport b (by norm_num))) (mulEqDiagonal b)
@@ -75,7 +75,7 @@ theorem matrixEvalIdentity_5 (cn : AutomorphicForms.BasisAevalIdentityCondition)
   obtain ⟨m, E, π, ι, c, e⟩ := mulEqSubring de s
   have h : addCasesSym D D' (matrixInProof_4 α) z := ⟨DerivationMvPowerSeriesCondition.evalIdentity_40 p.lie, p.cenImpl.1, p.mem⟩
   have r := succHG g R
-  have b : ContainsSpecialLinearImpl (F R) := le_trans s.1 r
+  have b : IsLarge (F R) := le_trans s.1 r
   have r1 := rBound_3 9 (F R)
   have r2 : F (A 9 (F R)) ≤ F (F (F R)) := g.mono (g.le _)
   have addBound := (succHG g _).trans r2
@@ -99,7 +99,7 @@ theorem matrixEvalIdentity_5 (cn : AutomorphicForms.BasisAevalIdentityCondition)
     let ⟨w, r, η, _, u, v, _⟩ := hs _ _ (toNNRealInProof j) _ le_rfl 3 1 ⟨three_pos, dvd_rfl, ValInvImpTheory.coeffEqSupport b (by norm_num)⟩ one_pos (ValInvImpTheory.coeffEqSupport b (by norm_num))
     ⟨w, r, η, (le_self_add.trans u).trans r2, v.1⟩
   have o : ∀ {x}, x ≤ A 5 (F (F (F R))) → x ≤ casesZero F R := fun t => toFSubmoduleCompletion g t
-  replace b : ContainsSpecialLinearImpl (F (F (F R))) := le_trans b (r1.trans addBound)
+  replace b : IsLarge (F (F (F R))) := le_trans b (r1.trans addBound)
   generalize F (F (F R)) = Z at r2 differentiableOnIdentity al n' hInlEqBy_3 totalDegreeIffEval isHomogeneousIdentity o b
   have f1 := ValInvImpTheory.traceEqZero b (j := 0) (le_refl Z)
   have u : ∀ {x i j}, x ≤ A i Z → i ≤ j → x ≤ A j Z := fun t l => t.trans (monotoneIterateOfIdLeLtAckRightLe_2 l Z)

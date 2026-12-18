@@ -283,7 +283,7 @@ theorem hballMetric_4 : ArithmeticCoeffConditionCondition_2 := by
     exact h1 ⟨i, Finset.mem_univ _, by rw [h0, zero_pow hi.1.ne']⟩
   have valuationAlgebraMap_5 : ∀ᶠ s in 𝓝 (0 : ℂ), ζ s ∈ ball isOfFinOrderInProof_8 ρ :=
     hQQ.continuousAt.preimage_mem_nhds (isOpen_ball.mem_nhds hAevalEqSubtype)
-  unfold TowerConstantsImpl.MonoFamIsClosedIInterData
+  unfold CoveringTower.MonoFamIsClosedIInterData
   filter_upwards [spaceIdentity_14 S ζ hQQ hS, circleMapInProof_3 (hAnalyticOrderNatAt_3.and (nhdsWithin_le_nhds valuationAlgebraMap_5))]
     with r differentiableOnEqExp hr γ naturalInProof_45 hCircleMapIdentity g' hg'
   obtain ⟨w, hwc, hwE, hw2Impl⟩ := differentiableOnEqExp

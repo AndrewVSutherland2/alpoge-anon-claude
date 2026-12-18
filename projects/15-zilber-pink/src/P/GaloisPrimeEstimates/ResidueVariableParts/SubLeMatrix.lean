@@ -16,8 +16,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
@@ -73,11 +73,11 @@ theorem cardLeOne (sc : UltrafilterTendstoAtTopRepData) (g : ℝ) (hg : 1 ≤ g)
 end IhSumMapToListTheory
 
 open Classical in
-theorem matrixInr_2 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+theorem matrixInr_2 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
     {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (inrInProof_2 : Finset (ν × (L ≃ₐ[ℚ] L))) (ha0 : ∀ i ∉ inrInProof_2, a i = 0)
-    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (AlgebraicNumbersImpl i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) {o : ℝ}
+    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (argumentInProof_130 i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) {o : ℝ}
     (ho : 1000 * (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ^ 2 * sc.e * sc.T ^ 2 ≤ o) (γ : ν)
-    {X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hX : IsUniformLocal X) :
+    {X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hX : IsUniformLocal X) :
     |conePairing (w.spanUniv_11 inrInProof_2 J γ X) (entropyFiltration w.W X) - PairMemDomUpperData.rangeIoi_11 sc a γ| ≤ o := by
   obtain ⟨B, hB, -⟩ := IsUniformLocal.rangeIdentity hX (AbsSubLeExpectEqSumDivCardTheory.indepGt hX.1)
   have hB' : Setoid.ker X = B.existsArithmeticAbelianHeights := hB
@@ -110,11 +110,11 @@ theorem matrixInr_2 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {Algebraic
   exact (IhSumMapToListTheory.cardLeOne sc _ hg).1.trans ho
 
 open Classical in
-theorem subLeMatrix_3 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+theorem subLeMatrix_3 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
     {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (inrInProof_2 : Finset (ν × (L ≃ₐ[ℚ] L))) (ha0 : ∀ i ∉ inrInProof_2, a i = 0)
-    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (AlgebraicNumbersImpl i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) {o : ℝ}
+    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (argumentInProof_130 i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) {o : ℝ}
     (ho : 1000 * (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ^ 2 * sc.e * sc.T ^ 2 ≤ o) (γ : ν)
-    {X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hX : IsUniformLocal X) (B : FamElimInrDepNilData) (hB : radius (B.top w.W) ^ 2 ≤ sc.T ^ 2) :
+    {X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hX : IsUniformLocal X) (B : FamElimInrDepNilData) (hB : radius (B.top w.W) ^ 2 ≤ sc.T ^ 2) :
     -PairMemDomUpperData.rangeIoi_11 sc a γ - o ≤ conePairing (w.spanUniv_11 inrInProof_2 J γ X) (B.existsCharZeroIsAlgClosed w.W) := by
   obtain ⟨y, hy⟩ : ∃ y : (L ≃ₐ[ℚ] L) → w.W.M.F,
       y = fun τ' => if h : (γ, τ') ∈ inrInProof_2 then (J ⟨(γ, τ'), h⟩).Y X else 0 := ⟨_, rfl⟩
@@ -137,4 +137,4 @@ theorem subLeMatrix_3 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {Algebra
   unfold PairMemDomUpperData.rangeIoi_11
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory

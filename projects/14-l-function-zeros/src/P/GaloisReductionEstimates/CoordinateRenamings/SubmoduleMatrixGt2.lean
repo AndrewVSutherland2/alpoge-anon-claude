@@ -58,7 +58,7 @@ theorem matrixConditionSubmoduleMatrix_3 {Γ : Type} (Z : MixedSampleSpace → �
 
 theorem matrixConditionMembership_2 {Γ Δ : Type} {T : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Δ} (hT : Loc T) (hZImpl : IsDeterminedBy Z T) (c : ℝ≥0) :
     c • entropyFiltration A.toGaussianGeometry Z ∈ {y : A.M.F | y.firstMoment = 0 ∧ ResidueGeometry.IsFixedByStabilizer T y} :=
-  (matrixConditionSubmoduleMatrix_3 T).smul c _ ⟨(matrixCondition (hT.rootSharpMordellConjecture hZImpl)).eNNRealLeBall, (submoduleMatrix_3 (hT.rootSharpMordellConjecture hZImpl)).mono hZImpl⟩
+  (matrixConditionSubmoduleMatrix_3 T).smul c _ ⟨(matrixCondition (hT.of_isDeterminedBy hZImpl)).eNNRealLeBall, (submoduleMatrix_3 (hT.of_isDeterminedBy hZImpl)).mono hZImpl⟩
 
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {Γ : σ → Type} {T : ∀ α, MixedSampleSpace → Γ α} {Θ : Type} {G : MixedSampleSpace → Θ}
 

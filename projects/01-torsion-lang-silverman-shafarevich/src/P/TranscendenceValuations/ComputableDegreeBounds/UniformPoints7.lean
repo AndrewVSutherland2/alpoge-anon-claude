@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.ComputableDegreeBounds.ScalarColumnImage
+import P.TranscendenceValuations.ComputableDegreeBounds.PairBlock
 import P.TranscendenceValuations.ComputableDegreeBounds.FinSuccEquivMemRestrictTotalDegree
 set_option autoImplicit false
 
@@ -17,7 +17,7 @@ theorem supportEqAlgebraMap {L μ ν : Type} [Field L] {C : ℕ} {y : ν → L} 
     exact c u
 
 open UniformBounds UniformBoundedness.ReductionModP.J IntermediateField in
-theorem uniformPoints_86 (rel : UniformPoints.MvPolynomialCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (uniformPoints_33 : UniformPoints.IsAlgClosedUniformBoundsCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomialTotalDegreeCondition_9) (normIff : UniformPoints.AdjoinRangeCondition_9) : UniformPoints.IntermediateFieldCondition_6 := by
+theorem uniformPoints_86 (rel : UniformPoints.MvPolynomialCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (uniformPoints_33 : UniformPoints.IsAlgClosedUniformBoundsCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomialTotalDegreeCondition_9) (normIff : UniformPoints.AdjoinRangeCondition_9) : UniformPoints.IntermediateFieldCondition_6 := by
   obtain ⟨c₀, h₀, normIff⟩ := normIff
   obtain ⟨c₁, h₁, rel⟩ := rel
   obtain ⟨c₂, h₂, uniformPoints_12⟩ := uniformPoints_12

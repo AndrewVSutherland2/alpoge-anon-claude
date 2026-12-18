@@ -7,7 +7,7 @@ open MvPolynomial Metric Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves
-open Cone GenusImpl
+open Cone PointedCurveNormalForms
 
 section
 variable {R R' : Type} [CommRing R] [CommRing R'] {g n : ℕ}
@@ -24,9 +24,9 @@ abbrev CardCarrier (n : ℕ) : Type := (ℕ × ℤ) ⊕ (Fin n × ℕ)
 
 def CardCarrier.expBound : CardCarrier n → ℤ := Sum.elim Prod.snd fun q => q.2
 
-def rangeIccInProof (g n : ℕ) : Finset (CardCarrier n) := (GenusImpl.rangeIccInProof g).disjSum (Finset.univ ×ˢ Finset.Icc 1 (4 * g + 1))
+def rangeIccInProof (g n : ℕ) : Finset (CardCarrier n) := (PointedCurveNormalForms.rangeIccInProof g).disjSum (Finset.univ ×ˢ Finset.Icc 1 (4 * g + 1))
 
-def icc_3 (g n : ℕ) : Finset (CardCarrier n) := (GenusImpl.icc_3 g).disjSum (Finset.univ ×ˢ Finset.Icc (2 * g) (4 * g + 1))
+def icc_3 (g n : ℕ) : Finset (CardCarrier n) := (PointedCurveNormalForms.icc_3 g).disjSum (Finset.univ ×ˢ Finset.Icc (2 * g) (4 * g + 1))
 
 namespace CellData
 variable (M : CellData R g n)
@@ -46,7 +46,7 @@ def notInPrime : Prop := ∃ T : R⸨X⸩, CoeffCondition_2 1 T ∧ ∀ j ≥ 2 
 
 def OrderDualCondition : Prop := IsIntegrallyClosed M.ring ∧ Function.Injective M.val
 
-def IsFormImpl (S : Finset ℕ) : Prop := M.toMvPolynomialPolynomialConstBallData.IsFormImpl S ∧ M.IsAdmissibleImpl
+def IsNormalForm (S : Finset ℕ) : Prop := M.toMvPolynomialPolynomialConstBallData.IsNormalForm S ∧ M.IsAdmissibleImpl
 
 def SmoothMatrixMembershipCondition (S : Finset ℕ) (b : Fin (2 * g) → R) (M' : CellData R g n) : Prop := M.toMvPolynomialPolynomialConstBallData.SmoothMatrixMembershipCondition S b M'.toMvPolynomialPolynomialConstBallData ∧
   M'.IsAdmissibleImpl ∧ ∃ Φ, M.subsemiringDep M' 1 Φ ∧ Φ (M.instMulIdentityCard b) = HahnSeries.single (-(2 * g : ℕ) : ℤ) 1
@@ -97,7 +97,7 @@ def IsDomainCharZeroCondition_2 : Prop := ∀ (g n : ℕ) (R : Type) [CommRing R
   (M : CellData R g n), 0 < g → M.IsAdmissibleImpl → M.SmoothImpl → Function.Injective M.val → ∃ h ≠ (0 : R), ∀ (m : ℕ) (X : Type)
     [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X m) (ρ : X → R →+* ℂ) (ψ θ : X → ℝ), (∀ a, Continuous fun x => ρ x a) →
     (∀ x, ρ x h ≠ 0) → U.IsConnectedCondition → (∀ a, U.MvPolynomialEvalCondition_3 fun x => ρ x a) → NotInPrimeIsIntegrallyClosed U (fun x => M.map (ρ x)) ψ θ →
-      ∃ A : TowerConstantsImpl X, A.PlaceIsOfFinOrderCondition U ψ ∧ A.LogConditionCondition_2 U θ
+      ∃ A : CoveringTower X, A.PlaceIsOfFinOrderCondition U ψ ∧ A.LogConditionCondition_2 U θ
 
 structure DenMinpolyCondition (g n : ℕ) (S₀ : Finset ℕ) (Q : System) (co : Fin Q.N → CardCarrier n) (cell : Fin Q.r → Finset ℕ) :
     Prop where
@@ -105,10 +105,10 @@ structure DenMinpolyCondition (g n : ℕ) (S₀ : Finset ℕ) (Q : System) (co :
   addLtCard : Q.W = small g ∧ Q.E = small g * (1 + ∑ i ∈ S₀, i)
   cells : cell Q.base = S₀ ∧ Function.Injective cell ∧ Set.range cell = {S | CardCondition_8 g S}
   point : ∀ (L : Type) [Field L] [CharZero L] (x : Fin Q.N → L),
-    (∀ i, aeval x (Q.eqn i) = 0) ↔ ∃ M : CellData L g n, M.IsFormImpl S₀ ∧ M.evalIdentity_2 ∘ co = x
-  formsImpl : ∀ (L : Type) [Field L] [CharZero L] (M : CellData L g n), M.IsFormImpl S₀ → ∀ z,
+    (∀ i, aeval x (Q.eqn i) = 0) ↔ ∃ M : CellData L g n, M.IsNormalForm S₀ ∧ M.evalIdentity_2 ∘ co = x
+  formsImpl : ∀ (L : Type) [Field L] [CharZero L] (M : CellData L g n), M.IsNormalForm S₀ → ∀ z,
     z ∈ Q.formsImpl (M.evalIdentity_2 ∘ co) ↔ ∃ b D, M.SmoothMatrixMembershipCondition (cell z.1) b D ∧ D.evalIdentity_2 ∘ co = z.2
-  normLePadicAlgCl : ∀ (L : Type) [Field L] [CharZero L] (M : CellData L g n) S b, M.IsFormImpl S₀ → Q.SmoothMatrixMembershipCondition (M.evalIdentity_2 ∘ co) S b →
+  normLePadicAlgCl : ∀ (L : Type) [Field L] [CharZero L] (M : CellData L g n) S b, M.IsNormalForm S₀ → Q.SmoothMatrixMembershipCondition (M.evalIdentity_2 ∘ co) S b →
     ∀ v : Fin Q.N ⊕ Fin Q.A → L,
       (∀ i, ∑ l, v l * aeval (Sum.elim (M.evalIdentity_2 ∘ co) b) (pderiv (Sum.inr l) (Q.bindEqAdd S i)) = 0) → v = 0
   discr : ∀ (R : Type) [CommRing R] (D : CellData R g n) S, IsUnit (small g : R) → D.IsAdmissibleImpl → D.SubMatrixLowRelEqCases → D.cardLeDistBound = cell S →
@@ -121,15 +121,15 @@ def CellCondition (P : System → Prop) : Prop := ∀ g n S₀ Q co cell, 0 < g 
 
 def CellFiniteTypeCondition : Prop := ∀ g n S₀ Q co cell, 0 < g → DenMinpolyCondition g n S₀ Q co cell → ∀ (R : Type) [CommRing R]
   [Algebra ℚ R] [Algebra.FiniteType ℚ R] (M : CellData R g n) (len m k : ℕ) (w : Fin 5 → Fin len → R) (X : Type)
-  [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X k) (ρ : X → R →+* ℂ), M.IsFormImpl S₀ → 0 < m → ProdCoeSortCondition_2 Q (M.evalIdentity_2 ∘ co) w m →
+  [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X k) (ρ : X → R →+* ℂ), M.IsNormalForm S₀ → 0 < m → ProdCoeSortCondition_2 Q (M.evalIdentity_2 ∘ co) w m →
   U.MvPolynomialEvalCondition → (∀ a, U.MvPolynomialEvalCondition_3 fun x => ρ x a) → NotInPrimeIsIntegrallyClosed U (fun x => M.map (ρ x))
     ((m : ℝ)⁻¹ • (expBound ρ (w 0) - expBound ρ (w 1))) (expBound ρ (w 2) - expBound ρ (w 3))
 
 def TopologicalSpaceEvalIdentity : Prop := ∀ (g n k : ℕ) (S₀ : Finset ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X k)
   (M : X → CellData ℂ g n) (ψ : X → ℝ), 0 < g → U.IsConnectedCondition → U.ContinuousOnClosedBallCondition ψ → (∀ p, U.MvPolynomialEvalCondition_3 fun x => (M x).evalIdentity_2 p) →
-  (∀ x ∈ U.Ω, (M x).IsFormImpl S₀ ∧ IsIntegrallyClosed (M x).ring) →
+  (∀ x ∈ U.Ω, (M x).IsNormalForm S₀ ∧ IsIntegrallyClosed (M x).ring) →
   (∀ σ, U.PowerSeriesCoeffCondition σ → ∃ N e M', IdealMvPolynomialCutMoveData (M ∘ σ) N e M' ∧ LogCondition_2 σ ψ (-e / N)) →
-    (∀ ε > (0 : ℝ), U.EffectiveFormImpl ((small g * (1 + ∑ i ∈ S₀, i) : ℕ) • ψ - (fun x => Real.log (M x).eNNRealLeMetric) + ε • U.α)) ∧
+    (∀ ε > (0 : ℝ), U.IsEffective ((small g * (1 + ∑ i ∈ S₀, i) : ℕ) • ψ - (fun x => Real.log (M x).eNNRealLeMetric) + ε • U.α)) ∧
     (k = 1 → U.Le ψ 0 → U.Le 0 ψ → ∃ D, ∀ x ∈ U.Ω, M x = D)
 
 def CellSmallCondition : Prop := ∀ (g n r : ℕ) (ε B : ℝ), 0 < g →
@@ -147,9 +147,9 @@ def CellConditionSystemCondition_3 : Prop := PrimeCharPCondition_20 → CellCond
 def CellDataCondition_2 : Prop := ∀ (g r : ℕ) (ε B : ℝ), MarkedHeightAt g 0 r ε B → PointHeightAt g r ε B
 
 theorem lastBGt (existsMvPolynomialAeval_3 : PrimeCharPCondition_20) (bGt : CellCondition System.ModelCondition) (zXConditionY : SystemCharZeroCondition_2) (existsSubalgebraDistCondition : CellFiniteTypeCondition)
-    (towerImpl : IsDomainCharZeroCondition_2) (filterTop_2 : TopologicalSpaceEvalIdentity) (weights : CellConditionSystemCondition) (formsImpl : SystemCondition_2)
+    (argumentInProof_163 : IsDomainCharZeroCondition_2) (filterTop_2 : TopologicalSpaceEvalIdentity) (weights : CellConditionSystemCondition) (formsImpl : SystemCondition_2)
     (cellInProof_5 : CellSmallCondition) (last : CellConditionSystemCondition_3) : ValuationConditionJumpCondition_3 :=
   last existsMvPolynomialAeval_3 bGt (fun g n S Q co cell hg h => formsImpl Q (bGt g n S Q co cell hg h)
-    (weights bGt zXConditionY existsSubalgebraDistCondition towerImpl filterTop_2 g n S Q co cell hg h)) cellInProof_5
+    (weights bGt zXConditionY existsSubalgebraDistCondition argumentInProof_163 filterTop_2 g n S Q co cell hg h)) cellInProof_5
 
 end Arithmetic.MilnorWood.MarkedCurves

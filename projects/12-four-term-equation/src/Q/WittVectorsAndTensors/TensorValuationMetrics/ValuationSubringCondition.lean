@@ -229,7 +229,7 @@ variable {N : ℝ × ℝ → ℝ} (n : M.matrixInProof_2 (Spec K) N)
 include n
 theorem evalEqSum_2 (u v) : N (u + v) ^ 2 + N (u - v) ^ 2 = 2 * N u ^ 2 + 2 * N v ^ 2 := by
   have I := specInProof_7 K
-  have n0 : ∀ u, 0 ≤ N u := fun u => by simpa using I.pairedWronskianRatio n.1 u 0
+  have n0 : ∀ u, 0 ≤ N u := fun u => by simpa using I.nonnegativeInProof n.1 u 0
   have two : ∀ u, N (u + u) = 2 * N u := fun u => by rw [← two_smul ℝ, n.2.1 _ two_pos.le]
   have smImpl : ∀ s δ (k : ℕ), 0 < k → ∃ z, k * (N (z + δ) + N (z - δ) + 2 * N s) ≤ k * (2 * N (z + s)) + 6 * N δ :=
     fun s δ k mvPolynomialInProof => by

@@ -4,7 +4,7 @@ import P.SiegelThetaBounds.ThetaNullValues.RedOneLeTwo
 
 set_option autoImplicit false
 noncomputable section
-namespace MixedSiegelBounds.ProjectiveVarietiesImpl
+namespace MixedSiegelBounds.PresentationBounds
 open Matrix Complex MvPolynomial Filter Topology
 open SiegelModularVarieties OptimalSubvarieties SiegelModularVarieties.MumfordTateBounds.T
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -13,7 +13,7 @@ variable {M : ℕ}
 
 def AevalMatrixCondition (M : ℕ) (P : MvPolynomial (elimAddCases g r M) ℂ) : Set (W g r) := {w | ∃ T, ValuationSubmonoidCondition w T ∧ eval (OptimalSubvarieties.co M T) P = 0}
 
-theorem ValuationSubmonoidCondition.eq (h1 : coefficientNormImpl) (expLeNorm : MorGtIsSymmCondition) {w : W g r} {ε : ℝ} (c : addSubgroupLam ε w.1) {T T'} (h : ValuationSubmonoidCondition w T) (h' : ValuationSubmonoidCondition w T') : T' = T := by
+theorem ValuationSubmonoidCondition.eq (h1 : ComplexStructureFacts) (expLeNorm : MorGtIsSymmCondition) {w : W g r} {ε : ℝ} (c : addSubgroupLam ε w.1) {T T'} (h : ValuationSubmonoidCondition w T) (h' : ValuationSubmonoidCondition w T') : T' = T := by
   rw [← ((expLeNorm g r).1 T h.1).1, ← ((expLeNorm g r).1 T' h'.1).1, h.2.2.1, h'.2.2.1, h.2.2.2, h'.2.2.2,
     isUnitMulLeftCancelEq h1 h.2.1.1 h'.2.1.1 (existsIsUnitFactorial_5 h1 c h.2.1 h'.2.1.2)]
 
@@ -194,4 +194,4 @@ theorem addMembership_3 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame
   rw [mul_div_cancel_right₀ _ inlInr_2.ne'] at y0Impl
   exact ⟨_, y0Impl, (p2 _ y0Impl.1 m).1 y⟩
 
-end MixedSiegelBounds.ProjectiveVarietiesImpl
+end MixedSiegelBounds.PresentationBounds

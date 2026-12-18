@@ -36,7 +36,7 @@ def matrixInProof_19 {n : ℕ} {K : Type} [CommRing K] (R : ℕ) (T : FlipCondit
 def ComputableTrdegCondition : Prop := ∀ (D : Dt) y (t : Fin 2 → FlipCondition D.n ℝ) (η : ℝ) (R c : ℕ), SubfieldExplicitInequalities R D.n → (∀ i, IsAlgebraicInlIdentityCondition D (t i) y) →
   (∀ v ∈ D.pp y, (∀ i, t i *ᵥ v = -v) → v = 0) → matrixInProof_19 R (1 + t 0 + (1 + t 1)) → 1 ≤ R * η → X 6 R ≤ c → FixedLocusForms.Std.matrixInProof_34 c η D y t
 def TrdegGeneralTypeCondition_2 : Prop := AutomorphicForms.BasisAevalIdentityCondition → MonodromyFramework.BasisDifferentiableCondition → FlipClosedCondition → ModelClosedConditionCondition → IsHomogeneousAevalCondition → SubmoduleAlgCondition → SubmoduleCardCondition_2 → SubmoduleFiniteDimensionalCondition → FinrankSubringCondition → ComputableTrdegCondition
-def ContainsSpecialLinearDenCondition : Prop := ∀ n R (T : FlipCondition n ℚ), ContainsSpecialLinearImpl R → n ≤ R → (∀ i j, (T i j).den ≤ R ∧ |(T i j).num| ≤ R) → matrixInProof_19 (A 1 R) T
+def ContainsSpecialLinearDenCondition : Prop := ∀ n R (T : FlipCondition n ℚ), IsLarge R → n ≤ R → (∀ i j, (T i j).den ≤ R ∧ |(T i j).num| ≤ R) → matrixInProof_19 (A 1 R) T
 def IsAlgClosedSubmoduleCondition : Prop := ∀ D₀ D ι N Y R (s : FlipCondition _ ℚ) (T : FlipCondition _ ℚ), PrimeMatrixCondition D₀ D ι N Y → T * ι = ι * s → (∀ ω ∈ TrdegOverCondition_2 D, ω * T = T * ω) → matrixInProof_19 R s →
   matrixInProof_19 R (matrixInProof_6 T)
 
@@ -47,7 +47,7 @@ def idealAddSubmonoid : Prop := ∀ W : Submodule ℝ (MatrixMvPolynomialConditi
 def idealMvPolynomial_6 : Prop := P ≠ 0 ∧ P * P = P ∧ ∀ x, P * ad D.L ℝ x = ad D.L ℝ x * P
 end
 def submoduleInProof_25 (R : ℕ) (D : Dt) : Prop := D.n ≤ R ∧ ∀ i j k, |ad D.L ℤ (Pi.single i 1) j k| ≤ R
-def SubmonoidClosureCondition (F : ℕ → ℕ) : Prop := ∀ (D : Dt) y t P R, ContainsSpecialLinearImpl R → submoduleInProof_25 R D → MvPolynomialMatrixCondition ℝ R y → MvPolynomialMatrixCondition ℝ R t → y ∈ D.X → idealMvPolynomial_6 D P →
+def SubmonoidClosureCondition (F : ℕ → ℕ) : Prop := ∀ (D : Dt) y t P R, IsLarge R → submoduleInProof_25 R D → MvPolynomialMatrixCondition ℝ R y → MvPolynomialMatrixCondition ℝ R t → y ∈ D.X → idealMvPolynomial_6 D P →
   (∀ W : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), (∀ x ∈ W, P *ᵥ x = x ∧ x ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ x = 0 ∧ ∀ v ∈ D.pp y, t *ᵥ v = v → ad D.L ℝ v *ᵥ x ∈ W) →
     W = ⊥) → ∃ P', idealMvPolynomial_6 D P' ∧ idealAddSubmonoid (F R) D y t P'
 def IsAlgClosedMvPolynomialCondition_3 : Prop := ∀ D₀ D ι N Y b y (s : FlipCondition _ ℚ) (t : FlipCondition _ ℚ) P, IsStarProjectionCondition D₀ → IsStarProjectionCondition D → PrimeMatrixCondition D₀ D ι N Y → y ∈ D₀.X → t * ι = ι * s →
@@ -81,7 +81,7 @@ def FlipConditionCondition_4 : Prop := ∀ (D : Dt) b y t l P α, N.IsUnitCondit
   idealMvPolynomial_6 D (α * P * α⁻¹) ∧ idealAddSubmonoid b D (α *ᵥ y) l (α * P * α⁻¹)
 def SubgroupRingAutCondition : Prop := ∀ (D : Dt) y (g g' : FlipCondition D.n ℝ), y ∈ D.X → N.IsUnitCondition D g → gᵀ * D.summableGtExp y = D.summableGtExp y * g' → g * g' = g' * g →
   (∀ v, v ≠ 0 → 0 < v ⬝ᵥ D.summableGtExp y *ᵥ g *ᵥ v) → g ∈ subgroupInProof_4 D
-def ValuationSubringPolynomialCondition (F : ℕ → ℕ) : Prop := ∀ (D : Dt) m (ρ : Fin D.n → FlipCondition m ℚ) ψ a y z t e R, ContainsSpecialLinearImpl R → submoduleInProof_25 R D → m ≤ R → MvPolynomialMatrixCondition ℝ R y →
+def ValuationSubringPolynomialCondition (F : ℕ → ℕ) : Prop := ∀ (D : Dt) m (ρ : Fin D.n → FlipCondition m ℚ) ψ a y z t e R, IsLarge R → submoduleInProof_25 R D → m ≤ R → MvPolynomialMatrixCondition ℝ R y →
   MvPolynomialMatrixCondition ℝ R (fun i => matrixInProof_6 (ρ i), matrixInProof_6 ψ, matrixInProof_6 a, fun i => matrixInProof_6 (t i), fun i => matrixInProof_6 (e i)) → CardSubMembershipCondition ρ ψ a y z t e →
   ∃ p ∈ Algebra.adjoin ℝ {matrixInProof_6 a}, p ≠ 0 ∧ p * p = p ∧ ∀ (g : Fin 2 → _) (A : Fin 2 → FlipCondition m ℝ), (∀ i, g i ∈ subgroupInProof_4 D ∧
     Lift ρ ψ a (g i) (A i) ∧ ∀ u, F R * instValuationSubringMax D y ((g i * matrixInProof_6 (t i) * (g i)⁻¹ - matrixInProof_6 (t i)) *ᵥ u) ≤ instValuationSubringMax D y u) →

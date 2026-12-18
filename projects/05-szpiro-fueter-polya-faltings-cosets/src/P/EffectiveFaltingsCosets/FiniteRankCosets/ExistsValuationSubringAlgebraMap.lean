@@ -15,12 +15,12 @@ theorem localizationEqOfMul {T : MvPolynomialGroupMapIdDualNumberData ρ} {t : �
     (hdetImpl : ∀ b : B, (∀ (L : Type) [Field L] [Algebra k L] (ψ : B →ₐ[k] L), E.proj (E.map ψ P) = 0 →
       ψ b = 0) → b = 0)
     (h : B) [Nontrivial (Localization.Away h)] {j : Fin (r + 1)} {z : Fin (r + 1) → Localization.Away h}
-    (hz : T.RelativeInequalityAt (E.proj (E.map (IsScalarTower.toAlgHom k B (Localization.Away h)) P)) j z) :
+    (hz : T.HasChartCoords (E.proj (E.map (IsScalarTower.toAlgHom k B (Localization.Away h)) P)) j z) :
     ∃ v : Fin t → (Localization.Away h)ˣ,
       E.map (IsScalarTower.toAlgHom k B (Localization.Away h)) P = E.submoduleLeSum (.ofMul v) := by
   set ι := IsScalarTower.toAlgHom k B (Localization.Away h)
   have hfieldImpl : ∀ (L : Type) [Field L] [Algebra k L] (ψ : Localization.Away h →ₐ[k] L),
-      E.proj (E.map (ψ.comp ι) P) = 0 → T.RelativeInequalityAt (0 : T.Pt L) j fun l => ψ (z l) := by
+      E.proj (E.map (ψ.comp ι) P) = 0 → T.HasChartCoords (0 : T.Pt L) j fun l => ψ (z l) := by
     intro L _ _ ψ hψ
     have h1 := T.relativeInequalityAtIff_2 ψ hz
     rwa [← E.proj_map, E.map_map, hψ] at h1
@@ -50,7 +50,7 @@ theorem localizationEqOfMul {T : MvPolynomialGroupMapIdDualNumberData ρ} {t : �
     simp only [Algebra.ofId_apply, hej, map_zero, Pi.smul_apply, smul_eq_mul, zero_mul] at h2 h3
     rw [h2] at h3
     exact zero_ne_one h3
-  have heImpl : T.RelativeInequalityAt (0 : T.Pt k) j ((e j)⁻¹ • e) := T.smul hj he (inv_mul_cancel₀ hej)
+  have heImpl : T.HasChartCoords (0 : T.Pt k) j ((e j)⁻¹ • e) := T.smul hj he (inv_mul_cancel₀ hej)
   have hzlImpl : ∀ l, z l = algebraMap k _ (((e j)⁻¹ • e) l) := by
     intro l
     obtain ⟨⟨a, ⟨_, N, rfl⟩⟩, ha⟩ :=
@@ -74,7 +74,7 @@ theorem localizationEqOfMul {T : MvPolynomialGroupMapIdDualNumberData ρ} {t : �
       rw [← h4, zero_mul]
     rw [← sub_eq_zero, ← ha, IsLocalization.mk'_eq_zero_iff]
     exact ⟨⟨h, Submonoid.mem_powers h⟩, by rw [mul_comm]; exact integerInProof_19⟩
-  have hBallEqMemBallSelf : T.RelativeInequalityAt (0 : T.Pt (Localization.Away h)) j z := by
+  have hBallEqMemBallSelf : T.HasChartCoords (0 : T.Pt (Localization.Away h)) j z := by
     have h1 := T.relativeInequalityAtIff_2 (Algebra.ofId k (Localization.Away h)) heImpl
     rw [map_zero] at h1
     rwa [show z = fun l => Algebra.ofId k _ (((e j)⁻¹ • e) l) from funext fun l => by
@@ -89,11 +89,11 @@ theorem existsValuationSubringAlgebraMap_5 {T : MvPolynomialGroupMapIdDualNumber
       φ S (E.map f P) = T'.map f (φ R P)) :
     ∃ T₀ : Finset k, ∀ (L : Type) [Field L] [Algebra k L] (O : ValuationSubring L),
       (∀ c ∈ T₀, algebraMap k L c ∈ O) → ∀ (u : Fin t → Lˣ) (o : Fin (r' + 1)) (y : Fin (r' + 1) → L),
-      T'.RelativeInequalityAt (φ L (E.submoduleLeSum (.ofMul u))) o y → (∀ l, y l ∈ O) → ∀ i, (u i : L) ∈ O ∧ (u i : L)⁻¹ ∈ O := by
+      T'.HasChartCoords (φ L (E.submoduleLeSum (.ofMul u))) o y → (∀ l, y l ∈ O) → ∀ i, (u i : L) ∈ O ∧ (u i : L)⁻¹ ∈ O := by
   classical
   suffices H : ∀ o, ∃ T₀ : Finset k, ∀ (L : Type) [Field L] [Algebra k L] (O : ValuationSubring L),
       (∀ c ∈ T₀, algebraMap k L c ∈ O) → ∀ (u : Fin t → Lˣ) (y : Fin (r' + 1) → L),
-      T'.RelativeInequalityAt (φ L (E.submoduleLeSum (.ofMul u))) o y → (∀ l, y l ∈ O) → ∀ i, (u i : L) ∈ O ∧ (u i : L)⁻¹ ∈ O by
+      T'.HasChartCoords (φ L (E.submoduleLeSum (.ofMul u))) o y → (∀ l, y l ∈ O) → ∀ i, (u i : L) ∈ O ∧ (u i : L)⁻¹ ∈ O by
     choose T₀ hT₀ using H
     exact ⟨Finset.univ.biUnion T₀, fun L _ _ O hO u o y hy hyO => hT₀ o L O
       (fun c hc => hO c (Finset.mem_biUnion.2 ⟨o, Finset.mem_univ _, hc⟩)) u y hy hyO⟩
@@ -103,9 +103,9 @@ theorem existsValuationSubringAlgebraMap_5 {T : MvPolynomialGroupMapIdDualNumber
   · exact ⟨∅, fun L _ _ O _ u y hy => absurd (T'.rangeInProof hy) ho⟩
   obtain ⟨J, hJImpl⟩ : ∃ J : Ideal (MvPolynomial (Fin (r' + 1)) k), ∀ p, p ∈ J ↔
       ∀ (L : Type) [Field L] [Algebra k L] (u : Fin t → Lˣ) (y : Fin (r' + 1) → L),
-        T'.RelativeInequalityAt (φ L (E.submoduleLeSum (.ofMul u))) o y → aeval y p = 0 :=
+        T'.HasChartCoords (φ L (E.submoduleLeSum (.ofMul u))) o y → aeval y p = 0 :=
     ⟨{ carrier := {p | ∀ (L : Type) [Field L] [Algebra k L] (u : Fin t → Lˣ) (y : Fin (r' + 1) → L),
-          T'.RelativeInequalityAt (φ L (E.submoduleLeSum (.ofMul u))) o y → aeval y p = 0}
+          T'.HasChartCoords (φ L (E.submoduleLeSum (.ofMul u))) o y → aeval y p = 0}
        add_mem' := fun ha hb L _ _ u y hy => by rw [map_add, ha L u y hy, hb L u y hy, add_zero]
        zero_mem' := fun L _ _ u y hy => map_zero _
        smul_mem' := fun c p hp L _ _ u y hy => by rw [smul_eq_mul, map_mul, hp L u y hy, mul_zero] },
@@ -114,7 +114,7 @@ theorem existsValuationSubringAlgebraMap_5 {T : MvPolynomialGroupMapIdDualNumber
   have hπ : Function.Surjective π := Ideal.Quotient.mkₐ_surjective k J
   have hAevalEqDFunLike_2 : ∀ p, aeval (fun l => π (X l)) p = π p := fun p => (DFunLike.congr_fun (aeval_unique π) p).symm
   have hkill : ∀ p, π p = 0 ↔ ∀ (L : Type) [Field L] [Algebra k L] (u : Fin t → Lˣ) (y : Fin (r' + 1) → L),
-      T'.RelativeInequalityAt (φ L (E.submoduleLeSum (.ofMul u))) o y → aeval y p = 0 := fun p => by
+      T'.HasChartCoords (φ L (E.submoduleLeSum (.ofMul u))) o y → aeval y p = 0 := fun p => by
     rw [Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem, hJImpl]
   obtain ⟨PB, logHeightInProof_8⟩ := T'.existsRelativeInequalityAt (x := fun l => π (X l)) ho
     (by
@@ -127,7 +127,7 @@ theorem existsValuationSubringAlgebraMap_5 {T : MvPolynomialGroupMapIdDualNumber
       exact (T'.relativeInequalityAtIff hy).2 i)
   set P := (φ _).symm PB
   have hψ : ∀ (L : Type) [Field L] [Algebra k L] (u : Fin t → Lˣ) (y : Fin (r' + 1) → L),
-      T'.RelativeInequalityAt (φ L (E.submoduleLeSum (.ofMul u))) o y →
+      T'.HasChartCoords (φ L (E.submoduleLeSum (.ofMul u))) o y →
       ∃ ψ : (MvPolynomial (Fin (r' + 1)) k ⧸ J) →ₐ[k] L, (∀ p, ψ (π p) = aeval y p) ∧
         E.map ψ P = E.submoduleLeSum (.ofMul u) := by
     intro L _ _ u y hy

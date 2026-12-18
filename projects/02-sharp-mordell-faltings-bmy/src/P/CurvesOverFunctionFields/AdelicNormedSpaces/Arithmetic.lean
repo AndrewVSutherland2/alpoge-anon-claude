@@ -4,7 +4,7 @@ namespace Arithmetic.FunctionFieldCurves
 
 open IntermediateField
 
-theorem arithmeticInProof_12 : AbcStatementRelativeInequalityAt_2 := by
+theorem arithmeticInProof_12 : ExistsFiniteGaloisAbove := by
   intro L Ω _ _ _ t hb N s
   have := hb.char
   have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap L Ω).injective

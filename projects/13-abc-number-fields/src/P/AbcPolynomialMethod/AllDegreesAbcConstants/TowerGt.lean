@@ -129,7 +129,7 @@ theorem leSelfPowTwoNeZeroGt {n a : ℕ} (hn : 0 < n) (hna : n ≤ a) :
 theorem expInProof_63 {q : ℕ} (hq : 3 ≤ q) (t : ℕ) :
     NumberFieldMvPolynomialCondition_15 q (1 / (t + 1)) (maxConstantFamily (maxMaxCandidateOrder q t)) (expFactorialFactorial_3 q t) :=
   unfoldLeRfl (oneBound_192 (Nat.succ_pos _))
-      (BinaryForms.DataImpl.hcoefHleadHcoeffHnorm hnormValuePos huFractionalIdeal)
+      (BinaryForms.HouseEstimates.hcoefHleadHcoeffHnorm hnormValuePos huFractionalIdeal)
     _ _ _ _ q t hq (factorialInProof_40 q)
     (leSelfPowTwoNeZeroGt slope (Nat.succ_pos _) (le_max_right _ _))
 
@@ -147,7 +147,7 @@ end
 end
 
 namespace Arithmetic.AllDegreesForm.KeepKeepData
-open E E.LamIdentityAbcStatementCondition modularFormCard Arithmetic.BinaryForms BinaryForms.MonicCondition NumberField
+open E E.ConstantTowerBounds modularFormCard Arithmetic.BinaryForms BinaryForms.MonicCondition NumberField
 open AbcStatement (tower)
 
 open SubIffFamCondition_2 (belowInProof_4 belowInProof_7)

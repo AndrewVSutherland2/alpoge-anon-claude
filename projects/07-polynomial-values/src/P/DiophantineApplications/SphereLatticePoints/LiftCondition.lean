@@ -63,10 +63,10 @@ def CardConditionCondition_33 : Prop := ∀ K K' : ℕ → ℕ, (∀ n, K n ≤ 
 def LiftCondition_240 : Prop := ∀ G G' : ℕ → ℕ, Lift G G' → CorollariesCondition_4 G → MvPolynomialTotalDegreeCondition_16 G → CardCondition_40 G'
 
 theorem liftCondition_178 (divisors : Pair.DivisorsCardCondition_2) (measurableSetLeVolume : IteratedPreimageCondition) (jumpGt : CardConditionFactorialCondition_3)
-    (relativeInequalityAt : FactorialCardConditionCondition) (count : MvPolynomialCardCondition_19) (vertical : EndConditionMvPolynomialCondition_2) (score : EndConditionMvPolynomialCondition)
+    (argumentInProof_156 : FactorialCardConditionCondition) (count : MvPolynomialCardCondition_19) (vertical : EndConditionMvPolynomialCondition_2) (score : EndConditionMvPolynomialCondition)
     (fieldEqCorollaries : MvPolynomialMvPolynomialCondition_9) (isIntegralEqMul : MvPolynomialRingKrullDimCondition) (mvPolynomialLeFinrank : ValuationConditionExpMinCondition) (le : LiftExpMinCondition)
     (mono : CardConditionCondition_33) : LiftCondition_240 := fun G G' lift fibre aevalEqAlgebraMap =>
   mono _ G' (le G G' lift) (cardConditionGtFactorial divisors measurableSetLeVolume (expMin G)
-    (mvPolynomialLeFinrank G lift.1 fibre aevalEqAlgebraMap count vertical score fieldEqCorollaries isIntegralEqMul) jumpGt relativeInequalityAt)
+    (mvPolynomialLeFinrank G lift.1 fibre aevalEqAlgebraMap count vertical score fieldEqCorollaries isIntegralEqMul) jumpGt argumentInProof_156)
 
 end Arithmetic.IntegerPointCounting.OrderLinearOrderCondition

@@ -25,10 +25,10 @@ def SubgroupCoreConditionCondition (g M : ℕ) (C : ℕ → ℕ → ℕ) (κ : �
       CardDimCondition Γ K M ω ω' V ∧ ClosedConditionFormsCondition_2 Γ K M ω V ∧ ClosedConditionFormsCondition_4 Γ K M ω ω' V
 
 def UniformImpl : Prop := ∀ g, PrimesPminLogPminData fun M => ∃ C κ, SubgroupCoreConditionCondition g M C κ
-def ComputableNumberFieldCondition : Prop := ∀ g M, 0 < M → subMembership g ∣ M → SubgroupCoreConditionCondition g M (submoduleInProof g M) (zilberPinkHeightsIdentity M)
+def ComputableNumberFieldCondition : Prop := ∀ g M, 0 < M → subMembership g ∣ M → SubgroupCoreConditionCondition g M (submoduleInProof g M) (ackermannBound M)
 
 def GroundNumberFieldCondition : Prop := ∀ g M, 0 < M → subMembership g ∣ M → ∀ Γ : Subgroup (submoduleAddSubmonoid g), (∀ γ : submoduleAddSubmonoid g, CoreCondition M γ.1 1 → γ ∈ Γ) →
   ∀ d : ℕ, ∀ τ ∈ pNeEval g, IntermediateFieldFiniteDimensional ⊥ M d τ →
-    ∃ S, IsLeast {S | ArithmeticActionCondition Γ S ∧ τ ∈ S} S ∧ LieArithmeticActionCondition_2 Γ ((zilberPinkHeightsIdentity M * d : ℝ) ^ zilberPinkHeightsIdentity M) S
+    ∃ S, IsLeast {S | ArithmeticActionCondition Γ S ∧ τ ∈ S} S ∧ LieArithmeticActionCondition_2 Γ ((ackermannBound M * d : ℝ) ^ ackermannBound M) S
 
 end SiegelOptimalBounds.Y

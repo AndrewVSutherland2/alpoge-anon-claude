@@ -3,13 +3,13 @@ import P.EffectiveAbelianVarieties.TowerConstants.TowerConstantsGt
 
 namespace ExplicitAbelianVarieties
 
-private theorem towerConstants_17 : TowerConstantsImpl id 4 naturalInProof_12 :=
-  have h : TowerConstantsImpl id 0 fun g : ℕ => g := .algebraMapIdentity .id fun _ => le_rfl
+private theorem towerConstants_17 : ComputableAckBounded id 4 naturalInProof_12 :=
+  have h : ComputableAckBounded id 0 fun g : ℕ => g := .algebraMapIdentity .id fun _ => le_rfl
   have h₁ := h.add (.const (c := 1) (by decide))
   .mul (h₁.mono (by decide)) (.pow (h₁.mul (.const (by decide))) (h.mono (by decide)))
 
 private theorem towerConstantsGt_6 :
-    TowerConstantsImpl (fun x : ℕ × ℕ × ℕ => x.1 + x.2.1 + x.2.2) 1 fun x => naturalInProof_15 x.1 x.2.1 x.2.2 :=
+    ComputableAckBounded (fun x : ℕ × ℕ × ℕ => x.1 + x.2.1 + x.2.2) 1 fun x => naturalInProof_15 x.1 x.2.1 x.2.2 :=
   .mul (.algebraMapIdentity (ComputableAlgebraicNumbers.affineHeightIdeal.computableGt .snd) fun _ => by omega) (.algebraMapIdentity (ComputableAlgebraicNumbers.affineHeightIdeal.snd .snd) fun _ => by omega)
 
 theorem computableGt_114 : Computable naturalInProof_12 ∧ (Computable fun x : ℕ × ℕ × ℕ => naturalInProof_15 x.1 x.2.1 x.2.2) ∧

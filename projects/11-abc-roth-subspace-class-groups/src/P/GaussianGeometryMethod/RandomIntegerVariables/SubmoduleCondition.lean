@@ -95,7 +95,7 @@ theorem measureRealBound : SubmoduleLocCondition_9 := by
   have := instIsProbabilityMeasureInProof h.1
   have := instIsProbabilityMeasureInProof l'
   have h1 : fderivEqAdd (measureInProof_12 Z') (measureInProof_12 Z) ≤ π' := by
-    refine (realBound_3 (ResidueGeometry.Loc.productSubmodules l') (ResidueGeometry.Loc.productSubmodules h.1)).trans (le_trans ?_ hoff)
+    refine (realBound_3 (ResidueGeometry.Loc.pi l') (ResidueGeometry.Loc.pi h.1)).trans (le_trans ?_ hoff)
     refine measureReal_mono fun ω hω => ?_
     by_contra hc
     simp only [Set.mem_ofPred_eq, not_exists, not_not] at hc

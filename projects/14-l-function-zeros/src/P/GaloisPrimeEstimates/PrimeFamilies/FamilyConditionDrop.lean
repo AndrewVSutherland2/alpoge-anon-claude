@@ -6,7 +6,7 @@ import P.GaloisPrimeEstimates.PiecewiseProfileBounds.OneDivLeOneDivOfLeSqrtLog
 import P.GaloisPrimeEstimates.PrimeFamilies.LamMatrix
 import P.GaloisPrimeEstimates.DigitExpansions.IsRatLeSqrt
 import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.Framework.SubmoduleSystems.CAT0Geometry.UnivEqProj
 
 @[expose] public section
@@ -32,7 +32,7 @@ theorem PairMemDomUpperData.FamilyCondition.drop {w : PairMemDomUpperData} {ω :
   obtain ⟨hS0, hG1Impl, hScEqLeTrans, hPowEqInvMulCancel, frameInProof_2, hFramePowPos, hMulBound_25, invAnti⟩ := powPos_4 hreg
   have hS : 100 ≤ S := hreg.1
   obtain ⟨y, f, hy, rEqZero, hfe, hfy⟩ := h
-  have locInProof_65 : Loc (fun o α => V α o) := Loc.productSubmodules ha.1
+  have locInProof_65 : Loc (fun o α => V α o) := Loc.pi ha.1
   have hLeAddLeftIdentity_2 : S ^ 20 ≤ (⌈S ^ 20⌉₊ : ℝ) := Nat.le_ceil _
   have hN2 : (⌈S ^ 20⌉₊ : ℝ) ≤ 2 * S ^ 20 := by
     have h1 := Nat.ceil_lt_add_one (show 0 ≤ S ^ 20 by positivity)
@@ -108,7 +108,7 @@ theorem PairMemDomUpperData.FamilyCondition.zModBound_6 {w : PairMemDomUpperData
   obtain ⟨hS0, hG1Impl, hScEqLeTrans, hPowEqInvMulCancel, frameInProof_2, hFramePowPos, hMulBound_25, invAnti⟩ := powPos_4 hreg
   have hS : 100 ≤ S := hreg.1
   obtain ⟨y, f, hy, rEqZero, hfe, hfy⟩ := h
-  have locInProof_65 : Loc (fun o α => V α o) := Loc.productSubmodules ha.1
+  have locInProof_65 : Loc (fun o α => V α o) := Loc.pi ha.1
   have hLeAddLeftIdentity_2 : S ^ 20 ≤ (⌈S ^ 20⌉₊ : ℝ) := Nat.le_ceil _
   have hN2 : (⌈S ^ 20⌉₊ : ℝ) ≤ 2 * S ^ 20 := by
     have h1 := Nat.ceil_lt_add_one (show 0 ≤ S ^ 20 by positivity)

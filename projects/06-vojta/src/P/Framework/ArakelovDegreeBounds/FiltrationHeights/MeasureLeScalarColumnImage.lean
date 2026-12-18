@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.StepBound
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ToFunElim
 public import P.GaloisGaussianGeometry.RelativeSizeBounds.FoundationsLemmas2
@@ -40,7 +40,7 @@ variable {A : ArithmeticGaussianGeometry} {ι κ : Type} [Fintype ι] [Fintype �
 
 theorem botIdentity_19 [DecidableEq ι] {t : Matrix κ ι ℤ} {s : Matrix ι κ ℤ} (h : s * t = 1) (S : A.M.Sub ι) :
     restrictedKernel t S = ⊥ := by
-  rw [restrictedKernel, SubmoduleSystem.Sub.comapSubmoduleEqBot (mulEqOne_56 ℚ h), inf_bot_eq]
+  rw [restrictedKernel, SubmoduleSystem.Sub.comapEqBot (mulEqOne_56 ℚ h), inf_bot_eq]
 
 theorem subEqZero_5 (n : A.X ℓ) : A.grpOverPrimes ℓ (⊥ : A.M.Sub ι) n = 0 := by
   rw [grpOverPrimes, subEqBot, ClosedSubmoduleSystem.subEqZero_2 n.pt.2]
@@ -87,7 +87,7 @@ theorem matrixEqRel [DecidableEq ι] (S S' : A.M.Sub ι) :
       (A.pl ℓ).T.rel (A.realize ℓ (S ⊔ S')) (A.realize ℓ S ⊔ A.realize ℓ S') := by
   have cast : intMatrixCast ℚ (Matrix.fromCols (1 : Matrix ι ι ℤ) (1 : Matrix ι ι ℤ)) = Matrix.fromCols 1 1 := by
     ext i (j | j) <;> simp [Matrix.one_apply]
-  simp only [localImageDefectENNReal, directSumSubspace, cast, A.realize_directSum, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS]
+  simp only [localImageDefectENNReal, directSumSubspace, cast, A.realize_directSum, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.matrixEqS]
 
 theorem addBound_86 (d : ArakelovDegree A) {S S' : A.M.Sub ι} (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') (n : A.X ℓ) :
     A.grpOverPrimes ℓ S n + A.grpOverPrimes ℓ S' n - A.localJoinDefect ℓ S S' ≤ A.grpOverPrimes ℓ (S ⊔ S') n + A.grpOverPrimes ℓ (S ⊓ S') n := by
@@ -137,13 +137,13 @@ theorem relBound_59 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subrin
   rw [RealValuedLattice.rel, inf_eq_right.2 low, FiniteMassSubmoduleSystem.subCardEq, FiniteMassSubmoduleSystem.subCardEq, ← FiniteMassSubmoduleSystem.relEqSub low]
   exact ENNReal.toReal_mono fin (resLeRel P s S)
 
-theorem measureLeScalarColumnImage (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
+theorem measureLeLocalBoxSumDefect (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
     (P : Nat.Primes) :
-    ∫ p, |p.1 - p.2| ∂ L2Filtration.jointRankMeasure (A.reduceFiltration P (y ⊞₂ z)) (A.reduceFiltration P y ⊞₂ A.reduceFiltration P z) ≤ 2 * A.scalarColumnImage P y z := by
+    ∫ p, |p.1 - p.2| ∂ L2Filtration.jointRankMeasure (A.reduceFiltration P (y ⊞₂ z)) (A.reduceFiltration P y ⊞₂ A.reduceFiltration P z) ≤ 2 * A.localBoxSumDefect P y z := by
   have hw := resInProof_11 P ((hy.leOrGtNegDiv hδ).box hδ (hz.leOrGtNegDiv hδ))
   have hw' := (resInProof_11 P (hy.leOrGtNegDiv hδ)).box hδ (resInProof_11 P (hz.leOrGtNegDiv hδ))
   have two : ((2 * ⌊R / δ⌋₊ : ℕ) : ℝ) * δ = ⌊R / δ⌋₊ * δ + ⌊R / δ⌋₊ * δ := by push_cast; ring
-  rw [L2Filtration.measureEqRel (by simp only [resIdentity_2, L2Filtration.addIdentity]), scalarColumnImageEqIoc P hδ hy hz,
+  rw [L2Filtration.measureEqRel (by simp only [resIdentity_2, L2Filtration.addIdentity]), localBoxSumDefectEqIoc P hδ hy hz,
     integralEqIoc hδ (r := 2 * ⌊R / δ⌋₊) (fun a => by rw [← hw.1, ← hw'.1])
       (fun a ha => RealValuedLattice.relEqZero (by rw [hw'.existsComputableEffectiveCase.low a (two ▸ ha)]; exact le_top))
       (fun a ha => RealValuedLattice.relEqZero (by rw [hw.2.2 a (two ▸ ha)]; exact bot_le))]

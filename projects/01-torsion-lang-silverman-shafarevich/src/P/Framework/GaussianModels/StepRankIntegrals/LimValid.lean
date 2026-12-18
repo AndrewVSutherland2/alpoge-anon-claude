@@ -33,8 +33,8 @@ theorem distBound_230 (hf : BGtIsAdmissibleSubData PartitionPath.IsNonnegativeFi
     dist (f ⟨v, x, β⟩) (f ⟨v, x', β⟩) ≤ ∑ i, dist (m.F (x i)) (m.F (x' i)) := by
   have mulMemOfReal : ∀ {x x' : κ → PartitionPath BinaryIndex}, (∀ i, (x i).IsNonnegativeFiltration) → (∀ i, (x' i).IsNonnegativeFiltration) →
       f ⟨v, x, β⟩ - f ⟨v, x', β⟩ ≤ ∑ i, dist (m.F (x i)) (m.F (x' i)) := fun hx hx' =>
-    (hf.coordLeWithZero leTopImpMap m.uniformMordellCountSharpIffRoot ⟨v, _, β⟩ _ ⟨hx, hvImpl⟩ hx').trans (Finset.sum_le_sum fun i _ =>
-      m.rep.subLeNorm leTopImpMap m.uniformMordellCountSharpIffRoot (hx i) (hx' i))
+    (hf.coordLeWithZero leTopImpMap m.gaussianFunctionalAxioms ⟨v, _, β⟩ _ ⟨hx, hvImpl⟩ hx').trans (Finset.sum_le_sum fun i _ =>
+      m.rep.subLeNorm leTopImpMap m.gaussianFunctionalAxioms (hx i) (hx' i))
   exact abs_sub_le_iff.2 ⟨mulMemOfReal hx hx', by simpa only [dist_comm] using mulMemOfReal hx' hx⟩
 
 structure TendstoIsAdmissibleTendstoLimData (f : ColumnFunctional BinaryIndex) (f' : ColumnFunctional MixedAlphabetIndex) : Prop where
@@ -110,8 +110,8 @@ end TendstoIsAdmissibleTendstoLimData
 theorem limPrimeGt (m : GaussianSeedModel BinaryIndex) : PrimeDefectAxioms PartitionPath.IsNonnegativeFiltration (integratedColumnRank (limUnderAtTop_4 m)) fun ℓ => limUnderAtTop_5 (m.Δ ℓ) :=
   have lim := tendstoTendstoIffDistTendstoZero m
   have primeInProof_34 : ∀ ℓ : ℕ, ℓ.Prime → TendstoIsAdmissibleTendstoLimData (m.Δ ℓ) (limUnderAtTop_5 (m.Δ ℓ)) :=
-    fun _ hℓ => tendstoCauchySeq (m.uniformMordellCountSharpIffRoot.letIBGt hℓ)
-  { columnFunctionalAxioms := fun ℓ hℓ => (primeInProof_34 ℓ hℓ).bGt (m.uniformMordellCountSharpIffRoot.letIBGt hℓ)
+    fun _ hℓ => tendstoCauchySeq (m.gaussianFunctionalAxioms.letIBGt hℓ)
+  { columnFunctionalAxioms := fun ℓ hℓ => (primeInProof_34 ℓ hℓ).bGt (m.gaussianFunctionalAxioms.letIBGt hℓ)
     prime := fun ℓ hℓ _ _ _ _ _ _ _ i hs hs' => (primeInProof_34 ℓ hℓ).eq hs' hs fun k =>
       m.primeDefectAxioms.prime ℓ hℓ _ i (pullIsAdmissible hs k) (pullIsAdmissible hs' k)
     le := fun ℓ hℓ _ _ _ _ _ s hs => le_of_tendsto_of_tendsto' ((primeInProof_34 ℓ hℓ).tendsto s hs) (lim.tendsto s hs)

@@ -4,7 +4,7 @@ public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.GaussianGeome
 public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
 public import P.Framework.SubmoduleSystems.CAT0Geometry.RadialMetricAction
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VarInsertSubsetIff
 import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.CommuteMvPolynomialCondition
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
@@ -14,7 +14,7 @@ import P.ResidueGeometry.FiltrationSystems.Shift
 
 open scoped NNReal
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl
+namespace ArtinLSeries.ProfileConeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0
 
 variable {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] {Γ : Type}
@@ -48,4 +48,4 @@ theorem distIdentity_124 {B : FamElimInrDepNilData} {X : MixedSampleSpace → Γ
     dist (α ⊞₂ t • entropyFiltration W X) (β ⊞₂ t • entropyFiltration W X) = dist α β := by
   exact IdealIndRenameBindData.distBound (valueEqZero_12 (valueEqZero_929 hB) t) (hα.stepCondition t) (hβ.stepCondition t)
 
-end ArtinLSeries.IsSaturatedImpl
+end ArtinLSeries.ProfileConeEstimates

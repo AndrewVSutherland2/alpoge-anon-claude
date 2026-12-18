@@ -78,11 +78,11 @@ def finRelDistinct : LatticeSystem.{u} R where
   L := X.L
   pow_mem _ _ := evalIdentityEvalMembershipMem X.o
   fin _ h := X.relDistinct_16 h
-  inf_comap_mem t _ h _ h' := comapSubmoduleMembership t h h'
+  inf_comap_mem t _ h _ h' := GenDirectSumSubmodulesMatrixSubCases.comapMembership t h h'
   map_sup_mem t _ h _ h' := subMem t h h'
   map_mem' _ s htsImpl :=
-    ⟨fun _ h => tendstoGtMem (matrixIff_11.2 ⟨s, htsImpl⟩) h, fun _ h => comapSubmoduleMembership_3 htsImpl h⟩
-  directSum_mem _ h _ h' := directSumSubmodulesMembership h h'
+    ⟨fun _ h => tendstoGtMem (matrixIff_11.2 ⟨s, htsImpl⟩) h, fun _ h => comapMembership_3 htsImpl h⟩
+  directSum_mem _ h _ h' := directSumMembership h h'
   closed _ _ h hlim := isClosedInProof_7.mem_of_tendsto (EMetricSpaceEqOfEdistEqZeroTheory.filterIff.2 hlim) (.of_forall h)
   shift := X.shift
   shift_add s t _ _ := X.submoduleIdentity_69 s t
@@ -93,16 +93,16 @@ def finRelDistinct : LatticeSystem.{u} R where
   shift_map_sup s _ _ _ _ t S B :=
     X.submoduleIdentity_162 (subMem t (X.submoduleMembership_110 s S) (X.submoduleMembership_110 s B))
   shift_inf_comap s _ _ _ _ t S B :=
-    X.submoduleIdentity_162 (comapSubmoduleMembership t (X.submoduleMembership_110 s S) (X.submoduleMembership_110 s B))
+    X.submoduleIdentity_162 (GenDirectSumSubmodulesMatrixSubCases.comapMembership t (X.submoduleMembership_110 s S) (X.submoduleMembership_110 s B))
   shift_map_and_comap r _ _ _ _ _ _ s htsImpl S :=
     ⟨X.submoduleIdentity_162 (tendstoGtMem (matrixIff_11.2 ⟨s, htsImpl⟩) (X.submoduleMembership_110 r S)),
-      X.submoduleIdentity_162 (comapSubmoduleMembership_3 htsImpl (X.submoduleMembership_110 r S))⟩
+      X.submoduleIdentity_162 (comapMembership_3 htsImpl (X.submoduleMembership_110 r S))⟩
   shift_directSum r _ _ _ _ S B :=
-    X.submoduleIdentity_162 (directSumSubmodulesMembership (X.submoduleMembership_110 r S) (X.submoduleMembership_110 r B))
+    X.submoduleIdentity_162 (directSumMembership (X.submoduleMembership_110 r S) (X.submoduleMembership_110 r B))
 
 theorem negNegEq (φ : ℝ) (ι : Type) [Fintype ι] : X.finRelDistinct.subInProof_45 φ ι = (X.U (X.σ (-φ) X.o)).pow ι := by
   exact X.submoduleIdentity_185 (-φ) X.o
-theorem gen : X.finRelDistinct.GeneralPositionImpl X.U := by
+theorem gen : X.finRelDistinct.DenselyGenerates X.U := by
   exact ⟨fun a => evalMembership_2 (GenDirectSumSubmodulesMatrixSubCases.gen a), fun _ _ _ hS _ hε => edistStrictBound hS hε⟩
 theorem shiftIdentity_12 (s : ℝ) (a : A) (h : X.U a ∈ X.finRelDistinct.L Unit) :
     (X.finRelDistinct.shift s Unit ⟨_, h⟩).1 = X.U (X.σ s a) := by

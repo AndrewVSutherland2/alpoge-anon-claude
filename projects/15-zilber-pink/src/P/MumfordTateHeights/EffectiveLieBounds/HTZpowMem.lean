@@ -3,7 +3,7 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix Complex SiegelModularVarieties NumberField
-open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition SubValuationSubringCondition ArtinLSeriesCarrier SubNumberFieldCondition NumberFieldSubCondition submoduleField subInProof_28 ht submoduleInProof_3 NotInPrimeSubalgebraCondition IsAlgebraicValuationCondition MvPolynomialAevalCondition SubNumberFieldCondition_2 kroneckerMapTraceEnd ValuationCondition_3 DimFinrankCondition PrimrecConstCondition idealSpan_2)
+open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition SubValuationSubringCondition HasSliceWitness SubNumberFieldCondition NumberFieldSubCondition submoduleField subInProof_28 ht submoduleInProof_3 NotInPrimeSubalgebraCondition IsAlgebraicValuationCondition MvPolynomialAevalCondition SubNumberFieldCondition_2 kroneckerMapTraceEnd ValuationCondition_3 DimFinrankCondition PrimrecConstCondition idealSpan_2)
 open OptimalSubvarieties.ThetaValueBounds (SubmoduleMatrixCondition valuationLePow Ext PolynomialMonicCondition OnePointCenterInvariantCondition SubmoduleSubmonoidMatrixCondition NumberFieldFiniteDimensional MatrixSubmoduleMatrixCondition)
 open OptimalSubvarieties.ThetaGaloisOrbits.G (matrixInProof_23 submoduleMatrixMembership vMembership_3 submoduleMatrixIff aMemU submoduleMatrixMembership_2 lieInProof_8 wMembership normalizerIffMul_2 ddImpl atTopElim pp ConeCondition)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -166,7 +166,7 @@ theorem addBound_387 {h h' A Z W q n t : ℝ} (h0 : 0 ≤ h) (A0Impl : 0 < A) (S
 
 set_option maxHeartbeats 400000 in
 theorem supportedBoundInl (E : Ext) (h0 : submoduleField) : ThetaGaloisOrbits.LieConditionCondition_2 := by
-  intro lw wt zilberPinkHeightsIdentity _ submoduleInProof_8 _ _ _ hCardBound_3 _ rc g
+  intro lw wt argumentInProof_168 _ submoduleInProof_8 _ _ _ hCardBound_3 _ rc g
   refine supportedBound (dvdMulRightDvdMulLeftGt (lw g) (rc g)) fun M M0 ⟨l, rc⟩ r => ?_
   obtain ⟨cc, rc⟩ := rc r
   obtain ⟨_, _, valuationLtOne, -⟩ := l.2.1 g (.inl rfl)
@@ -226,7 +226,7 @@ theorem supportedBoundInl (E : Ext) (h0 : submoduleField) : ThetaGaloisOrbits.Li
         obtain ⟨b1Impl, b2Impl, b3Impl, -, π, b4Impl, pointSubmoduleLePow, phiInProof⟩ := b
         obtain ⟨_, s, rfl⟩ := (isUnitIff E).1 hx
         obtain ⟨t, rfl⟩ := Submodule.mem_span_singleton.1 s
-        have := (OptimalSubvarieties.subDep T').smul_mem (t * 2) (zilberPinkHeightsIdentity g M l r T' k y' O π p.1 _ p.2 hT' b1Impl b2Impl b4Impl pointSubmoduleLePow
+        have := (OptimalSubvarieties.subDep T').smul_mem (t * 2) (argumentInProof_168 g M l r T' k y' O π p.1 _ p.2 hT' b1Impl b2Impl b4Impl pointSubmoduleLePow
           (((subalgebraIsSymm p.2).map _).smul _) b3Impl fun o => ⟨idealSpanIdentity_22 p.2 o, phiInProof o⟩)
         rw [mulIdentity_42 _ _ _ _ _ E.matrixIdentity_5.1, smul_smul] at this
         exact le_sup_left (b := detNeAlgebraMap g 𝔲) (by simpa [kkImpl] using this))

@@ -21,7 +21,7 @@ theorem mvPolynomialEqIdeal (I : Ideal (MvPolynomial (Fin (r + 1) ⊕ Fin (r + 1
 
 theorem relativeInequalityAtGtIdeal {b b' : Fin (r + 1)} (hb : T.CommGroupTopologicalSpaceOpenData b) :
     ∃ P : T.Pt (MvPolynomial (Fin (r + 1) ⊕ Fin (r + 1)) k ⧸ idealMvPolynomial_21 ρ b b'),
-      T.RelativeInequalityAt P b fun l => Ideal.Quotient.mk _ (X (Sum.inl l)) := by
+      T.HasChartCoords P b fun l => Ideal.Quotient.mk _ (X (Sum.inl l)) := by
   refine T.existsRelativeInequalityAt hb ?_ fun i => ?_
   · rw [← map_one (Ideal.Quotient.mk (idealMvPolynomial_21 ρ b b')), Ideal.Quotient.eq]
     exact Ideal.subset_span (Or.inl (Or.inl (Or.inl rfl)))
@@ -32,7 +32,7 @@ theorem relativeInequalityAtGtIdeal {b b' : Fin (r + 1)} (hb : T.CommGroupTopolo
 
 theorem relativeInequalityAtGtIdeal_2 {b b' : Fin (r + 1)} (hb' : T.CommGroupTopologicalSpaceOpenData b') :
     ∃ Q : T.Pt (MvPolynomial (Fin (r + 1) ⊕ Fin (r + 1)) k ⧸ idealMvPolynomial_21 ρ b b'),
-      T.RelativeInequalityAt Q b' fun l => Ideal.Quotient.mk _ (X (Sum.inr l)) := by
+      T.HasChartCoords Q b' fun l => Ideal.Quotient.mk _ (X (Sum.inr l)) := by
   refine T.existsRelativeInequalityAt hb' ?_ fun i => ?_
   · rw [← map_one (Ideal.Quotient.mk (idealMvPolynomial_21 ρ b b')), Ideal.Quotient.eq]
     exact Ideal.subset_span (Or.inl (Or.inl (Or.inr rfl)))
@@ -55,7 +55,7 @@ def mvPolynomialInProof_21 (b b' : Fin (r + 1)) {L : Type} [Field L] [Algebra k 
     exact hle ha
 
 theorem relativeInequalityAt_4 {L : Type} [Field L] [Algebra k L] {P : T.Pt L} {x : Fin (r + 1) → L} (h : T.SrcCompatAevalIffTgtData P x)
-    {b : Fin (r + 1)} (hb : T.CommGroupTopologicalSpaceOpenData b) (hxb : x b ≠ 0) : T.RelativeInequalityAt P b ((x b)⁻¹ • x) := by
+    {b : Fin (r + 1)} (hb : T.CommGroupTopologicalSpaceOpenData b) (hxb : x b ≠ 0) : T.HasChartCoords P b ((x b)⁻¹ • x) := by
   obtain ⟨j, hj, hP⟩ := h
   have h' := T.smul (u := x j / x b) hb hP (by rw [Pi.smul_apply, smul_eq_mul]; field_simp)
   convert h' using 1
@@ -64,7 +64,7 @@ theorem relativeInequalityAt_4 {L : Type} [Field L] [Algebra k L] {P : T.Pt L} {
   field_simp
 
 theorem quotientInProof {L : Type} [Field L] [Algebra k L] {P : T.Pt L} {j : Fin (r + 1)} {v : Fin (r + 1) → L}
-    (h : T.RelativeInequalityAt P j v) {u : L} (hu : u ≠ 0) : T.SrcCompatAevalIffTgtData P (u • v) := by
+    (h : T.HasChartCoords P j v) {u : L} (hu : u ≠ 0) : T.SrcCompatAevalIffTgtData P (u • v) := by
   have hvImpl : v j = 1 := (T.relativeInequalityAtIff h).1
   refine ⟨j, by simp [hvImpl, hu], ?_⟩
   convert h using 1

@@ -41,10 +41,10 @@ def notInPrime (y : MatrixMvPolynomialCondition D.n ℝ) (O : ValuationSubring �
   ∀ T ∈ C.𝒯 3, O.valuation (∏ i ∈ T, C.θ 3 y i / C.θ 3 y c₀) < 1
 def ToMultisetCondition (k : snocLast) [NumberField k] (y : MatrixMvPolynomialCondition D.n ℝ) (R : ℝ) : Prop := ∀ s : Finset ℕ, (∀ p ∈ s, p.Prime ∧
   ((p : ℤ) ∣ discr k ∨ ∃ O : ValuationSubring ℂ, O.valuation (p : ℂ) < 1 ∧ notInPrime C y O)) → ∑ p ∈ s, Real.log p ≤ R
-def GeneralPositionImpl (k : snocLast) (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := C.subalgebraInProof k y ∧ ∀ k', C.subalgebraInProof k' y → k ≤ k'
+def IsFieldOfDefinition (k : snocLast) (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := C.subalgebraInProof k y ∧ ∀ k', C.subalgebraInProof k' y → k ≤ k'
 def NumberFieldSubalgebraCondition (S : EvenAevalIdentityValuationData) : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ y (k : snocLast) [NumberField k] (R : ℝ), (S.C D).subalgebraInProof k y → ToMultisetCondition (S.C D) k y R →
   (S.C D).DerivationMvPolynomialCondition k y ((Module.finrank ℚ k + 2) ^ c * (R + 1))
-def SubringNumberFieldCondition_3 (S : EvenAevalIdentityValuationData) : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ y (k : snocLast) [NumberField k] (N : ℕ) (η A : ℝ), GeneralPositionImpl (S.C D) k y → D.EncArrTopEncData y N →
+def SubringNumberFieldCondition_3 (S : EvenAevalIdentityValuationData) : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ y (k : snocLast) [NumberField k] (N : ℕ) (η A : ℝ), IsFieldOfDefinition (S.C D) k y → D.EncArrTopEncData y N →
   (S.C D).DerivationMvPolynomialCondition k y η → Module.finrank ℚ k + Real.log (3 * N) + 2 ≤ A → ToMultisetCondition (S.C D) k y (η / A + A ^ c) ∨
     ∃ (U : CoeffConstantZeroCondition D.n) (X : ℕ), U ≠ ⊥ ∧ D.valuationPrimes U y ∧ U ≤ D.subDep y ∧ D.MatrixSubmoduleCondition U X ∧ (X : ℝ) ≤ A ^ c
 def DetConditionSubIffCondition : Prop := SubmoduleIsHomogeneousCondition → AnalyticAtFderivCondition → CharZeroFamCondition_2 → YUCondition → BaseConditionClosedCondition_2 → PolynomialMonicCondition_5 → ∀ S, kroneckerMapTraceEnd S → MatrixCondition_3 S

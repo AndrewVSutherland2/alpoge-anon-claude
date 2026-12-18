@@ -41,7 +41,7 @@ private theorem subringConditionMatrix [DecidableEq ι] [DecidableEq κ] (e : Op
   hValueEqZero_4 := by
     ext j _
     simp [Matrix.mul_apply, ← e.sum_comp, Fintype.sum_option, SubringCondition_2.matrixInProof_287, SubringCondition_2.elimMatrix_4, matrixInProof_280]
-  fueterPolyaConjectureStatement := by
+  mul_add_mul_eq_one := by
     ext k k'
     obtain ⟨k, rfl⟩ := e.surjective k
     obtain ⟨k', rfl⟩ := e.surjective k'

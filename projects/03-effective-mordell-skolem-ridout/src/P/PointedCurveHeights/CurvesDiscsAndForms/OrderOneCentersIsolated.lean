@@ -6,7 +6,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms
 open HahnSeries (single)
 
 variable {R : Type} [CommRing R] {g : ℕ}
@@ -137,4 +137,4 @@ def SubalgebraAbsoluteValueCondition_3 : Prop := ∀ (F E : Type) [Field F] [Fie
   CoeffCondition_4 1 Φ → A.map (Φ : F⸨X⸩ →ₐ[F] F⸨X⸩) = C.ring → D.IsAdmissibleImpl → (C.map (algebraMap F E)).subsemiringDep D 1 Ψ → μ ≠ 0 →
   (∀ j ∈ Set.Icc (2 * g) (4 * g), ∀ w : ℕ, v (μ ^ w * D.c j w) ≤ 1) → ∃ ι : A →ₐ[F] E⸨X⸩, IsDisc g v ι μ
 
-end Arithmetic.MilnorWood.GenusImpl
+end Arithmetic.MilnorWood.PointedCurveNormalForms

@@ -107,8 +107,8 @@ theorem addSubgroupEqM {q : ℕ} {f : ExplicitBoundsCarrier n → ℝ} (pairIden
     (r : ℚ)⁻¹ • a ∈ addSubgroupInProof_36 n (r ^ (i + 1)) := fun h => addSubgroupMembership_21 tendstoGtAtTop h
   let V := ⨆ i, W i
   have transLeExpLeExpLe : ∀ {a}, a ∈ V ↔ ∃ i, a ∈ W i := AddSubgroup.mem_iSup_of_directed addCasesSym.directed_le
-  have CanonicalHeightsImpl : ∀ {i}, addSubgroupInProof_36 n (r ^ i) ≤ V := fun {i} => (TightValInvCornerData le_rfl).trans (le_iSup W i)
-  have hCanonicalHeightsIdentity : addSubgroupInProof_36 n r ≤ V := (L1 0).trans CanonicalHeightsImpl
+  have argumentInProof_138 : ∀ {i}, addSubgroupInProof_36 n (r ^ i) ≤ V := fun {i} => (TightValInvCornerData le_rfl).trans (le_iSup W i)
+  have hCanonicalHeightsIdentity : addSubgroupInProof_36 n r ≤ V := (L1 0).trans argumentInProof_138
   have rangeRenaming : ∀ {a}, a ∈ V → (r : ℚ)⁻¹ • a ∈ V := fun h => by
     obtain ⟨i, hi⟩ := transLeExpLeExpLe.1 h
     exact transLeExpLeExpLe.2 ⟨i + 1, by
@@ -156,7 +156,7 @@ theorem addSubgroupEqM {q : ℕ} {f : ExplicitBoundsCarrier n → ℝ} (pairIden
   obtain ⟨K, hK⟩ := up
   obtain ⟨⟨c, ⟨cVImpl, c3Impl⟩, ofNatCond⟩, -⟩ :=
     existsMemIcoZpowTransLeMem hρ c2 (S := {a | a ∈ V ∧ f c₀ ≤ f a})
-    ⟨c₀, CanonicalHeightsImpl c1, le_rfl⟩ fun a h => ⟨h.2, hK a h.1, hElimIdentity_19 a h.1⟩
+    ⟨c₀, argumentInProof_138 c1, le_rfl⟩ fun a h => ⟨h.2, hK a h.1, hElimIdentity_19 a h.1⟩
   have M0 : 0 < f c := c2.trans_le c3Impl
   have hM : ∀ a ∈ V, f a ≤ f c := fun a h =>
     (le_total (f c₀) (f a)).elim (fun k => ofNatCond a ⟨h, k⟩) fun k => k.trans c3Impl
@@ -169,8 +169,8 @@ theorem addSubgroupEqM {q : ℕ} {f : ExplicitBoundsCarrier n → ℝ} (pairIden
       (y - a + (r : ℚ)⁻¹ • B i (r • (y - a) - (2 * q + 3) • y)) (by
         rw [add_right_comm, sub_add_cancel, smul_add, ← Nat.cast_smul_eq_nsmul ℚ r,
           inv_smul_smul₀ aevalIff_2])
-    refine b2Impl.trans (mul_le_mul (hM _ (add_mem (sub_mem (add_mem hVMembership (CanonicalHeightsImpl x1))
-      (add_mem (sub_mem hy ha) (CanonicalHeightsImpl (subInProof_13 x1)))) (hCanonicalHeightsIdentity b1Impl))) (pow_le_pow_left₀ (pairIdentity _) ?_ _)
+    refine b2Impl.trans (mul_le_mul (hM _ (add_mem (sub_mem (add_mem hVMembership (argumentInProof_138 x1))
+      (add_mem (sub_mem hy ha) (argumentInProof_138 (subInProof_13 x1)))) (hCanonicalHeightsIdentity b1Impl))) (pow_le_pow_left₀ (pairIdentity _) ?_ _)
       (pow_nonneg (pairIdentity _) _) M0.le)
     exact (congrArg f (by abel)).trans_le (B2Impl (i + 1) a _ (sub_mem (L1 i b1Impl) (subInProof_13 x1)))
   have toOverBaseChange : ∀ a, 0 < φ j a := fun a => by
@@ -192,7 +192,7 @@ theorem addSubgroupEqM {q : ℕ} {f : ExplicitBoundsCarrier n → ℝ} (pairIden
     replace h1 := (not_le.1 h1).le
     have ofNatCond_2 : c₀ ∈ W (i + j) := TightValInvCornerData (by omega) c1
     have e1 := a2 _ (sub_mem (nsmul_mem (sub_mem ofNatCond_2 a1) r) (nsmul_mem ofNatCond_2 (2 * q + 3)))
-    have e2 := I j a (le_iSup W _ a1) c₀ (CanonicalHeightsImpl c1)
+    have e2 := I j a (le_iSup W _ a1) c₀ (argumentInProof_138 c1)
     have e3Impl := toOverBaseChange a
     have e4 : φ j a * f c₀ ^ (2 * q + 3) ≤
         φ j a * (φ j a ^ (2 * q + 2) * (f c * max C 1 ^ (2 * q + 3))) :=
@@ -208,7 +208,7 @@ theorem addSubgroupEqM {q : ℕ} {f : ExplicitBoundsCarrier n → ℝ} (pairIden
   have val : ∀ i, ∀ a ∈ V, m ≤ φ (j + i) a ∧ φ (j + i) a ≤ f c ∧
       (φ (j + i) a = 0 ∨ ∃ z : ℤ, φ (j + i) a = ρ ^ z) := fun i a h =>
     ⟨(hm a h).trans (B2Impl _ a _ (addSubgroupBound_3 (pow_dvd_pow r (by omega)) (B1Impl j a))),
-      hM _ (add_mem h (CanonicalHeightsImpl (B1Impl _ _))), hElimIdentity_19 _ (add_mem h (CanonicalHeightsImpl (B1Impl _ _)))⟩
+      hM _ (add_mem h (argumentInProof_138 (B1Impl _ _))), hElimIdentity_19 _ (add_mem h (argumentInProof_138 (B1Impl _ _)))⟩
   choose u u1 primrecGtUnpair using fun i =>
     (existsMemIcoZpowTransLeMem hρ m0 (S := (V : Set (ExplicitBoundsCarrier n))) ⟨0,
       V.zero_mem⟩ (val i)).2
@@ -264,7 +264,7 @@ theorem addSubgroupEqM {q : ℕ} {f : ExplicitBoundsCarrier n → ℝ} (pairIden
     obtain ⟨a', k1Impl, k2Impl⟩ := this (j + (i + 1))
     obtain ⟨x, x1, x2Impl⟩ := top _ (add_mem k1Impl tV)
     obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero (p0 (j + (i + 1)))
-    obtain ⟨-, β, b1Impl, b2Impl⟩ := Hn (a' + x) k ⟨add_mem k1Impl (CanonicalHeightsImpl x1), 0, zero_mem _, by
+    obtain ⟨-, β, b1Impl, b2Impl⟩ := Hn (a' + x) k ⟨add_mem k1Impl (argumentInProof_138 x1), 0, zero_mem _, by
       rw [add_zero, add_right_comm, x2Impl]⟩
     rw [← Nat.succ_eq_add_one, ← hk, smul_add, k2Impl, add_right_comm a, add_right_comm _ _ β,
       f2 _ (_ • x) x1] at b2Impl

@@ -14,7 +14,7 @@ import P.ClassFieldTheory.ArtinReciprocity.IdealEqRestrictScalars
 import P.ClassFieldTheory.ArtinReciprocity.IdealRelNorm
 import P.ClassFieldTheory.ArtinReciprocity.IntNormMemM
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -257,4 +257,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

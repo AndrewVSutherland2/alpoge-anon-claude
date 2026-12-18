@@ -123,7 +123,7 @@ theorem submoduleSystemFinrank (S : evalIdentity_4.W.M.Sub κ) (hS : evalIdentit
   | gen hU =>
     obtain ⟨x, a, hx, rfl⟩ := hU
     rw [evalIdentity_4.hStepIdentity x a hx, evalIdentity_4.zEqW]
-    refine SubmoduleSystem.GeneratedBy.productSubmodules fun _ => SubmoduleSystem.GeneratedBy.gen ?_
+    refine SubmoduleSystem.GeneratedBy.pi fun _ => SubmoduleSystem.GeneratedBy.gen ?_
     simp only [GaussianGeometry.stepSubspaces, Set.mem_ofPred_eq]
     exact ⟨x, a, hx, rfl⟩
   | bot ι => rw [map_bot]; exact SubmoduleSystem.GeneratedBy.bot _

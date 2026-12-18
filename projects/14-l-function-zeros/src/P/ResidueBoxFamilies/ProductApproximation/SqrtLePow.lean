@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.IdealBound
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowNonnegRpowAddTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowNonnegRpowAddTheory
 
 theorem cardLeSqrt_3 {x realInProof_101 C' a' b : ℝ} {n κ N : ℕ} (hx : 2 ≤ x) (hn1 : 1 ≤ n) (hn : (n : ℝ) ≤ x) (hValueNonneg_48 : 0 ≤ realInProof_101)
     (hκ : (κ : ℝ) ≤ 2 * (n : ℝ) ^ (2 * realInProof_101)) (hN : (N : ℝ) ≤ x ^ a') (hC' : 0 < C') (hXBound_7 : C' ≤ x)
@@ -215,4 +215,4 @@ theorem sqrtLePow_3 {x K C₁ A Ab η : ℝ} {n P h₀ : ℕ} (hx : 1 ≤ x) (hK
     _ = x ^ (1 + ((P : ℝ) + -Ab)) := by rw [Real.rpow_add hx0 1, Real.rpow_one]
     _ ≤ x ^ (-|A|) := mono _ _ (by linarith [abs_nonneg C₁])
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowNonnegRpowAddTheory
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowNonnegRpowAddTheory

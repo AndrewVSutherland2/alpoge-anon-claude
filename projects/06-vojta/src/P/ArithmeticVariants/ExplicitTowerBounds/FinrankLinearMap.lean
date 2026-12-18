@@ -2,7 +2,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.FiniteDimensionalFinrankConditio
 import P.VojtaSharpForm.TangentSpaceHeights.TraceIdentity
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 open NumberField Module Arithmetic.AllDegreesForm Polynomial
 open AbcStatement (ht)
 
@@ -187,4 +187,4 @@ theorem finrankLinearMap : ArithmeticVariantsCondition_8 := by
       congr 1
       exact Finset.sum_congr rfl fun k _ => by rw [map_mul τ (e k), map_pow]
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3

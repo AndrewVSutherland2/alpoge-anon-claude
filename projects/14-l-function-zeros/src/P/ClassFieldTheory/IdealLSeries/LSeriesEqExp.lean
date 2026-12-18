@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open Complex
 
@@ -99,4 +99,4 @@ theorem lSeriesEqExp {f g : ℕ → ℂ} (hf1 : f 1 = 1)
 
 end InfinitePlaceIsDedekindDomainTheory
 
-end DeductionImpl
+end ClassFieldTheory

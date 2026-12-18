@@ -125,7 +125,7 @@ variable {F K : Type} [Field F] [Field K] [Algebra F K]
 
 theorem powerSeriesIdentity_6 (r : F) (x : F⸨X⸩) (n : ℤ) :
     (algebraMap F F⸨X⸩ r * x).coeff n = r * x.coeff n := by
-  rw [GenusImpl.algebraMapEqHahnSeries, HahnSeries.coeff_single_zero_mul]
+  rw [PointedCurveNormalForms.algebraMapEqHahnSeries, HahnSeries.coeff_single_zero_mul]
 
 theorem natDegreeLtDerivative [NumberField F] (hB : IndependentGeneratorDimensionData) (monicInProof_37 : PerfectFieldTranscendentalCondition) {j : K →ₐ[F] F⸨X⸩}
     (hg : AlgebraMapRangeCondition F K 0) (ht : ∃ t, (j t).order = 1) {u y : K} (hu : F⟮u⟯ = ⊤)
@@ -181,7 +181,7 @@ theorem algebraMapNeg {j : K →ₐ[F] F⸨X⸩} {u : K} (hjuImpl : (j u).order 
   rw [map_mul, map_sub, AlgHom.commutes, AlgHom.commutes, powerSeriesIdentity_6,
     HahnSeries.coeff_sub]
   have h0 : (algebraMap F F⸨X⸩ b).coeff (j u).order = 0 := by
-    rw [GenusImpl.algebraMapEqHahnSeries, HahnSeries.coeff_single_of_ne hjuImpl.ne]
+    rw [PointedCurveNormalForms.algebraMapEqHahnSeries, HahnSeries.coeff_single_of_ne hjuImpl.ne]
   rw [h0, sub_zero]
   exact mul_ne_zero (inv_ne_zero ha) (HahnSeries.coeff_order_eq_zero.not.mpr hu0)
 
@@ -227,7 +227,7 @@ theorem hlocMonOrder : GeneratorsConditionArithmetic_6 := by
       by_contra hn
       exact (hg.2 y hn).1 halImpl
     obtain ⟨c, rfl⟩ := hmem
-    rw [AlgHom.commutes, GenusImpl.algebraMapEqHahnSeries] at hy
+    rw [AlgHom.commutes, PointedCurveNormalForms.algebraMapEqHahnSeries] at hy
     by_cases hc0 : c = 0
     · subst hc0
       simp at hy

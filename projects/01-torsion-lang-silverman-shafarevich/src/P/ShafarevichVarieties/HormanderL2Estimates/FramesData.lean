@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.RegularPluriforms.TangentTangentSmoothHypersurfaces
-import P.ShafarevichVarieties.HormanderL2Estimates.QualitativeNaturalAbc8
+import P.ShafarevichVarieties.HormanderL2Estimates.HyperbolicityAndL2Inputs
 
 open Arithmetic Arithmetic.Hyperbolic
 

@@ -26,7 +26,7 @@ theorem factorialIdentity_16 {q : ℚ} (h : matrixInProof_38 a q) : ∃ m : ℤ,
 
 theorem val (spanIdentity_17 : ContainsSpecialLinearMinpoly) : FiniteDimensionalFinrankCondition_2 := by
   rintro D g m c R ⟨factorialBoundIdentity, ⟨nR, -⟩, -⟩ ⟨matrixGeneralLinearGroup_2, -, h1, h2⟩ τ natDegreeEqQ y ⟨⟨hy, cm⟩, al⟩
-  replace factorialBoundIdentity : ContainsSpecialLinearImpl R := factorialBoundIdentity
+  replace factorialBoundIdentity : IsLarge R := factorialBoundIdentity
   choose K k1Impl k2Impl using fun i p q => factorialIdentity_16 (h1 i p q)
   choose Z z1Impl z2Impl using fun i p q => factorialIdentity_16 (h2 i p q)
   have pairIdentity : (R.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.2 R.factorial_ne_zero

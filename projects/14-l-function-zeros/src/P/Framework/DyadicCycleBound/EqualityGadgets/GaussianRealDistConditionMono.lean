@@ -131,7 +131,7 @@ theorem norm (Q B : Type) [Fintype Q] [Fintype B] (r : Q → ℕ) (hr : ∀ q, 0
     nlinarith
   have h1 := mvPolynomialInProof_2.rw (FinrankCondition := Bool) (en := fun _ : Fin (∑ q, r q) => id) wittVector_6 hvImpl
     (ν := fun q o ω b => ν q b o ω)
-    (fun q o => MonoCondition.productSubmodules fun b => hν q b o) g ld m (fun q o ω =>
+    (fun q o => MonoCondition.pi fun b => hν q b o) g ld m (fun q o ω =>
       ⟨fun p => (hLdNonneg q o ω p).trans hz.le, mulRightInProof q o ω,
       (subsemiringMvPolynomial.inlMemInr fun b => dsimpInProof_2 _).split (by
         simp only [ld, sum_ite, sum_const_zero, add_zero, sum_const, smul_eq_mul,
@@ -144,7 +144,7 @@ theorem norm (Q B : Type) [Fintype Q] [Fintype B] (r : Q → ℕ) (hr : ∀ q, 0
     fun k b j => .inr ((k.1, b), .inl (Fin.castLE (hrq k.1) k.2, j)),
     fun k o ω => ld k.1 (fun b => ν k.1 b o ω) (Fin.castLE (hrq k.1) k.2), lab, V, le_rfl, hR,
     (h1.mono (by omega) (by simp only [Fintype.card_bool]; omega)).congr fun ω a => ?_,
-    fun k o => ((MonoCondition.productSubmodules fun b => hν k.1 b o).map
+    fun k o => ((MonoCondition.pi fun b => hν k.1 b o).map
       fun T => ld k.1 T (Fin.castLE (hrq k.1) k.2)).mono (by omega),
     fun k o ω => hLdNonneg _ _ _ _, fun ω hω => ?_⟩
   · simp only [one_mul]

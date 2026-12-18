@@ -3,7 +3,7 @@ public import P.ResidueConePoints.ProfileSpans.SpanRangeIdentity
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 import P.GaloisReductionEstimates.LiftingModels.Surjective
 import P.GaloisReductionEstimates.LiftingModels.EqvPiFinTwoEquiv
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.ExpAddCircle
 import P.Framework.PrimePowerFiltrations.EquivariantRules.SubmoduleMatrix
 import P.PrimeDigitModels.WeightApproximation.HUIoo

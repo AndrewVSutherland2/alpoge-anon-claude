@@ -205,7 +205,7 @@ theorem ht (al : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCondition
   replace s3Impl := s3Impl E hMap_297
   obtain ⟨m, hm⟩ : ∃ m, hMap_297 ∘ m₀ = m := ⟨_, rfl⟩
   replace s1 : ∀ l, IsIntegral ℤ (N' * m l) ∧ ∀ v : InfinitePlace E, v (m l) ≤ N' := hm ▸ s1
-  have zilberPinkConjectureEqToL : ∀ l, (minpoly ℚ (m l)).natDegree ≤ T 120 (T 8 G) := fun l => by
+  have argumentInProof_167 : ∀ l, (minpoly ℚ (m l)).natDegree ≤ T 120 (T 8 G) := fun l => by
     rw [← hm]
     exact (congrArg Polynomial.natDegree (minpoly.algHom_eq hMap_297.toRatAlgHom hMap_297.injective (m₀ l))).trans_le ((minpoly.natDegree_le _).trans d0)
   rw [hm] at s2 s3Impl
@@ -246,7 +246,7 @@ theorem ht (al : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCondition
     (fun β => ev ξ m (RelationTransGenCondition β) / ev ξ m (JdImpl β)) (fun β i => ev (ξ ∘ S) m (u β i)) e N _ e0 inlInr_2 (Function.ne_iff.2 ⟨k, mvPolynomialInProof⟩)
     (fun β => ⟨J β, u0 β⟩) (fun P i => ?_) (fun P i => ?_) (fun P t => ?_) (algebraMapIdentity_5 E _ _ _ (T 130 G) m (ξ ∘ S) u H _ N'
       (le_trans (b := G + G + (G + G)) (by omega) (cMFieldProperties 2 0 (((a0 _ le_rfl).add (a0 _ le_rfl)).add
-        ((a0 _ le_rfl).add (a0 _ le_rfl))))) lE (fun l => boxInProof ((zilberPinkConjectureEqToL l).trans l1)) n0
+        ((a0 _ le_rfl).add (a0 _ le_rfl))))) lE (fun l => boxInProof ((argumentInProof_167 l).trans l1)) n0
       (boxInProof (n'.trans l1)) s1 (fun β i => boundedDegree_14 (xBound_2 _ _) (c2 β i)) H0 (fun i => powBoundInProof_8 _) (fun v => z (exceptionalInProof_6 v ((sumIffAeval le_rfl).trans wl))) _ _ (fun _ _ => rfl) fun β =>
         ⟨J β, (congrArg₂ (· / ·) (j2Impl ξ m β).1 (j2Impl ξ m β).2).trans (detIdentity_22 (ev (ξ ∘ S) m) _ _).symm⟩)).trans ?_
   · by_cases γ : ev ξ (m ∘ inl) (p a i) / ev ξ (m ∘ inl) q = 0

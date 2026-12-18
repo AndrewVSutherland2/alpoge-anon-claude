@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimura.T
 open Matrix PureShimura PureShimura.L PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition PureShimura.AdelicGaloisAction.arithmeticActionSubring SubmoduleFinAttributeCandData MixedShimuraBounds MixedShimuraBounds.MaxSizeSynthInstanceTheory
-open PureShimuraBounds (ContainsSpecialLinearImpl A submoduleCompletion IsAlgebraicSubringCondition mvPowerSeries_3 subalgebraInProof_3 submoduleInProof_31)
+open PureShimuraBounds (IsLarge A submoduleCompletion IsAlgebraicSubringCondition mvPowerSeries_3 subalgebraInProof_3 submoduleInProof_31)
 open PureShimuraBounds.AckLeAckLtAckRightTheory (subringMono subringInProof_14 subringCard)
 open PureShimuraBounds.K (cardGt sAImpl containsSpecialLinearIntermediate)
 open SiegelModularVarieties (matrixSymplecticGroup)
@@ -25,7 +25,7 @@ theorem castHomCastIntCast {B : SubmoduleFinAttributeCandData g} {b} (e : B.ρ =
   have := PureShimuraBounds.K.P.algebraMapIff_2 (Rat.castHom ℂ) (h.2.2.2 i p q)
   rw [e, rangeInclusionEqDerivation] at this
   exact Rat.cast_intCast (α := ℂ) (b i p q) ▸ this
-theorem continuousLinearMapProj {D E : Dt} (ε : Fin D.n → Fin E.n) (z : ContainsSpecialLinearImpl Z) (h : ∀ y ∈ E.X, (fun a => y (ε a)) ∈ D.X)
+theorem continuousLinearMapProj {D E : Dt} (ε : Fin D.n → Fin E.n) (z : IsLarge Z) (h : ∀ y ∈ E.X, (fun a => y (ε a)) ∈ D.X)
     (colIdentity : ∀ x y : MatrixMvPolynomialCondition E.n ℚ, (fun a => (ad E.L ℚ x *ᵥ y) (ε a)) = ad D.L ℚ (fun a => x (ε a)) *ᵥ fun a => y (ε a)) :
     ∃ α, subalgebraInProof_3 Z α ∧ submoduleInProof_31 E D α 0 ∧ ∀ y, matrixInProof_4 α *ᵥ y + 0 = fun a => y (ε a) := by
   obtain ⟨α, e⟩ : ∃ α : Matrix (Fin D.n) (Fin E.n) ℚ, ∀ a k, α a k = if ε a = k then 1 else 0 := ⟨of fun a k => _, fun _ _ => rfl⟩
@@ -85,7 +85,7 @@ theorem matrixInProof_25.existsCastMulVecLin (h : matrixInProof_25 e e₂ b b' b
   obtain ⟨η, i, j⟩ := h.subgroupEquiv_2 a₀.G.f.coefficientNormInProof_4 a₀.G.f.coeffX x.lv (inv_mem hγ)
   refine ⟨N', nb.trans ?_, ?_⟩
   · have l : Z ≤ F^[4] Z := powBoundInProof_28 grImpl (Nat.zero_le 4) Z
-    have z : ContainsSpecialLinearImpl (F^[4] Z) := le_trans s.1 l
+    have z : IsLarge (F^[4] Z) := le_trans s.1 l
     have c := fun j (u : j ≤ 9 * 4) => (MixedShimuraBounds.monotoneIterateOfIdLeLtAckRightLe_2 u Z).trans (powBoundInProof_22 grImpl 4 Z)
     have : PureShimuraBounds.K.mulIdentity (cardGt z) E₂.n 0 := ⟨s₂.2.1.1.trans l⟩
     have : PureShimuraBounds.K.mulIdentity (cardGt z) N 0 := ⟨n.trans l⟩

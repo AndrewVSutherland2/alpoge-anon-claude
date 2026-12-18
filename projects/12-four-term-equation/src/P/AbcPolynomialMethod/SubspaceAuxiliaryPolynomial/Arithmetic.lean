@@ -18,7 +18,7 @@ def submoduleInProof_128 (k : ℕ) : Submodule K (idealMvPowerSeries K (arithmet
 def boxInProof_3 (i : Fin d) : idealMvPowerSeries K (arithmeticInProof_2 r m) →ₐ[K] idealMvPowerSeries K (arithmeticInProof_59 d r m) :=
   ev (p := p) K (arithmeticInProof_2 r m) (fun y => aevalIdentity p (arithmeticInProof_59 d r m) K (y, i))
 def aevalIdentityCoeffGt : Pt p (Fin 2) (idealMvPowerSeries K (arithmeticInProof_2 r m)) :=
-  ![aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.coeffGt ^ r * aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.aevalEqCoeff, aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.eighthPowerDifference ^ r * aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.b0Impl]
+  ![aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.coeffGt ^ r * aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.aevalEqCoeff, aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.equivPerm_2 ^ r * aevalIdentity p (arithmeticInProof_2 r m) K LtImpl.b0Impl]
 def grpOver_2 (y : LtImpl r) : idealMvPowerSeries K (arithmeticInProof_2 r m) := grpOver p (arithmeticInProof_2 r m) K (X y)
 end
 

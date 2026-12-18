@@ -42,8 +42,8 @@ theorem rationalPoint {y : FamImpl w Γ} {R R' D D' o o' : ℝ} (h : RationalPoi
     (ho : o ≤ o') : RationalPointInProof y R' D' o' := by
   exact fun X hX => PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono _ (h X hX) hR hD ho
 
-theorem rationalPointComapSubmodule {f : Γ' → Γ} (hf : SubmoduleCondition_3 f) {y : FamImpl w Γ} {R D o : ℝ} (h : RationalPointInProof y R D o) :
-    RationalPointInProof (comapSubmodule f hf y) R D o := by
+theorem rationalPointComap {f : Γ' → Γ} (hf : SubmoduleCondition_3 f) {y : FamImpl w Γ} {R D o : ℝ} (h : RationalPointInProof y R D o) :
+    RationalPointInProof (comap f hf y) R D o := by
   exact fun X hX => h _ (comapGt hf X hX)
 
 theorem rationalPointSmul {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) (c : ℝ≥0) (hc : (c : ℝ) ≤ S₁) {y : FamImpl w Γ}
@@ -247,7 +247,7 @@ theorem rationalPointUnivCard {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ)
 
 theorem rationalPointGtLog_2 {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) {N : ℕ} (hN : 1 ≤ N) {y : FamImpl w Γ} {R D o : ℝ}
     (hR : N * (R + 1) ≤ S₁) (hD : N * D + N * S₁ ^ 6 * Real.log S ≤ S) (h : RationalPointInProof y R D o) :
-    RationalPointInProof (FamImpl.productSubmodules fun _ : Fin N => y) (N * (R + δ)) (N * D + N * S₁ ^ 6 * Real.log S) (N * (o + δ)) := by
+    RationalPointInProof (FamImpl.pi fun _ : Fin N => y) (N * (R + δ)) (N * D + N * S₁ ^ 6 * Real.log S) (N * (o + δ)) := by
   obtain ⟨ω, hΛ⟩ := hr.elimBound
   exact SumMapToListFoldrConsTheory.rationalPointGtLog hr.hPowLeS hr.hPowBound_6 hr.hSBound hr.hLe_9 hr.hOneBound ω hΛ hN hR hD h
 

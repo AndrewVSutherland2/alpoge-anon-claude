@@ -22,7 +22,7 @@ theorem finrankIdentity {k K σ : Type} [Field k] [CharZero k] [Field K] [Algebr
     (h : subringInProof_4 z D) : frameInProof z D := ⟨h.dual, h.tb.1, h.fin, h.totalDegreeEqAeval_2⟩
 
 theorem uniformBounds_28 (fix : UniformBounds.CharZeroIsAlgClosedCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) : UniformBounds.SubmoduleSubringCondition_3 := by
-  intro Ω R τ κ _ _ _ _ _ _ _ _ _ _ t y D mvPowerSeriesPderiv ht hD _ _ W hW m hm N ρ E V K D' h' fVImpl lt MvPolynomialCardCondition_5 ch proveClosedDistanceConstraints ld
+  intro Ω R τ κ _ _ _ _ _ _ _ _ _ _ t y D mvPowerSeriesPderiv ht hD _ _ W hW m hm N ρ E V K D' h' fVImpl lt MvPolynomialCardCondition_5 ch argumentInProof_154 ld
   have := coeffIffRange mvPowerSeriesPderiv
   have := coeffIffRange h'.fg
   obtain ⟨D₀, h₀⟩ := (vEqZero AlgebraicClosureCarrier Ω mvPowerSeriesPderiv τ t ht).1.exists
@@ -30,9 +30,9 @@ theorem uniformBounds_28 (fix : UniformBounds.CharZeroIsAlgClosedCondition) (vEq
   obtain ⟨g, hg⟩ : ∃ g : Fin (Module.finrank Ω V) → R, span Ω (range g) = V := ⟨V.subtype ∘ Module.finBasis Ω V, by
     rw [range_comp, ← Submodule.map_span, Module.Basis.span_eq, Submodule.map_top, Submodule.range_subtype]⟩
   unfold subInProof_13 subringInProof_10 at ld
-  unfold IsAlgebraicSubfieldCondition subringInProof_10 at proveClosedDistanceConstraints
+  unfold IsAlgebraicSubfieldCondition subringInProof_10 at argumentInProof_154
   unfold subringInProof_10
-  filter_upwards [proveClosedDistanceConstraints, ld, (evalEqPow W hW AlgebraicClosureCarrier Ω).1, (evalEqPow W hW AlgebraicClosureCarrier R).1, UniformBoundedness.RelativeReductionModP.inlInr_2.filterPrime, (indFinBasis W hW Ω R).2 τ t D₀ (finrankIdentity h₀),
+  filter_upwards [argumentInProof_154, ld, (evalEqPow W hW AlgebraicClosureCarrier Ω).1, (evalEqPow W hW AlgebraicClosureCarrier R).1, UniformBoundedness.RelativeReductionModP.inlInr_2.filterPrime, (indFinBasis W hW Ω R).2 τ t D₀ (finrankIdentity h₀),
     (indFinBasis W hW R R).2 _ _ D' (finrankIdentity h'), (eventually_gt_atTop (m * (N + ρ) + 1)).filter_mono (inf_le_left : filterInProof ≤ atTop),
     (evalEqPow W hW Ω R).2.2.1 _ (finite_range g)] with p c1 c2 oneMemPow powBoundInProof pp k1Impl k2Impl factorialBound evalEqSuccAbove _ C j J hC hp hJImpl
   replace c1 := c1 C j J hC hp hJImpl

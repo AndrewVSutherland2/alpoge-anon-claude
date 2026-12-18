@@ -54,7 +54,7 @@ theorem insertLeSpan (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonica
     ⟨this, iY ((w2Impl _ this).toPIdentity d (rtImpl w m))⟩
   obtain ⟨b, -, s⟩ := AdelicGaloisAction.arithmeticActionSubring.rangeInclusionIdentity B.singleIdentity_6
   obtain ⟨Λ, hΛ⟩ := subfieldIff s a.G.f.coefficientNormInProof_4 a.G.f.conjInProof_57 y.ch y.aut (τ := rankLeMinpoly x.1) h.1.2
-  obtain ⟨ψ, hψ⟩ := analyticAtIdentity_5 fun k => matrixLinearMapGt y.ch y.aut h.2 y0Impl (p := id) (fun _ => id) (.productSubmodules fun i => .subringLinearMap (mapMulExaMem i)) (LinearMap.proj k)
+  obtain ⟨ψ, hψ⟩ := analyticAtIdentity_5 fun k => matrixLinearMapGt y.ch y.aut h.2 y0Impl (p := id) (fun _ => id) (.pi fun i => .subringLinearMap (mapMulExaMem i)) (LinearMap.proj k)
   obtain ⟨l, hl⟩ := Y.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 iY)
   let ch := fun z : B.P r => Sum.elim (ω z.1) (B.D.co x.2 z.2)
   have instValuationSubring_2 : ch '' B.X r = LinearMap.funLeft ℝ ℂ Sum.inl ⁻¹' Ω ∩ LinearMap.funLeft ℝ ℂ Sum.inr ⁻¹' (B.D.co x.2 '' B.D.X) :=
@@ -71,7 +71,7 @@ theorem insertLeSpan (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonica
     ⟨h, funext (Sum.rec (congrFun ((congrArg ω hPeriodicIdentity_4).symm.trans (submoduleExpSym 0 starIdentitySubEqAddNeg).2)) (congrFun valueEqZero_208)), fun z m z' m' e => Prod.ext ?g1
       (injOnInProof y.ch y.aut h.2 m.2 m'.2 (congrArg (· ∘ Sum.inr) e)), instValuationSubring_2 ▸ (comapIffValuation.linear_preimage _).inter
         ((convexInProof_3 y.hc y.coe h.2).linear_preimage _), fun z m => ⟨(eventuallyNhdsWithinIffSelfMemNhds y.ch h.2 m.2).1, ?g2⟩,
-      ⟨fun z m => ⟨funext fun i => m.1.1.apply i.1 i.2, (eventuallyNhdsWithinIffSelfMemNhds y.ch y0Impl m.2).1⟩, ?continuousLinearMapInProof⟩, .productSubmodules (Sum.rec (fun i => ?subgroupInProof_2) fun i => ?decayLog),
+      ⟨fun z m => ⟨funext fun i => m.1.1.apply i.1 i.2, (eventuallyNhdsWithinIffSelfMemNhds y.ch y0Impl m.2).1⟩, ?continuousLinearMapInProof⟩, .pi (Sum.rec (fun i => ?subgroupInProof_2) fun i => ?decayLog),
       fun z m => ⟨analyticAt_pi_iff.2 (Sum.rec (fun i => ?liftExistsNatGe) fun i => ?impLieMem), ?subDep_3⟩⟩, fun v e => ?finrankPosTransLe,
     fun z m => ⟨?hGBound, rfl, fun w => ⟨fun e => e ▸ w2Impl _ m.1, fun e => iY ((w2Impl _ m.1).toPIdentity d e)⟩⟩, fun 𝔨 n => ?mulVecMulVecMulVecSmulMem_2⟩
   case g1 => exact (w1Impl _ m.1).2.symm.trans ((congrArg (fun v => Φ (v ∘ Sum.inl)) e).trans (w1Impl _ m'.1).2)
@@ -92,17 +92,17 @@ theorem insertLeSpan (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonica
     ring
   case subgroupInProof_2 =>
     have tendstoGtAtTop : ConstAlgebraMapMemCondition (totalDegreeEqAeval (B.X r) contDiffAtEqFderiv) fun z => matrixInProof_37 z.1 :=
-      .productSubmodules (Sum.rec (fun i => .productSubmodules fun j => .subringLinearMap (mapMulExaMem (Sum.inl (i, j)))) fun i => .const ((1 : Pt (g + r)) i))
+      .pi (Sum.rec (fun i => .pi fun j => .subringLinearMap (mapMulExaMem (Sum.inl (i, j)))) fun i => .const ((1 : Pt (g + r)) i))
     have r1 := tendstoGtAtTop.natDegreeNeEval (mulLeftLinearMap _ ℂ (vEqZero x.1)⁻¹)
-    have r2 : ConstAlgebraMapMemCondition (totalDegreeEqAeval (B.X r) contDiffAtEqFderiv) fun z => Y (ω z.1) := .productSubmodules fun i => .solve (M := fun z : B.P r => ((vEqZero x.1)⁻¹ * matrixInProof_37 z.1).toRows₁ᵀ)
+    have r2 : ConstAlgebraMapMemCondition (totalDegreeEqAeval (B.X r) contDiffAtEqFderiv) fun z => Y (ω z.1) := .pi fun i => .solve (M := fun z : B.P r => ((vEqZero x.1)⁻¹ * matrixInProof_37 z.1).toRows₁ᵀ)
       (b := fun z : B.P r => ((vEqZero x.1)⁻¹ * matrixInProof_37 z.1).toRows₂ i)
-      (.productSubmodules fun i => .productSubmodules fun j => .subringLinearMap (r1 (entryLinearMap ℂ ℂ (Sum.inl j) i))) (.productSubmodules fun j => .subringLinearMap (r1 (entryLinearMap ℂ ℂ (Sum.inr i) j)))
+      (.pi fun i => .pi fun j => .subringLinearMap (r1 (entryLinearMap ℂ ℂ (Sum.inl j) i))) (.pi fun j => .subringLinearMap (r1 (entryLinearMap ℂ ℂ (Sum.inr i) j)))
       fun z m => ⟨(det_transpose _).trans_ne ((w2Impl _ m.1).differentiableOnIdentity d).1, (mulVec_transpose _ _).trans (congrFun ((w2Impl _ m.1).differentiableOnIdentity d).2 i)⟩
     replace r2 := (r2.natDegreeNeEval l).natDegreeNeEval (LinearMap.proj i)
     simp only [← LinearMap.comp_apply l, hl] at r2
     exact r2
   case decayLog =>
-    exact (matrixLinearMapGt y.ch y.aut y0Impl h.2 (S := B.X r) (c := contDiffAtEqFderiv) (fun _ m => m.2) (.productSubmodules fun i => .subringLinearMap (mapMulExaMem (Sum.inr i)))).natDegreeNeEval (LinearMap.proj i)
+    exact (matrixLinearMapGt y.ch y.aut y0Impl h.2 (S := B.X r) (c := contDiffAtEqFderiv) (fun _ m => m.2) (.pi fun i => .subringLinearMap (mapMulExaMem (Sum.inr i)))).natDegreeNeEval (LinearMap.proj i)
   case liftExistsNatGe => exact (analyticAtGtPolynomial i.1 i.2 _ (w1Impl _ m.1).1).comp_of_eq (polynomialInProof Sum.inl (ch z)) rfl
   case impLieMem => exact (analyticAt_pi_iff.1 (hψ _ m.2).1 i).comp_of_eq (polynomialInProof Sum.inr (ch z)) rfl
   case subDep_3 => exact congrArg₂ Sum.elim (congrArg OptimalSubvarieties.padicIntIffValuation (w1Impl _ m.1).2) (hψ _ m.2).2

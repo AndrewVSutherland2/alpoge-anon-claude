@@ -78,7 +78,7 @@ theorem computableGtFilter (hH : NeZeroMeasurableConditionCondition) (hR : Prime
   have hLamIdentity_49 := Le.lamInProof_2 hDistGtInl hPowIdentity_203
   have hDistEqBy_13 := d3.trans hPowIdentity_203
   have hsup := actFam (zMod_15 (𝓔 := matrixInProof_253 E) (N₁ := N₁)) (mulNotMemNonunits (w := w) (matrixInProof_253 E) N ϖ R)
-    (arithmeticSearchHeights (N := N) (Q := fun _ => Q) (matrixInProof_253 E) fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)
+    (arithmeticSearchHeights (N := N) (Q := fun _ => Q) (matrixInProof_253 E) fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.pi fun α => (ζ α).toFamImpl)
     (5 * m : ℝ≥0)
     (specCommRingCat_9 := 5 * κ * (subringInProof_13 m : ℝ) * ε + 15 * m * (Real.log (4 * (((m + 1) * κ : ℕ) : ℝ)) + 4) +
       2 * ResidueFamilyEstimates.oneInProof sc 6) hAlgebraMapEqHd hLamIdentity_49 hDistEqBy_13 (fun X hX => by

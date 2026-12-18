@@ -199,7 +199,7 @@ theorem hformPushNeg : ArithmeticFlatCondition_11 := by
     (((13 * k ^ 4 + 10 * k ^ 3 : ℕ) : ℝ) + 1 + k + ((60 * k ^ 4 : ℕ) + k) / 2) * t
   set Θ : 𝓞 F := ∑ f, H.y f * aeval c.z (c.Λ f) with hΘ
   set ArithmeticActionDenCondition : 𝓞 F := H.M * Θ * H.U * a₁ * M₁ * β with hMb
-  have hlocNoeth := Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankFinrankPos_5 F
+  have hlocNoeth := Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankFinrankPos_5 F
   have hNormLeMul : ∀ f, c.E + c.lam f + 1 ≤ 10 * k ^ 3 := fun f => by
     have h1 := c.size.2.1
     have h2 := (c.lead f).1.2.2.2

@@ -10,7 +10,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.GeneralPositionImpl
+namespace ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.WeightInnerProduct
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 BinaryForms
 
 variable {p : ℕ} [Fact p.Prime]
@@ -85,4 +85,4 @@ theorem measurePrimeBound_3 {f g : ℝ → ℝ≥0} (hf : Measurable f) (hfb : �
   rw [e f, e g] at key
   exact key
 
-end ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.GeneralPositionImpl
+end ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.WeightInnerProduct

@@ -116,13 +116,13 @@ variable {σ ν ζ φ : Type} [Fintype φ] [DecidableEq φ] (k a : ℕ) (D : MvP
   (b : Option φ → ζ → MvPolynomial (σ ⊕ ν) ℤ) (bi : Option φ → ν)
 def optionEquivLeftEqZero (σ ν : Type) (T : Finset φ) : MvPolynomial (LeadInlCarrier σ ν φ) ℤ :=
   X (.inl none) * (∏ f : Option φ, X (.inr (.inl f))) * ∏ f ∈ T, X (.inr (.inr (f, 0)))
-def eighthPowerGapRatio (σ : Type) (f : Option φ) : MvPolynomial (LeadInlCarrier σ ν φ) ℤ := X (.inl (some (.inr (bi f))))
-def mvPolynomialInProof_238 : MvPolynomial (LeadInlCarrier σ ν φ) ℤ := rename .inl (hom k D) * (eighthPowerGapRatio bi σ none * optionEquivLeftEqZero σ ν Finset.univ)
+def subgroupEquivEval (σ : Type) (f : Option φ) : MvPolynomial (LeadInlCarrier σ ν φ) ℤ := X (.inl (some (.inr (bi f))))
+def mvPolynomialInProof_238 : MvPolynomial (LeadInlCarrier σ ν φ) ℤ := rename .inl (hom k D) * (subgroupEquivEval bi σ none * optionEquivLeftEqZero σ ν Finset.univ)
 def mvPolynomialInProof_189 : MvPolynomialInlCarrier ζ φ → MvPolynomial (LeadInlCarrier σ ν φ) ℤ
-  | .inl (f, w) => rename .inl (hom k (b f w)) * (X (.inr (.inl f)) * eighthPowerGapRatio bi σ none * optionEquivLeftEqZero σ ν Finset.univ)
+  | .inl (f, w) => rename .inl (hom k (b f w)) * (X (.inr (.inl f)) * subgroupEquivEval bi σ none * optionEquivLeftEqZero σ ν Finset.univ)
   | .inr (f, i) => rename .inl (hom k D) * (optionEquivLeftEqZero σ ν (Finset.univ.erase f) *
-      if i = 0 then X (.inr (.inr (f, 1))) * eighthPowerGapRatio bi σ (some f) * X (.inr (.inl none)) ^ a
-      else eighthPowerGapRatio bi σ none * (1 - X (.inr (.inr (f, 2))) * X (.inr (.inr (f, 1))) * X (.inr (.inl (some f))) ^ a))
+      if i = 0 then X (.inr (.inr (f, 1))) * subgroupEquivEval bi σ (some f) * X (.inr (.inl none)) ^ a
+      else subgroupEquivEval bi σ none * (1 - X (.inr (.inr (f, 2))) * X (.inr (.inr (f, 1))) * X (.inr (.inl (some f))) ^ a))
 end
 def PrimeMvPolynomialCondition_39 : Prop := BallEtaleSizedIteratesData → MvPolynomialTotalDegreeCondition_30 → ∀ (σ ν ζ φ : Type) [Fintype σ] [Fintype ν] [Fintype ζ] [Fintype φ] [DecidableEq φ]
   (n k : ℕ), 0 < n → 0 < k → ∃ k', ∀ (p : ℕ) [Fact p.Prime] (D : MvPolynomial (σ ⊕ ν) ℤ)

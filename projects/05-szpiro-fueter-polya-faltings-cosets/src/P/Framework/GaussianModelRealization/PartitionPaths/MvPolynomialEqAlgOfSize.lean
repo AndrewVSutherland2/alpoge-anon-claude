@@ -89,7 +89,7 @@ theorem ConditionallyIndependent.algebraicNumbersEqConj {Z : MixedSampleSpace �
     have e₁ : (⟨E ω, ω, rfl⟩ : Set.range E) = ⟨E ω', ω', rfl⟩ := Subtype.ext (congrArg Prod.fst e)
     simp only [Y, e₁]
     exact dep _ (ElimCondition.valuationBoundIff.1 (congrArg Prod.snd e))
-  have statement_eq_proof_type : SameLaw (pairVariables Z Z') (pairVariables Z Y) := fun ⟨c, z⟩ => by
+  have argumentInProof_159 : SameLaw (pairVariables Z Z') (pairVariables Z Y) := fun ⟨c, z⟩ => by
     simp only [Prod.mk.injEq]
     by_cases hc : ∃ dimInProof_29, Z dimInProof_29 = c
     swap
@@ -105,7 +105,7 @@ theorem ConditionallyIndependent.algebraicNumbersEqConj {Z : MixedSampleSpace �
         simp only [Y, this]
     refine mul_right_cancel₀ (ExportDependsOnTheory.valuePos_22 (A := fun ω => E ω = E dimInProof_29) (hNormLeMul.comp (· = E dimInProof_29)) rfl).ne' ?_
     rw [e₁, cond, e₂, e₃, (indepInProof hI (dep _) hd).2.2, mul_assoc, law]
-  obtain ⟨g, hg, hg'⟩ := ExportDependsOnTheory.residualByPowEqDecayLog (hZImpl.evalEqZero hZ') (hZImpl.evalEqZero ((hNormLeMul.evalEqZero (ExportDependsOnTheory.locSubmoduleSize J)).rootSharpMordellConjecture hY)) statement_eq_proof_type
+  obtain ⟨g, hg, hg'⟩ := ExportDependsOnTheory.residualByPowEqDecayLog (hZImpl.evalEqZero hZ') (hZImpl.evalEqZero ((hNormLeMul.evalEqZero (ExportDependsOnTheory.locSubmoduleSize J)).of_isDeterminedBy hY)) argumentInProof_159
   exact ⟨g, J, hd, hg, hg' ▸ hY⟩
 
 namespace ExportDependsOnTheory
@@ -195,7 +195,7 @@ theorem FamElimInrDepNilData.fEqCoeff [Fintype Γ] [Fintype Δ] {B : FamElimInrD
     e ▸ ExportDependsOnTheory.moveLoc hY g, e' ▸ ExportDependsOnTheory.moveLoc hY' g⟩
 
 theorem FamElimInrDepNilData.Is.detLog {B : FamElimInrDepNilData} {Z : MixedSampleSpace → Γ} (h : B.Is Z) : Loc Z :=
-  ((ExportDependsOnTheory.locSubmoduleSize B.I).locInProof B.g).rootSharpMordellConjecture fun _ _ e => Eq.ge h e
+  ((ExportDependsOnTheory.locSubmoduleSize B.I).locInProof B.g).of_isDeterminedBy fun _ _ e => Eq.ge h e
 
 theorem coordInProof {q : ℕ} (hq : 2 ≤ q) (l : ℕ) : (FamElimInrDepNilData.cardLeMul {coordIndex q l}).Is (coordVar q l) := by
   have lt : ∀ ω : MixedSampleSpace, (ω (coordIndex q l) : ℕ) < q := fun ω => (ω (coordIndex q l)).2.trans_eq (Nat.sub_add_cancel hq)

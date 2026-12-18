@@ -13,7 +13,7 @@ import P.ClassFieldTheory.IdealLSeries.DedekindZetaExpIdentity
 import P.ClassFieldTheory.ArtinReciprocity.OneLeCardIdeal
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -149,4 +149,4 @@ theorem galModulusIdentity (hr : NumberFieldIsGaloisCondition) (hhk : NumberFiel
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

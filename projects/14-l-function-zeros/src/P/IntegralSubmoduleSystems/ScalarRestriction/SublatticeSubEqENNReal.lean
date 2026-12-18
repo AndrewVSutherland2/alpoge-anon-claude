@@ -21,7 +21,7 @@ theorem hAEq_2 (κ : Type) [Fintype κ] : isoInProof_2.J κ ((isoInProof_2.subIn
 theorem castEq_3 (t : Matrix κ ι ℤ) (A : isoInProof_2.Q.toSubmoduleSystem.Sub ι) :
     isoInProof_2.J κ (A.map t) = (isoInProof_2.J ι A).map (idealMemAdjoin ω (toidealMvPowerSeries t)) := isoInProof_2.castInProof_5 t A
 
-theorem comapSubmoduleIdentity_108 (t : Matrix κ ι ℤ) (A : isoInProof_2.Q.toSubmoduleSystem.Sub κ) :
+theorem comapIdentity_108 (t : Matrix κ ι ℤ) (A : isoInProof_2.Q.toSubmoduleSystem.Sub κ) :
     isoInProof_2.J ι (A.comap t) = (isoInProof_2.J κ A).comap (idealMemAdjoin ω (toidealMvPowerSeries t)) := isoInProof_2.matrixSub_13 t A
 
 theorem sIdentityEq_7 {A : isoInProof_2.Q.toSubmoduleSystem.Sub κ} (hA : isoInProof_2.J κ A ∈ T.C (κ × D)) (r : ℝ) :
@@ -29,8 +29,8 @@ theorem sIdentityEq_7 {A : isoInProof_2.Q.toSubmoduleSystem.Sub κ} (hA : isoInP
   classical
   exact isoInProof_2.sIdentity_21 (unfoldClosed hA (isoInProof_2.leIffLe A) r)
 
-theorem comapSubmoduleBound_13 (t : Matrix κ ι ℤ) : B.u ι ≤ (B.u κ).comap (idealMemAdjoin ω (toidealMvPowerSeries t)) :=
-  SubmoduleSystem.Sub.comapSubmoduleIff.1 (B.op (toidealMvPowerSeries t))
+theorem comapBound_13 (t : Matrix κ ι ℤ) : B.u ι ≤ (B.u κ).comap (idealMemAdjoin ω (toidealMvPowerSeries t)) :=
+  SubmoduleSystem.Sub.comapIff.1 (B.op (toidealMvPowerSeries t))
 
 theorem subMemSublatticeSub : (⊥ : isoInProof_2.Q.toSubmoduleSystem.Sub κ) ∈ sublatticeSub isoInProof_2 B κ := by
   refine ⟨?_, ?_⟩ <;> rw [isoInProof_2.botIdentity_28]
@@ -43,7 +43,7 @@ theorem sublatticeSubMembership_15 (t : Matrix κ ι ℤ) : ∀ S ∈ sublattice
 
 theorem sublatticeSubMembership_11 (t : Matrix κ ι ℤ) : ∀ S ∈ sublatticeSub isoInProof_2 B ι, ∀ S' ∈ sublatticeSub isoInProof_2 B κ, S ⊓ S'.comap t ∈ sublatticeSub isoInProof_2 B ι := by
   intro S hS S' hS'
-  refine ⟨?_, ?_⟩ <;> rw [isoInProof_2.leAntisymmLeInfEq, comapSubmoduleIdentity_108]
+  refine ⟨?_, ?_⟩ <;> rw [isoInProof_2.leAntisymmLeInfEq, comapIdentity_108]
   exacts [T.inf_comap_mem_C _ _ hS.1 _ hS'.1, ClosedBasisSubPureData.subalgebraInProof.mono B hS.2 inf_le_left]
 
 theorem relDistinct_29 (hf : 0 < f) : ∀ A ∈ sublatticeSub_2 isoInProof_2 B κ,
@@ -52,12 +52,12 @@ theorem relDistinct_29 (hf : 0 < f) : ∀ A ∈ sublatticeSub_2 isoInProof_2 B �
   rw [isoInProof_2.relIff_3 hf, isoInProof_2.relIff_3 hf, hAEq_2]
   exact ⟨B.relDistinct_20 hA.1.2, hA.2⟩
 
-theorem comapSubmoduleMembership_5 (t : Matrix κ ι ℤ) : ∀ A ∈ sublatticeSub_2 isoInProof_2 B ι, ∀ A' ∈ sublatticeSub_2 isoInProof_2 B κ, A ⊓ A'.comap t ∈ sublatticeSub_2 isoInProof_2 B ι := by
+theorem comapMembership_5 (t : Matrix κ ι ℤ) : ∀ A ∈ sublatticeSub_2 isoInProof_2 B ι, ∀ A' ∈ sublatticeSub_2 isoInProof_2 B κ, A ⊓ A'.comap t ∈ sublatticeSub_2 isoInProof_2 B ι := by
   intro A hA A' hA'
   refine ⟨sublatticeSubMembership_11 t A hA.1 A' hA'.1, ?_⟩
-  rw [isoInProof_2.leAntisymmLeInfEq, comapSubmoduleIdentity_108]
+  rw [isoInProof_2.leAntisymmLeInfEq, comapIdentity_108]
   refine ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hA.2, ?_⟩) (relBound_43 _ _ _)
-  exact ne_top_of_le_ne_top hA'.2 ((relBound_30 (comapSubmoduleBound_13 t) _).trans (MeasuredSubmoduleSystem.relBound_8 _ _ _ _))
+  exact ne_top_of_le_ne_top hA'.2 ((relBound_30 (comapBound_13 t) _).trans (MeasuredSubmoduleSystem.relBound_8 _ _ _ _))
 
 theorem hASublatticeSubMem (t : Matrix κ ι ℤ) : ∀ A ∈ sublatticeSub_2 isoInProof_2 B ι, ∀ A' ∈ sublatticeSub_2 isoInProof_2 B κ, A.map t ⊔ A' ∈ sublatticeSub_2 isoInProof_2 B κ := by
   intro A hA A' hA'
@@ -65,7 +65,7 @@ theorem hASublatticeSubMem (t : Matrix κ ι ℤ) : ∀ A ∈ sublatticeSub_2 is
   rw [isoInProof_2.leAntisymmLeIffLeEq]
   exact ne_top_of_le_ne_top hA'.2 (relBound_26 _ le_sup_right)
 
-theorem comapSubmoduleMembership_4 [DecidableEq ι] [DecidableEq κ] (t : Matrix κ ι ℤ) (s : Matrix ι κ ℤ) (h : t * s = 1) :
+theorem comapMembership_4 [DecidableEq ι] [DecidableEq κ] (t : Matrix κ ι ℤ) (s : Matrix ι κ ℤ) (h : t * s = 1) :
     (∀ A ∈ sublatticeSub_2 isoInProof_2 B ι, A.map t ∈ sublatticeSub_2 isoInProof_2 B κ) ∧ ∀ A ∈ sublatticeSub_2 isoInProof_2 B ι, A.comap s ∈ sublatticeSub_2 isoInProof_2 B κ := by
   refine ⟨fun A hA => ⟨sublatticeSubMembership_15 t A hA.1, ?_⟩, fun A hA => ⟨?_, ?_⟩⟩
   · have hle : (isoInProof_2.subInProof_41 B).pow κ ≤ ((isoInProof_2.subInProof_41 B).pow ι).map t := by
@@ -78,10 +78,10 @@ theorem comapSubmoduleMembership_4 [DecidableEq ι] [DecidableEq κ] (t : Matrix
     rw [hAEq_2, castEq_3, castEq_3, hAEq_2] at h1
     rw [castEq_3]
     exact ne_top_of_le_ne_top hA.2 (h1.trans (MeasuredSubmoduleSystem.relBound_5 _ _ _ _))
-  · rw [comapSubmoduleEqSub_6 h]
+  · rw [comapEqSub_6 h]
     exact sublatticeSubMembership_15 t _ (sublatticeSubMembership_11 _ A hA.1 ⊥ subMemSublatticeSub)
-  · rw [comapSubmoduleIdentity_108]
-    exact ne_top_of_le_ne_top hA.2 ((relBound_30 (comapSubmoduleBound_13 s) _).trans (MeasuredSubmoduleSystem.relBound_8 _ _ _ _))
+  · rw [comapIdentity_108]
+    exact ne_top_of_le_ne_top hA.2 ((relBound_30 (comapBound_13 s) _).trans (MeasuredSubmoduleSystem.relBound_8 _ _ _ _))
 
 theorem sublatticeSubBound (κ : Type) [Fintype κ] : sublatticeSub_2 isoInProof_2 B κ ≤ sublatticeSub isoInProof_2 B κ := fun _ hA => hA.1
 
@@ -115,24 +115,24 @@ theorem injectiveCastEqEq (r : ℝ) (t : Matrix κ ι ℤ) {A : isoInProof_2.Q.t
   apply (isoInProof_2.J κ).injective
   rw [sIdentityEq_3 (sublatticeSubMembership_15 t A hA), castEq_3, castEq_3, sIdentityEq_3 hA, ClosedSubmoduleSystem.mapMatrixEqUnits _ _ hA.1]
 
-theorem comapSubmoduleIdentity_70 (r : ℝ) (t : Matrix κ ι ℤ) {A : isoInProof_2.Q.toSubmoduleSystem.Sub ι} (hA : A ∈ sublatticeSub isoInProof_2 B ι)
+theorem comapIdentity_70 (r : ℝ) (t : Matrix κ ι ℤ) {A : isoInProof_2.Q.toSubmoduleSystem.Sub ι} (hA : A ∈ sublatticeSub isoInProof_2 B ι)
     {A' : isoInProof_2.Q.toSubmoduleSystem.Sub κ} (hA' : A' ∈ sublatticeSub isoInProof_2 B κ) :
     subInProof_43 isoInProof_2 r (A ⊓ A'.comap t) = subInProof_43 isoInProof_2 r A ⊓ (subInProof_43 isoInProof_2 r A').comap t := by
   apply (isoInProof_2.J ι).injective
-  rw [sIdentityEq_3 (sublatticeSubMembership_11 t A hA A' hA'), isoInProof_2.leAntisymmLeInfEq, isoInProof_2.leAntisymmLeInfEq, comapSubmoduleIdentity_108, comapSubmoduleIdentity_108, sIdentityEq_3 hA, sIdentityEq_3 hA',
-    ClosedSubmoduleSystem.comapSubmoduleIdentity_8 _ _ hA.1 hA'.1]
+  rw [sIdentityEq_3 (sublatticeSubMembership_11 t A hA A' hA'), isoInProof_2.leAntisymmLeInfEq, isoInProof_2.leAntisymmLeInfEq, comapIdentity_108, comapIdentity_108, sIdentityEq_3 hA, sIdentityEq_3 hA',
+    ClosedSubmoduleSystem.comapIdentity_8 _ _ hA.1 hA'.1]
 
 theorem subEqBot_23 (r : ℝ) : subInProof_43 isoInProof_2 r (⊥ : isoInProof_2.Q.toSubmoduleSystem.Sub κ) = ⊥ := by
   apply (isoInProof_2.J κ).injective
   rw [sIdentityEq_7 (by rw [isoInProof_2.botIdentity_28]; exact T.bot_mem' _), isoInProof_2.botIdentity_28, ClosedSubmoduleSystem.subEqBot_4]
 
-theorem comapSubmoduleIdentity_83 [DecidableEq ι] [DecidableEq κ] (r : ℝ) {t : Matrix κ ι ℤ} {s : Matrix ι κ ℤ}
+theorem comapIdentity_83 [DecidableEq ι] [DecidableEq κ] (r : ℝ) {t : Matrix κ ι ℤ} {s : Matrix ι κ ℤ}
     (h : t * s = 1) {A : isoInProof_2.Q.toSubmoduleSystem.Sub ι} (hA : A ∈ sublatticeSub isoInProof_2 B ι) :
     subInProof_43 isoInProof_2 r (A.comap s) = (subInProof_43 isoInProof_2 r A).comap s := by
-  rw [comapSubmoduleEqSub_6 h, comapSubmoduleEqSub_6 h, injectiveCastEqEq r t (sublatticeSubMembership_11 _ A hA ⊥ subMemSublatticeSub),
-    comapSubmoduleIdentity_70 r _ hA subMemSublatticeSub, subEqBot_23]
+  rw [comapEqSub_6 h, comapEqSub_6 h, injectiveCastEqEq r t (sublatticeSubMembership_11 _ A hA ⊥ subMemSublatticeSub),
+    comapIdentity_70 r _ hA subMemSublatticeSub, subEqBot_23]
 
-theorem directSumSubmodulesIdentity_18 (r : ℝ) {A : isoInProof_2.Q.toSubmoduleSystem.Sub ι} (hA : A ∈ sublatticeSub isoInProof_2 B ι) {A' : isoInProof_2.Q.toSubmoduleSystem.Sub κ}
+theorem directSumIdentity_18 (r : ℝ) {A : isoInProof_2.Q.toSubmoduleSystem.Sub ι} (hA : A ∈ sublatticeSub isoInProof_2 B ι) {A' : isoInProof_2.Q.toSubmoduleSystem.Sub κ}
     (hA' : A' ∈ sublatticeSub isoInProof_2 B κ) : subInProof_43 isoInProof_2 r (A.directSum A') = (subInProof_43 isoInProof_2 r A).directSum (subInProof_43 isoInProof_2 r A') := by
   classical
   have hC : isoInProof_2.J (ι ⊕ κ) (A.directSum A') ∈ T.C ((ι ⊕ κ) × D) := by
@@ -140,7 +140,7 @@ theorem directSumSubmodulesIdentity_18 (r : ℝ) {A : isoInProof_2.Q.toSubmodule
     exact T.map_mem_C _ _ (T.directSum_mem_C _ hA.1 _ hA'.1)
   apply (isoInProof_2.J (ι ⊕ κ)).injective
   rw [sIdentityEq_7 hC, isoInProof_2.subInProof_139, isoInProof_2.subInProof_139, sIdentityEq_3 hA, sIdentityEq_3 hA',
-    ClosedSubmoduleSystem.mapMatrixEqUnits _ _ (T.directSum_mem_C _ hA.1 _ hA'.1), ClosedSubmoduleSystem.directSumSubmodulesIdentity_7 _ hA.1 hA'.1]
+    ClosedSubmoduleSystem.mapMatrixEqUnits _ _ (T.directSum_mem_C _ hA.1 _ hA'.1), ClosedSubmoduleSystem.directSumIdentity_7 _ hA.1 hA'.1]
 
 theorem sublatticeSubIdentity_8 (s t : ℝ) (κ : Type) [Fintype κ] (A : sublatticeSub_2 isoInProof_2 B κ) :
     sublatticeSub_4 isoInProof_2 B (s + t) κ A = sublatticeSub_4 isoInProof_2 B s κ (sublatticeSub_4 isoInProof_2 B t κ A) := by

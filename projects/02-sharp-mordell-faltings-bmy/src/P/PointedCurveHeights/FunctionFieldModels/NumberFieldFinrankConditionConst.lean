@@ -7,7 +7,7 @@ open NumberField Module IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 theorem isUnitIff_3 {O κ : Type} [CommRing O] [IsLocalRing O] [Field κ] {τ : O →+* κ}
     (hτ : Function.Surjective τ) (a : O) : τ a ≠ 0 ↔ IsUnit a := by

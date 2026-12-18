@@ -12,7 +12,7 @@ public import P.GaloisPrimeEstimates.ProfileRealization.LamMatrix
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -168,4 +168,4 @@ theorem sqSqrt (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
   · intro X hX
     exact (h4 X hX).mono hFiniteDimensionalIdentity_2 (by rw [div_le_div_iff_of_pos_right (by linarith)]; norm_num)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

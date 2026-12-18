@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pi
 
 @[expose] public section
 
@@ -92,7 +92,7 @@ variable {ω : Fin n → M} {k : M → ℕ} (h : ∀ m, #(ringHomBound ω m) = k
 include hc
 
 theorem productSubmodulesProdFiberwise : ∏ i, recInProof (X := fun m => (Y m).X) (ω i) (Y (ω i)).T (fun p => η p i) =
-    (productSubmodules fun m => pow (Y m) (k m)).T ξ := by
+    (pi fun m => pow (Y m) (k m)).T ξ := by
   classical
   rw [← prod_fiberwise univ ω]
   refine prod_congr rfl fun m _ => ?_
@@ -104,7 +104,7 @@ theorem productSubmodulesProdFiberwise : ∏ i, recInProof (X := fun m => (Y m).
   exact fun e => hm e.symm
 
 theorem elimEqProductSubmodules : ∑ i, ((Y (ω i)).finsuppStrictBound + ∑ p : Σ m, (Y m).V, (η p i).elim 0 ((Y p.1).wt p.2)) =
-    (productSubmodules fun m => pow (Y m) (k m)).supportLeUniv ξ := by
+    (pi fun m => pow (Y m) (k m)).supportLeUniv ξ := by
   rw [sum_add_distrib, add_comm]
   refine congrArg₂ (· + ·) (sum_comm.trans (sum_congr rfl fun p _ => (hc p).supportEqHeight _)) ?_
   refine (sumIdentity_28 id ω fun m => (Y m).finsuppStrictBound).trans (sum_congr rfl fun m _ => ?_)

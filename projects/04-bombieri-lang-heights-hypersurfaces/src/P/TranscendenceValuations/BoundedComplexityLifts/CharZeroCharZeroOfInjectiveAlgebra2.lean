@@ -22,7 +22,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_21 (ids : AlgebraicIndependentMatrixC
   have continuousLinearMapInProof : g + 65536 ≤ U 41 g := addBound_56 40 g
   have subgroupInProof_2 := EffectiveElimination.xBound_2 20 (U 41 g)
   have sz : ∀ l, TotalDegreeCondition y (U 41 g) (Sum.elim a b l) := fun l => by
-    have := (ids K (σ ⊕ κ) τ (U 1 g) (by omega) _ y ind).2.2 (hs.mono (xBound_3 1 g)) sub l (GrpLeadingCoeffNeZeroTheory.proveClosedDistanceConstraintsIff.2 (al l))
+    have := (ids K (σ ⊕ κ) τ (U 1 g) (by omega) _ y ind).2.2 (hs.mono (xBound_3 1 g)) sub l (GrpLeadingCoeffNeZeroTheory.relAlgClosureIff.2 (al l))
     rwa [addIdentity_141] at this
   have key : ∀ i, a i ≠ 0 → ∃ R : MvPolynomial κ ℤ, Bounded (EffectiveElimination.T 20 (EffectiveElimination.T 20 (U 41 g))) R ∧
       aeval (fun l => b l / a i) R = 0 ∧ R.coeff 0 ≠ 0 := fun i hi =>

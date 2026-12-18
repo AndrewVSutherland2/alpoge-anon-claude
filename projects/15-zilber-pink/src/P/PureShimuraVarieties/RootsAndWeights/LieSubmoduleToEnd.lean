@@ -2,7 +2,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.MapLieSubLie
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.X
+namespace PureShimura.MatrixLieAlgebras.X
 open LieAlgebra LieModule Module
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {𝔲 V : Type} [LieRing 𝔲] [LieAlgebra ℂ 𝔲] [AddCommGroup V] [Module ℂ V] [LieRingModule 𝔲 V] [LieModule ℂ 𝔲 V]
@@ -170,4 +170,4 @@ theorem inlIdentity [IsKilling ℂ 𝔲] (r : subringPadicAlgCl 𝔥) (i : ∀ y
   exact sub_eq_zero.1 (i _ g ((smul_eq_zero.1 ((two_smul ℂ _).trans (neg_eq_iff_add_eq_zero.1 this))).resolve_left
     two_ne_zero)) ▸ k
 
-end PureShimura.BinaryPolynomialImpl.X
+end PureShimura.MatrixLieAlgebras.X

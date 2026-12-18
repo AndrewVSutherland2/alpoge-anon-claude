@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 import P.EllipticTranscendence.IsogenyEstimates.TaylorExpansion
 import P.EllipticTranscendence.IsogenyEstimates.AddValuationWithTop
@@ -23,8 +23,8 @@ theorem coreInProof_89 : G.NumberFieldHeightCondition_10 := by
   rw [hvImpl, ← Height.logHeight_fun_mul_eq hy hq]
   exact Height.logHeight_comp_le f _
 
-theorem affineHeightEqZero_2 {F : Type} [Field F] [CharZero F] {x : F} (hx : ¬ IsIntegral ℚ x) : affineHeightImpl x = 0 := by
-  simp [affineHeightImpl, absLogHeight₁, absMulHeight₁, hx]
+theorem affineHeightEqZero_2 {F : Type} [Field F] [CharZero F] {x : F} (hx : ¬ IsIntegral ℚ x) : absoluteLogHeight x = 0 := by
+  simp [absoluteLogHeight, absLogHeight₁, absMulHeight₁, hx]
 
 theorem isIntegralHaveI : G.CharZeroAffineHeightCondition := by
   intro F _ _ x
@@ -47,8 +47,8 @@ theorem isIntegralHaveI : G.CharZeroAffineHeightCondition := by
     have hd : (0 : ℝ) < (Module.finrank ℚ ℚ⟮x⟯ : ℝ) := by exact_mod_cast Module.finrank_pos
     constructor
     · rw [a1, a2]
-      have : (Module.finrank ℚ ℚ⟮x⟯ : ℝ) * affineHeightImpl (1 - AdjoinSimple.gen ℚ x) ≤
-          (Module.finrank ℚ ℚ⟮x⟯ : ℝ) * (affineHeightImpl (AdjoinSimple.gen ℚ x) + Real.log 2) := by linarith
+      have : (Module.finrank ℚ ℚ⟮x⟯ : ℝ) * absoluteLogHeight (1 - AdjoinSimple.gen ℚ x) ≤
+          (Module.finrank ℚ ℚ⟮x⟯ : ℝ) * (absoluteLogHeight (AdjoinSimple.gen ℚ x) + Real.log 2) := by linarith
       exact le_of_mul_le_mul_left this hd
     · rw [a1, a3]
       exact (mul_left_cancel₀ hd.ne' b3Impl).symm

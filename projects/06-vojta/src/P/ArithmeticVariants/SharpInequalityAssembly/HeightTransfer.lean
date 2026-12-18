@@ -42,7 +42,7 @@ def EtaleCoordinatesDerivationCondition_2 : Prop := ∀ (γ ι κ F : Type) [Fin
     (y : ι → E), Module.finrank F E ≤ arithmeticInProof_13 M g ^ M ∧ (∀ l, ht (y l) ≤ arithmeticInProof_13 M g ^ 3 * (1 + ∑ j, ht (c j))) ∧
       ∀ i, aeval (Sum.elim (algebraMap F E ∘ c) y) (Y i) = 0
 
-def HeightTransferImpl : Prop := ∀ (σ γ ι κ κ' : Type) [Fintype γ] [Fintype ι] [Fintype κ] [Fintype κ'] (M g : ℕ)
+def SolvabilitySpecializes : Prop := ∀ (σ γ ι κ κ' : Type) [Fintype γ] [Fintype ι] [Fintype κ] [Fintype κ'] (M g : ℕ)
   (V : κ' → MvPolynomial (σ ⊕ γ) ℤ) (Y : κ → MvPolynomial (γ ⊕ ι) ℤ), card γ ≤ M → card ι ≤ M →
   (∀ i, Bounded g (V i)) → (∀ i, Bounded g (Y i)) →
   (∀ (Ω : Type) [Field Ω] [CharZero Ω] [IsAlgClosed Ω] (t : σ → Ω) (c : γ → Ω), AlgebraicIndependent ℚ t →
@@ -53,6 +53,6 @@ def HeightTransferImpl : Prop := ∀ (σ γ ι κ κ' : Type) [Fintype γ] [Fint
 def LiftConditionHeightTransferCondition : Prop := InfiniteIsDomainCondition → PrimeCharPCondition_16 → InfiniteMvPolynomialCondition
 def LiftConditionHeightTransferCondition_2 : Prop := InfiniteMvPolynomialCondition → CharZeroIsAlgClosedCondition_29
 def LiftCondition_19 : Prop := CharZeroIsAlgClosedCondition_29 → EtaleCoordinatesDerivationCondition_2
-def HeightTransferCondition : Prop := CharZeroIsAlgClosedCondition_29 → HeightTransferImpl
+def HeightTransferCondition : Prop := CharZeroIsAlgClosedCondition_29 → SolvabilitySpecializes
 
 end Arithmetic.PolynomialElimination

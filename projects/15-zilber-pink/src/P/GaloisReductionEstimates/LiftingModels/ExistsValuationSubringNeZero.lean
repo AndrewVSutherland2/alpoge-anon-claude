@@ -4,8 +4,8 @@ public import P.GaloisReductionEstimates.LiftingModels.TopToExt
 public import P.GaloisReductionEstimates.LiftingModels.ResTop
 import P.GaloisReductionEstimates.LiftingModels.HuMove
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
-import P.GaloisReductionEstimates.EquivariantFamilies.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
+import P.GaloisReductionEstimates.EquivariantFamilies.EntropyDistBound
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -16,8 +16,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -85,10 +85,10 @@ theorem existsValuationSubringNeZero_2 (hH : NeZeroMeasurableConditionCondition 
       exact ((iffCardSubmoduleIndep (E := fun α : {α // α ≠ α₀} => Ls α.1)).mp hConstantZeroIdentity).1 ⟨α, hα⟩
   set y := K.U.rationalPointEqOne N hN submoduleExpIdentity_33 with hy
   have minpolyInProof_4 : IsPolarToInvariants y := by
-    rw [hy]; unfold ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NeZeroCardLogPartData.rationalPointEqOne
+    rw [hy]; unfold ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NeZeroCardLogPartData.rationalPointEqOne
     exact matrixConditionSpan w _ fun α _ => (K.U.idealUpdateMembership α (N α) _ _).topInProof_2 (submoduleExpIdentity_33 α) (hunif α)
   have nonnegativeGt : ResidueGeometry.IsFixedByStabilizer T y := by
-    rw [hy]; unfold ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NeZeroCardLogPartData.rationalPointEqOne
+    rw [hy]; unfold ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NeZeroCardLogPartData.rationalPointEqOne
     exact submoduleMatrixGtSpan w _ fun α _ =>
       ((K.U.idealUpdateMembership α (N α) _ _).fix (submoduleExpIdentity_33 α) (hunif α)).mono (fun o o' h => congrFun h α)
   have htop : B.top w.W = entropyFiltration w.W X := FamElimInrDepNilData.Is.top (W := w.W) hBX
@@ -106,4 +106,4 @@ theorem existsValuationSubringNeZero_2 (hH : NeZeroMeasurableConditionCondition 
   rw [matrixIdentity y, hk.2.1] at this
   exact this.le
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory

@@ -57,7 +57,7 @@ theorem submoduleSystemBound_5 (homogeneousComponentMemMove : IsCoprimeMatrixCon
     rw [hfieldImpl, SubmoduleSystem.Sub.hIdentity]
   have hSubmoduleSystemIdentity_2 : (S ⊓ SubmoduleSystem.Sub.comap (mvPolynomialFractionRing t) (⊥ : A.M.Sub Unit)).map (mvPolynomialFractionRing (m (j + 1))) =
       S₁ ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F e₀) (⊥ : A.M.Sub Unit) := by
-    rw [hfieldImpl, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapSubmoduleIdentity_2]
+    rw [hfieldImpl, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapIdentity_2]
   have hS := himageInProof.1.hMulIdentity_2 q (m (j + 1)) (m' (j + 1)) S n hinv matrixCondition_91
   have hK := himageInProof.1.hMulIdentity_2 q (m (j + 1)) (m' (j + 1)) (S ⊓ SubmoduleSystem.Sub.comap (mvPolynomialFractionRing t) (⊥ : A.M.Sub Unit)) n
     hinv matrixCondition_91

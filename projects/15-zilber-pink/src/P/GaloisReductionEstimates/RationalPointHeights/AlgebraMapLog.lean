@@ -7,7 +7,7 @@ public import P.GaloisReductionEstimates.RationalPointHeights.UnionEqNumberField
 public import P.GaloisReductionEstimates.RationalPointHeights.MonoSubsetUnionLeft
 public import P.GaloisReductionEstimates.LiftingModels.EqvPiFinTwoEquiv
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant
@@ -18,7 +18,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
@@ -141,4 +141,4 @@ theorem algebraMapLog_2 (hX : IsUniformLocal fun o i => X i o) {submoduleSubfiel
   linarith [key, h1, h2, h3, h4, h5, h6Impl]
 
 end AdjoinMembershipNeZeroScData
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -2,7 +2,7 @@ module
 public import P.GaloisPrimeEstimates.DigitExpansions.Submodule
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MoveMulUnionComm
 public import P.Framework.PointHyperplaneModels.SpectralRepresentations.PowLeCard
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 namespace ArithmeticProofFramework.ZerosVariant
 end ArithmeticProofFramework.ZerosVariant

@@ -441,7 +441,7 @@ theorem coverInverse : MonotoneConditionCondition_2 := by
       rw [map_sub, map_mul, map_one, toRingHomEqEvalDerivation, aeval_X]
       exact sub_eq_zero.2 (inv_mul_cancel₀ hW'))
     rwa [map_sub, map_mul, map_one, toRingHomEqEvalDerivation, aeval_X, sub_eq_zero] at h
-  have theoremProved : AevalConditionIsUnitCondition 𝓜 (evalEqZero_4 c) := by
+  have argumentInProof_162 : AevalConditionIsUnitCondition 𝓜 (evalEqZero_4 c) := by
     intro S _ c'' T Θ v' hc hu hΘ hvImpl
     refine ⟨IsUnit.of_mul_eq_one_right _ (hdiff S c'' T Θ v' hc hu hΘ hvImpl), fun f => ?_,
       hcoord S c'' T Θ v' hc hu hΘ hvImpl, ?_, fun β hβ => absurd (Subsingleton.elim β ()) hβ⟩
@@ -485,7 +485,7 @@ theorem coverInverse : MonotoneConditionCondition_2 := by
       omega
     · simp only [Finset.card_univ, Fintype.card_coe]
       exact Nat.mul_le_mul_right _ (by omega)
-  refine ⟨Φ, inferInstance, 𝓜, Subtype.val, co, sym, ⟨theoremProved, complete, bounded⟩, rfl,
+  refine ⟨Φ, inferInstance, 𝓜, Subtype.val, co, sym, ⟨argumentInProof_162, complete, bounded⟩, rfl,
     ⟨isUnit_iff_ne_zero.2 hValueNeZero_26, hEvalDerivationEqZero, hgen⟩, rfl, ?_⟩
   intro S _ c'' T Θ v' hc ⟨hu, hΘ, hvImpl⟩
   refine ⟨funext (hcoord S c'' T Θ v' hc hu hΘ hvImpl), fun f => ⟨?_, ?_⟩, fun h hh => ?_⟩

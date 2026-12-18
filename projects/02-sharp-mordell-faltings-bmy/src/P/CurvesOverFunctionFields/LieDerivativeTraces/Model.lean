@@ -112,7 +112,7 @@ def LiftEtaleCoordinatesCondition : Prop := NodeCondition → FamCardCondition
 def DistConditionCondition_3 : Prop := DistCondition
 def RegularModelCondition : Prop := IsClosedIsOpenCondition → PlaceCondition_10 → FlatComapBoundMemSpanData → PlaceValuationIdentityCondition_11 → Sub → ModelInProof
 def ContainsSpecialLinearCondition_6 : Prop := NodeCondition → ModelInProof → FamCardCondition → FrameCondition_18 → GenusCondition_14 → ArithmeticCondition_685 → GenusConditionGenusCondition_5 → GenusConditionPlaceCondition →
-  ArithmeticCondition_681 → ContainsSpecialLinearImpl
-def AbcRelativeFixedDegreeCondition : Prop := NodeCondition → ModelInProof → DistCondition → FrameCondition_18 → GenusCondition_14 → ArithmeticCondition_685 → PrimeCharPCondition
+  ArithmeticCondition_681 → ModuliHeightBound
+def ModuliFieldDescentOfSteps : Prop := NodeCondition → ModelInProof → DistCondition → FrameCondition_18 → GenusCondition_14 → ArithmeticCondition_685 → PrimeCharPCondition
 
 end Arithmetic.ModuliHeights.ArithmeticActionCondition

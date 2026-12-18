@@ -55,7 +55,7 @@ theorem derivationEqTop (auImpl : SiegelModularVarieties.F.SubfieldCountableCond
   rw [show pderiv none (rename (Option.map e) (p j)) = _ from pderiv_rename (Option.map_injective e.injective) none _, w] at z
   exact z ▸ o (r2 j) _
 
-theorem aevalEqSpan (p1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) (p2 : SiegelModularVarieties.IntegralClosureBounds.BinaryPolynomialImpl) : ProofCondition := by
+theorem aevalEqSpan (p1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) (p2 : SiegelModularVarieties.IntegralClosureBounds.GrowthBoundOfCoeffBound) : ProofCondition := by
   rintro s κ _ η _ R g n ⟨algebraicIndependentElim, eq⟩ ι _ π I rfl x hx ind
   obtain ⟨S, G, h, H⟩ := spec AlgebraicNumbersImpl (ξ := η ∘ π) (x := x) fun P u => (aeval_map_algebraMap ℂ x P).symm.trans (hx _ (Ideal.subset_span
     ⟨fun m => coeff_map (algebraMap AlgebraicNumbersImpl ℂ) P m ▸ (P.coeff m).2, (aeval_map_algebraMap ℂ _ P).trans u⟩))

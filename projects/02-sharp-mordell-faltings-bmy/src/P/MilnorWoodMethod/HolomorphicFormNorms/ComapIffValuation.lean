@@ -7,9 +7,9 @@ namespace Arithmetic.MilnorWood.FormsL2Norm
 
 open MeasureTheory Set Filter Topology Metric Polynomial
 open scoped LaurentSeries ENNReal ComplexOrder
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
 
 namespace hVHG
@@ -34,7 +34,7 @@ theorem leadIdentity_3 {x y : ℂ⸨X⸩} {n n' : ℤ} {a b : ℂ} (hx : ∀ m <
   refine ⟨fun m hm => HahnSeries.coeff_eq_zero_of_lt_order (by rw [hxy, hSubringIdentity_2, matrixIndicatorIdentity]; exact hm), ?_⟩
   rw [← hSubringIdentity_2, ← matrixIndicatorIdentity, HahnSeries.coeff_mul_order_add_order, hl]
 
-theorem coeffEqOne_9 {φ : ℂ⸨X⸩} {k : ℕ} (h : GenusImpl.CoeffCondition_2 k φ) (m : ℕ) :
+theorem coeffEqOne_9 {φ : ℂ⸨X⸩} {k : ℕ} (h : PointedCurveNormalForms.CoeffCondition_2 k φ) (m : ℕ) :
     (∀ n < -(k * m : ℤ), (φ ^ m).coeff n = 0) ∧ (φ ^ m).coeff (-(k * m : ℤ)) = 1 := by
   induction m with
   | zero =>
@@ -52,7 +52,7 @@ theorem algebraMapEqCoeff_7 (r : ℂ) (y : ℂ⸨X⸩) (n : ℤ) :
     (algebraMap ℂ ℂ⸨X⸩ r * y).coeff n = r * y.coeff n := by
   simp [HahnSeries.algebraMap_apply']
 
-theorem mvPolynomialNeZero {φ : ℂ⸨X⸩} {k : ℕ} (h : GenusImpl.CoeffCondition_2 k φ) (hk : 0 < k) {D : ℂ[X]}
+theorem mvPolynomialNeZero {φ : ℂ⸨X⸩} {k : ℕ} (h : PointedCurveNormalForms.CoeffCondition_2 k φ) (hk : 0 < k) {D : ℂ[X]}
     (hD : D ≠ 0) : aeval φ D ≠ 0 := by
   intro h0
   have hc := congrArg (fun y : ℂ⸨X⸩ => y.coeff (-(k * D.natDegree : ℤ))) h0
@@ -69,7 +69,7 @@ theorem mvPolynomialNeZero {φ : ℂ⸨X⸩} {k : ℕ} (h : GenusImpl.CoeffCondi
     rw [(coeffEqOne_9 h i).1 (-(k * D.natDegree : ℤ)) (by omega), mul_zero]
   · intro hn; exact absurd (Finset.mem_range.2 (Nat.lt_succ_self _)) hn
 
-theorem orderIdentity_11 {φ : ℂ⸨X⸩} {k : ℕ} (h : GenusImpl.CoeffCondition_2 k φ) : φ.order = -(k : ℤ) :=
+theorem orderIdentity_11 {φ : ℂ⸨X⸩} {k : ℕ} (h : PointedCurveNormalForms.CoeffCondition_2 k φ) : φ.order = -(k : ℤ) :=
   orderIdentity_6 h.2 (by rw [h.1]; exact one_ne_zero)
 
 
@@ -93,7 +93,7 @@ theorem aIdentityEqOne {g : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g}
     have e : ((aIdentity C a : ℤ) - 1).natAbs + 1 = aIdentity C a := by omega
     rw [e, hV.zero _ hMatrixBound, if_pos rfl, HahnSeries.coeff_zero, sub_zero]
 
-theorem hahnSeriesEqPow {μ : ℂˣ} {Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩} (hch : GenusImpl.CoeffCondition_4 μ Φ) {y : ℂ⸨X⸩} {n : ℤ}
+theorem hahnSeriesEqPow {μ : ℂˣ} {Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩} (hch : PointedCurveNormalForms.CoeffCondition_4 μ Φ) {y : ℂ⸨X⸩} {n : ℤ}
     (hy : ∀ m < n, y.coeff m = 0) (hynImpl : y.coeff n = 1) :
     (∀ m < n, (Φ y * aevalEqPolynomial (Φ (HahnSeries.single 1 1))).coeff m = 0) ∧
       (Φ y * aevalEqPolynomial (Φ (HahnSeries.single 1 1))).coeff n = ((μ ^ (n + 1) : ℂˣ) : ℂ) := by
@@ -114,8 +114,8 @@ theorem hahnSeriesEqPow {μ : ℂˣ} {Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩} (h
   refine ⟨this.1, ?_⟩
   rw [this.2, ← Units.val_mul, ← zpow_add]
 
-theorem orderIdentity_31 {μ : ℂˣ} {Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩} (hch : GenusImpl.CoeffCondition_4 μ Φ) {y : ℂ⸨X⸩} {k : ℕ}
-    (hy : GenusImpl.CoeffCondition_2 k y) : (Φ y).order = -(k : ℤ) := by
+theorem orderIdentity_31 {μ : ℂˣ} {Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩} (hch : PointedCurveNormalForms.CoeffCondition_4 μ Φ) {y : ℂ⸨X⸩} {k : ℕ}
+    (hy : PointedCurveNormalForms.CoeffCondition_2 k y) : (Φ y).order = -(k : ℤ) := by
   obtain ⟨h1, h2⟩ := hch _ y hy.2
   exact orderIdentity_6 h1 (by rw [h2, hy.1, mul_one]; exact Units.ne_zero _)
 
@@ -254,20 +254,20 @@ theorem derivIdentity {A : Subalgebra ℂ ℂ⸨X⸩} {k : ℕ} {φ f : A} {u : 
   rw [(hmem z).2]
   rfl
 
-theorem isDedekindDomainNeIsIntegral (hL : ModelCondition) (hE : DegreeMvPolynomialCondition) (hF : SpaceContinuousOnCondition) (hD : AddSubgroupRangeConditionCondition) (hFE : SubalgebraCoeffConditionCondition_4)
+theorem exists_posDef_l2Norm_eq (hL : ModelCondition) (hE : DegreeMvPolynomialCondition) (hF : SpaceContinuousOnCondition) (hD : AddSubgroupRangeConditionCondition) (hFE : SubalgebraCoeffConditionCondition_4)
     {g : ℕ} (C : MvPolynomialPolynomialConstBallData ℂ g) (hV : C.IsAdmissibleImpl) (hI : IsIntegrallyClosed C.ring) :
     ∃ (φ : C.ring) (D : ℂ[X]) (a : Fin g → C.ring), φ.1.order < 0 ∧
       (∀ c : Fin g → ℂ, SubmoduleFinrankBoundCondition φ (∑ i, c i • a i) D (∑ i, c i • subringMembership C i)) ∧
       ∃ H : Matrix (Fin g) (Fin g) ℂ, H.PosDef ∧ ∀ c : Fin g → ℂ,
         ballDetIdentity φ (∑ i, c i • a i) D = ENNReal.ofReal (star c ⬝ᵥ H.mulVec c).re := by
   have extInProof_5 := hE.leadingInProof g ℂ C hV
-  have hmem : ∀ j ≥ 2 * g, C.f j ∈ C.ring ∧ GenusImpl.CoeffCondition_2 j (C.f j) := fun j hj =>
+  have hmem : ∀ j ≥ 2 * g, C.f j ∈ C.ring ∧ PointedCurveNormalForms.CoeffCondition_2 j (C.f j) := fun j hj =>
     (extInProof_5.2.2.2.1 j hj (C.f j)).2 ⟨0, by simp [PointedCurveAlgebra.shift]⟩
   have hk : 0 < 2 * g + 1 := by omega
   let φ : C.ring := ⟨C.f (2 * g + 1), (hmem _ (by omega)).1⟩
   let f : C.ring := ⟨C.f (2 * g + 1 + 1), (hmem _ (by omega)).1⟩
-  have measurableInProof_43 : GenusImpl.CoeffCondition_2 (2 * g + 1) φ.1 := (hmem _ (by omega)).2
-  have hfm : GenusImpl.CoeffCondition_2 (2 * g + 1 + 1) f.1 := (hmem _ (by omega)).2
+  have measurableInProof_43 : PointedCurveNormalForms.CoeffCondition_2 (2 * g + 1) φ.1 := (hmem _ (by omega)).2
+  have hfm : PointedCurveNormalForms.CoeffCondition_2 (2 * g + 1 + 1) f.1 := (hmem _ (by omega)).2
   have hOrderDistinct := hE.arithmeticCondition_3.1 g C hV
   obtain ⟨-, ⟨c0, hc0, -⟩, -, hSLeUniv⟩ := hE.leadingInProof_2 C.ring g (2 * g + 1) φ f hOrderDistinct hk measurableInProof_43 hfm
   let u : ComputableIrreducibleCondition (2 * g + 1) 0 := (c0, fun i => i.elim0)
@@ -426,7 +426,7 @@ theorem unfoldPtsEq {A A' : Subalgebra ℂ ℂ⸨X⸩} (e : A ≃ₐ[ℂ] A') (�
   exact Eq.trans (tsum_congr fun x => rfl)
     (q.tsum_eq (fun x : PointedCurveAlgebra.pts φ T => ‖x.1 a / D.eval T‖ₑ ^ 2))
 
-theorem orderIdentity_24 {μ : ℂˣ} {Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩} (hch : GenusImpl.CoeffCondition_4 μ Φ) {y : ℂ⸨X⸩}
+theorem orderIdentity_24 {μ : ℂˣ} {Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩} (hch : PointedCurveNormalForms.CoeffCondition_4 μ Φ) {y : ℂ⸨X⸩}
     (hy : y ≠ 0) : (Φ y).order = y.order := by
   obtain ⟨h1, h2⟩ := hch y.order y (fun m hm => HahnSeries.coeff_eq_zero_of_lt_order hm)
   refine orderIdentity_6 h1 ?_
@@ -440,7 +440,7 @@ theorem matrixGt_40 (hL : ModelCondition) (hE : DegreeMvPolynomialCondition) (hF
     (μ : ℂˣ) (Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩) (H H' : Matrix (Fin g) (Fin g) ℂ) (hX : C.ValuationSubringMvPolynomial)
     (hV' : C'.IsAdmissibleImpl) (hIso : C.subsemiringDep C' μ Φ) (hG : PosDefOrderCondition C H) (hG' : PosDefOrderCondition C' H') :
     H.det.re * ‖adjugateEqPerm C' C‖ ^ 2 = ‖(μ : ℂ)‖ ^ (2 * ∑ a, aIdentity C a) * H'.det.re := by
-  obtain ⟨φ, D, a, hordImpl, hrep, -, -, -⟩ := isDedekindDomainNeIsIntegral hL hE hF hD hFE C hV hI
+  obtain ⟨φ, D, a, hordImpl, hrep, -, -, -⟩ := exists_posDef_l2Norm_eq hL hE hF hD hFE C hV hI
   obtain ⟨hδ, hexpImpl, ⟨-, hmono, hrange⟩, hiso⟩ := hF g C hV
   obtain ⟨-, hRingOfIntegersIdentity, -, -⟩ := hF g C' hV'
   obtain ⟨hderImpl, hfo⟩ := hiso C' μ Φ hIso
@@ -533,7 +533,7 @@ theorem hVHG : ArithmeticHyperbolicCondition_11 := by
   intro hL hE hF hD hFE hInv g C hV hI
   refine ⟨?_, fun C' μ Φ H H' hX hV' hIso hG hG' =>
     hVHG.matrixGt_40 hL hE hF hD hFE C hV hI C' μ Φ H H' hX hV' hIso hG hG'⟩
-  obtain ⟨φ, D, a, hordImpl, hrep, H, hH, residueEqZero_2⟩ := hVHG.isDedekindDomainNeIsIntegral hL hE hF hD hFE C hV hI
+  obtain ⟨φ, D, a, hordImpl, hrep, H, hH, residueEqZero_2⟩ := hVHG.exists_posDef_l2Norm_eq hL hE hF hD hFE C hV hI
   refine ⟨H, hH, fun c φ' a' D' hφ' hr => ?_⟩
   rw [← residueEqZero_2 c]
   exact hInv C.ring g φ' a' φ (∑ i, c i • a i) D' D _ (hE.arithmeticCondition_3.1 g C hV) hI hφ' hordImpl hr (hrep c)

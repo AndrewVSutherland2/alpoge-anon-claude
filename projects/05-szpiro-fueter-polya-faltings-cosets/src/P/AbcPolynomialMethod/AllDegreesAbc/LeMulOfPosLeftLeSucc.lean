@@ -182,8 +182,8 @@ theorem aevalEqEval_11 {ι : Type} (z : ι → ℤ) (U : MvPolynomial ι ℤ) :
 section NumberFieldLogHeightCondition
 
 theorem powLePowRightLeTransLe {ι : Type} (n k : ℕ) (τ : ι → ℝ) (hτ : ∀ l, τ l ≤ 1 / 4) (l : ι) :
-    zilberPinkHeightsIdentity n k τ l ≤ (n + 1) * k ^ 2 := by
-  unfold zilberPinkHeightsIdentity
+    varWeight n k τ l ≤ (n + 1) * k ^ 2 := by
+  unfold varWeight
   rw [Nat.ceil_le]
   unfold mvPolynomialSupport
   push_cast
@@ -257,14 +257,14 @@ theorem mvPolynomialInProof_797 {n s k AevalIdentitySubmoduleSystem Q' : ℕ} {J
     push_cast
     nlinarith
   have hLogEqMulLeMulOfNonnegLeft : (Q' : ℝ) * Real.log 2 ≤ J := (mul_le_mul_of_nonneg_left differentiableOnEqExp hAevalGtElim).trans (by linarith)
-  have realInProof_51 : ∀ l, zilberPinkHeightsIdentity n k τ l ≤ (n + 1) * k ^ 2 := powLePowRightLeTransLe n k τ (fun l => (hC.1 l).2)
+  have realInProof_51 : ∀ l, varWeight n k τ l ≤ (n + 1) * k ^ 2 := powLePowRightLeTransLe n k τ (fun l => (hC.1 l).2)
   have hdegImpl := powBoundInProof_1380 hk hnk
   have h2 := unfoldOneLePowLe hk
   have hcoefImpl : ∀ P : MvPolynomial ι ℤ, CharZeroCondition k AevalIdentitySubmoduleSystem J P → ∀ a, (Q' : ℝ) * intLogHeight (P.coeff a) ≤ J := fun P hP a =>
     (mul_le_mul_of_nonneg_right (by exact_mod_cast hQ) (valueNonneg_15 _)).trans (hP.2 a)
   have hhom : ∀ P : MvPolynomial ι ℤ, CharZeroCondition k AevalIdentitySubmoduleSystem J P →
-      (hom (φ := φ) (s := s) (zilberPinkHeightsIdentity n k τ) (supportSup (zilberPinkHeightsIdentity n k τ) P) P).totalDegree ≤ traceEqMul k ∧
-      ∀ m, (Q' : ℝ) * intLogHeight ((hom (φ := φ) (s := s) (zilberPinkHeightsIdentity n k τ) (supportSup (zilberPinkHeightsIdentity n k τ) P) P).coeff m) ≤ J :=
+      (hom (φ := φ) (s := s) (varWeight n k τ) (supportSup (varWeight n k τ) P) P).totalDegree ≤ traceEqMul k ∧
+      ∀ m, (Q' : ℝ) * intLogHeight ((hom (φ := φ) (s := s) (varWeight n k τ) (supportSup (varWeight n k τ) P) P).coeff m) ≤ J :=
     fun P hP => ⟨(totalDegreeSupportRename _ _ _ hP.1).trans ((Nat.add_le_add_left (supportSupLeMul _ realInProof_51 _ hP.1) k).trans hdegImpl),
       coeffCoeffUnfold _ _ _ hJ0Impl (hcoefImpl P hP)⟩
   rcases i with i | ⟨⟨j, f⟩, a⟩
@@ -273,10 +273,10 @@ theorem mvPolynomialInProof_797 {n s k AevalIdentitySubmoduleSystem Q' : ℕ} {J
   · obtain ⟨hd, hc⟩ := hhom _ ((hC.2.2 j j.isLt).1 f).1
     fin_cases a
     · show CharZeroCondition (traceEqMul k) Q' (mvPolynomialSupport_2 k * J)
-        (hom (zilberPinkHeightsIdentity n k τ) (supportSup (zilberPinkHeightsIdentity n k τ) (u j f)) (u j f) - X (inrInProof j f 0) * X (inrInProof j f 1))
+        (hom (varWeight n k τ) (supportSup (varWeight n k τ) (u j f)) (u j f) - X (inrInProof j f 0) * X (inrInProof j f 1))
       refine ⟨(totalDegree_sub _ _).trans (max_le hd ((mvPolynomialBound_6 _ _).trans h2)), fun m => ?_⟩
       have h1 := mul_le_mul_of_nonneg_left (coeffBound_12
-        (hom (φ := φ) (s := s) (zilberPinkHeightsIdentity n k τ) (supportSup (zilberPinkHeightsIdentity n k τ) (u j f)) (u j f)) (inrInProof j f 0) (inrInProof j f 1) m) hAevalGtElim
+        (hom (φ := φ) (s := s) (varWeight n k τ) (supportSup (varWeight n k τ) (u j f)) (u j f)) (inrInProof j f 0) (inrInProof j f 1) m) hAevalGtElim
       have h4 := hc m
       nlinarith
     · show CharZeroCondition (traceEqMul k) Q' (mvPolynomialSupport_2 k * J) (X (inrInProof j f 2) * X aevalIff_5 + X (inrInProof j f 3) * X (inrInProof j f 0) - 1)
@@ -294,21 +294,21 @@ theorem aevalEqZero_179 {n s k AevalIdentitySubmoduleSystem : ℕ} {J : ℝ} {z 
     aeval (fun l => (y' n k q J z u l : ℚ) / (q : ℚ) ^ e' n k q J τ z u l) (mvPolynomialInProof_53 n k τ ρ u i) = 0 := by
   have hq0Impl : (q : ℚ) ≠ 0 := by exact_mod_cast hq.ne_zero
   set x : ArithmeticCarrier ι φ s → ℚ := fun l => (y' n k q J z u l : ℚ) / (q : ℚ) ^ e' n k q J τ z u l
-  have hx : ∀ i, x (Sum.inl i) = (z i : ℚ) * x aevalIff_5 ^ zilberPinkHeightsIdentity n k τ i := by
+  have hx : ∀ i, x (Sum.inl i) = (z i : ℚ) * x aevalIff_5 ^ varWeight n k τ i := by
     intro i
-    show (z i : ℚ) / (q : ℚ) ^ (logMvPolynomial n k q J * zilberPinkHeightsIdentity n k τ i) =
-      (z i : ℚ) * (((1 : ℤ) : ℚ) / (q : ℚ) ^ logMvPolynomial n k q J) ^ zilberPinkHeightsIdentity n k τ i
+    show (z i : ℚ) / (q : ℚ) ^ (logMvPolynomial n k q J * varWeight n k τ i) =
+      (z i : ℚ) * (((1 : ℤ) : ℚ) / (q : ℚ) ^ logMvPolynomial n k q J) ^ varWeight n k τ i
     rw [pow_mul, Int.cast_one, div_pow, one_pow, mul_one_div]
   rcases i with i | ⟨⟨j, f⟩, a⟩
-  · show aeval x (hom (zilberPinkHeightsIdentity n k τ) (supportSup (zilberPinkHeightsIdentity n k τ) (ρ i)) (ρ i)) = 0
+  · show aeval x (hom (varWeight n k τ) (supportSup (varWeight n k τ) (ρ i)) (ρ i)) = 0
     rw [aevalIdentity_98 _ _ _ x (fun i => (z i : ℚ)) hx (fun a ha => finsuppLeSupportSup _ _ ha), aevalEqEval_11,
       (hC.2.1 i).2, Int.cast_zero, mul_zero]
   · have hu := ((hC.2.2 j j.isLt).1 f).2.2.1
     fin_cases a
-    · show aeval x (hom (zilberPinkHeightsIdentity n k τ) (supportSup (zilberPinkHeightsIdentity n k τ) (u j f)) (u j f) - X (inrInProof j f 0) * X (inrInProof j f 1)) = 0
+    · show aeval x (hom (varWeight n k τ) (supportSup (varWeight n k τ) (u j f)) (u j f) - X (inrInProof j f 0) * X (inrInProof j f 1)) = 0
       rw [map_sub, map_mul, aeval_X, aeval_X,
         aevalIdentity_98 _ _ _ x (fun i => (z i : ℚ)) hx (fun a ha => finsuppLeSupportSup _ _ ha), aevalEqEval_11]
-      exact powEqZero_68 q (logMvPolynomial n k q J) (ijImpl q z u j f) (supportSup (zilberPinkHeightsIdentity n k τ) (u j f)) hq0Impl _
+      exact powEqZero_68 q (logMvPolynomial n k q J) (ijImpl q z u j f) (supportSup (varWeight n k τ) (u j f)) hq0Impl _
     · show aeval x (X (inrInProof j f 2) * X aevalIff_5 + X (inrInProof j f 3) * X (inrInProof j f 0) - 1) = 0
       rw [map_sub, map_add, map_mul, map_mul, aeval_X, aeval_X, aeval_X, aeval_X, map_one]
       exact powEqZero_43 q (logMvPolynomial n k q J) (ijImpl q z u j f) hq0Impl _ hu.ne'

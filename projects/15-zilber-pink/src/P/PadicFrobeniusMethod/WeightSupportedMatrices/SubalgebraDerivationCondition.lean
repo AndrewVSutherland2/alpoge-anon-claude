@@ -26,10 +26,10 @@ def SubLieCondition : Prop := ∀ n (L : LieLattice n), (isKillingDistinct L ℚ
 def MemPtsSubMembershipCondition_2 : Prop := DerivationCondition_11 fun p _ _ _ H μ Λ R _ a A _ => ∀ m' (R' : Type) [CommRing R'] (a' : HasDerivAtCondition _ m' R') (η : R' →+* R) Γ,
   a'.SubringLamCondition p H μ Λ → DerivationSubmoduleDiagonalCondition H Λ Γ → AddSubgroupMonoEqZeroOfNegEqZeroOf H μ Γ → (∀ i, MvPowerSeriesLiftCondition H a a' (a.d i) (RingHom.id R) η Γ) → ∀ I (π : A) (x : R →+* A) y,
     RangeIsAlgClosedCondition p I π → distLeAdd (Ideal.span {π}) (x.comp η) y → ∃ x', distLeAdd (Ideal.span {π}) x x' ∧ x'.comp η = y
-def AlgebraicNumbersIsAlgebraicCondition : Prop := ∀ (D : Dt) 𝔱, Top.CastAddCondition D → matrixInProof_3.ContainsSpecialLinearImpl D D.y₀ 𝔱 → E.SubfieldExplicitInequalities D ∧ ∃ (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData D.n l) (P : FlipCondition D.n ℂ), ChevalleyGroups.Std H ∧
+def AlgebraicNumbersIsAlgebraicCondition : Prop := ∀ (D : Dt) 𝔱, Top.CastAddCondition D → matrixInProof_3.IsAdaptedMaximalAbelian D D.y₀ 𝔱 → E.SubfieldExplicitInequalities D ∧ ∃ (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData D.n l) (P : FlipCondition D.n ℂ), ChevalleyGroups.Std H ∧
   IsUnit P ∧ (∀ i j, IsAlgebraic ℚ (P i j)) ∧ (∀ x, P * ad H.L ℂ x = ad D.L ℂ (P *ᵥ x) * P) ∧
     ∀ x, ChevalleyGroups.AddSubgroupIsOpenDifferentiableOn H x → P *ᵥ x ∈ Submodule.span ℂ (comapIdentity '' (submoduleInProof_2 𝔱 : Set (MatrixMvPolynomialCondition D.n ℝ)))
-def TopMatrixCondition_4 : Prop := ∀ (D : Dt) 𝔱, Top.CastAddCondition D → matrixInProof_3.ContainsSpecialLinearImpl D D.y₀ 𝔱 → ∃ (c : ℕ) (ζ : ℂ), IsAlgebraic ℚ ζ ∧ ∀ p (e : Loc p), c < p →
+def TopMatrixCondition_4 : Prop := ∀ (D : Dt) 𝔱, Top.CastAddCondition D → matrixInProof_3.IsAdaptedMaximalAbelian D D.y₀ 𝔱 → ∃ (c : ℕ) (ζ : ℂ), IsAlgebraic ℚ ζ ∧ ∀ p (e : Loc p), c < p →
   e.v.σ ζ = ζ → (∀ h ∈ Submodule.span ℂ (comapIdentity '' (submoduleInProof_2 𝔱 : Set (MatrixMvPolynomialCondition D.n ℝ))), (∀ (x : MatrixMvPolynomialCondition D.n ℂ) (l : ℂ), x ≠ 0 →
     ad D.L ℂ h *ᵥ x = l • x → ∃ k : ℤ, l = k) → ∃ δ', matrixInProof_3.DimFinrankCondition e.w 𝔱 3 h δ') → MatrixCoprimeCondition D p
 def PrimeSubmonoidCondition : Prop := ChevalleyGroups.MvPolynomialCardCondition → ChevalleyGroups.SubfieldCountableCondition → IntegralBoundCenCondition

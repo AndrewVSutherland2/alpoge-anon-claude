@@ -1,7 +1,7 @@
 import P.DiophantineApplications.FourTermFunctionFields.UnfoldSubringIdentityEq
 
 namespace Arithmetic.LevelSeven
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
 

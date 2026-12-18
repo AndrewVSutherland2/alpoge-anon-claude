@@ -56,7 +56,7 @@ private lemma evalDistinct_4 {B : Subalgebra ℂ ℂ⸨X⸩} {ev : ℂ → B →
   let Xb : B := ⟨elimInProof_4, hX⟩
   let Yb : B := ⟨y, hB.1 y hy.2⟩
   set K := k * n * N with hK
-  let AlgebraicNumbersImpl : B := Xb ^ K * (∏ i, (Yb - algebraMap ℂ B (c i))) ^ N
+  let argumentInProof_130 : B := Xb ^ K * (∏ i, (Yb - algebraMap ℂ B (c i))) ^ N
   let S : Fin n → ℂ⸨X⸩ := fun i => elimInProof_4 ^ k * (y - algebraMap ℂ ℂ⸨X⸩ (c i))
   have hImageEqBy_3 : ∀ i, ∀ l < 0, (S i).coeff l = 0 := by
     intro i l hl
@@ -73,18 +73,18 @@ private lemma evalDistinct_4 {B : Subalgebra ℂ ℂ⸨X⸩} {ev : ℂ → B →
     rw [← hahnSeriesEqPowerSeries_2, hp, hS0]
   let powerSeriesCoeff_14 : PowerSeries ℂ := PowerSeries.mk fun k => η.coeff k
   have hPLeSqrt : HahnSeries.ofPowerSeries ℤ ℂ powerSeriesCoeff_14 = η := hahnSeriesEqX_2 _ hneg
-  have hQ : (AlgebraicNumbersImpl : ℂ⸨X⸩) = HahnSeries.ofPowerSeries ℤ ℂ ((∏ i, p i) ^ N) := by
+  have hQ : (argumentInProof_130 : ℂ⸨X⸩) = HahnSeries.ofPowerSeries ℤ ℂ ((∏ i, p i) ^ N) := by
     rw [map_pow, map_prod]
-    simp only [hp, S, AlgebraicNumbersImpl, Xb, Yb]
+    simp only [hp, S, argumentInProof_130, Xb, Yb]
     push_cast
     rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin, mul_pow, ← pow_mul,
       ← pow_mul, hK, mul_assoc k n N]
-  have hAevalGtElim : (AlgebraicNumbersImpl : ℂ⸨X⸩).coeff 0 = 1 := by
+  have hAevalGtElim : (argumentInProof_130 : ℂ⸨X⸩).coeff 0 = 1 := by
     rw [hQ, hahnSeriesEqPowerSeries_2, map_pow, map_prod]
     simp [hp0]
   let complexInProof_32 : B := Xb ^ K * ⟨_, hclear⟩
-  have diteEqLeftOfEqTrue : (complexInProof_32 : ℂ⸨X⸩) = (AlgebraicNumbersImpl : ℂ⸨X⸩) * η := by
-    simp only [complexInProof_32, AlgebraicNumbersImpl, Xb, Yb]
+  have diteEqLeftOfEqTrue : (complexInProof_32 : ℂ⸨X⸩) = (argumentInProof_130 : ℂ⸨X⸩) * η := by
+    simp only [complexInProof_32, argumentInProof_130, Xb, Yb]
     push_cast
     ring
   have hHahnSeriesIdentity_10 : (complexInProof_32 : ℂ⸨X⸩) = HahnSeries.ofPowerSeries ℤ ℂ ((∏ i, p i) ^ N * powerSeriesCoeff_14) := by
@@ -92,10 +92,10 @@ private lemma evalDistinct_4 {B : Subalgebra ℂ ℂ⸨X⸩} {ev : ℂ → B →
   have hCoeffEqAlgebraMap_4 : (complexInProof_32 : ℂ⸨X⸩).coeff 0 = η.coeff 0 := by
     rw [hHahnSeriesIdentity_10, hahnSeriesEqPowerSeries_2, map_mul, ← hahnSeriesEqPowerSeries_2, ← hahnSeriesEqPowerSeries_2, ← hQ,
       hAevalGtElim, hPLeSqrt, one_mul]
-  have hAlgebraicNumbersDistinct : ∀ s, 0 < ‖s‖ → ‖s‖ < 1 / 50 → ev s AlgebraicNumbersImpl ≠ 0 := by
+  have hAlgebraicNumbersDistinct : ∀ s, 0 < ‖s‖ → ‖s‖ < 1 / 50 → ev s argumentInProof_130 ≠ 0 := by
     intro s h0 hs
     have hPowerSeriesIdentity_6 : ev s Xb = s := ((hB.2.2 Xb).1 s (sMemMetric h0 hs)).unique (hasSumPowerSeries s)
-    simp only [AlgebraicNumbersImpl, map_mul, map_pow, map_prod, map_sub, AlgHom.commutes, hPowerSeriesIdentity_6]
+    simp only [argumentInProof_130, map_mul, map_pow, map_prod, map_sub, AlgHom.commutes, hPowerSeriesIdentity_6]
     refine mul_ne_zero (pow_ne_zero _ (norm_pos_iff.mp h0))
       (pow_ne_zero _ (Finset.prod_ne_zero_iff.mpr fun i _ => sub_ne_zero.mpr fun h => ?_))
     have h1 := (CoeffConditionCondition_3.size hB (Y := Yb) hy h0 hs).1
@@ -105,9 +105,9 @@ private lemma evalDistinct_4 {B : Subalgebra ℂ ℂ⸨X⸩} {ev : ℂ → B →
     simp only [Algebra.algebraMap_self, RingHom.id_apply] at h1
     linarith
   have hf₁ := (hB.2.2 complexInProof_32).2.2.2 (fun k hk => by rw [hHahnSeriesIdentity_10]; exact hahnSeriesEqZero_3 _ hk)
-  have hf₂ := (hB.2.2 AlgebraicNumbersImpl).2.2.2 (fun k hk => by rw [hQ]; exact hahnSeriesEqZero_3 _ hk)
+  have hf₂ := (hB.2.2 argumentInProof_130).2.2.2 (fun k hk => by rw [hQ]; exact hahnSeriesEqZero_3 _ hk)
   let f₁ : ℂ → ℂ := Function.update (ev · complexInProof_32) 0 ((complexInProof_32 : ℂ⸨X⸩).coeff 0)
-  let f₂ : ℂ → ℂ := Function.update (ev · AlgebraicNumbersImpl) 0 ((AlgebraicNumbersImpl : ℂ⸨X⸩).coeff 0)
+  let f₂ : ℂ → ℂ := Function.update (ev · argumentInProof_130) 0 ((argumentInProof_130 : ℂ⸨X⸩).coeff 0)
   have hMetricBall : ∀ s ∈ Metric.ball (0 : ℂ) (1 / 50), f₂ s ≠ 0 := by
     intro s hs
     by_cases h0 : s = 0
@@ -117,7 +117,7 @@ private lemma evalDistinct_4 {B : Subalgebra ℂ ℂ⸨X⸩} {ev : ℂ → B →
     · simp only [f₂, Function.update_of_ne h0]
       exact hAlgebraicNumbersDistinct s (norm_pos_iff.mpr h0) (mem_ball_zero_iff.mp hs)
   have hsub : Metric.ball (0 : ℂ) (1 / 50) ⊆ Metric.ball 0 1 := ball_subset_ball (by norm_num)
-  refine ⟨AlgebraicNumbersImpl, complexInProof_32, fun s => f₁ s / f₂ s, diteEqLeftOfEqTrue, (hf₁.mono hsub).div (hf₂.mono hsub) hMetricBall, ?_, fun s h0 hs =>
+  refine ⟨argumentInProof_130, complexInProof_32, fun s => f₁ s / f₂ s, diteEqLeftOfEqTrue, (hf₁.mono hsub).div (hf₂.mono hsub) hMetricBall, ?_, fun s h0 hs =>
     ⟨hAlgebraicNumbersDistinct s h0 hs, ?_⟩⟩
   · simp only [f₁, f₂, Function.update_self, hAevalGtElim, hCoeffEqAlgebraMap_4, div_one]
   · simp only [f₁, f₂, Function.update_of_ne (norm_pos_iff.mp h0)]

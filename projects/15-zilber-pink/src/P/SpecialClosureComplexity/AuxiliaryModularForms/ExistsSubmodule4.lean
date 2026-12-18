@@ -1,7 +1,7 @@
 import P.SpecialClosureComplexity.AuxiliaryModularForms.NumberFieldsLemmas
 import P.SpecialClosureComplexity.AuxiliaryModularForms.SupportCoeff
 import P.SpecialClosureComplexity.AuxiliaryModularForms.Comp
-import P.SpecialClosureComplexity.AuxiliaryModularForms.ProveClosedDistanceConstraints2
+import P.SpecialClosureComplexity.AuxiliaryModularForms.ExistsRankLeAndIntegralSubalgebra
 
 set_option autoImplicit false
 set_option linter.all false
@@ -53,16 +53,16 @@ theorem aevalMvPolynomial_10 (e : ℕ) : PureShimuraBounds.NumberFieldFullCondit
   have hfin : FiniteDimensional ℚ K := by
     have : Finite (Sf : Set ℂ) := Sf.finite_toSet.to_subtype
     exact IntermediateField.finiteDimensional_adjoin fun z hz => hSfLeMul z hz
-  let artinLSeries : Subring ℂ := K.toSubalgebra.toSubring
-  have hCoeffConditionIdentity_5 : CoeffCondition_19 artinLSeries 𝔇 := fun μ => by
+  let argumentInProof_132 : Subring ℂ := K.toSubalgebra.toSubring
+  have hCoeffConditionIdentity_5 : CoeffCondition_19 argumentInProof_132 𝔇 := fun μ => by
     by_cases hμ : μ ∈ 𝔇.support
     · exact IntermediateField.subset_adjoin ℚ (Sf : Set ℂ) (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hμ))
-    · rw [MvPolynomial.notMem_support_iff.mp hμ]; exact zero_mem artinLSeries
-  have hKQ : ∀ i a b, CoeffCondition_19 artinLSeries (Q i a b) := fun i a b μ => by
+    · rw [MvPolynomial.notMem_support_iff.mp hμ]; exact zero_mem argumentInProof_132
+  have hKQ : ∀ i a b, CoeffCondition_19 argumentInProof_132 (Q i a b) := fun i a b μ => by
     by_cases hμ : μ ∈ (Q i a b).support
     · exact IntermediateField.subset_adjoin ℚ (Sf : Set ℂ) (Finset.mem_union_right _ (Finset.mem_biUnion.mpr
         ⟨(i, a, b), Finset.mem_univ _, Finset.mem_image_of_mem (fun μ => (Q i a b).coeff μ) hμ⟩))
-    · rw [MvPolynomial.notMem_support_iff.mp hμ]; exact zero_mem artinLSeries
+    · rw [MvPolynomial.notMem_support_iff.mp hμ]; exact zero_mem argumentInProof_132
   refine ⟨C₀ + L, K, hfin, ?_⟩
   intro k g hg l
   obtain ⟨a, μ, hμ, rfl⟩ := hg
@@ -81,21 +81,21 @@ theorem aevalMvPolynomial_10 (e : ℕ) : PureShimuraBounds.NumberFieldFullCondit
       rw [Finset.mem_singleton.mp (MvPolynomial.support_monomial_subset hν)]
       exact hμ
     · simp only [P₀, Pi.single_eq_of_ne hb]; exact mvPolynomialInProof_632 _ _
-  have h0S : ∀ b, CoeffCondition_19 artinLSeries (P₀ b) := by
+  have h0S : ∀ b, CoeffCondition_19 argumentInProof_132 (P₀ b) := by
     intro b ν
     by_cases hb : b = a
     · subst hb
       simp only [P₀, Pi.single_eq_same, coeff_monomial]
       split_ifs
-      · exact one_mem artinLSeries
-      · exact zero_mem artinLSeries
-    · simp only [P₀, Pi.single_eq_of_ne hb, MvPolynomial.coeff_zero]; exact zero_mem artinLSeries
+      · exact one_mem argumentInProof_132
+      · exact zero_mem argumentInProof_132
+    · simp only [P₀, Pi.single_eq_of_ne hb, MvPolynomial.coeff_zero]; exact zero_mem argumentInProof_132
   have complexInProof_7 := aevalEqRangeFilter x δ 𝔇 φ Q hxi hxl hQ P₀ l
   rw [hMvPolynomialIdentity_10] at complexInProof_7
   have measurableInProof_44 := mvPolynomialInProof_639 𝔇 Q κ d hAddIdentity_170 multinomialInProof_2 k P₀ h0 l
   refine ⟨?_, ?_⟩
   · rw [← complexInProof_7]
-    exact subgroupAeval x φ κ artinLSeries K (fun c hc => hc) _ _ measurableInProof_44 (coeffConditionMvPolynomial_5 artinLSeries 𝔇 Q hCoeffConditionIdentity_5 hKQ P₀ h0S l)
+    exact subgroupAeval x φ κ argumentInProof_132 K (fun c hc => hc) _ _ measurableInProof_44 (coeffConditionMvPolynomial_5 argumentInProof_132 𝔇 Q hCoeffConditionIdentity_5 hKQ P₀ h0S l)
   · intro τ χ hχ
     have hr0 : supportCoeff_22 τ P₀ ≤ 1 := by
       unfold supportCoeff_22
@@ -173,7 +173,7 @@ end PureShimura.AuxiliaryModularForms.A
 namespace PureShimura.AuxiliaryModularForms.A
 open MvPolynomial Module
 set_option maxSynthPendingDepth 3
-theorem existsSubmodule_18 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {S : EvenAevalIdentityValuationData} (cn : AutomorphicForms.BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (autInProof_2 : IsDomainSubmoduleCondition) (singleIdentity_5 : UniformBoundsSubringCondition S) {n : ℕ} (_ : n ≤ submoduleInProof_30) :
+theorem existsSubmodule_18 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {S : EvenAevalIdentityValuationData} (cn : AutomorphicForms.BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (autInProof_2 : IsDomainSubmoduleCondition) (singleIdentity_5 : UniformBoundsSubringCondition S) {n : ℕ} (_ : n ≤ submoduleInProof_30) :
     ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.NumberFieldFullCondition.C.cardConditionAlg_4 S n c := by
   obtain ⟨c, toAffinePoint, hc⟩ := PureShimuraBounds.ValInvImpTheory.aevalLePow (.X * 3 ^ n ^ 2 * .X ^ n * (n + 2) ^ (n + 1))
   simp only [map_add, map_mul, map_pow, map_natCast, map_ofNat, Polynomial.aeval_X] at hc
@@ -187,7 +187,7 @@ theorem existsSubmodule_18 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   have ext : ∀ {a b : subringPadicAlgCl D M w}, (∀ y t, mvPolynomialGerm y t a = mvPolynomialGerm y t b) → a = b := fun e => Subtype.ext (funext fun p => e p.1 p.2)
   obtain ⟨finsuppStrictBound, w1Impl, -⟩ := logHeightLeFinrank_2 ch
   obtain ⟨_, Δ, z, hMultiEqMatrix, em, -⟩ := ch.emb
-  have zilberPinkConjectureEqToL : ∀ N, 0 < N → D.subMembership N ≤ D.subMembership 3 → ∀ k n (f : Fin n → subringPadicAlgCl D M w), (∀ i, f i ∈ submoduleInProof_9 M w (D.subMembership N) k) →
+  have argumentInProof_167 : ∀ N, 0 < N → D.subMembership N ≤ D.subMembership 3 → ∀ k n (f : Fin n → subringPadicAlgCl D M w), (∀ i, f i ∈ submoduleInProof_9 M w (D.subMembership N) k) →
       LinearIndependent ℂ f → n ≤ Δ * N ^ D.n ^ 2 * (w * k + 1) ^ W.existsFderivContDiff D := fun N inlInr_2 l k n f m i =>
     em.dim N _ n (fun i => instMulIdentityCard (f i)) inlInr_2 (fun i => (((autInProof_2 D M w).2.2.2.2 _ l k _).1 (m i)).1) (Fintype.linearIndependent_iff.2
       fun a e => Fintype.linearIndependent_iff.1 i a (ext fun y t => by
@@ -197,9 +197,9 @@ theorem existsSubmodule_18 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   have en := (finrankDivLeSelfLe D).trans totalDegreeIffEval
   have y2 := valueEqZero_22.2.1
   refine ⟨Δ * 3 ^ D.n ^ 2 * w ^ W.existsFderivContDiff D * (W.existsFderivContDiff D + 2) ^ (W.existsFderivContDiff D + 1), le_trans ?_ (hc Y y2), fun f _ => submoduleInProof_140 hLeTransIdentity_32 finsuppStrictBound ?_
-    (zilberPinkConjectureEqToL M lv.1 expLeNorm) f fun _ => (autInProof_2 D M w).2.2.1.ge trivial, (⨆ k, submoduleInProof_9 M w (D.subMembership 3) k).toSubalgebra
+    (argumentInProof_167 M lv.1 expLeNorm) f fun _ => (autInProof_2 D M w).2.2.1.ge trivial, (⨆ k, submoduleInProof_9 M w (D.subMembership 3) k).toSubalgebra
       (Submodule.mem_iSup_of_mem 0 addBound.grImpl.1) fun a b u v => ?_, fun i => Submodule.mem_iSup_of_mem 1 (addBound.grImpl.2.1 i),
-    submoduleInProof_140 addBound finsuppStrictBound le_rfl (zilberPinkConjectureEqToL 3 three_pos le_rfl), fun k r m => ?_⟩
+    submoduleInProof_140 addBound finsuppStrictBound le_rfl (argumentInProof_167 3 three_pos le_rfl), fun k r m => ?_⟩
   · push_cast
     exact mul_le_mul (mul_le_mul (by gcongr; norm_num) ((pow_le_pow_left₀ w.cast_nonneg w1Impl _).trans
       (pow_le_pow_right₀ (by linarith) en)) (by positivity) (by positivity)) (by exact_mod_cast pow_le_pow (by omega) (by omega) (by omega))

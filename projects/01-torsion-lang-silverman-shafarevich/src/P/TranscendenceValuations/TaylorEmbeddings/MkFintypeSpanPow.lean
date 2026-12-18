@@ -121,7 +121,7 @@ theorem gen {k S ι : Type} [Field k] [Field S] [Algebra k S] (s : ι → S) : �
   have : adjoin k (range t) = ⊤ := lift_injective _ (by rw [lift_adjoin, lift_top, ← range_comp]; rfl)
   exact ⟨t, ⟨fun x => isAlgebraic_algebraMap (⟨x, this.ge trivial⟩ : adjoin k (range t))⟩⟩
 
-section tower
+section towerImpl
 variable {E S : Type} [Field E] [Field S] [Algebra E S] {V W T : Submodule E S} {F : ℕ → Submodule E S} {q : ℕ}
 theorem finiteDimensionalEqFinrank (st : ∀ w c P, P * V ^ (c + q) ≤ F w → P * W * V ^ c ≤ F (w + 1)) {e N : ℕ} (ce : T * V ^ (N + e * q + 1) ≤ W ^ e * V ^ N) (h : V ^ (N + e * q) ≤ F 0) (j : ℕ) :
     T ^ j * V ^ (N + j + e * q) ≤ F (j * e) := by
@@ -154,7 +154,7 @@ theorem aevalMemDegree {κ : Type} [Fintype κ] {y : κ → S} (m : ∀ i, y i �
       rw [Finset.prod_cons, Finset.card_cons, Nat.succ_mul, pow_add, mul_comm (y i ^ _)]
       exact Submodule.mul_mem_mul p (pow_le_pow_right' o (Nat.lt_succ_iff.1 (α i).2) (pow_mem_pow _ (m i) _))
   exact pow_le_pow_right' o h (this _)
-end tower
+end towerImpl
 
 section count
 variable {Ω L κ ι : Type} [Field Ω] [Field L] [Algebra Ω L] [Fintype κ] [DecidableEq κ]
@@ -180,8 +180,8 @@ theorem finrankLeMinpoly (y : κ → L) (i : κ) {n B : ℕ} (μ : Fin n → L) 
   refine (Submodule.finrank_mono (span_le.2 ?_)).trans ((finrank_range_le_card (R := Ω⟮y i⟯) v).trans (by simp))
   rintro _ ⟨α, rfl⟩
   simpa [d] using l (h α)
-theorem relativeInequalityAt_15 [Fintype ι] [Nonempty ι] {D : κ → Derivation Ω L L} {O : ValuationSubring L} {m : ℕ} {γ : O.ValueGroup} {g : ι → L} (h : ∀ α, RelativeInequalityAt D O m (g α) γ) {f : L}
-    (l : O.valuation f ≤ valueGroupInProof O g) : RelativeInequalityAt D O m f γ := by
+theorem relativeInequalityAt_15 [Fintype ι] [Nonempty ι] {D : κ → Derivation Ω L L} {O : ValuationSubring L} {m : ℕ} {γ : O.ValueGroup} {g : ι → L} (h : ∀ α, BoundedByJacobianPow D O m (g α) γ) {f : L}
+    (l : O.valuation f ≤ valueGroupInProof O g) : BoundedByJacobianPow D O m f γ := by
   obtain ⟨α, -, e⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty fun α => O.valuation (g α)
   exact (h α).imp fun _ p => ⟨p.1, (l.trans_eq e).trans p.2⟩
 theorem algebraMapMemEval (subMembership : SubringSubCondition) (factorialBound : NumberFieldFinrankCondition_2) (evalIff_7 : NumberFieldSubringCondition_3) (fin : MvPolynomialEvalCondition_4) [CharZero Ω] [Fintype ι] {y : κ → L} {D : κ → Derivation Ω L L} (f : subringInProof_4 y D) (x : ι → L) (a C : ℕ)
@@ -219,7 +219,7 @@ theorem algebraMapMemEval (subMembership : SubringSubCondition) (factorialBound 
   obtain ⟨j, rfl⟩ : ∃ j : Option κ, j.elim 1 y = β := by
     rcases depInProof_7 with rfl | ⟨i, rfl⟩
     exacts [⟨none, rfl⟩, ⟨some i, rfl⟩]
-  have t := (g2 j O o).mul (relativeInequalityAtMemProd (Finset.univ.erase j) fun i _ => g1 i O o)
+  have t := (g2 j O o).mul (boundedByJacobianPowMemProd (Finset.univ.erase j) fun i _ => g1 i O o)
   rw [mul_assoc, Finset.mul_prod_erase _ _ (Finset.mem_univ j), Finset.sum_const, Finset.prod_const, Finset.card_erase_of_mem (Finset.mem_univ j), Finset.card_univ,
     Fintype.card_option, Nat.add_sub_cancel, ← pow_succ', ← pow_mul] at t
   have t := t.smul (g' := u ^ (a * (q + 1)) / j.elim 1 y ^ l') (γ' := (ht y O)⁻¹) (by

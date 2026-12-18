@@ -52,7 +52,7 @@ theorem submoduleSystemGtRel : SubmoduleSystemRelSubRelMapData_2 (SubmoduleSyste
   rel_map t X Y := by
     obtain ⟨S, rfl⟩ := bijectiveSub.2 X
     obtain ⟨T, rfl⟩ := bijectiveSub.2 Y
-    simp only [← subTheoreGt, ← comapSubmoduleIdentity_9, ← mapSupSubEq, tendstoGtIdentity_2, Pi.sup_apply, MeasuredSubmoduleSystem.rel_map]
+    simp only [← subTheoreGt, ← comapIdentity_9, ← mapSupSubEq, tendstoGtIdentity_2, Pi.sup_apply, MeasuredSubmoduleSystem.rel_map]
 
 def ultra : MeasuredSubmoduleSystem.{u} R := .subringLinearMap _ (tendstoGtRel_15 𝒰 M) (submoduleSystemGtRel 𝒰 M)
 end Ultra
@@ -92,7 +92,7 @@ theorem submoduleInProof_428 : SubmoduleBotMemInfMemBotMemData R Q.W (submoduleI
   aMemComap t _ := fun ⟨hX, h⟩ => by
     obtain ⟨A, hA⟩ := h
     exact (submoduleIff_59 (X := Sub.comap t ⟨_, hX⟩)).2
-      ⟨fun n => (A n).comap t, by simpa only [φ.app_comap] using tendstoGtComapSubmodule t hA⟩
+      ⟨fun n => (A n).comap t, by simpa only [φ.app_comap] using tendstoGtComap t hA⟩
 
 def submoduleSystem_18 : SubmoduleSystem.{u} R := .subringLinearMap Q.W (submoduleInProof_416 φ) (submoduleInProof_428 φ)
 

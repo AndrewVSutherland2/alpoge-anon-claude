@@ -7,15 +7,15 @@ namespace OptimalSubvarieties.matrixInProof_45
 open SiegelModularVarieties MixedSiegelBounds SiegelOptimalBounds
 open SiegelOptimalBounds.U (ackBound_19)
 
-theorem algebraMapIdentity_6 {m x k n a : ℕ} (powBoundCastInjective : ContainsSpecialLinearImpl x) (hn : U.A m x k n) (h : U.A m x k a) : U.A m x (k + 3) (E n a) :=
+theorem algebraMapIdentity_6 {m x k n a : ℕ} (powBoundCastInjective : IsLarge x) (hn : U.A m x k n) (h : U.A m x k a) : U.A m x (k + 3) (E n a) :=
   (U.ackBound_10 n a).trans (U.A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 h) (Le.mul Le.ackBound (Le.subInProof_2 hn)))).polynomialIdentityAckLeAck
-theorem cardInProof_124 {m x k g r M : ℕ} (powBoundCastInjective : ContainsSpecialLinearImpl x) (hg : U.A m x k g) (hr : U.A m x k r) (hM : U.A m x k M) :
+theorem cardInProof_124 {m x k g r M : ℕ} (powBoundCastInjective : IsLarge x) (hg : U.A m x k g) (hr : U.A m x k r) (hM : U.A m x k M) :
     U.A m x (k + 2) (Fintype.card (elimAddCases g r M)) := (MixedSiegelBounds.BaseSubalgebraCondition.cardLePow_10 g r M).trans (U.A.analyticAtIdentity powBoundCastInjective (Le.mul
       (Le.add (Le.mul (Le.subInProof_2 hr) (Le.subInProof_2 hr)) Le.ackBound) (Le.pow (Le.subInProof_2 hM) (Le.add (Le.subInProof_2 hg) (Le.subInProof_2 hg)))))
 
 theorem ackInProof_3 (lm : ∀ g M, subringInProof 7 g M → matrixInProof_25 g M ∧ TwoNegCondition g M) (eq : SubringMvPolynomialCondition_2) (z : SubringConditionCondition) (subringInProof_8 : IdealMvPolynomialCondition) (key : hImageDisjoint) {g r M : ℕ} (lv : subringInProof 9 g M)
-    (e : ℕ) (V : Set (Pt (g + r))) (hV : submoduleInProof_32 M V) (he : MvPolynomialUnivCondition (co M) (zilberPinkConjectureEqToL M V) e V) : MvPolynomialUnivCondition_2 M (ack 6 (e + (M + r) + 40)) V := by
-  have powBoundCastInjective : ContainsSpecialLinearImpl (e + (M + r)) := lv.arithmeticAllDegreesForm_3.mono (by omega)
+    (e : ℕ) (V : Set (Pt (g + r))) (hV : submoduleInProof_32 M V) (he : MvPolynomialUnivCondition (co M) (algDim M V) e V) : MvPolynomialUnivCondition_2 M (ack 6 (e + (M + r) + 40)) V := by
+  have powBoundCastInjective : IsLarge (e + (M + r)) := lv.arithmeticAllDegreesForm_3.mono (by omega)
   have intermediateFieldInProof_7 := lv.subalgebraBound_2
   have rangeMeasure : ∀ {k}, U.A 0 (e + (M + r)) k e := U.A.subInProof_2 (by omega)
   have xM : ∀ {k}, U.A 0 (e + (M + r)) k M := U.A.subInProof_2 (by omega)
@@ -55,7 +55,7 @@ theorem keyTraceIdentity (l : submoduleFrame) (fb : MvPolynomialSubringCondition
   intro lm eq dg z subringInProof_8 key traceIdentity_3 g M lv r δ V hV
   obtain ⟨bM, powerSeriesCardLe, s⟩ := mvPolynomialEqAeval_2 g M lv
   have intermediateFieldInProof_7 := lv.subalgebraBound_2
-  have powBoundCastInjective : ContainsSpecialLinearImpl (M + r) := bM.mono (Nat.le_add_right _ _)
+  have powBoundCastInjective : IsLarge (M + r) := bM.mono (Nat.le_add_right _ _)
   obtain ⟨D, e, mulEqCard, d2⟩ := existsGoodMatrixGt (r := r) l fb (lm g M powerSeriesCardLe).1 (powBoundCastInjective.E 95)
     ⟨stepIffWIdentityLe 95 (Nat.le_add_right _ _), cardLeMinpoly 95 (Nat.add_le_add_right intermediateFieldInProof_7 r)⟩
   have phiInProof := (powBoundCastInjective.E 95).E 1
@@ -70,13 +70,13 @@ theorem keyTraceIdentity (l : submoduleFrame) (fb : MvPolynomialSubringCondition
   rw [addIdentity_3, addIdentity_3, add_assoc δ]
   clear t d phiInProof mulEqCard
   generalize M + r = x at powBoundCastInjective ⊢
-  have it : ∀ y, ContainsSpecialLinearImpl y → x ≤ y → ∀ n, U.A 1 y (7 * n) ((fun e => E 1 (ack 6 (E 1 e + x + 40)))^[n] y) := fun y hEdivLtOfLtMulIdentity my n => by
+  have it : ∀ y, IsLarge y → x ≤ y → ∀ n, U.A 1 y (7 * n) ((fun e => E 1 (ack 6 (E 1 e + x + 40)))^[n] y) := fun y hEdivLtOfLtMulIdentity my n => by
     induction n with
     | zero => exact U.A.subInProof_2 le_rfl
     | succ n ih =>
       rw [Function.iterate_succ_apply']
       exact U.A.E1Impl hEdivLtOfLtMulIdentity (U.A.analyticAtIdentity hEdivLtOfLtMulIdentity (Le.add (Le.add (Le.subInProof_2 (U.A.E1Impl hEdivLtOfLtMulIdentity ih)) (Le.subInProof_2 (U.A.subInProof_2 my))) Le.ackBound)).polynomialIdentityAckLeAck
-  have elimInProof_5 : ContainsSpecialLinearImpl (δ + x) := powBoundCastInjective.mono (Nat.le_add_left _ _)
+  have elimInProof_5 : IsLarge (δ + x) := powBoundCastInjective.mono (Nat.le_add_left _ _)
   have submoduleInProof_41 : U.A 0 (δ + x) 3 (E (31 + 1 + 95) x) :=
     algebraMapIdentity_6 elimInProof_5 (U.A.subInProof_2 (le_trans (by norm_num) elimInProof_5)) (U.A.subInProof_2 (Nat.le_add_left _ _))
   have lb := rBound (31 + 1 + 95) x

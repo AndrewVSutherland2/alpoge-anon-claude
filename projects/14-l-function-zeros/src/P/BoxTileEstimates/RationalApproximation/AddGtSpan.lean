@@ -11,7 +11,7 @@ public import P.BoxTileEstimates.RationalApproximation.AddGtSpan2
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {Q q : σ → ℕ} [∀ α, NeZero (Q α)]
@@ -138,7 +138,7 @@ theorem addGtSpan_3 (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' :
     (hlq : ∀ α, Real.log (q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hQ : ∀ α, (q α : ℝ) ≤ τ' * Q α) (logInProof_156 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     {ξ : FamImpl w (∀ α, ZMod (Q α))} {y : FamImpl w (∀ α, ZMod (q α))} (θ : ℝ≥0) (hθ : (θ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
-    {δ ε : ℝ} (hle : Le zMod_2 ξ (FamImpl.famInProof_4 (FamImpl.productSubmodules fun _ : σ => FamImpl.filterLocal θ) y) δ)
+    {δ ε : ℝ} (hle : Le zMod_2 ξ (FamImpl.famInProof_4 (FamImpl.pi fun _ : σ => FamImpl.filterLocal θ) y) δ)
     {o : ℝ} (ho : o ≤ sc.T ^ (-(1 / 2 : ℝ))) (rationalPoint_11 : FamilyOperations.RationalPointInProof ξ sc.G sc.G o) (hyR : FamilyOperations.RationalPointInProof y sc.G sc.G o)
     {primesSubmodule_3 yp : ∀ P : Nat.Primes, (MixedSampleSpace → σ → ZMod ((P : ℕ) ^ sc.n)) → (w.core P).W'.M.F}
     (eqvInProof_54 : ∀ P, Eqv (primesSubmodule_3 P)) (isAlgebraicInProof_148 : ∀ P, Eqv (yp P)) (hξ : ArithmeticSearchHeightsCondition sc τ' ξ primesSubmodule_3 ε) (hy : ArithmeticSearchHeightsCondition sc τ' y yp ε) :
@@ -146,4 +146,4 @@ theorem addGtSpan_3 (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' :
       (fun E => boxSum Finset.univ (fun α => θ • entropyFiltration (w.core P).W' fun o => E o α) ⊞₂ yp P E) :=
   MapZeroNeZeroTheory.addGtSpan hT hτ tendstoAtTop_25 cardInProof_127 hq hlq hQ logInProof_156 θ hθ hle ho rationalPoint_11 hyR eqvInProof_54 isAlgebraicInProof_148 hξ hy
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

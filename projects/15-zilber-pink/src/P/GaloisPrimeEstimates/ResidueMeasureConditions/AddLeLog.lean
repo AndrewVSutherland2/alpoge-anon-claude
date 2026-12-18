@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -259,4 +259,4 @@ theorem addLeLog_3 {N R T β G k ε δ algebraMapInProof : ℝ} (hN : 1 ≤ N) (
     _ ≤ 4 * algebraMapInProof * (ε * √(k * N)) + 4 * algebraMapInProof * (1 / T) * √(k * N) := by linarith
     _ = 4 * algebraMapInProof * (ε + 1 / T) * √(k * N) := by ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

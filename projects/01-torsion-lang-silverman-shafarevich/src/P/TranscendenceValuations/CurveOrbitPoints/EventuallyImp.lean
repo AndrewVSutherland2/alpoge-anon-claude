@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.CurveOrbitPoints.CutOutInWeight
+import P.TranscendenceValuations.CurveOrbitPoints.DefinedOverSubfield
 import P.TranscendenceValuations.CurveOrbitPoints.TransitionMap2
 
 set_option autoImplicit false

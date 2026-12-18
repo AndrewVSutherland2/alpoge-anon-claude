@@ -17,7 +17,7 @@ theorem natDegreeNeEval {k : Type} [Field k] {f : AddSubmonoidSubmoduleCarrier N
   exact ⟨c, by simp only [smul_eq_C_mul]⟩
 
 theorem submoduleMemSubring (o : CramerGeneratesSolutionsGlobalData) {k : Type} [Field k] [CharZero k] {F : LieSubmoduleSubmoduleCondition_2 s N k} (aMemIntermediateField : ArithmeticActionMvPolynomial n d a b F) (Y : Matrix (Fin N) (Fin N) k)
-    (h : ∀ f ∈ colLeSpan d F, f.IsHomogeneous d → arithmeticActionImpl Y f ∈ colLeSpan d F) : ∃ μ : k, Y = μ • (1 : Matrix (Fin N) (Fin N) k) := by
+    (h : ∀ f ∈ colLeSpan d F, f.IsHomogeneous d → lieAction Y f ∈ colLeSpan d F) : ∃ μ : k, Y = μ • (1 : Matrix (Fin N) (Fin N) k) := by
   obtain ⟨G, iooCarrier, hG⟩ := o.globalInProof_4 s N n d a b k F aMemIntermediateField
   have hh := fun j => (hG _).1 (Submodule.subset_span ⟨j, rfl⟩)
   have powBoundInProof_23 := (o.inrGt_2 s N d k G fun j => (hh j).2).2.2.2.2.2.2.2.1 Y
@@ -79,8 +79,8 @@ theorem isPrimeIffEval (o : CramerGeneratesSolutionsGlobalData) {k : Type} [Fiel
     obtain ⟨l, hl⟩ := Function.ne_iff.1 hx.1
     exact mul_left_cancel₀ (pow_ne_zero e hl) ((hY i x hx l).symm.trans (by rw [h]))
   obtain ⟨μ, hμ⟩ := sc (.of Y) fun f hf hd => fractionRingAlgebraMap _ fun x hx => by
-    have ev : eval x (arithmeticActionImpl (.of Y) f) = ∑ i, (∑ j, Y i j * x j) * eval x (pderiv i f) := by
-      simp only [arithmeticActionImpl, map_sum, map_mul, eval_C, eval_X, Matrix.of_apply, Finset.sum_mul, mul_assoc]
+    have ev : eval x (lieAction (.of Y) f) = ∑ i, (∑ j, Y i j * x j) * eval x (pderiv i f) := by
+      simp only [lieAction, map_sum, map_mul, eval_C, eval_X, Matrix.of_apply, Finset.sum_mul, mul_assoc]
     refine ev.trans ?_
     rcases hs x hx with h | h
     · simp [y0Impl x hx h.2]

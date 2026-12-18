@@ -46,7 +46,7 @@ variable (D R)
 def W : FlipCondition n R := ad D.L R (ofRealIdentity_3 R D.w)
 def subgroupEquiv_4 : FlipCondition n R := (2 : R)⁻¹ • ((W D R - 1) * (W D R - 2))
 def colIdentityMemValuationSubring : FlipCondition n R := W D R * (2 - W D R)
-def BinaryPolynomialImpl : FlipCondition n R := (2 : R)⁻¹ • (W D R * (W D R - 1))
+def weightTwoProjector : FlipCondition n R := (2 : R)⁻¹ • (W D R * (W D R - 1))
 def G (k : ℕ) : Submodule R (MatrixMvPolynomialCondition n R) where
   carrier := grImpl D.L D.w R k
   add_mem' := fun h h' => (mulVec_add _ _ _).trans ((congrArg₂ (· + ·) h h').trans (smul_add _ _ _).symm)
@@ -62,8 +62,8 @@ theorem mapMatrixIdentity_17 (M : FlipCondition n R) : f.mapMatrix ((2 : R)⁻¹
 theorem subgroupEquivIdentity_5 : (subgroupEquiv_4 D R).map f = subgroupEquiv_4 D R' :=
   show f.mapMatrix _ = _ by simp only [subgroupEquiv_4, mapMatrixIdentity_17, map_mul, map_sub, map_one, map_ofNat, mapMatrixIdentity_15]
 theorem mapMatrixMapMulEq : (colIdentityMemValuationSubring D R).map f = colIdentityMemValuationSubring D R' := show f.mapMatrix _ = _ by simp only [colIdentityMemValuationSubring, map_mul, map_sub, map_ofNat, mapMatrixIdentity_15]
-theorem binaryPolynomialIdentity : (BinaryPolynomialImpl D R).map f = BinaryPolynomialImpl D R' :=
-  show f.mapMatrix _ = _ by simp only [BinaryPolynomialImpl, mapMatrixIdentity_17, map_mul, map_sub, map_one, mapMatrixIdentity_15]
+theorem binaryPolynomialIdentity : (weightTwoProjector D R).map f = weightTwoProjector D R' :=
+  show f.mapMatrix _ = _ by simp only [weightTwoProjector, mapMatrixIdentity_17, map_mul, map_sub, map_one, mapMatrixIdentity_15]
 theorem generalLinearGroupMembership {k : ℕ} {x : MatrixMvPolynomialCondition n R} (h : x ∈ G D R k) : f ∘ x ∈ G D R' k := funext fun i => by
   have := congrArg f (congrFun (iffSubmoduleMemIInf.1 h) i)
   rw [f.map_mulVec] at this
@@ -72,34 +72,34 @@ theorem mapDotProductMvPolynomialEq (x : MatrixMvPolynomialCondition n R) : f (m
 end
 theorem mvPolynomialEqSubgroupEquiv : mvPolynomialInProof_5 R (subgroupEquiv_4 D ℚ) = subgroupEquiv_4 D R := subgroupEquivIdentity_5 (Rat.castHom R)
 theorem mvPolynomialIdentity_71 : mvPolynomialInProof_5 R (colIdentityMemValuationSubring D ℚ) = colIdentityMemValuationSubring D R := mapMatrixMapMulEq (Rat.castHom R)
-theorem mvPolynomialEqBinaryPolynomial : mvPolynomialInProof_5 R (BinaryPolynomialImpl D ℚ) = BinaryPolynomialImpl D R := binaryPolynomialIdentity (Rat.castHom R)
+theorem mvPolynomialEqBinaryPolynomial : mvPolynomialInProof_5 R (weightTwoProjector D ℚ) = weightTwoProjector D R := binaryPolynomialIdentity (Rat.castHom R)
 theorem asIdealEqP : W D R * (W D R - 1) * (W D R - 2) = 0 := by
   simpa only [map_mul, map_sub, map_one, map_ofNat, map_zero, mapMatrixIdentity_15] using
     congrArg (Rat.castHom R).mapMatrix (show W D ℚ * (W D ℚ - 1) * (W D ℚ - 2) = 0 from D.deg)
 theorem oneAddOneEqTwoAddMulVecEq (x : MatrixMvPolynomialCondition n R) : (2 : FlipCondition n R) *ᵥ x = (2 : R) • x := by rw [← one_add_one_eq_two, add_mulVec, one_mulVec, two_smul]
-theorem subgroupEquivEqOne : subgroupEquiv_4 D R + colIdentityMemValuationSubring D R + BinaryPolynomialImpl D R = 1 := by
+theorem subgroupEquivEqOne : subgroupEquiv_4 D R + colIdentityMemValuationSubring D R + weightTwoProjector D R = 1 := by
   refine smul_right_injective _ (two_ne_zero : (2 : R) ≠ 0) ?_
-  simp only [subgroupEquiv_4, colIdentityMemValuationSubring, BinaryPolynomialImpl, smul_add, smul_inv_smul₀ (two_ne_zero : (2 : R) ≠ 0)]
+  simp only [subgroupEquiv_4, colIdentityMemValuationSubring, weightTwoProjector, smul_add, smul_inv_smul₀ (two_ne_zero : (2 : R) ≠ 0)]
   simp only [two_smul]
   noncomm_ring
-theorem mulEqSubring (x : MatrixMvPolynomialCondition n R) : subgroupEquiv_4 D R *ᵥ x + colIdentityMemValuationSubring D R *ᵥ x + BinaryPolynomialImpl D R *ᵥ x = x := by rw [← add_mulVec, ← add_mulVec, subgroupEquivEqOne, one_mulVec]
+theorem mulEqSubring (x : MatrixMvPolynomialCondition n R) : subgroupEquiv_4 D R *ᵥ x + colIdentityMemValuationSubring D R *ᵥ x + weightTwoProjector D R *ᵥ x = x := by rw [← add_mulVec, ← add_mulVec, subgroupEquivEqOne, one_mulVec]
 theorem matrixEqZero_4 (x : MatrixMvPolynomialCondition n R) : subgroupEquiv_4 D R *ᵥ x ∈ G D R 0 := by
   rw [iffSubmoduleMemIInf, mulVec_mulVec, subgroupEquiv_4, mul_smul_comm, ← mul_assoc, asIdealEqP]; simp
 theorem matrixEqOne_4 (x : MatrixMvPolynomialCondition n R) : colIdentityMemValuationSubring D R *ᵥ x ∈ G D R 1 := by
   rw [iffSubmoduleMemIInf, mulVec_mulVec, show W D R * colIdentityMemValuationSubring D R = colIdentityMemValuationSubring D R by
     rw [colIdentityMemValuationSubring]; linear_combination (norm := noncomm_ring) -asIdealEqP (D := D) (R := R), Nat.cast_one, one_smul]
-theorem prodEqMul (x : MatrixMvPolynomialCondition n R) : BinaryPolynomialImpl D R *ᵥ x ∈ G D R 2 := by
-  rw [iffSubmoduleMemIInf, mulVec_mulVec, BinaryPolynomialImpl, mul_smul_comm, show W D R * (W D R * (W D R - 1)) = 2 * (W D R * (W D R - 1)) by
+theorem prodEqMul (x : MatrixMvPolynomialCondition n R) : weightTwoProjector D R *ᵥ x ∈ G D R 2 := by
+  rw [iffSubmoduleMemIInf, mulVec_mulVec, weightTwoProjector, mul_smul_comm, show W D R * (W D R * (W D R - 1)) = 2 * (W D R * (W D R - 1)) by
     linear_combination (norm := noncomm_ring) asIdealEqP (D := D) (R := R), ← mul_smul_comm, ← mulVec_mulVec, oneAddOneEqTwoAddMulVecEq, Nat.cast_ofNat]
 variable {x y z : MatrixMvPolynomialCondition n R} {j k : ℕ}
 theorem subgroupEquivEqBinaryPolynomial_3 (h : x ∈ G D R k) : subgroupEquiv_4 D R *ᵥ x = (2⁻¹ * ((k - 1) * (k - 2)) : R) • x ∧ colIdentityMemValuationSubring D R *ᵥ x = (k * (2 - k) : R) • x ∧
-    BinaryPolynomialImpl D R *ᵥ x = (2⁻¹ * (k * (k - 1)) : R) • x := by
-  simp only [subgroupEquiv_4, colIdentityMemValuationSubring, BinaryPolynomialImpl, smul_mulVec, ← mulVec_mulVec, sub_mulVec, oneAddOneEqTwoAddMulVecEq, one_mulVec, mulVec_sub, mulVec_smul, iffSubmoduleMemIInf.1 h]
+    weightTwoProjector D R *ᵥ x = (2⁻¹ * (k * (k - 1)) : R) • x := by
+  simp only [subgroupEquiv_4, colIdentityMemValuationSubring, weightTwoProjector, smul_mulVec, ← mulVec_mulVec, sub_mulVec, oneAddOneEqTwoAddMulVecEq, one_mulVec, mulVec_sub, mulVec_smul, iffSubmoduleMemIInf.1 h]
   refine ⟨?_, ?_, ?_⟩ <;> module
-theorem subgroupEquivEqBinaryPolynomial_2 (h : x ∈ G D R 0) : subgroupEquiv_4 D R *ᵥ x = x ∧ colIdentityMemValuationSubring D R *ᵥ x = 0 ∧ BinaryPolynomialImpl D R *ᵥ x = 0 := by simpa using subgroupEquivEqBinaryPolynomial_3 h
-theorem subgroupEquivEqBinaryPolynomial (h : x ∈ G D R 1) : subgroupEquiv_4 D R *ᵥ x = 0 ∧ colIdentityMemValuationSubring D R *ᵥ x = x ∧ BinaryPolynomialImpl D R *ᵥ x = 0 := by
+theorem subgroupEquivEqBinaryPolynomial_2 (h : x ∈ G D R 0) : subgroupEquiv_4 D R *ᵥ x = x ∧ colIdentityMemValuationSubring D R *ᵥ x = 0 ∧ weightTwoProjector D R *ᵥ x = 0 := by simpa using subgroupEquivEqBinaryPolynomial_3 h
+theorem subgroupEquivEqBinaryPolynomial (h : x ∈ G D R 1) : subgroupEquiv_4 D R *ᵥ x = 0 ∧ colIdentityMemValuationSubring D R *ᵥ x = x ∧ weightTwoProjector D R *ᵥ x = 0 := by
   have := subgroupEquivEqBinaryPolynomial_3 h; norm_num at this; exact this
-theorem mulEqE (h : x ∈ G D R 2) : subgroupEquiv_4 D R *ᵥ x = 0 ∧ colIdentityMemValuationSubring D R *ᵥ x = 0 ∧ BinaryPolynomialImpl D R *ᵥ x = x := by
+theorem mulEqE (h : x ∈ G D R 2) : subgroupEquiv_4 D R *ᵥ x = 0 ∧ colIdentityMemValuationSubring D R *ᵥ x = 0 ∧ weightTwoProjector D R *ᵥ x = x := by
   have := subgroupEquivEqBinaryPolynomial_3 h; norm_num at this; exact this
 theorem addMembership_2 (h : x ∈ G D R j) (h' : y ∈ G D R k) : ad D.L R x *ᵥ y ∈ G D R (j + k) := by
   rw [iffSubmoduleMemIInf] at *
@@ -115,12 +115,12 @@ theorem valueEqZero_90 (h : x ∈ G D R 2) (h' : y ∈ G D R 2) : ad D.L R x *�
 theorem finsuppStrictBound : ofRealIdentity_3 R D.w ∈ G D R 0 := by rw [iffSubmoduleMemIInf, W, valueEqZero_5]; simp
 theorem toPIdentitySubgroupEquivEq (h : x ∈ G D R k) : ad D.L R x *ᵥ ofRealIdentity_3 R D.w = -((k : R) • x) := by rw [mulVecDotProductEq, ← W, iffSubmoduleMemIInf.1 h]
 theorem toPIdentity (h0 : x ∈ G D R 0) (h1 : y ∈ G D R 1) (h2 : z ∈ G D R 2) :
-    subgroupEquiv_4 D R *ᵥ (x + y + z) = x ∧ colIdentityMemValuationSubring D R *ᵥ (x + y + z) = y ∧ BinaryPolynomialImpl D R *ᵥ (x + y + z) = z := by
+    subgroupEquiv_4 D R *ᵥ (x + y + z) = x ∧ colIdentityMemValuationSubring D R *ᵥ (x + y + z) = y ∧ weightTwoProjector D R *ᵥ (x + y + z) = z := by
   simp [mulVec_add, subgroupEquivEqBinaryPolynomial_2 h0, subgroupEquivEqBinaryPolynomial h1, mulEqE h2]
 theorem singleIdentity_5 (x y : MatrixMvPolynomialCondition n R) : subgroupEquiv_4 D R *ᵥ ad D.L R x *ᵥ y = ad D.L R (subgroupEquiv_4 D R *ᵥ x) *ᵥ subgroupEquiv_4 D R *ᵥ y ∧
     colIdentityMemValuationSubring D R *ᵥ ad D.L R x *ᵥ y = ad D.L R (subgroupEquiv_4 D R *ᵥ x) *ᵥ colIdentityMemValuationSubring D R *ᵥ y + ad D.L R (colIdentityMemValuationSubring D R *ᵥ x) *ᵥ subgroupEquiv_4 D R *ᵥ y ∧
-    BinaryPolynomialImpl D R *ᵥ ad D.L R x *ᵥ y = ad D.L R (subgroupEquiv_4 D R *ᵥ x) *ᵥ BinaryPolynomialImpl D R *ᵥ y + ad D.L R (colIdentityMemValuationSubring D R *ᵥ x) *ᵥ colIdentityMemValuationSubring D R *ᵥ y +
-      ad D.L R (BinaryPolynomialImpl D R *ᵥ x) *ᵥ subgroupEquiv_4 D R *ᵥ y := by
+    weightTwoProjector D R *ᵥ ad D.L R x *ᵥ y = ad D.L R (subgroupEquiv_4 D R *ᵥ x) *ᵥ weightTwoProjector D R *ᵥ y + ad D.L R (colIdentityMemValuationSubring D R *ᵥ x) *ᵥ colIdentityMemValuationSubring D R *ᵥ y +
+      ad D.L R (weightTwoProjector D R *ᵥ x) *ᵥ subgroupEquiv_4 D R *ᵥ y := by
   have := toPIdentity (addMembership_2 (matrixEqZero_4 (D := D) x) (matrixEqZero_4 y)) (add_mem (addMembership_2 (matrixEqZero_4 x) (matrixEqOne_4 y)) (addMembership_2 (matrixEqOne_4 x) (matrixEqZero_4 y)))
     (add_mem (add_mem (addMembership_2 (matrixEqZero_4 x) (prodEqMul y)) (addMembership_2 (matrixEqOne_4 x) (matrixEqOne_4 y))) (addMembership_2 (prodEqMul x) (matrixEqZero_4 y)))
   refine (?_ : _ = ad D.L R x *ᵥ y) ▸ this
@@ -175,7 +175,7 @@ theorem matrixInProof_78 (h : rangeFilter D) (x : MatrixMvPolynomialCondition n 
     rw [sub_dotProduct, smul_dotProduct, tailIdentity, smul_eq_mul]
     change _ * (ofRealIdentity_3 R D.w ⬝ᵥ _) = 1 at e
     linear_combination -(x ⬝ᵥ isKillingDistinct D.L R *ᵥ ofRealIdentity_3 R D.w) * e
-theorem binaryPolynomialIdentity_4 (h : rangeFilter D) (x : MatrixMvPolynomialCondition n R) : ad D.L R x * BinaryPolynomialImpl D R = (2 * mapDomainEqDegree D R x) • BinaryPolynomialImpl D R := mEqN fun φ => by
+theorem binaryPolynomialIdentity_4 (h : rangeFilter D) (x : MatrixMvPolynomialCondition n R) : ad D.L R x * weightTwoProjector D R = (2 * mapDomainEqDegree D R x) • weightTwoProjector D R := mEqN fun φ => by
   rw [← mvPolynomialEqBinaryPolynomial, algebraMapEqMul_3, mvPolynomialIdentity_39, matrixIdentityMapNegEq, two_mul, map_add, mapDomainEqDegree, dotProductMulCommEq, ← two_mul]
   generalize φ ∘ x = u
   refine aEqB_2 fun v => ?_

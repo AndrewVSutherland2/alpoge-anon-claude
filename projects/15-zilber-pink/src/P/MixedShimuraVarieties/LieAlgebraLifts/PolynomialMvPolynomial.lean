@@ -85,7 +85,7 @@ theorem matrixIdentity_452 (p q : subringInProof_9 g r ℝ) : matrixInProof_12 (
   simp only [bkImpl, hs, matrixIdentity_25, hJImpl]
   rfl
 
-theorem isOpenMemTarget (l1 : coefficientNormImpl) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (𝔥 : Lie (g + r)) {T : Pt (g + r)} (h : OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T) :
+theorem isOpenMemTarget (l1 : ComplexStructureFacts) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (𝔥 : Lie (g + r)) {T : Pt (g + r)} (h : OptimalSubvarieties.IntegralIdentityLogCondition 𝔥 T) :
     matrixInProof_12 (analyticAtIdentity 0 (ofRealIdentity (rankLeMinpoly T)) (-(ofRealIdentity (rankLeMinpoly T) * morGt T))
       (-(ssImpl T).map im - (2 : ℝ)⁻¹ • bkImpl (morGt T) (ofRealIdentity (rankLeMinpoly T) * morGt T))) ∈ OptimalSubvarieties.integralBound 𝔥 := by
   obtain ⟨a1, hp, a3⟩ := h
@@ -127,7 +127,7 @@ theorem isOpenMemTarget (l1 : coefficientNormImpl) (m1 : SubringSubalgebraCondit
     simp [matrixInProof_12]
     ring
 
-theorem submoduleInProof_140 (l1 : coefficientNormImpl) (expLeNorm : SubmoduleFinrankCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (modelInProof_5 : LieSubmoduleSubmoduleCondition_4) : DifferentiableDimCondition := by
+theorem submoduleInProof_140 (l1 : ComplexStructureFacts) (expLeNorm : SubmoduleFinrankCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (modelInProof_5 : LieSubmoduleSubmoduleCondition_4) : DifferentiableDimCondition := by
   refine fun g r => ⟨fun 𝔥 T₀ h₀ => ⟨integralBoundIff_9 l1 expLeNorm dimInProof_5 m1 modelInProof modelInProof_5 𝔥 T₀ h₀, fun T Δ h => ?_, ?_, fun Δ => ?_⟩,
     fun c hc => ?_⟩
   · have a := shift _ (valueEqZero_49 𝔥) T Δ h

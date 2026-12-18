@@ -56,15 +56,15 @@ variable {A : ArithmeticGaussianGeometry} {𝔽 n : Type} [Field 𝔽] [Algebra 
   {N : FiniteMassSubmoduleSystem.{0} 𝔽} (st : BasisBoundedLatticeHomSubActData b A.M N) {ι κ : Type} [Fintype ι] [Fintype κ]
 include st
 
-theorem directSumSubmodulesEqEquiv (S : N.Sub ι) (S' : N.Sub κ) :
+theorem directSumEqEquiv (S : N.Sub ι) (S' : N.Sub κ) :
     st.e (ι ⊕ κ) (S.directSum S') =
       ArithmeticGaussianGeometry.reindexSubspace (Equiv.sumProdDistrib ι κ n).symm (ArithmeticGaussianGeometry.directSumSubspace (st.e ι S) (st.e κ S')) := by
   have h : (S.directSum S' : N.Sub (ι ⊕ κ)) = S.comap (selImpl 𝔽 Sum.inl) ⊓ S'.comap (selImpl 𝔽 Sum.inr) :=
     SubmoduleSystem.Sub.aEqB fun x => by
-      simp only [SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_7]; rfl
+      simp only [SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_7]; rfl
   rw [h, map_inf, st.comap, st.comap, selIdentity_3, selIdentity_3]
   refine SubmoduleSystem.Sub.aEqB fun x => ?_
-  simp only [SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_7, MatrixDegreeCalculus.iffSub, SubmoduleSystem.Sub.directSumSubmodulesIffInl]
+  simp only [SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_7, MatrixDegreeCalculus.iffSub, SubmoduleSystem.Sub.directSumIffInl]
   rfl
 
 end Stable

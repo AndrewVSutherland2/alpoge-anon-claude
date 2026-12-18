@@ -1,5 +1,5 @@
 module
-public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ScalarColumnImage
+public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValRankDeficit
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.NotInPrime
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.PowIdentity
 public import P.CellFunctionalCalculus.CellStabilisers.IsComplStep
@@ -143,9 +143,9 @@ theorem relLeLab {Λ : ℝ≥0} (hΛ : Λ ≠ 0) {θ β : ℝ} {q J k n W R : �
   have hFu : (Λ : ℝ) * β < F + 1 := Int.lt_floor_add_one _
   have := abs_le.1 (le_refl |F|)
   obtain ⟨s₀, hs₀⟩ : ∃ s₀ : ℕ, (s₀ : ℤ) = R - F := ⟨_, Int.toNat_of_nonneg (by linarith)⟩
-  obtain ⟨a, ha, u, hu, hc⟩ := T.scalarColumnImageStrictBound hvImpl (s₀ := s₀) monicInProof_36 (show s₀ + 2 * W ≤ 4 * R by omega)
+  obtain ⟨a, ha, u, hu, hc⟩ := T.valRankDeficitStrictBound hvImpl (s₀ := s₀) monicInProof_36 (show s₀ + 2 * W ≤ 4 * R by omega)
   have hl : (T.R : ℤ) - ((s₀ + a : ℕ) : ℤ) = F - a := by show (R : ℤ) - _ = _; push_cast; omega
-  rw [ComplIsComplStepRevData.scalarColumnImage, hl] at hc
+  rw [ComplIsComplStepRevData.valRankDeficit, hl] at hc
   have hSubalgebraEqUnfold : S.L₁.step β ≤ T.P (F - a) := by
     refine (S.L₁.anti ?_).trans ((L2Filtration.stepBoundInProof hΛ S.L₁ _).symm.le.trans (stepLeZIdentity _ (by omega)))
     rw [div_le_iff₀ hRestrictScalarsEqBy]

@@ -68,12 +68,12 @@ theorem ackBound {d B E H t h a₁ a₂ a₃ n : ℝ} (d1 : 1 ≤ d) (matrixCond
     (z₂ : 0 ≤ a₂) (l : n ≤ B) (e : B ^ 4 ≤ E) : d * a₃ * (h + 1) + d * (d * d * a₂ * (2 * (n * t + a₃ * (h + 1)) + 1)) ≤ d ^ 3 * E * (H + t + 1) := by
   obtain ⟨U, u⟩ : ∃ U, U = H + t + 1 := ⟨_, rfl⟩
   have U1Impl : 1 ≤ U := by linarith
-  have constantZeroImpl : 0 ≤ B := by linarith
+  have argumentInProof_141 : 0 ≤ B := by linarith
   have b1Impl : 1 ≤ B * U := one_le_mul_of_one_le_of_one_le (by linarith) U1Impl
   have b2Impl : B * U ≤ B * (B * U) := le_mul_of_one_le_left (by linarith) (by linarith)
-  have b3Impl : B * (B * U) ≤ B * (B * (B * U)) := mul_le_mul_of_nonneg_left b2Impl constantZeroImpl
-  have q1Impl : a₃ * (h + 1) ≤ B * (2 * (B * U)) := mul_le_mul l₃ (by linarith [mul_le_mul l₁ (show H + 1 ≤ U by linarith) (by linarith) constantZeroImpl]) (by linarith) constantZeroImpl
-  have q2Impl : n * t ≤ B * U := mul_le_mul l (by linarith) t0 constantZeroImpl
+  have b3Impl : B * (B * U) ≤ B * (B * (B * U)) := mul_le_mul_of_nonneg_left b2Impl argumentInProof_141
+  have q1Impl : a₃ * (h + 1) ≤ B * (2 * (B * U)) := mul_le_mul l₃ (by linarith [mul_le_mul l₁ (show H + 1 ≤ U by linarith) (by linarith) argumentInProof_141]) (by linarith) argumentInProof_141
+  have q2Impl : n * t ≤ B * U := mul_le_mul l (by linarith) t0 argumentInProof_141
   have q3Impl : a₂ * (2 * (n * t + a₃ * (h + 1)) + 1) ≤ B * (7 * (B * (B * U))) :=
     (mul_le_mul_of_nonneg_left (by linarith) z₂).trans (mul_le_mul_of_nonneg_right l₂ (by linarith))
   have q4Impl : 9 * (B * (B * (B * U))) ≤ E * U := by linarith [mul_le_mul_of_nonneg_right matrixCondition_9 (show 0 ≤ B * (B * (B * U)) by linarith), mul_le_mul_of_nonneg_right e (show 0 ≤ U by linarith)]

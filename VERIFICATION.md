@@ -1,7 +1,7 @@
 # Verification
 
 Every project of this repository was built from scratch and every proof in it checked by several independent proof
-checkers, on 16 December 2026. All 448 checks of the 59 target theorems, and all 50 whole-closure replays, pass.
+checkers, on 17 December 2026. All 448 checks of the 59 target theorems, and all 50 whole-closure replays, pass.
 The 60 standalone statements of [further theorems](#the-further-theorems) passed the same eight checks (480 checks).
 The full record, with every log and the exports, is at <https://math.mit.edu/~drew/alpoge-anon-claude/>.
 
@@ -15,21 +15,21 @@ and every recorded hash is that of the repository's file. Lean v4.34.1 and Mathl
 
 | Project | Git tree built |
 | --- | --- |
-| `01-torsion-lang-silverman-shafarevich` | `a2da5edda9586f072e021c896a6cf68c02025791` |
-| `02-sharp-mordell-faltings-bmy` | `7e1046593ba464bc8f4fc31a18a2f25d5b62285d` |
-| `03-effective-mordell-skolem-ridout` | `d6796f1b02a0fef9ec7dff6846793e9f520e9df3` |
-| `04-bombieri-lang-heights-hypersurfaces` | `9f5963244e0565a605847e7e0b93420f39ef6659` |
-| `05-szpiro-fueter-polya-faltings-cosets` | `9f64bc116d3056bb3ef6e06b9e697365aecb102b` |
-| `06-vojta` | `8f75ef2b2a963aa16e3e219455b499b09801ba9b` |
-| `07-polynomial-values` | `ff1bad0dc3ab1124f24eb8b8d5a09ba90a0f5596` |
-| `08-uniform-mordell-count` | `31c08de8ac7a3eaf8e8f37950edbede418fe12c2` |
-| `09-bombieri-lang-heights-explicit` | `832922a3a855879b33c74a9d8130fc73ffc010b6` |
-| `10-szpiro-over-rationals` | `2c0367695765de507307cacc042271e135542781` |
-| `11-abc-roth-subspace-class-groups` | `c59dd96eff422c720546b70d35812fba382bbbe2` |
-| `12-four-term-equation` | `e40b14cbefa8127a2b3097fe6945a6e48e8b2cbc` |
-| `13-abc-number-fields` | `d40e93e438ffa04848b72e1081cb70e186f9601d` |
-| `14-l-function-zeros` | `4f24903fd2e77f2bff4f25b3962ad7f12ed91552` |
-| `15-zilber-pink` | `a18264d615bdac2a63eab4bd21a5875026b7bc3d` |
+| `01-torsion-lang-silverman-shafarevich` | `3c0701be6f2e2db4b9a9663f8dfb5fb47e298727` |
+| `02-sharp-mordell-faltings-bmy` | `dd7133b8fd7f31eac8ccae57c5852ab8c2e04502` |
+| `03-effective-mordell-skolem-ridout` | `fe941dea45f6e23e5d5f2d652738e9102ce12f27` |
+| `04-bombieri-lang-heights-hypersurfaces` | `46a4799361d4b2097aacebe17975c12046c7972d` |
+| `05-szpiro-fueter-polya-faltings-cosets` | `22697cc9f595ce4dc8b11fdfcc7cb3fdaa4109c0` |
+| `06-vojta` | `b86b0f8d54b993cf1da8bfe524017f2c44e1a9d6` |
+| `07-polynomial-values` | `5df42005433036c153a2915dbce1dc0dbbe7012b` |
+| `08-uniform-mordell-count` | `6ca59f7acb3de4a8e34b940cc39785bcf0eb8e33` |
+| `09-bombieri-lang-heights-explicit` | `1e53b016e53d1bdf7d2366fa0ed3af9422e5ec19` |
+| `10-szpiro-over-rationals` | `241371e790e4930d64872bc3787f21b5c4b4708b` |
+| `11-abc-roth-subspace-class-groups` | `281ebf8945164c86a1b5f2cbd1e4538b57037026` |
+| `12-four-term-equation` | `970a82eef75deb3b5237ece4c58a4994e89dc0aa` |
+| `13-abc-number-fields` | `93cdbf57140aefb1cb023057419b885026be79e3` |
+| `14-l-function-zeros` | `7acd094f2caa7ec6de4ee442ab4883906604b467` |
+| `15-zilber-pink` | `a5fafe9eca32f7344889d9be5506c09e5592d0bc` |
 
 **Targets.** For each proof file `Statements/XProved*.lean`, a *challenge* file was made of the statement file `X`
 published on 7 December 2026 ([`statements/X.lean`](statements/)), unchanged except that its placeholder
@@ -53,8 +53,8 @@ Mathlib included) replayed from the compiled files by Lean v4.34.1's kernel (`le
 lean4lean (built with Lean v4.34.1); one replay per proof file where the proof files of a project cannot be
 imported together (the release declares some names in two modules that no proof imports together).
 
-The runs used 192-core machines (AMD EPYC 9R45; 9R14 for projects 02, 05, 09, 12 and 13), with one to five
-projects on a machine, and an unlimited process stack for every checker. The exports, logs and per-file hashes of every run are kept separately; every export
+The runs used two 192-core machines (AMD EPYC 9R14), with up to six projects on a machine at a time, and an
+unlimited process stack for every checker. The exports, logs and per-file hashes of every run are kept separately; every export
 was checked, after copying, against the hash recorded when it was written.
 
 **The further theorems** are treated in [their own section](#the-further-theorems).
@@ -65,18 +65,18 @@ was checked, after copying, against the hash recorded when it was written.
 
 | Project | Build | Proof file | con-leche | con-leche-compare | con-ron | con-ron-compare | nanoda | lean-default | lean-paranoid | judge | Replays |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 01-torsion-lang-silverman-shafarevich | 54 min, 0 errors | BombieriLangConjectureProvedB | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 01-torsion-lang-silverman-shafarevich | 68 min, 0 errors | BombieriLangConjectureProvedB | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |  |  | LangSilvermanConjectureProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | ShafarevichVarietiesProvedA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | ShafarevichVarietiesProvedB | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | SzpiroConjectureSharpProvedF | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | TorsionConjectureProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
-| 02-sharp-mordell-faltings-bmy | 52 min, 0 errors | AbcInequalityRelativeProvedB | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 02-sharp-mordell-faltings-bmy | 54 min, 0 errors | AbcInequalityRelativeProvedB | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |  |  | BogomolovMiyaokaYauProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | EffectiveFaltingsProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | EffectiveShafarevichProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | SharpMordellConjectureProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
-| 03-effective-mordell-skolem-ridout | 42 min, 0 errors | EffectiveMordellProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 03-effective-mordell-skolem-ridout | 45 min, 0 errors | EffectiveMordellProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |  |  | EffectiveMordellSharpProvedA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | EffectiveRidoutProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | ErdosSzemerediProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
@@ -85,41 +85,41 @@ was checked, after copying, against the hash recorded when it was written.
 |  |  | SkolemPositivityProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | SkolemProblemProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | UniformMordellCountSharpProvedC | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
-| 04-bombieri-lang-heights-hypersurfaces | 40 min, 0 errors | BombieriLangHeightsProvedA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 04-bombieri-lang-heights-hypersurfaces | 43 min, 0 errors | BombieriLangHeightsProvedA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |  |  | BombieriLangHypersurfaceProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | SerreUniformityQuestionProvedWB | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | UniformBombieriLangProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
-| 05-szpiro-fueter-polya-faltings-cosets | 34 min, 0 errors | BombieriLangConjectureProvedA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 05-szpiro-fueter-polya-faltings-cosets | 43 min, 0 errors | BombieriLangConjectureProvedA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |  |  | BombieriLangHeightsProvedC | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | EffectiveFaltingsCosetsProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | FueterPolyaConjectureProvedB | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | SzpiroConjectureProvedA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
-| 06-vojta | 31 min, 0 errors | EffectiveMordellSharpProvedB | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 06-vojta | 32 min, 0 errors | EffectiveMordellSharpProvedB | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |  |  | SerreUniformityQuestionProvedWA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | VojtaConjectureProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 | 07-polynomial-values | 28 min, 0 errors | FueterPolyaConjectureProvedA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |  |  | PolynomialValuesProvedA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | PolynomialValuesProvedB | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | SerreUniformityQuestionProvedWD | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
-| 08-uniform-mordell-count | 22 min, 0 errors | SerreUniformityQuestionProvedWC | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 08-uniform-mordell-count | 28 min, 0 errors | SerreUniformityQuestionProvedWC | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |  |  | UniformMordellCountProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | UniformMordellCountSharpProvedM | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
-| 09-bombieri-lang-heights-explicit | 21 min, 0 errors | BombieriLangHeightsProvedD | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 10-szpiro-over-rationals | 18 min, 0 errors | SzpiroConjectureProvedB | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 09-bombieri-lang-heights-explicit | 26 min, 0 errors | BombieriLangHeightsProvedD | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 10-szpiro-over-rationals | 25 min, 0 errors | SzpiroConjectureProvedB | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |  |  | SzpiroConjectureSharpProvedQ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
-| 11-abc-roth-subspace-class-groups | 16 min, 0 errors | AbcInequalityRationalsProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 11-abc-roth-subspace-class-groups | 31 min, 0 errors | AbcInequalityRationalsProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |  |  | ClassGroupsAndFieldsProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | EffectiveRothProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | EffectiveSubspaceProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | MordellPlaneCurvesProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
-| 12-four-term-equation | 17 min, 0 errors | FourTermEquationProvedA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| 13-abc-number-fields | 18 min, 0 errors | AbcInequalityFieldsProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 12-four-term-equation | 29 min, 0 errors | FourTermEquationProvedA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 13-abc-number-fields | 21 min, 0 errors | AbcInequalityFieldsProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |  |  | AbcInequalityRelativeProvedA | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
-| 14-l-function-zeros | 29 min, 0 errors | ArtinHolomorphyProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 14-l-function-zeros | 37 min, 0 errors | ArtinHolomorphyProved | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |  |  | DedekindConjectureProvedC | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | DedekindConjectureProvedE | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 |  |  | ExtendedRiemannHypothesisProvedB | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
-| 15-zilber-pink | 46 min, 0 errors | ZilberPinkConjectureProvedC | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| 15-zilber-pink | 59 min, 0 errors | ZilberPinkConjectureProvedC | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |  |  | ZilberPinkHeightsProvedC | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  |
 
 ## The further theorems
@@ -230,15 +230,28 @@ logs on the verification site.
 * the 16 root files `Main.lean` and `Main2.lean` of projects 01–13, which consist of `import` lines for proof
   files of their project, all of them built.
 
-Lean records no references for a file it does not build, and the builds from which the final names were applied
-were builds of the proof files. In the unimported files the names were therefore applied from the text alone.
-Compiling them found three lines that referred, through a namespace that the final renaming renamed, to a
-declaration that itself lives in such a file; the namespace kept its earlier word there. They are in
-`14-l-function-zeros/src/P/ArtinLFunctions/ArtinHolomorphy/ArtinLSeries.lean` (line 8),
-`15-zilber-pink/src/P/FlatIntegralEstimates/SignTypeTables/TendstoFilterGt.lean` (line 16) and
-`15-zilber-pink/src/P/GaloisGaussianGeometry/BaseGeometryExistence/FullCardIdentity.lean` (line 15). The
-corrections are part of the recorded replacements that [`tools/check_final.py`](tools/check_final.py) applies, and
-projects 14 and 15 were run again in full after them: those are the runs reported above.
+Lean records no references for a file it does not build, and the builds from which the names were applied were
+builds of the proof files. In the unimported files the names were therefore applied from the text alone, and
+compiling them is what checks the result. Twice that found references which went, through a namespace that had
+been renamed, to a declaration that itself lives in such a file, and had kept the namespace's earlier word:
+
+* on 16 December, three lines:
+  `14-l-function-zeros/src/P/ArtinLFunctions/ArtinHolomorphy/ArtinLSeries.lean` (line 8),
+  `15-zilber-pink/src/P/FlatIntegralEstimates/SignTypeTables/TendstoFilterGt.lean` (line 16) and
+  `15-zilber-pink/src/P/GaloisGaussianGeometry/BaseGeometryExistence/FullCardIdentity.lean` (line 15);
+* on 17 December, after the review of inherited words renamed the namespace now called `ClassFieldTheory`, nine
+  references in five files of project 14 (`ArtinLSeries.lean` again, and `DeductionMap.lean`, `IdealAbsNorm2.lean`,
+  `PowMemFinInf.lean` and `ToFunEqValuationBound2.lean` under `P/ClassFieldTheory/`), and one reference in
+  `P/ClassFieldTheory/KummerIndexBounds/IndexDistinct.lean` that had been given the new name of an unrelated
+  declaration sharing its word.
+
+The renaming tool now resolves such references itself, all of them are part of the recorded replacements that
+[`tools/check_final.py`](tools/check_final.py) applies, and the runs reported above are runs of the corrected
+files, with every file of projects 14 and 15 compiled.
+
+The declarations that these 137 library files themselves declare are in no record of Lean's builds of the proof
+files, so they were not among the declarations named in step 4 or reviewed in step 5 of
+[How this edition was made](README.md#how-this-edition-was-made): they keep the dictionary's words.
 
 ## History
 
@@ -255,13 +268,31 @@ On 16 December the names were made final (step 4 of [How this edition was made](
 twice, with files and directories renamed to match.
 Nothing but names, paths and the spacing that follows from them changed ([`tools/check_final.py`](tools/check_final.py)
 reproduces every Lean file of this repository from the release, the edited files and the published tables), and
-the whole verification was repeated on the final files: the results above. As a further check on the renaming, the
+the whole verification was repeated on those files; all 448 checks and 50 replays passed. As a further check on the renaming, the
 constants of each final build were matched with those of the build of the edited release: in every project each
 constant corresponds to exactly one, of the same kind and in the same file at the same lines. The exceptions are
 the edited files, where lines moved and one lemma was added, and three theorems of project 01 that two files both
 state (Lean keeps one copy, and which one depends on the order of imports).
 
-Projects 14 and 15 were first run from the final files with three lines still uncorrected in files that no proof
+Projects 14 and 15 were first run from those files with three lines still uncorrected in files that no proof
 file imports (see above); those runs, which built only what the proof files import, passed every check. Both
-projects were then run again from the corrected files, with the additional `lake build` of every file, and the
-results above are those of the second runs.
+projects were then run again from the corrected files, with the additional `lake build` of every file.
+
+On 17 December the names were reviewed again (step 5 of
+[How this edition was made](README.md#how-this-edition-was-made)): 1,246 declarations, namespaces and fields
+that carried a word written for another declaration were renamed, 1,044 were confirmed, and the names that depend
+on them, the local names, 397 file names and project 12's own words followed. Again nothing but names, paths and
+spacing changed, and [`tools/check_final.py`](tools/check_final.py) reproduces every Lean file from the release
+and the tables. The whole verification was then repeated on the new files, for the 41 published statements and
+for the 60 further theorems: the results above. The first builds of the new files found three faults of the
+renaming tool, all corrected before the runs reported here: in project 15 a continuation line moved to the right
+that no longer continued anything, and one use of a renamed local name written with a postfix symbol attached;
+and in project 14 the references in files that no proof file imports described above. Eight of the standalone
+statements of the further theorems copy a definition that this review renamed in the source (`evalVec`); the
+copies and their bridges follow, so those eight statements and their exports differ from the ones checked on
+16 December. The matching of constants was repeated too, with the outcome of 16 December: each of the
+2,126,662 constants of the 15 new builds corresponds to exactly one constant of the build of the edited release,
+of the same kind and in the same file at the same lines, with the same exceptions (the edited files and the
+three doubly stated theorems of project 01). 2,124,093 of them are found by name through the name tables; the
+others are names that Lean generates, found by position or through their parent, among them 96 instances whose
+generated names spell out a type that was renamed.

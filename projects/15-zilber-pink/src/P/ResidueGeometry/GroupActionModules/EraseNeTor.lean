@@ -62,7 +62,7 @@ theorem submoduleIdentity_129 {a : ℕ} (ha : a ≠ 0) {w : VectorModPow p m} (h
     split_ifs <;> simp_all <;> ring)
 theorem aevalIdentity_59 (v : VectorModPow p m) : ModulesCondition (aevalIdentity_2 v) :=
   .inl (Submodule.fg_span_singleton _)
-theorem aevalIdentitySubmoduleSubfield_2 (k : ℕ →₀ ℤ) (a : ℕ) : ConstantHAbcStatementCondition k (aevalIdentity_2 (basisVec a : VectorModPow p m)) :=
+theorem aevalIdentitySubmoduleSubfield_2 (k : ℕ →₀ ℤ) (a : ℕ) : IsHomogeneous k (aevalIdentity_2 (basisVec a : VectorModPow p m)) :=
   leAntisymmLeISupOfLe ((Submodule.span_singleton_le_iff_mem _ _).2
     (valueEqZero_110.2 fun l hl => Finsupp.single_eq_of_ne fun e => hl (by rw [e])))
 end ValuationFilterCondition

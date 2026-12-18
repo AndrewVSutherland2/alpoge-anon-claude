@@ -260,10 +260,10 @@ theorem mvPolynomialDistinct_29 (k : AbelianVarietyToOverOpensToOverData t u) (s
         MvPolynomial.eval (fun o => o.elim (f w i / f w j) fun r =>
           sectionValueImpl Q.specInProof_2 V (t r)) P = 0 := by
   classical
-  have zilberPinkConjectureEqToL : Differentiable ℂ fun z : I → ℂ => M *ᵥ z :=
+  have argumentInProof_167 : Differentiable ℂ fun z : I → ℂ => M *ᵥ z :=
     (LinearMap.toContinuousLinearMap (Matrix.mulVecLin M)).differentiable
   have differentiableOnGtEval : ∀ i, Differentiable ℂ fun z : I → ℂ => f (M *ᵥ z) i := fun i =>
-    differentiable_pi.1 (e.diff.comp zilberPinkConjectureEqToL) i
+    differentiable_pi.1 (e.diff.comp argumentInProof_167) i
   have analyticAtGtPolynomial : ∀ i a, AnalyticAt ℂ (fun z : I → ℂ => f (M *ᵥ z) i) a := fun i a =>
     analyticOnNhdInProof_4 isOpen_univ (differentiableOnGtEval i).differentiableOn a trivial
   obtain ⟨C, hC, mapsToIdentity⟩ := isCompactMemAdd_2 s

@@ -39,14 +39,14 @@ def SubMembershipCondition {n : ℕ} (a a' : Fin n → ℝ≥0) : Prop :=
 structure ConeActMulActionDepthData (R : UltrafilterFilterAtTopUniformOnData) where
   X : Type
   [cone : MetricSpaceZeroMulActionCombClass X]
-  [act : MulAction ProjectiveVarietiesImpl X]
-  isometrySmulLipschitzWithEq : ∀ (g : ProjectiveVarietiesImpl) (x y : X), g • (x ⊞ y) = g • x ⊞ g • y
-  projectiveVarieties_8 : ∀ (g : ProjectiveVarietiesImpl) (t : ℝ≥0) (x : X), g • t • x = t • g • x
-  matrixIdentity_11 : ∀ (g : ProjectiveVarietiesImpl) (x y : X), matrixInProof (g • x) (g • y) = matrixInProof x y
+  [act : MulAction RenamingSeq X]
+  isometrySmulLipschitzWithEq : ∀ (g : RenamingSeq) (x y : X), g • (x ⊞ y) = g • x ⊞ g • y
+  projectiveVarieties_8 : ∀ (g : RenamingSeq) (t : ℝ≥0) (x : X), g • t • x = t • g • x
+  matrixIdentity_11 : ∀ (g : RenamingSeq) (x y : X), matrixInProof (g • x) (g • y) = matrixInProof x y
   D : X → ℝ
   valueNonneg_4 : ∀ x, 0 ≤ D x
   natAbsEqMul_2 : ∀ (t : ℝ≥0) x, D (t • x) = t * D x
-  antisymmInvSmulSmulEq : ∀ (g : ProjectiveVarietiesImpl) x, D (g • x) = D x
+  antisymmInvSmulSmulEq : ∀ (g : RenamingSeq) x, D (g • x) = D x
   lowerSemicontinuousInProof : LowerSemicontinuous D
   bdd : ℝ≥0 → Set X
   clip : ℝ≥0 → X → X
@@ -63,7 +63,7 @@ structure ConeActMulActionDepthData (R : UltrafilterFilterAtTopUniformOnData) wh
   locLamGt : ∀ {σ τ : Type} [Fintype σ] [Fintype τ] (Z : σ → submoduleProjectiveVarieties) (e : τ ↪ σ) (a : σ × Fin R.n → ℝ≥0),
     (∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) → R.MeasureUniformOnCondition_2 Z → (∀ p, p.1 ∉ Set.range e → a p = 0) →
     K Z a = K (Z ∘ e) fun p => a (e p.1, p.2)
-  impSmulGt : ∀ {σ : Type} [Fintype σ] (Z : σ → submoduleProjectiveVarieties) (g : ProjectiveVarietiesImpl) a, (∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) →
+  impSmulGt : ∀ {σ : Type} [Fintype σ] (Z : σ → submoduleProjectiveVarieties) (g : RenamingSeq) a, (∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) →
     g • K Z a = K (fun α => g • Z α) a
   impLocEq : ∀ {σ : Type} [Fintype σ] (Z Z' : σ → submoduleProjectiveVarieties) a, (∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) → (∀ α i, Loc (Z' α i)) →
     (∀ α, R.RealCondition_2 (Z α) (Z' α)) → K Z a = K Z' a
@@ -76,17 +76,17 @@ structure ConeActMulActionDepthData (R : UltrafilterFilterAtTopUniformOnData) wh
   B : valuationSubringInProof → Type
   [mBImpl : ∀ 𝔭, MetricSpace (B 𝔭)]
   [cBImpl : ∀ 𝔭, IsCompleteCAT0 (B 𝔭)]
-  [botGt : ∀ 𝔭, MulAction ProjectiveVarietiesImpl (B 𝔭)]
-  [iMemRules : ∀ 𝔭, IsIsometricSMul ProjectiveVarietiesImpl (B 𝔭)]
+  [botGt : ∀ 𝔭, MulAction RenamingSeq (B 𝔭)]
+  [iMemRules : ∀ 𝔭, IsIsometricSMul RenamingSeq (B 𝔭)]
   ν : ∀ 𝔭, X → B 𝔭
   limUnderAtTop : ∀ 𝔭, X → B 𝔭 → ℝ
-  subgroupEquiv_5 : ∀ 𝔭 (g : ProjectiveVarietiesImpl) x, 𝔭.SubringLamCondition R → ν 𝔭 (g • x) = g • ν 𝔭 x
+  subgroupEquiv_5 : ∀ 𝔭 (g : RenamingSeq) x, 𝔭.SubringLamCondition R → ν 𝔭 (g • x) = g • ν 𝔭 x
   hDistBound : ∀ 𝔭 x y, 𝔭.SubringLamCondition R → dist (ν 𝔭 x) (ν 𝔭 y) ≤ dist x y
   hDistIdentity_3 : ∀ 𝔭 x, 𝔭.SubringLamCondition R → dist (ν 𝔭 x) (ν 𝔭 0) = idealEqLog x
   distSubZero : ∀ 𝔭 x, 𝔭.SubringLamCondition R → IsCompleteCAT0.IsGeodesicallyConcave (limUnderAtTop 𝔭 x)
   valueEqZero_54 : ∀ 𝔭 x, 𝔭.SubringLamCondition R → limUnderAtTop 𝔭 x (ν 𝔭 0) = 0
   natAbsEqMul : ∀ 𝔭 (t : ℝ≥0) x p, 𝔭.SubringLamCondition R → limUnderAtTop 𝔭 (t • x) p = t * limUnderAtTop 𝔭 x p
-  subgroupEquiv_6 : ∀ 𝔭 (g : ProjectiveVarietiesImpl) x p, 𝔭.SubringLamCondition R → limUnderAtTop 𝔭 (g • x) (g • p) = limUnderAtTop 𝔭 x p
+  subgroupEquiv_6 : ∀ 𝔭 (g : RenamingSeq) x p, 𝔭.SubringLamCondition R → limUnderAtTop 𝔭 (g • x) (g • p) = limUnderAtTop 𝔭 x p
   subLeDist_3 : ∀ 𝔭 x y p q, 𝔭.SubringLamCondition R → (limUnderAtTop 𝔭 x p - limUnderAtTop 𝔭 y p) - (limUnderAtTop 𝔭 x q - limUnderAtTop 𝔭 y q) ≤ dist x y * dist p q
   matrixBound_9 : ∀ 𝔭 x z, 𝔭.SubringLamCondition R → matrixInProof x z ≤ limUnderAtTop 𝔭 x (ν 𝔭 z)
   hDistBound_4 : ∀ 𝔭 x p, 𝔭.SubringLamCondition R → dist p (ν 𝔭 x) ^ 2 ≤ dist p (ν 𝔭 0) ^ 2 + idealEqLog x ^ 2 - 2 * limUnderAtTop 𝔭 x p
@@ -132,7 +132,7 @@ structure CharZeroInjectiveCondition where
   ok : ∀ a, (valuationSubringInProof.fin (u a)).SubringLamCondition R
   disjointSpan : Pairwise fun a a' => (valuationSubringInProof.fin (u a)).LinearIndependentCondition_2 R (.fin (u a'))
   squarefreePull : ∀ a i, Squarefree (u a i)
-  fixed : ∃ H : Fin m → Set ProjectiveVarietiesImpl, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧ ∀ a, ∀ g ∈ H a, g • pt a = pt a
+  fixed : ∃ H : Fin m → Set RenamingSeq, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧ ∀ a, ∀ g ∈ H a, g • pt a = pt a
   𝔞 : ℝ
   hValuationSubringBound : ∀ a, (valuationSubringInProof.fin (u a)).depth R * dist (pt a) (W.ν _ 0) ≤ 𝔞
 noncomputable def CharZeroInjectiveCondition.mvPolynomialInProof_4 {W : ConeActMulActionDepthData R} (τ : W.CharZeroInjectiveCondition) (x : W.X) : ℝ :=
@@ -165,7 +165,7 @@ structure DistGtValuationSubringFilterDepth (R : UltrafilterFilterAtTopUniformOn
     infLog y z = (valuationSubringInProof.inf u).depth R * toConeActMulActionDepthData.limUnderAtTop _ y (ν (.inf u) (ξ • z))
   subLeValuationSubring : ∀ v y z y' z', R.FilterExpCondition_2 (coeffEqSupport v) → tendstoGtMvPolynomial v y z - tendstoGtMvPolynomial v y' z' ≤
     (valuationSubringInProof.fin v).depth R * (dist y y' * idealEqLog z + idealEqLog y' * dist z z')
-  UniformBoundsImpl : ∀ (τ : toConeActMulActionDepthData.CharZeroInjectiveCondition) (A₀ A₁ : ℝ≥0) (z₀ z₁ existsEqNegOfNatSmul y : X),
+  local_terms_sum_le : ∀ (τ : toConeActMulActionDepthData.CharZeroInjectiveCondition) (A₀ A₁ : ℝ≥0) (z₀ z₁ existsEqNegOfNatSmul y : X),
     (∀ k, ∀ᶠ i in (R.U : Filter ℕ), Nat.Coprime (τ.u k i) (a i * b i * c i * (a i + c i))) →
     z₀ ∈ bdd A₀ → z₁ ∈ bdd A₀ → existsEqNegOfNatSmul ∈ bdd A₀ → y ∈ bdd A₁ →
     -D y + τ.mvPolynomialInProof_4 y + tendstoGtMvPolynomial a y z₀ + tendstoGtMvPolynomial b y z₁ + tendstoGtMvPolynomial c y existsEqNegOfNatSmul + infLog y z₀ ≤

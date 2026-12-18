@@ -5,7 +5,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.Submodule2
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix Complex PureShimura.L PureShimura.BinaryPolynomialImpl Polynomial
+open Matrix Complex PureShimura.L PureShimura.MatrixLieAlgebras Polynomial
 open Lie (colIdentity)
 open scoped ComplexOrder
 variable {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {m : ℕ} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] FlipCondition m ℚ}

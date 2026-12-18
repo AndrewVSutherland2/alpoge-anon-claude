@@ -27,7 +27,7 @@ theorem sMemEval (f : modularFormInProof ψ a e A C U Ψ) : ∃ (S S' : Set (M n
       (∀ c ∈ C, Commute (κ c) G) ∧ ∀ j (W : Submodule ℚ R), (∀ z, (∀ y, Commute y z) → ∀ y ∈ U j, (z + star z) * κ y ∈ W) →
         ∀ x ∈ U j, G * κ x * star G ∈ W := by
   have sk := f.fx.sk
-  obtain ⟨AB, CardBoxCondition, ofRealIdentity_2, UniformBoundsImpl⟩ := f.le
+  obtain ⟨AB, CardBoxCondition, ofRealIdentity_2, argumentInProof_165⟩ := f.le
   obtain ⟨e1, e2, eCImpl⟩ := f.eeImpl
   obtain ⟨_, b, b', ν, hb, n1, n2Impl⟩ := f.fx.isUnitIffEval
   obtain ⟨toSubringInProof, c, c', hc, -⟩ := traceEqOne f.nd
@@ -223,9 +223,9 @@ theorem sMemEval (f : modularFormInProof ψ a e A C U Ψ) : ∃ (S S' : Set (M n
   have hBp := congrArg grpOver ez
   simp only [map_mul, mapMatrixIdentity_11, bG, mapMatrixIdentity_4, map_sum, grpOverEqStar] at hBp
   refine (W.smul_mem_iff (two_ne_zero (α := ℚ))).1 ?_
-  rw [monoMvPolynomial, ← t.pu (UniformBoundsImpl j y p), ← t.pm aG, ← t.pm (aG.mul_right (Commute.map (UniformBoundsImpl j y p) (up Z))), two_smul, ← map_add,
+  rw [monoMvPolynomial, ← t.pu (argumentInProof_165 j y p), ← t.pm aG, ← t.pm (aG.mul_right (Commute.map (argumentInProof_165 j y p) (up Z))), two_smul, ← map_add,
     congrArg₂ (· + ·) ez hBp, ← sum_add_distrib, map_sum]
-  exact sum_mem fun i _ => by simpa only [← add_smul, map_smul, t.pu (UniformBoundsImpl j _ (hvImpl i)), ← algebraMap_star_comm, ← map_add,
+  exact sum_mem fun i _ => by simpa only [← add_smul, map_smul, t.pu (argumentInProof_165 j _ (hvImpl i)), ← algebraMap_star_comm, ← map_add,
     ← Algebra.smul_def] using h _ (fun _ => (Algebra.commutes (z i) _).symm) _ (hvImpl i)
 
 end PureShimura.MulLeftRightNsmulMemTheory

@@ -2,7 +2,7 @@ import P.PureShimuraVarieties.LieLattices.LieSubalgebraLieAlgebra
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 open Matrix
 open Lie (colIdentity Sub)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -89,4 +89,4 @@ def EncArrCondition : Prop := ∀ (l : ℕ) [Fact l.Prime] (ι : Type) [Fintype 
   ∀ (G : Submonoid (Matrix ι ι ℚ_[l])) (m : ℕ), (∀ g ∈ G, evalIffFilter (g.map j) ≤ m) →
     ∀ A ∈ Submodule.span ℂ {B | ∃ g ∈ G, ∃ A, submoduleInProof_23 g A ∧ B = A.map j}, evalIffFilter A ≤ m
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

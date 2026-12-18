@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapSubmodule
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
+public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationComap
 
 @[expose] public section
 
@@ -43,13 +43,13 @@ theorem iffSuccSuccIdentity (e : MeasureProdCondition g → Q) :
 
 variable [Fintype Q] [DecidableEq Q]
 
-theorem cutAndInteriorCoordinatesEqEval : algebraMapIdentity_15 (fun _ : LamDenseIsDenseLamData g => cutAndInteriorCoordinates Q) = evalIdentity_9 g Q := by
+theorem cellIndicatorEqEval : algebraMapIdentity_15 (fun _ : LamDenseIsDenseLamData g => cellIndicator Q) = evalIdentity_9 g Q := by
   funext x
   have htermImpl : ∀ e : MeasureProdCondition g → Q,
-      (if ∀ p, e (lastInProof p) = x p then ∏ s : LamDenseIsDenseLamData g, cutAndInteriorCoordinates Q (fun l => e (succCastSucc s l)) else 0) =
+      (if ∀ p, e (lastInProof p) = x p then ∏ s : LamDenseIsDenseLamData g, cellIndicator Q (fun l => e (succCastSucc s l)) else 0) =
         if e = fun v => x (v.1, false, v.2.2) then evalIdentity_9 g Q x else 0 := by
     intro e
-    simp only [cutAndInteriorCoordinates, Fintype.prod_boole, iffSuccSuccIdentity, evalIdentity_9, ← ite_and]
+    simp only [cellIndicator, Fintype.prod_boole, iffSuccSuccIdentity, evalIdentity_9, ← ite_and]
     refine if_congr ⟨?_, ?_⟩ rfl rfl
     · rintro ⟨hp, hc⟩
       have h0 : ∀ i n, e (i, 0, n) = x (i, false, n) := fun i n => hp (i, false, n)

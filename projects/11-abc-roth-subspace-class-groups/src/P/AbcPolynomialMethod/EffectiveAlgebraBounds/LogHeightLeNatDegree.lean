@@ -7,7 +7,7 @@ namespace ExplicitBounds.NumberFieldAbc.NumberFieldMvPolynomialCondition_42.Expl
 
 open NumberField Height Module
 
-namespace LangCondition
+namespace RootHeightLeParamHeight
 
 theorem logHeightLeNatDegree {F : Type} [Field F] [NumberField F] (p : Polynomial F) (hp : p ≠ 0) :
     logHeight (fun e : Fin (p.natDegree + 1) => p.coeff e) ≤
@@ -27,6 +27,6 @@ theorem logHeightLeNatDegree {F : Type} [Field F] [NumberField F] (p : Polynomia
   exact Equiv.sum_comp Fin.revPerm (fun e : Fin (p.natDegree + 1) =>
       logHeight₁ (p.coeff e / p.leadingCoeff))
 
-end LangCondition
+end RootHeightLeParamHeight
 
 end ExplicitBounds.NumberFieldAbc.NumberFieldMvPolynomialCondition_42.ExplicitInequalitiesImpl

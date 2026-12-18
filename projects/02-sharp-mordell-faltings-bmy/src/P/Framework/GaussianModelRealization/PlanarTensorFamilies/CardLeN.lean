@@ -52,18 +52,18 @@ theorem ackMembershipEqExp_4 {C R : Type} {r : CardMonoCondition C R} (hr : r.Lo
   simpa [Function.comp_def, Tag.up, PreorderMatrixColTagData.ackMembership] using key
 
 def adjoinIdentityProductSubmodules {A : Type} [Fintype A] (l : ℝ) (c : mvPolynomialMatrix A) (n : ℕ) : kroneckerMapTraceEnd :=
-  adjoinIdentity l (fun _ : Unit => mvPolynomialMatrix.productSubmodules fun _ : Fin (n + 1) => mvPolynomialMatrix.subInProof_9 A)
-    (fun i : Fin (n + 1) => mvPolynomialMatrix.productSubmodules fun p => if p = i then mvPolynomialMatrix.subInProof_9 A else c) fun _ _ => 1
+  adjoinIdentity l (fun _ : Unit => mvPolynomialMatrix.pi fun _ : Fin (n + 1) => mvPolynomialMatrix.subInProof_9 A)
+    (fun i : Fin (n + 1) => mvPolynomialMatrix.pi fun p => if p = i then mvPolynomialMatrix.subInProof_9 A else c) fun _ _ => 1
 
 def adjoinIdentity_5 {A : Type} [Fintype A] (l : ℝ) (c : mvPolynomialMatrix A) (β : ℝ) : kroneckerMapTraceEnd :=
   adjoinIdentity l (fun _ : Unit => mvPolynomialMatrix.subInProof_9 A) (fun o : Bool => if o then c.up β else mvPolynomialMatrix.subInProof_9 A) fun _ _ => 1
 
 def cardLeN {A P : Type} [Fintype A] [Fintype P] (c : mvPolynomialMatrix A) (f : P → Bool) : mvPolynomialMatrix (P → A) :=
-  mvPolynomialMatrix.productSubmodules fun p => if f p then c else mvPolynomialMatrix.subInProof_9 A
+  mvPolynomialMatrix.pi fun p => if f p then c else mvPolynomialMatrix.subInProof_9 A
 
 theorem sumEqProductSubmodules {A P : Type} [Fintype A] [Fintype P] (c : mvPolynomialMatrix A) (f : P → Bool) (l β : ℝ) :
     (cardLeN c f).up (l * ∑ p, if f p then β else 0) =
-      mvPolynomialMatrix.productSubmodules fun p => if f p then c.up (l * β) else mvPolynomialMatrix.subInProof_9 A := by
+      mvPolynomialMatrix.pi fun p => if f p then c.up (l * β) else mvPolynomialMatrix.subInProof_9 A := by
   rw [cardLeN, mul_sum, ← productSubmodulesIdentity]
   congr 1
   funext p
@@ -83,7 +83,7 @@ variable (F : Flat) {S : Type} (𝒰 : Ultrafilter S) {𝒜 : S → Type} [∀ �
 
 theorem tendstoGtProductSubmodules {ι : Type} [Fintype ι] [DecidableEq ι] (hA : ∀ᶠ σ in (𝒰 : Filter S), Nonempty (𝒜 σ))
     (hl : 0 < l) (hP : Tendsto (fun σ => (evalEqZero l (mvPolynomialMatrix.subInProof_9 _) (c σ)).ex F l) 𝒰 (𝓝 P)) (f : ι → Bool) :
-    Tendsto (fun σ => (evalEqZero l (mvPolynomialMatrix.productSubmodules fun _ : ι => mvPolynomialMatrix.subInProof_9 (𝒜 σ)) (cardLeN (c σ) f)).ex F l) 𝒰
+    Tendsto (fun σ => (evalEqZero l (mvPolynomialMatrix.pi fun _ : ι => mvPolynomialMatrix.subInProof_9 (𝒜 σ)) (cardLeN (c σ) f)).ex F l) 𝒰
       (𝓝 (∏ p, if f p then P else 1)) := by
   simp only [cardLeN, productSubmodulesEqProd]
   refine tendsto_finsetProd _ fun p _ => ?_
@@ -99,7 +99,7 @@ theorem tendstoLeExp (hA : ∀ᶠ σ in (𝒰 : Filter S), Nonempty (𝒜 σ)) (
       T ^ (n + 1) + (n + 1) * (Real.exp β * P) ^ n ≤ Real.exp β ^ n * N + (Real.exp β * P + 1) ^ (n + 1) := by
   have infInProof_4 := tendstoGtProductSubmodules F 𝒰 (ι := Fin (n + 1)) hA hl hP
   obtain ⟨r, hr, hshift⟩ := existsDataAtToNNReal F 𝒰 hl (fun (f : Fin (n + 1) → Bool) σ => cardLeN (c σ) f)
-    (fun (_ : Unit) σ => mvPolynomialMatrix.productSubmodules fun _ : Fin (n + 1) => mvPolynomialMatrix.subInProof_9 (𝒜 σ))
+    (fun (_ : Unit) σ => mvPolynomialMatrix.pi fun _ : Fin (n + 1) => mvPolynomialMatrix.subInProof_9 (𝒜 σ))
     (fun f => squeeze_zero (fun _ => mvPolynomialMatrix.valueNonneg_30 _) (fun σ => idealMembershipLeCard _ f) (by simpa using hc.const_mul _))
     (fun _ => squeeze_zero (fun _ => mvPolynomialMatrix.valueNonneg_30 _) (fun σ => mvPolynomialMatrix.productSubmodulesLeSum _) (by simp [idealMembershipEqZero]))
     fun f _ => ⟨_, (infInProof_4 f).eventually_le_const (lt_add_one _)⟩

@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.ULeLog
 public import P.ResidueBoxFamilies.ProductApproximation.LogLeM
 public import P.ResidueBoxFamilies.OrderReduction.SqrtMulIdentity
 public import P.ResidueBoxFamilies.RationalPointProperty.SubmoduleLeAdd
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.AddLeMatrix
 
 @[expose] public section
@@ -14,7 +14,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -73,14 +73,14 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
     0 ≤ δ → δ ≤ 1 → 0 ≤ δ₁ → δ₁ ≤ 1 → (∀ α, (P α).SubringLamCondition m 0 (FilterExpCondition.logInProof_3 η)) →
     RationalPointInProof v R D o → ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η P) v (3 * sc.n * Real.log sc.Y) U δ →
     (∀ ζ : ∀ α, NeZeroFamZModCellData w sc (2 ^ e₃) (ofApply h η P α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-      Le zMod_2 v (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (δ₁ * Real.sqrt (Fintype.card σ))) →
+      Le zMod_2 v (FamImpl.pi fun α => (ζ α).toFamImpl) (δ₁ * Real.sqrt (Fintype.card σ))) →
     0 ≤ Λ → Λ ≤ Θ → 0 ≤ e₀ → e₀ ≤ sc.T ^ (-(1 / 2 : ℝ)) → distLeAdd v (sc.T ^ (1 / 1000 : ℝ)) Λ e₀ →
     e₃ + sc.n ≤ e → e'' + sc.n ≤ e₃ → 5 * sc.n ≤ e'' →
     Nonempty (mvPolynomialInProof_2 w sc h η P (fun _ : σ => 2 ^ e'') (D + h) (Θ ^ 3) (o + sc.T ^ (-(9 / 10 : ℝ)))
       (Real.sqrt (30 * sc.n * (δ + δ₁ + η)))) := by
   obtain ⟨hScIdentity_24, C₁, hsup⟩ := uLeLog hH
   obtain ⟨hPowBound_159, C₂, -, -, transvectionInProof_6⟩ := logLeM_3 hH
-  obtain ⟨subalgebraMatrixOfReal, hend⟩ := CutOutInWeightImpl.mulIdentityLePow_2
+  obtain ⟨subalgebraMatrixOfReal, hend⟩ := ProductFamilyEstimates.mulIdentityLePow_2
   obtain ⟨hArtinLSeriesLog, hfacts⟩ := powBoundInProof_55 (max subalgebraMatrixOfReal 8)
   refine ⟨max hScIdentity_24 (max hPowBound_159 hArtinLSeriesLog), max (max subalgebraMatrixOfReal 8) (max C₁ C₂), 1, le_rfl, fun ce hce => ?_⟩
   obtain ⟨c₁, hs1⟩ := hsup ce (le_trans (le_max_left _ _) hce)
@@ -332,4 +332,4 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
   obtain ⟨s', -⟩ := mvPolynomialInProof_2.mono hSubmoduleIdentity_43 hLogEqBy_41 hSupportEqBy_7 hSqrtCard_3 st
   exact ⟨s'⟩
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2

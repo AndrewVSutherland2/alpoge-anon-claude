@@ -80,7 +80,7 @@ theorem aevalIdentity_432 {r : ℕ} {A : Type} [CommRing A] {f f' : LtImpl r →
   have hu : ∀ v j, f (LtImpl.u v j) = f' (LtImpl.u v j) := fun v j => h _ (by simp) (by simp)
   have hq : ∀ i, f (LtImpl.q i) = f' (LtImpl.q i) := fun i => h _ (by simp) (by simp)
   have halImpl : f LtImpl.coeffGt = f' LtImpl.coeffGt := h _ (by simp) (by simp)
-  have hbe : f LtImpl.eighthPowerDifference = f' LtImpl.eighthPowerDifference := h _ (by simp) (by simp)
+  have hbe : f LtImpl.equivPerm_2 = f' LtImpl.equivPerm_2 := h _ (by simp) (by simp)
   constructor <;> simp [mvPolynomialInProof_269, mvPolynomialInProof_246, finrankEqSubmodule, map_prod, hu, hq, halImpl, hbe]
 
 end MainPredTheory

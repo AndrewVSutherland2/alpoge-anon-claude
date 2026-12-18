@@ -8,9 +8,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory_3
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 theorem univLeV_3 {n : ℕ} [NeZero n] (v : ℕ) :
     (Finset.univ.filter fun x : ZMod n => n ≤ x.val + v).card ≤ v := by
@@ -117,4 +117,4 @@ theorem univLeCard_8 {σ : Type} [Fintype σ] [DecidableEq σ] {Q q p : σ → �
         exact hB α
     _ = _ := by rw [Finset.sum_mul]
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory_3
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3

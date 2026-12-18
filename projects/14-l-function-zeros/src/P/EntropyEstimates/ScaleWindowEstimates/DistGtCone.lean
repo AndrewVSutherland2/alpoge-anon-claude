@@ -58,7 +58,7 @@ theorem distGtCone (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : Ultrafilter
           (fun _ : Fin (m + 1) => ZeroFreeHalfPlane.Cone.coneInProof_2 sc.n (𝒥.indicator fun _ => (1 : ℝ≥0)))
           (fun o i => E (k, i) o))) ≤
       Real.sqrt (κ * ((m + 1) * m ^ 2 * sc.n * Real.log P)) / ϖ := by
-  have hIooIdentity : ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) = Set.Ioo 1 ((P : ℕ) : ℝ) := w.fueterPolyaConjectureStatement.1 P
+  have hIooIdentity : ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) = Set.Ioo 1 ((P : ℕ) : ℝ) := w.window_spec.1 P
   have hValueNeZero_16 : ϖ ≠ 0 := (lt_of_lt_of_le one_pos hϖ).ne'
   set γ : ℝ → ℝ≥0 := 𝒥.indicator fun _ => (1 : ℝ≥0) with gcdInProof_6
   set J' : Set ℝ := 𝒥 ∩ ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) with hJ'
@@ -102,7 +102,7 @@ theorem distGtCone (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : Ultrafilter
     simp only [Set.mem_Ici] at this ⊢
     push_cast
     linarith
-  have key := distLeLog_10 (w.sys P h7) w.fueterPolyaConjectureStatement sc.nBound h7 hMStrictBound_2 hZImpl hMeasurableSetEqInter hJSubsetIci
+  have key := distLeLog_10 (w.sys P h7) w.window_spec sc.nBound h7 hMStrictBound_2 hZImpl hMeasurableSetEqInter hJSubsetIci
   have hL : (fun x => (ϖ * padicIntDistinct (mulEqZero (idealInclusion_2 P x))) • boxSum Finset.univ fun k : Fin κ =>
       coneRev (w.sys P h7) sc.n (fun i : Fin (m + 1) => ((m : ℕ) - (i : ℕ)) • ZeroFreeHalfPlane.Cone.coneInProof_2 sc.n γ)
         (fun o i => E (k, i) o) (mulEqZero (idealInclusion_2 P x))) =

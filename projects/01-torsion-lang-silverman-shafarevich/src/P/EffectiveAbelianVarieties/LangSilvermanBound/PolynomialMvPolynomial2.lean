@@ -149,7 +149,7 @@ theorem logLePow_101 {G D δ : ℕ} {F h lm prodEqZero : ℝ} (hF : F ≤ D) (hF
   have injectiveNeSubmatrix : 1 ≤ X := by linarith
   set P : ℝ := T ^ t with hP
   have colIdentityMemValuationSubring : 1 ≤ P := one_le_pow₀ (by linarith)
-  have BinaryPolynomialImpl : 1 ≤ P ^ 2 := one_le_pow₀ colIdentityMemValuationSubring
+  have argumentInProof_136 : 1 ≤ P ^ 2 := one_le_pow₀ colIdentityMemValuationSubring
   have hA : (G + 2 : ℝ) ^ δ ≤ P :=
     (pow_le_pow_left₀ (by positivity) (by linarith) δ).trans (pow_le_pow_right₀ (by linarith) hLeAddRightIdentity_2)
   have hA0Impl : 0 ≤ (G + 2 : ℝ) ^ δ := by positivity
@@ -168,7 +168,7 @@ theorem logLePow_101 {G D δ : ℕ} {F h lm prodEqZero : ℝ} (hF : F ≤ D) (hF
       have : (1 : ℝ) ≤ T * X := by
         have := mul_le_mul T2Impl injectiveNeSubmatrix zero_le_one powerSeries
         linarith
-      have := mul_le_mul BinaryPolynomialImpl this zero_le_one (by positivity)
+      have := mul_le_mul argumentInProof_136 this zero_le_one (by positivity)
       linarith
     have e3Impl : 3 * T ≤ T ^ 3 := by
       have := mul_le_mul_of_nonneg_left ArithmeticActionSpanBoundCondition powerSeries
@@ -203,7 +203,7 @@ theorem logLePow_101 {G D δ : ℕ} {F h lm prodEqZero : ℝ} (hF : F ≤ D) (hF
   have key : 7 * T ^ 2 ≤ T ^ 12 * P ^ 2 := by
     have a2 : (7 : ℝ) ≤ T ^ 10 := le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) T2Impl 10)
     calc 7 * T ^ 2 ≤ T ^ 10 * T ^ 2 := mul_le_mul_of_nonneg_right a2 (by positivity)
-      _ ≤ T ^ 10 * T ^ 2 * P ^ 2 := le_mul_of_one_le_right (by positivity) BinaryPolynomialImpl
+      _ ≤ T ^ 10 * T ^ 2 * P ^ 2 := le_mul_of_one_le_right (by positivity) argumentInProof_136
       _ = T ^ 12 * P ^ 2 := by ring
   have b1Impl : 2 * (T ^ 12 * P ^ 2) ≤ T ^ 14 * P ^ 2 := by
     have := mul_le_mul_of_nonneg_right (by linarith : (2 : ℝ) ≤ T ^ 2)

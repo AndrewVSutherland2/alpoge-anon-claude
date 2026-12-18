@@ -72,7 +72,7 @@ omit [Fintype ι] [DecidableEq ι] in
 private theorem locGt_3 {σ : Type} [Finite σ] (Z : σ → submoduleInProof_63) (hZImpl : ∀ α, Loc (Z α))
     (f : (σ → ℤ) → ℤ) : Loc fun ω => f fun α => Z α ω :=
   have := Fintype.ofFinite σ
-  (ResidueGeometry.Loc.productSubmodules hZImpl).comp f
+  (ResidueGeometry.Loc.pi hZImpl).comp f
 
 omit [Fintype ι] [DecidableEq ι] in
 private theorem finrankIdentityIdentity_14 (z : ι → ℤ) (E : matrixInProof_2 dep → submoduleInProof_63) (α : matrixInProof_2 dep) (ω : MixedSampleSpace) :

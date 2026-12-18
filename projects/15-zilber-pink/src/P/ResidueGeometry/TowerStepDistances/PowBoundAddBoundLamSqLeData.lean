@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 
 @[expose] public section
 
@@ -16,14 +16,14 @@ structure PowBoundAddBoundLamSqLeData (s : Sc) (n C₀ p : ℕ) : Prop where
   addBound_6 : (n : ℝ) + 1 ≤ s.t
   powBoundInProof_15 : s.t ≤ s.lam
   sq_le : s.t ^ 2 ≤ s.J
-  powLePowRightLeTransLe : 16 * s.lam ^ 2 * zilberPinkHeightsIdentity s ≤ 1
+  powLePowRightLeTransLe : 16 * s.lam ^ 2 * entropyDistBound s ≤ 1
   hLogBound_14 : ∀ k ≤ 2 * n + 51, Real.log (s.logHeightLeFinrank_2 n C₀ k) ≤ s.J
   hLogLePow : Real.log (p ^ n : ℕ) ≤ s.t ^ 2
   ratio : ∀ k, 2 * (s.logHeightLeFinrank_2 n C₀ k : ℝ) * s.J ^ 5 ≤ s.logHeightLeFinrank_2 n C₀ (k + 1)
   toSubmoduleBound : ∀ k, 2 * (p : ℝ) ^ (n + 1) * s.J ^ 5 ≤ s.logHeightLeFinrank_2 n C₀ (k + 1)
   hOneLeP : 1 ≤ p
 
-theorem lamBound_11 (c : ℕ) : ∀ᶠ s : Sc in subIff_2, s.lam ^ c * zilberPinkHeightsIdentity s ≤ s.tiImpl c :=
+theorem lamBound_11 (c : ℕ) : ∀ᶠ s : Sc in subIff_2, s.lam ^ c * entropyDistBound s ≤ s.tiImpl c :=
   (nLeLam c).and (cBound 0) |>.mono fun _ h =>
     h.1 _ _ (pow_nonneg (inv_nonneg.2 h.2) 3) le_rfl le_rfl
 
@@ -111,7 +111,7 @@ theorem matrixZModEqPow (r : ℕ) : 1 ≤ s.matrixZMod r ∧ (s.matrixZMod r : �
   have h1 : 1 ≤ s.t ^ r := one_le_pow₀ (by linarith [h.hLe_6])
   have h2 : (s.matrixZMod r : ℝ) = s.t ^ r := Real.coe_toNNReal _ (by linarith)
   exact ⟨by rw [← NNReal.coe_le_coe, h2, NNReal.coe_one]; exact h1, h2⟩
-theorem mulLeOne_3 {ϱ : ℝ} (hLamBound_3 : ϱ ≤ 2 * s.lam) : 4 * ϱ * zilberPinkHeightsIdentity s ≤ 1 := by
+theorem mulLeOne_3 {ϱ : ℝ} (hLamBound_3 : ϱ ≤ 2 * s.lam) : 4 * ϱ * entropyDistBound s ≤ 1 := by
   have hk := valueNonneg_23 s
   nlinarith [h.powLePowRightLeTransLe, mul_nonneg (sub_nonneg.2 hLamBound_3) hk,
     mul_nonneg (mul_nonneg h.lamStrictBound.le hk) (by linarith [h.hLe_6, h.powBoundInProof_15] : 0 ≤ 2 * s.lam - 1)]

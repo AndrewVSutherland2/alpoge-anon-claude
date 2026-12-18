@@ -203,7 +203,7 @@ theorem rangeLeLog_3 {α : ℕ} (hα : α < A) {μ : ℝ} (hμ : 2 * g.expInProo
           div_le_div_of_nonneg_left hPderivIdentity (by norm_num) (by linarith)
       _ ≤ m / 96 := by linarith
   have hC0Impl : 0 ≤ A * logInProof_51 m * regularizedInv (μ / wd) + 100 * A := by positivity
-  simp only [TowerConstantsImpl.rangeIndicator, hOneStrictBound_6, ↓reduceIte]
+  simp only [AntitoneWindowProfile.rangeIndicator, hOneStrictBound_6, ↓reduceIte]
   rw [Finset.sum_comm]
   simp_rw [← Finset.sum_mul]
   refine rangeLeC_2 g hC0Impl _ ?_

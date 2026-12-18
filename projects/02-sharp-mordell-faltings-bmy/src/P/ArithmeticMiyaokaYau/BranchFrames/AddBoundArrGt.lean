@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Tangent2
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -20,4 +20,4 @@ theorem addBoundArrGt : DualCondition_3 := by
   rw [h2] at h4
   exact h4 ((tendstoGtCoeff.meanInProof K L Ω t hB i).1 A _ ((addBound_2 K A).2 S D.ackBound hmem).1)
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

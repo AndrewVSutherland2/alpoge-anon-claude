@@ -91,7 +91,7 @@ lemma cardGt_10 {ι : Type} (u : Bool → submoduleSubmonoidEnd ⊕ Option Kv �
   refine submoduleInProof_27 (submoduleInProof_40 (actOutMatrix _ _ _ _ (CompCondition.existsArithmeticAbelianHeights (u true (.inr none))) <|
     actOutMatrix _ _ _ _ (CompCondition.existsArithmeticAbelianHeights (u false (.inr none))) <|
     submoduleGt_5 (submoduleCard_8 (σ := 1) (by simp)) fun p => u p.1 p.2) fun x => ?_) (by simp; omega)
-  split_ifs <;> simp_all [InrInlCondition, DeductionImpl]
+  split_ifs <;> simp_all [InrInlCondition, functionalDependenceIndicator]
 
 lemma curryGt : SubmoduleValCondition (10 ^ 7 * ((n + 1) * (card submoduleSubmonoidEnd + card Kv + 1)))
     fun x : Fin (n + 1) × (submoduleSubmonoidEnd ⊕ Option Kv) → F => adjoinEqTop (CondSuccCondition x.curry) := by

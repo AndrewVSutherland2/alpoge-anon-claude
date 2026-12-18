@@ -133,7 +133,7 @@ theorem subalgebraInProof_5.algebraMapLeMul (bs : SubringBaseCondition) (totalDe
     exact h5 (funext fun j => (gLePow j).symm.trans (Finset.sum_eq_zero fun i _ => by rw [h4 i, mul_zero]))
 def pointSubmoduleLePow (e : ℕ) (Y L B : ℝ) : ℝ := (Y + 1) * b4Impl e (Y * (e + 1) ^ e) Y (Y * ((e + 1) * (L + 2 * derivLogDeriv e Y * Y) + B)) +
   (L + 2 * derivLogDeriv e Y * Y) + Y * (e + 1) ^ e * Y
-theorem subalgebraInProof_5.chartImpl (bs : SubringBaseCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (pr : InvariantKernel.ClosureRangeCondition) (sd : IsOpenDifferentiableOnCondition_4) (evalEqFderiv : SubringCharZeroCondition) {lam : ℂ} {Q : ℕ} {B : ℝ} (constantZeroImpl : 0 ≤ B)
+theorem subalgebraInProof_5.chartImpl (bs : SubringBaseCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (pr : InvariantKernel.ClosureRangeCondition) (sd : IsOpenDifferentiableOnCondition_4) (evalEqFderiv : SubringCharZeroCondition) {lam : ℂ} {Q : ℕ} {B : ℝ} (argumentInProof_141 : 0 ≤ B)
     (hL : submoduleRatFunc D M w z β lam Q B) (y1Impl : Δ * M ^ D.n ^ 2 * w ^ existsFderivContDiff D ≤ Y) (y2 : w * (existsFderivContDiff D + 1) + 1 ≤ Y) (hRLeY : r ≤ Y)
     (maxInProof : Δ * M ^ D.n ^ 2 * (w * (w * (existsFderivContDiff D + 1) + 1) + 1) ^ existsFderivContDiff D ≤ Y) (hQ : Y * (Y * (existsFderivContDiff D + 1) ^ existsFderivContDiff D * Y) ≤ Q)
     (Ξ : Finset (MatrixMvPolynomialCondition D.n ℝ)) (powerSeriesCoeff_13 : ↑Ξ ⊆ D.X) {B' : ℝ} (hB : pointSubmoduleLePow (existsFderivContDiff D) Y (Real.log (1 + Ξ.card)) B ≤ B') :
@@ -187,7 +187,7 @@ theorem subalgebraInProof_5.chartImpl (bs : SubringBaseCondition) (totalDegreeIf
   obtain ⟨d, d0, d1, d2, d3⟩ := dNeCoeff (smImpl _ _ subgroupInProof_16 fun y hy l _ expLeNorm => by
     obtain ⟨ζ, hζ⟩ := IsAlgClosed.exists_pow_nat_eq (l ^ (w * (existsFderivContDiff D + 1) + 1) * lam) finsuppStrictBound
     have := ConsInjectiveIffLinearIndependentTheory.pow (ConsInjectiveIffLinearIndependentTheory.natDegreeNeEval (B' := (existsFderivContDiff D + 1 : ℕ) * B₁) Finset.univ (fun J : Fin (existsFderivContDiff D + 1) → Fin r => ∏ j, (A j (J j) : ℤ))
-      (fun J => ζ * pderivDivisibility D β (fun x => z x ∘ J) y) (fun J _ => natAbsInProof_3 finsuppStrictBound constantZeroImpl (by rw [mul_pow, hζ, mul_assoc]; exact expLeNorm J)) (by
+      (fun J => ζ * pderivDivisibility D β (fun x => z x ∘ J) y) (fun J _ => natAbsInProof_3 finsuppStrictBound argumentInProof_141 (by rw [mul_pow, hζ, mul_assoc]; exact expLeNorm J)) (by
         simp only [Int.cast_prod, Finset.abs_prod]
         rw [← Fintype.piFinset_univ, ← Finset.prod_univ_sum (fun _ => Finset.univ) fun j i => |((A j i : ℤ) : ℝ)|, Real.exp_nat_mul]
         exact (Finset.prod_le_prod₀ (fun _ _ => by positivity) fun j _ => a2 j).trans (by simp))) w
@@ -279,13 +279,13 @@ theorem chartImpl : T2SpaceCondition_2 := by
       ∀ x : ℝ, x ≥ 0 → |pointSubmoduleLePow e (matrixInProof_43 n x) x x| ≤ (x + 2) ^ c) (fun e => by
     refine Eventually.and (show valuationSubringInProof _ from ?_) (show valuationSubringInProof _ from ?_) <;> simp only [pointSubmoduleLePow, b4Impl, derivLogDeriv, matrixInProof_43] <;>
       with_reducible_and_instances repeat' first | exact valuationSubringInProof.idImpl | exact valuationSubringInProof.const _ | apply valuationSubringInProof.add | apply valuationSubringInProof.mul | apply valuationSubringInProof.pow) n
-  refine ⟨k, fun D r M w z Δ hn hM E β lam B constantZeroImpl hL Ξ powerSeriesCoeff_13 => ?_⟩
+  refine ⟨k, fun D r M w z Δ hn hM E β lam B argumentInProof_141 hL Ξ powerSeriesCoeff_13 => ?_⟩
   obtain ⟨cd, c⟩ := ex adjoinIffDetMatrix hL.1
   obtain ⟨y0Impl, y1Impl, y2, hRLeY, maxInProof⟩ := matrixBound_106 E hn hM
   have e1 : ((matrixInProof_43 n Δ : ℕ) : ℝ) = matrixInProof_43 n (Δ : ℝ) := by simp [matrixInProof_43]
   have hLNonneg : 0 ≤ Real.log (1 + Ξ.card) := Real.log_nonneg (by simp)
   have D0Impl : (0 : ℝ) ≤ Δ := Nat.cast_nonneg _
-  refine c.chartImpl E bs totalDegreeIffEval pr sd evalEqFderiv constantZeroImpl hL y1Impl y2 hRLeY maxInProof ?_ Ξ powerSeriesCoeff_13 (le_trans ?_ ((le_abs_self _).trans ((hk _ y0Impl).2 _ (by positivity))))
+  refine c.chartImpl E bs totalDegreeIffEval pr sd evalEqFderiv argumentInProof_141 hL y1Impl y2 hRLeY maxInProof ?_ Ξ powerSeriesCoeff_13 (le_trans ?_ ((le_abs_self _).trans ((hk _ y0Impl).2 _ (by positivity))))
   · have := (le_abs_self _).trans ((hk _ y0Impl).1 _ D0Impl)
     rw [← e1] at this
     exact_mod_cast this

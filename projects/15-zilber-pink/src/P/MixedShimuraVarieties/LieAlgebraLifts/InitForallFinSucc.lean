@@ -132,9 +132,9 @@ theorem addMemIntegralBound {𝔩 : Lie (g + r)} {T : Pt (g + r)} (o : OptimalSu
   simp only [mul_sub, sub_mul, add_mul, mul_one, one_mul, smul_mul_assoc, mul_smul_comm, smul_add, smul_smul,
     I_mul_I, mul_assoc, a3, a4Impl, mul_neg]
   module
-open MixedShimura.L (nonnegativeInProof nonnegativeIffMatrixDim nonnegativeInProof_2 normalizerValuationBound) in
+open MixedShimura.L (blockKernel nonnegativeIffMatrixDim nonnegativeInProof_2 normalizerValuationBound) in
 theorem up {𝔩 : Lie (g + r)} (o : ∀ i, OptimalSubvarieties.SubSubmoduleCondition 𝔩 (T i)) (d : ∀ i k, grImpl (T i) - grImpl (T k) ∈ integralBound 𝔩) :
-    OptimalSubvarieties.minpolyIdentity (OptimalSubvarieties.subDep (fromBlocksIdentity j T) ⊓ nonnegativeInProof _ _) (fromBlocksIdentity j T) ≤ (g + r) ^ 2 + ∑ i, OptimalSubvarieties.minpolyIdentity (𝔩 ⊓ OptimalSubvarieties.subDep (T i) ⊓ nonnegativeInProof g r) (T i) := by
+    OptimalSubvarieties.minpolyIdentity (OptimalSubvarieties.subDep (fromBlocksIdentity j T) ⊓ blockKernel _ _) (fromBlocksIdentity j T) ≤ (g + r) ^ 2 + ∑ i, OptimalSubvarieties.minpolyIdentity (𝔩 ⊓ OptimalSubvarieties.subDep (T i) ⊓ blockKernel g r) (T i) := by
   have m := mulMembership_4 j T fun i => (o i).1
   have G := initMulMembershipMem a j T fun i => (o i).1
   have b := fun i => (a.l.extInProof_3 g r).2.2 _ (o i).1
@@ -151,7 +151,7 @@ theorem up {𝔩 : Lie (g + r)} (o : ∀ i, OptimalSubvarieties.SubSubmoduleCond
         noncomm_ring }
   have k1Impl : OptimalSubvarieties.subDep (fromBlocksIdentity j T) ≤ 𝔮 := sInf_le (toCMemIntegralBound.2 fun f => ⟨fun i => (grImpl (T i)).map f, fun i => ⟨toCMemIntegralBound.1 (b i).1.2.2 f, fun k =>
     Matrix.map_sub f f.map_sub _ _ ▸ toCMemIntegralBound.1 (d i k) f⟩, by rw [G, addIdentity_1094 f.map_zero]; rfl⟩)
-  have k2Impl : integralBound (OptimalSubvarieties.subDep (fromBlocksIdentity j T) ⊓ nonnegativeInProof _ _) ≤ (submoduleInProof_36 (fun i => integralBound (OptimalSubvarieties.subDep (T i) ⊓ nonnegativeInProof g r)) (integralBound 𝔩)).map (submoduleInProof_8 ℂ j).toLinearMap :=
+  have k2Impl : integralBound (OptimalSubvarieties.subDep (fromBlocksIdentity j T) ⊓ blockKernel _ _) ≤ (submoduleInProof_36 (fun i => integralBound (OptimalSubvarieties.subDep (T i) ⊓ blockKernel g r)) (integralBound 𝔩)).map (submoduleInProof_8 ℂ j).toLinearMap :=
     Submodule.span_le.2 (by
       rintro _ ⟨Z, ⟨u, v⟩, rfl⟩
       obtain ⟨A, w, rfl⟩ := k1Impl u
@@ -164,8 +164,8 @@ theorem up {𝔩 : Lie (g + r)} (o : ∀ i, OptimalSubvarieties.SubSubmoduleCond
       submoduleInProof_8 ℂ j fun i => (1 + I • grImpl (T i)) * A i * (1 - I • grImpl (T i)) := fun A => by
     rw [G, ← map_one (submoduleInProof_8 ℂ j), ← map_smul, ← map_add, ← map_sub, ← map_mul, ← map_mul]; rfl
   have f4 : (4 : ℂ) ≠ 0 := by norm_num
-  have := finrankBound_79 ((integralBound (OptimalSubvarieties.subDep (fromBlocksIdentity j T) ⊓ nonnegativeInProof _ _)).comap (submoduleInProof_8 ℂ j).toLinearMap) (ev (fromBlocksIdentity j T) ∘ₗ (submoduleInProof_8 ℂ j).toLinearMap)
-    (fun i => ev (T i) ∘ₗ LinearMap.proj i) (fun i => evalEqCoeff (𝔩 ⊓ OptimalSubvarieties.subDep (T i) ⊓ nonnegativeInProof g r) (T i)) (fun A u => by
+  have := finrankBound_79 ((integralBound (OptimalSubvarieties.subDep (fromBlocksIdentity j T) ⊓ blockKernel _ _)).comap (submoduleInProof_8 ℂ j).toLinearMap) (ev (fromBlocksIdentity j T) ∘ₗ (submoduleInProof_8 ℂ j).toLinearMap)
+    (fun i => ev (T i) ∘ₗ LinearMap.proj i) (fun i => evalEqCoeff (𝔩 ⊓ OptimalSubvarieties.subDep (T i) ⊓ blockKernel g r) (T i)) (fun A u => by
       have := (proj (subringConditionYPairCondition.matrixIdentity_332 a.l.extInProof_9 m).1 (subringConditionYPairCondition.matrixIdentity_332 a.l.extInProof_9 m).2.1 (submoduleInProof_8 ℂ j A)).1
       rw [P, show (fun i => (1 + I • grImpl (T i)) * A i * (1 - I • grImpl (T i))) = 0 from funext fun i => (p i _).2 (u i), map_zero,
         map_zero] at this

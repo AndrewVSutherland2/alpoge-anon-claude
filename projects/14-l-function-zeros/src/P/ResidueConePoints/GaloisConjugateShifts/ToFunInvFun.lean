@@ -111,7 +111,7 @@ end ArtinLSeries.GaloisConjugateShifts.IsGaloisNatCastZmodValTheory.ProdUnivIffU
 
 namespace ArtinLSeries.GaloisConjugateShifts.IsGaloisNatCastZmodValTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ProdUnivIffUnivProductUnivTheory
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ProdUnivIffUnivProductUnivTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 

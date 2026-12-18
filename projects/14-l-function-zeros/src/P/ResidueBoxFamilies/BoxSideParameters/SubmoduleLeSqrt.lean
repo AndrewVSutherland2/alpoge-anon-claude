@@ -98,11 +98,11 @@ theorem famLeCard_4 {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ : Typ
     {a : σ → MatrixInProof} {m : ℕ} (hT : 1 ≤ sc.T) (hη : 0 < η) (hOneBound_22 : η ≤ 1 / 50)
     (ha : ∀ α, (a α).SubringLamCondition m 0 (FilterExpCondition.logInProof_3 η)) (ζ : ∀ α, NeZeroFamZModCellData w sc q ((a α).of_applyInProof h η))
     (hζ : ∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) (X : MixedSampleSpace → ∀ _ : σ, ZMod q) (hX : IsUniformLocal X) :
-    radius ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X) ^ 2 ≤ (m + 1) * Fintype.card σ := by
+    radius ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) ^ 2 ≤ (m + 1) * Fintype.card σ := by
   have hBc := (iffCardSubmoduleIndep (E := fun α ω => X ω α)).1 hX
   have prodApply : ∀ α, (ζ α).Y (fun o => X o α) ∈ submoduleMatrix_14 w.A (fun o => X o α) :=
     fun α => ⟨(ζ α).fix _ (hBc.1 α), (ζ α).mean _ (hBc.1 α)⟩
-  have P : radius ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X) ^ 2 = ∑ α, radius ((ζ α).Y fun o => X o α) ^ 2 := by
+  have P : radius ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) ^ 2 = ∑ α, radius ((ζ α).Y fun o => X o α) ^ 2 := by
     rw [← matrixEqPow]
     simp only [← matrixEqPow]
     exact ResidueFamilyEstimates.InvLeInvMulLtMulTheory.matrixIdentity_82 hBc.2 prodApply prodApply
@@ -136,12 +136,12 @@ theorem submoduleLeSqrt_2 {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ
     rw [submoduleIdentity_5 _ X hX]
     have hn := S.st.isOpenMemTarget X hX
     have hp := LogNegEqLogCeilZeroTheory.famLeCard_4 hT hη hLe_62 ha S.st.ζ S.st.good X hX
-    have hp' : radius ((FamImpl.productSubmodules fun α => (S.st.ζ α).toFamImpl).Y X) ≤
+    have hp' : radius ((FamImpl.pi fun α => (S.st.ζ α).toFamImpl).Y X) ≤
         Real.sqrt (m + 1) * Real.sqrt (Fintype.card σ₀) := by
       rw [← Real.sqrt_mul (by positivity : (0 : ℝ) ≤ (m : ℝ) + 1)]
       exact (le_abs_self _).trans (Real.abs_le_sqrt hp)
-    have triImpl : radius (S.st.y.Y X) ≤ dist (S.st.y.Y X) ((FamImpl.productSubmodules fun α => (S.st.ζ α).toFamImpl).Y X) +
-        radius ((FamImpl.productSubmodules fun α => (S.st.ζ α).toFamImpl).Y X) := by
+    have triImpl : radius (S.st.y.Y X) ≤ dist (S.st.y.Y X) ((FamImpl.pi fun α => (S.st.ζ α).toFamImpl).Y X) +
+        radius ((FamImpl.pi fun α => (S.st.ζ α).toFamImpl).Y X) := by
       unfold radius
       exact dist_triangle _ _ _
     nlinarith

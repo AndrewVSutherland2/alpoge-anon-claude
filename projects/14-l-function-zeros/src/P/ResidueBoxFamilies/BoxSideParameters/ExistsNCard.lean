@@ -119,7 +119,7 @@ theorem existsNCard (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInPro
         (C * δ₁ + C * em + ResidueFamilyEstimates.oneInProof sc 9) (sc.T ^ (1 / 1000 : ℝ)) (N'' * (10 * neZeroSubring + 300)) (10 * N'' * em),
       ∃ ζ : ∀ α : (σ₀ × Fin N'') × Fin (r + 1), NeZeroFamZModCellData w sc (2 ^ eq₂) ((matrixInProof_197 r (g α.1.1) α.2).of_applyInProof h η),
         (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) ∧
-        CondSuccCondition S.y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)
+        CondSuccCondition S.y (FamImpl.pi fun α => (ζ α).toFamImpl)
           ((10 * e + ResidueFamilyEstimates.oneInProof sc 9) * Real.sqrt (Fintype.card ((σ₀ × Fin N'') × Fin (r + 1)))) := by
   obtain ⟨naturalInProof_34, C₇, hOneBound_60, hSumIdentityEqLeCeil⟩ := existsNeZeroSubring hH
   refine ⟨naturalInProof_34, fun ce hce => ?_⟩

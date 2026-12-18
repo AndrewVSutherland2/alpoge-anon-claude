@@ -104,7 +104,7 @@ theorem LevelLevelData.BaseAlgebraMapCondition.valuationConditionDvdFinrankBound
     (R : DepSubmoduleDisjointSpanDepData K dep τ) (finrankBound_7 : List (ι → ℝ≥0)) (M : ℤ) (hFinrankBoundBound : finrankBound_7.length ≤ K.Q)
     (hM : M ≠ 0) (hMle : |(M : ℝ)| ≤ Real.exp (K.Q * K.J)) :
     ∃ (q : Nat.Primes) (m : ℕ), ValuationCondition_4 R q m ∧ ¬ ((q : ℕ) : ℤ) ∣ M ∧
-      ∀ ω ∈ finrankBound_7, R.ScalarColumnImageLevelCondition q ω := by
+      ∀ ω ∈ finrankBound_7, R.LocalBoxSumDefectLevelCondition q ω := by
   obtain ⟨-, -, -, transfer, -⟩ := SubalgebraDifferentiableOnCondition.leRflHyPrimes
   have hN := h.levelInProof_4
   have hμ := hN.valueNonneg_10
@@ -128,7 +128,7 @@ theorem LevelLevelData.BaseAlgebraMapCondition.valuationConditionDvdFinrankBound
     (R.depInProof_9.1.valuationLeSize hN (K.Q ^ 24)).low hN
       (by rw [mul_one]; exact Nat.pow_le_pow_right (by have := hN.hLe_4; omega) (by norm_num))
   have argumentInProof_3 := biUnionMemBiUnion K.level finrankBound_7.toFinset K.level.rootAck_2
-    (fun ω P => A.scalarColumnImage P (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ K.level.η)
+    (fun ω P => A.localBoxSumDefect P (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ K.level.η)
     fun ω _ => primesCondition_3 K.level _ _ _ _
       (transfer K.level _ _ hy₀ ((R.depMatrix ω).1.low hN (hN.oneLePow_3 60))) le_rfl
       fun P _ hP => hP.1

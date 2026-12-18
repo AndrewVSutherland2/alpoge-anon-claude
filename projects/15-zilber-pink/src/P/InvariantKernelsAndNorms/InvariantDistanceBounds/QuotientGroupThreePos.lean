@@ -112,7 +112,7 @@ theorem ringHomBound (mulIdentity_28 : ∀ y ∈ D.X, ∃ f, D.subringInProof_4 
       rw [mul_smul, ← (h a m).2.1, (h _ a'.2).2.1, inv_smul_smul₀ (h _ a'.2).1]⟩).resolve_right fun ⟨γ, i, q⟩ =>
         n (Subtype.ext ((h _ a'.2).2.2 a m γ i q).symm))) (by simp), f2 ⟨a, m⟩, mul_one, mul_div_cancel₀ _ (pow_ne_zero _ (h a m).1)] at this
   exact (Polynomial.eval_map _ _).trans this.symm
-theorem minpolyLeMul (lv : F.CanonicalHeightsImpl) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (boundedDegreePolynomial : SubringBaseCondition) (subIsSymm : HeckeWronskians.SubmoduleMvPolynomialCondition_2) (fs : ∀ i, D.subringInProof_4 3 w (s · i))
+theorem minpolyLeMul (lv : F.MemCongruenceSubgroupIff) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (boundedDegreePolynomial : SubringBaseCondition) (subIsSymm : HeckeWronskians.SubmoduleMvPolynomialCondition_2) (fs : ∀ i, D.subringInProof_4 3 w (s · i))
     (fb : ∀ v (T : Finset ℂ) (x : ℂ → D.X) (u : ℂ → ℂ), (∀ a ∈ T, u a ≠ 0 ∧ v = u a • s (x a) ∧
       ∀ b ∈ T, ∀ γ ∈ D.subMembership 3, (x b).1 = arithmeticAction γ (x a) → b = a) → T.card ≤ δ) (a : mvPowerSeries_2 D Γ 1 (w * k) f) {b : B}
     (hb : ∀ x t, ev x t b = t ^ (w * k) * f x) : (minpoly (expAevalIdentity D) b).natDegree ≤ Y * δ := by
@@ -209,7 +209,7 @@ theorem minpolyLeMul (lv : F.CanonicalHeightsImpl) (cn : BasisAevalIdentityCondi
     exact ⟨_, mul_mem i' (inv_mem i), _, rfl, by rw [q, ← arithmeticActionIdentity, inv_mul_cancel_right]⟩
 end
 
-theorem dim (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (subIsSymm : HeckeWronskians.SubmoduleMvPolynomialCondition_2) (boundedDegreePolynomial : SubringBaseCondition) (bp : SubmoduleSubmoduleSubringCondition) (fs : FixedLocusForms.SubringMatrixCondition_4) (mulIdentity_28 : MvPolynomialSpanBoundCondition)
+theorem dim (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (subIsSymm : HeckeWronskians.SubmoduleMvPolynomialCondition_2) (boundedDegreePolynomial : SubringBaseCondition) (bp : SubmoduleSubmoduleSubringCondition) (fs : FixedLocusForms.SubringMatrixCondition_4) (mulIdentity_28 : MvPolynomialSpanBoundCondition)
     (d0 : SubringLinearIndependentCondition_2) (h0 : E.submoduleField) : LieCardCondition := by
   intro D₀ s₀ n
   obtain ⟨c₁, H₁⟩ := bp n

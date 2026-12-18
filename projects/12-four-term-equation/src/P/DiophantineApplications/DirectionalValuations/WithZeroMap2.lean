@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 namespace submoduleInProof_378
 
@@ -63,7 +63,7 @@ theorem maxNonnegative_6 (pderivInProof_11 : Choice) {K F : Type} [Field K] [IsA
 
 theorem powDistinct_36 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     {w : Valuation F Γ} {δ : F → F} {b : Fin 4 → F} {X : Γ} (hZImpl : MaxNonnegativeFullCondition D w δ b X)
-    (hF : ¬ FullImpl D w δ b X) : eighthPowerGapRatio w b ≠ smallerPairValuationRatio w b ^ 8 ∧ w (equivPermLam_2 D δ b) ≠ X :=
+    (hF : ¬ FlatAt D w δ b X) : eighthPowerGapRatio w b ≠ smallerPairValuationRatio w b ^ 8 ∧ w (equivPermLam_2 D δ b) ≠ X :=
   ⟨fun h => hF ⟨hZImpl, Or.inl h⟩, fun h => hF ⟨hZImpl, Or.inr h⟩⟩
 
 def lamInProof_63 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F) (c : Fin 4 → F) : F :=
@@ -487,18 +487,18 @@ theorem symbolLeMul_4 {K F : Type} [Field K] [Field F] [Algebra K F]
   rw [div_div, div_le_iff₀ (zero_lt_iff.mpr hPowIdentity_15)]
   exact hE
 
-theorem powLeMax_32 {M L S scaledMinorValuationRatio Y p2 t2 univPiFinset t8 a x CardDetCondition sAImpl : Γ}
-    (hmn : scaledMinorValuationRatio ≤ M ^ 2 * max sAImpl (t8 * max L CardDetCondition)) (locInProof_63 : CardDetCondition ≤ L)
+theorem powLeMax_32 {M L S aevalEqZero Y p2 t2 univPiFinset t8 a x CardDetCondition sAImpl : Γ}
+    (hmn : aevalEqZero ≤ M ^ 2 * max sAImpl (t8 * max L CardDetCondition)) (locInProof_63 : CardDetCondition ≤ L)
     (hsA : sAImpl ≤ max S (L * max t2 (max a x))) (h8Impl : t8 ≤ t2) (hY : Y = M ^ 4 * L * S)
     (hp : univPiFinset < a → p2 = (M * (M * L)) ^ 4 * a) (hx : x ≤ t2 ∨ a = x ^ 2) (ha : a ≤ 1)
     (h4 : univPiFinset = t2 ^ 2) :
-    (M * (M * L) * scaledMinorValuationRatio) ^ 2 ≤ max (max (Y ^ 2) p2) ((t2 * (M * (M * L)) ^ 2) ^ 2) := by
+    (M * (M * L) * aevalEqZero) ^ 2 ≤ max (max (Y ^ 2) p2) ((t2 * (M * (M * L)) ^ 2) ^ 2) := by
   have hX : max sAImpl (t8 * max L CardDetCondition) ≤ max S (L * max t2 (max a x)) := by
     refine max_le hsA (le_trans ?_ (le_max_right _ _))
     rw [max_eq_left locInProof_63, mul_comm]
     exact mul_le_mul_right (le_trans h8Impl (le_max_left _ _)) _
-  have h1 : M * (M * L) * scaledMinorValuationRatio ≤ max Y ((M * (M * L)) ^ 2 * max t2 (max a x)) := by
-    calc M * (M * L) * scaledMinorValuationRatio ≤ M * (M * L) * (M ^ 2 * max S (L * max t2 (max a x))) :=
+  have h1 : M * (M * L) * aevalEqZero ≤ max Y ((M * (M * L)) ^ 2 * max t2 (max a x)) := by
+    calc M * (M * L) * aevalEqZero ≤ M * (M * L) * (M ^ 2 * max S (L * max t2 (max a x))) :=
           mul_le_mul_right (le_trans hmn (mul_le_mul_right hX _)) _
       _ = max Y ((M * (M * L)) ^ 2 * max t2 (max a x)) := by
         rw [mul_max, mul_max, hY]
@@ -506,7 +506,7 @@ theorem powLeMax_32 {M L S scaledMinorValuationRatio Y p2 t2 univPiFinset t8 a x
         all_goals
           (simp only [pow_succ, pow_zero, one_mul]
            try simp only [mul_comm, mul_left_comm, mul_assoc])
-  have h2' : (M * (M * L) * scaledMinorValuationRatio) ^ 2 ≤
+  have h2' : (M * (M * L) * aevalEqZero) ^ 2 ≤
       max (Y ^ 2) (((M * (M * L)) ^ 2 * max t2 (max a x)) ^ 2) := by
     rcases le_total Y ((M * (M * L)) ^ 2 * max t2 (max a x)) with h | h
     · rw [max_eq_right h] at h1
@@ -1741,7 +1741,7 @@ theorem nonnegativeLtPow_3 (arithmeticAllDegreesForm : ValuationSubmonoidConditi
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F)
     (z : K) (X : Γ) (hz : z ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (ht : Top S a (algebraMap K F z) X) (i : Fin 3)
     (hZImpl : MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X)
-    (hF : ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
+    (hF : ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
     (hR : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)))
     (h2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) = X ^ 2)
     (hN : maxNonnegativeNonnegative D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) ≤ S.finsuppStrictBound 2 * X) :
@@ -2083,7 +2083,7 @@ theorem algebraMapStrictBound_17 (arithmeticAllDegreesForm : ValuationSubmonoidC
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F)
     (z : K) (X : Γ) (hz : z ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (ht : Top S a (algebraMap K F z) X) (i : Fin 3)
     (hZImpl : MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X)
-    (hF : ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
+    (hF : ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
     (hR : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)))
     (h2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) = X ^ 2)
     (hN : maxNonnegativeNonnegative D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) ≤ S.finsuppStrictBound 2 * X) :
@@ -3964,7 +3964,7 @@ theorem hzAlgebraMap_2 (arithmeticAllDegreesForm : ValuationSubmonoidCondition) 
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F)
     (z : K) (X : Γ) (hz : z ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (ht : Top S a (algebraMap K F z) X) (i : Fin 3)
     (hZImpl : MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X)
-    (hF : ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
+    (hF : ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
     (hR : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)))
     (h2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) = X ^ 2)
     (hN : maxNonnegativeNonnegative D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) ≤ S.finsuppStrictBound 2 * X)
@@ -4042,7 +4042,7 @@ theorem hzAlgebraMap_3 (arithmeticAllDegreesForm : ValuationSubmonoidCondition) 
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F)
     (z : K) (X : Γ) (hz : z ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (ht : Top S a (algebraMap K F z) X) (i : Fin 3)
     (hZImpl : MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X)
-    (hF : ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
+    (hF : ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
     (hR : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)))
     (h2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) = X ^ 2)
     (hN : maxNonnegativeNonnegative D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) ≤ S.finsuppStrictBound 2 * X)
@@ -4106,7 +4106,7 @@ theorem algebraMapBound_42 (arithmeticAllDegreesForm : ValuationSubmonoidConditi
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F)
     (z : K) (X : Γ) (hz : z ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (ht : Top S a (algebraMap K F z) X) (i : Fin 3)
     (hZImpl : MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X)
-    (hF : ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
+    (hF : ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
     (hR : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)))
     (h2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) = X ^ 2)
     (hN : maxNonnegativeNonnegative D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) ≤ S.finsuppStrictBound 2 * X)
@@ -4401,7 +4401,7 @@ theorem algebraMapEqX_16 (arithmeticAllDegreesForm : ValuationSubmonoidCondition
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F)
     (z : K) (X : Γ) (hz : z ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (ht : Top S a (algebraMap K F z) X) (i : Fin 3)
     (hZImpl : MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X)
-    (hF : ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
+    (hF : ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
     (hR : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)))
     (h2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) = X ^ 2)
     (hN : maxNonnegativeNonnegative D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) ≤ S.finsuppStrictBound 2 * X)
@@ -4698,7 +4698,7 @@ theorem lamLtAlgebraMap (arithmeticAllDegreesForm : ValuationSubmonoidCondition)
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F)
     (z : K) (X : Γ) (hz : z ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (ht : Top S a (algebraMap K F z) X) (i : Fin 3)
     (hZImpl : MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X)
-    (hF : ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
+    (hF : ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
     (hR : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)))
     (h2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) = X ^ 2)
     (hN : maxNonnegativeNonnegative D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) ≤ S.finsuppStrictBound 2 * X)
@@ -5576,7 +5576,7 @@ theorem algebraMapInProof_134 (arithmeticAllDegreesForm : ValuationSubmonoidCond
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F)
     (z : K) (X : Γ) (hz : z ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (ht : Top S a (algebraMap K F z) X) (i : Fin 3)
     (hZImpl : MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X)
-    (hF : ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
+    (hF : ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
     (hR : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)))
     (h2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) = X ^ 2)
     (hN : maxNonnegativeNonnegative D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) ≤ S.finsuppStrictBound 2 * X)
@@ -6361,7 +6361,7 @@ theorem xStrictBound_2 (arithmeticAllDegreesForm : ValuationSubmonoidCondition) 
     unfold lamSymbolLam equivPerm_6
     rw [hm, hPowIdentity_46, hLtOfLeOfLtIdentity_3, a0, a1, a2]
     simp only [lamInProof_60, symbolLam, lamInProof_63, lam, hMulEqZeroIdentity]
-    generalize deletedCoordinateMinor D c (S.δ d ∘ c) 2 = scaledMinorValuationRatio
+    generalize deletedCoordinateMinor D c (S.δ d ∘ c) 2 = aevalEqZero
     generalize symbol D (S.δ d) (c 0 / c 1) (c 1 / c 3) = subIsSymm
     generalize coordinateWronskian D c 0 1 = Q
     generalize coordinateWronskian D c 3 1 = P at hSymbol_8 ⊢
@@ -7056,7 +7056,7 @@ theorem lamLtAlgebraMap_2 (arithmeticAllDegreesForm : ValuationSubmonoidConditio
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F)
     (z : K) (X : Γ) (hz : z ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (ht : Top S a (algebraMap K F z) X) (i : Fin 3)
     (hZImpl : MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X)
-    (hF : ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
+    (hF : ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
     (hR : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)))
     (h2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) = X ^ 2)
     (hN : maxNonnegativeNonnegative D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) ≤ S.finsuppStrictBound 2 * X)
@@ -7403,7 +7403,7 @@ theorem notAlgebraMapSmall (arithmeticAllDegreesForm : ValuationSubmonoidConditi
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F)
     (z : K) (X : Γ) (hz : z ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (ht : Top S a (algebraMap K F z) X) (i : Fin 3)
     (hZImpl : MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X)
-    (hF : ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
+    (hF : ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
     (hR : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)))
     (h2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) = X ^ 2)
     (hN : maxNonnegativeNonnegative D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) ≤ S.finsuppStrictBound 2 * X)
@@ -8004,11 +8004,11 @@ theorem fullAlgebraMap (arithmeticAllDegreesForm : ValuationSubmonoidCondition) 
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F)
     (z : K) (X : Γ) (hz : z ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (ht : Top S a (algebraMap K F z) X) (i : Fin 3)
     (hZImpl : MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X)
-    (hF : ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
+    (hF : ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
     (hR : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)))
     (h2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) = X ^ 2)
     (hN : maxNonnegativeNonnegative D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) ≤ S.finsuppStrictBound 2 * X) :
-    ∀ d, ¬ FullImpl D (S.w d) (S.δ d) (evalEqZero_3 (algebraMap K F z) i a) X := by
+    ∀ d, ¬ FlatAt D (S.w d) (S.δ d) (evalEqZero_3 (algebraMap K F z) i a) X := by
   intro d finiteDimensionalInProof_43
   have hnfImpl := powDistinct_36 hZImpl hF
   rcases finiteDimensionalInProof_43.2 with h | h
@@ -8306,7 +8306,7 @@ theorem powLeAlgebraMap (arithmeticAllDegreesForm : ValuationSubmonoidCondition)
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F)
     (z : K) (X : Γ) (hz : z ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (ht : Top S a (algebraMap K F z) X) (i : Fin 3)
     (hZImpl : MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X)
-    (hF : ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
+    (hF : ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
     (hR : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)))
     (h2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) = X ^ 2)
     (hN : maxNonnegativeNonnegative D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) ≤ S.finsuppStrictBound 2 * X)
@@ -8682,7 +8682,7 @@ theorem primrecSuccEqZero_152 (arithmeticAllDegreesForm : ValuationSubmonoidCond
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F)
     (z : K) (X : Γ) (hz : z ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (ht : Top S a (algebraMap K F z) X) (i : Fin 3)
     (hZImpl : MaxNonnegativeFullCondition D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X)
-    (hF : ¬ FullImpl D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
+    (hF : ¬ FlatAt D S.finsuppStrictBound S.δ0 (evalEqZero_3 (algebraMap K F z) i a) X) (s : Bool)
     (hR : ToMultisetCondition D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)))
     (h2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) = X ^ 2)
     (hN : maxNonnegativeNonnegative D S.finsuppStrictBound S.δ0 (subMemSubmodule a (algebraMap K F z) (i, s)) ≤ S.finsuppStrictBound 2 * X)

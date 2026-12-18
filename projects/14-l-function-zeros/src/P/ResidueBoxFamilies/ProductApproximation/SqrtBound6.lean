@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier.HKRpowAddTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier.HKRpowAddTheory
 
 theorem sqrtBound_40 {Θ T : ℝ} {K N₃ N₄ : ℕ} (hΘ : 10 ^ 4 ≤ Θ) (hT : 100 ≤ T) (hK : 10 ^ 8 ≤ K)
     (hPowBound_100 : Θ ^ K ≤ T ^ (1 / 10 ^ 5 : ℝ)) (hN₃ : (N₃ : ℝ) ≤ 2 * (Θ ^ 2100) ^ 300)
@@ -88,4 +88,4 @@ theorem sqrtBound_40 {Θ T : ℝ} {K N₃ N₄ : ℕ} (hΘ : 10 ^ 4 ≤ Θ) (hT 
       _ ≤ T ^ (1 / 20 : ℝ) * T ^ (-(13 / 20 : ℝ)) := mul_le_mul_of_nonneg_right h6Impl ha0
       _ = T ^ (-(3 / 5 : ℝ)) := hca.symm
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier.HKRpowAddTheory
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier.HKRpowAddTheory

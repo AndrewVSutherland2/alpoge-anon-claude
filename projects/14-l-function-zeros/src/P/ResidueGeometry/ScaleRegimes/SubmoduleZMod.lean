@@ -26,7 +26,7 @@ theorem shareInProof {q : ℕ} (X : MixedSampleSpace → ZMod q) : IsDeterminedB
 theorem locInProof_7 {s : Sc} {m : ℕ} [NeZero m] {E : MixedSampleSpace → ZMod m} {V : MixedSampleSpace → ℤ} (h : FilterPrimesPrimesCondition s E V)
     {Δ : Type} {Z : MixedSampleSpace → Δ} (hZImpl : Loc Z) (hV : IsDeterminedBy V Z) {g : mixedRenamingGroup} (hg : moveVar g Z = Z) :
     FilterPrimesPrimesCondition s (moveVar g E) V :=
-  vIdentity hg hV ▸ h.locInProof (hZImpl.rootSharpMordellConjecture hV) g
+  vIdentity hg hV ▸ h.locInProof (hZImpl.of_isDeterminedBy hV) g
 
 section Box
 variable {s : Sc} {m q q' : ℕ} [NeZero m] [NeZero q] [NeZero q'] (B : Box q q')

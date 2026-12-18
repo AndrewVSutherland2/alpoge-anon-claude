@@ -1,5 +1,5 @@
 module
-public import P.Framework.GaussianModels.StepRankIntegrals.MatrixEqInl
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound5
 public import P.Framework.GaussianModels.StepRankIntegrals.StepGt
 
 @[expose] public section
@@ -29,7 +29,7 @@ theorem stepIdentity_14 (hvImpl : GaussianRealCondition v) (y : κ → M.F) (β 
 theorem stepIffSubmoduleSystem (hvImpl : GaussianRealCondition v) {y : κ → M.F} {β : κ → ℝ} {b : ℝ} {S : M.Sub ρ} :
     (subInProof_98 hvImpl y β).step b ≤ S ↔ ∀ i, SubmoduleSystem.Sub.columnImage (fun j => (v j i : K)) ((y i).step (b - β i)) ≤ S := by
   rw [stepIdentity_14]
-  exact ⟨fun h i => (scalarColumnImageBound_5 v _ i).trans h, sBound_10⟩
+  exact ⟨fun h i => (columnImageBound_5 v _ i).trans h, sBound_10⟩
 
 omit [DecidableEq ρ] in
 theorem subEqCard_3 (hm : M.mass = 1) : totalRank (M.Sub ρ) = Fintype.card ρ := by

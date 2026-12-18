@@ -28,8 +28,8 @@ theorem redEqBot_2 : Z.red (⊥ : M.Sub κ) = ⊥ := by
 
 theorem redBound (t : Matrix κ' κ O) (S : M.Sub κ') :
     Z.red (S.comap (toF t)) ≤ (Z.red S).comap (t.map ι) := by
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIff]
-  exact (Z.polynomialIdentityBound t _).trans (Z.red.monotone (SubmoduleSystem.Sub.comapSubmoduleIff.2 le_rfl))
+  rw [← SubmoduleSystem.Sub.comapIff]
+  exact (Z.polynomialIdentityBound t _).trans (Z.red.monotone (SubmoduleSystem.Sub.comapIff.2 le_rfl))
 
 theorem redEqSupportMonomial {J : Type} [Fintype J] (U : J → M.Sub Unit) :
     Z.red (BinaryForms.piSubspace U) = BinaryForms.piSubspace fun j => Z.red (U j) := by

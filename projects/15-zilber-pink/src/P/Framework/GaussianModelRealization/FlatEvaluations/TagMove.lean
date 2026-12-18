@@ -33,8 +33,8 @@ theorem TagMatrixCondition_4.move {ι κ : Type} [Fintype ι] [Fintype κ] (b : 
   refine NNReal.coe_injective (tendsto_nhds_unique (h I _ _ m (fun k => (hbIImpl k).move hg)
     fun i => (haI i).move hg) ((h I b a m hbIImpl haI).congr fun j => ?_))
   obtain ⟨e, he⟩ := elimInrIffLab hg j
-  have hp := fun x => ImageUnivEquivFactorsThroughTheory.moveComapSubmodule (I := I) (j := j) he x
-  refine Eq.trans (le_antisymm ?_ ?_) (comapSubmoduleIdentity_15 F e ..)
+  have hp := fun x => ImageUnivEquivFactorsThroughTheory.moveComap (I := I) (j := j) he x
+  refine Eq.trans (le_antisymm ?_ ?_) (comapIdentity_15 F e ..)
   · exact (matrixComapSubmodule (fun _ => (hp _).2.up le_rfl) (fun _ => (hp _).2.up le_rfl) m).sumLeCard F
       one_pos
   · exact (matrixComapSubmodule (fun _ => (hp _).1.up le_rfl) (fun _ => (hp _).1.up le_rfl) m).sumLeCard F
@@ -69,7 +69,7 @@ private theorem TagMatrixCondition_4.aevalIffPos {ρ κ : Type} [Fintype ρ] [De
   exact le_rfl
 
 theorem TagMatrixCondition_4.tendstoGtElimDistinct (hF : F.IsPositivelyHomogeneous) {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Nonempty ρ]
-    [Fintype κ] (s : FilteredColumnSystem BinaryIndex ρ κ) (I : Finset BinaryIndex) (E : Finset ℝ) (hs : s.IsAdmissible (LocalImpl I E))
+    [Fintype κ] (s : FilteredColumnSystem BinaryIndex ρ κ) (I : Finset BinaryIndex) (E : Finset ℝ) (hs : s.IsAdmissible (IsStepFiltration I E))
     {L : ℝ} (hL : 0 < L) : Tendsto (fun j => (polynomialGNonneg F.toTensorValuation (inlInr_8 E j L)).sSupInProof_2
       (tendstoGtElimDistinct s I E j) (inlInProof_12 s I E j) - L * submoduleRatFunc I j) elimDistinct
       (𝓝 (L * Real.log (aevalIff_22 r s (1 / L)))) := by

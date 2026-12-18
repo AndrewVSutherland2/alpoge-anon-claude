@@ -165,7 +165,7 @@ def ValuationIdentityComapSubmodule : Prop := ArithmeticCondition_643 fun {K L} 
   ∀ z ∈ subringInProof_112 ν i, (Q i).ev z ∈ W ∧ comapSubmodule_5 (Q i) z / comapSubmodule_5 (Q i) f ∈ subringInProof_112 ν i ∧
     (ν.logLeLogHeight i).2.1 ((ν.logLeLogHeight i).1.polynomialIdentity z) ≤ 1 ∧ (W.valuation ((Q i).ev z) < 1 ↔ (ν.logLeLogHeight i).2.1 ((ν.logLeLogHeight i).1.polynomialIdentity z) < 1)
 
-def CountImpl : Prop := ArithmeticCondition_643 fun {K L} _ _ _ {_ _ _ _} ν i => ∀ (D : Dv K L), ∀ z ∈ pImpl D, (ν.logLeLogHeight i).1.V.valuation z = 1 →
+def OrderLeDivisorDegree : Prop := ArithmeticCondition_643 fun {K L} _ _ _ {_ _ _ _} ν i => ∀ (D : Dv K L), ∀ z ∈ pImpl D, (ν.logLeLogHeight i).1.V.valuation z = 1 →
   (∀ P, AnalyticAtBallCondition ν i P → D P = 0) → (ν.logLeLogHeight i).2.valuationIdentity ((ν.logLeLogHeight i).1.polynomialIdentity z) ≤ D.degree
 
 def ComapSubmoduleSubringCondition : Prop := ArithmeticCondition_643 fun {_ _} _ _ _ {W f _ Q} ν i => ∀ J, InfinitePlaceFinitePlaceCondition (Q i) (comapSubmodule_5 (Q i) f) J → ∀ z ∈ subringInProof_112 ν i,
@@ -229,7 +229,7 @@ def IntermediateFieldDerivationCondition_3 : Prop := NumberFieldSmoothCurveCondi
     (R.A i ≠ 0 ↔ ∀ᶠ k in 𝒰, (S k).A i ≠ 0) ∧ ∀ j (v c : M) v' c', v = ℓ v' → c = ℓ c' →
       ((δ v / c) ^ Φ.k * R.B j / R.A i : M) = ℓ fun k => (d k (v' k) / c' k) ^ Φ.k * (S k).B j / (S k).A i
 
-def BoundedDegreeImpl : Prop := ∀ (Φ : WeilFamily) (g m : ℕ), 2 < 2 * g + m → ∃ N : ℕ+, IsAlgClosedCharZeroCondition_9 fun K L _ _ _ =>
+def UniformExpansionBound : Prop := ∀ (Φ : WeilFamily) (g m : ℕ), 2 < 2 * g + m → ∃ N : ℕ+, IsAlgClosedCharZeroCondition_9 fun K L _ _ _ =>
   ∀ (d : Derivation K L L) (S : NumberFieldCloseLogHeightSetupData Φ d) (x : valuationSubringInProof K L) (y : Fin m → valuationSubringInProof K L), genusImpl K L = g →
   adjoin K (finrankEqLogHeight S.q) = ⊤ → OrderDualCondition x y → SubmoduleCondition S y → ∃ T : Finset (ValuationAlgebraMapNatTraceDualData K L), (∀ Δ ∈ T, Δ.ValuationCondition g x ∧ Δ.n ≤ N) ∧
     ∀ β, AevalUniformBoundsCondition β → ∃ Δ ∈ T, Δ.LowStepFtopData g x y (β N) ∧ SignIdentityWittVectorCondition S x Δ.u (β N)
@@ -250,7 +250,7 @@ def UltrafilterTendstoAtTopRepData : Prop := IsAlgClosedCharZeroCondition_9 fun 
     IccCoeffCondition g x y (ρ⁻¹ • Δ.u) (fun k => ρ ^ k • Δ.z k) R) ∧ ∀ χ : K →+* ℂ, ρ = (8 * N ^ 5 : K)⁻¹ → Δ.n ≤ N →
       Δ.LowStepFtopData g x y {a | ‖χ a‖ ≤ N} → IccCoeffCondition g x y (ρ⁻¹ • Δ.u) (fun k => ρ ^ k • Δ.z k) {a | ‖χ a‖ ≤ 1}
 
-def PointsImpl : Prop := ValuationSubringAlgebraMapCondition_11 fun F K L _ _ _ _ _ _ => ∀ (A : Subalgebra F F⸨X⸩) (ψ : A →+* L) (m : ℕ) (x : valuationSubringInProof K L)
+def PointsDescend : Prop := ValuationSubringAlgebraMapCondition_11 fun F K L _ _ _ _ _ _ => ∀ (A : Subalgebra F F⸨X⸩) (ψ : A →+* L) (m : ℕ) (x : valuationSubringInProof K L)
   (y : Fin m → valuationSubringInProof K L) τ, SignTypeCondition_2 A ψ x τ → OrderDualCondition x y → ∃ s : Finset K, ∀ (E : Type) [Field E] [Algebra F E]
     (σ : E →ₐ[F] K), ↑s ⊆ Set.range σ → ∃ χ : Fin m → A →ₐ[F] E, Function.Injective χ ∧
       ∀ j a, σ (χ j a) = (y j).ev (ψ a)
@@ -316,7 +316,7 @@ structure ValuationSubringData_4 : Prop extends valuationSubringInProof_161 : La
   valuationSubringInProof_24 : LaurentExpansions.ValuationIdentityComapSubmodule
 
 structure CountValuationSubringData : Prop extends valuationSubringInProof_132 : LaurentExpansions.ValuationSubringData_4 where
-  countInProof_15 : LaurentExpansions.CountImpl
+  countInProof_15 : LaurentExpansions.OrderLeDivisorDegree
 
 structure ValuationSubringData_12 : Prop extends valuationSubringInProof_147 : LaurentExpansions.CountValuationSubringData where
   valuationSubringInProof_52 : LaurentExpansions.ComapSubmoduleSubringCondition
@@ -364,7 +364,7 @@ structure ValuationSubringData_2 : Prop extends valuationSubringInProof_150 : La
   valuationSubringInProof_54 : LaurentExpansions.IntermediateFieldDerivationCondition_3
 
 structure BoundedDegreeValuationSubringData : Prop extends valuationSubringInProof_131 : LaurentExpansions.ValuationSubringData_2 where
-  boundedDegree_65 : LaurentExpansions.BoundedDegreeImpl
+  boundedDegree_65 : LaurentExpansions.UniformExpansionBound
 
 structure ValuationSubringData_20 : Prop extends valuationSubringInProof_140 : LaurentExpansions.BoundedDegreeValuationSubringData where
   valuationSubringInProof_55 : LaurentExpansions.DerivationValuationSubringCondition_4
@@ -376,7 +376,7 @@ structure ValuationSubringData_13 : Prop extends valuationSubringInProof_162 : L
   valuationSubringInProof_80 : LaurentExpansions.UltrafilterTendstoAtTopRepData
 
 structure PointsValuationSubringData : Prop extends valuationSubringInProof_138 : LaurentExpansions.ValuationSubringData_13 where
-  pointsInProof_7 : LaurentExpansions.PointsImpl
+  pointsInProof_7 : LaurentExpansions.PointsDescend
 
 structure ValuationSubringData_22 : Prop extends valuationSubringInProof_137 : LaurentExpansions.PointsValuationSubringData where
   valuationSubringInProof_86 : LaurentExpansions.SubalgebraValuationSubringCondition_4

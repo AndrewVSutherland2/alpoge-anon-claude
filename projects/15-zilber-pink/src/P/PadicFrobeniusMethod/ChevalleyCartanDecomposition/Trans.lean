@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusLiftConnections.ComapSubmodule
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.OfForallMap
 import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.TwoMapMatrix
 set_option autoImplicit false
 noncomputable section

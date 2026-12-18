@@ -202,7 +202,7 @@ abbrev ModelValuationSubringFieldAdjoinData.q : Spec (.of φ.C.field) ⟶ Φ.X :
 def ModelValuationSubringFieldAdjoinData.CoordOnFunCondition (P : Φ.cardCharZero) (t : P.A →+* E) (ρ : P.B →+* φ.C.field) : Prop :=
   comapAlgebraMap φ.q ∈ P.U ∧ (∀ g, SchemeStalkClosedPointToCondition φ.t (V := P.V) g (t g)) ∧ ∀ a, Value φ.q (P.ι a) (ρ a)
 
-def ModelValuationSubringFieldAdjoinData.IsFormImpl (ϑ : Ω[φ.C.field⁄E]) : Prop := ϑ ≠ 0 ∧ ∀ f e f' e', Φ.SubgroupEquivBoxPminData (Φ.c (comapAlgebraMap φ.q)) f e → Value φ.q f f' →
+def ModelValuationSubringFieldAdjoinData.IsFiberRestriction (ϑ : Ω[φ.C.field⁄E]) : Prop := ϑ ≠ 0 ∧ ∀ f e f' e', Φ.SubgroupEquivBoxPminData (Φ.c (comapAlgebraMap φ.q)) f e → Value φ.q f f' →
   Value φ.q e e' → D E φ.C.field f' = e' • ϑ
 
 end NodalFamily
@@ -229,14 +229,14 @@ def GeneratesIsAffineOpenCondition : Prop := CharZeroCondition_11 fun {Φ E} _ _
 
 def FunctionFieldCondition_6 : Prop := CharZeroCondition_11 fun {Φ _} _ _ φ => (∀ z, Φ.LocalRingCondition_2 (φ.i z)) ∧ Φ.FunctionFieldCondition (comapAlgebraMap φ.t)
 
-def IsAlgClosedSubfieldCondition : Prop := CharZeroCondition_11 fun φ => ∃ ϑ, φ.IsFormImpl ϑ
+def IsAlgClosedSubfieldCondition : Prop := CharZeroCondition_11 fun φ => ∃ ϑ, φ.IsFiberRestriction ϑ
 
-def MvPolynomialElimCondition : Prop := CharZeroCondition_11 fun {Φ E} _ _ φ => ∀ ϑ, φ.IsFormImpl ϑ → ∀ z : φ.C.X, ∃ κ ≠ 0,
+def MvPolynomialElimCondition : Prop := CharZeroCondition_11 fun {Φ E} _ _ φ => ∀ ϑ, φ.IsFiberRestriction ϑ → ∀ z : φ.C.X, ∃ κ ≠ 0,
   Value φ.q (Φ.c (φ.i z) / Φ.c (comapAlgebraMap φ.q)) κ ∧ (∀ f ∈ localRing z, ∃ e ∈ localRing z, D E φ.C.field f = (e * κ) • ϑ) ∧
     ∃ f ∈ localRing z, ∃ e, IsUnitAt z e ∧ D E φ.C.field f = (e * κ) • ϑ
 
 def NumberFieldPointCondition_6 : Prop := ∀ (Φ : NodalFamily) (E : Type) [Field E] [NumberField E] (φ : Φ.ModelValuationSubringFieldAdjoinData E) (x : φ.C.Point),
-  ∃ (τ κ : φ.C.field) (l : E), CoverXIdentityCondition x τ ∧ l ≠ 0 ∧ φ.IsFormImpl (κ • D E _ τ) ∧ ∀ T (m : ℕ) (η : Φ.K) η' α,
+  ∃ (τ κ : φ.C.field) (l : E), CoverXIdentityCondition x τ ∧ l ≠ 0 ∧ φ.IsFiberRestriction (κ • D E _ τ) ∧ ∀ T (m : ℕ) (η : Φ.K) η' α,
     (∀ z ∉ T, η / Φ.c (φ.i z) ^ m ∈ localRing (φ.i z)) → Value φ.q (η / Φ.c (comapAlgebraMap φ.q) ^ m) η' →
     Value (x.1 ≫ φ.i) (η / Φ.c (comapAlgebraMap (x.1 ≫ φ.i)) ^ m) α → α ≠ 0 → WittVectorMvPolynomialCondition x T m τ (η' * κ ^ m) (α * l ^ m)
 
@@ -275,7 +275,7 @@ def SpecPointsConditionCondition : Prop := SchemeIsIntegralCondition_13 fun {X} 
 
 def NumberFieldFieldCondition_2 : Prop := ∀ (Φ : NodalFamily) (P : Φ.GenData) (n m : ℕ) (N : ℕ+), SmoothCurvePointCondition Φ.π → ∃ (M c : ℕ) (N' : ℕ+),
   ∀ (E : Type) [Field E] [NumberField E] (φ : Φ.ModelValuationSubringFieldAdjoinData E) (τ κ : φ.C.field) (z : Fin 2 → φ.C.field)
-    (G : MvPolynomial (Fin 2) E), φ.IsFormImpl (κ • D E _ τ) → CoeffConditionCondition n z G → ∃ Z : Finset (φ.C.field × φ.C.field × E),
+    (G : MvPolynomial (Fin 2) E), φ.IsFiberRestriction (κ • D E _ τ) → CoeffConditionCondition n z G → ∃ Z : Finset (φ.C.field × φ.C.field × E),
       Z.card ≤ M ∧ (∀ z ∈ Z, CardCondition_8 τ M (c * (supportLogHeight G + finrank ℚ E)) z) ∧ ∀ (β : ℕ+ → Set φ.C.field)
         (η : Φ.K) η',
         AevalUniformBoundsCondition β → AddSubmonoidTotalDegreeCondition φ.q (β N) P.U (insert (η / P.e ^ m) P.submoduleField_2) →

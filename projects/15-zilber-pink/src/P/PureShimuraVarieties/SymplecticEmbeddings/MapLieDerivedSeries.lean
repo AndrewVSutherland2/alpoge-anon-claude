@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.LIdentity
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+namespace PureShimura.MatrixLieAlgebras.subgroupInProof_3
 open LieAlgebra LieModule Module W Matrix
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
@@ -265,4 +265,4 @@ theorem sMemEval (fx : NumberFieldSubringCondition) [FiniteDimensional ℂ 𝔤]
   rw [show y.1.1 = α t (α' t y.1.1) from (LinearMap.congr_fun (e t) _).symm]
   simp only [← (p t).hm, (m1 t).2]
 
-end PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+end PureShimura.MatrixLieAlgebras.subgroupInProof_3

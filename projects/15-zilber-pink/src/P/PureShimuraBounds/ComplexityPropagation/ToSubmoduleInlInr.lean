@@ -116,7 +116,7 @@ theorem toSubmoduleInlInr (c2 : GaloisActionOnPoints.AnalyticAtIsLinearMapCondit
     exact S.mul (S.le (e4 _ wittVector)) (S.countableLeIntermediateField submoduleMatrix (fun i j => e3Impl _ (arrGt i j)) i j)
   have hInrIdentity_4 : ∀ u a, u.length ≤ 3 → ∀ k, MvPolynomialCarrier_3 b (algebraicNumbers_6 T) υ 15 (P₀.supportMemIdeal u a k) := fun u a h k =>
     (jt u a h k).symm ▸ S.inlIdentity_2 submoduleMatrix (fun j => S.le (e3Impl _ (impMatrixSubmoduleMatrix (G2 u a h j) l1))) fun j => sZ j k
-  obtain ⟨hEqInProof_71, sc⟩ := replaceSubmoduleMatrix (S.comapSubmodule L.subtype) (by omega) (a.hn.trans_le subLtR.1.2.2.2.1) hSupportMapOfInjective (fun i j y p t =>
+  obtain ⟨hEqInProof_71, sc⟩ := replaceSubmoduleMatrix (S.comap L.subtype) (by omega) (a.hn.trans_le subLtR.1.2.2.2.1) hSupportMapOfInjective (fun i j y p t =>
     (congrArg (MvPolynomialCarrier_3 b _ υ _) ((hs i).2 y)).mpr ((e2 i).2.2 j _ (by omega) t)) hInrIdentity_4
     (fun b p q => Subtype.ext (ψ.injective (k2Impl b p q))) fun i => ⟨_, _, (hw i).1, (hw i).2.1⟩
   have sτ : ∀ Q ∈ 𝒬, (τ Q).totalDegree ≤ R ∧ ∀ e, MvPolynomialCarrier_3 b (algebraicNumbers_6 T) υ 24 ((τ Q).coeff e) := fun Q p => by
@@ -134,7 +134,7 @@ theorem toSubmoduleInlInr (c2 : GaloisActionOnPoints.AnalyticAtIsLinearMapCondit
     rw [ψ.injective ((coeff_map ψ W e).symm.trans ((congrArg (·.coeff e) v).trans y2.symm))]
     exact S.le (e3Impl _ (impMatrixSubmoduleMatrix y1Impl l1))
   have st : ∀ i, MvPolynomialCarrier_3 b (algebraicNumbers_6 T) υ 30 (P₀.t i) := fun i => (hs i).1.symm ▸ S.le (e2 i).1
-  have hSubmoduleEqSubmoduleMatrix : ∀ i, MvPolynomialCarrier_3 b (algebraicNumbers_6 T) υ 30 (P₀.h i) := fun i => (S.comapSubmodule L.subtype).valueNonpos ((hw i).2.2.imp_right .inr)
+  have hSubmoduleEqSubmoduleMatrix : ∀ i, MvPolynomialCarrier_3 b (algebraicNumbers_6 T) υ 30 (P₀.h i) := fun i => (S.comap L.subtype).valueNonpos ((hw i).2.2.imp_right .inr)
   obtain ⟨finiteTypeEqSpec, ex, al⟩ := (pt T m s.m).1 a
   have le : a.A ≤ L := fun f p => (hL f).2 ⟨_, (ex x mulEqOneCommIsNilpotent).choose_spec.2 ⟨f, p⟩⟩
   have mem : ∀ {y : L}, MvPolynomialCarrier_3 b (algebraicNumbers_6 T) υ 30 y → y ∈ (Subring.inclusion le).range := fun p => ⟨⟨_, (e1 _ p).1⟩, rfl⟩

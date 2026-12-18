@@ -13,7 +13,7 @@ theorem subgroupZMod_92 {n : ℕ} {U : CoeffConstantZeroCondition n} {X X' : ℕ
     rintro _ ⟨m, a, rfl, b⟩
     exact ⟨m, a, rfl, fun i => (b i).trans (by exact_mod_cast l)⟩))
 
-theorem powBoundInProof_1169 {R c : ℕ} (B : ContainsSpecialLinearImpl R) (hc : c ≤ A 3 R) : (A 1 R + 2) ^ c ≤ A 9 R := by
+theorem powBoundInProof_1169 {R c : ℕ} (B : IsLarge R) (hc : c ≤ A 3 R) : (A 1 R + 2) ^ c ≤ A 9 R := by
   have p : A 1 R + 2 ≤ A 3 R := by
     have h1 : A 1 R + 2 ≤ A 2 R := by
       rw [ValInvImpTheory.addEqAck (j := 1)]

@@ -1,6 +1,6 @@
 import P.PureShimuraVarieties.ProjectiveEmbeddings.CenterInvariant
 import P.PureShimuraVarieties.ProjectiveEmbeddings.ProofCondition
-import P.PureShimuraVarieties.HermitianSymmetricDomains.ScalarColumnImage
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
 
 set_option autoImplicit false
 noncomputable section

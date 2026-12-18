@@ -10,8 +10,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.EqOfHeqHKTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.EqOfHeqHKTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L} {κ : Type}
@@ -22,13 +22,13 @@ theorem eqOfHeqEq {q q' : ℕ} (h : q = q') {A : MixedSampleSpace → expIdentit
   subst h
   rw [eq_of_heq hAB]
 
-open ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory in
-theorem divisorsImageGtElim_2 {ν : Type} [Fintype ν] [DecidableEq ν] {c₂ : ℕ} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-    (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (hK : K.MeasurableConditionAlgebraic AlgebraicNumbersImpl a)
-    {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hX : IsUniformLocal fun o γ => X γ o) {x y : ν} {hxy : x ≠ y} {τ : L ≃ₐ[ℚ] L}
-    {matrixInProof_19 : ℝ} {divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w AlgebraicNumbersImpl x y) (expIdentity w.D (AlgebraicNumbersImpl y)) (AlgebraicNumbersImpl x) (rowIdealSpan AlgebraicNumbersImpl x y)}
+open ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory in
+theorem divisorsImageGtElim_2 {ν : Type} [Fintype ν] [DecidableEq ν] {c₂ : ℕ} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
+    (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (hK : K.MeasurableConditionAlgebraic argumentInProof_130 a)
+    {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hX : IsUniformLocal fun o γ => X γ o) {x y : ν} {hxy : x ≠ y} {τ : L ≃ₐ[ℚ] L}
+    {matrixInProof_19 : ℝ} {divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c (TopGoodCutEqnData x y) Unit (ExpIdentityAlgebraicNumbersCarrier w argumentInProof_130 x y) (expIdentity w.D (argumentInProof_130 y)) (argumentInProof_130 x) (rowIdealSpan argumentInProof_130 x y)}
     (numInProof_5 : DivisorsImageMatrixCondition x y hxy X a τ matrixInProof_19 divisorsImage) {naturalInProof_60 : ν → ℕ} [∀ γ, NeZero (naturalInProof_60 γ)] (hK' : K.MeasurableConditionAlgebraic naturalInProof_60 a)
-    (hQ : ∀ γ, γ ≠ x → naturalInProof_60 γ = AlgebraicNumbersImpl γ) {o : ℝ} (Λ' : w.FamImpl sc ν naturalInProof_60 a o) (X' : ∀ γ, MixedSampleSpace → expIdentity w.D (naturalInProof_60 γ))
+    (hQ : ∀ γ, γ ≠ x → naturalInProof_60 γ = argumentInProof_130 γ) {o : ℝ} (Λ' : w.FamImpl sc ν naturalInProof_60 a o) (X' : ∀ γ, MixedSampleSpace → expIdentity w.D (naturalInProof_60 γ))
     (hX' : ∀ γ, IsUniformLocal (X' γ)) (ecInProof_2 : ∀ γ, γ ≠ x → HEq (X' γ) (X γ)) :
     w.SubmoduleZModCondition sc divisorsImage.a (fun α => α.elim (w.submoduleInProof_5 1 (X' x)) fun γ => w.submoduleInProof_5 1 (divisorsImage.U γ)) (Λ'.mvPolynomialEqAeval X') := by
   have hω : w.subalgebraInProof sc.ω := K.logBound.2.2.1.2.1
@@ -49,4 +49,4 @@ theorem divisorsImageGtElim_2 {ν : Type} [Fintype ν] [DecidableEq ν] {c₂ : 
   rw [ha', hV]
   exact h
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.EqOfHeqHKTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.EqOfHeqHKTheory

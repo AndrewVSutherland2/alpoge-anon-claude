@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.HasSumGtDigamma
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace DigammaEulerMascheroniConstantTheory
 
@@ -63,4 +63,4 @@ theorem hasSumGtLogDeriv (s : ℂ) (hs : 0 < s.re) :
 
 end DigammaEulerMascheroniConstantTheory
 end Core
-end DeductionImpl
+end ClassFieldTheory

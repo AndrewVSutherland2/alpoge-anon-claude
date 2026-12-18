@@ -3,7 +3,7 @@ import P.DiophantineApplications.DirectionalValuations.BaseSubalgebraTermK
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 namespace baseSubalgebra
 
 section CharZeroIsAlgClosedCondition_9

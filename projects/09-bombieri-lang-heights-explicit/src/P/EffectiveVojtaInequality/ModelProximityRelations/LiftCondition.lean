@@ -128,9 +128,9 @@ theorem liftCondition_27 : LiftCondition_31 := by
   have hMonoIdentity_64 : e ≤ g₂ := hExpIdentity_6.trans (mono (mono (mono (mono (mono hgg')))))
   have hHgg : 4 ≤ g₂ := powLePowLeftPowLePowRightLe_4 subgroupNormSq _
   have hHzint : g₂ ≤ G g₂ := hself g₂
-  have hMaxCard : n + max e p₀ + e + d + card γ + card (Fin s) + card Bool + card (TowerConstantsImpl Φ s) +
+  have hMaxCard : n + max e p₀ + e + d + card γ + card (Fin s) + card Bool + card (FrameCoordIndex Φ s) +
       card 𝒞 ≤ G g₂ := by
-    simp only [TowerConstantsImpl, Fintype.card_sum, Fintype.card_option, Fintype.card_fin, Fintype.card_bool]
+    simp only [FrameCoordIndex, Fintype.card_sum, Fintype.card_option, Fintype.card_fin, Fintype.card_bool]
     have h1 := addBound_752 subgroupNormSq g₂
     have h2 : max e p₀ ≤ e + p₀ := max_le (by omega) (by omega)
     have h3 : 4 * g₂ ≤ g₂ * g₂ := Nat.mul_le_mul_right g₂ hHgg
@@ -138,7 +138,7 @@ theorem liftCondition_27 : LiftCondition_31 := by
   have hMulBound_24 : (g : ℝ) ≤ G g₂ := by exact_mod_cast hgg'.trans (hBBound_16.trans (hAddEqBy_31.trans hHzint))
   have hCoeToNNRealIdentity_4 : (g' : ℝ) ≤ G g₂ := by exact_mod_cast hBBound_16.trans (hAddEqBy_31.trans hHzint)
   have hr0 : 0 < r := pos_of_mul_pos_right (by linarith) (Nat.cast_nonneg g')
-  obtain ⟨ρ, hρ, hDenIdentity_3⟩ := product γ (Fin s) Bool (TowerConstantsImpl Φ s) 𝒞 𝒜 I n (max e p₀) e d (G g₂) 1
+  obtain ⟨ρ, hρ, hDenIdentity_3⟩ := product γ (Fin s) Bool (FrameCoordIndex Φ s) 𝒞 𝒜 I n (max e p₀) e d (G g₂) 1
     (max (max C C') 0) r trivial hn (hEt I elimPos) unitInProof_2 hMaxCard (boundedDegree_34 hHzint hFormHeightCover_2)
     (by rw [mul_one]; exact_mod_cast (hHgg.trans hHzint).trans' (by norm_num))
     (max_le (max_le (hExpSymNonneg.trans hMulBound_24) (hC'.trans hCoeToNNRealIdentity_4)) (Nat.cast_nonneg _))

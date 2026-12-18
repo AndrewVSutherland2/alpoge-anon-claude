@@ -194,7 +194,7 @@ private theorem valueNeZero_173 {p : ℕ} [Fact p.Prime] {v : IsUnitRealZMODCond
     v l ≠ 0 := fun e => h (valueEqZero_428 c e)
 
 theorem limLam (signIdentity : PrimeSubfieldCondition_16) (linkInProof_10 : PrimeSubgroupZModCondition_3) (linkInProof_8 : PrimeSubgroupZModCondition_2) (fname : PrimeNeZeroCondition_16)
-    (linkInProof_9 : PrimeNeZeroCondition_17) (linkInProof_6 : PrimeNeZeroCondition_45) (uniformMordellCountSharpEqRoot : PrimeSubmoduleSubfieldCondition_3) (linkInProof_5 : PrimeNeZeroCondition_30)
+    (linkInProof_9 : PrimeNeZeroCondition_17) (linkInProof_6 : PrimeNeZeroCondition_45) (argumentInProof_166 : PrimeSubmoduleSubfieldCondition_3) (linkInProof_5 : PrimeNeZeroCondition_30)
     (linkInProof_11 : PrimeNeZeroCondition_21)
     (hz : PrimeNeZeroCondition_4) (linkInProof_7 : PrimeNeZeroCondition_18) (linkInProof_13 : PrimeNeZeroCondition_29) (linkInProof_12 : PrimeNeZeroCondition_27) :
         LamSubfieldCondition := by
@@ -213,7 +213,7 @@ theorem limLam (signIdentity : PrimeSubfieldCondition_16) (linkInProof_10 : Prim
   obtain ⟨h0Impl, hu', hi', hsmulImpl⟩ := linkInProof_8 p m g v i h0 hg0 hgh hu
   obtain ⟨pMemIdeal, e1⟩ := signIdentity p m Ω κ X Λ s i v j hs h0 hviImpl hu hj
   obtain ⟨hOverIdentity, e2⟩ := signIdentity p m Ω κ X Λ s i (sumMvPolynomial g v) j hs h0Impl (hi' hgi) hu' hj
-  have fixedFieldMemIcc := linkInProof_11 lim uniformMordellCountSharpEqRoot linkInProof_5 hz linkInProof_6 p W D S U lam m hU hI ok ι Ω κ X φ hφ link
+  have fixedFieldMemIcc := linkInProof_11 lim argumentInProof_166 linkInProof_5 hz linkInProof_6 p W D S U lam m hU hI ok ι Ω κ X φ hφ link
       Λ.toWordSubmoduleSubfieldSubfieldRule h g s i
     ((p : WittVectorSubfieldCarrier p) ^ (m + 1 - j) • v) hs hi0Impl (valueEqZero_428 _ h0) (valueEqZero_428 _ hviImpl) hg0 hgh
     (fun l hl => ⟨hgi l (valueNeZero_173 hl), algebraMapInProof_147 l (valueNeZero_173 hl)⟩) hvar hfix

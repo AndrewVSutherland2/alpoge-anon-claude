@@ -1,6 +1,6 @@
 module
 public import P.ArithmeticVariants.EtaleCoordinateSystems.EtaleCoordinates
-public import P.EffectiveVojtaInequality.UltrafilterFrames.TowerConstants
+public import P.EffectiveVojtaInequality.UltrafilterFrames.TranscendenceBasisDerivations
 
 @[expose] public section
 
@@ -56,11 +56,11 @@ def EtaleCoordinatesDerivationCondition_6 : Prop := ∀ (X : EtaleCoordinates) (
       ((∀ i, elimPadicNorm w (X.z.val (ξ i)) = 1) →
         1 < elimPadicNorm w (X.z.val (matrixDet_2 (D ∘ B) τ)) ∨ ∀ k, elimPadicNorm w (X.z.val (τ k)) = 1)
 
-def ArithmeticHeightTransferCondition (X : EtaleCoordinates) {K₁ : Type} [Field K₁] [CharZero K₁] [Algebra X.K K₁] (𝒯 : TowerConstantsImpl X.K K₁ X.s) : Prop :=
+def ArithmeticHeightTransferCondition (X : EtaleCoordinates) {K₁ : Type} [Field K₁] [CharZero K₁] [Algebra X.K K₁] (𝒯 : TranscendenceBasisDerivations X.K K₁ X.s) : Prop :=
   𝒯.κ = X.κ ∧ 𝒯.T = X.T
 
 def EtaleCoordinatesCharZeroCondition_3 : Prop := ∀ (X : EtaleCoordinates) (g : ℕ) (K₁ : Type) [Field K₁] [CharZero K₁] [Algebra X.K K₁]
-  (𝒯 : TowerConstantsImpl X.K K₁ X.s), X.CardNatAbsCondition g → ArithmeticHeightTransferCondition X 𝒯 → ∃ (Φ : Finset X.K) (N : ℕ), 0 < N ∧ N ≤ G g ∧ FormsNcardCondition (G g) X.y Φ ∧
+  (𝒯 : TranscendenceBasisDerivations X.K K₁ X.s), X.CardNatAbsCondition g → ArithmeticHeightTransferCondition X 𝒯 → ∃ (Φ : Finset X.K) (N : ℕ), 0 < N ∧ N ≤ G g ∧ FormsNcardCondition (G g) X.y Φ ∧
     (∀ f ∈ Φ, f ≠ 0) ∧ ∀ (F : Type) [Field F] [NumberField F] (z : PointImpl K₁ F),
       AlgOfSizeCondition (G g) (algebraMap X.K K₁ ∘ X.y) z → ∀ x, AlgOfSize g (algebraMap X.K K₁ ∘ X.y) x →
       InfinitePlaceFinitePlaceCondition N (z.val x) (fun a => z.val (𝒯.D a x / x)) (fun f : Φ => z.val (algebraMap X.K K₁ f))

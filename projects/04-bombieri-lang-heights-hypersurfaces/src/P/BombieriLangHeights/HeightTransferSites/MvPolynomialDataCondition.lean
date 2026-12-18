@@ -1,5 +1,5 @@
 import P.BombieriLangHeights.GeneralTypeModels.LogLiftCondition
-import P.BombieriLangHeights.HeightTransferSites.ContainsSpecialLinear
+import P.BombieriLangHeights.HeightTransferSites.BoundedSectionLevel
 import P.BombieriLangHeights.HeightTransferSites.BothLead
 
 namespace Arithmetic.ProjectiveHeights

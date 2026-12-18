@@ -109,7 +109,7 @@ theorem subfieldInProof_3.lift (hΦ : subfieldInProof_3 O u Φ) {a a' : ℝ → 
       ((submoduleMatrixIsClosed _).1.box _ (((submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 lamSubmodule.1)).mono (submoduleInjective_2 _ _)) _
         (hu.fix.mono (submoduleInjective _ _))) submoduleZMod_19.1
     have e := monoSubsetUnionRightEq τ plus (aevalIdentity_4 η l)
-    rw [fixed, lamSubmoduleIdentity lamSubmodule i₂.symm hu.fix (vojtaConjectureEqArithmetic h ▸ le_add_self), vojtaConjectureEqArithmetic h, add_tsub_cancel_right,
+    rw [fixed, lamSubmoduleIdentity lamSubmodule i₂.symm hu.fix (card_mul_eq_hiEndNNReal_add h ▸ le_add_self), card_mul_eq_hiEndNNReal_add h, add_tsub_cancel_right,
       hΦ.cut (hΦ.aevalEqU h hG), split, ← hEqv_8, isometrySmulLipschitzWithEq, isometrySmulLipschitzWithEq, smul_comm, smul_comm τ, locIdentity τ lamSubmodule.1, eqv τ _ u₀,
       (leSuccSubmoduleZMod h hG).eqv τ _ u₁, t₀, t₁, t₂, boxMidIdentityEq, boxMidIdentityEq (_ • entropyFiltration W _)] at e
     have u₃ : IsUniformLocal (pairVariables (pairVariables (submoduleZMod_6 p j 1) fun ω => submoduleZMod_6 p j 0 ω + submoduleZMod_6 p j 2 ω) (submoduleZMod_6 p j 2)) :=

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModels.StepRankIntegrals.SMembership
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageEqMatrix
 public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.GenDirectSumSubmodules
 
 @[expose] public section
@@ -25,7 +25,7 @@ theorem subEqSubmoduleSystem_4 {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Mat
     obtain ⟨E, hE⟩ := ih
     refine ⟨((e i).directSumSubmodules E).map (fromCols (of fun j _ => v j i) 1) (matrixFromCols _), fun M U => ?_⟩
     simp only [GenDirectSumSubmodulesMatrixSubCases.eval]
-    rw [SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS, hE, Finset.sup_insert, sup_assoc]
+    rw [SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.matrixEqS, hE, Finset.sup_insert, sup_assoc]
     rfl
 end GenDirectSumSubmodulesMatrixSubCases
 

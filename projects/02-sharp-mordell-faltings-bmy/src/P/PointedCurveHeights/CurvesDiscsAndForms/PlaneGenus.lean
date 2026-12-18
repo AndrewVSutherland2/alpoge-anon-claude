@@ -38,7 +38,7 @@ theorem andCongrRightTop (T : EffectiveCaseTorsionCondition) : PlaneGenus := fun
       minpoly.mem_range_of_degree_eq_one AlgebraicNumbers a
         (IsAlgClosed.degree_eq_one_of_irreducible AlgebraicNumbers (minpoly.irreducible ha.isIntegral))⟩
     obtain ⟨C, ⟨e⟩⟩ := T.detCastDet AlgebraicNumbers Ω fn
-    have h := (T.transport AlgebraicNumbers _ _ e.symm _).1 (T.uniformMordellCountSharpEqRoot AlgebraicNumbers C).2.2.1
+    have h := (T.transport AlgebraicNumbers _ _ e.symm _).1 (T.functionFieldGenusAndPoints AlgebraicNumbers C).2.2.1
     have := submoduleInProof_370 h
     refine ⟨C, e.symm x, e.symm y, fun a => tr (by simpa using a.algHom (e : _ →ₐ[AlgebraicNumbers] Ω)), ?_, e.injective ?_,
       two.trans (((linearIndependentIdentity_4 g).1 gen).eq.trans (genusEqG T.standard h)).le⟩
@@ -50,7 +50,7 @@ theorem andCongrRightTop (T : EffectiveCaseTorsionCondition) : PlaneGenus := fun
         fin_cases i <;> simp
       exact ((AlgHom.congr_fun this G).trans zero).trans (map_zero e).symm
   · rintro ⟨C, x, y, tr, top, zero, two⟩
-    have h := (T.uniformMordellCountSharpEqRoot AlgebraicNumbers C).2.2.1
+    have h := (T.functionFieldGenusAndPoints AlgebraicNumbers C).2.2.1
     have := submoduleInProof_370 h
     exact ⟨_, _, _, x, y, _, tr, top, zero, two, (linearIndependentIdentity_4 _).2 (genusEqG T.standard h ▸ AlgebraicFunctionFields.V.genusGenus)⟩
 

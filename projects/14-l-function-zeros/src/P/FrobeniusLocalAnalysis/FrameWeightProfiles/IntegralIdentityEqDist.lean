@@ -38,7 +38,7 @@ theorem integralIdentityEqDist_4 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E
     _ ≤ E.A * E.Z := mul_le_mul_of_nonneg_left (hc'.trans hn) E.A.2
     _ ≤ E.A * E.Z ^ 2 := mul_le_mul_of_nonneg_left (by nlinarith) E.A.2
 
-theorem integralIdentityEqDist (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem integralIdentityEqDist (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m r₀ q : ℕ) [NeZero q] (g : MvPolynomialSubringCondition L) (X : MixedSampleSpace → expIdentity E.w.D q) (n : E.S.X), 1 ≤ m → (r₀ : ℝ) ≤ E.Z ^ 3 →
       (∀ τ j, g τ j ≤ m) →
       (∀ x y : (L ≃ₐ[ℚ] L) × ℕ, g x.1 x.2 ≠ 0 → g y.1 y.2 ≠ 0 → E.logInProof_8 x = E.logInProof_8 y → x = y) →

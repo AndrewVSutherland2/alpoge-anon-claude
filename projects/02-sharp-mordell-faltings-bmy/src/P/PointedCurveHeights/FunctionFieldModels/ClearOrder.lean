@@ -6,7 +6,7 @@ open NumberField Module IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 variable {F K : Type} [Field F] [NumberField F] [Field K] [Algebra F K] {g : ℕ}
 

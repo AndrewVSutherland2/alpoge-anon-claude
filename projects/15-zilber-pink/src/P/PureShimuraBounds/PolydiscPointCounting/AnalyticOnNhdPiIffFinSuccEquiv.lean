@@ -1,7 +1,7 @@
 import P.PureShimuraBounds.PolydiscPointCounting.Tower
 import P.PureShimuraBounds.PolydiscPointCounting.ValuationSubringInProofMono
 import P.PureShimuraBounds.PolydiscPointCounting.AckAckThree
-import P.PureShimuraBounds.PolydiscPointCounting.RowCoordinates2
+import P.PureShimuraBounds.PolydiscPointCounting.OfNatCast
 
 set_option autoImplicit false
 noncomputable section
@@ -46,7 +46,7 @@ theorem liftRange (h : polynomialInProof_4 (mvPolynomialInProof_380 ζ κ) n Q) 
     (by rintro _ ⟨i, rfl⟩; exact ⟨X i, ⟨i, rfl⟩, aeval_X _ i⟩)
   have := linearIndependentIff l (k := 2 ^ n) (by omega)
   exact ⟨P, ⟨p.logHeightLeFinrank_2.1.trans (this.1.trans (L.grImpl.le R)), fun m => (p.logHeightLeFinrank_2.2 m).trans (Nat.cast_le.2 (this.2.trans (L.grImpl.le R)))⟩, e.symm⟩
-theorem polynomialMvPolynomial_88 (B : ContainsSpecialLinearImpl R) {Q : MvPolynomial (Option (Fin r)) ℂ} (h : MvPolynomialAevalCondition_8 ζ R Q) (l : r ≤ R) : polynomialInProof_4 (mvPolynomialInProof_380 ζ _) (A 3 (F R)) Q := by
+theorem polynomialMvPolynomial_88 (B : IsLarge R) {Q : MvPolynomial (Option (Fin r)) ℂ} (h : MvPolynomialAevalCondition_8 ζ R Q) (l : r ≤ R) : polynomialInProof_4 (mvPolynomialInProof_380 ζ _) (A 3 (F R)) Q := by
   obtain ⟨P, p, rfl⟩ := h
   have h0 := rBound_10 L R
   have h1 := L.up.1.trans (L.grImpl.mono R.zero_le)
@@ -120,7 +120,7 @@ theorem mulIdentityCard : SubringComapIdentityCondition := fun s ζ F R L B a m 
   let ξ : Fin a → subringInProof_2 (RangeIsAlgClosedCondition ρ a) := fun i => ⟨_, (· i), analyticOnNhd_pi_iff.1 analyticOnNhd_id i, rfl⟩
   let γ : Fin m → subringInProof_2 (RangeIsAlgClosedCondition ρ a) := fun i => ⟨_, (g · i), analyticOnNhd_pi_iff.1 hg i, rfl⟩
   let U := Set.range (Sum.elim (fun i => algebraMap ℂ _ (ζ i)) ξ)
-  obtain ⟨p, p0, p1, p2, p3Impl⟩ := AlgImpl.towerImpl (U := U) (c := ⟨_, h, hh, rfl⟩) (univ.image γ) _ (forall_mem_image.2 fun i _ => by
+  obtain ⟨p, p0, p1, p2, p3Impl⟩ := AlgImpl.of_union_finset (U := U) (c := ⟨_, h, hh, rfl⟩) (univ.image γ) _ (forall_mem_image.2 fun i _ => by
       obtain ⟨P, a1, a2, a3⟩ := elimMono i
       obtain ⟨y, hy, c⟩ := valueNeZero_594 a2 hx
       exact isAlgebraicAdjoin_2 (γ := ξ) (polynomialMvPolynomial_88 L B a1 la) (fun i => ⟨.inl i, rfl⟩) (fun i => ⟨.inr i, rfl⟩)
@@ -138,7 +138,7 @@ theorem mulIdentityCard : SubringComapIdentityCondition := fun s ζ F R L B a m 
     have := k.lt_two_pow_self; omega
   · exact (evalIdentity_156 _ _ _).symm.trans ((starIdentityEqEval ξ ⟨x, hx⟩ ⟨_, h, hh, rfl⟩).symm.trans ((congrArg _ p3Impl).trans (map_zero _)))
 
-theorem eqEmptyOrNonemptyLiftRange (L : SubmoduleCompletionMvPolynomialData ζ F) (B : ContainsSpecialLinearImpl R) {g : V a → V r} {h : V a → ℂ} (la : a ≤ R) (mulMemToSubmodule : r ≤ R) (hg : AnalyticOnNhd ℂ g (RangeIsAlgClosedCondition ρ a))
+theorem eqEmptyOrNonemptyLiftRange (L : SubmoduleCompletionMvPolynomialData ζ F) (B : IsLarge R) {g : V a → V r} {h : V a → ℂ} (la : a ≤ R) (mulMemToSubmodule : r ≤ R) (hg : AnalyticOnNhd ℂ g (RangeIsAlgClosedCondition ρ a))
     (hh : AnalyticOnNhd ℂ h (RangeIsAlgClosedCondition ρ a)) (elimMono : ∀ i, ValuationAlgebraMapCondition ζ R (RangeIsAlgClosedCondition ρ a) (g · i)) (z : (RangeIsAlgClosedCondition ρ a).Nonempty → ∃ Q, MvPolynomialAevalCondition_8 ζ R Q ∧
       (∀ x ∈ RangeIsAlgClosedCondition ρ a, (ringHomBound Q (g x)).eval (h x) = 0) ∧ ∃ x ∈ RangeIsAlgClosedCondition ρ a, ringHomBound Q (g x) ≠ 0) : ValuationAlgebraMapCondition ζ (F (F R)) (RangeIsAlgClosedCondition ρ a) h := by
   rcases (RangeIsAlgClosedCondition ρ a).eq_empty_or_nonempty with e | e

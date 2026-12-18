@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.LeadingCoeffEqOrderMulTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.LeadingCoeffEqOrderMulTheory
 
 variable {k : Type} [Field k]
 
@@ -118,4 +118,4 @@ theorem coeffConditionGePow {g : ℕ} (A : Subalgebra k k⸨X⸩) (hn : ((2 * g 
       exact A.mul_mem (by rw [hTY _ ⟨by omega, by omega⟩]; exact (hY _ ⟨by omega, by omega⟩).1)
         (ih _ (by omega) (by omega))
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.LeadingCoeffEqOrderMulTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.LeadingCoeffEqOrderMulTheory

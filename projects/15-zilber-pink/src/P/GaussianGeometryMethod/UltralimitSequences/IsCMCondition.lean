@@ -134,11 +134,11 @@ theorem existsProjectiveVarietiesReal_2 {σ ι : Type} [Fintype σ] [DecidableEq
     (detEqFromCols : σ → ι) (c : κ → ι) (Q : κ → ℕ → ℕ) (hQ : ∀ᶠ i in (R.U : Filter ℕ), (∀ b, 2 ≤ Q b i) ∧
       Pairwise fun b b' => Nat.Coprime (Q b i) (Q b' i))
     (hu : R.MeasureUniformOnCondition_3 Z fun α i => ∏ b with c b = detEqFromCols α, Q b i) :
-    ∃ H : κ → Set ProjectiveVarietiesImpl, ProjectiveVarietiesPairwiseCondition H ∧ ∀ b, ∀ g ∈ H b, ∀ α, detEqFromCols α = c b → R.RealZMODCondition (Q b) (Z α) (g • Z α) := by
+    ∃ H : κ → Set RenamingSeq, ProjectiveVarietiesPairwiseCondition H ∧ ∀ b, ∀ g ∈ H b, ∀ α, detEqFromCols α = c b → R.RealZMODCondition (Q b) (Z α) (g • Z α) := by
   classical
   let idx : κ × σ ↪ ℕ := (Fintype.equivFin (κ × σ)).toEmbedding.trans Fin.valEmbedding
   let P : ℕ → Prop := fun i => (∀ b, 2 ≤ Q b i) ∧ Pairwise fun b b' => Nat.Coprime (Q b i) (Q b' i)
-  let g : ProjectiveVarietiesImpl := fun i => if hi : P i then (exists_etaleChart detEqFromCols c (fun α => l α i) hi.1 hi.2 idx).choose else 1
+  let g : RenamingSeq := fun i => if hi : P i then (exists_etaleChart detEqFromCols c (fun α => l α i) hi.1 hi.2 idx).choose else 1
   let I : κ → ℕ → Finset MixedAlphabetIndex := fun b i => {α | detEqFromCols α = c b}.toFinset.image fun α => ResidueGeometry.coordIndex (Q b i) (idx (b, α))
   have hI : ∀ i, Pairwise fun a b => Disjoint (I a i) (I b i) := fun i a b hab => by
     refine Finset.disjoint_left.2 fun m ha hb => ?_

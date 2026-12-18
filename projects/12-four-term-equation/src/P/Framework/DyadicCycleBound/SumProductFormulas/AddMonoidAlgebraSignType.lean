@@ -116,7 +116,7 @@ lemma CoeffSupportCondition.mono (h : CoeffSupportCondition lo hi w) (h1 : lo' �
   fun e he j hj => ⟨h1.trans (h e he j hj).1, (h e he j hj).2.trans_le h2⟩
 lemma CoeffSupportCondition.aevalIff : CoeffSupportCondition lo hi 0 := fun e he => by simp at he
 lemma CoeffSupportCondition.natAbsMvPolynomial (z : ℤ) : CoeffSupportCondition lo hi (z : submoduleInProof_3) := submoduleEqAddMonoidAlgebra z ▸ addMonoidAlgebraSingle_4 z (by simp)
-lemma SignTypeExactsCondition.maxWronskianRatio (h : SignTypeExactsCondition w) : CoeffSupportCondition lo hi w := by
+lemma SignTypeExactsCondition.epImpl (h : SignTypeExactsCondition w) : CoeffSupportCondition lo hi w := by
   obtain ⟨s, rfl⟩ := h
   rw [← SignType.intCast_cast]
   exact CoeffSupportCondition.natAbsMvPolynomial _
@@ -129,7 +129,7 @@ lemma CoeffSupportCondition.mul (h : CoeffSupportCondition lo hi a) (h' : CoeffS
 lemma CoeffSupportCondition.mprInProof {s : Finset ι} {f : ι → submoduleInProof_3} (h : ∀ i ∈ s, CoeffSupportCondition lo hi (f i)) : CoeffSupportCondition lo hi (∑ i ∈ s, f i) :=
   Finset.sum_induction f _ (fun _ _ => CoeffSupportCondition.add) CoeffSupportCondition.aevalIff h
 lemma CoeffSupportCondition.inlMemInr {s : Finset ι} {f : ι → submoduleInProof_3} (h : ∀ i ∈ s, CoeffSupportCondition lo hi (f i)) : CoeffSupportCondition lo hi (∏ i ∈ s, f i) :=
-  Finset.prod_induction f _ (fun _ _ => CoeffSupportCondition.mul) SignTypeExactsCondition.ackMembership.maxWronskianRatio h
+  Finset.prod_induction f _ (fun _ _ => CoeffSupportCondition.mul) SignTypeExactsCondition.ackMembership.epImpl h
 lemma monoInProof_3 (p : SignType × ℤ) (h1 : lo ≤ i) (h2 : i < hi) : CoeffSupportCondition lo hi (mono i p) :=
   addMonoidAlgebraSingle_4 _ fun j hj => by
     rw [mem_singleton.1 (Finsupp.support_single_subset hj)]

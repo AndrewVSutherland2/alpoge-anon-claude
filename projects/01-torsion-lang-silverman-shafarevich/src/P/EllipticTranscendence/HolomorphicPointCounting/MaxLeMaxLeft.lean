@@ -45,14 +45,14 @@ theorem logBound_85 (Y η A : ℝ) (δ : ℕ) (hY : 2 ≤ Y) (hValueNonneg_21 : 
   nlinarith
 
 
-theorem sumEqNcard {D C1 MatrixCastCondition E ℓ R2Impl Λ lL naturalInProof_2 logLePow_5 ZcImpl zeroLocusGt c2 BinaryPolynomialImpl CutOutInWeightContainsSpecial intermediateFieldAlgebraicClosure G : ℝ} (hD : 0 ≤ D) (hR2Impl : 0 ≤ R2Impl)
+theorem sumEqNcard {D C1 MatrixCastCondition E ℓ R2Impl Λ lL naturalInProof_2 logLePow_5 ZcImpl zeroLocusGt c2 argumentInProof_136 CutOutInWeightContainsSpecial intermediateFieldAlgebraicClosure G : ℝ} (hD : 0 ≤ D) (hR2Impl : 0 ≤ R2Impl)
     (hValueNonneg_23 : 0 ≤ Λ) (hMulBound_48 : Λ ≤ D * R2Impl * ℓ) (hLe_53 : 2 ≤ ℓ) (hAddNonneg_4 : 0 ≤ C1 + 1) (hLLNonneg : 0 ≤ lL)
-    (hAlgebraMapEqLL : lL ≤ C1 * ℓ) (hc2Impl : c2 ≤ BinaryPolynomialImpl) (hC2Nonneg : 0 ≤ c2) (hcz : zeroLocusGt = ZcImpl) (isNilpotentInProof_22 : ZcImpl ≤ MatrixCastCondition)
+    (hAlgebraMapEqLL : lL ≤ C1 * ℓ) (hc2Impl : c2 ≤ argumentInProof_136) (hC2Nonneg : 0 ≤ c2) (hcz : zeroLocusGt = ZcImpl) (isNilpotentInProof_22 : ZcImpl ≤ MatrixCastCondition)
     (hZ0 : 0 ≤ ZcImpl) (hKpImpl : CutOutInWeightContainsSpecial ≤ intermediateFieldAlgebraicClosure) (hValueNonneg_111 : 0 ≤ CutOutInWeightContainsSpecial) (hG : G ≤ E * R2Impl) (hG0Impl : 0 ≤ G)
     (hHahnSeriesIdentity : naturalInProof_2 / logLePow_5 + 2 ≤ 3 * ℓ) (hY0Impl : 0 ≤ naturalInProof_2 / logLePow_5 + 2) :
     (max (lL / (2 * Real.pi) - 0) 0 + 2) * Λ + c2 * ((lL / Real.pi + 2) * Λ) + zeroLocusGt * (4 * Λ) +
       ZcImpl * (naturalInProof_2 / logLePow_5 + 2) * CutOutInWeightContainsSpecial * G ≤
-      ((C1 + 1) * D + BinaryPolynomialImpl * (C1 + 1) * D + 2 * MatrixCastCondition * D + 2 * MatrixCastCondition * intermediateFieldAlgebraicClosure * E) * R2Impl * ℓ ^ 2 := by
+      ((C1 + 1) * D + argumentInProof_136 * (C1 + 1) * D + 2 * MatrixCastCondition * D + 2 * MatrixCastCondition * intermediateFieldAlgebraicClosure * E) * R2Impl * ℓ ^ 2 := by
   have hπ := Real.pi_gt_three
   have hLogEqDivLeSelf_2 : lL / Real.pi ≤ lL := div_le_self hLLNonneg (by linarith)
   have hLogIdentity_236 : lL / (2 * Real.pi) ≤ lL := div_le_self hLLNonneg (by linarith)
@@ -66,9 +66,9 @@ theorem sumEqNcard {D C1 MatrixCastCondition E ℓ R2Impl Λ lL naturalInProof_2
       nlinarith
     calc _ ≤ ((C1 + 1) * ℓ) * (D * R2Impl * ℓ) := mul_le_mul hm1 hMulBound_48 hValueNonneg_23 hClosureMembership
       _ = _ := by ring
-  have t2 : c2 * ((lL / Real.pi + 2) * Λ) ≤ BinaryPolynomialImpl * (C1 + 1) * D * R2Impl * ℓ ^ 2 := by
+  have t2 : c2 * ((lL / Real.pi + 2) * Λ) ≤ argumentInProof_136 * (C1 + 1) * D * R2Impl * ℓ ^ 2 := by
     have : (lL / Real.pi + 2) * Λ ≤ ((C1 + 1) * ℓ) * (D * R2Impl * ℓ) := mul_le_mul hm hMulBound_48 hValueNonneg_23 hClosureMembership
-    calc _ ≤ BinaryPolynomialImpl * (((C1 + 1) * ℓ) * (D * R2Impl * ℓ)) :=
+    calc _ ≤ argumentInProof_136 * (((C1 + 1) * ℓ) * (D * R2Impl * ℓ)) :=
           mul_le_mul hc2Impl this (by positivity) (hC2Nonneg.trans hc2Impl)
       _ = _ := by ring
   have t3Impl : zeroLocusGt * (4 * Λ) ≤ 2 * MatrixCastCondition * D * R2Impl * ℓ ^ 2 := by
@@ -86,8 +86,8 @@ theorem sumEqNcard {D C1 MatrixCastCondition E ℓ R2Impl Λ lL naturalInProof_2
           refine mul_le_mul ?_ hKpImpl hValueNonneg_111 (mul_nonneg hPiGtThree (by positivity))
           exact mul_le_mul isNilpotentInProof_22 (hHahnSeriesIdentity.trans hLtOfLeOfNeIdentity) hY0Impl hPiGtThree
       _ = _ := by ring
-  have : ((C1 + 1) * D + BinaryPolynomialImpl * (C1 + 1) * D + 2 * MatrixCastCondition * D + 2 * MatrixCastCondition * intermediateFieldAlgebraicClosure * E) * R2Impl * ℓ ^ 2 =
-      (C1 + 1) * D * R2Impl * ℓ ^ 2 + BinaryPolynomialImpl * (C1 + 1) * D * R2Impl * ℓ ^ 2 + 2 * MatrixCastCondition * D * R2Impl * ℓ ^ 2 +
+  have : ((C1 + 1) * D + argumentInProof_136 * (C1 + 1) * D + 2 * MatrixCastCondition * D + 2 * MatrixCastCondition * intermediateFieldAlgebraicClosure * E) * R2Impl * ℓ ^ 2 =
+      (C1 + 1) * D * R2Impl * ℓ ^ 2 + argumentInProof_136 * (C1 + 1) * D * R2Impl * ℓ ^ 2 + 2 * MatrixCastCondition * D * R2Impl * ℓ ^ 2 +
         2 * MatrixCastCondition * intermediateFieldAlgebraicClosure * E * R2Impl * ℓ ^ 2 := by ring
   linarith
 

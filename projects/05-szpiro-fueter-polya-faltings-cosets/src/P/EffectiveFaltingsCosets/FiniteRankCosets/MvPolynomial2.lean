@@ -21,7 +21,7 @@ theorem aMemO_3 {L : Type} [Field L] (O : ValuationSubring L) {a : L} {n : ℕ} 
 theorem hMembership_5 {T : MvPolynomialGroupMapIdDualNumberData ρ} (hΛ : ∀ b, ω.Λ b = ∅ ↔ T.CommGroupTopologicalSpaceOpenData b) {L : Type} [Field L] [Algebra k L]
     {O : ValuationSubring L} {G : ω.GroupLaw} (e : T.Pt L ≃+ G.Point L) (he : ∀ P x, (e P).SrcCompatAevalIffTgtData x ↔ T.SrcCompatAevalIffTgtData P x)
     {H : AddSubgroup (G.Point L)} (hH : ∀ P x, P.SrcCompatAevalIffTgtData x → (P ∈ H ↔ IntegralAtImpl ω.Λ O x)) {Q : T.Pt L}
-    {j : Fin (r + 1)} {z : Fin (r + 1) → L} (hj : T.CommGroupTopologicalSpaceOpenData j) (hz : T.RelativeInequalityAt Q j z) (hO : ∀ l, z l ∈ O) :
+    {j : Fin (r + 1)} {z : Fin (r + 1) → L} (hj : T.CommGroupTopologicalSpaceOpenData j) (hz : T.HasChartCoords Q j z) (hO : ∀ l, z l ∈ O) :
     e Q ∈ H := by
   have h1 : z j = 1 := (T.relativeInequalityAtIff hz).1
   have hOneNeZeroIdentity : (e Q).SrcCompatAevalIffTgtData z := (he Q z).2 ⟨j, by rw [h1]; exact one_ne_zero, by rwa [h1, inv_one, one_smul]⟩
@@ -31,7 +31,7 @@ theorem relativeInequalityAtMemO_3 {T : MvPolynomialGroupMapIdDualNumberData ρ}
     [Algebra k L] {O : ValuationSubring L} {G : ω.GroupLaw} (e : T.Pt L ≃+ G.Point L)
     (he : ∀ P x, (e P).SrcCompatAevalIffTgtData x ↔ T.SrcCompatAevalIffTgtData P x) {H : AddSubgroup (G.Point L)}
     (hH : ∀ P x, P.SrcCompatAevalIffTgtData x → (P ∈ H ↔ IntegralAtImpl ω.Λ O x)) {Q : T.Pt L} (hQ : e Q ∈ H) :
-    ∃ o y, T.RelativeInequalityAt Q o y ∧ ∀ l, y l ∈ O := by
+    ∃ o y, T.HasChartCoords Q o y ∧ ∀ l, y l ∈ O := by
   obtain ⟨w, hw⟩ : ∃ w, (e Q).SrcCompatAevalIffTgtData w := ⟨(e Q).1.rep, (e Q).1.rep_nonzero, (e Q).1.mk_rep⟩
   obtain ⟨o, ho, hwo, hwO⟩ := (hH _ _ hw).1 hQ
   obtain ⟨j, hwjImpl, hat⟩ := (he Q w).1 hw

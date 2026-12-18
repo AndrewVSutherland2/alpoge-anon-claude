@@ -1,6 +1,6 @@
 import P.PointedCurveHeights.CurvesDiscsAndForms.RingSeminormSmall
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 open NormalForms
 
 def ArithmeticGenusCondition_33 : Prop := SmoothHypersurfacesEffectiveForm → ArithmeticFixedDegreeCarrier_3
@@ -9,7 +9,7 @@ def ArithmeticGenusCondition_9 : Prop := SmoothHypersurfacesEffectiveForm → Mv
 
 def ArithmeticGenusCondition_16 : Prop := NormedAddCommGroupInnerProduct_4 → SmoothHypersurfacesEffectiveForm → ArithmeticFixedDegreeCarrier_3 → MvPolynomialCoeffConditionCondition → SmallIsDomainCondition
 
-def AbcStatementTowerCondition : Prop := TendstoIioCondition → LamIdentityAbcStatementCondition
+def RemainderOrderBoundOfEigenBound : Prop := TendstoIioCondition → MulRemainderOrderLe
 
 def ArithmeticGenusCondition_36 : Prop := NormedAddCommGroupInnerProduct_4 → SmallIsDomainCondition → RangeRangeIccCondition
 
@@ -19,7 +19,7 @@ def ArithmeticGenusCondition_19 : Prop := NormedAddCommGroupInnerProduct_4 → S
 
 def ArithmeticGenusCondition_22 : Prop := TopIntSmulSubData → ArithmeticFixedDegreeCarrier_3 → IsAlgClosedSmallCondition
 
-def ArithmeticGenusCondition_11 : Prop := NormedAddCommGroupInnerProduct_4 → SurjectiveAevalCondition → SmoothHypersurfacesEffectiveForm → SmallIsDomainCondition → LamIdentityAbcStatementCondition → CoeffIsAdmissibleCondition → MvPolynomialBoundedDegreeCondition_18
+def ArithmeticGenusCondition_11 : Prop := NormedAddCommGroupInnerProduct_4 → SurjectiveAevalCondition → SmoothHypersurfacesEffectiveForm → SmallIsDomainCondition → MulRemainderOrderLe → CoeffIsAdmissibleCondition → MvPolynomialBoundedDegreeCondition_18
 
 def ArithmeticGenusCondition_27 : Prop := NormedAddCommGroupInnerProduct_4 → SurjectiveAevalCondition → SmoothHypersurfacesEffectiveForm → ArithmeticFixedDegreeCarrier_3 → RangeRangeIccCondition → IsAlgClosedSmallCondition →
     MvPolynomialBoundedDegreeCondition_19
@@ -35,7 +35,7 @@ structure BirationalData : Prop where
   cellsInProof_19 : ArithmeticGenusCondition_9
   cellsInProof_17 : ArithmeticGenusCondition_16
   zero : TendstoIioCondition
-  towerConstantsLamIdentity : AbcStatementTowerCondition
+  towerConstantsLamIdentity : RemainderOrderBoundOfEigenBound
   trunc : CoeffIsAdmissibleCondition
   cellsInProof_9 : ArithmeticGenusCondition_36
   cellsInProof_10 : ArithmeticGenusCondition_8
@@ -56,7 +56,7 @@ theorem BirationalData.top (s : BirationalData)
   have cellsInProof_17 : SmallIsDomainCondition := s.cellsInProof_17
     rootIff searchInProof_2 atTopInProof_3 cellsInProof_19
   have zero : TendstoIioCondition := s.zero
-  have towerConstantsLamIdentity : LamIdentityAbcStatementCondition := s.towerConstantsLamIdentity zero
+  have towerConstantsLamIdentity : MulRemainderOrderLe := s.towerConstantsLamIdentity zero
   have trunc : CoeffIsAdmissibleCondition := s.trunc
   have cellsInProof_9 : RangeRangeIccCondition := s.cellsInProof_9 rootIff cellsInProof_17
   have cellsInProof_10 : RingSeminormCoeffConditionCondition := s.cellsInProof_10 rootIff searchInProof_2
@@ -72,4 +72,4 @@ theorem BirationalData.top (s : BirationalData)
     cells cellsInProof_21 cellsInProof_23 cellsInProof_24
   exact existsMvPolynomialAeval_3
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

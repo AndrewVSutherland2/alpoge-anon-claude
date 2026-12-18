@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusDeformations.StatementEqProofType
+import P.PadicFrobeniusMethod.FrobeniusDeformations.EqOfCongrModMaximalIdeal
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.ExponentiationThreshold
 set_option synthInstance.maxSize 9999

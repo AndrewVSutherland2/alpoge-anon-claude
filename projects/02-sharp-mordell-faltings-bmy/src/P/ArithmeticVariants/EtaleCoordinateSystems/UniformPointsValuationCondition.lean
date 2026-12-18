@@ -19,7 +19,7 @@ theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g' : ℕ}
   obtain ⟨H, hH, hb, he⟩ := hx
   exact ⟨H, hH, MvPolynomialBoundedDegreeCondition.boundedDegree h hb, he⟩
 
-theorem arithmeticLangCondition {e e' : ℕ} {τ K F : Type} [Field K] [Field F] {y : τ → K} {z : PointImpl K F} (h : e ≤ e')
+theorem algOfSizeCondition_anti {e e' : ℕ} {τ K F : Type} [Field K] [Field F] {y : τ → K} {z : PointImpl K F} (h : e ≤ e')
     (hz : AlgOfSizeCondition e' y z) : AlgOfSizeCondition e y z :=
   fun f hf => hz f (algOfSize h hf)
 
@@ -179,7 +179,7 @@ theorem uniformPointsValuationCondition : LiftConditionCondition_26 := by
       _ ≤ G' g := hG' (i := 2) (by norm_num)
   · exact algOfSize (hG' (i := 1) (by norm_num)) ((hAlgOfSizeIff f).1 hf).1
   intro F _ _ z hz x hx
-  have hPowEqHG : AlgOfSizeCondition (G^[12] g) E.y z := arithmeticLangCondition (hG' (by norm_num)) hz
+  have hPowEqHG : AlgOfSizeCondition (G^[12] g) E.y z := algOfSizeCondition_anti (hG' (by norm_num)) hz
   have hIsAlgebraicEqIsIntegral : IsAlgebraic (gen c) x := by
     have hle : Algebra.adjoin ℚ (Set.range E.y) ≤ (gen c).toSubalgebra := by
       rw [Algebra.adjoin_le_iff]

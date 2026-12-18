@@ -14,7 +14,7 @@ namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.Residue
 export _root_.ArithmeticProofFramework.ResidueGeometry.IsPolarToInvariants (matrixEqZero_10)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.MatrixCondition
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.Loc
-export _root_.ArithmeticProofFramework.ResidueGeometry.Loc (productSubmodules)
+export _root_.ArithmeticProofFramework.ResidueGeometry.Loc (pi)
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.Loc
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.IsUniformLocal
 export _root_.ArithmeticProofFramework.ResidueGeometry.IsUniformLocal (rangeIdentity)
@@ -52,7 +52,7 @@ theorem spanIdentity_41 (h : MutuallyIndependent Z) (hx : ∀ α, IsPolarToInvar
     ⟨IsPolarToInvariants.matrixEqZero_10 (hx α).1 (IsFixedByStabilizer.monoSubsetUnionLeft (hx α).2 (h.1 α)) hq,
       IsPolarToInvariants.matrixEqZero_10 (hV α).1 (IsFixedByStabilizer.monoSubsetUnionLeft (hV α).2 (h.1 α)) hq⟩
   have hind : Indep (fun ω α => Z α ω) (fun _ : MixedSampleSpace => ()) := by
-    refine ⟨Loc.productSubmodules h.1, ⟨∅, fun _ _ _ => rfl⟩, fun c z => ?_⟩
+    refine ⟨Loc.pi h.1, ⟨∅, fun _ _ _ => rfl⟩, fun c z => ?_⟩
     simp [ExportDependsOnTheory.oneIdentity_10 (fun _ => trivial : ∀ _ : MixedSampleSpace, True)]
   let C : σ → Set W.M.F := fun α => {y | ∃ a b : NNReal, y = a • x α ⊞₂ b • V α}
   have hC : ∀ α, ∀ y ∈ C α, IsPolarToInvariants y ∧ IsFixedByStabilizer (Z α) y := by

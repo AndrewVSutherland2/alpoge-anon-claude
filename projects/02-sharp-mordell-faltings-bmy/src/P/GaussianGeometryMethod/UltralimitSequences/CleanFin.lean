@@ -1,7 +1,7 @@
 module
 
 public import P.GaussianGeometryMethod.UltralimitSequences.DistLePow
-public import P.GaussianGeometryMethod.UltralimitSequences.TowerConstants
+public import P.GaussianGeometryMethod.UltralimitSequences.StepShiftsMem
 public import P.GaussianGeometryMethod.UltralimitSequences.XBelow
 
 @[expose] public section
@@ -102,10 +102,10 @@ theorem distLeE_6 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (
     exact h (V k) (hV.addGtLog k) (zeroGtCongr (hV.1 k) l fun i =>
       (hi i).comp (measurable_pi_apply k) measurable_id)
 
-theorem zMembership_3 {z : ℕ → ℝ} (h : TowerConstantsImpl R 𝔖 z) : z ∈ 𝔖 := by simpa using h 0
+theorem zMembership_3 {z : ℕ → ℝ} (h : StepShiftsMem R 𝔖 z) : z ∈ 𝔖 := by simpa using h 0
 
 theorem finGtAdd {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) (hg : W.ValuationCondition 𝔖 P)
-    {z} (hz : TowerConstantsImpl R 𝔖 z) (hs : R.FilterLogCondition z) (r : ℕ) :
+    {z} (hz : StepShiftsMem R 𝔖 z) (hs : R.FilterLogCondition z) (r : ℕ) :
     W.DepLamCondition (.fin P) 𝔖 r fun α i => z i + (r + 1 - α : ℕ) * zModGtSub R i := by
   refine ⟨fun α _ => ⟨hz _, addGt_19 hs _⟩, fun α hα => ?_⟩
   have up : ∀ᶠ i in (R.U : Filter ℕ), 2 * R.J i ^ 2 * R.P₀ i * Real.exp (z i + (r + 1 - (α + 1) : ℕ) * zModGtSub R i) =
@@ -150,7 +150,7 @@ theorem finGtPow {P : ℕ → ℕ} {x} {X₂ : submoduleProjectiveVarieties} (h 
     linarith [mul_pos hJImpl (Real.exp_pos (x i))]
 
 theorem distLePow_19 {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i ∈ R.subInProof i) (hg : W.ValuationCondition 𝔖 P) {x}
-    (hx : TowerConstantsImpl R 𝔖 x) {X₂ : submoduleProjectiveVarieties} (h : R.MeasureUniformOnCondition X x) (h₂ : R.MeasureUniformOnCondition X₂ x) (r : ℕ)
+    (hx : StepShiftsMem R 𝔖 x) {X₂ : submoduleProjectiveVarieties} (h : R.MeasureUniformOnCondition X x) (h₂ : R.MeasureUniformOnCondition X₂ x) (r : ℕ)
     (hc : R.RealZMODCondition (fun i => P i ^ r) X X₂) :
     dist (W.ν (.fin P) (W.elimInProof_26 o r X)) (W.ν (.fin P) (W.elimInProof_26 o r X₂)) ^ 2 ≤ (32 * R.n * r + 64 * R.n ^ 2) * W.z2Impl := by
   have hl := finGtAdd W hP hg hx (h.2.1 ()) r

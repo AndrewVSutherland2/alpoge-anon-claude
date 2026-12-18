@@ -123,7 +123,7 @@ def CharZeroIntermediateFieldCondition_9 : Prop :=
     g.discr ≠ 0 →
     EvalPrimeConditionCondition_2 g J → ∀ z : ℂ, aeval z g = 0 → ‖z‖ ≤ B
 
-def LangConditionAvoidsCentersCondition : Prop :=
+def PowerfulValuesRootBound : Prop :=
   NumberFieldFinrankCondition_312 → NumberFieldLogCondition_33 → NumberFieldCondition_20 → NumberFieldIsIntegralCondition_3 →
     MonicAevalCondition →
     CharZeroIntermediateFieldCondition_9

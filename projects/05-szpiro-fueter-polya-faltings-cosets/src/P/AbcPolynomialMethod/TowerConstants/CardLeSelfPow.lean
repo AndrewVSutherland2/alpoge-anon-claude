@@ -64,7 +64,7 @@ theorem addBound_453 {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ
       _ ≤ comparisonConstant b n k * _ := mul_le_mul hmono hl (by positivity) (Nat.cast_nonneg _)
 
 open AtomRulesTheory in
-theorem cardLeSelfPow : AbcStatementRelativeInequalityAt_3 := by
+theorem cardLeSelfPow : RuleCriterionBudgetOfPrimeFamilies := by
   intro hL T b hT hτ hι
   have hk : 1 ≤ T.k := hT.card.2.2
   have hPowLeT_2 : T.k + 1 ≤ 20 * T.k ^ 4 := (eqZeroOrPosLeSelfPow T.k 1 (2 * T.k * 1) 1 1 hk rfl (by norm_num) le_rfl (by norm_num)).1

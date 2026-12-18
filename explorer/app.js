@@ -22,7 +22,7 @@ const LS = k => 'alp' + k;                                          // localStor
 // example https://raw.githubusercontent.com/<owner>/<repository>/main/).
 const SOURCE_BASE = (document.querySelector('meta[name="source-base"]') || {}).content || '../';
 // The data of an earlier edition has the same paths: the version in the query keeps a browser from using a cached copy.
-const DATA_VERSION = '20261216b';
+const DATA_VERSION = '20261218a';
 async function loadGz(url) {
   const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + DATA_VERSION);
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);

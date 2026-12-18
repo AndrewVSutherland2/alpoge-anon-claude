@@ -31,7 +31,7 @@ lemma addBound_567 (m R σ : ℕ) : m * R + m * (σ + 1) ≤ mvPolynomialIdentit
   rw [mvPolynomialIdentity, ← mul_add, add_assoc]
   exact Nat.le_mul_of_pos_right _ (by positivity)
 
-variable {T : MatrixSubmoduleGoodFailData H G matrixInProof_2 L Y} (hd : submoduleInProof_14 1 T.TotalDegreeValuationSubringCondition_2) (hvImpl : ∀ v, submoduleInProof_14 1 (T.artinLSeriesFilter v)) (hF : MatrixPosCardBitsData H G Bl matrixInProof_2 L Y κ σ R)
+variable {T : MatrixSubmoduleGoodFailData H G matrixInProof_2 L Y} (hd : submoduleInProof_14 1 T.TotalDegreeValuationSubringCondition_2) (hvImpl : ∀ v, submoduleInProof_14 1 (T.factorAt v)) (hF : MatrixPosCardBitsData H G Bl matrixInProof_2 L Y κ σ R)
 include hF
 
 lemma submoduleGt_112 {c : (ι → F) → Bl → dualNumber ⊕ matrixInProof_2 → F} (hc : ∀ j k, CompCondition (c · j k)) (s : addMonoidAlgebra) :

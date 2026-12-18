@@ -27,7 +27,7 @@ omit [Fact p.Prime] in
 theorem aevalIdentityIdentity_3 (g : stableGLModPow p m) (v : VectorModPow p m) : valuationStrictBound g (aevalIdentity_2 v) = aevalIdentity_2 (g.1 v) := PrimePowerModules.aevalIdentityIdentity_3 g v
 
 omit [Fact p.Prime] in
-theorem finsuppSingle_20 {a : ℕ} {v : VectorModPow p m} (hvImpl : v a = 0) : ConstantHAbcStatementCondition (Finsupp.single a 1) (aevalIdentity_2 v) :=
+theorem finsuppSingle_20 {a : ℕ} {v : VectorModPow p m} (hvImpl : v a = 0) : IsHomogeneous (Finsupp.single a 1) (aevalIdentity_2 v) :=
   leAntisymmLeISupOfLe (c := 0) <| (Submodule.span_singleton_le_iff_mem _ _).2 <| valueEqZero_110.2 fun l hl => by
     rcases eq_or_ne l a with rfl | h
     · exact hvImpl

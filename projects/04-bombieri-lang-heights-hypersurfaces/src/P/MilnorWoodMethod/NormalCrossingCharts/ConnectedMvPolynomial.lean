@@ -129,13 +129,13 @@ theorem connectedMvPolynomial : ModelConditionCondition_73 := by
   have hIsOpenEqUpperHalfPlane : IsOpen {ζ ∈ starRingEndEqPadicAlgCl isOfFinOrderInProof_8 ρ | MvPolynomial.eval ζ Δ ≠ 0} :=
     hopen.inter (isOpen_ne_fun hcont continuous_const)
   obtain ⟨hclImpl, mvPolynomialInProof_1019, -⟩ := connected n (starRingEndEqPadicAlgCl isOfFinOrderInProof_8 ρ) Δ hopen hValueNonneg_26
-  obtain ⟨g, hg, constantHImpl⟩ := sliceInProof_3 n (starRingEndEqPadicAlgCl isOfFinOrderInProof_8 ρ) (fun ζ => MvPolynomial.eval ζ Δ) F hopen
+  obtain ⟨g, hg, argumentInProof_140⟩ := sliceInProof_3 n (starRingEndEqPadicAlgCl isOfFinOrderInProof_8 ρ) (fun ζ => MvPolynomial.eval ζ Δ) F hopen
     (differentiableGtMvPolynomial_6 Δ).differentiableOn hclImpl hF fun _ _ =>
       ⟨1, one_pos, lt_of_le_of_lt (lintegral_mono_set inter_subset_right) (lt_top_iff_ne_top.2 htop)⟩
   have isPrimitiveRoot_16 : isOfFinOrderInProof_8 ∈ {ζ ∈ starRingEndEqPadicAlgCl isOfFinOrderInProof_8 ρ | MvPolynomial.eval ζ Δ ≠ 0} := ⟨fun i => by simpa using hρ i, hΔ⟩
   have hint : ∫⁻ ζ in {ζ ∈ starRingEndEqPadicAlgCl isOfFinOrderInProof_8 ρ | MvPolynomial.eval ζ Δ ≠ 0}, ‖F ζ‖ₑ ^ 2 =
       ∫⁻ ζ in starRingEndEqPadicAlgCl isOfFinOrderInProof_8 ρ, ENNReal.ofReal (‖g ζ‖ ^ 2) := by
-    rw [setLIntegral_congr_fun hIsOpenEqUpperHalfPlane.measurableSet fun ζ hζ => by rw [← constantHImpl hζ]]
+    rw [setLIntegral_congr_fun hIsOpenEqUpperHalfPlane.measurableSet fun ζ hζ => by rw [← argumentInProof_140 hζ]]
     refine setLIntegral_congr (ae_eq_set.2 ⟨by rw [sdiff_eq_empty.2 (sep_subset _ _), measure_empty], measure_mono_null (fun ζ hζ => ?_) mvPolynomialInProof_1019⟩) |>.trans
       (lintegral_congr fun ζ => ?_)
     · by_contra h
@@ -156,7 +156,7 @@ theorem connectedMvPolynomial : ModelConditionCondition_73 := by
       funext i
       simp [spaceInProof_27]
     simp only [G, this]
-    exact constantHImpl isPrimitiveRoot_16
+    exact argumentInProof_140 isPrimitiveRoot_16
   rw [hG0Impl] at spanUniv_33
   rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_prod_of_nonneg fun i _ => by positivity,
     mul_comm (∏ i, _)]

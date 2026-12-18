@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.PolydiscPointCounting.MapsToCondition
-import P.PureShimuraBounds.PolydiscPointCounting.RowCoordinates2
+import P.PureShimuraBounds.PolydiscPointCounting.OfNatCast
 import P.PureShimuraVarieties.SiegelSets.EqvBij
 
 set_option autoImplicit false

@@ -8,7 +8,7 @@ public import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ResToFinsetConsTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L) (p : valuationSubringInProof L)
@@ -160,4 +160,4 @@ theorem resGtTop {ι : Type} (s : Finset ι) (g : mixedRenamingGroup) (I : ι �
     ToFinsetConsBiUnionInsertTheory.valueEqZero_422 (h.A.res p.1.P) I s.toList _ _ hnd hdis hT hN
       (fun i _ => ToFinsetConsBiUnionInsertTheory.valuationBoundEqZero_2 (h.A.res p.1.P) (c i) (I i)), GaussianGeometry.existsFilter]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ResToFinsetConsTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ResToFinsetConsTheory

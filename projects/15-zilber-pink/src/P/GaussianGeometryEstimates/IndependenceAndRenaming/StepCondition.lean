@@ -211,11 +211,11 @@ theorem logBoundIdentity_4 (h : BinaryForms.IsIntegerStepWithin y ρ) (h' : Bina
   exact iocIdentity_11 h h' hc fun S =>
     d.supportGtLog (ArithmeticGaussianGeometry.subInProof_37 z r) (matrixInProof_110 t r) S - FiniteMassSubmoduleSystem.rank S * (z.firstMoment * Real.log |(t : ℝ)|)
 
-theorem scalarColumnImageIdentity_10 (ℓ : Nat.Primes) (U U' : A.M.Sub Unit) :
-    A.scalarColumnImage ℓ (L2Filtration.ofLatticeElement U) (L2Filtration.ofLatticeElement U') = A.localJoinDefect ℓ U U' := by
+theorem localBoxSumDefectIdentity_10 (ℓ : Nat.Primes) (U U' : A.M.Sub Unit) :
+    A.localBoxSumDefect ℓ (L2Filtration.ofLatticeElement U) (L2Filtration.ofLatticeElement U') = A.localJoinDefect ℓ U U' := by
   have hU : StepLogCondition (L2Filtration.ofLatticeElement U : A.M.F) 1 ((1 : ℕ) : ℝ) := supportMonomialIff.2 (ceilNonposCastOne U)
   have hU' : StepLogCondition (L2Filtration.ofLatticeElement U' : A.M.F) 1 ((1 : ℕ) : ℝ) := supportMonomialIff.2 (ceilNonposCastOne U')
-  rw [ArithmeticGaussianGeometry.scalarColumnImageEqIoc ℓ one_pos hU hU']
+  rw [ArithmeticGaussianGeometry.localBoxSumDefectEqIoc ℓ one_pos hU hU']
   simp only [StepLogCondition.stepEqIcc one_pos hU hU']
   simp only [Nat.cast_one, div_one, Nat.floor_one, mul_one, one_mul]
   rw [show Finset.Ioc (-2 : ℤ) 2 = {-1, 0, 1, 2} by decide,
@@ -250,8 +250,8 @@ theorem primesLogEqDeg {U U' : A.M.Sub Unit} (h : A.IsStepGenerated U) (h' : A.I
       (stepCondition_14 inf_le_sup), d.degIdentity, d.degIdentity]
     ring
   have hcol : ∀ ℓ : Nat.Primes,
-      A.scalarColumnImage ℓ ((t • L2Filtration.ofLatticeElement U).shift c) ((t • L2Filtration.ofLatticeElement U').shift c') =
-      t * A.localJoinDefect ℓ U U' := fun ℓ => by rw [ArithmeticGaussianGeometry.scalarColumnImageIdentity_6, ArithmeticGaussianGeometry.scalarColumnImageIdentity_5, scalarColumnImageIdentity_10]
+      A.localBoxSumDefect ℓ ((t • L2Filtration.ofLatticeElement U).shift c) ((t • L2Filtration.ofLatticeElement U').shift c') =
+      t * A.localJoinDefect ℓ U U' := fun ℓ => by rw [ArithmeticGaussianGeometry.localBoxSumDefectIdentity_6, ArithmeticGaussianGeometry.localBoxSumDefectIdentity_5, localBoxSumDefectIdentity_10]
   simp only [ArakelovDegree.primesLog, hD, d.natAbsEqMul_2, d.degIdentity, hcol, mul_left_comm _ (t : ℝ), tsum_mul_left]
   ring
 

@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace WronskianDirectionInvariance
@@ -90,7 +90,7 @@ theorem powLeMax_20 (K F : Type) [Field K] [Field F] [Algebra K F] (D : Derivati
   have hbot : φ ⊥ = ⊥ := by rw [hb0Impl, map_zero]
   have hsup : ∀ x y, φ (x ⊔ y) = φ x ⊔ φ y := fun x y => measurableInProof_43.map_sup x y
   have hnA : φ (maxCoordinateValuation (S.w d) v) = maxCoordinateValuation S.finsuppStrictBound v := by
-    unfold Arithmetic.FourTermSeventhPowers.maxCoordinateValuation
+    unfold Arithmetic.ValuationComplexes.maxCoordinateValuation
     rw [Finset.apply_sup_eq_sup_comp φ hsup hbot]
     exact Finset.sup_congr rfl fun i _ => hw (v i)
   have hpp : ∀ i j, φ (pp D (S.w d) v i j) = pp D S.finsuppStrictBound v i j := by
@@ -912,7 +912,7 @@ theorem maxIdentity_104 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Deri
   have hM : max (w (u 2)) (w (u 3)) ≤ maxCoordinateValuation w u := max_le (hle 2) (hle 3)
   have h10Impl : w (u 1) ≤ w (u 0) := by rw [h0]; exact hle 1
   have hscImpl : smallerPairValuationRatio w u = max (w (u 2)) (w (u 3)) / maxCoordinateValuation w u := by
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     rw [max_eq_left h10Impl, h0, min_eq_right hM]
   have h2 : u 2 = -(u 0 + u 1) - u 3 := by
     have := hu.eq
@@ -1003,7 +1003,7 @@ theorem algebraMapIdentity_202 (hA : AlgImpl) (hS : EquivPermCondition_2) (K F :
   have hbot : φ ⊥ = ⊥ := by rw [hb0Impl, map_zero]
   have hsup : ∀ x y, φ (x ⊔ y) = φ x ⊔ φ y := fun x y => measurableInProof_43.map_sup x y
   have hnA : φ (maxCoordinateValuation (S.w d) u) = maxCoordinateValuation S.finsuppStrictBound u := by
-    unfold Arithmetic.FourTermSeventhPowers.maxCoordinateValuation
+    unfold Arithmetic.ValuationComplexes.maxCoordinateValuation
     rw [Finset.comp_sup_eq_sup_comp φ hsup hbot]
     exact Finset.sup_congr rfl fun i _ => hw (u i)
   have hpp : ∀ i j, φ (pp D (S.w d) u i j) = pp D S.finsuppStrictBound u i j := by
@@ -1018,7 +1018,7 @@ theorem algebraMapIdentity_202 (hA : AlgImpl) (hS : EquivPermCondition_2) (K F :
     unfold Arithmetic.LevelSeven.pairedWronskianRatio
     rw [measurableInProof_43.map_max, hpp, hpp]
   have hscImpl : φ (smallerPairValuationRatio (S.w d) u) = smallerPairValuationRatio S.finsuppStrictBound u := by
-    unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio
+    unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio
     rw [map_div₀, measurableInProof_43.map_min, measurableInProof_43.map_max, measurableInProof_43.map_max, hw, hw, hw, hw, hnA]
   have hd0Impl : S.finsuppStrictBound (u 0) = maxCoordinateValuation S.finsuppStrictBound u := by rw [← hw, ← hnA, hd]
   have hlt : ∀ g h, S.finsuppStrictBound g < S.finsuppStrictBound h → S.w d g < S.w d h := by

@@ -4,7 +4,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open MvPolynomial NumberField
 open Arithmetic.modularFormCard (varLocalHeight)
-open Arithmetic.E.ConstantHAbcStatementCondition (inrInProof mvPolynomialSupport_3 zilberPinkHeightsIdentity mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup logMvPolynomial mvPolynomialSupport supportSup)
+open Arithmetic.E.ConstantHAbcStatementCondition (inrInProof mvPolynomialSupport_3 varWeight mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup logMvPolynomial mvPolynomialSupport supportSup)
 
 private lemma powLeHouse (hH : NumberFieldMaxCondition) {F : Type} [Field F] [NumberField F] {q : ℕ} (hq : q.Prime)
     {x : 𝓞 F} (hx : x ≠ 0) :
@@ -62,11 +62,11 @@ theorem logLogPos_3 : NumberFieldPrimeCondition_14 := by
     have hR : (0 : ℝ) < mvPolynomialSupport n k := by simp only [mvPolynomialSupport]; push_cast; positivity
     have hCircleIntegrableEqContinuousOn : J / (mvPolynomialSupport n k * Real.log q) ≤ logMvPolynomial n k q J := Nat.le_ceil _
     have hLogEqCeilLtAddOne_2 : (logMvPolynomial n k q J : ℝ) < J / (mvPolynomialSupport n k * Real.log q) + 1 := Nat.ceil_lt_add_one (by positivity)
-    have realInProof_51 : (mvPolynomialSupport n k : ℝ) * τ (u j) ≤ zilberPinkHeightsIdentity n k τ (u j) := Nat.le_ceil _
+    have realInProof_51 : (mvPolynomialSupport n k : ℝ) * τ (u j) ≤ varWeight n k τ (u j) := Nat.le_ceil _
     have hdivImpl : J / (mvPolynomialSupport n k * Real.log q) * Real.log q = J / mvPolynomialSupport n k := by field_simp
     refine ⟨?_, ?_⟩
-    · have key : (zilberPinkHeightsIdentity n k τ (u j) : ℝ) * subgroupInProof_14 n k * (mvPolynomialSupport_2 k * J) =
-          zilberPinkHeightsIdentity n k τ (u j) * (J / mvPolynomialSupport n k + mvPolynomialSupport_3 k * J) := by
+    · have key : (varWeight n k τ (u j) : ℝ) * subgroupInProof_14 n k * (mvPolynomialSupport_2 k * J) =
+          varWeight n k τ (u j) * (J / mvPolynomialSupport n k + mvPolynomialSupport_3 k * J) := by
         unfold subgroupInProof_14; field_simp
       have hb : (logMvPolynomial n k q J : ℝ) * Real.log q ≤ J / mvPolynomialSupport n k + mvPolynomialSupport_3 k * J := by
         have := mul_lt_mul_of_pos_right hLogEqCeilLtAddOne_2 hlq
@@ -75,15 +75,15 @@ theorem logLogPos_3 : NumberFieldPrimeCondition_14 := by
       rw [mul_comm (logMvPolynomial n k q J : ℝ), mul_assoc]
       exact mul_le_mul_of_nonneg_left hb (Nat.cast_nonneg _)
     · rw [powEqLog_5 hH hq.one_lt.le]
-      have hMulEqDivMulCancel : τ (u j) * J ≤ zilberPinkHeightsIdentity n k τ (u j) * (logMvPolynomial n k q J * Real.log q) := by
+      have hMulEqDivMulCancel : τ (u j) * J ≤ varWeight n k τ (u j) * (logMvPolynomial n k q J * Real.log q) := by
         have h3 : J / mvPolynomialSupport n k ≤ logMvPolynomial n k q J * Real.log q := by
           rw [← hdivImpl]; exact mul_le_mul_of_nonneg_right hCircleIntegrableEqContinuousOn hlq.le
         have h4 : τ (u j) * J = (mvPolynomialSupport n k * τ (u j)) * (J / mvPolynomialSupport n k) := by field_simp
         rw [h4]
         exact mul_le_mul realInProof_51 h3 (by positivity) (Nat.cast_nonneg _)
-      have hneg : (eeInProof q (z (u j)) : ℝ) * Real.log q - ((logMvPolynomial n k q J * zilberPinkHeightsIdentity n k τ (u j) : ℕ) : ℝ) * Real.log q ≤ 0 := by
+      have hneg : (eeInProof q (z (u j)) : ℝ) * Real.log q - ((logMvPolynomial n k q J * varWeight n k τ (u j) : ℕ) : ℝ) * Real.log q ≤ 0 := by
         push_cast; nlinarith
-      calc (Q' : ℝ) * ((eeInProof q (z (u j)) : ℝ) * Real.log q - ((logMvPolynomial n k q J * zilberPinkHeightsIdentity n k τ (u j) : ℕ) : ℝ) * Real.log q)
+      calc (Q' : ℝ) * ((eeInProof q (z (u j)) : ℝ) * Real.log q - ((logMvPolynomial n k q J * varWeight n k τ (u j) : ℕ) : ℝ) * Real.log q)
           ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg _) hneg
         _ ≤ mvPolynomialSupport_2 k * J := by positivity
 

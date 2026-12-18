@@ -40,8 +40,8 @@ private theorem zModGtRestrict_3 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.
     (inrInProof_38 : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q₀ α) (hQ : ∀ α, (Q α : ℝ) * sc.T ^ 4 ≤ Q₀ α)
     (realInProof_98 : ∀ α, (q' α : ℝ) * sc.T ^ 4 ≤ Q α) (logInProof_167 : ∀ α, Real.log (Q₀ α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (J₀ : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (p α)) (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α))
-    (h₀ : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y (δ * √(Fintype.card σ))) :
-    Le zMod_2 (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (restrictImpl 1 q' y)
+    (h₀ : Le zMod_2 (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y (δ * √(Fintype.card σ))) :
+    Le zMod_2 (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (restrictImpl 1 q' y)
       ((δ + oneInProof sc 1) * √(Fintype.card σ)) := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 10)) hT.1
   have hT0Impl : (0 : ℝ) < sc.T := by linarith

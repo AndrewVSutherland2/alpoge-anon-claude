@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Equiv
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Equiv
 
 theorem nonemptyIffNeEmpty : PermConditionValConditionCondition := by
   intro hP hL hA hT h0 h1 K F _ _ _ _ _ D u hs hu B hB C

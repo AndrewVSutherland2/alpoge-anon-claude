@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicOcticApproximation.NonnegativeLtOne
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 
 theorem powIdentity_392 {B : Type} [CommRing B] (two : (2 : B) = 0) {t s r p m e y k l h w b c G i j x n Q N a d : B}
     (hQ : Q = s * (1 + t) + p * r * t + h * t) (hs : s ^ 2 + t + p ^ 2 * s - (e * Q + k * t ^ 2 + l * 1) = y * G)
@@ -76,26 +76,26 @@ end submoduleCompletion
 
 variable {K : Type} {F : Type} [NormedField K] [Field F] [Algebra K F] {t : F} [ValuationTacticClass K t]
 local notation "T" => sumIffAeval K t
-theorem nonnegativeBound_8 (c : subringInProof_32 K t) : ∃ (B : Type) (_ : CommRing B) (φ : subringInProof_32 K t →+* B), φ c = 0 ∧ ∀ g, φ g = 0 → pairedWronskianRatio g ≤ pairedWronskianRatio c :=
+theorem nonnegativeBound_8 (c : subringInProof_32 K t) : ∃ (B : Type) (_ : CommRing B) (φ : subringInProof_32 K t →+* B), φ c = 0 ∧ ∀ g, φ g = 0 → subringNorm g ≤ subringNorm c :=
   ⟨subringInProof_32 K t ⧸ Ideal.span {c}, inferInstance, Ideal.Quotient.mk _,
     Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self c), fun g h => by
       obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton.1 (Ideal.Quotient.eq_zero_iff_mem.1 h)
       exact nonnegativeBound _ _⟩
-theorem nonnegativeEqDet {f g : subringInProof_32 K t} (h : pairedWronskianRatio (f ^ 2) < pairedWronskianRatio (g ^ 2)) : pairedWronskianRatio f < pairedWronskianRatio g := by
+theorem nonnegativeEqDet {f g : subringInProof_32 K t} (h : subringNorm (f ^ 2) < subringNorm (g ^ 2)) : subringNorm f < subringNorm g := by
   rw [primrecSuccNonneg_2, primrecSuccNonneg_2] at h; exact lt_of_pow_lt_pow_left₀ 2 (isOfFinOrderLeSpan _) h
-theorem nonnegativeBound_2 {f g : subringInProof_32 K t} {n : ℕ} (hn : n ≠ 0) (h : pairedWronskianRatio (f ^ n) ≤ pairedWronskianRatio (g ^ n)) : pairedWronskianRatio f ≤ pairedWronskianRatio g := by
+theorem nonnegativeBound_2 {f g : subringInProof_32 K t} {n : ℕ} (hn : n ≠ 0) (h : subringNorm (f ^ n) ≤ subringNorm (g ^ n)) : subringNorm f ≤ subringNorm g := by
   rw [primrecSuccNonneg_2, primrecSuccNonneg_2] at h; exact le_of_pow_le_pow_left₀ hn (isOfFinOrderLeSpan _) h
-theorem nonnegativeStrictBound {f g c : subringInProof_32 K t} (a : pairedWronskianRatio f < pairedWronskianRatio c) (b : pairedWronskianRatio g ≤ pairedWronskianRatio c) : pairedWronskianRatio (f * g) < pairedWronskianRatio (c ^ 2) := by
+theorem nonnegativeStrictBound {f g c : subringInProof_32 K t} (a : subringNorm f < subringNorm c) (b : subringNorm g ≤ subringNorm c) : subringNorm (f * g) < subringNorm (c ^ 2) := by
   rw [primrecSuccNonneg_2, pow_two]
   exact (primrecSuccNonneg_3 f g).trans_lt (mul_lt_mul_of_lt_of_le_of_nonneg_of_pos a b (isOfFinOrderLeSpan _) ((isOfFinOrderLeSpan _).trans_lt a))
-theorem addSubgroupLam.up {c f g : subringInProof_32 K t} (h : addSubgroupLam c) (h0 : c ≠ 0) (a : pairedWronskianRatio f < pairedWronskianRatio g) : pairedWronskianRatio (c * f) < pairedWronskianRatio (c * g) := by
+theorem addSubgroupLam.up {c f g : subringInProof_32 K t} (h : addSubgroupLam c) (h0 : c ≠ 0) (a : subringNorm f < subringNorm g) : subringNorm (c * f) < subringNorm (c * g) := by
   rw [h.primrecSuccNonneg_3, h.primrecSuccNonneg_3]; exact mul_lt_mul_of_pos_left a (nonnegativePos h0)
 theorem RealDepData.powEqAdd_6 [IsAlgClosed K] (C : RealDepData K t) {φ : subringInProof_32 K t} (h : addSubgroupLam φ) : ∃ b, addSubgroupLam b ∧ b ^ 2 = 1 + φ * b := by
-  obtain ⟨y, subIffAsIdeal, hy, h1⟩ : ∃ y, addSubgroupLam y ∧ y ^ 2 = φ ^ 2 + 4 ∧ pairedWronskianRatio (φ + y) ≤ pairedWronskianRatio (2 : subringInProof_32 K t) := by
+  obtain ⟨y, subIffAsIdeal, hy, h1⟩ : ∃ y, addSubgroupLam y ∧ y ^ 2 = φ ^ 2 + 4 ∧ subringNorm (φ + y) ≤ subringNorm (2 : subringInProof_32 K t) := by
     obtain ⟨y, subIffAsIdeal, hy⟩ := (show addSubgroupLam (φ ^ 2 + 4) by cn).pNeNatDegree two_pos
     by_contra b
-    have b1Impl : pairedWronskianRatio (2 : subringInProof_32 K t) < pairedWronskianRatio (φ + y) := lt_of_not_ge fun z => b ⟨y, subIffAsIdeal, hy, z⟩
-    have b2Impl : pairedWronskianRatio (2 : subringInProof_32 K t) < pairedWronskianRatio (φ + -y) := lt_of_not_ge fun z => b ⟨-y, subIffAsIdeal.existsCharZeroIsAlgClosed, by rw [neg_sq, hy], z⟩
+    have b1Impl : subringNorm (2 : subringInProof_32 K t) < subringNorm (φ + y) := lt_of_not_ge fun z => b ⟨y, subIffAsIdeal, hy, z⟩
+    have b2Impl : subringNorm (2 : subringInProof_32 K t) < subringNorm (φ + -y) := lt_of_not_ge fun z => b ⟨-y, subIffAsIdeal.existsCharZeroIsAlgClosed, by rw [neg_sq, hy], z⟩
     have := mul_lt_mul'' b1Impl b2Impl (isOfFinOrderLeSpan _) (isOfFinOrderLeSpan _)
     rw [← (addSubgroupLam.contDiffAtEqFderiv_2 2).primrecSuccNonneg_3, ← (h.add subIffAsIdeal).primrecSuccNonneg_3, ← nonnegativeIdentity,
       show (φ + y) * (φ + -y) = -(2 * 2) by linear_combination -hy] at this

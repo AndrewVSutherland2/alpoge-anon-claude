@@ -2,7 +2,7 @@ import P.DiophantineApplications.DirectionalValuations.AnalyticAtIdentity
 import P.DiophantineApplications.DirectionalValuations.InlPrimrecSucc2
 
 namespace Arithmetic.LevelSeven
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
 

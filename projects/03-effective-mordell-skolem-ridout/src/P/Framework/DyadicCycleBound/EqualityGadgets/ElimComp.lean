@@ -24,7 +24,7 @@ def AddSubgroupSubmoduleCondition (D i : ℕ) (p : AddMonoidAlgebraData) (x x' w
   (∀ b a θ y, A b (Sum.elim (Sum.elim a θ) y) ≠ 0 → (∀ j k, a j = 0 → θ (j, k) = 0) ∧ hvImpl a ≤ 1) ∧
   (∀ y : Bool × Bool × addSubgroupInProof x' w → F, ConstVarSaturationData D i p (∀ b k, y (b, false, k) = y (!b, true, k)) fun t =>
     ∑ a, adjoinEqTop (InlCondition_2 a t) * ∑ θ, ∏ b, A b (Sum.elim (Sum.elim a θ) fun q => y (b, q))) ∧
-  ∀ a, CutOutInWeightImpl (fun q : Bool × Bool × addSubgroupInProof x' w => q.2.1) (2 * (x' * w) + 4 * w - wt a * w + (2 * x + 2) * w * hvImpl a)
+  ∀ a, SplitRankLe (fun q : Bool × Bool × addSubgroupInProof x' w => q.2.1) (2 * (x' * w) + 4 * w - wt a * w + (2 * x + 2) * w * hvImpl a)
     fun y => ∑ θ, ∏ b, A b (Sum.elim (Sum.elim a θ) fun q => y (b, q))
 
 abbrev submoduleInProof_7 (x w : ℕ) := Bool × Σ c : Fin (x + 2), addSubgroupInProof c w
@@ -39,7 +39,7 @@ def AddSubgroupSubmoduleCondition_3 (D i : ℕ) (p : AddMonoidAlgebraData) (x w 
   (∀ (y : Bool → addSubgroupInProof x w → F) t, ConstVarSaturationData D i p (y false = y true ∧ ∀ k, t (false, k) = t (true, k)) fun st =>
     ∑ a, adjoinEqTop (InlCondition_2 a st) * ∑ m, ∑ θ, ∑ σ,
       ∏ b, A b (Sum.elim (Sum.elim (Sum.elim a m) θ) (Sum.elim (Sum.elim (y b) σ) t))) ∧
-  ∀ h a m, CutOutInWeightImpl (Sum.elim (fun q : Bool × (addSubgroupInProof x w ⊕ submoduleInProof_7 x w) => q.2.elim (fun _ => false) fun r => !q.1 && r.1 == h)
+  ∀ h a m, SplitRankLe (Sum.elim (fun q : Bool × (addSubgroupInProof x w ⊕ submoduleInProof_7 x w) => q.2.elim (fun _ => false) fun r => !q.1 && r.1 == h)
       fun q : Bool × addSubgroupInProof x w => q.1 == h)
     (x * w - ∑ c : Fin (x + 2), (if m (h, c) = 1 then (c.1 * w : ℝ) else 0) + 2 * w)
     fun y => ∑ θ, ∏ b, A b (Sum.elim (Sum.elim (Sum.elim a m) θ)

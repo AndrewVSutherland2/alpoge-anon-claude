@@ -1,5 +1,5 @@
 module
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.ResidueGeometry.ScaleRegimes.SitesLam2
 public import P.ResidueGeometry.ScaleRegimes.PolynomialIffLeLam2
 public import P.ResidueGeometry.TowerStepDistances.PowBoundAddBoundLamSqLeData
@@ -17,14 +17,14 @@ structure _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData (s : Sc) (n 
   addBound_6 : (n : ℝ) + 1 ≤ (Arithmetic.ScaleRegime.sumIffAeval s)
   powBoundInProof_15 : (Arithmetic.ScaleRegime.sumIffAeval s) ≤ s.lam
   sq_le : (Arithmetic.ScaleRegime.sumIffAeval s) ^ 2 ≤ s.J
-  powLePowRightLeTransLe : 16 * s.lam ^ 2 * zilberPinkHeightsIdentity s ≤ 1
+  powLePowRightLeTransLe : 16 * s.lam ^ 2 * entropyDistBound s ≤ 1
   hLogBound_14 : ∀ k ≤ 2 * n + 51, Real.log (s.logHeightLeFinrank_2 n C₀ k) ≤ s.J
   hLogLePow : Real.log (p ^ n : ℕ) ≤ (Arithmetic.ScaleRegime.sumIffAeval s) ^ 2
   ratio : ∀ k, 2 * (s.logHeightLeFinrank_2 n C₀ k : ℝ) * s.J ^ 5 ≤ s.logHeightLeFinrank_2 n C₀ (k + 1)
   toSubmoduleBound : ∀ k, 2 * (p : ℝ) ^ (n + 1) * s.J ^ 5 ≤ s.logHeightLeFinrank_2 n C₀ (k + 1)
   hOneLeP : 1 ≤ p
 theorem _root_.Arithmetic.ScaleRegime.lamBound_11 (c : ℕ)
-    (hAddLeArithmetic : 4 * c + 1 ≤ Arithmetic.ScaleRegime.subringInProof.be) : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, s.lam ^ c * zilberPinkHeightsIdentity s ≤ s.tiImpl c := by
+    (hAddLeArithmetic : 4 * c + 1 ≤ Arithmetic.ScaleRegime.subringInProof.be) : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, s.lam ^ c * entropyDistBound s ≤ s.tiImpl c := by
   filter_upwards [Arithmetic.ScaleRegime.nLeLam c (Arithmetic.ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega)),
     Arithmetic.ScaleRegime.cBound 0 (Arithmetic.ScaleRegime.xLeSubring (by norm_num))] with s h h0
   clear hAddLeArithmetic
@@ -62,8 +62,8 @@ theorem _root_.Arithmetic.ScaleRegime.subIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 1
   have hbkImpl : ∀ k : ℕ, 1 ≤ b ^ k := fun k => one_le_pow₀ (by linarith)
   refine ⟨hJImpl, ht, hn, htlImpl, by linarith, ?_, fun k hk => ?_, ?_, fun k => ?_, fun k => ?_, hp1⟩
   · have hti : s.tiImpl 3 ≤ 1 := pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ (by linarith))
-    calc 16 * s.lam ^ 2 * zilberPinkHeightsIdentity s ≤ s.lam * s.lam ^ 2 * zilberPinkHeightsIdentity s := by gcongr; exact valueNonneg_23 s
-      _ = s.lam ^ 3 * zilberPinkHeightsIdentity s := by ring
+    calc 16 * s.lam ^ 2 * entropyDistBound s ≤ s.lam * s.lam ^ 2 * entropyDistBound s := by gcongr; exact valueNonneg_23 s
+      _ = s.lam ^ 3 * entropyDistBound s := by ring
       _ ≤ 1 := hκ.trans hti
   · have hk' : (k : ℝ) + 1 ≤ 2 * n + 52 := by exact_mod_cast (by omega : k + 1 ≤ 2 * n + 52)
     calc Real.log (s.logHeightLeFinrank_2 n C₀ k) ≤ Real.log (b ^ (k + 1)) :=
@@ -104,10 +104,10 @@ theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.expBound_2 : w
 theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.matrixZModEqPow (r : ℕ) : 1 ≤ (Arithmetic.ScaleRegime.matrixZMod s) r ∧ ((Arithmetic.ScaleRegime.matrixZMod s) r : ℝ) = (Arithmetic.ScaleRegime.sumIffAeval s) ^ r := by
   have : 1 ≤ (Arithmetic.ScaleRegime.sumIffAeval s) ^ r := one_le_pow₀ (by linarith [h.hLe_6])
   exact ⟨Real.one_le_toNNReal.2 this, Real.coe_toNNReal _ (by linarith)⟩
-theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.mulLeOne_3 {ϱ : ℝ} (hLamBound_3 : ϱ ≤ 2 * s.lam) : 4 * ϱ * zilberPinkHeightsIdentity s ≤ 1 := by
+theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.mulLeOne_3 {ϱ : ℝ} (hLamBound_3 : ϱ ≤ 2 * s.lam) : 4 * ϱ * entropyDistBound s ≤ 1 := by
   have := valueNonneg_23 s
   have h1 : 1 ≤ s.lam := by linarith [h.hLe_6, h.powBoundInProof_15]
-  have : ϱ * zilberPinkHeightsIdentity s ≤ 2 * s.lam ^ 2 * zilberPinkHeightsIdentity s := by gcongr; nlinarith
+  have : ϱ * entropyDistBound s ≤ 2 * s.lam ^ 2 * entropyDistBound s := by gcongr; nlinarith
   nlinarith [h.powLePowRightLeTransLe, mul_nonneg (sq_nonneg s.lam) (valueNonneg_23 s)]
 theorem _root_.Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData.logBound_27 [NeZero p] : Real.log (Fintype.card (ZMod (p ^ n))) ≤ s.J := by
   rw [ZMod.card]

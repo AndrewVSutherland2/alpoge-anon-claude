@@ -9,7 +9,7 @@ open scoped LaurentSeries
 open HahnSeries (single)
 
 namespace Arithmetic.MilnorWood.DiscFormComparison
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 private def toFunAlgebraMap (F E : Type) [Field F] [Field E] [Algebra F E] : F⸨X⸩ →+* E⸨X⸩ where
   toFun y := y.map (algebraMap F E)

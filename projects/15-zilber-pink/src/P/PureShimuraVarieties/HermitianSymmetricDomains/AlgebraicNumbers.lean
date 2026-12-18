@@ -155,7 +155,7 @@ theorem coeffIdentity_23 {Ω ι : Type} (O : Ω → ValuationSubring ℂ) (P : �
         h' ω (eq_one_of_one_le_mul_right (l N) (l N') a.ge) fun δ c => b δ (Finset.mem_union_right _ c)⟩⟩ },
     fun _ => Iff.rfl⟩
 
-theorem sMemEval (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) (lv : F.CanonicalHeightsImpl) (bs : SubringBaseCondition) : SubmoduleSizeNumberFieldCondition := by
+theorem sMemEval (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) (lv : F.MemCongruenceSubgroupIff) (bs : SubringBaseCondition) : SubmoduleSizeNumberFieldCondition := by
   intro _ _ ch polynomialInProof subringInProof_8 D y m al
   obtain ⟨r, θ, 𝒯, b⟩ := bs D 3 three_pos dvd_rfl
   have g := fun δ : D.subMembership 3 => (((lv D 3).1 _).1 δ.2).1

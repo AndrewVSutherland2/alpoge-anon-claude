@@ -83,7 +83,7 @@ theorem grpOverLePadicValInt_3 (hy : A.IsFiniteStepGenerated y) (hu : u ≠ 0) (
 theorem grpOverMembership_3 {ι : Type} [Fintype ι] {U : ι → A.M.Sub Unit} {x} (hx : x ∈ (A.realize ℓ (BinaryForms.piSubspace U)).1) (j : ι) :
     (fun _ : Unit => x j) ∈ (A.realize ℓ (U j)).1 := by
   rw [grpOverEqUniv] at hx
-  exact comapSubmoduleIff_4.1 (infIff.1 hx j (Finset.mem_univ j))
+  exact comapIff_4.1 (infIff.1 hx j (Finset.mem_univ j))
 
 theorem grpOverIdentity_24 {g : Matrix (Fin 2) (Fin 2) ℤ} (hg : g.det = 1) :
     A.realize ℓ (existsIdealMvPolynomial (intMatrixCast ℚ g) y R₀ e) = (A.realize ℓ (aevalEqZero_4 y R₀ e)).map (BinaryForms.symPowMatrix g e) := by
@@ -116,7 +116,7 @@ theorem padicValIntLeFromCols (hΓ : A.IsStepGenerated Γ) (hy : A.IsFiniteStepG
         grpOverMembership_3 ℓ hs j, rfl⟩
   have tau : A.localImageDefectENNReal ℓ (fromCols r (1 : Matrix (Fin (2 * R₁)) (Fin (2 * R₁)) ℤ)) (directSumSubspace Γ (BinaryForms.mulEqPrime z R₁)) =
       (A.pl ℓ).T.rel ((A.pl ℓ).T.o.pow _) ((A.realize ℓ Γ).map r ⊔ A.realize ℓ (BinaryForms.mulEqPrime z R₁)) := by
-    rw [localImageDefectENNReal, show SubmoduleSystem.Sub.map _ _ = _ from top, subIdentity_2, A.realize_directSum, directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS]
+    rw [localImageDefectENNReal, show SubmoduleSystem.Sub.map _ _ = _ from top, subIdentity_2, A.realize_directSum, directSumIdentity, SubmoduleSystem.Sub.matrixEqS]
   rw [← tau] at coords
   rw [iocIdentity_3 ℓ hR _ ((A.pl ℓ).integralIdentityIdentity _ y).2.1, iocEqRange R₁ fun a => A.grpOverPrimes ℓ (z.step a) _, Finset.mul_sum,
     ← Finset.sum_add_distrib]

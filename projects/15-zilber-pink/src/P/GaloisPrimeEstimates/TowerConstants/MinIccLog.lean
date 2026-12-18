@@ -18,7 +18,7 @@ namespace ZeroFreeHalfPlane
 
 open ZeroFreeHalfPlane.DepTauCardDepData ZeroFreeHalfPlane.IndicatorUnionOfDisjointIocTheory
 
-def minIccLog {g : TendstoFinsetSumCondition} {L : ℕ} (m A k : ℕ) (wd r : ℝ) (realInProof_137 : ℝ → ℝ) (t : TowerConstantsImpl g L) (α a : ℕ) :
+def minIccLog {g : TendstoFinsetSumCondition} {L : ℕ} (m A k : ℕ) (wd r : ℝ) (realInProof_137 : ℝ → ℝ) (t : AntitoneWindowProfile g L) (α a : ℕ) :
     ℕ → ℝ → ℝ≥0 := fun d μ =>
   min 1 ((matrixEqCard A a (iccLog m k wd r μ d / logInProof_9 (mGe m))).toNNReal +
     digitsInProof (fun ν => (matrixEqCard A (A - 1 - α) (realInProof_137 ν)).toNNReal) d μ + t.rangeCardBound L d μ)
@@ -131,7 +131,7 @@ theorem measurableConditionGtMin_5 {n : ℕ} {a b c : ℕ → ℝ → ℝ≥0} (
 section
 variable {κ : ℕ} {ω : TotalDegreeRegularCondition} {g : TendstoFinsetSumCondition} {L m h k Y : ℕ} {ℓ S G wd : ℝ} {r : ℕ → ℝ} {iA tA : ℕ → ℕ}
 
-theorem oneBound_63 (m A k : ℕ) (wd r : ℝ) (realInProof_137 : ℝ → ℝ) (t : TowerConstantsImpl g L) (α a d : ℕ) (μ : ℝ) :
+theorem oneBound_63 (m A k : ℕ) (wd r : ℝ) (realInProof_137 : ℝ → ℝ) (t : AntitoneWindowProfile g L) (α a d : ℕ) (μ : ℝ) :
     minIccLog m A k wd r realInProof_137 t α a d μ ≤ 1 :=
   min_le_left _ _
 
@@ -147,7 +147,7 @@ theorem measurableConditionLogExp (hT : MGeValuePosKPosMGeData g L m (2 ^ h) k w
   have hn : (towerConstants_2 hT α a α.isLt).n ≤ 2 * m := by
     rw [towerConstantsIdentity hT α.isLt a]
     exact mulBoundInProof_17 hT a a.isLt
-  have h3 := TowerConstantsImpl.measurableCondition_27 (t := towerConstants_2 hT α a α.isLt) L hn
+  have h3 := AntitoneWindowProfile.measurableCondition_27 (t := towerConstants_2 hT α a α.isLt) L hn
   exact measurableConditionGtMin_5 h1 h2 h3
 
 theorem logExpEqZero (hR : MGeLogTopLeData κ ω g L m h k Y ℓ S G wd)
@@ -207,7 +207,7 @@ theorem logExpEqZero (hR : MGeLogTopLeData κ ω g L m h k Y ℓ S G wd)
     simp only [digitsInProof]
     split_ifs <;> simp [hφ, valueEqZero_98]
   have hZImpl : (towerConstants_2 hT α a α.isLt).rangeCardBound L d μ = 0 := by
-    unfold TowerConstantsImpl.rangeCardBound
+    unfold AntitoneWindowProfile.rangeCardBound
     refine Finset.sum_eq_zero fun i hi => ?_
     split_ifs
     · apply Set.indicator_of_notMem

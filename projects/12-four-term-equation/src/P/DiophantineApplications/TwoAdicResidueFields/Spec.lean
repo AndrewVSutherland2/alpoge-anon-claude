@@ -3,7 +3,7 @@ import P.DiophantineApplications.DirectionalValuations.OverOdd
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial
 
 variable (K : Type) {F : Type} [NormedField K] [Field F] [Algebra K F]
 local notation "ι" => algebraMap K F

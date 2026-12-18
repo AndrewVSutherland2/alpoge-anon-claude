@@ -99,7 +99,7 @@ theorem distLeBinEntropy_2 {δ τ : ℝ} {x : (MixedSampleSpace → Γ) → W.M.
     (h : DistSubmoduleCondition δ x fun E => ϱ • entropyFiltration W E) {E E' : MixedSampleSpace → Γ} (hE : IsUniformLocal E) (hEImpl : IsUniformLocal E')
     (hτ : eventProbability (fun ω => E ω ≠ E' ω) ≤ τ) (h2 : τ ≤ 1 / 2) :
     dist (x E) (x E') ≤ 2 * δ + 4 * ϱ * √(Real.binEntropy τ + τ * Real.log (Fintype.card Γ)) := by
-  have loc : Loc fun ω => E ω - E' ω := (hE.1.evalEqZero hEImpl.1).rootSharpMordellConjecture (by traceDivisibilityY)
+  have loc : Loc fun ω => E ω - E' ω := (hE.1.evalEqZero hEImpl.1).of_isDeterminedBy (by traceDivisibilityY)
   have binEntropyBound := binEntropyBound_2 loc 0
   simp only [sub_ne_zero] at binEntropyBound
   have h0 := valueNonneg_6 fun ω => E ω ≠ E' ω

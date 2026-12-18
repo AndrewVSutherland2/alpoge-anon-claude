@@ -1,4 +1,4 @@
-import P.EffectiveAbelianVarieties.ComplexUniformization.RelativeInequalityAt
+import P.EffectiveAbelianVarieties.ComplexUniformization.HasHomogeneousCoords
 import P.EffectiveAbelianVarieties.AnalyticCones.TEqPolynomial
 import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.AevalIdentity
 

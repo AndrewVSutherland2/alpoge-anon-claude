@@ -6,7 +6,7 @@ noncomputable section
 open Set Filter Topology Metric IsLocalRing
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition
 open Cone
 
 structure FieldCharCharZeroMeromorphicAtData : Type 1 where
@@ -70,7 +70,7 @@ def IsUnitSmallCondition_5 : Prop := ∀ g > 0, (∀ (R R' ι : Type) [CommRing 
 
 def CellCharZeroCondition (P : ∀ {g r : ℕ} {K : Type} [Field K] (Q : System), (Fin Q.N → ℕ × ℤ) → MvPolynomialPolynomialConstBallData K g → (Fin r → MvPolynomialPolynomialConstBallData K g) →
     Prop) : Prop := ∀ g S₀ Q co cell, 0 < g → DenMinpolyCondition g S₀ Q co cell → ∀ (K : Type) [Field K] [CharZero K] (r : ℕ)
-  (C : MvPolynomialPolynomialConstBallData K g) (C' : Fin r → MvPolynomialPolynomialConstBallData K g), C.IsFormImpl S₀ → Q.IsPointInProof (C.imLmEqReLm co) → C.CellDataCondition C' → P Q co C C'
+  (C : MvPolynomialPolynomialConstBallData K g) (C' : Fin r → MvPolynomialPolynomialConstBallData K g), C.IsNormalForm S₀ → Q.IsPointInProof (C.imLmEqReLm co) → C.CellDataCondition C' → P Q co C C'
 
 def SubgroupCoreConditionCondition : Prop := CellCharZeroCondition fun {g r _} _ Q co C C' => Q.LowOrbitRangeActionData (C.imLmEqReLm co) ∧ 0 < r ∧
   Prod.snd '' Q.formsImpl (C.imLmEqReLm co) = range (fun a => (C' a).imLmEqReLm co) ∧ ∀ a, ∃ p ∈ icc_3 g, (C' a).c p.1 p.2 ≠ 0
@@ -91,4 +91,4 @@ def ValuationSubringValuationCondition_15 : Prop := CellCharZeroCondition fun {g
   Q.ValuationCondition (C.imLmEqReLm co) O → ∃ (D : MvPolynomialPolynomialConstBallData O g) (Φ : _), D.IsAdmissibleImpl ∧ D.SubMatrixLowRelEqCases ∧ C.subsemiringDep (D.map O.subtype) 1 Φ ∧
     IsIntegrallyClosed (D.map ev).ring
 
-end Arithmetic.MilnorWood.GenusImpl.MetricBallCondition
+end Arithmetic.MilnorWood.PointedCurveNormalForms.MetricBallCondition

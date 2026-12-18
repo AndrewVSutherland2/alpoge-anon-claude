@@ -10,7 +10,7 @@ open Module IntermediateField
 open scoped LaurentSeries
 
 theorem orderIdentity_30 {k : Type} [Field k] {μ : kˣ} {Φ : k⸨X⸩ ≃ₐ[k] k⸨X⸩}
-    (h : GenusImpl.CoeffCondition_4 μ Φ) (y : k⸨X⸩) : (Φ y).order = y.order := by
+    (h : PointedCurveNormalForms.CoeffCondition_4 μ Φ) (y : k⸨X⸩) : (Φ y).order = y.order := by
   rcases eq_or_ne y 0 with rfl | hy
   · simp
   obtain ⟨h1, h2⟩ := h y.order y fun m hm => HahnSeries.coeff_eq_zero_of_lt_order hm
@@ -20,7 +20,7 @@ theorem orderIdentity_30 {k : Type} [Field k] {μ : kˣ} {Φ : k⸨X⸩ ≃ₐ[k
 
 theorem smulDefMapMulEq_3 {k K : Type} [Field k] [Field K] [Algebra k K] (j : K →ₐ[k] k⸨X⸩) (a : k)
     (f : K) : j (a • f) = a • j f := by
-  rw [Algebra.smul_def, map_mul, j.commutes, GenusImpl.algebraMapIdentity_7]
+  rw [Algebra.smul_def, map_mul, j.commutes, PointedCurveNormalForms.algebraMapIdentity_7]
 
 theorem leAntisymmAdjoinSimpleLeIffEq_2 {k K : Type} [Field k] [Field K] [Algebra k K] (x : K) : k⟮x⁻¹⟯ = k⟮x⟯ :=
   le_antisymm (adjoin_simple_le_iff.2 (inv_mem (mem_adjoin_simple_self k x)))
@@ -85,13 +85,13 @@ def submoduleInProof_638 {k K : Type} [Field k] [Field K] [Algebra k K] (j : K �
     fun n hn => by rw [smulDefMapMulEq_3, HahnSeries.coeff_smul, hf.2 n hn, smul_zero]⟩
 
 theorem finiteDimensionalEqSubmodule_2 {k K : Type} [Field k] [Field K] [Algebra k K] {g : ℕ}
-    (c : GenusImpl.NormalForms.TopIntSmulSubData) (j : K →ₐ[k] k⸨X⸩)
+    (c : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) (j : K →ₐ[k] k⸨X⸩)
     (hP : ∀ y, y ∈ regularOff j ↔ ∃ f, MilnorWood.Field.ValuationSubringAlgebraMapCondition j f ∧ j f = y)
     (hg : DiscFormComparison.OrderEncardCondition g (regularOff j)) {d : ℕ} (hd : 2 * g ≤ d) :
     FiniteDimensional k (submoduleInProof_638 j d) ∧ finrank k (submoduleInProof_638 j d) + g = d + 1 ∧
-      ∃ f ∈ submoduleInProof_638 j d, GenusImpl.CoeffCondition_2 d (j f) := by
+      ∃ f ∈ submoduleInProof_638 j d, PointedCurveNormalForms.CoeffCondition_2 d (j f) := by
   obtain ⟨C, hC, -, hr⟩ := (c.rootIff.extensionsInProof k g _).1 hg.1 hg.2
-  have hm : ∀ i ≥ 2 * g, C.f i ∈ regularOff j ∧ GenusImpl.CoeffCondition_2 i (C.f i) :=
+  have hm : ∀ i ≥ 2 * g, C.f i ∈ regularOff j ∧ PointedCurveNormalForms.CoeffCondition_2 i (C.f i) :=
     fun i hi => ⟨hr ▸ Algebra.subset_adjoin ⟨i, rfl⟩, (c.rootIff.genusInProof k g C hC).2.1 i hi⟩
   set G := {n : ℕ | ∀ f ∈ regularOff j, f.order ≠ -n}
   have hG : G ⊆ Set.Iic d := fun i hi => Set.mem_Iic.2 <| not_lt.1 fun hl => by
@@ -182,7 +182,7 @@ theorem redAlgebraMap_2 : DerivativeConditionCondition := by
       rw [eq_inv_of_mul_eq_one_right e2]
       exact (O.mem_or_inv_mem _).resolve_left hc0
   obtain ⟨μ, Φ, τ, j', hΦ, hτ, hj', hEImpl⟩ : ∃ (μ : Fˣ) (Φ : F⸨X⸩ ≃ₐ[F] F⸨X⸩) (τ : O.toSubring →+* κ)
-      (j' : L →ₐ[κ] κ⸨X⸩), GenusImpl.CoeffCondition_4 μ Φ ∧ Function.Surjective τ ∧ (∃ t, (j' t).order = 1) ∧
+      (j' : L →ₐ[κ] κ⸨X⸩), PointedCurveNormalForms.CoeffCondition_4 μ Φ ∧ Function.Surjective τ ∧ (∃ t, (j' t).order = 1) ∧
       ∀ f : V, MilnorWood.Field.ValuationSubringAlgebraMapCondition j f.1 → MilnorWood.Field.ValuationSubringAlgebraMapCondition j' (ρ f) ∧
         ∃ y : (O.toSubring)⸨X⸩, y.map O.toSubring.subtype = Φ (j f.1) ∧ y.map τ = j' (ρ f) :=
     coeffEqSign.expansion F K g (red ψ h1 h2) j hfin
@@ -197,8 +197,8 @@ theorem redAlgebraMap_2 : DerivativeConditionCondition := by
     rw [← eq_inv_of_mul_eq_one_right e]
     exact v.2
   have hcoImpl : ∀ (f : K) (a : F) n, (Φ (j (a • f))).coeff n = a * (Φ (j f)).coeff n := fun f a n => by
-    rw [smulDefMapMulEq_3, GenusImpl.mapMulAlgEquivEq, GenusImpl.algebraMapIdentity_7,
-      GenusImpl.algebraMapEqHahnSeries, HahnSeries.coeff_single_zero_mul]
+    rw [smulDefMapMulEq_3, PointedCurveNormalForms.mapMulAlgEquivEq, PointedCurveNormalForms.algebraMapIdentity_7,
+      PointedCurveNormalForms.algebraMapEqHahnSeries, HahnSeries.coeff_single_zero_mul]
   have hcoefImpl : ∀ (f : V) (y : (O.toSubring)⸨X⸩), y.map O.toSubring.subtype = Φ (j f.1) →
       ∀ n, (y.coeff n : F) = (Φ (j f.1)).coeff n := fun f y hy n => by
     rw [← hy, HahnSeries.map_coeff]

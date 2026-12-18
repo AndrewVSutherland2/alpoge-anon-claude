@@ -1,0 +1,123 @@
+"""Name tables after the review of inherited words: names/renames.tsv (the December rows with their qualified names
+recomputed, plus a row for every decision of the review, every name that follows one, and the project-12 copies),
+names/final-modules.tsv, and the per-project records of replacements (names/occurrences/).
+usage: gen_names2.py <output directory holding names/>"""
+import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')
+from common import *
+from rename import Namer
+import shutil
+W2 = '/home/claude/grh/levent/rename2'; OUT = sys.argv[1] + '/names'; os.makedirs(OUT, exist_ok=True)
+R = json.load(open(WORK + '/data/review.json'))
+mp = pickle.load(open(W2 + '/data/map-new.pkl', 'rb')); F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))
+M = load_master(); VAR = pickle.load(open(WORK + '/data/variants.pkl', 'rb'))
+code2word, ev = load_ids(); word2code = {v: k for k, v in code2word.items()}
+N0 = Namer({k: v[0] for k, v in F['pre'].items()}, {}); N1 = Namer({k: v[0] for k, v in mp['pre'].items()}, {})
+member = {}
+for n in M:
+    ps = n.split('.')
+    for i in range(1, len(ps)): member.setdefault('.'.join(ps[:i]), n)
+def orig(n):
+    d = M.get(n)
+    if d: return d['orig']
+    m = member.get(n)
+    if m: return '.'.join(M[m]['orig'].split('.')[:len(n.split('.'))])
+    p, _, w = n.rpartition('.')
+    return (orig(p) + '.' if p else '') + word2code.get(w, w)
+def short(prs): return ', '.join(p.replace('project-', '') for p in prs) if len(prs) <= 3 else f'{len(prs)} projects'
+def variants(base, kind):
+    vk = base if base in M else base.rpartition('.')[0] if kind == 'field' else base
+    return ' | '.join(short(x[1]) for x in VAR[vk]) if vk in VAR else ''
+# ---- names in descriptions: from the published tree (December names) to the new ones, where that is unambiguous
+allkeys = set(M) | set(member) | {b for b, d in mp['dec'].items() if d['kind'] == 'field'} | {r['current_qualified_name'] for r in R}
+old2new_q = {}; last = collections.defaultdict(set); suf = collections.defaultdict(set)
+for n in allkeys:
+    o, w = N0.rename(n), N1.rename(n)
+    if o != w: old2new_q[o] = w
+    ops, wps = o.split('.'), w.split('.')
+    last[ops[-1]].add(wps[-1])
+    for i in range(1, min(len(ops), 4)):
+        if len(ops) - i >= 2: suf['.'.join(ops[i:])].add('.'.join(wps[i:]))
+_TOK = re.compile(r"(?<![\w.'`])`?((?:[A-Za-z_][\w']*)(?:\.[A-Za-z_][\w']*)*)`?")
+nsub = collections.Counter()
+def fix_names(text):
+    def sub(m):
+        t = m.group(1); tick = m.group(0).startswith('`'); new = t
+        if '.' in t:
+            if t in old2new_q: new = old2new_q[t]
+            elif len(suf.get(t, ())) == 1: new = next(iter(suf[t]))
+        elif tick and re.search(r'[A-Z0-9_]', t[1:]) and len(last.get(t, ())) == 1: new = next(iter(last[t]))
+        if new != t: nsub[(t, new)] += 1; return m.group(0).replace(t, new)
+        return m.group(0)
+    return _TOK.sub(sub, text)
+def clean(s): return re.sub(r'\s+', ' ', s).strip().replace('\\', '∖')      # a set difference written with a backslash
+rows = {}; stats = collections.Counter()
+def add(rel, kind, name, qual, basis, conf, var, desc, base):
+    if rel in rows:
+        r = rows[rel]
+        if r['name'] == name and r['qualified_name'] == qual: stats['same release name, same row (merged)'] += 1; return
+        print('DUPLICATE release name:', rel, '|', r['name'], r['basis'], '|', name, basis, base); stats['duplicate'] += 1; return
+    rows[rel] = dict(release_name=rel, kind=kind, name=name, qualified_name=qual, basis=basis, confidence=conf, differs_between_projects=var, description=desc)
+# ---- 1. the December rows
+for r in R:
+    base = r['current_qualified_name']; q = N1.rename(base)
+    if N0.rename(base) != r['proposed_qualified_name']: stats['December row: namer disagrees with the published qualified name'] += 1
+    if q != r['proposed_qualified_name']: stats['December rows with a new qualified name'] += 1
+    if q.rpartition('.')[2] != r['proposed_name']: print('December name changed?', base, r['proposed_name'], q); stats['December name changed'] += 1
+    d0 = clean(r['reason']); d1 = fix_names(d0)
+    if d1 != d0: stats['December descriptions with a name carried to its new form'] += 1
+    add(r['original_qualified_name'], r['kind'], r['proposed_name'], q, r['source'], r['confidence'], r.get('variants', ''), d1, base)
+# ---- 2. the decisions of the review
+KIND = {'ns': 'namespace', 'field': 'field'}
+for base, d in sorted(mp['dec'].items()):
+    kind = M[base]['kind'] if base in M and d['kind'] != 'field' else KIND.get(d['kind'], 'def')
+    if d['kind'] == 'decl' and base not in M: print('no kind for', base); stats['decl without master entry'] += 1
+    rel = d['release']
+    if d['kind'] == 'field':
+        st, _, w = base.rpartition('.'); rel = orig(st) + '.' + word2code.get(w, w)
+        if '<' in rel or w not in word2code: print('field release name?', base, rel)
+    elif '<' in rel: print('release name?', base, rel)
+    q = N1.rename(base); new = q.rpartition('.')[2]
+    if new != d['new']: print('map and decision disagree:', base, d['new'], new); stats['map/decision disagree'] += 1
+    kept = d['new'] == d['cur']
+    desc = fix_names(clean(mp['reason2'].get(base) or d['why']))
+    add(rel, kind, new, q, 'Inherited word, kept' if kept else 'Inherited word, renamed', d['conf'] or 'reviewed', variants(base, d['kind']), desc, base)
+    stats['review: kept' if kept else 'review: renamed'] += 1
+# ---- 3. machine-made words built on a replaced word
+for base, x in sorted(mp['derived'].items()):
+    if base not in mp['pre']: stats['derived name dropped'] += 1; continue
+    q = N1.rename(base)
+    desc = (f"A machine-made word built on `{x['stem']}`, the former word of the declaration it refers to; that declaration is now "
+            f"`{x['follows']}`, and this name follows it. Not read individually.")
+    add(x['release_name'], M[base]['kind'] if base in M else 'def', q.rpartition('.')[2], q, 'Follows a renamed declaration', '', variants(base, 'decl'), desc, base)
+    stats['derived'] += 1
+# ---- 4. project-12 copies that take the name the declaration has elsewhere
+for b12, x in sorted(mp.get('follow12', {}).items()):
+    if x['release'] in rows: stats['project-12 copy of a row above'] += 1; continue
+    q = N1.rename(x['other'])
+    desc = (f"In project 12 the edition gave this declaration the word `{x['word']}`, one of the project's own words (names/scoped.tsv) written for "
+            f"another declaration; it now has there the name it has in every other project.")
+    add(x['release'], M[x['other']]['kind'] if x['other'] in M else 'def', q.rpartition('.')[2], q, 'Project 12: as in the other projects', '', '', desc, b12)
+    stats['project-12 rows'] += 1
+cols = ['release_name', 'kind', 'name', 'qualified_name', 'basis', 'confidence', 'differs_between_projects', 'description']
+with open(OUT + '/renames.tsv', 'w', encoding='utf-8', newline='') as f:
+    w = csv.writer(f, delimiter='\t', lineterminator='\n', quoting=csv.QUOTE_NONE, escapechar='\\')
+    w.writerow(cols)
+    for rel in sorted(rows): w.writerow([rows[rel][c] for c in cols])
+print('renames.tsv:', len(rows), 'rows'); print(dict(stats))
+print('basis:', collections.Counter(r['basis'] for r in rows.values()).most_common())
+print('kind:', collections.Counter(r['kind'] for r in rows.values()).most_common())
+print('confidence:', collections.Counter(r['confidence'] for r in rows.values()).most_common())
+print('names carried in descriptions:', sum(nsub.values()), 'in', len(nsub), 'distinct;', nsub.most_common(12))
+bad = [r for r in rows.values() if '\t' in r['description'] or '\\' in r['description']]
+print('descriptions with a backslash or tab:', len(bad))
+# ---- final-modules.tsv
+L = pickle.load(open(W2 + '/data/layout3.pkl', 'rb')); T = pickle.load(open(WORK + '/data/modtable.pkl', 'rb'))['tab']
+with open(OUT + '/final-modules.tsv', 'w', encoding='utf-8') as f:
+    f.write('release_module\tpath\tprojects\tused_by_all_56_proofs\n')
+    for o in sorted(L['path']):
+        f.write(f"{o}\t{L['path'][o].replace('.', '/')}.lean\t{len(T[o]['paths'])}\t{'yes' if T[o].get('nviews') == 56 else ''}\n")
+os.makedirs(OUT + '/occurrences', exist_ok=True); n = 0
+for p in PD:
+    s = f'{W2}/data/occ/{p}.jsonl.gz'
+    if os.path.exists(s): shutil.copy(s, f'{OUT}/occurrences/{p}.jsonl.gz'); n += 1
+print('final-modules.tsv:', len(L['path']), 'modules | occurrence records copied:', n)

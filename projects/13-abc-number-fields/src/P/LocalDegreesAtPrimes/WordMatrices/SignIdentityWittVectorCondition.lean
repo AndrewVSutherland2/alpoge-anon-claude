@@ -166,7 +166,7 @@ theorem tendstoGt_30 {l : SubMatrixWordWordData A σ} (h : l.WordCondition) (U :
   obtain ⟨C, hC⟩ := l.norm
   obtain ⟨φ, h₀, h₁, h₂⟩ : ∃ φ, 0 ≤ φ ∧ φ₀ ≤ φ ∧ C ≤ φ := ⟨max 0 (max φ₀ C), by simp, by simp, by simp⟩
   have value := (ClosedSubmoduleSystem.comapDistinctEqIntegralIdentity_2 pure mem φ).2
-  rw [← ClosedSubmoduleSystem.comapDistinctIdentity pure mem (ClosedSubmoduleSystem.BoundedDegreeImpl.mono hφ₀ h₁).2, ClosedSubmoduleSystem.nIdentity, mul_comm] at value
+  rw [← ClosedSubmoduleSystem.comapDistinctIdentity pure mem (ClosedSubmoduleSystem.NearUnitLattice.mono hφ₀ h₁).2, ClosedSubmoduleSystem.nIdentity, mul_comm] at value
   have lim := (integralIdentity.sub (tendstoGtMatrix_13 R h hU φ)).add (rk.mul (σ.tendstoGtLog_10 φ))
   have err := (((UltrafilterFilterAtTopExpNonnegData.FilterCondition_3.algebraMapInProof_6 l.rank 2).add σ.filterConditionGtOne).tendstoGtMul).const_mul 3
   rw [mul_zero] at err
@@ -188,7 +188,7 @@ variable {v : GeometryPlace 𝔏} {n : v.T.toLatticeSystem.X} {φ : ℝ} {χ : �
     Tendsto (fun J => χ J (U J)) σ.𝒰 (𝓝 (v.T.limUnderAtTop_2 (v.realize (𝔘.cls U)) n.pt.1)))
 include lim
 
-theorem stepBoundInProof_54 (hy : ∀ J, A.IsFiniteStepGenerated (y J)) (hb : v.T.BoundedDegreeImpl n.pt.1 φ) {ε : ℝ} (hε : 0 < ε) :
+theorem stepBoundInProof_54 (hy : ∀ J, A.IsFiniteStepGenerated (y J)) (hb : v.T.NearUnitLattice n.pt.1 φ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ J in (σ.𝒰 : Filter ℕ), ∀ a b, a ≤ b → |χ J ((y J).step a) - χ J ((y J).step b)| ≤
       φ * (val ((y J).step a) - val ((y J).step b)) + ε := by
   have matrixInr : ∀ J, ∃ a b, a ≤ b ∧ (|χ J ((y J).step a) - χ J ((y J).step b)| ≤
@@ -205,7 +205,7 @@ theorem stepBoundInProof_54 (hy : ∀ J, A.IsFiniteStepGenerated (y J)) (hb : v.
     (OrderHomClass.mono 𝔘.cls fun J => (y J).anti (hab J))).trans_lt (lt_add_of_pos_right _ hε)
   exact (left.eventually_lt right lt).mono fun J hJImpl => matrixInr J hJImpl.le
 
-theorem tendstoGtLam_8 (hl : SignIdentityWittVectorCondition σ lam) (hy : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (hφ : 0 ≤ φ) (hb : v.T.BoundedDegreeImpl n.pt.1 φ)
+theorem tendstoGtLam_8 (hl : SignIdentityWittVectorCondition σ lam) (hy : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (hφ : 0 ≤ φ) (hb : v.T.NearUnitLattice n.pt.1 φ)
     (h0 : v.integralIdentity n = 0) (bot : ∀ J, χ J ⊥ = 0) (top : ∀ J, χ J ⊤ = 0) :
     Tendsto (fun J => ∫ a, χ J (((lam J : ℝ≥0)⁻¹ • y J).step a)) σ.𝒰 (𝓝 (v.b (idealInclusion 𝔘 lam y) n)) := by
   refine Metric.tendsto_nhds.2 fun ε hε => ?_
@@ -219,10 +219,10 @@ theorem tendstoGtLam_8 (hl : SignIdentityWittVectorCondition σ lam) (hy : A.Sub
   have isOpenMemTarget := v.iocGrpOver (idealInclusionLam 𝔘 hl hy) hδ hφ h0 hb
     (C := fun i => 𝔘.cls fun J => (y J).step (i * δ * lam J))
     (fun i => idealInclusionLeCls 𝔘 hl hy (by push_cast; linarith)) (fun i => clsLeIdealInclusion 𝔘 hl hy _) (K := K) (by linarith)
-  have sumsImpl := (tendsto_finsetSum (Finset.Ioc (-(K : ℤ)) K) fun i _ =>
+  have argumentInProof_160 := (tendsto_finsetSum (Finset.Ioc (-(K : ℤ)) K) fun i _ =>
     lim _ fun J => (hy J).1.2 (i * δ * lam J)).const_mul δ
   have hη : 0 < ε / 3 / (2 * (c + 1)) := by positivity
-  filter_upwards [Metric.tendsto_nhds.1 sumsImpl (ε / 3) (by positivity), hl.lamNeZero,
+  filter_upwards [Metric.tendsto_nhds.1 argumentInProof_160 (ε / 3) (by positivity), hl.lamNeZero,
     stepBoundInProof_54 𝔘 lim (fun J => (hy J).1.smul (lam J : ℝ≥0)⁻¹) hb hη] with J h₁ ne evalBoundInProof
   have h₂ := (hy.existsComputableEffectiveCase J).stepIoc ((hy J).1.smul _).1 hδ hφ (χ J) (bot J) (top J) evalBoundInProof (K := K)
     (by linarith)
@@ -267,8 +267,8 @@ theorem tendstoGtIoc_2 (hl : SignIdentityWittVectorCondition σ lam) {l : SubMat
     obtain ⟨pure, rk⟩ := tendstoGt_14 R U hU
     rw [grpOverIdentity_16 R 𝔘 U hU, hn, ← neg_neg (R.C.toLatticeSystem.logIndex _), ClosedSubmoduleSystem.addIdentity_30 pure mem, neg_mul, mul_comm]
     exact ((tendstoGt_30 R h U hU).sub (rk.mul integralIdentity)).congr fun J => by simp only [χ]; ring
-  have hb : R.C.BoundedDegreeImpl n.pt.1 (|φ| + |R.C.toLatticeSystem.logIndex (R.U l)|) :=
-    hn ▸ (ClosedSubmoduleSystem.BoundedDegreeImpl.mono hφ (le_abs_self φ)).finrankEqSubmodule (R.mem l) _
+  have hb : R.C.NearUnitLattice n.pt.1 (|φ| + |R.C.toLatticeSystem.logIndex (R.U l)|) :=
+    hn ▸ (ClosedSubmoduleSystem.NearUnitLattice.mono hφ (le_abs_self φ)).finrankEqSubmodule (R.mem l) _
   have h0 : (surjectiveIffValuation R 𝔘).integralIdentity n = 0 := by
     change R.C.toLatticeSystem.logIndex n.pt.1 = 0
     rw [hn, ClosedSubmoduleSystem.integralIdentityIdentity_6 _ mem]

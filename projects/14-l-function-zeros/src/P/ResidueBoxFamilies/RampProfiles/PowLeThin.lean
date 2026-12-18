@@ -22,7 +22,7 @@ open Classical
 
 structure MatrixNEqStepPowLeData (ce c : ℕ) (Θ B x : ℝ) (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) (n m : ℕ) (τ : Type) [Fintype τ] (M N e : ℕ)
     (P : τ → MatrixInProof) (E : τ → ℕ) (U : ℝ) : Prop where
-  isDedekindDomainNeIsIntegral : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c B x sc h
+  scales : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c B x sc h
   n_eq : sc.n = n
   step : PowLeNamesEtaBoxData c Θ sc h η M
   nonempty : Nonempty τ
@@ -128,7 +128,7 @@ theorem subfieldIdentity_2 {ce c : ℕ} {Θ B x : ℝ} {sc : UltrafilterTendstoA
     rw [← Real.rpow_natCast, ← Real.rpow_mul (by positivity)] at h2
     norm_num at h2
     exact H.step.oneLeMulOfOneLeOfOneLe.trans h2
-  · rw [H.isDedekindDomainNeIsIntegral.fderivEqElim, show (-20 : ℝ) = -((20 : ℕ) : ℝ) by norm_num, Real.rpow_neg (by positivity),
+  · rw [H.scales.fderivEqElim, show (-20 : ℝ) = -((20 : ℕ) : ℝ) by norm_num, Real.rpow_neg (by positivity),
       Real.rpow_natCast]
     exact inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof hce)
 
@@ -141,25 +141,25 @@ theorem mid {c₀ ce c : ℕ} {Θ B x : ℝ} {sc : UltrafilterTendstoAtTopRepDat
   have hΘ : (100 : ℝ) ≤ Θ := H.step.ge
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
   have hPowBound_3 : Θ ≤ sc.T := le_trans (le_self_pow₀ hOneStrictBound_2 (by omega)) H.step.pow_le
-  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans H.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans H.scales.hPowLeH
   have hhT : (1 : ℝ) ≤ h * sc.T := by nlinarith
   obtain ⟨hβ, hPowEqBy_32, hExpEqExpLeExp⟩ := logBound_199 hh hη existsCongr hΘ H.step.eta
   set g := MeasurableCeilLtSelfPowTheory.expToNat hh hη existsCongr 0 (logInProof_3 η) with hg
   have hContinuousEqContinuousCircleMap : (sc.T ^ c)⁻¹ ≤ (sc.T ^ c₀)⁻¹ := inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof hcc)
   have hAddLeFoldl : ParWidthFactorialBoundTestData c₀ sc g := by
     show (_ ∧ _) ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _ ∧ _
-    refine ⟨⟨?_, ?_⟩, hPowEqBy_32.trans hPowBound_3, hExpEqExpLeExp.trans (by linarith [sc.tEqLeSelfPowLe]), ?_, ?_, ?_, H.isDedekindDomainNeIsIntegral.realInProof_7,
-      fun Q hQ => ⟨(H.isDedekindDomainNeIsIntegral.thin Q hQ).1, (H.isDedekindDomainNeIsIntegral.thin Q hQ).2.trans ?_⟩, H.isDedekindDomainNeIsIntegral.powBoundInProof_17⟩
-    · rw [H.isDedekindDomainNeIsIntegral.fderivEqElim]
+    refine ⟨⟨?_, ?_⟩, hPowEqBy_32.trans hPowBound_3, hExpEqExpLeExp.trans (by linarith [sc.tEqLeSelfPowLe]), ?_, ?_, ?_, H.scales.realInProof_7,
+      fun Q hQ => ⟨(H.scales.thin Q hQ).1, (H.scales.thin Q hQ).2.trans ?_⟩, H.scales.powBoundInProof_17⟩
+    · rw [H.scales.fderivEqElim]
       exact inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof hce)
     · rw [hβ]
-      exact H.isDedekindDomainNeIsIntegral.hLe_13
+      exact H.scales.hLe_13
     · rw [hβ]
-      exact (pow_le_pow_right₀ coefficientNormInProof hcc).trans H.isDedekindDomainNeIsIntegral.hPowLeH
+      exact (pow_le_pow_right₀ coefficientNormInProof hcc).trans H.scales.hPowLeH
     · rw [hβ]
-      exact (pow_le_pow_right₀ hhT hcc).trans H.isDedekindDomainNeIsIntegral.mulBoundInProof_2
+      exact (pow_le_pow_right₀ hhT hcc).trans H.scales.mulBoundInProof_2
     · rw [hβ]
-      exact (pow_le_pow_right₀ hhT hcc).trans H.isDedekindDomainNeIsIntegral.hPowBound
+      exact (pow_le_pow_right₀ hhT hcc).trans H.scales.hPowBound
     · exact mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _)
   obtain ⟨hPowEqPowLtOne, hLogBound_41⟩ := logBound_674 sc
   have hY0Impl : 0 < sc.Y := by linarith
@@ -194,7 +194,7 @@ theorem mid {c₀ ce c : ℕ} {Θ B x : ℝ} {sc : UltrafilterTendstoAtTopRepDat
     have hz0Impl : (0 : ℝ) ≤ e * Real.log 2 := by nlinarith
     rwa [show (-3 : ℝ) = -((3 : ℕ) : ℝ) by norm_num, Real.rpow_neg hz0Impl, Real.rpow_natCast] at h1
   · rw [hβ]
-    exact (pow_le_pow_right₀ hhT hcc).trans H.isDedekindDomainNeIsIntegral.hPowBound_5
+    exact (pow_le_pow_right₀ hhT hcc).trans H.scales.hPowBound_5
 
 theorem fieldIdentity {c₀ ce c : ℕ} {Θ B x : ℝ} {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {n m : ℕ} {τ : Type} [Fintype τ] {M N e : ℕ}
     {P : τ → MatrixInProof} {E : τ → ℕ} {U : ℝ} (hh : 0 < h) (hη : 0 < η) (existsCongr : η ≤ 1 / 50)
@@ -203,7 +203,7 @@ theorem fieldIdentity {c₀ ce c : ℕ} {Θ B x : ℝ} {sc : UltrafilterTendstoA
       (fun α => (P α).of_applyInProof h η) (fun α => 2 ^ E α) Ω := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
   have hΘ : (100 : ℝ) ≤ Θ := H.step.ge
-  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans H.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans H.scales.hPowLeH
   have hhT : (1 : ℝ) ≤ h * sc.T := by nlinarith
   have hMulEqLeMulOfOneLeLeft_6 : sc.T ≤ h * sc.T := by nlinarith
   obtain ⟨hPowEqPowLtOne, -⟩ := logBound_674 sc
@@ -256,10 +256,10 @@ theorem subgroupPowLePowRight {ce c : ℕ} {Θ B x : ℝ} {sc : UltrafilterTends
     {P : τ → MatrixInProof} {E : τ → ℕ} {U : ℝ} (hce : 20 ≤ ce) (hc : 2500 ≤ c)
     (H : MatrixNEqStepPowLeData ce c Θ B x sc h η n m τ M N e P E U) : ElimBoundHRData ((h * sc.T) ^ 2) sc.T (1 / sc.T) := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
-  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans H.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans H.scales.hPowLeH
   have hhT : (1 : ℝ) ≤ h * sc.T := by nlinarith
   have hMulEqLeMulOfOneLeLeft_6 : sc.T ≤ h * sc.T := by nlinarith
-  have intermediateFieldInProof_131 : sc.T ^ 4 ≤ h := (pow_le_pow_right₀ coefficientNormInProof (by omega)).trans H.isDedekindDomainNeIsIntegral.hPowLeH
+  have intermediateFieldInProof_131 : sc.T ^ 4 ≤ h := (pow_le_pow_right₀ coefficientNormInProof (by omega)).trans H.scales.hPowLeH
   have hPowLeT_3 : (10 : ℝ) ^ 9 ≤ sc.T :=
     (pow_le_pow_right₀ (by norm_num) (by norm_num : 9 ≤ 5000)).trans (subfieldIdentity_2 hce hc H).1
   refine ⟨?_, hPowLeT_3, ?_, ?_, le_rfl, (div_le_one (by linarith)).2 coefficientNormInProof, ⟨sc.ω, ?_⟩⟩
@@ -270,7 +270,7 @@ theorem subgroupPowLePowRight {ce c : ℕ} {Θ B x : ℝ} {sc : UltrafilterTends
       _ = (sc.T ^ 4 * sc.T) ^ 2 := by ring
       _ ≤ (h * sc.T) ^ 2 := pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_right intermediateFieldInProof_131 (by linarith)) 2
   · rw [← pow_mul]
-    exact (pow_le_pow_right₀ hhT (by omega)).trans H.isDedekindDomainNeIsIntegral.hPowBound
+    exact (pow_le_pow_right₀ hhT (by omega)).trans H.scales.hPowBound
 
 end AbsExpSubOneSubIdLeCeilNonnegTheory
 

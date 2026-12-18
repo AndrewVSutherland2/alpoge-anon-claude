@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.AlgebraicPointConditions.HImageDisjointAckConditionCondition3
-import P.PureShimuraBounds.AlgebraicPointConditions.AbcStatementUniform
+import P.PureShimuraBounds.AlgebraicPointConditions.UniformOptimalBounds
 import P.PureShimuraBounds.AlgebraicPointConditions.SubringMvPolynomial
 
 set_option autoImplicit false

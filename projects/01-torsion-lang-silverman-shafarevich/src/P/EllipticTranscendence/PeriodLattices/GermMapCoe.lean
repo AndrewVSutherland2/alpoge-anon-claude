@@ -184,6 +184,6 @@ theorem germInProof_9 : PolynomialMonicCondition_7 := fun F hF => ExistsRootNatD
 
 theorem germInProof_8 : PolynomialMultisetCondition := ExistsRootNatDegreeXSubCTheory.leadingCoeffLeadingCoeffNeZero
 
-theorem binaryPolynomial_3 : BinaryPolynomialImpl := ⟨subgroupEquiv_21, germInProof_9, germInProof_8⟩
+theorem binaryPolynomial_3 : PuiseuxRoots := ⟨subgroupEquiv_21, germInProof_9, germInProof_8⟩
 
 end JInvariantUnlikelyIntersections.P

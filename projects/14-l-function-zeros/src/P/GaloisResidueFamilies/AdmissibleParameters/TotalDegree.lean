@@ -16,24 +16,24 @@ noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 namespace CardLeTwoMulSemiringActionTheory
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀]
   [Fintype σ₁] [DecidableEq σ₁] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-  {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+  {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
 
-def finitePlaceLeInfinitePlace {c c₁ : ℕ} (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl) (hcc : c₁ ≤ c) (hY : 0 ≤ sc.Y)
-    (logInProof_149 : 1 ≤ g.β * sc.T) (hT : 1 ≤ sc.T) : NeZeroAlgebraicNumbersNoneData w sc g c₁ σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl :=
+def finitePlaceLeInfinitePlace {c c₁ : ℕ} (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130) (hcc : c₁ ≤ c) (hY : 0 ≤ sc.Y)
+    (logInProof_149 : 1 ≤ g.β * sc.T) (hT : 1 ≤ sc.T) : NeZeroAlgebraicNumbersNoneData w sc g c₁ σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130 :=
   { divisorsImage with
     hPowLeAlgebraicNumbers := fun γ => ⟨le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ logInProof_149 hcc) (pow_nonneg hY _))
       (divisorsImage.hPowLeAlgebraicNumbers γ).1, (divisorsImage.hPowLeAlgebraicNumbers γ).2⟩
     hAlgebraicNumbersLeCard := ⟨le_trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hT hcc) (Nat.cast_nonneg _)) divisorsImage.hAlgebraicNumbersLeCard.1,
       divisorsImage.hAlgebraicNumbersLeCard.2⟩ }
 
-def totalDegreeInProof {c c₁ : ℕ} {divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl} {hcc : c₁ ≤ c} {hY : 0 ≤ sc.Y}
+def totalDegreeInProof {c c₁ : ℕ} {divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130} {hcc : c₁ ≤ c} {hY : 0 ≤ sc.Y}
     {logInProof_149 : 1 ≤ g.β * sc.T} {hT : 1 ≤ sc.T} {F : Finset (𝓞 L)} (MonotoneCharZeroCondition : NeZeroAlgebraicNumbersDivisorsData (finitePlaceLeInfinitePlace divisorsImage hcc hY logInProof_149 hT) F) :
     NeZeroAlgebraicNumbersDivisorsData divisorsImage F :=
   { MonotoneCharZeroCondition with }
@@ -47,7 +47,7 @@ theorem existsToExtValuationSubring (hH : NeZeroMeasurableConditionCondition L) 
   refine ⟨max c₁ 1000, ?_⟩
   intro w cp p S
   unfold NeZeroAlgebraicNumbersCondition
-  intro sc g hAddLeFoldl hpT σ₀ σ₁ _ _ _ _ carrierInProof_13 carrierInProof_14 _ _ _ _ N _ AlgebraicNumbersImpl _ divisorsImage lo hi hLoBound_3 hlh hLogLeT_2 infinitePlaceInProof_41 hIcoInclusion u u' hu hu'
+  intro sc g hAddLeFoldl hpT σ₀ σ₁ _ _ _ _ carrierInProof_13 carrierInProof_14 _ _ _ _ N _ argumentInProof_130 _ divisorsImage lo hi hLoBound_3 hlh hLogLeT_2 infinitePlaceInProof_41 hIcoInclusion u u' hu hu'
     logHeightInProof_13 algebraicNumbersHN_2 V₀ V₀' locInl algebraicNumbersHN hInrDistinct hxInProof x x' hx hx'
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -66,7 +66,7 @@ theorem existsToExtValuationSubring (hH : NeZeroMeasurableConditionCondition L) 
     have := (sc.existsComputableEffectiveCase P hP).2
     have : (0 : ℝ) ≤ (P : ℕ) := Nat.cast_nonneg _
     linarith
-  obtain ⟨hMonoLeMaxLeft_3⟩ := hc₁ w sc g (PairMemDomUpperData.RpowNonnegCondition.mono w (le_max_left _ _) hAddLeFoldl) σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl
+  obtain ⟨hMonoLeMaxLeft_3⟩ := hc₁ w sc g (PairMemDomUpperData.RpowNonnegCondition.mono w (le_max_left _ _) hAddLeFoldl) σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130
     (CardLeTwoMulSemiringActionTheory.finitePlaceLeInfinitePlace divisorsImage (le_max_left _ _) hY0Impl hBaseIdentity_4 coefficientNormInProof) {divisorsImage.τ • u, divisorsImage.τ • u'} Finset.card_le_two
   let MonotoneCharZeroCondition : NeZeroAlgebraicNumbersDivisorsData divisorsImage {divisorsImage.τ • u, divisorsImage.τ • u'} := CardLeTwoMulSemiringActionTheory.totalDegreeInProof hMonoLeMaxLeft_3
   clear hc₁ hH

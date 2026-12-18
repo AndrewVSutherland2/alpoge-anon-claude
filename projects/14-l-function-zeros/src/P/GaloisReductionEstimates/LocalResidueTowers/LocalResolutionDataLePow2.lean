@@ -27,11 +27,11 @@ theorem addIdentity_739 (E : LocalResolutionData L) (F : E.LocalLogConditionRLeT
     have hPrimrecSuccEqZero_3 : (F.X.submoduleExpIdentity_2 o c).val < F.S.Ω := ZMod.val_lt _
     have hV : (F.X.V o c).val < F.S.cardOnePoint := ZMod.val_lt _
     have hlt : F.S.Ω * (F.X.V o c).val + (F.X.submoduleExpIdentity_2 o c).val < F.S.N 0 := by
-      rw [LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3.mulIdentity_95]
+      rw [ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3.mulIdentity_95]
       nlinarith
     have hX : F.X.X 0 o c = ((F.S.Ω * (F.X.V o c).val + (F.X.submoduleExpIdentity_2 o c).val : ℕ) : ZMod (F.S.N 0)) := by
-      simp [LocalImpl.ZeroEmodSubEmodTheory.RedData.X, LocalImpl.ZeroEmodSubEmodTheory.RedData.posOfNeZero, LocalImpl.ZeroEmodSubEmodTheory.RedData.T,
-        LocalImpl.ZeroEmodSubEmodTheory.mulEqSubmonoid]
+      simp [ResidueTowers.ZeroEmodSubEmodTheory.RedData.X, ResidueTowers.ZeroEmodSubEmodTheory.RedData.posOfNeZero, ResidueTowers.ZeroEmodSubEmodTheory.RedData.T,
+        ResidueTowers.ZeroEmodSubEmodTheory.mulEqSubmonoid]
     rw [hX, ZMod.val_natCast_of_lt hlt]
     push_cast
     ring
@@ -44,7 +44,7 @@ theorem addIdentity_739 (E : LocalResolutionData L) (F : E.LocalLogConditionRLeT
   simp only [add_smul, mul_smul, zsmul_eq_mul, Int.cast_natCast]
   ring
 
-theorem localResolutionDataLePow (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataLePow (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       E.S.b (F.B ⊞₂ entropyFiltration E.w.W F.X.V) (E.S.isUnitIffEval F.univErase_2) ≤
         E.S.b (F.EffectiveFormInjectiveCondition ⊞₂ entropyFiltration E.w.W F.X.V) (E.S.isUnitIffEval F.univErase_2) + E.g.β * (E.Z ^ k)⁻¹ := by
@@ -84,7 +84,7 @@ theorem localResolutionDataLePow (hH : QuantitativeImpl.NeZeroMeasurableConditio
   have hCardEqBy_86 : (Fintype.card E.w.D : ℝ) * Real.log F.S.cardOnePoint ≤ E.sc.T := by
     refine le_trans (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)) hAdm0.2
     apply Real.log_le_log (by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne _))
-    rw [LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3.mulIdentity_95]
+    rw [ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3.mulIdentity_95]
     exact_mod_cast Nat.le_mul_of_pos_left _ (Nat.pos_of_ne_zero (NeZero.ne _))
   have hHV : H F.X.V ≤ E.sc.T ^ 2 := by
     rw [hV.H, Fintype.card_fun, ZMod.card, Nat.cast_pow, Real.log_pow]
@@ -122,11 +122,11 @@ theorem localResolutionDataLePow (hH : QuantitativeImpl.NeZeroMeasurableConditio
     rw [F.hEqInProof_4 F.r le_rfl] at h
     exact h
   have logHeightInProof_10 : ∀ j, radius (entropyFiltration E.w.W (E.finrankBound (j + 1) F.X.submoduleExpIdentity_2)) ≤ √E.sc.T := fun j =>
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.CardEqNatCardCardAutEqFinrankTheory.sqrtBound_7 E.w hPrimrecSuccEqZero_3
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CardEqNatCardCardAutEqFinrankTheory.sqrtBound_7 E.w hPrimrecSuccEqZero_3
       (fun x => expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (E.P ^ (j + 1)) (lieLeNorm (E.w.linearIndependentMemSubmodule 1) x)) hAddMonoidHom.2
   have hPi : radius (E.icoInProof F.σ F.r F.X.submoduleExpIdentity_2) ≤ F.σ 0 * √E.sc.T := by
     unfold LocalResolutionData.icoInProof
-    refine (ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CardCoeSetEqSumMapToListTheory.spanLeSum _ _).trans ?_
+    refine (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CardCoeSetEqSumMapToListTheory.spanLeSum _ _).trans ?_
     have hsum : ∑ j ∈ Finset.range F.r, (F.σ j - F.σ (j + 1)) = F.σ 0 := by
       rw [Finset.sum_range_sub' F.σ F.r, F.hEqInProof_4 F.r le_rfl, sub_zero]
     calc ∑ j ∈ Finset.range F.r, radius ((F.σ j - F.σ (j + 1)).toNNReal • entropyFiltration E.w.W (E.finrankBound (j + 1) F.X.submoduleExpIdentity_2))
@@ -140,7 +140,7 @@ theorem localResolutionDataLePow (hH : QuantitativeImpl.NeZeroMeasurableConditio
     calc √E.sc.T ≤ √(E.sc.T ^ 2) := Real.sqrt_le_sqrt (by nlinarith)
       _ = E.sc.T := Real.sqrt_sq hT0Impl.le
   have hNodeBound : radius F.univErase_2 ≤ 2 * (E.g.β * E.Z) * E.sc.T := by
-    have hVn : radius (entropyFiltration E.w.W F.X.V) ≤ √E.sc.T := ZeroFreeHalfPlane.Field.QuantitativeImpl.CardEqNatCardCardAutEqFinrankTheory.sqrtBound_7 E.w hV id hCardEqBy_86
+    have hVn : radius (entropyFiltration E.w.W F.X.V) ≤ √E.sc.T := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CardEqNatCardCardAutEqFinrankTheory.sqrtBound_7 E.w hV id hCardEqBy_86
     have h1 : radius F.univErase_2 ≤ radius (E.icoInProof F.σ F.r F.X.submoduleExpIdentity_2) + radius ((F.σ 0).toNNReal • entropyFiltration E.w.W F.X.V) :=
       ArithmeticProofFramework.ResidueGeometry.InjInjectivePadicValNatData.spanLeCard (E.icoInProof F.σ F.r F.X.submoduleExpIdentity_2) ((F.σ 0).toNNReal • entropyFiltration E.w.W F.X.V)
     rw [RadialMetricAction.valuationIdentity_3, Real.coe_toNNReal _ algebraMapInProof_146] at h1

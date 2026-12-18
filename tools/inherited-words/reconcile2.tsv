@@ -1,0 +1,9 @@
+key	new_name	note
+decl:DeductionImpl.LSeriesContinuation.bombieriLangHeightsAbcStatement	nonzeroTorsionToConeUnits	Named as the inverse of `coneUnitsToNonzeroTorsion`, which lives in the same file (the two readers chose unrelated names).
+decl:ProjectiveVarieties.Hodge.LieCastCondition.arithmeticActionImpl	iota_N_and_iota_h	The second check found `commute_N_h` misleading (it reads as Mathlib's Commute); its own proposal used a non-ASCII letter.
+decl:OptimalSubvarieties.ThetaGaloisOrbits.ArtinLSeriesCarrier	HasSliceWitness	Two checkers noted that the witness is a linear slice through the point, not an orbit.
+decl:OptimalSubvarieties.ThetaGaloisOrbits.CutOutInWeightImpl	IdempotentSliceWitness	Two checkers noted that the witness is a linear slice through the point, not an orbit.
+ns:PureShimura.BinaryPolynomialImpl	MatrixLieAlgebras	The second check found "Toolkit" to be padding; most of the namespace is about Lie subalgebras of matrix algebras.
+ns:OptimalSubvarieties.BinaryPolynomialImpl	AlgebraicPointDeformations	Avoids the doubled name `AnalyticDeformation.AnalyticDeformation`; the namespace only wraps the analytic deformation of points algebraic over K(a).
+decl:UniformPoints.TopAllTheory.pointsImpl	computablePointBounds	Follows the second check, which renamed the proposition it proves to `ComputablePointBounds`.
+decl:ComputableAlgebraicNumbers.TotalDegreeCondition.heightImpl	mulHeight1_le	The second check asked for the name of Mathlib's `mulHeight₁` (the height of one element); written in ASCII like every other name of the edition.

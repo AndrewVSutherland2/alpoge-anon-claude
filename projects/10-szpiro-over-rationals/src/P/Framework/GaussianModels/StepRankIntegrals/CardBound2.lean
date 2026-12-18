@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModels.StepRankIntegrals.SubLeCard
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound10
 public import P.Framework.GaussianModels.StepRankIntegrals.IntegralCongrAeOfForallEq
 import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.SqEqSqValueNonnegLe
 

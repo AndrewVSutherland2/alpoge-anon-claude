@@ -116,7 +116,7 @@ structure DeriveConstantRatioFlowData : Prop where
   trueGt : InrGtFlowData → SmoothHypersurfaces.CharZeroValuationSubringCondition → SmoothHypersurfaces.NumberFieldExpCondition → SmoothHypersurfaces.PrimeCharPCondition → SmoothHypersurfaces.NumberFieldFinrankCondition_60 → CharZeroAevalCondition → ValuationSubringSubgroupCondition → ValuationSubringPerfectField → CharZeroValuationSubringCondition_16 →
     NumberFieldFinrankCondition_108 → lamInProof → AddSubmonoidCoeffCondition → ∀ a b, 0 < a → NumberFieldFinrankCondition_208 a b → NumberFieldFinrankCondition_6 a b
   global : InrGtFlowData → SmoothHypersurfaces.CharZeroValuationSubringCondition → SmoothHypersurfaces.NumberFieldExpCondition → SmoothHypersurfaces.MaxCandidateOrderCondition → CharZeroAevalCondition → ValuationSubringSubgroupCondition → ValuationSubringPerfectField → lamInProof → AddSubmonoidCoeffCondition → NumberFieldFinrankCondition_13
-  szpiroConjectureSharpOverField : InrGtFlowData → SmoothHypersurfaces.NumberFieldExpCondition → CharZeroAevalCondition → CharZeroIdealCondition_3 → NumberFieldFinrankCondition_13 → ∀ a b, 0 < a → NumberFieldFinrankCondition_6 a b → SzpiroImpl a b
+  szpiro : InrGtFlowData → SmoothHypersurfaces.NumberFieldExpCondition → CharZeroAevalCondition → CharZeroIdealCondition_3 → NumberFieldFinrankCondition_13 → ∀ a b, 0 < a → NumberFieldFinrankCondition_6 a b → SzpiroImpl a b
   smoothHypersurfacesQuantitative : ∀ a b, SzpiroImpl a b → NumberFieldHeightOneSpectrum_2 a b
 
 theorem matrixRadical_2 (f : SmoothHypersurfaces.TangentTangentSmoothHypersurfaces) (l : SmoothHypersurfacesCramerRadicalData) : SmoothHypersurfacesSatGenFlowData :=
@@ -187,7 +187,7 @@ theorem hyperbolicGtAck {a b : ℕ} (ha : 0 < a) (ge : NumberFieldFinrankConditi
   have measureInProof_2 := t.trueGt k f.smoothHypersurfaces_5 f.smoothHypersurfaces_3
     (f.algebraicIndependentGtIdeal f.smoothHypersurfaces_5 (f.dualBasis f.reduced) (f.traceDual f.smoothHypersurfaces_5) f.flowInProof_3) f.smoothHypersurfaces_9 existsCastSubmatrix fl sf
     (t.stabInProof_7 k st (t.hMap_54 k (m.globalInProof_4 k))) (t.globalInProof_13 k.aevalInProof f.smoothHypersurfaces f.sizeRootImpl m.existsIdealIsPrime) ta sz a b ha ge
-  have h := t.szpiroConjectureSharpOverField k f.smoothHypersurfaces_3 existsCastSubmatrix (t.stabInProof_4 k st) (t.global k f.smoothHypersurfaces_5 f.smoothHypersurfaces_3 f.glue existsCastSubmatrix fl sf ta sz) a b ha measureInProof_2
+  have h := t.szpiro k f.smoothHypersurfaces_3 existsCastSubmatrix (t.stabInProof_4 k st) (t.global k f.smoothHypersurfaces_5 f.smoothHypersurfaces_3 f.glue existsCastSubmatrix fl sf ta sz) a b ha measureInProof_2
   ⟨t.smoothHypersurfacesQuantitative a b h, h⟩
 
 theorem szpiro_2 {a b : ℕ} (ha : 0 < a) (hm : ProjectiveVarietiesCondition_4 a b) (f : SmoothHypersurfaces.TangentTangentSmoothHypersurfaces) (x : SmoothHypersurfaces.SmoothHypersurfacesSubmoduleChart) (decreasingByInProof : SmoothHypersurfaces.Hodge.ContinuousOnMetricCondition)

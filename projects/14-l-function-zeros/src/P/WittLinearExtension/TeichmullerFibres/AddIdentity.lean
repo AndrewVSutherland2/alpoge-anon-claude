@@ -2,7 +2,7 @@ module
 public import P.ResidueConePoints.GaloisConjugateShifts.AevalIdentityEqUniv
 public import P.ResidueConePoints.ProfileSpans.SumLeMatrix
 public import P.ResidueConePoints.DigitShiftInvariance.MatrixZMod
-import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr

@@ -7,7 +7,7 @@ public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.GamPrimitiveElementC
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.ExistsSubmoduleExpIdentity
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubalgebraBound11
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.ValDual2
-public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.UniformMordellCountSharpEqRoot
+public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.ExistsIsRatApproximations
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.ExpIdentityMemSubalgebra3
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.ExpIdentityMemSubalgebra2
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.ExpIdentityMemSubmoduleZMod
@@ -28,8 +28,8 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 namespace IPosSumUnionTheory
 
 set_option maxHeartbeats 800000 in
-theorem subalgebraAlgebraMap {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
-    (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl) (hOneBound_41 : 1 ≤ gamPrimitiveElementConstant_8)
+theorem subalgebraAlgebraMap {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
+    (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152) (hOneBound_41 : 1 ≤ gamPrimitiveElementConstant_8)
     (hx : (99 + 18 * Real.log Q) ^ 2 ≤ subalgebraInProof.x)
     (hμ : (LamDenseIsDenseLamData.valuePos_84 (L := L)).choose * subalgebraInProof.w.algebraMapInProof * R.Z ^ 20 * Real.log (R.Z ^ 20 *
         (1 + aevalIdentity_4 R.valuationSubringSubalgebra R.supp + subalgebraInProof.a₀ * subalgebraInProof.x ^ 5 * Real.sqrt subalgebraInProof.I) /

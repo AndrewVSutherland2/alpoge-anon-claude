@@ -5,9 +5,9 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.HeckeFrobenius.subringInProof_17
 open Matrix PureShimura.L PureShimura.GradedRingModels PureShimura.IntegralExpansions PureShimura.HeckeFrobenius.Q PureShimura.IntegralExpansions.valuationSubringArithmeticAction
-open PureShimura.AdelicGaloisAction.SubmoduleSystem (mulIdentity_7 injectiveInProof_5)
+open PureShimura.AdelicGaloisAction.ShimuraDatumOperations (mulIdentity_7 injectiveInProof_5)
 open PureShimura.AdelicGaloisAction (isAlgebraicIff expSym_3 isSymmInProof expSym_2 expSym_5 expSymIffCastRingHom ExpSymMatrixCondition)
-open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv idealEqFinrank algebraicIndependentEqZero ContainsSpecialLinearImpl)
+open PureShimura.matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv idealEqFinrank algebraicIndependentEqZero IsAdaptedMaximalAbelian)
 variable {D : Dt} {p d n i : ℕ} {v : valuationSubringInProof p} {V : ValuationSubring ℂ} {𝔱 : CoeffConstantZeroCondition D.n}
 
 theorem bMemO (hp : p.Prime) (v : valuationSubringInProof p) {z : ℤ} (k : ℕ) : ∀ x : ℚ, p ^ k * x = z → (x : ℂ) ∈ v.V → ∃ y : ℤ, x = y := by
@@ -109,7 +109,7 @@ theorem subEqZeroMatrix (fn : YUCondition) (hp : p.Prime) {C : D.BaseBaseIsAlgeb
     rw [Matrix.one_mul, Matrix.mul_one] at this
     exact Int.eq_zero_of_dvd_of_natAbs_lt_natAbs (this i j) (Nat.lt_succ_of_le (Nat.le_mul_of_pos_left _ hp.pos)))
   exact ⟨d, A, A, d0, a, a, l⟩
-theorem subgroupZMod_64 (t1 : CoreConditionSpanInsertCondition) {C : D.BaseBaseIsAlgebraicYData} {σ c u} (b : ContainsSpecialLinearImpl D c 𝔱) (n : C.SrcTgtCoreConditionToRData σ c c u) : ∀ a ∈ 𝔱, AdelicGaloisAction.SubmoduleParSubalgebraMatrixBindData u a a := fun a m => by
+theorem subgroupZMod_64 (t1 : CoreConditionSpanInsertCondition) {C : D.BaseBaseIsAlgebraicYData} {σ c u} (b : IsAdaptedMaximalAbelian D c 𝔱) (n : C.SrcTgtCoreConditionToRData σ c c u) : ∀ a ∈ 𝔱, AdelicGaloisAction.SubmoduleParSubalgebraMatrixBindData u a a := fun a m => by
   have e : zeroLocusGt (fun i => (((∏ i, (a i).den : ℕ) : ℚ) * a i).num) = ((∏ i, (a i).den : ℕ) : ℚ) • a := funext fun i =>
     Rat.coe_int_num_of_den_eq_one (lamDvdS (by simp) (Finset.dvd_prod_of_mem _ (Finset.mem_univ i)))
   refine ⟨_, _, _, Finset.prod_pos fun i _ => (a i).pos, e, e, fun N h i => t1 D C σ c u n _ ?_ N i h⟩

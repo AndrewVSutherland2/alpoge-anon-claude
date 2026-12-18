@@ -63,7 +63,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas.G (xLePow cardInProof_3 powBoundIn
   matrixMulApply)
 variable {s : Sc} {D : Dt}
 theorem idealIdentityCardMap (zzImpl : Z s D) : matrixInProof_7 s 15 (mulIdentity_491 D) := by
-  have := zzImpl.nonnegativeInProof
+  have := zzImpl.n_le
   let W := (isKillingDistinct D.L ℤ).det • (isKillingDistinct D.L ℤ).adjugate
   have he := ((((MvPolynomialSubmatrixIdentity.existsArithmeticAbelianHeights (s := s) (w := fun (p : FlipCondition D.n ℝ × FlipCondition D.n ℝ) B => Bd B p.1 ∧ Bd B p.2) fun _ _ => And.left).submatrixIdentity
     (.const (C := spanInsert W) zzImpl.w)).submatrixIdentity (MvPolynomialSubmatrixIdentity.existsArithmeticAbelianHeights fun _ _ => And.right).algebraicIndependentEqZero).submatrixIdentity (.const zzImpl.kroneckerMapEqTrace.1)).up 3

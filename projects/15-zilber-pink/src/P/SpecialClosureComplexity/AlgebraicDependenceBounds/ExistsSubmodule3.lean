@@ -25,7 +25,7 @@ theorem addLeTow {c₀ : ℕ} (L : ∀ Z : ℕ, c₀ ≤ Z → submoduleInProof_
     have z : ∀ y, eval (Fin.cons 0 y) (X 0 * p) = 0 := fun y => by simp
     obtain ⟨m, m1, I, prodEqMul, maxLeMaxRightMap⟩ := vanishingIdealIff ((map_ne_zero_iff _ (finSuccEquiv ℂ n).injective).2 pairIdentity) fun y => (eval_eq_eval_mv_eval' _ _ _).symm.trans (z y)
     have b2Impl : ∀ k, (N ^ k : ℕ) ≤ B ^ k := fun k => (Nat.cast_pow N k).trans_le (pow_le_pow_left₀ (Nat.cast_nonneg N) b k)
-    have hd := hf.finSuccEquivGtScalarColumnImage (by nlinarith) (b2Impl 2) (m1.trans ((finSuccEquivLeTotalDegree _).trans hf.1)) I
+    have hd := hf.finSuccEquivGtCoeffRow (by nlinarith) (b2Impl 2) (m1.trans ((finSuccEquivLeTotalDegree _).trans hf.1)) I
     rw [← pow_mul, ← pow_mul] at hd
     obtain ⟨q, q1Impl, q2Impl⟩ := ih _ _ _ prodEqMul (n2Impl.trans (Nat.le_self_pow (by omega) N)) (b2Impl _) hd
     simp only [← pow_mul] at q1Impl q2Impl
@@ -40,7 +40,7 @@ theorem addLeTow {c₀ : ℕ} (L : ∀ Z : ℕ, c₀ ≤ Z → submoduleInProof_
       (matrixInProof_9.mono (p' := 1) (by rwa [one_mul]) (existsIsUnitFactorial_2 (by omega))) (k 0) (z x)
     refine ⟨_, φ, Fin.cases (by rwa [Fin.update_cons_zero]) fun j => ?_, t2.mono (pow_mul _ _ _).ge⟩
     rw [← Fin.cons_update]; exact (eval_rename _ _ _).trans (r1 j)
-theorem existsSubmodule_13 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {c₀ : ℝ} (l : PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : DifferentiableOnMetricCondition_2 => h) c₀) (_ : ⌈c₀⌉₊ ≤ submoduleInProof_30) {e : ℕ} (_ : e ≤ submoduleInProof_30) :
+theorem existsSubmodule_13 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {c₀ : ℝ} (l : PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : DifferentiableOnMetricCondition_2 => h) c₀) (_ : ⌈c₀⌉₊ ≤ submoduleInProof_30) {e : ℕ} (_ : e ≤ submoduleInProof_30) :
     ∃ c ≤ PureShimuraBounds.A 4 submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : TendstoFilterCondition_2 => h e) c := by
   replace l := fun g => l g
   obtain ⟨c, hc, h⟩ := addLeTow (c₀ := ⌈c₀⌉₊) (fun Z a g r n b d z v => (l g r n b d z v).trans

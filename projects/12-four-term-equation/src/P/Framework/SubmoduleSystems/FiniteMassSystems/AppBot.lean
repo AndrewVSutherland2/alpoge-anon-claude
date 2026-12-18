@@ -98,7 +98,7 @@ theorem submoduleSystemGt_3 (h : SubmoduleSystem.SubBotInfAppData C) : Submodule
   inf a b := RealValuedLattice.infClosedInProof (fun _ a _ b => h.inf a b) a b
   sup a b := RealValuedLattice.supClosedInProof (fun _ a _ b => h.sup a b) a b
   map t A a ε hε := let ⟨B, hB, d⟩ := a ε hε; ⟨B.map t, h.map t hB, (subBound_7 t A B).trans_lt d⟩
-  comap t A a ε hε := let ⟨B, hB, d⟩ := a ε hε; ⟨B.comap t, h.comap t hB, (comapSubmoduleBound t A B).trans_lt d⟩
+  comap t A a ε hε := let ⟨B, hB, d⟩ := a ε hε; ⟨B.comap t, h.comap t hB, (comapBound t A B).trans_lt d⟩
 
 theorem relGt (h : SubmoduleSystem.SubBotInfAppData C) :
     SubmoduleSystemRelSubRelMapData_2 h.linearIndependentEqInl fun A B => M.rel (h.mvPolynomialIdentity_12.app _ A) (h.mvPolynomialIdentity_12.app _ B) where

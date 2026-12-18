@@ -222,7 +222,7 @@ private theorem inlVerticalEq (X : EtaleCoordinates) {g : ℕ} (hX : X.CardNatAb
     split_ifs <;> simp
 
 private theorem algebraMapIdentity_279 (X : EtaleCoordinates) {g : ℕ} (hX : X.CardNatAbsCondition g) {K₁ : Type} [Field K₁] [CharZero K₁]
-    [Algebra X.K K₁] (𝒯 : TowerConstantsImpl X.K K₁ X.s) (hO : ArithmeticHeightTransferCondition X 𝒯) (a : Fin X.s) (i : Fin X.m ⊕ Fin X.s) :
+    [Algebra X.K K₁] (𝒯 : TranscendenceBasisDerivations X.K K₁ X.s) (hO : ArithmeticHeightTransferCondition X 𝒯) (a : Fin X.s) (i : Fin X.m ⊕ Fin X.s) :
     𝒯.D a (algebraMap X.K K₁ (X.y i)) = 0 ∨ 𝒯.D a (algebraMap X.K K₁ (X.y i)) = 1 := by
   rcases i with i | i
   · exact Or.inl (𝒯.vertical a _ (hO.1 ▸ supportedMembership X hX (X.j i)))
@@ -295,7 +295,7 @@ private theorem logBound_15 {g n N γ L Gg ExpLieCondition W : ℕ} {J m S : ℝ
 
 end Bounds
 
-theorem sizeHeight : AbcStatementTowerCondition := by
+theorem sizeHeight : LogJacobianBoundOfLift := by
   classical
   intro hclosedInProof_2 G G' hL hS hV hC hE hF hSB X g J K₁ _ _ _ 𝒯 K₀ μ _ _ _ ι x n aevalEqPolynomial B _ u hTypeInProof_9 hO hD hgen hcard hx hu hlj
     F _ _ z hz maxNonnegative_9 a b

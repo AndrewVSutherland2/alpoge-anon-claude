@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.PowLeOne
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowZeroLeSqrtTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowZeroLeSqrtTheory
 
 theorem powBoundInProof_713 {h N M L P C D MatrixMulApplyCondition matrixE n T logLeNatAbs : ℝ} (hP : 1 ≤ P) (hN : 1 ≤ N) (hM : 1 ≤ M) (hn : 2 ≤ n)
     (hC : 1 ≤ C) (hh : 0 < h) (hD0 : 0 ≤ D) (hD : D ≤ h * M * MatrixMulApplyCondition) (hEb : 0 ≤ MatrixMulApplyCondition) (hLe_102 : 0 ≤ matrixE)
@@ -77,4 +77,4 @@ theorem powBoundInProof_713 {h N M L P C D MatrixMulApplyCondition matrixE n T l
   rw [e4, e3Impl]
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowZeroLeSqrtTheory
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowZeroLeSqrtTheory

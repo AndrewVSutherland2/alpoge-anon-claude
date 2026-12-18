@@ -59,7 +59,7 @@ theorem existsCardValuationCondition_2 : ∃ c, ∀ (T W a j k : ℕ) (Q J submo
     convert (SubmoduleCardCondition_4.comp (g := submoduleInProof_87 (Q := Empty) (J := Empty)) (fun _ p => p.1.elim) fun p => p.1.elim).mono
       (Nat.zero_le _) le_rfl (Nat.zero_le _) using 2 with x
     simp only [submoduleInProof_87, oneIdentity_4, one_mul, univ_eq_empty (α := Empty), prod_empty, prod_const_one]
-    exact prod_eq_one fun g _ => prod_eq_one fun q _ => IntermediateFieldSubmoduleRangeData.oneIdentity_42 fun i => hE.elim (q, i, IntermediateFieldSubmoduleRangeData.arithmeticActionImpl)
+    exact prod_eq_one fun g _ => prod_eq_one fun q _ => IntermediateFieldSubmoduleRangeData.oneIdentity_42 fun i => hE.elim (q, i, IntermediateFieldSubmoduleRangeData.flagIndex)
   have hj : T / 2 + 1 + j ≤ T := (Nat.pow_le_pow_iff_right one_lt_two).1 (hW.trans hW')
   have a0 : 0 < a := Nat.pos_of_mul_pos_right (lt_of_lt_of_le (by omega) hT)
   have hjW : 2 ^ j ≤ W := (Nat.pow_le_pow_right two_pos (by omega)).trans hW

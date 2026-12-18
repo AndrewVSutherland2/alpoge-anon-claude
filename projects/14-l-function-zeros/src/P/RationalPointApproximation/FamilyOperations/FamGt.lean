@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.RationalPointApproximation.FamilyOperations.DistLeMul4
 import P.RationalPointApproximation.FamilyOperations.DistLeMul
 
@@ -22,7 +22,7 @@ theorem famGt_11 {k : ℕ} {σ : Type} [Fintype σ] [DecidableEq σ] {Γ' : σ �
     {ν : Fin k → ℤ} (hν : Function.Injective ν) {pt : ℤ × ℤ} (hptImpl : GcdCondition ν pt)
     (hk : 0 < k) {t : ℝ≥0} (ht : 0 < t) {R R' : ℕ} (hCardLeR : Fintype.card σ * R' ≤ R)
     (z : Fin k → ∀ α, FamImpl w (Γ' α)) {o : ℝ} (hz : ∀ v α, CoeffCondition_3 (z v α) (R' / t) o) :
-    CondSuccCondition (aevalEqAlgebraMap hν pt t R fun v => FamImpl.productSubmodules (z v)) (FamImpl.productSubmodules fun α => aevalEqAlgebraMap hν pt t R' fun v => z v α)
+    CondSuccCondition (aevalEqAlgebraMap hν pt t R fun v => FamImpl.pi (z v)) (FamImpl.pi fun α => aevalEqAlgebraMap hν pt t R' fun v => z v α)
       ((2 * o + 22 / t) * Fintype.card σ) := by
   intro X hX
   have ht0Impl : (0 : ℝ) < t := by exact_mod_cast ht
@@ -48,7 +48,7 @@ theorem famGt_11 {k : ℕ} {σ : Type} [Fintype σ] [DecidableEq σ] {Γ' : σ �
     submoduleMatrixSupportMonomial (submoduleMatrix_116 ((z v α).fix _ (hHyx_2 α)) t) R'
   set F : σ → w.A.M.F := fun α => (supportMonomialData (fun v => matrixInProof_13 (ν v)) (fun v => onePointNeZero (ν v))
     (pairwiseNeOnePoint hν) (fun v => lab v α) R' (fun v => hlab v α)).saturatedFiltration.fiber q with hF
-  set idealInProof_7 := supportMonomialData_2 hν t R (fun v => FamImpl.productSubmodules (z v)) X with hDL
+  set idealInProof_7 := supportMonomialData_2 hν t R (fun v => FamImpl.pi (z v)) X with hDL
   have hlen : (Finset.univ : Finset σ).toList.length = n := by rw [Finset.length_toList, Finset.card_univ]
   have hS : ∀ v, BinaryForms.IsIntegerStepWithin (((Finset.univ : Finset σ).toList.map (lab v)).foldr (· ⊞₂ ·) 0)
       ((Finset.univ : Finset σ).toList.length * R') := fun v => supportMonomialFoldr _ (hlab v)
@@ -74,8 +74,8 @@ theorem famGt_11 {k : ℕ} {σ : Type} [Fintype σ] [DecidableEq σ] {Γ' : σ �
       ((Finset.univ : Finset σ).toList.length * R') hS
     refine this.trans (le_of_eq ?_)
     rw [hlen]
-  have hY : (aevalEqAlgebraMap hν pt t R fun v => FamImpl.productSubmodules (z v)).Y X = ((k : ℝ≥0) * t)⁻¹ • (idealInProof_7.saturatedFiltration.fiber q).shiftByNegFirstMoment := rfl
-  have hY' : (FamImpl.productSubmodules fun α => aevalEqAlgebraMap hν pt t R' fun v => z v α).Y X =
+  have hY : (aevalEqAlgebraMap hν pt t R fun v => FamImpl.pi (z v)).Y X = ((k : ℝ≥0) * t)⁻¹ • (idealInProof_7.saturatedFiltration.fiber q).shiftByNegFirstMoment := rfl
+  have hY' : (FamImpl.pi fun α => aevalEqAlgebraMap hν pt t R' fun v => z v α).Y X =
       boxSum Finset.univ fun α => ((k : ℝ≥0) * t)⁻¹ • (F α).shiftByNegFirstMoment := rfl
   rw [hY, hY', ← spanIdentity_3, ← spanIdentity_122, ArithmeticProofFramework.RadialMetricAction.distIdentity]
   have hm : totalRank (w.A.M.Sub Unit) = 1 := subEqOne w.A

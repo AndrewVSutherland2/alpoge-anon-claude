@@ -119,16 +119,16 @@ theorem monotoneGtFamRes (𝔟 : SaturatedFamily A.M) (v : ZMod P) (q : ℕ) :
         rw [SubmoduleSystem.Sub.hIdentity, onePoint_9, matrixIdentity_612]
     _ ≤ (famRes P 𝔟 (e + 1)).map (matrixInProof_66 (toZeroMatrix (onePoint_9 P v)) q (e + 1)) := SubmoduleSystem.Sub.monoIdentity _ hmul
 
-theorem matrixEqComapSubmodule_3 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} (s : OnePoint K) (q e : ℕ) (S : M.Sub (Fin e)) :
+theorem matrixEqComap_3 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} (s : OnePoint K) (q e : ℕ) (S : M.Sub (Fin e)) :
     S.map (matrixInProof_66 (toZeroMatrix s) q e) = (S.comap (symPowMatrix (toZeroMatrix s) e)).map (trunc K q e) := by
   have hu := isUnitMatrix_8 s e
   unfold matrixInProof_66
-  rw [← SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapSubmoduleIdentity (Matrix.nonsing_inv_mul _ hu) (Matrix.mul_nonsing_inv _ hu)]
+  rw [← SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapIdentity (Matrix.nonsing_inv_mul _ hu) (Matrix.mul_nonsing_inv _ hu)]
 
 theorem resSubLeRes {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (v : ZMod P) (q : ℕ) :
     resSub_2 P 𝔟 v q ≤ (resInProof_4 P 𝔟).supportMemIdeal (toZeroMatrix (onePoint_9 P v)) q := by
   refine iSup_le fun e => ?_
-  rw [matrixEqComapSubmodule_3]
+  rw [matrixEqComap_3]
   unfold SaturatedFamily.supportMemIdeal
   exact le_iSup_of_le e (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.monotoneSetoid _ ((resIdentity_11 P h).2.2.2 e)))
 
@@ -209,7 +209,7 @@ theorem valuationIdentityEqZero_9 (v : ZMod P) (q : ℕ) : valuationIdentity P (
     simp only [famRes, SaturatedFamily.constEqTop, redEqTop]
   have hJImpl : resSub_2 P (SaturatedFamily.const (⊤ : A.M.Sub Unit)) v q = ⊤ := by
     refine top_unique (le_iSup_of_le q ?_)
-    rw [hF, matrixEqComapSubmodule_3, SubmoduleSystem.Sub.subEqTop_2, truncEqOne, SubmoduleSystem.Sub.matrixEqS]
+    rw [hF, matrixEqComap_3, SubmoduleSystem.Sub.subEqTop_2, truncEqOne, SubmoduleSystem.Sub.matrixEqS]
   unfold valuationIdentity
   rw [hJImpl, FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, resEqOne P, SaturatedFamily.constIdentity_3, FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, h1]
   simp

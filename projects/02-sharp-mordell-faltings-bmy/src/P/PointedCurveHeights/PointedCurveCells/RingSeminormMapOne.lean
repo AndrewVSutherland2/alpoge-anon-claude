@@ -4,7 +4,7 @@ noncomputable section
 
 open MvPolynomial Arithmetic.V.EffectiveForm
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 
 private def sumInProof_15 {σ : Type} (m : σ →₀ ℕ) : ℕ := m.sum fun _ e => e
 
@@ -201,4 +201,4 @@ theorem ringSeminormMapOne : SurjectiveAevalCondition := by
     have hb := boundedDegree_134 (hw.trans ha')
     exact ⟨hb.1.trans (Nat.le_succ s), hb.2.trans (Nat.pow_le_pow_right (by norm_num) (Nat.le_succ s))⟩
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

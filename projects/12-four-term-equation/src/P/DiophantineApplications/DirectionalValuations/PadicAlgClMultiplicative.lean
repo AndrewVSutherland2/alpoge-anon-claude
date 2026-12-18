@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.PadicValuationGraphs
 
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 open Classical
 
 
@@ -2951,7 +2951,7 @@ theorem pNePolynomial_4 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (
   obtain ⟨ContainsSpecialLinearCharZero, hEAImpl⟩ : ∃ x, x = MvPolynomial.aeval ![z1Impl, 0, η] A := ⟨_, rfl⟩
   obtain ⟨EB, algebraMapInProof_155⟩ : ∃ x, x = MvPolynomial.aeval ![z1Impl, 0, η] B := ⟨_, rfl⟩
   obtain ⟨A0Impl, hA0Impl⟩ : ∃ x, x = MvPolynomial.aeval ![z1Impl, 0, 0] A := ⟨_, rfl⟩
-  obtain ⟨constantZeroImpl, hB0'⟩ : ∃ x, x = MvPolynomial.aeval ![z1Impl, 0, 0] B := ⟨_, rfl⟩
+  obtain ⟨argumentInProof_141, hB0'⟩ : ∃ x, x = MvPolynomial.aeval ![z1Impl, 0, 0] B := ⟨_, rfl⟩
   rw [← hEAImpl, ← algebraMapInProof_155] at hu
   rw [← algebraMapInProof_155] at supportCoeff_38 hMvPolynomialDistinct_28
   rw [← hA0Impl] at hMvPolynomialIdentity_114 hMvPolynomialDistinct_9
@@ -2971,17 +2971,17 @@ theorem pNePolynomial_4 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (
     rw [map_mul, hcomp, aevalEqEvalEval, ← hB0', map_zero] at h1
     exact mul_ne_zero hQz hMvPolynomialDistinct_16 h1
   · rw [map_mul, map_mul, hcomp, hcomp, aevalEqEvalEval, aevalEqEvalEval, ← hA0Impl, ← hB0']
-    have key : g * (Polynomial.aeval z1Impl Q * constantZeroImpl) / (Polynomial.aeval z1Impl P * A0Impl) - 1 =
-        ((ContainsSpecialLinearCharZero - A0Impl) * constantZeroImpl - A0Impl * (EB - constantZeroImpl)) / (EB * A0Impl) := by
-      have h1 : g * (Polynomial.aeval z1Impl Q * constantZeroImpl) / (Polynomial.aeval z1Impl P * A0Impl) =
-          g * Polynomial.aeval z1Impl Q / Polynomial.aeval z1Impl P * constantZeroImpl / A0Impl := by
+    have key : g * (Polynomial.aeval z1Impl Q * argumentInProof_141) / (Polynomial.aeval z1Impl P * A0Impl) - 1 =
+        ((ContainsSpecialLinearCharZero - A0Impl) * argumentInProof_141 - A0Impl * (EB - argumentInProof_141)) / (EB * A0Impl) := by
+      have h1 : g * (Polynomial.aeval z1Impl Q * argumentInProof_141) / (Polynomial.aeval z1Impl P * A0Impl) =
+          g * Polynomial.aeval z1Impl Q / Polynomial.aeval z1Impl P * argumentInProof_141 / A0Impl := by
         ring
       rw [h1, hu]
       field_simp
       ring
     rw [key, map_div₀, map_mul, supportCoeff_38, hMvPolynomialIdentity_114, mul_one, div_one]
-    calc finsuppStrictBound w ((ContainsSpecialLinearCharZero - A0Impl) * constantZeroImpl - A0Impl * (EB - constantZeroImpl))
-        ≤ max (finsuppStrictBound w ((ContainsSpecialLinearCharZero - A0Impl) * constantZeroImpl)) (finsuppStrictBound w (A0Impl * (EB - constantZeroImpl))) := Valuation.map_sub _ _ _
+    calc finsuppStrictBound w ((ContainsSpecialLinearCharZero - A0Impl) * argumentInProof_141 - A0Impl * (EB - argumentInProof_141))
+        ≤ max (finsuppStrictBound w ((ContainsSpecialLinearCharZero - A0Impl) * argumentInProof_141)) (finsuppStrictBound w (A0Impl * (EB - argumentInProof_141))) := Valuation.map_sub _ _ _
       _ < 1 := by
         rw [map_mul, map_mul, hMvPolynomialIdentity_115, hMvPolynomialIdentity_114, mul_one, one_mul]
         exact max_lt locInProof_63 hlowerEq

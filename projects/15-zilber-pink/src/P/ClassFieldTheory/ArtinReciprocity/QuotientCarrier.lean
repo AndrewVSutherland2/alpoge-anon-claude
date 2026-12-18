@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ArtinReciprocity.RelNormSpanSingletonMulSpanSingleton
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -94,4 +94,4 @@ end AlgebraMapCondition_5
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

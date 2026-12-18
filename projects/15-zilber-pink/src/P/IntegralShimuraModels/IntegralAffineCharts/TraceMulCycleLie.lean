@@ -1,4 +1,4 @@
-import P.IntegralShimuraModels.IntegralLieConnections.RelativeInequalityAt
+import P.IntegralShimuraModels.IntegralLieConnections.IsEvalAt
 import P.PureShimuraVarieties.AdicGaloisImages.NoncommRingTwoSmul
 
 set_option autoImplicit false

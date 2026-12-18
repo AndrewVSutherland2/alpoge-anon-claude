@@ -185,7 +185,7 @@ theorem hcompOfAlgebraMapEq : SchemeSmoothCurveCondition := by
   let : Algebra F C'.field := ((algebraMap E C'.field).comp (algebraMap F E)).toAlgebra
   have : IsScalarTower F C.field C'.field := IsScalarTower.of_algebraMap_eq fun a => (hi1 a).symm
   have : IsScalarTower F E C'.field := IsScalarTower.of_algebraMap_eq fun a => rfl
-  have fIdentity := hS.fieldInProof F C.field E C'.field (hS.uniformMordellCountSharpEqRoot F C).1 inferInstance hi2Impl
+  have fIdentity := hS.fieldInProof F C.field E C'.field (hS.functionFieldGenusAndPoints F C).1 inferInstance hi2Impl
   have := fIdentity.1
   let : Algebra F K := ((algebraMap AlgebraicClosureCarrier K).comp (algebraMap F AlgebraicClosureCarrier)).toAlgebra
   let f : C.field →ₐ[F] K := { j with commutes' := fun a => hL.1 a }

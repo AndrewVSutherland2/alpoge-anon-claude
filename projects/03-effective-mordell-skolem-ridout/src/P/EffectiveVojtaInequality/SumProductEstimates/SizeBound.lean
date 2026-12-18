@@ -22,7 +22,7 @@ theorem sizeBound : CharZeroTrdegCondition_2 := by
   have differentiableOnEqExp : ∀ {L : Type} [Field L] [NumberField L] (p : HeightOneSpectrum (𝓞 L)), 0 ≤ normFinrank p :=
     fun p => Real.log_natCast_nonneg _
   refine ⟨fun x => ?_, S.image u, ?_, fun x => ?_, fun x hx hS p hp => ?_⟩
-  · simp only [affineHeightImpl, hφ, CharZeroTrdegCondition_2.InstFintypeElemIdealPrimesOverTheory.heightEqFinrank_3, hdegImpl]
+  · simp only [absoluteLogHeight, hφ, CharZeroTrdegCondition_2.InstFintypeElemIdealPrimesOverTheory.heightEqFinrank_3, hdegImpl]
     field_simp
   · have h1 : ∑ p ∈ S.image u, normFinrank p ≤ ∑ q ∈ S, normFinrank q := by
       refine (Finset.sum_image_le_of_nonneg fun p _ => differentiableOnEqExp p).trans (Finset.sum_le_sum fun q _ => ?_)

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodules3
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pi3
 
 @[expose] public section
 

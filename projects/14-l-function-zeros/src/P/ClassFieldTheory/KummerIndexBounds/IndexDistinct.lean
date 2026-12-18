@@ -11,7 +11,7 @@ import P.ClassFieldTheory.KummerIndexBounds.CardLeIdeal
 import P.ClassFieldTheory.KummerIndexBounds.PowMonoidHomDistinct
 import P.ClassFieldTheory.KummerIndexBounds.EmbeddingOfIsRealIff
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -50,4 +50,4 @@ theorem indexDistinct_5 {n : ℕ} (hn : 0 < n) {ζ : K} (hζ : IsPrimitiveRoot �
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

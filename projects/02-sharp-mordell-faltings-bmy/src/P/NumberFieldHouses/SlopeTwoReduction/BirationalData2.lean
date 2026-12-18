@@ -40,7 +40,7 @@ structure BirationalData : Prop where
   finrankCastPos : SubmonoidConditionCondition_2
   finite : FactorialOrderCondition_2
   infinite : FactorialOrderCondition_3
-  sumsImpl : NumberFieldHeightOneSpectrum_6
+  place_sum_bounds : NumberFieldHeightOneSpectrum_6
   cover : FactorialOrderCondition
   slope : SlopeTwoWithCondition
 
@@ -49,7 +49,7 @@ theorem slopeTwoWithGtPow (h : ConductorElementArchElementData) (s : BirationalD
     SlopeTwoWith (cellInProof_3 fun a => arithmeticFlat (B (5 * a ^ 2))) E :=
   have loc := s.loc h.hValueEqZero_4
   s.slope h.grpOver (s.base hb)
-    (s.cover s.two loc s.choice (s.finite h.ring s.two loc (s.finrankCastPos hc)) (s.infinite h.ring s.two loc hb) s.sumsImpl
+    (s.cover s.two loc s.choice (s.finite h.ring s.two loc (s.finrankCastPos hc)) (s.infinite h.ring s.two loc hb) s.place_sum_bounds
       s.formsImpl (s.step s.second) s.mono)
     (s.classesTable s.second (s.mulMemOfReal s.second)) E _ hE fun a ha =>
       formulaElement h hc hb hr E 2 a _ two_pos ha (hB _ (by nlinarith))

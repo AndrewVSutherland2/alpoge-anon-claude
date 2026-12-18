@@ -7,7 +7,7 @@ open Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.FormsL2Norm
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 
 variable {A : Subalgebra ℂ ℂ⸨X⸩} {k : ℕ} {φ a : A} {D : ℂ[X]}
 

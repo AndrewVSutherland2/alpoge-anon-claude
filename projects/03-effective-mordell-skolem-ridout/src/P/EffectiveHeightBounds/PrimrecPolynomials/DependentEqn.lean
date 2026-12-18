@@ -84,9 +84,9 @@ theorem dependentToEmbedding (V : DependentEqnMvPolynomialDependent α) (e : α 
   have hDepPos_3 : ∀ u, e u ∈ (V.dependentToEmbedding_2 e).dependent ↔ u ∈ V.dependent := fun u => by
     change e u ∈ V.dependent.map e.toEmbedding ↔ _
     simp
-  have htwImpl := V.eqnEqRename e ⟨d.towerImpl, d.zMembership_3⟩
+  have htwImpl := V.eqnEqRename e ⟨d.primitive, d.zMembership_3⟩
   refine ⟨{
-    towerImpl := e d.towerImpl
+    primitive := e d.primitive
     zMembership_3 := (hDepPos_3 _).2 d.zMembership_3
     degree := d.degree
     degree_pos := d.degree_pos
@@ -121,13 +121,13 @@ theorem dependentToEmbedding (V : DependentEqnMvPolynomialDependent α) (e : α 
       intro x hx hNeInProof v hvImpl
       obtain ⟨u, hu, rfl⟩ := vIdentity_63 e hvImpl
       have hx' : e.symm x ∈ V.dependent := by rwa [← hDepPos_3, e.apply_symm_apply]
-      have hne' : e.symm x ≠ d.towerImpl := fun h => hNeInProof (by rw [← h, e.apply_symm_apply])
+      have hne' : e.symm x ≠ d.primitive := fun h => hNeInProof (by rw [← h, e.apply_symm_apply])
       rcases d.dependentTower _ hx' hne' u hu with h | h
       · exact Or.inl (by rwa [hDepPos_3])
       · exact Or.inr (by rw [h])
     hTowerDistinct := by
       intro x hNeInProof
-      have hne' : ((V.dependentToEmbedding_3 e x : V.dependent) : α) ≠ d.towerImpl := fun h =>
+      have hne' : ((V.dependentToEmbedding_3 e x : V.dependent) : α) ≠ d.primitive := fun h =>
         hNeInProof (by rw [← h]; simp [dependentToEmbedding_3])
       change rename e (V.eqn (V.dependentToEmbedding_3 e x)) = _
       rw [d.hTowerDistinct _ hne']
@@ -165,7 +165,7 @@ def DependentEqnMvPolynomialDependent.dependentEqn (ι : Type) [DecidableEq ι] 
 
 theorem DependentEqnMvPolynomialDependent.dependentEqn_4 (ι : Type) [DecidableEq ι] :
     (DependentEqnMvPolynomialDependent.dependentEqn ι).DependentCondition :=
-  ⟨{towerImpl := none
+  ⟨{primitive := none
     zMembership_3 := Finset.mem_singleton_self _
     degree := 1
     degree_pos := one_pos

@@ -12,7 +12,7 @@ import P.Framework.SubmoduleSystems.L2Filtrations.IsClosedMembership
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -132,4 +132,4 @@ theorem resIdentity_21 (p : valuationSubringInProof L) {ι : Type} [Fintype ι] 
     rw [RadialMetricAction.integrableOnEqIoi, hnr, hζ, hμ]; linarith
   exact dist_le_zero.1 (by nlinarith [dist_nonneg (x := w.resInProof p ζ) (y := μ)])
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

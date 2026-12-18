@@ -65,8 +65,8 @@ theorem logDetNeEval {σ : Type} (Nf logDet : σ → Polynomial ℂ) (Q : MvPoly
   | C a => exact ⟨Polynomial.C a, 1, fun s _ => ⟨by simp, by simp⟩⟩
   | add p q hp hq =>
     obtain ⟨colIdentityMemValuationSubring, E1Impl, h1⟩ := hp
-    obtain ⟨BinaryPolynomialImpl, E2, h2⟩ := hq
-    refine ⟨colIdentityMemValuationSubring * E2 + BinaryPolynomialImpl * E1Impl, E1Impl * E2, fun s hs => ?_⟩
+    obtain ⟨argumentInProof_136, E2, h2⟩ := hq
+    refine ⟨colIdentityMemValuationSubring * E2 + argumentInProof_136 * E1Impl, E1Impl * E2, fun s hs => ?_⟩
     obtain ⟨e1, f1⟩ := h1 s hs
     obtain ⟨e2, f2⟩ := h2 s hs
     refine ⟨by simp [e1, e2], ?_⟩

@@ -9,9 +9,9 @@ public import P.BombieriLangHeights.DivisorialModels.LogNonneg
 noncomputable section
 namespace Arithmetic.CompleteVarieties
 open AbcStatement NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl Arithmetic.V.UltrafilterLogDerivatives
-open Arithmetic.CompleteVarieties.LangCondition_2
+open Arithmetic.CompleteVarieties.PlaceNonvanishingBound
 
-namespace LangCondition_2
+namespace PlaceNonvanishingBound
 
 theorem cIdentity {K F : Type} [Field K] [Field F] [CharZero K] [CharZero F] (z : PointImpl K F) (c : ℚ)
     (hc : (c : K) ∈ z.A) : z.val (c : K) = (c : F) := by
@@ -36,9 +36,9 @@ theorem unfoldLeRflLe_2 {F : Type} [Field F] (v : AbsoluteValue F ℝ) {M M' : �
   unfold evalNeTop
   split_ifs <;> first | exact le_rfl | exact h
 
-end LangCondition_2
+end PlaceNonvanishingBound
 
-theorem langCondition_13 : LangCondition_2 := by
+theorem langCondition_13 : PlaceNonvanishingBound := by
   intro _ G G' liftInProof_39 logHeightInProof_12 hNormLeT_2 E g α β _ _ a b ha hb hO F _ _ z w hz hw
   have hG := liftInProof_39.1
   have hle : ∀ i, i ≤ 99 → G^[i] g ≤ G' g := fun i hi =>
@@ -50,7 +50,7 @@ theorem langCondition_13 : LangCondition_2 := by
   have hg₁ : g ≤ G^[4] g := Arithmetic.ExplicitHeights.LiftLangCondition.powBoundInProof_6 hG (Nat.zero_le 4) g
   have hb₁ : E.FamImpl (G^[4] g) b := famInProof_5 E hg₁ hb
   have h5 : G (G^[4] g) = G^[5] g := (Function.iterate_succ_apply' G 4 g).symm
-  have hz₁ : AlgOfSizeCondition (G (G^[4] g)) E.y z := arithmeticLangCondition (h5 ▸ hle 5 (by norm_num)) hz
+  have hz₁ : AlgOfSizeCondition (G (G^[4] g)) E.y z := algOfSizeCondition_anti (h5 ▸ hle 5 (by norm_num)) hz
   have hmemc : (c : E.K) ∈ z.A := hz _ (algOfSize (hle 4 (by norm_num)) hHsizeIdentity_3)
   have hTransIdentity_2 : ∀ i, a i ∈ z.A := fun i => hz _ (algOfSize ((hle 0 (by norm_num)).trans' le_rfl) (ha.2.2 i))
   have finsuppSingle_53 : ∀ i, placeAbsoluteValue_2 w (z.val (a i * c)) ≤ 1 := by

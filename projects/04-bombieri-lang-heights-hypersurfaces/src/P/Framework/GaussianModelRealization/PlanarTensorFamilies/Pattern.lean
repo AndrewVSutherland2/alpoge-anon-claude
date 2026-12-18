@@ -73,12 +73,12 @@ variable (h : ∀ m, #(ringHomBound (fun i => c (z (.inl v₀) i)) m) = k m)
 include hc
 
 theorem labIdentity_14 : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).T z =
-    (lab a v₀ c n k).T (fun v => z (.inl v)) * (productSubmodules fun m => pow (Y m) (k m)).T ξ := by
+    (lab a v₀ c n k).T (fun v => z (.inl v)) * (pi fun m => pow (Y m) (k m)).T ξ := by
   refine (ite_eq_left (funext h)).trans (prod_mul_distrib.trans (congrArg₂ (· * ·) ?_ (productSubmodulesProdFiberwise Y h hc)))
   exact (ite_eq_left (funext h)).symm
 
 theorem labIdentity_23 : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).supportLeUniv z =
-    (lab a v₀ c n k).supportLeUniv (fun v => z (.inl v)) + (productSubmodules fun m => pow (Y m) (k m)).supportLeUniv ξ := by
+    (lab a v₀ c n k).supportLeUniv (fun v => z (.inl v)) + (pi fun m => pow (Y m) (k m)).supportLeUniv ξ := by
   refine (sumIdentity_138 (a.recInl_2 v₀ c Y) n z).trans <| (sum_congr rfl fun i _ => inlIdentity_14 a v₀ c Y _).trans ?_
   exact sum_add_distrib.trans (congrArg₂ (· + ·) (sumIdentity_138 a n _).symm (elimEqProductSubmodules Y h hc))
 
@@ -86,7 +86,7 @@ omit hc
 variable (a v₀ c Y n k)
 
 theorem labGt_6 :
-    ((lab a v₀ c n k).mul (productSubmodules fun m => pow (Y m) (k m))).MatrixTranslateIsSymmPhaseCases (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k) := by
+    ((lab a v₀ c n k).mul (pi fun m => pow (Y m) (k m))).MatrixTranslateIsSymmPhaseCases (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k) := by
   classical
   have key {z : ∀ v, Fin n → (a.recInl_2 v₀ c Y).X v} (hz : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).T z ≠ 0)
       {p : Σ m, (Y m).V} {ξ} (hξ : ∃ P h, OrderEmbOfFinCondition P h (z (.inr p)) ξ) :
@@ -148,7 +148,7 @@ theorem labIdentity_15 (x : ∀ v, Fin n → (recGt_6 a v₀ c Y).X v) :
   exact (sumIdentity_138 _ n x).trans ((sum_congr rfl fun i _ => inlIdentity_6 ..).trans (sumIdentity_138 a n _).symm)
 
 theorem labGt_7 : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).MatrixTranslateIsSymmPhaseCases
-    ((lab (recGt_6 a v₀ c Y) (.inl v₀) c n k).mul (productSubmodules fun m => pow (Y m) (k m))) := by
+    ((lab (recGt_6 a v₀ c Y) (.inl v₀) c n k).mul (pi fun m => pow (Y m) (k m))) := by
   have key {z : ∀ v, Fin n → (a.recInl_2 v₀ c Y).X v} {x : ∀ v, Fin n → (recGt_6 a v₀ c Y).X v}
       (hx : (lab (recGt_6 a v₀ c Y) (.inl v₀) c n k).T x ≠ 0) (e : x (.inl v₀) = z (.inl v₀))
       {p : Σ m, (Y m).V} {ξ : Fin (k p.1) → (Y p.1).X p.2} (hξ : ∃ h, OrderEmbOfFinCondition (ringHomBound (x (.inr p)) p.1) h (z (.inr p)) ξ) :
@@ -193,9 +193,9 @@ theorem labGt_7 : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).MatrixTranslateI
 variable {a Y} (ha : a.T ≠ 0) (hY : ∀ m, (Y m).T ≠ 0)
 include hY
 
-theorem productSubmodulesNeZero_2 : (productSubmodules fun m => pow (Y m) (k m)).T ≠ 0 := productSubmodulesNeZero fun m => valueNeZero_8 (hY m) _
+theorem productSubmodulesNeZero_2 : (pi fun m => pow (Y m) (k m)).T ≠ 0 := productSubmodulesNeZero fun m => valueNeZero_8 (hY m) _
 
-theorem productSubmodulesEqZMod : (productSubmodules fun m => pow (Y m) (k m)).zMod_7 F = ∑ m, k m * (Y m).zMod_7 F :=
+theorem productSubmodulesEqZMod : (pi fun m => pow (Y m) (k m)).zMod_7 F = ∑ m, k m * (Y m).zMod_7 F :=
   (productSubmodulesEqSum_2 F _ fun m => valueNeZero_8 (hY m) _).trans (sum_congr rfl fun m _ => mulIdentity_327 F (hY m) _)
 
 include ha

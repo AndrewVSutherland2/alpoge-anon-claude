@@ -2,7 +2,7 @@ import P.GaussianGeometryEstimates.LevelPackages.ZModIdentity
 import P.GaussianGeometryEstimates.LevelPackages.Level3
 import P.GaussianGeometryEstimates.LevelPackages.Level4
 import P.GaussianGeometryEstimates.LevelPackages.Level
-import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MvPolynomialLog
 import P.LocalDegreesAtPrimes.PrimeWeightedDegrees.AtTop3
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.PsiLeSupp
@@ -26,7 +26,7 @@ import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.RangeEqLog
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.MDvdMul
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.DoubleFactorialLePow
-import P.AbcPolynomialMethod.AtomRules.RelativeInequalityAt
+import P.AbcPolynomialMethod.AtomRules.Atom
 import P.GaussianGeometryExistence.Diophantine.BinaryGaussianModel
 import P.Framework.GaussianModelRealization.GaussianModels.BinaryGaussianModel
 import P.ResidueGeometry.PrimeErrorTerms.FilterPrimesIdentity

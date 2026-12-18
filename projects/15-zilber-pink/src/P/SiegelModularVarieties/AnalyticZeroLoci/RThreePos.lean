@@ -12,7 +12,7 @@ open PureShimura PureShimura.Z PureShimura.H PureShimuraBounds.K
 open SiegelModularVarieties (IdealIndRenameBindData)
 open SiegelModularVarieties.F (totalDegreeEqAeval)
 section
-variable {b r r' r'' : ℕ} (B : ContainsSpecialLinearImpl b) (h : r ≤ b) (h' : r' ≤ b) {G : (Fin r → ℂ) × (Fin r' → ℂ) → Prop} (g : ElimCardValuationSubringCondition b G)
+variable {b r r' r'' : ℕ} (B : IsLarge b) (h : r ≤ b) (h' : r' ≤ b) {G : (Fin r → ℂ) × (Fin r' → ℂ) → Prop} (g : ElimCardValuationSubringCondition b G)
 include B h h' g
 theorem inrLeCard (c : Fin r') : ElimCardValuationSubringCondition (A 1 b) fun u : Fin r' → ℂ => ∃ v, G (v, u) ∧ u c = 1 := by
   have : mulIdentity (cardGt B) r 0 := ⟨h⟩
@@ -56,7 +56,7 @@ theorem up {v u} (h : zMembership_4 C M 3 1 (v, u)) {p} (m : p ∈ D.X) (e : Ide
   rw [existsMatrixPts] at t
   exact mvPolynomialEqAeval (((C.base 3 three_pos dvd_rfl).1.sep _ m _ n).2 ((((C.base M l.lv.1.1 (expLeNorm l)).1.sep _ m _ n).1 (mvPolynomialEqAeval e s)).imp fun _ =>
     And.imp_left fun k => AdelicGaloisAction.subMembershipLePow (expLeNorm l) k)) (mvPolynomialEqAeval (degreeOfEqMinpoly _) t)
-theorem rtImpl (B : ContainsSpecialLinearImpl b) {M' α} (s : C.r M' ≤ b) (g : ElimCardValuationSubringCondition b (zMembership_4 C M M' α)) {p} (m : p ∈ D.X) {c} (n : C.θ 3 p c ≠ 0) (i j) :
+theorem rtImpl (B : IsLarge b) {M' α} (s : C.r M' ≤ b) (g : ElimCardValuationSubringCondition b (zMembership_4 C M M' α)) {p} (m : p ∈ D.X) {c} (n : C.θ 3 p c ≠ 0) (i j) :
     SubmoduleMatrixCondition ℂ (A 7 b) (totalDegreeEqAeval (C.θ 3) c p) (totalDegreeEqAeval (C.θ M') j (valuationStrictBound D α p) i) := by
   have := l.sz.1
   have : Countable (FlipCondition D.n ℤ) := inferInstanceAs (Countable (Fin D.n → Fin D.n → ℤ))

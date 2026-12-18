@@ -5,7 +5,7 @@ public import P.BinaryFormInterpolation.RationalMapPullbacks.SubErase
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.SubIdentity
 public import P.BinaryFormInterpolation.WeightedFiberHeight.ClogLeLog
 public import P.LocalDegreesAtPrimes.WordMatrices.FullWord
-public import P.BinaryFormInterpolation.NodeTaylorMatrices.DegBound
+public import P.BinaryFormInterpolation.NodeTaylorMatrices.DirectSumBound3
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.ClogDeg
 
 @[expose] public section

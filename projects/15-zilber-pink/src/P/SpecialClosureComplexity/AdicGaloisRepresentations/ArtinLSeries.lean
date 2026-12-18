@@ -1,5 +1,5 @@
 import P.SpecialClosureComplexity.Eigenspaces.GeneralPosition
-import P.SpecialClosureComplexity.AdicRootDecompositions.RelativeInequalityAt
+import P.SpecialClosureComplexity.AdicRootDecompositions.StabilizerIndexBound
 import P.SiegelModularVarieties.ThetaCharacteristicMaps.CanonicalHeights
 
 set_option autoImplicit false
@@ -9,7 +9,7 @@ open Matrix NumberField Module
 open L (MvPolynomialIsHomogeneousCondition)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof MatrixTranslateIsSymmPhaseCases)
 open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition EqvSymCondition)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subringInProof_5 matrixInProof_9 MemLineSpanInclData)
 open InvariantKernel (matrixInProof_8 PlaceValuationIdentityCondition)
 open PureShimura.Top (CastAddCondition SubmoduleForAllDataCondition)
@@ -95,7 +95,7 @@ def MatrixContainsSpecialLinearCondition : Prop := ∀ D : Dt, ∃ c : ℕ, 0 < 
 def PrimeCanonicalHeightsCondition : Prop := ∀ (D : Dt) (l : ℕ) [Fact l.Prime] (g : FlipCondition D.n ℚ_[l]) γ (t : MatrixMvPolynomialCondition D.n ℤ), (∀ j : ℕ, MvPolynomialCardCondition_2 (‖(l : ℚ_[l])‖ ^ j) (g - canonicalHeights_3 (isAlgebraicIff (γ (l ^ j))))) →
   (∀ a b, g *ᵥ a = a → g *ᵥ b = b → ad D.L ℚ_[l] (submoduleMatrixProjectiveVarieties (zeroLocusGt t)) *ᵥ a = 0 → ad D.L ℚ_[l] (submoduleMatrixProjectiveVarieties (zeroLocusGt t)) *ᵥ b = 0 → ad D.L ℚ_[l] a *ᵥ b = 0) →
   MulFinTwoEtaFinTwoTheory.CoeffEvalCondition l γ t
-def SubfieldSubringCondition : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ y U t B, subgroupInProof_4 D y U t B → CoreConditionGeneralPosition D (aevalIdentity_2 D U) → PadicFrobenius.GeneralPositionImpl D (aevalIdentity_2 D U ⊔ algebraMapIdentity_3 D U t) t y ∧
+def SubfieldSubringCondition : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ y U t B, subgroupInProof_4 D y U t B → CoreConditionGeneralPosition D (aevalIdentity_2 D U) → PadicFrobenius.CentralInSubalgebraContainingCentralizer D (aevalIdentity_2 D U ⊔ algebraMapIdentity_3 D U t) t y ∧
   (∃ N ≤ (B + 2) ^ c, D.MatrixSubmoduleCondition (aevalIdentity_2 D U ⊔ algebraMapIdentity_3 D U t) N) ∧ D.aevalEqPolynomial (aevalIdentity_2 D U ⊔ algebraMapIdentity_3 D U t) = aevalIdentity_2 D U ∧
   ∀ x, D.IntegralIdentityLogCondition (aevalIdentity_2 D U ⊔ algebraMapIdentity_3 D U t) x → x ∈ D.submoduleSubmodule (aevalIdentity_2 D U) y
 def SubAevalIdentityCondition {D : Dt} (C : D.BaseBaseIsAlgebraicYData) (y : MatrixMvPolynomialCondition D.n ℝ) (U : CoeffConstantZeroCondition D.n) (t : MatrixMvPolynomialCondition D.n ℤ) {p : ℕ} (v : MatrixSubmoduleArithmeticAction p) (E : ℕ) (x : MatrixMvPolynomialCondition D.n ℝ) (w : ℕ → memPts D.n)
@@ -201,12 +201,12 @@ def ExtArtinLSeriesCondition : Prop := Ext S → MatrixSubalgebraCondition S
 def ExtArtinLSeriesCondition_2 : Prop := Ext S → SubalgebraPrimeCondition_2 S → IsAlgebraicSubmoduleCondition S
 def CasesZeroCondition : Prop := Ext S → AevalIdentitySubmoduleSubmodule → SubsemiringDepSubmoduleCondition S
 def IsProbabilityMeasureCondition : Prop := PrimeValuationPrimesCondition → AevalIdentitySubmoduleSubmodule → NumberFieldSubmoduleCondition S
-def ArtinLSeriesCondition_6 : Prop := EqvSymCondition → SubalgebraPrimeCondition_2 S → AevalIdentitySubmoduleSubmodule → ArtinLSeriesImpl S
+def FrobeniusCongruenceStep : Prop := EqvSymCondition → SubalgebraPrimeCondition_2 S → AevalIdentitySubmoduleSubmodule → ArtinLSeriesImpl S
 def ArtinLSeriesCondition_8 : Prop := EqvSymCondition → AevalIdentitySubmoduleSubmodule → NumberFieldSubmoduleCondition S → IntermediateFieldIsAlgClosed S
 def ArtinLSeriesCondition_10 : Prop := MulFinTwoEtaFinTwoTheory.TopPrimeCondition_2 S → AevalIdentitySubmoduleSubmodule → ForAllDataOverCondition S
 def CoefficientNormFamCondition_2 : Prop := AevalIdentitySubmoduleSubmodule → MatrixSubalgebraCondition S → IsAlgebraicSubmoduleCondition S → R1Impl S
 def ExtSubalgebraCondition_3 : Prop := MatrixSubalgebraCondition S → IsAlgebraicSubmoduleCondition S → SubsemiringDepSubmoduleCondition S → ArtinLSeriesImpl S → IntermediateFieldIsAlgClosed S → ForAllDataOverCondition S → MatrixSubmoduleCondition_7 S
-theorem algebraicIndependentAlgebraic (a : ExtArtinLSeriesCondition S) (b : ExtArtinLSeriesCondition_2 S) (c : CasesZeroCondition S) (d : IsProbabilityMeasureCondition S) (e : ArtinLSeriesCondition_6 S) (f : ArtinLSeriesCondition_8 S) (g : ArtinLSeriesCondition_10 S) (h : CoefficientNormFamCondition_2 S)
+theorem algebraicIndependentAlgebraic (a : ExtArtinLSeriesCondition S) (b : ExtArtinLSeriesCondition_2 S) (c : CasesZeroCondition S) (d : IsProbabilityMeasureCondition S) (e : FrobeniusCongruenceStep S) (f : ArtinLSeriesCondition_8 S) (g : ArtinLSeriesCondition_10 S) (h : CoefficientNormFamCondition_2 S)
     (i : ExtSubalgebraCondition_3 S) (x : Ext S) (r : SubalgebraPrimeCondition_2 S) (t : AevalIdentitySubmoduleSubmodule) : R1Impl S ∧ MatrixSubmoduleCondition_7 S :=
   ⟨h t (a x) (b x r), i (a x) (b x r) (c x t) (e x.ar.2.1 r t) (f x.ar.2.1 t (d x.ar.2.2.2.2.2.2.2 t)) (g x.prodEqZero.2.2.2.2.1 t)⟩
 end PureShimura.GaloisRepresentations

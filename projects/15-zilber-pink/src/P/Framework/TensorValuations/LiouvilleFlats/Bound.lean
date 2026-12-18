@@ -17,11 +17,11 @@ theorem iccIdentity_11 {P : ℕ → Type} (G : ∀ n, IccMaxData (P n)) (o : ∀
       (∀ n p q, ∀ r ∈ Icc (0 : ℝ) 1, π n (H.aMemIntermediateField p q r) = (G n).aMemIntermediateField (π n p) (π n q) r) ∧
       ∀ p q, Tendsto (fun n => (G n).d (π n p) (π n q)) 𝒰 (𝓝 (H.d p q)) := by
   let Q := {x : ∀ n, P n // ∃ b, ∀ n, (G n).d (o n) (x n) ≤ b}
-  obtain ⟨F, hF, -⟩ := TensorValuation.existsTendstoFilter 𝒰 (fun n => (G n).toTensorValuation.comapSubmodule fun q : Q => q.1 n)
+  obtain ⟨F, hF, -⟩ := TensorValuation.existsTendstoFilter 𝒰 (fun n => (G n).toTensorValuation.comap fun q : Q => q.1 n)
     fun ⟨p, b, hb⟩ ⟨q, b', hb'⟩ => ⟨b + b', Eventually.of_forall fun n => by
       have := (G n).addBound_12 (p n) (o n) (q n)
       rw [(G n).orCommEq (p n) (o n)] at this
-      simp only [TensorValuation.comapSubmoduleIdentity_4]
+      simp only [TensorValuation.comapIdentity_4]
       linarith [hb n, hb' n]⟩
   have hg : ∀ (p q : Q) (r : ℝ), r ∈ Icc (0 : ℝ) 1 →
       ∃ b, ∀ n, (G n).d (o n) ((G n).aMemIntermediateField (p.1 n) (q.1 n) r) ≤ b := by

@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.CompactComplexManifolds.Regular
-import P.ShafarevichVarieties.CompactComplexManifolds.ScalarColumnImage
+import P.ShafarevichVarieties.CompactComplexManifolds.SumNormOneApplySq
 
 noncomputable section
 
@@ -58,7 +58,7 @@ theorem actLinMap : BinaryPolynomialSourceConditionSub → CompletionMatrixCondi
     rw [Matrix.mul_one] at e
     rw [e]
     refine (Finset.sum_le_sum (g := fun _ => ((n : ℝ) * c) ^ 2) fun j _ => (reindexFromBlocks _ _).trans ?_).trans (by simp)
-    have e1 : detIdentity (fun i => (1 : Matrix (Fin r) (Fin r) ℂ) i j) = 1 := OfFunCondition.scalarColumnImage j
+    have e1 : detIdentity (fun i => (1 : Matrix (Fin r) (Fin r) ℂ) i j) = 1 := OfFunCondition.sum_norm_one_apply_sq j
     rw [e1, mul_one]
     exact pow_le_pow_left₀ (norm_nonneg _) mulIdentity_16 2
 

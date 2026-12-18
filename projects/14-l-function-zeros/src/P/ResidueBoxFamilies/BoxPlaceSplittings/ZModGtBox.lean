@@ -64,13 +64,13 @@ theorem zModGtBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
     (J' : ∀ α, w.AtTopMeasureCondition sc (e.matrixInProof_10 a Q α) (st' α)) (famZMod_32 : ∀ π, w.AtTopMeasureCondition sc (Q (e.lo π)) (st' (e.lo π)))
     (Z : FamImpl w (Box q)) {d e₁ : ℝ}
     (hle : Le zMod_2 (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t subringInProof_71 fun v =>
-        comapSubmodule (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.productSubmodules fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) Z d)
-    (valuationAlgebraMap_5 : CondSuccCondition (comapSubmodule (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd fixInProof_2 wi)
+        comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) Z d)
+    (valuationAlgebraMap_5 : CondSuccCondition (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd fixInProof_2 wi)
         (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t subringInProof_71 fun v =>
-          comapSubmodule (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.productSubmodules fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+          comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (hMatrixIdentity_15 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
         (famBox_6 e fixInProof_2 (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl)) e₁) :
-    Le zMod_2 (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
-      (toExtLeMatrix 1 e.boxInProof_4 e.mvPowerSeries_5 (distDistBound 1 (e.boxInProof_6 a wi) (comapSubmodule (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z)))
+    Le zMod_2 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+      (toExtLeMatrix 1 e.boxInProof_4 e.mvPowerSeries_5 (distDistBound 1 (e.boxInProof_6 a wi) (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z)))
       (d + 2 * e₁ + ResidueFamilyEstimates.oneInProof sc 3 * Real.sqrt (Fintype.card σ) + 10 / t) := by
   classical
   rcases isEmpty_or_nonempty σ with valuationCondition_93 | hOrderOfIdentity
@@ -95,12 +95,12 @@ theorem zModGtBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterT
     have h1 := actInProof_16 (actInProof_3 (actGt (actGt_3 hle
       (Equiv.ofBijective _ (bijectiveInProof_2 e fixInProof_2 wi))) (e.bijectiveBijectiveIffInjectiveAnd ha wi)) valuationAlgebraMap_5) 1 (e.boxInProof_6 a wi)
     have hn2 : CondSuccCondition (add (distDistBound 1 (e.boxInProof_6 a wi) (aevalIff : FamImpl w (Box (e.matrixInProof_10 a q))))
-        (comapSubmodule (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z))
-        (distDistBound 1 (e.boxInProof_6 a wi) (comapSubmodule (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z)) 0 := by
+        (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z))
+        (distDistBound 1 (e.boxInProof_6 a wi) (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z)) 0 := by
       intro X _
       simp [add, distDistBound, aevalIff, FamImpl.famInProof_4, xIdentity, boxMidIdentityEq]
     have h2 := actInProof_2 (actInProof_6 (mvPolynomialGt_11 ha fixInProof_2 ha2Impl hT hσ hw hwH hHn hMatrixBound hJImpl boxInProof_31 hQ hLogLePow_11 J' famZMod_32)
-      (comapSubmodule (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z)) hn2
+      (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z)) hn2
     have h4 := ActCoeIcoTheory.mvPolynomialGt_24 ha fixInProof_2 ha2Impl hT hσ hQ hLogLePow_11 logMatrix wi J' famZMod_32 (actGt_4 h1 h2)
     have h5 := actInProof_15 h4 h4.1 1 e.boxInProof_4 e.boxInProof_4 (fun u v => zMod_2 v u)
       (fun u => (bijectiveGt (Q := e.matrixInProof_10 a Q) u).1) (fun b c => by

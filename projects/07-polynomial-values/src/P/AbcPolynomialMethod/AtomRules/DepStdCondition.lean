@@ -52,13 +52,13 @@ def DepCondition_8 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovD
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (N : ℕ) (s t : FamElimInrDepNilData dep → ℝ≥0) (ℓ : ℝ), (∀ β, s β ≤ 1 ∧ t β ≤ 1) →
   K.L - K.J / (K.Q : ℝ) ^ 60 ≤ ℓ → ∃ a : toLexInProof K dep × Fin n → ℝ≥0,
     (∀ α j, a (algebraMapIdentity K dep τ α, j) = ((N : ℝ≥0) • G.wt dep s t) (α, j)) ∧ (∀ x, x.1 ∉ Set.range (algebraMapIdentity K dep τ) → a x = 0) ∧
-    valuationLtOne K.S a 0 ≤ N * (K.Q * K.lam) ∧ N * (K.affineHeightImpl (logHeightLeFinrank_2 K dep ∘ algebraMapIdentity K dep τ) (G.wt dep s t) - 2 * K.erImpl 10 * K.lam * K.J) ≤
+    valuationLtOne K.S a 0 ≤ N * (K.Q * K.lam) ∧ N * (K.depthWeightedSum (logHeightLeFinrank_2 K dep ∘ algebraMapIdentity K dep τ) (G.wt dep s t) - 2 * K.erImpl 10 * K.lam * K.J) ≤
       ℓ * singleIdentityLeD K.S (fun x => (a x : ℝ)) fun x => (aevalEqCoeff K dep τ x : ℝ)
 def DepStdCondition_4 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.Std → DepTauCardDepData K dep τ → Nonempty (DepSubmoduleSubgroupEquivDepData K dep τ)
 def DepStdCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.Std → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (finrankBound_7 : List (ι → ℝ≥0)) (M : ℤ), finrankBound_7.length ≤ K.Q → M ≠ 0 →
-  |(M : ℝ)| ≤ Real.exp (K.Q * K.J) → ∃ (q : Nat.Primes) (m : ℕ), ValuationCondition R q m ∧ ¬ ((q : ℕ) : ℤ) ∣ M ∧ ∀ ω ∈ finrankBound_7, R.ScalarColumnImageDepCondition q ω
+  |(M : ℝ)| ≤ Real.exp (K.Q * K.J) → ∃ (q : Nat.Primes) (m : ℕ), ValuationCondition R q m ∧ ¬ ((q : ℕ) : ℤ) ∣ M ∧ ∀ ω ∈ finrankBound_7, R.LocalBoxSumDefectDepCondition q ω
 def DepPrimesCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (q : Nat.Primes) (Z : toLexInProof K dep → submoduleInProof_16) (pt : A.X q) (u : ℤ) (p δ : ℝ),
   (∀ α, Loc (Z α)) → 0 ≤ p → 0 ≤ δ → (∀ (β : FamElimInrDepNilData dep) (i : ℕ), i + 1 ≤ rangeInclusion K τ (G.FamElimInrDepNilData.submatrixIdentity β) → SubgroupEquivSubmoduleCondition Z pt
@@ -81,7 +81,7 @@ def DepPrimesCondition_7 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : Ara
 def DepPrimesCondition_9 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → SubgroupEquivLogCondition K q (fun l => m * rangeInclusion K τ l) (R.mvPolynomialEqAeval q m) R.F
 def DepPrimesCondition_6 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
-  K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → ∀ ω : ι → ℝ≥0, (∀ l, ω l = τ l ∨ ω l = 0) → R.ScalarColumnImageDepCondition q ω →
+  K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → ∀ ω : ι → ℝ≥0, (∀ l, ω l = τ l ∨ ω l = 0) → R.LocalBoxSumDefectDepCondition q ω →
   MatrixDepCondition K q (R.mvPolynomialEqAeval q m) R.F ω (R.subInProof_19 q m ω)
 def DepPrimesCondition_8 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData d n) (dep : ι → ℕ) (τ : ι → ℝ≥0),
   K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ), ValuationCondition R q m → ∀ (ω : ι → ℝ≥0) (z : ι → ℤ) (g : subgroupEquiv), (∀ l, ω l ≠ τ l → z l = 0) →

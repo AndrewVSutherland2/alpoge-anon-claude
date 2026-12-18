@@ -4,7 +4,7 @@ import P.PadicFrobeniusMethod.FrobeniusEigenvalues.LagrangeMemOfMemErase
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.A
+namespace PureShimura.MatrixLieAlgebras.A
 open Matrix Finset Filter Topology PureShimura.SpecialPointFrobenius PureShimura.L Polynomial Complex
 open PadicFrobenius (DetTopCondition_2 DetTopCondition)
 open PadicFrobenius.H (cardEqNatDegree idealSpan_3)
@@ -251,4 +251,4 @@ theorem selSubDep (logLeNatAbs : EncArrCondition) (pl : ValuationSubringComapCon
     simpa [← fun i => (hω _ (submoduleInProof_8 i)).2 σ.symm] using congrArg (Int.cast : ℤ → ℂ) (this σ.symm))) :
       _ ≤ LinearMap.ker (∑ i, (m i : ℂ) • ω (b i))) idealMvPolynomial
 
-end PureShimura.BinaryPolynomialImpl.A
+end PureShimura.MatrixLieAlgebras.A

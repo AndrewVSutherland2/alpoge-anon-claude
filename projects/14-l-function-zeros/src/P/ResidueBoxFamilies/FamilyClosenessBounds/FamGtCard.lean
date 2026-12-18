@@ -69,44 +69,44 @@ private theorem submoduleMatrix_192 {V : MixedSampleSpace → (∀ α, ZMod (q �
 
 private theorem famIdentity_30 {a : σ → ℕ → ℝ → ℝ≥0} {θ : ℝ≥0} (hValuePos_26 : 0 < θ)
     (ζ' : ∀ α, NeZeroFamZModCellData w sc (q' α) (a α)) {V : MixedSampleSpace → (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α))} (hV : IsUniformLocal V) :
-    aevalEqRange w.A.toGaussianGeometry θ ((θ • entropyFiltration w.A.toGaussianGeometry V ⊞₂ (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2)) ⊞₂
+    aevalEqRange w.A.toGaussianGeometry θ ((θ • entropyFiltration w.A.toGaussianGeometry V ⊞₂ (FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2)) ⊞₂
       θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1)) =
-      θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1) ⊞₂ (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) := by
+      θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1) ⊞₂ (FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) := by
   have setoidInProof_19 : Indep (fun o => (V o).1) (fun o => (V o).2) := (LevelLift.indepGt_5 hV).2.2
   have hZu : IsUniformLocal fun o => (V o).1 := (LevelLift.indepGt_5 hV).1
   have hXLeExp : IsUniformLocal fun o => (V o).2 := (LevelLift.indepGt_5 hV).2.1
   have hFV : entropyFiltration w.A.toGaussianGeometry V = entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1) ⊞₂ entropyFiltration w.A.toGaussianGeometry (fun o => (V o).2) :=
     (entropyFiltration_pair_and_orthogonal_of_indep setoidInProof_19).1
-  have hSubmoduleMatrixIdentity_72 : IsFixedByStabilizer (fun o => (V o).2) ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2)) :=
-    (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).fix _ hXLeExp
+  have hSubmoduleMatrixIdentity_72 : IsFixedByStabilizer (fun o => (V o).2) ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2)) :=
+    (FamImpl.pi fun α => (ζ' α).toFamImpl).fix _ hXLeExp
   have hSubmoduleMatrixIdentity_54 : IsFixedByStabilizer (fun o => (V o).2) (θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).2)) :=
     (FamImpl.filterLocal (w := w) θ).fix _ hXLeExp
   have hSubmoduleMatrixEqFix := ShareDistSmulTheory.submoduleMatrixGt hSubmoduleMatrixIdentity_54 hSubmoduleMatrixIdentity_72
   have i1Impl := (matrixIdentity_19 setoidInProof_19.symm hSubmoduleMatrixEqFix).2
   have i2Impl := (matrixIdentity_19 setoidInProof_19.symm hSubmoduleMatrixIdentity_72).2
   have i3Impl := (entropyFiltration_pair_and_orthogonal_of_indep (W := w.A.toGaussianGeometry) setoidInProof_19).2
-  have e1 : θ • entropyFiltration w.A.toGaussianGeometry V ⊞₂ (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) =
+  have e1 : θ • entropyFiltration w.A.toGaussianGeometry V ⊞₂ (FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) =
       θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1) ⊞₂ (θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).2) ⊞₂
-        (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2)) := by
+        (FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2)) := by
     rw [hFV, boxIdentity]
     refine distDistNonnegEq ?_
     rw [matrixIdentity_4, matrixIdentity_4, matrixIdentity_4, matrixIdentity_2, matrixIdentity _ (_ ⊞₂ _), i1Impl, i3Impl, matrixIdentity, i2Impl]
     simp
   have e2 : (θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1) ⊞₂ (θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).2) ⊞₂
-        (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2))) ⊞₂ θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1) =
+        (FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2))) ⊞₂ θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1) =
       (θ + θ) • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1) ⊞₂ (θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).2) ⊞₂
-        (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2)) := by
+        (FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2)) := by
     rw [boxMidIdentityEq (θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1)), distDistNonnegEq, addIdentity_5, boxMidIdentityEq]
     rw [addIdentity_5, matrixIdentity_2, matrixIdentity_2, i1Impl]
     simp
   rw [e1, e2, lamSubmoduleIdentity hZu setoidInProof_19 hSubmoduleMatrixEqFix le_add_self, add_tsub_cancel_right]
   congr 1
-  have hN := CoefficientNets.YTsubAddCancelOfLeTheory.univCard_2 θ θ hValuePos_26 le_rfl (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl) _ hXLeExp
+  have hN := CoefficientNets.YTsubAddCancelOfLeTheory.univCard_2 θ θ hValuePos_26 le_rfl (FamImpl.pi fun α => (ζ' α).toFamImpl) _ hXLeExp
   rw [tsub_self] at hN
   have hN' := dist_le_zero.1 hN
   rw [boxMidIdentityEq]
   refine hN'.trans ?_
-  show (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) ⊞₂ (0 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => id ((V o).2)) = _
+  show (FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) ⊞₂ (0 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => id ((V o).2)) = _
   rw [RadialMetricAction.valueEqZero_3, boxEqTop]
 
 theorem famGtCard_4 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : σ → ℕ → ℝ → ℝ≥0} {θ : ℝ≥0}
@@ -114,8 +114,8 @@ theorem famGtCard_4 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : σ → ℕ →
     (ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (a α)) (ζ' : ∀ α, NeZeroFamZModCellData w sc (q' α) (a α)) (hζ : ∀ α, NeZeroSubmoduleZModData (ζ α))
     (hζ' : ∀ α, NeZeroSubmoduleZModData (ζ' α)) (hq : ∀ α, (q' α : ℝ) * sc.T ^ 4 ≤ q α) (hQ : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α)
     (hLogLePow_11 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ)) (_J : ∀ α, w.AtTopMeasureCondition sc (Q α) (a α)) :
-    CondSuccCondition (famZMod_4 θ q' (distDistBound θ id (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)))
-      (FamImpl.box (FamImpl.filterLocal θ) (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl)) (oneInProof sc 3 * √(Fintype.card σ)) := by
+    CondSuccCondition (famZMod_4 θ q' (distDistBound θ id (FamImpl.pi fun α => (ζ α).toFamImpl)))
+      (FamImpl.box (FamImpl.filterLocal θ) (FamImpl.pi fun α => (ζ' α).toFamImpl)) (oneInProof sc 3 * √(Fintype.card σ)) := by
   intro V hV
   obtain ⟨hZu, hXLeExp, setoidInProof_19⟩ := LevelLift.indepGt_5 hV
   have hIndep_5 : IsUniformLocal fun o => (V o).1 := hZu
@@ -128,12 +128,12 @@ theorem famGtCard_4 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : σ → ℕ →
   have hValuePos_26 : 0 < θ := by
     have : (0 : ℝ) < θ := lt_of_lt_of_le (inv_pos.2 hT0Impl) hθ₀
     exact_mod_cast this
-  set P := (FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y (fun o => zMod_2 (V o).1 (V o).2) with hPdef
-  set P' := (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) with hCoeffInProof_26
+  set P := (FamImpl.pi fun α => (ζ α).toFamImpl).Y (fun o => zMod_2 (V o).1 (V o).2) with hPdef
+  set P' := (FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) with hCoeffInProof_26
   set u := θ • entropyFiltration w.A.toGaussianGeometry V with hudef
-  have hSubmoduleMatrixEqFam_4 : IsFixedByStabilizer (fun o => zMod_2 (V o).1 (V o).2) P := (FamImpl.productSubmodules fun α => (ζ α).toFamImpl).fix _ hIsUnitIdentity
+  have hSubmoduleMatrixEqFam_4 : IsFixedByStabilizer (fun o => zMod_2 (V o).1 (V o).2) P := (FamImpl.pi fun α => (ζ α).toFamImpl).fix _ hIsUnitIdentity
   have hSubmoduleMatrixIdentity_129 : IsFixedByStabilizer V P := IsFixedByStabilizer.mono hSubmoduleMatrixEqFam_4 fun ω ω' h => by rw [h]
-  have hSubmoduleMatrixEqFam_6 : IsFixedByStabilizer (fun o => (V o).2) P' := (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).fix _ hCircleMapIdentity_3
+  have hSubmoduleMatrixEqFam_6 : IsFixedByStabilizer (fun o => (V o).2) P' := (FamImpl.pi fun α => (ζ' α).toFamImpl).fix _ hCircleMapIdentity_3
   have hSubmoduleMatrixIdentity_130 : IsFixedByStabilizer V P' := IsFixedByStabilizer.mono hSubmoduleMatrixEqFam_6 fun ω ω' h => by rw [h]
   have hSubmoduleMatrixEqFam_5 : IsFixedByStabilizer V u := (FamImpl.filterLocal (w := w) θ).fix V hV
   have hZModIdentity_62 : entropyFiltration w.A.toGaussianGeometry (pairVariables (fun o => zMod_2 (V o).1 (V o).2) (fun o => (V o).2)) =
@@ -165,12 +165,12 @@ theorem famGtCard_4 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : σ → ℕ →
       ((FamImpl.filterLocal (w := w) (2 * θ)).fix _ hCircleMapIdentity_3) ((FamImpl.filterLocal (w := w) (2 * θ)).mean _ hIndep_5)
       ((FamImpl.filterLocal (w := w) (2 * θ)).mean _ hCircleMapIdentity_3) rfl
   have hArtinLSeriesIdentity_7 : artinLSeries_68 V ((2 : ℝ≥0) • P') = (2 : ℝ≥0) • P' := by
-    have e : (2 : ℝ≥0) • P' = (FamilyOperations.comapSubmodule Prod.snd FamilyOperations.toFunInvFunMap
-        (FamImpl.smul (2 : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl))).Y V := rfl
+    have e : (2 : ℝ≥0) • P' = (FamilyOperations.comap Prod.snd FamilyOperations.toFunInvFunMap
+        (FamImpl.smul (2 : ℝ≥0) (FamImpl.pi fun α => (ζ' α).toFamImpl))).Y V := rfl
     rw [e]
     exact hZSubmoduleMatrixEq 2 hinj _ V hV hIndepIdentity_28 (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _)
-      ((FamImpl.smul (2 : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl)).fix _ hCircleMapIdentity_3) L2Filtration.valueEqZero_6
-      ((FamImpl.smul (2 : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl)).mean _ hCircleMapIdentity_3) (xIdentity _).symm
+      ((FamImpl.smul (2 : ℝ≥0) (FamImpl.pi fun α => (ζ' α).toFamImpl)).fix _ hCircleMapIdentity_3) L2Filtration.valueEqZero_6
+      ((FamImpl.smul (2 : ℝ≥0) (FamImpl.pi fun α => (ζ' α).toFamImpl)).mean _ hCircleMapIdentity_3) (xIdentity _).symm
   have h2u : IsFixedByStabilizer V ((2 : ℝ≥0) • u) := (submoduleMatrixIsClosed V).1.smul 2 u hSubmoduleMatrixEqFam_5
   have hValueNeZero_24 : IsFixedByStabilizer V ((2 : ℝ≥0) • P) := (submoduleMatrixIsClosed V).1.smul 2 P hSubmoduleMatrixIdentity_129
   have hNaiveHeightEqLog : IsFixedByStabilizer V ((2 : ℝ≥0) • P') := (submoduleMatrixIsClosed V).1.smul 2 P' hSubmoduleMatrixIdentity_130

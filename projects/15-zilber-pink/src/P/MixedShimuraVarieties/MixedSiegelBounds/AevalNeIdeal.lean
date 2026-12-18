@@ -88,7 +88,7 @@ def aevalNeIdeal (t : matrixSymplecticGroup g ℚ) : Lie g := { Submodule.span �
 theorem derivationInProof_88 {t : matrixSymplecticGroup g ℤ} {X : ℝ} (h : ∀ i j, |(t i j : ℝ)| ≤ X) : ThetaFunctions.MatrixDerivationCondition (mulEqDiagonal (aevalNeIdeal (derivationInProof t))) X :=
   Submodule.span_mono (Set.singleton_subset_iff.2 ⟨Submodule.mem_span_singleton_self _, t, rfl, h⟩)
 
-theorem cardSubMul (h1 : coefficientNormImpl) {W : matrixSymplecticGroup g ℝ} {τ : Pt g} (s : SubringIsHomogeneousOneData W) (f : SubIffCondition_2 W τ) {D b : ℝ} (hD : 1 ≤ D) {i j : idealMvPowerSeries_2 g}
+theorem cardSubMul (h1 : ComplexStructureFacts) {W : matrixSymplecticGroup g ℝ} {τ : Pt g} (s : SubringIsHomogeneousOneData W) (f : SubIffCondition_2 W τ) {D b : ℝ} (hD : 1 ≤ D) {i j : idealMvPowerSeries_2 g}
     (k1Impl : ((D • single j i 1 - W) * ofRealIdentity τ).trace = 0) (k3 : ∀ a c, |W a c| ≤ b) :
     |ofRealIdentity τ i j| ≤ Fintype.card (idealMvPowerSeries_2 g) + Fintype.card (idealMvPowerSeries_2 g) * (Fintype.card (idealMvPowerSeries_2 g) * (b * b)) := by
   have k2Impl := submatrixLeTrace h1 s f
@@ -97,10 +97,10 @@ theorem cardSubMul (h1 : coefficientNormImpl) {W : matrixSymplecticGroup g ℝ} 
   rw [← k1Impl, abs_mul, abs_of_pos (one_pos.trans_le hD)] at k2Impl
   have k4 : |(W * W).trace| ≤ Fintype.card (idealMvPowerSeries_2 g) * (Fintype.card (idealMvPowerSeries_2 g) * (b * b)) :=
     (Finset.abs_sum_le_sum_abs (fun a => (W * W) a a) Finset.univ).trans ((Finset.sum_le_card_nsmul _ _ _ fun a _ =>
-      MixedSiegelBounds.ProjectiveVarietiesImpl.spanLeCard_2 k3 k3 a a).trans_eq (nsmul_eq_mul _ _))
+      MixedSiegelBounds.PresentationBounds.spanLeCard_2 k3 k3 a a).trans_eq (nsmul_eq_mul _ _))
   linarith [le_mul_of_one_le_left (abs_nonneg (ofRealIdentity τ i j)) hD, neg_abs_le (W * W).trace, abs_nonneg (ofRealIdentity τ i j)]
 
-theorem logBound_519 {R d N : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (h : d ≤ SiegelOptimalBounds.E 9 R) (h' : (N : ℝ) ≤ SiegelOptimalBounds.E 16 R) :
+theorem logBound_519 {R d N : ℕ} (hR : SiegelOptimalBounds.IsLarge R) (h : d ≤ SiegelOptimalBounds.E 9 R) (h' : (N : ℝ) ≤ SiegelOptimalBounds.E 16 R) :
     (d * Real.log (3 * N) + 2 : ℝ) ^ R ≤ SiegelOptimalBounds.E 17 R := by
   refine le_trans (b := (d * (3 * N) + 2 : ℝ) ^ R) ?_
     (SiegelOptimalBounds.xLeAdd (k := 16) hR (by have := SiegelOptimalBounds.rBound 16 R; have := SiegelOptimalBounds.up (k := 16) h; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (by with_reducible assumption) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.polynomialInProof (by with_reducible assumption) (by positivity) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.evalLePow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.intermediateFieldGt | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulIdentityNatAbs | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.valuationBound_8 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulInvRoot | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvPow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvDiv) | exact SiegelOptimalBounds.Le.ackBound | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ackBound))
@@ -215,7 +215,7 @@ theorem subalgebraBound_20 {M R : ℕ} (G : SiegelOptimalBounds.ValuationConditi
     rintro _ ⟨x, hx, y, hy, rfl⟩
     exact sub_eq_zero.2 (differentiableOnIdentity x (this hx) y (this hy))
 
-theorem wittVectorSingleLe {c : ℝ} (c0 : 0 < c) {R : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (hκ : g ≤ R) (hcR : c⁻¹ ≤ R) {𝔩 : Lie g} {τ : Pt g}
+theorem wittVectorSingleLe {c : ℝ} (c0 : 0 < c) {R : ℕ} (hR : SiegelOptimalBounds.IsLarge R) (hκ : g ≤ R) (hcR : c⁻¹ ≤ R) {𝔩 : Lie g} {τ : Pt g}
     (a3 : IntegralIdentityLogCondition 𝔩 τ) (r' : MatrixIsSymmHermiteHermiteData c τ) {D : ℕ} (e : MatrixSubmoduleCondition (mulEqDiagonal 𝔩) D) (e' : (D : ℝ) ≤ SiegelOptimalBounds.E 17 R)
     (p' : ∀ A ∈ 𝔩, ofRealIdentity τ * toR A = toR A * ofRealIdentity τ) (i j) : |ofRealIdentity τ i j| ≤ SiegelOptimalBounds.E 21 R := by
   obtain ⟨u, u1, primrecGtUnpair⟩ := cBoundImp f.hL1Impl f.frameInProof_10 g c R hR hκ c0 hcR 𝔩 _ D r' ((f.frameInProof_16 g _).2.1 _ a3).1 e
@@ -234,7 +234,7 @@ theorem wittVectorSingleLe {c : ℝ} (c0 : 0 < c) {R : ℕ} (hR : SiegelOptimalB
   generalize SiegelOptimalBounds.E 12 R = x, SiegelOptimalBounds.E 20 R = y, Fintype.card (idealMvPowerSeries_2 g) = z at *
   repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (by with_reducible assumption) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.polynomialInProof (by with_reducible assumption) (by positivity) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.evalLePow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.intermediateFieldGt | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulIdentityNatAbs | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.valuationBound_8 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulInvRoot | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvPow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvDiv) | exact SiegelOptimalBounds.Le.ackBound | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ackBound
 
-theorem algebraMapIdentity {c : ℝ} (c0 : 0 < c) {R : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (hκ : g ≤ R) (hcR : c⁻¹ ≤ R) {𝔥 : Lie g} {τ : Pt g}
+theorem algebraMapIdentity {c : ℝ} (c0 : 0 < c) {R : ℕ} (hR : SiegelOptimalBounds.IsLarge R) (hκ : g ≤ R) (hcR : c⁻¹ ≤ R) {𝔥 : Lie g} {τ : Pt g}
     (h : IntegralIdentityLogCondition 𝔥 τ) (r : MatrixIsSymmHermiteHermiteData c τ) (smImpl : ThetaFunctions.MatrixDerivationCondition (mulEqDiagonal 𝔥) R) : ∃ τ₁, IntegralIdentityLogCondition 𝔥 τ₁ ∧ ∀ γ : submoduleAddSubmonoid g,
       MatrixIsSymmHermiteHermiteData c (arithmeticActionImpl γ.1 τ₁) → ∀ i j, |ofRealIdentity (arithmeticActionImpl γ.1 τ₁) i j| ≤ SiegelOptimalBounds.E 21 R := by
   have liftInProof_8 := cBoundImp f.hL1Impl f.frameInProof_10 g c R hR hκ c0 hcR

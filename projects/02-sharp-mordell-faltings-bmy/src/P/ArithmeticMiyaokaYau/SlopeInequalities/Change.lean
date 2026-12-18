@@ -1,7 +1,7 @@
 import P.EffectiveLogDerivatives.TangentVectorBounds.JumpConst
 import P.PointedCurveHeights.CurvesDiscsAndForms.EffectiveShafarevich
 import P.PointedCurveHeights.CurvesDiscsAndForms.Exists
-import P.PointedCurveHeights.NodalFamilyLemmas.SzpiroCount
+import P.PointedCurveHeights.NodalFamilyLemmas.NodalFamilyFacts
 import P.ArithmeticMiyaokaYau.SlopeInequalities.Arithmetic2
 import P.ArithmeticMiyaokaYau.SlopeInequalities.SubmoduleValuationSubring
 import P.CurvesOverFunctionFields.ChernInequality.DoneNodal

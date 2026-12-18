@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.TowerConstants.SizeMax
 import P.AbcPolynomialMethod.TowerConstants.Below
 
 namespace Arithmetic.TowerConstantsImpl
-open E modularFormCard E.LamIdentityAbcStatementCondition
+open E modularFormCard E.ConstantTowerBounds
 
 def LamIdentityMonicConditionCondition : Prop := ∀ d t : ℕ, 1 ≤ cNePolynomial d t ∧ cNePolynomial d t ≤ 2 ^ (modularFormCard.lamIdentity E.MonicCondition.submoduleInProof_50 d t + 8) ∧ 1 ≤ size d t ∧ size d t ≤ 2 ^ 2 ^ (8 * cNePolynomial d t)
 

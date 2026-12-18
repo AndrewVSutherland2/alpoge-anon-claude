@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.SmoothVarietyCounts.HeightTransfer3
-import P.ShafarevichVarieties.SmoothVarietyCounts.ScalarColumnImage
+import P.ShafarevichVarieties.SmoothVarietyCounts.ExistsMemColonMapNeZero
 import P.ShafarevichVarieties.FlatIntegralModels.Transfer
 set_option autoImplicit false
 

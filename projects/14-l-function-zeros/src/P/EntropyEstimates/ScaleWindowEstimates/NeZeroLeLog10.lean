@@ -77,11 +77,11 @@ theorem submoduleFam {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m N : ℕ} 
     [∀ i, NeZero (Q i)] (J : ∀ α : matrixInProof_2 κ m, FamImpl w (ZMod (Q α.2))) (B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q)
     (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N) (h : IsUniformLocal (pairVariables B X)) :
     (arithmeticSearchHeights (N := N) 𝓔 J).Y X =
-      projFixedByStabilizer X ((FamImpl.productSubmodules J).Y (fun o => zMod_19 1 (B o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B) := by
-  refine (FamImpl.projIdentity_3 (FamilyOperations.distDistBound (1 : ℝ≥0) Prod.fst (FamilyOperations.comapSubmodule (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N =>
-    zMod_19 1 p.1 p.2) zModToFun (FamImpl.productSubmodules J))) B X h).trans ?_
-  show projFixedByStabilizer X ((FamilyOperations.comapSubmodule (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun
-    (FamImpl.productSubmodules J)).Y (pairVariables B X) ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => (pairVariables B X o).1)) = _
+      projFixedByStabilizer X ((FamImpl.pi J).Y (fun o => zMod_19 1 (B o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B) := by
+  refine (FamImpl.projIdentity_3 (FamilyOperations.distDistBound (1 : ℝ≥0) Prod.fst (FamilyOperations.comap (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N =>
+    zMod_19 1 p.1 p.2) zModToFun (FamImpl.pi J))) B X h).trans ?_
+  show projFixedByStabilizer X ((FamilyOperations.comap (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun
+    (FamImpl.pi J)).Y (pairVariables B X) ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => (pairVariables B X o).1)) = _
   rw [one_smul]
   rfl
 
@@ -127,11 +127,11 @@ theorem famSubmodule_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m N : ℕ
   have hd' := hd D hU
   rw [hres] at hd'
   have hs := MatrixDimDimData.distLeSqrt_3 w.A hU ι
-    (a := (FamilyOperations.comapSubmodule (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun P).Y (pairVariables B X))
-    (a₂ := (FamilyOperations.comapSubmodule (fun p : AffineHeightSubfieldCondition (κ := κ) Q₂ × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun P₂).Y (pairVariables V X))
-    ((FamilyOperations.comapSubmodule _ zModToFun P).mean _ hBX) ((FamilyOperations.comapSubmodule _ zModToFun P).fix _ hBX)
-    ((FamilyOperations.comapSubmodule _ zModToFun P₂).mean _ hIndepIffIdentity_44)
-    (by rw [hDV]; exact (FamilyOperations.comapSubmodule _ zModToFun P₂).fix _ hIndepIffIdentity_44) hd' hip
+    (a := (FamilyOperations.comap (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun P).Y (pairVariables B X))
+    (a₂ := (FamilyOperations.comap (fun p : AffineHeightSubfieldCondition (κ := κ) Q₂ × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun P₂).Y (pairVariables V X))
+    ((FamilyOperations.comap _ zModToFun P).mean _ hBX) ((FamilyOperations.comap _ zModToFun P).fix _ hBX)
+    ((FamilyOperations.comap _ zModToFun P₂).mean _ hIndepIffIdentity_44)
+    (by rw [hDV]; exact (FamilyOperations.comap _ zModToFun P₂).fix _ hIndepIffIdentity_44) hd' hip
   rw [hDV] at hs
   exact hs.2.1
 
@@ -200,14 +200,14 @@ theorem neZeroLeLog_7 (hH : NeZeroMeasurableConditionCondition) : ∃ C₀ c₀ 
   have hIndepEqMono_34 : Indep V (pairVariables B' X) := hFilterIdentity.mono (ExportDependsOnTheory.submoduleInjectiveSubmodule V) (fun ω ω' h => by
     simp only [pairVariables, Prod.mk.injEq] at h ⊢
     exact ⟨h.1, h.2.2⟩)
-  have hs₁ := famSubmodule_2 (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.productSubmodules K) hIndepIffIdentity_6 hOneIdentity_15 hIndepIdentity_126
+  have hs₁ := famSubmodule_2 (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.pi K) hIndepIffIdentity_6 hOneIdentity_15 hIndepIdentity_126
     (hK Q hQ (fun i => le_max_left _ _) J B X)
     (hHsnIdentity C c hC₁ hc₁ w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q hQ hLogLePow_11 J B X hIndepIffIdentity_6)
-  have hs₂ := famSubmodule_2 (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.productSubmodules K) hIndepIffIdentity_15 hOneIdentity_15 hIndepEqMono_34
+  have hs₂ := famSubmodule_2 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.pi K) hIndepIffIdentity_15 hOneIdentity_15 hIndepEqMono_34
     (hK Q' hQ' (fun i => le_max_right _ _) J' B' X)
     (hHsnIdentity C c hC₁ hc₁ w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl hMap hS 𝓔 hinj qInProof matrixInProof_955 hLogLePow_15 Q' hQ' hLogLePow_19 J' B' X hIndepIffIdentity_15)
   rw [submoduleFam 𝓔 _ B X hIndepIffIdentity_6, submoduleFam 𝓔 _ B' X hIndepIffIdentity_15]
-  refine (dist_triangle_right _ _ (projFixedByStabilizer X ((FamImpl.productSubmodules K).Y (fun o => zMod_19 1 (V o) (X o)) ⊞₂
+  refine (dist_triangle_right _ _ (projFixedByStabilizer X ((FamImpl.pi K).Y (fun o => zMod_19 1 (V o) (X o)) ⊞₂
     entropyFiltration w.A.toGaussianGeometry V))).trans ?_
   calc _ ≤ 3 / sc.T + 3 / sc.T :=
         add_le_add (hs₁.trans (sqrtBound_58 coefficientNormInProof (realInProof_55 hLogLePow_11 B hBuImpl.1))) (hs₂.trans (sqrtBound_58 coefficientNormInProof (realInProof_55 hLogLePow_19 B' hZModEqBy_2.1)))

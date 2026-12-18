@@ -3191,14 +3191,14 @@ theorem minpolyMemValuationSubring (F : IntermediateField k K) [FiniteDimensiona
   intro i
   let : Algebra (valuationSubringInProof_12 v) K := ((algebraMap F K).comp (algebraMap (valuationSubringInProof_12 v) F)).toAlgebra
   have : IsScalarTower (valuationSubringInProof_12 v) F K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  have constantHImpl : IsIntegral F g := IsIntegral.of_finite F g
+  have argumentInProof_140 : IsIntegral F g := IsIntegral.of_finite F g
   have hV : ∀ V : ValuationSubring K, Set.range (algebraMap (valuationSubringInProof_12 v) K) ⊆ V.toSubring → g ∈ V := by
     intro V hSV
     have hle : valuationSubringInProof_12 v ≤ V.comap (algebraMap F K) := fun a ha => hSV ⟨⟨a, ha⟩, rfl⟩
     by_cases htop : V.comap (algebraMap F K) = ⊤
     · have hint : IsIntegral V g := by
         refine isIntegralInProof_153 ((minpoly F g).map (algebraMap F K))
-          ((minpoly.monic constantHImpl).map _) (fun n => ?_) g ?_
+          ((minpoly.monic argumentInProof_140).map _) (fun n => ?_) g ?_
         · rw [Polynomial.coeff_map]
           have hmem : ((minpoly F g).coeff n) ∈ V.comap (algebraMap F K) := by rw [htop]; trivial
           exact ⟨⟨_, hmem⟩, rfl⟩
@@ -3397,13 +3397,13 @@ theorem existsPlace_5 {m : ℕ} (s : Fin m → K) (hs : AlgebraicIndependent k s
     by_contra hno
     push Not at hno
     apply hg
-    have constantHImpl : IsIntegral F g := Algebra.IsIntegral.isIntegral g
+    have argumentInProof_140 : IsIntegral F g := Algebra.IsIntegral.isIntegral g
     have hl : (minpoly F g).map (algebraMap F K) ∈ Polynomial.lifts (algebraMap (Algebra.adjoin k (Set.range s)) K) := by
       rw [Polynomial.lifts_iff_coeff_lifts]
       intro n
       rw [Polynomial.coeff_map]
       exact ⟨⟨_, hno n⟩, rfl⟩
-    obtain ⟨q, hq, -, hqm⟩ := Polynomial.lifts_and_natDegree_eq_and_monic hl ((minpoly.monic constantHImpl).map _)
+    obtain ⟨q, hq, -, hqm⟩ := Polynomial.lifts_and_natDegree_eq_and_monic hl ((minpoly.monic argumentInProof_140).map _)
     refine ⟨q, hqm, ?_⟩
     rw [← Polynomial.eval_map, hq, Polynomial.eval_map, ← Polynomial.aeval_def]
     exact minpoly.aeval F g

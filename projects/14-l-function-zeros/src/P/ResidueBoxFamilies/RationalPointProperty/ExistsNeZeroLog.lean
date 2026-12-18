@@ -35,7 +35,7 @@ theorem existsNeZeroLog_11 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
   intro B x w sc h η ε Θ m κ kl hMap N R _ hS e q _ _ _ _ _ a _ _ 𝓔 hsh _ v hvImpl
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
-  have hh1Impl : (1 : ℝ) ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) hS.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) hS.scales.hPowLeH
   have hFrameIdentity_4 : (0 : ℝ) < Θ := by linarith [hS.leTransLe]
   have hLogEqLogNonneg_63 : 0 ≤ Real.log Θ := Real.log_nonneg (by linarith [hS.leTransLe])
   have hLogBound_37 : Real.log sc.T ≤ Θ := by

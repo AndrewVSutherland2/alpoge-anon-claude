@@ -3,7 +3,7 @@ import P.PureShimuraBounds.ZariskiClosureBounds.IntermediateFieldCountableCondit
 set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.SubgroupEquivSubCondition
-open PureShimura PureShimura.BinaryPolynomialImpl PureShimura.BinaryPolynomialImpl.W Matrix Module PureShimura.L Filter
+open PureShimura PureShimura.MatrixLieAlgebras PureShimura.MatrixLieAlgebras.W Matrix Module PureShimura.L Filter
 open PureShimura.Lie (Sub)
 
 variable {n c₀ : ℕ} {L : LieLattice n} {K ι : Type} [Field K] [Fintype ι] [DecidableEq ι]

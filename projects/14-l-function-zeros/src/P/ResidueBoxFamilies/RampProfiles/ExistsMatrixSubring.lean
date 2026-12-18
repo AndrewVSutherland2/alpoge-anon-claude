@@ -30,7 +30,7 @@ theorem existsMatrixSubring (hH : NeZeroMeasurableConditionCondition) : ∃ natu
   obtain ⟨cF, hF⟩ := ArtinLSeries.BoxShearEstimates.MeasurableCeilLtSelfPowTheory.existsNeZeroMeasurableCondition hH ce
   refine ⟨cF + 3, fun c hc => ?_⟩
   intro Θ B x w sc h η σ _ q q₁ q₁' q₂ q₃ a b m r k₀ D R o e U δ δ₁ subringInProof_5 neZeroSubring em hy α Q _ hPowBound_80 hQq
-  have hS := hy.isDedekindDomainNeIsIntegral
+  have hS := hy.scales
   have hst := hy.step
   have coefficientNormInProof : 1 ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hT0Impl : 0 < sc.T := by linarith

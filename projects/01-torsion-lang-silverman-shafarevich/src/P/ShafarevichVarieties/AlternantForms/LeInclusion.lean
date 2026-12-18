@@ -26,7 +26,7 @@ theorem bound (fl : SmoothHypersurfaces.PairSpaceCondition) (co : ArithmeticAbel
     (hD : ∀ x, D (algebraMap A' A x) = algebraMap A' A (D' x)) (hF : IsHomogeneousGenCondition n d 0 0 G) :
     ∃ (r : ℕ) (B : ℝ), ∀ (φ : A →ₐ[k] ℂ) (R : ℝ), 1 ≤ R → (∀ i, ‖φ (algebraMap A' A (y i))‖ ≤ R) →
       ‖θ (toAffinePoint (φ : A →+* ℂ) G) (differentiableOnGtFderiv (fun _ : Fin 1 => D) G φ fun _ => 1)‖ ≤ B * R ^ r := by
-  obtain ⟨r, B, constantZeroImpl, h⟩ := fl k A' ι y D' hy
+  obtain ⟨r, B, argumentInProof_141, h⟩ := fl k A' ι y D' hy
   refine ⟨r, √(2 / c) * B, fun φ R R1Impl hR => ?_⟩
   obtain ⟨Φ, h0, h1⟩ := h (φ.comp (IsScalarTower.toAlgHom k A' A)) R R1Impl hR
   obtain ⟨Ψ, rfl, h2⟩ := IsSymmMatrixCondition.lift e hD φ Φ isOpen_ball (fun s hs => ⟨(h1 s hs).1, (h1 s hs).2 e u he
@@ -51,11 +51,11 @@ theorem sq0Impl {p q : ℕ} (a : Fin p → ℕ) (B : Fin p → ℝ) (y : Fin (q 
     (hvImpl : ∀ R : ℝ, 1 ≤ R → (∀ i, ‖y i‖ ≤ R) → v ≤ B b * R ^ a b) : v ^ 2 ≤ (∑ b, |B b|) ^ 2 * ∑ i, ‖y i ^ (∑ b, a b)‖ ^ 2 := by
   obtain ⟨i, hi⟩ := Finite.exists_max fun i => ‖y i‖
   have R1Impl : 1 ≤ ‖y i‖ := by simpa [y0Impl] using hi 0
-  have constantZeroImpl : 0 ≤ ∑ b, |B b| := Finset.sum_nonneg fun _ _ => abs_nonneg _
+  have argumentInProof_141 : 0 ≤ ∑ b, |B b| := Finset.sum_nonneg fun _ _ => abs_nonneg _
   have : v ≤ (∑ b, |B b|) * ‖y i‖ ^ ∑ b, a b := (hvImpl _ R1Impl hi).trans
     (mul_le_mul ((le_abs_self _).trans (Finset.single_le_sum (f := fun b => |B b|) (fun _ _ => abs_nonneg _)
       (Finset.mem_univ b))) (pow_le_pow_right₀ R1Impl (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ b)))
-      (by positivity) constantZeroImpl)
+      (by positivity) argumentInProof_141)
   refine (pow_le_pow_left₀ v0 this 2).trans ?_
   rw [mul_pow, ← norm_pow]
   exact mul_le_mul_of_nonneg_left (Finset.single_le_sum (f := fun i => ‖y i ^ (∑ b, a b)‖ ^ 2) (fun _ _ => by positivity)

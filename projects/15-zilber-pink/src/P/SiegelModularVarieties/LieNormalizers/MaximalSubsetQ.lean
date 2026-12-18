@@ -156,7 +156,7 @@ namespace OptimalSubvarieties.MulIdentityElimBoundCondition
 open NumberField Finset OptimalSubvarieties.MulIdentityElimBoundCondition.MultisetInfinitePlaceHGcardTheory
 open OptimalSubvarieties.ThetaGaloisOrbits (sInfAlg)
 
-theorem binaryPolynomial_3 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField → OptimalSubvarieties.ThetaGaloisOrbits.BinaryPolynomialImpl := by
+theorem binaryPolynomial_3 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField → OptimalSubvarieties.ThetaGaloisOrbits.DetLiouvilleBound := by
   intro hH0 K _ _ G R _ _ _ s d r x A η γ hdegImpl hdetImpl hη hA hx hσ
   classical
   obtain ⟨D, hD⟩ : ∃ D : K, D = A.det := ⟨_, rfl⟩

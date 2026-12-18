@@ -24,13 +24,13 @@ theorem pullUnfold : CardConditionCondition_22 := by
     obtain ⟨P0, rfl⟩ := (hA φ φ).2.2.2.1.2 P
     by_cases hv0Impl : v = 0
     · left; rw [hv0Impl, map_zero]
-    have h1 := ((arithmeticSubmoduleMatrix_87 L K K X X φ).2.2 P0 (arithmeticActionImpl φ P0) rfl).1 v hv0Impl
+    have h1 := ((arithmeticSubmoduleMatrix_87 L K K X X φ).2.2 P0 (mapPlace φ P0) rfl).1 v hv0Impl
     have h2 := hvImpl P0
     rw [P0.valuationIdentityIff hv0Impl] at h2
     right
     simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul] at h2 ⊢
     rw [hP.inv P0]
-    change _ ≤ (arithmeticActionImpl φ P0).valuationIdentity (φ v * X.D (φ X.x) ^ 2)
+    change _ ≤ (mapPlace φ P0).valuationIdentity (φ v * X.D (φ X.x) ^ 2)
     linarith
   have hdegImpl : ((2 : ℤ) • X.K + E).asIdealEqP = 2 * (genusImpl L K : ℤ) - 2 + d := by
     rw [EqnLocallyOpensToBaseData.mLeAdd, EqnLocallyOpensToBaseData.minpolyLeNatDegree, hC.ratFunc_7 L K X, hP.card]

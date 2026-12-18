@@ -233,7 +233,7 @@ structure MvPolynomialEvalCondition_2 : Prop extends MatrixConditionSubmonoidSin
   (repCondition : RepCondition) (colIdentityMemValuationSubring : SubmonoidCondition_10) (J0Impl : EtaleCoordinatesTargetCondition)
 
 structure BinaryPolynomialSourceConditionSub : Prop extends MvPolynomialEvalCondition_2 where
-  (IdealMvPolynomialCondition_5 : SubmonoidModelCondition_4) (hMap_34 : TopGrpOverCondition) (K1 : CommuteGrpOverCondition) (BinaryPolynomialImpl : SourceCondition) (subIff : SourceRepCondition) (ModelSpecCondition : DepCondition_15) (Vleft : SubmonoidCondition_9)
+  (IdealMvPolynomialCondition_5 : SubmonoidModelCondition_4) (hMap_34 : TopGrpOverCondition) (K1 : CommuteGrpOverCondition) (exists_isometric_pullback : SourceCondition) (subIff : SourceRepCondition) (ModelSpecCondition : DepCondition_15) (Vleft : SubmonoidCondition_9)
 
 structure TruncCarrier : Prop where
   A0Impl : NormedAddCommGroupNormedSpace_18
@@ -297,7 +297,7 @@ structure TruncCarrier : Prop where
   GcdCondition_2 : MvPolynomialEvalCondition_2 → ProjectiveVarietiesCondition_52
   hMap_34 : MvPolynomialEvalCondition_2 → TopGrpOverCondition
   K1 : MvPolynomialEvalCondition_2 → CommuteGrpOverCondition
-  BinaryPolynomialImpl : MvPolynomialEvalCondition_2 → SourceCondition
+  exists_isometric_pullback : MvPolynomialEvalCondition_2 → SourceCondition
   subIff : MvPolynomialEvalCondition_2 → SourceCondition → SourceRepCondition
   ModelSpecCondition : MvPolynomialEvalCondition_2 → SourceRepCondition → DepCondition_15
   Vleft : MvPolynomialEvalCondition_2 → SubmonoidCondition_9
@@ -362,8 +362,8 @@ theorem TruncCarrier.chartAtUniv (R : TruncCarrier) (o : CramerGeneratesSolution
 
 theorem TruncCarrier.matrixAckMembership (R : TruncCarrier) (o : CramerGeneratesSolutionsGlobalData) : PostCarrier :=
   have c := R.calc o
-  have p3Impl := R.subIff c (R.BinaryPolynomialImpl c)
-  have h : BinaryPolynomialSourceConditionSub := ⟨c, R.chartAtUniv o, R.hMap_34 c, R.K1 c, R.BinaryPolynomialImpl c, p3Impl, R.ModelSpecCondition c p3Impl, R.Vleft c⟩
+  have p3Impl := R.subIff c (R.exists_isometric_pullback c)
+  have h : BinaryPolynomialSourceConditionSub := ⟨c, R.chartAtUniv o, R.hMap_34 c, R.K1 c, R.exists_isometric_pullback c, p3Impl, R.ModelSpecCondition c p3Impl, R.Vleft c⟩
   have t2 := R.T2Impl h (R.T1 h)
   have c3Impl := R.fEqFinrank o.M0 o.M1Impl o.NumberFieldValuationCondition o.NumberFieldValuationCondition_2 (R.C0 R.A1 o.M0)
   ⟨h, R.OfFunCondition h, R.OfFunCondition_2 h, R.depCondition h (R.Vright h) (R.MvPolynomialHasSumCondition h) (R.ContainsSpecialLinearCardCondition_9 h), R.valuationSubringInProof_15 h t2, t2, R.C1 o.M0, R.C2Impl o.M1Impl o.NumberFieldValuationCondition_2, c3Impl,

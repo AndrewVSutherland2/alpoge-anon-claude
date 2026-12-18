@@ -18,11 +18,11 @@ structure FinSubfieldOverData (f : ProjectiveDynamics.MvPolynomialIsHomogeneousA
   all : ∃ s₀, ∀ s, ∃ j ≤ D, casesZero^[j] s₀ = s
   le : ∀ s, (C s).e ≤ D
   differentiableOnGtEval : ∀ s, logDet (C s)
-  co : ∀ s, ∃ O z, submoduleMatrix_2 (C s) O ∧ LstSubgroupCondition (C s) O z ∧ ∃ j ≤ a, O.AlgebraMapCondition_3 (C s).y (up (f.arithmeticActionImpl^[j] x))
+  co : ∀ s, ∃ O z, submoduleMatrix_2 (C s) O ∧ LstSubgroupCondition (C s) O z ∧ ∃ j ≤ a, O.AlgebraMapCondition_3 (C s).y (up (f.evalVec^[j] x))
 def NumberFieldSubmoduleCondition : Prop := ∀ δ (δ0 : 0 < δ), ∃ c : ℕ, ∀ (K : Type) [Field K] [NumberField K] (f : ProjectiveDynamics.MvPolynomialIsHomogeneousAlgebraic K δ) (D : ℕ) (x : MvPolynomialCarrier K 2),
-  x ≠ 0 → ¬ f.submoduleInProof_22 x → ¬ GeneralPositionImpl D {y | ∃ j ≤ c * D ^ c, y = f.arithmeticActionImpl^[j] x} → Nonempty (FinSubfieldOverData f δ0 D (c * D ^ c) x)
+  x ≠ 0 → ¬ f.submoduleInProof_22 x → ¬ GeneralPositionImpl D {y | ∃ j ≤ c * D ^ c, y = f.evalVec^[j] x} → Nonempty (FinSubfieldOverData f δ0 D (c * D ^ c) x)
 def specialisesElim {σ : Type} (casesZero : σ → σ) {e : σ → ℕ} (ψ : ∀ s, ProjectiveDynamics.EncPrimrecCondition K 1 (e s)) (z : σ × MvPolynomialCarrier K 1) : σ × MvPolynomialCarrier K 1 :=
-  (casesZero z.1, (ψ z.1).arithmeticActionImpl z.2)
+  (casesZero z.1, (ψ z.1).evalVec z.2)
 def numberFieldInProof {σ : Type} (T : σ × MvPolynomialCarrier K 1 → σ × MvPolynomialCarrier K 1) (δ : ℕ) (s : σ) (ε : ℝ) : Set (MvPolynomialCarrier K 1) :=
   {t | t ≠ 0 ∧ ∃ C : ℝ, ∀ n, ht (T^[n] (s, t)).2 ≤ ε * (δ : ℝ) ^ n + C}
 def NumberFieldGeneralPositionCondition_2 : Prop := ∀ δ, 2 ≤ δ → ∃ c : ℕ, ∀ (K : Type) [Field K] [NumberField K] (σ : Type) [Finite σ] (casesZero : σ → σ) (e m : σ → ℕ)

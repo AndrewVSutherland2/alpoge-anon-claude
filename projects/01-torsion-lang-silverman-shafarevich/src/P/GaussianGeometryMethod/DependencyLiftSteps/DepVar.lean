@@ -103,7 +103,7 @@ theorem depVar : DepConditionCondition_15 := by
     obtain ⟨β, hβ⟩ := hw.2
     have hq4 := sumBound_64 (fun l => (hS.hDepPos l).2) K.S.κ K.S.hValueNonneg_3 s t β hβ
     rw [hvdef, Real.coe_toNNReal _ (sq_nonneg _), transvectionInProof_6]
-    obtain ⟨k1Impl, -⟩ := hK.zilberPinkHeightsIdentity
+    obtain ⟨k1Impl, -⟩ := hK.kappa_bounds
     linarith
   have hv0Impl : (0 : ℝ) < v := lt_of_lt_of_le (by positivity) hvImpl
   have hValuationEqZeroLtIff_3 : 0 < v := by exact_mod_cast hv0Impl

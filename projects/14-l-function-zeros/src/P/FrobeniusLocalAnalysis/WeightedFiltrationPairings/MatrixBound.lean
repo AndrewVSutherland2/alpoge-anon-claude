@@ -72,7 +72,7 @@ theorem powBoundInProof_1389 (E : LocalResolutionData L) {M : ℝ} {κ : ℕ} (h
 end RLeInvMulLeIffTheory
 
 open RLeInvMulLeIffTheory in
-theorem matrixBound_123 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem matrixBound_123 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
     conePairing (E.S.polynomialIdentity F.p) (E.S.polynomialIdentity F.spanUniv_3) ≤ radius F.spanUniv_3 ^ 2 + (E.Z ^ k)⁻¹ ∧ radius F.spanUniv_3 ^ 2 ≤ conePairing F.p F.spanUniv_3 + (E.Z ^ k)⁻¹ := by
   intro κ k
   obtain ⟨k', c₁, h₁⟩ := matrixLeSum_3 (L := L) (κ + 1) (k + 1)

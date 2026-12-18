@@ -100,11 +100,11 @@ theorem sideBound_9 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
     SearchProcedureCarrier C cp A₁ a x η n m side subringMvPolynomial_2 A r k₀ N₀ κ N' N'' eq' e₁ e₁' eq₂ e₃ carrierInProof_14 hOneNeZero hOrder_17 nEq_2 →
     ∀ (T h Y E ρ o ε U δ : ℝ), LogAckBoundSideData padicIntDistinct B x a n T h Y E ρ o ε U δ →
       ((N' : ℝ) * (h * (L * (r + 1) * N₀ * κ * (r + 1)) * m * (eq' * Real.log 2) +
-        h * (L * (r + 1) * N₀ * κ * (r + 1)) * artinLSeries_9 C n (X₁ C n m r side E ε) + T ^ c) ≤ h * T / 2) ∧
+        h * (L * (r + 1) * N₀ * κ * (r + 1)) * nextX C n (X₁ C n m r side E ε) + T ^ c) ≤ h * T / 2) ∧
       (h * (L * (r + 1) * N₀ * κ * N' * (r + 1)) * m * (eq₂ * Real.log 2) +
-        h * (L * (r + 1) * N₀ * κ * N' * (r + 1)) * artinLSeries_9 C n (artinLSeries_9 C n (X₁ C n m r side E ε)) ≤ h * T) ∧
+        h * (L * (r + 1) * N₀ * κ * N' * (r + 1)) * nextX C n (nextX C n (X₁ C n m r side E ε)) ≤ h * T) ∧
       ((N'' : ℝ) * (10 * (h * (L * (r + 1) * N₀ * κ * N' * (r + 1)) * m * (eq₂ * Real.log 2) +
-        h * (L * (r + 1) * N₀ * κ * N' * (r + 1)) * artinLSeries_9 C n (artinLSeries_9 C n (X₁ C n m r side E ε)) + T ^ c)) ≤
+        h * (L * (r + 1) * N₀ * κ * N' * (r + 1)) * nextX C n (nextX C n (X₁ C n m r side E ε)) + T ^ c)) ≤
         h * T ^ 2 / 10 ^ 9) := by
   intro C cp ϑ A₁ a c
   obtain ⟨x₀, hx₀⟩ := sideBound C cp ϑ A₁ a
@@ -184,17 +184,17 @@ theorem sideBound_9 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
     calc C * (((m : ℝ) + 1) / ((r : ℝ) + 1)) * (E + (n : ℝ) ^ 2 + ε * n * ((side : ℝ) * Real.log 2) ^ 2 + 1)
         ≤ x * (4 * x ^ 3) := mul_le_mul hCr hb hb0Impl x0.le
       _ = 4 * x ^ 4 := by ring
-  have hValuePos_32 : ∀ X Z : ℝ, X ≤ Z → 0 ≤ Z → artinLSeries_9 C n X ≤ x * (Z + x ^ 2) := by
+  have hValuePos_32 : ∀ X Z : ℝ, X ≤ Z → 0 ≤ Z → nextX C n X ≤ x * (Z + x ^ 2) := by
     intro X Z hXZ hZImpl
-    unfold artinLSeries_9
+    unfold nextX
     calc C * (X + (n : ℝ) ^ 2) ≤ C * (Z + x ^ 2) := mul_le_mul_of_nonneg_left (by linarith) hC0Impl
       _ ≤ x * (Z + x ^ 2) := mul_le_mul_of_nonneg_right hValueNonneg_34 (add_nonneg hZImpl (sq_nonneg x))
-  have hHahnSeriesIdentity : artinLSeries_9 C n (X₁ C n m r side E ε) ≤ 5 * x ^ 5 := by
+  have hHahnSeriesIdentity : nextX C n (X₁ C n m r side E ε) ≤ 5 * x ^ 5 := by
     have h1 := hValuePos_32 _ _ hX1 (mul_nonneg (by norm_num) (pow_nonneg x0.le 4))
     have h2 : x * (4 * x ^ 4 + x ^ 2) = 4 * x ^ 5 + x ^ 3 := by ring
     have h3 : x ^ 3 ≤ x ^ 5 := pow_le_pow_right₀ x1 (by norm_num)
     linarith
-  have hOneIdentity_12 : artinLSeries_9 C n (artinLSeries_9 C n (X₁ C n m r side E ε)) ≤ 6 * x ^ 6 := by
+  have hOneIdentity_12 : nextX C n (nextX C n (X₁ C n m r side E ε)) ≤ 6 * x ^ 6 := by
     have h1 := hValuePos_32 _ _ hHahnSeriesIdentity (mul_nonneg (by norm_num) (pow_nonneg x0.le 5))
     have h2 : x * (5 * x ^ 5 + x ^ 2) = 5 * x ^ 6 + x ^ 3 := by ring
     have h3 : x ^ 3 ≤ x ^ 6 := pow_le_pow_right₀ x1 (by norm_num)

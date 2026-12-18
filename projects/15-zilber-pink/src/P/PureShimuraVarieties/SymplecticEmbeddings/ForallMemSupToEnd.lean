@@ -6,7 +6,7 @@ import P.SiegelSubdomainBounds.SiegelReductionTheory.CoefficientNorm
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.intermediateFieldAlgebraicNumbers_2
+namespace PureShimura.MatrixLieAlgebras.intermediateFieldAlgebraicNumbers_2
 section
 open LieAlgebra LieModule
 open Module (End)
@@ -461,4 +461,4 @@ theorem factorialBoundSubset (S : EvenAevalIdentityValuationData) : CompleteSpac
       ((Submodule.forall_mem_sup _ _).2 fun a p b q => show _ * matrixInProof_30 ρ' ℂ _ = matrixInProof_30 ρ' ℂ _ * _ from ?_) (sl p)
     rw [matrixEqOfId, ← map_mul, ← map_mul, map_add, r1 a p, r2 b q, zero_add, cm b q]
 
-end PureShimura.BinaryPolynomialImpl.intermediateFieldAlgebraicNumbers_2
+end PureShimura.MatrixLieAlgebras.intermediateFieldAlgebraicNumbers_2

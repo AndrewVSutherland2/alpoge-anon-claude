@@ -102,14 +102,14 @@ theorem idealEqLog {S : Set (Pt (g + r))} (h : D.EncArrTopEncData S N) {q : Pt (
   obtain ⟨h, h1, h2⟩ := ms _ _ N red a' (t1 N z)
   have dt : existsMvPolynomialIdeal (fun x => (h x.1 x.2.1 x.2.2 : ℂ)) = integralBound lieInProof_140 := (congrArg (Submodule.span ℂ <| Set.range ·)
     (funext fun k => Matrix.ext fun i j => (Rat.cast_intCast _).symm)).trans h2.symm
-  have zilberPinkConjectureEqToL : mvPolynomialEqAdjoin (fun x => h x.1 x.2.1 x.2.2) = arithmeticActionImpl γ.1 '' submoduleSubmodule 𝔥 x := by
+  have argumentInProof_167 : mvPolynomialEqAdjoin (fun x => h x.1 x.2.1 x.2.2) = arithmeticActionImpl γ.1 '' submoduleSubmodule 𝔥 x := by
     rw [(t x a.1).2.2.1, mvPolynomialEqAdjoin, dt]
     exact Set.ext fun y => ⟨fun b => a'.submoduleSubmoduleIff.2 ⟨b.1, a'.2.1, b.2⟩, fun b => ⟨b.1, (a'.submoduleSubmoduleIff.1 b).2.2⟩⟩
   refine ⟨δ, hδ, fun x => h x.1 x.2.1 x.2.2, Fintype.mem_piFinset.2 fun x => Finset.mem_Icc.2 (abs_le.1 (by
-    exact_mod_cast h1 x.1 x.2.1 x.2.2)), arithmeticActionImpl γ.1 x, i, red, zilberPinkConjectureEqToL.ge ⟨x, yMemSubmoduleSubmodule _ a.1, rfl⟩, dt ▸ integralBound_16 l _ a', ?_, ?_⟩
+    exact_mod_cast h1 x.1 x.2.1 x.2.2)), arithmeticActionImpl γ.1 x, i, red, argumentInProof_167.ge ⟨x, yMemSubmoduleSubmodule _ a.1, rfl⟩, dt ▸ integralBound_16 l _ a', ?_, ?_⟩
   · rw [← arithmeticActionIdentity G l hγ (baseVarInProof_3 l i) a.1]
     exact OptimalSubvarieties.C.mulNeZeroSmulSmul (invNeZeroSmulSmul (((submoduleInProof_8.mem _).1 e1).2 x a.1)) (((submoduleInProof_8.mem _).1 m).2 x a.1)
-  · rw [zilberPinkConjectureEqToL, Set.image_image, Set.image_congr fun y (h : y ∈ submoduleSubmodule 𝔥 x) => (arithmeticActionIdentity G l hγ (baseVarInProof_3 l i) h.1).symm]
+  · rw [argumentInProof_167, Set.image_image, Set.image_congr fun y (h : y ∈ submoduleSubmodule 𝔥 x) => (arithmeticActionIdentity G l hγ (baseVarInProof_3 l i) h.1).symm]
     symm
     refine Set.Subset.antisymm (OptimalSubvarieties.C.equivMulRight G l (fun _ h => h.1) ?_) (OptimalSubvarieties.C.equivMulRight G l ?_ fun y hy =>
       ⟨_, inv_mem m, _, ⟨y, hy, rfl⟩, (arithmeticActionIdentity_2 G l (baseVarInProof_2 l m) hy.1).symm⟩) <;> rintro _ ⟨y, hy, rfl⟩

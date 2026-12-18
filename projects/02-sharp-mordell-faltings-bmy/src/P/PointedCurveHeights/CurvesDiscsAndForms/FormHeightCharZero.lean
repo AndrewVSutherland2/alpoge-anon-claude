@@ -120,7 +120,7 @@ private theorem effectiveFormInlIdentity [Algebra k ℂ] {n d : ℕ} {R : Subalg
     (y : Fin (d + 2) → K) {s : K} {e : ℕ} {C : ℝ} (hp : U.p = MvPolynomialAevalCondition.inlIdentity ξ) (hmodImpl : U.MvPolynomialEvalCondition_3 (MvPolynomialAevalCondition.val s))
     (hNeInProof : U.Ω.Nonempty) (hs : ∀ φ : MvPolynomialAevalCondition R, φ.val s ≠ 0) (hy : ∀ φ : MvPolynomialAevalCondition R, 1 ≤ detIdentity (φ.inlIdentity y))
     (hC : ∀ φ : MvPolynomialAevalCondition R, ‖φ.val s‖ ^ 2 * (1 + detIdentity (φ.inlIdentity ξ)) ≤ C * detIdentity (φ.inlIdentity y) ^ e) :
-    U.EffectiveFormImpl ((e : ℝ) • maxLeRange (MvPolynomialAevalCondition.inlIdentity y) - U.α) := by
+    U.IsEffective ((e : ℝ) • maxLeRange (MvPolynomialAevalCondition.inlIdentity y) - U.α) := by
   classical
   refine ⟨1, one_pos, U.Ω.indicator (MvPolynomialAevalCondition.val s), ⟨fun O σ hσ => ?_, fun x hx => indicator_of_notMem hx _, C,
     fun x hx => ?_⟩, ?_⟩
@@ -173,7 +173,7 @@ theorem formHeightCharZero : ContainsSpecialLinearMatrixCondition_4 := by
     have hindep := (hFrame_77 k K (n + 1) R U A.submonoidEndRes (y ∘ bAImpl) A.D hU (fun i => hyR _) hjacImpl (ht 0)).1
     have hpos := hPos n d (MvPolynomialAevalCondition R) U (MvPolynomialAevalCondition.inlIdentity y) (A.expBound U c) bAImpl hU.dimKer hU.valueNeZero_103.isOpen elimInProof_171.1 hindep hInlIdentityIdentity_2
     obtain ⟨C, hC⟩ := detIdentityBound_8 A hU.normLeEval hyR hElimIdentity_2.1 (ht 1) hdom
-    have hbig : U.EffectiveFormImpl ((e : ℝ) • maxLeRange (MvPolynomialAevalCondition.inlIdentity y) - U.α) :=
+    have hbig : U.IsEffective ((e : ℝ) • maxLeRange (MvPolynomialAevalCondition.inlIdentity y) - U.α) :=
       effectiveFormInlIdentity U A.submonoidEndRes y hU.proj (hU.detIdentityZeroLeOne s (ht 1)) hU.dimKer.2.nonempty
         (fun φ => valuationNeZero φ (ht 1) (ht 2) hs) (oneLeDetIdentity_2 hy1) hC
     obtain ⟨h, hh, hNeInProof⟩ := hCastNonnegIdentity_30 (n + 1) d e (MvPolynomialAevalCondition R) U (MvPolynomialAevalCondition.inlIdentity y) (A.expBound U c) bAImpl hU.dimKer elimInProof_171.1 hindep hInlIdentityIdentity_2

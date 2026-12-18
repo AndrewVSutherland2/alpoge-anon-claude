@@ -44,7 +44,7 @@ theorem constInProof_3 {P : T.Pt L} {x : Fin (r + 1) → L} (h : T.SrcCompatAeva
   simp only [Pi.smul_apply, smul_eq_mul]
   field_simp
 
-theorem oneNeZeroInProof_3 {P : T.Pt L} {j : Fin (r + 1)} {v : Fin (r + 1) → L} (h : T.RelativeInequalityAt P j v) : T.SrcCompatAevalIffTgtData P v := by
+theorem oneNeZeroInProof_3 {P : T.Pt L} {j : Fin (r + 1)} {v : Fin (r + 1) → L} (h : T.HasChartCoords P j v) : T.SrcCompatAevalIffTgtData P v := by
   simpa using MvPolynomialLawCondition.quotientInProof T h one_ne_zero
 
 theorem uDistinct_2 {P : T.Pt L} {x y : Fin (r + 1) → L} (hx : T.SrcCompatAevalIffTgtData P x) (hy : T.SrcCompatAevalIffTgtData P y) :

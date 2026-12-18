@@ -43,7 +43,7 @@ theorem expIdentity_201 (h : y ∈ pts L) (e : ∀ x, j * r x - r x * j = (2 : �
   exact this
 end
 
-theorem posDefEqMatrix (w : BinaryPolynomialImpl.LieAlgebraIsKillingCondition) (h : y ∈ pts L) (relIndexNeZero : Function.Injective r) (normLeC : ∀ x z, r (ad L ℝ x *ᵥ z) = r x * r z - r z * r x)
+theorem posDefEqMatrix (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (h : y ∈ pts L) (relIndexNeZero : Function.Injective r) (normLeC : ∀ x z, r (ad L ℝ x *ᵥ z) = r x * r z - r z * r x)
     {v₀ : MatrixMvPolynomialCondition m ℂ} (injectiveIdentity : ∀ v, ∃ A ∈ Algebra.adjoin ℂ (Set.range fun x => SymplecticEmbeddings.matrixInProof_178 (r x)), A *ᵥ v₀ = v)
     (sp : ∀ A ∈ Algebra.adjoin ℂ (Set.range fun x => SymplecticEmbeddings.matrixInProof_178 (r x)), A *ᵥ v₀ = 0 → A = 0) :
     ∃ H : FlipCondition m ℝ, H.PosDef ∧ ∀ x, (r x)ᵀ * H = -(H * r (matrixInProof_21 L y *ᵥ x)) :=
@@ -104,7 +104,7 @@ theorem push (ι : 𝒜 →ₐ[ℝ] FlipCondition m ℝ) {H : FlipCondition k �
     rw [conjTranspose_eq_transpose_of_trivial, ← Matrix.mul_assoc, ← Matrix.mul_assoc, pl, Matrix.mul_assoc (p i), this,
       Matrix.mul_assoc _ (p i)ᵀ, ← transpose_mul, pl, transpose_mul, Matrix.mul_neg, Matrix.neg_mul, ← Matrix.mul_assoc, ← Matrix.mul_assoc]
 end
-theorem subIff_2 (w : BinaryPolynomialImpl.LieAlgebraIsKillingCondition) (h : y ∈ pts L) (relIndexNeZero : Function.Injective r) (normLeC : ∀ x z, r (ad L ℝ x *ᵥ z) = r x * r z - r z * r x) :
+theorem subIff_2 (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (h : y ∈ pts L) (relIndexNeZero : Function.Injective r) (normLeC : ∀ x z, r (ad L ℝ x *ᵥ z) = r x * r z - r z * r x) :
     ∃ G : FlipCondition m ℝ, G.PosDef ∧ ∀ x, r (matrixInProof_21 L y *ᵥ x) * G = -(G * (r x)ᵀ) := by
   let 𝒜 := Algebra.adjoin ℝ (Set.range r)
   let b := finBasis ℝ 𝒜
@@ -162,7 +162,7 @@ theorem vEqZero_45 (h : y ∈ pts L) {A G : FlipCondition m ℝ} (ar : ∀ x, A 
   rw [sumIffAeval h] at t'
   rw [transpose_mul, transpose_zero] at t
   linear_combination (norm := noncomm_ring) G * (c.E 0)ᵀ * t' - G * t * Q - G * t'' * r x - i * c.E 0 * r x - z x
-theorem sMemEval (w : BinaryPolynomialImpl.LieAlgebraIsKillingCondition) (h : y ∈ pts L) (relIndexNeZero : Function.Injective r) (normLeC : ∀ x z, r (ad L ℝ x *ᵥ z) = r x * r z - r z * r x)
+theorem sMemEval (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) (h : y ∈ pts L) (relIndexNeZero : Function.Injective r) (normLeC : ∀ x z, r (ad L ℝ x *ᵥ z) = r x * r z - r z * r x)
     {A S : FlipCondition m ℝ} {ω : FlipCondition n ℝ} (ar : ∀ x, A * r x = r x * A) (inlEqZero : ∀ x, r (ω *ᵥ x) = A * A * r x) (inrEqOne : ω * matrixInProof_21 L y = matrixInProof_21 L y * ω)
     (ae : A * E = E * A) (eeImpl : E * E = E) (k : ∀ P, P * A = A * P → (∀ x, P * r x = r x * P) → P * E = E * P ∧
       (E * P = 0 → P = 0) ∧ ((∀ x, r x * P = 0) → P = 0)) (a0 : ∀ v, A *ᵥ v = 0 → v = 0) (s1 : Sᵀ = S)
@@ -217,7 +217,7 @@ theorem sMemEval (w : BinaryPolynomialImpl.LieAlgebraIsKillingCondition) (h : y 
   rw [← mulVec_mulVec, g, mulVec_smul, dotProduct_smul, smul_eq_mul] at this
   exact (mul_pos_iff_of_pos_right (p1.dotProduct_mulVec_pos d)).1 this
 
-theorem aIdentity (w : BinaryPolynomialImpl.LieAlgebraIsKillingCondition) : FixedLocusForms.MatrixPosDefCondition_3 := by
+theorem aIdentity (w : MatrixLieAlgebras.LieAlgebraIsKillingCondition) : FixedLocusForms.MatrixPosDefCondition_3 := by
   rintro D m ρ ψ a y z t e ⟨cut, ⟨pr, a0⟩, hcAnd, -, -, sub⟩
   have h := yMemPts cut.existsMvPolynomialIdeal.2.2.2
   obtain ⟨c1, -, c3Impl, ofNatCond, ofNatCond_2, dvdRflAlg, ω, dvdRflMk, htFinrankBound, -⟩ := pr.cm

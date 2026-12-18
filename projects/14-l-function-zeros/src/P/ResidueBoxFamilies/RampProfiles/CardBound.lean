@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.RampProfiles.BigOperatorsElim
+public import P.ResidueBoxFamilies.RampProfiles.MiddleShifts
 public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
@@ -32,7 +32,7 @@ theorem sideEqMatrix {h η : ℝ} {m r : ℕ} {Λ : Type} [Fintype Λ] [Decidabl
     (E : ℝ) (hf : ∀ ℓ k, f ℓ k ≤ m) (hr : r < m) :
     matrixMatrix_3 h η m f (fun s => if s = 0 then e₀ else side) E =
       h * (∑ α : DerivationParCondition m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (artinLSeries_20 f α)) η m 0 (logInProof_3 η)) * (side * Real.log 2) +
-        h * (∑ i : ArtinLSeriesCarrier m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (elimInProof_38 f (Sum.inr i))) η m 0 (logInProof_3 η)) *
+        h * (∑ i : MiddleShifts m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (elimInProof_38 f (Sum.inr i))) η m 0 (logInProof_3 η)) *
           (side * Real.log 2) +
         h * Fintype.card (Λ × Fin (m + 1)) * E := by
   have hSubringIdentityNeValuation : ∀ α : Λ × Fin (m + 1), MatrixInProof.wt (matrixInProof_106 m f α) η m 0 (logInProof_3 η) *
@@ -66,14 +66,14 @@ theorem sideEqMatrix {h η : ℝ} {m r : ℕ} {Λ : Type} [Fintype Λ] [Decidabl
     rfl
   have hD : ∑ α ∈ Finset.univ.filter (fun α : Λ × Fin (m + 1) => 1 ≤ (α.2 : ℕ) ∧ (α.2 : ℕ) + r < m),
       MatrixInProof.wt (matrixInProof_106 m f α) η m 0 (logInProof_3 η) * (side * Real.log 2) =
-      (∑ i : ArtinLSeriesCarrier m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (elimInProof_38 f (Sum.inr i))) η m 0 (logInProof_3 η)) * (side * Real.log 2) := by
+      (∑ i : MiddleShifts m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (elimInProof_38 f (Sum.inr i))) η m 0 (logInProof_3 η)) * (side * Real.log 2) := by
     rw [Finset.sum_mul, Finset.sum_subtype (p := fun α : Λ × Fin (m + 1) => 1 ≤ (α.2 : ℕ) ∧ (α.2 : ℕ) + r < m) _
       (fun α => by simp)]
     rfl
   have hsum : ∑ α : Λ × Fin (m + 1), MatrixInProof.wt (matrixInProof_106 m f α) η m 0 (logInProof_3 η) *
       ((if (α.2 : ℕ) = 0 then e₀ else side : ℕ) : ℝ) * Real.log 2 =
       (∑ α : DerivationParCondition m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (artinLSeries_20 f α)) η m 0 (logInProof_3 η)) * (side * Real.log 2) +
-      (∑ i : ArtinLSeriesCarrier m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (elimInProof_38 f (Sum.inr i))) η m 0 (logInProof_3 η)) * (side * Real.log 2) := by
+      (∑ i : MiddleShifts m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (elimInProof_38 f (Sum.inr i))) η m 0 (logInProof_3 η)) * (side * Real.log 2) := by
     rw [Finset.sum_congr rfl (fun α _ => hSubringIdentityNeValuation α), Finset.sum_add_distrib, ← Finset.sum_filter,
       ← Finset.sum_filter, hK, hD]
   unfold matrixMatrix_3
@@ -81,7 +81,7 @@ theorem sideEqMatrix {h η : ℝ} {m r : ℕ} {Λ : Type} [Fintype Λ] [Decidabl
   ring
 
 theorem cardBound_185 (m r : ℕ) (Λ : Type) [Fintype Λ] [DecidableEq Λ] :
-    Fintype.card (DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ) ≤ Fintype.card (Λ × Fin (m + 1)) := by
+    Fintype.card (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ) ≤ Fintype.card (Λ × Fin (m + 1)) := by
   refine Fintype.card_le_of_injective (Sum.elim Subtype.val Subtype.val) ?_
   rintro (⟨a, ha⟩ | ⟨a, ha⟩) (⟨b, hb⟩ | ⟨b, hb⟩) hab <;> simp only [Sum.elim_inl, Sum.elim_inr] at hab
   · subst hab
@@ -95,12 +95,12 @@ theorem cardBound_185 (m r : ℕ) (Λ : Type) [Fintype Λ] [DecidableEq Λ] :
 
 theorem cardBound_158 {cp : ℝ} (hcp : 0 < cp) {m r : ℕ} (Λ : Type) [Fintype Λ] [DecidableEq Λ]
     (hm : cp * m ≤ 3 * r) (hr : r < m) :
-    (Fintype.card (DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ) : ℝ) ≤ 3 / cp * Fintype.card (DerivationParCondition m r Λ) := by
+    (Fintype.card (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ) : ℝ) ≤ 3 / cp * Fintype.card (DerivationParCondition m r Λ) := by
   have hL : (0 : ℝ) ≤ Fintype.card Λ := Nat.cast_nonneg _
-  have h1 : (Fintype.card (DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ) : ℝ) ≤ (m + 1) * Fintype.card Λ := by
+  have h1 : (Fintype.card (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ) : ℝ) ≤ (m + 1) * Fintype.card Λ := by
     have h := cardBound_185 m r Λ
     simp only [Fintype.card_prod, Fintype.card_fin] at h
-    have h' : (Fintype.card (DerivationParCondition m r Λ ⊕ ArtinLSeriesCarrier m r Λ) : ℝ) ≤ ((Fintype.card Λ * (m + 1) : ℕ) : ℝ) := by
+    have h' : (Fintype.card (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ) : ℝ) ≤ ((Fintype.card Λ * (m + 1) : ℕ) : ℝ) := by
       exact_mod_cast h
     push_cast at h'
     linarith

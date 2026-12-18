@@ -83,22 +83,22 @@ theorem pNeNatDegree (H : subringConditionYPairCondition_2.filterInProof_5) (l :
   have e1 := (st 1 _ (MvPolynomial.isHomogeneous_X ℂ i)).inv δ m τ t
   simp only [MvPolynomial.eval_X, hs, Pi.smul_apply, smul_eq_mul, mul_pow, mul_one] at e1
   exact mul_right_cancel₀ (pow_ne_zero _ hi) e1
-theorem low (H : subringConditionYPairCondition_2.filterInProof_5) (l : MatrixZModCondition g M 𝒯) : ∃ B : ℝ, ∀ τ ∈ pNeEval g, 1 ≤ B * ‖spanBound M τ‖ ^ 2 * nonnegativeInProof τ := by
+theorem low (H : subringConditionYPairCondition_2.filterInProof_5) (l : MatrixZModCondition g M 𝒯) : ∃ B : ℝ, ∀ τ ∈ pNeEval g, 1 ≤ B * ‖spanBound M τ‖ ^ 2 * sqrtDetIm τ := by
   obtain ⟨-, -, c₁, c, η, hc, cc, -, red, -, bs⟩ := id l
-  obtain ⟨B, constantZeroImpl, hB⟩ := subringConditionYPairCondition_2.detNonneg (g := g) H.s4Impl hc
+  obtain ⟨B, argumentInProof_141, hB⟩ := subringConditionYPairCondition_2.detNonneg (g := g) H.s4Impl hc
   obtain ⟨D, δ, δ0, hD⟩ := bs.decay
   refine ⟨(1 + B) / δ ^ 2, fun τ t => ?_⟩
   obtain ⟨γ, r⟩ := red τ t
   replace r := (H.valuationSubringMembership g).2.1 c₁ c _ hc cc r
   obtain ⟨i, hi⟩ := (hD _ r).1
   have b1Impl := pow_le_pow_left₀ δ0.le (hi.trans (norm_le_pi_norm _ i)) 2
-  have b2Impl : nonnegativeInProof (arithmeticActionImpl γ.1 τ) * ‖(den γ.1 τ).det‖ = nonnegativeInProof τ := (cardEqLinearMap (filterSpanBound H) ⊤).matrixCons ⟨γ, trivial⟩ ⟨τ, t⟩
+  have b2Impl : sqrtDetIm (arithmeticActionImpl γ.1 τ) * ‖(den γ.1 τ).det‖ = sqrtDetIm τ := (cardEqLinearMap (filterSpanBound H) ⊤).matrixCons ⟨γ, trivial⟩ ⟨τ, t⟩
   obtain ⟨b3Impl, b4Impl⟩ := nonnegativeEqDet r.1
   have pointSubmoduleLePow := (hB _ r).2.2.1.trans (mul_le_mul_of_nonneg_left ((le_mul_of_one_le_left r.1.2.det_pos.le
-    (one_le_pow₀ (n := g) one_le_two)).trans_eq b4Impl.symm) constantZeroImpl.le)
-  have phiInProof : 1 ≤ (1 + B) * nonnegativeInProof (arithmeticActionImpl γ.1 τ) := by
+    (one_le_pow₀ (n := g) one_le_two)).trans_eq b4Impl.symm) argumentInProof_141.le)
+  have phiInProof : 1 ≤ (1 + B) * sqrtDetIm (arithmeticActionImpl γ.1 τ) := by
     by_contra z
-    have := mul_pos constantZeroImpl b3Impl
+    have := mul_pos argumentInProof_141 b3Impl
     nlinarith
   rw [(H.a2 g M 𝒯 l).2.2.2.2.2.2.1 γ τ t] at b1Impl
   rw [← b2Impl, div_mul_eq_mul_div, div_mul_eq_mul_div, one_le_div (by positivity)]

@@ -1,4 +1,4 @@
-import P.SiegelThetaBounds.IntegralClosureBounds.ComapSubmodule
+import P.SiegelThetaBounds.IntegralClosureBounds.Comap
 
 set_option autoImplicit false
 noncomputable section

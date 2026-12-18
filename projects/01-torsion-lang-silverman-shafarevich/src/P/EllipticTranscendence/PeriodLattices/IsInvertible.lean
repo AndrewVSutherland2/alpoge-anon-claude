@@ -30,7 +30,7 @@ theorem isRootIdentity_2 (F : Polynomial idealMvPowerSeries) (y0Impl : ℂ) (hF 
   have hderImpl : (derivative p).eval y0Impl ≠ 0 := fun h => by
     have := (one_lt_rootMultiplicity_iff_isRoot hp0).mpr ⟨oneLeExpExp, h⟩
     omega
-  choose g hg constantHImpl using fun j => (F.coeff j).2
+  choose g hg argumentInProof_140 using fun j => (F.coeff j).2
   set d := F.natDegree
   set G : ℂ × ℂ → ℂ := fun v => ∑ j ∈ Finset.range (d + 1), g j v.1 * v.2 ^ j with hGdef
   have hPolynomialEqZero_2 : AnalyticAt ℂ G (0, y0Impl) := by
@@ -44,7 +44,7 @@ theorem isRootIdentity_2 (F : Polynomial idealMvPowerSeries) (y0Impl : ℂ) (hF 
     simp [G, Finset.sum_apply]
   have hgvImpl : ∀ j, g j 0 = ev (F.coeff j) := fun j => by
     have hvImpl : ev (F.coeff j) = Germ.valueRingHom ((F.coeff j : idealMvPowerSeries) : EvalEvalCondition) := rfl
-    rw [hvImpl, ← constantHImpl j]
+    rw [hvImpl, ← argumentInProof_140 j]
     rfl
   have hG0Impl : ∀ y, G (0, y) = p.eval y := by
     intro y
@@ -92,7 +92,7 @@ theorem isRootIdentity_2 (F : Polynomial idealMvPowerSeries) (y0Impl : ℂ) (hF 
   show idealMvPowerSeries.subtype (∑ j ∈ Finset.range (d + 1), F.coeff j * mk ψ hAnalyticAtEqContDiffAtImplicit ^ j) = idealMvPowerSeries.subtype 0
   rw [map_sum, map_zero, ← key, hexpImpl]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [map_mul, map_pow, constantHImpl j]
+  rw [map_mul, map_pow, argumentInProof_140 j]
   rfl
 
 end JInvariantUnlikelyIntersections.P.CoeEqGermTheory

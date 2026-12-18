@@ -52,11 +52,11 @@ theorem TendstoFinsetSumCondition.expBound_71 (g : TendstoFinsetSumCondition) {i
   simp only [TendstoFinsetSumCondition.tendstoGtElimDistinct, Set.mem_Ioc] at hi
   linarith [hi.2]
 
-namespace TowerConstantsImpl
-variable {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L)
+namespace AntitoneWindowProfile
+variable {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L)
 
 theorem oneBound_216 (j d : ℕ) (μ : ℝ) : t.rangeCardBound j d μ ≤ 1 := by
-  unfold TowerConstantsImpl.rangeCardBound
+  unfold AntitoneWindowProfile.rangeCardBound
   by_cases hμ : ∃ i ∈ Finset.range j, μ ∈ g.tendstoGtElimDistinct i
   · obtain ⟨i₀, hi₀, hValuePos_29⟩ := hμ
     rw [Finset.sum_eq_single i₀]
@@ -75,19 +75,19 @@ theorem oneBound_216 (j d : ℕ) (μ : ℝ) : t.rangeCardBound j d μ ≤ 1 := b
       simp [Set.indicator_apply, hμ i hi]
 
 theorem cardBoundBound_3 (i : ℕ) : t.cardBound_2 i ≤ t.n := by
-  unfold TowerConstantsImpl.cardBound_2 TowerConstantsImpl.n
+  unfold AntitoneWindowProfile.cardBound_2 AntitoneWindowProfile.n
   exact le_trans (Nat.sub_le _ _) (t.anti (Nat.zero_le i))
 
 theorem measurableCondition_27 (j : ℕ) {n : ℕ} (hn : t.n ≤ n) : MeasurableCondition n (t.rangeCardBound j) := by
   refine ⟨fun d => ?_, ⟨1, fun d μ => t.oneBound_216 j d μ⟩, fun d μ => ?_, fun d hd => ?_⟩
-  · unfold TowerConstantsImpl.rangeCardBound
+  · unfold AntitoneWindowProfile.rangeCardBound
     refine Finset.measurable_sum _ fun i _ => ?_
     by_cases h : d < t.cardBound_2 i
     · simp only [h, if_true]
       exact measurable_const.indicator (by unfold TendstoFinsetSumCondition.tendstoGtElimDistinct; exact measurableSet_Ioc)
     · simp only [h, if_false]
       exact measurable_const
-  · unfold TowerConstantsImpl.rangeCardBound
+  · unfold AntitoneWindowProfile.rangeCardBound
     refine Finset.sum_le_sum fun i _ => ?_
     by_cases h1 : d + 1 < t.cardBound_2 i
     · have h2 : d < t.cardBound_2 i := by omega
@@ -95,12 +95,12 @@ theorem measurableCondition_27 (j : ℕ) {n : ℕ} (hn : t.n ≤ n) : Measurable
     · simp only [h1, if_false]
       exact bot_le
   · funext μ
-    simp only [TowerConstantsImpl.rangeCardBound, Pi.zero_apply]
+    simp only [AntitoneWindowProfile.rangeCardBound, Pi.zero_apply]
     refine Finset.sum_eq_zero fun i _ => ?_
     have : ¬ d < t.cardBound_2 i := by have := t.cardBoundBound_3 i; omega
     simp [this]
 
-end TowerConstantsImpl
+end AntitoneWindowProfile
 
 theorem mBound_5 {m : ℕ} (hm : 4 ≤ m) : memIcc (mGe m) ≤ m := by
   unfold memIcc mGe

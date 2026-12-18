@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.FrameConst
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -30,4 +30,4 @@ theorem powNonnegIInfNonneg : PointsFrameConditionCondition_2 := by
   have h4 (j) : Q j ∈ normLePow X b L := hQ.le ⟨j, rfl⟩
   exact le_ciSup_of_le ⟨_, Set.forall_mem_range.mpr h3⟩ ⟨fun j => Q (σ j), fun j => ⟨(h4 _).1, (h4 _).2.2⟩⟩ le_rfl
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

@@ -16,7 +16,7 @@ public import P.ResidueConePoints.ProfileSpans.SpanRangeIdentity
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.RpowNonnegRpowSubOneTheory
+namespace ArtinLSeries.CoreApproximation.RpowNonnegRpowSubOneTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
 open ArtinLSeries.ResidueFamilyEstimates ArtinLSeries.ResidueFamilyEstimates.RpowLeRpowOfExponentGeBinEntropyTheory in
@@ -25,7 +25,7 @@ private theorem famGt_14 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
     [DecidableEq σ] (hσ : (Fintype.card σ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) {Q : σ → ℕ} [∀ α, NeZero (Q α)]
     (logInProof_177 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ)) {a : σ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (a α))
     (c : σ → ℝ≥0) (algebraMapInProof_149 : ∀ α, c α ≤ 1) {S : ℝ} (hS : ∑ α, Real.log (Q α) ≤ S) :
-    distLeAdd (FamImpl.productSubmodules fun α => FamImpl.smul (c α) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) S 8 (ResidueFamilyEstimates.oneInProof sc 1 * √(Fintype.card σ)) := by
+    distLeAdd (FamImpl.pi fun α => FamImpl.smul (c α) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) S 8 (ResidueFamilyEstimates.oneInProof sc 1 * √(Fintype.card σ)) := by
   classical
   intro X X' hX hX' τ inlInProof_57 hτ1 hpr
   have hk0Impl : 0 ≤ toFunToLex τ S := Real.sqrt_nonneg _
@@ -111,8 +111,8 @@ private theorem famGt_14 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
     have hSubmoduleIdentity_42 : ∀ α, eventProbability (fun o => E' α o ≠ submoduleInProof_2 _ (lieLeNorm fun o => X' o α) o) ≤ sc.τ / 10 :=
       fun α => (hSubmoduleBound_2 α).trans (hCardEqBy_12 α)
     have h3 : dist (boxSum Finset.univ fun α => c α • w.A.reduceFiltration P ((J α).Y fun o => X o α))
-        (boxSum Finset.univ fun α => c α • w.coneImpl P sc.n (a α) (E α)) ≤ N * sc.e := by
-      calc _ ≤ ∑ α ∈ Finset.univ, dist (c α • w.A.reduceFiltration P ((J α).Y fun o => X o α)) (c α • w.coneImpl P sc.n (a α) (E α)) :=
+        (boxSum Finset.univ fun α => c α • w.localDigitFiltration P sc.n (a α) (E α)) ≤ N * sc.e := by
+      calc _ ≤ ∑ α ∈ Finset.univ, dist (c α • w.A.reduceFiltration P ((J α).Y fun o => X o α)) (c α • w.localDigitFiltration P sc.n (a α) (E α)) :=
             distBound_7 _ _ _
         _ ≤ ∑ _α ∈ (Finset.univ : Finset σ), sc.e := Finset.sum_le_sum fun α _ => by
             rw [RadialMetricAction.distIdentity]
@@ -120,8 +120,8 @@ private theorem famGt_14 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
               (hn α (Finset.mem_univ α) (E α) ⟨volumeIco squarefreeInProof_10 α, (hPeriodicIdentity α).trans (by linarith)⟩)
         _ = N * sc.e := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hXIdentity_2]
     have h3Impl : dist (boxSum Finset.univ fun α => c α • w.A.reduceFiltration P ((J α).Y fun o => X' o α))
-        (boxSum Finset.univ fun α => c α • w.coneImpl P sc.n (a α) (E' α)) ≤ N * sc.e := by
-      calc _ ≤ ∑ α ∈ Finset.univ, dist (c α • w.A.reduceFiltration P ((J α).Y fun o => X' o α)) (c α • w.coneImpl P sc.n (a α) (E' α)) :=
+        (boxSum Finset.univ fun α => c α • w.localDigitFiltration P sc.n (a α) (E' α)) ≤ N * sc.e := by
+      calc _ ≤ ∑ α ∈ Finset.univ, dist (c α • w.A.reduceFiltration P ((J α).Y fun o => X' o α)) (c α • w.localDigitFiltration P sc.n (a α) (E' α)) :=
             distBound_7 _ _ _
         _ ≤ ∑ _α ∈ (Finset.univ : Finset σ), sc.e := Finset.sum_le_sum fun α _ => by
             rw [RadialMetricAction.distIdentity]
@@ -190,8 +190,8 @@ private theorem famGt_14 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
         _ = √(H β) + 2 * sc.e := Real.sqrt_sq (by positivity)
         _ ≤ 2 * toFunToLex τ S + 2 * sc.e := by linarith
     have hcone : ∀ F : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), (IsUniformLocal fun o α => F α o) →
-        (boxSum Finset.univ fun α => c α • w.coneImpl P sc.n (a α) (F α)) =
-          boxSum Finset.univ fun α => w.coneImpl P sc.n (fun m μ => c α * a α m μ) (F α) := fun F hF => by
+        (boxSum Finset.univ fun α => c α • w.localDigitFiltration P sc.n (a α) (F α)) =
+          boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (fun m μ => c α * a α m μ) (F α) := fun F hF => by
       congr 1; funext α
       exact (w.coneIdentity_14 P (J α).of_applyInProof (c α) (volumeIco (X := F) hF α)).symm
     have hmodImpl := distLeMul_31 (w := w) P naturalInProof_35 (a := fun α m μ => c α * a α m μ)
@@ -200,10 +200,10 @@ private theorem famGt_14 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
     rw [dist_comm] at h3Impl hc'
     have t1 := dist_triangle4 (w.A.reduceFiltration P (boxSum Finset.univ fun α => c α • (J α).Y fun o => X o α))
       (boxSum Finset.univ fun α => c α • w.A.reduceFiltration P ((J α).Y fun o => X o α))
-      (boxSum Finset.univ fun α => c α • w.coneImpl P sc.n (a α) (E α))
-      (boxSum Finset.univ fun α => c α • w.coneImpl P sc.n (a α) (E' α))
+      (boxSum Finset.univ fun α => c α • w.localDigitFiltration P sc.n (a α) (E α))
+      (boxSum Finset.univ fun α => c α • w.localDigitFiltration P sc.n (a α) (E' α))
     have t2 := dist_triangle4 (w.A.reduceFiltration P (boxSum Finset.univ fun α => c α • (J α).Y fun o => X o α))
-      (boxSum Finset.univ fun α => c α • w.coneImpl P sc.n (a α) (E' α))
+      (boxSum Finset.univ fun α => c α • w.localDigitFiltration P sc.n (a α) (E' α))
       (boxSum Finset.univ fun α => c α • w.A.reduceFiltration P ((J α).Y fun o => X' o α))
       (w.A.reduceFiltration P (boxSum Finset.univ fun α => c α • (J α).Y fun o => X' o α))
     linarith
@@ -248,7 +248,7 @@ theorem matrixFamZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
     · exact mul_div_cancel₀ _ h0
   have hM := FamilyOperations.smulInProof K (famGt_14 hT hσ hLogLePow_11 J c hc1 hS)
   have hY : ∀ Z, (ShiftedCoefficientFamilies.famZMod ρ₀ J).Y Z =
-      ((FamImpl.productSubmodules fun α => FamImpl.smul (c α) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).smul K).Y Z := by
+      ((FamImpl.pi fun α => FamImpl.smul (c α) (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).smul K).Y Z := by
     intro Z
     show (boxSum Finset.univ fun α => _) = K • boxSum Finset.univ fun α => c α • _
     rw [ArithmeticProofFramework.ResidueGeometry.spanIdentity_3]
@@ -262,4 +262,4 @@ theorem matrixFamZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
   rw [hKr] at key
   linarith
 
-end ArtinLSeries.FullImpl.RpowNonnegRpowSubOneTheory
+end ArtinLSeries.CoreApproximation.RpowNonnegRpowSubOneTheory

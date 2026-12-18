@@ -6,7 +6,7 @@ public import P.GaloisGaussianGeometry.BaseGeometryExistence.Pair
 
 noncomputable section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ProdSubtypeEqProdFilterSubsetReflTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProdSubtypeEqProdFilterSubsetReflTheory
 
 theorem xLeProd {α : Type*} [DecidableEq α] (f : α → ℝ) (B X : ℝ) (hB : 1 ≤ B)
     (hX : 1 ≤ X) (s : Finset α) (hf : ∀ a ∈ s, 0 ≤ f a ∧ f a ≤ B) (h : X ≤ ∏ a ∈ s, f a) :
@@ -28,9 +28,9 @@ theorem xLeProd {α : Type*} [DecidableEq α] (f : α → ℝ) (B X : ℝ) (hB :
       have hp : 0 ≤ ∏ b ∈ s, f b := Finset.prod_nonneg fun b hb => (hf' b hb).1
       nlinarith [ha0.1, ha0.2]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ProdSubtypeEqProdFilterSubsetReflTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProdSubtypeEqProdFilterSubsetReflTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ZeroFreeHalfPlane.Field
 
 theorem logLePrimes_3 (L : Type) [Field L] [NumberField L] :
@@ -81,4 +81,4 @@ theorem logLePrimes_3 (L : Type) [Field L] [NumberField L] :
   · push_cast
     exact h2
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -30,13 +30,13 @@ theorem submatrixIdentity_27 {ι' κ' : Type} [Fintype ι'] [Fintype κ'] (r : �
     (A : ι → M.Sub Unit) : FiniteMassSubmoduleSystem.rank (subInProof_89 (t.submatrix r s) (A ∘ s)) = FiniteMassSubmoduleSystem.rank (subInProof_89 t A) := by
   classical
   have ker : SubmoduleSystem.Sub.comap (matrixInProof_76 K r) (⊥ : M.Sub κ') = ⊥ :=
-    SubmoduleSystem.Sub.comapSubmoduleEqBot (s := matrixInProof_76 K r.symm) (by ext i j; simp [matrixEqSubmatrix, matrixInProof_76, Matrix.one_apply, eq_comm])
+    SubmoduleSystem.Sub.comapEqBot (s := matrixInProof_76 K r.symm) (by ext i j; simp [matrixEqSubmatrix, matrixInProof_76, Matrix.one_apply, eq_comm])
   rw [FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (matrixInProof_76 K r) (subInProof_89 t A), ker, inf_bot_eq, FiniteMassSubmoduleSystem.rank_bot, add_zero]
   congr 1
   rw [subInProof_89, subInProof_89, ← s.iSup_comp, ← Finset.sup_univ_eq_iSup, ← Finset.sup_univ_eq_iSup,
     Finset.apply_sup_eq_sup_comp (SubmoduleSystem.Sub.map (matrixInProof_76 K r)) (SubmoduleSystem.Sub.subDirectSumSubmodules _) (SubmoduleSystem.Sub.subEqBot_2 _)]
   refine congrArg _ (funext fun i => ?_)
-  rw [Function.comp_apply, Function.comp_apply, SubmoduleSystem.Sub.scalarColumnImageIdentity_3]
+  rw [Function.comp_apply, Function.comp_apply, SubmoduleSystem.Sub.columnImageIdentity_3]
   congr 1
   funext k
   simp [matrixInProof_76, Matrix.mulVec, dotProduct]

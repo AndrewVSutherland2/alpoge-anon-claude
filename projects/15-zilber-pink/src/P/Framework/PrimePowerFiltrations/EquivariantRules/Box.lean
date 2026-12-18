@@ -273,8 +273,8 @@ theorem addNeLog (n : ℕ) {C₀ : ℕ} (h : 1 ≤ C₀) : ∀ᶠ s : Sc in subI
   have NumberFieldIsCMCondition : (2 : ℝ) ≤ s.J := by linarith
   have hLamEqPowLePowRight_2 : (2 : ℝ) ≤ s.J ^ 20 := NumberFieldIsCMCondition.trans (le_self_pow₀ (by linarith) (by norm_num))
   have hPowEqPowLePowRight_217 : s.J ^ 15 ≤ s.J ^ 20 := pow_le_pow_right₀ (by linarith) (by norm_num)
-  have constantZeroImpl : (0 : ℝ) < s.algebraMapIdentity n C₀ := by linarith [hb.1]
-  have eD : Real.exp (s.logSubIff n C₀) = s.algebraMapIdentity n C₀ := Real.exp_log constantZeroImpl
+  have argumentInProof_141 : (0 : ℝ) < s.algebraMapIdentity n C₀ := by linarith [hb.1]
+  have eD : Real.exp (s.logSubIff n C₀) = s.algebraMapIdentity n C₀ := Real.exp_log argumentInProof_141
   have hx2 : Real.exp (z / 2) ^ 2 = Real.exp z := by rw [← Real.exp_nat_mul]; ring_nf
   have hDx : (s.algebraMapIdentity n C₀ : ℝ) ^ 2 ≤ Real.exp (z / 2) := by
     rw [← eD, ← Real.exp_nat_mul]; exact Real.exp_le_exp.2 (by push_cast; linarith [hD.1])
@@ -287,8 +287,8 @@ theorem addNeLog (n : ℕ) {C₀ : ℕ} (h : 1 ≤ C₀) : ∀ᶠ s : Sc in subI
   have : NeZero k := ⟨Nat.one_le_iff_ne_zero.1 ((Nat.one_le_cast (α := ℝ)).1 (by linarith [hb.1]))⟩
   have hu := indepIff.2
     ⟨AbsSubLeExpectEqSumDivCardTheory.coordInProof_2 (by omega) l, AbsSubLeExpectEqSumDivCardTheory.coordInProof_2 (by omega) l', AbsSubLeExpectEqSumDivCardTheory.indepCoord hNeInProof⟩
-  have s1 := (aLePow_2 NumberFieldIsCMCondition zero_le_one (q := s.algebraMapIdentity n C₀) (by linarith [hb.1]) constantZeroImpl).2
-  have d0 : 0 ≤ 1 / (s.algebraMapIdentity n C₀ : ℝ) := one_div_nonneg.2 constantZeroImpl.le
+  have s1 := (aLePow_2 NumberFieldIsCMCondition zero_le_one (q := s.algebraMapIdentity n C₀) (by linarith [hb.1]) argumentInProof_141).2
+  have d0 : 0 ≤ 1 / (s.algebraMapIdentity n C₀ : ℝ) := one_div_nonneg.2 argumentInProof_141.le
   simp only [div_eq_mul_inv] at f1 f2 f3Impl f4 s1 d0
   refine ⟨locIff_2.2 ⟨AbsSubLeExpectEqSumDivCardTheory.locGt (locInProof_9 _ l) (locInProof_9 _ l') fun a b => a + expSubIff z * b,
     fun S => (AbsSubLeExpectEqSumDivCardTheory.iccLeAdd hk hu h₁ h₂ S).trans ?_⟩, fun v hvImpl => ?_, fun p => ?_⟩
@@ -297,14 +297,14 @@ theorem addNeLog (n : ℕ) {C₀ : ℕ} (h : 1 ≤ C₀) : ∀ᶠ s : Sc in subI
   · obtain ⟨g, hg⟩ := AbsSubLeExpectEqSumDivCardTheory.locLeAdd hu v
     have s2 := (aLePow_2 NumberFieldIsCMCondition (by linarith : (0 : ℝ) ≤ s.J) (q := s.algebraMapIdentity n C₀)
       (by nlinarith [pow_le_pow_right₀ (by linarith : (1 : ℝ) ≤ s.J) (by norm_num : 16 ≤ 20),
-                hb.1]) constantZeroImpl).2
+                hb.1]) argumentInProof_141).2
     have := mul_le_mul (hvImpl.trans comapSubtype) f4 (by positivity) (by linarith)
     refine ⟨g, hg.trans ?_⟩
     simp only [div_eq_mul_inv, mul_assoc] at this s2 ⊢
     linarith
   · have m0 := Nat.cast_nonneg (α := ℝ) ((p.1 : ℕ) ^ n)
     have s3Impl := (aLePow_2 NumberFieldIsCMCondition m0 (q := s.algebraMapIdentity n C₀)
-      (by nlinarith [hb.2 p, mul_le_mul_of_nonneg_left hPowEqPowLePowRight_217 m0]) constantZeroImpl).2
+      (by nlinarith [hb.2 p, mul_le_mul_of_nonneg_left hPowEqPowLePowRight_217 m0]) argumentInProof_141).2
     obtain ⟨E, hE, hi, hτ⟩ := AbsSubLeExpectEqSumDivCardTheory.zModLeAdd hk
       ((Nat.cast_le (α := ℝ)).1 (by nlinarith [hb.2 p, mul_le_mul_of_nonneg_left hLamEqPowLePowRight_2 m0])) hu
     refine ⟨E, hE, hi, hτ.trans ?_⟩

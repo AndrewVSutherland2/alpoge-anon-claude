@@ -13,10 +13,10 @@ namespace ArtinLSeries.RpowPosOfPosNEqTheory
 open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
-variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
+variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
 
-theorem subalgebraBound_17 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c : ℕ) (B C : ℝ) : ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem subalgebraBound_17 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c : ℕ) (B C : ℝ) : ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       2 * |C| * (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ^ 2 * (subalgebraInProof.sc.n : ℝ) ^ 2 * (((subalgebraInProof.K + 2 : ℕ) : ℝ) + 1) *
           Real.log R.q₀ * Real.exp (-(Real.log R.q₀ - Real.log subalgebraInProof.x) / 10) ≤
         1 / (3 * Real.sqrt subalgebraInProof.x) := by
@@ -77,7 +77,7 @@ theorem subalgebraBound_17 (β₀ A a : ℝ) (K₀ Q cH gam_2 gamPrimitiveElemen
     have h2 : subalgebraInProof.x ^ a ≤ subalgebraInProof.x * subalgebraInProof.x ^ a := le_mul_of_one_le_left hPosOfMulPosRightIdentity.le hx1
     linarith
   have hn : (subalgebraInProof.sc.n : ℝ) ≤ 2 * subalgebraInProof.x := by
-    rw [subalgebraInProof.isDedekindDomainNeIsIntegral.n_eq]
+    rw [subalgebraInProof.scales.n_eq]
     have := Nat.ceil_lt_add_one hx0.le
     linarith
   have hNormEqNormPosIff : (0 : ℝ) < R.q₀ := by exact_mod_cast R.primeInProof_2.pos

@@ -279,7 +279,7 @@ theorem logInProof_104 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
   have MatrixCenDecData : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α) := fun α =>
     Classical.choice (hex Q hQq (fun α => ⟨(negYInProof α).1, mvPowerSeriesPderiv_2 α⟩) α).1
   have h₂ := h Q hQq (fun α => ⟨(negYInProof α).1, mvPowerSeriesPderiv_2 α⟩) MatrixCenDecData
-  have h₁ : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.productSubmodules fun α => (MatrixCenDecData α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+  have h₁ : Le zMod_2 (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.pi fun α => (MatrixCenDecData α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       (Real.sqrt (∑ _α : σ, oneInProof sc 1 ^ 2)) :=
     ArtinLSeries.FamilyOperations.actGt_2 fun α => zMod_131 (hp α) (J₀ α) (MatrixCenDecData α) (hPowEqLeCeil_13 α) hT (logInProof_167 α)
   set M : ℝ := (Fintype.card σ : ℝ) with hMdefImpl
@@ -331,7 +331,7 @@ theorem logInProof_104 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
   have hsq : Real.sqrt (∑ _α : σ, oneInProof sc 1 ^ 2) = oneInProof sc 1 * √M := by
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.sqrt_mul hM0Impl, Real.sqrt_sq he0,
       mul_comm]
-  have h₀ : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y
+  have h₀ : Le zMod_2 (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y
       ((2 * δ + 4 * oneInProof sc 1) * √M) := by
     refine ArtinLSeries.FamilyOperations.actInProof hc ?_
     rw [hsq]

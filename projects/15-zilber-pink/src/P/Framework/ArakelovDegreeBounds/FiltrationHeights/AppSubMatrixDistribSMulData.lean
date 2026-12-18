@@ -59,7 +59,7 @@ private theorem subalgebraEndIdentity_4 {ι κ : Type} [Fintype ι] [Fintype κ]
     (A : (submoduleSystem_23 M h).Sub ι) :
     subInProof_135 M h (A.map t) = (subInProof_135 M h A).subInProof_34 (t.map (subalgebraEnd_11 M h)) :=
   Subtype.ext (restrict_mapImpl M h t A.1)
-private theorem comapSubmoduleEqSubalgebraEnd {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι S)
+private theorem comapEqSubalgebraEnd {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι S)
     (B : (submoduleSystem_23 M h).Sub κ) :
     subInProof_135 M h (B.comap t) = (subInProof_135 M h B).subInProof_53 (t.map (subalgebraEnd_11 M h)) :=
   Subtype.ext (comapEqRestrictScalars_3 M h t B.1)
@@ -69,7 +69,7 @@ theorem submoduleSystemGtRel_6 : SubmoduleSystemRelSubRelMapData_2 (submoduleSys
   hRelIdentity A B := M.rel_inf (subInProof_135 M h A) (subInProof_135 M h B)
   rel_add hCB hBA := M.rel_add hCB hBA
   rel_map t A B := by
-    rw [subtypeSubmoduleEq_4, subalgebraEndIdentity_4, comapSubmoduleEqSubalgebraEnd]
+    rw [subtypeSubmoduleEq_4, subalgebraEndIdentity_4, comapEqSubalgebraEnd]
     exact MeasuredSubmoduleSystem.relIdentity_26 M.toMeasuredSubmoduleSystem _ _ _
 
 private def submoduleSystemSub_18 {ι : Type} (B : M.Sub ι) (hB : ∀ s : S, ∀ x ∈ B.1, s • x ∈ B.1) :

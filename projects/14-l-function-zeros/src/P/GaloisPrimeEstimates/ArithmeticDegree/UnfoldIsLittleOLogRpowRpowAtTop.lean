@@ -7,7 +7,7 @@ public import P.GaloisPrimeEstimates.FrobeniusPrimeSums.CardIdealEqFinrank
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 open Real Filter
 
@@ -177,4 +177,4 @@ theorem unfoldIsLittleOLogRpowRpowAtTop (L : Type) [Field L] [NumberField L] [Is
       _ = 24 * (8 * ⌈B⌉₊ + 10) * x ^ (-δ) := hsplit _
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

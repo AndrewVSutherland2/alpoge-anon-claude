@@ -112,7 +112,7 @@ theorem integralIdentityLeLog (h₀ : p.1 ≠ 0) (h : p.1.natAbs < p.2.natAbs) {
   have q0 : (p.2 : ℚ) ^ j * ((p.1 : ℚ) / p.2) ^ R ≠ 0 := mul_ne_zero (pow_ne_zero _ b0Impl) (pow_ne_zero _ (div_ne_zero a0 b0Impl))
   have up := d.addBound_92 (t := matrixInProof_110 ((p.2 : ℚ) / p.1) R) (t' := monomialRow (atTopElim p) (j + 1)) (rootSub fin R)
     hS q0 (absPowTransLe small R (j + 1)) ((SubmoduleSystem.Sub.monoIdentity _ le).trans (stepBoundInProof_45 hz _ _))
-    (by rw [show atTopElim p = ((p.1 : ℚ), (p.2 : ℚ)) from rfl, addEqMatrix_4 a0 b0Impl, sub_self, SubmoduleSystem.Sub.comapSubmoduleEqTop]; exact le_top)
+    (by rw [show atTopElim p = ((p.1 : ℚ), (p.2 : ℚ)) from rfl, addEqMatrix_4 a0 b0Impl, sub_self, SubmoduleSystem.Sub.comapEqTop]; exact le_top)
   rw [← castRingHomEq, d.integralIdentityIdentity_4 hS, Fintype.card_fin, Fintype.card_fin] at up
   have differentiableOnEqExp : Real.log |(((p.2 : ℚ) ^ j * ((p.1 : ℚ) / p.2) ^ R : ℚ) : ℝ)| =
       j * ht p - R * Real.log |((p.2 / p.1 : ℚ) : ℝ)| := by

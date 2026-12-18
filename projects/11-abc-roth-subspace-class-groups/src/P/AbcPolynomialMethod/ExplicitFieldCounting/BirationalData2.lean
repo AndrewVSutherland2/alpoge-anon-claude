@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.ExplicitFieldCounting.ExplicitBoundsExpCondition
 import P.AbcPolynomialMethod.ExplicitFieldCounting.ComputableIterate
-import P.AbcPolynomialMethod.NumberFieldPlaces.TowerConstants
+import P.AbcPolynomialMethod.NumberFieldPlaces.TranscendenceBasisDerivations
 
 section
 

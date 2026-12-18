@@ -13,7 +13,7 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 noncomputable section
 open scoped NNReal BigOperators NumberField
 namespace ArtinLSeries.ResidueInvariance.FstSurjectiveBijectiveOfFiniteTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.ResidueInvariance ArtinLSeries.ResidueInvariance.CardLeToExtTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.ResidueInvariance ArtinLSeries.ResidueInvariance.CardLeToExtTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -64,7 +64,7 @@ theorem spanIdentity_137 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCo
 end ArtinLSeries.ResidueInvariance.FstSurjectiveBijectiveOfFiniteTheory
 
 namespace ArtinLSeries.ResidueInvariance.CardLeToExtTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.ResidueInvariance ArtinLSeries.ResidueInvariance.FstSurjectiveBijectiveOfFiniteTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.ResidueInvariance ArtinLSeries.ResidueInvariance.FstSurjectiveBijectiveOfFiniteTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -183,7 +183,7 @@ theorem expIdentityEqUnpairPair (c : ℕ) (w : PairMemDomUpperData L) (cp : ExtS
         _ ≤ sc.τ / 32 := hX
         _ ≤ sc.τ / 4 := by linarith [sc.valuePos_2]
     exact ⟨E, hE.1, fun α τ' => (hE.2 α τ').trans hErrBound⟩
-  have hdist := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubmoduleZModCondition.filterLeDist w trdegEqAdd trdegEqM hω hc hVV expIdentityBound
+  have hdist := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubmoduleZModCondition.filterLeDist w trdegEqAdd trdegEqM hω hc hVV expIdentityBound
   ·
     haveI : w.W.IsDense := w.toSubmoduleMaskElimMaskData.toExt.isDense
     obtain ⟨K1, hK1, hmem1Impl, -⟩ := matrixConditionMembership (W := w.W) hI1

@@ -110,7 +110,7 @@ def MatrixSubmoduleCondition_9 : Prop := SubgroupTopCondition_2 fun {D _ p _} e 
 theorem intermediateFieldEqTrdeg (w : SubringCountableCondition) (mvPolynomialSubring : IsHausdorffCondition) (un : IsIntegralComapCondition) (la : IsAlgClosedLaurentSeriesCondition) (fb : MvPolynomialSubringCondition_2) (cm : RingHomLiftCondition) (lw : SubringLiftCondition) (lt : SubmoduleCondition_11) (mulIdentity_5 : PairCondition_5) (matrixInProof_23 : MatrixLiftCondition_2) (unitsEqMul : coneInProof_6) (psImpl : InjectiveCondition)
     (tj : RingHomIsUnitCondition) (coeffIffRange : IsOfFinAddOrderLinearIndependent) (ch : DetCondition_2) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (lamGt : MatrixAnalyticOnNhdCondition) (sp : PolynomialNatDegreeCondition) : MatrixSubmoduleCondition_9 :=
   submoduleAbsLeGt (toE (toP fb)) <| submoduleAbsLeGt (toE (toP cm)) <| submoduleAbsLeGt (toE (toP lw)) <| submoduleAbsLeGt (toE lt) <| submoduleAbsLeGt (toE (toP mulIdentity_5)) <| submoduleAbsLeGt algebIdentityImpGt <| submoduleAbsLeGt matrixInProof_23 <| submoduleAbsLeGt unitsEqMul <|
-    submoduleAbsLeGt psImpl <| submoduleAbsLeGt tj <| submoduleAbsLeGt coeffIffRange <| submoduleAbsLeGt ch <| submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt lamGt <| submoduleAbsLeGt sp <| langSilvermanConjectureCanonical fun D 𝒞 p _ e _ h3 _ sp _ lamGt _ isHomogeneousIdentity _ ch _ coeffIffRange _ tj _ psImpl _ unitsEqMul _ matrixInProof_23
+    submoduleAbsLeGt psImpl <| submoduleAbsLeGt tj <| submoduleAbsLeGt coeffIffRange <| submoduleAbsLeGt ch <| submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt lamGt <| submoduleAbsLeGt sp <| largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 _ sp _ lamGt _ isHomogeneousIdentity _ ch _ coeffIffRange _ tj _ psImpl _ unitsEqMul _ matrixInProof_23
       _ valuationLtOne _ mulIdentity_5 _ lt _ lw _ cm _ fb M countableMvPolynomial a m O _ j φ o k _ _ ρ N x G G' Γ s z P matrixInProof ⟨isLocalizationAway_4, la', F⟩ h wn h' withLpEqStar c => by
   have o' := ringHomInProof_2 o
   have up : ∀ (T : Type) [CommRing T] ψ (i : O →+* T) (g : FlipCondition _ T), PrimeAlgebraicNumbersCondition p φ ψ i → IsUnitCondition e.H.L g → mvPolynomialInProof_6 p e.H ⊤ N (Γ.map i * g) := fun T _ ψ i g u q => by
@@ -191,10 +191,10 @@ theorem intermediateFieldEqTrdeg (w : SubringCountableCondition) (mvPolynomialSu
     Matrix.map_mul, mul_assoc _ _ G, ← d2]
   simp only [mul_assoc]
 
-theorem arrGt_2 : MatrixRangeCondition_3 := langSilvermanConjectureCanonical fun _ _ _ _ e _ _ => e.matrixInProof_50.xInProof_2
-theorem adjoinEqIntermediateField : MatrixRangeCondition := langSilvermanConjectureCanonical fun _ _ _ _ e _ _ => e.matrixInProof_50.xInProof_4
+theorem arrGt_2 : MatrixRangeCondition_3 := largePrimes_of_forall_gt_three fun _ _ _ _ e _ _ => e.matrixInProof_50.xInProof_2
+theorem adjoinEqIntermediateField : MatrixRangeCondition := largePrimes_of_forall_gt_three fun _ _ _ _ e _ _ => e.matrixInProof_50.xInProof_4
 theorem maxLeRange (w : SubringCountableCondition) (psImpl : InjectiveCondition) (hc : FiniteIndexCondition) (ex : MatrixSubmoduleCondition_9) (lamGt : MatrixAnalyticOnNhdCondition) (arrGt : ExistsSinglePowerSeriesCondition) : RangeAlgebraMapCondition :=
-  submoduleAbsLeGt psImpl <| submoduleAbsLeGt hc <| submoduleAbsLeGt ex <| submoduleAbsLeGt lamGt <| submoduleAbsLeGt arrGt <| langSilvermanConjectureCanonical fun D 𝒞 p _ e _ _ _ arrGt _ lamGt _ ex _ hc _ psImpl => ⟨ex, lamGt, arrGt,
+  submoduleAbsLeGt psImpl <| submoduleAbsLeGt hc <| submoduleAbsLeGt ex <| submoduleAbsLeGt lamGt <| submoduleAbsLeGt arrGt <| largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ _ _ arrGt _ lamGt _ ex _ hc _ psImpl => ⟨ex, lamGt, arrGt,
     fun M countableMvPolynomial a m O _ j φ o N a' m' κ x x' Γ h => by
       have := mvPolynomialEqAdjoin o.1 o.2.2.2
       have := charZeroFractionRing w o.1 o.2.2.2 j

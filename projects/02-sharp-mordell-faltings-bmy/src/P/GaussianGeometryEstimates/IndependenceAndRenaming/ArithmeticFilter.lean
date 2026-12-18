@@ -63,7 +63,7 @@ theorem powEqDist {A : ArithmeticGaussianGeometry} (g : subgroupEquiv) (y : A.M.
 
 theorem heightTransferHlocMon (hR : HeightTransferSubmoduleCondition) (hX : SubmoduleSubgroupEquivCondition_4) (hD : MetricSpaceMulActionCondition) (hF : SubgroupEquivDisjointCondition) : SubgroupEquivCardCondition := by
   classical
-  have hT : HeightTransferImpl := hR.2.2.2.1
+  have hT : ReductionTransfer := hR.2.2.2.1
   have hlocMon : SubgroupEquivSupportMonomial := hR.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
   intro A d n S I y e m finrankLog_3 withTopInProof_4 he hAddLeFoldl
   obtain ⟨onePointData, cInProof_3, hDy⟩ := id finrankLog_3

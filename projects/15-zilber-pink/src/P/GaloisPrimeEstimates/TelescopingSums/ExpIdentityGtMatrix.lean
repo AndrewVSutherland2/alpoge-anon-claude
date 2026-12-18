@@ -13,7 +13,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
@@ -29,7 +29,7 @@ theorem expIdentityGtW90 (hH : NeZeroMeasurableConditionCondition L) (hR : Prime
       k * c₁ + 1 ≤ c → ∀ s : UltrafilterTendstoAtTopRepData, s.n = D.sc.n → s.Y = D.sc.Y → s.T = D.scInProof.T → w.RpowNonnegCondition cF s D.g →
     ∀ (J : ∀ α, w.MulSemiringActionCarrier s (D.M α) (fun τ' => (leRfl_2 D.σ (D.g.leRfl (D.iA α) (D.tA α)) ((D.finiteTypeEqSpec α).cardBoundLeRfl (D.iA α)) τ').of_applyInProof)) (α : κ) (Y : MixedSampleSpace → expIdentity w.D (D.M α)), IsUniformLocal Y →
       conePairing (w.pderivIdentity (J α) Y) (entropyFiltration w.W fun o => expIdentity_2 (w.linearIndependentMemSubmodule 1) D.N₀ (w.submoduleInProof_5 1 Y o)) ≤ 1 / s.T := by
-  obtain ⟨cf, hcf⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.inlMemCone hH hR
+  obtain ⟨cf, hcf⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.inlMemCone hH hR
   refine ⟨cf, ?_⟩
   intro w c c₁ k κ _ _ adjoinMembership _ powIdentityMembership _ D hcF hk hc s hsn hsY hsTImpl hAddLeFoldl J α Y hYLePow
   have coefficientNormInProof : (1 : ℝ) ≤ D.sc.T := le_trans (by norm_num) D.sc.tEqLeSelfPowLe
@@ -63,9 +63,9 @@ theorem expIdentityGtW90 (hH : NeZeroMeasurableConditionCondition L) (hR : Prime
     rfl
   have : NeZero (D.N₀ * D.u α) := instNeZero D α
   let J' : w.MulSemiringActionCarrier s (D.N₀ * D.u α) (fun τ' => ((C.mono hValuePos_4).S ((D.finiteTypeEqSpec α).n + 1) τ').of_applyInProof) :=
-    fun τ' => Classical.choose (ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.AtTopMeasureCondition.existsSc w (J α τ') (hst τ'))
+    fun τ' => Classical.choose (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.AtTopMeasureCondition.existsSc w (J α τ') (hst τ'))
   have hJ' : ∀ τ', (J' τ').Y = (J α τ').Y := fun τ' =>
-    Classical.choose_spec (ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.AtTopMeasureCondition.existsSc w (J α τ') (hst τ'))
+    Classical.choose_spec (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.AtTopMeasureCondition.existsSc w (J α τ') (hst τ'))
   have hPderivIdentityIdentity : w.pderivIdentity J' Y = w.pderivIdentity (J α) Y := by
     unfold PairMemDomUpperData.pderivIdentity
     simp only [hJ']
@@ -155,4 +155,4 @@ theorem expIdentityGtMatrix (hH : NeZeroMeasurableConditionCondition L) (hR : Pr
   exact hcf D hcF hk hc s hsn hsY hsTImpl hAddLeFoldl J i.1 (submoduleExpIdentity_11 D X i) (ProdLeftTilesTheory.haveINeZero_7 D X hX i)
 
 end TilesIsGaloisTheory
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

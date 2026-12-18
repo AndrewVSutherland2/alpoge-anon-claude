@@ -78,7 +78,7 @@ theorem prePos : AevalConditionCondition_8 := fun pp δ S f hf j l ψ R A e arit
       (fun i => S.isHomogeneousInProof_8 (ψ.hom i) n) h3 fun i α => ⟨⟨_, S.coeffMemF (fun a q => mem a (Finset.mem_biUnion.2
         ⟨i, Finset.mem_univ _, Finset.mem_union_left _ q⟩)) α⟩, rfl⟩
     have le : S.subMembership n j ≤ 3 * (S.d n).J := by omega
-    rw [show (S.d n).f.up (S.d n).σ = ((S.d n).f.xIdentity_2.map (S.d n).σ).arithmeticActionImpl from
+    rw [show (S.d n).f.up (S.d n).σ = ((S.d n).f.xIdentity_2.map (S.d n).σ).evalVec from
       funext fun y => funext fun i => (eval_map _ _ _).symm] at h1 h2
     refine evalEqZero_22 ((S.d n).f.xIdentity_2.map (S.d n).σ) (S.degreeOfEqMinpoly n j).hom.1 ((evalEqMonomial (S.d n).σ).2 ((S.d n).C.gen _ le).1) arithmeticActionIdentity_3.pos.1 ?_
       (fun P r => ⟨ePImpl P, Finset.le_sup (f := fun P => (ePImpl P).1) r, S.algebraMapElim_2 (hP P r) n⟩)

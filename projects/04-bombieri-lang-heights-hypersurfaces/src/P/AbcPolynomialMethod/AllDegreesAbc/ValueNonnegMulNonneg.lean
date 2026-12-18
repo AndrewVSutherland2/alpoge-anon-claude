@@ -115,7 +115,7 @@ theorem valueNonnegMulNonneg : CardMvPolynomialCondition_19 := by
   · obtain ⟨h0, h4⟩ := valueNonneg_329 hJImpl h l
     have hr0 : (0 : ℝ) ≤ (mvPolynomialSupport n k : ℝ) * τ l := mul_nonneg (Nat.cast_nonneg _) h0
     refine ⟨h0, (Nat.ceil_lt_add_one hr0).le, ?_⟩
-    unfold zilberPinkHeightsIdentity
+    unfold varWeight
     apply Nat.ceil_le.2
     rw [powIdentity_204]
     push_cast

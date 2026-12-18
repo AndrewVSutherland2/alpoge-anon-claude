@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.EmbeddingOfIsRealExp
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -24,4 +24,4 @@ noncomputable def polyInProof_4 (A : Finset {v : InfinitePlace K // v.IsReal}) (
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

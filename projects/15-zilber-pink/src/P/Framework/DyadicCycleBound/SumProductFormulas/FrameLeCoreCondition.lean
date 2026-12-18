@@ -2,7 +2,7 @@ module
 
 public import P.Framework.DyadicCycleBound.SumProductFormulas.CenterInvariant
 public import P.Framework.DyadicCycleBound.SumProductFormulas.StarCastGtConditionMono
-import P.Framework.DyadicCycleBound.SumProductFormulas.UniformMordellCountSharpEqRoot
+import P.Framework.DyadicCycleBound.SumProductFormulas.FiberwiseEquiv
 
 @[expose] public section
 

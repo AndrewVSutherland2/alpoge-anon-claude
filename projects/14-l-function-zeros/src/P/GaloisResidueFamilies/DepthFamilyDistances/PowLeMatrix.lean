@@ -72,7 +72,7 @@ theorem powLtOne_22 {T G e Λ d c : ℝ} (hT : 100 ≤ T) (hIndepGt : T ≤ G) (
     linarith
   linarith
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
   (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
 
 theorem powLeMatrix_5 {m m' q q' : ℕ} [NeZero q] [NeZero q'] {a a' : MeasurableBddAboveCarrier L} (hc : 1 ≤ c) (ha : lamInProof w sc c B m a)
@@ -149,10 +149,10 @@ theorem mulLeMatrix {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc
   obtain ⟨hcTImpl, hIn, -⟩ := ToListSingletonFoldrNilTheory.algebraMapMapRingHom ha
   have hd : (Fintype.card w.D : ℝ) ≤ sc.T := le_trans w.cardLeAlgebraMap hcTImpl
   have hxa := R.approx X ha hq hX
-  have hFa := ZeroFreeHalfPlane.Field.QuantitativeImpl.algebraMapInProof_9 w hZImpl coefficientNormInProof he hE1Bound hH
+  have hFa := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.algebraMapInProof_9 w hZImpl coefficientNormInProof he hE1Bound hH
   have hM := LeSqrtOfSqLeResTheory.distGt_2 R hc ha hq hX hZImpl
   have hMapInjectiveDistinct : 0 ≤ 10 * sc.T ^ 2 / sc.e := by positivity
-  have hSmoothHypersurfacesEqIdx := ZeroFreeHalfPlane.Field.QuantitativeImpl.HcsSetIntegralNonnegTheory.addLtOne (S := sc.G + 10 * sc.T ^ 2 / sc.e + 2)
+  have hSmoothHypersurfacesEqIdx := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HcsSetIntegralNonnegTheory.addLtOne (S := sc.G + 10 * sc.T ^ 2 / sc.e + 2)
     (K := sc.e ^ 2 / (8 * (sc.G + 10 * sc.T ^ 2 / sc.e + 2))) hT hIndepGt he he1 sc.hPowBound hMapInjectiveDistinct le_rfl
     hT0Impl.le le_rfl (by linarith [w.cardPos.le, w.cardLeAlgebraMap]) hcTImpl (by positivity) hd rfl rfl
   have hS1 : sc.G + 2 * sc.e ≤ sc.G + 10 * sc.T ^ 2 / sc.e + 2 := by linarith
@@ -216,10 +216,10 @@ theorem powLeMatrix_3 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (
     have h0 := valueNonneg (evalFinrankIdentity.top w.W)
     nlinarith
   have hxa := R.approx X ha hq hX
-  have hFa := ZeroFreeHalfPlane.Field.QuantitativeImpl.algebraMapInProof_14 w evalFinrankIdentity coefficientNormInProof he hE1Bound hN
+  have hFa := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.algebraMapInProof_14 w evalFinrankIdentity coefficientNormInProof he hE1Bound hN
   have hM := DepthLeSqrtOfSqLeTheory.distGt_3 R hc ha hq hX evalFinrankIdentity
   have hMapInjectiveDistinct : 0 ≤ 10 * sc.T ^ 2 / sc.e := by positivity
-  have hSmoothHypersurfacesEqIdx := ZeroFreeHalfPlane.Field.QuantitativeImpl.HcsSetIntegralNonnegTheory.addLtOne (S := sc.G + 10 * sc.T ^ 2 / sc.e + 2)
+  have hSmoothHypersurfacesEqIdx := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HcsSetIntegralNonnegTheory.addLtOne (S := sc.G + 10 * sc.T ^ 2 / sc.e + 2)
     (K := sc.e ^ 2 / (8 * (sc.G + 10 * sc.T ^ 2 / sc.e + 2))) hT hIndepGt he he1 sc.hPowBound hMapInjectiveDistinct le_rfl
     hT0Impl.le le_rfl (by linarith [w.cardPos.le, w.cardLeAlgebraMap]) hcTImpl (by positivity) hd rfl rfl
   have hS1 : sc.G + 2 * sc.e ≤ sc.G + 10 * sc.T ^ 2 / sc.e + 2 := by linarith

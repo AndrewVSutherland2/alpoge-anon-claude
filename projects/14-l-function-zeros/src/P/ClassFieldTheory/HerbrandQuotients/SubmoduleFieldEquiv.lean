@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.HerbrandQuotients.SubmoduleFieldCondition
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -146,4 +146,4 @@ end AddMonoidEndTheory
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

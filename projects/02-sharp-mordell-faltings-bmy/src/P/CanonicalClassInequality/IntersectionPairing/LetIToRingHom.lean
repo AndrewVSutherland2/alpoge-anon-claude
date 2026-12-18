@@ -122,12 +122,12 @@ theorem cNeValuation_2 (k : SchemeBranchSmoothCurveIntegralData) (evalEqZero_3 :
   exact mul_comm _ _
 
 theorem affineHeightIdentity_17 (k : SchemeBranchSmoothCurveIntegralData) (evalEqZero_3 : FamImpl) (ht : ElimInrCondition L t) {s : ι → F} (hs : s ≠ 0) (Q : PlaceImpl Ω F') :
-    affineHeightImpl L (algebraMap F F' ∘ s) t Q = affineHeightImpl L s t (Q.finitePlaceEqFinrank F) := by
+    heightAt L (algebraMap F F' ∘ s) t Q = heightAt L s t (Q.finitePlaceEqFinrank F) := by
   obtain ⟨c, hc, hl⟩ := cNeValuation_2 k evalEqZero_3 ht hs Q
   obtain ⟨-, -, -, hNeInProof, mvPolynomialInProof_1025, -⟩ := (evalEqZero_3 L Ω F t ht ι s hs).1 (Q.finitePlaceEqFinrank F)
   have hm := k.meanInProof ht
   have hp := hm.product c hc
-  unfold affineHeightImpl
+  unfold heightAt
   have e : (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (detLog (algebraMap F F' ∘ s) Q b.1)) =
       (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (b.1 c)) + fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (detLog s (Q.finitePlaceEqFinrank F) b.1) := by
     funext b
@@ -197,10 +197,10 @@ theorem ackBoundEqFinrank (k : SchemeBranchSmoothCurveIntegralData) (evalEqZero_
     {s' : κ → F} (hs : s ≠ 0) (hs' : s' ≠ 0) {σ : F} (hσ : σ ≠ 0) :
     ackBound L t (algebraMap F F' ∘ s') (algebraMap F F' ∘ s) (algebraMap F F' σ) = finrank F F' * ackBound L t s' s σ := by
   have h1 : (evalGt Ω (algebraMap F F' ∘ s) (algebraMap F F' σ)).sum
-      (fun Q n => (n : ℝ) * affineHeightImpl L (algebraMap F F' ∘ s') t Q) =
-      (finrank F F' : ℝ) * (evalGt Ω s σ).sum (fun P n => (n : ℝ) * affineHeightImpl L s' t P) := by
+      (fun Q n => (n : ℝ) * heightAt L (algebraMap F F' ∘ s') t Q) =
+      (finrank F F' : ℝ) * (evalGt Ω s σ).sum (fun P n => (n : ℝ) * heightAt L s' t P) := by
     rw [← sumEqFinrank_5 k (evalGt Ω s σ) (evalGt Ω (algebraMap F F' ∘ s) (algebraMap F F' σ)) (evalGtIdentity_2 k evalEqZero_3 ht hs hσ)
-      (affineHeightImpl L s' t)]
+      (heightAt L s' t)]
     exact Finsupp.sum_congr fun Q _ => by simp only [affineHeightIdentity_17 k evalEqZero_3 ht hs' Q]
   have h2 : (aMemB Ω (algebraMap F F' ∘ s')).asIdealEqP = finrank F F' * (aMemB Ω s').asIdealEqP := by
     have := sumEqFinrank_5 k (R := ℤ) (aMemB Ω s') (aMemB Ω (algebraMap F F' ∘ s')) (algebraMapEqMul_8 k evalEqZero_3 ht hs') fun _ => 1

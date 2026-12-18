@@ -11,8 +11,8 @@ public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.IInfCongr
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -69,23 +69,23 @@ theorem powBoundInProof_519 {d : ℕ} {P n c cF : ℕ} {Y β T τ realInProof Q 
 theorem expIdentityMembership : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ, c ≤ cF →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (realInProof : ℝ) (σ : L ≃ₐ[ℚ] L) (p : valuationSubringInProof L) (κ : Type) [Fintype κ]
       [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ),
-    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof)
-      (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
-      ValuationSubringAlgebraicNumbersNe K AlgebraicNumbersImpl a Λ X pos ω W →
+    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
+      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
+      (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
+      ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W →
     ∀ P ∈ sc.ω.S, ∃ E : ν × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
       w.ScCondition P sc.n (sc.τ / 4) E (fun γ => w.submoduleInProof_5 1 (X γ)) ∧ Indep (fun t i => E i t) (fun o α => W α o) := by
-  refine ⟨1, fun c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ AlgebraicNumbersImpl _ a bindInProof Λ X pos ω _ W hG P hP => ?_⟩
+  refine ⟨1, fun c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ argumentInProof_130 _ a bindInProof Λ X pos ω _ W hG P hP => ?_⟩
   classical
   have hSp : P ∈ w.submoduleAddSubmonoid := K.logBound.2.2.1.2.1 (Finset.mem_coe.mpr hP)
   obtain ⟨hY0Impl, hn0Impl, hYEqInl, hLogBound_39, -⟩ := K.hTEqIdentity
-  have hb : ∀ γ, (Fintype.card w.D : ℝ) * (((P : ℕ) ^ sc.n : ℕ) : ℝ) / AlgebraicNumbersImpl γ ≤ sc.τ / 4 ∧
-      (P : ℕ) ^ sc.n ≤ AlgebraicNumbersImpl γ := by
+  have hb : ∀ γ, (Fintype.card w.D : ℝ) * (((P : ℕ) ^ sc.n : ℕ) : ℝ) / argumentInProof_130 γ ≤ sc.τ / 4 ∧
+      (P : ℕ) ^ sc.n ≤ argumentInProof_130 γ := by
     intro γ
     obtain ⟨-, hS, differentiableOnEqExp⟩ := hG.hCtxIdentity.2 γ
     rw [hn0Impl, hYEqInl, hLogBound_39] at hS
     have hAddLeFoldl := powBoundInProof_519 (d := Fintype.card w.D) (P := (P : ℕ)) (n := sc.n) (c := c) (cF := cF)
-      (Y := sc.Y) (β := g.β) (T := sc.T) (τ := sc.τ) (realInProof := realInProof) (Q := (AlgebraicNumbersImpl γ : ℝ)) P.prop.two_le
+      (Y := sc.Y) (β := g.β) (T := sc.T) (τ := sc.τ) (realInProof := realInProof) (Q := (argumentInProof_130 γ : ℝ)) P.prop.two_le
       (sc.existsComputableEffectiveCase P hP).2 hc (hc.trans hcF) K.hRealBound K.T_eq K.logBound.1.2.2.2.1 K.logBound.1.1.2 hS differentiableOnEqExp
     refine ⟨by push_cast; exact hAddLeFoldl.1, ?_⟩
     exact_mod_cast hAddLeFoldl.2
@@ -94,9 +94,9 @@ theorem expIdentityMembership : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ 
   have indepInProof_38 : Indep (fun o γ => X γ o) (fun o α => W α o) := IsDenseEqvTheory_2.indepInProof_6 hG.hGt
   have hLocIdentity : Loc (fun o α => W α o) := hG.hGt.1.comp Prod.snd
   obtain ⟨F, polynomialNode, hAevalEqDerivation, overIndep_2, hpr⟩ := indepLeCard (σ := ν) (m := m) (fun _ => w.linearIndependentMemSubmodule 1)
-    (q := AlgebraicNumbersImpl) (X := X) hG.hGt_2 hLocIdentity indepInProof_38 (fun γ => (hb γ).2)
-  let e2 : ((γ : ν) → expIdentity w.D m × (w.D → Fin (AlgebraicNumbersImpl γ / m))) ≃
-      (ν → expIdentity w.D m) × ((γ : ν) → (w.D → Fin (AlgebraicNumbersImpl γ / m))) :=
+    (q := argumentInProof_130) (X := X) hG.hGt_2 hLocIdentity indepInProof_38 (fun γ => (hb γ).2)
+  let e2 : ((γ : ν) → expIdentity w.D m × (w.D → Fin (argumentInProof_130 γ / m))) ≃
+      (ν → expIdentity w.D m) × ((γ : ν) → (w.D → Fin (argumentInProof_130 γ / m))) :=
     { toFun := fun g => (fun u => (g u).1, fun u => (g u).2)
       invFun := fun p u => (p.1 u, p.2 u)
       left_inv := fun _ => rfl
@@ -122,11 +122,11 @@ theorem expIdentityMembership : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ 
         ≤ eventProbability (fun o => lieLeNorm (w.linearIndependentMemSubmodule 1) (X α o) ≠
             lieLeNorm (w.linearIndependentMemSubmodule 1) (F α o) + (m : ℤ) • ∑ j, ((polynomialNode α o j : ℕ) : ℤ) • w.linearIndependentMemSubmodule 1 j) :=
           measureReal_mono (fun o ho h => ho (key o h))
-      _ ≤ (Fintype.card w.D : ℝ) * (m : ℝ) / AlgebraicNumbersImpl α := hpr α
+      _ ≤ (Fintype.card w.D : ℝ) * (m : ℝ) / argumentInProof_130 α := hpr α
       _ ≤ sc.τ / 4 := (hb α).1
   · refine Indep.mono overIndep_2 (fun o o' h => ?_) (ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory.submoduleInjectiveSubmodule _)
     have hF' : (fun α => F α o) = fun α => F α o' := congrArg (fun p => p.2.1) h
     funext i
     simp only [congrFun hF' i.1]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.TEqSideTheory

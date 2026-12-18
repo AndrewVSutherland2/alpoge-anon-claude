@@ -12,7 +12,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.BinaryForms
 variable {𝔽 : Type} [Field 𝔽] {M : FiniteMassSubmoduleSystem.{0} 𝔽} {T : ClosedSubmoduleSystem}
 
 theorem rangeBound_41 (b : ClosedGrpOverSubData M T) (G : IsLocalRingIdealCondition M) {P : ℕ} (hP : P.Prime) (isIntegralInProof_181 : T.SubmoduleSystemSubCondition P) {K : ℕ}
-    (hK : 1 ≤ K) {x : T.Sub Unit} (hx : x ∈ T.L Unit) {φ : ℝ} (hxb : T.BoundedDegreeImpl x φ)
+    (hK : 1 ≤ K) {x : T.Sub Unit} (hx : x ∈ T.L Unit) {φ : ℝ} (hxb : T.NearUnitLattice x φ)
     (hφ : 2 * φ ≤ 2 ^ (K + 1)) (v₀ v₁ : ℤ) :
     ∑ j ∈ Finset.range (2 ^ (K - 1)), T.limUnderAtTop_2 (b.grpOver (G.fib (v₀ + P * j))) x ≤
       ∑ j ∈ Finset.range (2 ^ (K - 1)), T.limUnderAtTop_2 (b.grpOver (G.fib (v₁ + P * j))) x +

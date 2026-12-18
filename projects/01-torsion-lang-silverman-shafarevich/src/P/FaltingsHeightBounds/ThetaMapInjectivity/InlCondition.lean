@@ -8,7 +8,7 @@ import P.ThetaIntegralModels.ThetaConstants.ProdGt
 set_option autoImplicit false
 
 noncomputable section
-namespace SiegelModularVarieties.SchemeSettingImpl
+namespace SiegelModularVarieties.ThetaCharacteristicMaps
 open Arithmetic.AbelianHeights Matrix Complex MvPolynomial
 
 variable {g : ℕ}
@@ -244,4 +244,4 @@ theorem matrixPos (g : ℕ) : ∃ n : ℕ, 0 < n ∧ ∀ τ : Matrix (Fin g) (Fi
     simp only [smul_smul, mul_assoc, mul_inv_cancel₀ hN', mul_one, one_smul] at this
     exact this
 
-end SiegelModularVarieties.SchemeSettingImpl
+end SiegelModularVarieties.ThetaCharacteristicMaps

@@ -83,7 +83,7 @@ theorem continuousAtGtOfReal {α : Type} [TopologicalSpace α] {a b : α → Mat
   have c2 : Continuous fun A : Matrix (Fin g) (Fin g) ℝ => A.map ofReal := continuous_id.matrix_map continuous_ofReal
   exact (c2.continuousAt.comp (ha.continuousAt.mul c1)).add ((c2.continuousAt.comp c1).const_smul I)
 
-variable (h1 : coefficientNormImpl)
+variable (h1 : ComplexStructureFacts)
 include h1
 
 theorem posDefNegInjective (h : τ ∈ pNeEval g) {a c : ℝ} (ha : ∀ i j, |ofRealIdentity τ i j| ≤ a) (c0 : 0 < c)

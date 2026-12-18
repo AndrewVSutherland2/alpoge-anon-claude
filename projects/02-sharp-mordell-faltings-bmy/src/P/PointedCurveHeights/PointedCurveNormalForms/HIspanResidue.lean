@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 open HahnSeries (single)
 
 private theorem arithmeticGenusEq_2 {R R' R'' : Type} [CommRing R] [CommRing R'] [CommRing R''] {g : ℕ} (C : MvPolynomialPolynomialConstBallData R g)
@@ -300,4 +300,4 @@ theorem hIspanResidue : ArithmeticCondition_117 := by
       = (algebraMap O' (FractionRing O') π * ν) ^ n * ((hMap_307 μ) ^ n * hMap_307 ((C' a').c p.1 n)) := by ring
     _ = (hMap_307 μ) ^ n * hMap_307 ((C' a').c p.1 n) := by rw [hAlgebraMapIdentity_85, one_pow, one_mul]
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

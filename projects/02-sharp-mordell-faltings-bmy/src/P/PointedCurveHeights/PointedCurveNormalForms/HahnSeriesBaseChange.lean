@@ -6,7 +6,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.FinsuppWeightTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.FinsuppWeightTheory
 
 open MvPolynomialPolynomialConstBallData
 
@@ -343,4 +343,4 @@ theorem idealIff_4 {R : Type} [CommRing R] {g : ℕ} {C : MvPolynomialPolynomial
     rw [Equiv.symm_apply_apply, key]
     exact he
 
-end Arithmetic.MilnorWood.GenusImpl.FinsuppWeightTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.FinsuppWeightTheory

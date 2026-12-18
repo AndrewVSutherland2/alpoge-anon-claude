@@ -25,9 +25,9 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 set_option maxHeartbeats 800000 in
-theorem subalgebraBound_21 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) :
-    ∀ (k' : ℕ) (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem subalgebraBound_21 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
+    ∀ (k' : ℕ) (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ (p : R.supp) (b : Fin subalgebraInProof.I) (σ : (L ≃ₐ[ℚ] L) × ℕ → ℕ → ℝ), (∀ V j, 0 ≤ σ V j) →
       (∀ V j, σ V j ≤ ((subalgebraInProof.mvPolynomialInProof_5 / 2 : ℕ) : ℝ) * (2 * subalgebraInProof.a₀) / (R.L' p).P) →
     haveI := subalgebraInProof.neZeroInProof
@@ -41,9 +41,9 @@ theorem subalgebraBound_21 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZero
   obtain ⟨matrixInProof_11, hR⟩ := IntegralZeroIoiTheory.idealInclusionLePow (L := L)
   obtain ⟨c₁, h₁⟩ := SubalgebraGamPrimitiveElementData.algebraMapMapRingHom (L := L) β₀ A a K₀ Q cH
   obtain ⟨c₂, h₂⟩ := subalgebraDistinct_2 (L := L) β₀ A a K₀ Q cH
-  refine ⟨max (max matrixInProof_11 3) (max c₁ c₂), fun gamPrimitiveElementConstant_8 hc gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨x₁, hx₁⟩ := h₁ gamPrimitiveElementConstant_8 (le_trans (by omega) hc) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₂, hx₂⟩ := h₂ gamPrimitiveElementConstant_8 (le_trans (by omega) hc) gam_2 primitiveElementConstantImpl c B
+  refine ⟨max (max matrixInProof_11 3) (max c₁ c₂), fun gamPrimitiveElementConstant_8 hc gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨x₁, hx₁⟩ := h₁ gamPrimitiveElementConstant_8 (le_trans (by omega) hc) gam_2 argumentInProof_152 c B
+  obtain ⟨x₂, hx₂⟩ := h₂ gamPrimitiveElementConstant_8 (le_trans (by omega) hc) gam_2 argumentInProof_152 c B
   by_cases ha : 0 ≤ a
   swap
   · exact ⟨0, fun subalgebraInProof R => absurd R.hANonneg ha⟩

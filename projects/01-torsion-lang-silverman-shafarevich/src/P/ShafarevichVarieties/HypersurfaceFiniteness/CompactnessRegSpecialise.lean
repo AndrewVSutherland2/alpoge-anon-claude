@@ -4,7 +4,7 @@ import P.ShafarevichVarieties.HypersurfaceFiniteness.ArithmeticHyperbolic2
 import P.ShafarevichVarieties.HypersurfaceFiniteness.Below2
 import P.ShafarevichVarieties.HypersurfaceFiniteness.CharZeroAlgebraMapMap2
 import P.ShafarevichVarieties.HypersurfaceFiniteness.SubringFieldMap
-import P.ShafarevichVarieties.NonIsotrivialFamilies.SzpiroConjectureSharpOverField
+import P.ShafarevichVarieties.NonIsotrivialFamilies.QuantitativeSzpiro
 
 namespace ProjectiveVarieties
 

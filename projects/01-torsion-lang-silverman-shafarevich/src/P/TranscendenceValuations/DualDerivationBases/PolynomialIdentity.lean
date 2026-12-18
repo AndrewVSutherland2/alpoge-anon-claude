@@ -40,9 +40,9 @@ theorem polynomialIdentity : SubmoduleIsHomogeneousCondition := fun h => by
     existsMvPolynomialIdeal _ (e := d + 1) two id Nat.hyperfilter_le_atTop fun n => Classical.choice (by
       obtain ⟨K, _, _, f, a, b⟩ := h n
       refine hM δ n K f.F f.hom f.no_common_zero a _ _ Height.logHeight_nonneg (fun e L hL => ?_) b
-      choose P colIdentityMemValuationSubring BinaryPolynomialImpl using hL
+      choose P colIdentityMemValuationSubring argumentInProof_136 using hL
       refine (aevalIdentity_28 P colIdentityMemValuationSubring).imp fun C hC x => ?_
-      rw [show L (UniformBoundedness.KillingFormToSubmoduleCondition.evalEqSum fun s j => e s (x j)) = _ from funext fun t => (BinaryPolynomialImpl t _).symm]
+      rw [show L (UniformBoundedness.KillingFormToSubmoduleCondition.evalEqSum fun s j => e s (x j)) = _ from funext fun t => (argumentInProof_136 t _).symm]
       refine (hC _).trans (add_le_add (mul_le_mul_of_nonneg_left ((affineHeightBound_4 _ _).trans_eq ?_) (Nat.cast_nonneg _)) le_rfl)
       rw [Finset.sum_congr rfl fun s _ => affineHeightEqHeight_3 (e s) x, Finset.sum_const, Finset.card_fin, ← a, nsmul_eq_mul,
         mul_div_cancel₀ _ (Nat.cast_ne_zero.2 Module.finrank_pos.ne')])⟩

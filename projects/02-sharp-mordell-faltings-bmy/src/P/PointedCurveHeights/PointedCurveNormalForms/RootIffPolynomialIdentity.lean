@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 open HahnSeries (single)
 
@@ -351,4 +351,4 @@ theorem rootIffPolynomialIdentity : ArithmeticGenusCondition_25 := by
   rw [ringHomEqC] at hC'
   exact ⟨L, C', hC'⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

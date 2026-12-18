@@ -1,5 +1,5 @@
 module
-public import P.Framework.GaussianModels.StepRankIntegrals.SMembership
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageEqMatrix
 public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.RelInfComm
 
 @[expose] public section
@@ -28,7 +28,7 @@ theorem smulIdentity_13 (p q : R) (S : M.Sub ι) : S.smul (p * q) = (S.smul q).s
   aEqB fun y => by simp [smulIff, mul_smul]
 theorem smulIdentity_8 (q : R) (t : Matrix κ ι R) (S : M.Sub ι) : (S.map t).smul q = (S.smul q).map t :=
   aEqB fun y => by simp [smulIff]
-theorem directSumSubmodulesEqSmul (q : R) (S : M.Sub ι) (B : M.Sub κ) : (S.directSum B).smul q = (S.smul q).directSum (B.smul q) := by
+theorem directSumEqSmul (q : R) (S : M.Sub ι) (B : M.Sub κ) : (S.directSum B).smul q = (S.smul q).directSum (B.smul q) := by
   refine aEqB fun y => ⟨fun hy => ?_, fun ⟨h₁, h₂⟩ => ?_⟩
   · obtain ⟨x, ⟨h₁, h₂⟩, rfl⟩ := smulIff.1 hy
     exact ⟨smulIff.2 ⟨_, h₁, rfl⟩, smulIff.2 ⟨_, h₂, rfl⟩⟩
@@ -41,7 +41,7 @@ theorem smulIdentity_11 (q : R) (U : M.Sub Unit) : (U.pow ι).smul q = (U.smul q
     exact aevalMemSubmodule_3.2 fun i => smulIff.2 ⟨_, aevalMemSubmodule_3.1 hx i, rfl⟩
   · choose a ha e using fun i => smulIff.1 (aevalMemSubmodule_3.1 hy i)
     exact smulIff.2 ⟨fun i => a i (), aevalMemSubmodule_3.2 ha, funext fun i => congrFun (e i) ()⟩
-theorem comapSubmoduleEqSmul [DecidableEq κ] {q : R} (t : Matrix κ ι R) {S : M.Sub ι} {B : M.Sub κ}
+theorem comapEqSmul [DecidableEq κ] {q : R} (t : Matrix κ ι R) {S : M.Sub ι} {B : M.Sub κ}
     (h : (S.map t ⊔ B) ⊓ comap (q • (1 : Matrix κ κ R)) ⊥ = ⊥) :
     (S ⊓ B.comap t).smul q = S.smul q ⊓ (B.smul q).comap t := by
   refine aEqB fun y => ⟨fun hy => ?_, fun ⟨hy, hy'⟩ => ?_⟩
@@ -82,13 +82,13 @@ theorem submoduleEqTop (h : T.LocSubmoduleCondition_2 q t S) (h' : T.LocSubmodul
 theorem map (h : T.LocSubmoduleCondition_2 q t S) (g : Matrix κ ι ℤ) : T.LocSubmoduleCondition_2 q t (S.map g) :=
   ⟨T.map_mem_C g S h.mem, by rw [smulIdentity_8, h.eq, mapMatrixEqUnits t g h.mem]⟩
 theorem directSumSubmodules (h : T.LocSubmoduleCondition_2 q t S) {B : T.Sub κ} (h' : T.LocSubmoduleCondition_2 q t B) : T.LocSubmoduleCondition_2 q t (S.directSum B) :=
-  ⟨T.directSum_mem_C S h.mem B h'.mem, by rw [directSumSubmodulesEqSmul, h.eq, h'.eq, directSumSubmodulesIdentity_7 t h.mem h'.mem]⟩
+  ⟨T.directSum_mem_C S h.mem B h'.mem, by rw [directSumEqSmul, h.eq, h'.eq, directSumIdentity_7 t h.mem h'.mem]⟩
 theorem pow {U : T.Sub Unit} (h : T.LocSubmoduleCondition_2 q t U) (ι : Type) [Fintype ι] : T.LocSubmoduleCondition_2 q t (U.pow ι) :=
   ⟨ClosedSubmoduleSystem.comapLinearMap h.mem, by rw [SubmoduleSystem.Sub.smulIdentity_11, h.eq, univIdentitySupIdentityEq t h.mem]⟩
 
 variable (ho : T.LocSubmoduleCondition_2 q t T.o)
 include ho
-theorem comapSubmoduleEqBot_7 [DecidableEq ι] (h : T.LocSubmoduleCondition_2 q t S) : S ⊓ SubmoduleSystem.Sub.comap (q • (1 : Matrix ι ι ℤ)) ⊥ = ⊥ := by
+theorem comapEqBot_7 [DecidableEq ι] (h : T.LocSubmoduleCondition_2 q t S) : S ⊓ SubmoduleSystem.Sub.comap (q • (1 : Matrix ι ι ℤ)) ⊥ = ⊥ := by
   refine le_bot_iff.1 (sBound (T.inf_comap_mem_C _ S h.mem ⊥ (T.bot_mem' ι)) (T.bot_mem' ι) fun φ => ?_)
   have hP := (ho.pow ι).finrankEqSubmodule φ
   have hA := h.submoduleEqTop hP
@@ -101,7 +101,7 @@ theorem comapSubmodule_2 (h : T.LocSubmoduleCondition_2 q t S) (g : Matrix κ ι
     T.LocSubmoduleCondition_2 q t (S ⊓ B.comap g) := by
   classical
   refine ⟨T.inf_comap_mem_C g S h.mem B h'.mem, ?_⟩
-  rw [comapSubmoduleEqSmul g (comapSubmoduleEqBot_7 ho ((h.map g).submoduleEqTop h')), h.eq, h'.eq, comapSubmoduleIdentity_8 t g h.mem h'.mem]
+  rw [comapEqSmul g (comapEqBot_7 ho ((h.map g).submoduleEqTop h')), h.eq, h'.eq, comapIdentity_8 t g h.mem h'.mem]
 theorem eval {A : Type} {U : A → T.Sub Unit} (hU : ∀ a, T.LocSubmoduleCondition_2 q t (U a)) (e : GenDirectSumSubmodulesMatrixSubCases ℤ A ι) :
     T.LocSubmoduleCondition_2 q t (e.eval U) := by
   induction e with
@@ -109,7 +109,7 @@ theorem eval {A : Type} {U : A → T.Sub Unit} (hU : ∀ a, T.LocSubmoduleCondit
   | directSumSubmodules e e' ih ih' => exact ih.directSumSubmodules ih'
   | map g _ e ih => exact ih.map g
   | elimFromRows g e e' ih ih' => exact comapSubmodule_2 ho ih g ih'
-theorem leAntisymmGen {A : Type} {U : A → T.Sub Unit} (gen : T.toLatticeSystem.GeneralPositionImpl U) (hU : ∀ a, T.LocSubmoduleCondition_2 q t (U a))
+theorem leAntisymmGen {A : Type} {U : A → T.Sub Unit} (gen : T.toLatticeSystem.DenselyGenerates U) (hU : ∀ a, T.LocSubmoduleCondition_2 q t (U a))
     (hS : S ∈ T.L ι) : T.LocSubmoduleCondition_2 q t S := by
   have hC := T.L_le_C ι hS
   refine ⟨hC, le_antisymm (T.toCompleteMeasuredSubmoduleSystem.aLeB_3 fun ε hε => ?_)
@@ -120,7 +120,7 @@ theorem leAntisymmGen {A : Type} {U : A → T.Sub Unit} (gen : T.toLatticeSystem
   · have hE := eval ho hU e
     refine (T.relBound_2 _ ((e.eval U).smul q) _).trans ((add_le_add ?_ (relBound_78 q _ S)).trans he.le)
     rw [hE.eq, relEqENNReal t hC hE.mem]
-theorem smulGen {A : Type} {U : A → T.Sub Unit} (gen : T.toLatticeSystem.GeneralPositionImpl U) (hU : ∀ a, T.LocSubmoduleCondition_2 q t (U a))
+theorem smulGen {A : Type} {U : A → T.Sub Unit} (gen : T.toLatticeSystem.DenselyGenerates U) (hU : ∀ a, T.LocSubmoduleCondition_2 q t (U a))
     (hS : S ∈ T.C ι) : T.LocSubmoduleCondition_2 q t S := by
   have hW : ∀ ψ : ℝ, T.subInProof ψ (S.smul q) = T.subInProof ψ (T.scale t S) := fun ψ => by
     have hP := (ho.pow ι).finrankEqSubmodule (ψ - t)

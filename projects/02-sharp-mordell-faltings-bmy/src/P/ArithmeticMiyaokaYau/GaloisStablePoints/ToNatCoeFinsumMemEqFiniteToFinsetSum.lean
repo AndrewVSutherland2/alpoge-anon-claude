@@ -1,6 +1,6 @@
 import P.ArithmeticMiyaokaYau.GaloisStablePoints.ArithmeticEffectiveFormCondition
-import P.ArithmeticMiyaokaYau.NodalCharts.SzpiroConjectureSharpOverField
-import P.ArithmeticMiyaokaYau.NodalCharts.SzpiroConjectureSharpOverField2
+import P.ArithmeticMiyaokaYau.NodalCharts.SeparatedNodeCountLe
+import P.ArithmeticMiyaokaYau.NodalCharts.NodeCountLe
 
 noncomputable section
 

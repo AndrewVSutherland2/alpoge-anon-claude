@@ -139,7 +139,7 @@ def AlgOfSizeCondition_2 : Prop := ∀ (s n : ℕ) (P : SubmoduleLogEtaleCoordin
 def LogConditionLiftCondition : Prop := DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3 → SubmoduleENNRealCondition
 def LogConditionLiftCondition_2 : Prop := CharZeroIntermediateFieldCondition_15 → ValuationSubringMvPolynomial_7 → ExpPrimesCondition → SubmoduleValuationSubringCondition_4
 def LogConditionLiftCondition_3 : Prop := SubmoduleValuationSubringCondition_4 → LogCondition_38
-def LiftCutOutInWeightCondition : Prop := CharZeroIntermediateFieldCondition_15 → ∀ G G', Lift G G' → FamMvPolynomialCondition G → FamIsIntegralCondition G → ValuationSubringFamCondition G → CutOutInWeightImpl G →
+def LiftCutOutInWeightCondition : Prop := CharZeroIntermediateFieldCondition_15 → ∀ G G', Lift G G' → FamMvPolynomialCondition G → FamIsIntegralCondition G → ValuationSubringFamCondition G → IntegralCombinationsHyperplane G →
   SubmoduleMvPolynomialCondition_7 G'
 def AvoidsCentersCondition : Prop := ∀ G G', Lift G G' → AvoidsCenters G'
 def LiftSubmoduleConditionCondition : Prop := SubmoduleENNRealCondition → ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → IsHomogeneousGenCondition_2 G → SubmoduleCondition_78 G'

@@ -131,8 +131,8 @@ def TopologicalSpaceIsTopologicalGroup : Prop := ∀ (Δ 𝒢 : Type) [Group Δ]
   (ι : Δ →* 𝒢), DenseRange ι → ∀ (K : Type) [Field K] m (f : Δ →* FlipCondition m K) (V : Set 𝒢), IsOpen V → V.Nonempty →
     ∀ Q : MvPolynomial (Fin m × Fin m) K, (∀ δ, ι δ ∈ V → MvPolynomial.eval (fun i => f δ i.1 i.2) Q = 0) →
       ∀ δ, MvPolynomial.eval (fun i => f δ i.1 i.2) Q = 0
-def PtsLieCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L, ∀ E r A (P : Lie.IntermediateFieldMatrixSubmoduleData L J E (r := r) A ⊤), Lie.FiniteDimensionalStarCondition E → P.FullImpl →
-  ∃ J' ∈ hermitianDomain L J, ∃ P' : Lie.IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.FullImpl ∧ P'.μ = P.μ ∧ ∀ (v : Fin r → ℤ) (e : MatrixMvPolynomialCondition n ℂ), Lie.SubmonoidMatrixSubmoduleIdealData A v →
+def PtsLieCondition : Prop := ∀ n (L : LieLattice n), ∀ J ∈ pts L, ∀ E r A (P : Lie.IntermediateFieldMatrixSubmoduleData L J E (r := r) A ⊤), Lie.FiniteDimensionalStarCondition E → P.ConjugatesCommute →
+  ∃ J' ∈ hermitianDomain L J, ∃ P' : Lie.IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.ConjugatesCommute ∧ P'.μ = P.μ ∧ ∀ (v : Fin r → ℤ) (e : MatrixMvPolynomialCondition n ℂ), Lie.SubmonoidMatrixSubmoduleIdealData A v →
     (∃ j, Odd ((v ᵥ* A) j)) → (∀ i, e i ∈ E) → (∀ j, colIdentity L ℂ (colIdentity L ℂ (P'.e j) (P'.f j)) e = (v ᵥ* A) j • e) →
     ∀ a : MatrixMvPolynomialCondition n ℚ, (fun i => (a i : ℂ)) ∈ Submodule.span ℂ {z | ∃ σ : ℂ ≃+* ℂ, z = σ ∘ e ∨ z = σ ∘ colIdentity L ℂ e (star e)} →
       IsNilpotent (ad L ℚ a) → a = 0

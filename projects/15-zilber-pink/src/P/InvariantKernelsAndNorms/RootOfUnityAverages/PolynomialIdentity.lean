@@ -61,8 +61,8 @@ theorem polynomialIdentity_2 (cn : BasisAevalIdentityCondition) (tr : FlipClosed
   obtain ⟨C, hC⟩ := pr D
   obtain ⟨B, hB⟩ : ∃ B : ℂ, ‖B‖ = 2 * Real.exp S.c := ⟨(2 * Real.exp S.c : ℝ), Complex.norm_of_nonneg (by positivity)⟩
   have B2Impl : 2 ≤ ‖B‖ := by linarith [Real.one_le_exp S.coeffEqF.le]
-  have constantZeroImpl : 0 < ‖B‖ := by linarith
-  have B1Impl := norm_pos_iff.1 constantZeroImpl
+  have argumentInProof_141 : 0 < ‖B‖ := by linarith
+  have B1Impl := norm_pos_iff.1 argumentInProof_141
   obtain ⟨R, c₁, hR⟩ := hC (1 / 8 / ‖B‖) (by positivity)
   obtain ⟨δ, δ0, hδ⟩ := J.fin ap hη (R := |R| + 1) (by positivity) (ε := 1 / 12) (by norm_num)
   obtain ⟨c₂, h₂⟩ := mvPolynomialEqAlgebraMap_8 hδ
@@ -90,7 +90,7 @@ theorem polynomialIdentity_2 (cn : BasisAevalIdentityCondition) (tr : FlipClosed
   refine ⟨fun y => u y * B, ⟨_, u1.mul_const B, fun y m => congrArg (· * B) (ofRealInv_2 y m)⟩, fun y m => ⟨?_, fun γ n => ?_⟩,
     fun a y m mvPowerSeriesPderiv => ?_⟩
   · obtain ⟨g, e⟩ := S.tr ⟨y, m⟩
-    have := mul_le_mul_of_nonneg_right (primrecGtUnpair g.1 g.2).1 constantZeroImpl.le
+    have := mul_le_mul_of_nonneg_right (primrecGtUnpair g.1 g.2).1 argumentInProof_141.le
     rw [← matrixInProof_43, e] at this
     refine le_trans (le_of_eq ?_) (this.trans ((Nat.le_ceil _).trans (Nat.cast_le.2 (le_max_right _ _))))
     simp only [idealEqLog, norm_mul]; ring
@@ -127,9 +127,9 @@ theorem polynomialIdentity_2 (cn : BasisAevalIdentityCondition) (tr : FlipClosed
       rintro _ ⟨a, x, q1Impl, q2Impl, rfl⟩
       obtain ⟨q4Impl, q5⟩ := q3Impl a x q1Impl q2Impl
       rw [hA, matrixInProof_43, hy] at q5
-      refine ⟨by rw [norm_div, div_le_iff₀ constantZeroImpl]; linarith, ?_⟩
+      refine ⟨by rw [norm_div, div_le_iff₀ argumentInProof_141]; linarith, ?_⟩
       rw [div_mul_eq_mul_div, ← sub_div, norm_div]
-      exact div_le_div_of_nonneg_right q5 constantZeroImpl.le
+      exact div_le_div_of_nonneg_right q5 argumentInProof_141.le
     have b2Impl := ((p2 1 (by rw [one_smul, S.atTopElim]; positivity)).2 a S.y (by rwa [mul_one]) (by rw [S.atTopElim]; positivity)).2
     have b3Impl := (J.idealEqLog g (f a (g • S.y).1) k).symm.trans_le ((hf a).2 _ m)
     refine (J.idealEqLog g _ k).trans_le ?_
@@ -139,11 +139,11 @@ theorem polynomialIdentity_2 (cn : BasisAevalIdentityCondition) (tr : FlipClosed
     simp only [Pi.sub_apply]
     generalize φ _ = P, mvPolynomialInProof_22 D g.1 S.y.1 ^ k = m, f a _ = F, u _ = U at *
     have b4Impl : ‖P / B‖ ≤ 1 := by
-      rw [norm_div, div_le_one constantZeroImpl]
+      rw [norm_div, div_le_one argumentInProof_141]
       linarith [norm_sub_norm_le P (F / m), norm_sub_rev P (F / m)]
     have pointSubmoduleLePow : ‖U / m - P / B‖ ≤ 5 / 12 / ‖B‖ := b1Impl.trans ((add_le_add le_rfl (mul_le_mul_of_nonneg_left
       (add_le_add le_rfl b4Impl) (by positivity))).trans (le_of_eq (by ring)))
-    rw [le_div_iff₀ constantZeroImpl, ← norm_mul, sub_mul, div_mul_cancel₀ _ B1Impl, div_mul_eq_mul_div] at pointSubmoduleLePow
+    rw [le_div_iff₀ argumentInProof_141, ← norm_mul, sub_mul, div_mul_cancel₀ _ B1Impl, div_mul_eq_mul_div] at pointSubmoduleLePow
     rw [sub_div]
     linarith [norm_sub_le_norm_sub_add_norm_sub (U * B / m) P (F / m), norm_sub_rev P (F / m)]
 end PureShimura.SupportMonomialCondition_2

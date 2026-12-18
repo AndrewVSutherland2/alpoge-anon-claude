@@ -1,4 +1,4 @@
-import P.ShafarevichVarieties.HormanderL2Estimates.QualitativeNaturalAbc8
+import P.ShafarevichVarieties.HormanderL2Estimates.HyperbolicityAndL2Inputs
 import P.ShafarevichVarieties.HormanderL2Estimates.UpperSemicontinuousOnMeasurableSet
 
 set_option autoImplicit false
@@ -77,7 +77,7 @@ theorem mvPolynomialEqAdjoin (L : SpaceContDiffAtCondition) {Ω : Set (Space (n 
 end FinConsMapsToPreimageTheory
 open FinConsMapsToPreimageTheory
 
-theorem qualitativeNaturalAbc_14 : QualitativeNaturalAbc → SpaceClosedBallCondition_3 := by
+theorem qualitativeNaturalAbc_14 : HyperbolicityAndL2Inputs → SpaceClosedBallCondition_3 := by
   classical
   intro z n Z
   obtain ⟨Ω, root, a, psImpl, comapInProof, h1, h2⟩ := z.existsElimMulComm n Z
@@ -85,7 +85,7 @@ theorem qualitativeNaturalAbc_14 : QualitativeNaturalAbc → SpaceClosedBallCond
   have gam_2 := (T n).continuous
   replace h1 : ∀ q ∈ Ω, (T n q, root q) ∈ Z.pts ∧ ‖q 0 - root q‖ ≤ 1 := h1
   have cr : ∀ q ∈ Ω, ContinuousAt root q := fun q m => comapInProof.continuousOn.continuousAt (o.mem_nhds m)
-  have statement_eq_proof_type : ∀ U t, Z.IsOpenDifferentiableOnCondition U t → ∀ q ∈ Ω, T n q ∈ U → root q = t (T n q) → ∀ᶠ q' in 𝓝 q, root q' = t (T n q') :=
+  have argumentInProof_159 : ∀ U t, Z.IsOpenDifferentiableOnCondition U t → ∀ q ∈ Ω, T n q ∈ U → root q = t (T n q) → ∀ᶠ q' in 𝓝 q, root q' = t (T n q') :=
     fun U t s q m u e => by
       have k := (z.openPartialHomeomorphEqTarget n 0 0 Z Fin.elim0).2.1 _ (h1 q m).1 U t s u e.symm
       have : Tendsto (fun q' => (T n q', root q')) (𝓝 q) (𝓝[Z.pts] (T n q, root q)) := tendsto_nhdsWithin_iff.2
@@ -104,7 +104,7 @@ theorem qualitativeNaturalAbc_14 : QualitativeNaturalAbc → SpaceClosedBallCond
         rwa [consIdentity_3] at this⟩
     have u : T n q ∈ (fun ξ : Space n => (Fin.cons (q 0) ξ : Space (n + 1))) ⁻¹' Ω := mem_preimage.2 (mem_of_eq_of_mem e m)
     exact ⟨_, _, s.1, u, (hw _ _ s).1, (hw _ _ s).2,
-      (statement_eq_proof_type _ _ s q m u (congrArg root e.symm)).mono fun q' p => congrArg (fun x => w (T n q', x)) p⟩
+      (argumentInProof_159 _ _ s q m u (congrArg root e.symm)).mono fun q' p => congrArg (fun x => w (T n q', x)) p⟩
   obtain ⟨G, submonoidInProof, EvalEvalCondition⟩ : ∃ G : Space (n + 1) → ℂ, (∀ q, root q = t (T n q) → G q = g (T n q)) ∧ ∀ q, root q ≠ t (T n q) → G q = 0 :=
     ⟨fun q => if root q = t (T n q) then g (T n q) else 0, fun _ e => if_pos e, fun _ e => if_neg e⟩
   obtain ⟨F, hcoordEach, subfieldInProof_4⟩ : ∃ F : Space (n + 1) → ℝ, (∀ q, root q = t (T n q) →
@@ -117,12 +117,12 @@ theorem qualitativeNaturalAbc_14 : QualitativeNaturalAbc → SpaceClosedBallCond
       rw [submonoidInProof q e, hcoordEach q e, this, mul_zero]
       exact ⟨image_eq_zero_of_notMem_tsupport s, rfl⟩
     · exact ⟨EvalEvalCondition q e, subfieldInProof_4 q e⟩
-  have zilberPinkConjectureEqToL := mvPolynomialEqAdjoin z.birationalInProof_4 (Ω := Ω) (G := G) (F := F) (y := y) (r := r) hl hg.1 fun q m => by
+  have argumentInProof_167 := mvPolynomialEqAdjoin z.birationalInProof_4 (Ω := Ω) (G := G) (F := F) (y := y) (r := r) hl hg.1 fun q m => by
     by_cases s : T n q ∈ tsupport g
     · have b := hg.2.2 s
       have u := hU (ball_subset_closedBall b)
       by_cases e : root q = t (T n q)
-      · exact Or.inl ⟨b, (statement_eq_proof_type U t sh q m u e).mono submonoidInProof, (statement_eq_proof_type U t sh q m u e).mono hcoordEach⟩
+      · exact Or.inl ⟨b, (argumentInProof_159 U t sh q m u e).mono submonoidInProof, (argumentInProof_159 U t sh q m u e).mono hcoordEach⟩
       · have c0 : ContinuousAt (fun q => t (T n q)) q :=
           (sh.2.1.continuousOn.continuousAt (sh.1.mem_nhds u)).tendsto.comp gam_2.continuousAt.tendsto
         have c : ContinuousAt (fun q => root q - t (T n q)) q := (cr q m).sub c0
@@ -130,12 +130,12 @@ theorem qualitativeNaturalAbc_14 : QualitativeNaturalAbc → SpaceClosedBallCond
         exact Or.inr ⟨k.mono EvalEvalCondition, k.mono subfieldInProof_4⟩
     · have k : ∀ᶠ q' in 𝓝 q, T n q' ∉ tsupport g := gam_2.continuousAt.eventually ((isClosed_tsupport g).isOpen_compl.mem_nhds s)
       exact Or.inr ⟨k.mono fun q' p => (off q' p).1, k.mono fun q' p => (off q' p).2⟩
-  obtain ⟨H, memPowIdealOfVarsIff, evalMemMul⟩ := z.birationalInProof_14 _ Ω G F _ _ psImpl finrankEqSubmodule zilberPinkConjectureEqToL
+  obtain ⟨H, memPowIdealOfVarsIff, evalMemMul⟩ := z.birationalInProof_14 _ Ω G F _ _ psImpl finrankEqSubmodule argumentInProof_167
   refine ⟨fun p => H (Fin.cons p.2 p.1), fun U' t' s' => ?_, fun U' t' s' => ?_⟩
   · exact memPowIdealOfVarsIff.comp (DifferentiableOn.finCons (F' := fun _ => ℂ) s'.2.1 differentiableOn_id) fun ξ m =>
       (h2 _ (s'.2.2 ξ m) (t' ξ) (by simpa using gp _ (s'.2.2 ξ m))).1
   refine le_trans ?_ (evalMemMul.trans ?_)
-  · refine low o (measurableGtENNReal o ((zilberPinkConjectureEqToL.1.continuousOn.sub memPowIdealOfVarsIff.continuousOn).norm.pow 2) finrankEqSubmodule.1.1 zilberPinkConjectureEqToL.2.1.continuousOn) s'.1 fun ξ m => ?_
+  · refine low o (measurableGtENNReal o ((argumentInProof_167.1.continuousOn.sub memPowIdealOfVarsIff.continuousOn).norm.pow 2) finrankEqSubmodule.1.1 argumentInProof_167.2.1.continuousOn) s'.1 fun ξ m => ?_
     have b : ∀ s ∈ ball (t' ξ) √(Z.completionIdentity a ξ), (Fin.cons s ξ : Space (n + 1)) ∈ Ω ∧ root (Fin.cons s ξ) = t' ξ := fun s u =>
       h2 (ξ, t' ξ) (s'.2.2 ξ m) s ((Real.lt_sqrt (norm_nonneg _)).1 (mem_ball_iff_norm.1 u))
     have d : DifferentiableOn ℂ (fun s => H (Fin.cons s ξ)) (ball (t' ξ) √(Z.completionIdentity a ξ)) :=

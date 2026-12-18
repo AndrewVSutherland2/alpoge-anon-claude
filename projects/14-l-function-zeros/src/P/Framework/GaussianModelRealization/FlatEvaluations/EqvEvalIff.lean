@@ -3,7 +3,7 @@ module
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.UltrafilterRec
 public import P.Framework.GaussianModelRealization.PartitionPaths.UniformSampleSplitting
 public import P.Framework.GaussianModelRealization.GaussianModels.GramRead
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodules2
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pi2
 
 @[expose] public section
 

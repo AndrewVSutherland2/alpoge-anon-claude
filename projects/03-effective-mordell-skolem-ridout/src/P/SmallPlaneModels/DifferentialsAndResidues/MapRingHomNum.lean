@@ -40,7 +40,7 @@ def tagInProof (D : NumDenMapRingHomData p R) (f : R →+* S) : NumDenMapRingHom
 def aevalDistinct_3 (D : NumDenMapRingHomData p R) (B : R[X][Y]) (r : ℕ) : R[X][Y] :=
   B * numDen_4 D.G D.num D.den * D.U ^ p * C (D.a ^ (3 * p) * D.n ^ (2 * p - r))
 
-def valueImpl (D : NumDenMapRingHomData p R) (B : R[X][Y]) (r : ℕ) : R :=
+def traceResidue (D : NumDenMapRingHomData p R) (B : R[X][Y]) (r : ℕ) : R :=
   (((D.aevalDistinct_3 B r * derivative (natDegreeMapLeArithmetic D.G)) %ₘ natDegreeMapLeArithmetic D.G).coeff ((natDegreeMapLeArithmetic D.G).natDegree - 1) %ₘ
     D.m ^ p).coeff ((D.m ^ p).natDegree - 1)
 
@@ -57,14 +57,14 @@ theorem numDenIdentity (f : R →+* S) (G num den : (TruncatedWittVectorCarrier 
     Polynomial.map_sub]
 
 theorem NumDenMapRingHomData.valueEqEval_2 [Nontrivial S] (D : NumDenMapRingHomData p R) (hG : D.G.Monic) (hm : D.m.Monic) (f : R →+* S)
-    (B : R[X][Y]) (r : ℕ) : f (D.valueImpl B r) = (D.tagInProof f).valueImpl (B.map (mapRingHom f)) r := by
+    (B : R[X][Y]) (r : ℕ) : f (D.traceResidue B r) = (D.tagInProof f).traceResidue (B.map (mapRingHom f)) r := by
   have hnum : (D.tagInProof f).aevalDistinct_3 (B.map (mapRingHom f)) r = (D.aevalDistinct_3 B r).map (mapRingHom f) := by
     simp only [NumDenMapRingHomData.aevalDistinct_3, NumDenMapRingHomData.tagInProof, numDenIdentity, Polynomial.map_mul, Polynomial.map_pow,
       map_C, coe_mapRingHom]
   have hOneLeMul_4 : natDegreeMapLeArithmetic (D.tagInProof f).G = (natDegreeMapLeArithmetic D.G).map (mapRingHom f) := mapRingHomIdentity_24 f D.G
   have monicInProof_33 : (natDegreeMapLeArithmetic D.G).Monic := monicInProof_7 hG
   have hmp : (D.m ^ p).Monic := hm.pow p
-  simp only [NumDenMapRingHomData.valueImpl, hnum, hOneLeMul_4, derivative_map, ← Polynomial.map_mul,
+  simp only [NumDenMapRingHomData.traceResidue, hnum, hOneLeMul_4, derivative_map, ← Polynomial.map_mul,
     ← Polynomial.map_modByMonic _ monicInProof_33, coeff_map, monicInProof_33.natDegree_map]
   simp only [NumDenMapRingHomData.tagInProof, ← Polynomial.map_pow, coe_mapRingHom, ← Polynomial.map_modByMonic _ hmp, coeff_map,
     hmp.natDegree_map]

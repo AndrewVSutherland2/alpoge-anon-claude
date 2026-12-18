@@ -116,7 +116,7 @@ structure TruncCarrier : Prop where
   submonoidInProof : NormedAddCommGroupInnerProduct_20
   G2 : NormedAddCommGroupInnerProduct_9
   colIdentityMemValuationSubring : NormedAddCommGroupInnerProduct_4
-  BinaryPolynomialImpl : NormedAddCommGroupInnerProduct_4 → NormedAddCommGroupInnerProduct_15
+  exists_harmonic_series_limit : NormedAddCommGroupInnerProduct_4 → NormedAddCommGroupInnerProduct_15
   subIff : NormedAddCommGroupInnerProduct_4 → NormedAddCommGroupInnerProduct_13
   ModelSpecCondition : NormedAddCommGroupInnerProduct_4 → NormedAddCommGroupInnerProduct_18
   A0Impl : AddSubmonoidCoeffCondition
@@ -136,13 +136,13 @@ structure TruncCarrier : Prop where
   E3 : ModelCondition → AddSubmonoidTendstoCondition
   SubPairwiseCondition : ModelCondition → valuationInProof → MonomialFactorialCondition → AddSubmonoidTendstoCondition → AddSubmonoidEvalCondition
   FullCondition : ModelCondition → AddSubmonoidPderivCondition_2 → AddSubmonoidCondition → AddSubmonoidIsFormCondition_2 → AddSubmonoidEvalCondition → AddSubmonoidIsFormCondition_4
-  E6 : ModelCondition → AddSubmonoidCoeffCondition → UniformImpl
+  E6 : ModelCondition → AddSubmonoidCoeffCondition → DegreeFormsRelativelyBounded
   E7 : ModelCondition → AddSubmonoidCondition → NormedAddCommGroupInnerProduct_20 → NormedAddCommGroupInnerProduct_9 → AddSubmonoidIsHomogeneousCondition_5
   submoduleMatrix : ModelCondition → CommuteMvPolynomialCondition → AddSubmonoidCoeffCondition → AddSubmonoidEndCondition
-  N2 : ModelCondition → CommuteMvPolynomialCondition → AddSubmonoidEndCondition → ClosedImpl
-  T1 : AddSubmonoidPderivCondition → ProjectiveVarietiesCondition_6 → ClosedImpl → AddSubmonoidIsFormCondition
+  N2 : ModelCondition → CommuteMvPolynomialCondition → AddSubmonoidEndCondition → ClosedDetectsNontangent
+  T1 : AddSubmonoidPderivCondition → ProjectiveVarietiesCondition_6 → ClosedDetectsNontangent → AddSubmonoidIsFormCondition
   T2Impl : NormedAddCommGroupInnerProduct_15 → NormedAddCommGroupInnerProduct_13 → NormedAddCommGroupInnerProduct_18 → FramesImpl
-  SpanBoundArithmeticActionCondition : NormedAddCommGroupInnerProduct_3 → AddSubmonoidCondition → AddSubmonoidPderivCondition → AddSubmonoidIsFormCondition_4 → UniformImpl → AddSubmonoidIsHomogeneousCondition_5 → AddSubmonoidIsFormCondition → FramesImpl → AddSubmonoidCoeffCondition →
+  SpanBoundArithmeticActionCondition : NormedAddCommGroupInnerProduct_3 → AddSubmonoidCondition → AddSubmonoidPderivCondition → AddSubmonoidIsFormCondition_4 → DegreeFormsRelativelyBounded → AddSubmonoidIsHomogeneousCondition_5 → AddSubmonoidIsFormCondition → FramesImpl → AddSubmonoidCoeffCondition →
     AddSubmonoidIsFormCondition_3 → AddSubmonoidIsFormCondition_5 → AddSubmonoidMatrixCondition_3
   M0 : BijectiveInlIdentityCondition
   M1Impl : NormedAddCommGroupInnerProduct_7
@@ -173,7 +173,7 @@ theorem TruncCarrier.mvPolynomialIsHomogeneous_2 (R : TruncCarrier) : Projective
   have hL := R.A1 R.A0Impl
   obtain ⟨r, θ, hθ⟩ := R.SpanBoundArithmeticActionCondition (R.hMap_11 R.subfieldInProof_4 R.hcoordEach R.NumberFieldLamCondition R.hscalarImpl R.FrameCondition_2 R.CardMvPolynomialCondition_2 R.ClosedConditionSubmoduleCondition R.euclideanSpace) hK hS
     (R.FullCondition R.K1 hB hK (R.LieVanishingIdealCondition hO) (R.SubPairwiseCondition R.K1 R.E1Impl (R.E2 R.K1) (R.E3 R.K1))) (R.E6 R.K1 R.A0Impl) (R.E7 R.K1 hK R.submonoidInProof R.G2)
-    (R.T1 hS R.A2 (R.N2 R.K1 R.subfieldInProof_4 (R.submoduleMatrix R.K1 R.subfieldInProof_4 R.A0Impl))) (R.T2Impl (R.BinaryPolynomialImpl R.colIdentityMemValuationSubring) (R.subIff R.colIdentityMemValuationSubring) (R.ModelSpecCondition R.colIdentityMemValuationSubring)) R.A0Impl hO
+    (R.T1 hS R.A2 (R.N2 R.K1 R.subfieldInProof_4 (R.submoduleMatrix R.K1 R.subfieldInProof_4 R.A0Impl))) (R.T2Impl (R.exists_harmonic_series_limit R.colIdentityMemValuationSubring) (R.subIff R.colIdentityMemValuationSubring) (R.ModelSpecCondition R.colIdentityMemValuationSubring)) R.A0Impl hO
     (R.BallSigCondition R.A0Impl R.A2) n d hd
   obtain ⟨c, hc⟩ := R.MvPolynomialCondition_2 R.M0 R.A0Impl R.M1Impl (R.M3Impl R.M0) (R.NumberFieldLogHeightCondition_2 R.M0 R.A0Impl hL (R.NumberFieldValuationCondition R.M0 R.M1Impl (R.M2 R.M0)) R.NumberFieldValuationCondition_2)
     (R.MatrixSpanBoundCondition R.M0 R.A0Impl hL) n d r θ hθ

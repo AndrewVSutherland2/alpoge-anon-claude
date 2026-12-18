@@ -130,7 +130,7 @@ theorem housePoint_2 : TypConditionCondition_5 := by
       k * ((L.U : ℝ) ^ 32 * L.top) → L.S.SubmoduleCondition x :=
     fun h hR hX => ⟨h.1, h.2.1.mono ((Nat.mul_le_mul_right _ hR).trans coeffIffRange),
         h.2.2.trans (hX.trans TrdegOverCondition)⟩
-  have statement_eq_proof_type : subalgebraMvPolynomial (submoduleInProof_21 1 (eNNRealIdentity id Z)) Z L.π :=
+  have argumentInProof_159 : subalgebraMvPolynomial (submoduleInProof_21 1 (eNNRealIdentity id Z)) Z L.π :=
     le_trans (show eventProbability (fun ω => ∃ α, Z α ω ≠ Z α ω) ≤ 0 by simp [ResidueGeometry.eventProbability]) hAlgebraMapNeZero_2.le
   have shiftGt_2 : TopBotCondition id (matrixInProof_31 top bot (fun _ => s) w) (matrixInProof_31 top bot (fun _ => s) w) :=
     ⟨⟨fun _ _ => rfl, Function.surjective_id⟩, fun _ _ => rfl⟩
@@ -157,7 +157,7 @@ theorem housePoint_2 : TypConditionCondition_5 := by
     (c * L.ε + L.ε / 2) _ (Nat.cast_pos.2 (lt_of_lt_of_le (by omega) un.weight.2.2.1)) hInlDepOff.1
     (hInlDepOff.2.2.trans_eq (by push_cast; ring)) (M.mono inlDep le_rfl fun P hP h =>
       ⟨h.1, fun E hE => (h.2 E ⟨hE.1, hE.2.trans (by linarith)⟩).trans_eq (by push_cast; ring)⟩)
-          (evalEqZero_3 _ le_rfl) hElimGt.1 statement_eq_proof_type
+          (evalEqZero_3 _ le_rfl) hElimGt.1 argumentInProof_159
     shiftGt_2 card (weights.trans hSumEqCastLe)
   have hLowIdentity_4 : L.S.SubmoduleCondition y := low (R := 1) (by rwa [one_mul]) (by omega) (by linarith)
   have hLowIdentity_5 : L.S.SubmoduleCondition y' := low (R := 1) (by rwa [one_mul]) (by omega) traceEqMul_2
@@ -377,7 +377,7 @@ theorem housePoint_2 : TypConditionCondition_5 := by
         mul_nonneg (Nat.cast_nonneg (α := ℝ) k) hBelowErrs]
   obtain ⟨x, hFinishOnePos, hFinishOnePos_2⟩ := finish L hN Z Z id _ _ (cardIffValuationIdentity o) _ 1 k _ _ _
       (by exact_mod_cast one_pos.trans_le k1Impl) hElimFin height
-    hTopGtPow (evalEqZero_3 _ le_rfl) hElimGt.1 statement_eq_proof_type shiftGt_2 card (weights.trans hSumEqCastLe)
+    hTopGtPow (evalEqZero_3 _ le_rfl) hElimGt.1 argumentInProof_159 shiftGt_2 card (weights.trans hSumEqCastLe)
   refine ⟨x, hFinishOnePos, ?_⟩
   rwa [show c * L.ε + L.ε / 2 + L.ε / 2 = ((c + 1 : ℕ) : ℝ) * L.ε by push_cast; ring,
     show c * L.μ₁ + L.μ₁ = ((c + 1 : ℕ) : ℝ) * L.μ₁ by push_cast; ring] at hFinishOnePos_2

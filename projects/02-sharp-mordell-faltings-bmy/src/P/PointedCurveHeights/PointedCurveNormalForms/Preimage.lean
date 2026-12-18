@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.BaseChange
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.BaseChange
 open HahnSeries (single)
 
 variable {R R' : Type} [CommRing R] [CommRing R'] {g : ℕ}
@@ -203,4 +203,4 @@ theorem existsIsAdmissible {R₀ : Type} [CommRing R₀] (ρ : R₀ →+* R) (h�
     rw [hcoeff, map_zero]
     exact hE j w hw
 
-end Arithmetic.MilnorWood.GenusImpl.BaseChange
+end Arithmetic.MilnorWood.PointedCurveNormalForms.BaseChange

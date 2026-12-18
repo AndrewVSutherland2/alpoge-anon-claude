@@ -23,19 +23,19 @@ theorem subInProof_24 : A.IsStepGenerated (⊤ : A.M.Sub ι) := SubmoduleSystem.
 theorem submoduleSystemInf {S S' : A.M.Sub ι} (h : A.IsStepGenerated S) (h' : A.IsStepGenerated S') : A.IsStepGenerated (S ⊓ S') := SubmoduleSystem.GeneratedBy.inf h h'
 theorem submoduleSystemSup {S S' : A.M.Sub ι} (h : A.IsStepGenerated S) (h' : A.IsStepGenerated S') : A.IsStepGenerated (S ⊔ S') := SubmoduleSystem.GeneratedBy.sup h h'
 theorem subInProof_16 (t : Matrix κ ι ℚ) {S : A.M.Sub ι} (h : A.IsStepGenerated S) : A.IsStepGenerated (S.map t : A.M.Sub κ) := SubmoduleSystem.GeneratedBy.map t h
-theorem comapSubmoduleSub (t : Matrix κ ι ℚ) {S : A.M.Sub κ} (h : A.IsStepGenerated S) : A.IsStepGenerated (S.comap t : A.M.Sub ι) :=
+theorem comapSub (t : Matrix κ ι ℚ) {S : A.M.Sub κ} (h : A.IsStepGenerated S) : A.IsStepGenerated (S.comap t : A.M.Sub ι) :=
   SubmoduleSystem.GeneratedBy.comap t h
 theorem subSubmoduleSystem (t : Matrix κ ι ℤ) {S : A.M.Sub ι} (h : A.IsStepGenerated S) : A.IsStepGenerated (restrictedKernel t S) :=
-  submoduleSystemInf h (comapSubmoduleSub _ subInProof_21)
+  submoduleSystemInf h (comapSub _ subInProof_21)
 theorem submoduleSystemDirectSumSubmodules {S : A.M.Sub ι} {S' : A.M.Sub κ} (h : A.IsStepGenerated S) (h' : A.IsStepGenerated S') : A.IsStepGenerated (directSumSubspace S S') :=
   SubmoduleSystem.GeneratedBy.directSumSubmodules h h'
 theorem submoduleSystemSub_3 {J : Type} [Fintype J] {S : J → A.M.Sub ι} (h : ∀ j, A.IsStepGenerated (S j)) :
-    A.IsStepGenerated (SubmoduleSystem.Sub.pi S : A.M.Sub (ι × J)) := SubmoduleSystem.GeneratedBy.productSubmodules h
+    A.IsStepGenerated (SubmoduleSystem.Sub.pi S : A.M.Sub (ι × J)) := SubmoduleSystem.GeneratedBy.pi h
 theorem submoduleSystemSub {J : Type} [Finite J] {S : J → A.M.Sub ι} (h : ∀ j, A.IsStepGenerated (S j)) : A.IsStepGenerated (⨅ j, S j) :=
   FiniteMassSubmoduleSystem.submoduleSystemSInf (Set.finite_range _) (Set.forall_mem_range.2 h)
 theorem submoduleSystem {U : ι → A.M.Sub Unit} (h : ∀ j, A.IsStepGenerated (U j)) : A.IsStepGenerated (BinaryForms.piSubspace U) :=
-  submoduleSystemSub fun j => comapSubmoduleSub _ (h j)
-theorem actApp (g : renamingGroup MixedAlphabetIndex) {S : A.M.Sub ι} (h : A.IsStepGenerated S) : A.IsStepGenerated ((A.act.hom g).app ι S) := h.arithmeticActionImpl g
+  submoduleSystemSub fun j => comapSub _ (h j)
+theorem actApp (g : renamingGroup MixedAlphabetIndex) {S : A.M.Sub ι} (h : A.IsStepGenerated S) : A.IsStepGenerated ((A.act.hom g).app ι S) := h.act_app g
 
 theorem closedSub {P : ∀ (ι : Type) [Fintype ι], A.M.Sub ι → Prop}
     (step : ∀ U ∈ A.stepSubspaces, P Unit U)
@@ -52,7 +52,7 @@ theorem closedSub {P : ∀ (ι : Type) [Fintype ι], A.M.Sub ι → Prop}
       sum := fun h h' => ⟨submoduleSystemDirectSumSubmodules h.1 h'.1, hsum _ _ h.1 h'.1 h.2 h'.2⟩
       perm := fun e _ h => ⟨subInProof_16 _ h.1, permInProof_11 e _ h.1 h.2⟩
       evalDistinct := fun g _ hg h => ⟨subInProof_16 _ h.1, himgImpl g _ h.1 hg h.2⟩
-      flat := fun h => ⟨comapSubmoduleSub _ h.1, (hCutEqMin _ h.1 h.2).1⟩
+      flat := fun h => ⟨comapSub _ h.1, (hCutEqMin _ h.1 h.2).1⟩
       elimInProof_3 := fun h => ⟨subInProof_16 _ h.1, (hCutEqMin _ h.1 h.2).2⟩ }
   exact (closed.genBot (fun U hU => ⟨submoduleSystemGen hU, step U hU⟩) h).2
 

@@ -15,7 +15,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 theorem zModGt_14 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hS : PrimesCardCondition_3 L) :
@@ -258,4 +258,4 @@ theorem zModGt_14 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hS : Pr
   rw [hT']
   ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

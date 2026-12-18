@@ -105,7 +105,7 @@ theorem isUnitGtElim {O : Subring (Matrix ι ι ℤ)} {X : ℕ} (smImpl : Small 
   obtain ⟨y, m, e⟩ := (AddSubgroup.closure_le ((Submodule.span ℤ (Set.range (Subtype.val : {a : O // ∀ i j, |O.subtype a i j| ≤ X} → O))).toAddSubgroup.map
     O.subtype.toAddMonoidHom)).2 (fun a h => ⟨⟨a, h.1⟩, Submodule.subset_span ⟨⟨_, h.2⟩, rfl⟩, rfl⟩) (smImpl x.2)
   exact (Subtype.ext e : y = x) ▸ m
-theorem ackBound {R X n r : ℕ} (factorialBound : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (matrixInProof_11 : n ≤ R) (rk : r ≤ R * R) : X ≤ finrankEqSubmodule 2 R X ∧ r.factorial * (r * (n * (n * (X * X)))) ^ r ≤ finrankEqSubmodule 2 R X := by
+theorem ackBound {R X n r : ℕ} (factorialBound : SiegelOptimalBounds.IsLarge R) (matrixInProof_11 : n ≤ R) (rk : r ≤ R * R) : X ≤ finrankEqSubmodule 2 R X ∧ r.factorial * (r * (n * (n * (X * X)))) ^ r ≤ finrankEqSubmodule 2 R X := by
   have R1Impl : 1 ≤ R := le_trans (by norm_num) factorialBound
   have a : ∀ j, SiegelOptimalBounds.Le j R R := fun _ => .subInProof_2 le_rfl
   have cardInProof_2 : R * 8 * (R * R) ≤ SiegelOptimalBounds.E 2 R := SiegelOptimalBounds.up (SiegelOptimalBounds.integralBoundEqMin factorialBound ((((a 0).mul .ackBound).mul ((a 0).mul (a 0))).mono))

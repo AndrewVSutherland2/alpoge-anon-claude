@@ -34,11 +34,11 @@ theorem distGt (hn : 0 < R.n) :
       / ((k : ℝ) + 1))) atTop (𝓝 0) := by
     simpa [div_eq_mul_inv] using (inv.const_mul (2 * (eNNRealLeMetric R.n S.κ (fun j => w (α, j)) -
       eNNRealLeMetric R.n S.κ fun j => w (γ, j)))).sqrt
-  have zilberPinkConjectureEqToL : Tendsto (fun k : ℕ => 𝔭.depth R * ((eNNRealLeMetric R.n S.κ (fun j => w (α, j)) -
+  have argumentInProof_167 : Tendsto (fun k : ℕ => 𝔭.depth R * ((eNNRealLeMetric R.n S.κ (fun j => w (α, j)) -
       eNNRealLeMetric R.n S.κ fun j => w (γ, j)) / ((k : ℝ) + 1))) atTop (𝓝 0) := by
     simpa [div_eq_mul_inv] using (inv.const_mul (eNNRealLeMetric R.n S.κ (fun j => w (α, j)) -
       eNNRealLeMetric R.n S.κ fun j => w (γ, j))).const_mul (𝔭.depth R)
-  obtain ⟨k, hk₁, hk₂⟩ := ((sq.eventually (gt_mem_nhds e2)).and (zilberPinkConjectureEqToL.eventually (gt_mem_nhds
+  obtain ⟨k, hk₁, hk₂⟩ := ((sq.eventually (gt_mem_nhds e2)).and (argumentInProof_167.eventually (gt_mem_nhds
       e2))).exists
   have tendstoGtCoeff : Tendsto (fun a => dist (S.K Z w) (S.inlConditionLeDist a (S.K Z w))) atTop (𝓝 0) := by
     simpa [dist_comm] using (S.tendstoGtAtTop_11 (S.K Z w)).dist (tendsto_const_nhds (x := S.K Z w))

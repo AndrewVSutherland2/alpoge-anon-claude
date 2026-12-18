@@ -60,7 +60,7 @@ theorem selEqSubmatrix_2 (t : Matrix J κ R) (e : κ ≃ ι) : t * selImpl R e =
 
 theorem subIdentity_72 {M : FiniteMassSubmoduleSystem.{u} R} [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1)
     (A : M.Sub ι) : rank (A.map t : M.Sub κ) = rank A := by
-  rw [rank_eq_rank_map_add_rank_inf_ker t A, comapSubmoduleEqBot h, inf_bot_eq, FiniteMassSubmoduleSystem.rank_bot, add_zero]
+  rw [rank_eq_rank_map_add_rank_inf_ker t A, comapEqBot h, inf_bot_eq, FiniteMassSubmoduleSystem.rank_bot, add_zero]
 
 theorem selIdentity_6 {M : FiniteMassSubmoduleSystem.{u} R} (e : κ ≃ ι) (A : M.Sub ι) : rank (A.map (selImpl R e) : M.Sub κ) = rank A := by
   classical

@@ -47,10 +47,10 @@ lemma etaleLamEqRangeRenaming (h1 : ElimCondition A) (u σ Y) : InjInjectiveCatD
 
 lemma mulLeR_3 {a : submoduleInProof_3} {r : ℝ} (h : idealEqLog D a ≤ r) (q : Prop) : idealEqLog D (a * adjoinEqTop q) ≤ r := by
   rw [mul_comm]
-  exact HeightTransferImpl.mulBoundInProof_38.trans h
+  exact MatchingTransfer.mulBoundInProof_38.trans h
 lemma prodLeCard_2 {I : Type} [Fintype I] {f : I → submoduleInProof_3} {n : ℕ} (h : ∀ j, idealEqLog D (f j) ≤ 2 ^ n) :
     idealEqLog D (∏ j, f j) ≤ 2 ^ (card I * n) :=
-  HeightTransferImpl.prodLeCard_2 h
+  MatchingTransfer.prodLeCard_2 h
 
 lemma polynomialLeCard_4 (hA : ∀ b y, CoeffSupportCondition i (i + 1) (A b y) ∧ idealEqLog D (A b y) ≤ 2 ^ (2 * s)) (u σ) :
     CoeffSupportCondition i (i + 1) (polynomialInProof_2 A c y t u σ) ∧ idealEqLog D (polynomialInProof_2 A c y t u σ) ≤ 2 ^ (card J * (2 * s)) := by
@@ -82,7 +82,7 @@ lemma rangeRenamingGt (h1 : ElimCondition A) (hA : ∀ b y, CoeffSupportConditio
   exact addGtMul_2 (FilterExpCondition_2.inlMemInr fun κ : intermediateFieldInProof_6 x => constAevalIffGt (h3 κ.2 _ (iffRangeRenamingMatrix (L := Unit) hi
       (fun j => (z j).1) e κ).1) fun q => σ q.1 (κ.1, ⟨κ.2, q.2⟩)) _
     (fun _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul ((polynomialLeCard_4 hA U σ).1.mono (Nat.zero_le _) le_rfl))
-    fun _ => HeightTransferImpl.mulBoundInProof_38.trans (polynomialLeCard_4 hA U σ).2
+    fun _ => MatchingTransfer.mulBoundInProof_38.trans (polynomialLeCard_4 hA U σ).2
 
 lemma cardGtSum (h1 : ElimCondition A) (hA : ∀ b y, CoeffSupportCondition i (i + 1) (A b y) ∧ idealEqLog D (A b y) ≤ 2 ^ (2 * s))
     (h3 : RangeRenamingAddSubgroupCondition IsOpenIsConnectedCondition D (i + 1) p u m) (v : J → matrixInProof_45 x w ⊕ submoduleInProof_7 x w → F) :

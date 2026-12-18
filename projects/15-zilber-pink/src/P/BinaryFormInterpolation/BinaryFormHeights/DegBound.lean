@@ -4,7 +4,7 @@ public import P.BinaryFormInterpolation.BinaryFormHeights.LogLeToF
 public import P.BinaryFormInterpolation.BinaryFormHeights.SubmoduleSystemSub
 public import P.BinaryFormInterpolation.BinaryFormHeights.SubmoduleSystemIdentity
 public import P.BinaryFormInterpolation.BinaryFormHeights.SubmoduleSystemLeDirectSum
-public import P.BinaryFormInterpolation.BinaryFormHeights.DirectSumSubmodulesLeSum
+public import P.BinaryFormInterpolation.BinaryFormHeights.DirectSumLeSum
 public import P.BinaryFormInterpolation.BinaryFormHeights.Matrix
 
 namespace ArithmeticProofFramework.ZerosVariant
@@ -68,7 +68,7 @@ theorem degBoundInProof_4 : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ}, 1 ≤ k → 
       h.onePoint (subInProof_20 E s (n + 1) (3 * ∑ v, s v + 1)) := by
     rw [show 2 * ∑ v, s v + 1 + ∑ v, s v = 3 * ∑ v, s v + 1 by omega]
   rw [hDegIdentity_3, hT] at hrel
-  have hLogEqMulZero := SubIsGaloisTheory.directSumSubmodulesLeSum hk E hW n
+  have hLogEqMulZero := SubIsGaloisTheory.directSumLeSum hk E hW n
   have hSubmoduleSystemIdentity : FiniteMassSubmoduleSystem.rank (SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2))) =
       ((2 * ∑ v, s v + 1 + ∑ v, s v : ℕ) : ℝ) * FiniteMassSubmoduleSystem.rank (W (n + 2)) := by
     rw [FiniteMassSubmoduleSystem.subEqCard_2, hcard]

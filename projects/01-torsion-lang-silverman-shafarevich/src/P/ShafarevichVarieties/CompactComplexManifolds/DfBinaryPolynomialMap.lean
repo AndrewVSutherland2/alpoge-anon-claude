@@ -39,8 +39,8 @@ theorem dfBinaryPolynomialMap : BinaryPolynomialSourceConditionSub → Submonoid
   intro H n V _ _ _ G Z K Z₀ K₀ Φ discriminantDeriv sc
   obtain ⟨differentiableOnGtEval, differentiableAtGtTop⟩ := (H.colIdentityMemValuationSubring n Z₀ Z Φ).2 discriminantDeriv
   obtain ⟨df', -⟩ := (H.colIdentityMemValuationSubring n Z₀ Z Φ).1 differentiableOnGtEval
-  obtain ⟨e, he, -⟩ := H.BinaryPolynomialImpl n V G Z K Z₀ K₀ Φ differentiableOnGtEval
-  obtain ⟨e', heImpl, -⟩ := H.BinaryPolynomialImpl n V G Z₀ K₀ Z K Φ.symm df'
+  obtain ⟨e, he, -⟩ := H.exists_isometric_pullback n V G Z K Z₀ K₀ Φ differentiableOnGtEval
+  obtain ⟨e', heImpl, -⟩ := H.exists_isometric_pullback n V G Z₀ K₀ Z K Φ.symm df'
   have iso := (H.subIff n V G Z K Z₀ K₀ Φ differentiableOnGtEval e e' he heImpl).1
   have spanBound := H.ModelSpecCondition n V G Z K Z₀ K₀ Φ differentiableOnGtEval e e' he heImpl sc
   obtain ⟨p, b', f'⟩ := (H.IdealMvPolynomialCondition_5 n V G Z).2 K

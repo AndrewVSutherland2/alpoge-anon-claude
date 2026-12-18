@@ -1,6 +1,6 @@
 import P.MumfordTateHeights.ThetaFunctions.CardMembershipHcomap
 import P.SiegelThetaBounds.IntegralClosureBounds.MonMultiset
-import P.SiegelThetaBounds.ThetaCharacteristics.StatementEqProofType2
+import P.SiegelThetaBounds.ThetaCharacteristics.ThetaValueEqOfDvdSub
 import P.MumfordTateHeights.EffectiveLieBounds.ExtNatAdd
 import P.SiegelThetaBounds.ThetaNullValues.NatAddPure
 
@@ -187,7 +187,7 @@ theorem submoduleInProof_393 : ThetaValueBounds.ExtSubmoduleFieldCondition_5 := 
     obtain ⟨z, z0, hz⟩ := m.val
     obtain ⟨d, hd⟩ := subIdentity_137 (K := 2 * (M * N) ^ 2) (by positivity) (m.row (2 * (M * N) ^ 2))
     have e : ∀ a, σ (s a) = z * s (fderivEqAdd d a) := fun a =>
-      (hz _ _ (by positivity) dvd_rfl a).trans (congrArg _ (InrInlCondition.statement_eq_proof_type hT.1 analyticAtInProof (hd a).1 (hd a).2))
+      (hz _ _ (by positivity) dvd_rfl a).trans (congrArg _ (InrInlCondition.thetaValue_eq_of_dvd_sub hT.1 analyticAtInProof (hd a).1 (hd a).2))
     obtain ⟨i, hi, condInr⟩ := pr.eq_pow_of_pow_eq_one (ξ := σ (ex (1 / (2 * N ^ 2 : ℕ)))) (by
       rw [← map_pow, pr.pow_eq_one, map_one])
     refine Finset.mem_image.2 ⟨(⟨i, hi⟩, d), Finset.mem_univ _, funext fun o => ?_⟩
@@ -207,7 +207,7 @@ theorem submoduleInProof_393 : ThetaValueBounds.ExtSubmoduleFieldCondition_5 := 
     clear_value x'
     choose y hy using d
     rw [← (((b1Impl g r).1 T hT).2.2.2 M (none, c₀)).2, finrankIdentityEqAdd b1Impl hT hN, InrInlCondition.addIdentity_11 hM, addIdentity_435 hN M, mul_comm N,
-      InrInlCondition.statement_eq_proof_type hT.1 hN (b := inrGtEqMatrix (fun i => ((x' i : ℕ) : ℤ)) + up (-(N : ℤ) • m)) (fun i => ⟨inrGtEqMatrix y i, by
+      InrInlCondition.thetaValue_eq_of_dvd_sub hT.1 hN (b := inrGtEqMatrix (fun i => ((x' i : ℕ) : ℤ)) + up (-(N : ℤ) • m)) (fun i => ⟨inrGtEqMatrix y i, by
         rw [show x = (fun i => ((x' i : ℕ) : ℤ)) + ((2 * N ^ 2 : ℕ) : ℤ) • y from funext fun i => eq_add_of_sub_eq' (hy i),
           inrGtIdentity, mapSmulElim]
         simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring⟩) (funext fun j => by simp), addIdentity_435 hM N]

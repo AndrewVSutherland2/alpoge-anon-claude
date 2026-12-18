@@ -7,7 +7,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 private theorem tagEqY_2 (cl : CardInjectiveSupportMonomialPrimes) {g : ℕ} {R : Type} [CommRing R] {C₀ : MvPolynomialPolynomialConstBallData R g}
     (ρ : R →+* ℂ) (hρ : Function.Surjective ρ) (hvImpl : (C₀.map ρ).IsAdmissibleImpl) {y : ℂ⸨X⸩} (hy : y ∈ (C₀.map ρ).ring) :

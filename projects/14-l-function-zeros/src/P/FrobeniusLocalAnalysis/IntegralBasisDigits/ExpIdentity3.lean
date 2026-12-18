@@ -19,11 +19,11 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem isLocalRingIffValuation_2 (E : LocalResolutionData L) (r : ℕ) {q : ℕ} (X : MixedSampleSpace → expIdentity E.w.D q) (o : MixedSampleSpace) (j : E.w.D) :
     E.finrankBound r X o j = (((X o j).val : ℤ) : ZMod (E.P ^ r)) := by
-  simp only [LocalResolutionData.finrankBound, expIdentity_2, QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, reprIdentity]
+  simp only [LocalResolutionData.finrankBound, expIdentity_2, GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, reprIdentity]
 
 theorem submoduleIdentity_180 (E : LocalResolutionData L) {q q' : ℕ} (X : MixedSampleSpace → expIdentity E.w.D q) (X' : MixedSampleSpace → expIdentity E.w.D q') (o : MixedSampleSpace)
     (h : ∀ j, (X o j).val = (X' o j).val) : E.w.submoduleInProof_5 1 X o = E.w.submoduleInProof_5 1 X' o := by
-  simp only [QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, h]
+  simp only [GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, h]
 
 theorem finrankBoundIdentity_46 (E : LocalResolutionData L) (r : ℕ) {q q' : ℕ} (X : MixedSampleSpace → expIdentity E.w.D q) (X' : MixedSampleSpace → expIdentity E.w.D q')
     (o : MixedSampleSpace) (h : ∀ j, (X o j).val = (X' o j).val) : E.finrankBound r X o = E.finrankBound r X' o := by

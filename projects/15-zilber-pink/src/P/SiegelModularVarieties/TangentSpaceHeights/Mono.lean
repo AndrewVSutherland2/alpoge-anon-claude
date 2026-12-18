@@ -183,7 +183,7 @@ theorem numberFieldGt (hg : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpe
       show eval₂ z.i (fun l => z.i (x (f (some l)))) P = z.i (eval (fun l => x (f (some l))) P) from (eval₂_comp _ _ _).symm,
       c, map_zero, mul_zero]
 
-open SiegelModularVarieties SiegelModularVarieties.SchemeSettingImpl Arithmetic.AbelianHeights Complex in
+open SiegelModularVarieties SiegelModularVarieties.ThetaCharacteristicMaps Arithmetic.AbelianHeights Complex in
 theorem mvPolynomialInProof_200 (h0 : submoduleField) (hg : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearCardCondition_5) (fpImpl : MvPolynomialRangeCondition) : NumberFieldMvPolynomialCondition_51 := fun g => PrimesPminLogPminData.mono (numberFieldGt hg fpImpl g) fun M hM ⟨C, C0, h⟩ => by
   haveI : NeZero M := ⟨hM.ne'⟩
   have hM' : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM.ne'

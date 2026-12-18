@@ -78,19 +78,19 @@ theorem detEqMatrix_2 (T : FlipCondition n ℂ) (t : ∀ b, e *ᵥ b = b → e *
 variable (s : SubringCoeffCondition L S)
 include s
 theorem mulEqZero (u : e *ᵥ a = a) (k : ∀ b, e *ᵥ b = b → lamNeZero_2 L a b = 0) : a = 0 := s.mulEqZero fun b => by rw [← u, h.mulBoundInProof, k _ (h.eeImpl b)]
-theorem arithmeticActionImpl (N : ∀ b ∈ S, colIdentity L a b ∈ S) (u : e *ᵥ b = b) : colIdentity L a b = colIdentity L (e *ᵥ a) b :=
+theorem ad_apply_eq_ad_proj_apply (N : ∀ b ∈ S, colIdentity L a b ∈ S) (u : e *ᵥ b = b) : colIdentity L a b = colIdentity L (e *ᵥ a) b :=
   sub_eq_zero.1 (s.aEqZero_2 (sub_mem (N b (u ▸ h.le b)) (s.sub _ (h.le a) _ (u ▸ h.le b))) fun x v => (sub_dotProduct _ _ _).trans
     (sub_eq_zero.2 ((colIdentityIdentity_22 _ _ _).trans (Eq.symm ((colIdentityIdentity_22 _ _ _).trans (by
       rw [h.mulBoundInProof, colIdentity, mulVecDotProductEq b, mulVec_neg, h.colLeSpan x v b u]))))))
 theorem inlEqMvPolynomial (N : ∀ b ∈ S, colIdentity L a b ∈ S) (u : e *ᵥ b = b) : e *ᵥ colIdentity L a b = colIdentity L a b := by
-  rw [h.arithmeticActionImpl s N u, h.colLeSpan _ (h.le a) b u]
+  rw [h.ad_apply_eq_ad_proj_apply s N u, h.colLeSpan _ (h.le a) b u]
 theorem specIdentity_2 (N : ∀ b ∈ S, colIdentity L a b ∈ S) (x : MatrixMvPolynomialCondition n ℂ) : e *ᵥ colIdentity L a x = colIdentity L a (e *ᵥ x) := s.ext fun b => by
   rw [← h.inlEqMvPolynomial s N (h.eeImpl x), h.mulBoundInProof, h.mulBoundInProof, lamNeZero_2, lamNeZero_2, vecMulTransposeDotProductMulVecEq, vecMulTransposeDotProductMulVecEq]
   exact congrArg Neg.neg ((congrArg (lamNeZero_2 L x) (h.inlEqMvPolynomial s N (h.eeImpl b)).symm).trans (h.mulBoundInProof _ _).symm)
 theorem hom (N : ∀ b ∈ S, colIdentity L a b ∈ S) (x : MatrixMvPolynomialCondition n ℂ) : e *ᵥ colIdentity L a x = colIdentity L (e *ᵥ a) (e *ᵥ x) := by
-  rw [h.specIdentity_2 s N, h.arithmeticActionImpl s N (h.eeImpl x)]
+  rw [h.specIdentity_2 s N, h.ad_apply_eq_ad_proj_apply s N (h.eeImpl x)]
 theorem xEqZero_6 (u : e *ᵥ x = x) (k : ∀ b, e *ᵥ b = b → colIdentity L b x = 0) : x = 0 :=
-  s.aEqZero_2 (u ▸ h.le x) (s.mapsToIdentity x fun a v => (h.arithmeticActionImpl s (s.sub a v) u).trans (k _ (h.eeImpl a)))
+  s.aEqZero_2 (u ▸ h.le x) (s.mapsToIdentity x fun a v => (h.ad_apply_eq_ad_proj_apply s (s.sub a v) u).trans (k _ (h.eeImpl a)))
 theorem cenImpl (c : ω ∈ prodGt L ℂ) (o : ∀ a ∈ S, ω *ᵥ a ∈ S) : ∃ z : ℂ, ω * e = z • e ∧ e * ω = z • e := by
   have k : ∀ a b, ω *ᵥ colIdentity L a b = colIdentity L a (ω *ᵥ b) := fun a b => by rw [colIdentity, colIdentity, mulVec_mulVec, mulVec_mulVec, mvPolynomialIff_2.1 c]
   have l : ∀ b, e *ᵥ b = b → e *ᵥ ω *ᵥ b = ω *ᵥ b := fun b u => sub_eq_zero.1 (s.aEqZero_2 (sub_mem (h.le _) (o b (u ▸ h.le b)))
@@ -109,7 +109,7 @@ theorem supportIdentity (h' : subalgebraValuationSubring L S e') (d : e ≠ e') 
   refine ext_iff_mulVec.2 fun a => (mulVec_mulVec _ _ _).symm.trans ((h.xEqZero_6 s (h.eeImpl _) fun b u => by_contra fun z => d
     (ext_iff_mulVec.2 fun v => s.ext fun w => ?_)).trans (zero_mulVec a).symm)
   have u1 := h.colLeSpan _ (h'.le a) b u
-  rw [colIdentity, mulVecDotProductEq, neg_eq_zero, ← colIdentity, ← h.arithmeticActionImpl s (s.sub _ (h'.le a)) u] at z
+  rw [colIdentity, mulVecDotProductEq, neg_eq_zero, ← colIdentity, ← h.ad_apply_eq_ad_proj_apply s (s.sub _ (h'.le a)) u] at z
   have primrecGtUnpair : e' *ᵥ colIdentity L (e' *ᵥ a) b = colIdentity L (e' *ᵥ a) b := by
     rw [colIdentity, mulVecDotProductEq, mulVec_neg, h'.colLeSpan b (u ▸ h.le b) _ (h'.eeImpl a)]
   rw [← k h h' _ u1 primrecGtUnpair z, h'.mulBoundInProof, h.mulBoundInProof, k h' h _ primrecGtUnpair u1 z, h'.mulBoundInProof]

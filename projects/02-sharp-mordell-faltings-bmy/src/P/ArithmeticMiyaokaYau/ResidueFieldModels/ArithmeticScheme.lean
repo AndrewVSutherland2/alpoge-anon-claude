@@ -102,8 +102,8 @@ theorem rangeEqIdeal : ArithmeticAllDegreesFormCondition_14 := by
   have hm2Impl : 2 ≤ m := le_trans (le_max_right _ _) hm
   refine ⟨d * |fieldInProof_19| + (m : ℝ) ^ 2 / 2 * (ε' * |fieldInProof_21|), ?_⟩
   intro F E _ _ _ _ _ C C' p S r hd hMaxEqAdd hbase hgood hS N t s γ γ' ht hs hspanImpl hinf hfin hfinite
-  have hOverEqArithmetic := (hK.uniformMordellCountSharpEqRoot F C).1
-  have withTopInProof_5 := (hK.uniformMordellCountSharpEqRoot E C').1
+  have hOverEqArithmetic := (hK.functionFieldGenusAndPoints F C).1
+  have withTopInProof_5 := (hK.functionFieldGenusAndPoints E C').1
   obtain ⟨i, hIntegrableIdentity_3, hFieldHbase, -⟩ := hK.fieldInProof_2 F E C C' p hbase
   obtain ⟨t₀, ht₀, -⟩ := hOverEqArithmetic.1
   have ht' : Transcendental E (i t₀) := by

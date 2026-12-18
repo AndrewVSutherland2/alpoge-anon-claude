@@ -24,19 +24,19 @@ def CharZeroGenCondition : Prop := ∀ (K F ι : Type) [Field K] [CharZero K] [F
     Subfield.closure (z.A : Set K) = ⊤
 def ErrSizeCondition_2 : Prop := ∀ e err, NumberFieldGermCondition_3 e err → SpaceBallCondition (fun g => size (depth g)) logSize
   (fun g d => e (g + 1) (sizeDepth_2 g) d + size (countImpl g + 1)) fun g => err (g + 1) (sizeDepth_2 g)
-def LamIdentityAbcStatementCondition : Prop := ∀ g d, let c := size (depth g) * (size (countImpl g + 1) + Nat.log 2 (logSize g) + 3)
+def TowerComparisons : Prop := ∀ g d, let c := size (depth g) * (size (countImpl g + 1) + Nat.log 2 (logSize g) + 3)
   c * towerFactorial g ≤ towerInProof_3 g ∧ c * towerInProof (g + 1 + d) (sizeDepth_2 g) ≤ towerInProof_3 (g + d) ∧
     4 * g + 2 ≤ size (depth g) ∧ towerInProof_3 ((g + 2) ^ 2) ≤ towerInProof_8 g
 
 def LangCondition_16 : Prop := SizeCalculus.AlgOfSizeNatAbsCondition_2 → SizeCalculus.AlgOfSizeMvPolynomialCondition → SizeCalculus.MatrixMvPolynomialCondition_11 → SizeCalculus.PolynomialMvPolynomialCondition_5 →
   SizeCalculus.MvPolynomialPolynomialCondition_6 → CharZeroIsTranscendenceBasis_7
 def LangCondition_13 : Prop := CharZeroIsTranscendenceBasis → CharZeroIsTranscendenceBasis_6
-def LangCondition_20 : Prop := GrowthSteps.MonotoneConditionCondition → CharZeroIsTranscendenceBasis_7 → CharZeroIsTranscendenceBasis_6 → LangImpl.NumberFieldPolynomialCondition (GrowthSteps.arithmeticInProof 0)^[9] →
+def LangCondition_20 : Prop := GrowthSteps.MonotoneConditionCondition → CharZeroIsTranscendenceBasis_7 → CharZeroIsTranscendenceBasis_6 → PairHeightBounds.NumberFieldPolynomialCondition (GrowthSteps.arithmeticInProof 0)^[9] →
   NumberFieldQuotOfSizeCondition (GrowthSteps.arithmeticInProof 0)^[9] → LamSizeCondition
-def AbcStatementTowerCondition : Prop := GrowthSteps.MonotoneConditionCondition → LamIdentityAbcStatementCondition
+def AbcStatementTowerCondition : Prop := GrowthSteps.MonotoneConditionCondition → TowerComparisons
 def TowerFactorialSizeCondition : Prop := CharZeroGermCondition → CharZeroGermCondition_5 → SharpForm.NumberFieldGermCondition → TowerFactorials.CharZeroAlgebraicIndependent → CharZeroGenCondition →
   ErrSizeCondition_2
-def ArithmeticAllDegreesFormCondition_37 : Prop := LamIdentityAbcStatementCondition →
+def ArithmeticAllDegreesFormCondition_37 : Prop := TowerComparisons →
   let e := fun g _ : ℕ => towerFactorial g + size (countImpl g + 1)
   let err := fun (g d : ℕ) (L : ℝ) => towerFactorial g * (d * (1 + log d) ^ towerFactorial g + L) + d
   ((IsCMConditionIsAlgebraicCondition e fun g m d L => m * err g d L / d + (4 * g + 2) * log (logSize g : ℕ) + 1) → AbcStatementPairCondition_2) ∧
@@ -44,7 +44,7 @@ def ArithmeticAllDegreesFormCondition_37 : Prop := LamIdentityAbcStatementCondit
       fun g d L => size (depth g) * (err g d L / d + log (logSize g : ℕ) + 1)) → TowerLogCondition) ∧
     ((NumberFieldIdealCondition_6 (fun g _ => towerInProof_3 ((g + 2) ^ 2)) fun g d L => logInProof_45 (towerInProof_3 ((g + 2) ^ 2)) d L) →
       TowerLogCondition_3)
-def AbcStatementCondition : Prop := LamIdentityAbcStatementCondition →
+def TowerBoundsOfExplicitBounds : Prop := TowerComparisons →
   let e := fun g d : ℕ => towerInProof (g + 1 + d) (sizeDepth_2 g) + size (countImpl g + 1)
   let err := fun (g d : ℕ) (L : ℝ) => L + towerInProof (g + 1 + d) (sizeDepth_2 g)
   ((IsCMConditionIsAlgebraicCondition e fun g m d L => m * err g d L / d + (4 * g + 2) * log (logSize g : ℕ) + 1) → TowerCondition_2) ∧

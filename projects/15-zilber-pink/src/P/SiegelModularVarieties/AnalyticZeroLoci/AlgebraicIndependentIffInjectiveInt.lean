@@ -20,8 +20,8 @@ theorem submoduleInProof_22.linearIndependentMemSubmodule (h : submoduleInProof_
   rw [map_injective _ (algebraMap ℤ ℚ).injective_int ((algebraicIndependent_iff.1 (AlgebraicIndependent.option_iff.2 ⟨h.1, t⟩) _
     ((aeval_map_algebraMap ℚ _ Q).trans q.2.1)).trans (map_zero _).symm), map_zero, map_zero])⟩
 theorem submoduleInProof_22.subringLinearMap (h : submoduleInProof_22 R η I) (e : idealMvPolynomial_5 AlgebraicNumbersImpl y = idealMvPolynomial_5 AlgebraicNumbersImpl η) : submoduleInProof_22 R y I := by
-  have a : y ∈ Yv η := by rw [Yv, ← e]; exact artinLSeriesLocalResolutionDataEq
-  have b : η ∈ Yv y := by rw [Yv, e]; exact artinLSeriesLocalResolutionDataEq
+  have a : y ∈ Yv η := by rw [Yv, ← e]; exact mem_zeroLocus_vanishingIdeal_self
+  have b : η ∈ Yv y := by rw [Yv, e]; exact mem_zeroLocus_vanishingIdeal_self
   exact ⟨algebraicIndependent_iff.2 fun Q q => algebraicIndependent_iff.1 h.1 Q (aevalEqZero_21 (aevalRenameMvPolynomialMem I b) Q q), fun c => (h.2 c).imp fun Q q =>
     ⟨q.1, (optionEquivLeftEqAeval_5 y c Q).symm.trans (aevalEqZero_30 a _ ((optionEquivLeftEqAeval_5 η c Q).trans q.2.1)),
       fun u => q.2.2 ((optionEquivLeftEqAeval_5 η c _).symm.trans (aevalEqZero_30 b _ ((optionEquivLeftEqAeval_5 y c _).trans u)))⟩⟩
@@ -36,11 +36,11 @@ theorem indepIff_2 {k : IntermediateField ℚ ℂ} {x : κ → k} : SiegelModula
     (by rw [comp_aeval_apply]; rfl))
 theorem zMemAlgebraicNumbers {z : ℂ} (h : IsAlgebraicSubringCondition R z) : z ∈ AlgebraicNumbersImpl := h.elim fun P p =>
   mem_algebraicClosure_iff.2 (IsAlgebraic.extendScalars (algebraMap ℤ ℚ).injective_int ⟨P, p.1, p.2.2.2⟩)
-theorem evalRingHomIdentity_2 (b : ContainsSpecialLinearImpl R) : matrixInProof_9 R (1 : MvPolynomial κ ℂ) :=
+theorem evalRingHomIdentity_2 (b : IsLarge R) : matrixInProof_9 R (1 : MvPolynomial κ ℂ) :=
   AckLeAckLtAckRightTheory.matrixMvPolynomial_4 (Int.cast_one (R := ℂ) ▸ AckLeAckLtAckRightTheory.subringInProof_14 (by exact_mod_cast K.P.starIdentity b) (K.P.starIdentity b))
 theorem submoduleMatrix_10 : A 1 R = ack 6 R := rfl
 attribute [local irreducible] A
-variable [Fintype κ] (q : IndepCondition_2) (b : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R) (h : submoduleInProof_22 R η I) {P : ι → MvPolynomial κ ℂ}
+variable [Fintype κ] (q : IndepCondition_2) (b : IsLarge R) (n : Fintype.card κ ≤ R) (h : submoduleInProof_22 R η I) {P : ι → MvPolynomial κ ℂ}
   (p : ∀ i, matrixInProof_9 R (P i) ∧ eval η (P i) ≠ 0)
 include q b n h p
 theorem submoduleInProof_22.fderivIdentity : submoduleInProof_22 (A 6 R) (Sum.elim η fun i => (eval η (P i))⁻¹) (Sum.inl ∘ I) := by

@@ -3,7 +3,7 @@ import P.EffectiveHeightBounds.LinearRecurrences.ArithmeticRoth
 import P.EffectiveHeightBounds.FormHeights.ExplicitConstantsForm
 
 namespace Arithmetic.Roth.Subspace
-open Arithmetic.E.LamIdentityAbcStatementCondition
+open Arithmetic.E.ConstantTowerBounds
 open AbcStatement (tower)
 
 def signsExplicit (k H : ℕ) : ℕ := (fun x : ℕ => 2 ^ x)^[7] (k.factorial + H + 490)

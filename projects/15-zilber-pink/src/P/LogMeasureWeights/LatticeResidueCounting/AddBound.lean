@@ -12,7 +12,7 @@ open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl.HatomNotInjectiveIffTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds.HatomNotInjectiveIffTheory
 
 variable {ι T : Type} [Fintype ι] [DecidableEq ι] [Fintype T]
 
@@ -48,9 +48,9 @@ theorem piFinsetUniv_2 (Z₁ Z₂ : Finset T) {i j : ι} (hij : i ≠ j) :
   rw [Fintype.card_piFinset, Fintype.card_pi, h1, h2]
   ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl.HatomNotInjectiveIffTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds.HatomNotInjectiveIffTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 BinaryForms ZeroFreeHalfPlane.Cone ZeroFreeHalfPlane.ToNNRealZeroKPosTheory ZeroFreeHalfPlane.AeOfAllMinLtIffTheory
 
 variable {p : ℕ} [Fact p.Prime] {G : Subgroup mixedRenamingGroup} [Fintype G] {N' : Finset (ZMod p)} {Λ Θ : Type} [Fintype Θ]
@@ -208,4 +208,4 @@ theorem addBound_83
   · rw [div_le_iff₀ (by exact_mod_cast h0)]
     exact hUnivGtGood
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds

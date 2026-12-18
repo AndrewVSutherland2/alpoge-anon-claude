@@ -6,7 +6,7 @@ open scoped LaurentSeries
 open Polynomial
 
 namespace Arithmetic.MilnorWood.DiscFormComparison.SubalgebraAbsoluteValueCondition.BirationalImpl
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 variable {E : Type} [Field E]
 

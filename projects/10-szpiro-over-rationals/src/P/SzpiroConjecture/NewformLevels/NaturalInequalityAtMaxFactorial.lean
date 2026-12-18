@@ -17,17 +17,17 @@ def NaturalInequalityAtWeierstrass_7 : Prop :=
       FactorialLogCondition f G r B → ∀ P : Fin k → (W.baseChange ℚ).toAffine.Point, LinearIndependent ℤ P →
         ‖iteratedDeriv r G 1‖ * (cardTorsion (W.baseChange ℚ) : ℝ) ^ 2 ≤
           3 * (maxFactorial_2 (K 49) : ℝ) ^ 2 * (4 / 3) ^ (k * k) *
-            (2 / jumpVojtaConst (K 49)) ^ k * B *
+            (2 / canonicalHeightLowerConst (K 49)) ^ k * B *
             sizeRoot (1 / ((m : ℝ) + 1)) (K m) (corollariesInProof_3 W) *
             twoCubicInProof (W.map (Int.castRingHom ℝ)) * canonicalHeightsPoly (W.baseChange ℚ) P ∧
         ∃ Q : Fin k → (W.baseChange ℚ).toAffine.Point,
           Submodule.span ℤ (Set.range Q) = Submodule.span ℤ (Set.range P) ∧ ∀ i,
             limUnderAtTop_3 (W.baseChange ℚ) (Q i) ≤
-              (4 / 3) ^ (k * k) * (2 / jumpVojtaConst (K 49)) ^ (k - 1) * canonicalHeightsPoly (W.baseChange ℚ) P
+              (4 / 3) ^ (k * k) * (2 / canonicalHeightLowerConst (K 49)) ^ (k - 1) * canonicalHeightsPoly (W.baseChange ℚ) P
 
 def NaturalInequalityAtMaxFactorial : Prop :=
   ∀ K : ℕ → ℕ, (∀ n : ℕ, NaturalInequalityAt (1 / ((n : ℝ) + 1)) (K n)) →
-    WeierstrassCurveToAffineCondition_6 (jumpVojtaConst (K 49) / 2) (maxFactorial_2 (K 49))
+    WeierstrassCurveToAffineCondition_6 (canonicalHeightLowerConst (K 49) / 2) (maxFactorial_2 (K 49))
 
 theorem hmOneDivLtOneDivOfLt (argumentInProof_23 : NaturalInequalityAtPrimeCondition) (argumentInProof_11 : CorollariesCondition_40)
     (stdAddCharInProof_10 : MaxFactorialCondition) (hInt : NaturalInequalityAtCondition_2) (hCoeffInProof_8 : CorollariesCondition_15) :

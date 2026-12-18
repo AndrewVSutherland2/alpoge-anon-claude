@@ -69,7 +69,7 @@ theorem subalgebraEmbedding [V : Val] {E intermediateFieldInProof_6 Y Bl subalge
   have realInProof_41 := fun b y => @submoduleInProof_14.filterLeB (ackMembership i φ) _ _ _ _ _ _ (morMvPolynomialGt b) ok y
   refine ⟨S.ring i (Q none) q e, fun b X => S.matrixNeNatAbs i (Q (some b)) fun b v r => X (v, e (b, r)),
     fun c v => submoduleInProof_27 ((pAImpl c v).lift' le) hs', fun b => submoduleInProof_27 ((morMvPolynomialGt b).lift' le) hs',
-    fun c v y => ⟨@submoduleInProof_14.maxWronskianRatio (ackMembership i φ) _ _ _ _ _ _ (pAImpl c v) ok y, (hFunctionValueBound c v y).trans up⟩, fun b y => (realInProof_41 b y).trans up,
+    fun c v y => ⟨@submoduleInProof_14.epImpl (ackMembership i φ) _ _ _ _ _ _ (pAImpl c v) ok y, (hFunctionValueBound c v y).trans up⟩, fun b y => (realInProof_41 b y).trans up,
     fun _ _ _ _ _ _ => MaskedFourVertexModel.cIdentity_7, fun _ _ _ => MaskedFourVertexModel.inrEqZero_2 hm, fun X => ?_⟩
   have key : submoduleInProof_252 (S.ring i (Q none) q e) (fun b X => S.matrixNeNatAbs i (Q (some b)) fun b v r => X (v, e (b, r))) X =
       fun t => S.matrixNeNatAbs i (Q t) fun b v r => X (v, e (b, r)) := by

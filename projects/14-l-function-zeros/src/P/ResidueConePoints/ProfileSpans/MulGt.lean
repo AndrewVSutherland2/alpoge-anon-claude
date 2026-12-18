@@ -22,8 +22,8 @@ import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl.SumRangeIdMulTwoRevPermTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.IsSaturatedImpl
+namespace ArtinLSeries.ProfileConeEstimates.SumRangeIdMulTwoRevPermTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProfileConeEstimates
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
 
@@ -338,4 +338,4 @@ theorem mulGt_29 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (hn : 1 �
       ((10 * r : ℕ) : ℝ≥0) • entropyFiltration W E') ≤ 0
   rw [hF, ← boxIdentity, ← boxIdentity, key, dist_self]
 
-end ArtinLSeries.IsSaturatedImpl.SumRangeIdMulTwoRevPermTheory
+end ArtinLSeries.ProfileConeEstimates.SumRangeIdMulTwoRevPermTheory

@@ -31,7 +31,7 @@ theorem distLeAdd_16 [Fintype Γ] [AddCommGroup Γ] {x : (MixedSampleSpace → �
   nlinarith [mul_le_mul_of_nonneg_left hQ (by linarith : 0 ≤ γ), mul_le_mul_of_nonneg_right (by linarith : β ≤ γ) x0]
 
 section OnePointZModCondition
-variable {lam η τ κ ℓ δ π : ℝ} {T : TowerConstantsImpl W n lam η} (ok : SubringLamCondition (p ^ n) lam η τ κ ℓ) (hp : 7 ≤ p) {j : ℕ} (hj : j < n)
+variable {lam η τ κ ℓ δ π : ℝ} {T : DigitLevelRules W n lam η} (ok : SubringLamCondition (p ^ n) lam η τ κ ℓ) (hp : 7 ≤ p) {j : ℕ} (hj : j < n)
   {yh : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (mid : SubmoduleSubmoduleConditionCondition T j δ yh) {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables E₁ E₂))
   {spanUniv_3 : W.M.F} (hysImpl : spanUniv_3 = isDenseSubmodule (toNNRealSubmodule_3 η lam) fun v => yh (isHomogeneousMemAlgebraMap E₁ E₂ (toNNRealSubmodule v)) ⊞₂ lam.toNNReal • T.G j E₂)
   (hπ : radius (polynomialIff spanUniv_3) ≤ π)
@@ -88,7 +88,7 @@ theorem lamLoc :
   rwa [← hLocEqVIdentity_2, locIdentity_6 (submoduleMatrix_11 _ spanUniv_3), base, boxMidIdentityEq, boxMidIdentityEq _ (T.q j _)]
 end OnePointZModCondition
 
-variable {s : Sc} {T : TowerConstantsImpl W n s.lam s.subringMembership} {κ ℓ δ : ℝ} (ok : SubringLamCondition (p ^ n) s.lam s.subringMembership (2 * s.J⁻¹ ^ 4) κ ℓ)
+variable {s : Sc} {T : DigitLevelRules W n s.lam s.subringMembership} {κ ℓ δ : ℝ} (ok : SubringLamCondition (p ^ n) s.lam s.subringMembership (2 * s.J⁻¹ ^ 4) κ ℓ)
   (hp : 7 ≤ p) {j : ℕ} (hj : j < n) {q q' : ℕ} [NeZero q] [NeZero q'] (B : Box q q') (sz : PairFilterLogUpdateCommData s (p ^ n) q q')
   {yh : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (mid : SubmoduleSubmoduleConditionCondition T j δ yh)
 include ok hj mid

@@ -62,7 +62,7 @@ theorem dependsOnGtUniv {D : Type} [Fintype D] {Γ : D → Type} {Y : ∀ j, Mix
 theorem locGt_8 {σ : Type} [Fintype σ] {Γ : σ → Type} {Z : ∀ α, MixedSampleSpace → Γ α} (h : MutuallyIndependent Z) (g : mixedRenamingGroup) :
     MutuallyIndependent fun α => moveVar g (Z α) := by
   refine ⟨fun α => (h.1 α).locInProof g, fun c => ?_⟩
-  have hl : Loc fun ω => ∀ α, Z α ω = c α := (Loc.productSubmodules h.1).comp (fun z => ∀ α, z α = c α)
+  have hl : Loc fun ω => ∀ α, Z α ω = c α := (Loc.pi h.1).comp (fun z => ∀ α, z α = c α)
   rw [show (fun ω => ∀ α, moveVar g (Z α) ω = c α) = moveVar g (fun ω => ∀ α, Z α ω = c α) from rfl, locIdentity_2 g hl,
     h.2 c]
   refine Finset.prod_congr rfl fun α _ => ?_
@@ -78,7 +78,7 @@ theorem indepGt_13 {σ : Type} [Fintype σ] {Γ Δ : σ → Type} {A : ∀ α, M
   haveI : ∀ α, Fintype (Set.range (pairVariables (A α) (B α))) := fun α => (h.1 α).finiteDimensionalFieldRange.fintype
   let T : ∀ α, MixedSampleSpace → Set.range (pairVariables (A α) (B α)) := fun α ω => ⟨pairVariables (A α) (B α) ω, ω, rfl⟩
   have hT : MutuallyIndependent T := by
-    refine ⟨fun α => (h.1 α).rootSharpMordellConjecture fun ω ω' e => Subtype.ext e, fun c => ?_⟩
+    refine ⟨fun α => (h.1 α).of_isDeterminedBy fun ω ω' e => Subtype.ext e, fun c => ?_⟩
     have e1 : eventProbability (fun ω => ∀ α, T α ω = c α) = eventProbability (fun ω => ∀ α, pairVariables (A α) (B α) ω = (c α).1) :=
       propextSubmoduleEq fun ω => forall_congr' fun α => ⟨fun e => congrArg Subtype.val e, fun e => Subtype.ext e⟩
     rw [e1, h.2 fun α => (c α).1]

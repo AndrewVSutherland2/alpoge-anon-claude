@@ -9,7 +9,7 @@ noncomputable section
 
 namespace ArtinLSeries.AbsMaxSubMaxLeAbsOneLtExpIffTheory
 
-open ArtinLSeries.CutOutInWeightImpl
+open ArtinLSeries.ProductFamilyEstimates
 
 open Classical
 
@@ -53,7 +53,7 @@ theorem expPos_4 {h η β : ℝ} (hh : 0 < h) (hη : 0 < η) (hβ' : β ≤ 1 / 
   rw [Int.lt_ceil, lt_div_iff₀ hη]
   nlinarith
 
-theorem mulBoundInProof_71 {h β : ℝ} {r : ℕ} (hh : 0 < h) {l : ℕ} (hl : l ≤ artinLSeriesCutOutInWeight β r) (μ : ℝ) {b b' : ℝ}
+theorem mulBoundInProof_71 {h β : ℝ} {r : ℕ} (hh : 0 < h) {l : ℕ} (hl : l ≤ stepCount β r) (μ : ℝ) {b b' : ℝ}
     (hb : b ≤ b') : maxMin_4 h β r b (r * b) l μ ≤ maxMin_4 h β r b' (r * b') l μ := by
   have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
   unfold maxMin_4
@@ -76,19 +76,19 @@ theorem mulBoundInProof_71 {h β : ℝ} {r : ℕ} (hh : 0 < h) {l : ℕ} (hl : l
     rw [abs_le]
     constructor <;> nlinarith
   obtain ⟨hg1, hg2⟩ := abs_le.1 hg
-  have hl' : (l : ℝ) ≤ artinLSeriesCutOutInWeight β r := by exact_mod_cast hl
+  have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
   have hd : 0 ≤ a * (b' - b) := mul_nonneg ha.le (sub_nonneg.2 hb)
   set M := max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ)
   set M' := max 0 (6 * min (a * b') μ - 3 * a * b' - 2 * μ)
-  rcases le_total 0 ((artinLSeriesCutOutInWeight β r : ℝ) / 2 - l) with hs | hs
+  rcases le_total 0 ((stepCount β r : ℝ) / 2 - l) with hs | hs
   · have := mul_nonneg (by linarith : 0 ≤ M' - M + 3 * (a * (b' - b))) hs
     have := mul_nonneg hd (by positivity : (0 : ℝ) ≤ r + l)
     nlinarith
   · have := mul_nonneg (by linarith : 0 ≤ 3 * (a * (b' - b)) - (M' - M)) (neg_nonneg.2 hs)
-    have := mul_nonneg hd (by linarith : (0 : ℝ) ≤ r + artinLSeriesCutOutInWeight β r - l + r)
+    have := mul_nonneg hd (by linarith : (0 : ℝ) ≤ r + stepCount β r - l + r)
     nlinarith
 
-theorem antitoneGtIdeal {h η β : ℝ} {r : ℕ} (hh : 0 < h) {l : ℕ} (hl : l ≤ artinLSeriesCutOutInWeight β r) (k : ℤ) :
+theorem antitoneGtIdeal {h η β : ℝ} {r : ℕ} (hh : 0 < h) {l : ℕ} (hl : l ≤ stepCount β r) (k : ℤ) :
     Antitone fun ν => idealInProof_3 h η β r l ν k := by
   intro ν ν' hνν'
   simp only [idealInProof_3]
@@ -113,7 +113,7 @@ theorem idealEqZero_3 {h η β : ℝ} {r : ℕ} (hh : 0 < h) (hLe_105 : β ≤ 4
     have hθ := cexpNonneg hLe_105 r
     rcases Nat.eq_zero_or_pos r with hr | hr
     · subst hr
-      have h0 : artinLSeriesCutOutInWeight_2 β 0 = 0 := by simp [artinLSeriesCutOutInWeight_2, artinLSeriesCutOutInWeight]
+      have h0 : artinLSeriesCutOutInWeight_2 β 0 = 0 := by simp [artinLSeriesCutOutInWeight_2, stepCount]
       simpa [maxMin_4, h0] using hθ
     · have hμ : 0 < measureUnitAddTorus h η k := by unfold measureUnitAddTorus; positivity
       have hb : max 0 (1 - (ν : ℝ) /     r) = 0 := by
@@ -148,7 +148,7 @@ theorem idealLeOne_3 {h η β : ℝ} {r : ℕ} (hh : 0 < h) (hCBound_5 : β ≤ 
       have : 0 ≤ (ν : ℝ) / r := by positivity
       linarith)
     have hA : 0 < 3 * a * artinLSeriesCutOutInWeight_2 β r := by positivity
-    have hLamMembership_3 : cexpInProof_2 β r * (3 * a * artinLSeriesCutOutInWeight_2 β r) = (2 - β / 2) * artinLSeriesCutOutInWeight β r * a := by
+    have hLamMembership_3 : cexpInProof_2 β r * (3 * a * artinLSeriesCutOutInWeight_2 β r) = (2 - β / 2) * stepCount β r * a := by
       unfold cexpInProof_2; field_simp
     set M := max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ)
     have hM0Impl : 0 ≤ M := le_max_left _ _
@@ -158,18 +158,18 @@ theorem idealLeOne_3 {h η β : ℝ} {r : ℕ} (hh : 0 < h) (hCBound_5 : β ≤ 
       · rw [min_eq_left h1]; linarith
       · rw [min_eq_right h1]; linarith
     have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg _
-    have hr' : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r := Nat.cast_nonneg _
+    have hr' : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
     have hrrImpl : (0 : ℝ) ≤ r := Nat.cast_nonneg _
-    have h1 : M * ((artinLSeriesCutOutInWeight β r : ℝ) / 2 - l) ≤ M * ((artinLSeriesCutOutInWeight β r : ℝ) / 2) :=
+    have h1 : M * ((stepCount β r : ℝ) / 2 - l) ≤ M * ((stepCount β r : ℝ) / 2) :=
       mul_le_mul_of_nonneg_left (by linarith) hM0Impl
-    have h2 : M * ((artinLSeriesCutOutInWeight β r : ℝ) / 2) ≤ μ * ((artinLSeriesCutOutInWeight β r : ℝ) / 2) :=
+    have h2 : M * ((stepCount β r : ℝ) / 2) ≤ μ * ((stepCount β r : ℝ) / 2) :=
       mul_le_mul_of_nonneg_right hMulEqLeSqrtOfSqLe (by positivity)
-    have h3 : μ * ((artinLSeriesCutOutInWeight β r : ℝ) / 2) ≤ a * (1 + β) * ((artinLSeriesCutOutInWeight β r : ℝ) / 2) :=
+    have h3 : μ * ((stepCount β r : ℝ) / 2) ≤ a * (1 + β) * ((stepCount β r : ℝ) / 2) :=
       mul_le_mul_of_nonneg_right hABound_4 (by positivity)
-    have h4 : 3 * a * (r * b + artinLSeriesCutOutInWeight β r * b / 2) ≤ 3 * a * (r + artinLSeriesCutOutInWeight β r / 2) := by
+    have h4 : 3 * a * (r * b + stepCount β r * b / 2) ≤ 3 * a * (r + stepCount β r / 2) := by
       apply mul_le_mul_of_nonneg_left _ (by positivity)
       nlinarith
-    have h5 : 0 ≤ (3 - β) * (a * artinLSeriesCutOutInWeight β r) := mul_nonneg (by linarith) (by positivity)
+    have h5 : 0 ≤ (3 - β) * (a * stepCount β r) := mul_nonneg (by linarith) (by positivity)
     have h6Impl : 0 ≤ a * r := by positivity
     unfold maxMin_4
     rw [sub_le_iff_le_add, div_le_iff₀ hA, add_mul, hLamMembership_3]

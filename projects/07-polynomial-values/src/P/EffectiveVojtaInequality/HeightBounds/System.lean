@@ -145,7 +145,7 @@ def SystemLeadCondition_7 : Prop := (∀ (S : System) (lead : S.B → S.σ), S.I
       S.NumberFieldOrderReductionCondition_2 lead ε e C
 
 theorem valuationInProof_8 (maxInProof_9 : ArithmeticCondition_64) (dual : DualCondition_2) (contraction : CharZeroIntermediateFieldCondition_11) (gate : UnivDualConditionCondition_2)
-    (algebraicIndependentGtIdeal : AbcRelativeFixedDegreeCondition) (explicitConstantsForm : SystemValuationCondition) (normal : SystemLeadCondition_2) (euler : SystemOrderReductionHypotheses)
+    (algebraicIndependentGtIdeal : PairInequalityOfAuxPolynomial) (explicitConstantsForm : SystemValuationCondition) (normal : SystemLeadCondition_2) (euler : SystemOrderReductionHypotheses)
     (components : ModelIsAdmissibleCondition) (exit : SystemLeadCondition_3) (covering : SystemLeadCondition_13) (maximalIdealEqLog : SystemLeadCondition_11)
     (frames : UnivCondition_6) (rootInProof : NumberFieldLogHeightCondition_11) (bound : SystemLeadCondition_7) : valuationInProof :=
   explicitConstantsForm fun S ε hε => normal S ε hε fun lead hl =>

@@ -51,17 +51,17 @@ theorem addIdentity_212 (hg : g.det ≠ 0) {q : ℕ} {X : ℕ → M.Sub Unit} (h
     refine forall_congr' fun i => ?_
     rw [dite_eq_left (i.2.trans q.lt_succ_self)]
     rfl
-  have fueterPolyaConjectureStatement := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)) (𝔟.supportMemIdeal g (q + 1))
-  rw [𝔟.truncIdentity hg q.le_succ, 𝔟.mulIdentity_17 hg, 𝔟.mulIdentity_17 hg] at fueterPolyaConjectureStatement
-  rw [truncInProof, truncInProof, FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)), pre, comapSubmoduleIdentity_2, 𝔟.truncIdentity hg q.le_succ, inf_assoc,
+  have argumentInProof_144 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)) (𝔟.supportMemIdeal g (q + 1))
+  rw [𝔟.truncIdentity hg q.le_succ, 𝔟.mulIdentity_17 hg, 𝔟.mulIdentity_17 hg] at argumentInProof_144
+  rw [truncInProof, truncInProof, FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (trunc K q (q + 1)), pre, comapIdentity_2, 𝔟.truncIdentity hg q.le_succ, inf_assoc,
     inf_eq_right.2 (Sub.monotoneSetoid _ bot_le)]
-  push_cast at fueterPolyaConjectureStatement
+  push_cast at argumentInProof_144
   linarith
 
 theorem addIdentity_150 (hg : g.det ≠ 0) {q : ℕ} {X : ℕ → M.Sub Unit} (h : X 0 = ⊥) :
     𝔟.truncInProof g (q + 1) X = 𝔟.truncInProof g q fun i => X (i + 1) := by
   rw [truncInProof, truncInProof, ← FiniteMassSubmoduleSystem.subInfBotEq (submoduleSystemSub_5 (pow_ne_zero 1 X_ne_zero) q 1 (by simp)),
-    ← 𝔟.comapSubmoduleIdentity_12 hg q 1, inf_comm (Sub.comap _ _), comapSubmoduleIdentity_2, inf_comm]
+    ← 𝔟.comapIdentity_12 hg q 1, inf_comm (Sub.comap _ _), comapIdentity_2, inf_comm]
   congr 2
   refine aEqB fun x => ?_
   simp only [Sub.specIffTop, iffEquivIdentity, arithmeticActionCons, Fin.forall_fin_succ, Fin.val_zero, h, Sub.subIff_3, Fin.val_succ]
@@ -93,7 +93,7 @@ theorem arithmeticActionCoordEq (hg : g.det ≠ 0) (X : ℕ → M.Sub Unit) :
   have ker : SubmoduleSystem.Sub.comap (M := M.toSubmoduleSystem) (coordImpl K 1 0) ⊥ = ⊥ := bot_unique fun x hx => by
     rw [Sub.submoduleSystemIffArithmeticAction, co] at hx
     exact Sub.subIff_3.2 (funext fun i => by rw [Subsingleton.elim i 0]; exact congrFun (Sub.subIff_3.1 hx) ())
-  rw [truncInProof, ← FiniteMassSubmoduleSystem.subInfBotEq ker, ← 𝔟.coordIdentity hg, ← comapSubmoduleIdentity_2]
+  rw [truncInProof, ← FiniteMassSubmoduleSystem.subInfBotEq ker, ← 𝔟.coordIdentity hg, ← comapIdentity_2]
   congr 3
   exact aEqB fun x => by simp [iffEquivIdentity, co]
 

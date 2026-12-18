@@ -70,7 +70,7 @@ def IsHomogeneousAdjoinCondition : Prop := ∀ e, ∃ c : ℕ, ∀ (A κ : Type)
 def SubmonoidEndIntermediateField : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ q p b c₁, 0 < b → ArithmeticActionDenCondition g M b → FinrankConditionDimCondition fun c D B _ t => ∀ r τ 𝒥 Γ k,
   submonoidEnd_2 (g := g) D 1 r τ B q → intermediateFieldInProof D 1 τ p b 𝒥 → MatrixZModCondition D Γ B → ModelEmbZetaZetaData D τ M p b 𝒥 Γ B c₁ →
   (∀ i B' l, KInProof D B' (t i) l → MvPolynomialMemEvalIsPrimeData D τ M p b 𝒥 Γ (B + B') c₁ l k) → MvPolynomialMemEvalIsPrimeData D τ M p b 𝒥 Γ B c 1 k
-def ContainsSpecialLinearSubmonoidEnd : Prop := ∀ g, SiegelModularVarieties.PrimesPminLogPminData fun M => ∀ D₀ n q p b c₁, IsStarProjectionCondition D₀ → ContainsSpecialLinearImpl D₀ → 0 < b → 0 < p → ArithmeticActionDenCondition g M b → ∃ c : ℕ,
+def ContainsSpecialLinearSubmonoidEnd : Prop := ∀ g, SiegelModularVarieties.PrimesPminLogPminData fun M => ∀ D₀ n q p b c₁, IsStarProjectionCondition D₀ → HasNonscalarCommutant D₀ → 0 < b → 0 < p → ArithmeticActionDenCondition g M b → ∃ c : ℕ,
   ∀ D ι r τ B 𝒥 Γ d k, IsStarProjectionCondition D → D.n ≤ n → PrimeMatrixCondition D₀ D ι B B → submonoidEnd_2 (g := g) D 1 r τ B q → intermediateFieldInProof D 1 τ p b 𝒥 → MatrixZModCondition D Γ B → d ≤ B →
     SubmoduleLiftCondition D 1 τ (fun _ => Γ) D.X d → ModelEmbZetaZetaData D τ M p b 𝒥 Γ B c₁ → MvPolynomialMemEvalIsPrimeData D τ M p b 𝒥 Γ B c 1 k
 section

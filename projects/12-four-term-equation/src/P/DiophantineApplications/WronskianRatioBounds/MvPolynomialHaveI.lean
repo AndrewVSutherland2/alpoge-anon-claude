@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.SeventhPowerLevelAndComple
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 theorem xEqY_103 {κ : Type} [Field κ] (two : (2 : κ) = 0) {x y : κ} (e : x ^ 8 = y ^ 8) : x = y :=
   sub_eq_zero.1 (pow_eq_zero_iff (by norm_num : 8 ≠ 0) |>.1 (by c2 two, e))
@@ -13,7 +13,7 @@ theorem maxBound_29 {F : Type} [Field F] {w : Valuation F Γ} {c : Fin 4 → F} 
   have b' := b.trans_le (leSupMemUnivLe_2 w c i)
   exact (div_lt_one₀ (zero_le'.trans_lt b')).2 b'
 
-theorem mvPolynomialHaveI_2 (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMemValuationSubring) (p2 : binaryPolynomialBinaryPolynomial_4.BinaryPolynomialImpl) (hg : binaryPolynomialBinaryPolynomial_4.ValuationCondition) : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltrametricDist_4 := by
+theorem mvPolynomialHaveI_2 (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMemValuationSubring) (p2 : binaryPolynomialBinaryPolynomial_4.EqualValuationWronskianBound) (hg : binaryPolynomialBinaryPolynomial_4.ValuationCondition) : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltrametricDist_4 := by
   rintro K F _ _ _ _ _ _ D S a ζ X mvPolynomialInProof polynomialMvPolynomial h2 hζ hs - hN hd hO hk t3Impl t0 tendstoGtCoeff s0 sd ⟨w, hw, he⟩
   haveI : CharZero F := (RingHom.charZero_iff (algebraMap K F).injective).1 inferInstance
   have hPowIdentity_39 : algebraMap K F ζ ^ 8 = -1 := by rw [← map_pow, hζ, map_neg, map_one]

@@ -77,22 +77,22 @@ theorem subalgebraNonneg {β₀ A a : ℝ} {c : ℕ} {B : ℝ} (subalgebraInProo
   split_ifs <;> positivity
 
 theorem subalgebraBound_4 :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ bi : Fin subalgebraInProof.I × Fin R.evalIdentity_12, ∃ g : TendstoFinsetSumCondition, subalgebraInProof.a₀ / (R.q₀ : ℝ) ^ 3 ≤ g.β ∧ g.β ≤ subalgebraInProof.a₀ / R.q₀ ∧
       (g.K : ℝ) ≤ subalgebraInProof.x ^ (a + 12) ∧ Real.exp (g.K * g.η) ≤ 2 ∧
       MeasurableBddAboveCarrier.subringInProof_3 g subalgebraInProof.sc.n (logInProof_24 subalgebraInProof.a₀ (R.S (.inr bi))) := by
   intro β₀ A a K₀ Q cH
   obtain ⟨c₀, hc₀⟩ := SubalgebraGamPrimitiveElementData.algebraMapMapRingHom (L := L) β₀ A a K₀ Q cH
-  refine ⟨c₀, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨x₁, hx₁⟩ := hc₀ gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B
+  refine ⟨c₀, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨x₁, hx₁⟩ := hc₀ gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B
   refine ⟨max x₁ 8, fun subalgebraInProof R hx bi => ?_⟩
   have hSubalgebraEqPowNonneg : (8 : ℝ) ≤ subalgebraInProof.x := le_trans (le_max_right _ _) hx
   obtain ⟨-, -, -, initInProof_2, -⟩ := hx₁ subalgebraInProof R (le_trans (le_max_left _ _) hx)
   have hx0 : 0 < subalgebraInProof.x := by linarith
   have hx1 : 1 ≤ subalgebraInProof.x := by linarith
   have hT : (100 : ℝ) ≤ subalgebraInProof.sc.T := subalgebraInProof.sc.tEqLeSelfPowLe
-  have hh : 0 < subalgebraInProof.h := lt_of_lt_of_le (by positivity) subalgebraInProof.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh : 0 < subalgebraInProof.h := lt_of_lt_of_le (by positivity) subalgebraInProof.scales.hPowLeH
   have ha₀ : 0 < subalgebraInProof.a₀ := by unfold QuantitativeNeZeroStartScData.a₀; positivity
   have hValueNonneg_21 : 0 < subalgebraInProof.η := lt_of_lt_of_le (Real.rpow_pos_of_pos hx0 _) subalgebraInProof.hPowBound_8
   have hM : (1 : ℝ) ≤ R.M₀ := by exact_mod_cast R.hValuePos_9

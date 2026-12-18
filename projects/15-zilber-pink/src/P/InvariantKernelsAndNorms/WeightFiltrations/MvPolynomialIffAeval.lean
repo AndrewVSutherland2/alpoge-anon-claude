@@ -37,7 +37,7 @@ theorem normLeC_12 (M0 : 0 < M) (h : D.subringInProof_4 M k f) (u : LinearIndepe
     (Real.one_lt_exp_iff.2 (show 0 < Real.pi * η / M by positivity))) o'
   obtain ⟨C, hC⟩ := ((isCompact_closedBall _ 1).prod (a.existsValuationSubringAlgebraMap.1.image_of_continuousOn (((subMemSubmodule D).1 _ mvPolynomialEqSum).1.mono a.existsValuationSubringAlgebraMap.2))
     ).exists_bound_of_continuousOn (b1Impl.continuousOn.mono constantCoeffEqAdd)
-  obtain ⟨B, b, constantZeroImpl, hB⟩ := AutomorphicForms.Y.castGtNonneg a distBound_5
+  obtain ⟨B, b, argumentInProof_141, hB⟩ := AutomorphicForms.Y.castGtNonneg a distBound_5
   obtain ⟨E, hE⟩ := computablePredGt_4 δ0 (b * k)
   refine ⟨|C| * B ^ k * E, fun y ⟨t, t0, x, hx, tr⟩ => ?_⟩
   have q : ∀ j, ‖SiegelModularVarieties.ex (I * t j / (2 * M))‖ = Real.exp (-(Real.pi / M * t j)) := fun j => by rw [AutomorphicForms.Y.normEqExp_8 M0, I_mul_im, ofReal_re]
@@ -48,7 +48,7 @@ theorem normLeC_12 (M0 : 0 < M) (h : D.subringInProof_4 M k f) (u : LinearIndepe
   have n : ‖fun j => I * t j‖ ≤ ∑ j, t j := (pi_norm_le_iff_of_nonneg s0).2 fun j => by
     rw [norm_mul, norm_I, one_mul, norm_real, Real.norm_of_nonneg (t0 j)]
     exact Finset.single_le_sum (fun j _ => t0 j) (Finset.mem_univ j)
-  have n2Impl := (hB _ x (a.existsValuationSubringAlgebraMap.2 hx)).trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) (add_le_add_right n 1) b) constantZeroImpl)
+  have n2Impl := (hB _ x (a.existsValuationSubringAlgebraMap.2 hx)).trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) (add_le_add_right n 1) b) argumentInProof_141)
   rw [← a2 x (a.existsValuationSubringAlgebraMap.2 hx) (o' ⟨x, hx, rfl⟩) _ _ (fun j => by rw [I_mul_im, ofReal_re]; linarith [t0 j]) tr, b2Impl _ (constantCoeffEqAdd m), norm_mul,
     norm_mul, norm_pow, norm_prod]
   simp only [q]

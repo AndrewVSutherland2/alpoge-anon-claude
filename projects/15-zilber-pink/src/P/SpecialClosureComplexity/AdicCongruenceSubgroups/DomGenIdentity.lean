@@ -30,7 +30,7 @@ theorem domGenIdentity [PureShimuraBounds.T.Sc] (p1 : PureShimura.AdicIndexBound
   replace un := un n L K v _ (ok (C₁ + C₃)) (LinearMap.range e.mulVecLin)
   replace xIdentity_6 := (xIdentity_6 n L K v b pd.ok.1).1
   have smImpl := pd.psImpl.1.1
-  obtain ⟨h, x, E, F, B, evalEqSuccAbove, zilberPinkConjectureEqToL⟩ := dom c (by omega) L K T R e μ a d smImpl pd.psImpl.2.1 t z o sp.1 sp.2.1 sp.2.2.1 sp.2.2.2.1
+  obtain ⟨h, x, E, F, B, evalEqSuccAbove, argumentInProof_167⟩ := dom c (by omega) L K T R e μ a d smImpl pd.psImpl.2.1 t z o sp.1 sp.2.1 sp.2.2.1 sp.2.2.2.1
   have hy := (idealSpan_3 n n' L L' K T' R' e e' ψ d (b1Impl pd.ok.2).2.1 pd.psImpl.1 pd.psImpl.2.2).2.2
   replace hy : filterInProof_5 R' e := ⟨smImpl, pd.psImpl.2.2, ⟨hy.1, fun k => (hy.2 k).1⟩, fun k => (hy.2 k).2.2⟩
   clear p1 genIdentity dom
@@ -47,9 +47,9 @@ theorem domGenIdentity [PureShimuraBounds.T.Sc] (p1 : PureShimura.AdicIndexBound
   have realInProof_37 : ρ ≤ 1 := by
     by_contra! w
     exact (realInProof_96.trans_lt l).not_ge (le_mul_of_one_le_left (v.ν.nonneg _) (one_le_pow₀ w.le))
-  have d0 : ∀ y ∈ V, y ∈ wt L a 0 → y ∈ wt L h 0 := fun y p q => (zilberPinkConjectureEqToL 0 y q ((rangeIff_2 y).1 p)).1 rfl
+  have d0 : ∀ y ∈ V, y ∈ wt L a 0 → y ∈ wt L h 0 := fun y p q => (argumentInProof_167 0 y q ((rangeIff_2 y).1 p)).1 rfl
   have d1 : ∀ y ∈ V, y ∈ lo L a (-1) → y ∈ lo L h 0 := fun y p q => (rangeIff_2 y).1 p ▸ castDiv ((lo L h 0).comap e.mulVecLin)
-    (fun k l y q => (zilberPinkConjectureEqToL k _ (WeilRestrictionEmbeddings.mulVecMulVecMulVecSmulMem_3 (smImpl.2.2.1 a sp.2.2.1).symm q) (by rw [mulVec_mulVec, smImpl.1])).2 (by omega)) q
+    (fun k l y q => (argumentInProof_167 k _ (WeilRestrictionEmbeddings.mulVecMulVecMulVecSmulMem_3 (smImpl.2.2.1 a sp.2.2.1).symm q) (by rw [mulVec_mulVec, smImpl.1])).2 (by omega)) q
   have key : ∀ u u', subfieldInProof_2 L v c V a r u → subfieldInProof_2 L v c V (-a) (b ^ C₁) u' → MvPolynomialSubgroupCondition_13 L v a h ρ V u u' := fun u u' p p' => by
     have U := (un a r sp.2.2.2.1 la sub zMod_34 tendstoGtAtTop.le ((le_mul_of_one_le_left tendstoGtAtTop.le (one_le_pow₀ (one_le_pow₀ b0Impl))).trans
       (hρ.ge.trans (realInProof_37.trans (one_le_pow₀ b0Impl))))).2

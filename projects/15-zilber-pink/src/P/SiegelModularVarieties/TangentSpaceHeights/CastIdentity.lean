@@ -4,7 +4,7 @@ noncomputable section
 namespace MixedSiegelBounds.H
 open Matrix Complex SiegelModularVarieties OptimalSubvarieties Filter Topology
 open MvPolynomial (aeval eval X)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower)
+open SiegelOptimalBounds (IsLarge E iteratedTower)
 open OptimalSubvarieties.ThetaGaloisOrbits (MetricBallCondition_4 PrimrecConstCondition idealSpan_2)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition
 variable {r : ℕ}

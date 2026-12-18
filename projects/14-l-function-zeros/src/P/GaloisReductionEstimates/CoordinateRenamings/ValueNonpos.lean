@@ -13,7 +13,7 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.RenamingGroup
 
 noncomputable section
 open scoped NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L}
@@ -87,7 +87,7 @@ theorem valueNonpos_6 (hI : ValuationSubringDistCondition h) (p : valuationSubri
         have prodMulDistribHprod := addBound_73 (h.surjectiveIffValuation p) hq0Impl hCoeffEqHu hiso hvol
         have hb' : (h.surjectiveIffValuation p).b (h.W.F (p₂.move g.1)) ((h.surjectiveIffValuation p).isUnitIffEval x) = β := by
           rw [hu', GaussianGeometry.arithmeticActionLeftMulMatrix]
-          conv_lhs => rw [← hgx, GaussianGeometry.arithmeticActionLeftMulMatrix, TendstoOrderLeOfForallPosLeAddTheory.artinLSeriesEq h p g x,
+          conv_lhs => rw [← hgx, GaussianGeometry.arithmeticActionLeftMulMatrix, TendstoOrderLeOfForallPosLeAddTheory.realizeCentered_equivariant h p g x,
             TendstoOrderLeOfForallPosLeAddTheory.sumCongrEq h p g (h.W.F a) ((h.surjectiveIffValuation p).isUnitIffEval x)]
         push_cast
         linarith
@@ -152,8 +152,8 @@ theorem valueNonpos_3 (hI : ValuationSubringDistCondition h) (p : valuationSubri
   have hMulHeight : (B.g⁻¹ • x).firstMoment = 0 := by rw [(actIndEq (W := h.W) B.g⁻¹ x).2, hx0]
   have hb := valueNonpos_6 hI p Finset.disjoint_sdiff (ha.move (show IsRenaming (B.g⁻¹).1 from (B.g⁻¹).2))
     hu₁ hx₁ hMulHeight
-  rw [← hF, GaussianGeometry.arithmeticActionLeftMulMatrix, GaussianGeometry.arithmeticActionLeftMulMatrix, TendstoOrderLeOfForallPosLeAddTheory.artinLSeriesEq h p B.g⁻¹ x,
+  rw [← hF, GaussianGeometry.arithmeticActionLeftMulMatrix, GaussianGeometry.arithmeticActionLeftMulMatrix, TendstoOrderLeOfForallPosLeAddTheory.realizeCentered_equivariant h p B.g⁻¹ x,
     TendstoOrderLeOfForallPosLeAddTheory.sumCongrEq h p B.g⁻¹ (h.W.F a) ((h.surjectiveIffValuation p).isUnitIffEval x)] at hb
   exact hb
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

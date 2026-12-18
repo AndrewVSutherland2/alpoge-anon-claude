@@ -31,8 +31,8 @@ def MvPolynomialDegreeOfCondition : Prop :=
 
 def MvPolynomialVarsCondition_3 : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (V : DependentEqnMvPolynomialDependent ι) (P : V.TowerDependentDegreeDependentData) (K : Type) [Field K]
-    (r : MvPolynomial ι K), (∀ v ∈ r.vars, v ∉ V.dependent ∨ v = P.towerImpl) →
-    r.degreeOf P.towerImpl < P.degree → map (Int.castRingHom K) V.Δ ≠ 0 →
+    (r : MvPolynomial ι K), (∀ v ∈ r.vars, v ∉ V.dependent ∨ v = P.primitive) →
+    r.degreeOf P.primitive < P.degree → map (Int.castRingHom K) V.Δ ≠ 0 →
     (∀ (S : Type) [Field S] [Algebra K S] (x : ι → S), (∀ i, aeval x (V.eqn i) = 0) →
       aeval x r = 0) → r = 0
 

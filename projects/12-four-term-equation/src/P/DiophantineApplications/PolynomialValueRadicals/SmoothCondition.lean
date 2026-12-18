@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicOcticApproximation.ChoiceOne
 
 noncomputable section
 namespace Arithmetic.LevelSeven.ExplicitInequalitiesImpl
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 def UnivGcdCondition_20 (e K G : ℕ → ℕ) (ρ : ℕ → ℕ → ℕ → ℕ) : Prop := ∀ s : Fin 4 → ℤ, IsNondegenerateZeroSum s → Finset.univ.gcd s = 1 →
   ∀ i, (s i).natAbs ≤ bound (K 3) ((e 3 + 3) ^ 3) G ρ * tendstoGtCompletion_2 s ^ (2 * boundRangeBound_2 ((e 3 + 3) ^ 3))

@@ -8,13 +8,13 @@ open Matrix PureShimura PureShimura.IntegralLieConnections
 open K (monoMvPolynomial)
 open GradedRingModels (subgroupInProof SubgroupMatRangeMatData Is)
 open M (inlEqPow submoduleAddSubmonoid)
-theorem subMembershipInj (lv : PureShimura.F.CanonicalHeightsImpl) {T : subgroupInProof} {D : Dt} {o : SubgroupMatRangeMatData T D} {C : D.BaseBaseIsAlgebraicYData} {m : T.AlgebraicNumbersMatrixIntermediate} (is : Is o 1 C 3 m) {K : GaloisActionOnPoints.HasDerivAtCondition D} {μ : IdealMembershipIsOpenIsCompactData K}
+theorem subMembershipInj (lv : PureShimura.F.MemCongruenceSubgroupIff) {T : subgroupInProof} {D : Dt} {o : SubgroupMatRangeMatData T D} {C : D.BaseBaseIsAlgebraicYData} {m : T.AlgebraicNumbersMatrixIntermediate} (is : Is o 1 C 3 m) {K : GaloisActionOnPoints.HasDerivAtCondition D} {μ : IdealMembershipIsOpenIsCompactData K}
     {ψ : T.F →+* μ.M} (prodEqZero : FrameCastCondition μ o m ψ) {x : T.X} (f : T.F) (z : ℂ) (h : Val m.Γ x f z) : SubMembershipSubmoduleCondition_2 (ψ f) := fun γ hγ π p => by
   have k : ∀ γ ∈ D.subMembership 3, D.Hom D (algebraMapIffMul γ) := fun γ h => ((lv D 3).2 γ (((lv D 3).1 γ).1 h).1).2.2
   obtain ⟨g, e⟩ := (o.inj.2 (algebraMapIffMul γ)).2 ⟨1, one_pos, k γ hγ, algebraMapIffMul γ⁻¹, k _ (inv_mem hγ), (L.idealIdentityIdentity γ).2, (L.idealIdentityIdentity γ).1,
     fun i j => ⟨by simp [algebraMapIffMul], by simp [algebraMapIffMul]⟩⟩
   exact P.pullSubringEq prodEqZero fullCondition_2 ((is.subMembership g).2 ⟨γ, hγ, by rw [Matrix.one_mul, Matrix.mul_one, e]; rfl⟩) (e ▸ p) h
-theorem evalEqDerivation {F : ℕ → ℕ} (H : filterInProof_5 F) (lv : PureShimura.F.CanonicalHeightsImpl) (mvPolynomialMemP : M.CardAlgebraicIndependentCondition F) (en : M.GeneralPositionMatrixCondition F) (detLeVecCons : OneCoreCondition F) (zilberPinkHeightsIdentity : NumberFieldValuationSubringCondition_2 F) (zModIdentity_9 : GenNeBotCondition) (gb : SubtypeRowCondition)
+theorem evalEqDerivation {F : ℕ → ℕ} (H : filterInProof_5 F) (lv : PureShimura.F.MemCongruenceSubgroupIff) (mvPolynomialMemP : M.CardAlgebraicIndependentCondition F) (en : M.GeneralPositionMatrixCondition F) (detLeVecCons : OneCoreCondition F) (argumentInProof_168 : NumberFieldValuationSubringCondition_2 F) (zModIdentity_9 : GenNeBotCondition) (gb : SubtypeRowCondition)
     (kl : TraceCondition) : SubmonoidAlgebraicNumbersCondition (casesZero F) := by
   rintro T D o C m is R s E₀ K μ ψ a c smImpl coeffEqSign prodEqZero ⟨x₁, hx₁⟩ hc coeffIffRange v e v' e' l₁ l₂
   obtain ⟨totalDegreeIffEval, ms, x, g, finrankEqProd, xs, valuationLtIsAlgebraic⟩ := id smImpl
@@ -27,7 +27,7 @@ theorem evalEqDerivation {F : ℕ → ℕ} (H : filterInProof_5 F) (lv : PureShi
   obtain ⟨π, pb, idealSpan⟩ := valIff T g
   obtain ⟨π', pl, matInProof_15⟩ := prodEqZero.pull g π pb
   have hSubalgebraEqOneSmul : a₀.subalgebraInProof ξ := one_smul T.G ξ ▸ subalgebraInProof_70 a₀ hξ hx 1
-  obtain ⟨κ, complexInProof_30, valInProof_35, hκ⟩ := zilberPinkHeightsIdentity T m R ms.1 ξ ε gp D o K μ ψ _ a₀ a₀ c₀ c₀ g π' prodEqZero
+  obtain ⟨κ, complexInProof_30, valInProof_35, hκ⟩ := argumentInProof_168 T m R ms.1 ξ ε gp D o K μ ψ _ a₀ a₀ c₀ c₀ g π' prodEqZero
     (fun b => ⟨(hc₀ b).1, (hc₀ b).1, fun f => ⟨(hc₀ b).2 f, (hc₀ b).2 f⟩⟩) pl valuationLtIsAlgebraic hSubalgebraEqOneSmul hSubalgebraEqOneSmul
   choose j hj using fun (u : submoduleInProof_6 s.m) k => detLeVecCons.1 T D o C m is R s E₀ K μ ψ a₀ c₀ smImpl coeffEqSign prodEqZero ⟨x, hx⟩ hc₀ hMat_4 (derivMemW u) u.2 (w k) (b k)
     ((List.length_filterMap_le _ _).trans_eq List.length_ofFn) (Nat.le_succ_of_le (hw k).1)
@@ -48,7 +48,7 @@ theorem evalEqDerivation {F : ℕ → ℕ} (H : filterInProof_5 F) (lv : PureShi
     (recInProof_5.2 fun i => (congrArg _ ((smulInvSmulEq g⁻¹ (m.z i) ξ).trans (by rw [inv_inv]; rfl))).mp (((en T m R ms.1 _).2 (valuationLtIsAlgebraic i)).1 ξ))
     ok re hw' (Y := of fun i j => (Q.c i * Q.c j).trace) (kl D K μ _ c₀ _ _ Q _ _ re).1 hj complexInProof_30 (valInProof_35 x hx mvPolynomialInProof_10) hκ
   have u := (monoMvPolynomial H.g (modelInProof_7 ms.1 l).1).up (Nat.zero_le 28)
-  have t := SupMonoMaxSizeTheory.computableGtTail H.g H.r1 en H.fractionRingAlgebraMap zilberPinkHeightsIdentity kl ⟨modelInProof_7 ms.1 (l.trans u), fun I => (ms.2 I).imp fun _ h =>
+  have t := SupMonoMaxSizeTheory.computableGtTail H.g H.r1 en H.fractionRingAlgebraMap argumentInProof_168 kl ⟨modelInProof_7 ms.1 (l.trans u), fun I => (ms.2 I).imp fun _ h =>
     ⟨AckLeAckLtAckRightTheory.matrixInProof_46 h.1 (l.trans u), h.2⟩⟩ prodEqZero gp hc₀ hc hSubalgebraEqOneSmul (one_smul T.G ξ ▸ subalgebraInProof_70 a hξ hx₁ 1) ((lamIdentity.trans l).trans u) ok hasImpl re hw' r l₁ l₂ hf
     (pMemIdeal.imp fun _ h => ⟨h.1.trans u, h.2⟩)
   have z : F^[50] ((monoMvPolynomial H.g (modelInProof_7 ms.1 l).1).mvPolynomialInProof_3 28) ≤ casesZero F R :=

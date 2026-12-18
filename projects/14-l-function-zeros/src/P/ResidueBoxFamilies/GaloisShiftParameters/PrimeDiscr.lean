@@ -10,10 +10,10 @@ public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries3
 noncomputable section
 
 namespace ArtinLSeries
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl Filter
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates Filter
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.QuantitativeImpl.AlgebraMapCondition_11 L) (hh : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) (hc : QuantitativeCondition_3 L)
+theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AlgebraMapCondition_11 L) (hh : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) (hc : QuantitativeCondition_3 L)
     (hl : QuantitativeLogCondition L) : PowerSeriesCondition (ZeroFreeHalfPlane.frobeniusWeight L) := by
   classical
   intro β filterInProof_54 hAddBound_15

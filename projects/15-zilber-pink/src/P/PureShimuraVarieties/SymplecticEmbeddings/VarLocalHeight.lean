@@ -1,11 +1,11 @@
 import P.PureShimuraVarieties.SymplecticEmbeddings.MapLieDerivedSeries
-import P.PureShimuraVarieties.SymplecticEmbeddings.ProveClosedDistanceConstraints
+import P.PureShimuraVarieties.SymplecticEmbeddings.MemOfForallExistsEqModPow
 import P.PureShimuraVarieties.SymplecticEmbeddings.IsPrincipal
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+namespace PureShimura.MatrixLieAlgebras.subgroupInProof_3
 open Matrix Complex PureShimura.L PureShimura.SymplecticEmbeddings W
 open SiegelModularVarieties (matrixSymplecticGroup toR ofRealIdentity)
 open PadicPlaces (valuationSubringArithmeticAction)
@@ -303,4 +303,4 @@ theorem linearIndependentIdentity (fx : NumberFieldSubringCondition) (pairIdenti
     refine xMembership_37 (.trans ?_ (key t 1 _ r)) (b.symm _ (Set.mem_of_eq_of_mem (sc t 1) (W.smul_mem _ (k t))) _ r)
     rw [one_smul, ← colIdentity, ← colIdentityVecMulTransposeEq, ← comapIdentityIdentity_8, mulVec_neg, mulVecLinApplyMulVecMulVecEq hy p.2, neg_neg]; rfl
 
-end PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+end PureShimura.MatrixLieAlgebras.subgroupInProof_3

@@ -46,7 +46,7 @@ variable {S' : A.M.Sub ι'} {t' : Matrix Unit ι' ℚ} {S : A.M.Sub ι} {t : Mat
 
 theorem nullConditionIffSub {g : Matrix ι ι' ℚ} : NullCondition g S' t' S t ↔
     (S'.map g : A.M.Sub ι) ≤ S ∧ S' ≤ SubmoduleSystem.Sub.comap (t' - t * g) ⊥ := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff]
+  rw [SubmoduleSystem.Sub.comapIff]
   simp only [NullCondition, SubmoduleSystem.Sub.xMembership_4, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subIff_3, arithmeticActionIdentity_8, arithmeticActionIdentity, sub_eq_zero]
   exact ⟨fun h => ⟨fun x hx => (h x hx).1, fun x hx => (h x hx).2⟩, fun h x hx => ⟨h.1 x hx, h.2 x hx⟩⟩
 
@@ -159,7 +159,7 @@ variable {κ : Type} [Fintype κ]
 theorem inlIff_4 (l : κ → SubMatrixWordWordData A σ) (J : ℕ) (x) :
     x ∈ (subInProof_87 Unit l J).1 ↔ ∀ i, (fun a => x (.inl ⟨i, a⟩)) ∈ ((l i).S J).1 := by
   classical
-  rw [subInProof_87, SubmoduleSystem.Sub.directSumSubmodulesIffInl, ← Finset.inf_univ_eq_iInf, and_iff_left (SubmoduleSystem.Sub.xMemSub _)]
+  rw [subInProof_87, SubmoduleSystem.Sub.directSumIffInl, ← Finset.inf_univ_eq_iInf, and_iff_left (SubmoduleSystem.Sub.xMemSub _)]
   refine (SubmoduleSystem.Sub.infIff (M := A.M.toSubmoduleSystem)).trans ?_
   refine forall_congr' fun i => ?_
   rw [imp_iff_right (Finset.mem_univ i)]
@@ -183,7 +183,7 @@ theorem tendstoGtMatrix_20 (φ : ℝ) (l : κ → SubMatrixWordWordData A σ) {�
   refine (tendstoGtMatrix_9 d φ _ l).congr fun J => ?_
   congr 1
   refine (submoduleSystemSubEq d ((e J).sumCongr (Equiv.refl Unit)) (wordInProof_4 l J) (fun x => ?_) ?_).symm
-  · rw [inlIff_4, SubmoduleSystem.Sub.directSumSubmodulesIffInl, and_iff_left (SubmoduleSystem.Sub.xMemSub _), hS]
+  · rw [inlIff_4, SubmoduleSystem.Sub.directSumIffInl, and_iff_left (SubmoduleSystem.Sub.xMemSub _), hS]
     rfl
   · rintro ⟨⟩ (⟨i, a⟩ | ⟨⟩) <;> simp [matrixInProof_418, ht, Matrix.fromCols]
 

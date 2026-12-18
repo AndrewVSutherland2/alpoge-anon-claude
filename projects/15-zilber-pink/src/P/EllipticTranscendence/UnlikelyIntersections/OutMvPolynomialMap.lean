@@ -124,12 +124,12 @@ theorem outMvPolynomialMap : MaxSynthPendingDepthDifferentiableTheory.CharZeroFa
   · exact ⟨colIdentityMemValuationSubring, pt, .inl ⟨_, (r1 j).1.1, (r1 j).1.2.1, (r1 j).1.2.2.1, p3Impl⟩⟩
   · obtain ⟨p', hp⟩ : colIdentityMemValuationSubring.Nonempty := nonempty_iff_ne_empty.2 fun h => ne.card_ne_zero (by simpa [h] using p2)
     exact ⟨colIdentityMemValuationSubring, pt, .inr ⟨p', hp, fun p h => (wittVector_4 p' p).symm.trans ((p3Impl p' hp).1 (p3Impl p h).2)⟩⟩
-  obtain ⟨BinaryPolynomialImpl, ⟨a, b⟩, H, h0, h1, h2⟩ := mvPolynomialDvdAeval al hy K (S' := MaxSynthPendingDepthDifferentiableTheory.iteratedTower 2 S) (e := e) (N := Λ \ J) (G := G) (P := colIdentityMemValuationSubring)
+  obtain ⟨argumentInProof_136, ⟨a, b⟩, H, h0, h1, h2⟩ := mvPolynomialDvdAeval al hy K (S' := MaxSynthPendingDepthDifferentiableTheory.iteratedTower 2 S) (e := e) (N := Λ \ J) (G := G) (P := colIdentityMemValuationSubring)
     (u := fun i => u i) (E := (E + 1 : ℕ)) ok hg hT l.2 (by omega) (by omega) u1 (by omega)
     (fun j h => (g1 j (mem_sdiff.1 h).2).2.1) (fun i => by exact_mod_cast (u i).2) fun p hp => ⟨(hP p (p1 hp)).1,
       fun j h => g2 j (mem_sdiff.1 h).2 (mem_sdiff.1 h).1 p (p1 hp), fun i h => (hP p (p1 hp)).2.1 i (hJImpl h),
       Eventually.mono (p3Impl p hp) fun x h g0Impl k => h g0Impl fun j a b => k j (mem_sdiff.2 ⟨a, b⟩)⟩
-  refine ⟨BinaryPolynomialImpl, ⟨a.trans p1, p2.trans ((mul_le_mul_of_nonneg_left b (by positivity)).trans ?_)⟩, .inl ⟨H, h0, h1.trans submoduleExpIdentity_5, h2⟩⟩
+  refine ⟨argumentInProof_136, ⟨a.trans p1, p2.trans ((mul_le_mul_of_nonneg_left b (by positivity)).trans ?_)⟩, .inl ⟨H, h0, h1.trans submoduleExpIdentity_5, h2⟩⟩
   have E1Impl : (1 : ℝ) ≤ (E + 1 : ℕ) := by simp
   have k1Impl : ((E + 1 : ℕ) * T) ^ (8 * (J.card : ℝ) ^ 2 / e) ≤ MaxSynthPendingDepthDifferentiableTheory.iteratedTower (Λ.card + c + 7) S * T ^ (8 * (S : ℝ) ^ 2 / e) := by
     refine (Real.rpow_le_rpow_of_exponent_le (one_le_mul_of_one_le_of_one_le E1Impl hT)

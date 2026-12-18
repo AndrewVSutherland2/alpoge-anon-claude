@@ -110,7 +110,7 @@ theorem comapDistinct {L : ℕ} (hLNonneg : 0 < L) {H : Subgroup (submoduleAddSu
   rw [Submonoid.coe_mul, map_mul, ← show fractionRingAlgebraMap L a.out.1 = fractionRingAlgebraMap L b.out.1 from e, ← map_mul, ← Submonoid.coe_mul, inv_mul_cancel]
   rfl
 open PureShimuraBounds PureShimuraBounds.ValInvImpTheory in
-theorem lamIdentitySubring (a2 : SiegelModularVarieties.submoduleMatrix_4) (lc : SiegelModularVarieties.IsCompactSpanBoundCondition) (j2Impl : SiegelModularVarieties.SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (matrixInProof_8 : SiegelModularVarieties.SequenceOfBlowupsCondition.SubmoduleSymCondition) (isHomogeneousIdentity : SymplecticEmbeddingZilberPink.MatrixIsHomogeneousCondition) (fr : SubringAddSubgroupCondition) (lv : PureShimura.F.CanonicalHeightsImpl) : MixedShimuraBounds.H.SubgroupZModContainsSpecialLinear := by
+theorem lamIdentitySubring (a2 : SiegelModularVarieties.submoduleMatrix_4) (lc : SiegelModularVarieties.IsCompactSpanBoundCondition) (j2Impl : SiegelModularVarieties.SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (matrixInProof_8 : SiegelModularVarieties.SequenceOfBlowupsCondition.SubmoduleSymCondition) (isHomogeneousIdentity : SymplecticEmbeddingZilberPink.MatrixIsHomogeneousCondition) (fr : SubringAddSubgroupCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) : MixedShimuraBounds.H.SubgroupZModContainsSpecialLinear := by
   intro g D ρ π s N 𝒯 R lamIdentity maxLeMaxRightMap b0Impl matrixGeneralLinearGroup_2 subringInProof_45 _
   classical
   obtain ⟨b, rfl, h⟩ := rangeInclusionIdentity s

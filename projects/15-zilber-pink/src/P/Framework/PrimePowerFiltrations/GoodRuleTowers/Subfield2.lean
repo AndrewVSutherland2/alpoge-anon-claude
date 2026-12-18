@@ -41,7 +41,7 @@ theorem finsuppSingleAevalIdentity (hu : AtTopMatrixCondition G 1 (finsuppSingle
     AtTopMatrixCondition G 1 (finsuppSingle_6 {0, 1} (hiEndNNReal η' l')) (submoduleZModMatrix j (aevalIdentity_4 η' l') u i) := by
   have e : finsuppSingle_6 {0, 1} (hiEndNNReal η' l') = finsuppSingle_6 {0, 1} (aevalIdentity_8 p l') +
       (aevalIdentity_4 η' l' : ℝ) • (Finsupp.single 0 (-1) + Finsupp.single 1 (-1)) := by
-    rw [finsuppSingleEqFinsupp zero_ne_one, finsuppSingleEqFinsupp zero_ne_one, vojtaConjectureEqArithmetic h', smul_add, add_add_add_comm]
+    rw [finsuppSingleEqFinsupp zero_ne_one, finsuppSingleEqFinsupp zero_ne_one, card_mul_eq_hiEndNNReal_add h', smul_add, add_add_add_comm]
     simp
   refine finsuppSingle_5 h hG (finsuppSingleEq i) ?_
   rw [e]
@@ -114,7 +114,7 @@ theorem finitePlaceLeInfinitePlace (hb : PrimeIcoLinearIndependentIndicator p η
   rw [matrixIdentity_2] at b₁ b₂
   rw [matrixIdentity_2, EqvConeTheory.zModSubmoduleZMod, ← hV, ← hEvalEqZero_2, matrixIdentity _ (O.embed u), matrixIdentity _ (O.embed n)]
   rw [matrixIdentity] at cVImpl actionInProof_13
-  rw [vojtaConjectureEqArithmetic h', NNReal.coe_add] at cVImpl
+  rw [card_mul_eq_hiEndNNReal_add h', NNReal.coe_add] at cVImpl
   have r := (hiEndNNReal η' l').coe_nonneg
   have t := (aevalIdentity_4 η' l').coe_nonneg
   linarith [mul_le_mul_of_nonneg_left cVImpl r, mul_le_mul_of_nonneg_left b₂ t,

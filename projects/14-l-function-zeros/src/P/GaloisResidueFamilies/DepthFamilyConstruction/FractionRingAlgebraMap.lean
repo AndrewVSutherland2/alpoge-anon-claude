@@ -12,7 +12,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.InvLeInvCTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -107,7 +107,7 @@ theorem depthInProof_16 {c₁ : ℕ} (hCLeH : NeZeroExpCondition L c₁ cH) (S :
       _ ≤ Real.exp sc.T := Real.exp_le_exp.2 differentiableOnEqExp
   have hst : MeasurableCondition (UltrafilterTendstoAtTopRepData.depth sc m).n (a β) := by rw [hn]; exact (hdiscInProof_2 β).1
   obtain ⟨J⟩ := hCLeH w β (UltrafilterTendstoAtTopRepData.depth sc m) g hW (a β) q hst (hdiscInProof_2 β).2.1 (hdiscInProof_2 β).2.2 hCardBound_12 hexpImpl
-  obtain ⟨J', -⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.mono w (R' := sc.T ^ cH) (B' := B * sc.T ^ cH)
+  obtain ⟨J', -⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.mono w (R' := sc.T ^ cH) (B' := B * sc.T ^ cH)
     (e' := (sc.T ^ c₁)⁻¹) (τ' := (sc.T ^ (4 * c₁ + 4))⁻¹) (ε' := (sc.T ^ c₁)⁻¹) J le_rfl
     (mul_le_mul_of_nonneg_right expInProof_153 (by positivity)) le_rfl le_rfl le_rfl
   exact ⟨J'⟩
@@ -175,7 +175,7 @@ theorem matrixCondition_59 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier
   classical
   have h := valuationConditionAlgebraMap ht hq
   rw [spanIdentity_12 hCLeH S h]
-  refine ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory.matrixConditionSpan w _ fun β _ => ?_
+  refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory.matrixConditionSpan w _ fun β _ => ?_
   split_ifs
   · haveI := w.isDense
     exact ArithmeticProofFramework.ResidueGeometry.IndepIsDenseTheory.matrixCondition_3
@@ -186,7 +186,7 @@ theorem submoduleMatrix_129 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrie
   classical
   have h := valuationConditionAlgebraMap ht hq
   rw [spanIdentity_12 hCLeH S h]
-  refine ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan w _ fun β _ => ?_
+  refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan w _ fun β _ => ?_
   split_ifs
   · exact fun g _ => ArithmeticProofFramework.ResidueGeometry.valueEqZero_4 g
   · exact (supportMemIdeal hCLeH S h β).fix X hX
@@ -204,7 +204,7 @@ theorem spanIdentityCoefficientNorm {m q : ℕ} [NeZero q] {a : MeasurableBddAbo
     simp only [x]
     split_ifs
     · exact L2Filtration.valueEqZero_6
-    · exact ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.eNNRealLeBall w _ hX
+    · exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.eNNRealLeBall w _ hX
   have hx : ∀ β ∈ (Finset.univ : Finset (L ≃ₐ[ℚ] L)),
       w.IsHomogeneousSubalgebraCondition (x β) (sc.T ^ cH) (B * sc.T ^ cH) (sc.T ^ (c + 10))⁻¹ := fun β _ => by
     simp only [x]
@@ -219,7 +219,7 @@ theorem spanIdentityCoefficientNorm {m q : ℕ} [NeZero q] {a : MeasurableBddAbo
     (inv_le_one_of_one_le₀ (one_le_pow₀ coefficientNormInProof)) one_pos rfl hΛ
   simp only [one_smul] at h1
   rw [S.singleIdentity_14, S.fderivEqElim]
-  exact ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w h1 hR hH he
+  exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w h1 hR hH he
 
 theorem rEqAlgebraMap (q : ℕ) [NeZero q] (X : MixedSampleSpace → expIdentity w.D q) : fractionRingAlgebraMap hCLeH S (0 : MeasurableBddAboveCarrier L) q X = 0 := by
   classical

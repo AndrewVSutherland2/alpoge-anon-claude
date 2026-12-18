@@ -14,7 +14,7 @@ private theorem algOfSize {τ K : Type} [CommRing K] {y : τ → K} {x : K} {g g
   obtain ⟨H, hH, hb, logHeightLeFinrank⟩ := hx
   exact ⟨H, hH, ⟨hb.1.trans h, hb.2.trans (Nat.pow_le_pow_right (by norm_num) h)⟩, logHeightLeFinrank⟩
 
-private theorem arithmeticLangCondition {τ K F : Type} [Field K] [Field F] {y : τ → K} {z : PointImpl K F} {e e' : ℕ}
+private theorem algOfSizeCondition_anti {τ K F : Type} [Field K] [Field F] {y : τ → K} {z : PointImpl K F} {e e' : ℕ}
     (h : e ≤ e') (hz : AlgOfSizeCondition e' y z) : AlgOfSizeCondition e y z := fun f hf => hz f (algOfSize h hf)
 
 private theorem pointEq {K F : Type} [Field K] [Field F] (z : PointImpl K F) {x : K} (hx : x ∈ z.A) :
@@ -100,7 +100,7 @@ theorem hbestAlgOfSize : ValuationConditionCondition_45 := by
     algOfSize (h7 (by norm_num)) (hsize f.1 (hS f).2).1
   have e8 : G^[8] g = G (G^[7] g) := Function.iterate_succ_apply' G 7 g
   have hgen : AlgOfSizeCondition (G (G^[7] g)) E.y z := by
-    rw [← e8]; exact arithmeticLangCondition (hG.powLeSize (by norm_num) le_rfl) hz
+    rw [← e8]; exact algOfSizeCondition_anti (hG.powLeSize (by norm_num) le_rfl) hz
   have hNle : ∀ {N : ℕ}, N ≤ G (G^[7] g) → N ≤ G^[12] g := fun h =>
     h.trans (by rw [← e8]; exact hG.powLeSize (by norm_num) le_rfl)
   have hvalImpl : ∀ O : ValuationSubring (AlgebraicClosure E.K), (∀ q : ℚ, (q : AlgebraicClosure E.K) ∈ O) →

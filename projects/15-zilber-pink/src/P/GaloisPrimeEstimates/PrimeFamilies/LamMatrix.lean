@@ -182,7 +182,7 @@ theorem lamMatrix {ω : TotalDegreeRegularCondition} {S : ℝ} (hS : 1 ≤ S) {n
     (hX : IsUniformLocal fun o α => X α o) : lamInProof ω S n a fun α => lieLeNorm (X α) := by
   obtain ⟨hA, hcard, differentiableOnEqExp⟩ := hst
   obtain ⟨idealInProof_10, hIX⟩ := hX.1
-  refine ⟨fun α => hX.1.rootSharpMordellConjecture (fun o o' h => by
+  refine ⟨fun α => hX.1.of_isDeterminedBy (fun o o' h => by
     have h' : X α o = X α o' := congrFun h α
     simp only [lieLeNorm, h']), hcard,
     fun P hP => ⟨(hA P hP).1, (hA P hP).2, differentiableOnEqExp P hP, ?_⟩⟩

@@ -43,9 +43,9 @@ variable {K : snocLast} [NumberField K] {e : AlgebraicNumbers →+* ℂ} {X : Su
   {ι : AlgebraicNumbers →+* PadicAlgCl p}
 
 private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.AlgebraicNumbersActionCondition e) {κ : ℂ} (infinitePlaceInProof : κ ≠ 0)
-    (hκ : ∀ a, κ * intermediateFieldInProof X.Ω (existsEncArr a) ∈ (abc_and_logarithmicRadicalBound ι).toSubring.map e) : ∃ (n : ℕ) (Φ : Fin n → V (Fin g) → ℂ),
+    (hκ : ∀ a, κ * intermediateFieldInProof X.Ω (existsEncArr a) ∈ (padicEmbeddingValuationSubring ι).toSubring.map e) : ∃ (n : ℕ) (Φ : Fin n → V (Fin g) → ℂ),
       (∀ i, ActionCondition X.Ω X.lattice (s ^ 2) (Φ i) ∧ (∀ σ, ActionCondition_2 σ.1 (X.action σ) (Φ i) (Φ i)) ∧
-        ∀ a, Φ i (existsEncArr a) ∈ (abc_and_logarithmicRadicalBound ι).toSubring.map e) ∧
+        ∀ a, Φ i (existsEncArr a) ∈ (padicEmbeddingValuationSubring ι).toSubring.map e) ∧
       submoduleInProof_79 X.Ω X.lattice (s ^ 2) ≤ Submodule.span ℂ (Set.range Φ) := by
   classical
   obtain ⟨ρ, conj, heightConjectureIffRoot⟩ := X.actionIdentity s₀ hs
@@ -59,7 +59,7 @@ private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.Alge
     · exact Submodule.smul_mem _ _ ((Submodule.smul_mem_iff _ infinitePlaceInProof).1 (Submodule.subset_span ⟨⟨b, d⟩, rfl⟩))
     · rw [c₀ b d, zero_smul]
       exact zero_mem _
-  have root (t : ℚ) : ε t ∈ abc_and_logarithmicRadicalBound ι := ((pow_eq_one_iff_of_nonneg (norm_nonneg _) (n := 2 * t.den) (by
+  have root (t : ℚ) : ε t ∈ padicEmbeddingValuationSubring ι := ((pow_eq_one_iff_of_nonneg (norm_nonneg _) (n := 2 * t.den) (by
     positivity)).1 (by
       rw [← norm_pow, ← map_pow, show ε t ^ _ = 1 from e.injective (by
         rw [map_pow, hε, map_one, ← zpow_natCast, ← mulEqPow_3, SpanBoundArithmeticActionCondition.mulOneMulRightCancelEq (t := 0) t.num (by
@@ -67,7 +67,7 @@ private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.Alge
           rw [Rat.cast_def]
           field_simp
           ring), SpanBoundArithmeticActionCondition.oneIdentity]), map_one, norm_one])).le
-  choose y y₁ y₂ using fun b a => show (G b).1 (existsEncArr a) ∈ (abc_and_logarithmicRadicalBound ι).toSubring.map e by
+  choose y y₁ y₂ using fun b a => show (G b).1 (existsEncArr a) ∈ (padicEmbeddingValuationSubring ι).toSubring.map e by
     convert mul_mem (show _ ∈ Subring.map e _ from ⟨_, root (subIsSymm (natDegreeEqEval b.1) (s • a)), rfl⟩) (hκ (s • a + natDegreeEqEval b.1)) using 1
     rw [hε, mul_left_comm, addIdentity_32, ← Complex.ofReal_ratCast, ← symIdentity_9, actionEq]
     simp [G, isOfFinOrderEqValuationIdentity, algebraicIndependentEqZero]
@@ -98,7 +98,7 @@ private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.Alge
     rw [q, u] at v
     exact q.trans (by rw [(mul_eq_right₀ (a₂ b)).1 v.symm, one_smul])
   have scale (Ψ : submoduleInProof_79 X.Ω X.lattice (s ^ 2)) (h : ∀ a, IsAlgebraic ℚ (Ψ.1 (existsEncArr a))) :
-      ∃ N : ℕ, N ≠ 0 ∧ ∀ a, N * Ψ.1 (existsEncArr a) ∈ (abc_and_logarithmicRadicalBound ι).toSubring.map e := by
+      ∃ N : ℕ, N ≠ 0 ∧ ∀ a, N * Ψ.1 (existsEncArr a) ∈ (padicEmbeddingValuationSubring ι).toSubring.map e := by
     choose z hz using fun a => xIdentity_10 e (h a)
     have : z ∈ Submodule.span AlgebraicNumbers (Set.range y) := by
       refine vMemSubmodule e ?_
@@ -110,11 +110,11 @@ private theorem latticeLeSubmodule (s₀ : s ≠ 0) (hs : Even s) (cont : X.Alge
     obtain ⟨j, hj⟩ := pow_unbounded_of_one_lt (∑ b, ‖ι (c b)‖) (AlgebraicNumberSetting.PadicAlgClNormedFieldTheory.pStrictBound (p := p))
     refine ⟨p ^ j, pow_ne_zero _ (Fact.out : p.Prime).ne_zero, fun a => ⟨(p ^ j : ℕ) * (∑ b, c b • y b) a, ?_, by
       rw [map_mul, map_natCast, hz]⟩⟩
-    change _ ∈ abc_and_logarithmicRadicalBound ι
+    change _ ∈ padicEmbeddingValuationSubring ι
     rw [Finset.sum_apply, Finset.mul_sum]
     refine sum_mem fun b _ => ?_
     rw [Pi.smul_apply, smul_eq_mul, ← mul_assoc]
-    refine mul_mem (abcAndLogarithmicRadicalBoundIffIs.2 ?_) (y₁ b a)
+    refine mul_mem (mem_padicEmbeddingValuationSubring_iff.2 ?_) (y₁ b a)
     rw [map_mul, map_natCast, norm_mul, Nat.cast_pow, norm_pow, AlgebraicNumberSetting.PadicAlgClNormedFieldTheory.padicAlgClIdentity, inv_pow,
       inv_mul_le_one₀ (pow_pos (one_pos.trans AlgebraicNumberSetting.PadicAlgClNormedFieldTheory.pStrictBound) _)]
     exact (Finset.single_le_sum (fun b _ => norm_nonneg (ι (c b))) (Finset.mem_univ b)).trans hj.le
@@ -186,7 +186,7 @@ theorem contInfinitePlace : NumberFieldAlgebraicNumbersCondition_11 := by
       (val.1 b.2)).ne ?_
     rw [hu, ← norm_mul, ← map_mul, show (u : AlgebraicNumbers) * _ = 1 from congrArg (fun x : localRingImpl w => ((x : K) : AlgebraicNumbers)) hb,
       map_one, norm_one]
-  refine ⟨z / (π : K), abcAndLogarithmicRadicalBoundIffIs.2 ?_, by rw [map_div₀, hz]⟩
+  refine ⟨z / (π : K), mem_padicEmbeddingValuationSubring_iff.2 ?_, by rw [map_div₀, hz]⟩
   rw [map_div₀, norm_div, hu, show (u : AlgebraicNumbers) = (π : K) * (b : K) from congrArg (fun x : localRingImpl w => ((x : K) : AlgebraicNumbers)) hb,
     map_mul, norm_mul]
   exact div_le_one_of_le₀ (mul_le_of_le_one_right (norm_nonneg _) (val.1 b.2)) (norm_nonneg _)

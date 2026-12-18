@@ -155,9 +155,9 @@ theorem xDistinct {c : L} (hc : c ≠ 0 ∧ vAdd w c = 0) : c⁻¹ ≠ 0 ∧ vAd
 
 end FiniteDimensionalSubalgebraCondition
 
-section Curves
+section CurvesImpl
 
-theorem szpiroConjectureSharpEqRoot {K : Type} [Field K] [CharZero K] (W : WeierstrassCurve K) (x : K) :
+theorem twoCubic_eq_short_form {K : Type} [Field K] [CharZero K] (W : WeierstrassCurve K) (x : K) :
     twoCubic W x = 4 * (x + W.b₂ / 12) ^ 3 - W.c₄ / 12 * (x + W.b₂ / 12) - W.c₆ / 216 := by
   rw [twoCubic, WeierstrassCurve.c₄, WeierstrassCurve.c₆]
   ring
@@ -220,7 +220,7 @@ theorem twoCubicEqAlgebraMap (W : WeierstrassCurve L) (x : L) :
   simp [twoCubic, WeierstrassCurve.baseChange, WeierstrassCurve.map_b₂, WeierstrassCurve.map_b₄,
     WeierstrassCurve.map_b₆, map_ofNat]
 
-end Curves
+end CurvesImpl
 
 section Cubic
 
@@ -353,7 +353,7 @@ theorem primeCastNeZero_3 : ArithmeticVariantsCondition_91 := by
   have hb : ¬ (3 : ℤ) ∣ b := by omega
   have hPolynomialIdentity_6 : ∀ x : L, twoCubic W x ≠ 0 ∧ vAdd w (twoCubic W x) ≤ b ∧
       (vAdd w (twoCubic W x) = b → VAddCondition_4 w b (x + W.b₂ / 12)) := fun x => by
-    rw [szpiroConjectureSharpEqRoot]
+    rw [twoCubic_eq_short_form]
     exact vAddVAddCondition h2 h3 hb h6Impl hVAddEqB.symm h4
   obtain ⟨e, he, hprodImpl⟩ := hT L W p hΔ (by omega)
   have hte : ∀ v, p • e v = 0 := fun v => by
@@ -461,7 +461,7 @@ theorem primeCastNeZero_3 : ArithmeticVariantsCondition_91 := by
       (periodPairWeierstrassP_2 (3 • P) + W.b₂ / 12 + 3 * (periodPairWeierstrassP_2 P + W.b₂ / 12) + 2 * (periodPairWeierstrassP_2 (2 • P) + W.b₂ / 12))) =
       -108⁻¹ * W.c₆ + ((4 * (periodPairWeierstrassP_2 P + W.b₂ / 12) ^ 3 - W.c₄ / 12 * (periodPairWeierstrassP_2 P + W.b₂ / 12)) +
         (4 * (periodPairWeierstrassP_2 (2 • P) + W.b₂ / 12) ^ 3 - W.c₄ / 12 * (periodPairWeierstrassP_2 (2 • P) + W.b₂ / 12))) by
-    rw [szpiroConjectureSharpEqRoot, szpiroConjectureSharpEqRoot] at hPadicNorm_2
+    rw [twoCubic_eq_short_form, twoCubic_eq_short_form] at hPadicNorm_2
     linear_combination hPadicNorm_2] at hleft
   rcases hleft with h | h
   · exact hNeInProof h

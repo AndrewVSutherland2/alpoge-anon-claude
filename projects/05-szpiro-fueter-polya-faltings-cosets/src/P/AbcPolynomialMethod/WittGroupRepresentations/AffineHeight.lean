@@ -13,7 +13,7 @@ def elimInrDep (dep : ι → ℕ) : elimInr dep → ℕ := fun β => β.1.2 + 1
 
 def finsuppWeight (ω : ι → ℝ) (a : ProjectiveVarietiesCondition dep) : ℝ := Finsupp.weight (fun β => ω β.1.1 / (p : ℝ) ^ β.1.2) a
 
-def affineHeightImpl (a : ProjectiveVarietiesCondition dep) : ℝ := Finsupp.weight (fun β => (β.1.2 : ℝ) / (p : ℝ) ^ β.1.2) a
+def coordIndexWeight (a : ProjectiveVarietiesCondition dep) : ℝ := Finsupp.weight (fun β => (β.1.2 : ℝ) / (p : ℝ) ^ β.1.2) a
 
 section
 variable (dep) (K : Type) [CommRing K]
@@ -58,7 +58,7 @@ structure Lift [Fintype ι] (D : ℕ) (t : ProjectiveVarietiesCondition (elimInr
   integralIdentityMem : ∀ β, ν β ∈ submoduleInProof_196 p K D t (Finsupp.single β 1)
   lead : ∀ a : ProjectiveVarietiesCondition dep, ∀ L : List (elimInr dep), L.Nodup → (∀ β, β ∈ L) →
     ϱ (monomial a 1) - (L.map fun β => ν β ^ a β).prod ∈
-      ⨆ s ∈ {s : ProjectiveVarietiesCondition dep | (∀ l, finsuppWeight p (valuationLtOne_2 {l}) s = finsuppWeight p (valuationLtOne_2 {l}) a) ∧ affineHeightImpl p a < affineHeightImpl p s}, submoduleInProof_196 p K D t s
+      ⨆ s ∈ {s : ProjectiveVarietiesCondition dep | (∀ l, finsuppWeight p (valuationLtOne_2 {l}) s = finsuppWeight p (valuationLtOne_2 {l}) a) ∧ coordIndexWeight p a < coordIndexWeight p s}, submoduleInProof_196 p K D t s
   point : ∀ z : ι → ℤ, ∃ J ∈ iteratedPreimage p K t fun w => ∀ β, w β ≤ 2 * p ^ (D + β.1.2),
     ϱ (e z) - val t (wittVector_2 p K fun β : elimInr dep => z β.1.1) * J ∈
       iteratedPreimage p K t fun w => (p : ℝ) ≤ ∑ β, (w β : ℝ) / (p : ℝ) ^ (D + β.1.2)

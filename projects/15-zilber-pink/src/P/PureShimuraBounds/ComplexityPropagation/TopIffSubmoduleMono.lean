@@ -14,10 +14,10 @@ theorem topIff_9 (g : submoduleCompletion F) (li : CardCondition_2 F) (ssImpl : 
       ∀ x, π' *ᵥ x = 0 ↔ π *ᵥ x = 0 := by
   obtain ⟨d1, d2⟩ := submoduleIff_6.1 d
   obtain ⟨H', β, β', ψ, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow, phiInProof, phiInProof_2, aclInProof, -⟩ := sub D H _ ι D.y₀ (d1.mono (le1Impl g R))
-    (finrankLeMinpoly (LinearMap.ker_eq_bot.2 (Function.LeftInverse.injective s.productSubmodules))) s.varLocalHeight ((ssImpl D R _ ⊥ d1).2.1 (by
+    (finrankLeMinpoly (LinearMap.ker_eq_bot.2 (Function.LeftInverse.injective s.leftInverse_mulVec))) s.varLocalHeight ((ssImpl D R _ ⊥ d1).2.1 (by
       rintro x _ ⟨y, rfl⟩; exact ⟨ad H.L ℚ (π *ᵥ x) *ᵥ y, by simp only [mulVecLin_apply, mulVec_mulVec, s.algebraicIndependentElim]⟩))
     (d2.mono (le1Impl g R)) (((s.ofRealIdentity_3 ℝ).algebraicIndependentElim _).trans (by
-      rw [mulVec_sub, show mvPolynomialInProof_5 ℝ π *ᵥ aevalIff_2 ι _ = _ from (s.ofRealIdentity_3 ℝ).productSubmodules _, show mvPolynomialInProof_5 ℝ π *ᵥ _ = _ from e, sub_self, valueEqZero, Matrix.mul_zero]))
+      rw [mulVec_sub, show mvPolynomialInProof_5 ℝ π *ᵥ aevalIff_2 ι _ = _ from (s.ofRealIdentity_3 ℝ).leftInverse_mulVec _, show mvPolynomialInProof_5 ℝ π *ᵥ _ = _ from e, sub_self, valueEqZero, Matrix.mul_zero]))
   have t : Top.U.subringInProof_5 D.L H'.L (ι * β) (β' * π) := ⟨by rw [Matrix.mul_assoc, ← Matrix.mul_assoc π, s.one, Matrix.one_mul, b4Impl], fun a => by
     rw [← mulVec_mulVec, s.inc, Matrix.mul_assoc ι β, b1Impl.2.2.1, Matrix.mul_assoc, Matrix.mul_assoc, Matrix.mul_assoc, ← Matrix.mul_assoc β,
       b3Impl, Matrix.one_mul], fun a => by rw [Matrix.mul_assoc, s.continuousLinearMapProj, ← Matrix.mul_assoc, b2Impl.2.2.1, mulVec_mulVec, Matrix.mul_assoc]⟩

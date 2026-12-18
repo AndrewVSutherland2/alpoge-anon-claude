@@ -4,7 +4,7 @@ public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.LiftCondition
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LangCondition_2
+namespace Arithmetic.CompleteVarieties.PlaceNonvanishingBound
 open AbcStatement NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 
 private theorem boundedDegree {σ : Type} {g h : ℕ} {P : MvPolynomial σ ℤ} (hgh : g ≤ h) (hP : Bounded g P) :
@@ -20,7 +20,7 @@ theorem famInProof_5 (E : FieldCharZeroCharZeroQuotData) {ι : Type} [Fintype ι
     E.FamImpl h w :=
   ⟨hw.1.trans hgh, hw.2.1.trans hgh, fun l => algOfSize hgh (hw.2.2 l)⟩
 
-theorem arithmeticLangCondition {τ K F : Type} [Field K] [Field F] {y : τ → K} {z : PointImpl K F} {e e' : ℕ} (hee : e' ≤ e)
+theorem algOfSizeCondition_anti {τ K F : Type} [Field K] [Field F] {y : τ → K} {z : PointImpl K F} {e e' : ℕ} (hee : e' ≤ e)
     (hz : AlgOfSizeCondition e y z) : AlgOfSizeCondition e' y z :=
   fun f hf => hz f (algOfSize hee hf)
 
@@ -71,4 +71,4 @@ theorem famGtAlgOfSize {G : ℕ → ℕ} (hG : ValuationCondition G) (hL : SizeC
     exact ⟨⟨hcard.1, hcard.2, fun i => (hL E (G^[3] g) (a i) k⁻¹  (hai 3 i) hCurIdentity).2.1⟩,
       algOfSize (powBoundInProof_6 hG (i := 3) (j := 4)                       (by norm_num) g) hCurIdentity⟩
 
-end Arithmetic.CompleteVarieties.LangCondition_2
+end Arithmetic.CompleteVarieties.PlaceNonvanishingBound

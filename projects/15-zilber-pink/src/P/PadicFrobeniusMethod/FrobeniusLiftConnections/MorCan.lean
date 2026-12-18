@@ -38,8 +38,8 @@ theorem subringEqIsRegular {δ₀} (c : d.Coprime p) (h : DenEqvCondition D D d 
     Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_assoc, mulEqOne_7 hd, Matrix.mul_one, smul_eq_zero, Nat.cast_eq_zero, hd.1.ne', false_or] at this
   exact finsuppStrictBound (funext fun i => congrFun₂ (gIdentity o₂ (this.trans (Matrix.zero_mul _).symm)) i i)
 theorem mulIdentity_556 (fixedFieldMemIcc : NumberFieldSubmoduleCondition) (hd : DenEqvCondition D D p e.δ) (fx : algebraicIndependentEqZero e.δ e.c = e.c) (finiteIndexInProof_14 : e.a₀.subringInProof_3 (e.σ'.comp e.x₀) e.c E')
-    (q₀ : (p : ℂ) • (E' * idealEqFinrank e.δ) = comapIffValuation e e.G₀ * e.E₀) : artinLSeriesFilter D e.δ ∧ ∀ a ∈ e.𝒜 3, ∀ x d α k, Nat.Coprime d p → DenEqvCondition D D d α → SubringSubmoduleCondition_7 a x α k →
-      ∃ α' β, DenEqvCondition D D d α' ∧ β * α = α' * e.δ ∧ artinLSeriesFilter D β ∧ addSubgroupLam a β x k (algebraicIndependentEqZero α e.c) := by
+    (q₀ : (p : ℂ) • (E' * idealEqFinrank e.δ) = comapIffValuation e e.G₀ * e.E₀) : FixesCentralizer D e.δ ∧ ∀ a ∈ e.𝒜 3, ∀ x d α k, Nat.Coprime d p → DenEqvCondition D D d α → SubringSubmoduleCondition_7 a x α k →
+      ∃ α' β, DenEqvCondition D D d α' ∧ β * α = α' * e.δ ∧ FixesCentralizer D β ∧ addSubgroupLam a β x k (algebraicIndependentEqZero α e.c) := by
   obtain ⟨u, mk⟩ := (e.oneLtLog.fix _ (.inl e.traceEqSum.1)).2
   refine (fixedFieldMemIcc D C p _ _ _ _ _ _ _ u Fact.out e.K.hp.2 e.oneLtLog hd e.traceEqSum.1 fx mk).imp_right fun t a m x d α k c h w => ?_
   obtain ⟨α', β, u', a1, a2, a3, a4Impl, ackBound_2, ackBound_3⟩ := t d α c h

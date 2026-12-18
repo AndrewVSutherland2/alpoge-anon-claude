@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.InfLeOfRightLeInfLeOfLeftLe
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.MulLeLog
@@ -58,14 +58,14 @@ theorem StepLogCondition.stepEqIoc {L : Type} [CompleteRankLattice L] {y : L2Fil
 
 namespace ArithmeticGaussianGeometry
 variable {A : ArithmeticGaussianGeometry} (ℓ : Nat.Primes) {y z : A.M.F} {δ R : ℝ}
-theorem scalarColumnImageNonneg (y z : A.M.F) : 0 ≤ A.scalarColumnImage ℓ y z :=
+theorem localBoxSumDefectNonneg (y z : A.M.F) : 0 ≤ A.localBoxSumDefect ℓ y z :=
   integral_nonneg fun _ => ENNReal.toReal_nonneg
 
 private def relGrpOver_9 (y z : A.M.F) (c : ℝ) : ℝ≥0∞ :=
   ⨅ s : Finset ℝ, (A.pl ℓ).T.rel (A.realize ℓ ((y ⊞₂ z).step c)) (s.sup fun a => A.realize ℓ (y.step a ⊓
       z.step (c - a)))
 
-private theorem scalarColumnImageEqToReal (y z : A.M.F) : A.scalarColumnImage ℓ y z = ∫ c, (relGrpOver_9 ℓ y z c).toReal := rfl
+private theorem localBoxSumDefectEqToReal (y z : A.M.F) : A.localBoxSumDefect ℓ y z = ∫ c, (relGrpOver_9 ℓ y z c).toReal := rfl
 
 private theorem stepIdentitySupIdentityEq {y' z' : A.M.F} {φ ψ : ℝ → ℝ} (θ : ℝ ≃o ℝ) (hφ : Function.Surjective φ)
     (hy : ∀ a, y'.step a = y.step (φ a)) (hz : ∀ b, z'.step b = z.step (ψ b))
@@ -74,8 +74,8 @@ private theorem stepIdentitySupIdentityEq {y' z' : A.M.F} {φ ψ : ℝ → ℝ} 
   exact supIdentity_10 (fun S => (A.pl ℓ).T.rel _ S)
     (fun b => A.realize ℓ (y.step b ⊓ z.step (θ c - b))) hφ
 
-private theorem scalarColumnImageEqIoc_2 (hδ : 0 < δ) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R) :
-    A.scalarColumnImage ℓ y z = δ * ∑ i ∈ Finset.Ioc (-(2 * ⌊R / δ⌋₊ : ℤ)) (2 * ⌊R / δ⌋₊),
+private theorem localBoxSumDefectEqIoc_2 (hδ : 0 < δ) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R) :
+    A.localBoxSumDefect ℓ y z = δ * ∑ i ∈ Finset.Ioc (-(2 * ⌊R / δ⌋₊ : ℤ)) (2 * ⌊R / δ⌋₊),
       ((convInProof ⌊R / δ⌋₊ (fun j => y.step (j * δ)) (fun j => z.step (j * δ)) i).adjoinEqTop ℓ).toReal := by
   have hY := hy.stepEqTop_3 hδ le_rfl
   have hZImpl := hz.stepEqTop_3 hδ le_rfl
@@ -109,30 +109,30 @@ private theorem convEqRel (hδ : 0 < δ) (hy : StepLogCondition y δ R) (hz : St
           j : ℤ) * δ))) := by
   rw [InrInlCondition_3.adjoinEqTop, convIdentity, convEqIcc, StepLogCondition.stepEqIcc hδ hy hz] <;> rfl
 
-theorem scalarColumnImageIdentity_6 (y z : A.M.F) (c c' : ℝ) : A.scalarColumnImage ℓ (y.shift c) (z.shift c') = A.scalarColumnImage ℓ y
+theorem localBoxSumDefectIdentity_6 (y z : A.M.F) (c c' : ℝ) : A.localBoxSumDefect ℓ (y.shift c) (z.shift c') = A.localBoxSumDefect ℓ y
     z := by
-  simp_rw [scalarColumnImageEqToReal, stepIdentitySupIdentityEq ℓ (OrderIso.subRight (c + c')) (OrderIso.subRight c).surjective
+  simp_rw [localBoxSumDefectEqToReal, stepIdentitySupIdentityEq ℓ (OrderIso.subRight (c + c')) (OrderIso.subRight c).surjective
       (L2Filtration.natAbsEqStep y c)
     (L2Filtration.natAbsEqStep z c') fun x a => show x - a - c' = x - (c + c') - (a - c) by ring]
   exact integral_sub_right_eq_self (fun x => (relGrpOver_9 ℓ y z x).toReal) (c + c')
 
-theorem scalarColumnImageIdentity_5 (ξ : ℝ≥0) (y z : A.M.F) : A.scalarColumnImage ℓ (ξ • y) (ξ • z) = ξ * A.scalarColumnImage ℓ y z := by
+theorem localBoxSumDefectIdentity_5 (ξ : ℝ≥0) (y z : A.M.F) : A.localBoxSumDefect ℓ (ξ • y) (ξ • z) = ξ * A.localBoxSumDefect ℓ y z := by
   rcases eq_or_ne ξ 0 with rfl | hξ
-  · simp [L2Filtration.arithmeticActionLeftMulMatrix, L2Filtration.evalIffEqConst, ← L2Filtration.constIdentity_2, scalarColumnImageEqIoc_2 ℓ one_pos StepLogCondition.aevalIff
+  · simp [L2Filtration.arithmeticActionLeftMulMatrix, L2Filtration.evalIffEqConst, ← L2Filtration.constIdentity_2, localBoxSumDefectEqIoc_2 ℓ one_pos StepLogCondition.aevalIff
       StepLogCondition.aevalIff]
   have hAevalIffEval : (0 : ℝ) < ξ := NNReal.coe_pos.2 (pos_iff_ne_zero.2 hξ)
-  simp_rw [scalarColumnImageEqToReal, stepIdentitySupIdentityEq ℓ (OrderIso.divRight₀ (ξ : ℝ) hAevalIffEval) (OrderIso.divRight₀ (ξ : ℝ)
+  simp_rw [localBoxSumDefectEqToReal, stepIdentitySupIdentityEq ℓ (OrderIso.divRight₀ (ξ : ℝ) hAevalIffEval) (OrderIso.divRight₀ (ξ : ℝ)
       hAevalIffEval).surjective
     (L2Filtration.stepBoundInProof hξ y) (L2Filtration.stepBoundInProof hξ z) fun x a => sub_div x a (ξ : ℝ)]
   refine (Measure.integral_comp_div (fun x => (relGrpOver_9 ℓ y z x).toReal) ξ).trans ?_
   rw [abs_of_pos hAevalIffEval, smul_eq_mul]
 
-theorem scalarColumnImageEqIoc (hδ : 0 < δ) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R) :
-    A.scalarColumnImage ℓ y z = δ * ∑ i ∈ Finset.Ioc (-(2 * ⌊R / δ⌋₊ : ℤ)) (2 * ⌊R / δ⌋₊),
+theorem localBoxSumDefectEqIoc (hδ : 0 < δ) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R) :
+    A.localBoxSumDefect ℓ y z = δ * ∑ i ∈ Finset.Ioc (-(2 * ⌊R / δ⌋₊ : ℤ)) (2 * ⌊R / δ⌋₊),
       ((A.pl ℓ).T.rel (A.realize ℓ ((y ⊞₂ z).step (i * δ)))
         ((Finset.Icc (-(⌊R / δ⌋₊ : ℤ)) ⌊R / δ⌋₊).sup fun j =>
           A.realize ℓ (y.step (j * δ) ⊓ z.step ((i - j : ℤ) * δ)))).toReal := by
-  simp only [scalarColumnImageEqIoc_2 ℓ hδ hy hz, convEqRel ℓ hδ hy hz]
+  simp only [localBoxSumDefectEqIoc_2 ℓ hδ hy hz, convEqRel ℓ hδ hy hz]
 end ArithmeticGaussianGeometry
 
 namespace ArakelovDegree
@@ -144,16 +144,16 @@ private theorem convGtStep (δ R : ℝ) (xEqZero : A.IsFiniteStepGenerated y) (s
     (convInProof ⌊R / δ⌋₊ (fun j => y.step (j * δ)) (fun j => z.step (j * δ)) i).ValuationCondition :=
   convValuationCondition d (fun j => ⟨xEqZero.2 _, subringInProof_8.2 _⟩) i
 
-private theorem hasSumGtScalarColumnImage (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz :
+private theorem hasSumGtLocalBoxSumDefect (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz :
     StepLogCondition z δ R)
     {w : Nat.Primes → ℝ} {c : ℝ} (hw : ∀ ℓ, |w ℓ| ≤ c * Real.log ℓ) :
-    HasSum (fun ℓ => w ℓ * A.scalarColumnImage ℓ y z) (δ * ∑ i ∈ Finset.Ioc (-(2 * ⌊R / δ⌋₊ : ℤ)) (2 * ⌊R / δ⌋₊),
+    HasSum (fun ℓ => w ℓ * A.localBoxSumDefect ℓ y z) (δ * ∑ i ∈ Finset.Ioc (-(2 * ⌊R / δ⌋₊ : ℤ)) (2 * ⌊R / δ⌋₊),
       ∑' ℓ, w ℓ * ((convInProof ⌊R / δ⌋₊ (fun j => y.step (j * δ)) (fun j => z.step (j * δ)) i).adjoinEqTop
           ℓ).toReal) := by
   convert (hasSum_sum (s := Finset.Ioc (-(2 * ⌊R / δ⌋₊ : ℤ)) (2 * ⌊R / δ⌋₊)) fun i _ =>
     ((convGtStep d δ R xEqZero subringInProof_8 i).fin.summableGtToReal hw).hasSum).mul_left δ using 1
   funext ℓ
-  simp only [scalarColumnImageEqIoc_2 ℓ hδ hy hz, Finset.mul_sum]
+  simp only [localBoxSumDefectEqIoc_2 ℓ hδ hy hz, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => by ring
 
 theorem relDistinct_13 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) 
@@ -165,8 +165,8 @@ theorem relDistinct_13 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (sub
 
 theorem summableGtLog_2 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) 
     (hz : StepLogCondition z δ R) :
-    Summable fun ℓ : Nat.Primes => Real.log ℓ * A.scalarColumnImage ℓ y z := by
-  exact (hasSumGtScalarColumnImage d hδ xEqZero subringInProof_8 hy hz (c := 1) fun ℓ => by
+    Summable fun ℓ : Nat.Primes => Real.log ℓ * A.localBoxSumDefect ℓ y z := by
+  exact (hasSumGtLocalBoxSumDefect d hδ xEqZero subringInProof_8 hy hz (c := 1) fun ℓ => by
     rw [one_mul, abs_of_nonneg (Real.log_natCast_nonneg _)]).summable
 
 theorem toRingHomEqFinrank (hδ : 0 < δ) (hR : δ ≤ R) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz :
@@ -176,7 +176,7 @@ theorem toRingHomEqFinrank (hδ : 0 < δ) (hR : δ ≤ R) (xEqZero : A.IsFiniteS
     (e : ℝ) (he : 0 ≤ e) (hχ : ∀ S S', A.IsStepGenerated S → A.IsStepGenerated S' →
       χ S + χ S' + ∑' ℓ, w ℓ * A.localJoinDefect ℓ S S' - e ≤ χ (S ⊔ S') + χ (S ⊓ S')) :
     δ * ∑ i ∈ Finset.Ioc (-(⌊R / δ⌋₊ : ℤ)) ⌊R / δ⌋₊, (χ (y.step (i * δ)) + χ (z.step (i * δ))) +
-        ∑' ℓ, w ℓ * A.scalarColumnImage ℓ y z - 24 * R * Real.log (2 * R / δ) * e ≤
+        ∑' ℓ, w ℓ * A.localBoxSumDefect ℓ y z - 24 * R * Real.log (2 * R / δ) * e ≤
       δ * ∑ i ∈ Finset.Ioc (-(2 * ⌊R / δ⌋₊ : ℤ)) (2 * ⌊R / δ⌋₊), χ ((y ⊞₂ z).step (i * δ)) := by
   obtain ⟨q, hq, hq'⟩ := mulLeLog ((one_le_div hδ).2 hR)
   have hY := hy.stepEqTop_3 hδ le_rfl
@@ -187,7 +187,7 @@ theorem toRingHomEqFinrank (hδ : 0 < δ) (hR : δ ≤ R) (xEqZero : A.IsFiniteS
       by
     rw [← mul_div_assoc]; field_simp
   simp only [NumberFieldFinrankCondition_10.conv] at key
-  simp only [StepLogCondition.stepEqIcc hδ hy hz, (hasSumGtScalarColumnImage d hδ xEqZero subringInProof_8 hy hz hw).tsum_eq]
+  simp only [StepLogCondition.stepEqIcc hδ hy hz, (hasSumGtLocalBoxSumDefect d hδ xEqZero subringInProof_8 hy hz hw).tsum_eq]
   linarith [mul_le_mul_of_nonneg_left key hδ.le, mul_le_mul_of_nonneg_right hq' (mul_nonneg hδ.le
       he)]
 

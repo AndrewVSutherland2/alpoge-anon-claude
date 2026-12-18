@@ -51,7 +51,7 @@ variable [W.IsDense]
 def outPrime (W : ResidueGaussianGeometry p) [W.IsDense] (ι : ℕ ↪ ℕ) : WeightedProjectiveModel p W.M where
   M₀ := W.M
   mass := W.mass
-  a := arithmeticActionImpl W ι
+  a := eventuallyFixingGLAction W ι
   X := rootIff_2 W ι
   B := (measurableSetEqIoc W.mass (rootIff_2 W ι)).some
   φ := SubmoduleSystem.Hom.idImpl _

@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -52,7 +52,7 @@ theorem lamMatrix (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {ω : Total
     w.lamInProof ω S n a fun α => w.submoduleInProof_5 β (X α) := by
   obtain ⟨hA, hcard, differentiableOnEqExp⟩ := hst
   obtain ⟨idealInProof_10, hIX⟩ := hX.1
-  refine ⟨fun α => hX.1.rootSharpMordellConjecture (fun o o' h => by
+  refine ⟨fun α => hX.1.of_isDeterminedBy (fun o o' h => by
     have h' : X α o = X α o' := congrFun h α
     simp only [PairMemDomUpperData.submoduleInProof_5, h']), hcard,
     fun P hP => ⟨(hA P hP).1, (hA P hP).2, differentiableOnEqExp P hP, ?_⟩⟩
@@ -96,4 +96,4 @@ theorem lamMatrix (w : PairMemDomUpperData L) {β : L ≃ₐ[ℚ] L} {ω : Total
           apply mul_le_mul_of_nonneg_left _ (inv_nonneg.2 hS0.le)
           nlinarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

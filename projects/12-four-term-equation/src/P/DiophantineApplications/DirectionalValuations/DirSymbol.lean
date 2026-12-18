@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace smallSwapBound
@@ -2172,7 +2172,7 @@ theorem hfullCharZero (hL : Loc) {K F : Type} [Field K] [IsAlgClosed K] [CharZer
     exact (pow_le_pow_iff_left₀ zero_le zero_le (by norm_num)).mp h
   have P0 : S.finsuppStrictBound (jjImpl D S.δ0 (u 1 / u 3) (u 2 / u 3)) ≤ m := hjk 0
   have colIdentityMemValuationSubring : S.finsuppStrictBound (jjImpl D S.δ0 (u 0 / u 3) (u 2 / u 3)) ≤ m := hjk 1
-  have BinaryPolynomialImpl : S.finsuppStrictBound (jjImpl D S.δ0 (u 1 / u 3) (u 0 / u 3)) ≤ m := hjk 2
+  have argumentInProof_136 : S.finsuppStrictBound (jjImpl D S.δ0 (u 1 / u 3) (u 0 / u 3)) ≤ m := hjk 2
   have subIff : S.finsuppStrictBound (jjImpl D S.δ0 (u 1 / u 0) (u 2 / u 0)) ≤ m := hjk 3
   have hMulMemAdjoin : ∀ a b c : Fin 4, S.finsuppStrictBound (jjImpl D S.δ0 (u a / u c) (u b / u c)) ≤ m →
       S.finsuppStrictBound (jjImpl D S.δ0 (u b / u c) (u a / u c)) ≤ m := by
@@ -2199,7 +2199,7 @@ theorem hfullCharZero (hL : Loc) {K F : Type} [Field K] [IsAlgClosed K] [CharZer
     rw [e3Impl]
     exact Valuation.map_add_le _ hd h
   have hP := dirNe
-    (P := fun a b c => S.finsuppStrictBound (jjImpl D S.δ0 (u a / u c) (u b / u c)) ≤ m) hMulMemAdjoin hcyImpl P0 colIdentityMemValuationSubring BinaryPolynomialImpl subIff
+    (P := fun a b c => S.finsuppStrictBound (jjImpl D S.δ0 (u a / u c) (u b / u c)) ≤ m) hMulMemAdjoin hcyImpl P0 colIdentityMemValuationSubring argumentInProof_136 subIff
   have hvImpl : ∀ i, (u ∘ σ) i ≠ 0 := fun i => hu.ne (σ i)
   have hlowImpl : S.finsuppStrictBound (prodMemF D S.δ0 q0 (u ∘ σ)) < m ^ 2 := by
     have hN' : ∀ i, ¬ CondSuccCondition D S.finsuppStrictBound (toFunInvFun i (u ∘ σ)) := fun i hN =>

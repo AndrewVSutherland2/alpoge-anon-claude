@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.HurwitzSystems.OrderAndNormalFormInputs
+import P.MilnorWoodMethod.HurwitzSystems.TranspositionSystemFacts
 
 noncomputable section
 
@@ -304,11 +304,11 @@ private theorem addIdentity_438 (hw : ForAllDataGenCondition) {ε : Fin (d + 2) 
     rw [this, h1]; push_cast; ring
 
 theorem hopenHanti_2 : CMFieldPropertiesCondition_4 := by
-  intro uniformMordellCountSharpEqRoot hoff hAevalEqPow d V _ _ ε v hEdgesIdentity hopen
-  have encardEuclideanGeometry := uniformMordellCountSharpEqRoot.normalFormInProof_3
-  have hw := uniformMordellCountSharpEqRoot.arithmeticCondition_4
-  have hc := uniformMordellCountSharpEqRoot.arithmeticCondition_13
-  have hres := uniformMordellCountSharpEqRoot.arithmeticCondition_22
+  intro argumentInProof_166 hoff hAevalEqPow d V _ _ ε v hEdgesIdentity hopen
+  have encardEuclideanGeometry := argumentInProof_166.normalFormInProof_3
+  have hw := argumentInProof_166.arithmeticCondition_4
+  have hc := argumentInProof_166.arithmeticCondition_13
+  have hres := argumentInProof_166.arithmeticCondition_22
   classical
   set H := subgroupMulAut hc ε
   obtain ⟨N, hanti, hN, hfix⟩ := hres d V ε H fun _ h => h

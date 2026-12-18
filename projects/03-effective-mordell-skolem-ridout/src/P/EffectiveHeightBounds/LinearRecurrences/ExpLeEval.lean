@@ -29,15 +29,15 @@ theorem expLeEval {A : ℕ → ℕ → ℕ → ℕ → ℕ} {C : ℕ → ℕ →
   let g : Fin (n + n * (k + 1)) → K := Fin.append α fun p =>
     (P (finProdFinEquiv.symm p).1).coeff (finProdFinEquiv.symm p).2
   set F : IntermediateField ℚ K := IntermediateField.adjoin ℚ (Set.range g) with hF
-  have constantHImpl : ∀ p, g p ∈ F := fun p => IntermediateField.subset_adjoin ℚ _ ⟨p, rfl⟩
+  have argumentInProof_140 : ∀ p, g p ∈ F := fun p => IntermediateField.subset_adjoin ℚ _ ⟨p, rfl⟩
   have hHjj_3 : ∀ i, α i ∈ F := fun i => by
-    have := constantHImpl (Fin.castAdd _ i)
+    have := argumentInProof_140 (Fin.castAdd _ i)
     simp only [g, Fin.append_left] at this
     exact this
   have hcF : ∀ i l, (P i).coeff l ∈ F := by
     intro i l
     by_cases hl : l ≤ k
-    · have := constantHImpl (Fin.natAdd n (finProdFinEquiv (i, ⟨l, Nat.lt_succ_of_le hl⟩)))
+    · have := argumentInProof_140 (Fin.natAdd n (finProdFinEquiv (i, ⟨l, Nat.lt_succ_of_le hl⟩)))
       simp only [g, Fin.append_right, Equiv.symm_apply_apply] at this
       exact this
     · rw [Polynomial.coeff_eq_zero_of_natDegree_lt ((hdegImpl i).trans_lt (not_le.mp hl))]
@@ -101,7 +101,7 @@ theorem expLeEval {A : ℕ → ℕ → ℕ → ℕ → ℕ} {C : ℕ → ℕ →
         _ = n * Real.log ((B : ℝ) + 1) := by simp
     have hPowEqHk : (n : ℝ) ≤ k := by exact_mod_cast hnk
     nlinarith
-  let equivFinInProof : Fin (n + n * (k + 1)) → F := fun p => ⟨g p, constantHImpl p⟩
+  let equivFinInProof : Fin (n + n * (k + 1)) → F := fun p => ⟨g p, argumentInProof_140 p⟩
   have htop : IntermediateField.adjoin ℚ (Set.range equivFinInProof) = ⊤ := by
     apply IntermediateField.map_injective F.val
     rw [IntermediateField.adjoin_map]

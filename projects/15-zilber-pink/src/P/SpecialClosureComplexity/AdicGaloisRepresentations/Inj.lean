@@ -1,5 +1,5 @@
 import P.PureShimuraVarieties.AdelicGaloisAction.ArithmeticAction
-import P.SpecialClosureComplexity.AdicRootDecompositions.RelativeInequalityAt
+import P.SpecialClosureComplexity.AdicRootDecompositions.StabilizerIndexBound
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.IsIntegralCast
 
 set_option autoImplicit false
@@ -26,7 +26,7 @@ theorem subringTotalDegree (h : subalgebraValuationSubring L S e) (s : SubringCo
   · obtain ⟨x, m, x0⟩ := (Submodule.ne_bot_iff _).1 d
     obtain ⟨y, rfl⟩ := l m
     rintro _ ⟨b, rfl⟩
-    exact h.min V (fun a u b v w => by rw [h.arithmeticActionImpl s (s.sub a u) w]; exact i a b v) _ m (h.eeImpl y) x0 b
+    exact h.min V (fun a u b v w => by rw [h.ad_apply_eq_ad_proj_apply s (s.sub a u) w]; exact i a b v) _ m (h.eeImpl y) x0 b
 theorem valuationLtOne_3 (p : ψ * e = ψ) {a b : MatrixMvPolynomialCondition n ℂ} (h : e *ᵥ a = e *ᵥ b) : ψ *ᵥ a = ψ *ᵥ b := by
   rw [← p, ← mulVec_mulVec, ← mulVec_mulVec, h]
 theorem inj (p : matrixInProof_9 L L' e e' ψ) (a : MatrixMvPolynomialCondition n ℂ) (h : ψ *ᵥ a = 0) : e *ᵥ a = 0 := by
@@ -65,7 +65,7 @@ theorem eqCommMulVecSmul {n : ℕ} {L : LieLattice n} {D : Dt} {W : CoeffConstan
     refine ⟨a₀, w, (p.2.2.2.2 a₀).trans (ext_iff_mulVec.2 fun x => ?_)⟩
     obtain ⟨y, u⟩ := p.2.2.2.1.le ⟨x, rfl⟩
     rw [← mulVec_mulVec, ← mulVec_mulVec, show ψ *ᵥ a₀ = e' *ᵥ linearMapCompLeft D.n (zeroLocusGt a) from w, ← show e' *ᵥ y = ψ *ᵥ x from u]
-    refine (f.arithmeticActionImpl s (s.sub _ (qParamIff m)) (f.eeImpl y)).symm.trans (congrArg (· *ᵥ _) (Matrix.ext fun i j => ?_))
+    refine (f.ad_apply_eq_ad_proj_apply s (s.sub _ (qParamIff m)) (f.eeImpl y)).symm.trans (congrArg (· *ᵥ _) (Matrix.ext fun i j => ?_))
     simp [ad, Matrix.sum_apply, linearMapCompLeft, zeroLocusGt, -zsmul_eq_mul]
   have h3 : ∀ a b, IsIntegral ℤ (((q * N ^ 2 : ℕ) : ℂ) * lamNeZero_2 D.L (linearMapCompLeft D.n (zeroLocusGt a)) (e' *ᵥ linearMapCompLeft D.n (zeroLocusGt b))) := fun a b => by
     obtain ⟨a₀, a1, a2⟩ := h2 _ (isUnitInProof_122 a)

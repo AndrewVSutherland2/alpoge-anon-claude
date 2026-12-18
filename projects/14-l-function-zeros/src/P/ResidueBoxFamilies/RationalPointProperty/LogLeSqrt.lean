@@ -66,11 +66,11 @@ theorem logLeSqrt_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
   have listHeightLog : 0 < h := hS.hh
   have hhT : 1 ≤ h * sc.T := by
     have h1 : 1 ≤ sc.T ^ c := one_le_pow₀ (by linarith [sc.tEqLeSelfPowLe])
-    have h2 : sc.T ^ c ≤ h := hS.isDedekindDomainNeIsIntegral.hPowLeH
+    have h2 : sc.T ^ c ≤ h := hS.scales.hPowLeH
     nlinarith [sc.tEqLeSelfPowLe]
   have hLogHeightIdentity_2 : 10 * h ≤ sc.Y := by
     have h1 : h * sc.T ≤ (h * sc.T) ^ c := le_self_pow₀ hhT (by omega)
-    have h2 : (h * sc.T) ^ c ≤ sc.lo := hS.isDedekindDomainNeIsIntegral.mulBoundInProof_2
+    have h2 : (h * sc.T) ^ c ≤ sc.lo := hS.scales.mulBoundInProof_2
     have h3 : sc.lo ≤ sc.Y := sc.logLe_2
     nlinarith [sc.tEqLeSelfPowLe]
   have hLamIdentity_3 : sc.Y ^ (3 * sc.n) ≤ (2 : ℝ) ^ e := by
@@ -87,7 +87,7 @@ theorem logLeSqrt_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
           exact hLogHeightIdentity_2.trans hPowEqLeSelfPow_69
       _ = sc.Y ^ (3 * sc.n) := by rw [← pow_add]; ring_nf
       _ ≤ (2 : ℝ) ^ e := hLamIdentity_3
-  have hτ : sc.T * h⁻¹ ≤ sc.τ := hS.isDedekindDomainNeIsIntegral.hMulBound_3
+  have hτ : sc.T * h⁻¹ ≤ sc.τ := hS.scales.hMulBound_3
   have hQ' : ∀ α : matrixInProof_2 κ m, 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * (((fun _ : matrixInProof_2 κ m => 2 ^ e) α : ℕ) : ℝ) := by
     intro α
     push_cast
@@ -115,7 +115,7 @@ theorem logLeSqrt_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
     linarith
   have hE := ShiftedCoefficientFamilies.coeffConditionFam (w := w) (Φ := Fin κ) (r := m) (Q := fun _ => q)
     (Q' := fun _ => 2 ^ e) hS.subfieldIdentity_2 v hvv 0 (padicIntDistinct v) hρ (g := fun α => a α.1) (fun α => J₀ α.1) hQ' differentiableOnEqExp hnm
-  refine ArtinLSeries.CutOutInWeightImpl.MeasureTheoryMonoTheory.coeffCondition_4 hE ?_
+  refine ArtinLSeries.ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4 hE ?_
   have hϖ : (0 : ℝ) < (toNNRealInProof_12 h : ℝ) := by
     simp only [toNNRealInProof_12, Real.coe_toNNReal _ (by positivity : (0 : ℝ) ≤ 2 / 5 * h)]
     positivity

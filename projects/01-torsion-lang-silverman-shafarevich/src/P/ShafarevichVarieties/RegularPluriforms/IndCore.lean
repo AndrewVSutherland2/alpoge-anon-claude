@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.RegularPluriforms.TangentTangentSmoothHypersurfaces
-import P.ShafarevichVarieties.RegularPluriforms.ProveClosedDistanceConstraints2
+import P.ShafarevichVarieties.RegularPluriforms.ExistsIsAlgClosedIsTranscendenceBasis
 import P.ShafarevichVarieties.RegularPluriforms.FieldRangeEqTopTopUnique
 import P.ShafarevichVarieties.AffinePatches.AlgebraicIndependentDerivation
 import P.ShafarevichVarieties.SmallHeightTwists.AlgebraicClosureExistsDegreeEqOfMemLifts
@@ -56,7 +56,7 @@ theorem rangeEqIdeal (eeImpl : ProjectiveVarietiesCondition_10) (sp : Spec) (com
         (O.comap (algebraMap K Ω)).valuation z = 1} τ π := by
   obtain rfl : inst = DivisionRing.toRatAlgebra := Subsingleton.elim _ _
   have := IsAlgClosure.isAlgClosed K (K := Ω)
-  obtain ⟨E, τ', _, hE, tb, hPowIdentity_20⟩ := proveClosedDistanceConstraints (τ := algebraMap K Ω ∘ τ) (ind.map' (f := IsScalarTower.toAlgHom ℚ K Ω) (algebraMap K Ω).injective)
+  obtain ⟨E, τ', _, hE, tb, hPowIdentity_20⟩ := exists_isAlgClosed_isTranscendenceBasis (τ := algebraMap K Ω ∘ τ) (ind.map' (f := IsScalarTower.toAlgHom ℚ K Ω) (algebraMap K Ω).injective)
   obtain ⟨l₀, n0⟩ := Function.ne_iff.1 pt.1.1
   have t1 := genIdentity valuationEqMatrix.1 valuationEqMatrix.2.1 (CardCondition_7.idealEqLog n0 pt.2)
   have lamGt_3 := valuationEqMatrix.2.2.trans tr

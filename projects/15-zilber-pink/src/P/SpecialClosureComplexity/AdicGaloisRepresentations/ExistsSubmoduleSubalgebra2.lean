@@ -8,19 +8,19 @@ namespace PureShimura.GaloisRepresentations.MvPowerSeriesMonomialCondition
 open Matrix NumberField Module L AdicIndexBounds.NormNatCastEqOneIffPadicTheory B Filter Topology
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof MatrixTranslateIsSymmPhaseCases)
 open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition SubalgebraNumberFieldCondition ModelSequenceOfBlowupsCondition_2)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open SpecialClosureComplexity.R (valuationLeOne_6 normLeHeight coeffLeCard integralBoundLeLinearMap integralBoundBound integralBoundMembership qParamIff matrixIdentity_62 colIdentity_2 matrixIdentity_94)
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open PureShimura.LT (linearMapCompLeft algebraMapIdentity_14 algebraMapMapMulVecEq)
 open InvariantKernel (matrixInProof_8)
 open scoped IntermediateField
-theorem existsSubmoduleSubalgebra_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {S : EvenAevalIdentityValuationData} (fullCondition_65 : NumberFieldMatrixCondition) (mk : SubalgebraPrimeCondition_3) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (uniformBoundsArtinLSeries : subgroupInProof_6.N.ArtinLSeriesImpl S) {mm : ℕ} {D U₀ D' factInProof_3} (memSupportIffCoeffSum : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D c)
+theorem existsSubmoduleSubalgebra_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {S : EvenAevalIdentityValuationData} (fullCondition_65 : NumberFieldMatrixCondition) (mk : SubalgebraPrimeCondition_3) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (argumentInProof_164 : subgroupInProof_6.N.ArtinLSeriesImpl S) {mm : ℕ} {D U₀ D' factInProof_3} (memSupportIffCoeffSum : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D c)
     (mf' : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D' c) (polynomialIdentityLog : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt_2 S D D' c) (factorialBoundFactorial_2 : ∃ N ≤ submoduleInProof_30, ∃ ζ, PureShimuraBounds.IsAlgebraicSubringCondition submoduleInProof_30 ζ ∧ ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt S D U₀ c N ζ)
     (hSubmoduleBound_6 : ∃ N ≤ submoduleInProof_30, ∃ ζ, PureShimuraBounds.IsAlgebraicSubringCondition submoduleInProof_30 ζ ∧ ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt S D' factInProof_3 c N ζ) {f n₀ : ℕ} (_ : n₀ ≤ submoduleInProof_30)
     (factorialBoundCut : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.evalGtSel S D U₀ mm c n₀) (valuationBound_5 : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.selMinpolyIdentity S D mm f c) (out : PureShimuraBounds.ValInvImpTheory.selMinpolyIdentity_2 S D D' mm 1) : ∃ c ≤ PureShimuraBounds.A 70 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.subalgebraInProof_45 S D D' U₀ factInProof_3 f c := by
   obtain ⟨a, _, n0, prodEqZero⟩ := factorialBoundCut
   obtain ⟨N₀, inlInr_2, natDegreeBound, c, _, h⟩ := existsSubmoduleSubalgebra_2 factorialBoundIdentity fullCondition_65 mk pxImpl memSupportIffCoeffSum mf' polynomialIdentityLog factorialBoundFactorial_2 hSubmoduleBound_6 (a := 1 * a + (1 + 1 + 1) + 1) (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity) ‹_› n0
-  obtain ⟨_, st⟩ := uniformBoundsArtinLSeries D
+  obtain ⟨_, st⟩ := argumentInProof_164 D
   obtain ⟨b, _, supportEqUpdate⟩ := valuationBound_5
   obtain ⟨o, _, addBoundMinpolyIdentity⟩ : ∃ o ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.selMinpolyIdentity_2 S D D' mm o := ⟨1, le_trans (by decide) factorialBoundIdentity, out⟩
   obtain ⟨g, hg⟩ : ∃ g, g = c + (1 + c + 1) * a + 1 := ⟨_, rfl⟩
@@ -34,7 +34,7 @@ theorem existsSubmoduleSubalgebra_3 {submoduleInProof_30 : ℕ} (factorialBoundI
   obtain ⟨k', R, R', l, j, subringInProof_24⟩ := h y hy y' hy' k η k₁ r₁ i q i' q' f1 u
   have hValuePos_3 := q.1
   have d0 : (0 : ℝ) ≤ finrank ℚ k := Nat.cast_nonneg _
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   have l1 := Real.log_natCast_nonneg r
   have l2Impl : 0 ≤ Real.log |(discr F : ℝ)| := (Real.log_intCast_nonneg _).trans_eq (Real.log_abs _).symm
   generalize hY : finrank ℚ k + η + B + 2 + Real.log |(discr F : ℝ)| + Real.log r = Y

@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.TowerConstants.TowerConstantsLamIdentity
 import P.AbcPolynomialMethod.TowerConstants.SizeHeight
 
 namespace Arithmetic.AllDegreesForm.KeepKeepData
-open E E.LamIdentityAbcStatementCondition modularFormCard Arithmetic.BinaryForms BinaryForms.MonicCondition NumberField
+open E E.ConstantTowerBounds modularFormCard Arithmetic.BinaryForms BinaryForms.MonicCondition NumberField
 open AbcStatement (tower)
 
 open SubIffFamCondition_2 (belowInProof_4 belowInProof_7)

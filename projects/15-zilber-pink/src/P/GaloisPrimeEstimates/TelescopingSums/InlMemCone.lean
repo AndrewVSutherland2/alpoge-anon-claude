@@ -25,7 +25,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -233,4 +233,4 @@ theorem inlMemCone (hH : NeZeroMeasurableConditionCondition L) (hR : PrimesCardC
           2 * ZeroFreeHalfPlane.binEntropyBound (sc'.τ / 4) sc'.T * (radius (w.pderivIdentity J₁ X) + radius (w.pderivIdentity J' X')) := htrImpl
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

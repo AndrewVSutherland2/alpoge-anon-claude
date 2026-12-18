@@ -296,7 +296,7 @@ theorem existsFlat_3 (F : Flat) (h : F.IsPositivelyHomogeneous) : ∃ G : Flat, 
   have hsmulImpl : ∀ (t : ℝ) p, σ (t • p) = t • σ p := fun t p => by
     ext i
     fin_cases i <;> simp [σ]
-  refine ⟨⟨F.toTensorValuation.comapSubmodule σ, fun p q => by rw [TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist, hdist]⟩, fun x t ht => ?_, fun _ => rfl⟩
+  refine ⟨⟨F.toTensorValuation.comap σ, fun p q => by rw [TensorValuation.comapIdentity_4, F.d_eq_dist, hdist]⟩, fun x t ht => ?_, fun _ => rfl⟩
   have hx := h { x with y := fun v => σ (x.y v) } t ht
   simp only [← hsmulImpl] at hx
   exact hx

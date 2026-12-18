@@ -240,7 +240,7 @@ def ArithmeticCondition_349 : Prop := ValuationSubmoduleCondition_5 → Valuatio
 
 def ArithmeticCondition_405 : Prop := ValuationMatrixCondition_3 → ValuationSubmoduleCondition_9 → ValuationSubmoduleCondition_4
 
-def AbcStatementRelativeInequalityAt_2 : Prop := IsGaloisCondition
+def ExistsFiniteGaloisAbove : Prop := IsGaloisCondition
 
 def ArithmeticConditionCondition_74 : Prop := ArithmeticCondition_520
 
@@ -314,7 +314,7 @@ structure CommonInterLevelVData : Prop where
   arithmeticCondition_112 : ArithmeticCondition_559
   arithmeticCondition_76 : ArithmeticCondition_349
   arithmeticCondition_95 : ArithmeticCondition_405
-  level : AbcStatementRelativeInequalityAt_2
+  level : ExistsFiniteGaloisAbove
   move : ArithmeticConditionCondition_74
   extend : FamIndepCondition
   restr : PlaceConditionCondition_7

@@ -40,7 +40,7 @@ theorem aevalIdentityIdentity_3 (g : stableGLModPow p m) (v : VectorModPow p m) 
   rw [valuationStrictBound, Submodule.map_span, Set.image_singleton]; rfl
 
 omit [Fact p.Prime] in
-theorem finsuppSingle_20 {a : ℕ} {v : VectorModPow p m} (hvImpl : v a = 0) : ConstantHAbcStatementCondition (Finsupp.single a 1) (aevalIdentity_2 v) := by
+theorem finsuppSingle_20 {a : ℕ} {v : VectorModPow p m} (hvImpl : v a = 0) : IsHomogeneous (Finsupp.single a 1) (aevalIdentity_2 v) := by
   have h : aevalIdentity_2 v ≤ subringInProof_44 p m (Finsupp.single a 1) 0 := by
     rw [Submodule.span_singleton_le_iff_mem, valueEqZero_110]
     intro l hl

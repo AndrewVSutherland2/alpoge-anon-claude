@@ -45,7 +45,7 @@ theorem heightOneSpectrumEqAsIdeal {A B : Subalgebra k K} (hAB : A ≤ B) [Algeb
     rw [h1] at hy
     exact h2 hy
 
-theorem conductorImpl {A B : Subalgebra k K} (W : ValuationSubring K) (hAB : A ≤ B)
+theorem exists_valuation_eq_one_and_mul_mem {A B : Subalgebra k K} (W : ValuationSubring K) (hAB : A ≤ B)
     (hBMemW : ∀ b ∈ B, b ∈ W) [Algebra.FiniteType k B] (hint : ∀ b ∈ B, IsIntegral A b)
     (p₁ p₂ : A) (h₁ : W.valuation (p₁ : K) < 1) (h₂ : W.valuation (p₂ : K) < 1)
     (hcov : ∀ b ∈ B, ∃ a ∈ A, ∃ β ∈ B, ∃ γ ∈ B, b = a + p₁ * β + p₂ * γ) :
@@ -365,7 +365,7 @@ theorem rangeEqIdeal (aevalSubalgebraCoe_3 : TranscendentalElimConditionConditio
     Algebra.adjoin_mono hst (aeval_mem_adjoin_singleton k t)
   have hA2 : hx ∈ Algebra.adjoin k {t, x} :=
     hxdef ▸ Algebra.adjoin_mono hsx (aeval_mem_adjoin_singleton k x)
-  obtain ⟨u, hMem_23, hu1, hubImpl⟩ := conductorImpl W hAB hBMemW hint ⟨spaceInProof_36, hA1⟩ ⟨hx, hA2⟩ hValuationEqBy_66 hValuationEqBy_47 (by
+  obtain ⟨u, hMem_23, hu1, hubImpl⟩ := exists_valuation_eq_one_and_mul_mem W hAB hBMemW hint ⟨spaceInProof_36, hA1⟩ ⟨hx, hA2⟩ hValuationEqBy_66 hValuationEqBy_47 (by
     intro b hb
     obtain ⟨p, hp⟩ := hgen (Ideal.Quotient.mk Q ⟨b, hb⟩)
     have hq : W.valuation (b - aeval x p) < 1 := by

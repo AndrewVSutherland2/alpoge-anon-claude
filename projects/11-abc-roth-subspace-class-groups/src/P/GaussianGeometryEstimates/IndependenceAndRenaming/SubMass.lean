@@ -38,7 +38,7 @@ private theorem SubGenBotBotMemCases.existsBothSub {A : GaussianGeometry K} {ι 
   | comap t _ a => exact a.imp fun _ a => .comap t a
 
 private theorem disjointEqValuationBound (A : GaussianGeometry K) (prod : IndependentRanksMultiply PartitionPath.IsFinitelySupportedFiltration A.F) {y : A.M.F}
-    (fin : (Set.range y.step).Finite) (uniformMordellCountSharpEqRoot : ∀ a, A.IsStepGenerated (y.step a)) (mean : y.firstMoment = 0)
+    (fin : (Set.range y.step).Finite) (argumentInProof_166 : ∀ a, A.IsStepGenerated (y.step a)) (mean : y.firstMoment = 0)
     (N : Finset MixedAlphabetIndex) :
     ∃ (g : renamingGroup MixedAlphabetIndex) (I I' : Finset MixedAlphabetIndex), N ⊆ I ∧ Disjoint I I' ∧ (coordinatePartition I).move g.1 = coordinatePartition I' ∧
       dist y (A.actFiltration g y) ^ 2 = 2 * radius y ^ 2 := by
@@ -46,7 +46,7 @@ private theorem disjointEqValuationBound (A : GaussianGeometry K) (prod : Indepe
   set I := fin.toFinset.biUnion J ∪ N
   obtain ⟨I', g, hd, -, hSetoid_3, hSdiffSubsetIdentity⟩ := KerMkEqBijectiveOfFiniteTheory.disjointEqMove I
   have on : ∀ a, SubmoduleSystemCondition A I (y.step a) := fun a =>
-    (hJImpl _ (uniformMordellCountSharpEqRoot a)).mono ((Finset.subset_biUnion_of_mem J (fin.mem_toFinset.2 ⟨a, rfl⟩)).trans
+    (hJImpl _ (argumentInProof_166 a)).mono ((Finset.subset_biUnion_of_mem J (fin.mem_toFinset.2 ⟨a, rfl⟩)).trans
       Finset.subset_union_left)
   have hcovInProof : ∀ a, SubmoduleSystemCondition A I' ((A.actFiltration g y).step a) := fun a =>
     (A.act.hom g).matrixNeNatAbs (𝒰 := stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration A.F _) (fun _ ⟨x, b, hx, hI, e⟩ =>

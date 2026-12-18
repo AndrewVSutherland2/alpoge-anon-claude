@@ -10,8 +10,8 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LogZeroIsGaloisTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LogZeroIsGaloisTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -216,4 +216,4 @@ theorem castSuccEqMatrix (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCon
     linarith only [h1, h2, h3, realInProof_48]
   exact cardBound_216 w E hT hXBound_3 isometryInProof_8 hCardLeR numInProof_5 logInProof_157 hAlgebraMapLeT hComputableGt hΛ
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LogZeroIsGaloisTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LogZeroIsGaloisTheory

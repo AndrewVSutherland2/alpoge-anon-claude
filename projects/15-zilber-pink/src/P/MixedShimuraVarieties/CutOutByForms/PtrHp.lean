@@ -9,7 +9,7 @@ noncomputable section
 namespace MixedShimuraBounds
 open MixedShimura PureShimura PureShimura.L MixedShimura.SubmoduleFinAttributeCandData SiegelModularVarieties.F MixedShimura.FinModelModelPData MvPolynomial Module Matrix
 open SiegelModularVarieties (IdealIndRenameBindData)
-open PureShimuraBounds (ContainsSpecialLinearImpl IsAlgebraicSubringCondition mvPowerSeries_3 casesZero)
+open PureShimuraBounds (IsLarge IsAlgebraicSubringCondition mvPowerSeries_3 casesZero)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 theorem submoduleSubmoduleLtMinpoly_2 (x : LieCanonicalHeightsAddBoundGraphData) (oneLtLog : AdelicGaloisAction.MvPolynomialSubgroupCondition) {D : Dt} {c N' : ℕ} (hN : ∀ (U V : CoeffConstantZeroCondition D.n) y, D.SubSubmoduleCondition U y → D.SubSubmoduleCondition V y → D.SubSubmoduleCondition (U ⊔ V) y →

@@ -23,7 +23,7 @@ theorem zModEqE {s : Sc} (B : Box q q') {E₀ : MixedSampleSpace → ZMod m} (h�
   have locInProof_4 : Loc B.Y := ⟨_, dependsOnCoord _ _⟩
   have unit : Indep E₀ fun _ => () := ⟨h₀.1.1, ⟨∅, fun _ _ _ => rfl⟩, fun c z => by simp [eventProbability]⟩
   obtain ⟨E, U, hd, hE, -, isOpenMemTarget, submoduleZMod⟩ := disjointBound (V := submoduleInProof_2 m (lieLeNorm B.Y))
-    (locInProof_4.rootSharpMordellConjecture fun _ _ e => by simp only [submoduleInProof_2, lieLeNorm, e]) h₀.1 unit B.I
+    (locInProof_4.of_isDeterminedBy fun _ _ e => by simp only [submoduleInProof_2, lieLeNorm, e]) h₀.1 unit B.I
   have hAdjoinIdentity : IsDeterminedBy E (pairVariables B.Y (submoduleSize U)) := fun _ _ e => submoduleZMod _ _ <| by
     simp only [pairVariables, submoduleInProof_2, lieLeNorm, (Prod.mk.inj e).1, (Prod.mk.inj e).2]
   refine ⟨E, ⟨hE, isOpenMemTarget.trans h₀.2⟩, ?_, fun v => locEqZ hAdjoinIdentity (funext fun ω => Prod.ext
@@ -71,7 +71,7 @@ theorem zModLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀ᶠ 
     _ ≤ s.J⁻¹ ^ 3 := mul_le_of_le_one_right (by positivity) (by rw [← div_eq_mul_inv, div_le_one]        <;> linarith)
 
 theorem distBound_63 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership), ∀ j < n, ∀ L L', IsUniformLocal L → IsUniformLocal L' → eventProbability (fun ω => L ω ≠ L' ω) ≤ s.J⁻¹ ^ 3 →
+    (T : DigitLevelRules W n s.lam s.subringMembership), ∀ j < n, ∀ L L', IsUniformLocal L → IsUniformLocal L' → eventProbability (fun ω => L ω ≠ L' ω) ≤ s.J⁻¹ ^ 3 →
     dist (T.q j L) (T.q j L') ≤ 1 := by
   filter_upwards [nLeLam 2, logBound_50 n C₀, lamBound_16, cLeLam 8, cBound 2] with s binEntropyBound log ⟨_, hi⟩ hl hJImpl p W _
     T j hj L L' hL hL' h
@@ -87,7 +87,7 @@ theorem distBound_63 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submod
   nlinarith
 
 theorem distBound_64 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam s.subringMembership), ∀ j < n, ∀ a : ℝ≥0, s.lam * s.t ≤ a → a ≤ s.lam ^ 17 → ∀ E₁ E₂ c, IsUniformLocal (pairVariables E₁ E₂) →
+    (T : DigitLevelRules W n s.lam s.subringMembership), ∀ j < n, ∀ a : ℝ≥0, s.lam * s.t ≤ a → a ≤ s.lam ^ 17 → ∀ E₁ E₂ c, IsUniformLocal (pairVariables E₁ E₂) →
     dist (polynomialInProof_2 T j E₁ E₂ c) ((polynomialInProof_2 T j E₁ E₂ c).truncate a) ≤ s.tiImpl 17 := by
   filter_upwards [distBound_23 17, lamBound_16, lamBound_2, evalEqDep (1600 * (n + 1))] with s clip ⟨hw, hi⟩ ⟨h2, hl, _⟩ ht p W _
     T j hj a ha ha' E₁ E₂ c hE

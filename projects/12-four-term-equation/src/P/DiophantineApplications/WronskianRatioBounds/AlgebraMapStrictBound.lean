@@ -2,7 +2,7 @@ import P.DiophantineApplications.FourTermFunctionFields.ZeroLeDrop
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields.DropZeroLeTheory
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven Equiv
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven Equiv
 
 variable {K F : Type} [Field K] [Field F] [CharZero F] [Algebra K F] {D : Derivation K F F} {v : Valuation F Γ}
   {b : Fin 4 → F} {κ t : F}

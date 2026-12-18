@@ -45,9 +45,9 @@ theorem eEqAdjoin (s : Finset dualNumber) (n : ℕ) (cm : ∀ E ∈ s, Lie.Finit
 end PureShimura.Top.TopAdjoinIUnionTheory
 namespace PureShimura.HeckeFrobenius.MapComapEqMapInjectiveOfInjectiveTheory
 open Matrix Module PureShimura.L PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.hMulEqZero_9 PureShimura.Top.MulVecNegTopTheory Submodule
-open matrixInProof_3 (ValuationPrimesFinrankCondition ContainsSpecialLinearImpl)
+open matrixInProof_3 (ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian)
 set_option maxSynthPendingDepth 3 in
-theorem comapCast (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) {D : Dt} {c 𝔱 U} (b : ContainsSpecialLinearImpl D c 𝔱) (r : ValuationPrimesFinrankCondition c 𝔱 U) {D₁ : Dt} {φ : PrimrecConstCondition D.n D₁.n ℤ}
+theorem comapCast (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) {D : Dt} {c 𝔱 U} (b : IsAdaptedMaximalAbelian D c 𝔱) (r : ValuationPrimesFinrankCondition c 𝔱 U) {D₁ : Dt} {φ : PrimrecConstCondition D.n D₁.n ℤ}
     (inj : Function.Injective φ.mulVec) (hom : ∀ x, φ * ad D₁.L ℤ x = ad D.L ℤ (φ *ᵥ x) * φ) (la : ∀ x, zeroLocusGt x ∈ U ↔ ∃ x₁, x = φ *ᵥ x₁)
     (z : ad D.L ℝ (c - φ.map Int.cast *ᵥ D₁.y₀) * φ.map (Int.cast : ℤ → ℝ) = 0) :
     IntermediateFieldSubmoduleMatrixData c 𝔱 U D₁ (𝔱.comap (φ.map Int.cast).mulVecLin) φ (c - φ.map Int.cast *ᵥ D₁.y₀) := by

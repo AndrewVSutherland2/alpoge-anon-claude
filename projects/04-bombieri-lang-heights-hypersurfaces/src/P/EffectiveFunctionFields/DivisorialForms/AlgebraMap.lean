@@ -73,7 +73,7 @@ theorem valuationConditionCone (rpowNonneg_2 : ScaleAlgebraMapCondition) {Q : Sy
     (hw : O.valuation (R.u * algebraMap X.K R.Ω a) = 1) {z : Fin Q.r × (Fin Q.N → X.K)}
     (hz : z ∈ Q.formsImpl x) (hint : ∀ p, algebraMap X.K R.Ω (Q.evalIff a⁻¹ z.2 p) ∈ O) {l : Fin Q.q}
     (hδ : O.valuation (algebraMap X.K R.Ω (aeval (Q.evalIff a⁻¹ z.2) (Q.δ z.1 l))) = 1) :
-    Q.ValuationCondition (Q.coneImpl R x) O := by
+    Q.ValuationCondition (Q.genericWeightedScaling R x) O := by
   set ρ := algebraMap X.K R.Ω with hρ
   have hu0 : R.u ≠ 0 := R.free.ne_zero
   have hμ : ρ a⁻¹ ≠ 0 := by simp [ha]
@@ -110,7 +110,7 @@ theorem valuationConditionCone (rpowNonneg_2 : ScaleAlgebraMapCondition) {Q : Sy
     exact hl'
 
 theorem yMemSubfield {Q : System} {n : ℕ} {X : submoduleInProof_4 n} (R : SubmoduleMatrixCondition_3 X) (x : Fin Q.N → X.K) {a : X.K}
-    (ha : a ≠ 0) (S : Set X.K) (hS : ∀ p, Q.evalIff a⁻¹ x p ∈ S) : ∀ y ∈ gen (Q.coneImpl R x),
+    (ha : a ≠ 0) (S : Set X.K) (hS : ∀ p, Q.evalIff a⁻¹ x p ∈ S) : ∀ y ∈ gen (Q.genericWeightedScaling R x),
       y ∈ Subfield.closure (insert (R.u * algebraMap X.K R.Ω a) (algebraMap X.K R.Ω '' S)) := by
   intro y hy
   rw [← IntermediateField.mem_toSubfield, IntermediateField.adjoin_toSubfield] at hy
@@ -126,7 +126,7 @@ theorem yMemSubfield {Q : System} {n : ℕ} {X : submoduleInProof_4 n} (R : Subm
       (Subfield.subset_closure (Set.mem_insert_of_mem _ (Set.mem_image_of_mem _ (hS p))))
     rw [SetLike.mem_coe]
     convert hmem using 1
-    simp only [System.coneImpl, System.evalIff, Function.comp_apply, map_mul, map_zpow₀, map_inv₀,
+    simp only [System.genericWeightedScaling, System.evalIff, Function.comp_apply, map_mul, map_zpow₀, map_inv₀,
       mul_zpow, inv_zpow]
     field_simp
 
@@ -145,7 +145,7 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
   obtain ⟨f, hFamElim, rEqZero, hFMemO⟩ := hclosedInProof_3 Q n c j (n + 5) X R x logHeightInProof_12 hRootInProof_4 coeIInf
   obtain ⟨hSystem_15, hPowEqPowLePowRight_14, lamInProof_81⟩ := rpowNonneg_2 Q X.K R.Ω ρ x R.u logHeightInProof_12 hptImpl hu0
   obtain ⟨-, -, hSystem_19⟩ := lamInProof_81 splitsMinpoly
-  have hcone : Q.coneImpl R x = Q.evalIff R.u (ρ ∘ x) := rfl
+  have hcone : Q.genericWeightedScaling R x = Q.evalIff R.u (ρ ∘ x) := rfl
   have hSystemIdentity : Q.pow x p₀ = 1 := by simp [System.pow, hSystem_9, hAlgebraMapNeMapNeZero_7]
   set g := R.u ^ (J + (n + 5) * Q.W) * f with hg
   have lamInProof_78 : ∀ O : ValuationSubring R.Ω, (∀ a, ρ a ∈ O) →
@@ -168,20 +168,20 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
         ⟨(Q.base, x), hbase, fun p => ValuationSubring.mem_comap.2 (hO _), l, ?_⟩
       exact algebraMapInProof_50.valuationEqOne _ (ValuationSubring.mem_comap.2 (hO _))
         (ValuationSubring.mem_comap.2 (hO _)) hl
-    have hBuImpl : Q.BelowInProof (Q.coneImpl R x) O R.u := by
+    have hBuImpl : Q.BelowInProof (Q.genericWeightedScaling R x) O R.u := by
       have h := hSystem_19 O 1 hordle
       rw [map_one, mul_one] at h
       exact h
     have hΛ : O.valuation (eNNReal_2 R.D ξ) ≤ 1 := (O.valuation_le_one_iff _).2 hBoundaryEqCanonicalHeights
-    have hpc : ∀ q, O.valuation (Q.pow (Q.coneImpl R x) q) ≤ O.valuation R.u ^ Q.W := by
+    have hpc : ∀ q, O.valuation (Q.pow (Q.genericWeightedScaling R x) q) ≤ O.valuation R.u ^ Q.W := by
       intro q
       rw [hcone, hPowEqPowLePowRight_14, map_mul, map_pow]
       exact mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 (hO _))
-    have hg1 : ∀ B, 1 ≤ B → (∀ q, O.valuation (Q.pow (Q.coneImpl R x) q) ≤ B) →
+    have hg1 : ∀ B, 1 ≤ B → (∀ q, O.valuation (Q.pow (Q.genericWeightedScaling R x) q) ≤ B) →
         O.valuation g ≤ B ^ (n + 3) := by
       intro B hB1 padicNormInProof
       have h := hξ R.u hBuImpl B hB1 padicNormInProof p₀
-      have hidImpl : R.u ^ J * (Q.pow (Q.coneImpl R x) p₀ ^ (n + 5) * f) = g := by
+      have hidImpl : R.u ^ J * (Q.pow (Q.genericWeightedScaling R x) p₀ ^ (n + 5) * f) = g := by
         rw [hcone, hPowEqPowLePowRight_14, hSystemIdentity, map_one, mul_one, hg]
         ring
       rw [hidImpl] at h
@@ -232,9 +232,9 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
       field_simp
     rw [h, boundedDegree_141]
   have core : ∀ (a : X.K) (O' : ValuationSubring R.Ω), a ≠ 0 → (∀ q : ℚ, (q : R.Ω) ∈ O') →
-      ContinuousOnPtsCondition X.K O' (R.u * ρ a) → Q.BelowInProof (Q.coneImpl R x) O' (R.u * ρ a) → ∀ p p',
-      ∃ ξ : Fin (n + 1) → R.Ω, (∀ i, ξ i ∈ gen (Q.coneImpl R x)) ∧
-        (Q.ValuationCondition (Q.coneImpl R x) O' → ∀ i, O'.valuation (ξ i) = 1) ∧
+      ContinuousOnPtsCondition X.K O' (R.u * ρ a) → Q.BelowInProof (Q.genericWeightedScaling R x) O' (R.u * ρ a) → ∀ p p',
+      ∃ ξ : Fin (n + 1) → R.Ω, (∀ i, ξ i ∈ gen (Q.genericWeightedScaling R x)) ∧
+        (Q.ValuationCondition (Q.genericWeightedScaling R x) O' → ∀ i, O'.valuation (ξ i) = 1) ∧
         O'.valuation (ρ (Q.pow x p * Q.pow x p' * a ^ ((J + i) * Q.W) * cc ^ Q.W)) ≤
           O'.valuation (eNNReal_2 R.D ξ) ^ (M * Q.W) := by
     intro a O' ha hQ' hG hB p p'
@@ -248,7 +248,7 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
       rw [hSystemIdentity, map_one, map_one] at h
       exact h
     have hw1 : O'.valuation (R.u * ρ a) = 1 := hG.1
-    set B := O'.valuation (Q.pow (Q.coneImpl R x) psImpl) with hBd
+    set B := O'.valuation (Q.pow (Q.genericWeightedScaling R x) psImpl) with hBd
     have hBeq : O'.valuation (ρ (a ^ Q.W)) * B = Y := by
       rw [hBd, hcone, hPowEqPowLePowRight_14, ← map_mul]
       have he : ρ (a ^ Q.W) * (R.u ^ Q.W * ρ (Q.pow x psImpl)) =
@@ -256,7 +256,7 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
         rw [map_pow]
         ring
       rw [he, map_mul, map_pow, hw1, one_pow, one_mul]
-    have padicNormInProof : ∀ q, O'.valuation (Q.pow (Q.coneImpl R x) q) ≤ B := by
+    have padicNormInProof : ∀ q, O'.valuation (Q.pow (Q.genericWeightedScaling R x) q) ≤ B := by
       intro q
       rw [hBd, hcone, hPowEqPowLePowRight_14, hPowEqPowLePowRight_14, map_mul, map_mul]
       exact mul_le_mul_right (hps q) _
@@ -271,7 +271,7 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
     set Λ := O'.valuation (eNNReal_2 R.D ξ) with hΛ
     have hPolynomialEqZero_2 := hG.2 (P.comp (Polynomial.C a⁻¹ * Polynomial.X)) i'
     rw [hres a ha, Polynomial.comp_C_mul_X_coeff] at hPolynomialEqZero_2
-    have hid1 : (R.u * ρ a) ^ J * (Q.pow (Q.coneImpl R x) psImpl ^ (n + 5) * f) =
+    have hid1 : (R.u * ρ a) ^ J * (Q.pow (Q.genericWeightedScaling R x) psImpl ^ (n + 5) * f) =
         ρ (a ^ J * Q.pow x psImpl ^ (n + 5)) * g := by
       rw [hcone, hPowEqPowLePowRight_14, hg, map_mul, map_pow, map_pow]
       ring
@@ -328,14 +328,14 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
       exact Int.natCast_dvd_natCast.1 h
     have realInProof_94 : Q.W ∣ J := dvd_mul_of_dvd_right (by unfold System.existsLogCard; exact dvd_mul_right _ _) j
     have hclImpl := algebraMapInProof_50.yMemSubfield R x ha _ hmem
-    have hud : R.u ^ d ∈ gen (Q.coneImpl R x) := by
-      have h : Q.coneImpl R x p₀ = R.u ^ d := by
+    have hud : R.u ^ d ∈ gen (Q.genericWeightedScaling R x) := by
+      have h : Q.genericWeightedScaling R x p₀ = R.u ^ d := by
         rw [hcone]
         simp only [System.evalIff, Function.comp_apply, hAlgebraMapNeMapNeZero_7, map_one, mul_one]
         rw [← hd, zpow_natCast]
       rw [← h]
       exact IntermediateField.subset_adjoin _ _ ⟨p₀, rfl⟩
-    have hGenEqBy : R.u ^ (J + (n + 5) * Q.W) ∈ gen (Q.coneImpl R x) := by
+    have hGenEqBy : R.u ^ (J + (n + 5) * Q.W) ∈ gen (Q.genericWeightedScaling R x) := by
       obtain ⟨m, hm⟩ : d ∣ J + (n + 5) * Q.W :=
         dvd_add (distInProof_16.trans realInProof_94) (dvd_mul_of_dvd_right distInProof_16 _)
       rw [hm, pow_mul]
@@ -371,7 +371,7 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
         rw [hc]
         simpa using hHz.1 q
       simpa using ValuationSubring.mem_comap.1 h
-    have hB : Q.BelowInProof (Q.coneImpl R x) O' (R.u * ρ a) := hSystem_19 O' a (by rw [hc]; exact hHTy)
+    have hB : Q.BelowInProof (Q.genericWeightedScaling R x) O' (R.u * ρ a) := hSystem_19 O' a (by rw [hc]; exact hHTy)
     obtain ⟨ξ, hTailEqBy, -, hξ⟩ := core a O' ha hQ' hG hB p p'
     obtain ⟨u, u'', -, hF⟩ := hClosedBallCons n X X (RingHom.id _) R a O' (by simp) ha hG
       (by rw [RingHom.comp_id, hc]; exact hHz)
@@ -399,7 +399,7 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
     have hLe_84 : (aeval z' (Q.δ z.1 l))⁻¹ ∈ O := by simpa using hHt'sIdentity.2 0
     have hAevalEqAlgebraMap_13 : aeval z' (Q.δ z.1 l) ∈ O := algebraMapInProof_50.aevalMemAdjoin O (Q.δ z.1 l) hSuccIdentity_2
     have hEvalIffEqHz : Q.evalIff a⁻¹ z.2 = ι ∘ z' := hz'.symm
-    have hG1Impl : Q.ValuationCondition (Q.coneImpl R x) O' := by
+    have hG1Impl : Q.ValuationCondition (Q.genericWeightedScaling R x) O' := by
       refine algebraMapInProof_50.valuationConditionCone rpowNonneg_2 logHeightInProof_12 R hptImpl splitsMinpoly O' hQ' ha hG.1 hz (l := l) ?_ ?_
       · intro q
         rw [hEvalIffEqHz]
@@ -410,7 +410,7 @@ theorem algebraMapInProof_50 : SubmoduleConditionConeCondition_5 := by
           exact hCircleMapDistinct _ hLe_84
         · exact (map_ne_zero _).2 ((map_ne_zero _).2 hValueNonneg)
     have hB1 := logHeightInProof_12.below R.Ω _ O' hSystem_15 hQ' hG1Impl
-    have hB : Q.BelowInProof (Q.coneImpl R x) O' (R.u * ρ a) := by
+    have hB : Q.BelowInProof (Q.genericWeightedScaling R x) O' (R.u * ρ a) := by
       intro w hw
       obtain ⟨q, hq, h⟩ := hB1 w hw
       refine ⟨q, hq, ?_⟩

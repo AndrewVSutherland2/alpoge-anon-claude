@@ -18,7 +18,7 @@ open scoped NNReal ENNReal
 namespace ZeroFreeHalfPlane
 open ArithmeticProofFramework RadialMetricAction
 
-namespace ClosedImpl
+namespace LocalRankSum
 variable {T : ArithmeticProofFramework.ClosedSubmoduleSystem}
 
 theorem uIdentity_13 {U : T.Sub Unit} (hU : T.IsPure U) {t : ℝ} (ht : 0 ≤ t) : T.scale (-t) U ⊓ T.o = U := by
@@ -121,7 +121,7 @@ theorem iccBound_9 {S n : T.Sub Unit} (hS : T.IsPure S) (hn : n ∈ T.L Unit) (h
   have h1 := ENNReal.toReal_le_of_le_ofReal (Finset.sum_nonneg (fun b _ => hnn b)) hch
   linarith [ENNReal.toReal_nonneg (a := T.rel S (n ⊓ T.scale (-(N : ℝ)) S))]
 
-end ClosedImpl
+end LocalRankSum
 
 section Arith
 variable {A : ArithmeticGaussianGeometry}
@@ -133,7 +133,7 @@ theorem natAbsLeGrpOver (P : Nat.Primes) {z : A.M.F} (hz : (Set.range z.step).Fi
     ∀ b : ℕ, 1 ≤ b → b ≤ 2 * R → ((A.pl P).realizeFiltration (z.shift R)).pt.1 ≤
       (A.pl P).T.scale (1 - (b : ℝ)) (A.pl P).T.o ⊔
         (A.pl P).T.scale (-((2 * R : ℕ) : ℝ)) (A.realize P ((z.shift R).step b)) := by
-  have hPrimrecSuccIdentity_3 : (A.pl P).T.o ∈ (A.pl P).T.C Unit := ClosedImpl.nIdentityIntegralIdentityMem
+  have hPrimrecSuccIdentity_3 : (A.pl P).T.o ∈ (A.pl P).T.C Unit := LocalRankSum.nIdentityIntegralIdentityMem
   have hfin : (Set.range (z.shift R).step).Finite := by
     refine hz.subset ?_
     rintro _ ⟨a, rfl⟩
@@ -208,7 +208,7 @@ theorem matrixBound_182 (hW : PrimesSubCondition_10 A) (P : Nat.Primes) (S : A.M
   have hR : L2Filtration.LowStepFtopData z R := ⟨fun a ha => hR0Impl.low a (by linarith), fun a ha => hR0Impl.high a (by linarith)⟩
   obtain ⟨h1, h2, h3⟩ := natAbsLeGrpOver P hz hzi hR
   have hpure := A.isPure_and_localRank_eq_rank P S
-  have polynomialPadicAlgCl_2 := ClosedImpl.iccBound_9 hpure.1 ((A.pl P).realizeFiltration (z.shift R)).pt.2 h1 h2
+  have polynomialPadicAlgCl_2 := LocalRankSum.iccBound_9 hpure.1 ((A.pl P).realizeFiltration (z.shift R)).pt.2 h1 h2
     (U := fun b => A.realize P ((z.shift R).step b)) (fun b => (A.isPure_and_localRank_eq_rank P _).1) h3
   simp only [hW P S] at polynomialPadicAlgCl_2
   have hnz := ((A.pl P).realizeFiltration z).pt.2

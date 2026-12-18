@@ -20,7 +20,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.DepTauCardDepData
 
 private theorem primesGtLog {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondition)
@@ -350,4 +350,4 @@ theorem expBound_11 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : 
       (one_le_pow₀ hL1Impl) (pow_le_pow_right₀ hL1Impl (by norm_num)) realInProof_128
   · exact hErrBound
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

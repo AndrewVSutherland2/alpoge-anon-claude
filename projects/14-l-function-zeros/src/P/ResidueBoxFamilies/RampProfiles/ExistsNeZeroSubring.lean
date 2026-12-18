@@ -13,7 +13,7 @@ public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix2
 public import P.ResidueBoxFamilies.RampProfiles.MatrixGt
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix
 public import P.ResidueBoxFamilies.RampProfiles.MatrixIdentity2
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 
@@ -43,7 +43,7 @@ theorem existsNeZeroSubring (hH : NeZeroMeasurableConditionCondition) : ∃ (nat
         (10 * δ + ResidueFamilyEstimates.oneInProof sc 9) (C * δ₁ + C * em + ResidueFamilyEstimates.oneInProof sc 9) subringInProof_5 (10 * neZeroSubring + 300) (10 * em),
       ∃ ζ : ∀ α : σ₀ × Fin (r + 1), NeZeroFamZModCellData w sc q ((matrixInProof_197 r (g α.1) α.2).of_applyInProof h η),
         (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) ∧
-        CondSuccCondition S.y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)
+        CondSuccCondition S.y (FamImpl.pi fun α => (ζ α).toFamImpl)
           ((10 * e + ResidueFamilyEstimates.oneInProof sc 9) * Real.sqrt (Fintype.card (σ₀ × Fin (r + 1)))) := by
   obtain ⟨hScIdentity_24, C₁, h₁⟩ := PowLeNamesTheory_2.existsNeZeroMatrix_4 hH
   obtain ⟨hPowBound_159, C₂, h₂⟩ := PowLeNamesTheory_2.existsNeZeroMatrix_5 hH
@@ -82,7 +82,7 @@ theorem existsNeZeroSubring (hH : NeZeroMeasurableConditionCondition) : ∃ (nat
       (by have := Real.rpow_le_rpow_of_exponent_le hΘ hC₁; linarith) le_rfl le_rfl
     filterLeB := le_trans (k₂ _ (by omega) Θ B x w sc h η β m r σ₀ g q q₁ k₀ D R o ν e U δ δ₁ subringInProof_5 neZeroSubring em H Y)
       (mul_le_mul_of_nonneg_right hC₂ (Real.sqrt_nonneg _))
-    abv := ArtinLSeries.BoxShearEstimates.artinLSeriesAct (by
+    abv := ArtinLSeries.BoxShearEstimates.productApprox_mono (by
         have := mul_le_mul_of_nonneg_right hValueNonneg_45 (Nat.cast_nonneg (α := ℝ) r)
         linarith) le_rfl
       (k₄ _ (by omega) Θ B x w sc h η β m r σ₀ g q q₁ k₀ D R o ν e U δ δ₁ subringInProof_5 neZeroSubring em H Y)

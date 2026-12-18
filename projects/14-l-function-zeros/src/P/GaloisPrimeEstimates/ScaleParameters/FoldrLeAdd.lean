@@ -82,15 +82,15 @@ theorem PairMemDomUpperData.foldrLeAdd {ι : Type} (ω : TotalDegreeRegularCondi
     · have e1 : ((l.length : ℝ) + 1) * (e₀ + 2 * δ) = (e₀ + 2 * δ) + l.length * (e₀ + 2 * δ) := by ring
       rw [e1]
       exact (ArithmeticProofFramework.RadialMetricAction.distBound _ _ _ _).trans (add_le_add totalDegreeEqElim detLaw)
-    · have hB : ∑ P ∈ ω.S, w.A.scalarColumnImage P (z i) ((l.map z).foldr (· ⊞₂ ·) 0) * Real.log P ≤ H := by
+    · have hB : ∑ P ∈ ω.S, w.A.localBoxSumDefect P (z i) ((l.map z).foldr (· ⊞₂ ·) 0) * Real.log P ≤ H := by
         refine (hcol ω.S).trans ?_
         have h1 : ((l.length : ℝ) + 1) * (B₀ + m) ≤ N * (B₀ + m) :=
           mul_le_mul_of_nonneg_right hk (add_nonneg hB₀ hm0)
         have e1 : ((l.length : ℝ) + 1) * (B₀ + m) = l.length * (B₀ + m) + (B₀ + m) := by ring
         rw [← hm]
         linarith
-      have hM := ω.mulGt (fun P => w.A.scalarColumnImage P (z i) ((l.map z).foldr (· ⊞₂ ·) 0))
-        (fun P => ArithmeticGaussianGeometry.scalarColumnImageNonneg P _ _) hK hB
+      have hM := ω.mulGt (fun P => w.A.localBoxSumDefect P (z i) ((l.map z).foldr (· ⊞₂ ·) 0))
+        (fun P => ArithmeticGaussianGeometry.localBoxSumDefectNonneg P _ _) hK hB
       refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω hSubmoduleZModDetLaw hM) (le_of_eq (by ring)) fun P _ hP => ?_
       obtain ⟨h1, h2⟩ := hP
       have hsq : dist (w.A.reduceFiltration P (z i ⊞₂ (l.map z).foldr (· ⊞₂ ·) 0))

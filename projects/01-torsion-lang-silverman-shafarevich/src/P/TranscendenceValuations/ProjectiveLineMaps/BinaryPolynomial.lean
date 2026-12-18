@@ -347,7 +347,7 @@ theorem colIdentityMemValuationSubring (w : FinitePlace L) {p : ℕ} (hp : p.Pri
   ⟨fun _ hu hwu => P.powBoundInProof_548 w hp hwp K hK hu hwu,
     fun _ h1 hn => P.oneIdentity_24 w hp hwp h1 hn⟩
 
-theorem BinaryPolynomialImpl (w : FinitePlace L) {p : ℕ} (hp : p.Prime) (hwp : w (p : L) < 1) {ι : Type}
+theorem exists_nat_add_mul_eq_max (w : FinitePlace L) {p : ℕ} (hp : p.Prime) (hwp : w (p : L) < 1) {ι : Type}
     (s : Finset ι) (hs : s.card + 1 < p) (a b : ι → L) :
     ∃ c : ℕ, 1 ≤ c ∧ c ≤ s.card + 1 ∧
       ∀ i ∈ s, w (a i + (c : L) * b i) = max (w (a i)) (w (b i)) := by

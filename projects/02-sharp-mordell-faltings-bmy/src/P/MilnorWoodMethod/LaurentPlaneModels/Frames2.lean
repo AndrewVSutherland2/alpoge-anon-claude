@@ -7,7 +7,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem framesInProof_4 : TowerConditionTowerCondition := by
   intro cl existsCastSubmatrix fl dl ratFuncEqTop fa g k d C a u β φ f hk hg ⟨r, hr, hd, hvImpl⟩ hφ hf

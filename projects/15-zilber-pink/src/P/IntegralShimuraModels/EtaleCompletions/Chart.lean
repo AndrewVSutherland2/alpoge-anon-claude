@@ -4,7 +4,7 @@ import P.IntegralShimuraModels.EtaleCompletions.KillLinearIndepOnIff
 set_option autoImplicit false
 set_option linter.deprecated false
 noncomputable section
-namespace PureShimura.GradedRingModels.constantZeroImpl
+namespace PureShimura.GradedRingModels.AlmostAllPrimes
 open Set Function PureShimura.SubmoduleEqvCondition Matrix
 open Algebra (adjoin subset_adjoin)
 variable {T : subgroupInProof}
@@ -155,4 +155,4 @@ theorem chartImpl (m : T.AlgebraicNumbersMatrixIntermediate) (I : Fin (T.n + 1) 
   simp only [e3Impl, sub_eq_zero] at this
   rw [← e1, ← hs, map_mul E, this, e1, map_mul (T.ρ g), e2, m.matrixMorGt I g w]
 
-end PureShimura.GradedRingModels.constantZeroImpl
+end PureShimura.GradedRingModels.AlmostAllPrimes

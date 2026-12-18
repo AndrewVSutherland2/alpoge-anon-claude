@@ -37,7 +37,7 @@ theorem aevalMemSubmodule_2 : CurveOrbitUltraproduct.AddSubmonoidTotalDegreeCond
     (le_trans (by omega) ((Nat.le_mul_of_pos_right n (Nat.pow_pos D1)).trans d.factorialBound))
   have genIdentity : ∀ i ≤ 3 * d.J, ∀ x, x ≤ n → GeneralPositionImpl (x * d.D) (d.C.X i) := fun i a x y => (d.C.gen i a).1.mono (Nat.mul_le_mul y
     ((Nat.le_mul_of_pos_left _ Module.finrank_pos).trans (Nat.le_self_pow (by omega) _))) subset_rfl
-  let s : ℕ → MvPolynomialCarrier AlgebraicClosureCarrier 1 := fun i => i.rec t fun i y => ((d.C.φ (j + i)).map d.σ).arithmeticActionImpl y
+  let s : ℕ → MvPolynomialCarrier AlgebraicClosureCarrier 1 := fun i => i.rec t fun i y => ((d.C.φ (j + i)).map d.σ).evalVec y
   have hs : ∀ i, j + i ≤ 3 * d.J → s i ≠ 0 ∧
       (∃ c : AlgebraicClosureCarrier, (d.C.C (j + i)).mvPolynomialEqAeval (s i) = c • (d.f.up d.σ)^[i] ((d.C.C j).mvPolynomialEqAeval t)) ∧ δ ^ i *
         (d.C.m j * aevalIdentity_28 t - d.D * (C₀ * (d.τ + 1))) ≤ d.C.m (j + i) * aevalIdentity_28 (s i) - d.D * (C₀ * (d.τ + 1)) := fun i => by
@@ -64,7 +64,7 @@ theorem aevalMemSubmodule_2 : CurveOrbitUltraproduct.AddSubmonoidTotalDegreeCond
       rw [← mul_assoc, ← Nat.cast_mul, mul_comm (d.C.m _), b1Impl, Nat.cast_mul] at b4Impl
       rw [pow_succ', mul_assoc]
       refine (mul_le_mul_of_nonneg_left a3 δ.cast_nonneg).trans ?_
-      change _ ≤ d.C.m (j + i + 1) * aevalIdentity_28 (EncPrimrecCondition.arithmeticActionImpl _ _) - _
+      change _ ≤ d.C.m (j + i + 1) * aevalIdentity_28 (EncPrimrecCondition.evalVec _ _) - _
       change (d.C.m (j + i + 1) : ℝ) * _ ≤ _ at pointSubmoduleLePow
       linarith
   have u := algebraMapIdentity_5.2.aeval _ (EncPrimrecCondition.natDegreeNeEval d.g).hom
@@ -86,7 +86,7 @@ theorem aevalMemSubmodule_2 : CurveOrbitUltraproduct.AddSubmonoidTotalDegreeCond
   obtain ⟨y, ρ, ackBound_4, e, hy⟩ := evalDistinct_19 (d.C.C (j + (d.J + i))) ((genIdentity _ lv 2 (by omega)).mono (by omega) subset_rfl)
     (d.low _ lv) d.g (by positivity) fun x a => d.flat _ (by
       obtain ⟨k, l, c, kl, w⟩ := ((d.C.gen _ lv).2 x a).2
-      have sc := fun n => Function.Semiconj.iterate_right (f := (d.σ ∘ ·)) (ga := d.f.arithmeticActionImpl) (gb := d.f.up d.σ)
+      have sc := fun n => Function.Semiconj.iterate_right (f := (d.σ ∘ ·)) (ga := d.f.evalVec) (gb := d.f.up d.σ)
         (fun x => funext fun i => eval₂_comp _ _ _) n fun l => eval x ((d.C.C (j + (d.J + i))).ι l)
       refine ⟨k, l, d.σ c, kl, ?_⟩
       rw [show (d.C.C _).mvPolynomialEqAeval (d.σ ∘ x) = d.σ ∘ _ from funext fun l => (eval₂_comp _ _ _).symm, ← sc, ← sc, w]

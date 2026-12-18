@@ -65,7 +65,7 @@ structure Core : Prop where
   coreInProof_28 : SubmoduleSubmonoidMatrixCondition_8
   coreInProof_31 : InlInrSubmoduleMatrixCondition
   coreInProof_4 : InlInrIdealIdentityCondition
-  b0Impl : constantZeroImpl
+  b0Impl : LinearODEUniqueness
   matrixCondition_18 : MatrixCondition_31
   coreInProof_52 : InlInrSubmoduleMatrixCondition_3
   coreInProof_57 : ConstantZeroMatrixCondition

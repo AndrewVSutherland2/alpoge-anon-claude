@@ -16,12 +16,12 @@ open scoped NNReal
 namespace ZeroFreeHalfPlane
 open ArithmeticProofFramework RadialMetricAction BinaryForms
 
-theorem comapSubmoduleEqAdd {R : Type} [CommRing R] {M : FiniteMassSubmoduleSystem.{0} R} {ι κ : Type} [Fintype ι] [Fintype κ]
+theorem comapEqAdd {R : Type} [CommRing R] {M : FiniteMassSubmoduleSystem.{0} R} {ι κ : Type} [Fintype ι] [Fintype κ]
     (t : Matrix κ ι R) (A : M.Sub ι) (B : M.Sub κ) :
     FiniteMassSubmoduleSystem.rank (A ⊓ B.comap t) = FiniteMassSubmoduleSystem.rank A - FiniteMassSubmoduleSystem.rank (A.map t) + FiniteMassSubmoduleSystem.rank (A.map t ⊓ B) := by
   have h1 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker t (A ⊓ B.comap t)
   have h2 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker t A
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_2] at h1
+  rw [SubmoduleSystem.Sub.comapIdentity_2] at h1
   have h3 : A ⊓ B.comap t ⊓ SubmoduleSystem.Sub.comap t ⊥ = A ⊓ SubmoduleSystem.Sub.comap t ⊥ := by
     rw [inf_assoc, inf_eq_right.2 (SubmoduleSystem.Sub.monotoneSetoid t bot_le)]
   rw [h3] at h1
@@ -97,7 +97,7 @@ theorem matrixBound_43 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K
   have h1 : (symPowMatrix g e)⁻¹ * symPowMatrix g e = 1 := Matrix.nonsing_inv_mul _ hF
   have h2 : symPowMatrix g e * (symPowMatrix g e)⁻¹ = 1 := Matrix.mul_nonsing_inv _ hF
   unfold matrixInProof_66
-  rw [← SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapSubmoduleIdentity h1 h2]
+  rw [← SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapIdentity h1 h2]
   exact le_iSup (fun e => ((𝔟.b e).comap (symPowMatrix g e)).map (trunc K q e)) e
 
 end ZeroFreeHalfPlane

@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 namespace haveIComapIdentity
 
@@ -293,7 +293,7 @@ theorem mulMemOfReal [CharZero F] (w : Valuation F Γ) (δ : F → F) {b : Fin 4
         · exact mul_le_mul' hbe (leSupMemUnivLe_12 w b 0 2)
     have extInProof_21 : 0 < maxCoordinateValuation w b ^ 7 := pow_pos hN 7
     have hPowEqPowLtPowLeft : matrixEqOne_4 w b ^ 7 < maxCoordinateValuation w b ^ 7 := pow_lt_pow_left₀ symbolInProof_4 zero_le (by norm_num)
-    have BinaryPolynomialImpl : w (coordinateWronskian D b 2 3) < evalEqSuccAbove D w b := by
+    have argumentInProof_136 : w (coordinateWronskian D b 2 3) < evalEqSuccAbove D w b := by
       have h2 : maxCoordinateValuation w b ^ 7 * (matrixEqOne_4 w b * w (coordinateWronskian D b 2 3)) < maxCoordinateValuation w b ^ 7 * (matrixEqOne_4 w b * evalEqSuccAbove D w b) := by
         refine hB.trans_lt ?_
         rw [show matrixEqOne_4 w b ^ 8 * evalEqSuccAbove D w b = matrixEqOne_4 w b ^ 7 * (matrixEqOne_4 w b * evalEqSuccAbove D w b) by
@@ -308,7 +308,7 @@ theorem mulMemOfReal [CharZero F] (w : Valuation F Γ) (δ : F → F) {b : Fin 4
           rw [pow_succ (maxCoordinateValuation w b) 7, mul_assoc]]
         exact mul_lt_mul_of_pos_right hMaxEqPowLePowLeft hT
       exact (mul_lt_mul_iff_of_pos_left extInProof_21).mp h2
-    exact ⟨by rw [hm2Impl]; exact h1, A2, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩
+    exact ⟨by rw [hm2Impl]; exact h1, A2, colIdentityMemValuationSubring, argumentInProof_136⟩
   · have hMulLtMulIffOfPosLeft : matrixEqOne_4 w b = maxCoordinateValuation w b := by
       refine le_antisymm hZModIdentity_20 ?_
       have h := not_lt.mp hem
@@ -325,9 +325,9 @@ theorem mulMemOfReal [CharZero F] (w : Valuation F Γ) (δ : F → F) {b : Fin 4
       unfold pairedWronskianRatio maxWronskianRatio at h
       exact (div_lt_div_iff_of_pos_right (pow_pos hN 2)).mp h
     have colIdentityMemValuationSubring := lt_of_le_of_lt (le_max_left _ _) hnn
-    have BinaryPolynomialImpl := lt_of_le_of_lt (le_max_right _ _) hnn
+    have argumentInProof_136 := lt_of_le_of_lt (le_max_right _ _) hnn
     rw [hMulLtMulIffOfPosLeft, hMulLtMulIffOfPosLeft_2]
-    exact ⟨mul_lt_mul_of_pos_left colIdentityMemValuationSubring hN, mul_lt_mul_of_pos_left BinaryPolynomialImpl hN, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩
+    exact ⟨mul_lt_mul_of_pos_left colIdentityMemValuationSubring hN, mul_lt_mul_of_pos_left argumentInProof_136 hN, colIdentityMemValuationSubring, argumentInProof_136⟩
 
 theorem maxNonnegative_2 [CharZero F] (w : Valuation F Γ) (δ : F → F) {a : Fin 4 → F} (hs : SubMatrixRelEqCases D a)
     (s : Bool) (hR : ToMultisetCondition D w δ (resultantIffRoots s a)) :
@@ -371,7 +371,7 @@ theorem valuationMapNegEq_7 (w : Valuation F Γ) (a : Fin 4 → F) (i j : Fin 4)
 theorem ltOfLtOfLeValuationEq (w : Valuation F Γ) {a : Fin 4 → F} (hNeInProof : ∀ i, a i ≠ 0) (hT : 0 < evalEqSuccAbove D w a)
     (A1 : prodEqMul w a * w (coordinateWronskian D a 0 1) < matrixEqOne_4 w a * evalEqSuccAbove D w a)
     (A2 : matrixEqOne_4 w a * w (coordinateWronskian D a 2 3) < prodEqMul w a * evalEqSuccAbove D w a)
-    (colIdentityMemValuationSubring : w (coordinateWronskian D a 0 1) < evalEqSuccAbove D w a) (BinaryPolynomialImpl : w (coordinateWronskian D a 2 3) < evalEqSuccAbove D w a)
+    (colIdentityMemValuationSubring : w (coordinateWronskian D a 0 1) < evalEqSuccAbove D w a) (argumentInProof_136 : w (coordinateWronskian D a 2 3) < evalEqSuccAbove D w a)
     (k l : Fin 4) (hk : k = 0 ∨ k = 1) (hl : l = 2 ∨ l = 3) (hxk : w (a k) = matrixEqOne_4 w a)
     (hxl : w (a l) = prodEqMul w a) : evalEqSuccAbove D w a = w (coordinateWronskian D a k l) := by
   have hm1 : 0 < matrixEqOne_4 w a := lt_of_lt_of_le ((Valuation.pos_iff w).mpr (hNeInProof 0)) (le_max_left _ _)
@@ -432,8 +432,8 @@ theorem ltOfLtOfLeValuationEq (w : Valuation F Γ) {a : Fin 4 → F} (hNeInProof
       | exact Or.inl (by rw [valueEqZero_588, map_zero]; exact zero_le)
       | exact Or.inr colIdentityMemValuationSubring
       | exact Or.inr (by rw [valuationMapNegEq_7 w a 0 1]; exact colIdentityMemValuationSubring)
-      | exact Or.inr BinaryPolynomialImpl
-      | exact Or.inr (by rw [valuationMapNegEq_7 w a 2 3]; exact BinaryPolynomialImpl)
+      | exact Or.inr argumentInProof_136
+      | exact Or.inr (by rw [valuationMapNegEq_7 w a 2 3]; exact argumentInProof_136)
       | exact hc _ _ (by decide) (by decide)
       | exact hc' _ _ (by decide) (by decide)
   obtain ⟨q, -, hq⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty
@@ -447,11 +447,11 @@ theorem ltOfLtOfLeValuationEq (w : Valuation F Γ) {a : Fin 4 → F} (hNeInProof
 theorem matrixIdentityValuationEq (w : Valuation F Γ) {a : Fin 4 → F} (hs : SubMatrixRelEqCases D a)
     (A1 : prodEqMul w a * w (coordinateWronskian D a 0 1) < matrixEqOne_4 w a * evalEqSuccAbove D w a)
     (A2 : matrixEqOne_4 w a * w (coordinateWronskian D a 2 3) < prodEqMul w a * evalEqSuccAbove D w a)
-    (colIdentityMemValuationSubring : w (coordinateWronskian D a 0 1) < evalEqSuccAbove D w a) (BinaryPolynomialImpl : w (coordinateWronskian D a 2 3) < evalEqSuccAbove D w a)
+    (colIdentityMemValuationSubring : w (coordinateWronskian D a 0 1) < evalEqSuccAbove D w a) (argumentInProof_136 : w (coordinateWronskian D a 2 3) < evalEqSuccAbove D w a)
     (k l : Fin 4) (hk : k = 0 ∨ k = 1) (hl : l = 2 ∨ l = 3) (hxk : w (a k) = matrixEqOne_4 w a)
     (hxl : w (a l) = prodEqMul w a) : inlIdentityInr D w a = w (mulMemToSubmodule D a k l) := by
   rw [matrixIdentity_550 w a hs.ne, mulMemToSubmodule, Valuation.map_div, map_mul, hxk, hxl,
-    ltOfLtOfLeValuationEq w hs.ne (valuePos_203 w hs) A1 A2 colIdentityMemValuationSubring BinaryPolynomialImpl k l hk hl hxk hxl]
+    ltOfLtOfLeValuationEq w hs.ne (valuePos_203 w hs) A1 A2 colIdentityMemValuationSubring argumentInProof_136 k l hk hl hxk hxl]
 
 def kkImpl (w : Valuation F Γ) (a : Fin 4 → F) : Fin 4 := if w (a 0) ≤ w (a 1) then 1 else 0
 
@@ -480,7 +480,7 @@ theorem valueNeZero_544 {a : Fin 4 → F} (hs : SubMatrixRelEqCases D a) {k l : 
 theorem mvPolynomialStrictBound (w : Valuation F Γ) {a : Fin 4 → F} (hs : SubMatrixRelEqCases D a)
     (A1 : prodEqMul w a * w (coordinateWronskian D a 0 1) < matrixEqOne_4 w a * evalEqSuccAbove D w a)
     (A2 : matrixEqOne_4 w a * w (coordinateWronskian D a 2 3) < prodEqMul w a * evalEqSuccAbove D w a)
-    (colIdentityMemValuationSubring : w (coordinateWronskian D a 0 1) < evalEqSuccAbove D w a) (BinaryPolynomialImpl : w (coordinateWronskian D a 2 3) < evalEqSuccAbove D w a)
+    (colIdentityMemValuationSubring : w (coordinateWronskian D a 0 1) < evalEqSuccAbove D w a) (argumentInProof_136 : w (coordinateWronskian D a 2 3) < evalEqSuccAbove D w a)
     (mvPolynomialInProof k1Impl analyticAtInProof : Fin 4) (hk0Impl : mvPolynomialInProof = 0 ∨ mvPolynomialInProof = 1) (hk1Impl : k1Impl = 0 ∨ k1Impl = 1) (hAlgebraMapNeZero : analyticAtInProof = 2 ∨ analyticAtInProof = 3)
     (hx0 : w (a mvPolynomialInProof) = matrixEqOne_4 w a) (hx1 : w (a k1Impl) = matrixEqOne_4 w a) (hxl : w (a analyticAtInProof) = prodEqMul w a) :
     w (mulMemToSubmodule D a mvPolynomialInProof k1Impl) < w (mulMemToSubmodule D a mvPolynomialInProof analyticAtInProof) := by
@@ -488,7 +488,7 @@ theorem mvPolynomialStrictBound (w : Valuation F Γ) {a : Fin 4 → F} (hs : Sub
   have hm1 : 0 < matrixEqOne_4 w a := lt_of_lt_of_le ((Valuation.pos_iff w).mpr (hs.ne 0)) (le_max_left _ _)
   have hm2Impl : 0 < prodEqMul w a := lt_of_lt_of_le ((Valuation.pos_iff w).mpr (hs.ne 2)) (le_max_left _ _)
   have hr : w (mulMemToSubmodule D a mvPolynomialInProof analyticAtInProof) = evalEqSuccAbove D w a / (matrixEqOne_4 w a * prodEqMul w a) := by
-    rw [← matrixIdentityValuationEq w hs A1 A2 colIdentityMemValuationSubring BinaryPolynomialImpl mvPolynomialInProof analyticAtInProof hk0Impl hAlgebraMapNeZero hx0 hxl, matrixIdentity_550 w a hs.ne]
+    rw [← matrixIdentityValuationEq w hs A1 A2 colIdentityMemValuationSubring argumentInProof_136 mvPolynomialInProof analyticAtInProof hk0Impl hAlgebraMapNeZero hx0 hxl, matrixIdentity_550 w a hs.ne]
   have hmainImpl : w (coordinateWronskian D a 0 1) / (matrixEqOne_4 w a * matrixEqOne_4 w a) < evalEqSuccAbove D w a / (matrixEqOne_4 w a * prodEqMul w a) := by
     rw [div_lt_div_iff₀ (mul_pos hm1 hm1) (mul_pos hm1 hm2Impl)]
     have h := mul_lt_mul_of_pos_left A1 hm1
@@ -504,7 +504,7 @@ theorem mvPolynomialStrictBound (w : Valuation F Γ) {a : Fin 4 → F} (hs : Sub
 theorem analyticAtLtMvPolynomial (w : Valuation F Γ) {a : Fin 4 → F} (hs : SubMatrixRelEqCases D a)
     (A1 : prodEqMul w a * w (coordinateWronskian D a 0 1) < matrixEqOne_4 w a * evalEqSuccAbove D w a)
     (A2 : matrixEqOne_4 w a * w (coordinateWronskian D a 2 3) < prodEqMul w a * evalEqSuccAbove D w a)
-    (colIdentityMemValuationSubring : w (coordinateWronskian D a 0 1) < evalEqSuccAbove D w a) (BinaryPolynomialImpl : w (coordinateWronskian D a 2 3) < evalEqSuccAbove D w a)
+    (colIdentityMemValuationSubring : w (coordinateWronskian D a 0 1) < evalEqSuccAbove D w a) (argumentInProof_136 : w (coordinateWronskian D a 2 3) < evalEqSuccAbove D w a)
     (mvPolynomialInProof analyticAtInProof l1 : Fin 4) (hk0Impl : mvPolynomialInProof = 0 ∨ mvPolynomialInProof = 1) (hAlgebraMapNeZero : analyticAtInProof = 2 ∨ analyticAtInProof = 3) (hl1Impl : l1 = 2 ∨ l1 = 3)
     (hx0 : w (a mvPolynomialInProof) = matrixEqOne_4 w a) (hy0 : w (a analyticAtInProof) = prodEqMul w a) (hy1 : w (a l1) = prodEqMul w a) :
     w (mulMemToSubmodule D a analyticAtInProof l1) < w (mulMemToSubmodule D a mvPolynomialInProof analyticAtInProof) := by
@@ -512,7 +512,7 @@ theorem analyticAtLtMvPolynomial (w : Valuation F Γ) {a : Fin 4 → F} (hs : Su
   have hm1 : 0 < matrixEqOne_4 w a := lt_of_lt_of_le ((Valuation.pos_iff w).mpr (hs.ne 0)) (le_max_left _ _)
   have hm2Impl : 0 < prodEqMul w a := lt_of_lt_of_le ((Valuation.pos_iff w).mpr (hs.ne 2)) (le_max_left _ _)
   have hr : w (mulMemToSubmodule D a mvPolynomialInProof analyticAtInProof) = evalEqSuccAbove D w a / (matrixEqOne_4 w a * prodEqMul w a) := by
-    rw [← matrixIdentityValuationEq w hs A1 A2 colIdentityMemValuationSubring BinaryPolynomialImpl mvPolynomialInProof analyticAtInProof hk0Impl hAlgebraMapNeZero hx0 hy0, matrixIdentity_550 w a hs.ne]
+    rw [← matrixIdentityValuationEq w hs A1 A2 colIdentityMemValuationSubring argumentInProof_136 mvPolynomialInProof analyticAtInProof hk0Impl hAlgebraMapNeZero hx0 hy0, matrixIdentity_550 w a hs.ne]
   have hmainImpl : w (coordinateWronskian D a 2 3) / (prodEqMul w a * prodEqMul w a) < evalEqSuccAbove D w a / (matrixEqOne_4 w a * prodEqMul w a) := by
     rw [div_lt_div_iff₀ (mul_pos hm2Impl hm2Impl) (mul_pos hm1 hm2Impl)]
     have h := mul_lt_mul_of_pos_left A2 hm2Impl
@@ -557,13 +557,13 @@ theorem haveIComapIdentity : submoduleInProof_22 ForAllDataFlatCondition := by
   intro _ _ _ K F _ _ _ _ _ D S a z X _ hs hF hmax
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap K F).injective
   obtain ⟨_, _, ⟨⟨s, hR, _⟩, _⟩, _⟩ := hF
-  obtain ⟨A1, A2, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := haveIComapIdentity.maxNonnegative_2 S.finsuppStrictBound S.δ0 hs s hR
+  obtain ⟨A1, A2, colIdentityMemValuationSubring, argumentInProof_136⟩ := haveIComapIdentity.maxNonnegative_2 S.finsuppStrictBound S.δ0 hs s hR
   obtain ⟨hk, hxk⟩ := haveIComapIdentity.unfoldInrEq_2 S.finsuppStrictBound a
   obtain ⟨hl, hxl⟩ := haveIComapIdentity.unfoldInrEq_3 S.finsuppStrictBound a
   have hg0 := haveIComapIdentity.valueNeZero_544 hs hk hl
   have hw0 : inlIdentityInr D S.finsuppStrictBound a =
       S.finsuppStrictBound (haveIComapIdentity.mulMemToSubmodule D a (haveIComapIdentity.kkImpl S.finsuppStrictBound a) (haveIComapIdentity.instNoIndexOfNat S.finsuppStrictBound a)) :=
-    haveIComapIdentity.matrixIdentityValuationEq S.finsuppStrictBound hs A1 A2 colIdentityMemValuationSubring BinaryPolynomialImpl _ _ hk hl hxk hxl
+    haveIComapIdentity.matrixIdentityValuationEq S.finsuppStrictBound hs A1 A2 colIdentityMemValuationSubring argumentInProof_136 _ _ hk hl hxk hxl
   have hkeyImpl : ∀ d, S.w d (haveIComapIdentity.mulMemToSubmodule D a (haveIComapIdentity.kkImpl S.finsuppStrictBound a) (haveIComapIdentity.instNoIndexOfNat S.finsuppStrictBound a)) ≤
       inlIdentityInr D (S.w d) a := by
     intro d
@@ -581,9 +581,9 @@ theorem haveIComapIdentity : submoduleInProof_22 ForAllDataFlatCondition := by
     apply Valuation.map_eq_of_sub_lt
     rw [haveIComapIdentity.subIdentity_231 a hs.ne]
     refine lt_of_le_of_lt ((S.w d).map_sub _ _) (max_lt ?_ ?_)
-    · exact haveIComapIdentity.normLtOne_7 S (haveIComapIdentity.analyticAtLtMvPolynomial S.finsuppStrictBound hs A1 A2 colIdentityMemValuationSubring BinaryPolynomialImpl _ _ _ hk' hl' hl
+    · exact haveIComapIdentity.normLtOne_7 S (haveIComapIdentity.analyticAtLtMvPolynomial S.finsuppStrictBound hs A1 A2 colIdentityMemValuationSubring argumentInProof_136 _ _ _ hk' hl' hl
         (haveIComapIdentity.hkLeAntisymmEq S a d) (haveIComapIdentity.hlLeAntisymmEq S a d) hxl) d
-    · exact haveIComapIdentity.normLtOne_7 S (haveIComapIdentity.mvPolynomialStrictBound S.finsuppStrictBound hs A1 A2 colIdentityMemValuationSubring BinaryPolynomialImpl _ _ _ hk' hk hl'
+    · exact haveIComapIdentity.normLtOne_7 S (haveIComapIdentity.mvPolynomialStrictBound S.finsuppStrictBound hs A1 A2 colIdentityMemValuationSubring argumentInProof_136 _ _ _ hk' hk hl'
         (haveIComapIdentity.hkLeAntisymmEq S a d) hxk (haveIComapIdentity.hlLeAntisymmEq S a d)) d
   have subgroupZMod_3 : ∀ d, primrecSucc (S.w d (haveIComapIdentity.mulMemToSubmodule D a (haveIComapIdentity.kkImpl S.finsuppStrictBound a)
       (haveIComapIdentity.instNoIndexOfNat S.finsuppStrictBound a))) = 0 := by

@@ -58,9 +58,9 @@ theorem matrixStep_2 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} 
   set L := FiniteMassSubmoduleSystem.rank (M := M) ((a e).map (monomialRow p e))
   have step : ∀ j : ℕ, FiniteMassSubmoduleSystem.rank (a (e + j)) + L ≤ FiniteMassSubmoduleSystem.rank (a (e + j + 1)) := by
     intro j
-    have h1 := ValCastSuccValSuccTheory.comapSubmoduleEq (M := M) hp (a (e + j + 1))
+    have h1 := ValCastSuccValSuccTheory.comapEq (M := M) hp (a (e + j + 1))
     have h2 : a (e + j) ≤ (a (e + j + 1)).comap (linearMulMatrix p.2 (-p.1) (e + j)) :=
-      SubmoduleSystem.Sub.comapSubmoduleIff.1 (h _ _ _)
+      SubmoduleSystem.Sub.comapIff.1 (h _ _ _)
     have h3 : (a e).map (monomialRow p e) ≤ (a (e + j + 1)).map (monomialRow p (e + j + 1)) :=
       ValCastSuccValSuccTheory.depMemFinsupp_2 h hp (by omega)
     have h4 := FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe h2

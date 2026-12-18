@@ -55,19 +55,19 @@ theorem addBound_415 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
         (∀ v, (((a : ℤ) * (wi - ν v) + 1 : ℤ) : AlgebraicClosureZMod P) ≠ 0) →
         ∀ z : OnePoint (AlgebraicClosureZMod P) → (w.A.res P).M.F,
           (∀ v, z (((ν v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) =
-            t • (w.coneImpl P sc.n (st (e.up ())) (fun ω => E₁ ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) ⊞₂
-              w.coneImpl P sc.n (st (e.lo ())) E₂)) →
+            t • (w.localDigitFiltration P sc.n (st (e.up ())) (fun ω => E₁ ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) ⊞₂
+              w.localDigitFiltration P sc.n (st (e.lo ())) E₂)) →
           dist (((k : ℝ≥0) * t)⁻¹ • frobeniusLimit (P : ℕ)
               (Finset.univ.image fun v => (((ν v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))) z
               ((((wi : ℤ) : AlgebraicClosureZMod P) + ((a : ℕ) : AlgebraicClosureZMod P)⁻¹ : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)))
-            (w.coneImpl P sc.n X (fun ω => ((a : ℕ) : ZMod ((P : ℕ) ^ sc.n)) *
-                (E₁ ω + ((wi : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) + E₂ ω) ⊞₂ w.coneImpl P sc.n Y E₂) ≤ δ₀) →
+            (w.localDigitFiltration P sc.n X (fun ω => ((a : ℕ) : ZMod ((P : ℕ) ^ sc.n)) *
+                (E₁ ω + ((wi : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) + E₂ ω) ⊞₂ w.localDigitFiltration P sc.n Y E₂) ≤ δ₀) →
     sc.e ≤ (sc.T ^ c)⁻¹ →
-      CondSuccCondition (comapSubmodule (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi)
+      CondSuccCondition (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi)
           (aevalEqAlgebraMap hν ((a : ℤ) * wi + 1, (a : ℤ)) t R fun v =>
-            comapSubmodule (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
-        (add (comapSubmodule (e.zModMatrix_4 a) (e.projMatrix_2 ha) idealMvPowerSeries_5.toNeZeroSubmoduleZModDigitsData.toFamImpl)
-          (comapSubmodule (e.zMod_139 a) (e.zMod_142 ha) famZMod_32.toNeZeroSubmoduleZModDigitsData.toFamImpl))
+            comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+        (add (comap (e.zModMatrix_4 a) (e.projMatrix_2 ha) idealMvPowerSeries_5.toNeZeroSubmoduleZModDigitsData.toFamImpl)
+          (comap (e.zMod_139 a) (e.zMod_142 ha) famZMod_32.toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (δ₀ + sc.T ^ (-((1 / 3 : ℝ) ^ 5)) + 30 / t) := by
   refine ⟨1000, ?_⟩
   intro w sc e Q _ a _ ha ha2Impl k ν hν hk3 hkT Hn realInProof_57 wi hw0 hwH hoff logInProof_157 hQ t ht hΛ R hR st J nonnegativeStarIdentity sY idealMvPowerSeries_5 famZMod_32 δ₀
@@ -89,7 +89,7 @@ theorem addBound_415 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
   have hXv : IsUniformLocal submoduleZMod_4 := comapGt (e.bijectiveBijectiveIffInjectiveAnd ha wi) X' hX'
   obtain ⟨hAddBoundHX, hlowImpl, hInrGt_2, redInProof_15⟩ := addBound_428 e ha ha2Impl hw0 expInProof_149 hwH (T := sc.T) (by linarith) hQ hX'
   set z : Fin k → FamImpl w (Box Q) := fun v =>
-    comapSubmodule (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) with ratFunc_83
+    comap (e.mvPolynomialDvdAeval (ν v)) (e.submoduleCondition_3 (ν v)) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) with ratFunc_83
   set pt : ℤ × ℤ := ((a : ℤ) * wi + 1, (a : ℤ)) with rInProof_5
   have hptImpl : GcdCondition ν pt :=
     ⟨Int.isCoprime_iff_gcd_eq_one.1 ⟨1, -wi, by simp [rInProof_5]; ring⟩,
@@ -201,8 +201,8 @@ theorem addBound_415 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
     obtain ⟨E₁, E₂, hE, hCoeffMemExpBound, monicInProof_35⟩ := zModLeSubmodule_6 e J hXv errInProof_14
     have hTgt : IsUniformLocal E₂ := submoduleHASubmodule hE
     set y : Fin k → (w.A.res P).M.F := fun v =>
-      w.coneImpl P sc.n (st (e.up ())) (fun ω => E₁ ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) ⊞₂
-        w.coneImpl P sc.n (st (e.lo ())) E₂ with hy
+      w.localDigitFiltration P sc.n (st (e.up ())) (fun ω => E₁ ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) ⊞₂
+        w.localDigitFiltration P sc.n (st (e.lo ())) E₂ with hy
     have hyv : ∀ v, dist (w.A.reduceFiltration P ((z v).Y submoduleZMod_4)) (y v) ≤ 5 / sc.T := by
       intro v
       have hlab' := matrixEqFamBox e J (ν v) submoduleZMod_4
@@ -283,10 +283,10 @@ theorem addBound_415 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
               (Finset.univ.image fun v => (((ν v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))) z' (s : OnePoint (AlgebraicClosureZMod P))) +
             dist (((k : ℝ≥0) * t)⁻¹ • frobeniusLimit (P : ℕ)
               (Finset.univ.image fun v => (((ν v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))) z' (s : OnePoint (AlgebraicClosureZMod P)))
-              (w.coneImpl P sc.n nonnegativeStarIdentity (fun ω => ((a : ℕ) : ZMod ((P : ℕ) ^ sc.n)) *
-                (E₁ ω + ((wi : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) + E₂ ω) ⊞₂ w.coneImpl P sc.n sY E₂) +
-            dist (w.coneImpl P sc.n nonnegativeStarIdentity (fun ω => ((a : ℕ) : ZMod ((P : ℕ) ^ sc.n)) *
-                (E₁ ω + ((wi : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) + E₂ ω) ⊞₂ w.coneImpl P sc.n sY E₂)
+              (w.localDigitFiltration P sc.n nonnegativeStarIdentity (fun ω => ((a : ℕ) : ZMod ((P : ℕ) ^ sc.n)) *
+                (E₁ ω + ((wi : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) + E₂ ω) ⊞₂ w.localDigitFiltration P sc.n sY E₂) +
+            dist (w.localDigitFiltration P sc.n nonnegativeStarIdentity (fun ω => ((a : ℕ) : ZMod ((P : ℕ) ^ sc.n)) *
+                (E₁ ω + ((wi : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E₂ ω) + E₂ ω) ⊞₂ w.localDigitFiltration P sc.n sY E₂)
               (w.A.reduceFiltration P tgt) := dist_triangle4 _ _ _ _
       _ ≤ (10 / sc.T + o + 10 / t) + δ₀ + 5 / sc.T := by
           rw [dist_comm _ (w.A.reduceFiltration P tgt)]

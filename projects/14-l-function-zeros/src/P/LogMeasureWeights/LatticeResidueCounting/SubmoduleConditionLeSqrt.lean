@@ -10,8 +10,8 @@ public import P.LogMeasureWeights.LatticeResidueCounting.SqrtLog
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.KerDefSuccPredEqOfPosTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.KerDefSuccPredEqOfPosTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {Y : ℕ} {ζ : ℝ}
   (T : w.IdealPrimesAlgebraMapAbsNormEqData ω Y ζ)
@@ -73,4 +73,4 @@ theorem submoduleConditionLeSqrt (w : PairMemDomUpperData L) {Y N' : ℕ} (hY : 
     _ ≤ Real.sqrt (2 * Real.log ((Y : ℝ) * w.cardInProof_5 Y N')) := hR.2.2
     _ ≤ _ := Real.sqrt_le_sqrt (logLeCard_3 w hY hN)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.KerDefSuccPredEqOfPosTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.KerDefSuccPredEqOfPosTheory

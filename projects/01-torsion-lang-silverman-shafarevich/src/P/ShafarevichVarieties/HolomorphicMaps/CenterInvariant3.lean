@@ -7,7 +7,7 @@ noncomputable section
 open Filter Topology Metric Complex
 open scoped ContDiff ComplexOrder
 
-namespace ProjectiveVarieties.Hodge.coefficientNormImpl
+namespace ProjectiveVarieties.Hodge.FormPullback
 
 theorem matrixIdentity_3 {P V : Type} [TopologicalSpace P] [NormedAddCommGroup V] [NormedSpace ℝ V] [ProperSpace V] {K : Set P}
     (hK : IsCompact K) (f : P → V → ℝ) (h : V → ℝ) (hf : Continuous fun p : P × V => f p.1 p.2) (hh : Continuous h)
@@ -224,4 +224,4 @@ theorem fderivIdentity_56 (h2 : ContinuousLinearMapContDiffCondition) {W w W' : 
   rw [hΦ, ev.fderiv_eq, D, map_sub, map_add, map_sum, ← hΦ, ← hΦ, T2Impl, SpanBoundArithmeticActionCondition.2,
     Finset.sum_eq_zero fun j _ => by rw [← hΦ, (T1 j).2, evalFderiv, map_zero, smul_zero], zero_add]
 
-end ProjectiveVarieties.Hodge.coefficientNormImpl
+end ProjectiveVarieties.Hodge.FormPullback

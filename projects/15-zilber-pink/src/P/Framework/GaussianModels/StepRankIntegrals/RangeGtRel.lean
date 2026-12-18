@@ -61,26 +61,26 @@ theorem mapMatrixEqUnits (t : ℝ) (g : Matrix κ ι ℤ) (hS : S ∈ T.C ι) : 
   rw [StrictSupLeSupRightTheory.subIdentity_22 t φ hg, StrictSupLeSupRightTheory.monotoneSubmoduleSystemEq (φ - t) g S,
     StrictSupLeSupRightTheory.shiftIdentityMatrixEq t g (StrictSupLeSupRightTheory.hSMem _ hS) (StrictSupLeSupRightTheory.hSMem_2 _), StrictSupLeSupRightTheory.addIdentity_61,
     ← StrictSupLeSupRightTheory.subIdentity_22 t φ hS, StrictSupLeSupRightTheory.monotoneSubmoduleSystemEq φ g (T.scale t S)]
-private theorem comapSubmoduleIff_7 (t : ℝ) (g : Matrix κ ι ℤ) {X : T.Sub ι} (hX : X ∈ T.C ι) {A : T.Sub κ}
+private theorem comapIff_7 (t : ℝ) (g : Matrix κ ι ℤ) {X : T.Sub ι} (hX : X ∈ T.C ι) {A : T.Sub κ}
     (hA : A ∈ T.C κ) : X ≤ (T.scale t A).comap g ↔ T.scale (-t) X ≤ A.comap g := by
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIff, ← SubmoduleSystem.Sub.comapSubmoduleIff, ← mapMatrixEqUnits _ g hX, iffMonotoneHS_2 t (T.map_mem_C g X hX) hA]
-theorem comapSubmoduleIdentity_8 (t : ℝ) (g : Matrix κ ι ℤ) (hS : S ∈ T.C ι) {B : T.Sub κ} (hB : B ∈ T.C κ) :
+  rw [← SubmoduleSystem.Sub.comapIff, ← SubmoduleSystem.Sub.comapIff, ← mapMatrixEqUnits _ g hX, iffMonotoneHS_2 t (T.map_mem_C g X hX) hA]
+theorem comapIdentity_8 (t : ℝ) (g : Matrix κ ι ℤ) (hS : S ∈ T.C ι) {B : T.Sub κ} (hB : B ∈ T.C κ) :
     T.scale t (S ⊓ B.comap g) = T.scale t S ⊓ (T.scale t B).comap g := by
   have hL := T.inf_comap_mem_C g S hS B hB
   have hR := T.inf_comap_mem_C g _ (T.scale_mem_C t S hS) _ (T.scale_mem_C t B hB)
   refine le_antisymm ?_ ?_
-  · rw [le_inf_iff, comapSubmoduleIff_7 t g (T.scale_mem_C t _ hL) hB, aIdentity_33 t hL]
+  · rw [le_inf_iff, comapIff_7 t g (T.scale_mem_C t _ hL) hB, aIdentity_33 t hL]
     exact ⟨sBoundHSLe t hL hS inf_le_left, inf_le_right⟩
-  · rw [iffMonotoneHS_2 t hR hL, le_inf_iff, ← comapSubmoduleIff_7 t g hR hB]
+  · rw [iffMonotoneHS_2 t hR hL, le_inf_iff, ← comapIff_7 t g hR hB]
     exact ⟨(iffMonotoneHS_2 t hR hS).1 inf_le_left, inf_le_right⟩
-theorem directSumSubmodulesIdentity_7 (t : ℝ) (hS : S ∈ T.C ι) {B : T.Sub κ} (hB : B ∈ T.C κ) :
+theorem directSumIdentity_7 (t : ℝ) (hS : S ∈ T.C ι) {B : T.Sub κ} (hB : B ∈ T.C κ) :
     T.scale t (S.directSum B) = (T.scale t S).directSum (T.scale t B) := by
   have hL := T.directSum_mem_C S hS B hB
   have hR := T.directSum_mem_C _ (T.scale_mem_C t S hS) _ (T.scale_mem_C t B hB)
   have key : ∀ {X}, X ∈ T.C (ι ⊕ κ) → ∀ {A : T.Sub ι} {B' : T.Sub κ}, A ∈ T.C ι → B' ∈ T.C κ →
       (X ≤ (T.scale t A).directSum (T.scale t B') ↔ T.scale (-t) X ≤ A.directSum B') := by
     intro X hX A B' hA hB'
-    rw [SubmoduleSystem.Sub.directSumSubmodulesEqComap, SubmoduleSystem.Sub.directSumSubmodulesEqComap, le_inf_iff, le_inf_iff, comapSubmoduleIff_7 t _ hX hA, comapSubmoduleIff_7 t _ hX hB']
+    rw [SubmoduleSystem.Sub.directSumEqComap, SubmoduleSystem.Sub.directSumEqComap, le_inf_iff, le_inf_iff, comapIff_7 t _ hX hA, comapIff_7 t _ hX hB']
   refine le_antisymm ((key (T.scale_mem_C t _ hL) hS hB).2 (aIdentity_33 t hL).le) ?_
   exact (iffMonotoneHS_2 t hR hL).2 ((key hR hS hB).1 le_rfl)
 theorem nIdentity (n : T.Sub Unit) : n.pow Unit = n := SubmoduleSystem.Sub.nIdentity n

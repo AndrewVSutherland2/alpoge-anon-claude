@@ -326,7 +326,7 @@ theorem cardArithmeticAction (M : ℕ) (G : Type) [Group G] (ρ : Bool → G →
   have x1 := subMemIntegralBound F D u hκ hb cl hs cjImpl ha
   have sumLeMul := existsTop_2 F D u hs a ha
   generalize lieInProof_12 (ρ true) (closedBallMembership 𝔲 (s true)) = 𝔞 at le x1 sumLeMul
-  have zilberPinkConjectureEqToL : ∀ T : Bool → Pt (g + r), (∀ j, T j ∈ detEqUniv g r) → OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 T) →
+  have argumentInProof_167 : ∀ T : Bool → Pt (g + r), (∀ j, T j ∈ detEqUniv g r) → OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 T) →
       grImpl (T true) ∈ OptimalSubvarieties.integralBound 𝔞.normalizer ∧ grImpl (T true) - castMatrixMatrix ℂ κ (grImpl (T false)) ∈ OptimalSubvarieties.integralBound 𝔞 := fun T h k => by
     have := F.mvPolynomialEqAdjoin (F.fromRowsEq (D.mem a ha)).1 k (𝔣 := ringHomBound κ 𝔞) (by
       rw [(F.fromRowsEq (D.mem a ha)).2]
@@ -337,9 +337,9 @@ theorem cardArithmeticAction (M : ℕ) (G : Type) [Group G] (ρ : Bool → G →
     (by rintro (_ | _); exacts [hb, (F.arithmeticActionIdentity_24 hb hκ).1]) cl (ad a ha).2.1 ad) sumLeMul x1
   have hα' := fun j => baseVarInProof_3 (hα j)
   refine ⟨F.lieTCondition_2 hα' m ⟨_, N, le_rfl, ad s hs, s1, fun T₀ h₀ T₂ h₂ k => F.submoduleSubmoduleInclusion_3 (m true) u ⟨h₂, ?_⟩⟩, ?_⟩
-  · have k1Impl := (zilberPinkConjectureEqToL (fun j => cond j T₂ T₀) (by rintro (_ | _); exacts [h₀.1, h₂]) k).2
+  · have k1Impl := (argumentInProof_167 (fun j => cond j T₂ T₀) (by rintro (_ | _); exacts [h₀.1, h₂]) k).2
     have k2Impl := (integralBoundIff_5 ((F.modelInProof_3 g r _ (F.natDegreeEqEval hκ)).2.1 𝔲) _).1 h₀.2
-    convert add_mem (integralBoundLeLinearMap le (sub_mem k1Impl (zilberPinkConjectureEqToL s m (ad s hs)).2))
+    convert add_mem (integralBoundLeLinearMap le (sub_mem k1Impl (argumentInProof_167 s m (ad s hs)).2))
       (integralBoundLeLinearMap ((le_sup_right : detNeAlgebraMap g 𝔲 ≤ lieInProof_2 𝔲 _).trans (F.lieLeL (m true) u)) k2Impl) using 1
     simp only [subIdentity_25, cond_true, cond_false]; abel
   · obtain ⟨𝔫, c⟩ := existsDerivation (α true)⁻¹ cardInProof_149

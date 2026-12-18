@@ -3,14 +3,14 @@ import P.PointedCurveHeights.MarkedCurveCells.TableLinear
 open NumberField Module Arithmetic.V.EffectiveForm
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open Cone GenusImpl
+open Cone PointedCurveNormalForms
 
-private theorem sumsLog (sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {g n r r' : ℕ} {ε ε' B B' : ℝ}
+private theorem sumsLog (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {g n r r' : ℕ} {ε ε' B B' : ℝ}
     (h : MarkedHeightAt g n r ε B) (hr : r' ≤ r) (hε : ε ≤ ε') (hB : B ≤ B') : MarkedHeightAt g n r' ε' B' := by
   intro F _ _ hF A χ S hA hχ hS
   obtain ⟨E, _, _, _, μ, ν, h₁, h₂, h₃, h₄⟩ := h F (hF.trans hr) A χ S hA hχ hS
   refine ⟨E, inferInstance, inferInstance, inferInstance, μ, ν, h₁, h₂, h₃, h₄.trans ?_⟩
-  have p := (sumsImpl.1 F S S).1
+  have p := (argumentInProof_160.1 F S S).1
   have d : 0 ≤ Real.log |(NumberField.discr F : ℝ)| := by
     rw [Real.log_abs]
     exact Real.log_intCast_nonneg _
@@ -110,7 +110,7 @@ theorem coreBGt_2 : ArithmeticGeneratorsCondition_25 := by
     obtain ⟨Q, co, cell, hQ, size⟩ := existsMvPolynomialAeval_3 G (jump G) ⟨hG, fun _ => le_rfl⟩ g n S pos hS
     exact ⟨Q, co, cell, hQ, height _ Q (sizeBound_2 size (monotoneJump hG hgn)) (bGt g n S Q co cell pos hQ)
       (formsImpl g n S Q co cell pos hQ)⟩
-  refine sumsLog coreInProof_3.sumsImpl h le (by gcongr) ?_
+  refine sumsLog coreInProof_3.finitePlace_basics h le (by gcongr) ?_
   exact_mod_cast logLePow_2 hG hg
 
 end Arithmetic.MilnorWood.MarkedCurves.ProofTable

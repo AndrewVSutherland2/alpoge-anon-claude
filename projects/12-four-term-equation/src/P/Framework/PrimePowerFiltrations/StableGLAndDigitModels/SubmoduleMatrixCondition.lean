@@ -27,8 +27,8 @@ theorem isUnitEqDomain (hp : 3 ≤ p) (h : IsUniformLocal (pairVariables E₁ E�
     (hg : IsUnit g) {γ γ' : ℕ → ℝ → ℝ≥0} (hγ : ∀ i, IsBoundedWeight p (γ i)) (hγ' : ∀ i, IsBoundedWeight p (γ' i)) :
     IsAsymptotic (truncEntropySum W (j + 1) E₁ ⊞₂ truncEntropySum W (j + 1) E₂)
       (digitFiltration D (j + 1) γ (natDegreeNeEval (g 0) ![E₁, E₂]) ⊞₂ digitFiltration D (j + 1) γ' (natDegreeNeEval (g 1) ![E₁, E₂]))
-      (digitFiltration D (j + 1) γ (coordinateWronskian (digitAt p 0 (g 0 0)) (digitAt p 0 (g 0 1)) E₁ E₂) ⊞₂
-        digitFiltration D (j + 1) γ' (coordinateWronskian (digitAt p 0 (g 1 0)) (digitAt p 0 (g 1 1)) E₁ E₂)) := by
+      (digitFiltration D (j + 1) γ (natDegreeNeEval_2 (digitAt p 0 (g 0 0)) (digitAt p 0 (g 0 1)) E₁ E₂) ⊞₂
+        digitFiltration D (j + 1) γ' (natDegreeNeEval_2 (digitAt p 0 (g 1 0)) (digitAt p 0 (g 1 1)) E₁ E₂)) := by
   obtain ⟨u, u', -⟩ := indepIff.1 (zModGt_6 h hg)
   have coneAckMembershipNe : ∀ α i, IsBoundedWeight p (![γ, γ'] α i) := Fin.forall_fin_two.2 ⟨hγ, hγ'⟩
   have := chartImpl (D := D) (finTwoArrowEquivFinCasesGt_2 h) g hg ![γ, γ'] coneAckMembershipNe
@@ -37,7 +37,7 @@ theorem isUnitEqDomain (hp : 3 ≤ p) (h : IsUniformLocal (pairVariables E₁ E�
       ⟨u, u'⟩ α)) (fun _ => leAntisymmTransEq _ _) hp
   rw [spanUniv_4, spanIdentity_6, spanIdentity_6, spanIdentity_6] at this
   have e : ∀ α (γ : ℕ → ℝ → ℝ≥0), (boxSum (Finset.range (j + 1)) fun i => D.weightedFiltration (γ i) (submoduleZMod_14 i (g α) ![E₁, E₂])) =
-      digitFiltration D (j + 1) γ (coordinateWronskian (digitAt p 0 (g α 0)) (digitAt p 0 (g α 1)) E₁ E₂) := fun α γ => spanIdentity fun i hi => by
+      digitFiltration D (j + 1) γ (natDegreeNeEval_2 (digitAt p 0 (g α 0)) (digitAt p 0 (g α 1)) E₁ E₂) := fun α γ => spanIdentity fun i hi => by
     rw [zModIdentity_14 _ _ _ _ (Finset.mem_range.1 hi)]
     congr 1
     funext ω
@@ -45,7 +45,7 @@ theorem isUnitEqDomain (hp : 3 ≤ p) (h : IsUniformLocal (pairVariables E₁ E�
   rwa [e, e] at this
 
 theorem matrixGtAdd_2 (hp : 3 ≤ p) (h : IsUniformLocal (pairVariables E₁ E₂)) : IsAsymptotic (truncEntropySum W (j + 1) E₁ ⊞₂ truncEntropySum W (j + 1) E₂)
-    (entropyFiltration W fun ω => E₁ ω + E₂ ω) (entropyFiltration W (coordinateWronskian 1 1 E₁ E₂)) := by
+    (entropyFiltration W fun ω => E₁ ω + E₂ ω) (entropyFiltration W (natDegreeNeEval_2 1 1 E₁ E₂)) := by
   obtain ⟨D⟩ := nonempty_primeDigitModel (W := W)
   have hg : IsUnit (!![1, 1; 0, 1] : Matrix (Fin 2) (Fin 2) (ZMod (p ^ (j + 1)))) := by
     rw [Matrix.isUnit_iff_isUnit_det]; simp
@@ -55,7 +55,7 @@ theorem matrixGtAdd_2 (hp : 3 ≤ p) (h : IsUniformLocal (pairVariables E₁ E�
   have zero : digitAt p 0 (0 : ZMod (p ^ (j + 1))) = 0 := by simp [digitAt]
   obtain ⟨u, u', -⟩ := indepIff.1 (zModGt_6 h hg)
   have := isUnitEqDomain D hp h hg (γ := fun _ => 1) (γ' := 0) (fun _ => IsBoundedWeight.const 1) fun _ => IsBoundedWeight.const 0
-  have e : coordinateWronskian 0 1 E₁ E₂ = E₂ := funext fun ω => by simp [coordinateWronskian]
+  have e : natDegreeNeEval_2 0 1 E₁ E₂ = E₂ := funext fun ω => by simp [natDegreeNeEval_2]
   simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     one, zero, e] at this
   rw [valueEqZero_78 D u', valueEqZero_78 D (indepIff.1 h).2.1, boxEqTop, boxEqTop, spanRangeIdentity_2 u,
@@ -78,9 +78,9 @@ theorem zModEqFinsupp (l : ℕ) : reduceModP (basisVec l : VectorModPow p j) = F
   have : Fact (1 < p ^ (j + 1)) := ⟨powBoundInProof_21 p j⟩
   simp [reduceModP, digitAt, ZMod.val_one]
 theorem zModNeZero_2 (l : ℕ) : reduceModP (basisVec l : VectorModPow p j) ≠ 0 := by simp [zModEqFinsupp]
-theorem generalPositionSubmoduleZMod_2 (l : ℕ) : GeneralPositionImpl {oneLeMulOfOneLeOfOneLe_2 p j l} (submoduleZMod_6 p j l) :=
+theorem generalPositionSubmoduleZMod_2 (l : ℕ) : IsUniformEncoding {oneLeMulOfOneLeOfOneLe_2 p j l} (submoduleZMod_6 p j l) :=
   ⟨submoduleZMod_15 (zModNeZero_2 l), submoduleZModEqCoord (p := p) (j := j) l ▸ coordInProof (powBoundInProof_21 p j) _⟩
-theorem generalPositionSubmoduleZMod {a b : ℕ} (h : a ≠ b) : GeneralPositionImpl (flatInProof p j a b) (pairVariables (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) :=
+theorem generalPositionSubmoduleZMod {a b : ℕ} (h : a ≠ b) : IsUniformEncoding (flatInProof p j a b) (pairVariables (submoduleZMod_6 p j a) (submoduleZMod_6 p j b)) :=
   (generalPositionSubmoduleZMod_2 a).evalEqZero (generalPositionSubmoduleZMod_2 b) (by simpa [iffInjectivePrime] using h)
 omit [Fact p.Prime] in
 theorem disjointInProof_3 {a b c d : ℕ} (h : a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d) : Disjoint (flatInProof p j a b) (flatInProof p j c d) := by

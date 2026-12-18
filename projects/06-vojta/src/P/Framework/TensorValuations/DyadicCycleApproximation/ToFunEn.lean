@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapSubmodule
+public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationComap
 import Q.WittVectorsAndTensors.TensorValuationMetrics.Module
 
 @[expose] public section
@@ -12,7 +12,7 @@ namespace ArithmeticProofFramework.ForAllDataTranscendentalCondition.UnusedVaria
 theorem distBound_43 {O : MemConstMaxMaxData} (h : ¬ MaxCondition_2 O) {V : Type} {F : TensorValuation V} (hF : F.distLeAdd O) (a b c e : V) :
     F.d a c + F.d b e ≤ max (F.d a b + F.d c e) (F.d a e + F.d b c) := by
   by_contra hlt
-  refine h ⟨F.comapSubmodule ![a, b, c, e], TensorValuation.distLeAdd.comapSubmodule hF _, ?_⟩
+  refine h ⟨F.comap ![a, b, c, e], TensorValuation.distLeAdd.comap hF _, ?_⟩
   simpa using hlt
 
 def toFunEn {V E E' : Type} [Fintype E] [Fintype E'] (en : E → Bool → V) (en' : E' → Bool → V) (a : E → ℝ)

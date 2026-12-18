@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.PadicValuationGraphs
 
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 open Classical
 
 namespace ringOfIntegersInProof

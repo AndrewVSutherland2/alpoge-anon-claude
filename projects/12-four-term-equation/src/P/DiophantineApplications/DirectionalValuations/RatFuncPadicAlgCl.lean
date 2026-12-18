@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace pushNotInProof_20
@@ -342,7 +342,7 @@ lemma univImage_7 {F : Type} [Field F] (N : ℕ) (L : List F) : (univImage N L).
   exact ⟨e, fun i _ => abs_le.mp (he i), rfl⟩
 
 lemma evalDistinctEqComapSubmodule {K F : Type} [Field K] [Field F] [Algebra K F] {p : ℕ} {D : Derivation K F F}
-    {base : Set F} {T : (F → F) → Set F} (C : FourTermSeventhPowers.Complex p K F D base T) (L : C.V → ℝ)
+    {base : Set F} {T : (F → F) → Set F} (C : ValuationComplexes.Complex p K F D base T) (L : C.V → ℝ)
     (s : (Σ x, (C.S x).Dir) → ℤ)
     (h1 : ∀ x, ∃ f : (C.S x).Dir → ℤ, f.support.Finite ∧ (∀ d, s ⟨x, d⟩ ≤ f d) ∧ ∑ᶠ d, f d ≤ 0)
     (h2 : ∀ e e', C.Edge e e' → ∃ len : ℝ, 0 < len ∧ L e'.1 = L e.1 - len * s e)
@@ -514,7 +514,7 @@ lemma primrecSuccNonneg_7 (D : Derivation K (RatFunc K) (RatFunc K)) (hD : D Rat
 
 end pushNotInProof_20
 
-theorem pushNotInProof_20 : AbcStatementRelativeInequalityAt := by
+theorem pushNotInProof_20 : FourTermDegreeBoundPadicCase := by
   intro isWeightedHomogeneous_33 hSqImpl hG
   obtain ⟨⟨⟨argumentInProof_42, -, -, -⟩, -, symplecticGroupInProof_19, -, -, -⟩, -, -, -, -, hRatFunc_14, htargetInProof_2, schemeInProof_22, -, formHeightInProof_16⟩ :=
     hG

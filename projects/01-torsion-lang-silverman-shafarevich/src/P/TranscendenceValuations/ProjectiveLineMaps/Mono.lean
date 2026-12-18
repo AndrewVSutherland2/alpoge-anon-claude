@@ -174,32 +174,32 @@ theorem mvPolynomialDistinct_19 (f : ProjectiveLineEndomorphism K de) {E : Type*
     simp [Polynomial.eval₂_add, Polynomial.eval₂_mul, e1, e2] at this
 
 theorem arithmeticActionEqSum (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K) (i : Fin 2) :
-    f.arithmeticActionImpl v i = ∑ k : Fin (de + 1),
+    f.evalVec v i = ∑ k : Fin (de + 1),
       formCoeffs de ![f.F, f.G] (i, k) * (v 0 ^ (k : ℕ) * v 1 ^ (de - k)) := by
   have h0 := ratFuncIdentity v f.isHomogeneous_F
   have h1 := ratFuncIdentity v f.isHomogeneous_G
   fin_cases i
-  · simpa [ProjectiveLineEndomorphism.arithmeticActionImpl, formCoeffs, mono] using h0
-  · simpa [ProjectiveLineEndomorphism.arithmeticActionImpl, formCoeffs, mono] using h1
+  · simpa [ProjectiveLineEndomorphism.evalVec, formCoeffs, mono] using h0
+  · simpa [ProjectiveLineEndomorphism.evalVec, formCoeffs, mono] using h1
 
 theorem arithmeticActionEqEval (f : ProjectiveLineEndomorphism K de) (x : K) :
-    f.arithmeticActionImpl ![x, 1] = ![(existsDifferentiableOnMetric f.F).eval x, (existsDifferentiableOnMetric f.G).eval x] := by
+    f.evalVec ![x, 1] = ![(existsDifferentiableOnMetric f.F).eval x, (existsDifferentiableOnMetric f.G).eval x] := by
   funext i
-  fin_cases i <;> simp [ProjectiveLineEndomorphism.arithmeticActionImpl, evalEqMvPolynomial_10 x f.isHomogeneous_F, evalEqMvPolynomial_10 x f.isHomogeneous_G]
+  fin_cases i <;> simp [ProjectiveLineEndomorphism.evalVec, evalEqMvPolynomial_10 x f.isHomogeneous_F, evalEqMvPolynomial_10 x f.isHomogeneous_G]
 
 theorem actIdentity (f : ProjectiveLineEndomorphism K de) (c : K) (v : Fin 2 → K) :
-    f.arithmeticActionImpl (c • v) = c ^ de • f.arithmeticActionImpl v := by
+    f.evalVec (c • v) = c ^ de • f.evalVec v := by
   have hs : ∀ P : MvPolynomial (Fin 2) K, P.IsHomogeneous de →
       MvPolynomial.eval (c • v) P = c ^ de * MvPolynomial.eval v P :=
     fun P hP => eval₂_smul (RingHom.id K) c v hP
   funext i
-  fin_cases i <;> simp [ProjectiveLineEndomorphism.arithmeticActionImpl, hs _ f.isHomogeneous_F, hs _ f.isHomogeneous_G]
+  fin_cases i <;> simp [ProjectiveLineEndomorphism.evalVec, hs _ f.isHomogeneous_F, hs _ f.isHomogeneous_G]
 
-theorem arithmeticActionNeZero_3 (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K) (hvImpl : v ≠ 0) : f.arithmeticActionImpl v ≠ 0 := by
+theorem arithmeticActionNeZero_3 (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K) (hvImpl : v ≠ 0) : f.evalVec v ≠ 0 := by
   intro h
   rcases mvPolynomialDistinct_19 f (RingHom.id K) v hvImpl with h' | h'
-  · exact h' (by simpa [ProjectiveLineEndomorphism.arithmeticActionImpl] using congrFun h 0)
-  · exact h' (by simpa [ProjectiveLineEndomorphism.arithmeticActionImpl] using congrFun h 1)
+  · exact h' (by simpa [ProjectiveLineEndomorphism.evalVec] using congrFun h 0)
+  · exact h' (by simpa [ProjectiveLineEndomorphism.evalVec] using congrFun h 1)
 
 theorem mvPolynomialModel : mvPolynomialInProof_2.modelInProof_2 := by
   intro K _ de f
@@ -212,11 +212,11 @@ theorem mvPolynomialModel : mvPolynomialInProof_2.modelInProof_2 := by
 
 
 theorem arithmeticActionEqCoeff_2 (f : ProjectiveLineEndomorphism K de) :
-    f.arithmeticActionImpl ![1, 0] = ![f.F.coeff (mono de de), f.G.coeff (mono de de)] := by
+    f.evalVec ![1, 0] = ![f.F.coeff (mono de de), f.G.coeff (mono de de)] := by
   have h0 : MvPolynomial.eval ![1, 0] f.F = _ := mvPolynomialEqCoeff_33 (RingHom.id K) f.isHomogeneous_F
   have h1 : MvPolynomial.eval ![1, 0] f.G = _ := mvPolynomialEqCoeff_33 (RingHom.id K) f.isHomogeneous_G
   funext i
-  fin_cases i <;> simp [ProjectiveLineEndomorphism.arithmeticActionImpl, h0, h1]
+  fin_cases i <;> simp [ProjectiveLineEndomorphism.evalVec, h0, h1]
 
 theorem mulEqZero_79 (w : Fin 2 → K) (y : Option K) (h : abelianVarietyGrpProper w = y) :
     homogeneousCoords y 1 * w 0 - homogeneousCoords y 0 * w 1 = 0 := by
@@ -341,14 +341,14 @@ def comp {a b e : ℕ} (f : ProjectiveLineEndomorphism K a) (g : ProjectiveLineE
     · exact h1 (by simpa using congrFun h0 1)
 
 theorem actIdentity_6 {a b e : ℕ} (f : ProjectiveLineEndomorphism K a) (g : ProjectiveLineEndomorphism K b) (h : e = b * a)
-    (v : Fin 2 → K) : (comp f g h).arithmeticActionImpl v = f.arithmeticActionImpl (g.arithmeticActionImpl v) := by
-  have hw : (fun i => MvPolynomial.eval₂Hom (RingHom.id K) v (![g.F, g.G] i)) = g.arithmeticActionImpl v := by
+    (v : Fin 2 → K) : (comp f g h).evalVec v = f.evalVec (g.evalVec v) := by
+  have hw : (fun i => MvPolynomial.eval₂Hom (RingHom.id K) v (![g.F, g.G] i)) = g.evalVec v := by
     funext i; fin_cases i <;> rfl
   have key : ∀ P : MvPolynomial (Fin 2) K,
-      MvPolynomial.eval v (MvPolynomial.bind₁ ![g.F, g.G] P) = MvPolynomial.eval (g.arithmeticActionImpl v) P := by
+      MvPolynomial.eval v (MvPolynomial.bind₁ ![g.F, g.G] P) = MvPolynomial.eval (g.evalVec v) P := by
     intro P
     change MvPolynomial.eval₂Hom (RingHom.id K) v (MvPolynomial.bind₁ ![g.F, g.G] P) =
-      MvPolynomial.eval₂Hom (RingHom.id K) (g.arithmeticActionImpl v) P
+      MvPolynomial.eval₂Hom (RingHom.id K) (g.evalVec v) P
     rw [MvPolynomial.eval₂Hom_bind₁, hw]
   funext i
   fin_cases i
@@ -369,15 +369,15 @@ def mvPolynomialIsHomogeneous_52 (e : ℕ) (h : e = 1) : ProjectiveLineEndomorph
     · simpa using hc.1
     · simpa using hc.2
 
-theorem arithmeticActionFinCases (e : ℕ) (h : e = 1) (v : Fin 2 → K) : (mvPolynomialIsHomogeneous_52 (K := K) e h).arithmeticActionImpl v = v := by
+theorem arithmeticActionFinCases (e : ℕ) (h : e = 1) (v : Fin 2 → K) : (mvPolynomialIsHomogeneous_52 (K := K) e h).evalVec v = v := by
   funext i
-  fin_cases i <;> simp [ProjectiveLineEndomorphism.arithmeticActionImpl, mvPolynomialIsHomogeneous_52]
+  fin_cases i <;> simp [ProjectiveLineEndomorphism.evalVec, mvPolynomialIsHomogeneous_52]
 
 noncomputable def isHomogeneousEqMatrix (f : ProjectiveLineEndomorphism K de) : (n : ℕ) → ProjectiveLineEndomorphism K (de ^ n)
   | 0 => mvPolynomialIsHomogeneous_52 _ (pow_zero de)
   | n + 1 => comp f (isHomogeneousEqMatrix f n) (pow_succ de n)
 
-theorem arithmeticActionIdentity_35 (f : ProjectiveLineEndomorphism K de) (n : ℕ) (v : Fin 2 → K) : (isHomogeneousEqMatrix f n).arithmeticActionImpl v = f.arithmeticActionImpl^[n] v := by
+theorem arithmeticActionIdentity_35 (f : ProjectiveLineEndomorphism K de) (n : ℕ) (v : Fin 2 → K) : (isHomogeneousEqMatrix f n).evalVec v = f.evalVec^[n] v := by
   induction n with
   | zero => rw [isHomogeneousEqMatrix]; exact arithmeticActionFinCases _ _ v
   | succ n ih => rw [isHomogeneousEqMatrix, actIdentity_6, ih, Function.iterate_succ_apply']

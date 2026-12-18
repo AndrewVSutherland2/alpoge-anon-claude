@@ -8,7 +8,7 @@ public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroMatrix6
 public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroMatrix3
 public import P.ResidueBoxFamilies.OrderReduction.SqrtBound3
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.FamGtRangeIoi
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.OrderReduction.LamEqMul
 public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoi
 public import P.GaloisPrimeEstimates.WitnessContexts.LogBound
@@ -45,7 +45,7 @@ theorem existsNeZeroMatrix_7 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCo
     ∀ (ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (ofApply h η (matrixInProof_118 A f) α))
       (ζ' : ∀ α, NeZeroFamZModCellData w sc (e.matrixInProof_10 a q α) (ofApply h η (matrixInProof_148 e h η lam A f) α)),
     (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) → (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ' α)) →
-      CondSuccCondition (e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl)
+      CondSuccCondition (e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.pi fun α => (ζ α).toFamImpl)) (FamImpl.pi fun α => (ζ' α).toFamImpl)
         (Θ ^ c * (Real.sqrt ϖ + η ^ (1 / 4 : ℝ) + Real.sqrt (o₁ sc)) * Real.sqrt (Fintype.card σ : ℝ) + o₁ sc) := by
   obtain ⟨c₁, hA⟩ := RCeilPosTheory.existsNeZeroMatrix_20 hS
   obtain ⟨c₂, hN⟩ := RCeilPosTheory.existsNeZeroMatrix_14 hS
@@ -258,7 +258,7 @@ theorem existsNeZeroMatrix_7 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCo
           mul_le_mul (mul_le_mul hPowIdentity_52 this hClosedBallMembership (by positivity)) hOneLeSM (Real.sqrt_nonneg _) (by positivity)
       _ ≤ _ := by gcongr
   have hy : ∀ X : MixedSampleSpace → ∀ α, ZMod (e.matrixInProof_10 a q α), IsUniformLocal X →
-      radius ((e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)).Y X) ≤ sc.T ^ (1 / 2 : ℝ) := by
+      radius ((e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.pi fun α => (ζ α).toFamImpl)).Y X) ≤ sc.T ^ (1 / 2 : ℝ) := by
     intro X hX
     have h1 := hLogBound X hX
     have h3 : Θ * Real.sqrt (Fintype.card σ : ℝ) ≤ sc.T ^ (1 / 4 : ℝ) := by
@@ -270,7 +270,7 @@ theorem existsNeZeroMatrix_7 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCo
     have h4 := mul_le_mul_of_nonneg_right hPowEqBy_689 (by positivity : (0 : ℝ) ≤ sc.T ^ (1 / 4 : ℝ))
     linarith [hsG]
   have valuationAlgebraMap_5 := ResidueFamilyEstimates.famGtRangeIoi (p := ofApply h η (matrixInProof_148 e h η lam A f)) hT hE.hCardLePow (mulIdentity := Θ) hOneStrictBound_2 hPowBound_3
-    hgp (e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) hAb hy hValueNonneg_51 hPowBound_116 hLogBound hQ
+    hgp (e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.pi fun α => (ζ α).toFamImpl)) hAb hy hValueNonneg_51 hPowBound_116 hLogBound hQ
     (fun α => ⟨hPosOfNeZeroIdentity α, mvPowerSeriesPderiv_2 α⟩) hLogLePow_11 MatrixCenDecData hζ'
   refine fun X hX => (valuationAlgebraMap_5 X hX).trans ?_
   have hδ : Θ * Real.sqrt η + 3 * o₁ sc + ResidueFamilyEstimates.artinLSeries_4 sc ≤ 5 * Θ * s ^ 2 := by

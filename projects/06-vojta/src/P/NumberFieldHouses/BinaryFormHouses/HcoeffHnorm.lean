@@ -1,7 +1,7 @@
 import P.NumberFieldHouses.BinaryFormHouses.NumberFieldMvPolynomialCondition
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module MvPolynomial Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 
 variable {F : Type} [Field F] [NumberField F]
@@ -123,4 +123,4 @@ theorem hcoeffHnorm_2 (hB : NumberFieldInfinitePlaceCondition_10) (hC : NumberFi
     have := Real.log_le_log (by positivity) (mul_le_mul_of_nonneg_left hjR (by norm_num : (0 : ℝ) ≤ 2))
     nlinarith
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates

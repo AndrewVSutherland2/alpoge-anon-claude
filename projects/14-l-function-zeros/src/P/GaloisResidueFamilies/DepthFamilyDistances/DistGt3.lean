@@ -12,7 +12,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.IsGaloisDistTriangleTheory.DepthLeSqrtOfSqLeTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
   (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
 
 theorem oneStrictBound_22 {m : ℕ} {a : MeasurableBddAboveCarrier L} (hc : 1 ≤ c) (ha : lamInProof w sc c B m a) {P : Nat.Primes}
@@ -51,7 +51,7 @@ theorem distGt_3 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 
   obtain ⟨E, hE1, hE2Impl⟩ := hE0
   set x := R.fractionRingAlgebraMap a q X with hx
   obtain ⟨c0, hc0⟩ : ∃ c0 : (w.A.res P).M.F,
-      c0 = boxSum Finset.univ fun i : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n (a i.2) (E i) :=
+      c0 = boxSum Finset.univ fun i : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (a i.2) (E i) :=
     ⟨_, rfl⟩
   have h1 : dist (w.polynomialIdentity P x) c0 ≤ sc.e := by
     subst hc0
@@ -64,12 +64,12 @@ theorem distGt_3 {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 
   rw [hred]
   have squarefreeInProof_10 : ∀ i, IsUniformLocal (E i) := fun i => ((iffCardSubmoduleIndep (E := fun i o => E i o)).1 (by convert hE1)).1 i
   have htermImpl : ∀ i : Unit × (L ≃ₐ[ℚ] L),
-      -rangeIoi_2 m (a i.2) ≤ conePairing (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) (w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n (a i.2) (E i)) := by
+      -rangeIoi_2 m (a i.2) ≤ conePairing (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) (w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (a i.2) (E i)) := by
     intro i
     have hMeasurableConditionIdentity_20 : MeasurableCondition (UltrafilterTendstoAtTopRepData.depth sc m).n (a i.2) := by rw [hn]; exact hst i.2
     have h := w.derivationInProof.coneLeMatrix P h7 hMeasurableConditionIdentity_20 (squarefreeInProof_10 i) evalFinrankIdentity
     have hENNRealGt : ZeroFreeHalfPlane.Cone.eNNRealLeMetric P (UltrafilterTendstoAtTopRepData.depth sc m).n (a i.2) = rangeIoi_2 m (a i.2) :=
-      (ZeroFreeHalfPlane.coneEqRangeIoi w.fueterPolyaConjectureStatement P hMeasurableConditionIdentity_20.1 (hspImpl i.2) le_rfl).trans (by rw [hn])
+      (ZeroFreeHalfPlane.coneEqRangeIoi w.window_spec P hMeasurableConditionIdentity_20.1 (hspImpl i.2) le_rfl).trans (by rw [hn])
     rw [hENNRealGt] at h
     exact h.trans_eq (matrixIdentity _ _)
   have hpos : -rangeIoi_6 m a ≤ conePairing c0 (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) := by

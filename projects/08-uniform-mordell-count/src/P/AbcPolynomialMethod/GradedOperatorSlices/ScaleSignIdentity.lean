@@ -195,7 +195,7 @@ private theorem depEqZero_15 {π : ∀ N : ℝ, idealMvPowerSeries (intermediate
     exact ht
 end DepSubalgebraEndDegreeDepData
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {p : ℕ} [Fact p.Prime] {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ}
   {π : ∀ N : ℝ, idealMvPowerSeries (intermediateFieldAlgebraicClosure p) dep →ₗ[intermediateFieldAlgebraicClosure p] DualSubmoduleDepCarrier p dep (intermediateFieldAlgebraicClosure p) N} {E : (ι → ℤ) → idealMvPowerSeries (intermediateFieldAlgebraicClosure p) dep}
 
@@ -306,7 +306,7 @@ private theorem submoduleDepEqZero (hd : DepSurjSurjectiveDepData p dep (interme
     rw [show (⟨F₁ + F₂, hF⟩ : submoduleDep_5 p dep (intermediateFieldAlgebraicClosure p) ((1 - e) * P.N)) = ⟨F₁, h₁⟩ + ⟨F₂, h₂⟩ from rfl,
       map_add, ihx hK.1 v (Submodule.mem_inf.1 hv').1 F₁ h₁ hF₁,
       ihy hK.2 v (Submodule.mem_inf.1 hv').2 F₂ h₂ hF₂, add_zero]
-end CMFieldPropertiesImpl
+end Auxiliary
 
 theorem scaleSignIdentity : ArithmeticCondition_420 := by
   intro scale signIdentity p _ ι _ _ dep n a e σ S ρ z K U hK hLamEqZero hU hUK c hc

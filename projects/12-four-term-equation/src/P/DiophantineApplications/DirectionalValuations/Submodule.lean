@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 
 namespace submoduleInProof_516
@@ -766,7 +766,7 @@ theorem eNeMax {K F : Type} [Field K] [Field F] [Algebra K F]
 theorem subLtX_3 (hR : ValuationSubmonoidCondition) (hC : Choice) (hT : ForAllDataValCondition) {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (X : Γ)
     (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (htop : Top S a (algebraMap K F z) X) (i : Fin 3) (b : Fin 4 → F)
-    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FullImpl D S.finsuppStrictBound S.δ0 b X)
+    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FlatAt D S.finsuppStrictBound S.δ0 b X)
     (hI : eighthPowerGapRatio S.finsuppStrictBound b < smallerPairValuationRatio S.finsuppStrictBound b ^ 8) (d : S.Dir) :
     S.w d (equivPermLam_2 D (S.δ d) b - equivPermLam_2 D S.δ0 b) < X := by
   have hz' : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
@@ -1190,7 +1190,7 @@ theorem maxInProof_108 {F : Type} [Field F] (w : Valuation F Γ) (c : Fin 4 → 
 theorem subLtX_2 (hR : ValuationSubmonoidCondition) (hC : Choice) (hT : ForAllDataValCondition) {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (X : Γ)
     (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (htop : Top S a (algebraMap K F z) X) (i : Fin 3) (b : Fin 4 → F)
-    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FullImpl D S.finsuppStrictBound S.δ0 b X)
+    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FlatAt D S.finsuppStrictBound S.δ0 b X)
     (hI : eighthPowerGapRatio S.finsuppStrictBound b < smallerPairValuationRatio S.finsuppStrictBound b ^ 8) (d : S.Dir) (hd : ToMultisetCondition D (S.w d) (S.δ d) (existsFrameFlat b)) :
     S.w d (equivPermLam_2 D (S.δ d) (existsFrameFlat b) - equivPermLam_2 D (S.δ d) b) < X := by
   have hz' : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
@@ -1509,7 +1509,7 @@ theorem valueNeZero_578 {F : Type} [Field F] (c : Fin 4 → F) (hc : ∀ j, c j 
 theorem algebraMapEqPow_7 (hR : ValuationSubmonoidCondition) (hC : Choice) (hT : ForAllDataValCondition) {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (X : Γ)
     (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (htop : Top S a (algebraMap K F z) X) (i : Fin 3) (b : Fin 4 → F)
-    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FullImpl D S.finsuppStrictBound S.δ0 b X)
+    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FlatAt D S.finsuppStrictBound S.δ0 b X)
     (hI : eighthPowerGapRatio S.finsuppStrictBound b < smallerPairValuationRatio S.finsuppStrictBound b ^ 8) :
     ∀ d, xi2 D (S.w d) (S.δ d) a (algebraMap K F z) = X ^ 2 ∧ S.w d (equivPermLam_2 D (S.δ d) b) = X := by
   subst hb
@@ -2128,7 +2128,7 @@ theorem nonnegativeLtX {K F : Type} [Field K] [Field F] [Algebra K F]
 theorem nonnegativeLtX_2 (hR : ValuationSubmonoidCondition) (hC : Choice) (hT : ForAllDataValCondition) {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (X : Γ)
     (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (htop : Top S a (algebraMap K F z) X) (i : Fin 3) (b : Fin 4 → F)
-    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FullImpl D S.finsuppStrictBound S.δ0 b X)
+    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FlatAt D S.finsuppStrictBound S.δ0 b X)
     (hIooIdentity : smallerPairValuationRatio S.finsuppStrictBound b ^ 8 ≤ eighthPowerGapRatio S.finsuppStrictBound b) :
     pairedWronskianRatio D S.finsuppStrictBound b * maxWronskianRatio D S.finsuppStrictBound b < X := by
   have hζ : (algebraMap K F z) ^ 8 = -1 := by rw [← map_pow, hz, map_neg, map_one]
@@ -2482,7 +2482,7 @@ theorem xIdentity_163 {K F : Type} [Field K] [Field F] [Algebra K F]
 theorem xIdentity_154 (hR : ValuationSubmonoidCondition) (hC : Choice) (hT : ForAllDataValCondition) {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (X : Γ)
     (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (htop : Top S a (algebraMap K F z) X) (i : Fin 3) (b : Fin 4 → F)
-    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FullImpl D S.finsuppStrictBound S.δ0 b X)
+    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FlatAt D S.finsuppStrictBound S.δ0 b X)
     (hIooIdentity : smallerPairValuationRatio S.finsuppStrictBound b ^ 8 ≤ eighthPowerGapRatio S.finsuppStrictBound b) (hG : pairedWronskianRatio D S.finsuppStrictBound b * maxWronskianRatio D S.finsuppStrictBound b < X) (s : Bool)
     (hs : ToMultisetCondition D S.finsuppStrictBound S.δ0 (resultantIffRoots s b)) (hz2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (resultantIffRoots s b) = X ^ 2) :
     S.finsuppStrictBound (submoduleInProof_673 D (resultantIffRoots s b)) = X := by
@@ -3827,7 +3827,7 @@ theorem subLtMax {K F : Type} [Field K] [CharZero K] [Field F] [Algebra K F]
 theorem powIdentityHdropLe (hR : ValuationSubmonoidCondition) (hC : Choice) (hT : ForAllDataValCondition) {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (X : Γ)
     (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (htop : Top S a (algebraMap K F z) X) (i : Fin 3) (b : Fin 4 → F)
-    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FullImpl D S.finsuppStrictBound S.δ0 b X)
+    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FlatAt D S.finsuppStrictBound S.δ0 b X)
     (hIooIdentity : smallerPairValuationRatio S.finsuppStrictBound b ^ 8 ≤ eighthPowerGapRatio S.finsuppStrictBound b) (hG : pairedWronskianRatio D S.finsuppStrictBound b * maxWronskianRatio D S.finsuppStrictBound b < X) (s : Bool)
     (hs : ToMultisetCondition D S.finsuppStrictBound S.δ0 (resultantIffRoots s b)) (hz2 : maxNonnegative_3 D S.finsuppStrictBound S.δ0 (resultantIffRoots s b) = X ^ 2) (d : S.Dir)
     (hdrop : eighthPowerGapRatio (S.w d) b < smallerPairValuationRatio (S.w d) b ^ 8) :
@@ -3992,7 +3992,7 @@ theorem unfoldMinEqLeftEq {F : Type} [Field F] (w : Valuation F Γ) (c : Fin 4 �
 theorem algebraMapEqPow_4 (hR : ValuationSubmonoidCondition) (hC : Choice) (hT : ForAllDataValCondition) {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (z : K) (X : Γ)
     (hz : z ^ 8 = -1) (ha : SubMatrixRelEqCases D a) (htop : Top S a (algebraMap K F z) X) (i : Fin 3) (b : Fin 4 → F)
-    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FullImpl D S.finsuppStrictBound S.δ0 b X)
+    (hb : b = evalEqZero_3 (algebraMap K F z) i a) (hfull : FlatAt D S.finsuppStrictBound S.δ0 b X)
     (hIooIdentity : smallerPairValuationRatio S.finsuppStrictBound b ^ 8 ≤ eighthPowerGapRatio S.finsuppStrictBound b) :
     ∀ d, xi2 D (S.w d) (S.δ d) a (algebraMap K F z) = X ^ 2 ∧
       (eighthPowerGapRatio (S.w d) b = smallerPairValuationRatio (S.w d) b ^ 8 ∨ S.w d (equivPermLam_2 D (S.δ d) b) = X) := by

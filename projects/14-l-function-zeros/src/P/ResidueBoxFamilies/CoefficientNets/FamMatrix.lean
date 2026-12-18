@@ -44,10 +44,10 @@ def matrixZMod_24 {κ m k : ℕ} (Q q' : ℕ) :
 
 def famMatrix_4 {κ m k Q q' : ℕ} [NeZero Q] [NeZero q'] (y₁ : FamImpl w (matrixInProof_2 κ m → ZMod Q)) (y₂ : FamImpl w (matrixInProof_2 κ k → ZMod q')) :
     FamImpl w ((matrixInProof_2 κ m → ZMod Q) × (matrixInProof_2 κ k → ZMod q')) :=
-  FamilyOperations.add (FamilyOperations.comapSubmodule Prod.fst FamilyOperations.toFunInvFunMap_2 y₁) (FamilyOperations.comapSubmodule Prod.snd FamilyOperations.toFunInvFunMap y₂)
+  FamilyOperations.add (FamilyOperations.comap Prod.fst FamilyOperations.toFunInvFunMap_2 y₁) (FamilyOperations.comap Prod.snd FamilyOperations.toFunInvFunMap y₂)
 
 def famMatrix_3 {κ m k Q q' : ℕ} [NeZero Q] [NeZero q'] (y₁ : FamImpl w (matrixInProof_2 κ m → ZMod Q))
     (y₂ : FamImpl w (matrixInProof_2 κ k → ZMod q')) : FamImpl w (matrixInProof_2 κ m → ZMod Q) :=
-  FamilyOperations.push (FamilyOperations.comapSubmodule (matrixZMod_24 (κ := κ) (m := m) (k := k) Q q') (FamilyOperations.uniqueApplySymmApply _) (famMatrix_4 y₁ y₂))
+  FamilyOperations.push (FamilyOperations.comap (matrixZMod_24 (κ := κ) (m := m) (k := k) Q q') (FamilyOperations.uniqueApplySymmApply _) (famMatrix_4 y₁ y₂))
 
 end ArtinLSeries.CoefficientNets.NeZeroMeasureTheoryTheory_2

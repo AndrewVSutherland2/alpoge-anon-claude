@@ -63,7 +63,7 @@ theorem pNeNatDegree_6 (j : ℕ) : finrankLeMinpoly F ((U ^ j :) : Set K) = finr
   rw [finrankLeMinpoly, Submodule.pow_eq_span_pow_set, span_span_of_tower, Submodule.span_pow]
 
 def isNonarchimedeanFactorial (n : ℕ) : ℕ := n.factorial * (2 * 3 ^ n) * (2 * 2 ^ n * 3 + 1) ^ n
-theorem low (ptsLeDetIdentity : SubmoduleTrdegCondition) (uniformBoundsArtinLSeries : ArtinLSeriesImpl) (isAlgebraicIff_2 : MatrixZModCondition_3) (cn : MvPowerSeriesOrderCondition) [CharZero k] (f : IntermediateFieldCharZeroCondition k K) (aMemIntermediateField : NumberFieldHeightOneSpectrum k K) {n₀ n q a : ℕ} {t : Fin (q + 1) → F} {D : _} {τ : F →ₐ[k] MvPowerSeries (Fin (q + 1)) F}
+theorem low (ptsLeDetIdentity : SubmoduleTrdegCondition) (argumentInProof_164 : ArtinLSeriesImpl) (isAlgebraicIff_2 : MatrixZModCondition_3) (cn : MvPowerSeriesOrderCondition) [CharZero k] (f : IntermediateFieldCharZeroCondition k K) (aMemIntermediateField : NumberFieldHeightOneSpectrum k K) {n₀ n q a : ℕ} {t : Fin (q + 1) → F} {D : _} {τ : F →ₐ[k] MvPowerSeries (Fin (q + 1)) F}
     (ty : SubringDerivationMvPowerSeriesData t D τ) (hn : n ≤ n₀) (hq : q + 1 ≤ n₀) (hd : Algebra.trdeg F K ≤ n₀) (fg : U.FG) (ne : U ≠ ⊥) (g : AdjoinDerivationCondition k (U : Set K)) (a0 : 0 < a) (is : RangeOrderCondition τ U a) (cp : OrderLinearOrderCondition τ U (2 * 2 ^ n * a)) :
     ∃ j > 0, ∃ N, Box k F ((U ^ j :) : Set K) N ∧ a * j ≤ 3 * n₀ * (2 * isNonarchimedeanFactorial n₀) * N := by
   have := zeroLocusGt k F
@@ -89,13 +89,13 @@ theorem low (ptsLeDetIdentity : SubmoduleTrdegCondition) (uniformBoundsArtinLSer
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (Nat.succ_pos _) (Nat.le_of_succ_le hq))) (h₃.trans_le (Nat.le_mul_of_pos_left _ A0Impl)) (by unfold isNonarchimedeanFactorial; positivity)
   refine ⟨j₁ * (3 * j) * (q + 1), by positivity, N, ?_, ?_⟩
   · rw [pow_mul, pow_mul]
-    exact (uniformBoundsArtinLSeries k F K f aMemIntermediateField _ t D τ _ ty ((fg.pow j₁).pow _)).2.2 _ N valuationLePow h₆
+    exact (argumentInProof_164 k F K f aMemIntermediateField _ t D τ _ ty ((fg.pow j₁).pow _)).2.2 _ N valuationLePow h₆
   · calc a * (j₁ * (3 * j) * (q + 1)) = 3 * (q + 1) * (a * j₁ * j) := by ring
       _ ≤ 3 * n₀ * (2 * isNonarchimedeanFactorial n₀ * N) := Nat.mul_le_mul (Nat.mul_le_mul_left _ hq) h₇
       _ = _ := by ring
 
 theorem uniformBounds_81 : UniformBounds.AlgebrConditionArtinLSeriesCondition := by
-  intro vEqZero aevalIdentity_6 ptsLeDetIdentity uniformBoundsArtinLSeries ord completionIdentity isAlgebraicIff_2 cn n₀
+  intro vEqZero aevalIdentity_6 ptsLeDetIdentity argumentInProof_164 ord completionIdentity isAlgebraicIff_2 cn n₀
   refine ⟨2 ^ n₀ * (3 * n₀ * (2 * isNonarchimedeanFactorial n₀)), fun k K _ _ _ _ f aMemIntermediateField n hn aevalLeMul U B b i fU specInProof_3 powBoundInProof_14 gBImpl b0Impl i0 hb => ?_⟩
   obtain ⟨n', t, ht, e⟩ := isTranscendenceBasisEqQ f
   obtain rfl : n' = n := Nat.cast_injective (e.symm.trans aevalLeMul)
@@ -123,7 +123,7 @@ theorem uniformBounds_81 : UniformBounds.AlgebrConditionArtinLSeriesCondition :=
   obtain ⟨D', hD', -⟩ := (vEqZero k F submoduleZMod_2 _ t' ht').1
   obtain ⟨τ', ty'⟩ := (aevalIdentity_6.1 k F submoduleZMod_2 _ t' D' hD').1
   have ad : Algebra.trdeg k F + Algebra.trdeg F K ≤ n₀ := ((trdeg_add_eq k F).trans aevalLeMul).le.trans (Nat.cast_le.2 hn)
-  obtain ⟨j', p', N, powBoundCastInjective, l⟩ := low ptsLeDetIdentity uniformBoundsArtinLSeries isAlgebraicIff_2 cn f aMemIntermediateField ty' hn (Nat.cast_le.1 (e'.ge.trans (le_self_add.trans ad))) (le_add_self.trans ad) (fVImpl.pow j) (pow_ne_zero j nV)
+  obtain ⟨j', p', N, powBoundCastInjective, l⟩ := low ptsLeDetIdentity argumentInProof_164 isAlgebraicIff_2 cn f aMemIntermediateField ty' hn (Nat.cast_le.1 (e'.ge.trans (le_self_add.trans ad))) (le_add_self.trans ad) (fVImpl.pow j) (pow_ne_zero j nV)
     (existsEqAddOneOfNeZeroNe_2 nV (existsMemNeZeroOfNeBotTopUnique instIsUltrametricDistMatrix gBImpl) j0Impl) a0 (hF _ t' D' τ' ty').1 ((hF _ t' D' τ' ty').2 _ cp)
   refine ⟨F, hLamEqLamSubmodule, equivFinInProof, j * j', Nat.mul_pos j0Impl p', N, by rwa [pow_mul], ?_⟩
   calc b * i * (j * j') = b * i * j * j' := by ring

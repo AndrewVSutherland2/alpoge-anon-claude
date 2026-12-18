@@ -23,7 +23,7 @@ structure SubmoduleMatrixMemIncData {W : Type} [AddCommGroup W] [Module R W] (U 
       arithmeticAction W s z = arithmeticAction W c y → ∃ l : Matrix σ μ R, s * θ = c + l * k
 
 variable (R T) in
-abbrev GeneralPositionImpl : Type := ∀ x : (ℕ → T) × Submodule R (ℕ → R), (ℕ → R) ⧸ x.2
+abbrev QuotientPi : Type := ∀ x : (ℕ → T) × Submodule R (ℕ → R), (ℕ → R) ⧸ x.2
 
 def finitePlaceEqFinrank {ν : Type} (a : ν → T) (t : T) : Submodule R (ν → R) where
   carrier := {u | ∀ n, ¬a n ≤ t → u n = 0}
@@ -32,12 +32,12 @@ def finitePlaceEqFinrank {ν : Type} (a : ν → T) (t : T) : Submodule R (ν �
   smul_mem' c u hu n h := by simp [hu n h]
 
 variable (R) in
-def submoduleGeneralPosition (t : T) : Submodule R (GeneralPositionImpl R T) := Submodule.pi Set.univ fun x => (finitePlaceEqFinrank x.1 t).map x.2.mkQ
+def submoduleGeneralPosition (t : T) : Submodule R (QuotientPi R T) := Submodule.pi Set.univ fun x => (finitePlaceEqFinrank x.1 t).map x.2.mkQ
 
-theorem iffMkQSubmodule {t : T} {w : GeneralPositionImpl R T} :
+theorem iffMkQSubmodule {t : T} {w : QuotientPi R T} :
     w ∈ submoduleGeneralPosition R t ↔ ∀ x, ∃ u ∈ finitePlaceEqFinrank (R := R) x.1 t, x.2.mkQ u = w x := by
   simp [submoduleGeneralPosition, Submodule.mem_pi]
-theorem monotoneSubmodule_2 : Monotone (submoduleGeneralPosition R : T → Submodule R (GeneralPositionImpl R T)) := by
+theorem monotoneSubmodule_2 : Monotone (submoduleGeneralPosition R : T → Submodule R (QuotientPi R T)) := by
   intro t t' h w hw
   refine iffMkQSubmodule.2 fun x => ?_
   obtain ⟨u, hu, e⟩ := iffMkQSubmodule.1 hw x

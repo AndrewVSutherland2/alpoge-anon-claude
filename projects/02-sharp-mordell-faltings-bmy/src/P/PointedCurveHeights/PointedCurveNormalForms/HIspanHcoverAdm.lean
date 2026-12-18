@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing HahnSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 variable {R R' R'' : Type} [CommRing R] [CommRing R'] [CommRing R''] {g : ℕ}
 
@@ -305,4 +305,4 @@ theorem hIspanHcoverAdm : ModelCondition_8 := by
       exact hz
     exact Subalgebra.mem_map.2 ⟨_, hmem, Ψ.apply_symm_apply y⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

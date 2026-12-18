@@ -41,7 +41,7 @@ private theorem cardBound_259 {n : ℕ} [NeZero n] {P : ZMod n → Prop} (s : Fi
 
 theorem famIdentity_7 (e : InjectiveElimCondition Unit Empty σ) {Γ : σ → Type} [∀ α, Fintype (Γ α)] (F : ∀ α, FamImpl w (Γ α))
     (Z : MixedSampleSpace → ∀ α, Γ α) :
-    (FamImpl.productSubmodules F).Y Z = (F (e.up ())).Y (fun o => Z o (e.up ())) ⊞₂ (F (e.lo ())).Y (fun o => Z o (e.lo ())) := by
+    (FamImpl.pi F).Y Z = (F (e.up ())).Y (fun o => Z o (e.up ())) ⊞₂ (F (e.lo ())).Y (fun o => Z o (e.lo ())) := by
   have hNeInProof : e.up () ≠ e.lo () := by
     intro h
     have := e.injective h

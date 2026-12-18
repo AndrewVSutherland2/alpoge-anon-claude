@@ -11,7 +11,7 @@ public import P.GaloisPrimeEstimates.ResidueVariableSplitting.MatrixMaxBound
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -59,8 +59,8 @@ theorem AtTopMeasureCondition.matrixMaxBound {β : L ≃ₐ[ℚ] L} {q : ℕ} [N
   have hred : conePairing (J.Y X) (entropyFiltration w.W X) ≤ conePairing (w.polynomialIdentity P (J.Y X)) (w.polynomialIdentity P (entropyFiltration w.W X)) := by
     rw [w.polynomialIdentityIffValuation hSp, w.polynomialIdentityIffValuation hSp]; exact ZeroFreeHalfPlane.Field.DepSubalgebraEndDegreeDepData.matrixBound_4 _ _ _
   rw [w.polynomialIdentityEqRes_2 hSp hX.1, matrixIdentity (w.polynomialIdentity P (J.Y X))] at hred
-  have homogeneousComponentMemMove := matrixLeDist (entropyFiltration (w.A.res P) X) (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n a E)
-  have hprodImpl : radius (entropyFiltration (w.A.res P) X) * dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n a E) ≤ √sc.T * sc.e :=
+  have homogeneousComponentMemMove := matrixLeDist (entropyFiltration (w.A.res P) X) (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a E)
+  have hprodImpl : radius (entropyFiltration (w.A.res P) X) * dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a E) ≤ √sc.T * sc.e :=
     mul_le_mul hResIdentity_4 h1 dist_nonneg (by positivity)
   have hMatrixNonneg : (radius (J.Y X) + sc.e) * (4 * sc.e / sc.T) ≤ (2 * √sc.T + 1) * (sc.e / 25) :=
     mul_le_mul (by linarith) hMulEqBy_19 (by positivity) (by positivity)
@@ -73,7 +73,7 @@ theorem AtTopMeasureCondition.matrixMaxBound {β : L ≃ₐ[ℚ] L} {q : ℕ} [N
   have hLogBound_50 : conePairing (J.Y X) (entropyFiltration w.W X) ≤ rangeIoi_2 sc.n a + 100 * sc.e * sc.T := by
     linarith only [hred, homogeneousComponentMemMove, hprodImpl, hAbsLeIdentity_5.2, hMatrixNonneg, hBernoulliEqBernoulli'EqZeroOfOdd, hVAddEqB, hMulEqMulNonneg_2]
   have hcone : ∀ P ∈ sc.ω.S, (∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n sc.τ E (w.submoduleInProof_5 β X) →
-      dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n a E) ≤ sc.e) →
+      dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a E) ≤ sc.e) →
       dist (w.polynomialIdentity P (J.Y X)) (w.polynomialIdentity P (entropyFiltration w.W X)) ≤ sc.e +
         √((radius (J.Y X) + sc.e) ^ 2 + (Fintype.card w.D : ℝ) * Real.log q - 2 * rangeIoi_2 sc.n a +
           2 * ((radius (J.Y X) + sc.e) * (4 * sc.e / sc.T))) ∧
@@ -84,27 +84,27 @@ theorem AtTopMeasureCondition.matrixMaxBound {β : L ≃ₐ[ℚ] L} {q : ℕ} [N
     obtain ⟨E, h1, hE⟩ := J.zModBound_3 w hX hP hQ
     rw [w.polynomialIdentityEqRes_2 hSp hX.1]
     have hResEqCard : radius (entropyFiltration (w.A.res P) X) ^ 2 = (Fintype.card w.D : ℝ) * Real.log q := by rw [radius_sq_entropyFiltration_eq_entropy hX.1, hH]
-    have hnc : radius (w.derivationInProof.coneImpl P sc.n a E) ≤ radius (J.Y X) + sc.e := by
-      have htriImpl := dist_triangle (w.derivationInProof.coneImpl P sc.n a E) (w.polynomialIdentity P (J.Y X)) 0
+    have hnc : radius (w.derivationInProof.localDigitFiltration P sc.n a E) ≤ radius (J.Y X) + sc.e := by
+      have htriImpl := dist_triangle (w.derivationInProof.localDigitFiltration P sc.n a E) (w.polynomialIdentity P (J.Y X)) 0
       have hr : radius (w.polynomialIdentity P (J.Y X)) = radius (J.Y X) := (w.polynomialIdentityIdentity_4 hSp _).2
-      have h2 : dist (w.derivationInProof.coneImpl P sc.n a E) (w.polynomialIdentity P (J.Y X)) + dist (w.polynomialIdentity P (J.Y X)) 0 ≤
+      have h2 : dist (w.derivationInProof.localDigitFiltration P sc.n a E) (w.polynomialIdentity P (J.Y X)) + dist (w.polynomialIdentity P (J.Y X)) 0 ≤
           sc.e + radius (J.Y X) :=
         add_le_add ((dist_comm _ _).trans_le h1) hr.le
-      have h3 : radius (w.derivationInProof.coneImpl P sc.n a E) ≤ sc.e + radius (J.Y X) := htriImpl.trans h2
+      have h3 : radius (w.derivationInProof.localDigitFiltration P sc.n a E) ≤ sc.e + radius (J.Y X) := htriImpl.trans h2
       linarith
-    have hc0 := valueNonneg (w.derivationInProof.coneImpl P sc.n a E)
+    have hc0 := valueNonneg (w.derivationInProof.localDigitFiltration P sc.n a E)
     have hAbsLeIdentity_5 := abs_le.mp hE
-    have hcomm : conePairing (w.derivationInProof.coneImpl P sc.n a E) (entropyFiltration (w.A.res P) X) =
-        conePairing (entropyFiltration (w.A.res P) X) (w.derivationInProof.coneImpl P sc.n a E) := matrixIdentity _ _
-    have hDLtQ : dist (w.derivationInProof.coneImpl P sc.n a E) (entropyFiltration (w.A.res P) X) ^ 2 = radius (w.derivationInProof.coneImpl P sc.n a E) ^ 2 +
-        radius (entropyFiltration (w.A.res P) X) ^ 2 - 2 * conePairing (w.derivationInProof.coneImpl P sc.n a E) (entropyFiltration (w.A.res P) X) := integrableOnEqIoi _ _
-    have hDistLeLam : dist (w.derivationInProof.coneImpl P sc.n a E) (entropyFiltration (w.A.res P) X) ^ 2 ≤
+    have hcomm : conePairing (w.derivationInProof.localDigitFiltration P sc.n a E) (entropyFiltration (w.A.res P) X) =
+        conePairing (entropyFiltration (w.A.res P) X) (w.derivationInProof.localDigitFiltration P sc.n a E) := matrixIdentity _ _
+    have hDLtQ : dist (w.derivationInProof.localDigitFiltration P sc.n a E) (entropyFiltration (w.A.res P) X) ^ 2 = radius (w.derivationInProof.localDigitFiltration P sc.n a E) ^ 2 +
+        radius (entropyFiltration (w.A.res P) X) ^ 2 - 2 * conePairing (w.derivationInProof.localDigitFiltration P sc.n a E) (entropyFiltration (w.A.res P) X) := integrableOnEqIoi _ _
+    have hDistLeLam : dist (w.derivationInProof.localDigitFiltration P sc.n a E) (entropyFiltration (w.A.res P) X) ^ 2 ≤
         (radius (J.Y X) + sc.e) ^ 2 + (Fintype.card w.D : ℝ) * Real.log q - 2 * rangeIoi_2 sc.n a +
           2 * ((radius (J.Y X) + sc.e) * (4 * sc.e / sc.T)) := by
       rw [hDLtQ, hResEqCard, hcomm]; nlinarith
     refine ⟨?_, le_trans (sq_nonneg _) hDistLeLam⟩
     calc dist (w.polynomialIdentity P (J.Y X)) (entropyFiltration (w.A.res P) X)
-        ≤ dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n a E) + dist (w.derivationInProof.coneImpl P sc.n a E) (entropyFiltration (w.A.res P) X) :=
+        ≤ dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a E) + dist (w.derivationInProof.localDigitFiltration P sc.n a E) (entropyFiltration (w.A.res P) X) :=
           dist_triangle _ _ _
       _ ≤ _ := add_le_add h1 (Real.le_sqrt_of_sq_le hDistLeLam)
   have hM := TotalDegreeRegularCondition.EvalGtNcardCondition.mono _ hN le_rfl fun P hP hQ => (hcone P hP hQ).1
@@ -119,7 +119,7 @@ theorem AtTopMeasureCondition.matrixMaxBound {β : L ≃ₐ[ℚ] L} {q : ℕ} [N
   have hdT : (Fintype.card w.D : ℝ) ≤ sc.T := le_trans w.cardLeAlgebraMap hc
   have hd0Impl : (0 : ℝ) ≤ Fintype.card w.D := Nat.cast_nonneg _
   have hc0 : (0 : ℝ) ≤ w.algebraMapInProof := le_trans hd0Impl w.cardLeAlgebraMap
-  have hSmoothHypersurfacesEqIdx := ZeroFreeHalfPlane.Field.QuantitativeImpl.HcsSetIntegralNonnegTheory.addLtOne (S := sc.G + 10 * sc.T / sc.e + 2)
+  have hSmoothHypersurfacesEqIdx := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HcsSetIntegralNonnegTheory.addLtOne (S := sc.G + 10 * sc.T / sc.e + 2)
     (K := sc.e ^ 2 / (8 * (sc.G + 10 * sc.T / sc.e + 2))) (N := √sc.T) hT hIndepGt he he1 sc.hPowBound hMapInjectiveDistinct hPowBound_92
     (Real.sqrt_nonneg _) (by linarith only [hHcone, hT]) hc0 hc hd0Impl hdT rfl rfl
   have hUnivGtCard := (by linarith only [hSmoothHypersurfacesEqIdx, hLeTransIdentity_11] : sc.e + (Fintype.card w.D : ℝ) * (sc.G + w.algebraMapInProof * (√sc.T + 1) +
@@ -182,4 +182,4 @@ theorem AtTopMeasureCondition.matrixMaxBound {β : L ≃ₐ[ℚ] L} {q : ℕ} [N
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

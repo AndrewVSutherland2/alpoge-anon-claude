@@ -51,7 +51,7 @@ theorem sideBound_3 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
         (sc.T ^ (1 / 1000 : ℝ)) (sc.T ^ (1 / 100 : ℝ)) (sc.T ^ (-(1 / 2 : ℝ))),
       ∃ ζ : ∀ α : ArtinLSeriesCarrier_3 m ⌊cp * m / 2⌋₊ Λ N₁, NeZeroFamZModCellData w sc (2 ^ eq) ((matrixInProof_353 f α).of_applyInProof h η),
         (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) ∧
-        CondSuccCondition S.y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)
+        CondSuccCondition S.y (FamImpl.pi fun α => (ζ α).toFamImpl)
           ((C * ε + x ^ (-(A₁ / 3))) * Real.sqrt (Fintype.card (ArtinLSeriesCarrier_3 m ⌊cp * m / 2⌋₊ Λ N₁))) := by
   obtain ⟨hMulNonneg_8, hW⟩ := NSideTheory.mulNonneg_8 hH hT
   refine ⟨hMulNonneg_8, 2, fun ce hce β cp hβ hAddBound_15 hcp => ?_⟩

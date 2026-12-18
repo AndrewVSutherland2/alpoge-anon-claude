@@ -55,7 +55,7 @@ def SubmoduleSubmoduleConditionCondition_2 (y : A.M.F) : Prop := A.FamIsClosedII
 def SubmoduleSubmoduleConditionCondition (y : A.M.F) : Prop := A.FamIsClosedIInterData (K.Q ^ 10 * K.ρ) ((K.Q : ℝ) ^ 10 * K.ρ * K.D₀) y
 def subsemiringMvPolynomial {𝒜 σ : Type} [Fintype 𝒜] [DecidableEq 𝒜] [Fintype σ] (Z : 𝒜 → submoduleInProof_16) (w : σ → 𝒜 → A.idealMvPowerSeries) (a : σ × Fin n → ℝ≥0)
     (y : A.M.F) (e : ℝ) (i c : ℕ) : Prop := K.SubmoduleCondition_8 c y ∧ K.S.SubmoduleFinrankBoundCondition Z w a y e (i * K.π) (c * K.μ)
-def affineHeightImpl {σ : Type} [Fintype σ] (z : σ → ℝ) (a : σ × Fin n → ℝ≥0) : ℝ := ∑ α, Ultralimits.eNNRealLeMetric n K.S.κ (fun j => a (α, j)) * z α
+def depthWeightedSum {σ : Type} [Fintype σ] (z : σ → ℝ) (a : σ × Fin n → ℝ≥0) : ℝ := ∑ α, Ultralimits.eNNRealLeMetric n K.S.κ (fun j => a (α, j)) * z α
 
 structure LamLowDepData : Prop where
   hLe_4 : 100 ≤ K.Q
@@ -63,7 +63,7 @@ structure LamLowDepData : Prop where
   addBound_6 : n ≤ K.Q
   powBoundInProof_9 : (K.Q : ℝ) ^ 60 ≤ K.J
   powBoundInProof_15 : (K.Q : ℝ) ^ 60 ≤ K.lam
-  zilberPinkHeightsIdentity : K.lam ^ 2 / 3 ≤ K.S.κ ∧ K.S.κ ≤ 2 / 5 * K.lam ^ 2
+  kappa_bounds : K.lam ^ 2 / 3 ≤ K.S.κ ∧ K.S.κ ≤ 2 / 5 * K.lam ^ 2
   tr : K.S.algebraicIndependentEqZero ≤ 1 / (K.Q : ℝ) ^ 60 ∧ K.S.η ≤ 1 / (K.Q : ℝ) ^ 60
   lamBinEntropy : K.S.lamBinEntropy ≤ K.J / (K.Q : ℝ) ^ 60
   low : K.Q ^ 200 * K.ρ ≤ K.S.ratFuncSubmodule ∧ (K.Q : ℝ) ^ 200 * K.ρ * K.D₀ ≤ K.S.TrdegOverCondition ∧ K.J ≤ K.D₀ ∧ K.lam ≤ K.ρ
@@ -174,10 +174,10 @@ structure ValuationCondition (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q 
   hi : m * Real.log (q : ℕ) ≤ K.L - K.realInProof_2
   step : ∀ (β : FamElimInrDepNilData dep) (i : ℕ), i + 1 ≤ rangeInclusion K τ (G.FamElimInrDepNilData.submatrixIdentity β) → SubgroupEquivSubmoduleCondition (X := A.X q) R.Z ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • R.yp))
     (powNeZero (updateTop (zModGtSub K dep β (i + 1)) (zModGtSub K dep β i) (((q : ℕ) : ℤ) ^ m))) (K.π / (K.Q : ℝ) ^ 20) (m * K.erImpl 59)
-  merge : ∀ l < K.j₀, A.B.scalarColumnImage q (((K.Q ^ 100 : ℕ) : ℝ≥0) • R.U l) (R.h l • R.U l) ≤ K.S.η ∧
-    A.B.scalarColumnImage q (((K.Q ^ 100 : ℕ) : ℝ≥0) • R.h l • R.U l) (R.U l) ≤ K.S.η
-def DepSubmoduleSubgroupEquivDepData.ScalarColumnImageDepCondition (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (ω : ι → ℝ≥0) : Prop :=
-  A.B.scalarColumnImage q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ K.S.η
+  merge : ∀ l < K.j₀, A.B.localBoxSumDefect q (((K.Q ^ 100 : ℕ) : ℝ≥0) • R.U l) (R.h l • R.U l) ≤ K.S.η ∧
+    A.B.localBoxSumDefect q (((K.Q ^ 100 : ℕ) : ℝ≥0) • R.h l • R.U l) (R.U l) ≤ K.S.η
+def DepSubmoduleSubgroupEquivDepData.LocalBoxSumDefectDepCondition (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (ω : ι → ℝ≥0) : Prop :=
+  A.B.localBoxSumDefect q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ K.S.η
 def DepSubmoduleSubgroupEquivDepData.DepLamCondition (R : DepSubmoduleSubgroupEquivDepData K dep τ) (q : Nat.Primes) (m : ℕ) : Prop :=
   SubgroupEquivSubmoduleCondition R.Z (R.mvPolynomialEqAeval q m) (powNeZero (depInProof_8 K dep τ (((q : ℕ) : ℤ) ^ m))) (K.π / 4) (m * (2 * (K.Q : ℝ) ^ 2 * K.lam))
 end depInProof_150
@@ -193,7 +193,7 @@ def LamMatrixCondition_2 : Prop := ∀ (y : A.M.F) (e : ℝ), K.SubmoduleSubmodu
   -A.logInProof_2 q Λ y ≤ K.erImpl 10 * K.J * radius y.shiftByNegFirstMoment + (K.Q : ℝ) ^ 11 * K.lam * K.J * e + K.erImpl 40 * K.J
 def DepMatrixCondition_5 (wittVector_4 : matrixInProof_2 dep → ℝ) : Prop := ∀ (N : ℕ) (s t : FamElimInrDepNilData dep → ℝ≥0) (y : A.M.F), 0 < N → (∀ β, s β ≤ 1 ∧ t β ≤ 1) →
   K.subsemiringMvPolynomial F (K.mvPolynomialIffEval (matrixInProof_2 dep)) ((N : ℝ≥0) • G.wt dep s t) y (N * K.erImpl 50) 10 (K.Q ^ 10) →
-  N * (K.affineHeightImpl wittVector_4 (G.wt dep s t) - K.erImpl 9 * K.lam * K.J) ≤ Real.log (q : ℕ) * (A.natDegreeNeEval_2 q).b y Λ
+  N * (K.depthWeightedSum wittVector_4 (G.wt dep s t) - K.erImpl 9 * K.lam * K.J) ≤ Real.log (q : ℕ) * (A.natDegreeNeEval_2 q).b y Λ
 def SubgroupEquivLogCondition : Prop := ∀ z, ExpLogCondition_2 K q PrimrecConstCondition z →
   ∃ h : subgroupEquiv, Real.log (q : ℕ) * dist (h • Λ) Λ ≤ K.erImpl 10 * K.J ∧ subalgebraMvPolynomial (submoduleInProof_21 h F) (eNNRealIdentity (matrixDep_3 K dep z) F) K.π
 def MatrixDepCondition (ω : ι → ℝ≥0) (p : A.X q) : Prop := ∀ x : A.M.F,
@@ -242,7 +242,7 @@ structure DepSubMembershipFinDepData where
   subMembership : (FamElimInrDepNilData dep → ℝ≥0) → (FamElimInrDepNilData dep → ℝ≥0) → ℝ → ℤ
   fin : ∀ s t, A.RangeStepCondition (x s t)
   rep : ∀ s t, (∀ β, s β ≤ 1 ∧ t β ≤ 1) → K.SubmoduleSubmoduleConditionCondition_2 (x s t) ∧ K.subsemiringMvPolynomial a.F (K.mvPolynomialIffEval (matrixInProof_2 dep)) (G.wt dep s t) (x s t) (K.erImpl 60) 100 1 ∧
-    A.D (x s t) ≤ K.affineHeightImpl a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius (x s t).shiftByNegFirstMoment ≤ K.Q * K.lam ∧
+    A.D (x s t) ≤ K.depthWeightedSum a.wittVector_4 (G.wt dep s t) + K.erImpl 60 * K.lam * K.J ∧ radius (x s t).shiftByNegFirstMoment ≤ K.Q * K.lam ∧
     A.logInProof_2 a.q a.Λ (x s t) ≤ 2 * K.erImpl 9 * K.lam * K.J
   subInProof : ∀ s t b, b * K.sig ≤ subMembership s t b ∧ subMembership s t b ≤ b * K.sig + 2 * K.erImpl 4
   valuationPrimesMulVecLin : ∀ s t b, (∀ β, s β ≤ 1 ∧ t β ≤ 1) → -(K.erImpl 4 * K.J) ≤ A.polynomialInProof_2 a.q a.Λ ((x s t).step (subMembership s t b))

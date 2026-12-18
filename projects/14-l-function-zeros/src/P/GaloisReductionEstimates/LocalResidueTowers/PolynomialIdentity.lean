@@ -15,7 +15,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.LocalResolutionData.IsGaloisBigOperatorsTheory_2
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory ExportDependsOnTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory ExportDependsOnTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -45,7 +45,7 @@ theorem polynomialIdentity_25 (E : LocalResolutionData L) (F : E.LocalLogConditi
   by_cases ht : (F.σ 0).toNNReal = 0
   · have h0 : (F.σ 0).toNNReal • entropyFiltration E.w.W F.X.A = 0 := by rw [ht]; exact valueEqZero_736 _
     rw [show toNNRealInProof_17 F = F.univErase_2 ⊞₂ (F.σ 0).toNNReal • entropyFiltration E.w.W F.X.A from rfl, h0, boxEqTop]
-  have hu : QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData ((F.σ 0).toNNReal • entropyFiltration E.w.W F.X.A) :=
+  have hu : GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData ((F.σ 0).toNNReal • entropyFiltration E.w.W F.X.A) :=
     ⟨(PartitionPath.F (Setoid.ker F.X.A)).dilate (F.σ 0).toNNReal,
       aevalIffImpMap.scale (setoidKer hA.1) (lt_of_le_of_ne (F.σ 0).toNNReal.2 (Ne.symm (by exact_mod_cast ht))),
       E.w.W.scale _ _ ht (setoidKer hA.1)⟩
@@ -66,16 +66,16 @@ theorem polynomialIdentity_25 (E : LocalResolutionData L) (F : E.LocalLogConditi
   have hToNNReal_12 := (submoduleMatrixIsClosed (X := E.w.W.M.F) (pairVariables F.X.submoduleExpIdentity_2 F.X.V)).1
   have hSubmoduleMatrixIdentity_44 : IsFixedByStabilizer (pairVariables F.X.submoduleExpIdentity_2 F.X.V) (E.icoInProof F.σ F.r F.X.submoduleExpIdentity_2) := by
     refine hToNNReal_12.spanInProof fun j _ => hToNNReal_12.smul _ _ ?_
-    exact IsFixedByStabilizer.mono (submoduleMatrix_3 (hByIdentity_52.1.rootSharpMordellConjecture (hres j))) (hres j)
+    exact IsFixedByStabilizer.mono (submoduleMatrix_3 (hByIdentity_52.1.of_isDeterminedBy (hres j))) (hres j)
   have coreInProof_97 : IsFixedByStabilizer (pairVariables F.X.submoduleExpIdentity_2 F.X.V) ((F.σ 0).toNNReal • entropyFiltration E.w.W F.X.V) :=
     hToNNReal_12.smul _ _ (IsFixedByStabilizer.mono (submoduleMatrix_3 hV.1) (submoduleInjective_2 _ _))
   have hSubmoduleMatrixEqBox_6 : IsFixedByStabilizer (pairVariables F.X.submoduleExpIdentity_2 F.X.V) F.univErase_2 := hToNNReal_12.box _ hSubmoduleMatrixIdentity_44 _ coreInProof_97
   have cardInProof_126 := Ext.isClosedMatrixCondition E.w.toExt
   have hMatrixConditionIdentity_3 : SmulBoxSpanDisjointUnionRightData {x : E.w.W.M.F | IsPolarToInvariants x} := ⟨by
-      have h0 := matrixCondition (W := E.w.W) (Loc.rootSharpMordellConjecture hA.1 (Z' := fun _ : MixedSampleSpace => ()) (fun _ _ _ => rfl))
+      have h0 := matrixCondition (W := E.w.W) (Loc.of_isDeterminedBy hA.1 (Z' := fun _ : MixedSampleSpace => ()) (fun _ _ _ => rfl))
       rwa [valueEqZero_20] at h0, fun c x hx => cardInProof_126.2.2 c x hx, fun x hx y hy => cardInProof_126.2.1 x y hx hy⟩
   have hMatrixConditionIdentity_14 : IsPolarToInvariants (E.icoInProof F.σ F.r F.X.submoduleExpIdentity_2) :=
-    hMatrixConditionIdentity_3.spanInProof fun j _ => hMatrixConditionIdentity_3.smul _ _ (matrixCondition (hByIdentity_52.1.rootSharpMordellConjecture (hres j)))
+    hMatrixConditionIdentity_3.spanInProof fun j _ => hMatrixConditionIdentity_3.smul _ _ (matrixCondition (hByIdentity_52.1.of_isDeterminedBy (hres j)))
   have hMatrixConditionEqBox : IsPolarToInvariants F.univErase_2 := hMatrixConditionIdentity_3.box _ hMatrixConditionIdentity_14 _ (hMatrixConditionIdentity_3.smul _ _ (matrixCondition hV.1))
   have logInProof_154 := ArtinLSeries.LamDenseIsDenseLamData.matrixBound_7 E.S hu hu' ihInProof_2 (hkN _ hMatrixConditionEqBox hSubmoduleMatrixEqBox_6) (hkN _ hBN uniformPoints_4) hMatrixConditionEqBox.eNNRealLeBall hBN.eNNRealLeBall
   have hip : conePairing F.B ((F.σ 0).toNNReal • entropyFiltration E.w.W F.X.A) = 0 := by

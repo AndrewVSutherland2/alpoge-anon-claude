@@ -12,7 +12,7 @@ open SmoothHypersurfaces.EffectiveFormImpl (Val ValCondition AlgImpl LeadInlCarr
 open ValuationHeightToolkit (colLeSpan)
 open UniformBoundedness.ReductionModP.J (evalInProof)
 open EffectiveDefinability.subalgebraInProof_5
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {k K L ι σ : Type} [Field k] [Field K] [Field L] [Algebra k K] [Algebra k L] [Fintype ι] {N r s C p c : ℕ}
 def IsOpenIsConnectedCondition (E b m : ℕ) (τ : Fin p → L) (u : Fin c → Fin p → L) (f : L) : Prop := 0 < p ∧ p ≤ b ∧ c ≤ b ∧ m ≤ b ∧ LeadInlCarrier E τ ∧ f ≠ 0 ∧ (∀ a, τ a ≠ 0) ∧ ∃ v : Fin c → Fin p → Fin p → L,
   (∀ j, arithmeticEqMvPolynomial (u j) (v j) ≠ 0 ∧ ∀ i, SubmonoidMatrixSubmoduleIdealData b τ (u j i) fun a => v j a i) ∧ MvPolynomialSubmoduleSubgroupData b (fun _ : Unit => (0 : L)) (fun j => factorialBound (arithmeticEqMvPolynomial (u j) (v j) ^ m / f) τ (u j) 1) fun _ _ => 0
@@ -41,7 +41,7 @@ def ValuationSubmonoidCondition (C : ℕ) (w : ι → K) : Prop := ∀ s ≤ Fin
   ∃ A ≠ (0 : MvPolynomial (Fin s) k), A.totalDegree ≤ C ∧ aeval l A = 0
 def AdjoinRangeCondition (m : ℕ) (κ : Fin C → k) (ξ : Fin N → L) (j : K →ₐ[k] L) (η : Fin s ⊕ Fin r → K) (f : Option (Fin r) → K) : Prop := adjoin k (range η) = ⊤ ∧ IsTranscendenceBasis k (η ∘ .inr) ∧
   (AlgebraicIndependent k fun i => f (some i) / f none) ∧ filterInProof_5 m (algebraMap k L ∘ κ) ξ (j ∘ η) (j ∘ f) ∧ ∀ o, ¬ ArithmeticCardConditionCarrier k (η ∘ .inr) m (f o)
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 def CharZeroCondition_12 (P : ∀ (L : Type) [Field L] [CharZero L], Prop) : Prop := ∀ (L : Type) [Field L] [CharZero L], P L
 
 def ComputableIntermediateFieldCondition : Prop := ∀ E, Computable E → ∃ R, intermediateFieldInProof_12 E R
@@ -80,7 +80,7 @@ def SubmoduleFilterCondition : Prop := affineHeightIdeal fun σ C => σ ≤ C �
   ∃ (K L : Type) (_ : Field K) (_ : Field L) (_ : Algebra k K) (_ : Algebra k L) (j : K →ₐ[k] L) (ξ : Fin N → L) (κ : Fin C → k), ∃ r ≤ σ, ∃ m ≤ σ, ∃ (η : Fin σ ⊕ Fin r → K) (f : _),
     AdjoinRangeCondition m κ ξ j η f ∧ range α ⊆ range κ ∧ ∀ P, aeval ξ P = 0 ↔ ∀ x ∈ X, eval x P = 0
 
-def GeneralPositionLangCondition : Prop := SubalgebraEndCondition fun Γ ι _ _ => ∀ E b n (y : ∀ a, ι a → ℂ), PrimrecPredEncCondition Γ E → PrimrecPredEncCondition Γ b → PrimrecPredEncCondition Γ n → MatrixMvPolynomialCondition Γ y → MatrixPderivGtNotAndCases Γ fun a => addSubgroupInProof (E a) (b a) (n a) (y a)
+def CertificateExistsDefinable : Prop := SubalgebraEndCondition fun Γ ι _ _ => ∀ E b n (y : ∀ a, ι a → ℂ), PrimrecPredEncCondition Γ E → PrimrecPredEncCondition Γ b → PrimrecPredEncCondition Γ n → MatrixMvPolynomialCondition Γ y → MatrixPderivGtNotAndCases Γ fun a => addSubgroupInProof (E a) (b a) (n a) (y a)
 def MatrixCondition_53 : Prop := SubalgebraEndCondition fun Γ ι _ _ => ∀ n m s r (y : ∀ a, ι a → ℂ) (η : ∀ a, Fin (s a) ⊕ Fin (r a) → ℂ) f, PrimrecPredEncCondition Γ n → PrimrecPredEncCondition Γ m → PrimrecPredEncCondition Γ s → PrimrecPredEncCondition Γ r → MatrixMvPolynomialCondition Γ y → MatrixMvPolynomialCondition Γ η → matrixInProof_24 Γ f →
   MatrixPderivGtNotAndCases Γ fun a => PbImpl (n a) (y a) (η a) (m a) (f a)
 def PrimrecCondition_2 : Prop := ∀ (Γ : EncArrTopEncData) R n m C N s r (κ : ∀ a, Fin (C a) → ℂ) (e : Γ.α → ℕ → ℂ) (ξ : ∀ a, Fin (N a) → ℂ) (η : ∀ a, Fin (s a) ⊕ Fin (r a) → ℂ) f, Primrec₂ R → PrimrecPredEncCondition Γ n → PrimrecPredEncCondition Γ m → PrimrecPredEncCondition Γ C → PrimrecPredEncCondition Γ N → PrimrecPredEncCondition Γ s → PrimrecPredEncCondition Γ r →
@@ -99,7 +99,7 @@ def HImageDisjointAckConditionCondition : Prop := SubmoduleFilterCondition → (
 def MvPolynomialIsHomogeneousCondition_50 : Prop := IsAlgClosedCharZeroCondition_5 fun k _ => ∀ N σ δ (F : MvPolynomial (Fin N) k), 3 ≤ N → N ≤ σ → N < δ → F.IsHomogeneous δ → (∀ x, (∀ i, eval x (pderiv i F) = 0) → x = 0) → DominatesImpl σ {x | eval x F = 0}
 def IntermediateFieldGeneralType : Prop := affineHeightIdeal fun σ B => IsAlgClosedCharZeroCondition_5 fun k _ => ∀ N ≤ σ, ∀ X : Set (Fin N → k), UniformBounds.GeneralPosition.CutOutInWeight σ X → ∃ 𝒵 : Set (Set _), 𝒵.encard ≤ B ∧ ⋃₀ 𝒵 = X ∧ ∀ Z ∈ 𝒵, DynamicalSetting.Irred X Z ∧ UniformBounds.GeneralPosition.CutOutInWeight B Z
 def SubringCharZeroCondition : Prop := IntermediateFieldGeneralType → UniformImpl → UniformlyEncardCondition ∧ CountImpl
-theorem rangeEqIdeal (existsMvPolynomialIdeal : SubmoduleFilterCondition) (qc : IntermediateFieldCondition_2) (qs : UniformPointsCondition_5) (snd : InlIdentityUnivCondition) (uniformPoints_26 : CoreUniformCondition) (top : HImageDisjointAckConditionCondition) (hysImpl : MvPolynomialIsHomogeneousCondition_50) (cmp : IntermediateFieldGeneralType) (evalEqFderiv : SubringCharZeroCondition) : QuantitativeImpl :=
+theorem rangeEqIdeal (existsMvPolynomialIdeal : SubmoduleFilterCondition) (qc : IntermediateFieldCondition_2) (qs : UniformPointsCondition_5) (snd : InlIdentityUnivCondition) (uniformPoints_26 : CoreUniformCondition) (top : HImageDisjointAckConditionCondition) (hysImpl : MvPolynomialIsHomogeneousCondition_50) (cmp : IntermediateFieldGeneralType) (evalEqFderiv : SubringCharZeroCondition) : UniformSmoothLangCount :=
   have u := top existsMvPolynomialIdeal (uniformPoints_26 (snd (qs qc)))
   ⟨u, u.imp fun _ h => ⟨h.1, fun k _ _ _ σ N l t a K b X c F δ n d o s e => h.2 k σ N l t a K b X c (e ▸ hysImpl k N σ δ F n l d o s)⟩, evalEqFderiv cmp u⟩
 end UniformPoints

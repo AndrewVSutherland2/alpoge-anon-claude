@@ -168,7 +168,7 @@ theorem padicValIntBound_3 {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegre
       rw [hG', ArithmeticGaussianGeometry.rationalImage, hToFEqSupportMonomial, SubmoduleSystem.Sub.hIdentity, ← BinaryForms.matrixIdentity_16, hprodImpl, BinaryForms.matrixEqOne_3, SubmoduleSystem.Sub.matrixEqS]
     have hJImpl : ArithmeticGaussianGeometry.rationalImage (BinaryForms.trunc ℤ n e) G' ≤ hTermAevalIdentity := by
       have hDetEqBy : G' ≤ SubmoduleSystem.Sub.comap (BinaryForms.symPowMatrix (zMod_9 u) e) (𝔟.b e) := by
-        rw [← SubmoduleSystem.Sub.comapSubmoduleIff, hback]
+        rw [← SubmoduleSystem.Sub.comapIff, hback]
       rw [ArithmeticGaussianGeometry.rationalImage, PadicValIntPureTheory.truncIdentity_2]
       exact le_trans (SubmoduleSystem.Sub.monoIdentity _ hDetEqBy) (le_iSup (fun e' =>
         SubmoduleSystem.Sub.map (BinaryForms.trunc ℚ n e') (SubmoduleSystem.Sub.comap (BinaryForms.symPowMatrix (zMod_9 u) e') (𝔟.b e'))) e)

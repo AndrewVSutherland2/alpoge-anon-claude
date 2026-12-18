@@ -9,7 +9,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem idealMembershipHc : SubalgebraCoeffConditionCondition := by
   intro A γ k φ f hA hk hφ hf

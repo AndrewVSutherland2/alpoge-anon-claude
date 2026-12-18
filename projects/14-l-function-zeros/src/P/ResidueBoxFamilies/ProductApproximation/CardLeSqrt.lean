@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.ProductApproximation.SqrtBound4
 public import P.ResidueBoxFamilies.ProductApproximation.MatrixLeMul
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.ProductApproximation.OneBound
 
 @[expose] public section
@@ -12,7 +12,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+namespace ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -174,14 +174,14 @@ theorem cardLeSqrt_4 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
       intro _ k hk
       obtain rfl : k = e := by simpa using hk
       rw [isLtPowZeroGt epInProof_3]
-      obtain ⟨s₁, hs₁⟩ := ArtinLSeries.CutOutInWeightImpl.PermCondition.ofApplyGt (toFunInvFun_17 σ) s
+      obtain ⟨s₁, hs₁⟩ := ArtinLSeries.ProductFamilyEstimates.PermCondition.ofApplyGt (toFunInvFun_17 σ) s
       obtain ⟨s₂, hs₂⟩ := mvPolynomialInProof_2.mono (D' := 2 ^ 0 * D + (2 ^ 0 - 1) * (50 * S₁ ^ 6 * Real.log S))
         (R' := 2 ^ 0 * R + (2 ^ 0 - 1) * (5000 * Real.sqrt (2 ^ 0 * Fintype.card σ * z) * Real.log S₁ + realInProof_39))
         (o' := 2 ^ 0 * o + (2 ^ 0 - 1) * (70 * realInProof_39)) (ε' := 2 ^ 0 * ε + (2 ^ 0 - 1) * (4 * o₁ sc))
         (by simp) (by simp) (by simp) (by simp) s₁
       refine ⟨s₂, fun δ hδ => ?_⟩
       rw [hs₂]
-      exact artinLSeriesAct (by simp) (by simp) (hs₁ lo U δ hδ)
+      exact productApprox_mono (by simp) (by simp) (hs₁ lo U δ hδ)
     | succ n ih =>
       intro hn k hk
       have hn' : n ≤ h₀ := Nat.le_of_succ_le hn
@@ -255,7 +255,7 @@ theorem cardLeSqrt_4 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
         rw [Fintype.card_prod, Fintype.card_fin]; exact Nat.mul_pos cardInProof_127 (Nat.two_pow_pos _)
       obtain ⟨s₁, -, hs₁⟩ := hc (U := U - 30 * n * Real.log sc.T) (e - 2 * j * n) j hT hce hLogIdentity_393
         (matrixInProof_474 n epInProof_3) hLogEqBy_317 hLogIdentity_342 hz1Impl hCardEqBy_179 hCardLeR hPowEqSqNonneg_3 hSqrtEqBy_16 hS idealAbsNorm_16 hDn hLogBound_102 hLogEqBy_88 hLogBound_56 hOrderOfIdentity hLogIdentity_269 hj1 hj2 hMulEqLeSubOfAddLe isUnitEqMul
-      obtain ⟨s₂, hs₂⟩ := ArtinLSeries.CutOutInWeightImpl.PermCondition.ofApplyGt (toFunInl_5 σ n) s₁
+      obtain ⟨s₂, hs₂⟩ := ArtinLSeries.ProductFamilyEstimates.PermCondition.ofApplyGt (toFunInl_5 σ n) s₁
       rw [← matrixIdentity_1188 P n]
       have factorialInProof_189 : 2 * (2 ^ n * R + (2 ^ n - 1) * (5000 * Real.sqrt (2 ^ n * Fintype.card σ * z) * Real.log S₁ + realInProof_39))
           + 5000 * Real.sqrt (((Fintype.card (σ × Fin (2 ^ n)) : ℕ) : ℝ) * z) * Real.log S₁ + realInProof_39 ≤
@@ -274,7 +274,7 @@ theorem cardLeSqrt_4 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
         (le_of_eq (by rw [pow_succ]; ring)) s₂
       refine ⟨s₃, fun δ hδ => ?_⟩
       rw [hs₃]
-      exact artinLSeriesAct (le_of_eq (by push_cast; ring)) (le_of_eq (by rw [pow_succ]; ring))
+      exact productApprox_mono (le_of_eq (by push_cast; ring)) (le_of_eq (by rw [pow_succ]; ring))
         (hs₂ lo _ _ (hs₁ _ (hsn δ hδ)))
   obtain ⟨sf, hsfImpl⟩ := key h₀ le_rfl (e - 2 * j * h₀) rfl
   have hPowEqOneLePow_93 : (1 : ℝ) ≤ 2 ^ h₀ := one_le_pow₀ (by norm_num)
@@ -285,6 +285,6 @@ theorem cardLeSqrt_4 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
     (by linarith) (by linarith [hA0Impl h₀]) (by linarith) (by linarith) sf
   refine ⟨sg, fun δ hδ => ?_⟩
   rw [hsg]
-  exact artinLSeriesAct le_rfl (by linarith) (hsfImpl δ hδ)
+  exact productApprox_mono le_rfl (by linarith) (hsfImpl δ hδ)
 
-end ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+end ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData

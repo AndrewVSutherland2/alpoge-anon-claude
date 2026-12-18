@@ -172,7 +172,7 @@ private theorem sumLeCard_2 {ι : Type} (s : Finset ι) (g : ι → L) :
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     linarith [addLeLog_2 (g a) (∑ i ∈ s, g i)]
 
-private theorem abcStatementLeLog {z : ℤ} {N : ℕ} (h : |z| ≤ N) : ht (z : L) ≤ N := by
+private theorem ht_intCast_le_of_abs_le {z : ℤ} {N : ℕ} (h : |z| ≤ N) : ht (z : L) ≤ N := by
   rw [natAbsBound]
   have h1 : max |(z : ℝ)| 1 ≤ max (N : ℝ) 1 :=
     max_le_max (by rw [← Int.cast_abs]; exact_mod_cast h) le_rfl
@@ -211,7 +211,7 @@ private theorem taylorLePow {g : ℤ[X]} {k N : ℕ} {R : ℝ} (hgk : g.natDegre
         exact mul_le_mul (by exact_mod_cast hch) (hCoeffLeN _) (abs_nonneg _) (by positivity)
     have h1 := mulLeAdd_2 ((hasseDeriv j p).coeff i) (e ^ i)
     rw [powEqMul_3, hc] at h1
-    have h2 := abcStatementLeLog (L := L) hb
+    have h2 := ht_intCast_le_of_abs_le (L := L) hb
     rw [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat] at h2
     rw [hc]
     have h3 : (i : ℝ) * ht e ≤ k * R := mul_le_mul hik he (valueNonneg_2 e) (by positivity)
@@ -303,7 +303,7 @@ private theorem logLeRange_4 {c : ℕ → ℕ} (hc : MaxCondition_8 c) {k H : �
       unfold rangeNatDegree_4
       refine (Finset.sum_le_sum (g := fun _ => (N : ℝ)) fun i _ => ?_).trans ?_
       · rw [coeff_map, eq_intCast]
-        exact abcStatementLeLog (hCoeffLeN i)
+        exact ht_intCast_le_of_abs_le (hCoeffLeN i)
       · rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, hAlgebraMapEqNatDegree_2]
         have : ((f.natDegree + 1 : ℕ) : ℝ) ≤ k + 1 := by exact_mod_cast Nat.succ_le_succ hk
         exact mul_le_mul_of_nonneg_right this (N.cast_nonneg)
@@ -419,7 +419,7 @@ private theorem logLeRange_4 {c : ℕ → ℕ} (hc : MaxCondition_8 c) {k H : �
   have hValuationEqNotNot_2 : ∀ v ∉ S, v.valuation L T₂ = 1 := fun v hvImpl => not_not.1 fun h =>
     hvImpl (Finset.mem_union_right _ ((valuationIff_6 (hT0Impl ρ₂)).2 h))
   have hSEqRange : logIdeal_2 S ≤ 2 * H + 4 * ((k + 1) * (2 ^ k * N + k * R + 1)) := by
-    have h6Impl : ht a ≤ H := abcStatementLeLog haHImpl
+    have h6Impl : ht a ≤ H := ht_intCast_le_of_abs_le haHImpl
     linarith [logIdealBound (heightOneSpectrum a ∪ heightOneSpectrum T₁) (heightOneSpectrum T₂),
       logIdealBound (heightOneSpectrum a) (heightOneSpectrum T₁), logIdealLeMul a,
       logIdealLeMul T₁, logIdealLeMul T₂, intermediateFieldInProof_131 hRootMultiplicity, intermediateFieldInProof_131 hRootMultiplicity_3]

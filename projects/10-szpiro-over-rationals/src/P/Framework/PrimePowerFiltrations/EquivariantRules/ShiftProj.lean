@@ -38,15 +38,15 @@ theorem monoSubsetUnionRightEq (g : mixedRenamingGroup) {u : W.M.F} (hu : Submod
   obtain ⟨I, hI⟩ := id hu
   have hg := hJImpl.mono (Finset.subset_union_right (s₁ := I))
   have on := (hI.renamingZIdentity (UnionSdiffOfSubsetDisjointSdiffTheory.dependsOnSubmoduleSize I)).mono (Finset.subset_union_left (s₂ := J))
-  have statement_eq_proof_type := eqvInProof_49 ((setoidEqElimInr g (submoduleSize (I ∪ J))).trans (hg.valuationBoundIdentity.1.trans (setoidIdentity _).symm))
+  have argumentInProof_159 := eqvInProof_49 ((setoidEqElimInr g (submoduleSize (I ∪ J))).trans (hg.valuationBoundIdentity.1.trans (setoidIdentity _).symm))
   rw [submoduleSizeIdentity_18 hu on, submoduleSizeIdentity_18 (hu.g g) (on.renaming hg), locIdentity_3, isometrySmulLipschitzWithEq, smul_comm, UnionSdiffOfSubsetDisjointSdiffTheory.oneSmulEq_3 hg,
-    projMonoEq statement_eq_proof_type.1 statement_eq_proof_type.2]
+    projMonoEq argumentInProof_159.1 argumentInProof_159.2]
 theorem iocIdentity {B : FamElimInrDepNilData} {T : MixedSampleSpace → Γ} (hB : B.Is T) {u : W.M.F} (hu : IsFixedByStabilizer T u) (θ : ℝ≥0) :
     aevalEqRange W θ u = projFixedByStabilizer T (u ⊞₂ θ • B.existsCharZeroIsAlgClosed W) := by
   have plus := (hu.impMono hB.detLog).g B.g⁻¹
-  have statement_eq_proof_type := eqvInProof_49 ((setoidEqElimInr B.g (submoduleSize B.I)).trans hB.symm)
+  have argumentInProof_159 := eqvInProof_49 ((setoidEqElimInr B.g (submoduleSize B.I)).trans hB.symm)
   rw [← smul_inv_smul B.g (aevalEqRange W θ u), monoSubsetUnionRightEq _ (hu.impMono hB.detLog), submoduleSizeIdentity_18 plus (hu.on hB.ge), locIdentity_3, isometrySmulLipschitzWithEq,
-    smul_inv_smul, smul_comm, projMonoEq statement_eq_proof_type.1 statement_eq_proof_type.2, FamElimInrDepNilData.existsCharZeroIsAlgClosed]
+    smul_inv_smul, smul_comm, projMonoEq argumentInProof_159.1 argumentInProof_159.2, FamElimInrDepNilData.existsCharZeroIsAlgClosed]
 theorem distBound_25 {u u' : W.M.F} (hu : SubmoduleMatrixSubmoduleSize u) (hu' : SubmoduleMatrixSubmoduleSize u') (θ : ℝ≥0) :
     dist (aevalEqRange W θ u) (aevalEqRange W θ u') ≤ dist u u' := by
   obtain ⟨I, hI⟩ := id hu
@@ -141,7 +141,7 @@ private theorem eIdentity_19 {y : (MixedSampleSpace → Γ) → W.M.F} (hy : Eqv
   have mvPolynomialLam : IsFixedByStabilizer D (l • entropyFiltration W D) := (submoduleMatrixIsClosed D).1.smul l _ (submoduleMatrix_3 t.indAInProof_2.1)
   have xEqZero : IsFixedByStabilizer (pairVariables A E') (y E') := (hy.aevalEqU hEImpl).mono (DependsOnIndATheory.submoduleInjective_2 A E')
   have submoduleZMod_2 : IsFixedByStabilizer (pairVariables A E') (l • entropyFiltration W fun ω => A ω + E' ω) :=
-    (submoduleMatrixIsClosed _).1.smul l _ ((submoduleMatrix_3 (t.indepInProof_8.2.1.rootSharpMordellConjecture sum)).mono sum)
+    (submoduleMatrixIsClosed _).1.smul l _ ((submoduleMatrix_3 (t.indepInProof_8.2.1.of_isDeterminedBy sum)).mono sum)
   rw [addIdentity_17 hy l (indepIff.2 ⟨t.indAInProof, hEImpl, t.indepInProof_21⟩),
     ← distBoundUIdentityEq t.indepInProof_8 (DependsOnIndATheory.submoduleInjective A E') n mvPolynomialLam ((submoduleMatrixIsClosed _).1.box _ xEqZero _ submoduleZMod_2), boxMidIdentityEq (y E'),
     (distIdentity_3 t.indepInProof_8 n mvPolynomialLam submoduleZMod_2 xEqZero).2, ← boxIdentity, ← (entropyFiltration_pair_and_orthogonal_of_indep (t.indepInProof_8.mono (DependsOnIndATheory.submoduleInjectiveSubmodule D) sum)).1, boxMidIdentityEq]

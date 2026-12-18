@@ -24,7 +24,7 @@ theorem finrankEqWithTop (F E E₁ : Type) [Field F] [NumberField F] [Field E] [
       exact mul_mem (Subalgebra.algebraMap_mem _ _) (show _ ∈ T from subset_adjoin E _ (.inr ⟨i, rfl⟩))
   exact ⟨T, _, .of_module_finite E T, _, _, ψ.toAlgebra, inferInstance, .of_algHom ψ, ⟨l, subset_adjoin E _ (.inl rfl)⟩, Subtype.ext e⟩
 
-theorem countImpl {F A κ : Type} [Field F] [CommRing A] [Field κ] [Algebra F A] [Algebra F κ] {I : Ideal A} (p : 0 < finrank F (A ⧸ I))
+theorem exists_eq_of_injective_finrank {F A κ : Type} [Field F] [CommRing A] [Field κ] [Algebra F A] [Algebra F κ] {I : Ideal A} (p : 0 < finrank F (A ⧸ I))
     {χ : Fin (finrank F (A ⧸ I)) → A →ₐ[F] κ} (i : Function.Injective χ) (h : ∀ i, ∀ f ∈ I, χ i f = 0) (ψ : A →ₐ[F] κ)
     (h' : ∀ f ∈ I, ψ f = 0) : ∃ i, χ i = ψ := by
   have := Module.finite_of_finrank_pos p
@@ -176,7 +176,7 @@ theorem goodDeg (g : NodalFamilyLemmas.PowersChainRestrictData) (equivPerm : Spl
     exact ((g.sections' F _ P.C.hom U s1.1).2.1 s).1 s1 _ (U1Impl.ge fun z => P.off (z ▸ δ))
   let τ := (residue V).comp ((algebraMap E' _).codRestrict V pMemIdeal)
   let _ := (τ.comp (algebraMap F E')).toAlgebra
-  obtain ⟨t, ht⟩ := countImpl (κ := ResidueField V) (k.pos.trans_eq (totalDegreeIffEval.trans deg.symm))
+  obtain ⟨t, ht⟩ := exists_eq_of_injective_finrank (κ := ResidueField V) (k.pos.trans_eq (totalDegreeIffEval.trans deg.symm))
     (χ := fun t => AlgHom.comp ⟨τ, fun _ => rfl⟩ (χ t)) (fun s t u => c1 (AlgHom.ext fun f => τ.injective (DFunLike.congr_fun u f)))
     (fun t f u => (congrArg τ (c2 t f u)).trans τ.map_zero)
     ⟨(residue V).comp ((i'.comp (i.comp r)).codRestrict V coeffIffRange), fun c => congrArg (residue V)

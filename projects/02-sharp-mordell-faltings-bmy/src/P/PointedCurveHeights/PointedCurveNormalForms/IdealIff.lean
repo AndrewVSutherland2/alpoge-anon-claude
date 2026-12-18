@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace Arithmetic.MilnorWood.GenusImpl.AlgebraMapBijectiveOfIsIntegralTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.AlgebraMapBijectiveOfIsIntegralTheory
 
 theorem idealIff_6 {L B ι : Type} [Field L] [IsAlgClosed L] [CommRing B] [Algebra L B]
     [Algebra.FiniteType L B] (s : ι → B) :
@@ -31,4 +31,4 @@ theorem idealIff_6 {L B ι : Type} [Field L] [IsAlgClosed L] [CommRing B] [Algeb
     have hs : s i ∈ M := hle (Ideal.subset_span ⟨i, rfl⟩)
     simp [Ideal.Quotient.eq_zero_iff_mem.2 hs]
 
-end Arithmetic.MilnorWood.GenusImpl.AlgebraMapBijectiveOfIsIntegralTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.AlgebraMapBijectiveOfIsIntegralTheory

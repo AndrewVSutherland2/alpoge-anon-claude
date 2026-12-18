@@ -6,9 +6,9 @@ public import P.GaloisReductionEstimates.LocalResidueTowers.RedDataGt
 
 noncomputable section
 
-namespace ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.IhrEdivLtOfLtMulTheory
+namespace ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.IhrEdivLtOfLtMulTheory
 
-open ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory
+open ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory
 
 theorem coordEqAlgebraMap (S : LogCondition_3) (x y : ℕ → ℤ)
     (hx0 : ∃ v : ℤ, 0 ≤ v ∧ v < S.cardOnePoint ∧ x 0 = S.Ω * v) (hy0 : ∃ v : ℤ, 0 ≤ v ∧ v < S.cardOnePoint ∧ y 0 = S.Ω * v)
@@ -156,4 +156,4 @@ theorem coordEqAlgebraMap (S : LogCondition_3) (x y : ℕ → ℤ)
   have h := hdownImpl (S.r - j) (by omega)
   rwa [Nat.sub_sub_self hj] at h
 
-end ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory.IhrEdivLtOfLtMulTheory
+end ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory.IhrEdivLtOfLtMulTheory

@@ -7,7 +7,7 @@ namespace PureShimuraBounds.AckLeAckLtAckRightTheory
 open MvPolynomial
 
 theorem powBoundInProof_211 {k R : ℕ} (h : 4 * k ≤ R) : finrankEqSubmodule^[k] R ≤ A 1 R := (ackBound_7 h).trans (ack_le_ack (by omega) le_rfl)
-theorem powBoundUnfold {k R : ℕ} (b : ContainsSpecialLinearImpl R) (h : k ≤ 16384 := by omega) : finrankEqSubmodule^[k] R ≤ A 1 R := powBoundInProof_211 (by unfold ContainsSpecialLinearImpl at b; omega)
+theorem powBoundUnfold {k R : ℕ} (b : IsLarge R) (h : k ≤ 16384 := by omega) : finrankEqSubmodule^[k] R ≤ A 1 R := powBoundInProof_211 (by unfold IsLarge at b; omega)
 section
 variable {K σ τ α : Type} [CommRing K] {R R' : ℕ} {x y : K} {P Q : MvPolynomial σ K} {s : Finset α}
 theorem subringMono (h : IsAlgebraicSubringCondition R x) (l : R ≤ R') : IsAlgebraicSubringCondition R' x := subringInProof_5.mono h l

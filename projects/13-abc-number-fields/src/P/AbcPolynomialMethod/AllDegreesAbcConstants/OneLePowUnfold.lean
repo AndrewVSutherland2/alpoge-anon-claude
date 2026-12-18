@@ -6,7 +6,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ToFunSupportMonomial
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 zilberPinkHeightsIdentity traceEqMul inrAevalIff_2 inlInr_3 supportMonomial_2 aevalIdentityInl_3 arithmeticInProof_15)
+open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 varWeight traceEqMul inrAevalIff_2 inlInr_3 supportMonomial_2 aevalIdentityInl_3 arithmeticInProof_15)
 
 namespace ArithmeticAllDegreesFormCondition_13
 
@@ -22,7 +22,7 @@ end ArithmeticAllDegreesFormCondition_13
 theorem hkillKey : ArithmeticAllDegreesFormCondition_13 := by
   intro hkill_3 schemeInProof_22 ι κ _ _ n s k _ _ hn hnk hs τ γ u g p _ ρ E hτ hg hρ m z' mulRightInProof hkill
   have key : ∀ j ≤ s, ∀ F ∈ submoduleSubfield_6 p n k ρ u g τ γ j,
-      ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ι => n) (fun l => m ^ zilberPinkHeightsIdentity n k τ l * z' (Sum.inl l)) F = 0 := by
+      ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ι => n) (fun l => m ^ varWeight n k τ l * z' (Sum.inl l)) F = 0 := by
     intro j
     induction j with
     | zero =>
@@ -43,7 +43,7 @@ end
 
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
-open Arithmetic.E.ConstantHAbcStatementCondition (mvPolynomialSupport zilberPinkHeightsIdentity traceEqMul subgroupInProof_14 inrAevalIff_2 arithmeticInProof_15 arithmeticInProof_29 mvPolynomialSupport_3 mvPolynomialSupport_2)
+open Arithmetic.E.ConstantHAbcStatementCondition (mvPolynomialSupport varWeight traceEqMul subgroupInProof_14 inrAevalIff_2 arithmeticInProof_15 arithmeticInProof_29 mvPolynomialSupport_3 mvPolynomialSupport_2)
 
 private theorem powIdentity_204 (n k : ℕ) : (mvPolynomialSupport n k : ℝ) = 4 * ((n : ℝ) + 1) * (k : ℝ) ^ 2 := by
   unfold mvPolynomialSupport
@@ -124,7 +124,7 @@ theorem unfoldMulNonneg : ArithmeticAllDegreesFormCondition_59 := by
   · obtain ⟨h0, h4⟩ := hτ l
     have hr0 : (0 : ℝ) ≤ (mvPolynomialSupport n k : ℝ) * τ l := mul_nonneg (Nat.cast_nonneg _) h0
     refine ⟨(Nat.ceil_lt_add_one hr0).le, ?_⟩
-    unfold zilberPinkHeightsIdentity
+    unfold varWeight
     apply Nat.ceil_le.2
     rw [powIdentity_204]
     push_cast
@@ -166,7 +166,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial ConstantTuple ConstantTuple.ContainsSpecialLinearNumberField
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 inrInProof mvPolynomialSupport zilberPinkHeightsIdentity traceEqMul inlSubgroup inrAevalIff_2 inlInr_3 supportMonomial_2 aevalIdentityInl_3 PrimeSubmoduleCondition PrimeRestrictSupportCondition arithmeticInProof_15 arithmeticInProof_29 inrInl_9 nullBound)
+open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul inlSubgroup inrAevalIff_2 inlInr_3 supportMonomial_2 aevalIdentityInl_3 PrimeSubmoduleCondition PrimeRestrictSupportCondition arithmeticInProof_15 arithmeticInProof_29 inrInl_9 nullBound)
 
 section Degrees
 variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {L : Type} {dep : L → ℕ}
@@ -278,13 +278,13 @@ theorem powNeZeroCastNeZero : ArithmeticAllDegreesFormCondition_52 := by
     · exact le_of_eq (by simp only [mvPolynomialInProof_70, inlSubgroup, inlInr_3, Arithmetic.E.ConstantHAbcStatementCondition.algebraicIndependent_2]; ring)
     · simpa only [inlInr_3, Arithmetic.E.ConstantHAbcStatementCondition.algebraicIndependent_2, mul_zero, mul_one, zero_add] using h4
   obtain ⟨S, hS⟩ : ∃ S, S = Submodule.span _ {subfieldInProof_41 p n (arithmeticAllDegreesForm_6 (ι := ι) s) g i f} ⊔
-    submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u)) ⊔ null p
+    submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (homogenizedSystem n k τ E ρ u)) ⊔ null p
         (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k)
-      (evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u)) (mvPolynomialInProof_70 n k τ u) (inrAevalIff_2 k γ) (subfieldInProof_41 p n (arithmeticAllDegreesForm_6 s) g) i :=
+      (evalWittVector_2 p n (homogenizedSystem n k τ E ρ u)) (mvPolynomialInProof_70 n k τ u) (inrAevalIff_2 k γ) (subfieldInProof_41 p n (arithmeticAllDegreesForm_6 s) g) i :=
           ⟨_, rfl⟩
   have s1 : Submodule.span _ {subfieldInProof_41 p n (arithmeticAllDegreesForm_6 (ι := ι) s) g i f} ⊔
-    submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u)) ≤ S := hS ▸ le_sup_left
-  have s2 : null p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u)) (mvPolynomialInProof_70 n k τ u)
+    submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (homogenizedSystem n k τ E ρ u)) ≤ S := hS ▸ le_sup_left
+  have s2 : null p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (homogenizedSystem n k τ E ρ u)) (mvPolynomialInProof_70 n k τ u)
       (inrAevalIff_2 k γ)
     (subfieldInProof_41 p n (arithmeticAllDegreesForm_6 s) g) i ≤ S := hS ▸ le_sup_right
   rw [← hS]
@@ -383,10 +383,10 @@ private theorem coeffMemAdd {σ ι : Type} (p : ℕ) [Fact p.Prime] (K : Type) [
 
 private theorem relativeLogHeightEqSubfield {ι κ : Type} (n s k : ℕ) (τ : ι → ℝ) (u : ℕ → ι) (p : ℕ) [Fact p.Prime]
     (ρ : κ → MvPolynomial ι (WittVectorSubfieldCarrier p)) (E : κ → ℕ) (j : Fin s) :
-    evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u) (Sum.inr ((j, ()), 1)) =
+    evalWittVector_2 p n (homogenizedSystem n k τ E ρ u) (Sum.inr ((j, ()), 1)) =
       subfieldInProof_16 (κ := Empty) (φ := Unit) (s := s) p n k τ Empty.elim (mvPolynomialInProof_138 u)
           (Sum.inr ((j, ()), 1)) := by
-  simp [evalWittVector_2, relativeLogHeightImpl, subfieldInProof_16, mvPolynomialInProof_53]
+  simp [evalWittVector_2, homogenizedSystem, subfieldInProof_16, mvPolynomialInProof_53]
 
 theorem oneLePowUnfold : PrimeMvPolynomialCondition_23 := by
   intro ι κ _ _ n s k hn hk τ u p _ ρ E j
@@ -398,7 +398,7 @@ theorem oneLePowUnfold : PrimeMvPolynomialCondition_23 := by
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
     simpa only [Nat.add_sub_cancel] using
       coeffMemAdd p (ResidueGeometry.PrimeFieldClosure p) m (traceEqMul k) hkH
-          (evalWittVector_2 p (m + 1) (relativeLogHeightImpl (m + 1) k τ E ρ u))
+          (evalWittVector_2 p (m + 1) (homogenizedSystem (m + 1) k τ E ρ u))
         (Sum.inr ((j, ()), 1))
   · rw [relativeLogHeightEqSubfield]
     exact haveICharP_3 ι Empty Unit n s k hn τ Empty.elim (mvPolynomialInProof_138 u) p j () a G

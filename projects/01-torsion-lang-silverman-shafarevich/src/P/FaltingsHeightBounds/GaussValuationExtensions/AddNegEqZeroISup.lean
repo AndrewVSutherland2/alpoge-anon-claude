@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.GaussValuationExtensions.ComapSubmodule
+public import P.FaltingsHeightBounds.GaussValuationExtensions.ArithmeticCondition4Comap
 
 noncomputable section
 namespace Arithmetic.AbelianHeights.Dual
@@ -35,7 +35,7 @@ private theorem comapInProof_10 (j : E ≃ₐ[AlgebraicClosureCarrier] F) {v : V
 
 private theorem iSupISupLeLe (h : CharZeroAlgebraMapCondition) (j : E ≃ₐ[AlgebraicClosureCarrier] F) (φ : E) (x : Fin g → E) :
     valuationInProof_3 s φ x ≤ valuationInProof_3 s (j φ) (j ∘ x) :=
-  iSup₂_le fun _ _ => iSup_le fun ⟨hvImpl, T, ψ, hT, e, ht⟩ => leISupOfLeLe_4 ⟨hvImpl.comapSubmodule (j.symm : F →ₐ[AlgebraicClosureCarrier] E), j ∘ T, j ψ,
+  iSup₂_le fun _ _ => iSup_le fun ⟨hvImpl, T, ψ, hT, e, ht⟩ => leISupOfLeLe_4 ⟨hvImpl.comap (j.symm : F →ₐ[AlgebraicClosureCarrier] E), j ∘ T, j ψ,
     comapInProof_10 j hT, h.eq (j : E →ₐ[AlgebraicClosureCarrier] F) e, by simpa using ht⟩
 
 private theorem mulLeMax (c : AlgebraicClosureCarrier) (φ : E) (x : Fin g → E) :

@@ -115,8 +115,8 @@ theorem onesFinsuppEq (g g' : stableGLModPow p j) (s s' : Finset ℕ)
       β = (ϱ : ℝ) • ∑ l ∈ s, Finsupp.single l 1 := fun hβ => Finsupp.ext fun i => by
     simp [hβ, Finsupp.single_apply]
   rw [ones hβ, ones hβ', sumGtIsomorphicEq, sumGtIsomorphicEq, finsuppIdentity_22, finsuppIdentity_22]
-  refine congrArg _ (leAntisymmSetoidBoundEq (fun _ _ statement_eq_proof_type => funext fun i => evalIdentityLinearMapGt ?_ _ _ statement_eq_proof_type)
-    fun _ _ statement_eq_proof_type => funext fun i => evalIdentityLinearMapGt ?_ _ _ statement_eq_proof_type)
+  refine congrArg _ (leAntisymmSetoidBoundEq (fun _ _ argumentInProof_159 => funext fun i => evalIdentityLinearMapGt ?_ _ _ argumentInProof_159)
+    fun _ _ argumentInProof_159 => funext fun i => evalIdentityLinearMapGt ?_ _ _ argumentInProof_159)
   exacts [e ▸ Submodule.subset_span ⟨i, i.2, rfl⟩, e ▸ Submodule.subset_span ⟨i, i.2, rfl⟩]
 theorem isClosedInProof_3 (g : stableGLModPow p j) : SmulBoxSpanDisjointUnionRightData (subInProof_15 G g) ∧ IsClosed (subInProof_15 G g) :=
   ⟨SmulBoxSpanDisjointUnionRightData.existsCharZeroIsAlgClosed_2 ⟨⟨0, valueEqZero_109 (W := W) ▸ monoOffPar h hG g 0⟩, fun c _ ⟨_, hu⟩ => ⟨_, hu.smul h hG c⟩,

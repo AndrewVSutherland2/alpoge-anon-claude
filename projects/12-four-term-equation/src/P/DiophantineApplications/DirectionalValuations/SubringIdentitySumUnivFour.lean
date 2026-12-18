@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 open Classical Arithmetic.PadicValuationGraphs Equiv
 
 namespace subringIdentitySumUnivFour

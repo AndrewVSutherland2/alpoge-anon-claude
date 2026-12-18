@@ -1,7 +1,7 @@
 module
 public import P.BinaryFormInterpolation.InterpolationDegreeBounds.SubStep
 import P.Framework.SubmoduleSystems.MeasuredSystems.FiniteMassSubmoduleSystemSub
-import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 import P.Framework.SubmoduleSystems.L2Filtrations.TopComapBoundConstData
 import P.Framework.SubmoduleSystems.MeasuredSystems.MatrixActionAndDirectSum
 import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.AppSub

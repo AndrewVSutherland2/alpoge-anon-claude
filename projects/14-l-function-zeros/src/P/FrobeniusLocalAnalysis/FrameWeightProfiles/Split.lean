@@ -29,7 +29,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem split (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem split (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
       E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
@@ -107,7 +107,7 @@ theorem split (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀
   have hOfAddIdentity : IsFixedByStabilizer T (E.spanUniv_21 detEqFromCols f q' Xb) := (submoduleMatrixIsClosed T).1.spanInProof fun b _ => hPairIdentityIdentity_6 b
   have cardInProof_126 := ZeroFreeHalfPlane.Field.Ext.isClosedMatrixCondition E.w.toExt
   have hMatrixConditionIdentity_3 : SmulBoxSpanDisjointUnionRightData {x : E.w.W.M.F | IsPolarToInvariants x} := ⟨by
-      have h0 := matrixCondition (W := E.w.W) (Loc.rootSharpMordellConjecture hUT'.1 (Z' := fun _ : MixedSampleSpace => ()) (fun _ _ _ => rfl))
+      have h0 := matrixCondition (W := E.w.W) (Loc.of_isDeterminedBy hUT'.1 (Z' := fun _ : MixedSampleSpace => ()) (fun _ _ _ => rfl))
       rwa [valueEqZero_20] at h0, fun c x hx => cardInProof_126.2.2 c x hx, fun x hx y hy => cardInProof_126.2.1 x y hx hy⟩
   have minpolyInProof_4 : IsPolarToInvariants (E.spanUniv_21 detEqFromCols f q' Xb) :=
     hMatrixConditionIdentity_3.spanInProof fun b _ => E.ℛ.topInProof_2 (Xb b) (initInProof_2 b) hHnormal (hUbImpl b)

@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.HprodDerivIdealSheafIteratePowLe
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl.SubringOrderExponentTestData
+namespace Arithmetic.Parshin.BranchFrames.SubringOrderExponentTestData
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -162,4 +162,4 @@ theorem basCell (cl : CardInjectiveSupportMonomialPrimes) (re : RegularImpl) : A
       exact ⟨0, by simp, fun _ _ => (map_zero v).trans_le (mul_pos (Real.exp_pos δ) (v.pos q0)).le⟩
   · exact (mul_zero _).trans_le (Real.exp_pos δ).le
 
-end Arithmetic.Parshin.DataImpl.SubringOrderExponentTestData
+end Arithmetic.Parshin.BranchFrames.SubringOrderExponentTestData

@@ -4,9 +4,9 @@ import P.ClassFieldTheory.RiemannHypothesisReductions.IsPrimePowIdeal
 import P.ClassFieldTheory.RiemannHypothesisReductions.IdealEqOrderOf
 import P.ClassFieldTheory.RiemannHypothesisReductions.HeightOneSpectrumEqTotient
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -89,6 +89,6 @@ theorem powEqOrderOf {p k : ℕ} (hp : p.Prime) (coprimeCard : ¬ p ∣ N)
     exact hvImpl (if_neg h)
 
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

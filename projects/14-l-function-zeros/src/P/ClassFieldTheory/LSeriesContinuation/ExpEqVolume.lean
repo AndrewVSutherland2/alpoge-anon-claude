@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.LSeriesContinuation.ExpConjIdentity
 import P.ClassFieldTheory.LSeriesContinuation.ContinuousConjIdentity
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding Complex MeasureTheory
 
@@ -67,4 +67,4 @@ theorem expEqVolume {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [h1, h2, h3, integral_smul_measure, integral_add_left_eq_self (fun z => G z) x₀, hG,
     ENNReal.toReal_inv, Complex.real_smul, Complex.ofReal_inv, ← mul_assoc]
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

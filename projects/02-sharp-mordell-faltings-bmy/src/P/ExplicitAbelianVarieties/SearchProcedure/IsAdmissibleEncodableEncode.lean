@@ -32,7 +32,7 @@ theorem originMapOfFn {g k m j : ℕ} {c : SpacePtsConditionCondition g k m} {o 
     (h : c.DenMinpolyCondition A) : XIdentityGetCondition ((explicitConstantsForm_6 o F).subInProof_8 β) A := by
   refine originLengthOfFn h (origin ▸ List.map_ofFn) ⟨List.forall_mem_map.2 fun _ _ => Subtype.mem _,
     List.forall_mem_map.2 fun _ _ => List.forall_mem_map.2 fun _ _ => Subtype.mem _⟩ fun y => ?_
-  simp only [formsImpl, ExplicitConstantsFormImpl.subInProof_8, explicitConstantsForm_6, List.map_ofFn, List.forall_mem_ofFn_iff,
+  simp only [formsImpl, EncodedEquations.subInProof_8, explicitConstantsForm_6, List.map_ofFn, List.forall_mem_ofFn_iff,
     Function.comp_apply, List.sum_ofFn,
     Prod.map_fst, Prod.map_snd, id, List.prod_ofFn]
   exact forall_congr' fun i => Eq.congr_left (Fintype.sum_equiv finFunctionFinEquiv _ _ fun μ => by
@@ -101,7 +101,7 @@ theorem isAdmissibleEncodableEncode_2 {k ν : ℕ} (k₀ : k ≠ 0) (nine : 9 �
     (small.2 _ (.inr (.inr ⟨_, c.formsImpl.get_mem i, μ, rfl⟩)))
   have formsImpl : c.formsImpl = List.ofFn fun i => encodableEncode β ∘ F i :=
     (List.ofFn_get _).symm.trans (congrArg _ (funext fun i => funext fun μ => (e₄ i μ).symm))
-  have statement_eq_proof_type : classesTable φ ζ y c.classes.toFinset v (fun a => ∑ i, o a i • κ i) (fun a μ => ∑ i,
+  have argumentInProof_159 : classesTable φ ζ y c.classes.toFinset v (fun a => ∑ i, o a i • κ i) (fun a μ => ∑ i,
     F a μ i • κ i) = c := by
     have lt {i : Fin 8} : 2 * k * i < 16 * k := by nlinarith [i.2, k₀.bot_lt]
     refine (SpacePtsConditionCondition.mk.injEq ..).mpr ⟨Set.coe_toFinset _, funext₂ fun l a =>
@@ -123,8 +123,8 @@ theorem isAdmissibleEncodableEncode_2 {k ν : ℕ} (k₀ : k ≠ 0) (nine : 9 �
     ⟨⟨finsuppAntidiagIffDegree, mF⟩, s, hs, f, hf, κ, hAlgebraMapIdentity_17, split, ζ, hMeanIdentity, y,
     Fintype.mem_piFinset.2 my, _, v, Fintype.mem_piFinset.2 fun i => Fintype.mem_piFinset.2 (mv i),
     aevalCondition real hκ (ne hκ) (num hκ δ ▸ int) ((iffMapPowMapEqOneIff real.injective).1 null)
-      (statement_eq_proof_type.symm ▸ valid) ?_ ?_⟩,
+      (argumentInProof_159.symm ▸ valid) ?_ ?_⟩,
     rfl⟩, originMapOfFn (funext e₃).symm formsImpl⟩
-  all_goals rwa [statement_eq_proof_type, num hκ]
+  all_goals rwa [argumentInProof_159, num hκ]
 
 end ExplicitAbelianVarieties.AbelianVarietyEnumeration

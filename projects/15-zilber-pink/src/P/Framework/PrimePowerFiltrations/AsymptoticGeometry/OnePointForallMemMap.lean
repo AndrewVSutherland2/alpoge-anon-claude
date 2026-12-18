@@ -18,7 +18,7 @@ open RadialMetricAction IsCompleteCAT0
 
 variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)}
 
-section Curves
+section CurvesImpl
 
 variable (N : Finset (OnePoint (ZMod p))) {z z' : OnePoint (ZMod p) → M.F} (s : OnePoint (ZMod p))
 
@@ -56,7 +56,7 @@ theorem cardIdentity_36 (c : ℝ≥0) :
   obtain ⟨u, hu, rfl⟩ := Finset.mem_map.1 hvImpl
   rw [invFunEqU]; exact (hn.sEqStep _).2 (hk u hu)
 
-end Curves
+end CurvesImpl
 
 section PrimeNeZeroCondition
 

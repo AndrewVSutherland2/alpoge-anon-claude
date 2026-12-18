@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 import P.TranscendenceValuations.TranscendenceBasisValuations.IsTranscendenceBasisValuation
 set_option autoImplicit false
 
@@ -6,7 +6,7 @@ noncomputable section
 namespace UniformBounds.IsEquivIffValLeOneFgAdjoinOfFiniteTheory
 open IntermediateField ValuationHeightToolkit UniformBoundedness.ReductionModP.J Set
 
-theorem valuationBound_5 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (eta : UniformBounds.ValuationSubringPolynomialCondition) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) (idealEqLog : UniformBounds.PtsTailGtCondition) : UniformBounds.IntermediateFieldIsAlgClosed := by
+theorem valuationBound_5 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (eta : UniformBounds.ValuationSubringPolynomialCondition) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) (idealEqLog : UniformBounds.PtsTailGtCondition) : UniformBounds.IntermediateFieldIsAlgClosed := by
   intro k K L _ _ _ _ _ _ _ _ σ ι κ _ _ _ _ z D x M w g isHomogeneousIdentity axImpl al M0 g0Impl hw hg
   have matrixInProof_23 : CharZero K := charZero_of_injective_algebraMap (algebraMap k K).injective
   have submoduleZMod_8 : IntermediateFieldCharZeroCondition k K := intermediateFieldInProof_60 x isHomogeneousIdentity.fg

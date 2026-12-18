@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.PadicValuationGraphs
 
-open Classical Arithmetic.FourTermSeventhPowers Polynomial IntermediateField Module
+open Classical Arithmetic.ValuationComplexes Polynomial IntermediateField Module
 
 
 namespace ackBoundThin
@@ -4086,7 +4086,7 @@ theorem mvPolynomialDistinct_28 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [A
     fun Q hQ => (Int.toNat_of_nonneg
       (primrecSuccNonneg_18 ((u b).ne_zero_iff.mpr hQ) (hPl.1 _) (hle Q))).symm
   obtain ⟨k, colIdentityMemValuationSubring, S1, hP1, hS1, e1⟩ := key _ A hA0Impl (hnn A hA0Impl)
-  obtain ⟨j, BinaryPolynomialImpl, S2Impl, hP2, hS2, e2⟩ := key _ B hB0 (hnn B hB0)
+  obtain ⟨j, argumentInProof_136, S2Impl, hP2, hS2, e2⟩ := key _ B hB0 (hnn B hB0)
   simp only [Matrix.cons_val_zero] at e1 e2
   have hNeInProof : ∀ Q : MvPolynomial (Fin 3) (PadicAlgCl p), MvPolynomial.eval ![b, c / b, t] Q ≠ 0 →
       MvPolynomial.aeval ![z, algebraMap _ F c / z, η] Q ≠ 0 := by
@@ -4094,18 +4094,18 @@ theorem mvPolynomialDistinct_28 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [A
     have hu1 := mvPolynomialEqOne_23 hPl _ _ valuationAlgebraMap_5 Q hQ
     rw [h, map_zero] at hu1
     exact zero_ne_one hu1
-  refine ⟨(k : ℤ) - j, colIdentityMemValuationSubring * S2Impl, S1 * BinaryPolynomialImpl, by simp [hP1, hS2], by simp [hS1, hP2], ?_⟩
+  refine ⟨(k : ℤ) - j, colIdentityMemValuationSubring * S2Impl, S1 * argumentInProof_136, by simp [hP1, hS2], by simp [hS1, hP2], ?_⟩
   have eA : MvPolynomial.aeval ![z, algebraMap _ F c / z, η] A =
       (z - algebraMap _ F b) ^ k * MvPolynomial.aeval ![z, algebraMap _ F c / z, η] colIdentityMemValuationSubring /
         MvPolynomial.aeval ![z, algebraMap _ F c / z, η] S1 := by
     rw [eq_div_iff (hNeInProof S1 hS1)]
     exact e1
   have eB : MvPolynomial.aeval ![z, algebraMap _ F c / z, η] B =
-      (z - algebraMap _ F b) ^ j * MvPolynomial.aeval ![z, algebraMap _ F c / z, η] BinaryPolynomialImpl /
+      (z - algebraMap _ F b) ^ j * MvPolynomial.aeval ![z, algebraMap _ F c / z, η] argumentInProof_136 /
         MvPolynomial.aeval ![z, algebraMap _ F c / z, η] S2Impl := by
     rw [eq_div_iff (hNeInProof S2Impl hS2)]
     exact e2
-  have hGoodIdentity := hNeInProof BinaryPolynomialImpl hP2
+  have hGoodIdentity := hNeInProof argumentInProof_136 hP2
   have hPadicAlgCl := hNeInProof S1 hS1
   have hPadicAlgCl_4 := hNeInProof S2Impl hS2
   rw [eA, eB, zpow_sub₀ hLtOfLtOfLeIdentity_27, zpow_natCast, zpow_natCast, map_mul, map_mul]
@@ -7705,7 +7705,7 @@ theorem ackBoundThin : DepTauCardDepData := by
       real := ?_
       «norm» := ?_
       algebraicIndependentIdentity := fun a ρ h P => (hvImpl a ρ h).2.2.1 P
-      statement_eq_proof_type := fun a ρ b σ ha hb hr hab =>
+      v_eq_of_same_disc := fun a ρ b σ ha hb hr hab =>
         ackBoundThin.wIdentity_52 hE ha hb hr hab (hvImpl a ρ ha) (hvImpl b σ hb)
       place := fun a h => ⟨(hu a h).1, (hu a h).2.1⟩
       split := ackBoundThin.normLtAeval hE hvImpl hu (fun g hg => ackBoundThin.subalgebraDistinct_10 hE hu g hg)

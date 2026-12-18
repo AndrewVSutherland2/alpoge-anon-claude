@@ -61,7 +61,7 @@ theorem finiteDimensionalLeDegree : BoundCondition where
   arithmeticCondition_54 := unfoldIntermediateField_2
   arithmeticCondition_42 := regAt_5
   maximalIdealEqLog := normIdentityNormNonneg
-  langCondition_8 := langCondition_13
+  lower_bound_of_no_common_zero := langCondition_13
   infinitePlaceMult := hcardFinrank
   langCondition_19 := langCondition_20
   weakInProof_8 := sqrtBoundIndep

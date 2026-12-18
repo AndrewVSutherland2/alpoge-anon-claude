@@ -44,7 +44,7 @@ theorem mulMemSubMembership (b : β ∈ D.subMembership N) (h : γ ∈ D.subMemb
 theorem invMulEqOneSubtypeEq (h : γ ∈ D.subMembership 3) (h' : δ ∈ D.subMembership 3) (m : y ∈ D.X) (e : arithmeticAction γ y = arithmeticAction δ y) : γ = δ :=
   inv_mul_eq_one.1 (congrArg Subtype.val (AutomorphicForms.P.vEqAlgebraicIndependent canonicalHeights dvd_rfl m ⟨γ⁻¹ * δ, mul_mem (inv_mem h) h'⟩
     (by rw [arithmeticActionIdentity, ← e, arithmeticActionIdentity_2])))
-theorem effectiveFaltingsIffRoot (M0 : 0 < M) (h : D.subMembership M ≤ Γ) (h' : Γ' ≤ D.subMembership N) : ∃ (Q : Type) (_ : Fintype Q) (r : Q → memPts D.n),
+theorem exists_finite_cosetReps (M0 : 0 < M) (h : D.subMembership M ≤ Γ) (h' : Γ' ≤ D.subMembership N) : ∃ (Q : Type) (_ : Fintype Q) (r : Q → memPts D.n),
     (∀ q, r q ∈ Γ') ∧ (∀ γ ∈ Γ', ∃ q, γ * (r q)⁻¹ ∈ Γ) ∧ ∀ q q', r q * (r q')⁻¹ ∈ Γ → q = q' := by
   haveI : NeZero M := ⟨M0.ne'⟩
   have k : ∀ q q' : Γ' ⧸ Γ.subgroupOf Γ', q.out.1⁻¹ * q'.out.1⁻¹⁻¹ ∈ Γ → q = q' := fun q q' a => by
@@ -171,7 +171,7 @@ theorem addMemArithmeticAction (ch : MonodromyFramework.BasisDifferentiableCondi
   rintro D Γ Γ' M B Z y₀ s ⟨M0, M3Impl, l1, l2Impl⟩ ⟨-, -, -, expLeNorm⟩ mvPolynomialBound_3 ir y0Impl cl inv hs evalEqFderiv
   classical
   obtain ⟨c, -⟩ := ch D
-  obtain ⟨Q, _, r, r1, r2, addBound⟩ := effectiveFaltingsIffRoot M0 l1 expLeNorm
+  obtain ⟨Q, _, r, r1, r2, addBound⟩ := exists_finite_cosetReps M0 l1 expLeNorm
   obtain ⟨p1, p2, p3Impl⟩ := psImpl D Γ fun _ a => valuationLePow_9 (l2Impl a)
   obtain ⟨_, θ, 𝒯, b⟩ := boundedDegreePolynomial D 3 three_pos dvd_rfl
   obtain ⟨K, G⟩ := existsSubMembership b

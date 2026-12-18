@@ -23,11 +23,11 @@ structure subalgebraInProof : Prop where
     ∀ k, (∀ i, D.subringInProof_4 3 k fun y => (S.C D).θ 3 y i) → ∃ ζ, IsAlgebraicSubringCondition R ζ ∧ subringSubgroup_3 S D k ζ
 def SubmoduleSubringCondition_2 : Prop := DedekindZetaIsArithFrobAtTheory_2.KeepCondition → ∀ S D R (r₀ : ℕ) [Fact r₀.Prime], Top.CastAddCondition D → subalgebraInProof S D R → 2 < r₀ → r₀ ≤ R → PostCarrier S D (ack 8 R) r₀
 
-def SubmoduleContainsSpecialLinear_6 : Prop := ∀ (s : submoduleInProof_7) R, ContainsSpecialLinearImpl R → MatrixDerivationCondition s.s.L R → ∀ a, ∃ c ≤ A 9 R, valuationLePow (fun h : PowerSeriesExpansions.SubmoduleMvPowerSeriesCondition => h s a) c
-def SubmoduleContainsSpecialLinear_7 : Prop := ∀ (s : submoduleInProof_7) R, ContainsSpecialLinearImpl R → MatrixDerivationCondition s.s.L R → ∃ c ≤ A 9 R, ∃ r ≤ A 9 R, evalGt_3 (fun h : PowerSeriesExpansions.NumberFieldValuationSubringCondition => h s) c r
-def ContainsSpecialLinearSubalgebra_3 : Prop := ∀ d J R, ContainsSpecialLinearImpl R → d ≤ R → J ≤ R → ∃ c ≤ A 9 R, valuationLePow (fun h : PowerSeriesExpansions.MatrixConditionSubringCondition => h d J) c
-def ContainsSpecialLinearSubalgebra_4 : Prop := ∀ n R, ContainsSpecialLinearImpl R → n ≤ R → ∃ c ≤ A 9 R, valuationLePow (fun h : PowerSeriesExpansions.FiniteDimensionalNumberField_2 => h n) c
-def SubalgebraStdCondition_6 : Prop := ∀ n l (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l) (σ : ChevalleyGroups.Std H) R, ContainsSpecialLinearImpl R → MatrixDerivationCondition H.L R → ∃ N ≤ A 9 R, valuationLePow (fun h : IntegralBoundCenCondition => h n l H σ) N
+def SubmoduleContainsSpecialLinear_6 : Prop := ∀ (s : submoduleInProof_7) R, IsLarge R → MatrixDerivationCondition s.s.L R → ∀ a, ∃ c ≤ A 9 R, valuationLePow (fun h : PowerSeriesExpansions.SubmoduleMvPowerSeriesCondition => h s a) c
+def SubmoduleContainsSpecialLinear_7 : Prop := ∀ (s : submoduleInProof_7) R, IsLarge R → MatrixDerivationCondition s.s.L R → ∃ c ≤ A 9 R, ∃ r ≤ A 9 R, evalGt_3 (fun h : PowerSeriesExpansions.NumberFieldValuationSubringCondition => h s) c r
+def ContainsSpecialLinearSubalgebra_3 : Prop := ∀ d J R, IsLarge R → d ≤ R → J ≤ R → ∃ c ≤ A 9 R, valuationLePow (fun h : PowerSeriesExpansions.MatrixConditionSubringCondition => h d J) c
+def ContainsSpecialLinearSubalgebra_4 : Prop := ∀ n R, IsLarge R → n ≤ R → ∃ c ≤ A 9 R, valuationLePow (fun h : PowerSeriesExpansions.FiniteDimensionalNumberField_2 => h n) c
+def SubalgebraStdCondition_6 : Prop := ∀ n l (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l) (σ : ChevalleyGroups.Std H) R, IsLarge R → MatrixDerivationCondition H.L R → ∃ N ≤ A 9 R, valuationLePow (fun h : IntegralBoundCenCondition => h n l H σ) N
 def SubringConditionMvPolynomial_2 : Prop := ∀ S D R (a : Top.CastAddCondition D) (b : Lie.SubmoduleColIdentityCondition D.L), subalgebraInProof S D R → ∃ c ≤ A 30 R, valuationLePow (fun h : AffineHeightSubfieldCondition S => h D a b) c
 
 end PureShimuraBounds.EffectiveWitnesses

@@ -140,8 +140,8 @@ theorem logBound_70 {C : ℝ} (hC : 0 ≤ C) (box : d.LogPrimesLogCondition C) {
     d.D (y ⊞₂ z) ≤ d.D y + d.D z + 2 * C * (r : ℝ) ^ 2 := by
   have hb := box y z 1 r one_pos (by exact_mod_cast hr) xEqZero subringInProof_8 (supportMonomialIff.2 hy)
     (supportMonomialIff.2 hz)
-  have hs : 0 ≤ ∑' ℓ : Nat.Primes, Real.log ℓ * A.scalarColumnImage ℓ y z := tsum_nonneg fun ℓ =>
-    mul_nonneg (Real.log_nonneg (by exact_mod_cast ℓ.2.one_lt.le)) (ArithmeticGaussianGeometry.scalarColumnImageNonneg ℓ y z)
+  have hs : 0 ≤ ∑' ℓ : Nat.Primes, Real.log ℓ * A.localBoxSumDefect ℓ y z := tsum_nonneg fun ℓ =>
+    mul_nonneg (Real.log_nonneg (by exact_mod_cast ℓ.2.one_lt.le)) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg ℓ y z)
   have hl := Real.log_le_sub_one_of_pos (by exact_mod_cast (by omega : 0 < 2 * r) : (0 : ℝ) < 2 * r)
   unfold ArakelovDegree.primesLog at hb
   rw [div_one] at hb

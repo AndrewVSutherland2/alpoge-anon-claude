@@ -3,7 +3,7 @@ public import P.ResidueBoxFamilies.ParameterRegimes.IntermediateFieldMvPolynomia
 public import P.ResidueBoxFamilies.OrderReduction.NeZeroMatrixCondition
 public import P.ResidueBoxFamilies.OrderReduction.RBound
 public import P.ResidueBoxFamilies.ParameterRegimes.AevalCondition
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -272,7 +272,7 @@ theorem lamGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hL 
   obtain ⟨s₃, hs₃⟩ := existsMvPolynomial_10 hqa s₂ (ofApply h η (matrixInProof_119 (A - 2 * θ) (matrixInProof_106 m f)))
   refine ⟨s₃, fun δ hδ => hs₃ _ _ _ ?_⟩
   rw [hs₂]
-  exact artinLSeriesAct (by linarith) (by linarith [logBound.hPowBound_51]) (hAlgebraMapIffValuation δ hδ)
+  exact productApprox_mono (by linarith) (by linarith [logBound.hPowBound_51]) (hAlgebraMapIffValuation δ hδ)
 
 structure SubfieldIdentityLogCeilData (c : ℕ) (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) (m : ℕ) {Λ : Type} [Fintype Λ]
     (f : Λ → ℤ → ℕ) (lo U zc z S₀ S₁ realInProof_39 hToNNRealEqCoeToNNReal_2 hToNNRealEqCoeToNNReal ceilInProof_4 : ℝ) : Prop where

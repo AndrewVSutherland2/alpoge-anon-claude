@@ -11,7 +11,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.HundredHouseMulLeTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HundredHouseMulLeTheory
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -123,4 +123,4 @@ theorem expIdentityLePow_3 (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s 
     rw [mul_add]
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.HundredHouseMulLeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HundredHouseMulLeTheory

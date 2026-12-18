@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ArtinLSeries
+public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ShiftedStepProfile
 public import P.GaloisPrimeEstimates.GaloisConjugateShifts.Restrict
 public import P.GaloisPrimeEstimates.ProfileRealization.SrcCompatAevalIffTgtData
 public import P.GaloisPrimeEstimates.ProfileRealization.Reindex3
@@ -18,7 +18,7 @@ namespace ArtinLSeries.GaloisConjugateShifts.PrimesIsGaloisTheory
 
 open ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 

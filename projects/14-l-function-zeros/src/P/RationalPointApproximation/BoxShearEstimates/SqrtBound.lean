@@ -54,11 +54,11 @@ theorem bijectiveBoxGt (e : InjectiveElimCondition Unit Empty σ) {q : σ → �
 
 theorem matrixEqFamBox (e : InjectiveElimCondition Unit Empty σ) {q : σ → ℕ} [∀ α, NeZero (q α)] {sc : UltrafilterTendstoAtTopRepData}
     {st : σ → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (q α) (st α)) (s : ℤ) (X : MixedSampleSpace → Box q) :
-    (comapSubmodule (e.mvPolynomialDvdAeval s) (e.submoduleCondition_3 s) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X =
+    (comap (e.mvPolynomialDvdAeval s) (e.submoduleCondition_3 s) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X =
       (J (e.up ())).Y (fun o => e.mvPolynomialDvdAeval s (X o) (e.up ())) ⊞₂ (J (e.lo ())).Y (fun o => X o (e.lo ())) := by
   have hlo : (fun o => e.mvPolynomialDvdAeval s (X o) (e.lo ())) = fun o => X o (e.lo ()) :=
     funext fun o => InjectiveElimCondition.boxSurjectiveEq e s (X o) (e.lo ()) (notArtinLSeries e)
-  show (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => e.mvPolynomialDvdAeval s (X o)) = _
+  show (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => e.mvPolynomialDvdAeval s (X o)) = _
   rw [famIdentity_7 e]
   exact congrArg (_ ⊞₂ ·) (congrArg (J (e.lo ())).Y hlo)
 

@@ -20,8 +20,8 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
@@ -137,12 +137,12 @@ theorem scGtSubmodule (sc sc' : UltrafilterTendstoAtTopRepData) (hScIdentity_4 :
     (fun i => a i.2) ha0 hst (q := fun _ => M) (G₀ := sc.G) (e₀ := sc.e) (ε₀ := sc.e) ζ hinImpl he0.le
     (fun _ => Y) (fun _ _ => hY) (fun _ => w.submoduleInProof_5 1 Y) (fun _ _ => rfl) he0 cardInProof_134 heImpl (by linarith) differentiableOnEqExp hN' hG
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory
 
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -205,7 +205,7 @@ theorem PairMemDomUpperData.scGtLeRfl_2 (sc sc₁ sc' : UltrafilterTendstoAtTopR
     (hτ' : sc'.τ ≤ sc.τ) (heImpl : 60 * (Fintype.card w.D : ℝ) * sc.e ≤ sc'.e)
     (cardInProof_134 : (Fintype.card w.D : ℝ) * sc.e + sc'.e / 2 ≤ 1 / 10)
     (hG' : 50 * w.algebraMapInProof * ((Fintype.card w.D : ℝ) + 2) ^ 2 * sc'.T * sc.G ≤ sc'.G) (differentiableOnEqExp : Real.log (sc.G / sc.e) ≤ sc'.T)
-    (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : TowerConstantsImpl g Lp) (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K) {adjoinMembership : ℕ} [NeZero adjoinMembership]
+    (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : AntitoneWindowProfile g Lp) (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K) {adjoinMembership : ℕ} [NeZero adjoinMembership]
     (prodMulDistribHprod : 10 * (Fintype.card w.D : ℝ) * sc.Y ^ sc.n ≤ sc'.τ * adjoinMembership)
     (adjoinMembership_3 : w.AtTopMeasureCondition sc₁ 1 adjoinMembership (g.icoIndicator iA tA)) (adjoinMembership_35 : w.AtTopMeasureCondition sc σ adjoinMembership (finiteTypeEqSpec.rangeCardBound iA))
     (Y : MixedSampleSpace → expIdentity w.D adjoinMembership) (hYLePow : IsUniformLocal Y) :
@@ -221,7 +221,7 @@ theorem PairMemDomUpperData.distLeSc (sc sc₁ sc' : UltrafilterTendstoAtTopRepD
     (hY' : sc'.Y = sc.Y) (hτ' : sc'.τ ≤ sc.τ) (heImpl : 60 * (Fintype.card w.D : ℝ) * sc.e ≤ sc'.e)
     (cardInProof_134 : (Fintype.card w.D : ℝ) * sc.e + sc'.e / 2 ≤ 1 / 10)
     (hG' : 50 * w.algebraMapInProof * ((Fintype.card w.D : ℝ) + 2) ^ 2 * sc'.T * sc.G ≤ sc'.G) (differentiableOnEqExp : Real.log (sc.G / sc.e) ≤ sc'.T)
-    (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : TowerConstantsImpl g Lp) (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K)
+    (σ : L ≃ₐ[ℚ] L) {Lp : ℕ} (finiteTypeEqSpec : AntitoneWindowProfile g Lp) (iA tA : ℕ) (hIABound : iA ≤ tA) (htA : tA ≤ g.K)
     {m0 M v₁ v' adjoinMembership q : ℕ} [NeZero m0] [NeZero M] [NeZero v₁] [NeZero v'] [NeZero adjoinMembership] [NeZero q]
     (hA : adjoinMembership = m0 * M * v₁) (hq : q = adjoinMembership * v') (hm0 : (m0 : ℝ) ≤ w.algebraMapInProof) (hclo : w.algebraMapInProof < sc.lo)
     (prodMulDistribHprod : 10 * (Fintype.card w.D : ℝ) * sc.Y ^ sc.n ≤ sc'.τ * M)
@@ -287,4 +287,4 @@ theorem PairMemDomUpperData.distLeSc (sc sc₁ sc' : UltrafilterTendstoAtTopRepD
     obtain ⟨E, hE, hI⟩ := ScHYTheory.zModGtSubmodule w (hSubalgebraEqAdjoinMembership hP) sc'.n realInProof_31 hmid hCutEqMin.1 hind
     exact ⟨E, ScHYTheory.scCondition w hE hr, hI⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

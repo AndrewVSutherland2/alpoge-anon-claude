@@ -8,7 +8,7 @@ open NumberField Module Filter IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 open DiscFormComparison (OrderEncardCondition)
 open CoversAndRothBounds (NumberFieldFinitePlaceCondition)
 
@@ -93,7 +93,7 @@ def ForAllDataFrameCondition_3 : Prop := ∀ (F K : Type) [Field F] [NumberField
       (∀ a, a ∈ O ↔ w a ≤ 1) ∧ C.IsAdmissibleImpl ∧ (C.IsAlgClosedCondition fun _ : Unit => 1) ∧ CoeffCondition_4 μ Φ ∧
         (regularOff j).map (Φ : F⸨X⸩ →ₐ[F] F⸨X⸩) = (C.map O.subtype).ring
 
-def SchemeSettingImpl : Prop := ∀ (F K : Type) [Field F] [NumberField F] [Field K] [Algebra F K] (g : ℕ) (j : K →ₐ[F] F⸨X⸩), 0 < g →
+def PointedCurveGoodReduction : Prop := ∀ (F K : Type) [Field F] [NumberField F] [Field K] [Algebra F K] (g : ℕ) (j : K →ₐ[F] F⸨X⸩), 0 < g →
   AlgebraMapRangeCondition F K g → (∃ t, (j t).order = 1) → IsPointedCurve g (regularOff j) ∧
     ∀ w : FinitePlace F, w (small g) = 1 → ValuationSubringAlgebraMapCondition_6 K g w.1 → GoodReduction g (regularOff j) w.1
 
@@ -103,7 +103,7 @@ def NumberFieldSubalgebraCondition_20 : Prop := ∀ (F : Type) [Field F] [Number
 def SmallCondition_2 : Prop := ∀ (g r : ℕ) (ε B : ℝ), 0 < g → 0 ≤ ε → ε ≤ 1 → NumberFieldFinrankCondition_72 g r ε B →
   NumberFieldFinitePlaceCondition_25 g r ε (B + 2 * r * small g)
 
-def SchemeSettingSmallConditionCondition : Prop := SchemeSettingImpl → SmallCondition_2
+def SchemeSettingSmallConditionCondition : Prop := PointedCurveGoodReduction → SmallCondition_2
 
 def ArithmeticCondition_527 : Prop := ValuationSubringIdealCondition_2 → NumberFieldPlaceCondition
 

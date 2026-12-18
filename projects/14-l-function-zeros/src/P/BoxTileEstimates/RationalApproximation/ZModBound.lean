@@ -7,7 +7,7 @@ public import P.ResidueConePoints.PrimewiseSpans.SubmoduleZMod
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.FilterCongrDecidableSumProductTheory
+namespace ArtinLSeries.CoreApproximation.FilterCongrDecidableSumProductTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 private theorem zModEqF {n m : ℕ} [NeZero m] {a : ZMod n} {f : ZMod m} {k : ℕ}
@@ -148,4 +148,4 @@ theorem zModBound_20 {σ : Type} [Fintype σ] [DecidableEq σ] {Q q : σ → ℕ
       rw [hvImpl, Nat.cast_add, Int.cast_add, zModEqF h1Impl, zModEqF h2']
     · linarith [hA α, hX α, hw α, hBMemRoots α, hbq α, inlInProof_57 α]
 
-end ArtinLSeries.FullImpl.FilterCongrDecidableSumProductTheory
+end ArtinLSeries.CoreApproximation.FilterCongrDecidableSumProductTheory

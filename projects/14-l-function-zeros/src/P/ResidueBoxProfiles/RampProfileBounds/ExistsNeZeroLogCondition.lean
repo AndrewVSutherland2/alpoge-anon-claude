@@ -3,7 +3,7 @@ public import P.ResidueBoxProfiles.RampProfileBounds.DotProduct
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.LogBound
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.ExistsNeZeroLogCondition
 public import P.ResidueBoxProfiles.RationalPointProperty.Chart
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 
 @[expose] public section
 
@@ -12,9 +12,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.matrixInProof_102
+namespace ArtinLSeries.ProductFamilyEstimates.matrixInProof_102
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 theorem logBound_118 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ]
     [DecidableEq Φ] {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ} {FixMemMvPolynomialSymplecticGroup : ℕ} [NeZero FixMemMvPolynomialSymplecticGroup],
@@ -22,25 +22,25 @@ theorem logBound_118 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
     envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup → Real.log FixMemMvPolynomialSymplecticGroup ≤ US →
     ∀ J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η),
       ∃ labOfApply : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup (dotProductInProof h η β r k₀ (x.1.2 : ℕ) (x.2 : ℕ)),
-        CondSuccCondition (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply)
+        CondSuccCondition (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply)
           ((artinLSeriesCutOutInWeight_2 β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) := by
   obtain ⟨c, hc⟩ := HcLeDsimpTheory.logBound_143
   exact ⟨c, fun hN hR hlo hupImpl J => hc hN hR hlo hupImpl J⟩
 
 theorem matrixMulVec_3 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (hr : 1 ≤ r) (i : ℕ) :
-    ShiftedCoefficientFamilies.mulVecInProof (Φ := Unit) (r := artinLSeriesCutOutInWeight β r) (2 * r : ℝ≥0) (fun b => dotProductInProof h η β r k₀ i (b.2 : ℕ)) () =
-        GaloisConjugateShifts.artinLSeries_2 (artinLSeriesCutOutInWeight β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
+    ShiftedCoefficientFamilies.mulVecInProof (Φ := Unit) (r := stepCount β r) (2 * r : ℝ≥0) (fun b => dotProductInProof h η β r k₀ i (b.2 : ℕ)) () =
+        GaloisConjugateShifts.artinLSeries_2 (stepCount β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
           ((countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η) ∧
-      GaloisConjugateShifts.artinLSeries_2 (artinLSeriesCutOutInWeight β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
+      GaloisConjugateShifts.artinLSeries_2 (stepCount β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
           ((countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η) =
-        fun l : Fin (artinLSeriesCutOutInWeight β r + 1) => (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) • (matrixInProof_102 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) (l : ℕ)).of_applyInProof h η := by
+        fun l : Fin (stepCount β r + 1) => (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) • (matrixInProof_102 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) (l : ℕ)).of_applyInProof h η := by
   have hr' : (1 : ℝ≥0) ≤ r := by exact_mod_cast hr
   have hAddNeZero : (0 : ℝ≥0) < 2 * r := mul_pos two_pos (lt_of_lt_of_le one_pos hr')
   refine ⟨?_, ?_⟩
   · funext l j μ
     simp only [ShiftedCoefficientFamilies.mulVecInProof, dotProductInProof, matrixInProof_329, GaloisConjugateShifts.artinLSeries_2, Pi.smul_apply, smul_eq_mul, MatrixInProof.of_applyInProof]
     split_ifs with hμ
-    · have hd : ((artinLSeriesCutOutInWeight β r - (l : ℕ) : ℕ) : ℝ≥0) + 2 * r ≠ 0 := (add_pos_of_nonneg_of_pos (by positivity) hAddNeZero).ne'
+    · have hd : ((stepCount β r - (l : ℕ) : ℕ) : ℝ≥0) + 2 * r ≠ 0 := (add_pos_of_nonneg_of_pos (by positivity) hAddNeZero).ne'
       rw [mul_div_cancel₀ _ hd]
     · simp
   · funext l j μ
@@ -48,7 +48,7 @@ theorem matrixMulVec_3 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBoundAddB
     split_ifs with hμ
     · have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) ≠ 0 := by
         unfold artinLSeriesCutOutInWeight_2
-        exact_mod_cast (by omega : artinLSeriesCutOutInWeight β r + 2 * r ≠ 0)
+        exact_mod_cast (by omega : stepCount β r + 2 * r ≠ 0)
       rw [mul_div_cancel₀ _ hρ]
     · simp
 
@@ -57,14 +57,14 @@ theorem existsNeZeroLogCondition_3 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.Pai
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 → LogCondition_3 β r sc envInProof US FixMemMvPolynomialSymplecticGroup Q →
     ∀ J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((matrixInProof_93 (Φ := Φ) (β := β) (r := r) h η k₀ x).of_applyInProof h η),
       ∃ labOfApply : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup (dotProductInProof h η β r k₀ (x.1.2 : ℕ) (x.2 : ℕ)),
-        CondSuccCondition (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply)
+        CondSuccCondition (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply)
             ((artinLSeriesCutOutInWeight_2 β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) ∧
-          (∀ v : SpecAlgebraicClosureCarrier, CondSuccCondition (setoidInProof (Φ := Φ) (β := β) (r := r) v Q (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+          (∀ v : SpecAlgebraicClosureCarrier, CondSuccCondition (setoidInProof (Φ := Φ) (β := β) (r := r) v Q (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl))
             (FamImpl.smul ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹)
               (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : SubringOrderExponentTestData Φ β r => Q) v (2 * r : ℝ≥0) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply)))
             (ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)))) ∧
           ∀ i : Fin 3, CoeffCondition_3 (setoidInProof (Φ := Φ) (β := β) (r := r) (some (onePointZMod_3 i)) Q
-            (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (sc.G ^ 2) (2 * ResidueFamilyEstimates.oneInProof sc 5) := by
+            (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (sc.G ^ 2) (2 * ResidueFamilyEstimates.oneInProof sc 5) := by
   obtain ⟨c₁, hc₁⟩ := logBound_118
   obtain ⟨c₂, hc₂⟩ := EnvPowRpowInvNatCastTheory.existsNeZeroLogCondition_2
   refine ⟨max c₁ c₂, ?_⟩
@@ -83,4 +83,4 @@ theorem existsNeZeroLogCondition_3 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.Pai
   push_cast
   field_simp
 
-end ArtinLSeries.CutOutInWeightImpl.matrixInProof_102
+end ArtinLSeries.ProductFamilyEstimates.matrixInProof_102

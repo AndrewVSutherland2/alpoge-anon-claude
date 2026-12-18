@@ -68,35 +68,35 @@ def M1Impl : Prop := IntermediateFieldInrSubmodule ∧ CoreConditionIntermediate
 
 section UltrafilterTendstoTendstoCharZero
 
-variable {zilberPinkHeightsIdentity K : Type*} [Field zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K]
+variable {argumentInProof_168 K : Type*} [Field argumentInProof_168] [Field K] [Algebra argumentInProof_168 K]
 
 def matrixInProof_135 (l : K) : Matrix (Fin 3) (Fin 3) K := matrixInProof_162 (IsogenyEstimates.a l) (1 / 2)
 
-def UltrafilterTendstoTendstoCharZero (s : K) (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l : K) : Prop :=
-  Transcendental zilberPinkHeightsIdentity s ∧ Module.Finite (IntermediateField.adjoin zilberPinkHeightsIdentity {s}) K ∧
+def UltrafilterTendstoTendstoCharZero (s : K) (ddImpl : Derivation argumentInProof_168 K K) (l : K) : Prop :=
+  Transcendental argumentInProof_168 s ∧ Module.Finite (IntermediateField.adjoin argumentInProof_168 {s}) K ∧
     ddImpl l ≠ 0 ∧ l ≠ 0 ∧ l ≠ 1
 
-def matrixMulVec (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l : K) (n : Fin 3 → K) : Fin 3 → K :=
+def matrixMulVec (ddImpl : Derivation argumentInProof_168 K K) (l : K) (n : Fin 3 → K) : Fin 3 → K :=
   fun i => ddImpl (n i) - ddImpl l * Matrix.mulVec (matrixInProof_135 l) n i
 
-def matrixInProof_256 (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l : K) (n : Fin 3 → K) : Matrix (Fin 3) (Fin 3) K :=
+def matrixInProof_256 (ddImpl : Derivation argumentInProof_168 K K) (l : K) (n : Fin 3 → K) : Matrix (Fin 3) (Fin 3) K :=
   Matrix.of fun i j => (![n, matrixMulVec ddImpl l n, matrixMulVec ddImpl l (matrixMulVec ddImpl l n)] : Fin 3 → Fin 3 → K) j i
 
-def AevalCondition_9 (d : Derivation zilberPinkHeightsIdentity K K) (y : Fin 5 → K) (n : Fin 3 → K) : Prop :=
+def AevalCondition_9 (d : Derivation argumentInProof_168 K K) (y : Fin 5 → K) (n : Fin 3 → K) : Prop :=
   ∀ i : Fin 3, d (y (powerSeries_7 i)) =
     d (y 0) * aeval y (D ℤ (X (powerSeries_7 i))) + ∑ m : Fin 3, n m * aeval y (V ℤ m (X (powerSeries_7 i)))
 
 end UltrafilterTendstoTendstoCharZero
 
 def AlgebraicNumbersIsCMCondition : Prop :=
-  ∀ (zilberPinkHeightsIdentity K : Type) [Field zilberPinkHeightsIdentity] [CharZero zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K]
-    (s : K) (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l l' : K), UltrafilterTendstoTendstoCharZero s ddImpl l → l' ≠ 0 → l' ≠ 1 →
+  ∀ (argumentInProof_168 K : Type) [Field argumentInProof_168] [CharZero argumentInProof_168] [Field K] [Algebra argumentInProof_168 K]
+    (s : K) (ddImpl : Derivation argumentInProof_168 K K) (l l' : K), UltrafilterTendstoTendstoCharZero s ddImpl l → l' ≠ 0 → l' ≠ 1 →
     ∀ Ψ : Matrix (Fin 3) (Fin 3) K,
       Ψ.map ddImpl = ddImpl l' • (matrixInProof_135 l' * Ψ) - ddImpl l • (Ψ * matrixInProof_135 l) → Ψ 0 2 = 0
 
 def M3Impl : Prop :=
-  ∀ (zilberPinkHeightsIdentity K : Type) [Field zilberPinkHeightsIdentity] [CharZero zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K]
-    (s : K) (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l : K), UltrafilterTendstoTendstoCharZero s ddImpl l →
+  ∀ (argumentInProof_168 K : Type) [Field argumentInProof_168] [CharZero argumentInProof_168] [Field K] [Algebra argumentInProof_168 K]
+    (s : K) (ddImpl : Derivation argumentInProof_168 K K) (l : K), UltrafilterTendstoTendstoCharZero s ddImpl l →
     ∀ n : Fin 3 → K, n ≠ 0 → (matrixInProof_256 ddImpl l n).det ≠ 0
 
 end

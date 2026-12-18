@@ -101,7 +101,7 @@ private theorem subringInProof_91 {E : LocalResolutionData L} (F : E.NeZeroSubmo
     · rfl
     · exact AntitoneCoeToNNRealTheory.ToNNRealOneIntegrableFinsetSumTheory.valueEqZero_107 E _ (le_trans F.r_le hk) τ j
 
-private theorem existsLocalResolutionDataArtin {E : LocalResolutionData L} (F : E.NeZeroSubmoduleExpIdentityMLeNData) : IntegralIdentityLogCondition E.w E.sc F.m F.q₁ := by
+private theorem adm_reduced {E : LocalResolutionData L} (F : E.NeZeroSubmoduleExpIdentityMLeNData) : IntegralIdentityLogCondition E.w E.sc F.m F.q₁ := by
   obtain ⟨h1, h2⟩ := F.adm
   obtain ⟨hs, -, -⟩ := F.side
   have hY : (1 : ℝ) ≤ E.sc.Y ^ F.m := one_le_pow₀ (oneBound_304 E.sc)
@@ -156,8 +156,8 @@ theorem existsLocalResolutionData : ∃ c : ℕ, ∀ E : LocalResolutionData L, 
     E.MatrixPosCardBitsData F.m F.y F.q ∧ E.MatrixPosCardBitsData F.m F.y F.q₁ ∧ E.MatrixPosCardBitsData F.m F.polynomialMvPolynomial F.q ∧ E.MatrixPosCardBitsData F.m F.s F.q₁ ∧ E.MatrixPosCardBitsData F.m F.c F.q := by
   refine ⟨0, fun E _ F => ?_⟩
   have base : 1 ≤ F.m ∧ F.m ≤ E.sc.n ∧ (F.m : ℝ) ≤ E.Z := ⟨F.hOneLeM, F.m_le_n, F.realInProof_10⟩
-  exact ⟨⟨base.1, base.2.1, base.2.2, subringInProof_81 F, F.adm⟩, ⟨base.1, base.2.1, base.2.2, subringInProof_81 F, existsLocalResolutionDataArtin F⟩,
-    ⟨base.1, base.2.1, base.2.2, subringInProof_147 F, F.adm⟩, ⟨base.1, base.2.1, base.2.2, subringInProof_113 F, existsLocalResolutionDataArtin F⟩,
+  exact ⟨⟨base.1, base.2.1, base.2.2, subringInProof_81 F, F.adm⟩, ⟨base.1, base.2.1, base.2.2, subringInProof_81 F, adm_reduced F⟩,
+    ⟨base.1, base.2.1, base.2.2, subringInProof_147 F, F.adm⟩, ⟨base.1, base.2.1, base.2.2, subringInProof_113 F, adm_reduced F⟩,
     ⟨base.1, base.2.1, base.2.2, subringInProof_91 F, F.adm⟩⟩
 
 theorem localResolutionDataIdealInclusionLe {E : LocalResolutionData L} (F : E.NeZeroSubmoduleExpIdentityMLeNData) : ∀ τ k μ, F.polynomialMvPolynomial τ k μ ≤ F.s τ k μ := by

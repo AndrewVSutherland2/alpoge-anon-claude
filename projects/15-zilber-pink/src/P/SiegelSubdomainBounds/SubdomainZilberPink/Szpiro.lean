@@ -25,7 +25,7 @@ theorem rangeIdentity_2 : Top.subgroupRingAut := by
 
 theorem endInProof_2 : LieCoreConditionCondition := LieCoreConditionCondition.endInProof_2 (schemeSettingHcHbase ⟨⟩) (subgroupCoefficientNorm ⟨⟩) (schemeSettingCoefficientNorm ⟨⟩) (allDataHselfUnfold ⟨⟩) (hselfUnfold_2 ⟨⟩) (mvPolynomialInProof_62 ⟨⟩) (mvPolynomialHcMin_3 ⟨⟩)
 
-theorem szpiro_2 (algebraMapEqSingle : BijectiveFderivCondition) (differentiableOnIdentity_2 : subringConditionYPairCondition_2) (matrixMatrix_4 : LieMvPolynomialCondition_3) (idealEqLog : PtsTailGtCondition) : QuantitativeImpl :=
+theorem zilberPinkHolds_subdomain (algebraMapEqSingle : BijectiveFderivCondition) (differentiableOnIdentity_2 : subringConditionYPairCondition_2) (matrixMatrix_4 : LieMvPolynomialCondition_3) (idealEqLog : PtsTailGtCondition) : ZilberPinkOnSubdomains :=
   Top.adjoinEqTop_3 rangeIdentity_2 endInProof_2 matrixMatrix_4 idealEqLog (IsDomainHenselianLocalRingCondition.aMemRange_2 rangeIdentity_2.l1 rangeIdentity_2.dimInProof_5 (subgroupInProof_33 ⟨⟩) algebraMapEqSingle differentiableOnIdentity_2 matrixMatrix_4 idealEqLog) (IsAlgClosedDenCondition.mvPolynomialEqAdjoin rangeIdentity_2.l1) (MvPolynomialExpCondition.closedElim rangeIdentity_2.n1)
 
 end SubdomainZilberPink.submoduleInProof_22

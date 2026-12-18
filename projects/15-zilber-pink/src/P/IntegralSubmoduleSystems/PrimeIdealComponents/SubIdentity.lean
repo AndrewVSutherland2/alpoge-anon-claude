@@ -53,7 +53,7 @@ theorem matrixIdentity_565 [DecidableEq ι] (hE : 0 ≤ E) (hn : n ∈ T.L Unit)
   have hz : (1 - t * s) * t = 0 := by
     rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_assoc, h, Matrix.mul_one, sub_self]
   have hMatrixEqBy_10 : S.map (intMatrixCast 𝔽 t) ≤ (⊥ : M.Sub κ).comap (intMatrixCast 𝔽 (1 - t * s)) := by
-    rw [← SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.hIdentity, ← matrixIdentity_1227, hz]
+    rw [← SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.hIdentity, ← matrixIdentity_1227, hz]
     simp [intMatrixCast]
   have hEqInProof_34 : b.grpOver (S.map (intMatrixCast 𝔽 t)) ≤ (⊥ : T.Sub κ).comap (1 - t * s) := by
     have e := b.comap (1 - t * s) (S.map (intMatrixCast 𝔽 t)) (⊥ : M.Sub κ)
@@ -62,7 +62,7 @@ theorem matrixIdentity_565 [DecidableEq ι] (hE : 0 ≤ E) (hn : n ∈ T.L Unit)
     exact inf_le_right
   have hB' := (b.pure (S.map (intMatrixCast 𝔽 t))).1.1
   have hAevalEqPow : T.scale (-E) (b.grpOver (S.map (intMatrixCast 𝔽 t))) ≤ (⊥ : T.Sub κ).comap (1 - t * s) := by
-    have e := ClosedSubmoduleSystem.comapSubmoduleIdentity_8 (-E) (1 - t * s) hB' (T.bot_mem' κ)
+    have e := ClosedSubmoduleSystem.comapIdentity_8 (-E) (1 - t * s) hB' (T.bot_mem' κ)
     rw [inf_eq_left.mpr hEqInProof_34, ClosedSubmoduleSystem.subEqBot_4] at e
     rw [e]
     exact inf_le_right
@@ -77,14 +77,14 @@ theorem matrixIdentity_565 [DecidableEq ι] (hE : 0 ≤ E) (hn : n ∈ T.L Unit)
     exact SubmoduleSystem.Sub.specIffTop.mpr ⟨_, by simp, h0.symm⟩
   calc aevalEqRange b n E (S.map (intMatrixCast 𝔽 t))
       = ((aevalEqRange b n E (S.map (intMatrixCast 𝔽 t))).comap t).map t := by
-        rw [SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_eq_right.mpr hY]
+        rw [SubmoduleSystem.Sub.comapEqSub, inf_eq_right.mpr hY]
     _ ≤ (aevalEqRange b n E S).map t := by
         apply SubmoduleSystem.Sub.monoIdentity t
         calc (aevalEqRange b n E (S.map (intMatrixCast 𝔽 t))).comap t
             = (((aevalEqRange b n E (S.map (intMatrixCast 𝔽 t))).comap t).map t).map s := by
               rw [SubmoduleSystem.Sub.hIdentity, h, SubmoduleSystem.Sub.matrixEqS]
           _ ≤ (aevalEqRange b n E (S.map (intMatrixCast 𝔽 t))).map s :=
-              SubmoduleSystem.Sub.monoIdentity s (SubmoduleSystem.Sub.comapSubmoduleIff.mpr le_rfl)
+              SubmoduleSystem.Sub.monoIdentity s (SubmoduleSystem.Sub.comapIff.mpr le_rfl)
           _ ≤ aevalEqRange b n E ((S.map (intMatrixCast 𝔽 t)).map (intMatrixCast 𝔽 s)) := matrixBound_118 b hE hn s _
           _ = aevalEqRange b n E S := by rw [hback]
 
@@ -92,6 +92,6 @@ theorem subIdentity_156 (hE : 0 ≤ E) (hn : n ∈ T.L Unit) (t : Matrix κ ι �
     aevalEqRange b n E S ⊓ (⊥ : T.Sub κ).comap t = aevalEqRange b n E (S ⊓ (⊥ : M.Sub κ).comap (intMatrixCast 𝔽 t)) := by
   have hB := (b.pure S).1.1
   unfold aevalEqRange
-  rw [b.comap, b.bot, ClosedSubmoduleSystem.comapSubmoduleIdentity_8 (-E) t hB (T.bot_mem' κ), ClosedSubmoduleSystem.subEqBot_4, inf_assoc]
+  rw [b.comap, b.bot, ClosedSubmoduleSystem.comapIdentity_8 (-E) t hB (T.bot_mem' κ), ClosedSubmoduleSystem.subEqBot_4, inf_assoc]
 
 end ZeroFreeHalfPlane.Field.BigOperatorsLamTheory

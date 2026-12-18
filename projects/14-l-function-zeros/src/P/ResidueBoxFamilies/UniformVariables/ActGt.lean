@@ -88,7 +88,7 @@ theorem actInProof_2 {act : Γ → Δ → Γ} {ξ : FamImpl w Γ} {y y' : FamImp
     _ ≤ δ + 2 * e := by linarith
 
 theorem actGt {Δ' : Type} [Fintype Δ'] {act : Γ → Δ → Γ} {ξ : FamImpl w Γ} {y : FamImpl w Δ} {δ : ℝ}
-    (h : Le act ξ y δ) {f : Δ' → Δ} (hf : SubmoduleCondition_3 f) : Le (fun a d => act a (f d)) ξ (comapSubmodule f hf y) δ := by
+    (h : Le act ξ y δ) {f : Δ' → Δ} (hf : SubmoduleCondition_3 f) : Le (fun a d => act a (f d)) ξ (comap f hf y) δ := by
   refine ⟨fun d => h.1 (f d), fun A X modInProof => ?_⟩
   obtain ⟨hA, hX, hi⟩ := indepIff.1 modInProof
   have hX' : IsUniformLocal fun o => f (X o) := IsUniformLocal.comp hX hf
@@ -98,7 +98,7 @@ theorem actGt {Δ' : Type} [Fintype Δ'] {act : Γ → Δ → Γ} {ξ : FamImpl 
 
 theorem actGt_3 {Γ' : Type} [Fintype Γ'] {act : Γ → Δ → Γ} {ξ : FamImpl w Γ} {y : FamImpl w Δ} {δ : ℝ}
     (h : Le act ξ y δ) (e : Γ' ≃ Γ) :
-    Le (fun a d => e.symm (act (e a) d)) (comapSubmodule e (uniqueApplySymmApply e) ξ) y δ := by
+    Le (fun a d => e.symm (act (e a) d)) (comap e (uniqueApplySymmApply e) ξ) y δ := by
   refine ⟨fun d => (e.symm.bijective.comp (h.1 d)).comp e.bijective, fun A X modInProof => ?_⟩
   have hU : IsUniformLocal fun o => (e (A o), X o) := by
     have hg : Function.Bijective fun p : Γ' × Δ => (e p.1, p.2) :=
@@ -180,7 +180,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {Γ Δ : σ → Type} [∀ α
 
 theorem actGt_2 {act : ∀ α, Γ α → Δ α → Γ α} {F : ∀ α, FamImpl w (Γ α)} {G : ∀ α, FamImpl w (Δ α)} {δ : σ → ℝ}
     (h : ∀ α, Le (act α) (F α) (G α) (δ α)) :
-    Le (fun a d α => act α (a α) (d α)) (FamImpl.productSubmodules F) (FamImpl.productSubmodules G) (Real.sqrt (∑ α, δ α ^ 2)) := by
+    Le (fun a d α => act α (a α) (d α)) (FamImpl.pi F) (FamImpl.pi G) (Real.sqrt (∑ α, δ α ^ 2)) := by
   exact OfNatNeZeroOfNatTheory.actGt_2 h
 
 end Pi

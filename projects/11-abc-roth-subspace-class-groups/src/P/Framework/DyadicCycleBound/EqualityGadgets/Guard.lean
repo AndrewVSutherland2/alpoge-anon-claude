@@ -108,15 +108,15 @@ def submoduleInProof_188 (eg : V → E → P) {m : ℕ} (A : V → (Λ ⊕ E × 
     (w : Λ ⊕ P × Fin z → 𝓦.W) : submoduleInProof_3 :=
   if on then A v fun l => w (l.map id fun q => (eg v q.1, evalEqUniv z (o + q.2))) else 1
 
-lemma relativeInequalityAtSubmodule (eg : V → E → P) {m : ℕ} {A : V → (Λ ⊕ E × Fin m → 𝓦.W) → submoduleInProof_3} (hA : ∀ v, 𝓦.RelativeInequalityAt _ (A v)) (on : Prop)
-    (o : ℕ) (v : V) : 𝓦.RelativeInequalityAt (Λ ⊕ P × Fin z) (submoduleInProof_188 eg A on o v) := by
+lemma relativeInequalityAtSubmodule (eg : V → E → P) {m : ℕ} {A : V → (Λ ⊕ E × Fin m → 𝓦.W) → submoduleInProof_3} (hA : ∀ v, 𝓦.Mem _ (A v)) (on : Prop)
+    (o : ℕ) (v : V) : 𝓦.Mem (Λ ⊕ P × Fin z) (submoduleInProof_188 eg A on o v) := by
   unfold submoduleInProof_188
   by_cases h : on
   · simpa only [h, ite_true] using ZeroRelativeInequalityAtSubmodule.comp (hA v) _
   · simpa only [h, ite_false] using 𝓦.coeffEqSupport 1 (.inr rfl)
 
 lemma submoduleGt_27 (eg : V → E → P) (equivFinInProof_5 : ∀ v e, ∃ b, en (eg v e) b = v) (on : I → Prop) (m : I → ℕ)
-    (A : ∀ i, V → (Λ ⊕ E × Fin (m i) → 𝓦.W) → submoduleInProof_3) (hA : ∀ i v, 𝓦.RelativeInequalityAt _ (A i v)) {wd : I → ℕ}
+    (A : ∀ i, V → (Λ ⊕ E × Fin (m i) → 𝓦.W) → submoduleInProof_3) (hA : ∀ i v, 𝓦.Mem _ (A i v)) {wd : I → ℕ}
     (hw : ∀ i, wd i = if on i then m i else 0) (hM : M = ∑ i, wd i) (cardInProof_128 : M ≤ z) :
     RelativeInequalityAtElimCondition (card V * (card P * M + subgroupEquivEval on)) en (fun _ => M)
       (fun x => ∏ i, if on i then

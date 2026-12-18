@@ -1,6 +1,6 @@
 import P.MixedShimuraVarieties.MixedLieSubalgebras.LieSub
 import P.MixedShimuraVarieties.CutOutByForms.SubmoduleCompletion
-import P.MixedShimuraVarieties.MixedLieSubalgebras.StatementEqProofType
+import P.MixedShimuraVarieties.MixedLieSubalgebras.SliceEqOfMemOfDimLe
 import P.MixedShimuraVarieties.AlgebraicSpecialization.DerivationMulIdentityCondition
 import P.MixedShimuraVarieties.MixedShimuraBounds.SubmoduleCompletionCondition
 import P.PureShimuraBounds.PolydiscPointCounting.AckAckThree
@@ -11,7 +11,7 @@ namespace MixedShimuraBounds.RefFderivCompTheory
 open PureShimura PureShimura.L MixedShimura MixedShimura.L MixedShimura.SubmoduleFinAttributeCandData Matrix
 open PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition (elimBound_2 toFunElimBound evalEqZero arithmeticActionEqElimBound subMembershipIff_2 uEqElimBound elimBoundIdentity_8 elimBoundIdentity_9 elimBoundIff)
 open PureShimura.AdelicGaloisAction.FiniteDimensionalMatrixCondition (mono adjoinEqTop)
-open PureShimuraBounds (ContainsSpecialLinearImpl A submoduleCompletion casesZero mvPowerSeries_3)
+open PureShimuraBounds (IsLarge A submoduleCompletion casesZero mvPowerSeries_3)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {E DsImpl E' E₂ : Dt} {e' : Fin DsImpl.n ⊕ Fin E.n ≃ Fin E'.n} {e₂ : Fin E.n ⊕ Fin E'.n ≃ Fin E₂.n} {U : CoeffConstantZeroCondition E.n} {t : MatrixMvPolynomialCondition E.n ℤ}
   {F : ℕ → ℕ} {R : ℕ}
@@ -66,12 +66,12 @@ theorem algebraicIndependentElim {n : ℕ} (γ : memPts n) (y : MatrixMvPolynomi
 theorem castLeMatrix (s : mvPowerSeries_3 E R) {R' : ℕ} (l : R ≤ R') : mvPowerSeries_3 E R' :=
   ⟨le_trans s.1 l, ⟨s.2.1.1.trans l, fun i j k => (s.2.1.2 i j k).trans (Int.ofNat_le.2 l)⟩, fun j =>
     let ⟨P, a, b, c, d⟩ := s.2.2 j; ⟨P, a, b.trans l, fun i => (c i).trans (Int.ofNat_le.2 l), d⟩⟩
-theorem mulEqDiagonal (g : submoduleCompletion F) (_ : ContainsSpecialLinearImpl R) {j k y : ℕ} (h : y ≤ A k (F^[j] R)) (l : k ≤ 9 := by decide) : y ≤ F^[j + 1] R :=
+theorem mulEqDiagonal (g : submoduleCompletion F) (_ : IsLarge R) {j k y : ℕ} (h : y ≤ A k (F^[j] R)) (l : k ≤ 9 := by decide) : y ≤ F^[j + 1] R :=
   ((h.trans (monotoneIterateOfIdLeLtAckRightLe_2 l _)).trans (g.le _)).trans (powBoundInProof_66 g le_rfl)
 theorem subgroupZMod_6 (smImpl : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearSubDepCondition) (g : submoduleCompletion F) (s : mvPowerSeries_3 E R) {j : ℕ} (l : 4 ≤ j) {U : CoeffConstantZeroCondition E.n} (h : AdelicGaloisAction.SubmoduleSpanCondition U (F^[j] R)) :
     (∀ y, E.SubSubmoduleCondition U y → ∃ N ≤ F^[j + 1] R, E.MatrixSubmoduleCondition U N) ∧ ∀ V, AdelicGaloisAction.SubmoduleSpanCondition V (F^[j] R) → AdelicGaloisAction.SubmoduleSpanCondition (U ⊓ V) (F^[j + 1] R) ∧ AdelicGaloisAction.SubmoduleSpanCondition (idealEqLog E U V) (F^[j + 1] R) := by
   obtain ⟨c, c1, c2⟩ := smImpl E R s.1 ⟨s.2.1.1, fun i j k => Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le (s.2.1.2 i j k))⟩
-  have b : ContainsSpecialLinearImpl (F^[j] R) := le_trans s.1 (powBoundInProof_28 g j.zero_le R)
+  have b : IsLarge (F^[j] R) := le_trans s.1 (powBoundInProof_28 g j.zero_le R)
   have e : (F^[j] R + 2) ^ c ≤ F^[j + 1] R := mulEqDiagonal g s.1 (PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule b (PureShimuraBounds.ValInvImpTheory.ad (j := 0) b le_rfl (PureShimuraBounds.ValInvImpTheory.coeffEqSupport b (by decide)))
     (PureShimuraBounds.ValInvImpTheory.powIdentity_2 (((c1.trans (monotoneIterateOfIdLeLtAckRightLe_2 (by decide) R)).trans (powBoundInProof_22 g 4 R)).trans (powBoundInProof_28 g l R))))
   obtain ⟨h1, h2⟩ := c2 U _ h
@@ -115,7 +115,7 @@ theorem appIdentity_4 (t1 : AdelicGaloisAction.LieCastCondition) (smImpl : PureS
   have n' := (TorCondition.algebraicIndependentEqZero x.lv x.mulVecLinArithmeticAction auImpl n).1
   obtain ⟨v, hvImpl⟩ := ((x.addBound_3 E _ _ n').2.1 N).1 (TorCondition.mulVecLinInProof auImpl d)
   obtain ⟨t₀, t2, t3Impl⟩ := pt E R _ s le_rfl
-  have b : ∀ j, ContainsSpecialLinearImpl (F^[j] R) := fun j => le_trans s.1 (powBoundInProof_28 g j.zero_le R)
+  have b : ∀ j, IsLarge (F^[j] R) := fun j => le_trans s.1 (powBoundInProof_28 g j.zero_le R)
   have v0 : F (F R) * N ^ 2 ≤ F^[3] R := mulEqDiagonal g s.1 (j := 2) (PureShimuraBounds.ValInvImpTheory.evalGtIdentity (b 2) (PureShimuraBounds.ValInvImpTheory.powIdentity_2 le_rfl) (PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule (j := 0) (b 2)
     (l.trans (powBoundInProof_28 g (Nat.zero_le 2) R)) (PureShimuraBounds.ValInvImpTheory.coeffEqSupport (b 2) (by decide))))
   have v1 : ∀ i j, |v i j| ≤ F^[3] R := fun i j => ((re E _ (castLeMatrix s (rStrictBound g R).le)).2.1 _ _ N v r n' hvImpl i j).trans (by exact_mod_cast v0)
@@ -154,7 +154,7 @@ theorem singleMembershipAppIdentity (a : SubmoduleFrameSubalgebraEmbGraphData) (
   obtain ⟨_, c1, s1⟩ := hs 𝔟 (.inr (.inl rfl))
   obtain ⟨_, c2, s2⟩ := hs lieInProof_139 (.inr (.inr rfl))
   have e1 : SiegelOptimalBounds.E 20 R ≤ F^[1] R := ackBoundPowBound g (m := 0) s₂.1 le_rfl
-  have b1Impl : ContainsSpecialLinearImpl (F^[1] R) := le_trans s₂.1 (rStrictBound g R).le
+  have b1Impl : IsLarge (F^[1] R) := le_trans s₂.1 (rStrictBound g R).le
   have e2 := PureShimuraBounds.ValInvImpTheory.evalGtIdentity (j := 0) b1Impl e1 e1
   have e3Impl := (mulEqDiagonal g s₂.1 (PureShimuraBounds.ValInvImpTheory.ad b1Impl e2 e2)).trans (powBoundInProof_28 g (n := 99) (by decide) R)
   replace e1 := e1.trans (powBoundInProof_28 g (n := 99) (by decide) R)

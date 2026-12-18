@@ -1,6 +1,6 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition2
 
-namespace Arithmetic.PointsImpl.IterateZeroApplyLogHeightZeroTheory
+namespace Arithmetic.ExplicitTowerBounds.IterateZeroApplyLogHeightZeroTheory
 open Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 
 private theorem monotoneInProof_44 (hSLImpl : NumberFieldLogFinrankCondition) (F : Type) [Field F] [NumberField F] {B B' : ℕ}
@@ -47,4 +47,4 @@ theorem addBound_245 (hSLImpl : NumberFieldLogFinrankCondition) (F : Type) [Fiel
 theorem valueNonneg_154 (hSLImpl : NumberFieldLogFinrankCondition) (F : Type) [Field F] [NumberField F] (B : ℕ) : 0 ≤ sizeMvPolynomial B F :=
   (Nat.cast_nonneg B).trans (le_threshold hSLImpl F B)
 
-end Arithmetic.PointsImpl.IterateZeroApplyLogHeightZeroTheory
+end Arithmetic.ExplicitTowerBounds.IterateZeroApplyLogHeightZeroTheory

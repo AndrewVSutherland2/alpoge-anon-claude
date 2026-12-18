@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.LieLattices.ExtMulVecLin
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.SubgroupZModModelCondition
 
 set_option autoImplicit false
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 variable (S : EvenAevalIdentityValuationData)
 
 def SubalgebraSubgroupZModCondition : Prop := EncArrCondition → E.EqvSymCondition → ToMonoidHomUnderTheory.ValuationSubringComapCondition → CoreConditionSpanInsertCondition → SpecialPointFrobenius.PolynomialNatDegreeCondition → SpecialPointFrobenius.DetMatrixCondition_2 → SpecialPointFrobenius.MvPolynomialEvalCondition_4 → SpecialPointFrobenius.SubMembershipValuationCondition → SpecialPointFrobenius.BasisIntermediateFieldCondition S → PadicFrobenius.TopCanonicalHeightsCondition S → TopCanonicalHeightsCondition S
@@ -25,4 +25,4 @@ theorem topSubmoduleCondition_3 (w : LieAlgebraIsKillingCondition) (r : IsAlgClo
   have t := t logLeNatAbs ch primrecGt natDegreeBound factorialBoundIdentity aevalMemSubmodule auxTerm go ce injectiveIdentity b g
   e injectiveIdentity mvPolynomialSubring (c pl injectiveIdentity t) (l pl injectiveIdentity re sp lc submoduleInProof_36 mvPolynomialSubring a g t (f w pl g t))
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

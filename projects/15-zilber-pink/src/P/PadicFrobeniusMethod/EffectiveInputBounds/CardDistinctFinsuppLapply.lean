@@ -57,7 +57,7 @@ theorem mulMemTop_2 {S : EvenAevalIdentityValuationData} (cardDistinct : Special
   have key : ∀ o (ν : _ →₀ ℕ), ν.degree ≤ 3 → TrdegGeneralTypeCondition ((X ^ c₄) ^ (ce (matrixIdentity_10 s Λ) + 1)) ((Sum.elim (ψ ∘ g.f) (ψ' ∘ g.f) o).coeff ν) := fun o ν d => by
     classical
     let J : Option (Fin (matrixIdentity_10 s Λ)) → _ := (·.elim o fun i => .inl (I i))
-    obtain ⟨P, P0, colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff⟩ := cardDistinct (fun i => .X (J (finSuccEquiv _ i))) hi ho (submoduleSpanInduction A.1.1) de hk.2.1 ⟨p, (isUnit_det_of_right_inverse
+    obtain ⟨P, P0, colIdentityMemValuationSubring, argumentInProof_136, subIff⟩ := cardDistinct (fun i => .X (J (finSuccEquiv _ i))) hi ho (submoduleSpanInduction A.1.1) de hk.2.1 ⟨p, (isUnit_det_of_right_inverse
       (mulEqOne_3 hk)).ne_zero, let ⟨_, _, _, _, ⟨A, a⟩, B, b⟩ := addIff_2.1 hk; ⟨A, B, a, b⟩⟩ (finsuppLapply_3 y U B _ A.1.1 de A.1.2.2.2.2 (by positivity)
       (dvd_mul_right _ _)) le_rfl fun i => ⟨by rw [MvPolynomial.totalDegree_X]; omega, fun μ => by
         rw [MvPolynomial.coeff_X']; split_ifs <;> simp only [abs_one, abs_zero] <;> omega⟩
@@ -77,7 +77,7 @@ theorem mulMemTop_2 {S : EvenAevalIdentityValuationData} (cardDistinct : Special
       (fun μ => ?_) (fun i => hsCard ⟨_, mul_ne_zero a0 n0, (ha _).2, by
         rw [hf, mul_assoc, mul_div_cancel₀ _ n0]; exact (ha _).2⟩ (by linarith)) ?_ ν d) (pow_le_pow_right₀ (by linarith) (Nat.le_succ _))
     · obtain ⟨μ, rfl⟩ := Finsupp.mapDomain_surjective (finSuccEquiv _).surjective μ
-      rw [MvPolynomial.coeff_rename_mapDomain _ (Equiv.injective _)]; exact PureShimura.W.ConsInjectiveIffLinearIndependentTheory.mono (BinaryPolynomialImpl μ) nu
+      rw [MvPolynomial.coeff_rename_mapDomain _ (Equiv.injective _)]; exact PureShimura.W.ConsInjectiveIffLinearIndependentTheory.mono (argumentInProof_136 μ) nu
     · rw [MvPolynomial.aeval_rename, ← r]
       refine congrArg (MvPolynomial.aeval · P) (funext fun i => ?_)
       simp only [Function.comp]
@@ -110,7 +110,7 @@ theorem cardDistinctFinsuppLapply (ch : PureShimura.N.EqvSymCondition) : Submodu
   obtain ⟨f, c, c1, c2, e, hc⟩ := polynomialMvPolynomial T p (polynomialNeEval ge)
   have hValuePos_3 := ho.1
   have mvPolynomialInProof : (0 : ℝ) ≤ Module.finrank ℚ k := Nat.cast_nonneg _
-  have constantZeroImpl : (0 : ℝ) ≤ B := Nat.cast_nonneg _
+  have argumentInProof_141 : (0 : ℝ) ≤ B := Nat.cast_nonneg _
   have n1 : (n : ℝ) ≤ (Module.finrank ℚ k + η + B + 2) ^ c₁ :=
     (show (n : ℝ) ≤ (B + 2) ^ c₁ by exact_mod_cast n1).trans (pow_le_pow_left₀ (by linarith) (by linarith) _)
   obtain ⟨W, _, Z, w1Impl, -, z1Impl, w2Impl, z2Impl, f1, -, h1⟩ := co g ξ y E k η U t Λ q c B n θ _ on hi ho A de q1Impl.1 q2Impl T.1 f e (by linarith)

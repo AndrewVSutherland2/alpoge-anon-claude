@@ -1,6 +1,6 @@
 module
 public import P.Framework.DyadicCycleBound.SumProductFormulas.NormFlags
-import P.Framework.DyadicCycleBound.SumProductFormulas.ProductSubmodules
+import P.Framework.DyadicCycleBound.SumProductFormulas.Pi
 
 @[expose] public section
 

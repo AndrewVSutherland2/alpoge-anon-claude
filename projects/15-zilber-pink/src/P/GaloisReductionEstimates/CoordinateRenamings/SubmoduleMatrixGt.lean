@@ -21,7 +21,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -36,7 +36,7 @@ theorem matrixConditionSubmoduleMatrix_3 {Γ : Type} (Z : MixedSampleSpace → �
 
 theorem matrixConditionMembership_2 {Γ Δ : Type} {T : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Δ} (hT : Loc T) (hZImpl : IsDeterminedBy Z T) (c : ℝ≥0) :
     c • entropyFiltration h.W Z ∈ {y : h.W.M.F | IsPolarToInvariants y ∧ ResidueGeometry.IsFixedByStabilizer T y} :=
-  (matrixConditionSubmoduleMatrix_3 (h := h) T).smul c _ ⟨matrixCondition (hT.rootSharpMordellConjecture hZImpl), (submoduleMatrix_3 (hT.rootSharpMordellConjecture hZImpl)).mono hZImpl⟩
+  (matrixConditionSubmoduleMatrix_3 (h := h) T).smul c _ ⟨matrixCondition (hT.of_isDeterminedBy hZImpl), (submoduleMatrix_3 (hT.of_isDeterminedBy hZImpl)).mono hZImpl⟩
 
 variable {σ : Type} [Fintype σ] [DecidableEq σ] {Γ : σ → Type} {T : ∀ α, MixedSampleSpace → Γ α} {Θ : Type} {G : MixedSampleSpace → Θ}
 
@@ -275,4 +275,4 @@ theorem submoduleMatrixGt_2 {carrierInProof_27 : σ → Type} {X : ∀ α, Mixed
 
 end padicAlgCl_25
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

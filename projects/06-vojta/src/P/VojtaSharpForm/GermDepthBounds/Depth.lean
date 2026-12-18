@@ -100,7 +100,7 @@ def LangCondition_17 : Prop := MvPolynomialBoundedDegreeCondition → CharZeroGe
 def LangCondition_12 : Prop := EffectiveLogDerivatives.mvPolynomialMatrix.NumberFieldMinpolyCondition → CharZeroGermCondition → GermSizeCondition → LogFinInfCondition → EtaleCoordinatesCardCondition → NumberFieldMvPolynomialCondition_149 →
   NumberFieldMvPolynomialCondition_112
 def LangCondition_10 : Prop := MonotoneConditionCondition → MvPolynomialBoundedDegreeCondition → CharZeroCondition.NumberFieldInfinitePlaceCondition_2 → IntermediateFieldSubmoduleMatrixData NumberFieldQuotOfSizeCondition → IntermediateFieldSubmoduleMatrixData MvPolynomialCardCondition_9 →
-  IntermediateFieldSubmoduleMatrixData LangImpl.NumberFieldPolynomialCondition → NumberFieldMvPolynomialCondition_154
+  IntermediateFieldSubmoduleMatrixData PairHeightBounds.NumberFieldPolynomialCondition → NumberFieldMvPolynomialCondition_154
 def TowerConditionCondition_3 : Prop := LogFinInfCondition → SizeDepthCondition_2
 def TowerConditionCondition_4 : Prop := NumberFieldMvPolynomialCondition_112 → NumberFieldMvPolynomialCondition_154 → SizeDepthCondition_2 → TowerCondition_5
 

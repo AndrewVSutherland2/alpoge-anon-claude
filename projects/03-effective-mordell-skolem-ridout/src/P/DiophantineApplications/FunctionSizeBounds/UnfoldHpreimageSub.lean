@@ -70,7 +70,7 @@ public theorem unfoldHpreimageSub : CorollariesCurvesCondition_14 := by
   set lamIdentity : ℕ := G g'' with hGLeLamIdentity
   set N : ℕ := 2 ^ lamIdentity * L.factorial ^ lamIdentity with hN
   have cardInProof_137 : Fintype.card 𝓑.CardCarrier ≤ g := hLogLeZ.card_le
-  obtain ⟨constantZeroImpl, B1Impl, B2Impl, MatrixDetCondition, MvPowerSeriesMonomialCondition, IntermediateFieldFiniteDimensional_3⟩ := sqrtLeAdd hAlgebraMapIdentity_8 liftInProof_39 g k (Fintype.card 𝓑.CardCarrier) cardInProof_137
+  obtain ⟨argumentInProof_141, B1Impl, B2Impl, MatrixDetCondition, MvPowerSeriesMonomialCondition, IntermediateFieldFiniteDimensional_3⟩ := sqrtLeAdd hAlgebraMapIdentity_8 liftInProof_39 g k (Fintype.card 𝓑.CardCarrier) cardInProof_137
   have hAddIdentity_339 : G (g + D₁) + 2 * g + 1 ≤ G' (g + k) := MatrixDetCondition
   have hH0 : 0 ≤ H := by
     obtain ⟨b₀⟩ := hIdx
@@ -326,7 +326,7 @@ public theorem unfoldHpreimageSub : CorollariesCurvesCondition_14 := by
       simp only [P.hEqInProof, ↓reduceIte, map_sub, 𝓑.hOneIdentity, Derivation.map_algebraMap, sub_zero, map_one]
       simp [h𝒰]
   · intro i; simp [h𝒰]
-  · exact constantZeroImpl
+  · exact argumentInProof_141
   ·
     intro x z hx hz hU
     haveI : Nonempty M := ⟨j (Classical.arbitrary _)⟩

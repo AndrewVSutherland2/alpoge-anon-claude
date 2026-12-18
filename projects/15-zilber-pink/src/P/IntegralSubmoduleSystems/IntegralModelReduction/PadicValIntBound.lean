@@ -10,7 +10,7 @@ import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SupportMonomialEq
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.PullEqFam
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SatTendstoAtTopCiSup
 import P.Framework.SubmoduleSystems.MeasuredSystems.RelIdentity
-import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 import P.Framework.GaussianModels.StepRankIntegrals.RangeGtRel
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.RelLeENNReal
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.PadicValIntBound
@@ -108,7 +108,7 @@ theorem padicValIntBound_3 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree)
       rw [hG', hToFEqSupportMonomial, SubmoduleSystem.Sub.hIdentity, ← BinaryForms.matrixIdentity_16, hprodImpl, BinaryForms.matrixEqOne_3, SubmoduleSystem.Sub.matrixEqS]
     have hJImpl : G'.map (BinaryForms.trunc 𝔽 n e) ≤ hTermAevalIdentity := by
       have hDetEqBy : G' ≤ (𝔟.b e).comap (BinaryForms.symPowMatrix (toF (matrixInProof_31 u)) e) := by
-        rw [← SubmoduleSystem.Sub.comapSubmoduleIff, hback]
+        rw [← SubmoduleSystem.Sub.comapIff, hback]
       exact le_trans (SubmoduleSystem.Sub.monoIdentity _ hDetEqBy) (le_iSup (fun e' =>
         ((𝔟.b e').comap (BinaryForms.symPowMatrix (toF (matrixInProof_31 u)) e')).map (BinaryForms.trunc 𝔽 n e')) e)
     have logHeightLeFinrank : BinaryForms.monomialRow (s - u, 1) e * F' = BinaryForms.monomialRow (s, 1) e := by

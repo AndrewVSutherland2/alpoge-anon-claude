@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SymplecticEmbeddingZilberPink.B
 open Matrix Complex SubdomainZilberPink Finset
-open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData coefficientNormImpl TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
+open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData ComplexStructureFacts TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
 open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame ArithmeticActionCondition_2 DimCondition)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ}
@@ -206,14 +206,14 @@ theorem toSubringInProof_3 (logLeMul : ModelSequenceOfBlowupsCondition) : Siegel
     rintro _ (⟨i, rfl⟩ | ⟨i, rfl⟩)
     exacts [(h1 _).2 (c.hAddEqZero_3 i), (h1 _).2 (c.evalEqZero_14 i)]) h)
 
-theorem memMatrixMembership (l1 : coefficientNormImpl) : c.subringMvPolynomial_3 c.τ₀ J₀ :=
+theorem memMatrixMembership (l1 : ComplexStructureFacts) : c.subringMvPolynomial_3 c.τ₀ J₀ :=
   ⟨⟨c.mem, _, matrixMembership_8 c J₀, c.ofRealIdentity⟩, ((((l1 g).1 _ c.mem).2.2.2.2 _).1 c.ofRealIdentity).symm⟩
-theorem matrixMembershipSubIff (l1 : coefficientNormImpl) {τ : Pt g} {x : Fin n → ℝ} (h : τ ∈ pNeEval g) (e : ofRealIdentity τ = c.matrixInProof_73 x) : c.subringMvPolynomial_3 τ x :=
+theorem matrixMembershipSubIff (l1 : ComplexStructureFacts) {τ : Pt g} {x : Fin n → ℝ} (h : τ ∈ pNeEval g) (e : ofRealIdentity τ = c.matrixInProof_73 x) : c.subringMvPolynomial_3 τ x :=
   ⟨⟨h, _, matrixMembership_8 c x, (((l1 g).1 _ h).2.2.2.2 _).2 e.symm⟩, e⟩
 variable {c}
 theorem subIff_2 (logLeMul : ModelSequenceOfBlowupsCondition) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) : IntegralIdentityLogCondition c.prodMemF τ := ⟨h.1.1, toSubringInProof_3 c logLeMul, h.2 ▸ matrixMembership_8 c x⟩
 
-theorem submoduleEqMulVecLin (l1 : coefficientNormImpl) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) :
+theorem submoduleEqMulVecLin (l1 : ComplexStructureFacts) {τ : Pt g} {x : Fin n → ℝ} (h : c.subringMvPolynomial_3 τ x) :
     submoduleInProof_2 c.prodMemF ⊓ normLeSingle τ = (ad L ℝ x).mulVecLin.range.map (continuousLinearMapProj_2 ℝ c) := by
   have s := ((l1 g).1 τ h.1.1).1
   have analyticAtGtPolynomial : ∀ A, A ∈ normLeSingle τ ↔ ofRealIdentity τ * A + A * ofRealIdentity τ = 0 := fun A => Iff.rfl
@@ -234,7 +234,7 @@ theorem submoduleEqMulVecLin (l1 : coefficientNormImpl) {τ : Pt g} {x : Fin n �
       neg_one_mul, mul_neg_one]
     abel
 
-theorem linearIndependentMemSubmodule (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) : NumberFieldMulVecCondition := fun g n m L J₀ c h => ⟨subIff_2 logLeMul (memMatrixMembership c l1), memMatrixMembership c l1, by
+theorem linearIndependentMemSubmodule (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) : NumberFieldMulVecCondition := fun g n m L J₀ c h => ⟨subIff_2 logLeMul (memMatrixMembership c l1), memMatrixMembership c l1, by
   rw [minpolyIdentity, submoduleEqMulVecLin l1 (memMatrixMembership c l1), ← (Submodule.equivMapOfInjective _ (injectiveInProof_30 c) _).finrank_eq]; rfl, detNeZero h, addIff_7 c,
   fun R _ _ => ⟨injectiveInProof_30 c, (injective_iff_map_eq_zero (matrixInProof_14 L R)).2 fun _ => xEqZero_2 h,
     fun x y => ⟨mulIdentity_146 c x y, mulIdentity_3 x y, traceIdentity x y, addEqZero x⟩⟩⟩

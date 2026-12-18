@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.AuxNatCast
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -74,4 +74,4 @@ theorem ultrafilterEventuallyExistsIff : MvPolynomialCardCarrierCondition := by
   have := a1.valuationBound_2.1
   rwa [AtTopMeasureCondition, a4Impl] at this
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

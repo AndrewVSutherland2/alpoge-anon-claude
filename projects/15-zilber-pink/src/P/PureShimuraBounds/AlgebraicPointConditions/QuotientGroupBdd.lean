@@ -43,13 +43,13 @@ theorem minpolyEqAevalIdentity {ι : Type} (s : Finset ι) {k : ι → ℕ} {f :
   | empty => exact isForm_6
   | cons i s n h => rw [Finset.sum_cons, Finset.prod_cons]; exact isForm (a i) h
 theorem isForm_7 (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (a : IsForm D.L D.y₀ Γ k f) (n : ∀ β ∈ Γ', γ * β * γ⁻¹ ∈ Γ) : IsForm D.L D.y₀ Γ' k (f ∘ valuationStrictBound γ) :=
-  ⟨a.holo.comp (fun F _ => ((subringInProof_2.const (idealIdentity ℂ γ)).mul (subringInProof_2.idImpl F)).productSubmodules.analyticWithinAt) fun _ ⟨_, u⟩ => ⟨_, ofRealIdentity_11 h u⟩,
+  ⟨a.holo.comp (fun F _ => ((subringInProof_2.const (idealIdentity ℂ γ)).mul (subringInProof_2.idImpl F)).analyticAt.analyticWithinAt) fun _ ⟨_, u⟩ => ⟨_, ofRealIdentity_11 h u⟩,
     fun _ B u g d => (congrArg (fun F => f F * g.det ^ k) (Matrix.mul_assoc (idealIdentity ℂ γ) (of B) g).symm).trans (a.wt _ _ (ofRealIdentity_11 h u) g d),
     fun β v _ B u => (congrArg f (show valuationStrictBound γ (valuationStrictBound β B) = valuationStrictBound (γ * β * γ⁻¹) (valuationStrictBound γ B) by
       rw [← mulIdentity_18, ← mulIdentity_18, inv_mul_cancel_right])).trans (a.inv _ (n β v) _ _ (ofRealIdentity_11 h u)),
     a.bdd.imp fun _ c _ B u => (congrArg (fun A => ‖f (valuationStrictBound γ B)‖ ^ 2 * ‖det A‖ ^ k) (idealIdentityEqMul h (of B)).symm).trans_le
       (c _ _ (ofRealIdentity_11 h u))⟩
-theorem valueEqZero_626 (lv : F.CanonicalHeightsImpl) (h : γ ∈ D.subMembership 1) {x} : (∀ B, IsFrame D.L D.y₀ x B → f (valuationStrictBound γ B) = 0) ↔
+theorem valueEqZero_626 (lv : F.MemCongruenceSubgroupIff) (h : γ ∈ D.subMembership 1) {x} : (∀ B, IsFrame D.L D.y₀ x B → f (valuationStrictBound γ B) = 0) ↔
     ∀ B, IsFrame D.L D.y₀ (arithmeticAction γ x) B → f B = 0 :=
   ⟨fun z B u => by
     have := z (valuationStrictBound γ⁻¹ B) ((congrArg (IsFrame D.L D.y₀ · _) (arithmeticActionIdentity_2 γ x)).mp (ofRealIdentity_11 (subgroupEquiv_2 lv (inv_mem h)) u))
@@ -93,7 +93,7 @@ theorem submoduleZModEqAlg {G : Type} [Group G] {Γ₀ Λ : Subgroup G} {T : Fin
         rw [inv_inv, mul_assoc]
         exact (QuotientGroup.eq.1 ((QuotientGroup.out_eq' _).trans (MulAction.Quotient.mk_smul_out _ (⟨μ, u⟩ : Λ) q).symm) :)⟩⟩
 
-theorem subgroupEquivForallMemImage (lv : F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) : SubgroupMemPtsCondition := by
+theorem subgroupEquivForallMemImage (lv : F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) : SubgroupMemPtsCondition := by
   rintro D Γ₀ Λ i δ V ⟨-, S, s1, s2⟩ - l1 n ⟨T, hT, hV⟩
   have auImpl := fun γ (u : γ ∈ Λ) => subgroupEquiv_2 lv (l1 u)
   refine ⟨fun γ u => ⟨(· ∘ valuationStrictBound γ⁻¹) '' T, Set.forall_mem_image.2 fun f v => (hT f v).imp fun k a =>

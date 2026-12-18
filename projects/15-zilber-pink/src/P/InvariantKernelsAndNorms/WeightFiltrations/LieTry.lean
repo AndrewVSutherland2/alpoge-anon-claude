@@ -1,4 +1,4 @@
-import P.InvariantKernelsAndNorms.WeightFiltrations.ScalarColumnImage
+import P.InvariantKernelsAndNorms.WeightFiltrations.CoMulVec
 
 set_option autoImplicit false
 noncomputable section

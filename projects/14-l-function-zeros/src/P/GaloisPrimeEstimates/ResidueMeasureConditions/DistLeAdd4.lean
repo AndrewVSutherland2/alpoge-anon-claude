@@ -11,7 +11,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoi
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} {β : L ≃ₐ[ℚ] L}
@@ -69,18 +69,18 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.rangeIoiLeMul {q : ℕ} [NeZer
   have hd := hP E (hE.mono (by linarith [sc.valuePos_2]))
   have h7 := sc.ω.naturalInProof P errInProof_14
   have hlo : sc.lo ≤ (P : ℝ) := (sc.existsComputableEffectiveCase P errInProof_14).1
-  have hc : radius (w.derivationInProof.coneImpl P sc.n a E) ^ 2 = rangeIoi sc.n a a := by
-    rw [← matrixEqPow, w.matrixEqCone P h7 J.of_applyInProof J.of_applyInProof hE.1, coneIdentity_8 w.fueterPolyaConjectureStatement hlo J.supp J.supp]
+  have hc : radius (w.derivationInProof.localDigitFiltration P sc.n a E) ^ 2 = rangeIoi sc.n a a := by
+    rw [← matrixEqPow, w.matrixEqCone P h7 J.of_applyInProof J.of_applyInProof hE.1, coneIdentity_8 w.window_spec hlo J.supp J.supp]
   have hHahnSeriesIdentity : 1 ≤ sc.Y := by
     have : (7 : ℝ) ≤ P := by exact_mod_cast h7
     linarith [(sc.existsComputableEffectiveCase P errInProof_14).2]
   have hs : ∀ m μ, a m μ ≠ 0 → 1 < μ ∧ μ < sc.Y := fun m μ h =>
     ⟨(J.supp m μ h).1, by linarith [(J.supp m μ h).2, (sc.existsComputableEffectiveCase P errInProof_14).1, (sc.existsComputableEffectiveCase P errInProof_14).2]⟩
   have hgT : rangeIoi sc.n a a ≤ sc.T := (rangeIoiLeLog J.of_applyInProof.1 J.le_one hHahnSeriesIdentity hs).trans sc.hLogLeT
-  have hxc : |radius (J.Y X) - radius (w.derivationInProof.coneImpl P sc.n a E)| ≤ sc.e := by
+  have hxc : |radius (J.Y X) - radius (w.derivationInProof.localDigitFiltration P sc.n a E)| ≤ sc.e := by
     rw [← (w.polynomialIdentityIdentity_4 (J.subalgebraInProof_10 errInProof_14) (J.Y X)).2]
     exact (abs_dist_sub_le _ _ 0).trans hd
-  have hcTImpl : radius (w.derivationInProof.coneImpl P sc.n a E) ≤ √sc.T := by
+  have hcTImpl : radius (w.derivationInProof.localDigitFiltration P sc.n a E) ≤ √sc.T := by
     rw [← Real.sqrt_sq (valueNonneg _)]
     exact Real.sqrt_le_sqrt (hc ▸ hgT)
   have he1 : sc.e ≤ 1 := sc.oneStrictBound_3.le
@@ -113,20 +113,20 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.matrixLeDist_2 {q : ℕ} [NeZe
   have hT := sc.tEqLeSelfPowLe
   have hτ := sc.valuePos_2
   have good : ∀ P ∈ sc.ω.S, ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n (sc.τ / 10) E (w.submoduleInProof_5 β X) →
-      radius (w.derivationInProof.coneImpl P sc.n a E) ^ 2 = rangeIoi sc.n a a ∧
-        radius (w.derivationInProof.coneImpl P sc.n a' E) ^ 2 = rangeIoi sc.n a' a' ∧
-        dist (w.derivationInProof.coneImpl P sc.n a E) (w.derivationInProof.coneImpl P sc.n a' E) ^ 2 =
+      radius (w.derivationInProof.localDigitFiltration P sc.n a E) ^ 2 = rangeIoi sc.n a a ∧
+        radius (w.derivationInProof.localDigitFiltration P sc.n a' E) ^ 2 = rangeIoi sc.n a' a' ∧
+        dist (w.derivationInProof.localDigitFiltration P sc.n a E) (w.derivationInProof.localDigitFiltration P sc.n a' E) ^ 2 =
           rangeIoi sc.n a a + rangeIoi sc.n a' a' - 2 * rangeIoi sc.n a a' := by
     intro P hP E hE
     have h7 := sc.ω.naturalInProof P hP
     have hlo : sc.lo ≤ (P : ℝ) := (sc.existsComputableEffectiveCase P hP).1
     have hu := hE.1
-    have e1 : radius (w.derivationInProof.coneImpl P sc.n a E) ^ 2 = rangeIoi sc.n a a := by
-      rw [← matrixEqPow, w.matrixEqCone P h7 J.of_applyInProof J.of_applyInProof hu, coneIdentity_8 w.fueterPolyaConjectureStatement hlo J.supp J.supp]
-    have e2 : radius (w.derivationInProof.coneImpl P sc.n a' E) ^ 2 = rangeIoi sc.n a' a' := by
-      rw [← matrixEqPow, w.matrixEqCone P h7 J'.of_applyInProof J'.of_applyInProof hu, coneIdentity_8 w.fueterPolyaConjectureStatement hlo J'.supp J'.supp]
-    have e3Impl : conePairing (w.derivationInProof.coneImpl P sc.n a E) (w.derivationInProof.coneImpl P sc.n a' E) = rangeIoi sc.n a a' := by
-      rw [w.matrixEqCone P h7 J.of_applyInProof J'.of_applyInProof hu, coneIdentity_8 w.fueterPolyaConjectureStatement hlo J.supp J'.supp]
+    have e1 : radius (w.derivationInProof.localDigitFiltration P sc.n a E) ^ 2 = rangeIoi sc.n a a := by
+      rw [← matrixEqPow, w.matrixEqCone P h7 J.of_applyInProof J.of_applyInProof hu, coneIdentity_8 w.window_spec hlo J.supp J.supp]
+    have e2 : radius (w.derivationInProof.localDigitFiltration P sc.n a' E) ^ 2 = rangeIoi sc.n a' a' := by
+      rw [← matrixEqPow, w.matrixEqCone P h7 J'.of_applyInProof J'.of_applyInProof hu, coneIdentity_8 w.window_spec hlo J'.supp J'.supp]
+    have e3Impl : conePairing (w.derivationInProof.localDigitFiltration P sc.n a E) (w.derivationInProof.localDigitFiltration P sc.n a' E) = rangeIoi sc.n a a' := by
+      rw [w.matrixEqCone P h7 J.of_applyInProof J'.of_applyInProof hu, coneIdentity_8 w.window_spec hlo J.supp J'.supp]
     refine ⟨e1, e2, ?_⟩
     rw [integrableOnEqIoi, e1, e2, e3Impl]
   have hM := TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω (J.names X hX) (J'.names X hX)
@@ -134,41 +134,41 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.matrixLeDist_2 {q : ℕ} [NeZe
   obtain ⟨subalgebraInProof_4, hE0⟩ := J.existsSubmoduleZMod_2 w hX P0 hP0
   obtain ⟨g1, g2, continuousLinearMapInProof⟩ := good P0 hP0 subalgebraInProof_4 hE0
   have hQ : sc.ω.EvalGtNcardCondition (sc.e + sc.e) fun P => dist (w.polynomialIdentity P (J.Y X)) (w.polynomialIdentity P (J'.Y X)) ≤
-      dist (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4) + 2 * sc.e := by
+      dist (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4) + 2 * sc.e := by
     refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω hM le_rfl fun P hP hPQ => ?_
     obtain ⟨E, hE⟩ := J.existsSubmoduleZMod_2 w hX P hP
     obtain ⟨-, -, f3Impl⟩ := good P hP E hE
-    have polynomialInProof_117 : dist (w.derivationInProof.coneImpl P sc.n a E) (w.derivationInProof.coneImpl P sc.n a' E) =
-        dist (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4) := by
+    have polynomialInProof_117 : dist (w.derivationInProof.localDigitFiltration P sc.n a E) (w.derivationInProof.localDigitFiltration P sc.n a' E) =
+        dist (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4) := by
       rw [← Real.sqrt_sq dist_nonneg, f3Impl, ← continuousLinearMapInProof, Real.sqrt_sq dist_nonneg]
     have d1 := hPQ.1 E (hE.mono (by linarith))
     have d2 := hPQ.2 E (hE.mono (by linarith))
-    have t1 := dist_triangle_right (w.polynomialIdentity P (J.Y X)) (w.polynomialIdentity P (J'.Y X)) (w.derivationInProof.coneImpl P sc.n a' E)
-    have t2 := dist_triangle (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n a E) (w.derivationInProof.coneImpl P sc.n a' E)
+    have t1 := dist_triangle_right (w.polynomialIdentity P (J.Y X)) (w.polynomialIdentity P (J'.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a' E)
+    have t2 := dist_triangle (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a E) (w.derivationInProof.localDigitFiltration P sc.n a' E)
     calc dist (w.polynomialIdentity P (J.Y X)) (w.polynomialIdentity P (J'.Y X))
-        ≤ dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n a' E) + dist (w.polynomialIdentity P (J'.Y X)) (w.derivationInProof.coneImpl P sc.n a' E) := t1
-      _ ≤ (dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n a E) +
-            dist (w.derivationInProof.coneImpl P sc.n a E) (w.derivationInProof.coneImpl P sc.n a' E)) +
-            dist (w.polynomialIdentity P (J'.Y X)) (w.derivationInProof.coneImpl P sc.n a' E) := add_le_add_left t2 _
-      _ ≤ (sc.e + dist (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4)) + sc.e :=
+        ≤ dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a' E) + dist (w.polynomialIdentity P (J'.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a' E) := t1
+      _ ≤ (dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a E) +
+            dist (w.derivationInProof.localDigitFiltration P sc.n a E) (w.derivationInProof.localDigitFiltration P sc.n a' E)) +
+            dist (w.polynomialIdentity P (J'.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a' E) := add_le_add_left t2 _
+      _ ≤ (sc.e + dist (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4)) + sc.e :=
           add_le_add (add_le_add d1 polynomialInProof_117.le) d2
-      _ = dist (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4) + 2 * sc.e := by ring
+      _ = dist (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4) + 2 * sc.e := by ring
   have hupImpl := w.distLeAdd_5 sc (J.approx X hX) (J'.approx X hX) J.subalgebraInProof_10 hc (by linarith) hQ
   have d1 := inlInr.1 subalgebraInProof_4 (hE0.mono (by linarith))
   have d2 := inlInr.2 subalgebraInProof_4 (hE0.mono (by linarith))
   have hred := w.distBound_24 P0 (J.Y X) (J'.Y X)
-  have hlowImpl : dist (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4) - 2 * sc.e ≤ dist (J.Y X) (J'.Y X) := by
-    have t3Impl : dist (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4) ≤
-        dist (w.polynomialIdentity P0 (J.Y X)) (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) + dist (w.polynomialIdentity P0 (J.Y X)) (w.polynomialIdentity P0 (J'.Y X)) +
-          dist (w.polynomialIdentity P0 (J'.Y X)) (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4) := by
-      have := dist_triangle4 (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) (w.polynomialIdentity P0 (J.Y X)) (w.polynomialIdentity P0 (J'.Y X))
-        (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4)
-      rwa [dist_comm (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) (w.polynomialIdentity P0 (J.Y X))] at this
+  have hlowImpl : dist (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4) - 2 * sc.e ≤ dist (J.Y X) (J'.Y X) := by
+    have t3Impl : dist (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4) ≤
+        dist (w.polynomialIdentity P0 (J.Y X)) (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) + dist (w.polynomialIdentity P0 (J.Y X)) (w.polynomialIdentity P0 (J'.Y X)) +
+          dist (w.polynomialIdentity P0 (J'.Y X)) (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4) := by
+      have := dist_triangle4 (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) (w.polynomialIdentity P0 (J.Y X)) (w.polynomialIdentity P0 (J'.Y X))
+        (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4)
+      rwa [dist_comm (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) (w.polynomialIdentity P0 (J.Y X))] at this
     linarith
-  have hx : |radius (J.Y X) - radius (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4)| ≤ sc.e := by
+  have hx : |radius (J.Y X) - radius (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4)| ≤ sc.e := by
     rw [← (w.polynomialIdentityIdentity_4 (J.subalgebraInProof_10 hP0) (J.Y X)).2]
     exact (abs_dist_sub_le _ _ 0).trans d1
-  have hy : |radius (J'.Y X) - radius (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4)| ≤ sc.e := by
+  have hy : |radius (J'.Y X) - radius (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4)| ≤ sc.e := by
     rw [← (w.polynomialIdentityIdentity_4 (J.subalgebraInProof_10 hP0) (J'.Y X)).2]
     exact (abs_dist_sub_le _ _ 0).trans d2
   have h7 : (7 : ℝ) ≤ P0 := by exact_mod_cast sc.ω.naturalInProof P0 hP0
@@ -185,18 +185,18 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.matrixLeDist_2 {q : ℕ} [NeZe
     rw [← Real.sqrt_sq hc]; exact Real.sqrt_le_sqrt h
   have hcx := hcs (valueNonneg _) (g1 ▸ hgT J)
   have hcyImpl := hcs (valueNonneg _) (g2 ▸ hgT J')
-  have hD : dist (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4) ≤ 2 * √sc.T := by
-    have := dist_triangle (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) 0 (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4)
+  have hD : dist (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4) ≤ 2 * √sc.T := by
+    have := dist_triangle (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) 0 (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4)
     rw [dist_comm 0] at this
     exact this.trans (by unfold radius at hcx hcyImpl; linarith)
-  have hd : |dist (J.Y X) (J'.Y X) - dist (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4)| ≤ 15 * sc.e :=
+  have hd : |dist (J.Y X) (J'.Y X) - dist (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4)| ≤ 15 * sc.e :=
     abs_le.2 ⟨by linarith, by linarith⟩
   have powBoundCastInjective := powLeAdd_7 (valueNonneg _) (valueNonneg _) hx hcx (by linarith)
   have toNNRealInProof_4 := powLeAdd_7 (valueNonneg _) (valueNonneg _) hy hcyImpl (by linarith)
   have valuationLePow := powLeAdd_7 dist_nonneg dist_nonneg hd hD (by linarith)
   have hip : conePairing (J.Y X) (J'.Y X) = (radius (J.Y X) ^ 2 + radius (J'.Y X) ^ 2 - dist (J.Y X) (J'.Y X) ^ 2) / 2 := rfl
-  have hMulLeB_2 : rangeIoi sc.n a a' = (radius (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) ^ 2 + radius (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4) ^ 2 -
-      dist (w.derivationInProof.coneImpl P0 sc.n a subalgebraInProof_4) (w.derivationInProof.coneImpl P0 sc.n a' subalgebraInProof_4) ^ 2) / 2 := by rw [g1, g2, continuousLinearMapInProof]; ring
+  have hMulLeB_2 : rangeIoi sc.n a a' = (radius (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) ^ 2 + radius (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4) ^ 2 -
+      dist (w.derivationInProof.localDigitFiltration P0 sc.n a subalgebraInProof_4) (w.derivationInProof.localDigitFiltration P0 sc.n a' subalgebraInProof_4) ^ 2) / 2 := by rw [g1, g2, continuousLinearMapInProof]; ring
   rw [hip, hMulLeB_2]
   have uniformPoints : sc.e * √sc.T ≤ sc.e * (sc.T / 10) := mul_le_mul_of_nonneg_left hsTImpl he.le
   have hEBound : 100 * sc.e ≤ sc.e * sc.T := by nlinarith
@@ -215,7 +215,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeMul_12 {q q' : ℕ} [NeZ
     have d1 := hPQ.1 E (hE.mono (by linarith))
     have d2 := hPQ.2 E ((hE.zModCondition h).mono (by linarith))
     calc dist (w.polynomialIdentity P (J.Y X)) (w.polynomialIdentity P (J'.Y X'))
-        ≤ dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n a E) + dist (w.polynomialIdentity P (J'.Y X')) (w.derivationInProof.coneImpl P sc.n a E) :=
+        ≤ dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a E) + dist (w.polynomialIdentity P (J'.Y X')) (w.derivationInProof.localDigitFiltration P sc.n a E) :=
           dist_triangle_right _ _ _
       _ ≤ sc.e + sc.e := add_le_add d1 d2
       _ = 2 * sc.e := by ring
@@ -242,7 +242,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeAdd_3 {q q' : ℕ} [NeZe
   have rEqZero : 0 ≤ binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := Real.sqrt_nonneg _
   have hcone : ∀ P ∈ sc.ω.S, ∀ E E' : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), w.DigitsCondition P sc.n (sc.τ / 10) E (w.submoduleInProof_5 β X) →
       w.DigitsCondition P sc.n (sc.τ / 10) E' (w.submoduleInProof_5 β X') →
-        dist (w.derivationInProof.coneImpl P sc.n a E) (w.derivationInProof.coneImpl P sc.n a E') ≤ 20 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := by
+        dist (w.derivationInProof.localDigitFiltration P sc.n a E) (w.derivationInProof.localDigitFiltration P sc.n a E') ≤ 20 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := by
     intro P hP E E' hE hEImpl
     have hP0 : (0 : ℝ) < P := by exact_mod_cast P.2.pos
     have hnPImpl : sc.n * Real.log P ≤ sc.T :=
@@ -276,17 +276,17 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeAdd_3 {q q' : ℕ} [NeZe
     obtain ⟨E', hEImpl⟩ := J'.existsSubmoduleZMod_2 w hX' P hP
     have d1 := hPQ.1 E (hE.mono (by linarith))
     have d2 := hPQ.2 E' (hEImpl.mono (by linarith))
-    have t1 := dist_triangle_right (w.polynomialIdentity P (J.Y X)) (w.polynomialIdentity P (J'.Y X')) (w.derivationInProof.coneImpl P sc.n a E')
-    have t2 := dist_triangle (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n a E) (w.derivationInProof.coneImpl P sc.n a E')
+    have t1 := dist_triangle_right (w.polynomialIdentity P (J.Y X)) (w.polynomialIdentity P (J'.Y X')) (w.derivationInProof.localDigitFiltration P sc.n a E')
+    have t2 := dist_triangle (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a E) (w.derivationInProof.localDigitFiltration P sc.n a E')
     calc dist (w.polynomialIdentity P (J.Y X)) (w.polynomialIdentity P (J'.Y X'))
-        ≤ dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n a E') + dist (w.polynomialIdentity P (J'.Y X')) (w.derivationInProof.coneImpl P sc.n a E') := t1
-      _ ≤ (dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.coneImpl P sc.n a E) +
-            dist (w.derivationInProof.coneImpl P sc.n a E) (w.derivationInProof.coneImpl P sc.n a E')) +
-            dist (w.polynomialIdentity P (J'.Y X')) (w.derivationInProof.coneImpl P sc.n a E') := add_le_add_left t2 _
+        ≤ dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a E') + dist (w.polynomialIdentity P (J'.Y X')) (w.derivationInProof.localDigitFiltration P sc.n a E') := t1
+      _ ≤ (dist (w.polynomialIdentity P (J.Y X)) (w.derivationInProof.localDigitFiltration P sc.n a E) +
+            dist (w.derivationInProof.localDigitFiltration P sc.n a E) (w.derivationInProof.localDigitFiltration P sc.n a E')) +
+            dist (w.polynomialIdentity P (J'.Y X')) (w.derivationInProof.localDigitFiltration P sc.n a E') := add_le_add_left t2 _
       _ ≤ (sc.e + 20 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T) + sc.e :=
           add_le_add (add_le_add d1 (hcone P hP E E' hE hEImpl)) d2
       _ = 2 * sc.e + 20 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T := by ring
   have := w.distLeAdd_5 sc (J.approx X hX) (J'.approx X' hX') J.subalgebraInProof_10 hc (by linarith) hQ
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -91,7 +91,7 @@ theorem mulEqMatrix_9 {α : matrixSymplecticGroup g ℚ} (hα : α ∈ symplecti
       mul_smul_comm, SymplecticGroup.mem_iff'.1 hα, smul_smul, ← sq]; norm_cast), by
     rw [show matrixInProof_8 A = (D : ℂ) • idealEqFinrank α from (castIdentity_21 A).symm.trans ((congrArg idealEqFinrank hA).trans (matrixSubIdentityEq _ _)),
       inv_smul_smul₀ (by exact_mod_cast hD.ne')]⟩
-theorem tUCondition (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (hF : IdealMvPolynomialCondition_3) (b1Impl : B1Impl) : TUCondition := by
+theorem tUCondition (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (hF : IdealMvPolynomialCondition_3) (b1Impl : B1Impl) : TUCondition := by
   intro g r σ T T' T'' u u'' α hα m m''
   obtain ⟨γ, hγ, b, c, hc, rfl⟩ := (((prodEqMul g r).1 ℚ).1 α).1 hα
   obtain ⟨a1, a2, a3, a4Impl⟩ := mulMembershipEqMorGt l2Impl maxLeMaxRightMap m.src hγ b hc
@@ -118,7 +118,7 @@ theorem tUCondition (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition)
   exact ⟨_, (((prodEqMul g r).1 ℚ).1 _).2 ⟨β, hβ, b', c', sc', rfl⟩, aevalIdentitySmulSmul m.zModIdentity m''.zModIdentity (subringInProof_326 (p3Impl.congr fun K _ =>
       (mulIdentity_739 _ _ _ _).trans (by rw [mulMembershipIdentity_5, mulMembershipIdentity_5]; rfl))),
     tIdentity_33 maxLeMaxRightMap m''.tgt d1 (e.trans d2.symm) (hb'.trans d3.symm) (hc'.trans mulLePow.symm)⟩
-theorem ringEquivGt_3 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (b1Impl : B1Impl) (γ : submoduleAddSubmonoid (g + r)) (hγ : baseVarInProof γ) (h4 : CoreCondition 4 (coeffMembership γ.1) 1)
+theorem ringEquivGt_3 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (b1Impl : B1Impl) (γ : submoduleAddSubmonoid (g + r)) (hγ : baseVarInProof γ) (h4 : CoreCondition 4 (coeffMembership γ.1) 1)
     (hT : T ∈ detEqUniv g r) : SrcTgtPureClsData (RingEquiv.refl ℂ) T (arithmeticActionImpl γ.1 T) fun _ => γ.1 := by
   obtain ⟨natDegreeEqEval, γ₀, -, -, e0, -⟩ := (prodEqMul g r).2.2.1 γ hγ
   obtain ⟨δ, hδ, b, c, hc, e⟩ := (((prodEqMul g r).1 ℚ).1 _).1 natDegreeEqEval
@@ -138,7 +138,7 @@ theorem ringEquivGt_3 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterConditio
     ring
   · refine Int.cast_injective (α := ℂ) ((congrFun (congrFun e1 _) a).trans ((congrFun (ThetaGaloisAction.oneApplySingleApply _ _ _ _ _ j) a).trans ?_))
     simp [Pi.single_apply]
-theorem pullEqCoeffMembership (l1 : coefficientNormImpl) (maxLeMaxRightMap : MorGtIsSymmCondition) (b1Impl : B1Impl) (m : SrcTgtPureClsData σ T T' u) {r' : ℕ} (D : Matrix (Fin r) (Fin r') ℤ) :
+theorem pullEqCoeffMembership (l1 : ComplexStructureFacts) (maxLeMaxRightMap : MorGtIsSymmCondition) (b1Impl : B1Impl) (m : SrcTgtPureClsData σ T T' u) {r' : ℕ} (D : Matrix (Fin r) (Fin r') ℤ) :
     ∃ u', SrcTgtPureClsData σ (pull (D.map Int.cast) T) (pull (D.map Int.cast) T') u' ∧
       ∀ N, coeffMembership (u' N) = coeffMembership (u N) ∧ (u' N).submatrix (e3Impl g r' ∘ .inl) (e3Impl g r' ∘ .inr ∘ .inr) =
         (u N).submatrix (e3Impl g r ∘ .inl) (e3Impl g r ∘ .inr ∘ .inr) * D := by

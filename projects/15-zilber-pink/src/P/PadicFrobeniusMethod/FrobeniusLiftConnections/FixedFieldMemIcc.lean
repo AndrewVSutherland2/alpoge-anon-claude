@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusLiftConnections.SubmoduleConditionCondition
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.FixesCentralizer
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.YToLoc
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.SpanSingletonLeSpanSingletonX
 import P.PadicFrobeniusMethod.TorusFrobeniusComparison.Module
@@ -30,7 +30,7 @@ theorem adjoinEqTop (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition)
   have := Fact.mk hp
   obtain ⟨S, s1, -⟩ := B.bijectiveKer (L.detNeZero D.mem) (e ▸ σ.isKillingDistinct) f1 f2
   exact (B.mulIdentity_110 s1 f2 (B.submoduleIff_12.1 (B.kMemSubmonoid h3 matrixMvPolynomial arithmeticActionIdentity_3 (matrixMemExistsSingle h q)))).imp fun _ v => ⟨B.addBound_29 topEquivFin σ (e ▸ v.1), v.2⟩
-theorem isLocalizationExistInteger_2 (h : ∀ A, (∀ y ∈ D.X, AdelicGaloisAction.HdImpl D y (zeroLocusGt A)) → α *ᵥ zeroLocusGt A = zeroLocusGt A) : artinLSeriesFilter D α := fun a t => by
+theorem isLocalizationExistInteger_2 (h : ∀ A, (∀ y ∈ D.X, AdelicGaloisAction.HdImpl D y (zeroLocusGt A)) → α *ᵥ zeroLocusGt A = zeroLocusGt A) : FixesCentralizer D α := fun a t => by
   obtain ⟨b, e⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors ℤ) a
   choose A e using e
   have e' : zeroLocusGt A = (b.1 : ℚ) • a := funext fun i => (e i).trans (zsmul_eq_mul _ _)
@@ -52,7 +52,7 @@ theorem ofRealIdentity_13 : SubMembershipFrameCondition := fun D C => have X := 
       have := congrFun ((f.2.2.1 (Rat.castHom ℂ ∘ (α *ᵥ x) - Rat.castHom ℂ ∘ (β *ᵥ x))).1 (by
         rw [m, m, mulVec_sub, mulVec_mulVec, mulVec_mulVec, show E * idealEqFinrank α = E * idealEqFinrank β from q, sub_self]) y c) i
       simpa [Dt.ofRealIdentity_2, ad, mulVec, dotProduct, Matrix.sum_apply, comapIdentity, isAdicCompleteIdeal, w] using this)
-    have k : ∀ {d α}, DenEqvCondition D D d α → artinLSeriesFilter D α → (α *ᵥ x) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ w = x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ w := fun {_ α} h t => by
+    have k : ∀ {d α}, DenEqvCondition D D d α → FixesCentralizer D α → (α *ᵥ x) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ w = x ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ w := fun {_ α} h t => by
       conv_lhs => rw [← t w z, ← vecMul_transpose α x, ← dotProduct_mulVec, mulVec_mulVec, mulVec_mulVec, L.MvPolynomialIsHomogeneousCondition.isKillingDistinct h.2.1.1 (mulEqOne_3 h)]
     have o : w ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ w = 0 := (sub_dotProduct _ _ _).trans (sub_eq_zero.2 ((k h t).trans (k h' t').symm))
     have := D.mem.2.dotProduct_mulVec_pos (x := isAdicCompleteIdeal w) fun c => n (funext fun i => Rat.cast_eq_zero.1 (congrFun c i))
@@ -78,7 +78,7 @@ include h3
 omit h3 in
 theorem existsSubfield_7 (m : C.SrcTgtCoreConditionToRData σ y y' u) : ∃ a : FlipCondition D.n (expAevalIdentity p), subfieldInProof_3 u a :=
   mvPolynomialIffHyperfilter mvPolynomialIsHomogeneous (fun M => matrixInProof_10 p (isAlgebraicIff (u M))) fun M M' c _ d => matrixInProof_338 ((C.wf _ _ _ _ m).2.2.2.1 M M' c d)
-theorem subfieldMatrix_2 (m : C.SrcTgtCoreConditionToRData σ y y' u) (l : subfieldInProof_3 u (matrixInProof_10 p β)) : artinLSeriesFilter D β := isLocalizationExistInteger_2 fun A t => funext fun i =>
+theorem subfieldMatrix_2 (m : C.SrcTgtCoreConditionToRData σ y y' u) (l : subfieldInProof_3 u (matrixInProof_10 p β)) : FixesCentralizer D β := isLocalizationExistInteger_2 fun A t => funext fun i =>
   have k : subfieldInProof_3 (fun _ => of fun i _ => A i) (matrixInProof_10 p (isAlgebraicIff (of fun i _ => A i))) := fun _ _ _ => expSym_3
   congrFun₂ (matrixIdentity_52 ((matrixIdentity_17 _ _).trans (aEqB_69 h3 (subfieldGtMul l k)
     (tendstoGtMatrix_14 k fun N n i _ => ((C.wf _ _ _ _ m).2.2.2.2 N n A).2 t i)))) i i
@@ -101,7 +101,7 @@ theorem fixedFieldMemIcc (fn : YUCondition) : NumberFieldSubmoduleCondition := f
   have l : subfieldInProof_3 u (matrixInProof_10 p δ) := fun M M0 k => by
     obtain ⟨γ, g, a, b, -⟩ := s.idealIdentity_2.1 σ c u f mk M 0 k
     rw [fx] at a
-    have t := expSym_7 (fun _ => matrixInProof_126 (u (3 * M))) (matrixInProof_200 (inv_mem (((s.towerImpl M 0 k).1 c c (matrixInProof_272 (powZeroInProof (matrixInProof_187 a)))).2 γ g a).1) hp)
+    have t := expSym_7 (fun _ => matrixInProof_126 (u (3 * M))) (matrixInProof_200 (inv_mem (((s.prime_to_p_levels M 0 k).1 c c (matrixInProof_272 (powZeroInProof (matrixInProof_187 a)))).2 γ g a).1) hp)
     have t' := mulSubZeroLeOne (fun _ => matrixInProof_127 γ⁻¹) (matrixInProof_124 hp b)
     rw [← matrixIdentity_17, ← mul_assoc, ← show algebraMapIffMul _ = _ * matrixInProof_3.isAlgebraicIff _ from mulIdentity_35 _ γ, inv_mul_cancel, mulEqOne_14, one_mul] at t'
     rw [one_mul] at t

@@ -9,7 +9,7 @@ open Filter Topology MeasureTheory
 open scoped ContDiff
 
 namespace ProjectiveVarieties.Hodge
-namespace BinaryPolynomialImpl
+namespace ChartPullback
 variable {n : ℕ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V] {Z₀ Z : submonoidInProof_2 n}
 
 theorem etaleCoordinatesMvPolynomialEq (Φ : Z₀.M ≃ₜ Z.M) (c : EtaleCoordinates n Z.M) (x : Z₀.M) : pNeNatDegree_2 Φ c x = c (Φ x) := rfl
@@ -134,8 +134,8 @@ theorem rangeEqIdeal (H : MvPolynomialEvalCondition_2) (G : NormedAddCommGroupNo
     exact (c l).map_source (hB hz)
   · rw [r u _ (hA l).1 y hy, r v _ (hA l).1 y hy]
 
-end BinaryPolynomialImpl
+end ChartPullback
 
-theorem sourceCondition_3 : MvPolynomialEvalCondition_2 → SourceCondition := fun H _ _ _ _ _ G _ K _ K₀ Φ hΦ => BinaryPolynomialImpl.rangeEqIdeal H G K₀ K Φ hΦ
+theorem sourceCondition_3 : MvPolynomialEvalCondition_2 → SourceCondition := fun H _ _ _ _ _ G _ K _ K₀ Φ hΦ => ChartPullback.rangeEqIdeal H G K₀ K Φ hΦ
 
 end ProjectiveVarieties.Hodge

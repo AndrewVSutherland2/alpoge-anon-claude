@@ -13,7 +13,7 @@ def GenusConditionCondition : Prop := GenusCondition fun _ _ _ _ _ _ _ _ _ _ C =
   integralIdentity_2 (C.ν 1) (C.X.R 1 0) = C.la ∧ ∀ n ≥ (1 : ℤ), integralIdentity_2 (C.ν n) (C.X.R n 0) =
     (6 * n ^ 2 - 6 * n + 1) * integralIdentity_2 (C.ν 1) (C.X.R 1 0) - n * (n - 1) / 2 * C.existsFderivContDiff
 
-namespace VariantsImpl
+namespace DifferentialDegreeFormula
 
 def RangeBoundPushCondition : Prop := GenusFrameCondition fun _ _ _ _ _ _ _ _ _ X _ S M => ∀ x, M.sp x ∉ S.rangeBound → ∀ k ≥ (1 : ℤ),
   ∀ y ∈ S.mvPowerSeries_2 1 (M.push (Finsupp.single x k)),
@@ -21,6 +21,6 @@ def RangeBoundPushCondition : Prop := GenusFrameCondition fun _ _ _ _ _ _ _ _ _ 
 
 def GenusConditionCondition_8 : Prop := GenusCondition fun _ _ _ _ _ _ _ _ _ _ C => SubmoduleSpanCondition_2 (C.ν 1) (C.X.R 1 0)
 
-end VariantsImpl
+end DifferentialDegreeFormula
 
 end Arithmetic.FunctionFieldCurves

@@ -27,7 +27,7 @@ theorem ht0Impl {κ : Type} [Fintype κ] (ξ : κ → k) : 0 ≤ ht ξ :=
   div_nonneg (Finset.sum_nonneg fun _ _ => Height.zero_le_logHeight₁ _) (Nat.cast_nonneg _)
 end
 
-theorem ackBound {r c c' W q A A' B L H d n t : ℝ} (tendstoGtAtTop : 0 ≤ r) (c0 : 0 ≤ c) (hValueNonneg_32 : 0 ≤ c') (q1Impl : 1 ≤ q) (A1 : 1 ≤ A) (constantZeroImpl : 0 ≤ B)
+theorem ackBound {r c c' W q A A' B L H d n t : ℝ} (tendstoGtAtTop : 0 ≤ r) (c0 : 0 ≤ c) (hValueNonneg_32 : 0 ≤ c') (q1Impl : 1 ≤ q) (A1 : 1 ≤ A) (argumentInProof_141 : 0 ≤ B)
     (hLNonneg : 0 ≤ L) (t0 : 0 ≤ t) (d1 : 1 ≤ d) (n0 : 0 ≤ n) (w : 2 * r * c + 2 + c' + n ≤ W) (hA : W * q ^ 3 * A ≤ A')
     (ht : t = r * H / A' + B) (h : H ≤ c * (L + (c' + 1) * (d * q) ^ 2 + q * t)) :
     q ^ 3 * t + n ≤ L / A + W * q ^ 3 * (d ^ 2 + B) := by
@@ -79,7 +79,7 @@ theorem algebraMapMemEval (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (f1 
   obtain ⟨N, inlInr_2, un⟩ := un _ hζ
   obtain ⟨r, hr⟩ : ∃ r : ℝ, r = Fintype.card (Fin (C.r 3)) ^ 2 := ⟨_, rfl⟩
   have tendstoGtAtTop : 0 ≤ r := by rw [hr]; positivity
-  refine ⟨⌈2 * r * |c₂| + 2 + |c₃| + Real.log N⌉₊, fun y y' x k₀ k _ _ b Q A A' B q i₀ kkImpl i' matrixAddBoundGt hy hQ idealMembership A1 A0Impl constantZeroImpl hq hA => ?_⟩
+  refine ⟨⌈2 * r * |c₂| + 2 + |c₃| + Real.log N⌉₊, fun y y' x k₀ k _ _ b Q A A' B q i₀ kkImpl i' matrixAddBoundGt hy hQ idealMembership A1 A0Impl argumentInProof_141 hq hA => ?_⟩
   refine or_iff_not_imp_left.2 fun nb => ?_
   have hx := matrixAddBoundGt.1.1
   let ρ := fun z => rtImpl (C.θ 3 z)
@@ -102,7 +102,7 @@ theorem algebraMapMemEval (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (f1 
     ⟨hz, inferInstance, l i₀.2.2.1, fun i j => h (i, j)⟩
   let ξ : _ → F := fun i => ⟨_, mF i⟩
   obtain ⟨t, ht'⟩ : ∃ t, t = r * ht ξ / A' + B := ⟨_, rfl⟩
-  have t0 : 0 ≤ t := ht' ▸ add_nonneg (div_nonneg (mul_nonneg tendstoGtAtTop (ht0Impl _)) A0Impl) constantZeroImpl
+  have t0 : 0 ≤ t := ht' ▸ add_nonneg (div_nonneg (mul_nonneg tendstoGtAtTop (ht0Impl _)) A0Impl) argumentInProof_141
   have R : ∀ (E : snocLast) [NumberField E], k₀ ≤ E → (∀ i, ρ x i ∈ E) → ∀ z ∈ D.X, (∀ i, ρ z i ∈ E) →
       submoduleInProof_3 E (fun O => H.notInPrime C x O ∨ NotInPrimeSubalgebraCondition (ρ x) (ρ z) O ∧ ρ z ≠ ρ x) t := fun E _ l h z hz h' => by
     refine prodLeProdPowLePowLeftLe (idealMembership z E (fun i => ⟨_, h i⟩) ⟨pt E l x hx h, fun _ => rfl⟩ (pt E l z hz h'))
@@ -158,7 +158,7 @@ theorem algebraMapMemEval (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (f1 
       exact mvPolynomialIff cjImpl m0 hK matrixInProof_26 matrixAddBoundGt hy s.1 m' i'.1 s.2)
     fun O _ ⟨σ, a, s⟩ => ⟨_, Finset.mem_filter.2 ⟨hT σ s, σ, s, rfl⟩, σ, a, rfl⟩
   refine prodLeProdPowLePowLeftLe (submoduleInProof_114 wt e4 ((wt k).2.1 N inlInr_2) fun O ⟨σ, a, e⟩ => (un O σ a).symm.imp_left fun z => ⟨σ, a, z, e⟩) (fun _ => id)
-    (le_trans ?_ (ackBound tendstoGtAtTop (abs_nonneg _) (abs_nonneg _) (by linarith) A1 constantZeroImpl logDiscrNonneg_4 t0 (Nat.one_le_cast.2 finrank_pos)
+    (le_trans ?_ (ackBound tendstoGtAtTop (abs_nonneg _) (abs_nonneg _) (by linarith) A1 argumentInProof_141 logDiscrNonneg_4 t0 (Nat.one_le_cast.2 finrank_pos)
       (Real.log_natCast_nonneg N) (Nat.le_ceil _) hA ht' e3Impl))
   rw [Finset.sum_const, nsmul_eq_mul, ← mul_assoc]
   refine add_le_add (mul_le_mul_of_nonneg_right (le_trans ?_ (pow_le_pow_left₀ q0 (by linarith) 3)) t0) le_rfl

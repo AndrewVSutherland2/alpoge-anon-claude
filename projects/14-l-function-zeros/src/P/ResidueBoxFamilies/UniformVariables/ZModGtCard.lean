@@ -219,10 +219,10 @@ private theorem univLeCard_24 (hT : TendstoNhdsCondition sc) {Q₀ Q : σ → �
 
 theorem zModGtCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : ℝ) ≤ 2 * sc.T ^ (1 / 1000 : ℝ)) (y : FamImpl w (∀ α, ZMod (q α))) {Q₀ Q : σ → ℕ} [∀ α, NeZero (Q₀ α)]
     [∀ α, NeZero (Q α)] (logInProof_167 : ∀ α, Real.log (Q₀ α) ≤ sc.T ^ (1 / 1000 : ℝ)) (J₀ : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (p α))
-    (h₀ : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y (δ * √(Fintype.card σ)))
+    (h₀ : Le zMod_2 (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y (δ * √(Fintype.card σ)))
     (hq : ∀ α, (q α : ℝ) * sc.T ^ 4 ≤ Q α) (hQ : ∀ α, (Q α : ℝ) * sc.T ^ 4 ≤ Q₀ α)
     (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α)) :
-    Le zMod_2 (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y ((δ + 2 * oneInProof sc 1) * √(Fintype.card σ)) := by
+    Le zMod_2 (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y ((δ + 2 * oneInProof sc 1) * √(Fintype.card σ)) := by
   classical
   have hj := ArtinLSeries.ValAddOfLtCoeIcoTheory_3.zModGt_10 (Q₀ := Q₀) (Q := Q)
   have hMod := BinEntropyNonnegBinEntropyStrictTheory.famGtCard hT hσ logInProof_167 J₀ (le_refl (∑ α, Real.log (Q₀ α)))
@@ -246,8 +246,8 @@ theorem zModGtCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : ℝ)
     univLeCard_24 hT hq
   have key := FamilyOperations.actInProof_5 (submoduleInProof_3 := ∀ α, ZMod (Q₀ α)) (Γ := ∀ α, ZMod (Q₀ α)) (Γ' := ∀ α, ZMod (Q α))
     (Δ := ∀ α, ZMod (q α)) (act := fun b d => zMod_2 b d) (act' := fun b d => zMod_2 b d)
-    (j := fun a => zMod_2 a.1 a.2) (ξ := FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
-    (finiteIndexInProof := FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (y := y)
+    (j := fun a => zMod_2 a.1 a.2) (ξ := FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    (finiteIndexInProof := FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (y := y)
     (fun d => bijectiveGt d) hj 1 hn hMod isSymmInProof_32 hτ₁ (by convert hτ) h₀
   refine actInProof key ?_
   have hM1 : (Fintype.card σ : ℝ) = 0 ∨ 1 ≤ (Fintype.card σ : ℝ) := by

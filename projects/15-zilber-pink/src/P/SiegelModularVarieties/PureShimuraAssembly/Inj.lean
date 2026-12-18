@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.LieLattices.CutOutInWeight
+import P.PureShimuraVarieties.LieLattices.FixingInvolutionPair
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.InvariantKernel.IsPrincipalLocalizationTheory
@@ -108,7 +108,7 @@ theorem mvPowerSeriesDvdDiagonal : submoduleInProof_11 := by
   generalize (finrank K L * algebraMap A L π : L) = c at detMatrix ci
   intro f ν
   induction' hd : ν.degree using Nat.strong_induction_on with d ih generalizing f ν
-  intro zilberPinkConjectureEqToL hf
+  intro argumentInProof_167 hf
   by_cases n0 : ν = 0
   · subst n0; rw [powerSeries]; exact (ci.pow _).mul hf
   have d0 : 0 < d := Nat.pos_of_ne_zero fun h => n0 ((Finsupp.degree_eq_zero_iff ν).1 (hd.trans h))
@@ -119,7 +119,7 @@ theorem mvPowerSeriesDvdDiagonal : submoduleInProof_11 := by
     (Finset.sum_congr rfl fun i _ => by
       rw [Basis.traceDual_repr_apply, traceForm_apply, mul_right_comm, ← residueEqZero, ← hM, Algebra.smul_def, ← IsScalarTower.algebraMap_apply])
   set S := Finset.HasAntidiagonal.antidiagonal ν
-  have lb := (hT ν (hd ▸ zilberPinkConjectureEqToL)).1
+  have lb := (hT ν (hd ▸ argumentInProof_167)).1
   have k : ∑ p ∈ S, ∑ i, T p.1 f * T p.2 (e i) * e.traceDual i =
       ∑ p ∈ S, ∑ i, ∑ j, T p.1 (algebraMap A L (M i j)) * T p.2 (e j) * e.traceDual i := by
     rw [Finset.sum_comm, Finset.sum_comm (s := S)]

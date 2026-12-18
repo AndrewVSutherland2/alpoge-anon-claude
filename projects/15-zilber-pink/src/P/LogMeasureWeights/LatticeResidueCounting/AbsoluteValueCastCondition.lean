@@ -10,7 +10,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 BinaryForms ZeroFreeHalfPlane.Cone ZeroFreeHalfPlane.ToNNRealZeroKPosTheory ZeroFreeHalfPlane.AeOfAllMinLtIffTheory
 
 structure AbsoluteValueCastCondition {p : ℕ} [Fact p.Prime] (W : ResidueGaussianGeometry p) (n : ℕ) (submoduleZMod_135 submoduleZMod_136 : MixedSampleSpace → ZMod (p ^ n)) (I₀ : Finset MixedAlphabetIndex)
@@ -18,7 +18,7 @@ structure AbsoluteValueCastCondition {p : ℕ} [Fact p.Prime] (W : ResidueGaussi
     (sl : Λ → ℤ) (Lv : Λ → MixedSampleSpace → ℤ) : Prop where
   zMod_36 : Nonempty Θ
   zMod_68 : Nonempty J
-  statement_eq_proof_type : ∀ j, ((sl (a' j) : ℤ) : ZMod p) = ((sl (a j) : ℤ) : ZMod p)
+  sl_cast_eq : ∀ j, ((sl (a' j) : ℤ) : ZMod p) = ((sl (a j) : ℤ) : ZMod p)
   edge : ∀ j, Nonempty (SubmoduleZModFinLamData W n (sl (a j)) submoduleZMod_135 submoduleZMod_136 I₀ (Lv (a j)) (Lv (a' j)) η)
   topIdentity : ∀ θ, ∃ (v : ℤ) (L' : MixedSampleSpace → ℤ), ((v : ℤ) : ZMod p) = ((sl (ν θ) : ℤ) : ZMod p) ∧
     (Nonempty (SubmoduleZModFinLamData W n v submoduleZMod_135 submoduleZMod_136 I₀ (Lv (ν θ)) L' η) ∨ Nonempty (SubmoduleZModFinLamData W n v submoduleZMod_135 submoduleZMod_136 I₀ L' (Lv (ν θ)) η))
@@ -34,4 +34,4 @@ structure AbsoluteValueCastCondition {p : ℕ} [Fact p.Prime] (W : ResidueGaussi
       (((v + p : ℤ) : ZMod (p ^ n)) = ((sl (ν θ) : ℤ) : ZMod (p ^ n)) ∧
         Nonempty (SubmoduleZModFinLamData W n v submoduleZMod_135 submoduleZMod_136 I₀ L' (Lv (ν θ)) η))
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds

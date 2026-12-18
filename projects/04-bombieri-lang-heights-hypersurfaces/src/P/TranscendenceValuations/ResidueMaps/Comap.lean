@@ -47,7 +47,7 @@ theorem spanEqTop {W : Wf AlgebraicClosureCarrier} (red : KillingFormToSubmodule
     e, c'.lin, y, mul_one, ← rangeInclusionGen ((residueIffSub m1).mul J)] at x
   exact q2Impl.2.2 (q1Impl.1.trans_le (span_mono (image_singleton.trans_subset (singleton_subset_iff.2 (image_mono u x))))) (mem_span_singleton_self _)
 
-theorem redPtsImage (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : RelativeInequalityAtCardCondition) (lim : SubringCharZeroCondition_2) (res : MvPolynomialExpCondition) {L S σ : Type} [Field L] [Field S] [Algebra AlgebraicClosureCarrier L] [Algebra AlgebraicClosureCarrier S] [Fintype σ] [DecidableEq σ]
+theorem redPtsImage (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) (lim : SubringCharZeroCondition_2) (res : MvPolynomialExpCondition) {L S σ : Type} [Field L] [Field S] [Algebra AlgebraicClosureCarrier L] [Algebra AlgebraicClosureCarrier S] [Fintype σ] [DecidableEq σ]
     {O : ValuationSubring L} {φ : O →+* S} (injectiveIdentity : Function.Surjective φ) (lo : IsLocalHom φ) (cs : ∀ c : AlgebraicClosureCarrier, mvPowerSeries φ (algebraMap AlgebraicClosureCarrier L c) (algebraMap AlgebraicClosureCarrier S c))
     (i : σ) : SubringEvalCondition_2 AlgebraicClosureCarrier φ i := by
   intro u E w Δ f natDegreeBound un hw f' g η A h r hg hη

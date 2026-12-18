@@ -8,7 +8,7 @@ variable {n r : ℕ} {L : LieLattice n} {E : IntermediateField ℚ ℂ} {A : Mat
 
 theorem fullIdentity {e f : Fin r → MatrixMvPolynomialCondition n ℂ} {c : Fin r → ℂ} (t : ConstVarSaturationData L E A e f c) (cm : FiniteDimensionalStarCondition E) (aevalIff_3 : TwoNegPosLieSubalgebraData A ∧ 0 < r) (F : BaseBaseInjAckData L E e f) {J : MatrixMvPolynomialCondition n ℝ} {μ : valuationSubringArithmeticAction → Fin r → ℤ}
     (h : ∀ σ i, B L (comapIdentity J) (S σ (e i)) = (I * μ σ i) • S σ (e i))
-    (g : ∀ W, Lie.Sub L W → (∀ σ, ∀ x ∈ submoduleInProof_24 L e f, S σ x ∈ W) → ⊤ ≤ W) : ∃ P : IntermediateFieldMatrixSubmoduleData L J E A ⊤, P.FullImpl ∧ P.μ = μ ∧ P.e = e ∧ P.f = f := by
+    (g : ∀ W, Lie.Sub L W → (∀ σ, ∀ x ∈ submoduleInProof_24 L e f, S σ x ∈ W) → ⊤ ≤ W) : ∃ P : IntermediateFieldMatrixSubmoduleData L J E A ⊤, P.ConjugatesCommute ∧ P.μ = μ ∧ P.e = e ∧ P.f = f := by
   have evalEqSuccAbove : ∀ x, x ∈ integralBound (⊤ : CoeffConstantZeroCondition n) := fun x => toCMemIntegralBound.2 fun _ => trivial
   refine ⟨⟨e, f, c, μ, aevalIff_3, fun i => ⟨t.e0 i, fun k => ⟨t.toSubmoduleInProof_2 i k, t.memSupportIffCoeffSum i k⟩, t.starIdentity_2 i⟩, fun i j =>
     ⟨(t.he i j).trans (Int.cast_smul_eq_zsmul ℂ _ _), t.efImpl i j⟩, h, fun σ i j => ?_, ⟨⟨fun _ _ _ _ => evalEqSuccAbove _, fun _ _ => evalEqSuccAbove _⟩,
@@ -78,11 +78,11 @@ theorem powEqOne_63 (cm : FiniteDimensionalStarCondition E) (σ : valuationSubri
     exact ⟨by by_contra! h; nlinarith, by linear_combination 4 * (ρ l).re * k⟩
   · obtain ⟨u, v⟩ := abs_lt.1 (powBoundInProof_8 ρ p)
     exact ⟨by by_contra! h; nlinarith, by linear_combination 4 * (ρ l).re * k⟩
-theorem existsFullValuationSubring (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (F : P.FullImpl) (σ₀ : valuationSubringArithmeticAction) (i : Fin r) {x : ℂ} (x1 : x ∈ E)
+theorem existsFullValuationSubring (cm : FiniteDimensionalStarCondition E) (hJImpl : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (F : P.ConjugatesCommute) (σ₀ : valuationSubringArithmeticAction) (i : Fin r) {x : ℂ} (x1 : x ∈ E)
     (x2Impl : star x = x) (powBoundInProof_2 : 0 < (σ₀ (P.c i)).re → 1 < (σ₀ (P.c i)).re * (σ₀ x).re ^ 2)
     (powBoundInProof_8 : ∀ ρ, ¬ valuationSubringInProof E ρ σ₀ → |(ρ (P.c i)).re * (ρ x).re ^ 2| < 1) {Q Q' : MatrixMvPolynomialCondition n ℂ → Prop} (q0 : ∀ j, Q (P.e j) ∧ Q (P.f j))
     (q1Impl : ∀ v, Q v → Q' v ∧ Q' (X L ((P.c i * x) • P.f i) (X L ((x * (1 - P.c i * x ^ 2)⁻¹) • P.e i) v))) :
-    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.FullImpl ∧ (∀ j, Q' (P'.e j) ∧ Q' (P'.f j)) ∧ (∀ j, P'.μ σ₀ j = P.μ σ₀ j - A j i * P.μ σ₀ i) ∧
+    ∃ J' ∈ hermitianDomain L J, ∃ P' : IntermediateFieldMatrixSubmoduleData L J' E A ⊤, P'.ConjugatesCommute ∧ (∀ j, Q' (P'.e j) ∧ Q' (P'.f j)) ∧ (∀ j, P'.μ σ₀ j = P.μ σ₀ j - A j i * P.μ σ₀ i) ∧
       ∀ σ, ¬ valuationSubringInProof E σ σ₀ → P'.μ σ = P.μ σ := by
   by_cases m0 : P.μ σ₀ i = 0
   · exact ⟨J, mem_connectedComponentIn hJImpl, P, F, fun j => ⟨(q1Impl _ (q0 j).1).1, (q1Impl _ (q0 j).2).1⟩, by simp [m0], fun _ _ => rfl⟩

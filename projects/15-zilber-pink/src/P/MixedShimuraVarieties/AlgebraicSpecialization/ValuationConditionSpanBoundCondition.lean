@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.K
 open MvPolynomial Finset SiegelModularVarieties SiegelModularVarieties.IntegralClosureBounds OptimalSubvarieties OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition Matrix
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le)
+open SiegelOptimalBounds (IsLarge E Le)
 open OptimalSubvarieties.ThetaGaloisOrbits (tendstoGtAtTop_2)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (matrixInProof_34)
 open DimFinrankCondition_2 (aevalLeMul)

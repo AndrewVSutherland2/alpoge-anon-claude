@@ -19,7 +19,7 @@ theorem zMembership_9 {K σ A : Type} [Field K] [CommRing A] [Algebra K A] (ψ :
   rw [e, map_smul]
   exact Z.smul_mem _ (h a ha)
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {L V : Type} [Fintype L] [DecidableEq L] {p : ℕ} [Fact p.Prime] {dep : L → ℕ} {N : ℝ} {y : V → L → WittVectorSubfieldCarrier p}
 
 def submoduleSubfield_18 (p : ℕ) [Fact p.Prime] (dep : L → ℕ) (N : ℝ) (y : V → L → WittVectorSubfieldCarrier p) (w : submoduleInProof_6 (IhCases L V)) :
@@ -46,7 +46,7 @@ theorem qMemSubmoduleSubfield {w : submoduleInProof_6 (IhCases L V)} {l : List (
     obtain ⟨h1, h2⟩ := submoduleSubfieldIffDep_2.1 (hl x List.mem_cons_self)
     obtain ⟨h0, h3⟩ := submoduleSubfieldIffDep_2.1 (ih fun x hx => hl x (List.mem_cons_of_mem _ hx))
     exact submoduleSubfieldIffDep_2.2 ⟨h1, h2, h3⟩
-end CMFieldPropertiesImpl
+end Auxiliary
 
 theorem submoduleSubfieldBound_3 {ι κ : Type} [Fintype ι] [Fintype κ] {n s k : ℕ} {p : ℕ} [Fact p.Prime] {N : ℝ}
     {y : elimInProof_6 ι s (traceEnd ι n s k) → subgroupInProof ι κ Unit s → WittVectorSubfieldCarrier p} (x : CardZModCondition ι Unit s k) (j : Fin s) {i : ℕ}

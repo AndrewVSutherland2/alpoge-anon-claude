@@ -14,7 +14,7 @@ open PureShimura.AdelicGaloisAction (expSym_2 isSymmInProof expSym_3 expSym_5 ex
 theorem algInProof_7 (S : EvenAevalIdentityValuationData) (pf : submoduleSubmodule_2) (addBoundMinpolyIdentity : submoduleDep_5) (continuousGtOfReal : MvPolynomialSubmoduleCondition_3) (detNeDiagonal : ValuationSubringIsHomogeneous_2) (cls : SubringNumberFieldCondition) (matrixEqExp : PtsCardCarrierCondition) {D : Dt} {c : ℕ} (hc : PureShimuraBounds.NumberFieldFullCondition.C.algInProof_4 S D c) :
     PureShimuraBounds.NumberFieldFullCondition.C.algInProof_9 S D (2 * D.n ^ 2 + 2 * c + 4) := by
   replace hc := fun y a => hc y a
-  refine fun X B N k x y p v E n w m ψ lv ixImpl isIntegralZMod ho hX constantZeroImpl st h o factorialBound => by_contra fun ne => ?_
+  refine fun X B N k x y p v E n w m ψ lv ixImpl isIntegralZMod ho hX argumentInProof_141 st h o factorialBound => by_contra fun ne => ?_
   generalize S.C D = C at hc ixImpl isIntegralZMod ho st h o
   obtain ⟨inlInr_2, onePoint_2, cp⟩ := id lv
   obtain ⟨k₀, wt⟩ := (b3Impl C).full
@@ -33,7 +33,7 @@ theorem algInProof_7 (S : EvenAevalIdentityValuationData) (pf : submoduleSubmodu
   have := pf p v k _ _ s (fun g => f (aevalIff_2 g y)) (fun g => C.θ 3 (aevalIff_2 g y)) _ _ ((X + 2) ^ (2 * c))
     ((r * (e * m) : ℕ) / E - E * (r * (e * n * w) : ℕ)) isIntegralZMod.2.1 (by positivity) (by positivity) (fun g q => ⟨fun z => ?_,
       (hf _ (gMemIdeal g (s2 q))).1, ?_⟩) fun σ hσ => ?_
-  · refine (ackBound (ρ := r * e) (by positivity) subalgebraInProof_4 n.cast_nonneg w.cast_nonneg constantZeroImpl d0 s.card.cast_nonneg (by linarith)
+  · refine (ackBound (ρ := r * e) (by positivity) subalgebraInProof_4 n.cast_nonneg w.cast_nonneg argumentInProof_141 d0 s.card.cast_nonneg (by linarith)
       (by linarith) (by linarith) ((Nat.cast_le.2 s1).trans ((Nat.cast_pow _ _).trans_le
         (pow_le_pow_left₀ subalgebraInProof_4.le (by linarith) _))) ?_).not_gt factorialBound
     push_cast at this
@@ -89,7 +89,7 @@ open Matrix Complex PureShimura.Z.subringInProof
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction subringInProof ValuationLamCondition MatrixTranslateIsSymmPhaseCases isAlgebraicIff)
 open W (aevalIff_2 CardCondition)
 open SpecialClosureComplexity (submoduleInProof_31 AtTopHQCondition SubfieldIntermediateFieldCondition)
-theorem existsSubmodule_14 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (S : EvenAevalIdentityValuationData) (addIdentityMatrix : AuxiliaryModularForms.SubmoduleSubMembershipCondition_3) (compContinuousWithinAt_2 : AuxiliaryModularForms.SubMembershipCondition_3) (pl : MatrixPullCondition) (cls : SubringNumberFieldCondition) (derivationMvPolynomial : InvariantKernel.SpanCondition) {D₀ : Dt} (cr : InvariantKernel.PlaceValuationIdentityCondition D₀)
+theorem existsSubmodule_14 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (S : EvenAevalIdentityValuationData) (addIdentityMatrix : AuxiliaryModularForms.SubmoduleSubMembershipCondition_3) (compContinuousWithinAt_2 : AuxiliaryModularForms.SubMembershipCondition_3) (pl : MatrixPullCondition) (cls : SubringNumberFieldCondition) (derivationMvPolynomial : InvariantKernel.SpanCondition) {D₀ : Dt} (cr : InvariantKernel.PlaceValuationIdentityCondition D₀)
     {n c₁ c₂ c₃ : ℕ} (_ : D₀.n ≤ submoduleInProof_30) (_ : c₁ ≤ submoduleInProof_30) (_ : c₂ ≤ submoduleInProof_30) (_ : c₃ ≤ submoduleInProof_30) (mvPolynomialAddBound : PureShimuraBounds.NumberFieldFullCondition.C.algInProof_3 S D₀ n c₁) (aux : PureShimuraBounds.NumberFieldFullCondition.C.cardConditionAlg S n c₂)
     (lp : PureShimuraBounds.NumberFieldFullCondition.C.algInProof_9 S D₀ c₃) : ∃ c ≤ PureShimuraBounds.A 30 submoduleInProof_30, PureShimuraBounds.NumberFieldFullCondition.C.valueInProof_3 S D₀ n c := by
   classical

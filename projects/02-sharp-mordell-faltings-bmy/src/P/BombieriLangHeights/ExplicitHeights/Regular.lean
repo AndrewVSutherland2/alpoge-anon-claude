@@ -5,7 +5,7 @@ public import P.BombieriLangHeights.ExplicitHeights.PairAlgebraicIndependentCond
 @[expose] public section
 
 namespace Arithmetic.ExplicitHeights
-def jumpVojtaConst : ℕ → ℕ := V.EffectiveForm.jump V.EffectiveLogDerivatives.ackInProof
+def jumpAckBound13 : ℕ → ℕ := V.EffectiveForm.jump V.EffectiveLogDerivatives.ackInProof
 def effectiveFormJump_3 : ℕ → ℕ := V.EffectiveForm.jump V.EffectiveLogDerivatives.jumpAck
 end Arithmetic.ExplicitHeights
 
@@ -80,7 +80,7 @@ def LiftHeightTransferCondition : Prop := ∀ G G', Lift G G' → SizeCalculus.M
   PairQuotOfSizeCondition_2 G'
 def LiftLangCondition : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → Field.FamGenCondition G → PairQuotOfSizeCondition_2 G →
   (HeightBounds.PairCardCondition G → RegularConditionCondition G') ∧ (mvPolynomialMatrix.PairCardCondition_2 G → PairMvPolynomialCondition G')
-def LiftLangCondition_2 : Prop := ∀ G G', Lift G G' → LangImpl.PairAlgebraicIndependentCondition_2 G →
+def LiftLangCondition_2 : Prop := ∀ G G', Lift G G' → PairHeightBounds.PairAlgebraicIndependentCondition_2 G →
   (RegularConditionCondition G → RegularCondition G') ∧ (PairMvPolynomialCondition G → RegularPairCondition G')
 def LiftSchemeSettingCondition : Prop := PairRegularCondition → ∀ G G', Lift G G' → RegularCondition G → NumberFieldIdealCondition_3 G'
 def ModelConditionCondition_2 : Prop := ∀ G G', Lift G G' → TopologicalSpaceDimCondition G'
@@ -88,10 +88,10 @@ def LiftRegularConditionCondition : Prop := ∀ G G', Lift G G' → TopologicalS
 def PairConditionValuationCondition : Prop := PairLiftCondition → ∀ G, (RegularConditionCondition G → PairCondition_4) ∧ (ValuationCondition G → PairMvPolynomialCondition G → PairCondition_3) ∧
   (RegularCondition G → PairAlgebraicIndependentCondition_3)
 
-def ArithmeticCondition_14 : Prop := Computable jumpVojtaConst ∧ RegularConditionCondition jumpVojtaConst ∧ RegularCondition jumpVojtaConst ∧
-  NumberFieldIdealCondition_3 jumpVojtaConst ∧ PairAlgebraicIndependentCondition_8 jumpVojtaConst
+def ArithmeticCondition_14 : Prop := Computable jumpAckBound13 ∧ RegularConditionCondition jumpAckBound13 ∧ RegularCondition jumpAckBound13 ∧
+  NumberFieldIdealCondition_3 jumpAckBound13 ∧ PairAlgebraicIndependentCondition_8 jumpAckBound13
 def CosSinDistCondition : Prop := Computable effectiveFormJump_3 ∧ PairMvPolynomialCondition effectiveFormJump_3 ∧ RegularPairCondition effectiveFormJump_3
-def MaxCandidateOrderCondition : Prop := HeightTransferImpl.LiftCondition_25 → HeightTransferImpl.LiftCondition_30 → LangImpl.LangCondition_6 → ComputableJumpCondition →
+def MaxCandidateOrderCondition : Prop := HeightTransferImpl.LiftCondition_25 → HeightTransferImpl.LiftCondition_30 → PairHeightBounds.LangCondition_6 → ComputableJumpCondition →
   PairRegularCondition → LiftHeightTransferCondition → LiftLangCondition → LiftLangCondition_2 → LiftSchemeSettingCondition → ModelConditionCondition_2 → LiftRegularConditionCondition →
     (ValuationConditionAckCondition → ArithmeticCondition_14) ∧ (ValuationConditionJumpAckCondition → CosSinDistCondition)
 

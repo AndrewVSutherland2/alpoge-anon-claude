@@ -29,7 +29,7 @@ private theorem integralIdentityIdentity_29 {x : PartitionPath N} (hx : Q x) (hf
     (FilteredColumnSystem.isAdmissibleInProof (fun _ => hx) _)).trans (hf.diag _ _ fun _ => hx)
 private theorem integralIdentityEqNatAbs {x x' : PartitionPath N} (hx : Q x) (hx' : Q x') (β β' : ℝ) :
     R.T.toLatticeSystem.logIndex (R.T.scale (-β) (R.U x) ⊔ R.T.scale (-β') (R.U x')) = f (FilteredColumnSystem.starIdentity x β x' β') := by
-  rw [← R.value _ (FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β'), SubmoduleSystem.Sub.scalarColumnImageIdentity_4]
+  rw [← R.value _ (FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β'), SubmoduleSystem.Sub.columnImageIdentity_4]
   simp [FilteredColumnSystem.starIdentity, SubmoduleSystem.Sub.submoduleSystemEqU]
 theorem relEqENNReal_9 {x x' : PartitionPath N} (hx : Q x) (hx' : Q x') (hf : ColumnFunctionalAxioms Q f) (ϑ : ℝ) :
     (R.T.rel (R.U x) (R.T.scale (-ϑ) (R.U x'))).toReal = f (FilteredColumnSystem.twoColumnTest x x' ϑ) - ϑ := by
@@ -146,8 +146,8 @@ private theorem integralIdentityIdentity_31 {x x' : PartitionPath N} (hx : Q x) 
       R.T.toLatticeSystem.logIndex (R.T.scale (-β) (R.U x) ⊔ R.T.scale (-β') (R.U x')) := by
   have hvImpl : ((FilteredColumnSystem.starIdentity x β x' β').scaleAndShiftColumn true q t).IsAdmissible Q :=
     ⟨fun b => by cases b <;> simpa [FilteredColumnSystem.scaleAndShiftColumn, FilteredColumnSystem.starIdentity], fun _ => ⟨false, fun _ => by simp [FilteredColumnSystem.scaleAndShiftColumn, FilteredColumnSystem.starIdentity]⟩⟩
-  rw [R.integralIdentityEqNatAbs hx hx', ← H _ (FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β') hvImpl, ← R.value _ hvImpl, SubmoduleSystem.Sub.scalarColumnImageIdentity_4]
-  simp [FilteredColumnSystem.scaleAndShiftColumn, FilteredColumnSystem.starIdentity, SubmoduleSystem.Sub.submoduleSystemEqU, SubmoduleSystem.Sub.scalarColumnImageEqMatrix, SubmoduleSystem.Sub.smulEqMatrix]
+  rw [R.integralIdentityEqNatAbs hx hx', ← H _ (FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β') hvImpl, ← R.value _ hvImpl, SubmoduleSystem.Sub.columnImageIdentity_4]
+  simp [FilteredColumnSystem.scaleAndShiftColumn, FilteredColumnSystem.starIdentity, SubmoduleSystem.Sub.submoduleSystemEqU, SubmoduleSystem.Sub.columnImageEqMatrix, SubmoduleSystem.Sub.smulEqMatrix]
 private theorem memClosed {x : PartitionPath N} (hx : Q x) : R.T.LocSubmoduleCondition_2 q t (R.U x) := by
   have hU := R.mem x hx
   have hA : (R.T.scale (-t) (R.U x)).smul q ∈ R.T.C Unit := ClosedSubmoduleSystem.smulMembership q (R.T.scale_mem_C _ _ hU)

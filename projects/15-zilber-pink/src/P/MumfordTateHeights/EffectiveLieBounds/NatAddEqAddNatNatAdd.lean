@@ -7,7 +7,7 @@ noncomputable section
 namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix Complex SiegelModularVarieties
 open OptimalSubvarieties.ThetaValueBounds (valuationLePow Ext)
-open OptimalSubvarieties.PolynomialBounds (IBImpl aevalIdentity_14 matrixInProof_208 cardFactorial ofRealEqOne MvPolynomialTotalDegreeCondition_2 SmoothHypersurfacesImpl)
+open OptimalSubvarieties.PolynomialBounds (IBImpl aevalIdentity_14 matrixInProof_208 cardFactorial ofRealEqOne MvPolynomialTotalDegreeCondition_2 IntCoeffBounded)
 variable {g r : ℕ}
 variable {g₀ g₁ : ℕ}
 

@@ -108,7 +108,7 @@ private lemma logLeOne : Real.log 2 ≤ 1 := by
   have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
   linarith
 
-private lemma abcStatementLeLog_6 {ι : Type*} (s : Finset ι) (f : ι → F) (c : ℝ)
+private lemma ht_sum_le_card_mul {ι : Type*} (s : Finset ι) (f : ι → F) (c : ℝ)
     (hf : ∀ x ∈ s, ht (f x) ≤ c) : ht (∑ x ∈ s, f x) ≤ s.card * (c + 1) := by
   classical
   induction s using Finset.induction_on with
@@ -131,7 +131,7 @@ private lemma derivativeLeAdd (p : F[X]) {e : ℕ} {H : ℝ} (hH : 0 ≤ H) (hp 
       push_cast
       ring
     rw [hsum]
-    refine (abcStatementLeLog_6 _ _ H fun _ _ => hph _).trans ?_
+    refine (ht_sum_le_card_mul _ _ H fun _ _ => hph _).trans ?_
     rw [Finset.card_range]
     have : ((k + 1 : ℕ) : ℝ) ≤ e := by exact_mod_cast hk
     nlinarith

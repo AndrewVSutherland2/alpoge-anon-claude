@@ -6,7 +6,7 @@ import P.PointedCurveHeights.RootDifferenceHeights.PosOfDvdOfPosInjective
 import P.PointedCurveHeights.RootDifferenceHeights.HcoefHdisc
 import P.PointedCurveHeights.RootDifferenceHeights.MaxMapZero
 
-namespace Arithmetic.MilnorWood.CurvesImpl
+namespace Arithmetic.MilnorWood.SuperellipticBounds
 
 theorem filterInProof_2 : BirationalData where
   finitePlace_8 := oneBoundSubset
@@ -17,4 +17,4 @@ theorem filterInProof_2 : BirationalData where
   finitePlace_13 := eqZeroOrPos_4
   finitePlace_15 := maxMapZero
 
-end Arithmetic.MilnorWood.CurvesImpl
+end Arithmetic.MilnorWood.SuperellipticBounds

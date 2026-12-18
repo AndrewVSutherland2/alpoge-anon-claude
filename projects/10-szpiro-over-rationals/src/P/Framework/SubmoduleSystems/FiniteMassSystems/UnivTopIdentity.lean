@@ -19,7 +19,7 @@ theorem uIdentity_22 (U : M.Sub Unit) : U.pow Unit = U :=
 def detEqFromCols (T : J → M.Sub ι) : M.Sub (ι × Unit × J) := (Sub.pi T).comap (selImpl R fun p : ι × J => (p.1, (), p.2))
 
 theorem iffIffSubSub {T : J → M.Sub ι} {x} : x ∈ (detEqFromCols T).1 ↔ ∀ j, (fun i => x (i, (), j)) ∈ (T j).1 :=
-  comapSubmoduleIff_2.trans submoduleSystemIff
+  comapIff_2.trans submoduleSystemIff
 
 theorem subGt_2 (S T : J → M.Sub ι) : detEqFromCols S ⊓ detEqFromCols T = detEqFromCols fun j => S j ⊓ T j :=
   Sub.ext fun x => by simp only [subMatrixEq, Submodule.mem_inf, iffIffSubSub, forall_and]

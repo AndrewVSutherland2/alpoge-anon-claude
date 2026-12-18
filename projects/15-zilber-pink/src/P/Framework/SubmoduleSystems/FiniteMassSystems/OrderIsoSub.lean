@@ -44,7 +44,7 @@ theorem subIdentity_7 (t : Matrix κ ι ℚ) (S : (M.sNeMass A B h hfin).Sub ι)
 
 theorem comapIdentity_8 (t : Matrix κ ι ℚ) (S : (M.sNeMass A B h hfin).Sub κ) :
     aevalEqZero_3 (S.comap t : (M.sNeMass A B h hfin).Sub ι) = (aevalEqZero_3 S).comap t ⊓ A.pow ι :=
-  (up ι).symm_apply_eq.2 (by rw [CompleteMeasuredSubmoduleSystem.liftIdentity_6, OrderIso.map_inf, comapSubmoduleIdentity_17, liftIdentity_13, powLeAdd_3])
+  (up ι).symm_apply_eq.2 (by rw [CompleteMeasuredSubmoduleSystem.liftIdentity_6, OrderIso.map_inf, comapIdentity_17, liftIdentity_13, powLeAdd_3])
 
 theorem leIffLeLiftIdentityLe_2 (T : (M.sNeMass A B h hfin).Sub ι) : B.pow ι ≤ aevalEqZero_3 T :=
   aboveEqLow (ι := ι) (hfin := hfin) ▸ (up ι).symm.monotone (CompleteMeasuredSubmoduleSystem.liftIff.2 bot_le)

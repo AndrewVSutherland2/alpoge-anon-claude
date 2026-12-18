@@ -175,7 +175,7 @@ theorem iffAlgebraMapUnfoldVAdd (hC : CardInjectiveSupportMonomialPrimes) (P : P
 
 theorem affineHeightBound_14 (k : SchemeBranchSmoothCurveIntegralData) (prodEqZero : UnderRingsCentreRedData) {t : Ω} (ht : ElimInrCondition L t) (hg : 2 ≤ genusImpl Ω F) {ρ r : ℕ}
     (E : Ext Ω F ρ r) (hc : ValuationSubringValuationIdentity L t E.X E.l E.k) (P : PlaceImpl Ω F) :
-    (E.k : ℝ) ≤ affineHeightImpl L (fun q : E.l => q.1) t P := by
+    (E.k : ℝ) ≤ heightAt L (fun q : E.l => q.1) t P := by
   have hC := k.aevalEqAlgebraMap
   have aevalEqZero := k.meanInProof ht
   have hz := P.evalIdentity_6 hC.ratFunc_3
@@ -324,7 +324,7 @@ theorem affineHeightBound_14 (k : SchemeBranchSmoothCurveIntegralData) (prodEqZe
   have e4 := aevalEqZero.vInProof.smul (3 : ℝ) _ hμs
   simp only [Pi.add_def, Pi.sub_def] at e1 e2
   rw [e1, e2, e3Impl, e4, hTm, hMatrixBound_2] at hmono
-  unfold affineHeightImpl
+  unfold heightAt
   nlinarith
 
 end AlgebraMapFinrankCondition_2

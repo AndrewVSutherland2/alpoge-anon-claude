@@ -23,18 +23,18 @@ def PrimeSubfieldCondition_19 : Prop := ∀ (p : ℕ) [Fact p.Prime] (r s l m : 
   P ∈ submoduleInProof_14 p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) m (r ^ 2) l ((8 * (m + 1) ^ 2 : ℕ) : ℝ) s →
   ∃ Pt : idealMvPowerSeries (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (arithmeticInProof_2 r m),
     ev (p := p) (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (depInProof 2 (m + 1)) (aevalIdentityCoeffGt p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) r m) P =
-      (grpOver_2 p _ r m LtImpl.coeffGt * grpOver_2 p _ r m LtImpl.eighthPowerDifference) ^ submoduleUniv_2 r s l m * Pt ∧
+      (grpOver_2 p _ r m LtImpl.coeffGt * grpOver_2 p _ r m LtImpl.equivPerm_2) ^ submoduleUniv_2 r s l m * Pt ∧
     Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 {LtImpl.aevalEqCoeff}) ((submoduleInProof_26 m * (l + s) : ℕ) : ℝ) ∧
     Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 {LtImpl.b0Impl}) ((submoduleInProof_26 m * (l + s) : ℕ) : ℝ) ∧
     Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 {LtImpl.coeffGt}) ((submoduleInProof_26 m * (l + 2 * s * r) : ℕ) : ℝ) ∧
-    Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 {LtImpl.eighthPowerDifference}) ((submoduleInProof_26 m * (l + 2 * s * r) : ℕ) : ℝ) ∧
-    Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.eighthPowerDifference}ᶜ)) 0
+    Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 {LtImpl.equivPerm_2}) ((submoduleInProof_26 m * (l + 2 * s * r) : ℕ) : ℝ) ∧
+    Pt ∈ submoduleDep p (arithmeticInProof_2 r m) _ (valuationLtOne_2 ({LtImpl.aevalEqCoeff, LtImpl.b0Impl, LtImpl.coeffGt, LtImpl.equivPerm_2}ᶜ)) 0
 
 def PrimeSubfieldCondition_24 : Prop := ∀ (p : ℕ) [Fact p.Prime] (r s l m k : ℕ) (P : idealMvPowerSeries (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (depInProof 2 (m + 1)))
   (Pt : idealMvPowerSeries (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (arithmeticInProof_2 r m)), 2 ≤ r → 2 * s + 1 ≤ l → r ^ 2 < p → submoduleUniv_3 r s l m ≤ k →
   P ∈ submoduleInProof_14 p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) m (r ^ 2) l ((8 * (m + 1) ^ 2 : ℕ) : ℝ) s →
   ev (p := p) (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) (depInProof 2 (m + 1)) (aevalIdentityCoeffGt p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) r m) P =
-      (grpOver_2 p _ r m LtImpl.coeffGt * grpOver_2 p _ r m LtImpl.eighthPowerDifference) ^ submoduleUniv_2 r s l m * Pt →
+      (grpOver_2 p _ r m LtImpl.coeffGt * grpOver_2 p _ r m LtImpl.equivPerm_2) ^ submoduleUniv_2 r s l m * Pt →
   Pt ∈ (Submodule.span (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) {grpOver_2 p _ r m LtImpl.maxLeRange ^ (submoduleInProof_26 m * (l - (2 * s + 1)))} ⊔
     submoduleInProof_76 p (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p) r m k) * submoduleDep p (arithmeticInProof_2 r m) _ 1 (submoduleUniv_3 r s l m)
 

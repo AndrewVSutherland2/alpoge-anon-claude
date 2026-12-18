@@ -160,7 +160,7 @@ theorem neZeroBound_4 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition
       refine le_trans ?_ hQz
       refine mul_le_mul_of_nonneg_right ?_ (by positivity)
       exact (le_abs_self _).trans (abs_pow sc.Y sc.n).le
-    exact hF w sc _ hCardEqBy_6 hHIdentity hS.isDedekindDomainNeIsIntegral.fderivEqElim hS.hExistsCongrBound_2 _ Q
+    exact hF w sc _ hCardEqBy_6 hHIdentity hS.scales.fderivEqElim hS.hExistsCongrBound_2 _ Q
       ⟨hst.1, hst.2.1, hst.2.2.1, fun k hk => hst.2.2.2 k (le_trans hS.natAbsLeSubgroup hk)⟩ hon hle1 hPowBound_79 hLogEqBy_297
 
 end ArtinLSeries.Base.SubringMatrixCondition_2.LeRpowInvIffOfPosMPosTheory

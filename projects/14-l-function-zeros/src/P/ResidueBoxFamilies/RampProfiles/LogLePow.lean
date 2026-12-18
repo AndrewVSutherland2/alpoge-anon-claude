@@ -67,7 +67,7 @@ theorem logLePow_71 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
       Real.log Q₀ ≤ U - C * sc.n - c * Real.log sc.T + 5 * Real.log sc.T →
     ∀ J₀ : ∀ α : σ₀ × Fin (r + 1), w.AtTopMeasureCondition sc Q₀ ((matrixInProof_103 r (g α.1) α.2).of_applyInProof h η),
       Le (zMod_2 (Q := fun _ : σ₀ × Fin (r + 1) => Q₀) (q := fun _ => q'))
-        (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+        (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl)
         (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair)
         ((C * δ + C * r ^ 2 * o + Θ ^ (-A)) * Real.sqrt (Fintype.card (σ₀ × Fin (r + 1)))) := by
   obtain ⟨k1InProof, hP0⟩ := PowLeHqTheory.existsCardLog_3 hH
@@ -130,8 +130,8 @@ theorem logLePow_71 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
   have hr0 : (10 * r : ℝ≥0) ≠ 0 := by
     have : (1 : ℝ≥0) ≤ r := by exact_mod_cast h1r
     positivity
-  have h3 : CondSuccCondition (((FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).smul (10 * r : ℝ≥0)).smul (10 * r : ℝ≥0)⁻¹)
-      (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := by
+  have h3 : CondSuccCondition (((FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).smul (10 * r : ℝ≥0)).smul (10 * r : ℝ≥0)⁻¹)
+      (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) 0 := by
     intro X hX
     show dist ((10 * r : ℝ≥0)⁻¹ • ((10 * r : ℝ≥0) • _)) _ ≤ 0
     rw [smul_smul, inv_mul_cancel₀ hr0, one_smul, dist_self]

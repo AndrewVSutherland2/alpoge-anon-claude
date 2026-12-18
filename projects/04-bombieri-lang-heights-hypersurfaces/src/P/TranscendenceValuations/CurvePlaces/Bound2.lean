@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 import P.TranscendenceValuations.CurvePlaces.Quantitative2
 import P.TranscendenceValuations.CurvePlaces.LeAddRightOfLeAck
 import P.TranscendenceValuations.BoundedComplexityLifts.KIdeal

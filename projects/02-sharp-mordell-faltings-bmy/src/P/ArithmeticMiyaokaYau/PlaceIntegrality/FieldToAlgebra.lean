@@ -53,7 +53,7 @@ theorem fieldToAlgebra : SchemeSmoothCurveCondition_2 := by
   have hd : d ≠ 0 := by
     intro h0; rw [h0, Derivation.zero_apply] at hdt; exact zero_ne_one hdt
   obtain ⟨n', B, θ, ch, hA⟩ := pderivInProof_11 F C O ν d hONeTop hd fieldInProof_16
-  have logHeightInProof_9 := (interCondition_5.uniformMordellCountSharpEqRoot F C).1
+  have logHeightInProof_9 := (interCondition_5.functionFieldGenusAndPoints F C).1
   exact hCA F C.field logHeightInProof_9 K X d hcongInProof_4.2 ⟨t, ht⟩ hXD n P l O n' ν B θ ch hg hPowEqMapMul toSInProof hA
 
 end Arithmetic.Parshin.ConeFintypeDecEqLabelData

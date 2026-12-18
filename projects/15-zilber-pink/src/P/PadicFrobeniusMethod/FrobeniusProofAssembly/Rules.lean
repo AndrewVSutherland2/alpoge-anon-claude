@@ -172,7 +172,7 @@ theorem continuousAtGtOfReal {n : ℕ} {R : Type} [CommRing R] {g x : FlipCondit
   rw [← Matrix.coe_units_inv]
   exact h.units_inv_left
 
-theorem selPara (para : CommuteToSubringCondition) (depGtSubring : SubmoduleCondition_22) (grp : AddSubgroupMatrixCondition) (red : SubmoduleIsHomogeneousCondition) (natIdealIdentity : SubringFinrankIdentityCondition) (selGrp : RelativeInequalityAtSubringCondition) (rat : MvPolynomialAnalyticOnNhdCondition) (logPos_2 : CardNcardCondition_2) : IntermediateFieldMatrixCondition_2 :=
+theorem selPara (para : CommuteToSubringCondition) (depGtSubring : SubmoduleCondition_22) (grp : AddSubgroupMatrixCondition) (red : SubmoduleIsHomogeneousCondition) (natIdealIdentity : SubringFinrankIdentityCondition) (selGrp : PresentedInChartSubringCondition) (rat : MvPolynomialAnalyticOnNhdCondition) (logPos_2 : CardNcardCondition_2) : IntermediateFieldMatrixCondition_2 :=
     fun D C g selImpl => by
   obtain ⟨c0, -, para⟩ := para g.tosubmoduleInProof_7
   obtain ⟨c1, -, grp⟩ := grp D C g selImpl

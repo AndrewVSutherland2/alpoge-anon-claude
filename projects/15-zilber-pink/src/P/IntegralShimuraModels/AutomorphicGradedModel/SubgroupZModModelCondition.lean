@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.LieSubmoduleSubmoduleCondition_2
 open Matrix PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.IntegralExpansions PureShimura.HeckeFrobenius
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ContainsSpecialLinearImpl isAlgebraicIff algebraicIndependentEqZero HasDerivAtCondition subfieldInProof_2 MvPolynomialIsHomogeneousCondition_4)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv IsAdaptedMaximalAbelian isAlgebraicIff algebraicIndependentEqZero HasDerivAtCondition subfieldInProof_2 MvPolynomialIsHomogeneousCondition_4)
 
 section
 variable {T : subgroupInProof} (m : T.AlgebraicNumbersMatrixIntermediate) (V : ValuationSubring ℂ) (q : ℕ)
@@ -55,7 +55,7 @@ def MatCondition_4 : Prop := FinrankValuationConditionCondition → cardOnePoint
 
 def submoduleInProof_44 (D : Dt) (p M : ℕ) (δ : FlipCondition D.n ℚ) : Set (FlipCondition D.n ℚ) :=
   {β | DenEqvCondition D D p β ∧ Eqv p M β 1 ∧ ∃ d η η', d.Coprime p ∧ DenEqvCondition D D d η ∧ DenEqvCondition D D d η' ∧ β * η = η' * δ}
-def SubringSubmoduleCondition_3 : Prop := ∀ D c 𝔱 M, ContainsSpecialLinearImpl D c 𝔱 → 0 < M → 3 ∣ M → FiniteDimensionalValuationSubring fun p v => ∀ δ, PrimrecPrimrecRelCondition v c 𝔱 δ → δ ∈ submoduleInProof_44 D p M δ ∧
+def SubringSubmoduleCondition_3 : Prop := ∀ D c 𝔱 M, IsAdaptedMaximalAbelian D c 𝔱 → 0 < M → 3 ∣ M → FiniteDimensionalValuationSubring fun p v => ∀ δ, PrimrecPrimrecRelCondition v c 𝔱 δ → δ ∈ submoduleInProof_44 D p M δ ∧
   ∃ S : Finset (FlipCondition D.n ℚ), S.card < 2 * p ^ complexDimension D.L D.y₀ ∧ ∀ β ∈ submoduleInProof_44 D p M δ, ∃ t ∈ S, t ∈ submoduleInProof_44 D p M δ ∧ ∃ γ ∈ D.subMembership M, β = t * isAlgebraicIff γ.1
 def ValuationSubringPrimeCondition_2 : Prop := ∀ (p : ℕ) (V : ValuationSubring ℂ), p.Prime → V.valuation p < 1 → ∃ σ, IsAlgebraicCoeffCondition V p σ
 def SubgroupZModLamCondition : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData), expAevalIdentity fun _ v => ∀ d α y, DenEqvCondition D D d α → MvPolynomialIsHomogeneousCondition_4 v C y → MvPolynomialIsHomogeneousCondition_4 v C (algebraicIndependentEqZero α y)

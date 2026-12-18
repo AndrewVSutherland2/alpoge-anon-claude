@@ -18,7 +18,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PairMemDomUpperData
@@ -148,7 +148,7 @@ theorem spanUnivSqrt {sc : UltrafilterTendstoAtTopRepData} {β : L ≃ₐ[ℚ] L
     have h3 : dist (w.derivationInProof.lNeCard P sc.n a E) (boxSum Finset.univ fun α => w.polynomialIdentity P ((J α).Y (X α))) ≤
         N * sc.e := by
       calc dist (w.derivationInProof.lNeCard P sc.n a E) (boxSum Finset.univ fun α => w.polynomialIdentity P ((J α).Y (X α)))
-          ≤ ∑ α ∈ Finset.univ, dist (w.derivationInProof.coneImpl P sc.n (a α) (E α)) (w.polynomialIdentity P ((J α).Y (X α))) :=
+          ≤ ∑ α ∈ Finset.univ, dist (w.derivationInProof.localDigitFiltration P sc.n (a α) (E α)) (w.polynomialIdentity P ((J α).Y (X α))) :=
             distBound_7 _ _ _
         _ ≤ ∑ _α ∈ (Finset.univ : Finset σ), sc.e := Finset.sum_le_sum fun α _ => by
             exact (dist_comm _ _).trans_le (hCardEqStep α (Finset.mem_univ α) (E α) (hIs α))
@@ -200,4 +200,4 @@ theorem spanUnivSqrt {sc : UltrafilterTendstoAtTopRepData} {β : L ≃ₐ[ℚ] L
 
 end PairMemDomUpperData
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

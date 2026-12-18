@@ -11,10 +11,10 @@ theorem valueNeZero_10 {E : Type} [Field E] (x : E) : (![x, 1] : Fin 2 → E) �
   simpa using congrFun h 1
 
 theorem arithmeticActionDistinct_4 {K : Type} [Field K] [NumberField K] {de : ℕ} (f : ProjectiveLineEndomorphism K de)
-    (hNeInProof : ∀ v : Fin 2 → K, v ≠ 0 → f.arithmeticActionImpl v ≠ 0)
-    (hmul : ∀ v : Fin 2 → K, v ≠ 0 → mvPolynomialInProof_2.hvImpl f (f.arithmeticActionImpl v) = de * mvPolynomialInProof_2.hvImpl f v) :
+    (hNeInProof : ∀ v : Fin 2 → K, v ≠ 0 → f.evalVec v ≠ 0)
+    (hmul : ∀ v : Fin 2 → K, v ≠ 0 → mvPolynomialInProof_2.hvImpl f (f.evalVec v) = de * mvPolynomialInProof_2.hvImpl f v) :
     ∀ (i : ℕ) (v : Fin 2 → K), v ≠ 0 →
-      f.arithmeticActionImpl^[i] v ≠ 0 ∧ mvPolynomialInProof_2.hvImpl f (f.arithmeticActionImpl^[i] v) = (de : ℝ) ^ i * mvPolynomialInProof_2.hvImpl f v := by
+      f.evalVec^[i] v ≠ 0 ∧ mvPolynomialInProof_2.hvImpl f (f.evalVec^[i] v) = (de : ℝ) ^ i * mvPolynomialInProof_2.hvImpl f v := by
   intro i
   induction i with
   | zero => intro v hvImpl; simp [hvImpl]
@@ -26,9 +26,9 @@ theorem arithmeticActionDistinct_4 {K : Type} [Field K] [NumberField K] {de : �
 
 theorem mvPolynomialBound_20 (sizeInProof : mvPolynomialInProof_2.NumberFieldValuationCondition_2) (modelInProof_3 : mvPolynomialInProof_2.NumberFieldLogHeightCondition_2) {K : Type} [Field K] [NumberField K] {de : ℕ}
     (hde : 2 ≤ de) (f : ProjectiveLineEndomorphism K de) (fEqFinrank V : ℝ)
-    (hNeInProof : ∀ v : Fin 2 → K, v ≠ 0 → f.arithmeticActionImpl v ≠ 0)
+    (hNeInProof : ∀ v : Fin 2 → K, v ≠ 0 → f.evalVec v ≠ 0)
     (h3 : ∀ v : Fin 2 → K, v ≠ 0 → 0 ≤ mvPolynomialInProof_2.hvImpl f v ∧ |mvPolynomialInProof_2.hvImpl f v - logHeight v| ≤ fEqFinrank * mvPolynomialInProof_2.logHeightLeFinrank_2 f ∧
-      mvPolynomialInProof_2.hvImpl f (f.arithmeticActionImpl v) = de * mvPolynomialInProof_2.hvImpl f v)
+      mvPolynomialInProof_2.hvImpl f (f.evalVec v) = de * mvPolynomialInProof_2.hvImpl f v)
     (hV : 4 * fEqFinrank * mvPolynomialInProof_2.logHeightLeFinrank_2 f ≤ V) (i : ℕ) (hi : 1 ≤ i) :
     TruncCarrier V (de ^ i) {x : K | ((de ^ i : ℕ) : ℝ) * mvPolynomialInProof_2.hvImpl f ![x, 1] ≤ V} := by
   obtain ⟨g, hg⟩ := sizeInProof K de i f
@@ -71,9 +71,9 @@ theorem mvPolynomialInProof_538 (m0 : mvPolynomialInProof_2.modelInProof_2) (max
   obtain ⟨fEqFinrank, hC3, h3⟩ := maxLeMaxRightMap de hde
   refine ⟨4 * fEqFinrank, by linarith, ?_⟩
   have fac : ∀ (K : Type) [Field K] [NumberField K] (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K), v ≠ 0 →
-      0 ≤ mvPolynomialInProof_2.hvImpl f v ∧ |mvPolynomialInProof_2.hvImpl f v - logHeight v| ≤ fEqFinrank * mvPolynomialInProof_2.logHeightLeFinrank_2 f ∧ mvPolynomialInProof_2.hvImpl f (f.arithmeticActionImpl v) = de * mvPolynomialInProof_2.hvImpl f v :=
+      0 ≤ mvPolynomialInProof_2.hvImpl f v ∧ |mvPolynomialInProof_2.hvImpl f v - logHeight v| ≤ fEqFinrank * mvPolynomialInProof_2.logHeightLeFinrank_2 f ∧ mvPolynomialInProof_2.hvImpl f (f.evalVec v) = de * mvPolynomialInProof_2.hvImpl f v :=
     fun K _ _ f v hvImpl => ⟨(h3 K f v hvImpl).2.1, (h3 K f v hvImpl).2.2.1, (h3 K f v hvImpl).2.2.2.1⟩
-  have hNeInProof : ∀ (K : Type) [Field K] (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K), v ≠ 0 → f.arithmeticActionImpl v ≠ 0 :=
+  have hNeInProof : ∀ (K : Type) [Field K] (f : ProjectiveLineEndomorphism K de) (v : Fin 2 → K), v ≠ 0 → f.evalVec v ≠ 0 :=
     fun K _ f => (m0 K de f).2.2.2.2.2.2.2.1
   have hMvPolynomialEqBy_16 : ∀ (K : Type) [Field K] [NumberField K] (f : ProjectiveLineEndomorphism K de), 0 ≤ mvPolynomialInProof_2.logHeightLeFinrank_2 f := by
     intro K _ _ f
@@ -157,7 +157,7 @@ theorem mvPolynomialInProof_538 (m0 : mvPolynomialInProof_2.modelInProof_2) (max
     rw [mvPolynomialSubring] at hvv hitImpl
     obtain ⟨c, hc, hcvImpl⟩ := hitImpl J
     have hB : (![(mvPolynomialInProof_2.existsDifferentiableOnMetric g'.F).eval (s x), (mvPolynomialInProof_2.existsDifferentiableOnMetric g'.G).eval (s x)] : Fin 2 → L) =
-        c • fun i => s (f.arithmeticActionImpl^[J] ![x, 1] i) := by
+        c • fun i => s (f.evalVec^[J] ![x, 1] i) := by
       rw [← hArithmeticActionIdentity_4, hg', hcvImpl]
     have hb1 := congrFun hB 1
     have hb0Impl := congrFun hB 0
@@ -166,7 +166,7 @@ theorem mvPolynomialInProof_538 (m0 : mvPolynomialInProof_2.modelInProof_2) (max
     · show (mvPolynomialInProof_2.existsDifferentiableOnMetric g'.G).eval (s x) ≠ 0
       rw [hb1]
       exact mul_ne_zero hc ((_root_.map_ne_zero s).mpr hx1)
-    · show s (f.arithmeticActionImpl^[J] ![x, 1] 0 / f.arithmeticActionImpl^[J] ![x, 1] 1) =
+    · show s (f.evalVec^[J] ![x, 1] 0 / f.evalVec^[J] ![x, 1] 1) =
         (mvPolynomialInProof_2.existsDifferentiableOnMetric g'.F).eval (s x) / (mvPolynomialInProof_2.existsDifferentiableOnMetric g'.G).eval (s x)
       rw [hb0Impl, hb1, map_div₀, mul_div_mul_left _ _ hc]
     · show (P.E : ℝ) * P.s₀ * mvPolynomialInProof_2.hvImpl g ![s x, 1] ≤ U * finrank ℚ L

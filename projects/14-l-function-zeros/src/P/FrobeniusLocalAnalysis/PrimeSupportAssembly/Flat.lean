@@ -18,12 +18,12 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 set_option maxHeartbeats 800000 in
 theorem flat :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       (∀ p : R.supp, ∀ b : Fin subalgebraInProof.I,
         (R.L' p).LocalResolutionDataNatSumLeFlatData subalgebraInProof.a₀ (fun k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b} => R.S k.1) subalgebraInProof.sc.n ⌈subalgebraInProof.x ^ (a + 3)⌉₊) := by
   intro β₀ A a K₀ Q cH
-  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 primitiveElementConstantImpl c B => ?_⟩
+  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 argumentInProof_152 c B => ?_⟩
   refine ⟨max 8 (15 + 3 * ((a + 12) * cH + 10 * (a + 8))), fun subalgebraInProof R hx p b => ?_⟩
   have hSubalgebraEqPowNonneg : 8 ≤ subalgebraInProof.x := le_trans (le_max_left _ _) hx
   have hxC : 15 + 3 * ((a + 12) * cH + 10 * (a + 8)) ≤ subalgebraInProof.x := le_trans (le_max_right _ _) hx
@@ -53,9 +53,9 @@ theorem flat :
     rw [Real.log_exp] at h2
     exact h2
   have hT : (1 : ℝ) ≤ subalgebraInProof.sc.T ^ c := one_le_pow₀ (by linarith [subalgebraInProof.sc.tEqLeSelfPowLe])
-  have hh : 1 ≤ subalgebraInProof.h := hT.trans subalgebraInProof.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh : 1 ≤ subalgebraInProof.h := hT.trans subalgebraInProof.scales.hPowLeH
   have ha₀ : 0 < subalgebraInProof.a₀ := mul_pos (by linarith) hx0
-  have hn : subalgebraInProof.x ≤ (subalgebraInProof.sc.n : ℝ) := by rw [subalgebraInProof.isDedekindDomainNeIsIntegral.n_eq]; exact Nat.le_ceil _
+  have hn : subalgebraInProof.x ≤ (subalgebraInProof.sc.n : ℝ) := by rw [subalgebraInProof.scales.n_eq]; exact Nat.le_ceil _
   have hnm : ∀ ν τ u, polyInProof subalgebraInProof.η (fun j => (subalgebraInProof.ψ ν τ j : ℝ)) (subalgebraInProof.start ν) u ≠ 0 →
       (subalgebraInProof.start ν : ℝ) * subalgebraInProof.η ≤ u ∧ u < subalgebraInProof.start ν * subalgebraInProof.η + β₀ ∧ ∃ j, subalgebraInProof.ψ ν τ j ≠ 0 :=
     fun ν τ u h => LeEdivIffMulLeIteCondEqFalseTheory.scalarColumnImageNeZero hη (fun j hj => subalgebraInProof.ψ_zero ν τ j hj) h

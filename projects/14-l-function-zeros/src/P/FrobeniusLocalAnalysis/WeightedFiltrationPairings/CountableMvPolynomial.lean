@@ -126,7 +126,7 @@ theorem instConjActToConjAct {z t M e D₁ D₂ : ℝ} {κ k : ℕ} (hz : 100 �
 end MulTsubAddTsubCancelRightTheory
 
 open MulTsubAddTsubCancelRightTheory in
-theorem distBound_223 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem distBound_223 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
     ∀ t : ℝ≥0, 1 ≤ t → (t : ℝ) ≤ E.Z ^ κ →
       dist (E.S.polynomialIdentity F.spanUniv_3 ⊞₂ t • E.S.polynomialIdentity F.p)
           ((1 + t) • E.S.polynomialIdentity (E.ℛ.fractionRingAlgebraMap ((t / (1 + t)) • F.polynomialMvPolynomial) F.q F.X ⊞₂

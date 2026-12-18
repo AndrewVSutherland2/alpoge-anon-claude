@@ -13,7 +13,7 @@ namespace ArtinLSeries.RpowPosOfPosNEqTheory
 open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
-variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl : ℕ}
+variable {β₀ A a : ℝ} {c : ℕ} {B : ℝ} {subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B} {K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 : ℕ}
 
 theorem logLeSubalgebra (hx : 1 ≤ subalgebraInProof.x) (ν : Fin subalgebraInProof.N) (τ : L ≃ₐ[ℚ] L) :
     ∫ u in (0 : ℝ)..Real.log subalgebraInProof.x,

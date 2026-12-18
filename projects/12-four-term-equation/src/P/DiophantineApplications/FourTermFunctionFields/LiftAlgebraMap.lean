@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermFunctionFields
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 open Equiv
 
 namespace baseHbase_2
@@ -207,7 +207,7 @@ theorem liftAlgebraMap_5 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra 
       algebraMap_mem' := fun c b hb => algebraMapLeOne_31 (hplImpl b hb) c }
   have hR : ∀ g, g ∈ R ↔ ∀ b ∈ P, (A.H s.1).u b g ≤ 1 := fun g => Iff.rfl
   have algebraMapInProof_163 : ∀ x ∈ R, S.δ d x ∈ R := fun x hx b hb => by
-    rw [hδ]; exact (A.H s.1).fueterPolyaConjectureStatement s.2 b x (hP b hb).1 (hx b hb)
+    rw [hδ]; exact (A.H s.1).map_le_one s.2 b x (hP b hb).1 (hx b hb)
   have h2 : (2 : F) = algebraMap (PadicAlgCl p) F 2 := (map_ofNat _ 2).symm
   have hAddNeZero_3 : (2 : F) ∈ R := by rw [h2]; exact R.algebraMap_mem 2
   have hPadicAlgCl_15 : (2 : F)⁻¹ ∈ R := fun b hb => by

@@ -21,7 +21,7 @@ theorem artinLSeriesLocalResolutionData_13 {E : LocalResolutionData L} {m r : �
   intro q q' _ _ X X' h1 h2 h3 h4 h5
   exact (h q q' X X' h1 h2 h3 h4 h5).trans hδ
 
-theorem localResolutionDataLeIco (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem localResolutionDataLeIco (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       E.S.b F.B (E.S.isUnitIffEval F.univErase_2) - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b F.EffectiveFormInjectiveCondition (E.S.isUnitIffEval (E.icoInProof F.σ F.r F.X.submoduleExpIdentity_2)) := by
   intro k

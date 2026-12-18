@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ArtinLSeries
+public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ShiftedStepProfile
 public import P.GaloisPrimeEstimates.ModulusChanges.SpanUniv
 public import P.GaloisPrimeEstimates.ModulusChanges.TotalDegree
 public import P.GaloisReductionEstimates.UniformModularVariables.SpanUnivIdentity
@@ -19,7 +19,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.PowLePowOfLeOneAddLeAddThreeTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 namespace ClsPrimesCondition
 
@@ -27,20 +27,20 @@ theorem distIdentity_52 (v : ZeroFreeHalfPlane.PairMemDomUpperData) {P : Nat.Pri
     [DecidableEq σ] [Fintype τ] [DecidableEq τ] (a : σ × τ → ℕ → ℝ → ℝ≥0) (ha : ∀ i, MeasurableCondition n (a i))
     (E : σ × τ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) (hE : IsUniformLocal fun o i => E i o) :
     v.lNeCard P n a E =
-      boxSum Finset.univ fun α => boxSum Finset.univ fun β => v.coneImpl P n (a (α, β)) (E (α, β)) := by
+      boxSum Finset.univ fun α => boxSum Finset.univ fun β => v.localDigitFiltration P n (a (α, β)) (E (α, β)) := by
   haveI : NeZero ((P : ℕ) ^ n) := ⟨pow_ne_zero n P.prop.ne_zero⟩
   have hHyx := evalAddMonoidHomZMod hE
   obtain ⟨K, hK, hmem, -⟩ := matrixConditionMembership (cardZModGt hE) (x := fun i => spanRange (v.sys P h7) n (a i) (E i))
     fun i => ⟨(ZeroFreeHalfPlane.Cone.spanRange_4 (v.sys P h7) (ha i)).isCentered _ (hHyx i),
       (ZeroFreeHalfPlane.Cone.spanRange_4 (v.sys P h7) (ha i)).eqv.aevalEqU (hHyx i)⟩
   have hc : ∀ (b : ℕ → ℝ → ℝ≥0) (F : MixedSampleSpace → ZMod ((P : ℕ) ^ n)),
-      v.coneImpl P n b F = (v.core P).evalEqZero_2 (spanRange (v.sys P h7) n b F) := fun b F => by
-    rw [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos h7]
+      v.localDigitFiltration P n b F = (v.core P).evalEqZero_2 (spanRange (v.sys P h7) n b F) := fun b F => by
+    rw [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos h7]
   have e1 := ZeroFreeHalfPlane.Core.spanIdentity_10 (v.core P) Finset.univ (fun i => spanRange (v.sys P h7) n (a i) (E i))
   have e3Impl := ZeroFreeHalfPlane.Core.spanIdentity_10 (v.core P) Finset.univ
     (fun α => boxSum Finset.univ fun β => spanRange (v.sys P h7) n (a (α, β)) (E (α, β)))
   have e2 : ∀ α, (v.core P).evalEqZero_2 (boxSum Finset.univ fun β => spanRange (v.sys P h7) n (a (α, β)) (E (α, β))) =
-      boxSum Finset.univ fun β => v.coneImpl P n (a (α, β)) (E (α, β)) := fun α => by
+      boxSum Finset.univ fun β => v.localDigitFiltration P n (a (α, β)) (E (α, β)) := fun α => by
     rw [ZeroFreeHalfPlane.Core.spanIdentity_10]; simp only [hc]
   calc v.lNeCard P n a E = (v.core P).evalEqZero_2 (boxSum Finset.univ fun i => spanRange (v.sys P h7) n (a i) (E i)) := by
         rw [e1]; simp only [ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard, hc]
@@ -105,12 +105,12 @@ theorem zModBound_29 {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRe
     obtain ⟨h1, h2⟩ := w.spanGtDist Finset.univ (N := N₁) (by rw [hRpowNonneg_4]; exact Finset.card_univ.le) hN₁
       (fun τ' => (J α τ').Y (X α)) (fun _ => 1) sc.ω hIn (R₀ := sc.G) (B₀ := sc.G) (e₀ := S⁻¹ ^ 4)
       (e₁ := S⁻¹ ^ 3) (S := S₁) (fun τ' _ => ((J α τ').topInProof_2 _ (hXLeExp α)).eNNRealLeBall)
-      (fun τ' _ => ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w ((J α τ').approx _ (hXLeExp α)) le_rfl le_rfl he₀)
+      (fun τ' _ => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w ((J α τ').approx _ (hXLeExp α)) le_rfl le_rfl he₀)
       (fun _ _ => le_rfl) (by linarith) (by linarith) (by positivity)
       (pow_le_one₀ (by positivity) hu1) (by positivity) hS₁ cardInProof_133
     simp only [one_smul] at h1 h2
     exact ⟨h1, h2⟩
-  have hcen := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.submoduleMatrixGtSpanUniv_2 w J X hXLeExp
+  have hcen := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.submoduleMatrixGtSpanUniv_2 w J X hXLeExp
   obtain ⟨hA, hC⟩ := w.spanGtDist Finset.univ (N := N₂) (Finset.card_univ.le.trans hSpectralNormIdentity) hN₂
     (fun α => w.pderivIdentity (J α) (X α)) (fun _ => 1) sc.ω hIn (R₀ := 2 * S₁) (B₀ := B₁) (e₀ := e₂)
     (e₁ := S⁻¹ ^ 3) (S := S₂) (fun α _ => (hcen.1 α).2.eNNRealLeBall) (fun α _ => (step1Impl α).1)
@@ -118,7 +118,7 @@ theorem zModBound_29 {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRe
   simp only [one_smul] at hA hC
   obtain ⟨hdist, hSmoothHypersurfacesEqIdx, finsuppSingle_53⟩ := DivInvEqMulPowLePowOfLeOneTheory.sqrtBound_3 (m := (Fintype.card σ : ℝ)) (e := sc.e) hS
     (by exact_mod_cast hN₁) (by exact_mod_cast hN₂) (by positivity) (by exact_mod_cast hSpectralNormIdentity) hM he0.le hPowBound_106
-  obtain ⟨y, hy, distInProof_13⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hA hR hB finsuppSingle_53
+  obtain ⟨y, hy, distInProof_13⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hA hR hB finsuppSingle_53
   refine ⟨y, hy, distInProof_13, ?_⟩
   have hCardEqStep := TotalDegreeRegularCondition.inductionOnEmptyMem sc.ω (Finset.univ : Finset (σ × (L ≃ₐ[ℚ] L))) (fun _ => sc.e) _
     (fun i _ => (J i.1 i.2).names (X i.1) (hXLeExp i.1))
@@ -148,23 +148,23 @@ theorem zModBound_29 {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRe
       (le_of_eq ?_))
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   have hinImpl : ∀ α, dist (boxSum Finset.univ fun τ' => w.polynomialIdentity P ((J α τ').Y (X α)))
-      (boxSum Finset.univ fun τ' => w.derivationInProof.coneImpl P sc.n (a α τ') (E (α, τ'))) ≤ N₁ * sc.e := fun α => by
+      (boxSum Finset.univ fun τ' => w.derivationInProof.localDigitFiltration P sc.n (a α τ') (E (α, τ'))) ≤ N₁ * sc.e := fun α => by
     refine (distBound_7 _ _ _).trans ((Finset.sum_le_sum fun τ' _ =>
       hSumMemRange (α, τ') (Finset.mem_univ _) (E (α, τ')) (hIs α τ')).trans (le_of_eq ?_))
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hRpowNonneg_4]
   have hD3EqAdd : dist (boxSum Finset.univ fun α => boxSum Finset.univ fun τ' => w.polynomialIdentity P ((J α τ').Y (X α)))
-      (boxSum Finset.univ fun α => boxSum Finset.univ fun τ' => w.derivationInProof.coneImpl P sc.n (a α τ') (E (α, τ'))) ≤
+      (boxSum Finset.univ fun α => boxSum Finset.univ fun τ' => w.derivationInProof.localDigitFiltration P sc.n (a α τ') (E (α, τ'))) ≤
       Fintype.card σ * (N₁ * sc.e) := by
     refine (distBound_7 _ _ _).trans ((Finset.sum_le_sum fun α _ => hinImpl α).trans (le_of_eq ?_))
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   rw [hflatImpl]
   calc dist (w.polynomialIdentity P (w.spanUniv_8 J X))
-        (boxSum Finset.univ fun α => boxSum Finset.univ fun τ' => w.derivationInProof.coneImpl P sc.n (a α τ') (E (α, τ')))
+        (boxSum Finset.univ fun α => boxSum Finset.univ fun τ' => w.derivationInProof.localDigitFiltration P sc.n (a α τ') (E (α, τ')))
       ≤ dist (w.polynomialIdentity P (w.spanUniv_8 J X)) (boxSum Finset.univ fun α => w.polynomialIdentity P (w.pderivIdentity (J α) (X α))) +
           dist (boxSum Finset.univ fun α => w.polynomialIdentity P (w.pderivIdentity (J α) (X α)))
             (boxSum Finset.univ fun α => boxSum Finset.univ fun τ' => w.polynomialIdentity P ((J α τ').Y (X α))) +
           dist (boxSum Finset.univ fun α => boxSum Finset.univ fun τ' => w.polynomialIdentity P ((J α τ').Y (X α)))
-            (boxSum Finset.univ fun α => boxSum Finset.univ fun τ' => w.derivationInProof.coneImpl P sc.n (a α τ') (E (α, τ'))) :=
+            (boxSum Finset.univ fun α => boxSum Finset.univ fun τ' => w.derivationInProof.localDigitFiltration P sc.n (a α τ') (E (α, τ'))) :=
         dist_triangle4 _ _ _ _
     _ ≤ (20 * N₂ * e₂ + S⁻¹ ^ 3) + Fintype.card σ * (e₂ + S⁻¹ ^ 3) + Fintype.card σ * (N₁ * sc.e) :=
         add_le_add_three hPc hd2Impl hD3EqAdd

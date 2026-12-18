@@ -18,13 +18,13 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 namespace ScMulDivCancelRightTheory
 
 theorem subalgebraBound_12 :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     subalgebraInProof.x ^ a ≤ R.Z ∧
       subalgebraInProof.x ^ (-A) * Real.sqrt subalgebraInProof.N + subalgebraInProof.N * (R.sc'.e * R.sc'.T ^ 2) ≤
         2 * subalgebraInProof.x ^ (-12 : ℝ) * Real.sqrt (subalgebraInProof.x * subalgebraInProof.I) := by
   intro β₀ A a K₀ Q cH
-  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 primitiveElementConstantImpl c B => ⟨1, fun subalgebraInProof R hx => ?_⟩⟩
+  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 argumentInProof_152 c B => ⟨1, fun subalgebraInProof R hx => ?_⟩⟩
   have hx1 : (1 : ℝ) ≤ subalgebraInProof.x := hx
   have hx0 : (0 : ℝ) < subalgebraInProof.x := by linarith
   have ha := R.hANonneg

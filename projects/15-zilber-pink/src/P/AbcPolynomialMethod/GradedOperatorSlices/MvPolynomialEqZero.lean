@@ -118,7 +118,7 @@ private theorem cellBound_2 (P : IdealIndRenameBindData) {E F : Set (subringInPr
   exacts [.inl ⟨h ⟨e, g⟩, m⟩, .inr ⟨m, g⟩]
 
 private def etaleLam (P : IdealIndRenameBindData) (E : Set (subringInProof B)) : (X.FlipCondition P).toSubmoduleSystem.subalgebraEnd :=
-  SumMapRangeIndexPolyTheory.arithmeticActionImpl (X.diffSdiffSubsetLe P) (X.e E)
+  SumMapRangeIndexPolyTheory.subquotientEnd (X.diffSdiffSubsetLe P) (X.e E)
 
 private theorem subEqCell_2 (P : IdealIndRenameBindData) {E : Set (subringInProof B)} (hE : MeasurableSet E) :
     Sub.subInProof_3 (X.etaleLam P E) ⊤ = X.algebraicIndependentEqZero P (X.C.cell E) := by
@@ -244,8 +244,8 @@ private def matrixMembership (P : IdealIndRenameBindData) (D : ℕ) : Subalgebra
   total := X.sumEqOne_7 P D
 
 private theorem matrixMembershipEqArithmeticAction (P : IdealIndRenameBindData) (D : ℕ) (h : B → ℕ) :
-    (X.matrixMembership P D).π h = SumMapRangeIndexPolyTheory.arithmeticActionImpl (X.diffSdiffSubsetLe P) (X.e (maxIdentity (p := p) D (subMembership p P D h))) :=
-  congrArg (SumMapRangeIndexPolyTheory.arithmeticActionImpl (X.diffSdiffSubsetLe P) ∘ X.e) (subMembershipMemSingletonIffEq P D h)
+    (X.matrixMembership P D).π h = SumMapRangeIndexPolyTheory.subquotientEnd (X.diffSdiffSubsetLe P) (X.e (maxIdentity (p := p) D (subMembership p P D h))) :=
+  congrArg (SumMapRangeIndexPolyTheory.subquotientEnd (X.diffSdiffSubsetLe P) ∘ X.e) (subMembershipMemSingletonIffEq P D h)
 
 private theorem matrixMembershipEqCell (P : IdealIndRenameBindData) (D : ℕ) (H : Set (B → ℕ)) :
     (X.matrixMembership P D).intermediateFieldGt H = X.algebraicIndependentEqZero P (X.C.cell (ringHomBound p P D H)) := by
@@ -260,7 +260,7 @@ private theorem matrixMembershipEqCell (P : IdealIndRenameBindData) (D : ℕ) (H
 private theorem existsCommuteStab (P : IdealIndRenameBindData) {D : ℕ} {F : WittCoordinatePolynomials.Pt p B (intermediateFieldAlgebraicClosure p) → Ω.toSubmoduleSystem.subalgebraEnd}
     (hF : X.SubalgebraEndSupportCondition D F) (keep : ∀ ξ, F ξ ∈ subalgebraSubalgebraEnd (X.submoduleMatrix_5 P) (X.M P)) :
     ∃ co : WittCoordinatePolynomials.ProjectiveVarietiesCondition (elimInrDep j) →₀ (X.FlipCondition P).toSubmoduleSystem.subalgebraEnd,
-      (∀ ξ, SumMapRangeIndexPolyTheory.arithmeticActionImpl (X.diffSdiffSubsetLe P) (F ξ) = idealSpan co ξ) ∧
+      (∀ ξ, SumMapRangeIndexPolyTheory.subquotientEnd (X.diffSdiffSubsetLe P) (F ξ) = idealSpan co ξ) ∧
       ∀ I h h', (X.matrixMembership P D).π h' * co I * (X.matrixMembership P D).π h ≠ 0 →
         ∀ β, h' β * p ^ j β = h β * p ^ j β + WittCoordinatePolynomials.mapDomainEqDegree p I β := by
   refine SumMapRangeIndexPolyTheory.toRingHomIdentity (X.matrixMembership P D) _ _ fun h h' => ?_
@@ -269,7 +269,7 @@ private theorem existsCommuteStab (P : IdealIndRenameBindData) {D : ℕ} {F : Wi
   have m : ∀ I, co I ∈ subalgebraSubalgebraEnd (X.submoduleMatrix_5 P) (X.M P) := SumMapRangeIndexPolyTheory.rangeNonneg co
     (subalgebraSubalgebraEnd _ _).toSubmodule fun ξ => by
       rw [← hvImpl, Subalgebra.mem_toSubmodule]; exact mul_mem (mul_mem (matrixIdentity_5 _) (keep ξ)) (matrixIdentity_5 _)
-  refine ⟨co.mapRange (SumMapRangeIndexPolyTheory.arithmeticActionImpl (X.diffSdiffSubsetLe P)) SumMapRangeIndexPolyTheory.arithmeticActionEqZero,
+  refine ⟨co.mapRange (SumMapRangeIndexPolyTheory.subquotientEnd (X.diffSdiffSubsetLe P)) SumMapRangeIndexPolyTheory.arithmeticActionEqZero,
     fun I hI β => ?_, fun ξ => ?_⟩
   · have := hw I (Finsupp.support_mapRange hI) β; simp only [subMembership] at this
     zify; linear_combination (-1 : ℤ) * this
@@ -317,7 +317,7 @@ private theorem matrixMembershipEqZero (ξ ε : WittCoordinatePolynomials.Pt p B
   have w : ((u.U ε)⁻¹ * (u.U ξ)⁻¹ * u.U (ξ + ε)).1 ∈ subalgebraSubalgebraEnd (X.submoduleMatrix_5 P) (X.M P) := by
     simpa only [Units.val_mul] using mul_mem (mul_mem (u.detDistinct P ε) (u.detDistinct P ξ)) (u.fMembershipMem P _)
   have : ((u.detDistinct_7 P ε)⁻¹ * (u.detDistinct_7 P ξ)⁻¹ * u.detDistinct_7 P (ξ + ε)).1 =
-      SumMapRangeIndexPolyTheory.arithmeticActionImpl (X.diffSdiffSubsetLe P) ((u.U ε)⁻¹ * (u.U ξ)⁻¹ * u.U (ξ + ε)).1 := by
+      SumMapRangeIndexPolyTheory.subquotientEnd (X.diffSdiffSubsetLe P) ((u.U ε)⁻¹ * (u.U ξ)⁻¹ * u.U (ξ + ε)).1 := by
     simp only [Units.val_mul]
     rw [SumMapRangeIndexPolyTheory.arithmeticActionIdentity (mul_mem (u.detDistinct P ε) (u.detDistinct P ξ)) (u.fMembershipMem P _),
       SumMapRangeIndexPolyTheory.arithmeticActionIdentity (u.detDistinct P ε) (u.detDistinct P ξ)]; rfl
@@ -335,7 +335,7 @@ theorem primeLeIcc {X : MatrixMvPolynomialMatrixZeroLocus p Ω j κ} {D c : ℕ}
   obtain ⟨co, hcoImpl, hh⟩ := X.existsCommuteStab P u.poly (u.fMembershipMem P)
   obtain ⟨optionEquivLeftCoeff, hIdealEqTop_4, hh'⟩ := X.existsCommuteStab P u.hGt_5 (u.detDistinct P)
   exact ⟨⟨X.matrixMembership P D, u.detDistinct_7 P, Units.ext ((congrArg (fun v : Ω.toSubmoduleSystem.subalgebraEndˣ =>
-      SumMapRangeIndexPolyTheory.arithmeticActionImpl (X.diffSdiffSubsetLe P) v.1) u.zero).trans SumMapRangeIndexPolyTheory.arithmeticActionEqEval), co, optionEquivLeftCoeff, hcoImpl, hIdealEqTop_4,
+      SumMapRangeIndexPolyTheory.subquotientEnd (X.diffSdiffSubsetLe P) v.1) u.zero).trans SumMapRangeIndexPolyTheory.arithmeticActionEqEval), co, optionEquivLeftCoeff, hcoImpl, hIdealEqTop_4,
     fun I h h' ne => ne.elim (hh I h h') (hh' I h h'), u.matrixMembershipEqZero P⟩,
     X.matrixMembershipEqCell P D, fun ξ S hS => SumMapRangeIndexPolyTheory.arithmeticActionIdentity_49 (u.fMembershipMem P ξ) hS⟩
 

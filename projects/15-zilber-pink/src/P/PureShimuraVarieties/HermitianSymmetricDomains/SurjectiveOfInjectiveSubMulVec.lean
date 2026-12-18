@@ -75,7 +75,7 @@ theorem lieInProof_3 : Lie.PtsBijOnCondition := fun n L J h => by
   have u : mvPolynomialInProof_6 L (comapIdentity J) fun k => B k j := (comapIdentityIdentity_2 D J ▸ (iffMvPolynomialComapIdentity (D := D) h).2 (funext fun k => by
     rw [Dt.ofRealIdentity_2, comapIdentityEqOfRealHom]; exact congrFun₂ f.2.1 k j) :)
   have := (iffMvPolynomialComapIdentity (yMemPts t1)).1 ((congrArg (· *ᵥ _) (comapIdentityIdentity_2 D _)).trans
-    ((mvPolynomialInProof_6.statement_eq_proof_type (comapIdentity_5 (yMemPts t1)) (a.cbImpl i (comapIdentity_5 h)) (comapIdentityIdentity_2 D _ ▸ t2 :) _).2 (a.up i u)))
+    ((mvPolynomialInProof_6.iff_of_sub_mem (comapIdentity_5 (yMemPts t1)) (a.cbImpl i (comapIdentity_5 h)) (comapIdentityIdentity_2 D _ ▸ t2 :) _).2 (a.up i u)))
   rw [Dt.ofRealIdentity_2, comapIdentityEqOfRealHom] at this
   exact congrFun this k
 

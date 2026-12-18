@@ -1,12 +1,12 @@
 module
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedFiltration
 public import P.LocalDegreesAtPrimes.FinrankAndSaturationBounds.SumEqPrimes
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.StepBound
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.PullEqFam
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SupportMonomialEq
-import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TendstoCofinite
+import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapEqBot3
 import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SIdentity
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TruncComapEq
 
@@ -32,9 +32,9 @@ def supportMonomialData_11 (D : BinaryForms.Data M k) (v : Fin k) : BinaryForms.
   R := fun _ => D.R v
   int := fun _ => D.int v
 
-theorem comapSubmoduleIdentity_94 (D : BinaryForms.Data M k) (v : Fin k) (N : ℕ) :
+theorem comapIdentity_94 (D : BinaryForms.Data M k) (v : Fin k) (N : ℕ) :
     (supportMonomialData_11 D v).sections N = (mulEqPrime (D.z v) (D.R v)).comap (matrixInProof_66 (D.g v) (2 * D.R v) N) := by
-  rw [Data.comapSubmoduleIdentity_11]
+  rw [Data.comapIdentity_11]
   show (⨅ _ : Fin 1, (mulEqPrime (D.z v) (D.R v)).comap (matrixInProof_66 (D.g v) (2 * D.R v) N)) = _
   exact iInf_const
 
@@ -72,7 +72,7 @@ theorem multisetIdentity_6 (D : BinaryForms.Data M k) (v : Fin k) (r : Multiset 
       rw [matrixIdentity_30, eIdentity_2 _ (by have := ZeroFreeHalfPlane.natDegreeLeMultiset D r; omega), aevalEqEvalEval]
       rfl
     rw [Multiset.card_cons, ← add_assoc, hmul, ← SubmoduleSystem.Sub.comapEqV,
-      (supportMonomialData_11 D v).comapSubmoduleIdentity_5 (matrixLinearCombination D hw), ih']
+      (supportMonomialData_11 D v).comapIdentity_5 (matrixLinearCombination D hw), ih']
 
 theorem addBound_543 (D : BinaryForms.Data M k) {e N : ℕ} {m : Multiset (Fin k)} (he : e ≤ N + Multiset.card m)
     (r : Multiset (Fin k)) : ZeroFreeHalfPlane.subInProof_77 D e m N ≤ ZeroFreeHalfPlane.subInProof_77 D e (m + r) N := by
@@ -160,7 +160,7 @@ theorem addEqMatrixZMod_5 (D : BinaryForms.Data M k) {e : ℕ} (he : e ≤ 2 * D
     · simp only [BinaryForms.Data.natDegreeNeEval] at h ⊢
       linear_combination -h
   have hC : (ZeroFreeHalfPlane.subInProof_77 D e m (N + 1)).comap (linearMulMatrix p.2 (-p.1) N) = ZeroFreeHalfPlane.subInProof_77 D e m N :=
-    ZeroFreeHalfPlane.comapSubmoduleIdentity_25 D (α := p.2) (β := -p.1) hq (by omega)
+    ZeroFreeHalfPlane.comapIdentity_25 D (α := p.2) (β := -p.1) hq (by omega)
   have hNeInProof : (p.2, -p.1) ≠ (0 : K × K) := by
     intro h
     have h1 := congrArg Prod.fst h
@@ -169,9 +169,9 @@ theorem addEqMatrixZMod_5 (D : BinaryForms.Data M k) {e : ℕ} (he : e ≤ 2 * D
     exact hp.1 (Prod.ext h2 h1)
   have hkerImpl : ZeroFreeHalfPlane.subInProof_77 D e m (N + 1) ⊓ SubmoduleSystem.Sub.comap (monomialRow p (N + 1)) ⊥ =
       (ZeroFreeHalfPlane.subInProof_77 D e m N).map (linearMulMatrix p.2 (-p.1) N) := by
-    rw [submoduleSystemSub_2 hp.1 N, inf_comm, ← SubmoduleSystem.Sub.comapSubmoduleEqSub, hC]
+    rw [submoduleSystemSub_2 hp.1 N, inf_comm, ← SubmoduleSystem.Sub.comapEqSub, hC]
   have hinj : FiniteMassSubmoduleSystem.rank ((ZeroFreeHalfPlane.subInProof_77 D e m N).map (linearMulMatrix p.2 (-p.1) N)) = FiniteMassSubmoduleSystem.rank (ZeroFreeHalfPlane.subInProof_77 D e m N) := by
-    rw [FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (linearMulMatrix p.2 (-p.1) N) (ZeroFreeHalfPlane.subInProof_77 D e m N), ValCastSuccValSuccTheory.comapSubmoduleEqBot_3 hNeInProof N,
+    rw [FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (linearMulMatrix p.2 (-p.1) N) (ZeroFreeHalfPlane.subInProof_77 D e m N), ValCastSuccValSuccTheory.comapEqBot_3 hNeInProof N,
       inf_bot_eq, FiniteMassSubmoduleSystem.rank_bot, add_zero]
   rw [FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (monomialRow p (N + 1)) (ZeroFreeHalfPlane.subInProof_77 D e m (N + 1)), hkerImpl, hinj,
     supportMonomialIdentity_6 D he hm hp (by omega), D.matrixZModIdentity_5 hp e]
@@ -236,7 +236,7 @@ theorem isSaturatedLeMultiset {A : ArithmeticGaussianGeometry} {k : ℕ} (E : Su
               (polyMulMatrix (ZeroFreeHalfPlane.matrixMatrixProd E.toData m) (n + Multiset.card sumMemSubmodule_2)
                 (n + Multiset.card sumMemSubmodule_2 + Multiset.card m)) :=
             SubmoduleSystem.Sub.monotoneSetoid _ ((E.famLe (by omega)).trans (leIInfIInfLeLe E.toData v _))
-        _ = _ := by rw [multisetIdentity_6 E.toData v m hvm, comapSubmoduleIdentity_94]
+        _ = _ := by rw [multisetIdentity_6 E.toData v m hvm, comapIdentity_94]
     have logHeightInProof_9 : ZeroFreeHalfPlane.subInProof_77 E.toData e m (n + Multiset.card sumMemSubmodule_2) ≤
         ZeroFreeHalfPlane.subInProof_77 E.toData e m' (n + Multiset.card sumMemSubmodule_2) := addBound_543 E.toData (by omega) _
     have hH : E.saturatedHullFamily e n = (ZeroFreeHalfPlane.subInProof_77 E.toData e m' (n + Multiset.card sumMemSubmodule_2)).comap
@@ -245,12 +245,12 @@ theorem isSaturatedLeMultiset {A : ArithmeticGaussianGeometry} {k : ℕ} (E : Su
     have hY : (E.saturatedHullFamily e n).map (polyMulMatrix (ZeroFreeHalfPlane.matrixMatrixProd E.toData sumMemSubmodule_2) n (n + Multiset.card sumMemSubmodule_2)) ≤
         ZeroFreeHalfPlane.subInProof_77 E.toData e m' (n + Multiset.card sumMemSubmodule_2) := by
       rw [hH]
-      exact SubmoduleSystem.Sub.comapSubmoduleLeB _ _
+      exact SubmoduleSystem.Sub.comapLeB _ _
     have hClosedBallMembership_2 : (E.saturatedHullFamily e n).map (polyMulMatrix (ZeroFreeHalfPlane.matrixMatrixProd E.toData sumMemSubmodule_2) n (n + Multiset.card sumMemSubmodule_2)) ⊓
           (mulEqPrime (E.z v) (E.R v)).comap (matrixInProof_66 (E.g v) (2 * E.R v) (n + Multiset.card sumMemSubmodule_2)) =
         (E.saturatedHullFamily e n ⊓ (mulEqPrime (E.z v) (E.R v)).comap (matrixInProof_66 (E.g v) (2 * E.R v) n)).map
           (polyMulMatrix (ZeroFreeHalfPlane.matrixMatrixProd E.toData sumMemSubmodule_2) n (n + Multiset.card sumMemSubmodule_2)) := by
-      rw [← SubmoduleSystem.Sub.comapSubmoduleIdentity_2, ← comapSubmoduleIdentity_94, ← comapSubmoduleIdentity_94, multisetIdentity_6 E.toData v sumMemSubmodule_2 hVrEqExp n]
+      rw [← SubmoduleSystem.Sub.comapIdentity_2, ← comapIdentity_94, ← comapIdentity_94, multisetIdentity_6 E.toData v sumMemSubmodule_2 hVrEqExp n]
     have hFamGt_2 := FiniteMassSubmoduleSystem.rank_sup_add_rank_inf (ZeroFreeHalfPlane.subInProof_77 E.toData e m' (n + Multiset.card sumMemSubmodule_2))
       ((mulEqPrime (E.z v) (E.R v)).comap (matrixInProof_66 (E.g v) (2 * E.R v) (n + Multiset.card sumMemSubmodule_2)))
     have hAddIdentityIdentity_14 := FiniteMassSubmoduleSystem.rank_sup_add_rank_inf

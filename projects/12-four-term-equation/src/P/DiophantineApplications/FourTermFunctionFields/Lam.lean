@@ -2,7 +2,7 @@ import P.DiophantineApplications.DirectionalValuations.DirRatFunc
 
 noncomputable section
 namespace Arithmetic.LevelSeven
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Equiv
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Equiv
 
 section
 variable {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
@@ -91,7 +91,7 @@ def PrimrecSuccMaxCondition_2 : Prop := LieRingLieAlgebraCondition fun {K _} _ _
 def PderivDivisibilityCountCondition : Prop := SubmonoidEndCondition_3 fun {_ _} _ _ _ {D _} u S Θ => (∀ x, DirPrimrecSuccCondition u (S x) Θ) ∨
   (pderivDivisibility D u ≠ 0 ∧ D (pderivDivisibility D u ^ 4 / (∏ i, u i) ^ 3) = 0 ∧ ∀ x, (S x).finsuppStrictBound 2 ^ 7 < Θ)
 def SubmonoidEndEdgeCondition : Prop := SubmonoidEndCondition_3 fun u S Θ => ¬ ∀ x, DirPrimrecSuccCondition u (S x) Θ
-def CountImpl : Prop := submonoidEnd_2 fun {K _} _ _ _ D u => PairSpaceCondition D → PlacePrimrecSuccCondition K u (fun _ e => e = 0 ∨ 7 ≤ e) → pderivDivisibility D u ≠ 0 →
+def OrderSumDvdEight : Prop := submonoidEnd_2 fun {K _} _ _ _ D u => PairSpaceCondition D → PlacePrimrecSuccCondition K u (fun _ e => e = 0 ∨ 7 ≤ e) → pderivDivisibility D u ≠ 0 →
   D (pderivDivisibility D u ^ 4 / (∏ i, u i) ^ 3) = 0 → ∀ v, PlaceImpl K v → (∃ t, primrecSucc (v t) = 1) →
     ∑ i, valuationIdentity v u i ∣ 8 ∨ ∀ i, valuationIdentity v u i = 0
 
@@ -99,6 +99,6 @@ def PermConditionValConditionCondition : Prop := PermCondition → NumberFieldMv
 def ValCondition_4 : Prop := placeMax → PrimCondition → ENNRealOfRealCondition
 def MaxConditionCountCondition : Prop := MaxCondition_40 → PrimrecSuccMaxCondition_2 → PderivDivisibilityCountCondition
 def PlaceMaxCondition_5 : Prop := MatrixPrimrecSuccCondition → MaxMatrixMatrixCondition → MaxMatrixMatrixCondition_2 → PrimrecSuccMaxCondition_2 → SubmonoidEndEdgeCondition
-def ModelConditionCondition_14 : Prop := ENNRealOfRealCondition → PderivDivisibilityCountCondition → SubmonoidEndEdgeCondition → CountImpl → SubmonoidEndBaseConditionCondition_2 ∧ SubmonoidEndBaseConditionCondition_3
+def ModelConditionCondition_14 : Prop := ENNRealOfRealCondition → PderivDivisibilityCountCondition → SubmonoidEndEdgeCondition → OrderSumDvdEight → SubmonoidEndBaseConditionCondition_2 ∧ SubmonoidEndBaseConditionCondition_3
 
 end Arithmetic.LevelSeven

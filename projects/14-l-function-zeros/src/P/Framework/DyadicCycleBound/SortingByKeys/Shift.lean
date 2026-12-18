@@ -3,7 +3,7 @@ public import P.Framework.DyadicCycleBound.SortingByKeys.Sorted
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -46,11 +46,11 @@ def shift (e : J ≃ Fin n) (m : ℕ) (ι : ℕ → zMod T) : J ⊕ J' → zMod 
 lemma distBoundLeRange (e : J ≃ Fin n) {m : ℕ} (hm : 0 < m) (ι : ℕ → zMod T) (c : zMod T × J → Option (Fin b) → F)
     (k : zMod T → J → Option (Fin b) → F) (φ : zMod T → J → Option (J ⊕ J'))
     (hφ : ∀ g, MatrixAlgCondition (k g) (fun a => c (g, a)) (φ g)) (hk : ∀ g, SCondition e (k g)) (γ : Fin b → F) (g : zMod T) :
-    m * distBound_5 (fun s => rangeEqD (addGtCard (shift e m ι) φ) c (g, s) = arithmeticActionImpl γ) ≤
-      ∑ j ∈ range m, distBound_5 (k (g - ι j) · = arithmeticActionImpl γ) + m * m := by
+    m * distBound_5 (fun s => rangeEqD (addGtCard (shift e m ι) φ) c (g, s) = optionElimOne γ) ≤
+      ∑ j ∈ range m, distBound_5 (k (g - ι j) · = optionElimOne γ) + m * m := by
   have hΨ : PlaceCondition_4 (addGtCard (shift e m ι) φ) := PlaceCondition_4.addGtCard fun g => (hφ g).inj
-  have sub : (univ.filter fun s => rangeEqD (addGtCard (shift e m ι) φ) c (g, s) = arithmeticActionImpl γ) ⊆
-      (range m).biUnion fun j => univ.filter fun s => k (g - ι j) s = arithmeticActionImpl γ ∧ (e s : ℕ) % m = j := by
+  have sub : (univ.filter fun s => rangeEqD (addGtCard (shift e m ι) φ) c (g, s) = optionElimOne γ) ⊆
+      (range m).biUnion fun j => univ.filter fun s => k (g - ι j) s = optionElimOne γ ∧ (e s : ℕ) % m = j := by
     intro s hs
     simp only [mem_filter, mem_univ, true_and] at hs
     have h1 : rangeEqD (addGtCard (shift e m ι) φ) c (g, s) none = 1 := by rw [hs]; rfl
@@ -63,11 +63,11 @@ lemma distBoundLeRange (e : J ≃ Fin n) {m : ℕ} (hm : 0 < m) (ι : ℕ → zM
     simp only [mem_biUnion, mem_range, mem_filter, mem_univ, true_and]
     refine ⟨(e s : ℕ) % m, Nat.mod_lt _ hm, ?_, rfl⟩
     rw [← hPrimrecSuccIdentity, ← hkeyImpl, ← hs, hc]
-  calc m * distBound_5 (fun s => rangeEqD (addGtCard (shift e m ι) φ) c (g, s) = arithmeticActionImpl γ)
-      ≤ m * ∑ j ∈ range m, distBound_5 (fun s => k (g - ι j) s = arithmeticActionImpl γ ∧ (e s : ℕ) % m = j) :=
+  calc m * distBound_5 (fun s => rangeEqD (addGtCard (shift e m ι) φ) c (g, s) = optionElimOne γ)
+      ≤ m * ∑ j ∈ range m, distBound_5 (fun s => k (g - ι j) s = optionElimOne γ ∧ (e s : ℕ) % m = j) :=
         Nat.mul_le_mul_left _ (by unfold distBound_5; convert (card_le_card sub).trans card_biUnion_le)
-    _ = ∑ j ∈ range m, m * distBound_5 (fun s => k (g - ι j) s = arithmeticActionImpl γ ∧ (e s : ℕ) % m = j) := mul_sum _ _ _
-    _ ≤ ∑ j ∈ range m, (distBound_5 (k (g - ι j) · = arithmeticActionImpl γ) + m) := sum_le_sum fun j _ => (hk _).injectiveGt _ _ _
+    _ = ∑ j ∈ range m, m * distBound_5 (fun s => k (g - ι j) s = optionElimOne γ ∧ (e s : ℕ) % m = j) := mul_sum _ _ _
+    _ ≤ ∑ j ∈ range m, (distBound_5 (k (g - ι j) · = optionElimOne γ) + m) := sum_le_sum fun j _ => (hk _).injectiveGt _ _ _
     _ = _ := by rw [sum_add_distrib, sum_const, card_range, smul_eq_mul]
 
 lemma addBound_162 {G : Type} [Fintype G] [AddCommGroup G] {m₁ m₂ p : ℕ} (h₁ : 0 < m₁) (h₂ : 0 < m₂) (ι₁ ι₂ : ℕ → G)
@@ -105,4 +105,4 @@ lemma iIdentity_2 {T₁ T₂ : ℕ} (h : T₁ + T₂ = T) : ∃ ι₁ ι₂ : �
   exact ⟨by rw [← kIdentity hi, e1, kIdentity hi'], by rw [← kIdentity hj, e2, kIdentity hj']⟩
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

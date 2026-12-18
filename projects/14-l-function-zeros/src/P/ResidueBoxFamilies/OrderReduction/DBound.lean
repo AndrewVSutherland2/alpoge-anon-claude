@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.DistLeRangeIoi
 
 @[expose] public section
@@ -12,7 +12,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+namespace ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -312,7 +312,7 @@ theorem dBound_6 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} 
     obtain ⟨Jm⟩ := hM.1 Q hLogEqLeTrans_3 hLogIdentity_142
     obtain ⟨hMinGt, hPowEqOne⟩ := hM.2 (q α) (hzcImpl α) (by linarith [hLogLeU α])
     exact ResidueFamilyEstimates.distLeRangeIoi hQq hLogLePow_11 hT lab_2 Jb Jm hPowEqOne (s.good α) (hζ' α) hX
-  have hpi := CondSuccCondition.productSubmodules (F := fun α => (s.ζ α).toFamImpl) (F' := fun α => (ζ' α).toFamImpl) valuationAlgebraMap_5
+  have hpi := CondSuccCondition.pi (F := fun α => (s.ζ α).toFamImpl) (F' := fun α => (ζ' α).toFamImpl) valuationAlgebraMap_5
   have hd : ∀ α, 0 ≤ ResidueFamilyEstimates.rangeIoi_14 sc.n (ofApply h η P α) (ofApply h η P' α) := fun α =>
     rangeIoiNonneg_6 (hP α) (hP' α) h η sc.n
   have hValueNonneg_22 : 0 ≤ Real.sqrt (2 / sc.T + ResidueFamilyEstimates.oneInProof sc 2 ^ 2 / 50) := Real.sqrt_nonneg _
@@ -323,12 +323,12 @@ theorem dBound_6 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} 
   have h1 := s.isOpenMemTarget X hX
   have h2 := hpi X hX
   have hM0Impl : 0 ≤ Real.sqrt (Fintype.card σ) := Real.sqrt_nonneg _
-  calc dist (s.y.Y X) ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y X)
-      ≤ dist (s.y.Y X) ((FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y X) +
-        dist ((FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl).Y X) ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y X) :=
+  calc dist (s.y.Y X) ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y X)
+      ≤ dist (s.y.Y X) ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y X) +
+        dist ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y X) ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y X) :=
         dist_triangle _ _ _
     _ ≤ ε * Real.sqrt (Fintype.card σ) + (ddImpl + Real.sqrt (2 / sc.T + ResidueFamilyEstimates.oneInProof sc 2 ^ 2 / 50)) *
         Real.sqrt (Fintype.card σ) := add_le_add h1 (h2.trans hsq)
     _ ≤ (ε + ddImpl + o₁ sc) * Real.sqrt (Fintype.card σ) := by nlinarith
 
-end ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+end ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData

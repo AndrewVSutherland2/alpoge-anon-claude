@@ -145,7 +145,7 @@ theorem spanUnivBound_4 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionDa
     have := (h1 E hE1 (ν := Fin F.M) (μ := Empty) F.m (fun _ => a) (fun _ => F.q₁) F.elimInProof_4 (fun _ => Unit)
       (fun _ _ => ()) (fun _ => 1) (fun _ => 1) (by simpa using hM) (by simpa using hZ0) (fun _ => ha) hBoundedDegreeIdentity
       (fun j => j.elim) (fun j => j.elim) (fun _ => le_rfl) (fun j => j.elim)).1
-    simpa [Finset.univ_eq_empty, ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory.HconeSysTheory.LeDivSelfNonemptyOfSumNeZeroTheory.spanEqZero_13, one_smul] using this
+    simpa [Finset.univ_eq_empty, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory.HconeSysTheory.LeDivSelfNonemptyOfSumNeZeroTheory.spanEqZero_13, one_smul] using this
   have hfix : ∀ a : MeasurableBddAboveCarrier L, E.MatrixPosCardBitsData F.m a F.q₁ →
       IsFixedByStabilizer (fun ω j => F.elimInProof_4 j ω) (boxSum Finset.univ fun j => E.ℛ.fractionRingAlgebraMap a F.q₁ (F.elimInProof_4 j)) := fun a ha =>
     QuantitativeNeZeroSubmoduleDepthData.submoduleMatrixGtSpan hXs _ (fun j => E.ℛ.topInProof_2 (F.elimInProof_4 j) (powDvdIdeal ha) ha.2.2.2.2 (hBoundedDegreeIdentity j))

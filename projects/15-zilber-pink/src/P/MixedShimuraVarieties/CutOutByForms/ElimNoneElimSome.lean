@@ -4,13 +4,13 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.matrixInProof_45
 open SiegelModularVarieties Matrix MvPolynomial MixedSiegelBounds
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E MvPolynomialEvalCondition_5 SubfieldWittVectorCondition Le polynomialIdentity_2 integralBoundEqMin rBound monotoneNatOfLeSuccXBoundLe addIdentity_3)
+open SiegelOptimalBounds (IsLarge E MvPolynomialEvalCondition_5 SubfieldWittVectorCondition Le polynomialIdentity_2 integralBoundEqMin rBound monotoneNatOfLeSuccXBoundLe addIdentity_3)
 open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 
 attribute [local irreducible] OptimalSubvarieties.co SiegelOptimalBounds.E
-variable (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0Impl : F.IdealMvPolynomialCondition_11) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {j M M' R v : ℕ} (hAckBound : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (hM : 0 < M') (submoduleInProof_8 : OffMonoBaseVarTData g r M' (univFilter_2 g M'))
+variable (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0Impl : F.IdealMvPolynomialCondition_11) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {j M M' R v : ℕ} (hAckBound : SiegelOptimalBounds.IsLarge R) (hM : 0 < M') (submoduleInProof_8 : OffMonoBaseVarTData g r M' (univFilter_2 g M'))
   (eq : InlInrCondition_4 g r M' R) (c0 : 8 * M' ^ 2 ≤ R) {π : Fin j → elimAddCases (g * j) (r * j) M' → elimAddCases g r M'}
   (hπ : ∀ p : Fin j → Pt (g + r), (∀ i, p i ∈ detEqUniv g r) →
     fromBlocksIdentity j p ∈ detEqUniv (g * j) (r * j) ∧ ∀ k, co M' (fromBlocksIdentity j p) k = ∏ i, co M' (p i) (π i k))
@@ -58,17 +58,17 @@ theorem elim {δ R₀ : ℕ} {V : Set (Pt (g + r))} {W : Set (Pt (g * j + r * j)
   refine absurd ?_ (valuationSubringInProof_2 p' (fun i => ⟨(g2 _ (h2 i).1 _ (invNeZeroDivEqInvMul_2 _ (n0 i))).2 fun F hF => ?_, n0 i⟩)
     ((hMulLeMulOfNonnegRightIdentity_2 _ (hπ p' fun i => (h2 i).1).1 _ (pr h2)).2 fun F hF => ?_))
   · refine Eq.subst (motive := fun y : Fin j × Fin v → ℂ => AlgebraicIndependent K y) (funext fun x => ?_) h1
-    have key := (h3 _ (SmoothHypersurfacesImpl.intermediateFieldGt ((MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (Sum.inl (Sum.inr x))).mono (by omega))
+    have key := (h3 _ (IntPolyFunOfSize.intermediateFieldGt ((MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (Sum.inl (Sum.inr x))).mono (by omega))
       ((MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (Sum.inr (Sum.inr (x.1, ι (I x.2))))).mono (by omega)) (by omega)))
     simp only [mulEqDiagonal, Sum.elim_inl, Sum.elim_inr, Option.elim_some, Option.elim_none] at key
     exact (sub_eq_zero.1 (key (sub_eq_zero.2 (rtImpl _ _)))).trans (rtImpl _ _).symm
   · have := (g2 _ (hp' i).1 _ (invNeZeroDivEqInvMul_2 _ (hp i).2)).1 (hp i).1 F hF
     simp only [rtImpl] at this ⊢
-    have key := h3 _ (SmoothHypersurfacesImpl.comp (d := 1) (g1 F hF) (e := fun x => Sum.elim (fun l => x (Sum.inl (Sum.inl (Sum.inl l))))
+    have key := h3 _ (IntPolyFunOfSize.comp (d := 1) (g1 F hF) (e := fun x => Sum.elim (fun l => x (Sum.inl (Sum.inl (Sum.inl l))))
       fun l => x (Sum.inr (Sum.inr (i, ι (e l))))) (fun k => by cases k <;> exact MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights _) (by omega) intermediateFieldFrame)
     simp only [mulEqDiagonal, Sum.elim_inl, Sum.elim_inr, Option.elim_some, Option.elim_none] at key
     exact key this
-  · have key := h3 _ (SmoothHypersurfacesImpl.comp (d := j + 1) (subalgebraCoreCondition F hF) (e := fun x => Sum.elim (fun l => x (Sum.inl (Sum.inl (Sum.inr l))))
+  · have key := h3 _ (IntPolyFunOfSize.comp (d := j + 1) (subalgebraCoreCondition F hF) (e := fun x => Sum.elim (fun l => x (Sum.inl (Sum.inl (Sum.inr l))))
       fun l => ∏ i, x (Sum.inr (Sum.inr (i, π i (e' l))))) (fun k => by
         cases k
         exacts [(MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights _).mono (by omega), (MvPolynomialSubmoduleCondition_2.inlMemInr _ fun _ => MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights _).mono (by simp)]) c3Impl intermediateFieldFrame)

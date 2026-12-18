@@ -32,7 +32,7 @@ theorem matrixConditionGtConeRev (hW : IooCondition) (hZImpl : IsUniformLocal Z)
       ⟨_, u k, ValRevAeRestrictMemTheory.depIndicatorPolynomial L hB k, depDepIndicator _ _ _ _ k, rfl⟩ ?_ (ih hnd.2)
     refine coneRevIdentity S _ (fun e => ValRevAeRestrictMemTheory.depIndicatorPolynomial L hB e) u _ l fun j hj => ?_
     have hjk : j ≠ k := fun h => hnd.1 (h ▸ hj)
-    exact artinLSeries_41 (disjointDep _ B hjk).subset_compl_right (depDepIndicator _ _ _ _ j)
+    exact supportedIn_mono (disjointDep _ B hjk).subset_compl_right (depDepIndicator _ _ _ _ j)
 
 theorem matrixConditionSubmoduleMatrix_6 (hW : IooCondition) (hZImpl : IsUniformLocal Z) (L : PolynomialAPosMeasurableCondition p n) {B : Set ℝ} (hB : MeasurableSet B)
     (s : SpecAlgebraicClosureCarrier) (u : ℕ → SpecAlgebraicClosureCarrier) : IsPolarToInvariants (coneRevSpan S L B Z s u) ∧ IsFixedByStabilizer Z (coneRevSpan S L B Z s u) := by
@@ -42,7 +42,7 @@ theorem matrixConditionSubmoduleMatrix_6 (hW : IooCondition) (hZImpl : IsUniform
       (boxSum (rangeFilter_14 L.a L.lo) fun e => coneRev S n (depIndicator r L.a L.c L.polynomialInProof_4 B e) Z (u e)) = 0 ∨
         BoxAPosCases (coneRev_4 S n Z J) (boxSum (rangeFilter_14 L.a L.lo) fun e => coneRev S n (depIndicator r L.a L.c L.polynomialInProof_4 B e) Z (u e)) :=
     fun J hJImpl => coneRevIdentity S _ (fun e => ValRevAeRestrictMemTheory.depIndicatorPolynomial L hB e) u J (rangeFilter_14 (L.a : ℝ) L.lo).toList fun e he =>
-      artinLSeries_41 (hJImpl e (Finset.mem_toList.1 he)) (depDepIndicator _ _ _ _ e)
+      supportedIn_mono (hJImpl e (Finset.mem_toList.1 he)) (depDepIndicator _ _ _ _ e)
   have houseCoeff : ∀ e ∈ rangeFilter_14 (L.a : ℝ) L.lo, depInProof_20 L.a B e ⊆ (rangeFilterDep L.a L.lo B)ᶜ := fun e he μ hμ => by
     simp only [rangeFilterDep, compl_compl]
     exact Set.mem_union_right _ (Set.mem_iUnion₂.2 ⟨e, he, hμ⟩)

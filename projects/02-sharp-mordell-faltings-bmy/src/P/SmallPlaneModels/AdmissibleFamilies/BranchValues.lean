@@ -88,7 +88,7 @@ private theorem injectiveCoeffInl {σ : DepTauCardDepData} {β : DPosEtaTopIrred
 variable {G : ℕ → ℕ} (hG : ValuationCondition G) {i b : ℕ}
 include hG
 
-section Genus
+section GenusImpl
 variable {g d k : ℕ} (hg : g ≤ G^[i] b)
 include hg
 
@@ -138,7 +138,7 @@ theorem cardLePow_34 : Nat.card (BranchCarrier g) ≤ G^[i + 10] b :=
 theorem cardLePow_12 : Nat.card (BranchCarrierCarrier g) ≤ G^[i + 11] b :=
   hG.cardLePow_16 (cardLePow_34 hG hg) (hG.cardLePow_38 (i := i + 9))
 
-end Genus
+end GenusImpl
 
 namespace DepTauCardDepData.SizePolyCentreClassesData
 variable {σ : DepTauCardDepData} (h : σ.SizePolyCentreClassesData (G^[i] b))

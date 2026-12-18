@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.ExistsLimSig
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.SqEqSqValueNonnegLe
 
 @[expose] public section

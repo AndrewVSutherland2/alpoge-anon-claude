@@ -1,7 +1,7 @@
 module
 public import P.Framework.GaussianModels.StepRankIntegrals.TendstoGtDist
 import P.Framework.GaussianModels.StepRankIntegrals.TendstoGtAtTop
-import P.Framework.GaussianModels.StepRankIntegrals.MatrixEqInl
+import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound5
 import P.Framework.GaussianModels.CentralLimitModels.ExistsSubmoduleEval
 import P.Framework.GaussianModels.StepRankIntegrals.TendstoGtStep
 
@@ -183,7 +183,7 @@ private theorem tendstoGtEval_5 {ι : Type} [Fintype ι] (w : submoduleInProof_7
   | sup w w' ih ih' =>
     exact tendstoAtTop_22 (fun _ => valueNonneg_8 _ _) (fun _ => addBound_39 _ _ _ _) ih ih'
   | map t w ih => exact squeeze_zero (fun _ => valueNonneg_8 _ _) (fun _ => FiniteMassSubmoduleSystem.subBound_7 t _ _) ih
-  | comap t w ih => exact squeeze_zero (fun _ => valueNonneg_8 _ _) (fun _ => FiniteMassSubmoduleSystem.comapSubmoduleBound t _ _) ih
+  | comap t w ih => exact squeeze_zero (fun _ => valueNonneg_8 _ _) (fun _ => FiniteMassSubmoduleSystem.comapBound t _ _) ih
 
 theorem tendstoGt_8 {ι : Type} [Fintype ι] (w : submoduleInProof_72 ℚ ({x : PartitionPath MixedAlphabetIndex // x.IsNonnegativeFiltration} × ℝ) ι) :
     Tendsto (fun k => FiniteMassSubmoduleSystem.rank (M := m.M)

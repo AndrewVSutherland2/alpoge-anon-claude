@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.matrixInProof_45
 open SiegelModularVarieties Matrix MvPolynomial MixedSiegelBounds
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E MvPolynomialEvalCondition_5 SubfieldWittVectorCondition Le polynomialIdentity_2 integralBoundEqMin rBound monotoneNatOfLeSuccXBoundLe addIdentity_3)
+open SiegelOptimalBounds (IsLarge E MvPolynomialEvalCondition_5 SubfieldWittVectorCondition Le polynomialIdentity_2 integralBoundEqMin rBound monotoneNatOfLeSuccXBoundLe addIdentity_3)
 open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
@@ -16,7 +16,7 @@ theorem differentialEqAevalAeval (G : DomIntegralIdentityFinFaceData) (l : submo
       differentiableOnGtEval M W < differentiableOnGtEval M V ∧ ∃ (Θ : MvPolynomial (elimAddCases g r M) ℂ) (e : ℕ), Θ.IsHomogeneous e ∧ (∃ T ∈ W, eval (co M T) Θ ≠ 0) ∧
         ∀ T, eval (co M T) Θ ≠ 0 → ok T ∧ φ (y T) ≠ 0) : ∀ m ≤ j, ∀ Φ : (Fin m × Fin v → ℂ) → ℂ, divisorsImageImage D Φ → (∃ u, Φ u ≠ 0) →
       ∃ p : Fin m → Pt (g + r), (∀ i, p i ∈ V ∧ p i ∈ submoduleSubmodule 𝔩 τ₀ ∧ ok (p i)) ∧ Φ (fun x => y (p x.1) x.2) ≠ 0 ∧
-        ∑ i, minpolyIdentity (𝔩 ⊓ subDep (p i)) (p i) + m * (zilberPinkConjectureEqToL M V + 1) ≤ m * minpolyIdentity 𝔩 τ₀ + finrankLeMinpoly K (co M' (fromBlocksIdentity m p)) := by
+        ∑ i, minpolyIdentity (𝔩 ⊓ subDep (p i)) (p i) + m * (algDim M V + 1) ≤ m * minpolyIdentity 𝔩 τ₀ + finrankLeMinpoly K (co M' (fromBlocksIdentity m p)) := by
   obtain ⟨⟨𝒯, finsuppAntidiagIffDegree⟩, -⟩ := b.conjInProof_5 g r M _ _ L.good
   obtain ⟨⟨finiteSet, modelInProof_6⟩, -⟩ := b.conjInProof_5 g r M' _ _ L'.good
   intro m
@@ -38,7 +38,7 @@ theorem differentialEqAevalAeval (G : DomIntegralIdentityFinFaceData) (l : submo
     obtain ⟨oneMemPow, powBoundInProof⟩ := univPiFinset q fun z => t3Impl ((q2Impl t2).2 _ ⟨e, Θ, t1, fun d => tMembership_7 ⟨d, rfl⟩, rfl⟩ z)
     obtain ⟨-, g2, continuousLinearMapInProof⟩ := L.gen r (existsIntermediateFieldCountable (detIdentity_2 K (co M' (fromBlocksIdentity m p))) (Set.range fun d => Θ.coeff d)) inferInstance q hq.1
     have r1 := continuousLinearMapInProof W q3Impl q2Impl
-    have r2 : zilberPinkConjectureEqToL M W ≤ _ := ((G.f.submoduleMatrix_13 _ _ _ (G.f.coeffX_2 _ _ _ _ _ finsuppAntidiagIffDegree).1).2.2.2.1 _ _ q2Impl).trans (g2.le.trans
+    have r2 : algDim M W ≤ _ := ((G.f.submoduleMatrix_13 _ _ _ (G.f.coeffX_2 _ _ _ _ _ finsuppAntidiagIffDegree).1).2.2.2.1 _ _ q2Impl).trans (g2.le.trans
       ((((k.hRK _ _ _ _ _ (finsuppAntidiagIffDegree.ne q hq.1) (finsuppAntidiagIffDegree.ne q hq.1)).2.2.2 _ kBound_11).1).trans
       (unfoldAlgebraicIndependentLe k.hRK (modelInProof_6.ne q hq.1) (finsuppAntidiagIffDegree.ne q hq.1) fun c c' => isAlgebraicInProof_5 (by rw [hι, hι]; exact algebraMapMembership_2 _ _ _ _))))
     have addBound := al.2 _ _ g r M' K (naturalInProof_57 m (by omega)) L' _ ms q hq.1

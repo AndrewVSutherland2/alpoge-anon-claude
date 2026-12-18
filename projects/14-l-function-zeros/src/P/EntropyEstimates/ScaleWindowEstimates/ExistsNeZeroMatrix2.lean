@@ -66,8 +66,8 @@ theorem existsNeZeroMatrix_9 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMem
   by_cases hC : ∃ C : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q, IsUniformLocal (pairVariables C X)
   · obtain ⟨C, hCX⟩ := hC
     have e := FamImpl.projIdentity_3 (FamilyOperations.distDistBound 1 Prod.fst
-      (FamilyOperations.comapSubmodule (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun
-        (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))) C X hCX
+      (FamilyOperations.comap (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => zMod_19 1 p.1 p.2) zModToFun
+        (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))) C X hCX
     unfold arithmeticSearchHeights
     rw [e]
     have hB : IsUniformLocal fun o => zMod_19 (𝓔 := 𝓔) (N := N) 1 (C o) (X o) :=
@@ -89,9 +89,9 @@ theorem existsNeZeroMatrix_9 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMem
       exact h
     refine (hDivisorsImageDistinct_2 _).trans ((ResidueFamilyEstimates.InvLeInvMulLtMulTheory.spanLeCard _ _).trans ?_)
     rw [valuationIdentity_3, NNReal.coe_one, one_mul]
-    have hDistGtFam : radius ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => zMod_19 (𝓔 := 𝓔) (N := N) 1 (C o) (X o)) ≤
+    have hDistGtFam : radius ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => zMod_19 (𝓔 := 𝓔) (N := N) 1 (C o) (X o)) ≤
         Θ ^ 4 := hpi
-    show radius ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => zMod_19 (𝓔 := 𝓔) (N := N) 1 (C o) (X o)) +
+    show radius ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => zMod_19 (𝓔 := 𝓔) (N := N) 1 (C o) (X o)) +
       radius (entropyFiltration w.A.toGaussianGeometry C) ≤ _
     linarith
   · unfold arithmeticSearchHeights

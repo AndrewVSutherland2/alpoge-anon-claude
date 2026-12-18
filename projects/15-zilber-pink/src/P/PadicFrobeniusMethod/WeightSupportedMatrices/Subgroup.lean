@@ -108,8 +108,8 @@ theorem mvPowerSeriesIdentity_16 (psImpl : PrimeLiftCondition) (K : submoduleSub
   obtain ⟨E', o', c, matrixInProof_8, z, oneMemPow, powBoundInProof⟩ := T.on _ _ _ _ _ o m expSym_3
   obtain ⟨isUnitDet_3, w, m, l⟩ := m
   have z := psImpl p 1 _ _ mvPolynomialIsHomogeneous r.finrankEqSubmodule.1.1 r.finrankEqSubmodule.1.2.1
-  refine ⟨⟨y', u * P.a, _⟩, rfl, ⟨c, _, _, _, relativeInequalityAt (h := e.C (h * (k.map constantCoeff).map e.W.subtype)) matrixInProof_8
-    (by rw [← q]; exact coprimeOneLeftAdjoinIff) primeWittVector_2 oneMemPow, relativeInequalityAt matrixInProof_8 coprimeOneLeftAdjoinIff (mulMemExistsSingle isUnitDet_3 primeWittVector_2) powBoundInProof, fun f => G.co _,
+  refine ⟨⟨y', u * P.a, _⟩, rfl, ⟨c, _, _, _, presentedInChart_of_eq (h := e.C (h * (k.map constantCoeff).map e.W.subtype)) matrixInProof_8
+    (by rw [← q]; exact coprimeOneLeftAdjoinIff) primeWittVector_2 oneMemPow, presentedInChart_of_eq matrixInProof_8 coprimeOneLeftAdjoinIff (mulMemExistsSingle isUnitDet_3 primeWittVector_2) powBoundInProof, fun f => G.co _,
     y', w, u, _, m, l, coprimeOneLeftAdjoinIff⟩, T.evalEqZero_3 K z.2.2.1 (z.2.1 _ r.finrankEqSubmodule.1) ⟨φ₀, l₀, famInProof_31 t _ (integralBound psImpl mvPolynomialIsHomogeneous r.finrankEqSubmodule.1)⟩, E', ?_, ?_⟩
   · rwa [← RingHom.comp_assoc _ e.ι, ringHomSubtypeEq G] at o'
   · rw [matrixSuccEq, Matrix.map_mul]; rfl
@@ -185,7 +185,7 @@ theorem toRingHomInProof_3 (bij : Function.Bijective e.toRingHomSubtype) {j : e.
   rw [← G.co, d]
   simp
 omit h3 G fn matrixInProof_26 c T T' hExistsSingleMembership_2
-theorem selSubmodule (fn : YUCondition) (matrixInProof_26 : CoreConditionSpanInsertCondition) (elimBound : SubringCountableCondition) (psImpl : PrimeLiftCondition) (ty : PointsUniformCondition) (nat : MatrixConditionMatrixCondition) (idealIdentity : ValuationConditionInlCondition) (grp : AddSubgroupMatrixCondition) (selGrp : RelativeInequalityAtSubringCondition) :
+theorem selSubmodule (fn : YUCondition) (matrixInProof_26 : CoreConditionSpanInsertCondition) (elimBound : SubringCountableCondition) (psImpl : PrimeLiftCondition) (ty : PointsUniformCondition) (nat : MatrixConditionMatrixCondition) (idealIdentity : ValuationConditionInlCondition) (grp : AddSubgroupMatrixCondition) (selGrp : PresentedInChartSubringCondition) :
     MvPolynomialCondition_13 := fun D 𝒞 g selImpl => by
   obtain ⟨c1, -, K⟩ := submoduleInProof_18.subfieldInProof_5 ty nat idealIdentity _ _ g.H g.hH.1
   obtain ⟨c2, -, grp⟩ := grp D 𝒞 g selImpl

@@ -11,7 +11,7 @@ open PureShimura.LT.M (InlCondition SchemeBranchSmoothCurveIntegralData injectiv
 attribute [local instance 100] LieRing.ofAssociativeRing
 variable {F G : Sc} {R n r : ℕ} {L : LieLattice n} {ι σ τ : Type} [Fintype ι] [DecidableEq ι] {E : dualNumber} {h : ι → ℂ} {J : MatrixMvPolynomialCondition n ℝ}
 
-theorem mvPolynomialInProof_15 [Fintype σ] [DecidableEq σ] (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (c : Fintype.card σ ≤ R) (ψ : τ → (σ → ℚ) →+ ℂ)
+theorem mvPolynomialInProof_15 [Fintype σ] [DecidableEq σ] (g : submoduleCompletion F) (b : IsLarge R) (c : Fintype.card σ ≤ R) (ψ : τ → (σ → ℚ) →+ ℂ)
     (m : ∀ t s, IsAlgebraicSubringCondition R (ψ t (Pi.single s 1))) {x : σ → ℚ} (e : ∀ t, ψ t x = 0) :
     x ∈ span ℚ {y | (∀ t, ψ t y = 0) ∧ submoduleInProof_32 (F R) y} := by
   have z := (K.ForAllDataInProof.intermediateFieldSubalgebraGt_2 σ R (Set.range fun t s => ψ t (Pi.single s 1)) b c (by rintro _ ⟨t, rfl⟩ k; exact m t k.1)).1
@@ -30,14 +30,14 @@ theorem mvPolynomialInProof_15 [Fintype σ] [DecidableEq σ] (g : submoduleCompl
   · obtain ⟨c, e⟩ := Finset.dvd_prod_of_mem (fun i => (x i).den) (Finset.mem_univ i)
     rw [Pi.smul_apply, smul_eq_mul, e, Nat.cast_mul, mul_right_comm, Rat.den_mul_eq_num, ← Int.cast_natCast, ← Int.cast_mul]
     exact Rat.den_intCast _
-theorem valuationEqAeval (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) {q : ℚ} (h : IsAlgebraicSubringCondition R q) : ∃ z : ℤ, (z : ℚ) = R.factorial * q ∧ |z| ≤ F R := by
+theorem valuationEqAeval (g : submoduleCompletion F) (b : IsLarge R) {q : ℚ} (h : IsAlgebraicSubringCondition R q) : ∃ z : ℤ, (z : ℚ) = R.factorial * q ∧ |z| ≤ F R := by
   have w := (K.ForAllDataInProof.denIsIntegral _ _ (algebraMapIff_2 (Rat.castHom ℂ) h)).2.2.2.2.2.2 _ rfl
   obtain ⟨t, e⟩ := Nat.dvd_factorial q.den_pos w.1
   refine ⟨t * q.num, by rw [e, Nat.cast_mul, mul_right_comm, Rat.den_mul_eq_num]; push_cast; ring, ?_⟩
   rw [abs_mul, Nat.abs_cast]
   exact (mul_le_mul (Int.ofNat_le.2 (Nat.le_of_dvd R.factorial_pos (Dvd.intro_left _ e.symm))) w.2 (abs_nonneg _)
     (Int.natCast_nonneg _)).trans (by exact_mod_cast (ValInvImpTheory.evalGtIdentity b (ValInvImpTheory.traceEqZero (j := 0) b le_rfl) (ValInvImpTheory.powIdentity_2 le_rfl)).trans (monotoneSubmoduleCompletion (F := F) g R))
-theorem mulMemMinpolyIdentity (ln : CardCondition_2 F) (b : ContainsSpecialLinearImpl R) (c : n ≤ R) (e : injectiveIdentity E h ≃ₗ[ℚ] MatrixMvPolynomialCondition n ℚ) (s : ∀ k, subringInProof_5 R (e.symm (Pi.single k 1)).1) (N : injectiveIdentity E h)
+theorem mulMemMinpolyIdentity (ln : CardCondition_2 F) (b : IsLarge R) (c : n ≤ R) (e : injectiveIdentity E h ≃ₗ[ℚ] MatrixMvPolynomialCondition n ℚ) (s : ∀ k, subringInProof_5 R (e.symm (Pi.single k 1)).1) (N : injectiveIdentity E h)
     (m : subringInProof_5 R N.1) : submoduleInProof_32 (F R) (e N) := by
   let Θ := of fun (t : ι × ι) k => (e.symm (Pi.single k 1)).1 t.1 t.2
   have M : ∀ y : MatrixMvPolynomialCondition n ℚ, Θ *ᵥ (fun j => (y j : ℂ)) = fun t => (e.symm y).1 t.1 t.2 := fun y => funext fun t => by
@@ -45,7 +45,7 @@ theorem mulMemMinpolyIdentity (ln : CardCondition_2 F) (b : ContainsSpecialLinea
   obtain ⟨y, u, v⟩ := (ln R _ _ Θ (fun t => N.1 t.1 t.2) ⊤ b ((Fintype.card_fin n).trans_le c) (fun t k => s k t.1 t.2)
     fun t => m t.1 t.2).2 (e N) ((M _).trans (by rw [e.symm_apply_apply]))
   rwa [← e.symm_apply_eq.1 (Subtype.ext (Matrix.ext fun p q => congrFun ((M y).symm.trans u) (p, q)) : e.symm y = N)]
-theorem submoduleInProof_524 (ln : CardCondition_2 F) (b : ContainsSpecialLinearImpl R) (c : n ≤ R) (Q : InlCondition L J E ι) (s : ∀ k, subringInProof_5 R (Q.ρ (Pi.single k 1))) {x : MatrixMvPolynomialCondition n ℂ}
+theorem submoduleInProof_524 (ln : CardCondition_2 F) (b : IsLarge R) (c : n ≤ R) (Q : InlCondition L J E ι) (s : ∀ k, subringInProof_5 R (Q.ρ (Pi.single k 1))) {x : MatrixMvPolynomialCondition n ℂ}
     (m : ∀ σ : valuationSubringArithmeticAction, subringInProof_5 R (Q.ρ (σ ∘ x))) : submoduleInProof_32 (F R) x := by
   let Θ := of fun (t : valuationSubringArithmeticAction × ι × ι) k => t.1 (Q.ρ (Pi.single k 1) t.2.1 t.2.2)
   have M : ∀ y, Θ *ᵥ y = fun t => t.1 (Q.ρ (t.1.symm ∘ y) t.2.1 t.2.2) := fun y => funext fun t => by
@@ -70,7 +70,7 @@ theorem submoduleInProof_640 (g : submoduleCompletion F) (submoduleEqM : GenNeBo
     rw [(P.mem i).2.2, Pi.smul_apply, smul_eq_mul, ← mul_two, mul_right_comm, inv_mul_cancel_left₀ (mul_ne_zero (t.coeffEqF i) two_ne_zero)]
   exact this ▸ subringMonoSubringCard (F := F) g (containsSpecialLinear_2 g s.1 4) (subringFderivIdentity a) (subringMono (subringMonoSubringCard_2 (F := F) g s.1 (constantCoeffEqAdd k) (constantCoeffEqAdd k)) (up g R 1 4))
 section
-variable [FiniteDimensional ℚ E] (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (c : Fintype.card ι ≤ R) (sh : submoduleInProof_32 R h) (κ : SchemeBranchSmoothCurveIntegralData E) (d : κ.d ≤ R) (a : submoduleInProof_32 R κ.a)
+variable [FiniteDimensional ℚ E] (g : submoduleCompletion F) (b : IsLarge R) (c : Fintype.card ι ≤ R) (sh : submoduleInProof_32 R h) (κ : SchemeBranchSmoothCurveIntegralData E) (d : κ.d ≤ R) (a : submoduleInProof_32 R κ.a)
 include g b c sh d a
 theorem finrankLeSpan : Module.finrank ℚ (injectiveIdentity E h) ≤ F R ∧ ⊤ ≤ span ℚ {N : injectiveIdentity E h | subringInProof_5 (F^[5] R) N.1} := by
   let Φ : ((ι × ι) × Fin κ.d → ℚ) →+ Matrix ι ι ℂ := .mk' (fun y => of fun p q => ∑ k, (y ((p, q), k) : ℂ) * κ.a k)

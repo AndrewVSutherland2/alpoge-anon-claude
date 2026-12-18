@@ -174,7 +174,7 @@ theorem tendstoGt_30 {l : SubMatrixWordWordData A σ} (h : l.WordCondition) (U :
   obtain ⟨φ, h₀, h₁, h₂⟩ : ∃ φ : ℝ, 0 ≤ φ ∧ φ₀ ≤ φ ∧ C ≤ φ :=
     ⟨max 0 (max φ₀ C), by simp, by simp, by simp⟩
   have value := (ClosedSubmoduleSystem.comapDistinctEqIntegralIdentity_2 pure mem φ).2
-  rw [← ClosedSubmoduleSystem.comapDistinctIdentity pure mem (ClosedSubmoduleSystem.BoundedDegreeImpl.mono hφ₀ h₁).2, ClosedSubmoduleSystem.nIdentity] at value
+  rw [← ClosedSubmoduleSystem.comapDistinctIdentity pure mem (ClosedSubmoduleSystem.NearUnitLattice.mono hφ₀ h₁).2, ClosedSubmoduleSystem.nIdentity] at value
   have err := ((UltrafilterFilterAtTopExpNonnegData.FilterCondition_3.algebraMapInProof_6 l.rank 2).add σ.filterConditionGtOne).tendstoGtMul.const_mul 3
   rw [mul_zero] at err
   rw [value, mul_comm φ]
@@ -195,7 +195,7 @@ variable {v : GeometryPlace 𝔏} {n : v.T.toLatticeSystem.X} {φ : ℝ} {χ : �
     Tendsto (fun J => χ J (U J)) σ.𝒰 (𝓝 (v.T.limUnderAtTop_2 (v.realize (𝔘.cls U)) n.pt.1)))
 include lim
 
-theorem stepBoundInProof_54 (hy : ∀ J, A.IsFiniteStepGenerated (y J)) (hb : v.T.BoundedDegreeImpl n.pt.1 φ) {ε : ℝ} (hε : 0 < ε) :
+theorem stepBoundInProof_54 (hy : ∀ J, A.IsFiniteStepGenerated (y J)) (hb : v.T.NearUnitLattice n.pt.1 φ) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ J in (σ.𝒰 : Filter ℕ), ∀ a b, a ≤ b → |χ J ((y J).step a) - χ J ((y J).step b)| ≤
       φ * (val ((y J).step a) - val ((y J).step b)) + ε := by
   let E J a b := |χ J ((y J).step a) - χ J ((y J).step b)| ≤
@@ -212,7 +212,7 @@ theorem stepBoundInProof_54 (hy : ∀ J, A.IsFiniteStepGenerated (y J)) (hb : v.
     (OrderHomClass.mono 𝔘.cls fun J => (y J).anti (hab J))).trans_lt (lt_add_of_pos_right _ hε)
   filter_upwards [lhs.eventually_lt rhs lt] with J hJImpl using hp J hJImpl.le
 theorem tendstoGtLam_8 (hl : SignIdentityWittVectorCondition σ lam) (hy : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (hφ : 0 ≤ φ)
-    (hb : v.T.BoundedDegreeImpl n.pt.1 φ) (h0 : v.integralIdentity n = 0) (bot : ∀ J, χ J ⊥ = 0) (top : ∀ J, χ J ⊤ = 0) :
+    (hb : v.T.NearUnitLattice n.pt.1 φ) (h0 : v.integralIdentity n = 0) (bot : ∀ J, χ J ⊥ = 0) (top : ∀ J, χ J ⊤ = 0) :
     Tendsto (fun J => ∫ a, χ J (((lam J : ℝ≥0)⁻¹ • y J).step a)) σ.𝒰
       (𝓝 (v.b (idealInclusion 𝔘 lam y) n)) := by
   refine Metric.tendsto_nhds.2 fun ε hε => ?_
@@ -225,9 +225,9 @@ theorem tendstoGtLam_8 (hl : SignIdentityWittVectorCondition σ lam) (hy : A.Sub
   have isOpenMemTarget := v.iocGrpOver (idealInclusionLam 𝔘 hl hy) hδ hφ h0 hb
     (C := fun i => 𝔘.cls fun J => (y J).step (i * δ * lam J))
     (fun i => idealInclusionLeCls 𝔘 hl hy (by push_cast; linarith)) (fun i => clsLeIdealInclusion 𝔘 hl hy _) hK
-  have sumsImpl := (tendsto_finsetSum (Finset.Ioc (-(K : ℤ)) K) fun i _ =>
+  have argumentInProof_160 := (tendsto_finsetSum (Finset.Ioc (-(K : ℤ)) K) fun i _ =>
     lim _ fun J => (hy J).1.2 (i * δ * lam J)).const_mul δ
-  filter_upwards [Metric.tendsto_nhds.1 sumsImpl (ε / 3) (by positivity), hl.lamNeZero,
+  filter_upwards [Metric.tendsto_nhds.1 argumentInProof_160 (ε / 3) (by positivity), hl.lamNeZero,
     stepBoundInProof_54 𝔘 lim (fun J => (hy J).1.smul (lam J : ℝ≥0)⁻¹) hb hη] with J h₁ ne evalBoundInProof
   have h₂ := (hy.existsComputableEffectiveCase J).stepIoc ((hy J).1.smul _).1 hδ hφ (χ J) (bot J) (top J)
     evalBoundInProof (K := K) (by linarith)
@@ -283,7 +283,7 @@ theorem tendstoGtIoc_2 (hl : SignIdentityWittVectorCondition σ lam) {l : SubMat
     rw [hn, ClosedSubmoduleSystem.integralIdentityIdentity_6 _ mem]
     simp
   have main := tendstoGtLam_8 𝔘 (v := surjectiveIffValuation R 𝔘) lim hl (lamInProof_36 hy) (by positivity)
-    (hn ▸ (ClosedSubmoduleSystem.BoundedDegreeImpl.mono hφ (le_abs_self φ)).finrankEqSubmodule (R.mem l) _) h0 bot top
+    (hn ▸ (ClosedSubmoduleSystem.NearUnitLattice.mono hφ (le_abs_self φ)).finrankEqSubmodule (R.mem l) _) h0 bot top
   have diff : Tendsto (fun J => (d.rationalMapDegreeDefect (l.S J) (l.t J) - a J) / σ.u J) σ.𝒰 (𝓝 0) := by
     simpa only [sub_div, sub_self] using integralIdentity.sub ha
   have sum := main.add (tendstoGtIoc_3 (y := y) hl (fun J => (hy J).2.2) diff)

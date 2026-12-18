@@ -135,7 +135,7 @@ theorem leRflKey : LiftConditionLiftCondition_3 := by
   have hsG : ∀ k ≤ L, G^[k] s ≤ G' s := fun k hk =>
     (hG.powLeSize hk le_rfl).trans ((hG.powLeJump_2 (hBaseChangeIdentity_2.trans (hG.bLePow 99 s))).trans
       (by simpa using hJImpl.2 s))
-  have key : ∀ k ≤ L, X.ValuationENNRealCondition O L m b ∨ X.MvPolynomialTotalDegreeCondition_7 (G' s) b {f | X.IsFormImpl m f} ∨
+  have key : ∀ k ≤ L, X.ValuationENNRealCondition O L m b ∨ X.MvPolynomialTotalDegreeCondition_7 (G' s) b {f | X.IsRegularLogPluriform m f} ∨
       ∃ u : Fin X.n → X.K, X.FamImpl (G^[k] s) u ∧ (∀ i, O.valuation (u i) = 1) ∧
         eNNReal_2 X.D u ≠ 0 ∧ ∃ π : X.K, π ≠ 0 ∧ O.valuation π ≤ 1 ∧ (0 < k → O.valuation π < 1) ∧
           1 ≤ O.valuation (π ^ k * eNNReal_2 X.D u) := by

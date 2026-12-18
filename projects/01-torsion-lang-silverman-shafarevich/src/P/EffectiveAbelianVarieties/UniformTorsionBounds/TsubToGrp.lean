@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.UniformTorsionBounds.ComplexToGrp
-import P.EffectiveAbelianVarieties.UniformTorsionBounds.ComapSubmodule
+import P.EffectiveAbelianVarieties.UniformTorsionBounds.CompHom
 
 set_option autoImplicit false
 noncomputable section

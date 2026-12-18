@@ -30,7 +30,7 @@ theorem actGt_7 {Γ₀ wittVectorSubfield_16 : Type} [Fintype Γ₀] [Fintype wi
       right_inv := fun d => rfl }
   rw [Nat.card_congr e, Nat.card_eq_fintype_card, Fintype.card_prod, mul_comm]
 
-theorem actComapSubmodule_3 {Γ Δ Γ' Δ' : Type} [Fintype Γ] [Fintype Δ] [Fintype Γ'] [Fintype Δ']
+theorem actComap_3 {Γ Δ Γ' Δ' : Type} [Fintype Γ] [Fintype Δ] [Fintype Γ'] [Fintype Δ']
     {act : Γ → Δ → Γ} {act' : Γ' → Δ' → Γ'} {ξ : FamImpl w Γ} {y : FamImpl w Δ} {δ S Λ e τ : ℝ}
     (h : Le act ξ y δ) (hξ : distLeAdd ξ S Λ e) (inlInProof_57 : 0 ≤ τ) (hτ1 : τ ≤ 1)
     (g₁ : Γ' → Γ) (hg₁ : SubmoduleCondition_3 g₁) (g₂ : Δ' → Δ) (hg₂ : SubmoduleCondition_3 g₂)
@@ -39,7 +39,7 @@ theorem actComapSubmodule_3 {Γ Δ Γ' Δ' : Type} [Fintype Γ] [Fintype Δ] [Fi
       IsUniformLocal (fun o => (g₁ (P o), g₂ (R o))))
     (hw : ∀ (P : MixedSampleSpace → Γ') (R : MixedSampleSpace → Δ'), IsUniformLocal (fun o => (P o, R o)) →
       eventProbability (fun o => g₁ (act' (P o) (R o)) ≠ act (g₁ (P o)) (g₂ (R o))) ≤ τ) :
-    Le act' (comapSubmodule g₁ hg₁ ξ) (comapSubmodule g₂ hg₂ y) (δ + e + Λ * toFunToLex τ S) := by
+    Le act' (comap g₁ hg₁ ξ) (comap g₂ hg₂ y) (δ + e + Λ * toFunToLex τ S) := by
   refine ⟨hBijectiveGtAct, fun P R hPR => ?_⟩
   have modInProof := hU P R hPR
   have h1 := h.2 (fun o => g₁ (P o)) (fun o => g₂ (R o)) modInProof

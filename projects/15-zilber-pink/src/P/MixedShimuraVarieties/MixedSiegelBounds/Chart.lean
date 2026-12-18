@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.P
 open SiegelModularVarieties OptimalSubvarieties Matrix Complex MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht rtImpl sInfAlg submoduleField)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r M R : ℕ}
@@ -106,7 +106,7 @@ structure SubringGenEvalCanData (g r M R : ℕ) where
   ne : OptimalSubvarieties.co M p c ≠ 0 ∧ OptimalSubvarieties.co M q c' ≠ 0 ∧ D.θ p i ≠ 0 ∧ D₁.θ q i' ≠ 0
 
 theorem submoduleLeW (G : DomIntegralIdentityFinFaceData) {𝔲 : Sub r} {D : distLeAdd g r M 𝔲} (al : D.AlgImpl) {T τ : Pt (g + r)} (hT : T ∈ detEqUniv g r)
-    (h : τ ∈ D.detLog F.AlgebraicNumbersImpl T) : D.zilberPinkConjectureEqToL (D.aevalIdentity_2 τ) ≤ D.zilberPinkConjectureEqToL (D.aevalIdentity_2 T) :=
+    (h : τ ∈ D.detLog F.AlgebraicNumbersImpl T) : D.algDim (D.aevalIdentity_2 τ) ≤ D.algDim (D.aevalIdentity_2 T) :=
   D.submoduleMatrixNoethLe G ((al.1.least τ h.1).2 ⟨(al.1.least T hT).1.1,
     ((G.f.subIff_5 _ _ _ D.θ D.𝒯 _ _ _ _ D.model al.1).2.1 F.AlgebraicNumbersImpl inferInstance T hT).1 h⟩)
 
@@ -119,7 +119,7 @@ def y' : Fin s.D₁.n → ℂ := F.totalDegreeEqAeval s.D₁.θ s.i' s.q
 
 theorem sMemEval {T T' : Pt (g + r)} (h : OptimalSubvarieties.IntegralIdentityLogCondition s.𝔮 T) (h' : OptimalSubvarieties.IntegralIdentityLogCondition s.lieInProof_139 T') (w : T' ∈ OptimalSubvarieties.submoduleSubmodule s.𝔟 T)
     (v : T ∈ ZModTailDistSigData (detEqUniv g r) s.D.θ s.𝒢 (s.a ∘ s.e₁)) (lo : s.p ∈ s.D.detLog F.AlgebraicNumbersImpl T)
-    (sd : s.D₁.zilberPinkConjectureEqToL (s.D₁.aevalIdentity_2 T') ≤ s.D₁.zilberPinkConjectureEqToL (s.D₁.aevalIdentity_2 s.q) + s.D₁.aevalLeMul T') : s.D.aevalLeMul T = 0 ∧ s.D₁.aevalLeMul T' = 0 := by
+    (sd : s.D₁.algDim (s.D₁.aevalIdentity_2 T') ≤ s.D₁.algDim (s.D₁.aevalIdentity_2 s.q) + s.D₁.aevalLeMul T') : s.D.aevalLeMul T = 0 ∧ s.D₁.aevalLeMul T' = 0 := by
   have r1 := unfoldAlgebraicIndependentLe s.rk (s.D.evalIffFilter h.1) (s.D₁.evalIffFilter h'.1) (s.pMemIdeal T T' h w h')
   rw [← (s.aevalLeMul T h.1).1, ← (s.aevalLeMul T' h'.1).2] at r1
   suffices z : s.D.aevalLeMul T = 0 from ⟨z, by omega⟩
@@ -128,7 +128,7 @@ theorem sMemEval {T T' : Pt (g + r)} (h : OptimalSubvarieties.IntegralIdentityLo
     inferInstance T h.1).1, lo, detLogIdentity ((mvPolynomialCastRingHom_2 _ s.D.θ s.h𝒢 le_rfl (a := s.a ∘ s.e₁) fun i => s.alg _).nontrivialTensorProduct
       subset_rfl) v,
     Nat.one_le_iff_ne_zero.2 z, fun τ hτ => (submoduleLeW s.G s.al.1 h.1 hτ).trans ?_⟩
-  show _ ≤ s.D.zilberPinkConjectureEqToL (s.D.aevalIdentity_2 s.p) + s.D.aevalLeMul T
+  show _ ≤ s.D.algDim (s.D.aevalIdentity_2 s.p) + s.D.aevalLeMul T
   obtain ⟨a1, a2, -⟩ := s.l.conjInProof_7 g r _ _ _ _ _ _ _ s.sl s.hu h w h'
   obtain ⟨b1Impl, b2Impl, -⟩ := s.l.conjInProof_7 g r _ _ _ _ _ _ _ s.sl s.hu s.hp s.natDegreeEqEval s.hq
   have c1 := s.hp.minpolyIdentityIdentity s.l h
@@ -234,7 +234,7 @@ theorem inrMemI (maxMatrix : ∀ j, s.y j ∈ F.AlgebraicNumbersImpl) {I}
 def valueEqZero_46 (R' : ℕ) : Set (MvPolynomial (Fin s.m' ⊕ Fin s.D₁.n) ℤ) := {P | (IntegralClosureBounds.submoduleInProof_10 P R' (2 ^ R') ∧
   ∃ k : ℕ, P.IsWeightedHomogeneous (wt _ _) k) ∧ aeval (Sum.elim s.a (s.D₁.θ s.q)) P = 0}
 
-theorem lift (valuationLtOne : ContainsSpecialLinearCardCondition_3) (hR : ContainsSpecialLinearImpl R) (c1 : Fintype.card (Fin s.m' ⊕ Fin s.D₁.n) ≤ R)
+theorem lift (valuationLtOne : ContainsSpecialLinearCardCondition_3) (hR : IsLarge R) (c1 : Fintype.card (Fin s.m' ⊕ Fin s.D₁.n) ≤ R)
     (c2 : Fintype.card ((elimAddCases g r M ⊕ elimAddCases g r M) ⊕ Fin s.D.n) ≤ R) :
     ¬ s.D₁.ClosedConditionDimCondition (ZModTailDistSigData (detEqUniv g r) s.D₁.θ (s.valueEqZero_46 (E 3 R)) s.a) s.q := by
   rintro ⟨W, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20, hValuationEqMax⟩
@@ -267,7 +267,7 @@ theorem lift (valuationLtOne : ContainsSpecialLinearCardCondition_3) (hR : Conta
     exact this
   have m1 : T' ∈ W := hz.subset ⟨a2.1, fun Q hQ k hk => (evalIff_18 hk (invNeZeroDivEqInvMul a7)).1 (by
     rw [ackBound_5, ← eval_rename]; exact z _ ((up Q).2 hQ))⟩
-  have prodEqMul : s.D₁.zilberPinkConjectureEqToL W ≤ s.D₁.aevalLeMul T' := s.D₁.submoduleMatrixNoethLe s.G fun τ t => ⟨(hz.superset t).1, by
+  have prodEqMul : s.D₁.algDim W ≤ s.D₁.aevalLeMul T' := s.D₁.submoduleMatrixNoethLe s.G fun τ t => ⟨(hz.superset t).1, by
     rintro _ ⟨k, Q, hk, o, rfl⟩ h
     exact (hz.superset t).2 Q ((up Q).1 (genIdentity _ (overRename o _) (by
       rw [eval_rename, ← ackBound_5]; exact (evalIff_18 hk (invNeZeroDivEqInvMul a7)).2 h))) k hk⟩

@@ -114,13 +114,13 @@ theorem hsizeTorsionPoints : LiftConditionCurvesCondition_2 := by
   set Lp := ∏ i, ‖(x : ℂ) - α i * y‖
   set BtImpl := ‖β a - β b‖
   set ε : ℝ := 1 / ((g : ℝ) + 1) with univErase_21
-  set constantZeroImpl : ℝ := expIdentity d * expIdentity d ^ (d - 2) * (G g : ℝ) with hB0
+  set argumentInProof_141 : ℝ := expIdentity d * expIdentity d ^ (d - 2) * (G g : ℝ) with hB0
   have hA : 0 ≤ A := abs_nonneg _
   have hMp : 0 ≤ submoduleInProof_31 := Finset.prod_nonneg fun i _ => le_trans zero_le_one (le_max_left _ _)
   have toIntegerInProof : 0 ≤ expIdentity d := by unfold expIdentity; positivity
   have hd1Impl : d - 1 = (d - 2) + 1 := by omega
   have hSizeEqCastNonneg : 0 ≤ MilnorWood.size f := Nat.cast_nonneg _
-  have key : s * H ^ (d - 2) ≤ s * (constantZeroImpl * idealMembership V * min (idealMembership f.discr) s *
+  have key : s * H ^ (d - 2) ≤ s * (argumentInProof_141 * idealMembership V * min (idealMembership f.discr) s *
       MilnorWood.size f ^ (d - 2) * idealMembership (V * f.discr) ^ ε) := by
     calc s * H ^ (d - 2) = A ^ (d - 1) * (H ^ (d - 2) * P) := by rw [hsq]; ring
       _ ≤ A ^ (d - 1) * (expIdentity d * submoduleInProof_31 ^ (d - 2) * Lp * BtImpl) := by gcongr
@@ -137,7 +137,7 @@ theorem hsizeTorsionPoints : LiftConditionCurvesCondition_2 := by
       idealMembership (V * f.discr) ^ ε :=
     mul_nonneg (mul_nonneg (mul_nonneg (hradImpl V) (le_min (hradImpl _) hs0.le))
       (pow_nonneg hSizeEqCastNonneg _)) (Real.rpow_nonneg (hradImpl _) _)
-  calc H ^ (d - 2) ≤ constantZeroImpl * (idealMembership V * min (idealMembership f.discr) s * MilnorWood.size f ^ (d - 2) *
+  calc H ^ (d - 2) ≤ argumentInProof_141 * (idealMembership V * min (idealMembership f.discr) s * MilnorWood.size f ^ (d - 2) *
         idealMembership (V * f.discr) ^ ε) := hfin.trans_eq (by ring)
     _ ≤ (G' g : ℝ) * (idealMembership V * min (idealMembership f.discr) s * MilnorWood.size f ^ (d - 2) *
         idealMembership (V * f.discr) ^ ε) := mul_le_mul_of_nonneg_right (expIdentityBound_11 G G' hL torsionPoints hd) hR

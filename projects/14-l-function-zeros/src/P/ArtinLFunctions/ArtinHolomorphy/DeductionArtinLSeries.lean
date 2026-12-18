@@ -4,6 +4,6 @@ import P.ArtinLFunctions.ArtinHolomorphy.ArtinLSeries
 namespace ArtinLSeries.artinLSeries_83
 
 theorem deductionArtinLSeries : NumberFieldCondition_25 :=
-  DeductionImpl.mvPolynomialMatrix.artinLSeries_48 RepresentationGalTheory.extendedRiemannHypothesis
+  ClassFieldTheory.mvPolynomialMatrix.artinLSeries_48 RepresentationGalTheory.extendedRiemannHypothesis
 
 end ArtinLSeries.artinLSeries_83

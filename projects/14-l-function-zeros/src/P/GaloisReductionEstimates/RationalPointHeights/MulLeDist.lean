@@ -10,7 +10,7 @@ public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MvPolynomialLog
 
 noncomputable section
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -167,4 +167,4 @@ theorem mulLeDist (w : PairMemDomUpperData L) (p : valuationSubringInProof L) (n
     ring
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

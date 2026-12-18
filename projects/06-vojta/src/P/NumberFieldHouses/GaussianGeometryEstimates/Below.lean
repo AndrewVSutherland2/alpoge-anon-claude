@@ -35,9 +35,9 @@ def logInProof_6 (c : ℝ) (k R H : ℕ) : ℝ := c * (k * R : ℝ) ^ 2 * Real.l
 variable (A : SubmoduleMaskElimMaskData) (c : ℝ)
 structure BoxSupportMonomialScalarColumnData : Prop where
   box : ∀ (y z : A.M.F) (R : ℕ), 1 ≤ R → A.RangeStepCondition y → A.RangeStepCondition z → BinaryForms.IsIntegerStepWithin y R → BinaryForms.IsIntegerStepWithin z R →
-    PrimePadicValNatCondition (fun ℓ => A.B.scalarColumnImage ℓ y z) (A.D y + A.D z - A.D (y ⊞₂ z) + c * R * Real.log (2 * R)) ∧
-    A.BelowInProof (fun P => dist (A.resInProof P (y ⊞₂ z)) (A.resInProof P y ⊞₂ A.resInProof P z) ^ 2) (fun ℓ => 8 * R * A.B.scalarColumnImage ℓ y z) ∧
-    A.BelowInProof (fun P => conePairing (A.resInProof P y) (A.resInProof P z) - conePairing y z) (fun ℓ => 4 * R * A.B.scalarColumnImage ℓ y z)
+    PrimePadicValNatCondition (fun ℓ => A.B.localBoxSumDefect ℓ y z) (A.D y + A.D z - A.D (y ⊞₂ z) + c * R * Real.log (2 * R)) ∧
+    A.BelowInProof (fun P => dist (A.resInProof P (y ⊞₂ z)) (A.resInProof P y ⊞₂ A.resInProof P z) ^ 2) (fun ℓ => 8 * R * A.B.localBoxSumDefect ℓ y z) ∧
+    A.BelowInProof (fun P => conePairing (A.resInProof P y) (A.resInProof P z) - conePairing y z) (fun ℓ => 4 * R * A.B.localBoxSumDefect ℓ y z)
   sup : ∀ U U' : A.M.Sub Unit, A.SubGenBotBotMemCases U → A.SubGenBotBotMemCases U' →
     PrimePadicValNatCondition (fun ℓ => A.B.relGrpOver_2 ℓ U U') (4 - A.asIdealEqP U - A.asIdealEqP U') ∧
     A.asIdealEqP U + A.asIdealEqP U' - 4 ≤ A.asIdealEqP (U ⊔ U') ∧ A.asIdealEqP U + A.asIdealEqP U' - 4 ≤ A.asIdealEqP (U ⊓ U') ∧
@@ -68,7 +68,7 @@ structure PrimesSubgroupEquivPolynomialData : Prop where
   mvPolynomialEqLam : ∀ (q : Nat.Primes) (x Θ T : A.M.F), (A.natDegreeNeEval_2 q).b T ((A.natDegreeNeEval_2 q).isUnitIffEval x) + conePairing T.shiftByNegFirstMoment Θ.shiftByNegFirstMoment -
     radius T.shiftByNegFirstMoment * √(2 * A.B.matrixSupportMonomial q Θ x) ≤ (A.natDegreeNeEval_2 q).b T ((A.natDegreeNeEval_2 q).isUnitIffEval (x ⊞₂ Θ))
   cross : ∀ (q : Nat.Primes) (w Θ : A.M.F) (R N : ℕ) (m : ℝ≥0), A.RangeStepCondition w → A.RangeStepCondition Θ → BinaryForms.IsIntegerStepWithin w R → BinaryForms.IsIntegerStepWithin Θ R →
-    0 < N → A.B.matrixSupportMonomial q (m • Θ) (m • w) ≤ m * (A.B.scalarColumnImage q ((N : ℝ≥0) • w) Θ + m * radius Θ.shiftByNegFirstMoment ^ 2 / (2 * N))
+    0 < N → A.B.matrixSupportMonomial q (m • Θ) (m • w) ≤ m * (A.B.localBoxSumDefect q ((N : ℝ≥0) • w) Θ + m * radius Θ.shiftByNegFirstMoment ^ 2 / (2 * N))
 
 structure PrimesSubNormFinrankData : Prop where
   le : ∀ (q : Nat.Primes) (a : A.idealMvPowerSeries) (U U' : A.M.Sub Unit), a ≠ 0 →

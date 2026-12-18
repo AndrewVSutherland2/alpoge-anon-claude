@@ -5,7 +5,7 @@ import P.ClassFieldTheory.LSeriesContinuation.EmbeddingOfIsRealExp
 import P.ClassFieldTheory.LSeriesContinuation.IsRealInfinitePlace
 import P.ClassFieldTheory.LSeriesContinuation.LogSpaceLeR
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -108,4 +108,4 @@ theorem polyIdentity_4 (S : FractionalIdeal (𝓞 K)⁰ K) (w : K → ℂ)
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

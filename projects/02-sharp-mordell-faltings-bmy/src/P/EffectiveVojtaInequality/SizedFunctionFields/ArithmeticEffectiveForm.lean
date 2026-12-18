@@ -33,11 +33,11 @@ theorem arithmeticEffectiveForm_31 : ChainLiftValidData (Arithmetic.V.EffectiveF
     rw [hvImpl]; exact ClosedConditionDimCondition.lift (i := 0) (arithmeticEffectiveForm_16 1 6 7 rfl)
   have hquot : NumberFieldQuotOfSizeCondition vojtaConst := finrankFinrankPos_3 _ _ hLiftEqBy_2
   have logHeightLeNum : Field.FamGenCondition_2 vojtaConst := Field.liftCondition _ _ hLiftEqBy_2 hArithmeticIdentity_6 hArithmeticIdentity_23
-  have oneLeExpExp : LangImpl.NumberFieldPolynomialCondition vojtaConst := LangImpl.hliftHquot _ _ hLiftEqBy_2 hArithmeticIdentity_23
+  have oneLeExpExp : PairHeightBounds.NumberFieldPolynomialCondition vojtaConst := PairHeightBounds.hliftHquot _ _ hLiftEqBy_2 hArithmeticIdentity_23
   have hnInProof : Field.FamGenCondition vojtaConst := vojtaConstInProof_6 _ fun _ => le_rfl
   exact ⟨vojtaConstInProof_2 G' hle, Field.aevalIff_11, vojtaConstInProof_6 G' hle,
     vojtaConstInProof_5 G' hle, Field.liftCondition _ _ hL hsize hquot, finrankFinrankPos_3 _ _ hL,
-    LangImpl.hliftHquot _ _ hL hquot, LangImpl.langCondition _ _ hL hsize hnInProof oneLeExpExp,
+    PairHeightBounds.hliftHquot _ _ hL hquot, PairHeightBounds.langCondition _ _ hL hsize hnInProof oneLeExpExp,
     HeightBounds.indepCardLeOfInjective _ _ hL hsize logHeightLeNum vojtaConstInProof⟩
 
 theorem arithmeticEffectiveForm_33 {i j : ℕ} (hij : i < j) :

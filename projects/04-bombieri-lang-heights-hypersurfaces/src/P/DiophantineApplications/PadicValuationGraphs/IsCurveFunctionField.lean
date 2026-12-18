@@ -2,7 +2,7 @@ import P.DiophantineApplications.PadicValuationGraphs.Place
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Classical Arithmetic.ChildParentTheory Polynomial IntermediateField Module
+open Classical Arithmetic.ValuationComplexes Polynomial IntermediateField Module
 
 section SectionsConesFramesSeparatesData
 variable (k K : Type) [Field k] [Field K] [Algebra k K]

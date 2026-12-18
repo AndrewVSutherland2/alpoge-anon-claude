@@ -1,6 +1,6 @@
 module
 public import P.GaloisPrimeEstimates.BumpProfiles.NeZeroAlgebraMapCondition
-public import P.GaloisPrimeEstimates.ProjectiveLineWindows.TowerConstants
+public import P.GaloisPrimeEstimates.ProjectiveLineWindows.DigitLevelRules
 public import P.GaloisPrimeEstimates.ProjectiveLineWindows.DistLeSum2
 public import P.GaloisPrimeEstimates.ProjectiveLineWindows.InlConditionLeDist
 public import P.RationalPointApproximation.RationalPointSteps.SupportMonomialLeDist2

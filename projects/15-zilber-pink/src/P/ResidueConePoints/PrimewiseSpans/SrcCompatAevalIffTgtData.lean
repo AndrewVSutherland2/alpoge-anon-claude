@@ -39,7 +39,7 @@ variable (w : PairMemDomUpperData)
 
 def lNeCard (P : Nat.Primes) (n : ℕ) (a : σ → ℕ → ℝ → ℝ≥0) (E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) :
     (w.A.res P).M.F :=
-  boxSum Finset.univ fun α => w.coneImpl P n (a α) (E α)
+  boxSum Finset.univ fun α => w.localDigitFiltration P n (a α) (E α)
 
 def PrimesIsRatCondition (ω : TotalDegreeRegularCondition) (S : ℝ) (n : ℕ) (a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0) (V : σ → MixedSampleSpace → ℤ) (R B e : ℝ) : Prop :=
   ∃ (y : w.A.M.F) (f : Nat.Primes → ℝ), IsRat w.d y R B ∧ (∀ P, 0 ≤ f P) ∧

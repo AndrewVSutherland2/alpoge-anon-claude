@@ -8,7 +8,7 @@ import P.NumberFieldHouses.IdealNormBounds.FinrankCastPos
 import P.NumberFieldHouses.IdealNormBounds.Ideal
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.AllDegreesForm
 open scoped nonZeroDivisors
 
@@ -136,12 +136,12 @@ theorem infinitePlaceMax (hB : NumberFieldFractionalIdealCondition) (hP : Arithm
       exact Finset.sum_le_sum fun w _ => mul_le_mul_of_nonneg_left (hle w) (Nat.cast_nonneg _)
     nlinarith
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 
 end
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 open scoped nonZeroDivisors
 
@@ -309,12 +309,12 @@ by
     rw [e1]
     nlinarith [mul_nonneg hr'.le hLogIdentity_23]
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 
 end
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 
 private lemma powBoundInProof_446 {q r : ℕ} (hr : 2 ≤ r) :
@@ -421,12 +421,12 @@ theorem castNonnegHr (hC : NumberFieldLogCondition_3) (hL : NumberFieldNormFinra
     exacts [b0Impl, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow, phiInProof, phiInProof_2, aclInProof, reindexFromBlocks]
   · linarith [hu i]
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 
 end
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open Arithmetic.AllDegreesForm
 
 theorem hcoefHleadHcoeffHnorm (hBEImpl : NumberFieldFractionalIdealCondition) (hSR : NumberFieldInfinitePlaceCondition) : NumberFieldMvPolynomialCondition_14 :=
@@ -443,6 +443,6 @@ theorem hcoefHleadHcoeffHnorm (hBEImpl : NumberFieldFractionalIdealCondition) (h
       (logBoundLeMaxLeft hSR finrankBoundValueNonneg) (hnormFractionalIdeal hBEImpl hSR finrankBoundValueNonneg))
     (castNonnegHr finrankBoundValueNonneg finrankFinrankPos_5)
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 
 end

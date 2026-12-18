@@ -11,7 +11,7 @@ private theorem arithmeticAllDegreesForm_14 {σ : Type} [Fintype σ] (Z : σ →
 
 private theorem locInProof_34 {σ τ : Type} [Fintype σ] (φ : (σ → ℤ) → τ → ℤ) (Z : σ → submoduleInProof_16)
     (hZImpl : ∀ α, ResidueGeometry.Loc (Z α)) (β : τ) : ResidueGeometry.Loc (eNNRealIdentity φ Z β) :=
-  (ResidueGeometry.Loc.productSubmodules hZImpl).comp fun v => φ v β
+  (ResidueGeometry.Loc.pi hZImpl).comp fun v => φ v β
 
 theorem varArithmeticHComp : HeightTransferCondition_6 := by
   intro varArithmetic A q σ _ Z pt hZImpl

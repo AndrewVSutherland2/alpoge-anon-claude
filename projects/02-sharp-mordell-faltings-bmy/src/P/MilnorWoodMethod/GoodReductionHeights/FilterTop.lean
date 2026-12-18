@@ -13,7 +13,7 @@ namespace Arithmetic.MilnorWood
 theorem coreFilter : TopologicalSpaceTowerConstants_3 :=
   Core.filterInProof_2.top bGt cardEqGenus filterTopBGt Core.coreInProof_3 (CoeffCondition.factorialConditionMonicCondition bGt).level (CoeffCondition.factorialConditionMonicCondition bGt).constantCoeffEqAlgebraMap
 
-namespace GenusImpl
+namespace PointedCurveNormalForms
 
 theorem filterTop : IsDomainCharZeroCondition_2 :=
   PointedCurveAlgebra.filterInProof_2.top bGt PointedCurveAlgebra.coreInProof_3 (RootMonodromy.bGt_4 bGt) (RootMonodromy.filterOrder bGt)
@@ -25,5 +25,5 @@ theorem filterTop_2 : TopologicalSpaceEvalIdentity :=
   have h := FormsL2Norm.filterInProof_2.top bGt latticeLeadingFilter groupInProof
   hformHC bGt NormalForms.framePre.constantInProof h.1 h.2
 
-end GenusImpl
+end PointedCurveNormalForms
 end Arithmetic.MilnorWood

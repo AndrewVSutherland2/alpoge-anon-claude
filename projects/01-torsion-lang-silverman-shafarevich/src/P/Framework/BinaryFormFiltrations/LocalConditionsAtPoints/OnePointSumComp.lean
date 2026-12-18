@@ -23,7 +23,7 @@ theorem mulIdentity_666 {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {z : M
     (hq : 2 * R ≤ q) : subInProof_50 (subInProof_112 g z R q) = q * onePoint_11 z R - onePoint_10 z R := by
   rw [submoduleIdentityEqRange, ← rangeEqMul hz hq]
   refine Finset.sum_congr rfl fun d _ => rangeIdentity_145 ?_
-  rw [submoduleInProof_28.maximalIdealMembership, ComapEqTruncTheory.subInfBotEq (ComapEqTruncTheory.comapSubmoduleEqBot_2 (matrixNeZero_2 hg _)), sumIdentity_7,
+  rw [submoduleInProof_28.maximalIdealMembership, ComapEqTruncTheory.subInfBotEq (ComapEqTruncTheory.comapEqBot_2 (matrixNeZero_2 hg _)), sumIdentity_7,
     Finset.sum_range fun j => rank (z.step (R - j))]
 
 variable [Infinite K]

@@ -56,9 +56,9 @@ theorem distBound_216 (h : L2Filtration.IsOpposite b b') {N : FiniteMassSubmodul
     (hg : FiniteMassSubmoduleSystem.TopComapBoundLowIdentityCastSuccLe g b V') (n : ℕ) (x y : M.F) :
     dist (g.mapFiltration x) (g.mapFiltration y) ≤ dist ((c n).valueNonnegPolynomialLe.mapFiltration x) ((c n).valueNonnegPolynomialLe.mapFiltration y) := by
   have topInProof := matrixIdentity_124 g h (by rw [matrixIdentity, hg.lowIdentity, matrixIdentity])
-  have statement_eq_proof_type z : g.mapFiltration ((c n).valueNonnegPolynomialLe.mapFiltration z) = g.mapFiltration z := (hc n).clipStepConditionEq n.succ_ne_zero g topInProof
+  have argumentInProof_159 z : g.mapFiltration ((c n).valueNonnegPolynomialLe.mapFiltration z) = g.mapFiltration z := (hc n).clipStepConditionEq n.succ_ne_zero g topInProof
     (hg.lowIdentity z).le (wIdentity_10 hg.topInProof topInProof (hg.comapBound b') ▸ hg.comapBound z)
-  simpa [statement_eq_proof_type] using g.lipschitzWithInProof_2.dist_le_mul ((c n).valueNonnegPolynomialLe.mapFiltration x) ((c n).valueNonnegPolynomialLe.mapFiltration y)
+  simpa [argumentInProof_159] using g.lipschitzWithInProof_2.dist_le_mul ((c n).valueNonnegPolynomialLe.mapFiltration x) ((c n).valueNonnegPolynomialLe.mapFiltration y)
 
 end StepLogCondition
 

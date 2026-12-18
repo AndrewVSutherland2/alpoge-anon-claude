@@ -10,7 +10,7 @@ import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {Q q : σ → ℕ} [∀ α, NeZero (Q α)]
@@ -221,4 +221,4 @@ theorem zMod_147 (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {τ' : �
     have hCardEqAddMem : 17 / sc.G = 17 * (1 / sc.G) := by ring
     linarith
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

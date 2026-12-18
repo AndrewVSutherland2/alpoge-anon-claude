@@ -6,7 +6,7 @@ import P.ClassFieldTheory.ArtinReciprocity.ValuationBoundIffIdeal
 import P.ClassFieldTheory.ArtinReciprocity.OneLeCardIdeal
 import P.ClassFieldTheory.ArtinReciprocity.TendstoInvNhdsGTZeroTendstoNhdsWithinOfTendstoNhdsOfEventuallyWithin
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -255,4 +255,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

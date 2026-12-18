@@ -172,7 +172,7 @@ def subgroupInProof_7 : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ :
     ∀ E : Finset A, (∀ τ ∈ E, τ ∈ X ∧ τ ∉ W) → ∃ f ∈ isHomogeneousIdentity θ, (∀ τ ∈ W, f τ = 0) ∧ ∀ τ ∈ E, f τ ≠ 0) ∧
   ∀ (K : Subfield ℂ) (W Y : Set A), Y ⊆ W → (∀ τ ∈ Y, θ τ ≠ 0 ∧ ∀ c₀ c, totalDegreeEqAeval θ c₀ τ c ∈ K) →
     (∀ f ∈ isHomogeneousIdentity θ, (∀ τ ∈ Y, f τ = 0) → ∀ τ ∈ W, f τ = 0) → MvPolynomialIsHomogeneousCondition_9 θ K W
-def BinaryPolynomialImpl : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ : A → κ → ℂ) 𝒯, ModelInProof X θ 𝒯 →
+def GenericPointDimEqTrdeg : Prop := ∀ (A κ : Type) [Fintype κ] (X : Set A) (θ : A → κ → ℂ) 𝒯, ModelInProof X θ 𝒯 →
   (∀ (W : Set A) (K : Set ℂ), Subvariety X (isHomogeneousIdentity θ) W → K.Countable → ∃ p ∈ W, W ⊆ detLog X θ K p) ∧
   (MvPolynomialIsHomogeneousCondition_9 θ AlgebraicNumbersImpl X → ∀ K : Subfield ℂ, IsAlgClosed K → ∀ p ∈ X, Subvariety X (isHomogeneousIdentity θ) (detLog X θ K p) ∧
     ∀ c₀, θ p c₀ ≠ 0 → existsDifferentiableOnMetric θ c₀ (detLog X θ K p) = idealMvPolynomial_5 K (totalDegreeEqAeval θ c₀ p) ∧

@@ -62,7 +62,7 @@ theorem rangeInProof_36 (hWeightedHomogeneousComponent : 𝔭.SubringLamConditio
   rw [← W.combIdentityFamEq hZImpl]
   exact h _ _
 
-theorem rangeInProof_61 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {g : ProjectiveVarietiesImpl} (hg : ∀ a, g • W.K Z a = W.K Z' a)
+theorem rangeInProof_61 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {g : RenamingSeq} (hg : ∀ a, g • W.K Z a = W.K Z' a)
     (h : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z))) : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z')) := by
   rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
   rw [← hg, ← hg, W.subgroupEquivMatrixIdentityEq hWeightedHomogeneousComponent]
@@ -143,9 +143,9 @@ theorem updateCondition_2 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondit
     by_cases hδ : δ = α <;> simp [hδ]
   have move := hg (fun δ i v => if δ = α then v α + u i * v γ else v δ) (by
     simpa only [← form Z] using ((FamImpl.famInProof_2 hZImpl).famUpdate hNeInProof hs).1) a
-  have statement_eq_proof_type : g • W.K Z a = W.K Z' a := hg (fun δ _ v => v δ) (fun δ => ⟨_, hZImpl.addGtLog δ⟩) a
+  have argumentInProof_159 : g • W.K Z a = W.K Z' a := hg (fun δ _ v => v δ) (fun δ => ⟨_, hZImpl.addGtLog δ⟩) a
   rw [form, form] at move
-  rw [← move, ← statement_eq_proof_type, W.subgroupEquiv_5 _ _ _ hWeightedHomogeneousComponent, W.subgroupEquiv_5 _ _ _ hWeightedHomogeneousComponent, h a ha]
+  rw [← move, ← argumentInProof_159, W.subgroupEquiv_5 _ _ _ hWeightedHomogeneousComponent, W.subgroupEquiv_5 _ _ _ hWeightedHomogeneousComponent, h a ha]
 end Step
 
 theorem powBoundInProof_276 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {z₀ logDetEqMax x₀ xs c : W.X} {e : ℝ} (hn : idealEqLog logDetEqMax = idealEqLog z₀) (hx : idealEqLog x₀ ≤ idealEqLog z₀)

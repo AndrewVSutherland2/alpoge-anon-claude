@@ -12,7 +12,7 @@ namespace ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory
 variable [Arithmetic.ScaleRegime.subringInProof]
 open RadialMetricAction
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {s : Sc} {n C₀ : ℕ} (h : Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData s n C₀ p)
-  {T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {j : ℕ} (hj : j < n)
+  {T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {j : ℕ} (hj : j < n)
 include h
 omit [W.IsDense] in
 theorem _root_.Arithmetic.ScaleRegime.lamIdentityLeLam {E : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal E) : radius (s.lamIdentity • entropyFiltration W E) ≤ s.lam * (Arithmetic.ScaleRegime.sumIffAeval s) := by

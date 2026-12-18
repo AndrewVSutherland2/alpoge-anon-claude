@@ -47,7 +47,7 @@ theorem rangeIdentity (hc : WittVectorRangeCoeffToZModData p c) (ht : SubmoduleF
 
 omit [CharP K p] in
 theorem submoduleSpanLeMem_2 {ht : SubmoduleFinrankBoundCondition p K t} {S : ProjectiveVarietiesCondition dep → Prop} {x : A}
-    (hx : x ∈ ((evalEqZero_3 ht f).comapSubmodule (shift p D)).G S) : f x ∈ ⨆ s ∈ {s | S s}, submoduleInProof_196 p K D t s := by
+    (hx : x ∈ ((evalEqZero_3 ht f).comap (shift p D)).G S) : f x ∈ ⨆ s ∈ {s | S s}, submoduleInProof_196 p K D t s := by
   refine (Submodule.span_le.2 ?_ : iteratedPreimage p K t _ ≤ _) ((iteratedPreimageIff ht).1 hx)
   rintro _ ⟨I, ⟨s, hs, hI⟩, rfl⟩
   exact le_iSup₂_of_le (f := fun s (_ : s ∈ {s | S s}) => submoduleInProof_196 p K D t s) s hs le_rfl
@@ -60,7 +60,7 @@ theorem liftGt_3 (hc : WittVectorRangeCoeffToZModData p c) {ht : SubmoduleFinran
     Lift p K D t (depInProof_23 p dep c K) (f.comp (aeval fun β : elimInr dep => ν β.1.1 (dep β.1.1 - 1 - β.1.2)))
       fun β => f (n β D) where
   integralIdentityMem β := by
-    refine (iteratedPreimageIff ht).1 ((evalEqZero_3 ht f).mono ?_ (h.addMemComapSubmodule β 0))
+    refine (iteratedPreimageIff ht).1 ((evalEqZero_3 ht f).mono ?_ (h.addMemComap β 0))
     rintro _ ⟨_, rfl, rfl⟩ γ
     rfl
   lead a L hL hL' := by

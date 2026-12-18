@@ -12,7 +12,7 @@ namespace ArithmeticProofFramework.ResidueGeometry.ENNRealIsDenseTheory
 variable [Arithmetic.ScaleRegime.subringInProof]
 open RadialMetricAction
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {s : Sc} {n C₀ : ℕ} (h : Arithmetic.ScaleRegime.PowBoundAddBoundLamSqLeData s n C₀ p)
-  {T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {j : ℕ} (hj : j < n) {q q' : ℕ} [NeZero q] [NeZero q']
+  {T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {j : ℕ} (hj : j < n) {q q' : ℕ} [NeZero q] [NeZero q']
   (hq : Real.log (Fintype.card (ZMod q)) ≤ s.J) {δ : ℝ} {yo : (MixedSampleSpace → ZMod q) → W.M.F} (hS : submoduleInProof_7 T j δ yo)
   (hP : PderivGtCondition T s j δ q' yo)
   (mulEqCard : ∀ Y : MixedSampleSpace → ZMod q', IsUniformLocal Y →
@@ -73,13 +73,13 @@ theorem _root_.Arithmetic.ScaleRegime.distLeAdd_7 {m : ℝ} (hmqImpl : m / q' �
     exact_mod_cast Int.abs_ediv_le_abs _ _
   have hValuationSubringEqRangeStep : IsDeterminedBy (fun ω => V ω / p) V := by traceDivisibilityY
   obtain ⟨X, E, -, subInProof_14, -, hBoundedDegreeIdentity_2, d₁, d₀⟩ := Arithmetic.ScaleRegime.zModLeDist_2 h hq hS hP mulEqCard hX hi hValuationSubringEqRangeStep small hmqImpl
-  have statement_eq_proof_type : T.G j (mvPolynomialPolynomial_2 E fun ω => V ω / p) = T.G j E := by
+  have argumentInProof_159 : T.G j (mvPolynomialPolynomial_2 E fun ω => V ω / p) = T.G j E := by
     refine T.zMod_24 j hj.le _ _ (indepInProof_7 subInProof_14 (indepInProof_2 hBoundedDegreeIdentity_2 (submoduleInjective_2 _ _)) hValuationSubringEqRangeStep).1 subInProof_14 fun ω => ?_
     have : (p : ℤ) ^ j ∣ V ω / p := by
       rw [← mul_dvd_mul_iff_left hp, div, ← pow_succ']
       exact (hV ω).1
     simpa [mvPolynomialPolynomial_2] using (Int.castRingHom (ZMod (p ^ n))).map_dvd this
-  simp only [statement_eq_proof_type, div] at d₁
+  simp only [argumentInProof_159, div] at d₁
   have eqvRefl := T.eqvReflSubmoduleMatrix j hj.le
   have cancel := (distIdentity_3 hBoundedDegreeIdentity_2 ((eqvRefl.isCentered E subInProof_14).smul (hiN (Arithmetic.ScaleRegime.subringMembership s) s.lam)) (submoduleMatrix_33 eqvRefl.eqv subInProof_14 (submoduleInjectiveSubmodule _) _)
     ((hS.eqv.aevalEqU (indepInProof_7 hX hi (submoduleInjectiveSubmodule V)).1).mono (by traceDivisibilityY)) ((hS.eqv.aevalEqU hX).mono (submoduleInjective _ _))).1

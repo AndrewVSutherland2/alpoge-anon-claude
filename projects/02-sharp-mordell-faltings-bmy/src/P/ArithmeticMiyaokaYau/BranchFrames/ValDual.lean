@@ -1,13 +1,13 @@
 import P.ArithmeticMiyaokaYau.BranchFrames.Tangent2
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open FunctionFieldCurves
 
 theorem valDual (h1 : ValuationConditionRegularCondition) (h2 : LiftRegularCondition) (h3 : ValRegularCondition_2) (h4 : ValRegularCondition) (h5 : PointsSpanCondition) (h6Impl : PointsRegularCondition)
     (h7 : SystemLeadCondition_2) (h8Impl : ArithmeticLocCondition_2) (h9Impl : ValCondition_6) (h10Impl : TangentPointsCondition) (h11Impl : TangentPointsCondition_2) (h12 : TangentSmoothEtaleChartCondition)
     (h13 : PointsTangentCondition) (depCondition_6 : FamIndepCondition_3) (depInProof_131 : TangentDualConditionCondition) (expInProof_148 : DualConditionTangentCondition) (depInProof_132 : DualCondition_3) (memComplSingletonIff_4 : TruncCarrierModelConditionCondition) (memComplSingletonIff_6 : FamIndepCondition_2)
-    (memComplSingletonIff : PointsFrameConditionCondition_3) (h21 : PointsFrameConditionCondition_2) (memComplSingletonIff_2 : AbcStatementRelativeInequalityAt_2) (h23 : PointsFrameConditionCondition) (zModCastHom_3 : SchemeCondition) (memComplSingletonIff_5 : FinrankConditionCutOutInWeight_3) (memComplSingletonIff_7 : RegularValCondition)
+    (memComplSingletonIff : PointsFrameConditionCondition_3) (h21 : PointsFrameConditionCondition_2) (memComplSingletonIff_2 : DifferentialBasisDetHeightOfSteps) (h23 : PointsFrameConditionCondition) (zModCastHom_3 : SchemeCondition) (memComplSingletonIff_5 : FinrankConditionCutOutInWeight_3) (memComplSingletonIff_7 : RegularValCondition)
     (memComplSingletonIff_3 : BirationalLiftConditionCondition) (pointsInProof_14 : FinrankConditionMvPolynomial) (pointsInProof_17 : AppendCondition) (hPowBound_74 : BoundedDegreeCondition_6) (h31 : MvPolynomialCardCarrierCondition) (h32 : LiftCountCondition_2)
     (famCondition_2 : FamCondition) (ltTransPolynomialIdentityLt : InterCondition) (dualCondition_5 : DualCondition_4) (pointsInProof_13 : DistConditionCondition_2) (pointsInProof_16 : HeightTransferCondition_5) (coreCondition_54 : CoreCondition_3)
     (pointsInProof_15 : FrameConditionCondition_2) :
@@ -16,7 +16,7 @@ theorem valDual (h1 : ValuationConditionRegularCondition) (h2 : LiftRegularCondi
   have hRegularIdentity : RegularImpl := h2 k.aevalEqAlgebraMap v.cardIffValuationIdentity
   have hPoints_11 : FrameConditionValuationCondition_6 := h3 k.aevalEqAlgebraMap v hRegularIdentity
   have hPoints_14 : FrameConditionValuationCondition_2 := h4 k.aevalEqAlgebraMap v v.valuationInProof_7 hPolyIdentity_4 hRegularIdentity
-  have points' : PointsImpl := h5 k.aevalEqAlgebraMap v.valuationInProof_4 hRegularIdentity hPoints_11 hPoints_14
+  have points' : EvalAtPlaces := h5 k.aevalEqAlgebraMap v.valuationInProof_4 hRegularIdentity hPoints_11 hPoints_14
   have hPoints_5 : OnePointInjInjectiveData := h6Impl k.aevalEqAlgebraMap v.cardIffValuationIdentity
   have hIsIntegrallyClosedIdentity : SubMatrixLowRelEqCases := h7 t.mvPolynomialIffEval points'
   have hPointsIdentity_3 : AbsoluteValueIsNonarchimedean := h8Impl k.aevalEqAlgebraMap t hRegularIdentity points'
@@ -53,4 +53,4 @@ theorem valDual (h1 : ValuationConditionRegularCondition) (h2 : LiftRegularCondi
   have hSecondIdentity_6 : DimCondition := pointsInProof_15 p hPointsIdentity_5 second'
   ⟨hSecondIdentity_6, second'⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

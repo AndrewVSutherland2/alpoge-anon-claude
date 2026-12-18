@@ -32,7 +32,7 @@ structure NumDenMapRingHomData.MonicEqnRangeNumData (D : NumDenMapRingHomData p 
 theorem LiftValuationSubringLiftIsRegular.valuationSubringEqValue (F : LiftValuationSubringLiftIsRegular M E) (hx : CoeffSubfieldCondition k M.algebraMapIdentity) {D : NumDenMapRingHomData p k}
     {c c' : MonicMonicAevalEqZeroAevalAevalData M E} (hD : D.MonicEqnRangeNumData c c') {h : K} (hh : h ∈ submoduleInProof_62 k M.algebraMapIdentity (p + 1)) {B : k[X][Y]} {r : ℕ}
     (hr : r ≤ 2 * p) (hB : h / derivationRatFunc k M.algebraMapIdentity (M.red c.x) ^ (p + 1) * aeval (M.red c.x) D.n ^ r =
-      aevalAeval (M.red c.x) (M.red c.y) B) : F.valuationSubringInProof_32 h = D.valueImpl B r := by
+      aevalAeval (M.red c.x) (M.red c.y) B) : F.valuationSubringInProof_32 h = D.traceResidue B r := by
   classical
   set x := M.red c.x
   set y := M.red c.y

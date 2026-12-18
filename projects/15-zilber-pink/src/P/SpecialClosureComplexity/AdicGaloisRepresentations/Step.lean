@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.AdelicGaloisAction.TransposeMulEquivFun
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subringInProof_7
+namespace PureShimura.MatrixLieAlgebras.subringInProof_7
 open Matrix Module PureShimura.L PureShimura.LT.A.K PureShimura.GaloisRepresentations.B Filter
 open Algebra (adjoin)
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
@@ -280,4 +280,4 @@ theorem topSubmoduleCondition_2 (a2 : SiegelModularVarieties.F.SubfieldCountable
   have t := tor natDegreeBound ne oneLtValuation chartAtEqFderiv fullCondition_65 submoduleBound_3 x a2 log fullCondition_66 powMemIdeal mk logLeNatAbs pl injectiveIdentity b g
   e injectiveIdentity mvPolynomialSubring (c pl injectiveIdentity t) (l pl injectiveIdentity re sp lc submoduleInProof_36 mvPolynomialSubring a g t (f w pl g t))
 
-end PureShimura.BinaryPolynomialImpl.subringInProof_7
+end PureShimura.MatrixLieAlgebras.subringInProof_7

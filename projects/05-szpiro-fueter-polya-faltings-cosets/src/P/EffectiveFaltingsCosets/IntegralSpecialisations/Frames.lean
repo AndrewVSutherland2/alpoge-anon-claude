@@ -40,12 +40,12 @@ def encodeBound : Finset (gen (finsuppMembership θ lam y)) :=
 def genFinsuppMembership {d : ℕ}
     (aevalEqPolynomial : Basis (Fin d) (gen (finsuppMembership θ lam y)) (Derivation ℚ (gen (finsuppMembership θ lam y)) (gen (finsuppMembership θ lam y))))
     (u : Fin d → gen (finsuppMembership θ lam y)) : gen (finsuppMembership θ lam y) :=
-  (rootSharpMordellConjecture_2 (finsuppMembership θ lam y) aevalEqPolynomial).matrixDet u
+  (pairOfGenerators (finsuppMembership θ lam y) aevalEqPolynomial).matrixDet u
 
 open Classical in
 def frames {d : ℕ} (aevalEqPolynomial : Basis (Fin d) (gen (finsuppMembership θ lam y)) (Derivation ℚ (gen (finsuppMembership θ lam y)) (gen (finsuppMembership θ lam y)))) :
     Finset (Fin d → gen (finsuppMembership θ lam y)) :=
-  (Fintype.piFinset fun _ => encodeBound S θ lam y).filter fun β => (rootSharpMordellConjecture_2 (finsuppMembership θ lam y) aevalEqPolynomial).matrixDet β ≠ 0
+  (Fintype.piFinset fun _ => encodeBound S θ lam y).filter fun β => (pairOfGenerators (finsuppMembership θ lam y) aevalEqPolynomial).matrixDet β ≠ 0
 
 open Classical in
 def finrankEqLogHeight (hθ : IntermediateField.adjoin ℚ {θ} = ⊤) (n : Fin N → ℕ) {d : ℕ}
@@ -56,7 +56,7 @@ def finrankEqLogHeight (hθ : IntermediateField.adjoin ℚ {θ} = ⊤) (n : Fin 
       genFinsuppMembership_3 S θ lam y hθ q.1 q.2.1 q.2.2.1 q.2.2.2) ∪
     (Finset.univ.image fun j => ((n j : gen (finsuppMembership θ lam y)))⁻¹) ∪ {genFinsuppMembership_4 S θ lam y hθ} ∪
     (Finset.univ.image (genFinsuppMembership_2 S θ lam y)) ∪
-    (frames S θ lam y aevalEqPolynomial).image (rootSharpMordellConjecture_2 (finsuppMembership θ lam y) aevalEqPolynomial).matrixDet
+    (frames S θ lam y aevalEqPolynomial).image (pairOfGenerators (finsuppMembership θ lam y) aevalEqPolynomial).matrixDet
 
 def elimLam_2 {F : Type} [Field F] (hθ : IntermediateField.adjoin ℚ {θ} = ⊤) (z : PointImpl (gen (finsuppMembership θ lam y)) F) :
     Option (Fin p × Fin S.ω.g) → F :=

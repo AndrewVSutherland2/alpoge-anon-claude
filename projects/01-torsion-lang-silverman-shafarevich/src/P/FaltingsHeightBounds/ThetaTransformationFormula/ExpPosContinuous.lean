@@ -289,13 +289,13 @@ private lemma summableGtPow_7 :
 private lemma summableExp_5 {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     (α β : Fin g → ℝ) : Summable (expInProof_89 (expInProof_137 τ α β)) := by
   obtain ⟨B, hB⟩ := existsExpRange hτ α β (2 * g)
-  set constantZeroImpl := ∫ v, ‖expInProof_137 τ α β v‖ with hB0
-  have h0 : ∀ m, ‖expInProof_89 (expInProof_137 τ α β) m‖ ≤ constantZeroImpl := fun m => by
+  set argumentInProof_141 := ∫ v, ‖expInProof_137 τ α β v‖ with hB0
+  have h0 : ∀ m, ‖expInProof_89 (expInProof_137 τ α β) m‖ ≤ argumentInProof_141 := fun m => by
     rw [vectorFourierIdentity]
     exact VectorFourier.norm_fourierIntegral_le_integral_norm _ _ _ _ _
-  have hConstantZeroEqNormNonneg : 0 ≤ constantZeroImpl := (norm_nonneg _).trans (h0 0)
+  have hConstantZeroEqNormNonneg : 0 ≤ argumentInProof_141 := (norm_nonneg _).trans (h0 0)
   have hbound : ∀ m : Fin g → ℤ, ‖expInProof_89 (expInProof_137 τ α β) m‖ ≤
-      4 ^ g * (constantZeroImpl + max B 0) * ∏ j, ((1 + |(m j : ℝ)|) ^ 2)⁻¹ := by
+      4 ^ g * (argumentInProof_141 + max B 0) * ∏ j, ((1 + |(m j : ℝ)|) ^ 2)⁻¹ := by
     intro m
     rcases isEmpty_or_nonempty (Fin g) with hg | hg
     · have : g = 0 := by
@@ -314,13 +314,13 @@ private lemma summableExp_5 {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl 
       gcongr with j hj
       exact hj0 j hj
     have hmainImpl : ‖expInProof_89 (expInProof_137 τ α β) m‖ * (1 + M) ^ (2 * g) ≤
-        4 ^ g * (constantZeroImpl + max B 0) := by
+        4 ^ g * (argumentInProof_141 + max B 0) := by
       calc ‖expInProof_89 (expInProof_137 τ α β) m‖ * (1 + M) ^ (2 * g)
           ≤ ‖expInProof_89 (expInProof_137 τ α β) m‖ * (4 ^ g * (1 + M ^ (2 * g))) := by
             gcongr; exact powBoundInProof_1608 M hM0Impl g
         _ = 4 ^ g * (‖expInProof_89 (expInProof_137 τ α β) m‖ +
             M ^ (2 * g) * ‖expInProof_89 (expInProof_137 τ α β) m‖) := by ring
-        _ ≤ 4 ^ g * (constantZeroImpl + max B 0) := by
+        _ ≤ 4 ^ g * (argumentInProof_141 + max B 0) := by
             gcongr
             · exact h0 m
             · exact (hB m j0Impl).trans (le_max_left _ _)
@@ -328,8 +328,8 @@ private lemma summableExp_5 {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl 
     calc ‖expInProof_89 (expInProof_137 τ α β) m‖
         = ‖expInProof_89 (expInProof_137 τ α β) m‖ * (1 + M) ^ (2 * g) *
             ((1 + M) ^ (2 * g))⁻¹ := by field_simp
-      _ ≤ 4 ^ g * (constantZeroImpl + max B 0) * ((1 + M) ^ (2 * g))⁻¹ := by gcongr
-      _ ≤ 4 ^ g * (constantZeroImpl + max B 0) * ∏ j, ((1 + |(m j : ℝ)|) ^ 2)⁻¹ := by gcongr
+      _ ≤ 4 ^ g * (argumentInProof_141 + max B 0) * ((1 + M) ^ (2 * g))⁻¹ := by gcongr
+      _ ≤ 4 ^ g * (argumentInProof_141 + max B 0) * ∏ j, ((1 + |(m j : ℝ)|) ^ 2)⁻¹ := by gcongr
   exact Summable.of_norm_bounded
     ((prodGt_28 (fun k => by positivity) summableGtPow_7).mul_left _) hbound
 

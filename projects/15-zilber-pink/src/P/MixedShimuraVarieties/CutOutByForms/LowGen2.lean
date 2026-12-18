@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.matrixInProof_45
 open SiegelModularVarieties Matrix MvPolynomial MixedSiegelBounds
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E MvPolynomialEvalCondition_5 SubfieldWittVectorCondition Le polynomialIdentity_2 integralBoundEqMin rBound monotoneNatOfLeSuccXBoundLe addIdentity_3)
+open SiegelOptimalBounds (IsLarge E MvPolynomialEvalCondition_5 SubfieldWittVectorCondition Le polynomialIdentity_2 integralBoundEqMin rBound monotoneNatOfLeSuccXBoundLe addIdentity_3)
 open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
@@ -38,7 +38,7 @@ theorem lowGen (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k : Co
   obtain ⟨s, hs⟩ := ((G.f.subgroupInProof_21 _ _ _ _).1 V sV.1).1
   obtain ⟨_, _, K, -, k2Impl, k3, -, -, k6⟩ := subfieldSubsetK s
   obtain ⟨A1, A2, BallEncardCondition, BallSigCondition, BallDifferentiableOnCondition⟩ := hAuxBnd hAckBound (μ := evalGtIdentity (Fintype.card (elimAddCases g r M)) e) (by omega) a1 (valuationLeOne.trans a4Impl) ackBound_2 a2 a3
-  obtain ⟨matrixInProof_81, z1Impl, z2Impl, powMemAddSubmonoid⟩ := subringInProof_8 (evalGtIdentity (Fintype.card (elimAddCases g r M)) e + j * zilberPinkConjectureEqToL M V) (((Nat.le_add_right _ _).trans (Nat.le_add_right _ _)).trans A2)
+  obtain ⟨matrixInProof_81, z1Impl, z2Impl, powMemAddSubmonoid⟩ := subringInProof_8 (evalGtIdentity (Fintype.card (elimAddCases g r M)) e + j * algDim M V) (((Nat.le_add_right _ _).trans (Nat.le_add_right _ _)).trans A2)
   have hMonoIdentity_23 := hAckBound.mono a7
   have u : ∀ {x} (i : ℕ), x ≤ R → x ≤ E i ω := fun i h => (h.trans a7).trans (rBound i ω)
   have B1Impl := powBoundInProof_14 (hMonoIdentity_23.E 1) (u 1 a4Impl)
@@ -48,7 +48,7 @@ theorem lowGen (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k : Co
   have mvPolynomialEqDet : E 1 R ≤ E 1 (E 1 (E 1 ω)) := SiegelOptimalBounds.stepIffWIdentityLe 1 ((u 1 le_rfl).trans (rBound 1 _))
   have cVImpl := MixedSiegelBounds.A.univInProof_2 (MixedSiegelBounds.A.univCard fx finsuppAntidiagIffDegree sV (ω := ω + 2) (by omega) (MixedSiegelBounds.A.MvPolynomialUnivCondition.mono mvPolynomialInProof_44 (by omega)))
     (powBoundInProof_14 hMonoIdentity_23 (a4Impl.trans a7)).1
-  choose! Φ mvPolynomialAeval_74 mvPolynomialInProof_1022 using fun W (h : W ∈ z1Impl.toFinset.filter fun W => differentiableOnGtEval M' W + zilberPinkConjectureEqToL M' W < (j * minpolyIdentity 𝔩 τ₀ : ℕ)) =>
+  choose! Φ mvPolynomialAeval_74 mvPolynomialInProof_1022 using fun W (h : W ∈ z1Impl.toFinset.filter fun W => differentiableOnGtEval M' W + algDim M' W < (j * minpolyIdentity 𝔩 τ₀ : ℕ)) =>
     have o := z1Impl.mem_toFinset.1 (Finset.mem_filter.1 h).1
     elim valuationLtOne G.f.conjInProof_31 p1 (((hMonoIdentity_23.E 1).E 1).E 1) hM submoduleInProof_8 (eq.mono ((rBound 1 R).trans mvPolynomialEqDet)) (A1.trans mvPolynomialEqDet) hπ hι (c₀ := c₀) (I := I) cVImpl
       (MixedSiegelBounds.A.univInProof_2 (MixedSiegelBounds.A.univCard fx hConjLeRfl_2 o.1 (ω := ω + 2) (by omega) (MixedSiegelBounds.A.MvPolynomialUnivCondition.mono (powMemAddSubmonoid W o) (by omega)))
@@ -60,7 +60,7 @@ theorem lowGen (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k : Co
       omega
   obtain ⟨natAddIdentity, natAddIdentity_2⟩ := cardNeZero_4 _ mvPolynomialAeval_74
   have D1 := boundRange ((((hMonoIdentity_23.E 1).E 1).E 1).E 2) (rBound 2 _) (c := (z1Impl.toFinset.filter
-      fun W => differentiableOnGtEval M' W + zilberPinkConjectureEqToL M' W < (j * minpolyIdentity 𝔩 τ₀ : ℕ)).card) (by
+      fun W => differentiableOnGtEval M' W + algDim M' W < (j * minpolyIdentity 𝔩 τ₀ : ℕ)).card) (by
       rw [addIdentity_3, addIdentity_3, addIdentity_3]
       exact (((Finset.card_filter_le _ _).trans (Set.ncard_eq_toFinset_card _ z1Impl).ge).trans z2Impl).trans (rBound _ _))
     (n := Fintype.card (elimAddCases g r M)) (by rw [addIdentity_3, addIdentity_3, addIdentity_3]; exact u _ a4Impl) (e := e) (by rw [addIdentity_3, addIdentity_3, addIdentity_3]; exact u _ a2)
@@ -89,10 +89,10 @@ theorem lowGen (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k : Co
   rw [addIdentity_3] at idealMvPolynomial
   obtain ⟨W, w1Impl, w2Impl, submoduleExpSym⟩ := aevalEqZero_3 G k b (naturalInProof_57 j le_rfl) K matrixInProof_81 idealMvPolynomial
   have submoduleInProof_20 := up g r j 𝔩 τ₀ p n1 fun i => (x1 i).2.1
-  have hValuationEqMax : W ∈ z1Impl.toFinset.filter fun W => differentiableOnGtEval M' W + zilberPinkConjectureEqToL M' W < (j * minpolyIdentity 𝔩 τ₀ : ℕ) :=
+  have hValuationEqMax : W ∈ z1Impl.toFinset.filter fun W => differentiableOnGtEval M' W + algDim M' W < (j * minpolyIdentity 𝔩 τ₀ : ℕ) :=
     Finset.mem_filter.2 ⟨z1Impl.mem_toFinset.2 w1Impl, by
       rw [Nat.mul_succ] at powBoundInProof_2
-      generalize j * zilberPinkConjectureEqToL M V = a at *
+      generalize j * algDim M V = a at *
       generalize j * minpolyIdentity 𝔩 τ₀ = c at *
       omega⟩
   exact x2Impl (Finset.prod_eq_zero hValuationEqMax (mvPolynomialInProof_1022 W hValuationEqMax p (fun i => ⟨(x1 i).1, (x1 i).2.2.1⟩) w2Impl))

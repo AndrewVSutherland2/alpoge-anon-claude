@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.AuxNatCast
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -48,4 +48,4 @@ theorem genusLow : DualConditionTangentCondition := by
     exact ⟨(congrArg (·.map (φ i)) hD.unit.1).trans (Matrix.map_one _ memComplSingletonIff_6 memComplSingletonIff_4),
       (congrArg (·.map (φ i)) hD.unit.2).trans (Matrix.map_one _ memComplSingletonIff_6 memComplSingletonIff_4)⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

@@ -65,7 +65,7 @@ omit [Fact p.Prime] in
 theorem addIdentity_86 (h : IsAdmissibleWindow p η l) : (hiEndNNReal η l : ℝ) = l * (1 + η / 2) :=
   Real.coe_toNNReal _ (mul_nonneg (by linarith [h.expLeY]) (by linarith [h.eta_pos]))
 
-theorem vojtaConjectureEqArithmetic (h : IsAdmissibleWindow p η l) : aevalIdentity_8 p l = hiEndNNReal η l + aevalIdentity_4 η l := by
+theorem card_mul_eq_hiEndNNReal_add (h : IsAdmissibleWindow p η l) : aevalIdentity_8 p l = hiEndNNReal η l + aevalIdentity_4 η l := by
   apply NNReal.eq
   rw [NNReal.coe_add, mulIdentity_359 h, addIdentity_86 h, aevalIdentity_8, cardIdentity_4 h]
   push_cast
@@ -106,7 +106,7 @@ theorem PrimeIcoLinearIndependentIndicator.aIdentity (hb : PrimeIcoLinearIndepen
       liftDigitWeight η l j (aevalIdentity_8 p l) (S.indicator primeInProof_37) i μ - aevalIdentity_4 η l =
         liftDigitWeight η l j (hiEndNNReal η l) 0 i μ := by
   obtain ⟨hm, hp⟩ := hb.val μ hμ
-  have h3 : aevalIdentity_8 p l - aevalIdentity_4 η l = hiEndNNReal η l := by rw [vojtaConjectureEqArithmetic h, add_tsub_cancel_right]
+  have h3 : aevalIdentity_8 p l - aevalIdentity_4 η l = hiEndNNReal η l := by rw [card_mul_eq_hiEndNNReal_add h, add_tsub_cancel_right]
   simp only [liftDigitWeight, Pi.add_apply]
   by_cases hw : μ ∈ window η l
   · have hS : μ ∈ S := hA hw

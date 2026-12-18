@@ -3,7 +3,7 @@ import P.PointedCurveHeights.CellHeightBounds.MaximalCells
 open scoped LaurentSeries
 open MvPolynomial
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 open NormalForms Cone
 
 variable {g : ℕ}
@@ -45,7 +45,7 @@ private lemma subsemiringDepAlgEquiv (cells : TopIntSmulSubData) {R : Type} [Com
   ⟨(cells.rootIff.genusInProof_2 R).1, by rw [AlgEquiv.refl_toAlgHom, Subalgebra.map_id]⟩
 
 private lemma hahnSeriesSingle (cells : TopIntSmulSubData) {L : Type} [Field L] [CharZero L] {C : MvPolynomialPolynomialConstBallData L g} {S : Finset ℕ}
-    (hg : 0 < g) (hC : C.IsFormImpl S) : C.SmoothMatrixMembershipCondition S 0 C := by
+    (hg : 0 < g) (hC : C.IsNormalForm S) : C.SmoothMatrixMembershipCondition S 0 C := by
   obtain ⟨hV, hE, hN, hS⟩ := hC
   refine ⟨⟨fun _ _ => rfl, hV, hS, AlgEquiv.refl, subsemiringDepAlgEquiv cells C, ?_⟩, hN, ?_⟩
   · simp only [MvPolynomialPolynomialConstBallData.instMulIdentityCard, Pi.zero_apply, zero_smul, Finset.sum_const_zero, add_zero]
@@ -85,7 +85,7 @@ private lemma existsIsAlgClosedSubring {S₀ : Finset ℕ} {Q : System} {co : Fi
 
 private lemma isAdmissibleEqRange {S₀ : Finset ℕ} {Q : System} {co : Fin Q.N → ℕ × ℤ} {cell : Fin Q.r → Finset ℕ}
     (hQ : DenMinpolyCondition g S₀ Q co cell) {L : Type} [Field L] [CharZero L] {x : Fin Q.N → L} (hx : Q.IsPointInProof x) :
-    ∃ C : MvPolynomialPolynomialConstBallData L g, C.IsFormImpl S₀ ∧ C.imLmEqReLm co = x :=
+    ∃ C : MvPolynomialPolynomialConstBallData L g, C.IsNormalForm S₀ ∧ C.imLmEqReLm co = x :=
   (hQ.point L x).1 hx.1
 
 theorem cellsMaximal : ArithmeticGenusCondition_20 := by
@@ -149,7 +149,7 @@ theorem cellsMaximal : ArithmeticGenusCondition_20 := by
       have hcoImpl : C'.imLmEqReLm co = Q.evalIff μ (C.imLmEqReLm co) := by
         funext p
         simp only [MvPolynomialPolynomialConstBallData.imLmEqReLm, System.evalIff, hscImpl.2, hwt, Units.val_zpow_eq_zpow_val, Units.val_mk0]
-      have hIsFormIdentity_3 : C'.IsFormImpl S₀ := ⟨hCells_18, hE hC.2.1, hN hC.2.2.1, hscImpl.1.trans hC.2.2.2⟩
+      have hIsFormIdentity_3 : C'.IsNormalForm S₀ := ⟨hCells_18, hE hC.2.1, hN hC.2.2.1, hscImpl.1.trans hC.2.2.2⟩
       have hNestedIdentity := (nestedInProof_4 L g C C' hg hC.1).2.1 _ Φ hCells_18 hiso hMem_35
       refine ⟨hcoImpl ▸ ((primeConditionDepCoeff g S₀ Q co cell hg hQ L).1 C' hIsFormIdentity_3).1.2 hNestedIdentity, fun z hz => ?_⟩
       obtain ⟨b, D, hD, hz⟩ := (hQ.formsImpl L C hC z).1 hz
@@ -230,4 +230,4 @@ theorem cellsMaximal : ArithmeticGenusCondition_20 := by
     rw [one_zpow, map_one, ← hLogEqBy_12]
     exact not_lt.1 hnot
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

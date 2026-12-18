@@ -135,13 +135,13 @@ private lemma depBound_11 {ι : Type} {K : Type} [Field K] {dep : ι → ℕ} {�
   rw [depIffSupport] at h ⊢
   exact fun a ha => (h a ha).trans hγ
 
-private lemma algebraMapIdentity_37 {F : Type} [Field F] {artinLSeriesFilter b U E binaryPolynomialSubIff_2 n1 n2Impl toNNRealSubmodule X colIdentityMemValuationSubring BinaryPolynomialImpl subIff ConstAlgebraMapMemCondition submoduleInProof_31 : F}
-    (hR : U * (submoduleInProof_31 * artinLSeriesFilter) = X * ConstAlgebraMapMemCondition) (hMp : submoduleInProof_31 * subIff = E * n2Impl) (hMulEqOne_5 : E * binaryPolynomialSubIff_2 = 1)
-    (h12 : n1 * n2Impl = toNNRealSubmodule) (hP : colIdentityMemValuationSubring * BinaryPolynomialImpl = subIff) (hβ : b * toNNRealSubmodule * U = X * BinaryPolynomialImpl)
-    (hNeInProof : U * E * n2Impl * BinaryPolynomialImpl ≠ 0) : artinLSeriesFilter = b * (binaryPolynomialSubIff_2 * n1 * colIdentityMemValuationSubring * ConstAlgebraMapMemCondition) := by
+private lemma algebraMapIdentity_37 {F : Type} [Field F] {argumentInProof_135 b U E binaryPolynomialSubIff_2 n1 n2Impl toNNRealSubmodule X colIdentityMemValuationSubring argumentInProof_136 subIff ConstAlgebraMapMemCondition submoduleInProof_31 : F}
+    (hR : U * (submoduleInProof_31 * argumentInProof_135) = X * ConstAlgebraMapMemCondition) (hMp : submoduleInProof_31 * subIff = E * n2Impl) (hMulEqOne_5 : E * binaryPolynomialSubIff_2 = 1)
+    (h12 : n1 * n2Impl = toNNRealSubmodule) (hP : colIdentityMemValuationSubring * argumentInProof_136 = subIff) (hβ : b * toNNRealSubmodule * U = X * argumentInProof_136)
+    (hNeInProof : U * E * n2Impl * argumentInProof_136 ≠ 0) : argumentInProof_135 = b * (binaryPolynomialSubIff_2 * n1 * colIdentityMemValuationSubring * ConstAlgebraMapMemCondition) := by
   apply mul_left_cancel₀ hNeInProof
-  linear_combination (-(U * BinaryPolynomialImpl * artinLSeriesFilter)) * hMp + (BinaryPolynomialImpl * subIff) * hR -
-    (U * n2Impl * n1 * colIdentityMemValuationSubring * BinaryPolynomialImpl * b * ConstAlgebraMapMemCondition) * hMulEqOne_5 - (U * b * ConstAlgebraMapMemCondition * colIdentityMemValuationSubring * BinaryPolynomialImpl) * h12 -
+  linear_combination (-(U * argumentInProof_136 * argumentInProof_135)) * hMp + (argumentInProof_136 * subIff) * hR -
+    (U * n2Impl * n1 * colIdentityMemValuationSubring * argumentInProof_136 * b * ConstAlgebraMapMemCondition) * hMulEqOne_5 - (U * b * ConstAlgebraMapMemCondition * colIdentityMemValuationSubring * argumentInProof_136) * h12 -
     (U * b * ConstAlgebraMapMemCondition * toNNRealSubmodule) * hP - (subIff * ConstAlgebraMapMemCondition) * hβ
 
 end Section

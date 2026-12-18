@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.ExistsSubOneMemAndSmulEqZeroOfFgOfTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.ExistsSubOneMemAndSmulEqZeroOfFgOfTheory
 
 open MvPolynomial
 
@@ -76,4 +76,4 @@ theorem rangeIdeal_2 (y z : A) (F : MvPolynomial (Fin 2) L)
     rw [h00Impl, eval_zero, constantCoeff_eq] at this
     exact this
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.ExistsSubOneMemAndSmulEqZeroOfFgOfTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.ExistsSubOneMemAndSmulEqZeroOfFgOfTheory

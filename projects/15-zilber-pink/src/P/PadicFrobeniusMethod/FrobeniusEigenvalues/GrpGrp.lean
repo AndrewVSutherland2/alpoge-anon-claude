@@ -1,6 +1,6 @@
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.CoprimeMulRightRightDivisibleHull
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
-import P.PadicFrobeniusMethod.FrobeniusEigenvalues.RelativeInequalityAt
+import P.PadicFrobeniusMethod.FrobeniusEigenvalues.LargePrimePredAt
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.SelGrp3
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.SelGrp
 set_option synthInstance.maxSize 9999

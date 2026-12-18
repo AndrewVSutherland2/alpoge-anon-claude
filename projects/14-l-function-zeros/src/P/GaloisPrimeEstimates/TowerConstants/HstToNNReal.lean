@@ -12,7 +12,7 @@ public import P.GaloisPrimeEstimates.TowerConstants.HstToNNReal2
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {σ : Type} [Fintype σ] [DecidableEq σ]
@@ -108,4 +108,4 @@ theorem PairMemDomUpperData.primesGtToNNReal_3 {w : PairMemDomUpperData L} {ω :
   rw [hf P hP μ, hc]
   exact toNNRealEqMaxMin_2 hη _
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

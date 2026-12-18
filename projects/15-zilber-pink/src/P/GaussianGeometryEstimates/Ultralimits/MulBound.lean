@@ -94,7 +94,7 @@ private theorem aEqZero_7 {Z : σ → submoduleProjectiveVarieties} (hi : ¬ R.M
     exact absurd ((IsBigOReflAsymptoticsTheory.subsingletonElimInProof_3 _ (Classical.decEq σ) hE).primesIffFIdentity hc.1) hi
   · rfl
 
-private theorem valueEqZero_4 (g : ProjectiveVarietiesImpl) : g • (0 : S.X) = 0 := by
+private theorem valueEqZero_4 (g : RenamingSeq) : g • (0 : S.X) = 0 := by
   have e : g • ((0 : ℝ≥0) • (0 : S.X)) = (0 : ℝ≥0) • (g • 0) := Subtype.ext (S.filterIdentity_7 g 0 _)
   rwa [MetricSpaceZeroMulActionCombClass.zero_smul', MetricSpaceZeroMulActionCombClass.zero_smul'] at e
 
@@ -124,7 +124,7 @@ theorem locLamGt (Z : σ → submoduleProjectiveVarieties) (e : τ ↪ σ) (a : 
     ((S.overIdentityUnfoldGt (fun β => h (e β)) (hE.comp e) _).congr (isLittleOZeroMono ?_))
   filter_upwards [S.lamInProof_3, hE.1] with p hz hu using (hz.sub _ e a hu ha).symm
 
-theorem impSmulGt (Z : σ → submoduleProjectiveVarieties) (g : ProjectiveVarietiesImpl) (a) (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) :
+theorem impSmulGt (Z : σ → submoduleProjectiveVarieties) (g : RenamingSeq) (a) (h : ∀ α, ∃ z, R.MeasureUniformOnCondition (Z α) z) :
     g • S.K Z a = S.K (fun α => g • Z α) a := by
   classical
   have l := locInProof_43 h

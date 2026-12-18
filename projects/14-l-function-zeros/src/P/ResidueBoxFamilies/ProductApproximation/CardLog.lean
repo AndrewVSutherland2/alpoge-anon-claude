@@ -8,7 +8,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.HindepSubtypeUnivEquivTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.HindepSubtypeUnivEquivTheory
 
 open ZeroFreeHalfPlane
 
@@ -51,7 +51,7 @@ theorem cardLog_2 : ∀ c' : ℕ, ∃ naturalInProof_34 C₀ : ℕ, ∃ C : ℝ,
   have hFrameIdentity_4 : 0 < Θ := by linarith
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
   have hPowLeT : Θ ^ (4000 * (c' + 12)) ≤ sc.T := s.step.pow_le
-  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans s.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans s.scales.hPowLeH
   have listHeightLog : 0 < h := by linarith
   have hMulEqLeMulOfOneLeLeft_6 : sc.T ≤ h * sc.T := le_mul_of_one_le_left hT0Impl.le hh1Impl
   have hL1Impl : 1 ≤ Real.log (h * sc.T) := by
@@ -288,4 +288,4 @@ theorem cardLog_2 : ∀ c' : ℕ, ∃ naturalInProof_34 C₀ : ℕ, ∃ C : ℝ,
       rw [hScEqLeTrans_3, ← e11]; exact mul_le_mul_of_nonneg_left r1 (by positivity)
     linarith
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.HindepSubtypeUnivEquivTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.HindepSubtypeUnivEquivTheory

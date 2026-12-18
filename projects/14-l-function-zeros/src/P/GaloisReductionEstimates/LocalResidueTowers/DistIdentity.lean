@@ -74,7 +74,7 @@ theorem distIdentity_78 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringL
   have hLogEqLogNonneg_52 : 0 ≤ Real.log E.Z := Real.log_nonneg hZ1
   have hNV : (F.S.cardOnePoint : ℝ) ≤ (E.top : ℝ) := by
     have h1 : F.S.cardOnePoint ≤ F.S.N 0 := by
-      rw [LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3.mulIdentity_95]
+      rw [ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3.mulIdentity_95]
       exact Nat.le_mul_of_pos_left _ (Nat.pos_of_ne_zero (NeZero.ne _))
     have h2 : F.S.N 0 ≤ E.top :=
       le_trans (Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero (NeZero.ne _))) F.top_le
@@ -99,7 +99,7 @@ theorem distIdentity_78 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringL
           rw [e]; linarith
   have hMonotoneEqMono : (entropyFiltration E.w.W F.X.V).firstMoment = 0 := (E.w.W.normIdentity (setoidKer hV.1)).1
   have hVn : radius (entropyFiltration E.w.W F.X.V) ≤ E.Z ^ 3 := by
-    have h : radius (entropyFiltration E.w.W F.X.V) ≤ √(E.Z ^ (2 * 3)) := ZeroFreeHalfPlane.Field.QuantitativeImpl.CardEqNatCardCardAutEqFinrankTheory.sqrtBound_7 E.w hV id hCardEqBy_86
+    have h : radius (entropyFiltration E.w.W F.X.V) ≤ √(E.Z ^ (2 * 3)) := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CardEqNatCardCardAutEqFinrankTheory.sqrtBound_7 E.w hV id hCardEqBy_86
     rwa [hNNRealEqBy] at h
   have extInProof_22 : (Fintype.card E.w.D : ℝ) ≤ E.Z := by
     have h1 : Fintype.card E.w.D < 2 ^ Fintype.card E.w.D := Nat.lt_two_pow_self
@@ -128,7 +128,7 @@ theorem distIdentity_78 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringL
           nlinarith [mul_le_mul_of_nonneg_right hZImpl (pow_nonneg hZ0.le 3)]
   have logHeightInProof_10 : ∀ j, radius (entropyFiltration E.w.W (E.finrankBound (j + 1) F.X.submoduleExpIdentity_2)) ≤ E.Z ^ 2 := fun j => by
     have h : radius (entropyFiltration E.w.W (E.finrankBound (j + 1) F.X.submoduleExpIdentity_2)) ≤ √(E.Z ^ (2 * 2)) :=
-      ZeroFreeHalfPlane.Field.QuantitativeImpl.CardEqNatCardCardAutEqFinrankTheory.sqrtBound_7 E.w hPrimrecSuccEqZero_3
+      ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CardEqNatCardCardAutEqFinrankTheory.sqrtBound_7 E.w hPrimrecSuccEqZero_3
         (fun x => expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (E.P ^ (j + 1)) (lieLeNorm (E.w.linearIndependentMemSubmodule 1) x)) hCardEqBy_102
     rwa [hNNRealEqBy] at h
   have algebraMapInProof_146 : 0 ≤ F.σ 0 := by
@@ -137,7 +137,7 @@ theorem distIdentity_78 : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringL
     exact h
   have hPi : radius (E.icoInProof F.σ F.r F.X.submoduleExpIdentity_2) ≤ F.σ 0 * E.Z ^ 2 := by
     unfold LocalResolutionData.icoInProof
-    refine (ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.CardCoeSetEqSumMapToListTheory.spanLeSum _ _).trans ?_
+    refine (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.CardCoeSetEqSumMapToListTheory.spanLeSum _ _).trans ?_
     have hsum : ∑ j ∈ Finset.range F.r, (F.σ j - F.σ (j + 1)) = F.σ 0 := by
       rw [Finset.sum_range_sub' F.σ F.r, F.hEqInProof_4 F.r le_rfl, sub_zero]
     calc ∑ j ∈ Finset.range F.r, radius ((F.σ j - F.σ (j + 1)).toNNReal • entropyFiltration E.w.W (E.finrankBound (j + 1) F.X.submoduleExpIdentity_2))

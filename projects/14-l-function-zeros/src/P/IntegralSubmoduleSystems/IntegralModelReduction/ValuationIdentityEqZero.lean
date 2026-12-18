@@ -1,5 +1,5 @@
 module
-public import P.IntegralSubmoduleSystems.IntegralModelReduction.FilterGt
+public import P.IntegralSubmoduleSystems.IntegralModelReduction.MatrixEqComap3
 
 @[expose] public section
 
@@ -91,7 +91,7 @@ theorem valuationIdentityEqZero_9 (x : OnePoint (AlgebraicClosureZMod P)) (q : �
     refine top_unique (le_iSup_of_le q ?_)
     rw [hF]
     unfold matrixInProof_66
-    rw [← SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapSubmoduleIdentity (Matrix.nonsing_inv_mul _ hu) (Matrix.mul_nonsing_inv _ hu),
+    rw [← SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.comapIdentity (Matrix.nonsing_inv_mul _ hu) (Matrix.mul_nonsing_inv _ hu),
       SubmoduleSystem.Sub.subEqTop_2, htsImpl, SubmoduleSystem.Sub.matrixEqS]
   unfold valuationIdentity
   rw [hJImpl, FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, SaturatedFamily.constIdentity_3, FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, subEq_5 Z]

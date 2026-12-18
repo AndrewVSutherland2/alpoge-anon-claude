@@ -26,7 +26,7 @@ theorem submoduleSystemIdentity_11 {L : Type} [Field L] [NumberField L] [IsGaloi
 theorem submoduleSystemLeAdd {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {h : SubmoduleMaskElimMaskData L} {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k) (v : Fin k) (a : ℤ) (e : ℕ) (α β : L) :
     SubmoduleSystem.Sub.map (BinaryForms.linearMulMatrix α β e) (subInProof_26 E v a e) ≤ subInProof_26 E v a (e + 1) := by
   have hg := E.det v
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff]
+  rw [SubmoduleSystem.Sub.comapIff]
   show SubmoduleSystem.Sub.map (BinaryForms.symPowMatrix (E.g v) e) (subInProof_97 (E.z v) a e) ≤
     SubmoduleSystem.Sub.comap _ (SubmoduleSystem.Sub.map (BinaryForms.symPowMatrix (E.g v) (e + 1)) (subInProof_97 (E.z v) a (e + 1)))
   rw [submoduleSystemIdentity_14 hg]

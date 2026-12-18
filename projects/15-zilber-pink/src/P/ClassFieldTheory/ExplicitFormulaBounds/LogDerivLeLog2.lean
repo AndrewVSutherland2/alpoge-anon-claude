@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.HasSumGtLogDeriv
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace DigammaEulerMascheroniConstantTheory
 
@@ -173,4 +173,4 @@ theorem logDerivLeLog_2 (σ t : ℝ) (h₂ : 2 ≤ σ) (h₃ : σ ≤ 3) :
 
 end DigammaEulerMascheroniConstantTheory
 end Core
-end DeductionImpl
+end ClassFieldTheory

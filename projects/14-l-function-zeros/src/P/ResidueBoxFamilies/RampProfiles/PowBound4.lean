@@ -8,7 +8,7 @@ public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix4
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix10
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix9
-public import P.ResidueBoxFamilies.RampProfiles.MatrixGt3
+public import P.ResidueBoxFamilies.RampProfiles.ProductApproxMono
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix5
 public import P.ResidueBoxFamilies.RampProfiles.MatrixIdentity
 public import P.ResidueBoxFamilies.UniformVariables.ActGt

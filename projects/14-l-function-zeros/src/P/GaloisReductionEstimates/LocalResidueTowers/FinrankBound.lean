@@ -25,9 +25,9 @@ theorem finrankBoundIdentity_35 (F : E.LocalLogConditionRLeTopLeData) {m : ℕ} 
     (hC : IsDeterminedBy C (fun ω => (F.X.V ω, F.X.A ω)))
     (hAlgebraMapMemA : IsDeterminedBy (fun ω => (F.X.V ω, F.X.A ω)) (fun ω => ((fun j : Fin F.S.r => F.X.H j ω), C ω)))
     {j : ℕ} (hj : j < F.S.r) : entropyFiltration E.w.W (artinLSeriesLocalResolutionData_16 F C j) = entropyFiltration E.w.W (finrankBound_103 F j) := by
-  have h1 := LocalImpl.ZeroEmodSubEmodTheory.RedData.finrankBoundGt_2 F.X j hj
-  have h2 := LocalImpl.ZeroEmodSubEmodTheory.RedData.finrankBoundGt F.X j hj
-  have hH := LocalImpl.ZeroEmodSubEmodTheory.RedData.redDataGt F.X
+  have h1 := ResidueTowers.ZeroEmodSubEmodTheory.RedData.finrankBoundGt_2 F.X j hj
+  have h2 := ResidueTowers.ZeroEmodSubEmodTheory.RedData.finrankBoundGt F.X j hj
+  have hH := ResidueTowers.ZeroEmodSubEmodTheory.RedData.redDataGt F.X
   apply leAntisymmSetoidBoundEq
   · intro ω ω' h
     simp only [finrankBound_103, Prod.mk.injEq] at h

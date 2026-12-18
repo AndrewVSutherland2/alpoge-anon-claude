@@ -2,7 +2,7 @@ import P.EffectiveAbelianVarieties.AbelianVarietyEncoding.AbelianVariety3
 import P.EffectiveAbelianVarieties.TraceHeightBounds.NameLevel
 import P.EffectiveAbelianVarieties.TraceHeightBounds.FactorialComputableCondition
 
-namespace ExplicitAbelianVarieties.ClosedImpl
+namespace ExplicitAbelianVarieties.IterateBounds
 
 def ValuationCondition (G : ℕ → ℕ) : Prop := Monotone G ∧ ∀ b, (b + 2) ^ (b + 2) ≤ G b
 
@@ -21,4 +21,4 @@ def ValuationConditionRangeSumCondition : Prop := ∀ G, ValuationCondition G �
   ∀ e C : ℕ → ℕ → ℕ, (∀ k n, e k n ≤ G (k + n)) → (∀ k n, C k n ≤ G (k + n)) →
     ∀ g N d, sumRangeBound e C g N d ≤ jump^[2] G (g + N + d)
 
-end ExplicitAbelianVarieties.ClosedImpl
+end ExplicitAbelianVarieties.IterateBounds

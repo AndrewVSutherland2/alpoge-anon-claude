@@ -36,7 +36,7 @@ theorem normalLeadLeadCard : ArithmeticCondition_425 :=
     (componentsExit intersectionComponents exit) arithmeticValuation hzeroSingle
 
 theorem iocLeB (h : PairNumberFieldCondition_2 Set.univ fun C L => C * (1 + L)) : UniformImpl :=
-  abcStatementUniform localResolutionDataNeZero normalLeadLeadCard h
+  exists_uniform_heightBounds localResolutionDataNeZero normalLeadLeadCard h
 
 theorem elimInProof_3 (h : ∀ d, PairNumberFieldCondition_2 {d} fun C L => L + C) : CosSinDistCondition :=
   computableCurves localResolutionDataNeZero normalLeadLeadCard h

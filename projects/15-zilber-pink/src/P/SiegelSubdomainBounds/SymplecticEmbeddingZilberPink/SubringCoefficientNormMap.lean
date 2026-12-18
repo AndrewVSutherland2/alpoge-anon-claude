@@ -2,7 +2,7 @@ import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.VecMulVecLift
 
 set_option autoImplicit false
 noncomputable section
-namespace SubdomainZilberPink.artinLSeries
+namespace SubdomainZilberPink.CliffordEmbedding
 open SubdomainZilberPink.ColIdentityBallData
 
 theorem subringCoefficientNormMap : ValuationSubringMvPolynomial_6 := by
@@ -58,20 +58,20 @@ theorem subringCoefficientNormMap : ValuationSubringMvPolynomial_6 := by
         fun i => ⟨d i, (sub (d i).1).1 (e i ▸ (b i).2)⟩⟩
     · rintro ⟨c, a, b⟩
       exact ⟨fun i => Φ (c i), fun i j hij => (iffMonoRefl (b i).1.1 (b j).1.1).2 (a hij), fun i => ⟨v1 _ (b i).1, mono (b i).2⟩⟩
-  have zilberPinkConjectureEqToL : ∀ W, dim X 𝓕 (Φ W) = dim Y 𝓖 W := fun W => congrArg sSup (ch W)
+  have argumentInProof_167 : ∀ W, dim X 𝓕 (Φ W) = dim Y 𝓖 W := fun W => congrArg sSup (ch W)
   have differentiableOnGtEval : ∀ W, Closed Y 𝓖 W → defect X 𝓕 S (Φ W) = defect Y 𝓖 T W := fun W w => by
     have : {k | ∃ U, S U ∧ Φ W ⊆ U ∧ dim X 𝓕 U = k} = {k | ∃ U, T U ∧ W ⊆ U ∧ dim Y 𝓖 U = k} := Set.ext fun k => by
       constructor
       · rintro ⟨U, a, b, c⟩
         obtain ⟨U, u, rfl⟩ := (hS U).1 a
-        exact ⟨U, u, (sub w).1 b, (zilberPinkConjectureEqToL U).symm.trans c⟩
+        exact ⟨U, u, (sub w).1 b, (argumentInProof_167 U).symm.trans c⟩
       · rintro ⟨U, a, b, c⟩
-        exact ⟨Φ U, (hS _).2 ⟨U, a, rfl⟩, mono b, (zilberPinkConjectureEqToL U).trans c⟩
-    rw [defect, defect, this, zilberPinkConjectureEqToL]
+        exact ⟨Φ U, (hS _).2 ⟨U, a, rfl⟩, mono b, (argumentInProof_167 U).trans c⟩
+    rw [defect, defect, this, argumentInProof_167]
   have a1 : ∀ U V W, Atypical Y 𝓖 T U V W → Atypical X 𝓕 S (Φ U) (Φ V) (Φ W) := by
     rintro U V W ⟨Z, a, b, ⟨⟨c, d⟩, e⟩, f⟩
     refine ⟨Φ Z, (hS _).2 ⟨Z, a, rfl⟩, mono b, ⟨⟨v1 W c, (it V Z).symm ▸ mono d⟩, fun W' h h' => ?_⟩, by
-      simpa only [zilberPinkConjectureEqToL] using f⟩
+      simpa only [argumentInProof_167] using f⟩
     obtain ⟨W', w, rfl⟩ := v2 W' h.1
     exact mono (e ⟨w, (sub w.1).1 (it V Z ▸ h.2)⟩ ((sub c.1).1 h'))
   have a2 : ∀ U V W, Atypical X 𝓕 S (Φ U) (Φ V) W → ∃ W', Atypical Y 𝓖 T U V W' ∧ W = Φ W' := by
@@ -79,7 +79,7 @@ theorem subringCoefficientNormMap : ValuationSubringMvPolynomial_6 := by
     obtain ⟨Z, z, rfl⟩ := (hS Z).1 a
     obtain ⟨W, w, rfl⟩ := v2 W c
     exact ⟨W, ⟨Z, z, (sub (powMemAddSubmonoid Z z).1).1 b, ⟨⟨w, (sub w.1).1 (it V Z ▸ d)⟩, fun W' h h' =>
-      (sub h.1.1).1 (e ⟨v1 W' h.1, (it V Z).symm ▸ mono h.2⟩ (mono h'))⟩, by simpa only [zilberPinkConjectureEqToL] using f⟩, rfl⟩
+      (sub h.1.1).1 (e ⟨v1 W' h.1, (it V Z).symm ▸ mono h.2⟩ (mono h'))⟩, by simpa only [argumentInProof_167] using f⟩, rfl⟩
   refine ⟨⟨fun p hp => ?_, fun W hW => ?_, fun U hU => ?_, ?_, fun W hW => ?_⟩, fun V hV => ?_, fun U V hU hV h => ?_⟩
   · have : isGaloisLeFinrank R {p} = Φ (isGaloisLeFinrank R' {φ p}) := Set.ext fun q => by simp [isGaloisLeFinrank, mem, hR p hp]
     exact this ▸ v1 _ (z1Impl _ (hSsubsetDef p hp))
@@ -121,4 +121,4 @@ theorem subringCoefficientNormMap : ValuationSubringMvPolynomial_6 := by
       obtain ⟨Z, z, e⟩ := c W w
       exact ⟨Φ Z, ⟨Z, z, rfl⟩, mono e⟩
 
-end SubdomainZilberPink.artinLSeries
+end SubdomainZilberPink.CliffordEmbedding

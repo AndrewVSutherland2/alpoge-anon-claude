@@ -49,7 +49,7 @@ theorem matrixZeroMul (hc : Lie.PtsBijOnCondition) {α J} (h : SubalgebraMatrixC
     (c : G.y₀ ∈ hermitianDomain G.L (matrixInProof_4 α *ᵥ J)) : KInProof D G α 0 := by
   refine ⟨h, ⟨by rw [valueEqZero, Matrix.zero_mul], subDepIff_2.2 fun φ ψ => by rw [matrixPolynomial ψ, mulVec_zero]⟩, fun y u => ?_, fun x e y _ => ?_⟩
   · rw [add_zero]
-    exact (connectedComponentIn_eq c).le ((matrixInProof_486 h).zilberPinkConjectureEqToL hc b ((connectedComponentIn_eq a).le u))
+    exact (connectedComponentIn_eq c).le ((matrixInProof_486 h).mulVec_mem_hermitianDomain hc b ((connectedComponentIn_eq a).le u))
   · rw [i (e.trans (mulVec_zero α).symm), show isAdicCompleteIdeal (0 : MatrixMvPolynomialCondition D.n ℚ) = 0 from funext fun _ => Rat.cast_zero, mulVec_zero]
 theorem subLinearMap {α} (h : SubalgebraMatrixCondition_2 G.L D.L α) : D.Sub (LinearMap.range α.mulVecLin) := by
   rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
@@ -108,7 +108,7 @@ theorem pre (cm : Lie.FiniteDimensionalStarCondition E) (h : ∀ j, ∃ p : subm
   choose p hp using h
   choose Q q1Impl q2Impl using fun a : Σ j, Fin (p j).m => spanMembership_2 (J' := D.y₀) ((p a.1).P a.2) (d.smImpl a.1).varLocalHeight
     (by rw [← d.y0Impl]; exact (((d.smImpl a.1).ofRealIdentity_3 ℝ).algebraicIndependentElim _).symm)
-    (fun i e => (((p a.1).P a.2).mem i).1 (by rw [← ((d.smImpl a.1).ofRealIdentity_3 ℂ).productSubmodules (((p a.1).P a.2).e i), e, mulVec_zero])) rfl
+    (fun i e => (((p a.1).P a.2).mem i).1 (by rw [← ((d.smImpl a.1).ofRealIdentity_3 ℂ).leftInverse_mulVec (((p a.1).P a.2).e i), e, mulVec_zero])) rfl
   let s := (finSigmaFinEquiv (n := fun j => (p j).m)).symm
   have c : ∀ a b : Σ j, Fin (p j).m, a ≠ b →
       ((p a.1).U a.2).map (ι a.1).mulVecLin ≤ D.cenImpl (((p b.1).U b.2).map (ι b.1).mulVecLin) := by
@@ -118,7 +118,7 @@ theorem pre (cm : Lie.FiniteDimensionalStarCondition E) (h : ∀ j, ∃ p : subm
     rw [mulVecLin_apply, mulVecLin_apply, (d.smImpl j).inc, ← mulVec_mulVec, ← mulVec_mulVec]
     by_cases t : i = j
     · subst t
-      rw [(d.smImpl i).productSubmodules, cenIff.1 ((p i).sum.2 a b (fun t => e (t ▸ rfl)) hu) v hvImpl, mulVec_zero]
+      rw [(d.smImpl i).leftInverse_mulVec, cenIff.1 ((p i).sum.2 a b (fun t => e (t ▸ rfl)) hu) v hvImpl, mulVec_zero]
     · rw [mulVec_mulVec u, d.killingFormEqZero j i t, zero_mulVec, mulVec_zero, mulVec_zero]
   refine ⟨⟨_, _, _, _, fun k => Q (s k), cm, ⟨?_, fun i j e => c _ _ (s.injective.ne e)⟩, fun k => ?_⟩, fun k => ?_⟩
   · rw [s.iSup_comp (g := fun a => ((p a.1).U a.2).map (ι a.1).mulVecLin), iSup_sigma, eq_top_iff]

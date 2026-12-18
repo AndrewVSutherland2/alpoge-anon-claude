@@ -15,13 +15,13 @@ open SiegelOptimalBounds (SubfieldWittVectorCondition)
 theorem matrixInProof_845 (n δ : ℕ) : {χ : MatrixMvPolynomialCondition n ℚ | matrixInProof_38 δ χ}.Finite := Finite.pi' fun _ => (((finite_Icc (-δ : ℤ) δ).prod (finite_le_nat δ)).preimage
   (f := fun q : ℚ => (q.num, q.den)) fun _ _ _ _ e => Rat.ext (congrArg Prod.fst e) (congrArg Prod.snd e)).subset
     fun q (u : q.num.natAbs ≤ δ ∧ q.den ≤ δ) => ⟨⟨show _ ≤ q.num by omega, show q.num ≤ _ by omega⟩, u.2⟩
-theorem coreConditionForAllData (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (d : SubMembershipIsFormCondition) (t : BaseVarSubMembershipCondition) (lc : IsCompactSubgroupCondition) (zilberPinkConjectureEqToL : IsAlgClosedDenCondition) (auImpl : SubfieldCountableCondition) (ch : RangeAdjoinCondition) (totalDegreeIffEval : IsAlgClosedMvPolynomialCondition_2) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition)
+theorem coreConditionForAllData (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (d : SubMembershipIsFormCondition) (t : BaseVarSubMembershipCondition) (lc : IsCompactSubgroupCondition) (argumentInProof_167 : IsAlgClosedDenCondition) (auImpl : SubfieldCountableCondition) (ch : RangeAdjoinCondition) (totalDegreeIffEval : IsAlgClosedMvPolynomialCondition_2) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition)
     (he : PureShimuraBounds.K.MatrixMvPolynomialCondition_9) : MonotoneConstantFamilyCondition := fun n D μ₀ h₀ g r B 𝔲 e M κ _ θ Γ lm gp => by
   obtain ⟨M0, M3Impl, ⟨c, hMinpolyIdentityPar, valuationLtOne⟩, hBaseInProof_4, b⟩ := lm.subMembership
   obtain ⟨𝒯, minpolyIdentity⟩ := lm.mod
   obtain ⟨B₀, k₀, χ₀, E, K⟩ := SeparatingForms.centerInvariant y.cone ch auImpl h₀
   have top : existsSurjectiveMapRingHom D μ₀ ⊤ = hermitianDomain D μ₀ := Set.ext fun μ => and_iff_left (PureShimura.L.submoduleIff_3.2 fun _ => trivial)
-  obtain ⟨ad, -, vAddRingChar⟩ := (zilberPinkConjectureEqToL n D μ₀ h₀ g r B 𝔲 e).2.2.1 ⊤ (fun _ _ _ _ => trivial) μ₀ (top.ge (mem_connectedComponentIn h₀))
+  obtain ⟨ad, -, vAddRingChar⟩ := (argumentInProof_167 n D μ₀ h₀ g r B 𝔲 e).2.2.1 ⊤ (fun _ _ _ _ => trivial) μ₀ (top.ge (mem_connectedComponentIn h₀))
   have finrankEqProd : SubSubmoduleCondition (e.lieSubalgebraLieSpan ⊤) (e.σ μ₀) := ⟨ad.1.inlEqMvPolynomial a.l, PureShimura.L.submoduleSpanInduction ad.2⟩
   obtain ⟨G, Φ, π, idealIdentity⟩ := aMemIntermediateField a y d t lc (subringInProof_19 a).j2Impl M0 M3Impl finrankEqProd
   have mvPolynomialInProof_9 := (lm.alg _ _ finrankEqProd).1

@@ -1,5 +1,5 @@
 module
-public import P.EffectiveVojtaInequality.UltrafilterFrames.TowerConstants
+public import P.EffectiveVojtaInequality.UltrafilterFrames.TranscendenceBasisDerivations
 
 @[expose] public section
 
@@ -219,7 +219,7 @@ theorem sumIdentity_184 {K₁ ι : Type} [Field K₁] [Fintype ι] (c f g : ι �
   exact Finset.sum_congr rfl fun i _ => by ring
 
 theorem algebraMapIdentity_182 (ext : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3) {K K₁ : Type} [Field K] [CharZero K] [Field K₁] [CharZero K₁]
-    [Algebra K K₁] {s : ℕ} (𝒯 : TowerConstantsImpl K K₁ s) (E : Derivation ℚ K₁ K₁)
+    [Algebra K K₁] {s : ℕ} (𝒯 : TranscendenceBasisDerivations K K₁ s) (E : Derivation ℚ K₁ K₁)
     (hE : ∀ c ∈ 𝒯.κ, E (algebraMap K K₁ c) = 0) (y : K₁) :
     E y = ∑ a, E (algebraMap K K₁ (𝒯.T a)) * 𝒯.D a y := by
   set c : Fin s → K₁ := fun a => E (algebraMap K K₁ (𝒯.T a))
@@ -261,7 +261,7 @@ theorem algebraMapIdentity_182 (ext : DerivationCharZeroTheory.CharZeroIntermedi
   exact sub_eq_zero.mp hy
 
 theorem linearIndependentGt_3 (ext : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3) {K K₁ : Type} [Field K] [CharZero K] [Field K₁]
-    [CharZero K₁] [Algebra K K₁] {s : ℕ} (𝒯 : TowerConstantsImpl K K₁ s) {n : ℕ} (t : Fin n → K₁)
+    [CharZero K₁] [Algebra K K₁] {s : ℕ} (𝒯 : TranscendenceBasisDerivations K K₁ s) {n : ℕ} (t : Fin n → K₁)
     (ht : AlgebraicIndependent (𝒯.κ.map (algebraMap K K₁).toRatAlgHom) t) :
     LinearIndependent K₁ (fun k a => 𝒯.D a (t k)) := by
   classical

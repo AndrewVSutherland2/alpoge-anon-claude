@@ -13,7 +13,7 @@ def colIdentityMemValuationSubring : Prop := ∀ (L : Type) [Field L] [NumberFie
   (∀ n : ℕ, 1 ≤ n → n < p → w (n : L) = 1) ∧
   ∀ (D : ℕ) (u : L), (minpoly ℚ u).natDegree ≤ D → w u < 1 → w u ^ D ≤ w (p : L)
 
-def BinaryPolynomialImpl : Prop := ∀ (L : Type) [Field L] [NumberField L] (w : FinitePlace L) (p : ℕ), p.Prime → w (p : L) < 1 →
+def ExistsAddMulEqMax : Prop := ∀ (L : Type) [Field L] [NumberField L] (w : FinitePlace L) (p : ℕ), p.Prime → w (p : L) < 1 →
   ∀ (ι : Type) [Fintype ι] (a b : ι → L), Fintype.card ι + 1 < p →
     ∃ c : L, ∀ i, w (a i + c * b i) = max (w (a i)) (w (b i))
 

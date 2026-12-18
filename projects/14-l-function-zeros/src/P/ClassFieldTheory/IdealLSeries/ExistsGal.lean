@@ -11,7 +11,7 @@ import P.ClassFieldTheory.IdealLSeries.DifferentiableNeValuationIdentity
 import P.ClassFieldTheory.IdealLSeries.MulEqExp
 import P.ClassFieldTheory.IdealLSeries.SubmonoidDepIdentity3
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex Filter Topology
 
@@ -179,4 +179,4 @@ theorem existsGal (hr : NumberFieldIsGaloisCondition) (hhk : NumberFieldDifferen
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

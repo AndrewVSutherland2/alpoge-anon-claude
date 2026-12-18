@@ -19,7 +19,7 @@ def subalgebraInProof_8 (Λ : ChevalleyGroups.LtImpl s.l) (E : frameInProof s D)
   ∀ Z w, SubmoduleCondition s.H s.μ Λ Z → addSubgroupInProof s E Z w → ∀ᶠ z in 𝓝 (0 : ℂ), w z ∈ S
 def continuousLinearMapProj_3 (Λ : ChevalleyGroups.LtImpl s.l) : Set (MatrixMvPolynomialCondition s.s.N ℂ) := {a | ∀ i, a i ≠ 0 → s.H.wt i ∈ Λ}
 def GeneralPositionMatrixCondition_2 (U : CoeffConstantZeroCondition D.n) (t : MatrixMvPolynomialCondition D.n ℤ) (y : MatrixMvPolynomialCondition D.n ℝ) (Λ : ChevalleyGroups.LtImpl s.l) (E : frameInProof s D) : Prop :=
-  GeneralPositionImpl D U t y ∧ matrixInProof_9 s E 0 y ∧ E.mulVec '' subInProof_11 D U t y = continuousLinearMapProj_3 s Λ
+  CentralInSubalgebraContainingCentralizer D U t y ∧ matrixInProof_9 s E 0 y ∧ E.mulVec '' subInProof_11 D U t y = continuousLinearMapProj_3 s Λ
 def matrixIdentity_10 (Λ : ChevalleyGroups.LtImpl s.l) : ℕ := Nat.card {i // s.H.wt i ⬝ᵥ s.μ = -1 ∧ s.H.wt i ∈ Λ}
 end
 def LieRingLieAlgebraCondition (Q : ∀ (D : Dt) (s : submoduleInProof_7), frameInProof s D → MatrixMvPolynomialCondition D.n ℝ → Prop) : Prop := ∀ D s E y, matrixInProof_9 s E 0 y → Q D s E y
@@ -84,7 +84,7 @@ variable [Fact p.Prime] {e : padicAlgCl D C p}
 def subsemiringMvPolynomial (M : ℕ) (k : FlipCondition D.n (expAevalIdentity p)) (P : Pt e) (y : MatrixMvPolynomialCondition D.n ℝ) (E : subringInProof_4 e) : Prop :=
   k ∈ existsSingle D p 3 ∧ ∃ a ∈ existsSingle D p M, PadicFrobenius.Eq P ⟨y, a * k, E⟩
 def KInProof (P : Pt e) (h : FlipCondition e.s.N ℂ) : Prop := IsUnit h ∧ ∃ c x, ∃ k : FlipCondition e.s.N e.w.V, Lie.IsUnitCondition e.H.L k ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ k ∧
-  RelativeInequalityAt P c x (h * k.map e.w.V.subtype)
+  PresentedInChart P c x (h * k.map e.w.V.subtype)
 def ElimInrCondition_2 (P : Pt e) (h : FlipCondition e.s.N ℂ) (Z : MatrixMvPolynomialCondition e.s.N ℂ) (Q : Pt e) : Prop := subringInProof_13 P Q ∧ matrixInProof_9 e.tosubmoduleInProof_7 (h⁻¹ * Q.E) Z Q.y
 variable (e) in
 def subringInProof_5 (B : ℕ) (Z : MatrixMvPolynomialCondition e.s.N ℂ) : Prop := ad e.H.L ℂ Z ^ 3 = 0 ∧ ∀ i, e.v.ν (Z i) ≤ (p : ℝ)⁻¹ ^ B
@@ -96,9 +96,9 @@ def MatrixPosDefCondition_3 : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ =
   ∀ (P : Pt e) h, KInProof P h → (∀ M k y E, subsemiringMvPolynomial M k P y E → matrixInProof_9 e.tosubmoduleInProof_7 (h⁻¹ * E) 0 y) ∧ ∀ Z, subringInProof_5 e 1 Z →
     (∃ Q, ElimInrCondition_2 P h Z Q) ∧ ∀ Q, ElimInrCondition_2 P h Z Q → KInProof Q (h * ex e.H Z) ∧ ∀ Q', ElimInrCondition_2 P h Z Q' → PadicFrobenius.Eq Q Q'
 def OneCardCondition_2 : Prop := SubgroupTopCondition_2 fun {_ C p _} e _ => ∀ M k (P : Pt e) c h (σ : Type) [Finite σ] (F : c.R →+* MvPowerSeries σ e.w.V), subringInProof p M →
-  RelativeInequalityAt P c (MvPowerSeries.constantCoeff.comp F) h → ∀ i f₀, matrixInProof_3.OverSpecOpensData c i f₀ → ∀ κ f, SubfieldWittVectorCondition C e.v M κ f →
+  PresentedInChart P c (MvPowerSeries.constantCoeff.comp F) h → ∀ i f₀, matrixInProof_3.OverSpecOpensData c i f₀ → ∀ κ f, SubfieldWittVectorCondition C e.v M κ f →
     ∃ G : MvPowerSeries σ e.w.V, ∀ (ev : MvPowerSeries σ e.w.V →ₐ[e.w.V] e.w.V) Q h' y E, KillingFormToSubmoduleCondition P Q →
-      RelativeInequalityAt Q c (ev.toRingHom.comp F) h' → subsemiringMvPolynomial M k Q y E → matrixInProof_3.HasDerivAtCondition e.w C i y ∧ f y / C.θ 3 y i ^ κ = (ev G).1
+      PresentedInChart Q c (ev.toRingHom.comp F) h' → subsemiringMvPolynomial M k Q y E → matrixInProof_3.HasDerivAtCondition e.w C i y ∧ f y / C.θ 3 y i ^ κ = (ev G).1
 def ElimIsHomogeneousCondition : Prop := SubgroupTopCondition_2 fun {_ C p _} e _ => ∀ M k (P : Pt e) h y E Z w, subringInProof p M → KInProof P h → subsemiringMvPolynomial M k P y E → subringInProof_5 e 1 Z →
   addSubgroupInProof e.tosubmoduleInProof_7 (h⁻¹ * E) Z w → ∃ i, matrixInProof_3.HasDerivAtCondition e.w C i y ∧ ∀ κ f, SubfieldWittVectorCondition C e.v M κ f → ∃ S : PowerSeries e.w.V,
     SubringDerivationMvPowerSeriesData (fun z => f (w z) / C.θ 3 (w z) i ^ κ) (S.map e.w.V.subtype) ∧ ∀ (ev : PowerSeries e.w.V →ₐ[e.w.V] e.w.V) Q y' E',
@@ -125,7 +125,7 @@ def SubringCondition_27 : Prop := SubgroupTopCondition_2 fun {D C p _} e c => �
   (∀ i i', e.v.ν ((g₂⁻¹ * g₃) i i') ≤ p ^ j) → subsemiringMvPolynomial M k A y E → subsemiringMvPolynomial M k' A' y' E' → ∀ κ f m, SubfieldWittVectorCondition C e.v M κ f → ValuationLamCondition D f y m →
     ∃ β ∈ HsImpl D j M (k * k'⁻¹), logHeightLeFinrank_2 C e.v κ f (matrixInProof_3.algebraicIndependentEqZero β y') ≤ p ^ (((a + 1) * κ : ℝ) - m / (r ^ 2 * p ^ (c * (j + 1))))
 def SubringConditionPrimeCondition : Prop := PadicFrobenius.SubmoduleIsHomogeneousCondition → MatrixLieCondition_2 → UpdateFielCondition → MatrixPosDefCondition_3 → SubringCondition_18 → SubringSubgroupZModCondition_4 → SubringMatrixCondition_9 → SubringCondition_27
-def PrimeExistsSingleCondition : Prop := ∀ (D : Dt) (p : ℕ) [Fact p.Prime] U t y j z, ∀ k ∈ existsSingle D p 3, 3 < p → GeneralPositionImpl D U t y →
+def PrimeExistsSingleCondition : Prop := ∀ (D : Dt) (p : ℕ) [Fact p.Prime] U t y j z, ∀ k ∈ existsSingle D p 3, 3 < p → CentralInSubalgebraContainingCentralizer D U t y →
   (∀ M, subringInProof p M → ∃ x ∈ D.submoduleSubmodule U y, ∃ β ∈ HsImpl D j M k, z = matrixInProof_3.algebraicIndependentEqZero β x) →
   ∃ x ∈ D.submoduleSubmodule U y, ∃ (w : ℕ → memPts D.n), ∃ β₀ ∈ HsImpl D j 3 k, z = matrixInProof_3.algebraicIndependentEqZero β₀ x ∧ subfieldInProof_3 (fun M => (w M).1) (k⁻¹ * matrixInProof_10 p β₀) ∧
     ∀ M, subringInProof p M → (w M ∈ D.subMembership 3 ∧ (w M).1 *ᵥ t = t ∧ ∀ a ∈ U, isAlgebraicIff (w M).1 *ᵥ a ∈ U) ∧

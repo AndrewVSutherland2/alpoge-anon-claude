@@ -61,7 +61,7 @@ private theorem oneBound_263 {e : Γ} (hC : UnitCardIdentityLeastMulAutData W e)
 
 end Orientation
 
-section CMFieldPropertiesImpl
+section Auxiliary
 
 variable {d : ℕ}
 
@@ -152,7 +152,7 @@ private theorem mulEqOne_96 (hN : MvPolynomialHouseExpHouseData) (hB : AnalyticO
     _ = cardIdentity_7 epsilonInProof (P n) H := by rw [← hp, hpW, ← hm, hMinEqMinLeRight]
     _ = 1 := coeffInProof_61 n hpos
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
 section Walks
 
@@ -199,8 +199,8 @@ private theorem unfoldSubgroupMem (S : Finset (Fin d)) : cardLeAdd S ∈ interme
   obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hx
   exact Subgroup.subset_closure ⟨i, by simpa using (List.mem_filter.1 hi).2, rfl⟩
 
-private theorem closedInProof_11 (hW : ForAllDataGenCondition) {u : V} (hu : ClosedImpl ε S u) :
-    ClosedImpl ε S (subalgebraMatrixInl ε u (cardLeAdd S)) := by
+private theorem closedInProof_11 (hW : ForAllDataGenCondition) {u : V} (hu : HasTrivialCocyclePower ε S u) :
+    HasTrivialCocyclePower ε S (subalgebraMatrixInl ε u (cardLeAdd S)) := by
   obtain ⟨N, hN, h1⟩ := hu
   refine ⟨N, hN, ?_⟩
   have hd : subalgebraMatrixInl ε u (cardLeAdd S ^ N) = u := by rw [← arithmeticEq_3 hW, h1, vIdentity_8 hW]
@@ -208,8 +208,8 @@ private theorem closedInProof_11 (hW : ForAllDataGenCondition) {u : V} (hu : Clo
     rw [← mulEqAdd_8 hW, ← pow_succ', pow_succ, mulEqAdd_8 hW, h1, hd, one_mul, mul_one]
   exact mul_left_cancel e
 
-private theorem closedInProof_36 (hW : ForAllDataGenCondition) {u : V} (hu : ClosedImpl ε S u) (k : ℕ) :
-    ClosedImpl ε S (subalgebraMatrixInl ε u (cardLeAdd S ^ k)) := by
+private theorem closedInProof_36 (hW : ForAllDataGenCondition) {u : V} (hu : HasTrivialCocyclePower ε S u) (k : ℕ) :
+    HasTrivialCocyclePower ε S (subalgebraMatrixInl ε u (cardLeAdd S ^ k)) := by
   induction k with
   | zero => rwa [pow_zero, vIdentity_8 hW]
   | succ k ih =>
@@ -217,7 +217,7 @@ private theorem closedInProof_36 (hW : ForAllDataGenCondition) {u : V} (hu : Clo
     exact closedInProof_11 hW ih
 
 private theorem closedInProof_31 (hW : ForAllDataGenCondition) {v : V} (m : ℤ)
-    (h : ClosedImpl ε S (subalgebraMatrixInl ε v (cardLeAdd S ^ m))) : ClosedImpl ε S v := by
+    (h : HasTrivialCocyclePower ε S (subalgebraMatrixInl ε v (cardLeAdd S ^ m))) : HasTrivialCocyclePower ε S v := by
   obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg m
   · rw [zpow_natCast] at h
     have hK := Nat.factorial_pos (Fintype.card V)
@@ -231,7 +231,7 @@ private theorem closedInProof_31 (hW : ForAllDataGenCondition) {v : V} (m : ℤ)
     have := closedInProof_36 hW h k
     rwa [e] at this
 
-private theorem powDistinct_28 (hW : ForAllDataGenCondition) {v : V} (hvImpl : ¬ClosedImpl ε S v) {m n : ℤ} (hmn : m < n) :
+private theorem powDistinct_28 (hW : ForAllDataGenCondition) {v : V} (hvImpl : ¬HasTrivialCocyclePower ε S v) {m n : ℤ} (hmn : m < n) :
     endInProof_2 ε v (cardLeAdd S ^ n) ≠ endInProof_2 ε v (cardLeAdd S ^ m) := by
   intro h'
   obtain ⟨k, hk⟩ := Int.eq_ofNat_of_zero_le (sub_nonneg.2 hmn.le)
@@ -242,7 +242,7 @@ private theorem powDistinct_28 (hW : ForAllDataGenCondition) {v : V} (hvImpl : �
   apply closedInProof_31 hW m
   exact ⟨k, by omega, mul_left_cancel (e.trans (h'.trans (mul_one _).symm))⟩
 
-private theorem powDistinct_37 (hW : ForAllDataGenCondition) {v : V} (hvImpl : ¬ClosedImpl ε S v) {j b : ℕ} (hjb : j < b) :
+private theorem powDistinct_37 (hW : ForAllDataGenCondition) {v : V} (hvImpl : ¬HasTrivialCocyclePower ε S v) {j b : ℕ} (hjb : j < b) :
     endInProof_2 ε v (cardLeAdd S ^ b) ≠ endInProof_2 ε v (cardLeAdd S ^ j) := by
   have := powDistinct_28 hW hvImpl (m := j) (n := b) (by exact_mod_cast hjb)
   rwa [zpow_natCast, zpow_natCast] at this
@@ -332,20 +332,20 @@ private theorem submoduleToEquiv (hW : ForAllDataGenCondition) {v : V} {h : Orde
   exact hoff (-k) (inv_mul_eq_one.mp this.symm)
 
 private theorem powEqOne_43 (hC : EpsilonUnivCondition) (hL : ProjectiveVarietiesCondition_8) (hW : ForAllDataGenCondition) {w : V}
-    (hw : ¬ClosedImpl ε S w) {a b : ℕ} (ha : 0 < a) (hab : a < b) :
+    (hw : ¬HasTrivialCocyclePower ε S w) {a b : ℕ} (ha : 0 < a) (hab : a < b) :
     cardIdentity_7 epsilonInProof (endInProof_2 ε w (cardLeAdd S ^ a)) (endInProof_2 ε w (cardLeAdd S ^ b)) = 1 :=
   powEqOne_55 hC hL hW (Subgroup.pow_mem _ (unfoldSubgroupMem S) b) (b - 1)
     (fun j hj => powDistinct_37 hW hw (by omega)) a ha (by omega)
 
 private theorem powEqOne_47 (hC : EpsilonUnivCondition) (hL : ProjectiveVarietiesCondition_8) (hW : ForAllDataGenCondition) {v : V}
-    (hvImpl : ¬ClosedImpl ε S v) {m n : ℤ} (hmn : m < n) (hs : 0 < m ∨ n < 0) :
+    (hvImpl : ¬HasTrivialCocyclePower ε S v) {m n : ℤ} (hmn : m < n) (hs : 0 < m ∨ n < 0) :
     cardIdentity_7 epsilonInProof (endInProof_2 ε v (cardLeAdd S ^ m)) (endInProof_2 ε v (cardLeAdd S ^ n)) = 1 := by
   rcases hs with hm | hn
   · obtain ⟨a, rfl⟩ := Int.eq_ofNat_of_zero_le hm.le
     obtain ⟨b, rfl⟩ := Int.eq_ofNat_of_zero_le (hm.trans hmn).le
     rw [zpow_natCast, zpow_natCast]
     exact powEqOne_43 hC hL hW hvImpl (by omega) (by omega)
-  · have hu : ¬ClosedImpl ε S (subalgebraMatrixInl ε v (cardLeAdd S ^ m)) := fun h => hvImpl (closedInProof_31 hW m h)
+  · have hu : ¬HasTrivialCocyclePower ε S (subalgebraMatrixInl ε v (cardLeAdd S ^ m)) := fun h => hvImpl (closedInProof_31 hW m h)
     obtain ⟨a, ha⟩ := Int.eq_ofNat_of_zero_le (sub_nonneg.2 hmn.le)
     obtain ⟨b, hb⟩ := Int.eq_ofNat_of_zero_le (by omega : 0 ≤ -m)
     have e1 : endInProof_2 ε v (cardLeAdd S ^ m) * endInProof_2 ε (subalgebraMatrixInl ε v (cardLeAdd S ^ m)) (cardLeAdd S ^ a) =
@@ -376,7 +376,7 @@ theorem ltOrGtOfNePowDistinct : ArithmeticSmoothCurveCondition := by
   have hVInProof_68 := submoduleToEquiv hW hoff
   have hSubgroupIdentity_20 : h⁻¹ ∈ intermediateFieldGt S := Subgroup.inv_mem _ hh
   have hinv : endInProof_2 ε (subalgebraMatrixInl ε v h) h⁻¹ = (endInProof_2 ε v h)⁻¹ := mulInvCancelEqInvOfMulEqOneRightEq hW v h
-  have hvImpl : ¬ClosedImpl ε S v := by
+  have hvImpl : ¬HasTrivialCocyclePower ε S v := by
     rintro ⟨N, inlInr, h1⟩
     have := powEqOne_46 hC hL hW hh hoff inlInr
     rw [h1, valueEqZero_424 (hC d).inv] at this

@@ -2,7 +2,7 @@ module
 
 public import P.BinaryFormInterpolation.NodePolynomials.NodePolynomial
 public import P.BinaryFormInterpolation.NodePolynomials.RelEqENNReal2
-public import P.GaloisGaussianGeometry.BaseGeometryExistence.RelEqPadicValInt
+public import P.GaloisGaussianGeometry.BaseGeometryExistence.ComapEqBot9
 
 @[expose] public section
 
@@ -21,7 +21,7 @@ theorem submoduleSystemSubLe_8 (ℓ : Nat.Primes) {P : Matrix κ ι ℤ} (hP : F
   have hkerImpl : S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast ℚ P) ⊥ = ⊥ := by
     have hb : A.realize ℓ (S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast ℚ P) ⊥) = ⊥ := by
       rw [ArithmeticGaussianGeometry.submoduleSystemIdentity_4 ℓ P S]
-      exact ArithmeticProofFramework.EvalIdentityCastNeZeroCondition.comapSubmoduleEqBot_6 A ℓ hP (A.isPure_and_localRank_eq_rank ℓ S).1.1
+      exact ArithmeticProofFramework.EvalIdentityCastNeZeroCondition.comapEqBot_6 A ℓ hP (A.isPure_and_localRank_eq_rank ℓ S).1.1
     have hlg : FiniteMassSubmoduleSystem.rank (S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast ℚ P) ⊥) = 0 := by
       rw [← (A.isPure_and_localRank_eq_rank ℓ _).2, hb]
       exact ((A.pl ℓ).T.subEqZero_3 (ι := ι)).2
@@ -32,7 +32,7 @@ theorem submoduleSystemSubLe_8 (ℓ : Nat.Primes) {P : Matrix κ ι ℤ} (hP : F
   have hS : S ⊓ (S' ⊔ SubmoduleSystem.Sub.comap (intMatrixCast ℚ P) ⊥) = S' := by
     rw [inf_comm, sup_inf_assoc_of_le _ h, inf_comm, hkerImpl, sup_bot_eq]
   have key : (A.realize ℓ S).map P ⊓ A.realize ℓ (S'.map (intMatrixCast ℚ P)) = (A.realize ℓ S').map P := by
-    rw [← SubmoduleSystem.Sub.comapSubmoduleIdentity_2, ← A.realize_inf_comap ℓ P S (S'.map (intMatrixCast ℚ P)), SubmoduleSystem.Sub.algebraMapEqI, hS]
+    rw [← SubmoduleSystem.Sub.comapIdentity_2, ← A.realize_inf_comap ℓ P S (S'.map (intMatrixCast ℚ P)), SubmoduleSystem.Sub.algebraMapEqI, hS]
   have hm : A.realize ℓ (S'.map (intMatrixCast ℚ P)) ≤ A.realize ℓ (S.map (intMatrixCast ℚ P)) :=
     (A.realize ℓ).monotone (SubmoduleSystem.Sub.monoIdentity _ h)
   have hle := MeasuredSubmoduleSystem.relBound_7 _ (A.realize ℓ (S.map (intMatrixCast ℚ P))) ((A.realize ℓ S).map P)

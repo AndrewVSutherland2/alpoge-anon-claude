@@ -1,5 +1,5 @@
 import P.IntegralShimuraModels.FrobeniusCongruences.Submodule
-import P.PureShimuraVarieties.RootsAndWeights.ProductSubmodules
+import P.PureShimuraVarieties.RootsAndWeights.LeftInverseMulVec
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

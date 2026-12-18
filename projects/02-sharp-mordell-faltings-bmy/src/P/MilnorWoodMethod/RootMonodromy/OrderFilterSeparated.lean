@@ -21,13 +21,13 @@ private lemma colIdentity_26 {R : LamCountableCondition d} {u : ValuationConditi
   exact le_antisymm (not_lt.1 (key h' h i)) (not_lt.1 (key h h' i))
 
 private lemma closedInProof_38 {V : Type} [DecidableEq V] [Fintype V] {ε : Fin (d + 2) → Sym2 V} (hw : ForAllDataGenCondition)
-    (v : V) : ClosedImpl ε ∅ v := by
+    (v : V) : HasTrivialCocyclePower ε ∅ v := by
   refine ⟨1, one_pos, ?_⟩
   rw [show cardLeAdd (∅ : Finset (Fin (d + 2))) = 1 by simp [cardLeAdd, matrixNeNatAbs], one_pow]
   exact (hw d V ε v).2.2.1
 
 private lemma closedUniv_3 {V : Type} [DecidableEq V] [Fintype V] {ε : Fin (d + 2) → Sym2 V}
-    (hw : ForAllDataGenCondition) (hε : IsDiagUnivCondition ε) {v : V} (hvImpl : ClosedImpl ε .univ v) (x : V) : ClosedImpl ε .univ x := by
+    (hw : ForAllDataGenCondition) (hε : IsDiagUnivCondition ε) {v : V} (hvImpl : HasTrivialCocyclePower ε .univ v) (x : V) : HasTrivialCocyclePower ε .univ x := by
   obtain ⟨n, hn, h1⟩ := hvImpl
   obtain ⟨m, rfl⟩ := hε.2 v x
   have W := hw d V ε v
@@ -48,21 +48,21 @@ private lemma cardQuotPos {V : Type} [DecidableEq V] [Fintype V] [Nonempty V] (�
   exact Nat.card_pos
 
 private lemma notClosedUniv (orderFilter : CarryLiftFlatNormalFormData) (Q : SchemeBranchSmoothCurveIntegralData k (d + 2)) (w : ValuationCondition k (d + 2)) (v : Fin k) :
-    ¬ClosedImpl (Q.ε w) .univ v := by
+    ¬HasTrivialCocyclePower (Q.ε w) .univ v := by
   intro hvImpl
   have hEdgesIdentity_2 := (Q.edges w).1
   have hallImpl := closedUniv_3 orderFilter.cardEqPos hEdgesIdentity_2 hvImpl
   have hf := (orderFilter.arithmeticCondition_12 d (Fin k) (Q.ε w) .univ hEdgesIdentity_2.1).2 hallImpl
   have : Nonempty (Fin k) := ⟨⟨0, Q.pos⟩⟩
   have hpos := cardQuotPos (Q.ε w) .univ
-  have hk := Q.genusImpl
+  have hk := Q.sheets_le_branch_points
   simp only [Finset.card_univ, Fintype.card_fin] at hf
   omega
 
 theorem orderFilterSeparated : ArithmeticCondition_582 := by
   intro orderFilter nestedInProof_6 separated k d Q u L a β v hu hCutEqMin hcusp
   let B : ℂ → ℕ → Prop := fun s t => ∃ (w : ValuationCondition k (d + 2)) (col : Fin (d + 2) → ℕ), w.1 = u s ∧
-    LawsCondition Q.R w L a col ∧ (∀ j, col j ≠ t → ∀ x, ClosedImpl (Q.ε w) {i | col i = col j} x) ∧
+    LawsCondition Q.R w L a col ∧ (∀ j, col j ≠ t → ∀ x, HasTrivialCocyclePower (Q.ε w) {i | col i = col j} x) ∧
     ({i | col i = t} : Finset (Fin (d + 2))).card + cardQuotInProof_2 (Q.ε w) {i | col i = t} = d + 3 ∧
     ∀ x, ∀ g ∈ intermediateFieldGt {i | col i = t}, ∃ n : ℕ, subalgebraMatrixInl (Q.ε w) x g = subalgebraMatrixInl (Q.ε w) x (cardLeAdd {i | col i = t} ^ n)
   by_contra hUnivGtGood

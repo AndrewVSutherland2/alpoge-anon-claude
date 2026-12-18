@@ -29,7 +29,7 @@ theorem matrixEqOne_69 (F : Type) [Field F] (e : ℕ) :
   ext i j
   simp [Matrix.mul_apply, inclRightMatrix, Matrix.one_apply, eq_comm]
 
-theorem comapSubmoduleEqA_4 {R : Type} [CommRing R] {M : SubmoduleSystem.{u} R} {ι κ : Type} [Fintype ι] [Fintype κ]
+theorem comapEqA_4 {R : Type} [CommRing R] {M : SubmoduleSystem.{u} R} {ι κ : Type} [Fintype ι] [Fintype κ]
     [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1) (A : M.Sub ι) : (A.map t).comap t = A := by
   rw [SubmoduleSystem.Sub.algebraMapEqI]
   refine sup_eq_left.2 (le_trans ?_ bot_le)
@@ -56,7 +56,7 @@ theorem matrixSubmoduleSystem : SubDegCondition_5 := by
       (S.map (intMatrixCast A.F (inclRightMatrix (Fin 1) (Fin e)))).map (reindexMatrix A.F (mvPolynomialInProof_275 e)) := by
     rw [SubmoduleSystem.Sub.hIdentity, matrixIdentity_547]
   have cut := A.dg.cut _ hY
-  rw [comapSubmoduleEqA_4 (matrixEqOne_69 A.F e)] at cut
+  rw [comapEqA_4 (matrixEqOne_69 A.F e)] at cut
   have left := A.dg.nonpos _ (SubmoduleSystem.GeneratedBy.map (intMatrixCast A.F (projLeftMatrix (Fin 1) (Fin e))) hY)
   have tau : 0 ≤ A.B.rankLeMinpoly (projLeftMatrix (Fin 1) (Fin e)) (S.map (intMatrixCast A.F (inclRightMatrix (Fin 1) (Fin e)))) :=
     tsum_nonneg fun ℓ => mul_nonneg (Real.log_nonneg (by exact_mod_cast ℓ.2.one_lt.le)) ENNReal.toReal_nonneg

@@ -24,7 +24,7 @@ theorem cutOutInWeight_6 {n δ δ' : ℕ} {D : Datum n} {μ₀ Γ V} (h : CutOut
 
 theorem starIdentityMatrix (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (fx : SiegelOptimalBounds.subgroupRingAut) (comapIffValuation : AutomorphicForms.IntermediateFieldAdjoinCondition.SubMembershipArithmeticAction) (l1 : LieMinpolyIdentityCondition) (autInProof : IsAlgClosedDenCondition) (aevalIdentityElim : SubringBaseCondition_2) (pderivIdentity_3 : SubmoduleSymCondition_2)
     (fa : ∀ S, PureShimura.ContainsSpecialLinearCondition S → ModSpecTheory.subalgebraInProof_13 9 S) (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) (li : PureShimuraBounds.B.CardCondition_2) (smImpl : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearSubDepCondition)
-    (fst : commuteInProof.SubringSpanBoundCondition_2) (sr : commuteInProof.mvPolynomialIdeal_2) (adjoinEqIntermediateField : commuteInProof.MvPolynomialUnivCondition_3) (inlLeExp : commuteInProof.DynamicalSettingImpl) (sep : commuteInProof.PolynomialNatDegreeCondition) : LamCondition_15 := by
+    (fst : commuteInProof.SubringSpanBoundCondition_2) (sr : commuteInProof.mvPolynomialIdeal_2) (adjoinEqIntermediateField : commuteInProof.MvPolynomialUnivCondition_3) (inlLeExp : commuteInProof.FormZerosInThetaHypersurface) (sep : commuteInProof.PolynomialNatDegreeCondition) : LamCondition_15 := by
   rintro F S pxImpl ⟨-, dg⟩ n D μ₀ p g r B 𝔲 e R M Γ starIdentity_2 lv matrixInProof_60 gp δ
   have G := pxImpl.grImpl.tosubmoduleCompletion
   have hAckBound : 65536 ≤ R := starIdentity_2.2.2.1.1.1
@@ -42,7 +42,7 @@ theorem starIdentityMatrix (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCa
   have addBound : E 3 R ≤ E 1 (F R) := (ackBoundPowBound G (m := 0) hAckBound le_rfl).trans r2
   have matrixInProof_23 : Fintype.card (OptimalSubvarieties.elimAddCases g r M) ≤ E 1 (F R) := (MixedSiegelBounds.BaseSubalgebraCondition.nLePow_8 (δ := 0) (hAckBound.trans r1) (Nat.le_of_add_right_le finiteTypeEqSpec.2)
     (Nat.le_of_add_left_le finiteTypeEqSpec.2) (matrixInProof_60.trans r1) (Nat.zero_le _) (MixedSiegelBounds.BaseSubalgebraCondition.cardLePow_10 g r M)).1
-  have powBoundCastInjective : PureShimuraBounds.ContainsSpecialLinearImpl (δ + R) := le_add_left hAckBound
+  have powBoundCastInjective : PureShimuraBounds.IsLarge (δ + R) := le_add_left hAckBound
   have n1 : mulIdentity (monoMvPolynomial G powBoundCastInjective) (F R) 1 := ⟨G.mono le_add_self⟩
   have n2Impl : mulIdentity (monoMvPolynomial G powBoundCastInjective) (E 1 (F R)) 2 := ⟨ackBoundPowBound G (m := 1) (hAckBound.trans r1) n1.le⟩
   generalize E 1 (F R) = b at r2 al fs addBound matrixInProof_23 n2Impl
@@ -74,7 +74,7 @@ theorem starIdentityMatrix (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCa
   have deg : ∀ Z N, subMembershipSubalgebra M ⊥ Z → EncArrTopEncData M Z N → MixedSiegelBounds.MvPolynomialUnivCondition (intermediateFieldIdentity (OptimalSubvarieties.co M) ((S.C B.D).θ M)) (SiegelModularVarieties.F.dim (B.X r)
       (isHomogeneousIdentity (intermediateFieldIdentity (OptimalSubvarieties.co M) ((S.C B.D).θ M))) Z) ((N + 2) ^ F b) Z := fun Z N u v => by
     have := OptimalSubvarieties.matrixInProof_45.evalRoot _ hq ((g2 N).2 Z u v)
-    rwa [show f.aevalIdentity_2.zilberPinkConjectureEqToL Z = _ from congrArg (SiegelModularVarieties.F.dim (B.X r) · Z) (OptimalSubvarieties.matrixInProof_45.formsEqEvalIff _ hq univ)] at this
+    rwa [show f.aevalIdentity_2.algDim Z = _ from congrArg (SiegelModularVarieties.F.dim (B.X r) · Z) (OptimalSubvarieties.matrixInProof_45.formsEqEvalIff _ hq univ)] at this
   obtain ⟨ad, -, w⟩ := (autInProof n D μ₀ p g r B 𝔲 e).2.2.1 ⊤ (fun _ _ _ _ => trivial) μ₀ (CharZeroSubmoduleCondition.evalEqSuccAbove.ge (mem_connectedComponentIn p))
   rw [CharZeroSubmoduleCondition.evalEqSuccAbove] at w
   have no := (((l1 g r B).2 _ _).1 ad).1

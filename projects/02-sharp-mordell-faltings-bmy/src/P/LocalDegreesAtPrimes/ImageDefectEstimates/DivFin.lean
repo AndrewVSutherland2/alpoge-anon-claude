@@ -30,8 +30,8 @@ theorem submoduleSystemIdentity_35 (A : SubmoduleMaskElimMaskData) {k : ℕ} (E 
     · have hvImpl := hp.2 v
       simp only [Data.natDegreeNeEval] at h hvImpl
       exact hvImpl (by linear_combination -h)
-  rw [matrixIdentity_797, submoduleSystemSub_2 hp.1, matrixIdentity_831, Int.cast_neg, ← E.comapSubmoduleIdentity_5 off j,
-    SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_comm]
+  rw [matrixIdentity_797, submoduleSystemSub_2 hp.1, matrixIdentity_831, Int.cast_neg, ← E.comapIdentity_5 off j,
+    SubmoduleSystem.Sub.comapEqSub, inf_comm]
 
 theorem addEqStepInProof (A : SubmoduleMaskElimMaskData) {k : ℕ} (E : A.B.SupportMonomialDataMatrixDegData k) {p : ℤ × ℤ} (hp : E.subalgebraMvPolynomial ((p.1 : A.F), (p.2 : A.F)))
     (j : ℕ) :

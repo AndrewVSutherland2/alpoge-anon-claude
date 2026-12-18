@@ -97,9 +97,9 @@ theorem normLePow : MvPolynomialExpCondition_2 := fun e => ⟨2 * e + 3, fun κ 
 theorem cardLeSup {p : Polynomial ℂ} (p0 : p ≠ 0) {a : ℂ} (z : p.eval a = 0)
     (h : ∀ j, IsIntegral ℤ (p.coeff j) ∧ ∀ s : ℂ ≃+* ℂ, ‖s (p.coeff j)‖ ≤ B) :
     ∀ b ∈ ({p.leadingCoeff, p.leadingCoeff * a} : Set ℂ), IsIntegral ℤ b ∧ ∀ s : ℂ ≃+* ℂ, ‖s b‖ ≤ 2 * B := by
-  have constantZeroImpl := (norm_nonneg _).trans ((h 0).2 (.refl ℂ))
+  have argumentInProof_141 := (norm_nonneg _).trans ((h 0).2 (.refl ℂ))
   rintro _ (rfl | rfl)
-  · exact ⟨(h _).1, fun s => ((h _).2 s).trans (le_mul_of_one_le_left constantZeroImpl one_le_two)⟩
+  · exact ⟨(h _).1, fun s => ((h _).2 s).trans (le_mul_of_one_le_left argumentInProof_141 one_le_two)⟩
   refine ⟨?_, fun s => ?_⟩
   · obtain ⟨q, rfl⟩ := (Polynomial.mem_lifts p).1 ((Polynomial.lifts_iff_coeff_lifts
       (f := algebraMap (integralClosure ℤ ℂ) ℂ) p).2 fun j => ⟨⟨_, (h j).1⟩, rfl⟩)
@@ -112,7 +112,7 @@ theorem cardLeSup {p : Polynomial ℂ} (p0 : p ≠ 0) {a : ℂ} (z : p.eval a = 
     coe_nnnorm] at c
   rw [_root_.map_mul, norm_mul, two_mul]
   refine (mul_le_mul_of_nonneg_left c d.le).trans (((mul_add_one _ _).trans (congrArg (· + _) (mul_div_cancel₀ _ d.ne'))).trans_le
-    (add_le_add ((Real.le_toNNReal_iff_coe_le constantZeroImpl).1 (Finset.sup_le fun i _ => (Real.le_toNNReal_iff_coe_le constantZeroImpl).2 ?_))
+    (add_le_add ((Real.le_toNNReal_iff_coe_le argumentInProof_141).1 (Finset.sup_le fun i _ => (Real.le_toNNReal_iff_coe_le argumentInProof_141).2 ?_))
       ((h _).2 s)))
   rw [coe_nnnorm, Polynomial.coeff_map]
   exact (h i).2 s

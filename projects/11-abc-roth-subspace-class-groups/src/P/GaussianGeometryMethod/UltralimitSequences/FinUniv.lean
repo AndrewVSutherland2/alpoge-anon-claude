@@ -53,14 +53,14 @@ private theorem finIdentity_6 (hn : 0 < R.n) {u : ℕ → ℕ} (h : (valuationSu
     (hNeInProof_21 : ξ ≠ γ) (hξ : v ξ = fun i => v γ i + 2 * Real.log (R.J i))
     (h1 : ∀ᶠ i in (R.U : Filter ℕ), Real.log (u i) + Real.log (R.J i) ≤ v γ i)
     (h2 : ∀ᶠ i in (R.U : Filter ℕ), v γ i + Real.log (u i) + 5 * Real.log (R.J i) ≤ v α i)
-    {w : σ × Fin R.n → ℝ≥0} (hw : SubMembershipCondition (fun j => w (α, j)) fun j => w (γ, j)) (statement_eq_proof_type : ∀ j, w (ξ, j) = w (α, j)) :
+    {w : σ × Fin R.n → ℝ≥0} (hw : SubMembershipCondition (fun j => w (α, j)) fun j => w (γ, j)) (argumentInProof_159 : ∀ j, w (ξ, j) = w (α, j)) :
     W.ν (.fin u) (W.K (Function.update V α (V α + coeffEqSupport u • V γ)) w) = W.ν (.fin u) (W.K V w) := by
   obtain ⟨-, hLevels_2, hLevels_5, hLevels_3⟩ := logLeExp_2 (u := u) h.1 (hV.2.1 α) (hV.2.1 γ) h2
   have hx : ∀ᶠ i in (R.U : Filter ℕ), v ξ i = v γ i + 2 * Real.log (R.J i) ∧
       Real.log (u i) + Real.log (R.J i) ≤ v γ i := h1.mono fun i hi => ⟨congrFun hξ i, hi⟩
   have hLogIdentity_344 : R.FilterLogCondition fun i => v ξ i + Real.log (u i) := by rwa [hξ]
-  have hw' : SubMembershipCondition (fun j => w (ξ, j)) fun j => w (γ, j) := by simpa only [statement_eq_proof_type] using hw
-  have levels : ∀ l, subMembership (fun j => w (α, j)) l ≤ subMembership (fun j => w (ξ, j)) l := fun l => by simp only [statement_eq_proof_type, le_rfl]
+  have hw' : SubMembershipCondition (fun j => w (ξ, j)) fun j => w (γ, j) := by simpa only [argumentInProof_159] using hw
+  have levels : ∀ l, subMembership (fun j => w (α, j)) l ≤ subMembership (fun j => w (ξ, j)) l := fun l => by simp only [argumentInProof_159, le_rfl]
   have one : ∀ᶠ i in (R.U : Filter ℕ), (1 : uniformOnInProof) i ≠ 0 := by simp
   have hUpdateIdentity_6 := AsymptoticsUpdateTheory.updateInProof hV hNeInProof_15 (χ := -1) (by simpa [hξ] using hLevels_5)
   have hUpdateIdentity_7 := AsymptoticsUpdateTheory.updateInProof hV hNeInProof_3 (χ := coeffEqSupport u) (by simpa using hLevels_3)

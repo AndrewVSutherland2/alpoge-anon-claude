@@ -49,7 +49,7 @@ theorem fullGtFam {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamily
     (hQ : ∀ i α β, 3 ^ r * (r + 1) * (Q' β : ℝ) * sc.T ^ 10 ≤ Q i α)
     (hQ' : ∀ α, 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' α) {o : ℝ}
     (ho : ∀ i, CoeffCondition_3 (FamImpl.smul (c i) (evalIdentity_2 Q' (nd i) (ρ₀ i) (famZMod (ρ₀ i) (J i)))) (R / t) o) :
-    FullImpl.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T)
+    CoreApproximation.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T)
       (aevalEqAlgebraMap hν pt t R fun i => FamImpl.smul (c i) (evalIdentity_2 Q' (nd i) (ρ₀ i) (famZMod (ρ₀ i) (J i))))
       (fun P E => ((k : ℝ≥0) * t)⁻¹ •
         fibZMod (P : ℕ) (Finset.univ.image fun i => SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some (ν i))) (onePointZMod_20 P sc.n ν nd t c ρ₀ g E)
@@ -138,7 +138,7 @@ theorem famGt_6 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyEs
         fibZMod (P : ℕ) (Finset.univ.image fun i => SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some (ν i))) (onePointZMod_20 P sc.n ν nd t c ρ₀ g E)
           (onePointZMod_21 (P : ℕ) pt)) : (w.core P).W'.M.F)) (c' • coreInProof_5 P sc.n (fun φ l => a' (φ, l)) E (some 0)) ≤ δ₀) :
     CondSuccCondition (aevalEqAlgebraMap hν pt t R fun i => FamImpl.smul (c i) (evalIdentity_2 (fun _ => q₀) (nd i) (ρ₀ i) (famZMod (ρ₀ i) (J i))))
-      (FamImpl.smul c' (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (δ₀ + ResidueFamilyEstimates.oneInProof sc 7 + 50 * o) := by
+      (FamImpl.smul c' (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (δ₀ + ResidueFamilyEstimates.oneInProof sc 7 + 50 * o) := by
   intro X hX
   obtain ⟨-, -, hLe_77, depInProof_132, hLe_56, hPowEqPowLePowLeft_4⟩ := MeasureTheoryBigOperatorsTheory_2.powBoundInProof_161 hscImpl
   have hT0Impl : (0 : ℝ) < sc.T := by linarith [sc.tEqLeSelfPowLe]

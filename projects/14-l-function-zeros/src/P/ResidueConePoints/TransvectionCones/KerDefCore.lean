@@ -15,7 +15,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.BijectiveChooseEqZeroOfLtTheory.FinRangeSuccFinOneEqZeroTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -44,7 +44,7 @@ def zMod_8 (κ : Type) (r : ℕ) (D γ : Type) : (κ × Fin (r + 1) → D → γ
 
 theorem distLePow_55 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S G : ℝ} (hreg : w.UltrafilterFilterAtTopUniformOnData ω S G) {n r : ℕ} {κ : Type}
     [Fintype κ] [DecidableEq κ] {q₂ q₃ m : ℕ} [NeZero q₂] [NeZero q₃] [NeZero m] (hValueNonneg_42 : q₃ = q₂ * m)
-    (hcard : (Fintype.card (κ × Fin (r + 1) × w.D) : ℝ) ≤ S) (hbig : ContainsSpecialLinearImpl ω S n q₂)
+    (hcard : (Fintype.card (κ × Fin (r + 1) × w.D) : ℝ) ≤ S) (hbig : PrimePowersLe ω S n q₂)
     (finiteIndexInProof_34 : MatrixPosCardBitsData ω S n fun _ : κ × Fin (r + 1) × w.D => q₃) (v : ℤ)
     (Z : κ × Fin (r + 1) → MixedSampleSpace → expIdentity w.D q₂) (U : κ × Fin (r + 1) → MixedSampleSpace → expIdentity w.D m)
     (hZU : IsUniformLocal (pairVariables (fun o ν => Z ν o) fun o ν => U ν o)) (evalFinrankIdentity : FamElimInrDepNilData) (topInProof_63 : evalFinrankIdentity.Is fun o ν => U ν o)
@@ -160,7 +160,7 @@ theorem distLePow_55 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularConditi
     simp only [ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard, ZeroFreeHalfPlane.Cone.lNeCard, ZeroFreeHalfPlane.spanIdentity_10]
     congr 1
     funext i
-    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos h7]
+    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos h7]
   have hAddGt_5 : IsUniformLocal fun o (ν : κ × Fin (r + 1) × w.D) =>
       ProjectiveLineCones.aevalIdentity_6 (v : ZMod ((P : ℕ) ^ n)) (fun l => F₀ (ν.1, l) o ν.2.2) ν.2.1 :=
     ExportDependsOnTheory.submoduleIndep hAevalEqDerivation.computableGt.computableGt etaleCoordinates_4

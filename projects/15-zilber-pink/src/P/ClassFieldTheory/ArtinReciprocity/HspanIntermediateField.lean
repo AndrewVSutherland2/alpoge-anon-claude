@@ -9,7 +9,7 @@ import P.ClassFieldTheory.ArtinReciprocity.InertiaIffUnder
 import P.ClassFieldTheory.ArtinReciprocity.IntermediateFieldIff
 import P.ClassFieldTheory.ArtinReciprocity.ModulusEqIdeal
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -65,4 +65,4 @@ theorem hspanIntermediateField
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

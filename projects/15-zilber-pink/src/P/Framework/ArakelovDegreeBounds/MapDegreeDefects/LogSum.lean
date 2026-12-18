@@ -12,7 +12,7 @@ open ArithmeticGaussianGeometry SubmoduleSystem.Sub Matrix
 variable {ι ι' κ κ' μ : Type} [Fintype ι] [Fintype ι'] [Fintype κ] [Fintype κ'] [Fintype μ]
   {A : ArithmeticGaussianGeometry} {S : A.M.Sub ι} {S' : A.M.Sub ι'}
 
-theorem grpOverComapSubmoduleEq (ℓ : Nat.Primes) {t t' : Matrix κ ι ℤ} (h : S ≤ comap (intMatrixCast ℚ t - intMatrixCast ℚ t') ⊥) :
+theorem grpOverComapEq (ℓ : Nat.Primes) {t t' : Matrix κ ι ℤ} (h : S ≤ comap (intMatrixCast ℚ t - intMatrixCast ℚ t') ⊥) :
     A.localImageDefectENNReal ℓ t S = A.localImageDefectENNReal ℓ t' S := by
   have e := A.submoduleSystemIdentity_4 ℓ (t - t') S
   rw [show restrictedKernel (t - t') S = S from inf_eq_left.2 (by rwa [castIdentity_4])] at e
@@ -21,20 +21,20 @@ theorem grpOverComapSubmoduleEq (ℓ : Nat.Primes) {t t' : Matrix κ ι ℤ} (h 
 
 private theorem evalDistinctIdentity_22 {t : Matrix κ ι ℤ} {t' : Matrix κ ι' ℤ} (h : rationalImage t' S' ≤ rationalImage t S) :
     rationalImage (fromCols t t') (directSumSubspace S S') = rationalImage t S := by
-  simp only [ArithmeticGaussianGeometry.rationalImage, matrixIdentity_118, SubmoduleSystem.Sub.directSumSubmodulesIdentity]
+  simp only [ArithmeticGaussianGeometry.rationalImage, matrixIdentity_118, SubmoduleSystem.Sub.directSumIdentity]
   exact sup_eq_left.2 h
 
 private theorem evalDistinctIdentity_21 [DecidableEq ι'] {t : Matrix κ ι ℤ} {t' : Matrix κ ι' ℤ} (h : rationalImage t' S' ≤ rationalImage t S) :
     rationalImage (fromCols (0 : Matrix ι' ι ℤ) (1 : Matrix ι' ι' ℤ)) (restrictedKernel (fromCols t t') (directSumSubspace S S')) = S' := by
-  simp only [ArithmeticGaussianGeometry.rationalImage, ArithmeticGaussianGeometry.restrictedKernel, matrixIdentity_118, matrixEqZero_27, oneIdentity_8, directSumSubmodulesEqComap_4]
-  exact inf_eq_left.2 (SubmoduleSystem.Sub.comapSubmoduleIff_3.1 h)
+  simp only [ArithmeticGaussianGeometry.rationalImage, ArithmeticGaussianGeometry.restrictedKernel, matrixIdentity_118, matrixEqZero_27, oneIdentity_8, directSumEqComap_4]
+  exact inf_eq_left.2 (SubmoduleSystem.Sub.comapIff_3.1 h)
 
 theorem fromColsIdentity_2 [DecidableEq ι'] (ℓ : Nat.Primes) {t : Matrix κ ι ℤ} {t' : Matrix κ ι' ℤ}
     (h : rationalImage t' S' ≤ rationalImage t S) :
     A.localImageDefectENNReal ℓ t S = A.localImageDefectENNReal ℓ (fromCols t t') (directSumSubspace S S') +
       A.localImageDefectENNReal ℓ (fromCols (0 : Matrix ι' ι ℤ) (1 : Matrix ι' ι' ℤ)) (restrictedKernel (fromCols t t') (directSumSubspace S S')) := by
   simp only [ArithmeticGaussianGeometry.localImageDefectENNReal, evalDistinctIdentity_22 h, evalDistinctIdentity_21 h]
-  rw [A.submoduleSystemIdentity_4, A.realize_directSum, directSumSubmodulesEqComap_4, SubmoduleSystem.Sub.directSumSubmodulesIdentity, (A.pl ℓ).T.rel_inf]
+  rw [A.submoduleSystemIdentity_4, A.realize_directSum, directSumEqComap_4, SubmoduleSystem.Sub.directSumIdentity, (A.pl ℓ).T.rel_inf]
   have hle : SubmoduleSystem.Sub.map t (A.realize ℓ S) ⊔ SubmoduleSystem.Sub.map t' (A.realize ℓ S') ≤ A.realize ℓ (rationalImage t S) :=
     sup_le (A.map_realize_le ℓ t S) ((A.map_realize_le ℓ t' S').trans ((A.realize ℓ).monotone h))
   rw [(A.pl ℓ).T.rel_add le_sup_left hle, sup_comm, (A.pl ℓ).T.rel_map]
@@ -114,10 +114,10 @@ theorem integralIdentityIdentity_3 (hS : A.IsStepGenerated S) {q : ℤ} (hq : q 
 theorem integralIdentityIdentity_7 {t t' : Matrix κ ι ℤ} (h : S ≤ comap (intMatrixCast ℚ t - intMatrixCast ℚ t') ⊥) : d.integralMapDegreeDefect S t = d.integralMapDegreeDefect S t' := by
   unfold ArakelovDegree.integralMapDegreeDefect
   rw [show restrictedKernel t S = restrictedKernel t' S from ker_congr h, show rationalImage t S = rationalImage t' S from coeInjectiveImageCongrEq h,
-    summableEq fun ℓ => grpOverComapSubmoduleEq ℓ h]
+    summableEq fun ℓ => grpOverComapEq ℓ h]
 
 theorem integralIdentityEqZero_3 {t : Matrix κ ι ℤ} (h : rationalImage t S = ⊥) : d.integralMapDegreeDefect S t = 0 := by
-  have hk : restrictedKernel t S = S := inf_eq_left.2 (SubmoduleSystem.Sub.comapSubmoduleIff_3.1 h.le)
+  have hk : restrictedKernel t S = S := inf_eq_left.2 (SubmoduleSystem.Sub.comapIff_3.1 h.le)
   have ht : A.globalImageDefect t S = 0 := valueEqZero_331 fun ℓ =>
     (A.pl ℓ).T.rel_eq_zero_of_le (((congrArg (A.realize ℓ) h).trans (subEqBot ℓ)).le.trans bot_le)
   unfold ArakelovDegree.integralMapDegreeDefect
@@ -127,7 +127,7 @@ theorem integralIdentityEqZero_3 {t : Matrix κ ι ℤ} (h : rationalImage t S =
 theorem integralIdentityEqDeg [DecidableEq ι] {t : Matrix κ ι ℤ} {s : Matrix ι κ ℤ} (h : s * t = 1) :
     d.integralMapDegreeDefect S t = d.deg S - d.deg (rationalImage t S) := by
   have hk : restrictedKernel t S = ⊥ := by
-    simp only [ArithmeticGaussianGeometry.restrictedKernel, SubmoduleSystem.Sub.comapSubmoduleEqBot (s := intMatrixCast ℚ s) (by rw [← castIdentity_3, h, oneIdentity_8]), inf_bot_eq]
+    simp only [ArithmeticGaussianGeometry.restrictedKernel, SubmoduleSystem.Sub.comapEqBot (s := intMatrixCast ℚ s) (by rw [← castIdentity_3, h, oneIdentity_8]), inf_bot_eq]
   unfold ArakelovDegree.integralMapDegreeDefect
   rw [hk, degEqZero d, globalImageDefect_eq_zero_of_leftInverse h]
   ring
@@ -135,7 +135,7 @@ theorem integralIdentityEqDeg [DecidableEq ι] {t : Matrix κ ι ℤ} {s : Matri
 theorem integralIdentityIdentity_14 (hS : A.IsStepGenerated S) (hS' : A.IsStepGenerated S') (t : Matrix κ ι ℤ) (t' : Matrix κ' ι' ℤ) :
     d.integralMapDegreeDefect (directSumSubspace S S') (fromBlocks t 0 0 t') = d.integralMapDegreeDefect S t + d.integralMapDegreeDefect S' t' := by
   unfold ArakelovDegree.integralMapDegreeDefect
-  simp only [ArithmeticGaussianGeometry.restrictedKernel, ArithmeticGaussianGeometry.rationalImage, matrixIdentity_140, directSumSubmodulesEqComap_2, SubmoduleSystem.Sub.directSumSubmodulesIdentity_6]
+  simp only [ArithmeticGaussianGeometry.restrictedKernel, ArithmeticGaussianGeometry.rationalImage, matrixIdentity_140, directSumEqComap_2, SubmoduleSystem.Sub.directSumIdentity_6]
   rw [d.directSum _ _ hS hS', d.directSum _ _ (subSubmoduleSystem _ hS) (subSubmoduleSystem _ hS'),
     d.directSum _ _ (subInProof_16 _ hS) (subInProof_16 _ hS'),
     addIdentity_376 d (submoduleSystemDirectSumSubmodules hS hS') hS hS' fun ℓ => localImageDefectENNReal_blockDiagonal ℓ t t' S S']
@@ -144,7 +144,7 @@ theorem integralIdentityIdentity_14 (hS : A.IsStepGenerated S) (hS' : A.IsStepGe
 theorem integralIdentityIdentity_23 (e : ι ≃ ι') (f : κ ≃ κ') (hS : A.IsStepGenerated S) (t : Matrix κ ι ℤ) :
     d.integralMapDegreeDefect (reindexSubspace e S) (t.submatrix f.symm e.symm) = d.integralMapDegreeDefect S t := by
   unfold ArakelovDegree.integralMapDegreeDefect
-  rw [show restrictedKernel (t.submatrix f.symm e.symm) (reindexSubspace e S) = reindexSubspace e (restrictedKernel t S) from comapSubmoduleIdentity_37 e f (intMatrixCast ℚ t) S,
+  rw [show restrictedKernel (t.submatrix f.symm e.symm) (reindexSubspace e S) = reindexSubspace e (restrictedKernel t S) from comapIdentity_37 e f (intMatrixCast ℚ t) S,
     show rationalImage (t.submatrix f.symm e.symm) (reindexSubspace e S) = reindexSubspace f (rationalImage t S) from submatrixIdentity_11 e f (intMatrixCast ℚ t) S,
     d.reindex e S hS, d.reindex e _ (subSubmoduleSystem t hS), d.reindex f _ (subInProof_16 _ hS),
     summableEq fun ℓ => submatrixIdentity_4 ℓ e f t S]
@@ -165,7 +165,7 @@ theorem integralIdentityIdentity_19 [DecidableEq κ] (hS : A.IsStepGenerated S) 
     rw [show (intMatrixCast ℚ p).det = (p.det : ℚ) from ((Int.castRingHom ℚ).map_det p).symm]
     exact isUnit_iff_ne_zero.2 (Int.cast_ne_zero.2 hp)
   have hk : restrictedKernel (p * t) S = restrictedKernel t S := by
-    simp only [ArithmeticGaussianGeometry.restrictedKernel, castIdentity_3, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapSubmoduleEqBot (Matrix.nonsing_inv_mul _ hu)]
+    simp only [ArithmeticGaussianGeometry.restrictedKernel, castIdentity_3, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapEqBot (Matrix.nonsing_inv_mul _ hu)]
   have hi : rationalImage (p * t) S = rationalImage t S := by
     rw [evalDistinctIdentity, ht]
     exact SubmoduleSystem.Sub.subEqTop_5 (Matrix.mul_nonsing_inv _ hu)
@@ -184,7 +184,7 @@ theorem integralIdentityIdentity_22 [DecidableEq ι'] (hS : A.IsStepGenerated S)
     d.integralMapDegreeDefect (directSumSubspace S S') (fromCols t t') = d.integralMapDegreeDefect S t -
       d.integralMapDegreeDefect (restrictedKernel (fromCols t t') (directSumSubspace S S')) (fromCols (0 : Matrix ι' ι ℤ) (1 : Matrix ι' ι' ℤ)) := by
   have hkkImpl : restrictedKernel (fromCols (0 : Matrix ι' ι ℤ) 1) (restrictedKernel (fromCols t t') (directSumSubspace S S')) = directSumSubspace (restrictedKernel t S) ⊥ := by
-    simp only [ArithmeticGaussianGeometry.restrictedKernel, matrixIdentity_118, matrixEqZero_27, oneIdentity_8, directSumSubmodulesEqComap_3]
+    simp only [ArithmeticGaussianGeometry.restrictedKernel, matrixIdentity_118, matrixEqZero_27, oneIdentity_8, directSumEqComap_3]
   have e := addIdentity_376 d hS (submoduleSystemDirectSumSubmodules hS hS') (subSubmoduleSystem _ (submoduleSystemDirectSumSubmodules hS hS')) fun ℓ => fromColsIdentity_2 ℓ h
   unfold ArakelovDegree.integralMapDegreeDefect
   rw [hkkImpl, evalDistinctIdentity_22 h, evalDistinctIdentity_21 h, d.directSum _ _ hS hS', d.directSum _ _ (subSubmoduleSystem t hS) (subInProof_21), degEqZero d]

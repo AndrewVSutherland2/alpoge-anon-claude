@@ -30,8 +30,8 @@ structure LocalLogConditionRLeTopLeData where
   τ : L ≃ₐ[ℚ] L
   i : ℕ
   v : PrimesResLargeErrData L
-  S : LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3
-  X : LocalImpl.ZeroEmodSubEmodTheory.RedData S E.w.D
+  S : ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3
+  X : ResidueTowers.ZeroEmodSubEmodTheory.RedData S E.w.D
   hOneLeM : 1 ≤ m
   natAbsLeSubgroup : m ≤ m'
   r_le : r ≤ m'

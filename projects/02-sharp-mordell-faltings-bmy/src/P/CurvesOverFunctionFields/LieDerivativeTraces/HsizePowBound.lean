@@ -7,7 +7,7 @@ namespace Arithmetic.FunctionFieldCurves.Height
 open Module LieDerivativeTraces LtAddOneIffSmulDivAssocTheory
 open scoped NNReal Classical
 
-theorem hsizePowBound : AbcRelativeFixedDegreeCondition_2 := by
+theorem hsizePowBound : VolumeDropAtPointOfSteps := by
   intro hC hA hB hAnalyticAtLeMax hL L Ω F _ _ _ _ _ _ t ht hg C x h hh E hE
   obtain ⟨μ, hμ, mvPolynomialInProof_1025, rfl⟩ := hh
   have hM := hA.mean L Ω t ht

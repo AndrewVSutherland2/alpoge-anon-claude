@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.TraceMulCommTrace
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.MvPolynomialTotalDegreeCondition_6
-open Matrix PureShimura.L BinaryPolynomialImpl
+open Matrix PureShimura.L MatrixLieAlgebras
 open scoped Kronecker
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {Γ : Subring ℚ}
 

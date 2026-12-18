@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.MordellLangCurves.RelativeInequalityAt
+import P.TranscendenceValuations.MordellLangCurves.IsGoodPlace
 
 set_option autoImplicit false
 

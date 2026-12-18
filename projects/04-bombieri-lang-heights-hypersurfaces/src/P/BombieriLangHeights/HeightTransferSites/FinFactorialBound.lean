@@ -19,7 +19,7 @@ theorem finFactorialBound (two : NumberFieldSubalgebraCondition_7) {G G₁ G' : 
       (boundedDegree (by omega) (hE P hP)) h
     exact free ⟨H, H₀, boundedDegree (hG.up (i := 1) le_rfl (by norm_num)) H₁, H₂ F y sp (hy.2.1 P hP)⟩,
     fun h => hy.2.2 (sp _ h)⟩
-  obtain ⟨m, hm, q, hq, sec⟩ : ∃ m ≤ G^[2] s, ContainsSpecialLinearImpl X m := by
+  obtain ⟨m, hm, q, hq, sec⟩ : ∃ m ≤ G^[2] s, CanonicalGeHyperplane X m := by
     rcases (by omega : X.n = 0 ∨ X.n = 1 ∨ 2 ≤ X.n) with n₀ | n₁ | n₂
     · exact ⟨0, Nat.zero_le _, 1, one_ne_zero, fun i O hO => absurd (X.topIdentity_11 n₀ O hO.1) hO.2.1⟩
     · obtain ⟨_⟩ : Nonempty (Unique (Fin X.n)) := n₁ ▸ ⟨inferInstance⟩

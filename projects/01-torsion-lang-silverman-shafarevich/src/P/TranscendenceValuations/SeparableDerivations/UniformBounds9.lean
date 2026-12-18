@@ -24,8 +24,8 @@ theorem uniformBounds_105 : UniformBounds.GeneralPositionBoundedDegree := by
   have le : W ≤ K := hW.le.trans (adjoin_le_iff.2 (range_subset_iff.2 fun i => div_mem (mem _) (mem _)))
   letI : Algebra W K := (IntermediateField.inclusion le).toRingHom.toAlgebra
   haveI : IsScalarTower k W K := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  obtain ⟨-, n, z, D, _, _, tb, zilberPinkConjectureEqToL, -⟩ := id gt
-  obtain ⟨nN, σ, _, _, y, E, φ, isHomogeneousIdentity, constantCoeffEqAdd, toOverBaseChange, h⟩ := pull vEqZero (fun O o => UniformBounds.algebraMapInProof_160.isDiscreteValuationRingMembership O o _) finiteIndexInProof evalEqSuccAbove tb zilberPinkConjectureEqToL
+  obtain ⟨-, n, z, D, _, _, tb, argumentInProof_167, -⟩ := id gt
+  obtain ⟨nN, σ, _, _, y, E, φ, isHomogeneousIdentity, constantCoeffEqAdd, toOverBaseChange, h⟩ := pull vEqZero (fun O o => UniformBounds.algebraMapInProof_160.isDiscreteValuationRingMembership O o _) finiteIndexInProof evalEqSuccAbove tb argumentInProof_167
   have maxLeTotalMem : ∀ P, aeval finiteIndexInProof P = 0 ↔ ∀ x ∈ X, MvPolynomial.eval x P = 0 := fun P => by
     rw [← gp, ← ev]
     exact Subtype.ext_iff
@@ -34,7 +34,7 @@ theorem uniformBounds_105 : UniformBounds.GeneralPositionBoundedDegree := by
     rcases e i with _ | s
     · exact hθ
     · exact Submodule.subset_span (constantCoeffEqAdd ⟨s, rfl⟩)
-  obtain ⟨a', b', h1, h2, h3⟩ := rangeEqTop ξ W (Regular D m) (hm n m (mm n nN) k W z D aMemIntermediateField gt tb zilberPinkConjectureEqToL) ne (d := ((d * φ ^ m : K) : L))
+  obtain ⟨a', b', h1, h2, h3⟩ := rangeEqTop ξ W (Regular D m) (hm n m (mm n nN) k W z D aMemIntermediateField gt tb argumentInProof_167) ne (d := ((d * φ ^ m : K) : L))
     (fun e => mul_ne_zero d0 (pow_ne_zero _ toOverBaseChange) (Subtype.ext e)) (fun g r => by
       obtain ⟨P, p, q⟩ := mvPolynomialEqX finiteIndexInProof c _ (hd _ (h m g r))
       exact ⟨P, p, by rw [← ev, q, ← mul_assoc]; rfl⟩) (le_max_right c _)

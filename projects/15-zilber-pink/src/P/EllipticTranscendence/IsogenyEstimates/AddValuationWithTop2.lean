@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 import P.EllipticTranscendence.IsogenyEstimates.TaylorExpansion
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncToAffine
@@ -146,7 +146,7 @@ theorem gamDistinct_2 (submoduleMatrix_28 : IsogenyEstimates.C.matrixLeSubmodule
     ∃ α, α ∣ N ∧ ∃ γ : F, γ ≠ 0 ∧
       ψ γ = V.gam (φ lL) (AddSubgroup.zmultiples ((N / α) • m leRflLtPowSelf)) ∧
       Core.numberFieldHeightOneSpectrum v γ ≤ (Ideal.absNorm v.asIdeal : ℝ) ^ (-(Real.sqrt N / 2)) ∧
-      affineHeightImpl γ ≤ 2 * affineHeightImpl periodPairDerivWeierstrassP_2 + 20 * Real.log (2 * N) := by
+      absoluteLogHeight γ ≤ 2 * absoluteLogHeight periodPairDerivWeierstrassP_2 + 20 * Real.log (2 * N) := by
   have hInjectiveEqAlgebraMap_3 : Function.Injective (algebraMap F L) := (algebraMap F L).injective
   have hAlgebraMapNeZero : lL ≠ 0 := by rw [← hAlgebraMapEqLL]; exact (_root_.map_ne_zero _).mpr h0
   have hl1Impl : lL ≠ 1 := fun h => h1 (hInjectiveEqAlgebraMap_3 (by rw [hAlgebraMapEqLL, h, map_one]))
@@ -259,7 +259,7 @@ theorem gamDistinct_2 (submoduleMatrix_28 : IsogenyEstimates.C.matrixLeSubmodule
       nlinarith
     linarith
   · have hh := frInProof_8 L lL hAlgebraMapNeZero hl1Impl C0 he0
-    have hlh : affineHeightImpl lL = affineHeightImpl periodPairDerivWeierstrassP_2 := by rw [← hAlgebraMapEqLL]; exact IsogenyEstimates.G.affineHeightIdentity_2 F L _ periodPairDerivWeierstrassP_2
+    have hlh : absoluteLogHeight lL = absoluteLogHeight periodPairDerivWeierstrassP_2 := by rw [← hAlgebraMapEqLL]; exact IsogenyEstimates.G.affineHeightIdentity_2 F L _ periodPairDerivWeierstrassP_2
     rw [← hγ, IsogenyEstimates.G.affineHeightIdentity_2 F L (algebraMap F L), hlh] at hh
     refine le_trans hh ?_
     have hα1 : (1 : ℝ) ≤ α := by exact_mod_cast hCardEqCardPos
@@ -320,7 +320,7 @@ theorem gamNeCore (frInProof_2 : IsogenyEstimates.F.NumberFieldWeierstrassCurveC
       V.gam fr'.lam (fr'.addSubgroupLam N T α) ≠ 0 ∧
       Core.numberFieldHeightOneSpectrum v (⟨V.gam fr'.lam (fr'.addSubgroupLam N T α), hγ⟩ : intermediateFieldAlgebraicClosure W) ≤
           (Ideal.absNorm v.asIdeal : ℝ) ^ (-(Real.sqrt N / 2)) ∧
-        affineHeightImpl (V.gam fr'.lam (fr'.addSubgroupLam N T α)) ≤ 2 * affineHeightImpl fr'.lam + 20 * Real.log (2 * N) := by
+        absoluteLogHeight (V.gam fr'.lam (fr'.addSubgroupLam N T α)) ≤ 2 * absoluteLogHeight fr'.lam + 20 * Real.log (2 * N) := by
   obtain ⟨hNF, _, hsub, hfr⟩ := frInProof_2 K W N T hS fr
   obtain ⟨hl, leRflLtPowSelf, hAddOrderOfIdentity, hx, hy⟩ := hfr fr' hFrMembership
   let _ : NumberField (KInProof fr T) := hNF

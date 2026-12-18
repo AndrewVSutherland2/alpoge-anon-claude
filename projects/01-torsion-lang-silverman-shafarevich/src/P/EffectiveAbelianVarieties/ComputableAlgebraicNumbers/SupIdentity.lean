@@ -37,20 +37,20 @@ theorem getDLeEncodable (l : List ℕ) : ∀ i, l.getD i 0 ≤ Encodable.encode 
     | succ i => exact (ih i).trans ((Nat.right_le_pair _ _).trans (Nat.le_succ _))
 
 theorem isSaturatedIff {p : ℕ} [Fact p.Prime] (φ : BaseIntNotPairCases) : ∀ {v w : ℕ → PadicAlgCl p},
-    (∀ i ≤ φ.encodeBound_2, v i = w i) → (φ.IsSaturatedImpl p v ↔ φ.IsSaturatedImpl p w) := by
+    (∀ i ≤ φ.encodeBound_2, v i = w i) → (φ.Realize p v ↔ φ.Realize p w) := by
   have l := Nat.left_le_pair
   have r := Nat.right_le_pair
   induction φ with
   | eq a b =>
     intro v w h
-    rw [BaseIntNotPairCases.IsSaturatedImpl, BaseIntNotPairCases.IsSaturatedImpl, evalIdentity_37 a fun i hi => h i (hi.trans ((l _ _).trans (r _ _))),
+    rw [BaseIntNotPairCases.Realize, BaseIntNotPairCases.Realize, evalIdentity_37 a fun i hi => h i (hi.trans ((l _ _).trans (r _ _))),
       evalIdentity_37 b fun i hi => h i (hi.trans ((r _ _).trans (r _ _)))]
   | base a =>
     intro v w h
-    rw [BaseIntNotPairCases.IsSaturatedImpl, BaseIntNotPairCases.IsSaturatedImpl, evalIdentity_37 a fun i hi => h i (hi.trans (r _ _))]
+    rw [BaseIntNotPairCases.Realize, BaseIntNotPairCases.Realize, evalIdentity_37 a fun i hi => h i (hi.trans (r _ _))]
   | int a =>
     intro v w h
-    rw [BaseIntNotPairCases.IsSaturatedImpl, BaseIntNotPairCases.IsSaturatedImpl, evalIdentity_37 a fun i hi => h i (hi.trans (r _ _))]
+    rw [BaseIntNotPairCases.Realize, BaseIntNotPairCases.Realize, evalIdentity_37 a fun i hi => h i (hi.trans (r _ _))]
   | not a ha => exact fun h => not_congr (ha fun i hi => h i (hi.trans (r _ _)))
   | and a b ha hb =>
     exact fun h => and_congr (ha fun i hi => h i (hi.trans ((l _ _).trans (r _ _))))
@@ -87,7 +87,7 @@ theorem computablePredGtPrime_3 (h : ComputablePredPrimeCondition) (hP : Computa
   simp
 
 theorem existsMvPolynomialAeval_3 (h : ComputablePredPrimeCondition) :
-    ComputableEncodeBoundCondition fun (c : ℕ) p _ v => ∃ φ : BaseIntNotPairCases, φ.encodeBound_2 = c ∧ φ.IsSaturatedImpl p v := by
+    ComputableEncodeBoundCondition fun (c : ℕ) p _ v => ∃ φ : BaseIntNotPairCases, φ.encodeBound_2 = c ∧ φ.Realize p v := by
   classical
   have hvImpl : ComputablePred fun c : ℕ => ∃ φ : BaseIntNotPairCases, φ.encodeBound_2 = c := by
     refine (computablePredGt_5 (computablePredGt h (g := fun c : ℕ => (2, c)) (by fun_prop))
@@ -97,7 +97,7 @@ theorem existsMvPolynomialAeval_3 (h : ComputablePredPrimeCondition) :
       · cases φ <;> simp [BaseIntNotPairCases.encodeBound_2] at h1
         exact ⟨_, h1⟩
     · rintro ⟨φ, rfl⟩
-      by_cases h1 : φ.IsSaturatedImpl 2 fun _ => 0
+      by_cases h1 : φ.Realize 2 fun _ => 0
       · exact Or.inl ⟨inferInstance, φ, rfl, h1⟩
       · exact Or.inr ⟨inferInstance, .not φ, rfl, h1⟩
   refine ⟨fun c => if h : ∃ φ : BaseIntNotPairCases, φ.encodeBound_2 = c then h.choose else .eq (.nat 0) (.nat 1),
@@ -110,7 +110,7 @@ theorem existsMvPolynomialAeval_3 (h : ComputablePredPrimeCondition) :
     split_ifs with h1
     · exact ⟨fun ⟨φ, h2, h3⟩ => BaseIntNotPairCases.injectiveEncodeBound (h2.trans h1.choose_spec.symm) ▸ h3,
         fun h2 => ⟨_, h1.choose_spec, h2⟩⟩
-    · exact iff_of_false (fun ⟨φ, h2, _⟩ => h1 ⟨φ, h2⟩) (by simp [BaseIntNotPairCases.IsSaturatedImpl, VarNatNegPairCases.eval])
+    · exact iff_of_false (fun ⟨φ, h2, _⟩ => h1 ⟨φ, h2⟩) (by simp [BaseIntNotPairCases.Realize, VarNatNegPairCases.eval])
 
 noncomputable def supIdentity (p : ℕ) [Fact p.Prime] : AlgebraicNumbers →+* PadicAlgCl p :=
   haveI : Algebra.IsAlgebraic ℚ AlgebraicNumbers := AlgebraicClosure.isAlgebraic ℚ

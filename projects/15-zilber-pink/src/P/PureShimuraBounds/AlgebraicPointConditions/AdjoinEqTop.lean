@@ -6,7 +6,7 @@ noncomputable section
 namespace PureShimuraBounds.U
 open PureShimura PureShimura.mvPolynomialInProof_2 Matrix Set PureShimuraBounds.U.polynomialInProof_3 PureShimuraBounds.K
 
-theorem cardCarrierSubMembership (lv : F.CanonicalHeightsImpl) (D : Dt) {i : ℕ} (l : 3 ^ (D.n * D.n) ≤ i) : Index D.L D.y₀ (congruenceSubgroup D.L D.y₀ 3) i := by
+theorem cardCarrierSubMembership (lv : F.MemCongruenceSubgroupIff) (D : Dt) {i : ℕ} (l : 3 ^ (D.n * D.n) ≤ i) : Index D.L D.y₀ (congruenceSubgroup D.L D.y₀ 3) i := by
   classical
   refine ⟨fun γ g => subgroupEquiv_2 lv (M := 3) g, Finset.univ.image fun m : Fin D.n × Fin D.n → ZMod 3 => Classical.epsilon fun t : memPts D.n =>
     ArithmeticActionCondition_2 D.L D.y₀ t ∧ (fun p : Fin D.n × Fin D.n => (t.1 p.1 p.2 : ZMod 3)) = m, Finset.card_image_le.trans (by simpa using l),
@@ -28,7 +28,7 @@ theorem addLeAck_5 {b t x : ℕ} (h : b ≤ t) (l : x ≤ ack 21 t) : A 1 (x + b
   simp only [ack_two]
   change _ ≤ 2 * ack 21 t + 3
   omega
-theorem powLeAck_3 {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 18 R) {a y : ℕ} (b : ContainsSpecialLinearImpl a) (l : a + 99 ≤ y) (m : ℕ) :
+theorem powLeAck_3 {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ R, IsLarge R → F R ≤ ack 18 R) {a y : ℕ} (b : IsLarge a) (l : a + 99 ≤ y) (m : ℕ) :
     (fun d => casesZero F (d + a))^[m] y ≤ ack 21 (y + m) := by
   induction m with
   | zero => exact (lt_ack_right _ _).le
@@ -36,7 +36,7 @@ theorem powLeAck_3 {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ R, Con
     rw [Function.iterate_succ_apply']
     have := lt_ack_right 21 (y + m)
     obtain ⟨z, e⟩ : ∃ z, ack 21 (y + m) = z + 1 := ⟨_, (Nat.succ_pred_eq_of_pos (by omega)).symm⟩
-    have b' : ContainsSpecialLinearImpl (z + 1 + a) := b.trans le_add_self
+    have b' : IsLarge (z + 1 + a) := b.trans le_add_self
     have k : ∀ j, (monoMvPolynomial g b').mvPolynomialInProof_3 j ≤ ack 19 (z + 1 + a + j) := fun j => j.rec (lt_ack_right _ _).le fun j i =>
       ((monoMvPolynomial g b').succImpl j).trans_le ((h _ ((monoMvPolynomial g b').factorialBoundIdentity j)).trans ((ack_mono_right 18 i).trans_eq (ack_succ_succ 18 _).symm))
     refine (g.mono.iterate 99 (Nat.add_le_add_right (ih.trans_eq e) a)).trans ((k 99).trans (((ack_mono_right 19 (le_trans ?_
@@ -45,9 +45,9 @@ theorem powLeAck_3 {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ R, Con
     simp only [ack_two]
     omega
 
-theorem adjoinEqTop_6 (fx : SiegelOptimalBounds.subgroupRingAut) (lv : F.CanonicalHeightsImpl) (sp : IsDomainFiniteTypeCondition) (colLeSpan : ContainsSpecialLinearCardCondition) (coeffEqSign : SubringAddSubmonoidCondition) : U.ExplicitConstantsFormCondition := fun mulIdentity_5 traceIdentity_3 expLeNorm ixImpl mv F ok matrixIdentity_5 n L J Γ s m smImpl i => by
+theorem adjoinEqTop_6 (fx : SiegelOptimalBounds.subgroupRingAut) (lv : F.MemCongruenceSubgroupIff) (sp : IsDomainFiniteTypeCondition) (colLeSpan : ContainsSpecialLinearCardCondition) (coeffEqSign : SubringAddSubmonoidCondition) : U.ExplicitConstantsFormCondition := fun mulIdentity_5 traceIdentity_3 expLeNorm ixImpl mv F ok matrixIdentity_5 n L J Γ s m smImpl i => by
   have g := ok.grImpl.1.tosubmoduleCompletion
-  have b : ContainsSpecialLinearImpl (s + 65536) := le_add_self
+  have b : IsLarge (s + 65536) := le_add_self
   have o : ∀ i, s ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 i := fun i => le_self_add.trans ((monoMvPolynomial g b).up (Nat.zero_le i))
   have subgroupZMod_6 : ∀ i, MatrixDerivationCondition L ((monoMvPolynomial g b).mvPolynomialInProof_3 i) := fun i => ⟨smImpl.1.trans (o i), fun a j k => (smImpl.2 a j k).trans (Int.ofNat_le.2 (o i))⟩
   obtain ⟨J', j1Impl, j2Impl⟩ := ok.y0Impl n L _ b (subgroupZMod_6 0) J m
@@ -79,7 +79,7 @@ theorem adjoinEqTop_6 (fx : SiegelOptimalBounds.subgroupRingAut) (lv : F.Canonic
       ⟨n1.trans (u0 13), n2Impl.imp fun _ k => ⟨k.1.trans (u0 13), k.2⟩, toNNRealSubmodule, impOfNatLe_2 powBoundInProof_3 (u0 13), addLePow⟩ (x1.trans (up 13)) f2 (G.modelInProof_19 x2Impl (up 13)) powBoundInProof_2
       (traceIdentity_3 D _ _ _ ((monoMvPolynomial g b).factorialBoundIdentity 15) (subgroupEquivEval _ _ _) dg f1 (fun x => (powBoundInProof_5 g (by omega) x).trans (g.mono.iterate 99 le_self_add))
         (mulIdentity_5 F ok D _ _ sd (notBallCountable D))))) fun δ => ?_)
-  have b' : ContainsSpecialLinearImpl (δ + s + 65536) := le_add_self
+  have b' : IsLarge (δ + s + 65536) := le_add_self
   have : mulIdentity (monoMvPolynomial g b') ((monoMvPolynomial g b).mvPolynomialInProof_3 15) 15 := ⟨g.mono.iterate 15 (Nat.add_le_add_right le_add_self _)⟩
   have : mulIdentity (monoMvPolynomial g b') δ 0 := ⟨le_self_add.trans le_self_add⟩
   have : mulIdentity (monoMvPolynomial g b') (A 1 (δ + (monoMvPolynomial g b).mvPolynomialInProof_3 15)) 17 := ⟨specialisesElim g b' 16 1 (subgroupEquivEval _ _ _)⟩

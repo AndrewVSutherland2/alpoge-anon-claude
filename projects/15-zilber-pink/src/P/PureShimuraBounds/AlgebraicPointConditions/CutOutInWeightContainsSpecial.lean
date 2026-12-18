@@ -8,7 +8,7 @@ noncomputable section
 namespace PureShimura.AdelicGaloisAction.FiniteDimensionalMatrixCondition
 open Matrix PureShimura.L PureShimura.Dt
 open ThetaFunctions (isAlgebraicIff)
-open PureShimuraBounds (A ContainsSpecialLinearImpl)
+open PureShimuraBounds (A IsLarge)
 variable {n R c : ℕ}
 
 theorem ackLtAckRightLe (x : ℕ) : SiegelOptimalBounds.E 1 x ≤ A 1 x := by
@@ -22,14 +22,14 @@ theorem ackLtAckRightLe (x : ℕ) : SiegelOptimalBounds.E 1 x ≤ A 1 x := by
       change 2 ^ SiegelOptimalBounds.iteratedTower k x ≤ 2 ^ ack 4 (x + k) * 8 - 3
       omega
   exact (t x).trans ((ack_mono_right 4 (by rw [ack_two]; omega)).trans (ack_ack_lt_ack_max_add_two 4 2 x).le)
-theorem containsSpecialLinear_4 (b : ContainsSpecialLinearImpl R) : ContainsSpecialLinearImpl (A 1 R) := le_trans b (lt_ack_right 6 R).le
-theorem ackLtAckRightLe_2 (b : ContainsSpecialLinearImpl R) : (PureShimuraBounds.K.starIdentity_4 0 (containsSpecialLinear_4 b)).mvPolynomialInProof_3 99 ≤ A 9 R := by
+theorem containsSpecialLinear_4 (b : IsLarge R) : IsLarge (A 1 R) := le_trans b (lt_ack_right 6 R).le
+theorem ackLtAckRightLe_2 (b : IsLarge R) : (PureShimuraBounds.K.starIdentity_4 0 (containsSpecialLinear_4 b)).mvPolynomialInProof_3 99 ≤ A 9 R := by
   have t : ∀ x j, (ack 4)^[j] x ≤ ack 5 (x + j) := fun x j => by
     induction j with
     | zero => exact (lt_ack_right 5 x).le
     | succ j ih => rw [Function.iterate_succ_apply', ← add_assoc, ack_succ_succ]; exact ack_mono_right 4 ih
-  have u : ∀ x, ContainsSpecialLinearImpl x → ack 5 (x + 99) ≤ ack 6 (ack 6 x) := fun x h => ack_le_ack (by omega)
-    (le_trans (by rw [ack_two]; unfold ContainsSpecialLinearImpl at h; omega) (ack_le_ack (by omega : 2 ≤ 6) (le_refl x)))
+  have u : ∀ x, IsLarge x → ack 5 (x + 99) ≤ ack 6 (ack 6 x) := fun x h => ack_le_ack (by omega)
+    (le_trans (by rw [ack_two]; unfold IsLarge at h; omega) (ack_le_ack (by omega : 2 ≤ 6) (le_refl x)))
   exact ((t _ 99).trans (u _ (containsSpecialLinear_4 b))).trans
     (Function.monotone_iterate_of_id_le (fun x => (lt_ack_right 6 x).le) (by omega : 3 ≤ 9) R)
 theorem evalBoundInProof_11 (p : Polynomial ℕ) (x : ℕ) : p.eval x + 1 ≤ (x + 2) ^ p.eval 2 := by
@@ -47,7 +47,7 @@ theorem evalBoundInProof_11 (p : Polynomial ℕ) (x : ℕ) : p.eval x + 1 ≤ (x
     rw [Polynomial.eval_monomial, Polynomial.eval_monomial, pow_mul', add_comm]
     exact le_trans (by exact_mod_cast one_add_mul_le_pow (a := ((x ^ k : ℕ) : ℤ)) (by omega) a) (Nat.pow_le_pow_left h a)
 def CutOutInWeightContainsSpecial (n c : ℕ) : Prop := ∀ (W : CoeffConstantZeroCondition n) X, CutOutInWeightImpl W X → SubmoduleSpanCondition W ((X + 2) ^ c)
-theorem existsCardFinTransLe (g : ContainsSpecialLinearImpl R) (l : n ≤ R) : ∃ c ≤ A 1 R, CutOutInWeightContainsSpecial n c := by
+theorem existsCardFinTransLe (g : IsLarge R) (l : n ≤ R) : ∃ c ≤ A 1 R, CutOutInWeightContainsSpecial n c := by
   obtain ⟨c, lc, H⟩ := ThetaFunctions.Z.submoduleExistsFunFinFinrankSpanEq (Fin n) R g ((Fintype.card_fin n).trans_le l)
   refine ⟨c, lc.trans (ackLtAckRightLe R), fun W X ⟨S, b, e⟩ x hx => ?_⟩
   have t : ∀ (A : FlipCondition n ℚ) s, (A * diagonal s).trace = A.diag ⬝ᵥ s := fun A s => by simp [trace, dotProduct]

@@ -19,7 +19,7 @@ namespace IndepCondition
 variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R)
 structure ProjectiveVarietiesRealConditionData {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleProjectiveVarieties) (α γ : σ)
     (w : σ × Fin R.n → ℝ≥0) (k : ℕ) (N : Fin k → ℤ) (a : ℝ≥0) where
-  g : Fin k → ProjectiveVarietiesImpl
+  g : Fin k → RenamingSeq
   oneBound_33 : ∀ v, N v = 0 → g v = 1
   hRealConditionGt : ∀ v δ, R.RealCondition_2 (g v • Z δ) (Function.update Z α (Z α + (fun _ => N v : uniformOnInProof) • Z γ) δ)
   mvPolynomialInProof_7 : ℕ → S.A.M.F
@@ -37,7 +37,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → submoduleProjecti
 
 private theorem logBound_8 (hZImpl : R.LocMeasureCondition_2 Z z) (hNeInProof : α ≠ γ)
     (hz : ∀ᶠ i in (R.U : Filter ℕ), z γ i + Real.log (R.J i) ≤ z α i) (u : ℤ) :
-    ∃ g : ProjectiveVarietiesImpl, (u = 0 → g = 1) ∧
+    ∃ g : RenamingSeq, (u = 0 → g = 1) ∧
       ∀ δ, R.RealCondition_2 (g • Z δ) (Function.update Z α (Z α + (fun _ => u : uniformOnInProof) • Z γ) δ) := by
   have hb : ∃ C : ℝ, R.BelowInProof (fun i ω => u * Z γ i ω) fun i => C * Real.exp (z α i) / R.J i := by
     refine ⟨|(u : ℝ)|, UltrafilterFilterAtTopUniformOnData.FilterRealCondition.mono' (hZImpl.addGtLog γ).finitePlaceEqFinrank
@@ -49,9 +49,9 @@ private theorem logBound_8 (hZImpl : R.LocMeasureCondition_2 Z z) (hNeInProof : 
     rw [le_div_iff₀ hJImpl, mul_assoc]
     gcongr
     rwa [← Real.exp_log hJImpl, ← Real.exp_add, Real.exp_le_exp]
-  obtain ⟨hElimGt, statement_eq_proof_type⟩ := UltrafilterFilterAtTopUniformOnData.updateGt_3 hZImpl α (fun _ x => u * x γ)
+  obtain ⟨hElimGt, argumentInProof_159⟩ := UltrafilterFilterAtTopUniformOnData.updateGt_3 hZImpl α (fun _ x => u * x γ)
     (fun _ x y h => congrArg (u * ·) (h γ hNeInProof.symm)) hb
-  obtain ⟨g, hg⟩ := UltrafilterFilterAtTopUniformOnData.existsProjectiveVarietiesReal hZImpl.1 hElimGt.1 statement_eq_proof_type
+  obtain ⟨g, hg⟩ := UltrafilterFilterAtTopUniformOnData.existsProjectiveVarietiesReal hZImpl.1 hElimGt.1 argumentInProof_159
   refine ⟨if u = 0 then 1 else g, fun h => if_pos h, fun δ => ?_⟩
   split_ifs with h
   · subst h
@@ -150,15 +150,15 @@ theorem distInlCondition (hn : 0 < R.n) (F : S.ProjectiveVarietiesRealConditionD
       ((S.overIdentityUnfoldGt (fun δ => ⟨_, hZImpl.addGtLog δ⟩) hE w).tendstoGtLam.congr' ?_)
     filter_upwards [S.lamInProof_3, hE.1, hEImpl.1] with p zeta valuationIdentity_2 point
     rw [sqEqSqValueNonnegEq_2 zeta valuationIdentity_2 point w]
-  obtain ⟨x, y, rep, statement_eq_proof_type⟩ := F.onePointInfinite.filterIdentity_2 h₁ h₂ hs
+  obtain ⟨x, y, rep, argumentInProof_159⟩ := F.onePointInfinite.filterIdentity_2 h₁ h₂ hs
   have red := F.onePointInfinite.polynomialIdentity hN h₁ h₂ (hs.mono fun _ hi => ⟨hi.1, hi.2.2⟩) rep
-    (statement_eq_proof_type.mono fun _ hi => hi.1)
+    (argumentInProof_159.mono fun _ hi => hi.1)
   have normLeEval := PrimesMassTheory.comapSubmoduleIdentity_7 hk red hzs ((distBound_135 S hN _ _ s₁ s₂).mono fun _ hp => hp.1)
     (F.tendstoGtDist_12 hZImpl hNeInProof hE)
     (((tendstoGtLam_4 S _).sub (tendstoGtLam_4 S _)).congr fun p => (sub_div _ _ _).symm)
     (univBound_2 S w hE hNeInProof hN h₂ unit) (updateZModBound S w hn hE hNeInProof hN hw h₂ unit)
   rw [addMonoidAlgebraEqSupport] at normLeEval
-  refine ⟨x, y, rep, statement_eq_proof_type, normLeEval.1.trans ((le_abs_self _).trans
+  refine ⟨x, y, rep, argumentInProof_159, normLeEval.1.trans ((le_abs_self _).trans
     ((MetricSpaceZeroMulActionCombClass.matrixLeMul x _).trans_eq (by rw [addMonoidAlgebraEqSupport]))), ?_, normLeEval.2⟩
   refine (le_of_tendsto_of_tendsto red.tendstoGtLam F.tendstoGtRes_2
     ((distBound_135 S hN _ 0 s₁ s₂).mono fun p hp =>

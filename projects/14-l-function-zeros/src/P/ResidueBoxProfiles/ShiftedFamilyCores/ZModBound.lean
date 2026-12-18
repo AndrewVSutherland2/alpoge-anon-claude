@@ -119,10 +119,10 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
         _ ≤ a * (Q α * (sc.T ^ (10 : ℕ))⁻¹) := by gcongr
         _ = a * sc.T ^ (-(10 : ℝ)) * Q α := by rw [h10Impl]; ring
   have hPowBound_4 : ∀ α, dist (w.A.reduceFiltration P ((J α).Y fun o => zMod_23 (A o) (polynomialIdentityGt_2 v (lift (X o))) α))
-      (w.coneImpl P sc.n (g α) (E' α)) ≤ 3 / sc.T := fun α => submoduleMatrix_8 α (E' α) (hInfinitePlaceIdentity α) (hSubmoduleBound_2 α)
+      (w.localDigitFiltration P sc.n (g α) (E' α)) ≤ 3 / sc.T := fun α => submoduleMatrix_8 α (E' α) (hInfinitePlaceIdentity α) (hSubmoduleBound_2 α)
   have hasCompactSupportInProof_5 := (iffCardSubmoduleIndep (E := fun α o => A o α)).1 hA
   have hA' : ∀ α, Loc fun o => A o α := fun α => (hasCompactSupportInProof_5.1 α).1
-  have hSpanGtArtinLSeries : boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.coneImpl P sc.n (g α) (E' α)) ⊞₂
+  have hSpanGtArtinLSeries : boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.localDigitFiltration P sc.n (g α) (E' α)) ⊞₂
         normLeBoundedContinuousFunction (w.A.res P) (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀) =
       (w.core P).evalEqZero_2 (boxSum Finset.univ (fun α => spanRange (w.sys P h7) sc.n (ArtinLSeries.Pair.wt ρ₀ α • g α) (E' α)) ⊞₂
         normLeBoundedContinuousFunction (w.core P).W' (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀)) := by
@@ -130,7 +130,7 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     congr 1
     congr 1
     funext α
-    simp only [PairMemDomUpperData.coneImpl, h7, ↓reduceDIte]
+    simp only [PairMemDomUpperData.localDigitFiltration, h7, ↓reduceDIte]
     rw [Cone.matrixMatrixMembershipMem (w.sys P h7) (hst α) _ (hInfinitePlaceIdentity α), Core.isometryDistEqEq]
   have hPowEqPowLePowRight_22 := spanIdentity_131 (w := w) P h7 sc.n ρ₀ hst hg (fun o => zMod_90 v (E₁ o)) A hI hU κ
   have hCoreIdentity_35 := coreInProof_71 (w := w) P h7 sc.n v ρ₀ hst E₁ hCoeffMemExpBound A hA
@@ -153,14 +153,14 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
   have h12 : dist (boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α •
         w.A.reduceFiltration P ((J α).Y fun o => zMod_23 (A o) (polynomialIdentityGt_2 v (lift (X o))) α)) ⊞₂
           normLeBoundedContinuousFunction (w.A.res P) (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀))
-      (boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.coneImpl P sc.n (g α) (E' α)) ⊞₂
+      (boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.localDigitFiltration P sc.n (g α) (E' α)) ⊞₂
         normLeBoundedContinuousFunction (w.A.res P) (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀)) ≤ a * a * 3 / sc.T := by
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero]
     refine (distBound_7 _ _ _).trans ?_
     calc ∑ α ∈ Finset.univ, dist (ArtinLSeries.Pair.wt ρ₀ α •
             w.A.reduceFiltration P ((J α).Y fun o => zMod_23 (A o) (polynomialIdentityGt_2 v (lift (X o))) α))
-            (ArtinLSeries.Pair.wt ρ₀ α • w.coneImpl P sc.n (g α) (E' α))
+            (ArtinLSeries.Pair.wt ρ₀ α • w.localDigitFiltration P sc.n (g α) (E' α))
         ≤ ∑ _α ∈ (Finset.univ : Finset (Φ × Fin (r + 1))), a * (3 / sc.T) := by
           refine Finset.sum_le_sum fun α _ => ?_
           rw [RadialMetricAction.distIdentity]
@@ -175,7 +175,7 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     rw [Core.coneIdentityMatrixEq, Core.coneIdentityMatrixEq]
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero]
-  have hSpanGtArtinLSeries_2 : boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.coneImpl P sc.n (g α) (E' α)) ⊞₂
+  have hSpanGtArtinLSeries_2 : boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.localDigitFiltration P sc.n (g α) (E' α)) ⊞₂
         normLeBoundedContinuousFunction (w.A.res P) (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀) =
       (w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E₁ v ⊞₂ coreInProof_27 P ρ₀ A) :=
     hSpanGtArtinLSeries.trans ((congrArg (w.core P).evalEqZero_2 hPowEqPowLePowRight_22).trans (congrArg (w.core P).evalEqZero_2 hCoreIdentity_35.symm))
@@ -200,7 +200,7 @@ theorem zModBound_21 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     (boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α •
         w.A.reduceFiltration P ((J α).Y fun o => zMod_23 (A o) (polynomialIdentityGt_2 v (lift (X o))) α)) ⊞₂
           normLeBoundedContinuousFunction (w.A.res P) (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀))
-    (boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.coneImpl P sc.n (g α) (E' α)) ⊞₂
+    (boxSum Finset.univ (fun α => ArtinLSeries.Pair.wt ρ₀ α • w.localDigitFiltration P sc.n (g α) (E' α)) ⊞₂
         normLeBoundedContinuousFunction (w.A.res P) (fun α o => A o α) (ArtinLSeries.Pair.wt ρ₀))
     ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A))
   rw [hSpanGtArtinLSeries_2] at htriImpl

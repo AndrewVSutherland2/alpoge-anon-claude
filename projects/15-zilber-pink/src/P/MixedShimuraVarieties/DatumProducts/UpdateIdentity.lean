@@ -2,7 +2,7 @@ import P.MixedShimuraVarieties.DatumProducts.MatrixSubmoduleCompletionCondition
 import P.MixedShimuraVarieties.DatumProducts.CompHasDerivAtOfEqHasDerivAtPi
 import P.MixedShimuraVarieties.DatumProducts.Lift
 import P.MixedShimuraVarieties.DatumProducts.MapDomainModel
-import P.MixedShimuraVarieties.DatumProducts.ProveClosedDistanceConstraints
+import P.MixedShimuraVarieties.DatumProducts.InvariantClosedIffProductFormClosed
 
 set_option autoImplicit false
 noncomputable section

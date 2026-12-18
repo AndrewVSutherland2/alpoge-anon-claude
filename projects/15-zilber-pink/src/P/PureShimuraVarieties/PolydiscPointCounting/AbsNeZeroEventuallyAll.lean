@@ -41,7 +41,7 @@ end
 variable {D : Dt} {γ : memPts D.n}
 theorem bkImpl (γ : memPts D.n) (y) : arithmeticAction γ⁻¹ (arithmeticAction γ y) = y := by rw [← TorCondition.arithmeticActionIdentity, inv_mul_cancel, TorCondition.arithmeticActionEqEval]
 theorem inj (γ : memPts D.n) : Function.Injective (arithmeticAction γ) := Function.LeftInverse.injective (bkImpl γ)
-theorem small (sg : LinearMapRangeCondition) {R : ℕ} {P y} (b : ContainsSpecialLinearImpl R) (n : D.n ≤ R) (p : subringMvPolynomial R P) (a : ArithmeticActionCondition_2 D.L D.y₀ γ) (h : D.KillingFormToSubmoduleCondition P (1 / R) y)
+theorem small (sg : LinearMapRangeCondition) {R : ℕ} {P y} (b : IsLarge R) (n : D.n ≤ R) (p : subringMvPolynomial R P) (a : ArithmeticActionCondition_2 D.L D.y₀ γ) (h : D.KillingFormToSubmoduleCondition P (1 / R) y)
     (k : subringInProof_35 R (arithmeticAction γ y)) : subringMvPolynomial (q^[10] (A 2 R)) γ := by
   obtain ⟨-, P₀, d, s, χ', w'⟩ := k
   obtain ⟨-, χ, w⟩ := PureShimuraBounds.F.NcardLeNcardElimNoneTheory.polynomialIdentityEqRes a h
@@ -102,7 +102,7 @@ theorem existsEncArr {N K Z c : ℕ} {T ε : ℝ} (u : N * K ≤ Z) (k : (1 : �
   rw [Real.mul_rpow (zero_le_one.trans k) t, nsmul_eq_mul, Nat.cast_mul, mul_left_comm (c : ℝ), ← mul_assoc, mul_assoc (Z : ℝ)]
   exact mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_left w N.cast_nonneg).trans (by exact_mod_cast u)) (by positivity)
 
-theorem subMembershipSubtypeRange (lv : PureShimura.F.CanonicalHeightsImpl) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (tb : SiegelModularVarieties.ElimPolynomialCondition) (sg : LinearMapRangeCondition) : BaseConditionContainsSpecialLinear := by
+theorem subMembershipSubtypeRange (lv : PureShimura.F.MemCongruenceSubgroupIff) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (tb : SiegelModularVarieties.ElimPolynomialCondition) (sg : LinearMapRangeCondition) : BaseConditionContainsSpecialLinear := by
   intro D M κ _ θ 𝒯 _ _ B R 𝔉 c P b n p h cn δ e W e0 cW T S v T1 hS hc
   classical
   have auImpl : ∀ {γ}, γ ∈ D.subMembership M → ArithmeticActionCondition_2 D.L D.y₀ γ := fun m => (((lv D M).1 _).1 m).1
@@ -149,7 +149,7 @@ theorem subMembershipSubtypeRange (lv : PureShimura.F.CanonicalHeightsImpl) (ho 
     fun t o => ⟨subtypeRange _ (inv_mem m) _ (mvPolynomialIff t o).1, comapBound (auImpl (inv_mem m)) (mvPolynomialIff t o).2⟩⟩
   rw [finsuppStrictBound, bkImpl, mp, ← mul_assoc, ← mul_assoc, (idealIdentityIdentity g).2, one_mul, mul_assoc, (idealIdentityIdentity g⁻¹).1, mul_one]
 
-theorem baseRedIdx (lv : PureShimura.F.CanonicalHeightsImpl) (idx : mvPolynomialInProof_2.OneCardCondition) : MatrixCondition_39 := fun evalEqSuccAbove li ge a0 re leCiSupBddAboveRangeLe D C M M0 M3Impl => by
+theorem baseRedIdx (lv : PureShimura.F.MemCongruenceSubgroupIff) (idx : mvPolynomialInProof_2.OneCardCondition) : MatrixCondition_39 := fun evalEqSuccAbove li ge a0 re leCiSupBddAboveRangeLe D C M M0 M3Impl => by
   obtain ⟨s, ζ, i⟩ := a0 D M _ _ _ M0 M3Impl (C.base M M0 M3Impl).1
   obtain ⟨c, PP, c0, r⟩ := PureShimuraBounds.F.NcardLeNcardElimNoneTheory.redIdx lv re idx D M M0
   obtain ⟨F, f⟩ := li s ζ

@@ -232,7 +232,7 @@ theorem mvPolynomialEval_31 (f : ℤ[X]) (n : ℕ) (x y : ℤ) :
         push_cast
         ring
 
-theorem smoothHypersurfaces_11 : RothCondition_2 := by
+theorem smoothHypersurfaces_11 : SizeBoundsOfDiscr := by
   intro discr
   refine ⟨fun m => ⟨oneLeIdealMembership m, idealMembershipBound m,
     idealMembershipBound_4 m⟩, fun d => ?_⟩

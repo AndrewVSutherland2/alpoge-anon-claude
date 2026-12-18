@@ -185,7 +185,7 @@ theorem valuationIdentity_6 (a : DimCondition D μ₀ Γ) (b : DimCondition D μ
     rw [eqvEqInrBound u] at e ⊢
     exact ⟨Subset.antisymm (wSubsetInrBound.trans ((subsetAntisymmWInclusionEq l).trans e).le) wSubsetInrBound, e⟩
 theorem fin (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : SiegelModularVarieties.F.submoduleMatrix_16) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) (sp : ClosedConditionFormsCondition) {Γ₀ N} (a₀ : DimCondition D μ₀ Γ₀) (a : DimCondition D μ₀ Γ)
-    (n0 : SiegelModularVarieties.F.EmptyClosedUnionDimData (hermitianDomain D μ₀) (forms D μ₀ Γ₀)) (g0Impl : SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.GeneralPositionImpl (hermitianDomain D μ₀) (forms D μ₀ Γ₀))
+    (n0 : SiegelModularVarieties.F.EmptyClosedUnionDimData (hermitianDomain D μ₀) (forms D μ₀ Γ₀)) (g0Impl : SubdomainZilberPink.DiffContDiffOnDifferentiableOnData.CountablyIrreducible (hermitianDomain D μ₀) (forms D μ₀ Γ₀))
     (o : SiegelModularVarieties.F.ClosedConditionCondition_2 (hermitianDomain D μ₀) (forms D μ₀ Γ₀) (Special D μ₀ Γ₀))
     (d : IsGreatest (SiegelModularVarieties.F.chains (hermitianDomain D μ₀) (forms D μ₀ Γ₀) (hermitianDomain D μ₀)) N) :
     OptimalSubvarieties.ZilberPinkHolds (hermitianDomain D μ₀) (forms D μ₀ Γ) (Special D μ₀ Γ) (Eqv D Γ) N := by

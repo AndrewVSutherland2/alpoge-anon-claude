@@ -14,7 +14,7 @@ theorem ackBound {t L R a : ℕ} (b : 1000 ≤ t) (r : R ≤ t) (n : a ≤ t) (l
   refine le_trans ?_ (derivIdealSheafIterate_pow_le (a := finrankEqSubmodule (finrankEqSubmodule t) + 2) (b := 5) le_rfl (by omega))
   rw [pow_succ', pow_succ', pow_succ', sq]
   exact Nat.mul_le_mul (by omega) (Nat.mul_le_mul (by omega) (Nat.mul_le_mul (by omega) (Nat.mul_le_mul (by omega) (by omega))))
-theorem prodLePow_7 {s a R : ℕ} {ζ : V s} {F} (o : SubmoduleCompletionMvPolynomialData ζ F) (b : ContainsSpecialLinearImpl R) (n : a ≤ R) {f : V a → ℂ} (h : ValuationAlgebraMapCondition ζ R (RangeIsAlgClosedCondition 1000 a) f) {σ : ℤ} (u : σ * σ = 1)
+theorem prodLePow_7 {s a R : ℕ} {ζ : V s} {F} (o : SubmoduleCompletionMvPolynomialData ζ F) (b : IsLarge R) (n : a ≤ R) {f : V a → ℂ} (h : ValuationAlgebraMapCondition ζ R (RangeIsAlgClosedCondition 1000 a) f) {σ : ℤ} (u : σ * σ = 1)
     (d : DifferentiableOn ℂ (fun y => f y ^ σ) (RangeIsAlgClosedCondition 1000 a)) : ∀ y ∈ RangeIsAlgClosedCondition 900 a, ‖f y ^ σ‖ * ∏ j, ‖y j‖ ^ R ≤ (F^[2] R : ℕ) := fun y m => by
   obtain ⟨Q, z, q, e⟩ := h
   have r : R ≤ F R := o.idLeG R

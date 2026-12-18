@@ -5,7 +5,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.MatrixMulApplyCondition
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix Complex PureShimura.L PureShimura.BinaryPolynomialImpl Polynomial
+open Matrix Complex PureShimura.L PureShimura.MatrixLieAlgebras Polynomial
 open Lie (colIdentity)
 open scoped ComplexOrder
 def mulIdentity (c c' : ℕ) (t : ℂ) : Prop := ∃ a : ℕ, a ≤ c' ∧ c * t = a

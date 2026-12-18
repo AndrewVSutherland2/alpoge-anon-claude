@@ -54,9 +54,9 @@ theorem leInfMonoIdentityEq (t : Matrix κ ι R) {S : M.Sub ι} (hS : S ∈ 𝒲
   linarith
 end Indep
 
-theorem comapSubmoduleEqSub_5 (t : Matrix κ ι R) (B : M.Sub κ) : rank (M := M) (B.comap t) =
+theorem comapEqSub_5 (t : Matrix κ ι R) (B : M.Sub κ) : rank (M := M) (B.comap t) =
     rank (M := M) ((⊤ : M.Sub ι).map t ⊓ B) + (rank (⊤ : M.Sub ι) - rank (M := M) ((⊤ : M.Sub ι).map t)) := by
-  rw [rank_eq_rank_map_add_rank_inf_ker t (B.comap t), comapSubmoduleEqSub, inf_eq_right.2 (monotoneSetoid t bot_le), rank_eq_rank_map_add_rank_inf_ker t ⊤, top_inf_eq]
+  rw [rank_eq_rank_map_add_rank_inf_ker t (B.comap t), comapEqSub, inf_eq_right.2 (monotoneSetoid t bot_le), rank_eq_rank_map_add_rank_inf_ker t ⊤, top_inf_eq]
   ring
 
 namespace SubAntiAntitoneCastSuccLeSuccData
@@ -149,10 +149,10 @@ theorem indepInfAssocEq (t : Matrix κ ι R) {S : M.Sub ι} (hS : S ∈ matrixSu
   rw [framePreIdentity_2, framePreIdentity_2, framePreIdentity_6]
   refine C.framePreIdentity_9 fun j => ?_
   rw [← Indep.leInfMonoIdentityEq h.symm c' c t hS (hC _), oneLeValuation, oneLeValuation, inf_assoc, inf_idem]
-theorem comapSubmoduleIdentity_84 (t : Matrix κ ι R) {S : M.Sub κ} (hS : S ∈ matrixSub_16 κ) :
+theorem comapIdentity_84 (t : Matrix κ ι R) {S : M.Sub κ} (hS : S ∈ matrixSub_16 κ) :
     C.subInProof_32 ι (S.comap t) = (C.subInProof_32 κ S).comap t := by
   refine aEqB_4 (C.mapLeCellBound.le_comap t S) ?_
-  rw [comapSubmoduleEqSub_5, botLe, comapSubmoduleEqSub_5, ← topIdentity_26, ← indepInfAssocEq h c c' hC t (c'.coneInProof_10 ι),
+  rw [comapEqSub_5, botLe, comapEqSub_5, ← topIdentity_26, ← indepInfAssocEq h c c' hC t (c'.coneInProof_10 ι),
     ← monotoneMapInfLeEq_2 h c c' hC (c'.map t _ (c'.coneInProof_10 ι)) hS, botLe, botLe, botLe]
 
 theorem submoduleSystemClosed : SubmoduleSystem.ClosedImpl (C.subInProof_118 matrixSub_16) where
@@ -168,7 +168,7 @@ theorem submoduleSystemClosed : SubmoduleSystem.ClosedImpl (C.subInProof_118 mat
     exact ⟨_, c'.map t _ hS, (indepInfAssocEq h c c' hC t hS).symm⟩
   comap := by
     rintro ι κ _ _ t _ ⟨S, hS, rfl⟩
-    exact ⟨_, c'.comap t _ hS, (comapSubmoduleIdentity_84 h c c' hC t hS).symm⟩
+    exact ⟨_, c'.comap t _ hS, (comapIdentity_84 h c c' hC t hS).symm⟩
 
 theorem lowInfLeInfLeftLe (j : Fin C.n) {U V : M.Sub Unit} (hU : U ∈ 𝒲 Unit) (hV : V ∈ matrixSub_16 Unit) :
     C.oneLeValuation j U ⊓ C.oneLeValuation j V ≤ C.oneLeValuation j (U ⊓ V) := by

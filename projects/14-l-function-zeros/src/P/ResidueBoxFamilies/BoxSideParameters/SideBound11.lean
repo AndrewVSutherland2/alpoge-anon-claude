@@ -11,8 +11,8 @@ namespace ArtinLSeries.RampProfiles.NSideTheory.NSideTheory_2
 
 theorem sideBound_4 : ∀ (C cp ϑ A₁ a : ℝ), ∃ x₁ : ℝ, ∀ x : ℝ, x₁ ≤ x →
     ∀ (η : ℝ) (n m L side : ℕ), SideAddBoundMGeSideData C cp ϑ A₁ a x η n m L side →
-    1 ≤ algebraMapNeZero a x * zilberPinkHeightsIdentity A₁ x * matrixEqN C A₁ a x * n2Impl C A₁ a x ∧
-      ((algebraMapNeZero a x * zilberPinkHeightsIdentity A₁ x * matrixEqN C A₁ a x * n2Impl C A₁ a x : ℕ) : ℝ) ≤ x ^ depInProof_5 C A₁ a := by
+    1 ≤ algebraMapNeZero a x * kappa A₁ x * matrixEqN C A₁ a x * n2Impl C A₁ a x ∧
+      ((algebraMapNeZero a x * kappa A₁ x * matrixEqN C A₁ a x * n2Impl C A₁ a x : ℕ) : ℝ) ≤ x ^ depInProof_5 C A₁ a := by
   intro C cp ϑ A₁ a
   refine ⟨2, ?_⟩
   intro x hx η n m L side h
@@ -56,7 +56,7 @@ theorem sideBound_4 : ∀ (C cp ϑ A₁ a : ℝ), ∃ x₁ : ℝ, ∀ x : ℝ, x
     simp only [artinLSeries_33, ← hcposInProof_3]
     rw [Real.rpow_mul_natCast hx0]
   have e3Impl : aevalDistinct_6 C A₁ a x = x ^ (b * (K : ℝ) * (K : ℝ)) := by
-    simp only [aevalDistinct_6, artinLSeries_22, artinLSeries_33, ← hcposInProof_3, ← derivInProof_4]
+    simp only [aevalDistinct_6, secondScale, artinLSeries_33, ← hcposInProof_3, ← derivInProof_4]
     rw [Real.rpow_mul_natCast hx0, Real.rpow_mul_natCast hx0]
   have e4 : aevalDistinct_8 C A₁ a x = x ^ (b * (K : ℝ) * (K : ℝ) * ((30 * K : ℕ) : ℝ)) := by
     rw [show aevalDistinct_8 C A₁ a x = aevalDistinct_6 C A₁ a x ^ (30 * K) from rfl, e3Impl, ← Real.rpow_mul_natCast hx0]
@@ -86,10 +86,10 @@ theorem sideBound_4 : ∀ (C cp ϑ A₁ a : ℝ), ∃ x₁ : ℝ, ∀ x : ℝ, x
       exact Real.rpow_le_rpow_of_exponent_le hx1 (by push_cast; linarith)
     simp only [algebraMapNeZero]
     linarith
-  have realInProof_51 : (zilberPinkHeightsIdentity A₁ x : ℝ) ≤ 2 * v := by
+  have realInProof_51 : (kappa A₁ x : ℝ) ≤ 2 * v := by
     have e : (x ^ (-A₁))⁻¹ ^ 2 = v := by rw [gramSchmidtNormedInProof_2, Real.rpow_neg hx0, inv_inv]
     have hc := Nat.ceil_lt_add_one (show (0 : ℝ) ≤ (x ^ (-A₁))⁻¹ ^ 2 by positivity)
-    simp only [zilberPinkHeightsIdentity]
+    simp only [kappa]
     rw [e] at hc ⊢
     linarith
   have hn1 : (matrixEqN C A₁ a x : ℝ) ≤ 2 * w ^ 25 := by
@@ -123,7 +123,7 @@ theorem sideBound_4 : ∀ (C cp ϑ A₁ a : ℝ), ∃ x₁ : ℝ, ∀ x : ℝ, x
   have hpos : ∀ y : ℝ, 0 < y → 0 < ⌈y⌉₊ := fun y hy => Nat.ceil_pos.2 hy
   refine ⟨?_, ?_⟩
   · have p0 : 0 < algebraMapNeZero a x := hpos _ (by rw [e1]; exact Real.rpow_pos_of_pos hxpos _)
-    have p1 : 0 < zilberPinkHeightsIdentity A₁ x := hpos _ (by have := Real.rpow_pos_of_pos hxpos (-A₁); positivity)
+    have p1 : 0 < kappa A₁ x := hpos _ (by have := Real.rpow_pos_of_pos hxpos (-A₁); positivity)
     have p2 : 0 < matrixEqN C A₁ a x := hpos _ (Real.rpow_pos_of_pos hZeroLtIffIdentity_3 _)
     have p3Impl : 0 < n2Impl C A₁ a x := hpos _ (by
       have := Real.rpow_pos_of_pos hRpowPosOfPosIdentity C
@@ -139,10 +139,10 @@ theorem sideBound_4 : ∀ (C cp ϑ A₁ a : ℝ), ∃ x₁ : ℝ, ∀ x : ℝ, x
       rw [e, Real.rpow_add hxpos, Real.rpow_add hxpos, Real.rpow_mul_natCast hx0, Real.rpow_mul_natCast hx0,
         Real.rpow_mul_natCast hx0, Real.rpow_one]
     have hCastNonnegIdentity_27 : (0 : ℝ) ≤ algebraMapNeZero a x := Nat.cast_nonneg _
-    have hk0Impl : (0 : ℝ) ≤ zilberPinkHeightsIdentity A₁ x := Nat.cast_nonneg _
+    have hk0Impl : (0 : ℝ) ≤ kappa A₁ x := Nat.cast_nonneg _
     have hPowNePowNeZero_2 : (0 : ℝ) ≤ n2Impl C A₁ a x := Nat.cast_nonneg _
     push_cast
-    calc (algebraMapNeZero a x : ℝ) * zilberPinkHeightsIdentity A₁ x * matrixEqN C A₁ a x * n2Impl C A₁ a x
+    calc (algebraMapNeZero a x : ℝ) * kappa A₁ x * matrixEqN C A₁ a x * n2Impl C A₁ a x
         ≤ (2 * w) * (2 * v) * (2 * w ^ 25) * (442 * w ^ 60) := by
           apply mul_le_mul _ hn2 hPowNePowNeZero_2 (by positivity)
           apply mul_le_mul _ hn1 hLeTransIdentity_3 (by positivity)

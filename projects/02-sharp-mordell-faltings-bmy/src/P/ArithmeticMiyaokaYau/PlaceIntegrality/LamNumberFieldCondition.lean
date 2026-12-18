@@ -58,7 +58,7 @@ theorem inlBound {g : ℕ} (hg : 2 ≤ g) {ε : ℝ} (hε : 0 < ε) {J : ℕ} (h
 def LamNumberFieldCondition_8 : Prop := ∃ c : ℕ × ℕ × ℕ × AbsInvData → ℝ, lamInProof c ∧ ∀ (g d m : ℕ) (ε : ℝ), 2 ≤ g → 2 ≤ m → 0 < ε →
   ∃ A : ℝ, A = c (g, d, m, inlEqOne ε) ∧ ∀ (F : Type) [Field F]
   [NumberField F] (C : SmoothCurve F) (S : Finset (HeightOneSpectrum (𝓞 F))) (r : HeightOneSpectrum (𝓞 F) → ℝ),
-  finrank ℚ F ≤ d → C.genus = g → C.PrimeIsDedekindDomainCondition S →
+  finrank ℚ F ≤ d → C.genus = g → C.IsGoodOutside S →
   (∀ l ∈ S, 2 * g - 2 ≤ r l ∨ ∃ s, SchemeIsIntegralCondition C (l.valuation F).valuationSubring s ∧ addBound_20 g s ≤ r l) → ∃ V : ℝ,
     (∀ h ∈ normLeEval C 1, V ≤ h) ∧
     V + (m * (m - 1) / 2 * (∑ l ∈ S, (r l + 2 * ε) * Real.log (Ideal.absNorm l.asIdeal) +
@@ -190,6 +190,6 @@ theorem toSubmoduleSchemeCondition : LocConditionSubmoduleCondition_2 := fun g l
   have toSubmoduleInProof_2 := schemeCondition_2 g.schemeInProof
   LeCsInfMinChoiceTheory.lamLamGt (LeCsInfMinChoiceTheory.relBound_29 g.schemeInProof_7 (schemeCondition_3 g.aevalEqAlgebraMap g.schemeInProof g.schemeInProof_5 g.schemeInProof_10 toSubmoduleInProof_2)
     (letIField g.aevalEqAlgebraMap g.place g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_8 g.schemeInProof_3 g.schemeInProof_4 g.schemeInProof_9 toSubmoduleInProof_2)
-    (schemeTower g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.towerImpl) l (hcompOfAlgebraMapEq g.schemeInProof g.place) c p b) f
+    (schemeTower g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.common_extension) l (hcompOfAlgebraMapEq g.schemeInProof g.place) c p b) f
 
 end Arithmetic.EffectiveFormImpl

@@ -6,7 +6,7 @@ open Set Filter Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem aevalIdentity_240 {R S J K : Type} [CommRing R] [CommRing S] [Algebra R S] [Fintype J] [DecidableEq J]
     [Fintype K] {φ : S} {v : J → S} {h : K → S} {N : Matrix J J R} {Q : J → K → R[X]}

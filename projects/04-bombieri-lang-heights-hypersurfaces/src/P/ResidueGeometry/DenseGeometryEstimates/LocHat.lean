@@ -34,7 +34,7 @@ theorem locHat (resInProof_21 : SubmoduleIndepCondition_2) : PrimeNeZeroConditio
   obtain ⟨g, gVImpl, hOneMulVecIdentity⟩ := resInProof_21 iVImpl subInProof_14.1
   have eInProof : IsUniformLocal (moveVar g E) := subInProof_14.locInProof g
   have hatImpl : eventProbability (fun ω => moveVar g E ω ≠ submoduleInProof_2 _ V ω) ≤ J⁻¹ ^ 4 := by
-    have loc : Loc fun ω => E ω ≠ submoduleInProof_2 (p ^ j) V ω := (subInProof_14.1.evalEqZero iVImpl.1).rootSharpMordellConjecture (by traceDivisibilityY)
+    have loc : Loc fun ω => E ω ≠ submoduleInProof_2 (p ^ j) V ω := (subInProof_14.1.evalEqZero iVImpl.1).of_isDeterminedBy (by traceDivisibilityY)
     rw [← gVImpl]
     exact (locIdentity_2 g loc).trans_le hat
   have red : dist (eqvIndep Z x a l V) (Y E) = dist (eqvIndep Z x a l V) (Y (moveVar g E)) := by

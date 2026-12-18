@@ -20,15 +20,15 @@ def LieArithmeticActionCondition_2 (Γ : Subgroup (submoduleAddSubmonoid (g + r)
   ∃ (γ : submoduleAddSubmonoid (g + r)) (𝔥 : Lie (g + r)), baseVarInProof γ ∧ S = isGaloisLeFinrank (ArithmeticActionSubgroupCondition Γ) (arithmeticActionImpl γ.1 '' submoduleSpanInProof_5 𝔥) ∧
     ∀ A ∈ 𝔥, A ∈ Submodule.span ℚ {B | B ∈ 𝔥 ∧ ∃ Z : matrixSymplecticGroup (g + r) ℤ, B = derivationInProof Z ∧ ∀ i j, (|Z i j| : ℝ) ≤ ω}
 def FormsNcardCondition (Γ : Subgroup (submoduleAddSubmonoid (g + r))) (M : ℕ) (ω : ℝ) (V : Set (Pt (g + r))) : Prop :=
-  {W | Optimal (detEqUniv g r) (zilberPinkConjectureEqForms Γ) (SubmoduleSpanSubgroupCondition Γ) V W}.Finite ∧
-    ({W | Optimal (detEqUniv g r) (zilberPinkConjectureEqForms Γ) (SubmoduleSpanSubgroupCondition Γ) V W}.ncard : ℝ) ≤ ω ∧
-    ∀ W, Optimal (detEqUniv g r) (zilberPinkConjectureEqForms Γ) (SubmoduleSpanSubgroupCondition Γ) V W → TotalDegreeTopCondition M (dim (detEqUniv g r) (zilberPinkConjectureEqForms Γ) W) ω W ∧
+  {W | Optimal (detEqUniv g r) (jacobiForms Γ) (SubmoduleSpanSubgroupCondition Γ) V W}.Finite ∧
+    ({W | Optimal (detEqUniv g r) (jacobiForms Γ) (SubmoduleSpanSubgroupCondition Γ) V W}.ncard : ℝ) ≤ ω ∧
+    ∀ W, Optimal (detEqUniv g r) (jacobiForms Γ) (SubmoduleSpanSubgroupCondition Γ) V W → TotalDegreeTopCondition M (dim (detEqUniv g r) (jacobiForms Γ) W) ω W ∧
       ∃ S, IsLeast {S | SubmoduleSpanSubgroupCondition Γ S ∧ W ⊆ S} S ∧ LieArithmeticActionCondition_2 Γ ω S
 def subMembership (g : ℕ) : ℕ := (ack 5 (g + 66000)).factorial
 def eeInProof (g r M δ : ℕ) : ℕ := ack 5 (M + δ + 1500 * (g + r + 2) ^ 2)
 
 def SubMembershipSubgroupCondition_2 : Prop := ∀ g r M, 0 < M → subMembership g ∣ M → ∀ Γ : Subgroup (submoduleAddSubmonoid (g + r)), (∀ γ ∈ Γ, baseVarInProof γ) →
-  (∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → (∀ i j, (M : ℤ) ∣ (γ.1 - 1) i j) → γ ∈ Γ) → ∀ V, Closed (detEqUniv g r) (zilberPinkConjectureEqForms Γ) V →
+  (∀ γ : submoduleAddSubmonoid (g + r), baseVarInProof γ → (∀ i j, (M : ℤ) ∣ (γ.1 - 1) i j) → γ ∈ Γ) → ∀ V, Closed (detEqUniv g r) (jacobiForms Γ) V →
     (∃ 𝒢 : Set (MvPolynomial (elimAddCases g r M) ℂ), (∀ P ∈ 𝒢, ∃ k, P.IsHomogeneous k) ∧
       V = {T ∈ detEqUniv g r | ∀ P ∈ 𝒢, eval (xiImpl M T) P = 0}) ∧
     ∀ (δ D : ℕ) (H : ℝ), 0 ≤ H → IntermediateFieldNumberField_6 M δ D H V → FormsNcardCondition Γ M ((D + H + 2) ^ eeInProof g r M δ) V

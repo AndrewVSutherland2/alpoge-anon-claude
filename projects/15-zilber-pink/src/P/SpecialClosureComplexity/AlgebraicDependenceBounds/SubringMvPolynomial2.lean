@@ -22,10 +22,10 @@ theorem bMemO (h : ∀ O : ValuationSubring ℂ, a ∈ O) : IsIntegral ℤ a := 
     (R := (integralClosure ℤ ℂ).toSubring) n
   exact hV (h V)
 theorem toRingHomToIntAlgHom (h : PowLePowRightOneLeTwoCondition B a) (σ : ℂ ≃+* ℂ) : PowLePowRightOneLeTwoCondition B (σ a) := ⟨h.1.map σ.toRingHom.toIntAlgHom, fun φ => h.2 (σ.trans φ)⟩
-theorem natAbsInProof_3 (finsuppStrictBound : 0 < w) (constantZeroImpl : 0 ≤ B) (h : PowLePowRightOneLeTwoCondition B (a ^ w)) : PowLePowRightOneLeTwoCondition B a := ⟨h.1.of_pow finsuppStrictBound, fun σ => by
+theorem natAbsInProof_3 (finsuppStrictBound : 0 < w) (argumentInProof_141 : 0 ≤ B) (h : PowLePowRightOneLeTwoCondition B (a ^ w)) : PowLePowRightOneLeTwoCondition B a := ⟨h.1.of_pow finsuppStrictBound, fun σ => by
   have := h.2 σ
   rw [map_pow, norm_pow] at this
-  exact le_of_pow_le_pow_left₀ finsuppStrictBound.ne' (Real.exp_pos _).le (this.trans (le_self_pow₀ (Real.one_le_exp constantZeroImpl) finsuppStrictBound.ne'))⟩
+  exact le_of_pow_le_pow_left₀ finsuppStrictBound.ne' (Real.exp_pos _).le (this.trans (le_self_pow₀ (Real.one_le_exp argumentInProof_141) finsuppStrictBound.ne'))⟩
 def subringMvPolynomial_3 (v : MatrixSubmoduleArithmeticAction p) : ValuationSubring ℂ where
   carrier := {z | v.ν z ≤ 1}
   mul_mem' x y := (map_mul _ _ _).trans_le (mul_le_one₀ x (v.ν.nonneg _) y)
@@ -140,7 +140,7 @@ theorem leCiSupOfLeLeRflLe (v : MatrixSubmoduleArithmeticAction p) (h : Le B w a
   exact this.trans (pow_le_pow_left₀ j0Impl.le (le_ciSup (f := fun i => v.ν (b i)) (Finite.bddAbove_range _) j) w)
 
 theorem valuationBound_13 (aut : SiegelModularVarieties.F.SubfieldCountableCondition) : submoduleSubmodule_2 := by
-  intro p v k ι κ _ t a b w B H T _ constantZeroImpl H0 h l
+  intro p v k ι κ _ t a b w B H T _ argumentInProof_141 H0 h l
   choose! s s0 hs using fun i q => (h i q).2.2.2
   have z := fun i q => actSmulExpAdd (h i q).2.1 (hs i q)
   have p1 : (2 : ℝ) ≤ p := Nat.ofNat_le_cast.2 v.hp.1.two_le

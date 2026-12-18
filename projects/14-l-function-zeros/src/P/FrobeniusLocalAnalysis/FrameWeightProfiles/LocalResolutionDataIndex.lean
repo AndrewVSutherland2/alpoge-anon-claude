@@ -20,7 +20,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem index (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem index (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (n m F : ℕ) (f : ι → MvPolynomialSubringCondition L) (Λ : ℝ),
       (Fintype.card ι : ℝ) ≤ E.Z ^ κ → 1 ≤ n → n ≤ m → F ≤ m → (m : ℝ) ≤ E.Z → m ≤ E.sc.n →
       (∀ a τ j, f a τ j ≤ n) → (∀ a τ j, f a τ j ≠ 0 → j + E.m₁ < E.intermediateFieldAlgebraicClosure) →
@@ -62,7 +62,7 @@ theorem index (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀
     intro V j
     by_cases hV : V ∈ E.kernelInProof
     · simp only [σ', if_pos hV]
-      exact LocalImpl.StarCondition.matrixGtNonneg (fun i _ => E.valueNonneg_275 _ V i) j
+      exact ResidueTowers.StarCondition.matrixGtNonneg (fun i _ => E.valueNonneg_275 _ V i) j
     · simp only [σ', if_neg hV, Pi.zero_apply, le_refl]
   have hCardEqBy_32 : ∀ V j, σ' V j ≤ F * Λ / E.P := by
     intro V j

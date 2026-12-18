@@ -18,7 +18,7 @@ theorem rowEqCoeff {n : ℕ} (p : Fin n) (y : MatrixMvPolynomialCondition n ℂ)
   rw [dotProduct, Fintype.sum_prod_type, Finset.sum_eq_single p (fun u _ d => by simp [row, d]) (by simp)]
   simp [row, algebraMapLeMul, mulVec, dotProduct, mul_comm]
 
-theorem subringIdentity (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (n : D.n ≤ R) (ρ : IntegralExpansions.SubmoduleMatrixCondition D 𝔱) (s : ∀ i, submoduleInProof_32 R (ρ.e i)) : ∃ (ω : FlipCondition D.n ℤ) (a : Fin ρ.r → ℂ),
+theorem subringIdentity (g : submoduleCompletion F) (b : IsLarge R) (n : D.n ≤ R) (ρ : IntegralExpansions.SubmoduleMatrixCondition D 𝔱) (s : ∀ i, submoduleInProof_32 R (ρ.e i)) : ∃ (ω : FlipCondition D.n ℤ) (a : Fin ρ.r → ℂ),
     subringInProof_5 (F^[3] R) ω ∧ Function.Injective a ∧ (∀ x, ω * ad D.L ℤ x = ad D.L ℤ x * ω) ∧ ∀ i, ω.map Int.cast *ᵥ ρ.e i = a i.1 • ρ.e i := by
   classical
   choose q hq using fun σ => Function.ne_iff.1 (ρ.e.ne_zero (σ, 1))

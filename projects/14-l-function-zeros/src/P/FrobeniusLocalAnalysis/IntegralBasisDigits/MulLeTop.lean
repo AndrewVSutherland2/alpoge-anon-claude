@@ -130,9 +130,9 @@ theorem mulLeTop_9 : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E
         simp only [LocalResolutionData.submoduleExpIdentity_3]
         rw [SetOfOrModModOfDvdTheory.zModIdentity_143 hdvd, Nat.cast_add, Nat.cast_mul, ZMod.natCast_self,
           zero_mul, add_zero, ZMod.natCast_zmod_val]
-        simp only [LocalResolutionData.finrankBound, ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5]
+        simp only [LocalResolutionData.finrankBound, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5]
         exact SetOfOrModModOfDvdTheory.expIdentityIdentity_9 _ _ _
-      simp only [LocalResolutionData.finrankBound, LocalResolutionData.coeffIdentity, expIdentity_2, ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.reprIdentity, Pi.sub_apply]
+      simp only [LocalResolutionData.finrankBound, LocalResolutionData.coeffIdentity, expIdentity_2, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.reprIdentity, Pi.sub_apply]
       rw [hCardEqGcongr, c2, Int.cast_add, Int.cast_add, hD'']
       push_cast [ZMod.natCast_zmod_val]
       ring

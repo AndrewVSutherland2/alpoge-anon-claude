@@ -13,7 +13,7 @@ namespace ArithmeticProofFramework.PrimePowerModules.InftyIsDenseTheory
 open RadialMetricAction IsCompleteCAT0 ResidueGeometry RenamingSupportSingleSubsetTheory
 variable {p : ℕ} [Fact p.Prime]
 
-section Curves
+section CurvesImpl
 variable {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {N : Finset (OnePoint (PrimeFieldClosure p))} {z z' : OnePoint (PrimeFieldClosure p) → M.F}
 
 theorem precInProof {n n' : M.F} (hn : n ⊞₂ n' = 0) (hk : ∀ v ∈ N, RadialMetricAction.IdealIndRenameBindData n n' (z v)) (s) :
@@ -69,7 +69,7 @@ theorem memMapLeftInverseInvFunGt (C : Finset (OnePoint (ZMod p))) (z : OnePoint
   rangeConditionOnePointEq p _ _ _ _ fun v hvImpl => by
     obtain ⟨w, -, rfl⟩ := Finset.mem_map.1 hvImpl
     rw [Function.leftInverse_invFun (onePointEmbedding p).injective]
-end Curves
+end CurvesImpl
 
 variable {W : ResidueGaussianGeometry p} {j : ℕ}
 

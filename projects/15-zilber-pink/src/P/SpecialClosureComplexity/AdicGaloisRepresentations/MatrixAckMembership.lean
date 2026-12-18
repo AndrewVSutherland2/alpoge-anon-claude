@@ -8,7 +8,7 @@ namespace PureShimura.GaloisRepresentations.MvPowerSeriesMonomialCondition
 open Matrix NumberField Module L AdicIndexBounds.NormNatCastEqOneIffPadicTheory B Filter Topology
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff MvPolynomialIsHomogeneousCondition_2 subringInProof MatrixTranslateIsSymmPhaseCases)
 open E (snocLast PushLamCondition canonicalHeights_3 CoreConditionGeneralPosition SubalgebraNumberFieldCondition ModelSequenceOfBlowupsCondition_2)
-open SpecialClosureComplexity hiding valuationSubringInProof GeneralPositionImpl InjInjectivePadicValNatData
+open SpecialClosureComplexity hiding valuationSubringInProof BoundedStabilizers InjInjectivePadicValNatData
 open SpecialClosureComplexity.R (valuationLeOne_6 normLeHeight coeffLeCard integralBoundLeLinearMap integralBoundBound integralBoundMembership qParamIff matrixIdentity_62 colIdentity_2 matrixIdentity_94)
 open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open PureShimura.LT (linearMapCompLeft algebraMapIdentity_14 algebraMapMapMulVecEq)
@@ -197,7 +197,7 @@ theorem vanishingIdealEqIdeal (wf : ArithmeticBoundConditionCondition) {e K} (s 
   rw [one_mulVec, one_mulVec] at this
   exact Submodule.subset_span ⟨τ, matrixIff_2.1 t1, ((colIdentity_2 τ _ ν).trans (by rw [matrixIdentity_94, this]; rfl)).symm⟩
 end
-theorem matrixAckMembership {S : EvenAevalIdentityValuationData} (lv : F.CanonicalHeightsImpl) (dimInProof_2 : F.LieValuationPrimesCondition) (impCoprimeFactorialOfLt : ValuationSubringIsHomogeneous) (val : FiniteDimensionalFinrankCondition_2) (submoduleBound_3 : MatrixPrimeCondition) (log : EncArrCondition) (wf : ArithmeticBoundConditionCondition) (ta : subalgebraExpSym) (oneLtLog : MvPolynomialSubgroupCondition) (commuteRefl : ValuationConditionLieCondition)
+theorem matrixAckMembership {S : EvenAevalIdentityValuationData} (lv : F.MemCongruenceSubgroupIff) (dimInProof_2 : F.LieValuationPrimesCondition) (impCoprimeFactorialOfLt : ValuationSubringIsHomogeneous) (val : FiniteDimensionalFinrankCondition_2) (submoduleBound_3 : MatrixPrimeCondition) (log : EncArrCondition) (wf : ArithmeticBoundConditionCondition) (ta : subalgebraExpSym) (oneLtLog : MvPolynomialSubgroupCondition) (commuteRefl : ValuationConditionLieCondition)
     (gen : SubfieldSubringCondition) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) : ArtinLSeriesCondition_10 S := fun mvPolynomialIff ty D' D => by
   refine ⟨1, ?_⟩
   rintro k y R U t B - gp y' R' U' β e e' ψ F p v σ E d m x w 𝔱 δ ex mapDomainEqDegree ev ⟨p3Impl, r₀, γ, c, f, δ₁, mk, prodEqZero, -, constantCoeffEqAdd, submatrixEqMul, -⟩ primeInProof subringInProof_24 m0 H M valueEqZero_22

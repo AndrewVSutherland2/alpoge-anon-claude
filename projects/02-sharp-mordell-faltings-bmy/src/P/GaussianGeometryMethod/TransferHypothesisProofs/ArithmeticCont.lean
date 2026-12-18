@@ -172,7 +172,7 @@ theorem arithmeticCont : HeightTransferCondition_11 := by
       ext β
       simp [eNNRealIdentity, hL]
     have h1 := hconstInProof _ Z E₀ p (eNNRealIdentity φ Z) (isLocalRingResidueField _ L) distInProof_12 (surjectiveInProof_15 _ indepInProof_39) hq
-    have h2 := hZInProof _ _ _ _ h1 (fun β => (ResidueGeometry.Loc.productSubmodules hZImpl).comp fun v => φ v β) g
+    have h2 := hZInProof _ _ _ _ h1 (fun β => (ResidueGeometry.Loc.pi hZImpl).comp fun v => φ v β) g
     have h3 := onePointInfty_2 _ _ _ _ _ _ h2 hoff
     have hΦ : (fun α ω => isLocalRingResidueField _ L (fun l => E₀ l ω) α) =
         fun α ω => ∑ β, (L α β : ZMod ((P.1 : ℕ) ^ n)) * E₀ β ω := by

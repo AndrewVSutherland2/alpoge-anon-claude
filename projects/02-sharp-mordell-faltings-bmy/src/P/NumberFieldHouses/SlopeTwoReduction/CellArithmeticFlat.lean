@@ -3,7 +3,7 @@ import P.NumberFieldHouses.SlopeTwoReduction.Below
 import P.NumberFieldHouses.SlopeTwoReduction.BirationalData2
 
 namespace Arithmetic.Flat.SlopeTwoReduction
-open E.LamIdentityAbcStatementCondition Arithmetic.AllDegreesForm.KeepKeepData
+open E.ConstantTowerBounds Arithmetic.AllDegreesForm.KeepKeepData
 open SubIffFamCondition_2 (belowInProof_4)
 
 def cellArithmeticFlat : ℕ → ℕ := cellInProof_3 fun a => arithmeticFlat (arithmeticFlat_3 2 (5 * a ^ 2))

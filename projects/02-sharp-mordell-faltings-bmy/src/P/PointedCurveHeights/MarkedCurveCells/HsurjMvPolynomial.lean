@@ -7,7 +7,7 @@ open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
-open GenusImpl GenusImpl.PointedCurveCells.IterateZeroApplyMonotoneNatOfLeTheory
+open PointedCurveNormalForms PointedCurveNormalForms.PointedCurveCells.IterateZeroApplyMonotoneNatOfLeTheory
 
 section Sequence
 variable {A : Type} [CommRing A]

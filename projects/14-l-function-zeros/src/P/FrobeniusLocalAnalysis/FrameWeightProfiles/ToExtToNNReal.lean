@@ -25,19 +25,19 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 namespace HUTToNNRealLeOneTheory
 
-theorem submoduleMatrix_91 (w : QuantitativeImpl.PairMemDomUpperData L) {Γ Δ : Type} {Y : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Δ} (h : IsDeterminedBy Y Z)
+theorem submoduleMatrix_91 (w : GaloisPrimeEstimates.PairMemDomUpperData L) {Γ Δ : Type} {Y : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Δ} (h : IsDeterminedBy Y Z)
     {y : w.W.M.F} (hy : IsFixedByStabilizer Y y) : IsFixedByStabilizer Z y := by
   intro g hg
   apply hy g
   funext ω
   exact h _ _ (congrFun hg ω)
 
-theorem matrixCondition_82 (w : QuantitativeImpl.PairMemDomUpperData L) : IsPolarToInvariants (0 : w.W.M.F) := by
+theorem matrixCondition_82 (w : GaloisPrimeEstimates.PairMemDomUpperData L) : IsPolarToInvariants (0 : w.W.M.F) := by
   have h0 : IsPolarToInvariants (entropyFiltration w.W (fun _ : MixedSampleSpace => ())) := matrixCondition ⟨∅, fun _ _ _ => rfl⟩
   have := (w.toExt.isClosedMatrixCondition).2.2 0 _ h0
   rwa [RadialMetricAction.valueEqZero_3] at this
 
-theorem matrixConditionSpan_8 (w : QuantitativeImpl.PairMemDomUpperData L) {ι : Type} (s : Finset ι) (u : ι → w.W.M.F) (hu : ∀ i, IsPolarToInvariants (u i)) :
+theorem matrixConditionSpan_8 (w : GaloisPrimeEstimates.PairMemDomUpperData L) {ι : Type} (s : Finset ι) (u : ι → w.W.M.F) (hu : ∀ i, IsPolarToInvariants (u i)) :
     IsPolarToInvariants (boxSum s u) := by
   unfold boxSum
   generalize s.toList = l
@@ -47,7 +47,7 @@ theorem matrixConditionSpan_8 (w : QuantitativeImpl.PairMemDomUpperData L) {ι :
     simp only [List.map_cons, List.foldr_cons]
     exact (w.toExt.isClosedMatrixCondition).2.1 _ _ (hu a) ih
 
-theorem distBound_18 (w : QuantitativeImpl.PairMemDomUpperData L) {Γ Δ : Type} [Fintype Γ] [Fintype Δ] {T : MixedSampleSpace → Γ} {T' : MixedSampleSpace → Δ}
+theorem distBound_18 (w : GaloisPrimeEstimates.PairMemDomUpperData L) {Γ Δ : Type} [Fintype Γ] [Fintype Δ] {T : MixedSampleSpace → Γ} {T' : MixedSampleSpace → Δ}
     (hT : IsUniformLocal (pairVariables T T')) {a b r : w.W.M.F} (ha : IsFixedByStabilizer T a) (hb : IsFixedByStabilizer T b) (hr : IsFixedByStabilizer T' r) (haN : IsPolarToInvariants a)
     (isIntegralAdjoin_72 : IsPolarToInvariants b) (hrN : IsPolarToInvariants r) : dist (a ⊞₂ r) (b ⊞₂ r) = dist a b := by
   have h1 := (submoduleMatrix_18 w hT ha hb hr hr haN isIntegralAdjoin_72 hrN hrN).2

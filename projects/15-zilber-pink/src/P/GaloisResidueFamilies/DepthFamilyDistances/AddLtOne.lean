@@ -3,7 +3,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 @[expose] public section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.HcsSetIntegralNonnegTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HcsSetIntegralNonnegTheory
 
 theorem addLtOne {T G e Λ R' N S K d c : ℝ} (hT : 100 ≤ T) (hIndepGt : T ≤ G) (he : 0 < e) (he1 : e ≤ 1 / T)
     (hΛ : (G / e) ^ 20 ≤ Λ) (hR' : 0 ≤ R') (hPowBound_92 : R' ≤ 10 * T ^ 2 / e) (inlInr : 0 ≤ N) (hN : N ≤ T)
@@ -86,4 +86,4 @@ theorem addLtOne {T G e Λ R' N S K d c : ℝ} (hT : 100 ≤ T) (hIndepGt : T �
     linarith
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.HcsSetIntegralNonnegTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HcsSetIntegralNonnegTheory

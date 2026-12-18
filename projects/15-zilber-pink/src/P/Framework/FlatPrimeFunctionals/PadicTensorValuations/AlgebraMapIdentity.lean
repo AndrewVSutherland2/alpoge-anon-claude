@@ -2,7 +2,7 @@ module
 
 public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.UltrafilterFlat
 public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.NegMulLog
-import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.ScalarColumnImage
+import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.Column
 import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.LogCard
 
 @[expose] public section
@@ -123,7 +123,7 @@ theorem existsNeIffZeroApply {s : FilteredColumnSystem BinaryIndex ρ κ} {j n :
   exact ⟨TypeCardLeCardOfSurjOnTheory.valuationLtOne_7 r i, fun a c h0 =>
     TypeCardLeCardOfSurjOnTheory.bDistinct.2 fun k ha hc => ho.ne k (by rw [ha, hc, h0]),
     fun a => (TypeCardLeCardOfSurjOnTheory.sumIdentity_81 r i a).trans (congrFun ho.row a),
-    fun c => (TypeCardLeCardOfSurjOnTheory.sumIdentity_82 r i c).trans (congrFun ho.scalarColumnImage c)⟩
+    fun c => (TypeCardLeCardOfSurjOnTheory.sumIdentity_82 r i c).trans (congrFun ho.column c)⟩
 
 def algebraMapIdentity_17 (π : ρ → κ → ℕ) (n : ℕ) : ρ → κ → ℝ := fun r i => π r i / n
 

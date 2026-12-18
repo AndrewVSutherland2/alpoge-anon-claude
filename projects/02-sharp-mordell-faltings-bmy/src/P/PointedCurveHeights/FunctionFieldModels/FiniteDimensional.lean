@@ -8,7 +8,7 @@ open Module Filter IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field.LaurentSeriesOrderTheory
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 open DiscFormComparison (OrderEncardCondition)
 
 variable {k K : Type} [Field k] [Field K] [Algebra k K] {g : ℕ} {A : Subalgebra k k⸨X⸩}

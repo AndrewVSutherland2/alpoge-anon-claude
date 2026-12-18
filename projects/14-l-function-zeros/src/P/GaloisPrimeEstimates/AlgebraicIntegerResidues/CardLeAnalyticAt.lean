@@ -7,7 +7,7 @@ import P.GaloisPrimeEstimates.AlgebraicIntegerResidues.CardNeZero
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -164,4 +164,4 @@ theorem cardLeAnalyticAt {c S r X : ℝ} (hc : c ≤ S) (hr0 : 0 ≤ r) (hr : r 
 
 end NodupFlatMapNodupSingletonTheory
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

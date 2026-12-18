@@ -14,12 +14,12 @@ variable {s : ℕ} {ζ : V s} {κ τ ι : Type} {d d' L L' R R' j k : ℕ} {Q Q'
 theorem SubmoduleCompletionMvPolynomialData.idLeG (h : SubmoduleCompletionMvPolynomialData ζ F) (R : ℕ) : R ≤ F R := (ValInvImpTheory.powIdentity_2 le_rfl).trans (h.grImpl.le R)
 theorem SubmoduleCompletionMvPolynomialData.le (h : SubmoduleCompletionMvPolynomialData ζ F) (k R : ℕ) : R ≤ F^[k] R := Function.id_le_iterate_of_id_le h.idLeG k R
 theorem SubmoduleCompletionMvPolynomialData.mono (h : SubmoduleCompletionMvPolynomialData ζ F) (R : ℕ) (l : j ≤ k) : F^[j] R ≤ F^[k] R := Function.monotone_iterate_of_id_le h.idLeG l R
-theorem SubmoduleCompletionMvPolynomialData.factorialBound (h : SubmoduleCompletionMvPolynomialData ζ F) (b : ContainsSpecialLinearImpl R) (k : ℕ) : ContainsSpecialLinearImpl (F^[k] R) := le_trans b (h.le k R)
+theorem SubmoduleCompletionMvPolynomialData.factorialBound (h : SubmoduleCompletionMvPolynomialData ζ F) (b : IsLarge R) (k : ℕ) : IsLarge (F^[k] R) := le_trans b (h.le k R)
 theorem SubmoduleCompletionMvPolynomialData.valuationBound_10 (h : SubmoduleCompletionMvPolynomialData ζ F) (l : R ≤ R') (k : ℕ) : F^[k] R ≤ F^[k] R' := h.grImpl.mono.iterate k l
 theorem powBoundInProof_347 (F : ℕ → ℕ) (j k R : ℕ) : F^[j] (F^[k] R) = F^[j + k] R := (Function.iterate_add_apply ..).symm
 theorem SubmoduleCompletionMvPolynomialData.powBoundInProof_5 (h : SubmoduleCompletionMvPolynomialData ζ F) {x : ℕ} (p : x ≤ A j (F^[k] R)) (l : j ≤ 9 := by decide) : x ≤ F^[k + 1] R :=
   (ValInvImpTheory.up p l).trans ((h.grImpl.le _).trans_eq (Function.iterate_succ_apply' F k R).symm)
-theorem SubmoduleCompletionMvPolynomialData.powBoundInProof_11 (h : SubmoduleCompletionMvPolynomialData ζ F) (b : ContainsSpecialLinearImpl R) {x : ℕ} (p : x ≤ AckLeAckLtAckRightTheory.finrankEqSubmodule^[j] (F^[k] R)) (l : j ≤ 16384 := by decide) : x ≤ F^[k + 1] R :=
+theorem SubmoduleCompletionMvPolynomialData.powBoundInProof_11 (h : SubmoduleCompletionMvPolynomialData ζ F) (b : IsLarge R) {x : ℕ} (p : x ≤ AckLeAckLtAckRightTheory.finrankEqSubmodule^[j] (F^[k] R)) (l : j ≤ 16384 := by decide) : x ≤ F^[k + 1] R :=
   h.powBoundInProof_5 (j := 1) (p.trans (AckLeAckLtAckRightTheory.powBoundUnfold (h.factorialBound b k) l))
 theorem SubmoduleCompletionMvPolynomialData.pairIdentity (h : SubmoduleCompletionMvPolynomialData ζ F) (k R : ℕ) : F 0 ≤ F^[k + 1] R := (h.grImpl.mono R.zero_le).trans (h.mono R (j := 1) (by omega))
 theorem SubmoduleCompletionMvPolynomialData.sLeCard (h : SubmoduleCompletionMvPolynomialData ζ F) (k R : ℕ) : s ≤ F^[k + 1] R := h.up.1.trans (h.pairIdentity k R)
@@ -167,7 +167,7 @@ theorem MvPolynomialAevalCondition_8.supportMonomial_35 (a : Q.totalDegree ≤ d
 theorem MvPolynomialAevalCondition_8.supportMonomialContainsSpecial (h : MvPolynomialAevalCondition_8 ζ R Q) {Q' : MvPolynomial τ ℂ} (a : Q'.totalDegree ≤ d) (g : ∀ w ∈ Q'.support, ∃ v, Q'.coeff w = Q.coeff v) :
     MvPolynomialAevalCondition_8 ζ (R + d) Q' := .supportMonomial_35 a fun w c => by obtain ⟨v, e⟩ := g w c; exact e ▸ (h.aevalEqZero_4 v).2
 open ValInvImpTheory in
-theorem logLeFinrank {σ : Type} [Fintype σ] (b : ContainsSpecialLinearImpl R) (n : Fintype.card σ ≤ R) {S : Set (MvPolynomial σ ℤ)} (h : ∀ P ∈ S, TotalDegreeCondition R P) : Finite S ∧ Nat.card S ≤ A 3 R := by
+theorem logLeFinrank {σ : Type} [Fintype σ] (b : IsLarge R) (n : Fintype.card σ ≤ R) {S : Set (MvPolynomial σ ℤ)} (h : ∀ P ∈ S, TotalDegreeCondition R P) : Finite S ∧ Nat.card S ≤ A 3 R := by
   have i : Function.Injective fun (P : S) (u : σ → Fin (R + 1)) => (⟨P.1.coeff (Finsupp.equivFunOnFinite.symm fun i => u i),
       Finset.mem_Icc.2 (abs_le.1 ((h P P.2).2 _))⟩ : Finset.Icc (-R : ℤ) R) := fun P Q e => Subtype.ext (MvPolynomial.ext _ _ fun m => by
     by_cases c : ∀ i, m i < R + 1
@@ -179,7 +179,7 @@ theorem logLeFinrank {σ : Type} [Fintype σ] (b : ContainsSpecialLinearImpl R) 
   simp only [Nat.card_eq_fintype_card, Fintype.card_fun, Fintype.card_coe, Int.card_Icc, Fintype.card_fin]
   have o : R + 1 ≤ A 1 R := ad b (j := 0) le_rfl (coeffEqSupport b (a := 1) (by norm_num))
   exact ValInvImpTheory.finrankEqSubmodule b (.trans (by omega) (ad b o (powIdentity_2 le_rfl))) (ValInvImpTheory.finrankEqSubmodule b o (powIdentity_2 n))
-theorem cardIff_2 [Fintype κ] (b : ContainsSpecialLinearImpl R') (l : R ≤ R') (n : s + Fintype.card κ ≤ R') :
+theorem cardIff_2 [Fintype κ] (b : IsLarge R') (l : R ≤ R') (n : s + Fintype.card κ ≤ R') :
     ∃ S : Finset (MvPolynomial κ ℂ), S.card ≤ A 3 R' ∧ ∀ Q, Q ∈ S ↔ MvPolynomialAevalCondition_8 ζ R Q := by
   obtain ⟨f, c⟩ := logLeFinrank b (σ := Fin s ⊕ κ) (by simpa using n) (S := {P | TotalDegreeCondition R P}) fun P h => ⟨h.1.trans l, fun m => (h.2 m).trans (Nat.cast_le.2 l)⟩
   have := Fintype.ofFinite {P : MvPolynomial (Fin s ⊕ κ) ℤ | TotalDegreeCondition R P}

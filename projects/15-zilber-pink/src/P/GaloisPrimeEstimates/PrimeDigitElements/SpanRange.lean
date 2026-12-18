@@ -15,10 +15,10 @@ open ArithmeticProofFramework.ZerosVariant
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
-variable (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof) {G₀ e₀ ε₀ : ℝ}
+variable (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} (G : BasisPrimesNeZeroData (w.linearIndependentMemSubmodule 1) w.algebraMapInProof) {G₀ e₀ ε₀ : ℝ}
   (a : ℕ → (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0)
 
 def spanUniv_24 (Jm : ∀ r k (τ' : L ≃ₐ[ℚ] L), w.NeZeroSubmoduleZModDigitsData sc.ω τ' (G.M k) sc.n (a r τ') G₀ G₀ e₀ sc.τ ε₀) : w.W.M.F :=
@@ -164,13 +164,13 @@ theorem distLeMul_45 {g : TendstoFinsetSumCondition} {p₀ : valuationSubringInP
       push_cast; linarith [hF.hCardBound_7]
     have h4Impl : (50 * w.algebraMapInProof * ((((G.n + 1) * Fintype.card w.D : ℕ) : ℝ) + 2) ^ 2 * sc.T) ^ 2 * G₀ ≤ sc.G := by
       push_cast; linarith [hF.hAlgebraMapBound_4]
-    have key := ZeroFreeHalfPlane.Field.QuantitativeImpl.ApproxNamesTheory.spanGt_5 w (sc := sc) (q₁ := fun _ => G.M 0)
+    have key := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ApproxNamesTheory.spanGt_5 w (sc := sc) (q₁ := fun _ => G.M 0)
       (q₂ := fun i => G.M i.1) Finset.univ s₂ hcard hN1 e₁ e he₁ he₂ hMem_47 a ha0 ha J₁ J hω hε₀
       (fun _ => subringInProof_16 0) (fun _ _ => insertOnePoint 0 (Nat.zero_le _)) (fun i => subringInProof_16 i.1)
       (fun i hi => insertOnePoint i.1 (hmem2Impl i hi).1.le) V hV₁ hV₂ hF.hValuePos_8 h1 h2' hF.hOneBound_3 hF.hLogBound_6 h3 h4Impl
     rw [hWiIdentity, hClsBound] at key
     exact key
-  refine ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubmoduleZModCondition.filterLeDist w trdegEqAdd trdegEqM hω hc (fun α => ?_)
+  refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubmoduleZModCondition.filterLeDist w trdegEqAdd trdegEqM hω hc (fun α => ?_)
     (ZeroFreeHalfPlane.Field.BasisPrimesNeZeroData.ValMkPiSplitAtTheory.zModGtFactorialBound w G hF hn0Impl)
   have h0 : eventProbability (fun o => V α o ≠ V α o) = 0 := by
     exact ArithmeticProofFramework.ResidueGeometry.AbsSubLeExpectEqSumDivCardTheory.valueEqZero_28 fun o h => h rfl

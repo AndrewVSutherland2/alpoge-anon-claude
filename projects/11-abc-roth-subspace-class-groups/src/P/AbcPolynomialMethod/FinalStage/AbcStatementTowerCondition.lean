@@ -98,7 +98,7 @@ def sizeMvPolynomial (d n : ℕ) : ℕ → ℕ → ℕ
 
 def abcStatementSharpInequalityAll (d n : ℕ) : ℕ := sizeMvPolynomial d n d (d + n + 2)
 
-def AbcRelativeFixedDegreeCondition : Prop := SharpInequalityReduction.ArithmeticSubmoduleMatrixCondition_2 SharpInequalityReduction.ArithmeticSubmoduleMatrixCondition_2.arithmeticSubmoduleMatrix_3 →
+def SharpInequalityOfSteps : Prop := SharpInequalityReduction.ArithmeticSubmoduleMatrixCondition_2 SharpInequalityReduction.ArithmeticSubmoduleMatrixCondition_2.arithmeticSubmoduleMatrix_3 →
     SharpInequalityReduction.NumberFieldFinrankCondition_28 SharpInequalityReduction.arithmeticSubmoduleMatrix_4 →
   SharpInequalityReduction.ArithmeticSubmoduleMatrixCondition_4 → MatrixTranslateIsSymmPhaseCases → ∀ d n : ℕ, AbcStatement.SharpInequalityAt d (1 / (n + 1)) (abcStatementSharpInequalityAll d n)
 

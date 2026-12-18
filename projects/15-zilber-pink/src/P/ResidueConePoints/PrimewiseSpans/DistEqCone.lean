@@ -34,7 +34,7 @@ theorem coreIdentity_9 (a : σ → ℕ → ℝ → ℝ≥0) (E : σ → MixedSam
   rw [spanIdentity_117]
   congr 1
   funext α
-  simp only [PairMemDomUpperData.coneImpl, dif_pos hP]
+  simp only [PairMemDomUpperData.localDigitFiltration, dif_pos hP]
 
 theorem valueEqZero_71 {a : σ → ℕ → ℝ → ℝ≥0} (ha : ∀ α, MeasurableCondition n (a α)) {E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)}
     (hE : IsUniformLocal fun o α => E α o) : (w.lNeCard P n a E).firstMoment = 0 := by

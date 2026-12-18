@@ -18,7 +18,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -97,7 +97,7 @@ theorem logLeSc (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Intermediat
       ∀ P ∈ sc.ω.S, ∀ (s : ZMod ((P : ℕ) ^ sc.n))
         (E : ((Fin N × Fin n × Fin M) × Fin (rangeInclusion n + 1)) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n)),
         IsUniformLocal (fun o i => E i o) →
-          radius (resInProof_7 w P sc.n (fun β i => bMembership N n M • artinLSeries (n := n) f h η (rangeInclusion n) β i) (fun _ => s) E) ≤ ν := by
+          radius (resInProof_7 w P sc.n (fun β i => bMembership N n M • shiftedStepProfile (n := n) f h η (rangeInclusion n) β i) (fun _ => s) E) ≤ ν := by
   intro A a aQ scInProof_10 hA
   have hClosureMembership : 0 ≤ intermediateFieldAdjoin_6 w₀ ϖ := LogbRpowAddTheory.valueNonneg_434 w₀ ϖ
   obtain ⟨c₀, hMaxInProof_5, hc₀, hc⟩ := LogbRpowAddTheory.addLtCard A a aQ scInProof_10 (max (intermediateFieldAdjoin_9 w₀ ϖ) (intermediateFieldAdjoin_6 w₀ ϖ))

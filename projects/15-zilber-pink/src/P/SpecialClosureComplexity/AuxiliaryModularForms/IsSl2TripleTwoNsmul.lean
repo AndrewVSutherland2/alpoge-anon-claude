@@ -108,7 +108,7 @@ theorem fderivIdentity (s : SubringCoeffCondition L S) (s' : SubringCoeffConditi
     (fun a u b (w : f *ᵥ b = 0) _ => (f1 a u b).trans (by rw [w, colIdentity, mulVec_zero])) b w u z v)
   have f4 : ∀ w, ∃ b, f *ᵥ P *ᵥ b = e *ᵥ w := h'.min (LinearMap.range (f.mulVecLin.comp P.mulVecLin)) (fun a u _ ⟨b, w⟩ t =>
     (a3 a).elim fun c o => ⟨colIdentity L c b, show f *ᵥ P *ᵥ _ = _ by
-      rw [h.specIdentity_2 s (s.sub c o.1), f1 c o.1, o.2, h'.arithmeticActionImpl s' (s'.sub a u) t, ← w]; rfl⟩) _ ⟨v, rfl⟩ (f2 _) v0
+      rw [h.specIdentity_2 s (s.sub c o.1), f1 c o.1, o.2, h'.ad_apply_eq_ad_proj_apply s' (s'.sub a u) t, ← w]; rfl⟩) _ ⟨v, rfl⟩ (f2 _) v0
   obtain ⟨g, g1, g2, continuousLinearMapInProof⟩ : ∃ g : PrimrecConstCondition n n' ℂ, g * e = g ∧ P * g = g ∧ f * g = e := by
     choose r hr using fun i => f4 (Pi.single i 1)
     refine ⟨P * (of r)ᵀ * e, by rw [Matrix.mul_assoc, h'.id], by rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, h.id], ?_⟩
@@ -137,7 +137,7 @@ theorem fderivIdentity (s : SubringCoeffCondition L S) (s' : SubringCoeffConditi
     (by rw [← f1 x (x1 ▸ h.le x), valuePos_6, mulVec_add]) (by rw [← f1 x (x1 ▸ h.le x), powBoundAddBoundLe, mulVec_neg, mulVec_add])
   refine ⟨fun a u => sub_eq_zero.1 ((mulVec_sub _ _ _).symm.trans (h'.xEqZero_6 s' (f2 _) fun w t => (f4 w).elim fun c o => ?_)),
     g, g1, g2, subgroupInProof_2, m, m', m1, prodEqMul, ?_⟩
-  · rw [← t, ← o, ← f1 _ (h.le c), colIdentity, mulVecDotProductEq, subIdentity, sub_mulVec, ← colIdentity, h.arithmeticActionImpl s (s.sub a u) (h.eeImpl c), sub_self, neg_zero, mulVec_zero]
+  · rw [← t, ← o, ← f1 _ (h.le c), colIdentity, mulVecDotProductEq, subIdentity, sub_mulVec, ← colIdentity, h.ad_apply_eq_ad_proj_apply s (s.sub a u) (h.eeImpl c), sub_self, neg_zero, mulVec_zero]
   · have := t3Impl x x
     rw [x1, maxLeMaxRightMap, modelInProof, mul_comm] at this
     rw [this, mul_smul, ← Matrix.mul_smul (g * κ'), ← univPiFinset, Matrix.mul_assoc g, ← Matrix.mul_assoc κ', k', Matrix.one_mul, subgroupInProof_2]

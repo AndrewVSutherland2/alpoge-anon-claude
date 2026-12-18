@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.GaloisShiftParameters.AntitoneIco
 public import P.ResidueBoxFamilies.OrderReduction.MatrixInProofShift
 public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
-public import P.GaloisReductionEstimates.EquivariantFamilies.ComapSubmodule
+public import P.GaloisReductionEstimates.EquivariantFamilies.Comap
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.Small
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
@@ -67,11 +67,11 @@ theorem famLeCard {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ : Type}
     {a : σ → MatrixInProof} {m : ℕ} (hT : 1 ≤ sc.T) (hh : 0 < h) (hη : 0 < η) (hOneBound_22 : η ≤ 1 / 50) (hmn : m ≤ sc.n)
     (ha : ∀ α, (a α).SubringLamCondition m 0 (FilterExpCondition.logInProof_3 η)) (ζ : ∀ α, NeZeroFamZModCellData w sc q ((a α).of_applyInProof h η))
     (hζ : ∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) (X : MixedSampleSpace → ∀ _ : σ, ZMod q) (hX : IsUniformLocal X) :
-    radius ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X) ^ 2 ≤ (m + 1) * Fintype.card σ := by
+    radius ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) ^ 2 ≤ (m + 1) * Fintype.card σ := by
   have hBc := (iffCardSubmoduleIndep (E := fun α ω => X ω α)).1 hX
   have prodApply : ∀ α, (ζ α).Y (fun o => X o α) ∈ submoduleMatrix_14 w.A (fun o => X o α) :=
     fun α => ⟨(ζ α).fix _ (hBc.1 α), (ζ α).mean _ (hBc.1 α)⟩
-  have P : radius ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X) ^ 2 = ∑ α, radius ((ζ α).Y fun o => X o α) ^ 2 := by
+  have P : radius ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) ^ 2 = ∑ α, radius ((ζ α).Y fun o => X o α) ^ 2 := by
     rw [← matrixEqPow]
     simp only [← matrixEqPow]
     exact ResidueFamilyEstimates.InvLeInvMulLtMulTheory.matrixIdentity_82 hBc.2 prodApply prodApply

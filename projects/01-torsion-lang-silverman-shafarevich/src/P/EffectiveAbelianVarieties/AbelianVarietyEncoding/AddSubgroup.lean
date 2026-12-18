@@ -5,7 +5,7 @@ namespace ExplicitAbelianVarieties.AckCondition
 
 open GaloisIsCommMonObjOfIsProperOfTheory NumberField Module
 
-theorem MatrixCondition_6.addSubgroupInProof_10 {β n S : ℕ} (s : MatrixCondition_6 β n S) : BoundedDegreeImpl β n S := by
+theorem MatrixCondition_6.addSubgroupInProof_10 {β n S : ℕ} (s : MatrixCondition_6 β n S) : AbelianSearchBounds β n S := by
   have := AlgebraicClosure.isAlgebraic ℚ
   let e : AlgebraicNumbers →+* ℂ := (IsAlgClosed.lift : AlgebraicNumbers →ₐ[ℚ] ℂ)
   have key (K : snocLast) [NumberField K] (A : OverSpecGrpGaloisData K) (hd : finrank ℚ K ≤ min β n) (metricStrictBound : (discr K).natAbs ≤ n)

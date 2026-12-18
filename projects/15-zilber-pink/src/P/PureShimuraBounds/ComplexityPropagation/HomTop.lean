@@ -108,7 +108,7 @@ theorem submoduleEqArithmeticAction_2 {t : memPts D.n} (a : ArithmeticActionCond
   · rw [mulIdentity_4, e, ← Matrix.mul_assoc, show ad D.L ℝ (arithmeticAction t z) * idealIdentity ℝ t = _ from (idealIdentityIdentity_3 a z).symm, Matrix.mul_assoc, h.cenImpl.1, Matrix.mul_zero]
   · rw [show arithmeticAction t z = matrixInProof_4 (idealIdentity ℚ t) *ᵥ z from e ▸ rfl, matrixIdentity_24, matrixIdentity_24, mulVec_mulVec, ← idealIdentityIdentity_3 a, ← mulVec_mulVec, Top.U.subDepIff_2.1 h.cenImpl.2,
       mulVec_zero]
-variable (lv : PureShimura.F.CanonicalHeightsImpl) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition)
+variable (lv : PureShimura.F.MemCongruenceSubgroupIff) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition)
 include lv
 theorem isIntegralDistinct {M Γ} (M0 : 0 < M) (u : D.subMembership M ≤ Γ) (v : Γ ≤ D.subMembership 1) : DimCondition D.L D.y₀ Γ := let ⟨_, T, _, h⟩ := PureShimuraBounds.F.index (D := D) lv M0
   ⟨fun _ g => mvPolynomialInProof_2.subgroupEquiv_2 lv (v g), T, T.finite_toSet, fun γ g => (h γ g).imp fun _ a => ⟨a.1, u a.2⟩⟩

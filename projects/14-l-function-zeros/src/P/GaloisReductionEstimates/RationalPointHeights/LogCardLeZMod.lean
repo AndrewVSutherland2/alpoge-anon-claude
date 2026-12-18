@@ -10,8 +10,8 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocal
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LeCoeToNNRealKerDefTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeCoeToNNRealKerDefTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
   [DecidableEq κ] {adjoinMembership : κ → ℕ} [∀ α, NeZero (adjoinMembership α)] {powIdentityMembership : ℕ} [NeZero powIdentityMembership]
@@ -137,4 +137,4 @@ theorem logCardLeZMod (hX : IsUniformLocal fun o i => X i o) :
   rw [← mul_add]
   exact mul_le_mul_of_nonneg_left (pairInProof_27 p hp) (hwt p)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LeCoeToNNRealKerDefTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeCoeToNNRealKerDefTheory

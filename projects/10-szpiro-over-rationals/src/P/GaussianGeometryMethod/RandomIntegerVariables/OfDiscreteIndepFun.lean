@@ -303,8 +303,8 @@ theorem FilterLogCondition_2.symm {Z Z' : σ → submoduleProjectiveVarieties} (
 theorem monoValueNonneg_3 {Z Z' : σ → submoduleProjectiveVarieties} (l : ∀ α i, Loc (Z α i)) (l' : ∀ α i, Loc (Z' α i))
     (h : ∀ α, R.RealCondition_2 (Z α) (Z' α)) : R.FilterLogCondition_2 Z Z' :=
   (FilterRealCondition.mprInProof h).mono (fun _ => valueNonneg_27 _ _) fun i =>
-    (realBound_3 (ResidueGeometry.Loc.productSubmodules (l · i)) (ResidueGeometry.Loc.productSubmodules (l' · i))).trans (realBound_5 (Z · i) (Z' · i))
-theorem zeroGtCongrGt {Z : σ → submoduleProjectiveVarieties} (l : ∀ α i, Loc (Z α i)) (g : ProjectiveVarietiesImpl) : R.FilterLogCondition_2 (fun α => g • Z α) Z := by
+    (realBound_3 (ResidueGeometry.Loc.pi (l · i)) (ResidueGeometry.Loc.pi (l' · i))).trans (realBound_5 (Z · i) (Z' · i))
+theorem zeroGtCongrGt {Z : σ → submoduleProjectiveVarieties} (l : ∀ α i, Loc (Z α i)) (g : RenamingSeq) : R.FilterLogCondition_2 (fun α => g • Z α) Z := by
   refine zeroGt.congr' (Eventually.of_forall fun i => ?_)
   have h := Measure.map_map (μ := productUniformMeasure) (measurableGt_2 (l · i)) (measurableSubmodule (g i)⁻¹)
   rw [measureEqInfinitePiEq] at h
@@ -317,7 +317,7 @@ theorem LocMeasureCondition_2.monoValueNonneg_2 {Z Z' : σ → submoduleProjecti
 theorem LocMeasureCondition_2.monoValueNonneg {Z Z' : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (h' : R.LocMeasureCondition_2 Z' z) : R.FilterLogCondition_2 Z Z' :=
   (FilterRealCondition.add h.2.2 h'.2.2).mono (fun _ => valueNonneg_27 _ _) fun _ =>
     (addBound_17 _ _ _).trans_eq (congrArg _ (absSubCommMeasureEq _ _))
-theorem LocMeasureCondition_2.smul {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (g : ProjectiveVarietiesImpl) : R.LocMeasureCondition_2 (fun α => g • Z α) z :=
+theorem LocMeasureCondition_2.smul {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) (g : RenamingSeq) : R.LocMeasureCondition_2 (fun α => g • Z α) z :=
   h.monoValueNonneg_2 (fun α i => (h.1 α i).locInProof (g i)) (zeroGtCongrGt h.1 g).symm
 
 theorem LocMeasureCondition_2.measureGt_2 {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) {β : Type} [MeasurableSpace β]
@@ -389,15 +389,15 @@ theorem LocMeasureCondition_2.option {V : σ → submoduleProjectiveVarieties} {
     cases o <;> rfl
 
 theorem existsProjectiveVarietiesReal {Z Z' : σ → submoduleProjectiveVarieties} (h : ∀ α i, Loc (Z α i)) (h' : ∀ α i, Loc (Z' α i))
-    (hl : R.FilterLogCondition_2 Z Z') : ∃ g : ProjectiveVarietiesImpl, ∀ α, R.RealCondition_2 (g • Z α) (Z' α) := by
-  choose g hg using fun i => realBound_2 (ResidueGeometry.Loc.productSubmodules (h · i)) (ResidueGeometry.Loc.productSubmodules (h' · i))
+    (hl : R.FilterLogCondition_2 Z Z') : ∃ g : RenamingSeq, ∀ α, R.RealCondition_2 (g • Z α) (Z' α) := by
+  choose g hg using fun i => realBound_2 (ResidueGeometry.Loc.pi (h · i)) (ResidueGeometry.Loc.pi (h' · i))
   refine ⟨g, fun α => FilterRealCondition.mono hl (fun _ => measureReal_nonneg) fun i => le_trans ?_ (hg i)⟩
   exact measureReal_mono fun ω hω hc => hω (congrFun hc α)
 
 private theorem measureIdentity_45 {Z : σ → submoduleProjectiveVarieties} (h : ∀ α i, Loc (Z α i)) {w : τ → ℕ → ℝ} (hw : ∀ β, R.FilterLogCondition (w β)) :
     ∃ W : τ → submoduleProjectiveVarieties, R.LocMeasureCondition_2 W w ∧ (∀ i, productUniformMeasure.map (fun ω β => W β i ω) = Measure.pi fun β => measureInProof_4 (w β i)) ∧
       ∀ i, ProbabilityTheory.IndepFun (fun ω β => W β i ω) (fun ω α => Z α i ω) productUniformMeasure := by
-  choose W hl hPowEqMatrix hi using fun i => locEqMeasure (ResidueGeometry.Loc.productSubmodules (h · i)) (w · i)
+  choose W hl hPowEqMatrix hi using fun i => locEqMeasure (ResidueGeometry.Loc.pi (h · i)) (w · i)
   refine ⟨fun β i => W i β, ⟨fun β i => hl i β, hw, ?_⟩, hPowEqMatrix, hi⟩
   simpa only [hPowEqMatrix, valueEqZero_39] using zeroGt
 
@@ -438,8 +438,8 @@ private def subgroupSubgroupEquiv (I : Finset MixedAlphabetIndex) : Subgroup sub
   mul_mem' {_ k'} hk hk' ω m hm := (hk (k'.1 ω) m hm).trans (hk' ω m hm)
   inv_mem' {k} hk ω m hm := (hk (k.1.symm ω) m hm).symm.trans (congrFun (k.1.apply_symm_apply ω) m)
 
-theorem ProjectiveVarietiesPairwiseCondition.projectiveVarietiesIdentity {ι : Type} {H : ι → Set ProjectiveVarietiesImpl} (h : ProjectiveVarietiesPairwiseCondition H) (a : ι) :
-    ∃ K : Subgroup ProjectiveVarietiesImpl, (K : Set ProjectiveVarietiesImpl) = H a := by
+theorem ProjectiveVarietiesPairwiseCondition.projectiveVarietiesIdentity {ι : Type} {H : ι → Set RenamingSeq} (h : ProjectiveVarietiesPairwiseCondition H) (a : ι) :
+    ∃ K : Subgroup RenamingSeq, (K : Set RenamingSeq) = H a := by
   obtain ⟨g, I, -, hH⟩ := h
   refine ⟨(Subgroup.pi Set.univ fun i => subgroupSubgroupEquiv (I a i)).comap (MulAut.conj g⁻¹).toMonoidHom, ?_⟩
   rw [hH]

@@ -8,7 +8,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof zilberPinkHeightsIdentity supportSup hom mvPolynomialInProof_53 subfieldInProof_16 subfieldInProof_33 subfieldInProof_30 inrAevalIff)
+open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof varWeight supportSup hom mvPolynomialInProof_53 subfieldInProof_16 subfieldInProof_33 subfieldInProof_30 inrAevalIff)
 
 namespace PrimeMvPolynomialCondition_21
 
@@ -71,10 +71,10 @@ theorem mvPolynomialInl_4 {ι : Type} {s : ℕ} (w : ι → ℕ) (l : ι) :
 theorem subfieldInProof_97 {ι κ : Type} {s : ℕ} (p : ℕ) [Fact p.Prime] (n k : ℕ) (τ : ι → ℝ) (u : ℕ → ι)
     (ρ : κ → MvPolynomial ι (WittVectorSubfieldCarrier p)) (E : κ → ℕ) (x : ArithmeticCarrier_3 Empty Unit s) :
     subfieldInProof_16 (s := s) p n k τ (fun i => i.elim) (mvPolynomialInProof_138 u) x =
-      evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u) (Sum.map Empty.elim id x) := by
+      evalWittVector_2 p n (homogenizedSystem n k τ E ρ u) (Sum.map Empty.elim id x) := by
   rcases x with i | ⟨⟨j, f⟩, a⟩
   · exact i.elim
-  · fin_cases a <;> simp [subfieldInProof_16, evalWittVector_2, relativeLogHeightImpl, mvPolynomialInProof_53, mvPolynomialInProof_138, mvPolynomialInl_4]
+  · fin_cases a <;> simp [subfieldInProof_16, evalWittVector_2, homogenizedSystem, mvPolynomialInProof_53, mvPolynomialInProof_138, mvPolynomialInl_4]
 
 theorem subfieldIdentity_31 {ι : Type} (p : ℕ) [Fact p.Prime] (n : ℕ) (u : ℕ → ι) (g : ℕ → ℕ) (j : ℕ) :
     subfieldInProof_33 p n (mvPolynomialInProof_138 u) (fun j _ => g j) j () = subfieldInProof_41 p n u g j () := by
@@ -99,11 +99,11 @@ theorem leTransArithmetic : PrimeMvPolynomialCondition_21 := by
   rw [subfieldInProof_91] at h2
   refine ⟨h1, ?_⟩
   have hr : subfieldInProof_16 (s := s) p n k τ (fun i => i.elim) (mvPolynomialInProof_138 u) =
-      evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u) ∘ Sum.map Empty.elim id := funext (subfieldInProof_97 p n k τ u ρ E)
+      evalWittVector_2 p n (homogenizedSystem n k τ E ρ u) ∘ Sum.map Empty.elim id := funext (subfieldInProof_97 p n k τ u ρ E)
   have hinj : Function.Injective (Sum.map (Empty.elim : Empty → κ)
       (id : (Fin s × Unit) × Fin 2 → _)) :=
     Sum.map_injective.2 ⟨fun a => a.elim, Function.injective_id⟩
   rw [hr] at h2
   have hle := renameElimInrLe p (ResidueGeometry.PrimeFieldClosure p) n (Arithmetic.E.ConstantHAbcStatementCondition.traceEqMul k)
-      (evalWittVector_2 p n (relativeLogHeightImpl n k τ E ρ u)) hinj
+      (evalWittVector_2 p n (homogenizedSystem n k τ E ρ u)) hinj
   exact (mul_le_mul' (sup_le_sup_left hle _) le_rfl) h2

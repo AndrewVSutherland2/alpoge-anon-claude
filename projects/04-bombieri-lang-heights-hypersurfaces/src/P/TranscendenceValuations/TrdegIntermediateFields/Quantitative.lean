@@ -43,6 +43,6 @@ def NumberFieldPolynomialCondition_8 : Prop := ∀ δ d : ℕ, ∃ B : ℕ, ∀ 
   Squarefree q → q.natDegree ∈ Set.Icc 5 δ → {p : K × K | p.2 ^ 2 = q.eval p.1}.encard ≤ B
 
 def SubComapBoundInfLeDepData : Prop := GeneralTypeIntermediateField ∧ GeneralTypeIntermediateField_2 ∧ IntermediateFieldTrdegCondition
-def QuantitativeImpl : Prop := SubComapBoundInfLeDepData ∧ UniformImpl ∧ UniformlyEncardCondition ∧ CountImpl ∧ NumberFieldPolynomialCondition_8
+def NumberFieldUniformLangCount : Prop := SubComapBoundInfLeDepData ∧ UniformImpl ∧ UniformlyEncardCondition ∧ CountImpl ∧ NumberFieldPolynomialCondition_8
 
 end UniformBounds

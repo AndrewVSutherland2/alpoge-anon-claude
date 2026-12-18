@@ -5,7 +5,7 @@ namespace Arithmetic.E.AtomRulesTheory
 open ArithmeticProofFramework
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6 UltrafilterTendstoAtTopRepData)
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {α β : Type}
 
 theorem arithmeticEq_9 (g : α → β) (x y : submoduleInProof_6 α) : (x ⊓ y).map g = x.map g ⊓ y.map g := rfl
@@ -29,7 +29,7 @@ theorem submoduleIdentity_66 (g : α → β) (x₀ : submoduleInProof_6 α) (l :
 theorem accCardIdentity_4 {γ : Type} (g : α → submoduleInProof_6 β) (h : β → γ) (x : submoduleInProof_6 α) :
     (x.accCard g).map h = x.accCard fun a => (g a).map h :=
   submoduleInProof_6.accCardIdentity _ _ _
-end CMFieldPropertiesImpl
+end Auxiliary
 
 section UltrafilterTendstoAtTopRepData
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {dep : ι → ℕ} (s : UltrafilterTendstoAtTopRepData) {V V' : Type} [Zero V] [Zero V']

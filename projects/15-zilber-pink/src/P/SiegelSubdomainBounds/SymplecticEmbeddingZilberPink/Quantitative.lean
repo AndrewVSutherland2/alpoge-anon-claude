@@ -50,7 +50,7 @@ def ArithmeticActionCondition (Γ : Subgroup G) (S : Set (Pt g)) : Prop := ∃ �
 
 end
 
-def QuantitativeImpl : Prop := ∀ (g : ℕ) (𝔥 : LieSubalgebra ℚ (matrixSymplecticGroup g ℚ)) (G : Type) [Group G] (a : G → Pt g → Pt g)
+def ZilberPinkOnSubdomains : Prop := ∀ (g : ℕ) (𝔥 : LieSubalgebra ℚ (matrixSymplecticGroup g ℚ)) (G : Type) [Group G] (a : G → Pt g → Pt g)
   (j : G → Pt g → ℂ) (w : ℕ), BaseRedAlgebraMapOnFunData 𝔥 a j w → ∀ τ ∈ existsSurjectiveMapRingHom 𝔥, ∀ Y, OfRealFromRowsCondition τ Y →
     ZilberPinkHolds (existsSurjectiveMapRingHom 𝔥) (formsImpl 𝔥 a j w ⊤) (ArithmeticActionCondition 𝔥 a ⊤) (fun p q => ∃ γ, q = a γ p)
       (Module.finrank ℝ ↥(submoduleInProof_81 (𝔥 : Set (matrixSymplecticGroup g ℚ)) ⊓
@@ -66,6 +66,6 @@ def LieSubalgebraSubgroupCondition : Prop := ∀ (g : ℕ) (𝔥 : LieSubalgebra
     ∃ u : Γ, u.1.1 = δ.1.map (Int.cast : ℤ → ℝ)) →
   BaseRedAlgebraMapOnFunData 𝔥 (fun u : Γ => elimPos_3 u.1.1) (fun u τ => (ofRealToBlocks u.1.1 τ).det) 1
 
-def SubgroupFormsCondition : Prop := QuantitativeImpl ∧ LieSubalgebraSubgroupCondition
+def SubgroupFormsCondition : Prop := ZilberPinkOnSubdomains ∧ LieSubalgebraSubgroupCondition
 
 end SubdomainZilberPink

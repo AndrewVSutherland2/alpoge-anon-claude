@@ -163,7 +163,7 @@ section Cone
 variable {K : Type} [Field K] [CharZero K]
 
 theorem mvPolynomialNotMemCone (a : Fin 4 → K) (h0 : a 0 = 1) :
-    (X 0 : MvPolynomial (Fin ((coneImpl a h0).M + 1)) ℚ) ∉ (coneImpl a h0).ideal := fun h => by
+    (X 0 : MvPolynomial (Fin ((pointLocus a h0).M + 1)) ℚ) ∉ (pointLocus a h0).ideal := fun h => by
   change mvPolynomialInProof_676 a (X 0) = 0 at h
   rw [mvPolynomialAeval_46, aeval_X, h0, C_1, one_mul] at h
   exact X_ne_zero 0 h
@@ -180,8 +180,8 @@ theorem aevalCons {A : Type} [CommRing A] [Algebra ℚ A] (u : Fin 3 → A) (R :
   funext i
   refine Fin.cases ?_ (fun k => ?_) i <;> simp
 
-theorem encodeBoundEqElim (a : Fin 4 → K) (h0 : a 0 = 1) (hb : (X 0 : MvPolynomial (Fin ((coneImpl a h0).M + 1)) ℚ) ∉
-    (coneImpl a h0).ideal) (o : Option (Fin 4)) : mvPolynomialFrame a h0 (encodeBound (coneImpl a h0) (1 : ℚ) hb o) = o.elim 1 a := by
+theorem encodeBoundEqElim (a : Fin 4 → K) (h0 : a 0 = 1) (hb : (X 0 : MvPolynomial (Fin ((pointLocus a h0).M + 1)) ℚ) ∉
+    (pointLocus a h0).ideal) (o : Option (Fin 4)) : mvPolynomialFrame a h0 (encodeBound (pointLocus a h0) (1 : ℚ) hb o) = o.elim 1 a := by
   cases o with
   | none => exact (congrArg (mvPolynomialFrame a h0) (map_one _)).trans (map_one _)
   | some i => exact (coneIdentity_55 a h0 i 0 _).trans (by rw [h0, div_one]; rfl)

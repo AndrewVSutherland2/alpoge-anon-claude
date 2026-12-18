@@ -5,7 +5,7 @@ import P.EffectiveAbelianVarieties.ComputableAlgebraicNumbers.StarHyperfilter
 namespace ComputableAlgebraicNumbers
 
 theorem isSaturatedIffRange (p : ℕ) [Fact p.Prime] (φ : BaseIntNotPairCases) (v : ℕ → PadicAlgCl p) :
-    φ.IsSaturatedImpl p v ↔ φ.ValuationConditionConjCondition (Set.range (algebraMap ℚ_[p] (PadicAlgCl p)))
+    φ.Realize p v ↔ φ.ValuationConditionConjCondition (Set.range (algebraMap ℚ_[p] (PadicAlgCl p)))
       (Set.range fun x : ℤ_[p] => algebraMap ℚ_[p] (PadicAlgCl p) x) v := by
   induction φ generalizing v with
   | eq a b => rfl
@@ -20,7 +20,7 @@ theorem keyPrime : ComputablePredPrimeCondition := by
   classical
   obtain ⟨axImpl, h1, h2⟩ := computableIff
   have key : ∀ (p : ℕ) [Fact p.Prime] (φ : BaseIntNotPairCases), (∀ (Ω : Type) [Field Ω] (P O : Set Ω),
-      (∀ n v, (axImpl (p, n)).ValuationConditionConjCondition P O v) → φ.ValuationConditionConjCondition P O fun _ => 0) ↔ φ.IsSaturatedImpl p fun _ => 0 := by
+      (∀ n v, (axImpl (p, n)).ValuationConditionConjCondition P O v) → φ.ValuationConditionConjCondition P O fun _ => 0) ↔ φ.Realize p fun _ => 0 := by
     intro p _ φ
     rw [isSaturatedIffRange]
     refine ⟨fun h => h _ _ _ ((h2 p _ _ _).2 (rangeGtAlgebraMap p)), fun h Ω _ P O hm => ?_⟩
@@ -29,7 +29,7 @@ theorem keyPrime : ComputablePredPrimeCondition := by
     exact (a2 φ).2 ((iffH1H2 b1Impl a1 φ).1 ((b2Impl φ).1 h))
   have hp : ComputablePred fun x : ℕ × ℕ => x.1.Prime := affineHeightIdeal.computablePredGtPrime_2 Computable.fst
   have re : REPred fun x : ℕ × ℕ => ∃ (_ : Fact x.1.Prime) (φ : BaseIntNotPairCases),
-      φ.encodeBound_2 = x.2 ∧ φ.IsSaturatedImpl x.1 fun _ => 0 :=
+      φ.encodeBound_2 = x.2 ∧ φ.Realize x.1 fun _ => 0 :=
     (OptionToListOptionSomeIffTheory.rEPredGt hp.to_re (zeroGt_4 h1)).of_eq fun x =>
       ⟨fun ⟨a, φ, b, c⟩ => have : Fact x.1.Prime := ⟨a⟩; ⟨this, φ, b, (key _ φ).1 c⟩,
         fun ⟨a, φ, b, c⟩ => ⟨a.out, φ, b, (key _ φ).2 c⟩⟩

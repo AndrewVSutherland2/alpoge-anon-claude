@@ -1,12 +1,12 @@
-import P.ArithmeticVariants.GrowthSteps.ArithmeticVariantsCondition5
+import P.ArithmeticVariants.GrowthSteps.NumberFieldEtalePointTangentFrames3
 import P.ArithmeticVariants.GrowthSteps.InlUniv
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2
 open MvPolynomial NumberField AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.V.GrowthSteps.InverseInverseMulCancelRightTheory
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 open Arithmetic.V.GrowthSteps.EtaleVarsRenameTheory (elimIdentity_9)
-open Arithmetic.RelativeForm (RelativeInequalityAt)
+open Arithmetic.RelativeForm (EtalePointTangentFrames)
 
 private theorem aevalEqDerivation_7 {γ ι F : Type} [Field F] (c : γ → F) (y : ι → F)
     (P : MvPolynomial (γ ⊕ ι) ℤ) : aeval y (subst c P) = derivationInProof_2 c y P := by
@@ -18,7 +18,7 @@ private theorem aevalEqDerivation_7 {γ ι F : Type} [Field F] (c : γ → F) (y
     simp only [subst, map_mul, aeval_X, hp]
     rcases k with k | k <;> simp [derivationInProof_2]
 
-theorem inlUniv : NumberFieldRelativeInequalityAt_3 := by
+theorem inlUniv : NumberFieldEtalePointTangentFrames_3 := by
   intro F _ _ σ _ _ r 𝓛 c₀ x V A isIntegralInProof_181
   classical
   have hSubmoduleLeH : ∀ i, Sum.inl i ∈ Finset.univ.map (vEqAlgebraicIndependent 𝓛) ↔ i ∈ Finset.univ.map 𝓛.e := fun i => by
@@ -64,4 +64,4 @@ theorem inlUniv : NumberFieldRelativeInequalityAt_3 := by
   · exact congrFun hl l
   · exact congrFun hr l
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2

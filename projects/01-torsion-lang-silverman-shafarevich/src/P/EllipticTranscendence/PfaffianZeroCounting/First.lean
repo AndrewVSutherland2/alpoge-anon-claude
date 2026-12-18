@@ -21,16 +21,16 @@ omit [DecidableEq ι] in
 theorem aevalIff_8 {w : (ι → ℝ) → ι → ℝ} {K : Set (ι → ℝ)} (hK : IsCompact K) {C : NNReal} (h : LipschitzOnWith C w K)
     {τ : ℝ} (hτ : 0 < τ) (p : ι → ℝ) : ∃ γ : ℝ → ι → ℝ, γ 0 = p ∧
       ∀ t ∈ Icc (-τ) τ, ContinuousAt γ t ∧ (γ t ∈ K → HasDerivAt γ (w (γ t)) t) := by
-  obtain ⟨B, constantZeroImpl, hB⟩ := (hK.image_of_continuousOn h.continuousOn).isBounded.exists_pos_norm_le
+  obtain ⟨B, argumentInProof_141, hB⟩ := (hK.image_of_continuousOn h.continuousOn).isBounded.exists_pos_norm_le
   obtain ⟨u, h1, h2⟩ := h.extend_pi
   lift τ to NNReal using hτ.le
-  lift B to NNReal using constantZeroImpl.le
+  lift B to NNReal using argumentInProof_141.le
   obtain ⟨γ, h3, h4⟩ := IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt₀ (tmin := -(τ + 1)) (tmax := τ + 1)
     (f := fun _ x j => max (-B : ℝ) (min (B : ℝ) (u x j))) (t₀ := ⟨0, by constructor <;> linarith⟩) (x₀ := p)
     (a := B * (τ + 1)) (L := B) (K := 1 * C) ⟨fun _ _ => (LipschitzWith.of_dist_le_mul fun x y =>
       (dist_pi_le_iff (by positivity)).2 fun j => ((((LipschitzWith.eval j).comp h1).const_min _).const_max
         _).dist_le_mul x y).lipschitzOnWith, fun _ _ => continuousOn_const, fun _ _ x _ =>
-      (pi_norm_le_iff_of_nonneg constantZeroImpl.le).2 fun j => abs_le.2 ⟨le_max_left _ _, max_le (by linarith) (min_le_left _ _)⟩,
+      (pi_norm_le_iff_of_nonneg argumentInProof_141.le).2 fun j => abs_le.2 ⟨le_max_left _ _, max_le (by linarith) (min_le_left _ _)⟩,
       by simp⟩
   refine ⟨γ, h3, fun t ht => ?_⟩
   have a := (h4 t ⟨by linarith [ht.1], by linarith [ht.2]⟩).hasDerivAt
@@ -82,8 +82,8 @@ theorem subringContinuousOn : SubmoduleSubringCondition_2 := by
   have hK := Metric.isCompact_of_isClosed_isBounded (setOf_forall _ ▸ isClosed_iInter fun k =>
     isClosed_le continuous_const (hh k 0).continuous) (hO.subset sub)
   obtain ⟨C, hC⟩ := evalBoundInProof hvImpl (subringInProof_332 hvImpl hf) hK fun x a => hs x (sub a)
-  obtain ⟨B, constantZeroImpl, hB⟩ := (hK.image (hf 0).continuous).isBounded.exists_pos_norm_le
-  choose γ g0Impl g1 using aevalIff_8 hK hC (mul_pos three_pos constantZeroImpl)
+  obtain ⟨B, argumentInProof_141, hB⟩ := (hK.image (hf 0).continuous).isBounded.exists_pos_norm_le
+  choose γ g0Impl g1 using aevalIff_8 hK hC (mul_pos three_pos argumentInProof_141)
   obtain ⟨η, h1, h2, h3⟩ := (Measure.dense_of_ae ((eventually_all_finset P).2 fun p _ => eventually_all.2 fun k =>
     measure_eq_zero_iff_ae_notMem.1 (addHaar_image_eq_zero_of_det_fderivWithin_eq_zero volume
       (s := {t | HasDerivAt (h k ∘ γ p) 0 t}) (fun t a => a.hasFDerivAt.hasFDerivWithinAt)

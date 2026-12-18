@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.TowerConstants.TowerConstantsLamIdentity
 import P.AbcPolynomialMethod.TowerConstants.SizeHeight
 
 namespace Arithmetic.Flat
-open E E.LamIdentityAbcStatementCondition Arithmetic.AllDegreesForm.KeepKeepData
+open E E.ConstantTowerBounds Arithmetic.AllDegreesForm.KeepKeepData
 open SubIffFamCondition_2 (belowInProof_4)
 open TowerConstantsImpl (belowInProof_3)
 

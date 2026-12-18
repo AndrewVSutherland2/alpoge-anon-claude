@@ -51,7 +51,7 @@ theorem subgroupBound (G : TwoFamGenSymData m V p) (b : PbImpl s g Φ) (k : ∀ 
     rw [u, show constantCoeff.comp ψ = (T.ev (s • g • x) : T.R →+* ℂ) from RingHom.ext fun f => (k _).trans (b x f)]; exact gamIdentity_3 f _ t)
   obtain ⟨k, ⟨a, l, v⟩, r⟩ := c
   have z : ∀ i, σ (m.z i) = τ (Φ (m.z i)) * μ := fun i => (powIdentity_112 ψ μ (m.z1Impl i)).trans (by rw [pow_one]; rfl)
-  rw [show τ (Φ f) * μ ^ j = _ from (powIdentity_112 ψ μ d).symm.trans (intermediateFieldGt T m V p G a l _ I' τ' (hNeInProof v).1 r _ σ e f)]
+  rw [show τ (Φ f) * μ ^ j = _ from (powIdentity_112 ψ μ d).symm.trans (intermediateFieldGt T m V p G a l _ I' τ' (prodMemF_ne_zero_of_valuation_eq_one v).1 r _ σ e f)]
   have q := hasSubst_of_constantCoeff_zero (a := fun b => σ (m.z (I' b)) - C (T.ev (t • s • g • x) (m.z (I' b)))) fun b => by simp [e]
   exact ⟨fun y => (subringInProof_204 q fun i => subringInProof_93 (z _ ▸ y _) (subringMvPowerSeries_7 (k.1 _))).1 h,
     fun y => coeffPderivCoeffSubstMem q (fun i => sub_mem (z _ ▸ y _) (mvPowerSeriesSubringMem (k.1 _))) h⟩
@@ -119,10 +119,10 @@ theorem subringInProof_404 (ijImpl : ValuationSubringAevalCondition) (evalEqOne 
   have D1 : τ f * τ D ∈ subringMvPowerSeries_4 V _ := by
     rw [← map_mul, ← map_mul, ← map_neg] at y
     rw [← map_mul, injectiveInProof_4 y, map_neg, map_mul]; exact neg_mem (mul_mem (ijImpl _ (pow_mem (m.lamMembership V i) j)) (smImpl k'))
-  obtain ⟨P, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := (m.valuationBound_12.1 a).2
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136⟩ := (m.valuationBound_12.1 a).2
   have := NoZeroDivisors.to_isDomain (matrixInProof_9 T ℂ)
   refine evalEqOne V _ _ (τ (D ^ P.natDegree)) (by simp [D0Impl]) (fun a => ⟨(existsSubalgebraIsAlgebraic T m V p G x I τ c).1 r _ a, (existsSubalgebraIsAlgebraic T m V p G x I τ c).1 r _ a⟩) fun N => ?_
-  rw [← map_pow, ← Polynomial.aeval_X_pow (R := m.A V ⊤) f, ← Polynomial.aeval_modByMonic_eq_self_of_root (q := P) BinaryPolynomialImpl,
+  rw [← map_pow, ← Polynomial.aeval_X_pow (R := m.A V ⊤) f, ← Polynomial.aeval_modByMonic_eq_self_of_root (q := P) argumentInProof_136,
     Polynomial.aeval_eq_sum_range' (Nat.lt_succ_of_le (Polynomial.natDegree_modByMonic_le _ colIdentityMemValuationSubring)), map_sum, Finset.mul_sum]
   refine subringIffSubtype.2 (sum_mem fun a t => ?_)
   obtain ⟨a', t⟩ := Nat.exists_eq_add_of_le (Finset.mem_range_succ_iff.1 t)
@@ -138,7 +138,7 @@ theorem SubmoduleLiftCondition.primrecGtEncode (S : SubmoduleLiftCondition m V e
   choose N k using fun i => S.finrankEqSubmodule G normedFieldEqNorm (subEqZeroMatrixMembershipEq b (m.fMembership_2 i)) (F.mem i)
   refine ⟨∑ i, N i, fun i => ?_⟩
   obtain ⟨a, t⟩ := Nat.exists_eq_add_of_le' (Finset.single_le_sum (f := N) (fun _ _ => zero_le) (Finset.mem_univ i))
-  rw [t, pow_add, mul_assoc]; exact constantZeroImpl (mul_mem (pow_mem S.mem a) (k i))
+  rw [t, pow_add, mul_assoc]; exact mem_B_bot_of_mem_B (mul_mem (pow_mem S.mem a) (k i))
 theorem valuationIdentity_187 (d : T.matrixInProof_16 j f) (u : V.valuation t.1 = 1) : V.valuation (T.ev (t • x) f) = V.valuation (T.ev x f) := by
   rw [show T.ev (t • x) f = _ from d t x]; simp [u]
 
@@ -179,7 +179,7 @@ theorem matrixEqN (normedFieldEqNorm : cardOnePoint) (ge : SubfieldSubringCondit
     obtain ⟨_, ⟨_, _, γ, _, -, -, q, -, l, -⟩, -⟩ := k₀ 1 (one_mem _) (by simp)
     simpa using (B.1 _ q _ (inv_mem l)).2
   obtain ⟨e, S₀⟩ := (F₀.mulEqSubring G (logLeFinrank B logInProof_18).1 prodEvalIdentity (F₀.isIntegralAdjoin ge ijImpl G prodEvalIdentity)).totalDegreeEqAeval_2 F₀.valuationLtIsAlgebraic (subringMembership_14 t) inf_le_left
-  obtain ⟨_, ⟨η, η', γ, u, k, k', hConstantZeroMem, f, l, q, v, rfl⟩, e1⟩ := k₀ e (constantZeroImpl S₀.mem) S₀.one
+  obtain ⟨_, ⟨η, η', γ, u, k, k', hConstantZeroMem, f, l, q, v, rfl⟩, e1⟩ := k₀ e (mem_B_bot_of_mem_B S₀.mem) S₀.one
   obtain ⟨j, argInProof⟩ := S₀.dg
   rw [valuationIdentity_187 argInProof v] at e1
   obtain ⟨I', τ', c'⟩ := (ijImpl T m V p G _).1 f.1
@@ -214,7 +214,7 @@ theorem matrixEqN (normedFieldEqNorm : cardOnePoint) (ge : SubfieldSubringCondit
     rw [powIdentity_112 _ _ (matrixInProof_130 (m.z1Impl i)), pow_one, mul_comm] at this
     convert submoduleMembership_18.2 this using 2
     exact fIdentity_2 fun y => ((smulInvSmulMulIdentityEq _ _ (Φ' _)).trans (by rw [b', b, inv_inv, ← mul_smul (t * γ), q, mul_smul, ← T.mvPolynomialNeAeval, T.algebraicNumbersIdentity])).symm
-  obtain ⟨e₂, g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := transitionMapImpl (H := m.Γ ⊓ cjImpl δ m.Γ) inf_le_left (H _ (constantZeroImpl (pow_mem S₀.mem N))) (T.ev x : T.R →+* ℂ)
+  obtain ⟨e₂, g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := transitionMapImpl (H := m.Γ ⊓ cjImpl δ m.Γ) inf_le_left (H _ (mem_B_bot_of_mem_B (pow_mem S₀.mem N))) (T.ev x : T.R →+* ℂ)
     (fun _ => AlgebraicNumbersMatrixIntermediate.vMembership_2 c.1.1) (by simp [smulInvSmulMulIdentityEq, e1, -map_inv])
   obtain ⟨j₂, continuousLinearMapInProof⟩ := continuousLinearMapInProof _ (matrixInProof_130 (matrixInProof_130 (diagonalIdentity argInProof N)))
   have decayLog : ∀ i, e₂ * Φ (m.z i) ∈ m.B V (m.Γ ⊓ cjImpl δ m.Γ) := fun i => m.valuationBound_12.2 ⟨(subgroupRingAut _).mul_mem (m.valuationBound_12.1 g1).1 (subEqZeroMatrixMembershipEq b (m.fMembership_2 i)),

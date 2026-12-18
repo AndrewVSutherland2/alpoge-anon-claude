@@ -114,7 +114,7 @@ private theorem valueEqZero_2 {K F : Type} [Field K] [Field F] (z : PointImpl K 
   rw [PointImpl.val, dite_eq_left z.A.zero_mem]
   exact map_zero z.φ
 
-theorem logHeightLeFinrank_28 {G : ℕ → ℕ} (hR : LangImpl.NumberFieldPolynomialCondition G) {K : Type} [Field K] [CharZero K] {τ : Type}
+theorem logHeightLeFinrank_28 {G : ℕ → ℕ} (hR : PairHeightBounds.NumberFieldPolynomialCondition G) {K : Type} [Field K] [CharZero K] {τ : Type}
     [Fintype τ] {v : τ → K} (hvImpl : AlgebraicIndependent ℚ v) {m m' : ℕ} (hm : m + 1 ≤ m') {x : K}
     (hx : AlgOfSize m v x) {F : Type} [Field F] [NumberField F] (z : PointImpl K F) (hz : TendstoHeightPushCondition m' v z) :
     logHeight₁ (z.val x) ≤ G m * (finrank ℚ F + ∑ a, logHeight₁ (z.val (v a))) := by

@@ -8,7 +8,7 @@ public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 noncomputable section
 namespace Arithmetic.CompleteVarieties
 open AbcStatement NumberField Height Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl Arithmetic.V.SchemeSetting
-open LangCondition_3
+open PlaceLogJacobianBound
 
 private theorem algOfSize_4 {τ K : Type} [CommRing K] {g g' : ℕ} {y : τ → K} {x : K} (h : g ≤ g')
     (hx : AlgOfSize g y x) : AlgOfSize g' y x := by
@@ -37,7 +37,7 @@ private theorem boundBound_5 (hPL : NumberFieldPlaceCondition) {F : Type} [Field
   rw [he, (hl (factorial a) ⟨m, hm0⟩).2.1]
   exact le_mul_of_one_le_right (zero_le_one.trans (hl (factorial a) 1).1) (hl ⟨m, hm0⟩ 1).1
 
-theorem langCondition_20 : LangCondition_3 := by
+theorem langCondition_20 : PlaceLogJacobianBound := by
   intro hPL G G' liftInProof_39 hL hC hPdimT g P T s t b hP hT hs ht hb hF F _ _ z w hz hw
   have hG := liftInProof_39.1
   let E : FieldCharZeroCharZeroQuotData := { K := P.K, τ := Fin P.n, y := P.x ∘ T, indep := hP.2.1 }

@@ -9,10 +9,10 @@ namespace ArtinLSeries.RepresentationGalTheory
 open NumberField IsDedekindDomain
 
 theorem extendedRiemannHypothesis : NumberFieldDifferentiableCondition_3 :=
-  extendedRiemannHypothesis_2 DeductionImpl.mvPolynomialMatrix.discrIdentity ZeroFreeHalfPlane.all_regularizedZeta_zeroFree_rightOfHalf
+  extendedRiemannHypothesis_2 ClassFieldTheory.mvPolynomialMatrix.discrIdentity ZeroFreeHalfPlane.all_regularizedZeta_zeroFree_rightOfHalf
 
 theorem cardGalHaveISubgroup : NumberFieldIsGaloisCondition_32 :=
-  cardGal haveISubgroup DeductionImpl.mvPolynomialMatrix.normBoundInProof_14 DeductionImpl.mvPolynomialMatrix.discrIdentity DeductionImpl.mvPolynomialMatrix.infinitePlaceNormBound
+  cardGal haveISubgroup ClassFieldTheory.mvPolynomialMatrix.normBoundInProof_14 ClassFieldTheory.mvPolynomialMatrix.discrIdentity ClassFieldTheory.mvPolynomialMatrix.infinitePlaceNormBound
     ZeroFreeHalfPlane.all_regularizedZeta_zeroFree_rightOfHalf
 
 theorem heightOneSpectrumIsEulerFactor (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L]

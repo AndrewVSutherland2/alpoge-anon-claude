@@ -22,7 +22,7 @@ structure DomIntegralIdentityFinFaceData : Prop where
   schemeInProof_4 : Scheme.SubfieldValuationSubringCondition
   schemeInProof_9 : Scheme.NumberFieldSmoothCurveCondition_15
   schemeInProof_6 : Scheme.MvPolynomialFinrankCondition
-  towerImpl : Scheme.TowerConstantsImpl
+  common_extension : Scheme.CommonFrameOverQbar
   valuationConditionIff : Scheme.MatrixLinearIndependentCondition
   schemeInProof_11 : Scheme.FinitePlaceValuationSubringCondition
   schemeInProof_7 : Scheme.NumberFieldSmoothCurveCondition_5
@@ -56,7 +56,7 @@ theorem valDual (supportedInProof_2 : ValCondition_9) (valCondition_21 : ValCond
   have hPlace_8 : ArithmeticAbelianHeightsCondition_23 :=
     placeInProof_33 g.aevalEqAlgebraMap g.place g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_8 g.schemeInProof_3 g.schemeInProof_4 g.schemeInProof_9 hSchemeIdentity_4
   have hSchemeIdentity_3 : NumberFieldSmoothCurveCondition_31 := placeInProof_41 g.schemeInProof
-  have hBaseEqScheme : Base := baseInProof_25 g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.towerImpl
+  have hBaseEqScheme : Base := baseInProof_25 g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.common_extension
   have hSchemeIdentity_7 : FrameFinitePlaceCondition_5 := placeInProof_36 g.aevalEqAlgebraMap g.schemeInProof g.schemeInProof_5 g.valuationConditionIff g.schemeInProof_11
   have hSchemeIdentity_5 : EtaleCoordinatesCoordConstPrimesData := placeInProof_44 g.schemeInProof g.place
   have hPlaceIdentity_12 : DepMatrixCondition := arithmeticAbelianHeights_28 g.change g.place hPlaceIdentity_13 hPlace_8 hSchemeIdentity_5

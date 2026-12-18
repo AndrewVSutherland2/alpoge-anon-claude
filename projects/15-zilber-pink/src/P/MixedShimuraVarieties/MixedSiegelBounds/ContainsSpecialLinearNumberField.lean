@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.P
 open SiegelModularVarieties OptimalSubvarieties Matrix Complex MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht rtImpl sInfAlg submoduleField)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 attribute [local irreducible] SiegelOptimalBounds.E
@@ -28,7 +28,7 @@ theorem matrixCastNeZero {R' : ℕ} (h : repEqTop g r M R) (l : R ≤ R') : repE
 theorem leTransSubmodule {𝔲 : Sub r} {D : distLeAdd g r M 𝔲} {R' : ℕ} (h : MatrixPosCardBitsData D R) (l : R ≤ R') : MatrixPosCardBitsData D R' :=
   ⟨matrixCastNeZero h.1 l, h.2.1.trans l, fun i => (h.2.2.1 i).trans l, le_trans h.2.2.2 (Submodule.span_mono
     fun _ ⟨a, B, b, c⟩ => ⟨a, B, fun i j => (b i j).trans (Int.ofNat_le.2 l), c⟩)⟩
-theorem containsSpecialLinearLeR_2 {k : ℕ} (lv : subringInProof k g M) (h : repEqTop g r M R) : ContainsSpecialLinearImpl R ∧ M ≤ R :=
+theorem containsSpecialLinearLeR_2 {k : ℕ} (lv : subringInProof k g M) (h : repEqTop g r M R) : IsLarge R ∧ M ≤ R :=
   ⟨((subringInProof.factorialBound g).E k).mono (lv.le.trans ((SiegelOptimalBounds.rBound 95 M).trans h.1)), (SiegelOptimalBounds.rBound 95 M).trans h.1⟩
 
 theorem cardLePow_10 (h1 : M ≤ R) (h2 : g + r ≤ R) : Le 4 R (Fintype.card (elimAddCases g r M)) := by
@@ -41,25 +41,25 @@ theorem cardLePow_10 (h1 : M ≤ R) (h2 : g + r ≤ R) : Le 4 R (Fintype.card (e
 theorem aevalIdentityIdentity_85 (G : DomIntegralIdentityFinFaceData) {𝔲 : Sub r} {D : distLeAdd g r M 𝔲} (al : D.AlgImpl) {μ : ℕ}
     {𝒢 : Set (MvPolynomial (Fin μ ⊕ Fin D.n) ℤ)} (h : MatrixAttributeFromColsData R 𝒢) {a : Fin μ → ℂ} {σ : ℂ ≃+* ℂ} (s1 : ∀ i, σ (a i) = a i)
     (s2 : σ (mvPolynomialInProof_7 M) = mvPolynomialInProof_7 M) {p p' : Pt (g + r)} (c : F.ClosedConditionDimCondition_2 (detEqUniv g r) D.θ σ p p') (m : p ∈ ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a)
-    (matrixCons : ¬ D.ClosedConditionDimCondition (ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a) p) : D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p') = D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p) ∧ p' ∈ ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a ∧
+    (matrixCons : ¬ D.ClosedConditionDimCondition (ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a) p) : D.algDim (D.aevalIdentity_2 p') = D.algDim (D.aevalIdentity_2 p) ∧ p' ∈ ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a ∧
       ¬ D.ClosedConditionDimCondition (ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a) p' ∧ rtImpl (D.θ p') = fun i => σ (rtImpl (D.θ p) i) := by
   obtain ⟨j1Impl, j2Impl⟩ := ((G.f.subIff_5 _ _ _ D.θ D.𝒯 _ _ _ _ D.model al.1).2.2 σ s2).2 p p' c
   obtain ⟨hValuationSubringGtPowerSeries, hPowerSeriesGt⟩ := (j2Impl ((σ : ℂ →+* ℂ).eqLocusField (RingHom.id ℂ)) fun y h => h).2 _
     ((mvPolynomialCastRingHom_2 _ _ h le_rfl (K := (σ : ℂ →+* ℂ).eqLocusField (RingHom.id ℂ)) s1).nontrivialTensorProduct subset_rfl)
   exact ⟨j1Impl, hValuationSubringGtPowerSeries.1 m, fun k => matrixCons (hPowerSeriesGt k), (mulDivMulLeftEq c.2.2).trans (funext fun i => (map_div₀ σ _ _).symm)⟩
 
-theorem finrankEqSubmodule {U e : ℕ} {y X : ℝ} (hU : ContainsSpecialLinearImpl U) (hX : 2 ≤ X) (y0Impl : 0 ≤ y) (h : y ≤ U * X) (he : e ≤ U) :
+theorem finrankEqSubmodule {U e : ℕ} {y X : ℝ} (hU : IsLarge U) (hX : 2 ≤ X) (y0Impl : 0 ≤ y) (h : y ≤ U * X) (he : e ≤ U) :
     y ^ e ≤ (U * X) ^ U := (pow_le_pow_left₀ y0Impl h e).trans (pow_le_pow_right₀ (one_le_mul_of_one_le_of_one_le
       (Nat.one_le_cast.2 (le_trans (by norm_num) hU)) (by linarith)) he)
 
-theorem xLePow_19 {U : ℕ} (hU : ContainsSpecialLinearImpl U) {X x : ℝ} (hX : 2 ≤ X) (h : x ≤ U * (U * X) ^ U) : x ≤ X ^ E 1 U := by
+theorem xLePow_19 {U : ℕ} (hU : IsLarge U) {X x : ℝ} (hX : 2 ≤ X) (h : x ≤ U * (U * X) ^ U) : x ≤ X ^ E 1 U := by
   have u1 : (1 : ℝ) ≤ U := Nat.one_le_cast.2 (le_trans (by norm_num) hU)
   have w : 0 ≤ U * (U * X) ^ U := by positivity
   exact ackBound hU hX (by nlinarith [mul_le_mul_of_nonneg_right u1 w])
 
 def ContainsSpecialLinearNumberField (g r M s : ℕ) : Prop := ∀ 𝔲 (D : distLeAdd g r M 𝔲) R, MatrixPosCardBitsData D R → ∀ μ ≤ R,
   ∀ 𝒢 : Set (MvPolynomial (Fin μ ⊕ Fin D.n) ℤ), MatrixAttributeFromColsData R 𝒢 → ∀ a (d : ℕ) (t : ℝ), ∀ p ∈ ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a, 0 ≤ t →
-    CoeffWeightedHomogeneousComponent a t → matrixInProof_16 (Sum.elim a (rtImpl (D.θ p))) d → ¬ D.ClosedConditionDimCondition (ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a) p → D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p) < s →
+    CoeffWeightedHomogeneousComponent a t → matrixInProof_16 (Sum.elim a (rtImpl (D.θ p))) d → ¬ D.ClosedConditionDimCondition (ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a) p → D.algDim (D.aevalIdentity_2 p) < s →
     CoeffWeightedHomogeneousComponent (rtImpl (D.θ p)) ((d + t + 2) ^ E (600 * s) R)
 
 theorem polynomialIdentity_2 (H : filterInProof_5) (valuationLtOne : ContainsSpecialLinearCardCondition_3) (iso : ContainsSpecialLinearCardCondition_2) (cutExistsInjective : SubringMvPolynomialCondition_2) (isIntegralDistinct : SubringConditionMvPolynomial) (huFactorialBound : SubringSubCondition_6) (offInProof_3 : SubringLieCondition_5) (lv : subringInProof 9 g M) {s : ℕ}

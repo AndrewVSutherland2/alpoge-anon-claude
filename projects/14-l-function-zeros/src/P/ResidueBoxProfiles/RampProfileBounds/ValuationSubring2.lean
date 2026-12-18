@@ -14,23 +14,23 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.BoxNeZeroTheory
+namespace ArtinLSeries.ProductFamilyEstimates.BoxNeZeroTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {β : ℝ} {r : ℕ}
 
-theorem oneBound_71 (l : Fin (artinLSeriesCutOutInWeight β r + 1)) : artinLSeriesCutOutInWeight_4 β r l ≤ 1 := by
+theorem oneBound_71 (l : Fin (stepCount β r + 1)) : artinLSeriesCutOutInWeight_4 β r l ≤ 1 := by
   unfold artinLSeriesCutOutInWeight_4 artinLSeriesCutOutInWeight_2
-  rcases Nat.eq_zero_or_pos (artinLSeriesCutOutInWeight β r + 2 * r) with h | h
+  rcases Nat.eq_zero_or_pos (stepCount β r + 2 * r) with h | h
   · rw [h, Nat.cast_zero, div_zero]; exact zero_le_one
   · rw [div_le_one (by exact_mod_cast h)]
-    exact_mod_cast (show artinLSeriesCutOutInWeight β r - (l : ℕ) + r ≤ artinLSeriesCutOutInWeight β r + 2 * r by omega)
+    exact_mod_cast (show stepCount β r - (l : ℕ) + r ≤ stepCount β r + 2 * r by omega)
 
 theorem valuationSubringInProof_78 {Q : ℕ} [NeZero Q] (F : Φ × Fin (r + 1) → FamImpl w (ZMod Q))
     (X : MixedSampleSpace → SubringOrderExponentTestData Φ β r → ZMod Q) (hX : IsUniformLocal X) :
-    (valuationSubringInProof_9 (β := β) (FamImpl.productSubmodules F)).Y X =
-      (FamImpl.productSubmodules fun x : SubringOrderExponentTestData Φ β r => FamImpl.smul (artinLSeriesCutOutInWeight_4 β r x.2) (F x.1)).Y X := by
+    (valuationSubringInProof_9 (β := β) (FamImpl.pi F)).Y X =
+      (FamImpl.pi fun x : SubringOrderExponentTestData Φ β r => FamImpl.smul (artinLSeriesCutOutInWeight_4 β r x.2) (F x.1)).Y X := by
   classical
   obtain ⟨hU, hI⟩ := (iffCardSubmoduleIndep (E := fun x o => X o x)).1 hX
   obtain ⟨ℒ, coneInProof_45, hsub, -, -⟩ := matrixIdentity_183 hI
@@ -47,4 +47,4 @@ theorem valuationSubringInProof_78 {Q : ℕ} [NeZero Q] (F : Φ × Fin (r + 1) �
   rw [spanIdentity_35 coneInProof_45 _ hu]
   exact spanIdentity fun l _ => ZeroFreeHalfPlane.spanIdentity_3 _ _ _
 
-end ArtinLSeries.CutOutInWeightImpl.BoxNeZeroTheory
+end ArtinLSeries.ProductFamilyEstimates.BoxNeZeroTheory

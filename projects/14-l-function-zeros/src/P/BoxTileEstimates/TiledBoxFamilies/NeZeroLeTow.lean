@@ -12,7 +12,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
 public import P.GaloisReductionEstimates.EquivariantFamilies.SubmoduleMatrix2
 public import P.ResidueGeometry.UnipotentAveraging.DistBound
 public import P.ResidueGeometry.ScaleRegimes.DerivIdealSheafIteratePowLe
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 
 @[expose] public section
 

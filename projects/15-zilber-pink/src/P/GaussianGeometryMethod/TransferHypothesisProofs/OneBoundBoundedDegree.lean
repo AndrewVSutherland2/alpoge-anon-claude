@@ -34,7 +34,7 @@ theorem oneBoundBoundedDegree : HeightTransferCondition := by
     calc S.c₀ * S.ratFuncSubmodule * Real.log (2 * S.ratFuncSubmodule) ≤ S.c₀ * S.ratFuncSubmodule * (2 * S.ratFuncSubmodule) := by gcongr
       _ = S.lamBinEntropy := by rw [SubReadSurjReadData.lamBinEntropy]; ring
   have hLeTransIdentity_16 : 0 ≤ S.lamBinEntropy := by rw [SubReadSurjReadData.lamBinEntropy]; positivity
-  have hX : PrimePadicValNatCondition (fun ℓ => A.B.scalarColumnImage ℓ y y') (2 * S.TrdegOverCondition + S.lamBinEntropy) := arithmeticAllDegreesForm_51 hcol (by linarith)
+  have hX : PrimePadicValNatCondition (fun ℓ => A.B.localBoxSumDefect ℓ y y') (2 * S.TrdegOverCondition + S.lamBinEntropy) := arithmeticAllDegreesForm_51 hcol (by linarith)
   have hempty := hcol.2 ∅
   rw [Finset.sum_empty] at hempty
   refine ⟨by linarith, div_nonneg (by linarith) hη.le, ?_⟩

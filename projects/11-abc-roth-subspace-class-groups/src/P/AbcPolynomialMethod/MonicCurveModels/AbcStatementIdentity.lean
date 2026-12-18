@@ -100,7 +100,7 @@ private theorem liftEqH (H : (subringInProof_4 F)[X]) : lift F H = H := by
   have e : (MvPolynomial.map (algebraMap F F) : subringInProof_4 F →+* subringInProof_4 F) = RingHom.id _ :=
     RingHom.ext fun p => by rw [Algebra.algebraMap_self, MvPolynomial.map_id]; rfl
   simp only [lift, e, Polynomial.map_id]
-theorem abcStatementIdentity_4 [NumberField F] {N : ℕ} {G : MvPolynomial (Fin 3) F} (hH : G.IsHomogeneous N)
+theorem ht_div_le_or_exists_chart_root [NumberField F] {N : ℕ} {G : MvPolynomial (Fin 3) F} (hH : G.IsHomogeneous N)
     {u v : ℕ}
     (hu : u ≤ N) (hvImpl : v ≤ N) (hc : MvPolynomial.eval ![(u : F), 1, (v : F)] G ≠ 0) {P : Fin 3 → F}
     (hPG : MvPolynomial.eval P G = 0) {i j : Fin 3} (hi : P i ≠ 0) :

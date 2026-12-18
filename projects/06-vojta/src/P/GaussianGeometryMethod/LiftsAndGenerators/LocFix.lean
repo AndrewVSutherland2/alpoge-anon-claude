@@ -31,7 +31,7 @@ open SubmoduleLocCondition_4
 
 theorem locFix : HeightTransferCondition_19 := by
   intro K _ W Γ E x δ loc fix cardBound
-  have statement_eq_proof_type : ∀ a b : subgroupEquiv, moveVar a E = moveVar b E → a • x = b • x := fun a b e => by
+  have argumentInProof_159 : ∀ a b : subgroupEquiv, moveVar a E = moveVar b E → a • x = b • x := fun a b e => by
     have := fix (b⁻¹ * a) ((congrArg (moveVar b⁻¹) e).trans (eIdentity b E))
     rwa [mul_smul, inv_smul_eq_iff] at this
   have matrixInProof_15 : ∀ a b : subgroupEquiv, Indep (moveVar a E) (moveVar b E) → dist (b • x) (a • x) ≤ δ := fun a b h => by
@@ -56,11 +56,11 @@ theorem locFix : HeightTransferCondition_19 := by
     obtain ⟨γ, hγ⟩ := ResidueGeometry.conj' (h'.1.evalEqZero h'.2.1) (((loc.locInProof (g' * g)).evalEqZero loc).evalEqZero ((loc.locInProof g).evalEqZero (loc.locInProof g')))
       (allInjEq h' (h₂₁.locInProof g') h₂₁ (ResidueGeometry.ExportDependsOnTheory.locInProof_6 loc g'))
     have e₄ : γ • (g' * g) • x = (g' * g) • x :=
-      (mul_smul γ _ x).symm.trans (statement_eq_proof_type _ _ (funext fun ω => congrArg (·.1.1) (congrFun hγ ω)))
+      (mul_smul γ _ x).symm.trans (argumentInProof_159 _ _ (funext fun ω => congrArg (·.1.1) (congrFun hγ ω)))
     have e₃ : γ • g' • x = x :=
       (mul_smul γ _ x).symm.trans (fix _ (funext fun ω => congrArg (·.1.2) (congrFun hγ ω)))
-    have e₂ : γ • g • x = g • x := (mul_smul γ _ x).symm.trans (statement_eq_proof_type _ _ (funext fun ω => congrArg (·.2.1) (congrFun hγ ω)))
-    have e₁ : γ • x = g' • x := statement_eq_proof_type _ _ (funext fun ω => congrArg (·.2.2) (congrFun hγ ω))
+    have e₂ : γ • g • x = g • x := (mul_smul γ _ x).symm.trans (argumentInProof_159 _ _ (funext fun ω => congrArg (·.2.1) (congrFun hγ ω)))
+    have e₁ : γ • x = g' • x := argumentInProof_159 _ _ (funext fun ω => congrArg (·.2.2) (congrFun hγ ω))
     have box : ∀ (a : subgroupEquiv) (y z : W.M.F), a • (y ⊞₂ z) = a • y ⊞₂ a • z := W.subgroupEquivNatAbsEq_2
     have diag : dist (g' • x ⊞₂ g • x) (x ⊞₂ (g' * g) • x) = dist (x ⊞₂ g • x) (g' • x ⊞₂ (g' * g) • x) := by
       rw [← _root_.dist_smul γ (x ⊞₂ g • x), box, box, e₁, e₂, e₃, e₄]

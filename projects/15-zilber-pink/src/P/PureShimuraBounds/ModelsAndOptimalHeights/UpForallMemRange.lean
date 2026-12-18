@@ -9,7 +9,7 @@ open PureShimura MvPolynomial PureShimuraBounds.K PureShimuraBounds.AlgebraicNum
 variable {D : Dt} {r N k j : ℕ} {θ : Fin r → FrameMatrix D.L D.y₀ → ℂ} {Γ : Subgroup (memPts D.n)} {η : ℂ}
 
 attribute [local irreducible] A ackermannBound
-variable (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition) (n1 : SiegelModularVarieties.F.submoduleMatrix)
+variable (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition) (n1 : SiegelModularVarieties.F.submoduleMatrix)
 include lv fr isHomogeneousIdentity evalEqOne
 attribute [local instance] measureInProof_2 in
 theorem existsMemPtsIntermediateField {M s : ℕ} (M0 : 0 < M) (h' : Index D.L D.y₀ Γ s) : ∃ T : Finset (memPts D.n) × ℕ, intermediateFieldInProof_8 Γ T.1 T.2 (Closed D.L D.y₀ (Γ ⊓ D.subMembership M))
@@ -47,7 +47,7 @@ theorem existsMemPtsIntermediateField {M s : ℕ} (M0 : 0 < M) (h' : Index D.L D
       exact ⟨_, ⟨_, n _ (inv_mem g) s u, x, v, rfl⟩, by rw [mvPolynomialInProof_2.arithmeticActionIdentity, mvPolynomialInProof_2.arithmeticActionIdentity, inv_inv]; exact mvPolynomialInProof_2.arithmeticActionIdentity_2 γ⁻¹ _⟩))
       (congrArg (fixedFieldMemIcc N) v2)⟩
 include ho n1
-theorem zilberPinkHeightsEqToL (isUnitComap : SepSmulRightInjectiveTheory.SubringContainsSpecialLinear) {M s : ℕ} {ζ : ℂ} (smImpl : D.n ≤ s) (M0 : 0 < M) (ixImpl : Index D.L D.y₀ Γ s)
+theorem optimalHeights_of_modelBound (isUnitComap : SepSmulRightInjectiveTheory.SubringContainsSpecialLinear) {M s : ℕ} {ζ : ℂ} (smImpl : D.n ≤ s) (M0 : 0 < M) (ixImpl : Index D.L D.y₀ Γ s)
     (finsuppAntidiagIffDegree : ProjectiveModel D.L D.y₀ θ (Γ ⊓ D.subMembership M) (ackermannBound s) ζ) (valuationLePow : ModelBound D.L D.y₀ θ Γ ζ (towerBound D.n (ackermannBound (ackermannBound s))) (ackermannBound (ackermannBound s)))
     (eq : SubMembershipArithmeticAction_4 D.L D.y₀ θ M fun ω => ackermannBound (ω + ackermannBound s)) : OptimalHeights D.L D.y₀ θ Γ fun b => ackermannBound^[12] (b + s) := fun V c b z => by
   have v : Γ ≤ D.subMembership 1 := fun γ g => mvPolynomialInProof_2.subMembershipMembership lv (ixImpl.1 γ g)
@@ -80,14 +80,14 @@ theorem zilberPinkHeightsEqToL (isUnitComap : SepSmulRightInjectiveTheory.Subrin
       exact mul_eq_zero_of_right _ (h _ ⟨P, p, n, l, rfl⟩ F w)
   have zeroLocusGt : ∀ W, Closed D.L D.y₀ (Γ ⊓ D.subMembership M) W → ∃ 𝒢, W = ZsImpl D.X φ 𝒢 := fun W w =>
     let ⟨_, _, _, _, _, 𝒢, _, e⟩ := isUnitComap _ _ _ _ _ _ _ _ _ W finsuppAntidiagIffDegree le_rfl w; ⟨𝒢, e.trans (c1 𝒢)⟩
-  have zc : ∀ N a W, ContainsSpecialLinearImpl N → r ≤ N → a ≤ N → CutOutOverIntegers D.L D.y₀ θ a W → ∃ 𝒢, (∀ P ∈ 𝒢, matrixInProof_9 (A 3 N) P) ∧ W = ZsImpl D.X φ 𝒢 := by
+  have zc : ∀ N a W, IsLarge N → r ≤ N → a ≤ N → CutOutOverIntegers D.L D.y₀ θ a W → ∃ 𝒢, (∀ P ∈ 𝒢, matrixInProof_9 (A 3 N) P) ∧ W = ZsImpl D.X φ 𝒢 := by
     rintro N a _ B c l ⟨η, ⟨P, p⟩, 𝓔, x, rfl⟩
     choose Q q1Impl q2Impl using fun G : 𝓔 => matrixEqAeval_2 B c (NeIffEvalMvPolynomialTheory.AddRightCommCompHasStrictFDerivAtTheory.valuationSubringCardGt B p.1 (castLeSubmoduleCompletion p.2.1 l) p.2.2) (castLeSubmoduleCompletion (x _ G.2) l)
     exact ⟨range Q, forall_mem_range.2 q1Impl, Eq.trans (by simp only [forall_mem_range, q2Impl, Subtype.forall]) (c1 _)⟩
   have le := sBound_7
   have k1Impl : ackermannBound s ≤ ackermannBound (b + s) := matrixValuationSubring.mono le_add_self
   have k2Impl := matrixValuationSubring.mono k1Impl
-  have B : ContainsSpecialLinearImpl (ackermannBound (ackermannBound (b + s))) := bkImpl
+  have B : IsLarge (ackermannBound (ackermannBound (b + s))) := bkImpl
   have k3 : b + s ≤ ackermannBound (ackermannBound (b + s)) := (le _).trans (le _)
   have k4 := (le _).trans k2Impl
   have k5 : ∀ j, j ≤ 63 → A j (ackermannBound^[3] (ackermannBound (ackermannBound (b + s)))) ≤ ackermannBound^[12] (b + s) := fun j l =>
@@ -97,7 +97,7 @@ theorem zilberPinkHeightsEqToL (isUnitComap : SepSmulRightInjectiveTheory.Subrin
   have SubmoduleEvalCondition : ∀ j, j ≤ 18 → ackermannBound (A j R) ≤ ackermannBound^[3] R := fun j l => (matrixValuationSubring.mono (powBoundInProof_5 matrixValuationSubring (n := 2) l R)).trans (Function.iterate_succ_apply' ackermannBound 2 R).ge
   have IsDomainIsDiscreteValuationRing_3 : R ≤ ackermannBound^[3] R := (powIdentity_2 le_rfl).trans ((le _).trans (SubmoduleEvalCondition 0 (by decide)))
   generalize ackermannBound^[3] R = N at k5 SubmoduleEvalCondition IsDomainIsDiscreteValuationRing_3
-  have BN : ContainsSpecialLinearImpl N := B.trans IsDomainIsDiscreteValuationRing_3
+  have BN : IsLarge N := B.trans IsDomainIsDiscreteValuationRing_3
   have rR := finsuppAntidiagIffDegree.card.trans k4
   obtain ⟨P₀, z0, z1Impl, z2Impl⟩ := finsuppAntidiagIffDegree.alg
   obtain ⟨𝒱, v1, rfl⟩ := zc R b V B rR (by omega) z
@@ -175,6 +175,6 @@ theorem zilberPinkHeightsEqToL (isUnitComap : SepSmulRightInjectiveTheory.Subrin
     exact impOfNatLe this (addIdentity_4.le.trans (k5 19 (by decide)))
 theorem rootInProof_5 (isUnitComap : SepSmulRightInjectiveTheory.SubringContainsSpecialLinear) (h : ForAllDataCardCarrierCondition) : ModelHeightsWithEqns := fun n L J M s m smImpl M0 M3Impl l Γ ixImpl =>
   let ⟨r, θ, ζ, a, b, c⟩ := h n L J M s m smImpl M0 M3Impl l Γ ixImpl
-  ⟨r, θ, ζ, a, b, c, zilberPinkHeightsEqToL (D := ⟨n, L, J, m⟩) lv fr ho isHomogeneousIdentity evalEqOne n1 isUnitComap smImpl.1 M0 ixImpl a b c⟩
+  ⟨r, θ, ζ, a, b, c, optimalHeights_of_modelBound (D := ⟨n, L, J, m⟩) lv fr ho isHomogeneousIdentity evalEqOne n1 isUnitComap smImpl.1 M0 ixImpl a b c⟩
 
 end PureShimuraBounds.Q.H

@@ -21,6 +21,6 @@ def MvPolynomialNumberFieldCondition (r : ℕ) : Prop :=
             C * Real.log (2 * (Module.finrank ℚ K : ℝ)) ^ B *
               (1 + Real.log |((NumberField.discr K : ℤ) : ℝ)| / (Module.finrank ℚ K : ℝ))
 
-def ContainsSpecialLinearCondition_14 (de : ℕ) : Prop := 2 ≤ de → (∀ r, 16 ≤ r → MvPolynomialNumberFieldCondition r) → ContainsSpecialLinearImpl de
+def ContainsSpecialLinearCondition_14 (de : ℕ) : Prop := 2 ≤ de → (∀ r, 16 ≤ r → MvPolynomialNumberFieldCondition r) → ManySmallPointsBoundSize de
 
 end ProjectiveLineDynamics

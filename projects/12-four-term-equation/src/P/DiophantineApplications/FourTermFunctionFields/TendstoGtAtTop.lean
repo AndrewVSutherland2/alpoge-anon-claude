@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.Term2
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} {u : Fin 4 → F}
   {B : Set F} {T : (F → F) → (F → F) → Set F} {C : ValuationEvalCondition D B T}
@@ -76,7 +76,7 @@ theorem logHeightLeMul [IsAlgClosed K] [CharZero K] (s : LevelSeven.SubMatrixRel
       (by rw [primrecSuccIdentity t0 hLNonneg, hPrimrecSuccEqZero_10, (C.S _).hPrimrecSuccEqZero, add_zero]) (fun e m => ⟨(tm e _ _).1, (tm e _ _).1⟩) (fun x m c k => ?_)
       (fun e m c => r e m (notBallCountable e m c)) fun e c => r e 0 (c.subalgebraSubring 0)).resolve_right fun k => ?_).2
     · rcases h3 m with z | z
-      · simp only [z] at k ⊢; exact statement_eq_proof_type (k.elim id id)
+      · simp only [z] at k ⊢; exact valuation_sub_self_lt (k.elim id id)
       · have g := (hL x c).2.1
         rw [two, ← z] at g
         rw [Valuation.map_sub_swap]

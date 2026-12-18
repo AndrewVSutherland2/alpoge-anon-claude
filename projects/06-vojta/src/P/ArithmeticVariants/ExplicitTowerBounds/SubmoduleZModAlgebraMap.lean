@@ -3,7 +3,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.SubmoduleIdentity
 import P.ArithmeticVariants.ExplicitTowerBounds.SupportLeTotalDegree
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3
 open MvPolynomial NumberField Module Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.AllDegreesForm
 open Fintype (card)
 
@@ -129,4 +129,4 @@ theorem submoduleZModAlgebraMap : NumberFieldCardCondition_22 := by
       fun j => by rcases p k j with _ | α <;> simp [mul_assoc]
     rw [Finset.sum_congr rfl fun j _ => htermImpl j, hRadicalEqBy, aevalEqSupport_10, Finset.mul_sum]
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_3
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_3

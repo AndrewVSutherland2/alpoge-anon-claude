@@ -1,6 +1,6 @@
 import P.EffectiveAbelianVarieties.TraceHeightBounds.MonotoneFactorial
 
-namespace ExplicitAbelianVarieties.ClosedImpl
+namespace ExplicitAbelianVarieties.IterateBounds
 
 open Finset
 
@@ -143,7 +143,7 @@ theorem GenElimCondition.iterate {A : Type} {F : A → A} {P : ℕ → A → Pro
 class IterateClass (H : ℕ → ℕ) (C : ℕ → ℕ → ℕ) : Prop where
   le : ∀ n d, C n d ≤ H (n + d)
 
-instance (priority := 100) GenElimCondition.valueImpl {C : ℕ → ℕ → ℕ} [h : IterateClass H C] [GenElimCondition H s x i] [GenElimCondition H s y j] :
+instance (priority := 100) GenElimCondition.ofIterateClass {C : ℕ → ℕ → ℕ} [h : IterateClass H C] [GenElimCondition H s x i] [GenElimCondition H s y j] :
     GenElimCondition H s (C x y) (max i j + 1 + 1) := ⟨fun g => by
   rw [Function.iterate_succ_apply']
   exact (h.le x y).trans (g.1 ((GenElimCondition.add (x := x) (y := y)).le g))⟩
@@ -179,4 +179,4 @@ theorem IterateClass.bound {e : ℕ → ℕ → ℕ} [IterateClass H e] (g : Val
       unfold IsLeftHeightTheory.polynomialIdentity_2
       exact .lamInProof_2 inferInstance (by decide)⟩
 
-end ExplicitAbelianVarieties.ClosedImpl
+end ExplicitAbelianVarieties.IterateBounds

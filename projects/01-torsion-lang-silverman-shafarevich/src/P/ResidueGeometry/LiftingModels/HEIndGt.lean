@@ -61,7 +61,7 @@ theorem addIdentity_142 {φ : Γ →+ Δ} (hφ : Function.Surjective φ) {χ : �
     rw [← (entropyFiltration_pair_and_orthogonal_of_indep (high.mono (fun _ _ e => e) fun _ _ e => low _ _ (relativeInequalityAt_6 _ _ e))).1]
     exact leAntisymmSetoidBoundEq (fun _ _ e => bij.1 e) fun _ _ e => congrArg (fun x => (ψ x, φ x)) e
   have ind := (indepInProof_20 hE.computableGt bij (hE.pEqZero.symm.mono (fun _ _ e => congrArg χ e) fun _ _ e => e)).2
-  have zMemF := (submoduleMatrixIsClosed _).1.smul c _ ((submoduleMatrix_3 (W := W) (ind.2.1.rootSharpMordellConjecture low)).mono low)
+  have zMemF := (submoduleMatrixIsClosed _).1.smul c _ ((submoduleMatrix_3 (W := W) (ind.2.1.of_isDeterminedBy low)).mono low)
   have hSubmoduleMatrixEqMono_11 : IsFixedByStabilizer (pairVariables (χ ∘ E') (φ ∘ E)) y := hy.mono fun _ _ e => congrArg Prod.fst e
   have fix := (submoduleMatrixIsClosed _).1.box _ zMemF _ hSubmoduleMatrixEqMono_11
   have topInProof_2 := (matrixCondition (W := W) high.1).smul c

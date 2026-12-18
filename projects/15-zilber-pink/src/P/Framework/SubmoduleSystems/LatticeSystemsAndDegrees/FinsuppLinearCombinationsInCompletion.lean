@@ -28,7 +28,7 @@ inductive SubsemiringDepNegStepMoveCases (A : ArithmeticGaussianGeometry) : (sub
         (A.globalImageDefect g S - FiniteMassSubmoduleSystem.rank S * Real.log (maxEntryNatAbs g) - logRowSupportCost g)
   | cut {ι κ : Type} [Fintype ι] [Fintype κ] {S : A.M.Sub (ι ⊕ κ)} (h : A.IsStepGenerated S) :
       SubsemiringDepNegStepMoveCases A
-        (mvPolynomialIdentity (idealInclusion (flat S) (comapSubmoduleSub _ h)) + mvPolynomialIdentity (idealInclusion (firstProjection S) (subInProof_16 _ h))
+        (mvPolynomialIdentity (idealInclusion (flat S) (comapSub _ h)) + mvPolynomialIdentity (idealInclusion (firstProjection S) (subInProof_16 _ h))
           - mvPolynomialIdentity (idealInclusion S h))
         (A.globalImageDefect (projLeftMatrix ι κ) S - Fintype.card (ι ⊕ κ) * Real.log 2)
 
@@ -139,7 +139,7 @@ theorem matrixCondition_57 (a : subsemiringDep A) : MatrixCondition_64 (mvPolyno
     · simpa only [add_neg_cancel_right] using
         e.add (SubsemiringDepNegStepMoveCases.neg (idealInclusion (firstProjection S) (subInProof_16 _ hS))).matrixCondition_46
     · simpa only [add_neg_cancel_comm] using
-        e.add (SubsemiringDepNegStepMoveCases.neg (idealInclusion (flat S) (comapSubmoduleSub _ hS))).matrixCondition_46
+        e.add (SubsemiringDepNegStepMoveCases.neg (idealInclusion (flat S) (comapSub _ hS))).matrixCondition_46
 
 theorem aevalIdentity_30 (A : ArithmeticGaussianGeometry) : ∃ f : subsemiringDep A → ℝ, (∀ (g : renamingGroup MixedAlphabetIndex) a, f (g • a) = f a) ∧
     ∃ φ : (subsemiringDep A →₀ ℤ) →+ ℝ, (∀ a, φ (mvPolynomialIdentity a) = f a) ∧ ∀ c γ, SubsemiringDepNegStepMoveCases A c γ → γ ≤ φ c := by

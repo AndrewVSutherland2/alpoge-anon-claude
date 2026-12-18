@@ -13,7 +13,7 @@ import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl
+namespace ArtinLSeries.ProfileConeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
@@ -217,4 +217,4 @@ theorem idealInclusionHrowsGt (hW : ZeroFreeHalfPlane.IooCondition) (hpr : r < p
   unfold existsDetNatAbs
   rw [hlab]
 
-end ArtinLSeries.IsSaturatedImpl
+end ArtinLSeries.ProfileConeEstimates

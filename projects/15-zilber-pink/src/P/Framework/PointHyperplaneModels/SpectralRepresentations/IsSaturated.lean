@@ -26,7 +26,7 @@ theorem SatCondition.mono {θ σ θ' σ' : ℝ≥0} (h : SatCondition P R θ σ)
   intro G c hG hPG
   nlinarith [h G c hG hPG, hPG.valueNonneg_57, (mulIdentityPowEqZeroIff hG).symm.valueNonneg_57,
     NNReal.coe_le_coe.2 hθ, NNReal.coe_le_coe.2 hσ]
-def IsSaturatedImpl (P R : PointHyperplaneModel a) : Prop :=
+def HasExtremalCompanions (P R : PointHyperplaneModel a) : Prop :=
   ∀ s t : ℚ≥0, ∃ Y Q : PointHyperplaneModel a,
     IsBoxSum ((s : ℝ≥0) • P) ((t : ℝ≥0) • R) Y ∧ ExpSymCondition Y Q ∧ Compatible P Q ∧ Compatible R Q
 variable [IsAlgClosed K] (hM : M.mass = 1)
@@ -105,7 +105,7 @@ theorem submonoidLePow {ε θ σ t : ℝ≥0} (hR : R.IsStarExtremal) (h : Compa
   rw [iR, logMvPolynomial, iY] at hb
   refine le_of_mul_le_mul_left ?_ (by positivity : (0 : ℝ) < (p + 1) * ε)
   nlinarith [mul_le_mul_of_nonneg_left hD (by positivity : (0 : ℝ) ≤ 2 * (p + 1) * ε), hb, hRS]
-theorem linarSmulGe {θ σ : ℚ≥0} (hR : R.IsStarExtremal) (h : Compatible P R) (sat : IsSaturatedImpl P R)
+theorem linarSmulGe {θ σ : ℚ≥0} (hR : R.IsStarExtremal) (h : Compatible P R) (sat : HasExtremalCompanions P R)
     (hle : Le ((θ : ℝ≥0) • P) R) (hd : SatCondition P R θ σ) : Le ((θ : ℝ≥0) • P) ((σ : ℝ≥0) • R) := by
   set C : ℝ := (2 + (p + 1) / 2) * ((σ : ℝ≥0) ^ 2 * pairing R R - 2 * (σ : ℝ≥0) * (θ : ℝ≥0) * pairing P R +
     (θ : ℝ≥0) ^ 2 * pairing P P)
@@ -134,7 +134,7 @@ theorem linarSmulGe {θ σ : ℚ≥0} (hR : R.IsStarExtremal) (h : Compatible P 
   refine linar hle (h.smul _ _) (xIdentitySmul R.topConstSmul _) ?_
   rw [submonoidIdentity, mulIdentity_49, mulIdentity_49]
   nlinarith
-theorem existsTopBound (hR : R.IsStarExtremal) (hP : P.IsStarExtremal) (h : Compatible P R) (sat : IsSaturatedImpl P R) {θ : ℝ≥0}
+theorem existsTopBound (hR : R.IsStarExtremal) (hP : P.IsStarExtremal) (h : Compatible P R) (sat : HasExtremalCompanions P R) {θ : ℝ≥0}
     (hθ : 1 < p * θ) (hIcoMembership : θ < 1) (hle : Le (θ • P) R) : ∃ θ' > θ, Le (θ' • P) R := by
   have h2 : 2 - p * θ < 1 := by
     rcases le_total ((p : ℝ≥0) * θ) 2 with h' | h'
@@ -159,7 +159,7 @@ theorem tendstoAtTop_16 (h : Compatible P R) {u : ℕ → ℝ≥0} {θ : ℝ≥0
     ⟨(RadialMetricAction.continuousGe.tendsto (θ, P.f 0)).comp (hu.prodMk_nhds tendsto_const_nhds),
       (RadialMetricAction.continuousGe.tendsto (θ, P.h 0)).comp (hu.prodMk_nhds tendsto_const_nhds)⟩
     ⟨tendsto_const_nhds, tendsto_const_nhds⟩
-theorem downActSmul (hR : R.IsStarExtremal) (hP : P.IsStarExtremal) (h : Compatible P R) (sat : IsSaturatedImpl P R) {θ : ℝ≥0}
+theorem downActSmul (hR : R.IsStarExtremal) (hP : P.IsStarExtremal) (h : Compatible P R) (sat : HasExtremalCompanions P R) {θ : ℝ≥0}
     (hθ : 1 < p * θ) (hle : Le (θ • P) R) : Le P R := by
   rcases le_or_gt 1 θ with h1 | h1
   · exact (by simpa only [PointHyperplaneModel.xIdentity_5] using actSmul P h1 : Le P (θ • P)).trans hle h

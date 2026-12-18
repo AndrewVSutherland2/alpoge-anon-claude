@@ -220,7 +220,7 @@ theorem pullIsSaturated (Λ : Frobenius K) (h : a.IsSaturated) : (a.pull Λ.q).I
   intro α β e hαβ
   have hq := Λ.q_pos
   have hm : (a.pull Λ.q).FamIsSaturatedCondition := pullInProof_11 hq (mkEqZeroBotLe h)
-  refine le_antisymm ?_ (comapSubmoduleIff_3.1 (hm α β e))
+  refine le_antisymm ?_ (comapIff_3.1 (hm α β e))
   have hl := natDegreeLeOne α β
   have hT : polyMulMatrix ((C α * X + C β) ^ (Λ.q - 1)) (e + 1) (e + Λ.q) * linearMulMatrix α β e =
       polyMulMatrix (expand K Λ.q (C (Λ.φ α) * X + C (Λ.φ β))) e (e + Λ.q) := by
@@ -228,7 +228,7 @@ theorem pullIsSaturated (Λ : Frobenius K) (h : a.IsSaturated) : (a.pull Λ.q).I
         pow_sub_one_mul hq.ne', powEqExpand]
   refine le_trans ?_ (pullBound_5 hq (FamDegNatDegreeTruncData.natDegreeNeEval h (valueNeZero_107 Λ hαβ)) e)
   rw [← hT, ← comapEqV]
-  refine monotoneSetoid _ (comapSubmoduleIff_3.1 (eqZeroOrPosSubsingletonLe hm fun j hj => ?_))
+  refine monotoneSetoid _ (comapIff_3.1 (eqZeroOrPosSubsingletonLe hm fun j hj => ?_))
   have := natDegree_pow_le_of_le (Λ.q - 1) hl
   omega
 

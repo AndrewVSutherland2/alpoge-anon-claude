@@ -27,7 +27,7 @@ theorem lamInProof_33 {A : ArithmeticGaussianGeometry} {lam : ℕ → ℕ} {c c'
     A.SubmoduleSubmoduleConditionCondition_2 lam c' y :=
   fun J => ⟨(h J).1, topLeIffAnti (h J).2 (Nat.mul_le_mul_right _ hc)⟩
 
-theorem lamGt_11 {A : ArithmeticGaussianGeometry} {lam : ℕ → ℕ} {c : ℕ} {y : ℕ → A.M.F} (h : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (g : ProjectiveVarietiesImpl) :
+theorem lamGt_11 {A : ArithmeticGaussianGeometry} {lam : ℕ → ℕ} {c : ℕ} {y : ℕ → A.M.F} (h : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (g : RenamingSeq) :
     A.SubmoduleSubmoduleConditionCondition_2 lam c fun i => A.toGaussianGeometry.actFiltration (g i) (y i) :=
   fun J => ⟨(h J).1.valuationStrictBound _, mapTopMapBot (h J).2 (g J)⟩
 end T2SpaceCeilNatCastTheory
@@ -62,11 +62,11 @@ theorem InlCondition.lamIdentity_17 {x : S.filterInProof_6} {y : ℕ → S.A.M.F
     calc (ρ i : ℝ) ≤ c * S.lam i := by exact_mod_cast hρ i
       _ ≤ c * (S.lam i : ℝ) ^ 2 := by gcongr; nlinarith
       _ ≤ c * |R.J i ^ (1 / 10 : ℝ)| := by gcongr; exact hi.1.trans (le_abs_self _)
-  obtain ⟨y', adm, lab, statement_eq_proof_type⟩ :=
+  obtain ⟨y', adm, lab, argumentInProof_159⟩ :=
     S.supportMonomialIdentity y ρ (hy.mono fun i hi => ⟨h.1.fin i, hi⟩) factorialBound h.1.mean h.1.height
   refine ⟨y', h.rootFilter adm ?_, lab,
-    fun i => ⟨adm.fin i, T2SpaceCeilNatCastTheory.topLeIffAnti (lab i) (hρ i)⟩, statement_eq_proof_type⟩
-  exact tendsto_const_nhds.congr' (statement_eq_proof_type.mono fun i hi => by simp only [hi, dist_self, zero_div])
+    fun i => ⟨adm.fin i, T2SpaceCeilNatCastTheory.topLeIffAnti (lab i) (hρ i)⟩, argumentInProof_159⟩
+  exact tendsto_const_nhds.congr' (argumentInProof_159.mono fun i hi => by simp only [hi, dist_self, zero_div])
 
 theorem lamIdentity_37 {a : ℝ≥0} {x : S.X} (hx : x ∈ S.isBoundedAtImInftyGtModularForm a) :
     ∃ y, S.InlCondition y x.1 ∧ S.ht y = S.D x ∧ S.A.SubmoduleSubmoduleConditionCondition_2 S.lam ⌈(a : ℝ)⌉₊ y := by
@@ -106,7 +106,7 @@ theorem continuousExtOnEq_2 {Y : Type*} [TopologicalSpace Y] [T2Space Y] {f g : 
     exact h p.1 p.2 c y y' ry hHyLamIdentity subIsSymm isSymmInProof_35
   exact congrFun (Continuous.ext_on (S.denseInProof_11.prod S.denseInProof_11) hf hg eq) (x, z)
 
-theorem isometryGt (g : ProjectiveVarietiesImpl) : Isometry fun x : S.X => g • x := by
+theorem isometryGt (g : RenamingSeq) : Isometry fun x : S.X => g • x := by
   refine Isometry.of_dist_eq fun x z => ?_
   show dist (S.filterInProof_13 g x.1) (S.filterInProof_13 g z.1) = dist x.1 z.1
   refine tendsto_nhds_unique (((S.inlConditionRep x).valuationStrictBound g).1.tendstoGtDist ((S.inlConditionRep z).valuationStrictBound g).1)

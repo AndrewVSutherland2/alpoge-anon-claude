@@ -13,8 +13,8 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory.HconeSysTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory.HconeSysTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 namespace LeDivSelfNonemptyOfSumNeZeroTheory
 
@@ -80,8 +80,8 @@ theorem measurableCondition_3 (n : ℕ) : MeasurableCondition n (0 : ℕ → ℝ
   ⟨fun _ => measurable_const, ⟨0, fun _ _ => le_rfl⟩, fun _ _ => le_rfl, fun _ _ => rfl⟩
 
 theorem coneEqZero_4 (finsuppStrictBound : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (n : ℕ) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)}
-    (hE : IsUniformLocal E) : finsuppStrictBound.coneImpl P n 0 E = 0 := by
-  unfold ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl
+    (hE : IsUniformLocal E) : finsuppStrictBound.localDigitFiltration P n 0 E = 0 := by
+  unfold ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration
   split_ifs with h7
   · have h := ZeroFreeHalfPlane.Cone.matrixMatrixMembershipMem (finsuppStrictBound.sys P h7) (measurableCondition_3 n) 0 hE
     rw [zero_smul] at h
@@ -106,13 +106,13 @@ end LeDivSelfNonemptyOfSumNeZeroTheory
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
 open Classical in
-theorem zModGt_59 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+theorem zModGt_59 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
     {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (inrInProof_2 : Finset (ν × (L ≃ₐ[ℚ] L))) (ha0 : ∀ i ∉ inrInProof_2, a i = 0)
-    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (AlgebraicNumbersImpl i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) (γ : ν)
-    {X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hX : IsUniformLocal X) :
+    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (argumentInProof_130 i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) (γ : ν)
+    {X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hX : IsUniformLocal X) :
     ∃ P ∈ sc.ω.S, ∃ E : (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (fun o τ' => E τ' o) ∧
       |radius (w.spanUniv_11 inrInProof_2 J γ X) - radius (boxSum (Finset.univ.filter fun τ' => (γ, τ') ∈ inrInProof_2)
-        fun τ' => w.derivationInProof.coneImpl P sc.n (a (γ, τ')) (E τ'))| ≤
+        fun τ' => w.derivationInProof.localDigitFiltration P sc.n (a (γ, τ')) (E τ'))| ≤
         100 * (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) * sc.e * sc.T := by
   have he0 := sc.valuePos
   have hTBound_2 := sc.tEqLeSelfPowLe
@@ -159,11 +159,11 @@ theorem zModGt_59 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNu
   have hSqrtBound_2 : 1 ≤ sc.Y ^ sc.n := one_le_pow₀ (by linarith)
   have submoduleZMod_124 := (J ⟨(γ, τ₀), h₀⟩).hat
   have logInProof_150 := (J ⟨(γ, τ₀), h₀⟩).hCardBound
-  have hq0Impl : (0 : ℝ) ≤ (AlgebraicNumbersImpl γ : ℝ) := Nat.cast_nonneg _
-  have realInProof_66 : (8 : ℝ) ≤ (AlgebraicNumbersImpl γ : ℝ) := by
+  have hq0Impl : (0 : ℝ) ≤ (argumentInProof_130 γ : ℝ) := Nat.cast_nonneg _
+  have realInProof_66 : (8 : ℝ) ≤ (argumentInProof_130 γ : ℝ) := by
     have : 10 ≤ 10 * (Fintype.card w.D : ℝ) * sc.Y ^ sc.n := by nlinarith
     nlinarith
-  have hLogIdentity_3 : 2 ≤ Real.log (AlgebraicNumbersImpl γ : ℝ) := by
+  have hLogIdentity_3 : 2 ≤ Real.log (argumentInProof_130 γ : ℝ) := by
     rw [Real.le_log_iff_exp_le (by linarith)]
     have h := Real.exp_one_lt_d9
     have h' : Real.exp 2 = Real.exp 1 * Real.exp 1 := by rw [← Real.exp_add]; norm_num
@@ -193,7 +193,7 @@ theorem zModGt_59 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNu
   have hn : ∀ τ' ∈ (Finset.univ.filter fun τ' => (γ, τ') ∈ inrInProof_2), sc.ω.EvalGtNcardCondition sc.e fun P =>
       ∀ h : (γ, τ') ∈ inrInProof_2, ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
         w.DigitsCondition P sc.n sc.τ E (fun o => lieLeNorm (w.linearIndependentMemSubmodule τ') (X o)) →
-          dist (w.polynomialIdentity P ((J ⟨(γ, τ'), h⟩).Y X)) (w.derivationInProof.coneImpl P sc.n (a (γ, τ')) E) ≤ sc.e := by
+          dist (w.polynomialIdentity P ((J ⟨(γ, τ'), h⟩).Y X)) (w.derivationInProof.localDigitFiltration P sc.n (a (γ, τ')) E) ≤ sc.e := by
     intro τ' hτ'
     have h := (Finset.mem_filter.1 hτ').2
     exact TotalDegreeRegularCondition.EvalGtNcardCondition.mono _ ((J ⟨(γ, τ'), h⟩).names X hX) le_rfl fun P _ hP _ E hE => hP E hE
@@ -210,17 +210,17 @@ theorem zModGt_59 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNu
   have hMemCoeIdentity : P ∈ w.submoduleAddSubmonoid := hω (Finset.mem_coe.2 errInProof_14)
   have hPY : ((P : ℕ) : ℝ) ≤ sc.Y := (sc.existsComputableEffectiveCase P errInProof_14).2
   have hPowEqPowLePowLeft_13 : ((P : ℕ) : ℝ) ^ sc.n ≤ sc.Y ^ sc.n := pow_le_pow_left₀ (Nat.cast_nonneg _) hPY _
-  have hYDvdQ : 10 * (Fintype.card w.D : ℝ) * sc.Y ^ sc.n ≤ (AlgebraicNumbersImpl γ : ℝ) / 10 := by nlinarith
-  have hPQ : (P : ℕ) ^ sc.n ≤ AlgebraicNumbersImpl γ := by
-    have : (((P : ℕ) ^ sc.n : ℕ) : ℝ) ≤ (AlgebraicNumbersImpl γ : ℝ) := by push_cast; nlinarith
+  have hYDvdQ : 10 * (Fintype.card w.D : ℝ) * sc.Y ^ sc.n ≤ (argumentInProof_130 γ : ℝ) / 10 := by nlinarith
+  have hPQ : (P : ℕ) ^ sc.n ≤ argumentInProof_130 γ := by
+    have : (((P : ℕ) ^ sc.n : ℕ) : ℝ) ≤ (argumentInProof_130 γ : ℝ) := by push_cast; nlinarith
     exact_mod_cast this
-  have hCastPosIdentity : (0 : ℝ) < (AlgebraicNumbersImpl γ : ℝ) := by linarith
-  have hErrBound : (Fintype.card w.D : ℝ) * (((P : ℕ) ^ sc.n : ℕ) : ℝ) / (AlgebraicNumbersImpl γ : ℝ) ≤ sc.τ := by
+  have hCastPosIdentity : (0 : ℝ) < (argumentInProof_130 γ : ℝ) := by linarith
+  have hErrBound : (Fintype.card w.D : ℝ) * (((P : ℕ) ^ sc.n : ℕ) : ℝ) / (argumentInProof_130 γ : ℝ) ≤ sc.τ := by
     rw [div_le_iff₀ hCastPosIdentity]; push_cast
     have h1 : (Fintype.card w.D : ℝ) * ((P : ℕ) : ℝ) ^ sc.n ≤ (Fintype.card w.D : ℝ) * sc.Y ^ sc.n :=
       mul_le_mul_of_nonneg_left hPowEqPowLePowLeft_13 (by linarith)
     nlinarith
-  obtain ⟨optionInProof_2, idealSpan_49⟩ := w.zModGt_4 hMemCoeIdentity sc.n (q := fun _ : Unit => AlgebraicNumbersImpl γ) (AlgebraicNumbersImpl γ) hPQ (fun _ => le_rfl)
+  obtain ⟨optionInProof_2, idealSpan_49⟩ := w.zModGt_4 hMemCoeIdentity sc.n (q := fun _ : Unit => argumentInProof_130 γ) (argumentInProof_130 γ) hPQ (fun _ => le_rfl)
     (fun _ => X) (CoeUnionPrimesTheory.submoduleIndepEquivGt_2 hX)
   let E : (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n) := fun τ' => optionInProof_2 ((), τ')
   have hbij : Function.Bijective fun (g : Unit × (L ≃ₐ[ℚ] L) → ZMod ((P : ℕ) ^ sc.n)) (τ' : L ≃ₐ[ℚ] L) =>
@@ -239,7 +239,7 @@ theorem zModGt_59 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNu
     have h := idealSpan_49.2 () τ'
     simp only [← w.toExtOneSmulEq] at h
     exact h.trans hErrBound
-  have htermImpl : ∀ τ', dist (w.polynomialIdentity P (x τ')) (w.derivationInProof.coneImpl P sc.n (a (γ, τ')) (E τ')) ≤ sc.e := by
+  have htermImpl : ∀ τ', dist (w.polynomialIdentity P (x τ')) (w.derivationInProof.localDigitFiltration P sc.n (a (γ, τ')) (E τ')) ≤ sc.e := by
     intro τ'
     by_cases h : (γ, τ') ∈ inrInProof_2
     · simp only [x, dif_pos h]
@@ -248,7 +248,7 @@ theorem zModGt_59 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNu
       rw [LeDivSelfNonemptyOfSumNeZeroTheory.coneEqZero_4 w.derivationInProof P sc.n (hPeriodicIdentity τ')]
       exact (le_of_eq (dist_self _)).trans he0.le
   have hsum : dist (boxSum Finset.univ fun τ' => w.polynomialIdentity P (x τ'))
-      (boxSum Finset.univ fun τ' => w.derivationInProof.coneImpl P sc.n (a (γ, τ')) (E τ')) ≤ Fintype.card w.D * sc.e := by
+      (boxSum Finset.univ fun τ' => w.derivationInProof.localDigitFiltration P sc.n (a (γ, τ')) (E τ')) ≤ Fintype.card w.D * sc.e := by
     refine (distBound_7 _ _ _).trans ?_
     calc _ ≤ ∑ rangeIoi_17 : L ≃ₐ[ℚ] L, sc.e := Finset.sum_le_sum fun τ' _ => htermImpl τ'
       _ = Fintype.card w.D * sc.e := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hOrderOfEqCard]
@@ -264,8 +264,8 @@ theorem zModGt_59 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNu
     by_contra hl
     exact hne' (ha0 _ hl)
   have hcone : (boxSum (Finset.univ.filter fun τ' => (γ, τ') ∈ inrInProof_2)
-      fun τ' => w.derivationInProof.coneImpl P sc.n (a (γ, τ')) (E τ')) =
-      boxSum Finset.univ fun τ' => w.derivationInProof.coneImpl P sc.n (a (γ, τ')) (E τ') :=
+      fun τ' => w.derivationInProof.localDigitFiltration P sc.n (a (γ, τ')) (E τ')) =
+      boxSum Finset.univ fun τ' => w.derivationInProof.localDigitFiltration P sc.n (a (γ, τ')) (E τ') :=
     w.derivationInProof.spanIdentity_20 P sc.n (fun τ' => a (γ, τ')) hst E squarefreeInProof_10 _ id (fun i _ j _ h => h) hvan
   refine ⟨P, errInProof_14, E, squarefreeInProof_10, ?_⟩
   rw [hcone, hlpImpl, ← (w.polynomialIdentityIdentity_4 hMemCoeIdentity (boxSum Finset.univ x)).2]
@@ -278,17 +278,17 @@ theorem zModGt_59 {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNu
     nlinarith
   exact (add_le_add hPc hsum).trans hfin
 
-theorem zModGt_24 [DecidableEq (L ≃ₐ[ℚ] L)] {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
+theorem zModGt_24 [DecidableEq (L ≃ₐ[ℚ] L)] {sc : UltrafilterTendstoAtTopRepData} {ν : Type} {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)]
     {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (inrInProof_2 : Finset (ν × (L ≃ₐ[ℚ] L))) (ha0 : ∀ i ∉ inrInProof_2, a i = 0)
-    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (AlgebraicNumbersImpl i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) (γ : ν)
-    {X : MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} (hX : IsUniformLocal X) :
+    (J : ∀ i : inrInProof_2, w.AtTopMeasureCondition sc i.1.2 (argumentInProof_130 i.1.1) (a i.1)) (hc : w.algebraMapInProof ≤ sc.T) (γ : ν)
+    {X : MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} (hX : IsUniformLocal X) :
     ∃ P ∈ sc.ω.S, ∃ s : Finset (L ≃ₐ[ℚ] L), (∀ τ', τ' ∈ s ↔ (γ, τ') ∈ inrInProof_2) ∧
       ∃ E : (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (fun o τ' => E τ' o) ∧
-      |radius (w.spanUniv_11 inrInProof_2 J γ X) - radius (boxSum s fun τ' => w.derivationInProof.coneImpl P sc.n (a (γ, τ')) (E τ'))| ≤
+      |radius (w.spanUniv_11 inrInProof_2 J γ X) - radius (boxSum s fun τ' => w.derivationInProof.localDigitFiltration P sc.n (a (γ, τ')) (E τ'))| ≤
         100 * (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) * sc.e * sc.T := by
   obtain ⟨P, hP, E, hE, hb⟩ := zModGt_59 w inrInProof_2 ha0 J hc γ hX
   refine ⟨P, hP, _, ?_, E, by convert hE, hb⟩
   intro τ'
   simp only [Finset.mem_filter, Finset.mem_univ, true_and]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FoldrConsHconeTheory.HconeSysTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FoldrConsHconeTheory.HconeSysTheory

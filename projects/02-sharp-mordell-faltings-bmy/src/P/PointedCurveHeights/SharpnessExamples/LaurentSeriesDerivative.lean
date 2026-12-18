@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.SharpnessExamples
 
 open NumberField Module Polynomial MeasureTheory Height IntermediateField
 open scoped LaurentSeries ENNReal Real
-open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 
 theorem laurentSeriesEqCoeff_6 (k : Type) [Field k] (f : k⸨X⸩) (n : ℤ) :
     (LaurentSeries.derivative k f).coeff n = ((n + 1 : ℤ) : k) * f.coeff (n + 1) := by

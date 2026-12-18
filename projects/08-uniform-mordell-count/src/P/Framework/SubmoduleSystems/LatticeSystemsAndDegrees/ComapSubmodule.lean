@@ -106,7 +106,7 @@ theorem SubAntiAntitoneTowData.degreeOfLeN (hA : SubAntiAntitoneTowData P A) (hB
   ⟨hA.anti.inf hB.anti, fun q => le_inf (hA.ge q) (hB.ge q)⟩
 
 theorem SubAntiAntitoneTowData.comapSubmodule (t : Matrix κ ι R) (hC : SubAntiAntitoneTowData P C) : SubAntiAntitoneTowData P fun q => (C q).comap t :=
-  ⟨fun _ _ h => monotoneSetoid t (hC.anti h), fun q => comapSubmoduleIff.1 ((arithmeticActionSumMemLe t _).trans (hC.ge q))⟩
+  ⟨fun _ _ h => monotoneSetoid t (hC.anti h), fun q => comapIff.1 ((arithmeticActionSumMemLe t _).trans (hC.ge q))⟩
 
 theorem supLeSupSpanBoundGt (hP : Antitone P) (hA : Antitone A) : SubAntiAntitoneTowData P fun q => A q ⊔ (P q).pow ι :=
   ⟨fun _ _ h => sup_le_sup (hA h) (spanBound_2 (hP h)), fun _ => le_sup_right⟩

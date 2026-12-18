@@ -61,9 +61,9 @@ theorem zXCondition_4 {s : ℝ} {t t' : mvPolynomialMatrix B} {u u' : mvPolynomi
     (Relation.ReflTransGen.lift (integralIdentityIdentity_2 s t' · k)
       (fun _ _ h => shiftUncurry (mvPolynomialMatrix.Loc.reflImpl t') (mvPolynomialMatrix.locIff.1 h).2 k) _ _ h')
 
-theorem comapSubmoduleIdentity_10 (s : ℝ) (t : mvPolynomialMatrix B) (u : mvPolynomialMatrix A) (φ : B' → B) (ψ : A' → A) {k' : B' → A' → ℚ} {k : B → A → ℚ}
+theorem comapIdentity_10 (s : ℝ) (t : mvPolynomialMatrix B) (u : mvPolynomialMatrix A) (φ : B' → B) (ψ : A' → A) {k' : B' → A' → ℚ} {k : B → A → ℚ}
     (h : ∀ f : B → A → ℚ, ∑ β, ∑ α, k' β α * f (φ β) (ψ α) = ∑ β, ∑ α, k β α * f β α) :
-    integralIdentityIdentity_2 s (t.comapSubmodule φ) (u.comapSubmodule ψ) k' = integralIdentityIdentity_2 s t u k := by
+    integralIdentityIdentity_2 s (t.comap φ) (u.comap ψ) k' = integralIdentityIdentity_2 s t u k := by
   refine congrArg (integralIdentityIdentity_2 s t u k).evalIffShift (funext fun z => ?_)
   simp only [mul_assoc]
   exact h fun β α => t.T β (fun l => z (.inl l)) * u.T α fun l => z (.inr l)

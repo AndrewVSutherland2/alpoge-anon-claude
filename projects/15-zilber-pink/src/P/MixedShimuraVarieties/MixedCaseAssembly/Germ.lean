@@ -11,11 +11,11 @@ open MvPolynomial Sum
 variable {M : ℕ}
 abbrev containsSpecialLinear_5 (𝒥 : MatrixCoeffCarrier g r M) := AlgebraicNumbersCondition (g + r) ⊕ elimAddCases g r M ⊕ Fin 𝒥.n
 abbrev FrameElimCondition (G ω : ℕ) := Bool × Option (Fin ω) × AlgebraicNumbersCondition G
-abbrev ContainsSpecialLinearImpl (𝒥 : MatrixCoeffCarrier g r M) (n ω : ℕ) := (containsSpecialLinear_5 𝒥 ⊕ FrameElimCondition (g + r) ω) ⊕ (Fin n × containsSpecialLinear_5 𝒥) ⊕ Fin ω ⊕ (Fin n × elimAddCases g r M)
-def natDegreeNeEval {𝒥 : MatrixCoeffCarrier g r M} {n ω : ℕ} (x : ContainsSpecialLinearImpl 𝒥 n ω → ℂ) (ε : Bool) : Pt (g + r) := Matrix.of fun i j =>
+abbrev GermIndex (𝒥 : MatrixCoeffCarrier g r M) (n ω : ℕ) := (containsSpecialLinear_5 𝒥 ⊕ FrameElimCondition (g + r) ω) ⊕ (Fin n × containsSpecialLinear_5 𝒥) ⊕ Fin ω ⊕ (Fin n × elimAddCases g r M)
+def natDegreeNeEval {𝒥 : MatrixCoeffCarrier g r M} {n ω : ℕ} (x : GermIndex 𝒥 n ω → ℂ) (ε : Bool) : Pt (g + r) := Matrix.of fun i j =>
   x (inl (inr (ε, none, (i, j)))) + ∑ s, x (inr (inr (inl s))) * x (inl (inr (ε, some s, (i, j))))
 structure Germ {𝔲 : Sub r} (D : distLeAdd g r M 𝔲) (𝔮 : Lie (g + r)) (p : Pt (g + r)) (K : Subfield ℂ) (𝒥 : MatrixCoeffCarrier g r M)
-    (z ω : ℕ) {u : ℕ} (S : Fin u → subalgebraInProof_3 r ℚ) (T : Pt (g + r)) (x : ContainsSpecialLinearImpl 𝒥 (z + u) ω → ℂ) : Prop where
+    (z ω : ℕ) {u : ℕ} (S : Fin u → subalgebraInProof_3 r ℚ) (T : Pt (g + r)) (x : GermIndex 𝒥 (z + u) ω → ℂ) : Prop where
   adm : IntegralIdentityLogCondition 𝔮 T
   mem : T ∈ 𝒥.Ω
   loc : T ∈ D.detLog F.AlgebraicNumbersImpl p

@@ -72,7 +72,7 @@ private theorem arithmeticActionEqSub_3 (i q n : ℕ) (y : Fin q → M.W) (r : F
     omega
   · exact Finset.sum_eq_zero fun j _ => if_neg (by omega)
 
-theorem comapSubmoduleEqSub_3 (i q : ℕ) :
+theorem comapEqSub_3 (i q : ℕ) :
     comap (trunc K i (q + i)) (⊥ : M.Sub _) = (⊤ : M.Sub _).map (polyMulMatrix (X ^ i) q (q + i)) := by
   ext x
   rw [submoduleSystemIffArithmeticAction, subIff_3, specIffTop]
@@ -85,7 +85,7 @@ theorem comapSubmoduleEqSub_3 (i q : ℕ) :
     funext k
     simp [arithmeticActionIdentity_158, arithmeticActionEqSub_3]
 
-theorem comapSubmoduleEqBot_5 (i q : ℕ) : comap (polyMulMatrix (X ^ i : K[X]) q (q + i)) (⊥ : M.Sub _) = ⊥ := by
+theorem comapEqBot_5 (i q : ℕ) : comap (polyMulMatrix (X ^ i : K[X]) q (q + i)) (⊥ : M.Sub _) = ⊥ := by
   refine bot_unique fun y hy => subIff_3.2 (funext fun j => ?_)
   simpa [arithmeticActionEqSub_3] using congrFun ((submoduleSystemIffArithmeticAction.trans subIff_3).1 hy) ⟨j + i, by omega⟩
 
@@ -113,7 +113,7 @@ theorem mkEqZeroBotLe (h : a.IsSaturated) : a.FamIsSaturatedCondition := by
   intro α β e
   by_cases hab : (α, β) = 0
   · simp_all [show linearMulMatrix (0 : K) 0 e = 0 by ext; simp [linearMulMatrix]]
-  · exact comapSubmoduleIff.2 (h α β e hab).ge
+  · exact comapIff.2 (h α β e hab).ge
 
 theorem powLeAdd_10 (h : a.FamIsSaturatedCondition) (e d : ℕ) : ∀ k ≤ d, (a e).map (polyMulMatrix (X ^ k) e (e + d)) ≤ a (e + d) := by
   induction d with

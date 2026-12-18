@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowNonnegRpowAddTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowNonnegRpowAddTheory
 
 theorem addLeLog_21 {n eq₁ G : ℕ} {C₂ realInProof_101 X : ℝ} (hC₂ : 0 ≤ C₂) (hValueNonneg_48 : 0 ≤ realInProof_101) (hL : 700 ≤ Real.log n)
     (h1 : (C₂ + 4 + 2 * realInProof_101) * n * Real.log n ≤ eq₁ * Real.log 2) (hClosedBallMembership : 0 < X)
@@ -55,4 +55,4 @@ theorem addLeLog_21 {n eq₁ G : ℕ} {C₂ realInProof_101 X : ℝ} (hC₂ : 0 
       nlinarith
     exact_mod_cast this
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowNonnegRpowAddTheory
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowNonnegRpowAddTheory

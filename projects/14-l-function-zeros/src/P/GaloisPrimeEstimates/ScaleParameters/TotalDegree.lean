@@ -144,18 +144,18 @@ theorem PairMemDomUpperData.logEqSpan {ω : TotalDegreeRegularCondition} {q n : 
     exact congrArg (boxSum s) (funext fun i => by rw [smul_comm, (J i).fix X hX g hg])
   · intro X hX
     have hallImpl := TotalDegreeRegularCondition.inductionOnEmptyMem ω s (fun _ => ε₀)
-      (fun i P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ n), ZModCondition_2 τ E (lieLeNorm X) → dist (w.A.reduceFiltration P ((J i).Y X)) (w.coneImpl P n (a i) E) ≤ e₀)
+      (fun i P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ n), ZModCondition_2 τ E (lieLeNorm X) → dist (w.A.reduceFiltration P ((J i).Y X)) (w.localDigitFiltration P n (a i) E) ≤ e₀)
       fun i _ => (J i).names X hX
     refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω hallImpl (hsum X hX).2) ?_ fun P _ hP E hE => ?_
     · rw [Finset.sum_const, nsmul_eq_mul]
       nlinarith
     · obtain ⟨h1, h2⟩ := hP
-      show dist (w.A.reduceFiltration P (boxSum s fun i => c i • (J i).Y X)) (w.coneImpl P n (fun m μ => ∑ i ∈ s, c i * a i m μ) E) ≤ _
+      show dist (w.A.reduceFiltration P (boxSum s fun i => c i • (J i).Y X)) (w.localDigitFiltration P n (fun m μ => ∑ i ∈ s, c i * a i m μ) E) ≤ _
       rw [w.sumEqY P s a c ha hE.1]
-      have h3 : dist (boxSum s fun i => c i • w.A.reduceFiltration P ((J i).Y X)) (boxSum s fun i => c i • w.coneImpl P n (a i) E) ≤
+      have h3 : dist (boxSum s fun i => c i • w.A.reduceFiltration P ((J i).Y X)) (boxSum s fun i => c i • w.localDigitFiltration P n (a i) E) ≤
           s.card * e₀ := by
         refine (distBound_7 s _ _).trans ?_
-        calc ∑ i ∈ s, dist (c i • w.A.reduceFiltration P ((J i).Y X)) (c i • w.coneImpl P n (a i) E) ≤ ∑ _i ∈ s, e₀ := by
+        calc ∑ i ∈ s, dist (c i • w.A.reduceFiltration P ((J i).Y X)) (c i • w.localDigitFiltration P n (a i) E) ≤ ∑ _i ∈ s, e₀ := by
               refine Finset.sum_le_sum fun i hi => ?_
               rw [ArithmeticProofFramework.RadialMetricAction.distIdentity]
               have hci : (c i : ℝ) ≤ 1 := by exact_mod_cast hc i hi
@@ -270,8 +270,8 @@ theorem PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.totalDegreeInProof {ω
   have hpr : eventProbability (fun ω' => (lowDigits (P : ℕ) 1 ∘ E) ω' ≠ submoduleInProof_2 ((P : ℕ) ^ 1) (lieLeNorm X) ω') ≤
       eventProbability (fun ω' => E ω' ≠ submoduleInProof_2 ((P : ℕ) ^ n) (lieLeNorm X) ω') :=
     MeasureTheory.measureReal_mono (fun ω' h h' => h (hred ω' h')) (MeasureTheory.measure_ne_top _ _)
-  have hcone : w.coneImpl P n a E = w.coneImpl P 1 a (lowDigits (P : ℕ) 1 ∘ E) := by
-    unfold PairMemDomUpperData.coneImpl
+  have hcone : w.localDigitFiltration P n a E = w.localDigitFiltration P 1 a (lowDigits (P : ℕ) 1 ∘ E) := by
+    unfold PairMemDomUpperData.localDigitFiltration
     by_cases h7 : 7 ≤ (P : ℕ)
     · simp only [dif_pos h7]
       rw [(Cone.submoduleMatrixEqSpanRange (w.sys P h7) ha hn hE.1).2]

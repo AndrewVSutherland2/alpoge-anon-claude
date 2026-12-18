@@ -25,9 +25,9 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 set_option maxHeartbeats 800000 in
-theorem SubalgebraGamPrimitiveElementData.inlMemCone (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem SubalgebraGamPrimitiveElementData.inlMemCone (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb →
       conePairing (R.submoduleZMod_17 X ⊞₂ R.subalgebraInProof_13 X Xb) (R.NumberFieldLamCondition X Xb) ≤ R.cardSubalgebra + subalgebraInProof.I * subalgebraInProof.x ^ (-9 : ℝ) := by
   intro β₀ A a K₀ Q cH
@@ -35,13 +35,13 @@ theorem SubalgebraGamPrimitiveElementData.inlMemCone (hH : ZeroFreeHalfPlane.Fie
   obtain ⟨cN, hN⟩ := SubalgebraGamPrimitiveElementData.gamPrimitiveElementConstant_3 (L := L) β₀ A a K₀ Q cH
   obtain ⟨algebraMapInProof, hL⟩ := LocalResolutionData.univRangeIdentity (L := L) hH 4 1
   obtain ⟨aevalSubalgebraCoe, hB⟩ := IsLittleOConstIdAtTopIsLittleOLogTheory.normLeEval (L := L) β₀ A a K₀ Q cH
-  refine ⟨max (max cF cN) (max algebraMapInProof 8), fun gamPrimitiveElementConstant_8 hc gam_2 primitiveElementConstantImpl c B => ?_⟩
+  refine ⟨max (max cF cN) (max algebraMapInProof 8), fun gamPrimitiveElementConstant_8 hc gam_2 argumentInProof_152 c B => ?_⟩
   have hcF : cF ≤ gamPrimitiveElementConstant_8 := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hc
   have cardInProof_126 : cN ≤ gamPrimitiveElementConstant_8 := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hc
   have hAlgebraMapLeT : algebraMapInProof ≤ gamPrimitiveElementConstant_8 := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hc
   have hPowEqOne_4 : 8 ≤ gamPrimitiveElementConstant_8 := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hc
-  obtain ⟨algebraMapIdentity_13, hxF⟩ := hF gamPrimitiveElementConstant_8 hcF gam_2 primitiveElementConstantImpl c B
-  obtain ⟨hExpEqBy_5, hxNImpl⟩ := hN gamPrimitiveElementConstant_8 cardInProof_126 gam_2 primitiveElementConstantImpl c B
+  obtain ⟨algebraMapIdentity_13, hxF⟩ := hF gamPrimitiveElementConstant_8 hcF gam_2 argumentInProof_152 c B
+  obtain ⟨hExpEqBy_5, hxNImpl⟩ := hN gamPrimitiveElementConstant_8 cardInProof_126 gam_2 argumentInProof_152 c B
   refine ⟨max (max algebraMapIdentity_13 hExpEqBy_5) (max aevalSubalgebraCoe (100 * ((Fintype.card (L ≃ₐ[ℚ] L) : ℝ) + 1))),
     fun subalgebraInProof R hx X Xb hJU => ?_⟩
   have hSubalgebraEqLeTrans_6 : algebraMapIdentity_13 ≤ subalgebraInProof.x := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hx
@@ -58,7 +58,7 @@ theorem SubalgebraGamPrimitiveElementData.inlMemCone (hH : ZeroFreeHalfPlane.Fie
   haveI := subalgebraInProof.neZeroInProof
   obtain ⟨hFlatEqBy, hCoeffInProof_12, hSubalgebra_8, initInProof_2, hSubalgebra_7, hSubalgebra_11, elimInProof_182, -, hSubalgebra_13, hDLtQ, hCardIdentity_6, hSubgroupIdentity_2⟩ := hxF subalgebraInProof R hSubalgebraEqLeTrans_6
   obtain ⟨-, -, -, -, -, hPowLeMul_4⟩ := hxNImpl subalgebraInProof R matrixCondition_96 X Xb hJU
-  have hX1 := hB gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c B subalgebraInProof R hSubalgebraEqLeTrans_13
+  have hX1 := hB gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c B subalgebraInProof R hSubalgebraEqLeTrans_13
   have hgood : ValuationCondition L ⟨R.q₀, R.primeInProof_2⟩ := by
     show ¬ ((R.q₀ : ℕ) : ℤ) ∣ NumberField.discr L
     intro hdvd
@@ -141,8 +141,8 @@ theorem SubalgebraGamPrimitiveElementData.inlMemCone (hH : ZeroFreeHalfPlane.Fie
         (by have : (0 : ℝ) ≤ (a + 12) * cH := by positivity
             linarith)
     linarith [R.hSubalgebraBound_2]
-  have hτ : R.sc'.τ ≤ 1 := ZeroFreeHalfPlane.Field.QuantitativeImpl.CardEqNatCardCardAutEqFinrankTheory.oneBound_60 R.sc'
-  have hD1 : (1 : ℝ) ≤ Fintype.card subalgebraInProof.w.D := by rw [← ZeroFreeHalfPlane.Field.QuantitativeImpl.CardEqNatCardCardAutEqFinrankTheory.cardIdentity_22 subalgebraInProof.w]; exact hd1Impl
+  have hτ : R.sc'.τ ≤ 1 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CardEqNatCardCardAutEqFinrankTheory.oneBound_60 R.sc'
+  have hD1 : (1 : ℝ) ≤ Fintype.card subalgebraInProof.w.D := by rw [← ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CardEqNatCardCardAutEqFinrankTheory.cardIdentity_22 subalgebraInProof.w]; exact hd1Impl
   have hPosOfNeZeroIdentity_2 : (0 : ℝ) < R.q' := by exact_mod_cast NeZero.pos R.q'
   have realInProof_54 : (R.q' : ℝ) ≤ subalgebraInProof.q := by
     have hq0Impl : (0 : ℝ) ≤ subalgebraInProof.q := Nat.cast_nonneg _
@@ -154,7 +154,7 @@ theorem SubalgebraGamPrimitiveElementData.inlMemCone (hH : ZeroFreeHalfPlane.Fie
   have algebraMapInProof_158 : E.cardLog R.cardCharZero subalgebraInProof.q ≤ E.Z ^ 4 := hSubgroupIdentity_2.trans hPowEqLeSelfPow
   have hHIPos : E.cardLog (Fin subalgebraInProof.I) R.q' ≤ E.Z ^ 4 := by
     show (Fintype.card (Fin subalgebraInProof.I) : ℝ) * Fintype.card subalgebraInProof.w.D * Real.log R.q' ≤ R.Z ^ 4
-    rw [Fintype.card_fin, ← ZeroFreeHalfPlane.Field.QuantitativeImpl.CardEqNatCardCardAutEqFinrankTheory.cardIdentity_22 subalgebraInProof.w]
+    rw [Fintype.card_fin, ← ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CardEqNatCardCardAutEqFinrankTheory.cardIdentity_22 subalgebraInProof.w]
     have hl : Real.log R.q' ≤ 2 * subalgebraInProof.x ^ 2 := (Real.log_le_log hPosOfNeZeroIdentity_2 realInProof_54).trans subalgebraInProof.logBound_14
     have hAlgebraMapNeZero : 0 ≤ Real.log R.q' := Real.log_nonneg (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne R.q'))
     have hdx : (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) ≤ subalgebraInProof.x := by nlinarith

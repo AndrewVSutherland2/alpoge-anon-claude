@@ -13,7 +13,7 @@ variable {R R' a b j x : ℕ} {F : ℕ → ℕ} {D : Dt}
 theorem idealEqFinrank (h : a ≤ A j R) : a ≤ (x + 2) ^ A j R := h.trans (Nat.lt_pow_self (by omega)).le
 theorem aLePow {c : ℕ} (h : a ≤ (x + 2) ^ c) (l : c ≤ b) : a ≤ (x + 2) ^ b := h.trans (Nat.pow_le_pow_right (by omega) l)
 section
-variable (factorialBoundIdentity : ContainsSpecialLinearImpl R)
+variable (factorialBoundIdentity : IsLarge R)
 include factorialBoundIdentity
 theorem submoduleSubfield_2 (h : a ≤ SiegelOptimalBounds.E j R) (l : j ≤ 999 := by decide) : a ≤ A 3 R :=
   h.trans ((SiegelOptimalBounds.ackBound_12 (lt_ack_right 5 R).le j).trans ((ack_le_ack (Nat.le_succ 5)

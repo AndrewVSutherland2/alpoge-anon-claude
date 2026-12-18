@@ -250,7 +250,7 @@ theorem submoduleDual (h0 : χ none = 1) (a0 : a none = 0) (val : ∀ i j k l, �
         _ = _ := by ring)
     omega
 
-theorem powUnboundedOfOneLtOneLtTwo (S : TotalDegreeCondition κ θ bs a ψ h g) {B : ℝ} (constantZeroImpl : 0 ≤ B) (hB : ∀ i, Real.exp (ψ (a i)) ^ 2 * χ i ≤ B)
+theorem powUnboundedOfOneLtOneLtTwo (S : TotalDegreeCondition κ θ bs a ψ h g) {B : ℝ} (argumentInProof_141 : 0 ≤ B) (hB : ∀ i, Real.exp (ψ (a i)) ^ 2 * χ i ≤ B)
     (cd : (Fintype.card ι : ℝ) + 1 ≤ u) {e : G →ₗ[ℝ] G} (he : ∀ (c : ℝ) v, ⁅h, v⁆ = c • v → e v = Real.exp c • v) (i : ι) :
     matrixInProof_56 κ θ (e (bs i)) (e (bs i)) ≤ u ^ 6 * B := by
   have u0 : 0 < u := by linarith

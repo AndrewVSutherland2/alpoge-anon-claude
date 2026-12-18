@@ -9,17 +9,17 @@ variable {g M : ℕ} {w w' : submoduleInProof_9 g → ℝ} {f f' : submoduleInPr
 
 namespace AlgebraicNumbersCondition
 
-theorem addLeNonnegative_2 (g : ℕ) : 2 * g + 16 ≤ nonnegativeInProof g := le_trans (by nlinarith) Nat.lt_two_pow_self.le
+theorem addLeNonnegative_2 (g : ℕ) : 2 * g + 16 ≤ siegelSetConst g := le_trans (by nlinarith) Nat.lt_two_pow_self.le
 
-theorem nonnegativeBound_4 (g : ℕ) : (2 : ℝ) * g ≤ nonnegativeInProof g ∧ (16 : ℝ) ≤ nonnegativeInProof g := by
+theorem nonnegativeBound_4 (g : ℕ) : (2 : ℝ) * g ≤ siegelSetConst g ∧ (16 : ℝ) ≤ siegelSetConst g := by
   have := addLeNonnegative_2 g
   exact ⟨by exact_mod_cast (by omega), by exact_mod_cast (by omega)⟩
 
-theorem mulMemOfReal (h : submoduleInProof_23 g M) : iteratedTower 2 (g + 8) ≤ M / 2 ∧ nonnegativeInProof g ^ 16 ≤ M / 2 := by
+theorem mulMemOfReal (h : submoduleInProof_23 g M) : iteratedTower 2 (g + 8) ≤ M / 2 ∧ siegelSetConst g ^ 16 ≤ M / 2 := by
   have a : iteratedTower 2 (g + 8) ≤ M / 2 := (Nat.le_div_iff_mul_le two_pos).2 (le_trans
     (show 2 ^ (iteratedTower 1 (g + 8) + 1) ≤ _ from Nat.pow_le_pow_right two_pos Nat.lt_two_pow_self) h.1)
   refine ⟨a, le_trans ?_ a⟩
-  rw [nonnegativeInProof, ← pow_mul]
+  rw [siegelSetConst, ← pow_mul]
   refine Nat.pow_le_pow_right two_pos (show _ ≤ 2 ^ (g + 4 + 4) from (Nat.mul_le_mul_right 16 ?_).trans_eq
     (pow_add 2 _ 4).symm)
   clear a h
@@ -36,7 +36,7 @@ def submoduleInProof_100 : submoduleInProof_9 g →ₗ[ℂ] Pt g where
   map_add' x y := by ext i j; simp only [sym, of_apply, Matrix.add_apply]; split_ifs <;> rfl
   map_smul' z x := by ext i j; simp only [sym, of_apply, Matrix.smul_apply]; split_ifs <;> rfl
 
-theorem matrixPos_8 (hvImpl : v ∈ mvPowerSeries g) (i : Fin g) : 0 < matrixInProof_43 v i i ∧ 1 ≤ (nonnegativeInProof g : ℝ) ^ (2 : ℤ) * matrixInProof_43 v i i ^ 2 := by
+theorem matrixPos_8 (hvImpl : v ∈ mvPowerSeries g) (i : Fin g) : 0 < matrixInProof_43 v i i ∧ 1 ≤ (siegelSetConst g : ℝ) ^ (2 : ℤ) * matrixInProof_43 v i i ^ 2 := by
   have h := hvImpl.1 i
   refine ⟨(mul_pos_iff_of_pos_left (by linarith [(nonnegativeBound_4 g).2])).1 (zero_lt_one.trans h), ?_⟩
   rw [zpow_ofNat, ← mul_pow]

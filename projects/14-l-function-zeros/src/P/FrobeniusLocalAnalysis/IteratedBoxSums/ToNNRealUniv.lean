@@ -15,7 +15,7 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {E : LocalResolutionData L}
 
 def Zd (F : E.LocalLogConditionRLeTopLeData) (j : Fin F.S.r) : MixedSampleSpace → expIdentity E.w.D (F.S.N j) :=
-  fun ω => F.X.X' j ω - LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (F.X.U ω j)
+  fun ω => F.X.X' j ω - ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 (F.S.N j) (F.X.U ω j)
 
 def spanUniv_12 (F : E.LocalLogConditionRLeTopLeData) : E.w.W.M.F :=
   boxSum Finset.univ fun j : Fin F.S.r => (F.σ j).toNNReal • entropyFiltration E.w.W (Zd F j)

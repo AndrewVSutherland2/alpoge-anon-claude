@@ -51,7 +51,7 @@ theorem supIdentityIdentity_6 (U : N.toSubmoduleSystem.Sub Unit) : supIdentity r
 
 theorem supIdentityIdentity_15 (A : N.toSubmoduleSystem.Sub ι) (C : N.toSubmoduleSystem.Sub κ) : supIdentity r (A.directSum C) = (supIdentity r A).directSum (supIdentity r C) := by
   classical
-  rw [directSumSubmodulesEqMatrix, directSumSubmodulesEqMatrix, supIdentityIdentity_9, supIdentityIdentity_24, supIdentityIdentity_24]
+  rw [directSumEqMatrix, directSumEqMatrix, supIdentityIdentity_9, supIdentityIdentity_24, supIdentityIdentity_24]
 
 theorem antitoneAntitoneConstGt (A : N.toSubmoduleSystem.Sub ι) : SubAntiAntitoneTowData (algebraMapIdentity N) fun q => A ⊔ (algebraMapIdentity N q).pow ι :=
   supLeSupSpanBoundGt antitoneInProof_5 antitone_const
@@ -79,7 +79,7 @@ theorem supIdentityIdentity_28 (hA : LimTendstoAtTopAntiData A) (hB : LimTendsto
   exact (hA.isOpenMemTarget.degreeOfLeN hB.isOpenMemTarget).mono (.of_forall fun _ => le_rfl) (.of_forall fun _ => le_sup_left)
 
 theorem supIdentityIdentity_26 (t : Matrix κ ι R) (hC : LimTendstoAtTopAntiData C) : supIdentity r (C.comap t) = (supIdentity r C).comap t := by
-  refine le_antisymm (comapSubmoduleIff.1 ((supIdentityIdentity_24 r t _).ge.trans (supIdentityBound r (comapSubmoduleLeB t C)))) ?_
+  refine le_antisymm (comapIff.1 ((supIdentityIdentity_24 r t _).ge.trans (supIdentityBound r (comapLeB t C)))) ?_
   rw [supIdentityEqLim r C, ← r.comap t (antitoneAntitoneConstGt C)]
   refine r.limBound ((antitoneAntitoneConstGt C).comapSubmodule t).anti antitone_const fun q => ?_
   simp only [depConditionEq]

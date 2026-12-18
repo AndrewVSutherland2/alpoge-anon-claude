@@ -43,7 +43,7 @@ def Pair {n : ℕ} (L : LieLattice n) (J : Fin n → ℝ) (Λ : Subgroup (GL (Fi
     g.Injective ∧ ProjectiveModel L J Θ Λ R ζ ∧ ModelInProof L J θ M R ζ ∧
       ∀ y ∈ hermitianDomain L J, cone L J Θ {y} = addSubgroupLam {y} Z ∧ cone L J θ {y} = addSubgroupLam {y} fun x => Z x ∘ g
 
-def SubMembershipContainsSpecialLinear : Prop := IsAlgClosedIsTranscendenceBasis fun D M k r _ _ => ∀ Γ ≤ D.subMembership M, ∀ b w, ContainsSpecialLinearImpl b → D.n ≤ b → r ≤ b → k ≤ b → A 1 b ≤ w → ∀ y ∈ D.X,
+def SubMembershipContainsSpecialLinear : Prop := IsAlgClosedIsTranscendenceBasis fun D M k r _ _ => ∀ Γ ≤ D.subMembership M, ∀ b w, IsLarge b → D.n ≤ b → r ≤ b → k ≤ b → A 1 b ≤ w → ∀ y ∈ D.X,
   ∃ f ∈ D.castGtDet, matrixInProof_18 D Γ w f ∧ f y ≠ 0 ∧ ∀ β ∈ D.subMembership M, β ∉ Γ → f (arithmeticAction β y) = 0
 def SubMembershipRelIndexCondition : Prop := ∀ (D : Dt) M w d, ∀ Γ ≤ D.subMembership M, 3 ∣ M → Γ.relIndex (D.subMembership M) ≠ 0 →
   (∀ n (f : _ → Fin n → ℂ), (∀ i, InvariantKernel.mvPowerSeries_2 D Γ 1 w (f · i)) → CanonicalModels.StarIdentityConstantCoeffCondition D f → n ≤ d) →
@@ -65,17 +65,17 @@ def SubmoduleCondition_7 : Prop := ∀ e (σ I : Type) [Fintype σ] [Finite I] [
 def PolynomialMvPowerSeriesCondition : Prop := ∀ (D : Dt) M k (κ μ : Type) [Fintype κ] [Fintype μ] (θ : _ → κ → ℂ) j N (Φ : MvPolynomial (κ ⊕ Option μ) ℂ),
   (∀ i, D.subringInProof_4 M k (θ · i)) → (∀ y ∈ D.X, θ y ≠ 0 ∧ ∃ u : Fin N → μ → ℂ, u.Injective ∧ polynomialMvPolynomial_6 Φ j (θ y) u) →
     ∃ u : _ → Fin N → μ → ℂ, submoduleInProof_7 D M (k * j) u ∧ (∀ y ∈ D.X, Function.Injective (u y)) ∧ subringMvPolynomial_3 Φ D u θ j
-def FinrankSubmoduleCondition : Prop := ∀ (σ : Type) [Fintype σ] R t (S : (σ → ℂ) → Prop) (E : (σ → ℂ) × (σ → ℂ) → Prop), ContainsSpecialLinearImpl R → Fintype.card σ ≤ R → t ≤ R →
+def FinrankSubmoduleCondition : Prop := ∀ (σ : Type) [Fintype σ] R t (S : (σ → ℂ) → Prop) (E : (σ → ℂ) × (σ → ℂ) → Prop), IsLarge R → Fintype.card σ ≤ R → t ≤ R →
   ElimCardValuationSubringCondition R S → ElimCardValuationSubringCondition R E → (∀ a : Fin (t + 1) → σ → ℂ, (∀ i, S (a i)) → ∃ i l, i ≠ l ∧ E (a i, a l)) →
     ∀ a, S a → ∃ a', S a' ∧ MvPolynomialMatrixCondition ℂ (A 9 R) a' ∧ (E (a, a') ∨ E (a', a))
-def SubmoduleAevalConditionCondition : Prop := IsAlgClosedIsTranscendenceBasis fun D M k r θ _ => ∀ j N m (u : _ → Fin N → Fin m → ℂ) Γ o b, ContainsSpecialLinearImpl b → D.n + r + j + N + m ≤ b → SubMembershipSubgroupCondition D M b →
+def SubmoduleAevalConditionCondition : Prop := IsAlgClosedIsTranscendenceBasis fun D M k r θ _ => ∀ j N m (u : _ → Fin N → Fin m → ℂ) Γ o b, IsLarge b → D.n + r + j + N + m ≤ b → SubMembershipSubgroupCondition D M b →
   ElimCardValuationSubringCondition b (· ∈ addSubgroupLam D.X θ) → submonoidEnd_2 D M (k * j) u Γ o → ∃ (Φ : _) (u' : _ → Fin N → Fin m → ℂ), ∃ o', matrixInProof_9 (A 20 b) Φ ∧ submonoidEnd_2 D M (k * j) u' Γ o' ∧ subringMvPolynomial_3 Φ D u' θ j
-def mvPolynomialInProof_154 : Prop := IsAlgClosedIsTranscendenceBasis fun D M k r θ 𝒯 => (∀ T ∈ 𝒯, T.card = 1) → ∀ j N m (u : _ → Fin N → Fin m → ℂ) Γ o Φ b, 0 < j → ContainsSpecialLinearImpl b →
+def mvPolynomialInProof_154 : Prop := IsAlgClosedIsTranscendenceBasis fun D M k r θ 𝒯 => (∀ T ∈ 𝒯, T.card = 1) → ∀ j N m (u : _ → Fin N → Fin m → ℂ) Γ o Φ b, 0 < j → IsLarge b →
   r + j + m ≤ b → ElimCardValuationSubringCondition b (· ∈ addSubgroupLam D.X θ) → matrixInProof_9 b Φ → submonoidEnd_2 D M (k * j) u Γ o → subringMvPolynomial_3 Φ D u θ j →
     subringPadicAlgCl D Γ (k * (j + 1)) (fun y => toSubmoduleInProof 𝒯 j (θ y) (u y o)) (A 1 b)
 def IsOfFinAddOrderLinearIndependent : Prop := IsAlgClosedIsTranscendenceBasis fun D M k _ θ 𝒯 => (∀ T ∈ 𝒯, T.card = 1) → ∀ j N m (u : _ → Fin N → Fin m → ℂ) Γ o, 0 < j → submonoidEnd_2 D M (k * j) u Γ o →
   CoeffEvalCondition D Γ (k * (j + 1)) fun y => toSubmoduleInProof 𝒯 j (θ y) (u y o)
-def ContainsSpecialLinearSubMembership : Prop := ∀ b, ContainsSpecialLinearImpl b → ∃ ζ, ∀ (D : Dt), ∀ Γ ≤ D.subMembership 1, ∀ w (ι : Type) [Fintype ι] (Z : _ → ι → ℂ) r (e : Fin r ≃ ι), 0 < w →
+def ContainsSpecialLinearSubMembership : Prop := ∀ b, IsLarge b → ∃ ζ, ∀ (D : Dt), ∀ Γ ≤ D.subMembership 1, ∀ w (ι : Type) [Fintype ι] (Z : _ → ι → ℂ) r (e : Fin r ≃ ι), 0 < w →
   w + r ≤ b → subringPadicAlgCl D Γ w Z b → CoeffEvalCondition D Γ w Z → ∃ Θ : Fin r → FrameMatrix D.L D.y₀ → ℂ, ProjectiveModel D.L D.y₀ Θ Γ (A 20 b) ζ ∧
     ∀ y ∈ D.X, cone D.L D.y₀ Θ {y} = addSubgroupLam {y} fun x => Z x ∘ e
 def SubringContainsSpecialLinear : Prop := ∀ n (L : LieLattice n) J r (θ : Fin r → FrameMatrix L J → ℂ) Λ R ζ Γ V, ProjectiveModel L J θ Λ R ζ → Λ ≤ Γ → Closed L J Γ V →

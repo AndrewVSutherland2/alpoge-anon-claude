@@ -13,7 +13,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.HstAbsDistSubLeTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
 
 theorem coneIdentity_8 {p : ℕ} [Fact p.Prime] (hW : IooCondition) {lo : ℝ} (hlo : lo ≤ p) {n : ℕ}
     {a b : ℕ → ℝ → ℝ≥0} (ha : ∀ m μ, a m μ ≠ 0 → 1 < μ ∧ μ < lo) (hb : ∀ m μ, b m μ ≠ 0 → 1 < μ ∧ μ < lo) :
@@ -34,7 +34,7 @@ theorem matrixEqCone_6 (w₀ : ZeroFreeHalfPlane.PairMemDomUpperData) {P : Nat.P
   have mkRep : ∀ C : σ → ℕ → ℝ → ℝ≥0, w₀.lNeCard P n C E =
       (w₀.core P).evalEqZero_2 (ZeroFreeHalfPlane.Cone.lNeCard (w₀.sys P hP) n C fun o α => E α o) := fun C => by
     unfold ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard ZeroFreeHalfPlane.Cone.lNeCard
-    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos hP]
+    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos hP]
     exact (ArithmeticProofFramework.ResidueGeometry.DisjointLeftFactTheory.spanIdentity_16 _ _ _ _).symm
   rw [mkRep A, mkRep B, ((w₀.core P).isometryDistEqEq_2 _ _).1]
   exact ZeroFreeHalfPlane.Cone.matrixEqSum (w₀.sys P hP) hA hB hE
@@ -67,7 +67,7 @@ theorem sumNonneg_7 {ν : Type} [Fintype ν] [DecidableEq ν] (tEq : Ultrafilter
         conePairing (w.derivationInProof.lNeCard P tEq.n C E) (w.derivationInProof.lNeCard P tEq.n C' E) = ∑ i, rangeIoi tEq.n (C i) (C' i) := by
       intro C C' hC hC' hsC hCInProof_22
       rw [matrixEqCone_6 w.derivationInProof h7 hC hC' (by convert hE.1)]
-      exact Finset.sum_congr rfl fun i _ => coneIdentity_8 w.fueterPolyaConjectureStatement hlo (hsC i) (hCInProof_22 i)
+      exact Finset.sum_congr rfl fun i _ => coneIdentity_8 w.window_spec hlo (hsC i) (hCInProof_22 i)
     have g1 := g A A hA hA hsA hsA
     have g2 := g A' A' hA' hA' hsA' hsA'
     have continuousLinearMapInProof := g A A' hA hA' hsA hsA'
@@ -136,7 +136,7 @@ theorem sumIdentity_294 (f : (L ≃ₐ[ℚ] L) → ℝ) : ∑ i : Unit × (L ≃
   rw [Fintype.sum_prod_type]
   simp
 
-theorem cardIdentity_101 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) : Fintype.card (L ≃ₐ[ℚ] L) = Fintype.card w.D := by
+theorem cardIdentity_101 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) : Fintype.card (L ≃ₐ[ℚ] L) = Fintype.card w.D := by
   rw [w.cardEqFinrank, ← Nat.card_eq_fintype_card]
   exact IsGalois.card_aut_eq_finrank ℚ L
 

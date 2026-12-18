@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.LocalNormIndex.ArithmeticAction
 import P.ClassFieldTheory.LocalNormIndex.ArithmeticActionIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -32,4 +32,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

@@ -73,10 +73,10 @@ theorem inrIff_10 (Γ : M.Sub (Unit ⊕ Unit)) (total : ∀ w, ∃ x ∈ Γ.1, x
         rw [Pi.smul_apply, Pi.smul_apply, fst] at this
         exact this.symm }
   have graph : ∀ x, x ∈ Γ.1 ↔ x (.inr ()) = f (x (.inl ())) := fun x => ⟨value x, fun h => by
-    have statement_eq_proof_type : x = p (x (.inl ())) := funext fun
+    have argumentInProof_159 : x = p (x (.inl ())) := funext fun
       | .inl () => (fst _).symm
       | .inr () => h
-    exact statement_eq_proof_type ▸ mem _⟩
+    exact argumentInProof_159 ▸ mem _⟩
   exact ⟨⟨f, Γ.1, Γ.2, graph⟩, graph⟩
 
 theorem fromColsEqComapSubmodule (f : M.subalgebraEnd) : (evalDistinctEqComapSubmodule f).map (selImpl R Sum.inl) = (⊤ : M.Sub Unit) :=
@@ -113,12 +113,12 @@ theorem inrIff_2 (Γ : M.Sub (Unit ⊕ Unit)) (h₁ : rank (Γ.map (selImpl R Su
   refine inrIff_10 Γ (fun w => ?_) fun x hx h => ?_
   · obtain ⟨x, hx, e⟩ := selIff.1 (gEqInl.ge (xMemSub fun _ => w))
     exact ⟨x, hx, congrFun e ()⟩
-  · exact congrFun (subIff_3.1 (ker.le ⟨hx, comapSubmoduleIff_2.2 (subIff_3.2 (funext fun _ => h))⟩)) _
+  · exact congrFun (subIff_3.1 (ker.le ⟨hx, comapIff_2.2 (subIff_3.2 (funext fun _ => h))⟩)) _
 
 theorem selIdentity_5 {f : M.toSubmoduleSystem.subalgebraEnd} {G : M.Sub (Unit ⊕ Unit)} (h : G ≤ evalDistinctEqComapSubmodule f) :
     rank (G.map (selImpl R Sum.inl) : M.Sub Unit) = rank G := by
   have ker : G ⊓ Sub.comap (selImpl R Sum.inl) (⊥ : M.Sub Unit) = ⊥ := bot_unique fun x hx => by
-    have fst : x (.inl ()) = 0 := congrFun (subIff_3.1 (comapSubmoduleIff_2.1 hx.2)) ()
+    have fst : x (.inl ()) = 0 := congrFun (subIff_3.1 (comapIff_2.1 hx.2)) ()
     refine subIff_3.2 (funext fun
       | .inl () => fst
       | .inr () => by rw [comapSubmoduleIffInr.1 (h hx.1), fst, map_zero]; rfl)

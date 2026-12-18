@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType
+import P.PureShimuraVarieties.HermitianSymmetricDomains.EqOfAdSqEqOfDetNeZero
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ExpMembership
 import P.PureShimuraVarieties.ShimuraDatumOperations.Coord
 import P.PureShimuraVarieties.LieLattices.BallX

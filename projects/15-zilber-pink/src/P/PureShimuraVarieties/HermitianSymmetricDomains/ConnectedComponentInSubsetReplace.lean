@@ -1,5 +1,5 @@
 import P.PureShimuraVarieties.HermitianSymmetricDomains.SubmoduleIffSubmodule
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

@@ -6,7 +6,7 @@ set_option linter.all false
 noncomputable section
 namespace MixedShimura.ComapIdentityIsGaloisCondition
 open Matrix Complex PureShimura
-open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup Pt SubringIsHomogeneousOneData pNeEval ofRealIdentity coefficientNormImpl matrixInProof_36 matrixInProof_37)
+open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup Pt SubringIsHomogeneousOneData pNeEval ofRealIdentity ComplexStructureFacts matrixInProof_36 matrixInProof_37)
 open SiegelModularVarieties.SequenceOfBlowupsCondition (isTranscendenceBasisEqTrdeg sym)
 open OptimalSubvarieties (analyticAtIdentity bkImpl SubringSubalgebraCondition MorGtIsSymmCondition DetMatrixCondition matrixInProof_12 rankLeMinpoly morGt ssImpl detEqUniv subringInProof_9 subalgebraInProof_3 e3Impl)
 section
@@ -78,7 +78,7 @@ theorem ringHomEqSupport [CharZero R] : X * analyticAtIdentity 1 0 0 0 - analyti
     simp [analyticAtIdentity, OptimalSubvarieties.detEqFromCols, constantCoeffEqAdd] <;> norm_num
 end
 section
-variable (l : coefficientNormImpl) (M : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) (h : T ∈ detEqUniv g r)
+variable (l : ComplexStructureFacts) (M : SubringSubalgebraCondition) (NumberFieldValuationCondition : DetMatrixCondition) (h : T ∈ detEqUniv g r)
 include NumberFieldValuationCondition h
 theorem mulEqMatrix : OptimalSubvarieties.grImpl T * OptimalSubvarieties.grImpl T = -1 ∧ OptimalSubvarieties.grImpl T * matrixInProof_37 T = I • matrixInProof_37 T ∧ matrixInProof_36 T * OptimalSubvarieties.grImpl T = -I • matrixInProof_36 T := by
   have u := (NumberFieldValuationCondition g r T h).1.isUnit

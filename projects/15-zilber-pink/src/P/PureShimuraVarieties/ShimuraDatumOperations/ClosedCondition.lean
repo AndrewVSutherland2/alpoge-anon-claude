@@ -50,7 +50,7 @@ theorem pairIdentityMulIdentity (hX : ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYDa
   rintro D C b f hb hr hd f1 pairIdentity mulIdentity_5 δ V ⟨𝒢, g1, hV⟩
   have hM : SiegelModularVarieties.F.ModelInProof D.X (C.θ 3) (C.𝒯 3) := (C.base 3 (by norm_num) (by norm_num)).1.model
   have fx : SiegelOptimalBounds.subgroupRingAut := SiegelOptimalBounds.rangeIdentity_2
-  have hb' : SiegelOptimalBounds.ContainsSpecialLinearImpl b := hb
+  have hb' : SiegelOptimalBounds.IsLarge b := hb
   have hn : Fintype.card (Fin (C.r 3)) ≤ b := by simpa using hr
   have hE := MixedSiegelBounds.A.cardInProof_33 fx hM (hX D C) (Nat.add_le_add_right hn 2) (MixedSiegelBounds.A.MvPolynomialUnivCondition.mono hd (Nat.le_add_right b 2))
   have b1Impl : (b + 2) ^ MixedSiegelBounds.A.kkImpl (Fintype.card (Fin (C.r 3))) + 1 ≤ SiegelOptimalBounds.E 1 b :=
@@ -68,7 +68,7 @@ theorem pairIdentityMulIdentity (hX : ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYDa
   generalize hx₀ : SiegelOptimalBounds.E 1 (δ + b) = x₀ at x1 x2Impl
   have u := SiegelOptimalBounds.U.SubringContainsSpecialLinear_4.ackBound (n := C.r 3) hb' hn' f1 f2 (show b ≤ x₀ by omega)
   have sY : ∀ W, SiegelModularVarieties.F.Optimal D.X (SiegelModularVarieties.F.isHomogeneousIdentity (C.θ 3)) D.subMembershipSubalgebra V W → W ⊆ D.X := fun W h τ t => (hV.le (h.2.1 t)).1
-  choose! q q1Impl q2Impl q3Impl using fun W (h : SiegelModularVarieties.F.Optimal D.X (SiegelModularVarieties.F.isHomogeneousIdentity (C.θ 3)) D.subMembershipSubalgebra V W) => SiegelOptimalBounds.U.SubringContainsSpecialLinear_4.coneImpl fx hM e h.1
+  choose! q q1Impl q2Impl q3Impl using fun W (h : SiegelModularVarieties.F.Optimal D.X (SiegelModularVarieties.F.isHomogeneousIdentity (C.θ 3)) D.subMembershipSubalgebra V W) => SiegelOptimalBounds.U.SubringContainsSpecialLinear_4.exists_isPrime_vanishingIdeal fx hM e h.1
   have one : ∀ {d p} G, G ∉ p → G.totalDegree ≤ f d → 1 ≤ d →
       (∀ W, SiegelModularVarieties.F.Optimal D.X (SiegelModularVarieties.F.isHomogeneousIdentity (C.θ 3)) D.subMembershipSubalgebra V W → p < q W → G ∈ q W) →
       ∃ Fs : Finset (MvPolynomial (Fin (C.r 3)) ℂ), Fs.card ≤ f d ∧ (∀ F ∈ Fs, ModularOptimalSubvarieties.subringInProof_3 ((⊤ : IntermediateField ℚ ℂ) : Set ℂ) (f d)
@@ -131,7 +131,7 @@ theorem pairIdentityMulIdentity (hX : ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYDa
     obtain ⟨e', P, p1, p2, p3Impl, primrecGtPair⟩ := v3 c
     exact ⟨e', P, p1.trans (by exact_mod_cast wittVector), p2, p3Impl, primrecGtPair⟩
 
-theorem closedCondition_17 (al : PureShimura.CharZeroFamCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (D : Dt) (C : D.BaseBaseIsAlgebraicYData) :
+theorem closedCondition_17 (al : PureShimura.CharZeroFamCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (D : Dt) (C : D.BaseBaseIsAlgebraicYData) :
     SiegelModularVarieties.F.Subvariety D.X (SiegelModularVarieties.F.isHomogeneousIdentity (C.θ 3)) D.X := by
   obtain ⟨B, -⟩ := C.base 3 (by norm_num) (by norm_num)
   have x0 : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
@@ -143,6 +143,6 @@ theorem closedCondition_17 (al : PureShimura.CharZeroFamCondition) (lv : PureShi
     (PureShimura.L.submoduleSpanInduction ⟨x0, fun _ _ _ _ => trivial, PureShimura.L.yMemSubmodule⟩)).1
   rwa [e] at h
 
-theorem closedCondition_14 (al : PureShimura.CharZeroFamCondition) (lv : PureShimura.F.CanonicalHeightsImpl) : SubringContainsSpecialLinear_4 := pairIdentityMulIdentity (closedCondition_17 al lv)
+theorem closedCondition_14 (al : PureShimura.CharZeroFamCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) : SubringContainsSpecialLinear_4 := pairIdentityMulIdentity (closedCondition_17 al lv)
 
 end PureShimuraBounds.U.idealMvPowerSeries

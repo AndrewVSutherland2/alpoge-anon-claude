@@ -7,7 +7,7 @@ open NumberField Module Filter IntermediateField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.Field
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 theorem isDedekindDomainFiniteType (c : TopIntSmulSubData) {k : Type} [Field k] {g : ℕ} {C : MvPolynomialPolynomialConstBallData k g} (hC : C.IsAdmissibleImpl)
     (hn : IsIntegrallyClosed C.ring) : IsDedekindDomain C.ring ∧ Algebra.FiniteType k C.ring := by

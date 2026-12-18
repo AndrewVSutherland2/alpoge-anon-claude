@@ -33,10 +33,10 @@ theorem iioElim (bs : SubringBaseCondition) (colIdentity : ElimMvPolynomialCondi
     with_reducible_and_instances repeat' first | exact valuationSubringInProof.idImpl | exact valuationSubringInProof.const _ | apply valuationSubringInProof.add | apply valuationSubringInProof.mul | apply valuationSubringInProof.pow) n
   obtain ⟨c, h₆, l₁⟩ := (Filter.Eventually.and ((((((valuationSubringInProof.idImpl.add (.const 3)).pow c₁).add (.const 1)).add .idImpl).add (.const 2)).pow diagonalInProof_6)
     (Filter.eventually_ge_atTop c₁)).exists
-  refine ⟨c, fun D r M w z Δ hn hM E β lam B constantZeroImpl ⟨l1, analyticAtInProof, S, l2Impl, expLeNorm⟩ => ?_⟩
+  refine ⟨c, fun D r M w z Δ hn hM E β lam B argumentInProof_141 ⟨l1, analyticAtInProof, S, l2Impl, expLeNorm⟩ => ?_⟩
   obtain ⟨cd, cc⟩ := ex colIdentity l1
   obtain ⟨s, P, ⟨⟨A₀, a1, a2⟩, ⟨d₁, hZModIdentity_16, hDistBound_14, derivationMatrixGt⟩, p1, p2, p3Impl, primrecGtPair, evalEqFderiv⟩, ⟨h, -, -, primrecGt⟩, d₂, hAdjoinSimple, hPowIdentity_165, hDistEqBy_18⟩ := ch D r M w z Δ hn hM E β lam
-    B constantZeroImpl ⟨l1, analyticAtInProof, S, ⟨l2Impl.1, fun k u => l2Impl.2 k (u.trans (Nat.pow_le_pow_right (by omega) l₁))⟩, expLeNorm⟩ {D.y₀} (by simpa using AutomorphicForms.P.mvPolynomialEqSum)
+    B argumentInProof_141 ⟨l1, analyticAtInProof, S, ⟨l2Impl.1, fun k u => l2Impl.2 k (u.trans (Nat.pow_le_pow_right (by omega) l₁))⟩, expLeNorm⟩ {D.y₀} (by simpa using AutomorphicForms.P.mvPolynomialEqSum)
   obtain ⟨Y, y1Impl, y2, hRLeY⟩ : ∃ Y : ℕ, (Δ + B + Real.log (1 + ({D.y₀} : Finset _).card) + 2) ^ c₁ ≤ Y ∧ Δ ≤ Y ∧
       coeffEqSign (existsFderivContDiff D) (c₂ (existsFderivContDiff D)) c₃ (c₄ (existsFderivContDiff D)) Y ≤ (Δ + B + 2) ^ c := by
     have a := Real.log_le_sub_one_of_pos (two_pos (α := ℝ))

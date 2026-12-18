@@ -32,12 +32,12 @@ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 section
 variable {J : Type} [Fintype J]
 theorem iffEquivIdentity (A : J → M.Sub Unit) (x : J → M.W) : x ∈ (piSubspace A).1 ↔ ∀ j, (fun _ => x j) ∈ (A j).1 :=
-  FiniteMassSubmoduleSystem.iffIInfLeOfFinite.trans (forall_congr' fun j => SubmoduleSystem.Sub.comapSubmoduleIff_2 (f := fun _ : Unit => j))
+  FiniteMassSubmoduleSystem.iffIInfLeOfFinite.trans (forall_congr' fun j => SubmoduleSystem.Sub.comapIff_2 (f := fun _ : Unit => j))
 theorem sumIdentity_7 (A : J → M.Sub Unit) : FiniteMassSubmoduleSystem.rank (piSubspace A) = ∑ j, FiniteMassSubmoduleSystem.rank (A j) := by
   have e : piSubspace A = (SubmoduleSystem.Sub.pi A).comap (selImpl K (Equiv.uniqueProd J Unit)) := SubmoduleSystem.Sub.ext fun x => by
-    rw [iffEquivIdentity, SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.submoduleSystemIff]
+    rw [iffEquivIdentity, SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.submoduleSystemIff]
     rfl
-  rw [e, FiniteMassSubmoduleSystem.comapSubmoduleSel, FiniteMassSubmoduleSystem.submoduleSystemEqSum]
+  rw [e, FiniteMassSubmoduleSystem.comapSel, FiniteMassSubmoduleSystem.submoduleSystemEqSum]
 theorem submoduleSystemSubGt (A B : J → M.Sub Unit) : piSubspace A ⊓ piSubspace B = piSubspace fun j => A j ⊓ B j := SubmoduleSystem.Sub.ext fun x =>
   ((and_congr (iffEquivIdentity A x) (iffEquivIdentity B x)).trans forall_and.symm).trans (iffEquivIdentity (fun j => A j ⊓ B j) x).symm
 theorem subTopUniqueLe {A B : J → M.Sub Unit} (h : ∀ j, A j ≤ B j) : piSubspace A ≤ piSubspace B :=

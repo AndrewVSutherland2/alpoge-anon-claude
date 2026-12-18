@@ -44,7 +44,7 @@ theorem addBound_161 : rank (differentialEqAevalAeval P (n + 1) (n + 2)) ≤ ran
       by_cases hm : m.1 0 = 0
       · exact valueEqZero_675 P hx.1 hm
       · obtain ⟨m', rfl⟩ := neZeroLeLog hm
-        exact congrFun (subIff_3.1 (comapSubmoduleIff_2.1 hx.2)) m'
+        exact congrFun (subIff_3.1 (comapIff_2.1 hx.2)) m'
   rw [rank_eq_rank_map_add_rank_inf_ker (selImpl K (up 0 : ProjectiveVarietiesCondition n → _)), ker, FiniteMassSubmoduleSystem.rank_bot, add_zero]
   refine powLePowLeftSuccLeSuccLe fun _ hy => ?_
   obtain ⟨x, hx, rfl⟩ := selIff.1 hy
@@ -100,7 +100,7 @@ theorem addBound_331 {i : ℕ} (hi : i ≤ n) : rank (differentialEqAevalAeval P
   obtain ⟨π, hπ⟩ := tEqPolynomial P.c (P.c.R - i)
   have e : ∀ r, (slice (finRotate 3) (Nat.sub_le n i) r).1 0 = i := fun r =>
     (sliceEqSub (finRotate 3) _ r).trans (by omega)
-  refine (comapSubmoduleSupLeLe (selImpl K (slice (finRotate 3) (Nat.sub_le n i)))
+  refine (comapSupLeLe (selImpl K (slice (finRotate 3) (Nat.sub_le n i)))
     (B := mapDomainEqDegree (aevalNeIdeal P) (subInProof_30 P.c (P.c.R - i)) i (n - i + 1))
     (Z := piSubspace fun _ => P.c.z.step ((P.c.R - i : ℤ) + 1)) fun _ hy => ?_).trans
     (add_le_add (powLePowLeftSuccLeSuccLe fun x hx => ⟨hx.1.1, (iffEquivIdentity _ _).2 fun m => ?_⟩) le_rfl)
@@ -110,7 +110,7 @@ theorem addBound_331 {i : ℕ} (hi : i ≤ n) : rank (differentialEqAevalAeval P
     simpa [e] using (iffEquivIdentity _ _).1 hx.2 (slice (finRotate 3) (Nat.sub_le n i) r)
   · by_cases hm : m.1 0 = i
     · obtain ⟨r, rfl⟩ := isFiniteMeasureEqStep (finRotate 3) (Nat.sub_le n i) (m := m) (hm.trans (by omega))
-      simpa [e] using (iffEquivIdentity _ _).1 (comapSubmoduleIff_2.1 hx.2) r
+      simpa [e] using (iffEquivIdentity _ _).1 (comapIff_2.1 hx.2) r
     · simpa only [Nat.lt_succ_iff_lt_or_eq, hm, or_false] using (iffEquivIdentity _ _).1 hx.1.2 m
 
 theorem onePointInfty :

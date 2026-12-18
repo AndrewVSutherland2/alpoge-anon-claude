@@ -145,7 +145,7 @@ theorem eq (h : ComputableEncodeBoundCondition_2 F) (h' : ComputableEncodeBoundC
   obtain ⟨t, ht, h⟩ := h
   obtain ⟨s, hs, h'⟩ := h'
   exact ⟨fun a => .eq (t a) (s a), affineHeightIdeal.computableGtPair (Computable.const 0) (affineHeightIdeal.computableGtPair ht hs),
-    fun a p _ v => by simp only [h, h', BaseIntNotPairCases.IsSaturatedImpl]⟩
+    fun a p _ v => by simp only [h, h', BaseIntNotPairCases.Realize]⟩
 
 end ComputableEncodeBoundCondition_2
 

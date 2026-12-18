@@ -6,7 +6,7 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.DistLeAdd2
 open scoped NNReal BigOperators NumberField
 noncomputable section
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.YxHyxTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
@@ -119,8 +119,8 @@ theorem distGt_9 (sc : ZeroFreeHalfPlane.UltrafilterTendstoAtTopRepData) (hω : 
   obtain ⟨yx, hYx, hyx⟩ := id hx
   obtain ⟨yx', hYxHyx, hyx'⟩ := id hx'
   have hG1Impl : (1 : ℝ) ≤ sc.G := by linarith
-  obtain ⟨u, hu, hud, -⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.isRatLeSuppLog w hYx rEqZero hf hδ hδ1 hG1Impl hOneLeSubalgebraEnd rfl rfl
-  obtain ⟨u', hu', hHuQuantitative, -⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.isRatLeSuppLog w hYxHyx hValueEqZero_26 hf' hδ hδ1 hG1Impl hOneLeSubalgebraEnd rfl rfl
+  obtain ⟨u, hu, hud, -⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.isRatLeSuppLog w hYx rEqZero hf hδ hδ1 hG1Impl hOneLeSubalgebraEnd rfl rfl
+  obtain ⟨u', hu', hHuQuantitative, -⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.isRatLeSuppLog w hYxHyx hValueEqZero_26 hf' hδ hδ1 hG1Impl hOneLeSubalgebraEnd rfl rfl
   have hA : w.IsHomogeneousSubalgebraCondition (x ⊞₂ f) (2 * (sc.G + subalgebraEnd_3 + 4))
       (sc.G + FInProof + w.algebraMapInProof * (sc.G + subalgebraEnd_3 + 4) * Real.log (2 * (sc.G + subalgebraEnd_3 + 4) / δ)) (sc.e + efImpl + 8 * δ) := by
     refine ⟨u, hu, ?_⟩

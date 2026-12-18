@@ -33,10 +33,10 @@ theorem powLeMatrix_28 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSer
     ∀ (J : w.AtTopMeasureCondition sc Q₁ ((MatrixInProof.matrixInProof_42 g).of_applyInProof h η))
       (J₀ : ∀ l : Fin (r + 1), w.AtTopMeasureCondition sc Q₀ ((matrixInProof_103 r g l).of_applyInProof h η)),
     ∀ R : ℕ, 2 / 5 * h * sc.G ^ 2 ≤ R → (R : ℝ) ≤ sc.G ^ 4 →
-      CondSuccCondition (FullImpl.famZMod_6 r 0 J Q₀ (Real.toNNReal (2 / 5 * h)) R)
-        (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun β : Unit × Fin (r + 1) => (J₀ β.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+      CondSuccCondition (CoreApproximation.famZMod_6 r 0 J Q₀ (Real.toNNReal (2 / 5 * h)) R)
+        (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun β : Unit × Fin (r + 1) => (J₀ β.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (Θ ^ (-A)) := by
-  obtain ⟨hHfull, hfull⟩ := FullImpl.submoduleMembership_2 hT hH
+  obtain ⟨hHfull, hfull⟩ := CoreApproximation.submoduleMembership_2 hT hH
   refine ⟨hHfull, fun ce hce A => ?_⟩
   obtain ⟨C, cF, hF⟩ := hfull ce hce ⌈A⌉₊
   obtain ⟨c', hD⟩ := RampProfiles.logIdentity_48 hHfull (max cF C)
@@ -57,7 +57,7 @@ theorem powLeMatrix_28 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSer
     have h2 : 1 < ⌈x⌉₊ := lt_of_lt_of_le (by norm_num) (le_trans hSt.hNBound hSet.addBound_6)
     have := (Nat.lt_ceil.mp h2).le
     exact_mod_cast this
-  have hCutOutInWeightIdentity := CutOutInWeightImpl.PostCarrier.leTransMaxBound hx (show c' ≤ c by omega) hSet
+  have hCutOutInWeightIdentity := ProductFamilyEstimates.PostCarrier.leTransMaxBound hx (show c' ≤ c by omega) hSet
   have hLogBound_55 : 0 ≤ Real.log Θ := Real.log_nonneg hOneStrictBound_2
   have hi₀ : ((⌈(C : ℝ) * Real.log Θ / η⌉₊ : ℕ) : ℝ) * η ≤ ((max cF C : ℕ) : ℝ) * Real.log Θ + 1 := by
     have h1 : ((⌈(C : ℝ) * Real.log Θ / η⌉₊ : ℕ) : ℝ) < (C : ℝ) * Real.log Θ / η + 1 :=
@@ -128,14 +128,14 @@ theorem powLeMatrix_28 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSer
             (mul_nonneg (pow_nonneg hY0Impl _) (pow_nonneg hY0Impl _))
       _ ≤ sc.Y ^ (3 * sc.n) * (h * sc.T) ^ c := mul_le_mul_of_nonneg_right hLamIdentity_3 (pow_nonneg (by linarith) _)
       _ ≤ Q₀ := hMulLeAlgebraicNumbers
-  have key : ∀ (a : ℕ → ℝ → ℝ≥0), a = FullImpl.rangeIndicator_2 (Base.expMulPos h η hh hη existsCongr ⌈(C : ℝ) * Real.log Θ / η⌉₊ ⌈Real.log 2 / η⌉₊) (fun i : ℕ => g ((i : ℤ) - ⌈(C : ℝ) * Real.log Θ / η⌉₊)) →
-      ∀ (a' : Fin (r + 1) → ℕ → ℝ → ℝ≥0), (∀ l, a' l = FullImpl.rangeIndicator_3 (Base.expMulPos h η hh hη existsCongr ⌈(C : ℝ) * Real.log Θ / η⌉₊ ⌈Real.log 2 / η⌉₊) (fun i : ℕ => g ((i : ℤ) - ⌈(C : ℝ) * Real.log Θ / η⌉₊)) r l) →
+  have key : ∀ (a : ℕ → ℝ → ℝ≥0), a = CoreApproximation.rangeIndicator_2 (Base.expMulPos h η hh hη existsCongr ⌈(C : ℝ) * Real.log Θ / η⌉₊ ⌈Real.log 2 / η⌉₊) (fun i : ℕ => g ((i : ℤ) - ⌈(C : ℝ) * Real.log Θ / η⌉₊)) →
+      ∀ (a' : Fin (r + 1) → ℕ → ℝ → ℝ≥0), (∀ l, a' l = CoreApproximation.rangeIndicator_3 (Base.expMulPos h η hh hη existsCongr ⌈(C : ℝ) * Real.log Θ / η⌉₊ ⌈Real.log 2 / η⌉₊) (fun i : ℕ => g ((i : ℤ) - ⌈(C : ℝ) * Real.log Θ / η⌉₊)) r l) →
       ∀ (J : w.AtTopMeasureCondition sc Q₁ a) (J₀ : ∀ l, w.AtTopMeasureCondition sc Q₀ (a' l)),
-      CondSuccCondition (FullImpl.famZMod_6 r 0 J Q₀ (Real.toNNReal (2 / 5 * h)) R)
-        (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun β : Unit × Fin (r + 1) => (J₀ β.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+      CondSuccCondition (CoreApproximation.famZMod_6 r 0 J Q₀ (Real.toNNReal (2 / 5 * h)) R)
+        (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun β : Unit × Fin (r + 1) => (J₀ β.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (Θ ^ (-((⌈A⌉₊ : ℕ) : ℝ))) := by
     intro a ha a' ha' J J₀
-    obtain rfl : a' = fun l : Fin (r + 1) => FullImpl.rangeIndicator_3 (Base.expMulPos h η hh hη existsCongr ⌈(C : ℝ) * Real.log Θ / η⌉₊ ⌈Real.log 2 / η⌉₊) (fun i : ℕ => g ((i : ℤ) - ⌈(C : ℝ) * Real.log Θ / η⌉₊)) r l := funext ha'
+    obtain rfl : a' = fun l : Fin (r + 1) => CoreApproximation.rangeIndicator_3 (Base.expMulPos h η hh hη existsCongr ⌈(C : ℝ) * Real.log Θ / η⌉₊ ⌈Real.log 2 / η⌉₊) (fun i : ℕ => g ((i : ℤ) - ⌈(C : ℝ) * Real.log Θ / η⌉₊)) r l := funext ha'
     subst ha
     exact hF w sc (Base.expMulPos h η hh hη existsCongr ⌈(C : ℝ) * Real.log Θ / η⌉₊ ⌈Real.log 2 / η⌉₊) invLeInv (ZeroFreeHalfPlane.InvAntiLeMulOfOneLeRightTheory.coefficientNormOneLePow hStepIdentity_2 (le_max_left cF C)) hBaseEqPowLePowRight hByIdentity hPowEqPowLePowRight hSet.fderivEqElim
       Θ r hr1 hrn realInProof_61 hLe_50 hPowEqPowLePowRight_98 hSt.oneLeMulOfOneLeOfOneLe hLogIdentity_32 (show η ≤ 1 / 10 by linarith [hSt.arithmeticPos]) _ ⌈(C : ℝ) * Real.log Θ / η⌉₊ le_rfl le_rfl

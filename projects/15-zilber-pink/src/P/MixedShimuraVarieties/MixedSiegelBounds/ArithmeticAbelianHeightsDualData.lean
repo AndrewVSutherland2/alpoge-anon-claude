@@ -17,7 +17,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g r M : ℕ} {𝔲 : OptimalSubvarieties.Sub r} {B : SubmoduleFinAttributeCandData g} (𝒟 : OptimalSubvarieties.distLeAdd g r M 𝔲) (C : B.D.BaseBaseIsAlgebraicYData) (C' : B.E.BaseBaseIsAlgebraicYData)
 
 structure ArithmeticAbelianHeightsDualData (U c c1 commuteInProof_2 : ℕ) {μ : ℕ} (α : Fin μ → ℂ) (ρ : ℂ) (V : Set (B.P r)) : Prop where
-  factorialBound : SiegelOptimalBounds.ContainsSpecialLinearImpl U
+  factorialBound : SiegelOptimalBounds.IsLarge U
   le : c1 ≤ c ∧ c ≤ U ∧ Real.log commuteInProof_2 ≤ U ∧ 0 < commuteInProof_2 ∧ (∀ i, (𝒟.α i).degree ≤ U) ∧
     Fintype.card (Fin μ ⊕ (Fin 𝒟.n × Fin (C.r M)) × (Fin 𝒟.n × Fin (C.r M))) ≤ U
   fd : ∃ K : snocLast, (∀ k : snocLast, ρ ∈ k → K ≤ k) ∧ (∀ σ : ℂ ≃+* ℂ, σ ρ = ρ → ∀ t ∈ K, σ t = t) ∧ intermediateFieldAlgebraicNumbers_2 𝒟 C C' K
@@ -49,7 +49,7 @@ structure ArithmeticAbelianHeightsDualData (U c c1 commuteInProof_2 : ℕ) {μ :
       (∀ i, rtImpl (𝒟.θ x.1) i ∈ k) → MvPolynomialAevalCondition M x.1 k₁ y → OptimalSubvarieties.ThetaGaloisOrbits.matrixInProof_2 M 𝔲 x.1 → submoduleInProof_3 k (DimFinrankCondition M 𝔲 x.1) t →
         ht y ≤ U * (logDiscr_2 k + t + finrank ℚ k + (ht α' + ht ω))
 
-theorem subMembership {U c β : ℕ} (containsSpecialLinear_16 : SiegelOptimalBounds.ContainsSpecialLinearImpl U) (h1 : c ≤ U) (hβ : β = 14 * (1 + U + U ^ 3 * (1 + 4 * U)) ^ 4) : β ^ 2 ≤ E 1 U ∧
+theorem subMembership {U c β : ℕ} (containsSpecialLinear_16 : SiegelOptimalBounds.IsLarge U) (h1 : c ≤ U) (hβ : β = 14 * (1 + U + U ^ 3 * (1 + 4 * U)) ^ 4) : β ^ 2 ≤ E 1 U ∧
     (β ^ 2) ^ c ≤ E 1 U ∧ 2 * U * β * (6 + U ^ 3 * (1 + (4 * β ^ 2 + 1) ^ c)) ≤ E 1 U ∧ 2 * c + 2 + 1 ≤ E 1 U ∧ U + 1 ≤ E 1 U := by
   subst hβ
   have h5 := le_refl U

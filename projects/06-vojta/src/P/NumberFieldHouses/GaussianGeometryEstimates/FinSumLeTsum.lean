@@ -6,14 +6,14 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.Box
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction NumberField modularFormCard Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.GaussianGeometryMethod
 
-namespace SupportMonomialScalarColumnImage
+namespace SupportMonomialLocalBoxSumDefect
 
-theorem scalarColumnImageNonneg (A : SubmoduleMaskElimMaskData) (ℓ : Nat.Primes) (y z : A.M.F) : 0 ≤ A.B.scalarColumnImage ℓ y z :=
+theorem localBoxSumDefectNonneg (A : SubmoduleMaskElimMaskData) (ℓ : Nat.Primes) (y z : A.M.F) : 0 ≤ A.B.localBoxSumDefect ℓ y z :=
   integral_nonneg fun _ => ENNReal.toReal_nonneg
 
 theorem summableGtLog_2 (eq : PrimesSupportMonomialCondition_3) (fin : SupportMonomialSummableCondition) {A : SubmoduleMaskElimMaskData} {y z : A.M.F} {R : ℕ} (xEqZero : A.RangeStepCondition y)
     (subringInProof_8 : A.RangeStepCondition z) (hy : BinaryForms.IsIntegerStepWithin y R) (hz : BinaryForms.IsIntegerStepWithin z R) :
-    Summable fun ℓ : Nat.Primes => Real.log ℓ * A.B.scalarColumnImage ℓ y z := by
+    Summable fun ℓ : Nat.Primes => Real.log ℓ * A.B.localBoxSumDefect ℓ y z := by
   simp only [eq A _ y z R hy hz, Finset.mul_sum]
   exact summable_sum fun i _ => (fin A y z R i xEqZero subringInProof_8 hy hz).2
 
@@ -23,7 +23,7 @@ theorem stepEqIoc_3 {A : SubmoduleMaskElimMaskData} {y : A.M.F} {R : ℝ} (hy : 
 
 theorem primesLeLog (merge : ConvIndexTheory.SubPrimesCondition) (sup : SummableNeTopOfTsumNeTopTheory.SubCondition_5) {A : SubmoduleMaskElimMaskData} {y z : A.M.F} {R : ℕ}
     (hR : 1 ≤ R) (xEqZero : A.RangeStepCondition y) (subringInProof_8 : A.RangeStepCondition z) (hy : BinaryForms.IsIntegerStepWithin y R) (hz : BinaryForms.IsIntegerStepWithin z R) :
-    ∑' ℓ : Nat.Primes, Real.log ℓ * A.B.scalarColumnImage ℓ y z ≤
+    ∑' ℓ : Nat.Primes, Real.log ℓ * A.B.localBoxSumDefect ℓ y z ≤
       A.D y + A.D z - A.D (y ⊞₂ z) + 96 * R * Real.log (2 * R) := by
   have my : StepLogCondition y 1 R := supportMonomialIff.2 hy
   have idealMvPolynomial : StepLogCondition z 1 R := supportMonomialIff.2 hz
@@ -39,19 +39,19 @@ theorem primesLeLog (merge : ConvIndexTheory.SubPrimesCondition) (sup : Summable
   simp only [SubmoduleMaskElimMaskData.D, isIntegralZMod, isIntegralInProof, hBoxIdentity_4]
   linarith
 
-end SupportMonomialScalarColumnImage
+end SupportMonomialLocalBoxSumDefect
 
-open SupportMonomialScalarColumnImage in
+open SupportMonomialLocalBoxSumDefect in
 theorem finSumLeTsum (merge : ConvIndexTheory.SubPrimesCondition) (sup : SummableNeTopOfTsumNeTopTheory.SubCondition_5) (eq : PrimesSupportMonomialCondition_3)
-    (fin : SupportMonomialSummableCondition) : SupportMonomialScalarColumnImage := by
+    (fin : SupportMonomialSummableCondition) : SupportMonomialLocalBoxSumDefect := by
   intro A y z R hR xEqZero subringInProof_8 hy hz
-  refine ⟨fun ℓ => scalarColumnImageNonneg A ℓ y z, fun s => ?_⟩
+  refine ⟨fun ℓ => localBoxSumDefectNonneg A ℓ y z, fun s => ?_⟩
   have hs := (summableGtLog_2 eq fin xEqZero subringInProof_8 hy hz).sum_le_tsum s fun ℓ _ =>
-    mul_nonneg (Real.log_natCast_nonneg _) (scalarColumnImageNonneg A ℓ y z)
+    mul_nonneg (Real.log_natCast_nonneg _) (localBoxSumDefectNonneg A ℓ y z)
   have ht := primesLeLog merge sup hR xEqZero subringInProof_8 hy hz
   have differentiableOnEqExp : 0 ≤ (R : ℝ) * Real.log (2 * R) :=
     mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by have : (1 : ℝ) ≤ R := (by exact_mod_cast hR); linarith))
-  simp only [mul_comm (A.B.scalarColumnImage _ y z)]
+  simp only [mul_comm (A.B.localBoxSumDefect _ y z)]
   nlinarith
 
 end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.Box

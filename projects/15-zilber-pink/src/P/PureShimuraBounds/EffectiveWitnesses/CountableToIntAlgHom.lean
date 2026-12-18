@@ -5,7 +5,7 @@ namespace PureShimuraBounds.EffectiveWitnesses.EvalMonomialProdPUnitTheory
 open MvPolynomial PureShimura PureShimura.PadicFrobenius PureShimura.PowerSeriesExpansions AckLeAckLtAckRightTheory NumberField
 
 variable {σ τ : Type} [Fintype σ] [Fintype τ] {R R' : ℕ}
-theorem subgroupCompAevalApply (analyticAtEqDet : K.ContainsSpecialLinearElimCard) {B : Type} [CommRing B] {f : σ → B} {υ : τ → B} (b : ContainsSpecialLinearImpl R) (r : Fintype.card σ ≤ R) (z : C.MatrixRootCondition R υ)
+theorem subgroupCompAevalApply (analyticAtEqDet : K.ContainsSpecialLinearElimCard) {B : Type} [CommRing B] {f : σ → B} {υ : τ → B} (b : IsLarge R) (r : Fintype.card σ ≤ R) (z : C.MatrixRootCondition R υ)
     (e : ∀ l, C.AnalyticOnNhdBallMapsToKroneckerData R υ (f l)) (x : B →+* ℂ) (singleMembership : {y : B →+* ℂ | y ∘ f = x ∘ f}.Finite) : SubmoduleMatrixCondition ℂ (A 2 R) (x ∘ f) (x ∘ υ) := by
   choose P p1 p2 using e
   have k : ∀ x : B →+* ℂ, subgroupInProof_4 P (x ∘ f) (x ∘ υ) := fun x => funext fun l =>

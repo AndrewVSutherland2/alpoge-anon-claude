@@ -18,7 +18,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.HcsSetIntegralNonnegTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HcsSetIntegralNonnegTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ArithmeticProofFramework.ResidueGeometry.AbsSubLeExpectEqSumDivCardTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -136,4 +136,4 @@ theorem rangeIoiLeMatrix_2 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoA
   linarith only [key, hexpImpl, hs2', h1, h2, h3, h4, h5, h6Impl, hMulEqMulNonneg_2, e1, e2]
 
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.HcsSetIntegralNonnegTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.HcsSetIntegralNonnegTheory

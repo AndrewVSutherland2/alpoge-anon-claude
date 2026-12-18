@@ -26,7 +26,7 @@ theorem logGt_3 {L : Type} [Field L] {n n' k : ℕ} {A a : Fin n → L} {B b : F
 end CastInvNatKaehlerDifferentialTheory
 open CastInvNatKaehlerDifferentialTheory
 
-theorem genMembership_3 (_h : ValuationDataValuationData) : GeneralPositionImpl := by
+theorem genMembership_3 (_h : ValuationDataValuationData) : ExistsLocalGenerators := by
   classical
   intro K L _ _ _ _ Φ d S
   obtain ⟨f₀, m₀, e₀, s₀, u₀⟩ := existsLocalRingValuationBound S

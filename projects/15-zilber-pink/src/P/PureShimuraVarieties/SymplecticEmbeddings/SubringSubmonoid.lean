@@ -173,7 +173,7 @@ theorem subInProof_13.evalIdentity_3 (m : x ∈ subalgebraMatrix (Algebra.adjoin
     ((addBound (t + s) x m.1 n2Impl).2 ▸ t2)) using 1
   rw [smul_mul_assoc, smul_smul, f, zpow_add₀ analyticAtInProof, _root_.zpow_neg, _root_.zpow_natCast]
   congr 1; have := zpow_ne_zero t (analyticAtInProof (l := l)); push_cast; field_simp
-theorem subInProof_13.existsMvPolynomialTotalDegree (P : BinaryPolynomialImpl.valuationSubringInProof l) (i : Λ) (m : x ∈ subalgebraMatrix (Algebra.adjoin ℚ_[l] 𝒢)) (n : (x * ε i + (1 - ε i)).det ≠ 0)
+theorem subInProof_13.existsMvPolynomialTotalDegree (P : MatrixLieAlgebras.valuationSubringInProof l) (i : Λ) (m : x ∈ subalgebraMatrix (Algebra.adjoin ℚ_[l] 𝒢)) (n : (x * ε i + (1 - ε i)).det ≠ 0)
     (h : ∀ a ∈ spectrum ℂ (x.map P.j), a ≠ 0 → ∃ t : ℤ, P.O.valuation a = P.O.valuation (l : ℂ) ^ t) :
     ∃ t : ℤ, maxBound_2 (ε i) ((l : ℚ_[l]) ^ t • x) = 0 := by
   obtain ⟨b, b', d⟩ := L.du

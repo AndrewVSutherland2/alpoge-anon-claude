@@ -23,15 +23,15 @@ section rel
 variable [Fintype ρ] [DecidableEq ρ] [Fintype κ] [Fintype ρ'] [DecidableEq ρ'] [Fintype κ']
   {s : FilteredColumnSystem BinaryIndex ρ κ} {s' : FilteredColumnSystem BinaryIndex ρ' κ'}
 
-theorem idealInclusionHs (hq : MatrixIsAdmissibleCondition I E q) (hs : s.IsAdmissible (LocalImpl I E)) (hs' : s'.IsAdmissible (LocalImpl I E))
+theorem idealInclusionHs (hq : MatrixIsAdmissibleCondition I E q) (hs : s.IsAdmissible (IsStepFiltration I E)) (hs' : s'.IsAdmissible (IsStepFiltration I E))
     {c : ℝ} (h : ∀ {ρ₁ κ₁ : Type} [Fintype ρ₁] [DecidableEq ρ₁] [Fintype κ₁]
-      (t : FilteredColumnSystem BinaryIndex ρ₁ κ₁), t.IsAdmissible (LocalImpl I E) → q (s.directSum t) ≤ q (s'.directSum t) + c) :
+      (t : FilteredColumnSystem BinaryIndex ρ₁ κ₁), t.IsAdmissible (IsStepFiltration I E) → q (s.directSum t) ≤ q (s'.directSum t) + c) :
     ValuationSubmonoidCondition (quotientOutInProof q) (idealInclusion hs) (idealInclusion hs') c := fun u => MvPolynomialSubringCondition.adjoinEqTop u fun ht => by
   rw [idealInclusionIdentity_5, idealInclusionIdentity_5, quotientOutIdentity hq, quotientOutIdentity hq]
   exact h _ ht
 
-theorem tendstoBound_2 (hs : s.IsAdmissible (LocalImpl I E)) : ∃ (x : ρ → PartitionPath BinaryIndex) (β : ρ → ℝ)
-    (hx : ∀ j, LocalImpl I E (x j)),
+theorem tendstoBound_2 (hs : s.IsAdmissible (IsStepFiltration I E)) : ∃ (x : ρ → PartitionPath BinaryIndex) (β : ρ → ℝ)
+    (hx : ∀ j, IsStepFiltration I E (x j)),
     ∀ q : ColumnFunctional BinaryIndex, MatrixIsAdmissibleCondition I E q → ValuationSubmonoidCondition (quotientOutInProof q) (idealInclusion (isAdmissibleInProof hx β)) (idealInclusion hs) 0 := by
   choose g hg using hs.2
   have hA : StepSubmoduleSystemCondition (FilteredColumnSystem.identitySystem (fun j => s.x (g j)) fun j => s.β (g j)) s id g :=
@@ -42,7 +42,7 @@ theorem tendstoBound_2 (hs : s.IsAdmissible (LocalImpl I E)) : ∃ (x : ρ → P
   exact StepSubmoduleSystemCondition.le (e := .sumCongr (.refl _) (.refl _)) hq
     (isAdmissibleInProof_3 (isAdmissibleInProof (fun j => hs.1 (g j)) _) ht) (isAdmissibleInProof_3 hs ht) (hA.mprInProof (.reflImpl t))
 
-theorem relBound_11 (hq : MatrixIsAdmissibleCondition I E q) (hs : s.IsAdmissible (LocalImpl I E)) (hs' : s'.IsAdmissible (LocalImpl I E))
+theorem relBound_11 (hq : MatrixIsAdmissibleCondition I E q) (hs : s.IsAdmissible (IsStepFiltration I E)) (hs' : s'.IsAdmissible (IsStepFiltration I E))
     {p : Matrix ρ' ρ ℤ} {p' : Matrix ρ ρ' ℤ} {m : Matrix κ κ' ℤ} (h₁ : p * p' = 1)
     (h₂ : p' * p = 1) (hvImpl : s'.v = p * s.v * m)
     (hm : ∀ i i', m i i' ≠ 0 → s.x i = s'.x i' ∧ s'.β i' ≤ s.β i) :
@@ -60,8 +60,8 @@ theorem relBound_11 (hq : MatrixIsAdmissibleCondition I E q) (hs : s.IsAdmissibl
     · obtain rfl : i = i' := by by_contra hNeInProof; exact h (Matrix.one_apply_ne hNeInProof)
       exact ⟨rfl, le_rfl⟩
 
-theorem idealInclusionIsAdmissible (hq : MatrixIsAdmissibleCondition I E q) (htriImpl : MatrixIsAdmissibleCondition_2 I E q) (hs : s.IsAdmissible (LocalImpl I E))
-    (hs' : s'.IsAdmissible (LocalImpl I E)) {u : Matrix ρ κ' ℤ} (hu : (s.blockUpperTriangular u s').IsAdmissible (LocalImpl I E)) :
+theorem idealInclusionIsAdmissible (hq : MatrixIsAdmissibleCondition I E q) (htriImpl : MatrixIsAdmissibleCondition_2 I E q) (hs : s.IsAdmissible (IsStepFiltration I E))
+    (hs' : s'.IsAdmissible (IsStepFiltration I E)) {u : Matrix ρ κ' ℤ} (hu : (s.blockUpperTriangular u s').IsAdmissible (IsStepFiltration I E)) :
     ValuationSubmonoidCondition (quotientOutInProof q) (idealInclusion (isAdmissibleInProof_3 hs hs')) (idealInclusion hu) 0 := by
   refine idealInclusionHs hq _ hu fun t ht => ?_
   have hA : subsemiringDep ((s.blockUpperTriangular u s').directSum t) (s.blockUpperTriangular (Matrix.fromCols u 0) (s'.directSum t)) :=
@@ -72,8 +72,8 @@ theorem idealInclusionIsAdmissible (hq : MatrixIsAdmissibleCondition I E q) (htr
     (subsemiringDepS s s' t), subsemiringDep.eq hq (isAdmissibleInProof_3 hu ht) hB hA]
   exact htriImpl _ _ _ hs (isAdmissibleInProof_3 hs' ht) hB
 
-theorem inlHprimeEq [DecidableEq κ] (hprime : IsAdmissibleLocalCondition_5 I E q ℓ) (hs : s.IsAdmissible (LocalImpl I E))
-    (hs' : s'.IsAdmissible (LocalImpl I E)) {i : κ} (hi : (s.scaleAndShiftColumn i ℓ 1).IsAdmissible (LocalImpl I E)) :
+theorem inlHprimeEq [DecidableEq κ] (hprime : IsAdmissibleLocalCondition_5 I E q ℓ) (hs : s.IsAdmissible (IsStepFiltration I E))
+    (hs' : s'.IsAdmissible (IsStepFiltration I E)) {i : κ} (hi : (s.scaleAndShiftColumn i ℓ 1).IsAdmissible (IsStepFiltration I E)) :
     q ((s.scaleAndShiftColumn i ℓ 1).directSum s') = q (s.directSum s') := by
   classical
   have e : (s.scaleAndShiftColumn i ℓ 1).directSum s' = (s.directSum s').scaleAndShiftColumn (.inl i) ℓ 1 := by
@@ -96,9 +96,9 @@ theorem hsBetaReduce (Δ : MvPolynomialSubringCondition I E →+ ℝ) : IsAdmiss
 include hΔ
 
 theorem matrixIdentity_162 (hq : MatrixIsAdmissibleCondition I E q) [Fintype ρ] [DecidableEq ρ] [Fintype κ]
-    {s₁ s₂ : FilteredColumnSystem BinaryIndex ρ κ} (h₁ : s₁.IsAdmissible (LocalImpl I E)) (h₂ : s₂.IsAdmissible (LocalImpl I E)) {c : ℝ}
+    {s₁ s₂ : FilteredColumnSystem BinaryIndex ρ κ} (h₁ : s₁.IsAdmissible (IsStepFiltration I E)) (h₂ : s₂.IsAdmissible (IsStepFiltration I E)) {c : ℝ}
     (h : ∀ {ρ₁ κ₁ : Type} [Fintype ρ₁] [DecidableEq ρ₁] [Fintype κ₁] (t : FilteredColumnSystem BinaryIndex ρ₁ κ₁),
-      t.IsAdmissible (LocalImpl I E) → q (s₁.directSum t) = q (s₂.directSum t) + c) :
+      t.IsAdmissible (IsStepFiltration I E) → q (s₁.directSum t) = q (s₂.directSum t) + c) :
     matrixInProof_282 Δ s₁ = matrixInProof_282 Δ s₂ + c := by
   rw [matrixEqIdealInclusion _ h₁, matrixEqIdealInclusion _ h₂]
   refine le_antisymm (hΔ _ _ _ (idealInclusionHs hq h₁ h₂ fun t ht => (h t ht).le)) ?_
@@ -107,14 +107,14 @@ theorem matrixIdentity_162 (hq : MatrixIsAdmissibleCondition I E q) [Fintype ρ]
 
 theorem addIdentity_559 (hq : MatrixIsAdmissibleCondition I E q) [Fintype ρ] [DecidableEq ρ] [Fintype κ]
     [Fintype ρ'] [DecidableEq ρ'] [Fintype κ'] {s₁ s₂ : FilteredColumnSystem BinaryIndex ρ κ} {s' : FilteredColumnSystem BinaryIndex ρ' κ'}
-    (h₁ : s₁.IsAdmissible (LocalImpl I E)) (h₂ : s₂.IsAdmissible (LocalImpl I E)) (hs' : s'.IsAdmissible (LocalImpl I E))
+    (h₁ : s₁.IsAdmissible (IsStepFiltration I E)) (h₂ : s₂.IsAdmissible (IsStepFiltration I E)) (hs' : s'.IsAdmissible (IsStepFiltration I E))
     {c : ℝ} (h : ∀ {ρ₁ κ₁ : Type} [Fintype ρ₁] [DecidableEq ρ₁] [Fintype κ₁]
-      (t : FilteredColumnSystem BinaryIndex ρ₁ κ₁), t.IsAdmissible (LocalImpl I E) → q (s₁.directSum t) = q (s₂.directSum t) + c) :
+      (t : FilteredColumnSystem BinaryIndex ρ₁ κ₁), t.IsAdmissible (IsStepFiltration I E) → q (s₁.directSum t) = q (s₂.directSum t) + c) :
     matrixInProof_282 Δ (s₁.directSum s') = matrixInProof_282 Δ (s₂.directSum s') + c := by
   linarith [hsBetaReduce Δ _ _ h₁ hs', hsBetaReduce Δ _ _ h₂ hs', matrixIdentity_162 hΔ hq h₁ h₂ h]
 
 theorem idealInclusionZeroAddLe (hq : MatrixIsAdmissibleCondition I E q) (hsub : IsAdmissibleLocalCondition_3 I E q) [Fintype ρ] [DecidableEq ρ]
-    [Fintype κ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (LocalImpl I E)) : matrixInProof_282 Δ s ≤ q s := by
+    [Fintype κ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (IsStepFiltration I E)) : matrixInProof_282 Δ s ≤ q s := by
   have h := hΔ (idealInclusion hs) 0 (q s) fun u => MvPolynomialSubringCondition.adjoinEqTop u fun ht => by
     rw [idealInclusionIdentity_5, MvPolynomialSubringCondition.addEqA_2, quotientOutIdentity hq, quotientOutIdentity hq, add_comm]
     exact hsub _ _ hs ht

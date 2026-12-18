@@ -125,7 +125,7 @@ theorem distBound_91 {θ : ℝ≥0} (hLe_117 : ∀ m μ, a m μ ≤ θ) (hOneLeE
   set u := ζ.Y X with hudef
   set u' := ζ.Y (mvPolynomialPolynomial_2 X (κ ∘ β)) with maxInProof_126
   let y : FamImpl w (ZMod q × Δ) :=
-    add (comapSubmodule Prod.fst toFunInvFunMap_2 ζ.toFamImpl) (distDistBound θ Prod.snd (aevalIff : FamImpl w (ZMod q × Δ)))
+    add (comap Prod.fst toFunInvFunMap_2 ζ.toFamImpl) (distDistBound θ Prod.snd (aevalIff : FamImpl w (ZMod q × Δ)))
   have hYEqSingle : ∀ V : MixedSampleSpace → ZMod q × Δ,
       y.Y V = ζ.Y (fun o => (V o).1) ⊞₂ θ • entropyFiltration w.A.toGaussianGeometry (fun o => (V o).2) := by
     intro V
@@ -150,7 +150,7 @@ theorem distBound_91 {θ : ℝ≥0} (hLe_117 : ∀ m μ, a m μ ≤ θ) (hOneLeE
     exact h
   have L2 : Le (fun (b : ZMod Q) (v : ZMod q × Δ) => b + ((κ v.2 : ℤ) : ZMod Q)) _J.toNeZeroSubmoduleZModDigitsData.toFamImpl y
       (oneInProof sc 1) :=
-    actInProof_14 (actInProof_6 hZModGt_4 (comapSubmodule Prod.fst toFunInvFunMap_2 ζ.toFamImpl))
+    actInProof_14 (actInProof_6 hZModGt_4 (comap Prod.fst toFunInvFunMap_2 ζ.toFamImpl))
       (fun V => boxMidIdentityEq _ _)
   have IsOpenIsConnectedCondition := actGt_4 L1 L2
   let χ : ZMod q × Δ → ZMod q := fun v => v.1 + ((κ v.2 : ℤ) : ZMod q)

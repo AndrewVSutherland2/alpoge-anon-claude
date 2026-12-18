@@ -1,5 +1,5 @@
 import P.PureShimuraVarieties.RootsAndWeights.CanonicalHeights
-import P.PureShimuraVarieties.LieLattices.CutOutInWeight
+import P.PureShimuraVarieties.LieLattices.FixingInvolutionPair
 import P.PureShimuraVarieties.AdelicGaloisAction.StarMemSInf
 import P.PureShimuraVarieties.RootsAndWeights.TraceDualMemIInter
 
@@ -8,7 +8,7 @@ noncomputable section
 namespace PureShimura.MinusculeWeights
 open Matrix Complex
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4)
-open InvariantKernel (matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition MatrixRankEvalDistinctSpanData ContainsSpecialLinearImpl MatrixLieCondition_3)
+open InvariantKernel (matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition MatrixRankEvalDistinctSpanData HasNonscalarCommutant MatrixLieCondition_3)
 open LT.A (valuationSubringArithmeticAction valuationSubringInProof)
 open LT.M (SchemeBranchSmoothCurveIntegralData)
 abbrev dualNumber := IntermediateField ℚ ℂ
@@ -54,7 +54,7 @@ def CharPPerfectFieldCondition (P : ∀ (D : Dt) (_ : MatrixMvPolynomialConditio
       FlipCondition m ℝ → (valuationSubringArithmeticAction → ℤ) → Prop) : Prop := ∀ D J E (ι : Type) [Fintype ι] [DecidableEq ι] (h : ι → ℂ) ν 𝔪 ρ m
   (β : Matrix ι (Fin m) ℂ) ϱ ψ a z n, AlgebraicNumbersMatrixIntermediate J E h ν 𝔪 ρ β ϱ ψ a z n → P D J E h ν 𝔪 ρ β ϱ ψ a z n
 
-def LieColCondition : Prop := ∀ (D : Dt) J E r A (P : Lie.IntermediateFieldMatrixSubmoduleData D.L J E (r := r) A ⊤) ϖ s col (n : valuationSubringArithmeticAction → ℤ), J ∈ D.X → Lie.FiniteDimensionalStarCondition E → P.FullImpl →
+def LieColCondition : Prop := ∀ (D : Dt) J E r A (P : Lie.IntermediateFieldMatrixSubmoduleData D.L J E (r := r) A ⊤) ϖ s col (n : valuationSubringArithmeticAction → ℤ), J ∈ D.X → Lie.FiniteDimensionalStarCondition E → P.ConjugatesCommute →
   submoduleInProof_90 A ϖ s col → (∀ σ τ : valuationSubringArithmeticAction, ((∀ x ∈ E, τ x = σ x) → n τ = n σ) ∧ ((∀ x ∈ E, τ x = star (σ x)) → n τ = -n σ - 1)) →
   ∃ η : Fin r → ℝ, (∀ i, (η i : ℂ) ∈ E ∧ 0 < η i * (-1) ^ P.μ (.refl ℂ) i) ∧ ∃ ρ m β ϱ ψ a z,
     AlgebraicNumbersMatrixIntermediate (m := m) J E (fun p : s => ∏ i, (η i : ℂ) ^ p.1 i) (fun σ p => p.1 ⬝ᵥ P.μ σ) (ofRealIdentity_4 A ϖ s col Finset.univ) ρ β ϱ ψ a z n
@@ -63,10 +63,10 @@ def SubmoduleValuationSubringCondition : Prop := MvPolynomialTotalDegreeConditio
   (∀ ω ∈ TrdegOverCondition_2 D, ∃ f ∈ E, star f = f ∧ ∀ x, ρ (matrixInProof_8 ω *ᵥ x) = f • ρ x) ∧
   ∀ f ∈ E, star f = f → ∃ ω ∈ TrdegOverCondition_2 D, ∀ x, ρ (matrixInProof_8 ω *ᵥ x) = f • ρ x
 def SubringContainsSpecialLinear : Prop := MvPolynomialTotalDegreeCondition_13 fun D J E _ _ _ h ν 𝔪 ρ => (∀ K K', SingleSubmoduleCondition E h ν 𝔪 K K' → subringInProof_27 D J E h ν 𝔪 (cjImpl ρ K K')) ∧
-  ∀ (submoduleInProof_681 : Fin 2 → _) (U : Fin 2 → _) K K', (∀ i, subringInProof E h ν 𝔪 (submoduleInProof_681 i) (U i)) → SingleSubmoduleCondition E h ν 𝔪 K K' → artinLSeriesFilter ν 𝔪 U K K' → IsStarProjectionCondition D → ContainsSpecialLinearImpl D → MatrixLieCondition_3 D →
-    ∃ t, InvariantKernel.CutOutInWeightImpl D J t ∧ AdImpl ρ (fderivEqAdd (U 0)) (t 0) ∧ AdImpl (cjImpl ρ K K') (fderivEqAdd (U 1)) (t 1)
-def GeneralTypeIsAlgebraicCondition : Prop := MvPolynomialTotalDegreeCondition_13 fun D J E _ _ _ h ν 𝔪 ρ => ∀ submoduleInProof_681 U t, subringInProof E h ν 𝔪 submoduleInProof_681 U → AdImpl ρ (fderivEqAdd U) t → D.subsemiringDep D t → aevalIff_2 t J = J → ContainsSpecialLinearImpl D →
-  ∃ H φ c J', MatrixRankEvalDistinctSpanData D t H φ c ∧ aevalIff_2 φ J' + c = J ∧ ContainsSpecialLinearImpl H ∧ MatrixLieCondition_3 H ∧ subringInProof_27 H J' E h ν submoduleInProof_681 (ρ ∘ₗ (matrixInProof_8 φ).mulVecLin)
+  ∀ (submoduleInProof_681 : Fin 2 → _) (U : Fin 2 → _) K K', (∀ i, subringInProof E h ν 𝔪 (submoduleInProof_681 i) (U i)) → SingleSubmoduleCondition E h ν 𝔪 K K' → TransverseInvolutions ν 𝔪 U K K' → IsStarProjectionCondition D → HasNonscalarCommutant D → MatrixLieCondition_3 D →
+    ∃ t, InvariantKernel.FixingInvolutionPair D J t ∧ AdImpl ρ (fderivEqAdd (U 0)) (t 0) ∧ AdImpl (cjImpl ρ K K') (fderivEqAdd (U 1)) (t 1)
+def GeneralTypeIsAlgebraicCondition : Prop := MvPolynomialTotalDegreeCondition_13 fun D J E _ _ _ h ν 𝔪 ρ => ∀ submoduleInProof_681 U t, subringInProof E h ν 𝔪 submoduleInProof_681 U → AdImpl ρ (fderivEqAdd U) t → D.subsemiringDep D t → aevalIff_2 t J = J → HasNonscalarCommutant D →
+  ∃ H φ c J', MatrixRankEvalDistinctSpanData D t H φ c ∧ aevalIff_2 φ J' + c = J ∧ HasNonscalarCommutant H ∧ MatrixLieCondition_3 H ∧ subringInProof_27 H J' E h ν submoduleInProof_681 (ρ ∘ₗ (matrixInProof_8 φ).mulVecLin)
 def MatrixZModSubDepCondition : Prop := CharPPerfectFieldCondition fun D J E _ _ _ h ν 𝔪 ρ m β ϱ ψ a z n =>
   (∀ K K', SingleSubmoduleCondition E h ν 𝔪 K K' → AlgebraicNumbersMatrixIntermediate J E h ν 𝔪 (cjImpl ρ K K') (K' * β) ϱ ψ a z n) ∧ (∀ X, DiagonalMvPolynomialCondition E X → ∃ c, subringInProof_35 β X c) ∧
   (∀ i j, ϱ i * ϱ j - ϱ j * ϱ i = ∑ k, (D.L.c i k j : ℚ) • ϱ k ∧ (ϱ i)ᵀ * ψ + ψ * ϱ i = 0 ∧ a * ϱ i = ϱ i * a) ∧
@@ -92,10 +92,10 @@ def MatrixAnalyticOnNhdCondition : Prop := CharPPerfectFieldCondition fun D J E 
   (φ' : Matrix (Fin D.n) (Fin H'.n) ℚ) J' labOfApply submoduleInProof_681 submoduleInProof_686 U U' e, subringInProof_27 H J' E h ν submoduleInProof_681 (ρ ∘ₗ (matrixInProof_8 φ).mulVecLin) →
   subringInProof_27 H' labOfApply E h ν submoduleInProof_686 (ρ ∘ₗ (matrixInProof_8 φ').mulVecLin) → subfieldInProof_2 h ν submoduleInProof_681 submoduleInProof_686 U U' → subringInProof_35 β (inlGtInr U) e →
   ∃ e', e' * e = e' ∧ (∀ b ∈ CommuteIsHomogeneousCondition ϱ a φ, b * matrixInProof_8 e' = matrixInProof_8 e' * b) ∧ InvariantKernel.submonoidInProof_5 ϱ ψ a J φ' e'
-def ContainsSpecialLinearMatrixCondition_11 : Prop := ∀ D, IsStarProjectionCondition D → ContainsSpecialLinearImpl D → MatrixLieCondition_3 D → ∃ y t m ϱ ψ a z e, InvariantKernel.CardSubMembershipCondition (D := D) (m := m) ϱ ψ a y z t e ∧
+def ContainsSpecialLinearMatrixCondition_11 : Prop := ∀ D, IsStarProjectionCondition D → HasNonscalarCommutant D → MatrixLieCondition_3 D → ∃ y t m ϱ ψ a z e, InvariantKernel.CardSubMembershipCondition (D := D) (m := m) ϱ ψ a y z t e ∧
   (matrixInProof_6 ψ * NormedSpace.exp ((Real.pi / 2) • padicAlgCl_2 ϱ z y)).PosDef ∧ ∃ q : ℚ, 0 < q ∧ ∀ i, ∀ y ∈ D.X, aevalIff_2 (t i) y = y →
     ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v → ((∑ k, v k • matrixInProof_6 (ϱ k)) ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v)
-def LieCanonicalHeightsCondition : Prop := Lie.IsAlgClosedCharZeroCondition_3 → MatrixSubmoduleZModCondition → CanonicalHeightsImpl → SubgroupEquivMvPolynomialCondition → RangeAlgebraMapCondition → LieColCondition → SubringContainsSpecialLinear → GeneralTypeIsAlgebraicCondition → MatrixZModSubDepCondition → SubringSubsemiringDepCondition → SubfieldSubringCondition → MatrixAnalyticOnNhdCondition → ContainsSpecialLinearMatrixCondition_11
+def LieCanonicalHeightsCondition : Prop := Lie.IsAlgClosedCharZeroCondition_3 → MatrixSubmoduleZModCondition → MinusculeLieAlgebraSimple → SubgroupEquivMvPolynomialCondition → RangeAlgebraMapCondition → LieColCondition → SubringContainsSpecialLinear → GeneralTypeIsAlgebraicCondition → MatrixZModSubDepCondition → SubringSubsemiringDepCondition → SubfieldSubringCondition → MatrixAnalyticOnNhdCondition → ContainsSpecialLinearMatrixCondition_11
 theorem matrixEqCard (h : ContainsSpecialLinearMatrixCondition_11) : InvariantKernel.PtsFullCondition := fun D a b c =>
   let ⟨y, t, m, ϱ, ψ, a, z, e, d, _⟩ := h D a b c
   ⟨y, t, m, ϱ, ψ, a, z, e, d⟩

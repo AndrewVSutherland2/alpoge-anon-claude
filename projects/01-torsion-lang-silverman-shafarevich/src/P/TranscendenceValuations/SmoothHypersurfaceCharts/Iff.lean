@@ -32,7 +32,7 @@ theorem topElimMap : SmoothHypersurfacesProjectiveData → AlgebraicClosureValua
       · convert t1 a O u i D' d I (wt I i) rfl using 1
         simp only [singleIdentity_2, Pi.smul_apply, smul_eq_mul, mul_assoc, ← Finset.mul_sum]
         ring
-  have key : ∀ a, (∀ O : ValuationSubring K, O.valuation a ≤ ht z O) → CompactnessTopTheory.IsFormImpl k μ z M (g * a) := by
+  have key : ∀ a, (∀ O : ValuationSubring K, O.valuation a ≤ ht z O) → CompactnessTopTheory.IsRegularOrbifoldPluriform k μ z M (g * a) := by
     intro a ha O u i D' d
     obtain ⟨natDegreeBound, un, primeInProof⟩ := (uniformPointsIffValuationSubring.iff fg).1 d
     have comapInProof := (o.uniformBounds k K fg _ O u i natDegreeBound).1

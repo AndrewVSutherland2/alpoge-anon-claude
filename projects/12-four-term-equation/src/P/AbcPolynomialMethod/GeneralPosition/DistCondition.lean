@@ -128,8 +128,8 @@ theorem evalNonpos {V : Type} (Y : V → ι → uniformOnInProof) (z o : V) {ϖ 
   have steps : W.ixImpl u (g * s.N) (W.val (UltrafilterTendstoAtTopRepData.isOpenMemTarget dep s (Y z) {ϖ} θ))
       (W.val (UltrafilterTendstoAtTopRepData.isOpenMemTarget dep s 0 {ϖ} (g + θ))) ≤ 0 := by
     have := W.con u (g * s.N) (Y z) (fun β => if FamElimInrDepNilData.submatrixIdentity β ∈ ({ϖ} : Finset ι) then 1 else 0)
-      ((eighthPowerGapRatio dep {ϖ} : ℝ) * s.A - θ * s.N) ϖ hDepPos_3 hu hd h2 hG hz e fun β => by simp only [Finset.mem_singleton]
-    rwa [show (eighthPowerGapRatio dep {ϖ} : ℝ) * s.A - θ * s.N - g * s.N = eighthPowerGapRatio dep {ϖ} * s.A - (g + θ) * s.N by ring] at this
+      ((subgroupEquivEval dep {ϖ} : ℝ) * s.A - θ * s.N) ϖ hDepPos_3 hu hd h2 hG hz e fun β => by simp only [Finset.mem_singleton]
+    rwa [show (subgroupEquivEval dep {ϖ} : ℝ) * s.A - θ * s.N - g * s.N = subgroupEquivEval dep {ϖ} * s.A - (g + θ) * s.N by ring] at this
   rw [evalEqDep W s, evalEqDep W s, ho]
   have lamGt_4 : ∀ {w}, NatAbsMinCondition R τ w → (UltrafilterTendstoAtTopRepData.M dep s (V := ι → uniformOnInProof)).eval W.val ∈ W.Tight w :=
     fun hw => evalMemTight W hw (depSubmodule_5 s β₀)

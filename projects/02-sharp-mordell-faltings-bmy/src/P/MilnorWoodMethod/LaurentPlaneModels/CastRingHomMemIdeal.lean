@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 private theorem yNeMul_2 (A : Subalgebra ℂ ℂ[X])
     [Module.Finite ℂ (ℂ[X] ⧸ Subalgebra.toSubmodule A)] : ∃ y : ℂ[X], y ≠ 0 ∧ ∀ z, y * z ∈ A := by

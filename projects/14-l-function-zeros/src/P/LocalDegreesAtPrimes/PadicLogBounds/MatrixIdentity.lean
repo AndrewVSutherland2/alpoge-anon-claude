@@ -57,7 +57,7 @@ theorem rangeIdentity_185 (c : Fin k) (n : ℕ) :
 theorem rangeIdentity_257 {a : ℕ} (ha : (a : ℚ) ≠ 0) (hu : ∀ w v, F.u a w v ≠ 0) (c : Fin k)
     (comapIffValuation : Fin (2 * F.intermediateFieldFrame) × Fin k → ℚ) (n : ℕ) (q : ℚ[X])
     (hP : natDegreeIdentity F a comapIffValuation = (∏ m ∈ Finset.range n, F.ProjectiveVarietiesCondition_3 a c m) * q) :
-    arithmeticRoth_3 F a (F.mvPolynomialNeZero_3 c n) (n / k) comapIffValuation =
+    partialFractionTaylorCoeff F a (F.mvPolynomialNeZero_3 c n) (n / k) comapIffValuation =
       (∏ m ∈ (Finset.range n).filter (fun m => F.mvPolynomialNeZero_3 c m ≠ F.mvPolynomialNeZero_3 c n),
           (F.ProjectiveVarietiesCondition_3 a c m).eval (nodeInProof_5 F a (F.mvPolynomialNeZero_3 c n))) /
         (polynomialNode_4 F).eval (nodeInProof_5 F a (F.mvPolynomialNeZero_3 c n)) ^ (2 * F.intermediateFieldFrame) * q.eval (nodeInProof_5 F a (F.mvPolynomialNeZero_3 c n)) := by

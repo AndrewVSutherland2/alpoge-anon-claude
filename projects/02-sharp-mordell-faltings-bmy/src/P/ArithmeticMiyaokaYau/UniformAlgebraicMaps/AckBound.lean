@@ -1,4 +1,4 @@
-import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.RelativeInequalityAt
+import P.ArithmeticMiyaokaYau.UniformAlgebraicMaps.SmallRelationInCharts
 
 noncomputable section
 

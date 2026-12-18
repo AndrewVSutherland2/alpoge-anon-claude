@@ -52,13 +52,13 @@ def inlInr_24 {K B : ℕ} (g : Fin K → ℤ → ℕ) (g' : Fin B → Bool → �
   | .inr t, τ' => g' t (decide (τ' = τ))
 
 def QuantitativeCondition_3 : Prop :=
-  ∀ w₀ : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L, ∀ β₀ : ℝ, 0 < β₀ → β₀ ≤ 1 / 100 → ∃ c₁ C : ℝ, 0 < c₁ ∧ ∀ ϑ δ : ℝ, 0 < ϑ → 0 < δ → ∀ A : ℝ,
+  ∀ w₀ : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L, ∀ β₀ : ℝ, 0 < β₀ → β₀ ≤ 1 / 100 → ∃ c₁ C : ℝ, 0 < c₁ ∧ ∀ ϑ δ : ℝ, 0 < ϑ → 0 < δ → ∀ A : ℝ,
     ∃ h₀ : ℝ, 0 < h₀ ∧ ∀ a : ℝ, ∃ (a' : ℝ) (c : ℕ), ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
     ∀ η : ℝ, x ^ (-a) ≤ η → η ≤ x ^ (-h₀) → ∀ n : ℕ, x ^ ϑ ≤ n → (n : ℝ) ≤ x ^ (0.9 : ℝ) →
     ∃ (K Bl : ℕ) (g : Fin K → ℤ → ℕ) (g' : Fin Bl → Bool → ℤ → ℕ), 1 ≤ K ∧ (Bl : ℝ) ≤ C * K ∧
       ((K + Bl : ℕ) : ℝ) ≤ x ^ a' ∧ (∀ t, ArtinLSeriesCondition_3 β₀ η n (g t)) ∧ (∀ t b, ArtinLSeriesCondition_3 β₀ η n (g' t b)) ∧
       c₁ * n ≤ icoInProof_2 β₀ η g ∧
-      ∀ (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L), w.toSubmoduleMaskElimMaskData = w₀.toSubmoduleMaskElimMaskData →
+      ∀ (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L), w.toSubmoduleMaskElimMaskData = w₀.toSubmoduleMaskElimMaskData →
       ∀ (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), IndepConditionNumberFieldIsGalois w c B x sc h → ∀ τ : L ≃ₐ[ℚ] L,
       ∀ (q : ℕ) [NeZero q], x ^ 2 ≤ Real.log q → Real.log q ≤ 2 * x ^ 2 →
       ∀ J : ∀ ν : Fin K ⊕ Fin Bl,
@@ -85,10 +85,10 @@ def univFilter_10 {N I : ℕ} (η : ℝ) (detEqFromCols : Fin N → Fin I) (star
 
 open Classical in
 def QuantitativeLogCondition : Prop :=
-  ∀ w₀ : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L, ∀ β₀ : ℝ, 0 < β₀ → β₀ ≤ 1 / 10 →
+  ∀ w₀ : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L, ∀ β₀ : ℝ, 0 < β₀ → β₀ ≤ 1 / 10 →
     ∃ (K₀ : ℕ) (C A : ℝ), ∀ a : ℝ, ∃ c : ℕ, ∀ B : ℝ, ∃ x₀ : ℝ,
     ∀ x : ℝ, x₀ ≤ x → ∀ η : ℝ, x ^ (-a) ≤ η → η ≤ 1 / 50 → ∀ K : ℕ, (K : ℝ) * η = Real.log x →
-    ∀ (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L), w.toSubmoduleMaskElimMaskData = w₀.toSubmoduleMaskElimMaskData → ∀ (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), IndepConditionNumberFieldIsGalois w c B x sc h →
+    ∀ (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L), w.toSubmoduleMaskElimMaskData = w₀.toSubmoduleMaskElimMaskData → ∀ (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), IndepConditionNumberFieldIsGalois w c B x sc h →
     ∀ (q : ℕ) [NeZero q], x ^ 2 ≤ Real.log q → Real.log q ≤ 2 * x ^ 2 →
     ∀ (N I : ℕ) (detEqFromCols : Fin N → Fin I), (N : ℝ) ≤ x ^ a → (I : ℝ) ≤ x ^ a →
       (∀ b, ((Finset.univ.filter fun ν => detEqFromCols ν = b).card : ℝ) ≤ x) →

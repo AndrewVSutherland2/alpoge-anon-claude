@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.CardMatrixCondition
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.PrimeCharPCondition3
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.PrimeInfinitePlaceCondition
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.NcardConditionCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.WittWeight
 
 noncomputable section
 namespace ExplicitBounds.SubspaceTheorem.WittAuxiliaryPolynomial

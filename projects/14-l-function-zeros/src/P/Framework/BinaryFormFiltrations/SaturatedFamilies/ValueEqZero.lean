@@ -3,7 +3,7 @@ public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedHull
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.LimUnderLeMatrix
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SqrtBound
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.StepBound
-import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TendstoCofinite
+import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapEqBot3
 import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.SqEqSqValueNonnegLe
 
 @[expose] public section
@@ -83,7 +83,7 @@ theorem tendstoGt_34 {𝔟 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) : Ten
   have hj := 𝔟.tendstoGt_5 D.g D.det D.pairwise_point_ne (fun v => 2 * D.R v) fun v => mulEqPrime (D.z v) (D.R v)
   beta_reduce at hj
   rw [hq] at hj
-  simp only [← comapSubmoduleIdentity_11] at hj
+  simp only [← comapIdentity_11] at hj
   rw [← Filter.tendsto_add_atTop_iff_nat (2 * D.sumR)]
   convert (hj.sub h.tendstoGtAtTop_5).sub_const (D.sumR * 𝔟.rank) using 1
   · funext e

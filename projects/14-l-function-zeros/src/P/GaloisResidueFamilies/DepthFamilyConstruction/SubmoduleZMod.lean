@@ -14,7 +14,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.UpdateApplySysTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L)
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L)
 
 def submoduleZMod_88 {P : Nat.Primes} {n : ℕ} (σ : ZMod ((P : ℕ) ^ n))
     (E : Fin 2 × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) : Fin 2 × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n) :=
@@ -25,14 +25,14 @@ theorem spanIdentity_123 {P : Nat.Primes} (hP : P ∈ w.submoduleAddSubmonoid) {
     {ε : ℝ} {E : Fin 2 × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} {V : Fin 2 → MixedSampleSpace → 𝓞 L}
     (hE : w.ScCondition P n ε E V)
     (σ : ZMod ((P : ℕ) ^ n)) :
-    (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P n (A i) (submoduleZMod_88 σ E i)) =
-      boxSum Finset.univ fun i => w.derivationInProof.coneImpl P n (A i) (E i) := by
+    (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P n (A i) (submoduleZMod_88 σ E i)) =
+      boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P n (A i) (E i) := by
   classical
   haveI : NeZero ((P : ℕ) ^ n) := ⟨pow_ne_zero _ P.2.ne_zero⟩
   have hU : IsUniformLocal fun o i => E i o := by convert hE.1
   by_cases h7 : 7 ≤ (P : ℕ)
   swap
-  · simp only [PairMemDomUpperData.coneImpl, dif_neg h7]
+  · simp only [PairMemDomUpperData.localDigitFiltration, dif_neg h7]
   change w.derivationInProof.lNeCard P n A (submoduleZMod_88 σ E) = w.derivationInProof.lNeCard P n A E
   rw [PairMemDomUpperData.coreIdentity_2 _ P h7, PairMemDomUpperData.coreIdentity_2 _ P h7]
   congr 1

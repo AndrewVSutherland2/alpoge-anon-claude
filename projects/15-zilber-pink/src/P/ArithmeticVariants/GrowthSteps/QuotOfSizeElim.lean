@@ -2,7 +2,7 @@ import P.ArithmeticVariants.GrowthSteps.ClsPrimesCondition
 import P.ArithmeticVariants.GrowthSteps.QuotOfSizeCard
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_4
 open MvPolynomial Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.Variants.Toolkit.ParameterDependence.NumberFieldCardCondition_3.UniformlyEncardCondition_2
 open Fintype (card)
 
@@ -33,4 +33,4 @@ theorem quotOfSizeElim_2 : CharZeroElimCondition := by
       _ ≤ (2 * g₀ + 2) ^ 3 := Nat.pow_le_pow_left (by omega) 3
   nlinarith
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_4

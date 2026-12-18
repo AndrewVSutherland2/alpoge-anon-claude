@@ -43,7 +43,7 @@ def AtTopMatrixCondition (G : PrimePowerFiltrationRule W j) (g : stableGLModPow 
 def subInProof_15 (G : PrimePowerFiltrationRule W j) (g : stableGLModPow p j) : Set W.M.F := closure {u | ∃ β, AtTopMatrixCondition G g β u}
 theorem matrixZModIdentity_23 (W : ResidueGaussianGeometry p) (j : ℕ) :
     ∃ a : Action (stableGLModPow p j) W.M, ∀ g y, a.smul g y = stableGLToRenaming _ evenEmbedding g • y :=
-  ⟨⟨W.act.comapSubmodule _, fun _ => W.rank_act _⟩, fun _ _ => rfl⟩
+  ⟨⟨W.act.compHom _, fun _ => W.rank_act _⟩, fun _ _ => rfl⟩
 def stableGLAction (W : ResidueGaussianGeometry p) (j : ℕ) : Action (stableGLModPow p j) W.M := (matrixZModIdentity_23 W j).choose
 theorem subgroupZModEqMatrixZMod (g : stableGLModPow p j) (y : W.M.F) : (stableGLAction W j).smul g y = stableGLToRenaming _ evenEmbedding g • y :=
   (matrixZModIdentity_23 W j).choose_spec g y

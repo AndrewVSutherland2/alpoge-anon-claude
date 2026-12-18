@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.EventuallyImpMatrix
 set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.SubgroupEquivSubCondition
-open PureShimura PureShimura.BinaryPolynomialImpl PureShimura.BinaryPolynomialImpl.W Matrix Module PureShimura.L
+open PureShimura PureShimura.MatrixLieAlgebras PureShimura.MatrixLieAlgebras.W Matrix Module PureShimura.L
 open PureShimura.Lie (Sub colIdentity)
 
 variable {n c₀ : ℕ} {L : LieLattice n} {K ι : Type} [Field K] [Fintype ι] [DecidableEq ι] {O : ValuationSubring K} {β c y : K} {U : subringInProof_5 n K}

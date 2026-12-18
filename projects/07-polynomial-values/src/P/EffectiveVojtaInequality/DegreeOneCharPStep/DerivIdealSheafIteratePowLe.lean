@@ -207,7 +207,7 @@ theorem boundedDegreeDen (den : MvPolynomial (γ ⊕ α) ℤ) (num : β → MvPo
   · simp only [mvPolynomialInProof_71]
     set finsuppAntidiagIffDegree : MvPolynomial (γ ⊕ ArithmeticCarrier_2 α β μ) ℤ :=
       rename (Sum.inr ∘ Sum.inl ∘ Sum.inl ∘ e) (monomial (mon i) 1)
-    have zilberPinkConjectureEqToL : finsuppAntidiagIffDegree.totalDegree ≤ κ := by
+    have argumentInProof_167 : finsuppAntidiagIffDegree.totalDegree ≤ κ := by
       refine (totalDegree_rename_le _ _).trans ?_
       rw [totalDegree_monomial _ one_ne_zero]
       exact (hmonImpl i).le

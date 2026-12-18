@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.TagKroneckerMap
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodules2
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pi2
 
 @[expose] public section
 
@@ -179,16 +179,16 @@ theorem elimLeExp {M Q : Type} [Fintype M] [Nonempty M] [Fintype Q] {q : Q → E
   congr 1
   ring
 
-theorem comapSubmoduleIdentity_34 (e : B ≃ A) (t u : mvPolynomialMatrix A) :
-    (evalEqZero s (t.comapSubmodule e) (u.comapSubmodule e)).ex F G = (evalEqZero s t u).ex F G := by
-  rw [← adjoinIdentityIdentity F s G (t.comapSubmodule e) (u.comapSubmodule e), ← adjoinIdentityIdentity F s G t u]
-  exact comapSubmoduleIdentity_15 F e s G (fun _ => t) (fun _ => u) 1
+theorem comapIdentity_34 (e : B ≃ A) (t u : mvPolynomialMatrix A) :
+    (evalEqZero s (t.comap e) (u.comap e)).ex F G = (evalEqZero s t u).ex F G := by
+  rw [← adjoinIdentityIdentity F s G (t.comap e) (u.comap e), ← adjoinIdentityIdentity F s G t u]
+  exact comapIdentity_15 F e s G (fun _ => t) (fun _ => u) 1
 
 private theorem productSubmodulesGtSucc {q : ℕ} {M : Fin (q + 1) → Type} {e : ∀ i, mvPolynomialMatrix (M i)}
     {ψ : ∀ i, M i → ∀ l, (e i).X l} (h : ∀ i, ImpCongrRightData (e i) (ψ i)) :
-    (mvPolynomialMatrix.productSubmodules e).ZXCondition (((e 0).mul (mvPolynomialMatrix.productSubmodules fun i : Fin q => e i.succ)).comapSubmodule
+    (mvPolynomialMatrix.pi e).ZXCondition (((e 0).mul (mvPolynomialMatrix.pi fun i : Fin q => e i.succ)).comap
       (Fin.consEquiv M).symm) := by
-  refine zXCondition_3 (ImpCongrRightData.productSubmodules h) ((ImpCongrRightData.mul (h 0) (ImpCongrRightData.productSubmodules fun i => h i.succ)).comapSubmodule _) ?_ ?_
+  refine zXCondition_3 (ImpCongrRightData.pi h) ((ImpCongrRightData.mul (h 0) (ImpCongrRightData.pi fun i => h i.succ)).comap _) ?_ ?_
     (Fin.sum_univ_succ _).le
   · rintro ⟨i, l⟩
     right
@@ -201,20 +201,20 @@ private theorem productSubmodulesGtSucc {q : ℕ} {M : Fin (q + 1) → Type} {e 
 theorem productSubmodulesLeProd (hs : 0 ≤ s) (hG : 0 < G) {q : ℕ} {M : Fin q → Type} [∀ i, Fintype (M i)]
     {t u : ∀ i, mvPolynomialMatrix (M i)} {ψ : ∀ i, M i → ∀ l, (t i).X l} {ψ' : ∀ i, M i → ∀ l, (u i).X l}
     (ht : ∀ i, ImpCongrRightData (t i) (ψ i)) (hu : ∀ i, ImpCongrRightData (u i) (ψ' i)) :
-    (evalEqZero s (mvPolynomialMatrix.productSubmodules t) (mvPolynomialMatrix.productSubmodules u)).ex F G ≤ ∏ i, (evalEqZero s (t i) (u i)).ex F G := by
+    (evalEqZero s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u)).ex F G ≤ ∏ i, (evalEqZero s (t i) (u i)).ex F G := by
   induction q with
   | zero =>
     haveI : Nonempty (∀ i : Fin 0, M i) := ⟨fun i => i.elim0⟩
     have hp : ∀ {e : ∀ i, mvPolynomialMatrix (M i)} {φ : ∀ i, M i → ∀ l, (e i).X l},
-        (∀ i, ImpCongrRightData (e i) (φ i)) → (mvPolynomialMatrix.productSubmodules e).ZXCondition (mvPolynomialMatrix.subInProof_9 _) := fun h =>
-      zXCondition_3 (ImpCongrRightData.productSubmodules h) (ImpCongrRightData.subInProof_9 _) (fun l => l.1.elim0) (fun l => l.1.elim0)
-        (by simp [mvPolynomialMatrix.productSubmodules, mvPolynomialMatrix.subInProof_9])
+        (∀ i, ImpCongrRightData (e i) (φ i)) → (mvPolynomialMatrix.pi e).ZXCondition (mvPolynomialMatrix.subInProof_9 _) := fun h =>
+      zXCondition_3 (ImpCongrRightData.pi h) (ImpCongrRightData.subInProof_9 _) (fun l => l.1.elim0) (fun l => l.1.elim0)
+        (by simp [mvPolynomialMatrix.pi, mvPolynomialMatrix.subInProof_9])
     rw [Fin.prod_univ_zero]
     exact (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixInProof_132 (hp ht) (hp hu)) hG).trans (oneIdentity_13 F hs G).le
   | succ q ih =>
     rw [Fin.prod_univ_succ]
     refine (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixInProof_132 (productSubmodulesGtSucc ht) (productSubmodulesGtSucc hu)) hG).trans ?_
-    rw [comapSubmoduleIdentity_34 F (Fin.consEquiv M).symm, mulIdentity_69 F s G]
+    rw [comapIdentity_34 F (Fin.consEquiv M).symm, mulIdentity_69 F s G]
     exact mul_le_mul_of_nonneg_left (ih (ht := fun i => ht i.succ) (hu := fun i => hu i.succ))
       (kroneckerMapTraceEnd.valueNonneg_16 F G _)
 

@@ -257,7 +257,7 @@ theorem hcardEqn (hW : ValuationSubringNeZeroUnitGermData) (hI : ValuationCondit
   have hc : (Finset.univ : Finset (β × α × α)).card ≤ G^[4002] s := by
     rw [Finset.card_univ, Fintype.card_prod, Fintype.card_prod]
     exact hG.mulLeMax (hG.up expInProof_153 (by norm_num)) (hG.mulLeMax realInProof_99 realInProof_99)
-  have constantHImpl : s + (1 + 1 + ρ * 1 + 1) + (Finset.univ : Finset (β × α × α)).card ≤ G^[4003] s := by
+  have argumentInProof_140 : s + (1 + 1 + ρ * 1 + 1) + (Finset.univ : Finset (β × α × α)).card ≤ G^[4003] s := by
     have e : s + ρ + 3 ≤ G^[4002] s := hG.add_memInProof (hG.add_memInProof hsB hBBound_9) h3
     have e' : s + (1 + 1 + ρ * 1 + 1) ≤ G^[4002] s := by omega
     exact hG.add_memInProof e' hc
@@ -289,7 +289,7 @@ theorem hcardEqn (hW : ValuationSubringNeZeroUnitGermData) (hI : ValuationCondit
       (boundedDegree_3 (boundedDegree_3 hSizeEqBy.1 hb₂) hMulIdentity_15) _ (boundedDegreeUniv C.ℓ ρ θ u C.size.2.2.1))
   have hDen : s + ((G^[2000] s + G^[2000] s + G^[4000] s) + (G^[2000] s + G^[2000] s + G^[4000] s) *
       (s + (1 + 1 + ρ * 1 + 1) + (Finset.univ : Finset (β × α × α)).card)) ≤ G^[4007] s := by
-    have e1 := hG.mulLeMax (hG.up boundedDegree_143 (by norm_num)) constantHImpl
+    have e1 := hG.mulLeMax (hG.up boundedDegree_143 (by norm_num)) argumentInProof_140
     have e2 := hG.add_memInProof (hG.up boundedDegree_143 (by norm_num)) e1
     have e3Impl := hG.add_memInProof (hG.up hsB (by norm_num)) e2
     exact hG.up e3Impl (by norm_num)

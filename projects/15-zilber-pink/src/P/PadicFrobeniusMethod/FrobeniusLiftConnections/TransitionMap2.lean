@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusLiftConnections.StatementEqProofType
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.PointCompOfOverOne
 
 set_option autoImplicit false
 noncomputable section

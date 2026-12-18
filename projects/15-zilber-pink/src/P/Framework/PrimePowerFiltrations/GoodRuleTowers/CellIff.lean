@@ -174,7 +174,7 @@ theorem cellIff {J : Type} {x x' : J → L2Filtration L} (h : L2Filtration.TopCo
       (fun b i => (h.comapBound i j).1 b) fun S hS => (hS j).symm
   choose f hf hfc using fun j => submoduleEqDep C (x j) fun a => hcell _ (hstepImpl j a)
   have hπ : Measurable fun ω j => f j ω := measurable_pi_iff.2 hf
-  refine ⟨C.comapSubmodule _ hπ, fun j a => ⟨hfc j a, cellEqStep C (h.topInProof j)
+  refine ⟨C.map _ hπ, fun j a => ⟨hfc j a, cellEqStep C (h.topInProof j)
     (fun b => hcell _ (hstep' j b)) (hf j) (hfc j) a⟩, fun S hS E hE => edgeInProof_6 S hS _ (hπ hE)⟩
 
 end ArithmeticProofFramework.ValBotCellTheory

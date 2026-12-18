@@ -1,5 +1,5 @@
 import P.ExplicitAbelianVarieties.GoodReduction.SubmoduleIdentity
-import P.ExplicitAbelianVarieties.GoodReduction.ComapSubmodule2
+import P.ExplicitAbelianVarieties.GoodReduction.Comap2
 
 section
 

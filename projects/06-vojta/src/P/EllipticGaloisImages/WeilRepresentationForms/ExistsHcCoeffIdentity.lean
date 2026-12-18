@@ -232,7 +232,7 @@ theorem existsHcCoeffIdentity {t : ZMod p} (ht : t ≠ 0)
     (hL : ∀ n : ℕ, 0 < n →
       exp (-2 * π * n / (p * √p)) / 1000 ≤ hMinpolyIdentity_7 n ∧ hMinpolyIdentity_7 n ≤ 39 * exp (-(n : ℝ) / (p * √p)))
     {F : Matrix (Fin 2) (Fin 2) (ZMod p) → ℍ → ℂ} (hF : MatrixZModCondition_2 F)
-    (hP : CorollariesCondition_17 F (matrixZMod_16 q (rootSharpMordellConjecture_3 t) (3 * M₀) w')) :
+    (hP : CorollariesCondition_17 F (matrixZMod_16 q (diagTOneModP t) (3 * M₀) w')) :
     ∃ N₀ c F', DetModularGroupCondition t N₀ M₀ c F' ∧ DetZModCondition hOMembership_4 hMinpolyIdentity_7 t N₀ M₀ c := by
   obtain ⟨⟨-, hS⟩, A, d₀, c, hd₀, hc, hq₀⟩ := hF
   obtain ⟨d, hFinrankEqLeSelfPow, hq⟩ : ∃ d : ℕ, 10 ^ 7 ≤ d ∧ ∀ m X, ∃ z : ℤ, c m X = z / d := by
@@ -247,7 +247,7 @@ theorem existsHcCoeffIdentity {t : ZMod p} (ht : t ≠ 0)
   choose z hz using hq
   have hMvPolynomialIdentity_5 : (d : ℂ) ≠ 0 := by exact_mod_cast hd.ne'
   have hzcImpl : ∀ m X, (z m X : ℂ) = d * c m X := fun m X => by rw [hz]; field_simp
-  have hzPImpl : ∀ (m : ℕ) X, (z (-(m : ℤ)) X : ℚ) = d * matrixZMod_16 q (rootSharpMordellConjecture_3 t) (3 * M₀) w' (m, X) :=
+  have hzPImpl : ∀ (m : ℕ) X, (z (-(m : ℤ)) X : ℚ) = d * matrixZMod_16 q (diagTOneModP t) (3 * M₀) w' (m, X) :=
     fun m X => by
       have := hzcImpl (-(m : ℤ)) X
       rw [hcP] at this
@@ -259,22 +259,22 @@ theorem existsHcCoeffIdentity {t : ZMod p} (ht : t ≠ 0)
   have hcM : ZModDetCondition_2 F M₀ c := hc.hcongPeriodic fun m X hm => by
     obtain ⟨n, rfl⟩ : ∃ n : ℕ, m = -(n : ℤ) := ⟨(-m).toNat, by omega⟩
     rw [hcP, matrixZModEqZero_2 _ _ _ (by omega), Rat.cast_zero]
-  have hdetImpl : (rootSharpMordellConjecture_3 t).det = t := by simp [rootSharpMordellConjecture_3, det_fin_two]
+  have hdetImpl : (diagTOneModP t).det = t := by simp [diagTOneModP, det_fin_two]
   have hinv : ∀ {σ : Equiv.Perm (Matrix (Fin 2) (Fin 2) (ZMod p))}, EquivPermMatrixPairData σ → ∀ ψ m X,
-      (2 * p : ℤ) * ∑ κ ∈ equivPerm_29 (rootSharpMordellConjecture_3 t) (σ ψ), z m (κ (σ X)) =
-        (2 * p : ℤ) * ∑ κ ∈ equivPerm_29 (rootSharpMordellConjecture_3 t) ψ, z m (κ X) := fun hσ ψ m X => by
+      (2 * p : ℤ) * ∑ κ ∈ equivPerm_29 (diagTOneModP t) (σ ψ), z m (κ (σ X)) =
+        (2 * p : ℤ) * ∑ κ ∈ equivPerm_29 (diagTOneModP t) ψ, z m (κ X) := fun hσ ψ m X => by
     rw [equivPermIdentity_14 hσ]
-  have aevalInProof_80 : DetZModCondition hOMembership_4 hMinpolyIdentity_7 t (2 * p * d * (equivPerm_29 (rootSharpMordellConjecture_3 t) (rootSharpMordellConjecture_3 t)).card) M₀
-      fun ψ m X => (2 * p : ℤ) * ∑ κ ∈ equivPerm_29 (rootSharpMordellConjecture_3 t) ψ, z m (κ X) := by
+  have aevalInProof_80 : DetZModCondition hOMembership_4 hMinpolyIdentity_7 t (2 * p * d * (equivPerm_29 (diagTOneModP t) (diagTOneModP t)).card) M₀
+      fun ψ m X => (2 * p : ℤ) * ∑ κ ∈ equivPerm_29 (diagTOneModP t) ψ, z m (κ X) := by
     intro ψ hψ m X hm hmM hX
     rw [← equivPermIdentity_15 (ψ := ψ) (by rwa [hdetImpl]) (by rw [hdetImpl, hψ])]
-    have e : ∀ κ ∈ equivPerm_29 (rootSharpMordellConjecture_3 t) ψ,
+    have e : ∀ κ ∈ equivPerm_29 (diagTOneModP t) ψ,
         d * (9999 / 10000 * elimInProof_43 hOMembership_4 hMinpolyIdentity_7 ψ X m) ≤ (z (-(m : ℤ)) (κ X) : ℝ) ∧
         (z (-(m : ℤ)) (κ X) : ℝ) ≤ d * (10001 / 10000 * elimInProof_43 hOMembership_4 hMinpolyIdentity_7 ψ X m) := fun κ hκ => by
       obtain ⟨hκ, hPair_3⟩ := equivPermIff_3.1 hκ
-      have h1 : (z (-(m : ℤ)) (κ X) : ℝ) = d * (matrixZMod_16 q (rootSharpMordellConjecture_3 t) (3 * M₀) w' (m, κ X) : ℝ) := by
+      have h1 : (z (-(m : ℤ)) (κ X) : ℝ) = d * (matrixZMod_16 q (diagTOneModP t) (3 * M₀) w' (m, κ X) : ℝ) := by
         exact_mod_cast congrArg (Rat.cast : ℚ → ℝ) (hzPImpl m (κ X))
-      have h2 := matrixZModBound_4 (q := q) (ψ := rootSharpMordellConjecture_3 t) (X := κ X) hw' hm hmM (by rwa [hκ.det])
+      have h2 := matrixZModBound_4 (q := q) (ψ := diagTOneModP t) (X := κ X) hw' hm hmM (by rwa [hκ.det])
       rw [← hκ.elimIdentity_123, hPair_3, h1]
       exact ⟨by gcongr; exact h2.1, by gcongr; exact h2.2⟩
     have l1 := Finset.card_nsmul_le_sum _ _ _ fun κ hκ => (e κ hκ).1
@@ -284,9 +284,9 @@ theorem existsHcCoeffIdentity {t : ZMod p} (ht : t ≠ 0)
     push_cast
     exact ⟨by linarith [mul_le_mul_of_nonneg_left l1 hp0],
       by linarith [mul_le_mul_of_nonneg_left l2Impl hp0]⟩
-  refine ⟨2 * p * d * (equivPerm_29 (rootSharpMordellConjecture_3 t) (rootSharpMordellConjecture_3 t)).card,
-    fun ψ m X => (2 * p : ℤ) * ∑ κ ∈ equivPerm_29 (rootSharpMordellConjecture_3 t) ψ, z m (κ X),
-    fun ψ X τ => 2 * p * d * ∑ κ ∈ equivPerm_29 (rootSharpMordellConjecture_3 t) ψ, F (κ X) τ,
+  refine ⟨2 * p * d * (equivPerm_29 (diagTOneModP t) (diagTOneModP t)).card,
+    fun ψ m X => (2 * p : ℤ) * ∑ κ ∈ equivPerm_29 (diagTOneModP t) ψ, z m (κ X),
+    fun ψ X τ => 2 * p * d * ∑ κ ∈ equivPerm_29 (diagTOneModP t) ψ, F (κ X) τ,
     ⟨hFinrankEqLeSelfPow.trans ((Nat.le_mul_of_pos_left _ (by omega)).trans
       (Nat.le_mul_of_pos_right _ (equivPermPos _))), hM, fun ψ hψ => ?_⟩, aevalInProof_80⟩
   rw [← equivPermIdentity_15 (ψ := ψ) (by rwa [hdetImpl]) (by rw [hdetImpl, hψ])]
@@ -294,11 +294,11 @@ theorem existsHcCoeffIdentity {t : ZMod p} (ht : t ≠ 0)
     fun m X hm => ?_, fun m X hm => ?_, fun X hX hClosedBallMembership => ?_, fun m X hm hmM hX => ?_,
     fun g h m X => ?_, fun m X => ?_, fun u m X => ?_⟩
   · refine mdifferentiable_const.mul ?_
-    have := MDifferentiable.sum (t := equivPerm_29 (rootSharpMordellConjecture_3 t) ψ) fun κ _ => (hcM (κ X)).1.1
+    have := MDifferentiable.sum (t := equivPerm_29 (diagTOneModP t) ψ) fun κ _ => (hcM (κ X)).1.1
     convert this using 1
     ext τ
     simp
-  · have := (hasSum_sum (s := equivPerm_29 (rootSharpMordellConjecture_3 t) ψ) fun κ _ => (hcM (κ X)).1.2 τ).mul_left
+  · have := (hasSum_sum (s := equivPerm_29 (diagTOneModP t) ψ) fun κ _ => (hcM (κ X)).1.2 τ).mul_left
       (2 * p * d : ℂ)
     convert this using 1
     · funext n
@@ -307,7 +307,7 @@ theorem existsHcCoeffIdentity {t : ZMod p} (ht : t ≠ 0)
       ring
     · rw [← Finset.mul_sum]
       ring
-  · have e : ∀ κ ∈ equivPerm_29 (rootSharpMordellConjecture_3 t) ψ, F (κ X) (ModularGroup.S • τ) =
+  · have e : ∀ κ ∈ equivPerm_29 (diagTOneModP t) ψ, F (κ X) (ModularGroup.S • τ) =
         ∑ Y, ((p : ℂ) ^ 2)⁻¹ * (ZMod.stdAddChar (zMod_12 X Y) * F (κ Y) τ) := fun κ hκ => by
       rw [hS, zModStdAddChar_3, (equivPermIff_3.1 hκ).1.zModIdentity_170, Finset.mul_sum]
     beta_reduce
@@ -320,7 +320,7 @@ theorem existsHcCoeffIdentity {t : ZMod p} (ht : t ≠ 0)
   · beta_reduce
     rw [Finset.sum_eq_zero fun κ hκ => hz0Impl _ _
       ((hcM (κ X)).2.2 m (by rwa [(equivPermIff_3.1 hκ).1.det])), mul_zero]
-  · have e : ∀ κ ∈ equivPerm_29 (rootSharpMordellConjecture_3 t) ψ, z 0 (κ X) =
+  · have e : ∀ κ ∈ equivPerm_29 (diagTOneModP t) ψ, z 0 (κ X) =
         d * (if zMod_12 X ψ = 0 then 1 else 0) := fun κ hκ => by
       obtain ⟨hκ, hPair_3⟩ := equivPermIff_3.1 hκ
       have := hzPImpl 0 (κ X)
@@ -338,7 +338,7 @@ theorem existsHcCoeffIdentity {t : ZMod p} (ht : t ≠ 0)
       unfold zModExp elimInProof_43 zModExp_3
       refine ⟨?_, by positivity, ?_, by positivity⟩ <;> split_ifs <;>
         linarith [(hO m hm).1, (hO m hm).2, (hL m hm).1, (hL m hm).2]
-    generalize (2 * p * d * (equivPerm_29 (rootSharpMordellConjecture_3 t) ψ).card : ℕ) = N at h ⊢
+    generalize (2 * p * d * (equivPerm_29 (diagTOneModP t) ψ).card : ℕ) = N at h ⊢
     have hN : (0 : ℝ) ≤ N := N.cast_nonneg
     exact ⟨by linarith [h.1, mul_le_mul_of_nonneg_left h1.1 hN, mul_nonneg hN h1.2.1],
       by linarith [h.2, mul_le_mul_of_nonneg_left h1.2.2.1 hN, mul_nonneg hN h1.2.2.2]⟩

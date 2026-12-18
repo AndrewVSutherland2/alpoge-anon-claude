@@ -70,12 +70,12 @@ end Lattice
 
 variable {R : Type} [CommRing R] {N N' : FiniteMassSubmoduleSystem.{u} R}
 
-theorem comapSubmoduleEqSub_2 {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι R) (B : N.Sub κ) :
+theorem comapEqSub_2 {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι R) (B : N.Sub κ) :
     rank (B.comap t : N.Sub ι) =
       rank (⊤ : N.Sub ι) + rank B - rank ((⊤ : N.Sub ι).map t ⊔ B : N.Sub κ) := by
   have h1 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker t (B.comap t : N.Sub ι)
   have h2 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker t (⊤ : N.Sub ι)
-  rw [SubmoduleSystem.Sub.comapSubmoduleEqSub, inf_of_le_right (SubmoduleSystem.Sub.monotoneSetoid t bot_le)] at h1
+  rw [SubmoduleSystem.Sub.comapEqSub, inf_of_le_right (SubmoduleSystem.Sub.monotoneSetoid t bot_le)] at h1
   rw [top_inf_eq] at h2
   linarith [FiniteMassSubmoduleSystem.rank_sup_add_rank_inf ((⊤ : N.Sub ι).map t) B]
 
@@ -102,9 +102,9 @@ theorem appIdentity_31 {P : ∀ (ι : Type) [Fintype ι], N.Sub ι → N'.Sub ι
     fun A ⟨A', h⟩ => by rw [hP _ A A' h, hP _ _ _ (map t h)]
   have hcomap : ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι R) (B : N.Sub κ),
       F ι (B.comap t) = (F κ B).comap t := fun t B => by
-    refine FiniteMassSubmoduleSystem.aEqB_4 ((SubmoduleSystem.Sub.aLeComapSubmodule t _).trans ?_) (le_of_eq ?_)
-    · rw [← hmapImpl]; exact SubmoduleSystem.Sub.monotoneSetoid t (OrderHomClass.mono _ (SubmoduleSystem.Sub.comapSubmoduleLeB t B))
-    · rw [hlg, comapSubmoduleEqSub_2, comapSubmoduleEqSub_2, ← hlg _ B, ← hlg _ ⊤, ← hlg _ (_ ⊔ B), SupHomClass.map_sup, hmapImpl,
+    refine FiniteMassSubmoduleSystem.aEqB_4 ((SubmoduleSystem.Sub.aLeComap t _).trans ?_) (le_of_eq ?_)
+    · rw [← hmapImpl]; exact SubmoduleSystem.Sub.monotoneSetoid t (OrderHomClass.mono _ (SubmoduleSystem.Sub.comapLeB t B))
+    · rw [hlg, comapEqSub_2, comapEqSub_2, ← hlg _ B, ← hlg _ ⊤, ← hlg _ (_ ⊔ B), SupHomClass.map_sup, hmapImpl,
       TopHomClass.map_top]
   exact ⟨⟨F, hmapImpl, hcomap⟩, hlg, hP⟩
 

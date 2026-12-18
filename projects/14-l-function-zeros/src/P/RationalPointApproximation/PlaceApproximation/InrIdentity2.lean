@@ -15,7 +15,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation
 
-open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 open scoped NNReal NumberField
 
 namespace BlockNormLeTheory
@@ -223,7 +223,7 @@ theorem polynomialIdentity_2 (U : IndepCondition h p ℓ A ρ o) (hρ : 1 ≤ ρ
   have hValuePos_26 : 0 ≤ U.θ := U.hValuePos_15.le
   have hAevalIdentity_4 : ∀ Y X : h.W.M.F,
       U.s.toExtInProof_2.b (k • Y) (U.s.toExtInProof_2.isUnitIffEval (k • X)) = U.s.toExtInProof_2.b Y (U.s.toExtInProof_2.isUnitIffEval X) := fun Y X => by
-    rw [ArtinLSeries.LamDenseIsDenseLamData.artinLSeriesEq, ArtinLSeries.LamDenseIsDenseLamData.sumCongrEq]
+    rw [ArtinLSeries.LamDenseIsDenseLamData.realizeCentered_equivariant, ArtinLSeries.LamDenseIsDenseLamData.sumCongrEq]
   rw [BlockNormLeTheory.toExtIdentity_5 U.s (L2Filtration.ofLatticeElement (v.step a)), ← hAevalIdentity_4 (y ⊞₂ z), ← hAevalIdentity_4 z,
     BlockNormLeTheory.indepConditionEq, BlockNormLeTheory.stepIdentity_100, BlockNormLeTheory.toExtEqPairCondition_2,
     BlockNormLeTheory.toExtEqPairCondition_2, BlockNormLeTheory.inlIdentity_37]

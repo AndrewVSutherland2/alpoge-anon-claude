@@ -46,7 +46,7 @@ theorem mulBoundInProof (h : submoduleInProof_32 (s.mvPolynomialInProof_3 j) v) 
   exact vandermondeGtDet c h fun k => up (subringInProof_14 (c.2 k p q) (starIdentity (s.factorialBoundIdentity 0)))
 theorem sBImpl (h : submoduleInProof_32 (s.mvPolynomialInProof_3 j) v) (h' : submoduleInProof_32 (s.mvPolynomialInProof_3 j) w) : submoduleInProof_32 (s.mvPolynomialInProof_3 (j + 4)) (B L v w) := fun p => vandermondeGtDet c (mulBoundInProof c h p) fun k => up (h' k)
 end
-theorem fin (h : WithTopCondition F G) (b : ContainsSpecialLinearImpl R) (j : ℕ) (l : j ≤ 99 := by omega) : (monoMvPolynomial h.1 b).mvPolynomialInProof_3 j ≤ G R := ((monoMvPolynomial h.1 b).up l).trans (h.2 R)
+theorem fin (h : WithTopCondition F G) (b : IsLarge R) (j : ℕ) (l : j ≤ 99 := by omega) : (monoMvPolynomial h.1 b).mvPolynomialInProof_3 j ≤ G R := ((monoMvPolynomial h.1 b).up l).trans (h.2 R)
 
 theorem zeroMemCard (h : WithTopCondition F G) (lin : CardCondition_2 F) (zModIdentity_9 : GenNeBotCondition F) : SubmoduleCenCondition_2 G := fun D R 𝔱 y l x E ⟨b, c⟩ a z u m w => by
   have x0 : x ≠ 0 := fun e => m (e ▸ zero_mem _)

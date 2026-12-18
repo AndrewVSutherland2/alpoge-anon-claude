@@ -1,7 +1,7 @@
 import P.PureShimuraVarieties.GaloisActionOnPoints.BijDenNeZero
 import P.PureShimuraVarieties.GaloisActionOnPoints.CardLinearIndependentCondition
 import P.InvariantKernelsAndNorms.InvariantDistanceBounds.TendstoUniformlyOnHasSum
-import P.PureShimuraVarieties.GaloisActionOnPoints.RelativeInequalityAt
+import P.PureShimuraVarieties.GaloisActionOnPoints.ConjugatesJetsAt
 
 set_option autoImplicit false
 noncomputable section
@@ -98,7 +98,7 @@ theorem mvPolynomialEqAdjoin (addBound_3 : F.LieSubmoduleCondition) : IsDomain (
 
 variable (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (c : MatrixIsOpenConvexIsConnectedData D)
 include hc ce cn c
-theorem idealGt (lv : F.CanonicalHeightsImpl) (ixImpl : mvPolynomialInProof_2.OneCardCondition) (h : CardMonoCondition D k f) {g} (a : D.subsemiringDep D g) : CardMonoCondition D k (idealInProof D (matrixInProof_4 g) k f) := by
+theorem idealGt (lv : F.MemCongruenceSubgroupIff) (ixImpl : mvPolynomialInProof_2.OneCardCondition) (h : CardMonoCondition D k f) {g} (a : D.subsemiringDep D g) : CardMonoCondition D k (idealInProof D (matrixInProof_4 g) k f) := by
   obtain ⟨d, d0, H⟩ := conj cn lv a
   obtain ⟨Δ, a1, a2, a3⟩ := submoduleZModEqAlg (Γ := D.subMembership (3 * d)) (Λ := D.subMembership 3) fun z => ((ixImpl D).1 _ (mul_pos three_pos d0)
     ).2.index_ne_zero (Subgroup.relIndex_eq_zero_of_le_right ((ixImpl D).1 3 three_pos).1 z)
@@ -171,7 +171,7 @@ theorem specialLinearGroupSL2InvExplEq {Γ : Subgroup (memPts D.n)} (l : ∀ γ 
   exact congrArg (· / _) (l _ h _ (arithmeticActionMembership (canonicalHeightsMulNonneg b) hy))
 
 omit hc ce c in
-theorem totalDegreeEqAeval_2 (lv : F.CanonicalHeightsImpl) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) {r} {θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} (b : BsImpl 3 k θ) {Γ} (le : Γ ≤ D.subMembership 3)
+theorem totalDegreeEqAeval_2 (lv : F.MemCongruenceSubgroupIff) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) {r} {θ : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ} (b : BsImpl 3 k θ) {Γ} (le : Γ ≤ D.subMembership 3)
     {𝒪 : Finset (memPts D.n)} (o : ∀ β ∈ 𝒪, β ∈ D.subMembership 3) (u : ∀ a ∈ 𝒪, ∀ b ∈ 𝒪, a * b⁻¹ ∈ Γ → a = b) (hy : y ∈ D.X) :
     ∃ j f, f ∈ D.castGtDet ∧ (∀ γ ∈ Γ, ∀ x ∈ D.X, AutomorphicForms.idealInProof D γ (k * j) f x = f x) ∧ Set.InjOn (AutomorphicForms.idealInProof D · (k * j) f y) 𝒪 := by
   obtain ⟨⟨_, boundedDegreePolynomial, -⟩, mvPolynomialInProof, isHomogeneousIdentity, -⟩ := b
@@ -211,7 +211,7 @@ theorem totalDegreeEqAeval_2 (lv : F.CanonicalHeightsImpl) (psImpl : mvPolynomia
   exact Finset.sum_congr rfl fun β _ => by rw [Pi.smul_apply, Pi.smul_apply, a2 β γ a x hx, smul_mul_assoc, mul_comm (G β x)]
 
 omit c in
-theorem evalNeBall (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (ixImpl : mvPolynomialInProof_2.OneCardCondition) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) : ProConditionIdealCondition := by
+theorem evalNeBall (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (ixImpl : mvPolynomialInProof_2.OneCardCondition) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) : ProConditionIdealCondition := by
   classical
   intro D _ k r θ b
   obtain ⟨c, -⟩ := addBound_2 D

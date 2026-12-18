@@ -4,7 +4,7 @@ import P.CurvesOverFunctionFields.LieDerivativeTraces.FinrankEqGenus
 import P.CurvesOverFunctionFields.PluriformReduction.Isomorphic
 import P.CurvesOverFunctionFields.PluriformReduction.OneSigmaMkInjective
 
-namespace Arithmetic.FunctionFieldCurves.VariantsImpl
+namespace Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula
 
 open Module LieDerivativeTraces
 open scoped Classical NNReal
@@ -232,4 +232,4 @@ theorem sSupGt_2 (arrGt : SubgroupCoreConditionCondition) (pderivGt : PairSubCon
     exact (Submodule.mem_span_range_iff_exists_fun L).2 ⟨l, funext fun i => by
       simpa [Finset.sum_apply] using (comb c l hl i).2.symm⟩
 
-end Arithmetic.FunctionFieldCurves.VariantsImpl
+end Arithmetic.FunctionFieldCurves.DifferentialDegreeFormula

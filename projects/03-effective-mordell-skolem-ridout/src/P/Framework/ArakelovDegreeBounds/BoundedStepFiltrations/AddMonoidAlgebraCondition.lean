@@ -126,11 +126,11 @@ theorem lamNonneg : ∀ᶠ s : Sc in subIff_2, 0 ≤ (1 + 3 / √s.t) * lo s.sub
     _ = s.lam := by ring
 
 section ValuationMvPolynomialCondition
-variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} {n j : ℕ} {lam η α : ℝ} (T : TowerConstantsImpl W n lam η)
+variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} {n j : ℕ} {lam η α : ℝ} (T : DigitLevelRules W n lam η)
 
 theorem addIdentity_35 (j : ℕ) : T.ValuationMvPolynomialCondition j 1 = T.G (j + 1) := by
   funext E
-  simp [TowerConstantsImpl.ValuationMvPolynomialCondition, toNNRealInProof_10]
+  simp [DigitLevelRules.ValuationMvPolynomialCondition, toNNRealInProof_10]
 
 theorem icc_5 (hj : j < n) (hα : α ∈ Set.Icc (0 : ℝ) 1) : IsCenteredEquivariant (T.ValuationMvPolynomialCondition j α) := T.zModGt_2 j hj α hα
 theorem loLe (hj : j < n) (hα : α ∈ Set.Icc (0 : ℝ) 1) : Le (T.ValuationMvPolynomialCondition j α) (entropyFiltration W) := T.zModGt_5 j hj α hα
@@ -147,7 +147,7 @@ theorem distEqMul (hj : j < n) (hα : α ∈ Set.Icc (0 : ℝ) 1) {E} (hE : IsUn
     dist (T.ValuationMvPolynomialCondition j α E) (T.G (j + 1) E) = (1 - α) * √(windowMass η) := by
   have h := congrArg (√·) (T.toNNRealEqPow j hj α hα E hE).2.2
   have h₁ : 0 ≤ 1 - α := sub_nonneg.2 hα.2
-  simpa only [TowerConstantsImpl.ValuationMvPolynomialCondition, Real.sqrt_sq dist_nonneg, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq h₁] using h
+  simpa only [DigitLevelRules.ValuationMvPolynomialCondition, Real.sqrt_sq dist_nonneg, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq h₁] using h
 end ValuationMvPolynomialCondition
 
 end ArithmeticProofFramework.ResidueGeometry.TranscendentalAevalCondition

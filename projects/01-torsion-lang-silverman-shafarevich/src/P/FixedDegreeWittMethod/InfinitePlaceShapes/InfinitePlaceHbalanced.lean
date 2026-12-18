@@ -5,7 +5,7 @@ namespace Arithmetic.FixedDegree
 open NumberField Arithmetic.V.GrowthSteps Arithmetic.RelativeForm
 open Arithmetic.One (AbsoluteValueMatrixCondition)
 
-theorem infinitePlaceHbalanced (hz : NumberFieldMatrixCondition_11) (hh : NumberFieldRelativeInequalityAt_2)
+theorem infinitePlaceHbalanced (hz : NumberFieldMatrixCondition_11) (hh : NumberFieldEtalePointTangentFrames_2)
     (hb : NumberFieldFactorialCondition) (hfc : NumberFieldMatrixCondition_19) (hn : CardBoundCondition) (hfi : CardBoundCondition_4)
     (hu : CardBoundCondition_3) (he : CardBoundCondition_2) (hrel : NumberFieldFinitePlaceCondition_12) (hinf : InfinitePlaceCardBoundCondition)
     (hfin : FinitePlaceCardBoundCondition) (heightOneSpectrum_6 : FinrankCondition_3) (hg : FinrankSizeCondition) (hm : SizeLogCondition)
@@ -27,7 +27,7 @@ theorem infinitePlaceHbalanced (hz : NumberFieldMatrixCondition_11) (hh : Number
   let cls : DepTauCardDepData (Fin s ⊕ Fin r) → (Fin (s + 1) → (Fin (s + r) ≃ Fin s ⊕ Fin r)) → φ :=
     fun κ' τ' => if h : κ'.ShiftCondition W then (hsurj κ' h τ').choose else Classical.choice hNeInProof
   let ch : ShapeOrderClsShapeData s r φ := ⟨π, l₁, κ, τ, cls⟩
-  have hp : FactorialRelativeInequalityAt d k θ g 𝓛 c V A S :=
+  have hp : FactorialEtalePointTangentFrames d k θ g 𝓛 c V A S :=
     ⟨hk, hs, hr, hK, hbalanced, hTSubsetIcc, hKW, hθ, hT, hTotalDegreeLeG, hL, isIntegralInProof_181, hJImpl, hxJ, hsvImpl, hAevalIdentity_26, hUnivEqCardLeUniv, hminImpl, hPowBound_81,
       rfl⟩
   have hc : ShapeClsCondition d g ch := by

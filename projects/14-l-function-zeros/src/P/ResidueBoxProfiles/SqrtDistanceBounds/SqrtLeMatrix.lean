@@ -10,7 +10,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.SqrtBoxTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.SqrtBoxTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.FamilyOperations
 
@@ -97,7 +97,7 @@ theorem sqrtLeMatrix (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc) 
       intro h0
       apply h
       simp [h0]
-    rw [coneIdentity_8 w.fueterPolyaConjectureStatement hlo hs hs, rangeIoiIdentity_7]
+    rw [coneIdentity_8 w.window_spec hlo hs hs, rangeIoiIdentity_7]
   rw [transvectionInProof_6] at hnt
   have hsq : Real.sqrt (∑ α, ((((m - (α.2 : ℕ) : ℕ) : ℝ≥0) + ρ₀ : ℝ≥0) : ℝ) ^ 2 * rangeIoi sc.n (g α) (g α)) =
       radius ((w.core P).evalEqZero_2 (ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (ShiftedCoefficientFamilies.mulVecInProof ρ₀ g) (fun o α => E α o) v)) := by
@@ -109,4 +109,4 @@ theorem sqrtLeMatrix (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc) 
   unfold radius
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.SqrtBoxTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.SqrtBoxTheory

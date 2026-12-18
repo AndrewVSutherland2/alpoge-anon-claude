@@ -129,15 +129,15 @@ theorem matrixLeSubMembership (h : ℝ) :
         detNeZero_2 ((1 : Matrix μ μ ℚ) ⊗ₖ (1 : Matrix μ' μ' ℚ)) (ρ.U ∘ subMembership 0 fun _ => (c₀, tagInProof_10)) := by
   refine bBound_7 ?_
   rintro ⟨i | u, j | u'⟩
-  on_goal 4 => refine le_sup_of_le_right ?_; convert scalarColumnImageBound_4 _ _ (u, u') using 2
+  on_goal 4 => refine le_sup_of_le_right ?_; convert columnImageBound_4 _ _ (u, u') using 2
   on_goal 3 =>
     refine le_sup_of_le_left (le_sup_of_le_right ?_)
-    convert scalarColumnImageBound_4 _ _ (Sum.inr (u, j)) using 2
+    convert columnImageBound_4 _ _ (Sum.inr (u, j)) using 2
   on_goal 2 =>
     refine le_sup_of_le_left (le_sup_of_le_right ?_)
-    convert scalarColumnImageBound_4 _ _ (Sum.inl (i, u')) using 2
+    convert columnImageBound_4 _ _ (Sum.inl (i, u')) using 2
   on_goal 1 =>
-    refine le_sup_of_le_left (le_sup_of_le_left ?_); convert scalarColumnImageBound_4 _ _ (i, j) using 2
+    refine le_sup_of_le_left (le_sup_of_le_left ?_); convert columnImageBound_4 _ _ (i, j) using 2
   all_goals try funext m
   all_goals simp [Tag.mul, subMembership, elimInProof_63, Matrix.kroneckerMap_apply]
 
@@ -185,8 +185,8 @@ theorem subMembershipIdentity_15 (hs : r.LocSubmoduleCondition_2) (hm : TagMatri
       detNeZero_2 (v ⊗ₖ v') (ρ.U ∘ subMembership (c + c) fun i => (a i.1, a' i.2)) ⊔
         pow _ (ρ.K ⟨(r₀, r₀'), 0⟩) :=
     le_sup_of_le_left (bBound_7 fun i =>
-      (scalarColumnImageInclusion _ (ρ.monotoneInProof_7 (hle i))).trans
-        (scalarColumnImageBound_4 (v ⊗ₖ v') (ρ.U ∘ subMembership (c + c) fun i => (a i.1, a' i.2)) i))
+      (columnImageInclusion _ (ρ.monotoneInProof_7 (hle i))).trans
+        (columnImageBound_4 (v ⊗ₖ v') (ρ.U ∘ subMembership (c + c) fun i => (a i.1, a' i.2)) i))
   have hZY := (subMembershipLeMatrix_4 v v' ρ hb' c ⟨(r₀, r₀'), 0⟩).trans (sup_le_sup_right
     (le_sup_left.trans (matrixIdentity_725 (c₀ := c₀) (tagInProof_10 := tagInProof_10) (a := a) (a' := a') v v' ρ c).ge) _)
   have h3 := (ρ.M.relBound_3 (matrixLeSubMembership (c₀ := c₀) (tagInProof_10 := tagInProof_10) (a := a) (a' := a') v v' ρ c)

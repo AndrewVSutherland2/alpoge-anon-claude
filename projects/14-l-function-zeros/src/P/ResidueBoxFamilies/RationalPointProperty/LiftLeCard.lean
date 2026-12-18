@@ -11,7 +11,7 @@ public import P.ResidueBoxFamilies.RationalPointProperty.ZModRpowNonneg
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.NeZeroCard
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.FamSmul
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.CoefficientNormLeTrans
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeries
 public import P.ResidueBoxFamilies.RationalPointProperty.LogLeOfApply
@@ -39,9 +39,9 @@ theorem liftLeCard (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) :
       RationalPointInProof y R' D o → distLeAdd y S Λ e →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_230 η m α.2).of_applyInProof h η) y (3 * sc.n * Real.log sc.Y) U δ →
       (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((matrixInProof_223 kl hMap m α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
-        Le zMod_2 y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) e₁) →
+        Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl) e₁) →
       ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
-        Le zMod_2 (FamImpl.smul 5 (famZMod_2 (1 / 5) (fun _ : matrixInProof_2 κ m => W) y)) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (5 * e₁ + 5 * e + oneInProof sc 9) := by
+        Le zMod_2 (FamImpl.smul 5 (famZMod_2 (1 / 5) (fun _ : matrixInProof_2 κ m => W) y)) (FamImpl.pi fun α => (ζ α).toFamImpl) (5 * e₁ + 5 * e + oneInProof sc 9) := by
   obtain ⟨hScIdentity_24, hC⟩ := ExistsPrimeLtAndLeTwoMulFloorPosTheory.logLeOfApply_2 hH
   refine ⟨hScIdentity_24, fun ce hce => ?_⟩
   obtain ⟨cS, c₁, hSup⟩ := hC ce hce
@@ -75,7 +75,7 @@ theorem liftLeCard (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) :
     linarith
   have hPowBound_3 : Θ ≤ sc.T / 4 := by linarith
   have hLogBound_37 : Real.log sc.T ≤ Θ := by
-    have hh1Impl : 1 ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) hSt.isDedekindDomainNeIsIntegral.hPowLeH
+    have hh1Impl : 1 ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) hSt.scales.hPowLeH
     have h2 : Real.log sc.T ≤ Real.log (h * sc.T) := Real.log_le_log hT0Impl (le_mul_of_one_le_left hT0Impl.le hh1Impl)
     linarith [hSt.hLogBound_11]
   have hLogEqLogNonneg_5 : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
@@ -237,9 +237,9 @@ theorem liftLeCard (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) :
     rw [h5]
     exact inv_anti₀ (by norm_num) (by linarith [sc.tEqLeSelfPowLe])
   have hθ : (1 / 5 : ℝ≥0) ≤ 1 := NNReal.coe_le_coe.1 (by push_cast; norm_num)
-  have h1 : Le zMod_2 y (FamImpl.productSubmodules fun α => (hXInProof_4 α).toFamImpl) e₁ := hle hXInProof_4 hSumPiEquivProdPi
+  have h1 : Le zMod_2 y (FamImpl.pi fun α => (hXInProof_4 α).toFamImpl) e₁ := hle hXInProof_4 hSumPiEquivProdPi
   have h2 := ResidueFamilyEstimates.powNonnegAct (q' := fun _ : matrixInProof_2 κ m => W) (q₁' := fun _ : matrixInProof_2 κ m => W₁) (1 / 5) y
-    (FamImpl.productSubmodules fun α => (hXInProof_4 α).toFamImpl) h1 hmodImpl hT hσ (fun _ => hWDvdN) (fun _ => hPowEqBy_605) (fun _ => hPowEqBy_605)
+    (FamImpl.pi fun α => (hXInProof_4 α).toFamImpl) h1 hmodImpl hT hσ (fun _ => hWDvdN) (fun _ => hPowEqBy_605) (fun _ => hPowEqBy_605)
   have h3 := ResidueFamilyEstimates.neZeroCard (q := fun _ : matrixInProof_2 κ m => W) (q' := fun _ : matrixInProof_2 κ m => W₁) (Q := fun _ : matrixInProof_2 κ m => Q)
     (a := fun α => (matrixInProof_223 kl hMap m α.2).of_applyInProof h η) (θ := 1 / 5) hValuePos_26 hθ hT hσ hXInProof_4 hMinGt minInProof_12 minInProof_14 hSumPiEquivProdPi hPowEqOne minInProof_13 minInProof_15
     minInProof_17 minInProof_18 minInProof_20 minInProof_16 minInProof_19 minInProof_21 (fun _ => hPowIdentity_710) (fun _ => hWLePow) (fun _ => hLogLePow_11)
@@ -248,7 +248,7 @@ theorem liftLeCard (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) :
     (fun _ => Q₂) (fun _ => hLeTransIdentity_31) (fun _ => hLogLePow_18) (fun α => (hMatrixIdentity_134 α).1 Q₂ hLogIdentity_214 hLogEqLeTrans_15)
   have h4 := FamilyOperations.actInProof_2 h2 h3
   have h5 := FamilyOperations.actSmul h4 5
-  have h6Impl : CondSuccCondition (FamImpl.smul 5 (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl)) (FamImpl.productSubmodules fun α => (matrixCardGt_2 α).toFamImpl)
+  have h6Impl : CondSuccCondition (FamImpl.smul 5 (FamImpl.pi fun α => (hMinGt α).toFamImpl)) (FamImpl.pi fun α => (matrixCardGt_2 α).toFamImpl)
       (Real.sqrt (∑ _α : matrixInProof_2 κ m, ((1 + ((5 : ℝ≥0) : ℝ)) * oneInProof sc 2) ^ 2)) :=
     ArtinLSeries.RampProfiles.PowLeNamesTheory_2.HjjCompAntitoneTheory.famGtCard_2 5 fun α =>
       ResidueFamilyEstimates.famSmul 5 hWLePow hLogLePow_11 hT ((hMatrixIdentity_134 α).1 Q hLogEqLeTrans_3 hLogEqLeTrans_11).some ((cardGt α).1 Q hLogEqLeTrans_3 hLogEqLeTrans_11).some
@@ -266,14 +266,14 @@ theorem liftLeCard (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) :
   have key : ∀ (b : matrixInProof_2 κ m → ℕ → ℝ → ℝ≥0),
       (∀ α, b α = (5 : ℝ≥0) • fun m' μ => min ((matrixInProof_223 kl hMap m α.2).of_applyInProof h η m' μ) (1 / 5)) →
       ∀ hXInProof_17 : ∀ α, NeZeroFamZModCellData w sc W (b α),
-      Le zMod_2 (FamImpl.smul 5 (famZMod_2 (1 / 5) (fun _ : matrixInProof_2 κ m => W) y)) (FamImpl.productSubmodules fun α => (hXInProof_17 α).toFamImpl)
+      Le zMod_2 (FamImpl.smul 5 (famZMod_2 (1 / 5) (fun _ : matrixInProof_2 κ m => W) y)) (FamImpl.pi fun α => (hXInProof_17 α).toFamImpl)
         (5 * e₁ + 5 * e + oneInProof sc 9) := by
     intro b hb hXInProof_17
     obtain rfl : b = fun α => (5 : ℝ≥0) • fun m' μ => min ((matrixInProof_223 kl hMap m α.2).of_applyInProof h η m' μ) (1 / 5) :=
       funext hb
-    have h8Impl : CondSuccCondition (FamImpl.productSubmodules fun α => (matrixCardGt_2 α).toFamImpl) (FamImpl.productSubmodules fun α => (hXInProof_17 α).toFamImpl)
+    have h8Impl : CondSuccCondition (FamImpl.pi fun α => (matrixCardGt_2 α).toFamImpl) (FamImpl.pi fun α => (hXInProof_17 α).toFamImpl)
         (Real.sqrt (∑ _α : matrixInProof_2 κ m, (2 / sc.T) ^ 2)) :=
-      CondSuccCondition.productSubmodules fun α => ResidueFamilyEstimates.coefficientNormLeTrans hWLePow hLogLePow_11 ((cardGt α).1 Q hLogEqLeTrans_3 hLogEqLeTrans_11).some (matrixCardGt_2 α) (hXInProof_17 α)
+      CondSuccCondition.pi fun α => ResidueFamilyEstimates.coefficientNormLeTrans hWLePow hLogLePow_11 ((cardGt α).1 Q hLogEqLeTrans_3 hLogEqLeTrans_11).some (matrixCardGt_2 α) (hXInProof_17 α)
     have h9Impl := FamilyOperations.actInProof_2 h7 h8Impl
     refine FamilyOperations.actInProof h9Impl ?_
     have hLogEqBy_17 : 0 ≤ oneInProof sc 2 := Real.rpow_nonneg hT0Impl.le _

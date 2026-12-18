@@ -47,9 +47,9 @@ def PrimeValuationSubringCondition_2 (S : EvenAevalIdentityValuationData) : Prop
 
 def ValuationPrimesFinrankCondition (c : MatrixMvPolynomialCondition D.n ℝ) (𝔱 U : CoeffConstantZeroCondition D.n) : Prop := D.valuationPrimes U c ∧ (∀ a ∈ 𝔱, ∀ x ∈ U, ad D.L ℚ a *ᵥ x ∈ U) ∧
   Module.finrank ℚ U = 3 * Module.finrank ℚ ↥(U ⊓ 𝔱) ∧ ∀ x ∈ U, IsNilpotent (ad D.L ℚ x) → x = 0
-def ContainsSpecialLinearImpl (D : Dt) (c : MatrixMvPolynomialCondition D.n ℝ) (𝔱 : CoeffConstantZeroCondition D.n) : Prop := D.IntegralIdentityLogCondition 𝔱 c ∧ (∀ a, a ∈ 𝔱 ↔ ∀ b ∈ 𝔱, ad D.L ℚ a *ᵥ b = 0) ∧
+def IsAdaptedMaximalAbelian (D : Dt) (c : MatrixMvPolynomialCondition D.n ℝ) (𝔱 : CoeffConstantZeroCondition D.n) : Prop := D.IntegralIdentityLogCondition 𝔱 c ∧ (∀ a, a ∈ 𝔱 ↔ ∀ b ∈ 𝔱, ad D.L ℚ a *ᵥ b = 0) ∧
   D.pp c ≤ ⨆ U, ⨆ _ : ValuationPrimesFinrankCondition c 𝔱 U, submoduleInProof_2 U
-def NumberFieldFinrankCondition_2 : Prop := ∀ D, Top.CastAddCondition D → ∃ 𝔱, ContainsSpecialLinearImpl D D.y₀ 𝔱
+def NumberFieldFinrankCondition_2 : Prop := ∀ D, Top.CastAddCondition D → ∃ 𝔱, IsAdaptedMaximalAbelian D D.y₀ 𝔱
 def ContainsSpecialLinearElimCard_2 : Prop := ∀ (L : Type) [Field L] [NumberField L] (ι : NumberField.RingOfIntegers L ≃+* NumberField.RingOfIntegers L),
   (∀ (τ : L →+* ℂ) a, τ (ι a : L) = starRingEnd ℂ (τ a)) → (∃ a, ι a ≠ a) → ∀ m : ℕ, 0 < m →
   ∃ (N₀ : ℕ) (f : Polynomial ℤ), 0 < N₀ ∧ f.Monic ∧ ∀ p : ℕ, p.Prime → ¬ p ∣ N₀ → (f.map (Int.castRingHom (ZMod p))).Splits →
@@ -72,7 +72,7 @@ structure ArithmeticCondition (r m : ℕ) (c : MatrixMvPolynomialCondition D.n �
     (∀ (x : MatrixMvPolynomialCondition D.n ℂ) (l : ℂ), x ≠ 0 → ad D.L ℂ h *ᵥ x = l • x → ∃ k : ℤ, l = k) → ∃ δ', DimFinrankCondition v 𝔱 m h δ'
   fix : ∀ σ, v.ValuationValuationSubringCondition σ ∨ v.IsAlgebraicValuationCondition σ → σ (C.ζ 3) = C.ζ 3 ∧ ∃ u, C.SrcTgtCoreConditionToRData σ c c u
   dense : OverValuationCondition_2 v C r m c ⊤ ∧ ∀ U, ValuationPrimesFinrankCondition c 𝔱 U → OverValuationCondition_2 v C r m c U ∧ ∀ y ∈ D.submoduleSubmodule U c, MvPolynomialIsHomogeneousCondition_4 v C y
-  towerImpl : ∀ M j : ℕ, M.Coprime p → lamInProof v C (3 * M) j ∧ ValuationSubringIdealCondition v C M j ∧ ∀ d : ℕ, d.Coprime p → IntermediateFieldIsAlgebraic v C C (3 * M) j d
+  prime_to_p_levels : ∀ M j : ℕ, M.Coprime p → lamInProof v C (3 * M) j ∧ ValuationSubringIdealCondition v C M j ∧ ∀ d : ℕ, d.Coprime p → IntermediateFieldIsAlgebraic v C C (3 * M) j d
   idealIdentity_2 : frameInProof v C δ c ∧ ∃ (k : ℕ) (h : MvPolynomial (Fin (C.r 3)) v.V), h.IsHomogeneous k ∧ subfieldInProof_2 v C h c ∧
     ∀ y, subfieldInProof_2 v C h y → ∃ γ ∈ D.subMembership 3, frameInProof v C (δ * isAlgebraicIff γ.1) y
   spanEqTop : ∀ σ u (π : ℂ), v.IsAlgebraicValuationCondition σ → C.SrcTgtCoreConditionToRData σ c c u → π ^ (p - 1) = -p → ∀ i j, v.V.valuation
@@ -113,14 +113,14 @@ attribute [instance] EtaleCoordinates.ring
 variable {v C s} {M M' : ℕ} (a : EtaleCoordinates v C s M) (b : EtaleCoordinates v C s M')
 def Flat (η : b.R →+* a.R) (G : FlipCondition s.N a.R) : Prop := ∀ i,
   G.map (a.d i) + G * ad s.L a.R (a.A i) = ad s.L a.R (∑ j, a.d i (η (b.t j)) • fun c => η (b.A j c)) * G
-def RelativeInequalityAt (k : ℕ) (η : b.R →+* a.R) (G : FlipCondition s.N a.R) (α : FlipCondition D.n ℚ) (x : a.R →+* v.V) (y : MatrixMvPolynomialCondition D.n ℝ) : Prop :=
+def FrameTransitionAt (k : ℕ) (η : b.R →+* a.R) (G : FlipCondition s.N a.R) (α : FlipCondition D.n ℚ) (x : a.R →+* v.V) (y : MatrixMvPolynomialCondition D.n ℝ) : Prop :=
   ∃ E E', a.subringInProof_3 x y E ∧ b.subringInProof_3 (x.comp η) (algebraicIndependentEqZero α y) E' ∧ (k : ℂ) • (E' * idealEqFinrank α) = G.map (fun f => (x f : ℂ)) * E
 def Lift (φ : a.R →+* a.R) : Prop := ∀ f, φ f - f ^ p ∈ Ideal.span {(p : a.R)}
 def polynomialInProof_2 (φ : a.R →+* a.R) (G : FlipCondition s.N a.R) : Prop := Flat a a φ G ∧ FrameMatrixCondition s (p : a.R) G ∧
   ∃ g : GL (Fin s.N) a.R, G = diagonal (fun c => (p : a.R) ^ (2 - s.w c : ℕ)) * g.1
 def AddSubgroupMonoEqZeroOfNegEqZeroOf {R : Type} [CommRing R] (G : FlipCondition s.N R) : Prop := ∀ c c', s.w c < s.w c' → G c c' = 0
 def Over (η : b.R →+* a.R) (c : GL (Fin s.N) a.R) (α : FlipCondition D.n ℚ) : Prop := Flat a b η c.1 ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf c.1 ∧ FrameMatrixCondition s 1 c.1 ∧
-  ∀ x y E, a.subringInProof_3 x y E → RelativeInequalityAt a b 1 η c.1 α x y
+  ∀ x y E, a.subringInProof_3 x y E → FrameTransitionAt a b 1 η c.1 α x y
 def supportMemIdeal : List (Fin s.m) → FlipCondition s.N a.R
   | [] => 1
   | i :: l => (supportMemIdeal l).map (a.d i) + supportMemIdeal l * ad s.L a.R (a.A i)
@@ -145,7 +145,7 @@ structure EtaleCoordinatesAllSubringLiftData (δ : FlipCondition D.n ℚ) (𝒜 
     φ'.comp η = η.comp φ ∧ (Φ b φ).map η * c.1 = c.1.map φ' * Φ a φ'
   phi : ∀ M, ∀ a ∈ 𝒜 M, IsDomain (a.R ⧸ Ideal.span {(p : a.R)}) ∧ (∃ x y E, a.subringInProof_3 x y E) ∧ ∀ φ, Lift a φ → polynomialInProof_2 a φ (Φ a φ)
   ord : ∀ a ∈ 𝒜 3, ∀ φ, Lift a φ → AddSubgroupMonoEqZeroOfNegEqZeroOf (Φ a φ) → ∀ x y E, a.subringInProof_3 x y E →
-    ∃ γ ∈ D.subMembership 3, frameInProof v C (δ * isAlgebraicIff γ.1) y ∧ RelativeInequalityAt a a p φ (Φ a φ) (δ * isAlgebraicIff γ.1) x y
+    ∃ γ ∈ D.subMembership 3, frameInProof v C (δ * isAlgebraicIff γ.1) y ∧ FrameTransitionAt a a p φ (Φ a φ) (δ * isAlgebraicIff γ.1) x y
   can : ∀ M, ∀ a ∈ 𝒜 M, ∀ φ x y E, Lift a φ → a.subringInProof_3 x y E →
     IsUnit (x (Matrix.of fun c c' : {c // s.w c = 2} => Φ a φ c.1 c'.1).det) →
     ∃ b ∈ 𝒜 M, ∃ η c x' φ', Over b a η c 1 ∧ (∃ E', b.subringInProof_3 x' y E') ∧ RingHom.comp x' η = x ∧ Lift b φ' ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf (Φ b φ')
@@ -172,11 +172,11 @@ structure EtaleCoordinatesAllSubringLiftData (δ : FlipCondition D.n ℚ) (𝒜 
     (∀ I, (∏ i, (I i).factorial) • q I = ∏ i, (φ' (a.t i) - φ (a.t i)) ^ I i) → ∀ k : ℕ, ∀ᶠ n in Filter.atTop,
       ∃ Q : FlipCondition s.N a.R, Φ a φ' - (∑ I ∈ Fintype.piFinset fun _ => Finset.range n, q I • (supportMemIdeal a (matrixNeNatAbs I)).map φ) * Φ a φ =
         p ^ k • Q
-def CharZeroCardCondition (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱, ContainsSpecialLinearImpl D c 𝔱 → ∀ m : ℕ, 0 < m → ∃ (s : DepTauCardDepData) (r N₀ : ℕ) (f : Polynomial ℤ), r.Prime ∧ ¬ r ∣ 3 * m ∧
+def CharZeroCardCondition (S : EvenAevalIdentityValuationData) : Prop := ∀ D c 𝔱, IsAdaptedMaximalAbelian D c 𝔱 → ∀ m : ℕ, 0 < m → ∃ (s : DepTauCardDepData) (r N₀ : ℕ) (f : Polynomial ℤ), r.Prime ∧ ¬ r ∣ 3 * m ∧
   0 < N₀ ∧ 3 * m * r ∣ N₀ ∧ f.Monic ∧ ∀ (p : ℕ) [Fact p.Prime], ¬ p ∣ N₀ → ∀ v : valuationSubringInProof p, (∀ M ∈ ActValidCondition D.n p, ValuationSubringIdealCondition v (S.C D) M 0) ∧
     ((f.map (Int.castRingHom (ZMod p))).Splits → ∃ δ, ArithmeticCondition v (S.C D) r (3 * m) c 𝔱 δ ∧
       (IsAdicComplete (Ideal.span {(p : v.V)}) v.V → ∃ 𝒜 Φ, EtaleCoordinatesAllSubringLiftData v (S.C D) s δ 𝒜 Φ))
-def IsIntegralComapCondition (S : EvenAevalIdentityValuationData) : Prop := ∀ D D' α z c 𝔱, Top.KInProof D D' α z → ContainsSpecialLinearImpl D' c 𝔱 → ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ p, p.Prime → ¬ p ∣ N₀ →
+def IsIntegralComapCondition (S : EvenAevalIdentityValuationData) : Prop := ∀ D D' α z c 𝔱, Top.KInProof D D' α z → IsAdaptedMaximalAbelian D' c 𝔱 → ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ p, p.Prime → ¬ p ∣ N₀ →
   ∀ v : valuationSubringInProof p, ∀ M ∈ ActValidCondition D'.n p, ValuationSubringIdealCondition v (S.C D) M 0
 def YUConditionSubgroupZModCondition_2 : Prop := CharZeroFamCondition_2 ∧ TorCondition ∧ CharZeroFamCondition ∧ LieValuationPrimesCondition_2 ∧ YUCondition ∧ CoreConditionSpanInsertCondition ∧ IsDomainFiniteTypeCondition ∧ H.TotalDegreeIdealCondition ∧ H.PtsTailGtCondition ∧
   AdelicGaloisAction.divisorsImageImage ∧ AdelicGaloisAction.submoduleInProof_14 ∧ AdelicGaloisAction.PairSubalgebraCondition ∧ AdelicGaloisAction.PtsFullCondition ∧ AdelicGaloisAction.MvPolynomialSubgroupCondition ∧ AdelicGaloisAction.SubmoduleSubmoduleSubmoduleCondition ∧ AdelicGaloisAction.SubalgebraSubmoduleSubmodule ∧ AutomorphicForms.IdealMvPolynomialCondition_30

@@ -8,7 +8,7 @@ open ArithmeticProofFramework.ZerosVariant
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InvRpowEqOrLtOfLeTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InvRpowEqOrLtOfLeTheory
 open ZeroFreeHalfPlane
 
 theorem powLeS0 {T h τ : ℝ} (hT : 100 ≤ T) (h0 : 0 ≤ h) (hh : h ≤ T) (inlInProof_57 : 0 ≤ τ) (hτ : τ ≤ (T ^ 1000)⁻¹) :
@@ -150,4 +150,4 @@ theorem cardBound_48 {realInProof T β τ d P u Γ q q' : ℝ} {c : ℕ} (hRealB
     linarith
   exact ⟨le_trans hB c1, le_trans hB c2⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.InvRpowEqOrLtOfLeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.InvRpowEqOrLtOfLeTheory

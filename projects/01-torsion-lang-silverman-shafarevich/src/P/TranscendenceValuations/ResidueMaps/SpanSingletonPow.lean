@@ -12,7 +12,7 @@ theorem valuationIdentity_13 (a : subalgebraInProof_8 D μ m (fun _ => 1) g) (b 
   simpa only [mul_one] using ((uniformBounds_4 k K xEqZero.fg σ y D xEqZero μ m _).2.2 g a).1 m' _ g' b
 theorem subalgebraGtMax {n n' : ℕ} (a : subalgebraInProof_8 D (fun _ => max n 1) m (fun _ => 1) g) (h : n ≤ n') : subalgebraInProof_8 D (fun _ => max n' 1) m (fun _ => 1) g :=
   ((uniformBounds_4 k K xEqZero.fg σ y D xEqZero _ m _).2.2 g a).2.1 _ _ fun _ => ⟨le_rfl, .inr ⟨by omega, by omega⟩⟩
-theorem up (uniformBounds_2 : RelativeInequalityAtCardCondition) (h : ∀ β ∈ insert 1 (range y), subalgebraInProof_8 D μ m (fun _ => 1) (g * β ^ (2 * card σ))) : subalgebraInProof_8 D μ (m + 1) (fun _ => 1) g := by
+theorem up (uniformBounds_2 : BoundedByJacobianPowCardCondition) (h : ∀ β ∈ insert 1 (range y), subalgebraInProof_8 D μ m (fun _ => 1) (g * β ^ (2 * card σ))) : subalgebraInProof_8 D μ (m + 1) (fun _ => 1) g := by
   have h1 : subalgebraInProof_8 D μ m (fun O => (ht y O ^ (2 * card σ))⁻¹) g := fun O o π u => by
     obtain ⟨β, b, b0Impl, e⟩ := valuationDistinct (b := y) (O := O)
     have := (h β b O o π u).smul (g' := (β ^ (2 * card σ))⁻¹) (γ' := (ht y O ^ (2 * card σ))⁻¹) (by rw [map_inv₀, map_pow, e, mul_one])
@@ -20,7 +20,7 @@ theorem up (uniformBounds_2 : RelativeInequalityAtCardCondition) (h : ∀ β ∈
   have h2 := ((uniformBounds_4 k K xEqZero.fg σ y D xEqZero μ m _).2.2 g h1).1 1 _ 1 ((uniformBounds_4 k K xEqZero.fg σ y D xEqZero μ 1 _).2.1 1 fun O o => (uniformBounds_2 k K xEqZero.fg σ y D xEqZero O o).1)
   rw [mul_one] at h2
   exact fun O o π u => (h2 O o π u).mono (inv_mul_cancel₀ (pow_ne_zero _ (valuePos_14 y O).ne')).le
-theorem subalgebraGt (uniformBounds_2 : RelativeInequalityAtCardCondition) (m0 : 0 < m) {n M c : ℕ} {s : Fin n → K} {x : Fin M → K} {θ : K} (hs : ∀ i, subalgebraInProof_8 D μ m (fun _ => 1) (s i) ∧ SubalgebraDerivationCondition D m (s i)) (hx : ∀ i, θ * x i ∈ aevalIdentity_2 k s ^ c)
+theorem subalgebraGt (uniformBounds_2 : BoundedByJacobianPowCardCondition) (m0 : 0 < m) {n M c : ℕ} {s : Fin n → K} {x : Fin M → K} {θ : K} (hs : ∀ i, subalgebraInProof_8 D μ m (fun _ => 1) (s i) ∧ SubalgebraDerivationCondition D m (s i)) (hx : ∀ i, θ * x i ∈ aevalIdentity_2 k s ^ c)
     (yx : insert 1 (range y) ⊆ range x) : (∀ a, ∀ g ∈ span k {θ ^ a} * aevalIdentity_2 k s * aevalIdentity_2 k x ^ a, subalgebraInProof_8 D μ (m * (c * a + 1)) (fun _ => 1) g ∧ SubalgebraDerivationCondition D (m * (c * a + 1)) g) ∧
       ∀ l c' j w, 2 * card σ * j + c' ≤ l → w = c * m * l + j → 0 < w → ∀ g ∈ span k {θ ^ l} * aevalIdentity_2 k x ^ c', subalgebraInProof_8 D μ w (fun _ => 1) g ∧ SubalgebraDerivationCondition D w g := by
   obtain ⟨U, hU⟩ : ∃ U : ℕ → Submodule k K, ∀ w g, g ∈ U w ↔ subalgebraInProof_8 D μ w (fun _ => 1) g ∧ subalgebraInProof_8 D (fun _ => max w 1) w (fun _ => 1) g := by

@@ -10,7 +10,7 @@ public import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
 public import P.Framework.SubmoduleSystems.L2Filtrations.TopComapBoundConstData
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 public import P.CellFunctionalCalculus.CellStabilisers.CellStab
 
 @[expose] public section

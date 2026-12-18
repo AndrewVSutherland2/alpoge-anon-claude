@@ -112,7 +112,7 @@ structure BirationalData : Prop where
   opensInProof : ModelIntermediateFieldCondition_2
   baseFieldInProof_8 : NumberFieldFinitePlaceCondition_23
   baseFieldInProof : ModelIntermediateFieldCondition
-  transfer : HeightTransferImpl
+  transfer : DensityTransfer
   arithmeticCondition_118 : ArithmeticCondition_343
   integralExistsLift : ArithmeticCondition_86
   integralExistsLift_9 : ArithmeticCondition_569
@@ -177,7 +177,7 @@ theorem integralInProof_4 (i : SectionsConesFramesSeparatesData) (s : Birational
   have opensInProof : ModelIntermediateFieldCondition_2 := s.opensInProof
   have baseFieldInProof_8 : NumberFieldFinitePlaceCondition_23 := s.baseFieldInProof_8
   have baseFieldInProof : ModelIntermediateFieldCondition := s.baseFieldInProof
-  have transfer : HeightTransferImpl := s.transfer
+  have transfer : DensityTransfer := s.transfer
   have arithmeticCondition_118 : CharZeroModelCondition_17 := s.arithmeticCondition_118 arithmeticCondition_71 constants opensInProof
   have integralExistsLift : NumberFieldFinrankCondition_40 := s.integralExistsLift integralExistsLift_3 integralExistsLift_2 arithmeticCondition_71 constants opensInProof baseFieldInProof_8
   have integralExistsLift_9 : ModelLevelCondition := s.integralExistsLift_9 integralExistsLift_3 integralExistsLift_2

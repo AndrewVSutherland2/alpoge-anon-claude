@@ -8,7 +8,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.VonMangoldtArithmeticFunction
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogDerivLeLog
 import P.ClassFieldTheory.ExplicitFormulaBounds.LSeriesLeMul
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -83,4 +83,4 @@ theorem coreLeLog {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ) (c : ι 
         Finset.sum_mul]
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

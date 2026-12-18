@@ -56,7 +56,7 @@ theorem transcendentalInProof_9 {D : Dt} {α β : FlipCondition D.n ℚ} (h : α
   (mulIdentity_6 α β x).symm.trans (h ▸ (congrArg (· *ᵥ x) matrixEqOne).trans (one_mulVec x))
 
 theorem selBase (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (finrankPosTransLe : SiegelModularVarieties.MumfordTateBounds.AddValuationWithTopCondition) (f1 : ThetaFunctions.hcoordEach) (morSubalgebraEndGt : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (zMod_10 : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) (ch : E.EqvSymCondition) (pl : ToMonoidHomUnderTheory.ValuationSubringComapCondition)
-    (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (auImpl : DetMatrixCondition_4) (S : EvenAevalIdentityValuationData) (fr : FinrankAbsoluteValueCondition S) {D : Dt} (selImpl : Top.CastAddCondition D) : SubalgebraFinrankCondition_5 S D := by
+    (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (auImpl : DetMatrixCondition_4) (S : EvenAevalIdentityValuationData) (fr : FinrankAbsoluteValueCondition S) {D : Dt} (selImpl : Top.CastAddCondition D) : SubalgebraFinrankCondition_5 S D := by
   classical
   obtain ⟨c₀, ζ, analyticAtInProof_77, fr⟩ := fr D selImpl
   obtain ⟨B, a3⟩ := (S.C D).base 3 three_pos dvd_rfl

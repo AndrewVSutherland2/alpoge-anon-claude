@@ -5,7 +5,7 @@ import P.PointedCurveHeights.SharpnessExamples.ElimCondition
 import P.PointedCurveHeights.SharpnessExamples.ColIdentityMemBallSelf
 import P.PointedCurveHeights.SharpnessExamples.SmoothHypersurfacesMap
 import P.PointedCurveHeights.SharpnessExamples.FixAevalIdentity
-import P.PointedCurveHeights.SharpnessExamples.Nonnegative
+import P.PointedCurveHeights.SharpnessExamples.BadModulus
 import P.PointedCurveHeights.SharpnessExamples.Arithmetic
 import P.PointedCurveHeights.SharpnessExamples.MulHeightDen
 import P.PointedCurveHeights.SharpnessExamples.FinsuppMembershipTIdentity

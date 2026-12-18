@@ -41,28 +41,28 @@ theorem relIdentity_31 (t : Matrix κ ι R) {A B : M.toSubmoduleSystem.Sub ι} (
   rw [← relIdentity, ← Sub.subDirectSumSubmodules, M.relIdentity_32 t le_sup_right, h, sup_bot_eq, relIdentity]
 theorem relIdentity_10 [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1)
     (A B : M.toSubmoduleSystem.Sub ι) : M.rel (A.map t) (B.map t) = M.rel A B :=
-  M.relIdentity_31 t (by rw [comapSubmoduleEqBot h, inf_bot_eq])
+  M.relIdentity_31 t (by rw [comapEqBot h, inf_bot_eq])
 theorem relIdentity_13 (A B : M.toSubmoduleSystem.Sub ι) (A' B' : M.toSubmoduleSystem.Sub κ) :
     M.rel (A.directSum A') (B.directSum B') = M.rel A B + M.rel A' B' := by
   have hl : ∀ (X : M.toSubmoduleSystem.Sub ι) (X' : M.toSubmoduleSystem.Sub κ), (X.directSum X').map (matrixInProof_76 R Sum.inl) = X := fun X X' =>
     aEqB fun y => by
-      simp only [specIffTop, directSumSubmodulesIffInl, arithmeticActionIdentity_19]
+      simp only [specIffTop, directSumIffInl, arithmeticActionIdentity_19]
       exact ⟨fun ⟨x, hx, e⟩ => e ▸ hx.1, fun hy => ⟨Sum.elim y 0, ⟨hy, X'.1.zero_mem⟩, rfl⟩⟩
   have hr : ∀ (X : M.toSubmoduleSystem.Sub ι) (X' : M.toSubmoduleSystem.Sub κ), (X.directSum X').map (matrixInProof_76 R Sum.inr) = X' := fun X X' =>
     aEqB fun y => by
-      simp only [specIffTop, directSumSubmodulesIffInl, arithmeticActionIdentity_19]
+      simp only [specIffTop, directSumIffInl, arithmeticActionIdentity_19]
       exact ⟨fun ⟨x, hx, e⟩ => e ▸ hx.2, fun hy => ⟨Sum.elim 0 y, ⟨X.1.zero_mem, hy⟩, rfl⟩⟩
   have h₁ : M.rel (A.directSum A') ((A ⊓ B).directSum A') = M.rel A B := by
     rw [← hl A A', relIdentity_6, hl]
     refine M.relIdentity_3 (aEqB fun x => ?_)
-    simp only [iffIff, directSumSubmodulesIffInl, submoduleSystemIffArithmeticAction, arithmeticActionIdentity_19]
+    simp only [iffIff, directSumIffInl, submoduleSystemIffArithmeticAction, arithmeticActionIdentity_19]
     tauto
   have h₂ : M.rel ((A ⊓ B).directSum A') ((A ⊓ B).directSum (A' ⊓ B')) = M.rel A' B' := by
     rw [← hr (A ⊓ B) A', relIdentity_6, hr]
     refine M.relIdentity_3 (aEqB fun x => ?_)
-    simp only [iffIff, directSumSubmodulesIffInl, submoduleSystemIffArithmeticAction, arithmeticActionIdentity_19]
+    simp only [iffIff, directSumIffInl, submoduleSystemIffArithmeticAction, arithmeticActionIdentity_19]
     tauto
-  rw [← M.rel_inf, directSumSubmodulesIdentity_3, M.rel_add (directSumSubmodulesBound le_rfl inf_le_left) (directSumSubmodulesBound inf_le_left le_rfl), h₁, h₂]
+  rw [← M.rel_inf, directSumIdentity_3, M.rel_add (directSumBound le_rfl inf_le_left) (directSumBound inf_le_left le_rfl), h₁, h₂]
 end MeasuredSubmoduleSystem
 
 namespace FiniteMassSubmoduleSystem

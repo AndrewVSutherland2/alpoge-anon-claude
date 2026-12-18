@@ -38,7 +38,7 @@ theorem integralInProof_8 (s : FilteredColumnSystem BinaryIndex ρ κ) (j : ℕ)
 theorem inlInrIdentity_3 {s : FilteredColumnSystem BinaryIndex ρ κ} {j n : ℕ} {τ} (h : moveCarrier s I E j n τ ≠ 0) :
     ∑ i, inlInr_17 τ i = n ∧ ∑ r, inlInr_15 τ r = n := by
   obtain ⟨r, i, -, ho⟩ := existsCMFieldProperties h
-  exact ⟨by rw [← ho.scalarColumnImage, sumEqN], by rw [← ho.row, sumEqN]⟩
+  exact ⟨by rw [← ho.column, sumEqN], by rw [← ho.row, sumEqN]⟩
 
 private def dimCondition (E : Finset ℝ) : ℝ := ∑ e ∈ E, |e|
 
@@ -74,7 +74,7 @@ theorem flatBound (hE : ∀ e ∈ E, 0 < e) : ∃ K : ℝ, ∀ (j : ℕ) (L : �
 section normLeEval
 variable {s : FilteredColumnSystem BinaryIndex ρ κ} {j n : ℕ} {τ : MoveCarrier E → κ ⊕ ρ → ℕ}
 
-private theorem subgroupEquivGt_2 (hs : s.IsAdmissible (LocalImpl I E)) (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) :
+private theorem subgroupEquivGt_2 (hs : s.IsAdmissible (IsStepFiltration I E)) (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) :
     EquivPermRangeChainData (moveCarrier s I E j n τ) (fun e : E => e * derivMemW j) (dimCondition E * derivMemW j)
       (subgroupEquiv_14 (moveCarrier s I E j n τ)) (subgroupEquivEquiv _) := by
   obtain ⟨-, i, -, -⟩ := existsCMFieldProperties h
@@ -107,13 +107,13 @@ private theorem logLeLogCard (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) (
   unfold logCard_14
   linarith
 
-private theorem ioiLogLeInlInr (hs : s.IsAdmissible (LocalImpl I E)) (hn : 0 < n)
+private theorem ioiLogLeInlInr (hs : s.IsAdmissible (IsStepFiltration I E)) (hn : 0 < n)
     (h : moveCarrier s I E j n τ ≠ 0) :
     ioiLog (moveCarrier s I E j n τ) (fun e : E => e * derivMemW j) ≤
       ∑ c, inlInr_17 τ c * ioiLogUniv (s.x c) I j + dimCondition E * Real.log (Fintype.card κ) * n :=
   mulLeLog_4 (fun c => (hs.1 c).2.1) (valueNonneg_288 E) (fun _ he => eBound_2 he) hn h
 
-private theorem logDistinct_3 (hs : s.IsAdmissible (LocalImpl I E)) : ∃ K : ℝ, 0 ≤ K ∧
+private theorem logDistinct_3 (hs : s.IsAdmissible (IsStepFiltration I E)) : ∃ K : ℝ, 0 ≤ K ∧
     ∀ (j n : ℕ) (L D f : ℝ) τ, 2 ≤ L → 0 < n →
     0 ≤ D → moveCarrier s I E j n τ ≠ 0 →
     n * L * (submoduleRatFunc I j + Real.log (Fintype.card ρ)) + ∑ i, inlInr_17 τ i * ioiLogUniv (s.x i) I j - D ≤ f →
@@ -140,7 +140,7 @@ private theorem logDistinct_3 (hs : s.IsAdmissible (LocalImpl I E)) : ∃ K : �
 
 end normLeEval
 
-theorem polynomialDistinct {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (LocalImpl I E)) :
+theorem polynomialDistinct {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (IsStepFiltration I E)) :
     ∃ K : ℝ, ∀ (G : Flat) (j n : ℕ) (L : ℝ) τ,
     #I ≤ j → 1 ≤ L → 0 < n → moveCarrier s I E j n τ ≠ 0 →
     G.val (labelledTensor (moveCarrier s I E j n τ) (inlInr_8 E j L)) ≤
@@ -167,7 +167,7 @@ private theorem logLeAdd_23 (C : LiouvilleFlatCertificate) {E : Type} [Fintype E
     (fun x hx => mem_filter.2 ⟨mem_univ _, x, hx, rfl⟩) one_pos hj le_rfl hy intermediateFieldAdjoin_53
     (fun a => hh a _ fun _ hx => (mem_filter.1 hx).2) S hS
 
-theorem inlInrIdentity_2 (C : LiouvilleFlatCertificate) {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (LocalImpl I E)) :
+theorem inlInrIdentity_2 (C : LiouvilleFlatCertificate) {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (IsStepFiltration I E)) :
     ∃ K : ℝ, ∀ (j n : ℕ) (L D : ℝ) τ, #I ≤ j → 2 ≤ L → 0 < n → 0 ≤ D → moveCarrier s I E j n τ ≠ 0 →
       n * L * (submoduleRatFunc I j + Real.log (Fintype.card ρ)) + ∑ i, inlInr_17 τ i * ioiLogUniv (s.x i) I j - D ≤
         C.F.val (labelledTensor (moveCarrier s I E j n τ) (inlInr_8 E j L)) →
@@ -183,7 +183,7 @@ theorem inlInrIdentity_2 (C : LiouvilleFlatCertificate) {s : FilteredColumnSyste
   have mulLeAdd (r : ρ) : ∑ i, valuationLtOne_7 r₀ i₀ r i = inlInr_15 τ r :=
     (sumIdentity_81 r₀ i₀ r).trans (congrFun ho.row r)
   refine ⟨valuationLtOne_7 r₀ i₀, fun r i hvImpl => bDistinct.2 fun k hk hik => ho.ne k (hk ▸ hik ▸ hvImpl),
-    mulLeAdd, fun i => (sumIdentity_82 r₀ i₀ i).trans (congrFun ho.scalarColumnImage i), fun S hS => ?_⟩
+    mulLeAdd, fun i => (sumIdentity_82 r₀ i₀ i).trans (congrFun ho.column i), fun S hS => ?_⟩
   obtain ⟨_, hV⟩ := flatBound fun e he => (hs.1 (i₀ ⟨0, hn⟩)).2.2.1 e he
   have hL0Impl : (0 : ℝ) < L := by linarith
   have hDn := add_nonneg hD n.cast_nonneg

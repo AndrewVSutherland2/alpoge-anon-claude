@@ -8,8 +8,8 @@ public import P.GaloisPrimeEstimates.ResidueVariableSplitting.NormLeBoundedConti
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -18,17 +18,17 @@ def InvNonnegCondition {g : TendstoFinsetSumCondition} {ν : Type} (a : ν × (L
   ∃ A B : (L ≃ₐ[ℚ] L) → DepTauCardDepData g, (∀ τ', a (x, τ') = (A τ').of_applyInProof) ∧ (∀ τ', a (y, τ') = (B τ').of_applyInProof) ∧
     (∀ τ', τ' ≠ τ → B τ' = A τ') ∧ (∀ i, (A τ).φ i = 1) ∧ ExpCondition_13 (A τ) (B τ) lo hi
 
-def posInProof (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {κ ν : Type} [Fintype κ] {AlgebraicNumbersImpl : ν → ℕ} (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ))
+def posInProof (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {κ ν : Type} [Fintype κ] {argumentInProof_130 : ν → ℕ} (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ))
     (pos : κ → ν) (s : κ → ℝ≥0) : (w.surjectiveIffValuation p).T.toLatticeSystem.X :=
   (w.surjectiveIffValuation p).isUnitIffEval (normLeBoundedContinuousFunction w.W (fun α => submoduleInProof_48 p (X (pos α))) s)
 
-def resInProof_3 (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {κ ν : Type} [Fintype κ] {AlgebraicNumbersImpl : ν → ℕ} (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ))
+def resInProof_3 (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {κ ν : Type} [Fintype κ] {argumentInProof_130 : ν → ℕ} (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ))
     (pos : κ → ν) (t : κ → ℝ≥0) : (w.A.res p.1.P).M.F :=
   normLeBoundedContinuousFunction (w.A.res p.1.P) (fun α => submoduleInProof_48 p (X (pos α))) t
 
 open Classical in
-def submoduleExpIdentity (w : PairMemDomUpperData L) {κ ν : Type} {AlgebraicNumbersImpl : ν → ℕ} (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (pos : κ → ν) {ω : ℕ}
-    (W : κ → MixedSampleSpace → expIdentity w.D ω) : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ) :=
+def submoduleExpIdentity (w : PairMemDomUpperData L) {κ ν : Type} {argumentInProof_130 : ν → ℕ} (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) {ω : ℕ}
+    (W : κ → MixedSampleSpace → expIdentity w.D ω) : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ) :=
   fun γ => if h : ∃ α, pos α = γ then w.submoduleSubfieldZMod 1 (X γ) (w.submoduleInProof_5 1 (W h.choose)) else X γ
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

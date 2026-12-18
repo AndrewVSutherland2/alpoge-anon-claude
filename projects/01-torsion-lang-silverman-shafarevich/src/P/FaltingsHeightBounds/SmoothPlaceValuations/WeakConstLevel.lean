@@ -1,6 +1,6 @@
 module
 public import P.FaltingsHeightBounds.SmoothPlaceValuations.ArithmeticAbelianHeightsCondition
-import P.FaltingsHeightBounds.GaussValuationExtensions.ComapSubmodule
+import P.FaltingsHeightBounds.GaussValuationExtensions.ArithmeticCondition4Comap
 
 noncomputable section
 namespace Arithmetic.AbelianHeights.SmoothPlaces
@@ -120,7 +120,7 @@ public theorem weakConstLevel : ValuationConditionFilterCondition_3 := by
   subst v₁ v₂
   have inlInProof_8 : OrthonormalCondition w (Fin.append (a ∘ T₁) (b ∘ T₂)) :=
     (logHeightInProof_9 F F Φ a b s w weak g g T₁ T₂ hab hw c₁ c₂).1 transcendentalAlgebraMap_9
-  have hFilterEqComapSubmodule : ArithmeticCondition_4 s (filterInProof_3 w c) := hw.comapSubmodule c
+  have hFilterEqComapSubmodule : ArithmeticCondition_4 s (filterInProof_3 w c) := hw.comap c
   obtain ⟨T₃, c₃⟩ : ∃ T₃ : Fin g → F, ValuationPlaceFrameData s (filterInProof_3 w c) T₃ := by
     letI : Algebra F Φ := (c : F →+* Φ).toAlgebra
     haveI : IsScalarTower AlgebraicClosureCarrier F Φ := IsScalarTower.of_algebraMap_eq fun r => (c.commutes r).symm

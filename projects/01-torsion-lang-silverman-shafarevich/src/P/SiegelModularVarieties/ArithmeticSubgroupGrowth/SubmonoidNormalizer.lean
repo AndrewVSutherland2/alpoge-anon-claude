@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SiegelModularVarieties.GaloisOrbitLemmas
 open Matrix Complex Filter Topology Metric
-open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof zilberPinkHeightsIdentity SubMatrixLowRelEqCases)
+open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra submoduleInProof_9 sym isTranscendenceBasisEqTrdeg submoduleInProof_11 submoduleInProof_13 castAddNatAdd castMatrix castMatrixMatrix ZModTailDistSigData inrIdentitySubmodule inrIdentity MvPolynomialSubgroupMemZeroLocusData HsInProof halfPlaneWeight SubMatrixLowRelEqCases)
 open MvPolynomial (eval)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
@@ -62,12 +62,12 @@ def PosDefTraceEndCondition : Prop := ∀ g, ∃ C : ℝ, 1 ≤ C ∧ ∀ τ ∈
   (∀ y z, traceEnd y (endInProof_6 (ofRealIdentity τ) z) = (y * H⁻¹ * zᵀ * H).trace) ∧ (∀ B, Bd B (ofRealIdentity τ) → Bd (B ^ 2) H ∧ Bd (B ^ 2) H⁻¹) ∧
   ∀ A B : matrixSymplecticGroup g ℝ, (fun p : idealMvPowerSeries_2 g × idealMvPowerSeries_2 g => A p.1 p.2) ⬝ᵥ H *ᵥ (fun p => B p.1 p.2) =
     (Aᵀ * J (Fin g) ℝ * ofRealIdentity τ * B * ofRealIdentity τ * J (Fin g) ℝ).trace
-def CoefficientNormLieCondition_2 : Prop := coefficientNormImpl → CoreConditionSpanInsertCondition → PosDefTraceEndCondition
+def CoefficientNormLieCondition_2 : Prop := ComplexStructureFacts → CoreConditionSpanInsertCondition → PosDefTraceEndCondition
 def LieSpanInsertCondition : Prop := ∀ g, ∃ C : ℝ, 1 ≤ C ∧ ∀ (𝔩 : Lie g) τ N v, SubSubmoduleCondition 𝔩 τ → AddSubmonoidFormIsHomogeneousData 𝔩 N v → Dd (ofRealIdentity τ) (ofRealIdentity τ) (spanInsert v) = 0 ∧
   (∀ y, traceEnd (y * spanInsert v - spanInsert v * y) (endInProof_6 (ofRealIdentity τ) (y * spanInsert v - spanInsert v * y)) ≤ 4 * N ^ 2 * traceEnd y (endInProof_6 (ofRealIdentity τ) y)) ∧
   (∀ B, 1 ≤ B → Bd B (ofRealIdentity τ) → Bd (C * N * B ^ 4) v) ∧ (∀ x, Dd x x (spanInsert v) = 0 → x ∈ submoduleInProof_2 𝔩.normalizer) ∧
   ∀ (α : submoduleAddSubmonoid g) lieInProof_138, numberFieldHeight (derivationInProof α.1) 𝔩 lieInProof_138 → AddSubmonoidFormIsHomogeneousData lieInProof_138 N (kroneckerMapCast_2 α * v * kroneckerMapCast_2 α⁻¹)
-def CoefficientNormLieCondition : Prop := coefficientNormImpl → SubmoduleFinrankCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleCondition → CoreConditionSpanInsertCondition → PosDefTraceEndCondition → LieSpanInsertCondition
+def CoefficientNormLieCondition : Prop := ComplexStructureFacts → SubmoduleFinrankCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleCondition → CoreConditionSpanInsertCondition → PosDefTraceEndCondition → LieSpanInsertCondition
 def LieLinearIndependentCondition : Prop := ∀ g, ∃ c : ℕ, ∀ (𝔩 : Lie g) τ N v (n : ℕ) (x : Fin n → DerivationConstLinOrdCases g ℤ) (B : ℝ), SubSubmoduleCondition 𝔩 τ → AddSubmonoidFormIsHomogeneousData 𝔩 N v →
   2 ≤ B → (N : ℝ) ≤ B → (∀ i, Bd B (x i)) → LinearIndependent ℝ (fun i => spanInsert (x i)) →
   Stab (Dd (ofRealIdentity τ) (ofRealIdentity τ)) (Set.range x) → (∀ y ∈ submoduleInProof_67 (Set.range x), y * spanInsert v = spanInsert v * y) ∨
@@ -77,7 +77,7 @@ def FamClosureCondition : Prop := ∀ g, (∀ τ ∈ pNeEval g, ∀ τ' ∈ pNeE
   ∀ (G : Type) [Group G] (ρ : Bool → G →* submoduleAddSubmonoid g) 𝒯, FamImpl ρ 𝒯 → FamImpl ρ (closure 𝒯 ∩ {τ | ∀ j, τ j ∈ pNeEval g}) ∧
     ∀ i j (Λ : Set (DerivationConstLinOrdCases g ℤ)), (∀ γ, ∀ y ∈ Λ, kroneckerMapCast_2 (ρ j γ) * y * kroneckerMapCast_2 (ρ i γ)⁻¹ ∈ Λ) → ∀ τ ∈ 𝒯, ∀ y ∈ Λ,
       Dd (ofRealIdentity (τ j)) (ofRealIdentity (τ i)) (spanInsert y) ∈ submoduleInProof_67 Λ → ∀ γ, Dd (ofRealIdentity (τ j)) (ofRealIdentity (τ i)) (spanInsert (kroneckerMapCast_2 (ρ j γ) * y * kroneckerMapCast_2 (ρ i γ)⁻¹)) ∈ submoduleInProof_67 Λ
-def CoefficientNormCoreCondition : Prop := coefficientNormImpl → TendstoFilterCondition → CoreConditionSpanInsertCondition → FamClosureCondition
+def CoefficientNormCoreCondition : Prop := ComplexStructureFacts → TendstoFilterCondition → CoreConditionSpanInsertCondition → FamClosureCondition
 def Core {G : Type} [Group G] (σ : G →* submoduleAddSubmonoid g) (𝔥 : Lie g) (τ : Pt g) : Prop :=
   ∃ x : matrixSymplecticGroup g ℝ, SubringIsHomogeneousOneData x ∧ (∀ γ, castMatrixMatrix ℝ (σ γ) x ∈ submoduleInProof_2 𝔥.normalizer) ∧ x * ofRealIdentity τ ≠ ofRealIdentity τ * x
 def submoduleInProof_7 {G : Type} [Group G] (σ : G →* submoduleAddSubmonoid g) (A : Set G) (B : ℝ) : Prop := ∀ a ∈ A, Bd B (σ a).1 ∧ Bd B (σ a)⁻¹.1
@@ -85,15 +85,15 @@ def R1Impl : Prop := ∀ g, ∃ c : ℕ, ∀ (G : Type) [Group G] (ρ : Bool →
   Submonoid.closure A = ⊤ → 2 ≤ B → (∀ j, submoduleInProof_7 (ρ j) A B) → (fun _ => b) ∈ 𝒯 → ∀ s ∈ 𝒯, SubSubmoduleCondition 𝔥 (s false) →
   AddSubmonoidFormIsHomogeneousData 𝔥 N v → (N : ℝ) ≤ B → s true ≠ s false → Core (ρ false) 𝔥 (s false) ∨ ∃ m : ℕ, 0 < m ∧ (m : ℝ) ≤ B ^ c ∧
     ∀ l (v' : DerivationConstLinOrdCases g ℤ), (∀ γ, Dv l (kroneckerMapCast_2 (ρ true γ * (ρ false γ)⁻¹) * v - v' * kroneckerMapCast_2 (ρ true γ * (ρ false γ)⁻¹))) → l ∣ m
-def CoefficientNormFamCondition_2 : Prop := coefficientNormImpl → CoreConditionSpanInsertCondition → SubmonoidCondition → LieSpanInsertCondition → LieLinearIndependentCondition → FamClosureCondition → R1Impl
+def CoefficientNormFamCondition_2 : Prop := ComplexStructureFacts → CoreConditionSpanInsertCondition → SubmonoidCondition → LieSpanInsertCondition → LieLinearIndependentCondition → FamClosureCondition → R1Impl
 def R2Impl : Prop := ∀ g, ∃ c : ℕ, ∀ (G : Type) [Group G] (ρ : Bool → G →* submoduleAddSubmonoid g) 𝒯 (A : Set G) (B : ℝ) (T : G) 𝔥 N v,
   FamImpl ρ 𝒯 → Submonoid.closure A = ⊤ → 2 ≤ B → submoduleInProof_7 (ρ false) A B → Bd B (kroneckerMapCast ((ρ false T).1 - 1)) → ρ false T ≠ 1 →
   ((ρ false T).1 - 1) * ((ρ false T).1 - 1) = 0 → SubringIsHomogeneousOneData ((ρ false T).1 - 1) → ∀ s ∈ 𝒯, SubSubmoduleCondition 𝔥 (s false) →
   AddSubmonoidFormIsHomogeneousData 𝔥 N v → (N : ℝ) ≤ B → Core (ρ false) 𝔥 (s false) ∨ ∃ m : ℕ, 0 < m ∧ (m : ℝ) ≤ B ^ c ∧ ∀ l,
     (∀ γ, Dv l (kroneckerMapCast ((ρ false (γ * T * γ⁻¹)).1 - 1) * v - v * kroneckerMapCast ((ρ false (γ * T * γ⁻¹)).1 - 1))) → l ∣ m
-def CoefficientNormFamCondition : Prop := coefficientNormImpl → CoreConditionSpanInsertCondition → SubmonoidCondition → LieSpanInsertCondition → LieLinearIndependentCondition → R2Impl
+def CoefficientNormFamCondition : Prop := ComplexStructureFacts → CoreConditionSpanInsertCondition → SubmonoidCondition → LieSpanInsertCondition → LieLinearIndependentCondition → R2Impl
 def SubfieldAddSubmonoidCondition : Prop := ∀ g, ∃ c : ℕ, ∀ (G : Type) [Group G] (ρ : Bool → G →* submoduleAddSubmonoid g) 𝒯 𝔥 lieInProof_140 (N : ℕ), FamImpl ρ 𝒯 → ∀ s ∈ 𝒯,
   ∀ τ ∈ 𝒯, LieValuationPrimesCondition_3 𝔥 (s false) → Core (ρ false) 𝔥 (s false) → LieValuationPrimesCondition_3 lieInProof_140 (τ false) → MatrixSubmoduleCondition (lieInProof_140 : Set (matrixSymplecticGroup g ℚ)) N →
   SubSubmoduleCondition lieInProof_140 (s false) → MatrixDerivationCondition (s false) ((N + 2) ^ c)
-def CoefficientNormCondition : Prop := coefficientNormImpl → TendstoFilterCondition → SubmoduleFinrankCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleCondition → LieSubmoduleSubmoduleCondition → LieValuationPrimesCondition → LieSubmoduleSubmoduleCondition_3 → SymplecticGroupSubDepCondition → ContainsSpecialLinearCardCondition → SubfieldAddSubmonoidCondition
+def CoefficientNormCondition : Prop := ComplexStructureFacts → TendstoFilterCondition → SubmoduleFinrankCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleCondition → LieSubmoduleSubmoduleCondition → LieValuationPrimesCondition → LieSubmoduleSubmoduleCondition_3 → SymplecticGroupSubDepCondition → ContainsSpecialLinearCardCondition → SubfieldAddSubmonoidCondition
 end SiegelModularVarieties.GaloisOrbitLemmas

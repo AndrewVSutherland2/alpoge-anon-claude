@@ -157,8 +157,8 @@ theorem appEqRel
         (by simpa only [SubmoduleSystem.Hom.app_map] using tendstoGt_4 t (ha _ X)))
         (by simp only [SubmoduleSystem.Hom.app_map]; exact tendstoGt_4 t (hF _ _ _ (ha _ X)))
       app_comap := fun t Y => bEqC_2 (hF _ _ (fun n => (a _ Y n).comap t)
-        (by simpa only [SubmoduleSystem.Hom.app_comap] using tendstoGtComapSubmodule t (ha _ Y)))
-        (by simp only [SubmoduleSystem.Hom.app_comap]; exact tendstoGtComapSubmodule t (hF _ _ _ (ha _ Y))) }
+        (by simpa only [SubmoduleSystem.Hom.app_comap] using tendstoGtComap t (ha _ Y)))
+        (by simp only [SubmoduleSystem.Hom.app_comap]; exact tendstoGtComap t (hF _ _ _ (ha _ Y))) }
   refine ⟨χ, ⟨coneIdentity_58, fun ι _ X Y => tendsto_nhds_unique
     (tendstoGtRel (hF ι _ _ (ha ι X)) (hF ι _ _ (ha ι Y))) ?_⟩, ?_⟩
   · simpa only [h] using RelAddEdistTheory.tendstoGtMul_3 c (tendstoGtRel (ha ι X) (ha ι Y))

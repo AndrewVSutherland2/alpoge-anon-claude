@@ -100,7 +100,7 @@ theorem mulMemToSubring_2 (z : ∑ j, a j • H.wt j = 0) (τ : F →+* F) (t : 
     rw [← Units.val_mul, ← mul_zpow, mul_comm, ← f, ← map_zpow]; rfl
   have k : ∀ j, H.wt j ≠ 0 → a j = a (π j) + H.wt (π j) ⬝ᵥ q := fun j j0Impl => by
     have synthInstanceCheckSynthOrder : ∀ (M : FlipCondition n F) x, (M * s) x j = M x (π j) * s (π j) j := fun M x => Matrix.mul_apply.trans
-      (Finset.sum_eq_single _ (fun y _ k => by rw [s2.scalarColumnImage j0Impl (s3Impl j).1 y k, mul_zero]) (by simp))
+      (Finset.sum_eq_single _ (fun y _ k => by rw [s2.apply_eq_zero_of_ne j0Impl (s3Impl j).1 y k, mul_zero]) (by simp))
     have c1 := (c (π j) ((s3Impl j).1 ▸ (map_ne_zero_iff w w.injective).2 j0Impl)).mul (g' := g.map τ) (j := j) (s := H.wt (π j) ⬝ᵥ q)
       (u := Units.mkOfMulEqOne (s (π j) j) (s⁻¹ j (π j)) (by rw [mul_comm, ← synthInstanceCheckSynthOrder, cardGt, one_apply_eq]))
       ⟨Decompositions.aMembership_3 γ.d.two s1 _ _, Decompositions.aMembership_3 γ.d.two s4Impl _ _⟩ fun x => by

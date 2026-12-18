@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.PadicValuationGraphs
 
-open Classical Arithmetic.FourTermSeventhPowers Polynomial IntermediateField Module
+open Classical Arithmetic.ValuationComplexes Polynomial IntermediateField Module
 
 namespace arithmeticHstep
 
@@ -144,16 +144,16 @@ theorem iNeValuation {k L : Type} [Field k] [Field L] [Algebra k L]
     · intro i j hij hyi hyjImpl heq
       have hgi : (g i : L) ≠ 0 := left_ne_zero_of_mul hyi
       have hgjImpl : (g j : L) ≠ 0 := left_ne_zero_of_mul hyjImpl
-      obtain ⟨scaledDifferentialMinor, subringInProof_24, hi⟩ := valuationIdentity_200 P hk ht _ (g i).2 hgi
+      obtain ⟨auxTerm, subringInProof_24, hi⟩ := valuationIdentity_200 P hk ht _ (g i).2 hgi
       obtain ⟨measurableGtMvPolynomial, matrixCons, hj⟩ := valuationIdentity_200 P hk ht _ (g j).2 hgjImpl
       rw [map_mul, map_mul] at heq
-      apply hcon i j hij (subringInProof_24 + measurableGtMvPolynomial) (matrixCons + scaledDifferentialMinor)
+      apply hcon i j hij (subringInProof_24 + measurableGtMvPolynomial) (matrixCons + auxTerm)
       calc v (x i) * v t ^ (subringInProof_24 + measurableGtMvPolynomial)
-          = v (x i) * (v (g i : L) * v t ^ scaledDifferentialMinor) * v t ^ measurableGtMvPolynomial := by rw [hi, pow_add, mul_assoc]
-        _ = (v (g i : L) * v (x i)) * (v t ^ scaledDifferentialMinor * v t ^ measurableGtMvPolynomial) := by ac_rfl
-        _ = (v (g j : L) * v (x j)) * (v t ^ scaledDifferentialMinor * v t ^ measurableGtMvPolynomial) := by rw [heq]
-        _ = v (x j) * (v (g j : L) * v t ^ measurableGtMvPolynomial) * v t ^ scaledDifferentialMinor := by ac_rfl
-        _ = v (x j) * v t ^ (matrixCons + scaledDifferentialMinor) := by rw [hj, pow_add, mul_assoc]
+          = v (x i) * (v (g i : L) * v t ^ auxTerm) * v t ^ measurableGtMvPolynomial := by rw [hi, pow_add, mul_assoc]
+        _ = (v (g i : L) * v (x i)) * (v t ^ auxTerm * v t ^ measurableGtMvPolynomial) := by ac_rfl
+        _ = (v (g j : L) * v (x j)) * (v t ^ auxTerm * v t ^ measurableGtMvPolynomial) := by rw [heq]
+        _ = v (x j) * (v (g j : L) * v t ^ measurableGtMvPolynomial) * v t ^ auxTerm := by ac_rfl
+        _ = v (x j) * v t ^ (matrixCons + auxTerm) := by rw [hj, pow_add, mul_assoc]
     · exact hg
   have := hli.fintype_card_le_finrank
   rw [Fintype.card_fin] at this

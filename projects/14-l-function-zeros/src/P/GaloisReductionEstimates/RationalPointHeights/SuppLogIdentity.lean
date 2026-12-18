@@ -4,7 +4,7 @@ public import P.GaloisReductionEstimates.RationalPointHeights.ValuationSubringDi
 public import P.GaloisReductionEstimates.RationalPointHeights.ModelCondition
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 public import P.Framework.GaussianModelRealization.PartitionPaths.Coord
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.GaussianModelRealization.PartitionPaths.Renaming
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.IsRatExt
 
@@ -12,7 +12,7 @@ public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.IsRatExt
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L)
@@ -25,14 +25,14 @@ theorem cardNeOne {Γ Δ : Type} {W₀ : MixedSampleSpace → Γ} {Z : MixedSamp
   classical
   obtain ⟨MvPolynomialSubgroupCondition_13, hIsIntegralIdentity_5⟩ := hy
   obtain ⟨FractionRingMvPolynomialCarrier, hKf⟩ := hf
-  obtain ⟨artinLSeries, derivationInProof_134⟩ := hS
+  obtain ⟨argumentInProof_132, derivationInProof_134⟩ := hS
   obtain ⟨g, I₁, hI₁, hg⟩ := existsDisjoint ((MvPolynomialSubgroupCondition_13 ∪ FractionRingMvPolynomialCarrier) \ I₀) (I₀ ∪ J₀)
-  obtain ⟨g', J₁, hJ₁, hg'⟩ := existsDisjoint (artinLSeries \ J₀) (J₀ ∪ ((MvPolynomialSubgroupCondition_13 ∪ FractionRingMvPolynomialCarrier) ∩ I₀ ∪ I₁))
+  obtain ⟨g', J₁, hJ₁, hg'⟩ := existsDisjoint (argumentInProof_132 \ J₀) (J₀ ∪ ((MvPolynomialSubgroupCondition_13 ∪ FractionRingMvPolynomialCarrier) ∩ I₀ ∪ I₁))
   have hK : (MvPolynomialSubgroupCondition_13 ∪ FractionRingMvPolynomialCarrier) ∩ I₀ ∪ (MvPolynomialSubgroupCondition_13 ∪ FractionRingMvPolynomialCarrier) \ I₀ = MvPolynomialSubgroupCondition_13 ∪ FractionRingMvPolynomialCarrier := by
     ext x
     simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff]
     tauto
-  have hLeOfMulLeMulLeftIdentity : artinLSeries ∩ J₀ ∪ artinLSeries \ J₀ = artinLSeries := by
+  have hLeOfMulLeMulLeftIdentity : argumentInProof_132 ∩ J₀ ∪ argumentInProof_132 \ J₀ = argumentInProof_132 := by
     ext x
     simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff]
     tauto
@@ -42,13 +42,13 @@ theorem cardNeOne {Γ Δ : Type} {W₀ : MixedSampleSpace → Γ} {Z : MixedSamp
     have h1 := fun (hm : x ∈ I₁) => Finset.disjoint_left.mp hI₁ hm
     simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff] at hx hx' h1
     tauto
-  have hd' : Disjoint (artinLSeries ∩ J₀) (artinLSeries \ J₀ ∪ J₁) := by
+  have hd' : Disjoint (argumentInProof_132 ∩ J₀) (argumentInProof_132 \ J₀ ∪ J₁) := by
     rw [Finset.disjoint_left]
     intro x hx hx'
     have h1 := fun (hm : x ∈ J₁) => Finset.disjoint_left.mp hJ₁ hm
     simp only [Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff] at hx hx' h1
     tauto
-  refine ⟨g, g', (MvPolynomialSubgroupCondition_13 ∪ FractionRingMvPolynomialCarrier) ∩ I₀ ∪ I₁, artinLSeries ∩ J₀ ∪ J₁, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  refine ⟨g, g', (MvPolynomialSubgroupCondition_13 ∪ FractionRingMvPolynomialCarrier) ∩ I₀ ∪ I₁, argumentInProof_132 ∩ J₀ ∪ J₁, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [Finset.disjoint_left]
     intro x hx hx'
     have h1 := fun (hm : x ∈ I₁) => Finset.disjoint_left.mp hI₁ hm
@@ -83,7 +83,7 @@ theorem suppLogIdentity_4 (ν : h.CharZeroInjectiveCondition) (t : valuationSubr
       ∑ p ∈ ν.supp, h.logCard p * (h.surjectiveIffValuation p).b y (ν.n p) := by
     refine Finset.sum_congr rfl fun p hp => ?_
     have key : (h.aevalEqValuationSubring p).shiftBoundSubtype g ((h.surjectiveIffValuation p).isUnitIffEval (t p)) = (h.surjectiveIffValuation p).isUnitIffEval (t p) := by
-      rw [← SubmoduleMaskElimMaskData.artinLSeriesEq, ← GaussianGeometry.arithmeticActionLeftMulMatrix, hg p hp]
+      rw [← SubmoduleMaskElimMaskData.realizeCentered_equivariant, ← GaussianGeometry.arithmeticActionLeftMulMatrix, hg p hp]
     have hb : (h.surjectiveIffValuation p).b (g • y) (ν.n p) = (h.surjectiveIffValuation p).b y (ν.n p) := by
       rw [ht p hp, GaussianGeometry.arithmeticActionLeftMulMatrix]
       conv_lhs => rw [← key]
@@ -95,4 +95,4 @@ theorem suppLogIdentity_4 (ν : h.CharZeroInjectiveCondition) (t : valuationSubr
   unfold SubmoduleMaskElimMaskData.suppLog
   rw [hh, hs]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep

@@ -5,7 +5,7 @@ import P.ArithmeticDynamics.UniformPreperiodicity.ProjectiveLineStatements
 set_option autoImplicit false
 
 namespace ProjectiveLineBounds
-open ProjectiveLineDynamics Arithmetic.PointsImpl
+open ProjectiveLineDynamics Arithmetic.ExplicitTowerBounds
 
 variable (hQ : MvPolynomialCardCondition_8 fun g => 2 ^ 2 ^ 2 ^ (10 ^ 15 * ((g + 1) ^ 3 + 1) ^ 5) + 1)
 include hQ

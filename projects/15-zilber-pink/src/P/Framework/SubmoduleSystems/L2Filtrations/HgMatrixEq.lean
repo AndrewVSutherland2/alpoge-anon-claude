@@ -150,7 +150,7 @@ private theorem existsNeZeroLog_2 {τ : Matrix (Fin 2) (Fin 2) K} (h : τ 0 1 = 
   simp [Matrix.det_fin_two, h] at hτ
   conv_lhs => unfold SaturatedFamily.oneLeValuation
   refine sup_le ?_ le_sup_right
-  have hmono := SaturatedFamily.monotoneGtComapSubmodule 𝔟 ltAddIffPosRight (2 * R + 1)
+  have hmono := SaturatedFamily.monotoneGtComap 𝔟 ltAddIffPosRight (2 * R + 1)
   rw [SaturatedFamily.supportMemIdeal, inf_comm, CompleteRankLattice.infLeInfLeftRelBoundEq hmono.directed_le, FiniteMassSubmoduleSystem.submoduleSystemEqSub]
   refine iSup_le fun e => (SubmoduleSystem.Sub.monoIdentity _
       (inf_le_inf_left _ (hmono (Nat.le_add_right e (2 * R + 1))))).trans ?_

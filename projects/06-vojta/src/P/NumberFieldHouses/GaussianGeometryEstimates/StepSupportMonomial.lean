@@ -40,10 +40,10 @@ theorem castOneGt (R : Type) [CommRing R] (J : Type) :
 theorem redLeSubmoduleSystem (A : SubmoduleMaskElimMaskData) (π : A.PrImpl) {J : Type} [Fintype J] (S : J → A.M.Sub Unit) :
     A.B.red π (SubmoduleSystem.Sub.pi S) ≤ SubmoduleSystem.Sub.pi fun j => A.B.red π (S j) := by
   rw [SubmoduleSystem.Sub.productSubmodulesEqUniv fun j => A.B.red π (S j)]
-  refine Finset.le_inf fun j _ => SubmoduleSystem.Sub.comapSubmoduleIff_3.1 ?_
+  refine Finset.le_inf fun j _ => SubmoduleSystem.Sub.comapIff_3.1 ?_
   have h := redBound_2 A π (matrixInProof_76 ℤ fun i : Unit => (i, j)) (SubmoduleSystem.Sub.pi S)
   rw [castRingHomEq_5, castRingHomEq_5] at h
-  refine h.trans ((A.B.red π).mono (SubmoduleSystem.Sub.comapSubmoduleIff_3.2 ?_))
+  refine h.trans ((A.B.red π).mono (SubmoduleSystem.Sub.comapIff_3.2 ?_))
   rw [SubmoduleSystem.Sub.productSubmodulesEqUniv S]
   exact Finset.inf_le (Finset.mem_univ j)
 

@@ -7,7 +7,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.EvalDistinct
 import P.ClassFieldTheory.ExplicitFormulaBounds.DerivLePow
 import P.ClassFieldTheory.ExplicitFormulaBounds.DerivIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace TendstoIioCondition
 
@@ -160,4 +160,4 @@ theorem derivBound_2 (F : ℂ → ℂ) (hF : Differentiable ℂ F) (hG : ExpCond
 
 end TendstoIioCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
@@ -254,4 +254,4 @@ theorem zMod_166 (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {Ï„' : â„
     have hCardEqAddMem : 17 / sc.G = 17 * (1 / sc.G) := by ring
     linarith
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

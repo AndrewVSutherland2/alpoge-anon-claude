@@ -9,7 +9,7 @@ open MilnorWood
 namespace leadingCoeffEq
 
 theorem orderIdentity_26 {F : Type} [Field F] {μ : Fˣ} {Φ : LaurentSeries F ≃ₐ[F] LaurentSeries F}
-    (hΦ : GenusImpl.CoeffCondition_4 μ Φ) (y : LaurentSeries F) :
+    (hΦ : PointedCurveNormalForms.CoeffCondition_4 μ Φ) (y : LaurentSeries F) :
     (Φ y).order = y.order ∧ (Φ y).leadingCoeff = (μ : F) ^ y.order * y.leadingCoeff := by
   by_cases hy : y = 0
   · subst hy

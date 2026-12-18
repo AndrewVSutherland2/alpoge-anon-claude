@@ -49,7 +49,7 @@ theorem flipCondition (k1Impl : submoduleMatrix_9) (s1 : matrixInProof_59) (g : 
     (toNNRealSubmodule : ‖f‖ ≤ X) (hx : x ∈ D.X) (m : Bd X 5 (D.summableGtExp x)) {t : ℝ} (t0 : 0 ≤ t) (tr : D.subringInProof_7 (I • comapIdentity (t • e)) x y) {c : ℤ} (matrixInProof_104 : DetSubmoduleCondition h c w)
     (powBoundInProof_3 : ElimInlCondition X 1 w) : (w ⬝ᵥ D.summableGtExp y *ᵥ w) * (1 + t) ^ c ≤ iteratedTower 6 X := by
   rw [show I • comapIdentity (t • e) = (I * t) • comapIdentity e from funext fun i => by simp [comapIdentity, mul_assoc]] at tr
-  have b : ContainsSpecialLinearImpl X := le_trans g.smImpl.1 r
+  have b : IsLarge X := le_trans g.smImpl.1 r
   have powBoundInProof_43 : X ≤ X ^ 8 := (pow_one X).symm.trans_le (mulIdentity_5 b (by decide))
   have powBoundInProof_63 : (X : ℝ) ≤ (X ^ 8 : ℕ) := Nat.cast_le.2 powBoundInProof_43
   have pointSubmoduleLePow := xBound 5 X
@@ -72,7 +72,7 @@ theorem ofRealIdentity_14 (k1Impl : submoduleMatrix_9) (s1 : matrixInProof_59) (
   have r : R < A 1 R := lt_ack_right 6 R
   have addBound : ack 6 (A 1 R) ≤ A 3 R := (lt_ack_right 6 _).le
   generalize A 1 R = X at *
-  have b : ContainsSpecialLinearImpl X := le_trans g.smImpl.1 r.le
+  have b : IsLarge X := le_trans g.smImpl.1 r.le
   have b' : 65536 ≤ X := b
   have smImpl : MatrixDerivationCondition D.L X := castLeSubmodule_2 g.smImpl.2 r.le
   have n := smImpl.1

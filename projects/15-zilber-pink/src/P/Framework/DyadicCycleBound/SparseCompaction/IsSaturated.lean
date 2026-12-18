@@ -21,13 +21,13 @@ structure IntermediateFieldBaseSubmoduleSum (l : ℕ) where
   [i1Impl : Fintype intermediateFieldInProof_6] [i2Impl : ∀ k, Fintype (NumberFieldFinrankCondition_4 k)]
   base : ∀ k, (NumberFieldFinrankCondition_4 k → submoduleInProof_6 l) → submoduleInProof_3
 attribute [instance] IntermediateFieldBaseSubmoduleSum.i1Impl IntermediateFieldBaseSubmoduleSum.i2Impl
-def IntermediateFieldBaseSubmoduleSum.RelativeInequalityAt {l} (𝓜 : IntermediateFieldBaseSubmoduleSum l) (Λ : Type) (f : (Λ → submoduleInProof_6 l) → submoduleInProof_3) : Prop :=
+def IntermediateFieldBaseSubmoduleSum.IsShiftedBaseInstance {l} (𝓜 : IntermediateFieldBaseSubmoduleSum l) (Λ : Type) (f : (Λ → submoduleInProof_6 l) → submoduleInProof_3) : Prop :=
   ∃ (k : 𝓜.intermediateFieldInProof_6) (arg : 𝓜.NumberFieldFinrankCondition_4 k → Option Λ) (sh : 𝓜.NumberFieldFinrankCondition_4 k → zMod l),
     ∀ a, f a = 𝓜.base k fun r p => (arg r).elim 0 a (p + sh r)
 def DecCardCondition {R N : Type} (m S : ℕ) (ν : (R → F) → N) : Prop :=
   ∃ (I : Type) (_ : Fintype I) (μ : (R → F) → I → F) (dec : (I → F) → N),
     card I ≤ m ∧ (∀ ω, ν ω = dec (μ ω)) ∧ submoduleInProof_4 S μ
-def IsSaturatedImpl {T W : Type} [Zero W] (x : T → W) : Option (Option T) → W → Prop
+def SatisfiesConstraint {T W : Type} [Zero W] (x : T → W) : Option (Option T) → W → Prop
   | none, w => w = 0
   | some none, _ => True
   | some (some t), w => w = x t
@@ -48,7 +48,7 @@ lemma idealMvPowerSeries.comp (h : idealMvPowerSeries M S ν) (r : R → R') : i
 lemma idealMvPowerSeries.const (n : N) : idealMvPowerSeries 1 0 fun _ : R → F => n :=
   ⟨Empty, inferInstance, fun _ => nofun, fun _ => n, by simp, fun _ => rfl,
     submoduleInProof_40 oneGt fun _ => oneIdentity_2 (funext nofun)⟩
-lemma idealMvPowerSeries.productSubmodules [Fintype ι] {ν : ι → (R → F) → N} (h : ∀ i, idealMvPowerSeries M S (ν i)) :
+lemma idealMvPowerSeries.pi [Fintype ι] {ν : ι → (R → F) → N} (h : ∀ i, idealMvPowerSeries M S (ν i)) :
     idealMvPowerSeries (M ^ card ι) (card ι * S) fun ω i => ν i ω := by
   unfold idealMvPowerSeries at h; choose I _ μ dec h1 h2 h3 using h
   refine ⟨Σ i, I i, inferInstance, fun ω k => μ k.1 ω k.2, fun b i => dec i fun a => b ⟨i, a⟩,
@@ -116,9 +116,9 @@ lemma MonoCondition.congr (h : MonoCondition Γ c ν) {ν'} (e : ∀ ω, ν' ω 
 lemma MonoCondition.comp (h : MonoCondition Γ c ν) (r : R → R') : MonoCondition Γ c fun ω => ν fun i => ω (r i) := idealMvPowerSeries.comp h r
 lemma MonoCondition.const (n : N) : MonoCondition Γ c fun _ : R → F => n :=
   (idealMvPowerSeries.const n).mono (Nat.one_le_pow _ _ (by have := hz.out; omega)) (Nat.zero_le _)
-lemma MonoCondition.productSubmodules [Fintype ι] {ν : ι → (R → F) → N} (h : ∀ i, MonoCondition Γ c (ν i)) :
+lemma MonoCondition.pi [Fintype ι] {ν : ι → (R → F) → N} (h : ∀ i, MonoCondition Γ c (ν i)) :
     MonoCondition Γ (card ι * (c + 2) + c) fun ω i => ν i ω :=
-  (idealMvPowerSeries.productSubmodules h).mono (by rw [← pow_mul]; exact powBoundInProof_46 (by nlinarith)) ((monomialLeK _).trans (powBoundLe (by nlinarith)))
+  (idealMvPowerSeries.pi h).mono (by rw [← pow_mul]; exact powBoundInProof_46 (by nlinarith)) ((monomialLeK _).trans (powBoundLe (by nlinarith)))
 lemma MonoCondition.evalEqZero {ν' : (R → F) → α} (h : MonoCondition Γ c ν) (h' : MonoCondition Γ c' ν') :
     MonoCondition Γ (2 + (c + c')) fun ω => (ν ω, ν' ω) :=
   (idealMvPowerSeries.evalEqZero h h').mono (by rw [← pow_add]; exact powBoundInProof_46 (by omega)) (addBound_80 le_rfl le_rfl)

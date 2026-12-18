@@ -3,10 +3,10 @@ import P.ArithmeticVariants.GrowthSteps.MvPolynomialCardCondition
 import P.ArithmeticVariants.GrowthSteps.MvPolynomialAlgebraicIndependent
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2
 open MvPolynomial NumberField AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.V.GrowthSteps.InverseInverseMulCancelRightTheory
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
-open Arithmetic.RelativeForm (RelativeInequalityAt heightImpl)
+open Arithmetic.RelativeForm (EtalePointTangentFrames heightImpl)
 open Fintype (card)
 
 def NumberFieldPolynomialCondition_17 (G : ℕ → ℕ) : Prop := ∀ (F γ : Type) [Field F] [NumberField F] [Fintype γ] (s g : ℕ)
@@ -17,4 +17,4 @@ def NumberFieldPolynomialCondition_17 (G : ℕ → ℕ) : Prop := ∀ (F γ : Ty
   evalDerivation c t ϑ W = 0 → MvPolynomialAevalCondition_2 (G g) (G g * H) t ∨ evalDerivation c t ϑ f ≠ 0
 
 def ArithmeticVariantsCondition_9 : Prop := PrimeCharPCondition_27 → ∀ a G, MonotoneCondition a G → PolynomialMvPolynomialCondition_3 G → NumberFieldQuotOfSizeCondition G → NumberFieldPolynomialCondition_17 G^[3]
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2

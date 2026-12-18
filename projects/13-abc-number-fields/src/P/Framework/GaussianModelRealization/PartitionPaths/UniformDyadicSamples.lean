@@ -2,7 +2,7 @@ module
 
 public import P.Framework.GaussianModelRealization.PartitionPaths.PartitionPathsAndColumnAxioms
 import P.Framework.GaussianModelRealization.PartitionPaths.ElimInr
-import P.Framework.GaussianModelRealization.PartitionPaths.UniformMordellCountSharpEqRoot
+import P.Framework.GaussianModelRealization.PartitionPaths.BalancedMaps
 import P.Framework.GaussianModelRealization.PartitionPaths.DetLogIff
 import P.Framework.GaussianModelRealization.PartitionPaths.IntegrableOnEqSucc
 
@@ -134,7 +134,7 @@ theorem elimInrBound (I : Finset BinaryIndex) : ∃ C : ℝ, ∀ (Y : SamplePart
     |logUniv_2 Y I j - 2 ^ j * partitionEntropy I Y| ≤ C * (j + 1) := by
   refine ⟨Fintype.card (MatrixAckData I), fun Y j hj => ?_⟩
   have h := EqOfMulEqMulRightCardSubtypeTheory.logCard_11 (by positivity) (cardIdentity_90 hj) (idealInclusion Y : MatrixAckData I → Finset (MatrixAckData I))
-  have hlab : (EqOfMulEqMulRightCardSubtypeTheory.uniformMordellCountSharpEqRoot (Fin (2 ^ j)) (MatrixAckData I) (2 ^ j)).image (idealInclusion Y ∘ ·) =
+  have hlab : (EqOfMulEqMulRightCardSubtypeTheory.balancedMaps (Fin (2 ^ j)) (MatrixAckData I) (2 ^ j)).image (idealInclusion Y ∘ ·) =
       univ.image (UniformDyadicSample.lab Y : UniformDyadicSample I j → OnePointZModCondition I j) := by
     ext z
     simp only [mem_image, EqOfMulEqMulRightCardSubtypeTheory.iffStirling, mem_univ, true_and]

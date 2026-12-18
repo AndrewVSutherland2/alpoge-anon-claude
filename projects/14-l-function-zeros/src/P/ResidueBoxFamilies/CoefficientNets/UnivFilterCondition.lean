@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.CoefficientNets.RangeWittVector
 public import P.ResidueBoxFamilies.CoefficientNets.DifferentialEqAevalAeval
 public import P.ResidueBoxFamilies.CoefficientNets.DistLeMul
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 
 @[expose] public section
 
@@ -172,7 +172,7 @@ theorem famZMod_17 (v : SpecAlgebraicClosureCarrier) (ρ₀ : ℝ≥0) (Y : FamI
   have hL2 : CondSuccCondition (add (famZMod_22 (q' := q') v Y) (add (famInProof r (some 0)
       fun p : (∀ α, ZMod (q' α)) × (∀ α, ZMod (q α)) => lift p.2) (famInProof_11 ρ₀ fun p => p.2)))
       (famZMod_10 v ρ₀ Y) 0 := leAntisymmTransEq_2 fun X _ => by
-    simp only [add, FamImpl.famInProof_4, famZMod_22, FamImpl.comapSubmodule, algebraMapIdentity, famZMod_10, zModLift, famInProof, spanRange_16, famInProof_13]
+    simp only [add, FamImpl.famInProof_4, famZMod_22, FamImpl.comap, algebraMapIdentity, famZMod_10, zModLift, famInProof, spanRange_16, famInProof_13]
     congr 2
     refine congrArg _ (funext fun i => ?_)
     exact leAntisymmSetoidBoundEq X _ _ fun a a' => (zModIffLift i a.2 a'.2).symm

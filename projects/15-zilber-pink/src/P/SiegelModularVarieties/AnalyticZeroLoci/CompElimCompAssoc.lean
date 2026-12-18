@@ -110,7 +110,7 @@ theorem evalGtElim (h : aevalNeEval P m J φ n y = 0) {d : Derivation ℤ U U} (
   rw [d.leibniz_of_mul_eq_one u, smul_eq_mul]
   exact .subringLinearMap 50
 end
-theorem elimCast {N : ℕ} (g : ContainsSpecialLinearImpl N) (l : R ≤ N) (smImpl : MatrixDerivationCondition s.L R) (pd : TotalDegreeCoeffCondition_3 R ρ P 𝒬) (ε : τ ≃ σ ⊕ Yv s) {n : Fin s.N → ℕ} (hn : ∀ b, n b ≤ N) :
+theorem elimCast {N : ℕ} (g : IsLarge N) (l : R ≤ N) (smImpl : MatrixDerivationCondition s.L R) (pd : TotalDegreeCoeffCondition_3 R ρ P 𝒬) (ε : τ ≃ σ ⊕ Yv s) {n : Fin s.N → ℕ} (hn : ∀ b, n b ≤ N) :
     MatrixRootCondition (A 50 N) (Sum.elim (algebraMapIdeal P N J (.id B) (Nat.cast ∘ n) ∘ ρ) (derivationGtGt_2 P N J (.id B) (Nat.cast ∘ n)) ∘ ε) := by
   classical
   have : mulIdentity (sAImpl g) R 0 := ⟨l⟩
@@ -154,7 +154,7 @@ theorem elimCast {N : ℕ} (g : ContainsSpecialLinearImpl N) (l : R ≤ N) (smIm
       rwa [← RingHom.comp_assoc, ← Function.comp_assoc, ← Function.comp_assoc _ _ ε, Sum.comp_elim, ← Function.comp_assoc _ _ ρ,
         ← RingHom.coe_comp, a, b, w, h] at this)
     exact ⟨θ, w.symm.trans (funext fun t => by simp only [Function.comp]; cases ε t <;> rfl)⟩
-variable (g : ContainsSpecialLinearImpl R) (smImpl : MatrixDerivationCondition s.L R) (hQ : ∀ Q ∈ 𝒬, TotalDegreeCondition R Q)
+variable (g : IsLarge R) (smImpl : MatrixDerivationCondition s.L R) (hQ : ∀ Q ∈ 𝒬, TotalDegreeCondition R Q)
 include g smImpl hQ
 theorem nz (h : ∀ δ ∈ S, ∀ i j, IsAlgebraicSubringCondition R (δ i j)) {p : ℕ} (l : A 4 R < p) (k : Type) [Field k] [CharP k p] : rootsInProof 𝒬 S k := fun δ d Q q e u => by
   have := boundRangeBound_2 (c := sAImpl g) smImpl
@@ -238,7 +238,7 @@ theorem sMemEval (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) 
   have vp : V.valuation p < 1 := map_natCast ε p ▸ (v p).2.2 h
   have l := (Nat.self_le_factorial _).trans (Nat.le_of_dvd inlInr_2 d)
   have l' := (rBound_3 91 R).trans l
-  have g' : ContainsSpecialLinearImpl N := g.trans l'
+  have g' : IsLarge N := g.trans l'
   obtain ⟨J, n, hn, y, y1Impl, y2⟩ := subtypeBound g smImpl hQ pd colLeSpan hy p hp (lt_of_not_ge fun o => u ((hp.dvd_factorial.2 o).trans d)) V vp
     (ε.codRestrict V fun a => (v a).1)
   obtain ⟨e, η, e1, e2, e3Impl, e4⟩ := comp (m := N) hy ez ((Nat.factorial_dvd_factorial (rBound_3 91 R)).trans d) _

@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.TaylorExpansion
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncToAffine
 import P.EllipticTranscendence.IsogenyEstimates.Frame
@@ -254,21 +254,21 @@ theorem frameEqSub (fr : Frame W) : fr.frameInProof_44.lamDivMem = 1 - fr.lamDiv
 theorem frameIdentity_18 (fr : Frame W) : fr.frameInProof_45.lamDivMem = fr.lamDivMem⁻¹ :=
   Subtype.ext (by simp [Frame.lamDivMem, frameEqLam])
 
-theorem affineHeightIdentity_6 (fr : Frame W) : affineHeightImpl fr.lamDivMem = affineHeightImpl fr.lam :=
+theorem affineHeightIdentity_6 (fr : Frame W) : absoluteLogHeight fr.lamDivMem = absoluteLogHeight fr.lam :=
   (IsogenyEstimates.G.affineHeightIdentity_2 (intermediateFieldAlgebraicClosure W) (AlgebraicClosure K) (algebraMap (intermediateFieldAlgebraicClosure W) (AlgebraicClosure K))
     fr.lamDivMem).symm
 
 end Frames
 
 theorem affineHeightBound_16 {F : Type} [Field F] [NumberField F] (x : F) :
-    affineHeightImpl (1 - x) ≤ affineHeightImpl x + Real.log 2 := by
+    absoluteLogHeight (1 - x) ≤ absoluteLogHeight x + Real.log 2 := by
   have hd : (0 : ℝ) < Module.finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have h := Height.logHeight₁_sub_le (1 : F) x
   rw [Height.logHeight₁_one, NumberField.totalWeight_eq_finrank, IsogenyEstimates.G.heightEqFinrank_2,
     IsogenyEstimates.G.heightEqFinrank_2] at h
   nlinarith
 
-theorem affineHeightIdentity_16 {F : Type} [Field F] [NumberField F] (x : F) : affineHeightImpl x⁻¹ = affineHeightImpl x := by
+theorem affineHeightIdentity_16 {F : Type} [Field F] [NumberField F] (x : F) : absoluteLogHeight x⁻¹ = absoluteLogHeight x := by
   have hd : (0 : ℝ) < Module.finrank ℚ F := by exact_mod_cast Module.finrank_pos
   have h := Height.logHeight₁_inv x
   rw [IsogenyEstimates.G.heightEqFinrank_2, IsogenyEstimates.G.heightEqFinrank_2] at h
@@ -280,7 +280,7 @@ theorem finrankFinrankPos_35
         (∀ v ∈ s, (((2 * N : ℕ) : ℕ) : 𝓞 (intermediateFieldAlgebraicClosure W)) ∉ v.asIdeal ∧ v.valuation (intermediateFieldAlgebraicClosure W) fr.lamDivMem < 1) →
           ∑ v ∈ s, Real.log (Ideal.absNorm v.asIdeal : ℝ) ≤
             8 * (N : ℝ) ^ (-(1 / 6 : ℝ)) * (Module.finrank ℚ (intermediateFieldAlgebraicClosure W) : ℝ) *
-              (2 * affineHeightImpl fr.lam + 20 * Real.log (2 * N))) :
+              (2 * absoluteLogHeight fr.lam + 20 * Real.log (2 * N))) :
     NumberFieldWeierstrassCurveCondition_25 := by
   intro K _ _ W _ N T hS fr
   have hN : 0 < N := hS.1
@@ -288,8 +288,8 @@ theorem finrankFinrankPos_35
   have hN1 : (1 : ℝ) ≤ N := by exact_mod_cast hN
   have hLogBound : (0 : ℝ) ≤ (N : ℝ) ^ (-(1 / 6 : ℝ)) := Real.rpow_nonneg (by linarith) _
   have hLogEqLogNonneg_113 : 0 ≤ Real.log (2 * N) := Real.log_nonneg (by linarith)
-  have hh : 0 ≤ affineHeightImpl fr.lam := by
-    rw [← affineHeightIdentity_6, affineHeightImpl]
+  have hh : 0 ≤ absoluteLogHeight fr.lam := by
+    rw [← affineHeightIdentity_6, absoluteLogHeight]
     unfold NumberField.absLogHeight₁ NumberField.absMulHeight₁
     split_ifs with h
     · apply Real.log_nonneg
@@ -322,7 +322,7 @@ theorem finrankFinrankPos_35
         v.valuation (intermediateFieldAlgebraicClosure W) fr.frameInProof_44.lamDivMem < 1 := by
       intro v hvImpl; rw [frameEqSub]; exact hs v hvImpl
     refine le_trans (carrierInProof_33 K W N T hS fr.frameInProof_44 s hs') (independentInProof_2 _ ?_)
-    have h1 : affineHeightImpl fr.frameInProof_44.lam ≤ affineHeightImpl fr.lam + Real.log 2 := by
+    have h1 : absoluteLogHeight fr.frameInProof_44.lam ≤ absoluteLogHeight fr.lam + Real.log 2 := by
       rw [← affineHeightIdentity_6, ← affineHeightIdentity_6, frameEqSub]; exact affineHeightBound_16 _
     unfold Frame.H; linarith
   · intro s hs
@@ -330,7 +330,7 @@ theorem finrankFinrankPos_35
         v.valuation (intermediateFieldAlgebraicClosure W) fr.frameInProof_45.lamDivMem < 1 := by
       intro v hvImpl; rw [frameIdentity_18]; exact hs v hvImpl
     refine le_trans (carrierInProof_33 K W N T hS fr.frameInProof_45 s hs') (independentInProof_2 _ ?_)
-    have h1 : affineHeightImpl fr.frameInProof_45.lam = affineHeightImpl fr.lam := by
+    have h1 : absoluteLogHeight fr.frameInProof_45.lam = absoluteLogHeight fr.lam := by
       rw [← affineHeightIdentity_6, ← affineHeightIdentity_6, frameIdentity_18]; exact affineHeightIdentity_16 _
     unfold Frame.H; linarith
 
@@ -372,7 +372,7 @@ theorem coreEqOne_4 (v : HeightOneSpectrum (𝓞 F)) (m : ℕ) (h : (m : 𝓞 F)
 theorem logLeFinrank_12 (s : Finset (HeightOneSpectrum (𝓞 F))) (γ : F) (hγ : γ ≠ 0) (c : ℝ)
     (hc : 0 < c) (h : ∀ v ∈ s, Core.numberFieldHeightOneSpectrum v γ ≤ (Ideal.absNorm v.asIdeal : ℝ) ^ (-c)) :
     ∑ v ∈ s, Real.log (Ideal.absNorm v.asIdeal : ℝ) ≤
-      (1 / c) * ((Module.finrank ℚ F : ℝ) * affineHeightImpl γ) := by
+      (1 / c) * ((Module.finrank ℚ F : ℝ) * absoluteLogHeight γ) := by
   have hptImpl : ∀ v ∈ s, c * Real.log (Ideal.absNorm v.asIdeal : ℝ) ≤
       Real.log ((FinitePlace.mk v) γ)⁻¹ := by
     intro v hvImpl
@@ -447,13 +447,13 @@ theorem logLeFinrank_15
           V.gam fr.lam (fr.addSubgroupLam N T α) ≠ 0 ∧
           Core.numberFieldHeightOneSpectrum v (⟨V.gam fr.lam (fr.addSubgroupLam N T α), hγ⟩ : intermediateFieldAlgebraicClosure W) ≤
               (Ideal.absNorm v.asIdeal : ℝ) ^ (-(Real.sqrt N / 2)) ∧
-            affineHeightImpl (V.gam fr.lam (fr.addSubgroupLam N T α)) ≤ 2 * affineHeightImpl fr.lam + 20 * Real.log (2 * N))
+            absoluteLogHeight (V.gam fr.lam (fr.addSubgroupLam N T α)) ≤ 2 * absoluteLogHeight fr.lam + 20 * Real.log (2 * N))
     (K : Type) [Field K] [NumberField K] (W : WeierstrassCurve K) [W.IsElliptic] (N : ℕ)
     (T : Pt W) (hS : UltrafilterTendstoTendstoCharZero W N T) (fr : Frame W) (s : Finset (HeightOneSpectrum (𝓞 (intermediateFieldAlgebraicClosure W))))
     (hs : ∀ v ∈ s, (((2 * N : ℕ) : ℕ) : 𝓞 (intermediateFieldAlgebraicClosure W)) ∉ v.asIdeal ∧ v.valuation (intermediateFieldAlgebraicClosure W) fr.lamDivMem < 1) :
     ∑ v ∈ s, Real.log (Ideal.absNorm v.asIdeal : ℝ) ≤
       8 * (N : ℝ) ^ (-(1 / 6 : ℝ)) * (Module.finrank ℚ (intermediateFieldAlgebraicClosure W) : ℝ) *
-        (2 * affineHeightImpl fr.lam + 20 * Real.log (2 * N)) := by
+        (2 * absoluteLogHeight fr.lam + 20 * Real.log (2 * N)) := by
   classical
   have hN : 0 < N := hS.1
   set u : ℝ := (N : ℝ) ^ (1 / 6 : ℝ) with hu
@@ -466,14 +466,14 @@ theorem logLeFinrank_15
     rw [← h6Impl, show u ^ 6 = (u ^ 3) ^ 2 by ring, Real.sqrt_sq (by positivity)]
   have hneg : (N : ℝ) ^ (-(1 / 6 : ℝ)) = u⁻¹ := by rw [Real.rpow_neg (Nat.cast_nonneg _)]
   have hd : (0 : ℝ) < Module.finrank ℚ (intermediateFieldAlgebraicClosure W) := by exact_mod_cast Module.finrank_pos
-  set Y : ℝ := 2 * affineHeightImpl fr.lam + 20 * Real.log (2 * N) with hY
+  set Y : ℝ := 2 * absoluteLogHeight fr.lam + 20 * Real.log (2 * N) with hY
   set X : ℝ := (1 / (u ^ 3 / 2)) * ((Module.finrank ℚ (intermediateFieldAlgebraicClosure W) : ℝ) * Y) with hX
   let P : HeightOneSpectrum (𝓞 (intermediateFieldAlgebraicClosure W)) → ℕ → Prop := fun v α =>
     α ∣ N ∧ ∃ hγ : V.gam fr.lam (fr.addSubgroupLam N T α) ∈ intermediateFieldAlgebraicClosure W,
           V.gam fr.lam (fr.addSubgroupLam N T α) ≠ 0 ∧
           Core.numberFieldHeightOneSpectrum v (⟨V.gam fr.lam (fr.addSubgroupLam N T α), hγ⟩ : intermediateFieldAlgebraicClosure W) ≤
               (Ideal.absNorm v.asIdeal : ℝ) ^ (-(Real.sqrt N / 2)) ∧
-            affineHeightImpl (V.gam fr.lam (fr.addSubgroupLam N T α)) ≤ 2 * affineHeightImpl fr.lam + 20 * Real.log (2 * N)
+            absoluteLogHeight (V.gam fr.lam (fr.addSubgroupLam N T α)) ≤ 2 * absoluteLogHeight fr.lam + 20 * Real.log (2 * N)
   have hP : ∀ v ∈ s, ∃ a ∈ N.divisors, P v a := by
     intro v hvImpl
     have coreInProof_93 : Core.numberFieldHeightOneSpectrum v (2 * (N : intermediateFieldAlgebraicClosure W)) = 1 := by
@@ -495,7 +495,7 @@ theorem logLeFinrank_15
           intro v hvImpl
           obtain ⟨_, hγ', _, hb, _⟩ := (Finset.mem_filter.mp hvImpl).2
           rw [← hsq]; exact hb)
-      have hh' : affineHeightImpl (⟨V.gam fr.lam (fr.addSubgroupLam N T a), hγ⟩ : intermediateFieldAlgebraicClosure W) ≤ Y := by
+      have hh' : absoluteLogHeight (⟨V.gam fr.lam (fr.addSubgroupLam N T a), hγ⟩ : intermediateFieldAlgebraicClosure W) ≤ Y := by
         rw [← IsogenyEstimates.G.affineHeightIdentity_2 (intermediateFieldAlgebraicClosure W) (AlgebraicClosure K) (algebraMap (intermediateFieldAlgebraicClosure W) (AlgebraicClosure K))]
         exact hh
       refine le_trans hfb ?_
@@ -505,8 +505,8 @@ theorem logLeFinrank_15
     · rw [Finset.not_nonempty_iff_eq_empty] at hNeInProof
       rw [hNeInProof, Finset.sum_empty, hX]
       have hY0Impl : 0 ≤ Y := by
-        have hh : 0 ≤ affineHeightImpl fr.lam := by
-          rw [← affineHeightIdentity_6, affineHeightImpl]
+        have hh : 0 ≤ absoluteLogHeight fr.lam := by
+          rw [← affineHeightIdentity_6, absoluteLogHeight]
           unfold NumberField.absLogHeight₁ NumberField.absMulHeight₁
           split_ifs with h
           · apply Real.log_nonneg

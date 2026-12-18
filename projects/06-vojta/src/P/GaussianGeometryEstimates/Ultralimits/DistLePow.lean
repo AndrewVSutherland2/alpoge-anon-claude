@@ -45,10 +45,10 @@ theorem supportMonomialDataEq (D : BinaryForms.Data M k) (N : Fin k → OnePoint
     {s : K × K} (hs : s ≠ 0) : supportMonomialData_3 hM N D.z s = (D.h hM).fiber s := by
   have ex : ∃ D' : BinaryForms.Data M k, (∀ v, D'.g v = BinaryForms.toZeroMatrix (N v)) ∧ D'.z = D.z :=
     ⟨dataInProof (injectiveInProof_23 D hg) D.int, fun _ => rfl, rfl⟩
-  have statement_eq_proof_type := BinaryForms.natAbsIdentity_4 ex.choose D (.refl _) 0 (fun v => (ex.choose_spec.1 v).symm ▸ hg v)
+  have argumentInProof_159 := BinaryForms.natAbsIdentity_4 ex.choose D (.refl _) 0 (fun v => (ex.choose_spec.1 v).symm ▸ hg v)
     (fun v => by simp [ex.choose_spec.2, L2Filtration.natAbsEqX]) (by simp) s 1 one_ne_zero
   rw [supportMonomialData_3, dite_eq_left ex]
-  simpa [L2Filtration.natAbsEqX] using statement_eq_proof_type.symm
+  simpa [L2Filtration.natAbsEqX] using argumentInProof_159.symm
 theorem equivFinIdentity {N : Fin k → OnePoint K} (hN : Function.Injective N) {z : Fin k → M.F} {ρ : Fin k → ℕ}
     (hz : ∀ v, BinaryForms.IsIntegerStepWithin (z v) (ρ v)) : ∃ D : BinaryForms.Data M k, (∀ v, D.g v = BinaryForms.toZeroMatrix (N v)) ∧ D.z = z ∧ D.R = ρ :=
   ⟨dataInProof hN hz, fun _ => rfl, rfl, rfl⟩

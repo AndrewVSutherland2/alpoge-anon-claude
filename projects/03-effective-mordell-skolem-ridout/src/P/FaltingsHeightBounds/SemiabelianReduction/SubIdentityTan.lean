@@ -3,7 +3,7 @@ import P.FaltingsHeightBounds.SemiabelianReduction.Spec
 namespace Arithmetic.AbelianHeights.Semiabelian
 
 theorem subIdentityTan (subIdentity_106 : EssFiniteTypeDualNumberCondition) (absoluteValueEqNorm : NumberFieldIsAlgClosureCondition) (inj : IsFractionRingEssFiniteTypeCondition) (con : PermEquivPermPhaseData)
-    (loc : IdealAbcAndLogarithmicRadicalBound) (coeffEqSupport : FlatIntermediateFieldCondition) (contDiffAtIdentity : ArithmeticAbelianHeightsCondition_115) (basInProof : PrimeCharPCondition_114) (mvPolynomialLeFinrank : ArithmeticAbelianHeightsCondition_198)
+    (loc : IdealIntegralClosureAdjoin) (coeffEqSupport : FlatIntermediateFieldCondition) (contDiffAtIdentity : ArithmeticAbelianHeightsCondition_115) (basInProof : PrimeCharPCondition_114) (mvPolynomialLeFinrank : ArithmeticAbelianHeightsCondition_198)
     (traceEqSum : ArithmeticAbelianHeightsCondition_114) (tan : TangentImpl) (sumMemMap : SubmoduleCondition_12) (cur : SubmoduleConditionTangentCondition) (isAlgebraicIff_2 : TangentLiftCondition) (existsInjectiveIdealSpan : Lift)
     (sIdentity_11 : EtaleCoordinates_2) (gen : LiftLangCondition_5) (lan : LiftLangCondition_2) (red : DepConditionLiouvilleCondition) (addBoundLieClosure_2 : EtaleCoordinatesLangCondition)
     (bas : SchemeSpecCondition) (tor : ArithmeticAbelianHeightsCondition_138) (faceInProof_2 : IsCommMonObjIsOpenImmersionCondition) (fib : ArithmeticAbelianHeightsCondition_157) (law : ArithmeticAbelianHeightsCondition_140)

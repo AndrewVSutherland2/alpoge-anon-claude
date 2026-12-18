@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.PadicValuationGraphs
 
-open Classical Arithmetic.FourTermSeventhPowers Polynomial IntermediateField Module
+open Classical Arithmetic.ValuationComplexes Polynomial IntermediateField Module
 
 namespace uniformPointsCard
 
@@ -256,7 +256,7 @@ structure InlCondition.ValuationCondition (R : InlCondition p) (z : F) (c : Padi
   LatticeSubmoduleCondition : R.Q ≠ 0
   hCoeffLeOne_2 : ∀ m, ‖R.A.coeff m‖ ≤ 1
   hCoeffLeOne : ∀ m, ‖R.B.coeff m‖ ≤ 1
-  constantZeroImpl : ‖R.B.coeff 0‖ = 1
+  norm_B_coeff_zero_eq_one : ‖R.B.coeff 0‖ = 1
   eq : g * aeval z R.Q / aeval z R.P = ev z c η R.A / ev z c η R.B
   inv : aeval z R.P / (g * aeval z R.Q) ∈ detLog z c η
 
@@ -1341,7 +1341,7 @@ theorem matrixIdentityLeMul_7 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Alg
     fun P hP h => hE.free ⟨P, hP, h⟩
   have hP0 := transcendentalAlgebraMap_9 _ hR.P0
   have hAevalGtElim := transcendentalAlgebraMap_9 _ hR.LatticeSubmoduleCondition
-  have hwB : H.v a ρ (ev z c η R.B) = 1 := hunit R.B hR.hCoeffLeOne hR.constantZeroImpl
+  have hwB : H.v a ρ (ev z c η R.B) = 1 := hunit R.B hR.hCoeffLeOne hR.norm_B_coeff_zero_eq_one
   have hB0 : ev z c η R.B ≠ 0 := by
     intro h
     rw [h, Valuation.map_zero] at hwB
@@ -1350,7 +1350,7 @@ theorem matrixIdentityLeMul_7 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Alg
     (aevalBound_17 (η := η) (Φ := Φ) l hl H a ρ ha δ' hδ h0 hc R.P)
     (aevalBound_17 (η := η) (Φ := Φ) l hl H a ρ ha δ' hδ h0 hc R.Q)
   have hLogGt : ev z c η R.A / ev z c η R.B ∈ detLog z c η :=
-    ⟨R.A, R.B, hR.hCoeffLeOne_2, hR.hCoeffLeOne, hR.constantZeroImpl, rfl⟩
+    ⟨R.A, R.B, hR.hCoeffLeOne_2, hR.hCoeffLeOne, hR.norm_B_coeff_zero_eq_one, rfl⟩
   have hu : ev z c η R.A / ev z c η R.B = g * aeval z R.Q / aeval z R.P := hR.eq.symm
   have hinv : (ev z c η R.A / ev z c η R.B)⁻¹ ∈ detLog z c η := by
     rw [hu, inv_div]
@@ -2074,7 +2074,7 @@ theorem matrixIdentityLeOne {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algeb
     exact lt_irrefl _ hlt
   have hAevalIdentity_201 : ∃ s : PadicAlgCl p, H.u b ((aeval z (comapEqValuation z c η g).Q)⁻¹ - algebraMap _ F s) < 1 :=
     ⟨_, powIdentity_9 _ _ hQb (hCoeffConditionEqBy _)⟩
-  have arithmeticConstantTuple := hCoeffBound_7 _ hR.hCoeffLeOne hR.constantZeroImpl
+  have arithmeticConstantTuple := hCoeffBound_7 _ hR.hCoeffLeOne hR.norm_B_coeff_zero_eq_one
   exact addIdentity_113 _ _
     (hPadicAlgClStrictBound _ _ (rangeIdentity_19 _ _ (submoduleIdentity_55 _ _ (rev _) arithmeticConstantTuple)
       (instSubring _ _ (rangeIdentity_19 _ _ (hPadicAlgCl_13 _) (hPadicAlgCl_13 _)) (rangeIdentity_19 _ _ (hPadicAlgCl_13 _) (hPadicAlgCl_13 _)))) hAevalIdentity_201)
@@ -2656,7 +2656,7 @@ theorem mvPolynomialIdentity_356 {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [
     rw [e]
     exact lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt hr hs)
   have hβ : ‖MvPolynomial.eval (mvPolynomialEqAeval H η a) R.B‖ = 1 :=
-    mvPolynomialEqOne_31 _ hR.hCoeffLeOne hR.constantZeroImpl _ powDivisibility
+    mvPolynomialEqOne_31 _ hR.hCoeffLeOne hR.norm_B_coeff_zero_eq_one _ powDivisibility
   have filterInProof_54 : MvPolynomial.eval (mvPolynomialEqAeval H η a) R.B ≠ 0 := by
     intro h
     rw [h, norm_zero] at hβ
@@ -2832,7 +2832,7 @@ theorem uniformPointsCard : GermCondition := by
     fun a b g hb hg => uniformPointsCard.matrixIdentityLeOne l hE H hF hP a b g hb hg,
     fun a g ha => ⟨uniformPointsCard.matrixIdentityBound_10 l hE H hF hP a ha g,
       fun t ht hg => uniformPointsCard.matrixIdentityLtPadicAlgCl l hl hE H hF hP a ha g t ht hg⟩⟩, hF, hP⟩
-  have hValuationIff : H.v a ρ = H.v b ρ := H.statement_eq_proof_type a ρ b ρ ha hb rfl hab
+  have hValuationIff : H.v a ρ = H.v b ρ := H.v_eq_of_same_disc a ρ b ρ ha hb rfl hab
   have hb' := hap b ρ hb
   rw [← hValuationIff] at hb'
   exact uniformPointsCard.mulBoundInProof_513 hE H hF hP hDz a ρ ha _ _ (hap a ρ ha) hb'

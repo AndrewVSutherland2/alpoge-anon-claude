@@ -202,7 +202,7 @@ theorem zModLeDist_3 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     (X : MixedSampleSpace → ∀ α, ZMod (Q' α)) (A : MixedSampleSpace → ∀ α, ZMod (Q α)) (eqvInProof_52 : IsUniformLocal (pairVariables X A)) :
     sc.ω.EvalGtNcardCondition (sc.T ^ (-(1 / 2 : ℝ))) fun P => ∀ α, ∀ E' : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E' →
       eventProbability (fun o => E' o ≠ submoduleInProof_2 _ (lieLeNorm fun o' => zMod_23 (A o') (polynomialIdentityGt_2 v (lift (X o'))) α) o) ≤ 3 * (sc.T ^ 4)⁻¹ →
-      dist (w.A.reduceFiltration P ((J α).Y fun o => zMod_23 (A o) (polynomialIdentityGt_2 v (lift (X o))) α)) (w.coneImpl P sc.n (g α) E') ≤
+      dist (w.A.reduceFiltration P ((J α).Y fun o => zMod_23 (A o) (polynomialIdentityGt_2 v (lift (X o))) α)) (w.localDigitFiltration P sc.n (g α) E') ≤
         3 / sc.T := by
   classical
   have hT := sc.tEqLeSelfPowLe
@@ -245,7 +245,7 @@ theorem zModLeDist_3 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
   have hN : ∀ α ∈ (Finset.univ : Finset (Φ × Fin (r + 1))), sc.ω.EvalGtNcardCondition sc.e fun P =>
       ∀ E' : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
         ZModCondition_2 (3 * (sc.T ^ 4)⁻¹) E' (lieLeNorm fun o => zMod_23 (A o) (polynomialIdentityGt_2 v (lift (X o))) α) →
-        dist (w.A.reduceFiltration P ((J α).Y fun o => zMod_23 (A o) (polynomialIdentityGt_2 v (lift (X o))) α)) (w.coneImpl P sc.n (g α) E') ≤
+        dist (w.A.reduceFiltration P ((J α).Y fun o => zMod_23 (A o) (polynomialIdentityGt_2 v (lift (X o))) α)) (w.localDigitFiltration P sc.n (g α) E') ≤
           sc.e + 4 * toFunToLex (2 * (3 * (sc.T ^ 4)⁻¹)) sc.T := by
     intro α _
     obtain ⟨J', hJ'⟩ := PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.negLeNegTransLt w (J α).toNeZeroSubmoduleZModDigitsData (J α).of_applyInProof (J α).le_one hτ' hτ2

@@ -85,7 +85,7 @@ theorem algebraMapIdentity_220 (t : Matrix κ ι K) (B : M.Sub ι) :
     subSubmoduleSystem_3 K M κ (B.map (t.map (algebraMap K K'))) = (subSubmoduleSystem_3 K M ι B).map t :=
   Subtype.ext (arithmeticActionEqRestrictScalars t B.1)
 
-theorem comapSubmoduleIdentity_68 (t : Matrix κ ι K) (B : M.Sub κ) :
+theorem comapIdentity_68 (t : Matrix κ ι K) (B : M.Sub κ) :
     subSubmoduleSystem_3 K M ι (B.comap (t.map (algebraMap K K'))) = (subSubmoduleSystem_3 K M κ B).comap t :=
   Subtype.ext (comapEqRestrictScalars_2 t B.1)
 
@@ -93,11 +93,11 @@ theorem algebraMapIdentity_236 (t : Matrix κ ι K) (A : (submoduleSystem_22 K M
     (subSubmoduleSystem_3 K M κ).symm (A.map t) = ((subSubmoduleSystem_3 K M ι).symm A).map (t.map (algebraMap K K')) := by
   rw [OrderIso.symm_apply_eq, algebraMapIdentity_220, OrderIso.apply_symm_apply]
 
-theorem comapSubmoduleIdentity_76 (t : Matrix κ ι K) (A : (submoduleSystem_22 K M).Sub κ) :
+theorem comapIdentity_76 (t : Matrix κ ι K) (A : (submoduleSystem_22 K M).Sub κ) :
     (subSubmoduleSystem_3 K M ι).symm (A.comap t) = ((subSubmoduleSystem_3 K M κ).symm A).comap (t.map (algebraMap K K')) := by
-  rw [OrderIso.symm_apply_eq, comapSubmoduleIdentity_68, OrderIso.apply_symm_apply]
+  rw [OrderIso.symm_apply_eq, comapIdentity_68, OrderIso.apply_symm_apply]
 
-theorem directSumSubmodulesIdentity_13 (B : M.Sub ι) (C : M.Sub κ) :
+theorem directSumIdentity_13 (B : M.Sub ι) (C : M.Sub κ) :
     subSubmoduleSystem_3 K M (ι ⊕ κ) (B.directSum C) = (subSubmoduleSystem_3 K M ι B).directSum (subSubmoduleSystem_3 K M κ C) :=
   Subtype.ext <| by
     show (ArithmeticProofFramework.directSum B.1 C.1).restrictScalars K = ArithmeticProofFramework.directSum (B.1.restrictScalars K) (C.1.restrictScalars K)
@@ -120,7 +120,7 @@ theorem submoduleSystemRel_5 : SubmoduleSystemRelSubRelMapData_2 (submoduleSyste
   hRelIdentity A B := by simp only [relInProof_12, map_inf, M.rel_inf]
   rel_add h h' := M.rel_add ((subSubmoduleSystem_3 K M _).symm.monotone h) ((subSubmoduleSystem_3 K M _).symm.monotone h')
   rel_map t A B := by
-    simp only [relInProof_12, map_sup, algebraMapIdentity_236, comapSubmoduleIdentity_76]
+    simp only [relInProof_12, map_sup, algebraMapIdentity_236, comapIdentity_76]
     exact M.rel_map _ _ _
 
 variable (K M) in
@@ -148,21 +148,21 @@ theorem algebraMapIdentity_288 (t : Matrix κ ι K) (B : M.Sub ι) :
     subInProof_143 K M κ (B.map (t.map (algebraMap K K'))) = (subInProof_143 K M ι B).map t :=
   algebraMapIdentity_220 t B
 
-theorem comapSubmoduleIdentity_56 (t : Matrix κ ι K) (B : M.Sub κ) :
+theorem comapIdentity_56 (t : Matrix κ ι K) (B : M.Sub κ) :
     subInProof_143 K M ι (B.comap (t.map (algebraMap K K'))) = (subInProof_143 K M κ B).comap t :=
-  comapSubmoduleIdentity_68 t B
+  comapIdentity_68 t B
 
 theorem algebraMapIdentity_223 (t : Matrix κ ι K) (A : (submoduleSystemRel_2 K M).Sub ι) :
     (subInProof_143 K M κ).symm (A.map t) = ((subInProof_143 K M ι).symm A).map (t.map (algebraMap K K')) :=
   algebraMapIdentity_236 t A
 
-theorem comapSubmoduleIdentity_77 (t : Matrix κ ι K) (A : (submoduleSystemRel_2 K M).Sub κ) :
+theorem comapIdentity_77 (t : Matrix κ ι K) (A : (submoduleSystemRel_2 K M).Sub κ) :
     (subInProof_143 K M ι).symm (A.comap t) = ((subInProof_143 K M κ).symm A).comap (t.map (algebraMap K K')) :=
-  comapSubmoduleIdentity_76 t A
+  comapIdentity_76 t A
 
-theorem directSumSubmodulesIdentity_15 (B : M.Sub ι) (C : M.Sub κ) :
+theorem directSumIdentity_15 (B : M.Sub ι) (C : M.Sub κ) :
     subInProof_143 K M (ι ⊕ κ) (B.directSum C) = (subInProof_143 K M ι B).directSum (subInProof_143 K M κ C) :=
-  directSumSubmodulesIdentity_13 B C
+  directSumIdentity_13 B C
 
 theorem submoduleSystemIdentity_49 {J : Type} [Fintype J] (B : J → M.Sub ι) :
     subInProof_143 K M (ι × J) (SubmoduleSystem.Sub.pi B) = SubmoduleSystem.Sub.pi fun j => subInProof_143 K M ι (B j) :=
@@ -199,7 +199,7 @@ def appToFun_2 {G : Type} [Group G] (a : FiniteMassSubmoduleSystem.ClosedAppSubA
       app_comap t A := by
         show subInProof_143 K M _ ((a.hom g).app _ ((subInProof_143 K M _).symm (A.comap t))) =
           (subInProof_143 K M _ ((a.hom g).app _ ((subInProof_143 K M _).symm A))).comap t
-        rw [comapSubmoduleIdentity_77, (a.hom g).app_comap, comapSubmoduleIdentity_56] }
+        rw [comapIdentity_77, (a.hom g).app_comap, comapIdentity_56] }
   one ι _ A := by
     show subInProof_143 K M ι ((a.hom 1).app ι ((subInProof_143 K M ι).symm A)) = A
     rw [a.one, OrderIso.apply_symm_apply]
@@ -246,7 +246,7 @@ def resResMonotone (r : NumberFieldFinrankCondition A b K') : NumberFieldFinrank
     rw [OrderIso.symm_apply_apply, r.polynomialIdentityEqFinrankBound]
   polynomialIdentityIdentity_3 S S' := by
     show subInProof_143 K _ _ (r.red (S.directSum S')) = (subInProof_143 K _ _ (r.red S)).directSum (subInProof_143 K _ _ (r.red S'))
-    rw [r.polynomialIdentityIdentity_3, directSumSubmodulesIdentity_15]
+    rw [r.polynomialIdentityIdentity_3, directSumIdentity_15]
   polynomialIdentityBound t S := by
     obtain ⟨le, rel⟩ := r.polynomialIdentityBound t S
     have e : (subInProof_143 K r.res.M _ (r.red S)).map (intMatrixCast K t) =

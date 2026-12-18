@@ -81,7 +81,7 @@ theorem powBoundInProof_339 : ∀ (c₀ : ℕ) (CA : ℝ), ∃ (naturalInProof_3
   have hP :=
     HoLeOfPowLePowLeftTheory.sqrtBound_16 hTBound_2 hLe_50 hPowBound_100 hN1 hH.expBound_3 hH.hONonneg hH.powBoundInProof_47
   clear hPowBound_100 hC1Nonneg
-  have isPreconnectedInProof_12 : sc.T ^ 8 ≤ h := (pow_le_pow_right₀ coefficientNormInProof (by omega : 8 ≤ c)).trans hH.isDedekindDomainNeIsIntegral.hPowLeH
+  have isPreconnectedInProof_12 : sc.T ^ 8 ≤ h := (pow_le_pow_right₀ coefficientNormInProof (by omega : 8 ≤ c)).trans hH.scales.hPowLeH
   have hh1Impl : (1 : ℝ) ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) isPreconnectedInProof_12
   have listHeightLog : (0 : ℝ) < h := by linarith
   have hMulEqOneLeMulOfOneLeOfOneLe : (1 : ℝ) ≤ h * sc.T := one_le_mul_of_one_le_of_one_le hh1Impl coefficientNormInProof
@@ -190,11 +190,11 @@ theorem powBoundInProof_339 : ∀ (c₀ : ℕ) (CA : ℝ), ∃ (naturalInProof_3
     exact this
   have hW : ∀ i, 0 ≤ MatrixInProof.wt (matrixInProof_146 (a i) (1 / 2)) η m 0 (logInProof_3 η) ∧
       MatrixInProof.wt (matrixInProof_146 (a i) (1 / 2)) η m 0 (logInProof_3 η) ≤ m := fun i =>
-    ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.logLeM hS.subringMembershipIdentity hLe_71 fun j k => (min_le_left _ _).trans ((hH.forAllData_2 i).2.1 j k)
+    ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.logLeM hS.subringMembershipIdentity hLe_71 fun j k => (min_le_left _ _).trans ((hH.forAllData_2 i).2.1 j k)
   have hSqrt_25 : m ≤ sc.n := by exact_mod_cast hmn
   have hIsSaturatedIdentity : ∀ i, rangeIoi_8 sc.n (matrixOfApply_5 h η a (Sum.inr i)) =
       h * MatrixInProof.wt (matrixInProof_146 (a i) (1 / 2)) η m 0 (logInProof_3 η) := fun i =>
-    ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.artinLSeriesEqLog listHeightLog hS.subringMembershipIdentity hSqrt_25 (PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.matrixInProof_404 (hH.forAllData_2 i) (1 / 2))
+    ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.artinLSeriesEqLog listHeightLog hS.subringMembershipIdentity hSqrt_25 (PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.matrixInProof_404 (hH.forAllData_2 i) (1 / 2))
   have hlq : ∀ i, Real.log (elimInProof_64 σ (2 ^ eq) (2 ^ eq₂) (Sum.inr i) : ℝ) = eq * Real.log 2 := fun i => by
     show Real.log ((2 ^ eq : ℕ) : ℝ) = _
     rw [Nat.cast_pow, Nat.cast_ofNat, Real.log_pow]

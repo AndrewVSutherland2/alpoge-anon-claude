@@ -122,7 +122,7 @@ end
 
 end natDegreeCoeff
 
-theorem natDegreeCoeff : LangConditionAvoidsCentersCondition := by
+theorem natDegreeCoeff : RootHeightLeCoeffHeight := by
   intro _ E _ _ p α hp oneLeExpExp
   classical
   set d := p.natDegree

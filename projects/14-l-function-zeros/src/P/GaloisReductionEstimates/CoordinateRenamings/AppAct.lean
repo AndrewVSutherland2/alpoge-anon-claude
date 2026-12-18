@@ -2,7 +2,7 @@ module
 public import P.GaloisGaussianGeometry.GaloisExtensionGeometry.AtTopHQCondition
 public import P.GaloisReductionEstimates.CoordinateRenamings.SizeCarrierEqN
 public import P.Framework.GaussianModelRealization.GaussianModels.GaussianGeometry
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCongr
 public import P.Framework.GaussianModelRealization.PartitionPaths.BlockCopies
 public import P.Framework.SubmoduleSystems.FiniteMassSystems.SubRange

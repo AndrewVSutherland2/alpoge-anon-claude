@@ -10,7 +10,7 @@ noncomputable section
 open MvPolynomial Arithmetic.V.EffectiveForm
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 
 open CoprimeMulRightAddRightCoprimeOneTheory LeInductionIterateTheory LogCondition_10
 
@@ -191,4 +191,4 @@ theorem atTopHrange : ArithmeticGenusCondition_27 := by
     rw [hiff i, ← heq]
     exact hHdIdentity
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

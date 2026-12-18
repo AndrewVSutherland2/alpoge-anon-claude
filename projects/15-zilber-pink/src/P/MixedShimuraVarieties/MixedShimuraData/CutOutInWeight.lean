@@ -121,7 +121,7 @@ theorem submoduleZModEqAlg (a : DimCondition D μ₀ Γ) (a' : DimCondition D μ
   refine ⟨((f.preimage inv_injective.injOn).inter_of_left Γ).toFinset, fun t u => ((Finite.mem_toFinset _).1 u).2, fun γ u => ?_⟩
   obtain ⟨t, v, w⟩ := h γ (a.1 γ u)
   exact ⟨t⁻¹, (Finite.mem_toFinset _).2 ⟨by simpa using v, (Γ.mul_mem_cancel_right u).1 (le w)⟩, w⟩
-def CutOutInWeightImpl (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) (R : Subalgebra ℂ (MatrixMvPolynomialCondition n ℂ → ℂ)) (W : Set (MatrixMvPolynomialCondition n ℂ)) : Prop := ∀ q ∈ hermitianDomain D μ₀, q ∉ W → ∃ F ∈ R, F q ≠ 0 ∧ ∀ p ∈ W, F p = 0
+def CutOutByAlgebra (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) (R : Subalgebra ℂ (MatrixMvPolynomialCondition n ℂ → ℂ)) (W : Set (MatrixMvPolynomialCondition n ℂ)) : Prop := ∀ q ∈ hermitianDomain D μ₀, q ∉ W → ∃ F ∈ R, F q ≠ 0 ∧ ∀ p ∈ W, F p = 0
 variable (D μ₀ Γ R) in
 structure HasDerivAtCondition {G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocus} (ν : MonodromyFramework.submoduleInProof_9 G → MatrixMvPolynomialCondition n ℂ) {m : Type} [Fintype m] (U : MonodromyFramework.IooCarrierCondition G m) (O : Set (MatrixMvPolynomialCondition n ℂ)) (x : MatrixMvPolynomialCondition n ℂ → m → ℂ) : Prop where
   op : ∃ h ∈ R, O = {μ ∈ hermitianDomain D μ₀ | h μ ≠ 0}
@@ -136,11 +136,11 @@ structure ConeCondition {G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocu
   ar : DimCondition D μ₀ Γ
   im : Convex ℝ G.X ∧ ν '' G.X = A ∧ A ⊆ hermitianDomain D μ₀
   analyticAtGtPolynomial : ∀ F ∈ R, AnalyticOnNhd ℂ (fun v => F (ν v)) G.X
-  cl : CutOutInWeightImpl D μ₀ R (rangeLeStar Γ A)
+  cl : CutOutByAlgebra D μ₀ R (rangeLeStar Γ A)
   ch : ∀ p ∈ A, ∃ (m : Type) (_ : Fintype m) (U : MonodromyFramework.IooCarrierCondition G m), ∃ O x, p ∈ O ∧ HasDerivAtCondition D μ₀ Γ R ν U O x
 variable (c : ∀ γ ∈ Γ, ∀ F ∈ R, (fun μ => F (idealIdentity ℂ γ *ᵥ μ)) ∈ R)
 include c
-theorem up (a : DimCondition D μ₀ Γ) (a' : DimCondition D μ₀ Λ) (le : Λ ≤ Γ) (h : CutOutInWeightImpl D μ₀ R (rangeLeStar Λ A)) : CutOutInWeightImpl D μ₀ R (rangeLeStar Γ A) := fun q m y => by
+theorem up (a : DimCondition D μ₀ Γ) (a' : DimCondition D μ₀ Λ) (le : Λ ≤ Γ) (h : CutOutByAlgebra D μ₀ R (rangeLeStar Λ A)) : CutOutByAlgebra D μ₀ R (rangeLeStar Γ A) := fun q m y => by
   obtain ⟨s, s1, s2⟩ := submoduleZModEqAlg a a' le
   choose! F f1 f2 f3Impl using fun t (u : t ∈ s) => h _ (idealIdentityMembership a (s1 t u) m) fun ⟨l, v, p, w, e⟩ =>
     y ⟨t⁻¹ * l, mul_mem (inv_mem (s1 t u)) (le v), p, w, by rw [idealIdentityIdentity_12, ← e, ← idealIdentityIdentity_12, inv_mul_cancel, existsIdealSpan_2]⟩
@@ -150,7 +150,7 @@ theorem up (a : DimCondition D μ₀ Γ) (a' : DimCondition D μ₀ Λ) (le : Λ
     exact Finset.prod_eq_zero v (f3Impl t v _ ⟨_, z, p, w, by rw [idealIdentityIdentity_12, e]⟩)
 variable (subInProof_11 : AddSubgroupMatrixCondition_2) (psImpl : ClosedFormsCondition) (h₀ : μ₀ ∈ pts D) {G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocus} {ν : MonodromyFramework.submoduleInProof_9 G → MatrixMvPolynomialCondition n ℂ} (k : ConeCondition D μ₀ Γ A R ν)
 include subInProof_11 psImpl h₀ k
-theorem transitionMapImpl (a' : DimCondition D μ₀ Λ) (le : Λ ≤ Γ) : CutOutInWeightImpl D μ₀ R (rangeLeStar Λ A) := fun q m y => by
+theorem transitionMapImpl (a' : DimCondition D μ₀ Λ) (le : Λ ≤ Γ) : CutOutByAlgebra D μ₀ R (rangeLeStar Λ A) := fun q m y => by
   by_cases z : q ∈ rangeLeStar Γ A
   swap
   · exact (k.cl q m z).imp fun F u => ⟨u.1, u.2.1, fun _ ⟨γ, v, w⟩ => u.2.2 _ ⟨γ, le v, w⟩⟩

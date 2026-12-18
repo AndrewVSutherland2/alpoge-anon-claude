@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subringInProof_7
+namespace PureShimura.MatrixLieAlgebras.subringInProof_7
 open Matrix Polynomial Finset
 open scoped Classical ComplexOrder
 
@@ -174,4 +174,4 @@ theorem evalGt_6 {𝒜 : Set (Matrix (Fin n) (Fin n) ℂ)} (c : ∀ A ∈ 𝒜, 
   rw [mulVecLin_apply, mulVec_mulVec, (c A k B k').eq, ← mulVec_mulVec, ← mulVec_smul]
   exact congrArg _ (Module.End.mem_eigenspace_iff.1 y.2)
 
-end PureShimura.BinaryPolynomialImpl.subringInProof_7
+end PureShimura.MatrixLieAlgebras.subringInProof_7

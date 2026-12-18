@@ -7,7 +7,7 @@ public import P.GaloisPrimeEstimates.TowerConstants.PairIdentityEqZero
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -104,4 +104,4 @@ theorem PairMemDomUpperData.pairIdentityGt (w : PairMemDomUpperData L) {ω : Tot
   rw [add_div]
   exact hx
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

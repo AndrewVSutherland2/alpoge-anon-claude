@@ -3,7 +3,7 @@ import P.MixedShimuraVarieties.ThetaFormComparison.ImLmToC
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 noncomputable section
-namespace MixedShimura.ProjectiveVarietiesImpl
+namespace MixedShimura.SymplecticEmbedding
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S Kronecker
 open SiegelModularVarieties (idealMvPowerSeries_2 SubringIsHomogeneousOneData matrixSymplecticGroup ofRealIdentity derivationInProof submoduleAddSubmonoid PrimesPminLogPminData)
 open OptimalSubvarieties (analyticAtIdentity bkImpl detEqFromCols mulMembership e3Impl subringInProof_9 subalgebraInProof_3 rankLeMinpoly matrixInProof_12 baseVarInProof mapMatrixIdentity_2)
@@ -185,7 +185,7 @@ theorem algebraMapIdentity_4 : PrimesPminLogPminData fun M => ∀ μ ∈ hermiti
     rw [← sub_eq_iff_eq_add'.2 k2Impl]; exact sub_mem ⟨_, rfl⟩ (add_mem ⟨_, rfl⟩ (r2 _ submoduleInProof_8 _ (h _).2)))
   rw [← (pPImpl e a z).2.2] at hz
   have prodEqMul := prodEqMul (D := D) z
-  generalize BinaryPolynomialImpl D ℚ *ᵥ z = z at hz prodEqMul
+  generalize weightTwoProjector D ℚ *ᵥ z = z at hz prodEqMul
   obtain ⟨u, hu⟩ := mvPolynomialDistinct_10 e (β := mulMembership (derivationInProof γ.1) b 0) (δ := algebraMapIffMul δ) fun x => by
     obtain ⟨⟨y, y1Impl, y2⟩, hRLeY⟩ := h x
     obtain ⟨v, hvImpl⟩ := add_mem (sub_mem hRLeY (r1 y _ submoduleInProof_8)) (Submodule.smul_mem _ (-mapDomainEqDegree D ℚ x) submoduleInProof_8)
@@ -212,4 +212,4 @@ theorem algebraMapIdentity_4 : PrimesPminLogPminData fun M => ∀ μ ∈ hermiti
     ((subalgebraCast _).matrixIdentity_5 ?_) (subalgebraCast_2 c3Impl)), by simpa [e3Impl] using (mulMembership_39 e a h₀ prodEqMul).mul hu⟩
   · rw [hk]; push_cast; ring
   · simpa using i1Impl.add (submoduleEqElim.mono 2 (by simp))
-end MixedShimura.ProjectiveVarietiesImpl
+end MixedShimura.SymplecticEmbedding

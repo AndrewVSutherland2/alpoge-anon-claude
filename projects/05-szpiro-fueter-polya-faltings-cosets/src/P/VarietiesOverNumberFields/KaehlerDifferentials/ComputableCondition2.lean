@@ -7,7 +7,7 @@ public import P.BombieriLangHeights.ExplicitHeights.Regular
 
 namespace Arithmetic.V.SchemeSetting
 def effectiveFormJump_11 : ℕ → ℕ := EffectiveForm.jump ExplicitHeights.effectiveFormJump_3
-def effectiveFormJump_10 : ℕ → ℕ := EffectiveForm.jump ExplicitHeights.jumpVojtaConst
+def effectiveFormJump_10 : ℕ → ℕ := EffectiveForm.jump ExplicitHeights.jumpAckBound13
 end Arithmetic.V.SchemeSetting
 
 noncomputable section

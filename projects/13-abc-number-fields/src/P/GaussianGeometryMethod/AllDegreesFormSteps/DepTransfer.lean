@@ -93,8 +93,8 @@ theorem varArithmeticDep_2 : HeightTransferDepConditionCondition := by
   have stepsInProof := matrixIdentity_5.all (Finset.univ : Finset (DepMatrixCarrier K dep)) K.μ _
     fun x _ => logBound_235 liouvilleInProof_17 hN matrixIdentity_5 pderivGt R x
   have hMatrixIdentityIdentity_2 := matrixIdentity_5.all (Finset.range K.j₀) (K.S.lamBinEntropy_2 + K.S.lamBinEntropy_2)
-    (fun l P => A.B.scalarColumnImage P.1 (((K.Q ^ 100 : ℕ) : ℝ≥0) • R.U l) (R.h l • R.U l) ≤ K.S.η ∧
-      A.B.scalarColumnImage P.1 (((K.Q ^ 100 : ℕ) : ℝ≥0) • R.h l • R.U l) (R.U l) ≤ K.S.η)
+    (fun l P => A.B.localBoxSumDefect P.1 (((K.Q ^ 100 : ℕ) : ℝ≥0) • R.U l) (R.h l • R.U l) ≤ K.S.η ∧
+      A.B.localBoxSumDefect P.1 (((K.Q ^ 100 : ℕ) : ℝ≥0) • R.h l • R.U l) (R.U l) ≤ K.S.η)
     fun l hl => by
       have hU := (R.existsMatrixDiagonal.2.2 l (Finset.mem_range.1 hl).le).1
       have hSubmoduleIdentity_20 := (mk.mv (R.h l) (R.U l) hU.1).2.2.1 _ hU
@@ -111,7 +111,7 @@ theorem varArithmeticDep_2 : HeightTransferDepConditionCondition := by
     rw [R.existsMatrixDiagonal.1] at h0
     exact lowIdentity_8 hN mk _ h0 (by norm_num)
   have argumentInProof_3 := matrixIdentity_5.all finrankBound_7.toFinset K.S.lamBinEntropy_2
-    (fun ω P => A.B.scalarColumnImage P.1 (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ K.S.η)
+    (fun ω P => A.B.localBoxSumDefect P.1 (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ K.S.η)
     fun ω _ => matrixIdentity_5.mono (transfer K.S _ _ hy₀
       (mk.low 1 _ (R.depInProof_16 ω).1 (hN.oneLePow 200))).2.2 le_rfl fun _ _ h => h.1
   have hLevelIdentity := matrixIdentity_5.depth M (K.Q * K.J) hM hMb

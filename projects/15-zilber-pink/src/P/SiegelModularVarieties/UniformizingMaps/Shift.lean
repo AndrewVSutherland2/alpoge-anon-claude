@@ -51,7 +51,7 @@ theorem shift (maxLeMaxRightMap : MorGtIsSymmCondition) {β : ℂ → submoduleI
   · rw [mul_one, mul_one, im_ofReal_mul, add_im, I_im, add_comm u.im]
   · simp
 
-theorem valueNonneg_23 {u : ℂ} (hu : u ∈ HsInProof) : 0 ≤ zilberPinkHeightsIdentity u := div_nonneg (sq_nonneg _) (le_of_lt hu)
+theorem valueNonneg_23 {u : ℂ} (hu : u ∈ HsInProof) : 0 ≤ halfPlaneWeight u := div_nonneg (sq_nonneg _) (le_of_lt hu)
 theorem aIdentity_122 {a a' : matrixSymplecticGroup g ℚ} {b b' : subringInProof_9 g r ℚ} {c c' : subalgebraInProof_3 r ℚ} (h : mulMembership a b c = mulMembership a' b' c') :
     a = a' ∧ b = b' ∧ c = c' := by
   obtain ⟨h1, h2, -, h3⟩ := fromBlocks_inj.1 ((reindex (e3Impl g r) (e3Impl g r)).injective h)

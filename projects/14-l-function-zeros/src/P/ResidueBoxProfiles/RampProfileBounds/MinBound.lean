@@ -11,16 +11,16 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier
 
-open ZeroFreeHalfPlane ArtinLSeries.FilterExpCondition ArtinLSeries.CutOutInWeightImpl.PermCondition ArtinLSeries.AbsMaxSubMaxLeAbsOneLtExpIffTheory
+open ZeroFreeHalfPlane ArtinLSeries.FilterExpCondition ArtinLSeries.ProductFamilyEstimates.PermCondition ArtinLSeries.AbsMaxSubMaxLeAbsOneLtExpIffTheory
 
 open Classical
 
 theorem rangeFilterLeR_2 (η β : ℝ) (r h₀ : ℕ) (t : Fin (topEqMatrix_2 β r h₀)) (k : ℤ) : rangeFilter_10 η β r h₀ t k ≤ r :=
   rangeFilterLeR_3 η β r h₀ _ k
 
-theorem expCondition_14 {η β : ℝ} {r h₀ : ℕ} {x : Fin (artinLSeriesCutOutInWeight β r + 1) × Fin (2 ^ h₀)} {k : ℤ}
+theorem expCondition_14 {η β : ℝ} {r h₀ : ℕ} {x : Fin (stepCount β r + 1) × Fin (2 ^ h₀)} {k : ℤ}
     (hk : rangeFilter_13 η β r h₀ x k ≠ 0) : ExpCondition_10 1 η β k := by
   by_contra hI
   apply hk
@@ -100,8 +100,8 @@ private lemma addLeUniv_2 (n : ℕ) {y : ℝ} (hy0 : 0 ≤ y) (hy : y < n) :
   simp only [Finset.card_univ, Fintype.card_fin] at key
   exact_mod_cast key
 
-private lemma depthBound_4 {η β : ℝ} {r h₀ : ℕ} (hN : PowBoundAddBoundLamSqLeData 1 η β r 0) (x : Fin (artinLSeriesCutOutInWeight β r + 1) × Fin (2 ^ h₀))
-    (hl : ((x.1 : ℕ) : ℝ) ≤ β * artinLSeriesCutOutInWeight β r / 20) (hvImpl : ((x.2 : ℕ) : ℝ) + 1 ≤ β * 2 ^ h₀ / 70) {k : ℤ}
+private lemma depthBound_4 {η β : ℝ} {r h₀ : ℕ} (hN : PowBoundAddBoundLamSqLeData 1 η β r 0) (x : Fin (stepCount β r + 1) × Fin (2 ^ h₀))
+    (hl : ((x.1 : ℕ) : ℝ) ≤ β * stepCount β r / 20) (hvImpl : ((x.2 : ℕ) : ℝ) + 1 ≤ β * 2 ^ h₀ / 70) {k : ℤ}
     (hk : 7 / 5 * (1 - β / 20) ≤ Real.exp (k * η))
     (hk' : Real.exp ((k + 1) * η) ≤ 7 / 5 * (1 + β / 20)) :
     β * r / 20 ≤ (rangeFilter_13 η β r h₀ x k : ℝ) := by
@@ -142,7 +142,7 @@ private lemma powLeRangeFilter_3 {η β : ℝ} {r h₀ : ℕ} (hN : PowBoundAddB
   have hsum : ∑ t, (rangeFilter_10 η β r h₀ t k : ℝ) = ∑ x, (rangeFilter_13 η β r h₀ x k : ℝ) :=
     Equiv.sum_comp (finProdFinEquivInProof_3 β r h₀) (fun x => (rangeFilter_13 η β r h₀ x k : ℝ))
   rw [hsum]
-  set n := artinLSeriesCutOutInWeight β r with hn
+  set n := stepCount β r with hn
   have hn0Impl : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   have h2 : (0 : ℝ) < 2 ^ h₀ := by positivity
   set A := Finset.univ.filter fun l : Fin (n + 1) => ((l : ℕ) : ℝ) ≤ β * n / 20 with hA
@@ -295,4 +295,4 @@ theorem minBound_6 {β₀ : ℝ} (h0 : 0 < β₀) (h1 : β₀ ≤ 1 / 100) :
   have := min_le_left (β₀ / 3) (1 / 500)
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier

@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.UltrafilterRec
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.CutAndInteriorCoordinates
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.IndexNodePow
 
 @[expose] public section
 
@@ -80,7 +80,7 @@ theorem symBound (hc : ∃ ω, c.T ω ≠ 0) (hu : ∃ ω, u.T ω ≠ 0) (q' : E
   rw [e, Nat.cast_succ] at h
   exact h
 
-theorem symZXCondition : (sym c u n l !₂[0, l]).ZXCondition ((submoduleMatrixSubmodule l (mvPolynomialMatrix.subInProof_9 A) u).mul (cutAndInteriorCoordinates l c n)) := by
+theorem symZXCondition : (sym c u n l !₂[0, l]).ZXCondition ((submoduleMatrixSubmodule l (mvPolynomialMatrix.subInProof_9 A) u).mul (indexNodePow l c n)) := by
   refine keyProdIteZero (fun z => Sum.rec (cutOutInWeightGt l u (top z (comapDistinct z)) (numMemSpan z))
     (cutAndInteriorCoordinates_2 l c (fun p => top z ((comapDistinct z).succAbove p)) (mulEqSubring z))) ?_ (fun z => ?_) fun z _ => ?_
   · have hloc (x₁ x₂ : ∀ v, (sym c u n l !₂[0, l]).X v)
@@ -91,21 +91,21 @@ theorem symZXCondition : (sym c u n l !₂[0, l]).ZXCondition ((submoduleMatrixS
     · exact h (.inr v) rfl
     · exact congr($((hloc x₁ x₂ h).1) (Fin.succAbove $((hloc x₁ x₂ h).2) p))
     · exact h (.inl (.inr (p, v))) rfl
-  · exact (symEqTop z).trans (congrArg₂ (· * ·) (inlIdentitySumCongrEq l u ..) (cutAndInteriorCoordinatesEqProd l c n ..)).symm
+  · exact (symEqTop z).trans (congrArg₂ (· * ·) (inlIdentitySumCongrEq l u ..) (indexNodePowEqProd l c n ..)).symm
   · exact ((symEqSum z).trans
-      ((IteNeRightIffFlatTheory.inlIdentity_4 ..).trans (congrArg₂ (· + ·) (inlIdentityZeroAddEq l u ..) (cutAndInteriorCoordinatesEqSum l c n ..))).symm).le
+      ((IteNeRightIffFlatTheory.inlIdentity_4 ..).trans (congrArg₂ (· + ·) (inlIdentityZeroAddEq l u ..) (indexNodePowEqSum l c n ..))).symm).le
 
 variable {c u} in
 theorem symLeZMod (hc : ∃ ω, c.T ω ≠ 0) (hu : ∃ ω, u.T ω ≠ 0) : (sym c u n l !₂[0, l]).zMod_7 F ≤
     (submoduleMatrixSubmodule l (mvPolynomialMatrix.subInProof_9 A) u).zMod_7 F + n * (submoduleMatrixSubmodule l (mvPolynomialMatrix.subInProof_9 A) c).zMod_7 F := by
   have h := (symZXCondition c u n l).zModBound F (symNeZero n l _ hc hu)
-  rwa [kroneckerMapTraceEnd.submatrixIdentity_7 F (valueNeZero_56 l hu) (cutAndInteriorCoordinatesNeZero l n hc), cutAndInteriorCoordinatesEqZMod F l n hc] at h
+  rwa [kroneckerMapTraceEnd.submatrixIdentity_7 F (valueNeZero_56 l hu) (indexNodePowNeZero l n hc), indexNodePowEqZMod F l n hc] at h
 
 abbrev symRecGt_2 : kroneckerMapTraceEnd := (sym c c n l 0).recGt (M := Fin (n + 1)) (symInProof_2 c c n l 0) (fun i => i) c.d
 
 abbrev cardLeMul : kroneckerMapTraceEnd := kroneckerMapTraceEnd.mvPolynomialIdentity (Fin (n + 1)) fun o : Option c.L => o.elim 0 c.d
 
-theorem zXConditionCutAndInterior : (symRecGt_2 c n l).ZXCondition ((cardLeMul c n).mul (cutAndInteriorCoordinates l c (n + 1))) := by
+theorem zXConditionCutAndInterior : (symRecGt_2 c n l).ZXCondition ((cardLeMul c n).mul (indexNodePow l c (n + 1))) := by
   let s (z : ∀ v, (symRecGt_2 c n l).X v) : ∀ v, (sym c c n l 0).X v := fun v => z (.inl v)
   let i (z : ∀ v, (symRecGt_2 c n l).X v) (v : c.L) : Fin (n + 1) := z (.inr v)
   let w (z : ∀ v, (symRecGt_2 c n l).X v) (j : Fin (n + 1)) (v : c.L) : c.X v :=
@@ -130,7 +130,7 @@ theorem zXConditionCutAndInterior : (symRecGt_2 c n l).ZXCondition ((cardLeMul c
       refine (aevalIdentityIdentity_5 1).trans ((mul_one _).trans (congrArg aevalIdentity_3 (propext ⟨fun h v => h (some v) none, ?_⟩)))
       rintro h (_ | v) (_ | v')
       exacts [rfl, (h v').symm, h v, (h v).trans (h v').symm]
-    refine (hT z).trans (Eq.symm ((congrArg₂ (· * ·) hU (cutAndInteriorCoordinatesEqProd l c (n + 1) ..)).trans ?_))
+    refine (hT z).trans (Eq.symm ((congrArg₂ (· * ·) hU (indexNodePowEqProd l c (n + 1) ..)).trans ?_))
     by_cases h : ∀ v, i z v = comapDistinct (s z)
     · rw [symEqTop, Fin.prod_univ_succAbove _ (comapDistinct (s z)), (hw z h).1]
       simp only [(hw z h).2]
@@ -138,7 +138,7 @@ theorem zXConditionCutAndInterior : (symRecGt_2 c n l).ZXCondition ((cardLeMul c
   · have h : ∀ v, i z v = comapDistinct (s z) := aevalIdentityIffP.1 (left_ne_zero_of_mul ((hT z).symm.trans_ne hz))
     have hU (x) : (cardLeMul c n).supportLeUniv x = 0 := (add_zero _).trans sum_const_zero
     refine (kroneckerMapTraceEnd.inlIdentity_6 _ _ _ _ z).trans_le (ge_of_eq
-      ((IteNeRightIffFlatTheory.inlIdentity_4 ..).trans ((congrArg₂ (· + ·) (hU _) (cutAndInteriorCoordinatesEqSum l c (n + 1) ..)).trans ?_)))
+      ((IteNeRightIffFlatTheory.inlIdentity_4 ..).trans ((congrArg₂ (· + ·) (hU _) (indexNodePowEqSum l c (n + 1) ..)).trans ?_)))
     rw [zero_add, Fin.sum_univ_succAbove _ (comapDistinct (s z)), (hw z h).1]
     simp only [(hw z h).2]
     exact (symEqSum (s z)).symm
@@ -154,7 +154,7 @@ theorem symLeZMod_2 (hc : ∃ ω, c.T ω ≠ 0) {R : ℝ} (hR : c.idealMembershi
     refine (vleftBound_2 _ (fun _ => 0) h0 ?_).trans_eq (by rw [vleftEqZero, zero_add])
     rintro (_ | v)
     exacts [(dist_self _).trans_le h0, (dist_zero_right _).trans_le ((c.normBoundInProof_6 v).trans hR)]
-  rw [kroneckerMapTraceEnd.submatrixIdentity_7 F hU (cutAndInteriorCoordinatesNeZero l _ hc), cutAndInteriorCoordinatesEqZMod F l _ hc, kroneckerMapTraceEnd.zModEqVleft, Fintype.card_fin, Nat.cast_succ] at h
+  rw [kroneckerMapTraceEnd.submatrixIdentity_7 F hU (indexNodePowNeZero l _ hc), indexNodePowEqZMod F l _ hc, kroneckerMapTraceEnd.zModEqVleft, Fintype.card_fin, Nat.cast_succ] at h
   have hl : 0 ≤ Real.log (n + 1) := Real.log_nonneg (le_add_of_nonneg_left n.cast_nonneg)
   linarith [mul_le_mul_of_nonneg_right hV hl]
 

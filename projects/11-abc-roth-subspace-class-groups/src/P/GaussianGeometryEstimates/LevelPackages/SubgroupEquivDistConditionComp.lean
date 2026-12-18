@@ -24,7 +24,7 @@ theorem SubgroupEquivDistCondition.comp (hZImpl : ∀ α, Loc (Z α)) {φ φ' : 
   obtain ⟨g', hg', hd'⟩ := hφ'
   refine ⟨g * g', ?_, ?_⟩
   · have hloc : ∀ β, Loc (submoduleInProof_211 φ' Z β) := fun β =>
-      (ResidueGeometry.Loc.productSubmodules hZImpl).comp fun v => φ' v β
+      (ResidueGeometry.Loc.pi hZImpl).comp fun v => φ' v β
     rw [explicitBounds_63, add_comm]
     exact zSubmoduleCondition _ _ _ _ _ (submoduleLeOfEqOfLe _ _ _ g (fun α => (hZImpl α).locInProof g') hloc hg')
       (submoduleCondition_11 _ _ _ hg fun β v => φ' v β)

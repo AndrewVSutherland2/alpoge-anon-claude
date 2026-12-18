@@ -69,7 +69,7 @@ theorem step1Impl (toSubringInProof : SubmoduleSubmoduleExtCondition_2) (adj : O
         (contDiff_const.mul (contDiffInProof (addMemContDiff g).2 (q1Impl a _))).mul ((analyticAtGtPolynomial a).pow k)) (q3Impl a)) a1⟩
   rw [show submoduleExt_4 j (fun t => φ a (T t)) = _ from funext fun t => fderivIdentity_110 EvalPderivCondition TotalDegreeValuationSubringCondition_2 (h.analyticAtGtPolynomial a _ (FlipClosedCondition t).1).differentiableAt j]
   exact sumGt_6 _ fun k => addMem (addGtMul (addMemNegMem a2 ((submoduleExt_3 casesOnInProof_4 (addGtInlGt k) (casesOnInProof_2 hg)).2 j))
-    (addMemMulOneGt casesOnInProof_4 (fun t => (FlipClosedCondition t).1) a3 (h.proveClosedDistanceConstraints a k))) (by omega)
+    (addMemMulOneGt casesOnInProof_4 (fun t => (FlipClosedCondition t).1) a3 (h.fderiv_isPolynomial a k))) (by omega)
 
 def evalEqZero_3 (g : ℕ) : ConstVarSaturationData g ⊕ (Fin g × Fin g) ⊕ Fin g → submoduleInProof_4 (EncArrTopEncData g) :=
   Sum.elim matrixLog (Sum.elim (fun p => isUnitIffEval p.1 p.2) fun k => eeImpl (k + 1))
@@ -82,10 +82,10 @@ theorem powBoundInProof_1776 (l : ConstVarSaturationData g ⊕ (Fin g × Fin g) 
   · exact ⟨MaxSynthPendingDepthDifferentiableTheory.A.up (by omega) (powBoundInProof_348 (kMembership_7 (k + 1))), fun t => (abs_of_pos (valuePos_81 _ t)).trans_le
       ((powBoundInProof_889 (Nat.zero_le _) k.2 t).trans_eq (mul_one _))⟩
 
-theorem step2Impl (lin : CardCondition_2) (casesOnInProof_4 : SubmoduleSubmoduleExtCondition) (h : SubmoduleMatrixCardSymData M b φ ψ δ G s) (hg : g + 14 ≤ b) (hn : nonnegativeInProof g ≤ b) (hB : 16 * (b * b) ≤ B)
+theorem step2Impl (lin : CardCondition_2) (casesOnInProof_4 : SubmoduleSubmoduleExtCondition) (h : SubmoduleMatrixCardSymData M b φ ψ δ G s) (hg : g + 14 ≤ b) (hn : siegelSetConst g ≤ b) (hB : 16 * (b * b) ≤ B)
     (hB' : b ^ 8 ≤ B) (EvalPderivCondition : ContDiff ℝ ω T) (FlipClosedCondition : ∀ t, T t ∈ mvPowerSeries g ∧ T t + ψ (T t) = mvPolynomialPolynomial_3 t)
     (TotalDegreeValuationSubringCondition_2 : ∀ t ξ, fderiv ℝ T t ξ = ∑ k, fderiv ℝ (fun t => mvPolynomialPolynomial_3 t k) t ξ • δ k (T t))
-    (Tn : ∀ t ξ, minAnalyticAt (T t) (fderiv ℝ T t ξ) ≤ (nonnegativeInProof g : ℝ) ^ 7 * ∑ l, |fderiv ℝ (evalEqZero_3 g l) t ξ|)
+    (Tn : ∀ t ξ, minAnalyticAt (T t) (fderiv ℝ T t ξ) ≤ (siegelSetConst g : ℝ) ^ 7 * ∑ l, |fderiv ℝ (evalEqZero_3 g l) t ξ|)
     (l1 : ∀ u ∈ ModelSequenceOfBlowupsCondition g, u ∈ L) (l2Impl : ∀ a, StdElimCondition L 1 fun t => φ a (T t)) (expLeNorm : SubringPullCondition_3 (3 * b) L) (logLeMul : SubmoduleCardCondition_3 L 5 B) :
     ∃ L', (∀ u ∈ L, u ∈ L') ∧ (∀ a a', StdElimCondition L' 4 fun t => G (T t) a a') ∧ SubringPullCondition_3 (4 * b) L' ∧ SubmoduleCardCondition_3 L' 9 B := by
   have b1Impl : 16 * b ≤ B := by nlinarith
@@ -157,13 +157,13 @@ theorem step2Impl (lin : CardCondition_2) (casesOnInProof_4 : SubmoduleSubmodule
     exact mul_le_mul_of_nonneg_right (((mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (Nat.cast_nonneg _)
       (Nat.cast_le.2 hn) 7) b.cast_nonneg).trans_eq (pow_succ' _ 7).symm).trans aclInProof) (sum_nonneg fun _ _ => abs_nonneg _)
 
-theorem addLeNonnegative (h : iteratedTower 3 (g + 8) ≤ b) : g + 14 ≤ b ∧ nonnegativeInProof g ≤ b ∧ 16 * (b * b) ≤ E 1 b ∧ b ^ 8 ≤ E 1 b := by
+theorem addLeNonnegative (h : iteratedTower 3 (g + 8) ≤ b) : g + 14 ≤ b ∧ siegelSetConst g ≤ b ∧ 16 * (b * b) ≤ E 1 b ∧ b ^ 8 ≤ E 1 b := by
   have h1 : g + 4 < 2 ^ (g + 4) := Nat.lt_two_pow_self
-  have h2 : nonnegativeInProof g ≤ b := le_trans (Nat.pow_le_pow_right two_pos ((Nat.pow_le_pow_left h1.le 2).trans
+  have h2 : siegelSetConst g ≤ b := le_trans (Nat.pow_le_pow_right two_pos ((Nat.pow_le_pow_left h1.le 2).trans
     ((pow_mul 2 _ 2).ge.trans (Nat.pow_le_pow_right two_pos
       (show (g + 4) * 2 ≤ 2 ^ (g + 4 + 4) by rw [pow_add 2 (g + 4)]; omega))))) h
-  have h3 : ContainsSpecialLinearImpl b := le_trans (Nat.pow_le_pow_right two_pos (show 16 ≤ (g + 4) ^ 2 by nlinarith)) h2
-  have h4 : (g + 4) ^ 2 < nonnegativeInProof g := Nat.lt_two_pow_self
+  have h3 : IsLarge b := le_trans (Nat.pow_le_pow_right two_pos (show 16 ≤ (g + 4) ^ 2 by nlinarith)) h2
+  have h4 : (g + 4) ^ 2 < siegelSetConst g := Nat.lt_two_pow_self
   have a : Le 0 b b := Le.subInProof_2 le_rfl
   exact ⟨by nlinarith, h2, integralBoundEqMin h3 (Le.mul Le.ackBound (a.mul a)).mono, integralBoundEqMin h3 (a.pow Le.ackBound).mono⟩
 
@@ -198,7 +198,7 @@ theorem powBoundDetLog (toSubringInProof : SubmoduleSubmoduleExtCondition_2) (ad
       (pointSubmoduleIdentity_3 t ⟨(i, j), l⟩).symm.trans (e2 ▸ pointSubmoduleIdentity_3 t' ⟨(i, j), l⟩)
   · exact Matrix.ext fun i j => symIdentity_16 _ j i
   · exact Matrix.ext fun i j => congrArg Complex.im (symIdentity_16 _ j i)
-  · have inlInr_2 : (0 : ℝ) < nonnegativeInProof g := by linarith [(powLeNonnegative g).2.2.2]
+  · have inlInr_2 : (0 : ℝ) < siegelSetConst g := by linarith [(powLeNonnegative g).2.2.2]
     exact (mul_pos_iff_of_pos_left inlInr_2).1 ((Finset.sum_nonneg fun i _ => mul_nonneg
       ((mul_pos_iff_of_pos_left inlInr_2).1    (one_pos.trans ((FlipClosedCondition t).1.1 i))).le (sq_nonneg _)).trans_lt ((FlipClosedCondition t).1.2.2.1 m hm))
   · beta_reduce

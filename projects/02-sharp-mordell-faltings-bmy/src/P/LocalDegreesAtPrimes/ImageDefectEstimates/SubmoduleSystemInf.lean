@@ -23,12 +23,12 @@ end MatrixSubCondition_5
 open MatrixSubCondition_5 in
 theorem submoduleSystemInf_2 : MatrixSubCondition_5 := by
   intro A ι κ _ _ _ _ t Λ hΛ
-  set X := RedDisjointEmptyLeftTheory.evalDistinctEqComapSubmodule (intMatrixCast A.F t) Λ
+  set X := RedDisjointEmptyLeftTheory.evalDistinctEqComap (intMatrixCast A.F t) Λ
   have hX : A.B.toGaussianGeometry.IsStepGenerated X :=
     SubmoduleSystem.GeneratedBy.inf (SubmoduleSystem.GeneratedBy.directSumSubmodules (SubmoduleSystem.GeneratedBy.top ι) hΛ) (SubmoduleSystem.GeneratedBy.comap _ (SubmoduleSystem.GeneratedBy.bot κ))
   have cut := A.dg.cut X hX
   have hmapImpl : X.map (intMatrixCast A.F (projLeftMatrix ι κ)) = Λ.comap (intMatrixCast A.F t) := by
-    rw [matrixIdentity_379]; exact RedDisjointEmptyLeftTheory.fromColsEqComapSubmodule _ _
+    rw [matrixIdentity_379]; exact RedDisjointEmptyLeftTheory.fromColsEqComap _ _
   have hbot : A.dg.deg (X.comap (intMatrixCast A.F (inclRightMatrix ι κ)) : A.M.Sub κ) ≤ 0 :=
     A.dg.nonpos _ (SubmoduleSystem.GeneratedBy.comap _ hX)
   have hUnfoldIdentity : 0 ≤ A.B.rankLeMinpoly (projLeftMatrix ι κ) X :=

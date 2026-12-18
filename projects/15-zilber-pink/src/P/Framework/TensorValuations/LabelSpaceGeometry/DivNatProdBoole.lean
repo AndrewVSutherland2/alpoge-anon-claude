@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapSubmodule
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
+public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationComap
 
 @[expose] public section
 
@@ -40,7 +40,7 @@ theorem iffSuccSuccIdentity (e : MeasureProdCondition g → Q) :
 
 variable [Fintype Q] [DecidableEq Q]
 
-theorem cutAndInteriorCoordinatesEqEval : algebraMapIdentity_15 (fun _ : LamDenseIsDenseLamData g => cutAndInteriorCoordinates Q) = evalIdentity_9 g Q := by
+theorem cellIndicatorEqEval : algebraMapIdentity_15 (fun _ : LamDenseIsDenseLamData g => cellIndicator Q) = evalIdentity_9 g Q := by
   funext x
   have key : ∀ e : MeasureProdCondition g → Q, ((∀ p, e (lastInProof p) = x p) ∧
       ∀ s i, e (succCastSucc s (i, true)) = e (succCastSucc s (i, false))) ↔
@@ -58,7 +58,7 @@ theorem cutAndInteriorCoordinatesEqEval : algebraMapIdentity_15 (fun _ : LamDens
       cases b
       · rfl
       · exact (hx i n).symm
-  simp only [algebraMapIdentity_15, cutAndInteriorCoordinates, Fintype.prod_boole, ← ite_and]
+  simp only [algebraMapIdentity_15, cellIndicator, Fintype.prod_boole, ← ite_and]
   rw [Finset.sum_congr rfl fun e _ => if_congr (key e) rfl rfl]
   simp [ite_and, evalIdentity_9]
 

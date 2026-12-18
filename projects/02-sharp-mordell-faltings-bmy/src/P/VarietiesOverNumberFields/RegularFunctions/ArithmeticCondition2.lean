@@ -20,7 +20,7 @@ def NumberFieldIdealSheafDataCondition : Prop := ∀ (k : Type) [Field k] [Numbe
 def ArithmeticCondition_192 : Prop := ∀ (k : Type) [Field k] (V : Variety k),
   (∀ ω, ω ≠ 0 → ∃ K : V.Divisor, K.RegAtEqnCondition ω) ∧ ∃ K : V.Divisor, K.IsHomogeneousEvalCondition
 
-def MatrixSiegelCondition_83 : Prop := ∀ (k : Type) [Field k] [NumberField k] (V : Variety k) (ι : Type) [Fintype ι]
+def LogNormLeSumWeilFunctions : Prop := ∀ (k : Type) [Field k] [NumberField k] (V : Variety k) (ι : Type) [Fintype ι]
   (D : ι → V.Divisor) (l : ι → V.LocalHeight) (n : ι → ℤ) (f : V.K), (∀ i, (D i).IsWeilFunction (l i)) → f ≠ 0 →
   (∀ x, RegAt x (f * ∏ i, (D i).eqn x ^ n i)) → ∃ (Z : Closeds V.X) (N : ℕ+), Z ≠ ⊤ ∧
     ∀ (F : Type) [Field F] [NumberField F] [Algebra k F] (P : V.Point F) (w : Place F), P.pt ∉ Z →
@@ -57,7 +57,7 @@ def ArithmeticCondition_148 : Prop := NumberFieldEqnConditionCondition → Numbe
 def ArithmeticConditionCondition_82 : Prop := AffineOpensCondition → IsDomainIsFractionRingCondition → AffineOpensDimCondition → RankDimCondition →
   KaehlerDifferentialAlgebraMap → ArithmeticCondition_192
 def ArithmeticCondition_531 : Prop := NumberFieldPlaceCondition → NumberFieldEqnConditionCondition → NumberFieldDimCondition → NumberFieldAdjoinCondition → NumberFieldAffineOpensCondition →
-  ClosedsSupportIdentityCondition → ∀ G, NumberFieldPointCondition G → MatrixSiegelCondition_83
+  ClosedsSupportIdentityCondition → ∀ G, NumberFieldPointCondition G → LogNormLeSumWeilFunctions
 def ArithmeticCondition_346 : Prop := NumberFieldPlaceCondition → NumberFieldEqnConditionCondition → NumberFieldDimCondition → NumberFieldAdjoinCondition → NumberFieldAffineOpensCondition →
   ClosedsSupportIdentityCondition → ∀ G, NumberFieldPointCondition G → NumberFieldEqnCondition
 def ArithmeticCondition_544 : Prop := CharZeroIsTranscendenceBasis_5 → NumberFieldEqnConditionCondition → NumberFieldDimCondition → ValuationSubringAlgebraMapCondition_7 → NumberFieldDimCondition_13

@@ -89,7 +89,7 @@ end
 end
 
 namespace Arithmetic.TowerConstantsImpl
-open E modularFormCard E.LamIdentityAbcStatementCondition
+open E modularFormCard E.ConstantTowerBounds
 
 theorem belowInProof_3 {y c a b j : ℕ} (ha : BelowInProof 0 y c a) (hb : b ≤ 2 ^ j) :
     BelowInProof 0 (y + j) c (a ^ b) := by

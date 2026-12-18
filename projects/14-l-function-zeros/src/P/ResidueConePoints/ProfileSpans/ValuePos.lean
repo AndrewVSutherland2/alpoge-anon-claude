@@ -1,6 +1,6 @@
 module
 public import P.ResidueConePoints.ProfileSpans.LabSpanRange
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 public import P.LogMeasureWeights.ConePointAverages.YMemSubfield
 
 @[expose] public section

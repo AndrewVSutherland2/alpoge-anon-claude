@@ -7,7 +7,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {B : Subalgebra ℂ ℂ⸨X⸩} {k d : ℕ} {φ f : B} {b : Fin k → B} {u : ComputableIrreducibleCondition k d}
   {Δ : MvPolynomial (Fin 1) ℂ} {x : ℂ × ℂ → B →ₐ[ℂ] ℂ}
@@ -44,8 +44,8 @@ theorem MvPolynomialPosIndexPosIndexPosData.isIntegralDistinct_3 (hE : MvPolynom
   have := hlim j
   rwa [hc, Pi.single_eq_of_ne fun h => hj (congrArg Sigma.fst h)] at this
 
-private theorem countGtPow {F : ℂ → ℂ} (hF : CountImpl.ArithmeticCountCondition F (1 : ℕ)) {m n : ℕ} (h : m ≤ n) :
-    CountImpl.ArithmeticCountCondition (fun s => F s ^ n) m := by
+private theorem countGtPow {F : ℂ → ℂ} (hF : L2RiemannRoch.ArithmeticCountCondition F (1 : ℕ)) {m n : ℕ} (h : m ≤ n) :
+    L2RiemannRoch.ArithmeticCountCondition (fun s => F s ^ n) m := by
   obtain ⟨c, hc⟩ := hF
   refine ⟨|c| ^ n, ?_⟩
   filter_upwards [hc, mem_nhdsWithin_of_mem_nhds (closedBall_mem_nhds (0 : ℂ) one_pos)] with s hs h1

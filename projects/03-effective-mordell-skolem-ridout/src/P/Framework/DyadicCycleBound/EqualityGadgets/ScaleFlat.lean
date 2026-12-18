@@ -26,7 +26,7 @@ def SubmoduleLabCondition {l} (𝓜 : IntermediateFieldBaseSubmoduleSum l) (P : 
     card R ≤ 2 ^ (a * I) * n ∧ card submoduleInProof_49 ≤ 2 ^ (a * I) * n ∧ 2 ^ I * card X ≤ a * n ∧
     card Λ ≤ 2 ^ (a * I) ∧ card C ≤ 2 ^ (a * I) ∧
     (∀ v i, DecCardCondition (a * I) (2 ^ (a * I)) (st v i)) ∧ (∀ v c, DecCardCondition (a * I) (2 ^ (a * I)) (op v c)) ∧
-    (∀ v c κ, op v c κ = 1 ∨ 𝓜.RelativeInequalityAt Λ (op v c κ)) ∧
+    (∀ v c κ, op v c κ = 1 ∨ 𝓜.IsShiftedBaseInstance Λ (op v c κ)) ∧
     (∀ κ, ValuationCondition σ₁ lab κ →
       #{p : X × Λ | st p.1 p.2 κ ≠ none} + #{p : X × C | op p.1 p.2 κ ≠ 1} ≤ a * I * n ∧
       2 ^ I * #{p : X × Λ | ∃ t, st p.1 p.2 κ = some (some (.inr t))} ≤ a * n) ∧
@@ -34,7 +34,7 @@ def SubmoduleLabCondition {l} (𝓜 : IntermediateFieldBaseSubmoduleSum l) (P : 
     (∀ κ t, (∀ b, ∃! p : X × Λ, st p.1 p.2 κ = some (some (.inr (t, b)))) ∨
       ∀ b v i, st v i κ ≠ some (some (.inr (t, b)))) ∧
     ∀ κ x, V κ x = ∑ y : submoduleInProof_49 → submoduleInProof_6 l, adjoinEqTop (∀ t, (∀ b v i, st v i κ ≠ some (some (.inr (t, b)))) → y t = 0) *
-      ∏ v, ∑ w : Λ → submoduleInProof_6 l, adjoinEqTop (∀ i, IsSaturatedImpl (Sum.elim x fun t => y t.1) (st v i κ) (w i)) * ∏ c, op v c κ w
+      ∏ v, ∑ w : Λ → submoduleInProof_6 l, adjoinEqTop (∀ i, SatisfiesConstraint (Sum.elim x fun t => y t.1) (st v i κ) (w i)) * ∏ c, op v c κ w
 
 def Core (a e : ℕ) {H G : Type} [Fintype H] [Fintype G] [AddCommGroup H] (fl : G → Equiv.Perm H) (β ld : ℕ) : Prop :=
   ∀ (vanishingIdealMvPolynomial V : Val) (D i₀ l s I : ℕ) (p : AddMonoidAlgebraData), 0 < D → vanishingIdealMvPolynomial.Le V → vanishingIdealMvPolynomial.SubringLamCondition D 0 i₀ → 2 ^ l ≤ s → 1 ≤ I → vanishingIdealMvPolynomial.a + 3 ≤ 2 ^ I →
@@ -58,9 +58,9 @@ private lemma lab_9 {p : FrameFrameNormData} {k : ℕ} {X R : Type} [Fintype X] 
     exact (ih ⟨hF.1, hF.2.1, fun j h1 h2 => hF.2.2 j h1 (by omega)⟩).sumSmallGt hF fun κ x => (he κ x).mono le_rfl (by omega)
 
 private lemma valDual {l D₀ finsuppAntidiagIffDegree z k k' km σ₁ valInProof_36 nR N K oneLeMulOfOneLeOfOneLe s B B' a I n : ℕ} [Fact (2 ≤ z)] {𝓜 : IntermediateFieldBaseSubmoduleSum l} {vanishingIdealMvPolynomial : Val}
-    {h : RelativeInequalityAtSubmodule 𝓜 vanishingIdealMvPolynomial} {submoduleInProof_23 D : Type} [Fintype submoduleInProof_23] [Fintype D] {Γ : RealDepData (Fin z) z} {P : FrameFrameNormData} {p : AddMonoidAlgebraData}
+    {h : IsShiftedBaseInstanceSubmodule 𝓜 vanishingIdealMvPolynomial} {submoduleInProof_23 D : Type} [Fintype submoduleInProof_23] [Fintype D] {Γ : RealDepData (Fin z) z} {P : FrameFrameNormData} {p : AddMonoidAlgebraData}
     {f : (submoduleInProof_23 → submoduleInProof_6 l) → submoduleInProof_3}
-    (H : submoduleInProof_10 ⟨relativeInequalityAtMono h D₀ finsuppAntidiagIffDegree, submoduleInProof_23, z, Γ, P, p, k, km, σ₁, valInProof_36, f⟩ 0 D nR N K oneLeMulOfOneLeOfOneLe s (B / 2 ^ I) ((B' / 2 ^ I) ^ 2))
+    (H : submoduleInProof_10 ⟨isShiftedBaseInstanceMono h D₀ finsuppAntidiagIffDegree, submoduleInProof_23, z, Γ, P, p, k, km, σ₁, valInProof_36, f⟩ 0 D nR N K oneLeMulOfOneLeOfOneLe s (B / 2 ^ I) ((B' / 2 ^ I) ^ 2))
     (hF : P.frameInProof.Flat P.i₀ (P.i₀ + (k + k')) P.h) (h1 : nR ≤ 2 ^ (a * I) * n) (h2 : card D * (B * z) ≤ 2 ^ (a * I) * n)
     (h3 : B ≤ a * n) (h4 : Γ.S + 1 + card D * (2 * z) + z ^ 2 ≤ 2 ^ (a * I)) (h5 : N + 4 * B' ≤ a * I * n)
     (h6Impl : 2 * B' ≤ a * n) : SubmoduleLabCondition 𝓜 P (k + k') σ₁ a I n f := by
@@ -95,7 +95,7 @@ private lemma valDual {l D₀ finsuppAntidiagIffDegree z k k' km σ₁ valInProo
     · exact ((pointSubmoduleLePow v i κ).supportEqAlgebraMap fun j => some (Sum.inl j)).1
     · simp only [LatticeIndexCardCarrierCoordinate.submoduleInProof_274, LatticeIndexCardCarrierCoordinate.submoduleInProof_278, Sum.elim_inr]
       split_ifs
-      exacts [(RelativeInequalityAtCondition_3.eq (D := D₀) (finsuppAntidiagIffDegree := finsuppAntidiagIffDegree) (i := 0) h ..).1, .inl rfl]
+      exacts [(IsShiftedBaseInstanceCondition_3.eq (D := D₀) (finsuppAntidiagIffDegree := finsuppAntidiagIffDegree) (i := 0) h ..).1, .inl rfl]
   · have k1Impl := (Nat.le_mul_of_pos_left _ (by positivity)).trans (c2 κ hκ)
     have k2Impl := LatticeIndexCardCarrierCoordinate.finsuppLeCard π cl (m · · κ) (st · · κ) (op · · κ)
     have k3 := phiInProof κ hκ
@@ -105,13 +105,13 @@ private lemma valDual {l D₀ finsuppAntidiagIffDegree z k k' km σ₁ valInProo
     refine (Nat.mul_le_mul_left _ (LatticeIndexCardCarrierCoordinate.submoduleGt_26 π (m · · κ) (st · · κ))).trans ?_
     rw [mul_left_comm]
     exact (Nat.mul_le_mul_left 2 (c2 κ hκ)).trans h6Impl
-  · exact LatticeIndexCardCarrierCoordinate.valueImpl π cl (m · · κ) (st · · κ) (op · · κ) x
+  · exact LatticeIndexCardCarrierCoordinate.sum_constraint_eq_sum_gadgets π cl (m · · κ) (st · · κ) (op · · κ) x
 
 private lemma measurableSetLeVolume {hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop} {D : Type} [Fintype D] {c f e a : ℕ} (hD : 4 ≤ card D)
     (h : InjInjectivePadicValNatData hyp D c f e) (a1 : (c + 3) * (2 * c + 2 * card D + 20) ≤ a) (a2 : (5 * c + 1) * (card D * 2) ≤ a)
-    (a3 : c + f ≤ a) {l s I : ℕ} {𝓜 : IntermediateFieldBaseSubmoduleSum l} {vanishingIdealMvPolynomial : Val} (hM : RelativeInequalityAtSubmodule 𝓜 vanishingIdealMvPolynomial) {p : AddMonoidAlgebraData} {P : FrameFrameNormData}
+    (a3 : c + f ≤ a) {l s I : ℕ} {𝓜 : IntermediateFieldBaseSubmoduleSum l} {vanishingIdealMvPolynomial : Val} (hM : IsShiftedBaseInstanceSubmodule 𝓜 vanishingIdealMvPolynomial) {p : AddMonoidAlgebraData} {P : FrameFrameNormData}
     (hV : vanishingIdealMvPolynomial.SubringLamCondition P.frameInProof.D 0 P.i₀) (hs : 2 ^ l ≤ s) (hI : 1 ≤ I) (hα : vanishingIdealMvPolynomial.a + 3 ≤ 2 ^ I)
-    (hg : ∀ j, P.i₀ ≤ j → j < P.i₀ + (e + 1) * I → hyp (relativeInequalityAtMono hM P.frameInProof.D (2 * s)) p j) {T' T y n σ₁ : ℕ}
+    (hg : ∀ j, P.i₀ ≤ j → j < P.i₀ + (e + 1) * I → hyp (isShiftedBaseInstanceMono hM P.frameInProof.D (2 * s)) p j) {T' T y n σ₁ : ℕ}
     (ε : zMod T' × zMod l ≃+ zMod T) {Pl : Type} [Fintype Pl] (hy : 1 ≤ y) (hP : card Pl ≤ y)
     (hn : n = (vanishingIdealMvPolynomial.a + 3) ^ 2 * y * 2 ^ T') (hT : (vanishingIdealMvPolynomial.a + 3) ^ 2 * y * 2 ^ (a * I) ≤ 2 ^ T') (hσ : 2 ^ (a * I) * σ₁ ≤ n)
     (hF : P.frameInProof.Flat P.i₀ (P.i₀ + (e + 1) * I) P.h)

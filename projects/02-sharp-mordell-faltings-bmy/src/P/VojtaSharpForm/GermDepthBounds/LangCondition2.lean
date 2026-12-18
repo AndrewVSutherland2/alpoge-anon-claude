@@ -8,7 +8,7 @@ open MvPolynomial
 open Arithmetic.WittVectorMethod.NumberFieldSide (MatrixDerivationCondition)
 open Fintype (card)
 
-namespace LangCondition_3
+namespace PlaceLogJacobianBound
 
 section Norms
 variable (hL : NumberFieldPlaceCondition) {F : Type} [Field F] [NumberField F] (w : Place F)
@@ -203,10 +203,10 @@ private theorem dimInProof_20 (hgateInProof : PrimeCharPCondition_4) (pNat_3 : 
 
 end PairFilterLogUpdateCommData
 
-end LangCondition_3
+end PlaceLogJacobianBound
 
-open LangCondition_3 in
-theorem langCondition_7 : LangCondition_3 := by
+open PlaceLogJacobianBound in
+theorem langCondition_7 : PlaceLogJacobianBound := by
   intro hPL hR hgateInProof hPdimT F _ _ ùí¢ a L s t b w N pNat_3 ht hb htwImpl
   dsimp only
   unfold Germ.LogNormCondition

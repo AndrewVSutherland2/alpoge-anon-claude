@@ -9,7 +9,7 @@ public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroMatrix5
 public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroMatrix2
 public import P.ResidueBoxFamilies.OrderReduction.RIsCoprimeIffGcdEqOne
 public import P.ResidueBoxProfiles.RationalPointProperty.CoeffConditionGtCard2
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.OrderReduction.LamEqMul
 
 @[expose] public section
@@ -322,7 +322,7 @@ theorem powLeLog_17 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
     linarith only [h7, hPowEqBy_458]
   have hValueNonneg : 0 ≤ realInProof_39 := (div_nonneg zero_le_one (by linarith)).trans hCardLeR.hLe_9
   have hCardEqDivNonneg_2 : 0 ≤ ((Fintype.card σ : ℝ) + 3) / sc.T := div_nonneg (by positivity) hT0Impl.le
-  have hlab' : ∀ v, CoeffCondition_3 (e.famBox_2 (ν v) (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl))
+  have hlab' : ∀ v, CoeffCondition_3 (e.famBox_2 (ν v) (FamImpl.pi fun α => (s.ζ α).toFamImpl))
       ((((⌈(t : ℝ) * sc.G ^ 5⌉₊ + 2 : ℕ) : ℝ)) / t) (o + 3 * realInProof_39 + (Fintype.card σ + 3) / sc.T) := fun v =>
     coeffCondition_54 (coeffConditionGtCard_2 e s.ζ s.good (ν v) hByIdentity hMle) hrange' (by linarith)
   have hInjIdentity_3 := rInProof_2 hH.inj hH.completionIdentityGt wi (by have := hH.powLeCur; omega) hEvalGtElim.2.2 hH.valuePos_5 hRIdentity
@@ -340,7 +340,7 @@ theorem powLeLog_17 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
       (Real.sqrt_nonneg _)
   have hValueNonneg_85 : 0 ≤ o₁ sc := Real.rpow_nonneg hT0Impl.le _
   have hno := mul_le_mul_of_nonneg_left hMBound_13 hValueNonneg_85
-  have hDistIdentity_7 : CondSuccCondition (e.famBox_7 hH.inj wi t R' hH.completionIdentityGt s.y) (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl)
+  have hDistIdentity_7 : CondSuccCondition (e.famBox_7 hH.inj wi t R' hH.completionIdentityGt s.y) (FamImpl.pi fun α => (ζ' α).toFamImpl)
       ((ε + Θ ^ (c₄ + diagonalInProof_6 + c₆ + 1) * (Real.sqrt ϖ + η ^ (1 / 4 : ℝ) + Real.sqrt (o₁ sc)) + 2 * o₁ sc) * Real.sqrt (Fintype.card σ)) := by
     refine sqrtInProof_11 (yInProof_2 hInjIdentity_3 hMonoIdentity_59) ?_
     linarith only [hSqrtBound_4, hErrBound, hno]

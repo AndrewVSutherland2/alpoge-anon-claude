@@ -34,7 +34,7 @@ theorem matrixBound_107 {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ} [
       ∀ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (fun ω α => E α ω) →
         (∀ α, eventProbability (fun ω => E α ω ≠ submoduleInProof_2 _ (lieLeNorm (B α)) ω) ≤ sc.τ) →
         conePairing (w.A.reduceFiltration P x) (entropyFiltration (w.A.res P) V) ≤
-          A * conePairing (boxSum Finset.univ fun α => w.coneImpl P sc.n (s α) (E α)) (entropyFiltration (w.A.res P) V) + δ) :
+          A * conePairing (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (s α) (E α)) (entropyFiltration (w.A.res P) V) + δ) :
     conePairing x (entropyFiltration w.A.toGaussianGeometry V) ≤
       A * conePairing (w.spanUniv_2 J B) (entropyFiltration w.A.toGaussianGeometry V) + δ + 1000 * A * sc.e * sc.T * Fintype.card σ := by
   classical
@@ -97,7 +97,7 @@ theorem matrixBound_107 {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ} [
       simp [Finset.univ_eq_empty]
     obtain ⟨P, errInProof_14, logHeightInProof_11⟩ := TotalDegreeRegularCondition.EvalGtNcardCondition.exists sc.ω hP (by norm_num)
     obtain ⟨E, squarefreeInProof_10, hOneLeMul_5⟩ := expIdentityBound P errInProof_14
-    have hC0Impl : (boxSum Finset.univ fun α => w.coneImpl P sc.n (s α) (E α)) = 0 := by
+    have hC0Impl : (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (s α) (E α)) = 0 := by
       unfold boxSum
       simp [Finset.univ_eq_empty]
     have h1 := logHeightInProof_11 E squarefreeInProof_10 hOneLeMul_5
@@ -232,10 +232,10 @@ theorem matrixBound_107 {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ} [
     linarith
   have hCardEqStep : sc.ω.EvalGtNcardCondition (∑ _α ∈ Finset.univ, sc.e) fun P => ∀ α ∈ Finset.univ,
       ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm (B α)) →
-        dist (w.A.reduceFiltration P ((J α).Y (B α))) (w.coneImpl P sc.n (s α) E) ≤ sc.e :=
+        dist (w.A.reduceFiltration P ((J α).Y (B α))) (w.localDigitFiltration P sc.n (s α) E) ≤ sc.e :=
     TotalDegreeRegularCondition.inductionOnEmptyMem sc.ω Finset.univ (fun _ => sc.e)
       (fun α P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm (B α)) →
-        dist (w.A.reduceFiltration P ((J α).Y (B α))) (w.coneImpl P sc.n (s α) E) ≤ sc.e)
+        dist (w.A.reduceFiltration P ((J α).Y (B α))) (w.localDigitFiltration P sc.n (s α) E) ≤ sc.e)
       fun α _ => (J α).names (B α) (hCells α)
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, ← denInProof_14] at hCardEqStep
   have hallImpl := TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω hP hCardEqStep) hcomm)
@@ -246,14 +246,14 @@ theorem matrixBound_107 {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ} [
   have hrf : w.A.reduceFiltration P f = mvPolynomialPowerSeries := resIdentity_4 P hV
   have hResIdentity_9 : radius mvPolynomialPowerSeries = radius f := by rw [← hrf, ArithmeticGaussianGeometry.resIdentity_3]
   set pop := w.spanUniv_2 J B with popSpanUniv
-  set C := boxSum Finset.univ fun α => w.coneImpl P sc.n (s α) (E α) with hvalidInProof
+  set C := boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (s α) (E α) with hvalidInProof
   set subringInProof_71 := boxSum Finset.univ fun α => w.A.reduceFiltration P ((J α).Y (B α)) with subringCard_8
   have s1 : conePairing x f ≤ conePairing (w.A.reduceFiltration P x) mvPolynomialPowerSeries := by rw [← hrf]; exact hdownImpl P x f
   have s2 : conePairing (w.A.reduceFiltration P x) mvPolynomialPowerSeries ≤ A * conePairing C mvPolynomialPowerSeries + δ := logHeightInProof_11 E squarefreeInProof_10 hOneLeMul_5
   have subfieldInvFun : dist C subringInProof_71 ≤ N * sc.e := by
     have h1 := ArtinLSeries.LeDivSelfDistTriangleRightTheory.distBound_60 Finset.univ
-      (fun α => w.coneImpl P sc.n (s α) (E α)) (fun α => w.A.reduceFiltration P ((J α).Y (B α)))
-    have h2 : ∑ α ∈ Finset.univ, dist (w.coneImpl P sc.n (s α) (E α)) (w.A.reduceFiltration P ((J α).Y (B α))) ≤
+      (fun α => w.localDigitFiltration P sc.n (s α) (E α)) (fun α => w.A.reduceFiltration P ((J α).Y (B α)))
+    have h2 : ∑ α ∈ Finset.univ, dist (w.localDigitFiltration P sc.n (s α) (E α)) (w.A.reduceFiltration P ((J α).Y (B α))) ≤
         ∑ _α ∈ Finset.univ, sc.e := Finset.sum_le_sum fun α hα => by
       rw [dist_comm]
       exact hSumMemRange α hα (E α) ⟨volumeIco squarefreeInProof_10 α, hOneLeMul_5 α⟩
@@ -320,7 +320,7 @@ theorem matrixBound_107 {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ} [
   have colIdentityMemValuationSubring : radius mvPolynomialPowerSeries * dist C (w.A.reduceFiltration P pop) ≤ 22 * (N * sc.e * sc.T) := by
     have := mul_le_mul hPop hMvPolynomialIdentity_5 dist_nonneg hT0Impl
     linarith only [this]
-  have BinaryPolynomialImpl : radius mvPolynomialPowerSeries * dist (w.A.reduceFiltration P pop) (w.A.reduceFiltration P y) ≤ 21 * (N * sc.e * sc.T) := by
+  have argumentInProof_136 : radius mvPolynomialPowerSeries * dist (w.A.reduceFiltration P pop) (w.A.reduceFiltration P y) ≤ 21 * (N * sc.e * sc.T) := by
     have := mul_le_mul hPop hb1 dist_nonneg hT0Impl
     linarith only [this]
   have subIff : radius (w.A.reduceFiltration P y) * dist mvPolynomialPowerSeries (w.A.reduceFiltration P z) ≤ 6 * (N * sc.e * sc.T) := by
@@ -337,7 +337,7 @@ theorem matrixBound_107 {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ} [
     linarith only [this, hMulEqLeMulOfOneLeLeft_5, he]
   have hchain : conePairing C mvPolynomialPowerSeries ≤ conePairing pop f + 1000 * (N * sc.e * sc.T) := by
     have h0 : 0 ≤ N * sc.e * sc.T := by positivity
-    linarith only [s3Impl, u1, primrecGtUnpair, wittVector, u4, hNLeT_2, colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff, ModelSpecCondition, ModelSpecCondition_2, AlgebraicNumbersSubgroupCondition, h0]
+    linarith only [s3Impl, u1, primrecGtUnpair, wittVector, u4, hNLeT_2, colIdentityMemValuationSubring, argumentInProof_136, subIff, ModelSpecCondition, ModelSpecCondition_2, AlgebraicNumbersSubgroupCondition, h0]
   have hA' := mul_le_mul_of_nonneg_left hchain hA
   linarith only [s1, s2, hA']
 

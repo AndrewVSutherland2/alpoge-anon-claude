@@ -7,7 +7,7 @@ import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 import P.ClassFieldTheory.ArtinReciprocity.SumEqCard
 import P.ClassFieldTheory.ArtinReciprocity.QuotientCarrier
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -164,4 +164,4 @@ end AlgebraMapCondition_5
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

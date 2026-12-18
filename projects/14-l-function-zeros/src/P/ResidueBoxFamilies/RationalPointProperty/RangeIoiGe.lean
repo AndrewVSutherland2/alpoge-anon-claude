@@ -68,7 +68,7 @@ theorem rangeIoiGe_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition)
                     _ ≤ 10 ^ 5000 := pow_le_pow_right₀ (by norm_num) (by norm_num)) hS.subfieldIdentity_2.1
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) hTBound_2
   have hT0Impl : (0 : ℝ) ≤ sc.T := le_trans zero_le_one coefficientNormInProof
-  have intermediateFieldInProof_131 : sc.T ^ 2 ≤ h := le_trans (pow_le_pow_right₀ coefficientNormInProof hc2Impl) hS.isDedekindDomainNeIsIntegral.hPowLeH
+  have intermediateFieldInProof_131 : sc.T ^ 2 ≤ h := le_trans (pow_le_pow_right₀ coefficientNormInProof hc2Impl) hS.scales.hPowLeH
   have hbase : ((toNNRealInProof_12 h : ℝ≥0) : ℝ) = 2 / 5 * h := Real.coe_toNNReal _ (by positivity)
   have hByIdentity_8 : sc.T ≤ ((toNNRealInProof_12 h : ℝ≥0) : ℝ) := by
     rw [hbase]

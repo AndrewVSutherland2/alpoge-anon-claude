@@ -47,7 +47,7 @@ theorem finrankLeDegree (hJImpl : ExpSymSubmoduleValuationSubringData) (c : Subr
     have h1 := hd V hV
     have h2 := Finset.card_filter_le N fun b => b.1 = V
     omega
-  have h1 := countImpl (residueFieldInProof_2 c N hN) (submoduleResidueField f N) hr
+  have h1 := finrank_comap_add_finrank (residueFieldInProof_2 c N hN) (submoduleResidueField f N) hr
   have h2 := finrankLeImage f N
   have h3 : finrank (ResidueField W) (↥N → ResidueField W) = N.card := by simp
   have h4 : finrank (ResidueField W) (coreInProof_2 c) = ∑ V : ↥(isReducedCompleteOrthogonal W f), canonicalHeights_2 (c.E V.1) :=

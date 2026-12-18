@@ -14,7 +14,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.BijectiveChooseEqZeroOfLtTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -22,7 +22,7 @@ theorem zModLeMul_3 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularConditio
     [Fintype κ] [DecidableEq κ] (A : κ → Fin (r + 1) → ℕ → ℝ → ℝ≥0)
     (hA : MeasurableConditionCardCondition ω S n fun _ (ν : κ × Fin (r + 1) × w.D) => A ν.1 ν.2.1)
     (hcard : (Fintype.card ((κ × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) : ℝ) ≤ S)
-    {q₂ q₃ m : ℕ} [NeZero q₂] [NeZero q₃] [NeZero m] (hValueNonneg_42 : q₃ = q₂ * m) (hbig : ContainsSpecialLinearImpl ω S n q₂)
+    {q₂ q₃ m : ℕ} [NeZero q₂] [NeZero q₃] [NeZero m] (hValueNonneg_42 : q₃ = q₂ * m) (hbig : PrimePowersLe ω S n q₂)
     (hm : (4 : ℝ) ^ r * S ^ 30 ≤ m) (finiteIndexInProof_34 : MatrixPosCardBitsData ω S n fun _ : κ × Fin (r + 1) × w.D => q₃)
     (v : ℤ) (hvImpl : 1 ≤ v ∧ v ≤ 3) (Z : κ × Fin (r + 1) → MixedSampleSpace → expIdentity w.D q₂)
     (U : κ × Fin (r + 1) → MixedSampleSpace → expIdentity w.D m) (hZU : IsUniformLocal (pairVariables (fun o ν => Z ν o) fun o ν => U ν o))

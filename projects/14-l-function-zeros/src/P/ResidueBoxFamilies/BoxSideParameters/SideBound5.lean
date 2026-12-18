@@ -257,7 +257,7 @@ theorem sideBound_11 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
       _ ≤ (2 ^ ⌈Real.logb 2 C⌉₊) ^ n := pow_le_pow_left₀ (by linarith) hExpSymNonneg n
       _ = 2 ^ (⌈Real.logb 2 C⌉₊ * n) := (pow_mul _ _ _).symm
   have hκ : (κ : ℝ) ≤ 2 * x ^ (2 * A₁) := by
-    rw [W.hPowIdentity, zilberPinkHeightsIdentity]
+    rw [W.hPowIdentity, kappa]
     have hz : (x ^ (-A₁))⁻¹ ^ 2 = x ^ (2 * A₁) := by
       rw [Real.rpow_neg hx0.le, inv_inv, ← Real.rpow_natCast, ← Real.rpow_mul hx0.le]
       congr 1

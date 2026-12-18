@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.UnlikelyIntersections.ContainsSpecialLinear
+import P.EllipticTranscendence.UnlikelyIntersections.IsLarge
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -69,21 +69,21 @@ def DifferentiableOnBallCondition_14 : Prop :=
       ‖eeImpl (m * u) - eeImpl (m * u₀)‖ ≤ ‖eeImpl (m * u₀)‖ / 4
 def ContainsSpecialLinearBallCondition (M : ℕ) (z : ℂ) : Prop := 1 / 2 ≤ z.im ∧ |z.re| ≤ T 3 M
 def ContainsSpecialLinearBallCondition_2 : Prop :=
-  ∀ (M : ℕ) (G : ℂ[X][X]) (S : Finset ℂ) (c : ℂ) (ρ : ℝ) (β : ℂ → ℂ), ContainsSpecialLinearImpl M → NatDegreeCoeffCondition_13 M G → CoeffEvalCondition G S →
+  ∀ (M : ℕ) (G : ℂ[X][X]) (S : Finset ℂ) (c : ℂ) (ρ : ℝ) (β : ℂ → ℂ), IsLarge M → NatDegreeCoeffCondition_13 M G → CoeffEvalCondition G S →
     0 < ρ → (∀ t ∈ ball c ρ, t ∉ S) → DifferentiableOnEvalEvalCondition G id (ball c ρ) β →
     (∃ t ∈ ball c (ρ / T 3 M), intermediateFieldAlgebraicNumbers_2 (β t)) → ∀ t ∈ ball c (ρ / T 3 M), ContainsSpecialLinearBallCondition M (β t)
 def factorialContainsSpecialLinear (M : ℕ) (s : ℂ) (u : ℂ) : ℂ := s + eeImpl (((12 * M.factorial : ℕ) : ℂ) * u)
 def ContainsSpecialLinearMvPolynomial_6 : Prop :=
-  ∀ (M : ℕ) (G : ℂ[X][X]) (S : Finset ℂ) (s : ℂ) (a b : ℝ) (β : ℂ → ℂ), ContainsSpecialLinearImpl M → NatDegreeCoeffCondition_13 M G → CoeffEvalCondition G S →
+  ∀ (M : ℕ) (G : ℂ[X][X]) (S : Finset ℂ) (s : ℂ) (a b : ℝ) (β : ℂ → ℂ), IsLarge M → NatDegreeCoeffCondition_13 M G → CoeffEvalCondition G S →
     (∀ u ∈ mvPolynomialInProof_2 a b, factorialContainsSpecialLinear M s u ∉ S) → DifferentiableOnEvalEvalCondition G (factorialContainsSpecialLinear M s) (mvPolynomialInProof_2 a b) β →
     (∃ u ∈ DisjointSubgroupEquivCondition a b 100, intermediateFieldAlgebraicNumbers_2 (β u)) → ∃ e : ℤ, ∀ u ∈ mvPolynomialInProof_2 a b, β (u + 1) = β u + e
 def ContainsSpecialLinearMvPolynomial_7 : Prop :=
-  ∀ (M : ℕ) (G : ℂ[X][X]) (S : Finset ℂ) (s : ℂ) (a b : ℝ) (β : ℂ → ℂ) (e : ℤ), ContainsSpecialLinearImpl M → NatDegreeCoeffCondition_13 M G →
+  ∀ (M : ℕ) (G : ℂ[X][X]) (S : Finset ℂ) (s : ℂ) (a b : ℝ) (β : ℂ → ℂ) (e : ℤ), IsLarge M → NatDegreeCoeffCondition_13 M G →
     CoeffEvalCondition G S → (∀ u ∈ mvPolynomialInProof_2 a b, factorialContainsSpecialLinear M s u ∉ S) → DifferentiableOnEvalEvalCondition G (factorialContainsSpecialLinear M s) (mvPolynomialInProof_2 a b) β →
     (∀ u ∈ mvPolynomialInProof_2 a b, β (u + 1) = β u + e) → (∃ u ∈ DisjointSubgroupEquivCondition a b ((M : ℝ) ^ 4), intermediateFieldAlgebraicNumbers_2 (β u)) →
       ∀ u ∈ DisjointSubgroupEquivCondition a b ((M : ℝ) ^ 4), ContainsSpecialLinearBallCondition M (β u)
 def ContainsSpecialLinearCardCondition_7 : Prop :=
-  ∀ (M : ℕ) (S subringMvPolynomial : Finset ℂ), ContainsSpecialLinearImpl M → S.Nonempty → S.card ≤ M → (∀ t ∈ subringMvPolynomial, t ∉ S) →
+  ∀ (M : ℕ) (S subringMvPolynomial : Finset ℂ), IsLarge M → S.Nonempty → S.card ≤ M → (∀ t ∈ subringMvPolynomial, t ∉ S) →
     ∃ (D : Finset (ℂ × ℝ)) (A : Finset (ℂ × ℝ × ℝ)), D.card ≤ M ^ 7 ∧ A.card ≤ M ^ 7 ∧
       (∀ d ∈ D, 0 < d.2 ∧ ∀ t ∈ ball d.1 d.2, t ∉ S) ∧
       (∀ a ∈ A, 0 < a.2.1 ∧ ∀ t, a.2.1 < ‖t - a.1‖ → ‖t - a.1‖ < a.2.2 → t ∉ S) ∧
@@ -100,13 +100,13 @@ def MvPolynomialEvalCondition_24 {n : ℕ} (S₀ : Finset (Fin n)) (β : ℂ →
   ∀ Q : MvPolynomial S₀ ℂ, Q ≠ 0 → ∃ u ∈ Ω, MvPolynomial.eval (fun s : S₀ => β u s) Q ≠ 0
 def ContainsSpecialLinearCardCondition_50 : Prop :=
   ∀ (M n : ℕ) (S₀ : Finset (Fin n)) (G : Fin n → ℂ[X][X]) (β : ℂ → Fin n → ℂ) (c : ℂ) (ρ : ℝ),
-    ContainsSpecialLinearImpl M → S₀.card ≤ 4 → 0 < ρ → (∀ k ∈ S₀, NatDegreeCoeffCondition_13 M (G k)) →
+    IsLarge M → S₀.card ≤ 4 → 0 < ρ → (∀ k ∈ S₀, NatDegreeCoeffCondition_13 M (G k)) →
     (∀ k ∈ S₀, DifferentiableOnEvalEvalCondition (G k) id (ball c ρ) (fun u => β u k)) →
     (∀ k ∈ S₀, ∀ u ∈ ball c ρ, upperHalfPlaneOfComplex (β u k) ≠ 0 ∧ upperHalfPlaneOfComplex (β u k) ≠ 1728) → MvPolynomialEvalCondition_24 S₀ β (ball c ρ) →
       MvPolynomialCardCondition_55 M S₀ β (ball c (ρ / 16))
 def ContainsSpecialLinearCardCondition_48 : Prop :=
   ∀ (M n : ℕ) (S₀ : Finset (Fin n)) (G : Fin n → ℂ[X][X]) (β : ℂ → Fin n → ℂ) (s : ℂ) (a b : ℝ)
-    (e : Fin n → ℤ), ContainsSpecialLinearImpl M → S₀.card ≤ 4 → (∀ k ∈ S₀, NatDegreeCoeffCondition_13 M (G k)) →
+    (e : Fin n → ℤ), IsLarge M → S₀.card ≤ 4 → (∀ k ∈ S₀, NatDegreeCoeffCondition_13 M (G k)) →
     (∀ k ∈ S₀, DifferentiableOnEvalEvalCondition (G k) (factorialContainsSpecialLinear M s) (mvPolynomialInProof_2 a b) (fun u => β u k)) →
     (∀ k ∈ S₀, ∀ u ∈ mvPolynomialInProof_2 a b, β (u + 1) k = β u k + e k) →
     (∀ k ∈ S₀, ∀ u ∈ mvPolynomialInProof_2 a b, upperHalfPlaneOfComplex (β u k) ≠ 0 ∧ upperHalfPlaneOfComplex (β u k) ≠ 1728) → MvPolynomialEvalCondition_24 S₀ β (mvPolynomialInProof_2 a b) →
@@ -132,13 +132,13 @@ structure ModelInProof (M : ℕ) {n : ℕ} (C : MvPolynomialPolynomialConstBallD
     (∀ k ∈ C.S, ∀ u ∈ Ω, evalEval (x u i) (x u k) (G k) = 0) →
     (∀ k, k ∉ C.S → ∀ u ∈ Ω, x u k = C.c k) → x u₀ i ∉ S → x u₀ ∈ C.V → ∀ u ∈ Ω, x u ∈ C.V
 def IdealMvPolynomialCondition_110 : Prop :=
-  ∀ (M n δ : ℕ) (p : Ideal (MvPolynomial (Fin n) ℂ)) (C : MvPolynomialPolynomialConstBallData n) (i : Fin n), ContainsSpecialLinearImpl M → n ≤ M →
+  ∀ (M n δ : ℕ) (p : Ideal (MvPolynomial (Fin n) ℂ)) (C : MvPolynomialPolynomialConstBallData n) (i : Fin n), IsLarge M → n ≤ M →
     δ ≤ M → p.IsPrime → IntermediateFieldFiniteDimensional δ p → C.V = mvPolynomialAeval_3 p →
     (∀ k, k ∈ C.S ↔ ∀ a : ℂ, MvPolynomial.X k - MvPolynomial.C a ∉ p) → i ∈ C.S →
       ∃ G S, ModelInProof M C i G S
 def MatrixContainsSpecialLinearCondition_7 : Prop :=
   ∀ (M n : ℕ) (C : MvPolynomialPolynomialConstBallData n) (i : Fin n) (G : Fin n → ℂ[X][X]) (S : Finset ℂ) (matrixInProof_24 : ℂ → ℂ)
-    (Ω U : Set ℂ), ContainsSpecialLinearImpl M → n ≤ M → ModelInProof M C i G S → IsOpen Ω → Convex ℝ Ω → U ⊆ Ω →
+    (Ω U : Set ℂ), IsLarge M → n ≤ M → ModelInProof M C i G S → IsOpen Ω → Convex ℝ Ω → U ⊆ Ω →
     DifferentiableOn ℂ matrixInProof_24 Ω → (∀ u ∈ Ω, matrixInProof_24 u ∉ S) →
       ∃ BsImpl : Finset (ℂ → Fin n → ℂ), BsImpl.card ≤ M ^ M ∧
         (∀ β ∈ BsImpl, (∀ k ∈ C.S, DifferentiableOnEvalEvalCondition (G k) matrixInProof_24 Ω (fun u => β u k)) ∧
@@ -149,7 +149,7 @@ def ContainsSpecialLinearModelCondition_2 (M : ℕ) {n : ℕ} (S S₀ : Finset (
   (∀ u ∈ U, ∀ k, ContainsSpecialLinearBallCondition M (β u k)) ∧ (∀ k, k ∉ S → ∃ w, ∀ u ∈ U, β u k = w) ∧ MvPolynomialCardCondition_55 M S₀ β U
 def ContainsSpecialLinearModelCondition : Prop :=
   ∀ (M n : ℕ) (C : MvPolynomialPolynomialConstBallData n) (i : Fin n) (G : Fin n → ℂ[X][X]) (S : Finset ℂ) (S₀ : Finset (Fin n))
-    (subringMvPolynomial : Finset (Fin n → ℂ)), ContainsSpecialLinearImpl M → n ≤ M → ModelInProof M C i G S → S₀ ⊆ C.S → S₀.card ≤ 4 →
+    (subringMvPolynomial : Finset (Fin n → ℂ)), IsLarge M → n ≤ M → ModelInProof M C i G S → S₀ ⊆ C.S → S₀.card ≤ 4 →
     (∀ P : cardCharZero n, Over P C → Indep P S₀) → (∀ x ∈ subringMvPolynomial, x ∈ C.V) →
       ∃ (valueEqZero_27 : Finset (Fin n → ℂ)) (Ps : Finset ((ℂ → Fin n → ℂ) × Set ℂ)),
         valueEqZero_27.card ≤ iteratedTower 5 M ∧ Ps.card ≤ iteratedTower 5 M ∧ (∀ P ∈ Ps, ContainsSpecialLinearModelCondition_2 M C.S S₀ P.1 P.2) ∧
@@ -172,7 +172,7 @@ def EvalEvalCondition_7 : Prop :=
         ∀ u ∈ subringMvPolynomial, ∑ α ∈ antidiagonalTupleFilter J' (8 * (2 ^ 39 * δ ^ 8)),
           MvPolynomial.eval (fun s : matrixInProof_121 S i k i' k' => τ u s) (Q α) * mvPowerSeries_8 (x u) α = 0
 def ContainsSpecialLinearCardCondition_49 : Prop :=
-  ∀ (M δ' m : ℕ) (ε : ℝ), ContainsSpecialLinearImpl M → 1 ≤ δ' → δ' ≤ M → m ≤ M → 1 / (M : ℝ) ≤ ε →
+  ∀ (M δ' m : ℕ) (ε : ℝ), IsLarge M → 1 ≤ δ' → δ' ≤ M → m ≤ M → 1 / (M : ℝ) ≤ ε →
     ∀ (z : ℕ) (x : ℂ → Fin 8 → ℤ) (T₀ : ℕ) (U : Set ℂ)
       (c : (J' : CardCarrier_4 (z - 1)) → ℂ → AntidiagonalTupleCarrier J'.1 δ' → ℂ),
       3 ≤ z → z ≤ 8 → (∀ J' : CardCarrier_4 (z - 1), Fintype.card (AntidiagonalTupleCarrier J'.1 δ') ≤ m) → iteratedTower 4 M ≤ T₀ →
@@ -185,7 +185,7 @@ def MatrixDetCondition_15 : Prop :=
       ∀ a b, |(g a b : ℝ)| ≤ 100 * B ^ 2 * X ^ 2
 def ContainsSpecialLinearCondition_19 : Prop :=
   ∀ (M n h : ℕ) (β : ℂ → Fin n → ℂ) (U : Set ℂ) (S : Finset (Fin n)) (i k i' k' v1 v2 : Fin n),
-    ContainsSpecialLinearImpl M → 1 ≤ h → h ≤ M → ContainsSpecialLinearModelCondition_2 M S (matrixInProof_121 S i k i' k') β U →
+    IsLarge M → 1 ≤ h → h ≤ M → ContainsSpecialLinearModelCondition_2 M S (matrixInProof_121 S i k i' k') β U →
     v1 ∈ S → (v1 = i ∨ v1 = k) → v1 ≠ i' → v1 ≠ k' → v2 ∈ S → (v2 = i' ∨ v2 = k') →
     ∀ X : ℝ, 1 ≤ X → ∀ subringMvPolynomial : Finset ℂ, (∀ u ∈ subringMvPolynomial, u ∈ U ∧
       ∃ g g' : Matrix (Fin 2) (Fin 2) ℤ, (g.det : ℝ) ≤ X ∧ (g'.det : ℝ) ≤ X ∧
@@ -199,10 +199,10 @@ def AlgebraicIndependentIsAlgebraic_2 : Prop :=
     ∀ (r : ℕ) (t : Fin r → ℂ), AlgebraicIndependent ℚ t → ∀ m : ℕ,
       (∀ (x y : ℂ) (N : ℕ), IsAlgebraic (JInvariantUnlikelyIntersections.C.intermediateFieldInProof_8 t) x → IsAlgebraic (JInvariantUnlikelyIntersections.C.intermediateFieldInProof_8 t) y →
           (minpoly (JInvariantUnlikelyIntersections.C.intermediateFieldInProof_8 t) x).natDegree ≤ m → (minpoly (JInvariantUnlikelyIntersections.C.intermediateFieldInProof_8 t) y).natDegree ≤ m →
-            ¬ IsCMImpl x → DiscriminantCondition N x y → (N : ℝ) ≤ (2 * A * m) ^ zilberPinkHeightsIdentity B) ∧
+            ¬ IsCMImpl x → DiscriminantCondition N x y → (N : ℝ) ≤ (2 * A * m) ^ boundExponent B) ∧
         ∀ x : ℂ, IsAlgebraic (JInvariantUnlikelyIntersections.C.intermediateFieldInProof_8 t) x → (minpoly (JInvariantUnlikelyIntersections.C.intermediateFieldInProof_8 t) x).natDegree ≤ m → IsCMImpl x →
-          DiscriminantCondition_3 ((2 * A * m) ^ zilberPinkHeightsIdentity B) x ∧
-            ∃ N : ℕ, 2 ≤ N ∧ (N : ℝ) ≤ (2 * A * m) ^ zilberPinkHeightsIdentity B ∧ DiscriminantCondition N x x
+          DiscriminantCondition_3 ((2 * A * m) ^ boundExponent B) x ∧
+            ∃ N : ℕ, 2 ≤ N ∧ (N : ℝ) ≤ (2 * A * m) ^ boundExponent B ∧ DiscriminantCondition N x x
 def addSubgroupLam : Prop := IdealMvPolynomialCondition_66 → AlgebraicIndependentIsAlgebraic_2 → SubringConditionCondition ∧ IntermediateFieldIntermediateField_2
 
 end

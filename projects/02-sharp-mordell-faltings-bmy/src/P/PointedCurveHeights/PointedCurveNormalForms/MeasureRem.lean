@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 open HahnSeries (single)
 
 variable {R : Type} [CommRing R]
@@ -347,4 +347,4 @@ theorem measureRem : ArithmeticGenusCondition_3 := by
     fun _ _ hΨ => coeffCondition_47 hΦ hΨ, fun R' _ ρ => coeffConditionIdentity_3 hex hΦ R' ρ,
     fun I he y => idealSingle hΦ I he y⟩⟩⟩
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

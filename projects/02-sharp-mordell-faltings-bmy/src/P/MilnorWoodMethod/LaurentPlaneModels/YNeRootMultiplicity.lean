@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 private theorem cardLeG_6 (g : ℕ) (A : Subalgebra ℂ ℂ[X])
     (hg : Module.rank ℂ (ℂ[X] ⧸ Subalgebra.toSubmodule A) = g) (t : ℂ) (G : Finset ℕ)

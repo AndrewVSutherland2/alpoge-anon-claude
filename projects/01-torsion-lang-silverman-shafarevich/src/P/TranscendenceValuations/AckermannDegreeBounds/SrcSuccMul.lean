@@ -68,7 +68,7 @@ theorem xBoundAddSubgroup (one : SubringPullCondition_2) (phiInProof_2 : MvPower
   exact ((Nat.mul_le_mul_right _ k5).trans (k1Impl.ge.trans (Nat.mul_le_mul_left _ k4))).not_gt
     ((Nat.mul_lt_mul_of_pos_right k3 c.valuePos_26).trans_eq (mul_right_comm _ _ _))
 
-theorem jumpImpl {m : ℕ → ℕ} {δ D M R : ℕ} (h2 : 2 ≤ δ) (h : ∀ j ≤ R, m j ≤ D) (r j : ℕ) (a : D < δ ^ r * m j) (b : j + r * M ≤ R) :
+theorem exists_window_le_mul {m : ℕ → ℕ} {δ D M R : ℕ} (h2 : 2 ≤ δ) (h : ∀ j ≤ R, m j ≤ D) (r j : ℕ) (a : D < δ ^ r * m j) (b : j + r * M ≤ R) :
     ∃ j', j ≤ j' ∧ j' + M ≤ R ∧ m j ≤ m j' ∧ ∀ i ≤ M, m (j' + i) ≤ δ * m j' := by
   induction r generalizing j with
   | zero => rw [pow_zero, one_mul] at a; exact absurd (h j (by omega)) (by omega)
@@ -105,7 +105,7 @@ theorem submoduleCondition_65 : SubmoduleCondition_69 := fun colIdentity matrixO
     rw [pow_add, pow_mul]
     exact Nat.mul_le_mul w ((Nat.pow_le_pow_left (Nat.pow_log_le_self _ c.valuePos_26.ne') L).trans
       (Nat.pow_le_pow_right c.valuePos_26 hL.le))) c.factorialBound)
-  obtain ⟨j, j1Impl, j2Impl, hValuationSubringGtPowerSeries, hPowerSeriesGt⟩ := jumpImpl (R := J) (M := L) h2 (fun j e => c.le j (by omega)) (Nat.log F.d c.D + 1) (L + i)
+  obtain ⟨j, j1Impl, j2Impl, hValuationSubringGtPowerSeries, hPowerSeriesGt⟩ := exists_window_le_mul (R := J) (M := L) h2 (fun j e => c.le j (by omega)) (Nat.log F.d c.D + 1) (L + i)
     ((Nat.lt_pow_succ_log_self h2 _).trans_le (Nat.le_mul_of_pos_right _ (c.pr _).aIdentity)) (by rw [Nat.succ_mul]; omega)
   exact matrixOfId F n J c j (b1Impl.trans normIff) (by omega) (hL ▸ ⟨by omega, by omega, by omega, hPowerSeriesGt⟩)
 

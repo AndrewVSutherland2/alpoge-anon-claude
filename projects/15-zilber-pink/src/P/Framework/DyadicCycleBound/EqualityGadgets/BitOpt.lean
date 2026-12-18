@@ -35,9 +35,9 @@ def inlInProof_11 : ℕ :=
 variable {n} {Γ : RealDepData (Fin z) z}
 lemma monoConditionCard (hn : ∀ k o, MonoCondition Γ c (n k o)) :
     MonoCondition Γ (card (TwoFamGenSymData D IsSymmSubCondition) * (14 * c + 1400 + 2) + (14 * c + 1400)) (evalGtIdentity n bit o) := by
-  refine MonoCondition.productSubmodules fun g => ?_
+  refine MonoCondition.pi fun g => ?_
   have hl := (hn (toAffinePoint_6 g) o).evalEqZero (hn (expIdentity_5 g) o)
-  refine ((hl.evalEqZero (MonoCondition.productSubmodules fun row : Bool => hl.cardGt_12 (fun t => bit ((g, o), t.1))
+  refine ((hl.evalEqZero (MonoCondition.pi fun row : Bool => hl.cardGt_12 (fun t => bit ((g, o), t.1))
     (fun t s b => t.1 < toAffinePoint s ∧ t.2 < elimRow row (encodeBound_2 b))
     subringInProof_459)).mono ?_).congr
     fun ω => rfl
@@ -73,7 +73,7 @@ lemma powerSeriesExpand {lab : R → Option (ℕ × Bool)} {ψ : Bool ⊕ Bool �
           (fun u b => .inr (u, b)) ψ) := by
   obtain ⟨V', hR', hS⟩ := mvPolynomialInProof_2.polynomialIdentity_2 (U := (TwoFamGenSymData D IsSymmSubCondition × X) × Fin 𝒜.z) ok hk hR
     (fun κ => sumMemSubmodule_2 π cl (n · · κ)) _
-    (fun κ a u => matrixInProof_30 (fun s => ψ s (uniformMordellCountSharpEqRoot π cl (n · · κ) a u.1.1 u.1.2 u.2))
+    (fun κ a u => matrixInProof_30 (fun s => ψ s (cellBlock π cl (n · · κ) a u.1.1 u.1.2 u.2))
       (u.2 < toAffinePoint (injectiveInjective (n · · κ) u.1.2 u.1.1)))
     _
     (fun κ a u => by rw [← ok.1]; exact actMatrix (hψ _)) (fun _ _ _ => matrixEqInl_5)
@@ -103,7 +103,7 @@ lemma monoConditionGtSubmodule (A : IsCompactIsOpenCondition 𝒜.W) (o : X) (h�
       fun ω => funext fun w => ?_
     · simp <;> omega
     exact propextExactsEq (by simp [Finset.eq_empty_iff_forall_notMem] <;> rfl)
-  refine (((MonoCondition.productSubmodules fun i : Fin 8 => hμ.cardGt_12 (fun t => bit ((g, o), t.1))
+  refine (((MonoCondition.pi fun i : Fin 8 => hμ.cardGt_12 (fun t => bit ((g, o), t.1))
     (fun t μ b => (t.1 < toAffinePoint (μ g).1 ∧ t.2 < elimRow (!opt μ) (encodeBound_2 b)) ∧
       Fintype.equivFin _ t < Fintype.equivFin _ (j, i))
     subringInProof_459).evalEqZero hμ).evalEqZero
@@ -121,7 +121,7 @@ lemma monoConditionGtSubmodule (A : IsCompactIsOpenCondition 𝒜.W) (o : X) (h�
   rfl
 
 lemma mvPolynomialGtBit {A : IsCompactIsOpenCondition 𝒜.W} {ψ : Bool ⊕ Bool → (Fin 4 → Fin 4 → 𝒜.W) → submoduleInProof_3}
-    (hA : ∀ row s side, 𝒜.RelativeInequalityAt _ (A row s side))
+    (hA : ∀ row s side, 𝒜.Mem _ (A row s side))
     (hψ : ∀ row s x, ψ s x =
       ∑ θ, ∏ side, A row s side (Sum.elim (fun p => x (condSide row side p.1) p.2) θ))
     (hμ : ∀ o, MonoCondition 𝒜.Γ c₁ (evalGtIdentity n bit o)) (hn : ∀ k o ω, n k o ω ≤ K) (hK : 2 * K ≤ 𝒜.z)
@@ -156,7 +156,7 @@ lemma monoConditionGt {μ : X → (R → F) → TwoFamGenSymData D IsSymmSubCond
     MonoCondition 𝒜.Γ (card (isLeftIsRight D IsSymmSubCondition) * (c₁ + 2) + 3 * c₁ + 4) fun ω =>
       valuationLePow π cl (n · · ω) (μ · ω) (op · ω) q p o := by
   rcases q with k | g
-  · refine ((((MonoCondition.productSubmodules fun k' : isLeftIsRight D IsSymmSubCondition => hn k' o).evalEqZero (ho o)).evalEqZero (ho (π k.1.1 o))).map
+  · refine ((((MonoCondition.pi fun k' : isLeftIsRight D IsSymmSubCondition => hn k' o).evalEqZero (ho o)).evalEqZero (ho (π k.1.1 o))).map
       fun x => condInl cl x.1.1 x.1.2 x.2 k p).mono ?_
     omega
   · refine (((hμ o).evalEqZero (ho o)).map fun x => condInProof_4 cl x.1 x.2 g p).mono ?_

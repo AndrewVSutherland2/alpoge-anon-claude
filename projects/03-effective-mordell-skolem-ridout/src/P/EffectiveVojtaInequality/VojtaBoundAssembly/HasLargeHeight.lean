@@ -51,7 +51,7 @@ def ArithmeticGeneratorsCondition : Prop := ∀ (K : Type) [Field K] (X : Counta
 def ValuationIdentityCondition : Prop := ∀ (K ι : Type) [Field K] [Fintype ι] (X : CountableCardCondition K) (z : ι → K), (∀ i, z i ∈ X.Γ) → ∑ i, z i = 0 →
   ∀ p a, (∃ b ≠ a, valuationIdentity (X.val p) (z b) ≤ valuationIdentity (X.val p) (z a)) ∧ ∃ b ≠ a, valuationIdentity (X.val p) (z a) ≤ valuationIdentity (X.val p) (z b)
 
-def HasLargeHeightImpl : Prop := ∀ (K ι : Type) [Field K] [Fintype ι] (X : CountableCardCondition K) (z : ι → K), 2 ≤ card ι → (∀ i, z i ∈ X.Γ) →
+def TwoTermsHaveLargeSize : Prop := ∀ (K ι : Type) [Field K] [Fintype ι] (X : CountableCardCondition K) (z : ι → K), 2 ≤ card ι → (∀ i, z i ∈ X.Γ) →
   ∑ i, z i = 0 → ∃ I : Finset ι, #I = 2 ∧ ∀ i ∈ I, X.computableGt_3 z ≤ (card ι : ℝ) ^ 2 * X.size (z i)
 
 def CardValuationIdentityCondition : Prop := ∀ (K ι : Type) [Field K] [Fintype ι] (X : CountableCardCondition K) (l : ℕ) (z : ι → K), 2 ≤ l →
@@ -113,11 +113,11 @@ def PrimeAlgebraicNumbersPadicAlgClMul : Prop := ∀ (K : Type) [Field K] (X : C
 
 def CardConditionHasLargeHeightCondition_3 : Prop := FrameDerivationCondition_2 → CardCondition_69
 def HasLargeHeightSubmoduleCondition_2 : Prop := CorollariesCondition_43 → WNonnegCondition_3
-def HasLargeHeightSubmoduleCondition : Prop := ValuationIdentityCondition → HasLargeHeightImpl
+def HasLargeHeightSubmoduleCondition : Prop := ValuationIdentityCondition → TwoTermsHaveLargeSize
 def SubmoduleConditionCardCondition_2 : Prop := ValuationIdentityCondition → CardValuationIdentityCondition_2
 def LiftBoundConditionCondition : Prop := CardValuationIdentityCondition → CardValuationIdentityCondition_2 → SubmoduleCondition_12
 def CardConditionHasLargeHeightCondition : Prop := SpaceContinuousOnCondition → CardFilterConditionCondition
-def CardConditionHasLargeHeightCondition_2 : Prop := SpaceContinuousOnCondition → CardCondition_69 → HasLargeHeightImpl → CardFilterConditionCondition_2
+def CardConditionHasLargeHeightCondition_2 : Prop := SpaceContinuousOnCondition → CardCondition_69 → TwoTermsHaveLargeSize → CardFilterConditionCondition_2
 def SubmoduleConditionCardCondition : Prop := SubmoduleCondition_12 → CardFilterConditionCondition → CardFilterConditionCondition_2 → CardFilterConditionCondition_3
 def CardConditionLiftConditionCondition : Prop := SpaceContinuousOnCondition → CardCondition_69 → CardFilterConditionCondition_3 → CardFilterCondition
 def LiftConditionCardConditionCondition : Prop := CardFilterCondition → InjectiveAevalCondition

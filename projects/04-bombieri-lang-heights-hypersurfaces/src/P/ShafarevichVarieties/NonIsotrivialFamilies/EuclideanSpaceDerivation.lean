@@ -65,7 +65,7 @@ def NumberFieldMvPolynomialCondition_5 : Prop := ∀ (n d r p : ℕ) (c : ℝ) (
 
 def MvPolynomialIsHomogeneousCondition_26 : Prop := ∀ (n d p : ℕ) (k E : Type) [Field k] [Algebra k ℂ] [Field E] [Algebra k E]
   (F₀ : MvPolynomial (Fin n) E) (mvPolynomialInProof_1018 : Fin p → MvPolynomial (Fin n) E), 0 < d → F₀.IsHomogeneous d → IsSmoothForm F₀ →
-  (∀ (v : Fin p → E) Y, ∑ a, v a • mvPolynomialInProof_1018 a = arithmeticActionImpl Y F₀ → v = 0) → ∃ T : Set E, T.Finite ∧ ∀ (A : Subalgebra k E)
+  (∀ (v : Fin p → E) Y, ∑ a, v a • mvPolynomialInProof_1018 a = lieAction Y F₀ → v = 0) → ∃ T : Set E, T.Finite ∧ ∀ (A : Subalgebra k E)
     (F : MvPolynomial (Fin n) A) (ξ : Fin p → MvPolynomial (Fin n) A), T ⊆ A → map (A.val : A →+* E) F = F₀ →
     (∀ a, map (A.val : A →+* E) (ξ a) = mvPolynomialInProof_1018 a) → IsSmoothForm F ∧ ∀ (φ : A →ₐ[k] ℂ) (v : Fin p → ℂ),
       ∑ a, v a • map (φ : A →+* ℂ) (ξ a) ∈ tangentImpl (map (φ : A →+* ℂ) F) → v = 0
@@ -82,7 +82,7 @@ def SubalgebraIsFractionRingCondition_2 : Prop := ∀ (k E J : Type) [Field k] [
 def Core : Prop := ∀ (n d p : ℕ) (k E J : Type) [Field k] [Algebra k ℂ] [Field E] [Algebra k E] [Finite J]
   (τ : Fin p → E) (δ : Fin p → Derivation k E E) (F : MvPolynomial (Fin n) E) (h : J → GL (Fin n) E), 3 ≤ d → 0 < p →
   (⊤ : IntermediateField k E).FG → IsTranscendenceBasis k τ → (∀ a b, δ a (τ b) = if a = b then 1 else 0) →
-  F.IsHomogeneous d → IsSmoothForm F → (∀ (D : Derivation k E E) Y, coeffIdentity_6 D F = arithmeticActionImpl Y F → D = 0) →
+  F.IsHomogeneous d → IsSmoothForm F → (∀ (D : Derivation k E E) Y, coeffIdentity_6 D F = lieAction Y F → D = 0) →
     ∃ (m : ℕ) (s : E), 0 < m ∧ s ≠ 0 ∧ ∀ O : ValuationSubring E, Over k O → ∀ i,
       (∃ z : Fin p → E, O.valuation (s * ackMembership τ i) ≤ O.valuation (Matrix.of fun b a => δ a (z b) / z b).det ^ m) ∧
       ∀ j, MvPolynomialSubtypeCondition O (subst (h j).val F) → ∃ α : Fin p → FilterExpCondition_2 n,
@@ -90,7 +90,7 @@ def Core : Prop := ∀ (n d p : ℕ) (k E J : Type) [Field k] [Algebra k ℂ] [F
 
 def AlgebraicIndependentDerivation : Prop := ∀ (n d p : ℕ) (k L J : Type) [Field k] [Algebra k ℂ] [Field L] [Algebra k L] [Finite J]
   (τ : Fin p → L) (F : MvPolynomial (Fin n) L) (h : J → GL (Fin n) L), 3 ≤ d → 0 < p → AlgebraicIndependent k τ →
-  F.IsHomogeneous d → IsSmoothForm F → (∀ (D : Derivation k L L) Y, coeffIdentity_6 D F = arithmeticActionImpl Y F → ∀ a, D (τ a) = 0) →
+  F.IsHomogeneous d → IsSmoothForm F → (∀ (D : Derivation k L L) Y, coeffIdentity_6 D F = lieAction Y F → ∀ a, D (τ a) = 0) →
   (∀ D : Derivation k L L, (∀ a, D (τ a) = 0) → coeffIdentity_6 D F = 0 ∧ ∀ j i i', D ((h j).val i i') = 0) →
     ∃ (m : ℕ) (s : L), 0 < m ∧ s ≠ 0 ∧ ∀ O : ValuationSubring L, Over k O → ∀ i,
       (∃ (z : Fin p → L) (M : Matrix (Fin p) (Fin p) L), O.valuation (s * ackMembership τ i) ≤ O.valuation M.det ^ m ∧

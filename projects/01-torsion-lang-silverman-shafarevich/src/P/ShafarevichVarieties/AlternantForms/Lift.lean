@@ -30,7 +30,7 @@ theorem lift {k A' A : Type} [Field k] [Algebra k ℂ] [CommRing A'] [CommRing A
 
 theorem bound (fl : SmoothHypersurfaces.PairSpaceCondition) (arrGt : IsOpenAnalyticOnNhdCondition_2) (equivPerm : AddSubmonoidEuclideanSpaceCondition_2) : ValuationStrictCondition := by
   intro s N n d a b c θ k A' A ι _ _ _ _ _ _ _ _ _ y e u _ D' D F m hy he hD hF
-  obtain ⟨r, B, constantZeroImpl, h⟩ := fl k A' ι y D' hy
+  obtain ⟨r, B, argumentInProof_141, h⟩ := fl k A' ι y D' hy
   refine ⟨r, √(2 / c) * B, fun φ R R1Impl hR => ?_⟩
   obtain ⟨Φ, h0, h1⟩ := h (φ.comp (IsScalarTower.toAlgHom k A' A)) R R1Impl hR
   obtain ⟨Ψ, rfl, h2⟩ := lift e hD φ Φ isOpen_ball (fun s hs => ⟨(h1 s hs).1, (h1 s hs).2 e u he

@@ -13,7 +13,7 @@ structure HomogeneousStdElimFderivData {N d : ℕ} (f : MvPolynomialIsHomogeneou
   (j M : ℕ)
   θ : MvPolynomialIsHomogeneousAlgebraic ℂ M (d ^ j)
   B : Set (Pt M)
-  H : HomogeneousImpl θ B
+  H : GroupUniformization θ B
   Γ : Set (valuationSubringTotalDegree N M)
   hyp : 1 ≤ j ∧ Std H ∧ IrredElimCondition Γ ∧ (∀ p ∈ Γ, Sum.elim (f.eNNRealIdentity^[j] (p ∘ .inl)) (θ.eNNRealIdentity (p ∘ .inr)) ∈ Γ) ∧ (· ∘ Sum.inr) '' Γ = B ∧ dim Γ = dim ((· ∘ Sum.inl) '' Γ) + 1
 section
@@ -65,10 +65,10 @@ theorem submoduleCondition_43 (ex : NumberFieldHeightCondition) (smImpl : P.AtTo
   intro N d f hd Y y p
   obtain ⟨A, -⟩ := ex
   obtain ⟨G, hG⟩ := finiteTypeEqSpec A N d f Y hd y (smImpl A N d f Y hd y p)
-  obtain ⟨j, st, bi, mvPolynomialIff, on, zilberPinkConjectureEqToL⟩ := G.hyp
+  obtain ⟨j, st, bi, mvPolynomialIff, on, argumentInProof_167⟩ := G.hyp
   obtain ⟨n, Z, o, -⟩ := hG 1 (bi.1.2.1.imp fun _ h => ⟨h, by simp⟩)
   refine or_iff_not_imp_right.2 fun t => submoduleInProof_317 (primeInProof N d f _ hd ((pu N d f Y hd y).1 n).1 G Z o (by_contra fun k => t ?_))
-  exact ⟨n, G.j, G.M, G.θ, G.B, G.H, G.Γ, j, bi, mvPolynomialIff, on, zilberPinkConjectureEqToL, o.2.2.1 ▸ Set.image_mono o.2.1,
+  exact ⟨n, G.j, G.M, G.θ, G.B, G.H, G.Γ, j, bi, mvPolynomialIff, on, argumentInProof_167, o.2.2.1 ▸ Set.image_mono o.2.1,
     fun m hm c e => k (sp _ _ _ _ G.H (hd.trans (Nat.le_self_pow (by omega) d)) st _ o.2.2.2.2.1 m hm c e)⟩
 
 end ErgodicHeights.addSubgroupInProof_2

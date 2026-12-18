@@ -11,8 +11,8 @@ public import P.GaloisPrimeEstimates.DepthProfiles.IoiLeMvPolynomial
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory
-open ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory
+open ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 namespace MeasurableSumUnivUniqueTheory
@@ -93,11 +93,11 @@ theorem logFam {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTend
     (hm : (5 * m : ℝ) + 4 ≤ sc.T ^ (1 / 1000 : ℝ)) (i₀ kl hMap : ℕ) {N₁ : ℕ} [NeZero N₁]
     (IsWeightedHomogeneousSingleCondition_2 : ∀ α : Unit × Fin (m + 1), w.AtTopMeasureCondition sc N₁ (CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl hMap ((0 : Fin 1), α.2)))
     (hN : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * N₁) (hGLeLamIdentity : Real.log N₁ ≤ sc.T ^ (1 / 1000 : ℝ)) :
-    ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (IsWeightedHomogeneousSingleCondition_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+    ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (IsWeightedHomogeneousSingleCondition_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
       (fun P E => if h : 7 ≤ (P : ℕ) then ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h) sc.n
         (fun i => (5 * m : ℝ≥0) • CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl hMap ((0 : Fin 1), i)) (fun o i => E o ((), i)) else 0)
       (ResidueFamilyEstimates.oneInProof sc 6) ∧
-    FamilyOperations.RationalPointInProof (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (IsWeightedHomogeneousSingleCondition_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (sc.G ^ 4) (sc.G ^ 30) (1 / sc.T) := by
+    FamilyOperations.RationalPointInProof (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (IsWeightedHomogeneousSingleCondition_2 α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (sc.G ^ 4) (sc.G ^ 30) (1 / sc.T) := by
   have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   have hc' : ((5 * m : ℝ≥0) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by push_cast; linarith
   have hnm : (Fintype.card (Unit × Fin (m + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
@@ -134,4 +134,4 @@ theorem logFam {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTend
   rw [key]
   exact h E hE hMulEqJ
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory

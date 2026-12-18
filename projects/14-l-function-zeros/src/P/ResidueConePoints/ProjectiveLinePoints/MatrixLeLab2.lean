@@ -12,7 +12,7 @@ import P.RationalPointApproximation.FamilyResidueBounds.PowBound
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -163,7 +163,7 @@ theorem matrixLeLab (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20 i
       linarith only [this, hexc, h0, hCardEqBy_75]
   obtain ⟨P, errInProof_14, ⟨⟨hinj, distPolynomialIdentity⟩, naturalInProof_71⟩, hCore_32⟩ :=
     TotalDegreeRegularCondition.EvalGtNcardCondition.exists ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt ω hI.hInjectiveGt hUnivIdentity_9) hcol)
-      (ZeroFreeHalfPlane.Field.QuantitativeImpl.primesOnePoint w ω hI.hω E₁).2) hSmoothHypersurfacesEqIdx
+      (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.primesOnePoint w ω hI.hω E₁).2) hSmoothHypersurfacesEqIdx
   obtain ⟨optionInProof_2, idealSpan_49⟩ := hI.submoduleZMod_7 P errInProof_14
   have hLeTransIdentity_2 : 0 ≤ e₁ := le_trans dist_nonneg (distPolynomialIdentity ⟨0, by omega⟩ (Finset.mem_univ _) optionInProof_2 idealSpan_49)
   have hSphereMembership := IsGaloisHouseTheory.inrBound_3 hI h3 errInProof_14 optionInProof_2 idealSpan_49 hinj (fun v => distPolynomialIdentity v (Finset.mem_univ _) optionInProof_2 idealSpan_49) u
@@ -213,4 +213,4 @@ theorem matrixLeLab (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_20 i
   refine ⟨y, hyI, distInProof_13, ?_⟩
   linarith only [hG, hA, hRangeIoiIdentity, hMulEqJ, hMulLeT_2]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

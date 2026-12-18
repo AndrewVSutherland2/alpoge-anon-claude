@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondit
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory.PowRpowInvNatCastOneLeRpowTheory
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory.PowRpowInvNatCastOneLeRpowTheory
 
 open ZeroFreeHalfPlane
 
@@ -100,6 +100,6 @@ theorem logBound_341 {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEs
     _ = q' * 3 ^ r * (r + 1) * T ^ 10 := by ring
     _ ≤ q := hq
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory.PowRpowInvNatCastOneLeRpowTheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory.PowRpowInvNatCastOneLeRpowTheory
 
 end

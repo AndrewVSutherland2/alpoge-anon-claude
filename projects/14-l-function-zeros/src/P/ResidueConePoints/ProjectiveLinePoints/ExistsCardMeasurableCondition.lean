@@ -29,12 +29,12 @@ theorem existsCardMeasurableCondition (hH : NeZeroMeasurableConditionCondition) 
     ∀ (matrixInProof_19 : ℝ), g.β ≤ matrixInProof_19 → matrixInProof_19 ≤ g.β * sc.T ^ 2 →
     ∀ (N : ℕ) [NeZero N] (carrierInProof_13 carrierInProof_14 : Type) [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
       (X : MixedSampleSpace → ZMod N) (T₀ : MixedSampleSpace → carrierInProof_13) (T₁ : MixedSampleSpace → carrierInProof_14), IsUniformLocal (fun ω => (X ω, T₀ ω, T₁ ω)) →
-    ∀ (AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ) [∀ β, NeZero (AlgebraicNumbersImpl β)] (U : ∀ β, MixedSampleSpace → ZMod (AlgebraicNumbersImpl β)),
+    ∀ (argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ) [∀ β, NeZero (argumentInProof_130 β)] (U : ∀ β, MixedSampleSpace → ZMod (argumentInProof_130 β)),
       (∀ β, IsUniformLocal (U β)) → (∀ a, IsDeterminedBy (U (.inl a)) T₀) → (∀ b, IsDeterminedBy (U (.inr b)) T₁) →
-      (∀ β, sc.Y ^ sc.n * (g.β * sc.T) ^ c' ≤ AlgebraicNumbersImpl β ∧ (AlgebraicNumbersImpl β : ℝ) ≤ Real.exp sc.T) →
+      (∀ β, sc.Y ^ sc.n * (g.β * sc.T) ^ c' ≤ argumentInProof_130 β ∧ (argumentInProof_130 β : ℝ) ≤ Real.exp sc.T) →
       (∀ P ∈ sc.ω.S, ∃ E : σ₀ ⊕ σ₁ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (fun ω β => E β ω) ∧
         ∀ β, eventProbability (fun ω => E β ω ≠ submoduleInProof_2 _ (lieLeNorm (U β)) ω) ≤ sc.τ / 4) →
-      (AlgebraicNumbersImpl (.inr j) : ℝ) * sc.T ^ c' ≤ N → (N : ℝ) ≤ Real.exp sc.T →
+      (argumentInProof_130 (.inr j) : ℝ) * sc.T ^ c' ≤ N → (N : ℝ) ≤ Real.exp sc.T →
     ∀ (k : ℕ), (k : ℝ) ≤ sc.T ^ 61 →
     ∀ v : ℤ, 0 ≤ v → v ≤ k + 2 →
     ∃ z : w.A.M.F, w.A.IsFiniteStepGenerated z ∧ IsIntegerStepWithin z (⌈2 * matrixInProof_19 * sc.T ^ 4⌉₊ + 4) ∧ w.d.D z ≤ (g.β * sc.T) ^ c' ∧
@@ -46,7 +46,7 @@ theorem existsCardMeasurableCondition (hH : NeZeroMeasurableConditionCondition) 
   obtain ⟨cH, hCLeH⟩ := hH 200
   refine ⟨3 * cH + 1000, by omega, ?_⟩
   intro w sc g invLeInv σ₀ σ₁ _ _ _ _ j hcard a hst topInProof_65 hle matrixInProof_19 hMatrixNeNe hDivisorsImageIdentity_4 N _ carrierInProof_13 carrierInProof_14 _ _ _ _ X T₀ T₁ hNormLeT
-    AlgebraicNumbersImpl _ U hU hU0Impl extInProof hQb hEx polynomialCondition_12 hExpEqLtOfLtOfLe k hk v hv0Impl zMod_270
+    argumentInProof_130 _ U hU hU0Impl extInProof hQb hEx polynomialCondition_12 hExpEqLtOfLtOfLe k hk v hv0Impl zMod_270
   have hMonoIdentity_15 : SubringOrderExponentTestData cH sc g sc.T := (ParWidthFactorialBoundTestData.mono (by omega) invLeInv).2
   obtain ⟨⟨he, -⟩, -, -, hPowBound_72, hlo, hΛ, -, -, -⟩ := invLeInv
   have hT := sc.tEqLeSelfPowLe
@@ -87,11 +87,11 @@ theorem existsCardMeasurableCondition (hH : NeZeroMeasurableConditionCondition) 
       linarith
   let V : MixedSampleSpace → ℤ := fun ω => v * lieLeNorm (U (.inr j)) ω
   let X' : MixedSampleSpace → ZMod N := mvPolynomialPolynomial_2 X V
-  let q : Option (σ₀ ⊕ σ₁) → ℕ := fun α => α.elim N AlgebraicNumbersImpl
+  let q : Option (σ₀ ⊕ σ₁) → ℕ := fun α => α.elim N argumentInProof_130
   have hq : ∀ α, NeZero (q α) := fun α => by
     cases α with
     | none => exact (inferInstance : NeZero N)
-    | some β => exact (inferInstance : NeZero (AlgebraicNumbersImpl β))
+    | some β => exact (inferInstance : NeZero (argumentInProof_130 β))
   let Z : ∀ α, MixedSampleSpace → ZMod (q α) := fun α =>
     Option.rec (motive := fun α => MixedSampleSpace → ZMod (q α)) X' (fun β => U β) α
   obtain ⟨hXLeExp, hTT, hIndepEqIndepIff_2⟩ := (indepIff (E := X) (E' := pairVariables T₀ T₁)).mp hNormLeT
@@ -109,8 +109,8 @@ theorem existsCardMeasurableCondition (hH : NeZeroMeasurableConditionCondition) 
     cases α with
     | none => exact hX'.1
     | some β => exact hU β
-  have hAlgebraicNumbersEqBy : (AlgebraicNumbersImpl (.inr j) : ℝ) ≤ N := by
-    have : (AlgebraicNumbersImpl (.inr j) : ℝ) ≤ AlgebraicNumbersImpl (.inr j) * sc.T ^ (3 * cH + 1000) :=
+  have hAlgebraicNumbersEqBy : (argumentInProof_130 (.inr j) : ℝ) ≤ N := by
+    have : (argumentInProof_130 (.inr j) : ℝ) ≤ argumentInProof_130 (.inr j) * sc.T ^ (3 * cH + 1000) :=
       le_mul_of_one_le_right (by positivity) (one_le_pow₀ coefficientNormInProof)
     linarith
   have hAlgebraicNumbersIdentity_2 : ∀ α, sc.Y ^ sc.n * (g.β * sc.T) ^ cH ≤ (q α : ℝ) := fun α => by
@@ -189,8 +189,8 @@ theorem existsCardMeasurableCondition (hH : NeZeroMeasurableConditionCondition) 
     refine le_trans (mul_le_mul_of_nonneg_left (submoduleLePow_9 hT hAddBound_15 hLeTransIdentity_12 hcard (one_le_pow₀ coefficientNormInProof)) hMatrixNonneg_3) ?_
     exact matrixLePow_15 hT hAddBound_15 hMatrixNonneg_3 hDivisorsImageIdentity_4
   ·
-    have hVbImpl : ∀ o, |((V o : ℤ) : ℝ)| ≤ ((k : ℝ) + 2) * AlgebraicNumbersImpl (.inr j) := fun o => by
-      have h1 : ((U (.inr j) o).val : ℝ) ≤ AlgebraicNumbersImpl (.inr j) := by exact_mod_cast (ZMod.val_lt _).le
+    have hVbImpl : ∀ o, |((V o : ℤ) : ℝ)| ≤ ((k : ℝ) + 2) * argumentInProof_130 (.inr j) := fun o => by
+      have h1 : ((U (.inr j) o).val : ℝ) ≤ argumentInProof_130 (.inr j) := by exact_mod_cast (ZMod.val_lt _).le
       have hv' : (v : ℝ) ≤ k + 2 := by exact_mod_cast zMod_270
       have hSymIdentity_2 : (0 : ℝ) ≤ v := by exact_mod_cast hv0Impl
       have h0 : (0 : ℝ) ≤ v * ((U (.inr j) o).val : ℝ) := mul_nonneg hSymIdentity_2 (Nat.cast_nonneg _)
@@ -199,7 +199,7 @@ theorem existsCardMeasurableCondition (hH : NeZeroMeasurableConditionCondition) 
       rw [abs_of_nonneg h0]
       exact mul_le_mul hv' h1 (Nat.cast_nonneg _) (by positivity)
     have hw := submoduleZModLePow hXLeExp indepInProof_41 hVbImpl
-    have hw' := algebraicNumbersLePow hT hLeTransIdentity_18 hk (by exact_mod_cast (NeZero.pos (AlgebraicNumbersImpl (.inr j)))) polynomialCondition_12
+    have hw' := algebraicNumbersLePow hT hLeTransIdentity_18 hk (by exact_mod_cast (NeZero.pos (argumentInProof_130 (.inr j)))) polynomialCondition_12
     have hsum := addLePow_14 hT sc.valuePos_2.le hPowEqValuePos (le_trans hw hw')
     refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono _ hTrdegIdentity hsh (fun P _ hQ E hE => ?_)
     let E'' := submoduleZMod_3 E none (some (.inr j)) (v : ZMod ((P : ℕ) ^ sc.n))

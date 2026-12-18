@@ -37,23 +37,23 @@ def cardMvPolynomial_2 (I : Fin k → 𝓗.E) : MvPolynomial (Base 𝒞 τ) ℤ 
   (Matrix.of fun a b => Sum.elim (elimMatrix_2 (mvPolynomialBase 𝓗 a₀ E₀) col σ) (fun i => toAffinePoint_8 𝓗 E₀ (I i)) a
     (σ b)).det
 
-abbrev VariantsImpl (𝓗 : ConeFintypeDecEqLabelData 𝒞 g) (k : ℕ) : Type :=
+abbrev AuxVarIndex (𝓗 : ConeFintypeDecEqLabelData 𝒞 g) (k : ℕ) : Type :=
   (Fin (g - k) × Fin g) ⊕ (Fin k → 𝓗.E) ⊕ ((Fin g → 𝓗.E) × 𝒞.Φ) ⊕ 𝒞.θ ⊕ Unit
 
-def variantsMvPolynomial : VariantsImpl 𝓗 k → MvPolynomial (Base 𝒞 τ) ℤ
+def variantsMvPolynomial : AuxVarIndex 𝓗 k → MvPolynomial (Base 𝒞 τ) ℤ
   | .inl (i, j) => elimMatrix_2 (mvPolynomialBase 𝓗 a₀ E₀) col σ i j
   | .inr (.inl I) => rename Sum.inl (𝓗.D E₀) * cardMvPolynomial_2 𝓗 a₀ E₀ col σ I
   | .inr (.inr (.inl q)) => rename Sum.inl (𝓗.D q.1 * 𝒞.W q.2 ^ (g - k))
   | .inr (.inr (.inr _)) => 1
 
-def variantsMvPolynomial_2 : VariantsImpl 𝓗 k → MvPolynomial (Base 𝒞 τ) ℤ
+def variantsMvPolynomial_2 : AuxVarIndex 𝓗 k → MvPolynomial (Base 𝒞 τ) ℤ
   | .inl _ => mvPolynomialBase_3 𝓗 a₀ E₀ col σ
   | .inr (.inl _) => mvPolynomialBase_3 𝓗 a₀ E₀ col σ ^ (g - k) * rename Sum.inl (𝓗.D E₀) ^ k
   | .inr (.inr (.inl _)) => 1
   | .inr (.inr (.inr (.inl c))) => rename (fun o : Option τ => .inl (.inl (o.elim c T))) (pderiv none (idealInProof_3 c))
   | .inr (.inr (.inr (.inr _))) => rename Sum.inl (𝓗.U α * 𝒞.W f * 𝓗.D E₀)
 
-def baseVariants {K : Type} [Field K] (w₀ : Base 𝒞 τ → K) : Base 𝒞 τ ⊕ VariantsImpl 𝓗 k → K :=
+def baseVariants {K : Type} [Field K] (w₀ : Base 𝒞 τ → K) : Base 𝒞 τ ⊕ AuxVarIndex 𝓗 k → K :=
   Sum.elim w₀ fun j =>
     aeval w₀ (variantsMvPolynomial 𝓗 a₀ E₀ col σ j) / aeval w₀ (variantsMvPolynomial_2 𝓗 a₀ E₀ col σ T idealInProof_3 α f j)
 

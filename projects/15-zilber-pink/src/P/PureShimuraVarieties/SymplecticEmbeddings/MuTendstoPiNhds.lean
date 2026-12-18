@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.Den
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings.FactPrimeTwoIntroLeftTheory
-open Matrix BinaryPolynomialImpl Filter Topology IntermediateField
+open Matrix MatrixLieAlgebras Filter Topology IntermediateField
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity derivationInProof)
 
 section

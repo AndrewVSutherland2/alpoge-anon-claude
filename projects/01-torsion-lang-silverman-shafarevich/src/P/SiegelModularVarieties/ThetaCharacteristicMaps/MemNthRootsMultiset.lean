@@ -8,9 +8,9 @@ set_option autoImplicit false
 
 noncomputable section
 namespace SiegelModularVarieties.N
-open SiegelModularVarieties.SchemeSettingImpl Arithmetic.AbelianHeights Matrix Complex MvPolynomial
+open SiegelModularVarieties.ThetaCharacteristicMaps Arithmetic.AbelianHeights Matrix Complex MvPolynomial
 
-theorem submoduleInProof_346 {ι : Type} {s : ℕ} {P : MvPolynomial ι ℤ} (h : SpecialLinearGroupData.BoundedDegreeImpl s P) : IntegralClosureBounds.submoduleInProof_10 P s (2 ^ s) := by
+theorem submoduleInProof_346 {ι : Type} {s : ℕ} {P : MvPolynomial ι ℤ} (h : SpecialLinearGroupData.Bounded s P) : IntegralClosureBounds.submoduleInProof_10 P s (2 ^ s) := by
   intro t ρ hρ ht
   have h2 : ((∑ a ∈ P.support, (P.coeff a).natAbs : ℕ) : ℝ) ≤ 2 ^ s := by exact_mod_cast h.2
   rw [aeval_def, eval₂_eq]

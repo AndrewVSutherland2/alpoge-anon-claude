@@ -359,7 +359,7 @@ theorem arithmeticLeRfl_2 (resInProof_18 : SubringSubmoduleCondition) (resInProo
     simp only [MvPolynomialReflMoveIntegerCases.name, hc₁ i hi]
     exact Finset.mem_image.2 ⟨⟨i, hi⟩, Finset.mem_univ _, rfl⟩
   set Z := fun ω (i : Fin n) => c₁.X i ω
-  have hZImpl : Loc Z := (ExportDependsOnTheory.locSubmoduleSize I₁).rootSharpMordellConjecture (nameCoordGt mem₁)
+  have hZImpl : Loc Z := (ExportDependsOnTheory.locSubmoduleSize I₁).of_isDeterminedBy (nameCoordGt mem₁)
   have hH : H Z ≤ sumIffAeval s ^ 2 / 400 := by
     refine (Ultralimits.NatCastModDivLtOfLtMulTheory.logBound_28 hZImpl).trans ?_
     have hQ : (Fintype.card (∀ i : Fin n, ZMod (size n s i)) : ℝ) ≤ (size n s 0 : ℝ) ^ n := by

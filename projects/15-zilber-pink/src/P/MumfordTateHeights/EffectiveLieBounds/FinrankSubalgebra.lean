@@ -50,7 +50,7 @@ set_option linter.deprecated false
 namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix Complex SiegelModularVarieties
 open OptimalSubvarieties.ThetaValueBounds (valuationLePow Ext)
-open OptimalSubvarieties.PolynomialBounds (IBImpl aevalIdentity_14 matrixInProof_208 cardFactorial ofRealEqOne MvPolynomialTotalDegreeCondition_2 SmoothHypersurfacesImpl)
+open OptimalSubvarieties.PolynomialBounds (IBImpl aevalIdentity_14 matrixInProof_208 cardFactorial ofRealEqOne MvPolynomialTotalDegreeCondition_2 IntCoeffBounded)
 variable {g r : ℕ}
 theorem powGt_93 {c e : ℕ} {f : ℕ → ℕ} (h : MonoPowLePowRightCondition e f) (k : c + 2 ≤ e) (n : ℕ) : MonoPowLePowRightCondition (3 ^ n * e) fun N => (F c)^[n] (f N) := by
   induction n with
@@ -145,10 +145,10 @@ set_option linter.deprecated false
 namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix Complex SiegelModularVarieties
 open OptimalSubvarieties.ThetaValueBounds (valuationLePow Ext)
-open OptimalSubvarieties.PolynomialBounds (IBImpl aevalIdentity_14 matrixInProof_208 cardFactorial ofRealEqOne MvPolynomialTotalDegreeCondition_2 SmoothHypersurfacesImpl)
+open OptimalSubvarieties.PolynomialBounds (IBImpl aevalIdentity_14 matrixInProof_208 cardFactorial ofRealEqOne MvPolynomialTotalDegreeCondition_2 IntCoeffBounded)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
-theorem symplecticGroupMembership_17 (fr : MumfordTateBounds.Frame) (fractionRingAlgebraMap : submoduleInProof_154) (g R₀ : ℕ) (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg : g ≤ R₀) : ∃ f, MonoPowLePowRightCondition (SiegelOptimalBounds.E 4 R₀) f ∧ ∀ α ∈ symplecticGroup (Fin g) ℚ, ∀ D, MvPolynomialIsHomogeneousCondition_2 D α →
+theorem symplecticGroupMembership_17 (fr : MumfordTateBounds.Frame) (fractionRingAlgebraMap : submoduleInProof_154) (g R₀ : ℕ) (hR : SiegelOptimalBounds.IsLarge R₀) (hg : g ≤ R₀) : ∃ f, MonoPowLePowRightCondition (SiegelOptimalBounds.E 4 R₀) f ∧ ∀ α ∈ symplecticGroup (Fin g) ℚ, ∀ D, MvPolynomialIsHomogeneousCondition_2 D α →
     ∃ γ : submoduleAddSubmonoid g, Bd (f D) (derivationInProof γ.1 * α) := by
   obtain ⟨c₀, b0Impl, c0, red⟩ := fractionRingAlgebraMap g R₀ hR hg
   obtain ⟨c, b1Impl, hc, s4Impl⟩ := cardFactorial_3 g c₀ c0 _ (hR.E 1) (SiegelOptimalBounds.cardLeMinpoly 1 hg) b0Impl
@@ -307,7 +307,7 @@ set_option linter.deprecated false
 namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix Complex SiegelModularVarieties
 open OptimalSubvarieties.ThetaValueBounds (valuationLePow Ext)
-open OptimalSubvarieties.PolynomialBounds (IBImpl aevalIdentity_14 matrixInProof_208 cardFactorial ofRealEqOne MvPolynomialTotalDegreeCondition_2 SmoothHypersurfacesImpl)
+open OptimalSubvarieties.PolynomialBounds (IBImpl aevalIdentity_14 matrixInProof_208 cardFactorial ofRealEqOne MvPolynomialTotalDegreeCondition_2 IntCoeffBounded)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 theorem toSubmoduleCard {𝔰 : Lie g} (h : ∀ A, A ∈ 𝔰 ↔ SubringIsHomogeneousOneData A) :
@@ -319,7 +319,7 @@ theorem toSubmoduleCard {𝔰 : Lie g} (h : ∀ A, A ∈ 𝔰 ↔ SubringIsHomog
     exact PolynomialBounds.iffMatrixMono.2 fun i j => PolynomialBounds.iffMatrixMono.1 (((PolynomialBounds.singleInProof_9 i j).algebraicIndependentEqZero.mul matrixOneApply).add (matrixOneApply.mul (PolynomialBounds.singleInProof_9 i j))) x y
   · rintro k _ ⟨x, y, rfl⟩
     exact congrFun (congrFun k x) y
-theorem existsHcCardFactorial (fr : MumfordTateBounds.Frame) (g r : ℕ) {c₀ : ℝ} (c0 : 0 < c₀) (R₀ : ℕ) (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg : g ≤ R₀) (hr : r ≤ R₀)
+theorem existsHcCardFactorial (fr : MumfordTateBounds.Frame) (g r : ℕ) {c₀ : ℝ} (c0 : 0 < c₀) (R₀ : ℕ) (hR : SiegelOptimalBounds.IsLarge R₀) (hg : g ≤ R₀) (hr : r ≤ R₀)
     (b0Impl : c₀⁻¹ ≤ SiegelOptimalBounds.E 1 R₀) : ∃ f, MonoPowLePowRightCondition (SiegelOptimalBounds.E 10 R₀) f ∧ ∀ τ : Pt g, MatrixIsSymmHermiteHermiteData c₀ τ →
     ∀ D P, SubalgebraEndMatrixCondition (r := r) τ D P → ∀ i j, |P i j| ≤ (f D : ℕ) := by
   obtain ⟨c', b1Impl, hc', s4Impl⟩ := cardFactorial_3 g c₀ c0 _ (hR.E 1) (SiegelOptimalBounds.cardLeMinpoly 1 hg) b0Impl
@@ -422,7 +422,7 @@ namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix SiegelModularVarieties
 open OptimalSubvarieties.ThetaValueBounds (valuationLePow)
 variable {ι k : Type} [Fintype ι] [Fintype k] [DecidableEq k]
-theorem cardFactorial_13 (l1 : coefficientNormImpl) : ContainsSpecialLinearSubmodule_6 := fun g r R₀ hR hg hr => by
+theorem cardFactorial_13 (l1 : ComplexStructureFacts) : ContainsSpecialLinearSubmodule_6 := fun g r R₀ hR hg hr => by
   classical
   obtain ⟨n, hn⟩ : ∃ n, Fintype.card (idealMvPowerSeries_2 g × Fin r) = n := ⟨_, rfl⟩
   refine ⟨(n.factorial + (n + (n + 1 + 1)) * n) * 2, by rw [← hn]; exact (SiegelOptimalBounds.polynomialIdentity_2 (k := 0) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.primrecGtFactorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12))), fun τ hτ B Y hB hJImpl => ?_⟩

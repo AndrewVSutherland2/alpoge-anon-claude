@@ -33,10 +33,10 @@ lemma mulLeCard_2 {γ L k k' : ℕ} (hValuePos_30 : 0 < γ) (hLNonneg : 0 < L) (
     rw [Nat.le_div_iff_mul_le hValuePos_30, two_mul, pow_add, mul_right_comm]; gcongr
   have h2 := Nat.mul_div_le (2 ^ (2 * k')) γ
   have h3 := Nat.lt_mul_div_succ (2 ^ (2 * k')) hValuePos_30
-  have constantZeroImpl : 0 < 2 ^ (2 * k') / γ := lt_of_lt_of_le (by positivity) h1
+  have argumentInProof_141 : 0 < 2 ^ (2 * k') / γ := lt_of_lt_of_le (by positivity) h1
   generalize 2 ^ (2 * k') / γ = B at *
   have h4 : 2 ^ (2 * k') ≤ 2 * (γ * B) := by nlinarith
-  refine ⟨B, _, constantZeroImpl, by positivity, h1, h2, e, ?_, e ▸ Nat.mul_le_mul_left _ h2⟩
+  refine ⟨B, _, argumentInProof_141, by positivity, h1, h2, e, ?_, e ▸ Nat.mul_le_mul_left _ h2⟩
   have := Nat.mul_le_mul_left (2 ^ (2 * (k - k') + 3)) h4
   rw [e, mul_left_comm] at this
   omega
@@ -84,7 +84,7 @@ lemma existsLogCard (H : ValFrameCondition_2 x c c₂ C) (H' : SecNilIsNilpotent
   obtain ⟨β, hβ⟩ : ∃ β, β = x ^ l * w₀ := ⟨_, rfl⟩
   rw [← hβ] at hΛ leMulOfPosLeft_2 hPowEqLeMulOfPosLeft_3
   have hValuePos_27 : 0 < β := by omega
-  obtain ⟨B, G, constantZeroImpl, EvalEvalCondition, g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog⟩ := mulLeCard_2 (by positivity) hLNonneg
+  obtain ⟨B, G, argumentInProof_141, EvalEvalCondition, g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog⟩ := mulLeCard_2 (by positivity) hLNonneg
     (leMulOfPosLeft_2.trans (Nat.pow_le_pow_right two_pos hLeDivIffMulLeIdentity)) k3
   obtain ⟨g, hg⟩ : ∃ g, g = c₂ ^ r * G * (2 * B) * β := ⟨_, rfl⟩
   rw [show G * (4 * β * c₂ ^ r * B) = 2 * g by rw [hg]; ring] at subgroupInProof_2 decayLog
@@ -158,7 +158,7 @@ lemma existsLogCard (H : ValFrameCondition_2 x c c₂ C) (H' : SecNilIsNilpotent
     (by rw [e2]; exact v3.trans (v1.trans (Nat.mul_le_mul_left _ b2Impl))) (e2 ▸ R1Impl) (by omega) (e3Impl ▸ hMulEqMulLeMulLeft)
   rw [e3Impl] at BtImpl
   rw [← hb, show c₂ ^ r * (W * L * G) = W * (L * (c₂ ^ r * G)) by ring] at BsImpl
-  have endInProof := frameInProof_60 (N := 2 ^ (2 * k)) (s := 2 * 10 ^ 8 * R) (a := 10 * R) (by positivity) hValuePos_27 constantZeroImpl
+  have endInProof := frameInProof_60 (N := 2 ^ (2 * k)) (s := 2 * 10 ^ 8 * R) (a := 10 * R) (by positivity) hValuePos_27 argumentInProof_141
     (by have : 2 * (c₂ ^ r * G * B * β) = g := by rw [hg]; ring
         omega) l1 b1Impl (by omega) (le_trans (by omega) (Nat.pow_le_pow_right two_pos (show 2 * k' ≤ 4 * k' by omega)))
     (by omega)

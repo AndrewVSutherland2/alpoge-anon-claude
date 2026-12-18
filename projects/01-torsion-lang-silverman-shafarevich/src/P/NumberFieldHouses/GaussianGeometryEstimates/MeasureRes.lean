@@ -39,12 +39,12 @@ theorem primesCastNonneg (l1 : PrimesSupportMonomialCondition_4) : SupportMonomi
   · calc ∑ τ ∈ s, dist (A.resInProof ⟨P, τ⟩ (y ⊞₂ z)) (A.resInProof ⟨P, τ⟩ y ⊞₂ A.resInProof ⟨P, τ⟩ z) ^ 2
         ≤ ∑ τ ∈ s, 4 * R * measureRes A ⟨P, τ⟩ y z := Finset.sum_le_sum fun τ _ => (distLeMeasureRes A ⟨P, τ⟩ hy hz).1
       _ = 4 * R * ∑ τ ∈ s, measureRes A ⟨P, τ⟩ y z := (Finset.mul_sum _ _ _).symm
-      _ ≤ 4 * R * (A.dim * (2 * A.B.scalarColumnImage P y z)) := mul_le_mul_of_nonneg_left (hPrimesIdentity_3 P s) (by positivity)
-      _ = A.dim * (8 * R * A.B.scalarColumnImage P y z) := by ring
+      _ ≤ 4 * R * (A.dim * (2 * A.B.localBoxSumDefect P y z)) := mul_le_mul_of_nonneg_left (hPrimesIdentity_3 P s) (by positivity)
+      _ = A.dim * (8 * R * A.B.localBoxSumDefect P y z) := by ring
   · calc ∑ τ ∈ s, (conePairing (A.resInProof ⟨P, τ⟩ y) (A.resInProof ⟨P, τ⟩ z) - conePairing y z)
         ≤ ∑ τ ∈ s, 2 * R * measureRes A ⟨P, τ⟩ y z := Finset.sum_le_sum fun τ _ => (distLeMeasureRes A ⟨P, τ⟩ hy hz).2
       _ = 2 * R * ∑ τ ∈ s, measureRes A ⟨P, τ⟩ y z := (Finset.mul_sum _ _ _).symm
-      _ ≤ 2 * R * (A.dim * (2 * A.B.scalarColumnImage P y z)) := mul_le_mul_of_nonneg_left (hPrimesIdentity_3 P s) (by positivity)
-      _ = A.dim * (4 * R * A.B.scalarColumnImage P y z) := by ring
+      _ ≤ 2 * R * (A.dim * (2 * A.B.localBoxSumDefect P y z)) := mul_le_mul_of_nonneg_left (hPrimesIdentity_3 P s) (by positivity)
+      _ = A.dim * (4 * R * A.B.localBoxSumDefect P y z) := by ring
 
 end Arithmetic.AllDegreesForm.GaussianGeometryEstimates.Box

@@ -27,7 +27,7 @@ private lemma mulIdentity_1397 {p : ℕ} [Fact p.Prime] (hp : 3 ≤ p)
   have e11 := congrFun (congrFun h 1) 1
   simp only [Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] at mulIdentity_22 hPermIdentity subNeZero e11
   rw [Matrix.det_fin_two] at hP
-  have statement_eq_proof_type : ε₂ = ε₁ → ε₁ ≠ 0 → P 1 0 = 0 ∧ P 0 0 * n₁ = P 1 1 * n₂ := by
+  have argumentInProof_159 : ε₂ = ε₁ → ε₁ ≠ 0 → P 1 0 = 0 ∧ P 0 0 * n₁ = P 1 1 * n₂ := by
     intro hLe_73 hε0
     rw [hLe_73] at hPermIdentity e11
     have h10Impl : P 1 0 = 0 := by
@@ -58,10 +58,10 @@ private lemma mulIdentity_1397 {p : ℕ} [Fact p.Prime] (hp : 3 ≤ p)
     rw [hGcdDvdLeftIdentity, hMulLeMulOfNonnegLeftIdentity_4, hGcdDvdRightIdentity]
     ring
   rcases hε₁ with rfl | rfl <;> rcases hε₂ with rfl | rfl
-  · exact statement_eq_proof_type rfl one_ne_zero
+  · exact argumentInProof_159 rfl one_ne_zero
   · exact (topInProof rfl (by ring)).elim
   · exact (topInProof (by ring) (by ring)).elim
-  · exact statement_eq_proof_type rfl (neg_ne_zero.2 one_ne_zero)
+  · exact argumentInProof_159 rfl (neg_ne_zero.2 one_ne_zero)
 
 private lemma mulIdentityMatrixEq_4 {p : ℕ} [Fact p.Prime]
     {A : Matrix (Fin 2) (Fin 2) (ZMod p)} {ε r c : ZMod p} (hε : ε ≠ 0) (hr : r ≠ 0)

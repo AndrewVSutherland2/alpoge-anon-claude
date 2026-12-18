@@ -35,12 +35,12 @@ theorem selSubDep (cn : ClosureIsPreconnectedCondition) (inj : ValuationSubringA
   have cm : ∀ d f, (w.comap (T.ext (T.ρ d).toRingEquiv).toRingHom).valuation (T.ι f) < 1 ↔ w.valuation (T.ι (T.ρ d f)) < 1 := fun d f =>
     (comapIffValuation_8 _ _ _).trans (by rw [show (T.ext (T.ρ d).toRingEquiv).toRingHom (T.ι f) = T.ι (T.ρ d f) from isFractionRingRingEquivOfRingEquivEq _ _])
   obtain ⟨Q, _, hQ⟩ := W.1.cenImpl A'
-  choose R R1Impl R2Impl using fun i => (W.1.comapSubmodule (mul_mem hγ (l.2.1 (a1 i)))).cenImpl A'
+  choose R R1Impl R2Impl using fun i => (W.1.comap (mul_mem hγ (l.2.1 (a1 i)))).cenImpl A'
   obtain ⟨i, -, hi⟩ := (Ideal.subset_union_prime (s := Finset.univ) (f := R) i₀ i₀ (fun i _ _ _ => R1Impl i) (I := Q)).1 fun b hb => by
     have n := (hQ (∏ i, ⟨_, l'.adjoinLeSubmodule V (l.2.1 (a1 i)) b.2⟩)).1 (Q.mem_of_dvd (Finset.dvd_prod_of_mem _ (Finset.mem_univ i₀))
       ((congrArg (· ∈ Q) (Subtype.ext ((m.valuationBound_12.1 b.2).1 _ a2) : ⟨_, l'.adjoinLeSubmodule V (l.2.1 (a1 i₀)) b.2⟩ = b)).mpr hb))
     rw [SubmonoidClass.coe_finset_prod] at n
-    have := (cm _ _).1 (cn T m V K π s' p hp differentiableOnGtEval valuationLtOne cp A l.1 l.2.1 etaleLam w _ W.1 (W.1.comapSubmodule hγ) _ (m.valuationBound_12.2 ⟨(a3 _ (m.valuationBound_12.1 b.2).1).2.2,
+    have := (cm _ _).1 (cn T m V K π s' p hp differentiableOnGtEval valuationLtOne cp A l.1 l.2.1 etaleLam w _ W.1 (W.1.comap hγ) _ (m.valuationBound_12.2 ⟨(a3 _ (m.valuationBound_12.1 b.2).1).2.2,
       (m.valuationBound_12.1 (prod_mem fun i _ => l'.adjoinLeSubmodule V (l.2.1 (a1 i)) b.2)).2⟩) n)
     by_contra z
     refine this.ne ?_

@@ -28,7 +28,7 @@ theorem sqrtLeMul (E : LocalResolutionData L) (k : ℕ) : 3 * (E.g.β * (E.Z ^ (
   have hβ : 0 ≤ E.g.β := E.g.hValuePos.le
   nlinarith [mul_le_mul_of_nonneg_left h3 hβ]
 
-theorem sumMemRange_7 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem sumMemRange_7 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (f : ι → MvPolynomialSubringCondition L) (n m F : ℕ) (Λ : ℝ) (q : ℕ) [NeZero q]
       (X : MixedSampleSpace → expIdentity E.w.D q) (a : ι) (τ : L ≃ₐ[ℚ] L) (i : ℕ), E.NLeMDepthLeDisjointNLeMData f n m F Λ → f a τ i ≠ 0 →
       IntegralIdentityLogCondition E.w E.sc m q → E.TopCondition m (2 * F) q → (q : ℝ) * E.Υ ≤ Real.exp (E.Z ^ 2) → IsUniformLocal X →

@@ -23,8 +23,8 @@ import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory
-open ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory
+open ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 section coneInProof_55
@@ -33,17 +33,17 @@ open ArithmeticProofFramework.PrimePowerModules
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
 variable {ϖ : ℝ≥0} {f : ℝ → ℕ}
 
-private theorem measurableConditionIsSaturated_3 (hfm : Measurable f) (hfnImpl : ∀ μ, f μ ≤ n) : ZeroFreeHalfPlane.MeasurableCondition n (IsSaturatedImpl.adjoinEqTop f) := by
+private theorem measurableConditionIsSaturated_3 (hfm : Measurable f) (hfnImpl : ∀ μ, f μ ≤ n) : ZeroFreeHalfPlane.MeasurableCondition n (ProfileConeEstimates.adjoinEqTop f) := by
   refine ⟨fun j => ?_, ⟨1, fun j μ => ?_⟩, fun j μ => ?_, fun j hj => ?_⟩
-  · unfold IsSaturatedImpl.adjoinEqTop
+  · unfold ProfileConeEstimates.adjoinEqTop
     exact Measurable.ite (measurableSet_lt measurable_const hfm) measurable_const measurable_const
-  · unfold IsSaturatedImpl.adjoinEqTop
+  · unfold ProfileConeEstimates.adjoinEqTop
     split_ifs <;> simp
-  · unfold IsSaturatedImpl.adjoinEqTop
+  · unfold ProfileConeEstimates.adjoinEqTop
     split_ifs with h₁ h₂ <;> simp <;> omega
   · funext μ
     have := hfnImpl μ
-    simp only [IsSaturatedImpl.adjoinEqTop, Pi.zero_apply]
+    simp only [ProfileConeEstimates.adjoinEqTop, Pi.zero_apply]
     rw [ite_eq_right_iff]
     intro h
     exact absurd h (by omega)
@@ -59,21 +59,21 @@ private theorem measurableCondition_66 {a : ℕ → ℝ → ℝ≥0} (ha : ZeroF
   · simp [hz i hi]
 
 private theorem isSaturatedIdentity_3 {q : ℕ} (c : Fin (q + 1) → ℕ) (t : ℝ≥0) (i : Fin (q + 1)) :
-    (t • IsSaturatedImpl.artinLSeriesIsSaturated c f) i = (t * (c i : ℝ≥0)) • IsSaturatedImpl.adjoinEqTop f := by
+    (t • ProfileConeEstimates.artinLSeriesIsSaturated c f) i = (t * (c i : ℝ≥0)) • ProfileConeEstimates.adjoinEqTop f := by
   funext j μ
-  simp [IsSaturatedImpl.artinLSeriesIsSaturated, nsmul_eq_mul, mul_assoc]
+  simp [ProfileConeEstimates.artinLSeriesIsSaturated, nsmul_eq_mul, mul_assoc]
 
 private theorem isSaturated_11 (hfm : Measurable f) (hfnImpl : ∀ μ, f μ ≤ n) {q : ℕ} (c : Fin (q + 1) → ℕ) (t : ℝ≥0) :
-    MeasurableConditionCondition n (t • IsSaturatedImpl.artinLSeriesIsSaturated c f) := fun i => by
+    MeasurableConditionCondition n (t • ProfileConeEstimates.artinLSeriesIsSaturated c f) := fun i => by
   rw [isSaturatedIdentity_3]
   exact measurableCondition_66 (measurableConditionIsSaturated_3 hfm hfnImpl) _
 
 private theorem isSaturatedLeMul {q : ℕ} (c : Fin (q + 1) → ℕ) (K : ℕ) (hc : ∀ i, c i ≤ K) (t : ℝ≥0)
-    (i : Fin (q + 1)) (μ : ℝ) : (t • IsSaturatedImpl.artinLSeriesIsSaturated c f) i 0 μ ≤ t * (K : ℝ≥0) := by
+    (i : Fin (q + 1)) (μ : ℝ) : (t • ProfileConeEstimates.artinLSeriesIsSaturated c f) i 0 μ ≤ t * (K : ℝ≥0) := by
   rw [isSaturatedIdentity_3]
   simp only [Pi.smul_apply, smul_eq_mul, mul_assoc]
   refine mul_le_mul_of_nonneg_left ?_ zero_le
-  unfold IsSaturatedImpl.adjoinEqTop
+  unfold ProfileConeEstimates.adjoinEqTop
   split_ifs
   · simpa using (Nat.cast_le (α := ℝ≥0)).2 (hc i)
   · simp
@@ -140,31 +140,31 @@ private theorem idealInclusionDistinct_2 : SpecAlgebraicClosureCarrier.idealIncl
   exact one_ne_zero h1
 
 private theorem isSaturatedEqIdealInclusion {β : Type*} [AddCommMonoid β] (φ : OnePoint (ZMod p) → β) :
-    ∑ v ∈ IsSaturatedImpl.onePointZMod_3 p, φ v = φ (SpecAlgebraicClosureCarrier.idealInclusion p (some (-1))) + φ (SpecAlgebraicClosureCarrier.idealInclusion p (some (-2))) + φ (SpecAlgebraicClosureCarrier.idealInclusion p none) := by
+    ∑ v ∈ ProfileConeEstimates.onePointZMod_3 p, φ v = φ (SpecAlgebraicClosureCarrier.idealInclusion p (some (-1))) + φ (SpecAlgebraicClosureCarrier.idealInclusion p (some (-2))) + φ (SpecAlgebraicClosureCarrier.idealInclusion p none) := by
   classical
   obtain ⟨h₁₂, h₁₃, h₂₃⟩ := idealInclusionDistinct_2 (p := p)
-  unfold IsSaturatedImpl.onePointZMod_3
+  unfold ProfileConeEstimates.onePointZMod_3
   rw [Finset.sum_insert (by simp [h₁₂, h₁₃]), Finset.sum_insert (by simp [h₂₃]), Finset.sum_singleton,
     add_assoc]
 
 private theorem submoduleMatrixIsSaturated {q : ℕ} {t₁ t₂ t₃ : FinSignTypeAttributeData q} (h₁ : MeasurableConditionCondition n t₁) (h₂ : MeasurableConditionCondition n t₂) (h₃ : MeasurableConditionCondition n t₃)
     {Z : MixedSampleSpace → Fin (q + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) (v : OnePoint (ZMod p)) :
-    IsFixedByStabilizer Z (IsSaturatedImpl.onePointZMod_8 S n t₁ t₂ t₃ Z v) := by
-  unfold IsSaturatedImpl.onePointZMod_8
+    IsFixedByStabilizer Z (ProfileConeEstimates.onePointZMod_8 S n t₁ t₂ t₃ Z v) := by
+  unfold ProfileConeEstimates.onePointZMod_8
   split_ifs
   · exact submoduleMatrixConeRev S h₃ hZImpl _
   · exact submoduleMatrixConeRev S h₂ hZImpl _
   · exact submoduleMatrixConeRev S h₁ hZImpl _
 
 private theorem isSaturatedGtMul (hϖ : 0 < ϖ) (hfm : Measurable f) (hfnImpl : ∀ μ, f μ ≤ n) (r : ℕ) :
-    DistSubmoduleCondition 0 (IsSaturatedImpl.existsDetNatAbs S n ϖ 0 r f) fun Z => ((4 * r : ℕ) : ℝ≥0) • entropyFiltration W Z := by
+    DistSubmoduleCondition 0 (ProfileConeEstimates.existsDetNatAbs S n ϖ 0 r f) fun Z => ((4 * r : ℕ) : ℝ≥0) • entropyFiltration W Z := by
   classical
   intro E E' hE
   have hT₁ := isSaturated_11 hfm hfnImpl (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) ϖ
   have hT₃ := isSaturated_11 hfm hfnImpl (fun i : Fin (0 + 1) => 4 * (0 - (i : ℕ) + r)) ϖ
-  have hb₁ : ∀ i, ∀ μ ∈ windowRange p, (ϖ • IsSaturatedImpl.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) f) i 0 μ ≤
+  have hb₁ : ∀ i, ∀ μ ∈ windowRange p, (ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) f) i 0 μ ≤
       ϖ * ((0 : ℕ) : ℝ≥0) := fun i μ _ => isSaturatedLeMul _ _ (fun i => by omega) ϖ i μ
-  have hMulIdentity_15 : ∀ i, ∀ μ ∈ windowRange p, (ϖ • IsSaturatedImpl.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 4 * (0 - (i : ℕ) + r)) f) i 0 μ ≤
+  have hMulIdentity_15 : ∀ i, ∀ μ ∈ windowRange p, (ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 4 * (0 - (i : ℕ) + r)) f) i 0 μ ≤
       ϖ * ((4 * r : ℕ) : ℝ≥0) := fun i μ _ => isSaturatedLeMul _ _ (fun i => by omega) ϖ i μ
   have hS : IsUniformLocal (pairVariables (fun ω => E ω + E' ω) E') := IndepIsDenseTheory.addGt_2 hE
   have hT : IsUniformLocal E' := ExportDependsOnTheory.submoduleHASubmodule hE
@@ -175,36 +175,36 @@ private theorem isSaturatedGtMul (hϖ : 0 < ϖ) (hfm : Measurable f) (hfnImpl : 
   obtain ⟨h₁₂, h₁₃, h₂₃⟩ := idealInclusionDistinct_2 (p := p)
   let c : OnePoint (ZMod p) → ℝ≥0 := fun v =>
     if v = SpecAlgebraicClosureCarrier.idealInclusion p none then ϖ * ((4 * r : ℕ) : ℝ≥0) else ϖ * ((0 : ℕ) : ℝ≥0)
-  let L := IsSaturatedImpl.onePointZMod_8 S n (ϖ • IsSaturatedImpl.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) f)
-    (ϖ • IsSaturatedImpl.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) f)
-    (ϖ • IsSaturatedImpl.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 4 * (0 - (i : ℕ) + r)) f)
+  let L := ProfileConeEstimates.onePointZMod_8 S n (ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) f)
+    (ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) f)
+    (ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 4 * (0 - (i : ℕ) + r)) f)
   have hlab : ∀ v, L (fun ω => E ω + E' ω) v ⊞₂ c v • entropyFiltration W E' = L E v ⊞₂ c v • entropyFiltration W E' := by
     intro v
     dsimp only [L, c]
-    unfold IsSaturatedImpl.onePointZMod_8
+    unfold ProfileConeEstimates.onePointZMod_8
     split_ifs
     · exact coneRevIdentity_8 S hT₃ hMulIdentity_15 hE _
     · exact coneRevIdentity_8 S hT₁ hb₁ hE _
     · exact coneRevIdentity_8 S hT₁ hb₁ hE _
-  have hsum : ∑ v ∈ IsSaturatedImpl.onePointZMod_3 p, c v = ϖ * ((4 * r : ℕ) : ℝ≥0) := by
+  have hsum : ∑ v ∈ ProfileConeEstimates.onePointZMod_3 p, c v = ϖ * ((4 * r : ℕ) : ℝ≥0) := by
     rw [isSaturatedEqIdealInclusion]
     simp only [c, h₁₃, h₂₃, if_false, if_true]
     push_cast
     ring
-  have k₁ := sumIdentity_648 hT hi₁ (IsSaturatedImpl.onePointZMod_3 p) (L fun ω => E ω + E' ω)
+  have k₁ := sumIdentity_648 hT hi₁ (ProfileConeEstimates.onePointZMod_3 p) (L fun ω => E ω + E' ω)
     (fun v _ => submoduleMatrixIsSaturated S hT₁ hT₁ hT₃ hu₁ v) c (SpecAlgebraicClosureCarrier.idealInclusion p (some 0))
-  have k₀ := sumIdentity_648 hT hi₀ (IsSaturatedImpl.onePointZMod_3 p) (L E) (fun v _ => submoduleMatrixIsSaturated S hT₁ hT₁ hT₃ minimalPeriodInProof v) c
+  have k₀ := sumIdentity_648 hT hi₀ (ProfileConeEstimates.onePointZMod_3 p) (L E) (fun v _ => submoduleMatrixIsSaturated S hT₁ hT₁ hT₃ minimalPeriodInProof v) c
     (SpecAlgebraicClosureCarrier.idealInclusion p (some 0))
   rw [hsum] at k₁ k₀
-  have key : fibZMod p (IsSaturatedImpl.onePointZMod_3 p) (L fun ω => E ω + E' ω) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)) ⊞₂
+  have key : fibZMod p (ProfileConeEstimates.onePointZMod_3 p) (L fun ω => E ω + E' ω) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)) ⊞₂
       (ϖ * ((4 * r : ℕ) : ℝ≥0)) • entropyFiltration W E' =
-      fibZMod p (IsSaturatedImpl.onePointZMod_3 p) (L E) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)) ⊞₂ (ϖ * ((4 * r : ℕ) : ℝ≥0)) • entropyFiltration W E' := by
+      fibZMod p (ProfileConeEstimates.onePointZMod_3 p) (L E) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)) ⊞₂ (ϖ * ((4 * r : ℕ) : ℝ≥0)) • entropyFiltration W E' := by
     rw [← k₁, ← k₀]
-    exact congrArg (fun z => fibZMod p (IsSaturatedImpl.onePointZMod_3 p) z (SpecAlgebraicClosureCarrier.idealInclusion p (some 0))) (funext hlab)
+    exact congrArg (fun z => fibZMod p (ProfileConeEstimates.onePointZMod_3 p) z (SpecAlgebraicClosureCarrier.idealInclusion p (some 0))) (funext hlab)
   have hF : ((4 * r : ℕ) : ℝ≥0) • entropyFiltration W E' = ϖ⁻¹ • ((ϖ * ((4 * r : ℕ) : ℝ≥0)) • entropyFiltration W E') := by
     rw [smul_smul, ← mul_assoc, inv_mul_cancel₀ hϖ.ne', one_mul]
-  show dist (ϖ⁻¹ • fibZMod p (IsSaturatedImpl.onePointZMod_3 p) (L fun ω => E ω + E' ω) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)) ⊞₂
-      ((4 * r : ℕ) : ℝ≥0) • entropyFiltration W E') (ϖ⁻¹ • fibZMod p (IsSaturatedImpl.onePointZMod_3 p) (L E) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)) ⊞₂
+  show dist (ϖ⁻¹ • fibZMod p (ProfileConeEstimates.onePointZMod_3 p) (L fun ω => E ω + E' ω) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)) ⊞₂
+      ((4 * r : ℕ) : ℝ≥0) • entropyFiltration W E') (ϖ⁻¹ • fibZMod p (ProfileConeEstimates.onePointZMod_3 p) (L E) (SpecAlgebraicClosureCarrier.idealInclusion p (some 0)) ⊞₂
       ((4 * r : ℕ) : ℝ≥0) • entropyFiltration W E') ≤ 0
   rw [hF, ← boxIdentity, ← boxIdentity, key, dist_self]
 
@@ -313,7 +313,7 @@ theorem iLtIcc : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (s
           exact Fin.fin_one_eq_zero i
         simp only [ZeroFreeHalfPlane.Cone.lNeCard]
         rw [hu, spanIdentity_8]
-        rw [ZeroFreeHalfPlane.Cone.tendstoGtSingle _ w.fueterPolyaConjectureStatement le_rfl hF0]
+        rw [ZeroFreeHalfPlane.Cone.tendstoGtSingle _ w.window_spec le_rfl hF0]
         refine leAntisymmSetoidBoundEq (fun ω ω' hω => ?_) fun ω ω' hω => ?_
         · simp only [Function.comp, hω]
         · funext i
@@ -331,4 +331,4 @@ theorem iLtIcc : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (s
   rw [Finset.filter_false_of_mem fun P _ => not_not.2 (key P), Finset.sum_empty]
   exact hErrBound
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory

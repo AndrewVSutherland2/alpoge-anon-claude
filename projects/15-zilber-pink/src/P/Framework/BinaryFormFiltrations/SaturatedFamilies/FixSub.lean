@@ -130,13 +130,13 @@ theorem fixLe (t : Matrix κ ι K) (A : M.Sub ι) : (grImpl z z' A).map t ≤ gr
   rw [c.equivIdentity_4, c.equivIdentity_4, ← Sub.subtypeSubmoduleEq]
   exact Sub.monotoneLLe _ le_top
 
-theorem comapSubmoduleBound_6 (t : Matrix κ ι K) (B : M.Sub κ) : grImpl z z' (B.comap t) ≤ (grImpl z z' B).comap t :=
-  comapSubmoduleIff.1 ((c.fixLe t _).trans (monotoneSub (comapSubmoduleIff.2 le_rfl)))
+theorem comapBound_6 (t : Matrix κ ι K) (B : M.Sub κ) : grImpl z z' (B.comap t) ≤ (grImpl z z' B).comap t :=
+  comapIff.1 ((c.fixLe t _).trans (monotoneSub (comapIff.2 le_rfl)))
 
-theorem directSumSubmodulesIdentity_8 (m : ℤ) (A : M.Sub ι) (B : M.Sub κ) :
+theorem directSumIdentity_8 (m : ℤ) (A : M.Sub ι) (B : M.Sub κ) :
     iteratedPreimage z z' m (A.directSum B) = (iteratedPreimage z z' m A).directSum (iteratedPreimage z z' m B) := by
   refine SubmoduleSystem.Sub.ext fun x => ?_
-  simp only [c.iteratedPreimageIff_2, Sub.directSumSubmodulesIffInl]
+  simp only [c.iteratedPreimageIff_2, Sub.directSumIffInl]
   constructor
   · rintro ⟨s, ⟨ha, hb⟩, fix, rfl⟩
     exact ⟨⟨_, ha, fun _ => fix _, rfl⟩, _, hb, fun _ => fix _, rfl⟩
@@ -144,8 +144,8 @@ theorem directSumSubmodulesIdentity_8 (m : ℤ) (A : M.Sub ι) (B : M.Sub κ) :
     refine ⟨Sum.elim a b, ⟨ha, hb⟩, fun j => ?_, funext fun j => ?_⟩ <;> rcases j with i | k
     exacts [fa i, fb k, congrFun singleIdentity i, congrFun evalIdentity k]
 
-theorem directSumSubmodulesIdentity_4 (A : M.Sub ι) (B : M.Sub κ) : grImpl z z' (A.directSum B) = (grImpl z z' A).directSum (grImpl z z' B) :=
-  SubmoduleSystem.Sub.ext fun _ => by simp only [c.iffInjIsLocalHom, c.directSumSubmodulesIdentity_8, Sub.directSumSubmodulesIffInl, forall_and]
+theorem directSumIdentity_4 (A : M.Sub ι) (B : M.Sub κ) : grImpl z z' (A.directSum B) = (grImpl z z' A).directSum (grImpl z z' B) :=
+  SubmoduleSystem.Sub.ext fun _ => by simp only [c.iffInjIsLocalHom, c.directSumIdentity_8, Sub.directSumIffInl, forall_and]
 
 theorem iffSub_3 (S : M.Sub Unit) : L2Filtration.PairingsCancelAt z z' (grImpl z z' S) :=
   (c.sEqStep_2 _).2 fun m => Sub.iffSub_2.2 fun _ hx => iteratedPreimageBound m S (c.iffInjIsLocalHom.1 hx m)

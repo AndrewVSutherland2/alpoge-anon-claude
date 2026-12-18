@@ -9,7 +9,7 @@ import P.ClassFieldTheory.HerbrandQuotients.ComapEqIdeal
 import P.ClassFieldTheory.KummerIndexBounds.SurjectiveEqMultiplicative
 import P.ClassFieldTheory.KummerIndexBounds.IdealEqSubgroupOf
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -21,20 +21,20 @@ open scoped TensorProduct
 
 open NumberField NumberField.InfinitePlace
 
-open DeductionImpl.ArtinReciprocity.AddMonoidEndTheory
+open ClassFieldTheory.ArtinReciprocity.AddMonoidEndTheory
 
 variable {K M : Type} [Field K] [NumberField K] [Field M] [NumberField M] [Algebra K M]
   [IsGalois K M]
 
 private lemma deductionEqPow {B : Type*} [AddCommGroup B] (ψ : AddMonoid.End B)
     (H : AddSubgroup B) (h : ∀ x ∈ H, ψ x ∈ H) (n : ℕ) (a : H) :
-    (((DeductionImpl.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_4 ψ H h) ^ n) a : B) = (ψ ^ n) a := by
+    (((ClassFieldTheory.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_4 ψ H h) ^ n) a : B) = (ψ ^ n) a := by
   induction n generalizing a with
   | zero => rfl
   | succ m ih =>
     rw [pow_succ, pow_succ]
-    show (((DeductionImpl.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_4 ψ H h) ^ m)
-      (DeductionImpl.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_4 ψ H h a) : B) = (ψ ^ m) (ψ a)
+    show (((ClassFieldTheory.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_4 ψ H h) ^ m)
+      (ClassFieldTheory.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_4 ψ H h a) : B) = (ψ ^ m) (ψ a)
     rw [ih]
     rfl
 
@@ -97,12 +97,12 @@ theorem quotientGroupEqOrderOf (σ : Gal(M/K)) (hσ : ∀ τ : Gal(M/K), τ ∈ 
       congr 2
       ext
       simp [denInProof_13, pow_orderOf_eq_one]
-  have finiteIndexInProof_21 : ∀ b, gBImpl (addMonoidEndInProof_5 hMap_310 b) = DeductionImpl.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_2 π (gBImpl b) := by
+  have finiteIndexInProof_21 : ∀ b, gBImpl (addMonoidEndInProof_5 hMap_310 b) = ClassFieldTheory.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_2 π (gBImpl b) := by
     intro b
     induction b using QuotientGroup.induction_on with
     | H x =>
       show gBImpl (addMonoidEndInProof_5 hMap_310 (Additive.ofMul (QuotientGroup.mk x))) =
-        DeductionImpl.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_2 π (gBImpl (Additive.ofMul (QuotientGroup.mk x)))
+        ClassFieldTheory.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_2 π (gBImpl (Additive.ofMul (QuotientGroup.mk x)))
       rw [hPowLeMul_2, hgB, hgB, hContinuousOnGt_2]
       rfl
   set A : AddSubgroup (Additive (Mˣ ⧸ W)) := gBImpl.ker with toFinsetInProof_2
@@ -110,7 +110,7 @@ theorem quotientGroupEqOrderOf (σ : Gal(M/K)) (hσ : ∀ τ : Gal(M/K), τ ∈ 
     intro a ha
     rw [AddMonoidHom.mem_ker] at ha ⊢
     rw [finiteIndexInProof_21, ha, map_zero]
-  set σA := DeductionImpl.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_4 (addMonoidEndInProof_5 hMap_310) A hArithmeticActionMemA_2 with hMulEqSubMem
+  set σA := ClassFieldTheory.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_4 (addMonoidEndInProof_5 hMap_310) A hArithmeticActionMemA_2 with hMulEqSubMem
   have hA : σA ^ n = 1 := by
     refine AddMonoidHom.ext fun a => Subtype.ext ?_
     have h := deductionEqPow (addMonoidEndInProof_5 hMap_310) A hArithmeticActionMemA_2 n a
@@ -147,8 +147,8 @@ theorem quotientGroupEqOrderOf (σ : Gal(M/K)) (hσ : ∀ τ : Gal(M/K), τ ∈ 
   have := hfin
   have hNeInProof : Nonempty {Q : Ideal (𝓞 M) // Q.IsMaximal ∧ Q.under (𝓞 K) = p} :=
     (Nat.card_pos_iff.mp hGPos).1
-  have hFinrankIdentity_6 := DeductionImpl.ArtinReciprocity.AddMonoidEndTheory.oneIdentity_73 σA n hA
-  have permInProof_11 := DeductionImpl.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.powEqCard_4 π n hn hRingHomIdentity_6 (fun _ => ())
+  have hFinrankIdentity_6 := ClassFieldTheory.ArtinReciprocity.AddMonoidEndTheory.oneIdentity_73 σA n hA
+  have permInProof_11 := ClassFieldTheory.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.powEqCard_4 π n hn hRingHomIdentity_6 (fun _ => ())
     (fun _ => rfl) (fun _ => ⟨hNeInProof.some, rfl⟩) (fun x y _ => htrImpl x y)
   have hgsurj : Function.Surjective gBImpl := by
     intro v
@@ -161,7 +161,7 @@ theorem quotientGroupEqOrderOf (σ : Gal(M/K)) (hσ : ∀ τ : Gal(M/K), τ ∈ 
       exact ⟨⟨y, h⟩, rfl⟩
     · rintro ⟨a, rfl⟩
       exact a.2
-  have hex := (DeductionImpl.ArtinReciprocity.AddMonoidEndTheory.mulIdentity_185 σA (addMonoidEndInProof_5 hMap_310) (DeductionImpl.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_2 π)
+  have hex := (ClassFieldTheory.ArtinReciprocity.AddMonoidEndTheory.mulIdentity_185 σA (addMonoidEndInProof_5 hMap_310) (ClassFieldTheory.ArtinReciprocity.NormIndex.FieldIdentitySubmatrixCondition.addMonoidEndInProof_2 π)
     n A.subtype gBImpl Subtype.val_injective hgsurj hexact (fun a => rfl) finiteIndexInProof_21 hA hB permInProof_11.1).1
     hFinrankIdentity_6.1 permInProof_11.2.1
   refine ⟨hex.1, ?_⟩
@@ -177,4 +177,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

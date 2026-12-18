@@ -6,7 +6,7 @@ noncomputable section
 namespace ErgodicHeights.W
 open MvPolynomial ValuationHeightToolkit DynamicalSetting
 
-def MatrixAnalyticOnNhdCondition (H : MvPolynomialIsHomogeneousCondition) : Prop := ∀ (W : submoduleInProof_6) (K : W.F), H W K → ∃ (M b : ℕ) (θ : MvPolynomialIsHomogeneousAlgebraic ℂ M (W.d ^ b)) (B : Set (Fin (M + 1) → ℂ)) (U : HomogeneousImpl θ B)
+def MatrixAnalyticOnNhdCondition (H : MvPolynomialIsHomogeneousCondition) : Prop := ∀ (W : submoduleInProof_6) (K : W.F), H W K → ∃ (M b : ℕ) (θ : MvPolynomialIsHomogeneousAlgebraic ℂ M (W.d ^ b)) (B : Set (Fin (M + 1) → ℂ)) (U : GroupUniformization θ B)
   (c : Fin (M + 1) → W.Ω) (a : W.Ω), 0 < b ∧ A.Std U ∧ A.subgroupInProof U ∧ isAlgClosedIsLocalRing (totalDegreeEqAeval c) = K ∧ ((W.s ^ b) ∘ c = a • fun i => aeval c (θ.F i)) ∧
     ∀ (e : ℕ) (P : MvPolynomial (Fin (M + 1)) ℂ), P.IsHomogeneous e → (aeval c P = 0 ↔ ∀ x ∈ B, eval x P = 0)
 def matrixInProof_188 (A : A.NumberFieldFinrankCondition_4) : matrixInProof_38 := fun _ _ x => A.h x

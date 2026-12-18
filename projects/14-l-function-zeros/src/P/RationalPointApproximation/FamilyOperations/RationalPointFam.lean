@@ -20,7 +20,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.DivLtDivOfPosRightBotUniqueTheory
+namespace ArtinLSeries.CoreApproximation.DivLtDivOfPosRightBotUniqueTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FamilyOperations ArtinLSeries.ShiftedCoefficientFamilies
 
@@ -340,4 +340,4 @@ theorem rationalPointFam_2 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : Resi
           linarith
 
 
-end ArtinLSeries.FullImpl.DivLtDivOfPosRightBotUniqueTheory
+end ArtinLSeries.CoreApproximation.DivLtDivOfPosRightBotUniqueTheory

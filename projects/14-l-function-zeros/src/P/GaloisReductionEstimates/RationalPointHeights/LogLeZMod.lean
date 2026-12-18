@@ -15,7 +15,7 @@ public import P.GaloisReductionEstimates.RationalPointHeights.ValuationSubringDi
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : PairMemDomUpperData L} {c c₁ k : ℕ} {κ : Type} [Fintype κ]
@@ -45,13 +45,13 @@ theorem submoduleGt_69 : IsDeterminedBy (fun o i => D.expIdentity_18 X i o) (fun
 theorem sqrtInProof_17 (hX : IsUniformLocal fun o i => X i o) : (∀ i, IsUniformLocal (X i)) ∧ MutuallyIndependent X := iffCardSubmoduleIndep.mp hX
 
 theorem locInProof_49 (hX : IsUniformLocal fun o i => X i o) (p : valuationSubringInProof L) (i : κ × Fin D.N) : Loc (D.submoduleInProof_162 X p i) :=
-  ((D.sqrtInProof_17 hX).1 i).1.rootSharpMordellConjecture (D.submoduleInProof_501 p i)
+  ((D.sqrtInProof_17 hX).1 i).1.of_isDeterminedBy (D.submoduleInProof_501 p i)
 
 theorem locLocSubmodule (hX : IsUniformLocal fun o i => X i o) (p : valuationSubringInProof L) : MutuallyIndependent (D.submoduleInProof_162 X p) :=
   ZeroFreeHalfPlane.LocSubmoduleCondition.locLoc (D.sqrtInProof_17 hX).2 (D.submoduleInProof_501 p)
 
 theorem locGt_10 (hX : IsUniformLocal fun o i => X i o) : Loc fun o i => D.expIdentity_18 X i o :=
-  Loc.productSubmodules fun i => ((D.sqrtInProof_17 hX).1 i).1.rootSharpMordellConjecture (D.submoduleInProof_383 i)
+  Loc.pi fun i => ((D.sqrtInProof_17 hX).1 i).1.of_isDeterminedBy (D.submoduleInProof_383 i)
 
 open Classical in
 theorem matrixCondition_31 (hX : IsUniformLocal fun o i => X i o) (p : valuationSubringInProof L) : IsPolarToInvariants (D.submoduleToNNReal X p) := by
@@ -177,4 +177,4 @@ theorem logLeZMod (hX : IsUniformLocal fun o i => X i o) :
   LeCoeToNNRealKerDefTheory.logCardLeZMod D hX
 
 end AdjoinMembershipNeZeroScData
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -1,6 +1,6 @@
 module
 public import P.SmallPlaneModels.SectionLatticeNorms.FrameCarrier
-public import P.SmallPlaneModels.SectionLatticeNorms.AbcAndLogarithmicRadicalBound
+public import P.SmallPlaneModels.SectionLatticeNorms.UMemIntegralClosureAtPlace2
 public import P.SmallPlaneModels.SectionLatticeNorms.PowMemTailGt
 
 @[expose] public section

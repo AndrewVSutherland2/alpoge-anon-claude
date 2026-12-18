@@ -14,7 +14,7 @@ namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SubBigOperatorsThe
 
 theorem subIdentityGrpOver : MatrixSubCondition :=
   hqNatCastNeZero (ElimConditionValuationCondition.divisorsBoundMatrixIdentity (ElimConditionValuationCondition.grpOverSubmoduleSystem ElimConditionValuationCondition.subIdentity_23)) (ElimConditionValuationCondition.evalDistinctMulLeMulOfNonnegLeft ElimConditionValuationCondition.degIdentityEquivFin)
-    (ElimConditionValuationCondition.cutDirectSumSubmodules ElimConditionValuationCondition.degIdentityEquivFin)
+    (ElimConditionValuationCondition.cutDirectSum ElimConditionValuationCondition.degIdentityEquivFin)
     (ElimConditionValuationCondition.submoduleSystemSub_15 (ElimConditionValuationCondition.matrixGrpOver ElimConditionValuationCondition.subIdentity_23)
         (ElimConditionValuationCondition.castRingHomMatrix ElimConditionValuationCondition.subIdentity_23) ElimConditionValuationCondition.degIdentityEquivFin)
     (ElimConditionValuationCondition.unfoldTsumCongrMap (ElimConditionValuationCondition.grpOver_4 ElimConditionValuationCondition.subIdentity_23))

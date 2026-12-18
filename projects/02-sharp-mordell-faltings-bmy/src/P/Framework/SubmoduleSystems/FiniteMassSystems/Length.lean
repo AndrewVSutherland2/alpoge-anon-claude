@@ -139,8 +139,8 @@ def boundedLatticeHomSub_4 (M : FiniteMassSubmoduleSystem.{u} K) (ι : Type) [Fi
 theorem algebraMapIdentity_119 (t : Matrix κ ι K) (A : M.Sub ι) :
     boundedLatticeHomSub_4 K' M κ (A.map t) = (boundedLatticeHomSub_4 K' M ι A).map (t.map (algebraMap K K')) := Subtype.ext (arithmeticActionIdentity_57 t A)
 
-theorem comapSubmoduleIdentity_39 (t : Matrix κ ι K) (B : M.Sub κ) :
-    boundedLatticeHomSub_4 K' M ι (B.comap t) = (boundedLatticeHomSub_4 K' M κ B).comap (t.map (algebraMap K K')) := Subtype.ext (comapSubmoduleEqComap_2 t B)
+theorem comapIdentity_39 (t : Matrix κ ι K) (B : M.Sub κ) :
+    boundedLatticeHomSub_4 K' M ι (B.comap t) = (boundedLatticeHomSub_4 K' M κ B).comap (t.map (algebraMap K K')) := Subtype.ext (comapEqComap_2 t B)
 
 theorem cardIdentity_87 {F : IntermediateField K K'} {n : Type} [Fintype n] [DecidableEq n] {b : Module.Basis n K F}
     {S : (submoduleSystemENNReal K' M).toSubmoduleSystem.Sub ι} {X : M.Sub (ι × n)} (h : SubmoduleSystemBasisSubmoduleRetData b S.1 X) :

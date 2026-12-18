@@ -2,7 +2,7 @@ import P.DiophantineApplications.WronskianRatioBounds.Arithmetic
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 theorem powStrictBound_29 {K F : Type} [Field K] [Field F] [CharZero F] [Algebra K F] {D : Derivation K F F} {w : Valuation F Γ}
     {δ : F → F} {b : Fin 4 → F} {X : Γ} (h2 : w 2 < 1) (s : FourTermEighthPowers.SubMatrixRelEqCases D b) (h01Impl : w (b 0) < w (b 1))
@@ -63,8 +63,8 @@ theorem powStrictBound_29 {K F : Type} [Field K] [Field F] [CharZero F] [Algebra
     rw [hem, maxWronskianRatio, div_pow, ← mul_div_assoc, div_mul_eq_mul_div, div_eq_mul_inv _ (maxCoordinateValuation w b ^ 2),
       div_eq_mul_inv _ (maxCoordinateValuation w b ^ 2)]
     exact mul_le_mul' this le_rfl
-  have hnn : FourTermSeventhPowers.pairedWronskianRatio D w b = max (FourTermEighthPowers.firstWronskianRatio D w b) (w (coordinateWronskian D b 2 3) / maxCoordinateValuation w b ^ 2) := by
-    rw [FourTermSeventhPowers.pairedWronskianRatio, FourTermEighthPowers.firstWronskianRatio, div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv, max_mul]
+  have hnn : ValuationComplexes.pairedWronskianRatio D w b = max (FourTermEighthPowers.firstWronskianRatio D w b) (w (coordinateWronskian D b 2 3) / maxCoordinateValuation w b ^ 2) := by
+    rw [ValuationComplexes.pairedWronskianRatio, FourTermEighthPowers.firstWronskianRatio, div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv, max_mul]
   have p0 := subgroupEquiv_20 K F D w δ b X h2 s M1Impl
   have submoduleInProof_20 : w 4 ≤ 1 := by
     rw [show (4 : F) = 2 * 2 by norm_num, map_mul]; exact mul_le_one' h2.le h2.le

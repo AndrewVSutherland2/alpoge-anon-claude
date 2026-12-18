@@ -87,7 +87,7 @@ lemma cardBound_3 {P₀ : Type} [Fintype P₀] {flagInProof_3 : P₀ → Bool �
   obtain ⟨r, be, h0, h1, h2, h3⟩ := hC (Σ p, Fin (al p)) (flagInProof_3 ·.1 false) (flagInProof_3 ·.1 true)
   simp only [Fintype.card_sigma, Fintype.card_fin] at h0 h1 h3
   refine ⟨r, be, h0, h1, h2.trans ?_, fun 𝓦 Λ z cl hz hz' => ?_⟩
-  · have k : ∀ b, ∑ u, eighthPowerGapRatio (fun t : Σ p, Fin (al p) => flagInProof_3 t.1 b = u) ^ 2 ≤ h * ∑ p, al p ^ 2 := fun b => by
+  · have k : ∀ b, ∑ u, subgroupEquivEval (fun t : Σ p, Fin (al p) => flagInProof_3 t.1 b = u) ^ 2 ≤ h * ∑ p, al p ^ 2 := fun b => by
       rw [← Nat.cast_le (α := ℝ)]
       push_cast
       refine (sum_le_sum fun u _ => (le_of_eq ?_).trans ((sumBound_43 (flagInProof_3 · b = u) fun p => (al p : ℝ)).trans

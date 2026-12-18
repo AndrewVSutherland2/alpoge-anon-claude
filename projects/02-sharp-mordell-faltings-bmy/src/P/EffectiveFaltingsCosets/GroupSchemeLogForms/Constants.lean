@@ -28,7 +28,7 @@ theorem constantsEqE {R : Type} [CommRing R] (e : K →+* R) (P : Spec (.of R) �
 
 theorem evalEqDerivative : ∃ x : Fin (r + 1) → Γ(G.X.left, opensInProof_4 hψ j),
     letI := (constantsImpl hψ hj).toAlgebra
-    T.RelativeInequalityAt (algHomLiftEquiv (ψ := ψ) (isAffineOpenOpens hj hψ).fromSpec (fromSpecEqSpec hψ hj)) j x := by
+    T.HasChartCoords (algHomLiftEquiv (ψ := ψ) (isAffineOpenOpens hj hψ).fromSpec (fromSpecEqSpec hψ hj)) j x := by
   letI := (constantsImpl hψ hj).toAlgebra
   refine (toMulIffRelativeInequalityAt hψ _ j).1 ?_
   rw [toMulInProof, (isAffineOpenOpens hj hψ).fromSpec_preimage_self]
@@ -41,7 +41,7 @@ theorem matrixIdentityEqOne : matrixIdentity_3 hψ hj j = 1 :=
 
 theorem relativeInequalityAtGtValue {R : Type} [CommRing R] [Algebra K R] (P : T.Pt R)
     (h : ⊤ ≤ (ψ R P).toMul.left ⁻¹ᵁ opensInProof_4 hψ j) :
-    T.RelativeInequalityAt P j fun i => value (ψ R P).toMul.left _ (matrixIdentity_3 hψ hj i) := by
+    T.HasChartCoords P j fun i => value (ψ R P).toMul.left _ (matrixIdentity_3 hψ hj i) := by
   letI := (constantsImpl hψ hj).toAlgebra
   have e₁ := specMapEqP (isAffineOpenOpens hj hψ) h
   have hc := constantsEqE hψ hj (algebraMap K R) _ (Over.w (ψ R P).toMul) h

@@ -11,7 +11,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.IsGaloisScTheory.ScApproxTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
   (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
 
 theorem distLeCard_28 {m q n : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 1 ≤ c) (ha : lamInProof w sc c B m a)
@@ -24,7 +24,7 @@ theorem distLeCard_28 {m q n : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L}
     dist (boxSum Finset.univ fun τ => (J τ).Y X) (R.fractionRingAlgebraMap a q X) ≤
       Fintype.card w.D * (1000 * e₁ + 1000 * binEntropyBound (2 * τ₁) sc.T) + sc.e * sc.T ^ 2 := by
   have hmono : ∀ {x : w.W.M.F} {e : ℝ}, w.IsHomogeneousSubalgebraCondition x sc.G sc.G e → w.IsHomogeneousSubalgebraCondition x G' G' e := fun h =>
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono (h := h) (hR := hG) (hB := hG) (he := le_rfl)
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono (h := h) (hR := hG) (hB := hG) (he := le_rfl)
   let sc' : UltrafilterTendstoAtTopRepData := { sc with G := G', maxBound := sc.maxBound.trans hG, hPowBound := hΛ }
   let R' : QuantitativeNeZeroSubmoduleDepthData w sc' c B :=
     { fractionRingAlgebraMap := R.fractionRingAlgebraMap
@@ -35,7 +35,7 @@ theorem distLeCard_28 {m q n : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L}
       zero := R.zero
       submoduleZMod_16 := fun m a q _ X κ hν ha hq hX hκ => by
         have h := R.submoduleZMod_16 m a q X κ hν ha hq hX hκ
-        unfold ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubmoduleZModCondition at h ⊢
+        unfold ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubmoduleZModCondition at h ⊢
         exact ⟨h.1, hmono h.2.1, h.2.2⟩ }
   exact R'.distLeCard_29 hc ha hq hn J hst he₁ hR hBBound_6 hε hX submoduleZMod_124
 

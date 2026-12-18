@@ -24,7 +24,7 @@ theorem wIdentity_32 {s g k q d : ℕ} {f : Fin (s + 1) → ℤ} {Z : Finset (De
     rw [mem_filter] at hy
     exact ⟨_, ⟨y, ⟨hy.1, fun z hz l => least z (mem_filter.2 ⟨hz, (h y hy.1 z hz A hy.2).1 l⟩)⟩, rfl⟩, hy.2⟩
   · rintro _ ⟨x, ⟨hx, p⟩, rfl⟩ _ ⟨y, ⟨hy, p'⟩, rfl⟩ a b
-    exact ExplicitConstantsFormImpl.injectiveExplicitConstantsForm ((p y hy ((h x hx y hy A a).2 b)).antisymm (p' x hx ((h y hy x hx A b).2 a)))
+    exact EncodedEquations.injectiveExplicitConstantsForm ((p y hy ((h x hx y hy A a).2 b)).antisymm (p' x hx ((h y hy x hx A b).2 a)))
 
 variable [NumberField K] {T : Fin n → Matrix (Fin n) (Fin n) ℤ} {δ : Fin n → ℚ}
 

@@ -1,6 +1,6 @@
 import P.ArithmeticMiyaokaYau.SmoothCurveCharts.ArithmeticSchemeSetting
 import P.ArithmeticMiyaokaYau.SmoothCurveCharts.Restrict
-import P.ArithmeticMiyaokaYau.SmoothCurveCharts.Points2
+import P.ArithmeticMiyaokaYau.SmoothCurveCharts.NonSmoothPointsEmbedNodes
 import P.ArithmeticMiyaokaYau.SmoothCurveCharts.FormallyUnramifiedIdeal
 import P.ArithmeticMiyaokaYau.SmoothCurveCharts.ValuationSubringValuationSubringAt
 import P.ArithmeticMiyaokaYau.SmoothCurveCharts.ClosedPointIsZariskiLocalAtSource

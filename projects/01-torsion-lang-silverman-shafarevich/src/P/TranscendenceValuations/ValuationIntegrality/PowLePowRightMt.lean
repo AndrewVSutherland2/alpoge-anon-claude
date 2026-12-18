@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.MtCardLtOfInjectiveOfNotMemTheory
 open MvPolynomial Set Module Submodule
-open UniformBounds (ratFuncSubmodule TwoFamGenSymData RelativeInequalityAt ht)
+open UniformBounds (ratFuncSubmodule TwoFamGenSymData BoundedByJacobianPow ht)
 open UniformBounds.IsLowerSetToDegLexTheory (iffRelativeInequalityAt)
 open ValuationHeightToolkit (Over)
 open Fintype (card)
@@ -109,7 +109,7 @@ theorem sMemEval (fg : ∀ m, (ratFuncSubmodule D m).FG) {s l j : ℕ} (hs : car
   generalize (s * (s + 1)) ^ s = A at A0Impl hA ⊢
   obtain ⟨p, p0, d, z⟩ := mvPolynomialEqZero (y := y) (fg (l * ((card σ + 1) * (A * j)))) A (A * j) (t / t') (e := t' ^ A * ∏ _ : σ, c ^ (A * j))
     (mul_ne_zero (pow_ne_zero _ t0) (Finset.prod_ne_zero_iff.2 fun _ _ => pow_ne_zero _ c0)) (fun α l₁ β l₂ => by
-      have := rangeIdentity_19 (normLeBoundedContinuousFunction mt' ((mul_div_cancel₀ t t0).symm ▸ mt) l₁) (iffRelativeInequalityAt.2 fun O d => (UniformBounds.relativeInequalityAtMemProd Finset.univ fun i _ => iffRelativeInequalityAt.1 (normLeBoundedContinuousFunction hc (hy i) (l₂ i)) O d).mono Finset.prod_const_one.le)
+      have := rangeIdentity_19 (normLeBoundedContinuousFunction mt' ((mul_div_cancel₀ t t0).symm ▸ mt) l₁) (iffRelativeInequalityAt.2 fun O d => (UniformBounds.boundedByJacobianPowMemProd Finset.univ fun i _ => iffRelativeInequalityAt.1 (normLeBoundedContinuousFunction hc (hy i) (l₂ i)) O d).mono Finset.prod_const_one.le)
       rw [mul_mul_mul_comm, ← Finset.prod_mul_distrib]
       convert this using 2
       simp only [Finset.sum_const, Finset.card_univ, smul_eq_mul]
@@ -120,8 +120,8 @@ theorem sMemEval (fg : ∀ m, (ratFuncSubmodule D m).FG) {s l j : ℕ} (hs : car
   replace d := fun α => ((d α).trans (Nat.mul_le_mul_right _ hs)).trans_eq (mul_assoc _ _ _).symm
   exact ⟨p α, a0, d α, fun O o => lead O.valuation z (fun α q => top α fun e => q (by rw [e, map_zero])) fun α =>
     UniformBounds.UnreachableTacticUnusedTacticTheory.valuationLePow_5 o (evalMembership (subset_span (mem_insert _ _)) (fun i => subset_span (mem_insert_of_mem _ (mem_range_self i))) (d α))⟩
-theorem relativeInequalityAt_17 [Fintype ι] {x : ι → K} {y : σ → K} {O : ValuationSubring K} (h : RelativeInequalityAt D O 1 1 (ht y O ^ (2 * card σ))) (r : range y ⊆ range x) {M : ℕ} (lt : card σ < M)
-    (v : O.valuation a ≤ ht y O ^ m) : RelativeInequalityAt D O m a (ht x O ^ (2 * M * m)) := by
+theorem relativeInequalityAt_17 [Fintype ι] {x : ι → K} {y : σ → K} {O : ValuationSubring K} (h : BoundedByJacobianPow D O 1 1 (ht y O ^ (2 * card σ))) (r : range y ⊆ range x) {M : ℕ} (lt : card σ < M)
+    (v : O.valuation a ≤ ht y O ^ m) : BoundedByJacobianPow D O m a (ht x O ^ (2 * M * m)) := by
   have := (h.pow m).smul (g' := a) (γ' := ht x O ^ (2 * M * m)) ((mul_le_mul' v le_rfl).trans (by
     rw [← pow_mul, ← _root_.pow_add]
     exact (pow_le_pow_left' (UniformBounds.logHeightBound_2 r) _).trans (pow_le_pow_right' (UniformBounds.oneBound_2 x O) (by nlinarith))))

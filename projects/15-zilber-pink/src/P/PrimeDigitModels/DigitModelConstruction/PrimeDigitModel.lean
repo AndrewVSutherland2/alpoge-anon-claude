@@ -557,7 +557,7 @@ theorem subringDistinct {n : ℕ} {B : FamElimInrDepNilData} {E : Fin n → Mixe
       hF _ d hr hd0Impl hdA]
     have hcone := (subringIsClosed (X := W.M.F) B).1
     refine hcone.box _ (hcone.smul ϱ _ (hcone.box _ ?_ _ B.subringTop.2)) _ ?_
-    · exact (submoduleMatrix_3 (hE.1.rootSharpMordellConjecture fun ω ω' h => funext fun a => hlinImpl a.1 ω ω' h)).on
+    · exact (submoduleMatrix_3 (hE.1.of_isDeterminedBy fun ω ω' h => funext fun a => hlinImpl a.1 ω ω' h)).on
         (hvar fun ω ω' h => funext fun a => hlinImpl a.1 ω ω' h)
     · exact ((D.eqv _ hr).aevalEqU (hg d hdA ▸ (linearIndependentUniqueIffLinear hd0Impl).locInProof g)).on (hvar (hlinImpl fun α => d α))
 

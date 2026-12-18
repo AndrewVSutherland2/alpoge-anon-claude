@@ -20,8 +20,8 @@ theorem icoIoc {x : ℕ → ℝ} (hx : Monotone x) {a b : ℕ} (hab : a ≤ b) (
 
 end HddIcoEqEmptyOfLeTheory
 
-namespace TowerConstantsImpl
-variable {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L)
+namespace AntitoneWindowProfile
+variable {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L)
 
 theorem cardBoundBound {i j : ℕ} (hij : i ≤ j) (hj : j < L) : t.cardBound_2 i ≤ t.cardBound_2 j := by
   unfold cardBound_2
@@ -40,9 +40,9 @@ theorem cardBoundStrictBound (d : ℕ) : ∃ a ≤ L, ∀ i < L, (d < t.cardBoun
   · omega
   · exact lt_of_lt_of_le hd (t.cardBoundBound hai hi)
 
-end TowerConstantsImpl
+end AntitoneWindowProfile
 
-theorem TowerConstantsImpl.monotoneEqExp {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) {n' : ℕ} (hn : t.n ≤ n')
+theorem AntitoneWindowProfile.monotoneEqExp {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) {n' : ℕ} (hn : t.n ≤ n')
     (hL : L ≤ g.K) :
     ∃ p : ℕ → ℝ, Monotone p ∧ (∀ d, g.β ≤ p d) ∧ (∀ d, ∃ i ≤ L, p d = g.β * Real.exp (i * g.η)) ∧
       p n' = g.expInProof_8 L ∧
@@ -73,7 +73,7 @@ theorem TowerConstantsImpl.monotoneEqExp {g : TendstoFinsetSumCondition} {L : �
     rfl
   · funext m μ
     have hL' : t.rangeCardBound L m μ = (Set.Ioc (x (a m)) (x L)).indicator (1 : ℝ → ℝ≥0) μ := by
-      simp only [TowerConstantsImpl.rangeCardBound]
+      simp only [AntitoneWindowProfile.rangeCardBound]
       rw [← Finset.sum_filter]
       have hs : (Finset.range L).filter (fun i => m < t.cardBound_2 i) = Finset.Ico (a m) L := by
         ext i

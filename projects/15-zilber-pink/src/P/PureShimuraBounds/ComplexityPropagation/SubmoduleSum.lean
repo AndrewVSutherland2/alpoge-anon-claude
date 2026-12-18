@@ -10,7 +10,7 @@ noncomputable section
 namespace PureShimura.MinusculeWeights
 open Matrix Complex Finset Lie
 open W (aevalIff_2 matrixInProof_6 IsStarProjectionCondition)
-open InvariantKernel (matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition MatrixRankEvalDistinctSpanData ContainsSpecialLinearImpl MatrixLieCondition_3)
+open InvariantKernel (matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition MatrixRankEvalDistinctSpanData HasNonscalarCommutant MatrixLieCondition_3)
 open LT.A (valuationSubringArithmeticAction finsuppIdentity_13 endIdentityTorsionPointsEq)
 variable {Φ Ψ : ℕ → ℕ} {submoduleInProof_30 : ℕ}
 theorem rangeEqD (g : PureShimuraBounds.submoduleCompletion Φ) (R j k : ℕ) (h : j < k := by omega) : Φ (Φ^[j] R) ≤ Φ^[k] R :=
@@ -50,7 +50,7 @@ theorem denLeNum (g : PureShimuraBounds.submoduleCompletion Φ) {D : Dt} (a : Is
   rw [show Rat.castHom ℝ q = _ from (eq_mul_inv_iff_mul_eq₀ z.ne).2 h.symm, sq]
   exact t
 theorem matrixLeSubmodule_2 (g : PureShimuraBounds.submoduleCompletion Φ) (pj : PureShimuraBounds.ComplexityBounds.MvPolynomialMulIdentityCondition Φ) (mv : PureShimuraBounds.ComplexityBounds.IsAlgClosedCharZeroCondition_3 Φ) (tb : MatrixSubmoduleZModCondition) {D : Dt} (a : IsStarProjectionCondition D) (b : PureShimuraBounds.ComplexityBounds.MatrixLieCondition_3 submoduleInProof_30 D) : ∃ J ∈ D.X,
-    ∃ (E : dualNumber) (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (P : IntermediateFieldMatrixSubmoduleData D.L J E A ⊤), FiniteDimensionalStarCondition E ∧ P.FullImpl ∧ PureShimuraBounds.ComplexityBounds.submoduleAddSubmonoid (Φ^[2] submoduleInProof_30) P ∧ r ≤ submoduleInProof_30 ∧
+    ∃ (E : dualNumber) (r : ℕ) (A : Matrix (Fin r) (Fin r) ℤ) (P : IntermediateFieldMatrixSubmoduleData D.L J E A ⊤), FiniteDimensionalStarCondition E ∧ P.ConjugatesCommute ∧ PureShimuraBounds.ComplexityBounds.submoduleAddSubmonoid (Φ^[2] submoduleInProof_30) P ∧ r ≤ submoduleInProof_30 ∧
       MatrixInProof A (Set.range P.μ) := by
   classical
   obtain ⟨sd, J, x, E, r, A, P, cm, F, subIsSymm, r2, sp⟩ := b
@@ -77,7 +77,7 @@ theorem matrixLeSubmodule_2 (g : PureShimuraBounds.submoduleCompletion Φ) (pj :
     exact ⟨σ, if_pos k⟩
   · split_ifs with k
     exacts [.inl ⟨_, ⟨σ, k, rfl⟩, rfl⟩, .inr ⟨_, valuationSubringInProof_2 σ k, (neg_neg _).symm⟩]
-theorem submoduleSum (ge : PureShimuraBounds.ComplexityBounds.WithTopCondition Φ Ψ) (tb : MatrixSubmoduleZModCondition) (lv : CanonicalHeightsImpl) (cut : SubringContainsSpecialLinear) (subfieldMem : MatrixZModSubDepCondition) (submoduleCanonicalHeights : SubringSubsemiringDepCondition) (gen : SubfieldSubringCondition) (psiInProof_2 : PureShimuraBounds.ComplexityBounds.MvPolynomialMulIdentityCondition Φ) (mv : PureShimuraBounds.ComplexityBounds.IsAlgClosedCharZeroCondition_3 Φ)
+theorem submoduleSum (ge : PureShimuraBounds.ComplexityBounds.WithTopCondition Φ Ψ) (tb : MatrixSubmoduleZModCondition) (lv : MinusculeLieAlgebraSimple) (cut : SubringContainsSpecialLinear) (subfieldMem : MatrixZModSubDepCondition) (submoduleCanonicalHeights : SubringSubsemiringDepCondition) (gen : SubfieldSubringCondition) (psiInProof_2 : PureShimuraBounds.ComplexityBounds.MvPolynomialMulIdentityCondition Φ) (mv : PureShimuraBounds.ComplexityBounds.IsAlgClosedCharZeroCondition_3 Φ)
     (colOfRealNeZero : PureShimuraBounds.ComplexityBounds.SubringContainsSpecialLinear_5 Φ) (aevalIdentity_12 : PureShimuraBounds.ComplexityBounds.ContainsSpecialLinearSubmodule_7 Φ) (psi : PureShimuraBounds.ComplexityBounds.RangeAlgebraMapCondition Φ) (matrixContainsSpecialLinear : PureShimuraBounds.ComplexityBounds.LieColCondition Φ) (psiInProof : PureShimuraBounds.ComplexityBounds.SubmoduleMatrixCondition_4 Φ) (sub : PureShimuraBounds.ComplexityBounds.MatrixEncardCondition Φ) (aevalIdentity : PureShimuraBounds.ComplexityBounds.MatrixAnalyticOnNhdCondition Φ) : PureShimuraBounds.ComplexityBounds.PtsFullCondition Ψ := by
   intro D submoduleInProof_30 sD derivOfComplex pS
   classical

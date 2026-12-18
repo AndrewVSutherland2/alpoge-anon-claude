@@ -4,7 +4,7 @@ import P.MixedShimuraVarieties.MixedSiegelBounds.AevalNeIdeal
 
 set_option autoImplicit false
 noncomputable section
-namespace MixedSiegelBounds.ProjectiveVarietiesImpl
+namespace MixedSiegelBounds.PresentationBounds
 open Matrix Complex MvPolynomial Filter Topology
 open SiegelModularVarieties OptimalSubvarieties SiegelModularVarieties.MumfordTateBounds.T
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -30,7 +30,7 @@ theorem cutOutInWeightInl (w u : W g r) : CutOutInWeightImpl 3 {x | MvPolynomial
     ((c.algebraicIndependentEqZero.mono.aevalEqRange c.mono).depGt ((b.mono.aevalEqRange (l.mul (divisorsImageImage.natDegreeNeEval _ _ _)).mono).depGt ((e.mono.add
       ((((divisorsImageImage.natDegreeNeEval _ _ _).algebraicIndependentEqZero.mul b).add (b.algebraicIndependentEqZero.mul (divisorsImageImage.natDegreeNeEval _ _ _))).smul _).mono).aevalEqRange (divisorsImageImage.natDegreeNeEval _ _ _).mono)))
 
-theorem bifIffProdIdentity (h1 : coefficientNormImpl) (expLeNorm : MorGtIsSymmCondition) (w u : W g r) (s : ℝ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
+theorem bifIffProdIdentity (h1 : ComplexStructureFacts) (expLeNorm : MorGtIsSymmCondition) (w u : W g r) (s : ℝ) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
     MvPolynomialTotalDegreeCondition_2 w u s T ↔ ValuationSubmonoidCondition (w + s • u) T := by
   have e : ∀ {m n : Type} (A B : Matrix m n ℝ), matrixInProof_12 A + (s : ℂ) • matrixInProof_12 B = matrixInProof_12 (A + s • B) := fun A B => by
     ext; simp [matrixInProof_12]
@@ -50,7 +50,7 @@ theorem isSymmInProof_2 (p q : subringInProof_9 g r ℝ) : (bkImpl p q).IsSymm :
   simp only [bkImpl, IsSymm, transpose_sub, transpose_mul, transpose_transpose, J_transpose, Matrix.neg_mul, Matrix.mul_neg,
     Matrix.mul_assoc]
   abel
-theorem singleEqInr (h1 : coefficientNormImpl) {τ : Pt g} (h : τ ∈ pNeEval g) {a c : ℝ} (q : ∀ i k, |matrixInProof_17 τ i k| ≤ a) (c0 : 0 < c) (ha : a ≤ c)
+theorem singleEqInr (h1 : ComplexStructureFacts) {τ : Pt g} (h : τ ∈ pNeEval g) {a c : ℝ} (q : ∀ i k, |matrixInProof_17 τ i k| ≤ a) (c0 : 0 < c) (ha : a ≤ c)
     (hc : Fintype.card (idealMvPowerSeries_2 g) * a ≤ c) : submoduleInProof_3 c⁻¹ (matrixInProof_17 τ) fun _ => 1 := by
   refine ⟨isHermitian_iff_isSymm.1 ((h1 g).1 τ h).2.2.1.1, fun _ => one_pos,
     fun i k => inv_mul_le_one_of_le₀ ((q i k).trans ha) c0.le, fun m => ?_⟩
@@ -192,4 +192,4 @@ theorem valuationIdentity_6 {M R : ℕ} (G : SiegelOptimalBounds.ValuationCondit
   have := abs_le.1 (t3Impl i k)
   exact abs_le.2 ⟨by linarith, by linarith⟩
 
-end MixedSiegelBounds.ProjectiveVarietiesImpl
+end MixedSiegelBounds.PresentationBounds

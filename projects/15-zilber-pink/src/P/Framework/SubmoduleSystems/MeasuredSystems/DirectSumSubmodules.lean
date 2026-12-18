@@ -45,11 +45,11 @@ theorem selInlEq (X : M.Sub (ι ⊕ κ)) (A : M.Sub ι)
 
 theorem directSumSubmodules (A : M.Sub ι) (B : M.Sub κ) : l (A.directSum B) = l A + l B := by
   rw [h.matrixSub_14 (selImpl R Sum.inl), add_comm, show (A.directSum B).map (selImpl R Sum.inl) = A from
-    SubmoduleSystem.Sub.ext fun y => SubmoduleSystem.Sub.selIff.trans ⟨fun ⟨x, hx, hy⟩ => hy ▸ (SubmoduleSystem.Sub.directSumSubmodulesIffInl.1 hx).1,
-      fun hy => ⟨Sum.elim y 0, SubmoduleSystem.Sub.directSumSubmodulesIffInl.2 ⟨hy, B.1.zero_mem⟩, rfl⟩⟩]
+    SubmoduleSystem.Sub.ext fun y => SubmoduleSystem.Sub.selIff.trans ⟨fun ⟨x, hx, hy⟩ => hy ▸ (SubmoduleSystem.Sub.directSumIffInl.1 hx).1,
+      fun hy => ⟨Sum.elim y 0, SubmoduleSystem.Sub.directSumIffInl.2 ⟨hy, B.1.zero_mem⟩, rfl⟩⟩]
   congr 1
   refine h.notNotIteEqRightEq Sum.inr _ B (fun x hx h0 => ?_) fun y => ?_ <;>
-    simp [SubmoduleSystem.Sub.directSumSubmodulesIffInl] at *
+    simp [SubmoduleSystem.Sub.directSumIffInl] at *
   · ext (i | k)
     exacts [congrFun hx.2 i, congrFun h0 k]
   · exact ⟨fun hy => ⟨Sum.elim 0 y, ⟨⟨A.1.zero_mem, hy⟩, rfl⟩, rfl⟩,
@@ -60,12 +60,12 @@ theorem subDirectSumSubmodules (t : Matrix κ ι R) (A : M.Sub ι) (B : M.Sub κ
   classical
   have hI : (A.directSum B).map (Matrix.fromCols t 1) = A.map t ⊔ B := by
     ext y
-    simp [Submodule.mem_sup, SubmoduleSystem.Sub.directSumSubmodulesIffInl, arithmeticActionIdentity_6]
+    simp [Submodule.mem_sup, SubmoduleSystem.Sub.directSumIffInl, arithmeticActionIdentity_6]
     exact ⟨fun ⟨x, ⟨ha, hb⟩, e⟩ => ⟨_, ha, _, hb, e⟩,
       fun ⟨a, ha, b, hb, e⟩ => ⟨Sum.elim a b, ⟨ha, hb⟩, e⟩⟩
   have hK : l (A.directSum B ⊓ SubmoduleSystem.Sub.comap (Matrix.fromCols t 1) ⊥) = l (A ⊓ B.comap t) := by
     refine h.selInlEq _ _ (fun x hx h0 => ?_) fun y => ?_ <;>
-      simp [SubmoduleSystem.Sub.directSumSubmodulesIffInl, arithmeticActionIdentity_6, Function.comp_def] at *
+      simp [SubmoduleSystem.Sub.directSumIffInl, arithmeticActionIdentity_6, Function.comp_def] at *
     · simpa [h0] using hx.2
     · refine ⟨fun ⟨ha, hb⟩ => ⟨Sum.elim y (-arithmeticAction M.W t y), ⟨⟨ha, B.1.neg_mem hb⟩,
         add_neg_cancel _⟩, rfl⟩, fun ⟨x, ⟨⟨ha, hb⟩, hx⟩, e⟩ =>

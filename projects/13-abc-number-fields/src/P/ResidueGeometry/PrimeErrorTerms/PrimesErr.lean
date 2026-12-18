@@ -71,7 +71,7 @@ def subringMembership_2 : ℝ := 3 / √W.t
 def subringMembershipCard_2 : ℝ := 2 * W.t ^ 2 * (W.t ^ (W.b + W.C) + 2 * W.c₀ * W.t ^ (2 * W.b + 10))
 def subringMembershipCard : ℝ := 2 * W.t ^ 2 * (3 + 2 * W.t ^ (W.b - 5))
 def subringMembershipCard_3 : ℝ := √(2 * n) * subringMembership W.J * (leCeilPrimes W.b W.J : ℝ)
-def subringMembershipCard_4 (k : ℕ) (s : ℝ) : ℝ := subringMembership W.J * (n * zilberPinkHeightsIdentity W.J W.Λ) +
+def subringMembershipCard_4 (k : ℕ) (s : ℝ) : ℝ := subringMembership W.J * (n * windowSecondMoment W.J W.Λ) +
   2 * n * k * (2 + 2 * n + n * s) * (W.Λ.card + 1) ^ 2 * (leCeilPrimes W.b W.J : ℝ) ^ 2 / ⌈W.J ^ 10⌉₊
 end PairMemDomUpperData
 
@@ -83,7 +83,7 @@ def PrimesConditionCondition_3 : Prop := PrimesCondition_4 → PrimesCardConditi
 
 def ContainsSpecialLinearLamCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (S : PrimesPminLogPminData d n) (b C : ℕ) (J t : ℝ),
     PowBoundAddBoundLamSqLeData S b J t →
-  ContainsSpecialLinearImpl n b C S.c₀ J t → S.lamBinEntropy_2 ≤ 5 * J ^ 5 ∧ S.algebraicIndependentEqZero ≤ 3 * J ^ (-7 / 8 : ℝ) ∧
+  IsAdmissibleScale n b C S.c₀ J t → S.lamBinEntropy_2 ≤ 5 * J ^ 5 ∧ S.algebraicIndependentEqZero ≤ 3 * J ^ (-7 / 8 : ℝ) ∧
     ∀ p : ℝ, 0 ≤ p → p ≤ 2 * J ^ (-1 / 3 : ℝ) → S.binEntropyBound p ≤ S.lam / t ^ 6
 
 def MaxConditionCardConditionCondition : Prop :=

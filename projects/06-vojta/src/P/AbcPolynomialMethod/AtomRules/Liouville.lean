@@ -1,5 +1,5 @@
 import P.AbcPolynomialMethod.AtomRules.DepStdCondition
-import P.AbcPolynomialMethod.AtomRules.RelativeInequalityAt
+import P.AbcPolynomialMethod.AtomRules.Atom
 
 open scoped NNReal BigOperators
 noncomputable section
@@ -22,7 +22,7 @@ def DepSpecialisesElimCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {
 def DepMatrixCondition_3 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : RealDepData d n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
   (a : DepPrimesMatrixDepData K dep τ), K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (N : ℕ) (s t : FamElimInrDepNilData dep → ℝ≥0) (y : A.M.F), 0 < N → (∀ β, s β ≤ 1 ∧ t β ≤ 1) →
   K.subsemiringMvPolynomial a.F ((N : ℝ≥0) • G.wt dep s t) y (N * K.erImpl 50) 10 (K.Q ^ 10) →
-  N * (K.affineHeightImpl a.wittVector_4 (G.wt dep s t) - 3 * K.erImpl 9 * K.lam * K.J) ≤ d.D y
+  N * (K.depthWeightedSum a.wittVector_4 (G.wt dep s t) - 3 * K.erImpl 9 * K.lam * K.J) ≤ d.D y
 def DepMatrixCondition_4 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : RealDepData d n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
   (a : DepPrimesMatrixDepData K dep τ), K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (w : matrixInProof_2 dep × Fin n → ℝ≥0) (x : A.M.F) (b : ℝ), K.subsemiringMvPolynomial a.F w x (K.erImpl 60) 100 1 →
   radius x.shiftByNegFirstMoment ≤ K.Q * K.lam → logInProof_2 d a.q a.Λ x ≤ 2 * K.erImpl 9 * K.lam * K.J →
@@ -107,8 +107,8 @@ def DepStdCondition_2 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : Arakel
 def DepOrderReductionHypothesesCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} (T : FinDecDepRulesData) {K : RealDepData d T.n} (a : DepPrimesMatrixDepData K T.dep T.τ) (V : a.DepSubMembershipFinDepData)
   (s : PrimePowerModules.UltrafilterTendstoAtTopRepData) (m Q' : ℕ) (y : T.V → T.ι → ℤ) (e : T.V → T.ι → ℕ), K.LamLowDepData → AtomRulesTheory.OrderReductionHypotheses T s m → K.Q = 100 * m ^ 3 →
   K.Q ^ 12 ≤ Q' → AdmLogSmallRulesData T Q' K.J a.q y e → (∀ r ∈ T.rules, a.IntegralIdentityLogCondition_2 r.ω) → DepForAllDataCondition_4 V → DepCondition_12 V → DepSigCondition V → DepForAllDataCondition_3 V →
-  ∃ L : AtomRulesTheory.RelativeInequalityAtArithmeticData T s m (fun v l => intLogHeight (y v l) / K.J) (35 * m ^ 3) (1 / (1200 * (m : ℝ) ^ 6)),
-    ∀ x : submoduleInProof_6 (AtomRulesTheory.RelativeInequalityAt T), RealValuedLattice.val (x.eval L.val) =
+  ∃ L : AtomRulesTheory.AtomArithmeticData T s m (fun v l => intLogHeight (y v l) / K.J) (35 * m ^ 3) (1 / (1200 * (m : ℝ) ^ 6)),
+    ∀ x : submoduleInProof_6 (AtomRulesTheory.Atom T), RealValuedLattice.val (x.eval L.val) =
       RealValuedLattice.val ((x.map (G.DepTightData.map fun v : AtomRulesTheory.Pt T => polynomialMvPolynomial_4 a.q a.PrimrecConstCondition y e v.1)).eval V.val)
 def StdOrderReductionHypothesesCondition : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} (T : FinDecDepRulesData) (K : RealDepData d T.n) (s : PrimePowerModules.UltrafilterTendstoAtTopRepData) (m Q' : ℕ), K.Std →
   AtomRulesTheory.OrderReductionHypotheses T s m → K.Q = 100 * m ^ 3 → K.Q ^ 12 ≤ Q' → AtomRulesTheory.ArithmeticPrimeCondition T s m Q' K.J

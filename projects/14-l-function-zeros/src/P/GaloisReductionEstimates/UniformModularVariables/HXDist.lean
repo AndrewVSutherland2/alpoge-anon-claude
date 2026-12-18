@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 import P.ResidueConePoints.PrimewiseSpans.DistLeLog
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 

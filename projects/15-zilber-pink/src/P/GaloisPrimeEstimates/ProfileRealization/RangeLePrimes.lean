@@ -15,7 +15,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 private lemma oneBound_87 (j : ℕ) (I : Set ℝ) (m : ℕ) (μ : ℝ) : elimEqMatrix j I m μ ≤ 1 := by
@@ -164,7 +164,7 @@ theorem rangeLePrimes (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hW 
   have hRangeEqInfinitePlace : ∑ d ∈ s, p (d + 1) * T ^ c ≤ ∑ d ∈ Finset.range n, p (d + 1) * T ^ c :=
     Finset.sum_le_sum_of_subset_of_nonneg hCoeffNeValuation (fun d hd _ => hLogEqLogNonneg_16 d hd)
   have powLePowIffRightOfLtOne : T⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
-  have hsum := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SrcCompatAevalIffTgtData.mprInProof hreg s ((by exact_mod_cast hCardEqCardFilterLe_2 : (s.card : ℝ) ≤ n).trans hnS) honeImpl
+  have hsum := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SrcCompatAevalIffTgtData.mprInProof hreg s ((by exact_mod_cast hCardEqCardFilterLe_2 : (s.card : ℝ) ≤ n).trans hnS) honeImpl
     (hPrimesGt_3 s hCoeffNeValuation) elimSym_2 (B := fun d => p (d + 1) * T ^ c) (e := fun _ => T⁻¹)
     (fun d hd => (Finset.single_le_sum hLogEqLogNonneg_16 (hCoeffNeValuation hd)).trans hG) (hRangeEqInfinitePlace.trans hG)
     (fun _ _ => powLePowIffRightOfLtOne) hpiece
@@ -184,4 +184,4 @@ theorem rangeLePrimes (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hW 
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast hCardEqCardFilterLe_2) (inv_nonneg.mpr hT0Impl.le)
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

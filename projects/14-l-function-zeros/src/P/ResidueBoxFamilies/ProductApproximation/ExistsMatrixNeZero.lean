@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.OrderReduction.RationalPointGtSqrt
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
@@ -24,7 +24,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 private theorem famIdentity_24 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]
     [DecidableEq κ] {Γ : ι × κ → Type} [∀ p, Fintype (Γ p)] (F : ∀ p, FamImpl w (Γ p))
     (X : MixedSampleSpace → ∀ p, Γ p) (hX : IsUniformLocal X) :
-    (FamImpl.productSubmodules F).Y X = (FamImpl.productSubmodules fun i => FamImpl.productSubmodules fun a => F (i, a)).Y (fun o i a => X o (i, a)) := by
+    (FamImpl.pi F).Y X = (FamImpl.pi fun i => FamImpl.pi fun a => F (i, a)).Y (fun o i a => X o (i, a)) := by
   obtain ⟨hU, hI⟩ := (iffCardSubmoduleIndep (E := fun p ω => X ω p)).mp hX
   have hx : ∀ p, IsPolarToInvariants ((F p).Y fun ω => X ω p) ∧ IsFixedByStabilizer (fun ω => X ω p) ((F p).Y fun ω => X ω p) :=
     fun p => ⟨matrixCondition_4 w.A.prod ((F p).mean _ (hU p)), (F p).fix _ (hU p)⟩
@@ -77,10 +77,10 @@ theorem existsMatrixNeZero : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
   have hLogBound_37 : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
   have ho₁ : 0 ≤ o₁ sc := Real.rpow_nonneg (by linarith) _
   have toSInProof := rationalPointGtSqrt hr (by linarith) hNS (by linarith) s.rat hν commuteInProof_56 sqrtInProof_47
-  refine ⟨⟨fun p => s.ζ p.2, fun p => s.good p.2, famBox_9 N s.y, rationalPointComapSubmodule (boxInProof_12 N) toSInProof, ?_⟩,
+  refine ⟨⟨fun p => s.ζ p.2, fun p => s.good p.2, famBox_9 N s.y, rationalPointComap (boxInProof_12 N) toSInProof, ?_⟩,
     rfl, ?_⟩
   · intro X hX
-    have hActIdentity_5 := (CondSuccCondition.productSubmodules fun _ : Fin N => s.isOpenMemTarget).comapSubmodule (boxInProof_12 N (q := q)) X hX
+    have hActIdentity_5 := (CondSuccCondition.pi fun _ : Fin N => s.isOpenMemTarget).comap (boxInProof_12 N (q := q)) X hX
     have hε : 0 ≤ ε * Real.sqrt (Fintype.card σ) := by
       obtain ⟨E, -, -, hE, -⟩ := finsuppIdentity (Box q) ∅
       exact le_trans dist_nonneg (s.isOpenMemTarget E hE)
@@ -89,7 +89,7 @@ theorem existsMatrixNeZero : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
     rw [Fintype.card_prod, Fintype.card_fin]
     exact sqrtBound_65 hε ho₁
   · intro δ hA Q _ hQq hQb J
-    have hElimIdentity_3 : ∀ i : Fin N, Le zMod_2 (FamImpl.productSubmodules fun α => (J (i, α)).toNeZeroSubmoduleZModDigitsData.toFamImpl) s.y
+    have hElimIdentity_3 : ∀ i : Fin N, Le zMod_2 (FamImpl.pi fun α => (J (i, α)).toNeZeroSubmoduleZModDigitsData.toFamImpl) s.y
         (δ * Real.sqrt (Fintype.card σ)) := fun i =>
       hA (fun α => Q (i, α)) (fun α => hQq (i, α))
         (fun α => ⟨(hQb (i, α)).1, (hQb (i, α)).2.trans (by linarith)⟩) (fun α => J (i, α))
@@ -97,7 +97,7 @@ theorem existsMatrixNeZero : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
       obtain ⟨E, -, -, hE, -⟩ := finsuppIdentity ((∀ α, ZMod (Q ((⟨0, by omega⟩ : Fin N), α))) × Box q) ∅
       exact le_trans dist_nonneg ((hElimIdentity_3 ⟨0, by omega⟩).2 (fun o => (E o).1) (fun o => (E o).2) hE)
     have hActIdentity_5 := actGt_2 (act := fun i => @zMod_2 σ (fun α => Q (i, α)) q)
-      (F := fun i => FamImpl.productSubmodules fun α => (J (i, α)).toNeZeroSubmoduleZModDigitsData.toFamImpl) (G := fun _ => s.y)
+      (F := fun i => FamImpl.pi fun α => (J (i, α)).toNeZeroSubmoduleZModDigitsData.toFamImpl) (G := fun _ => s.y)
       (δ := fun _ => δ * Real.sqrt (Fintype.card σ)) hElimIdentity_3
     refine ⟨fun d => bijectiveGt d, fun A X modInProof => ?_⟩
     have hA' : IsUniformLocal A := submoduleSubmoduleHA (E := A) (E' := X) modInProof

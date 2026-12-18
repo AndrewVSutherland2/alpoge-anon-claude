@@ -11,19 +11,19 @@ open scoped NNReal
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.matrixInProof_102.HPosCoeInvTheory
+namespace ArtinLSeries.ProductFamilyEstimates.matrixInProof_102.HPosCoeInvTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArtinLSeries.ProductFamilyEstimates
 
 theorem subalgebraLeCard : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ]
     [DecidableEq Φ] {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
     ∀ P ∈ sc.ω.S,
       2 ≤ h * Real.exp (k₀ * η) ∧ 3 * artinLSeriesCutOutInWeight_3 h ≤ ((P : ℕ) : ℝ) * (h * Real.exp (k₀ * η)) ∧
-        (∀ μ ∈ expLog_3 h η k₀, μ ∈ ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ)) ∧ artinLSeriesCutOutInWeight β r < (P : ℕ) ∧
-        (((((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r)⁻¹ : ℝ≥0) : ℝ) * (2 * √(IndicatorProfiles.leTransPushNeg (P : ℕ) (artinLSeriesCutOutInWeight β r) sc.n)) ≤
+        (∀ μ ∈ expLog_3 h η k₀, μ ∈ ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ)) ∧ stepCount β r < (P : ℕ) ∧
+        (((((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r)⁻¹ : ℝ≥0) : ℝ) * (2 * √(IndicatorProfiles.leTransPushNeg (P : ℕ) (stepCount β r) sc.n)) ≤
           ResidueFamilyEstimates.oneInProof sc 1 := by
-  obtain ⟨c, hc⟩ := ArtinLSeries.CutOutInWeightImpl.HPosMeasureTheoryTheory.expLeLog
+  obtain ⟨c, hc⟩ := ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory.expLeLog
   refine ⟨c, ?_⟩
   intro w sc h η β r Φ _ _ k₀ Θ z lo U envInProof US zc hN hR P hP
   obtain ⟨hr, ha, h2, hIooIdentity, hend, -, hErrBound⟩ := hc hN hR P hP
@@ -49,10 +49,10 @@ theorem subalgebraLeCard : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpp
       push_cast
       ring
     rw [hcoe]
-    have hs : 0 ≤ √(IndicatorProfiles.leTransPushNeg (P : ℕ) (artinLSeriesCutOutInWeight β r) sc.n) := Real.sqrt_nonneg _
+    have hs : 0 ≤ √(IndicatorProfiles.leTransPushNeg (P : ℕ) (stepCount β r) sc.n) := Real.sqrt_nonneg _
     have hcard : (0 : ℝ) ≤ (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) := Nat.cast_nonneg _
     have hpos : 0 < 3 * (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) := by positivity
     rw [inv_mul_le_iff₀ hpos]
     nlinarith [mul_nonneg hcard hs]
 
-end ArtinLSeries.CutOutInWeightImpl.matrixInProof_102.HPosCoeInvTheory
+end ArtinLSeries.ProductFamilyEstimates.matrixInProof_102.HPosCoeInvTheory

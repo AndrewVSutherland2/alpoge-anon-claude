@@ -22,7 +22,7 @@ theorem matrixDistinct (A : SubmoduleMaskElimMaskData) (P : Nat.Primes) {U U' : 
 theorem matrixEqRel_4 (A : SubmoduleMaskElimMaskData) (P : Nat.Primes) (U U' : A.M.Sub Unit) :
     A.B.relGrpOver P (Matrix.fromCols (1 : Matrix Unit Unit ℤ) 1) (U.directSum U') =
       (A.B.pl P).T.rel (A.B.grpOver P (U ⊔ U')) (A.B.grpOver P U ⊔ A.B.grpOver P U') := by
-  rw [NumberFieldPrimesPlaceDegData.relGrpOver, matrixIdentity_150, SubmoduleSystem.Sub.directSumSubmodulesIdentity, A.B.subInProof_17, SubmoduleSystem.Sub.directSumSubmodulesIdentity]
+  rw [NumberFieldPrimesPlaceDegData.relGrpOver, matrixIdentity_150, SubmoduleSystem.Sub.directSumIdentity, A.B.subInProof_17, SubmoduleSystem.Sub.directSumIdentity]
   simp only [SubmoduleSystem.Sub.matrixEqS]
 
 theorem polynomialIdentityEqFinrankBound_2 (A : SubmoduleMaskElimMaskData) (P : A.PrImpl) (U U' : A.M.Sub Unit) :
@@ -51,7 +51,7 @@ theorem infinitePlaceLeLogHeight (A : SubmoduleMaskElimMaskData) {U U' : A.M.Sub
   have real := ENNReal.toReal_mono (ENNReal.mul_ne_top (ENNReal.natCast_ne_top _) fin) bound
   rw [ENNReal.toReal_sum fun _ _ => FiniteMassSubmoduleSystem.relDistinct _ _, ENNReal.toReal_mul, ENNReal.toReal_natCast,
     matrixEqRel_4] at real
-  simp only [matrixIdentity_150, SubmoduleSystem.Sub.directSumSubmodulesIdentity, A.B.polynomialIdentityIdentity_3, SubmoduleSystem.Sub.matrixEqS] at real
+  simp only [matrixIdentity_150, SubmoduleSystem.Sub.directSumIdentity, A.B.polynomialIdentityIdentity_3, SubmoduleSystem.Sub.matrixEqS] at real
   rw [Finset.sum_congr rfl fun τ _ => polynomialIdentityEqFinrankBound_2 A ⟨P, τ⟩ U U']
   exact real
 

@@ -83,7 +83,7 @@ end ToNNRealZeroToNNRealOfNonposTheory
 
 open ToNNRealZeroToNNRealOfNonposTheory CoeToNNRealPowLeTheory
 
-theorem sumMemRange_12 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem sumMemRange_12 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (n r q : ℕ) [NeZero q] (f : MvPolynomialSubringCondition L) (t : ℝ) (X : MixedSampleSpace → expIdentity E.w.D q),
       1 ≤ n → n ≤ r → (r : ℝ) ≤ E.Z → (∀ τ j, f τ j ≤ n) →
       (∀ x y : (L ≃ₐ[ℚ] L) × ℕ, x.2 < E.intermediateFieldAlgebraicClosure → y.2 < E.intermediateFieldAlgebraicClosure → f x.1 x.2 ≠ 0 → f y.1 y.2 ≠ 0 →

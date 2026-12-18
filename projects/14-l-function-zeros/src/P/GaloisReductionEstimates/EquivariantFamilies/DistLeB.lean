@@ -3,7 +3,7 @@ module
 public import P.GaloisReductionEstimates.EquivariantFamilies.DistLeMatrix
 public import P.GaloisReductionEstimates.EquivariantFamilies.XIdentity
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixDerivationCondition
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 
 @[expose] public section

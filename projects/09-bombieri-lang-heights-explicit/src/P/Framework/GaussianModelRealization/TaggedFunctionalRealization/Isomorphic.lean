@@ -42,35 +42,35 @@ theorem tendstoGtEval_3 : (S, S') ∈ evalDistinctEqComapSubmodule U V ι ↔ �
   · rintro ⟨e, h, h'⟩
     exact ⟨_, fun n => ⟨e n, rfl⟩, h.prodMk_nhds h'⟩
 
-theorem directSumSubmodulesMembership (h : (S, S') ∈ evalDistinctEqComapSubmodule U V ι) (h' : (B, B') ∈ evalDistinctEqComapSubmodule U V κ) :
+theorem directSumMembership (h : (S, S') ∈ evalDistinctEqComapSubmodule U V ι) (h' : (B, B') ∈ evalDistinctEqComapSubmodule U V κ) :
     (S.directSum B, S'.directSum B') ∈ evalDistinctEqComapSubmodule U V (ι ⊕ κ) := by
   obtain ⟨e, h₁, h₂⟩ := tendstoGtEval_3.1 h
   obtain ⟨e', h₁', h₂'⟩ := tendstoGtEval_3.1 h'
-  exact tendstoGtEval_3.2 ⟨fun n => (e n).directSumSubmodules (e' n), EMetricSpaceEqOfEdistEqZeroTheory.tendstoGtDirectSumSubmodules h₁ h₁', EMetricSpaceEqOfEdistEqZeroTheory.tendstoGtDirectSumSubmodules h₂ h₂'⟩
+  exact tendstoGtEval_3.2 ⟨fun n => (e n).directSumSubmodules (e' n), EMetricSpaceEqOfEdistEqZeroTheory.tendstoGtDirectSum h₁ h₁', EMetricSpaceEqOfEdistEqZeroTheory.tendstoGtDirectSum h₂ h₂'⟩
 
 theorem tendstoGtMem {t : Matrix κ ι R} (ht : ValuationSubringFintyCondition t) (h : (S, S') ∈ evalDistinctEqComapSubmodule U V ι) :
     (S.map t, S'.map t) ∈ evalDistinctEqComapSubmodule U V κ := by
   obtain ⟨e, h₁, h₂⟩ := tendstoGtEval_3.1 h
   exact tendstoGtEval_3.2 ⟨fun n => (e n).map t ht, EMetricSpaceEqOfEdistEqZeroTheory.tendstoGt_4 t h₁, EMetricSpaceEqOfEdistEqZeroTheory.tendstoGt_4 t h₂⟩
 
-theorem comapSubmoduleMembership (t : Matrix κ ι R) (h : (S, S') ∈ evalDistinctEqComapSubmodule U V ι) (h' : (B, B') ∈ evalDistinctEqComapSubmodule U V κ) :
+theorem comapMembership (t : Matrix κ ι R) (h : (S, S') ∈ evalDistinctEqComapSubmodule U V ι) (h' : (B, B') ∈ evalDistinctEqComapSubmodule U V κ) :
     (S ⊓ B.comap t, S' ⊓ B'.comap t) ∈ evalDistinctEqComapSubmodule U V ι := by
   obtain ⟨e, h₁, h₂⟩ := tendstoGtEval_3.1 h
   obtain ⟨e', h₁', h₂'⟩ := tendstoGtEval_3.1 h'
   exact tendstoGtEval_3.2 ⟨fun n => .elimFromRows t (e n) (e' n),
-    EMetricSpaceEqOfEdistEqZeroTheory.tendstoGt_2 h₁ (EMetricSpaceEqOfEdistEqZeroTheory.tendstoGtComapSubmodule t h₁'), EMetricSpaceEqOfEdistEqZeroTheory.tendstoGt_2 h₂ (EMetricSpaceEqOfEdistEqZeroTheory.tendstoGtComapSubmodule t h₂')⟩
+    EMetricSpaceEqOfEdistEqZeroTheory.tendstoGt_2 h₁ (EMetricSpaceEqOfEdistEqZeroTheory.tendstoGtComap t h₁'), EMetricSpaceEqOfEdistEqZeroTheory.tendstoGt_2 h₂ (EMetricSpaceEqOfEdistEqZeroTheory.tendstoGtComap t h₂')⟩
 
 theorem subMem (t : Matrix κ ι R) (h : (S, S') ∈ evalDistinctEqComapSubmodule U V ι) (h' : (B, B') ∈ evalDistinctEqComapSubmodule U V κ) :
     (S.map t ⊔ B, S'.map t ⊔ B') ∈ evalDistinctEqComapSubmodule U V κ := by
   classical
-  simpa only [directSumSubmodulesIdentity, Sub.matrixEqS] using tendstoGtMem (matrixFromCols t) (directSumSubmodulesMembership h h')
+  simpa only [directSumIdentity, Sub.matrixEqS] using tendstoGtMem (matrixFromCols t) (directSumMembership h h')
 
-theorem comapSubmoduleMembership_3 [DecidableEq κ] {t : Matrix κ ι R} {s : Matrix ι κ R} (htsImpl : t * s = 1)
+theorem comapMembership_3 [DecidableEq κ] {t : Matrix κ ι R} {s : Matrix ι κ R} (htsImpl : t * s = 1)
     (h : (S, S') ∈ evalDistinctEqComapSubmodule U V ι) : (S.comap s, S'.comap s) ∈ evalDistinctEqComapSubmodule U V κ := by
   have hle : ∀ X : M.toSubmoduleSystem.Sub ι, X.map t ⊓ X.comap s = X.comap s := fun X => inf_eq_right.2 <| by
     rw [← Sub.matrixEqS (X.comap s), ← htsImpl, ← Sub.hIdentity]
-    exact monoIdentity t (comapSubmoduleLeB s X)
-  simpa only [hle] using comapSubmoduleMembership s (tendstoGtMem (matrixIff_11.2 ⟨s, htsImpl⟩) h) h
+    exact monoIdentity t (comapLeB s X)
+  simpa only [hle] using comapMembership s (tendstoGtMem (matrixIff_11.2 ⟨s, htsImpl⟩) h) h
 
 theorem subSubMemMem (h : (S, S') ∈ evalDistinctEqComapSubmodule U V ι) (h' : (T, T') ∈ evalDistinctEqComapSubmodule U V ι) :
     (S ⊔ T, S' ⊔ T') ∈ evalDistinctEqComapSubmodule U V ι := by
@@ -80,7 +80,7 @@ theorem subSubMemMem (h : (S, S') ∈ evalDistinctEqComapSubmodule U V ι) (h' :
 theorem subMem_2 (h : (S, S') ∈ evalDistinctEqComapSubmodule U V ι) (h' : (T, T') ∈ evalDistinctEqComapSubmodule U V ι) :
     (S ⊓ T, S' ⊓ T') ∈ evalDistinctEqComapSubmodule U V ι := by
   classical
-  simpa only [Sub.comapIffValuation_4] using comapSubmoduleMembership 1 h h'
+  simpa only [Sub.comapIffValuation_4] using comapMembership 1 h h'
 
 theorem sBound_12 (hUV : ∀ a, U a ≤ V a) (h : (S, S') ∈ evalDistinctEqComapSubmodule U V ι) : S ≤ S' :=
   closure_minimal (by rintro _ ⟨e, rfl⟩; exact e.evalBoundInProof_7 hUV) EMetricSpaceEqOfEdistEqZeroTheory.isClosedBound h

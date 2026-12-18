@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace SymplecticEmbeddingZilberPink.MapContinuousIsBoundedSMulTheory
 open Metric Set Complex Filter Topology SubdomainZilberPink
-open SiegelModularVarieties (Pt Lie pNeEval ofRealIdentity existsSurjectiveMapRingHom IntegralIdentityLogCondition slice co grpOverComplexOrder metricStrictBound grpOver coefficientNormImpl GrpOverDetCondition LieSubmoduleSubmoduleCondition_5 LieSubmoduleSubmoduleCondition_3)
+open SiegelModularVarieties (Pt Lie pNeEval ofRealIdentity existsSurjectiveMapRingHom IntegralIdentityLogCondition slice co grpOverComplexOrder metricStrictBound grpOver ComplexStructureFacts GrpOverDetCondition LieSubmoduleSubmoduleCondition_5 LieSubmoduleSubmoduleCondition_3)
 open scoped Real
 
 lemma lam {K F : Type} [TopologicalSpace K] [CompactSpace K] [NormedAddCommGroup F] [NormedSpace ℂ F] {e : ℝ → K}
@@ -181,7 +181,7 @@ theorem chartImpl (addLePow_2 : GrpOverDetCondition) (argumentInProof_5 : LieSub
     · change grpOverComplexOrder τ₀ (E (F (co τ₀ (Matrix.of τ)))) = Matrix.of τ
       rw [e']; exact (c1 _ hτ.1).2
 
-theorem differentiableAtGtFderiv (l1 : coefficientNormImpl) (addLePow_2 : GrpOverDetCondition) (argumentInProof_5 : LieSubmoduleSubmoduleCondition_5) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) : IsOpenDifferentiableOnCondition_2 := by
+theorem differentiableAtGtFderiv (l1 : ComplexStructureFacts) (addLePow_2 : GrpOverDetCondition) (argumentInProof_5 : LieSubmoduleSubmoduleCondition_5) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) : IsOpenDifferentiableOnCondition_2 := by
   intro g 𝔥 τ₀ h
   obtain ⟨m, D, Φ, Ψ, o, p, q⟩ := chartImpl addLePow_2 argumentInProof_5 dimInProof_5 h
   have up : ∀ f, OpensDifferentiableAtToMulData (existsSurjectiveMapRingHom 𝔥) f → DifferentiableOn ℂ (fun w => f (Matrix.of (Φ w))) D := fun f hf =>

@@ -31,7 +31,7 @@ theorem existsArithmeticActionSqrtBound (hc : PtsBijOnCondition) : ∃ C, 0 ≤ 
   rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, arithmeticAction]
   ring
 
-theorem vEqAlgebraicIndependent (lv : F.CanonicalHeightsImpl) (h3 : 3 ∣ M) (hy : y ∈ D.X) (γ : D.subMembership M) (e : arithmeticAction γ.1 y = y) : γ = 1 := by
+theorem vEqAlgebraicIndependent (lv : F.MemCongruenceSubgroupIff) (h3 : 3 ∣ M) (hy : y ∈ D.X) (γ : D.subMembership M) (e : arithmeticAction γ.1 y = y) : γ = 1 := by
   have a := matrixIdentity_77 (idealIdentity_19 (((lv D M).1 _).1 γ.2).1) y
   choose T hT using fun i j => (Int.natCast_dvd_natCast.2 h3).trans ((((lv D M).1 _).1 γ⁻¹.2).2 i j)
   have b : idealIdentity ℝ γ.1⁻¹ = 1 + (3 : ℝ) • (of T).map (Int.cast : ℤ → ℝ) := Matrix.ext fun i j => by
@@ -72,7 +72,7 @@ structure filterInProof_5 : Prop where
   auImpl : SubfieldCountableCondition
   hc : PtsBijOnCondition
   addBound_2 : BasisDifferentiableCondition
-  lv : F.CanonicalHeightsImpl
+  lv : F.MemCongruenceSubgroupIff
 variable (H : filterInProof_5) (h₁ : y₁ ∈ D.X)
 include H
 theorem filterInProof_5.subgroupEquiv_2 (γ : D.subMembership M) : ArithmeticActionCondition_2 D.L D.y₀ γ.1 := (((H.lv D M).1 _).1 γ.2).1

@@ -2,7 +2,7 @@ import P.ArithmeticVariants.GrowthSteps.MvPolynomialAlgebraicIndependent
 import P.ArithmeticVariants.GrowthSteps.DomainGtForm
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2
 open MvPolynomial Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.GrowthSteps.FinsetProdPowSubTheory
 
 theorem algebraMapCoord_2 (hg : PrimeCharPCondition_27) : MvPolynomialAlgebraicIndependent_3 := by
@@ -27,4 +27,4 @@ theorem algebraMapCoord_2 (hg : PrimeCharPCondition_27) : MvPolynomialAlgebraicI
     simp only [evalDerivation, Polynomial.eval₂_sub, Polynomial.eval₂_mul, Polynomial.eval₂_C] at h
     rw [FieldCharZeroCharZeroData.coordImpl, div_eq_iff (hBs (.inl (e j))), evalDerivation, evalDerivation, sub_eq_zero.1 h]
     simp [derivationInProof_2, mul_comm]
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2

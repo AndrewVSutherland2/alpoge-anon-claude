@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 namespace UniformPoints.EssFiniteTypeIffFgTopIffTheory_2.C
 open IntermediateField UniformBounds UniformBounds.EssFiniteTypeIffFgTopIffTheory
-theorem uniformPoints_43 (linearIndependentInProof : UniformPoints.C.TrdegSubmoduleCondition_3) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (aevalIdentity_6 : UniformBounds.AlgebrCondition) (ptsLeDetIdentity : UniformBounds.SubmoduleTrdegCondition) (uniformBoundsArtinLSeries : UniformBounds.ArtinLSeriesImpl) (ord : UniformBounds.BasisIntermediateFieldCondition) (completionIdentity : UniformBounds.OrderIntermediateFieldCondition) (isAlgebraicIff_2 : UniformBounds.MatrixZModCondition_3) (cn : UniformBounds.MvPowerSeriesOrderCondition) : UniformPoints.C.TrdegSubmoduleCondition_2 := by
+theorem uniformPoints_43 (linearIndependentInProof : UniformPoints.C.TrdegSubmoduleCondition_3) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (aevalIdentity_6 : UniformBounds.AlgebrCondition) (ptsLeDetIdentity : UniformBounds.SubmoduleTrdegCondition) (argumentInProof_164 : UniformBounds.ArtinLSeriesImpl) (ord : UniformBounds.BasisIntermediateFieldCondition) (completionIdentity : UniformBounds.OrderIntermediateFieldCondition) (isAlgebraicIff_2 : UniformBounds.MatrixZModCondition_3) (cn : UniformBounds.MvPowerSeriesOrderCondition) : UniformPoints.C.TrdegSubmoduleCondition_2 := by
   intro k K _ _ _ _ f aMemIntermediateField n aevalLeMul n0 U fU hMemOfMemNhdsWithinIdentity
   obtain ⟨n', t, ht, e⟩ := isTranscendenceBasisEqQ f
   obtain rfl : n' = n := Nat.cast_injective (e.symm.trans aevalLeMul)
@@ -26,7 +26,7 @@ theorem uniformPoints_43 (linearIndependentInProof : UniformPoints.C.TrdegSubmod
   obtain ⟨D', hD', -⟩ := (vEqZero k F submoduleZMod_2 _ t' ht').1
   obtain ⟨τ', ty'⟩ := (aevalIdentity_6.1 k F submoduleZMod_2 _ t' D' hD').1
   have ad : Algebra.trdeg k F + Algebra.trdeg F K ≤ n' := ((trdeg_add_eq k F).trans aevalLeMul).le
-  obtain ⟨j', p', N, powBoundCastInjective, l⟩ := low ptsLeDetIdentity uniformBoundsArtinLSeries isAlgebraicIff_2 cn f aMemIntermediateField ty' le_rfl (Nat.cast_le.1 (e'.ge.trans (le_self_add.trans ad))) (le_add_self.trans ad) (fU.pow j) (pow_ne_zero j instIsUltrametricDistMatrix)
+  obtain ⟨j', p', N, powBoundCastInjective, l⟩ := low ptsLeDetIdentity argumentInProof_164 isAlgebraicIff_2 cn f aMemIntermediateField ty' le_rfl (Nat.cast_le.1 (e'.ge.trans (le_self_add.trans ad))) (le_add_self.trans ad) (fU.pow j) (pow_ne_zero j instIsUltrametricDistMatrix)
     (existsEqAddOneOfNeZeroNe_2 instIsUltrametricDistMatrix hMemOfMemNhdsWithinIdentity j0Impl) a0 (hF _ t' D' τ' ty').1 ((hF _ t' D' τ' ty').2 _ cp)
   refine ⟨F, hLamEqLamSubmodule, equivFinInProof, j, j0Impl, 2 * 2 ^ n' * a, by positivity, j', p', N, linearIndependentInProof k K aMemIntermediateField _ t D τ _ ty (fU.pow j) _ cp, by rwa [pow_mul], ?_⟩
   exact (mul_assoc _ _ _).trans_le ((Nat.mul_le_mul_left _ l).trans ((mul_assoc _ _ _).ge.trans (Nat.mul_le_mul_right _ (ackBound n'))))

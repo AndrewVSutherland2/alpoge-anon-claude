@@ -77,7 +77,7 @@ theorem normBoundInProof_89 (ε : ℝ) (e0 : 0 < ε) : ∃ N ∈ submoduleInProo
   rw [← PadicInt.ker_toZModPow, RingHom.sub_mem_ker_iff]
   exact padicIntIdentity g 1 h ((n.2 g hg ζ (Finset.mem_singleton_self ζ)).trans (apprIdentity i ζ h.pow_eq_one))
 variable (C p) in
-theorem towerImpl : ∃ ζ : ℕ → C, ∀ j, IsPrimitiveRoot (ζ j) (p ^ j) ∧ ζ (j + 1) ^ p = ζ j := by
+theorem exists_compatible_primitiveRoots : ∃ ζ : ℕ → C, ∀ j, IsPrimitiveRoot (ζ j) (p ^ j) ∧ ζ (j + 1) ^ p = ζ j := by
   have st : ∀ j (z : {z : C // IsPrimitiveRoot z (p ^ j)}), ∃ w : {z : C // IsPrimitiveRoot z (p ^ (j + 1))}, w.1 ^ p = z.1 :=
     fun j z => by
       obtain ⟨w, h⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot C (p ^ (j + 1))

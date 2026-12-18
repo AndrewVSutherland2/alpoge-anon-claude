@@ -7,7 +7,7 @@ public import P.ResidueGeometry.LiftingModels.Subfield
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.DenseGeometryEstimates.CutOutInWeightImpl
+namespace Arithmetic.E.DenseGeometryEstimates.WindowTentLift
 open ArithmeticProofFramework RadialMetricAction IsCompleteCAT0 ResidueGeometry ResidueGeometry.LevelLift
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {j : ℕ} {η l η' l' : ℝ} {D : PrimeDigitModel W} {G : PrimePowerFiltrationRule W j}
 variable [K : MeasurableSetIndicatorIndicatorClass]
@@ -121,4 +121,4 @@ theorem subfieldInProof_3.aevalEqU (hΦ : subfieldInProof_3 O η' l' u Φ) : IsF
   rw [← dist_eq_zero, ← (distIdentity_21 (hΦ.topInProof_2.g _) (subringIff.2 on) (iffInvOneOneSmul.2 (off.g hI signIdentity)) (iffInvOneOneSmul.2 off)).1,
     boxMidIdentityEq, ← e, boxMidIdentityEq, dist_self]
 
-end Arithmetic.E.DenseGeometryEstimates.CutOutInWeightImpl
+end Arithmetic.E.DenseGeometryEstimates.WindowTentLift

@@ -117,7 +117,7 @@ theorem logBound_5 {a : ℕ} {G G' : ℕ → ℕ} (h : MatrixTranslateIsSymmPhas
 end NumberFieldPolynomialCondition
 
 open NumberFieldPolynomialCondition in
-theorem langCondition_3 : LangCondition_8 := by
+theorem rootHeightLeParamHeight : RootHeightLeParamHeight := by
   intro a G G' hstepImpl g F τ _ _ _ w x R hR ⟨k, hk⟩ hx
   obtain ⟨p, hSpanIdentity⟩ : ∃ p : Polynomial F, p = R.map (aeval w).toRingHom := ⟨_, rfl⟩
   have hcoeff : ∀ j, p.coeff j = aeval w (R.coeff j) := fun j => by
@@ -163,7 +163,7 @@ theorem langCondition_3 : LangCondition_8 := by
       _ ≤ (g + 1) * (2 * B) := by
           gcongr
   have oneLeExpExp := Arithmetic.V.BoundedDegreeImpl.leadingCoeffPolynomial F p x hp hpx
-  have hcoImpl := Arithmetic.V.BoundedDegreeImpl.ExplicitInequalitiesImpl.LangCondition.logHeightLeNatDegree p hp
+  have hcoImpl := Arithmetic.V.BoundedDegreeImpl.ExplicitInequalitiesImpl.RootHeightLeParamHeight.logHeightLeNatDegree p hp
   have hc : (2 * ((g : ℝ) + 1) ^ 2 + 1) ≤ G' g := by exact_mod_cast logBound_5 hstepImpl g
   show logHeight₁ x / d ≤ _
   rw [div_le_iff₀ hd]

@@ -15,13 +15,13 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 theorem PairMemDomUpperData.matrixEqCone {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L) (P : Nat.Primes)
     (h7 : 7 ≤ (P : ℕ)) {n : ℕ} {a b : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (hb : MeasurableCondition n b)
     {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) :
-    conePairing (w.derivationInProof.coneImpl P n a E) (w.derivationInProof.coneImpl P n b E) = Cone.cardEqT P n a b :=
+    conePairing (w.derivationInProof.localDigitFiltration P n a E) (w.derivationInProof.localDigitFiltration P n b E) = Cone.cardEqT P n a b :=
   w.derivationInProof.matrixEqCone P h7 ha hb hE
 
 theorem PairMemDomUpperData.AtTopMeasureCondition.existsSubmoduleZMod_2 {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -131,4 +131,4 @@ theorem PairMemDomUpperData.distLeAdd_5 {L : Type} [Field L] [NumberField L] [Is
   rw [h8Impl] at key
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

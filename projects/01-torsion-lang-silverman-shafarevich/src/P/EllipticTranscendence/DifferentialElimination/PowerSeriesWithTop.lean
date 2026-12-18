@@ -579,7 +579,7 @@ theorem aevalIdentityAlgebraMap {y : Fin 5 → K} (hryImpl : 2 * y 0 * (y 0 - 1)
   fin_cases i <;> fin_cases j <;> simp [matrixInProof_129, matrixInProof_162, YaImpl, ratFunc_6, charpolyCarrier, hc] <;> (first | exact genInProof_2 nu 0 | exact hy1 | exact unfoldMapNeg nu hh' | exact unfoldMapNeg nu (nonunitsIff nu) | simpa using algebraMapInProof_3 nu h2 hy1)
 
 include hQ in
-theorem mulVecInProof_2 {zilberPinkHeightsIdentity : Type} [Field zilberPinkHeightsIdentity] [Algebra zilberPinkHeightsIdentity K] (ddImpl : Derivation zilberPinkHeightsIdentity K K)
+theorem mulVecInProof_2 {argumentInProof_168 : Type} [Field argumentInProof_168] [Algebra argumentInProof_168 K] (ddImpl : Derivation argumentInProof_168 K K)
     {y q : Fin 5 → K} (hryImpl : 2 * y 0 * (y 0 - 1) * y 1 = 1) (hrq : 2 * q 0 * (q 0 - 1) * q 1 = 1)
     (hy1 : WithTopCondition nu 0 (y 1)) (hq1Impl : WithTopCondition nu 0 (q 1)) (hy0 : WithTopCondition nu 0 (y 0)) (hq0Impl : WithTopCondition nu 0 (q 0))
     (P : Matrix (Fin 3) (Fin 3) K) (hP0 : ∀ i j, WithTopCondition nu 0 (P i j)) (e A subalgebraInProof_15 μ' : ℤ) (he : 0 ≤ e)
@@ -640,7 +640,7 @@ theorem kLeMul {k : ℤ} {T : ℕ} {t w : K} (h : WithTopCondition nu k (t ^ 2 *
       omega
 
 include hQ in
-theorem htdefLeTrans {zilberPinkHeightsIdentity : Type} [Field zilberPinkHeightsIdentity] [Algebra zilberPinkHeightsIdentity K] (ddImpl : Derivation zilberPinkHeightsIdentity K K) (π : K)
+theorem htdefLeTrans {argumentInProof_168 : Type} [Field argumentInProof_168] [Algebra argumentInProof_168 K] (ddImpl : Derivation argumentInProof_168 K K) (π : K)
     (hπ : nu π = 1) {y q : Fin 5 → K} (hy : ∀ i, WithTopCondition nu 0 (y i)) (hq : ∀ i, WithTopCondition nu 0 (q i))
     (ht : WithTopCondition nu 1 (q 0 - y 0)) (hryImpl : 2 * y 0 * (y 0 - 1) * y 1 = 1)
     (hrq : 2 * q 0 * (q 0 - 1) * q 1 = 1) (μ : ℕ) (hμ : 2 ≤ μ)
@@ -752,7 +752,7 @@ theorem htdefLeTrans {zilberPinkHeightsIdentity : Type} [Field zilberPinkHeights
       exact_mod_cast this
     push_cast [A2] at this
     omega
-  have stdAddCharInProof_11 := matrixIsUnit_3 zilberPinkHeightsIdentity K ddImpl (y 0) (q 0) n n' hdet0 hMatrixEqMulVec_2
+  have stdAddCharInProof_11 := matrixIsUnit_3 argumentInProof_168 K ddImpl (y 0) (q 0) n n' hdet0 hMatrixEqMulVec_2
   have hz := hM2 _ stdAddCharInProof_11
   have hU : IsUnit matrixInProof_2.det := isUnit_iff_ne_zero.mpr hdet0
   have hPs : matrixInProof_994 * matrixInProof_2⁻¹ = E * matrixInProof_2⁻¹ + P := by

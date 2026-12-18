@@ -28,7 +28,7 @@ theorem existsPrimesCard (hH : NeZeroMeasurableConditionCondition) (hC : CardBel
       sc₁.lo = sc.lo → sc₁.Y = sc.Y → ParWidthFactorialBoundTestData c sc g →
     ∀ (q₀ : Nat.Primes), (q₀ : ℝ) ≤ sc.T →
     ∀ (σ : Type) [Fintype σ] [DecidableEq σ], (Fintype.card σ : ℝ) ≤ sc.T →
-    ∀ (L : ℕ) (finiteTypeEqSpec : σ → TowerConstantsImpl g L) (iA tA : σ → ℕ), g.K ≤ 2 * L →
+    ∀ (L : ℕ) (finiteTypeEqSpec : σ → AntitoneWindowProfile g L) (iA tA : σ → ℕ), g.K ≤ 2 * L →
       Real.exp (L * g.η) ≤ q₀ * (1 - 1 / sc.T) →
       (∀ α, L ≤ iA α ∧ iA α ≤ tA α ∧ tA α ≤ g.K) →
       (∀ α i, iA α ≤ i → i < tA α → (finiteTypeEqSpec α).finiteTypeEqSpec i = 1) → (∀ α i, tA α ≤ i → (finiteTypeEqSpec α).finiteTypeEqSpec i = 0) →
@@ -161,13 +161,13 @@ theorem existsPrimesCard (hH : NeZeroMeasurableConditionCondition) (hC : CardBel
   have hfB : ∀ α i, ((finiteTypeEqSpec α).cardBoundLeRfl (iA α)).f i ≤ sc'.n := by
     intro α i
     rw [hScH'Y_10]
-    simp only [TowerConstantsImpl.cardBoundLeRfl, TowerConstantsImpl.cardBound_2]
+    simp only [AntitoneWindowProfile.cardBoundLeRfl, AntitoneWindowProfile.cardBound_2]
     split_ifs
     · exact le_trans (Nat.sub_le _ _) (le_trans ((finiteTypeEqSpec α).anti (Nat.zero_le i)) (hLe_91 α))
     · exact Nat.zero_le _
   have hBelowEqBy : ∀ α, ((finiteTypeEqSpec α).cardBoundLeRfl (iA α)).BelowInProof (g.β * Real.exp (iA α * g.η)) := by
     intro α i _ _ hf
-    simp only [TowerConstantsImpl.cardBoundLeRfl] at hf
+    simp only [AntitoneWindowProfile.cardBoundLeRfl] at hf
     split_ifs at hf with hi
     · have : ((i : ℝ) + 1) * g.η ≤ (iA α : ℝ) * g.η :=
         mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.succ_le_of_lt hi) g.hValuePos_2.le

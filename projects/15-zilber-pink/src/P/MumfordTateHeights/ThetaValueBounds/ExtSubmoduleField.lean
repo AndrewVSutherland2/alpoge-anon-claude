@@ -371,7 +371,7 @@ open OptimalSubvarieties.ThetaGaloisOrbits (closedBallMembership IsSymmSubCondit
 open ThetaFunctions (subalgebraEnd_2 isAlgebraicIff)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
-theorem finrankLeArithmeticAction (x : Ext) (h0 : submoduleField) (h1 : PolynomialMonicCondition) (hq : EffectiveLieBounds.ElimCardContainsSpecialLinear_3) {M R₀ : ℕ} (valuationLtOne : EffectiveLieBounds.TwoFamGenSymData g M) (hB₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (β : g ≤ R₀)
+theorem finrankLeArithmeticAction (x : Ext) (h0 : submoduleField) (h1 : PolynomialMonicCondition) (hq : EffectiveLieBounds.ElimCardContainsSpecialLinear_3) {M R₀ : ℕ} (valuationLtOne : EffectiveLieBounds.TwoFamGenSymData g M) (hB₀ : SiegelOptimalBounds.IsLarge R₀) (β : g ≤ R₀)
     (β' : r ≤ R₀) (hMBound_19 : M ≤ R₀) : ∃ a : ℕ, a ≤ SiegelOptimalBounds.E 4 R₀ ∧ ∀ (T : Pt (g + r)) (k : ThetaGaloisOrbits.snocLast) [NumberField k]
     y (γ : submoduleAddSubmonoid (g + r)) (X : ℕ), MvPolynomialAevalCondition M T k y → baseVarInProof γ → arithmeticActionImpl γ.1 T ∈ detEqUniv g r → Module.finrank ℚ k + ht y ≤ X →
       0 ≤ ht y ∧ ∃ k', FiniteDimensionalMvPolynomial M (arithmeticActionImpl γ.1 T) k' (a * X : ℕ) := by

@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.OrderReduction.TopValLt
-import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 import P.ResidueBoxFamilies.FamilyOperations.EquivArrowProdEquivProdArrow
 import P.ResidueBoxFamilies.FamilyOperations.MonomialSplitting
 import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
@@ -11,7 +11,7 @@ import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.ProjectionToBaseCong
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VarInsertSubsetIff
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Matrix
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Subgroup
 import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
@@ -69,7 +69,7 @@ theorem powIdentity_697 {n j : ℕ} (hnj : n ≤ j) (p : ZMod (2 ^ n) × ZMod (2
 def coordImpl {n j : ℕ} (hnj : n ≤ j) (θ ρ : ℝ≥0) (F : FamImpl w (ZMod (2 ^ j))) :
     FamImpl w (ZMod (2 ^ n) × ZMod (2 ^ (j - n))) :=
   FamilyOperations.distDistBound ρ Prod.snd
-    (FamilyOperations.comapSubmodule _ (FamilyOperations.uniqueApplySymmApply (Equiv.ofBijective _ (bijectiveInProof_5 hnj))) (FamImpl.smul θ F))
+    (FamilyOperations.comap _ (FamilyOperations.uniqueApplySymmApply (Equiv.ofBijective _ (bijectiveInProof_5 hnj))) (FamImpl.smul θ F))
 
 theorem pushCoord {sc : UltrafilterTendstoAtTopRepData} {j : ℕ} (hj : sc.n ≤ j) (F : FamImpl w (ZMod (2 ^ j))) (θ : ℝ≥0) {E : ℝ}
     (htop : ∀ B : MixedSampleSpace → ZMod (2 ^ j), IsUniformLocal B →
@@ -125,7 +125,7 @@ theorem sqrtIdentity_20 {σ : Type} [Fintype σ] (θ : ℝ≥0) (E : ℝ) :
 
 end SqrtEqZeroAddMulDivLeftTheory
 
-theorem pushComapSubmodule {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} {k : Fin (m + 1) → ℕ} (hk : ∀ i, sc.n ≤ k i)
+theorem pushComap {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} {k : Fin (m + 1) → ℕ} (hk : ∀ i, sc.n ≤ k i)
     {a : ℕ → ℝ → ℝ≥0} (J : ∀ i, w.AtTopMeasureCondition sc (2 ^ k i) a) (θ : ℝ≥0) {E : ℝ}
     (htop : ∀ i, ∀ B : MixedSampleSpace → ZMod (2 ^ k i), IsUniformLocal B →
       dist (projFixedByStabilizer (fun o => ((B o).val : ZMod (2 ^ sc.n)))
@@ -133,11 +133,11 @@ theorem pushComapSubmodule {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
         (entropyFiltration w.A.toGaussianGeometry fun o => ((B o).val : ZMod (2 ^ sc.n))) ^ 2 ≤ E) :
     FamilyOperations.CondSuccCondition
       (FamilyOperations.push (FamilyOperations.add
-        (FamilyOperations.comapSubmodule (topInProof_29 (κ := κ) hk) (FamilyOperations.uniqueApplySymmApply (topInProof_29 (κ := κ) hk))
-          (FamImpl.smul θ (FamImpl.productSubmodules fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+        (FamilyOperations.comap (topInProof_29 (κ := κ) hk) (FamilyOperations.uniqueApplySymmApply (topInProof_29 (κ := κ) hk))
+          (FamImpl.smul θ (FamImpl.pi fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
         (FamilyOperations.distDistBound (θ * (sc.T ^ 2).toNNReal) Prod.snd FamilyOperations.aevalIff)))
       (FamImpl.filterLocal θ) (θ * Real.sqrt (Fintype.card (matrixInProof_2 κ m) * E)) := by
-  have hN := FamilyOperations.CondSuccCondition.productSubmodules (F := fun α => FamilyOperations.push (SqrtEqZeroAddMulDivLeftTheory.imLmEqReLm (κ := κ) hk θ (θ * (sc.T ^ 2).toNNReal)
+  have hN := FamilyOperations.CondSuccCondition.pi (F := fun α => FamilyOperations.push (SqrtEqZeroAddMulDivLeftTheory.imLmEqReLm (κ := κ) hk θ (θ * (sc.T ^ 2).toNNReal)
       (fun i => (J i).toNeZeroSubmoduleZModDigitsData.toFamImpl) α))
     (F' := fun _ : matrixInProof_2 κ m => FamImpl.filterLocal (w := w) (Γ := ZMod (2 ^ sc.n)) θ)
     fun α => SqrtEqZeroAddMulDivLeftTheory.pushCoord (hk α.2) _ θ (htop α.2)
@@ -145,11 +145,11 @@ theorem pushComapSubmodule {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
   intro X hX
   obtain ⟨hHyx_2, singleInProof_50⟩ := (iffCardSubmoduleIndep (E := fun α o => X o α)).1 hX
   have hR : (FamImpl.filterLocal (w := w) θ).Y X =
-      (FamImpl.productSubmodules fun _ : matrixInProof_2 κ m => FamImpl.filterLocal (w := w) (Γ := ZMod (2 ^ sc.n)) θ).Y X := by
+      (FamImpl.pi fun _ : matrixInProof_2 κ m => FamImpl.filterLocal (w := w) (Γ := ZMod (2 ^ sc.n)) θ).Y X := by
     show θ • entropyFiltration w.A.toGaussianGeometry X = boxSum Finset.univ fun α => θ • entropyFiltration w.A.toGaussianGeometry fun o => X o α
     rw [← ResidueGeometry.spanIdentity_3, ZeroFreeHalfPlane.spanIdentity_11 w.A singleInProof_50 fun α => (hHyx_2 α).1]
-  rw [SqrtEqZeroAddMulDivLeftTheory.pushIdentity_26 (y' := FamilyOperations.comapSubmodule FamilyOperations.equivArrowProdEquivProdArrow (FamilyOperations.uniqueApplySymmApply FamilyOperations.equivArrowProdEquivProdArrow)
-      (FamImpl.productSubmodules (SqrtEqZeroAddMulDivLeftTheory.imLmEqReLm (κ := κ) hk θ (θ * (sc.T ^ 2).toNNReal) fun i => (J i).toNeZeroSubmoduleZModDigitsData.toFamImpl))) X ?_,
+  rw [SqrtEqZeroAddMulDivLeftTheory.pushIdentity_26 (y' := FamilyOperations.comap FamilyOperations.equivArrowProdEquivProdArrow (FamilyOperations.uniqueApplySymmApply FamilyOperations.equivArrowProdEquivProdArrow)
+      (FamImpl.pi (SqrtEqZeroAddMulDivLeftTheory.imLmEqReLm (κ := κ) hk θ (θ * (sc.T ^ 2).toNNReal) fun i => (J i).toNeZeroSubmoduleZModDigitsData.toFamImpl))) X ?_,
     FamilyOperations.pushEqFam _ X hX, hR]
   · exact hN X hX
   intro U hU
@@ -158,7 +158,7 @@ theorem pushComapSubmodule {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
   have hUuImpl : IsUniformLocal U := (indepIff.1 hU).2.1
   obtain ⟨-, hIndepEqAlgebraicIndependent⟩ := (iffCardSubmoduleIndep (E := fun α o => U o α)).1 hUuImpl
   have hP := MeanFixTheory.famIdentity_20
-    (fun α : matrixInProof_2 κ m => FamilyOperations.comapSubmodule _ (FamilyOperations.uniqueApplySymmApply (Equiv.ofBijective _ (bijectiveInProof_5 (hk α.2))))
+    (fun α : matrixInProof_2 κ m => FamilyOperations.comap _ (FamilyOperations.uniqueApplySymmApply (Equiv.ofBijective _ (bijectiveInProof_5 (hk α.2))))
       (FamImpl.smul θ (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
     (fun _ => Prod.snd) (θ * (sc.T ^ 2).toNNReal) _ hV hIndepEqAlgebraicIndependent
   refine Eq.trans ?_ hP.symm

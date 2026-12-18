@@ -23,7 +23,7 @@ theorem isIntegralEqMinpoly {l g : A} (hl : Prime l) (hlg : ¬ l ∣ g) {i : ℕ
     rintro rfl
     exact hlg (dvd_zero l)
   have hOutDistinct : algebraMap A F l ≠ 0 := (map_ne_zero_iff _ hinj).2 hl.ne_zero
-  have constantHImpl : algebraMap A F g ≠ 0 := (map_ne_zero_iff _ hinj).2 hg0
+  have argumentInProof_140 : algebraMap A F g ≠ 0 := (map_ne_zero_iff _ hinj).2 hg0
   have withZeroInProof : algebraMap A K l ^ i * u = (algebraMap A F l) ^ i • u := by
     rw [Algebra.smul_def, map_pow, ← IsScalarTower.algebraMap_apply]
   have hgu : algebraMap A K g * u = algebraMap A F g • u := by
@@ -34,7 +34,7 @@ theorem isIntegralEqMinpoly {l g : A} (hl : Prime l) (hlg : ¬ l ∣ g) {i : ℕ
     exact minpolyIdentity_9 (pow_ne_zero _ hOutDistinct) u
   have boundedDegree_141 : minpoly F (algebraMap A K g * u) = (minpoly F u).scaleRoots (algebraMap A F g) := by
     rw [hgu]
-    exact minpolyIdentity_9 constantHImpl u
+    exact minpolyIdentity_9 argumentInProof_140 u
   have algebraMapInProof_149 : ∀ r, algebraMap A F ((minpoly A (algebraMap A K l ^ i * u)).coeff r) =
       (minpoly F u).coeff r * algebraMap A F l ^ (i * ((minpoly F u).natDegree - r)) := by
     intro r

@@ -265,7 +265,7 @@ theorem choice : ∀ realInProof_101 : ℝ, 0 < realInProof_101 → ∀ PosLinMo
       (pow_nonneg (by linarith) _) (by linarith) (le_mul_of_one_le_left hCoefficientNorm_11 hsn)
   have hLogInProof_2 : InjectiveMulVecCondition ce C₁ c₀ B x sc h η ε Θ n κ ⌈Real.log ε⁻¹ / η⌉₊ ⌈Real.log 2 / η⌉₊
       (2 ^ (k₁ * u + u + 2 * u)) R :=
-    { isDedekindDomainNeIsIntegral := ArtinLSeries.CutOutInWeightImpl.PostCarrier.leTransMaxBound hx1 hCBound_8 hS
+    { scales := ArtinLSeries.ProductFamilyEstimates.PostCarrier.leTransMaxBound hx1 hCBound_8 hS
       hh := listHeightLog
       hη := hValueNonneg_21
       existsCongr := hLe_62

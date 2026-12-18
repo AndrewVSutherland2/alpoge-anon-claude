@@ -50,7 +50,7 @@ end Carry
 namespace TruncatedWittVectorCarrier
 variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
 
-def bombieriLangHeightsAbcStatement (a b : R) : TruncatedWittVectorCarrier p R := TruncatedWittVector.mk p ![a, b]
+def ofCoeffs (a b : R) : TruncatedWittVectorCarrier p R := TruncatedWittVector.mk p ![a, b]
 
 def trunc : WittVector p R →+* TruncatedWittVectorCarrier p R := WittVector.truncate 2
 
@@ -76,19 +76,19 @@ def toFunCoeff : TruncatedWittVectorCarrier p R →+* R where
 
 def coeffInProof_5 (u : TruncatedWittVectorCarrier p R) : R := u.coeff 1
 
-def truncateSurjective (a : R) : TruncatedWittVectorCarrier p R := bombieriLangHeightsAbcStatement 0 a
+def truncateSurjective (a : R) : TruncatedWittVectorCarrier p R := ofCoeffs 0 a
 
-def lamWittVector (a : R) : TruncatedWittVectorCarrier p R := bombieriLangHeightsAbcStatement a 0
+def lamWittVector (a : R) : TruncatedWittVectorCarrier p R := ofCoeffs a 0
 
 private theorem coeffIdentity_361 (u : TruncatedWittVectorCarrier p R) : toFunCoeff u = u.coeff 0 := rfl
 
-@[simp] theorem aIdentity_59 (a b : R) : toFunCoeff (bombieriLangHeightsAbcStatement a b : TruncatedWittVectorCarrier p R) = a := by
-  rw [coeffIdentity_361, bombieriLangHeightsAbcStatement, TruncatedWittVector.coeff_mk]
+@[simp] theorem aIdentity_59 (a b : R) : toFunCoeff (ofCoeffs a b : TruncatedWittVectorCarrier p R) = a := by
+  rw [coeffIdentity_361, ofCoeffs, TruncatedWittVector.coeff_mk]
   rfl
 
 omit [Fact p.Prime] [CommRing R] in
-@[simp] theorem coeffEqB (a b : R) : coeffInProof_5 (bombieriLangHeightsAbcStatement a b : TruncatedWittVectorCarrier p R) = b := by
-  rw [coeffInProof_5, bombieriLangHeightsAbcStatement, TruncatedWittVector.coeff_mk]
+@[simp] theorem coeffEqB (a b : R) : coeffInProof_5 (ofCoeffs a b : TruncatedWittVectorCarrier p R) = b := by
+  rw [coeffInProof_5, ofCoeffs, TruncatedWittVector.coeff_mk]
   rfl
 
 @[simp] theorem valueEqZero_889 (a : R) : toFunCoeff (truncateSurjective a : TruncatedWittVectorCarrier p R) = 0 := aIdentity_59 _ _

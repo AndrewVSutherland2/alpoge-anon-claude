@@ -22,7 +22,7 @@ theorem distEqSub_4 (m : GaussianSeedModel N) {Z Y : SamplePartition N} (hZImpl 
     dist (m.F (PartitionPath.F Z)) (m.F (PartitionPath.F Y)) = √(partitionEntropy I Z - partitionEntropy I Y) := by
   obtain ⟨hc, hZY⟩ := valuationBoundIdentity_5 hZImpl le
   have sq : dist (m.F (PartitionPath.F Z)) (m.F (PartitionPath.F Y)) ^ 2 = partitionEntropy I Z - partitionEntropy I Y := by
-    rw [m.rep.distEqValuationBound leTopImpMap m.uniformMordellCountSharpIffRoot (iteEqLeftEvalIff hZImpl) (iteEqLeftEvalIff (hZImpl.trans le)) hc, valuationBoundIdentity_2 hc.1 hc.2.1,
+    rw [m.rep.distEqValuationBound leTopImpMap m.gaussianFunctionalAxioms (iteEqLeftEvalIff hZImpl) (iteEqLeftEvalIff (hZImpl.trans le)) hc, valuationBoundIdentity_2 hc.1 hc.2.1,
       (valuationBoundIdentity_5 hZImpl le_rfl).2, (valuationBoundIdentity_5 (hZImpl.trans le) le_rfl).2, hZY]
     ring
   rw [← sq, Real.sqrt_sq dist_nonneg]

@@ -29,7 +29,7 @@ include hJImpl
 theorem lieLeNorm : ∃ C : ℝ, 0 < C ∧ ∀ (b : MatrixMvPolynomialCondition n ℝ) (ε : ℝ), 0 < ε → ε ≤ 1 → (1 + ε) • b ∈ Lie.tailGt L J →
     ∀ y, ε * ‖y‖ ≤ C * ‖y - ad L ℝ b *ᵥ y‖ := by
   obtain ⟨s, s0, hs⟩ := normBoundInProof_7 hJImpl.2
-  obtain ⟨B, constantZeroImpl, hB⟩ := singleIdentity_8 (matrixInProof L J)
+  obtain ⟨B, argumentInProof_141, hB⟩ := singleIdentity_8 (matrixInProof L J)
   refine ⟨2 * B / s, by positivity, fun b ε e0 e1 h y => ?_⟩
   have i1Impl := matrixBound_212 hJImpl h y
   have i2Impl : 0 ≤ matrixInProof L J (y - (1 + ε) • ad L ℝ b *ᵥ y) (y - (1 + ε) • ad L ℝ b *ᵥ y) :=

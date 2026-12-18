@@ -7,9 +7,9 @@ namespace Arithmetic.MilnorWood.FormsL2Norm
 
 open MeasureTheory Set Filter Topology Metric Polynomial
 open scoped LaurentSeries ENNReal ComplexOrder
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
-open GenusImpl PointedCurveAlgebra
+open PointedCurveNormalForms PointedCurveAlgebra
 open Hyperbolic (Space detIdentity)
 
 namespace aevalIndicatorIdentity
@@ -120,7 +120,7 @@ def derivationInProof_98 : Derivation ℂ ℂ⸨X⸩ ℂ⸨X⸩ where
   map_add' x y := map_add (LaurentSeries.derivative ℂ) x y
   map_smul' c x := by
     simp only [RingHom.id_apply]
-    rw [Algebra.smul_def, GenusImpl.algebraMapIdentity_7 c (aevalEqPolynomial x), GenusImpl.algebraMapEqHahnSeries]
+    rw [Algebra.smul_def, PointedCurveNormalForms.algebraMapIdentity_7 c (aevalEqPolynomial x), PointedCurveNormalForms.algebraMapEqHahnSeries]
     ext n
     rw [coeffIdentity_177, HahnSeries.coeff_single_mul, HahnSeries.coeff_single_mul, coeffIdentity_177]
     simp only [sub_zero]
@@ -184,7 +184,7 @@ theorem coeffEqZero_93 (u : ℂ⸨X⸩) : (aevalEqPolynomial u).coeff (-1) = 0 :
 
 theorem algebraMapEqCoeff_2 (c : ℂ) (u : ℂ⸨X⸩) (n : ℤ) :
     (algebraMap ℂ ℂ⸨X⸩ c * u).coeff n = c * u.coeff n := by
-  rw [GenusImpl.algebraMapEqHahnSeries, HahnSeries.coeff_single_mul, sub_zero]
+  rw [PointedCurveNormalForms.algebraMapEqHahnSeries, HahnSeries.coeff_single_mul, sub_zero]
 
 theorem isLocalRingIdentity_2 {τ : ℂ⸨X⸩} (h0 : ∀ n < 1, τ.coeff n = 0) (h1 : τ.coeff 1 = 1) (m : ℤ) :
     (τ ^ m * aevalEqPolynomial τ).coeff (-1) = if m = -1 then 1 else 0 := by
@@ -250,7 +250,7 @@ open HahnSeries (single)
 
 theorem singleEqAlgebraMap (j : ℤ) (c : ℂ) :
     (single j c : ℂ⸨X⸩) = algebraMap ℂ ℂ⸨X⸩ c * (single 1 (1 : ℂ) : ℂ⸨X⸩) ^ j := by
-  rw [← singleIdentity_120, GenusImpl.algebraMapEqHahnSeries, HahnSeries.single_mul_single, zero_add, mul_one]
+  rw [← singleIdentity_120, PointedCurveNormalForms.algebraMapEqHahnSeries, HahnSeries.single_mul_single, zero_add, mul_one]
 
 theorem singleEqCoeff (Ψ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩) (hΨ : CoeffCondition_4 1 Ψ) (d : ℂ⸨X⸩) (e : ℤ) :
     (Ψ d * Ψ (single 1 (1 : ℂ)) ^ e * aevalEqPolynomial (Ψ (single 1 (1 : ℂ)))).coeff (-1) =
@@ -413,7 +413,7 @@ end aevalIndicatorIdentity
 namespace aevalIndicatorIdentity
 open HahnSeries (single)
 
-theorem condImpl (k : ℕ) (hk : 0 < k) (n : ℤ) (j : ℕ) (h : (k : ℤ) * n = (j : ℤ) * k) :
+theorem natCast_eq_of_mul_eq_mul (k : ℕ) (hk : 0 < k) (n : ℤ) (j : ℕ) (h : (k : ℤ) * n = (j : ℤ) * k) :
     (j : ℤ) = n := by
   have h2 : (k : ℤ) * (n - j) = 0 := by rw [mul_sub, h]; ring
   rcases mul_eq_zero.mp h2 with h3 | h3 <;> omega
@@ -444,7 +444,7 @@ theorem aevalEqCoeff_15 (k : ℕ) (hk : 0 < k) (Q : ℂ[X]) (n : ℤ) :
       · intro j _ hj
         simp [hj]
         intro h
-        exact absurd (by exact_mod_cast condImpl k hk _ _ h) hj
+        exact absurd (by exact_mod_cast natCast_eq_of_mul_eq_mul k hk _ _ h) hj
       · intro h; exact absurd hm h
     · rw [Finset.sum_eq_zero]
       · rw [Finset.mem_range, not_lt] at hm
@@ -453,15 +453,15 @@ theorem aevalEqCoeff_15 (k : ℕ) (hk : 0 < k) (Q : ℂ[X]) (n : ℤ) :
         have : j ≠ m := fun h => hm (h ▸ hj)
         simp [this]
         intro h
-        exact absurd (by exact_mod_cast condImpl k hk _ _ h) this
+        exact absurd (by exact_mod_cast natCast_eq_of_mul_eq_mul k hk _ _ h) this
   · apply Finset.sum_eq_zero
     intro j _
     have : (j : ℤ) ≠ n := by omega
     simp [this]
     intro h
-    exact absurd (condImpl k hk n j h) this
+    exact absurd (natCast_eq_of_mul_eq_mul k hk n j h) this
 
-theorem lieSubalgebraLeCard (oneLeExpExp : GenusImpl.SubmonoidMatrixSubmoduleIdealData) (hch : GenusImpl.CoeffConditionAlgEquivCondition) {A : Subalgebra ℂ ℂ⸨X⸩} {k : ℕ}
+theorem lieSubalgebraLeCard (oneLeExpExp : PointedCurveNormalForms.SubmonoidMatrixSubmoduleIdealData) (hch : PointedCurveNormalForms.CoeffConditionAlgEquivCondition) {A : Subalgebra ℂ ℂ⸨X⸩} {k : ℕ}
     (hk : 0 < k) (φ f : A) (hφ : CoeffCondition_2 k φ.1) (hf : CoeffCondition_2 (k + 1) f.1) (b : Fin k → A)
     (hb : BijectiveOfRealCondition φ b) (M : Fin k → Fin k → ℂ[X]) (y : A)
     (hM : ∀ a, y * b a = ∑ a', aeval φ (M a a') * b a') (n : ℤ) :

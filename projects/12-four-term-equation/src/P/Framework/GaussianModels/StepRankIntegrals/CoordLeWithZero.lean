@@ -31,7 +31,7 @@ private theorem integralIdentityIdentity_29 {x : PartitionPath N} (hx : Q x) (hf
   simpa only [FilteredColumnSystem.identitySystem, SubmoduleSystem.Sub.matrixEqU] using this
 private theorem integralIdentityEqNatAbs {x x' : PartitionPath N} (hx : Q x) (hx' : Q x') (β β' : ℝ) :
     R.T.toLatticeSystem.logIndex (R.T.scale (-β) (R.U x) ⊔ R.T.scale (-β') (R.U x')) = f (FilteredColumnSystem.starIdentity x β x' β') := by
-  rw [← R.value _ (FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β'), SubmoduleSystem.Sub.scalarColumnImageIdentity_4]
+  rw [← R.value _ (FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β'), SubmoduleSystem.Sub.columnImageIdentity_4]
   exact congrArg _ (congrArg₂ _ (SubmoduleSystem.Sub.submoduleSystemEqU _).symm (SubmoduleSystem.Sub.submoduleSystemEqU _).symm)
 theorem relEqENNReal_9 {x x' : PartitionPath N} (hx : Q x) (hx' : Q x') (hf : ColumnFunctionalAxioms Q f) (ϑ : ℝ) :
     (R.T.rel (R.U x) (R.T.scale (-ϑ) (R.U x'))).toReal = f (FilteredColumnSystem.twoColumnTest x x' ϑ) - ϑ := by
@@ -130,7 +130,7 @@ private theorem integralIdentityIdentity_31 {x x' : PartitionPath N} (hx : Q x) 
       R.T.toLatticeSystem.logIndex (R.T.scale (-β) (R.U x) ⊔ R.T.scale (-β') (R.U x')) := by
   have hs := FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β'
   have hs' : ((FilteredColumnSystem.starIdentity x β x' β').scaleAndShiftColumn true q t).IsAdmissible Q := ⟨hs.1, fun _ => ⟨false, fun _ => rfl⟩⟩
-  rw [R.integralIdentityEqNatAbs hx hx', ← H _ hs hs', ← R.value _ hs', SubmoduleSystem.Sub.scalarColumnImageIdentity_4, SubmoduleSystem.Sub.smulEqMatrix, ← SubmoduleSystem.Sub.scalarColumnImageEqMatrix]
+  rw [R.integralIdentityEqNatAbs hx hx', ← H _ hs hs', ← R.value _ hs', SubmoduleSystem.Sub.columnImageIdentity_4, SubmoduleSystem.Sub.smulEqMatrix, ← SubmoduleSystem.Sub.columnImageEqMatrix]
   simp [FilteredColumnSystem.scaleAndShiftColumn, FilteredColumnSystem.starIdentity, SubmoduleSystem.Sub.submoduleSystemEqU]
 include hQ
 private theorem memClosed {x : PartitionPath N} (hx : Q x) : R.T.LocSubmoduleCondition_2 q t (R.U x) := by

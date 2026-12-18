@@ -3,7 +3,7 @@ import P.MixedShimuraVarieties.ThetaFormComparison.SubmoduleMatrix
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 noncomputable section
-namespace MixedShimura.ProjectiveVarietiesImpl
+namespace MixedShimura.SymplecticEmbedding
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S
 open SiegelModularVarieties (idealMvPowerSeries_2 SubringIsHomogeneousOneData matrixSymplecticGroup ofRealIdentity derivationInProof submoduleAddSubmonoid PrimesPminLogPminData)
 open OptimalSubvarieties (analyticAtIdentity bkImpl detEqFromCols mulMembership e3Impl subringInProof_9 subalgebraInProof_3 rankLeMinpoly matrixInProof_12 baseVarInProof mapMatrixIdentity_2)
@@ -62,7 +62,7 @@ structure FixMemMvPolynomialSymplecticGroup (u : FlipCondition n ℚ) : Prop whe
   w : subgroupEquiv_4 D ℚ *ᵥ u *ᵥ D.w = D.w
   mem : mvPolynomialInProof_5 ℂ u *ᵥ μ₀ ∈ hermitianDomain D μ₀
 theorem finrankEqSubmodule : subgroupEquiv_4 D ℚ *ᵥ D.w = D.w := (subgroupEquivEqBinaryPolynomial_2 finsuppStrictBound).1
-theorem pW (x : MatrixMvPolynomialCondition n ℚ) : ad D.L ℚ D.w *ᵥ x = colIdentityMemValuationSubring D ℚ *ᵥ x + (2 : ℚ) • BinaryPolynomialImpl D ℚ *ᵥ x := by
+theorem pW (x : MatrixMvPolynomialCondition n ℚ) : ad D.L ℚ D.w *ᵥ x = colIdentityMemValuationSubring D ℚ *ᵥ x + (2 : ℚ) • weightTwoProjector D ℚ *ᵥ x := by
   conv_lhs => rw [← mulEqSubring (D := D) x, mulVec_add, mulVec_add, show ad D.L ℚ D.w *ᵥ _ = _ from matrixEqZero_4 x, show ad D.L ℚ D.w *ᵥ _ = _ from matrixEqOne_4 x,
     show ad D.L ℚ D.w *ᵥ _ = _ from prodEqMul x]
   simp
@@ -70,7 +70,7 @@ def existsIsUnitFactorial (F : Fin r → Matrix (Fin n) (idealMvPowerSeries_2 g)
 variable {u u' : FlipCondition n ℚ}
 theorem FixMemMvPolynomialSymplecticGroup.mapDomainEqDegree (q : FixMemMvPolynomialSymplecticGroup D μ₀ u) (i : u * u' = 1) (x : MatrixMvPolynomialCondition n ℚ) : mapDomainEqDegree D ℚ (u *ᵥ x) = mapDomainEqDegree D ℚ x := by
   have : isKillingDistinct D.L ℚ *ᵥ D.w = isKillingDistinct D.L ℚ *ᵥ u *ᵥ D.w := by
-    have := congrArg (· *ᵥ (colIdentityMemValuationSubring D ℚ *ᵥ u *ᵥ D.w + (2 : ℚ)⁻¹ • BinaryPolynomialImpl D ℚ *ᵥ u *ᵥ D.w)) (valueEqZero_52 (D := D) (R := ℚ))
+    have := congrArg (· *ᵥ (colIdentityMemValuationSubring D ℚ *ᵥ u *ᵥ D.w + (2 : ℚ)⁻¹ • weightTwoProjector D ℚ *ᵥ u *ᵥ D.w)) (valueEqZero_52 (D := D) (R := ℚ))
     simp only [← mulVec_mulVec, mulVec_add (W D ℚ), mulVec_smul (W D ℚ), iffSubmoduleMemIInf.1 (matrixEqOne_4 _), iffSubmoduleMemIInf.1 (prodEqMul _), smul_smul, zero_mulVec] at this
     rw [← mulEqSubring (D := D) (u *ᵥ D.w), q.w, add_assoc, mulVec_add, left_eq_add]
     simpa using this
@@ -105,7 +105,7 @@ theorem matrixInProof_10 {γ : memPts n} (h : ArithmeticActionCondition_2 D μ�
     have d := mulEqSubring (D := D) (ad D.L ℚ x *ᵥ colIdentityMemValuationSubring D ℚ *ᵥ y)
     rw [k _ _ p, (singleIdentity_5 x _).2.1, p, (subgroupEquivEqBinaryPolynomial (matrixEqOne_4 y)).1, (subgroupEquivEqBinaryPolynomial (matrixEqOne_4 y)).2.1, matrixMapNegEq, neg_mulVec, show ad D.L ℚ D.w *ᵥ _ = _ from matrixEqOne_4 y, mulVec_zero] at d
     have s := add_mem (prodEqMul (D := D) (ad D.L ℚ x *ᵥ colIdentityMemValuationSubring D ℚ *ᵥ y)) (prodEqMul y)
-    rw [show y = BinaryPolynomialImpl D ℚ *ᵥ ad D.L ℚ x *ᵥ colIdentityMemValuationSubring D ℚ *ᵥ y + BinaryPolynomialImpl D ℚ *ᵥ y - ad D.L ℚ x *ᵥ colIdentityMemValuationSubring D ℚ *ᵥ y by
+    rw [show y = weightTwoProjector D ℚ *ᵥ ad D.L ℚ x *ᵥ colIdentityMemValuationSubring D ℚ *ᵥ y + weightTwoProjector D ℚ *ᵥ y - ad D.L ℚ x *ᵥ colIdentityMemValuationSubring D ℚ *ᵥ y by
       linear_combination (norm := module) o - d - mulEqSubring (D := D) y, mulVec_sub, fix _ s, hm.colIdentity, mulVec_sub, k _ _ p', (mulEqE s).1, sub_zero]
   refine ⟨hm, fix, hi, ?_, m'⟩
   have := hi (x + D.w) (by rw [mulVec_add, p, finrankEqSubmodule, neg_add_cancel])
@@ -224,4 +224,4 @@ theorem lift : ∃ N, 0 < N ∧ ∀ γ : memPts n, ArithmeticActionCondition_2 D
   · convert (vMembership_4 e q.mem).1.2 using 1
     refine smul_right_injective _ (two_ne_zero (α := ℝ)) ?_
     simp only [arithmeticAction, ← mvPolynomialEqCast, ← mulVec_smul, ← iioInProof e m, ← iioInProof e q.mem, jjImpl, mulVec_mulVec, ← mvPolynomialIdentity_15, R.1]
-end MixedShimura.ProjectiveVarietiesImpl
+end MixedShimura.SymplecticEmbedding

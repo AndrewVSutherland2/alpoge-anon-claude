@@ -58,14 +58,14 @@ private theorem logBound_354 {k m lo hi A B : ℝ} (hk : 2 ≤ k) (hm : 0 < m) (
   constructor <;> linarith
 
 private theorem unionBound (hd : Disjoint I I') {n : ℕ} {e : Fin (n + 1) → ℝ} (he : CoeffCondition E n e) :
-    ∃ K : ℝ, 0 ≤ K ∧ ∀ j, #(I ∪ I') ≤ j → ∀ x x' : PartitionPath BinaryIndex, LocalImpl (I ∪ I') E x →
-      LocalImpl (I ∪ I') E x' → x.IsFiltrationOn I → x'.IsFiltrationOn I' →
+    ∃ K : ℝ, 0 ≤ K ∧ ∀ j, #(I ∪ I') ≤ j → ∀ x x' : PartitionPath BinaryIndex, IsStepFiltration (I ∪ I') E x →
+      IsStepFiltration (I ∪ I') E x' → x.IsFiltrationOn I → x'.IsFiltrationOn I' →
         ioiLogUniv (x.add x') (I ∪ I') j ≤ ioiLogUniv x I j + ioiLogUniv x' I' j ∧
         ioiLogUniv x I j + ioiLogUniv x' I' j ≤ ioiLogUniv (x.add x') (I ∪ I') j + K * (derivMemW j * (j + 1)) := by
   obtain ⟨C, hC⟩ := subringLeLogUniv I I' hd
   refine ⟨e (Fin.last n) * |C| / 2, by have := he.valueNonneg_3 (Fin.last n); positivity,
     fun j hj x x' hx hx' hxI hIccEqHx => ?_⟩
-  have hS (y) (hy : LocalImpl (I ∪ I') E y) :=
+  have hS (y) (hy : IsStepFiltration (I ∪ I') E y) :=
     succIdentity hy.1.1 e he.mono he.zero (he.image ▸ hy.2.2)
   have hs (α : Fin n) := he.mono (Fin.castSucc_lt_succ (i := α))
   have hpos (α : Fin n) : 0 < e α.succ := (he.valueNonneg_3 _).trans_lt (hs α)
@@ -89,7 +89,7 @@ private theorem unionBound (hd : Disjoint I I') {n : ℕ} {e : Fin (n + 1) → �
     linarith [(hPosIdentity_7 α).2]
 
 theorem existsMatrixDep_2 [Fintype ρ] [Fintype κ] (hd : Disjoint I I') {x : κ → PartitionPath BinaryIndex}
-    {x' : PartitionPath BinaryIndex} (hx : ∀ i, LocalImpl (I ∪ I') E (x i)) (hx' : LocalImpl (I ∪ I') E x')
+    {x' : PartitionPath BinaryIndex} (hx : ∀ i, IsStepFiltration (I ∪ I') E (x i)) (hx' : IsStepFiltration (I ∪ I') E x')
     (h : ∀ i, (x i).IsFiltrationOn I) (h' : x'.IsFiltrationOn I') :
     ∃ K K' : ℝ, ∀ (j : ℕ) (L : ℝ) (C : RealDepData ρ κ E) (β : κ → ℝ), #(I ∪ I') + 1 ≤ j → 0 < L →
       InlVleftCondition C.φ j L →

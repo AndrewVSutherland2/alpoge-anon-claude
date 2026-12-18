@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisPrimeEstimates.ProjectiveLineWindows.TowerConstants
+public import P.GaloisPrimeEstimates.ProjectiveLineWindows.DigitLevelRules
 import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.TendstoNhdsUniqueHEGt
 
 namespace ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.IsUniformLocal

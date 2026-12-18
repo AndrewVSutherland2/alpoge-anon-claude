@@ -38,8 +38,8 @@ theorem distBound_166 (hT : TendstoNhdsCondition sc) (hQ : (q : ℝ) * sc.T ^ 10
   have hf : ∀ X : MixedSampleSpace → ZMod q × ZMod q', IsUniformLocal X →
       IsUniformLocal fun o => (fun p : ZMod q × ZMod q' => p.1 + ((p.2.val : ℕ) : ZMod q)) (X o) := fun X hX =>
     FamilyOperations.comapGt FamilyOperations.toFunInvFunMap_2 _ (FamilyOperations.comapGt (FamilyOperations.uniqueApplySymmApply e) X hX)
-  let y : FamImpl w (ZMod q × ZMod q') := minInProof_14.toFamImpl.comapSubmodule (fun p => p.1 + ((p.2.val : ℕ) : ZMod q)) hf
-  let y' : FamImpl w (ZMod q × ZMod q') := FamilyOperations.comapSubmodule Prod.snd FamilyOperations.toFunInvFunMap minInProof_12.toFamImpl
+  let y : FamImpl w (ZMod q × ZMod q') := minInProof_14.toFamImpl.comap (fun p => p.1 + ((p.2.val : ℕ) : ZMod q)) hf
+  let y' : FamImpl w (ZMod q × ZMod q') := FamilyOperations.comap Prod.snd FamilyOperations.toFunInvFunMap minInProof_12.toFamImpl
   have hu : SubmoduleMatrixSubmoduleSize ((FamilyOperations.distDistBound 1 Prod.snd (FamilyOperations.distDistBound 1 Prod.fst y)).Y P) :=
     IsFixedByStabilizer.impMono ((FamilyOperations.distDistBound 1 Prod.snd (FamilyOperations.distDistBound 1 Prod.fst y)).fix P setoidInProof_19) hloc
   have hu' : SubmoduleMatrixSubmoduleSize ((FamilyOperations.distDistBound 1 Prod.snd (FamilyOperations.distDistBound 1 Prod.fst y')).Y P) :=

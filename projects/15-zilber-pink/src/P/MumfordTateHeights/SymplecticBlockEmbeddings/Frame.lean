@@ -39,25 +39,25 @@ structure SubmoduleMatrixFrameData : Prop where
   hF0 : ThetaFunctions.subfieldInProof_4
   hF1Impl : ThetaFunctions.MvPolynomialAlgebraicNumbers → ThetaFunctions.hcoordEach
   hMap_2 : ThetaFunctions.MvPolynomialAlgebraicNumbers → ThetaFunctions.NumberFieldLamCondition
-  hD1 : coefficientNormImpl → oneBound_21
-  coefficientNormInProof_12 : coefficientNormImpl → SubringBaseCondition → oneBound_21 → StdIntermediateFieldCondition
+  hD1 : ComplexStructureFacts → oneBound_21
+  coefficientNormInProof_12 : ComplexStructureFacts → SubringBaseCondition → oneBound_21 → StdIntermediateFieldCondition
   hD2Impl : HasDerivAtCondition_2
   hG1Impl : SubringBaseCondition → FromBlocksUCondition → CoreConditionRingEquivCondition → StdIntermediateFieldCondition → ThetaFunctions.MatrixIntermediateFieldCondition → submonoidInProof
-  hG2Impl : coefficientNormImpl → CoreConditionToRCondition → ThetaFunctions.subfieldInProof_4 → idealMvPowerSeries_3
+  hG2Impl : ComplexStructureFacts → CoreConditionToRCondition → ThetaFunctions.subfieldInProof_4 → idealMvPowerSeries_3
   hG3 : LieValuationPrimesCondition → LieValuationPrimesCondition_2 → StdIntermediateFieldCondition → MvPolynomialIdealCondition
   subgroupInProof_13 : TendstoFilterCondition → SymplecticGroupSubDepCondition → subgroupInProof_6
   mvPolynomialInProof_45 : mvPolynomialInProof_18 → ThetaFunctions.NumberFieldLamCondition → AddValuationCondition
   hMap_14 : LieSubmoduleCondition → LieDerivationCondition → ThetaFunctions.SubmoduleMatrixCondition_2 → MvPolynomialTotalDegreeCondition_6
-  coefficientNormInProof_5 : coefficientNormImpl → SubmoduleFinrankCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleCondition → LieSubmoduleSubmoduleCondition → LieValuationPrimesCondition → LieSubmoduleSubmoduleCondition_3 → MinpolyIdentitySubDepCondition
+  coefficientNormInProof_5 : ComplexStructureFacts → SubmoduleFinrankCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleCondition → LieSubmoduleSubmoduleCondition → LieValuationPrimesCondition → LieSubmoduleSubmoduleCondition_3 → MinpolyIdentitySubDepCondition
   hMap_15 : ModelSequenceOfBlowupsCondition → LieSubmoduleSubmoduleCondition_3 → StdIntermediateFieldCondition → ThetaFunctions.DerivationMvPowerSeriesCondition → MvPolynomialTotalDegreeCondition_6 → MinpolyIdentitySubDepCondition → DivisorsCardCondition_3
-  coefficientNormInProof : coefficientNormImpl → SubmoduleFinrankCondition → LieSubmoduleCondition → GrpOverDetCondition → IsSymmMatrixCondition → LieSubmoduleSubmoduleCondition_5 → LieSubmoduleSubmoduleCondition → LieCastCondition
+  coefficientNormInProof : ComplexStructureFacts → SubmoduleFinrankCondition → LieSubmoduleCondition → GrpOverDetCondition → IsSymmMatrixCondition → LieSubmoduleSubmoduleCondition_5 → LieSubmoduleSubmoduleCondition → LieCastCondition
   hK1 : submoduleMatrix_9
   hT2Impl : TendstoFilterCondition → SubmoduleFinrankCondition → LieSubmoduleCondition → LieValuationPrimesCondition → SymplecticGroupSubDepCondition → CoreConditionToRCondition → LieValuationPrimesCondition_2 → ThetaFunctions.submoduleMatrix_5 → submoduleMatrix_9 → T2Impl
-  coefficientNormMvPolynomial_3 : coefficientNormImpl → TendstoFilterCondition → SubmoduleFinrankCondition → LieSubmoduleCondition → matrixInProof_59 → NumberFieldIndepConditionCondition → mvPolynomialInProof_18 → NumberFieldFinrankCondition_7 → LieToRCondition → IntermediateFieldCountableCondition_2
-  coefficientNormInProof_18 : coefficientNormImpl → SubmoduleFinrankCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleSubmoduleCondition → LieSubmoduleSubmoduleCondition_3 → IntermediateFieldAlgebraicCondition_3
-  coefficientNormMvPolynomial : coefficientNormImpl → TendstoFilterCondition → SubmoduleFinrankCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleCondition → LieSubmoduleSubmoduleCondition → LieValuationPrimesCondition → SymplecticGroupSubDepCondition → mvPolynomialInProof_18 → NumberFieldFinrankCondition_7 → LieDerivationCondition → StdIntermediateFieldCondition → ThetaFunctions.DerivationMvPowerSeriesCondition → MvPolynomialTotalDegreeCondition_6 → IntermediateFieldCountableCondition_2 → IntermediateFieldAlgebraicCondition_3 → SpanBoundArithmeticActionCondition
+  coefficientNormMvPolynomial_3 : ComplexStructureFacts → TendstoFilterCondition → SubmoduleFinrankCondition → LieSubmoduleCondition → matrixInProof_59 → NumberFieldIndepConditionCondition → mvPolynomialInProof_18 → NumberFieldFinrankCondition_7 → LieToRCondition → IntermediateFieldCountableCondition_2
+  coefficientNormInProof_18 : ComplexStructureFacts → SubmoduleFinrankCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleSubmoduleCondition → LieSubmoduleSubmoduleCondition_3 → IntermediateFieldAlgebraicCondition_3
+  coefficientNormMvPolynomial : ComplexStructureFacts → TendstoFilterCondition → SubmoduleFinrankCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleCondition → LieSubmoduleSubmoduleCondition → LieValuationPrimesCondition → SymplecticGroupSubDepCondition → mvPolynomialInProof_18 → NumberFieldFinrankCondition_7 → LieDerivationCondition → StdIntermediateFieldCondition → ThetaFunctions.DerivationMvPowerSeriesCondition → MvPolynomialTotalDegreeCondition_6 → IntermediateFieldCountableCondition_2 → IntermediateFieldAlgebraicCondition_3 → SpanBoundArithmeticActionCondition
   hcoordEach_2 : TendstoFilterCondition → StdIntermediateFieldCondition → ThetaFunctions.hcoordEach → ArithmeticActionSpanBoundCondition
-  coefficientNormInProof_3 : coefficientNormImpl → ModelSequenceOfBlowupsCondition → LieValuationPrimesCondition → PrimesIntegralIdentityCondition
+  coefficientNormInProof_3 : ComplexStructureFacts → ModelSequenceOfBlowupsCondition → LieValuationPrimesCondition → PrimesIntegralIdentityCondition
   subgroupInProof_18 : SubmoduleIsHomogeneousCondition → TendstoFilterCondition → ModelSequenceOfBlowupsCondition → LieSubmoduleSubmoduleCondition → LieSubmoduleSubmoduleCondition_3 → SymplecticGroupSubDepCondition → ThetaFunctions.DerivationMvPowerSeriesCondition → subgroupInProof_6 → MvPolynomialTotalDegreeCondition_6 → PrimesSubCondition
   frameInProof_17 : AddValuationWithTopCondition
   frameInProof_70 : FullConditionSubmonoidCondition
@@ -65,7 +65,7 @@ structure SubmoduleMatrixFrameData : Prop where
   hCX : NumberFieldDifferentiableOnCondition_2
 
 structure Frame : Prop where
-  hL1Impl : coefficientNormImpl
+  hL1Impl : ComplexStructureFacts
   hL2 : TendstoFilterCondition
   hL3 : SubmoduleFinrankCondition
   frameInProof_5 : ModelSequenceOfBlowupsCondition

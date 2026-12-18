@@ -25,7 +25,7 @@ def IsAlgebraicSubringCondition_3 (c c' : ℕ) (ζ : ℂ) : Prop := 0 < c ∧
     (S.C D).SrcTgtCoreConditionToRData v.σ y y γ →
     ∃ E e x w 𝔱 δ₀ δ, SubmoduleParSubalgebraMatrixBindData (S.C D) v r₀ y γ c E e x w 𝔱 δ₀ δ ∧ e ∣ natDegreeBound c p ∧ AdjoinIsIntegralCondition p (p ^ c') δ
 def SubringSubalgebraCondition_8 (c c' m : ℕ) : Prop := 0 < c ∧
-  ∀ y k η U (t : MatrixMvPolynomialCondition D.n ℤ) (B : ℕ), MulFinTwoEtaFinTwoTheory.subringInProof_5 D r₀ y → (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η → GeneralPositionImpl D U t y → D.MatrixSubmoduleCondition U B →
+  ∀ y k η U (t : MatrixMvPolynomialCondition D.n ℤ) (B : ℕ), MulFinTwoEtaFinTwoTheory.subringInProof_5 D r₀ y → (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η → CentralInSubalgebraContainingCentralizer D U t y → D.MatrixSubmoduleCondition U B →
   (∀ i, |t i| ≤ B) → let X : ℝ := Module.finrank ℚ k + η + B + 2
   ∃ (r : ℕ) (k₁ : IntermediateField ℚ ℂ) (_ : NumberField k₁), 0 < r ∧ Real.log r ≤ X ^ c' ∧
     Module.finrank ℚ ↥(k ⊔ k₁) ≤ c' * Module.finrank ℚ k ∧ (∀ q : ℕ, q.Prime → (q : ℤ) ∣ discr k₁ → q ∣ r) ∧

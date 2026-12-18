@@ -5,7 +5,7 @@ public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.TendstoNh
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 public import P.CellFunctionalCalculus.CellStabilisers.OrderIsoSymmApplyLe
 public import P.Framework.SubmoduleSystems.MeasuredSystems.FiniteMassSubmoduleSystemSub
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 
 @[expose] public section
 

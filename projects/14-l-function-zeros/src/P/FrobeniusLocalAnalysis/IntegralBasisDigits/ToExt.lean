@@ -18,7 +18,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
   (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
 
 theorem powLeExp_46 {u : ℝ} (hu : 3 ≤ u) :
@@ -95,7 +95,7 @@ theorem toExtExp {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 
   obtain ⟨E, hE⟩ := ToListSingletonFoldrNilTheory.zModLePow_3 hc ha hq hX P hP
   have squarefreeInProof_10 : IsUniformLocal (fun o i => E i o) := by convert hE.1
   have hd : dist (w.polynomialIdentity P (R.fractionRingAlgebraMap a q X)) (w.derivationInProof.lNeCard P m (fun i : Unit × (L ≃ₐ[ℚ] L) => a i.2) E) ≤ sc.e :=
-    hQ E (ZeroFreeHalfPlane.Field.QuantitativeImpl.ScHYTheory.scCondition w hE (show sc.τ / 4 ≤ sc.τ by linarith [sc.valuePos_2]))
+    hQ E (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ScHYTheory.scCondition w hE (show sc.τ / 4 ≤ sc.τ by linarith [sc.valuePos_2]))
   obtain ⟨-, -, g, -, -, hdiscInProof_2⟩ := id ha
   have hst : ∀ i : Unit × (L ≃ₐ[ℚ] L), MeasurableCondition m (a i.2) := fun i => (hdiscInProof_2 i.2).1
   have hnm := w.derivationInProof.sqrtBound_2 P h7 hst (ϱ := 1) (fun i μ _ => (hdiscInProof_2 i.2).2.2 0 μ) squarefreeInProof_10
@@ -115,7 +115,7 @@ theorem toExtExp {m q : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L} (hc : 
     exact Real.sqrt_le_sqrt hsq
   have hsub : IntegrableDoubleFactorialCondition (w.derivationInProof.lNeCard P m (fun i : Unit × (L ≃ₐ[ℚ] L) => a i.2) E) := by
     rw [w.derivationInProof.coreIdentity_9 P h7]
-    exact ZeroFreeHalfPlane.Field.QuantitativeImpl.isRatInProof_10 _ fun k => Cone.integrableLeDoubleFactorial (w.derivationInProof.sys P h7) hst squarefreeInProof_10 k
+    exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.isRatInProof_10 _ fun k => Cone.integrableLeDoubleFactorial (w.derivationInProof.sys P h7) hst squarefreeInProof_10 k
   set x := w.derivationInProof.lNeCard P m (fun i : Unit × (L ≃ₐ[ℚ] L) => a i.2) E with hx
   set a0 : ℝ≥0 := ⟨√sc.T, Real.sqrt_nonneg _⟩ with sqrtNonneg_2
   have completionEqZero : (a0 : ℝ) = √sc.T := rfl

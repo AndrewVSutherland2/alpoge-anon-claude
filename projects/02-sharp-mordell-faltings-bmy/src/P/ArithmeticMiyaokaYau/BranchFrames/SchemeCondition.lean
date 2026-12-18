@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Box
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val NumberField
 open scoped Classical NNReal
@@ -147,4 +147,4 @@ theorem schemeCondition : SchemeCondition := by
     (fun v => hptImpl _ (.inr ⟨v, rfl⟩))
   linarith [hG.2.1, hCardLeR.2.1, hR3.2.1, hR2Impl.2.1, hY.2, hA1.2, hMDivisibility_2.2, hl₁.2, hzInProof.2]
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

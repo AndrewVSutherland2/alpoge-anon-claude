@@ -32,7 +32,7 @@ theorem starIdentity (q : intermediateFieldInProof_8 Γ T j C C' S S' K K') (q' 
   · rintro _ ⟨γ, g, rfl⟩
     exact (m _).trans_eq (mulMemMulSmulMem g)
 end
-open PureShimura MixedShimura MixedShimura.AddDenDvdLcmSInterSubsetOfMemTheory MixedShimuraBounds.IsSaturatedImpl
+open PureShimura MixedShimura MixedShimura.AddDenDvdLcmSInterSubsetOfMemTheory MixedShimuraBounds.UnipotentReduction
 open SubdomainZilberPink.DiffContDiffOnDifferentiableOnData (wSubsetX dimIdentity_2 monotoneIdentity monotoneInclusion closedConditionIdentity)
 
 theorem sUnionIdentity (aut : MixedShimura.SubfieldCountableCondition) (sp : ClosedConditionFormsCondition) (supportEqUpdate : FormsEmbCondition) {n : ℕ} {D : Datum n} {μ₀} (p : μ₀ ∈ MixedShimura.pts D) {Λ Γ V} (l : Λ ≤ Γ)

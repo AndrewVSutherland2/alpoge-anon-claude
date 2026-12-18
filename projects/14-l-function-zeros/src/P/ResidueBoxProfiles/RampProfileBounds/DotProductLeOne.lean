@@ -10,9 +10,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2.MeasurableCeilMeasurableOfTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2.MeasurableCeilMeasurableOfTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl ArtinLSeries.CutOutInWeightImpl.matrixInProof_102
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates ArtinLSeries.ProductFamilyEstimates.matrixInProof_102
 
 variable {h η β : ℝ} {r : ℕ} {k₀ : ℤ}
 
@@ -125,11 +125,11 @@ private theorem countablePolynomialBound (i j : ℕ) (k : ℤ) :
 private theorem matrixLeOne_11 (i l j : ℕ) (k : ℤ) : matrixInProof_102.matrixInProof_329 h η β r k₀ i l j k ≤ 1 := by
   unfold matrixInProof_102.matrixInProof_329
   refine div_le_one_of_le₀ ?_ zero_le
-  calc ((artinLSeriesCutOutInWeight β r - l : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k
+  calc ((stepCount β r - l : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k
         + countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k
-      ≤ ((artinLSeriesCutOutInWeight β r - l : ℕ) : ℝ≥0) * 1 + 2 * (r : ℝ≥0) :=
+      ≤ ((stepCount β r - l : ℕ) : ℝ≥0) * 1 + 2 * (r : ℝ≥0) :=
         add_le_add (mul_le_mul_of_nonneg_left (matrixLeOne_4 i j k) zero_le) (countablePolynomialLeMul i j k)
-    _ = ((artinLSeriesCutOutInWeight β r - l : ℕ) : ℝ≥0) + 2 * r := by rw [mul_one]
+    _ = ((stepCount β r - l : ℕ) : ℝ≥0) + 2 * r := by rw [mul_one]
 
 private theorem matrixBound_240 (i l j : ℕ) (k : ℤ) :
     matrixInProof_102.matrixInProof_329 h η β r k₀ i l (j + 1) k ≤ matrixInProof_102.matrixInProof_329 h η β r k₀ i l j k := by
@@ -152,4 +152,4 @@ theorem dotProductLeOne {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBoundAdd
     dotProductInProof h η β r k₀ i l m μ ≤ 1 := by
   exact ofApplyLeENNReal _ 1 (matrixLeOne_11 i l) m μ
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2.MeasurableCeilMeasurableOfTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2.MeasurableCeilMeasurableOfTheory

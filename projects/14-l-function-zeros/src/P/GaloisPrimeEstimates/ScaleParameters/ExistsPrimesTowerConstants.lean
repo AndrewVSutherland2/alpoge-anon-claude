@@ -28,7 +28,7 @@ theorem existsPrimesTowerConstants (hH : NeZeroMeasurableConditionCondition) (hR
       sc₁.n = 1 → sc₁.ω = sc.ω → sc₁.T = sc.T → sc₁.e = sc.e → sc₁.τ = sc.τ → sc₁.G = sc.G →
       sc₁.lo = sc.lo → sc₁.Y = sc.Y → ParWidthFactorialBoundTestData c sc g →
     ∀ (q₀ : Nat.Primes), (q₀ : ℝ) ≤ sc.T →
-    ∀ (L : ℕ) (finiteTypeEqSpec : TowerConstantsImpl g L) (iA tA : ℕ), g.K ≤ 2 * L → Real.exp (L * g.η) ≤ q₀ * (1 - 1 / sc.T) →
+    ∀ (L : ℕ) (finiteTypeEqSpec : AntitoneWindowProfile g L) (iA tA : ℕ), g.K ≤ 2 * L → Real.exp (L * g.η) ≤ q₀ * (1 - 1 / sc.T) →
       L ≤ iA → iA ≤ tA → tA ≤ g.K → (∀ i, iA ≤ i → i < tA → finiteTypeEqSpec.finiteTypeEqSpec i = 1) → (∀ i, tA ≤ i → finiteTypeEqSpec.finiteTypeEqSpec i = 0) →
       finiteTypeEqSpec.n ≤ sc.n →
     ∀ (n' b k : ℕ) (z : ℝ), finiteTypeEqSpec.n ≤ n' → n' + b ≤ k → sc.T ^ c ≤ (q₀ : ℝ) ^ b →
@@ -134,7 +134,7 @@ theorem existsPrimesTowerConstants (hH : NeZeroMeasurableConditionCondition) (hR
       (Fin.cases (motive := fun i => w.NeZeroSubmoduleZModDigitsData sc'.ω powIdentityMembership sc'.n (a i.succ) FrameAnalyticAtLawData FrameAnalyticAtLawData submoduleGt_4 sc'.τ submoduleGt_4)
         hMonoSubmoduleGt finZeroElim)
   have hSumEqTrunc : (fun m μ => ∑ i : Fin 2, (fun _ => (1 : ℝ≥0)) i * a i m μ) = (finiteTypeEqSpec.trunc finiteTypeEqSpec.n).of_applyInProof := by
-    rw [TowerConstantsImpl.truncIdentity_5, ← icoIndicatorIdentity finiteTypeEqSpec hK isIntegralInProof_182 hIABound htA hft1Impl hValueEqZero_30]
+    rw [AntitoneWindowProfile.truncIdentity_5, ← icoIndicatorIdentity finiteTypeEqSpec hK isIntegralInProof_182 hIABound htA hft1Impl hValueEqZero_30]
     funext m μ
     simp [a, Fin.sum_univ_two]
   obtain ⟨S', hS'⟩ := PairMemDomUpperData.mulEqSpan w (sc := sc') Finset.univ (N := 2) (by simp) (by norm_num) a (fun _ => 1) J

@@ -35,11 +35,11 @@ structure CramerGeneratesSolutionsGlobalData : Prop where
   arithmeticCondition_134 : ArithmeticCondition_114
   zeros : RangeBoundTopCondition_3
   parInProof_15 : MatrixDetCondition_16
-  isDedekindDomainNeIsIntegral : IndepCondition
+  exists_ext : IndepCondition
   closure : ValuationSubringIdealCondition_2
   repIdentity_3 : SubmoduleConditionCondition_25
   parInProof_9 : DistConditionCountCondition
-  bounded : CanonicalClassInequality.BoundedDegreeImpl
+  bounded : CanonicalClassInequality.ExistsRescalingTestSet
   parInProof_6 : TailGtCountCondition
   glue : MaxCandidateOrderCondition
   elimExtend : TopIdentityGenusCondition
@@ -55,8 +55,8 @@ def LocLocalTensorTensorData : Prop := ArithmeticCondition_475 fun L Ω F _ _ _ 
 def ArithmeticCondition_536 : Prop := EtaleCoordinatesCondition_17 fun L Ω F _ _ _ _ _ _ t ρ r E ξ b S M P io => ∀ ω N k, SubgroupEquivBoxPminData b M P ω N k →
   ∃ la, OrderTacticData b M P ω io la
 
-def ContainsSpecialLinearTopCondition : Prop := ArithmeticCondition_475 fun L Ω F _ _ _ _ _ _ X b S M P => ∀ N G (k : S.endInProof → ℕ), 0 < N → ContainsSpecialLinearImpl X M N G →
-  (∀ β, k (S.topInProof β) = k β) → (∀ β, k β ≤ N) → ContainsSpecialLinearImpl X M (N * N) (G ^ N) ∧ ∀ ε : F, ε = 1 ∨ ε = -1 → ∀ q : S.endInProof → F,
+def ContainsSpecialLinearTopCondition : Prop := ArithmeticCondition_475 fun L Ω F _ _ _ _ _ _ X b S M P => ∀ N G (k : S.endInProof → ℕ), 0 < N → PluricanonicalFrame X M N G →
+  (∀ β, k (S.topInProof β) = k β) → (∀ β, k β ≤ N) → PluricanonicalFrame X M (N * N) (G ^ N) ∧ ∀ ε : F, ε = 1 ∨ ε = -1 → ∀ q : S.endInProof → F,
     (∀ β, q β = if β ∈ P ∨ S.topInProof β ∈ P then M.par β + ε * M.par (S.topInProof β) else 1) →
       TopSizeFinModelData M (fun β => G β ^ N * q β ^ k β) ∧ ∀ i, S.d i + 2 < arithmeticInProof_19 M (fun β => G β ^ N * q β ^ k β) i
 
@@ -66,22 +66,22 @@ def ParWidthFactorialBoundTestData {L Ω F : Type} [Field L] [Field Ω] [Field F
     TopSizeFinModelData M (fun β => G β * q β ^ k β) ∧ ∀ i, S.d i + 2 < arithmeticInProof_19 M (fun β => G β * q β ^ k β) i
 
 def SubmoduleLiftCondition : Prop := ArithmeticCondition_475 fun L Ω F _ _ _ _ _ _ X b S M P => ∀ G k, ParWidthFactorialBoundTestData M P G k →
-  (∃ J : Finset F, ∀ β V, RelativeInequalityAt M P β V → J.sup V.valuation = V.valuation (G β * matrixLog M P β ^ k β)) ∧
-  ∀ β₀, ∃ s : F, ∀ β V, RelativeInequalityAt M P β V →
+  (∃ J : Finset F, ∀ β V, ContainsNodeRingAndRatio M P β V → J.sup V.valuation = V.valuation (G β * matrixLog M P β ^ k β)) ∧
+  ∀ β₀, ∃ s : F, ∀ β V, ContainsNodeRingAndRatio M P β V →
     (s - if β = β₀ ∨ S.topInProof β = β₀ then G β₀ else 0) / (G β * matrixLog M P β ^ k β) ∈ V
 
-def Lift : Prop := EtaleCoordinatesCondition_17 fun L Ω F _ _ _ _ _ _ t ρ r E ξ b S M P io => ∀ f lam G k, FramesImpl E M P io f lam →
-  ParWidthFactorialBoundTestData M P G k → ∃ Γ : Finset (submoduleAddSubmonoid F ρ), ∀ β V, RelativeInequalityAt M P β V →
+def Lift : Prop := EtaleCoordinatesCondition_17 fun L Ω F _ _ _ _ _ _ t ρ r E ξ b S M P io => ∀ f lam G k, LocalExpansionsWithJumps E M P io f lam →
+  ParWidthFactorialBoundTestData M P G k → ∃ Γ : Finset (submoduleAddSubmonoid F ρ), ∀ β V, ContainsNodeRingAndRatio M P β V →
     (Γ.sup fun g => V.valuation g.2) = V.valuation (G β * matrixLog M P β ^ k β / M.gen E.X β) ∧
     ∀ g ∈ Γ, g - g.2 • (lam β, 1) ∈ aevalIdentity_2 V (G β * matrixLog M P β ^ k β)
       (insert ((matrixLog M P β ^ 2)⁻¹ • up F (natDegreeNeEval_2 P io (1 : Fin ρ → Ω) β)) (analyticAtIdentity F (1 : Fin ρ → Ω)))
 
 def LamFramesCondition_5 : Prop := EtaleCoordinatesCondition_17 fun L Ω F _ _ _ _ _ _ t ρ r E ξ b S M P io => ∀ f lam n G k ω la τ,
-  FramesImpl E M P io f lam → ContainsSpecialLinearImpl E.X M n G → ParWidthFactorialBoundTestData M P G k → OrderTacticData b M P ω io la →
+  LocalExpansionsWithJumps E M P io f lam → PluricanonicalFrame E.X M n G → ParWidthFactorialBoundTestData M P G k → OrderTacticData b M P ω io la →
     ∃ d d', LamInsertRangeFillData E.X M P τ lam G k io la d d'
 
 def LamFramesCondition_7 : Prop := EtaleCoordinatesCondition_17 fun L Ω F _ _ _ _ _ _ t ρ r E ξ b S M P io => ∀ f lam G (c : L) d,
-  FramesImpl E M P io f lam → MatrixCondition_18 E b M (t - algebraMap L Ω c) lam → LamInsertRangeParData E.X M P (t - algebraMap L Ω c) lam G d →
+  LocalExpansionsWithJumps E M P io f lam → MatrixCondition_18 E b M (t - algebraMap L Ω c) lam → LamInsertRangeParData E.X M P (t - algebraMap L Ω c) lam G d →
     (∀ β ∈ P, b ((t - algebraMap L Ω c) * E.κ (io β)) ≤ M.v (S.topInProof β).1 (M.par β)) ∧
     ∀ β (V : ValuationSubring F), (∀ a ∈ M.idealMvPowerSeries β, a ∈ V) →
       ((algebraMap Ω F (t - algebraMap L Ω c))⁻¹, 0) ∈ matrixIdentity_217 E d ∧
@@ -90,8 +90,8 @@ def LamFramesCondition_7 : Prop := EtaleCoordinatesCondition_17 fun L Ω F _ _ _
 def LamFramesCondition_6 (p : ∀ (L Ω F : Type) [Field L] [Field Ω] [Field F] [Algebra L Ω] [Algebra Ω F] [IrreducibleSubmoduleCondition Ω F] (_ : Ω)
     (ρ r : ℕ) (_ : Ext Ω F ρ r) (_ : Fin r → F →ₗ[Ω] Ω) (_ : Valuation Ω ℝ≥0) (S : FintFieldAlgRedData L), EtaleCoordinates Ω F S →
       Finset S.endInProof → Ω → ℕ → ℕ → Finset (ExplicitConstantsFormCarrier Ω F ρ) → Finset (ExplicitConstantsFormCarrier Ω F ρ) → Prop) : Prop :=
-  EtaleCoordinatesCondition_17 fun L Ω F _ _ _ _ _ _ t ρ r E ξ b S M P io => ∀ f lam n N G k ω la (c : L) d d', FramesImpl E M P io f lam →
-    ContainsSpecialLinearImpl E.X M n G → MatrixCondition_18 E b M (t - algebraMap L Ω c) lam → 0 < N → SubgroupEquivBoxPminData b M P ω N k → OrderTacticData b M P ω io la →
+  EtaleCoordinatesCondition_17 fun L Ω F _ _ _ _ _ _ t ρ r E ξ b S M P io => ∀ f lam n N G k ω la (c : L) d d', LocalExpansionsWithJumps E M P io f lam →
+    PluricanonicalFrame E.X M n G → MatrixCondition_18 E b M (t - algebraMap L Ω c) lam → 0 < N → SubgroupEquivBoxPminData b M P ω N k → OrderTacticData b M P ω io la →
       LamInsertRangeFillData E.X M P (t - algebraMap L Ω c) lam G k io la d d' → p L Ω F t ρ r E ξ b S M P ω n N d d'
 
 def ArithmeticCondition_489 : Prop := LamFramesCondition_6 fun L Ω F _ _ _ _ _ _ t ρ r E ξ b S M P ω n N d d' => IntegralIdentityLogCondition E n d ∧ ExpBoundCondition d d ∧ ExpBoundCondition d d'
@@ -103,14 +103,14 @@ def DimCondition_5 : Prop := LamFramesCondition_6 fun L Ω F _ _ _ _ _ _ t ρ r 
   ∀ y, dimInProof E.X b M P ω ξ ≤ y → MatrixTailGtCondition E b d (∑ β ∈ P, logLeNatAbs (b ω) ^ 2 / M.lengthInProof β) y
 
 def CountCondition_3 : Prop := LamFramesCondition_6 fun L Ω F _ _ _ _ _ _ t ρ r E ξ b S M P ω n N d d' =>
-  ∃ μ 𝒱, CountImpl t E n b d μ 𝒱 (N ^ 2 * ∑ β ∈ P, logLeNatAbs (b ω) ^ 2 / M.lengthInProof β)
+  ∃ μ 𝒱, PlaceWeightBounds t E n b d μ 𝒱 (N ^ 2 * ∑ β ∈ P, logLeNatAbs (b ω) ^ 2 / M.lengthInProof β)
 
 def SymMapSymSymMapData : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ m : Matrix (Fin ρ) (Fin ρ) Ω, m.det ≠ 0 →
   ∀ n N (b : FieldPointAbsoluteValueStrictData L t) d d' y, ValuationCondition L t (E.subMemSubmodule m) n N b.1 d d' y →
     ValuationCondition L t E n N b.1 (d.image (ExplicitConstantsFormCarrier.subMemSubmodule m)) (d'.image (ExplicitConstantsFormCarrier.subMemSubmodule m)) y
 
 def RulesCondition : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (b : FieldPointAbsoluteValueStrictData L t) (S : FintFieldAlgRedData L) (M : EtaleCoordinates Ω F S) P ω
-  N G k y, ModelRangeBoundGenParData E.X b.1 M P → 0 < N → ContainsSpecialLinearImpl E.X M N G → SubgroupEquivBoxPminData b.1 M P ω N k → dimInProof E.X b.1 M P ω ξ ≤ y →
+  N G k y, ModelRangeBoundGenParData E.X b.1 M P → 0 < N → PluricanonicalFrame E.X M N G → SubgroupEquivBoxPminData b.1 M P ω N k → dimInProof E.X b.1 M P ω ξ ≤ y →
     ∃ d d', ValuationCondition L t E (N * N) N b.1 d d' y
 
 def PhaseMapZeroEvenPhaseData : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ j, E.DistCondition L t j → ∀ (b b' : FieldPointAbsoluteValueStrictData L t) n N d d' y,
@@ -126,11 +126,11 @@ def UltrafilterTendstoAtTopRepData : Prop := GenusExtCondition fun L Ω F _ _ _ 
 def MvPolynomialLenData : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (b₀ : FieldPointAbsoluteValueStrictData L t) n N d d', 0 < N →
   SubfieldWittVectorCondition L t E n N b₀.1 d d' → CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t => SubfieldWittVectorCondition L t E n N b.1 d d' ∧ CanonicalClassInequality.SubfieldWittVectorCondition L t E n b.1 d
 
-def BoundedDegreeImpl : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (b₀ b₁ : FieldPointAbsoluteValueStrictData L t) n N d d' e e',
+def ExistsRescalingTestSet : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (b₀ b₁ : FieldPointAbsoluteValueStrictData L t) n N d d' e e',
   SubfieldWittVectorCondition L t E n N b₀.1 d d' → SubfieldWittVectorCondition L t E n N b₁.1 e e' → ∃ A : Finset Ω, ∀ (b : FieldPointAbsoluteValueStrictData L t) (c c' : Ω), c ≠ 0 →
     b.1 c' ≤ b.1 c → (∀ a ∈ A, b.1 (c' * a) ≤ b.1 c) → ∀ i ∈ e', ValuationSubringCondition_14 b.1 (d'.image (ExplicitConstantsFormCarrier.smImpl c)) (i.smImpl c')
 
-def UniformImpl : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (φ : FieldPointAbsoluteValueStrictData L t → ℝ) (ε : ℝ), SubmoduleColIdentityCondition φ →
+def GoodRulesAtAllPlaces : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (φ : FieldPointAbsoluteValueStrictData L t → ℝ) (ε : ℝ), SubmoduleColIdentityCondition φ →
   (∀ b, EtaleCoordinatesGenusCondition_2 L E.X b.1 ξ (φ b)) → 0 < ε → ∃ (y : FieldPointAbsoluteValueStrictData L t → ℝ) (n N : ℕ), 0 < N ∧ SubmoduleColIdentityCondition y ∧
     eNNRealLeBall y ≤ eNNRealLeBall φ + ε ∧ ∀ b, ∃ d d', ValuationCondition L t E n N b.1 d d' (y b)
 
@@ -138,7 +138,7 @@ def NumberFieldFinrankCondition_13 : Prop := GenusExtCondition fun L Ω F _ _ _ 
   (∀ b, ∃ d d', ValuationCondition L t E n N b.1 d d' (y b)) → ∃ d d', ∀ b, ValuationCondition L t E n N b.1 d d' (y b)
 
 def IntermediateFieldAlgebraicClosure : Prop := GenusExtCondition fun L Ω F _ _ _ _ _ _ t ρ r E η ξ => ∀ (z : FieldPointAbsoluteValueStrictData L t → ℝ) (n : ℕ) d, SubmoduleColIdentityCondition z →
-  IntegralIdentityLogCondition E n d → (∀ b, ∃ z' μ 𝒱, z' ≤ z b ∧ CountImpl t E n b.1 d μ 𝒱 z') →
+  IntegralIdentityLogCondition E n d → (∀ b, ∃ z' μ 𝒱, z' ≤ z b ∧ PlaceWeightBounds t E n b.1 d μ 𝒱 z') →
     EvalGtNcardCondition L Ω (fun i : d => i.1.g.2) (FormsNcardCondition L t E d (n + 1) z) ∧ EvalGtNcardCondition L Ω (fun i : d => i.1.s) (FormsNcardCondition L t E d n 0) ∧
       EvalGtNcardCondition L Ω (fun q : E.l => q.1) (FormsNcardCondition L t E d 3 0)
 
@@ -146,7 +146,7 @@ def SpaceAnalyticAtCondition : Prop := AlgebraMapCondition_21 fun L Ω F K _ _ _
   (∀ f, A (algebraMap F K f) = algebraMap F K (E.a f) ∧ A' (algebraMap F K f) = algebraMap F K (E.X.D f)) →
   (∀ b : FieldPointAbsoluteValueStrictData L t, SubfieldWittVectorCondition L t E n N b.1 d d') → ∀ (s : ℕ) (π : Matrix (Fin s) (Fin ρ) Ω) κ'
     (ν' : FieldPointAbsoluteValueStrictData L t → (Fin s → Ω) → ℝ≥0), SubmoduleSpanCondition_2 ν' (⊤ : Submodule Ω (Fin s → Ω)) →
-    (∀ b, ∀ v ∈ tailGt b.1 d, ν' b (π *ᵥ v) ≤ 1) → κ' ᵥ* π = E.κ → AlgebraMapCondition_13 ν' κ' → EffectiveFormImpl L Ω (polynomialInProof_5 t K E d) ∧
+    (∀ b, ∀ v ∈ tailGt b.1 d, ν' b (π *ᵥ v) ≤ 1) → κ' ᵥ* π = E.κ → AlgebraMapCondition_13 ν' κ' → IsEffective L Ω (polynomialInProof_5 t K E d) ∧
       ∃ P G G' Ψ, submoduleInProof_22 A A' κ' ν' P G G' Ψ N (continuousGtFderiv K d) (algebraMapInProof t K E) ((1 / N : ℚ) • polynomialInProof_5 t K E d)
 
 def LamCountableCondition : Prop := ∀ (K : Type) [Field K] [IsAlgClosed K],
@@ -154,8 +154,8 @@ def LamCountableCondition : Prop := ∀ (K : Type) [Field K] [IsAlgClosed K],
   (∀ (q : ℚ) (D : IsPrimeTrdegCondition K), 0 ≤ q → MatrixCondition_6 D → MatrixCondition_6 (q • D)) ∧ ∀ D : IsPrimeTrdegCondition K, ∃ D', MatrixCondition_6 D' ∧ MatrixCondition_6 (D' - D)
 
 def IsAlgClosedMatrixConditionCondition_2 : Prop := ∀ (K W : Type) [Field K] [IsAlgClosed K] [AddCommGroup W] [Module K W] (G₁ G₂ : Finset W)
-  (D D₁ D₂ : IsPrimeTrdegCondition K), MatrixCondition_6 (D - D₁) → MatrixCondition_6 (D - D₂) → ∃ G : Finset W, ∀ V u u₁ lamSubmodule, GeneralPositionImpl D V u → GeneralPositionImpl D₁ V u₁ →
-    GeneralPositionImpl D₂ V lamSubmodule → weierstrassPIdentity G V = aevalIdentity_2 V (u / u₁) G₁ ⊔ aevalIdentity_2 V (u / lamSubmodule) G₂
+  (D D₁ D₂ : IsPrimeTrdegCondition K), MatrixCondition_6 (D - D₁) → MatrixCondition_6 (D - D₂) → ∃ G : Finset W, ∀ V u u₁ lamSubmodule, IsLocalEquation D V u → IsLocalEquation D₁ V u₁ →
+    IsLocalEquation D₂ V lamSubmodule → weierstrassPIdentity G V = aevalIdentity_2 V (u / u₁) G₁ ⊔ aevalIdentity_2 V (u / lamSubmodule) G₂
 
 def SubTranscendentalCondition : Prop := ArithmeticCondition_27 fun L Ω K _ _ _ _ _ t x => ∀ A A', DerivationConstFilterParData L t x A A' → ∀ (r : ℕ) κ
   (ν : FieldPointAbsoluteValueStrictData L t → (Fin r → Ω) → ℝ≥0) P G G' Ψ N D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases Q, submoduleInProof_22 A A' κ ν P G G' Ψ N D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases → MatrixCondition_6 Q →
@@ -187,9 +187,9 @@ def LocalCondition : Prop := CramerGeneratesSolutionsGlobalData → PhaseMapZero
 def BoundedDegreeRulesConditionCondition : Prop := CramerGeneratesSolutionsGlobalData → MonoFamIsClosedIInterData
 def SubmoduleCoreCondition : Prop := CramerGeneratesSolutionsGlobalData → UltrafilterTendstoAtTopRepData
 def ArithmeticCondition_43 : Prop := CramerGeneratesSolutionsGlobalData → MvPolynomialLenData
-def BoundedDegreeCondition_4 : Prop := CramerGeneratesSolutionsGlobalData → BoundedDegreeImpl
-def RulesConditionUniformCondition : Prop := CramerGeneratesSolutionsGlobalData → LocLocalTensorTensorData → RulesCondition → PhaseMapZeroEvenPhaseData → UniformImpl
-def InterPositivityCondition : Prop := CramerGeneratesSolutionsGlobalData → PhaseMapZeroEvenPhaseData → MonoFamIsClosedIInterData → UltrafilterTendstoAtTopRepData → MvPolynomialLenData → BoundedDegreeImpl → NumberFieldFinrankCondition_13
+def BoundedDegreeCondition_4 : Prop := CramerGeneratesSolutionsGlobalData → ExistsRescalingTestSet
+def RulesConditionUniformCondition : Prop := CramerGeneratesSolutionsGlobalData → LocLocalTensorTensorData → RulesCondition → PhaseMapZeroEvenPhaseData → GoodRulesAtAllPlaces
+def InterPositivityCondition : Prop := CramerGeneratesSolutionsGlobalData → PhaseMapZeroEvenPhaseData → MonoFamIsClosedIInterData → UltrafilterTendstoAtTopRepData → MvPolynomialLenData → ExistsRescalingTestSet → NumberFieldFinrankCondition_13
 def ArithmeticAbelianHeightsCondition_28 : Prop := CramerGeneratesSolutionsGlobalData → IntermediateFieldAlgebraicClosure
 def FamIndepCondition : Prop := CramerGeneratesSolutionsGlobalData → SpaceAnalyticAtCondition
 def LamConditionCondition_2 : Prop := LamCountableCondition

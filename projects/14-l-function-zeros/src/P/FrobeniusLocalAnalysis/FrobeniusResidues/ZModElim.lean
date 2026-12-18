@@ -38,7 +38,7 @@ theorem coeffIdentityIdentity_3 (E : LocalResolutionData L) {n n' k k' : ℕ} (h
 theorem submoduleEqCoeffIdentity (E : LocalResolutionData L) {q q' : ℕ} (X : MixedSampleSpace → expIdentity E.w.D q) (Y : MixedSampleSpace → expIdentity E.w.D q') :
     E.w.submoduleSubfieldZMod 1 X (fun o => (1 : 𝓞 L) * E.w.submoduleInProof_5 1 Y o) = E.coeffIdentity X Y := by
   funext o j
-  simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.submoduleSubfieldZMod, ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, LocalResolutionData.coeffIdentity, expIdentity_3, expIdentity_2, ZeroFreeHalfPlane.Field.lieLeNorm, one_mul,
+  simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.submoduleSubfieldZMod, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, LocalResolutionData.coeffIdentity, expIdentity_3, expIdentity_2, ZeroFreeHalfPlane.Field.lieLeNorm, one_mul,
     Pi.add_apply]
   congr 1
   rw [Module.Basis.repr_sum_self]

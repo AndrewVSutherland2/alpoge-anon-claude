@@ -25,10 +25,10 @@ theorem abelianSetting_2 : AlgebraicNumbersPlaceCondition := haveICharZero_5 voj
 
 theorem homogeneousSpanning_6 : NumberFieldMvPolynomialCondition_72 :=
   hqhomInProof homogeneousSpanning (hderivLiftHaveI abelianSetting_2)
-    (hderivLiftAeval abelianSetting_2 (hderivLiftTrdegBound abelianSetting_2)) effectiveFaltingsIffRoot
+    (hderivLiftAeval abelianSetting_2 (hderivLiftTrdegBound abelianSetting_2)) coset_or_height_le
 
 theorem homogeneousSpanning_5 : NumberFieldMvPolynomialCondition_65 :=
-  univFilter_32 homogeneousSpanning (hderivLiftHaveI abelianSetting_2) (hderivLiftTrdegBound abelianSetting_2) effectiveFaltingsIffRoot
+  univFilter_32 homogeneousSpanning (hderivLiftHaveI abelianSetting_2) (hderivLiftTrdegBound abelianSetting_2) coset_or_height_le
 
 theorem homogeneousSpanning_3 : NumberFieldMvPolynomialCondition_62 := existsLiftAeval_3 homogeneousSpanning
 

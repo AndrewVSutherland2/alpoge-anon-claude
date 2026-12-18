@@ -7,7 +7,7 @@ public import P.LogMeasureWeights.LatticeResidueCounting.ExistsSubmoduleZMod
 open MeasureTheory Filter
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 BinaryForms ZeroFreeHalfPlane.Cone ZeroFreeHalfPlane.ToNNRealZeroKPosTheory ZeroFreeHalfPlane.AeOfAllMinLtIffTheory
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W}
@@ -30,15 +30,15 @@ theorem atTopLift_2 (IsSymmSubCondition : PrimePowerFiltrationSystem D) (hw : Io
   have hHN : MeasurableConditionSpanRange IsSymmSubCondition n I₀ ![submoduleZMod_135, submoduleZMod_136] (δ ^ 2 / 4) (S + n + 2) := by
     intro a c ha hc ha' hc' v
     exact (hEdges a c ha hc ha' hc' v).mono hValueNonneg_4
-  have hCardEqCardEqFintypeCard : (ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl.onePointZMod_12 N').card = k := by
+  have hCardEqCardEqFintypeCard : (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds.onePointZMod_12 N').card = k := by
     classical
-    unfold ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl.onePointZMod_12
+    unfold ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds.onePointZMod_12
     rw [Finset.card_image_of_injective _ OnePoint.coe_injective]
     exact hcard
   have hcomapInProof_2 : (0 : ℝ) < 1 / k := by positivity
-  obtain ⟨T⟩ := lamCard (IsSymmSubCondition := IsSymmSubCondition) hw h hU (N' := ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl.onePointZMod_12 N') (by omega) hcomapInProof_2 hS hn hnp
+  obtain ⟨T⟩ := lamCard (IsSymmSubCondition := IsSymmSubCondition) hw h hU (N' := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds.onePointZMod_12 N') (by omega) hcomapInProof_2 hS hn hnp
     le_rfl ht
-  have eT : 10 * S ^ 2 * (((ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl.onePointZMod_12 N').card : ℝ)⁻¹ + 1 / k) = PowLeNamesEtaSideData.sqrtLeOne S k := by
+  have eT : 10 * S ^ 2 * (((ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds.onePointZMod_12 N').card : ℝ)⁻¹ + 1 / k) = PowLeNamesEtaSideData.sqrtLeOne S k := by
     rw [hCardEqCardEqFintypeCard]
     simp [PowLeNamesEtaSideData.sqrtLeOne, one_div]
   rw [eT] at T
@@ -86,4 +86,4 @@ theorem atTopLift_2 (IsSymmSubCondition : PrimePowerFiltrationSystem D) (hw : Io
       hValueNonneg_5 := hcomapInProof_2.le
       hValueNonneg_2 := hValueNonneg_2 }
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds

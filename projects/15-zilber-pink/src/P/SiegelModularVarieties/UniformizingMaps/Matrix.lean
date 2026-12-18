@@ -179,7 +179,7 @@ theorem spanBoundHconn_2 : IdealConditionRangeCondition := by
           rw [linearMapIdApplyEq (hspImpl p0 hp0 _ hm) W.inv]
           rw [← traceIdentity_33] at h3 h4
           have h6Impl : traceMvPolynomial (matrixCardIdentity (X.pr (β u).2.1)) (X.v (β u).2.1 - y) (X.v (β u).2.1 - y) ≤
-              (2 * C + 2 * traceMvPolynomial (matrixCardIdentity (X.pr (β u).2.1)) y y) * zilberPinkHeightsIdentity u := by
+              (2 * C + 2 * traceMvPolynomial (matrixCardIdentity (X.pr (β u).2.1)) y y) * halfPlaneWeight u := by
             have := le_mul_of_one_le_right h4 hk
             simp only [traceIdentity_33, transpose_add, transpose_sub, Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul,
               Matrix.mul_sub, trace_add, trace_sub] at h2 h5 this ⊢

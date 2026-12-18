@@ -12,9 +12,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 namespace LogNegEqLogCeilZeroTheory
 
@@ -33,7 +33,7 @@ theorem submoduleNonneg_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type
 
 theorem submoduleLeRangeIoi {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {q : ℕ}
     [NeZero q] {a : σ → ℕ → ℝ → ℝ≥0} (J : ∀ x, w.AtTopMeasureCondition sc q (a x)) :
-    submoduleInProof_46 (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl) ^ 2 ≤
+    submoduleInProof_46 (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl) ^ 2 ≤
       ∑ x, rangeIoi sc.n (a x) (a x) + (Fintype.card σ : ℝ) * (100 * sc.e * sc.T) := by
   have he := sc.valuePos
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
@@ -63,10 +63,10 @@ theorem submoduleLeRangeIoi {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
 theorem setoidLeRangeIoi {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ]
     {q Q : ℕ} [NeZero q] [NeZero Q] {a : SubringOrderExponentTestData Φ β r → ℕ → ℝ → ℝ≥0} (J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc q (a x))
     (v : SpecAlgebraicClosureCarrier) (X : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q) (hX : IsUniformLocal X) :
-    radius ((setoidInProof v Q (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X) ^ 2 ≤
+    radius ((setoidInProof v Q (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X) ^ 2 ≤
       ∑ x, rangeIoi sc.n (a x) (a x) + (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) * (100 * sc.e * sc.T) := by
   rw [← submoduleIdentity_5 _ X hX]
-  set P := FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl with hP
+  set P := FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl with hP
   have hle : submoduleInProof_46 (setoidInProof (β := β) v Q P) ≤ submoduleInProof_46 P := by
     unfold setoidInProof
     rw [submoduleIdentity_65]
@@ -124,13 +124,13 @@ def ElimNeZeroCondition_9 : Prop :=
   ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ}
     {Θ z lo U envInProof US zc : ℝ} {FixMemMvPolynomialSymplecticGroup Q realInProof_114 Q₂ elimInProof_9 : ℕ} [NeZero FixMemMvPolynomialSymplecticGroup] [NeZero Q] [NeZero realInProof_114] [NeZero Q₂] [NeZero elimInProof_9],
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → 4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q₂ ≤ realInProof_114 →
+    4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → 4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q₂ ≤ realInProof_114 →
     10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q → h * sc.T ^ 2 * Q ≤ Q₂ →
     envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup → Real.log FixMemMvPolynomialSymplecticGroup ≤ US → envInProof ≤ Real.log realInProof_114 → Real.log realInProof_114 + 10 * Real.log sc.T ≤ US →
     ∀ J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η), ∀ J₂ : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc realInProof_114 ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η),
       ∀ (v : Fin 3) (A : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q₂) (B' : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q)
           (Z : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9), IsUniformLocal (fun o => (A o, (B' o, Z o))) →
-          radius ((setoidInProof (some (onePointZMod_3 v)) Q (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (fun o => zMod_2 (B' o) (Z o))) ^ 2 ≤ radius ((setoidInProof (some (onePointZMod_3 v)) Q₂ (FamImpl.productSubmodules fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A) ^ 2 + C * ResidueFamilyEstimates.oneInProof sc 6 ^ 2 * (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ)
+          radius ((setoidInProof (some (onePointZMod_3 v)) Q (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (fun o => zMod_2 (B' o) (Z o))) ^ 2 ≤ radius ((setoidInProof (some (onePointZMod_3 v)) Q₂ (FamImpl.pi fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A) ^ 2 + C * ResidueFamilyEstimates.oneInProof sc 6 ^ 2 * (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ)
 
 theorem filterLeDist_2 : ElimNeZeroCondition_9 := by
   obtain ⟨c₁, hK⟩ := HcLeDsimpTheory.logBound_143
@@ -151,7 +151,7 @@ theorem filterLeDist_2 : ElimNeZeroCondition_9 := by
       ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η) := Finset.sum_nonneg fun _ _ => valueNonneg_60 _ _ _
   suffices hlowImpl : ∑ x : SubringOrderExponentTestData Φ β r, rangeIoi sc.n ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η)
       ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η) ≤
-      radius ((setoidInProof (some (onePointZMod_3 v)) Q₂ (FamImpl.productSubmodules fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A) ^ 2 +
+      radius ((setoidInProof (some (onePointZMod_3 v)) Q₂ (FamImpl.pi fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A) ^ 2 +
         8 * ResidueFamilyEstimates.oneInProof sc 6 ^ 2 * (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) by
     have h9Impl : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) * ResidueFamilyEstimates.oneInProof sc 6 ^ 2 =
         ResidueFamilyEstimates.oneInProof sc 6 ^ 2 * (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) := mul_comm _ _
@@ -197,7 +197,7 @@ theorem filterLeDist_2 : ElimNeZeroCondition_9 := by
   set G : ℝ := ∑ x : SubringOrderExponentTestData Φ β r, rangeIoi sc.n ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η)
       ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η) with hGdef
   set M : ℝ := (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) with hMdefImpl
-  set x₂ : ℝ := radius ((setoidInProof (some (onePointZMod_3 v)) Q₂ (FamImpl.productSubmodules fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A) with hx₂
+  set x₂ : ℝ := radius ((setoidInProof (some (onePointZMod_3 v)) Q₂ (FamImpl.pi fun x => (J₂ x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y A) with hx₂
   have ha : Real.sqrt G - 2 * ResidueFamilyEstimates.oneInProof sc 5 ≤ x₂ := by linarith
   have hs := SqrtBoxTheory.powBoundInProof_887 (Real.sqrt_nonneg G) (by positivity) ha
   rw [Real.sq_sqrt hG0Impl] at hs
@@ -224,4 +224,4 @@ theorem filterLeDist_2 : ElimNeZeroCondition_9 := by
     linarith
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2

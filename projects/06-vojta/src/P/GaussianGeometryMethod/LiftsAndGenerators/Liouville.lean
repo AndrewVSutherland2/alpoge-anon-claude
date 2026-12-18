@@ -18,7 +18,7 @@ def DepSpecialisesElimCondition : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n
 def DepMatrixCondition_3 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : RealDepData A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
   (a : DepPrimesMatrixDepData K dep τ), K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (N : ℕ) (s t : FamElimInrDepNilData dep → ℝ≥0) (y : A.M.F), 0 < N → (∀ β, s β ≤ 1 ∧ t β ≤ 1) →
   K.subsemiringMvPolynomial a.F (K.mvPolynomialIffEval (matrixInProof_2 dep)) ((N : ℝ≥0) • G.wt dep s t) y (N * K.erImpl 50) 10 (K.Q ^ 10) →
-  N * (K.affineHeightImpl a.wittVector_4 (G.wt dep s t) - 3 * K.erImpl 9 * K.lam * K.J) ≤ A.D y
+  N * (K.depthWeightedSum a.wittVector_4 (G.wt dep s t) - 3 * K.erImpl 9 * K.lam * K.J) ≤ A.D y
 def DepMatrixCondition_4 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : RealDepData A n} {dep : ι → ℕ} {τ : ι → ℝ≥0}
   (a : DepPrimesMatrixDepData K dep τ), K.LamLowDepData → DepTauCardDepData K dep τ → ∀ (w : matrixInProof_2 dep × Fin n → ℝ≥0) (x : A.M.F) (b : ℝ), K.subsemiringMvPolynomial a.F (K.mvPolynomialIffEval (matrixInProof_2 dep)) w x (K.erImpl 60) 100 1 →
   radius x.shiftByNegFirstMoment ≤ K.Q * K.lam → A.logInProof_2 a.q a.Λ x ≤ 2 * K.erImpl 9 * K.lam * K.J →
@@ -96,7 +96,7 @@ def OrderReductionHypothesesDepCondition : Prop := ∀ {A : SubmoduleMaskElimMas
   E.AtomRulesTheory.OrderReductionHypotheses T s m → K.Q = 100 * m ^ 3 → DepTauCardDepData K T.dep T.τ ∧ T.rules.length ≤ K.Q ∧ Fintype.card T.ι ≤ K.Q ∧
     (∀ r ∈ T.rules, (∀ l, r.ω l ≤ 1) ∧ ∀ f ∈ r.pl, T.dep f.ϖ = 1 ∧ 0 ≤ f.g * s.N ∧ f.g * s.N ≤ K.Q) ∧
     ∃ equivFinInProof_2 : List T.V, equivFinInProof_2.length ≤ K.Q ∧ (∀ r ∈ T.rules, r.z ∈ equivFinInProof_2) ∧
-      ∀ x ∈ E.AtomRulesTheory.uniformMordellCountSharpEqRoot T s, x.ForAllDataInProof fun i => i.y.1 ∈ equivFinInProof_2
+      ∀ x ∈ E.AtomRulesTheory.ruleTerms T s, x.ForAllDataInProof fun i => i.y.1 ∈ equivFinInProof_2
 structure DepAdmDepData {A : SubmoduleMaskElimMaskData} {T : FinDecDepRulesData} {K : RealDepData A T.n} (a : DepPrimesMatrixDepData K T.dep T.τ) (equivFinInProof_2 : List T.V) (y : T.V → T.ι → A.idealMvPowerSeries)
     (e : T.V → T.ι → ℕ) (m₀ : A.idealMvPowerSeries) (c : T.V → T.ι → K.C → ℤ) : Prop where
   ne : m₀ ≠ 0 ∧ varLocalHeight m₀ ≤ K.J
@@ -112,8 +112,8 @@ def DepOrderReductionHypothesesCondition : Prop := ∀ {A : SubmoduleMaskElimMas
   (s : PrimePowerModules.UltrafilterTendstoAtTopRepData) (m Q' : ℕ) (M m₀ : A.idealMvPowerSeries) (equivFinInProof_2 : List T.V) (y : T.V → T.ι → A.idealMvPowerSeries) (e : T.V → T.ι → ℕ)
   (c : T.V → T.ι → K.C → ℤ), K.LamLowDepData → E.AtomRulesTheory.OrderReductionHypotheses T s m → RulesCondition T → K.Q = 100 * m ^ 3 → M ≠ 0 → NormFinrankDepCondition K a.q M →
   AdmLogSmallMachineData T Q' K.J a.q M y e → (∀ r ∈ T.rules, r.z ∈ equivFinInProof_2 ∧ a.IntegralIdentityLogCondition_2 r.ω) → DepAdmDepData a equivFinInProof_2 y e m₀ c → DepForAllDataCondition_4 V → DepCondition_12 V →
-  DepSigCondition V → DepForAllDataCondition_3 V → ∃ L : E.AtomRulesTheory.RelativeInequalityAtArithmeticData T s m (fun v l => normFinrank (y v l) / K.J) (35 * m ^ 3) (1 / (1200 * (m : ℝ) ^ 6)),
-    ∀ x : submoduleInProof_6 (E.AtomRulesTheory.RelativeInequalityAt T), RealValuedLattice.val (x.eval L.val) =
+  DepSigCondition V → DepForAllDataCondition_3 V → ∃ L : E.AtomRulesTheory.AtomArithmeticData T s m (fun v l => normFinrank (y v l) / K.J) (35 * m ^ 3) (1 / (1200 * (m : ℝ) ^ 6)),
+    ∀ x : submoduleInProof_6 (E.AtomRulesTheory.Atom T), RealValuedLattice.val (x.eval L.val) =
       RealValuedLattice.val ((x.map (G.DepTightData.map fun v : E.AtomRulesTheory.Pt T => c v.1)).eval V.val)
 def DepMatrixCondition_2 : Prop := ∀ {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] (K : RealDepData A n) (dep : ι → ℕ) (P : A.PrImpl)
   (E : FilterPrimesPrimesCondition A n P (matrixInProof_2 dep × K.C)) (u : ι → WittVectorSubfieldCarrier P.1), P ∈ K.S.W → IsUniformLocal (fun ω α => E α ω) → (∀ l, IsUnit (u l)) →

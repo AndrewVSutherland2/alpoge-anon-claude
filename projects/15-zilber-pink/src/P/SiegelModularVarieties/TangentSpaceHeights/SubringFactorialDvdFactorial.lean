@@ -7,7 +7,7 @@ namespace MixedSiegelBounds.ThetaHeightBounds
 open Matrix Complex Filter Topology SiegelModularVarieties OptimalSubvarieties
 open SiegelModularVarieties.SequenceOfBlowupsCondition (submoduleInProof_9 sym isTranscendenceBasisEqTrdeg)
 open MvPolynomial (X aeval rename)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E)
+open SiegelOptimalBounds (IsLarge E)
 open OptimalSubvarieties.ThetaGaloisOrbits (symIdentity_12 distBoundIdentity_6 distBoundMembership)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition
 

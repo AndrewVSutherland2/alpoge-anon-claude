@@ -76,10 +76,10 @@ theorem subgroupZMod_3 (u1 : U1Impl) : SubringSubmoduleConditionCondition_2 := b
   · obtain ⟨C, k, h⟩ := subringInProof_42 D (fun u => c.pt (β u)) (fun u hu => (c.bij.1 _ (m hu)).1)
       (AnalyticOnNhd.congr idealMembership_2 (fun u hu => (natDegreeNeEval c.B.mulVecLin _).comp (hβ u hu)) fun u hu => (submatrixEqMatrix c (m hu)).symm)
     obtain ⟨A, A0Impl, hA⟩ := distBound_4 D.L (-isKillingDistinct D.L ℝ) 1
-    obtain ⟨B, constantZeroImpl, hB⟩ := distBound_4 D.L (-1) (isKillingDistinct D.L ℝ)⁻¹
+    obtain ⟨B, argumentInProof_141, hB⟩ := distBound_4 D.L (-1) (isKillingDistinct D.L ℝ)⁻¹
     refine ⟨(A + B) * (1 + C ^ 2), k * 2, fun u hu i j => ?_⟩
     have y := yMemPts_2 (c.bij.1 _ (m hu)).1
-    have b : 1 + ‖c.pt (β u)‖ ^ 2 ≤ (1 + C ^ 2) * zilberPinkHeightsIdentity u ^ (k * 2) := by
+    have b : 1 + ‖c.pt (β u)‖ ^ 2 ≤ (1 + C ^ 2) * halfPlaneWeight u ^ (k * 2) := by
       rw [add_mul, one_mul, pow_mul, ← mul_pow]
       exact add_le_add (one_le_pow₀ (one_le_pow₀ (logBound_2 hu))) (pow_le_pow_left₀ (norm_nonneg _) (h u hu) 2)
     change |D.summableGtExp (c.pt (β u)) i j| ≤ _ ∧ |(D.summableGtExp (c.pt (β u)))⁻¹ i j| ≤ _

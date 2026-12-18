@@ -1,6 +1,6 @@
 import P.MixedShimuraVarieties.MixedShimuraData.ExistsMvPolynomialIdeal
 import P.MixedShimuraVarieties.MixedShimuraData.CastHomSumMulVec
-import P.MixedShimuraVarieties.MixedShimuraData.ProductSubmodules
+import P.MixedShimuraVarieties.MixedShimuraData.BlockMap
 import P.MixedShimuraVarieties.MixedShimuraData.CenterInvariant3
 import P.MixedShimuraVarieties.MixedShimuraData.CenterInvariant2
 import P.MixedShimuraVarieties.MixedShimuraData.SubringCoefficientNormMap

@@ -191,7 +191,7 @@ theorem hcardCastNonneg (hW : MaxConditionCardConditionCondition) (hR : HeightTr
   have h3s : 3 / √t ≤ 1 := (div_le_one hSqrtEqMulNonneg).2 hsq
   have hTol_2 : 0 ≤ 3 / √t := by positivity
   have hValueNonneg_22 := S.hValueNonneg_3
-  have hκ : S.κ ≤ 2 / 5 * (S.lam : ℝ) ^ 2 := hN.zilberPinkHeightsIdentity.2.1.trans hN.zilberPinkHeightsIdentity.2.2.2
+  have hκ : S.κ ≤ 2 / 5 * (S.lam : ℝ) ^ 2 := hN.kappa_bounds.2.1.trans hN.kappa_bounds.2.2.2
   set L : ℝ := (S.lam : ℝ) with hLdef
   set M : ℝ := ∑ α, eNNRealLeMetric n S.κ (fun j => a (α, j)) * z α with hMdefImpl
   have hsplit := cardIdentity_129 S z a

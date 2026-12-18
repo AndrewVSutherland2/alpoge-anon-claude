@@ -126,11 +126,11 @@ theorem stepBoundInProof_66 (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin
   unfold subInProof_102
   rw [Nat.sub_add_cancel hn]
   refine sup_le ?_ hU
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff_3]
+  rw [SubmoduleSystem.Sub.comapIff_3]
   unfold subInProof_93
   refine iSup₂_le fun i hi => ?_
   have hi2Impl := (hlev i hi).1
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIff_3, SubmoduleSystem.Sub.hIdentity,
+  rw [← SubmoduleSystem.Sub.comapIff_3, SubmoduleSystem.Sub.hIdentity,
     ComapEqTruncTheory.eIdentity_2 _ (by rw [natDegree_X_pow]; omega), ← pow_add,
     show n - 2 * intermediateFieldFrame + (2 * intermediateFieldFrame - i) = n - i by omega]
   exact hV i hi

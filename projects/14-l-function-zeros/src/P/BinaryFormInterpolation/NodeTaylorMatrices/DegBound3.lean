@@ -1,7 +1,7 @@
 module
 
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.DegLeRange
-public import P.BinaryFormInterpolation.NodeTaylorMatrices.DegBound
+public import P.BinaryFormInterpolation.NodeTaylorMatrices.DirectSumBound3
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.DegBound2
 
 @[expose] public section

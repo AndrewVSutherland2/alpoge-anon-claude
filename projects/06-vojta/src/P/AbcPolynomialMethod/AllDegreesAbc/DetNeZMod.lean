@@ -168,7 +168,7 @@ theorem powPosCastPos_4 (hH : PrimeSubmoduleCondition) (hΦ : PrimeRestrictSuppo
         exact Finset.sum_congr rfl fun v _ => by ring))
   have fac := aevalAevalEqEvalEval (r := subfieldInProof_16 (s := s) p (m + 1) k τ ρ u) (c := k * ((m + 1 + 1) * k ^ 2))
     (fun i => (CardMvPolynomialCondition_3.totalDegreeBound_10 _ (ρ i) _ hAddIdentity_83).trans (Nat.mul_le_mul_right _ (hρ i)))
-    (fun i => hB ι φ (m + 1) s k τ p (ResidueGeometry.PrimeFieldClosure p) (supportSup (zilberPinkHeightsIdentity (m + 1) k τ) (ρ i))) (hR ι κ φ (m + 1) s k τ ρ u p)
+    (fun i => hB ι φ (m + 1) s k τ p (ResidueGeometry.PrimeFieldClosure p) (supportSup (varWeight (m + 1) k τ) (ρ i))) (hR ι κ φ (m + 1) s k τ ρ u p)
   have phi := hP ι κ φ (m + 1) s k hn τ ρ u p
   have logBound : k * ((m + 1 + 1) * k ^ 2) * (2 * k) + (m + 1 + 1) * k ^ 2 * k + 3 * ((m + 1) * k) ≤ arithmeticInProof_29 (m + 1) k := by
     have finrankEqSubmodule : ∀ a ≤ 5, (m + 2) * k ^ a ≤ (m + 2) * k ^ 5 := fun a ha =>
@@ -184,7 +184,7 @@ theorem powPosCastPos_4 (hH : PrimeSubmoduleCondition) (hΦ : PrimeRestrictSuppo
     omega
   generalize aevalIdentityInl_3 (s := s) (φ := φ) p (ResidueGeometry.PrimeFieldClosure p) (m + 1) k τ = Φ at dA hHasFDerivAtContinuousLinear phi ⊢
   generalize hz : (Sum.elim (fun i => wittVector_5 (ι := ι) (φ := φ) (s := s) p (ResidueGeometry.PrimeFieldClosure p) (m + 1)
-    (supportSup (zilberPinkHeightsIdentity (m + 1) k τ) (ρ i))) fun i => WittVector.map (pNeTotalDegree (ResidueGeometry.PrimeFieldClosure p) (m + 1) m.succ_pos).toRingHom
+    (supportSup (varWeight (m + 1) k τ) (ρ i))) fun i => WittVector.map (pNeTotalDegree (ResidueGeometry.PrimeFieldClosure p) (m + 1) m.succ_pos).toRingHom
       (subfieldInProof_16 (s := s) p (m + 1) k τ ρ u (.inl i))) = z at fac
   have e : Φ (ev (ResidueGeometry.PrimeFieldClosure p) _ (subfieldInProof_49 p (m + 1) ρ) B) = ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : κ ⊕ κ => m + 1) z
       (ev (ResidueGeometry.PrimeFieldClosure p) _ (fun i => aevalIdentity p (fun _ : κ ⊕ κ => m + 1) (ResidueGeometry.PrimeFieldClosure p) (.inl i) *
@@ -194,7 +194,7 @@ theorem powPosCastPos_4 (hH : PrimeSubmoduleCondition) (hΦ : PrimeRestrictSuppo
     have t := fun y => wittVectorIdentity_2 (K := ResidueGeometry.PrimeFieldClosure p) (dep := fun _ : κ ⊕ κ => m + 1) z y
     have t1 := WittVectorDegrees.wittVectorIffCoeff.2 fun j hj => (phi i j (Nat.lt_succ_of_le hj)).1
     have t2 : WittVector.truncate (m + 1) (z (.inr i)) = WittVector.truncate (m + 1)
-        (aeval (inrInl_8 p (ResidueGeometry.PrimeFieldClosure p) (m + 1)) (hom (s := s) (zilberPinkHeightsIdentity (m + 1) k τ) (supportSup (zilberPinkHeightsIdentity (m + 1) k τ) (ρ i)) (ρ i))) :=
+        (aeval (inrInl_8 p (ResidueGeometry.PrimeFieldClosure p) (m + 1)) (hom (s := s) (varWeight (m + 1) k τ) (supportSup (varWeight (m + 1) k τ) (ρ i)) (ρ i))) :=
       WittVectorDegrees.wittVectorIffCoeff.2 fun j hj => by rw [← hz]; exact (phi i j (Nat.lt_succ_of_le hj)).2
     refine t1.trans ?_
     simp only [Pt.map] at t ⊢

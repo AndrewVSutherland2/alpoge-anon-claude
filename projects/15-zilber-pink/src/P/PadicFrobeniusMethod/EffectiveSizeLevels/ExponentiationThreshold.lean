@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.LocalFrobeniusData.RelativeInequalityAt
+import P.PadicFrobeniusMethod.LocalFrobeniusData.PresentedInChart
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.SubringIsAdicComplete
 set_option synthInstance.maxSize 9999

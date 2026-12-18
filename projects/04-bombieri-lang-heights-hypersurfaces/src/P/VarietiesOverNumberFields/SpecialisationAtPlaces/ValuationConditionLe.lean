@@ -7,7 +7,7 @@ public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.LogHeightLePlac
 
 noncomputable section
 namespace Arithmetic.CompleteVarieties
-open AbcStatement NumberField Module Height Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.CompleteVarieties.LangErrCondition
+open AbcStatement NumberField Module Height Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.CompleteVarieties.HeightLePlaceSum
 
 private theorem exceptionalInProof_8 {e e' : ℕ} {ι R : Type} [CommRing R] {x : ι → R} (hx : Exceptional e' x)
     (h : e' ≤ e) : Exceptional e x := by
@@ -32,7 +32,7 @@ private theorem eNNRealLeM {H h Λ B C d m L K : ℝ} (hB : H ≤ B * (d + h)) (
     have e₆ : 0 ≤ C * (Λ + d * C - d) := mul_nonneg (by linarith) (by nlinarith)
     nlinarith
 
-theorem valuationConditionLe : LangErrCondition := by
+theorem valuationConditionLe : HeightLePlaceSum := by
   intro hl G G' hL hS hT hH g P T q s m t a σ hP hs hm₀ hmgImpl ht ha hσ h₀ hind hsecImpl F _ _ z hz
   have hG : ValuationCondition G := hL.1
   have le' : ∀ {i x : ℕ}, x ≤ G^[i] g → i ≤ 99 → x ≤ G' g := fun hx hi => hL.le hx hi

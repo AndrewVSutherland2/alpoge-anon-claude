@@ -11,7 +11,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.MulSelfLeMulSelfLogSqrtTheory
+namespace ArtinLSeries.ProductFamilyEstimates.MulSelfLeMulSelfLogSqrtTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones
 
@@ -51,14 +51,14 @@ theorem logLePow_104 {S S₁ : ℝ} (hS₁ : 10 ^ 40 ≤ S₁) (hS : S₁ ^ 8 �
   nth_rewrite 2 [factInProof_2]
   linarith
 
-theorem oneBound_71 (β : ℝ) (r : ℕ) (l : Fin (artinLSeriesCutOutInWeight β r + 1)) : (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ 1 := by
-  have h : ((artinLSeriesCutOutInWeight β r - l + r : ℕ) : ℝ≥0) ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) := by
-    exact_mod_cast (show artinLSeriesCutOutInWeight β r - (l : ℕ) + r ≤ artinLSeriesCutOutInWeight_2 β r by unfold artinLSeriesCutOutInWeight_2; omega)
+theorem oneBound_71 (β : ℝ) (r : ℕ) (l : Fin (stepCount β r + 1)) : (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ 1 := by
+  have h : ((stepCount β r - l + r : ℕ) : ℝ≥0) ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) := by
+    exact_mod_cast (show stepCount β r - (l : ℕ) + r ≤ artinLSeriesCutOutInWeight_2 β r by unfold artinLSeriesCutOutInWeight_2; omega)
   have := div_le_one_of_le₀ h (by positivity)
   unfold artinLSeriesCutOutInWeight_4
   exact_mod_cast this
 
-theorem sumLeAdd (β : ℝ) (r : ℕ) : ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ (artinLSeriesCutOutInWeight β r : ℝ) + 1 := by
+theorem sumLeAdd (β : ℝ) (r : ℕ) : ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ (stepCount β r : ℝ) + 1 := by
   refine (Finset.sum_le_sum fun l _ => oneBound_71 β r l).trans ?_
   simp
 
@@ -242,5 +242,5 @@ theorem mulLeLog_10 {t K subringMvPolynomial_2 B r' ν o δ R₀ SupportMonomial
     mul_le_mul_of_nonneg_right (by linarith [abs_nonneg subringMvPolynomial_2]) (mul_nonneg (by linarith) hLogEqLogNonneg_120)
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.MulSelfLeMulSelfLogSqrtTheory
+end ArtinLSeries.ProductFamilyEstimates.MulSelfLeMulSelfLogSqrtTheory
 

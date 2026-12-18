@@ -200,7 +200,7 @@ theorem StdIsUnitSepData.mvPolynomialMembership_22 (γ : StdIsUnitSepData H k) (
 theorem StdIsUnitSepData.submoduleMatrixInvInvMem (γ : StdIsUnitSepData H k) (δ : StdIsUnitSepKaData H k) (hg : g ∈ G H Λ ⊤) (h : ProjectiveVarietiesCondition H w g) : padicIntIffValuation w ∈ tailIdentity_2 H Λ := by
   obtain ⟨u, a, s, ⟨b, w', c, d⟩, u', f, e⟩ := γ.submonoidEqMul (Decompositions.baseElim γ.hasFDerivAtIdentity) (Decompositions.baseElim γ.hasFDerivAtIdentity) hg
   obtain ⟨v, v1, -, v2⟩ := γ.invInv a
-  obtain rfl := δ.statement_eq_proof_type (γ.submoduleBound_2 hg).1 (by simpa only [map_zero] using h.aevalIff_3 0) b c v1 f (by rw [e, ← mul_assoc, ← mul_assoc, v2, one_mul])
+  obtain rfl := δ.eq_of_unipotent_mul_eq_mul_unipotent (γ.submoduleBound_2 hg).1 (by simpa only [map_zero] using h.aevalIff_3 0) b c v1 f (by rw [e, ← mul_assoc, ← mul_assoc, v2, one_mul])
   rwa [γ.hasFDerivAtIdentity.wIdentity_14 (w := w) (w' := w') fun b => ?_]
   obtain ⟨a, ha⟩ := Decompositions.valueNeZero_27 (γ.mulEqOne hg).choose_spec.2.1 b
   exact (not_not.1 (mt (h a b) ha)).symm.trans (not_not.1 (mt (c a b) ha))

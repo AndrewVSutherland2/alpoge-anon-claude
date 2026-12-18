@@ -74,7 +74,7 @@ theorem neZeroLog (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : 
   intro C B x w sc h η ε Θ m κ kl hMap N R hS Q _ hQ h3 hLogLePow_12 i
   have hMulEqLeTrans_18 : 2 * cF ≤ c := le_trans (le_max_left _ _) hc
   have hcF : cF ≤ c := by omega
-  have hSet := hS.isDedekindDomainNeIsIntegral
+  have hSet := hS.scales
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
   have hh1Impl : 1 ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) hSet.hPowLeH
@@ -140,7 +140,7 @@ theorem neZeroLog (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : 
     refine le_trans hLogLePow_12 ?_
     calc sc.T ^ (1 / 1000 : ℝ) ≤ sc.T ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
       _ = sc.T := Real.rpow_one _
-  exact hF w sc hS.normLePow (FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory.coefficientNormOneLePow hcF hS.wide) hG hSet.fderivEqElim hS.hExistsCongrBound_2 _ Q hAevalIdentity_69 hdiscInProof_2 hle
+  exact hF w sc hS.normLePow (CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory.coefficientNormOneLePow hcF hS.wide) hG hSet.fderivEqElim hS.hExistsCongrBound_2 _ Q hAevalIdentity_69 hdiscInProof_2 hle
     hMulLeAlgebraicNumbers hLogBound_37
 
 end ArtinLSeries.Base.HjjMPosTheory

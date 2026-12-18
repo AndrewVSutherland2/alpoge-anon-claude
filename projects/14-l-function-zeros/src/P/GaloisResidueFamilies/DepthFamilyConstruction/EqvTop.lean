@@ -16,7 +16,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 open ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.InvLeInvCTheory in
-theorem depthGtSubmodule_4 {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c cH c'' c' : ℕ} {B : ℝ}
+theorem depthGtSubmodule_4 {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c cH c'' c' : ℕ} {B : ℝ}
     (hCLeH : NeZeroExpCondition L (c + 10) cH) (S : IndepCondition w sc c cH c'' c' B) {ν : Type} [Fintype ν] [DecidableEq ν]
     (m : ℕ) (a : ν → MeasurableBddAboveCarrier L) (q : ν → ℕ) [∀ i, NeZero (q i)] (X : ∀ i, MixedSampleSpace → expIdentity w.D (q i)) (κ : ν → ℝ≥0)
     (hν : (Fintype.card ν : ℝ) ≤ sc.T) (ht : ∀ i, lamInProof w sc c B m (a i)) (hq : ∀ i, IntegralIdentityLogCondition w sc m (q i))
@@ -50,7 +50,7 @@ theorem depthGtSubmodule_4 {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMem
     obtain ⟨NumberFieldIsCMCondition, hJ2⟩ := CastHomApplyNatCastValTheory.existsAlgebraMapLog w (e₁ := (sc.T ^ (c + 10))⁻¹) LamAlgebraicNumbersCondition (hstm i β) (κ i) (hκ i) hω
       hPowIdentity_281 (one_le_pow₀ coefficientNormInProof) (by have := S.hOneLeB; positivity) (by positivity)
       (inv_le_one_of_one_le₀ (one_le_pow₀ coefficientNormInProof)) (by positivity) hsmulImpl
-    obtain ⟨IdealCondition, idealCondition⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.mono w (R' := 2 * (sc.T ^ cH + 2))
+    obtain ⟨IdealCondition, idealCondition⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.mono w (R' := 2 * (sc.T ^ cH + 2))
       (B' := B * sc.T ^ cH + w.algebraMapInProof * (sc.T ^ cH + 2) * Real.log (2 * (sc.T ^ cH + 2) / (sc.T ^ (c + 10))⁻¹))
       (e' := 31 * (sc.T ^ (c + 10))⁻¹) (τ' := (UltrafilterTendstoAtTopRepData.depth sc m).τ) (ε' := 31 * (sc.T ^ (c + 10))⁻¹) NumberFieldIsCMCondition
       le_rfl le_rfl (by linarith) (by show sc.τ ≤ _; rw [S.τ_eq]; exact hNotLtIdentity_2) (by linarith)
@@ -111,7 +111,7 @@ theorem depthGtSubmodule_4 {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMem
   exact htrImpl
 
 open ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.InvLeInvCTheory in
-def eqvTop_2 {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c cH c'' c' : ℕ} {B : ℝ} (hCLeH : NeZeroExpCondition L (c + 10) cH)
+def eqvTop_2 {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c cH c'' c' : ℕ} {B : ℝ} (hCLeH : NeZeroExpCondition L (c + 10) cH)
     (S : IndepCondition w sc c cH c'' c' B) : QuantitativeNeZeroSubmoduleDepthData w sc c B where
   fractionRingAlgebraMap := InvLeInvCTheory.fractionRingAlgebraMap hCLeH S
   eqv := by intro m q _ a ht hq; exact eqvInProof_33 hCLeH S ht hq
@@ -123,8 +123,8 @@ def eqvTop_2 {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L
     intro ν _ _ m a q _ X κ hν ht hq hX hκ
     exact depthGtSubmodule_4 hCLeH S m a q X κ hν ht hq hX hκ
 
-theorem cIdentity_29 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) (c : ℕ) (hc : 1 ≤ c) : ∃ c' : ℕ, c ≤ c' ∧
-    ∀ (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) (tEq : UltrafilterTendstoAtTopRepData) (T' : ℝ) (n' : ℕ) (B : ℝ),
+theorem cIdentity_29 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) (c : ℕ) (hc : 1 ≤ c) : ∃ c' : ℕ, c ≤ c' ∧
+    ∀ (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) (tEq : UltrafilterTendstoAtTopRepData) (T' : ℝ) (n' : ℕ) (B : ℝ),
       w.SubalgebraIdealCondition tEq.ω ⌊tEq.lo⌋₊ (tEq.T ^ c')⁻¹ → tEq.Y ≤ 2 * tEq.lo → tEq.lo = (⌊tEq.lo⌋₊ : ℝ) →
       100 ≤ T' → w.algebraMapInProof ^ 10 ≤ T' → T' ^ c' ≤ tEq.T → 1 ≤ n' → (n' : ℝ) * Real.log tEq.Y ≤ T' →
       1 ≤ B → B ^ c' ≤ tEq.lo → (B * T') ^ c' ≤ tEq.ω.Λ →
@@ -149,7 +149,7 @@ theorem cIdentity_29 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasur
     exact (h1.trans hTT).trans (le_self_pow₀ h2 (by omega))
   have S : InvLeInvCTheory.IndepCondition w sc c cH (2 * cH + 5 * c + 50) (21 * ((2 * cH + 5 * c + 50) + c)) B :=
     { hc := hc, tEqLeSelfPowLe := hT, algebraMapLeS := hAlgebraMapLeT
-      thin := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubalgebraIdealCondition.mono w (inv_anti₀ (pow_pos hT0Impl _) hsTImpl) consValFinOne
+      thin := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubalgebraIdealCondition.mono w (inv_anti₀ (pow_pos hT0Impl _) hsTImpl) consValFinOne
       realInProof_7 := hlo, powBoundInProof_17 := hY, hOneLeB := hB, hPowBound_60 := hLeCeilIdentity_3, hPowBound_67 := hΛ, fderivEqElim := rfl, τ_eq := rfl, singleIdentity_14 := rfl
       hcImpl := le_rfl, hc' := le_rfl }
   exact ⟨2 * cH + 5 * c + 50, sc, by omega, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ⟨eqvTop_2 hCLeH S⟩⟩

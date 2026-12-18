@@ -25,11 +25,11 @@ noncomputable def UltrafilterFilterAtTopUniformOnData.P₀ (R : UltrafilterFilte
 noncomputable def UltrafilterFilterAtTopUniformOnData.logInProof_17 (R : UltrafilterFilterAtTopUniformOnData) (i : ℕ) : ℝ := Real.log (R.J i) ^ 2
 
 abbrev submoduleProjectiveVarieties := ℕ → MixedSampleSpace → ℤ
-abbrev ProjectiveVarietiesImpl := ℕ → subgroupEquiv
+abbrev RenamingSeq := ℕ → subgroupEquiv
 abbrev uniformOnInProof := ℕ → ℤ
 
 @[simp] theorem mulIdentity_127 (u : uniformOnInProof) (Z : submoduleProjectiveVarieties) (i : ℕ) (ω : MixedSampleSpace) : (u • Z) i ω = u i * Z i ω := rfl
-instance : MulAction ProjectiveVarietiesImpl submoduleProjectiveVarieties where
+instance : MulAction RenamingSeq submoduleProjectiveVarieties where
   smul g Z i := moveVar (g i) (Z i)
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
@@ -121,8 +121,8 @@ def FilterPrimesPrimesCondition {σ : Type} [Fintype σ] [DecidableEq σ] (Z : �
     (fun p : ℕ × Nat.Primes => eventProbability fun ω => ∃ α, E p α ω ≠ (Z α p.1 ω : ZMod ((p.2 : ℕ) ^ R.n))) =O[R.filterPrimes]
       fun p => 1 / R.J p.1
 
-def ProjectiveVarietiesPairwiseCondition {ι : Type} (H : ι → Set ProjectiveVarietiesImpl) : Prop :=
-  ∃ (g : ProjectiveVarietiesImpl) (I : ι → ℕ → Finset MixedAlphabetIndex), (∀ i, Pairwise fun a b => Disjoint (I a i) (I b i)) ∧
+def ProjectiveVarietiesPairwiseCondition {ι : Type} (H : ι → Set RenamingSeq) : Prop :=
+  ∃ (g : RenamingSeq) (I : ι → ℕ → Finset MixedAlphabetIndex), (∀ i, Pairwise fun a b => Disjoint (I a i) (I b i)) ∧
     ∀ a, H a = {h | ∀ i ω, ∀ m ∈ I a i, ((g i)⁻¹ * h i * g i : subgroupEquiv).1 ω m = ω m}
 end UltrafilterFilterAtTopUniformOnData
 

@@ -51,7 +51,7 @@ theorem subMatrix_3 (d : ArakelovDegree A) {S : A.M.Sub Unit} (hS : A.IsStepGene
     (by rw [SubmoduleSystem.Sub.smulMemMapSmulEq unit, SubmoduleSystem.Sub.matrixEqS]) hS one_pos
     (fun _ _ => by
       simpa [abs_of_pos (show (0 : ℝ) < n by exact_mod_cast h₀)] using (show (n : ℝ) ≤ 1 by exact_mod_cast h₁))
-  rw [ArakelovDegree.supportGtLog, top_inf_eq, SubmoduleSystem.Sub.comapSubmoduleIdentity_6 unit, SubmoduleSystem.Sub.comapIffValuation_4, integralIdentity hS, integralIdentity subInProof_24,
+  rw [ArakelovDegree.supportGtLog, top_inf_eq, SubmoduleSystem.Sub.comapIdentity_6 unit, SubmoduleSystem.Sub.comapIffValuation_4, integralIdentity hS, integralIdentity subInProof_24,
     ← swap] at key
   have mass : FiniteMassSubmoduleSystem.rank (⊤ : A.M.Sub Unit) = 1 := A.mass
   refine (congrArg abs ?_).trans_le key

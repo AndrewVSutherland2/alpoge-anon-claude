@@ -19,7 +19,7 @@ theorem existsUnivIdentityConvLhs (a : SubmoduleFrameSubalgebraEmbGraphData) (o 
   exact ⟨_, vIdentity_30 e this ▸ this⟩
 theorem linearMapEqMvPolynomial_2 {q d : ℕ} (ε : Fin r → Fin q) (M : SubringSubalgebraCondition) {lam : Pt (g + r) →ₗ[ℂ] G D ℂ 2} (hl : ∀ T (s : G D ℂ 2), lam (Y e T s) = s)
     {subgroupEquiv_3 : MatrixMvPolynomialCondition g ℂ →ₗ[ℂ] Fin q → MatrixMvPolynomialCondition n ℂ} (hm : ∀ b, (∀ t, subgroupEquiv_3 b t ∈ G D ℂ 1) ∧
-      scalarColumnImage e ε (subgroupEquiv_3 b) = fromRows (1 : Pt g) (0 : Pt g) *ᵥ b) (K : Matrix (Fin d) (Fin B.D.n) ℂ) (C₁ : Matrix (Fin n) (Fin d) ℂ)
+      colMap e ε (subgroupEquiv_3 b) = fromRows (1 : Pt g) (0 : Pt g) *ᵥ b) (K : Matrix (Fin d) (Fin B.D.n) ℂ) (C₁ : Matrix (Fin n) (Fin d) ℂ)
     (T : Pt (g + r)) {Γ : FlipCondition n ℂ} {δ : FlipCondition B.D.n ℂ} {γ : matrixSymplecticGroup g ℂ} (ha : mvPolynomialInProof_5 ℂ e.α * Γ = δ * mvPolynomialInProof_5 ℂ e.α)
     (hr : ∀ x ∈ G D ℂ 1, ∃ S, matrixZModIdentity e (Γ *ᵥ x) = analyticAtIdentity 0 0 (γ * comapIffValuation_3 e x) S) (h2 : ∀ s ∈ G D ℂ 2, Γ *ᵥ s = s) :
     LinearMap.det (nonUnitalSubalgebra e ε lam (K * mvPolynomialInProof_5 ℂ e.α) T ∘ₗ renameEqCoeff q Γ ∘ₗ RangeStepCondition_4 C₁ subgroupEquiv_3) =
@@ -34,7 +34,7 @@ theorem linearMapEqMvPolynomial_2 {q d : ℕ} (ε : Fin r → Fin q) (M : Subrin
     choose v S hvImpl using fun t => cartanMatrixIdentity e M ((hm b).1 t)
     choose S' hS using fun t => univIdentity_2 e M (c t).2
     choose S'' hT using fun t => hr _ ((hm b).1 t)
-    rw [← mulVec_mulVec, ← (hm b).2, scalarColumnImageEqSum e ε hvImpl]
+    rw [← mulVec_mulVec, ← (hm b).2, colMapEqSum e ε hvImpl]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [mulVec_zero, zero_add, prodSingleGt, mulVec_add, h2 _ (c _).2, map_add, hT, hS, addIdentity_262 _ _ _ _ M, add_zero, add_zero, add_zero, matrixIdentity_440,
       Matrix.mul_assoc, vIdentity_30 e (hvImpl _)]

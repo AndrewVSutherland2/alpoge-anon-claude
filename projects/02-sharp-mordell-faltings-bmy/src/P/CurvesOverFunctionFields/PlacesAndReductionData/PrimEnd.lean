@@ -33,9 +33,9 @@ end ProjectiveVarietiesCondition_3
 section MvPolynomialPolynomialConstBallData
 variable {L K : Type} [Field L] [Field K] [Algebra L K]
 
-def arithmeticActionImpl (φ : K ≃ₐ[L] K) (P : PlaceImpl L K) : PlaceImpl L K := P.injectiveIdentity_2 ⟨φ.toRingEquiv, .refl L, φ.commutes⟩
+def mapPlace (φ : K ≃ₐ[L] K) (P : PlaceImpl L K) : PlaceImpl L K := P.injectiveIdentity_2 ⟨φ.toRingEquiv, .refl L, φ.commutes⟩
 
-def mapsToIdentity (φ : K ≃ₐ[L] K) (P : PlaceImpl L K) : ℕ := Function.minimalPeriod (arithmeticActionImpl φ) P
+def mapsToIdentity (φ : K ≃ₐ[L] K) (P : PlaceImpl L K) : ℕ := Function.minimalPeriod (mapPlace φ) P
 
 def aevalIdentity_12 (φ : K ≃ₐ[L] K) (P : PlaceImpl L K) : L := P.val (φ P.aevalIff_4 / P.aevalIff_4)
 
@@ -46,7 +46,7 @@ structure CellData (X : Frame L K) (E : EqnLocallyOpensToBaseData L K) (φ : K �
   prim : IsPrimitiveRoot ζ e
   pow : φ ^ e = 1
   red : ∀ P, E P = 0 ∨ E P = 1
-  inv : ∀ P, E (arithmeticActionImpl φ P) = E P
+  inv : ∀ P, E (mapPlace φ P) = E P
   card : E.asIdealEqP = s
   deg : d + 2 = 2 * genusImpl L K + s
   intermediateFieldAlgebraicNumbers : 0 < d
@@ -77,10 +77,10 @@ def σ : Equiv.Perm S.ι := G.I.π
 def T : End L (∀ i, S.K i) :=
   LinearMap.mulRight L ((fun i => (S.X i).D (G.Φ (fun j => (S.X j).x) i)) ^ 2) ∘ₗ G.Φ.toLinearMap
 
-def RelativeInequalityAt (k : ℕ) (i : S.ι) (φ : S.K i ≃ₐ[L] S.K i) : Prop :=
-  (G.σ ^ k) i = i ∧ (∀ f, (G.Φ ^ k) f i = φ (f i)) ∧ ∀ P, (G.π ^ k) ⟨i, P⟩ = ⟨i, arithmeticActionImpl φ P⟩
+def PowRestrictsTo (k : ℕ) (i : S.ι) (φ : S.K i ≃ₐ[L] S.K i) : Prop :=
+  (G.σ ^ k) i = i ∧ (∀ f, (G.Φ ^ k) f i = φ (f i)) ∧ ∀ P, (G.π ^ k) ⟨i, P⟩ = ⟨i, mapPlace φ P⟩
 
-def submoduleMatrix_2 (i : S.ι) : Prop := G.RelativeInequalityAt 1 i 1
+def submoduleMatrix_2 (i : S.ι) : Prop := G.PowRestrictsTo 1 i 1
 
 def existsMatrixFull : Finset S.endInProof := S.topIdentity.filter fun β => G.π β ≠ β ∧ G.π β ≠ S.signIdentity β
 
@@ -100,7 +100,7 @@ structure DataImpl (S : FintFieldAlgRedData L) (G : IsUnitCondition S) (e : ℕ)
   conn : S.submonoidMatrix
   pow : G.Φ ^ e = 1
   len : ∀ β ∈ S.rangeBound, 0 < lam β ∧ lam (G.π β) = lam β
-  edge : ∀ β ∈ S.rangeBound, ∀ k φ φ', (G.π ^ k) β = β → G.RelativeInequalityAt k β.1 φ → G.RelativeInequalityAt k (S.topInProof β).1 φ' →
+  edge : ∀ β ∈ S.rangeBound, ∀ k φ φ', (G.π ^ k) β = β → G.PowRestrictsTo k β.1 φ → G.PowRestrictsTo k (S.topInProof β).1 φ' →
     aevalIdentity_12 φ β.2 * aevalIdentity_12 φ' (S.topInProof β).2 = ζ ^ (k * lam β)
 
 def TopIdentityGenusCondition (S : FintFieldAlgRedData L) (l : S.endInProof → ℝ) (p : ℝ) : Prop :=

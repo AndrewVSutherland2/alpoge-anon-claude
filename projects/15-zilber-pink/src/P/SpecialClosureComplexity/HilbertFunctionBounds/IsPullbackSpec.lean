@@ -24,7 +24,7 @@ theorem natDegreeEqQ (b : ∀ a, ι * ad D.L ℚ a = ad D₁.L ℚ (ι *ᵥ a) *
   ⟨⟨m, fun v a v' a' => show ι *ᵥ ad D.L ℚ v *ᵥ v' ∈ linearMapKer τ by
     rw [mulVec_mulVec, b, ← mulVec_mulVec]; exact (colIdentitySubmoduleIff i m₁ h).2.1 _ a _ a', submoduleIffAevalIff_2.2 h⟩,
     Set.ext fun _ => and_congr_right fun _ => (Submodule.sub_mem_iff_left _ (submoduleIffAevalIff_2.2 h)).trans submoduleIffAevalIff_2⟩
-theorem finsuppLapply_3 (cn : AutomorphicForms.BasisAevalIdentityCondition) (ch : MonodromyFramework.BasisDifferentiableCondition) (boundedDegreePolynomial : SubringBaseCondition) (al : CharZeroFamCondition) (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) (S : EvenAevalIdentityValuationData) : SubmoduleConditionCondition_43 S := by
+theorem finsuppLapply_3 (cn : AutomorphicForms.BasisAevalIdentityCondition) (ch : MonodromyFramework.BasisDifferentiableCondition) (boundedDegreePolynomial : SubringBaseCondition) (al : CharZeroFamCondition) (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (S : EvenAevalIdentityValuationData) : SubmoduleConditionCondition_43 S := by
   intro polynomialMvPolynomial ta re elimInProof_5 D cr
   have siImpl : W.IsStarProjectionCondition D := let ⟨_, _, _, _, _, _, _, _, d⟩ := cr; d.cut.existsMvPolynomialIdeal.1
   obtain ⟨n, c₁, ta⟩ := ta D siImpl

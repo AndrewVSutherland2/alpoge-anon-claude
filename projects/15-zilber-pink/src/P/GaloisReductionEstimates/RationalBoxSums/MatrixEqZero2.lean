@@ -17,7 +17,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -172,4 +172,4 @@ theorem matrixEqZero_30 {Γ castAddSubmodule : Type} [Fintype Γ] [Fintype castA
       (isClosedInProof _).1.zero).2.1, matrixIdentity (polynomialIff (g i • y0Impl i)) (polynomialIff u)]
     exact PairwiseOfForallNeUnionSdiffSelfEqTheory.matrixEqZero_72 w.toExt hu _
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

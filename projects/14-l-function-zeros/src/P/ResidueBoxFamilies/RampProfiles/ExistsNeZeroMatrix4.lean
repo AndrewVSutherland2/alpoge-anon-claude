@@ -41,7 +41,7 @@ theorem existsNeZeroMatrix_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
   have hPowEqPowPos_2 : Θ ^ 4 ≤ sc.T := hPowLeT 4 (by omega)
   have isPreconnectedInProof_12 : ∀ k : ℕ, k ≤ c → sc.T ^ k ≤ sc.T ^ c := fun k hk => pow_le_pow_right₀ coefficientNormInProof hk
   have hh : sc.T ≤ h := by
-    have := hy.isDedekindDomainNeIsIntegral.hPowLeH
+    have := hy.scales.hPowLeH
     exact (by simpa using isPreconnectedInProof_12 1 hc1 : sc.T ≤ sc.T ^ c).trans this
   have hh1Impl : (1 : ℝ) ≤ h := by linarith
   have hhT : (100 : ℝ) ≤ h * sc.T := by nlinarith
@@ -86,7 +86,7 @@ theorem existsNeZeroMatrix_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
       linarith
     · refine ⟨sc.ω, ?_⟩
       rw [hS, ← pow_mul]
-      exact (pow_le_pow_right₀ hMulEqOneLeMulOfOneLeOfOneLe (by omega)).trans hy.isDedekindDomainNeIsIntegral.hPowBound
+      exact (pow_le_pow_right₀ hMulEqOneLeMulOfOneLeOfOneLe (by omega)).trans hy.scales.hPowBound
   have hq1Impl : (1 : ℝ) ≤ q := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q)
   have hOneLeIffNeZeroIdentity_7 : (1 : ℝ) ≤ q₂ := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne q₂)
   have hExpBound_10 : (1 : ℝ) ≤ sc.T ^ 10 := one_le_pow₀ coefficientNormInProof

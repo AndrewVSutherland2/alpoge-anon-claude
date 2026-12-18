@@ -87,7 +87,7 @@ theorem StepIntegrableCondition.move {g : mixedRenamingGroup} {I I' : Finset Mix
 
 theorem topBot_7 (𝒰 : Set (W.M.Sub Unit)) : TopBotSupIInfSubtypeData (W.M.genClosure 𝒰 Unit) where
   top := by
-    rw [← SubmoduleSystem.Sub.comapSubmoduleEqTop (ι := Unit) (⊥ : W.M.Sub Unit)]
+    rw [← SubmoduleSystem.Sub.comapEqTop (ι := Unit) (⊥ : W.M.Sub Unit)]
     exact FiniteMassSubmoduleSystem.aMembership_7 (SubmoduleSystem.GeneratedBy.comap 0 (SubmoduleSystem.GeneratedBy.bot Unit))
   bot := FiniteMassSubmoduleSystem.aMembership_7 (SubmoduleSystem.GeneratedBy.bot Unit)
   sup := (FiniteMassSubmoduleSystem.submoduleSystemGt_4 𝒰).sup
@@ -142,11 +142,11 @@ theorem submoduleSystemStrictBound {ι : Type} [Fintype ι] (S : W.M.Sub ι) {ε
 theorem distLeRange_2 (y : W.M.F) {ε : ℝ} (hε : 0 < ε) : ∃ (I : Finset MixedAlphabetIndex) (y' : W.M.F),
     dist y y' ≤ ε ∧ (Set.range y'.step).Finite ∧
     ∀ t, SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration W.F I) Unit (y'.step t) := by
-  obtain ⟨z, hz, fin, uniformMordellCountSharpEqRoot⟩ := Metric.dense_iff.1
+  obtain ⟨z, hz, fin, argumentInProof_166⟩ := Metric.dense_iff.1
     (L2Filtration.denseMembership (𝒟 := {S | SubmoduleSystem.GeneratedBy W.stepSubspaces Unit S}) (.gen W.subMembership_2) (.bot Unit)
       (fun _ ha _ => .sup ha) fun a _ => submoduleSystemStrictBound a) y ε hε
   have := fin.fintype
-  choose names hCardEqStep using fun S : Set.range z.step => existsSubmoduleSystem (S.2.choose_spec ▸ uniformMordellCountSharpEqRoot _)
+  choose names hCardEqStep using fun S : Set.range z.step => existsSubmoduleSystem (S.2.choose_spec ▸ argumentInProof_166 _)
   exact ⟨Finset.univ.sup names, z, (Metric.mem_ball'.1 hz).le, fin, fun t =>
     (hCardEqStep ⟨_, t, rfl⟩).mono fun _ hU =>
       .gen (moveSubset (Finset.le_sup (Finset.mem_univ ⟨_, t, rfl⟩)) hU)⟩
@@ -165,7 +165,7 @@ private theorem elimInrEqValuationBound {τ : ℕ → Equiv.Perm ℕ} (inv : Fun
 theorem RenamingDisjointCondition.existsMvPolynomialAeval {I I' : Finset MixedAlphabetIndex} {y : W.M.F} (h : RenamingDisjointCondition I y) (hd : Disjoint I' I) :
     StepIntegrableCondition W I' y := by
   refine (isClosedInProof_5 I').2.closure_subset (Metric.mem_closure_iff.2 fun ε hε => ?_)
-  obtain ⟨J, z, hz, -, uniformMordellCountSharpEqRoot⟩ := distLeRange_2 y (half_pos hε)
+  obtain ⟨J, z, hz, -, argumentInProof_166⟩ := distLeRange_2 y (half_pos hε)
   obtain ⟨g, I'', indepFunGt, ex⟩ := existsDisjoint I' (I ∪ J)
   simp only [Finset.disjoint_union_right] at indepFunGt
   have fix : g • y = y := h g _ (EquivPermCondition.renaming ex).1
@@ -174,7 +174,7 @@ theorem RenamingDisjointCondition.existsMvPolynomialAeval {I I' : Finset MixedAl
   obtain ⟨hMove_3, hMove_2⟩ := elimInrEqValuationBound inv I'
   rw [← hg, evalDistinct] at hMove_3 hMove_2
   refine ⟨g • z, StepIntegrableCondition.move hMove_3 hMove_2 fun t => FiniteMassSubmoduleSystem.aMembership_7
-    (SubmoduleSystem.GeneratedBy.mono (𝒱 := subInProof_66 W I'') (fun _ hU => .gen ⟨J, indepFunGt.2.2, hU⟩) (uniformMordellCountSharpEqRoot t)),
+    (SubmoduleSystem.GeneratedBy.mono (𝒱 := subInProof_66 W I'') (fun _ hU => .gen ⟨J, indepFunGt.2.2, hU⟩) (argumentInProof_166 t)),
     by rw [← fix, _root_.dist_smul]; linarith⟩
 
 end ArithmeticProofFramework.ResidueGeometry

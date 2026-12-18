@@ -88,13 +88,13 @@ theorem inlBoundLeStep (hy : (range y.step).Finite) (hδ : 0 < δ) (χ : L → �
   have hθ : δ * u ∈ Ico 0 δ := ⟨mul_nonneg hδ.le hu.1, mul_lt_of_lt_one_right hδ hu.2⟩
   refine ⟨δ * u, hθ, ?_⟩
   have sum := (inlBoundNatAbs hδ hR hθ).stepEqIoc hδ χ h₀ h₁ hr
-  have fueterPolyaConjectureStatement : δ * ∫ u, g u = ∫ a, χ (y.step a) := by
+  have argumentInProof_144 : δ * ∫ u, g u = ∫ a, χ (y.step a) := by
     rw [hg, Measure.integral_comp_mul_left (fun a => χ (y.step a)), abs_of_pos (inv_pos.2 hδ), smul_eq_mul,
       mul_inv_cancel_left₀ hδ.ne']
   simp only [natAbsEqStep] at sum
   rw [integral_sub_right_eq_self (fun a => χ ((y.discretize δ (δ * u) hδ).step a))] at sum
   rw [setAverage_eq] at le
-  rw [sum, ← fueterPolyaConjectureStatement]
+  rw [sum, ← argumentInProof_144]
   refine mul_le_mul_of_nonneg_left (le_trans (le_of_eq ?_) (le.trans (by simpa using mean))) hδ.le
   refine Finset.sum_congr rfl fun i _ => ?_
   simp [hg, hδ.ne', mul_add]
@@ -108,7 +108,7 @@ theorem stepBoundInProof_10 (hδ : 0 < δ) (hR : δ ≤ R) (xEqZero : A.IsFinite
     (hz : StepLogCondition z δ R) (χ : A.M.Sub Unit → ℝ) (h₀ : χ ⊥ = 0) (h₁ : χ ⊤ = 0) (w : Nat.Primes → ℝ) (c : ℝ)
     (hw : ∀ ℓ, |w ℓ| ≤ c * Real.log ℓ) (e : ℝ) (he : 0 ≤ e) (hχ : ∀ S S', A.IsStepGenerated S → A.IsStepGenerated S' →
       χ S + χ S' + ∑' ℓ, w ℓ * A.localJoinDefect ℓ S S' - e ≤ χ (S ⊔ S') + χ (S ⊓ S')) :
-    (∫ a, χ (y.step a)) + (∫ a, χ (z.step a)) + ∑' ℓ, w ℓ * A.scalarColumnImage ℓ y z - 24 * R * Real.log (2 * R / δ) * e ≤
+    (∫ a, χ (y.step a)) + (∫ a, χ (z.step a)) + ∑' ℓ, w ℓ * A.localBoxSumDefect ℓ y z - 24 * R * Real.log (2 * R / δ) * e ≤
       ∫ a, χ ((y ⊞₂ z).step a) := by
   have h := d.toRingHomEqFinrank hδ hR xEqZero subringInProof_8 hy hz χ h₀ w c hw e he hχ
   have hy' := hy.leOrGtNegDiv hδ

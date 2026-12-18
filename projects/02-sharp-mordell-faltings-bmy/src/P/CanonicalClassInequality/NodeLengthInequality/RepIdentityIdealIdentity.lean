@@ -41,7 +41,7 @@ theorem repIdentityIdealIdentity : ArithmeticAbelianHeightsCondition_28 := by
     intro ι _ u m ζ u0 hu hfix naturalInProof_46 hZeroGe_4 hw
     obtain ⟨Z, hZImpl, hl⟩ := (hY L Ω F ι u).2 u0 (s.biUnion 𝒱) fun V hV => by
       obtain ⟨b, -, hV⟩ := Finset.mem_biUnion.1 hV
-      exact overInProof_7 ((hc b).theoremProved V hV)
+      exact overInProof_7 ((hc b).algebraMap_integer_mem V hV)
     refine ⟨Z, hZImpl, fun l hl' b => ?_⟩
     obtain ⟨q0, hq⟩ := hl l hl'
     rcases hs b with ⟨e, -, -, -, h, -⟩ | ⟨b', hb', e⟩

@@ -11,7 +11,7 @@ theorem primeMin_2 (a : ℕ) (h : WittCoordinateVanishing.PrimeIsAlgClosedCondit
   · simpa only [CardNatAbsCondition.normLePow, min_eq_left hle] using h d n M
   · simpa only [CardNatAbsCondition.normLePow, min_eq_right hle] using coeffIdentity_3 d n M
 
-theorem letITransLe (h : CardCondition_15) : SubIffFamCondition_2.AbcStatementRelativeInequalityAt := by
+theorem letITransLe (h : CardCondition_15) : SubIffFamCondition_2.CoprimeCriterionBudgetOfRuleBudget := by
   intro hS F hF ι κ φ _ _ _ n s a k hι hκ hφ hn hna hs hak
   letI := factorialBoundPowLePowRight_2 a
   have a1 : 1 ≤ a := hn.trans_le hna

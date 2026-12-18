@@ -52,7 +52,7 @@ theorem existsAddBoundPiEqSumUniv (addBound_3 : F.LieSubmoduleCondition) {y} (h 
   exact ⟨_, N, v, ⟨a, a.2.1⟩, p⟩
 
 theorem sMemEval (modInProof : CharZeroIsAlgClosedCondition_10) (hST : CharZeroIsAlgClosedCondition_4) (modInProof_5 : SiegelModularVarieties.GaloisOrbitLemmas.SubalgebraIsTranscendenceBasis) (modInProof_4 : SiegelModularVarieties.GaloisOrbitLemmas.FiniteDimensionalFinrankCondition_2) (hW : kroneckerMapTraceEnd) (modInProof_15 : NumberFieldIsAlgebraicCondition_2) (cjImpl : CharZeroIsAlgClosedCondition_17) (hH : SubgroupModelCondition) (ofRealIdentity : SubgroupSubalgebraStabCondition_2)
-    (hBoundaryEqCanonicalHeights : CanonicalHeightsImpl) (aevalIff_3 : ExpSymCharZeroCondition C)
+    (hBoundaryEqCanonicalHeights : SpecialOrFewDegenerateConjugates) (aevalIff_3 : ExpSymCharZeroCondition C)
     (z : IsIntegralSubgroupCondition C ζ) (m₀ m c₁ n : ℕ) (evalMemMul : SubalgebraSubIffCondition C) (smImpl : CanonicalHeightsCondition_2 C ζ m₀) : ∃ c : ℕ, ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L]
     (I : CardZModCondition C m) x (k : snocLast) [NumberField k] (y : Fin m → k) (P X Z : ℕ) (T : Fin (n + 1) → L) (ξ : Fin m → L) (ev : subringInProof_12 T →+* ℂ)
     (N : ℕ) U (N₀ : ℕ) v (𝒬 : valuationSubringInProof), CardSubMembershipCondition I ζ x (fun i => y i) X Z T ξ ev N → X ^ c ≤ Z →
@@ -181,11 +181,11 @@ theorem hcomapRange (h2 : CharZeroIsAlgClosedCondition_20) (modInProof : CharZer
   obtain ⟨C, hcomapImpl, hC⟩ : ∃ C, c1 ≤ C ∧ ∀ n < m, cn n ≤ C := ⟨c1 + ∑ n ∈ Finset.range m, cn n, Nat.le_add_right _ _,
     fun n hn => (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_range.2 hn)).trans (Nat.le_add_left _ _)⟩
   obtain ⟨C', h2⟩ := h2 m C
-  refine ⟨C' * (C + 1), fun I x k _ y P 𝒬 hat his hz BinaryPolynomialImpl hQ => ?_⟩
+  refine ⟨C' * (C + 1), fun I x k _ y P 𝒬 hat his hz argumentInProof_136 hQ => ?_⟩
   obtain ⟨U, N, v, sumBound, hpr⟩ := existsAddBoundPiEqSumUniv addBound_3 (hat.2 false).1
   have h0 := valueNonneg_2 y
   have P0 : (0 : ℝ) < P := Nat.cast_pos.2 (by omega)
-  rcases h2 ℂ (fun i => y i) I.z P (fun e => hz (Subtype.ext e)) BinaryPolynomialImpl with ⟨G, Q, EvalEvalCondition, hG, e⟩ |
+  rcases h2 ℂ (fun i => y i) I.z P (fun e => hz (Subtype.ext e)) argumentInProof_136 with ⟨G, Q, EvalEvalCondition, hG, e⟩ |
     ⟨n, X, L, _, _, _, T, ξ, ev, N', nm, argInProof_3, hMulEqZero_9, mod, hdivImpl⟩
   · right
     have submonoidInProof : 0 < G.natAbs := Int.natAbs_pos.2 EvalEvalCondition
@@ -201,7 +201,7 @@ theorem hcomapRange (h2 : CharZeroIsAlgClosedCondition_20) (modInProof : CharZer
       exact_mod_cast Nat.pow_le_pow_right (by omega) (Nat.le_mul_of_pos_right _ (by omega))
     have := div_nonneg h0 P0.le
     linarith
-  have logLeSubmodule : 2 ≤ X := BinaryPolynomialImpl.trans argInProof_3
+  have logLeSubmodule : 2 ≤ X := argumentInProof_136.trans argInProof_3
   have up : ∀ a ≤ C, X ^ a ≤ X ^ C := fun a ha => Nat.pow_le_pow_right (by omega) ha
   have top : (X : ℝ) ^ cn n ≤ (P : ℝ) ^ (C' * (C + 1)) := by
     have : X ^ cn n ≤ P ^ (C' * (C + 1)) := by
@@ -227,15 +227,15 @@ theorem addPosCard : PowerSeriesSubIffCondition := by
     have := Nat.ceil_lt_add_one (show 0 ≤ 4 * A by linarith)
     have := pow_le_pow_left₀ zero_le_two hA 3
     nlinarith⟩
-  have BinaryPolynomialImpl : 2 ≤ P := by exact_mod_cast (show (2 : ℝ) ≤ P by linarith)
+  have argumentInProof_136 : 2 ≤ P := by exact_mod_cast (show (2 : ℝ) ≤ P by linarith)
   have P0 : (0 : ℝ) < P := by linarith
   have top : ∀ t, (P : ℝ) ^ d t ≤ A ^ (4 * (d false + d true)) := fun t => (pow_le_pow_left₀ P0.le p2 _).trans (by
     rw [← pow_mul]; exact pow_le_pow_right₀ (by linarith) (by cases t <;> omega))
   have t0 := pow_nonneg (show 0 ≤ A by linarith) (4 * (d false + d true))
   have key : ∀ t : Bool, submoduleInProof_3 k (fun O => (notInPrime (S.C D) y O ↔ ¬ t) ∧ (t → NotInPrimeSubalgebraCondition (rtImpl ((S.C D).θ 3 y)) (rtImpl ((S.C D).θ 3 y')) O ∧
       y' ∉ fixedFieldMemIcc (D.subMembership 3) {y})) (2 * (ht ξ / P) + A ^ (4 * (d false + d true))) := fun t => by
-    obtain ⟨ℱ, f1, f2, f3Impl⟩ := sp t y y' k ξ P pt hy' BinaryPolynomialImpl
-    have hd := hd t P BinaryPolynomialImpl
+    obtain ⟨ℱ, f1, f2, f3Impl⟩ := sp t y y' k ξ P pt hy' argumentInProof_136
+    have hd := hd t P argumentInProof_136
     have IsNoetherianRingIsAlgebraicCondition : 1 ≤ P ^ c t := Nat.one_le_pow _ _ (by omega)
     rw [← Nat.cast_pow] at f2 f3Impl
     beta_reduce at hd
@@ -249,7 +249,7 @@ theorem addPosCard : PowerSeriesSubIffCondition := by
     have o := (hW k).1 valuationSubringInProof ℱ (fun q => q) (fun _ => Q * (Q * (ht ξ + 1) / (Q ^ 3 * P : ℕ) + ((Q ^ 3 * P : ℕ) : ℝ) ^ e t))
       (fun O => ∃ q ∈ ℱ, q O) (fun q hq => by
         obtain ⟨I, x, k', _, η, le, rfl, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow⟩ := f3Impl q hq
-        refine ((hW k).2.2.2 k' q _ Q le).2 b3Impl (prodLeProdPowLePowLeftLe ((he t I x k' η _ q b1Impl (pointSubmoduleLePow _ primrecGtUnpair).1 b2Impl (BinaryPolynomialImpl.trans u1)
+        refine ((hW k).2.2.2 k' q _ Q le).2 b3Impl (prodLeProdPowLePowLeftLe ((he t I x k' η _ q b1Impl (pointSubmoduleLePow _ primrecGtUnpair).1 b2Impl (argumentInProof_136.trans u1)
           (pointSubmoduleLePow _ primrecGtUnpair).2).resolve_left fun h => evalEqOne (natDegreeScaleRoots h ?_)) (fun _ h => h) (by gcongr))
         rw [pow_succ A]; nlinarith [top t, mul_le_mul_of_nonneg_right MatrixIntermediateFieldCondition_4 finsuppStrictBound]) fun _ _ h => h
     refine prodLeProdPowLePowLeftLe (submoduleInProof_114 hW o f2 fun O _ a b => ⟨a.1, a.2, fun q hq h => b ⟨q, hq, h⟩⟩) (fun _ h => h) ?_

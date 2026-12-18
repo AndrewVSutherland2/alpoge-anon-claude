@@ -75,7 +75,7 @@ theorem ackBound (n c₁ : ℕ) : ∃ c : ℕ, ∀ (Δ : ℕ) (B : ℝ), 0 ≤ B
       (X * (X * X + 1) + (X * (X * X + 1) + X * (X * (X * (X * X))))))
   simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X, Polynomial.eval_ofNat,
     Polynomial.eval_one] at ha hb
-  refine ⟨a * b, fun Δ B constantZeroImpl => ?_⟩
+  refine ⟨a * b, fun Δ B argumentInProof_141 => ?_⟩
   have d0 : (0 : ℝ) ≤ Δ := Δ.cast_nonneg
   have h1 := ha (Δ + B + 2) (by linarith)
   have h2 : (zzImpl n Δ : ℝ) ≤ (n + 1) * ((Δ + B + 2) ^ (1 + n ^ 2 + n) * (n + 1) ^ n * 1) := by

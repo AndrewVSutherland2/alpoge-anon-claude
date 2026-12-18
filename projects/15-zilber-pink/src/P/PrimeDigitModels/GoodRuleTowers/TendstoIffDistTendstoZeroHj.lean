@@ -1,5 +1,5 @@
 module
-public import P.PrimeDigitModels.GoodRuleTowers.GeneralPosition
+public import P.PrimeDigitModels.GoodRuleTowers.SpanGenerator
 import P.PrimeDigitModels.GoodRuleTowers.EqvZMod
 
 namespace ArithmeticProofFramework.ZerosVariant

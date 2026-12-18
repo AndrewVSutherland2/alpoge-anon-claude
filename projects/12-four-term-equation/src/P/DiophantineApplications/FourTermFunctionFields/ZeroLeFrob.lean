@@ -2,7 +2,7 @@ import P.DiophantineApplications.FourTermFunctionFields.ArithmeticCondition2
 import P.DiophantineApplications.FourTermFunctionFields.SubringIdentity
 
 namespace Arithmetic.LevelSeven
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} {w : Valuation F Γ} {δ q : F → F}
   {u : Fin 4 → F}

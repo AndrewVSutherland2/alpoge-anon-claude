@@ -5,7 +5,7 @@ import P.MixedShimuraVarieties.MixedShimuraData.ToBlocksFromBlocksN
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimuraBounds.AppendBijTheory.RelativeInequalityAt
+namespace PureShimuraBounds.AppendBijTheory.NormalizedChartAtlas
 open Matrix MvPolynomial PureShimura PureShimura.Dt PolydiscPointCounting Filter Topology
 open SiegelModularVarieties (IdealIndRenameBindData)
 variable {D : Dt} {r r' s b b' M : ℕ} {ζ : V s}
@@ -36,7 +36,7 @@ theorem natAddEqAppend (y l) : ψ θ θ' i i' h y (Fin.natAdd 2 l) = Fin.append 
 theorem natAddIdentity (y l) : ψ θ θ' i i' h y (Fin.natAdd 2 (Fin.castAdd _ l)) = finrankEqProd i (θ y) l := (Fin.append_right ..).trans (Fin.append_left ..)
 theorem natAddIdentity_2 (y l) : ψ θ θ' i i' h y (Fin.natAdd 2 (Fin.natAdd _ l)) = finrankEqProd i' (θ' y) l := (Fin.append_right ..).trans (Fin.append_right ..)
 
-theorem ac (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (c : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D) {𝒯 finiteSet} (B : D.Base 3 θ 𝒯) (B' : D.Base M θ' finiteSet) (M3Impl : 3 ∣ M) (l : 2 + (r + r') ≤ b')
+theorem ac (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (c : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D) {𝒯 finiteSet} (B : D.Base 3 θ 𝒯) (B' : D.Base M θ' finiteSet) (M3Impl : 3 ∣ M) (l : 2 + (r + r') ≤ b')
     (l' : b + 1 + 1 + 1 ≤ b') (z : ∀ m, MvPolynomialAevalCondition_8 ζ (b + 1) (h m)) (g : EvalMatrixSingleCondition ζ b {p | ∃ u u', MatrixCardCondition D.X θ θ' (u, u') ∧ p = Fin.append u u'})
     (n : ∀ y ∈ idealMvPowerSeries θ θ' i i' h, ∃ γ ∈ D.subMembership M, ‖arithmeticAction γ y‖ ≤ finrankEqSubmodule b' ‖ψ θ θ' i i' h y‖) : castInProof_2 D M θ' ζ b' (idealMvPowerSeries θ θ' i i' h) (ψ θ θ' i i' h) := by
   refine ⟨⟨l, fun y ⟨u, v, v', w⟩ => ?_⟩, fun γ a y ⟨u, v, v', w⟩ => ?_, ⟨fun k => Fin.natAdd 2 (Fin.natAdd _ k), fun y u =>
@@ -96,7 +96,7 @@ theorem mvPolynomialEqZero {y 𝒯} {T : Finset (Fin r)} (m : T ∈ 𝒯) (l : r
     ((Finset.card_le_univ T).trans ((Fintype.card_fin r).trans_le l))).trans (pow_le_pow_left₀ (norm_nonneg _) (n1.trans x1) b)))
     (by positivity) powBoundInProof_3.le
 
-theorem varAtlas (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (wz : AdelicGaloisAction.MinpolyIdentityPderivDivisibility) (fr : MatrixIsHomogeneousCondition) (constantCoeffEqAdd : GeneralTypeIsAlgebraicCondition) : SubalgebraContainsSpecialLinear := by
+theorem varAtlas (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (wz : AdelicGaloisAction.MinpolyIdentityPderivDivisibility) (fr : MatrixIsHomogeneousCondition) (constantCoeffEqAdd : GeneralTypeIsAlgebraicCondition) : SubalgebraContainsSpecialLinear := by
   rintro D C K M s ζ b b' ⟨⟨B, smImpl, ⟨M0, M3Impl, -⟩, r1, r2, matrixValuationSubring⟩, ⟨k, k1Impl, wt, t, Q, t1, hQ⟩, ⟨nu, matrixIdentity_5⟩, co, grImpl⟩ l
   classical
   have MatrixDetCondition := (C.base 3 three_pos dvd_rfl).1
@@ -163,4 +163,4 @@ theorem varAtlas (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (l
     rw [norm_inv]; exact (inv_le_iff_one_le_mul₀ (norm_pos_iff.2 t0)).2 t1
   · exact (congrArg _ (e1 l)).trans_le ((norm_le_pi_norm _ _).trans (le_mul_of_one_le_left (norm_nonneg _) p))
 
-end PureShimuraBounds.AppendBijTheory.RelativeInequalityAt
+end PureShimuraBounds.AppendBijTheory.NormalizedChartAtlas

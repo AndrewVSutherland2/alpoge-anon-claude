@@ -39,7 +39,7 @@ lemma hasLineDerivAtGtConj (χ : (Fin n → ℂ) → ℝ) (b h : (Fin n → ℂ)
     simp only [D, zero_smul, add_zero, Pi.mul_apply, hs]
     ring
 
-lemma siegelGtAeval {s : Set (Fin n → ℂ)} {w : Fin n → ℂ} (u : Fin n → ℂ) (hs : s ∈ 𝓝 w) :
+lemma eventually_add_smul_mem {s : Set (Fin n → ℂ)} {w : Fin n → ℂ} (u : Fin n → ℂ) (hs : s ∈ 𝓝 w) :
     ∀ᶠ t in 𝓝 (0 : ℝ), w + t • u ∈ s := by
   have hc : Continuous (fun t : ℝ => w + t • u) := by fun_prop
   have := hc.tendsto 0
@@ -62,12 +62,12 @@ lemma hasLineDerivAtGtConj_2 (l : Fin n) (U C : Set (Fin n → ℂ)) (χ : (Fin 
       ((hh.differentiableOn one_ne_zero).differentiableAt hn)
     unfold HasLineDerivAt at hG
     refine (hG.div_const (elimInr_4 l w)).congr_of_eventuallyEq ?_
-    filter_upwards [siegelGtAeval u hn] with t ht
+    filter_upwards [eventually_add_smul_mem u hn] with t ht
     rw [indicator_of_mem ht, elimInrIdentity_15 l w u hu]
   · rw [indicator_of_notMem hw]
     have hwCImpl : w ∉ C := fun h => hw (hCUImpl h)
     refine (hasDerivAt_const (0 : ℝ) (0 : ℂ)).congr_of_eventuallyEq ?_
-    filter_upwards [siegelGtAeval u (hC.isClosed.isOpen_compl.mem_nhds hwCImpl)] with t ht
+    filter_upwards [eventually_add_smul_mem u (hC.isClosed.isOpen_compl.mem_nhds hwCImpl)] with t ht
     by_cases htU : w + t • u ∈ U
     · rw [indicator_of_mem htU, hValueEqZero_20 _ ⟨htU, ht⟩]
       simp

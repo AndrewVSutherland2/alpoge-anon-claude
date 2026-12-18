@@ -11,8 +11,8 @@ public import P.GaloisPrimeEstimates.WitnessContexts.LogBound
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -151,11 +151,11 @@ theorem existsLogLab (hH : NeZeroMeasurableConditionCondition L) (c₂ : ℕ) (h
     rw [hFderivLeP, hEncardEqLtOfLeOfLt, show 4 * (c₂ + 10) + 4 = 4 * c₂ + 44 by ring]; exact hLeMaxOfLeRight_5
   have isPreconnectedInProof_12 : sc₂.T ^ c ≤ g.β * sc₂.T ^ (c + c₂) :=
     (pow_le_pow_right₀ hLeMaxOfLeRight (by omega)).trans (le_mul_of_one_le_left (by positivity) hAddBound_15)
-  obtain ⟨subfieldUnits, hFMembership⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.mono w ζ (R' := sc₁.G) (B' := sc₁.G) (e' := sc₁.e) (τ' := sc₁.τ)
+  obtain ⟨subfieldUnits, hFMembership⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.mono w ζ (R' := sc₁.G) (B' := sc₁.G) (e' := sc₁.e) (τ' := sc₁.τ)
     (ε' := sc₁.e) (by rw [hEncardEqLtOfLeOfLt, hLeTransIdentity_5]; exact le_max_of_le_right isPreconnectedInProof_12)
     (by rw [hEncardEqLtOfLeOfLt, hLeTransIdentity_5]; exact le_max_of_le_right (mul_le_mul_of_nonneg_left
       (pow_le_pow_right₀ hLeMaxOfLeRight (by omega)) filterInProof_54.le)) he hτ he
-  obtain ⟨minInProof_24, hAlgebraMapEqBy_6⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.mono w ζ (R' := sc₂.T ^ (c + c₂)) (B' := g.β * sc₂.T ^ (c + c₂))
+  obtain ⟨minInProof_24, hAlgebraMapEqBy_6⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.mono w ζ (R' := sc₂.T ^ (c + c₂)) (B' := g.β * sc₂.T ^ (c + c₂))
     (e' := sc₁.e) (τ' := (sc₁.T ^ (4 * (c₂ + 10) + 4))⁻¹) (ε' := sc₁.e)
     (by rw [hEncardEqLtOfLeOfLt]; exact pow_le_pow_right₀ hLeMaxOfLeRight (by omega))
     (by rw [hEncardEqLtOfLeOfLt]; exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hLeMaxOfLeRight (by omega)) filterInProof_54.le) he le_rfl he
@@ -194,11 +194,11 @@ theorem existsLogLab (hH : NeZeroMeasurableConditionCondition L) (c₂ : ℕ) (h
       _ ≤ g.β⁻¹ * (g.β * sc₂.T) ^ (c + c₂) * sc.Y ^ sc.n := by gcongr
       _ = g.β⁻¹ * (sc.Y ^ sc.n * (g.β * sc₂.T) ^ (c + c₂)) := by ring
       _ ≤ sc₂.τ * q := mul_le_mul hLeMaxOfLeRight_7 prodMulDistribHprod (by positivity) sc₂.valuePos_2.le
-  refine ⟨{ toNeZeroSubmoduleZModDigitsData := subfieldUnits, subalgebraInProof_10 := by rw [hSubNeSubNeZero_2]; exact ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubalgebraIdealCondition.subalgebraInProof_10 w hScInProof_33,
+  refine ⟨{ toNeZeroSubmoduleZModDigitsData := subfieldUnits, subalgebraInProof_10 := by rw [hSubNeSubNeZero_2]; exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubalgebraIdealCondition.subalgebraInProof_10 w hScInProof_33,
             of_applyInProof := by rw [hH1NeZero]; exact ha, le_one := hle, supp := hsupp, «hat» := submoduleZMod_124,
             hCardBound := by rw [hEncardEqLtOfLeOfLt]; exact hq }, fun X hX => ?_⟩
   show w.IsHomogeneousSubalgebraCondition (subfieldUnits.Y X) (sc₂.T ^ (c + c₂)) (g.β * sc₂.T ^ (c + c₂)) sc₁.e
   rw [hFMembership, ← hAlgebraMapEqBy_6]
   exact minInProof_24.approx X hX
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

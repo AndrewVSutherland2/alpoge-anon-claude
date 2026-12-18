@@ -10,8 +10,8 @@ public import P.GaloisPrimeEstimates.ResidueVariableSplitting.SubmoduleElimZMod
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -19,16 +19,16 @@ theorem existsValuationSubringAlgebraic_11 :
     ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ cF : ℕ, c ≤ cF →
     ∀ (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) (realInProof : ℝ) (σ : L ≃ₐ[ℚ] L) (p : valuationSubringInProof L) (κ : Type) [Fintype κ]
       [DecidableEq κ] (K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ),
-    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (AlgebraicNumbersImpl : ν → ℕ) [∀ γ, NeZero (AlgebraicNumbersImpl γ)]
-      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof)
-      (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
-      ValuationSubringAlgebraicNumbersNe K AlgebraicNumbersImpl a Λ X pos ω W →
+    ∀ (ν : Type) [Fintype ν] [DecidableEq ν] (argumentInProof_130 : ν → ℕ) [∀ γ, NeZero (argumentInProof_130 γ)]
+      (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) (bindInProof : ℝ) (Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof)
+      (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (pos : κ → ν) (ω : ℕ) [NeZero ω] (W : κ → MixedSampleSpace → expIdentity w.D ω),
+      ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W →
     ∀ (BallEvalCondition : FamElimInrDepNilData), BallEvalCondition.Is (fun o α => W α o) → ∀ t : κ → ℝ≥0, (∀ α, t α ≤ 1) →
       radius (BallEvalCondition.top (w.A.res p.1.P)) ≤ realInProof ^ 2 ∧ radius (resInProof_3 w p X pos t) ≤ realInProof ∧
         100 * sc.e * (3 * realInProof ^ 3 + realInProof ^ 2) ≤ sc.T ^ (-10 : ℤ) ∧
         Fintype.card κ * (2 * binEntropyBound (sc.τ / 4) sc.T) * (2 * realInProof ^ 3 + realInProof ^ 2) ≤ sc.T ^ (-10 : ℤ) := by
   refine ⟨1000, ?_⟩
-  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ AlgebraicNumbersImpl _ a bindInProof Λ X pos ω _ W hG BallEvalCondition hBMemW t ht
+  intro c hc cF hcF w sc g realInProof σ p κ _ _ K ν _ _ argumentInProof_130 _ a bindInProof Λ X pos ω _ W hG BallEvalCondition hBMemW t ht
   have hRealBound_5 : (100 : ℝ) ≤ realInProof := K.hRealBound
   have hT0Impl : (0 : ℝ) < realInProof := by linarith
   have hLeTransIdentity_53 : (1 : ℝ) ≤ realInProof := by linarith
@@ -81,12 +81,12 @@ theorem existsValuationSubringAlgebraic_11 :
       rcases Nat.eq_zero_or_pos (Fintype.card w.D) with hd | hd
       · rw [hd]; simp only [Nat.cast_zero, zero_mul]; exact hT0Impl.le
       · have hd1Impl : (1 : ℝ) ≤ Fintype.card w.D := by exact_mod_cast hd
-        have hAevalGtElim : (0 : ℝ) ≤ AlgebraicNumbersImpl (pos α) := Nat.cast_nonneg _
-        have hAlgebraicNumbersEqBy_2 : (ω : ℝ) ≤ AlgebraicNumbersImpl (pos α) := by
+        have hAevalGtElim : (0 : ℝ) ≤ argumentInProof_130 (pos α) := Nat.cast_nonneg _
+        have hAlgebraicNumbersEqBy_2 : (ω : ℝ) ≤ argumentInProof_130 (pos α) := by
           have i1Impl := mul_le_mul_of_nonneg_right hd1Impl (show (0 : ℝ) ≤ ω by linarith)
           have i2Impl := mul_le_mul_of_nonneg_right hτ1 hAevalGtElim
           linarith
-        calc (Fintype.card w.D : ℝ) * Real.log ω ≤ Fintype.card w.D * Real.log (AlgebraicNumbersImpl (pos α)) :=
+        calc (Fintype.card w.D : ℝ) * Real.log ω ≤ Fintype.card w.D * Real.log (argumentInProof_130 (pos α)) :=
               mul_le_mul_of_nonneg_left (Real.log_le_log (by linarith) hAlgebraicNumbersEqBy_2) (Nat.cast_nonneg _)
           _ ≤ realInProof := hQ
   have hTopEqBy_6 : radius (BallEvalCondition.top (w.A.res p.1.P)) ^ 2 ≤ realInProof ^ 2 := by
@@ -128,4 +128,4 @@ theorem existsValuationSubringAlgebraic_11 :
       _ ≤ (sc.T ^ 1000)⁻¹ * sc.T := mul_le_mul he hx (by positivity) (by positivity)
       _ ≤ _ := powLePowIffRightOfLtOne
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition

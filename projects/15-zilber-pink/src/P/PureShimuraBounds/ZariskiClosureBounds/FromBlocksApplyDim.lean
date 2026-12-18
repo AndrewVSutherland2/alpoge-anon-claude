@@ -12,7 +12,7 @@ noncomputable section
 namespace MixedShimuraBounds.E
 open Matrix PureShimura PureShimura.L MixedShimura PureShimuraBounds.K PureShimuraBounds.AckLeAckLtAckRightTheory Filter
 open MixedShimura.S hiding vEqZero_6 addSubmonoidInProof
-open PureShimuraBounds (ContainsSpecialLinearImpl A IsAlgebraicSubringCondition MvPolynomialMatrixCondition LstSubgroupCondition contDiffAtEqFderiv intermediateFieldInProof_9)
+open PureShimuraBounds (IsLarge A IsAlgebraicSubringCondition MvPolynomialMatrixCondition LstSubgroupCondition contDiffAtEqFderiv intermediateFieldInProof_9)
 open SiegelModularVarieties (idealMvPowerSeries_2 matrixSymplecticGroup)
 open OptimalSubvarieties (analyticAtIdentity SubringSubalgebraCondition)
 variable {s : Sc} {n m g r i j l R : ℕ} {D : Datum n} {K σ τ : Type} [Field K] [CharZero K] [Fintype σ] [Fintype τ]
@@ -31,7 +31,7 @@ variable [u : submoduleInProof_25 s D.L 0] [CsImpl ℚ s D.w 0]
 instance cW : CsImpl K s (W D K) 4 := ⟨by unfold W; exact integralBound s _⟩
 instance instSubgroupEquiv : CsImpl K s (subgroupEquiv_4 D K) 9 := have := u.dim; ⟨by unfold subgroupEquiv_4; exact integralBound s _⟩
 instance mulIdentity_321 : CsImpl K s (colIdentityMemValuationSubring D K) 9 := have := u.dim; ⟨by unfold colIdentityMemValuationSubring; exact integralBound s _⟩
-instance instBinaryPolynomial : CsImpl K s (BinaryPolynomialImpl D K) 9 := have := u.dim; ⟨by unfold BinaryPolynomialImpl; exact integralBound s _⟩
+instance instBinaryPolynomial : CsImpl K s (weightTwoProjector D K) 9 := have := u.dim; ⟨by unfold weightTwoProjector; exact integralBound s _⟩
 instance instMatrix {χ : MatrixMvPolynomialCondition n ℚ} [CsImpl ℚ s χ 0] : CsImpl ℚ s (matrixInProof_9 D ℚ χ) 15 := have := u.dim; ⟨by unfold matrixInProof_9; exact integralBound s _⟩
 instance gam_2 {x : MatrixMvPolynomialCondition n ℚ} [CsImpl ℚ s x j] : CsImpl ℚ s (mapDomainEqDegree D ℚ x) (j + 14) := by
   have := u.dim
@@ -104,7 +104,7 @@ theorem subalgebraMvPolynomial_6 [mulIdentity s g 0] [mulIdentity s r 0] (k : Is
     CsImpl ℚ s (k.s ℚ x) 30 ∧ PureShimuraBounds.subalgebraInProof_3 (s.mvPolynomialInProof_3 36) (k.ρ₀ ℚ x) := by
   have := u.dim
   have : ∀ j, CsImpl ℚ s (k.E j) 19 := fun j => ⟨e j ▸ integralBound s _⟩
-  have : CsImpl ℚ s (k.s ℚ x) 30 := ⟨integralBound s _ (b := diagonal fun j => 2 * ofRealIdentity_3 ℚ (k.χ j) ⬝ᵥ BinaryPolynomialImpl D ℚ *ᵥ x)⟩
+  have : CsImpl ℚ s (k.s ℚ x) 30 := ⟨integralBound s _ (b := diagonal fun j => 2 * ofRealIdentity_3 ℚ (k.χ j) ⬝ᵥ weightTwoProjector D ℚ *ᵥ x)⟩
   have : CsImpl ℚ s (k.v ℚ x) 30 := ⟨integralBound s _ (b := of fun i j => (k.E j *ᵥ x) i)⟩
   have : CsImpl ℚ s (k.a ℚ x) 30 := ⟨integralBound s _ (b := ∑ j, k.E j * ad D.L ℚ x * k.F j - mapDomainEqDegree D ℚ x • 1)⟩
   have : CsImpl ℚ s (-mapDomainEqDegree D ℚ x) 30 := ⟨integralBound s _⟩

@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.AlgebraicPointConditions.Measure
-import P.PureShimuraBounds.AlgebraicPointConditions.AbcStatementUniform
+import P.PureShimuraBounds.AlgebraicPointConditions.UniformOptimalBounds
 import P.PureShimuraBounds.AlgebraicPointConditions.Restrict2
 import P.PureShimuraBounds.AlgebraicPointConditions.DifferentiableOnIdentity
 import P.MixedShimuraVarieties.MixedShimuraData.ToBlocksFromBlocksN
@@ -32,7 +32,7 @@ open PureShimura PureShimura.mvPolynomialInProof_2 Matrix MvPolynomial PureShimu
 open SiegelOptimalBounds (MvPolynomialEvalCondition_5 SubfieldWittVectorCondition)
 def NumberFieldValuationSubringCondition_4 : Prop := BaseCondition fun D M κ' _ θ' => ∀ (κ : Type) [Fintype κ] (θ : _ → κ → ℂ) 𝒯 k 𝔉 c, D.Base 3 θ 𝒯 → (∀ i, D.subringInProof_4 M k (θ' · i)) →
   UnivCastCondition D θ 𝔉 c → UnivCastCondition D θ' 𝔉 fun δ e => 2 ^ M ^ D.n ^ 2 * c ((M ^ D.n ^ 2) ^ 2 * (k * (δ + Fintype.card κ'))) e
-variable (lv : PureShimura.F.CanonicalHeightsImpl) {D : Dt} {M δ : ℕ} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒯 : Finset (Finset κ)} {V : Set (MatrixMvPolynomialCondition D.n ℝ)}
+variable (lv : PureShimura.F.MemCongruenceSubgroupIff) {D : Dt} {M δ : ℕ} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {𝒯 : Finset (Finset κ)} {V : Set (MatrixMvPolynomialCondition D.n ℝ)}
 include lv
 theorem index (M0 : 0 < M) : Index D.L D.y₀ (D.subMembership M) (M ^ D.n ^ 2) := by
   classical

@@ -120,7 +120,7 @@ def finrankIdentity {A M : Type} [SMul A M] [Add M] {n : ℕ} (y : Pt A) (E : ma
 
 def wt {n : ℕ} (s t : FamElimInrDepNilData n → ℝ≥0) : submoduleInProof_3 n := fun q =>
   if (q.2 : ℕ) = q.1.1.matrixDep then (if q.1.2 then t q.1.1 else s q.1.1) else 0
-def eighthPowerGapRatio (n : ℕ) (T : Finset (Fin 7)) : ℕ := (Finset.univ.filter fun β : FamElimInrDepNilData n => β.submatrixIdentity ∈ T).card
+def subgroupEquivEval (n : ℕ) (T : Finset (Fin 7)) : ℕ := (Finset.univ.filter fun β : FamElimInrDepNilData n => β.submatrixIdentity ∈ T).card
 
 structure DepTightData (V : Type) (n : ℕ) where
   y : V
@@ -157,7 +157,7 @@ theorem valuePos_7 : 0 < s.N := div_pos s.ε_pos s.cartanMatrixPosDef
 def integralIdentity (β : FamElimInrDepNilData n) (α : ℝ) : DepTightData V n := ⟨0, Pi.single β 1, Pi.single β 1, α⟩
 def aevalEqRange (ω : Fin 7 → ℝ≥0) (γ : ℝ) : DepTightData V n := ⟨0, 0, fun β => ω β.submatrixIdentity, γ * s.N⟩
 def isOpenMemTarget (z : V) (T : Finset (Fin 7)) (θ : ℝ) : DepTightData V n :=
-  ⟨z, fun β => if β.submatrixIdentity ∈ T then 1 else 0, 0, eighthPowerGapRatio n T * s.A - θ * s.N⟩
+  ⟨z, fun β => if β.submatrixIdentity ∈ T then 1 else 0, 0, subgroupEquivEval n T * s.A - θ * s.N⟩
 def M : submoduleInProof_6 (DepTightData V n) :=
   .submoduleInProof_118 (.atom (integralIdentity n none s.A)) ((Finset.univ : Finset (FamElimInrDepNilData n)).toList.map fun β =>
     .atom (integralIdentity n β s.A) ⊓ .atom ⟨0, 0, Pi.single β 1, 0⟩)

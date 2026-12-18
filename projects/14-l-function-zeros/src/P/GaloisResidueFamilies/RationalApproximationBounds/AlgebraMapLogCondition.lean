@@ -16,7 +16,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.FilterEqNilIffFilterConsTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
@@ -37,7 +37,7 @@ private theorem spanEqZero_11 {X : Type} [MetricSpace X] [RadialMetricAction X] 
 private theorem spanEqZero_14 {σ : Type} [Fintype σ] [DecidableEq σ] (P : Nat.Primes) (n : ℕ)
     (a : σ → ℕ → ℝ → ℝ≥0) (ha : ∀ α, MeasurableCondition n (a α)) (E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n))
     (hE : IsUniformLocal fun ω α => E α ω) (ha0 : ∀ α, a α = 0) :
-    (boxSum Finset.univ fun α => w.derivationInProof.coneImpl P n (a α) (E α)) = 0 := by
+    (boxSum Finset.univ fun α => w.derivationInProof.localDigitFiltration P n (a α) (E α)) = 0 := by
   rw [← w.spanIdentity_20 P n a ha E hE (∅ : Finset σ) id (fun i hi => absurd hi (Finset.notMem_empty i))
     fun α _ => ha0 α]
   exact spanEqZero_11 _
@@ -117,13 +117,13 @@ def AlgebraMapLogCondition_2 (d algebraMapInProof N R B₀ e' e G Λ : ℝ) : Pr
 
 open Classical in
 theorem submoduleGt_64 {sc : UltrafilterTendstoAtTopRepData} (hω : w.subalgebraInProof sc.ω) {ν : Type} [Fintype ν] [DecidableEq ν]
-    {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (inrInProof_2 : Finset (ν × (L ≃ₐ[ℚ] L)))
+    {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (inrInProof_2 : Finset (ν × (L ≃ₐ[ℚ] L)))
     (ha0 : ∀ i ∉ inrInProof_2, a i = 0) (hs : ∀ i, MeasurableCondition sc.n (a i)) {R B₀ e' : ℝ}
-    (J : ∀ i : inrInProof_2, w.NeZeroSubmoduleZModDigitsData sc.ω i.1.2 (AlgebraicNumbersImpl i.1.1) sc.n (a i.1) R B₀ e' sc.τ e')
+    (J : ∀ i : inrInProof_2, w.NeZeroSubmoduleZModDigitsData sc.ω i.1.2 (argumentInProof_130 i.1.1) sc.n (a i.1) R B₀ e' sc.τ e')
     (hR : 1 ≤ R) (hB₀ : 0 ≤ B₀) (he'0 : 0 < e') (cardInProof_134 : e' ≤ 1)
     (hε : inrInProof_2.card * e' + sc.e / 2 ≤ 1 / 10) (he : 3600 * inrInProof_2.card * e' ≤ sc.e)
     (hnum : 1 ≤ inrInProof_2.card → AlgebraMapLogCondition_2 (Fintype.card w.D) w.algebraMapInProof inrInProof_2.card R B₀ e' sc.e sc.G sc.ω.Λ)
-    (X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)) (hX : ∀ γ, IsUniformLocal (X γ)) :
+    (X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)) (hX : ∀ γ, IsUniformLocal (X γ)) :
     w.SubmoduleZModCondition sc a (fun γ => w.submoduleInProof_5 1 (X γ)) (boxSum Finset.univ fun γ => boxSum Finset.univ fun τ' =>
       if h : (γ, τ') ∈ inrInProof_2 then (J ⟨(γ, τ'), h⟩).Y (X γ) else 0) := by
   classical
@@ -240,7 +240,7 @@ theorem submoduleGt_64 {sc : UltrafilterTendstoAtTopRepData} (hω : w.subalgebra
   have hCardEqStep := TotalDegreeRegularCondition.inductionOnEmptyMem (ω := sc.ω) (Finset.univ : Finset inrInProof_2) (fun _ => e')
     (fun i P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
       w.DigitsCondition P sc.n sc.τ E (fun o => lieLeNorm (w.linearIndependentMemSubmodule i.1.2) (X i.1.1 o)) →
-        dist (w.polynomialIdentity P ((J i).Y (X i.1.1))) (w.derivationInProof.coneImpl P sc.n (a i.1) E) ≤ e')
+        dist (w.polynomialIdentity P ((J i).Y (X i.1.1))) (w.derivationInProof.localDigitFiltration P sc.n (a i.1) E) ≤ e')
     fun i _ => (J i).names (X i.1.1) (hX _)
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul, ← hXIdentity_2] at hCardEqStep
   have hToFinsetIdentity := TotalDegreeRegularCondition.inductionOnEmptyMem (ω := sc.ω) nm.toFinset (fun _ => sc.e / (4 * N))
@@ -255,7 +255,7 @@ theorem submoduleGt_64 {sc : UltrafilterTendstoAtTopRepData} (hω : w.subalgebra
   rintro P _ ⟨⟨hn, hi⟩, hm⟩ E hE
   have hHyx : ∀ i, IsUniformLocal (E i) := fun i => ZeroFreeHalfPlane.evalAddMonoidHomZMod (by convert hE.1) i
   let c : ν → (L ≃ₐ[ℚ] L) → (w.A.res P).M.F := fun γ τ' =>
-    if (γ, τ') ∈ inrInProof_2 then w.derivationInProof.coneImpl P sc.n (a (γ, τ')) (E (γ, τ')) else 0
+    if (γ, τ') ∈ inrInProof_2 then w.derivationInProof.localDigitFiltration P sc.n (a (γ, τ')) (E (γ, τ')) else 0
   have hcin : ∀ γ, (boxSum Finset.univ (c γ)) = ((lab γ).map (c γ)).foldr (· ⊞₂ ·) 0 := by
     intro γ
     show ((Finset.univ.toList.map (c γ)).foldr (· ⊞₂ ·) 0) = _
@@ -265,7 +265,7 @@ theorem submoduleGt_64 {sc : UltrafilterTendstoAtTopRepData} (hω : w.subalgebra
     show ((Finset.univ.toList.map _).foldr (· ⊞₂ ·) 0) = _
     exact foldrEqFilter _ _ _ fun γ _ hγ => by rw [hLabIdentity γ (by simpa using hγ)]; rfl
   have hcnImpl := NestShrinkNestData.spanIdentity_66 w P sc.n a hs E (by convert hE.1) inrInProof_2 ha0
-  have hcone : (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sc.n (a i) (E i)) =
+  have hcone : (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sc.n (a i) (E i)) =
       (nm.map fun γ => ((lab γ).map (c γ)).foldr (· ⊞₂ ·) 0).foldr (· ⊞₂ ·) 0 := by
     rw [← hSpanIdentity_8, ← hcnImpl]
     congr 1
@@ -280,7 +280,7 @@ theorem submoduleGt_64 {sc : UltrafilterTendstoAtTopRepData} (hω : w.subalgebra
           congr 1
       _ ≤ sc.e := distPolynomialIdentity_2
   have hLogIdentity_77 : ∀ γ τ', ∀ hl : (γ, τ') ∈ inrInProof_2,
-      dist (w.polynomialIdentity P ((J ⟨(γ, τ'), hl⟩).Y (X γ))) (w.derivationInProof.coneImpl P sc.n (a (γ, τ')) (E (γ, τ'))) ≤ e' := by
+      dist (w.polynomialIdentity P ((J ⟨(γ, τ'), hl⟩).Y (X γ))) (w.derivationInProof.localDigitFiltration P sc.n (a (γ, τ')) (E (γ, τ'))) ≤ e' := by
     intro γ τ' hl
     refine hn ⟨(γ, τ'), hl⟩ (Finset.mem_univ _) (E (γ, τ')) ⟨hHyx (γ, τ'), ?_⟩
     have h1 := hE.2 γ τ'
@@ -290,7 +290,7 @@ theorem submoduleGt_64 {sc : UltrafilterTendstoAtTopRepData} (hω : w.subalgebra
     intro γ _ τ' hτ'
     have hl := hInrEqLab γ τ' hτ'
     have hy : y γ τ' = (J ⟨(γ, τ'), hl⟩).Y (X γ) := dif_pos hl
-    have hc : c γ τ' = w.derivationInProof.coneImpl P sc.n (a (γ, τ')) (E (γ, τ')) := if_pos hl
+    have hc : c γ τ' = w.derivationInProof.localDigitFiltration P sc.n (a (γ, τ')) (E (γ, τ')) := if_pos hl
     rw [hy, hc]
     exact hLogIdentity_77 γ τ' hl
   have hB : dist ((nm.map fun γ => ((lab γ).map fun τ' => w.polynomialIdentity P (y γ τ')).foldr (· ⊞₂ ·) 0).foldr (· ⊞₂ ·) 0)

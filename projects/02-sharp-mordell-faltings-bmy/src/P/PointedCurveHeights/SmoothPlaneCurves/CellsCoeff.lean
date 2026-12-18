@@ -64,7 +64,7 @@ private theorem isIntegrallyClosedInProof_15 {L K : Type} [Field L] [Field K] [A
   rw [hφ]
 
 private theorem linearIndependentToModule {R : Type} [Field R] (N : ℕ) (f : ℕ → R⸨X⸩)
-    (hf : ∀ j, GenusImpl.CoeffCondition_2 (N + j) (f j)) :
+    (hf : ∀ j, PointedCurveNormalForms.CoeffCondition_2 (N + j) (f j)) :
     @LinearIndependent ℕ R R⸨X⸩ f _ _ Algebra.toModule := by
   classical
   let : Module R R⸨X⸩ := Algebra.toModule
@@ -136,7 +136,7 @@ theorem cellsCoeff : PlaneModelCondition_2 := by
       have hUnitsIdentity_4 : (fun i => (X i).map (RingHom.id L)) = X := by
         funext i; ext n; simp [HahnSeries.map_coeff]
       have hRingHomIdentity_21 : D.map (RingHom.id L) = D := by
-        cases D; simp only [GenusImpl.MvPolynomialPolynomialConstBallData.map, GenusImpl.MvPolynomialPolynomialConstBallData.mk.injEq, true_and]; funext j; ext n; simp [HahnSeries.map_coeff]
+        cases D; simp only [PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.map, PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.mk.injEq, true_and]; funext j; ext n; simp [HahnSeries.map_coeff]
       have hring : D.ring = funcGtCardIdentity X := by
         have := hMaxInProof_11 L (RingHom.id L); rwa [hRingHomIdentity_21, hUnitsIdentity_4] at this
       have hmonic := (cells.rootIff.genusInProof L (genusImpl δ) D hD).2.1

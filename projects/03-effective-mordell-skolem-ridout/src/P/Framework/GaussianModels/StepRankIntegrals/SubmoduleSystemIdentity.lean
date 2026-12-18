@@ -24,7 +24,7 @@ private theorem starIdentityEqNatAbs (Z : PowerInvariantGaussianModel) {x x' : P
   have units : GaussianRealCondition (FilteredColumnSystem.starIdentity x β x' β').v := (FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β').2
   rw [← Z.rep.deg _ (FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β'), diteEqLeftOfFintypeGt, stepIdentityEq_2 Z.rep.mass units]
   refine congrArg _ (L2Filtration.ext (funext fun b => ?_))
-  rw [stepIdentity_14, submoduleSystemIdentity_5, SubmoduleSystem.Sub.scalarColumnImageIdentity_4]
+  rw [stepIdentity_14, submoduleSystemIdentity_5, SubmoduleSystem.Sub.columnImageIdentity_4]
   exact congrArg₂ _ (SubmoduleSystem.Sub.submoduleSystemEqU _) (SubmoduleSystem.Sub.submoduleSystemEqU _)
 
 namespace LocalImpl
@@ -39,7 +39,7 @@ private theorem integralIdentityEqNatAbs {x x' : PartitionPath MixedAlphabetInde
     D.R.T.toLatticeSystem.logIndex (D.R.T.scale (-β) (D.R.U x) ⊔ D.R.T.scale (-β') (D.R.U x')) =
       ((Z.F x).shift β ⊔ (Z.F x').shift β').firstMoment := by
   rw [← Z.starIdentityEqNatAbs hx hx', Z.model.columnFunctionalAxioms.starIdentityEqAdd hx hx', ← Z.withLpIdentity hℓ D.R hx hx',
-    ← (Z.model.letIBGt hℓ).bGt.starIdentityEqAdd hx hx', ← D.R.value _ (FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β'), SubmoduleSystem.Sub.scalarColumnImageIdentity_4]
+    ← (Z.model.letIBGt hℓ).bGt.starIdentityEqAdd hx hx', ← D.R.value _ (FilteredColumnSystem.starIdentityIsAdmissible hx hx' β β'), SubmoduleSystem.Sub.columnImageIdentity_4]
   exact congrArg _ (congrArg₂ _ (SubmoduleSystem.Sub.submoduleSystemEqU _).symm (SubmoduleSystem.Sub.submoduleSystemEqU _).symm)
 
 private theorem stepBoundInProof_43 {x x' : PartitionPath MixedAlphabetIndex} (hx : x.IsFinitelySupportedFiltration) (hx' : x'.IsFinitelySupportedFiltration) (b b' t : ℝ) :

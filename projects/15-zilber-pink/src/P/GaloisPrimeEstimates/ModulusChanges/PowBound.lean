@@ -4,7 +4,7 @@ public import P.BoxTileEstimates.RationalApproximation.LogBound
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.AbsLeSqrtNegAbsLeTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AbsLeSqrtNegAbsLeTheory
 
 theorem exceptionalLeLogHeight {G e N c : ℝ} (hG : 100 ≤ G) (he : 0 < e) (he1 : e ≤ 1 / 100) (hN : 1 ≤ N)
     (hMulBound_25 : 10 * N ≤ G) (hc0 : 0 ≤ c) (hc : c ≤ G) :
@@ -173,4 +173,4 @@ theorem powBoundInProof_421 {G e N Λ B d c I : ℝ} (hG : 100 ≤ G) (he : 0 < 
   rw [hreImpl, le_div_iff₀ (by linarith)]
   linarith [hmainImpl]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.AbsLeSqrtNegAbsLeTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AbsLeSqrtNegAbsLeTheory

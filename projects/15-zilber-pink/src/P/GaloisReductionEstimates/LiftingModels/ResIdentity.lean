@@ -21,8 +21,8 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.OfSurjectiveKerLiftMkTheory_2
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.OfSurjectiveKerLiftMkTheory_2
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -43,9 +43,9 @@ theorem valueEqZero_96 {K : Type} [Field K] (V : GaussianGeometry K) {ι : Type}
   rw [L2Filtration.mulIdentity_2, ZeroFreeHalfPlane.valueEqZero_44 V (hL j), mul_zero]
 
 theorem indepGtAdd (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {κ : Type} [Fintype κ] [DecidableEq κ] {ν : Type} [Fintype ν]
-    [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} {ω : ℕ} [NeZero ω]
+    [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {ω : ℕ} [NeZero ω]
     {W : κ → MixedSampleSpace → expIdentity w.D ω} (indepInProof_38 : IsUniformLocal (fun o => ((fun γ => X γ o), (fun α => W α o))))
-    (hP : quantitativeInProof p ∣ ω) (s : (∀ γ, expIdentity w.D (AlgebraicNumbersImpl γ)) → κ → 𝓞 L) :
+    (hP : quantitativeInProof p ∣ ω) (s : (∀ γ, expIdentity w.D (argumentInProof_130 γ)) → κ → 𝓞 L) :
     Indep (fun o α => p.1.ι (s (fun γ => X γ o) α) + submoduleInProof_48 p (W α) o) (fun o γ => X γ o) ∧
       MutuallyIndependent (fun α o => p.1.ι (s (fun γ => X γ o) α) + submoduleInProof_48 p (W α) o) := by
   obtain ⟨R, _, e, he⟩ := ZeroFreeHalfPlane.Field.SurjInvEqSurjInvTheory.idealIdentity_9 (w.linearIndependentMemSubmodule 1) p.1.ι hP
@@ -79,9 +79,9 @@ theorem indepGtAdd (w : PairMemDomUpperData L) (p : valuationSubringInProof L) {
 
 theorem resIdentity_26 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L}
     {κ : Type} [Fintype κ] [DecidableEq κ] {K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ} {ν : Type} [Fintype ν]
-    [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
-    {Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} {pos : κ → ν} {ω : ℕ} [NeZero ω]
-    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K AlgebraicNumbersImpl a Λ X pos ω W) {TrdegSubmoduleCondition : FamElimInrDepNilData} (hBX : TrdegSubmoduleCondition.Is (fun o α => X (pos α) o))
+    [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
+    {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {pos : κ → ν} {ω : ℕ} [NeZero ω]
+    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W) {TrdegSubmoduleCondition : FamElimInrDepNilData} (hBX : TrdegSubmoduleCondition.Is (fun o α => X (pos α) o))
     (t : κ → ℝ≥0) (Y : κ → MixedSampleSpace → AlgebraicClosureZMod p.1.P)
     (hY : Y = (fun α o => submoduleInProof_48 p (X (pos α)) o + submoduleInProof_48 p (W α) o) ∨ Y = fun α => submoduleInProof_48 p (W α)) :
     w.toSubmoduleMaskElimMaskData.resInProof p (normLeBoundedContinuousFunction w.W Y t ⊞₂ TrdegSubmoduleCondition.top w.W) = normLeBoundedContinuousFunction (w.A.res p.1.P) Y t ⊞₂ TrdegSubmoduleCondition.top (w.A.res p.1.P) := by
@@ -102,24 +102,24 @@ theorem resIdentity_26 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : Ultrafilte
   have htop' : TrdegSubmoduleCondition.top (w.A.res p.1.P) = entropyFiltration (w.A.res p.1.P) (fun o α => X (pos α) o) := by
     unfold FamElimInrDepNilData.top entropyFiltration
     rw [hBX]
-  rw [htop, htop', TEqSideTheory.resIdentity_17 w p (ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep.submoduleMatrixGt_4 w.toSubmoduleMaskElimMaskData Y t hLogBound_48)
-    (valueEqZero_96 w.W hLogBound_48 t) algebraicClosureInProof_18 hBX.detLog, ZeroFreeHalfPlane.Field.QuantitativeImpl.resIdentity_21 (w := w) p hF hLogBound_48 t]
+  rw [htop, htop', TEqSideTheory.resIdentity_17 w p (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep.submoduleMatrixGt_4 w.toSubmoduleMaskElimMaskData Y t hLogBound_48)
+    (valueEqZero_96 w.W hLogBound_48 t) algebraicClosureInProof_18 hBX.detLog, ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.resIdentity_21 (w := w) p hF hLogBound_48 t]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.OfSurjectiveKerLiftMkTheory_2
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.OfSurjectiveKerLiftMkTheory_2
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.OfSurjectiveKerLiftMkTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.OfSurjectiveKerLiftMkTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem resIdentity_26 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L}
     {κ : Type} [Fintype κ] [DecidableEq κ] {K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ} {ν : Type} [Fintype ν]
-    [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
-    {Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} {pos : κ → ν} {ω : ℕ} [NeZero ω]
-    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K AlgebraicNumbersImpl a Λ X pos ω W) {TrdegSubmoduleCondition : FamElimInrDepNilData} (hBX : TrdegSubmoduleCondition.Is (fun o α => X (pos α) o)) (t : κ → ℝ≥0)
+    [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
+    {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {pos : κ → ν} {ω : ℕ} [NeZero ω]
+    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W) {TrdegSubmoduleCondition : FamElimInrDepNilData} (hBX : TrdegSubmoduleCondition.Is (fun o α => X (pos α) o)) (t : κ → ℝ≥0)
     (Y : κ → MixedSampleSpace → AlgebraicClosureZMod p.1.P)
     (hY : Y = (fun α o => submoduleInProof_48 p (X (pos α)) o + submoduleInProof_48 p (W α) o) ∨ Y = fun α => submoduleInProof_48 p (W α)) :
     w.toSubmoduleMaskElimMaskData.resInProof p (normLeBoundedContinuousFunction w.W Y t ⊞₂ TrdegSubmoduleCondition.top w.W) = normLeBoundedContinuousFunction (w.A.res p.1.P) Y t ⊞₂ TrdegSubmoduleCondition.top (w.A.res p.1.P) :=
   OfSurjectiveKerLiftMkTheory_2.resIdentity_26 hG hBX t Y hY
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.OfSurjectiveKerLiftMkTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.OfSurjectiveKerLiftMkTheory

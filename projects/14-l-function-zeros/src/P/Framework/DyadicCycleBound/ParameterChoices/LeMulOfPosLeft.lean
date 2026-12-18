@@ -89,7 +89,7 @@ lemma existsLogCard (H : ValFrameCondition_2 x c c₂ C) (H' : SecNilIsNilpotent
   set L := leMulOfPosLeft C μ with hL
   have hLNonneg : 0 < L := by rw [hL]; unfold leMulOfPosLeft; omega
   have hValuePos_27 : 0 < x ^ l * w₀ := by have := Nat.le_mul_of_pos_left w₀ (pow_pos x0 l); omega
-  obtain ⟨B, G, constantZeroImpl, EvalEvalCondition, hlowerEq, pushNeg_4, hG, hG1Impl, hG2Impl⟩ := mulLeCard_2 (γ := 4 * (x ^ l * w₀) * c₂ ^ r)
+  obtain ⟨B, G, argumentInProof_141, EvalEvalCondition, hlowerEq, pushNeg_4, hG, hG1Impl, hG2Impl⟩ := mulLeCard_2 (γ := 4 * (x ^ l * w₀) * c₂ ^ r)
     (L := L) (Nat.mul_pos (by omega) SubmoduleMatrixCondition_2) hLNonneg (leMulOfPosLeft_2.trans (Nat.pow_le_pow_right (by norm_num) hHkIdentity_3)) hkkImpl
   obtain ⟨R, hR⟩ : ∃ R, 8 * L * x ^ r * ofNatCond_2 C * integralIdentity W k = R := ⟨_, rfl⟩
   rw [mul_assoc _ (8 * L * x ^ r * ofNatCond_2 C), hR] at hD ⊢
@@ -143,7 +143,7 @@ lemma existsLogCard (H : ValFrameCondition_2 x c c₂ C) (H' : SecNilIsNilpotent
   have S := frameInProof_55 H E c1 ofRealIdentity xC hOneBound_57 (U := W * L * G) (N := 2 * (2 * B * (x ^ l * w₀))) hLe_49 zMod_269
     hwCImpl hwc hi (by omega) (by linarith)
     (by linarith [Nat.le_mul_of_pos_right W (Nat.mul_pos hLNonneg EvalEvalCondition)])
-    (by linarith [Nat.mul_le_mul constantZeroImpl (hT₀.trans (Nat.le_mul_of_pos_left w₀ (pow_pos x0 l)))])
+    (by linarith [Nat.mul_le_mul argumentInProof_141 (hT₀.trans (Nat.le_mul_of_pos_left w₀ (pow_pos x0 l)))])
     (by have := Nat.le_mul_of_pos_left v₀ (Nat.succ_pos C'); linarith)
     (by linarith) (by rw [e2, ← hR]; unfold integralIdentity; linarith)
     ((Nat.mul_le_mul_right R hXC).trans hD)
@@ -160,7 +160,7 @@ lemma existsLogCard (H : ValFrameCondition_2 x c c₂ C) (H' : SecNilIsNilpotent
   have Rx := frameInProof_60 (G := c₂ ^ r * G) (β := x ^ l * w₀) (L := L) (B := B) (n := 2 * B) (d := k')
     (τ₁ := 4 * k') (τ₂ := 2 * k + 3) (s := 2 * 10 ^ 8 * R) (a := 10 * R) (b := x ^ r * w)
     (b' := ofNatCond_2 C * k) (N := 2 ^ (2 * k)) (W := W) (p := p + bkImpl K (3 * r) ((r * C + 2) * Λ * R))
-    (q := bkImpl K (3 * l) (2 * C' * l * Λ * R)) (Nat.mul_pos SubmoduleMatrixCondition_2 EvalEvalCondition) hValuePos_27 constantZeroImpl (by linarith) L1
+    (q := bkImpl K (3 * l) (2 * C' * l * Λ * R)) (Nat.mul_pos SubmoduleMatrixCondition_2 EvalEvalCondition) hValuePos_27 argumentInProof_141 (by linarith) L1
     (L2.trans (Nat.mul_le_mul_left _ complexInProof_8)) (by omega)
     (by linarith [Nat.mul_le_mul_left (4 * B * (x ^ l * w₀)) SubmoduleMatrixCondition_2, Nat.zero_le (B * (x ^ l * w₀))])
     (hZImpl.trans (by rw [h8Impl]; omega))

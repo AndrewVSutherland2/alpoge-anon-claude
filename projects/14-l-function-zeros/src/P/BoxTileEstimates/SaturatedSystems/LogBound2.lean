@@ -9,8 +9,8 @@ public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.RestrictLeSelfMeasurableConstTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.RestrictLeSelfMeasurableConstTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 theorem disjointInProof_2 (g : TendstoFinsetSumCondition) {i j : ℕ} (hij : i ≠ j) : Disjoint (g.tendstoGtElimDistinct i) (g.tendstoGtElimDistinct j) := by
   have key : ∀ {a b : ℕ}, a < b → Disjoint (g.tendstoGtElimDistinct a) (g.tendstoGtElimDistinct b) := by
@@ -69,7 +69,7 @@ theorem logBound_379 (hWC : ZeroFreeHalfPlane.IooCondition) {sc : UltrafilterTen
     (hK : i₀ + ⌈Real.log 2 / g.η⌉₊ ≤ g.K) (hϖ : (ϖ : ℝ) = 2 / 5 * (g.β * Real.exp (i₀ * g.η)))
     {f : ℕ → ℕ} (hf : ∀ i, f i ≤ sc.n)
     (ht : ∀ i, f i ≠ 0 → i < g.K ∧ g.tendstoGtElimDistinct i ⊆ Set.Icc (3 * (ϖ : ℝ)) (4 * ϖ)) :
-    (sc.n : ℝ) ≤ Θ ∧ 0 < ϖ ∧ ∀ P ∈ sc.ω.S, r < (P : ℕ) ∧ IsSaturatedImpl.OfSupportFiniteCoeCondition P sc.n ϖ (rangeInProof_7 g f) ∧
+    (sc.n : ℝ) ≤ Θ ∧ 0 < ϖ ∧ ∀ P ∈ sc.ω.S, r < (P : ℕ) ∧ ProfileConeEstimates.OfSupportFiniteCoeCondition P sc.n ϖ (rangeInProof_7 g f) ∧
       ∀ i, f i ≠ 0 → i₀ ≤ i ∧ i < i₀ + ⌈Real.log 2 / g.η⌉₊ := by
   obtain ⟨_, hExpEqExpLeExp, logInProof_149, hlo, _, hScInProof_29, consValFinOne, _⟩ := hW
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
@@ -170,4 +170,4 @@ theorem logBound_379 (hWC : ZeroFreeHalfPlane.IooCondition) {sc : UltrafilterTen
           rw [hWC.1 P]
           exact hIoo P hP }
 
-end ArtinLSeries.FullImpl.RestrictLeSelfMeasurableConstTheory
+end ArtinLSeries.CoreApproximation.RestrictLeSelfMeasurableConstTheory

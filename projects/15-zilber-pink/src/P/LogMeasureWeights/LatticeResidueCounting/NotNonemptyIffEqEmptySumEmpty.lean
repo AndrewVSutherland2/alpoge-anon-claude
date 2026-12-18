@@ -23,7 +23,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory Filter
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.ToNNRealZeroKPosTheory
 
 set_option maxHeartbeats 800000 in
@@ -105,7 +105,7 @@ theorem notNonemptyIffEqEmptySumEmpty (L : Type) [Field L] [NumberField L] [IsGa
   have hex : ∀ P (hP : P ∈ ω.S), ∃ E : Fin 2 → MixedSampleSpace → ZMod ((P : ℕ) ^ n),
       IsUniformLocal (pairVariables (E 0) (E 1)) ∧ w.SubmoduleCondition_2 P n (rankLeMinpoly S) E (T.V β N') ∧
       ∀ᶠ I in atTop, ∀ [Fintype (Lift.subgroupInProof_23 (submoduleSize (w.cardInProof_6 Y N')) I)],
-        Nonempty (GeneralPositionImpl.SubmoduleZModLamOnePointData (w.sys P (h7 P hP)) n (E 0) (T.submoduleZMod_23 P n (E 1)) t ((k : ℝ) * t) e S k i₀ om
+        Nonempty (ProjectiveLinePointBounds.SubmoduleZModLamOnePointData (w.sys P (h7 P hP)) n (E 0) (T.submoduleZMod_23 P n (E 1)) t ((k : ℝ) * t) e S k i₀ om
           (w.cardInProof_6 Y N') (Lift.subgroupInProof_23 (submoduleSize (w.cardInProof_6 Y N')) I) (T.zMod_49 β P n (w.cardInProof_9 Y S) k)
           (w.subfieldInProof_6 β (H' := w.cardInProof_9 Y S)) (w.reprInProof β (H' := w.cardInProof_9 Y S)) (T.reprInProof_3 β P (H' := w.cardInProof_9 Y S))
           (T.idealInProof P n) (T.subringInProof β N') (PowLeNamesEtaSideData.sqrtLeOne S k) (1 / k) (S⁻¹ ^ 30) S (w.rangeCardLog S P n Y N')
@@ -141,14 +141,14 @@ theorem notNonemptyIffEqEmptySumEmpty (L : Type) [Field L] [NumberField L] [IsGa
       change radius (entropyFiltration (w.core P).W' (submoduleSize (ZeroFreeHalfPlane.zMod_20 Y (w.cardInProof_5 Y N')))) + 1 ≤ S
       exact le_trans (by linarith only [h1]) differentiableOnEqExp
     refine ⟨E, squarefreeInProof_10, ⟨hScIdentity_7, fun α => (hE0.2 α).trans hSMembership_3⟩, ?_⟩
-    exact GeneralPositionImpl.atTopLift_2 (w.sys P (h7 P hP)) w.fueterPolyaConjectureStatement hyps (iffCoordGt.1 expIdentityBound.1)
+    exact ProjectiveLinePointBounds.atTopLift_2 (w.sys P (h7 P hP)) w.window_spec hyps (iffCoordGt.1 expIdentityBound.1)
       (fun i => T.dependsOnSubmodule_2 β hOneIdentity_12 hN2 i) expIdentityBound hL hcard hS1 hnS hnp onePointZMod_41 ht1Impl (hz1Impl.trans
         (pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ hS1))) hz0Impl hk3 hH3 hPowEqBy_26 hValueNonneg_4 (mul_nonneg zero_le_two (Real.sqrt_nonneg _)) hSumMemPowerset hδ1
       (by positivity)
   choose E squarefreeInProof_10 hMonoIdentity_2 hI using hex
   have logHeightLeFinrank : ∀ᶠ I in atTop, ∀ P ∈ ω.S, ∀ hP : P ∈ ω.S,
       ∀ [Fintype (Lift.subgroupInProof_23 (submoduleSize (w.cardInProof_6 Y N')) I)],
-        Nonempty (GeneralPositionImpl.SubmoduleZModLamOnePointData (w.sys P (h7 P hP)) n (E P hP 0) (T.submoduleZMod_23 P n (E P hP 1)) t ((k : ℝ) * t) e S k i₀
+        Nonempty (ProjectiveLinePointBounds.SubmoduleZModLamOnePointData (w.sys P (h7 P hP)) n (E P hP 0) (T.submoduleZMod_23 P n (E P hP 1)) t ((k : ℝ) * t) e S k i₀
           om (w.cardInProof_6 Y N') (Lift.subgroupInProof_23 (submoduleSize (w.cardInProof_6 Y N')) I) (T.zMod_49 β P n (w.cardInProof_9 Y S) k)
           (w.subfieldInProof_6 β (H' := w.cardInProof_9 Y S)) (w.reprInProof β (H' := w.cardInProof_9 Y S)) (T.reprInProof_3 β P (H' := w.cardInProof_9 Y S))
           (T.idealInProof P n) (T.subringInProof β N') (PowLeNamesEtaSideData.sqrtLeOne S k) (1 / k) (S⁻¹ ^ 30) S (w.rangeCardLog S P n Y N')
@@ -174,4 +174,4 @@ theorem notNonemptyIffEqEmptySumEmpty (L : Type) [Field L] [NumberField L] [IsGa
     sqrtInProof_26 realInProof_122 hS1
   exact ⟨hs.1, E P hP, hMonoIdentity_2 P hP, hs.2⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries
 
 namespace ArtinLSeries.SubTranscendentalCondition.RhsAddLeftTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl Real
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates Real
 
 section FilterCondition
 

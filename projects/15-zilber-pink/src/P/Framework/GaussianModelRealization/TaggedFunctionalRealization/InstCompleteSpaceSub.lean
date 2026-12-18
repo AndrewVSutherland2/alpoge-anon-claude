@@ -82,7 +82,7 @@ theorem continuousGt_10 : Continuous fun p : M.toSubmoduleSystem.Sub ι × M.toS
 theorem continuousGt_9 : Continuous fun p : M.toSubmoduleSystem.Sub ι × M.toSubmoduleSystem.Sub ι => p.1 ⊔ p.2 :=
   continuousGt_6 (f := fun A B => A ⊔ B) fun _ _ _ _ => M.relBound_9 _ _ _ _
 
-theorem continuousGtDirectSumSubmodules : Continuous fun p : M.toSubmoduleSystem.Sub ι × M.toSubmoduleSystem.Sub κ => p.1.directSum p.2 :=
+theorem continuousGtDirectSum : Continuous fun p : M.toSubmoduleSystem.Sub ι × M.toSubmoduleSystem.Sub κ => p.1.directSum p.2 :=
   continuousGt_6 (f := fun A B => A.directSum B) fun _ _ _ _ => (M.relIdentity_13 _ _ _ _).le
 
 section Tendsto
@@ -97,7 +97,7 @@ theorem tendstoGt_4 (t : Matrix κ ι R) (h : Tendsto A l (𝓝 S)) :
     Tendsto (fun x => (A x).map t) l (𝓝 (S.map t)) :=
   ((continuousSubmoduleSystem t).tendsto S).comp h
 
-theorem tendstoGtComapSubmodule (t : Matrix κ ι R) (h : Tendsto B l (𝓝 T)) :
+theorem tendstoGtComap (t : Matrix κ ι R) (h : Tendsto B l (𝓝 T)) :
     Tendsto (fun x => (B x).comap t) l (𝓝 (T.comap t)) :=
   ((continuousSubmoduleSystem_2 t).tendsto T).comp h
 
@@ -105,10 +105,10 @@ theorem tendstoGt_2 (h : Tendsto A l (𝓝 S)) (h' : Tendsto A' l (𝓝 S')) :
     Tendsto (fun x => A x ⊓ A' x) l (𝓝 (S ⊓ S')) :=
   (continuousGt_10.tendsto (S, S')).comp (h.prodMk_nhds h')
 
-theorem tendstoGtDirectSumSubmodules (h : Tendsto A l (𝓝 S)) (h' : Tendsto B l (𝓝 T)) :
+theorem tendstoGtDirectSum (h : Tendsto A l (𝓝 S)) (h' : Tendsto B l (𝓝 T)) :
     Tendsto (fun x => (A x).directSum (B x)) l (𝓝 (S.directSum T)) :=
   by
-    have hc := ((continuousGtDirectSumSubmodules (M := M) (ι := ι) (κ := κ)).tendsto (S, T)).comp
+    have hc := ((continuousGtDirectSum (M := M) (ι := ι) (κ := κ)).tendsto (S, T)).comp
       (h.prodMk_nhds h')
     simp only [Function.comp_def] at hc
     exact hc

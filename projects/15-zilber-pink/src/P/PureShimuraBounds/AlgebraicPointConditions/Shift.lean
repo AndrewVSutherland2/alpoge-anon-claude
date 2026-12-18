@@ -41,7 +41,7 @@ theorem shift {G A : Type} [Group G] [MulAction G A] {Γ Λ : Subgroup G} {T T' 
   exact ⟨_, (p.sp _).2 ⟨_, s', rfl⟩, subsetAntisymmSubset e, by
     rw [p.subIdentity_35 (q.mulBoundInProof s').1, p.subIdentity_35 (q.mulBoundInProof s).1, ← q.subIdentity_35 (q.mulBoundInProof s').1, ← q.subIdentity_35 (q.mulBoundInProof s).1, mulMemMulSmulMem (q.t t m)]⟩
 
-theorem aevalIdentity_5 (lv : PureShimura.F.CanonicalHeightsImpl) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition) (finrankEqProd : B.SubgroupMemPtsCondition) (n1 : SiegelModularVarieties.F.submoduleMatrix) : IntermediateFieldGeneralType := fun D M Γ _ ar S V W o l => by
+theorem aevalIdentity_5 (lv : PureShimura.F.MemCongruenceSubgroupIff) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : B.GaussianRealDistCondition) (finrankEqProd : B.SubgroupMemPtsCondition) (n1 : SiegelModularVarieties.F.submoduleMatrix) : IntermediateFieldGeneralType := fun D M Γ _ ar S V W o l => by
   let := measureInProof_2 D.n
   obtain ⟨n, -⟩ := evalEqOne D Γ ar
   obtain ⟨-, -, -, n2Impl, toNNRealSubmodule⟩ := n1 _ _ _ n

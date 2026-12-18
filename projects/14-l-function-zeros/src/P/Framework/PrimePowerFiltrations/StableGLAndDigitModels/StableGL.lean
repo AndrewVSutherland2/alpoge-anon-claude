@@ -242,7 +242,7 @@ private theorem finsuppLinearCombinationApplyEq (a : ℕ →₀ ZMod q) (ω : Mi
   simp [linearForm, SymmCompCompSymmTheory.ev, Finsupp.linearCombination_apply, smul_eq_mul]
 
 private theorem renamingArithmeticAction (hq : 2 ≤ q) {g : stableGL (ZMod q)} {n : ℕ} (h : stableGL.ActsBelow g n) :
-    Renaming (SymmCompCompSymmTheory.arithmeticActionImpl ι hq g.1) (coordIndices q ι n) :=
+    Renaming (SymmCompCompSymmTheory.glToPerm ι hq g.1) (coordIndices q ι n) :=
   SymmCompCompSymmTheory.renamingGt_2 ι hq (SymmCompCompSymmTheory.arithmeticActionIdentity_71 ι hq g.1)
     (fun ω _ hn => SymmCompCompSymmTheory.arithmeticActionIdentity_67 ι hq g.1 ω hn)
     (fun l hl => h.1 l (by simpa using hl)) (fun l hl => h.2 l (by simpa using hl))
@@ -251,11 +251,11 @@ theorem existsSubgroupZMod_2 : ∃ ρ : stableGL (ZMod q) →* mixedRenamingGrou
     (∀ a, moveVar (ρ g) (linearForm q ι a) = linearForm q ι (g.1 a)) ∧
     ∀ n, stableGL.ActsBelow g n → Renaming (ρ g).1 (coordIndices q ι n) := by
   by_cases hq : 2 ≤ q
-  · refine ⟨⟨⟨fun g => ⟨SymmCompCompSymmTheory.arithmeticActionImpl ι hq g.1, (stableGL.atTopSubgroup g).exists.elim fun _ hn =>
+  · refine ⟨⟨⟨fun g => ⟨SymmCompCompSymmTheory.glToPerm ι hq g.1, (stableGL.atTopSubgroup g).exists.elim fun _ hn =>
       ⟨_, renamingArithmeticAction q ι hq hn⟩⟩, Subtype.ext (map_one _)⟩,
       fun _ _ => Subtype.ext (map_mul _ _ _)⟩,
       fun _ g => ⟨fun a => funext fun ω => ?_, fun _ hn => renamingArithmeticAction q ι hq hn⟩⟩
-    change linearForm q ι a ((SymmCompCompSymmTheory.arithmeticActionImpl ι hq g.1).symm ω) = _
+    change linearForm q ι a ((SymmCompCompSymmTheory.glToPerm ι hq g.1).symm ω) = _
     rw [finsuppLinearCombinationApplyEq, finsuppLinearCombinationApplyEq]
     exact SymmCompCompSymmTheory.arithmeticActionIdentity_71 ι hq g.1 ω a
   · exact ⟨1, fun h => absurd h hq⟩

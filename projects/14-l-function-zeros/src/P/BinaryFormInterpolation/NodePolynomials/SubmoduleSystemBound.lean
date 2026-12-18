@@ -122,7 +122,7 @@ theorem submoduleSystemBound_12 (ℓ : Nat.Primes) (P : Matrix κ (ι × J) ℤ)
   set B1Impl := (A.realize ℓ (SubmoduleSystem.Sub.pi T)).map P with hB1
   set hLieEqLeSupLeft := (A.realize ℓ (SubmoduleSystem.Sub.pi T')).map P with hB1'
   set C := A.realize ℓ (T' v) with hC
-  set artinLSeriesFilter := A.realize ℓ (T v) with hTvImpl
+  set argumentInProof_135 := A.realize ℓ (T v) with hTvImpl
   set D := B1Impl.map Q ⊔ C with hD
   have hPadicValInt : B1Impl ≤ X := A.map_realize_le ℓ P _
   have hSubmoduleSystemIdentity_8 : hLieEqLeSupLeft ≤ B1Impl := SubmoduleSystem.Sub.monoIdentity P ((A.realize ℓ).monotone hTT)
@@ -156,18 +156,18 @@ theorem submoduleSystemBound_12 (ℓ : Nat.Primes) (P : Matrix κ (ι × J) ℤ)
       exact (A.realize ℓ).monotone (submoduleSystemBound_17 P Q hc v hQ T T' hoff)
     rw [SubmoduleSystem.Sub.subMatrixEq_2]
     exact (addIff_57 _).2 ⟨b, hb, x - b, SubmoduleSystem.Sub.iffIffConst.1 hXC hxb, by abel⟩
-  have hGrpOverIdentity_15 : C ≤ artinLSeriesFilter := (A.realize ℓ).monotone hle
-  have hCoeffEqConstantCoeff : X.map Q ≤ artinLSeriesFilter := by
+  have hGrpOverIdentity_15 : C ≤ argumentInProof_135 := (A.realize ℓ).monotone hle
+  have hCoeffEqConstantCoeff : X.map Q ≤ argumentInProof_135 := by
     refine (A.map_realize_le ℓ Q _).trans ?_
     rw [SubmoduleSystem.Sub.hIdentity, ← matrixIdentity_1314, hQ]
     exact (A.realize ℓ).monotone (submoduleSystemBound_21 c v T)
-  have hByIdentity_374 : B1Impl.map Q ≤ artinLSeriesFilter := by
+  have hByIdentity_374 : B1Impl.map Q ≤ argumentInProof_135 := by
     rw [hB1, SubmoduleSystem.Sub.hIdentity, hQ]
     exact (A.map_realize_le ℓ _ _).trans ((A.realize ℓ).monotone (submoduleSystemBound_21 c v T))
-  have hInrInlIdentity_4 : artinLSeriesFilter ∈ inrInl.C ι := (A.isPure_and_localRank_eq_rank ℓ (T v)).1.1
+  have hInrInlIdentity_4 : argumentInProof_135 ∈ inrInl.C ι := (A.isPure_and_localRank_eq_rank ℓ (T v)).1.1
   have hIntegrableGtMul : C ∈ inrInl.C ι := (A.isPure_and_localRank_eq_rank ℓ (T' v)).1.1
-  have hE : inrInl.scale (padicValInt ℓ c) artinLSeriesFilter ≤ B1Impl.map Q := by
-    rw [← A.map_smul_eq_scale_padicValInt ℓ artinLSeriesFilter hInrInlIdentity_4 c hc]
+  have hE : inrInl.scale (padicValInt ℓ c) argumentInProof_135 ≤ B1Impl.map Q := by
+    rw [← A.map_smul_eq_scale_padicValInt ℓ argumentInProof_135 hInrInlIdentity_4 c hc]
     have hm : c • (1 : Matrix ι ι ℤ) = Q * (P * (selImpl ℤ (fun i : ι => (i, v)))ᵀ) := by
       rw [← Matrix.mul_assoc, hQ, Matrix.smul_mul, selEqOne_4]
     rw [hm, ← SubmoduleSystem.Sub.hIdentity, ← SubmoduleSystem.Sub.hIdentity]
@@ -177,11 +177,11 @@ theorem submoduleSystemBound_12 (ℓ : Nat.Primes) (P : Matrix κ (ι × J) ℤ)
     calc inrInl.rel X (B1Impl ⊔ X') ≤ inrInl.rel X (X ⊓ D.comap Q) := relBound inrInl hkeyImpl
       _ = inrInl.rel X (D.comap Q) := inrInl.rel_inf X _
       _ = inrInl.rel (X.map Q ⊔ D) D := (inrInl.rel_map Q X D).symm
-      _ ≤ inrInl.rel artinLSeriesFilter D := relBound_3 inrInl (sup_le hCoeffEqConstantCoeff (sup_le hByIdentity_374 hGrpOverIdentity_15))
-      _ ≤ inrInl.rel artinLSeriesFilter (C ⊔ inrInl.scale (padicValInt ℓ c) artinLSeriesFilter) :=
+      _ ≤ inrInl.rel argumentInProof_135 D := relBound_3 inrInl (sup_le hCoeffEqConstantCoeff (sup_le hByIdentity_374 hGrpOverIdentity_15))
+      _ ≤ inrInl.rel argumentInProof_135 (C ⊔ inrInl.scale (padicValInt ℓ c) argumentInProof_135) :=
           relBound inrInl (by rw [sup_comm, hD]; exact sup_le_sup_right hE C)
-      _ ≤ (padicValInt ℓ c : ℝ≥0∞) * inrInl.rel artinLSeriesFilter (C ⊔ inrInl.scale 1 artinLSeriesFilter) := ArtinLSeries.NodeInterpolation.relBound_53 inrInl hIntegrableGtMul hInrInlIdentity_4 hGrpOverIdentity_15 _
-      _ = (padicValInt ℓ c : ℝ≥0∞) * ENNReal.ofReal (inrInl.localRank artinLSeriesFilter - inrInl.localRank C) := by
+      _ ≤ (padicValInt ℓ c : ℝ≥0∞) * inrInl.rel argumentInProof_135 (C ⊔ inrInl.scale 1 argumentInProof_135) := ArtinLSeries.NodeInterpolation.relBound_53 inrInl hIntegrableGtMul hInrInlIdentity_4 hGrpOverIdentity_15 _
+      _ = (padicValInt ℓ c : ℝ≥0∞) * ENNReal.ofReal (inrInl.localRank argumentInProof_135 - inrInl.localRank C) := by
           rw [ArtinLSeries.NodeInterpolation.relEqENNReal_42 inrInl (A.isPure_and_localRank_eq_rank ℓ (T' v)).1 (A.isPure_and_localRank_eq_rank ℓ (T v)).1 hGrpOverIdentity_15]
       _ = ENNReal.ofReal ((padicValInt ℓ c : ℝ) * (FiniteMassSubmoduleSystem.rank (T v) - FiniteMassSubmoduleSystem.rank (T' v))) := by
           rw [(A.isPure_and_localRank_eq_rank ℓ (T v)).2, (A.isPure_and_localRank_eq_rank ℓ (T' v)).2, ENNReal.ofReal_mul (Nat.cast_nonneg _),

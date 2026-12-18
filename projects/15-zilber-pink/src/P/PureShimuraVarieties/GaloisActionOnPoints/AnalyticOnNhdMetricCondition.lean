@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.GaloisActionOnPoints.RelativeInequalityAt
+import P.PureShimuraVarieties.GaloisActionOnPoints.ConjugatesJetsAt
 import P.PureShimuraVarieties.GaloisActionOnPoints.PolynomialMvPolynomial
 import P.PureShimuraVarieties.GaloisActionOnPoints.EvalEqProdRootsGrw
 import P.PureShimuraVarieties.HermitianSymmetricDomains.InjMatrix

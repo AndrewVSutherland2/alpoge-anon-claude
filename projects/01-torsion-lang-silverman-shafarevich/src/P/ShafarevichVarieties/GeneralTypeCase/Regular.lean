@@ -49,13 +49,13 @@ def ForAllDataFilterConditionCondition : Prop := ∀ N d, 1 ≤ N → 2 ≤ d �
 def IsAlgClosedCharZeroCondition_29 : Prop := ∀ (k : Type) [Field k] [IsAlgClosed k] [CharZero k] (N d C : ℕ), 1 ≤ N → 2 ≤ d →
   ∃ n ≥ C, ∃ (Φ : Fin n → Fin n) (Ω : Type) (_ : Field Ω) (_ : IsAlgClosed Ω) (_ : Algebra k Ω) (p : Pt N d n Ω),
     FilterCondition k Φ p ∧ (logBound_13 k (subgroupEquiv_2 Φ) p).FG ∧ ¬ GeneralType k (logBound_13 k (subgroupEquiv_2 Φ) p)
-def HyperbolicImpl : Prop := ∀ N d μ, 1 ≤ N → 2 ≤ d → ∃ (C : ℕ) (Ψ : MvPolynomial (LstSubgroupCondition N d) ℤ), Ψ ≠ 0 ∧
+def GenericGeneralType : Prop := ∀ N d μ, 1 ≤ N → 2 ≤ d → ∃ (C : ℕ) (Ψ : MvPolynomial (LstSubgroupCondition N d) ℤ), Ψ ≠ 0 ∧
   ForAllDataInProof fun k Ω _ _ _ => ∀ f : LstSubgroupCondition N d → Ω, aeval f Ψ ≠ 0 → OrderReductionHypotheses k C μ f
 def ForAllDataOrderReductionHypotheses : Prop := ∀ d μ, 2 ≤ d → ∃ C, ForAllDataInProof fun k Ω _ _ _ => ∀ f : LstSubgroupCondition 1 d → Ω, ¬ MvPolynomialIsHomogeneousCondition_59 f → OrderReductionHypotheses k C μ f
 def IsAlgClosedCharZeroCondition : Prop := ∀ d μ, 2 ≤ d → ∃ C, ForAllDataInProof fun k Ω _ _ _ => ∀ f : LstSubgroupCondition 1 d → Ω, OrderReductionHypotheses k C μ f
 def ForAllDataPolynomialCondition : Prop := ForAllDataInProof fun k Ω _ _ _ => ∀ (q : Polynomial k) (x y : Ω), Squarefree q → Transcendental k x →
   y ^ 2 = Polynomial.aeval x q → (GeneralType k (IntermediateField.adjoin k {x, y}) ↔ 5 ≤ q.natDegree)
 
-def QuantitativeImpl : Prop := IsAlgClosedCharZeroCondition_26 ∧ ForAllDataFilterConditionCondition ∧ IsAlgClosedCharZeroCondition_29 ∧ HyperbolicImpl ∧ ForAllDataOrderReductionHypotheses
+def PortraitModuliGeneralType : Prop := IsAlgClosedCharZeroCondition_26 ∧ ForAllDataFilterConditionCondition ∧ IsAlgClosedCharZeroCondition_29 ∧ GenericGeneralType ∧ ForAllDataOrderReductionHypotheses
 
 end GT

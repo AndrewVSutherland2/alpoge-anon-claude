@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves.SupportSmulSubsetLeftSmulFinsumTheory
-open GenusImpl GenusImpl.NormalForms Function
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms Function
 
 variable {K : Type} [Field K]
 

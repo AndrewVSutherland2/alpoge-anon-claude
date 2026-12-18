@@ -51,7 +51,7 @@ theorem truncBound_2 (e n : ℕ) : rationalImage (trunc ℤ n e) (E.sections e) 
   rw [truncIdentity_2]
   refine le_trans ?_ (le_iSup _ e)
   rw [BinaryForms.matrixEqOne_3, SubmoduleSystem.Sub.comapIffValuation_4]
-  exact SubmoduleSystem.Sub.comapSubmoduleIff_3.2 ((E.leRflMonotoneLe le_rfl).trans (SubmoduleSystem.Sub.aLeComapSubmodule _ _))
+  exact SubmoduleSystem.Sub.comapIff_3.2 ((E.leRflMonotoneLe le_rfl).trans (SubmoduleSystem.Sub.aLeComap _ _))
 
 theorem matrixZModIdentity_5 (h : E.subalgebraMvPolynomial (u, 1)) (e : ℕ) : FiniteMassSubmoduleSystem.rank (rationalImage (ev u e) (E.sections e)) = E.matrixZMod e := by
   unfold rationalImage; rw [matrixIdentity_116]; exact E.matrixZModIdentity_5 h e

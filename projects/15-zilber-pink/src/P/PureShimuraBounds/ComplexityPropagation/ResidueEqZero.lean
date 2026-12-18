@@ -11,7 +11,7 @@ open PureShimuraBounds.K (monoMvPolynomial mulIdentity CsImpl aMembership_2 subg
 open PureShimura.LT.M (InlCondition matrixInProof_97 mulIff_32 matrixZModEqCastRingHom singleIdentity_20)
 variable {F G : Sc} {R n r : ℕ} {L : LieLattice n} {ι : Type} [Fintype ι] [DecidableEq ι]
 
-theorem elimBound (g : submoduleCompletion F) {β : Type} [LstSubgroupCondition ℂ β] {S : Unit × β → Prop} (b : ContainsSpecialLinearImpl R) (c : contDiffAtEqFderiv ℂ β ≤ R ∧ ElimCardValuationSubringCondition R S) {x} (hx : S ((), x)) :
+theorem elimBound (g : submoduleCompletion F) {β : Type} [LstSubgroupCondition ℂ β] {S : Unit × β → Prop} (b : IsLarge R) (c : contDiffAtEqFderiv ℂ β ≤ R ∧ ElimCardValuationSubringCondition R S) {x} (hx : S ((), x)) :
     ∃ y, S ((), y) ∧ MvPolynomialMatrixCondition ℂ (F R) y :=
   have z : ∀ R, contDiffAtEqFderiv ℂ Unit ≤ R := fun _ => Fintype.card_empty.trans_le (Nat.zero_le _)
   let ⟨y, p, q⟩ := (K.ForAllDataInProof.intermediateFieldInProof_10 Unit β R b (z _) c.1 _ c.2 () () x hx).1
@@ -37,7 +37,7 @@ theorem sumEqZero_43 (g : submoduleCompletion F) (s : submoduleInProof_25 R L) (
   unfold ad
   exact ⟨subgroupEquivEval (monoMvPolynomial g b) _ 30, aMembership_2 (monoMvPolynomial g b) 30⟩
 omit [DecidableEq ι] in
-theorem mulIdentity_1504 (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R) (c : Fintype.card ι ≤ R) {a : Fin r → ℂ} (h : submoduleInProof_32 R a) (o : ι) (T : ι → ι → Fin r → Prop) :
+theorem mulIdentity_1504 (g : submoduleCompletion F) (b : IsLarge R) (c : Fintype.card ι ≤ R) {a : Fin r → ℂ} (h : submoduleInProof_32 R a) (o : ι) (T : ι → ι → Fin r → Prop) :
     contDiffAtEqFderiv ℂ (ι → ℂ) ≤ F^[30] R ∧ ElimCardValuationSubringCondition (F^[30] R) fun p : Unit × (ι → ℂ) => p.2 o = 1 ∧ ∀ m m' i, T m m' i → p.2 m' * a i = p.2 m := by
   have := K.ForAllDataInProof.intermediateFieldInProof_11.monoMvPolynomial g b
   have : mulIdentity (monoMvPolynomial g b) (Fintype.card ι) 0 := ⟨c⟩

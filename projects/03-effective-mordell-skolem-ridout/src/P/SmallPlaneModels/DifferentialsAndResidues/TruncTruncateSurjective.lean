@@ -77,7 +77,7 @@ theorem isUnitIffAlgebraMap {u : TruncatedWittVectorCarrier p R} : IsUnit u ↔ 
 end CharP
 
 def tagInProof (f : R →+* S) : TruncatedWittVectorCarrier p R →+* TruncatedWittVectorCarrier p S where
-  toFun u := bombieriLangHeightsAbcStatement (f (toFunCoeff u)) (f (coeffInProof_5 u))
+  toFun u := ofCoeffs (f (toFunCoeff u)) (f (coeffInProof_5 u))
   map_one' := by exact uEqV (by simp) (by simp)
   map_mul' := by exact fun x y => uEqV (by simp) (by simp [coeffIdentity_111])
   map_zero' := by exact uEqV (by simp) (by simp)

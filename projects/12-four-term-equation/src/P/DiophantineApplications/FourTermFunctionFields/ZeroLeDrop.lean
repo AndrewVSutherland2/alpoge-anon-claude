@@ -3,7 +3,7 @@ import P.DiophantineApplications.FourTermFunctionFields.ArithmeticCondition2
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields.DropZeroLeTheory
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven Equiv
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven Equiv
 
 macro "mon" : tactic => `(tactic| (apply Additive.ofMul.injective; simp only [ofMul_mul, ofMul_pow]; module))
 

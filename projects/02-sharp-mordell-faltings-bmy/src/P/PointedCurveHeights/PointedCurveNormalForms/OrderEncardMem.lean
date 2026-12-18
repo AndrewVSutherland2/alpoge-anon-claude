@@ -5,9 +5,9 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.AddValLeIffDvdAddValTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.AddValLeIffDvdAddValTheory
 
-open Arithmetic.MilnorWood.GenusImpl Arithmetic.MilnorWood.GenusImpl.NormalForms.OrderTopAddLeMulSingleEqZeroTheory
+open Arithmetic.MilnorWood.PointedCurveNormalForms Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.OrderTopAddLeMulSingleEqZeroTheory
 
 theorem valueEqZero_308 {k : Type} [Field k] {ι : Type} [Fintype ι] (z : ι → k⸨X⸩)
     (hz : ∀ i, z i ≠ 0) (hinj : Function.Injective fun i => (z i).order) (c : ι → k)
@@ -237,4 +237,4 @@ theorem orderEncardMem (hS : NormedAddCommGroupInnerProduct_4) {g : ℕ} (C : Mv
   simp only [hMulBound_25, ne_eq] at hle hgeImpl hsum ⊢
   omega
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.AddValLeIffDvdAddValTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.AddValLeIffDvdAddValTheory

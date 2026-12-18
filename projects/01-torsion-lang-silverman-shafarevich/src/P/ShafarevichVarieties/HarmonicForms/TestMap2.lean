@@ -16,7 +16,7 @@ theorem testMap_3 : MvPolynomialEvalCondition_2 → AtTopCondition_6 := by
   intro H n V _ _ _ G Z K m c A χ κ J hp hκ hJImpl
   have smImpl : ∀ l, SourceChartAtCondition_2 (c l) := fun l => ((H.D1 n Z).1 _ (hp.differentiableAtGtTop l)).1
   have t1 : ∀ l, IsCompactContDiffCondition (A l) (matrixEqOne_4 V (χ l)) := fun l => smulContDiffConst (hp.test l)
-  have aevalLeMul : ∀ l, IsCompactContDiffCondition (A l) (zilberPinkConjectureEqToL G (χ l)) := fun l => restrictScalarsContDiff (hp.test l)
+  have aevalLeMul : ∀ l, IsCompactContDiffCondition (A l) (wedgeDiff G (χ l)) := fun l => restrictScalarsContDiff (hp.test l)
   choose C0 p0 h0 using fun l => H.J0Impl n V G Z K (c l) (A l) _ _ (smImpl l) (hp.sub l) (t1 l) (t1 l)
   choose C1 p1 h1 using fun l => H.J0Impl n V G Z K (c l) (A l) _ _ (smImpl l) (hp.sub l) (aevalLeMul l) (t1 l)
   choose C2Impl p2 h2 using fun l => H.J0Impl n V G Z K (c l) (A l) _ _ (smImpl l) (hp.sub l) (t1 l) (aevalLeMul l)

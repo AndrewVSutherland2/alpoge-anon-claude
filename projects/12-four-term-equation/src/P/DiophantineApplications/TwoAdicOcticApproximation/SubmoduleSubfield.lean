@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicOcticApproximation.ForallSpeed
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 namespace RevAtEqSelfOfLtCoeffReverseTheory
 variable {K F : Type} [NormedField K] [Field F] [Algebra K F]
@@ -141,7 +141,7 @@ theorem indepConditionSubmoduleSubfield (hs : IndepCondition D a la) : IndepCond
     have hm : ∀ k, u (submoduleSubfield_11 a k) = u (a (mvPolynomialPolynomial_3 k)) * (u (a 1))⁻¹ := fun k => by
       rw [show submoduleSubfield_11 a k = a (mvPolynomialPolynomial_3 k) / a 1 from rfl, map_div₀, div_eq_mul_inv]
     have H := hs.filterInProof_10 u hu (mvPolynomialPolynomial_3 i) (mvPolynomialPolynomial_3 j) (coeffReverseNe i j hij)
-    unfold FourTermSeventhPowers.maxCoordinateValuation at H ⊢
+    unfold ValuationComplexes.maxCoordinateValuation at H ⊢
     simp only [hm]
     refine le_antisymm (max_le (Finset.le_sup (f := fun k => u (a (mvPolynomialPolynomial_3 k)) * (u (a 1))⁻¹) (Finset.mem_univ i))
       (Finset.le_sup (f := fun k => u (a (mvPolynomialPolynomial_3 k)) * (u (a 1))⁻¹) (Finset.mem_univ j))) (Finset.sup_le fun k _ => ?_)

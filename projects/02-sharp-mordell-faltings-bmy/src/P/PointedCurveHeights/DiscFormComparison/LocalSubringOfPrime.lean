@@ -7,7 +7,7 @@ open NumberField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.DiscFormComparison
-open GenusImpl NumberFieldFinitePlaceCondition_26.CoeffTruncLTOfLeCoeffTruncLTOfLtTheory_2
+open PointedCurveNormalForms NumberFieldFinitePlaceCondition_26.CoeffTruncLTOfLeCoeffTruncLTOfLtTheory_2
 
 variable {E : Type} [Field E] [NumberField E] (w : FinitePlace E)
 

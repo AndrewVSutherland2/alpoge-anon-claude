@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.DerivativeValuationBounds.RelativeInequalityAt
+import P.TranscendenceValuations.DerivativeValuationBounds.BoundedByJacobianPow
 set_option autoImplicit false
 
 namespace UniformBounds.LtAleph0OfFiniteLtAleph0IffFiniteTheory.AddSubmonoidIsHomogeneousCondition_2

@@ -1,9 +1,9 @@
 import P.ArithmeticVariants.GrowthSteps.ClsPrimesCondition
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_4
 open MvPolynomial NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps
-open Arithmetic.RelativeForm (RelativeInequalityAt heightImpl MatrixCardCondition_2)
+open Arithmetic.RelativeForm (EtalePointTangentFrames heightImpl MatrixCardCondition_2)
 open AbcStatement (ht)
 open Fintype (card)
 open Arithmetic.Variants.Toolkit.ParameterDependence.NumberFieldCardCondition_3 (addBound_4 hmonoLeTransLe polynomialMvPolynomial_44)
@@ -81,4 +81,4 @@ theorem evalEqUniv_2 : ClsPrimesCondition := by
   exact hcomapEq a G G' hstepImpl F γ σ r g 𝓛 c₀ x V A ha isIntegralInProof_181 ρ hρ 𝒮 c t ϑ _ _ rfl hLogLeZ hRestrictScalarsEqBy hHlowerEqHstep_2
     (fun k => (hc k).trans hLatticeIff) hreg hcoord hq hstepHcoord_2 z' hH1 hspanImpl (hzHspan_2 t ϑ hreg)
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_4
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_4

@@ -46,7 +46,7 @@ theorem MatrixInProof_3.aevalIdentity_278 (D : MatrixInProof_3 sh) (hq : PowerSe
   obtain ⟨affineHeightIdeal, hAddIdentity_11⟩ := iicExpLeIicRexp hsh K0
   obtain ⟨ε, hε, hLtInProof_15, δ, hδ, powerSeries, hIndepIffDivisorsImage, hfin⟩ :=
     oneLeLog_29 hκ MvPolynomialTotalDegreeCondition A' C1 ((|affineHeightIdeal| + 1 / (2 * Real.pi) * |subgroupEquiv_3|) * C0)
-  obtain ⟨T, hTT, F, colIdentityMemValuationSubring, BinaryPolynomialImpl, hFtImpl, hF0, hMap_2, hdec, hPi, hP1, hP2, logbInProof_3⟩ :=
+  obtain ⟨T, hTT, F, colIdentityMemValuationSubring, argumentInProof_136, hFtImpl, hF0, hMap_2, hdec, hPi, hP1, hP2, logbInProof_3⟩ :=
     hK ε δ (max powerSeries T1) hε hLtInProof_15 hδ
   have hT0Impl : powerSeries ≤ T := le_trans (le_max_left _ _) hTT
   have coefficientNormInProof : T1 ≤ T := le_trans (le_max_right _ _) hTT
@@ -94,7 +94,7 @@ theorem MatrixInProof_3.aevalIdentity_278 (D : MatrixInProof_3 sh) (hq : PowerSe
   have hMinIdentity_12 := hAckBound_9 (min e1 (1 / (4 * (m : ℝ)))) (C0 * m * matrixInProof_20) T δ' colIdentityMemValuationSubring hExpPosIdentity (min_le_left _ _)
     hM1 hLtMinIdentity_3 hOneBound_50 (fun τ t => hP1 τ t)
   have hM2 : 0 ≤ C0 * (1 + |γ|) * matrixInProof_20 := by positivity
-  have hMatrixIdentity_173 := hAddEqBy_93 (1 / (m : ℝ)) (C0 * (1 + |γ|) * matrixInProof_20) T δ' BinaryPolynomialImpl (by positivity) hByIdentity_685 hM2
+  have hMatrixIdentity_173 := hAddEqBy_93 (1 / (m : ℝ)) (C0 * (1 + |γ|) * matrixInProof_20) T δ' argumentInProof_136 (by positivity) hByIdentity_685 hM2
     hLtMinIdentity_3 hOneBound_50 (fun τ t => ⟨by rw [mul_one_div]; exact (hP2 τ t).1, (hP2 τ t).2⟩)
   have hq1Impl : ackBound_4 / (4 * (C0 * m) ^ 2) * (C0 * m * matrixInProof_20) ^ 2 = ackBound_4 / 4 * matrixInProof_20 ^ 2 := by
     field_simp
@@ -102,21 +102,21 @@ theorem MatrixInProof_3.aevalIdentity_278 (D : MatrixInProof_3 sh) (hq : PowerSe
     field_simp
   rw [hq1Impl] at hMinIdentity_12
   rw [hq2Impl] at hMatrixIdentity_173
-  have hZP : D.eNNReal_4 T δ' (colIdentityMemValuationSubring + BinaryPolynomialImpl) ≤
+  have hZP : D.eNNReal_4 T δ' (colIdentityMemValuationSubring + argumentInProof_136) ≤
       2 * ENNReal.ofReal (ackBound_4 / 4 * matrixInProof_20 ^ 2) + 2 * ENNReal.ofReal (ackBound_4 / 4 * matrixInProof_20 ^ 2) :=
     le_trans (D.eNNRealBound_21 (fun τ => (hPi τ).1) (fun τ => (hPi τ).2)) (by gcongr)
   have hZF := hZs δ' hLtMinIdentity_3 hOneBound_50
   have hptImpl := hPadicValInt_2 matrixInProof_20 _ _ hZF hZP
   have hne1 : D.eNNReal_4 T δ' (target γ ψ u0 T) ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top hZF
-  have hne2 : D.eNNReal_4 T δ' (colIdentityMemValuationSubring + BinaryPolynomialImpl) ≠ ⊤ :=
+  have hne2 : D.eNNReal_4 T δ' (colIdentityMemValuationSubring + argumentInProof_136) ≠ ⊤ :=
     ne_top_of_le_ne_top (by simp [ENNReal.mul_eq_top]) hZP
-  have hFeqImpl : F = target γ ψ u0 T + (colIdentityMemValuationSubring + BinaryPolynomialImpl) := by
+  have hFeqImpl : F = target γ ψ u0 T + (colIdentityMemValuationSubring + argumentInProof_136) := by
     funext τ u
     simp only [Pi.add_apply]
     rw [hdec τ u]
     ring
-  have hCoefENNRealIdentity := D.coefENNReal (P := colIdentityMemValuationSubring + BinaryPolynomialImpl) hLtMinIdentity_3 hint (fun τ => (hPi τ).1.add (hPi τ).2) hne1 hne2
+  have hCoefENNRealIdentity := D.coefENNReal (P := colIdentityMemValuationSubring + argumentInProof_136) hLtMinIdentity_3 hint (fun τ => (hPi τ).1.add (hPi τ).2) hne1 hne2
   rw [← hFeqImpl] at hCoefENNRealIdentity
   have hMatrixEqBy_14 : D.expBoundConjIdentity T δ' F ≤ -(κ * matrixInProof_20 ^ 2) + MvPolynomialTotalDegreeCondition * (matrixInProof_20 + u0) + κ / 4 * matrixInProof_20 ^ 2 := by
     have h1 := (abs_le.mp hCoefENNRealIdentity).2

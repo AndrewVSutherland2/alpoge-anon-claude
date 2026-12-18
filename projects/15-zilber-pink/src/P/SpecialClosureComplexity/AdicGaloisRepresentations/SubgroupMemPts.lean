@@ -370,7 +370,7 @@ theorem CardConditionSubmonoidEndCondition (dimInProof_2 : F.LieValuationPrimesC
       have hex : e *ᵥ x = x := by
         obtain ⟨c, hc⟩ := hV hxV
         rw [← hc]; exact f.eeImpl c
-      exact f.min V (fun a ha c hc qIdentity => by rw [f.arithmeticActionImpl s (s.sub a ha) qIdentity]; exact hinv a c hc) x hxV hex hx0 b
+      exact f.min V (fun a ha c hc qIdentity => by rw [f.ad_apply_eq_ad_proj_apply s (s.sub a ha) qIdentity]; exact hinv a c hc) x hxV hex hx0 b
   · exact (isIntegral_trans (A := (⊥ : IntermediateField ℚ ℂ)) _ (IsAlgebraic.isIntegral
       ((SiegelModularVarieties.F.isAlgebraicFinrankBoundMap SiegelModularVarieties.F.cardinalInProof (⊥ : IntermediateField ℚ ℂ).toSubfield
         (IntermediateField.botEquiv ℚ ℂ).injective.countable).2.1 _

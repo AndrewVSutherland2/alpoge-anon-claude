@@ -1,6 +1,6 @@
 import P.EffectiveAbelianVarieties.TraceHeightBounds.InstGenElimConditionDenseInProofHAddNatMaxOfNat
 
-namespace ExplicitAbelianVarieties.ClosedImpl
+namespace ExplicitAbelianVarieties.IterateBounds
 
 open BotLtDvdMulTheory QExpansionSystems RealInnerProductSpaceRealInnerSmulTheory StarRingStarSubalgebraTheory
 
@@ -178,4 +178,4 @@ instance : GenElimCondition H s (AckCondition.factorialInProof_22 x y z) (max i 
   have : GenElimCondition H t H' _ := inferInstance
   exact .lamInProof_2 inferInstance (by decide)
 
-end ExplicitAbelianVarieties.ClosedImpl
+end ExplicitAbelianVarieties.IterateBounds

@@ -76,7 +76,7 @@ theorem primesENNRealIdentity_6 (n : ℕ) (t : Matrix κ ι ℤ) (S : A.M.Sub ι
       fun p => p.2.cases (.inl p.1) fun j => .inr (p.1, j), by rintro (_ | _) <;> rfl,
       fun ⟨_, j⟩ => j.cases rfl fun _ => rfl⟩ : μ ⊕ μ × Fin n ≃ μ × Fin (n + 1))
     have hE : reindexSubspace (E ι) (directSumSubspace S (existsMatrixDiagonal n S)) = existsMatrixDiagonal (n + 1) S := SubmoduleSystem.Sub.ext fun x => by
-      simp only [FinSubfieldOverData.iffSub, SubmoduleSystem.Sub.directSumSubmodulesIffInl, FinSubfieldOverData.submoduleSystemIff, Fin.forall_fin_succ]
+      simp only [FinSubfieldOverData.iffSub, SubmoduleSystem.Sub.directSumIffInl, FinSubfieldOverData.submoduleSystemIff, Fin.forall_fin_succ]
       rfl
     rw [← hE, primesENNRealIdentity_4 (E ι) (E κ) (t := Matrix.fromBlocks t 0 0 (matrixInProof_514 n t)) ?_, primesENNRealIdentity_3, ih]
     · push_cast

@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TrdegIntermediateFields.ScalarColumnImage
+import P.TranscendenceValuations.TrdegIntermediateFields.ProdMulDetMem
 import P.TranscendenceValuations.TrdegIntermediateFields.AdjoinLeSubmodule
 set_option autoImplicit false
 
@@ -72,7 +72,7 @@ theorem powIdentity_159 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds 
   refine or_iff_not_imp_left.2 fun n => ?_
   replace n : ¬ O.valuation (evalInProof E h) ≤ O.valuation (∏ j, h j) := fun q => n (mul_le_mul_right q _)
   obtain ⟨i₀, a0⟩ : ∃ j, a j ≠ 0 := by_contra fun q => n (by
-    have := (O.valuation_le_one_iff _).2 (ValuationLeOneIffPowLePowLeftTheory.scalarColumnImage (D := E) h 1 fun b c => by simpa using mvPolynomialIff b _ (hh c).1)
+    have := (O.valuation_le_one_iff _).2 (ValuationLeOneIffPowLePowLeftTheory.prod_mul_det_mem (D := E) h 1 fun b c => by simpa using mvPolynomialIff b _ (hh c).1)
     rw [map_prod, Finset.prod_eq_one fun j _ => by rw [evalElim, not_not.1 fun t => q ⟨j, t⟩, pow_zero]]
     simpa using this)
   obtain ⟨y, y0Impl, y1Impl⟩ : ∃ y : σ → K, y i₀ = h i₀ ∧ ∀ j ≠ i₀, y j = h j ^ a i₀ / h i₀ ^ a j :=

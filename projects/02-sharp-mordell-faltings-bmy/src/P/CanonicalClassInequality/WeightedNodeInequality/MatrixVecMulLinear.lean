@@ -222,7 +222,7 @@ theorem imageInProof_3 (E : Ext Ω F ρ r) (m : Matrix (Fin ρ) (Fin ρ) Ω) (hm
 
 theorem countImage_2 (t : Ω) (E : Ext Ω F ρ r) (m : Matrix (Fin ρ) (Fin ρ) Ω) (n : ℕ) (b : Valuation Ω ℝ≥0)
     (d : Finset (ExplicitConstantsFormCarrier Ω F ρ)) (μ : PlaceImpl Ω F → ℝ) (𝒱 : Finset (ValuationSubring F)) (z : ℝ)
-    (h : CountImpl t (E.subMemSubmodule m) n b d μ 𝒱 z) : CountImpl t E n b (d.image (ExplicitConstantsFormCarrier.subMemSubmodule m)) μ 𝒱 z := by
+    (h : PlaceWeightBounds t (E.subMemSubmodule m) n b d μ 𝒱 z) : PlaceWeightBounds t E n b (d.image (ExplicitConstantsFormCarrier.subMemSubmodule m)) μ 𝒱 z := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   refine ⟨h1, ?_, ?_, ?_, h5⟩
   · unfold PlaceValuationSubringCondition_2

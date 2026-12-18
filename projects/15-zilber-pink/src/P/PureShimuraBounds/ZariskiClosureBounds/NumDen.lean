@@ -33,7 +33,7 @@ theorem den (h : IsAlgebraicSubringCondition R q) : ∃ z : ℤ, (z : ℚ) = R.f
   exact ⟨c * q.num, by rw [e]; push_cast; linear_combination -(c : ℚ) * q.den_mul_eq_num⟩
 omit denIsIntegral
 theorem addIdentity_4 (a b R : ℕ) : A a (A b R) = A (a + b) R := (Function.iterate_add_apply _ _ _ _).symm
-theorem elimBound (w : ContainsSpecialLinearElimCard_4) (rtImpl : SubringContainsSpecialLinear_6) (B : ContainsSpecialLinearImpl R) {β : Type} [LstSubgroupCondition ℝ β] [mulIdentity (sAImpl B) (contDiffAtEqFderiv ℝ β) i] {S : β → Prop} (h : logDet intermediateFieldInProof_9 (sAImpl B) (fun _ => S) i) {x : β} (m : S x)
+theorem elimBound (w : ContainsSpecialLinearElimCard_4) (rtImpl : SubringContainsSpecialLinear_6) (B : IsLarge R) {β : Type} [LstSubgroupCondition ℝ β] [mulIdentity (sAImpl B) (contDiffAtEqFderiv ℝ β) i] {S : β → Prop} (h : logDet intermediateFieldInProof_9 (sAImpl B) (fun _ => S) i) {x : β} (m : S x)
     (c : {x | S x}.Countable) : CsImpl ℝ (sAImpl B) x (i + 5) := by
   have := (w Unit β _ ((sAImpl B).factorialBoundIdentity (i + 2)) (subgroupEquivEval _ _ _) (subgroupEquivEval _ _ _) (fun _ p => S p.2) (h.comp (Unit × β) Prod.snd _).up.h () () x m).2 c
   rw [show A 2 ((sAImpl B).mvPolynomialInProof_3 (i + 2)) = (sAImpl B).mvPolynomialInProof_3 (i + 4) from (addIdentity_4 2 (i + 2) R).trans (congrArg (A · R) (by omega))] at this

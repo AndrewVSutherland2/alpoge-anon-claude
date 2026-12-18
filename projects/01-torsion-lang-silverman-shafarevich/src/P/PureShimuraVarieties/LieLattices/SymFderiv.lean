@@ -44,7 +44,7 @@ end
 def relativeInequalityAtDet (f : ℂ → ℝ) (u : ℂ) : ℝ :=
   fderiv ℝ (fun z => fderiv ℝ f z 1) u 1 + fderiv ℝ (fun z => fderiv ℝ f z I) u I
 def HsInProof : Set ℂ := {u | 0 < u.im}
-def zilberPinkHeightsIdentity (u : ℂ) : ℝ := ‖u + I‖ ^ 2 / u.im
+def halfPlaneWeight (u : ℂ) : ℝ := ‖u + I‖ ^ 2 / u.im
 
 def matrixMvPolynomial_6 {p : Type} (Hp : p → p → MvPolynomial (nonUnitalSubalgebra g × nonUnitalSubalgebra g) ℝ) (J : matrixSymplecticGroup g ℝ) : Matrix p p ℝ :=
   of fun i j => MvPolynomial.eval (fun e => J e.1 e.2) (Hp i j)

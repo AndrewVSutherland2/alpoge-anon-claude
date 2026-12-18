@@ -95,7 +95,7 @@ theorem heightIdentity_4 (ξ : ℝ≥0) (c : ℝ) (y : h.W.M.F) : h.heightImpl (
 theorem isRatInProof_3 (g : renamingGroup MixedAlphabetIndex) (hy : h.RangeStepCondition y) : h.RangeStepCondition (h.W.actFiltration g y) := by
   refine ⟨(hy.1.image ((h.W.act.hom g).app Unit)).subset ?_, fun a => ?_⟩
   · rintro _ ⟨a, rfl⟩; exact ⟨y.step a, ⟨a, rfl⟩, (h.W.stepEqAct g y a).symm⟩
-  · rw [h.W.stepEqAct]; exact (hy.2 a).arithmeticActionImpl g
+  · rw [h.W.stepEqAct]; exact (hy.2 a).act_app g
 
 theorem natAbsInProof_4 (ξ : ℝ≥0) (c : ℝ) (hy : h.RangeStepCondition y) : h.RangeStepCondition ((ξ • y).shift c) := by
   refine insertSubset_2 h hy fun a => ?_

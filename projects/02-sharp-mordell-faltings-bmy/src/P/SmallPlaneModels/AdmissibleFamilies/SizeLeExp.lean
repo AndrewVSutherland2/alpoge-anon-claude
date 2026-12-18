@@ -58,7 +58,7 @@ theorem LamLogCardBoundAdmissibleData.sizeLeExp (overInProof_24 : IdealMvPolynom
     split_ifs at ho with hb
     obtain rfl := Option.some_inj.1 ho
     exact hF o hb
-  obtain ⟨ρ, hρ, hlt⟩ := (V.comapSubmodule (Subtype.val : {o // σ o = some t} → Ω)).mulLtSize overInProof_24 hs
+  obtain ⟨ρ, hρ, hlt⟩ := (V.comap (Subtype.val : {o // σ o = some t} → Ω)).mulLtSize overInProof_24 hs
     (t.cNePolynomial A root ht) rfl (fun _ => rfl) hδ fun o => Classical.choice (key o)
   exact ⟨ρ, hρ, fun o ho hs => absurd hs (not_le.2 (hlt ⟨o, ho⟩))⟩
 

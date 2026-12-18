@@ -98,7 +98,7 @@ end ArtinLSeries.GaloisConjugateShifts.RpowLeOneOfOneLeOfNonposRpowNegOneTheory
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -106,7 +106,7 @@ theorem SubmoduleExpIdentityCondition_2.mono {w : PairMemDomUpperData L} {σ : T
     [∀ α, NeZero (q α)] {a : σ → (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {J : ∀ α, w.MulSemiringActionCarrier sc (q α) (a α)}
     {R R' D D' ε ε' : ℝ} (h : SubmoduleExpIdentityCondition_2 w J R D ε) (hR : R ≤ R') (hD : D ≤ D') (hε : ε ≤ ε') :
     SubmoduleExpIdentityCondition_2 w J R' D' ε' := fun X hX =>
-  ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w (h X hX) hR hD (mul_le_mul_of_nonneg_right hε (Real.sqrt_nonneg _))
+  ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w (h X hX) hR hD (mul_le_mul_of_nonneg_right hε (Real.sqrt_nonneg _))
 
 def matrixLog_2 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (h η β₀ : ℝ) (q₃ : ℕ) (C matrixLog_16 x : ℝ) : ℝ :=
   h * (∑ α : Fin N × Fin n × Fin M, MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f α.1 k - α.2.1) η n 0 (artinLSeries_8 β₀ η)) *

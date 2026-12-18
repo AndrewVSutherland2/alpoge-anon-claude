@@ -1,6 +1,6 @@
 import P.TranscendenceValuations.TranscendenceBasisExistence.ValuationIffUniformBoundsCondition
 import P.TranscendenceValuations.TranscendenceBasisExistence.MemFieldRangeUp
-import P.TranscendenceValuations.TranscendenceBasisExistence.StatementEqProofType
+import P.TranscendenceValuations.TranscendenceBasisExistence.ExistsEventuallyAdjoinEq
 
 set_option autoImplicit false
 noncomputable section
@@ -28,7 +28,7 @@ theorem uniformBounds_18 : UniformBounds.IsAlgClosedGeneralTypeCondition := by
   have g := generalTypeAdjoin_2 (B := fun _ => K) sub evalEqZero_3 l hPowLeG ρ h hk hη f (fun i => .inr (some i)) hW subalgebraEqTop
   obtain ⟨j, hj, fr⟩ := adjoinEqTrdeg_2 l hPowLeG ρ h hk top hy top'
   obtain ⟨C, e⟩ := distIdentity_6 k F E K j inferInstance fg fr _ g
-  obtain ⟨C', e⟩ := statement_eq_proof_type l hPowLeG ρ h j hj (w := fun n i => aeval ξ (a n i) / aeval ξ (b n)) (fun i => hη (.inr (some i))) e
+  obtain ⟨C', e⟩ := exists_eventually_adjoin_eq l hPowLeG ρ h j hj (w := fun n i => aeval ξ (a n i) / aeval ξ (b n)) (fun i => hη (.inr (some i))) e
   refine Set.Finite.notMem_hyperfilter (Set.Subsingleton.finite fun m p n q => inj ?_) e
   exact (hW m).trans ((Eq.trans p (Eq.symm q)).trans (hW n).symm)
 end UniformBounds.TopInvMulMulSelfTheory

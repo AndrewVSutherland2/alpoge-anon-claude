@@ -10,26 +10,26 @@ open MvPolynomial
 variable {p : ℕ} [Fact p.Prime] {ι : Type} {dep : ι → ℕ} {A : Type} [CommRing A]
 
 variable (p) in
-def smallerPairValuationRatio (I J L : ProjectiveVarietiesCondition dep) : ℤ := (D p ℤ J (monomial L 1)).coeff I
+def aevalEqPolynomial_2 (I J L : ProjectiveVarietiesCondition dep) : ℤ := (D p ℤ J (monomial L 1)).coeff I
 
-theorem monomialIdentity_25 (I J L : ProjectiveVarietiesCondition dep) : (D p A J (monomial L 1)).coeff I = (smallerPairValuationRatio p I J L : A) := by
+theorem monomialIdentity_25 (I J L : ProjectiveVarietiesCondition dep) : (D p A J (monomial L 1)).coeff I = (aevalEqPolynomial_2 p I J L : A) := by
   have h := mvPolynomialIdentity_45 (p := p) (Int.castRingHom A) J (monomial L (1 : ℤ))
   rw [map_monomial, map_one] at h
   rw [h, coeff_map]
   rfl
 
-theorem addIdentity_471 [DecidableEq ι] {I J L : ProjectiveVarietiesCondition dep} (h : smallerPairValuationRatio p I J L ≠ 0) : mapDomainEqDegree p L = mapDomainEqDegree p I + mapDomainEqDegree p J := by
+theorem addIdentity_471 [DecidableEq ι] {I J L : ProjectiveVarietiesCondition dep} (h : aevalEqPolynomial_2 p I J L ≠ 0) : mapDomainEqDegree p L = mapDomainEqDegree p I + mapDomainEqDegree p J := by
   obtain ⟨b, hb, hw⟩ := addIdentity_12 (p := p) (mem_support_iff.mpr h)
   have : b = L := by simpa [support_monomial] using hb
   rwa [this] at hw
 
-theorem unfoldEndEq (I J L : ProjectiveVarietiesCondition dep) : smallerPairValuationRatio p I J L = smallerPairValuationRatio p J I L := by
-  unfold smallerPairValuationRatio
+theorem unfoldEndEq (I J L : ProjectiveVarietiesCondition dep) : aevalEqPolynomial_2 p I J L = aevalEqPolynomial_2 p J I L := by
+  unfold aevalEqPolynomial_2
   rw [← constantCoeffEqCoeff (p := p) I, ← constantCoeffEqCoeff (p := p) J, ← Module.End.mul_apply, ← Module.End.mul_apply,
     (commuteInProof_19 I J).eq]
 
 theorem coeffIdentity_32 (I J : ProjectiveVarietiesCondition dep) (Q : idealMvPowerSeries A dep) {s : Finset (ProjectiveVarietiesCondition dep)} (hs : Q.support ⊆ s) :
-    (D p A J Q).coeff I = ∑ L ∈ s, smallerPairValuationRatio p I J L • Q.coeff L := by
+    (D p A J Q).coeff I = ∑ L ∈ s, aevalEqPolynomial_2 p I J L • Q.coeff L := by
   have hQ : Q = ∑ L ∈ s, Q.coeff L • monomial L (1 : A) := by
     conv_lhs => rw [Q.as_sum]
     rw [Finset.sum_subset hs fun L _ hL => by rw [notMem_support_iff.mp hL, map_zero]]
@@ -99,9 +99,9 @@ theorem monoMemSubmodule {K E : Type} [CommRing K] [Ring E] [Algebra K E] {s s' 
 
 theorem sumMembership_17 [DecidableEq ι] {K E : Type} [CommRing K] [AddCommGroup E] [Module K E] {M : Submodule K E}
     (I J : ProjectiveVarietiesCondition dep) (s : Finset (ProjectiveVarietiesCondition dep)) {t : ProjectiveVarietiesCondition dep → E} (h : ∀ L, mapDomainEqDegree p L = mapDomainEqDegree p I + mapDomainEqDegree p J → t L ∈ M) :
-    ∑ L ∈ s, smallerPairValuationRatio p I J L • t L ∈ M := by
+    ∑ L ∈ s, aevalEqPolynomial_2 p I J L • t L ∈ M := by
   refine M.sum_mem fun L _ => ?_
-  by_cases h0 : smallerPairValuationRatio p I J L = 0
+  by_cases h0 : aevalEqPolynomial_2 p I J L = 0
   · rw [h0, zero_smul]
     exact M.zero_mem
   · exact zsmul_mem (h L (addIdentity_471 h0)) _

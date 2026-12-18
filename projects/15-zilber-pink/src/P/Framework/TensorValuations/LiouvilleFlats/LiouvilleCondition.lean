@@ -65,11 +65,11 @@ theorem sumLeMul_6 (he : ∀ l, pos (e l) = euclideanSpaceSingle l) (f : TensorV
 
 theorem polynomialLeLog_2 (f : TensorValuation Λ) (e : weierstrassCurveSubmodule → Λ) (Q : Type) [Fintype Q] [DecidableEq Q]
     [Nonempty Q] :
-    f.val (labelledTensor (cutAndInteriorCoordinates Q) e) ≤
+    f.val (labelledTensor (cellIndicator Q) e) ≤
       (∑ i, f.d (e (i, true)) (e (i, false))) * Real.log (Fintype.card Q) := by
-  have hNeInProof : cutAndInteriorCoordinates Q ≠ 0 := fun h => by simpa [cutAndInteriorCoordinates] using congrFun h fun _ => Classical.ofNonempty
+  have hNeInProof : cellIndicator Q ≠ 0 := fun h => by simpa [cellIndicator] using congrFun h fun _ => Classical.ofNonempty
   refine (f.mono _ (logIdentity (fun (i : Fin 2) b => (i, !b)) fun _ => Q) e
-    (IsRationalTensorRestriction.sub' (fun _ q _ => q) fun z => by simp [cutAndInteriorCoordinates, logIdentity]) hNeInProof).trans_eq ?_
+    (IsRationalTensorRestriction.sub' (fun _ q _ => q) fun z => by simp [cellIndicator, logIdentity]) hNeInProof).trans_eq ?_
   rw [f.logIdentity, sum_mul]
   rfl
 

@@ -65,7 +65,7 @@ theorem stepConditionEqDist {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R D o :
     (hw : ∀ i a, SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration w.A.F (J i)) Unit ((u i).step a))
     (hd : ∀ i, dist (u i) (y.Y fun ω => X ω i) ≤ o) :
     StepCondition (boxSum Finset.univ u) (N * R) ∧ (boxSum Finset.univ u).firstMoment = 0 ∧
-      dist (boxSum Finset.univ u) ((FamImpl.productSubmodules fun _ : Fin N => y).Y X) ≤ Real.sqrt N * o ∧
+      dist (boxSum Finset.univ u) ((FamImpl.pi fun _ : Fin N => y).Y X) ≤ Real.sqrt N * o ∧
       ∀ s : ℝ, ∫ t, Real.exp (s * t) ∂(boxSum Finset.univ u).rankMeasure = ∏ i, ∫ t, Real.exp (s * t) ∂(u i).rankMeasure := by
   have hU := (iffCardSubmoduleIndep (E := fun i ω => X ω i)).1 hX
   refine ⟨?_, matrixConditionFoldr u (fun i => (hu i).mean) _, ?_,
@@ -99,7 +99,7 @@ theorem existsMatrixDiagonal {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R D o 
       (∀ i, IsRat w.d (u i) R D) ∧ (∀ i, dist (u i) (y.Y fun ω => X ω i) ≤ o) ∧
       (∀ i, radius (u i) ≤ submoduleInProof_46 y + o) ∧ StepCondition (boxSum Finset.univ u) (N * R) ∧
       (boxSum Finset.univ u).firstMoment = 0 ∧
-      dist (boxSum Finset.univ u) ((FamImpl.productSubmodules fun _ : Fin N => y).Y X) ≤ Real.sqrt N * o ∧
+      dist (boxSum Finset.univ u) ((FamImpl.pi fun _ : Fin N => y).Y X) ≤ Real.sqrt N * o ∧
       ∀ s : ℝ, ∫ t, Real.exp (s * t) ∂(boxSum Finset.univ u).rankMeasure = ∏ i, ∫ t, Real.exp (s * t) ∂(u i).rankMeasure := by
   rcases Nat.eq_zero_or_pos N with rfl | hN
   · obtain ⟨hR, hm, hd, expInProof_158⟩ := stepConditionEqDist (y := y) (R := R) (D := D) (o := o) hValuationIdentity_3

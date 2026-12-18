@@ -15,7 +15,7 @@ namespace IndepCondition
 variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R)
 def X : Type := S.lamInProof
 instance : MetricSpaceZeroMulActionCombClass S.X := MetricSpaceZeroMulActionCombClass.toMetricSpaceSubtype S.lamInProof S.filterMemLam_2 S.lamMembership_2 S.lamGtRange
-instance : MulAction ProjectiveVarietiesImpl S.X where
+instance : MulAction RenamingSeq S.X where
   smul g x := ⟨S.filterInProof_13 g x.1, S.filterMemLam_3 g x.1 x.2⟩
   one_smul x := Subtype.ext (S.filterEqX x.1)
   mul_smul g h x := Subtype.ext (S.filterIdentity_13 g h x.1)
@@ -41,20 +41,20 @@ structure MetricSpaceBotGtMulActionRepData : Type 1 where
   B : Type
   [mBImpl : MetricSpace B]
   [cBImpl : IsCompleteCAT0 B]
-  [botGt : MulAction ProjectiveVarietiesImpl B]
-  [iMemRules : IsIsometricSMul ProjectiveVarietiesImpl B]
+  [botGt : MulAction RenamingSeq B]
+  [iMemRules : IsIsometricSMul RenamingSeq B]
   ν : S.X → B
   limUnderAtTop : S.X → B → ℝ
 attribute [instance] MetricSpaceBotGtMulActionRepData.mBImpl MetricSpaceBotGtMulActionRepData.cBImpl MetricSpaceBotGtMulActionRepData.botGt MetricSpaceBotGtMulActionRepData.iMemRules
 variable {S}
 structure MetricSpaceBotGtMulActionRepData.ModelCondition (v : S.MetricSpaceBotGtMulActionRepData) : Prop where
-  subgroupEquiv_5 : ∀ (g : ProjectiveVarietiesImpl) x, v.ν (g • x) = g • v.ν x
+  subgroupEquiv_5 : ∀ (g : RenamingSeq) x, v.ν (g • x) = g • v.ν x
   hDistBound : ∀ x y, dist (v.ν x) (v.ν y) ≤ dist x y
   hDistIdentity_3 : ∀ x, dist (v.ν x) (v.ν 0) = idealEqLog x
   distSubZero : ∀ x, IsCompleteCAT0.IsGeodesicallyConcave (v.limUnderAtTop x)
   valueEqZero_54 : ∀ x, v.limUnderAtTop x (v.ν 0) = 0
   natAbsEqMul : ∀ (t : ℝ≥0) x p, v.limUnderAtTop (t • x) p = t * v.limUnderAtTop x p
-  subgroupEquiv_6 : ∀ (g : ProjectiveVarietiesImpl) x p, v.limUnderAtTop (g • x) (g • p) = v.limUnderAtTop x p
+  subgroupEquiv_6 : ∀ (g : RenamingSeq) x p, v.limUnderAtTop (g • x) (g • p) = v.limUnderAtTop x p
   subLeDist_3 : ∀ x y p q, (v.limUnderAtTop x p - v.limUnderAtTop y p) - (v.limUnderAtTop x q - v.limUnderAtTop y q) ≤ dist x y * dist p q
   matrixBound_9 : ∀ x z, matrixInProof x z ≤ v.limUnderAtTop x (v.ν z)
   hDistBound_4 : ∀ x p, dist p (v.ν x) ^ 2 ≤ dist p (v.ν 0) ^ 2 + idealEqLog x ^ 2 - 2 * v.limUnderAtTop x p
@@ -72,7 +72,7 @@ structure SurjTendstoLogFactorizationRepData (u : ℕ → ℕ) (v : S.MetricSpac
   surj : ∀ p, ∃ n, S.IntegralIdentityFilterCondition u n ∧ pt n = p
   distEqPow : ∀ n n', S.IntegralIdentityFilterCondition u n → S.IntegralIdentityFilterCondition u n' →
     Tendsto (S.logFactorization u n n') (R.U : Filter ℕ) (𝓝 (dist (pt n) (pt n') ^ 2))
-  existsSmulInvSmulCastNeZero : ∀ (g : ProjectiveVarietiesImpl) n, S.IntegralIdentityFilterCondition u n →
+  existsSmulInvSmulCastNeZero : ∀ (g : RenamingSeq) n, S.IntegralIdentityFilterCondition u n →
     S.IntegralIdentityFilterCondition u (fun i ℓ => g i • n i ℓ) ∧ g • pt n = pt fun i ℓ => g i • n i ℓ
   inlCondition_2 : ∀ (x : S.X) y, S.InlCondition y x.1 →
     S.IntegralIdentityFilterCondition u (fun i ℓ => (S.A.pl ℓ).isUnitIffEval (((u i).factorization ℓ : ℝ≥0) • y i)) ∧

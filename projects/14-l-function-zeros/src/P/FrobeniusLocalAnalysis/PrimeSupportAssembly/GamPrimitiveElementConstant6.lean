@@ -19,9 +19,9 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 set_option maxHeartbeats 800000 in
-theorem gamPrimitiveElementConstant_7 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem gamPrimitiveElementConstant_7 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ p ∈ R.suppInProof_2, ∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb →
       haveI := subalgebraInProof.neZeroInProof
       ∑ k, (R.valuationSubringSubalgebra p.1).b (R.ℛ.fractionRingAlgebraMap ((R.L' p).idealInclusion ((R.L' p).flat subalgebraInProof.a₀ (R.S k))) subalgebraInProof.q (X k))
@@ -33,9 +33,9 @@ theorem gamPrimitiveElementConstant_7 (hH : ZeroFreeHalfPlane.Field.Quantitative
   obtain ⟨countablePolynomial, hP⟩ := expIdentityEqDist (L := L) β₀ A a K₀ Q cH
   obtain ⟨cBImpl, hB⟩ := ArtinLSeries.ToExtSuffixConsTheory.distLeSum_3 (L := L) 1 2
   refine ⟨max (max cF 0) (max countablePolynomial cBImpl), ?_⟩
-  intro gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B
-  obtain ⟨algebraMapIdentity_13, hxF⟩ := hF gamPrimitiveElementConstant_8 (le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hOneBound_41) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨mvPolynomialGt_4, hxP⟩ := hP gamPrimitiveElementConstant_8 (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hOneBound_41) gam_2 primitiveElementConstantImpl c B
+  intro gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B
+  obtain ⟨algebraMapIdentity_13, hxF⟩ := hF gamPrimitiveElementConstant_8 (le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hOneBound_41) gam_2 argumentInProof_152 c B
+  obtain ⟨mvPolynomialGt_4, hxP⟩ := hP gamPrimitiveElementConstant_8 (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hOneBound_41) gam_2 argumentInProof_152 c B
   have hCBound_2 : cBImpl ≤ gamPrimitiveElementConstant_8 := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hOneBound_41
   refine ⟨max (max algebraMapIdentity_13 3) (max mvPolynomialGt_4 3), ?_⟩
   intro subalgebraInProof R hx p hp X Xb hJU

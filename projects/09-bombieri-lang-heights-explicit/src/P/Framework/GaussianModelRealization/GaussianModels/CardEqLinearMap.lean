@@ -21,31 +21,31 @@ theorem readEqRel_3 {S : M.toSubmoduleSystem.Sub μ} (hB : pow μ B ≤ S) (hA :
     FiniteMassSubmoduleSystem.rank (W.read μ S) = (M.rel S (pow μ B)).toReal := by
   rw [FiniteMassSubmoduleSystem.rank, ← W.hReadEqBot, W.relIdentity_15 μ S _ hB hA le_rfl (spanBound_2 hBA)]
 
-theorem readEqScalarColumnImage (v : μ → ℚ) {U : M.toSubmoduleSystem.Sub Unit} (hU : U ≤ A) :
+theorem readEqColumnImage (v : μ → ℚ) {U : M.toSubmoduleSystem.Sub Unit} (hU : U ≤ A) :
     W.read μ (columnImage v U ⊔ pow μ B) = columnImage v (W.read Unit (U ⊔ B)) := by
   have h := W.matrixSub_6 (fun i (_ : Unit) => v i) (U ⊔ B) ((nIdentity B).le.trans le_sup_right)
     ((sup_le hU hBA).trans (nIdentity A).ge)
   have e : columnImage v (U ⊔ B) ⊔ pow μ B = columnImage v U ⊔ pow μ B := by
-    rw [scalarColumnImageIdentity, sup_assoc, sup_eq_right.2 (scalarColumnImageBound v B)]
+    rw [columnImageIdentity, sup_assoc, sup_eq_right.2 (columnImageBound v B)]
   exact (congrArg _ e.symm).trans h
 
 theorem readIdentity_3 (q : Matrix μ ι ℚ) {U : ι → M.toSubmoduleSystem.Sub Unit} (hU : ∀ i, U i ≤ A) :
     W.read μ (detNeZero_2 q U ⊔ pow μ B) = detNeZero_2 q fun i => W.read Unit (U i ⊔ B) := by
   classical
-  have hle : ∀ i, columnImage (fun m => q m i) (U i) ≤ pow μ A := fun i => (scalarColumnImageBound _ _).trans (spanBound_2 (hU i))
+  have hle : ∀ i, columnImage (fun m => q m i) (U i) ≤ pow μ A := fun i => (columnImageBound _ _).trans (spanBound_2 (hU i))
   unfold detNeZero_2
   induction (univ : Finset ι) using Finset.induction_on with
   | empty => simpa using W.hReadEqBot μ
   | insert i s hi ih =>
     rw [Finset.sup_insert, Finset.sup_insert, sup_sup_distrib_right, W.hTBound μ _ _ le_sup_right
       (sup_le (hle i) (spanBound_2 hBA)) le_sup_right (sup_le (Finset.sup_le fun j _ => hle j) (spanBound_2 hBA)), ih,
-      readEqScalarColumnImage W hBA _ (hU i)]
+      readEqColumnImage W hBA _ (hU i)]
 
 theorem readIdentity_4 (p : Matrix κ μ ℚ) {K : κ → M.toSubmoduleSystem.Sub Unit} (hB : ∀ k, B ≤ K k) (hA : ∀ k, K k ≤ A) :
     W.read μ (pow μ A ⊓ mvPolynomialIffEval p K) = mvPolynomialIffEval p fun k => W.read Unit (K k) := by
   classical
   have hle : ∀ k, pow μ B ≤ (K k).comap fun _ m => p k m := fun k =>
-    comapSubmoduleIff_3.1 ((arithmeticActionSumMemLe _ B).trans ((nIdentity B).le.trans (hB k)))
+    comapIff_3.1 ((arithmeticActionSumMemLe _ B).trans ((nIdentity B).le.trans (hB k)))
   unfold mvPolynomialIffEval
   induction (univ : Finset κ) using Finset.induction_on with
   | empty => simpa using W.hReadEqTop μ

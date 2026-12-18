@@ -12,7 +12,7 @@ public import P.GaloisPrimeEstimates.TowerConstants.PrimesGtToNNReal3
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.DepTauCardDepData ZeroFreeHalfPlane.MGeRevPermApplyTheory
 
 namespace MGeRevPermApplyTheory
@@ -211,4 +211,4 @@ end ConeClosedBallCondition
 
 end MGeRevPermApplyTheory
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

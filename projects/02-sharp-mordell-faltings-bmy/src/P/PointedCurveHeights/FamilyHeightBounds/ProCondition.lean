@@ -4,7 +4,7 @@ import P.PointedCurveHeights.DiscFormComparison.OrderCondition
 noncomputable section
 namespace Arithmetic.SmoothCurve.lamInProof
 open MilnorWood NumberField IntermediateField
-open GenusImpl (CoeffCondition_2 LowStepFtopData)
+open PointedCurveNormalForms (CoeffCondition_2 LowStepFtopData)
 open DiscFormComparison (OrderEncardCondition ExpAlgebraMapCondition)
 open DiscFormComparison.LinearIndepOnIffMemSpanImageIffTheory
 open LaurentSeries (derivative)

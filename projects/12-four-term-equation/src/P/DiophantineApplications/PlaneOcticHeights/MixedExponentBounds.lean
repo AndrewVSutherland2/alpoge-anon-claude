@@ -16,7 +16,7 @@ import P.DiophantineApplications.PolynomialValueRadicals.Reduce
 import P.DiophantineApplications.PolynomialValueRadicals.CenterInvariant
 import P.DiophantineApplications.PolynomialValueRadicals.InitIrreducible
 import P.DiophantineApplications.PolynomialValueRadicals.ExpLeY
-import P.DiophantineApplications.PolynomialValueRadicals.ConstantZero
+import P.DiophantineApplications.PolynomialValueRadicals.CoordinateRing
 import P.DiophantineApplications.PolynomialValueRadicals.MultiplicativeOfAdd
 import P.DiophantineApplications.PolynomialValueRadicals.Submodule
 import P.DiophantineApplications.PolynomialValueRadicals.ExistsLift
@@ -28,7 +28,7 @@ import P.DiophantineApplications.PolynomialValueRadicals.ISupNonnegOfNonnegHomCl
 import P.DiophantineApplications.PolynomialValueRadicals.CountCondition
 
 namespace Arithmetic.SubIffFamCondition
-open Arithmetic.V.EffectiveForm Corollaries Arithmetic.LevelSeven Arithmetic.LevelSeven.Field VojtaEffective.ClosedImpl NumberField IsDedekindDomain Height Module
+open Arithmetic.V.EffectiveForm Corollaries Arithmetic.LevelSeven Arithmetic.LevelSeven.Field VojtaEffective.AckermannConstant NumberField IsDedekindDomain Height Module
 
 theorem sumEqZero_48 {R : Type} [Field R] {u : Fin 4 → R} (h : TwoAdicEighthPowers.BoxCondition_2 u) : ∑ i, u i = 0 := by
   obtain ⟨σ, α, A, B, C, E, a, h0, h1, h2, h3, e, e'⟩ := h
@@ -63,7 +63,7 @@ theorem rootIff_3 : ArithmeticCondition_3 ackInProof_2 (atSum ackInProof_2) fact
 
 theorem ackIdentity_3 : ackInProof_2 3 = ack 12 8 := congrArg (ack 12) (rfl : 3 + 5 = 8)
 
-theorem arithmeticRoth_102 : NumberFieldBoxConditionCondition :=
+theorem boxCondition_or_logHeight_le : NumberFieldBoxConditionCondition :=
   impRightLeTrans ackBound_47 (fun d n => (E.towerBoundInProof_4 d n).trans (towerLeAck 9 _)) ackIdentity_3
     (fun d => congrArg (ack 12) (by omega : 3 + d + 5 = d + 8)) rootIff_3
 
@@ -72,7 +72,7 @@ theorem corollariesInProof_398 : NumberFieldHeightOneSpectrum_43 := equivIdentit
 theorem boxConditionLeAck (F : Type) [Field F] [NumberField F] (s : Fin 4 → F) (h : IsNondegenerateZeroSum s) :
     (TwoAdicEighthPowers.BoxCondition_2 fun i => algebraMap F (AlgebraicClosure F) (s i)) ∨
       logHeight s ≤ ack 13 28 * countHeightOneSpectrum s + ack 13 (finrank ℚ F + 28) * (1 + Real.log |(discr F : ℝ)|) :=
-  arithmeticRoth_102 F s h
+  boxCondition_or_logHeight_le F s h
 
 theorem rootIff_19 : Field.ContainsSpecialLinearTopCondition := heightOneSpectrumSupport_2 _ _ _ _ _ rootIff_3 corollariesInProof_398
 

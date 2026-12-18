@@ -5,7 +5,7 @@ import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 import P.ClassFieldTheory.IdealLSeries.CoreMvPolynomial
 import P.ClassFieldTheory.ExplicitFormulaBounds.CardValuationSubringCondition
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -125,4 +125,4 @@ theorem coreGtMvPolynomial (hL : NumberFieldDifferentiableCondition_3) (hFE : Nu
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

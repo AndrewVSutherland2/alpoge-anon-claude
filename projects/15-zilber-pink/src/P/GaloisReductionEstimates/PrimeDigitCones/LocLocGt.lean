@@ -3,7 +3,7 @@ public import P.GaloisReductionEstimates.PrimeDigitCones.DigitsCore
 public import P.Framework.GaussianModelRealization.PartitionPaths.Renaming
 public import P.Framework.GaussianModelRealization.PartitionPaths.HIDependsOn
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.Box
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
@@ -69,7 +69,7 @@ theorem locLocGt {σ : Type} [Fintype σ] {Γ Δ : σ → Type} {Z : ∀ α, Mix
   refine ⟨hloc, fun c => ?_⟩
   have key := h1.2 c
   have logHeightLeFinrank : Loc fun ω => ∀ α, (f α ∘ Z α) ω = c α :=
-    (Loc.productSubmodules hloc).comp (fun y : ∀ α, Δ α => ∀ α, y α = c α)
+    (Loc.pi hloc).comp (fun y : ∀ α, Δ α => ∀ α, y α = c α)
   rw [show (fun ω => ∀ α, moveVar g (f α ∘ Z α) ω = c α) = moveVar g (fun ω => ∀ α, (f α ∘ Z α) ω = c α) from rfl,
     locIdentity_2 g logHeightLeFinrank] at key
   rw [key]

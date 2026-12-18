@@ -47,8 +47,8 @@ theorem aLeN (hn : n ∈ T.L Unit) (h : ∀ ε > 0, A ≤ T.scale (-ε) n) : A �
   rw [← relIdentity_78 hn hε.le]
   exact ENNReal.toReal_mono (fin ε) (key ε hε)
 
-theorem BoundedDegreeImpl.finrankEqSubmodule {φ : ℝ} (h : T.BoundedDegreeImpl n φ) (hn : n ∈ T.C Unit) (t : ℝ) :
-    T.BoundedDegreeImpl (T.scale t n) (φ + |t|) := by
+theorem NearUnitLattice.finrankEqSubmodule {φ : ℝ} (h : T.NearUnitLattice n φ) (hn : n ∈ T.C Unit) (t : ℝ) :
+    T.NearUnitLattice (T.scale t n) (φ + |t|) := by
   have ho : T.o ∈ T.C Unit := lubMem
   exact ⟨(subAddCancelSubNonnegLe (by linarith [le_abs_self t]) ho).trans
       ((singleEqMul t φ ho).trans_le ((monotoneInProof t (T.scale_mem_C _ _ ho) hn).2 h.1)),
@@ -101,14 +101,14 @@ theorem grpOverEqZero_4 {n : v.T.toLatticeSystem.X} (h0 : v.integralIdentity n =
   rw [ClosedSubmoduleSystem.nIdentity] at e
   rw [v.subIdentity_2, e, show v.T.toLatticeSystem.logIndex n.pt.1 = 0 from h0, mul_zero]
 
-theorem grpOverClosed {n : v.T.toLatticeSystem.X} (hb : v.T.BoundedDegreeImpl n.pt.1 φ) {S S' : 𝔏}
+theorem grpOverClosed {n : v.T.toLatticeSystem.X} (hb : v.T.NearUnitLattice n.pt.1 φ) {S S' : 𝔏}
     (h : S ≤ S') :
     |v.T.limUnderAtTop_2 (v.realize S') n.pt.1 - v.T.limUnderAtTop_2 (v.realize S) n.pt.1| ≤ φ * (val S' - val S) := by
   simpa only [v.rank_realize] using
     ClosedSubmoduleSystem.subLeMul_2 (v.pure S) (v.pure S') (v.realize.mono h) n.pt.2 hb
 
 theorem iocGrpOver (hy : y.LowStepFtopData R) (hδ : 0 < δ) (hφ : 0 ≤ φ) {n : v.T.toLatticeSystem.X}
-    (h0 : v.integralIdentity n = 0) (hb : v.T.BoundedDegreeImpl n.pt.1 φ) {C : ℤ → 𝔏}
+    (h0 : v.integralIdentity n = 0) (hb : v.T.NearUnitLattice n.pt.1 φ) {C : ℤ → 𝔏}
     (low : ∀ i : ℤ, y.step ((i + 1 : ℤ) * δ) ≤ C i) (high : ∀ i : ℤ, C i ≤ y.step (i * δ))
     {K : ℕ} (hK : R + δ ≤ K * δ) :
     |v.b y n - δ * ∑ i ∈ Finset.Ioc (-(K : ℤ)) K, v.T.limUnderAtTop_2 (v.realize (C i)) n.pt.1| ≤

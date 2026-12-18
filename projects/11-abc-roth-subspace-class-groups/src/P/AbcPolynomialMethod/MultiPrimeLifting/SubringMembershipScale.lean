@@ -69,7 +69,7 @@ def logScale_2 : ℝ := 2 * W.logScale_3 ^ 2 * (3 + 2 * W.logScale_3 ^ (W.natura
 
 def subringMembershipScale : ℝ := √(2 * n) * subringMembership W.scale * (leCeilPrimes W.naturalInProof_14 W.scale : ℝ)
 
-def subringMembershipScale_2 (k : ℕ) (s : ℝ) : ℝ := subringMembership W.scale * (n * zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3) +
+def subringMembershipScale_2 (k : ℕ) (s : ℝ) : ℝ := subringMembership W.scale * (n * windowSecondMoment W.scale W.subringMembershipScale_3) +
   2 * n * k * (2 + 2 * n + n * s) * (W.subringMembershipScale_3.card + 1) ^ 2 *
     (leCeilPrimes W.naturalInProof_14 W.scale : ℝ) ^ 2 / ⌈W.scale ^ 10⌉₊
 

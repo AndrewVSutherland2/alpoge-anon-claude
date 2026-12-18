@@ -2,7 +2,7 @@ module
 
 public import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.InjInjectiveGt
 public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.EventuallyCurryIffTendstoNhds
-import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.ScalarColumnImage
+import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.Column
 import P.Framework.FlatPrimeFunctionals.PadicTensorValuations.IteApplyRes
 
 @[expose] public section

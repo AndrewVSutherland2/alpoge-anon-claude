@@ -1,4 +1,4 @@
-import P.MixedShimuraVarieties.MixedShimuraData.RelativeInequalityAt
+import P.MixedShimuraVarieties.MixedShimuraData.ComplexStructureMatches
 import P.MixedShimuraVarieties.MixedShimuraData.IsSymmZeroIsSymm
 import P.MixedShimuraVarieties.MixedShimuraData.ReLmImLm
 import P.MixedShimuraVarieties.MixedShimuraData.SubgroupZModSpanIdentityDerivation
@@ -52,9 +52,9 @@ theorem symplecticGroupMembership {B : matrixSymplecticGroup g ℤ} : B ∈ symp
   rfl
 end
 
-theorem conj (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (M : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (NumberFieldValuationCondition : DetMatrixCondition) {φ : matrixSymplecticGroup (g + r) ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} (h : MvPolynomialIsHomogeneousCondition φ)
+theorem conj (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (M : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (NumberFieldValuationCondition : DetMatrixCondition) {φ : matrixSymplecticGroup (g + r) ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ} (h : MvPolynomialIsHomogeneousCondition φ)
     (i0 : ∀ A, LowLieCondition A → φ A = 0 → A = 0) (existsEqNegOfNatSmul : ∀ A, LowLieCondition A → EvalElimCondition A → EvalElimCondition (φ A)) (w2Impl : ∃ B, EvalElimCondition B ∧ φ (submatrixIdentity_2 g r) = submatrixIdentity_2 g r + (2 : ℚ) • B)
-    (zilberPinkConjectureEqToL : ∀ T ∈ detEqUniv g r, ∀ A, LowLieCondition A → OptimalSubvarieties.grImpl T = toC A → ∃ T' ∈ detEqUniv g r, OptimalSubvarieties.grImpl T' = toC (φ A)) :
+    (argumentInProof_167 : ∀ T ∈ detEqUniv g r, ∀ A, LowLieCondition A → OptimalSubvarieties.grImpl T = toC A → ∃ T' ∈ detEqUniv g r, OptimalSubvarieties.grImpl T' = toC (φ A)) :
     ∃ β : submoduleAddSubmonoid (g + r), baseVarInProof β ∧ ∀ A, LowLieCondition A → φ A * derivationInProof β.1 = derivationInProof β.1 * A := by
   rcases r with _ | r
   · have matrixInProof : ∀ A : matrixSymplecticGroup (g + 0) ℚ, SubringIsHomogeneousOneData A → LowLieCondition A := fun A a => ⟨a, 0, fun j => j.elim0⟩
@@ -64,7 +64,7 @@ theorem conj (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : SiegelM
     have rtImpl : ∀ A : matrixSymplecticGroup (g + 0) ℚ, OptimalSubvarieties.matrixInProof_12 (toR A) = toC A := fun A => by ext; simp [OptimalSubvarieties.matrixInProof_12, toR, toC]
     obtain ⟨β, e⟩ := arithmeticActionSubring.valuationBound_6 l1 l2Impl φ (fun A a => (h.par A (matrixInProof A a)).1) (fun A B a b => h.colIdentity A B (matrixInProof A a) (matrixInProof B b))
       (fun B b => (h.surjectiveMulVec B (matrixInProof B b)).imp fun A a => ⟨a.1.1, a.2⟩) (fun A a => i0 A (matrixInProof A a)) (fun Y ⟨y, τ, t, e⟩ => by
-        obtain ⟨T, t', e'⟩ := zilberPinkConjectureEqToL τ ⟨t.1, t⟩ Y (matrixInProof Y y) (by rw [gc τ ⟨t.1, t⟩, e, rtImpl])
+        obtain ⟨T, t', e'⟩ := argumentInProof_167 τ ⟨t.1, t⟩ Y (matrixInProof Y y) (by rw [gc τ ⟨t.1, t⟩, e, rtImpl])
         rw [gc T t', ← rtImpl] at e'
         exact ⟨(h.par Y (matrixInProof Y y)).1, T, t'.2, Matrix.map_injective ofReal_injective e'⟩)
       fun A a => derivationIff_6.1 (existsEqNegOfNatSmul _ (matrixInProof _ (mapMatrixIdentity_5 (Int.castRingHom ℚ) a)) (derivationIff_6.2 ⟨A, rfl⟩))
@@ -161,7 +161,7 @@ theorem existsMemPtsSubalgebra (M2 : CharZeroSymplecticGroupCondition) (Q : PbIm
     rw [mul_inv_cancel, subalgebraIffCast] at this
     simpa using Q.inj (this x))
   exact ⟨⟨a, a', e, mul_eq_one_comm.1 e⟩, h⟩
-theorem existsBaseVarSubalgebra (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (M : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (NumberFieldValuationCondition : DetMatrixCondition) (Q : PbImpl 𝔲 D ρ) {μ₀} (pt : ∀ μ, μ ∈ hermitianDomain D μ₀ ↔ ∃ T, RelativeInequalityAt ρ T μ)
+theorem existsBaseVarSubalgebra (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (M : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (NumberFieldValuationCondition : DetMatrixCondition) (Q : PbImpl 𝔲 D ρ) {μ₀} (pt : ∀ μ, μ ∈ hermitianDomain D μ₀ ↔ ∃ T, ComplexStructureMatches ρ T μ)
     {δ : memPts n} (h : ArithmeticActionCondition_2 D μ₀ (idealIdentity ℝ δ)) {z} (hz : idealIdentity ℚ δ *ᵥ D.w = D.w + (2 : ℚ) • zeroLocusGt z) : ∃ β, baseVarInProof β ∧ subalgebraInProof_9 ρ β δ.1 := by
   obtain ⟨l, hl⟩ := ρ.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 Q.inj)
   obtain ⟨φ, e⟩ : ∃ φ : matrixSymplecticGroup (g + r) ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ, ∀ x, φ (ρ x) = ρ (idealIdentity ℚ δ *ᵥ x) :=
@@ -195,7 +195,7 @@ theorem existsBaseVarSubalgebra (l1 : SiegelModularVarieties.coefficientNormImpl
     rw [c', e, mulVec_smul, map_smul, smul_inv_smul₀ i2Impl, show (idealIdentity ℝ δ).map ofReal = δ.1.map Int.cast by ext; simp, ← castInProof_22, castIdentity_11]
     rfl
 
-theorem intDerivationIff (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (M : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (NumberFieldValuationCondition : DetMatrixCondition) (pts : FamIsAlgClosedCondition) (subringCoefficientNormMap : ValuationSubringMvPolynomial_6) : SubringCharZeroCondition_4 := by
+theorem intDerivationIff (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (M : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (NumberFieldValuationCondition : DetMatrixCondition) (pts : FamIsAlgClosedCondition) (subringCoefficientNormMap : ValuationSubringMvPolynomial_6) : SubringCharZeroCondition_4 := by
   rintro n g r 𝔲 D ρ T₀ μ₀ Q h₀ Λ hΛ ⟨G, hG⟩
   choose! A hA using existsMemPtsSubalgebra M2 Q
   obtain ⟨w, vAddRingChar⟩ := (Q.int D.w).2 (derivationIff_6.1 (Q.w ▸ (subringIdentity_34 (one_mem _) evalEqZero_11).existsCharZeroIsAlgClosed))

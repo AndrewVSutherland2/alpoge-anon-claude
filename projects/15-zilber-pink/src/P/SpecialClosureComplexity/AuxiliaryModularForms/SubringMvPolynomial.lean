@@ -1,5 +1,5 @@
 import P.SpecialClosureComplexity.AuxiliaryModularForms.SmulLeftAddLeft
-import P.PureShimuraVarieties.HermitianSymmetricDomains.ScalarColumnImage
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
 import P.PureShimuraVarieties.AdelicGaloisAction.TransposeMulEquivFun
 
 set_option autoImplicit false

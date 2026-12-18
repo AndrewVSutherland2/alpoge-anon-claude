@@ -17,7 +17,7 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 namespace PUnitHundredTheory
@@ -293,4 +293,4 @@ theorem powBoundMax (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : 
     rw [e7Impl]
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

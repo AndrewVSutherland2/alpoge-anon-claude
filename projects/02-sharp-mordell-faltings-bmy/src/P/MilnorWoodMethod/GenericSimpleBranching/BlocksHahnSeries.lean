@@ -5,14 +5,14 @@ noncomputable section
 namespace Arithmetic.MilnorWood.MarkedCurves.CardNatAbsCondition
 
 open Set Filter Topology Metric
-open GenusImpl (small IsAdmissibleNotInPrimeCondition)
+open PointedCurveNormalForms (small IsAdmissibleNotInPrimeCondition)
 open FormsL2Norm (adjugateEqPerm aIdentity PosDefOrderCondition)
-open GenusImpl (small IsAdmissibleNotInPrimeCondition)
+open PointedCurveNormalForms (small IsAdmissibleNotInPrimeCondition)
 open FormsL2Norm (adjugateEqPerm aIdentity PosDefOrderCondition)
 
 namespace blocksInProof
 
-open GenusImpl (MvPolynomialPolynomialConstBallData IsAdmissibleSmallCondition IsAdmissibleCoeffCondition)
+open PointedCurveNormalForms (MvPolynomialPolynomialConstBallData IsAdmissibleSmallCondition IsAdmissibleCoeffCondition)
 open PointedCurveAlgebra (CardInjectiveSupportMonomialPrimes)
 open FormsL2Norm (SpaceContinuousOnCondition subringMembership)
 open scoped LaurentSeries Matrix
@@ -54,14 +54,14 @@ theorem powerSeriesExpand (extInProof_5 : CardInjectiveSupportMonomialPrimes) {g
   · rw [hk (-(q : ℤ)) (by simp at hq'; omega)]
     ring
 
-theorem subsemiringDepC (pderivInProof_11 : GenusImpl.CoeffConditionAlgEquivCondition) {g : ℕ} {C C' C'' : MvPolynomialPolynomialConstBallData ℂ g} {μ ν : ℂˣ}
+theorem subsemiringDepC (pderivInProof_11 : PointedCurveNormalForms.CoeffConditionAlgEquivCondition) {g : ℕ} {C C' C'' : MvPolynomialPolynomialConstBallData ℂ g} {μ ν : ℂˣ}
     {Φ Ψ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩} (h1 : C.subsemiringDep C' μ Φ) (h2 : C'.subsemiringDep C'' ν Ψ) :
     C.subsemiringDep C'' (μ * ν) (Φ.trans Ψ) := by
   refine ⟨(((pderivInProof_11 ℂ).2 μ).2 Φ h1.1).2.1 ν Ψ h2.1, ?_⟩
   rw [← h2.2, ← h1.2, Subalgebra.map_map]
   rfl
 
-theorem nEq (pderivInProof_11 : GenusImpl.CoeffConditionAlgEquivCondition) {g : ℕ} {C C' : MvPolynomialPolynomialConstBallData ℂ g} {μ : ℂˣ}
+theorem nEq (pderivInProof_11 : PointedCurveNormalForms.CoeffConditionAlgEquivCondition) {g : ℕ} {C C' : MvPolynomialPolynomialConstBallData ℂ g} {μ : ℂˣ}
     {Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩} (h1 : C.subsemiringDep C' μ Φ) : C'.subsemiringDep C μ⁻¹ Φ.symm := by
   refine ⟨(((pderivInProof_11 ℂ).2 μ).2 Φ h1.1).1, ?_⟩
   rw [← h1.2, Subalgebra.map_map]
@@ -92,7 +92,7 @@ theorem univIdentity_36 (hSubmoduleLeM : SpaceContinuousOnCondition) {g : ℕ} (
   simp only [Set.mem_range, Finset.mem_coe] at this
   simp [this]
 
-theorem hkHringEq (extInProof_5 : CardInjectiveSupportMonomialPrimes) (pderivInProof_11 : GenusImpl.CoeffConditionAlgEquivCondition) {g : ℕ} {C C' E : MvPolynomialPolynomialConstBallData ℂ g} {μ : ℂˣ}
+theorem hkHringEq (extInProof_5 : CardInjectiveSupportMonomialPrimes) (pderivInProof_11 : PointedCurveNormalForms.CoeffConditionAlgEquivCondition) {g : ℕ} {C C' E : MvPolynomialPolynomialConstBallData ℂ g} {μ : ℂˣ}
     {Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩} (hcoverAdm : C.IsAdmissibleImpl) (hCe : C.ValuationSubringMvPolynomial) (hiso : C.subsemiringDep C' μ Φ)
     (hVolumeBound : E.IsAdmissibleImpl) (hOneLeMul_5 : E.ValuationSubringMvPolynomial) (hring : E.ring = C'.ring) : E.cardLeDistBound = C.cardLeDistBound := by
   have hsub : C.cardLeDistBound ⊆ E.cardLeDistBound := by
@@ -208,7 +208,7 @@ theorem matrixNeZero_3 (extInProof_5 : CardInjectiveSupportMonomialPrimes) (hSub
   simpa [hinjImpl.eq_iff, eq_comm] using this
 
 
-theorem valuationIdentity_4 (extInProof_5 : CardInjectiveSupportMonomialPrimes) (hSubmoduleLeM : SpaceContinuousOnCondition) (pderivInProof_11 : GenusImpl.CoeffConditionAlgEquivCondition) (hIspan : IsAdmissibleSmallCondition)
+theorem valuationIdentity_4 (extInProof_5 : CardInjectiveSupportMonomialPrimes) (hSubmoduleLeM : SpaceContinuousOnCondition) (pderivInProof_11 : PointedCurveNormalForms.CoeffConditionAlgEquivCondition) (hIspan : IsAdmissibleSmallCondition)
     (hAlgebraMapIdentity_8 : IsAdmissibleCoeffCondition) {g : ℕ} {C C' : MvPolynomialPolynomialConstBallData ℂ g} {μ : ℂˣ} {Φ : ℂ⸨X⸩ ≃ₐ[ℂ] ℂ⸨X⸩}
     (hcoverAdm : C.IsAdmissibleImpl) (hCe : C.ValuationSubringMvPolynomial) (hiso : C.subsemiringDep C' μ Φ) (isAdmissibleInProof_14 : C'.IsAdmissibleImpl)
     (q morMvPolynomialGt : Fin g → ℕ) (G : Finset ℕ) (hq : aIdentity C' = q) (hp : aIdentity C = morMvPolynomialGt) (logSc : C.cardLeDistBound = G) :
@@ -417,7 +417,7 @@ theorem rangeEqIdeal (e : DegreeMvPolynomialCondition) : MvPolynomialTotalDegree
   obtain ⟨ε₁, hε₁, hsub⟩ := Metric.mem_nhdsWithin_iff.1 logHeightLeFinrank
   set ε := min ε₁ (r / 2) with univErase_21
   have hε : 0 < ε := lt_min hε₁ (by linarith)
-  have hptImpl : ∀ s : ℂ, s ∈ ball (0 : ℂ) ε → s ≠ 0 → (M s).IsFormImpl (M 0).cardLeDistBound ∧
+  have hptImpl : ∀ s : ℂ, s ∈ ball (0 : ℂ) ε → s ≠ 0 → (M s).IsNormalForm (M 0).cardLeDistBound ∧
       ∃ Φ, (M s).subsemiringDep (M' s) (μ s) Φ :=
     fun s hs hs0 => hsub ⟨ball_subset_ball (min_le_left _ _) hs, hs0⟩
   have hCardEqLeTrans : ∀ s ∈ ball (0 : ℂ) ε, s ∈ ball (0 : ℂ) r := fun s hs =>

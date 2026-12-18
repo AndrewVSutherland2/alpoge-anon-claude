@@ -24,7 +24,7 @@ theorem matrixLeSqrt_4 : ∀ (ce c : ℕ)  (Θ B x : ℝ) (w : PairMemDomUpperDa
       neZeroSubring em, submoduleInProof_46 s.y ≤ 3 * Real.sqrt ((m + 1) * Fintype.card σ) := by
   intro ce c Θ B x w sc h η n m r σ _ _ N' eq eq₂ q₃ _ k₀ a b D R o e U δ δ₁ subringInProof_5 neZeroSubring em ν H s
   have coefficientNormInProof : 1 ≤ sc.T := (one_le_pow₀ (by linarith [H.step.ge] : (1 : ℝ) ≤ Θ)).trans H.step.pow_le
-  have hh : 0 < h := lt_of_lt_of_le (pow_pos (by linarith) c) H.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh : 0 < h := lt_of_lt_of_le (pow_pos (by linarith) c) H.scales.hPowLeH
   have hmn : m ≤ sc.n := by
     have hm := H.natAbsLeSubgroup
     rw [← H.n_eq] at hm
@@ -45,10 +45,10 @@ theorem matrixLeSqrt_4 : ∀ (ce c : ℕ)  (Θ B x : ℝ) (w : PairMemDomUpperDa
       (fun α => ArtinLSeries.RampProfiles.PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.matrixInProof_404 (H.forAllData_2 α) _) hMinGt hgm _ h1
     have finrankEqProd := CeilToNatSelfLeToNatTheory.famLeCard coefficientNormInProof hh H.hValuePos_2 hOneBound_22 hmn
       (fun α => ArtinLSeries.RampProfiles.PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.matrixInProof_324 (H.forAllData_2 α) _) minInProof_12 hgr _ h2
-    have prodMulDistribHprod : radius ((FamImpl.box (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl) (FamImpl.productSubmodules fun α => (minInProof_12 α).toFamImpl)).Y X) ≤
+    have prodMulDistribHprod : radius ((FamImpl.box (FamImpl.pi fun α => (hMinGt α).toFamImpl) (FamImpl.pi fun α => (minInProof_12 α).toFamImpl)).Y X) ≤
         Real.sqrt ((m + 1) * Fintype.card σ) + Real.sqrt ((m + 1) * Fintype.card σ) := by
-      have hb := RadialMetricAction.distBound ((FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl).Y fun o => (X o).1)
-        ((FamImpl.productSubmodules fun α => (minInProof_12 α).toFamImpl).Y fun o => (X o).2) 0 0
+      have hb := RadialMetricAction.distBound ((FamImpl.pi fun α => (hMinGt α).toFamImpl).Y fun o => (X o).1)
+        ((FamImpl.pi fun α => (minInProof_12 α).toFamImpl).Y fun o => (X o).2) 0 0
       rw [RadialMetricAction.boxEqTop] at hb
       exact hb.trans (add_le_add ((le_abs_self _).trans (Real.abs_le_sqrt nm))
         ((le_abs_self _).trans (Real.abs_le_sqrt finrankEqProd)))
@@ -61,11 +61,11 @@ theorem matrixLeSqrt_4 : ∀ (ce c : ℕ)  (Θ B x : ℝ) (w : PairMemDomUpperDa
             mul_le_mul_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
         _ ≤ _ := by rw [one_mul]; exact hsq
     have htriImpl := dist_triangle (s.y.Y X)
-      ((FamImpl.box (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl) (FamImpl.productSubmodules fun α => (minInProof_12 α).toFamImpl)).Y X) 0
+      ((FamImpl.box (FamImpl.pi fun α => (hMinGt α).toFamImpl) (FamImpl.pi fun α => (minInProof_12 α).toFamImpl)).Y X) 0
     change radius (s.y.Y X) ≤ _
     have hn : radius (s.y.Y X) = dist (s.y.Y X) 0 := rfl
-    have hn' : radius ((FamImpl.box (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl) (FamImpl.productSubmodules fun α => (minInProof_12 α).toFamImpl)).Y X) =
-        dist ((FamImpl.box (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl) (FamImpl.productSubmodules fun α => (minInProof_12 α).toFamImpl)).Y X) 0 := rfl
+    have hn' : radius ((FamImpl.box (FamImpl.pi fun α => (hMinGt α).toFamImpl) (FamImpl.pi fun α => (minInProof_12 α).toFamImpl)).Y X) =
+        dist ((FamImpl.box (FamImpl.pi fun α => (hMinGt α).toFamImpl) (FamImpl.pi fun α => (minInProof_12 α).toFamImpl)).Y X) 0 := rfl
     linarith
   · exact hpos
 

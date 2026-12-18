@@ -1,6 +1,6 @@
 import P.PureShimuraVarieties.LieLattices.AtTopIsCompact
 import P.PureShimuraVarieties.LieLattices.BallX
-import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.ProductSubmodules
+import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.Pi
 
 set_option autoImplicit false
 noncomputable section

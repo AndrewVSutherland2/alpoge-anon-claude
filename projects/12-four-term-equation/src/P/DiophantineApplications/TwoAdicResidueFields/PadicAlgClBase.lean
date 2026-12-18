@@ -8,7 +8,7 @@ noncomputable section
 
 namespace Arithmetic.TwoAdicEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 
 namespace padicAlgCl_5
@@ -172,7 +172,7 @@ theorem baseInProof_9 (hF : PairSpaceCondition D) {base base' : Set F} (hb : bas
     rw [map_inv₀, dEqOne (hplImpl b hb) hg0 ((hP b hb).2 g (hb' hg)), inv_one]
   · exact hF.reg _ (hplImpl b hb) g (hg b hb)
   · rw [(N.mvPolynomialEqLam e).2.1]
-    exact (A.H (N.src e).1).fueterPolyaConjectureStatement _ b g (hP b hb).1 (hg b hb)
+    exact (A.H (N.src e).1).map_le_one _ b g (hP b hb).1 (hg b hb)
 where hb' {g : F} (hg : g ∈ base) : g ∈ base' := hb hg
 
 end

@@ -161,7 +161,7 @@ lemma submoduleIdentity_111 (h : ∀ s x, ψ s x = ∑ θ, ∏ side, A row s sid
       (fun i => finrankLeMinpoly (RowSubmoduleCondition row c st) (j, i)) (Sum.elim (x v) (inlMemCone cl x θ v))]
     exact prod_congr rfl fun j _ => by split_ifs with hj <;> simp [submoduleInProof_262, hj]
 
-lemma mulIdentityRow (hA : ∀ s side, 𝓦.RelativeInequalityAt _ (A row s side))
+lemma mulIdentityRow (hA : ∀ s side, 𝓦.Mem _ (A row s side))
     (h : ∀ s x, ψ s x = ∑ θ, ∏ side, A row s side (Sum.elim (fun p => x (condSide row side p.1) p.2) θ))
     (hc : 8 * c ≤ z) (cl : Fin 4 → ℕ → Λ) (st : Fin z → Bool ⊕ Bool) (ok : Prop) :
     RelativeInequalityAtFinrankCondition (U := Bool × Fin z) (52 * c + 4) (mulIdentity_50 ψ c cl st ok) (CondSideRowCondition row c (subgroupEquivEval (RowSubmoduleCondition row c st)) cl)

@@ -65,13 +65,13 @@ theorem zXCondition_4 {s : ℝ} {t t' : mvPolynomialMatrix B} {u u' : mvPolynomi
   (Relation.ReflTransGen.lift (integralIdentityIdentity_2 s t' · k)
     (fun _ _ hs => shiftUncurry (.reflImpl t') (mvPolynomialMatrix.locIff.1 hs).2 k) _ _ h')
 
-theorem comapSubmoduleIdentity_10 (s : ℝ) (t : mvPolynomialMatrix B) (u : mvPolynomialMatrix A) (φ : B' → B) (ψ : A' → A)
+theorem comapIdentity_10 (s : ℝ) (t : mvPolynomialMatrix B) (u : mvPolynomialMatrix A) (φ : B' → B) (ψ : A' → A)
     {k' : B' → A' → ℚ} {k : B → A → ℚ}
     (h : ∀ f : B → A → ℚ, ∑ β, ∑ α, k' β α * f (φ β) (ψ α) = ∑ β, ∑ α, k β α * f β α) :
-    integralIdentityIdentity_2 s (t.comapSubmodule φ) (u.comapSubmodule ψ) k' = integralIdentityIdentity_2 s t u k := by
+    integralIdentityIdentity_2 s (t.comap φ) (u.comap ψ) k' = integralIdentityIdentity_2 s t u k := by
   show (integralIdentityIdentity_2 s t u k).evalIffShift _ = (integralIdentityIdentity_2 s t u k).evalIffShift (integralIdentityIdentity_2 s t u k).T
   congr 1; funext z
-  simpa only [integralIdentityIdentity_2, mvPolynomialMatrix.comapSubmodule, mul_assoc] using
+  simpa only [integralIdentityIdentity_2, mvPolynomialMatrix.comap, mul_assoc] using
     h fun β α => t.T β (fun l => z (.inl l)) * u.T α fun l => z (.inr l)
 
 theorem aevalIdentityIdentity_82 (s : ℝ) (t : mvPolynomialMatrix B) (u : mvPolynomialMatrix A) (k : B → A → ℚ) :

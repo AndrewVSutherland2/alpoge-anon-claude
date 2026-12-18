@@ -1,5 +1,5 @@
 module
-public import P.ThetaNullHeights.SiegelMatrices.ComapSubmodule
+public import P.ThetaNullHeights.SiegelMatrices.Comap
 public import Mathlib.RingTheory.Kaehler.Basic
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 

@@ -27,7 +27,7 @@ theorem integralBoundLeSpan_2 (h : SubringCoeffCondition R U) : integralBound U 
 
 theorem integralBoundBound_3 {V : CoeffConstantZeroCondition D.n} (h : U ≤ V) : integralBound U ≤ integralBound V := integralBoundLeLinearMap.2 fun _ m => integralBoundIff.2 (h m)
 
-theorem aevalNeIdeal (r : SubmoduleCenCondition_2 F) (sl : submoduleInProof_25 R D.L) (b : matrixInProof_3.ContainsSpecialLinearImpl D c 𝔱) (ssImpl : SubringCoeffCondition R 𝔱) {x : MatrixMvPolynomialCondition D.n ℂ} (n : x ∉ integralBound 𝔱)
+theorem aevalNeIdeal (r : SubmoduleCenCondition_2 F) (sl : submoduleInProof_25 R D.L) (b : matrixInProof_3.IsAdaptedMaximalAbelian D c 𝔱) (ssImpl : SubringCoeffCondition R 𝔱) {x : MatrixMvPolynomialCondition D.n ℂ} (n : x ∉ integralBound 𝔱)
     (e : ∀ h ∈ integralBound 𝔱, ∃ l : ℂ, ad D.L ℂ h *ᵥ x = l • x) : ∃ s : ℂ, s ≠ 0 ∧ submoduleInProof_32 (F R) (s • x) := by
   choose! l hl using e
   exact (r D R 𝔱 c (fun t => l (idealEqFinrank t)) x ⊤ sl b.1 (cenIdentity_2 b.2.1) ssImpl n fun t m =>

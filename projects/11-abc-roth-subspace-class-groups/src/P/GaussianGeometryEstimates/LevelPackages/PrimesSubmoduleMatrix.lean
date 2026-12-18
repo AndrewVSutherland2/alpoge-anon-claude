@@ -119,8 +119,8 @@ structure ValuationCondition_4 (R : DepSubmoduleDisjointSpanDepData K dep τ) (q
         (v (zModGtSub K dep β (i + 1)) + ((q : ℕ) : ℤ) ^ m * v (zModGtSub K dep β i)))
       (K.π / (K.Q : ℝ) ^ 20) (m * K.logFinrank_3 59)
 
-def DepSubmoduleDisjointSpanDepData.ScalarColumnImageLevelCondition (R : DepSubmoduleDisjointSpanDepData K dep τ) (q : Nat.Primes) (ω : ι → ℝ≥0) : Prop :=
-  A.scalarColumnImage q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ K.level.η
+def DepSubmoduleDisjointSpanDepData.LocalBoxSumDefectLevelCondition (R : DepSubmoduleDisjointSpanDepData K dep τ) (q : Nat.Primes) (ω : ι → ℝ≥0) : Prop :=
+  A.localBoxSumDefect q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ K.level.η
 
 def DepSubmoduleDisjointSpanDepData.UnivDepCondition (R : DepSubmoduleDisjointSpanDepData K dep τ) (q : Nat.Primes) (m : ℕ) : Prop :=
   SubgroupEquivDistCondition R.Z (R.iffLinearIndependentSubmodule q m) (univInProof K dep τ (((q : ℕ) : ℤ) ^ m)) (K.π / 4)

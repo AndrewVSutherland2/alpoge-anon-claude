@@ -12,7 +12,7 @@ namespace LtAddOneIffLogHeightSwapTheory
 
 open MvPolynomial NumberField Height Module
 
-def valueImpl (P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c : ℝ) : ℝ :=
+def heightConstant (P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c : ℝ) : ℝ :=
   let EncArrTopEncData := IsOpenIsConnectedCondition + B * W₁
   let CastCharZeroIntegerData := l + EncArrTopEncData * δ
   let C₁ := (P + B + 1) * (Δ + d + 1) + 1
@@ -29,8 +29,8 @@ def computableInProof_55 (P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c : 
     (2 * C₂ + B + 1 + 2 * k * C₁ + 2 * k + CastCharZeroIntegerData) + Z * (c * (2 * C₂ + B + 1) + Δ + B + 2)
 
 lemma valueIdentity_67 (P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c : ℕ) :
-    ((computableInProof_55 P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c : ℕ) : ℝ) = valueImpl P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c := by
-  simp only [computableInProof_55, valueImpl]
+    ((computableInProof_55 P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c : ℕ) : ℝ) = heightConstant P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c := by
+  simp only [computableInProof_55, heightConstant]
   push_cast
   ring
 
@@ -39,7 +39,7 @@ lemma valueBound_2 {P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c P' B' Z'
     (hAlgebraMapNeZero : 0 ≤ l) (hValueNonneg : 0 ≤ δ) (hd0Impl : 0 ≤ d) (hValueNonneg_26 : 0 ≤ Δ) (hc0 : 0 ≤ c)
     (hP : P ≤ P') (hB : B ≤ B') (hZImpl : Z ≤ Z') (hL : IsOpenIsConnectedCondition ≤ valueBound_3) (hW : W₁ ≤ W₁') (hk : k ≤ k')
     (hl : l ≤ l') (hδ : δ ≤ δ') (hd : d ≤ d') (hΔ : Δ ≤ Δ') (hc : c ≤ c') :
-    valueImpl P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c ≤ valueImpl P' B' Z' valueBound_3 W₁' k' l' δ' d' Δ' c' := by
+    heightConstant P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c ≤ heightConstant P' B' Z' valueBound_3 W₁' k' l' δ' d' Δ' c' := by
   have hCoeffNePowNeZero : 0 ≤ P' := hP0.trans hP
   have hB0' : 0 ≤ B' := hB0.trans hB
   have hZNeNe : 0 ≤ Z' := hZ0.trans hZImpl
@@ -51,7 +51,7 @@ lemma valueBound_2 {P B Z IsOpenIsConnectedCondition W₁ k l δ d Δ c P' B' Z'
   have hAlgebraMapNeIsFractionRing : 0 ≤ d' := hd0Impl.trans hd
   have hAlgebraMapNeMapNeZero_10 : 0 ≤ Δ' := hValueNonneg_26.trans hΔ
   have hCoeffEqPosOfNeZero : 0 ≤ c' := hc0.trans hc
-  simp only [valueImpl]
+  simp only [heightConstant]
   gcongr
 
 lemma supportLeTotalDegree {σ : Type} [Fintype σ] (p : MvPolynomial σ ℤ) :
@@ -96,7 +96,7 @@ lemma supportLePow_8 (𝒞 : Cone) {N : ℕ} (hs : 𝒞.CardEqnCondition N) :
         gcongr
 
 def valueLog (𝒞 : Cone) (P B Z IsOpenIsConnectedCondition InlPolynomialCondition d K : ℕ) : ℝ :=
-  valueImpl P B Z IsOpenIsConnectedCondition (1 + ∑ j, (𝒞.wt j : ℝ)) 𝒞.k₁
+  heightConstant P B Z IsOpenIsConnectedCondition (1 + ∑ j, (𝒞.wt j : ℝ)) 𝒞.k₁
     (Real.log (∑ f, ∑ e ∈ (𝒞.W f).support, |((𝒞.W f).coeff e : ℝ)| + 1))
     (∑ f, (𝒞.W f).totalDegree : ℕ) d (d * (K + InlPolynomialCondition)) (Fintype.card 𝒞.Φ)
 

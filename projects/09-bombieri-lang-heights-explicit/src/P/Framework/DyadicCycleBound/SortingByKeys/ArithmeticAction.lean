@@ -4,7 +4,7 @@ public import P.Framework.DyadicCycleBound.SparseCompaction.InlElimInl
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.Routing
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -29,10 +29,10 @@ def SubalgebraCondition_6 (c : ℕ) : Prop := ∀ (J subalgebraInProof_15 Kv : T
         ∀ s v, x (.inr (.inr (true, s, v))) = existsMatrixFull (fun _ => 1) (μ fun p => x (.inl p))
           (fun a => x (.inr (.inr (false, a, v)))) (some s))
 
-def arithmeticActionImpl (γ : Fin b → F) (t : Option (Fin b)) : F := t.elim 1 γ
+def optionElimOne (γ : Fin b → F) (t : Option (Fin b)) : F := t.elim 1 γ
 
-lemma arithmeticActionIff_5 {r : Option (Fin b) → F} {γ : Fin b → F} : r = arithmeticActionImpl γ ↔ r none = 1 ∧ ∀ t, r (some t) = γ t := by
-  simp [funext_iff, Option.forall, arithmeticActionImpl]
+lemma arithmeticActionIff_5 {r : Option (Fin b) → F} {γ : Fin b → F} : r = optionElimOne γ ↔ r none = 1 ∧ ∀ t, r (some t) = γ t := by
+  simp [funext_iff, Option.forall, optionElimOne]
 
 def distBound_5 (p : J → Prop) : ℕ := #{a | p a}
 lemma distBoundIdentity_9 (p : J → Prop) [DecidablePred p] : #{a | p a} = distBound_5 p := by unfold distBound_5; congr
@@ -77,7 +77,7 @@ structure MatrixAlgCondition {J' : Type} (k c : J → Option (Fin b) → F) (φ 
   key : ∀ a s, φ a = some (.inl s) → c a = k s ∧ c a none = 1
 
 def DistBoundArithmeticActionCondition (B q : ℕ) (k c : J → Option (Fin b) → F) : Prop := (∀ a, c a none = 1 → normedFieldEqNorm (fun t => c a (some t)) < B) ∧
-  ∀ γ, normedFieldEqNorm γ < B → q * distBound_5 (c · = arithmeticActionImpl γ) ≤ q * distBound_5 (k · = arithmeticActionImpl γ) + card J
+  ∀ γ, normedFieldEqNorm γ < B → q * distBound_5 (c · = optionElimOne γ) ≤ q * distBound_5 (k · = optionElimOne γ) + card J
 
 def SubmoduleValuationConditionCondition_2 {J' : Type} (Kv : Type) (s : ℕ) (ValuationCondition : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop)
     (φ : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → J → Option (J ⊕ J')) : Prop :=
@@ -134,11 +134,11 @@ theorem dataAt {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, ∀ (J Kv
   · refine a4Impl _ (card_le_univ _) ?_
     rw [wt, distBoundIdentity_9]
     refine distBoundLeMul _ (fun a t => c a (some t)) (fun a e => h1 a (pIff.1 e).1) fun γ hγ => ?_
-    have e1 := Nat.mul_le_mul_left q (distBoundIdentity_28 c k (μ' k c) (fun a s e => (hkeyImpl _ _ _ _ e).1) (arithmeticActionImpl γ))
+    have e1 := Nat.mul_le_mul_left q (distBoundIdentity_28 c k (μ' k c) (fun a s e => (hkeyImpl _ _ _ _ e).1) (optionElimOne γ))
     have e2 := h2 γ hγ
     have e3Impl := hAbsLeIdentity_4 (fun p => cond p.1 (k p.2.1 p.2.2) (c p.2.1 p.2.2)) γ
     simp only [distBoundIdentity_9, Bool.cond_true, Bool.cond_false, ← and_assoc, ← arithmeticActionIff_5] at e3Impl
-    have e4 : (fun a => l k c a = 1 ∧ (fun t => c a (some t)) = γ) = fun a => c a = arithmeticActionImpl γ ∧ μ' k c a = none := by
+    have e4 : (fun a => l k c a = 1 ∧ (fun t => c a (some t)) = γ) = fun a => c a = optionElimOne γ ∧ μ' k c a = none := by
       ext a; simp only [l, pIff, arithmeticActionIff_5, funext_iff (g := γ)]; tauto
     rw [e4]
     simp only [μ', mul_add] at e1 ⊢
@@ -190,4 +190,4 @@ theorem dataAt {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, ∀ (J Kv
     nlinarith [Nat.zero_le (c₂ * q ^ 2 * card J * w)]
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.PlaceImpl
+end ArithmeticProofFramework.DyadicCycleBound.Routing

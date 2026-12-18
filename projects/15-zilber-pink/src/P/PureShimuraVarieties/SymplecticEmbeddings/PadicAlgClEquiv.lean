@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.SemiconjByUnitsInvSymmLeft
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix BinaryPolynomialImpl Polynomial
+open Matrix MatrixLieAlgebras Polynomial
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 variable {D : Dt} {g : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ} {τ : Pt g} {i : matrixSymplecticGroup g ℚ}
   {c c₁ c₂ c₃ : numberFieldHeight y U ρ i}
@@ -91,7 +91,7 @@ theorem subfieldSubring_3 (relativeInequalityAtMono : IsOfFinOrderExpCondition) 
   rw [← hα c₁ x m, ← hα c₂ x m]
   exact (iffDerivationCastMatrix _ _ _ _ _).2 ((n2Impl _ (Subtype.property _)).symm.trans (by rw [hF, AlgEquiv.symm_apply_apply]))⟩
 
-theorem padicAlgClEquiv (l1 : SiegelModularVarieties.coefficientNormImpl) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) (relativeInequalityAtMono : IsOfFinOrderExpCondition) : ContainsSpecialLinearCardCondition_2 := fun D g => by
+theorem padicAlgClEquiv (l1 : SiegelModularVarieties.ComplexStructureFacts) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) (relativeInequalityAtMono : IsOfFinOrderExpCondition) : ContainsSpecialLinearCardCondition_2 := fun D g => by
   classical
   obtain ⟨a, h1⟩ := subfieldSubring_3 relativeInequalityAtMono D g
   refine ⟨a * ((2 + 1) ^ Fintype.card (idealMvPowerSeries_2 g) ^ 2 + 1), fun y U ρ τ i h => ?_⟩

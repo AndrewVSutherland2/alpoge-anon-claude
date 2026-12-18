@@ -1,6 +1,6 @@
 module
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SaturatedFamily
-import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TendstoCofinite
+import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapEqBot3
 
 @[expose] public section
 
@@ -20,7 +20,7 @@ private theorem leISupSubLe (p : K × K) (e : ℕ) : (𝔟.b e).map (monomialRow
   le_iSup (fun e => (𝔟.b e).map (monomialRow p e)) e
 theorem satAddSubCancelRight {p : K × K} (hp : p ≠ 0) (e : ℕ) :
     FiniteMassSubmoduleSystem.rank (M := M) ((𝔟.b (e + 1)).map (monomialRow p (e + 1))) = FiniteMassSubmoduleSystem.rank (𝔟.b (e + 1)) - FiniteMassSubmoduleSystem.rank (𝔟.b e) := by
-  have h := ValCastSuccValSuccTheory.comapSubmoduleEq (M := M) hp (𝔟.b (e + 1))
+  have h := ValCastSuccValSuccTheory.comapEq (M := M) hp (𝔟.b (e + 1))
   rw [𝔟.sat _ _ e (ValCastSuccValSuccTheory.valueNeZero_37 hp)] at h
   linarith
 theorem depMemFinsupp_2 {p : K × K} (hp : p ≠ 0) : Monotone fun e => (𝔟.b e).map (monomialRow p e) :=
@@ -193,7 +193,7 @@ theorem drop (h : 𝔟.HasFiniteDegree) (h' : limInProof_3.HasFiniteDegree) (T :
   have h1 := hL e _ rfl (𝔟.b (e + T.card) ⊔ limInProof_3.b (e + T.card))
   have h2 : FiniteMassSubmoduleSystem.rank ((𝔟.b (e + T.card) ⊔ limInProof_3.b (e + T.card)).comap (polyMulMatrix q e (e + T.card))) ≤
       FiniteMassSubmoduleSystem.rank ((𝔟.algebraicIndependentAlgebraic limInProof_3).b e) :=
-    matrixMemAdjoin (ValCastSuccValSuccTheory.comapSubmoduleBound_2 (a := fun e => 𝔟.b e ⊔ limInProof_3.b e) (e := e)
+    matrixMemAdjoin (ValCastSuccValSuccTheory.comapBound_2 (a := fun e => 𝔟.b e ⊔ limInProof_3.b e) (e := e)
             (e' := e + T.card) hq rfl)
   have h3 := Finset.sum_le_sum fun s (_ : s ∈ T) => addSubCancelRightSubmoduleSystem 𝔟 limInProof_3 (valueNeZero_4 s) (e + T.card)
   have := eqSubOfAddEq 𝔟 limInProof_3 (e + T.card)

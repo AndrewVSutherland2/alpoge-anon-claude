@@ -5,7 +5,7 @@ noncomputable section
 namespace DynamicalSetting
 open MvPolynomial Filter Topology
 
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {k : Type} [Field k] {ι : Type}
 
 def Closed (U Z : Set (ι → k)) : Prop := ∃ T : Set (MvPolynomial ι k), Z = {x ∈ U | ∀ A ∈ T, eval x A = 0}
@@ -16,7 +16,7 @@ def MvPolynomialEvalCondition_8 (P Z : Set (ι → k)) : Prop :=
   ∀ A : MvPolynomial ι k, (∀ x ∈ P ∩ Z, eval x A = 0) → ∀ x ∈ Z, eval x A = 0
 def dim (Z : Set (ι → k)) : ℕ :=
   sSup {n | ∃ c : Fin n → ι, ∀ A : MvPolynomial (Fin n) k, (∀ x ∈ Z, eval (x ∘ c) A = 0) → A = 0}
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 
 structure MvPolynomialIsHomogeneousAlgebraic (k : Type) [Field k] (N d : ℕ) where
   F : Fin (N + 1) → MvPolynomial (Fin (N + 1)) k
@@ -36,7 +36,7 @@ def IrredElimCondition (Γ : Set (Fin (N + 1) ⊕ Fin (M + 1) → k)) : Prop :=
   Irred (mvPolynomialLeCard k N M) Γ ∧ ∀ p ∈ Γ, ∀ a b : k, a ≠ 0 → b ≠ 0 → Sum.elim (a • (p ∘ Sum.inl)) (b • (p ∘ Sum.inr)) ∈ Γ
 end dyn
 
-structure HomogeneousImpl {M D : ℕ} (θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D) (B : Set (Fin (M + 1) → ℂ)) where
+structure GroupUniformization {M D : ℕ} (θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D) (B : Set (Fin (M + 1) → ℂ)) where
   g : ℕ
   t : ℕ
   basis : Module.Basis (Fin (2 * g)) ℝ (Fin g → ℂ)
@@ -55,14 +55,14 @@ structure HomogeneousImpl {M D : ℕ} (θ : MvPolynomialIsHomogeneousAlgebraic �
   dense : MvPolynomialEvalCondition_8 {x | ∃ p, ∃ c : ℂ, x = c • Φ p} B
   dim_eq : dim B = g + t + 1
 
-def HomogeneousImpl.TorsionImpl {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : HomogeneousImpl θ B)
+def GroupUniformization.TorsionImpl {M D : ℕ} {θ : MvPolynomialIsHomogeneousAlgebraic ℂ M D} {B : Set (Fin (M + 1) → ℂ)} (H : GroupUniformization θ B)
     (S : Set (Fin (M + 1) → ℂ)) : Prop :=
   ∃ (p₀ : (Fin H.g → ℂ) × (Fin H.t → ℂ)) (L : Submodule ℂ ((Fin H.g → ℂ) × (Fin H.t → ℂ))),
     H.Φ p₀ ∈ θ.cardLeFinrank ∧ IrredInlCondition S ∧ (∀ v ∈ L, H.Φ (p₀ + v) ∈ S) ∧
     MvPolynomialEvalCondition_8 {x | ∃ v ∈ L, ∃ c : ℂ, x = c • H.Φ (p₀ + v)} S ∧ dim S = Module.finrank ℂ L + 1
 
 def HomogeneousTorsionCondition {N d : ℕ} (f : MvPolynomialIsHomogeneousAlgebraic ℂ N d) (Y : Set (Fin (N + 1) → ℂ)) : Prop :=
-  ∃ (n j M : ℕ) (θ : MvPolynomialIsHomogeneousAlgebraic ℂ M (d ^ j)) (B S : Set (Fin (M + 1) → ℂ)) (H : HomogeneousImpl θ B)
+  ∃ (n j M : ℕ) (θ : MvPolynomialIsHomogeneousAlgebraic ℂ M (d ^ j)) (B S : Set (Fin (M + 1) → ℂ)) (H : GroupUniformization θ B)
     (Γ Z : Set (Fin (N + 1) ⊕ Fin (M + 1) → ℂ)),
     1 ≤ j ∧ H.TorsionImpl S ∧ IrredElimCondition Γ ∧
     (∀ p ∈ Γ, Sum.elim (f.eNNRealIdentity^[j] (p ∘ Sum.inl)) (θ.eNNRealIdentity (p ∘ Sum.inr)) ∈ Γ) ∧

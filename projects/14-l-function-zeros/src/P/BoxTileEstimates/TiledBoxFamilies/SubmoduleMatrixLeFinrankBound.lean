@@ -85,9 +85,9 @@ theorem submoduleMatrixLeFinrankBound (c₁ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ
           (Function.Injective fun v => ((ν v : ℤ) : AlgebraicClosureZMod P)) → (∀ v, (((s - ν v : ℤ)) : AlgebraicClosureZMod P) ≠ 0) →
           ∀ z : OnePoint (AlgebraicClosureZMod P) → (w.A.res P).M.F,
             (∀ v, z (((ν v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) =
-              σ' • (w.coneImpl P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω +
+              σ' • (w.localDigitFiltration P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω +
                   ((ν v : ℤ) : ZMod ((P : ℕ) ^ sc.n)) * E (e.lo ()) ω) ⊞₂
-                w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ())))) →
+                w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ())))) →
             dist (w.A.reduceFiltration P ((aevalEqAlgebraMap hν (s, 1) σ' R fun v =>
                 famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν v)).Y B))
               (((k : ℝ≥0) * σ')⁻¹ • frobeniusLimit (P : ℕ)
@@ -176,10 +176,10 @@ theorem submoduleMatrixLeFinrankBound (c₁ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ
       rw [h, sub_self]
     have hmainImpl := hP1 hinj ((s : ℤ) : AlgebraicClosureZMod P) hsn (by simp) _ z hz
     have hvImpl : ∀ v, dist (w.A.reduceFiltration P ((famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ν v)).Y B))
-          (w.coneImpl P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
-            E (e.lo ()) ω) ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ()))) +
-          |(w.coneImpl P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
-            E (e.lo ()) ω) ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ()))).firstMoment| ≤ 2 * o := by
+          (w.localDigitFiltration P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
+            E (e.lo ()) ω) ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ()))) +
+          |(w.localDigitFiltration P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
+            E (e.lo ()) ω) ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ()))).firstMoment| ≤ 2 * o := by
       intro v
       obtain ⟨h1, h2⟩ := hP2 v (Finset.mem_univ _) E hE
       linarith

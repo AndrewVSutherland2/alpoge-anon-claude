@@ -21,7 +21,7 @@ theorem existsSmoothCurveEmbedding (hS : Scheme.CMFieldPropertiesCentreSmoothCur
   have _ : IsScalarTower E C.field K := IsScalarTower.of_algebraMap_eq fun a => (hj.1 a).symm
   have _ : Algebra.IsAlgebraic ℚ AlgebraicClosureCarrier := AlgebraicClosure.isAlgebraic ℚ
   have _ : Algebra.IsAlgebraic E AlgebraicClosureCarrier := Algebra.IsAlgebraic.tower_top (K := ℚ) E
-  have hfunImpl : SmoothCurve.IsFunctionFieldImpl E C.field := (hS.uniformMordellCountSharpEqRoot E C).1
+  have hfunImpl : SmoothCurve.IsFunctionFieldImpl E C.field := (hS.functionFieldGenusAndPoints E C).1
   obtain ⟨hpushImpl, -, -⟩ := hS.fieldInProof E C.field AlgebraicClosureCarrier K hfunImpl inferInstance hj.2
   have _ := hpushImpl
   let _ : Algebra E ℂ := (σ.comp (algebraMap E AlgebraicClosureCarrier)).toAlgebra

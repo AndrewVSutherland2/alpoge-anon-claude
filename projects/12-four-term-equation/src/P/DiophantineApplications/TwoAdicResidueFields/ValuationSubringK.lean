@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.MapEqOfSubLtAll
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven TwoAdicEighthPowers
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven TwoAdicEighthPowers
 
 variable {K F : Type} [Field K] [Field F] [CharZero F] [Algebra K F] {D E : Derivation K F F} {S : DualNumberInProof 2 K F D}
   {u θ η : Fin 4 → F} {q : S.Dir → F → F}

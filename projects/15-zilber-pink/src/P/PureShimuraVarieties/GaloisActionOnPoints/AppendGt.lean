@@ -34,12 +34,12 @@ import P.PureShimuraVarieties.GaloisActionOnPoints.AdjoinRootCharpoly
 import P.PureShimuraVarieties.GaloisActionOnPoints.Shift
 import P.PureShimuraVarieties.GaloisActionOnPoints.CenterInvariant3
 import P.PureShimuraVarieties.GaloisActionOnPoints.LaurentSeries
-import P.PureShimuraVarieties.GaloisActionOnPoints.StatementEqProofType
+import P.PureShimuraVarieties.GaloisActionOnPoints.JOfSameSigmaAndPoints
 set_option autoImplicit false
 namespace PureShimura.GaloisActionOnPoints
 
 theorem powIdentitySubringCondition (_ : SiegelModularVarieties.F.SubfieldCountableCondition) (_ : SiegelModularVarieties.F.SubfieldCountableCondition_2) (_ : SiegelModularVarieties.F.colIdentityMemValuationSubring) (_ : SiegelModularVarieties.F.submoduleMatrix_9) (_ : SiegelModularVarieties.matrixInProof_59) (_ : SiegelModularVarieties.NumberFieldIndepConditionCondition) (_ : SiegelModularVarieties.NumberFieldFinrankCondition_7) (_ : Lie.PtsBijOnCondition) (_ : Lie.TailGtPolynomialCondition)
-    (_ : N.EqvSymCondition) (_ : N.SubfieldCountableCondition) (_ : N.NumberFieldSubmoduleCondition) (_ : F.CanonicalHeightsImpl) (_ : F.LieSubmoduleCondition) (_ : F.LieValuationPrimesCondition) (_ : F.LieClosureCondition) (_ : F.C2Impl) (_ : F.IsCompactRelBoundCondition) (_ : AutomorphicForms.BasisAevalIdentityCondition) (_ : AutomorphicForms.SubalgebraCastGtCondition)
+    (_ : N.EqvSymCondition) (_ : N.SubfieldCountableCondition) (_ : N.NumberFieldSubmoduleCondition) (_ : F.MemCongruenceSubgroupIff) (_ : F.LieSubmoduleCondition) (_ : F.LieValuationPrimesCondition) (_ : F.LieClosureCondition) (_ : F.C2Impl) (_ : F.IsCompactRelBoundCondition) (_ : AutomorphicForms.BasisAevalIdentityCondition) (_ : AutomorphicForms.SubalgebraCastGtCondition)
     (_ : AutomorphicForms.AtTopDetCondition) (_ : AutomorphicForms.IntermediateFieldAdjoinCondition.CardLinearIndependentCondition) (_ : MonodromyFramework.BasisDifferentiableCondition) (_ : MonodromyFramework.CharZeroCardCondition) (_ : mvPolynomialInProof_2.OneCardCondition) (_ : mvPolynomialInProof_2.SubMembershipClosedCondition) (_ : mvPolynomialInProof_2.BaseConditionDistBoundCondition) (_ : SubmoduleIsHomogeneousCondition) (_ : SubringBaseCondition) (_ : TorCondition)
     (_ : CharZeroFamCondition) : AnalyticAtIsLinearMapCondition ∧ IdealCondition_2 := by
   have : NumberFieldSubfieldCondition := by apply PureShimura.GaloisActionOnPoints.IsEpiEqMk'IffMulEqTheory.pow <;> assumption
@@ -70,7 +70,7 @@ theorem powIdentitySubringCondition (_ : SiegelModularVarieties.F.SubfieldCounta
   have : ValuationSubringPolynomialCondition := by apply PureShimura.GaloisActionOnPoints.S.subringMembership <;> assumption
   have : MatrixIsNilpotentCondition := by apply PureShimura.GaloisActionOnPoints.Ab.subIdentityEval <;> assumption
   have : ProConditionSubmoduleCondition := by apply PureShimura.GaloisActionOnPoints.Ab.mapRingHomEqG <;> assumption
-  have : ProConditionRelativeInequalityAt := by apply PureShimura.GaloisActionOnPoints.S.lam <;> assumption
+  have : ProConditionConjugatesJetsAt := by apply PureShimura.GaloisActionOnPoints.S.lam <;> assumption
   have : FilterIsOpenCondition := by apply PureShimura.GaloisActionOnPoints.AbsDistApproximatesDerivOnNhdsTheory.tendstoGt_28 <;> assumption
   have : NormedAddCommGroupNormedSpace_23 := by apply PureShimura.GaloisActionOnPoints.AbsDistApproximatesDerivOnNhdsTheory.algebraMapLeMul <;> assumption
   have : SubmoduleEvalCondition_2 := by apply PureShimura.GaloisActionOnPoints.OrzechPropertyInjectiveOfTheory.matrixOfId <;> assumption

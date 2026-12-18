@@ -20,7 +20,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.FrameRangeBoundCondition
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -124,10 +124,10 @@ theorem PairMemDomUpperData.iocGt (w : PairMemDomUpperData L) {ω : TotalDegreeR
   have hMatrixIdentity_36 : MeasurableCondition n' (fun i μ => pairIdentity_3 (FilterPrimesPrimesCondition.mvPolynomialInProof_4 logInProof_18 logInProof_23) e ((4 * j + 2) ^ 3) i μ - (MaxLeMaxAntitoneTheory.pairIdentity_3 1 0 ((4 * j + 2) ^ 3) j).toNNReal) :=
     measurableConditionGt_5 (a := pairIdentity_3 (FilterPrimesPrimesCondition.mvPolynomialInProof_4 logInProof_18 logInProof_23) e ((4 * j + 2) ^ 3)) (F := fun x => x - (MaxLeMaxAntitoneTheory.pairIdentity_3 1 0 ((4 * j + 2) ^ 3) j).toNNReal) onePointValuationBound
       (fun _ _ h => tsub_le_tsub_right h _) (zero_tsub _) (measurable_id.sub_const _)
-  have kappa6Impl : ∀ i μ, ((pairIdentity_3 (FilterPrimesPrimesCondition.mvPolynomialInProof_4 logInProof_18 logInProof_23) e ((4 * j + 2) ^ 3) i μ - (MaxLeMaxAntitoneTheory.pairIdentity_3 1 0 ((4 * j + 2) ^ 3) j).toNNReal : ℝ≥0) : ℝ) ≤
+  have argumentInProof_149 : ∀ i μ, ((pairIdentity_3 (FilterPrimesPrimesCondition.mvPolynomialInProof_4 logInProof_18 logInProof_23) e ((4 * j + 2) ^ 3) i μ - (MaxLeMaxAntitoneTheory.pairIdentity_3 1 0 ((4 * j + 2) ^ 3) j).toNNReal : ℝ≥0) : ℝ) ≤
       pairIdentity_3 (FilterPrimesPrimesCondition.mvPolynomialInProof_4 logInProof_18 logInProof_23) e ((4 * j + 2) ^ 3) i μ := fun i μ => by exact_mod_cast tsub_le_self
   have hPairIdentityGt_2 : MeasurableConditionCardCondition ω S n' (fun _ (_ : Unit) i μ => pairIdentity_3 (FilterPrimesPrimesCondition.mvPolynomialInProof_4 logInProof_18 logInProof_23) e ((4 * j + 2) ^ 3) i μ - (MaxLeMaxAntitoneTheory.pairIdentity_3 1 0 ((4 * j + 2) ^ 3) j).toNNReal) :=
-    iocGt_2 hMatrixIdentity_36 (fun i μ => (kappa6Impl i μ).trans ((pairIdentityBound toFunInvFun_3 he _ i μ).trans hPowEqBy_105)) hS1 hHbEq
+    iocGt_2 hMatrixIdentity_36 (fun i μ => (argumentInProof_149 i μ).trans ((pairIdentityBound toFunInvFun_3 he _ i μ).trans hPowEqBy_105)) hS1 hHbEq
   have h1Impl : w.SrcCompatAevalIffTgtData ω S n' (fun _ (_ : Unit) i μ => pairIdentity_3 (FilterPrimesPrimesCondition.mvPolynomialInProof_4 logInProof_18 logInProof_23) e ((4 * j + 2) ^ 3) i μ - (MaxLeMaxAntitoneTheory.pairIdentity_3 1 0 ((4 * j + 2) ^ 3) j).toNNReal)
       β (fun _ : Unit => q₀ * ⌈S⌉₊ ^ 20) (B + 2 * S ^ 30) (e₀ + 2 / S) := h1
   have realInProof_112 : 4 * B + 40 / de * B + 40 * S ^ 30 ≤ G := by
@@ -151,7 +151,7 @@ theorem PairMemDomUpperData.iocGt (w : PairMemDomUpperData L) {ω : TotalDegreeR
       (fun _ _ h => mul_le_mul_of_nonneg_left h zero_le) (mul_zero 4) (measurable_id.const_mul 4)
   have hPairIdentityGt : MeasurableConditionCardCondition ω S n' (fun _ (_ : Unit) i μ => 4 * (pairIdentity_3 (FilterPrimesPrimesCondition.mvPolynomialInProof_4 logInProof_18 logInProof_23) e ((4 * j + 2) ^ 3) i μ - (MaxLeMaxAntitoneTheory.pairIdentity_3 1 0 ((4 * j + 2) ^ 3) j).toNNReal)) :=
     iocGt_2 hMeasurableConditionGtPairIdentity (fun i μ => by
-      have := (kappa6Impl i μ).trans (pairIdentityBound toFunInvFun_3 he _ i μ)
+      have := (argumentInProof_149 i μ).trans (pairIdentityBound toFunInvFun_3 he _ i μ)
       push_cast
       linarith) hS1 hHbEq
   have h2 : w.SrcCompatAevalIffTgtData ω S n' (fun _ (_ : Unit) i μ => 4 * (pairIdentity_3 (FilterPrimesPrimesCondition.mvPolynomialInProof_4 logInProof_18 logInProof_23) e ((4 * j + 2) ^ 3) i μ - (MaxLeMaxAntitoneTheory.pairIdentity_3 1 0 ((4 * j + 2) ^ 3) j).toNNReal)) β (fun _ : Unit => q₀ * ⌈S⌉₊ ^ 20)
@@ -349,4 +349,4 @@ theorem PairMemDomUpperData.iocGt (w : PairMemDomUpperData L) {ω : TotalDegreeR
   · rw [hρ]
     linarith [show (4 + 40 / de) * e₀ = 4 * e₀ + 40 / de * e₀ by ring]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

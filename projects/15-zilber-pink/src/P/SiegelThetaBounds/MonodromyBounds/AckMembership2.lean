@@ -17,7 +17,7 @@ open scoped MatrixOrder
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 attribute [local irreducible] PureShimuraBounds.A SiegelOptimalBounds.E
 variable {n : ℕ}
-theorem sumMemSubmodule_7 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (κ : Type) [Fintype κ] (q : Fintype.card κ ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 2 submoduleInProof_30, ∀ (S : Set (κ → ℤ)) (X : ℝ), 2 ≤ X → (∀ s ∈ S, ∀ k, |(s k : ℝ)| ≤ X) →
+theorem sumMemSubmodule_7 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (κ : Type) [Fintype κ] (q : Fintype.card κ ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 2 submoduleInProof_30, ∀ (S : Set (κ → ℤ)) (X : ℝ), 2 ≤ X → (∀ s ∈ S, ∀ k, |(s k : ℝ)| ≤ X) →
     (∀ x : κ → ℚ, (∀ s ∈ S, (fun k => (s k : ℚ)) ⬝ᵥ x = 0) → x = 0) →
     ∃ m : ℕ, 0 < m ∧ (m : ℝ) ≤ X ^ c ∧ ∀ (l : ℤ) (w : κ → ℤ), (∀ s ∈ S, l ∣ s ⬝ᵥ w) → ∀ k, l ∣ m * w k := by
   classical
@@ -44,7 +44,7 @@ theorem sumMemSubmodule_7 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : 
   · have : A.det * w i = (A.adjugate *ᵥ (A *ᵥ w)) i := by rw [mulVec_mulVec, adjugate_mul, smul_mulVec, one_mulVec]; rfl
     exact (show l ∣ A.det * w i from this ▸ Finset.dvd_sum fun j _ => (k _ (m (e j))).mul_left _).trans
       (mul_dvd_mul_right (Int.dvd_natAbs.2 dvd_rfl) _)
-theorem wEqCast {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (W K : FlipCondition n ℤ) (q : n ≤ submoduleInProof_30) (hC : ∀ p : Fin n × Fin n, max ‖W p.1 p.2‖ ‖K p.1 p.2‖ ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30,
+theorem wEqCast {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (W K : FlipCondition n ℤ) (q : n ≤ submoduleInProof_30) (hC : ∀ p : Fin n × Fin n, max ‖W p.1 p.2‖ ‖K p.1 p.2‖ ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30,
     ∀ (τ : Type) (x : τ → FlipCondition n ℤ) (B : ℝ), 2 ≤ B → (∀ i, Bd B (x i)) →
     (∀ u : FlipCondition n ℚ, (∀ i, Commute (isAlgebraicIff (x i)) u) → (∀ z, (∀ i, Commute (isAlgebraicIff (x i)) z) → (u * (isAlgebraicIff W * zᵀ * isAlgebraicIff K)).trace = 0) → u = 0) →
     ∃ m : ℕ, 0 < m ∧ (m : ℝ) ≤ B ^ c ∧ ∀ (l : ℕ) (w : FlipCondition n ℤ), (∀ z, (∀ i, Commute (isAlgebraicIff (x i)) (isAlgebraicIff z)) → (w * (W * zᵀ * K)).trace = 0) →
@@ -54,7 +54,7 @@ theorem wEqCast {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimur
   obtain ⟨c, q1Impl, hc⟩ := PureShimuraBounds.ValInvImpTheory.filterInProof_4 (i := 3) (sumMemSubmodule_7 (PureShimuraBounds.ValInvImpTheory.factorialBound factorialBoundIdentity (j := 1)) (Fin n × Fin n) (by
     rw [Fintype.card_prod]
     exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity))
-  obtain ⟨c₁, q2Impl, H⟩ := PureShimuraBounds.H.langSilvermanConjectureCanonical (ThetaFunctions.Z.submoduleExistsFunFinFinrankSpanEq (Fin n) submoduleInProof_30 factorialBoundIdentity q)
+  obtain ⟨c₁, q2Impl, H⟩ := PureShimuraBounds.H.exists_le_A_of_exists_le_E (ThetaFunctions.Z.submoduleExistsFunFinFinrankSpanEq (Fin n) submoduleInProof_30 factorialBoundIdentity q)
   obtain ⟨a, q3Impl, ha⟩ : ∃ a ≤ PureShimuraBounds.A 2 submoduleInProof_30, ∀ B : ℝ, 2 ≤ B → 2 * Fintype.card (Fin n) * B ^ 1 ≤ B ^ a := ⟨2 * Fintype.card (Fin n) + 1, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity,
     PureShimuraBounds.H.starRingEndEqPadicAlgCl (by push_cast; exact le_rfl) _⟩
   obtain ⟨k, q4Impl, hk⟩ : ∃ k ≤ PureShimuraBounds.A 5 submoduleInProof_30, ∀ B : ℝ, 2 ≤ B → Fintype.card (Fin n) * Fintype.card (Fin n) * submoduleInProof_30 * submoduleInProof_30 * B ^ ((a + 2) * c₁) ≤ B ^ k :=
@@ -160,10 +160,10 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd SubGenBotBotMemCases)
 open SiegelModularVarieties.GaloisOrbitLemmas.G (xLePow matrixInProof_122)
 open MixedShimura (ValuationPrimesCastCondition)
 def subgroupSubalgebraSubmonoid_2 (D : Dt) := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : SubmoduleAddSubgroupCondition => h D
-def canonicalHeightsSubgroupSubalgebra_2 (D : Dt) := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : F.CanonicalHeightsImpl ∧ SubmonoidCondition ∧ MixedShimura.SubgroupSubalgebraStabCondition => submonoidClosureMembership h.1 h.2.1 h.2.2 D
+def canonicalHeightsSubgroupSubalgebra_2 (D : Dt) := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : F.MemCongruenceSubgroupIff ∧ SubmonoidCondition ∧ MixedShimura.SubgroupSubalgebraStabCondition => submonoidClosureMembership h.1 h.2.1 h.2.2 D
 def canonicalHeightsSubgroupSubalgebra (D : Dt) := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : F.LieSubmoduleSubmoduleCondition ∧ F.LieValuationPrimesCondition ∧ ContainsSpecialLinearCardCondition => existsAddSubgroup_3 h.1 h.2.1 h.2.2 D
 variable {D : Dt} {c c₁ c₂ : ℕ}
-theorem subgroupSubalgebra_31 (lv : F.CanonicalHeightsImpl) (aevalEqSpan : PureShimuraBounds.H.subgroupSubalgebra_3 D c₁) (cg : MixedShimuraBounds.R.canonicalHeightsCanonicalHeights_19 D c₂) : canonicalHeightsSubgroupSubalgebra_2 D ((c₁ * (c₁ + 1) + 1) * c₂) := by
+theorem subgroupSubalgebra_31 (lv : F.MemCongruenceSubgroupIff) (aevalEqSpan : PureShimuraBounds.H.subgroupSubalgebra_3 D c₁) (cg : MixedShimuraBounds.R.canonicalHeightsCanonicalHeights_19 D c₂) : canonicalHeightsSubgroupSubalgebra_2 D ((c₁ * (c₁ + 1) + 1) * c₂) := by
   refine fun G H _ _ ρ 𝒯 F s hs σ σ' A y B U N v x hB hy sh hSubmoduleEqSubmoduleMatrix hn hp st lieLeNorm toAffinePoint ne => ?_
   obtain ⟨b, n, w, -, hw, -, sp⟩ := aevalEqSpan H σ σ' A y B hB hy sh hSubmoduleEqSubmoduleMatrix
   obtain ⟨sub, e⟩ := linearIndependentMemSubmodule hw sp
@@ -174,7 +174,7 @@ theorem subgroupSubalgebra_31 (lv : F.CanonicalHeightsImpl) (aevalEqSpan : PureS
   exact o.imp (fderivEqZero lv F hs lieLeNorm st t (fun a p => (k a p).trans (forall_congr' fun z => imp_congr_left
     ⟨fun h u m => diagonalIdentity_2 (Set.forall_mem_range.2 h) u (e.ge m), fun h i => h _ (spanInsertMemSubmodule (sub ⟨i, rfl⟩))⟩)) toAffinePoint ne)
     fun ⟨w, m, h0, h1, h2, h3⟩ => ⟨w, m, h0, h1, h2, fun l q hl => h3 l q fun i => hl _ (sub ⟨i, rfl⟩)⟩
-theorem genMulMembership_2 (lv : F.CanonicalHeightsImpl) (eq : AevalIdentityArithmeticAction) (un : MatrixIsNilpotentCondition) (rr : canonicalHeightsSubgroupSubalgebra_2 D c) : subgroupSubalgebraSubmonoid_2 D c := by
+theorem genMulMembership_2 (lv : F.MemCongruenceSubgroupIff) (eq : AevalIdentityArithmeticAction) (un : MatrixIsNilpotentCondition) (rr : canonicalHeightsSubgroupSubalgebra_2 D c) : subgroupSubalgebraSubmonoid_2 D c := by
   obtain ⟨e, eq⟩ := eq D
   refine fun G _ ρ 𝒯 A B F gen hB s hs U N v hn hp sh notBallCountable => ⟨fun hSubmoduleEqSubmoduleMatrix ⟨b, hb⟩ ne => ?_, fun T hT h1 => ?_⟩
   · have st := mulMembership_9 (ρ := ρ) gen
@@ -293,7 +293,7 @@ theorem existsFullValuationSubring (evalEqZero_3 : MvPolynomialSubgroupCondition
     exact expLeExpFactorialMap w (fun l p k => injectiveRingHom_2 (G := Γ) mvPolynomialInProof _ (k3 l p) fun u z => ncardLeNcardToFiniteMap (fun _ x => x) (Nat.le_add_right _ _) (k _ _ z))
       (fin Γ _ _ A _ (fun γ => (R.ρ false (γ * T * γ⁻¹)).1.1) Y _ K m (fun γ => by rw [map_mul, map_mul, Subgroup.coe_inv Γ γ, map_inv]; rfl)
         (by rw [pow_mul, pow_mul]) G.gen (G.evalEqZero_3.four false) (G.evalEqZero_3.four false) hY (e0.trans expLeNorm) traceEnd s0 s0 k1Impl k2Impl)
-theorem submoduleConditionWittVectorMap (lv : F.CanonicalHeightsImpl) (h1 : subgroupSubalgebra_9 D c₀ c1) (h2 : ackMembership_5 D c₀ c2) (d : Type) [Fintype d] : MixedShimuraBounds.R.submonoidSubgroupSubalgebra_2 D c₀ d ((c1 + 2) * c2 + 5) := by
+theorem submoduleConditionWittVectorMap (lv : F.MemCongruenceSubgroupIff) (h1 : subgroupSubalgebra_9 D c₀ c1) (h2 : ackMembership_5 D c₀ c2) (d : Type) [Fintype d] : MixedShimuraBounds.R.submonoidSubgroupSubalgebra_2 D c₀ d ((c1 + 2) * c2 + 5) := by
   refine fun g R e _ X h S Γ hX a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7 => ?_
   obtain ⟨r, y, n, β, mapsToIdentity, T, A, a, hP, hG, hXY, ⟨α, hα⟩, hE⟩ := h1 g R d e X h S Γ hX a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7
   refine ⟨r, y, n, β, mapsToIdentity, T, hP, fun s hs U N v K κ b1Impl b2Impl => or_iff_not_imp_left.2 fun hsmImpl => ?_⟩
@@ -359,13 +359,13 @@ theorem submoduleConditionWittVectorMap (lv : F.CanonicalHeightsImpl) (h1 : subg
   · obtain ⟨w, m, z⟩ := equivLeCard (ι := Fin n ⊕ Fin n) (P := Sum.elim _ _) p (by simpa using k.1)
       (Sum.forall.2 ⟨fun i => exactsImpGt fun a => exactsImpGt ((k.2 i).1 a), fun i => exactsImpGt (k.2 i).2⟩)
     exact ⟨w, m, fun i v' => ⟨fun a b => z (.inl i) a b v', fun a => z (.inr i) a v'⟩⟩
-theorem analyticAtFactorialBound (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (powBoundLeTrans : MonodromyFramework.MatrixIntermediateFieldCondition_3) (bp : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearMvPolynomial) (two : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearNcardCondition_2) (ind : SiegelModularVarieties.GaloisOrbitLemmas.BallAlgebraicIndependentCondition)
+theorem analyticAtFactorialBound (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (powBoundLeTrans : MonodromyFramework.MatrixIntermediateFieldCondition_3) (bp : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearMvPolynomial) (two : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearNcardCondition_2) (ind : SiegelModularVarieties.GaloisOrbitLemmas.BallAlgebraicIndependentCondition)
     (evalEqZero_3 : MvPolynomialSubgroupCondition_3) (g1 : PureShimuraBounds.H.submonoidInProof) : MixedShimuraBounds.R.IdealMvPolynomialCondition_13 := fun D R c₀ d _ z analyticAtInProof => by
   have factorialBoundIdentity := z.factorialBound
   obtain ⟨⟨_, l1, eq⟩, ⟨_, l2Impl, aevalEqSpan⟩, ⟨_, expLeNorm, gp⟩, -, -, ⟨_, addLePow_2, ch⟩, _, powerSeriesCardLe, genIdentity⟩ := g1 D R c₀ z analyticAtInProof
   obtain ⟨_, logLeMul, cg⟩ := MixedShimura.DvdNatAbsTraceTransposeTheory.existsFilterFactorialBound addBound_3 z
-  obtain ⟨_, argumentInProof_5, bp⟩ := PureShimuraBounds.H.langSilvermanConjectureCanonical (bp R factorialBoundIdentity)
-  obtain ⟨_, dimInProof_5, two⟩ := PureShimuraBounds.H.langSilvermanConjectureCanonical (two R factorialBoundIdentity)
+  obtain ⟨_, argumentInProof_5, bp⟩ := PureShimuraBounds.H.exists_le_A_of_exists_le_E (bp R factorialBoundIdentity)
+  obtain ⟨_, dimInProof_5, two⟩ := PureShimuraBounds.H.exists_le_A_of_exists_le_E (two R factorialBoundIdentity)
   obtain ⟨_, mulVecLinArithmeticAction, us⟩ := z.us
   have hLogIdentity_59 := PureShimuraBounds.ValInvImpTheory.detBound_2 factorialBoundIdentity z.sz
   have hLogEqBy_40 := z.sz.1

@@ -11,11 +11,11 @@ open AutomorphicForms (StarCastGtCondition cardEqT)
 open H (castSubsemiringDep valuationStrictBound SubalgebraEndFilterRelData)
 open MonodromyFramework (MatrixIsOpenConvexIsConnectedData)
 open SiegelModularVarieties (matrixInProof_33 submoduleInProof_3)
-def ContainsSpecialLinearPosDefCondition : Prop := ∀ n R, ContainsSpecialLinearImpl R → n ≤ R → ∀ Q : FlipCondition n ℝ, Q.PosDef → ∃ (P : memPts n) (χ : Fin n → ℝ), submoduleInProof_3 (1 / A 1 R) ((matrixInProof_33 P.1)ᵀ * Q * matrixInProof_33 P.1) χ
-def aevalIdentityEqArithmeticAction : Prop := ∀ (κ : Type) [Fintype κ] [DecidableEq κ] R, ContainsSpecialLinearImpl R → Fintype.card κ ≤ R → ∀ (Q B P P' : Matrix κ κ ℝ) (Z : Matrix κ κ ℤ) χ (ν : ℝ),
+def ContainsSpecialLinearPosDefCondition : Prop := ∀ n R, IsLarge R → n ≤ R → ∀ Q : FlipCondition n ℝ, Q.PosDef → ∃ (P : memPts n) (χ : Fin n → ℝ), submoduleInProof_3 (1 / A 1 R) ((matrixInProof_33 P.1)ᵀ * Q * matrixInProof_33 P.1) χ
+def aevalIdentityEqArithmeticAction : Prop := ∀ (κ : Type) [Fintype κ] [DecidableEq κ] R, IsLarge R → Fintype.card κ ≤ R → ∀ (Q B P P' : Matrix κ κ ℝ) (Z : Matrix κ κ ℤ) χ (ν : ℝ),
   P * P' = 1 → matrixInProof_33 Z = P' * B * P → submoduleInProof_3 (1 / R) (Pᵀ * Q * P) χ → Q.det ≠ 0 → Bᵀ * Q = Q * B → 0 < ν → (B * B).trace ≤ ν →
     ∀ i j, |(Z i j : ℝ)| ≤ A 1 R * ν
-def ContainsSpecialLinearCondition_21 : Prop := ∀ R (f : ℂ → ℂ) (s : ℝ), ContainsSpecialLinearImpl R → DifferentiableOn ℂ f (ball 0 (1 + 1 / R)) → (∀ q ∈ ball (0 : ℂ) (1 + 1 / R), ‖f q‖ ≤ R * s) →
+def ContainsSpecialLinearCondition_21 : Prop := ∀ R (f : ℂ → ℂ) (s : ℝ), IsLarge R → DifferentiableOn ℂ f (ball 0 (1 + 1 / R)) → (∀ q ∈ ball (0 : ℂ) (1 + 1 / R), ‖f q‖ ≤ R * s) →
   s ≤ R * ‖f 1‖ → ∃ ν ≤ R ^ 3, s * ν.factorial ≤ R ^ 5 * ‖iteratedDeriv ν f 0‖
 section
 variable (D : Dt) (R b : ℕ)

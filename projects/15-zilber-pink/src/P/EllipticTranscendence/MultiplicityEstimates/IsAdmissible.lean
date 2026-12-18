@@ -104,7 +104,7 @@ theorem mvPolynomialEqZero_50 (wsInProof : IdealAddSubmonoidCondition_2) (p : Id
 
 end Basic
 
-section CMFieldPropertiesImpl
+section Auxiliary
 
 variable {l : ℂ} (Λ : PeriodPairMatrixPrimData l)
 
@@ -216,7 +216,7 @@ theorem addIdentityMemConsMem {t : ℕ} {w : Fin 4 → ℂ} (hw : w ∈ W) {b : 
   · exact ⟨fun _ => hw, fun h => absurd h (by simp)⟩
   · exact hws y hy
 
-end CMFieldPropertiesImpl
+end Auxiliary
 
 section wsInProof_2
 

@@ -33,7 +33,7 @@ private theorem redBound_4 (P : Nat.Primes) {U U' : S.A.M.Sub Unit} (h : S.A.IsS
   obtain ⟨le, index⟩ := S.A.map_red_le_and_rel_le P (Matrix.fromCols (1 : Matrix Unit Unit ℤ) 1) (ArithmeticGaussianGeometry.directSumSubspace U U')
   have bound := ENNReal.toReal_mono fin index
   rw [FiniteMassSubmoduleSystem.relEqSub le, ← ArithmeticGaussianGeometry.toRealIdentity, ← ArithmeticGaussianGeometry.matrixIdentity_86] at bound
-  simpa only [ArithmeticGaussianGeometry.directSumSubspace, cast, S.A.red_directSum, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS, FiniteMassSubmoduleSystem.subCardEq] using bound
+  simpa only [ArithmeticGaussianGeometry.directSumSubspace, cast, S.A.red_directSum, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.matrixEqS, FiniteMassSubmoduleSystem.subCardEq] using bound
 
 theorem redBound_8 (P : Nat.Primes) {U U' : S.A.M.Sub Unit} (h : S.A.IsStepGenerated U) (h' : S.A.IsStepGenerated U') :
     rankDistance (S.A.red P (U ⊔ U')) (S.A.red P U ⊔ S.A.red P U') ≤ S.A.localJoinDefect P U U' ∧

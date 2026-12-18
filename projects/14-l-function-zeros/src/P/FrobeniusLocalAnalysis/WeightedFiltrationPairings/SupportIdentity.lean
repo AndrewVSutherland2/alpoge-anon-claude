@@ -1,7 +1,7 @@
 module
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.SubmoduleExpIdentity
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.DistLeSum
-public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.MatrixEqZero
+public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.IsUniformLocalOfPi
 
 @[expose] public section
 
@@ -13,7 +13,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem supportIdentity (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
+theorem supportIdentity (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData,
     (F.M : ℝ) ≤ E.Z ^ κ → ∀ W : Option (Fin F.M) → MixedSampleSpace → expIdentity E.w.D E.top, E.LocalResolutionDataCondition W →
     (∀ i, eventProbability (fun ω => E.finrankBound (2 * F.r) (W i) ω ≠ E.submoduleExpIdentity_6 (matrixInProof_183 (Fin F.M)) (2 * F.r) F.submoduleExpIdentity_2 i ω) ≤
       E.sc.τ / 16) →

@@ -93,7 +93,7 @@ theorem mulApplyOfRealAdd (h : DenEqvCondition D D d α) (h' : DenEqvCondition D
       mul_comm d' d ▸ integrableGtMeasure (fun k l => (i' l k).2) (fun k l => (i l k).2) l k⟩⟩
 theorem addIff (h : DenEqvCondition D D d α) : ∃ β, DenEqvCondition D D d β ∧ β * α = 1 :=
   let ⟨a, b, γ, e, f, g, i⟩ := h; ⟨γ, ⟨a, e, α, b, g, f, fun k l => (i l k).symm⟩, f⟩
-theorem subMembershipOnePos (lv : F.CanonicalHeightsImpl) {γ} (h : γ ∈ D.subMembership 3) : DenEqvCondition D D 1 (algebraMapIffMul γ) :=
+theorem subMembershipOnePos (lv : F.MemCongruenceSubgroupIff) {γ} (h : γ ∈ D.subMembership 3) : DenEqvCondition D D 1 (algebraMapIffMul γ) :=
   have k := fun γ (h : γ ∈ D.subMembership 3) => ((lv D 3).2 γ (((lv D 3).1 γ).1 h).1).2.2
   ⟨one_pos, k γ h, algebraMapIffMul γ⁻¹, k _ (inv_mem h), (idealIdentityIdentity γ).2, (idealIdentityIdentity γ).1, fun i j => by simp [algebraMapIffMul]⟩
 theorem mvPolynomialIdentity_219 (h : D.Hom D α) (e : matrixInProof_4 α *ᵥ x = x) (σ : valuationSubringArithmeticAction) : ad D.L ℂ (prodMemF x σ) * mvPolynomialInProof_5 ℂ α = mvPolynomialInProof_5 ℂ α * ad D.L ℂ (prodMemF x σ) := by

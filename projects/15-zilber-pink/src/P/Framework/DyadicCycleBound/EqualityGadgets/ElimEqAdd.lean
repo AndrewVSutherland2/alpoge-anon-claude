@@ -12,7 +12,7 @@ noncomputable section
 variable {𝓦 : ZeroRelativeInequalityAtSubmodule} {V P S J E H G Λ : Type} [Fintype V] [Fintype S] [Fintype J] [Fintype E]
   [Fintype H] [Fintype G]
 
-lemma mvPolynomialEqZero_2 (t : Prop) (l : Λ) : 𝓦.RelativeInequalityAt Λ fun a => adjoinEqTop (t → a l = 0) := by
+lemma mvPolynomialEqZero_2 (t : Prop) (l : Λ) : 𝓦.Mem Λ fun a => adjoinEqTop (t → a l = 0) := by
   by_cases ht : t
   · simpa [ht] using 𝓦.supportEqAlgebraMap (𝓦.eq true false) fun b => cond b (some l) none
   · simpa [ht] using 𝓦.coeffEqSupport (Λ := Λ) 1 (.inr rfl)

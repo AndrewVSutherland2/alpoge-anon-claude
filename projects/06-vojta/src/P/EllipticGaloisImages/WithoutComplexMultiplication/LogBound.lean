@@ -11,13 +11,13 @@ open scoped Classical
 
 namespace LargeGaloisImage.J
 
-theorem instConjActToConjAct {B A Q r h ϖ l ε L S D : ℝ} (hB : 10 ^ 80 ≤ B) (A0Impl : 0 ≤ A) (AB : A ≤ B) (L1 : 1 ≤ L) (ComputableLangCondition : L ^ 3 ≤ Q)
+theorem instConjActToConjAct {B A Q r h ϖ l ε L S D : ℝ} (hB : 10 ^ 80 ≤ B) (A0Impl : 0 ≤ A) (AB : A ≤ B) (L1 : 1 ≤ L) (argumentInProof_139 : L ^ 3 ≤ Q)
     (MatrixPosDefCondition_4 : S ≤ Q) (hr : B * (B * Q) ≤ r) (h0 : 0 ≤ h) (valuedInProof : 0 ≤ ϖ) (ε0 : 0 ≤ ε) (hMulBound_35 : B * ε ≤ 1 / 1000)
     (hϖ : B * Q * ϖ ≤ h / 1000) (KillKillData : D ≤ r ^ 2) (h1 : l ≤ ε * (h + L ^ 3 + ϖ) + 10 * L ^ 2 * (1 + ϖ))
     (h2 : h ≤ 12 / 11 * (L + 7 / 8 * h + ϖ) + A * (l + S) + 10 ^ 4)
     (h3 : r ^ 4 ≤ 10 ^ 50 * (D + r ^ 2 * √D) * (h + L ^ 3 + ϖ) + 100 * l) : False := by
-  have L2 : L ^ 2 ≤ Q := (pow_le_pow_right₀ L1 (by norm_num)).trans ComputableLangCondition
-  have SubmoduleFinrankCondition : L ≤ Q := (le_self_pow₀ L1 (by norm_num)).trans ComputableLangCondition
+  have L2 : L ^ 2 ≤ Q := (pow_le_pow_right₀ L1 (by norm_num)).trans argumentInProof_139
+  have SubmoduleFinrankCondition : L ≤ Q := (le_self_pow₀ L1 (by norm_num)).trans argumentInProof_139
   have B1Impl : 1 ≤ B := by linarith
   have MatrixTraceCondition : Q ≤ B * Q := le_mul_of_one_le_left (by linarith) B1Impl
   have submoduleInProof_70 : B ≤ B * Q := le_mul_of_one_le_right (by linarith) (by linarith)
@@ -43,8 +43,8 @@ theorem instConjActToConjAct {B A Q r h ϖ l ε L S D : ℝ} (hB : 10 ^ 80 ≤ B
 
 theorem sqrtBound {B p : ℝ} {m : ℕ} (hB : 10 ^ 80 ≤ B) (m1 : 4 ≤ m) (mBImpl : m ≤ 5 * B) (h : B ^ (10 ^ 10 * m) ≤ p) :
     1 ≤ log p ∧ B * (B * (1 + log p) ^ m) ≤ p ^ (1 / 160 : ℝ) ∧ exp (2 * (1 + log p) ^ (3 / 4 : ℝ)) ≤ p ^ (1 / 160 : ℝ) := by
-  have constantZeroImpl : 0 < B := by linarith
-  have b1Impl : 1 ≤ log B := (le_log_iff_exp_le constantZeroImpl).2 (by linarith [exp_one_lt_three])
+  have argumentInProof_141 : 0 < B := by linarith
+  have b1Impl : 1 ≤ log B := (le_log_iff_exp_le argumentInProof_141).2 (by linarith [exp_one_lt_three])
   have k := log_le_log (by positivity) h
   rw [log_pow, Nat.cast_mul] at k
   have modelInProof : (4 : ℝ) ≤ m := by exact_mod_cast m1
@@ -55,7 +55,7 @@ theorem sqrtBound {B p : ℝ} {m : ℕ} (hB : 10 ^ 80 ≤ B) (m1 : 4 ≤ m) (mBI
   have L1 : 4 * 10 ^ 10 ≤ L := by linarith
   have hLNonneg : 0 < 1 + L := by linarith
   refine ⟨by linarith, (log_le_iff_le_exp (by positivity)).1 ?_, exp_le_exp.2 ?_⟩
-  · rw [log_mul constantZeroImpl.ne' (by positivity), log_mul constantZeroImpl.ne' (by positivity), log_pow]
+  · rw [log_mul argumentInProof_141.ne' (by positivity), log_mul argumentInProof_141.ne' (by positivity), log_pow]
     have a := log_le_sub_one_of_pos (x := (1 + L) / (1000 * m)) (by positivity)
     rw [log_div hLNonneg.ne' (by positivity)] at a
     have b : log (1000 * m) ≤ log (B ^ 2) := log_le_log (by positivity) (by nlinarith)

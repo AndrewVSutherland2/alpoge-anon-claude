@@ -7,9 +7,9 @@ open scoped NNReal
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory
 
-open ArtinLSeries.CutOutInWeightImpl
+open ArtinLSeries.ProductFamilyEstimates
 
 def matrixInProof_481 (η : ℝ) (r : ℕ) (k₀ : ℤ) : MatrixInProof := fun j k =>
   if (k₀ ≤ k ∧ k < logInProof_13 η) ∧ j < r then 1 else 0
@@ -83,11 +83,11 @@ theorem matrixUnfold_2 {h η β : ℝ} {r : ℕ} {Φ : Type} {k₀ : ℤ} (hk : 
         exact tsub_le_self
       · exact bot_le
       · exact bot_le
-    calc ((artinLSeriesCutOutInWeight β r - (x.2 : ℕ) : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ ω j k + countablePolynomial h η β r k₀ ω j k
-        ≤ ((artinLSeriesCutOutInWeight β r - (x.2 : ℕ) : ℕ) : ℝ≥0) * 1 + 2 * r := add_le_add (mul_le_mul_of_nonneg_left hb (by positivity)) hc
+    calc ((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ ω j k + countablePolynomial h η β r k₀ ω j k
+        ≤ ((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) * 1 + 2 * r := add_le_add (mul_le_mul_of_nonneg_left hb (by positivity)) hc
       _ ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) := by
         rw [mul_one]
-        have : artinLSeriesCutOutInWeight β r - (x.2 : ℕ) + 2 * r ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; omega
+        have : stepCount β r - (x.2 : ℕ) + 2 * r ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; omega
         exact_mod_cast this
   · have h0 : ω j k = 0 := hValueNeZero_18 (by by_contra hc; push Not at hc; exact hw ⟨hc.1, hc.2⟩)
     have hb : matrixInProof_86 h η β r k₀ ω j k = 0 := by
@@ -96,4 +96,4 @@ theorem matrixUnfold_2 {h η β : ℝ} {r : ℕ} {Φ : Type} {k₀ : ℤ} (hk : 
       simp only [countablePolynomial]; split_ifs with h1 h2 h3 <;> first | (rw [h0, mul_zero]) | rfl | (exfalso; exact hw ⟨h2, h3⟩)
     rw [hb, hc, mul_zero, zero_add, zero_div]
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory

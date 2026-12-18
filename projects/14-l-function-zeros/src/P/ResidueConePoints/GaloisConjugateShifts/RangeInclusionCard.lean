@@ -24,7 +24,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -93,7 +93,7 @@ structure IntermediateFieldValMaskMaskData (w : PairMemDomUpperData L) (sc : Ult
   univIdentityMemSpan : (2 : ℝ) ^ g ≤ S ^ ((1 : ℝ) / 4)
   hGBound : 10 ≤ g
   hPowBound_45 : η ≤ 1 / (2 : ℝ) ^ g
-  factorialBound : ContainsSpecialLinearImpl sc.ω S sc.n q
+  factorialBound : PrimePowersLe sc.ω S sc.n q
   hCardLeS : ∀ P ∈ sc.ω.S, (Fintype.card w.D : ℝ) * Real.log (artinLSeries_42 q g S m) ≤ S
   hMaxLeRangeInclusion : ∀ P ∈ sc.ω.S, max (intermediateFieldAdjoin_9 w₀ ϖ) (intermediateFieldAdjoin_6 w₀ ϖ) ≤ (P : ℝ) ∧ rangeInclusion n < (P : ℕ)
   hRangeInclusionBound : intermediateFieldAdjoin_6 w₀ ϖ ^ rangeInclusion n * S ^ 30 ≤ m ∧ (4 : ℝ) ^ rangeInclusion n * S ^ 30 ≤ m
@@ -128,7 +128,7 @@ theorem inrIdentity_56 {N n M g : ℕ} (y : ((Fin N × Fin n × Fin M) × Fin (r
 
 set_option maxHeartbeats 800000 in
 open Classical in
-theorem uniformMordellCountSharpEqRoot (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (h : ℝ) {n N M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ η : ℝ} (q g : ℕ)
+theorem isRat_approximable_of_uniformLocal (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (h : ℝ) {n N M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ η : ℝ} (q g : ℕ)
     [NeZero q] {S G : ℝ} (w₀ : PairMemDomUpperData L) (ϖ : 𝓞 L) {m : ℝ}
     [NeZero (artinLSeries_42 q g S m)] (hr : IntermediateFieldValMaskMaskData w sc h n N M f β₀ η q g S G w₀ ϖ m) (τ : L ≃ₐ[ℚ] L)
     (hN : 1 ≤ N) (hM : 1 ≤ M) (hn : 1 ≤ n)
@@ -142,7 +142,7 @@ theorem uniformMordellCountSharpEqRoot (w : PairMemDomUpperData L) (sc : Ultrafi
     (zMod_272 : ∀ P ∈ sc.ω.S, ∀ (s : ZMod ((P : ℕ) ^ sc.n))
       (E : ((Fin N × Fin n × Fin M) × Fin (rangeInclusion n + 1)) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n)),
       IsUniformLocal (fun o i => E i o) →
-        radius (resInProof_7 w P sc.n (fun β i => bMembership N n M • artinLSeries (n := n) f h η (rangeInclusion n) β i) (fun _ => s) E) ≤ ν)
+        radius (resInProof_7 w P sc.n (fun β i => bMembership N n M • shiftedStepProfile (n := n) f h η (rangeInclusion n) β i) (fun _ => s) E) ≤ ν)
     (sc' : UltrafilterTendstoAtTopRepData) (hScIdentity_4 : sc'.ω = sc.ω) (hn' : sc'.n = sc.n) (hT' : S ≤ sc'.T) (heImpl : sc'.e ≤ S⁻¹ ^ 14)
     (hτ' : sc'.τ ≤ rankLeMinpoly S)
     (scInProof_7 : ∀ J : ∀ α : Fin N × Fin n × Fin M, w.derivationInProof.AtTopMeasureCondition sc' (artinLSeries_42 q g S m)
@@ -203,7 +203,7 @@ theorem uniformMordellCountSharpEqRoot (w : PairMemDomUpperData L) (sc : Ultrafi
     have memComplSingletonIff : 0 ≤ S ^ 20 := by positivity
     calc 4 * S ^ 20 ≤ S ^ 60 * S ^ 20 := mul_le_mul_of_nonneg_right this memComplSingletonIff
       _ = S ^ 80 := by ring
-  have hCardEqBy_97 : ContainsSpecialLinearImpl sc.ω S sc.n (artinLSeries_52 q g S) := fun P hP => le_trans (hr.factorialBound P hP) hArtinLSeriesIdentity_13
+  have hCardEqBy_97 : PrimePowersLe sc.ω S sc.n (artinLSeries_52 q g S) := fun P hP => le_trans (hr.factorialBound P hP) hArtinLSeriesIdentity_13
   have hNonnegativeEqBy_4 : ∀ P ∈ sc.ω.S, 4 * ((P : ℕ) : ℝ) ^ sc.n * S ^ 20 ≤ artinLSeries_42 q g S m := by
     intro P hP
     have hSumMemRange : (0 : ℝ) ≤ ((P : ℕ) : ℝ) ^ sc.n := by positivity
@@ -307,7 +307,7 @@ theorem uniformMordellCountSharpEqRoot (w : PairMemDomUpperData L) (sc : Ultrafi
   have hfin : ((Fintype.card (Fin (cardInProof_47 N n M g) ⊕ Fin (cardInProof_42 N n M g)) : ℕ) : ℝ) =
       cardInProof_47 N n M g + cardInProof_42 N n M g := by simp [Fintype.card_sum]
   rw [hfin, div_mul_cancel₀ _ (Real.sqrt_ne_zero'.2 hcard0)]
-  refine ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono (h := SliceRevTheory.matrixAckMembership (k := n) (r := rangeInclusion n) hr.reg hr.hAlgebraMapBound_6 hr.ST hr.mvPolynomialAeval_4 hr.hLe_46 hN hM hn rfl hr.univIdentityMemSpan hr.card f hr.subInProof
+  refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono (h := SliceRevTheory.matrixAckMembership (k := n) (r := rangeInclusion n) hr.reg hr.hAlgebraMapBound_6 hr.ST hr.mvPolynomialAeval_4 hr.hLe_46 hN hM hn rfl hr.univIdentityMemSpan hr.card f hr.subInProof
     hSubalgebraIdentity_11 hBMembershipEqBy (hBMembershipEqBy_2.trans (hRangeInclusionEqBy.trans hBallMembership_5)) hr.factorialBound
     (by have := hLogIdentity_24; rw [hIdealEqBy_5] at this; exact_mod_cast this) hELNonneg he (by linarith)
     (le_trans (mul_le_mul_of_nonneg_left (by unfold rangeInclusionLog; linarith) (by positivity)) realInProof_112) τ hF (rangeInclusionCard N n M g) J

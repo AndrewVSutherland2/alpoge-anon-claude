@@ -102,7 +102,7 @@ theorem logBound_15 {D Gg M x y S B₀ : ℝ} (hDBound_2 : 4 ≤ D) (hCastSuccId
     rw [le_div_iff₀ (by positivity)]
     nlinarith [mul_le_mul_of_nonneg_left hP hEPos.le]
   have he_eq : e = μ * t / 4 := by rw [finrankExp_4]; field_simp
-  have key := CurvesImpl.eqZeroOrPos_4.logBound_15 ht ht1Impl (by rw [adicAbvAddLeMax_2]; ring) he_eq hμ0 hμ1
+  have key := SuperellipticBounds.eqZeroOrPos_4.logBound_15 ht ht1Impl (by rw [adicAbvAddLeMax_2]; ring) he_eq hμ0 hμ1
     hy hS hx hyx
   have hfin : (1 + 7 * μ / 12) * S ≤ (1 + 1 / (Gg + 1)) * S :=
     mul_le_mul_of_nonneg_right (by linarith) hS

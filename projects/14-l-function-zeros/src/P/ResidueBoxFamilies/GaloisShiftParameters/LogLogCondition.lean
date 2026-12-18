@@ -1,7 +1,7 @@
 module
 public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
 public import P.ResidueBoxFamilies.GaloisShiftParameters.LogBound
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 

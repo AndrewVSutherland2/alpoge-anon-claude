@@ -3,7 +3,7 @@ set_option autoImplicit false
 
 namespace UniformPoints.FiniteRangeIntermediateFieldTheory
 
-theorem existsMvPolynomialIdeal (rel : UniformPoints.MvPolynomialCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (uniformPoints_33 : UniformPoints.IsAlgClosedUniformBoundsCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomialTotalDegreeCondition_9) : UniformPoints.SubmoduleFilterCondition :=
+theorem existsMvPolynomialIdeal (rel : UniformPoints.MvPolynomialCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (uniformPoints_33 : UniformPoints.IsAlgClosedUniformBoundsCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomialTotalDegreeCondition_9) : UniformPoints.SubmoduleFilterCondition :=
   AdjoinEqBotIffEqBotOfIsAlgClosedOfTheory.existsMvPolynomialIdeal rel uniformPoints_12 uniformPoints_33 vEqZero uniformBounds_2 wd
 
 end UniformPoints.FiniteRangeIntermediateFieldTheory

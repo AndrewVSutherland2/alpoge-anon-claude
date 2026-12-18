@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.Parshin.SlopeInequality.MaxDepthApplyRulesTheory
 
-open Module FunctionFieldCurves IntermediateField NumberField DynamicalSetting Val DataImpl
+open Module FunctionFieldCurves IntermediateField NumberField DynamicalSetting Val BranchFrames
 open notInPrime (split powDvdIdeal)
 open scoped NNReal
 

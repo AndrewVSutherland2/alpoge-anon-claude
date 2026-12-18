@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.PrimeDigitElements.Small
 
 open scoped BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory
 open ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] {D : Type} [Fintype D] [DecidableEq D]
@@ -62,4 +62,4 @@ theorem subZeroMulLeMulRightLe {b : Module.Basis D ℤ (𝓞 L)} {c : ℝ} (G : 
   simp only [BasisPrimesNeZeroData.M, Nat.sub_zero]
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_right G.q₀.2.pos (Nat.mul_le_mul_left _ (Nat.sub_le _ _)))
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.PowLePowRightLeSelfPowTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PowLePowRightLeSelfPowTheory

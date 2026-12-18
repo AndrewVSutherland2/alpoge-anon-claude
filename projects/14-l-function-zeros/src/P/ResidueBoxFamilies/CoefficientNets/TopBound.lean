@@ -38,7 +38,7 @@ private theorem sumIdentity_446 (ρ : SpecAlgebraicClosureCarrier → ℕ) :
 
 private theorem famIdentity_22 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Fintype σ] [DecidableEq σ] {Γ : σ → Type}
     [∀ α, Fintype (Γ α)] (c : ℝ≥0) (F : ∀ α, FamImpl w (Γ α)) :
-    FamImpl.smul c (FamImpl.productSubmodules F) = FamImpl.productSubmodules fun α => FamImpl.smul c (F α) := by
+    FamImpl.smul c (FamImpl.pi F) = FamImpl.pi fun α => FamImpl.smul c (F α) := by
   apply ArtinLSeries.CoefficientNets.YTsubAddCancelOfLeTheory.yIdentity_10
   funext X
   show c • boxSum Finset.univ (fun α => (F α).Y fun o => X o α) =
@@ -197,22 +197,22 @@ theorem topBound_6 : ∀ c₀ ce : ℕ, ∃ C₁ : ℕ, ∀ (C c : ℕ), 8 ≤ C
     ∀ R : ℕ, (ϖ : ℝ) * Θ ^ C ≤ R → (R : ℝ) ≤ ϖ * sc.T →
       FamilyOperations.CondSuccCondition (MvPolynomialIsHomogeneousCondition (w := w) 𝓔 N ϖ R) (FamilyOperations.distDistBound (5 * m : ℝ≥0) id (mulNotMemNonunits 𝓔 N ϖ R)) (ResidueFamilyEstimates.oneInProof sc 6) →
       FamilyOperations.distLeAdd (mulNotMemNonunits (w := w) 𝓔 N ϖ R) (Θ ^ C) (100 * m) (ResidueFamilyEstimates.oneInProof sc 7) →
-    ∀ (G : Type) [Fintype G] [DecidableEq G] [Nonempty G] (q : ArtinLSeriesCarrier_2 G κ m → ℕ) [∀ α, NeZero (q α)]
+    ∀ (G : Type) [Fintype G] [DecidableEq G] [Nonempty G] (q : CoeffIndex G κ m → ℕ) [∀ α, NeZero (q α)]
     (x : SpecAlgebraicClosureCarrier → FamImpl w (∀ α, ZMod (q α))) (ρ : SpecAlgebraicClosureCarrier → ℕ) (δ' S Λ e : ℝ), (Fintype.card G : ℝ) ≤ sc.T →
     S ≤ sc.T ^ (1 / 1000 : ℝ) → Λ ≤ sc.T ^ (1 / 100 : ℝ) → (∀ v, (ρ v : ℝ) ≤ Θ) →
     (∀ α, (N : ℝ) * (C : ℝ) ^ m * ((κ : ℝ) * m) ^ C * sc.T ^ 4 ≤ q α) →
     (∀ v, FamilyOperations.distLeAdd (x v) S Λ e) → ∀ (Rx : ℕ) (o : ℝ), (∀ v, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (x v)) (Rx / ϖ) o) →
     (∀ v, Le (zMod_51 𝓔 N) (x v)
-      (FamImpl.productSubmodules fun _ : G => FamilyOperations.distDistBound (ρ v : ℝ≥0) id (famInProof (w := w) m v (matrixInProof_47 𝓔 N))) (δ' * √(Fintype.card (ArtinLSeriesCarrier_2 G κ m)))) →
+      (FamImpl.pi fun _ : G => FamilyOperations.distDistBound (ρ v : ℝ≥0) id (famInProof (w := w) m v (matrixInProof_47 𝓔 N))) (δ' * √(Fintype.card (CoeffIndex G κ m)))) →
       Le (zMod_51 𝓔 N) (famInProof_3 ϖ Rx x)
-        (FamImpl.productSubmodules fun _ : G => FamilyOperations.distDistBound ((5 * m : ℝ≥0) + sumInProof_4 fun v => (ρ v : ℝ≥0)) id (mulNotMemNonunits (w := w) 𝓔 N ϖ R))
-        (C₁ * (δ' + o + ResidueFamilyEstimates.oneInProof sc 7) * √(Fintype.card (ArtinLSeriesCarrier_2 G κ m))) := by
+        (FamImpl.pi fun _ : G => FamilyOperations.distDistBound ((5 * m : ℝ≥0) + sumInProof_4 fun v => (ρ v : ℝ≥0)) id (mulNotMemNonunits (w := w) 𝓔 N ϖ R))
+        (C₁ * (δ' + o + ResidueFamilyEstimates.oneInProof sc 7) * √(Fintype.card (CoeffIndex G κ m))) := by
   intro c₀ ce
   refine ⟨100, ?_⟩
   intro C c hMaxEqLeMaxRight_3 hc w sc g invLeInv hStepIdentity_2 hce hExpLeMul_5 hPowEqPowLePowRight hByIdentity ε Θ m κ hε hSubMemPow hη hκ hm hmn hMBound_6 hLe_51 hLe_78 hY hΘ realInProof_72
     hPowBound_3 ϖ i₀ kl hMap existsDenCast hLogIdentity_7 hϖ hLogIdentity_39 hKlEqLog N _ hN hLogBound_38 𝓔 toNatInProof_18 hinj heightLeFinrank R hR1 hR2Impl valuationAlgebraMap_5 hmodImpl G _ _ _ q _ x ρ
     δ' S Λ e hG hS hΛ hρ hq hx Rx o hxR hle
-  set M : ℕ := Fintype.card (ArtinLSeriesCarrier_2 G κ m) with hMdefImpl
+  set M : ℕ := Fintype.card (CoeffIndex G κ m) with hMdefImpl
   obtain ⟨hValueNeZero_16, hByIdentity_51⟩ := powPos_20 invLeInv hϖ
   have ht : (0 : ℝ≥0) < ϖ := by exact_mod_cast hValueNeZero_16
   have hptImpl : FamilyOperations.GcdCondition (![0, 1, 2] : Fin 3 → ℤ) (1, 0) := by
@@ -227,8 +227,8 @@ theorem topBound_6 : ∀ c₀ ce : ℕ, ∃ C₁ : ℕ, ∀ (C c : ℕ), 8 ≤ C
     FamilyOperations.distDistBound ((artinLSeries_69 (artinLSeriesFilter_2 i) * ρ (artinLSeriesFilter_2 i) : ℕ) : ℝ≥0) id
       (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N))) with hz
   have hFamSmul : ∀ i : Fin 3, FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i))
-      (FamImpl.productSubmodules fun _ : G => FamilyOperations.distDistBound (ρ (artinLSeriesFilter_2 i) : ℝ≥0) id (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N))) =
-      FamImpl.productSubmodules fun _ : G => z i := by
+      (FamImpl.pi fun _ : G => FamilyOperations.distDistBound (ρ (artinLSeriesFilter_2 i) : ℝ≥0) id (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N))) =
+      FamImpl.pi fun _ : G => z i := by
     intro i
     have hc' : padicIntDistinct (artinLSeriesFilter_2 i) * (ρ (artinLSeriesFilter_2 i) : ℝ≥0) = ((artinLSeries_69 (artinLSeriesFilter_2 i) * ρ (artinLSeriesFilter_2 i) : ℕ) : ℝ≥0) := by
       rw [artinLSeriesIdentity_10]; push_cast; ring
@@ -259,21 +259,21 @@ theorem topBound_6 : ∀ c₀ ce : ℕ, ∃ C₁ : ℕ, ∀ (C c : ℕ), 8 ≤ C
     have hEImpl : IsUniformLocal (pairVariables (fun ω => (E ω).1) (fun ω => (E ω).2)) := hE
     obtain ⟨u, -, hd⟩ := hxR none (fun ω => (E ω).1) (indepIff.mp hEImpl).1
     exact dist_nonneg.trans hd
-  have hyI : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.productSubmodules fun _ : G => z i) (((Fintype.card G * R : ℕ) : ℝ) / ϖ)
+  have hyI : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.pi fun _ : G => z i) (((Fintype.card G * R : ℕ) : ℝ) / ϖ)
       (Fintype.card G * o₁) := by
     intro i
     refine coeffCondition_4 (coeffConditionFam_6 fun _ => hzI i) (le_of_eq ?_) le_rfl
     push_cast
     ring
   have hA : ∀ i : Fin 3, Le (zMod_51 𝓔 N) (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (x (artinLSeriesFilter_2 i)))
-      (FamImpl.productSubmodules fun _ : G => z i) (4 * (δ' * √(M : ℝ))) := by
+      (FamImpl.pi fun _ : G => z i) (4 * (δ' * √(M : ℝ))) := by
     intro i
     rw [← hFamSmul i]
     exact FamilyOperations.actInProof (FamilyOperations.actSmul (hle _) _)
       (mul_le_mul_of_nonneg_right (rpowNonnegLe _) (mul_nonneg hValueNonneg_5 hOneLeSM.le))
   have hG0Impl : (0 : ℝ) ≤ Fintype.card G * o₁ := mul_nonneg (Nat.cast_nonneg _) hValueNonneg_85
   have hActIdentity_4 := FamilyOperations.actInProof_7 injectiveInProof_2 hptImpl hk ht (R := Rx) (R' := Fintype.card G * R)
-    (ξ := fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (x (artinLSeriesFilter_2 i))) (y := fun i => FamImpl.productSubmodules fun _ : G => z i)
+    (ξ := fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (x (artinLSeriesFilter_2 i))) (y := fun i => FamImpl.pi fun _ : G => z i)
     (o := o + Fintype.card G * o₁) hA
     (fun i => coeffCondition_4 (hxR _) le_rfl (by linarith)) (fun i => coeffCondition_4 (hyI i) le_rfl (by linarith))
   have hD := FamilyOperations.actSmul hActIdentity_4 3
@@ -296,7 +296,7 @@ theorem topBound_6 : ∀ c₀ ce : ℕ, ∃ C₁ : ℕ, ∀ (C c : ℕ), 8 ≤ C
   have subalgebraInProof_29 := FamilyOperations.CondSuccCondition.distDistBound (sumInProof_4 fun v => (ρ v : ℝ≥0)) id valuationAlgebraMap_5
   rw [ArtinLSeries.CoefficientNets.YTsubAddCancelOfLeTheory.addIdentity_335] at subalgebraInProof_29
   have E2 := ArtinLSeries.CoefficientNets.YTsubAddCancelOfLeTheory.valuationStrictBound_3 MatrixMulApplyCondition subalgebraInProof_29
-  have E3 := FamilyOperations.CondSuccCondition.productSubmodules (σ := G) (fun _ : G => E2)
+  have E3 := FamilyOperations.CondSuccCondition.pi (σ := G) (fun _ : G => E2)
   have E := ArtinLSeries.CoefficientNets.YTsubAddCancelOfLeTheory.valuationStrictBound_3 hAlgebraMapIdentity_81 E3
   have hF := FamilyOperations.actInProof_2 hD E
   refine FamilyOperations.actInProof hF ?_

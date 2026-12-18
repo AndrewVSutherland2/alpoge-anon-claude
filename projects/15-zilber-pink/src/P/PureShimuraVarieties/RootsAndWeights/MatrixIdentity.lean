@@ -146,7 +146,7 @@ theorem singleIdentity_76 {V : Type} [AddCommGroup V] [Module ℚ V] (B : V →�
 open PureShimura.LT.M.InlCondition
 theorem InlCondition.matrixIdentity_818 {D : Dt} (R : InlCondition D.L D.y₀ E (Fin (r + 1))) (cm : FiniteDimensionalStarCondition E) (tendstoGtAtTop : 0 < r) (z : D.y₀ ≠ 0) (e : M.injectiveIdentity E R.h ≃ₗ[ℚ] MatrixMvPolynomialCondition n ℚ)
     (he : ∀ x y, e ⁅x, y⁆ = ad L ℚ (e x) *ᵥ e y) : ∃ (α : Matrix (Fin n) (Fin D.n) ℚ) (pt : matrixInProof_4 α *ᵥ D.y₀ ∈ pts L),
-      KInProof D ⟨n, L, _, pt⟩ α 0 ∧ ∃ P : IntermediateFieldMatrixSubmoduleData L (matrixInProof_4 α *ᵥ D.y₀) E (CartanMatrix.A r) ⊤, (P.FullImpl ∧ ∃ σ, P.μ σ ≠ 0) ∧
+      KInProof D ⟨n, L, _, pt⟩ α 0 ∧ ∃ P : IntermediateFieldMatrixSubmoduleData L (matrixInProof_4 α *ᵥ D.y₀) E (CartanMatrix.A r) ⊤, (P.ConjugatesCommute ∧ ∃ σ, P.μ σ ≠ 0) ∧
         ∃ R' : InlCondition L (matrixInProof_4 α *ᵥ D.y₀) E (Fin (r + 1)), R'.h = R.h ∧ R'.ρ = matrixInProof_54 e ∧ (∀ x, R'.ρ (mvPolynomialInProof_5 ℂ α *ᵥ x) = R.ρ x) ∧
           ∀ i, R'.ρ (P.e i) = single i.castSucc i.succ 1 ∧ P.e i ∈ R'.subringInProof_3 := by
   have := cm.1

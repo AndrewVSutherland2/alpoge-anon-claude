@@ -8,7 +8,7 @@ open Matrix Finset PureShimura.L
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4 Pair DenMatrixCondition PrimeMatrixCondition matrixInProof_7)
 open InvariantKernel (isAlgebraicIff submonoidInProof_4 CardSubMembershipCondition MatrixRankEvalDistinctSpanData matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition submonoidInProof_5)
 open InvariantKernel.A FixedLocusForms FixedLocusForms.Bc
-open FixedLocusForms.SubmoduleSystem hiding M
+open FixedLocusForms.TraceFormEmbeddings hiding M
 
 theorem algebraMapMemEval {D H : Dt} {m : ℕ} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}
     {φ : Matrix (Fin D.n) (Fin H.n) ℚ} {c : MatrixMvPolynomialCondition D.n ℝ} (p : Pair D m ρ ψ a z t e) (u : MatrixMulApplyCondition H D φ c) (inj : Function.Injective (continuousLinearMapProj_2 ρ))
@@ -111,7 +111,7 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
     rw [sk.mul, mul_assoc A', mul_assoc A', ← mul_assoc _ (ringHomEqSupport ψ A), cardInProof_2, ← mul_assoc,
       ← (isAdicCompleteIdeal_2 _ fun v => (cr _).1 (by rw [mulVec_mulVec, ← mulIdentity_4, mulIdentity_467 σ])).eq, mul_assoc, (mulIdentity_504 p rStrictBound_2).2.1, mul_one]
   generalize A' * A = P at memOfValuationLeOne MulIdentityMvPolynomialCondition
-  obtain ⟨colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff⟩ := mulIdentity_504 p memOfValuationLeOne
+  obtain ⟨colIdentityMemValuationSubring, argumentInProof_136, subIff⟩ := mulIdentity_504 p memOfValuationLeOne
   obtain ⟨κ, toSubringInProof, submatrixEqMul⟩ : ∃ κ : FlipCondition m₀ ℚ →ₗ[ℚ] FlipCondition m ℚ, (∀ x, Commute a (κ x)) ∧ ∀ {x} (r : x ∈ B a₀), κ x = infinitePlaceInProof ⟨x, hS.le r⟩ := by
     obtain ⟨pr, r⟩ := (Algebra.adjoin ℚ (insert a₀ (Set.range ρ₀))).val.toLinearMap.exists_leftInverse_of_injective
       (LinearMap.ker_eq_bot.2 Subtype.val_injective)
@@ -186,7 +186,7 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
     Set.forall_mem_insert.2 ⟨dA, Set.forall_mem_range.2 fun k => by rw [← powIdentityIdentity (ρ := ρ₀), hPowIdentityIdentity_3]; exact cardIdentity_2 dq (connInProof_2 q (natDegreeBound (.inr 4))) k⟩,
     Set.forall_mem_insert.2 ⟨by
       rwa [(Algebra.commute_of_mem_adjoin_singleton_of_commute (R := ℚ) (c := up ℝ (κ a₀)) (by
-        simpa [← AlgHom.map_adjoin_singleton] using ⟨_, submatrixEqMul botGt ▸ ((hκ _).2.2.2.2.2 rfl).1, rfl⟩) depInProof_5.symm).eq, mul_assoc, BinaryPolynomialImpl, mul_one],
+        simpa [← AlgHom.map_adjoin_singleton] using ⟨_, submatrixEqMul botGt ▸ ((hκ _).2.2.2.2.2 rfl).1, rfl⟩) depInProof_5.symm).eq, mul_assoc, argumentInProof_136, mul_one],
       Set.forall_mem_range.2 fun k => by
         rw [hθ, hPowIdentityEqMatrix, ← matrixIdentity_8, hValuePos_3, matrixIdentity_8, matrixIdentity_8, mulVec_mulVec, ← mvPolynomialInProof_176]; exact cardIdentity_2 dq (hDistB q (natDegreeBound (.inr 5))) k⟩⟩
     ((natDegreeBound (.inr 8)).pow two_ne_zero) hθ
@@ -207,7 +207,7 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
   have nz : continuousLinearMapProj_2 ρ (matrixInProof_4 (φ * φ') *ᵥ isAdicCompleteIdeal (ι'' *ᵥ 1)) * up ℝ F ≠ 0 := fun r => σ₁.hom.1.1 (funext fun k => by
     haveI : Nontrivial (FlipCondition m ℚ) := ⟨⟨_, _, R.pair.2.1⟩⟩
     rw [← matrixIdentity_8, ← hOneBound_26, matrixIdentity_8, ← hPowIdentityEqMatrix, hF, ← hSubmoduleMembership_3 (powIdentityMembership p₀ _) (CardBoxCondition subalgebraMatrixGt), ← hθ, (IsUnit.of_mul_eq_one _ colIdentityMemValuationSubring).mul_left_eq_zero,
-      (IsUnit.of_mul_eq_one _ BinaryPolynomialImpl).mul_right_eq_zero, map_eq_zero_iff _ injectiveInProof_40] at r
+      (IsUnit.of_mul_eq_one _ argumentInProof_136).mul_right_eq_zero, map_eq_zero_iff _ injectiveInProof_40] at r
     exact (one_ne_zero (congrFun (fa _ (xEqZero_23 f.fx k1Impl km (mul_mem (powIdentityMembership p₀ _) (CardBoxCondition subalgebraMatrixGt)) r)) k)).elim)
   have ofRealIdentity_13 := hF ▸ gMemA p U' (hF ▸ actionInProof_14 _ subalgebraMatrixGt) nz
   have inj : Function.Injective (continuousLinearMapProj_2 ρ) := (injective_iff_map_eq_zero _).2 fun v r => gMemA p (matrixInj R.cut.1) (f := 1)

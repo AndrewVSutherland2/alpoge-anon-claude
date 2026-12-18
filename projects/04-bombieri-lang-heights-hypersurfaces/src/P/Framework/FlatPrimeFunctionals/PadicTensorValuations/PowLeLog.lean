@@ -89,7 +89,7 @@ theorem logBound_136 (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) (e : E) :
   refine logLeC_3 h (W.sigma fun i => Fintype.piFinset fun k => lab (i k))
     (fun p k => (.inl (p.1 k), p.2 k)) (fun x hx => ?_) ?_
   · obtain ⟨r, i, ω, ho, rfl⟩ := evalIdentityIdentity_5 hx
-    refine ⟨⟨i, fun k => (ω k).lab (s.x (i k) e)⟩, mem_sigma.2 ⟨by simpa [W] using ho.scalarColumnImage, ?_⟩, rfl⟩
+    refine ⟨⟨i, fun k => (ω k).lab (s.x (i k) e)⟩, mem_sigma.2 ⟨by simpa [W] using ho.column, ?_⟩, rfl⟩
     exact Fintype.mem_piFinset.2 fun k => mem_image_of_mem _ (mem_univ _)
   · have hlab (c : κ) : (#(lab c) : ℝ) = Real.exp (logUniv_2 (s.x c e) I j) :=
       (Real.exp_log (Nat.cast_pos.2 (card_pos.2 (univ_nonempty.image _)))).symm

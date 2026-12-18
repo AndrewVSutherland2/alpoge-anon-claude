@@ -96,7 +96,7 @@ theorem existsCardValuationCondition [Val] {frameInProof : Frame} {h i x w s C E
   have hCardIdentity_107 : card (zMod T × Q) ≤ 2 ^ T * W := by simpa using hQ
   have hCardEqMulLeMul_7 : card (Q × dualNumber) ≤ W * (E * N) := by simpa using Nat.mul_le_mul hQ (cF.trans hCNImpl)
   have realInProof_41 : ∀ z, CoeffSupportCondition 0 (i + 2) (IsOpenIsConnectedCondition z * PrImpl (r z)) ∧ idealEqLog frameInProof.D (IsOpenIsConnectedCondition z * PrImpl (r z)) ≤ 2 ^ (E * N * (s + w)) := fun z =>
-    ⟨((hOneLeLog_2 z).1.mono (by omega) le_rfl).mul (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio, mulLeCard.trans ((mul_le_of_le_one_right
+    ⟨((hOneLeLog_2 z).1.mono (by omega) le_rfl).mul (SignTypeExactsCondition.adjoinEqTop _).epImpl, mulLeCard.trans ((mul_le_of_le_one_right
       (valueNonneg _ _) (oneBound_3 _)).trans ((hOneLeLog_2 z).2.trans (pow_le_pow_right₀ one_le_two cs)))⟩
   let fl : Bool × Bool → dualNumber → A₁ ⊕ A₂ := fun c j => cond c.1 (.inr (f₂ c.2 j)) (.inl (f₁ c.2 j))
   refine boxLePow (Box.primesENNRealLeX (m := m) (e := 3) _ (fun y p => r (fun v => y (elimInl_13 supIdentity p.1 v)) p.2) (fun p => (hr p.2).supportEqAlgebraMap _)
@@ -107,7 +107,7 @@ theorem existsCardValuationCondition [Val] {frameInProof : Frame} {h i x w s C E
     refine pow_le_pow_right₀ one_le_two ((Nat.mul_le_mul cs hCardIdentity_107).trans ?_)
     rw [mul_comm (2 ^ T), ← mul_assoc, mul_comm _ W]
     exact Nat.mul_le_mul_right _ (le_trans (Nat.mul_le_mul_left _ (by omega)) hm)
-  · exact (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul (CoeffSupportCondition.inlMemInr fun _ _ => (hOneLeLog_2 _).1.mono (by omega) (by omega))
+  · exact (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (CoeffSupportCondition.inlMemInr fun _ _ => (hOneLeLog_2 _).1.mono (by omega) (by omega))
   · have hc' : c + card (zMod T × Q) * (E * N * w + E * N * (s + w) + E * N * (p.m + 2)) + frameInProof.s ≤ h := by
       refine le_trans (Nat.add_le_add_right (Nat.add_le_add_left ((Nat.mul_le_mul_right _ hCardIdentity_107).trans ?_) _) _) hc
       rw [mul_assoc, mul_comm]

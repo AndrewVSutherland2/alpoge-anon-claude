@@ -3,7 +3,7 @@ import P.CanonicalClassInequality.NodeLengthInequality.ToFunMatrixZMod
 
 noncomputable section
 
-namespace Arithmetic.Parshin.CanonicalClassInequality.PointsImpl
+namespace Arithmetic.Parshin.CanonicalClassInequality.DualSpannedByPlaceEvals
 
 open Module FunctionFieldCurves
 open scoped NNReal Classical
@@ -155,4 +155,4 @@ theorem univBound (hK : SchemeBranchSmoothCurveIntegralData) (hB : ElimInrCondit
   rw [hC.arithmeticCondition_5 L (S.K i) _ hdegImpl] at hlength
   exact rEqZero ((Submodule.mem_bot L).mp hlength)
 
-end Arithmetic.Parshin.CanonicalClassInequality.PointsImpl
+end Arithmetic.Parshin.CanonicalClassInequality.DualSpannedByPlaceEvals

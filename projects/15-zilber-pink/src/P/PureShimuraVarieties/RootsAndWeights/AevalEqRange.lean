@@ -1,12 +1,12 @@
 import P.PureShimuraVarieties.RootsAndWeights.RanDiagonal
 import P.PureShimuraVarieties.RootsAndWeights.ValueEqZero
-import P.PureShimuraVarieties.RootsAndWeights.ProductSubmodules
+import P.PureShimuraVarieties.RootsAndWeights.LeftInverseMulVec
 
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.LT.A
 open Matrix PureShimura.L PureShimura.Lie Complex
-open PureShimura.MinusculeWeights (subringInProof_27 PrimrecConstCondition DiagonalMvPolynomialCondition ringHomEqSupport inlGtInr fderivEqAdd mvPolynomialInProof_2 subgroupEquiv_3 subringInProof_5 SingleSubmoduleCondition subringInProof artinLSeriesFilter AdImpl SubringContainsSpecialLinear)
+open PureShimura.MinusculeWeights (subringInProof_27 PrimrecConstCondition DiagonalMvPolynomialCondition ringHomEqSupport inlGtInr fderivEqAdd mvPolynomialInProof_2 subgroupEquiv_3 subringInProof_5 SingleSubmoduleCondition subringInProof TransverseInvolutions AdImpl SubringContainsSpecialLinear)
 open PureShimura.W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2)
 open PureShimura.InvariantKernel (matrixInProof_8)
 variable {D : Dt} {J : MatrixMvPolynomialCondition D.n ℝ} {E : IntermediateField ℚ ℂ} {ι : Type} [Fintype ι] [DecidableEq ι] {h : ι → ℂ} {ν : valuationSubringArithmeticAction → ι → ℤ}

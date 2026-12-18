@@ -96,17 +96,17 @@ theorem mulMemTop_2 (E : ackIterateSuccApply e) (psImpl : PrimeLiftCondition) {b
   have c2 := ringHomCongrFunLe E s2 sp (matrixInProof_85 (ringHomMapDetGt e.ι m' pm) n₂)
   obtain ⟨⟨_, -, -, f1, -⟩, E₀, finiteIndexInProof_14, w₀⟩ := t
   obtain ⟨E₁, o₁, w₁⟩ := t'.2
-  obtain ⟨U, r1, u1⟩ := existsRelativeInequalityAt_2 h3 (P := P') (relativeInequalityAt (matrixInProof_8 Δ).1 (by rw [← w₀]; exact coprimeOneLeftAdjoinIff) primeWittVector_2 finiteIndexInProof_14) (x' := ev.comp (i.comp (ξ.comp Δ.F)))
+  obtain ⟨U, r1, u1⟩ := existsPresentedInChart_2 h3 (P := P') (presentedInChart_of_eq (matrixInProof_8 Δ).1 (by rw [← w₀]; exact coprimeOneLeftAdjoinIff) primeWittVector_2 finiteIndexInProof_14) (x' := ev.comp (i.comp (ξ.comp Δ.F)))
     (subIff_9.1 (subLtOne s2 fun w => n (ξ (Δ.F w)))) (1 * comapIffValuation e (Δ.k.map (ev.comp (i.comp ξ))))
-  obtain ⟨U', r2, primrecGtUnpair⟩ := existsRelativeInequalityAt_2 h3 (P := Q') (relativeInequalityAt (matrixInProof_8 Δ').1 (by rw [← w₁]; exact coprimeOneLeftAdjoinIff) hExistsSingleMembership o₁) (x' := ev.comp (toRingHomIdeal.comp Δ'.F))
+  obtain ⟨U', r2, primrecGtUnpair⟩ := existsPresentedInChart_2 h3 (P := Q') (presentedInChart_of_eq (matrixInProof_8 Δ').1 (by rw [← w₁]; exact coprimeOneLeftAdjoinIff) hExistsSingleMembership o₁) (x' := ev.comp (toRingHomIdeal.comp Δ'.F))
     (subIff_9.1 (subLtOne s2 fun w => n₂ (Δ'.F w))) (g⁻¹ * comapIffValuation e (Δ'.k.map (ev.comp toRingHomIdeal)))
   obtain ⟨y, b, F, e1, k1Impl, oneMemPow⟩ := mulMemExistsSingle_2 u1
   obtain ⟨y', b', F', e1', k2Impl, powBoundInProof⟩ := mulMemExistsSingle_2 primrecGtUnpair
   replace lv := fun M q => lv M q _ _ _ _ (mulEqSubmodule (insertDistinct (kerRange Δ'.iso.2.1 _) (analyticAtGtDet (aevalIdentity_7 (matrixInProof_8 Δ').2 _))) (mulEqSubmodule fl (kerRange f1 i))) v n n'
     (polynomialIdentityIffValuation r1 e1) (polynomialIdentityIffValuation r2 e1') k1Impl k2Impl oneMemPow powBoundInProof
   obtain ⟨α, hk, maxMatrix, -, w⟩ := lv 1 (Nat.coprime_one_left p)
-  refine ⟨_, _, _, _, g⁻¹, ⟨powBoundInProof_82 h3 toLocInProof_2 (polynomialIdentityIffValuation r1 e1), c1.1, c1.2, s2, one_mem _, relativeInequalityAtIff u1 e1⟩,
-    ⟨powBoundInProof_82 h3 powIdentity_18 (polynomialIdentityIffValuation r2 e1'), c2.1, c2.2, s2, (intermediateFieldEqTop_3 e.hH.1 g1).1, relativeInequalityAtIff primrecGtUnpair e1'⟩, ⟨α, hk, maxMatrix, aEqB_24 h3 fun M _ q => ?_,
+  refine ⟨_, _, _, _, g⁻¹, ⟨powBoundInProof_82 h3 toLocInProof_2 (polynomialIdentityIffValuation r1 e1), c1.1, c1.2, s2, one_mem _, presentedInChartIff u1 e1⟩,
+    ⟨powBoundInProof_82 h3 powIdentity_18 (polynomialIdentityIffValuation r2 e1'), c2.1, c2.2, s2, (intermediateFieldEqTop_3 e.hH.1 g1).1, presentedInChartIff primrecGtUnpair e1'⟩, ⟨α, hk, maxMatrix, aEqB_24 h3 fun M _ q => ?_,
       smul_right_injective _ n0 ?_⟩, fun b b' => ⟨valuationLePow q3Impl b b', (nonsing_inv_nonsing_inv _ isUnitDet_2).symm ▸ valuationLePow q1Impl b b'⟩⟩
   · obtain ⟨β, -, -, cg, w'⟩ := lv M q
     rw [matrixSubEqZeroEq_3 notBallCountable (Δ'.c.fr _ _ _ powBoundInProof).2.1 (smul_right_injective _ n0 (w.trans w'.symm))]
@@ -136,7 +136,7 @@ theorem selDen_2 (ty : MvPolynomialTopCondition_4) (nat : MvPolynomialTopConditi
   obtain ⟨cd, -, matrixEqExp⟩ := matrixEqExp D 𝒞 g selImpl
   obtain ⟨ce, -, depGtTwo⟩ := depGtTwo D 𝒞 g selImpl
   obtain ⟨c, hc⟩ : ∃ c, c = c0 + c1 + c2 + c3Impl + ofNatCond + ofNatCond_2 + dvdRflAlg + dvdRflMk + htFinrankBound + mkHu + caImpl + cbImpl + cd + ce + 1 := ⟨_, rfl⟩
-  have := PureShimuraBounds.Y.RelativeInequalityAt.differentiableOnGtEval hc.le
+  have := PureShimuraBounds.Y.SizeBoundAt.differentiableOnGtEval hc.le
   refine ⟨c, by omega, ?_⟩
   rintro p _ e rfl l r ψ N P h b h' Q Λ Δ Δ' m ⟨𝔞, P₁, Q₁, n1, n2Impl, ⟨h₂, mQ⟩, sl, st⟩ x x'
   replace E := E p e rfl (by omega)

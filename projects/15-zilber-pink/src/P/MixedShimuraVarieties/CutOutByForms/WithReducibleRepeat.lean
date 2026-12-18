@@ -5,7 +5,7 @@ import P.MixedShimuraVarieties.MixedSiegelBounds.OfAssociativeAlgebraOfAssociati
 
 set_option autoImplicit false
 noncomputable section
-namespace MixedSiegelBounds.ProjectiveVarietiesImpl
+namespace MixedSiegelBounds.PresentationBounds
 open Matrix Complex MvPolynomial Filter Topology
 open SiegelModularVarieties OptimalSubvarieties SiegelModularVarieties.MumfordTateBounds.T
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -183,4 +183,4 @@ theorem htsImpl (fx : SiegelOptimalBounds.subgroupRingAut) (f : MumfordTateBound
     exact ⟨this.1, this.2.1.imp fun t a => ⟨a.1, a.2.1, a.2.2.trans (Nat.cast_le.2 (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by norm_num) R))⟩,
       this.2.2⟩
 
-end MixedSiegelBounds.ProjectiveVarietiesImpl
+end MixedSiegelBounds.PresentationBounds

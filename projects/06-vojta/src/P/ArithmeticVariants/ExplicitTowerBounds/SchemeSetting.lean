@@ -9,8 +9,8 @@ theorem towerGt_4 :
     NumberFieldGermCondition_3 (fun n β _ => tower 3 (10 ^ 15 * (factorialInProof_31 (GrowthSteps.arithmeticInProof 0)^[9] n β + 1) ^ 5)) fun n β d L =>
       tower 3 (10 ^ 15 * (factorialInProof_31 (GrowthSteps.arithmeticInProof 0)^[9] n β + 1) ^ 5) *
         (d * (1 + Real.log d) ^ tower 3 (10 ^ 15 * (factorialInProof_31 (GrowthSteps.arithmeticInProof 0)^[9] n β + 1) ^ 5) + L) + d := by
-  have frames := PointsImpl.towerCondition
-  unfold PointsImpl.TowerCondition at frames
+  have frames := ExplicitTowerBounds.towerCondition
+  unfold ExplicitTowerBounds.TowerCondition at frames
   have h := hlengthErr basisAdjoinRange.maximalIdealEqLog hGGIndepHspanHsize.reg hGGIndepHspanHsize.linear hGGIndepHspanHsize.dependent _ _
     (factorialGt_4 boundedParameters.bounded compactnessRegSpecialise.root frames)
   beta_reduce at h

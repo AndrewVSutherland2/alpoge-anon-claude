@@ -1,5 +1,5 @@
 module
-public import P.EffectiveAbelianVarieties.DerivationValuationBounds.IsDedekindDomainNeIsIntegral
+public import P.EffectiveAbelianVarieties.DerivationValuationBounds.ExistsEmbeddingRegularForm
 public import P.EffectiveAbelianVarieties.DerivationValuationBounds.FunctionFieldDim
 public import P.EffectiveAbelianVarieties.DerivationValuationBounds.EvalEqZero
 public import P.EffectiveAbelianVarieties.DerivationValuationBounds.ValueIdentity
@@ -12,7 +12,7 @@ open Arithmetic.AbelianHeights.Neron Arithmetic.AbelianHeights.Dual Arithmetic.A
 
 public theorem hbaseAlgebraMapMap : DualDualConditionExpansionData → IntermediateFieldAlgebraicCondition → DerivationValuationCondition → AlgebraMapAdjoinCondition_2 → AddSubmonoidEuclideanSpaceCondition := by
   intro k ofSymmApply hV hX K _ A m hm hg
-  obtain ⟨F, _, _, ψ, hψ, hcov, hreg, hsum⟩ := isDedekindDomainNeIsIntegral k K A m hm hg
+  obtain ⟨F, _, _, ψ, hψ, hcov, hreg, hsum⟩ := exists_embedding_regular_form k K A m hm hg
   have hbase : ∀ {Ω Ω' : Type} [Field Ω] [Algebra AlgebraicClosureCarrier Ω] [Field Ω'] [Algebra AlgebraicClosureCarrier Ω'] (l : Ω →ₐ[AlgebraicClosureCarrier] Ω'),
       (l : Ω →+* Ω').comp ((algebraMap AlgebraicClosureCarrier Ω).comp (algebraMap K AlgebraicClosureCarrier)) =
         (algebraMap AlgebraicClosureCarrier Ω').comp (algebraMap K AlgebraicClosureCarrier) := fun l => by

@@ -12,7 +12,7 @@ theorem pIdentityContainsSpecialLinear (eisensteinSeriesUpperHalfPlane : Algebra
   obtain ⟨c₁, rfl⟩ := pIdentity_30 d₁
   obtain ⟨c₂, rfl⟩ := pIdentity_30 d₂
   have y := eisensteinSeriesUpperHalfPlane s κ η I R b n pr
-  have factorialBoundIdentity : ∀ k, ContainsSpecialLinearImpl (A k R) := fun k => le_trans b (rBound_3 k R)
+  have factorialBoundIdentity : ∀ k, IsLarge (A k R) := fun k => le_trans b (rBound_3 k R)
   have l : 2 ≤ A 11 R := le_trans (by omega) (show 65536 ≤ _ from factorialBoundIdentity 11)
   have l1 := one_le_two.trans l
   have r := rBound_3 11 R

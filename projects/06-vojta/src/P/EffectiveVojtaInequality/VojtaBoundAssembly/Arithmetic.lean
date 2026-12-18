@@ -1,5 +1,5 @@
 module
-public import P.EffectiveVojtaInequality.VojtaBoundAssembly.CutOutInWeight
+public import P.EffectiveVojtaInequality.VojtaBoundAssembly.JacobianExchange
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 
 @[expose] public section
@@ -59,7 +59,7 @@ private theorem sqrtBoundLeJump {G : ℕ → ℕ} (hG : ValuationCondition G) {g
       exact hG.up (j := 99) (hG.add_memInProof h₁ h₂) (by norm_num)
   exact (hG.powLeSize le_rfl (Nat.add_le_add_right (monotoneSqrtBound hG g hi) d)).trans hrec
 
-theorem arithmeticInProof_12 : AbcStatementRelativeInequalityAt_2 := by
+theorem arithmeticInProof_12 : EliminationStepOfTrichotomy := by
   intro G G' hJImpl next step g σ ν _ _ _ _ ρ S hcard hρ hS F _ _ g' r hg' hr x v c htan isIntegralInProof_181 hContradiction hdisc hc
   have hG := hJImpl.1
   have hJ' : ∀ b, jump G b ≤ G' b := fun b => by simpa using hJImpl.2 b
@@ -90,8 +90,8 @@ theorem arithmeticInProof_12 : AbcStatementRelativeInequalityAt_2 := by
       _ = r * (G' (g + d) * ht (c j)) := by ring
       _ ≤ r * ∑ l, ht (x l) := mul_le_mul_of_nonneg_left (hc j) hr0
   suffices key : ∀ m i (S₁ : MvPolynomialSmallAevalIsLeftData σ) (c₁ : S₁.γ → F), S₁.U.card = m → S₁.U.card + i ≤ g →
-      S₁.CardNatAbsCondition (sqrtBound G g i) → S₁.RelativeInequalityAt c₁ (x ∘ .inl) → S₁.T.card ≤ S.T.card → (∀ j', ∃ j, c₁ j' = c j) →
-      Exceptional (G' g) (x ∘ .inl) ∨ ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.RelativeInequalityAt c' (x ∘ .inl) ∧
+      S₁.CardNatAbsCondition (sqrtBound G g i) → S₁.IsEtalePoint c₁ (x ∘ .inl) → S₁.T.card ≤ S.T.card → (∀ j', ∃ j, c₁ j' = c j) →
+      Exceptional (G' g) (x ∘ .inl) ∨ ∃ (S' : MvPolynomialSmallAevalIsLeftData σ) (c' : S'.γ → F), S'.CardNatAbsCondition (G' g) ∧ S'.IsEtalePoint c' (x ∘ .inl) ∧
         (∀ j, ht (c' j) ≤ r * ∑ l, ht (x l)) ∧ S'.T.card < S.T.card from
     key _ 0 S c rfl (by have := Finset.card_le_univ S.U; have := hS.1; omega) hS isIntegralInProof_181 le_rfl fun j => ⟨j, rfl⟩
   intro m

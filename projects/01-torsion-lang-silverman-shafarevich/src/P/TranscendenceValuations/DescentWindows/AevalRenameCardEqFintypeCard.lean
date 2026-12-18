@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.ProjectiveEndomorphisms.ValueGroupValuation
-import P.TranscendenceValuations.BoundedComplexityLifts.ProveClosedDistanceConstraints
+import P.TranscendenceValuations.BoundedComplexityLifts.ExistsAlgClosedCharZeroEmbedding
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -36,7 +36,7 @@ theorem rel : MvPolynomialCardCondition := by
   refine ⟨μ, fun e => n (by rw [e, map_zero]), boundedDegree_10 b, ?_⟩
   rintro Ω _ _ c ⟨y, s⟩
   by_contra o
-  obtain ⟨Ω', _, _, _, φ, -⟩ := proveClosedDistanceConstraints Ω
+  obtain ⟨Ω', _, _, _, φ, -⟩ := exists_algClosed_charZero_embedding Ω
   refine h Ω₀ c₀ ((k Ω' (φ ∘ c) ?_ fun q m => ?_).1 ⟨φ ∘ y, fun l => ?_⟩) (aEqZero_3.2 i)
   · rwa [← polynomialIdentity_3, map_ne_zero]
   · rw [algebraicIndependent_iff.1 i q (r q m).2, map_zero]

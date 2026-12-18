@@ -101,7 +101,7 @@ def commuteIdentity (k : Fin F.M) : E.S.X := E.mLeN_2 (F.p ⊞₂ F.matrixInProo
 
 def x' : E.S.X := E.mLeN_2 (F.p ⊞₂ F.subgroupEquiv_3)
 
-def grpOver : E.S.X := LocalImpl.MetricSpaceDivPowTheory.eNNRealLeBall Finset.univ F.commuteIdentity
+def grpOver : E.S.X := ResidueTowers.MetricSpaceDivPowTheory.eNNRealLeBall Finset.univ F.commuteIdentity
 
 end NeZeroSubmoduleExpIdentityMLeNData
 

@@ -42,7 +42,7 @@ theorem submoduleGt_111 (F : E.LocalLogConditionRLeTopLeData) : IsUniformLocal f
   funext ω α
   cases α <;> rfl
 
-theorem flat (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
+theorem flat (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
     ∃ 𝒦 : Set E.w.W.M.F, SmulBoxMatrixInfixlData 𝒦 ∧ (∀ i < F.S.r, artinLSeriesLocalResolutionData_7 F i ∈ 𝒦) ∧ F.spanUniv_14 ∈ 𝒦 := by
   refine ⟨0, fun E _ F => ?_⟩
   have hU := submoduleGt_111 F

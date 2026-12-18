@@ -5,8 +5,8 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl.LamMvPolynomialCondition
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition
-open Parshin.DataImpl.SubringOrderExponentTestData (NameSpanChartKindData)
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition
+open Parshin.BranchFrames.SubringOrderExponentTestData (NameSpanChartKindData)
 open scoped Classical
 
 abbrev ContinuousDifferentiableCondition (S : DepTauCardDepData) (w : ℕ) : Type := Fin S.g × Fin (dim S.g w) × Fin S.M

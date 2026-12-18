@@ -34,8 +34,8 @@ theorem propextGt {Γ : Type} [Fintype Γ] {E : MixedSampleSpace → Γ} (hE : I
 
 theorem PairMemDomUpperData.coneLeMatrix (P : Nat.Primes) [Fact (P : ℕ).Prime] (hP : 7 ≤ (P : ℕ)) {n : ℕ}
     {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) (B : FamElimInrDepNilData) :
-    -ZeroFreeHalfPlane.Cone.eNNRealLeMetric P n a ≤ conePairing (w.coneImpl P n a E) (B.existsCharZeroIsAlgClosed (w.A.res P)) := by
-  unfold PairMemDomUpperData.coneImpl
+    -ZeroFreeHalfPlane.Cone.eNNRealLeMetric P n a ≤ conePairing (w.localDigitFiltration P n a E) (B.existsCharZeroIsAlgClosed (w.A.res P)) := by
+  unfold PairMemDomUpperData.localDigitFiltration
   rw [dif_pos hP]
   have hneg : B.existsCharZeroIsAlgClosed (w.A.res P) = (w.core P).evalEqZero_2 (B.existsCharZeroIsAlgClosed (w.core P).W') := by
     unfold FamElimInrDepNilData.existsCharZeroIsAlgClosed
@@ -64,23 +64,23 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distGt_3 {q : ℕ} [NeZero q] 
   have h7 : 7 ≤ (P : ℕ) := sc.ω.naturalInProof P hP
   have hpos := w.coneLeMatrix P h7 J.of_applyInProof hE.valuationIdentity_2 B
   have hENNRealGt : ZeroFreeHalfPlane.Cone.eNNRealLeMetric P sc.n a = rangeIoi_2 sc.n a :=
-    coneEqRangeIoi w.fueterPolyaConjectureStatement P J.of_applyInProof.1 J.supp (sc.existsComputableEffectiveCase P hP).1
+    coneEqRangeIoi w.window_spec P J.of_applyInProof.1 J.supp (sc.existsComputableEffectiveCase P hP).1
   rw [hENNRealGt] at hpos
-  have hnc : radius (w.coneImpl P sc.n a E) ≤ radius (J.Y X) + sc.e := by
-    have htriImpl := dist_triangle (w.coneImpl P sc.n a E) (w.A.reduceFiltration P (J.Y X)) 0
-    have h1Impl : dist (w.coneImpl P sc.n a E) (w.A.reduceFiltration P (J.Y X)) ≤ sc.e := by rw [dist_comm]; exact h1
-    have hc0 : radius (w.coneImpl P sc.n a E) = dist (w.coneImpl P sc.n a E) 0 := rfl
+  have hnc : radius (w.localDigitFiltration P sc.n a E) ≤ radius (J.Y X) + sc.e := by
+    have htriImpl := dist_triangle (w.localDigitFiltration P sc.n a E) (w.A.reduceFiltration P (J.Y X)) 0
+    have h1Impl : dist (w.localDigitFiltration P sc.n a E) (w.A.reduceFiltration P (J.Y X)) ≤ sc.e := by rw [dist_comm]; exact h1
+    have hc0 : radius (w.localDigitFiltration P sc.n a E) = dist (w.localDigitFiltration P sc.n a E) 0 := rfl
     have hr0 : radius (w.A.reduceFiltration P (J.Y X)) = dist (w.A.reduceFiltration P (J.Y X)) 0 := rfl
     have hr : radius (w.A.reduceFiltration P (J.Y X)) = radius (J.Y X) := ArithmeticGaussianGeometry.resIdentity_3 P _
     linarith
-  have hdc : dist (w.coneImpl P sc.n a E) (B.existsCharZeroIsAlgClosed (w.A.res P)) ≤
+  have hdc : dist (w.localDigitFiltration P sc.n a E) (B.existsCharZeroIsAlgClosed (w.A.res P)) ≤
       √((radius (J.Y X) + sc.e) ^ 2 + radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a) := by
     apply Real.le_sqrt_of_sq_le
     rw [integrableOnEqIoi, hnB]
-    have h0 := valueNonneg (w.coneImpl P sc.n a E)
+    have h0 := valueNonneg (w.localDigitFiltration P sc.n a E)
     nlinarith
   calc dist (w.A.reduceFiltration P (J.Y X)) (B.existsCharZeroIsAlgClosed (w.A.res P))
-      ≤ dist (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P sc.n a E) + dist (w.coneImpl P sc.n a E) (B.existsCharZeroIsAlgClosed (w.A.res P)) :=
+      ≤ dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n a E) + dist (w.localDigitFiltration P sc.n a E) (B.existsCharZeroIsAlgClosed (w.A.res P)) :=
         dist_triangle _ _ _
     _ ≤ sc.e + √((radius (J.Y X) + sc.e) ^ 2 + radius (B.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ^ 2 + 2 * rangeIoi_2 sc.n a) :=
         add_le_add h1 hdc

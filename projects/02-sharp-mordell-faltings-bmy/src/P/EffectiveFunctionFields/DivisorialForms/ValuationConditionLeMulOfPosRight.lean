@@ -63,7 +63,7 @@ theorem valuationConditionLeMulOfPosRight : LiftCutOutInWeightCondition_3 := by
     apply hH0
     have := (injective_iff_map_eq_zero _).1 X.basis.1 _ h0
     exact MvPolynomial.map_injective _ (algebraMap ℤ ℚ).injective_int (by simpa using this)
-  have key : ∀ f, X.IsFormImpl m f → ∀ l O, UpdateCondition_2 X.τ l O →
+  have key : ∀ f, X.IsRegularLogPluriform m f → ∀ l O, UpdateCondition_2 X.τ l O →
       aeval X.τ H ^ m * f / X.τ l ^ (g * G g) ∈ O := by
     intro f hf l O hO
     obtain ⟨hdivImpl, differentiableOnEqExp⟩ := (hPL d X O).2 l hO

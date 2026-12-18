@@ -14,10 +14,10 @@ variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {ι ι' κ : Ty
   {S₀ : A.M.Sub ι} {S' : A.M.Sub ι'} {t : Matrix Unit ι ℚ} {U U' : A.M.Sub Unit}
 
 theorem comapSubmodule_10 (h₀ : A.IsStepGenerated S₀) (hU : A.IsStepGenerated U) : A.IsStepGenerated (S₀ ⊓ U.comap t) :=
-  submoduleSystemInf h₀ (comapSubmoduleSub t hU)
-theorem comapSubmoduleEqU (ht : (S₀.map t : A.M.Sub Unit) = ⊤) (U : A.M.Sub Unit) :
+  submoduleSystemInf h₀ (comapSub t hU)
+theorem comapEqU (ht : (S₀.map t : A.M.Sub Unit) = ⊤) (U : A.M.Sub Unit) :
     (S₀ ⊓ U.comap t).map t = U := by
-  rw [comapSubmoduleIdentity_2, ht, top_inf_eq]
+  rw [comapIdentity_2, ht, top_inf_eq]
 theorem matrixLeCard_2 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.Sub Unit) = ⊤) (hU : A.IsStepGenerated U)
     {q : ℚ} (hq : 0 < q)
     (hn : StepLogCondition_2 t q) : |d.supportGtLog S₀ t U - (d.rationalMapDegreeDefect S₀ t - d.rationalMapDegreeDefect (directSumSubspace S₀ U) (fromCols t (q • 1)) +
@@ -30,7 +30,7 @@ theorem matrixLeCard_2 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.S
   set K := directSumSubspace S₀ U ⊓ SubmoduleSystem.Sub.comap (fromCols t (q • (1 : Matrix Unit Unit ℚ))) ⊥
   have hComapSubmoduleIdentity := comapSubmodule_10 (t := t) h₀ hU
   have hV₁ : ((S₀ ⊓ U.comap t).map ((-q⁻¹) • t) : A.M.Sub Unit) = U := by
-    rw [smulMemMapSmulEq hc.isUnit, comapSubmoduleEqU ht]
+    rw [smulMemMapSmulEq hc.isUnit, comapEqU ht]
   have ker : ∀ x ∈ K.1, arithmeticAction A.M.W t (fun i => x (.inl i)) = -(q • fun k => x (.inr k)) :=
     fun x hx => eq_neg_of_add_eq_zero_left (by simpa [arithmeticActionIdentity_6, actIdentity] using hx.2)
   have hK₁ : (K.map (fromCols (0 : Matrix Unit ι ℚ) 1) : A.M.Sub Unit) = U := by
@@ -67,7 +67,7 @@ theorem matrixLeCard_2 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.S
     (fun x _ => subIff_3.2 (by simp [Matrix.fromCols_mul_fromRows]))
     (hV₁.trans hK₁.symm)
   have smImpl := d.addIdentity_31 hComapSubmoduleIdentity t hc
-  rw [comapSubmoduleEqU ht, Rat.cast_neg, Rat.cast_inv, abs_neg, abs_inv, abs_of_pos hq', Real.log_inv] at smImpl
+  rw [comapEqU ht, Rat.cast_neg, Rat.cast_inv, abs_neg, abs_inv, abs_of_pos hq', Real.log_inv] at smImpl
   have := d.matrixEqSubmoduleSystem h₀ hU t (q • (1 : Matrix Unit Unit ℚ)) (ht ▸ le_top)
   have := valueNonneg_22 (2 * Fintype.card ι + 1)
   rw [Fintype.card_sum, Fintype.card_unit] at m₁ m₂
@@ -92,7 +92,7 @@ theorem addBound_92 (h₀ : A.IsStepGenerated S₀) (hS' : A.IsStepGenerated S')
       simpa [e b hb, smul_smul, hq] using V.1.smul_mem q⁻¹ ⟨b, hb, rfl⟩)⟩
   have h₂' : S' ≤ SubmoduleSystem.Sub.comap (t' - (q • t) * g) ⊥ := by rwa [Matrix.smul_mul]
   have h₃ : V = (S₀ ⊓ V.comap t).map (q • t) := by
-    rw [smulMemMapSmulEq hq.isUnit, comapSubmoduleIdentity_2]
+    rw [smulMemMapSmulEq hq.isUnit, comapIdentity_2]
     refine (inf_eq_right.2 ?_).symm
     rintro _ ⟨b, hb, rfl⟩
     exact ⟨q • arithmeticAction A.M.W g b, S₀.1.smul_mem q (h₁ ⟨b, hb, rfl⟩), by rw [map_smul, e b hb]⟩
@@ -107,7 +107,7 @@ theorem matrixEqRel [DecidableEq ι] (ℓ : Nat.Primes) (X X' : A.M.Sub ι) :
       fromCols (1 : Matrix ι ι ℚ) (1 : Matrix ι ι ℚ) := by
     ext i (j | j) <;> simp [intMatrixCast, Matrix.one_apply]
   unfold localImageDefectENNReal
-  rw [hc, directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS, A.realize_directSum, directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS,
+  rw [hc, directSumIdentity, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS, A.realize_directSum, directSumIdentity, SubmoduleSystem.Sub.matrixEqS,
     SubmoduleSystem.Sub.matrixEqS]
 private theorem addBound_470 {x₁ x₂ u w v X₁ X₂ Y₂ Y₃ : ℝ≥0∞} (h₁ : x₁ + x₂ = u + w)
     (h₂ : v + u = X₁ + X₂) (h₃ : X₂ ≤ Y₃) (h₄ : w ≤ Y₂) : x₁ + x₂ + v ≤ X₁ + Y₂ + Y₃ := by
@@ -168,10 +168,10 @@ theorem degIdentity_11 (ht : (S₀.map t : A.M.Sub Unit) = ⊤) (U : A.M.Sub Uni
       A.globalImageDefect (matrixInProof_195 t) (S₀ ⊓ U.comap t) - FiniteMassSubmoduleSystem.rank U * Real.log (denMatrix t) := by
   have h : (denMatrix t : ℚ) ≠ 0 := by exact_mod_cast (valuePos_34 t).ne'
   have hkerImpl : restrictedKernel (matrixInProof_195 t) (S₀ ⊓ U.comap t) = S₀ ⊓ SubmoduleSystem.Sub.comap t ⊥ := by
-    rw [restrictedKernel, matrixEqDenMatrix, comapSubmoduleIdentity_6 h.isUnit, inf_assoc, ← comapSubmoduleIdentity_3,
+    rw [restrictedKernel, matrixEqDenMatrix, comapIdentity_6 h.isUnit, inf_assoc, ← comapIdentity_3,
       inf_eq_right.2 bot_le]
   unfold ArakelovDegree.supportGtLog ArakelovDegree.rationalMapDegreeDefect ArakelovDegree.integralMapDegreeDefect
-  rw [hkerImpl, isUnitNeEq, comapSubmoduleEqU ht]
+  rw [hkerImpl, isUnitNeEq, comapEqU ht]
   ring
 theorem degBoundInProof_3 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.Sub Unit) = ⊤)
     (hU : A.IsStepGenerated U) (hU' : A.IsStepGenerated U') :
@@ -193,8 +193,8 @@ theorem degBoundInProof_3 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.
     · refine submoduleSystemIffArithmeticAction.2 ?_
       rw [map_sub, eyImpl, ← e, add_sub_cancel_left]; exact hu'
   have hinf : S₀ ⊓ (U ⊓ U').comap t = (S₀ ⊓ U.comap t) ⊓ (S₀ ⊓ U'.comap t) := by
-    rw [comapSubmoduleIdentity_3, inf_inf_distrib_left]
-  have iX : ∀ V, rationalImage (matrixInProof_195 t) (S₀ ⊓ V.comap t) = V := fun V => by rw [isUnitNeEq, comapSubmoduleEqU ht]
+    rw [comapIdentity_3, inf_inf_distrib_left]
+  have iX : ∀ V, rationalImage (matrixInProof_195 t) (S₀ ⊓ V.comap t) = V := fun V => by rw [isUnitNeEq, comapEqU ht]
   have tm := primesBound_2 d (matrixInProof_195 t) hFibIdentity hHmonoIdentity_3 (by rw [← hinf, iX, iX, iX])
   rw [iX, iX] at tm
   have sl := d.degBoundInProof hFibIdentity hHmonoIdentity_3

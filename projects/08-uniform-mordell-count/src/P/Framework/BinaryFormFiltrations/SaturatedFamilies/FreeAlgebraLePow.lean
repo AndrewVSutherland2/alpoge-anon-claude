@@ -52,7 +52,7 @@ include hg
 
 theorem addIff_23 {x : Fin n → M.W} :
     (Fin.cons 0 x : Fin (n + 1) → M.W) ∈ (𝔟.supportMemIdeal g (n + 1)).1 ↔ x ∈ (𝔟.supportMemIdeal g n).1 := by
-  rw [← arithmeticActionCons, ← submoduleSystemIffArithmeticAction, 𝔟.comapSubmoduleIdentity_12 hg]
+  rw [← arithmeticActionCons, ← submoduleSystemIffArithmeticAction, 𝔟.comapIdentity_12 hg]
 
 theorem addEqPow_7 (h : s (N + 1) = ⊥) :
     freeAlgebraLePow 𝔟 s g (n + 1) (N + 1) = (freeAlgebraLePow 𝔟 s g n N).map (polyMulMatrix (X ^ 1) n (n + 1)) := by
@@ -75,7 +75,7 @@ theorem truncIdentity_10 (h : s (N - n) = ⊤) :
     rw [submoduleSystemIffArithmeticAction, arithmeticActionEqCastLE n.le_succ, primeLePow, primeLePow, Fin.forall_fin_succ']
     simp only [Fin.val_last, h, wMemSub, and_true]
     rfl
-  rw [freeAlgebraLePow, e, comapSubmoduleIdentity_2, 𝔟.truncIdentity hg n.le_succ, freeAlgebraLePow]
+  rw [freeAlgebraLePow, e, comapIdentity_2, 𝔟.truncIdentity hg n.le_succ, freeAlgebraLePow]
 
 theorem addIdentity_572 (h : s (N + 1) = ⊥) : FiniteMassSubmoduleSystem.rank (freeAlgebraLePow 𝔟 s g (n + 1) (N + 1)) = FiniteMassSubmoduleSystem.rank (freeAlgebraLePow 𝔟 s g n N) := by
   rw [addEqPow_7 𝔟 s hg h, FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (polyMulMatrix (X ^ 1) n (n + 1)) (freeAlgebraLePow 𝔟 s g n N),

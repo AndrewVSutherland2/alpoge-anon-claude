@@ -39,7 +39,7 @@ theorem logInProof_102 (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {M 
     rw [he]; exact hpr
   have h := hpi (f ∘ X) (f ∘ X') (hu X hX) (hu X' hX') τ h0 h1 hpr'
   have hY : ∀ Z : MixedSampleSpace → ZMod M,
-      (FamImpl.productSubmodules fun _ : Unit => J.toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (f ∘ Z) = J.toNeZeroSubmoduleZModDigitsData.toFamImpl.Y Z := by
+      (FamImpl.pi fun _ : Unit => J.toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (f ∘ Z) = J.toNeZeroSubmoduleZModDigitsData.toFamImpl.Y Z := by
     intro Z
     show boxSum Finset.univ (fun α : Unit => J.toNeZeroSubmoduleZModDigitsData.toFamImpl.Y fun o => (f ∘ Z) o α) = _
     rw [LevelLift.spanIdentity_9 (Finset.mem_univ ()) (fun i _ hi => absurd (Subsingleton.elim i ()) hi)]

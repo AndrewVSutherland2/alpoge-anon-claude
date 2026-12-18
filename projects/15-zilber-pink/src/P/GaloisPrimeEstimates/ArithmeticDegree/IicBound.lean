@@ -9,7 +9,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 open Real
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 theorem iicBound {x x' Z : ℝ} {m : ℕ} {sh : ℕ → ℝ} (hsh : ∀ p, 0 ≤ sh p ∧ sh p ≤ 1) (hx : 1 ≤ x)
     (hsmImpl : √x ≤ m) (hms : (m : ℝ) < √x + 1) (hZImpl : 1 ≤ Z) :
@@ -48,4 +48,4 @@ theorem iicBound {x x' Z : ℝ} {m : ℕ} {sh : ℕ → ℝ} (hsh : ∀ p, 0 ≤
     _ ≤ 1 * (log (p : ℝ) * |B - A|) := mul_le_mul_of_nonneg_right hHP hT
     _ = log (p : ℝ) * |B - A| := one_mul _
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -5,8 +5,8 @@ noncomputable section
 
 namespace Arithmetic.MilnorWood.MarkedCurves.SubmoduleMvPolynomialCondition_3
 
-open GenusImpl.MetricBallCondition
-open GenusImpl.MetricBallCondition Set Cone GenusImpl
+open PointedCurveNormalForms.MetricBallCondition
+open PointedCurveNormalForms.MetricBallCondition Set Cone PointedCurveNormalForms
 open scoped LaurentSeries
 
 namespace cellHform_3
@@ -53,10 +53,10 @@ theorem valueEqAlgebraMap {R R' : Type} [CommRing R] [CommRing R'] (ρ : R →+*
       exact not_congr (map_eq_zero_iff ρ hρ)
     rw [finsum_of_infinite_support hf, finsum_of_infinite_support (hs ▸ hf), map_zero]
 
-theorem sizeBound (cells : GenusImpl.NormalForms.TopIntSmulSubData) {K : Type} [Field K] [CharZero K]
+theorem sizeBound (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) {K : Type} [Field K] [CharZero K]
     (O : ValuationSubring K) (hq : ∀ c : ℚ, (c : K) ∈ O) {g : ℕ} (hg : 0 < g)
     (D : MvPolynomialPolynomialConstBallData K g) (hvImpl : D.IsAdmissibleImpl) (hn : D.SubMatrixLowRelEqCases)
-    (prodMulDistribHprod : ∀ p ∈ GenusImpl.rangeIccInProof g, D.c p.1 p.2 ∈ O) :
+    (prodMulDistribHprod : ∀ p ∈ PointedCurveNormalForms.rangeIccInProof g, D.c p.1 p.2 ∈ O) :
     ∃ D₀ : MvPolynomialPolynomialConstBallData O g, D₀.IsAdmissibleImpl ∧ D₀.SubMatrixLowRelEqCases ∧ D₀.map O.subtype = D := by
   have hallImpl := (cells.rootIff.generate K O.toSubring g D hg
     (isUnitToSubring O hq _ (Nat.factorial_ne_zero _)) hvImpl).2 hn prodMulDistribHprod
@@ -80,7 +80,7 @@ theorem cellHform_3 : ArithmeticGeneratorsCondition_20 := by
     have h := hzO q
     rw [← hcoImpl] at h
     exact h
-  have prodMulDistribHprod : ∀ p ∈ GenusImpl.rangeIccInProof g, D.c p.1 p.2 ∈ O := fun p hp =>
+  have prodMulDistribHprod : ∀ p ∈ PointedCurveNormalForms.rangeIccInProof g, D.c p.1 p.2 ∈ O := fun p hp =>
     hNormLeX (Sum.inl p) (Finset.inl_mem_disjSum.2 hp)
   obtain ⟨D₀, hv0Impl, hn0Impl, hmapImpl⟩ :=
     cellHform_3.sizeBound aevalEqZero_7.cells O hq hg D.toMvPolynomialPolynomialConstBallData hDv.1 hDn prodMulDistribHprod

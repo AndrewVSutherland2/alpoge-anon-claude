@@ -46,7 +46,7 @@ theorem ringHomBound (cn : BasisAevalIdentityCondition) (D : Dt) : ∃ Z : ℕ, 
   classical
   refine (oneIdentity_214 D).imp fun Z h Γ N l => ?_
   have y0Impl : D.y₀ ∈ D.X := mem_connectedComponentIn D.mem
-  obtain ⟨Q, _, r, r1, r2, addBound⟩ := effectiveFaltingsIffRoot l.1 l.2.2.1 (le_refl (D.subMembership 3))
+  obtain ⟨Q, _, r, r1, r2, addBound⟩ := exists_finite_cosetReps l.1 l.2.2.1 (le_refl (D.subMembership 3))
   refine ⟨Finset.univ.image fun q => arithmeticAction (r q) D.y₀, ?_, fun y m => ?_⟩
   · rw [Finset.card_image_of_injective _ fun q q' e => addBound q q' (by
       rw [invMulEqOneSubtypeEq (r1 q) (r1 q') y0Impl e, mul_inv_cancel]; exact one_mem _), Finset.card_univ, ← Nat.card_eq_fintype_card]
@@ -149,7 +149,7 @@ theorem auxCls (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramewo
   have vIdentity_4 : (Module.finrank ℚ k + E : ℝ) ≤ X := (le_add_of_nonneg_right p.cast_nonneg).trans hX
   have SubmonoidSubmoduleCondition : (E : ℝ) ≤ X := (le_add_of_nonneg_left (Nat.cast_nonneg _)).trans vIdentity_4
   obtain ⟨-, s₁, n₁, m₁, e₁⟩ := cls D₀ p E _ v.hp.1 iffSubringSubMembership.2.2
-  obtain ⟨Q, _, r, r1, r2, addBound⟩ := effectiveFaltingsIffRoot iffSubringSubMembership.1 (le_refl (D₀.subMembership (M ^ 3))) (le_refl (D₀.subMembership 3))
+  obtain ⟨Q, _, r, r1, r2, addBound⟩ := exists_finite_cosetReps iffSubringSubMembership.1 (le_refl (D₀.subMembership (M ^ 3))) (le_refl (D₀.subMembership 3))
   have countableAlgebraicNumbers : Fintype.card Q ≤ M ^ b := by
     haveI : NeZero (M ^ 3) := ⟨iffSubringSubMembership.1.ne'⟩
     refine (Fintype.card_le_of_injective (fun q => (r q).1.map (Int.cast : ℤ → ZMod (M ^ 3))) fun q q' o => addBound q q'

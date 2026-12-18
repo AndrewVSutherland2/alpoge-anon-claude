@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ScalarColumnImage
+public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValRankDeficit
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.NotInPrime
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.PowIdentity
 public import P.CellFunctionalCalculus.CellStabilisers.IsComplStep
@@ -123,7 +123,7 @@ theorem relLeLab {Λ : ℝ≥0} (hΛ : Λ ≠ 0) {θ β : ℝ} {q J k n W R : �
   obtain ⟨hβ₁, hOneBound_49⟩ := abs_le.1 (le_refl |⌊Λ * β⌋|)
   obtain ⟨s₀, hs₀⟩ : ∃ s₀ : ℕ, (s₀ : ℤ) = R - ⌊Λ * β⌋ := ⟨_, Int.toNat_of_nonneg (by omega)⟩
   set T := S.lab hΛ R with hT
-  obtain ⟨a, ha, u, hu, hcol⟩ := T.scalarColumnImageStrictBound hvImpl (s₀ := s₀) monicInProof_36 (show _ ≤ 4 * R by omega)
+  obtain ⟨a, ha, u, hu, hcol⟩ := T.valRankDeficitStrictBound hvImpl (s₀ := s₀) monicInProof_36 (show _ ≤ 4 * R by omega)
   set l : ℤ := T.R - (s₀ + a : ℕ) with hl
   have hl' : l = ⌊Λ * β⌋ - a := by rw [hl, Nat.cast_add, hs₀, show T.R = R from rfl]; ring
   have main := valLeNotInPrime p T S.G (idealMvPolynomial_2 := S.idealMvPolynomial_2 θ) (N := N) (W := W)

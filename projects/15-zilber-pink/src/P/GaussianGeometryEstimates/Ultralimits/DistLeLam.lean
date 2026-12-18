@@ -117,7 +117,7 @@ theorem finIdentity_5 : S.IntegralIdentityFilterCondition u (fun _ _ => L2Point.
   simpa [GeometryPlace.integralIdentityEq] using h
 
 theorem existsLinkFin (Γ : ℕ → Subgroup subgroupEquiv) (p : (S.surjectiveIffValuation (.fin u)).B)
-    (hp : ∀ h : ProjectiveVarietiesImpl, (∀ i, h i ∈ Γ i) → h • p = p) :
+    (hp : ∀ h : RenamingSeq, (∀ i, h i ∈ Γ i) → h • p = p) :
     ∃ n, S.IntegralIdentityFilterCondition u n ∧ S.mvPolynomialEqAeval u n = p ∧ ∀ i, ∀ ℓ ∈ valueEqZero_7 (u i), ∀ h ∈ Γ i, h • n i ℓ = n i ℓ := by
   obtain ⟨n₀, hn₀, rfl⟩ := (S.finInProof_3 hu).surj p
   have step : ∀ i, ∃ (q : ∀ ℓ, S.A.X ℓ) (g₀ : Γ i), (∀ ℓ, (S.A.pl ℓ).integralIdentity (q ℓ) = 0) ∧
@@ -135,7 +135,7 @@ theorem existsLinkFin (Γ : ℕ → Subgroup subgroupEquiv) (p : (S.surjectiveIf
       (fun g ℓ => ⟨by rw [S.A.B_pl_eq_univ]; trivial, (S.A.integralIdentityIdentity_3 ℓ g _).1.trans (hn₀.1 i ℓ)⟩)
     exact ⟨q, g₀, fun ℓ => (hK ℓ).2, fun ℓ hℓ h hh => hfix ⟨h, hh⟩ ℓ hℓ, hle⟩
   choose q g₀ hq hfix hle using step
-  let h : ProjectiveVarietiesImpl := fun i => (g₀ i : subgroupEquiv)
+  let h : RenamingSeq := fun i => (g₀ i : subgroupEquiv)
   obtain ⟨hNatDegreeEqNatDegreeComp, hptImpl⟩ := (S.finInProof_3 hu).existsSmulInvSmulCastNeZero h n₀ hn₀
   rw [hp h fun i => (g₀ i).2] at hptImpl
   have homogeneousComponentMemMove := (S.finInProof_3 hu).distEqPow _ _ hNatDegreeEqNatDegreeComp hn₀

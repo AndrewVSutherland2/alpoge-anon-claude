@@ -76,14 +76,14 @@ theorem supportIdentity (hH : NeZeroMeasurableConditionCondition) : ∃ C c : �
     (hS.mono (by omega) (by omega)) 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15 Q (hQ' ofRealIdentity (by omega)) hQ2Impl J N₁ hN₁ hN₁' X₀ D B' hNormLeExp
   obtain ⟨computableInProof_142, independentInProof_2⟩ := hE (CsImpl + subringMvPolynomial_2 + subgroupEquiv_3 + EncArrTopEncData) sc g ε Θ r κ m N ϖ i₀ kl hMap (hS.mono le_rfl (by omega)) 𝓔 hinj qInProof
     hToRingEquivEqBy hLogLePow_15 Q hQ2Impl
-  have hd : dist (((arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => zMod_15 (X₀ o) (D o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') (((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
+  have hd : dist (((arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => zMod_15 (X₀ o) (D o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') (((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
             (fun o => zMod_2 (Q := fun α : matrixInProof_2 κ m => Q α.2) (q := fun _ => N₁) (zMod_19 1 (B' o) (X₀ o)) (D o))) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤ 2 * ResidueFamilyEstimates.oneInProof sc 2 := by
     have ht := dist_triangle (((arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => zMod_15 (X₀ o) (D o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B')
-      ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (zMod_15 (X₀ o) (D o))) ⊞₂ entropyFiltration w.A.toGaussianGeometry B')
-      (((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
+      ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (zMod_15 (X₀ o) (D o))) ⊞₂ entropyFiltration w.A.toGaussianGeometry B')
+      (((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
             (fun o => zMod_2 (Q := fun α : matrixInProof_2 κ m => Q α.2) (q := fun _ => N₁) (zMod_19 1 (B' o) (X₀ o)) (D o))) ⊞₂ entropyFiltration w.A.toGaussianGeometry B')
     have h1 : dist (((arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y fun o => zMod_15 (X₀ o) (D o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B')
-      ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (zMod_15 (X₀ o) (D o))) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤ ResidueFamilyEstimates.oneInProof sc 2 := hst
+      ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (zMod_15 (X₀ o) (D o))) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤ ResidueFamilyEstimates.oneInProof sc 2 := hst
     linarith
   have hΛ : (1 : ℝ) ≤ sc.T ^ (1 / 18 : ℝ) := Real.one_le_rpow (by linarith) (by norm_num)
   have key := MatrixDimDimData.HB'XBTheory.submoduleMatrixLeSqrt w.A hLift_9 hOneLeLogDiscr hLamDistinct_2 hLift_13 hi₁ hi₂ hf₁ hf₂ (computableInProof_142 X₀ hLift_9) (independentInProof_2 B' hLamDistinct_2)

@@ -28,10 +28,10 @@ def expInProof_68 (f : MvPolynomialSubringCondition L) (V : (L ≃ₐ[ℚ] L) ×
   if ∀ k' < k, E.artinLSeriesLocalResolutionData_9 f V k' = 0 then E.expInProof_12 (E.iteratedPreimageCoord V k).2 / E.P else E.expInProof_12 (E.iteratedPreimageCoord V k).2
 
 def localStarCondition (f : MvPolynomialSubringCondition L) (V : (L ≃ₐ[ℚ] L) × ℕ) : ℕ → ℝ :=
-  LocalImpl.StarCondition.matrixGt_2 (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V)
+  ResidueTowers.StarCondition.matrixGt_2 (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V)
 
 def localStarCondition_2 (f : MvPolynomialSubringCondition L) (V : (L ≃ₐ[ℚ] L) × ℕ) (k : ℕ) : ℕ → ℝ :=
-  LocalImpl.StarCondition.maxDrop (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) (E.g.β / E.sc.T) k
+  ResidueTowers.StarCondition.maxDrop (E.artinLSeriesLocalResolutionData_10 V) (E.artinLSeriesLocalResolutionData_9 f V) (E.expInProof_68 f V) (E.g.β / E.sc.T) k
 
 def artinLSeriesLocalResolutionData_3 {ι : Type} [Fintype ι] (f : ι → MvPolynomialSubringCondition L) : MvPolynomialSubringCondition L := fun τ j => ∑ a, f a τ j
 

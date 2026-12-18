@@ -106,12 +106,12 @@ theorem matrixIdentityIdentity_4 {τ : Pt g} (h : τ ∈ pNeEval g) : matrixIden
   refine ⟨⟨by rw [Matrix.IsSymm, matrixIdentityIdentity_11, h.1.eq], by rw [matrixIdentityIdentity_5 ε _ zero_im]; exact matrixIdentityPosDef ε h.2⟩, ?_⟩
   rw [ofRealIdentity, ofRealIdentity, matrixIdentityEqFromBlocks, matrixIdentityIdentity_5 ε _ zero_im, matrixIdentityIdentity_5 ε _ zero_re, matrixIdentityIdentity_14 ε h.2.det_pos.ne'.isUnit]
   simp only [map_mul, map_neg, map_add]
-theorem cNeMatrixIdentity_3 (l1 : coefficientNormImpl) {τ : Pt g} (h : τ ∈ pNeEval g) :
+theorem cNeMatrixIdentity_3 (l1 : ComplexStructureFacts) {τ : Pt g} (h : τ ∈ pNeEval g) :
     ∃ c : ℂ, c ≠ 0 ∧ ∀ y, ∏ k, intermediateFieldInProof_2 τ (isAlgClosedIsLocalRing (eeImpl ε) y k) = c * intermediateFieldInProof_2 (matrixIdentity_10 ε ℂ τ) y := by
   refine cNeProd (eeImpl ε) (χ' := aevalIdentity_3) (subgroupGtArithmeticAction l1 h) ?_ fun m => ?_
   · rw [matrixIdentityIdentity_10, ← (matrixIdentityIdentity_4 ε h).2]; exact subgroupGtArithmeticAction l1 (matrixIdentityIdentity_4 ε h).1
   · rw [aevalIdentity_3, sumIdentity_352 ε, Finset.sum_div, hasSumGtFactorial]; rfl
-theorem matrixIdentityGt_3 (l1 : coefficientNormImpl) {σ : ℂ ≃+* ℂ} {τ τ' : Pt g} {u : ℕ → matrixSymplecticGroup g ℤ} (h : SrcTgtCoreConditionToRData σ τ τ' u) :
+theorem matrixIdentityGt_3 (l1 : ComplexStructureFacts) {σ : ℂ ≃+* ℂ} {τ τ' : Pt g} {u : ℕ → matrixSymplecticGroup g ℤ} (h : SrcTgtCoreConditionToRData σ τ τ' u) :
     SrcTgtCoreConditionToRData σ (matrixIdentity_10 ε ℂ τ) (matrixIdentity_10 ε ℂ τ') fun N => matrixIdentity_10 (eeImpl ε) ℤ (u N) := by
   refine iffPosOfDvdOfPosCastNeZero.2 ⟨(matrixIdentityIdentity_4 ε h.src).1, (matrixIdentityIdentity_4 ε h.tgt).1, ?_⟩
   rw [← matrixIdentityIdentity_10 ε]

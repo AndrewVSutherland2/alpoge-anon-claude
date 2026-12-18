@@ -7,7 +7,7 @@ public import P.ResidueConePoints.ProfileSpans.SpanRangeIdentity
 public import P.ResidueConePoints.ProfileSpans.SqrtBound
 public import P.ResidueConePoints.ProfileSpans.SumLeMatrix
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistBound
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MoveMulUnionComm
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition

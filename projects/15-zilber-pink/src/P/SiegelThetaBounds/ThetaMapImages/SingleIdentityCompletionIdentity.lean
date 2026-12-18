@@ -12,7 +12,7 @@ open SiegelModularVarieties.F (totalDegreeEqAeval)
 attribute [local irreducible] PureShimuraBounds.A SiegelOptimalBounds.E
 open PureShimuraBounds.IdealMvPolynomialCondition_6 (valuationSubringInProof)
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {ζ : ℂ} {c₀ : Fin (C.r 3)}
-theorem valuationSubringSubring (hm : MvPolynomialAevalCondition_10) (spanBound : PureShimuraBounds.IdealMvPolynomialCondition_6.ValuationSubringVolumeCondition) (hz : IsIntegralSubgroupCondition C ζ) (m : ℕ) (G : subalgebraInProof_8 (Option (Option (Fin (C.r 3))))) {Z : ℕ} (factorialBoundIdentity : SiegelOptimalBounds.ContainsSpecialLinearImpl Z)
+theorem valuationSubringSubring (hm : MvPolynomialAevalCondition_10) (spanBound : PureShimuraBounds.IdealMvPolynomialCondition_6.ValuationSubringVolumeCondition) (hz : IsIntegralSubgroupCondition C ζ) (m : ℕ) (G : subalgebraInProof_8 (Option (Option (Fin (C.r 3))))) {Z : ℕ} (factorialBoundIdentity : SiegelOptimalBounds.IsLarge Z)
     (l1 : G.n ≤ Z) (l2Impl : G.M ≤ Z) (expLeNorm : m ≤ Z) (logLeMul : C.r 3 ≤ Z) (int : ∀ i, PureShimuraBounds.IdealMvPolynomialCondition_6.subringInProof_5 G.x (G.M * G.ξ i) Z) (g1 : G.j (G.ξ (some none)) = ζ)
     (hG : ∀ s : _ → ℂ, s (some none) = ζ → (∀ f : MvPolynomial _ ℤ, aeval G.ξ f = 0 → aeval s f = 0) →
       ∃ x ∈ D.X, C.θ 3 x c₀ ≠ 0 ∧ ∀ o, s (some o) = elimMvPolynomial C ζ c₀ x o) : ∀ Y (Λ : Σ l, Ls C ζ m l Y), 2 ≤ Y →
@@ -89,7 +89,7 @@ theorem valuationSubringSubring (hm : MvPolynomialAevalCondition_10) (spanBound 
 theorem singleIdentityCompletionIdentity : PureShimuraBounds.IdealMvPolynomialCondition_6.ValuationCondition_20 := by
   intro singleIdentity _ completionIdentity spanBound eqn hm D C ζ hz m R zeroLocusGt matrixInProof_60 l Y Λ hY x a c₀ b
   classical
-  have factorialBoundIdentity : SiegelOptimalBounds.ContainsSpecialLinearImpl R := zeroLocusGt.1
+  have factorialBoundIdentity : SiegelOptimalBounds.IsLarge R := zeroLocusGt.1
   have colIdentity := zeroLocusGt.2.1
   have key : ∀ T : C.𝒯 3, ∃ N : ℕ, 0 < N ∧ N ≤ 2 ^ Y ^ SiegelOptimalBounds.E 1 (SiegelOptimalBounds.E 2 (SiegelOptimalBounds.E ((0 + R + 9) * (R + 1)) R)) ∧
       ∀ O : ValuationSubring ℂ, O.valuation (N : ℂ) = 1 → (∀ c, totalDegreeEqAeval (C.θ 3) c₀ x c ∈ O) →

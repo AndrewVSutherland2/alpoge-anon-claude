@@ -35,15 +35,15 @@ def name (nm : S → Option (submoduleInProof_23 ⊕ submoduleInProof_49)) : Exp
 def pairIndicatorIdentity (v : S → submoduleInProof_6 l) (x : submoduleInProof_23 → submoduleInProof_6 l) : ExplicitConstantsFormCarrier S submoduleInProof_23 l → F :=
   Sum.elim (fun a => cond a.1 (v a.2.1 a.2.2) 0) fun a => x a.1 a.2
 
-def DeductionImpl (nm : S → Option (submoduleInProof_23 ⊕ submoduleInProof_49)) (v : S → submoduleInProof_6 l) (x : submoduleInProof_23 → submoduleInProof_6 l) : Prop :=
+def DeterminedByName (nm : S → Option (submoduleInProof_23 ⊕ submoduleInProof_49)) (v : S → submoduleInProof_6 l) (x : submoduleInProof_23 → submoduleInProof_6 l) : Prop :=
   ∀ a b : ExplicitConstantsFormCarrier S submoduleInProof_23 l, name nm a = name nm b → pairIndicatorIdentity v x a = pairIndicatorIdentity v x b
 
 lemma deductionGtElim (nm : S → Option (submoduleInProof_23 ⊕ submoduleInProof_49)) (x : submoduleInProof_23 → submoduleInProof_6 l) (y : submoduleInProof_49 → submoduleInProof_6 l) :
-    DeductionImpl nm (fun s => (nm s).elim 0 (Sum.elim x y)) x := by
+    DeterminedByName nm (fun s => (nm s).elim 0 (Sum.elim x y)) x := by
   rintro (⟨_ | _, s, p⟩ | ⟨o, p⟩) (⟨_ | _, t, q⟩ | ⟨o', q⟩) h <;> simp_all [name, pairIndicatorIdentity] <;>
     simp [← h.1]
 
-lemma DeductionImpl.inlMemCone {nm : S → Option (submoduleInProof_23 ⊕ submoduleInProof_49)} {v : S → submoduleInProof_6 l} {x : submoduleInProof_23 → submoduleInProof_6 l} (h : DeductionImpl nm v x) :
+lemma DeterminedByName.inlMemCone {nm : S → Option (submoduleInProof_23 ⊕ submoduleInProof_49)} {v : S → submoduleInProof_6 l} {x : submoduleInProof_23 → submoduleInProof_6 l} (h : DeterminedByName nm v x) :
     ∃ y : submoduleInProof_49 → submoduleInProof_6 l, (∀ t, (∀ s, nm s ≠ some (.inr t)) → y t = 0) ∧
       ∀ s, v s = (nm s).elim 0 (Sum.elim x y) := by
   refine ⟨fun t => if h : ∃ s, nm s = some (.inr t) then v h.choose else 0,
@@ -89,7 +89,7 @@ def cardLeN (w : matrixSubmodule_2 × (Ls ⊕ submoduleInProof_25 × zMod l) →
 
 def combBoxCondition (leCiSupBddAboveRangeLe : matrixSubmodule_2 → Ls → F) (tg : matrixSubmodule_2 → submoduleInProof_25 → Option (submoduleInProof_23 ⊕ submoduleInProof_49 × Bool)) (x : submoduleInProof_23 → submoduleInProof_6 l)
     (w : matrixSubmodule_2 × (Ls ⊕ submoduleInProof_25 × zMod l) → F) : Prop :=
-  (∀ k : matrixSubmodule_2 × Ls, w (k.1, .inl k.2) = leCiSupBddAboveRangeLe k.1 k.2) ∧ DeductionImpl (submoduleInProof_425 tg) (cardLeN w) x
+  (∀ k : matrixSubmodule_2 × Ls, w (k.1, .inl k.2) = leCiSupBddAboveRangeLe k.1 k.2) ∧ DeterminedByName (submoduleInProof_425 tg) (cardLeN w) x
 
 lemma sumIdentity_167 [Fintype submoduleInProof_49] [Fintype matrixSubmodule_2] [Fintype Ls] [Fintype submoduleInProof_25]
     {E : (Ls ⊕ submoduleInProof_25 × zMod l → F) → submoduleInProof_3} {leCiSupBddAboveRangeLe : matrixSubmodule_2 → Ls → F} {tg : matrixSubmodule_2 → submoduleInProof_25 → Option (submoduleInProof_23 ⊕ submoduleInProof_49 × Bool)}
@@ -142,7 +142,7 @@ lemma algebraMapIff_25 {algebraMapInProof : Option submoduleInProof_23 ↪ (inrI
     (h0Impl : padicIntDistinct none = 0) (leCiSupBddAboveRangeLe : matrixSubmodule_2 → Ls → F) (tg : matrixSubmodule_2 → submoduleInProof_25 → Option (submoduleInProof_23 ⊕ submoduleInProof_49 × Bool))
     (x : submoduleInProof_23 → submoduleInProof_6 l) (w : matrixSubmodule_2 × (Ls ⊕ submoduleInProof_25 × zMod l) → F) :
     MatrixSubmoduleInlCondition algebraMapInProof (elimAlgebraMap_3 algebraMapInProof padicIntDistinct leCiSupBddAboveRangeLe tg) x w ↔ combBoxCondition leCiSupBddAboveRangeLe tg x w := by
-  simp [MatrixSubmoduleInlCondition, combBoxCondition, DeductionImpl, elimAlgebraMap_3, algebraMapEqEncodeBound h0 h0Impl, (injectiveEncodeBound algebraMapInProof padicIntDistinct).eq_iff]
+  simp [MatrixSubmoduleInlCondition, combBoxCondition, DeterminedByName, elimAlgebraMap_3, algebraMapEqEncodeBound h0 h0Impl, (injectiveEncodeBound algebraMapInProof padicIntDistinct).eq_iff]
 
 lemma algebraMapGt_20 [Fintype submoduleInProof_23] [Fintype matrixSubmodule_2] [Fintype Ls] [Fintype submoduleInProof_25] [Fintype inrInl] [Fintype subgroupInProof]
     {ι : Type} {σ : ℕ} (algebraMapInProof : Option submoduleInProof_23 → inrInl → F) (rc : ElimCondInlCondition matrixSubmodule_2 Ls submoduleInProof_25 inrInl subgroupInProof → ι)

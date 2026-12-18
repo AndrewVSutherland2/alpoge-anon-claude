@@ -34,7 +34,7 @@ theorem submoduleAeval {σ : Type} (i : σ) {P : Polynomial ℤ} {R : ℕ} (d : 
 theorem zModLePow_15 (n : ℕ) : Nat.card (Bool → FlipCondition n (ZMod 4))ˣ ≤ ((4 ^ n) ^ n) ^ 2 :=
   (Nat.card_le_card_of_injective _ Units.val_injective).trans_eq (by
     rw [Nat.card_fun, Nat.card_congr Matrix.of.symm, Nat.card_fun, Nat.card_fun]; simp)
-theorem matrixSubmodule_6 {submoduleInProof_30 : ℕ} (subringInProof_26 : MonodromyFramework.BasisDifferentiableCondition) (ub : MonodromyFramework.UniformBoundsImpl) (c0 : SiegelModularVarieties.SequenceOfBlowupsCondition.addSubgroupToAffine) (caImpl : MonodromyFramework.SubmoduleCharZeroCondition_2) (c2 : MonodromyFramework.MatrixIntermediateFieldCondition) (p1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) (matrixInProof_30 : PtsMatrixCondition)
+theorem matrixSubmodule_6 {submoduleInProof_30 : ℕ} (subringInProof_26 : MonodromyFramework.BasisDifferentiableCondition) (ub : MonodromyFramework.AffineCoordinateCharts) (c0 : SiegelModularVarieties.SequenceOfBlowupsCondition.addSubgroupToAffine) (caImpl : MonodromyFramework.SubmoduleCharZeroCondition_2) (c2 : MonodromyFramework.MatrixIntermediateFieldCondition) (p1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) (matrixInProof_30 : PtsMatrixCondition)
     (re : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearCharZero_2) (aevalNeEval : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearCharZero_5) (op : SiegelModularVarieties.GaloisOrbitLemmas.CharZeroIsAlgClosedCondition_5) {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {ζ : ℂ} (zeroLocusGt : PureShimuraBounds.H.ElimZeroCondition submoduleInProof_30 C ζ) (m n : ℕ) (b1Impl : m ≤ submoduleInProof_30) (b2Impl : n ≤ submoduleInProof_30) :
     ∃ c ≤ PureShimuraBounds.A 14 submoduleInProof_30, polynomialNatDegr C ζ m n c := by
   classical
@@ -43,9 +43,9 @@ theorem matrixSubmodule_6 {submoduleInProof_30 : ℕ} (subringInProof_26 : Monod
   have q0 : submoduleInProof_30 ≤ submoduleInProof_30 := le_rfl
   have quantitativeInProof_4 := zeroLocusGt.totalDegreeEqElim.sz.1
   choose 𝓔 subalgebraInProof_4 E1Impl using zeroLocusGt.eqn
-  obtain ⟨P, colIdentityMemValuationSubring, RangeIsAlgClosedCondition, idealInProof_3, BinaryPolynomialImpl⟩ := zeroLocusGt.zeroLocusGt.2.2.1
-  obtain ⟨matrixInProof_11, matrixInProof_82, R⟩ := PureShimuraBounds.H.langSilvermanConjectureCanonical (re m submoduleInProof_30 factorialBoundIdentity b1Impl)
-  obtain ⟨c, qc, Eq⟩ := PureShimuraBounds.H.langSilvermanConjectureCanonical (aevalNeEval n m submoduleInProof_30 factorialBoundIdentity b2Impl b1Impl)
+  obtain ⟨P, colIdentityMemValuationSubring, RangeIsAlgClosedCondition, idealInProof_3, argumentInProof_136⟩ := zeroLocusGt.zeroLocusGt.2.2.1
+  obtain ⟨matrixInProof_11, matrixInProof_82, R⟩ := PureShimuraBounds.H.exists_le_A_of_exists_le_E (re m submoduleInProof_30 factorialBoundIdentity b1Impl)
+  obtain ⟨c, qc, Eq⟩ := PureShimuraBounds.H.exists_le_A_of_exists_le_E (aevalNeEval n m submoduleInProof_30 factorialBoundIdentity b2Impl b1Impl)
   obtain ⟨k, idealSpan_3, hk⟩ : ∃ k ≤ PureShimuraBounds.A 1 submoduleInProof_30, ∀ b ≥ k, submoduleInProof_10 (P.aeval (.X none : MvPolynomial (Option (Fin (C.r 3))) ℤ)) b (2 ^ b) ∧
       ∀ c₀, ∀ f ∈ 𝓔 c₀, submoduleInProof_10 f b (2 ^ b) := ⟨2 * submoduleInProof_30, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity,
     fun b h => ⟨SiegelOptimalBounds.matrixInProof_46 (submoduleAeval _ RangeIsAlgClosedCondition idealInProof_3) h, fun c₀ f m => SiegelOptimalBounds.matrixInProof_46 (subalgebraInProof_4 c₀ f m) (by omega)⟩⟩
@@ -76,7 +76,7 @@ theorem matrixSubmodule_6 {submoduleInProof_30 : ℕ} (subringInProof_26 : Monod
     simp [algebraMapInProof_2 φ (natCast_mem _ N) (a1 i)])) (i := I.ζ) (P.rootSet_finite ℂ) fun φ => by
       have e : ∀ s : Fin m → ℂ, aeval s (rename (fun o => Option.elim o I.ζ (I.u true))
           (P.aeval (.X none : MvPolynomial _ ℤ))) = P.aeval (s I.ζ) := fun s => by rw [aeval_rename, ← Polynomial.aeval_algHom_apply, aeval_X]; rfl
-      have := congrArg (val φ) (R _ _ y1Impl ((e S).trans (dt.loc.1 ▸ BinaryPolynomialImpl)))
+      have := congrArg (val φ) (R _ _ y1Impl ((e S).trans (dt.loc.1 ▸ argumentInProof_136)))
       rw [mvPolynomialIdentity_3 φ a1, e, valueEqZero_2] at this
       exact Polynomial.mem_rootSet.2 ⟨colIdentityMemValuationSubring, this⟩
   obtain ⟨T₀, t1, A, -, -, t2⟩ := dt.ty.1
@@ -371,7 +371,7 @@ theorem intCardMap : PureShimuraBounds.H.CanonicalHeightsCondition := by
     exact ((colIdentityReplace i γ 1 (b.1.1 (a.1.2 h))).1 tendstoGtCoeff).imp fun g c => (a.2.1 g).1 ((b.2.1 g).2 c)
   · obtain ⟨B, hB⟩ := subIdentity_9 fun ι : G.K T ξ →ₐ[submoduleMatrix_5 T] L =>
       (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι).valuation (mvPolynomialInProof_10 G T ξ I.z) < 1 ∧
-        SubmoduleSystem Λ (fractionRingAlgebraMap l v) v' (mvPolynomialInProof_10 G T ξ) (adjugateEqDet G T ξ) (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι) I.t
+        ConjugatesOrCentralizes Λ (fractionRingAlgebraMap l v) v' (mvPolynomialInProof_10 G T ξ) (adjugateEqDet G T ξ) (valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι) I.t
     have sat : IsSaturatedImpl (SubgroupConditionCondition.comap G.j) B := fun ι h ι' h2 => by
       have e : valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι = valuationSubringInProof G T ξ (SubgroupConditionCondition.comap G.j) ι' := ValuationSubring.ext _ _ h2
       rw [hB] at h ⊢

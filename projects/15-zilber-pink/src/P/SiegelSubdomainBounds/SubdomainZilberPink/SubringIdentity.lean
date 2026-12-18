@@ -11,7 +11,7 @@ open Matrix PureShimura PureShimura.L
 open SymplecticEmbeddingZilberPink (UniformlyEncardCondition)
 open SymplecticEmbeddingZilberPink.B (continuousLinearMapProj_2 lowOnePoint mulIdentity_146 injectiveInProof_30 matrixIdentity_208 commuteInProof_5 commuteInProof_14 toRIdentity_6 toRIdentity_8)
 open SiegelModularVarieties (Pt matrixSymplecticGroup idealMvPowerSeries_2 ofRealIdentity toR matrixInProof_33 SubringIsHomogeneousOneData coefficientNormInProof_2 submoduleIdentityLie)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E Le)
+open SiegelOptimalBounds (IsLarge E Le)
 open InvariantKernel (instValuationSubringMax traceLeMul)
 variable {D : Dt} {g m R : ℕ} (c : UniformlyEncardCondition D.L D.y₀ g m) {y v : MatrixMvPolynomialCondition D.n ℝ} {σ : Pt g}
 section
@@ -68,9 +68,9 @@ theorem matrixSubringIdentity (h : y ∈ D.X) (o : c.subringMvPolynomial_3 σ y)
   rw [mul_assoc _ _ (continuousLinearMapProj_2 ℝ c v), mul_assoc, conjTranspose_eq_transpose_of_trivial, SiegelModularVarieties.MumfordTateBounds.T.countableLeIntermediateField coefficientNormInProof_2 o.1.1 (aEqZero_14 c v),
     SymplecticEmbeddingZilberPink.U.polynomialMvPolynomial coefficientNormInProof_2 o, neg_mul, trace_neg] at this
   rwa [star_trivial, matrixIdentity_931 c h]
-theorem cardBound_234 (b : ContainsSpecialLinearImpl R) (h : g ≤ R) : Fintype.card (idealMvPowerSeries_2 g) ≤ E 1 R := SiegelOptimalBounds.integralBoundEqMin b (by
+theorem cardBound_234 (b : IsLarge R) (h : g ≤ R) : Fintype.card (idealMvPowerSeries_2 g) ≤ E 1 R := SiegelOptimalBounds.integralBoundEqMin b (by
   simpa using (Le.add (.subInProof_2 h) (.subInProof_2 h) : Le 99 R _))
-theorem ProjectiveVarietiesCondition_4.algebraicIndependentEqZero {ι : Type} [Fintype ι] {j : ℕ} {A : Matrix ι ι ℚ} (b : ContainsSpecialLinearImpl R) (l : Fintype.card ι ≤ R) (h : ProjectiveVarietiesCondition_4 j R A) :
+theorem ProjectiveVarietiesCondition_4.algebraicIndependentEqZero {ι : Type} [Fintype ι] {j : ℕ} {A : Matrix ι ι ℚ} (b : IsLarge R) (l : Fintype.card ι ≤ R) (h : ProjectiveVarietiesCondition_4 j R A) :
     subgroupInProof_24 (j + 3) R A.trace := subgroupInProof_24.mprInProof b (.subInProof_2 l) fun i => h i i
 variable {c}
 theorem subringIdentity_20 (lin : CardCondition_2) (n : CondSuccCondition D R) (s : MatrixCondition_22 c R) : ProjectiveVarietiesCondition_4 11 (E 2 R) (subringIdentity c ℚ) := by
@@ -86,7 +86,7 @@ theorem subringIdentity_20 (lin : CardCondition_2) (n : CondSuccCondition D R) (
   have r : ∀ i, ProjectiveVarietiesCondition_4 0 (E 2 R) (c.ρ i) := fun i x y => .subInProof_2 (s.2.2.1 i x y) (SiegelOptimalBounds.rBound _ _)
   exact ProjectiveVarietiesCondition_4.mul (b.E 2) (SiegelOptimalBounds.cardLeMinpoly 2 l) (fun i j => .subInProof_2 (g2 i j) le_rfl) fun i j =>
     ((r i).mul (b.E 2) (SiegelOptimalBounds.up (cardBound_234 b s.1)) (r j)).algebraicIndependentEqZero (b.E 2) (SiegelOptimalBounds.up (cardBound_234 b s.1))
-theorem denProdPos (b : ContainsSpecialLinearImpl R) (h : g ≤ R) {A : matrixSymplecticGroup g ℚ} (a : ∀ i j, matrixInProof_38 R (A i j)) : InvariantKernel.TrdegOverCondition (E 2 R) A :=
+theorem denProdPos (b : IsLarge R) (h : g ≤ R) {A : matrixSymplecticGroup g ℚ} (a : ∀ i j, matrixInProof_38 R (A i j)) : InvariantKernel.TrdegOverCondition (E 2 R) A :=
   ⟨∏ p : idealMvPowerSeries_2 g × idealMvPowerSeries_2 g, (A p.1 p.2).den, Finset.prod_pos fun _ _ => Rat.den_pos _, (Finset.prod_le_pow_card _ _ R fun p _ => (a _ _).2).trans
     (SiegelOptimalBounds.polynomialIdentity_2 b (by
       rw [Finset.card_univ, Fintype.card_prod]

@@ -12,7 +12,7 @@ open PureShimura PureShimura.Dt MvPolynomial PureShimuraBounds.AlgebraicNumbersM
 open NeIffEvalMvPolynomialTheory (addSubgroupLam)
 open K (mulIdentity logDet sAImpl aMembership_2 subgroupEquivEval)
 
-theorem canonicalHeightsMvPolynomial_3 (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) (colLeSpan : K.ContainsSpecialLinearCardCondition) (fl : K.ContainsSpecialLinearNcardCondition) (denIsIntegral : K.IsIntegralFactorialCondition) : ContainsSpecialLinearSubMembership := fun b B => by
+theorem canonicalHeightsMvPolynomial_3 (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) (colLeSpan : K.ContainsSpecialLinearCardCondition) (fl : K.ContainsSpecialLinearNcardCondition) (denIsIntegral : K.IsIntegralFactorialCondition) : ContainsSpecialLinearSubMembership := fun b B => by
   obtain ⟨-, -, ζ, a1, -, -, a3, -⟩ := fl _ {z | IsAlgebraicSubringCondition ((sAImpl B).mvPolynomialInProof_3 14) z} ((sAImpl B).factorialBoundIdentity 14) fun _ h => h
   refine ⟨ζ, fun D Γ le w ι _ Z r e mvPolynomialInProof l ⟨isHomogeneousIdentity, sep, ⟨S, s1, s2⟩, supportEqUpdate⟩ reg => ?_⟩
   have finrankIdentity_2 := fun G : MvPolynomial (Fin r) ℂ => finrankIdentity_2 (c := (sAImpl B).mvPolynomialInProof_3 15) (G := G) denIsIntegral a3 (subgroupEquivEval (sAImpl B) _ 20) (subgroupEquivEval (sAImpl B) _ 20)

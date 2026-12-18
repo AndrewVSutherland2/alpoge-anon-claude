@@ -9,7 +9,7 @@ noncomputable section
 namespace Arithmetic.CharZeroIntermediateFieldCondition_4
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 open Arithmetic.ExplicitHeights
-open Arithmetic.CharZeroIntermediateFieldCondition_4.AlgebraicImpl
+open Arithmetic.CharZeroIntermediateFieldCondition_4.LogDerivativeIntegrality
 
 theorem hliftBGt : ArithmeticCondition_78 := by
   intro valuationWithZero_4 G G' hlift bGt hcardToFinset coeToRingHomInProof E O g γ ι _ c ξ R hO hc hR

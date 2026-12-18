@@ -9,7 +9,7 @@ namespace Arithmetic.PolynomialElimination
 open MvPolynomial Arithmetic.V.EffectiveForm
 open Fintype (card)
 
-namespace HeightTransferImpl
+namespace SolvabilitySpecializes
 
 theorem supportBound_8 {σ : Type} (P Q : MvPolynomial σ ℤ) :
     ∑ a ∈ (P - Q).support, ((P - Q).coeff a).natAbs ≤
@@ -103,9 +103,9 @@ theorem mvPolynomialNeZero {σ Ω : Type} [Field Ω] [CharZero Ω] {t : σ → �
     rw [aeval_map_algebraMap, h, map_zero]
   exact map_injective _ (algebraMap ℤ ℚ).injective_int ((ht h').trans (map_zero _).symm)
 
-end HeightTransferImpl
+end SolvabilitySpecializes
 
-open HeightTransferImpl in
+open SolvabilitySpecializes in
 theorem oneBoundBoundedDegree : HeightTransferCondition := by
   intro injectiveAlgebraMap_27 σ γ ι κ κ' _ _ _ _ M g V Y _ hι hV hY hgen Ω _ _ _ t c hVc
   obtain ⟨μ, R, hμ, hNormBound_3, hR, hIndepIdentity⟩ := injectiveAlgebraMap_27 γ ι κ Ω M g Y c hι hY

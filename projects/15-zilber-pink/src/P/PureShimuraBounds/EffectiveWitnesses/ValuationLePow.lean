@@ -9,14 +9,14 @@ noncomputable section
 namespace PureShimura.MulLeftRightNsmulMemTheory
 open Matrix Finset PureShimura.L
 open W (aevalIff_2 matrixInProof_6 TrdegOverCondition_2 IsStarProjectionCondition subgroupInProof_4 Pair DenMatrixCondition PrimeMatrixCondition matrixInProof_7)
-open InvariantKernel (isAlgebraicIff submonoidInProof_4 CardSubMembershipCondition MatrixRankEvalDistinctSpanData matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition submonoidInProof_5 CutOutInWeightImpl KInProof)
+open InvariantKernel (isAlgebraicIff submonoidInProof_4 CardSubMembershipCondition MatrixRankEvalDistinctSpanData matrixInProof_8 matrixZModIdentity CommuteIsHomogeneousCondition submonoidInProof_5 FixingInvolutionPair KInProof)
 open InvariantKernel.A FixedLocusForms FixedLocusForms.Bc
-open FixedLocusForms.SubmoduleSystem hiding M
+open FixedLocusForms.TraceFormEmbeddings hiding M
 open PureShimuraBounds (subalgebraInProof_3 IsAlgebraicSubringCondition matrixInProof_38)
 
-def ContainsSpecialLinearSubalgebra_2 : Prop := ∀ D₀ m₀ ρ₀ matrixInProof_953 a₀ z₀ y₀ t₀ e₀ i H₀ φ₀ c₀ y' s₀ j H₁ φ₁ c₁ e₁ n R, PureShimuraBounds.ContainsSpecialLinearImpl R → n ≤ R → m₀ ≤ R → Dt.n D₀ ≤ R →
+def ContainsSpecialLinearSubalgebra_2 : Prop := ∀ D₀ m₀ ρ₀ matrixInProof_953 a₀ z₀ y₀ t₀ e₀ i H₀ φ₀ c₀ y' s₀ j H₁ φ₁ c₁ e₁ n R, PureShimuraBounds.IsLarge R → n ≤ R → m₀ ≤ R → Dt.n D₀ ≤ R →
   (∀ k, subalgebraInProof_3 R (ρ₀ k)) → subalgebraInProof_3 R a₀ → subalgebraInProof_3 R φ₀ → subalgebraInProof_3 R φ₁ → CardSubMembershipCondition (D := D₀) (m := m₀) ρ₀ matrixInProof_953 a₀ y₀ z₀ t₀ e₀ →
-  MatrixRankEvalDistinctSpanData D₀ (t₀ i) H₀ φ₀ c₀ → CutOutInWeightImpl H₀ y' s₀ → MatrixRankEvalDistinctSpanData H₀ (s₀ j) H₁ φ₁ c₁ → e₁ * e₀ i = e₁ → (∀ b ∈ CommuteIsHomogeneousCondition ρ₀ a₀ φ₀, b * matrixInProof_8 e₁ = matrixInProof_8 e₁ * b) →
+  MatrixRankEvalDistinctSpanData D₀ (t₀ i) H₀ φ₀ c₀ → FixingInvolutionPair H₀ y' s₀ → MatrixRankEvalDistinctSpanData H₀ (s₀ j) H₁ φ₁ c₁ → e₁ * e₀ i = e₁ → (∀ b ∈ CommuteIsHomogeneousCondition ρ₀ a₀ φ₀, b * matrixInProof_8 e₁ = matrixInProof_8 e₁ * b) →
   PureShimuraBounds.ComplexityBounds.SubmonoidSubalgebraCondition R ρ₀ matrixInProof_953 a₀ (aevalIff_2 φ₀ y' + c₀) (φ₀ * φ₁) e₁ → ∃ c ≤ PureShimuraBounds.A 23 R, ∀ D ι X t m ρ ψ a z e q α l e' H φ ι' s l', D.n ≤ n →
     PrimeMatrixCondition D₀ D ι X X → matrixInProof_7 D ι t₀ t → subsemiringMvPolynomial (m := m) ρ ψ a z (aevalIff_2 ι y₀) t e X q → SubmoduleParSubalgebraMatrixBindData ρ ψ a z ι ρ₀ matrixInProof_953 a₀ z₀ e₀ e X → submonoidInProof_4 D X α →
     l * α = α * t i → subringInProof_7 ρ ψ a (matrixInProof_6 α) (e i) e' → DenMatrixCondition X e' → MatrixRankEvalDistinctSpanData D l H φ (aevalIff_2 (α * ι) c₀) → DenMatrixCondition 1 φ → φ * ι' = α * ι * φ₀ →
@@ -48,7 +48,7 @@ theorem ContainsSpecialLinearCharZero (k R : ℕ) : SiegelOptimalBounds.E k R �
     refine ((t _ _).trans (le_trans ?_ (ack_succ_right_le_ack_succ_left 5 _))).trans (ack_mono_right 6 i)
     rw [ack_succ_succ 4]
     exact ack_mono_right 4 (le_trans (show _ ≤ ack 2 (SiegelOptimalBounds.E k R) by rw [ack_two]; omega) (ack_mono_left _ (by norm_num : 2 ≤ 5)))
-theorem factorialBound_58 {Q c n m : ℕ} (g : PureShimuraBounds.ContainsSpecialLinearImpl Q) (h : c ≤ SiegelOptimalBounds.E 22 Q) (u : n ≤ Q) (v : m ≤ Q) :
+theorem factorialBound_58 {Q c n m : ℕ} (g : PureShimuraBounds.IsLarge Q) (h : c ≤ SiegelOptimalBounds.E 22 Q) (u : n ≤ Q) (v : m ≤ Q) :
     (c.factorial + Q.factorial + 2 * (m * n) + 2 + 2) * (n + 9) * 2 * c * 13 ≤ PureShimuraBounds.A 23 Q :=
   (SiegelOptimalBounds.polynomialIdentity_2 g (SiegelOptimalBounds.Le.mono (j := 10) (.mul (.mul (.mul (.mul (.add (.add (.add (.add (.primrecGtFactorial (.subInProof_2 h)) (.primrecGtFactorial (.subInProof_2 (SiegelOptimalBounds.rBound 22 Q))))
     (.mul .ackBound (.mul (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 22 v)) (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 22 u))))) .ackBound) .ackBound) (.add (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 22 u)) .ackBound)) .ackBound) (.subInProof_2 h))
@@ -79,10 +79,10 @@ theorem subgroupDecayLog {y : MatrixMvPolynomialCondition D.n ℝ} (F : modularF
   obtain ⟨x', r⟩ := h6Impl fun i => x i
   rw [matrixEqPowIdentity] at r
   exact ⟨_, algebraMapMemW (ρ := ρ) (φ := φ * φ') (fun i => by exact Submodule.subset_span ⟨_, ⟨_, rfl⟩, rfl⟩) x', r⟩
-theorem existsReplaceContainsSpecialLinear (lin : MatrixContainsSpecialLinearCondition_4) (g : PureShimuraBounds.ContainsSpecialLinearImpl Q) (mQ : m ≤ Q) (matrixLog_2 : D.n ≤ Q) (hQ : H.n ≤ Q) (hQ' : H'.n ≤ Q) (subalgebraInProof_270 : ∀ k, subalgebraInProof_3 Q (ρ k)) (mulBoundInProof : subalgebraInProof_3 Q a)
+theorem existsReplaceContainsSpecialLinear (lin : MatrixContainsSpecialLinearCondition_4) (g : PureShimuraBounds.IsLarge Q) (mQ : m ≤ Q) (matrixLog_2 : D.n ≤ Q) (hQ : H.n ≤ Q) (hQ' : H'.n ≤ Q) (subalgebraInProof_270 : ∀ k, subalgebraInProof_3 Q (ρ k)) (mulBoundInProof : subalgebraInProof_3 Q a)
     (subalgebraInProof_272 : subalgebraInProof_3 Q φ) (subalgebraInProof_276 : subalgebraInProof_3 Q φ') (starIdentity_2 : subalgebraInProof_3 Q f) (insertSubring : ∀ i j, PureShimuraBounds.matrixInProof_9 Q (Ψ i j)) (F : modularFormAdjoin ρ ψ a f φ φ' Ψ)
     (hS : B a = Algebra.adjoin ℚ (insert a (Set.range ρ))) : ∃ c ≤ SiegelOptimalBounds.E 22 Q, valuationLePow (fun _ : True => commuteIdentity_2 F hS) c := by
-  replace g : SiegelOptimalBounds.ContainsSpecialLinearImpl Q := g
+  replace g : SiegelOptimalBounds.IsLarge Q := g
   have z : ∀ {α β : Type} {x : Matrix α β ℚ}, subalgebraInProof_3 Q x → ValuationMatrixCondition 0 Q x := fun h i j => matrixInProof_186 (h i j)
   have s : ∀ {H : Dt} {φ : Matrix (Fin D.n) (Fin H.n) ℚ}, ValuationMatrixCondition 1 Q φ → ∀ i, ValuationMatrixCondition 4 Q (powIdentity_18 ρ (φ *ᵥ Pi.single i 1)) := fun h i => by
     rw [mulVec_single_one]
@@ -134,7 +134,7 @@ theorem matrixLogMulBound (lin : MatrixContainsSpecialLinearCondition_4) (pos : 
     rw [sk.mul, mul_assoc A', mul_assoc A', ← mul_assoc _ (ringHomEqSupport ψ A), cardInProof_2, ← mul_assoc,
       ← (isAdicCompleteIdeal_2 _ fun v => (cr _).1 (by rw [mulVec_mulVec, ← mulIdentity_4, mulIdentity_467 σ])).eq, mul_assoc, (mulIdentity_504 p rStrictBound_2).2.1, mul_one]
   generalize A' * A = P at memOfValuationLeOne MulIdentityMvPolynomialCondition
-  obtain ⟨colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff⟩ := mulIdentity_504 p memOfValuationLeOne
+  obtain ⟨colIdentityMemValuationSubring, argumentInProof_136, subIff⟩ := mulIdentity_504 p memOfValuationLeOne
   obtain ⟨κ, toSubringInProof, submatrixEqMul⟩ : ∃ κ : FlipCondition m₀ ℚ →ₗ[ℚ] FlipCondition m ℚ, (∀ x, Commute a (κ x)) ∧ ∀ {x} (r : x ∈ B a₀), κ x = infinitePlaceInProof ⟨x, hS.le r⟩ := by
     obtain ⟨pr, r⟩ := (Algebra.adjoin ℚ (insert a₀ (Set.range ρ₀))).val.toLinearMap.exists_leftInverse_of_injective
       (LinearMap.ker_eq_bot.2 Subtype.val_injective)
@@ -209,7 +209,7 @@ theorem matrixLogMulBound (lin : MatrixContainsSpecialLinearCondition_4) (pos : 
     Set.forall_mem_insert.2 ⟨dA, Set.forall_mem_range.2 fun k => by rw [← powIdentityIdentity (ρ := ρ₀), hPowIdentityIdentity_3]; exact cardIdentity_2 dq (connInProof_2 q (natDegreeBound (.inr 4))) k⟩,
     Set.forall_mem_insert.2 ⟨by
       rwa [(Algebra.commute_of_mem_adjoin_singleton_of_commute (R := ℚ) (c := up ℝ (κ a₀)) (by
-        simpa [← AlgHom.map_adjoin_singleton] using ⟨_, submatrixEqMul botGt ▸ ((hκ _).2.2.2.2.2 rfl).1, rfl⟩) depInProof_5.symm).eq, mul_assoc, BinaryPolynomialImpl, mul_one],
+        simpa [← AlgHom.map_adjoin_singleton] using ⟨_, submatrixEqMul botGt ▸ ((hκ _).2.2.2.2.2 rfl).1, rfl⟩) depInProof_5.symm).eq, mul_assoc, argumentInProof_136, mul_one],
       Set.forall_mem_range.2 fun k => by
         rw [hθ, hPowIdentityEqMatrix, ← matrixIdentity_8, hValuePos_3, matrixIdentity_8, matrixIdentity_8, mulVec_mulVec, ← mvPolynomialInProof_176]; exact cardIdentity_2 dq (hDistB q (natDegreeBound (.inr 5))) k⟩⟩
     ((natDegreeBound (.inr 8)).pow two_ne_zero) hθ
@@ -230,7 +230,7 @@ theorem matrixLogMulBound (lin : MatrixContainsSpecialLinearCondition_4) (pos : 
   have nz : continuousLinearMapProj_2 ρ (matrixInProof_4 (φ * φ') *ᵥ isAdicCompleteIdeal (ι'' *ᵥ 1)) * up ℝ F ≠ 0 := fun r => σ₁.hom.1.1 (funext fun k => by
     haveI : Nontrivial (FlipCondition m ℚ) := ⟨⟨_, _, R.pair.2.1⟩⟩
     rw [← matrixIdentity_8, ← hOneBound_26, matrixIdentity_8, ← hPowIdentityEqMatrix, hF, ← hSubmoduleMembership_3 (powIdentityMembership p₀ _) (CardBoxCondition subalgebraMatrixGt), ← hθ, (IsUnit.of_mul_eq_one _ colIdentityMemValuationSubring).mul_left_eq_zero,
-      (IsUnit.of_mul_eq_one _ BinaryPolynomialImpl).mul_right_eq_zero, map_eq_zero_iff _ injectiveInProof_40] at r
+      (IsUnit.of_mul_eq_one _ argumentInProof_136).mul_right_eq_zero, map_eq_zero_iff _ injectiveInProof_40] at r
     exact (one_ne_zero (congrFun (fa _ (xEqZero_23 f.fx k1Impl km (mul_mem (powIdentityMembership p₀ _) (CardBoxCondition subalgebraMatrixGt)) r)) k)).elim)
   have ofRealIdentity_13 := hF ▸ gMemA p U' (hF ▸ actionInProof_14 _ subalgebraMatrixGt) nz
   have inj : Function.Injective (continuousLinearMapProj_2 ρ) := (injective_iff_map_eq_zero _).2 fun v r => gMemA p (matrixInj R.cut.1) (f := 1)

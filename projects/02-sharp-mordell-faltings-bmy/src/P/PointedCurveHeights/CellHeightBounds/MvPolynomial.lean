@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open HahnSeries (single)
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.ToMonoidWithZeroHomCoeffSingleSameTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.ToMonoidWithZeroHomCoeffSingleSameTheory
 
 variable {L : Type} [Field L]
 
@@ -219,4 +219,4 @@ theorem valuationLtOne_71 (genusInProof_2 : CoeffConditionAlgEquivCondition) (re
   have h := (hS m).2 (((a * b : ℕ) : ℤ) - ((m 0 * a + m 1 * b : ℕ) : ℤ)) (by omega)
   rwa [hscImpl, HahnSeries.coeff_single_same] at h
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.ToMonoidWithZeroHomCoeffSingleSameTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.ToMonoidWithZeroHomCoeffSingleSameTheory

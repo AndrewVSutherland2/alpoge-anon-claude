@@ -22,8 +22,8 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ProdUniqueHunivTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProdUniqueHunivTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L)
 
@@ -89,9 +89,9 @@ theorem matrixIdentity_781 {κ : Type} [Fintype κ] {Γ : κ → Type} {submodul
   simp only [conePairing, radius]
   rw [h1, h2, h3, ← Finset.sum_div, Finset.sum_sub_distrib, Finset.sum_add_distrib]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ProdUniqueHunivTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProdUniqueHunivTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -125,7 +125,7 @@ theorem PairMemDomUpperData.submoduleMatrixGt_7 (indepInProof_41 : IsUniformLoca
     funext fun k => congrArg Prod.fst (congrFun hω k)
   have hAlgebraMapMemA : IsDeterminedBy (fun o k => V k o) (fun o k => (X k o, V k o)) := fun ω ω' hω =>
     funext fun k => congrArg Prod.snd (congrFun hω k)
-  have hBoundaryEqCanonicalHeights : Loc (fun o k => V k o) := Loc.rootSharpMordellConjecture indepInProof_41.1 hAlgebraMapMemA
+  have hBoundaryEqCanonicalHeights : Loc (fun o k => V k o) := Loc.of_isDeterminedBy indepInProof_41.1 hAlgebraMapMemA
   have hFV : IsFixedByStabilizer (fun o k => V k o) (entropyFiltration w.W fun o k => V k o) ∧ IsPolarToInvariants (entropyFiltration w.W fun o k => V k o) :=
     ⟨submoduleMatrix_3 hBoundaryEqCanonicalHeights, matrixCondition hBoundaryEqCanonicalHeights⟩
   have hind : Indep (fun o k => X k o) (fun o k => V k o) :=
@@ -162,10 +162,10 @@ theorem PairMemDomUpperData.matrixLeLog_2 (indepInProof_41 : IsUniformLocal fun 
   have hzInProof : ∀ k, IsDeterminedBy (V k) (fun o => (X k o, V k o)) := fun k ω ω' hω => congrArg Prod.snd hω
   have hXE : ∀ k, IsDeterminedBy (X k) (fun o => (X k o, V k o)) := fun k ω ω' hω => congrArg Prod.fst hω
   have hLE : ∀ k, Loc (fun o => (X k o, V k o)) := fun k => (hU k).1
-  have hBoundaryEqCanonicalHeights : ∀ k, Loc (V k) := fun k => Loc.rootSharpMordellConjecture (hLE k) (hzInProof k)
+  have hBoundaryEqCanonicalHeights : ∀ k, Loc (V k) := fun k => Loc.of_isDeterminedBy (hLE k) (hzInProof k)
   have toConeInProof : ∀ k, Loc (pairVariables (fun o => expIdentity_2 (w.linearIndependentMemSubmodule 1) N₀ (w.submoduleInProof_5 1 (X k) o)) (V k)) := fun k =>
-    Loc.rootSharpMordellConjecture (hLE k) (hMulEqMulComm k)
-  have hlocMon : ∀ k, Loc (fun o => expIdentity_2 (w.linearIndependentMemSubmodule 1) N₀ (w.submoduleInProof_5 1 (X k) o)) := fun k => Loc.rootSharpMordellConjecture (hBoundedDegreeIdentity k).1 (hiv k)
+    Loc.of_isDeterminedBy (hLE k) (hMulEqMulComm k)
+  have hlocMon : ∀ k, Loc (fun o => expIdentity_2 (w.linearIndependentMemSubmodule 1) N₀ (w.submoduleInProof_5 1 (X k) o)) := fun k => Loc.of_isDeterminedBy (hBoundedDegreeIdentity k).1 (hiv k)
   have hLinearIndependentEqBy_5 : MutuallyIndependent V := univFilter_20 hE hzInProof
   have hExpIdentityIdentity_3 : MutuallyIndependent fun k => pairVariables (fun o => expIdentity_2 (w.linearIndependentMemSubmodule 1) N₀ (w.submoduleInProof_5 1 (X k) o)) (V k) :=
     univFilter_20 hE hMulEqMulComm
@@ -186,7 +186,7 @@ theorem PairMemDomUpperData.matrixLeLog_2 (indepInProof_41 : IsUniformLocal fun 
       IsPolarToInvariants (w.spanUniv_8 J X ⊞₂ entropyFiltration w.W (fun o k => V k o)) :=
     (submoduleMatrix_19 w.toSubmoduleMaskElimMaskData _).box _ hyA _ hIndep_15
   have hLocIdentity_5 : Loc (fun o k => (expIdentity_2 (w.linearIndependentMemSubmodule 1) N₀ (w.submoduleInProof_5 1 (X k) o), V k o)) :=
-    Loc.rootSharpMordellConjecture indepInProof_41.1 fun ω ω' hω => funext fun k => hMulEqMulComm k ω ω' (congrFun hω k)
+    Loc.of_isDeterminedBy indepInProof_41.1 fun ω ω' hω => funext fun k => hMulEqMulComm k ω ω' (congrFun hω k)
   have hBoundedDegreeEqBy : IsFixedByStabilizer (fun o k => (X k o, V k o)) (entropyFiltration w.W (fun o k => (expIdentity_2 (w.linearIndependentMemSubmodule 1) N₀ (w.submoduleInProof_5 1 (X k) o), V k o))) ∧
       IsPolarToInvariants (entropyFiltration w.W (fun o k => (expIdentity_2 (w.linearIndependentMemSubmodule 1) N₀ (w.submoduleInProof_5 1 (X k) o), V k o))) :=
     ⟨(submoduleMatrix_3 hLocIdentity_5).mono fun ω ω' hω => funext fun k => hMulEqMulComm k ω ω' (congrFun hω k), matrixCondition hLocIdentity_5⟩
@@ -234,5 +234,5 @@ theorem PairMemDomUpperData.spanUnivIdentity_4 (indepInProof_41 : IsUniformLocal
     (w.spanUniv_8 J X ⊞₂ entropyFiltration w.W (fun o k => V k o)) ⊞₂ S = (w.spanUniv_8 J X ⊞₂ S) ⊞₂ entropyFiltration w.W (fun o k => V k o) :=
   w.spanUnivIdentity_11 J X V Z S indepInProof_41 hZImpl hS
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 

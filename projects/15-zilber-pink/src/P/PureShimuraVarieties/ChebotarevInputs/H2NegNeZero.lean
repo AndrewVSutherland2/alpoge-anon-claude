@@ -57,7 +57,7 @@ lemma idealLeValuationBound (v : HeightOneSpectrum (𝓞 K)) (h : ¬ (Ideal.absN
   · exact absurd (by simpa using hp) h
   · omega
 
-lemma logLeDeduction {x : ℝ} (hx : 2 ≤ x) : (x - 2) / Real.log x ≤ DeductionImpl.StarIdentityConstantCoeffCondition x := by
+lemma logLeDeduction {x : ℝ} (hx : 2 ≤ x) : (x - 2) / Real.log x ≤ ClassFieldTheory.StarIdentityConstantCoeffCondition x := by
   have hc : ContinuousOn (fun t : ℝ => 1 / Real.log t) (Set.uIcc 2 x) := by
     rw [Set.uIcc_of_le hx]
     refine continuousOn_const.div (Real.continuousOn_log.mono ?_) ?_
@@ -73,20 +73,20 @@ lemma logLeDeduction {x : ℝ} (hx : 2 ≤ x) : (x - 2) / Real.log x ≤ Deducti
   rw [intervalIntegral.integral_const, smul_eq_mul, mul_one_div] at h
   exact h
 
-lemma expLeCharpolyIdentity {G : Type} [Group G] [Finite G] (σ : G) : 1 ≤ DeductionImpl.isConjNcard σ * Nat.card G := by
+lemma expLeCharpolyIdentity {G : Type} [Group G] [Finite G] (σ : G) : 1 ≤ ClassFieldTheory.isConjNcard σ * Nat.card G := by
   have h0 : (0 : ℝ) < Nat.card G := by exact_mod_cast Nat.card_pos
-  unfold DeductionImpl.isConjNcard
+  unfold ClassFieldTheory.isConjNcard
   rw [div_mul_cancel₀ _ h0.ne']
   have : 0 < {τ | IsConj σ τ}.ncard := (Set.ncard_pos (Set.toFinite _)).mpr ⟨σ, IsConj.refl σ⟩
   exact_mod_cast this
 
 lemma finsuppLeCard (S : Set (HeightOneSpectrum (𝓞 K))) (r : ℕ) (hr : 0 < r) (z : ℝ) (hz : 1 ≤ z)
     (h : ∀ v ∈ S, (Ideal.absNorm v.asIdeal : ℝ) ≤ z ^ 2 → (Ideal.absNorm v.asIdeal).Prime → Ideal.absNorm v.asIdeal ∣ r) :
-    (DeductionImpl.idealAbsNorm_3 S (z ^ 2) : ℝ) ≤ 2 * (Module.finrank ℚ K * (Real.log r + z * Real.log z)) := by
+    (ClassFieldTheory.idealAbsNorm_3 S (z ^ 2) : ℝ) ≤ 2 * (Module.finrank ℚ K * (Real.log r + z * Real.log z)) := by
   have hlr : 0 ≤ Real.log r := Real.log_natCast_nonneg r
   have hNormStrictBound : 0 ≤ Real.log z := Real.log_nonneg hz
   have hz0Impl : 0 ≤ z := by linarith
-  unfold DeductionImpl.idealAbsNorm_3
+  unfold ClassFieldTheory.idealAbsNorm_3
   by_cases hf : {v ∈ S | (Ideal.absNorm v.asIdeal : ℝ) ≤ z ^ 2}.Finite
   swap
   · rw [Set.Infinite.ncard hf]
@@ -152,7 +152,7 @@ lemma ackBound {T n d a l : ℝ} (hT : 3 ≤ T) (hn0Impl : 0 ≤ n) (hn : n ≤ 
   norm_num at hPowEqPowAdd_3
   linarith
 
-theorem h2NegNeZero (H : DeductionImpl.NumberFieldIsGaloisCondition_18 2) : DedekindZetaIsArithFrobAtTheory.EqvSymCondition := by
+theorem h2NegNeZero (H : ClassFieldTheory.NumberFieldIsGaloisCondition_18 2) : DedekindZetaIsArithFrobAtTheory.EqvSymCondition := by
   intro K L _ _ _ _ _ _ σ r hr
   obtain ⟨T, hT⟩ : ∃ T : ℝ, T = Module.finrank ℚ L + Real.log |(discr L : ℝ)| + Real.log r + 2 := ⟨_, rfl⟩
   rw [← hT]
@@ -166,7 +166,7 @@ theorem h2NegNeZero (H : DeductionImpl.NumberFieldIsGaloisCondition_18 2) : Dede
   have hAlgebraMapNeZero : 0 < Real.log T := Real.log_pos (by linarith)
   have hl : Real.log T ≤ T := by have := Real.log_le_sub_one_of_pos hT0Impl; linarith
   by_contra hno
-  have hc := finsuppLeCard (DeductionImpl.heightOneSpectrum_4 σ) r hr (T ^ 12) (by linarith) (by
+  have hc := finsuppLeCard (ClassFieldTheory.heightOneSpectrum_4 σ) r hr (T ^ 12) (by linarith) (by
     rintro v ⟨Q, hQ, hu, -, hF⟩ hN hp
     by_contra hpr
     refine hno ⟨_, Q, hp, hpr, hQ, by rw [hu], hF, ?_⟩
@@ -181,7 +181,7 @@ theorem h2NegNeZero (H : DeductionImpl.NumberFieldIsGaloisCondition_18 2) : Dede
   rw [Real.sqrt_sq (by positivity), differentiableOnEqExp] at hC
   rw [differentiableOnEqExp] at isIntegralInProof_182
   rw [hFinrankIdentity_3] at hc
-  unfold DeductionImpl.cfInProof_3 at hC
+  unfold ClassFieldTheory.cfInProof_3 at hC
   have hN := ackBound (n := Module.finrank ℚ L) (d := Real.log |(discr L : ℝ)|) (a := Real.log r) coefficientNormMvPolynomial (by linarith) (by linarith)
     (by linarith) ha (by linarith) hAlgebraMapNeZero hl
   haveI : FiniteDimensional K L := Module.Finite.of_restrictScalars_finite ℚ K L
@@ -190,9 +190,9 @@ theorem h2NegNeZero (H : DeductionImpl.NumberFieldIsGaloisCondition_18 2) : Dede
   have hmul : (Module.finrank ℚ K : ℝ) * Module.finrank K L = Module.finrank ℚ L := by
     exact_mod_cast Module.finrank_mul_finrank ℚ K L
   have hg : (0 : ℝ) ≤ Module.finrank K L := Nat.cast_nonneg _
-  generalize DeductionImpl.isConjNcard σ = δ at hC hδ
-  generalize (DeductionImpl.idealAbsNorm_3 (DeductionImpl.heightOneSpectrum_4 σ) ((T ^ 12) ^ 2) : ℝ) = c at hC hc
-  generalize DeductionImpl.StarIdentityConstantCoeffCondition ((T ^ 12) ^ 2) = I at hC isIntegralInProof_182
+  generalize ClassFieldTheory.isConjNcard σ = δ at hC hδ
+  generalize (ClassFieldTheory.idealAbsNorm_3 (ClassFieldTheory.heightOneSpectrum_4 σ) ((T ^ 12) ^ 2) : ℝ) = c at hC hc
+  generalize ClassFieldTheory.StarIdentityConstantCoeffCondition ((T ^ 12) ^ 2) = I at hC isIntegralInProof_182
   obtain ⟨E, hE⟩ : ∃ E, E = 2 * T ^ 12 * (Real.log |(discr L : ℝ)| + Module.finrank ℚ L * (24 * Real.log T)) := ⟨_, rfl⟩
   obtain ⟨W, hW⟩ : ∃ W, W = Real.log r + T ^ 12 * (12 * Real.log T) := ⟨_, rfl⟩
   have hPolynomialGtAlgebraMap : 0 ≤ W := by rw [hW]; positivity

@@ -39,7 +39,7 @@ theorem differentiableAtGtTop (c : MatrixIsOpenConvexIsConnectedData D) {θ : Ma
     fun v m => ⟨_, (c.bij.1 v m).1, e v m⟩).congr fun v m => (k _ (c.bij.1 v m).1).trans (congrArg φ (e v m))
 
 section
-variable (B : ContainsSpecialLinearImpl R)
+variable (B : IsLarge R)
 include B
 theorem subalgebraInProof_241 : {α : FlipCondition D.n ℚ | subalgebraInProof_3 R α}.Finite :=
   Set.Finite.pi' fun _ => Set.Finite.pi' fun _ => (((ForAllDataInProof.detIdentity_2 R {z | IsAlgebraicSubringCondition R z} B fun _ => id).1.preimage

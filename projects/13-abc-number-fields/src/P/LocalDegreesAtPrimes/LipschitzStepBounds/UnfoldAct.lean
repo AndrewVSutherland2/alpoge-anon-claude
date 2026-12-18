@@ -1,6 +1,6 @@
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.PadicValIntPrimes
 import P.Framework.GaussianModels.StepRankIntegrals.ClosedSubmoduleSystemAction
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 
 open scoped NNReal ENNReal BigOperators
 noncomputable section
@@ -44,9 +44,9 @@ theorem unfoldAppIdentityEq_2 (A : ArithmeticGaussianGeometry) (q : Nat.Primes) 
   rw [← A.localAct_realize q g Unit S]
   exact appIdentity_56 (A.localAct q) g (grpOverMembership_4 A q S) ((A.pl q).T.L_le_C Unit n.pt.2)
 
-theorem scalarColumnImageIdentity_13 (A : ArithmeticGaussianGeometry) (q : Nat.Primes) (g : renamingGroup MixedAlphabetIndex) (y z : A.M.F) :
-    A.scalarColumnImage q (A.toGaussianGeometry.actFiltration g y) (A.toGaussianGeometry.actFiltration g z) = A.scalarColumnImage q y z := by
-  unfold ArithmeticGaussianGeometry.scalarColumnImage
+theorem localBoxSumDefectIdentity_13 (A : ArithmeticGaussianGeometry) (q : Nat.Primes) (g : renamingGroup MixedAlphabetIndex) (y z : A.M.F) :
+    A.localBoxSumDefect q (A.toGaussianGeometry.actFiltration g y) (A.toGaussianGeometry.actFiltration g z) = A.localBoxSumDefect q y z := by
+  unfold ArithmeticGaussianGeometry.localBoxSumDefect
   congr 1
   funext c
   refine congrArg ENNReal.toReal (iInf_congr fun s => ?_)
@@ -59,7 +59,7 @@ theorem scalarColumnImageIdentity_13 (A : ArithmeticGaussianGeometry) (q : Nat.P
 theorem unfoldAct : LieCastCondition := by
   intro A d q g n
   refine ⟨fun S => unfoldAppIdentityEq_2 A q g n S, fun S hS => ?_, fun y hy => ?_, fun y z =>
-      scalarColumnImageIdentity_13 A q g y z⟩
+      localBoxSumDefectIdentity_13 A q g y z⟩
   · unfold polynomialInProof_2
     rw [unfoldAppIdentityEq_2, cardPos_2, d.act g S hS]
   · unfold logInProof_2

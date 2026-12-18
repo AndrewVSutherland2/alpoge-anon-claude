@@ -150,7 +150,7 @@ theorem coreEqRes_4 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes)
   have hlab : labSpanRange (w.sys P naturalInProof_35) n (coneInProof_2 n fun _ => 1) 0 E₁ E₂ ((s : OnePoint (ZMod (P : ℕ)))) =
       spanRange (w.sys P naturalInProof_35) n (coneInProof_2 n 1) (fun o => E₁ o + ((s.val : ℕ) : ZMod ((P : ℕ) ^ n)) * E₂ o) ⊞₂
         spanRange (w.sys P naturalInProof_35) n 0 E₂ := rfl
-  rw [hlab, valueEqZero_37 (w.sys P naturalInProof_35) h₂, boxEqTop, tendstoGtSingle (w.sys P naturalInProof_35) w.fueterPolyaConjectureStatement le_rfl hL]
+  rw [hlab, valueEqZero_37 (w.sys P naturalInProof_35) h₂, boxEqTop, tendstoGtSingle (w.sys P naturalInProof_35) w.window_spec le_rfl hL]
   have hred : (lowDigits (P : ℕ) n ∘ fun o => E₁ o + ((s.val : ℕ) : ZMod ((P : ℕ) ^ n)) * E₂ o) =
       fun o => E₁ o + ((s.val : ℕ) : ZMod ((P : ℕ) ^ n)) * E₂ o := funext fun o => polynomialIdentityEqX _
   rw [hred, (w.core P).rangeStepEq hL.1]

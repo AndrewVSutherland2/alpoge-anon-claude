@@ -35,7 +35,7 @@ theorem toBilinLeNorm {n s : ℕ} {M : FlipCondition n ℝ} (h : ∀ i j, |M i j
   exact (a u (M *ᵥ x) ‖u‖ _ (fun i => norm_le_pi_norm u i) fun i => a (M i) x s ‖x‖ (h i) fun j => norm_le_pi_norm x j).trans_eq
     (by push_cast; ring)
 open Polynomial in
-theorem elimGt_9 (ke : PureShimuraBounds.NumberFieldFullCondition.FinrankSubringCondition) {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (sz : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) (t₀ : MatrixMvPolynomialCondition D.n ℤ) (ht : ∀ i, |t₀ i| ≤ submoduleInProof_30) :
+theorem elimGt_9 (ke : PureShimuraBounds.NumberFieldFullCondition.FinrankSubringCondition) {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (sz : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) (t₀ : MatrixMvPolynomialCondition D.n ℤ) (ht : ∀ i, |t₀ i| ≤ submoduleInProof_30) :
     ∃ c ≤ PureShimuraBounds.A 35 submoduleInProof_30, ∀ V y (B : ℕ), D.SubSubmoduleCondition V y → SubmoduleSpanCondition V B → ∃ (l : ℤ) (w : MatrixMvPolynomialCondition D.n ℤ), 0 < l ∧ zeroLocusGt w ∈ V ∧
     (∀ x ∈ V, ((l : ℚ) • zeroLocusGt t₀ - zeroLocusGt w) ⬝ᵥ isKillingDistinct D.L ℚ *ᵥ x = 0) ∧ ∀ i, |w i| ≤ ((B + 2) ^ c : ℕ) := by
   have hn := sz.1

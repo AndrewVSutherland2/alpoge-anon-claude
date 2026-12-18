@@ -119,7 +119,7 @@ theorem addSubgroupRed (withReducibleInProof_5 : SequenceOfBlowupsCondition.Subm
   have hIsLeft : ∀ i a b, AtTopCondition l t.isLeft a b → 𝓗 i b → 𝓗 i a := fun i a b h ⟨h1, γ', h2, h3⟩ => ⟨h1, γ', mulLeftMulOne h h2, h3⟩
   choose 𝓑 memUnivPi using fun i => SiegelModularVarieties.GaloisOrbitLemmas.subIdentity_9 fun ι : G.K l T ξ →ₐ[submoduleMatrix_5 T] 𝕃 => ∃ s' : 𝕃 ≃ₐ[submoduleMatrix_5 T] 𝕃,
     (∀ a : G.K l T ξ, s' a ∈ SubgroupConditionCondition.comap G.j ↔ ι a ∈ SubgroupConditionCondition.comap G.j) ∧ (SubgroupConditionCondition.comap G.j).valuation (s' (ξ I.z)) < 1 ∧
-      SubmoduleSystem l (𝓗 i) (ξ I.ζ) (ξ I.z) (G.U l) (G.U' l) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 (SubgroupConditionCondition.comap G.j) s') t
+      ThetaSymplecticWitness l (𝓗 i) (ξ I.ζ) (ξ I.z) (G.U l) (G.U' l) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 (SubgroupConditionCondition.comap G.j) s') t
   have sat : ∀ i, IsSaturatedImpl (SubgroupConditionCondition.comap G.j) (𝓑 i) := fun i ι h ι' h2 => by
     obtain ⟨s', a1, a2⟩ := (memUnivPi i ι).1 h
     exact (memUnivPi i ι').2 ⟨s', fun a => (a1 a).trans (h2 a), a2⟩
@@ -196,7 +196,7 @@ open Matrix Complex SiegelModularVarieties SiegelModularVarieties.GaloisOrbitLem
 open SiegelModularVarieties.IntegralClosureBounds (subringInProof_15 subringInProof_12 submoduleMatrix_5 val mvPolynomialInProof_8 ModelInProof SubmoduleLiftCondition IsSaturatedImpl HsImpl submoduleInProof_10)
 open SiegelModularVarieties.GaloisOrbitLemmas.I (submoduleMemCard)
 variable {g r M m : ℕ}
-theorem existsCharZeroIsAlgClosed_5 (h : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearCharZero_2) (g r M m : ℕ) (R₀ : ℕ) (hB₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg₀ : g ≤ R₀) (hr₀ : r ≤ R₀) (hOneBound_23 : M ≤ R₀)
+theorem existsCharZeroIsAlgClosed_5 (h : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearCharZero_2) (g r M m : ℕ) (R₀ : ℕ) (hB₀ : SiegelOptimalBounds.IsLarge R₀) (hg₀ : g ≤ R₀) (hr₀ : r ≤ R₀) (hOneBound_23 : M ≤ R₀)
     (hm₀ : m ≤ R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 2 R₀ ∧ ∀ (σ : Type) [Fintype σ] (L : Type) [Field L] [CharZero L]
     [IsAlgClosed L] (S : Fin m → ℂ) (C X Z : ℕ) (T : σ → L) ξ ev N (I : submoduleSubmoduleZMod g r M m) t, ModelInProof S X Z T ξ ev N → 2 ≤ X →
     X ^ c ≤ Z → Is I C X S t → Is I C X ξ t := by
@@ -234,7 +234,7 @@ theorem existsCharZeroIsAlgClosed_5 (h : SiegelModularVarieties.GaloisOrbitLemma
         (by norm_num) (by simpa using (h4 c hc).1)
     · simpa using K ((x (I.ρ c)).mul (x (I.ρ' c))) submoduleInProof_10.ackMembership (by omega) (by omega) (by norm_num)
         (by simpa using (h4 c hc).2)
-theorem nLeEquivFin_2 (n c2 c3Impl ofNatCond_2 dvdRflAlg R₀ : ℕ) (hB₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (b₀ : n ≤ R₀) (b₂ : c2 ≤ R₀) (b₃ : c3Impl ≤ R₀) (hLe_60 : ofNatCond_2 ≤ R₀)
+theorem nLeEquivFin_2 (n c2 c3Impl ofNatCond_2 dvdRflAlg R₀ : ℕ) (hB₀ : SiegelOptimalBounds.IsLarge R₀) (b₀ : n ≤ R₀) (b₂ : c2 ≤ R₀) (b₃ : c3Impl ≤ R₀) (hLe_60 : ofNatCond_2 ≤ R₀)
     (b₆ : dvdRflAlg ≤ R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 2 R₀ ∧ ∀ X, 2 ≤ X → ∀ l N, l ≤ mvPolynomialInl_2 n c2 X ^ dvdRflAlg → N ≤ (X + l) ^ c3Impl →
     equivFinInProof n c2 ofNatCond_2 X l ((X + l) ^ c3Impl) N ≤ X ^ c := by
   have hR : SiegelOptimalBounds.addSubgroupInProof_6 _ (submoduleZMod_10 n) := ((SiegelOptimalBounds.addSubgroupInProof_6.const _).mul SiegelOptimalBounds.addSubgroupInProof_6.idImpl).mul SiegelOptimalBounds.addSubgroupInProof_6.idImpl
@@ -260,11 +260,11 @@ theorem nLeEquivFin_2 (n c2 c3Impl ofNatCond_2 dvdRflAlg R₀ : ℕ) (hB₀ : Si
   gcongr
 theorem primeBound (modInProof : IntegralClosureBounds.ContainsSpecialLinearCharZero_3) (hST : IntegralClosureBounds.CharZeroIsAlgClosedCondition_4) (hBoundaryEqCanonicalHeights : ContainsSpecialLinearCharZero_12) (hH : ContainsSpecialLinearCharZero_9) (modInProof_13 : CharZeroIsAlgClosedCondition_36) (modInProof_5 : SiegelModularVarieties.GaloisOrbitLemmas.SubalgebraIsTranscendenceBasis) (modInProof_4 : SiegelModularVarieties.GaloisOrbitLemmas.FiniteDimensionalFinrankCondition_2)
     (modInProof_15 : NumberFieldIsAlgebraicCondition_2) (hW : kroneckerMapTraceEnd) (hP : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearMulIdentity) (g r M m n : ℕ) (lv : Lw g M) (M0 : 0 < M)
-    (R₀ : ℕ) (hB₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg₀ : g ≤ R₀) (hr₀ : r ≤ R₀) (hOneBound_23 : M ≤ R₀) (hm₀ : m ≤ R₀) (hn₀ : n ≤ R₀) (withReducibleInProof_8 : ContainsSpecialLinearCharZero_6 g r M R₀) :
+    (R₀ : ℕ) (hB₀ : SiegelOptimalBounds.IsLarge R₀) (hg₀ : g ≤ R₀) (hr₀ : r ≤ R₀) (hOneBound_23 : M ≤ R₀) (hm₀ : m ≤ R₀) (hn₀ : n ≤ R₀) (withReducibleInProof_8 : ContainsSpecialLinearCharZero_6 g r M R₀) :
     ∃ C c : ℕ, C ≤ SiegelOptimalBounds.E 10 R₀ ∧ c ≤ SiegelOptimalBounds.E 56 R₀ ∧ ∀ X : ℕ, ∃ B : ℕ, B ≤ SiegelOptimalBounds.E 22 (SiegelOptimalBounds.E 54 R₀ + X) ∧
     ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : submoduleSubmoduleZMod g r M m) (c₀ : toLexInProof g M) (t : ExpCondition_3 g r M)
     (T₁ T₂ : Pt (g + r)) (𝔲 : Sub r) (k : snocLast) [NumberField k] (y : Fin m → k) (Z : ℕ) (T : Fin (n + 1) → L)
-    (ξ : Fin m → L) (ev : subringInProof_12 T →+* ℂ) (N : ℕ), Dt I C t (fun i => y i) X Z T ξ ev N → RelativeInequalityAt I c₀ T₁ T₂ (fun i => y i) →
+    (ξ : Fin m → L) (ev : subringInProof_12 T →+* ℂ) (N : ℕ), Dt I C t (fun i => y i) X Z T ξ ev N → EncodesThetaRatios I c₀ T₁ T₂ (fun i => y i) →
     X ^ c ≤ Z → M ≤ X → IsSymmSubCondition 𝔲 → Module.finrank ℚ (closedBallMembership 𝔲 T₁) = Module.finrank ℚ (closedBallMembership 𝔲 T₂) → PostCarrier 𝔲 (X ^ c) B T₁ T₂ t ∨
     submoduleInProof_3 k (fun O => (∀ i, (y i : ℂ) ∈ O) ∧ O.valuation (y I.z : ℂ) < 1 ∧ ∀ O' : ValuationSubring ℂ,
       O'.comap (algebraMap k ℂ) = O.comap (algebraMap k ℂ) → ∀ l n : ℕ, l.Prime → X < l → 0 < n →
@@ -369,8 +369,8 @@ theorem hcomapMap : IntegralClosureBounds.ContainsSpecialLinearCharZero_4 → In
   obtain ⟨c, hCard_10, hc⟩ := SiegelOptimalBounds.addSubgroupInProof_6.ex <| (((SiegelOptimalBounds.addSubgroupInProof_6.idImpl.add (SiegelOptimalBounds.addSubgroupInProof_6.const M)).add (SiegelOptimalBounds.addSubgroupInProof_6.const (2 * (g + r)))).pow C').pow (C + 1)
   have hPolynomialIdentityIdentity_2 : c ≤ SiegelOptimalBounds.E 66 R₀ := (by refine SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 (k := 61) hB₀ ?_) (by norm_num); rw [hCard_10]; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.up (by with_reducible assumption) (by norm_num)) | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly _ (by with_reducible assumption)) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.max) | (apply SiegelOptimalBounds.Le.mvPolynomialOfNat; decide))
   clear hCard_10
-  refine ⟨SiegelOptimalBounds.E 10 R₀, c, SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by norm_num) _, hPolynomialIdentityIdentity_2, fun P BinaryPolynomialImpl => ⟨_, le_rfl, fun I c₀ t T₁ T₂ 𝔲 k _ y hat his hz subIsSymm rk => ?_⟩⟩
-  replace hc : ((P + M + 2 * (g + r)) ^ C') ^ (C + 1) ≤ P ^ c := hc P BinaryPolynomialImpl
+  refine ⟨SiegelOptimalBounds.E 10 R₀, c, SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by norm_num) _, hPolynomialIdentityIdentity_2, fun P argumentInProof_136 => ⟨_, le_rfl, fun I c₀ t T₁ T₂ 𝔲 k _ y hat his hz subIsSymm rk => ?_⟩⟩
+  replace hc : ((P + M + 2 * (g + r)) ^ C') ^ (C + 1) ≤ P ^ c := hc P argumentInProof_136
   have h0 := valueNonneg_2 y
   have P0 : (0 : ℝ) < P := Nat.cast_pos.2 (by omega)
   have z0 : ((y I.z : k) : ℂ) ≠ 0 := fun e => hz (Subtype.ext e)

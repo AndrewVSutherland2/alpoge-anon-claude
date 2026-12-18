@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.GaloisShiftParameters.SubalgebraBoundGSuppLog
 
 namespace ArtinLSeries.GSuppStartTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.SubTranscendentalCondition
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.SubTranscendentalCondition
 
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
 variable {F : Type} [Field F] [Fintype F] [DecidableEq F]

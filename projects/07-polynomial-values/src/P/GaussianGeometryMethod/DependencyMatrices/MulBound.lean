@@ -65,15 +65,15 @@ theorem powBoundInProof_83 : (K.Q : ℝ) ^ 20 * K.J ≤ K.μ :=
 theorem oneBound_22 : 1 ≤ K.μ := (one_le_mul_of_one_le_of_one_le (h.oneLeLam 20) h.oneBound_6).trans h.powBoundInProof_83
 theorem xLtCard {x : ℝ} (hx : x ≤ (K.Q : ℝ) ^ 60 * K.μ) : x < K.S.W.card := hx.trans_lt h.logBound
 theorem matrixZModEqPow : 1 ≤ K.ρ := by exact_mod_cast h.lamBound_3.trans h.low.2.2.2
-theorem sigIdentity_2 : K.sig ^ 2 = K.S.κ' := Real.sq_sqrt (K.S.hValueNonneg_3.trans h.zilberPinkHeightsIdentity.2.1)
+theorem sigIdentity_2 : K.sig ^ 2 = K.S.κ' := Real.sq_sqrt (K.S.hValueNonneg_3.trans h.kappa_bounds.2.1)
 theorem lamLeSig : 57 / 100 * K.lam ≤ K.sig ∧ K.sig ≤ 64 / 100 * K.lam := by
   have h₀ := h.lamStrictBound
-  obtain ⟨h₁, h₂, h₃⟩ := h.zilberPinkHeightsIdentity
+  obtain ⟨h₁, h₂, h₃⟩ := h.kappa_bounds
   exact ⟨Real.le_sqrt_of_sq_le (by nlinarith), Real.sqrt_le_iff.2 ⟨by positivity, by nlinarith⟩⟩
 theorem sigPosInProof : 0 < K.sig := lt_of_lt_of_le (by linarith [h.lamStrictBound]) h.lamLeSig.1
 theorem mulLeLam : n * K.S.κ ≤ 2 / 5 * K.Q * K.lam ^ 2 :=
   calc n * K.S.κ ≤ K.Q * (2 / 5 * K.lam ^ 2) :=
-        mul_le_mul h.addBoundPowPosLe (h.zilberPinkHeightsIdentity.2.1.trans h.zilberPinkHeightsIdentity.2.2) K.S.hValueNonneg_3 h.starPos.le
+        mul_le_mul h.addBoundPowPosLe (h.kappa_bounds.2.1.trans h.kappa_bounds.2.2) K.S.hValueNonneg_3 h.starPos.le
     _ = _ := by ring
 theorem mulBoundInProof_13 : K.erImpl 4 ≤ (⌈K.erImpl 4⌉₊ : ℝ) ∧ (⌈K.erImpl 4⌉₊ : ℝ) ≤ 2 * K.erImpl 4 ∧ 0 < ⌈K.erImpl 4⌉₊ ∧ ⌈K.erImpl 4⌉₊ ≤ K.ρ := by
   refine ⟨Nat.le_ceil _, ?_, Nat.ceil_pos.2 (h.valuePos_4 4), Nat.ceil_le.2 ?_⟩

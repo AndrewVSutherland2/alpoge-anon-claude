@@ -11,8 +11,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {w : PairMemDomUpperData L} {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {σ : L ≃ₐ[ℚ] L} {κ : Type} [Fintype κ] [DecidableEq κ]
@@ -31,9 +31,9 @@ theorem filterLeFinrank_2 (Ps : Finset (valuationSubringInProof L)) (P : Nat.Pri
   let F : (Ps.filter fun p => p.1.P = P) → (𝓞 L →+* AlgebraicClosureZMod P) := fun x =>
     cast (congrArg (fun Q => 𝓞 L →+* AlgebraicClosureZMod Q) (Finset.mem_filter.1 x.2).2) x.1.1.ι
   have hF : Function.Injective F := by
-    rintro ⟨⟨⟨colIdentityMemValuationSubring, complexInProof_18⟩, g1⟩, m1⟩ ⟨⟨⟨BinaryPolynomialImpl, ι2⟩, g2⟩, prodEqMul⟩ he
+    rintro ⟨⟨⟨colIdentityMemValuationSubring, complexInProof_18⟩, g1⟩, m1⟩ ⟨⟨⟨argumentInProof_136, ι2⟩, g2⟩, prodEqMul⟩ he
     have h1 : colIdentityMemValuationSubring = P := (Finset.mem_filter.1 m1).2
-    have h2 : BinaryPolynomialImpl = P := (Finset.mem_filter.1 prodEqMul).2
+    have h2 : argumentInProof_136 = P := (Finset.mem_filter.1 prodEqMul).2
     subst h1
     subst h2
     have hι : complexInProof_18 = ι2 := (cast_inj _).1 he
@@ -158,4 +158,4 @@ theorem NeZeroSubmoduleExpIdentityPhiData.finrankLePow_2 (h : NeZeroSubmoduleExp
     _ = sc.T ^ 5 / 200 := by ring
     _ ≤ sc.T ^ 5 := by linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

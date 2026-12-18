@@ -4,7 +4,7 @@ import P.EffectiveFaltingsCosets.GroupSchemeLogForms.DualNumber2
 import P.EffectiveFaltingsCosets.GroupSchemeLogForms.EquivFinCard
 import P.EffectiveFaltingsCosets.GroupSchemeLogForms.HgoodMono
 import P.EffectiveFaltingsCosets.GroupSchemeLogForms.ListsSoundGood
-import P.EffectiveFaltingsCosets.GroupSchemeLogForms.SpecOver
+import P.EffectiveFaltingsCosets.GroupSchemeLogForms.SpecMapOver
 import P.EffectiveFaltingsCosets.GroupSchemeLogForms.MvPolynomialAevalIdentity
 import P.EffectiveFaltingsCosets.GroupSchemeLogForms.MatrixIdentitySpan2
 import P.EffectiveFaltingsCosets.GroupSchemeLogForms.Preimage
@@ -19,6 +19,6 @@ theorem abelianSetting_3 : AbelianSetting.GroundNumberFieldCondition_8 :=
 
 theorem abelianSetting_4 : AbelianSetting.GroundNumberFieldCondition_12 :=
   cutPresentation additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard)
-    Arithmetic.AckermannBounds.LogCotangentImpl.effectiveFaltingsIffRoot
+    Arithmetic.AckermannBounds.LogCotangentImpl.coset_or_height_le
 
 end AbelianSetting

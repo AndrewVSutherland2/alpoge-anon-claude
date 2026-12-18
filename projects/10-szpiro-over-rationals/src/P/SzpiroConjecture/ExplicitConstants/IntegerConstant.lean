@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.EffectiveRidoutTheorem.Poly
 import P.AbcPolynomialMethod.TowerConstants.FoundationsLemmas
 import P.AbcPolynomialMethod.AbcStatements.RotateLeftSelf
 import P.AbcPolynomialMethod.AbcOverRationals.LogNatCastNonnegLogarithmicRadical
-import P.AbcPolynomialMethod.TowerConstants.LeRflRelativeAbcWithCoarseTower
+import P.AbcPolynomialMethod.TowerConstants.NaturalInequalityAtTowerThreeMillion
 import P.EffectiveVojtaInequality.HeightBounds.AddGt
 import P.EffectiveVojtaInequality.VojtaBoundAssembly.FoundationsLemmas2
 

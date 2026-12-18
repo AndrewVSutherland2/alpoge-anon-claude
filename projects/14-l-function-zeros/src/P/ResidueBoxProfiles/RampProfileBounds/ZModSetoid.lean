@@ -13,7 +13,7 @@ noncomputable section
 
 namespace ArtinLSeries.PowTwoNonnegLeSqrtTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 open ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
 
 theorem coeffCondition_35 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R o o' : ℝ}
@@ -115,12 +115,12 @@ theorem fullConditionLeAdd {ε e Λ κ FullCondition E6 E8 t r₁ sq o realInPro
 
 theorem zModSetoid {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc) {Φ : Type} [Fintype Φ]
     [DecidableEq Φ] {β : ℝ} {r : ℕ} (hr : 1 ≤ r) {q q' elimInProof_9 q₁' : ℕ} [NeZero q] [NeZero q'] [NeZero elimInProof_9]
-    [NeZero q₁'] (realInProof_71 : (artinLSeriesCutOutInWeight β r : ℝ) + 2 * r ≤ sc.T)
+    [NeZero q₁'] (realInProof_71 : (stepCount β r : ℝ) + 2 * r ≤ sc.T)
     (y : FamImpl w (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q)) (Y : FamImpl w (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q₁'))
     {ε S Λ e : ℝ} (h : Le zMod_2 y Y ε) (hy : distLeAdd y S Λ e)
     (hS : Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q : ℝ)) ≤ S)
     (hQ' : (elimInProof_9 : ℝ) * sc.T ^ 4 ≤ q')
-    (hq : 3 ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * (elimInProof_9 : ℝ) * sc.T ^ 4 ≤ q₁')
+    (hq : 3 ^ stepCount β r * ((stepCount β r : ℝ) + 1) * (elimInProof_9 : ℝ) * sc.T ^ 4 ≤ q₁')
     (differentiableOnEqExp : Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q' : ℝ)) + Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (q : ℝ)) ≤
       sc.T ^ (1 / 100 : ℝ))
     (hnm : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) (v : SpecAlgebraicClosureCarrier)
@@ -134,7 +134,7 @@ theorem zModSetoid {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafilter
     exact_mod_cast this
   have h1 := FamilyOperations.actSmul h (artinLSeriesCutOutInWeight_2 β r : ℝ≥0)
   have h2 := FamilyOperations.smulInProof (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) hy
-  have h3 := ShiftedCoefficientFamilies.zModEvalIdentity (Φ := Φ × Fin (r + 1)) (r := artinLSeriesCutOutInWeight β r) (Q := fun _ => q)
+  have h3 := ShiftedCoefficientFamilies.zModEvalIdentity (Φ := Φ × Fin (r + 1)) (r := stepCount β r) (Q := fun _ => q)
     (q := fun _ => q₁') (Q' := fun _ => q') (q' := fun _ => elimInProof_9) hscImpl v hvImpl (2 * r : ℝ≥0)
     (by push_cast; linarith) _ _ h1 h2 hS (fun _ => hQ') (fun _ _ => hq) differentiableOnEqExp hnm
   have h4 := FamilyOperations.actSmul h3 ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹)

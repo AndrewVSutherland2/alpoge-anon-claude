@@ -103,10 +103,10 @@ theorem distLeMul_68 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousCompo
     (hl : W.DepLamCondition 𝔭 𝔖 r z) {Z Y : submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 ![Z, Y] ![z 0, z r]) :
     dist (W.ν 𝔭 (W.elimInProof_26 o r Z)) (W.ν 𝔭 (W.elimInProof_26 o r (Z + (𝔭.finInf ^ r) • Y))) ≤
       2 * (o : ℕ) * √W.z2Impl := by
-  obtain ⟨h', statement_eq_proof_type⟩ := finInfIdentity (W := W) (leSelfAddLtOrGe o) hWeightedHomogeneousComponent hc hr hl h
+  obtain ⟨h', argumentInProof_159⟩ := finInfIdentity (W := W) (leSelfAddLtOrGe o) hWeightedHomogeneousComponent hc hr hl h
   have d := (W.hDistBound 𝔭 _ _ hWeightedHomogeneousComponent).trans (W.distLeMul_34 (o := o) h r)
   have d' := (W.hDistBound 𝔭 _ _ hWeightedHomogeneousComponent).trans (W.distLeMul_34 (o := o) h' r)
-  rw [← statement_eq_proof_type] at d'
+  rw [← argumentInProof_159] at d'
   exact (dist_triangle_left _ _ _).trans ((add_le_add d d').trans_eq (by ring))
 
 theorem distLeMul_23 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {𝔖} (hc : W.RangeValuationSubringCondition 𝔭 𝔖) {r z}

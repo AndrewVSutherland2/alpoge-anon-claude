@@ -12,7 +12,7 @@ open PureShimura PureShimura.Dt PureShimuraBounds.K MvPolynomial Matrix PureShim
 open AutomorphicForms (idealInProof adjoinEqA)
 open InvariantKernel (mvPowerSeries_2 MatrixZModCondition)
 open InvariantKernel.FiniteDimensionalCardInjAckData (arithmeticActionIff subgroupEquiv_2 mulEqAdd_3 idealIdentity_29)
-theorem uniformMordellCountSharpEqRoot {G Q : Type} [Group G] [MulAction G Q] [Finite Q] {S : Set G} (q₀ : Q) (tr : ∀ q, ∃ g ∈ Subgroup.closure S, g • q₀ = q)
+theorem exists_short_word_smul_eq {G Q : Type} [Group G] [MulAction G Q] [Finite Q] {S : Set G} (q₀ : Q) (tr : ∀ q, ∃ g ∈ Subgroup.closure S, g • q₀ = q)
     {P : ℕ → G → Prop} (p0 : ∀ n, P n 1) (p1 : ∀ n g s, P n g → s = 1 ∨ s ∈ S ∨ s⁻¹ ∈ S → P (n + 1) (s * g)) (q : Q) :
     ∃ g, P (Nat.card Q) g ∧ g • q₀ = q := by
   let A := fun n => {q | ∃ g, P n g ∧ g • q₀ = q}
@@ -89,7 +89,7 @@ theorem prodLeNorm_2 : ∃ c : ℝ, 0 < c ∧ ∀ v : Q → κ → ℂ, (∀ q, 
     simp [subMemSubmodule, Finset.prod_mul_distrib], norm_smul, norm_inv, norm_prod, ← div_eq_inv_mul,
     le_div_iff₀ (Finset.prod_pos fun q _ => by simp [n q])] at this
   simpa using this
-theorem mulIdentityCard_5 {R : ℕ} (b : ContainsSpecialLinearImpl R) (l : Fintype.card Q ≤ R) (l' : Fintype.card κ ≤ R) (h : MvPolynomialMatrixCondition ℂ R v) (a) : IsAlgebraicSubringCondition (A 9 R) (subMemSubmodule v a) := by
+theorem mulIdentityCard_5 {R : ℕ} (b : IsLarge R) (l : Fintype.card Q ≤ R) (l' : Fintype.card κ ≤ R) (h : MvPolynomialMatrixCondition ℂ R v) (a) : IsAlgebraicSubringCondition (A 9 R) (subMemSubmodule v a) := by
   have : mulIdentity (sAImpl b) (Fintype.card Q) 0 := ⟨l⟩
   have : mulIdentity (sAImpl b) (Fintype.card κ) 0 := ⟨l'⟩
   have : ∀ i, mulIdentity (sAImpl b) (a i) 0 := fun i => ⟨(Nat.lt_succ_iff.1 (a i).2).trans l⟩
@@ -97,7 +97,7 @@ theorem mulIdentityCard_5 {R : ℕ} (b : ContainsSpecialLinearImpl R) (l : Finty
   exact K.integralBound (K := ℂ) (sAImpl b) 9 (b := ∏ q, ∑ i, ((a i : ℕ) : ℂ) * v q i) (by decide) ()
 end
 
-def AlgebraicNumbersCondition_3 : Prop := ∀ (D : Dt) M Z (γ : memPts D.n) y, ContainsSpecialLinearImpl Z → D.n ≤ Z → γ ∈ D.subMembership M → (∀ i j, |γ.1 i j| ≤ Z) → subgroupEquiv_3 D Z y → subgroupEquiv_3 D (A 1 Z) (arithmeticAction γ y)
+def AlgebraicNumbersCondition_3 : Prop := ∀ (D : Dt) M Z (γ : memPts D.n) y, IsLarge Z → D.n ≤ Z → γ ∈ D.subMembership M → (∀ i j, |γ.1 i j| ≤ Z) → subgroupEquiv_3 D Z y → subgroupEquiv_3 D (A 1 Z) (arithmeticAction γ y)
 variable {D : Dt} {F : ℕ → ℕ} {Γ : Subgroup (memPts D.n)} {M B k r : ℕ} {u : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ}
 theorem submoduleZModEqAlg (L : Γ.relIndex (D.subMembership M) ≠ 0) (l : Γ.relIndex (D.subMembership M) ≤ k) (g : SubMembershipSubgroupCondition D M B) (q : D.subMembership M ⧸ Γ.subgroupOf (D.subMembership M)) :
     ∃ γ : D.subMembership M, subringMvPolynomial ((D.n * (B + 1) + 1) ^ k) γ.1 ∧ (γ : D.subMembership M ⧸ Γ.subgroupOf (D.subMembership M)) = q := by
@@ -105,7 +105,7 @@ theorem submoduleZModEqAlg (L : Γ.relIndex (D.subMembership M) ≠ 0) (l : Γ.r
   have o : ∀ a, 0 < a → subringMvPolynomial a (1 : memPts D.n) := fun a p i j => by
     simp only [inv_one, Units.val_one, one_apply, and_self]
     split_ifs <;> simp [Nat.one_le_cast.2 p]
-  obtain ⟨γ, a, b⟩ := uniformMordellCountSharpEqRoot (G := D.subMembership M) (S := {γ | subringMvPolynomial B γ.1}) (P := fun n γ => subringMvPolynomial ((D.n * (B + 1) + 1) ^ n) γ.1) (↑(1 : D.subMembership M))
+  obtain ⟨γ, a, b⟩ := exists_short_word_smul_eq (G := D.subMembership M) (S := {γ | subringMvPolynomial B γ.1}) (P := fun n γ => subringMvPolynomial ((D.n * (B + 1) + 1) ^ n) γ.1) (↑(1 : D.subMembership M))
     (fun q => ⟨q.out, by
       rw [← Subgroup.mem_map_iff_mem (D.subMembership M).subtype_injective, MonoidHom.map_closure]
       exact Subgroup.closure_mono (fun γ m => by exact ⟨⟨γ, m.1⟩, m.2, rfl⟩) (g.1 q.out.2), by simp⟩) (fun n => o _ (by positivity))
@@ -114,10 +114,10 @@ theorem submoduleZModEqAlg (L : Γ.relIndex (D.subMembership M) ≠ 0) (l : Γ.r
       exacts [o _ B.succ_pos, castLeSubgroup h B.le_succ, castLeSubgroup (fun i j => (h i j).symm) B.le_succ]) a)
         (by rw [pow_succ']; exact Nat.mul_le_mul_right _ (Nat.le_succ _))) q
   exact ⟨γ, castLeSubgroup a (Nat.pow_le_pow_right (Nat.succ_pos _) l), by simpa using b⟩
-theorem numMemSpan (cn : AutomorphicForms.BasisAevalIdentityCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition) (zilberPinkConjectureEqToL : IsHomogeneousCondition_3) (addBoundLieClosure : AlgebraicNumbersCondition_3) (g : submoduleCompletion F) (sd : mvPowerSeries_3 D B) (v : subringInProof M B) (ge : SubMembershipSubgroupCondition D M (F B)) (l : Γ ≤ D.subMembership M)
+theorem numMemSpan (cn : AutomorphicForms.BasisAevalIdentityCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition) (argumentInProof_167 : IsHomogeneousCondition_3) (addBoundLieClosure : AlgebraicNumbersCondition_3) (g : submoduleCompletion F) (sd : mvPowerSeries_3 D B) (v : subringInProof M B) (ge : SubMembershipSubgroupCondition D M (F B)) (l : Γ ≤ D.subMembership M)
     (S : PullAddSubmonoidCondition F D B Γ k u) : ∃ (w r : ℕ) (z : _ → Fin r → ℂ), SubmoduleSystemMatrixCondition D M w z ∧ w ≤ F^[4] B ∧ r ≤ F^[4] B ∧ Val F^[9] D B z := by
   obtain ⟨⟨L, sz, va⟩, ⟨isHomogeneousIdentity, hDotProductBilin⟩, g2⟩ := S
-  obtain ⟨u0, valuationLePow⟩ := zilberPinkConjectureEqToL D k _ u hDotProductBilin
+  obtain ⟨u0, valuationLePow⟩ := argumentInProof_167 D k _ u hDotProductBilin
   have SubmoduleValuationConditionCondition := FixedLocusForms.ModCastBetaReduceTheory.maxIdentity (D := D) v.1 v.2.1
   have i0 := mt (Subgroup.relIndex_eq_zero_of_le_right (H := Γ) SubmoduleValuationConditionCondition.1) L.2.1.ne'
   have i1Impl := (Subgroup.relIndex_le_of_le_right SubmoduleValuationConditionCondition.1 L.2.1.ne').trans L.2.2

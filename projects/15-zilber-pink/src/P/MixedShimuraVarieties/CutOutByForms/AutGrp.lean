@@ -268,7 +268,7 @@ theorem factorialBoundMatrix (aut : SubfieldCountableCondition) (sp : ClosedCond
   have f : ∀ {j x}, Le (j + 3) (x + R) (R * R).factorial := ((Le.subInProof_2 (Nat.le_add_left _ _)).mul (Le.subInProof_2 (Nat.le_add_left _ _))).primrecGtFactorial
   have s : ∀ {x a}, Le 99 (x + R) a → a ≤ PureShimuraBounds.A 1 (x + R) := fun l =>
     have : 65536 ≤ R := factorialBound
-    (integralBoundEqMin (ContainsSpecialLinearImpl.mono factorialBound (Nat.le_add_left _ _)) l).trans (ackBound_13 (by omega) (by omega))
+    (integralBoundEqMin (IsLarge.mono factorialBound (Nat.le_add_left _ _)) l).trans (ackBound_13 (by omega) (by omega))
   exact s (((f.pow Le.ackBound).mul ((Le.pow Le.ackBound (Le.lamInProof_2 q1Impl f)).mul ((Le.lamInProof_2 q1Impl f).mul (Le.subInProof_2 ((finsuppAntidiagIffDegree
     (s (((f.pow Le.ackBound).mul (Le.subInProof_2 (Nat.le_add_right _ _))).add Le.ackBound).primrecGtFactorial)).trans (Nat.le_add_right _ _)))))).add Le.ackBound).primrecGtFactorial
 theorem comapDistinct (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (emb : MinpolyIdentityFinrankCondition) (grp : AddSubgroupMatrixCondition) (evalGt : InfinitePlaceClosedCondition) (aut : SubfieldCountableCondition) (psImpl : ClosedFormsCondition) (sp : ClosedConditionFormsCondition) : OneCardCondition :=

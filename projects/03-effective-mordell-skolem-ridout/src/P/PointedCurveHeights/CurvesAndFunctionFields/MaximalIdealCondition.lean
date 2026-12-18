@@ -153,8 +153,8 @@ end
 
 end boundedDegree_27
 
-theorem boundedDegree_27 : BoundedDegreeImpl := by
-  unfold BoundedDegreeImpl IsDomainIsDiscreteValuationRing_7
+theorem boundedDegree_27 : SubmoduleFGOfNoLine := by
+  unfold SubmoduleFGOfNoLine IsDomainIsDiscreteValuationRing_7
   intro O F _ _ _ _ _ _ hcomp E _ _ _ _ _ N hLogBound_36
   have := hcomp
   classical

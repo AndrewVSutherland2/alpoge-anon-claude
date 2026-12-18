@@ -51,7 +51,7 @@ theorem FiniteMassSubmoduleSystem.existsBaseChange {K K' : Type} [Field K] [Fiel
   · intro ι κ _ _ t A
     simp [BasisTensorProductTheory.algebraMapIdentity_119, φ.app_map]
   · intro ι κ _ _ t C
-    simp [BasisTensorProductTheory.comapSubmoduleIdentity_39, φ.app_comap]
+    simp [BasisTensorProductTheory.comapIdentity_39, φ.app_comap]
   · intro F n _ _ b ι κ _ _ t A
     show (_ : ℝ) * (N.rel _ ⊥).toReal = _
     rw [BoundedLatticeHom.comp_apply, ← φ.app_map, ← SubmoduleSystem.Hom.appEqBot φ (ι := κ), hrel]
@@ -69,8 +69,8 @@ variable {K K' : Type} [Field K] [Field K'] [Algebra K K'] {M M' : FiniteMassSub
 
 theorem appIdentity_9 (A : M.Sub ι) (C : M.Sub κ) :
     B.app _ (A.directSum C) = (B.app ι A).directSum (B.app κ C) := by
-  rw [SubmoduleSystem.Sub.directSumSubmodulesEqComap, InfHomClass.map_inf, B.hAppIdentity, B.hAppIdentity, mulVecLinInProof_2, mulVecLinInProof_2,
-    ← SubmoduleSystem.Sub.directSumSubmodulesEqComap]
+  rw [SubmoduleSystem.Sub.directSumEqComap, InfHomClass.map_inf, B.hAppIdentity, B.hAppIdentity, mulVecLinInProof_2, mulVecLinInProof_2,
+    ← SubmoduleSystem.Sub.directSumEqComap]
 
 theorem appEqSub {J : Type} [Fintype J] (A : J → M.Sub ι) :
     B.app _ (SubmoduleSystem.Sub.pi A) = SubmoduleSystem.Sub.pi fun j => B.app ι (A j) := by
@@ -132,8 +132,8 @@ theorem appIdentity_46 (B' : BaseChange M' N') (ψ : M.toSubmoduleSystem.Hom M'.
   have hsup {ι : Type} [Fintype ι] {C C' D D'} : P ι C C' → P ι D D' → P ι (C ⊔ D) (C' ⊔ D') := by
     rintro ⟨κ₁, _, A₁, t₁, rfl, rfl⟩ ⟨κ₂, _, A₂, t₂, rfl, rfl⟩
     exact ⟨κ₁ ⊕ κ₂, inferInstance, A₁.directSum A₂, Matrix.fromCols t₁ t₂,
-      by rw [B.appIdentity_9, SubmoduleSystem.Sub.directSumSubmodulesIdentity],
-      by rw [ψ.appIdentity_9, B'.appIdentity_9, SubmoduleSystem.Sub.directSumSubmodulesIdentity]⟩
+      by rw [B.appIdentity_9, SubmoduleSystem.Sub.directSumIdentity],
+      by rw [ψ.appIdentity_9, B'.appIdentity_9, SubmoduleSystem.Sub.directSumIdentity]⟩
   have hmapImpl {ι κ' : Type} [Fintype ι] [Fintype κ'] (s : Matrix κ' ι K') {C C'} :
       P ι C C' → P κ' (C.map s) (C'.map s) := by
     rintro ⟨κ, _, A, t, rfl, rfl⟩

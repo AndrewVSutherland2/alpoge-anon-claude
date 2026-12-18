@@ -3,7 +3,7 @@ import P.NumberFieldHouses.IdealNormBounds.FinrankBoundFinrankNonneg
 import P.NumberFieldHouses.IdealNormBounds.Split
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module MvPolynomial Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.PrimePowerModules.RadicalEqProdPrimeFactorsRadicalTheory (ex)
 
@@ -99,4 +99,4 @@ theorem hcoefHlead : ∀ (_ : NumberFieldLogCondition_3) (_ : NumberFieldNormFin
   · show varLocalHeight (x ^ K * ψ) ≤ K * varLocalHeight x + normFinrank Y + r ^ 4 * logInProof_25 F
     linarith
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates

@@ -5,7 +5,7 @@ import P.ShafarevichVarieties.GeneralTypeCase.ArithmeticPointsLogHeightData
 
 noncomputable section
 
-open MvPolynomial NumberField IsDedekindDomain Module SmoothHypersurfaces SmoothHypersurfaces.EffectiveFormImpl ProjectiveVarieties.E ProjectiveVarieties.B ProjectiveVarieties.C ProjectiveVarieties.K.GeneralPositionImpl
+open MvPolynomial NumberField IsDedekindDomain Module SmoothHypersurfaces SmoothHypersurfaces.EffectiveFormImpl ProjectiveVarieties.E ProjectiveVarieties.B ProjectiveVarieties.C ProjectiveVarieties.K.GoodReductionCount
 
 namespace ProjectiveVarieties.L
 

@@ -94,11 +94,11 @@ open AtomRulesTheory in
 theorem filterHxSubmodule {T : FinDecDepRulesData} {s : PrimePowerModules.UltrafilterTendstoAtTopRepData} {m Q : ℕ} {J : ℝ} (hH : OrderReductionHypotheses T s m) (hJ0Impl : 0 ≤ J)
     (hF : ArithmeticPrimeCondition T s m Q J) : PrimeNeZeroCondition_75 T s m Q J := by
   have hIntegrableOnEqBy := filterInProof.hxSubmodule filterInProof.atomSup
-  have hOneIdentity_19 := eqZeroOrPosAbsurd_2 hIntegrableOnEqBy depInProof_43 hokRelativeInequalityAt relativeInequalityAtDistCondition cardDep ruleUnfold filterInProof.ruleForAllData
-  have hPl := unfoldAtom hIntegrableOnEqBy hOneIdentity_19 relativeInequalityAtDistCondition hokRelativeInequalityAt cardDep ruleUnfold filterInProof.ruleForAllData filterInProof.atomMemMap
-  have hR : ArithmeticOrderReductionHypotheses := leRflValuePos hPl filterInProof.atomSup relativeInequalityAtDistCondition hokRelativeInequalityAt cardDep filterInProof.submoduleEvalIdentity filterInProof.univDep ruleUnfold
+  have hOneIdentity_19 := eqZeroOrPosAbsurd_2 hIntegrableOnEqBy depInProof_43 hokAtom atomDistCondition cardDep ruleUnfold filterInProof.ruleForAllData
+  have hPl := unfoldAtom hIntegrableOnEqBy hOneIdentity_19 atomDistCondition hokAtom cardDep ruleUnfold filterInProof.ruleForAllData filterInProof.atomMemMap
+  have hR : ArithmeticOrderReductionHypotheses := leRflValuePos hPl filterInProof.atomSup atomDistCondition hokAtom cardDep filterInProof.submoduleEvalIdentity filterInProof.univDep ruleUnfold
     filterInProof.ruleForAllData filterInProof.atomMemMap
-  have hCardLeR : ArithmeticOrderReductionHypotheses_3 := filterInProof.sumCondition_4 zModUnfold varArithmetic.uniformMordellCountSharpEqRoot relAbsSub
+  have hCardLeR : ArithmeticOrderReductionHypotheses_3 := filterInProof.sumCondition_4 zModUnfold varArithmetic.ruleTerms_spec relAbsSub
   have hT := hH.wf
   intro M hM hMJ
   obtain ⟨q, hq, hMStrictBound, hq2Impl, hqyImpl⟩ := hF M hM hMJ
@@ -137,7 +137,7 @@ theorem filterHxSubmodule {T : FinDecDepRulesData} {s : PrimePowerModules.Ultraf
   exact ht.trans (add_le_add le_rfl he)
 
 open AtomRulesTheory in
-theorem cardLeSelfPow : AbcStatementRelativeInequalityAt_3 := by
+theorem cardLeSelfPow : RuleCriterionBudgetOfPrimeFamilies := by
   intro hL T a hT hτ hι hn
   have hk : 1 ≤ T.k := hT.card.2.2
   have hPowLeT_2 : T.k + 1 ≤ 20 * T.k ^ 4 := (eqZeroOrPosLeSelfPow T.k 1 (2 * T.k * 1) 1 1 hk rfl (by norm_num) le_rfl (by norm_num)).1

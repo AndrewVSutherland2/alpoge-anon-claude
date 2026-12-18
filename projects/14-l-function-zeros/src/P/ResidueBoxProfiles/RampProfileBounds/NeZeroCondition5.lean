@@ -15,9 +15,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2.MulNonposIffHPosTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2.MulNonposIffHPosTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 private theorem measurableCondition_47 {n : ℕ} {b : ℕ → ℝ → ℝ≥0} (hb : ZeroFreeHalfPlane.MeasurableCondition n b) (t : ℝ≥0) :
     ZeroFreeHalfPlane.MeasurableCondition n (t • b) := by
@@ -66,11 +66,11 @@ def NeZeroCondition_3 : Prop :=
   ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ}
     {Θ z lo U envInProof US zc : ℝ} {FixMemMvPolynomialSymplecticGroup Q realInProof_114 Q₂ : ℕ} [NeZero FixMemMvPolynomialSymplecticGroup] [NeZero Q] [NeZero realInProof_114] [NeZero Q₂],
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → 4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q₂ ≤ realInProof_114 →
+    4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → 4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q₂ ≤ realInProof_114 →
     10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q → h * sc.T ^ 2 * Q ≤ Q₂ →
     envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup → Real.log FixMemMvPolynomialSymplecticGroup ≤ US → envInProof ≤ Real.log realInProof_114 → Real.log realInProof_114 ≤ US →
-    ∀ (J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup (ArtinLSeries.CutOutInWeightImpl.matrixInProof_102.dotProductInProof h η β r k₀ (x.1.2 : ℕ) (x.2 : ℕ)))
-      (J₂ : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc realInProof_114 (ArtinLSeries.CutOutInWeightImpl.matrixInProof_102.dotProductInProof h η β r k₀ (x.1.2 : ℕ) (x.2 : ℕ))) (v : Fin 3)
+    ∀ (J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup (ArtinLSeries.ProductFamilyEstimates.matrixInProof_102.dotProductInProof h η β r k₀ (x.1.2 : ℕ) (x.2 : ℕ)))
+      (J₂ : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc realInProof_114 (ArtinLSeries.ProductFamilyEstimates.matrixInProof_102.dotProductInProof h η β r k₀ (x.1.2 : ℕ) (x.2 : ℕ))) (v : Fin 3)
       (B₂ : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q₂) (B : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q),
       IsUniformLocal (fun o => (B₂ o, B o)) →
       dist ((ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : SubringOrderExponentTestData Φ β r => Q₂) (some (onePointZMod_3 v)) (2 * r : ℝ≥0)
@@ -96,21 +96,21 @@ theorem envSubfieldIdentity : NeZeroCondition_3 := by
   have hss := powIdentity_444 hT0Impl.le
   have hFrameIdentity_4 : (0 : ℝ) ≤ Θ := le_trans (Nat.cast_nonneg _) hR.realInProof_8
   have hSBound_11 : Θ ≤ sc.T ^ ((1 : ℝ) / 2000) := xLePow_42 hFrameIdentity_4 hR.env.hPowBound_10
-  have hrrImpl : (r : ℝ) ≤ artinLSeriesCutOutInWeight β r := by
+  have hrrImpl : (r : ℝ) ≤ stepCount β r := by
     have relIndexInProof_2 : (r : ℝ) ≤ 60 * r / β := by
       rw [le_div_iff₀ hN.hValuePos]
       linarith [mul_le_mul_of_nonneg_left (show β ≤ 60 by linarith [hN.hLe_12]) (Nat.cast_nonneg r : (0 : ℝ) ≤ r)]
     exact relIndexInProof_2.trans (Nat.le_ceil _)
-  have hr1 : (artinLSeriesCutOutInWeight β r : ℝ) ≤ sc.T ^ ((1 : ℝ) / 2000) := hR.realInProof_8.trans hSBound_11
+  have hr1 : (stepCount β r : ℝ) ≤ sc.T ^ ((1 : ℝ) / 2000) := hR.realInProof_8.trans hSBound_11
   have hsq : 3 * sc.T ^ ((1 : ℝ) / 2000) + 1 ≤ (sc.T ^ ((1 : ℝ) / 2000)) ^ 2 := by
     rw [sq]
     have := mul_le_mul_of_nonneg_right hSBound_4 (show (0 : ℝ) ≤ sc.T ^ ((1 : ℝ) / 2000) by linarith)
     linarith
-  have hc : ((1 : ℝ≥0) : ℝ) + artinLSeriesCutOutInWeight β r + ((2 * r : ℝ≥0) : ℝ) ≤ sc.T ^ ((1 : ℝ) / 1000) := by
+  have hc : ((1 : ℝ≥0) : ℝ) + stepCount β r + ((2 * r : ℝ≥0) : ℝ) ≤ sc.T ^ ((1 : ℝ) / 1000) := by
     rw [hss]
     push_cast
     linarith
-  have hρ : (artinLSeriesCutOutInWeight β r : ℝ) + ((2 * r : ℝ≥0) : ℝ) ≤ sc.T ^ ((1 : ℝ) / 1000) := by
+  have hρ : (stepCount β r : ℝ) + ((2 * r : ℝ≥0) : ℝ) ≤ sc.T ^ ((1 : ℝ) / 1000) := by
     have : (0 : ℝ) ≤ ((1 : ℝ≥0) : ℝ) := by positivity
     linarith
   have hM : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤ sc.T ^ ((1 : ℝ) / 1000) := hR.env.hCardLePow
@@ -144,27 +144,27 @@ theorem envSubfieldIdentity : NeZeroCondition_3 := by
   have hPowEqMulLeMulOfNonnegLeft_28 : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q₂ := logInProof_158.trans (mul_le_mul_of_nonneg_left hLeTransIdentity_31 inlInProof_57.le)
   have hlAImpl : Real.log FixMemMvPolynomialSymplecticGroup ≤ sc.T ^ ((1 : ℝ) / 1000) := hupImpl.trans hR.hUSLePow
   have hLogIdentity_168 : Real.log realInProof_114 ≤ sc.T ^ ((1 : ℝ) / 1000) := hLogEqBy_126.trans hR.hUSLePow
-  have hfac : (1 : ℝ) ≤ 4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 :=
+  have hfac : (1 : ℝ) ≤ 4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 :=
     one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le (one_le_pow₀ (by norm_num))
-      (by linarith [(Nat.cast_nonneg (artinLSeriesCutOutInWeight β r) : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r)])) (one_le_pow₀ coefficientNormInProof)
+      (by linarith [(Nat.cast_nonneg (stepCount β r) : (0 : ℝ) ≤ stepCount β r)])) (one_le_pow₀ coefficientNormInProof)
   have logInProof_156 : Real.log Q ≤ sc.T ^ ((1 : ℝ) / 1000) :=
     (Real.log_le_log (by positivity) (le_trans (le_mul_of_one_le_left (by positivity) hfac) hOneLeMul_3)).trans hlAImpl
   have hLogIdentity_90 : Real.log Q₂ ≤ sc.T ^ ((1 : ℝ) / 1000) :=
     (Real.log_le_log (by positivity) (le_trans (le_mul_of_one_le_left (by positivity) hfac) elimInProof_179)).trans hLogIdentity_168
-  have ltTransPolynomialIdentityLt := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 3) (by norm_num : (3 : ℝ) ≤ 4) (artinLSeriesCutOutInWeight β r)
-  have h3 : 3 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * (Q : ℝ) * sc.T ^ 10 ≤ FixMemMvPolynomialSymplecticGroup := by
-    have hp : (0 : ℝ) ≤ ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 * Q := by positivity
-    calc 3 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * (Q : ℝ) * sc.T ^ 10 = 3 ^ artinLSeriesCutOutInWeight β r * (((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 * Q) := by
+  have ltTransPolynomialIdentityLt := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 3) (by norm_num : (3 : ℝ) ≤ 4) (stepCount β r)
+  have h3 : 3 ^ stepCount β r * (stepCount β r + 1) * (Q : ℝ) * sc.T ^ 10 ≤ FixMemMvPolynomialSymplecticGroup := by
+    have hp : (0 : ℝ) ≤ ((stepCount β r : ℝ) + 1) * sc.T ^ 10 * Q := by positivity
+    calc 3 ^ stepCount β r * (stepCount β r + 1) * (Q : ℝ) * sc.T ^ 10 = 3 ^ stepCount β r * (((stepCount β r : ℝ) + 1) * sc.T ^ 10 * Q) := by
           ring
-      _ ≤ 4 ^ artinLSeriesCutOutInWeight β r * (((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 * Q) := mul_le_mul_of_nonneg_right ltTransPolynomialIdentityLt hp
-      _ = 4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q := by ring
+      _ ≤ 4 ^ stepCount β r * (((stepCount β r : ℝ) + 1) * sc.T ^ 10 * Q) := mul_le_mul_of_nonneg_right ltTransPolynomialIdentityLt hp
+      _ = 4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q := by ring
       _ ≤ FixMemMvPolynomialSymplecticGroup := hOneLeMul_3
-  have hPowEqBy_767 : 3 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * (Q₂ : ℝ) * sc.T ^ 10 ≤ realInProof_114 := by
-    have hp : (0 : ℝ) ≤ ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 * Q₂ := by positivity
-    calc 3 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * (Q₂ : ℝ) * sc.T ^ 10 = 3 ^ artinLSeriesCutOutInWeight β r * (((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 * Q₂) := by
+  have hPowEqBy_767 : 3 ^ stepCount β r * (stepCount β r + 1) * (Q₂ : ℝ) * sc.T ^ 10 ≤ realInProof_114 := by
+    have hp : (0 : ℝ) ≤ ((stepCount β r : ℝ) + 1) * sc.T ^ 10 * Q₂ := by positivity
+    calc 3 ^ stepCount β r * (stepCount β r + 1) * (Q₂ : ℝ) * sc.T ^ 10 = 3 ^ stepCount β r * (((stepCount β r : ℝ) + 1) * sc.T ^ 10 * Q₂) := by
           ring
-      _ ≤ 4 ^ artinLSeriesCutOutInWeight β r * (((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 * Q₂) := mul_le_mul_of_nonneg_right ltTransPolynomialIdentityLt hp
-      _ = 4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q₂ := by ring
+      _ ≤ 4 ^ stepCount β r * (((stepCount β r : ℝ) + 1) * sc.T ^ 10 * Q₂) := mul_le_mul_of_nonneg_right ltTransPolynomialIdentityLt hp
+      _ = 4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q₂ := by ring
       _ ≤ realInProof_114 := elimInProof_179
   have hvImpl : ∀ u : ℤ, some (onePointZMod_3 v) = some u → |u| ≤ 2 := by
     intro u hu
@@ -175,16 +175,16 @@ theorem envSubfieldIdentity : NeZeroCondition_3 := by
     fun α => MeasurableCeilMeasurableOfTheory.measurableConditionDotProduct hN hR.r_le _ _
   have hg : ∀ (α : SubringOrderExponentTestData Φ β r) (m : ℕ) (μ : ℝ), matrixInProof_102.dotProductInProof h η β r k₀ (α.1.2 : ℕ) (α.2 : ℕ) m μ ≤ 1 :=
     fun α m μ => MeasurableCeilMeasurableOfTheory.dotProductLeOne hN _ _ m μ
-  have hIntermediateFieldIdentity_5 := ShiftedCoefficientFamilies.fullGtCore_2 (Φ := Φ × Fin (r + 1)) (r := artinLSeriesCutOutInWeight β r) (Q := fun _ => realInProof_114)
+  have hIntermediateFieldIdentity_5 := ShiftedCoefficientFamilies.fullGtCore_2 (Φ := Φ × Fin (r + 1)) (r := stepCount β r) (Q := fun _ => realInProof_114)
     (Q' := fun _ => Q₂) (g := fun α : SubringOrderExponentTestData Φ β r => matrixInProof_102.dotProductInProof h η β r k₀ (α.1.2 : ℕ) (α.2 : ℕ)) hT
     (some (onePointZMod_3 v)) hvImpl (2 * r : ℝ≥0) hρ J₂ hst hg (fun _ _ => hPowEqBy_767) (fun _ => hPowEqMulLeMulOfNonnegLeft_28) (fun _ => hLogIdentity_168) hM
-  have hyS := ShiftedCoefficientFamilies.fullGtCore_2 (Φ := Φ × Fin (r + 1)) (r := artinLSeriesCutOutInWeight β r) (Q := fun _ => FixMemMvPolynomialSymplecticGroup)
+  have hyS := ShiftedCoefficientFamilies.fullGtCore_2 (Φ := Φ × Fin (r + 1)) (r := stepCount β r) (Q := fun _ => FixMemMvPolynomialSymplecticGroup)
     (Q' := fun _ => Q) (g := fun α : SubringOrderExponentTestData Φ β r => matrixInProof_102.dotProductInProof h η β r k₀ (α.1.2 : ℕ) (α.2 : ℕ)) hT
     (some (onePointZMod_3 v)) hvImpl (2 * r : ℝ≥0) hρ J hst hg (fun _ _ => h3) (fun _ => logInProof_158) (fun _ => hlAImpl) hM
-  have hMatrixIdentity_152 := ShiftedCoefficientFamilies.MeasureTheoryBigOperatorsTheory_2.rationalPointFam (Φ := Φ × Fin (r + 1)) (r := artinLSeriesCutOutInWeight β r) (Q := fun _ => realInProof_114)
+  have hMatrixIdentity_152 := ShiftedCoefficientFamilies.MeasureTheoryBigOperatorsTheory_2.rationalPointFam (Φ := Φ × Fin (r + 1)) (r := stepCount β r) (Q := fun _ => realInProof_114)
     (Q' := fun _ => Q₂) (g := fun α : SubringOrderExponentTestData Φ β r => matrixInProof_102.dotProductInProof h η β r k₀ (α.1.2 : ℕ) (α.2 : ℕ)) hT
     (some (onePointZMod_3 v)) hvImpl 1 (2 * r : ℝ≥0) hc J₂ (fun _ _ => hPowEqBy_767) (fun _ => hPowEqMulLeMulOfNonnegLeft_28) (fun _ => hLogIdentity_168) hM
-  have hLiouville_3 := ShiftedCoefficientFamilies.MeasureTheoryBigOperatorsTheory_2.rationalPointFam (Φ := Φ × Fin (r + 1)) (r := artinLSeriesCutOutInWeight β r) (Q := fun _ => FixMemMvPolynomialSymplecticGroup)
+  have hLiouville_3 := ShiftedCoefficientFamilies.MeasureTheoryBigOperatorsTheory_2.rationalPointFam (Φ := Φ × Fin (r + 1)) (r := stepCount β r) (Q := fun _ => FixMemMvPolynomialSymplecticGroup)
     (Q' := fun _ => Q) (g := fun α : SubringOrderExponentTestData Φ β r => matrixInProof_102.dotProductInProof h η β r k₀ (α.1.2 : ℕ) (α.2 : ℕ)) hT
     (some (onePointZMod_3 v)) hvImpl 1 (2 * r : ℝ≥0) hc J (fun _ _ => h3) (fun _ => logInProof_158) (fun _ => hlAImpl) hM
   have hPowEqLeSelfPow_16 : sc.G ^ 20 ≤ sc.G ^ 30 := pow_le_pow_right₀ hG1Impl (by norm_num)
@@ -218,4 +218,4 @@ theorem envSubfieldIdentity : NeZeroCondition_3 := by
   push_cast
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.EnvBoxTheory_2.MulNonposIffHPosTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.EnvBoxTheory_2.MulNonposIffHPosTheory

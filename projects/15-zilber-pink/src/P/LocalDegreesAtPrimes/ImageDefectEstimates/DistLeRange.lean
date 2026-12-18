@@ -11,8 +11,8 @@ variable {A : SubmoduleMaskElimMaskData}
 
 theorem redBound (π : A.PrImpl) {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι A.idealMvPowerSeries) (S : A.M.Sub κ) :
     A.B.red π (S.comap (mvPolynomialFractionRing t)) ≤ (A.B.red π S).comap (t.map π.finrankBound) := by
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIff_3]
-  exact (A.B.pairMatrix π t _).trans ((A.B.red π).monotone (SubmoduleSystem.Sub.comapSubmoduleLeB _ _))
+  rw [← SubmoduleSystem.Sub.comapIff_3]
+  exact (A.B.pairMatrix π t _).trans ((A.B.red π).monotone (SubmoduleSystem.Sub.comapLeB _ _))
 
 theorem redLeLam (π : A.PrImpl) {k : ℕ} (z : Fin k → A.M.F) (R : Fin k → ℕ) :
     A.B.red π (RedDisjointEmptyLeftTheory.lam z R) ≤ RedDisjointEmptyLeftTheory.lam (fun v => A.resInProof π (z v)) R := by

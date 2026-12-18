@@ -13,14 +13,14 @@ variable [Arithmetic.ScaleRegime.subringInProof]
 open RadialMetricAction ENNRealIsDenseTheory
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {Γ Δ : Type} {n : ℕ}
 section OnePointZModCondition
-variable {lam η τ κ ℓ δ π : ℝ} {T : TowerConstantsImpl W n lam η} (ok : SubringLamCondition (p ^ n) lam η τ κ ℓ) (hp : 7 ≤ p) {j : ℕ} (hj : j < n)
+variable {lam η τ κ ℓ δ π : ℝ} {T : DigitLevelRules W n lam η} (ok : SubringLamCondition (p ^ n) lam η τ κ ℓ) (hp : 7 ≤ p) {j : ℕ} (hj : j < n)
   {yh : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (mid : SubmoduleSubmoduleConditionCondition T j δ yh) {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables E₁ E₂))
   {spanUniv_3 : W.M.F} (hysImpl : spanUniv_3 = isDenseSubmodule (toNNRealSubmodule_3 η lam) fun v => yh (isHomogeneousMemAlgebraMap E₁ E₂ (toNNRealSubmodule v)) ⊞₂ lam.toNNReal • T.G j E₂)
   (hπ : radius (polynomialIff spanUniv_3) ≤ π)
 include mid hE
 include ok hp hj hysImpl hπ
 end OnePointZModCondition
-variable {s : Sc} {T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {κ ℓ δ : ℝ} (ok : SubringLamCondition (p ^ n) s.lam (Arithmetic.ScaleRegime.subringMembership s) (2 * s.J⁻¹ ^ 4) κ ℓ)
+variable {s : Sc} {T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)} {κ ℓ δ : ℝ} (ok : SubringLamCondition (p ^ n) s.lam (Arithmetic.ScaleRegime.subringMembership s) (2 * s.J⁻¹ ^ 4) κ ℓ)
   (hp : 7 ≤ p) {j : ℕ} (hj : j < n) {q q' : ℕ} [NeZero q] [NeZero q'] (B : Box q q') (sz : PairFilterLogUpdateCommData s (p ^ n) q q')
   {yh : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (mid : SubmoduleSubmoduleConditionCondition T j δ yh)
 include ok hj mid

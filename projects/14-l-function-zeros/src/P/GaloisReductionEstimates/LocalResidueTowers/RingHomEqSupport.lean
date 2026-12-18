@@ -67,13 +67,13 @@ def ringHomEqSupport (F : E.LocalLogConditionRLeTopLeData) (i : Fin F.S.r) : Mix
 
 theorem finrankBoundIffCenterInvariant (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) (ω ω' : MixedSampleSpace) :
     F.X.finrankBound k ω = F.X.finrankBound k ω' ↔ ∀ c, (F.X.submoduleExpIdentity_2 ω c).val % F.S.P ^ k = (F.X.submoduleExpIdentity_2 ω' c).val % F.S.P ^ k := by
-  simp only [LocalImpl.ZeroEmodSubEmodTheory.RedData.finrankBound, LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12, funext_iff]
+  simp only [ResidueTowers.ZeroEmodSubEmodTheory.RedData.finrankBound, ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12, funext_iff]
   exact forall_congr' fun c => ZMod.natCast_eq_natCast_iff' _ _ _
 
 theorem powIff_44 (F : E.LocalLogConditionRLeTopLeData) (i : Fin F.S.r) (ω ω' : MixedSampleSpace) :
     ringHomEqSupport F i ω = ringHomEqSupport F i ω' ↔ ∀ c, (F.X.submoduleExpIdentity_2 ω c).val / F.S.P ^ (i : ℕ) % F.S.P =
       (F.X.submoduleExpIdentity_2 ω' c).val / F.S.P ^ (i : ℕ) % F.S.P := by
-  simp only [ringHomEqSupport, zMod_30, LocalImpl.ZeroEmodSubEmodTheory.RedData.finrankBound, LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12, funext_iff, ZMod.val_natCast]
+  simp only [ringHomEqSupport, zMod_30, ResidueTowers.ZeroEmodSubEmodTheory.RedData.finrankBound, ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12, funext_iff, ZMod.val_natCast]
   refine forall_congr' fun c => ?_
   rw [ZMod.natCast_eq_natCast_iff', powIdentity_1220 _ i.isLt, powIdentity_1220 _ i.isLt]
 
@@ -85,7 +85,7 @@ theorem finrankBoundMembership (F : E.LocalLogConditionRLeTopLeData) :
   let e := (Equiv.ofBijective _ (bijectiveZMod_6 (D := E.w.D) F.S.P F.S.r)).prodCongr
     (Equiv.refl (expIdentity E.w.D F.S.cardOnePoint × ((j : Fin F.S.r) → expIdentity E.w.D (F.S.N (j + 1)))))
   have hcongInProof_3 : IsUniformLocal (fun ω => ((fun i => ringHomEqSupport F i ω), F.X.V ω, F.X.A ω)) :=
-    ExportDependsOnTheory.submoduleIndep (LocalImpl.ZeroEmodSubEmodTheory.MeasureSubgroupEquivCondition.finrankBoundGt_3 F.X) e
+    ExportDependsOnTheory.submoduleIndep (ResidueTowers.ZeroEmodSubEmodTheory.MeasureSubgroupEquivCondition.finrankBoundGt_3 F.X) e
   let Γ : Option (Option (Fin F.S.r)) → Type := fun o => match o with
     | none => expIdentity E.w.D F.S.cardOnePoint
     | some none => ((j : Fin F.S.r) → expIdentity E.w.D (F.S.N (j + 1)))

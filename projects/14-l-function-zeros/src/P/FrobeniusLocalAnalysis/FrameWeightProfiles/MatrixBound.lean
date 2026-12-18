@@ -78,14 +78,14 @@ theorem matrixBound_101 : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : L
     rw [hx', smul_comm, h0 g hg]
   have matrixCondition_100 : IsPolarToInvariants x' := by rw [hx', analyticAtInProof_74]; exact (matrixCondition hLocIdentity_28).smul t
   have hSubmoduleMatrixEqBy_6 : IsFixedByStabilizer T' u' := by
-    refine ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan E.w _ fun b hb => ?_
+    refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan E.w _ fun b hb => ?_
     refine (E.ℛ.fix (Xb b) (hExpBound_12 b) hHcardHstalk (hUbImpl b)).mono ?_
     intro ω ω' h
     exact congrFun h ⟨b, (Finset.mem_filter.1 hb).2⟩
   have matrixCondition_95 : IsPolarToInvariants u' :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory.matrixConditionSpan E.w _ fun b _ => E.ℛ.topInProof_2 (Xb b) (hExpBound_12 b) hHcardHstalk (hUbImpl b)
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory.matrixConditionSpan E.w _ fun b _ => E.ℛ.topInProof_2 (Xb b) (hExpBound_12 b) hHcardHstalk (hUbImpl b)
   have h0F : IsFixedByStabilizer T' (0 : E.w.W.M.F) := by
-    have h := ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan (Z := T') E.w (∅ : Finset ι)
+    have h := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan (Z := T') E.w (∅ : Finset ι)
       (u := fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) (fun b hb => absurd hb (Finset.notMem_empty b))
     simpa [boxSum] using h
   have hLtOfLeOfLtIdentity_2 : IsPolarToInvariants (0 : E.w.W.M.F) := ArithmeticProofFramework.ResidueGeometry.IndepIsDenseTheory.matrixCondition_3

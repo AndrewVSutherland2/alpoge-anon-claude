@@ -21,7 +21,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -130,4 +130,4 @@ theorem powBoundInProof_254 {k r s c l S B : ℝ} (hCBound_6 : c ≤ S) (hsq : (
         mul_le_mul_of_nonneg_right hAddLePmin (by linarith only [hs0, hAlgebraMapNeZero])
     _ ≤ 2 * S * (S + S ^ 4) := mul_le_mul_of_nonneg_left hinImpl (by linarith only [hSPos])
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

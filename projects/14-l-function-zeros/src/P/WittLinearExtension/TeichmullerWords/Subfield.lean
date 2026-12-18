@@ -169,7 +169,7 @@ theorem finsuppMapRange {p m : ℕ} [Fact p.Prime] {Ω : FiniteMassSubmoduleSyst
   refine h₂.symm.trans (h₁.trans (AtTopCondition.of_eqImpl fun D i => ?_))
   rw [SubfieldActSubgroupZModModulesData.aevalIdentityIdentity_18, aevalIdentityIdentity_54 X one_ne_zero ha]
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {p m : ℕ} [Fact p.Prime]
 
 def subfieldInProof_42 (p : ℕ) [Fact p.Prime] : PrimeFieldClosure p →+* (ℕ → PrimeFieldClosure p) :=
@@ -218,7 +218,7 @@ theorem subfieldEqWittVector (a : ℕ) (u : List (VectorModPow p m × PrimeField
     simp only [subfieldInProof_75, List.map_cons, List.sum_cons, map_add] at ih ⊢
     rw [ih, e, Finsupp.add_apply, map_add, map_zsmul, aevalIdentityEqWittVector, Finsupp.smul_apply, mvPolynomialInProof_30, Finsupp.mapRange_apply,
       smul_eq_mul, map_mul, WittVector.map_teichmuller, map_natCast, zsmul_eq_mul, Int.cast_natCast, mul_comm]
-end CMFieldPropertiesImpl
+end Auxiliary
 
 private theorem perfectRingSubfield (p : ℕ) [Fact p.Prime] : PerfectRing (ℕ → PrimeFieldClosure p) p :=
   ⟨(PerfectRing.bijective_frobenius (R := PrimeFieldClosure p) (p := p)).comp_left⟩

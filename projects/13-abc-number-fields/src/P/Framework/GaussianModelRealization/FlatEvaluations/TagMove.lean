@@ -32,11 +32,11 @@ theorem TagMatrixCondition_4.move {ι κ : Type} [Fintype ι] [Fintype κ] (b : 
   refine NNReal.coe_injective (tendsto_nhds_unique (h I _ _ m (fun k => (hb k).move hg) fun i => (ha i).move hg)
     ((h I b a m hb ha).congr fun j => ?_))
   obtain ⟨e, he⟩ := elimInrIffLab hg j
-  refine Eq.trans ?_ (comapSubmoduleIdentity_15 F e ..)
+  refine Eq.trans ?_ (comapIdentity_15 F e ..)
   exact le_antisymm
-    ((matrixComapSubmodule (fun _ => (ImageUnivEquivFactorsThroughTheory.moveComapSubmodule he _).2.up le_rfl) (fun _ => (ImageUnivEquivFactorsThroughTheory.moveComapSubmodule he _).2.up le_rfl) m).sumLeCard F
+    ((matrixComapSubmodule (fun _ => (ImageUnivEquivFactorsThroughTheory.moveComap he _).2.up le_rfl) (fun _ => (ImageUnivEquivFactorsThroughTheory.moveComap he _).2.up le_rfl) m).sumLeCard F
       one_pos)
-    ((matrixComapSubmodule (fun _ => (ImageUnivEquivFactorsThroughTheory.moveComapSubmodule he _).1.up le_rfl) (fun _ => (ImageUnivEquivFactorsThroughTheory.moveComapSubmodule he _).1.up le_rfl) m).sumLeCard F
+    ((matrixComapSubmodule (fun _ => (ImageUnivEquivFactorsThroughTheory.moveComap he _).1.up le_rfl) (fun _ => (ImageUnivEquivFactorsThroughTheory.moveComap he _).1.up le_rfl) m).sumLeCard F
       one_pos)
 
 private theorem TagMatrixCondition_4.ackMembershipPos {I : Finset BinaryIndex} {x : PartitionPath BinaryIndex} (hx : TagCondition I x) (y : ℝ≥0) (β : ℝ) :
@@ -69,7 +69,7 @@ private theorem TagMatrixCondition_4.aevalIffPos {ρ κ : Type} [Fintype ρ] [De
   exact le_rfl
 
 theorem TagMatrixCondition_4.tendstoGtElimDistinct (hF : F.IsPositivelyHomogeneous) {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Nonempty ρ] [Fintype κ]
-    (s : FilteredColumnSystem BinaryIndex ρ κ) (I : Finset BinaryIndex) (E : Finset ℝ) (hs : s.IsAdmissible (LocalImpl I E)) {L : ℝ} (hL : 0 < L) :
+    (s : FilteredColumnSystem BinaryIndex ρ κ) (I : Finset BinaryIndex) (E : Finset ℝ) (hs : s.IsAdmissible (IsStepFiltration I E)) {L : ℝ} (hL : 0 < L) :
     Tendsto (fun j => (polynomialGNonneg F.toTensorValuation (inlInr_8 E j L)).sSupInProof_2 (tendstoGtElimDistinct s I E j) (inlInProof_12 s I E j) - L * submoduleRatFunc I j) elimDistinct
       (𝓝 (L * Real.log (aevalIff_22 r s (1 / L)))) := by
   have hon (i) : TagCondition I (s.x i) := ⟨(hs.1 i).1, (hs.1 i).2.1⟩

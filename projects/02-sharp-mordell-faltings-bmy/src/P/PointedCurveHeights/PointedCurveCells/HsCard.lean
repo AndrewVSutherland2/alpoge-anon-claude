@@ -5,7 +5,7 @@ noncomputable section
 open MvPolynomial
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 open HahnSeries (single)
 
 variable {R : Type} [CommRing R]
@@ -356,4 +356,4 @@ theorem hsCard_2 : SmoothHypersurfacesEffectiveForm := by
     fun s y z F hy hz hF hc => totalDegreeAeval_3 hν s y z F hy hz hF hc,
     fun ι _ _ M s hc hM => ⟨valuationBound_19 hν M s hc hM, sizeLePow_16 hν M s hc hM⟩⟩
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

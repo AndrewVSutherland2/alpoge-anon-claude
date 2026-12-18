@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.P
 open SiegelModularVarieties OptimalSubvarieties Matrix Complex MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht rtImpl sInfAlg submoduleField)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 attribute [local irreducible] SiegelOptimalBounds.E
@@ -33,7 +33,7 @@ theorem evalIdentity_39 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame
   exact ackBound_3.ge ⟨γ, b1Impl, T', a4Impl.matrixIdentity_28 (a4Impl.submoduleSubmoduleIff.1 b2Impl) ▸ c3Impl, rfl⟩
 
 theorem dimBound_3 (l : submoduleFrame) {𝔲 : Sub r} {D : distLeAdd g r M 𝔲} (al : D.AlgImpl) {p : Pt (g + r)} (hp : p ∈ detEqUniv g r) :
-    D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p) < (g + r) ^ 2 + 1 := by
+    D.algDim (D.aevalIdentity_2 p) < (g + r) ^ 2 + 1 := by
   obtain ⟨𝔭, a, b⟩ := (l.extInProof_3 g r).2.1
   have c := minpolyIdentityBound (show lieInProof_2 𝔲 p ≤ 𝔭 from fun A h =>
     (a A).2 ((((l.extInProof_3 g r).2.2 p hp).2.2.2.2.2 𝔲 D.symm).1.2.1 A h)) p
@@ -111,7 +111,7 @@ theorem isoMatrixCons (H : filterInProof_5) : ModelSpecCondition_6 := by
     generalize (U * Y) ^ U = W at w1Impl ⊢
     have w2Impl : W ≤ U * W := le_mul_of_one_le_left (by linarith) (by linarith)
     nlinarith [mul_le_mul_of_nonneg_right primrecGtUnpair (show 0 ≤ U * W by linarith)]
-  have ch : ∀ ξ ∈ ThetaGaloisOrbits.numberFieldHeight k (rtImpl (D.θ p)), ∃ p', rtImpl (D.θ p') = ξ ∧ D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p') = D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p) ∧
+  have ch : ∀ ξ ∈ ThetaGaloisOrbits.numberFieldHeight k (rtImpl (D.θ p)), ∃ p', rtImpl (D.θ p') = ξ ∧ D.algDim (D.aevalIdentity_2 p') = D.algDim (D.aevalIdentity_2 p) ∧
       p' ∈ ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a ∧ ¬ D.ClosedConditionDimCondition (ZModTailDistSigData (detEqUniv g r) D.θ 𝒢 a) p' ∧
       ∃ N : ℕ, (N : ℝ) ≤ Y ^ (E 1 U * U) ∧ D.EncArrTopEncData (D.aevalIdentity_2 p') N := by
     rintro _ ⟨σ, x, rfl⟩
@@ -128,7 +128,7 @@ theorem isoMatrixCons (H : filterInProof_5) : ModelSpecCondition_6 := by
     by_contra hc
     obtain ⟨q, m, j⟩ := cutHsPolynomialIdentity g M subringInProof_214 r 𝔲 D _ (leTransSubmodule mulEqCard (SiegelOptimalBounds.cardLeMinpoly 2 hRBoundIdentity)) 0 0 _ _ (Nat.zero_le _) (Nat.zero_le _) (by omega) c1
       (mvPolynomialCastRingHom_2 _ _ h𝒢 (SiegelOptimalBounds.cardLeMinpoly 2 hRBoundIdentity) (a := a) (K := ⊤) fun _ => trivial) 0 ⟨isSymm_zero, Subsingleton.elim (α := Pt 0) _ _,
-        (congrArg PosDef (Subsingleton.elim (α := Matrix (Fin 0) (Fin 0) ℝ) _ 1)).mpr PosDef.one⟩ (D.zilberPinkConjectureEqToL (D.aevalIdentity_2 p))
+        (congrArg PosDef (Subsingleton.elim (α := Matrix (Fin 0) (Fin 0) ℝ) _ 1)).mpr PosDef.one⟩ (D.algDim (D.aevalIdentity_2 p))
       ⌊Y ^ (E 1 U * U)⌋₊ (fin.toFinset.image f) (Nat.le_floor (by rwa [Nat.cast_one])) (fun q m => by
         obtain ⟨ξ, x, rfl⟩ := Finset.mem_image.1 m
         replace x := fin.mem_toFinset.1 x

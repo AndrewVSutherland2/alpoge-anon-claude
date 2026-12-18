@@ -1,6 +1,6 @@
-import P.PureShimuraVarieties.GaloisActionOnPoints.RelativeInequalityAt
+import P.PureShimuraVarieties.GaloisActionOnPoints.ConjugatesJetsAt
 import P.PureShimuraVarieties.GaloisActionOnPoints.OfRealHomMulVecInjective
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 import P.PureShimuraVarieties.HermitianSymmetricDomains.SummableGtExp
 
 set_option autoImplicit false

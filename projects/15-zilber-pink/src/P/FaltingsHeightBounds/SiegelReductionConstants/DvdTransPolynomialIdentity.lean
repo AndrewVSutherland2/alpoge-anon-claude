@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 namespace SiegelModularVarieties.N
-open SiegelModularVarieties.SchemeSettingImpl Arithmetic.AbelianHeights Matrix Complex MvPolynomial
+open SiegelModularVarieties.ThetaCharacteristicMaps Arithmetic.AbelianHeights Matrix Complex MvPolynomial
 
 theorem polynomialIdentityGt_2 : ThetaEmbeddingBounds.MatrixSiegelCondition_143 fun g => 2 * tsumLeOfSumLe_2 g (polynomialIdentity g) := by
   have h := maxCondition_4 _

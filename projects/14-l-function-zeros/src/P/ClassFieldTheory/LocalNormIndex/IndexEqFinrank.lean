@@ -3,7 +3,7 @@ import P.ClassFieldTheory.HerbrandQuotients.AdicCompletionEqOrderOf
 import P.ClassFieldTheory.LocalNormIndex.AlgebraMapIdentity3
 import P.ClassFieldTheory.LocalNormIndex.ArithmeticActionEqT
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -15,7 +15,7 @@ open scoped TensorProduct
 
 open NumberField NumberField.InfinitePlace
 
-open DeductionImpl.ArtinReciprocity.AddMonoidEndTheory
+open ClassFieldTheory.ArtinReciprocity.AddMonoidEndTheory
 
 private lemma uIdentity_29 {K M F : Type*} [Field K] [Field M] [Field F] [Algebra K M]
     [Algebra K F] (u : (F ⊗[K] M)ˣ) : unitsArithmeticAction K M F 1 u = u :=
@@ -221,4 +221,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

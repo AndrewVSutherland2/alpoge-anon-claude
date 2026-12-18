@@ -24,7 +24,7 @@ end degree
 
 theorem keyMvPolynomial_2 {γ Φ B : Type} {s : ℕ} (𝓜 : ModelInProof γ s Φ B) (κ : FrameTopSideSideData Φ B s) {l E p n : ℕ} [Fact p.Prime]
     {c : γ → WittVector p (ResidueGeometry.PrimeFieldClosure p)} {Q : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : Fin s => n}
-    {R : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : TowerConstantsImpl Φ s => n} (h : κ.SubfieldWittVectorCondition 𝓜 l E p n c Q R) (a : ℕ) :
+    {R : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : FrameCoordIndex Φ s => n} (h : κ.SubfieldWittVectorCondition 𝓜 l E p n c Q R) (a : ℕ) :
     FrameTopSideSideData.SubfieldWittVectorCondition 𝓜 { κ with N := a * κ.N } (a * l) (a * E) p n c (Q ^ a) (R ^ a) := by
   intro S _ _ T Θ v u c' hdl hW hvImpl
   have key := h S T Θ v u hdl hW hvImpl
@@ -34,7 +34,7 @@ theorem keyMvPolynomial_2 {γ Φ B : Type} {s : ℕ} (𝓜 : ModelInProof γ s �
         WittVector p S)) ^ a
     rw [mul_pow, mul_pow, ← Units.val_pow_eq_pow_val, ← pow_mul', ← pow_mul', ← pow_mul']
   have hc : ∀ x : WittVector p S, (x ^ a).coeff 0 = x.coeff 0 ^ a := fun x => map_pow WittVector.constantCoeff x a
-  have ht : FrameTopSideSideData.towerImpl 𝓜 { κ with N := a * κ.N } v u = FrameTopSideSideData.towerImpl 𝓜 κ v u := rfl
+  have ht : FrameTopSideSideData.evalPoint 𝓜 { κ with N := a * κ.N } v u = FrameTopSideSideData.evalPoint 𝓜 κ v u := rfl
   rw [map_pow, map_pow, key, hg, ht, hc]
   ring
 

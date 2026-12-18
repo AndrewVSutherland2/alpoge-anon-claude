@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TendstoCofinite
+public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapEqBot3
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ConstSubSub
 import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapSubmoduleIdentity
 
@@ -39,21 +39,21 @@ theorem truncBound (hU : Monotone U) (q e : ℕ) : (maximalIdealMembership U e).
 theorem matrixInProof_623 (hU : Monotone U) : (maximalIdealMembership U).FamIsSaturatedCondition := fun α β e =>
   sumArithmeticActionLe hU fun i j h => by simp [linearMulMatrix, h.ne, show (i : ℕ) ≠ j + 1 by omega]
 
-theorem comapSubmoduleIdentity_78 (hU : Monotone U) (α : K) {β : K} (hβ : β ≠ 0) (e : ℕ) :
+theorem comapIdentity_78 (hU : Monotone U) (α : K) {β : K} (hβ : β ≠ 0) (e : ℕ) :
     (maximalIdealMembership U (e + 1)).comap (linearMulMatrix α β e) = maximalIdealMembership U e := by
-  refine le_antisymm ?_ (comapSubmoduleIff.1 (matrixInProof_623 hU α β e))
-  refine (monotoneSetoid _ (comapSubmoduleIff.1 (truncBound hU e (e + 1)))).trans_eq ?_
+  refine le_antisymm ?_ (comapIff.1 (matrixInProof_623 hU α β e))
+  refine (monotoneSetoid _ (comapIff.1 (truncBound hU e (e + 1)))).trans_eq ?_
   have entry : ∀ i j : Fin e, (trunc K e (e + 1) * linearMulMatrix α β e) i j =
       (if (i : ℕ) = j + 1 then α else 0) + if (i : ℕ) = j then β else 0 := fun i j => by
     simp [supportMonomialEqSucc, trunc]
   rw [comapEqV]
-  refine comapSubmoduleIdentity_27 (fun _ _ h => hU h) (fun i j h => ?_) fun i => by simpa [entry] using hβ
+  refine comapIdentity_27 (fun _ _ h => hU h) (fun i j h => ?_) fun i => by simpa [entry] using hβ
   have h' : (i : ℕ) < j := h
   simp [entry, h'.ne, show (i : ℕ) ≠ j + 1 by omega]
 
-theorem comapSubmoduleIdentity_74 (hU : Monotone U) {q : ℕ} (hq : U q = ⊤) (e : ℕ) :
+theorem comapIdentity_74 (hU : Monotone U) {q : ℕ} (hq : U q = ⊤) (e : ℕ) :
     maximalIdealMembership U e = (maximalIdealMembership U q).comap (trunc K q e) := by
-  refine le_antisymm (comapSubmoduleIff.1 (truncBound hU q e)) fun x hx => (iffEquivIdentity _ x).2 fun j => ?_
+  refine le_antisymm (comapIff.1 (truncBound hU q e)) fun x hx => (iffEquivIdentity _ x).2 fun j => ?_
   rcases lt_or_ge (j : ℕ) q with h | h
   · have coeff : arithmeticAction M.W (trunc K q e) x ⟨j, h⟩ = x j := by simp [arithmeticActionEqSum, trunc, Fin.val_inj]
     simpa only [coeff] using (iffEquivIdentity _ _).1 (submoduleSystemIffArithmeticAction.1 hx)      ⟨j, h⟩
@@ -63,11 +63,11 @@ variable {g : Matrix (Fin 2) (Fin 2) K}
 
 def existsIdealMvPolynomial (g : Matrix (Fin 2) (Fin 2) K) (U : ℕ → M.Sub Unit) : GradedFamily M := fun e => (maximalIdealMembership U e).map (symPowMatrix g e)
 
-theorem comapSubmoduleIdentity_28 (hg : g.det ≠ 0) (hU : Monotone U) {q : ℕ} (hq : U q = ⊤) (e : ℕ) :
+theorem comapIdentity_28 (hg : g.det ≠ 0) (hU : Monotone U) {q : ℕ} (hq : U q = ⊤) (e : ℕ) :
     existsIdealMvPolynomial g U e = (maximalIdealMembership U q).comap (matrixInProof_66 g q e) := by
   have unit := (matrixNeZero_2 hg e).isUnit
-  rw [existsIdealMvPolynomial, comapSubmoduleIdentity (Matrix.mul_nonsing_inv _ unit) (Matrix.nonsing_inv_mul _ unit),
-    comapSubmoduleIdentity_74 hU hq e, comapEqV, matrixInProof_66]
+  rw [existsIdealMvPolynomial, comapIdentity (Matrix.mul_nonsing_inv _ unit) (Matrix.nonsing_inv_mul _ unit),
+    comapIdentity_74 hU hq e, comapEqV, matrixInProof_66]
 
 theorem matrixIdentity_458 (hg : g.det ≠ 0) (α β : K) (e : ℕ) : linearMulMatrix α β e * symPowMatrix g e = symPowMatrix g (e + 1) *
     linearMulMatrix ((α * g 1 1 - β * g 1 0) / g.det) ((g 0 0 * β - g 0 1 * α) / g.det) e := by
@@ -78,10 +78,10 @@ theorem hIdentityMatrixIdentity (hg : g.det ≠ 0) (hU : Monotone U) : (existsId
   rw [existsIdealMvPolynomial, existsIdealMvPolynomial, hIdentity, matrixIdentity_458 hg, ← hIdentity]
   exact monoIdentity _ (matrixInProof_623 hU _ _ e)
 
-theorem comapSubmoduleIdentity_23 (hg : g.det ≠ 0) (hU : Monotone U) {α β : K} (h : g 0 0 * β - g 0 1 * α ≠ 0) (e : ℕ) :
+theorem comapIdentity_23 (hg : g.det ≠ 0) (hU : Monotone U) {α β : K} (h : g 0 0 * β - g 0 1 * α ≠ 0) (e : ℕ) :
     (existsIdealMvPolynomial g U (e + 1)).comap (linearMulMatrix α β e) = existsIdealMvPolynomial g U e := by
-  rw [← comapSubmoduleEqA_2 (matrixNeZero_2 hg e) (comap _ _), comapEqV, matrixIdentity_458 hg, ← comapEqV, existsIdealMvPolynomial,
-    comapSubmoduleEqA (matrixNeZero_2 hg _), comapSubmoduleIdentity_78 hU _ (div_ne_zero h hg), existsIdealMvPolynomial]
+  rw [← comapEqA_2 (matrixNeZero_2 hg e) (comap _ _), comapEqV, matrixIdentity_458 hg, ← comapEqV, existsIdealMvPolynomial,
+    comapEqA (matrixNeZero_2 hg _), comapIdentity_78 hU _ (div_ne_zero h hg), existsIdealMvPolynomial]
 
 end DetFinTwoValSuccTheory
 end BinaryForms

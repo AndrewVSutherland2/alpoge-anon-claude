@@ -5,7 +5,7 @@ public import P.ResidueBoxProfiles.ScaleIndicatorProfiles.BoxMap
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowZeroLeSqrtTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowZeroLeSqrtTheory
 
 theorem logBound_339 {T : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) : 1000 ≤ Real.log T := by
   rw [Real.le_log_iff_exp_le (lt_of_lt_of_le (by positivity) hT)]
@@ -61,8 +61,8 @@ theorem powBoundInProof_811 {T Θ a b : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) (hΘ
   have : 0 ≤ T ^ (-b) := Real.rpow_nonneg h0.le _
   nlinarith
 
-theorem mulIdentity_472 (n : ℕ) : (artinLSeriesCutOutInWeight (1 / 20) n : ℝ) = 1200 * n := by
-  unfold artinLSeriesCutOutInWeight
+theorem mulIdentity_472 (n : ℕ) : (stepCount (1 / 20) n : ℝ) = 1200 * n := by
+  unfold stepCount
   rw [show (60 : ℝ) * (n : ℝ) / (1 / 20) = ((1200 * n : ℕ) : ℝ) by push_cast; ring, Nat.ceil_natCast]
   push_cast; ring
 
@@ -108,4 +108,4 @@ theorem powLeOne_4 {T Θ : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) (hΘ : 100 ≤ Θ
     mul_le_mul (le_self_pow₀ h1 (by norm_num)) (by norm_num) (by norm_num) (by positivity)
   nlinarith [Real.rpow_nonneg hT0Impl.le (-((1 / 3 : ℝ) ^ 5))]
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.RpowZeroLeSqrtTheory
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.RpowZeroLeSqrtTheory

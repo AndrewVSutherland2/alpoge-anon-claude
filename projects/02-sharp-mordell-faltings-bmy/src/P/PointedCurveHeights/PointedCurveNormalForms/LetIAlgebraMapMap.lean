@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open HahnSeries (single)
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 variable {R : Type} [CommRing R] {g : ℕ}
 
@@ -133,4 +133,4 @@ theorem letIAlgebraMapMap : FilterConditionFreeRingCondition := by
   funext k
   exact (sub_eq_zero.mp (congrFun hvb k)).symm
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

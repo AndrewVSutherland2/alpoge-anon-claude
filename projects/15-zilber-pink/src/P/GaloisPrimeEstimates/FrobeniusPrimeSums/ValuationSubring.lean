@@ -13,7 +13,7 @@ open ArithmeticProofFramework.ZerosVariant
 open scoped BigOperators NumberField
 noncomputable section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.NumberFieldPrimesCondition
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NumberFieldPrimesCondition
 open ZeroFreeHalfPlane.Field ArithmeticProofFramework
 
 variable {L : Type} [Field L] [NumberField L]
@@ -59,10 +59,10 @@ theorem filterEqZero_2 (T : Finset (valuationSubringInProof L)) (P : Nat.Primes)
     (T.filter (fun p => p.1.P = P)).card = 0 :=
   Finset.card_eq_zero.2 (Finset.filter_eq_empty_iff.2 fun p _ hp => hP (hp ▸ p.2))
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.NumberFieldPrimesCondition
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NumberFieldPrimesCondition
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
-open ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl.NumberFieldPrimesCondition ArithmeticProofFramework
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
+open ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NumberFieldPrimesCondition ArithmeticProofFramework
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -135,4 +135,4 @@ theorem sumMemValuationSubring (S : Finset Nat.Primes) (f : Nat.Primes → ℝ) 
   · rw [filterEqZero_2 (valuationSubringInProof_25 S) P hP, if_neg hP]
     simp
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

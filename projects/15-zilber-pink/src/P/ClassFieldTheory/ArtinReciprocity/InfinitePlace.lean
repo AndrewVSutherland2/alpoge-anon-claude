@@ -6,7 +6,7 @@ import P.ClassFieldTheory.ArtinReciprocity.MulNeZeroIdeal
 import P.ClassFieldTheory.ArtinReciprocity.FinrankLocalIndex
 import P.ClassFieldTheory.ArtinReciprocity.CardIdentityFiniteOrInfinite
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -18,4 +18,4 @@ theorem infinitePlaceInProof_27 (hH : NumberFieldDifferentiableCondition) : Numb
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

@@ -38,7 +38,7 @@ theorem famZMod_16 {θ : ℝ≥0} (hθ : θ ≤ 1) {y : FamImpl w (∀ α, ZMod 
     rw [OneDivLeOneDivOfLeCoeNonnegTheory.cardEqProd_2, Real.log_prod (hNeInProof q')]
     exact hq'
   have hpre : famZMod_7 θ q' y = distDistBound θ Prod.snd
-      (comapSubmodule (fun a : (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α)) => zMod_2 a.1 a.2)
+      (comap (fun a : (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α)) => zMod_2 a.1 a.2)
         (OneDivLeOneDivOfLeCoeNonnegTheory.zModGt_19 q') y) := rfl
   have h1 : distLeAdd (famZMod_7 θ q' y) S (Λ + 2 * θ) e := by
     rw [hpre]

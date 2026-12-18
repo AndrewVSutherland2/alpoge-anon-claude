@@ -6,7 +6,7 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.EffectiveLieBounds
 open Matrix Complex SiegelModularVarieties NumberField
-open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition SubValuationSubringCondition ArtinLSeriesCarrier SubNumberFieldCondition NumberFieldSubCondition submoduleField subInProof_28 ht submoduleInProof_3 NotInPrimeSubalgebraCondition IsAlgebraicValuationCondition MvPolynomialAevalCondition SubNumberFieldCondition_2 kroneckerMapTraceEnd ValuationCondition_3 DimFinrankCondition PrimrecConstCondition idealSpan_2)
+open OptimalSubvarieties.ThetaGaloisOrbits (snocLast sInfAlg AlgImpl rtImpl IsSymmSubCondition LieTCondition SubValuationSubringCondition HasSliceWitness SubNumberFieldCondition NumberFieldSubCondition submoduleField subInProof_28 ht submoduleInProof_3 NotInPrimeSubalgebraCondition IsAlgebraicValuationCondition MvPolynomialAevalCondition SubNumberFieldCondition_2 kroneckerMapTraceEnd ValuationCondition_3 DimFinrankCondition PrimrecConstCondition idealSpan_2)
 open OptimalSubvarieties.ThetaValueBounds (SubmoduleMatrixCondition valuationLePow Ext PolynomialMonicCondition OnePointCenterInvariantCondition SubmoduleSubmonoidMatrixCondition NumberFieldFiniteDimensional MatrixSubmoduleMatrixCondition)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g g₀ g₁ r : ℕ}
@@ -177,7 +177,7 @@ theorem xNonneg {𝔲 : Sub r} {X : ℝ} {T T' : Pt (g + r)} (h : LieTCondition 
 theorem subInProof_107 {𝔲 : Sub r} {B B' : ℕ} {T : Pt (g + r)} (h : SubValuationSubringCondition 𝔲 B T) (hB : B ≤ B') : SubValuationSubringCondition 𝔲 B' T :=
   let ⟨n, a, b, c, d⟩ := h
   ⟨n, a, b, c, prodLeDegree d hB⟩
-theorem subSubmodule_2 {X X' : ℝ} {T : Pt (g + r)} (h : ArtinLSeriesCarrier X T) (hX : X ≤ X') : ArtinLSeriesCarrier X' T :=
+theorem subSubmodule_2 {X X' : ℝ} {T : Pt (g + r)} (h : HasSliceWitness X T) (hX : X ≤ X') : HasSliceWitness X' T :=
   let ⟨γ, N, a, b, c⟩ := h
   ⟨γ, N, a, b.trans hX, c⟩
 theorem submoduleMemSup {𝔲 𝔳 : Sub r} (h : IsSymmSubCondition 𝔲) (h' : IsSymmSubCondition 𝔳) : IsSymmSubCondition (𝔲 ⊔ 𝔳) := fun S hS => by

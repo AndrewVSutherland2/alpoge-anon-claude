@@ -15,7 +15,7 @@ def MatrixSubCondition : Prop :=
 def MatrixSubCondition_5 : Prop :=
   ∀ (A : SubmoduleMaskElimMaskData) {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (t : Matrix κ ι ℤ)
     (Λ : A.M.Sub κ), A.B.toGaussianGeometry.IsStepGenerated Λ →
-    A.dg.deg (RedDisjointEmptyLeftTheory.evalDistinctEqComapSubmodule (intMatrixCast A.F t) Λ) ≤
+    A.dg.deg (RedDisjointEmptyLeftTheory.evalDistinctEqComap (intMatrixCast A.F t) Λ) ≤
       A.dg.deg (Λ.comap (intMatrixCast A.F t)) + lamBinEntropy (Fintype.card ι + Fintype.card κ)
 
 def MatrixSubCondition_3 : Prop :=

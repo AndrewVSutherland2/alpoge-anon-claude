@@ -9,7 +9,7 @@ open ThetaFunctions (isAlgebraicIff)
 
 abbrev cardIdentity_2 {ι : Type} (a : Matrix ι ι ℤ) : Matrix ι ι ℝ := a.map Int.cast
 
-theorem cardEqLinearMap {n R : ℕ} (g : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (l : n ≤ R) : ∃ c ≤ SiegelOptimalBounds.E 1 R, CutOutInWeightContainsSpecial n c := by
+theorem cardEqLinearMap {n R : ℕ} (g : SiegelOptimalBounds.IsLarge R) (l : n ≤ R) : ∃ c ≤ SiegelOptimalBounds.E 1 R, CutOutInWeightContainsSpecial n c := by
   obtain ⟨c, lc, H⟩ := ThetaFunctions.Z.submoduleExistsFunFinFinrankSpanEq (Fin n) R g ((Fintype.card_fin n).trans_le l)
   refine ⟨c, lc, fun W X ⟨S, b, e⟩ x hx => ?_⟩
   have t : ∀ (A : FlipCondition n ℚ) s, (A * diagonal s).trace = A.diag ⬝ᵥ s := fun A s => by simp [trace, dotProduct]
@@ -90,7 +90,7 @@ theorem ackBound (n m c x : ℕ) : n * (((1 + m) ^ (n * m) * (m * (m * x)) ^ 2 +
   exact le_trans (show _ ≤ (K + 1) * (x + 2) ^ 2 by nlinarith [Nat.zero_le (K * x), Nat.zero_le (x ^ 2)]) (Nat.mul_le_mul_right ((x + 2) ^ 2) (a K))
 
 open SiegelModularVarieties SiegelOptimalBounds in
-theorem rangeEqIdeal (h R x : ℕ) (τ : Pt h) (U : Submodule ℚ (matrixSymplecticGroup h ℚ)) (factorialBound : SiegelOptimalBounds.ContainsSpecialLinearImpl R) (hR : 4 * h ≤ R) (hτ : τ ∈ pNeEval h)
+theorem rangeEqIdeal (h R x : ℕ) (τ : Pt h) (U : Submodule ℚ (matrixSymplecticGroup h ℚ)) (factorialBound : SiegelOptimalBounds.IsLarge R) (hR : 4 * h ≤ R) (hτ : τ ∈ pNeEval h)
     (hU : ∀ z ∈ U, SubringIsHomogeneousOneData z ∧ ofRealIdentity τ * toR z = toR z * ofRealIdentity τ) (hs : ThetaFunctions.MatrixDerivationCondition (U : Set (matrixSymplecticGroup h ℚ)) x) :
     ThetaFunctions.MatrixDerivationCondition {z | z ∈ U ∧ (ofRealIdentity τ * toR z).trace = 0} ((x + 2) ^ E 5 R : ℕ) := by
   obtain ⟨j1Impl, j2Impl, hValuationSubringGtPowerSeries, -⟩ := (coefficientNormInProof_2 h).1 τ hτ

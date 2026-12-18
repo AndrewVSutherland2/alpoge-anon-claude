@@ -26,7 +26,7 @@ theorem tracePos {n : Type} [Fintype n] [DecidableEq n] {P Q z : Matrix n n ℝ}
   simp only [mulVec, dotProduct, Fintype.sum_prod_type_right, Matrix.mul_apply, kroneckerMap_apply, Finset.sum_mul]
   exact Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun a _ => by rw [hs j b]; ring
 
-theorem tracePos_5 (l1 : coefficientNormImpl) {τ : Pt g} (hτ : τ ∈ pNeEval g) {z : matrixSymplecticGroup g ℝ} (h : z * ofRealIdentity τ = ofRealIdentity τ * z) (h0 : z ≠ 0) :
+theorem tracePos_5 (l1 : ComplexStructureFacts) {τ : Pt g} (hτ : τ ∈ pNeEval g) {z : matrixSymplecticGroup g ℝ} (h : z * ofRealIdentity τ = ofRealIdentity τ * z) (h0 : z ≠ 0) :
     0 < -(zᵀ * J (Fin g) ℝ * z * J (Fin g) ℝ).trace := by
   obtain ⟨a1, -, a3, -⟩ := (l1 g).1 τ hτ
   have := tracePos a3 a3.inv h0
@@ -38,7 +38,7 @@ theorem tracePos_5 (l1 : coefficientNormImpl) {τ : Pt g} (hτ : τ ∈ pNeEval 
       linear_combination (norm := noncomm_ring) zᵀ * J (Fin g) ℝ * ofRealIdentity τ * h * J (Fin g) ℝ
         + zᵀ * J (Fin g) ℝ * a1 * z * J (Fin g) ℝ, trace_neg] at this
 
-theorem aevalEqU (l1 : coefficientNormImpl) (pairIdentity : ThetaFunctions.subfieldInProof_4) {𝔥 : Lie g} {τ : Pt g} (h : IntegralIdentityLogCondition 𝔥 τ) {γ : submoduleAddSubmonoid g} (h4 : CoreCondition 4 γ.1 1) (hn : matrixInProof_2 𝔥 (matrixInProof_65 γ)) (z : matrixSymplecticGroup g ℤ)
+theorem aevalEqU (l1 : ComplexStructureFacts) (pairIdentity : ThetaFunctions.subfieldInProof_4) {𝔥 : Lie g} {τ : Pt g} (h : IntegralIdentityLogCondition 𝔥 τ) {γ : submoduleAddSubmonoid g} (h4 : CoreCondition 4 γ.1 1) (hn : matrixInProof_2 𝔥 (matrixInProof_65 γ)) (z : matrixSymplecticGroup g ℤ)
     (hz : ∀ a ∈ 𝔥, φ z * ψ a = ψ a * φ z) : z * γ.1 = γ.1 * z := by
   have e1 : φ γ⁻¹.1 * φ γ.1 = 1 := by rw [← map_mul, integrableGtNorm, map_one]
   have e2 : φ γ.1 * φ γ⁻¹.1 = 1 := by rw [← map_mul, auxTerm, map_one]
@@ -120,7 +120,7 @@ theorem cardIdentityEqSingle {ι : Type} [Finite ι] (x : ι → matrixSymplecti
 theorem derivationIdentity_7 (z : matrixSymplecticGroup g ℤ) : ψ (derivationInProof z) = φ z := by ext i j; simp [derivationInProof]
 theorem algebraMapIdentity_157 (q : ℚ) (a : matrixSymplecticGroup g ℚ) : ψ (q • a) = q • ψ a := by ext i j; simp [Rat.smul_def]
 
-theorem theoremProved (hl1Impl : coefficientNormImpl) (pairIdentity : ThetaFunctions.subfieldInProof_4) : SubdomainZilberPink.LieSymplecticGroupCondition := by
+theorem exists_congruence_conj_integral (hl1Impl : ComplexStructureFacts) (pairIdentity : ThetaFunctions.subfieldInProof_4) : SubdomainZilberPink.LieSymplecticGroupCondition := by
   classical
   intro g 𝔥 τ h u hu hn
   have hd : IsUnit u.det := SymplecticGroup.symplectic_det hu

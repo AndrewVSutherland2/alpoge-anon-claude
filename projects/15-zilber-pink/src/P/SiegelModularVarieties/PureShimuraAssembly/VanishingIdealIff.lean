@@ -42,7 +42,7 @@ theorem metricPos {m : ℕ} {κ : Type} [Fintype κ] {g : (Fin m → ℂ) → κ
     ring)
   exact funext fun j => congrFun z j.succ
 
-theorem vanishingIdealIff (fill : SiegelModularVarieties.IdealMvPolynomialCondition_4) (valuationBoundContainsSpecialLe : SiegelModularVarieties.DifferentiableOnMetricCondition) (k1Impl : submoduleMatrix_9) (k2Impl : ModelClosedConditionCondition_2) (kroneckerMapEqTrace : ModelClosedConditionCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition)
+theorem vanishingIdealIff (fill : SiegelModularVarieties.IdealMvPolynomialCondition_4) (valuationBoundContainsSpecialLe : SiegelModularVarieties.DifferentiableOnMetricCondition) (k1Impl : submoduleMatrix_9) (k2Impl : ModelClosedConditionCondition_2) (kroneckerMapEqTrace : ModelClosedConditionCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition)
     (fkImpl : F.IsCompactRelBoundCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (isUnitComap : mvPolynomialInProof_2.BaseConditionMinpolyIdentity) (lo : mvPolynomialInProof_2.IsCompactSpanBoundCondition) (rk : F.MinpolyIdentityMvPolynomialCondition) : CharZeroFamCondition := by
   intro D M κ _ θ 𝒯 m0 maxLeMaxRightMap b U y o
   have auImpl : ∀ γ ∈ D.subMembership M, ArithmeticActionCondition_2 D.L D.y₀ γ := fun γ h => (((lv D M).1 γ).1 h).1

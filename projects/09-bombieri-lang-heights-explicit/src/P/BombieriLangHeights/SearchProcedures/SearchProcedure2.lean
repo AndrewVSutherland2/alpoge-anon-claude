@@ -1,4 +1,4 @@
-import P.BombieriLangHeights.SearchProcedures.IsSaturated
+import P.BombieriLangHeights.SearchProcedures.IsCommonZero
 
 noncomputable section
 
@@ -67,8 +67,8 @@ theorem evenOrOddCompApplyEq (x y w : ℕ → ℂ) : normLeBoundedContinuousFunc
     simp only [Function.comp_apply, h, addIdentity_38]
 
 theorem isSaturatedIffPair (E : List SearchProcedure) (e : ℕ) (z : ℕ → ℂ) :
-    IsSaturatedImpl (searchProcedure_5 E e) z ↔ ∀ c ∈ E, z (pairInProof_15 e) * c.val (z ∘ pairInProof_13 e) = 0 := by
-  simp only [IsSaturatedImpl, searchProcedure_5, List.forall_mem_map, preEqMul, searchProcedureCompDefEq]
+    IsCommonZero (searchProcedure_5 E e) z ↔ ∀ c ∈ E, z (pairInProof_15 e) * c.val (z ∘ pairInProof_13 e) = 0 := by
+  simp only [IsCommonZero, searchProcedure_5, List.forall_mem_map, preEqMul, searchProcedureCompDefEq]
 
 theorem searchProcedureEqPair (l : List ℕ) (z : ℕ → ℂ) :
     (searchProcedure_8 l).val z = z 1 * (l.map fun e => z (pairInProof_15 e)).sum - 1 := by

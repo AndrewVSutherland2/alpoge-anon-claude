@@ -90,7 +90,7 @@ theorem nullLeZ (m : ℕ → ℕ) {Z : Submodule (ResidueGeometry.PrimeFieldClos
       linarith
 end CompletionCondition
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {L V : Type} [Fintype L] [DecidableEq L] (p : ℕ) [Fact p.Prime] (dep : L → ℕ) (N : ℝ) (y : V → L → ℤ)
 
 def submoduleSubfield (w : submoduleInProof_6 (IhCases L V)) : Submodule (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) dep) :=
@@ -109,7 +109,7 @@ theorem qMemSubmoduleSubfield_2 {w : submoduleInProof_6 (IhCases L V)} {l : List
     obtain ⟨h1, h2⟩ := submoduleSubfieldIffDep.1 (hl x List.mem_cons_self)
     obtain ⟨h0, h3⟩ := submoduleSubfieldIffDep.1 (ih fun x hx => hl x (List.mem_cons_of_mem _ hx))
     exact submoduleSubfieldIffDep.2 ⟨h1, h2, h3⟩
-end CMFieldPropertiesImpl
+end Auxiliary
 
 section depInProof_151
 variable {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k : ℕ} {p : ℕ} [Fact p.Prime]

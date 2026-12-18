@@ -61,7 +61,7 @@ structure SignIdentityWittVectorCondition (r b n s k R : ℕ) : Prop where
   theta : 3 ≤ intermediateFieldInProof_2 k s * R
   normLePow : constantTupleConstantFamily r n (intermediateFieldInProof_7 k s) < R
   log : (k + 1 : ℝ) * Real.log ((gBImpl r n k s + 2) * (k + 1)) + 2 ≤ eCImpl k / k * R
-  uniformMordellCountSharpEqRoot : (k + 2) ^ s * ((1 + (constantTupleConstantFamily r n (intermediateFieldInProof_7 k s) + 1) ^ r) + 4) ≤ R
+  total_size_le : (k + 2) ^ s * ((1 + (constantTupleConstantFamily r n (intermediateFieldInProof_7 k s) + 1) ^ r) + 4) ≤ R
 
 def CardCondition_73 : Prop :=
   ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k b R J₀ Q : ℕ), Fintype.card ι ≤ k →

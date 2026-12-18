@@ -34,7 +34,7 @@ theorem isIntegralInProof_101 (h : ∀ i, IsIntegral (m'.A V ⊤) (Φ (m.z i))) 
 
 theorem idealMemAdjoin (normedFieldEqNorm : cardOnePoint) (le : SubringSubCondition) : IsOfFinAddOrderLinearIndependent := by
   intro T m m' V p s g Φ ⟨⟨_, G, G', _⟩, ⟨b, _⟩, _⟩ int f hf H x I τ ⟨h, ⟨c, hc, u⟩, t⟩ h' μ
-  obtain ⟨Θ, θ⟩ := polynomialMvPolynomial T m V p G c hc I (hNeInProof u).2
+  obtain ⟨Θ, θ⟩ := polynomialMvPolynomial T m V p G c hc I (prodMemF_ne_zero_of_valuation_eq_one u).2
   obtain ⟨N, g₀, e, -⟩ := θ.reg f μ
   obtain ⟨j, hj⟩ := ((normedFieldEqNorm T m' V p G').2.1 (Φ.symm g₀)).1
   obtain ⟨M, hM⟩ := ((normedFieldEqNorm T m' V p G').2.1 _).2.2 (isIntegralInProof_101 int (arithmeticMemR G c I))
@@ -66,7 +66,7 @@ theorem idealMemAdjoin (normedFieldEqNorm : cardOnePoint) (le : SubringSubCondit
         have := coeffIdentity_21 θ.c0 w.toSubring hValuePos_28 ih fun ν _ => uniformPointsSucc ν a'
         rw [b2Impl] at this
         exact aInProof (v.mvPolynomialIdentity b1Impl) (sub_sub_cancel _ (T.ι a'.1 * _) ▸ sub_mem (sub_mem (uniformPointsSucc ν a) (mul_mem y2 (uniformPointsSucc ν a'))) this))
-  rw [RingHom.coe_coe, ← b, Φ.apply_symm_apply, map_mul, ← coeffIdentity_91 G hc (hNeInProof u).1 θ t _ _ _ _ e, ← mul_assoc] at this
+  rw [RingHom.coe_coe, ← b, Φ.apply_symm_apply, map_mul, ← coeffIdentity_91 G hc (prodMemF_ne_zero_of_valuation_eq_one u).1 θ t _ _ _ _ e, ← mul_assoc] at this
   exact aInProof (by simp [u]) this
 
 end PureShimura.IntegralExpansions.P

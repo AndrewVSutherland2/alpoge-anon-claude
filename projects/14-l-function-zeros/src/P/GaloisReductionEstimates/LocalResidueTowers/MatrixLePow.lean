@@ -25,11 +25,11 @@ theorem addIdentity_1199 (E : LocalResolutionData L) (F : E.LocalLogConditionRLe
   have hPrimrecSuccEqZero_3 : (F.X.submoduleExpIdentity_2 o c).val < F.S.Ω := ZMod.val_lt _
   have hV : (F.X.V o c).val < F.S.cardOnePoint := ZMod.val_lt _
   have hlt : F.S.Ω * (F.X.V o c).val + (F.X.submoduleExpIdentity_2 o c).val < F.S.N 0 := by
-    rw [LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3.mulIdentity_95]
+    rw [ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3.mulIdentity_95]
     nlinarith
   have hX : F.X.X 0 o c = ((F.S.Ω * (F.X.V o c).val + (F.X.submoduleExpIdentity_2 o c).val : ℕ) : ZMod (F.S.N 0)) := by
-    simp [LocalImpl.ZeroEmodSubEmodTheory.RedData.X, LocalImpl.ZeroEmodSubEmodTheory.RedData.posOfNeZero, LocalImpl.ZeroEmodSubEmodTheory.RedData.T,
-      LocalImpl.ZeroEmodSubEmodTheory.mulEqSubmonoid]
+    simp [ResidueTowers.ZeroEmodSubEmodTheory.RedData.X, ResidueTowers.ZeroEmodSubEmodTheory.RedData.posOfNeZero, ResidueTowers.ZeroEmodSubEmodTheory.RedData.T,
+      ResidueTowers.ZeroEmodSubEmodTheory.mulEqSubmonoid]
   rw [hX, ZMod.val_natCast_of_lt hlt]
 
 theorem matrixLePow_28 : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
@@ -70,7 +70,7 @@ theorem matrixLePow_28 : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionDat
     exact IsUniformLocal.comp h (cardEqFintypeCardCardSubtype g hg)
   have : NeZero (E.P ^ F.r) := ⟨pow_ne_zero _ E.p.1.P.prop.ne_zero⟩
   have hdvd : E.P ^ F.r ∣ F.S.Ω := by
-    unfold LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3.Ω
+    unfold ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3.Ω
     rw [F.intermediateFieldIdentity_5, F.r_eq]
     exact dvd_mul_right _ _
   have hValuePos_34 : ((F.S.Ω : ℕ) : ZMod (E.P ^ F.r)) = 0 := (CharP.cast_eq_zero_iff (ZMod (E.P ^ F.r)) _ _).2 hdvd

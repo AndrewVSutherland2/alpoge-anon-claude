@@ -1,4 +1,4 @@
-import P.ArithmeticMiyaokaYau.GaloisStablePoints.Points
+import P.ArithmeticMiyaokaYau.GaloisStablePoints.GaloisStablePoints
 import P.CurvesOverFunctionFields.LocalNodalReduction.OrderOneCentersIsolated
 
 noncomputable section
@@ -24,7 +24,7 @@ variable {F K : Type} [Field F] [Algebra F AlgebraicClosureCarrier] [Field K] [A
 
 structure BranchPointsPointsDimData (N : ℕ) : Prop where
   branch : AnalyticOnNhdSubfieldCondition X b
-  points : PointsImpl F b
+  points : GaloisStablePoints F b
   rat : C.RationalPointInProof F X.x
   le : asIdealEqP X + s ≤ N
 

@@ -22,7 +22,7 @@ theorem arithmeticActionIff {Γ : Subgroup (memPts D.n)} {k : ℕ} {f : MatrixMv
 theorem arithmeticActionLeNorm_2 (cn : BasisAevalIdentityCondition) (a : D.IsCompactIndLinearIndependentYData) {ψ : MatrixMvPolynomialCondition D.n ℝ → ℂ} {k : ℕ} {S : ℝ} (h : ∀ x ∈ a.K, ∀ t : Fin a.m → ℝ, (∀ j, 0 ≤ t j) →
     ‖val ψ k x (a.subringExt fun j => I * t j)‖ ≤ S) : ∀ᶠ n : ℕ in atTop, ∀ y ∈ D.X, ∀ γ, ArithmeticActionCondition_2 D.L D.y₀ γ → arithmeticAction γ y ∈ a.set →
       ‖ψ (arithmeticAction γ y)‖ ≤ n * (1 + ‖y‖) ^ n := by
-  obtain ⟨B, b, constantZeroImpl, hB⟩ := AutomorphicForms.Y.castGtNonneg a cn
+  obtain ⟨B, b, argumentInProof_141, hB⟩ := AutomorphicForms.Y.castGtNonneg a cn
   obtain ⟨C₁, C1, h1⟩ := Z.idealMvPolynomial_2.trdegEqCardinal a
   obtain ⟨C₂, h2⟩ := Z.submonoidCondition.linearIndependentEqInl cn D a
   filter_upwards [eventually_ge_atTop (b * k), tendsto_natCast_atTop_atTop.eventually_ge_atTop
@@ -39,7 +39,7 @@ theorem arithmeticActionLeNorm_2 (cn : BasisAevalIdentityCondition) (a : D.IsCom
   have z' : 1 + ‖fun j => I * t j‖ ≤ (1 + C₁ + C₁ * |C₂|) * (1 + ‖y‖) := by
     linarith [(h1 t t0 x hx _ tr).1, mul_le_mul_of_nonneg_left l C1.le, norm_nonneg y, mul_nonneg C1.le (norm_nonneg y)]
   refine (v.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) ((hB _ x (a.existsValuationSubringAlgebraMap.2 hx)).trans (mul_le_mul_of_nonneg_left
-    (pow_le_pow_left₀ (by positivity) z' b) constantZeroImpl)) k) S0)).trans ?_
+    (pow_le_pow_left₀ (by positivity) z' b) argumentInProof_141)) k) S0)).trans ?_
   rw [mul_pow _ (1 + ‖y‖), ← mul_assoc, mul_pow _ (_ ^ b), ← pow_mul, ← mul_assoc]
   exact mul_le_mul n2Impl (pow_le_pow_right₀ (logBound_2 y) n1) (by positivity) n.cast_nonneg
 

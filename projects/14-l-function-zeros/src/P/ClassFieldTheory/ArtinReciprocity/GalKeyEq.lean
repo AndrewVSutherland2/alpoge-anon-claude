@@ -12,7 +12,7 @@ import P.ClassFieldTheory.ArtinReciprocity.AlgEquivMemUnder
 import P.ClassFieldTheory.ArtinReciprocity.ValuationBoundIdentity
 import P.ClassFieldTheory.IdealLSeries.ProdMembership
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -115,4 +115,4 @@ theorem galKeyEq (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b : Gal(K'/K),
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

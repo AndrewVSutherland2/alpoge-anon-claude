@@ -188,21 +188,21 @@ theorem powerSeriesEqEval (s : ℚ) (p : ℚ[X]) :
     PowerSeries.constantCoeff (shift s p) = p.eval s := by
   rw [shiftEqMonomial, Polynomial.constantCoeff_coe, taylor_coeff_zero]
 
-def arithmeticRoth_3 (a : ℕ) (w : Fin k) (o : ℕ) (comapIffValuation : Fin (2 * F.intermediateFieldFrame) × Fin k → ℚ) : ℚ :=
+def partialFractionTaylorCoeff (a : ℕ) (w : Fin k) (o : ℕ) (comapIffValuation : Fin (2 * F.intermediateFieldFrame) × Fin k → ℚ) : ℚ :=
   ∑ fIff : Fin (2 * F.intermediateFieldFrame) × Fin k, (-1 : ℚ) ^ o * ((2 * F.intermediateFieldFrame - fIff.1 + o - 1).choose o : ℚ) *
     (F.u a w fIff.2 : ℚ) ^ (-((2 * F.intermediateFieldFrame - fIff.1 + o : ℕ) : ℤ)) * comapIffValuation fIff
 
 theorem mulVecIdentity_4 (a : ℕ) (c : Fin k) (comapIffValuation : Fin (2 * F.intermediateFieldFrame) × Fin k → ℚ)
-    (n : Fin (k * (2 * F.intermediateFieldFrame))) : (F.evalDistinctElim a c).mulVec comapIffValuation n = arithmeticRoth_3 F a (F.mvPolynomialNeZero_3 c n) (n / k) comapIffValuation := by
-  simp only [Matrix.mulVec, dotProduct, NodeInjInjectiveNodeData.evalDistinctElim, Matrix.of_apply, arithmeticRoth_3]
+    (n : Fin (k * (2 * F.intermediateFieldFrame))) : (F.evalDistinctElim a c).mulVec comapIffValuation n = partialFractionTaylorCoeff F a (F.mvPolynomialNeZero_3 c n) (n / k) comapIffValuation := by
+  simp only [Matrix.mulVec, dotProduct, NodeInjInjectiveNodeData.evalDistinctElim, Matrix.of_apply, partialFractionTaylorCoeff]
 
 def rootIff (a : ℕ) (w : Fin k) (comapIffValuation : Fin (2 * F.intermediateFieldFrame) × Fin k → ℚ) : PowerSeries ℚ :=
   ∑ fIff : Fin (2 * F.intermediateFieldFrame) × Fin k, PowerSeries.C ((a : ℚ) ^ (-((2 * F.intermediateFieldFrame - fIff.1 : ℕ) : ℤ)) * comapIffValuation fIff) *
     powerSeries_40 ((F.u a w fIff.2 : ℚ) / a) (2 * F.intermediateFieldFrame - fIff.1)
 
 theorem powerSeriesIdentity_18 {a : ℕ} (ha : (a : ℚ) ≠ 0) (w : Fin k) (comapIffValuation : Fin (2 * F.intermediateFieldFrame) × Fin k → ℚ)
-    (o : ℕ) : PowerSeries.coeff o (rootIff F a w comapIffValuation) = (a : ℚ) ^ o * arithmeticRoth_3 F a w o comapIffValuation := by
-  rw [rootIff, map_sum, arithmeticRoth_3, Finset.mul_sum]
+    (o : ℕ) : PowerSeries.coeff o (rootIff F a w comapIffValuation) = (a : ℚ) ^ o * partialFractionTaylorCoeff F a w o comapIffValuation := by
+  rw [rootIff, map_sum, partialFractionTaylorCoeff, Finset.mul_sum]
   refine Finset.sum_congr rfl fun fIff _ => ?_
   have hi : 1 ≤ 2 * F.intermediateFieldFrame - fIff.1 := by omega
   have hpowImpl : (a : ℚ) ^ (-((2 * F.intermediateFieldFrame - fIff.1 : ℕ) : ℤ)) * (a : ℚ) ^ (((2 * F.intermediateFieldFrame - fIff.1 + o : ℕ) : ℤ)) =

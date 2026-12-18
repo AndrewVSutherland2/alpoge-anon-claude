@@ -14,7 +14,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.HnnCastHomApplyTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L}
 
 theorem measurableCondition_4 {n n' : ℕ} {b : ℕ → ℝ → ℝ≥0} (h : MeasurableCondition n b) (hn : n ≤ n') : MeasurableCondition n' b :=
   ⟨h.1, h.2.1, h.2.2.1, fun k hk => h.2.2.2 k (le_trans hn hk)⟩
@@ -94,7 +94,7 @@ theorem distLeCard_31 {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ} 
   rw [← hHt] at hLamMembership
   have hCardEqStep := TotalDegreeRegularCondition.inductionOnEmptyMem (ω := sc.ω) (Finset.univ : Finset (L ≃ₐ[ℚ] L)) (fun _ => ε₁)
     (fun τ P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ n), w.DigitsCondition P n τ₁ E (fun o => lieLeNorm (w.linearIndependentMemSubmodule τ) (X o)) →
-      dist (w.polynomialIdentity P (rationalInProof_11 τ)) (w.derivationInProof.coneImpl P n (a τ) E) ≤ matrixInProof_52)
+      dist (w.polynomialIdentity P (rationalInProof_11 τ)) (w.derivationInProof.localDigitFiltration P n (a τ) E) ≤ matrixInProof_52)
     fun τ _ => hnm τ
   simp only [Finset.sum_const, nsmul_eq_mul] at hCardEqStep
   have htrImpl := R.submoduleZMod_16 (ν := Unit) m (fun _ => a) (fun _ => q) (fun _ => X) (fun _ => 1)
@@ -140,13 +140,13 @@ theorem distLeCard_31 {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ} 
     simp only [one_smul, Finset.univ_unique, spanIdentity_8] at hy
     have hMeasurableConditionIdentity_3 : ∀ α : Unit × (L ≃ₐ[ℚ] L), MeasurableCondition (UltrafilterTendstoAtTopRepData.depth sc m).n (a α.2) :=
       fun α => measurableCondition_4 (hst α.2) hnn'
-    have hci : (boxSum Finset.univ fun τ => w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ))) =
-        boxSum Finset.univ fun α : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n (a α.2) (E α) :=
+    have hci : (boxSum Finset.univ fun τ => w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ))) =
+        boxSum Finset.univ fun α : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (a α.2) (E α) :=
       w.spanIdentity_20 P _ (fun α : Unit × (L ≃ₐ[ℚ] L) => a α.2) hMeasurableConditionIdentity_3 E hScIdentity_7
         (Finset.univ : Finset (L ≃ₐ[ℚ] L)) (fun τ => ((), τ)) (fun i _ j _ h => congrArg Prod.snd h)
         (fun α h => absurd rfl (h α.2 (Finset.mem_univ _)))
     have hlab : ∀ τ : L ≃ₐ[ℚ] L,
-        dist (w.polynomialIdentity P (rationalInProof_11 τ)) (w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ))) ≤ matrixInProof_52 := by
+        dist (w.polynomialIdentity P (rationalInProof_11 τ)) (w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ))) ≤ matrixInProof_52 := by
       intro τ
       have hPeriodicIdentity : IsUniformLocal (E ((), τ)) := ZeroFreeHalfPlane.evalAddMonoidHomZMod hScIdentity_7 ((), τ)
       have hE1 : IsUniformLocal (ArithmeticProofFramework.ResidueGeometry.lowDigits (P : ℕ) n ∘ E ((), τ)) :=
@@ -160,9 +160,9 @@ theorem distLeCard_31 {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ} 
       have hpr : eventProbability (fun o => (ArithmeticProofFramework.ResidueGeometry.lowDigits (P : ℕ) n ∘ E ((), τ)) o ≠ w.fractionRingAlgebraMap P n (lieLeNorm (w.linearIndependentMemSubmodule τ) (X o))) ≤
           eventProbability (fun o => E ((), τ) o ≠ w.fractionRingAlgebraMap P (UltrafilterTendstoAtTopRepData.depth sc m).n (τ • w.submoduleInProof_5 1 X o)) :=
         MeasureTheory.measureReal_mono (fun o h h' => h (hred o h')) (MeasureTheory.measure_ne_top _ _)
-      have hcone : w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ)) =
-          w.derivationInProof.coneImpl P n (a τ) (ArithmeticProofFramework.ResidueGeometry.lowDigits (P : ℕ) n ∘ E ((), τ)) := by
-        unfold ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl
+      have hcone : w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ)) =
+          w.derivationInProof.localDigitFiltration P n (a τ) (ArithmeticProofFramework.ResidueGeometry.lowDigits (P : ℕ) n ∘ E ((), τ)) := by
+        unfold ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration
         by_cases h7 : 7 ≤ (P : ℕ)
         · simp only [dif_pos h7]
           rw [(ZeroFreeHalfPlane.Cone.submoduleMatrixEqSpanRange (w.derivationInProof.sys P h7) (hst τ) hnn' hPeriodicIdentity).2]
@@ -170,22 +170,22 @@ theorem distLeCard_31 {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ} 
       rw [hcone]
       exact hN' τ (Finset.mem_univ _) _ ⟨hE1, hpr.trans ((hMaxEqBy () τ).trans (hErrBound.trans hτ))⟩
     have hsum : dist (boxSum Finset.univ fun τ => w.polynomialIdentity P (rationalInProof_11 τ))
-        (boxSum Finset.univ fun τ => w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ))) ≤
+        (boxSum Finset.univ fun τ => w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ))) ≤
           (Fintype.card w.D : ℝ) * matrixInProof_52 := by
       refine (distBound_7 _ _ _).trans ?_
       calc (∑ τ : L ≃ₐ[ℚ] L, dist (w.polynomialIdentity P (rationalInProof_11 τ))
-            (w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ))))
+            (w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ))))
           ≤ ∑ sumLeSum : L ≃ₐ[ℚ] L, matrixInProof_52 := Finset.sum_le_sum fun τ _ => hlab τ
         _ ≤ (Fintype.card w.D : ℝ) * matrixInProof_52 := by
           rw [Finset.sum_const, nsmul_eq_mul]
           exact mul_le_mul_of_nonneg_right hUnivEqHcard heN
-    have hy' : dist (boxSum Finset.univ fun τ => w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ)))
+    have hy' : dist (boxSum Finset.univ fun τ => w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ)))
         (w.polynomialIdentity P (R.fractionRingAlgebraMap a q X)) ≤ sc.e := by
       rw [hci]
       exact (dist_comm _ _).trans_le hy
     have h4 := dist_triangle4 (w.polynomialIdentity P (boxSum Finset.univ fun τ => rationalInProof_11 τ))
       (boxSum Finset.univ fun τ => w.polynomialIdentity P (rationalInProof_11 τ))
-      (boxSum Finset.univ fun τ => w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ)))
+      (boxSum Finset.univ fun τ => w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (a τ) (E ((), τ)))
       (w.polynomialIdentity P (R.fractionRingAlgebraMap a q X))
     refine h4.trans ?_
     have h5 := add_le_add (add_le_add hM' hsum) hy'

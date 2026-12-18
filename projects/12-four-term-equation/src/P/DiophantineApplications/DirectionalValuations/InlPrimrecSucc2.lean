@@ -1,7 +1,7 @@
 import P.DiophantineApplications.DirectionalValuations.EdgeDir
 
 namespace Arithmetic.LevelSeven
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 
 theorem aLtB {a b c : Γ} (h : (c * a ^ 7) ^ 7 < (c * b ^ 7) ^ 7) : a < b := by
   by_contra hn

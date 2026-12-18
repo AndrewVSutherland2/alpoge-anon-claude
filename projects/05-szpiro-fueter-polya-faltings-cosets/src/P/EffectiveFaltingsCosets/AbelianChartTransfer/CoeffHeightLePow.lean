@@ -58,7 +58,7 @@ theorem finrankBound_9 {g : ℕ} {θ : k} (hθ : IntermediateField.adjoin ℚ {�
     _ ≤ p.natDegree := Polynomial.natDegree_map_le
     _ ≤ g := hpd
 
-theorem logHeightLeFinrank_5 {G : ℕ → ℕ} (hR : LangImpl.NumberFieldPolynomialCondition G) {g : ℕ} {θ : k} (hex : Exceptional g fun _ : Unit => θ) :
+theorem logHeightLeFinrank_5 {G : ℕ → ℕ} (hR : PairHeightBounds.NumberFieldPolynomialCondition G) {g : ℕ} {θ : k} (hex : Exceptional g fun _ : Unit => θ) :
     logHeight₁ θ ≤ finrank ℚ k * G g := by
   classical
   obtain ⟨H, hH0, boundedDegree_138, hHe⟩ := hex
@@ -220,7 +220,7 @@ theorem mvPolynomialLeTotalDegree_4 {τ : Type} (θ : k) (q : MvPolynomial (Opti
   rw [Finsupp.sum_option_index d (fun _ e => e) (fun _ => rfl) (fun _ _ _ => rfl)]
   exact Nat.le_add_left _ _
 
-theorem coeffHeightLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (hR : LangImpl.NumberFieldPolynomialCondition G) {g r m n : ℕ} {θ : k}
+theorem coeffHeightLePow {G : ℕ → ℕ} (hG : ValuationCondition G) (hR : PairHeightBounds.NumberFieldPolynomialCondition G) {g r m n : ℕ} {θ : k}
     (hθ : IntermediateField.adjoin ℚ {θ} = ⊤) (hex : Exceptional g fun _ : Unit => θ) (hmn : m + n + r ≤ g)
     {ρ₁ : Fin m → MvPolynomial (Fin (r + 1)) k}
     {law : Fin n → Fin (r + 1) → MvPolynomial (Fin (r + 1) ⊕ Fin (r + 1)) k} (hLogEqS : ∀ i, Sized g θ (ρ₁ i))

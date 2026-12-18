@@ -11,7 +11,7 @@ open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
 namespace ArtinLSeries.MatrixCommuteCondition
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.IsSaturatedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProfileConeEstimates
 
 variable {p : ℕ} [Fact p.Prime] {n : ℕ} {r m k : ℕ} {ϖ : ℝ≥0} {f : ℝ → ℕ}
 
@@ -142,7 +142,7 @@ theorem integrableGtMeasure_14 {a b : ℝ → ℝ≥0} (ha : Measurable a) (hb :
   have hm : Measurable fun μ => ZeroFreeHalfPlane.aevalEqRange p a μ * ZeroFreeHalfPlane.aevalEqRange p b μ :=
     (show Measurable (ZeroFreeHalfPlane.aevalEqRange p a) from ha.indicator measurableSetInProof).mul
       (show Measurable (ZeroFreeHalfPlane.aevalEqRange p b) from hb.indicator measurableSetInProof)
-  have := ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.GeneralPositionImpl.integrableMeasure (p := p) hm ⟨A * B, fun μ => mul_le_mul' (hA μ) (hB μ)⟩
+  have := ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.WeightInnerProduct.integrableMeasure (p := p) hm ⟨A * B, fun μ => mul_le_mul' (hA μ) (hB μ)⟩
   simpa using this
 
 theorem measurableGe {g : ℝ → ℝ≥0} (h : ∃ B : ℝ≥0, ∀ μ, g μ ≤ B) : ∃ B : ℝ≥0, ∀ μ, ZeroFreeHalfPlane.aevalEqRange p g μ ≤ B := by

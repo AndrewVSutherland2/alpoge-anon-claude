@@ -100,7 +100,7 @@ theorem pullBound (hq : 0 < q) {a : GradedFamily M} (T : K[X] →ₗ[K] K[X]) {e
 
 theorem pullInProof_4 {a : GradedFamily M} {e : ℕ} {B : M.Sub (Fin e)}
     (h : ∀ r < q, B.map (matrixInProof_279 (basisMonomialsConstr K q r) e _) ≤ a ((e + q - 1 - r) / q)) : B ≤ a.pull q e :=
-  le_iInf fun r => by rw [getIdentity r.2]; exact SubmoduleSystem.Sub.comapSubmoduleIff.1 (h r r.2)
+  le_iInf fun r => by rw [getIdentity r.2]; exact SubmoduleSystem.Sub.comapIff.1 (h r r.2)
 
 theorem pullBound_2 {a b : GradedFamily M} {e : ℕ} (h : ∀ r < q, a ((e + q - 1 - r) / q) ≤ b _) : a.pull q e ≤ b.pull q e :=
   iInf_mono fun r => SubmoduleSystem.Sub.monotoneSetoid _ (h r r.2)
@@ -141,14 +141,14 @@ theorem pullIsSaturated (hq : ExpandCondition K q) {a : GradedFamily M} (h : a.I
   intro α β e hNeInProof
   rw [matrixIdentity_30]
   refine le_antisymm (pullInProof_4 fun r hr => ?_)
-    (SubmoduleSystem.Sub.comapSubmoduleIff.1 (pullBound_3 hq.1 hm (Nat.add_le_add_left natDegree_linear_le e)))
+    (SubmoduleSystem.Sub.comapIff.1 (pullBound_3 hq.1 hm (Nat.add_le_add_left natDegree_linear_le e)))
   have hne' : (α ^ q, β ^ q) ≠ 0 := fun h0 => hNeInProof (by
     rw [Prod.ext_iff] at h0 ⊢
     exact ⟨pow_eq_zero_iff hq.1.ne' |>.1 h0.1, pow_eq_zero_iff hq.1.ne' |>.1 h0.2⟩)
   have idx : (e + q - 1 - r) / q + 1 = (e + q + q - 1 - r) / q := by
     rw [show e + q + q - 1 - r = e + q - 1 - r + q by omega, Nat.add_div_right _ hq.1]
   have lin : (C α * X + C β).natDegree ≤ 1 := natDegree_linear_le
-  rw [← h _ _ _ hne', ← SubmoduleSystem.Sub.comapSubmoduleIff, matrixIdentity_30, matrixIdentity_180 (C (α ^ q) * X + C (β ^ q)), idx,
+  rw [← h _ _ _ hne', ← SubmoduleSystem.Sub.comapIff, matrixIdentity_30, matrixIdentity_180 (C (α ^ q) * X + C (β ^ q)), idx,
     matrixIdentity_367 _ _ _ fun i hi => degreeStrictBound_2 hr (degreeLtE_2 hi) fun j => (addIff_16 hr e j).2]
   have op : LinearMap.mulLeft K (C (α ^ q) * X + C (β ^ q)) ∘ₗ basisMonomialsConstr K q r =
       basisMonomialsConstr K q r ∘ₗ LinearMap.mulLeft K ((C α * X + C β) ^ (q - 1) * (C α * X + C β)) := LinearMap.ext fun f => by
@@ -157,9 +157,9 @@ theorem pullIsSaturated (hq : ExpandCondition K q) {a : GradedFamily M} (h : a.I
   have deg : ((C α * X + C β) ^ (q - 1)).natDegree ≤ q - 1 := by simpa using natDegree_pow_le_of_le (q - 1) lin
   have totalDegreeLeMul := natDegree_mul_le (p := (C α * X + C β) ^ (q - 1)) (q := C α * X + C β)
   rw [op, ← matrixIdentity_367 _ _ _ fun i hi => degreeStrictBound le_rfl (degreeLtE_2 hi) (show _ ≤ e + q by omega), ← matrixIdentity_180,
-    ← eIdentity_13 _ _ (e' := e + 1) _ (by omega), ← getIdentity hr, SubmoduleSystem.Sub.comapSubmoduleIff]
+    ← eIdentity_13 _ _ (e' := e + 1) _ (by omega), ← getIdentity hr, SubmoduleSystem.Sub.comapIff]
   refine le_trans ?_ (iInf_le (fun r : Fin q => (a _).comap (comapEqValuation K q r (e + q))) ⟨r, hr⟩)
-  exact (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.comapSubmoduleIff.2 le_rfl)).trans (pullBound_3 hq.1 hm (by omega))
+  exact (SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.comapIff.2 le_rfl)).trans (pullBound_3 hq.1 hm (by omega))
 
 theorem pullLeS (hq : 0 < q) {a : GradedFamily M} (p : K × K) (e : ℕ) {S : M.Sub Unit}
     (h : ∀ n, (a n).map (monomialRow (p.1 ^ q, p.2 ^ q) n) ≤ S) : (a.pull q e).map (monomialRow p e) ≤ S := by

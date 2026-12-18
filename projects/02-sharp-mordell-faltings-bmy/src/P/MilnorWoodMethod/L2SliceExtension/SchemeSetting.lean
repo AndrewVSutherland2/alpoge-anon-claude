@@ -101,7 +101,7 @@ def MeasurableSpaceTopologicalSpace_4 : Prop := ∃ c : ℝ≥0, ∀ (n : ℕ) (
   (∀ k, C.supIdentity_6 a (wt f (φ k + C.α)) ≤ M) → ∃ F, C.OpensDifferentiableAtToMulData F ∧ (∀ x ∈ C.mvPolynomialEqAdjoin, normLeN a (C.p x) = 0 → F x = f x) ∧
     ∫⁻ x, ⨆ k, wt F (φ k + 2 • C.α) x ∂C.μ ≤ c * ENNReal.ofReal (1 + detIdentity a) * M
 
-def SchemeSettingImpl : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) [MeasurableSpace U.Ω] [BorelSpace U.Ω],
+def MeasuredCoverExists : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) [MeasurableSpace U.Ω] [BorelSpace U.Ω],
   U.MvPolynomialEvalCondition → ∃ C : MvPolynomialSubmoduleSubgroupData U.Ω n, C.ValuationCondition ∧ (∀ x, C.p x = U.p x) ∧ C.base = {ξ | MvPolynomial.eval ξ U.Δ ≠ 0} ∧
     (∀ f : X → ℂ, U.OpensDifferentiableAtToMulData f ↔ C.OpensDifferentiableAtToMulData fun x => f x) ∧
     ∀ g : X → ℝ≥0∞, (Measurable fun x : U.Ω => g x) → U.eNNRealLeMetric g = ∫⁻ x, g x ∂C.μ

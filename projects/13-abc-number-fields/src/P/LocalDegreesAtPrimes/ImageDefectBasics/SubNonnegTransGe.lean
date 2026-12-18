@@ -48,8 +48,8 @@ theorem redEqSupportMonomial (π : Pair F) (U : ι → B.M.Sub Unit) :
   rw [equivIdentity_4, equivIdentity_4]
   refine le_antisymm (Finset.le_inf fun j hj => ?_) (univLeB _ _ (matrixEqOne_16 _ ι) fun j => ?_)
   · rw [← castRingHomTransposeEq]
-    exact comapSubmoduleIff_3.1 ((redBound_2 B π (matrixInProof_76 ℤ fun _ : Unit => j) _).trans
-      ((B.red π).monotone (comapSubmoduleIff_3.2 (castRingHomTransposeEq F _ ▸ Finset.inf_le hj))))
+    exact comapIff_3.1 ((redBound_2 B π (matrixInProof_76 ℤ fun _ : Unit => j) _).trans
+      ((B.red π).monotone (comapIff_3.2 (castRingHomTransposeEq F _ ▸ Finset.inf_le hj))))
   · rw [← transposeIdentity_2]
     exact (redBound_2 B π (matrixInProof_76 ℤ fun _ : Unit => j).transpose _).trans
       ((B.red π).monotone (transposeIdentity_2 F _ ▸ matrixLeUniv U j))
@@ -80,7 +80,7 @@ theorem subEqRes (π : A.PrImpl) (E' : BinaryForms.Data (A.A₀.res π.1).M k) (
   have g₁ := RedDisjointEmptyLeftTheory.selIdentityLeRfl (intMatrixCast A.F (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)) (RedDisjointEmptyLeftTheory.lam E.z E.R)
   have g₂ := RedDisjointEmptyLeftTheory.selIdentityLeRfl (intMatrixCast (AlgebraicClosureZMod π.1) (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e))
     (A.B.red π (RedDisjointEmptyLeftTheory.lam E.z E.R))
-  unfold RedDisjointEmptyLeftTheory.evalDistinctEqComapSubmodule at g₁ g₂
+  unfold RedDisjointEmptyLeftTheory.evalDistinctEqComap at g₁ g₂
   rw [← RedDisjointEmptyLeftTheory.oneApplyEq] at g₁ g₂
   have below := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (intMatrixCast A.F (RedDisjointEmptyLeftTheory.evalDistinctElim (RedDisjointEmptyLeftTheory.co E.existsIsUnitFactorial E.R e)))
     ((⊤ : A.M.Sub (Fin e)).directSum (RedDisjointEmptyLeftTheory.lam E.z E.R))

@@ -7,7 +7,7 @@ namespace TorsionPoints.P
 open SiegelModularVarieties SiegelModularVarieties.MumfordTateBounds SiegelZilberPink Matrix Complex IntermediateField
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
-theorem centerInvariantContainsSpecial.centerInvariant (impLieMem : MinpolyIdentitySubDepCondition) {g M R₀ : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hκ : g ≤ R₀) (evalMemMul : SiegelOptimalBounds.SubalgebraSubIffCondition g M R₀) (lt : SiegelOptimalBounds.SubalgebraValuationPrimesCondition_2 g M R₀)
+theorem centerInvariantContainsSpecial.centerInvariant (impLieMem : MinpolyIdentitySubDepCondition) {g M R₀ : ℕ} (hR : SiegelOptimalBounds.IsLarge R₀) (hκ : g ≤ R₀) (evalMemMul : SiegelOptimalBounds.SubalgebraSubIffCondition g M R₀) (lt : SiegelOptimalBounds.SubalgebraValuationPrimesCondition_2 g M R₀)
     (ht : SiegelOptimalBounds.SubalgebraSubIffCondition_2 g M R₀) : ∃ b ≤ SiegelOptimalBounds.E 2 R₀, ∀ (τ : Pt g) k, subalgebraInProof M k τ →
       ∃ N, EncArrTopEncData τ N ∧ N ≤ (Module.finrank ℚ k + 2) ^ b := by
   have key : ∀ r : ℕ, ∃ b : ℕ, b ≤ SiegelOptimalBounds.iteratedTower (99 * r) R₀ ∧ ∀ (τ : Pt g) k, subalgebraInProof M k τ → Module.finrank ℚ (subDep τ) < r →

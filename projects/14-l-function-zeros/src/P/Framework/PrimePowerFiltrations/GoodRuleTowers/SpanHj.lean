@@ -11,12 +11,12 @@ namespace ArithmeticProofFramework.ResidueGeometry.IsDenseHjTheory
 open RadialMetricAction
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {D : PrimeDigitModel W} {n : ℕ} {η : ℝ} {Λ : Finset ℝ}
 
-inductive GeneralPositionImpl (T : ∀ l : Λ, SubReadSurjReadData D n η l) (E : MixedSampleSpace → ZMod (p ^ n)) : W.M.F → W.M.F → Prop
-  | supportMemIdeal (l : Λ) {j : ℕ} (hj : j ≤ n) : GeneralPositionImpl T E ((T l).G j E) (digitFiltration D n (indicatorBaseLow η l j) E)
-  | sumMemSubmodule_2 : GeneralPositionImpl T E (spanRangeIndicatorBase_2 D n η Λ E) (spanRangeIndicatorBase_2 D n η Λ E)
-  | top : GeneralPositionImpl T E (entropyFiltration W E) (entropyFiltration W E)
+inductive SpanGenerator (T : ∀ l : Λ, SubReadSurjReadData D n η l) (E : MixedSampleSpace → ZMod (p ^ n)) : W.M.F → W.M.F → Prop
+  | supportMemIdeal (l : Λ) {j : ℕ} (hj : j ≤ n) : SpanGenerator T E ((T l).G j E) (digitFiltration D n (indicatorBaseLow η l j) E)
+  | sumMemSubmodule_2 : SpanGenerator T E (spanRangeIndicatorBase_2 D n η Λ E) (spanRangeIndicatorBase_2 D n η Λ E)
+  | top : SpanGenerator T E (entropyFiltration W E) (entropyFiltration W E)
 def coneImpl (T : ∀ l : Λ, SubReadSurjReadData D n η l) (E : MixedSampleSpace → ZMod (p ^ n)) : Set W.M.F :=
-  {x | ∃ y, Span (GeneralPositionImpl T E) x y}
+  {x | ∃ y, Span (SpanGenerator T E) x y}
 structure ParDisjointSpanSpanData (p : ℕ) (η : ℝ) (Λ : Finset ℝ) : Prop where
   par : ∀ l ∈ Λ, IsAdmissibleWindow p η l
   disjointSpan : ∀ l ∈ Λ, ∀ l' ∈ Λ, l < l' → hiEnd η l ≤ lo η l'
@@ -24,7 +24,7 @@ structure ParDisjointSpanSpanData (p : ℕ) (η : ℝ) (Λ : Finset ℝ) : Prop 
 variable (T : ∀ l : Λ, SubReadSurjReadData D n η l) (E : MixedSampleSpace → ZMod (p ^ n))
 theorem submoduleMatrix_51 (l : Λ) {j : ℕ} (hj : j ≤ n) : (T l).G j E ∈ coneImpl T E := ⟨_, .gen (.supportMemIdeal l hj)⟩
 theorem coneInProof_10 : entropyFiltration W E ∈ coneImpl T E := ⟨_, .gen .top⟩
-theorem spanGtAdd (a : Λ × Fin n → ℝ≥0) : Span (GeneralPositionImpl T E) (spanUniv_10 T a E)
+theorem spanGtAdd (a : Λ × Fin n → ℝ≥0) : Span (SpanGenerator T E) (spanUniv_10 T a E)
     (boxSum Finset.univ fun q => a q • digitFiltration D n (indicatorBaseLow η q.1 (q.2 + 1)) E) :=
   Span.spanInProof fun q _ => .smul _ (.gen (.supportMemIdeal q.1 q.2.isLt))
 theorem addMemIcc (a : Λ × Fin n → ℝ≥0) : spanUniv_10 T a E ∈ coneImpl T E := ⟨_, spanGtAdd T E a⟩
@@ -33,7 +33,7 @@ include hE
 omit T in
 theorem submoduleMatrixGt_2 : IsFixedByStabilizer E (spanRangeIndicatorBase_2 D n η Λ E) :=
   (spanRange_5 fun _ => indicatorBase_3).eqv.aevalEqU hE
-theorem GeneralPositionImpl.aevalEqU {T : ∀ l : Λ, SubReadSurjReadData D n η l} {x y : W.M.F} (h : GeneralPositionImpl T E x y) : IsFixedByStabilizer E x := by
+theorem SpanGenerator.aevalEqU {T : ∀ l : Λ, SubReadSurjReadData D n η l} {x y : W.M.F} (h : SpanGenerator T E x y) : IsFixedByStabilizer E x := by
   cases h
   exacts [((T _).eqvReflSubmoduleMatrix _ ‹_›).eqv.aevalEqU hE, submoduleMatrixGt_2 hE, submoduleMatrix_3 hE.1]
 theorem matrixNonneg_4 (l : Λ) {j : ℕ} (hj : j ≤ n) {u : W.M.F} (hu : IsFixedByStabilizer E u) :
@@ -48,9 +48,9 @@ theorem mulLeMatrix_12 (l : Λ) {j j' : ℕ} (hj : j ≤ j') (hj' : j' ≤ n) :
   simpa [((T l).matrixEqMul_2 j hn E hE).2] using this
 variable {T} (h : ParDisjointSpanSpanData p η Λ)
 include h
-private theorem matrixBound_37 (l : Λ) {j : ℕ} (hj : j ≤ n) {x y : W.M.F} (hx : GeneralPositionImpl T E x y) :
+private theorem matrixBound_37 (l : Λ) {j : ℕ} (hj : j ≤ n) {x y : W.M.F} (hx : SpanGenerator T E x y) :
     conePairing (digitFiltration D n (indicatorBaseLow η l j) E) y ≤ conePairing ((T l).G j E) x := by
-  have fix := GeneralPositionImpl.aevalEqU hE hx
+  have fix := SpanGenerator.aevalEqU hE hx
   have hl := h.par l l.2
   cases hx with
   | @supportMemIdeal l' j' hj' =>
@@ -63,7 +63,7 @@ private theorem matrixBound_37 (l : Λ) {j : ℕ} (hj : j ≤ n) {x y : W.M.F} (
         (matrixNonneg_4 T hE l hj fix)
   | sumMemSubmodule_2 => exact (matrixEqZero_25 hE l.2 hj).trans_le (matrixNonneg_4 T hE l hj fix)
   | top => rw [matrixEqMul_9 hE hl hj, matrixIdentity, ((T l).matrixEqMul_2 j hj E hE).1]
-private theorem matrixBound_42 {x y x' y' : W.M.F} (hx : GeneralPositionImpl T E x y) (hx' : GeneralPositionImpl T E x' y') :
+private theorem matrixBound_42 {x y x' y' : W.M.F} (hx : SpanGenerator T E x y) (hx' : SpanGenerator T E x' y') :
     conePairing y y' ≤ conePairing x x' := by
   cases hx with
   | supportMemIdeal l hj => exact matrixBound_37 hE h l hj hx'
@@ -74,7 +74,7 @@ private theorem matrixBound_42 {x y x' y' : W.M.F} (hx : GeneralPositionImpl T E
     | supportMemIdeal l hj => simpa only [matrixIdentity] using matrixBound_37 hE h l hj .top
     | _ => exact le_rfl
 variable (T) in
-theorem exists_span_eq_maximalIdeal_card_eq_ringKrullDim : ∃ hyInProof_2, FlatComapBoundMemSpanData (truncEntropySum W n E) hyInProof_2 (spanRange_7 D E) (GeneralPositionImpl T E) ∧
+theorem exists_span_eq_maximalIdeal_card_eq_ringKrullDim : ∃ hyInProof_2, FlatComapBoundMemSpanData (truncEntropySum W n E) hyInProof_2 (spanRange_7 D E) (SpanGenerator T E) ∧
     ∀ u : W.M.F, IsRenamingInvariant u → L2Filtration.PairingsCancelOnSteps (truncEntropySum W n E) hyInProof_2 u ∧ conePairing (truncEntropySum W n E) u = 0 := by
   obtain ⟨_, _, ind⟩ := isRatLeSqrt Unit hE.1
   obtain ⟨B, hB, -⟩ := hE.rangeIdentity ind.symm
@@ -93,7 +93,7 @@ theorem matrixConditionSubmoduleMatrix {x : W.M.F} (hx : x ∈ coneImpl T E) : I
   obtain ⟨y, hy⟩ := hx
   obtain ⟨_, hG, hk⟩ := exists_span_eq_maximalIdeal_card_eq_ringKrullDim T hE h
   obtain ⟨γ, hγ, rfl⟩ := hG.submoduleSystemMembership hy
-  refine ⟨?_, hy.isIntegralGtPow_2 (submoduleMatrixIsClosed E).1 fun _ _ => GeneralPositionImpl.aevalEqU hE⟩
+  refine ⟨?_, hy.isIntegralGtPow_2 (submoduleMatrixIsClosed E).1 fun _ _ => SpanGenerator.aevalEqU hE⟩
   simpa using IsAsymptotic.topInProof_2 hG.topInProof (hG.comapBound _ (hG.submoduleSystemMembership hy)) (hG.genRefl hy)
     ((spanRange_5 hγ).isCentered E hE) hk 0
 variable (T)
@@ -111,7 +111,7 @@ theorem matrixEqMin_4 (l l' : Λ) {j j' : ℕ} (hj : j ≤ n) (hj' : j' ≤ n) :
 theorem spanIdentity_56 :
     boxSum Finset.univ (fun l => (T l).G n E) ⊞₂ spanRangeIndicatorBase_2 D n η Λ E = entropyFiltration W E := by
   obtain ⟨_, hG, -⟩ := exists_span_eq_maximalIdeal_card_eq_ringKrullDim T hE h
-  have s := (Span.spanInProof (S := GeneralPositionImpl T E) (s := .univ) fun l _ => .gen (.supportMemIdeal l le_rfl)).box (.gen .sumMemSubmodule_2)
+  have s := (Span.spanInProof (S := SpanGenerator T E) (s := .univ) fun l _ => .gen (.supportMemIdeal l le_rfl)).box (.gen .sumMemSubmodule_2)
   rw [spanIdentity_53 hE h.disjointSpan] at s
   exact hG.xIdentity_23 s (.gen .top)
 theorem matrixGtIndicatorBase_2 (a : Λ × Fin n → ℝ≥0) : IsAsymptotic (truncEntropySum W n E) (spanUniv_10 T a E)

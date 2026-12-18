@@ -54,13 +54,13 @@ lemma mvPolynomialIdentity_6 (H : SubmoduleSpanCondition_3 frameInProof h i k c 
     SubmoduleSpanCondition_3 frameInProof h i k c (fun z (a b : T × T') => Φ z a.1 b.1 * adjoinEqTop (a.2 = b.2))
       fun z a b => Φ' z a.1 b.1 * adjoinEqTop (a.2 = b.2) :=
   ((comapAlgebraMap (m := 0) (A := Unit) H (fun _ (a b : T') _ => adjoinEqTop (a = b)) (fun z _ _ _ => z)
-    (fun _ _ _ _ => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio) fun _ _ _ => by simpa using oneBound_3 _).frameGt (.prodComm T T')).congr
+    (fun _ _ _ _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl) fun _ _ _ => by simpa using oneBound_3 _).frameGt (.prodComm T T')).congr
     (fun _ _ _ => by simp [mul_comm]) fun _ _ _ => by simp [mul_comm]
 
 lemma iccBound (H : SubmoduleSpanCondition_3 frameInProof h i k c Φ Φ') (r : Z' → Z) {M : Z' → submoduleInProof_3} (hM : ∀ z, SignTypeExactsCondition (M z)) :
     SubmoduleSpanCondition_3 frameInProof h i k c (fun z a b => Φ (r z) a b * M z) fun z a b => Φ' (r z) a b * M z :=
   ((comapAlgebraMap (m := 0) (A := Unit) H (fun z (_ _ : Unit) _ => M z) (fun z _ _ _ => r z)
-    (fun z _ _ _ => (hM z).maxWronskianRatio) fun z _ _ => by simpa using (hM z).filterLeB).frameGt (Equiv.punitProd T).symm).congr
+    (fun z _ _ _ => (hM z).epImpl) fun z _ _ => by simpa using (hM z).filterLeB).frameGt (Equiv.punitProd T).symm).congr
     (fun _ _ _ => by simp [mul_comm]) fun _ _ _ => by simp [mul_comm]
 end SubmoduleSpanCondition_3
 

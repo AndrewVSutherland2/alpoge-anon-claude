@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.LSeriesContinuation.NormLeExp
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -150,7 +150,7 @@ theorem weakFEPairInProof.differentiableEqExp (P : WeakFEPair ℂ) (n : ℕ) (hn
       (∀ s : ℂ, E s = P.ε * Ê (1 - s)) ∧
       E 0 = 2 / n * P.f₀ ∧ Ê 0 = 2 / n * P.g₀ ∧
       (∃ C : ℝ, ∀ s : ℂ, ‖E s‖ ≤ C * Real.exp (C * ‖s‖ ^ (3 / 2 : ℝ))) := by
-  obtain ⟨C0, hC0Impl⟩ := DeductionImpl.LSeriesContinuation.weakFEPairInProof.normLeExp_29 P hf hg
+  obtain ⟨C0, hC0Impl⟩ := ClassFieldTheory.LSeriesContinuation.weakFEPairInProof.normLeExp_29 P hf hg
   refine ⟨fun s ↦ s * (s - 1) * P.Λ₀ ((n : ℂ) * s / 2 + (a : ℂ) / 2) - 2 / n * (s - 1) * P.f₀
       + 2 / n * s * P.ε * P.g₀,
     fun s ↦ s * (s - 1) * P.symm.Λ₀ ((n : ℂ) * s / 2 + (a : ℂ) / 2) - 2 / n * (s - 1) * P.g₀
@@ -174,4 +174,4 @@ theorem weakFEPairInProof.differentiableEqExp (P : WeakFEPair ℂ) (n : ℕ) (hn
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

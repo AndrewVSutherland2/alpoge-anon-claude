@@ -25,7 +25,7 @@ def ConeAnalyticOnNhdCondition : Prop := ∀ (F : Type) [Field F] [NumberField F
   diffHeight y = 0 ∨ ∃ (d' : ℕ) (y' : Fin (d' + 2) → F), d = d' + 2 ∧ Function.Injective y' ∧ y' 0 = 0 ∧ y' 1 = 1 ∧
     finitePlace y' = finitePlace y ∧ diffHeight y ≤ logHeight y' + finrank ℚ F
 
-def AbcRelativeFixedDegreeCondition : Prop := CharZeroMvPolynomialCondition_5 → MvPolynomialSpecialisesCondition → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3 →
+def TupleSpecialisationOfSteps : Prop := CharZeroMvPolynomialCondition_5 → MvPolynomialSpecialisesCondition → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5 → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3 →
   ∀ G, ValuationCondition G → SizeCalculus.ModelCondition G → PrimeCharPCondition G (jump G)
 def ValuationConditionLiftCondition_2 : Prop := NumberFieldFinitePlaceCondition → ConeAnalyticOnNhdCondition → ∀ G G₁ G', ValuationCondition G → Lift G₁ G' → PrimeCharPCondition G G₁ →
   ArithmeticCondition_195 G → ArithmeticCondition_3 NumberFieldFinrankCondition_157 G'

@@ -253,12 +253,12 @@ theorem powMemSpan_2 (eta : ValuationSubringPolynomialCondition) {N B m a t L : 
       rw [map_mul, mul_add, pow_add]
       exact mul_le_mul' (bv O o i) (bv O o j)
     exact mono _ (ht0Impl ▸ Nat.mul_le_mul_right _ cN) (traceMemSpan vEqZero natDegreeBound f (fun π O _ q => e O (pMemIdeal q)) fun O r _ => e O r.2)
-  have zilberPinkConjectureEqToL : (Algebra.discr (adjoin Ω (range y)) pb.basis : R) ∈ span Ω (insert 1 (range y)) ^ (t * B) := by
+  have argumentInProof_167 : (Algebra.discr (adjoin Ω (range y)) pb.basis : R) ∈ span Ω (insert 1 (range y)) ^ (t * B) := by
     refine mono _ (Nat.mul_le_mul_left t arithmeticConstantTuple) ?_
     rw [pow_mul]
     exact mem_of_eq_of_mem ((algebraMap (adjoin Ω (range y)) R).map_det (Algebra.traceMatrix _ pb.basis)) (univMembership _ _ tm)
   have d0 : (Algebra.discr (adjoin Ω (range y)) pb.basis : R) ≠ 0 := fun e => Algebra.discr_not_zero_of_basis _ pb.basis (Subtype.ext e)
-  obtain ⟨d, -, hd⟩ := pp.1 zilberPinkConjectureEqToL
+  obtain ⟨d, -, hd⟩ := pp.1 argumentInProof_167
   have etaleLam : ∀ (π : MvPolynomial κ Ω) O, PrImpl y π O → ¬π ∣ d → Et O pb.gen (minpoly (adjoin Ω (range y)) pb.gen) := fun π O q n => by
     have y1Impl : ht y O ≤ 1 := max_le le_rfl (Finset.sup_le fun i _ => by simpa using q.1 (X i))
     refine ⟨minpoly.monic pb.isIntegral_gen, minpoly.aeval _ _, sc O q.1, le_antisymm ?_ ?_⟩
@@ -308,7 +308,7 @@ theorem powMemSpan_2 (eta : ValuationSubringPolynomialCondition) {N B m a t L : 
         have k := valuationLeOne_38 vEqZero natDegreeBound f eta top d π p q (etaleLam π O q)
         exact key j O k.1 fun z o => (k.2 z o).trans (one_le_pow_of_one_le' (h1 O) _)) fun O r h => key j O r fun z o => by
           rw [pow_succ, hd]
-          exact mul_le_mul' (valuationLePow_5 r.2 zilberPinkConjectureEqToL) (h z o))
+          exact mul_le_mul' (valuationLePow_5 r.2 argumentInProof_167) (h z o))
   rw [← hd] at ex
   rw [mul_assoc, ex, pow_add]
   refine sum_mem fun j _ => mul_mem_mul (yx _ (mono _ (Nat.mul_le_mul_left _ arithmeticConstantTuple) (by rw [pow_mul]; exact hc j)))

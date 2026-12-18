@@ -32,7 +32,7 @@ theorem mulIdentity_319 (y : MatrixMvPolynomialCondition D.n ℝ) : (D.natDegree
   have := congrArg transpose (N.AddEqOfEqSubTransposePowTheory.idealSpanEqMul_2 (comapIdentity y))
   rw [transpose_mul, transpose_mul, transpose_transpose, L.matrixCastEq] at this
   exact this.symm
-theorem ArtinLSeriesCutOutInWeightCondition (hy : y ∈ D.X) (h : D.pm y *ᵥ Z = 0) : D.natDegreeNeEval_2 y * (ad D.L ℂ Z * D.natDegreeNeEval_2 y) = ad D.L ℂ Z * D.natDegreeNeEval_2 y :=
+theorem ad_preserves_eigenspace_I (hy : y ∈ D.X) (h : D.pm y *ᵥ Z = 0) : D.natDegreeNeEval_2 y * (ad D.L ℂ Z * D.natDegreeNeEval_2 y) = ad D.L ℂ Z * D.natDegreeNeEval_2 y :=
   (evalIdentity_3 (L.detNeZero D.mem) (mulIdentity_319 y) (mulIdentity_319 y) ((L.mulIdentity_13 Z).trans (mul_neg _ _).symm)).2 (by
     rw [mul_neg, neg_mul]
     exact congrArg _ (N.AddEqOfEqSubTransposePowTheory.idealSpanIdentity_26 (N.AddEqOfEqSubTransposePowTheory.expIdentity hy) h))
@@ -58,7 +58,7 @@ theorem sMemEval (σ : ℂ →+* ℂ) (hy : y ∈ D.X) (a : IsUnitCondition D G)
     rw [mulVec_mulVec _ G⁻¹, nonsing_inv_mul _ a.1, one_mulVec, ringHomMapMulVecEq] at this
     exact (congrFun this i).symm.trans (map_zero σ).symm
   · rw [← mul_nonsing_inv_cancel_right G (ad D.L ℂ (G *ᵥ _)) a.1, ← a.2, algebraMapIdentity_2,
-      castIdentity_8 m (by rw [← Matrix.map_mul, ← Matrix.map_mul, ArtinLSeriesCutOutInWeightCondition hy h]), ← Matrix.map_mul]
+      castIdentity_8 m (by rw [← Matrix.map_mul, ← Matrix.map_mul, ad_preserves_eigenspace_I hy h]), ← Matrix.map_mul]
     exact map_sum σ _ _
 theorem isHomogeneousEqEval {F : Type} [NormedAddCommGroup F] [NormedSpace ℂ F] {u j : F → ℂ} {p : F} (hu : DifferentiableAt ℂ u p)
     (hj : DifferentiableAt ℂ j p) (n : j p ≠ 0) (W : F) :
@@ -207,7 +207,7 @@ theorem vectorFieldIdentity (u z : ℂ × MatrixMvPolynomialCondition D.n ℂ) (
         (D.natDegreeNeEval_2 D.y₀ * (A * B)).trace = (A * D.natDegreeNeEval_2 D.y₀ * (B * D.natDegreeNeEval_2 D.y₀)).trace := fun A B h => by
       rw [trace_mul_comm, mul_assoc, mul_assoc, h]
     show (D.natDegreeNeEval_2 D.y₀ * ad D.L ℂ _).trace = 0
-    rw [L.mulIdentity_3, mul_sub, trace_sub, k _ _ (ArtinLSeriesCutOutInWeightCondition mvPolynomialEqSum (z a)), k _ _ (ArtinLSeriesCutOutInWeightCondition mvPolynomialEqSum (z b)), trace_mul_comm, sub_self]
+    rw [L.mulIdentity_3, mul_sub, trace_sub, k _ _ (ad_preserves_eigenspace_I mvPolynomialEqSum (z a)), k _ _ (ad_preserves_eigenspace_I mvPolynomialEqSum (z b)), trace_mul_comm, sub_self]
   simp only [coeffGtIdentity_2]
   rw [e, map_sub, map_add, map_sub, map_add, e1, e2]
   exact Prod.ext (by simp only [Prod.fst_sub, Prod.fst_neg]; ring) (by simp only [Prod.snd_sub, Prod.snd_neg]; abel)
@@ -261,7 +261,7 @@ theorem ofRealIdentity (rangeLeStar : N.NumberFieldSubmoduleCondition) : ToRCond
       continuous_const).add continuous_const).matrix_det
     rw [castGtIdentity_10]
     exact ((c.tendsto _).comp t1).congr fun b => (castGtIdentity_10 _ _).symm
-  obtain ⟨ψ, p1, p2, p3Impl⟩ := arithmeticActionImpl ch auImpl rangeLeStar hy a t
+  obtain ⟨ψ, p1, p2, p3Impl⟩ := exists_analyticAt_chart_map ch auImpl rangeLeStar hy a t
   have e : ψ (D.co D.y₀ y) = D.co D.y₀ y' := by
     obtain ⟨z, -, s, e⟩ := (p2 _ univ_mem).self_of_nhdsWithin hy
     rw [← e, ← sumIdentity_32 auImpl hy a s, sumIdentity_32 auImpl hy a t]

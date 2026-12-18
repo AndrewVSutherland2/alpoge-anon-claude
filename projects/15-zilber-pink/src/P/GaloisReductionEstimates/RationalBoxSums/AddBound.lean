@@ -19,7 +19,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -152,7 +152,7 @@ theorem addBound_95 {h : SubmoduleMaskElimMaskData L} (hI : ValuationSubringDist
   have powersInProof : σ • ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top h.W) = castAddInProof (moveVar σ (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top h.W := by
     rw [isometrySmulLipschitzWithEq, hBj σ (fun ω => Z ω + κ (U ω, Yv ω)) hXLeExp, hTopIdentity_11, locIdentity (W := h.W) σ hBMemW.detLog, hLocGt_2]
   have ofNatCond_2 : γ₁ - radius (castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) * η ≤ (h.surjectiveIffValuation p).b (castAddInProof (moveVar σ (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top h.W) ((h.surjectiveIffValuation p).isUnitIffEval pt') := by
-    have h1 := TendstoOrderLeOfForallPosLeAddTheory.artinLSeriesEq h p σ pt
+    have h1 := TendstoOrderLeOfForallPosLeAddTheory.realizeCentered_equivariant h p σ pt
     have h2 := TendstoOrderLeOfForallPosLeAddTheory.sumCongrEq h p σ ((castAddInProof (fun ω => Z ω + κ (U ω, Yv ω))) ⊞₂ B.top h.W) ((h.surjectiveIffValuation p).isUnitIffEval pt)
     rw [← GaussianGeometry.arithmeticActionLeftMulMatrix] at h1
     rw [← GaussianGeometry.arithmeticActionLeftMulMatrix, ← h1] at h2
@@ -234,4 +234,4 @@ theorem addBound_95 {h : SubmoduleMaskElimMaskData L} (hI : ValuationSubringDist
   rw [hTopIdentity_12] at equationInProof
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

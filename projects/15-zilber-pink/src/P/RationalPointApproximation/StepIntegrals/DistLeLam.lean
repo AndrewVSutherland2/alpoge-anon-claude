@@ -25,7 +25,7 @@ open RadialMetricAction ENNRealIsDenseTheory ShareDistSmulTheory
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} {Γ Δ : Type} {n : ℕ}
 
-theorem submoduleInProof_7.isOpenMemTarget {lam η : ℝ} {T : TowerConstantsImpl W n lam η} {q : ℕ} [NeZero q] {j δ e}
+theorem submoduleInProof_7.isOpenMemTarget {lam η : ℝ} {T : DigitLevelRules W n lam η} {q : ℕ} [NeZero q] {j δ e}
     {yo hAlgebraMapEqRingHom : (MixedSampleSpace → ZMod q) → W.M.F} (h : submoduleInProof_7 T j δ yo) (h' : Eqv hAlgebraMapEqRingHom) {X : MixedSampleSpace → ZMod q}
     (hX : IsUniformLocal X) (hd : dist (yo X) (hAlgebraMapEqRingHom X) ≤ e) : submoduleInProof_7 T j (δ + 2 * e) hAlgebraMapEqRingHom := by
   have d : ∀ X', IsUniformLocal X' → dist (yo X') (hAlgebraMapEqRingHom X') ≤ e := fun X' hX' =>
@@ -75,7 +75,7 @@ theorem submoduleMatrixMulIdentityEq [Fintype Γ] [AddCommGroup Γ] (hp : 7 ≤ 
     simp only [pairVariables, h₁] at h₂ ⊢
     rw [add_right_cancel h₂]
 
-variable {s : Sc} {T : TowerConstantsImpl W n s.lam s.subringMembership} {κ ℓ : ℝ}
+variable {s : Sc} {T : DigitLevelRules W n s.lam s.subringMembership} {κ ℓ : ℝ}
   (ok : SubringLamCondition (p ^ n) s.lam s.subringMembership (2 * s.J⁻¹ ^ 4) κ ℓ) (hp : 7 ≤ p) {j : ℕ} (hj : j < n) {q q' : ℕ}
   [NeZero q] [NeZero q'] (B : Box q q') (sz : PairFilterLogUpdateCommData s (p ^ n) q q')
 include ok hj

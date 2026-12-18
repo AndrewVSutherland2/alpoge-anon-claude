@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 namespace arithmeticInProof_193
 open Polynomial IntermediateField
@@ -76,7 +76,7 @@ theorem tIdentity_45 (t : L) (ht : Transcendental k t) (htop : k⟮t⟯ = ⊤) :
 end arithmeticInProof_193
 
 namespace arithmeticInProof_193
-open Polynomial IntermediateField Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Polynomial IntermediateField Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 variable {k L : Type} [Field k] [Field L] [Algebra k L]
 
@@ -160,7 +160,7 @@ theorem aevalEqOne_17 {u : Valuation L Γ} (hk : ∀ c : k, u (algebraMap k L c)
 end arithmeticInProof_193
 
 namespace arithmeticInProof_193
-open Polynomial IntermediateField Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Polynomial IntermediateField Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 variable {k L : Type} [Field k] [Field L] [Algebra k L]
 
@@ -260,7 +260,7 @@ theorem valuationEqIdeal {z : L} (hz : Transcendental k z) (htop : k⟮z⟯ = �
 end arithmeticInProof_193
 
 namespace arithmeticInProof_193
-open Polynomial IntermediateField Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Polynomial IntermediateField Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 variable {k L : Type} [Field k] [Field L] [Algebra k L]
 

@@ -184,7 +184,7 @@ theorem rangeIoiLePow (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ 
   have hCardIdentity_28 : N'.card = k := by
     rw [hAddIdentity_18, Finset.card_image_of_injective _ hinjImpl]
     simp
-  have supportCoeff_38 := inrZMOD (w.sys P naturalInProof_35) j b N' w.fueterPolyaConjectureStatement (by linarith only [hT]) (hn P errInProof_14) hcard hb hMatrixBound_2
+  have supportCoeff_38 := inrZMOD (w.sys P naturalInProof_35) j b N' w.window_spec (by linarith only [hT]) (hn P errInProof_14) hcard hb hMatrixBound_2
     (fun α m μ h => ⟨(hsupp α m μ h).1, lt_of_lt_of_le (hsupp α m μ h).2 (realInProof_4 P errInProof_14)⟩) hint
     (by simp [hAddIdentity_18]) (by rw [hCardIdentity_28]; exact hk) (by rw [hCardIdentity_28]; exact hMatrixBound) hlo hlh hhi optionInProof_2 idealSpan_49.1
   obtain ⟨hcong, hnorm, hPolynomialMembership, -⟩ := supportCoeff_38
@@ -270,8 +270,8 @@ theorem rangeIoiLePow (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ 
     rfl
   have hPosLog : ∀ α m μ, b α m μ ≠ 0 → 1 < μ ∧ μ < ((P : ℕ) : ℝ) :=
     fun α m μ h => ⟨(hsupp α m μ h).1, lt_of_lt_of_le (hsupp α m μ h).2 (realInProof_4 P errInProof_14)⟩
-  have hNS := (rangeIoiIdentity (p := (P : ℕ)) w.fueterPolyaConjectureStatement b hb hPosLog).1
-  have hBallMembership_3 := rangeEqRangeIoi (p := (P : ℕ)) w.fueterPolyaConjectureStatement (b none) (b (some (.inr j))) (hb _) (hb _)
+  have hNS := (rangeIoiIdentity (p := (P : ℕ)) w.window_spec b hb hPosLog).1
+  have hBallMembership_3 := rangeEqRangeIoi (p := (P : ℕ)) w.window_spec (b none) (b (some (.inr j))) (hb _) (hb _)
     (hPosLog none) (hPosLog _)
   have hErrBound : 0 ≤ matrixCard_3 matrixInProof_20 T matrixInProof_981 (Fintype.card (Option (σ₀ ⊕ σ₁))) k := by
     unfold matrixCard_3 binEntropyBound

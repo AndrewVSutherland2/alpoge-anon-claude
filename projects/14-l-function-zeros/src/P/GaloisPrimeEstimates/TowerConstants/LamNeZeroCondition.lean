@@ -8,7 +8,7 @@ public import P.GaloisPrimeEstimates.TentProfiles.LamNeZeroCondition
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 def LamNeZeroCondition (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : Prop :=
@@ -20,4 +20,4 @@ def LamNeZeroCondition (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : P
     w.SrcCompatAevalIffTgtData ω S n (fun (_ : Nat.Primes) (_ : Unit) => ZeroFreeHalfPlane.pairIdentity_3 (ZeroFreeHalfPlane.minLam k lam) (1 / (2 * B)) N) β
       (fun _ => q) (N * lam * z * Ls ^ c) (10 * N / S)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

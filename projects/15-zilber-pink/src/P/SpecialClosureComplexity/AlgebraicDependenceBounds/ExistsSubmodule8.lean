@@ -1,7 +1,7 @@
 import P.SpecialClosureComplexity.AlgebraicDependenceBounds.AbsNonnegMono
 import P.SpecialClosureComplexity.AlgebraicDependenceBounds.ToMeasurablePiFinSuccAbove
 import P.SpecialClosureComplexity.AlgebraicDependenceBounds.BallHasDerivAt
-import P.SpecialClosureComplexity.AlgebraicDependenceBounds.IsWeightedHomogeneousIsWeightedHomogeneousMonomial
+import P.SpecialClosureComplexity.AlgebraicDependenceBounds.EvalAlongWeightedLine
 import P.SpecialClosureComplexity.AlgebraicDependenceBounds.MemRestrictTotalDegreeSpanMulSpan
 import P.SpecialClosureComplexity.AlgebraicDependenceBounds.TailApplyTail
 import P.SpecialClosureComplexity.AlgebraicDependenceBounds.OptionEquivLeftSingleZero
@@ -11,7 +11,7 @@ set_option linter.all false
 noncomputable section
 namespace PureShimura.W
 theorem logGt_14 (e : ℕ) : PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : MvPolynomialVolumeCondition_2 => h e) (e * logInProof_119) := fun p S C => evalLeExp_2 e p S C p.totalDegree le_rfl
-theorem submoduleBound_115 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {e : ℕ} (_ : e ≤ submoduleInProof_30) : ∃ c : ℝ, |c| ≤ PureShimuraBounds.A 1 submoduleInProof_30 ∧ PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : MvPolynomialVolumeCondition_2 => h e) c := ⟨_, by
+theorem submoduleBound_115 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {e : ℕ} (_ : e ≤ submoduleInProof_30) : ∃ c : ℝ, |c| ≤ PureShimuraBounds.A 1 submoduleInProof_30 ∧ PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : MvPolynomialVolumeCondition_2 => h e) c := ⟨_, by
   have : 0 ≤ logInProof_119 ∧ logInProof_119 ≤ (12 : ℕ) := by
     rw [logInProof_119]; exact ⟨by positivity, by push_cast; linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < 12 by norm_num)]⟩
   rw [abs_of_nonneg (mul_nonneg e.cast_nonneg this.1)]
@@ -98,7 +98,7 @@ theorem powGt_64 (e : ℕ) : PureShimuraBounds.ContainsSpecialLinearCardConditio
       rw [sq]
       exact mul_le_mul (by linarith) (by exact_mod_cast w2Impl (2 * (δ + 1)) (by nlinarith)) (by positivity) (by linarith))
   exact ⟨d, mulLePow, ConsInjectiveIffLinearIndependentTheory.mono valuationIdentity_8 r1, dimBound_4 valueEqZero_18 r2⟩
-theorem leTransAeval {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {e : ℕ} (_ : e ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 5 submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : MvPolynomialCardCondition => h e) c := ⟨_, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, powGt_64 e⟩
+theorem leTransAeval {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {e : ℕ} (_ : e ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 5 submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : MvPolynomialCardCondition => h e) c := ⟨_, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, powGt_64 e⟩
 end PureShimura.W.LtPowSelfAddOneLeExpTheory
 namespace PureShimura.W.CardMulLeLeDivIffMulLeTheory
 open MvPolynomial Matrix Pointwise
@@ -134,7 +134,7 @@ theorem addGt_184 (e : ℕ) : PureShimuraBounds.ContainsSpecialLinearCardConditi
   refine finrankEqSubmodule (pullMembership t) ?_ subgroupInProof_2
   calc _ ≤ (Q + 2) * ((Q + 2) ^ e * ((Q + 2) * ((Q + 2) ^ (e + 1) * (Q + 2) ^ (e + 1)))) := by gcongr <;> omega
     _ = _ := by ring
-theorem existsSubmodule_9 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {e : ℕ} (_ : e ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 3 submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : LamCondition_14 => h e) c := ⟨_, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, addGt_184 e⟩
+theorem existsSubmodule_9 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {e : ℕ} (_ : e ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 3 submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : LamCondition_14 => h e) c := ⟨_, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, addGt_184 e⟩
 end PureShimura.W.CardMulLeLeDivIffMulLeTheory
 namespace PureShimura.W.EqZeroOfDvdOfEvalExpandEvalTheory
 open MvPolynomial MeasureTheory MonicScaleRootsIffCoeffScaleRootsTheory
@@ -213,7 +213,7 @@ theorem htAlgebraicIndependentGt (aut : SiegelModularVarieties.F.SubfieldCountab
   rw [mul_comm |c| (_ : ℕ), Real.exp_nat_mul] at h6Impl
   calc _ ≤ Real.exp |c| ^ (d * (k * N)) * ((Real.exp B ^ N) ^ d * n ^ d) * ‖x‖ ^ (d * (k * N)) := by gcongr
     _ = _ := by rw [Real.exp_add, mul_comm |c|, Real.exp_nat_mul]; ring
-theorem submoduleBound_64 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (aut : SiegelModularVarieties.F.SubfieldCountableCondition) (tb : MvPolynomialVolumeCondition) {e : ℕ} (l : e ≤ submoduleInProof_30) : ∃ c : ℝ, |c| ≤ PureShimuraBounds.A 1 submoduleInProof_30 ∧ PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : InvariantKernel.AlgebraicIndependentUnivCondition => h e) c :=
+theorem submoduleBound_64 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (aut : SiegelModularVarieties.F.SubfieldCountableCondition) (tb : MvPolynomialVolumeCondition) {e : ℕ} (l : e ≤ submoduleInProof_30) : ∃ c : ℝ, |c| ≤ PureShimuraBounds.A 1 submoduleInProof_30 ∧ PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : InvariantKernel.AlgebraicIndependentUnivCondition => h e) c :=
   let ⟨c, a, b⟩ := submoduleBound_115 factorialBoundIdentity l; ⟨_, (abs_abs c).trans_le a, htAlgebraicIndependentGt aut tb e b⟩
 end PureShimura.W.EqZeroOfDvdOfEvalExpandEvalTheory
 namespace PureShimura.W.EqZeroOfDvdOfEvalOfRealLeOneTheory
@@ -264,6 +264,6 @@ theorem addGt_143 (tb : MvPolynomialVolumeCondition) {c : ℝ} (hc : PureShimura
     _ q.natDegree hG hc' (fun s hs => h4 _ (h3 s hs)) h0 h1.symm
   rw [map_div₀]
   exact logBound_20 _ _ _ _ _ _ z2Impl (Nat.cast_nonneg _) isAlgebraicIff (by exact_mod_cast e3Impl) h2
-theorem existsSubmodule_11 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (tb : MvPolynomialVolumeCondition) {e : ℕ} (_ : e ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 3 submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : NumberFieldFinrankCondition_71 => h e) c :=
+theorem existsSubmodule_11 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (tb : MvPolynomialVolumeCondition) {e : ℕ} (_ : e ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 3 submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : NumberFieldFinrankCondition_71 => h e) c :=
   ⟨_, by rw [show ⌈|(1280 : ℝ)|⌉₊ = 1280 by norm_num]; exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, addGt_143 tb ballHasDerivAtGt e⟩
 end PureShimura.W.EqZeroOfDvdOfEvalOfRealLeOneTheory

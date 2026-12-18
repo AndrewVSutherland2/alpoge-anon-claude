@@ -60,10 +60,10 @@ private lemma isClopenValuationCondition (hC : PrimeDepCondition_2) (hE : NullCo
     exact ⟨β * (Q.R.K x.aevalIdentity_17 y.aevalIdentity_17)⁻¹, NullCondition.trans' hC (NullCondition.inv' hC hy) hβ⟩
 
 private lemma notClosedUniv (hW : ForAllDataGenCondition) (hF : IsDiagCardCondition) (Q : SchemeBranchSmoothCurveIntegralData k (d + 2)) (u : ValuationCondition k (d + 2)) (v : Fin k) :
-    ¬ClosedImpl (Q.ε u) .univ v := by
+    ¬HasTrivialCocyclePower (Q.ε u) .univ v := by
   intro hvImpl
   have hEdgesIdentity : IsDiagUnivCondition (Q.ε u) := (Q.edges u).1
-  have hallImpl : ∀ w, ClosedImpl (Q.ε u) .univ w := by
+  have hallImpl : ∀ w, HasTrivialCocyclePower (Q.ε u) .univ w := by
     intro w
     obtain ⟨m, hm⟩ := hEdgesIdentity.2 v w
     obtain ⟨n, hn, hn1⟩ := hvImpl
@@ -82,7 +82,7 @@ private lemma notClosedUniv (hW : ForAllDataGenCondition) (hF : IsDiagCardCondit
     have : Nonempty (Quot fun v w => subalgebraMatrixInl (Q.ε u) v (cardLeAdd (Finset.univ : Finset (Fin (d + 2)))) = w) :=
       ⟨Quot.mk _ ⟨0, Q.pos⟩⟩
     exact Nat.card_pos
-  have hk := Q.genusImpl
+  have hk := Q.sheets_le_branch_points
   simp only [Finset.card_univ, Fintype.card_fin] at h
   omega
 

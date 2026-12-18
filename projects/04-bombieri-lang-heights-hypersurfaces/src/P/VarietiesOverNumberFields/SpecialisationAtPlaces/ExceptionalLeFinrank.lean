@@ -4,7 +4,7 @@ public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.Specialises
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LangErrCondition
+namespace Arithmetic.CompleteVarieties.HeightLePlaceSum
 open AbcStatement MvPolynomial NumberField Module Height Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives
 
 private def indepInProof_34 (P : Pair) (T : Fin P.n → Fin (P.M + 1)) (h : AlgebraicIndependent ℚ (P.x ∘ T)) : FieldCharZeroCharZeroQuotData where
@@ -44,7 +44,7 @@ private theorem valueEqZero_2 {K F : Type} [Field K] [Field F] (z : PointImpl K 
   simp only [PointImpl.val, zero_mem, ↓reduceDIte]
   exact map_zero z.φ
 theorem exceptionalLeFinrank {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : SizeCalculus.ModelCondition G)
-    (hH : LangImpl.PairAlgebraicIndependentCondition_2 G) {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)} {σ : Fin (P.n + 1) → P.K}
+    (hH : PairHeightBounds.PairAlgebraicIndependentCondition_2 G) {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)} {σ : Fin (P.n + 1) → P.K}
     (hP : AlgebraicIndependentAlgOfSize g P T) (hσ : ∀ l, AlgOfSize g (P.x ∘ T) (σ l)) (h0 : σ 0 ≠ 0)
     (hind : AlgebraicIndependent ℚ fun l : Fin P.n => σ l.succ / σ 0)
     {F : Type} [Field F] [NumberField F] (z : PointImpl P.K F) (hz : AlgOfSizeCondition (G^[8] g) (P.x ∘ T) z) :
@@ -112,4 +112,4 @@ theorem exceptionalLeFinrank {G : ℕ → ℕ} (hG : ValuationCondition G) (hS :
     _ ≤ G^[8] g * (finrank ℚ F + logHeight (z.val ∘ σ)) :=
       mul_le_mul hC (add_le_add le_rfl key) (by positivity) (by positivity)
 
-end Arithmetic.CompleteVarieties.LangErrCondition
+end Arithmetic.CompleteVarieties.HeightLePlaceSum

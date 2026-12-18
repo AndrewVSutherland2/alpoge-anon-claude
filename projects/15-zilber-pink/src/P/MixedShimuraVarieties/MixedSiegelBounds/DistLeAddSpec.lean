@@ -129,17 +129,17 @@ theorem subfieldInProof_3.zModIff (h : D.subfieldInProof_3 K 𝒰 p q) {V : Set 
 theorem subfieldInProof_3.transitionMapImpl (h : D.subfieldInProof_3 K 𝒰 p q) {E : Subfield ℂ} (hE : E ≤ K) : D.subfieldInProof_3 E 𝒰 p q :=
   ⟨h.1, fun f hf => h.2 f (closedClosedSubset _ hE hf)⟩
 abbrev Spec (D : distLeAdd g r M 𝔲) : Prop := F.Spec (detEqUniv g r) D.θ D.subMembershipSubalgebra D.aevalIdentity_2 D.EncArrTopEncData (ex (1 / (2 * M ^ 2)))
-abbrev zilberPinkConjectureEqToL (D : distLeAdd g r M 𝔲) (W : Set (Pt (g + r))) : ℕ := F.dim (detEqUniv g r) D.isHomogeneousIdentity W
+abbrev algDim (D : distLeAdd g r M 𝔲) (W : Set (Pt (g + r))) : ℕ := F.dim (detEqUniv g r) D.isHomogeneousIdentity W
 def AlgImpl (D : distLeAdd g r M 𝔲) : Prop := D.Spec ∧ ∀ 𝔥 T, IntegralIdentityLogCondition 𝔥 T → detNeAlgebraMap g 𝔲 ≤ 𝔥 →
   F.dim (detEqUniv g r) D.isHomogeneousIdentity (fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T)) + Module.finrank ℚ 𝔲 = minpolyIdentity 𝔥 T
 theorem dimIdentity_4 (G : DomIntegralIdentityFinFaceData) (hs : D.Spec) (K : Subfield ℂ) [hK : IsAlgClosed K] {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
-    D.aevalIdentitySubfield (D.detLog K T) = D.zilberPinkConjectureEqToL (D.aevalIdentity_2 T) - D.zilberPinkConjectureEqToL (D.detLog K T) :=
+    D.aevalIdentitySubfield (D.detLog K T) = D.algDim (D.aevalIdentity_2 T) - D.algDim (D.detLog K T) :=
   ((G.f.subIff_5 _ _ _ D.θ D.𝒯 _ _ _ _ D.model hs).2.1 K hK T hT).2 _ (aMemDetLog _ _ hT) subset_rfl
 theorem aevalIdentityEqMinpolyIdentity (l : submoduleFrame) (ha : D.AlgImpl) {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) :
-    D.zilberPinkConjectureEqToL (D.aevalIdentity_2 T) + Module.finrank ℚ 𝔲 = minpolyIdentity (lieInProof_2 𝔲 T) T :=
+    D.algDim (D.aevalIdentity_2 T) + Module.finrank ℚ 𝔲 = minpolyIdentity (lieInProof_2 𝔲 T) T :=
   ha.2 _ T (((l.extInProof_3 g r).2.2 T hT).2.2.2.2.2 𝔲 D.symm).1 le_sup_right
 theorem noeth (G : DomIntegralIdentityFinFaceData) (D : distLeAdd g r M 𝔲) : F.EmptyClosedUnionDimData (detEqUniv g r) D.isHomogeneousIdentity := (G.f.coeffX_2 _ _ _ D.θ D.𝒯 D.model).1
-theorem submoduleMatrixNoethLe (G : DomIntegralIdentityFinFaceData) (D : distLeAdd g r M 𝔲) {W W' : Set (Pt (g + r))} (h : W ⊆ W') : D.zilberPinkConjectureEqToL W ≤ D.zilberPinkConjectureEqToL W' :=
+theorem submoduleMatrixNoethLe (G : DomIntegralIdentityFinFaceData) (D : distLeAdd g r M 𝔲) {W W' : Set (Pt (g + r))} (h : W ⊆ W') : D.algDim W ≤ D.algDim W' :=
   (G.f.submoduleMatrix_13 _ _ _ (D.noeth G)).2.2.2.1 W W' h
 theorem closedAlgebraicNumbers (G : DomIntegralIdentityFinFaceData) (hs : D.Spec) {S : Set (Pt (g + r))} (h : D.subMembershipSubalgebra S) :
     F.ClosedImpl (detEqUniv g r) (F.mvPolynomialIsHomogeneous_3 D.θ F.AlgebraicNumbersImpl) S :=

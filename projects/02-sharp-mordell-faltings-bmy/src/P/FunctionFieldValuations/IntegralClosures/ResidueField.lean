@@ -37,7 +37,7 @@ theorem existsRatPolynomialIdentity (T : ν.ContinuousOnClosedBallCondition) : �
 variable {d : Derivation K L L} {C : Dv K L}
 
 theorem appIdentity_2 (T : ν.ContinuousOnClosedBallCondition) (hd : d ≠ 0) (hC : ValuationSubringValuationIdentity d C) (hU : HermiteCondition W U) (s : ∀ x, ¬ MatrixAlgCondition K U x) :
-    ∃ l, GeneralPositionImpl ν d C (detLog W f U) l := by
+    ∃ l, IsLocalGenerator ν d C (detLog W f U) l := by
   rcases U.mem_or_inv_mem f with hr | hr
   · obtain ⟨b, z, a, G, h, c, e⟩ := iciBound ν T hU (s _) hr
     exact ⟨_, e ▸ generalPositionDetLog ν c T hd hC⟩
@@ -70,7 +70,7 @@ theorem degreeIdentity_18 (T : ν.ContinuousOnClosedBallCondition) (hd : d ≠ 0
     · exact ⟨0, 0, fun i => (hV i).elim⟩
   choose δ E hE using this
   have g (U) (hU : HermiteCondition W U) (s) := Classical.epsilon_spec (appIdentity_2 ν T hd hC hU s)
-  refine ⟨⟨fun O => Classical.epsilon (fun l => GeneralPositionImpl ν d C O l) / d f, _,
+  refine ⟨⟨fun O => Classical.epsilon (fun l => IsLocalGenerator ν d C O l) / d f, _,
     fun V => E V + ∑ b ∈ ν.N, residueFieldInProof V b + ∑ j, residueFieldInProof V (ν.logLeLogHeight j),
     fun b hb => (g _ (basicRat b) (notBasicRat b)).mvPolynomialIdentity ν hd hb rfl, fun P => ?_, fun b hb => ?_⟩,
     rfl, fun V hV => ?_⟩

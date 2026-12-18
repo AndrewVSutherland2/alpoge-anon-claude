@@ -96,8 +96,8 @@ theorem mvPolynomialIdentity (H : MvPolynomialEvalCondition_2) {Z : submonoidInP
     simp only [powBoundInProof, a, hvImpl, mvPolynomialEqAeval H.toMatrixConditionSubmonoidSingleData (Z.pos _), integral_const]
 theorem rangeEqIdeal (H : BinaryPolynomialSourceConditionSub) {Z₀ Z : submonoidInProof_2 n} (K₀ : ModelInProof G Z₀) (K : ModelInProof G Z) (Φ : Z₀.M ≃ₜ Z.M) (d : ChartAtSubmonoidCondition Φ) (c : ArithmeticAbelianHeightsCondition_10 Φ) :
     K₀.μ.real Set.univ = K.μ.real Set.univ := by
-  obtain ⟨e, he, -⟩ := H.BinaryPolynomialImpl n V G Z K Z₀ K₀ Φ d
-  obtain ⟨e', heImpl, -⟩ := H.BinaryPolynomialImpl n V G Z₀ K₀ Z K Φ.symm ((H.colIdentityMemValuationSubring n Z₀ Z Φ).1 d).1
+  obtain ⟨e, he, -⟩ := H.exists_isometric_pullback n V G Z K Z₀ K₀ Φ d
+  obtain ⟨e', heImpl, -⟩ := H.exists_isometric_pullback n V G Z₀ K₀ Z K Φ.symm ((H.colIdentityMemValuationSubring n Z₀ Z Φ).1 d).1
   obtain ⟨v, v1, v2, v3⟩ := mvPolynomialIdentity H.toMvPolynomialEvalCondition_2 K
   obtain ⟨v₀, w1Impl, -, submoduleExpSym⟩ := mvPolynomialIdentity H.toMvPolynomialEvalCondition_2 K₀
   obtain ⟨k, hk⟩ := nz H.toMvPolynomialEvalCondition_2.toMatrixConditionSubmonoidSingleData G

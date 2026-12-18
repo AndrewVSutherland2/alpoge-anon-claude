@@ -1,6 +1,6 @@
 import P.MixedShimuraVarieties.MixedShimuraBounds.SubmoduleCompletionExplicitCondition
 import P.MixedShimuraVarieties.MixedShimuraData.SubgroupZModSpanIdentityDerivation
-import P.PureShimuraVarieties.HermitianSymmetricDomains.ScalarColumnImage
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
 import P.PureShimuraVarieties.SiegelSets.SeminormedAddGroupFrequently
 import P.PureShimuraBounds.ComplexityPropagation.TocAnd
 import P.PureShimuraBounds.CanonicalModels.ArithmeticAction
@@ -95,7 +95,7 @@ theorem sMemEval (constantCoeffEqAdd : MatrixRankCondition) (nm : ExplicitInequa
   rw [← w, show 29 = 9 + 20 from rfl, Function.iterate_add_apply]
   exact evalDistinct g nm (dimBound_3 sh (u (by decide))) (dimBound_3 sd (u (Nat.zero_le _))) (fun i j => AckLeAckLtAckRightTheory.subringMono (q i j) (u (by decide)))
     (K.integralBound (monoMvPolynomial g sd.1) 20) m
-theorem subMembershipAddBound (lv : PureShimura.F.CanonicalHeightsImpl) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (constantCoeffEqAdd : MatrixRankCondition) (nm : ExplicitInequalitiesImpl F S) (re : PureShimuraBounds.SubmoduleIsHomogeneousCondition F) (sub : ComplexityBounds.MatrixSubmoduleCondition_4 F) (differentiableOnGtEval : SiegelSetBounds.IntermediateFieldCountableCondition F) :
+theorem subMembershipAddBound (lv : PureShimura.F.MemCongruenceSubgroupIff) (addBound_3 : PureShimura.F.LieSubmoduleCondition) (mulVecLinArithmeticAction : PureShimura.F.SymplecticGroupSubDepCondition) (constantCoeffEqAdd : MatrixRankCondition) (nm : ExplicitInequalitiesImpl F S) (re : PureShimuraBounds.SubmoduleIsHomogeneousCondition F) (sub : ComplexityBounds.MatrixSubmoduleCondition_4 F) (differentiableOnGtEval : SiegelSetBounds.IntermediateFieldCountableCondition F) :
     PolynomialValuationCondition F^[33] S := fun D R sd U y a ⟨n, hn, d⟩ => by
   have u {i j} (l : i ≤ j) : F^[i] R ≤ F^[j] R := (monoMvPolynomial g sd.1).up l
   obtain ⟨γ, hγ, q⟩ := (re D R sd).1 y a.1

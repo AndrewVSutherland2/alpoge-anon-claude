@@ -90,7 +90,7 @@ lemma add {J : Type} [Fintype J] {f : J → (ι → submoduleInProof_6 l) → su
 
 lemma eq {J : Type} [Fintype J] (a b : J → ι) :
     GateCondition D j (card J * 2 ^ l) fun x : ι → submoduleInProof_6 l => adjoinEqTop (∀ c, x (a c) = x (b c)) := by
-  refine ⟨?_, fun x => ⟨(SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio, (oneBound_3 _).trans (one_le_pow₀ one_le_two)⟩⟩
+  refine ⟨?_, fun x => ⟨(SignTypeExactsCondition.adjoinEqTop _).epImpl, (oneBound_3 _).trans (one_le_pow₀ one_le_two)⟩⟩
   refine submoduleInProof_40 (submoduleInProof_27 (submoduleGt fun c => submoduleGt fun p : zMod l => submoduleGt_2 (CompCondition.existsArithmeticAbelianHeights (a c, p)) (CompCondition.existsArithmeticAbelianHeights (b c, p))
     (CompCondition.existsArithmeticAbelianHeights (a c, p)) fun u v _ => u = v) (by simp)) fun x => propextExactsEq ?_
   simp only [funext_iff]

@@ -489,7 +489,7 @@ theorem gIdentity_46 (L : LieLattice n) (𝔥 : adjoinFiniteDimensional n ℚ_[l
     exact C.injective_subtype.comp boundedDegreeMvPolynomial_6.equivFun.symm.injective
   obtain ⟨subfieldInProof, hSubfieldExistsAntilipschitzWith, aevalPderiv_5⟩ := β.exists_antilipschitzWith βi
   set B := ∑ i, ‖(boundedDegreeMvPolynomial_6 i : MatrixMvPolynomialCondition n ℚ_[l])‖
-  have constantZeroImpl : 0 ≤ B := Finset.sum_nonneg fun _ _ => norm_nonneg _
+  have argumentInProof_141 : 0 ≤ B := Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hBBound_13 : ∀ t : Fin d → ℚ_[l], ‖t‖ ≤ 1 → ‖β t‖ ≤ B := fun t ht => by
     have e : β t = ∑ i, t i • (boundedDegreeMvPolynomial_6 i : MatrixMvPolynomialCondition n ℚ_[l]) := by
       show ((boundedDegreeMvPolynomial_6.equivFun.symm t : C) : MatrixMvPolynomialCondition n ℚ_[l]) = _
@@ -497,7 +497,7 @@ theorem gIdentity_46 (L : LieLattice n) (𝔥 : adjoinFiniteDimensional n ℚ_[l
       simp only [Submodule.coe_smul]
       try rfl
     rw [e]
-    refine norm_sum_le_of_forall_le_of_nonneg constantZeroImpl fun i _ => ?_
+    refine norm_sum_le_of_forall_le_of_nonneg argumentInProof_141 fun i _ => ?_
     rw [norm_smul]
     exact (mul_le_of_le_one_left (norm_nonneg _) ((norm_le_pi_norm t i).trans ht)).trans
       (Finset.single_le_sum (f := fun j => ‖(boundedDegreeMvPolynomial_6 j : MatrixMvPolynomialCondition n ℚ_[l])‖) (fun j _ => norm_nonneg _) (Finset.mem_univ i))

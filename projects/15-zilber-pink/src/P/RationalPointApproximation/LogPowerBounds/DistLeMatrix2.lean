@@ -51,7 +51,7 @@ theorem distLeMatrix_2 (w : PairMemDomUpperData) {P : Nat.Primes} {k : ℕ} (hk 
   set c := w.core P
   set D := w.digits P
   set F : ℝ → ℝ≥0 := aevalEqRange P f with hArgIdentity
-  have hIooIdentity : ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) = Set.Ioo 1 ((P : ℕ) : ℝ) := w.fueterPolyaConjectureStatement.1 P
+  have hIooIdentity : ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) = Set.Ioo 1 ((P : ℕ) : ℝ) := w.window_spec.1 P
   have hAlgebraMapNeZero : (0 : ℝ) < l := by linarith
   have hToNNRealEqCoeToNNReal_5 : ((l.toNNReal : ℝ≥0) : ℝ) = l := Real.coe_toNNReal _ hAlgebraMapNeZero.le
   have hIntermediateFieldIdentity_3 : ∀ μ, F μ ≤ f μ := fun μ => Set.indicator_le_self _ _ μ

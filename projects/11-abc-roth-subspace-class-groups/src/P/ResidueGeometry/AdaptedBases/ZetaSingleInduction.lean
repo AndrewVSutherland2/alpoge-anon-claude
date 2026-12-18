@@ -45,9 +45,9 @@ private theorem submoduleSubfieldMemSubring_2 {l l' : ℕ} (ne : l ≠ l') : bas
 private theorem isComplSpan_2 (w : ZMod (p ^ (m + 1))) :
     IsCompl (.span _ {basisVec 0 + w • basisVec 1} : subringInProof_5 p m) (hyp 1 0) := by
   obtain ⟨g, zero, off, -⟩ := addIdentity_117 (1 : stableGLModPow p m) w
-  have statement_eq_proof_type : hyp g 0 = hyp 1 0 := congrArg (Submodule.span _) (Set.image_congr off)
+  have argumentInProof_159 : hyp g 0 = hyp 1 0 := congrArg (Submodule.span _) (Set.image_congr off)
   have := isComplSpan g 0
-  rwa [zero, statement_eq_proof_type] at this
+  rwa [zero, argumentInProof_159] at this
 end Plane
 
 namespace CardSubMembershipCondition
@@ -119,7 +119,7 @@ theorem cellIff : ∃ C, d.ZIdentityComapBoundClipData C := by
   obtain ⟨C, coord, comapBound⟩ := d.specIdentity_2.cellIff
   let π : (σ × Bool → ℝ) → subringInProof σ := fun x β => (x (β, false), x (β, true))
   have measurableGtENNReal : Measurable π := by fun_prop
-  refine ⟨C.comapSubmodule π measurableGtENNReal, fun β a => ?_, fun β a => (coord (β, false) a).2, fun β a => ?_,
+  refine ⟨C.map π measurableGtENNReal, fun β a => ?_, fun β a => (coord (β, false) a).2, fun β a => ?_,
     fun β a => (coord (β, true) a).2, fun S hS E hE => comapBound S (fun ⟨β, b⟩ => ?_) _ (measurableGtENNReal hE)⟩
   · exact d.prodIdentityEqSpan_2 β ▸ (coord (β, false) a).1
   · exact d.spanIdentity_116 β ▸ (coord (β, true) a).1

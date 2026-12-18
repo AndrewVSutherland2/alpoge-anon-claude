@@ -31,14 +31,14 @@ theorem submoduleIdentity_47 {U : CoeffConstantZeroCondition n} (h : ComplexityB
       (Set.mem_range_self (f := fun t : {x // x ∈ U ∧ ComplexityBounds.submoduleInProof_32 R x} => comapIdentity (isAdicCompleteIdeal t.1)) ⟨x, a⟩)) (h hx)
   · rintro _ ⟨t, rfl⟩
     exact ⟨_, Submodule.subset_span ⟨_, t.2.1, rfl⟩, rfl⟩
-theorem ncardBound_2 {β : Type} [LstSubgroupCondition ℂ β] {S : Unit × β → Prop} (b : ContainsSpecialLinearImpl R) (c : contDiffAtEqFderiv ℂ β ≤ R) (h : ElimCardValuationSubringCondition R S) {x} (hx : S ((), x)) :
+theorem ncardBound_2 {β : Type} [LstSubgroupCondition ℂ β] {S : Unit × β → Prop} (b : IsLarge R) (c : contDiffAtEqFderiv ℂ β ≤ R) (h : ElimCardValuationSubringCondition R S) {x} (hx : S ((), x)) :
     ∃ y, S ((), y) ∧ MvPolynomialMatrixCondition ℂ (A 3 R) y :=
   have z : ∀ R, contDiffAtEqFderiv ℂ Unit ≤ R := fun _ => Fintype.card_empty.trans_le (Nat.zero_le _)
   let ⟨y, p, q⟩ := (ForAllDataInProof.intermediateFieldInProof_10 Unit β R b (z _) c _ h () () x hx).1
   ⟨y, p, fun j => subringMono (ForAllDataInProof.algebraicIndependentAlgebraic_2.1 Unit β _ (ValInvImpTheory.factorialBound b) (z _) (ValInvImpTheory.powIdentity_2 c) () y (fun j => j.elim) q j) ValInvImpTheory.addIdentity_4.le⟩
 set_option synthInstance.maxSize 99999 in
 set_option synthInstance.maxHeartbeats 300000 in
-theorem valueEqZero_838 (b : ContainsSpecialLinearImpl R) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l) (L : LieLattice n) (h1 : MatrixDerivationCondition H.L R) (h2 : MatrixDerivationCondition L R) (hvImpl : ∀ t, ComplexityBounds.submoduleInProof_32 R (v t)) :
+theorem valueEqZero_838 (b : IsLarge R) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l) (L : LieLattice n) (h1 : MatrixDerivationCondition H.L R) (h2 : MatrixDerivationCondition L R) (hvImpl : ∀ t, ComplexityBounds.submoduleInProof_32 R (v t)) :
     contDiffAtEqFderiv ℂ (FlipCondition n ℂ) ≤ A 30 R ∧ ElimCardValuationSubringCondition (A 30 R) fun p : Unit × FlipCondition n ℂ => p.2.det ≠ 0 ∧
       (∀ x, p.2 * ad H.L ℂ x = ad L ℂ (p.2 *ᵥ x) * p.2) ∧
       ∀ x : MatrixMvPolynomialCondition n ℂ, (∀ i, H.wt i ≠ 0 → x i = 0) → ∀ φ : MatrixMvPolynomialCondition n ℂ, (∀ t, φ ⬝ᵥ v t = 0) → φ ⬝ᵥ p.2 *ᵥ x = 0 := by

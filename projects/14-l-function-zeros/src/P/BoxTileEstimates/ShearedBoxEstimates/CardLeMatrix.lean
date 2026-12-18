@@ -139,7 +139,7 @@ theorem cardLeMatrix_16 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (e : Injecti
       simp [f, InjectiveElimCondition.up, InjectiveElimCondition.lo]
   have hMap_3 : IsUniformLocal fun o => ((fun π => E (e.up π) o), (fun π => E (e.lo π) o), (fun i => E (e (Sum.inr i)) o)) :=
     hE.comp (uniqueApplySymmApply (Equiv.ofBijective f hfb))
-  have key := IdleNotMemNilTheory.cardLeMatrix_15 (w.sys P naturalInProof_35) w.fueterPolyaConjectureStatement (n := n) (a := fun π => st (e.up π))
+  have key := IdleNotMemNilTheory.cardLeMatrix_15 (w.sys P naturalInProof_35) w.window_spec (n := n) (a := fun π => st (e.up π))
     (c := fun π => st (e.lo π)) (d := fun i => st (e (Sum.inr i))) (fun π => hst _) (fun π => hst _)
     (fun i => hst _) (fun π m μ _ => ⟨(onePoint_33 π m μ).1, (onePoint_33 π m μ).2.1⟩) (fun π m μ => (onePoint_33 π m μ).2.2.1)
     (fun i m μ => hle _ m μ)
@@ -154,7 +154,7 @@ theorem cardLeMatrix_16 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (e : Injecti
       obtain ⟨u, -, rfl⟩ := hvImpl
       exact hz u) _ hZModEqBy_14 hz₀ _ hsN hhs
   have hg : ∀ α, cardEqT (P : ℕ) n (st α) (st α) = rangeIoi n (st α) (st α) :=
-    fun α => coneIdentity_8 w.fueterPolyaConjectureStatement hLp (hs1 α) (hs1 α)
+    fun α => coneIdentity_8 w.window_spec hLp (hs1 α) (hs1 α)
   have transvectionInProof_6 : ∑ π, artinLSeries_11 (P : ℕ) n (st (e.up π)) (st (e.lo π)) +
       ∑ i, cardEqT (P : ℕ) n (st (e (Sum.inr i))) (st (e (Sum.inr i))) = rangeIoi_4 n st := by
     unfold rangeIoi_4 artinLSeries_11
@@ -164,11 +164,11 @@ theorem cardLeMatrix_16 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (e : Injecti
   have torsionPoints : ∑ π, rangeMeasure_2 (P : ℕ) n (st (e.up π)) (st (e.lo π)) = rangeIoi_10 e n st := by
     unfold rangeIoi_10
     refine Finset.sum_congr rfl fun π _ => ?_
-    exact subIdentity_87 w.fueterPolyaConjectureStatement hLp (hst _).1 (hst _).1 (hle _) (hle _) (hs1 _) (hs1 _)
+    exact subIdentity_87 w.window_spec hLp (hst _).1 (hst _).1 (hle _) (hle _) (hs1 _) (hs1 _)
   have hms : ∑ π, ZeroFreeHalfPlane.Cone.eNNRealLeMetric (P : ℕ) n (st (e.up π)) = rangeIoi_13 e n st := by
     unfold rangeIoi_13
     refine Finset.sum_congr rfl fun π _ => ?_
-    exact coneEqRangeIoi w.fueterPolyaConjectureStatement P (hst _).1 (hs1 _) hLp
+    exact coneEqRangeIoi w.window_spec P (hst _).1 (hs1 _) hLp
   rw [hcard, transvectionInProof_6, torsionPoints, hms, hSubringMembershipIdentity] at key
   exact key
 

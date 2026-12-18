@@ -6,7 +6,7 @@ open NumberField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.DiscFormComparison
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 theorem hdiscHchain : ArithmeticCondition_423 := by
   intro hdiscInProof_3 kInProof_3 F E _ _ _ _ g m A v w ι μ η hg hm hOrderDistinct hvImpl hdisc hplImpl hint

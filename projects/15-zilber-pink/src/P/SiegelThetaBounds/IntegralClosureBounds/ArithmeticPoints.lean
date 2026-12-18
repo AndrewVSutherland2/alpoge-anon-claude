@@ -26,8 +26,8 @@ theorem powBoundInProof_179 (p1 : IntegralClosureBounds.colIdentityMemValuationS
   rw [Int.abs_eq_natAbs] at this
   exact_mod_cast this
 
-theorem leMulOfPosRight (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {E₀ G : ℕ → ℕ} (h : Arithmetic.PointsImpl.MvPolynomialCardCondition_8 E₀)
-    (hG : ∀ Z, ContainsSpecialLinearImpl Z → E₀ (4 * Z) * (3 * (E₀ (4 * Z)).factorial) ≤ G Z) : H.MvPolynomialContainsSpecialLinear_2 G := by
+theorem leMulOfPosRight (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {E₀ G : ℕ → ℕ} (h : Arithmetic.ExplicitTowerBounds.MvPolynomialCardCondition_8 E₀)
+    (hG : ∀ Z, IsLarge Z → E₀ (4 * Z) * (3 * (E₀ (4 * Z)).factorial) ≤ G Z) : H.MvPolynomialContainsSpecialLinear_2 G := by
   intro σ ν _ _ _ _ ρ Z hZImpl hc hρ F _ _ x v hT hI A B A1 B1Impl
   classical
   have b2Impl := hG Z hZImpl
@@ -102,7 +102,7 @@ theorem leMulOfPosRight (p1 : IntegralClosureBounds.colIdentityMemValuationSubri
     nlinarith
 
 theorem arithmeticPoints_7 (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) : H.MvPolynomialContainsSpecialLinear_2 (iteratedTower 40) :=
-  leMulOfPosRight p1 (Arithmetic.PointsImpl.hcardHv Arithmetic.AllDegreesForm.UniformVojtaSteps.valueNonnegUnfold _ Arithmetic.PointsImpl.towerCondition) fun Z hZImpl => by
+  leMulOfPosRight p1 (Arithmetic.ExplicitTowerBounds.hcardHv Arithmetic.AllDegreesForm.UniformVojtaSteps.valueNonnegUnfold _ Arithmetic.ExplicitTowerBounds.towerCondition) fun Z hZImpl => by
     have e : ∀ x, AbcStatement.tower 3 x = 2 ^ 2 ^ 2 ^ x := fun _ => rfl
     have hn := le_refl Z
     refine (?_ : Le 40 Z _) hZImpl

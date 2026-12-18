@@ -108,7 +108,7 @@ lemma logHeightLeU {T : Pt (g + r)} (h : (vEqZero T).det ≠ 0) (j : Fin r) : gr
   rw [← e, mulVec_mulVec, grImpl, nonsing_inv_mul_cancel_right _ _ (Ne.isUnit h), ← mulVec_mulVec, e', mulVec_smul, e] at c
   simpa [low] using congrFun c (.inl (Fin.natAdd g j))
 
-theorem zilberPinkHeightsIdentity (sys : MatrixCoreConditionCondition) (mvPolynomialMvPolynomial_2 : NumberFieldValuationSubringCondition_5) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) : NumberFieldValuationSubringCondition_2 := by
+theorem unipotentBlock_mem_of_valuation (sys : MatrixCoreConditionCondition) (mvPolynomialMvPolynomial_2 : NumberFieldValuationSubringCondition_5) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) : NumberFieldValuationSubringCondition_2 := by
   intro g M lw r T k _ y O π c κ a pts valuationInProof_88 genIdentity hValuationLtOne_5 hAlgebraMapNeZero_2 sym valuationBound hvImpl
   obtain ⟨d, d0, S, hS⟩ := cardIdentityEqSingle κ
   have matrixLog_2 : (d : ℚ) ≠ 0 := by exact_mod_cast d0

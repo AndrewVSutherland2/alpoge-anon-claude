@@ -9,7 +9,7 @@ import P.ClassFieldTheory.ArtinReciprocity.RestrictNormalEqPow
 import P.ClassFieldTheory.ArtinReciprocity.IsMaximalEqPow
 import P.ClassFieldTheory.ArtinReciprocity.GalMapMul
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -312,4 +312,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

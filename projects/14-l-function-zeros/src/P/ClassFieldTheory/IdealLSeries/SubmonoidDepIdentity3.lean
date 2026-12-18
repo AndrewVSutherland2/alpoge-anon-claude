@@ -7,7 +7,7 @@ import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.IdealLSeries.SubmonoidDepEqAsIdeal
 import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -239,4 +239,4 @@ theorem submonoidDepIdentity (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b 
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory

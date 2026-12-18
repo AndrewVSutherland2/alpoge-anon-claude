@@ -24,10 +24,10 @@ def DifferentiableOnIccCondition (w : PrImpl L) (γ : L ≃ₐ[ℚ] L) : Prop :=
 def ZModTailDistSigData.CondSuccCondition {ι : Type} (Φ : ZModTailDistSigData L ι) (w : PrImpl L) (i : ι) : Prop :=
   ∃ γ : L ≃ₐ[ℚ] L, DifferentiableOnIccCondition w γ ∧ γ (Φ.ρ Φ.i₀) = Φ.ρ i
 
-def BoundedDegreeImpl {ι : Type} (ρ : ι → L) (w : PrImpl L) (q B : ℕ) : Prop :=
+def BoundedSeparated {ι : Type} (ρ : ι → L) (w : PrImpl L) (q B : ℕ) : Prop :=
   (∀ i, WithTopCondition w q (-B) (ρ i)) ∧ ∀ i j, i ≠ j → w.valuation L ((q : L) ^ B) ≤ w.valuation L (ρ i - ρ j)
 
-def ZModTailDistSigData.Bd {ι : Type} (Φ : ZModTailDistSigData L ι) (w : PrImpl L) (q B : ℕ) : Prop := BoundedDegreeImpl Φ.ρ w q B
+def ZModTailDistSigData.Bd {ι : Type} (Φ : ZModTailDistSigData L ι) (w : PrImpl L) (q B : ℕ) : Prop := BoundedSeparated Φ.ρ w q B
 end
 
 def matrixInProof_38 (a : ℚ[X]) (h : ℝ) : Prop :=

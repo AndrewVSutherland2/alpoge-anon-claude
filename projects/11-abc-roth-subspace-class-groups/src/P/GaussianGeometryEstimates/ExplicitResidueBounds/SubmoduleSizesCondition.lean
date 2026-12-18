@@ -1,4 +1,4 @@
-import P.GaussianGeometryEstimates.ExplicitResidueBounds.ScalarColumnImageDistCondition
+import P.GaussianGeometryEstimates.ExplicitResidueBounds.LocalBoxSumDefectDistCondition
 import P.GaussianGeometryEstimates.ExplicitResidueBounds.ExplicitBoundsCondition2
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.LogBound
 import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.SubHI

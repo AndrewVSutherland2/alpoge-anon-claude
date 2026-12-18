@@ -28,7 +28,7 @@ theorem idealInclusion_7 (E : LocalResolutionData L) {m r i q : ℕ} {G : ℕ �
 
 end AbsNonposIffUnivEqEmptyTheory
 
-theorem bound (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem bound (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m r₁ r₂ : ℕ) (F F' : ℕ → MvPolynomialSubringCondition L), UltrafilterTendstoTendstoCharZero E m r₁ r₂ F F' → ∃ C : ℝ,
       ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (t : ι → ℕ × ℕ) (q : ι → ℕ) [∀ z, NeZero (q z)]
         (X : ∀ z, MixedSampleSpace → expIdentity E.w.D (q z)), (Fintype.card ι : ℝ) ≤ E.Z ^ κ → primeAlgebraicNumbers E m r₁ r₂ t q → E.LocalResolutionDataCondition X →

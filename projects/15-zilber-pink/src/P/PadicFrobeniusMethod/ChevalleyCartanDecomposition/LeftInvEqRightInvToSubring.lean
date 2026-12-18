@@ -32,7 +32,7 @@ theorem toPIdentity (δ : StdIsUnitSepKaData H R) {u s u' a t a' : FlipCondition
   have f : b * u * s = t * (a' * c) := by
     rw [← mul_one (b * u * s), ← c2, ← mul_assoc, mul_assoc b, mul_assoc b, e, ← mul_assoc, ← mul_assoc,
       mul_eq_one_comm.1 b2Impl, one_mul, mul_assoc]
-  obtain rfl := δ.statement_eq_proof_type hm h0 (Decompositions.gMembership (Λ := Λ) k2Impl) (reflInProof k2Impl) (mul_mem b1Impl h1) (mul_mem k3 c1) f
+  obtain rfl := δ.eq_of_unipotent_mul_eq_mul_unipotent hm h0 (Decompositions.gMembership (Λ := Λ) k2Impl) (reflInProof k2Impl) (mul_mem b1Impl h1) (mul_mem k3 c1) f
   obtain ⟨y, y1Impl, y2⟩ := mulIdentity_81 k2Impl (mul_mem k3 c1)
   have us : IsUnit s := (Decompositions.mulEqOne_12 k2Impl).elim fun _ h => IsUnit.of_mul_eq_one _ h.2
   obtain rfl : u = a := by

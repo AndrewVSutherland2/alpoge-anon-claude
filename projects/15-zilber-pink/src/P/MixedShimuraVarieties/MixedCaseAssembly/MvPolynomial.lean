@@ -149,7 +149,7 @@ theorem inlMemCone (fl : SiegelModularVarieties.IdealMvPolynomialCondition_4) (h
   · exact ((norm_le_pi_norm z 0).trans_lt ((mem_ball_zero_iff.1 t).trans_le (min_le_right _ _))).ne
       (by rw [eq_neg_of_add_eq_zero_right c, norm_neg])
 
-theorem mvPolynomialInProof_113 (fl : SiegelModularVarieties.IdealMvPolynomialCondition_4) (hc : Lie.PtsBijOnCondition) (co : Lie.TailGtPolynomialCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (fr : SubringAddSubgroupCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition)
+theorem mvPolynomialInProof_113 (fl : SiegelModularVarieties.IdealMvPolynomialCondition_4) (hc : Lie.PtsBijOnCondition) (co : Lie.TailGtPolynomialCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (fr : SubringAddSubgroupCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition)
     (ho : CastGtContinuousOnCondition) (psImpl : SubMembershipClosedCondition) (boundedDegreePolynomial : SubringBaseCondition) (tendstoGtAtTop : BaseConditionDistBoundCondition) (it : MvPolynomialTopCondition) : SubgroupSubmoduleCondition_2 := fun D M Λ k κ _ θ B W w => by
   obtain ⟨s, c, -⟩ := psImpl D (D.subMembership M) fun _ u => subMembershipMembership lv (subgroupEquiv_2 lv u)
   have w1Impl := (closedIffMvPolynomial.1 w.1).1

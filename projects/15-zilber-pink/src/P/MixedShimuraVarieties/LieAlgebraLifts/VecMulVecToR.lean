@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.AdelicGaloisAction.arithmeticActionSubring
 open Matrix SymplecticEmbeddingZilberPink.B
-open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity derivationInProof toR CoreCondition coefficientNormImpl TendstoFilterCondition ModelSequenceOfBlowupsCondition)
+open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity derivationInProof toR CoreCondition ComplexStructureFacts TendstoFilterCondition ModelSequenceOfBlowupsCondition)
 variable {g n : ℕ}
 section
 variable {R : Type} [CommRing R]
@@ -216,7 +216,7 @@ theorem rangeInclusionIdentity {D : Dt} {ρ : MatrixMvPolynomialCondition D.n �
     rw [matrixIdentity_13, matrixInProof_14, Fintype.linearCombination_apply_single, one_smul, mulVec_single_one]
     rfl
 
-theorem spanIdentity_13 (l1 : coefficientNormImpl) (logLeMul : ModelSequenceOfBlowupsCondition) (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) : DerivationCondition_3 := fun g => by
+theorem spanIdentity_13 (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) : DerivationCondition_3 := fun g => by
   obtain ⟨n, L, b, h⟩ := weierstrassPIdentity g
   have p0 : ∀ τ, ∃ x, τ ∈ pNeEval g → ofRealIdentity τ = (2 : ℝ) • rangeInclusion ℝ b x := fun τ => by
     by_cases t : τ ∈ pNeEval g

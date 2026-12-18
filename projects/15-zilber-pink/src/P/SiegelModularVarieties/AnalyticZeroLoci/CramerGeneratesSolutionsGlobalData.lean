@@ -1,5 +1,5 @@
 import P.SiegelModularVarieties.AnalyticZeroLoci.LogHeightLeFinrank
-import P.SiegelModularVarieties.AnalyticZeroLoci.RelativeInequalityAt
+import P.SiegelModularVarieties.AnalyticZeroLoci.LeAAddOfLeOfLe
 import P.SiegelModularVarieties.AnalyticZeroLoci.Imp
 import P.SiegelModularVarieties.AnalyticZeroLoci.PiFinsetCardCons
 import P.SiegelModularVarieties.AnalyticZeroLoci.Shift
@@ -19,7 +19,7 @@ open PureShimura PureShimura.Z
 structure CramerGeneratesSolutionsGlobalData : Prop where
   (cn : AutomorphicForms.BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (matrixInProof_30 : AutomorphicForms.IsCompactIsOpenCondition) (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (analyticAtEqFderivGt : G.MinpolyIdentityFderivGtCondition) (metricBall : G.MetricBallCondition_2) (axImpl : SequenceOfBlowupsCondition) (hk : AdelicGaloisAction.YPairCondition) (pc : AdelicGaloisAction.submoduleInProof_14)
   (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (f1 : SiegelModularVarieties.F.colIdentityMemValuationSubring) (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (t1 : SiegelModularVarieties.ElimPolynomialCondition) (ci : SiegelModularVarieties.SequenceOfBlowupsCondition.AnalyticAtInjectiveCondition) (hasDerivAtEqEta : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition)
-  (g1 : ThetaFunctions.hcoordEach) (continuousLinearMapInProof : ThetaFunctions.hscalarImpl) (p1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) (p2 : SiegelModularVarieties.IntegralClosureBounds.BinaryPolynomialImpl) (p3Impl : SiegelModularVarieties.IntegralClosureBounds.subIff) (matrixInProof_17 : MixedSiegelBounds.H.MvPolynomialContainsSpecialLinear_2 (SiegelOptimalBounds.iteratedTower 20))
+  (g1 : ThetaFunctions.hcoordEach) (continuousLinearMapInProof : ThetaFunctions.hscalarImpl) (p1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) (p2 : SiegelModularVarieties.IntegralClosureBounds.GrowthBoundOfCoeffBound) (p3Impl : SiegelModularVarieties.IntegralClosureBounds.subIff) (matrixInProof_17 : MixedSiegelBounds.H.MvPolynomialContainsSpecialLinear_2 (SiegelOptimalBounds.iteratedTower 20))
 theorem valuationLePow_7 (o : CramerGeneratesSolutionsGlobalData) (colLeSpan : K.ContainsSpecialLinearCardCondition) (pIdentityContainsSpecialLinear : AlgebraicNumbersIdealCondition → TotalDegreeSubringCondition) (sumLeMul : SubMembershipSubalgebraCondition) (lv : SubringContainsSpecialLinear_5) (fr : SubMembershipNotInPrimeCondition) : NumberFieldSubalgebraCondition :=
   have subMembership := subringInProof.subMembership o.cn o.addBound_2 o.a2 PureShimura.Z.A.algebraicNumbersRange (subringInProof.overSpec o.hk o.pc)
   have sp := OptMemAlgebraicClosureIffTheory.aevalEqSpan o.p1 o.p2

@@ -28,8 +28,8 @@ theorem monotoneSubmoduleSystemEq (φ : ℝ) (t : Matrix κ ι ℤ) (S : T.Sub �
     exact (monotoneInProof φ (T.map_mem_C t _ hSSIdentityMem) hSSIdentityMem).2 (SubmoduleSystem.Sub.arithmeticActionSumMemLe t _)
   rw [subInProof, subInProof, SubmoduleSystem.Sub.subDirectSumSubmodules, sup_assoc, sup_eq_right.2 le]
 
-theorem directSumSubmodulesIdentity_16 (φ : ℝ) (S : T.Sub ι) (B : T.Sub κ) : T.subInProof φ (S.directSum B) = (T.subInProof φ S).directSum (T.subInProof φ B) := by
-  rw [subInProof, subInProof, subInProof, SubmoduleSystem.Sub.directSumSubmodulesIdentity_5, SubmoduleSystem.Sub.directSumSubmodulesIdentity_2, directSumSubmodulesIdentity_7 φ hSSIdentityMem hSSIdentityMem]
+theorem directSumIdentity_16 (φ : ℝ) (S : T.Sub ι) (B : T.Sub κ) : T.subInProof φ (S.directSum B) = (T.subInProof φ S).directSum (T.subInProof φ B) := by
+  rw [subInProof, subInProof, subInProof, SubmoduleSystem.Sub.directSumIdentity_5, SubmoduleSystem.Sub.directSumIdentity_2, directSumIdentity_7 φ hSSIdentityMem hSSIdentityMem]
 
 theorem subIdentity_22 (φ t : ℝ) (hS : S ∈ T.C ι) : T.subInProof φ (T.scale t S) = T.scale t (T.subInProof (φ - t) S) := T.scale_sup_scale t φ S hS
 
@@ -37,7 +37,7 @@ theorem sMembership_21 (hU : ∀ a, U a ∈ T.L Unit) {e : ℕ → GenDirectSumS
     (h : Tendsto (fun n => (e n).eval U) atTop (𝓝 S)) : S ∈ T.L ι :=
   T.closed _ S (fun n => T.toLatticeSystem.evalBoundInProof_2 hU (e n)) (EMetricSpaceEqOfEdistEqZeroTheory.filterIff.1 h)
 
-theorem sMembership_25 (gen : T.toLatticeSystem.GeneralPositionImpl U) (hS : S ∈ T.L ι) : S ∈ isAlgClosedIsLocalRing (M := T.toCompleteMeasuredSubmoduleSystem) U ι := by
+theorem sMembership_25 (gen : T.toLatticeSystem.DenselyGenerates U) (hS : S ∈ T.L ι) : S ∈ isAlgClosedIsLocalRing (M := T.toCompleteMeasuredSubmoduleSystem) U ι := by
   choose e he using fun n : ℕ => gen.2 ι S hS (n : ℝ≥0∞)⁻¹ (ENNReal.inv_pos.2 (ENNReal.natCast_ne_top n))
   refine algebraicIndependentIffIsAlgebraic_2.2 ⟨e, EMetricSpaceEqOfEdistEqZeroTheory.filterIff.2 ?_⟩
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ENNReal.tendsto_inv_nat_nhds_zero
@@ -49,9 +49,9 @@ theorem evalIdentity_252 (hU : ∀ a, U a ∈ T.L Unit) (t : ℝ) (e : GenDirect
     T.L_le_C _ (T.toLatticeSystem.evalBoundInProof_2 hU e)
   induction e with
   | gen a => rfl
-  | directSumSubmodules e e' ih ih' => rw [eval, eval, ih, ih', directSumSubmodulesIdentity_7 t (mem e) (mem e')]
+  | directSumSubmodules e e' ih ih' => rw [eval, eval, ih, ih', directSumIdentity_7 t (mem e) (mem e')]
   | map p _ e ih => rw [eval, eval, ih, mapMatrixEqUnits t p (mem e)]
-  | elimFromRows p e e' ih ih' => rw [eval, eval, ih, ih', comapSubmoduleIdentity_8 t p (mem e) (mem e')]
+  | elimFromRows p e e' ih ih' => rw [eval, eval, ih, ih', comapIdentity_8 t p (mem e) (mem e')]
 
 theorem tendstoGtEval_4 (hU : ∀ a, U a ∈ T.L Unit) (t : ℝ) {e : ℕ → GenDirectSumSubmodulesMatrixSubCases ℤ A ι}
     (h : Tendsto (fun n => (e n).eval U) atTop (𝓝 S)) :
@@ -63,7 +63,7 @@ theorem tendstoGtEval_4 (hU : ∀ a, U a ∈ T.L Unit) (t : ℝ) {e : ℕ → Ge
 
 variable (U V) in
 structure SymMapSymSymMapData : Prop where
-  gen : T.toLatticeSystem.GeneralPositionImpl U
+  gen : T.toLatticeSystem.DenselyGenerates U
   mem : ∀ a, V a ∈ T.L Unit
   isom : RelEvalCondition (M := T.toCompleteMeasuredSubmoduleSystem) U V
   base : ∃ a, U a = T.o ∧ V a = T.o
@@ -102,7 +102,7 @@ structure SubInfinitePlaceBasicTagCases (S S' : T.Sub ι) : Prop where
 
 namespace SubInfinitePlaceBasicTagCases
 
-theorem reflImpl (gen : T.toLatticeSystem.GeneralPositionImpl U) (hS : S ∈ T.C ι) : SubInfinitePlaceBasicTagCases U U S S :=
+theorem reflImpl (gen : T.toLatticeSystem.DenselyGenerates U) (hS : S ∈ T.C ι) : SubInfinitePlaceBasicTagCases U U S S :=
   ⟨hS, hS, fun φ => sMembership_25 gen (isomMem φ hS)⟩
 
 theorem submoduleEqTop (h : SubInfinitePlaceBasicTagCases U V S S') (h' : SubInfinitePlaceBasicTagCases U V X X') : SubInfinitePlaceBasicTagCases U V (S ⊔ X) (S' ⊔ X') :=
@@ -112,8 +112,8 @@ theorem submoduleEqTop (h : SubInfinitePlaceBasicTagCases U V S S') (h' : SubInf
 
 theorem directSumSubmodules (h : SubInfinitePlaceBasicTagCases U V S S') (h' : SubInfinitePlaceBasicTagCases U V B B') : SubInfinitePlaceBasicTagCases U V (S.directSum B) (S'.directSum B') :=
   ⟨T.directSum_mem_C _ h.left _ h'.left, T.directSum_mem_C _ h.right _ h'.right, fun φ => by
-    rw [directSumSubmodulesIdentity_16, directSumSubmodulesIdentity_16]
-    exact directSumSubmodulesMembership (h.subInProof φ) (h'.subInProof φ)⟩
+    rw [directSumIdentity_16, directSumIdentity_16]
+    exact directSumMembership (h.subInProof φ) (h'.subInProof φ)⟩
 end SubInfinitePlaceBasicTagCases
 
 namespace SymMapSymSymMapData
@@ -164,7 +164,7 @@ theorem sInProof {f : A → A} {S'' : T.Sub ι} (h : SubInfinitePlaceBasicTagCas
 theorem comapSubmodule_9 (gEqInl : ∀ Y' ∈ T.C ι, ∃ Y, SubInfinitePlaceBasicTagCases U V Y Y') (t : Matrix κ ι ℤ) (h : SubInfinitePlaceBasicTagCases U V S S')
     (h' : SubInfinitePlaceBasicTagCases U V B B') : SubInfinitePlaceBasicTagCases U V (S ⊓ B.comap t) (S' ⊓ B'.comap t) := by
   have key : ∀ {Y Y' : T.Sub ι}, SubInfinitePlaceBasicTagCases U V Y Y' → (Y' ≤ S' ⊓ B'.comap t ↔ Y ≤ S ⊓ B.comap t) := fun hY => by
-    rw [le_inf_iff, le_inf_iff, ← SubmoduleSystem.Sub.comapSubmoduleIff, ← SubmoduleSystem.Sub.comapSubmoduleIff, c.valuationIffComap hY h,
+    rw [le_inf_iff, le_inf_iff, ← SubmoduleSystem.Sub.comapIff, ← SubmoduleSystem.Sub.comapIff, c.valuationIffComap hY h,
       c.valuationIffComap (c.baseMem t hY) h']
   obtain ⟨Y, hY⟩ := gEqInl _ (T.inf_comap_mem_C t _ h.right _ h'.right)
   obtain ⟨Z', hZImpl⟩ := c.existsMemHS (T.inf_comap_mem_C t _ h.left _ h'.left)

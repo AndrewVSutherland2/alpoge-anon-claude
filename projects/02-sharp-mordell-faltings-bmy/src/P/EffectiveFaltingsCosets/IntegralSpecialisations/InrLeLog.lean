@@ -1,8 +1,8 @@
 module
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.FinsuppMembership
-public import P.EffectiveFaltingsCosets.IntegralSpecialisations.GenGenIdentity
+public import P.EffectiveFaltingsCosets.IntegralSpecialisations.GPointConditionConditionGenerator
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.LamNeAlgebraicIndependent
-public import P.EffectiveFaltingsCosets.IntegralSpecialisations.QuotOfSizeFinsuppMembership
+public import P.EffectiveFaltingsCosets.IntegralSpecialisations.Generator2
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.ExistsCardGen
 public import P.EffectiveFunctionFields.DivisorialForms.MvPolynomial3
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
@@ -147,7 +147,7 @@ theorem inrLeLog {G : ℕ → ℕ} (filterInProof_55 : ValuationCondition G) (hT
   have halg : ∀ i, IsAlgebraic (IntermediateField.adjoin ℚ (Set.range fun t : T₀ => W t)) (W i) :=
     fun i => isAlgebraicIntermediateField_13 hind (heightLeFinrank i)
   obtain ⟨aevalEqPolynomial, hSpanGtWithLp⟩ := isIntegralDistinct_2 W T₀ hind halg
-  set P := rootSharpMordellConjecture_2 W aevalEqPolynomial with hPdef
+  set P := pairOfGenerators W aevalEqPolynomial with hPdef
   have logHeightInProof_8 : AlgebraicIndependentAlgOfSize (G m₁) P (cardInProof_19 T₀) := genGenIdentity hL filterInProof_55 W T₀ aevalEqPolynomial m₁ cardExpIdentity hind hsz₁
   set j₀ : Fin N := ⟨0, hN⟩
   obtain ⟨J, hJ0Impl, hAlgebraicIndependentIdentity⟩ := lamNeAlgebraicIndependent S g θ hθ C N p n o y lam w hy hstat T₀ hT₀ hind halg aevalEqPolynomial j₀
@@ -361,7 +361,7 @@ theorem inrLeLog {G : ℕ → ℕ} (filterInProof_55 : ValuationCondition G) (hT
           field_simp
           linear_combination hrel s
         rw [hsmImpl, logHeight_smul_eq_logHeight _ (div_ne_zero hp0 hHmono_4)]
-    have hResEqCard : infinitePlaceMult (fun β : B => z.val ((rootSharpMordellConjecture_2 W aevalEqPolynomial).matrixDet (β : Fin T₀.card → gen W)))
+    have hResEqCard : infinitePlaceMult (fun β : B => z.val ((pairOfGenerators W aevalEqPolynomial).matrixDet (β : Fin T₀.card → gen W)))
         (fun β i => z.val ((β : Fin T₀.card → gen W) i)) a b ≤
         1 / ((g' : ℝ) + 1) * logHeight x' + G (g' + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) := by
       have := hIsUnitEqIsUnitIffNeZero_2 a b
@@ -369,7 +369,7 @@ theorem inrLeLog {G : ℕ → ℕ} (filterInProof_55 : ValuationCondition G) (hT
       exact_mod_cast this
     set Hx := logHeight x'
     set rangeInProof_4 := logHeight fun s => z.val (f s)
-    set frameInProof := infinitePlaceMult (fun β : B => z.val ((rootSharpMordellConjecture_2 W aevalEqPolynomial).matrixDet (β : Fin T₀.card → gen W)))
+    set frameInProof := infinitePlaceMult (fun β : B => z.val ((pairOfGenerators W aevalEqPolynomial).matrixDet (β : Fin T₀.card → gen W)))
         (fun β i => z.val ((β : Fin T₀.card → gen W) i)) a b
     set ST := ∑ v ∈ T, Real.log (Ideal.absNorm v.maximalIdeal.asIdeal)
     set D := 1 + Real.log |(discr F : ℝ)|

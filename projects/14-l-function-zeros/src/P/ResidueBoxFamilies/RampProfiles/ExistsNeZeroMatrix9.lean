@@ -31,7 +31,7 @@ theorem existsNeZeroMatrix_2 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
     ∃ (hMinGt : ∀ α, NeZeroFamZModCellData w sc q ((matrixInProof_146 (a α) (1 / 2)).of_applyInProof h η))
       (minInProof_12 : ∀ α, NeZeroFamZModCellData w sc q₂ ((matrixInProof_111 (a α) (1 / 2)).of_applyInProof h η)),
     (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (hMinGt α)) ∧ (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (minInProof_12 α)) ∧
-    CondSuccCondition (ResidueFamilyEstimates.famZMod_4 (1 / 2) (fun _ : σ => q₂) Y.y) (FamImpl.box (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl) (FamImpl.productSubmodules fun α => (minInProof_12 α).toFamImpl))
+    CondSuccCondition (ResidueFamilyEstimates.famZMod_4 (1 / 2) (fun _ : σ => q₂) Y.y) (FamImpl.box (FamImpl.pi fun α => (hMinGt α).toFamImpl) (FamImpl.pi fun α => (minInProof_12 α).toFamImpl))
       ((e + ResidueFamilyEstimates.oneInProof sc 9) * Real.sqrt (Fintype.card σ)) := by
   obtain ⟨hYInProof_7, hG⟩ := CeilNonnegThinTheory.logLeOfApply hH
   refine ⟨max hYInProof_7 20, fun ce hce => ?_⟩
@@ -60,7 +60,7 @@ theorem existsNeZeroMatrix_2 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
         _ ≤ Θ ^ 2500 := pow_le_pow_left₀ (by norm_num) (by norm_num; linarith) 2500
         _ ≤ Θ ^ 3000 := pow_le_pow_right₀ hOneStrictBound_2 (by norm_num)
         _ ≤ sc.T := hpowImpl
-    · rw [H.isDedekindDomainNeIsIntegral.fderivEqElim, show (-20 : ℝ) = -((20 : ℕ) : ℝ) by norm_num, Real.rpow_neg hT0Impl.le, Real.rpow_natCast]
+    · rw [H.scales.fderivEqElim, show (-20 : ℝ) = -((20 : ℕ) : ℝ) by norm_num, Real.rpow_neg hT0Impl.le, Real.rpow_natCast]
       exact inv_anti₀ (pow_pos hT0Impl _) (pow_le_pow_right₀ coefficientNormInProof hLeTransIdentity_26)
   have cardInProof_130 : (Fintype.card σ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := H.step.names.trans key
   have hPowEqPowLePowRight_4 : sc.T ^ (1 / 1000 : ℝ) ≤ sc.T := by
@@ -79,7 +79,7 @@ theorem existsNeZeroMatrix_2 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
   have hlq : Real.log q ≤ Θ := H.hCardBound
   have hLogEqLogLeLog_14 : Real.log q₂ ≤ Θ := (Real.log_le_log hCastPosIdentity_6 hLeTransIdentity_60).trans H.hCardBound
   have hLogBound_37 : Real.log sc.T ≤ Θ := by
-    have h1 : (1 : ℝ) ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) H.isDedekindDomainNeIsIntegral.hPowLeH
+    have h1 : (1 : ℝ) ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) H.scales.hPowLeH
     calc Real.log sc.T ≤ Real.log (h * sc.T) := Real.log_le_log hT0Impl (le_mul_of_one_le_left hT0Impl.le h1)
       _ ≤ Θ := H.step.hT
   have hLogIdentity_3 : Real.log 2 < 1 := by have := Real.log_two_lt_d9; linarith
@@ -118,13 +118,13 @@ theorem existsNeZeroMatrix_2 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
       ∀ (Q' : ℕ) [NeZero Q'], (q₃ : ℝ) ≤ Q' → Real.log Q' ≤ Θ → ∃ ζ : NeZeroFamZModCellData w sc Q' f, ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
     intro P hP f hf Q' _ h1 h2
     subst hf
-    exact (hCoeffMemSubring Θ B x w sc h η (Fintype.card σ) m q₃ H.isDedekindDomainNeIsIntegral H.step H.natAbsLeSubgroup H.hPowBound_38 P hP).1 Q' h1 h2
+    exact (hCoeffMemSubring Θ B x w sc h η (Fintype.card σ) m q₃ H.scales H.step H.natAbsLeSubgroup H.hPowBound_38 P hP).1 Q' h1 h2
   have hLoLeLog : ∀ P : MatrixInProof, P.SubringLamCondition m 0 (logInProof_3 η) → ∀ f : ℕ → ℝ → ℝ≥0, P.of_applyInProof h η = f →
       ∀ (Q' : ℕ) [NeZero Q'], (q₃ : ℝ) ≤ Q' → Real.log Q' ≤ sc.T ^ (1 / 1000 : ℝ) →
         Nonempty (w.AtTopMeasureCondition sc Q' f) := by
     intro P hP f hf Q' _ h1 h2
     subst hf
-    exact (hCoeffMemSubring Θ B x w sc h η (Fintype.card σ) m q₃ H.isDedekindDomainNeIsIntegral H.step H.natAbsLeSubgroup H.hPowBound_38 P hP).2 Q' h1
+    exact (hCoeffMemSubring Θ B x w sc h η (Fintype.card σ) m q₃ H.scales H.step H.natAbsLeSubgroup H.hPowBound_38 P hP).2 Q' h1
       (h2.trans hPowEqPowLePowRight_4)
   have ha := H.forAllData_2
   obtain ⟨ζ, hζ, valuationAlgebraMap_5⟩ := Y.isOpenMemTarget
@@ -134,7 +134,7 @@ theorem existsNeZeroMatrix_2 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
       ∃ (hMinGt : ∀ α, NeZeroFamZModCellData w sc q (am α)) (minInProof_12 : ∀ α, NeZeroFamZModCellData w sc q₂ (ar α)),
         (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (hMinGt α)) ∧ (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (minInProof_12 α)) ∧
         CondSuccCondition (ResidueFamilyEstimates.famZMod_4 (1 / 2) (fun _ : σ => q₂) Y.y)
-          (FamImpl.box (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl) (FamImpl.productSubmodules fun α => (minInProof_12 α).toFamImpl))
+          (FamImpl.box (FamImpl.pi fun α => (hMinGt α).toFamImpl) (FamImpl.pi fun α => (minInProof_12 α).toFamImpl))
           ((e + ResidueFamilyEstimates.oneInProof sc 9) * Real.sqrt (Fintype.card σ)) by
     exact hkeyImpl (fun α => (matrixInProof_146 (a α) (1 / 2)).of_applyInProof h η) (fun α => (matrixInProof_111 (a α) (1 / 2)).of_applyInProof h η)
       (funext fun α => HjjMinLeMinTheory.ofApplyEqMin _ _ _ _) (funext fun α => HjjMinLeMinTheory.ofApplyIdentity_3 _ _ _ _)
@@ -178,7 +178,7 @@ theorem existsNeZeroMatrix_2 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   have hs : 0 ≤ Real.sqrt (Fintype.card σ) := Real.sqrt_nonneg _
   refine ⟨hMinGt, minInProof_12, hPowEqOne, minInProof_13, fun X hX => ?_⟩
-  refine (dist_triangle _ ((ResidueFamilyEstimates.famZMod_4 (1 / 2) (fun _ : σ => q₂) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)).Y X) _).trans
+  refine (dist_triangle _ ((ResidueFamilyEstimates.famZMod_4 (1 / 2) (fun _ : σ => q₂) (FamImpl.pi fun α => (ζ α).toFamImpl)).Y X) _).trans
     ((add_le_add (hOneBound_24 X hX) (hsplit X hX)).trans ?_)
   rw [add_mul]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_right hErrBound hs)

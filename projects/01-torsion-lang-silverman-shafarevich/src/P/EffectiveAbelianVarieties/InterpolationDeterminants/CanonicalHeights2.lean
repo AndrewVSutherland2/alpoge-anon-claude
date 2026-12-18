@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.InterpolationDeterminants.AckAddSubgroup
-import P.EffectiveAbelianVarieties.InterpolationDeterminants.Tower
+import P.EffectiveAbelianVarieties.InterpolationDeterminants.PowLeFactorialOfLeSq
 set_option autoImplicit false
 
 open CanonicalHeights CanonicalHeights.P.SelfLeFactorialThreeNeZeroTheory Matrix in

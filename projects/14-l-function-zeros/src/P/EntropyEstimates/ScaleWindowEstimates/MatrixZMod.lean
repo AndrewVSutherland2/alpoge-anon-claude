@@ -29,12 +29,12 @@ theorem bijectiveInProof_22 {κ m N : ℕ} {𝓔 : Finset (matrixInProof_2 κ m 
 
 theorem artinLSeriesIdentity_7 {Γ Γ' : Type} [Fintype Γ] [Fintype Γ'] (f : Γ' → Γ) (hf : SubmoduleCondition_3 f)
     (t : ℕ → FamImpl w Γ) (n : ℕ) (X : MixedSampleSpace → Γ') :
-    (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval (fun i => FamilyOperations.comapSubmodule f hf (t i)) n).Y X =
+    (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval (fun i => FamilyOperations.comap f hf (t i)) n).Y X =
       (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval t n).Y (fun o => f (X o)) := by
   induction n with
   | zero => rfl
   | succ n ih =>
-    show (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval (fun i => FamilyOperations.comapSubmodule f hf (t i)) n).Y X ⊞₂ (t n).Y (fun o => f (X o)) =
+    show (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval (fun i => FamilyOperations.comap f hf (t i)) n).Y X ⊞₂ (t n).Y (fun o => f (X o)) =
       (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval t n).Y (fun o => f (X o)) ⊞₂ (t n).Y (fun o => f (X o))
     rw [ih]
 
@@ -63,7 +63,7 @@ theorem zModCard_2 {sc : UltrafilterTendstoAtTopRepData} {κ m N : ℕ} [NeZero 
     (hrows : ∀ i', ((Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x)).card : ℝ) ≤
       Real.exp sc.T) :
     Le (zMod_19 (𝓔 := 𝓔) (N := N) b)
-      (FamilyOperations.comapSubmodule f hbal_2 (FamImpl.productSubmodules fun α => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (castAddNatAdd α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+      (FamilyOperations.comap f hbal_2 (FamImpl.pi fun α => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (castAddNatAdd α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
       (famInProof m v (matrixInProof_47 𝓔 N))
       (m * (((κ * (m + 1) : ℕ) : ℝ) * (50 * sc.e + (20 * sc.e + 20 * binEntropyBound (2 * p + 2 * sc.τ) sc.T)))) := by
   classical
@@ -73,10 +73,10 @@ theorem zModCard_2 {sc : UltrafilterTendstoAtTopRepData} {κ m N : ℕ} [NeZero 
     have := sc.valuePos
     have : 0 ≤ binEntropyBound (2 * p + 2 * sc.τ) sc.T := Real.sqrt_nonneg _
     positivity
-  have nonnegativeLeMax : ∀ i' < m, Le (zMod_19 (𝓔 := 𝓔) (N := N) b) (FamilyOperations.comapSubmodule f hbal_2 (famZMod_21 FractionRingMvPolynomialCarrier i'))
+  have nonnegativeLeMax : ∀ i' < m, Le (zMod_19 (𝓔 := 𝓔) (N := N) b) (FamilyOperations.comap f hbal_2 (famZMod_21 FractionRingMvPolynomialCarrier i'))
       (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.famInProof_11 1 fun x => artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x)) (((κ * (m + 1) : ℕ) : ℝ) * δ₁) := by
     intro i' _
-    have h := actComapSubmodule_4 (sc := sc) f hbal_2 hCardIdentity_30 (zMod_19 b) (bijectiveInProof_22 b)
+    have h := actComap_4 (sc := sc) f hbal_2 hCardIdentity_30 (zMod_19 b) (bijectiveInProof_22 b)
       (Finset.univ.filter fun α : matrixInProof_2 κ m => (α.2 : ℕ) ≤ i')
       (fun α => if (α.2 : ℕ) ≤ i' then FractionRingMvPolynomialCarrier α else FamilyOperations.aevalIff)
       (fun α hα => by simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hα; simp [hα])
@@ -98,8 +98,8 @@ theorem zModCard_2 {sc : UltrafilterTendstoAtTopRepData} {κ m N : ℕ} [NeZero 
     exact mul_le_mul_of_nonneg_right hc hValueNonneg_65
   have hch := ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.actMemRange (bijectiveInProof_22 b) m nonnegativeLeMax
   rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hch
-  have hN1 : FamilyOperations.CondSuccCondition (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval (fun i' => FamilyOperations.comapSubmodule f hbal_2 (famZMod_21 FractionRingMvPolynomialCarrier i')) m)
-      (FamilyOperations.comapSubmodule f hbal_2 (FamImpl.productSubmodules fun α => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (FractionRingMvPolynomialCarrier α))) 0 := by
+  have hN1 : FamilyOperations.CondSuccCondition (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval (fun i' => FamilyOperations.comap f hbal_2 (famZMod_21 FractionRingMvPolynomialCarrier i')) m)
+      (FamilyOperations.comap f hbal_2 (FamImpl.pi fun α => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (FractionRingMvPolynomialCarrier α))) 0 := by
     intro X hX
     rw [artinLSeriesIdentity_7, dist_comm]
     exact famGt_10 FractionRingMvPolynomialCarrier _ (FamilyOperations.comapGt hbal_2 X hX)

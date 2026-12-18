@@ -49,7 +49,7 @@ theorem submoduleMatrixGtElim (E : LocalResolutionData L) (F : E.NeZeroSubmodule
   obtain ⟨-, -, hBoundedDegreeIdentity, -⟩ := elimCoeffIdentity F
   have hc := rLeMLeN E F
   have hT : lamInProof E.w E.sc E.matrixInProof_11 E.B F.m F.c := ⟨hc.1, hc.2.1, E.g, E.logBound, E.hMulLeB, hc.2.2.2.1⟩
-  refine ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan E.w Finset.univ fun i _ => ?_
+  refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory.submoduleMatrixGtSpan E.w Finset.univ fun i _ => ?_
   by_cases hij : i = j
   · subst hij
     rw [hw, RadialMetricAction.valueEqZero_3]

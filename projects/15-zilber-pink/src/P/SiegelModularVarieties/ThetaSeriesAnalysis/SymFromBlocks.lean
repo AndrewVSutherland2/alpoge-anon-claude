@@ -65,15 +65,15 @@ def ExpSymInrInlCondition : Prop := ∀ g M (c : Fin 4 → toLexInProof g M), 0 
     ∑ d, z d * (inrInl M (d 0) (ez ((1 / 2 : ℂ) • (s + t))) v * inrInl M (d 1) (ez ((1 / 2 : ℂ) • (s + t))) v *
       (inrInl M (d 2) (ez ((1 / 2 : ℂ) • (s - t))) v * inrInl M (d 3) (ez ((1 / 2 : ℂ) • (s - t))) v))
 def TM : Prop := ∀ g (w w' : submoduleInProof_9 g → ℝ) (f f' : submoduleInProof_9 g → ℂ), (∀ z : ℂ, matrixInProof_24 (fun _ : submoduleInProof_9 g => ‖z‖) fun _ => z) ∧
-  (∀ i j, matrixInProof_24 (fun v : submoduleInProof_9 g => 3 * nonnegativeInProof g ^ 2 * matrixInProof_43 v j j ^ 2) fun v => sym v i j) ∧ (matrixInProof_24 w f → ((∀ v ∈ mvPowerSeries g, w v ≤ w' v) → matrixInProof_24 w' f) ∧
+  (∀ i j, matrixInProof_24 (fun v : submoduleInProof_9 g => 3 * siegelSetConst g ^ 2 * matrixInProof_43 v j j ^ 2) fun v => sym v i j) ∧ (matrixInProof_24 w f → ((∀ v ∈ mvPowerSeries g, w v ≤ w' v) → matrixInProof_24 w' f) ∧
     (Set.EqOn f f' (mvPowerSeries g) → matrixInProof_24 w f') ∧ (matrixInProof_24 w' f' → matrixInProof_24 (w + w') (f + f') ∧ matrixInProof_24 (2 * (w * w')) (f * f')) ∧
     ((∀ v ∈ mvPowerSeries g, w v ≤ 1 / 2) → matrixInProof_24 2 (fun v => (1 + f v)⁻¹) ∧ matrixInProof_24 (2 * w) fun v => log (1 + f v))) ∧
-  ∀ D : submoduleInProof_9 g → Pt g, (∀ i j, matrixInProof_24 (fun _ => 1 / (nonnegativeInProof g : ℝ)) fun v => D v i j) →
+  ∀ D : submoduleInProof_9 g → Pt g, (∀ i j, matrixInProof_24 (fun _ => 1 / (siegelSetConst g : ℝ)) fun v => D v i j) →
     (∀ v ∈ mvPowerSeries g, (1 + D v).det ≠ 0) ∧ ∀ i j, matrixInProof_24 2 fun v => (1 + D v)⁻¹ i j
 def ProdSymCondition : Prop := ∀ g Λ (a b : Fin g → ℝ) (l : List (Fin g)), iteratedTower 2 (g + 8) ≤ Λ → (∀ j, |a j| ≤ 3) → l.length ≤ 2 →
   matrixInProof_24 (fun v => (l.map fun j => (matrixInProof_43 v j j ^ 2)⁻¹).prod / Λ) fun v => smImpl Λ a b (fun u => (l.map fun j => u j - a j).prod) v /
     ex ((fun j => (a j : ℂ)) ⬝ᵥ sym v *ᵥ (fun j => (a j : ℂ)) / 2 + ∑ j, (a j : ℂ) * b j) - if l = [] then 1 else 0
-def SubmoduleNonnegativeCondition : Prop := ∀ g M, submoduleInProof_23 g M → (∀ p, matrixInProof_24 (fun _ => 1 / (nonnegativeInProof g : ℝ) ^ 4) fun v : submoduleInProof_9 g => maxLeRange M v p) ∧
+def SubmoduleNonnegativeCondition : Prop := ∀ g M, submoduleInProof_23 g M → (∀ p, matrixInProof_24 (fun _ => 1 / (siegelSetConst g : ℝ) ^ 4) fun v : submoduleInProof_9 g => maxLeRange M v p) ∧
   (∀ i j, matrixInProof_24 (fun _ => 4) fun v : submoduleInProof_9 g => (subgroupEquiv M v * (fromBlocks 1 (-sym (v + maxLeRange M v)) 0 1 : matrixSymplecticGroup g ℂ)) i j) ∧ ∀ v ∈ mvPowerSeries g,
     (∀ i j c, intermediateFieldInProof M (eeImpl i + eeImpl j) c 1 v ≠ 0) ∧ (intermediateFieldPowerSeries M v).det ≠ 0 ∧ (matrixInProof_32 M v).det ≠ 0 ∧
     (∀ p, ex (v p + maxLeRange M v p) = intermediateFieldInProof M (eeImpl (some p.1.1) + eeImpl (some p.1.2)) 0 1 v * powerSeries M v /

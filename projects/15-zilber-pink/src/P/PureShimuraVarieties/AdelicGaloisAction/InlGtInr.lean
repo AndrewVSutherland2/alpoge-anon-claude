@@ -1,5 +1,5 @@
 import P.PureShimuraVarieties.LieLattices.LieTop
-import P.PureShimuraVarieties.HermitianSymmetricDomains.ScalarColumnImage
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
 import P.PureShimuraVarieties.ShimuraDatumOperations.MkMulMkFromBlocksApply
 
 set_option autoImplicit false
@@ -8,7 +8,7 @@ namespace PureShimura.Top.MemGraphIffEqAddNegOfAddEqTheory
 open Matrix PureShimura.L PureShimura.Dt PureShimura.RelAevalAllRelData PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.FiniteDimensionalMatrixCondition
 open Polynomial (C eval_add eval_mul eval_pow eval_C eval_X eval_ofNat)
 
-theorem powBoundInProof_1787 (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (E : Dt) (N₀ : ℕ) : ∃ k : ℕ, ∀ y (A B G H : CoeffConstantZeroCondition E.n) X,
+theorem powBoundInProof_1787 (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (E : Dt) (N₀ : ℕ) : ∃ k : ℕ, ∀ y (A B G H : CoeffConstantZeroCondition E.n) X,
     (∀ U ∈ [A, B, G, H], E.SubSubmoduleCondition U y ∧ ∃ N ≤ X + N₀, E.MatrixSubmoduleCondition U N) → E.SubSubmoduleCondition ((A ⊔ B ⊔ G) ⊓ H) y →
       ∃ N ≤ (X + 2) ^ k, E.MatrixSubmoduleCondition ((A ⊔ B ⊔ G) ⊓ H) N := by
   obtain ⟨c, PP, hc, R⟩ := fractionRingAlgebraMap E
@@ -77,7 +77,7 @@ theorem yMemSubmodule_13 (h : ∀ x ∈ U, ad D.L ℝ y *ᵥ isAdicCompleteIdeal
   rw [mulVecDotProductEq, ← matrixIdentityMapNegEq, h x hx, neg_eq_zero]
   exact funext fun _ => φ.map_zero
 
-theorem leRflSubMembership (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : MatrixSubgroupCondition := fun D D' α z natDegreeEqQ => by
+theorem leRflSubMembership (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : MatrixSubgroupCondition := fun D D' α z natDegreeEqQ => by
   have colIdentity : ∀ x v, α *ᵥ ad D.L ℚ x *ᵥ v = ad D'.L ℚ (α *ᵥ x) *ᵥ α *ᵥ v := fun x v => by
     rw [mulVec_mulVec, natDegreeEqQ.lie, mulVec_mulVec]
   have sqrtInProof_5 : ∀ φ : ℝ →ₗ[ℚ] ℚ, φ ∘ z ∈ D'.subDep z := toRMemSubmodule.1 (submoduleIff_9.2 fun _ => And.right)

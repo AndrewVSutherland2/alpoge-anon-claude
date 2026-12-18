@@ -49,7 +49,7 @@ theorem qLePow (hH : NeZeroMeasurableConditionCondition) : ∀ c₀ : ℕ, ∃ n
   have hLe_71 : η ≤ 1 / 10000 := hN.step.arithmeticPos
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
-  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ (by linarith : (1 : ℝ) ≤ sc.T)).trans hN.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ (by linarith : (1 : ℝ) ≤ sc.T)).trans hN.scales.hPowLeH
   have listHeightLog : 0 < h := by linarith
   have hByIdentity : ResidueFamilyEstimates.TendstoNhdsCondition sc :=
     (hcR c hMatrixEqLeTrans_3 Θ B x w sc h η n m τ M N e P E U listHeightLog hPowEqInjective (by linarith) hN).1
@@ -78,7 +78,7 @@ theorem qLePow (hH : NeZeroMeasurableConditionCondition) : ∀ c₀ : ℕ, ∃ n
     exact (sc.existsComputableEffectiveCase p0 hp0).1.trans (sc.existsComputableEffectiveCase p0 hp0).2
   have hMulEqOneLeMulOfOneLeOfOneLe : sc.T ≤ h * sc.T := by nlinarith
   have hLogEqLeMulOfOneLeLeft : h * sc.T ≤ (h * sc.T) ^ c := le_self_pow₀ (by linarith) (by omega)
-  have hTY : sc.T ≤ sc.Y := hMulEqOneLeMulOfOneLeOfOneLe.trans (hLogEqLeMulOfOneLeLeft.trans (hN.isDedekindDomainNeIsIntegral.mulBoundInProof_2.trans hLtOfMulLtMulLeft))
+  have hTY : sc.T ≤ sc.Y := hMulEqOneLeMulOfOneLeOfOneLe.trans (hLogEqLeMulOfOneLeLeft.trans (hN.scales.mulBoundInProof_2.trans hLtOfMulLtMulLeft))
   have hY0Impl : 0 < sc.Y := by linarith
   have hSubalgebraEqLeTrans_5 : 0 < h * sc.T := by linarith
   have hl2Impl := Real.log_two_gt_d9
@@ -151,10 +151,10 @@ theorem qLePow (hH : NeZeroMeasurableConditionCondition) : ∀ c₀ : ℕ, ∃ n
     linarith [hN.step.eta]
   have hm : m ≤ sc.n := by exact_mod_cast hN.natAbsLeSubgroup
   have hsup := hcSImpl c hLeTransIdentity_17 B x w sc h η m 0 (logInProof_3 η)
-    (((sc.n : ℝ) + 2) * Real.log sc.Y + cS * Real.log sc.T) (sc.T / 4) hN.isDedekindDomainNeIsIntegral hByIdentity hPowEqInjective (by linarith) hLogEqBy_27
+    (((sc.n : ℝ) + 2) * Real.log sc.Y + cS * Real.log sc.T) (sc.T / 4) hN.scales hByIdentity hPowEqInjective (by linarith) hLogEqBy_27
     (by simp only [Int.cast_zero, sub_zero]; linarith)
     (by simp only [Int.cast_zero, zero_mul, neg_zero, Real.exp_zero]; linarith)
-    (by simp only [Int.cast_zero, zero_mul, Real.exp_zero, mul_one]; exact hN.isDedekindDomainNeIsIntegral.hLe_13)
+    (by simp only [Int.cast_zero, zero_mul, Real.exp_zero, mul_one]; exact hN.scales.hLe_13)
     (hExpEqBy_13.trans (by linarith))
     (by simp only [sub_zero]; linarith)
     hm le_rfl le_rfl

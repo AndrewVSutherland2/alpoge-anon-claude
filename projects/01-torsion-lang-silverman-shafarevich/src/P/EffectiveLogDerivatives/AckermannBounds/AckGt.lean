@@ -27,10 +27,10 @@ theorem xLeAck (hm : 4 ≤ m) (hx : x ≤ ((ack m)^[5])^[c] b) (hc : c ≤ 10 ^ 
 
 theorem finrankBound_8 (k : ℕ) : E.constantZero k ≤ (ack 5)^[5] k := by
   have h := valuationConditionAck (le_refl 4)
-  have small : E.LamIdentityAbcStatementCondition.BelowInProof 0 (k + 20) 0 k :=
-    E.LamIdentityAbcStatementCondition.belowInProof (le_trans (by omega) (Nat.lt_two_pow_self (n := k + 20 + 0)).le)
+  have small : E.ConstantTowerBounds.BelowInProof 0 (k + 20) 0 k :=
+    E.ConstantTowerBounds.belowInProof (le_trans (by omega) (Nat.lt_two_pow_self (n := k + 20 + 0)).le)
   have h₁ : E.constantZero k ≤ ack 4 (8 + (k + 20 + 130)) :=
-    le_trans (E.LamIdentityAbcStatementCondition.belowConstantZero (by omega) small) (towerLeAck 8 (k + 20 + 130))
+    le_trans (E.ConstantTowerBounds.belowConstantZero (by omega) small) (towerLeAck 8 (k + 20 + 130))
   have h₂ : k + 158 ≤ ((ack 4)^[5])^[2 + 1] k := h.add_memInProof (h.bLePow 2 k) (xLePow_5 h (by omega) le_rfl)
   have h₃ : ∀ t, ack 4 t ≤ (ack 4)^[5] t := fun t => Function.id_le_iterate_of_id_le
     (fun s => (lt_ack_right 4 s).le) 4 (ack 4 t)

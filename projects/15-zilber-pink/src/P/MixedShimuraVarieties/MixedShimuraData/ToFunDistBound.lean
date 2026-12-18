@@ -163,7 +163,7 @@ theorem sInfIff {G : ℕ} {𝒮 : Set (Lie G)} {A : matrixSymplecticGroup G ℚ}
   ⟨fun h _ h' => (sInf_le h' :) h, fun h => (le_sInf fun 𝔥 h' => LieSubalgebra.lieSpan_le.2
     (Set.singleton_subset_iff.2 (h 𝔥 h')) : LieSubalgebra.lieSpan ℚ _ {A} ≤ sInf 𝒮) (LieSubalgebra.subset_lieSpan rfl)⟩
 
-theorem spanIdentityMatrix_2 (l1 : coefficientNormImpl) (m1 : SubringSubalgebraCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) : LieIntegralBoundCondition := by
+theorem spanIdentityMatrix_2 (l1 : ComplexStructureFacts) (m1 : SubringSubalgebraCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) : LieIntegralBoundCondition := by
   intro g r
   have spanIdentity_13 : ∀ T ∈ detEqUniv g r, SubringIsHomogeneousOneData (matrixInProof_12 (ofRealIdentity (rankLeMinpoly T))) := fun T hT => mapMatrixIdentity_5 ofRealHom ((l1 g).1 _ hT.2).2.1
   have gp : ∀ T ∈ detEqUniv g r, grImpl T ∈ OptimalSubvarieties.integralBound (evalIffAeval g r) := fun T hT => by

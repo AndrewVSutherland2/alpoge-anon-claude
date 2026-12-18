@@ -20,7 +20,7 @@ theorem valueNonneg_104 (hP : ValuationCondition_7) (β : Valuation k ℝ≥0) (
 end CoeProdRpowInvNatCastPowTheory
 
 open CoeProdRpowInvNatCastPowTheory in
-theorem rootSharpMordellConjecture_9 : ValuationConditionBelowCondition_3 := by
+theorem gaussValuation_le_traceBound : ValuationConditionBelowCondition_3 := by
   intro hP hS hO hF k K _ _ _ _ X s b hb β N w hN hβ φ hφ c ρ hρ ν hν
   obtain ⟨-, hfd, -, -⟩ := hO k K X s b hb
   have hk : CharZero k := IrreducibleSubmoduleCondition.charZeroInProof (F := K)

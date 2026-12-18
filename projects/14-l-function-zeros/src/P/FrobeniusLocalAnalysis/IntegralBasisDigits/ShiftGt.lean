@@ -13,7 +13,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.IsGaloisNonemptyOfSumNeZeroTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory ArtinLSeries.LocalResolutionData
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisNeZeroTheory ArtinLSeries.LocalResolutionData
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (E : LocalResolutionData L)
 
@@ -37,7 +37,7 @@ theorem depthGtMatrix {ι : Type} [Fintype ι] [DecidableEq ι] {m : ℕ} (hm : 
     intro i
     rw [UltrafilterTendstoAtTopRepData.depthEqM hm hmn]
     exact ((hdiscInProof_2 i.1) i.2).1
-  have h2 := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubmoduleZModCondition.reindexImpl E.w hω (matrixInProof_57 x y hxy).symm hs h
+  have h2 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubmoduleZModCondition.reindexImpl E.w hω (matrixInProof_57 x y hxy).symm hs h
   simpa only [Equiv.symm_symm] using h2
 
 theorem shiftGt {ι : Type} [Fintype ι] [DecidableEq ι] {q : ι → ℕ} [∀ z, NeZero (q z)]
@@ -48,9 +48,9 @@ theorem shiftGt {ι : Type} [Fintype ι] [DecidableEq ι] {q : ι → ℕ} [∀ 
   by_cases hz : z = x
   · subst hz
     rw [Function.update_self, ← hg1]
-    exact IsUniformLocal.locInProof (ValuationSubringAlgebraicNumbersNe_2.PiSplitAtPowLeftInjTheory.artinLSeriesLocalResolutionData_4 E.w X hX z) g
+    exact IsUniformLocal.locInProof (ValuationSubringAlgebraicNumbersNe_2.PiSplitAtPowLeftInjTheory.isUniformLocal_of_pi E.w X hX z) g
   · rw [Function.update_of_ne hz]
-    exact ValuationSubringAlgebraicNumbersNe_2.PiSplitAtPowLeftInjTheory.artinLSeriesLocalResolutionData_4 E.w X hX z
+    exact ValuationSubringAlgebraicNumbersNe_2.PiSplitAtPowLeftInjTheory.isUniformLocal_of_pi E.w X hX z
 
 end ArtinLSeries.IsGaloisNonemptyOfSumNeZeroTheory
 

@@ -108,7 +108,7 @@ theorem matrixBound_234 (𝔟 : SaturatedFamily A.M) (b e : ℕ) (m : Fin k) :
   rw [matrixIdentity_409, ← aevalIdentityIdentity_6 F m, matrixInProof_66, ← SubmoduleSystem.Sub.hIdentity]
   have hu : IsUnit (symPowMatrix (F.E.g m) e).det :=
     isUnit_iff_ne_zero.mpr (BinaryForms.ValInjValAddNatTheory.matrixNeZero_2 (F.E.det m) e)
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (Matrix.nonsing_inv_mul _ hu) (Matrix.mul_nonsing_inv _ hu)]
+  rw [SubmoduleSystem.Sub.comapIdentity (Matrix.nonsing_inv_mul _ hu) (Matrix.mul_nonsing_inv _ hu)]
   unfold SaturatedFamily.supportMemIdeal
   exact le_iSup (fun e => ((𝔟.b e).comap (symPowMatrix (F.E.g m) e)).map (trunc ℚ b e)) e
 
@@ -124,7 +124,7 @@ theorem submoduleSystemBound_11 (ℓ : Nat.Primes) (𝔟 : SaturatedFamily A.M) 
     subInProof_133 F ℓ 𝔟 b e ≤ SubmoduleSystem.Sub.pi (subInProof_130 F ℓ 𝔟 b) := by
   rw [SubmoduleSystem.Sub.subEqUniv]
   refine Finset.le_inf fun v _ => ?_
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIff]
+  rw [← SubmoduleSystem.Sub.comapIff]
   unfold subInProof_133
   rw [SubmoduleSystem.Sub.hIdentity, selEqNode]
   exact grpOverMonotoneLe F ℓ 𝔟 b e v
@@ -160,7 +160,7 @@ theorem matrixLeSubmoduleSystem_2 (ℓ : Nat.Primes) (𝔟 : SaturatedFamily A.M
       exact SubmoduleSystem.Sub.monoIdentity _ hB
     have h2 : (A.realize ℓ (𝔟.b e')).map (F.matrixInProof_231 b e * polyMulMatrix (univFilter_50 F b m) e' e) ≤
         SubmoduleSystem.Sub.comap (low (Fin b) m) ⊥ := by
-      rw [← SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.hIdentity, ← Matrix.mul_assoc,
+      rw [← SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.hIdentity, ← Matrix.mul_assoc,
         lowEqZero_5 F b he m, SubmoduleSystem.Sub.matrixEqBot]
     calc (subInProof_127 F ℓ 𝔟 b e' m).map (polyMulMatrix (univFilter_17 F b m) b b) =
           ((A.realize ℓ (𝔟.b e')).map (F.matrixInProof_231 b e * polyMulMatrix (univFilter_50 F b m) e' e)).map (matrixInProof_358 (Fin b) m) := by
@@ -172,7 +172,7 @@ theorem matrixLeSubmoduleSystem_2 (ℓ : Nat.Primes) (𝔟 : SaturatedFamily A.M
       matrixLeSubmoduleSystem m (fun v => (subInProof_130 F ℓ 𝔟 b v).map (polyMulMatrix (polynomialNode F i v) b b))
     have h2 : ((subInProof_130 F ℓ 𝔟 b m).map (polyMulMatrix (polynomialNode F i m) b b)).map (selImpl ℤ (fun j : Fin b => (j, m)))ᵀ ≤
         SubmoduleSystem.Sub.comap (low (Fin b) m) ⊥ := by
-      rw [← SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.hIdentity, lowEqZero_6, SubmoduleSystem.Sub.matrixEqBot]
+      rw [← SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.hIdentity, lowEqZero_6, SubmoduleSystem.Sub.matrixEqBot]
     calc ((subInProof_130 F ℓ 𝔟 b m).map (polyMulMatrix (univErase_5 F b i m) b b)).map (polyMulMatrix (univFilter_17 F b m) b b) =
           (((subInProof_130 F ℓ 𝔟 b m).map (polyMulMatrix (polynomialNode F i m) b b)).map
             (selImpl ℤ (fun j : Fin b => (j, m)))ᵀ).map (matrixInProof_358 (Fin b) m) := by

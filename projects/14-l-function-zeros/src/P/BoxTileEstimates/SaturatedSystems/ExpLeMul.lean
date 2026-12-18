@@ -8,9 +8,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
+namespace ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
 
-open ZeroFreeHalfPlane ArtinLSeries.FullImpl
+open ZeroFreeHalfPlane ArtinLSeries.CoreApproximation
 
 private theorem wlogLtOfLeOfNe (g : TendstoFinsetSumCondition) {i k : ℕ} (hik : i ≠ k) : Disjoint (g.tendstoGtElimDistinct i) (g.tendstoGtElimDistinct k) := by
   wlog h : i < k generalizing i k
@@ -258,4 +258,4 @@ theorem expLeMul_3 (g : TendstoFinsetSumCondition) {i₀ : ℕ} (hK : i₀ + ⌈
     Nat.ceil_mono (div_le_div_of_nonneg_right (Real.log_le_log (by norm_num) (by norm_num)) g.hValuePos_2.le)
   omega
 
-end ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
+end ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory

@@ -252,7 +252,7 @@ theorem infinit : FinrankSizeCondition := by
     have hgIImpl : ∀ w : InfinitePlace F, ∑ i : Fin (s + r) with j.val ≤ i.val,
         Real.log (w ((d.matrixInProof_155 ch (d.clsInfinitePlace ch w) j).2 i i)) = memOfValuationLeOne_2 w - memOfValuationLeOne_3 w := by
       intro w; rw [hnI, hLMemI]; exact logIdentity_100 w.1 (hI w).2.2 (hI w).1 j hjn
-    have constantHImpl : ∀ w : FinitePlace F, ∑ i : Fin (s + r) with j.val ≤ i.val,
+    have argumentInProof_140 : ∀ w : FinitePlace F, ∑ i : Fin (s + r) with j.val ≤ i.val,
         Real.log (w ((d.matrixInProof_155 ch (d.clsMatrix ch w) j).2 i i)) = hLamEqLamSubmodule w - lF w := by
       intro w; rw [hAddBound_16, hOutDistinct]; exact logIdentity_100 w.1 (hF w).2.2 (hF w).1 j hjn
     have hsupp : ∀ w ∉ T, hLamEqLamSubmodule w - lF w = 0 := by
@@ -263,7 +263,7 @@ theorem infinit : FinrankSizeCondition := by
       rw [submoduleFrame_2 w fun h => hw (hST h), hT w hw _ _ (hl _), hT w hw _ _ (hl _), Real.log_one,
         sub_self]
     unfold NumberFieldMatrixInfinitePlaceData.mvPolynomialInProof_4
-    simp_rw [hgIImpl, constantHImpl]
+    simp_rw [hgIImpl, argumentInProof_140]
     rw [finsum_eq_sum_of_support_subset (s := T) _ fun w hw => ?_]
     by_contra h; exact hw (hsupp w h)
   obtain ⟨δ, hAddIdentity_8⟩ : ∃ x : F, x = ((d.fieldIdentity (ch.π j) j).submatrix finSumFinEquiv.symm id).det :=

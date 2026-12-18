@@ -74,12 +74,12 @@ private theorem kIdentity_14 {V : (L ≃ₐ[ℚ] L) × ℕ} (hV : V ∈ E.kernel
     omega
   rw [e, Nat.add_mul_div_right _ _ hm, Nat.div_eq_of_lt hVr, zero_add]
 
-private theorem localBound_2 (f : ℕ → ℕ) {h j : ℕ} (hj : j < LocalImpl.StarCondition.rangeInProof_59 f h) :
-    ∃ i < h, LocalImpl.StarCondition.rangeInProof_59 f i ≤ j ∧ j < LocalImpl.StarCondition.rangeInProof_59 f (i + 1) := by
+private theorem localBound_2 (f : ℕ → ℕ) {h j : ℕ} (hj : j < ResidueTowers.StarCondition.rangeInProof_59 f h) :
+    ∃ i < h, ResidueTowers.StarCondition.rangeInProof_59 f i ≤ j ∧ j < ResidueTowers.StarCondition.rangeInProof_59 f (i + 1) := by
   induction h with
-  | zero => simp [LocalImpl.StarCondition.rangeInProof_59] at hj
+  | zero => simp [ResidueTowers.StarCondition.rangeInProof_59] at hj
   | succ h ih =>
-    by_cases hlt : j < LocalImpl.StarCondition.rangeInProof_59 f h
+    by_cases hlt : j < ResidueTowers.StarCondition.rangeInProof_59 f h
     · obtain ⟨i, hi, h1, h2⟩ := ih hlt
       exact ⟨i, by omega, h1, h2⟩
     · exact ⟨h, by omega, by omega, hj⟩
@@ -126,8 +126,8 @@ theorem logIdentity_59 (x : (L ≃ₐ[ℚ] L) × ℕ) (hx : x.2 < E.intermediate
     omega
 
 theorem localIdentity (f : MvPolynomialSubringCondition L) {V : (L ≃ₐ[ℚ] L) × ℕ} (hV : V ∈ E.kernelInProof) :
-    LocalImpl.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V) = E.univRange f V := by
-  unfold LocalImpl.StarCondition.rangeInProof_59 univRange
+    ResidueTowers.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V) = E.univRange f V := by
+  unfold ResidueTowers.StarCondition.rangeInProof_59 univRange
   refine Finset.sum_nbij' (E.iteratedPreimageCoord V) (fun x => E.artinLSeriesLocalResolutionData_6 x.2) ?_ ?_ ?_ ?_ ?_
   · intro k hk
     have hk' : k < E.artinLSeriesLocalResolutionData_10 V := Finset.mem_range.1 hk
@@ -187,14 +187,14 @@ theorem hkmMulBoundLe (f : MvPolynomialSubringCondition L) {V : (L ≃ₐ[ℚ] L
 theorem valueEqZero_299 (f : MvPolynomialSubringCondition L) {V : (L ≃ₐ[ℚ] L) × ℕ} (hV : V ∈ E.kernelInProof) {j : ℕ}
     (hj : E.univRange f V ≤ j) : E.localStarCondition f V j = 0 := by
   unfold localStarCondition
-  apply LocalImpl.StarCondition.matrixGtEqZero
+  apply ResidueTowers.StarCondition.matrixGtEqZero
   rw [localIdentity E f hV]
   exact hj
 
 theorem antitoneBound (f : MvPolynomialSubringCondition L) {V : (L ≃ₐ[ℚ] L) × ℕ} (hV : V ∈ E.kernelInProof) :
     Antitone (E.localStarCondition f V) ∧ ∀ j, 0 ≤ E.localStarCondition f V j := by
   have hμ : ∀ i < E.artinLSeriesLocalResolutionData_10 V, 0 ≤ E.expInProof_68 f V i := fun i _ => valueNonneg_275 E f V i
-  exact ⟨LocalImpl.StarCondition.antitoneMatrixGt hμ, fun j => LocalImpl.StarCondition.matrixGtNonneg hμ j⟩
+  exact ⟨ResidueTowers.StarCondition.antitoneMatrixGt hμ, fun j => ResidueTowers.StarCondition.matrixGtNonneg hμ j⟩
 
 theorem addLeSub_2 (f : MvPolynomialSubringCondition L) (hf : ∀ τ j, f τ j ≠ 0 → j + E.m₁ < E.intermediateFieldAlgebraicClosure) (hPdimT : (E.P : ℝ) ≤ E.sc.T)
     {V : (L ≃ₐ[ℚ] L) × ℕ} (hV : V ∈ E.kernelInProof) (j : ℕ) :
@@ -207,14 +207,14 @@ theorem addLeSub_2 (f : MvPolynomialSubringCondition L) (hf : ∀ τ j, f τ j �
   have hT : (0 : ℝ) < E.sc.T := by linarith
   have hlow0 := valueNonneg_309 E (E.intermediateFieldAlgebraicClosure - E.m₁)
   unfold localStarCondition
-  by_cases hj : LocalImpl.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V) ≤ j
-  · rw [LocalImpl.StarCondition.matrixGtEqZero hj, LocalImpl.StarCondition.matrixGtEqZero (le_trans hj (Nat.le_succ j))]
+  by_cases hj : ResidueTowers.StarCondition.rangeInProof_59 (E.artinLSeriesLocalResolutionData_9 f V) (E.artinLSeriesLocalResolutionData_10 V) ≤ j
+  · rw [ResidueTowers.StarCondition.matrixGtEqZero hj, ResidueTowers.StarCondition.matrixGtEqZero (le_trans hj (Nat.le_succ j))]
     exact ⟨Or.inl (by ring), by linarith⟩
   · push_neg at hj
     obtain ⟨i, hi, h1, h2⟩ := localBound_2 (E.artinLSeriesLocalResolutionData_9 f V) hj
-    rw [LocalImpl.StarCondition.matrixGtIdentity_6 hi h1 h2]
+    rw [ResidueTowers.StarCondition.matrixGtIdentity_6 hi h1 h2]
     have hdi : E.artinLSeriesLocalResolutionData_9 f V i ≠ 0 := by
-      rw [LocalImpl.StarCondition.rangeIdentity_119] at h2
+      rw [ResidueTowers.StarCondition.rangeIdentity_119] at h2
       omega
     have hfi : f (E.iteratedPreimageCoord V i).1 (E.iteratedPreimageCoord V i).2 ≠ 0 := by
       simpa only [artinLSeriesLocalResolutionData_9, if_pos hi] using hdi
@@ -272,7 +272,7 @@ theorem mulBoundInProof_46 {ι : Type} [Fintype ι] {f : ι → MvPolynomialSubr
         (antitoneBound E (artinLSeriesLocalResolutionData_3 f) hV).1 (Nat.zero_le j)
     _ = ∑ i ∈ Finset.range (E.artinLSeriesLocalResolutionData_10 V), (E.artinLSeriesLocalResolutionData_9 (artinLSeriesLocalResolutionData_3 f) V i : ℝ) * E.expInProof_68 (artinLSeriesLocalResolutionData_3 f) V i := by
         unfold localStarCondition
-        exact LocalImpl.StarCondition.matrixGtIdentity_2
+        exact ResidueTowers.StarCondition.matrixGtIdentity_2
     _ ≤ ∑ i ∈ Finset.range (E.artinLSeriesLocalResolutionData_10 V), (E.artinLSeriesLocalResolutionData_9 (artinLSeriesLocalResolutionData_3 f) V i : ℝ) * (Λ / E.P) := by
         refine Finset.sum_le_sum fun i hi => ?_
         by_cases hd : E.artinLSeriesLocalResolutionData_9 (artinLSeriesLocalResolutionData_3 f) V i = 0
@@ -280,7 +280,7 @@ theorem mulBoundInProof_46 {ι : Type} [Fintype ι] {f : ι → MvPolynomialSubr
         · exact mul_le_mul_of_nonneg_left (hpiece i (Finset.mem_range.1 hi) hd) (Nat.cast_nonneg _)
     _ = (E.univRange (artinLSeriesLocalResolutionData_3 f) V : ℝ) * (Λ / E.P) := by
         rw [← Finset.sum_mul, ← localIdentity E (artinLSeriesLocalResolutionData_3 f) hV]
-        unfold LocalImpl.StarCondition.rangeInProof_59
+        unfold ResidueTowers.StarCondition.rangeInProof_59
         push_cast
         rfl
     _ ≤ F * (Λ / E.P) :=
@@ -301,7 +301,7 @@ theorem addIdentity_373 (f : MvPolynomialSubringCondition L) (hf : ∀ τ j, f �
   have hanti : ∀ i k, i ≤ k → k < E.artinLSeriesLocalResolutionData_10 V → E.expInProof_68 f V k ≤ E.expInProof_68 f V i :=
     fun i k hik hk => hkmMulBoundLe E f hV hik hk
   have hle : ∀ j, E.localStarCondition_2 f V k j ≤ E.localStarCondition f V j := fun j =>
-    (LocalImpl.StarCondition.maxDropLeTangent (hμ k hk) j).trans (LocalImpl.StarCondition.tangentLeMatrixGt hμ hanti hk j)
+    (ResidueTowers.StarCondition.maxDropLeTangent (hμ k hk) j).trans (ResidueTowers.StarCondition.tangentLeMatrixGt hμ hanti hk j)
   refine ⟨hle, fun j hj => ?_, fun j => ?_⟩
   · have h1 := hle j
     rw [valueEqZero_299 E f hV hj] at h1
@@ -316,7 +316,7 @@ theorem addIdentity_373 (f : MvPolynomialSubringCondition L) (hf : ∀ τ j, f �
         nlinarith
       have e2 : E.g.β / E.P ≤ E.expInProof_12 (E.iteratedPreimageCoord V k).2 / E.P := div_le_div_of_nonneg_right hbl hP.le
       linarith
-    rcases LocalImpl.StarCondition.maxDropIdentity hμ ht hk htμ j with h0 | ⟨h1, h2⟩
+    rcases ResidueTowers.StarCondition.maxDropIdentity hμ ht hk htμ j with h0 | ⟨h1, h2⟩
     · exact Or.inl h0
     · exact Or.inr ⟨h1, h2.trans hs2Impl⟩
 

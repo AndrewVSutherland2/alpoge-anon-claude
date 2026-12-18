@@ -13,8 +13,8 @@ theorem originRedHringSecond : PrimeCharPCondition_21 := by
   refine ⟨PrimeCharPCondition_21.dualNumberInlAlgHom T h0, ?_⟩
   have hex : ∀ b, ∃ c : Fin (r + 1) → Fin (r + 1) → MvPolynomial (Fin (r + 1)) k, T.CommGroupTopologicalSpaceOpenData b →
       ∀ (R : Type) [CommRing R] [Algebra k R] (x y : Fin (r + 1) → R) (P Q : T.Pt (DualNumber R)),
-        T.RelativeInequalityAt P b (fun l => inl (x l) + inr (y l)) → T.RelativeInequalityAt Q b (fun l => inl (x l)) →
-        T.RelativeInequalityAt (P - Q) o fun a => inl (algebraMap k R (e a)) + inr (∑ l, aeval x (c a l) * y l) := by
+        T.HasChartCoords P b (fun l => inl (x l) + inr (y l)) → T.HasChartCoords Q b (fun l => inl (x l)) →
+        T.HasChartCoords (P - Q) o fun a => inl (algebraMap k R (e a)) + inr (∑ l, aeval x (c a l) * y l) := by
     intro b
     by_cases hb : T.CommGroupTopologicalSpaceOpenData b
     · obtain ⟨c, hc⟩ := PrimeCharPCondition_21.relativeInequalityAtGtInl T h0 hb

@@ -80,7 +80,7 @@ def polynomialMvPolynomial_6 {κ : Type} (V : (κ → ℂ) → Prop) (T : Finset
     p.2 * δ ≤ 1 → (∀ i, ‖v i - u i‖ ≤ δ) → (∀ i, ‖v' i - u i‖ ≤ δ) → 0 ≤ ε → (∀ a, ‖v (I a) - v' (I a)‖ ≤ ε) → ∀ i, ‖v i - v' i‖ ≤ p.2 * ε
 set_option synthInstance.maxSize 20000 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem elimCardIdentity_4 (coeffEqSign : K.SubringAddSubmonoidCondition_3) {R r N : ℕ} (b : ContainsSpecialLinearImpl R) (l : r ≤ R) {S : (Fin r → ℂ) × (Fin r → ℂ) → Prop} (h : ElimCardValuationSubringCondition R S) (i₀ : Fin r) (T : Finset (Fin r)) :
+theorem elimCardIdentity_4 (coeffEqSign : K.SubringAddSubmonoidCondition_3) {R r N : ℕ} (b : IsLarge R) (l : r ≤ R) {S : (Fin r → ℂ) × (Fin r → ℂ) → Prop} (h : ElimCardValuationSubringCondition R S) (i₀ : Fin r) (T : Finset (Fin r)) :
     elimCard (A 40 R) (polynomialMvPolynomial_6 (fun u => u i₀ = 1 ∧ S (u, u)) T N) := by
   have := coeffEqSign.sAImpl b
   have : K.mulIdentity (K.sAImpl b) r 0 := ⟨l⟩
@@ -284,7 +284,7 @@ theorem arithmeticEqMvPolynomial (minpolyIdentity : MonodromyFramework.CharZeroC
     (K.CsImpl.aevalIff (s := K.sAImpl B)).al (aevalEquivEqMinpoly subsemiringDep_6)
   rw [show (fun y => (S.C D).θ 3 (matrixInProof_4 (1 : FlipCondition D.n ℚ) *ᵥ y + 0)) = (S.C D).θ 3 from
     funext fun y => congrArg _ ((add_zero _).trans (nIdentity_2 y))] at grImpl
-  have B1Impl : ContainsSpecialLinearImpl (F R) := (ackBoundZeroLe g sd 1).1
+  have B1Impl : IsLarge (F R) := (ackBoundZeroLe g sd 1).1
   have : K.mulIdentity (K.monoMvPolynomial g B) ((S.C D).r 3) 1 := ⟨onePoint_2.r⟩
   have : K.mulIdentity (K.monoMvPolynomial g B) c.N 0 := ⟨le_trans (by
     simpa using LinearMap.finrank_le_finrank_of_injective (f := c.B.mulVecLin) c.op.2.2.2.1) sd.2.1.1⟩

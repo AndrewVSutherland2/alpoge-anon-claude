@@ -872,7 +872,7 @@ theorem frameHS_4 : UnlikelyIntersections.ModelPointCounting.SubgroupModelCondit
   have hcov : ∀ᶠ m in filterInProof_5, ∀ x ∈ frameInProof.pull S S' m, ∃ i, x ∈ subalgebraValuationSubring i m :=
     Filter.Eventually.of_forall fun m x hx =>
       ⟨⟨col m x, Nat.lt_succ_of_le (min_le_right _ _)⟩, Finset.mem_filter.2 ⟨hx, rfl⟩⟩
-  have hContainsSpecialLinearEqBy : ContainsSpecialLinearImpl T (frameInProof.pull S S') := by
+  have hContainsSpecialLinearEqBy : PolynomiallyLarge T (frameInProof.pull S S') := by
     obtain ⟨η, hη, hc⟩ := containsSpecialLinearLog
     refine ⟨η, hη, hc.mono fun m hm => le_trans hm ?_⟩
     have hsub : S' m ⊆ (frameInProof.pull S S' m).image (frameInProof.emb m) := by
@@ -922,7 +922,7 @@ theorem frameHS_4 : UnlikelyIntersections.ModelPointCounting.SubgroupModelCondit
   · filter_upwards [hSEqBy] with m hn
     exact ⟨g m (p0 m), fun x _ => rfl⟩
 
-theorem filterInProof_21 {α : Type} {T : ℕ → ℝ} {S : ArgCarrier α} (hT : UnlikelyIntersections.GL.submoduleInProof_26 T) (hB : ContainsSpecialLinearImpl T S) :
+theorem filterInProof_21 {α : Type} {T : ℕ → ℝ} {S : ArgCarrier α} (hT : UnlikelyIntersections.GL.submoduleInProof_26 T) (hB : PolynomiallyLarge T S) :
     ∀ᶠ m in filterInProof_5, (S m).Nonempty := by
   obtain ⟨η, -, h⟩ := hB
   refine h.mono fun m hm => ?_
@@ -957,7 +957,7 @@ theorem monoInProof_13 {M : ModelInProof} {S S' : SequenceOfBlowups_2 M.K 0} {g 
   fun j hj => (h j hj).mono fun m hm => ⟨hm.1, fun x hx => hm.2 x (hs m hx)⟩
 
 theorem andFilter {M : ModelInProof} {T : ℕ → ℝ} {S : SequenceOfBlowups_2 M.K 0} {g : ZetaCarrier_2 M} (hT : UnlikelyIntersections.GL.submoduleInProof_26 T)
-    (hB : ContainsSpecialLinearImpl T S) (h : ZetaCondition S g ∅) : False := by
+    (hB : PolynomiallyLarge T S) (h : ZetaCondition S g ∅) : False := by
   obtain ⟨δ, hδ⟩ := h
   obtain ⟨m, ⟨G, hG0Impl, hEqInProof_36, -, mvPolynomialEval_42⟩, ⟨x, hx⟩⟩ := (hδ.and (filterInProof_21 hT hB)).exists
   have hC : G = MvPolynomial.C (G.coeff 0) :=
@@ -1032,11 +1032,11 @@ theorem decayLogSubgroup : UnlikelyIntersections.ModelPointCounting.SubgroupMode
 theorem submoduleIdentityLie : UnlikelyIntersections.ModelPointCounting.ModelSequenceOfBlowupsCondition := by
   intro M T hL S g hT hR hB
   classical
-  have h0 : ∀ (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M), SubringCondition_2 M S g → ContainsSpecialLinearImpl T S → CardCondition_29 S g 0 → False := by
+  have h0 : ∀ (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M), SubringCondition_2 M S g → PolynomiallyLarge T S → CardCondition_29 S g 0 → False := by
     intro S g hR hB hK
     obtain ⟨_, _, _, h1, _⟩ := hL S g 0 ∅ hT hR hB hK Finset.card_empty
     omega
-  have key : ∀ (k : ℕ) (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M), SubringCondition_2 M S g → ContainsSpecialLinearImpl T S →
+  have key : ∀ (k : ℕ) (S : SequenceOfBlowups_2 M.K 0) (g : ZetaCarrier_2 M), SubringCondition_2 M S g → PolynomiallyLarge T S →
       CardCondition_29 S g k → False := by
     intro k
     induction k with
@@ -1044,7 +1044,7 @@ theorem submoduleIdentityLie : UnlikelyIntersections.ModelPointCounting.ModelSeq
     | succ k ih =>
       intro S g hR hB hK
       have step : ∀ 𝒥 : Finset (Finset M.ι), (∀ J ∈ 𝒥, J.card = k + 1) →
-          ∃ (S' : SequenceOfBlowups_2 M.K 0) (δ : ℕ), ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ 1 ≤ δ ∧
+          ∃ (S' : SequenceOfBlowups_2 M.K 0) (δ : ℕ), ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ 1 ≤ δ ∧
             ∀ J ∈ 𝒥, FilterMvPolynomialCondition δ S' g J := by
         intro 𝒥
         refine Finset.induction_on 𝒥 ?_ ?_

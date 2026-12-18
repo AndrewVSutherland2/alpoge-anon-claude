@@ -20,7 +20,7 @@ theorem chartAtEqFderiv : SubmoduleFiniteDimensionalCondition := fun n Q K ρ ε
 theorem powBoundInProof_211 {k R : ℕ} (h : 4 * k ≤ R) : finrankEqSubmodule^[k] R ≤ A 1 R := (ackBound_7 h).trans (ack_mono_left R (by norm_num : 4 ≤ 6))
 theorem matrixInProof_19.mono {n R R' : ℕ} {K : Type} [CommRing K] {T : FlipCondition n K} (h : matrixInProof_19 R T) (l : R ≤ R') : matrixInProof_19 R' T :=
   h.imp fun _ h => ⟨h.1, h.2.1.trans l, fun i => (h.2.2.1 i).trans (Nat.cast_le.2 l), h.2.2.2⟩
-theorem matrixInProof_577 {n R S : ℕ} (T : FlipCondition n ℚ) (b : PureShimuraBounds.ContainsSpecialLinearImpl R) (l : n ≤ S) (s : S ≤ finrankEqSubmodule (finrankEqSubmodule R)) (s3Impl : 3 ≤ S)
+theorem matrixInProof_577 {n R S : ℕ} (T : FlipCondition n ℚ) (b : PureShimuraBounds.IsLarge R) (l : n ≤ S) (s : S ≤ finrankEqSubmodule (finrankEqSubmodule R)) (s3Impl : 3 ≤ S)
     (h : ∀ i j, (T i j).den ≤ S ∧ |(T i j).num| ≤ S) : matrixInProof_19 (A 1 R) T := by
   have a : 3 * S ≤ finrankEqSubmodule (finrankEqSubmodule S) := (mulLeMax s3Impl le_rfl).trans (bLePow_2 _)
   obtain ⟨P, p0, d, c, e⟩ := EqIntCastCoeMulStarSelfTheory.pNeNatDegree_11 (M := finrankEqSubmodule (finrankEqSubmodule S)) T l (by omega) h (mulLeMax (mulLeMax le_rfl le_rfl) (isUnitFactorial S)) (by omega)
@@ -46,7 +46,7 @@ theorem ht {R : ℕ} {a x y : ℚ} (a1 : a.den = 1) (a2 : |a| ≤ 1) (r : 1 ≤ 
   push_cast
   refine mul_le_mul ?_ (by exact_mod_cast d) (Nat.cast_nonneg _) (by positivity)
   linarith [abs_add_le (a + x) (a + y), abs_add_le a x, abs_add_le a y, f x hx.2, f y hy.2]
-theorem matrixInProof_678 {n R : ℕ} (t : Fin 2 → FlipCondition n ℚ) (b : PureShimuraBounds.ContainsSpecialLinearImpl R) (l : n ≤ R) (h : ∀ k i j, (t k i j).den ≤ R ∧ |(t k i j).num| ≤ R) :
+theorem matrixInProof_678 {n R : ℕ} (t : Fin 2 → FlipCondition n ℚ) (b : PureShimuraBounds.IsLarge R) (l : n ≤ R) (h : ∀ k i j, (t k i j).den ≤ R ∧ |(t k i j).num| ≤ R) :
     matrixInProof_19 (A 1 R) (1 + t 0 + (1 + t 1)) := by
   have r : 4 ≤ R := le_trans (by norm_num) b
   have u : 4 * R ≤ 4 * R * (R * R) := Nat.le_mul_of_pos_right _ (Nat.mul_pos (by omega) (by omega))

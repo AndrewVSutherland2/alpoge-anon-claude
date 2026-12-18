@@ -10,12 +10,12 @@ public import P.GaloisPrimeEstimates.TowerConstants.LogLePrim
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.DepTauCardDepData
 
 namespace MGeThinTheory_2
 
-private theorem pairwiseGtDisjoint_2 {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) {n' : ℕ} (hn : t.n ≤ n') :
+private theorem pairwiseGtDisjoint_2 {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) {n' : ℕ} (hn : t.n ≤ n') :
     ∃ p : ℕ → ℝ, Monotone p ∧ (∀ d, g.β ≤ p d) ∧ (∀ d, p d ≤ g.expInProof_8 L) ∧
       t.rangeCardBound L = ∑ d ∈ Finset.range n', elimEqMatrix (d + 1) (Set.Ioc (p d) (p (d + 1))) := by
   by_cases hL : L ≤ g.K
@@ -28,7 +28,7 @@ private theorem pairwiseGtDisjoint_2 {g : TendstoFinsetSumCondition} {L : ℕ} (
   · push_neg at hL
     have h0 : t.finiteTypeEqSpec 0 = 0 := by rw [← t.flat g.K hL]; exact t.zero g.K le_rfl
     have hzeroImpl : ∀ i, t.finiteTypeEqSpec i = 0 := fun i => Nat.le_zero.mp (h0 ▸ t.anti (Nat.zero_le i))
-    let t0 : TowerConstantsImpl g 0 :=
+    let t0 : AntitoneWindowProfile g 0 :=
       ⟨fun _ => 0, fun _ _ _ => le_rfl, fun i hi => absurd hi (Nat.not_lt_zero i), fun _ _ => rfl⟩
     obtain ⟨p, hmono, hβ, hi, -, hsum⟩ :=
       t0.monotoneEqExp (n' := n') (Nat.zero_le _) (Nat.zero_le _)
@@ -41,18 +41,18 @@ private theorem pairwiseGtDisjoint_2 {g : TendstoFinsetSumCondition} {L : ℕ} (
       exact le_mul_of_one_le_right g.hValuePos.le (Real.one_le_exp (mul_nonneg (Nat.cast_nonneg L) g.hValuePos_2.le))
     · rw [← hsum]
       funext m μ
-      simp [TowerConstantsImpl.rangeCardBound, TowerConstantsImpl.cardBound_2, hzeroImpl]
+      simp [AntitoneWindowProfile.rangeCardBound, AntitoneWindowProfile.cardBound_2, hzeroImpl]
 
 end MGeThinTheory_2
 
 theorem logConditionGtPow (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hW : NeZeroLogCondition L) :
     ∃ κ : ℕ, 10 ≤ κ ∧
     ∀ (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondition) (β : L ≃ₐ[ℚ] L) (g : TendstoFinsetSumCondition) (Lp m h k Y q : ℕ) [NeZero q] (ℓ S G wd : ℝ)
-      (t : TowerConstantsImpl g Lp),
+      (t : AntitoneWindowProfile g Lp),
       w.AlgebraMapCondition_7 κ ω g Lp m h k Y ℓ S G wd → t.n ≤ 2 * m → LogCondition κ ω m ℓ S wd (2 * m) q →
       w.SrcCompatAevalIffTgtData ω S (2 * m) (fun (_ : Nat.Primes) (_ : Unit) => t.rangeCardBound Lp) β (fun _ => q) (m * wd)
         ((m : ℝ) ^ 38)⁻¹ := by
-  obtain ⟨c, hc⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.rangeLePrimes L hW
+  obtain ⟨c, hc⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.rangeLePrimes L hW
   refine ⟨c + 31, by omega, ?_⟩
   intro w ω β g Lp m h k Y q inst ℓ S G wd t hR subIff_4 hB
   obtain ⟨p, hmono, integerInProof_18, hpj, hsum⟩ := MGeThinTheory_2.pairwiseGtDisjoint_2 t subIff_4
@@ -126,7 +126,7 @@ theorem logConditionGtPow (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] 
           mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hMulLtN (by positivity)) (by linarith)
       _ = g.expInProof_8 Lp * (m : ℝ) ^ (40 * c + 2) := by ring
   rw [hsum]
-  refine ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SrcCompatAevalIffTgtData.localResolutionDataMatrix (hc w ω β S G ((m : ℝ) ^ 40) Y (2 * m) q p hR.powBoundAlgebraMap ?_ ?_ ?_ ?_ ?_ (by omega) ?_
+  refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SrcCompatAevalIffTgtData.localResolutionDataMatrix (hc w ω β S G ((m : ℝ) ^ 40) Y (2 * m) q p hR.powBoundAlgebraMap ?_ ?_ ?_ ?_ ?_ (by omega) ?_
     ?_ (fun d _ => hmono (Nat.le_succ d)) ?_ ?_ ?_ ?_ ?_ ?_ ?_) ?_ ?_
   ·
     exact hR.2.2.trans (hMem_24.trans (le_self_pow₀ hm1 (by norm_num)))
@@ -236,4 +236,4 @@ theorem logConditionGtPow (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] 
         _ ≤ ((m : ℝ) ^ 38)⁻¹ * S := mul_le_mul_of_nonneg_left pointsInProof_15 (by positivity)
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -11,7 +11,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.GaussianGeometryMethod.BoundedDegreeImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits NumberField Module
-open Arithmetic.E (PrimesPminLogPminData PowBoundAddBoundLamSqLeData ContainsSpecialLinearImpl maxInProof_2)
+open Arithmetic.E (PrimesPminLogPminData PowBoundAddBoundLamSqLeData IsAdmissibleScale maxInProof_2)
 
 def HermiteCondition (n m : ℕ) (F : Type) [Field F] [NumberField F] (J : ℝ) : Prop :=
   constantFamilyComparisonConstant n m * (1 + Real.log (finrank ℚ F)) ^ maxConstantFamily n ≤ J ∧ logFinrank_4 n F ≤ J
@@ -56,7 +56,7 @@ structure submoduleInProof_22 (S₀ : PrimesPminLogPminData A.d₀ n) (S : SubRe
     (Ω : ValuationIdentityElimCondition A.F n) : Prop where
   par : NumberFieldDepthCountPminData A.F n Q V U p j₀ J t
   num : PowBoundAddBoundLamSqLeData S₀ b J t
-  factorialBound : ContainsSpecialLinearImpl n b C S₀.c₀ J t
+  factorialBound : IsAdmissibleScale n b C S₀.c₀ J t
   above : Over S₀ S
   sizes : S₀.sizes = insertRange p G.r (V * J) G.ℓ t
   elimInProof_3 : FinSupportMonomialMvPolynomialData A 2000

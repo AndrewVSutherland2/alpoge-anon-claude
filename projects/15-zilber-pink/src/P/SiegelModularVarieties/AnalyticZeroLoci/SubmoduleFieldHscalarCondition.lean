@@ -17,7 +17,7 @@ def MatrixSubmoduleCondition_2 : Prop := ∀ (D : Dt) (a : D.IsCompactIndLinearI
 def SubringSubCondition_3 : Prop := ∀ (D : Dt) (M : ℕ) (ι : Type) [Fintype ι] (k : ι → ℕ) (f : ι → MatrixMvPolynomialCondition D.n ℝ → ℂ) (a : D.IsCompactIndLinearIndependentYData), 0 < M →
   (∀ i, D.subringInProof_4 M (k i) (f i)) → (∀ y ∈ D.X, ∃ i, f i y ≠ 0) → ∃ C : ℝ, ∀ y ∈ a.set, Real.exp (-(C * (1 + ‖y‖))) ≤ ∑ i, ‖f i y‖
 def CanonicalHeightsSubMembership_4 : Prop := SubringSubCondition_3 → MatrixSubmoduleCondition_2 → BaseExpCondition
-def CanonicalHeightsSubMembership_3 : Prop := F.CanonicalHeightsImpl → SubMembershipArithmeticAction_2 → MatrixSubmoduleCondition_2 → BaseExpCondition → TotalDegreeIdealCondition
+def CanonicalHeightsSubMembership_3 : Prop := F.MemCongruenceSubgroupIff → SubMembershipArithmeticAction_2 → MatrixSubmoduleCondition_2 → BaseExpCondition → TotalDegreeIdealCondition
 def supportMonomialSubalgebraCondition_2 : Prop := ∀ D : Dt, ∃ (e : ℕ) (u : D.subMembership 3 → ℝ), Summable u ∧
   ∀ y ∈ D.X, ∀ γ : D.subMembership 3, cardEqT D (arithmeticAction γ.1 y) ^ e ≤ (1 + ‖y‖) ^ e * u γ
 def SubmoduleSubmoduleAnalyticAt : Prop := ∀ (D : Dt) U y₁, D.SubSubmoduleCondition U y₁ → ∀ y ∈ D.submoduleSubmodule U y₁, ∃ t, StarCastGtCondition D t ∧ t * t = 1 ∧ t *ᵥ y₁ = y ∧
@@ -76,7 +76,7 @@ def AlgebraicNumbersCondition_4 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebrai
   ∃ (M a s : ℕ) (𝒜 : Fin (a + 1) → FlipCondition D.n ℚ) (c₀ : Fin (C.r M)) (I : Fin s → Fin (C.r 3)), 𝒜 0 = 1 ∧ MatrixZModCondition M 𝒜 ∧
     C.θ M p c₀ ≠ 0 ∧ MvPolynomialMemEvalIsPrimeData (subringMembership C M 𝒜 c₀ p) (fun b => .inr (0, c₁, I b)) ∧
     MvPolynomialEvalCondition_26 (subringMembership C M 𝒜 c₀ p) (fun b => .inr (0, c₁, I b)) fun c => .inr (0, c₁, c)
-def AnaConditionCondition : Prop := SubmoduleIsConnectedCondition → MinpolyIdentityPderivDivisibility → ValuationConditionSubCondition → MonodromyFramework.BasisDifferentiableCondition → MonodromyFramework.CharZeroCardCondition → AutomorphicForms.BasisAevalIdentityCondition → AutomorphicForms.SubalgebraCastGtCondition → F.CanonicalHeightsImpl → OptimalSubvarieties.UniformizingMaps.IsOpenDifferentiableOnCondition_2 → supportMonomialSubalgebraCondition_2 → AnalyticAtFderivCondition_4 → IsAlgClosedRangeCondition → ballInProof_2 → SubmoduleInrInlCondition →
+def AnaConditionCondition : Prop := SubmoduleIsConnectedCondition → MinpolyIdentityPderivDivisibility → ValuationConditionSubCondition → MonodromyFramework.BasisDifferentiableCondition → MonodromyFramework.CharZeroCardCondition → AutomorphicForms.BasisAevalIdentityCondition → AutomorphicForms.SubalgebraCastGtCondition → F.MemCongruenceSubgroupIff → OptimalSubvarieties.UniformizingMaps.IsOpenDifferentiableOnCondition_2 → supportMonomialSubalgebraCondition_2 → AnalyticAtFderivCondition_4 → IsAlgClosedRangeCondition → ballInProof_2 → SubmoduleInrInlCondition →
   CardAlgOfSizeCondition → BaseConditionAnalyticAtCondition → IsDomainIsIntegrallyClosedCondition → SubringSubCondition → AlgebraicNumbersCondition_4
 def SubmoduleFieldHscalarCondition : Prop := OptimalSubvarieties.SubringCharZeroCondition_2 → OptimalSubvarieties.ThetaGaloisOrbits.submoduleField → SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3 → ThetaFunctions.hscalarImpl → IdealIdentityAlgebraicNumbers → AlgebraicNumbersCondition_4 → SubringSubCondition → IsIntegralComapCondition → ∀ S, NumberFieldSubalgebraCondition S
 

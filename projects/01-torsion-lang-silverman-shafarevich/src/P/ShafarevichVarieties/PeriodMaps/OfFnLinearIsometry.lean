@@ -19,14 +19,14 @@ theorem aevalIff (f : Fin 0 → Matrix (Fin k) (Fin k) ℂ) (x : Fin k → ℂ) 
   rw [List.ofFn_zero, List.prod_nil, one_mulVec]
 
 theorem gen (θ : B → B →ₗ[ℂ] Matrix (Fin k) (Fin k) ℂ) (x : B → Fin k → ℂ) (s : B) (j : ℕ) (v : Fin j → B) :
-    GeneralPositionImpl θ (fun _ => {x}) s fun t => (List.ofFn fun i => θ t (v i)).prod *ᵥ x t := by
+    ThetaGenerated θ (fun _ => {x}) s fun t => (List.ofFn fun i => θ t (v i)).prod *ᵥ x t := by
   induction j with
   | zero =>
     simp only [aevalIff]
-    exact GeneralPositionImpl.base x rfl
+    exact ThetaGenerated.base x rfl
   | succ j ih =>
     simp only [succImpl]
-    exact GeneralPositionImpl.field _ (v 0) (ih fun i => v i.succ)
+    exact ThetaGenerated.field _ (v 0) (ih fun i => v i.succ)
 
 theorem instValuationSubringMax (β : Fin k → ℂ) : detIdentity β = ‖ev β‖ ^ 2 := (EuclideanSpace.norm_sq_eq (ev β)).symm
 

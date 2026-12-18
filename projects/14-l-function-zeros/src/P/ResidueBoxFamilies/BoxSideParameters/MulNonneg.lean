@@ -55,7 +55,7 @@ theorem mulNonneg_8 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
         (sc.T ^ (1 / 1000 : ℝ)) (sc.T ^ (1 / 100 : ℝ)) (sc.T ^ (-(1 / 2 : ℝ))),
       ∃ ζ : ∀ α : ArtinLSeriesCarrier_3 m ⌊cp * m / 2⌋₊ Λ (N₀ * κ * N' * N''), NeZeroFamZModCellData w sc (2 ^ eq₂) ((matrixInProof_353 f α).of_applyInProof h η),
         (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) ∧
-        CondSuccCondition S.y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)
+        CondSuccCondition S.y (FamImpl.pi fun α => (ζ α).toFamImpl)
           ((subringMvPolynomial_2 * ε + x ^ (-(A₁ / 3))) * Real.sqrt (Fintype.card (ArtinLSeriesCarrier_3 m ⌊cp * m / 2⌋₊ Λ (N₀ * κ * N' * N'')))) := by
   obtain ⟨hScIdentity_24, hK⟩ := existsSideCard hH
   obtain ⟨hPowBound_159, hU⟩ := sideIdentity hH hT
@@ -87,7 +87,7 @@ theorem mulNonneg_8 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
   have hl2Impl : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hcTImpl : (0 : ℝ) ≤ (max (max c₁ c₂) (max c₃ c₄) : ℕ) * Real.log sc.T := mul_nonneg (Nat.cast_nonneg _) hLogBound_42
   have hErrBound : 0 ≤ ResidueFamilyEstimates.oneInProof sc 9 := Real.rpow_nonneg hT0Impl _
-  have hMaxEqArtinLSeries : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce (max (max c₁ c₂) (max c₃ c₄)) B x sc h := ArtinLSeries.CutOutInWeightImpl.PostCarrier.leTransMaxBound hx1 hc' hSet
+  have hMaxEqArtinLSeries : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce (max (max c₁ c₂) (max c₃ c₄)) B x sc h := ArtinLSeries.ProductFamilyEstimates.PostCarrier.leTransMaxBound hx1 hc' hSet
   have hr1 : 1 ≤ ⌊cp * m / 2⌋₊ := hN.hRBound
   have hrm : ⌊cp * m / 2⌋₊ < m := hN.addBound_228
   have hmn : m ≤ sc.n := hN.natAbsLeSubgroup
@@ -113,7 +113,7 @@ theorem mulNonneg_8 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
     have h1 : 0 ≤ ε * (sc.n : ℝ) * ((side : ℝ) * Real.log 2) ^ 2 := by
       have := mul_nonneg hε (Nat.cast_nonneg (α := ℝ) sc.n); positivity
     exact mul_nonneg (mul_nonneg hC0Impl (by positivity)) (by nlinarith [sq_nonneg (sc.n : ℝ)])
-  have hFieldEqPow := artinLSeriesLeCard (fun α : (DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ => MatrixInProof.matrixInProof_42 (artinLSeries_20 f α.1.1))
+  have hFieldEqPow := sum_wt_le_card_mul (fun α : (DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ => MatrixInProof.matrixInProof_42 (artinLSeries_20 f α.1.1))
     (fun α j k => matrixLeOne_2 _ j k) hValueNonneg_21 hOneBound_22 m
   have hMatrixIdentity_170 : 0 ≤ ∑ α : (DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (artinLSeries_20 f α.1.1)) η m 0 (logInProof_3 η) :=
     Finset.sum_nonneg fun α _ => valueNonneg_26 _ hValueNonneg_21.le _ _ _
@@ -153,16 +153,16 @@ theorem mulNonneg_8 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
   have hcard2 : (Fintype.card (((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin (⌊cp * m / 2⌋₊ + 1)) : ℝ) =
       Fintype.card Λ * (⌊cp * m / 2⌋₊ + 1) * N₀ * κ * (⌊cp * m / 2⌋₊ + 1) := by
     rw [hCardIdentity_114]; push_cast; ring
-  have hMvPolynomialEval := artinLSeriesLeCard (fun α : ((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin (⌊cp * m / 2⌋₊ + 1) => matrixInProof_103 ⌊cp * m / 2⌋₊ (artinLSeries_20 f α.1.1.1) α.2)
+  have hMvPolynomialEval := sum_wt_le_card_mul (fun α : ((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin (⌊cp * m / 2⌋₊ + 1) => matrixInProof_103 ⌊cp * m / 2⌋₊ (artinLSeries_20 f α.1.1.1) α.2)
     (fun α j k => (logInProof_37 hr1 (hValueEqZero_19.1 α.1.1.1) (logNonneg_16 hValueNonneg_21 hValueEqZero_19 α.1.1.1) α.2).2.1 j k) hValueNonneg_21 hOneBound_22 m
   have hSumNonneg : 0 ≤ ∑ α : ((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin (⌊cp * m / 2⌋₊ + 1),
       MatrixInProof.wt (matrixInProof_103 ⌊cp * m / 2⌋₊ (artinLSeries_20 f α.1.1.1) α.2) η m 0 (logInProof_3 η) :=
     Finset.sum_nonneg fun α _ => valueNonneg_26 _ hValueNonneg_21.le _ _ _
-  have hValuePos_32 : 0 ≤ artinLSeries_9 (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε) := by unfold artinLSeries_9; exact mul_nonneg hC0Impl (by positivity)
+  have hValuePos_32 : 0 ≤ nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε) := by unfold nextX; exact mul_nonneg hC0Impl (by positivity)
   have heq : (0 : ℝ) ≤ eq' * Real.log 2 := mul_nonneg (Nat.cast_nonneg _) hl2Impl
   have shortInProof_3 : (0 : ℝ) ≤ (max (max C₁ C₂) (max C₃ C₄)) * sc.n := mul_nonneg hC0Impl (Nat.cast_nonneg _)
   obtain ⟨S₃⟩ := hS (max (max c₁ c₂) (max c₃ c₄)) ((le_max_left _ _).trans (le_max_right _ _)) hOrder_17 B x w sc h η m ⌊cp * m / 2⌋₊ ((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ)
-    (fun α => artinLSeries_20 f α.1.1) N' eq' e₁ e₁' eq₂ e₃ _ _ _ _ _ _ _ _ _ _ _ (artinLSeries_9 (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε))
+    (fun α => artinLSeries_20 f α.1.1) N' eq' e₁ e₁' eq₂ e₃ _ _ _ _ _ _ _ _ _ _ _ (nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε))
     hMaxEqArtinLSeries hx1 (powLeLeTrans hN.sideInProof_3 rfl le_rfl hCardIdentity_114.le) hN.clog hN.hLogLePow_9 hr1 (by exact_mod_cast hmn)
     (by exact_mod_cast hrm.le.trans hmn) hCastSuccIdentity hHahnSeriesDistinct hN.hValueNonpos hN.hExpBound_6 hN.hPowBound_66 hN.N'_le
     hN.hPowLeEq_2 hN.hPowLeEq_4 hN.hPowBound_63 hN.hPowBound_56 hN.hPowBound_59 hN.hPowBound_55 hN.hEqLeAdd hN.hEqBound_2 hN.hEqBound
@@ -173,9 +173,9 @@ theorem mulNonneg_8 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
       refine le_trans (mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)) hN.D₂
       have h1 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hMvPolynomialEval (by linarith : (0 : ℝ) ≤ h)) heq
       rw [hcard2] at h1 ⊢
-      unfold artinLSeries_9
+      unfold nextX
       linarith)
-    hValuePos_32 (le_of_eq (by unfold artinLSeries_9; ring))
+    hValuePos_32 (le_of_eq (by unfold nextX; ring))
     (add_nonneg (mul_nonneg (mul_nonneg hC0Impl (by positivity)) hSqrtEqBy_7) (Real.rpow_nonneg hT0Impl _)) hN.hSqrtLePow_5
     (add_nonneg (add_nonneg (mul_nonneg hC0Impl (add_nonneg (mul_nonneg hC0Impl hε) hErrBound))
       (mul_nonneg (mul_nonneg hC0Impl (by positivity)) hSqrtEqBy_7)) (Real.rpow_nonneg hSideIdentity_5 _)) hN.totalDegreeBound_10 hN.hEqLePow
@@ -197,41 +197,41 @@ theorem mulNonneg_8 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
   have hcard3 : (Fintype.card ((((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin N') × Fin (⌊cp * m / 2⌋₊ + 1)) : ℝ) =
       Fintype.card Λ * (⌊cp * m / 2⌋₊ + 1) * N₀ * κ * N' * (⌊cp * m / 2⌋₊ + 1) := by
     rw [hCardIdentity_115]; push_cast; ring
-  have hFinitePlaceEqLog := artinLSeriesLeCard (fun α : (((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin N') × Fin (⌊cp * m / 2⌋₊ + 1) =>
+  have hFinitePlaceEqLog := sum_wt_le_card_mul (fun α : (((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin N') × Fin (⌊cp * m / 2⌋₊ + 1) =>
       matrixInProof_111 (matrixInProof_103 ⌊cp * m / 2⌋₊ (artinLSeries_20 f α.1.1.1.1) α.2) (1 / 2))
     (fun α j k => le_trans tsub_le_self
       ((logInProof_37 hr1 (hValueEqZero_19.1 α.1.1.1.1) (logNonneg_16 hValueNonneg_21 hValueEqZero_19 α.1.1.1.1) α.2).2.1 j k)) hValueNonneg_21 hOneBound_22 m
   have hSumNonneg_2 : 0 ≤ ∑ α : (((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin N') × Fin (⌊cp * m / 2⌋₊ + 1),
       MatrixInProof.wt (matrixInProof_111 (matrixInProof_103 ⌊cp * m / 2⌋₊ (artinLSeries_20 f α.1.1.1.1) α.2) (1 / 2)) η m 0 (logInProof_3 η) :=
     Finset.sum_nonneg fun α _ => valueNonneg_26 _ hValueNonneg_21.le _ _ _
-  have hMaxNonneg : 0 ≤ artinLSeries_9 (max (max C₁ C₂) (max C₃ C₄)) sc.n (artinLSeries_9 (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε)) := by
-    unfold artinLSeries_9 at hValuePos_32 ⊢; exact mul_nonneg hC0Impl (add_nonneg hValuePos_32 (by positivity))
+  have hMaxNonneg : 0 ≤ nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε)) := by
+    unfold nextX at hValuePos_32 ⊢; exact mul_nonneg hC0Impl (add_nonneg hValuePos_32 (by positivity))
   have hLogEqMulNonneg_10 : (0 : ℝ) ≤ eq₂ * Real.log 2 := mul_nonneg (Nat.cast_nonneg _) hl2Impl
   have hExpConditionEqBy : ExpCondition_2 η m (fun α : (((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin N') => artinLSeries_20 f α.1.1.1) := by
     unfold ExpCondition_2 at hValueEqZero_19 ⊢
     exact ⟨fun α k => hValueEqZero_19.1 α.1.1.1 k, fun α k => hValueEqZero_19.2 α.1.1.1 k⟩
   have frameInProof_9 : h * (∑ α : (((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin N') × Fin (⌊cp * m / 2⌋₊ + 1),
         MatrixInProof.wt (matrixInProof_111 (matrixInProof_103 ⌊cp * m / 2⌋₊ (artinLSeries_20 f α.1.1.1.1) α.2) (1 / 2)) η m 0 (logInProof_3 η)) * (eq₂ * Real.log 2) +
-      (max (max C₁ C₂) (max C₃ C₄)) * h * Fintype.card ((((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin N') × Fin (⌊cp * m / 2⌋₊ + 1)) * (artinLSeries_9 (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε) + sc.n ^ 2) ≤
+      (max (max C₁ C₂) (max C₃ C₄)) * h * Fintype.card ((((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin N') × Fin (⌊cp * m / 2⌋₊ + 1)) * (nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε) + sc.n ^ 2) ≤
       h * (Fintype.card Λ * (⌊cp * m / 2⌋₊ + 1) * N₀ * κ * N' * (⌊cp * m / 2⌋₊ + 1)) * m * (eq₂ * Real.log 2) +
-        h * (Fintype.card Λ * (⌊cp * m / 2⌋₊ + 1) * N₀ * κ * N' * (⌊cp * m / 2⌋₊ + 1)) * artinLSeries_9 (max (max C₁ C₂) (max C₃ C₄)) sc.n (artinLSeries_9 (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε)) := by
+        h * (Fintype.card Λ * (⌊cp * m / 2⌋₊ + 1) * N₀ * κ * N' * (⌊cp * m / 2⌋₊ + 1)) * nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε)) := by
     have h1 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hFinitePlaceEqLog (by linarith : (0 : ℝ) ≤ h)) hLogEqMulNonneg_10
     rw [hcard3] at h1 ⊢
     have h2 : (max (max C₁ C₂) (max C₃ C₄)) * h * (Fintype.card Λ * (⌊cp * m / 2⌋₊ + 1) * N₀ * κ * N' * (⌊cp * m / 2⌋₊ + 1)) *
-        (artinLSeries_9 (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε) + sc.n ^ 2) =
-        h * (Fintype.card Λ * (⌊cp * m / 2⌋₊ + 1) * N₀ * κ * N' * (⌊cp * m / 2⌋₊ + 1)) * artinLSeries_9 (max (max C₁ C₂) (max C₃ C₄)) sc.n (artinLSeries_9 (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε)) := by
-      conv_rhs => rw [artinLSeries_9]
+        (nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε) + sc.n ^ 2) =
+        h * (Fintype.card Λ * (⌊cp * m / 2⌋₊ + 1) * N₀ * κ * N' * (⌊cp * m / 2⌋₊ + 1)) * nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε)) := by
+      conv_rhs => rw [nextX]
       ring
     linarith
   obtain ⟨S₄, ζ, hζ, valuationAlgebraMap_5⟩ := hM (max (max c₁ c₂) (max c₃ c₄)) ((le_max_right _ _).trans (le_max_right _ _)) nEq_2 B x w sc h η β m ⌊cp * m / 2⌋₊
-    (((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin N') (fun α => artinLSeries_20 f α.1.1.1) N'' eq₂ e₃ _ _ _ _ _ _ _ _ _ _ _ (artinLSeries_9 (max (max C₁ C₂) (max C₃ C₄)) sc.n (artinLSeries_9 (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε)))
+    (((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin N') (fun α => artinLSeries_20 f α.1.1.1) N'' eq₂ e₃ _ _ _ _ _ _ _ _ _ _ _ (nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε)))
     hMaxEqArtinLSeries hx1 (powLeLeTrans hN.sideInProof_5 rfl le_rfl hCardIdentity_115.le) hN.clog hβ hAddBound_15 hr1 hrm.le (by exact_mod_cast hmn)
     hExpConditionEqBy (fun α k hk => mulBoundInProof_206 hcp hValueNonneg_21 hOneBound_22 hβ hAddBound_15 sideInProof_9 α.1.1.1 k hk) hMulEqBy_225 hN.hValueNonpos hN.hExpBound_7
     hN.hPowBound_50 hN.hPowBound_69 hN.hLogBound_32
     (one_le_mul_of_one_le_of_one_le (Real.one_le_rpow hSideIdentity_3 hC0Impl) hLeTransIdentity_28) hN.R₃
     (add_nonneg (mul_nonneg (mul_nonneg (by linarith) hSumNonneg_2) hLogEqMulNonneg_10)
       (mul_nonneg (mul_nonneg (mul_nonneg hC0Impl (by linarith)) (Nat.cast_nonneg _)) (add_nonneg hValuePos_32 (by positivity))))
-    (le_trans frameInProof_9 hN.D₃) hMaxNonneg (le_of_eq (by unfold artinLSeries_9; ring))
+    (le_trans frameInProof_9 hN.D₃) hMaxNonneg (le_of_eq (by unfold nextX; ring))
     hN.hPowLeN hN.hNLeT
     (le_trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (by linarith [frameInProof_9]) (by norm_num))
       (Nat.cast_nonneg _)) hN.nLog)

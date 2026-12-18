@@ -22,7 +22,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.CompHmnTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.HZSqrtPosTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.HZSqrtPosTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -38,12 +38,12 @@ theorem zModGtDepth {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRep
       (E' : Unit × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ (UltrafilterTendstoAtTopRepData.depth sc m).n)),
       w.ScCondition P (UltrafilterTendstoAtTopRepData.depth sc m).n sc.τ E (fun k => w.submoduleInProof_5 1 (submoduleExpIdentity_31 k)) ∧
       w.ScCondition P (UltrafilterTendstoAtTopRepData.depth sc m).n sc.τ E' (fun _ => w.submoduleInProof_5 1 X) ∧
-      dist ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n (S i.1 i.2) (E i)) ⊞₂
+      dist ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (S i.1 i.2) (E i)) ⊞₂
           w.polynomialIdentity P (entropyFiltration w.W (fun o k => w.submoduleSubfieldZMod 1 (submoduleExpIdentity_31 k) (fun o' => -w.submoduleInProof_5 1 X o') o)))
         ((boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) =>
-            w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n ((∑ k, S k) p.2) (E' p)) ⊞₂ w.polynomialIdentity P (entropyFiltration w.W (fun o k => w.submoduleSubfieldZMod 1 (submoduleExpIdentity_31 k) (fun o' => -w.submoduleInProof_5 1 X o') o))) ≤
+            w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n ((∑ k, S k) p.2) (E' p)) ⊞₂ w.polynomialIdentity P (entropyFiltration w.W (fun o k => w.submoduleSubfieldZMod 1 (submoduleExpIdentity_31 k) (fun o' => -w.submoduleInProof_5 1 X o') o))) ≤
         sc.e * sc.T ^ 2 ∧
-      |conePairing (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P (UltrafilterTendstoAtTopRepData.depth sc m).n (S i.1 i.2) (E i))
+      |conePairing (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P (UltrafilterTendstoAtTopRepData.depth sc m).n (S i.1 i.2) (E i))
                (w.polynomialIdentity P (entropyFiltration w.W (fun o k => w.submoduleSubfieldZMod 1 (submoduleExpIdentity_31 k) (fun o' => -w.submoduleInProof_5 1 X o') o)))| ≤ sc.e * sc.T ^ 2 := by
   classical
   intro P hP
@@ -65,7 +65,7 @@ theorem zModGtDepth {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRep
   have hPowLeT_2 : (Fintype.card κ : ℝ) ^ 4 ≤ sc.T := (pow_le_pow_left₀ (by positivity) hcard 4).trans hLogIdentity_13.le
   have hk1Impl : (1 : ℝ) ≤ Fintype.card κ := by exact_mod_cast (by omega : 1 ≤ Fintype.card κ)
   have hkT : (Fintype.card κ : ℝ) ≤ sc.T := (le_self_pow₀ hk1Impl (by norm_num)).trans hPowLeT_2
-  have h8Impl : 8 * (Fintype.card κ : ℝ) * Fintype.card w.D ≤ sc.T := orderLeAbcStatement hT hk1Impl hPowLeT_2 hd1Impl hdc hAlgebraMapLeT
+  have h8Impl : 8 * (Fintype.card κ : ℝ) * Fintype.card w.D ≤ sc.T := eight_mul_mul_le_of_pow_le hT hk1Impl hPowLeT_2 hd1Impl hdc hAlgebraMapLeT
   have hPowEqLeCeil_3 : ((((P : ℕ) ^ m) : ℕ) : ℝ) / q' ≤ sc.τ / sc.T := powBoundInProof_804 w hc (hS k₀) hq' hP
   have hLogBound_45 : ((((P : ℕ) ^ m) : ℕ) : ℝ) / q ≤ sc.τ / sc.T := powBoundInProof_804 w hc (hS k₀) hq hP
   have hτ1 : sc.τ ≤ 1 := by
@@ -169,7 +169,7 @@ theorem zModGtDepth {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRep
     unfold rangeIoi_5 at h0
     exact (Finset.sum_eq_zero_iff_of_nonneg (fun τ _ => valueNonneg_60 _ _ _)).1 h0 τ (Finset.mem_univ _)
   have hConeIdentity_15 : ∀ k l τ, k ≠ l → ZeroFreeHalfPlane.Cone.cardEqT (P : ℕ) m (S k τ) (S l τ) = 0 := fun k l τ existsDenCast => by
-    rw [ZeroFreeHalfPlane.coneIdentity_8 w.fueterPolyaConjectureStatement (le_refl _) 
+    rw [ZeroFreeHalfPlane.coneIdentity_8 w.window_spec (le_refl _) 
       (ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.IsGaloisDistTriangleTheory.DepthLeSqrtOfSqLeTheory.oneStrictBound_22 hc (hS k) hP τ)
       (ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.IsGaloisDistTriangleTheory.DepthLeSqrtOfSqLeTheory.oneStrictBound_22 hc (hS l) hP τ)]
     exact hYIdentity_2 k l τ existsDenCast
@@ -204,7 +204,7 @@ theorem zModGtDepth {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRep
     have hsq : Real.sqrt ((m : ℝ) * Real.log ((P : ℕ) : ℝ)) ≤ Real.sqrt sc.T := Real.sqrt_le_sqrt differentiableOnEqExp
     have hcard2 : (Fintype.card (κ × (L ≃ₐ[ℚ] L)) : ℝ) = Fintype.card κ * Fintype.card w.D := by
       rw [Fintype.card_prod, Nat.cast_mul, CardEqNatCardCardAutEqFinrankTheory.cardIdentity_22 w]
-    have hSpanGtDerivation : radius (boxSum Finset.univ fun i : κ × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P m (S i.1 i.2)
+    have hSpanGtDerivation : radius (boxSum Finset.univ fun i : κ × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P m (S i.1 i.2)
         (fun o => E' ((), i.2) o + w.fractionRingAlgebraMap P m (i.2 • ZeroFreeHalfPlane.Field.lieLeNorm (w.linearIndependentMemSubmodule 1) (w.submoduleSubfieldZMod 1 (submoduleExpIdentity_34 i.1) (fun o' => -w.submoduleInProof_5 1 X o') o)))) ≤
         Fintype.card κ * Fintype.card w.D * Real.sqrt sc.T := by
       rw [← hcard2]

@@ -16,13 +16,13 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.BoxNeZeroTheory
+namespace ArtinLSeries.ProductFamilyEstimates.BoxNeZeroTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
-private theorem oneBound_71 (β : ℝ) (r : ℕ) (l : Fin (artinLSeriesCutOutInWeight β r + 1)) : artinLSeriesCutOutInWeight_4 β r l ≤ 1 := by
+private theorem oneBound_71 (β : ℝ) (r : ℕ) (l : Fin (stepCount β r + 1)) : artinLSeriesCutOutInWeight_4 β r l ≤ 1 := by
   unfold artinLSeriesCutOutInWeight_4 artinLSeriesCutOutInWeight_2
   apply div_le_one_of_le₀ _ (by positivity)
   exact Nat.cast_le.mpr (by omega)
@@ -48,8 +48,8 @@ private def eqvFam {sc : UltrafilterTendstoAtTopRepData} {Q : ℕ} [NeZero Q] {a
 private theorem valuationSubringInProof_87 {sc : UltrafilterTendstoAtTopRepData} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {β : ℝ} {r : ℕ} {Q : ℕ}
     [NeZero Q] {st : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc Q (st α))
     (X : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q) (hX : IsUniformLocal X) :
-    (valuationSubringInProof_9 (β := β) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X =
-      (FamImpl.productSubmodules fun x : SubringOrderExponentTestData Φ β r =>
+    (valuationSubringInProof_9 (β := β) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X =
+      (FamImpl.pi fun x : SubringOrderExponentTestData Φ β r =>
         (eqvFam (J x.1) (artinLSeriesCutOutInWeight_4 β r x.2) (oneBound_71 β r x.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X := by
   classical
   have hXIdentity_6 : ∀ x : SubringOrderExponentTestData Φ β r, IsUniformLocal fun o => X o x := fun x => volumeIco (X := fun x o => X o x) hX x
@@ -67,7 +67,7 @@ theorem valuationSubringInProof_56 {sc : UltrafilterTendstoAtTopRepData} (hT : R
     {Q : ℕ} [NeZero Q] {st : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc Q (st α))
     (hM : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) (hLogLePow_11 : Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ))
     {S : ℝ} (hS : Fintype.card (SubringOrderExponentTestData Φ β r) * Real.log Q ≤ S) :
-    distLeAdd (valuationSubringInProof_9 (β := β) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) S 8
+    distLeAdd (valuationSubringInProof_9 (β := β) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) S 8
       (ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) := by
   classical
   have hS' : ∑ _x : SubringOrderExponentTestData Φ β r, Real.log ((fun _ : SubringOrderExponentTestData Φ β r => Q) _x) ≤ S := by
@@ -78,4 +78,4 @@ theorem valuationSubringInProof_56 {sc : UltrafilterTendstoAtTopRepData} (hT : R
   rw [valuationSubringInProof_87 J X hX, valuationSubringInProof_87 J X' hX']
   exact hmodImpl X X' hX hX' τ inlInProof_57 hτ1 hpr
 
-end ArtinLSeries.CutOutInWeightImpl.BoxNeZeroTheory
+end ArtinLSeries.ProductFamilyEstimates.BoxNeZeroTheory

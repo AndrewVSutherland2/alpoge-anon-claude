@@ -4,9 +4,9 @@ import P.ClassFieldTheory.RiemannHypothesisReductions.DedekindZetaEqDirichletCha
 import P.ClassFieldTheory.RiemannHypothesisReductions.ValueNeZero
 import P.ClassFieldTheory.RiemannHypothesisReductions.IsOpenIsOpenLtEq
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -45,6 +45,6 @@ theorem schemeSetting_6 (h : NumberFieldDifferentiableCondition_3) : NeZeroDiric
   · exact hDirichletCharacter s hs0 hZImpl
   · exact absurd hB (valueNeZero_225 (K := K) hN hs0)
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

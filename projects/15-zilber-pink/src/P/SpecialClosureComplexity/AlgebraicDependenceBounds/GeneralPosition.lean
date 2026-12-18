@@ -93,11 +93,11 @@ structure RankMatrixCondition (Δ : ℕ) : Prop where
 def SubringLamCondition_2 (Q : ℕ) (S : Set (MatrixMvPolynomialCondition D.n ℝ)) : Prop := S ⊆ D.X ∧ ∀ k ≤ Q, ∀ f, D.subringInProof_4 M k f → (∀ y ∈ S, f y = 0) → ∀ y ∈ D.X, f y = 0
 def submoduleRatFunc (β : Fin (existsFderivContDiff D) → MatrixMvPolynomialCondition D.n ℂ) (lam : ℂ) (Q : ℕ) (B : ℝ) : Prop := BsImpl D β ∧ lam ≠ 0 ∧ ∃ S, SubringLamCondition_2 D M Q S ∧ ∀ y ∈ S,
   ∃ l : ℂ, l ≠ 0 ∧ (∀ i, PowLePowRightOneLeTwoCondition B (l * z y i)) ∧ ∀ J, PowLePowRightOneLeTwoCondition B (l ^ (w * (existsFderivContDiff D + 1) + 1) * (lam * pderivDivisibility D β (fun x => z x ∘ J) y ^ w))
-def GeneralPositionImpl {κ : Type} (u : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) (β : Fin (existsFderivContDiff D) → MatrixMvPolynomialCondition D.n ℂ) (y : MatrixMvPolynomialCondition D.n ℝ)
+def GenericPointWithDerivations {κ : Type} (u : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) (β : Fin (existsFderivContDiff D) → MatrixMvPolynomialCondition D.n ℂ) (y : MatrixMvPolynomialCondition D.n ℝ)
     (δ : Fin (existsFderivContDiff D) → Derivation ℚ ℂ ℂ) : Prop := y ∈ D.X ∧ SiegelModularVarieties.F.MvPolynomialIsHomogeneousCondition_9 u AlgebraicNumbersImpl D.X ∧ D.X ⊆ SiegelModularVarieties.F.detLog D.X u AlgebraicNumbersImpl y ∧
   ∀ i j k, u y k ≠ 0 → δ i (u y j / u y k) = pderivEqTotalDegree D (β i) (fun x => u x j / u x k) y
 def GeneralPositionLamCondition (β : Fin (existsFderivContDiff D) → MatrixMvPolynomialCondition D.n ℂ) (lam : ℂ) (Δ : ℕ) (B : ℝ) : Prop := ∃ d, d ≠ 0 ∧ PowLePowRightOneLeTwoCondition B d ∧
-  ∃ (J : Fin (existsFderivContDiff D) → Fin r) (j₀ : Fin r), ∀ y δ, GeneralPositionImpl D z β y δ → ∃ n ≤ Δ, ∃ f : Fin n → Fin (existsFderivContDiff D) → ℂ,
+  ∃ (J : Fin (existsFderivContDiff D) → Fin r) (j₀ : Fin r), ∀ y δ, GenericPointWithDerivations D z β y δ → ∃ n ≤ Δ, ∃ f : Fin n → Fin (existsFderivContDiff D) → ℂ,
     (∀ a j, SubmoduleMatrixCondition Δ (fun i => z y (J i) / z y j₀) (f a j)) ∧ ∀ i, Le B w (d * z y i / lam) fun a => matrixIdentity_10 δ (f a)
 end
 def MvPolynomialSubringCondition_3 (P : ℕ → ∀ (D : Dt) {r : ℕ}, ℕ → ℕ → (MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ) → ℕ → Prop) : Prop :=

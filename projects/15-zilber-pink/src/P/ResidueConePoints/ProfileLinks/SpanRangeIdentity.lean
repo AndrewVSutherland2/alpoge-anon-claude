@@ -61,7 +61,7 @@ theorem eNNRealOfRealZeroGt {j : ℕ} {a c : ℕ → ℝ → ℝ≥0} (ha : Meas
         digitFiltration D (j + 1) (fun i => ZeroFreeHalfPlane.aevalEqRange p (c i)) (LevelLift.submoduleZMod_6 p j 1)) := by
   have g0Impl := LevelLift.generalPositionSubmoduleZMod_2 (p := p) (j := j) 0
   have g1 := LevelLift.generalPositionSubmoduleZMod_2 (p := p) (j := j) 1
-  have mulVecMulVecMulVecSmulMem : LevelLift.GeneralPositionImpl (LevelLift.flatInProof p j 0 1) (LevelLift.submoduleZMod_9 p j 0 1) := LevelLift.generalPositionSubmoduleZMod (by norm_num)
+  have mulVecMulVecMulVecSmulMem : LevelLift.IsUniformEncoding (LevelLift.flatInProof p j 0 1) (LevelLift.submoduleZMod_9 p j 0 1) := LevelLift.generalPositionSubmoduleZMod (by norm_num)
   have hd : Disjoint ({LevelLift.oneLeMulOfOneLeOfOneLe_2 p j 0} : Finset MixedAlphabetIndex) {LevelLift.oneLeMulOfOneLeOfOneLe_2 p j 1} := by
     rw [Finset.disjoint_singleton]
     exact fun h => absurd (LevelLift.iffInjectivePrime.1 h) (by norm_num)
@@ -149,7 +149,7 @@ theorem spanRangeIdentity_22 {j : ℕ} {a c : ℕ → ℝ → ℝ≥0} (ha : Mea
         spanRange S (j + 1) (fun i μ => c i μ - θ) (LevelLift.submoduleZMod_6 p j 1) := by
   have g0Impl := LevelLift.generalPositionSubmoduleZMod_2 (p := p) (j := j) 0
   have g1 := LevelLift.generalPositionSubmoduleZMod_2 (p := p) (j := j) 1
-  have mulVecMulVecMulVecSmulMem : LevelLift.GeneralPositionImpl (LevelLift.flatInProof p j 0 1) (LevelLift.submoduleZMod_9 p j 0 1) := LevelLift.generalPositionSubmoduleZMod (by norm_num)
+  have mulVecMulVecMulVecSmulMem : LevelLift.IsUniformEncoding (LevelLift.flatInProof p j 0 1) (LevelLift.submoduleZMod_9 p j 0 1) := LevelLift.generalPositionSubmoduleZMod (by norm_num)
   have symbolInProof_5 : Disjoint ({LevelLift.oneLeMulOfOneLeOfOneLe_2 p j 0} : Finset MixedAlphabetIndex) {LevelLift.oneLeMulOfOneLeOfOneLe_2 p j 1} := by
     rw [Finset.disjoint_singleton]
     exact fun h => absurd (LevelLift.iffInjectivePrime.1 h) (by norm_num)
@@ -173,7 +173,7 @@ theorem spanRangeIdentity_22 {j : ℕ} {a c : ℕ → ℝ → ℝ≥0} (ha : Mea
       spanRange S (j + 1) (fun i μ => c i μ - θ) (LevelLift.submoduleZMod_6 p j 1) with gramSchmidtNormedInProof_2
   have hAddBound_18 : ∀ i : ℕ, ∃ B : FamElimInrDepNilData, B.Is (LevelLift.submoduleZMod_9 p j 0 1) ∧ LevelLift.submoduleZModMatrix j θ u i = u ⊞₂ θ • B.existsCharZeroIsAlgClosed W := by
     intro i
-    have idealIdentity : LevelLift.GeneralPositionImpl (LevelLift.flatInProof p j (2 * i + 2) (2 * i + 3)) (LevelLift.submoduleZMod_9 p j (2 * i + 2) (2 * i + 3)) :=
+    have idealIdentity : LevelLift.IsUniformEncoding (LevelLift.flatInProof p j (2 * i + 2) (2 * i + 3)) (LevelLift.submoduleZMod_9 p j (2 * i + 2) (2 * i + 3)) :=
       LevelLift.generalPositionSubmoduleZMod (by omega)
     have hd : Disjoint (LevelLift.flatInProof p j 0 1) (LevelLift.flatInProof p j (2 * i + 2) (2 * i + 3)) :=
       LevelLift.disjointInProof_3 ⟨by omega, by omega, by omega, by omega⟩

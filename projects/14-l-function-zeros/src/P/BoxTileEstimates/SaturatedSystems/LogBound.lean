@@ -11,8 +11,8 @@ public import P.BoxTileEstimates.SaturatedSystems.PowBound
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory
-open ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory
+open ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 namespace OneAddMulLePowLogAbsTheory
@@ -26,8 +26,8 @@ theorem unfoldSumCongr_4 (g : TendstoFinsetSumCondition) {m : ℕ} (i₀ kl hMap
     · subst h
       rw [Set.indicator_of_mem hμ, Set.indicator_of_mem hμ']
       rfl
-    · rw [Set.indicator_of_notMem (fun h' => h (ArtinLSeries.FullImpl.ArrowCongrApplyProdCongrApplyTheory.iEqJ_2 h' hμ)),
-        Set.indicator_of_notMem (fun h' => h (ArtinLSeries.FullImpl.ArrowCongrApplyProdCongrApplyTheory.iEqJ_2 h' hμ'))]
+    · rw [Set.indicator_of_notMem (fun h' => h (ArtinLSeries.CoreApproximation.ArrowCongrApplyProdCongrApplyTheory.iEqJ_2 h' hμ)),
+        Set.indicator_of_notMem (fun h' => h (ArtinLSeries.CoreApproximation.ArrowCongrApplyProdCongrApplyTheory.iEqJ_2 h' hμ'))]
   · unfold CoefficientNets.icoIndicator_3
     refine Finset.sum_eq_zero fun i hi => ?_
     rw [Set.indicator_of_notMem (hμ i (by have := (Finset.mem_Ico.1 hi).2; omega)), mul_zero]
@@ -51,7 +51,7 @@ theorem divLeOneOfLeZeroLe (g : TendstoFinsetSumCondition) {m : ℕ} (i₀ kl hM
     · rw [Set.indicator_of_mem hμ, Pi.one_apply, mul_one]
       exact hc i
     · intro b _ hb
-      rw [Set.indicator_of_notMem (fun h => hb (ArtinLSeries.FullImpl.ArrowCongrApplyProdCongrApplyTheory.iEqJ_2 h hμ)), mul_zero]
+      rw [Set.indicator_of_notMem (fun h => hb (ArtinLSeries.CoreApproximation.ArrowCongrApplyProdCongrApplyTheory.iEqJ_2 h hμ)), mul_zero]
     · intro h
       exact absurd hi h
   · push_neg at hex
@@ -230,10 +230,10 @@ theorem logBound_13 (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondi
   have inlInr : N₁ ≠ 0 := (Nat.cast_pos.1 (by linarith : (0 : ℝ) < N₁)).ne'
   haveI : NeZero q := ⟨hq0Impl⟩
   haveI : NeZero N₁ := ⟨inlInr⟩
-  have hOverEqArithmetic : SubringOrderExponentTestData cF sc g sc.T := ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory.coefficientNormOneLePow (by omega) hW
+  have hOverEqArithmetic : SubringOrderExponentTestData cF sc g sc.T := ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory.coefficientNormOneLePow (by omega) hW
   have errInProof_15 : (g.β * sc.T) ^ cF ≤ sc.G := le_trans (pow_le_pow_right₀ hB1 (by omega)) hG
   obtain ⟨J₁⟩ := hF w sc g hOverEqArithmetic errInProof_15 he hτ (rangeIndicator_2 g f) q (ArtinLSeries.SomeEqIffExistsFinSuccTheory.measurableConditionRangeIndicator g f hfnImpl)
-    (ArtinLSeries.FullImpl.ArrowCongrApplyProdCongrApplyTheory.unfoldSumCongr_2 g f) (ArtinLSeries.FullImpl.ArrowCongrApplyProdCongrApplyTheory.oneBound_39 g f) hALeAdd hLogEqBy_159
+    (ArtinLSeries.CoreApproximation.ArrowCongrApplyProdCongrApplyTheory.unfoldSumCongr_2 g f) (ArtinLSeries.CoreApproximation.ArrowCongrApplyProdCongrApplyTheory.oneBound_39 g f) hALeAdd hLogEqBy_159
   have hEqInProof_41 : ∀ α : Unit × Fin (m + 1),
       Nonempty (w.AtTopMeasureCondition sc N₁ (CoefficientNets.icoIndicator_3 g (κ := 1) i₀ kl ⌈Real.log 2 / g.η⌉₊ ((0 : Fin 1), α.2))) := fun α =>
     hF w sc g hOverEqArithmetic errInProof_15 he hτ _ N₁ (unfoldMeasurableSum g (by omega) i₀ kl _ _) (OneAddMulLePowLogAbsTheory.unfoldSumCongr_4 g i₀ kl _ hK _)
@@ -272,4 +272,4 @@ theorem logBound_13 (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondi
     rw [div_le_iff₀ inlInProof_57] at hZN
     linarith
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory

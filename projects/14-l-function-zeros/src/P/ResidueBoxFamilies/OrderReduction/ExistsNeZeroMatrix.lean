@@ -176,7 +176,7 @@ theorem existsNeZeroMatrix_18 (hS : NeZeroMeasurableConditionCondition) : ∃ c�
   have hValuationEqBy : R + 100 * Real.sqrt ((Fintype.card σ : ℝ) * z) * Real.log S₁ ≤ (R' : ℝ) / t := by
     rw [le_div_iff₀ ht0Impl]; linarith
   have hyR : ∀ v, CoeffCondition_3 (e.famBox_2 (ν v) s.y) ((R' : ℝ) / t) (o + 3 * realInProof_39) := fun v =>
-    ArtinLSeries.CutOutInWeightImpl.MeasureTheoryMonoTheory.coeffCondition_4 (coeffCondition_7 (rationalPointFamBox e (ν v) hrrImpl (fun α => (hqz α).2.1) hz1Impl submoduleFrame_2 hRS hDS s.rat)) hValuationEqBy
+    ArtinLSeries.ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4 (coeffCondition_7 (rationalPointFamBox e (ν v) hrrImpl (fun α => (hqz α).2.1) hz1Impl submoduleFrame_2 hRS hDS s.rat)) hValuationEqBy
   set o' : ℝ := o + 3 * realInProof_39 + (Fintype.card σ + 3) / sc.T with ho'
   have hAddEqHo : o + 3 * realInProof_39 ≤ o' := by rw [ho']; have : 0 ≤ ((Fintype.card σ : ℝ) + 3) / sc.T := by positivity
                                                     linarith
@@ -191,8 +191,8 @@ theorem existsNeZeroMatrix_18 (hS : NeZeroMeasurableConditionCondition) : ∃ c�
         hLogEqLogNonneg_5 (by linarith)
     have a4Impl : (1 : ℝ) ≤ sc.G ^ 2 := one_le_pow₀ (by linarith)
     linarith
-  have hy' : ∀ v, CoeffCondition_3 (e.famBox_2 (ν v) (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)) ((R'' : ℝ) / t) o' := fun v =>
-    SqrtEqZeroNodesTheory.coeffCondition_16 (ArtinLSeries.CutOutInWeightImpl.MeasureTheoryMonoTheory.coeffCondition_4 (coeffConditionGtCard_2 e s.ζ s.good (ν v) hT hLogLePow_14) emptyInProof_10) hCardEqHo
+  have hy' : ∀ v, CoeffCondition_3 (e.famBox_2 (ν v) (FamImpl.pi fun α => (s.ζ α).toFamImpl)) ((R'' : ℝ) / t) o' := fun v =>
+    SqrtEqZeroNodesTheory.coeffCondition_16 (ArtinLSeries.ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4 (coeffConditionGtCard_2 e s.ζ s.good (ν v) hT hLogLePow_14) emptyInProof_10) hCardEqHo
   obtain ⟨X, hX, -⟩ := isRatLeSqrt (Box (e.matrixInProof_10 a q)) hValuationIdentity_3.1
   have hOneLeLog_2 := rInProof_2 hH.inj hH.completionIdentityGt wi hk0Impl hEvalGtElim.2.2 hSubtypeDistinct_3 hRIdentity hy hy' s.isOpenMemTarget X hX
   have hcell : ∀ α, ∃ ζ : NeZeroFamZModCellData w sc (e.matrixInProof_10 a q α) ((matrixInProof_148 e h η lam A f α).of_applyInProof h η), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
@@ -235,7 +235,7 @@ theorem existsNeZeroMatrix_18 (hS : NeZeroMeasurableConditionCondition) : ∃ c�
   have hsq1 : BoxTileEstimates.rangeIoi_4 sc.n (ofApply h η (matrixInProof_148 e h η lam A f)) =
       ∑ α, rangeIoi sc.n ((matrixInProof_148 e h η lam A f α).of_applyInProof h η) ((matrixInProof_148 e h η lam A f α).of_applyInProof h η) := rfl
   have hSqrtBound_14 : Real.sqrt (BoxTileEstimates.rangeIoi_4 sc.n (ofApply h η (matrixInProof_148 e h η lam A f))) ≤
-      radius ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y X) + Real.sqrt (Fintype.card σ : ℝ) * s2 := by
+      radius ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y X) + Real.sqrt (Fintype.card σ : ℝ) * s2 := by
     have h1 := (abs_le.1 (SqrtEqZeroNodesTheory.famProductSubmodules_4 hζ' hX)).1
     apply SqrtEqZeroNodesTheory.sqrtLeAdd_3 (valueNonneg _) (by positivity)
     rw [mul_pow, hSqrtEqCard, hPowIdentity_241, hsq1]
@@ -283,11 +283,11 @@ theorem existsNeZeroMatrix_18 (hS : NeZeroMeasurableConditionCondition) : ∃ c�
   have hSLeUniv := SqrtEqZeroNodesTheory.distBound_74 ((supportMonomialData_2 hH.inj t R' (fun v => e.famBox_2 (ν v) s.y) X₀).saturatedFiltration.fiber ((pt.1 : ℚ), (pt.2 : ℚ)))
     ((dataInProof hH.inj mvPolynomialInProof_7 R' hzI).saturatedFiltration.fiber ((pt.1 : ℚ), (pt.2 : ℚ)))
   rw [dist_comm] at hSLeUniv
-  have hc1 := SqrtEqZeroNodesTheory.distBound_74 ((e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X)
+  have hc1 := SqrtEqZeroNodesTheory.distBound_74 ((e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X)
     ((e.famBox_7 hH.inj wi t R' hH.completionIdentityGt s.y).Y X)
   rw [dist_comm] at hc1
-  have hc2Impl := SqrtEqZeroNodesTheory.distBound_74 ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y X)
-    ((e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.productSubmodules fun α => (s.ζ α).toFamImpl)).Y X)
+  have hc2Impl := SqrtEqZeroNodesTheory.distBound_74 ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y X)
+    ((e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.pi fun α => (s.ζ α).toFamImpl)).Y X)
   rw [dist_comm] at hc2Impl
 
   have hAevalGtElim : 0 ≤ (Real.sqrt ϖ + η ^ (1 / 4 : ℝ) + Real.sqrt (o₁ sc)) * Real.sqrt (Fintype.card σ : ℝ) := by

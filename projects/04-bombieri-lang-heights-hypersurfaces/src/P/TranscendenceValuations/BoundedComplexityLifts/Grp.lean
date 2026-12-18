@@ -56,7 +56,7 @@ namespace EffectiveElimination
 end EffectiveElimination
 namespace EffectiveElimination.B.Z
 end EffectiveElimination.B.Z
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl
-end DynamicalSmallPoints.ContainsSpecialLinearImpl
+namespace DynamicalSmallPoints.PreimageHeightDrop
+end DynamicalSmallPoints.PreimageHeightDrop
 namespace PureShimuraBounds.K.IsComplToBilinCondition.GrpElimTheory
 end PureShimuraBounds.K.IsComplToBilinCondition.GrpElimTheory

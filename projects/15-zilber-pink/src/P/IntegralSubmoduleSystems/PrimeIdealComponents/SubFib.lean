@@ -1,5 +1,5 @@
 module
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.Frobenius
 
 @[expose] public section

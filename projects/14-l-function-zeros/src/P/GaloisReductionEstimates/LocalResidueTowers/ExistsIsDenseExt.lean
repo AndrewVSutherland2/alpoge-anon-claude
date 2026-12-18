@@ -20,8 +20,8 @@ variable {E : LocalResolutionData L}
 theorem finrankBoundIff_10 (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) (ω ω' : MixedSampleSpace) :
     E.finrankBound k F.X.submoduleExpIdentity_2 ω = E.finrankBound k F.X.submoduleExpIdentity_2 ω' ↔ F.X.finrankBound k ω = F.X.finrankBound k ω' := by
   have hP : F.S.P = E.P := F.intermediateFieldIdentity_5
-  simp only [LocalResolutionData.finrankBound, LocalImpl.ZeroEmodSubEmodTheory.RedData.finrankBound, LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12, funext_iff, expIdentity_2,
-    QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, reprIdentity, Int.cast_natCast]
+  simp only [LocalResolutionData.finrankBound, ResidueTowers.ZeroEmodSubEmodTheory.RedData.finrankBound, ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12, funext_iff, expIdentity_2,
+    GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, reprIdentity, Int.cast_natCast]
   refine forall_congr' fun c => ?_
   rw [ZMod.natCast_eq_natCast_iff', ZMod.natCast_eq_natCast_iff', hP]
 
@@ -36,7 +36,7 @@ theorem finrankBoundIdentity_22 (F : E.LocalLogConditionRLeTopLeData) (j : ℕ) 
   obtain ⟨-, -, hI'⟩ := (indepIff (E := F.X.V) (E' := fun ω => (F.X.A ω, F.X.U ω))).1 hIndepIff_9
   have h1 : ArithmeticProofFramework.ResidueGeometry.Indep (F.X.finrankBound (j + 1)) (fun ω => (F.X.V ω, F.X.A ω)) := by
     refine hI.mono (fun ω ω' h => ?_) (fun ω ω' h => ?_)
-    · simp only [LocalImpl.ZeroEmodSubEmodTheory.RedData.finrankBound, h]
+    · simp only [ResidueTowers.ZeroEmodSubEmodTheory.RedData.finrankBound, h]
     · simp only [Prod.mk.injEq] at h
       simp only [h.1, h.2.1]
   have h2 : ArithmeticProofFramework.ResidueGeometry.Indep F.X.V F.X.A := hI'.mono (fun ω ω' h => h) (fun ω ω' h => by

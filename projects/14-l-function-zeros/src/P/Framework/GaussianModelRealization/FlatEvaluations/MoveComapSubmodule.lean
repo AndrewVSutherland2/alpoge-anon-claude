@@ -37,10 +37,10 @@ theorem moveIdentity_34 (Y : SamplePartition BinaryIndex) : logUniv_2 (Y.move g)
   rw [logUniv_2, logUniv_2, ← h]
   exact congrArg (fun n : ℕ => Real.log n) (univIdentity_22 (he Y))
 
-theorem moveComapSubmodule (x : PartitionPath BinaryIndex) : ((cMFieldProperties_2 I j (x.move g)).comapSubmodule e).Eqv (cMFieldProperties_2 I j x) := by
+theorem moveComap (x : PartitionPath BinaryIndex) : ((cMFieldProperties_2 I j (x.move g)).comap e).Eqv (cMFieldProperties_2 I j x) := by
   have hw : ioiLogUniv (x.move g) I j = ioiLogUniv x I j := by simp only [ioiLogUniv, PartitionPath.move, moveIdentity_34 he]
   have hb := singleIdentityIdentity_10 (g := g) x
-  have d₁ := (FlatRecTheory.recGt_2 I j (x.move g) (singleIdentity_5 (x.move g))).comapSubmodule e
+  have d₁ := (FlatRecTheory.recGt_2 I j (x.move g) (singleIdentity_5 (x.move g))).comap e
   have d₂ := FlatRecTheory.recGt_2 I j x (singleIdentity_5 x)
   refine ⟨FlatRecTheory.zXCondition_3 d₁ d₂ (fun l => ?_) (fun l β β' h => ?_) (neg_le_neg hw.ge),
     FlatRecTheory.zXCondition_3 d₂ d₁ (fun l => ?_) (fun l β β' h => ?_) (neg_le_neg hw.le)⟩

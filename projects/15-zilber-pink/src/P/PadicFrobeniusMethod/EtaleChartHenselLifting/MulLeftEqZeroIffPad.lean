@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.EtaleChartHenselLifting.ProductSubmodules
+import P.PadicFrobeniusMethod.EtaleChartHenselLifting.Pi
 import P.PadicFrobeniusMethod.EtaleChartHenselLifting.ExistsIsDomainEtale
 set_option autoImplicit false
 noncomputable section
@@ -31,7 +31,7 @@ theorem ValuationCondition.mvPolynomialNeAeval_2 (d : U.TrdegOverCondition) {α 
     (h : ∀ a ∈ s, ValuationCondition U (𝓢 a)) (c : ∀ θ u, 𝓡 θ u → ExpCastNonnegCondition U θ → ∃ a ∈ s, 𝓢 a θ u) : ValuationCondition U 𝓡 := by
   haveI := hs.fintype
   choose g V π y h1 h2 h3 using fun a : s => h a a.2
-  refine ⟨∏ a, g a, productSubmodules V, RingHom.pi π, y, Finset.prod_induction _ (fun x => ¬ (p : U.S) ∣ x) (fun _ _ => mulDivisibility_3 d) (oneDivisibility_2 d)
+  refine ⟨∏ a, g a, pi V, RingHom.pi π, y, Finset.prod_induction _ (fun x => ¬ (p : U.S) ∣ x) (fun _ _ => mulDivisibility_3 d) (oneDivisibility_2 d)
     fun a _ => h1 a, ⟨RingHom.ext fun x => funext fun a => RingHom.congr_fun (h2 a).1 x, fun i => funext fun a => (h2 a).2 i⟩,
     fun θ u a b e => ?_⟩
   obtain ⟨i, hi, a⟩ := c θ u a b

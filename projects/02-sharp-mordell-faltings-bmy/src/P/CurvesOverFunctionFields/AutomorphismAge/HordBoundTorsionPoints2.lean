@@ -42,7 +42,7 @@ theorem hordBoundTorsionPoints_2 : CardConditionCondition_14 := by
   obtain ⟨h, Z, hZImpl, -⟩ := valuationAeval L K φ hfo
   have := hC.ratFunc_8 L K
   obtain ⟨P, hAddLeZ⟩ := Infinite.exists_notMem_finset Z
-  have hper : Function.minimalPeriod (arithmeticActionImpl φ) P = orderOf φ := by
+  have hper : Function.minimalPeriod (mapPlace φ) P = orderOf φ := by
     by_contra hc
     exact hAddLeZ ((hZImpl P).2 hc)
   have hWfImpl : FiniteDimensional L (X.R 2 E) := hC.ratFunc_5 L K _
@@ -76,35 +76,35 @@ theorem hordBoundTorsionPoints_2 : CardConditionCondition_14 := by
     rw [Finsupp.add_apply, valuationIdentityIdentity_4 hC.ratFunc_4 hq0Impl]
     simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
     ring
-  have hinv : ∀ Q : PlaceImpl L K, (evalLePow L q + ((2 : ℤ) • X.K + E)) (arithmeticActionImpl φ Q) =
+  have hinv : ∀ Q : PlaceImpl L K, (evalLePow L q + ((2 : ℤ) • X.K + E)) (mapPlace φ Q) =
       (evalLePow L q + ((2 : ℤ) • X.K + E)) Q := by
     intro Q
-    have h1 := ((arithmeticSubmoduleMatrix_87 L K K X X φ).2.2 Q (arithmeticActionImpl φ Q) rfl).1 q hq0Impl
+    have h1 := ((arithmeticSubmoduleMatrix_87 L K K X X φ).2.2 Q (mapPlace φ Q) rfl).1 q hq0Impl
     have h2 : φ q * X.D (φ X.x) ^ 2 = algebraMap L K (ζ ^ j) * q := by
       show pull X φ q = _
       rw [hLogLePow_13, Algebra.smul_def]
-    rw [h2, (arithmeticActionImpl φ Q).valuationIdentityIdentity_7 hM hC.ratFunc hζ] at h1
+    rw [h2, (mapPlace φ Q).valuationIdentityIdentity_7 hM hC.ratFunc hζ] at h1
     rw [hD, hD, hP.inv Q]
     linarith
-  have hitImpl : ∀ i : ℕ, (evalLePow L q + ((2 : ℤ) • X.K + E)) ((arithmeticActionImpl φ)^[i] P) =
+  have hitImpl : ∀ i : ℕ, (evalLePow L q + ((2 : ℤ) • X.K + E)) ((mapPlace φ)^[i] P) =
       (evalLePow L q + ((2 : ℤ) • X.K + E)) P := by
     intro i
     induction i with
     | zero => rfl
     | succ i ih => rw [Function.iterate_succ_apply', hinv, ih]
-  have hInjOnEqBy_4 : Set.InjOn (fun i => (arithmeticActionImpl φ)^[i] P) (Finset.range (orderOf φ) : Set ℕ) := by
+  have hInjOnEqBy_4 : Set.InjOn (fun i => (mapPlace φ)^[i] P) (Finset.range (orderOf φ) : Set ℕ) := by
     intro a ha b hb hab
-    have ha' : a < Function.minimalPeriod (arithmeticActionImpl φ) P := by rw [hper]; exact Finset.mem_range.1 ha
-    have hb' : b < Function.minimalPeriod (arithmeticActionImpl φ) P := by rw [hper]; exact Finset.mem_range.1 hb
+    have ha' : a < Function.minimalPeriod (mapPlace φ) P := by rw [hper]; exact Finset.mem_range.1 ha
+    have hb' : b < Function.minimalPeriod (mapPlace φ) P := by rw [hper]; exact Finset.mem_range.1 hb
     exact (Function.iterate_eq_iterate_iff_of_lt_minimalPeriod ha' hb').1 hab
   have hD0 : ∀ Q, 0 ≤ (evalLePow L q + ((2 : ℤ) • X.K + E)) Q := fun Q => by
     have := (Q.valuationIdentityIff hq0Impl).1 ((hmem q).1 hqW Q)
     rw [hD]
     simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul] at this
     linarith
-  have hSumLeN := IterateEqIterateIffOfLtMinimalTheory.sumBound_198 _ hD0 ((Finset.range (orderOf φ)).image fun i => (arithmeticActionImpl φ)^[i] P)
+  have hSumLeN := IterateEqIterateIffOfLtMinimalTheory.sumBound_198 _ hD0 ((Finset.range (orderOf φ)).image fun i => (mapPlace φ)^[i] P)
   rw [EqnLocallyOpensToBaseData.mLeAdd, hC.arithmeticCondition_2 L K q hq0Impl, zero_add] at hSumLeN
-  have hRangeOrderOf : ∀ Q ∈ (Finset.range (orderOf φ)).image (fun i => (arithmeticActionImpl φ)^[i] P),
+  have hRangeOrderOf : ∀ Q ∈ (Finset.range (orderOf φ)).image (fun i => (mapPlace φ)^[i] P),
       ((finrank L ↥(X.R 2 E ⊓ (pull X φ).eigenspace (ζ ^ j)) : ℤ) - 1) ≤
         (evalLePow L q + ((2 : ℤ) • X.K + E)) Q := by
     intro Q hQ

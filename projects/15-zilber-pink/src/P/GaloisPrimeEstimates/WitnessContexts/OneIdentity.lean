@@ -13,8 +13,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisLetITheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisLetITheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -47,7 +47,7 @@ theorem oneIdentity_78 : ∀ c₂ cF : ℕ, ∃ c₀ : ℕ, ∀ c : ℕ, c₀ �
   have hSecondIdentity : ∀ γ, IsPolarToInvariants (U.lv.Λ.part γ (U.lv.hExpIdentityIdentity γ)) ∧ IsFixedByStabilizer (U.lv.hExpIdentityIdentity γ) (U.lv.Λ.part γ (U.lv.hExpIdentityIdentity γ)) :=
     fun γ => ⟨U.lv.Λ.topInProof_2 γ _ (hIsOpenImmersionEqHU γ), U.lv.Λ.fix γ _ (hIsOpenImmersionEqHU γ)⟩
   have hsum : radius (U.lv.Λ.mvPolynomialEqAeval U.lv.hExpIdentityIdentity) ^ 2 = ∑ γ, radius (U.lv.Λ.part γ (U.lv.hExpIdentityIdentity γ)) ^ 2 :=
-    (ZeroFreeHalfPlane.Field.QuantitativeImpl.zMod_8 (h := w.toSubmoduleMaskElimMaskData) hI hSecondIdentity hSecondIdentity).2.1
+    (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.zMod_8 (h := w.toSubmoduleMaskElimMaskData) hI hSecondIdentity hSecondIdentity).2.1
   have hLeTransIdentity_9 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have hAlgebraMapLeT : w.algebraMapInProof ^ 10 ≤ sc.T := hyp.logBound.2.2.2
   have hLeTransIdentity_13 : (100 : ℝ) ≤ w.algebraMapInProof := w.algebraMapInProof_5.hundred
@@ -94,4 +94,4 @@ theorem oneIdentity_78 : ∀ c₂ cF : ℕ, ∃ c₀ : ℕ, ∀ c : ℕ, c₀ �
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     _ ≤ sc.T ^ 6 := addLePow_94 hLeTransIdentity_9 (by positivity) distInProof_14 (Nat.cast_nonneg _) hcard
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisLetITheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisLetITheory

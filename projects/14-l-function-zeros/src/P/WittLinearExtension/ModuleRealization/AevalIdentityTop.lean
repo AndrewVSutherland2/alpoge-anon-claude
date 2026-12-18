@@ -5,7 +5,7 @@ public import P.ResidueGeometry.GroupActionModules.AevalIdentitySubmoduleSubfiel
 public import P.WittLinearExtension.WittFrames.CombAddIdentityMatrixCombData
 public import P.Framework.PointHyperplaneModels.ModelAxioms.MatrixBound
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.TendstoNhdsUniqueLeAntisymm
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 public import P.Framework.SubmoduleSystems.MeasuredSystems.FiniteMassSubmoduleSystemSub
 public import P.Framework.SubmoduleSystems.L2Filtrations.TopComapBoundConstData
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VectorModPow
@@ -23,7 +23,7 @@ namespace PrimeSubfieldCondition_17
 
 variable {p : ℕ} [Fact p.Prime] {m : ℕ} {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ} {X : SubfieldActSubgroupZModModulesData m Ω κ}
 
-theorem finsuppSingle_24 {N : subringInProof_5 p m} (h : FinrankIdentityCondition 1 0 N) : ConstantHAbcStatementCondition (Finsupp.single 0 1) N := by
+theorem finsuppSingle_24 {N : subringInProof_5 p m} (h : FinrankIdentityCondition 1 0 N) : IsHomogeneous (Finsupp.single 0 1) N := by
   rcases h with ⟨-, le⟩ | ⟨-, mem⟩
   · simpa using SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 (N' := ⊥) le bot_le 1
   · have line : aevalIdentity_2 (basisVec 0) ≤ N := (Submodule.span_singleton_le_iff_mem _ _).2 mem
@@ -36,8 +36,8 @@ theorem finsuppSingle_24 {N : subringInProof_5 p m} (h : FinrankIdentityConditio
 theorem comapBoundSubmoduleSystem {x : Ω.F} (hx : X.Over {N | FinrankIdentityCondition 1 0 N} x) : (X.nlImpl 0).DifferentiableOnIccCondition x := by
   have comapBound := hx Ω (SubmoduleSystem.Hom.idImpl Ω.toSubmoduleSystem) (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) (X.nlImpl 0) fun N hN =>
     X.powBoundInProof_24 hN.inlInr_11 (finsuppSingle_24 hN)
-  have statement_eq_proof_type : isHomogeneousInProof (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) x = x := L2Filtration.ext rfl
-  rwa [statement_eq_proof_type] at comapBound
+  have argumentInProof_159 : isHomogeneousInProof (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) x = x := L2Filtration.ext rfl
+  rwa [argumentInProof_159] at comapBound
 
 theorem evalDistinctBotLe_2 (k : ℕ) : (X.nlImpl 0).DifferentiableOnIccCondition (X.ζ (isHomogeneousMemAlgebraMap (basisVec 0) k)) := by
   have evalDistinct_2 := SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 (p := p) (m := m) (N := ⊥) bot_le (SpanSingletonEqRangeMapComapEqSelfTheory.aevalIdentityBound_2 (basisVec 0) k) 1

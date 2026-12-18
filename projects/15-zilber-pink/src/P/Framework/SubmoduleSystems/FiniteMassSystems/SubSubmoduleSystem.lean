@@ -44,7 +44,7 @@ theorem submoduleSystemGtRel_3 (M : MeasuredSubmoduleSystem.{u} R) (A B : M.toSu
   rel_add h₁ h₂ := M.rel_add (iffSubmoduleIffSub.mpr h₁) (iffSubmoduleIffSub.mpr h₂)
   rel_map t S T := by
     rw [subtypeSubmoduleIdentityEq_3, matrixIdentity_187, sup_assoc, sup_eq_right.mpr (subIdentityBotLeLe T), M.rel_map,
-      comapSubmoduleIdentity_22, ← M.rel_inf _ (_ ⊓ A.mvPolynomialIffEval _), ← inf_assoc, inf_right_comm,
+      comapIdentity_22, ← M.rel_inf _ (_ ⊓ A.mvPolynomialIffEval _), ← inf_assoc, inf_right_comm,
       inf_eq_left.mpr (leTopSubIdentityLe S), M.rel_inf]
 
 theorem submoduleSystemGtRel_4 (M : CompleteMeasuredSubmoduleSystem.{u} R) (A B : M.toSubmoduleSystem.Sub κ) (hBA : B ≤ A) (h : M.rel A B ≠ ∞) (h') :
@@ -106,9 +106,9 @@ theorem convLhsMatrixEq (t : Matrix κ ι R) (A : (SubmoduleSystem.productSubmod
     subInProof_52 (A.map t) j = (subInProof_52 A j).map t := by
   rw [← aIdentity_11 A, ← subTheoreGt, sIdentity_10, sIdentity_10]
 
-theorem comapSubmoduleIdentity_63 (t : Matrix κ ι R) (A : (SubmoduleSystem.productSubmodules N).Sub κ) (j : J) :
+theorem comapIdentity_63 (t : Matrix κ ι R) (A : (SubmoduleSystem.productSubmodules N).Sub κ) (j : J) :
     subInProof_52 (A.comap t) j = (subInProof_52 A j).comap t := by
-  rw [← aIdentity_11 A, ← comapSubmoduleIdentity_9, sIdentity_10, sIdentity_10]
+  rw [← aIdentity_11 A, ← comapIdentity_9, sIdentity_10, sIdentity_10]
 end Comp
 
 variable [Fintype J]
@@ -119,7 +119,7 @@ theorem submoduleSystemGtRel (M : J → FiniteMassSubmoduleSystem.{u} R) : Submo
   rel_add h₁ h₂ := (Finset.sum_congr rfl fun j _ =>
     (M j).rel_add (monotoneSubmoduleSystemLe h₁ j) (monotoneSubmoduleSystemLe h₂ j)).trans Finset.sum_add_distrib
   rel_map t A B := Finset.sum_congr rfl fun j _ => by
-    rw [mapSupMatrixEq, convLhsMatrixEq, comapSubmoduleIdentity_63, (M j).rel_map]
+    rw [mapSupMatrixEq, convLhsMatrixEq, comapIdentity_63, (M j).rel_map]
 
 private theorem neTopOfLeNeTopISupMonoNe {f : ℕ → J → ℝ≥0∞} (h : (⨆ n, ∑ j, f n j) ≠ ∞) (j : J) :
     (⨆ n, f n j) ≠ ∞ :=

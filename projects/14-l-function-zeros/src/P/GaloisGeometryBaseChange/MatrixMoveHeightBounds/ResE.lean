@@ -2,7 +2,7 @@ module
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.IsRatExt
 public import P.GaloisGeometryBaseChange.MatrixProductPolynomials.Matrix
 public import P.IntegralSubmoduleSystems.PrimeIdealComponents.ResSubBound
-public import P.GaloisGeometryBaseChange.MatrixProductPolynomials.DistLeIcc
+public import P.GaloisGeometryBaseChange.MatrixProductPolynomials.InfLeInfRightComap
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.LogLeFinrank
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValueEqZero
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubBound

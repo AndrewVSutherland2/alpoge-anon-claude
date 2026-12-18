@@ -2,7 +2,7 @@ import P.DiophantineApplications.WronskianRatioBounds.PowBoundOneBound
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 section
 variable {K F : Type} [NormedField K] [Field F] [Algebra K F] {D : Derivation K F F}

@@ -16,7 +16,7 @@ public import P.ResidueBoxFamilies.RampProfiles.SubmoduleBound
 public import P.ResidueBoxFamilies.RampProfiles.OfApplyIdentity
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 import P.BoxTileEstimates.TiledBoxFamilies.DistIdentity
 
 @[expose] public section
@@ -43,7 +43,7 @@ theorem cardMatrix_8 {ce c : ℕ} {Θ B x : ℝ} {sc : UltrafilterTendstoAtTopRe
     push_neg at hc
     have := pow_lt_pow_right₀ (by norm_num : (1 : ℝ) < 2) hc
     linarith
-  refine ⟨H.isDedekindDomainNeIsIntegral, H.n_eq, H.step, ⟨Sum.inl H.nonempty.some⟩, ?_, H.posCardLe, H.expBound_3, H.natAbsLeSubgroup, ?_, ?_, ?_, H.hCardBound, H.hLogBound_29, H.hLogLeN, H.arithmeticAllDegreesFormLe⟩
+  refine ⟨H.scales, H.n_eq, H.step, ⟨Sum.inl H.nonempty.some⟩, ?_, H.posCardLe, H.expBound_3, H.natAbsLeSubgroup, ?_, ?_, ?_, H.hCardBound, H.hLogBound_29, H.hLogLeN, H.arithmeticAllDegreesFormLe⟩
   · rw [Fintype.card_sum]
     push_cast
     linarith [H.step.names]
@@ -70,7 +70,7 @@ theorem matrixGt_51 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
       (Θ ^ C * N') (Real.sqrt N' * o + sc.T ^ (-(9 / 10 : ℝ))) (C * Real.sqrt ((m + 1) * Fintype.card (σ × Fin N')))
       (C * e + ResidueFamilyEstimates.oneInProof sc 9) (3 * sc.n * Real.log sc.Y) (U - eq * Real.log 2 - c * Real.log sc.T) (C * δ + ResidueFamilyEstimates.oneInProof sc 9)
       (δ₁ + ResidueFamilyEstimates.oneInProof sc 9) subringInProof_5 (C * N' * (neZeroSubring + Θ ^ C)) (C * N' * em)) := by
-  obtain ⟨c₀, hRMembership⟩ := CutOutInWeightImpl.existsNeZeroFrame hH
+  obtain ⟨c₀, hRMembership⟩ := ProductFamilyEstimates.existsNeZeroFrame hH
   obtain ⟨hSide_6, isLtInProof_6⟩ := artinLSeriesGtOfApply c₀
   obtain ⟨hBox_25, hJLeIsLocalRing⟩ := qLePow hH c₀
   obtain ⟨hMaxInProof_3, C, submoduleMatrix_8, -, hMatrixBound_9⟩ := powBoundInProof_339 c₀ 2
@@ -82,7 +82,7 @@ theorem matrixGt_51 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
   intro Θ B x w sc h η n m r σ _ _ N' eq eq₂ q₃ _ k₀ a b D R o ν e U δ δ₁ subringInProof_5 neZeroSubring em H s
   have supportMonomial := cardMatrix_8 H
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) sc.tEqLeSelfPowLe
-  have hh : 0 < h := lt_of_lt_of_le (by positivity) H.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh : 0 < h := lt_of_lt_of_le (by positivity) H.scales.hPowLeH
   have hη : 0 < η := H.hValuePos_2
   have existsCongr : η ≤ 1 / 50 := H.hLe_3.trans (by norm_num)
   have hβ : (MeasurableCeilLtSelfPowTheory.expToNat hh hη existsCongr 0 (logInProof_3 η)).β = h := by simp [MeasurableCeilLtSelfPowTheory.expToNat]
@@ -141,7 +141,7 @@ theorem matrixGt_51 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
     rintro ⟨α | α, i⟩
     · exact (distComm (q := 2 ^ eq₂) hByIdentity (logInProof_150 (Sum.inl α)) (hbig (Sum.inl α)) (minInProof_12 α) (J (Sum.inl α))).1
     · exact (distComm (q := 2 ^ eq) hByIdentity (logInProof_150 (Sum.inr α)) (hbig (Sum.inr α)) (hMinGt α) (J (Sum.inr α))).1
-  have realInProof_56 := CondSuccCondition.productSubmodules hcf
+  have realInProof_56 := CondSuccCondition.pi hcf
   have hy₀ : ∀ X : MixedSampleSpace → ∀ k : (σ ⊕ σ) × Fin N', ZMod (elimInProof_64 σ (2 ^ eq) (2 ^ eq₂) k.1), IsUniformLocal X →
       w.IsHomogeneousSubalgebraCondition ((famBox_9 N' s.y).Y X) (10 * Real.sqrt N' * (3 * Real.sqrt ((m + 1) * Fintype.card σ) + o + 1) *
         Real.log sc.T) (N' * D + sc.T ^ 5 * Real.log ((h * sc.T) ^ 2)) (Real.sqrt N' * o + 1 / sc.T) ∧
@@ -162,10 +162,10 @@ theorem matrixGt_51 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
     PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.matrixInProof_324 (H.forAllData_2 k.1) _
   have hInlIdentity_7 : ∀ k : σ × Fin N', CondSuccCondition ((J (Sum.inl k.1)).toNeZeroSubmoduleZModDigitsData.toFamImpl) ((minInProof_12 k.1).toFamImpl) (2 / sc.T) := fun k =>
     (distComm (q := 2 ^ eq₂) hByIdentity (logInProof_150 (Sum.inl k.1)) (hbig (Sum.inl k.1)) (minInProof_12 k.1) (J (Sum.inl k.1))).2
-  have hFamGt_3 : CondSuccCondition y' (FamImpl.productSubmodules fun k : σ × Fin N' => (minInProof_12 k.1).toFamImpl)
+  have hFamGt_3 : CondSuccCondition y' (FamImpl.pi fun k : σ × Fin N' => (minInProof_12 k.1).toFamImpl)
       ((e + 2 / sc.T + (2 * Θ) ^ 10 * sc.T ^ (-(1 / 4 : ℝ))) * Real.sqrt ((Fintype.card (σ ⊕ σ) * N' : ℕ) : ℝ) +
         Real.sqrt (∑ _k : σ × Fin N', (2 / sc.T) ^ 2)) := fun X hX =>
-    le_trans (dist_triangle _ _ _) (add_le_add (hnr X hX) (CondSuccCondition.productSubmodules hInlIdentity_7 X hX))
+    le_trans (dist_triangle _ _ _) (add_le_add (hnr X hX) (CondSuccCondition.pi hInlIdentity_7 X hX))
   have hAlgebraMapNeHv : ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun k : (σ ⊕ σ) × Fin N' => matrixOfApply_5 h η a k.1) (famBox_9 N' s.y)
       (3 * sc.n * Real.log sc.Y) U δ := by
     rw [elimIdentity_66]
@@ -176,12 +176,12 @@ theorem matrixGt_51 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
   · by_cases hx : ∃ X : MixedSampleSpace → (Box fun _ : σ × Fin N' => 2 ^ eq₂), IsUniformLocal X
     · obtain ⟨X, hX⟩ := hx
       refine (le_of_eq (submoduleIdentity_5 y' X hX)).trans ?_
-      have e1 := TsubSelfDifNegTheory.distBound_86 (y'.Y X) ((FamImpl.productSubmodules fun k : σ × Fin N' => (minInProof_12 k.1).toFamImpl).Y X)
-      have e2 : radius ((FamImpl.productSubmodules fun k : σ × Fin N' => (minInProof_12 k.1).toFamImpl).Y X) ^ 2 ≤
+      have e1 := TsubSelfDifNegTheory.distBound_86 (y'.Y X) ((FamImpl.pi fun k : σ × Fin N' => (minInProof_12 k.1).toFamImpl).Y X)
+      have e2 : radius ((FamImpl.pi fun k : σ × Fin N' => (minInProof_12 k.1).toFamImpl).Y X) ^ 2 ≤
           (m + 1) * Fintype.card (σ × Fin N') :=
         CeilToNatSelfLeToNatTheory.famLeCard (q := 2 ^ eq₂) (a := fun k : σ × Fin N' => matrixInProof_111 (a k.1) (1 / 2))
           coefficientNormInProof hh hη existsCongr hmn hMatrixIdentity_168 (fun k => minInProof_12 k.1) (fun k => minInProof_13 k.1) X hX
-      have e4 : radius ((FamImpl.productSubmodules fun k : σ × Fin N' => (minInProof_12 k.1).toFamImpl).Y X) ≤
+      have e4 : radius ((FamImpl.pi fun k : σ × Fin N' => (minInProof_12 k.1).toFamImpl).Y X) ≤
           Real.sqrt ((m + 1) * Fintype.card (σ × Fin N')) := (le_abs_self _).trans (Real.abs_le_sqrt e2)
       have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
       have e5 : Real.sqrt (Fintype.card (σ × Fin N')) ≤ Real.sqrt ((m + 1) * Fintype.card (σ × Fin N')) :=
@@ -230,7 +230,7 @@ theorem matrixGt_51 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
       _ ≤ _ := mul_le_mul_of_nonneg_right mulIdentity_8 (Real.sqrt_nonneg _)
   · intro ζ₁ hζ₁
     have h1 := ofApplyZMod s.upper N' ζ₁ hζ₁
-    have h2 := algebraMapInProof_147 (FamImpl.smul (1 / 2) (FamImpl.productSubmodules fun k => (ζ₁ k).toFamImpl)) (boxInProof σ q₃ N') _ h1
+    have h2 := algebraMapInProof_147 (FamImpl.smul (1 / 2) (FamImpl.pi fun k => (ζ₁ k).toFamImpl)) (boxInProof σ q₃ N') _ h1
     have hact : (zMod_50 (boxInProof σ q₃ N') : (∀ k : σ × Fin N', ZMod (elimInProof_64 σ (2 ^ eq) (2 ^ eq₂) (Sum.inl k.1))) →
         (Box fun _ : σ × Fin N' => q₃) → _) = zMod_2 := by
       funext X d k

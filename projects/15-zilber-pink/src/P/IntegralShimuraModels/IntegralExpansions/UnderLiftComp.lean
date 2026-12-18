@@ -1,4 +1,4 @@
-import P.IntegralShimuraModels.IntegralExpansions.ComapSubmodule
+import P.IntegralShimuraModels.IntegralExpansions.Comap
 import P.IntegralShimuraModels.HeckeFrobenius.NMembership
 
 set_option autoImplicit false

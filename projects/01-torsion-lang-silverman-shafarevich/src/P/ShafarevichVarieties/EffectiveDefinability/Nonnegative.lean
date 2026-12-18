@@ -9,9 +9,9 @@ theorem coeffEqSupport (c : ℕ) : PrimrecPredEncCondition Γ fun _ => c := ⟨f
 theorem succLeMul (h : PrimrecPredEncCondition Γ N) : PrimrecPredEncCondition Γ fun a => N a + 1 := h.elim fun g k => ⟨fun x => g x + 1, Primrec.succ.comp k.1, fun a => congrArg (· + 1) (k.2 a)⟩
 variable (K : SchemeBranchSmoothCurveIntegralData)
 include K
-theorem nonnegativeInProof (h : MatrixPderivGtNotAndCases Γ P) : MatrixPderivGtNotAndCases Γ fun a => ¬ P a := (K.natInProof.1 Γ P P h).1
+theorem definable_not (h : MatrixPderivGtNotAndCases Γ P) : MatrixPderivGtNotAndCases Γ fun a => ¬ P a := (K.natInProof.1 Γ P P h).1
 theorem analyticAtGtPolynomial (h : MatrixPderivGtNotAndCases Γ P) (h' : MatrixPderivGtNotAndCases Γ Q) : MatrixPderivGtNotAndCases Γ fun a => P a ∧ Q a := (K.natInProof.1 Γ P Q h).2 h'
-theorem integrableGtNorm (h : MatrixPderivGtNotAndCases Γ P) (h' : MatrixPderivGtNotAndCases Γ Q) : MatrixPderivGtNotAndCases Γ fun a => P a → Q a := continuousAtGt (nonnegativeInProof K (analyticAtGtPolynomial K h (nonnegativeInProof K h'))) fun _ => by tauto
+theorem integrableGtNorm (h : MatrixPderivGtNotAndCases Γ P) (h' : MatrixPderivGtNotAndCases Γ Q) : MatrixPderivGtNotAndCases Γ fun a => P a → Q a := continuousAtGt (definable_not K (analyticAtGtPolynomial K h (definable_not K h'))) fun _ => by tauto
 theorem le {M : Γ.α → ℕ} (h : PrimrecPredEncCondition Γ N) (h' : PrimrecPredEncCondition Γ M) : MatrixPderivGtNotAndCases Γ fun a => N a ≤ M a := K.natInProof.2.1 _ _ ((K.num.1 Γ N M h h').2.2.2 _ Primrec.nat_le)
 theorem detNeAlgebraMap : PrimrecPrimrecRelCondition Γ fun _ => Unit := (K.mulEqPow_2 Γ (fun _ => Unit) (fun _ => Unit) fun _ => 0).1
 theorem instMulIdentityCard (h : PrimrecPredEncCondition Γ N) : PrimrecPrimrecRelCondition Γ fun a => Fin (N a + 1) := (K.mulEqPow_2 Γ (fun _ => Unit) (fun _ => Unit) _).2.1 (succLeMul h)
@@ -43,12 +43,12 @@ variable [∀ a, Fintype (ι a)] (t : PrimrecPrimrecRelCondition Γ ι)
 include t
 theorem coeffGt {R : ∀ a, (ι a → ℂ) → Prop} (h : MatrixPderivGtNotAndCases (Γ.comapIffValuation_3 ι) fun z => R z.1 z.2) : MatrixPderivGtNotAndCases Γ fun a => ∀ x, R a x := ((K.natInProof.2.2 Γ ι t).2 R h).1
 theorem ex {R : ∀ a, (ι a → ℂ) → Prop} (h : MatrixPderivGtNotAndCases (Γ.comapIffValuation_3 ι) fun z => R z.1 z.2) : MatrixPderivGtNotAndCases Γ fun a => ∃ x, R a x :=
-  continuousAtGt (nonnegativeInProof K (coeffGt K t (R := fun a x => ¬ R a x) (nonnegativeInProof K h))) fun _ => not_forall_not
+  continuousAtGt (definable_not K (coeffGt K t (R := fun a x => ¬ R a x) (definable_not K h))) fun _ => not_forall_not
 theorem toSubmoduleInProof_2 (h : mvPolynomialInProof_2 Γ S) (v : MatrixMvPolynomialCondition Γ x) : MatrixPderivGtNotAndCases Γ fun a => x a ∈ S a := ((K.natInProof.2.2 Γ ι t).2 (fun a x => x ∈ S a) h).2 x v
 theorem matrixInProof_91 (h : MatrixMvPolynomialCondition Γ x) (h' : MatrixMvPolynomialCondition Γ y) : MatrixPderivGtNotAndCases Γ fun a => x a = y a :=
   continuousAtGt ((K.natInProof.2.2 Γ ι t).1 (fun a i => x a i = y a i) (K.matrixGtCoeff.1 _ _ _ h h').1) fun _ => funext_iff.symm
 theorem nz : mvPolynomialInProof_2 Γ fun a => {x : ι a → ℂ | x ≠ 0} :=
-  nonnegativeInProof K (continuousAtGt ((K.natInProof.2.2 (Γ.comapIffValuation_3 ι) _ (idealSpan_4 K (valuationStrictBound K) t)).1 (fun z i => z.2 i = 0) (tendstoGtAtTop_2 K (morGt K))) fun _ => funext_iff.symm)
+  definable_not K (continuousAtGt ((K.natInProof.2.2 (Γ.comapIffValuation_3 ι) _ (idealSpan_4 K (valuationStrictBound K) t)).1 (fun z i => z.2 i = 0) (tendstoGtAtTop_2 K (morGt K))) fun _ => funext_iff.symm)
 theorem constantCoeffEqAdd (h : mvPolynomialInProof_2 Γ S) (h' : mvPolynomialInProof_2 Γ T) : MatrixPderivGtNotAndCases Γ fun a => S a ⊆ T a := coeffGt K t (R := fun a x => x ∈ S a → x ∈ T a) (integrableGtNorm K h h')
 theorem starIdentity_2 (h : mvPolynomialInProof_2 Γ S) (h' : mvPolynomialInProof_2 Γ T) : MatrixPderivGtNotAndCases Γ fun a => S a = T a := continuousAtGt (analyticAtGtPolynomial K (constantCoeffEqAdd K t h h') (constantCoeffEqAdd K t h' h)) fun _ => Set.Subset.antisymm_iff.symm
 theorem analyticAtIdentity {z : ∀ a, κ a → ℂ} (h : MatrixMvPolynomialCondition Γ x) (h' : MatrixMvPolynomialCondition Γ z) : MatrixMvPolynomialCondition Γ fun a => Sum.elim (x a) (z a) := (K.matrixGtCoeff.2.2.2 Γ ι t x h).2.2.2.1 κ z h'
@@ -88,7 +88,7 @@ theorem powGt_20 (h : PrimrecPredEncCondition Γ n) (h' : PrimrecPredEncConditio
 theorem matrixGt_16 (h : matrixInProof_24 Γ F) (h' : matrixInProof_24 Γ G) : MatrixPderivGtNotAndCases Γ fun a => F a = G a := (K.matrixGtCoeff.1 Γ F G h h').1
 theorem measureUnitAddTorus (h : matrixInProof_24 Γ F) (h' : matrixInProof_24 Γ G) : matrixInProof_24 Γ fun a => F a * G a := (K.matrixGtCoeff.1 Γ F G h h').2.2.1
 theorem matrixGtPow (h : matrixInProof_24 Γ F) (h' : PrimrecPredEncCondition Γ n) : matrixInProof_24 Γ fun a => F a ^ n a := (K.matrixGtCoeff.1 Γ F F h h).2.2.2.2.1 n h'
-theorem nonnegativeOrIffNotImpLeftGt (h : MatrixPderivGtNotAndCases Γ P) (h' : MatrixPderivGtNotAndCases Γ Q) : MatrixPderivGtNotAndCases Γ fun a => P a ∨ Q a := continuousAtGt (integrableGtNorm K (nonnegativeInProof K h) h') fun _ => or_iff_not_imp_left.symm
+theorem nonnegativeOrIffNotImpLeftGt (h : MatrixPderivGtNotAndCases Γ P) (h' : MatrixPderivGtNotAndCases Γ Q) : MatrixPderivGtNotAndCases Γ fun a => P a ∨ Q a := continuousAtGt (integrableGtNorm K (definable_not K h) h') fun _ => or_iff_not_imp_left.symm
 theorem iffIffDefMatrix_2 (h : MatrixPderivGtNotAndCases Γ P) (h' : MatrixPderivGtNotAndCases Γ Q) : MatrixPderivGtNotAndCases Γ fun a => P a ↔ Q a := continuousAtGt (analyticAtGtPolynomial K (integrableGtNorm K h h') (integrableGtNorm K h' h)) fun _ => iff_def.symm
 theorem mvPolynomialMorGt (h : ∀ Δ σ, EncPrimrecCondition Γ Δ σ → ∀ i : ∀ b, ι (σ b), Dt Δ i → matrixInProof_24 Δ fun b => x (σ b) (i b)) : MatrixMvPolynomialCondition Γ x := h _ _ (auxTerm K) _ (morMatrixGt_3 K)
 theorem mvPolynomialInProof_876 {S : ∀ a, Set (ι a → ℂ)} (h : ∀ Δ σ, EncPrimrecCondition Γ Δ σ → ∀ x : ∀ b, ι (σ b) → ℂ, MatrixMvPolynomialCondition Δ x → MatrixPderivGtNotAndCases Δ fun b => x b ∈ S (σ b)) : mvPolynomialInProof_2 Γ S :=
@@ -106,14 +106,14 @@ theorem matrixGtAGtGt {Φ : Γ.α → ℂ → Prop} (h : ∀ Δ σ, EncPrimrecCo
     ⟨fun _ => 0, Primrec.const 0, fun _ => rfl⟩ :)))
     fun _ => ⟨fun ⟨_, k⟩ => ⟨_, k⟩, fun ⟨c, k⟩ => ⟨fun _ => c, k⟩⟩
 theorem algebraMapIdentity_68 {Φ : Γ.α → ℂ → Prop} (h : ∀ Δ σ, EncPrimrecCondition Γ Δ σ → ∀ c, matrixInProof_24 Δ c → MatrixPderivGtNotAndCases Δ fun b => Φ (σ b) (c b)) : MatrixPderivGtNotAndCases Γ fun a => ∀ c, Φ a c :=
-  continuousAtGt (nonnegativeInProof K (matrixGtAGtGt K (Φ := fun a c => ¬ Φ a c) fun Δ σ m c hc => nonnegativeInProof K (h Δ σ m c hc))) fun _ => not_exists_not
+  continuousAtGt (definable_not K (matrixGtAGtGt K (Φ := fun a c => ¬ Φ a c) fun Δ σ m c hc => definable_not K (h Δ σ m c hc))) fun _ => not_exists_not
 section
 variable [∀ a, Fintype (ι a)] (t : PrimrecPrimrecRelCondition Γ ι)
 include t
 theorem natNonnegativeGt {Φ : ∀ a, ι a → Prop} (h : ∀ Δ σ, EncPrimrecCondition Γ Δ σ → ∀ i : ∀ b, ι (σ b), Dt Δ i → MatrixPderivGtNotAndCases Δ fun b => Φ (σ b) (i b)) : MatrixPderivGtNotAndCases Γ fun a => ∀ i, Φ a i :=
   (K.natInProof.2.2 Γ ι t).1 Φ (h _ _ (auxTerm K) _ (morMatrixGt_3 K))
 theorem nonnegativeNotForallNotGt {Φ : ∀ a, ι a → Prop} (h : ∀ Δ σ, EncPrimrecCondition Γ Δ σ → ∀ i : ∀ b, ι (σ b), Dt Δ i → MatrixPderivGtNotAndCases Δ fun b => Φ (σ b) (i b)) : MatrixPderivGtNotAndCases Γ fun a => ∃ i, Φ a i :=
-  continuousAtGt (nonnegativeInProof K (natNonnegativeGt K t (Φ := fun a i => ¬ Φ a i) fun Δ σ m i hi => nonnegativeInProof K (h Δ σ m i hi))) fun _ => not_forall_not
+  continuousAtGt (definable_not K (natNonnegativeGt K t (Φ := fun a i => ¬ Φ a i) fun Δ σ m i hi => definable_not K (h Δ σ m i hi))) fun _ => not_forall_not
 theorem existsIsNoetherianNoetherian {Φ : ∀ a, (ι a → ℂ) → Prop} (h : ∀ Δ σ, EncPrimrecCondition Γ Δ σ → ∀ x : ∀ b, ι (σ b) → ℂ, MatrixMvPolynomialCondition Δ x → MatrixPderivGtNotAndCases Δ fun b => Φ (σ b) (x b)) : MatrixPderivGtNotAndCases Γ fun a => ∃ x, Φ a x :=
   ex K t (h _ _ (valuationStrictBound K) _ (morGt K))
 theorem coeffGtMorGtGt {Φ : ∀ a, (ι a → ℂ) → Prop} (h : ∀ Δ σ, EncPrimrecCondition Γ Δ σ → ∀ x : ∀ b, ι (σ b) → ℂ, MatrixMvPolynomialCondition Δ x → MatrixPderivGtNotAndCases Δ fun b => Φ (σ b) (x b)) : MatrixPderivGtNotAndCases Γ fun a => ∀ x, Φ a x :=
@@ -139,7 +139,7 @@ theorem injectiveIdentityGt {Φ : ∀ a, (κ a → ι a → ℂ) → Prop} (h : 
     fun _ => ⟨fun H x => H fun p => x p.1 p.2, fun H _ => H _⟩
 theorem injectiveIdentity_4 {Φ : ∀ a, (κ a → ι a → ℂ) → Prop} (h : ∀ Δ σ, EncPrimrecCondition Γ Δ σ → ∀ x : ∀ b, κ (σ b) → ι (σ b) → ℂ,
     PrimrecConstCondition Δ x → MatrixPderivGtNotAndCases Δ fun b => Φ (σ b) (x b)) : MatrixPderivGtNotAndCases Γ fun a => ∃ x, Φ a x :=
-  continuousAtGt (nonnegativeInProof K (injectiveIdentityGt K t t' (Φ := fun a x => ¬ Φ a x) fun Δ σ m x hx => nonnegativeInProof K (h Δ σ m x hx))) fun _ => not_forall_not
+  continuousAtGt (definable_not K (injectiveIdentityGt K t t' (Φ := fun a x => ¬ Φ a x) fun Δ σ m x hx => definable_not K (h Δ σ m x hx))) fun _ => not_forall_not
 end
 theorem matrixGtProd_3 (hn : PrimrecPredEncCondition Γ n) (hx : MatrixMvPolynomialCondition Γ x) {w : ∀ a, Fin (n a) → ι a} (hw : Dt Γ w) : matrixInProof_24 Γ fun a => ∏ i, x a (w a i) :=
   isPrimeIdentity K (smoothHypersurfacesEffectiveFormGt K hn) (Φ := fun a i => x a (w a i)) fun _ _ m _ hi => (matrixGt_9 K m hx (numPrimrecGt K (morMatrixGt_2 K m hw) hi) :)

@@ -118,7 +118,7 @@ theorem posOfNeZeroMem : SubmoduleColIdentityCondition L := by
     have := LT.A.gen P (W := integralBound U) (fun x _ => c x) (fun σ i => PureShimura.L.toCMemIntegralBound.2 fun φ => PureShimura.L.toCMemIntegralBound.1
       ((j2Impl i).1 ▸ (e.ge trivial : j (b.e i) ∈ integralBound U)) (φ ∘ₗ σ.toAddMonoidHom.toRatLinearMap)) (integralBoundEqTop (subIffIdeal ℂ u))
     exact (congrArg (· ∈ U) (funext fun i => LinearMap.congr_fun t _)).mp (PureShimura.L.toCMemIntegralBound.1 this φ)
-theorem mulDistinct_8 (cm : FiniteDimensionalStarCondition E) (F : P.FullImpl) (h : 3 ≤ Module.finrank ℚ E) :
+theorem mulDistinct_8 (cm : FiniteDimensionalStarCondition E) (F : P.ConjugatesCommute) (h : 3 ≤ Module.finrank ℚ E) :
     ∃ ω : FlipCondition n ℚ, (∀ z, ω * PureShimura.ad L ℚ z = PureShimura.ad L ℚ z * ω) ∧ ∀ q : ℚ, ω ≠ q • 1 := by
   obtain ⟨𝔤, _, _, _, _, _, H, b, j, p, -, -, -, -, -, p1, p2⟩ := isPullbackSpec P hJImpl
   by_contra! a

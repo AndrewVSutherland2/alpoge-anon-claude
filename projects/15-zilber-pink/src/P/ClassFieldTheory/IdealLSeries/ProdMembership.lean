@@ -4,7 +4,7 @@ import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.IdealLSeries.HeightOneSpectrum
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -97,4 +97,4 @@ theorem prodMembership_12 :
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

@@ -10,7 +10,7 @@ namespace MixedShimura.NumberFieldFinrankCondition_4
 open PureShimura SubmoduleFinAttributeCandData
 open SiegelModularVarieties (IdealIndRenameBindData Pt)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast rtImpl ht simpAllOneNeZero subNeIffGt closedBallMembership)
-open PureShimuraBounds (IsAlgebraicSubringCondition A ContainsSpecialLinearImpl casesZero)
+open PureShimuraBounds (IsAlgebraicSubringCondition A IsLarge casesZero)
 open OptimalSubvarieties (ElimInlCondition_2)
 open Module (finrank)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -35,7 +35,7 @@ theorem aevalIdentity_906 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCan
     fun y m => ⟨m.1, SubmoduleCondition_4.submoduleBound (sInf_le u1.2) m.2⟩).2 primrecGtUnpair.le
   refine ⟨(_, U), (T, p.2), ⟨w1Impl, e1 ▸ u1⟩, ⟨OptimalSubvarieties.prodLeDegree sz (by omega), N₁, by omega, wittVector⟩, ?_⟩
   simp only [aevalIdentity_2, submoduleSubmodule, lieInProof_2, w2Impl, submoduleExpSym, e1]
-theorem finrankBound_101 (fl : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) {R : ℕ} (b : ContainsSpecialLinearImpl R) (k : snocLast) [NumberField k] : ∃ (K : snocLast) (_ : NumberField K), k ≤ K ∧
+theorem finrankBound_101 (fl : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) {R : ℕ} (b : IsLarge R) (k : snocLast) [NumberField k] : ∃ (K : snocLast) (_ : NumberField K), k ≤ K ∧
     (∀ z, IsAlgebraicSubringCondition R z → z ∈ K) ∧ finrank ℚ K ≤ finrank ℚ k * A 1 R := by
   obtain ⟨-, -, ζ, -, isIntegralInProof, ez, -, totalDegreeEqElim⟩ := fl R {z | IsAlgebraicSubringCondition R z} b fun _ u => u
   haveI : FiniteDimensional ℚ (IntermediateField.adjoin ℚ {z : ℂ | IsAlgebraicSubringCondition R z}) :=
@@ -43,7 +43,7 @@ theorem finrankBound_101 (fl : PureShimuraBounds.K.ContainsSpecialLinearNcardCon
   haveI := OptimalSubvarieties.EffectiveLieBounds.existsNumberFieldFinrank (IntermediateField.adjoin ℚ {z : ℂ | IsAlgebraicSubringCondition R z})
   exact ⟨k ⊔ _, OptimalSubvarieties.EffectiveLieBounds.existsNumberFieldFinrank _, le_sup_left, fun z u => le_sup_right (a := k) (IntermediateField.subset_adjoin ℚ {z : ℂ | IsAlgebraicSubringCondition R z} u),
     (IntermediateField.finrank_sup_le _ _).trans (Nat.mul_le_mul_left _ totalDegreeEqElim.1)⟩
-theorem powBoundInProof_1447 {b c e : ℕ} (factorialBoundIdentity : ContainsSpecialLinearImpl b) (h : e ≤ b) (h' : c ≤ A 1 b) : ∃ n ≤ A 20 b, ∀ X : ℝ, 2 ≤ X →
+theorem powBoundInProof_1447 {b c e : ℕ} (factorialBoundIdentity : IsLarge b) (h : e ≤ b) (h' : c ≤ A 1 b) : ∃ n ≤ A 20 b, ∀ X : ℝ, 2 ≤ X →
     0 ≤ X ^ e + b * (X * c) ^ b ∧ X ^ e + b * (X * c) ^ b ≤ X ^ n :=
   have : b ≤ b := le_rfl
   ((ElimInlCondition_2.idImpl.pow e).add ((ElimInlCondition_2.const b).mul ((ElimInlCondition_2.idImpl.mul (ElimInlCondition_2.const c)).pow b))).matrixAckMembership (by
@@ -54,7 +54,7 @@ theorem keySubalgebra (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonic
   replace pm : p ∈ i.B.X i.r := pm
   have grImpl := pxImpl.grImpl.tosubmoduleCompletion
   have hAckBound : 65536 ≤ R := h.2.1.1
-  have bindEqAlgebraMap : ContainsSpecialLinearImpl (F R) := hAckBound.trans (MixedShimuraBounds.rStrictBound grImpl R).le
+  have bindEqAlgebraMap : IsLarge (F R) := hAckBound.trans (MixedShimuraBounds.rStrictBound grImpl R).le
   have expLeNorm : PureShimuraBounds.subringInProof 3 R := ⟨three_pos, dvd_rfl, by omega⟩
   have n1 := i.𝒟.model.ne _ pm.1
   have n2Impl := ((S.C i.B.D).base M lv.1

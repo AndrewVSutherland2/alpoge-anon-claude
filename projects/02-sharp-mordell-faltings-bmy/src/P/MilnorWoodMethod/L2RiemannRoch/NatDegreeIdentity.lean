@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -129,4 +129,4 @@ theorem endRangeInProof : EndSubmoduleCondition_4 := by
   refine ⟨P, e, hP, houseInProof_7, fun w hw q hq hq0Impl => hMvPolynomialEqZero_2 w hw q hq ?_⟩
   simpa [endRangeInProof.sumIdentity_784, map_sum, map_smul, hMvPolynomialEqMkQ] using hq0Impl
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

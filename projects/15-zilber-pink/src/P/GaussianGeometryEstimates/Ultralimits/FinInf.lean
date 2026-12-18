@@ -22,15 +22,15 @@ theorem ArakelovDegree.logBound_292 {A : ArithmeticGaussianGeometry} (d : Arakel
   have idealMvPolynomial := supportMonomialIff.2 hz
   have adjoinIff_4 : ∀ a, ∑ ℓ ∈ s a, Real.log ℓ * (A.pl ℓ).b y (n a ℓ) +
       ∑ ℓ ∈ s a, Real.log ℓ * (A.pl ℓ).b z (n a ℓ) - ∑ ℓ ∈ s a, Real.log ℓ * (A.pl ℓ).b (y ⊞₂ z) (n a ℓ) ≤
-      ∑ ℓ ∈ s a, Real.log ℓ * A.scalarColumnImage ℓ y z := fun a => by
+      ∑ ℓ ∈ s a, Real.log ℓ * A.localBoxSumDefect ℓ y z := fun a => by
     rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
     refine Finset.sum_le_sum fun ℓ _ => ?_
-    have hb := d.scalarColumnImageBound_3 one_pos xEqZero subringInProof_8 my idealMvPolynomial ℓ (n a ℓ) (hn a ℓ)
+    have hb := d.localBoxSumDefectBound_3 one_pos xEqZero subringInProof_8 my idealMvPolynomial ℓ (n a ℓ) (hn a ℓ)
     have hl : 0 ≤ Real.log (ℓ : ℕ) := Real.log_natCast_nonneg _
     nlinarith
   have disjointSpan : ((Finset.univ : Finset ι) : Set ι).PairwiseDisjoint s := fun a _ a' _ h => hs h
   have tot := (d.summableGtLog_2 one_pos xEqZero subringInProof_8 my idealMvPolynomial).sum_le_tsum (Finset.univ.biUnion s) fun ℓ _ =>
-    mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.scalarColumnImageNonneg ℓ y z)
+    mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg ℓ y z)
   rw [Finset.sum_biUnion disjointSpan] at tot
   have := Finset.sum_le_sum fun a (_ : a ∈ Finset.univ) => adjoinIff_4 a
   simp only [ArakelovDegree.primesLog]

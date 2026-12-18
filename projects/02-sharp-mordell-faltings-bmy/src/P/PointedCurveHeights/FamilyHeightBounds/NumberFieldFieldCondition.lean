@@ -7,7 +7,7 @@ open CategoryTheory AlgebraicGeometry Module NumberField KaehlerDifferential Hei
 open SmoothCurve.FamilyHeightBounds
 
 def NumberFieldFieldCondition_4 (Φ : NodalFamily) (U : Φ.X.Opens) (S : Φ.K → Set Φ.K) (m : ℕ) : Prop := ∀ N : ℕ+, ∃ (M : ℕ) (N' : ℕ+),
-  ∀ (E : Type) [Field E] [NumberField E] (φ : Φ.ModelValuationSubringFieldAdjoinData E) (τ κ : φ.C.field), φ.IsFormImpl (κ • D E _ τ) →
+  ∀ (E : Type) [Field E] [NumberField E] (φ : Φ.ModelValuationSubringFieldAdjoinData E) (τ κ : φ.C.field), φ.IsFiberRestriction (κ • D E _ τ) →
     ∃ Z : Finset (φ.C.field × φ.C.field), Z.card ≤ M ∧ (∀ z ∈ Z, FinrankCondition_10 E τ M z) ∧ ∀ β (η : Φ.K) η', AevalUniformBoundsCondition β →
       AddSubmonoidTotalDegreeCondition φ.q (β N) U (S η) → Value φ.q (η / Φ.c (comapAlgebraMap φ.q) ^ m) η' →
         ∃ z ∈ Z, η' * κ ^ m * (z.1 / z.2) ^ m ∈ β (N * N')

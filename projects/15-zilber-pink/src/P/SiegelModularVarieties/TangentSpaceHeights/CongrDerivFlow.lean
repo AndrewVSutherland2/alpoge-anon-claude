@@ -6,7 +6,7 @@ noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open Matrix Complex SiegelModularVarieties OptimalSubvarieties Filter Topology
 open MvPolynomial (aeval)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower)
+open SiegelOptimalBounds (IsLarge iteratedTower)
 open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast PrimrecConstCondition tendstoGtAtTop_2 derivLogDeriv hasDerivAtGtEval)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition

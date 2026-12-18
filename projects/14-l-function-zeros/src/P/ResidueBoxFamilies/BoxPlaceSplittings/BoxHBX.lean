@@ -157,8 +157,8 @@ theorem distLeAdd_51 {st' : σ → ℕ → ℝ → ℝ≥0} (J' : ∀ α, w.AtTo
     {B : MixedSampleSpace → Box M} {X : MixedSampleSpace → Box m} (hBX : IsUniformLocal (pairVariables B X)) (π : Pl) (infinitePlaceInProof : Box M × Box m → ℤ)
     (hκ : ∀ c, |(infinitePlaceInProof c : ℝ)| ≤ 1) (hM : 4 ≤ M (e.lo π))
     (hH : H (pairVariables (fun o => e.boxInProof_4 (B o)) (fun o => e.boxInProof_4 (X o))) ≤ sc.G) :
-    dist ((distDistBound 1 e.boxInProof_4 (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y B ⊞₂ (distDistBound 1 e.boxInProof_4 y₀).Y X)
-      ((distDistBound 1 e.boxInProof_4 (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (fun o => boxInProof_21 e π infinitePlaceInProof (B o) (X o)) ⊞₂
+    dist ((distDistBound 1 e.boxInProof_4 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y B ⊞₂ (distDistBound 1 e.boxInProof_4 y₀).Y X)
+      ((distDistBound 1 e.boxInProof_4 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y (fun o => boxInProof_21 e π infinitePlaceInProof (B o) (X o)) ⊞₂
         (distDistBound 1 e.boxInProof_4 y₀).Y X) ≤
       50 * sc.e + 20 * binEntropyBound (2 * (1 / (M (e.lo π) : ℝ)) + 2 * sc.τ) sc.T := by
   classical

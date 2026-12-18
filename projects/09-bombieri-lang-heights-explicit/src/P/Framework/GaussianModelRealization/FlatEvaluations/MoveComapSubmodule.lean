@@ -36,12 +36,12 @@ theorem moveIdentity_34 (Y : SamplePartition BinaryIndex) : logUniv_2 (Y.move g)
 theorem moveIdentity_24 (x : PartitionPath BinaryIndex) : ioiLogUniv (x.move g) I j = ioiLogUniv x I j := by
   simp only [ioiLogUniv, PartitionPath.move, moveIdentity_34 he]
 
-theorem moveComapSubmodule (x : PartitionPath BinaryIndex) : ((cMFieldProperties_2 I j (x.move g)).comapSubmodule e).Eqv (cMFieldProperties_2 I j x) := by
-  have hw : ((cMFieldProperties_3 I j (x.move g) (singleIdentity_5 x)).comapSubmodule e).finsuppStrictBound = (cMFieldProperties_3 I j x (singleIdentity_5 x)).finsuppStrictBound :=
+theorem moveComap (x : PartitionPath BinaryIndex) : ((cMFieldProperties_2 I j (x.move g)).comap e).Eqv (cMFieldProperties_2 I j x) := by
+  have hw : ((cMFieldProperties_3 I j (x.move g) (singleIdentity_5 x)).comap e).finsuppStrictBound = (cMFieldProperties_3 I j x (singleIdentity_5 x)).finsuppStrictBound :=
     congrArg Neg.neg (moveIdentity_24 he x)
   rw [cMFieldProperties_2, cMFieldProperties_2, singleIdentityIdentity_10]
-  refine ⟨FlatRecTheory.zXCondition_3 ((FlatRecTheory.recGt_2 ..).comapSubmodule e) (FlatRecTheory.recGt_2 ..) (fun l => .inr ⟨l, rfl⟩) ?_ hw.le,
-    FlatRecTheory.zXCondition_3 (FlatRecTheory.recGt_2 ..) ((FlatRecTheory.recGt_2 ..).comapSubmodule e) (fun l => .inr ⟨l, rfl⟩) ?_ hw.ge⟩
+  refine ⟨FlatRecTheory.zXCondition_3 ((FlatRecTheory.recGt_2 ..).comap e) (FlatRecTheory.recGt_2 ..) (fun l => .inr ⟨l, rfl⟩) ?_ hw.le,
+    FlatRecTheory.zXCondition_3 (FlatRecTheory.recGt_2 ..) ((FlatRecTheory.recGt_2 ..).comap e) (fun l => .inr ⟨l, rfl⟩) ?_ hw.ge⟩
   · rintro (_ | u) ω ω' h
     exacts [congrArg e (h none rfl), (he _ ω ω').2 (h (some u) rfl)]
   · rintro (_ | u) ω ω' h

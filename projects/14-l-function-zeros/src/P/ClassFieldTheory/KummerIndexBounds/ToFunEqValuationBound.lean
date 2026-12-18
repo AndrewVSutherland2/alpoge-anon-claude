@@ -26,7 +26,7 @@ import P.ClassFieldTheory.KummerIndexBounds.IndexNeZero
 import P.ClassFieldTheory.KummerIndexBounds.ToFunEqOne
 import P.ClassFieldTheory.KummerIndexBounds.CardEqSubgroupOf
 
-namespace DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+namespace ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
 
 open NumberField NumberField.InfinitePlace Complex
 
@@ -224,4 +224,4 @@ theorem toFunEqValuationBound_3 {n : ℕ} (hn : 3 ≤ n) {ζ : K} (hζ : IsPrimi
 
 end
 
-end DeductionImpl.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition
+end ClassFieldTheory.InfinitePlaceIsMaximalTheory.TopologicalSpaceSpaceCondition

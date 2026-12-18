@@ -12,7 +12,7 @@ namespace PureShimuraBounds.SiegelSetBounds.InvLeIffOneLeMulNormLePiNormTheory
 open PureShimura PureShimura.Z PureShimura.H Matrix K Filter Real
 variable {F : ℕ → ℕ} {S : EvenAevalIdentityValuationData} {D : Dt} {α : FlipCondition D.n ℚ} {R r b : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ}
 
-theorem comapInProof (𝒯 : Finset (Finset (Fin r))) {G : (Fin r → ℂ) × (Fin r → ℂ) → Prop} (B : ContainsSpecialLinearImpl R) (l : r ≤ R) (h : ElimCardValuationSubringCondition R G) :
+theorem comapInProof (𝒯 : Finset (Finset (Fin r))) {G : (Fin r → ℂ) × (Fin r → ℂ) → Prop} (B : IsLarge R) (l : r ≤ R) (h : ElimCardValuationSubringCondition R G) :
     (elimCard (A 60 R) fun p : ℝ × ℝ => ∀ u, G u → polynomialInProof_4 𝒯 p.1 u.2 → polynomialInProof_4 𝒯 p.2 u.1) ∧ elimCard (A 60 R) fun t : ℝ => ∀ u, G u → polynomialInProof_4 𝒯 t u.2 := by
   have := ForAllDataInProof.intermediateFieldSubalgebraGt.sAImpl B
   have : mulIdentity (sAImpl B) r 0 := ⟨l⟩
@@ -23,7 +23,7 @@ theorem aevalEquivEqMinpoly (h : D.subsemiringDep D α) : submoduleInProof_31 D 
   have b : D.Sub ⊥ := fun _ _ b hb => by rw [(Submodule.mem_bot ℚ).1 hb, mulVec_zero]; exact zero_mem _
   rw [o, (Submodule.mem_bot ℚ).1 ((sInf_le ⟨b, zero_mem _⟩ : D.subDep 0 ≤ ⊥) u), mulVec_zero]
 theorem matrixEqZero_15 : matrixInProof_4 (0 : FlipCondition D.n ℚ) = 0 := Matrix.map_zero _ Rat.cast_zero
-theorem subringInProof_30 (B : ContainsSpecialLinearImpl R) : subringInProof 3 R := ⟨by decide, dvd_rfl, le_trans (by decide) B⟩
+theorem subringInProof_30 (B : IsLarge R) : subringInProof 3 R := ⟨by decide, dvd_rfl, le_trans (by decide) B⟩
 theorem normBoundInProof_59 {K : ℝ} (o : 0 ≤ K) (h : ∀ i j, |(α i j : ℝ)| ≤ K) : ‖valuationStrictBound D α y‖ ≤ D.n * (K * ‖y‖) :=
   (pi_norm_le_iff_of_nonneg (by positivity)).2 (submonoidCondition.sumLeMul_2 (M := α.map Rat.cast) h y)
 variable (C : D.BaseBaseIsAlgebraicYData)
@@ -52,7 +52,7 @@ theorem low (matrixIdentity_5 : H.ExpSpanBoundCondition) (sys : MatrixSubmoduleC
   gcongr
 theorem ev (c : ℝ) : ∀ᶠ s in atTop, ∀ x, exp (-c) ≤ x → (r : ℝ) ≤ s * x := (eventually_ge_atTop (r * exp c)).mono fun s l x h =>
   le_trans (by rw [mul_assoc, ← exp_add, add_neg_cancel, exp_zero, mul_one]) (mul_le_mul l h (exp_pos _).le (le_trans (by positivity) l))
-theorem xLePow_55 (g : submoduleCompletion F) (s : ContainsSpecialLinearImpl R) (j : ℕ) {x : ℕ} (h : x ≤ AckLeAckLtAckRightTheory.finrankEqSubmodule (AckLeAckLtAckRightTheory.finrankEqSubmodule (F^[j] R))) : x ≤ F^[j + 1] R :=
+theorem xLePow_55 (g : submoduleCompletion F) (s : IsLarge R) (j : ℕ) {x : ℕ} (h : x ≤ AckLeAckLtAckRightTheory.finrankEqSubmodule (AckLeAckLtAckRightTheory.finrankEqSubmodule (F^[j] R))) : x ≤ F^[j + 1] R :=
   h.trans ((AckLeAckLtAckRightTheory.powBoundUnfold (k := 2) (s.trans (J.ackBound_7 g j.zero_le R))).trans (powBoundInProof_22 g R))
 
 theorem hasDerivAtGtMul (matrixIdentity_5 : H.ExpSpanBoundCondition) (sys : MatrixSubmoduleCondition_2) (normLeSum_2 : BaseExpCondition) (g : submoduleCompletion F) (nm : ExplicitInequalitiesImpl F S) : supportMonomial_2 (casesZero F) S := fun D R b s l α a y m => by

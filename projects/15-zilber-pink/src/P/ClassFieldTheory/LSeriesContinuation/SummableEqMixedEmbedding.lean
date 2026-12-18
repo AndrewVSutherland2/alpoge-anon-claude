@@ -6,7 +6,7 @@ import P.ClassFieldTheory.LSeriesContinuation.IsRealInfinitePlace
 import P.ClassFieldTheory.LSeriesContinuation.TorsionOrderEqMixedEmbedding
 import P.ClassFieldTheory.LSeriesContinuation.UnivEqTorsionOrder
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -181,4 +181,4 @@ theorem summableEqMixedEmbedding {X : Type*} [MeasurableSpace X] (μ : Measure X
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

@@ -8,7 +8,7 @@ public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 noncomputable section
 namespace Arithmetic.CompleteVarieties.IdealSheafHeights.LiftLiftConditionCondition_10
 open AbcStatement NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl Arithmetic.V.SchemeSetting
-open Arithmetic.CompleteVarieties Arithmetic.CompleteVarieties.LangCondition_3
+open Arithmetic.CompleteVarieties Arithmetic.CompleteVarieties.PlaceLogJacobianBound
 
 private theorem algOfSize_4 {τ K : Type} [CommRing K] {g g' : ℕ} {y : τ → K} {x : K} (h : g ≤ g')
     (hx : AlgOfSize g y x) : AlgOfSize g' y x := by
@@ -91,7 +91,7 @@ end Arithmetic.CompleteVarieties.IdealSheafHeights.LiftLiftConditionCondition_10
 
 namespace Arithmetic.CompleteVarieties.IdealSheafHeights
 open AbcStatement NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl Arithmetic.V.SchemeSetting
-open Arithmetic.CompleteVarieties Arithmetic.CompleteVarieties.LangCondition_3 LiftLiftConditionCondition_10
+open Arithmetic.CompleteVarieties Arithmetic.CompleteVarieties.PlaceLogJacobianBound LiftLiftConditionCondition_10
 
 theorem hPdimTIndep : LiftLiftConditionCondition_10 := by
   classical

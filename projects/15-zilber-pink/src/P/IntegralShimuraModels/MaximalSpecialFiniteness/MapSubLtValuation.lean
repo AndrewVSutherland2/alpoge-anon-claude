@@ -1,5 +1,5 @@
 import P.IntegralShimuraModels.IntegralExpansions.MvPowerSeriesValuation
-import P.IntegralShimuraModels.EtaleCompletions.CutOutInWeight
+import P.IntegralShimuraModels.EtaleCompletions.UnitLocusLiftIdeal
 import P.IntegralShimuraModels.IntegralExpansions.Subgroup
 
 set_option autoImplicit false
@@ -83,7 +83,7 @@ theorem mulEqPosDef (matrixMembership : IntegralExpansions.FinrankValuationCondi
   obtain ⟨ev, ⟨γ, hγ⟩, -⟩ := matrixMembership T
   obtain ⟨hx, hz, -⟩ := hG.mvPolynomialMemP
   have xA : ∀ j, (π.map (Int.cast : ℤ → T.R) *ᵥ m.z) j ∈ m.A V ⊤ := fun j => sum_mem fun i _ => mul_mem (intCast_mem _ _) (onePointSubfield i)
-  have ofRealMulVec : ∀ j, (⟨_, xA j⟩ : m.A V ⊤) ∈ (CutOutInWeightImpl m V f).radical := fun j => by
+  have ofRealMulVec : ∀ j, (⟨_, xA j⟩ : m.A V ⊤) ∈ (unitLocusLiftIdeal m V f).radical := fun j => by
     convert sum_mem fun i (_ : i ∈ Finset.univ) => Ideal.mul_mem_left _ (π j i : m.A V ⊤) (topMemCutOutInWeight hG hC hE hf i) using 1
     exact Subtype.ext (by simp [mulVec, dotProduct])
   have constantCoeffDivisibility : ∀ j, T.matrixInProof_16 1 ((π.map (Int.cast : ℤ → T.R) *ᵥ m.z) j) := fun j t y => by

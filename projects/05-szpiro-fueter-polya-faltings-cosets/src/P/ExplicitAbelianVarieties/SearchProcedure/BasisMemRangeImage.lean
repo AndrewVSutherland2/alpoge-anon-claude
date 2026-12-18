@@ -1,7 +1,7 @@
 import Mathlib.RingTheory.Henselian
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import P.ExplicitAbelianVarieties.SearchProcedure.VMembership
-import P.ExplicitAbelianVarieties.SearchProcedure.ExplicitConstantsForm
+import P.ExplicitAbelianVarieties.SearchProcedure.EncodedEquations
 
 open ExplicitBounds.NatRecIntEquivNatTheory
 namespace ExplicitAbelianVarieties.AbelianVarietyEnumeration

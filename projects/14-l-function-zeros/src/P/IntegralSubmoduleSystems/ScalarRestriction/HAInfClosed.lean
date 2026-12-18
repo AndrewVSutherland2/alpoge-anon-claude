@@ -11,11 +11,11 @@ open ArithmeticProofFramework
 
 variable {O : Type} [CommRing O] {D : Type} [Fintype D]
 
-theorem comapSubmoduleEqSub_6 {R : Type} [CommRing R] {M : SubmoduleSystem.{0} R} {ι κ : Type} [Fintype ι] [Fintype κ]
+theorem comapEqSub_6 {R : Type} [CommRing R] {M : SubmoduleSystem.{0} R} {ι κ : Type} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : t * s = 1) (A : M.Sub ι) :
     A.comap s = (A ⊓ (⊥ : M.Sub ι).comap (1 - s * t)).map t := by
   ext y
-  simp only [SubmoduleSystem.Sub.comapSubmoduleEqComap, SubmoduleSystem.Sub.arithmeticActionIdentity_14, SubmoduleSystem.Sub.subMatrixEq, SubmoduleSystem.Sub.subEqBot_3, Submodule.mem_comap,
+  simp only [SubmoduleSystem.Sub.comapEqComap, SubmoduleSystem.Sub.arithmeticActionIdentity_14, SubmoduleSystem.Sub.subMatrixEq, SubmoduleSystem.Sub.subEqBot_3, Submodule.mem_comap,
     Submodule.mem_map, Submodule.mem_inf, Submodule.mem_bot]
   constructor
   · intro hy

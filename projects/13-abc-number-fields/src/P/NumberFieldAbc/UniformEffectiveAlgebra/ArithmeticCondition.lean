@@ -1,6 +1,6 @@
 import P.NumberFieldAbc.HasseDerivatives.IsAdmissible
 import P.NumberFieldAbc.DenominatorBounds.EtaleCoordinates
-import P.NumberFieldAbc.DenominatorBounds.LangCondition
+import P.NumberFieldAbc.DenominatorBounds.RootHeightLeParamHeight
 
 section
 
@@ -82,8 +82,8 @@ def NumberFieldMvPolynomialCondition_7 : Prop := ∀ (g s : ℕ) (F γ ι Ψ : T
             v' (sym f) * derivationInProof_2 (c'' ∘ j) (v' ∘ co) (den f) = derivationInProof_2 (c'' ∘ j) (v' ∘ co) (num f)) ∧
           ∀ h, Bounded g h → derivationInProof_2 c x h = 0 → derivationInProof_2 (c'' ∘ j) (v' ∘ co) h = 0
 
-def LangCondition_4 : Prop := ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → MvPolynomialCardCondition_10 G → CharZeroMvPolynomialCondition_4 a G'
-def LangCondition_5 : Prop := ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → LangImpl.NumberFieldPolynomialCondition G → NumberFieldQuotOfSizeCondition G →
+def BoundedAlgebraicRelation : Prop := ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → MvPolynomialCardCondition_10 G → CharZeroMvPolynomialCondition_4 a G'
+def FactorHeightBound : Prop := ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → PairHeightBounds.NumberFieldPolynomialCondition G → NumberFieldQuotOfSizeCondition G →
     NumberFieldMvPolynomialCondition_21 a G'
 def ArithmeticCondition_10 : Prop := ∀ a G G', MatrixTranslateIsSymmPhaseCases a G G' → NumberFieldQuotOfSizeCondition G → CharZeroMvPolynomialCondition_4 a G →
     NumberFieldMvPolynomialCondition_21 a G → IsHomogeneousGenCondition_2 a G'

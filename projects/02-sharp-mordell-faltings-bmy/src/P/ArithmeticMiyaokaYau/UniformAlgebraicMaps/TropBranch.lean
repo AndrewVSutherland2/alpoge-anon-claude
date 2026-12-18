@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition DefsEquivFunOnFiniteSymmApplyApplyTheory Parshin.SlopeInequality.MatrixAddRightEmbeddingData
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition DefsEquivFunOnFiniteSymmApplyApplyTheory Parshin.SlopeInequality.MatrixAddRightEmbeddingData
 open Parshin.SpecialisationHeights (avImpl)
 open scoped Classical
 
@@ -21,7 +21,7 @@ theorem affineHeightLeAdd (mapMulMulNeZeroEq : SpecialisationHeights.ModelCondit
     (have := AlgebraicClosure.isAlgebraic ℚ; Algebra.IsAlgebraic.tower_top (K := ℚ) _) hf).exists.choose_spec
   exact ⟨h t₁, h t₂, h t₃⟩
 
-theorem le (primrecSucc : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : roleInProof) (wl : SubCondition_3) (relIndexNeZero : CoeffFrameCondition) (tt : MatrixLamCondition_3) (evalIdentity_4 : PointsImpl) (n₁ n₂ n₃ : ℕ → ℤ)
+theorem le (primrecSucc : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : roleInProof) (wl : SubCondition_3) (relIndexNeZero : CoeffFrameCondition) (tt : MatrixLamCondition_3) (evalIdentity_4 : EvalAtPlaces) (n₁ n₂ n₃ : ℕ → ℤ)
     (t₁ : lamInProof fun g => (n₁ g : ℝ)) (t₂ : lamInProof fun g => (n₂ g : ℝ)) (t₃ : lamInProof fun g => (n₃ g : ℝ))
     (h : ∀ (L : Subfield ℂ) (t : ℂ), ElimInrCondition L t → ∀ (g s M N : ℕ) (C : FieldAlgTopParData) (D : FramePlaceDimDimData ℂ C.K g s M), D.InjOnSubmoduleCondition N →
       SubmoduleColIdentityCondition (fun β : FieldPointAbsoluteValueStrictData L t => D.matrixEqAeval.comapDistinct (avImpl β.1)) → 0 ≤ n₁ g * eNNRealLeBall (fun β : FieldPointAbsoluteValueStrictData L t => D.matrixEqAeval.logInProof_16 (avImpl β.1)) +

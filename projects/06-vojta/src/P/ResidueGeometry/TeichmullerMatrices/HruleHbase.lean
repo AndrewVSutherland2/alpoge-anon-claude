@@ -35,13 +35,13 @@ theorem hruleHbase : MatrixIsUnitCondition := by
     (fun b => by cases b
                  · exact isUnitWittVector 1 (by simp)
                  · exact isUnitWittVector M hM)
-  have statement_eq_proof_type : ξ E M a = ξ E 1 a := (hbase E hE).trans (hrule.base E a hE).symm
+  have argumentInProof_159 : ξ E M a = ξ E 1 a := (hbase E hE).trans (hrule.base E a hE).symm
   refine xEqY_2 hNlt fun ε hε => ?_
   obtain ⟨Φ, Ψ, hΦ, hΨ, -, hi⟩ := valuationAlgebraMap_5 (ε / 2) (half_pos hε)
   have top := hi true
   have bot := hi false
   simp only [Bool.cond_true, Bool.cond_false, Matrix.one_mul] at top bot
-  rw [statement_eq_proof_type] at top
+  rw [argumentInProof_159] at top
   simpa using (top.symm.trans bot)
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.FramesImpl

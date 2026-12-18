@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition2
 
 noncomputable section
-namespace Arithmetic.PointsImpl.UnivGcdCondition
+namespace Arithmetic.ExplicitTowerBounds.UnivGcdCondition
 open Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 open AbcStatement (tower)
 
@@ -109,4 +109,4 @@ theorem logLeTower (hS : NumberFieldLogFinrankCondition) {g n : ℕ} (hn : n ≤
   logBound_559 hS (Nat.add_le_add_right (hn.trans ((gLePow_4 g).trans (yLeTower 3 _))) 1)
     (towerBoundInProof_9 g) F
 
-end Arithmetic.PointsImpl.UnivGcdCondition
+end Arithmetic.ExplicitTowerBounds.UnivGcdCondition

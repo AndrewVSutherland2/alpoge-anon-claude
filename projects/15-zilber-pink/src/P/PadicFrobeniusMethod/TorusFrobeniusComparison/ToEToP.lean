@@ -10,7 +10,7 @@ open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero idealEqFinrank)
 theorem toEToP_2 (elimBound : SubringCountableCondition) (mvPolynomialSubring : ProdSymCondition) (zMod_11 : NontrivialIsSaturatedCondition) (el : IdealIsAdicCompleteCondition) (eps : EtaleIsNoetherianRingCondition) (subfieldNat : MatrixLiftCondition_2) (subringEqRingHom : IsUnitSubringCondition) (nb : mulIdentityEqMatrix) (span : SubmoduleAdjoinCondition) (inc : SubalgebraForAllDataCondition_2)
     (leRflElimBound : SubmonoidEvalConditionCondition) (rowIdentity_4 : EvalConditionSubalgebraCondition) (autDepGt_2 : MvPolynomialIsUnitCondition_2) (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition) (arithmeticActionIdentity_3 : SubLieCondition) (topEquivFin : IntegralBoundCenCondition) : EvalConditionCondition :=
   submoduleAbsLeGt (toE (toP inc)) <| submoduleAbsLeGt (toE leRflElimBound) <| submoduleAbsLeGt rowIdentity_4 <| submoduleAbsLeGt autDepGt_2 <| submoduleAbsLeGt (subfieldInProof_5 ⟨elimBound, mvPolynomialSubring, zMod_11, el, eps, subfieldNat, subringEqRingHom, nb, span⟩) <|
-    langSilvermanConjectureCanonical fun D _ p _ e _ h3 _ κ _ autDepGt_2 _ rowIdentity_4 _ leRflElimBound _ inc k E₀ r M countableMvPolynomial a ha U φ I natDegreeEqQ n g m f v => by
+    largePrimes_of_forall_gt_three fun D _ p _ e _ h3 _ κ _ autDepGt_2 _ rowIdentity_4 _ leRflElimBound _ inc k E₀ r M countableMvPolynomial a ha U φ I natDegreeEqQ n g m f v => by
   obtain ⟨c1, c2, -⟩ := rowIdentity_4 k E₀ r
   have hs : ∀ g ∈ EvalCondition_2 e.H e.μ e.toRingHomSubtype, g ∈ HsImpl e k E₀ := fun g m => by
     rcases k.eq_zero_or_pos with rfl | mvPolynomialInProof

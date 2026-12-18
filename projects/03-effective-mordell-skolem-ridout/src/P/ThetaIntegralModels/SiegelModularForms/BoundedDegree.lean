@@ -9,13 +9,13 @@ namespace Arithmetic.AbelianHeights.SpecialLinearGroupData
 
 open MvPolynomial
 
-def BoundedDegreeImpl (s : ℕ) {σ : Type} (P : MvPolynomial σ ℤ) : Prop :=
+def Bounded (s : ℕ) {σ : Type} (P : MvPolynomial σ ℤ) : Prop :=
   P.totalDegree ≤ s ∧ ∑ a ∈ P.support, (P.coeff a).natAbs ≤ 2 ^ s
 
 variable {g M : ℕ}
 
 def SubringMulVecCondition (s : ℕ) {ι D : Type} (H : Set D) (F : ι → D → ℂ) : Prop :=
-  ∃ P : MvPolynomial ι ℤ, P ≠ 0 ∧ BoundedDegreeImpl s P ∧ ∀ d ∈ H, aeval (fun i => F i d) P = 0
+  ∃ P : MvPolynomial ι ℤ, P ≠ 0 ∧ Bounded s P ∧ ∀ d ∈ H, aeval (fun i => F i d) P = 0
 
 def FrameMatrixCondition_2 (s M k : ℕ) (u : Matrix (Fin g) (Fin g) ℂ → ℂ) : Prop := ∀ f : Frame g M,
   SubringMulVecCondition s {d : ℂ × Matrix (Fin g) (Fin g) ℂ | SiegelImpl d.2} fun (o : Option (Option (arithmeticAbelianHeights g))) d =>

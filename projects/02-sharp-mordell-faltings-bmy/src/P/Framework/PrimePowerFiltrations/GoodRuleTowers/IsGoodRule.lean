@@ -68,7 +68,7 @@ theorem matrixSpanRange {j : ℕ} {B : FamElimInrDepNilData} {E : MixedSampleSpa
     fun γ hγ => (valueEqZero_32.sEqStep _).2 (comapBound _ fun i hi => ?_),
     fun y hy => (valueEqZero_32.sEqStep _).2 (comapBound _ fun i hi => (grImpl i hi).2.2.2.2.2 y hy)⟩
   · have fn := dependsOnGt (fun x : ZMod (p ^ j) => x.val / p ^ i) E
-    exact ((submoduleMatrix_3 (hE.1.rootSharpMordellConjecture fn)).mono fn).on hB.ge
+    exact ((submoduleMatrix_3 (hE.1.of_isDeterminedBy fn)).mono fn).on hB.ge
   · exact (evalIffSmul_6 (grImpl i hi).1).spanInProof fun a ha => (grImpl i hi).2.2.2.1 a (Finset.mem_range.1 ha) _
       (submoduleMatrixGtIndicatorIdentity hE (Finset.mem_range.1 ha) (hγ a))
 theorem eqvMatrix (j : ℕ) : Eqv (truncEntropySum W j) := fun g E hE => by

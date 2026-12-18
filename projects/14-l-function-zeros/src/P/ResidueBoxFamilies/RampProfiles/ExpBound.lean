@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.RampProfiles.Quantitative
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ExistsOneDivInvAnti
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.CoefficientNormLeTrans
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.UnivCard
 
 @[expose] public section
@@ -35,7 +35,7 @@ theorem sqrtInProof_14 {σ : Type} [Fintype σ] [DecidableEq σ] (r : ℕ) {q : 
     {y y' : FamImpl w (Box fun _ : σ => q)} {e : ℝ} (he : 0 ≤ e) (h : CondSuccCondition y y' e) :
     CondSuccCondition (famBox_5 r y) (famBox_5 r y') (r * Real.sqrt (r + 1) * e) := by
   unfold famBox_5
-  refine existsEqAddOfLeIterateAddApplySubset (CondSuccCondition.comapSubmodule _ (CondSuccCondition.productSubmodules fun l : Fin (r + 1) => CondSuccCondition.smul _ h)) ?_
+  refine existsEqAddOfLeIterateAddApplySubset (CondSuccCondition.comap _ (CondSuccCondition.pi fun l : Fin (r + 1) => CondSuccCondition.smul _ h)) ?_
   have hl : ∀ l : Fin (r + 1), ((((r - (l : ℕ) : ℕ) : ℝ≥0) : ℝ) * e) ^ 2 ≤ ((r : ℝ) * e) ^ 2 := by
     intro l
     have h1 : (((r - (l : ℕ) : ℕ) : ℝ≥0) : ℝ) ≤ r := by
@@ -57,7 +57,7 @@ theorem famGtSqrt_3 {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype �
     (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) (hLogLePow_13 : Real.log q ≤ sc.T ^ (1 / 1000 : ℝ)) (hQ : (q : ℝ) * sc.T ^ 10 ≤ Q)
     (hLogLePow_11 : Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ)) (hjj_2 : ∀ a, w.AtTopMeasureCondition sc Q ((P a).of_applyInProof h η))
     (J : ∀ a, w.AtTopMeasureCondition sc q ((P a).of_applyInProof h η)) :
-    CondSuccCondition st.y (FamImpl.productSubmodules fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+    CondSuccCondition st.y (FamImpl.pi fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl)
       (ε * Real.sqrt (Fintype.card σ) + 2 / sc.T * Real.sqrt (Fintype.card σ)) := by
   have hc : ∀ a, CondSuccCondition (st.ζ a).toFamImpl (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl (2 / sc.T) := by
     intro a
@@ -65,7 +65,7 @@ theorem famGtSqrt_3 {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype �
     have h1 := ResidueFamilyEstimates.coefficientNormLeTrans hQ hLogLePow_11 (hjj_2 a) (st.ζ a) ζ
     rw [hζ] at h1
     exact h1
-  refine valuationStrictBound_3 st.isOpenMemTarget (existsEqAddOfLeIterateAddApplySubset (CondSuccCondition.productSubmodules hc) (le_of_eq ?_))
+  refine valuationStrictBound_3 st.isOpenMemTarget (existsEqAddOfLeIterateAddApplySubset (CondSuccCondition.pi hc) (le_of_eq ?_))
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.sqrt_mul (Nat.cast_nonneg _),
     Real.sqrt_sq (div_nonneg (by norm_num) (le_trans (by norm_num) sc.tEqLeSelfPowLe))]
   ring

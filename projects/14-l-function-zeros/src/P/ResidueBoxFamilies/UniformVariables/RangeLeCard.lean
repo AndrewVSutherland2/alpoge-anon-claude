@@ -46,9 +46,9 @@ private theorem zModGt_41 (q' : σ → ℕ) [∀ α, NeZero (q' α)] :
   rw [Nat.card_congr e, Nat.card_eq_fintype_card, Fintype.card_prod]
 
 private theorem famZModEqFam (q' : σ → ℕ) [∀ α, NeZero (q' α)] (y : FamImpl w (∀ α, ZMod (q α))) :
-    famZMod_5 1 q' y = FamImpl.famInProof_4 (comapSubmodule _ (zModGt_41 q') y)
-      (comapSubmodule Prod.snd toFunInvFunMap (FamImpl.filterLocal 1)) := by
-  unfold famZMod_5 FamImpl.famInProof_4 comapSubmodule FamImpl.comapSubmodule FamImpl.filterLocal
+    famZMod_5 1 q' y = FamImpl.famInProof_4 (comap _ (zModGt_41 q') y)
+      (comap Prod.snd toFunInvFunMap (FamImpl.filterLocal 1)) := by
+  unfold famZMod_5 FamImpl.famInProof_4 comap FamImpl.comap FamImpl.filterLocal
   congr
 
 private theorem zModGt_85 {Q₀ : σ → ℕ} [∀ α, NeZero (Q₀ α)] (q' : σ → ℕ) [∀ α, NeZero (q' α)] :
@@ -87,7 +87,7 @@ private theorem zModGt_102 {Q₀ : σ → ℕ} [∀ α, NeZero (Q₀ α)] {a : �
     (hqQ : ∀ α, (q α : ℝ) ≤ τ₀ * Q₀ α) (hLogLePow_13 : ∀ α, Real.log (q α) ≤ sc.T) :
     Le (fun (B : ∀ α, ZMod (Q₀ α)) (d : (∀ α, ZMod (q' α)) × (∀ α, ZMod (q α))) =>
         fun α => B α - (((d.2 α).val : ℕ) : ZMod (Q₀ α)))
-      (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (comapSubmodule Prod.snd toFunInvFunMap (FamImpl.filterLocal 1))
+      (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (comap Prod.snd toFunInvFunMap (FamImpl.filterLocal 1))
       (Fintype.card σ * (70 * sc.e + 40 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T)) := by
   refine ⟨fun d => ?_, ?_⟩
   · exact (Equiv.subRight (fun α => (((d.2 α).val : ℕ) : ZMod (Q₀ α)))).bijective
@@ -124,16 +124,16 @@ private theorem add_comm' {Γ : Type} [Fintype Γ] (y p : FamImpl w Γ) : add y 
 
 theorem zModGt_44 {Q₀ : σ → ℕ} [∀ α, NeZero (Q₀ α)] {a : σ → ℕ → ℝ → ℝ≥0} (q' : σ → ℕ)
     [∀ α, NeZero (q' α)] (J₀ : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (a α)) (y : FamImpl w (∀ α, ZMod (q α))) {δ₁ τ₀ : ℝ}
-    (hJImpl : Le zMod_2 (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y δ₁) (isSymmInProof_32 : τ₀ ≤ 1 / 4) (hValueNonneg_50 : 0 ≤ τ₀)
+    (hJImpl : Le zMod_2 (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) y δ₁) (isSymmInProof_32 : τ₀ ≤ 1 / 4) (hValueNonneg_50 : 0 ≤ τ₀)
     (hqQ : ∀ α, (q α : ℝ) ≤ τ₀ * Q₀ α) (hLogLePow_13 : ∀ α, Real.log (q α) ≤ sc.T) :
     Le (fun (B : ∀ α, ZMod (Q₀ α)) (d : (∀ α, ZMod (q' α)) × (∀ α, ZMod (q α))) =>
         fun α => zMod_2 B (zMod_2 d.2 d.1) α - (((d.2 α).val : ℕ) : ZMod (Q₀ α)))
-      (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (famZMod_5 1 q' y)
+      (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (famZMod_5 1 q' y)
       (δ₁ + Fintype.card σ * (70 * sc.e + 40 * binEntropyBound (2 * τ₀ + 2 * sc.τ) sc.T)) := by
   have h1 := actInProof_6 (actGt hJImpl (zModGt_41 q'))
-    (comapSubmodule Prod.snd toFunInvFunMap (FamImpl.filterLocal 1))
+    (comap Prod.snd toFunInvFunMap (FamImpl.filterLocal 1))
   have h2 := actInProof_6 (zModGt_102 q' J₀ isSymmInProof_32 hValueNonneg_50 hqQ hLogLePow_13)
-    (comapSubmodule _ (zModGt_41 q') y)
+    (comap _ (zModGt_41 q') y)
   rw [add_comm'] at h2
   rw [famZModEqFam]
   exact actGt_4 h1 h2

@@ -17,16 +17,16 @@ theorem addIdentity_15 (j k x : ℕ) : iteratedTower (j + k) x = iteratedTower j
   | succ j ih => rw [Nat.succ_add, iteratedTower, ih, iteratedTower]
 theorem recPowLePowRightLe (k : ℕ) {a b : ℕ} (l : a ≤ b) : iteratedTower k a ≤ iteratedTower k b := k.rec l fun _ => Nat.pow_le_pow_right two_pos
 theorem xBound (k x : ℕ) : x ≤ iteratedTower k x := k.rec le_rfl fun _ h => h.trans Nat.lt_two_pow_self.le
-theorem powBoundInProof_23 (b : ContainsSpecialLinearImpl X) : X ^ 8 ≤ 2 ^ X := by
+theorem powBoundInProof_23 (b : IsLarge X) : X ^ 8 ≤ 2 ^ X := by
   have h := @Nat.lt_two_pow_self (X / 16)
   refine (Nat.pow_le_pow_left (show X ≤ 2 ^ (X / 16) * 2 ^ (X / 16) from ?_) 8).trans ?_
   · generalize 2 ^ (X / 16) = y at h
-    unfold ContainsSpecialLinearImpl at b
+    unfold IsLarge at b
     exact le_trans (by omega : X ≤ 16 * y) (Nat.mul_le_mul_right _ (by omega))
   · rw [← pow_add, ← pow_mul]
     exact Nat.pow_le_pow_right two_pos (by omega)
-theorem mulIdentity_5 (b : ContainsSpecialLinearImpl X) (h : k ≤ k') : X ^ k ≤ X ^ k' := Nat.pow_le_pow_right (lt_of_lt_of_le (by decide) b) h
-theorem subInProof_7 (b : ContainsSpecialLinearImpl X) (h : k ≤ 9 * X ^ 2) : (X : ℝ) ^ k ≤ iteratedTower 2 X := by
+theorem mulIdentity_5 (b : IsLarge X) (h : k ≤ k') : X ^ k ≤ X ^ k' := Nat.pow_le_pow_right (lt_of_lt_of_le (by decide) b) h
+theorem subInProof_7 (b : IsLarge X) (h : k ≤ 9 * X ^ 2) : (X : ℝ) ^ k ≤ iteratedTower 2 X := by
   have : X * k ≤ 2 ^ X := le_trans (le_trans (Nat.mul_le_mul_left X (h.trans (Nat.mul_le_mul_right _ (le_trans (by decide) b))))
     ((show _ = X ^ 4 by ring).trans_le (mulIdentity_5 b (by decide)))) (powBoundInProof_23 b)
   exact_mod_cast ((Nat.pow_le_pow_left Nat.lt_two_pow_self.le k).trans_eq (pow_mul ..).symm).trans (Nat.pow_le_pow_right two_pos this)
@@ -70,20 +70,20 @@ def Bd (X k : ℕ) (M : FlipCondition n ℝ) : Prop := ∀ i j, |M i j| ≤ (X :
 def ElimInlCondition (X k : ℕ) (v : MatrixMvPolynomialCondition n ℝ) : Prop := ∀ i, |v i| ≤ (X : ℝ) ^ k
 section
 variable {M M' Q : FlipCondition n ℝ} {v v' : MatrixMvPolynomialCondition n ℝ}
-theorem starIdentity (b : ContainsSpecialLinearImpl X) : (2 : ℝ) ≤ X := by exact_mod_cast le_trans (by decide) b
-theorem degreeOfEqMinpoly (b : ContainsSpecialLinearImpl X) (h : k ≤ k') : (X : ℝ) ^ k ≤ X ^ k' := by exact_mod_cast mulIdentity_5 b h
+theorem starIdentity (b : IsLarge X) : (2 : ℝ) ≤ X := by exact_mod_cast le_trans (by decide) b
+theorem degreeOfEqMinpoly (b : IsLarge X) (h : k ≤ k') : (X : ℝ) ^ k ≤ X ^ k' := by exact_mod_cast mulIdentity_5 b h
 theorem inlIdentity_2 (l : n ≤ X) (h : ElimInlCondition X k v) (h' : ElimInlCondition X k' v') : |v ⬝ᵥ v'| ≤ (X : ℝ) ^ (k + k' + 1) :=
   (smImpl h (fun j _ => h' j) (by positivity)).trans (by rw [pow_succ', pow_add]; gcongr)
-theorem addLePow_6 (b : ContainsSpecialLinearImpl X) {x y : ℝ} (h : |x| ≤ (X : ℝ) ^ k) (h' : |y| ≤ (X : ℝ) ^ k) : |x| + |y| ≤ (X : ℝ) ^ (k + 1) := by
+theorem addLePow_6 (b : IsLarge X) {x y : ℝ} (h : |x| ≤ (X : ℝ) ^ k) (h' : |y| ≤ (X : ℝ) ^ k) : |x| + |y| ≤ (X : ℝ) ^ (k + 1) := by
   have := mul_le_mul_of_nonneg_left (starIdentity b) (show 0 ≤ (X : ℝ) ^ k by positivity)
   rw [pow_succ]; linarith
 theorem Bd.mul (l : n ≤ X) (h : Bd X k M) (h' : Bd X k' M') : Bd X (k + k' + 1) (M * M') := fun i j => inlIdentity_2 l (h i) fun r => h' r j
 theorem Bd.valuationStrictBound (l : n ≤ X) (h : Bd X k M) (h' : ElimInlCondition X k' v) : ElimInlCondition X (k + k' + 1) (M *ᵥ v) := fun i => inlIdentity_2 l (h i) h'
 theorem Bd.algebraicIndependentEqZero (h : Bd X k M) : Bd X k Mᵀ := fun i j => h j i
-theorem Bd.add (b : ContainsSpecialLinearImpl X) (h : Bd X k M) (h' : Bd X k M') : Bd X (k + 1) (M + M') := fun i j => (abs_add_le _ _).trans (addLePow_6 b (h i j) (h' i j))
+theorem Bd.add (b : IsLarge X) (h : Bd X k M) (h' : Bd X k M') : Bd X (k + 1) (M + M') := fun i j => (abs_add_le _ _).trans (addLePow_6 b (h i j) (h' i j))
 theorem Bd.up {Y : ℕ} (h : Bd X k M) (l : (X : ℝ) ^ k ≤ Y) : Bd Y 1 M := fun i j => (h i j).trans (l.trans_eq (pow_one _).symm)
 theorem toSubmoduleAlg (h : ‖v‖ ≤ X) : ElimInlCondition X 1 v := fun i => (norm_le_pi_norm v i).trans (h.trans_eq (pow_one _).symm)
-theorem Bd.fderivIdentity {P : FlipCondition n ℤ} (b : ContainsSpecialLinearImpl X) (l : n ≤ X) (d : P.det ≠ 0) (h : Bd X k (SiegelModularVarieties.matrixInProof_33 P)) : Bd X (n + k * n) (SiegelModularVarieties.matrixInProof_33 P)⁻¹ := fun i j => by
+theorem Bd.fderivIdentity {P : FlipCondition n ℤ} (b : IsLarge X) (l : n ≤ X) (d : P.det ≠ 0) (h : Bd X k (SiegelModularVarieties.matrixInProof_33 P)) : Bd X (n + k * n) (SiegelModularVarieties.matrixInProof_33 P)⁻¹ := fun i j => by
   have d1 : 1 ≤ |(SiegelModularVarieties.matrixInProof_33 P).det| := by
     rw [show (SiegelModularVarieties.matrixInProof_33 P).det = P.det from ((Int.castRingHom ℝ).map_det P).symm]
     exact_mod_cast Int.one_le_abs d
@@ -132,7 +132,7 @@ theorem EmbeddingDimAddSubgroupToOverData.degreeOfEqMinpoly (h : EmbeddingDimAdd
 theorem EmbeddingDimAddSubgroupToOverData.algebraicIndependentEqZero (h : EmbeddingDimAddSubgroupToOverData l M) : M.trace = 0 := sum_eq_zero fun i _ => h i i (lt_irrefl _)
 theorem logBound_2 {x : ℝ} {z : ℤ} (h : z ≠ 0) : |x| ≤ |z * x| := by
   rw [abs_mul]; exact le_mul_of_one_le_left (abs_nonneg _) (by exact_mod_cast Int.one_le_abs h)
-theorem cardEqLinearMap (b : ContainsSpecialLinearImpl X) (x : n ≤ X) (T : Fin a → Prop) (h : ∀ m, T m → ∃ B, EmbeddingDimAddSubgroupToOverData l B ∧ Bd X 1 B ∧ (ringHomEqSupport l m + B) *ᵥ v = 0)
+theorem cardEqLinearMap (b : IsLarge X) (x : n ≤ X) (T : Fin a → Prop) (h : ∀ m, T m → ∃ B, EmbeddingDimAddSubgroupToOverData l B ∧ Bd X 1 B ∧ (ringHomEqSupport l m + B) *ᵥ v = 0)
     (h0 : ∀ i, (∀ m, T m → l i m = 0) → |v i| ≤ (X : ℝ) ^ k) : ElimInlCondition X (2 * n + k) v := fun i => by
   have k1Impl : 1 ≤ (X : ℝ) ^ 2 := (pow_zero _).symm.trans_le (degreeOfEqMinpoly b (by decide))
   refine (finrankLeMinpoly l (x := fun i => |v i|) k1Impl (C := (X : ℝ) ^ k) (by positivity) (fun i M c ih => ?_) i).trans_eq (by rw [Fintype.card_fin]; ring)
@@ -148,7 +148,7 @@ theorem cardEqLinearMap (b : ContainsSpecialLinearImpl X) (x : n ≤ X) (T : Fin
   rw [this, abs_neg]
   refine (smImpl (d i) (fun j u => ih j (not_not.1 fun w => u (s i j w))) m0).trans ?_
   rw [sq, pow_one, mul_assoc]; gcongr
-theorem existsMvPolynomialAeval (b : ContainsSpecialLinearImpl X) (x : n ≤ X) {χ : MatrixMvPolynomialCondition n ℝ} (c0 : ∀ i, 0 < χ i) (analyticAtGtPolynomial : ∀ i j, l i ≤ l j → χ j ≤ χ i)
+theorem existsMvPolynomialAeval (b : IsLarge X) (x : n ≤ X) {χ : MatrixMvPolynomialCondition n ℝ} (c0 : ∀ i, 0 < χ i) (analyticAtGtPolynomial : ∀ i j, l i ≤ l j → χ j ≤ χ i)
     (h : ∀ m, ∃ B, EmbeddingDimAddSubgroupToOverData l B ∧ Bd X 1 B ∧ (ringHomEqSupport l m + B)ᵀ * Q = Q * (ringHomEqSupport l m + B))
     (h0 : ∀ i j, l i = l j → |Q i j| ≤ X * χ i) (i j) : |Q i j| ≤ (X : ℝ) ^ (3 * (n * n) + 1) * χ i := by
   have k1Impl : 1 ≤ (X : ℝ) ^ 3 := (pow_zero _).symm.trans_le (degreeOfEqMinpoly b (by decide))
@@ -198,7 +198,7 @@ def existsCastSubmatrix : FlipCondition D.n ℝ := NormedSpace.exp (ad D.L ℝ (
 def E (i : Fin D.n) : ℝ := Real.exp (∑ m, ℓ m * l i m)
 def mvPolynomialInProof_6 (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := ∀ i, q p y i i ≤ X * E l ℓ i ^ 2
 structure BsImpl : Prop where
-  b : ContainsSpecialLinearImpl X
+  b : IsLarge X
   sl : MatrixDerivationCondition D.L X
   e : p * p' = 1
   matrixInProof_104 : ∀ m i, submoduleInProof_3 (h m) (l i m) (pᵀ i)

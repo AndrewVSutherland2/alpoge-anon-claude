@@ -86,7 +86,7 @@ theorem varArithmeticDep_5 : DepConditionLiouvilleCondition_3 := by
   obtain ⟨hv1, -⟩ := fderivEqAdd a hN hS V
   have honeImpl : ∀ T, A.cardPos_2 (a.mv 0) T = T := fun T => by
     rw [a.existsFilter]
-    exact A.arithmeticActionImpl.one Unit T
+    exact A.act.one Unit T
   have injectiveWord : A.SubGenBotBotMemCases T₀ := by
     have := (hv1 (a.mv 0) 0 x.s x.t l hW (a.submoduleMatrixDep 0 (hadm 0 hadm0))).1.1
     rwa [honeImpl] at this

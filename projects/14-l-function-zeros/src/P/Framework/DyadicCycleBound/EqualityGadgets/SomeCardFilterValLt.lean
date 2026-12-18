@@ -99,22 +99,22 @@ lemma submoduleGt_26 :
 
 variable [Fintype W] [Zero W]
 lemma iteratedPreimage (x : submoduleInProof_23 → W) (y : D × X × Fin z → W) (v : X) :
-    ∑ w, adjoinEqTop (∀ i, IsSaturatedImpl (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (w i)) *
+    ∑ w, adjoinEqTop (∀ i, SatisfiesConstraint (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (w i)) *
       ∏ c, submoduleInProof_274 π cl m op v c w =
-      ∑ w, adjoinEqTop (∀ i, IsSaturatedImpl x (st v i) (w i)) * (∏ c, op v c w) *
+      ∑ w, adjoinEqTop (∀ i, SatisfiesConstraint x (st v i) (w i)) * (∏ c, op v c w) *
         adjoinEqTop (∀ k b (j : Fin z), j < m k (equivPerm_11 π k b v) → w (cl k b j) = y (k, equivPerm_11 π k b v, j)) := by
   simp only [inlEqSum]
   refine sum_congr rfl fun u _ => ?_
-  have hS : ∀ u', (∀ i, IsSaturatedImpl (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (Sum.elim u u' i)) ↔
+  have hS : ∀ u', (∀ i, SatisfiesConstraint (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (Sum.elim u u' i)) ↔
       (u' = fun n => if n.2.2 < m n.1 (equivPerm_11 π n.1 n.2.1 v) then y (n.1, equivPerm_11 π n.1 n.2.1 v, n.2.2)
-        else 0) ∧ ∀ i, IsSaturatedImpl x (st v i) (u i) := by
+        else 0) ∧ ∀ i, SatisfiesConstraint x (st v i) (u i) := by
     intro u'
     simp only [Sum.forall, Sum.elim_inl, Sum.elim_inr, submoduleInProof_242, funext_iff]
     rw [and_comm]
     refine and_congr (forall_congr' fun n => ?_) (forall_congr' fun i => ?_)
     · simp only [submoduleInProof_250]
-      split_ifs <;> simp [IsSaturatedImpl]
-    · rcases st v i with _ | _ | o <;> simp [IsSaturatedImpl]
+      split_ifs <;> simp [SatisfiesConstraint]
+    · rcases st v i with _ | _ | o <;> simp [SatisfiesConstraint]
   simp only [hS, ← mulIdentity_11, mul_assoc, sumIdentity_4, Fintype.prod_sum_type]
   simp only [submoduleInProof_274, Sum.elim_inl, Sum.elim_inr, submoduleInProof_278, ite_apply, Pi.one_apply, ← prodIdentity,
     Fintype.prod_prod_type]
@@ -137,13 +137,13 @@ lemma equivPermSubmodule (a : X → Λ → W) :
       rwa [equivPermEqO]
     · exact h0 _ hj
 
-lemma valueImpl (x : submoduleInProof_23 → W) :
-    ∑ a : X → Λ → W, (∏ v, adjoinEqTop (∀ i, IsSaturatedImpl x (st v i) (a v i)) * ∏ j, op v j (a v)) *
+lemma sum_constraint_eq_sum_gadgets (x : submoduleInProof_23 → W) :
+    ∑ a : X → Λ → W, (∏ v, adjoinEqTop (∀ i, SatisfiesConstraint x (st v i) (a v i)) * ∏ j, op v j (a v)) *
       adjoinEqTop (∀ k o (j : Fin z), j < m k o →
         a (valuationLtOne_3 π k false o) (cl k false j) = a (valuationLtOne_3 π k true o) (cl k true j)) =
     ∑ y : D × X × Fin z → W,
       adjoinEqTop (∀ t, (∀ b v i, submoduleInProof_242 π m st v i ≠ some (some (.inr (t, b)))) → y t = 0) *
-      ∏ v, ∑ w, adjoinEqTop (∀ i, IsSaturatedImpl (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (w i)) *
+      ∏ v, ∑ w, adjoinEqTop (∀ i, SatisfiesConstraint (Sum.elim x fun t => y t.1) (submoduleInProof_242 π m st v i) (w i)) *
         ∏ c, submoduleInProof_274 π cl m op v c w := by
   simp only [iteratedPreimage, submoduleIff_44, ← sumIdentity_8, mul_sum]
   rw [sum_comm]

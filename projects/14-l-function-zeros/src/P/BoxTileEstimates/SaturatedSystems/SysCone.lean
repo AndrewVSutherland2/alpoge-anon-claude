@@ -9,8 +9,8 @@ import P.ResidueConePoints.ProfileSpans.ValuePos
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 private theorem coordGt {p n : ℕ} [Fact p.Prime] {σ : Type} [Fintype σ] [DecidableEq σ] {F : MixedSampleSpace → σ → ZMod (p ^ n)}
     (hF : IsUniformLocal F) (α : σ) : IsUniformLocal fun ω => F ω α :=
@@ -98,7 +98,7 @@ theorem coreInProof_85 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (r m k n : �
   unfold ZeroFreeHalfPlane.Cone.lNeCard
   refine spanIdentity fun i _ => ?_
   beta_reduce
-  rw [ZeroFreeHalfPlane.Cone.matrixMatrixMembershipMem _ (measurableConditionGt n) _ (coordGt hE i), ZeroFreeHalfPlane.Cone.tendstoGtSingle _ w.fueterPolyaConjectureStatement le_rfl (coordGt hE i)]
+  rw [ZeroFreeHalfPlane.Cone.matrixMatrixMembershipMem _ (measurableConditionGt n) _ (coordGt hE i), ZeroFreeHalfPlane.Cone.tendstoGtSingle _ w.window_spec le_rfl (coordGt hE i)]
   congr 2
   funext o
   exact ZMod.natCast_zmod_val _
@@ -122,7 +122,7 @@ theorem coreInProof_72 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (r m k n : �
   rw [← huniv, coneInProof_45.spanIdentity_7 f]
   · rfl
   · intro i _
-    have h1 := ZeroFreeHalfPlane.Cone.tendstoGtSingle (w.sys P hP) w.fueterPolyaConjectureStatement (le_refl n) (coordGt hE i)
+    have h1 := ZeroFreeHalfPlane.Cone.tendstoGtSingle (w.sys P hP) w.window_spec (le_refl n) (coordGt hE i)
     have h2 := ZeroFreeHalfPlane.Cone.matrixMatrixMembershipMem (w.sys P hP) (measurableConditionGt n) ((5 * r - k : ℕ) : ℝ≥0) (coordGt hE i)
     have hx : ((5 * r - k : ℕ) : ℝ≥0) • entropyFiltration (w.core P).W' (fun o => E o (f i)) =
         spanRange (w.sys P hP) n (((5 * r - k : ℕ) : ℝ≥0) • ZeroFreeHalfPlane.Cone.coneInProof_2 n 1) (fun ω => E ω ((), i)) := by
@@ -133,4 +133,4 @@ theorem coreInProof_72 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (r m k n : �
     rw [hx]
     exact hmem i _ (ZeroFreeHalfPlane.Cone.coneSpanRange _ (measurableCondition_2 (measurableConditionGt n) _))
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory

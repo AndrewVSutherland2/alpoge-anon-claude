@@ -56,14 +56,14 @@ def SubmoduleCondition_13 : Prop := ∀ (G : ℕ) (d e : Type) [Fintype d] [Fint
     (∀ q ∈ S, ∀ q' ∈ S, CastMatrixSubmoduleCondition X.π ℝ (castAddNatAdd (X.pr q.2.1) - castAddNatAdd (X.pr q'.2.1))) ∧
     ∀ 𝔫, MonomialTotalDegreeCondition ((fun p => X.pr p.2.1) '' S) X.π.range 𝔫 → ∀ a ∈ 𝔫, CastMatrixSubmoduleCondition X.π ℚ a
 def SubmoduleConditionTorsionPoints : Prop := MatrixIdealConditionCondition → ArithmeticUnivCondition → AffineHeightInlIdentityCondition → IsOpenIsConnectedCondition_3 → MvPolynomialSubgroupCondition_37 → SubmoduleCondition_13
-def TorsionPointsImpl : Prop := ∀ (g : ℕ) (Γ : Type) [Group Γ] (π : Γ →* submoduleAddSubmonoid g), ∀ f ∈ aevalEqZero_4 π, (fun γ => f γ⁻¹) ∈ aevalEqZero_4 π ∧
+def MatrixCoeffAlgebraHopf : Prop := ∀ (g : ℕ) (Γ : Type) [Group Γ] (π : Γ →* submoduleAddSubmonoid g), ∀ f ∈ aevalEqZero_4 π, (fun γ => f γ⁻¹) ∈ aevalEqZero_4 π ∧
   (∀ δ δ', (fun γ => f (δ * γ * δ')) ∈ aevalEqZero_4 π) ∧ ∃ (n : ℕ) (u w : Fin n → Γ → ℚ),
     (∀ k, u k ∈ aevalEqZero_4 π ∧ w k ∈ aevalEqZero_4 π) ∧ ∀ γ δ, f (γ * δ) = ∑ k, u k γ * w k δ
 def SubmoduleCondition_39 : Prop := ∀ (g : ℕ) (Γ : Type) [Group Γ] (π : Γ →* submoduleAddSubmonoid g) (𝒩 : Submodule ℚ (Γ → ℚ)) (ι : Type) [Fintype ι]
   (m t : ι → Γ → ℚ), (∀ f ∈ aevalEqZero_4 π, ∀ n ∈ 𝒩, f * n ∈ 𝒩) → (∀ n ∈ 𝒩, ∀ δ, (fun γ => n (γ * δ)) ∈ 𝒩) →
     (∀ a, m a ∈ aevalEqZero_4 π ∧ ∀ δ, (fun γ => t a (γ * δ) - t a γ) ∈ 𝒩) → (fun γ => ∑ a, m a γ * t a γ) ∈ 𝒩 →
     ∀ δ, (fun γ => ∑ a, m a δ * t a γ) ∈ 𝒩
-def TorsionPointsSubmoduleCondition_2 : Prop := TorsionPointsImpl → SubmoduleCondition_39
+def TorsionPointsSubmoduleCondition_2 : Prop := MatrixCoeffAlgebraHopf → SubmoduleCondition_39
 def MvPolynomialSubgroupCondition_33 : Prop := ∀ (G : ℕ) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ) (S : Set (inrIdentitySubmodule G d e))
   (Γ : Subgroup (submoduleAddSubmonoid G)), MvPolynomialSubgroupMemZeroLocusData h S Γ → IsConnected S → ∀ (g : ℕ) (X : PderivGtCondition S Γ g) 𝔫,
     MonomialTotalDegreeCondition ((fun p => X.pr p.2.1) '' S) X.π.range 𝔫 → (∀ a ∈ 𝔫, a ∈ singleIdentity_5 (𝔫 : Set (matrixSymplecticGroup g ℚ))) ∧

@@ -163,7 +163,7 @@ theorem neZeroLeLog_19 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
   set a := y.Y X with rpowPosOfPos_2
   set f := entropyFiltration w.A.toGaussianGeometry B' with rpowPosOfPos_4
   set submoduleInProof_39 : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q := fun o => zMod_19 1 (B' o) (X o) with submoduleZMod_156
-  set b := (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y submoduleInProof_39 with famProductSubmodules_10
+  set b := (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y submoduleInProof_39 with famProductSubmodules_10
   have sqrtLog_7 : FamilyOperations.submoduleInProof_46 y = radius a := FamilyOperations.submoduleIdentity_5 y X hX
   have hordle : IsUniformLocal submoduleInProof_39 := FamilyOperations.comapGt zModToFun (pairVariables B' X) hBX
   have hMatrixIdentity_6 : conePairing a f = 0 :=

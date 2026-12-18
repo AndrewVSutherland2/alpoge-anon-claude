@@ -1,5 +1,5 @@
 import P.SiegelThetaBounds.ThetaMapImages.IsConnectedCondition
-import P.PureShimuraVarieties.HermitianSymmetricDomains.ScalarColumnImage
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ReplicateRowSmulMulVec
 import P.PureShimuraVarieties.HermitianSymmetricDomains.EvalIff
 import P.SiegelModularVarieties.ProductLieSubalgebras.CardEqMatrix

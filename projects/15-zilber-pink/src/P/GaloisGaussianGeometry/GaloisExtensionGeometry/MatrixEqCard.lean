@@ -94,7 +94,7 @@ theorem matrixEqCard_7
       · rintro _ ⟨a, rfl⟩
         exact ⟨q.step a, ⟨a, rfl⟩, (stepEqAct_2 g q a).symm⟩
       · rw [stepEqAct_2]
-        exact (hCardIdentity_5.2 a).arithmeticActionImpl g
+        exact (hCardIdentity_5.2 a).act_app g
     have disjointInProof_23 : Disjoint I I' := Finset.disjoint_of_subset_left Finset.subset_union_left hdisj
     have hz := hip I I' disjointInProof_23 y' (g • q) hSubmoduleMatrixIdentity_19 huF hHyy_3 hSubmoduleSystemIdentity_4
     rw [finsum_eq_sum_of_fintype] at hz

@@ -1,6 +1,6 @@
 import P.PureShimuraBounds.EffectiveWitnesses.SubringConditionMvPolynomial
 import P.PureShimuraBounds.PolydiscPointCounting.AckAckThree
-import P.PadicFrobeniusMethod.FrobeniusLiftConnections.ComapSubmodule
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.OfForallMap
 
 set_option autoImplicit false
 noncomputable section

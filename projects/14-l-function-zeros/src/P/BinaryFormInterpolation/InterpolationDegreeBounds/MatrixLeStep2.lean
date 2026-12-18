@@ -51,7 +51,7 @@ theorem matrixLeStep_2 (𝔟 : SaturatedFamily M) {g : Matrix (Fin 2) (Fin 2) K}
       (trunc K n q) ≤ (ComapEqTruncTheory.evalEqZero_34 (ComapEqTruncTheory.chartImpl 𝔟 hg) q).map (trunc K n q) := by
     rw [SubmoduleSystem.Sub.hIdentity, h2, ComapEqTruncTheory.truncIdentity_6 _ hnq]
     exact h1
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff, SubmoduleSystem.Sub.algebraMapEqI] at h3
+  rw [SubmoduleSystem.Sub.comapIff, SubmoduleSystem.Sub.algebraMapEqI] at h3
   exact h3.trans (sup_le_sup_left (subLeStep_2 n q) _)
 
 end ArtinLSeries.NodeInterpolation.mvPolynomialInProof_54.BoundCondition.ValMkNatDegreeXPowTheory

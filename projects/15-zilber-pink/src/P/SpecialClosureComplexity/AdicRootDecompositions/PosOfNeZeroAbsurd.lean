@@ -8,9 +8,9 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.AdicIndexBounds
 open Matrix PureShimura.L LieModule LieAlgebra
-section SchemeSetting
+section Auxiliary
 variable {n : ℕ} (L : LieLattice n)
-end SchemeSetting
+end Auxiliary
 section Decomp
 variable {n : ℕ} (L : LieLattice n)
 variable {L} {T : Submodule ℂ (Fin n → ℂ)} {m : ℕ} {z : Fin m → Fin n → ℂ} {α : Fin m → (Fin n → ℂ) →ₗ[ℂ] ℂ}

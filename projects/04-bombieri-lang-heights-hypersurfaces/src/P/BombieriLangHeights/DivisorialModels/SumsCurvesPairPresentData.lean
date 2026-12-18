@@ -65,9 +65,9 @@ structure BirationalData : Prop where
 
 structure SumsCurvesPairPresentData (G : ℕ → ℕ) : Prop where
   maximalIdealEqLog : NumberFieldPlaceCondition
-  sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCondition
+  finitePlace_basics : CoversAndRothBounds.NumberFieldFinitePlaceCondition
   mvPolynomialNorm : CoversAndRothBounds.NumberFieldIsGaloisCondition_22
-  curvesInProof : CurvesImpl.NumberFieldFinitePlaceCondition_19
+  curvesInProof : SuperellipticBounds.NumberFieldFinitePlaceCondition_19
   pair : ChainLiftValidData G^[99 ^ 0] CompleteVarieties.IdealSheafHeights.PairAlgOfSizeCondition_2
   regular : ChainLiftValidData G^[99 ^ 0] DivisorialModels.PairNumberFieldCondition_5
   infinitePlaceMult : ChainLiftValidData G^[99 ^ 0] CompleteVarieties.ArithmeticCondition_139
@@ -138,12 +138,12 @@ theorem jumpInProof_16 (t : BallEtaleSizedIteratesData G) (p : BirationalData) {
     (p.infinitePlaceMult _ (q.infinitePlaceMult.at h₀ 2))
   have gp := h₀.liftInProof_3 3 fun _ h => p.liftCondition_203 q.maximalIdealEqLog _ _ h (la.at h₀ 3) (va.at h₀ 3) (im.at h₀ 3) (algebraicIndependentElim.at h₀ 3)
     (sf.at h₀ 3)
-  have existsAnalyticAtMulPos := h₀.liftInProof_3 4 fun _ h => p.impArithmeticGt q.maximalIdealEqLog measureInProof_2 (p.sqrtLeAdd q.sumsImpl q.mvPolynomialNorm q.curvesInProof p.restrict) _ _ h
+  have existsAnalyticAtMulPos := h₀.liftInProof_3 4 fun _ h => p.impArithmeticGt q.maximalIdealEqLog measureInProof_2 (p.sqrtLeAdd q.finitePlace_basics q.mvPolynomialNorm q.curvesInProof p.restrict) _ _ h
     (evalIdentity_4.at h₀ 4) (fa.at h₀ 4) (gp.at h₀ 4) (sc.at h₀ 4)
-  have heightLeExp := h₀.liftInProof_3 5 fun _ h => p.presentInProof_2 q.maximalIdealEqLog q.sumsImpl _ _ h (la.at h₀ 5) (ce.at h₀ 5) (va.at h₀ 5)
+  have heightLeExp := h₀.liftInProof_3 5 fun _ h => p.presentInProof_2 q.maximalIdealEqLog q.finitePlace_basics _ _ h (la.at h₀ 5) (ce.at h₀ 5) (va.at h₀ 5)
     (starIdentity_2.at h₀ 5) (ch.at h₀ 5) (existsAnalyticAtMulPos.at h₀ 5)
   intro G' h
-  refine p.height q.sumsImpl (p.presentInProof_4 q.sumsImpl p.scale p.restrict sr) (p.presentInProof_3 q.maximalIdealEqLog q.sumsImpl p.scale p.restrict)
+  refine p.height q.finitePlace_basics (p.presentInProof_4 q.finitePlace_basics p.scale p.restrict sr) (p.presentInProof_3 q.maximalIdealEqLog q.finitePlace_basics p.scale p.restrict)
     _ _ h₀.jumpImpl (fun g N F _ _ y hN => ?_) (finsuppAntidiagIffDegree _ (h₀.powLeJump (by norm_num))) (heightLeExp _ (h₀.powLeJump (by norm_num)))
   obtain ⟨s, n, T, a, b, c, d⟩ := p.free _ h₀.jumpImpl g N F y hN
   exact ⟨s, n, T, a, b, c.trans (h g), d⟩

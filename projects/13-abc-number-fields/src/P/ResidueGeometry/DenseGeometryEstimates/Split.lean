@@ -261,7 +261,7 @@ theorem locHat (resInProof_21 : SubmoduleIndepCondition_2) : PrimeNeZeroConditio
   obtain ⟨g, gVImpl, hOneMulVecIdentity⟩ := resInProof_21 iVImpl subInProof_14.1
   have eInProof : IsUniformLocal (moveVar g E) := subInProof_14.locInProof g
   have hatImpl : eventProbability (fun ω => moveVar g E ω ≠ submoduleInProof_2 _ V ω) ≤ J⁻¹ ^ 4 := by
-    have loc : Loc fun ω => E ω ≠ submoduleInProof_2 (p ^ j) V ω := (subInProof_14.1.evalEqZero iVImpl.1).rootSharpMordellConjecture (by traceDivisibilityY)
+    have loc : Loc fun ω => E ω ≠ submoduleInProof_2 (p ^ j) V ω := (subInProof_14.1.evalEqZero iVImpl.1).of_isDeterminedBy (by traceDivisibilityY)
     rw [← gVImpl]
     exact (locIdentity_2 g loc).trans_le hat
   have red : dist (eqvIndep Z x a l V) (Y E) = dist (eqvIndep Z x a l V) (Y (moveVar g E)) := by
@@ -354,7 +354,7 @@ theorem smulSubmoduleMatrixEq {D : MixedSampleSpace → Γ} {T : MixedSampleSpac
         a ⊞₂ l • entropyFiltration W (pairVariables D V) := by
   have boundRange := (matrixCondition (W := W) h.1).smul l
   have mvPolynomialLam : ResidueGeometry.IsFixedByStabilizer D (l • entropyFiltration W D) := submoduleMatrix_7 (submoduleMatrix_3 h.1) l
-  have fVImpl : ResidueGeometry.IsFixedByStabilizer T (l • entropyFiltration W V) := (submoduleMatrix_7 (submoduleMatrix_3 (h.2.1.rootSharpMordellConjecture hV)) l).mono hV
+  have fVImpl : ResidueGeometry.IsFixedByStabilizer T (l • entropyFiltration W V) := (submoduleMatrix_7 (submoduleMatrix_3 (h.2.1.of_isDeterminedBy hV)) l).mono hV
   rw [(entropyFiltration_pair_and_orthogonal_of_indep (indepInProof_2 h hV)).1, boxIdentity, boxMidIdentityEq a, (distIdentity_3 h boundRange mvPolynomialLam fVImpl ha).2]
   exact boxMidIdentityEq _ _
 
@@ -369,7 +369,7 @@ theorem indepIndepEq {j : ℕ} {Z : MixedSampleSpace → Δ} {x : Δ → ZMod Q}
       (zInProof (submoduleInjective_2 _ _) (submoduleInjective _ _))
   have fVImpl : IsDeterminedBy (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E)) (pairVariables Z E) := by traceDivisibilityY
   have primeInProof : ResidueGeometry.IsFixedByStabilizer (pairVariables Z E) (a ⊞₂ l • entropyFiltration W (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E))) :=
-    submoduleMatrixGt (ha.mono (submoduleInjective _ _)) (submoduleMatrix_7 (submoduleMatrix_3 ((frameFrame.2.1).rootSharpMordellConjecture fVImpl)) l |>.mono fVImpl)
+    submoduleMatrixGt (ha.mono (submoduleInjective _ _)) (submoduleMatrix_7 (submoduleMatrix_3 ((frameFrame.2.1).of_isDeterminedBy fVImpl)) l |>.mono fVImpl)
   rw [hY.2 E subInProof_14 (indepInProof_3 hi (submoduleInjective_2 _ _)), eqvIndep, projMonoEq (by traceDivisibilityY) (zModValInjective E),
     ← distBoundUIdentityEq frameFrame (submoduleInjective_2 _ _) ((matrixCondition (W := W) frameFrame.1).smul l)
         (submoduleMatrix_7 (submoduleMatrix_3 frameFrame.1) l) primeInProof,
@@ -449,7 +449,7 @@ theorem zModLoc_3 : PrimeNeZeroCondition_32 := by
   have hLocEqVIdentity : moveVar g E' = E' := vIdentity dualNumberModel hAdjoinIdentity
   set V := pairVariables D (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E')) with hV
   have fVImpl : IsDeterminedBy V (pairVariables Z (pairVariables D E)) := by rw [hV, hEImpl]; traceDivisibilityY
-  have locFinrankCondition : Loc V := (hs.loc.evalEqZero hOneMulVecIdentity.1).rootSharpMordellConjecture fVImpl
+  have locFinrankCondition : Loc V := (hs.loc.evalEqZero hOneMulVecIdentity.1).of_isDeterminedBy fVImpl
   rw [← submoduleMatrix_11 (pairVariables D E) _ g dualNumberModel, locIdentity_3, dualNumberModel]
   refine (distBound_12 _ _ _).trans ?_
   have gVImpl : moveVar g V = pairVariables D (mvPolynomialPolynomial_2 (moveVar g (x ∘ Z)) (lieLeNorm E')) := by
@@ -466,7 +466,7 @@ theorem zModLoc_3 : PrimeNeZeroCondition_32 := by
   have hHVIdentity := hRangeEqZMod.locInProof g
   rw [gVImpl] at hHVIdentity
   have hValuationEqValuationIff := finTwoArrowEquivLinearIndependent uD u₃ (indepInProof_2 i₃ (submoduleInjective _ _)).symm
-  have statement_eq_proof_type : entropyFiltration W (pairVariables D (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E))) =
+  have argumentInProof_159 : entropyFiltration W (pairVariables D (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E))) =
       entropyFiltration W (pairVariables D (mvPolynomialPolynomial_2 (mvPolynomialPolynomial_2 (x ∘ Z) (lieLeNorm E)) (lieLeNorm D))) := by
     refine leAntisymmSetoidBoundEq (fun ω ω' e => ?_) fun ω ω' e =>
         ?_ <;> simp only [pairVariables, mvPolynomialPolynomial_2, lieLeNorm, Prod.mk.injEq] at e ⊢ <;>
@@ -488,7 +488,7 @@ theorem zModLoc_3 : PrimeNeZeroCondition_32 := by
   obtain ⟨mulMemOfReal, dimInProof⟩ := powLeBinEntropy hN hj hs.size.2.2
   have isOpenMemTarget := distLeBinEntropy_2 (eqvSmul (eqvSubmodule (W := W)) l)
       (valuationIffComap.1 ((submoduleInProof_68 (W := W)).smul l)) hHVIdentity hValuationEqValuationIff hpr mulMemOfReal
-  rw [statement_eq_proof_type]
+  rw [argumentInProof_159]
   linarith
 
 end Arithmetic.E.DenseGeometryEstimates

@@ -1,6 +1,6 @@
 module
-public import P.Framework.DyadicCycleBound.SumProductFormulas.ProductSubmodules2
-public import P.Framework.DyadicCycleBound.EqualityGadgets.RelativeInequalityAt
+public import P.Framework.DyadicCycleBound.SumProductFormulas.Pi2
+public import P.Framework.DyadicCycleBound.EqualityGadgets.Mem
 
 @[expose] public section
 

@@ -1,8 +1,8 @@
-import P.PureShimuraVarieties.SymplecticEmbeddings.ProveClosedDistanceConstraints
+import P.PureShimuraVarieties.SymplecticEmbeddings.MemOfForallExistsEqModPow
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.Ab
+namespace PureShimura.MatrixLieAlgebras.Ab
 open Matrix PureShimura.L PureShimura.SymplecticEmbeddings PureShimura.PadicPlaces.M
 open SiegelModularVarieties (matrixSymplecticGroup derivationInProof idealMvPowerSeries_2)
 open E (snocLast)
@@ -65,13 +65,13 @@ lemma evalIdentity_3 {t : ℕ} (h : SiegelModularVarieties.MatrixSubmoduleCondit
     Matrix.ext fun a b => by by_cases c : j = a ∧ i = b <;> simp [derivationInProof, single_apply, c], sub_mul, trace_sub, trace_single_mul,
     sub_eq_zero, trace_mul_comm, ← e'] at z
   exact (show t * matrixInProof_30 ρ ℂ x i j = _ from z) ▸ o _ (Submodule.subset_span ⟨u, p, rfl⟩) fun a b => e' ▸ intCast_mem O _
-lemma detLog (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (submoduleInProof_36 : AdelicGaloisAction.ValuationPrimesExpSymCondition) (t1 : CoreConditionSpanInsertCondition) {l : ℕ} [Fact l.Prime] (P : valuationSubringInProof l) (i : C.subalgebraInProof k y) (le : k ≤ k')
+lemma detLog (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (submoduleInProof_36 : AdelicGaloisAction.ValuationPrimesExpSymCondition) (t1 : CoreConditionSpanInsertCondition) {l : ℕ} [Fact l.Prime] (P : valuationSubringInProof l) (i : C.subalgebraInProof k y) (le : k ≤ k')
     (d : ProjectiveVarietiesCondition_5 y U V) (r : Real D U ρ y τ) {m c₀ c t N : ℕ} (m0 : m ≠ 0) (hm : ∀ a, zeroLocusGt a ∈ U → ∃ A, derivationInProof A = (m : ℚ) • ρ (zeroLocusGt a))
     (avImpl : ∀ σ ∈ matrixInProof_61 k', ∃ u v, C.SrcTgtCoreConditionToRData σ y y u ∧ SiegelModularVarieties.SrcTgtCoreConditionToRData σ τ τ v ∧ SiegelModularVarieties.CoreCondition 3 (v 3) 1 ∧ InsertUnionCondition U ρ u v)
     (op : ∀ N, 0 < N → ∃ k' : snocLast, FiniteDimensional ℚ k' ∧ ∀ σ ∈ matrixInProof_61 k', ∃ v, SiegelModularVarieties.SrcTgtCoreConditionToRData σ τ τ v ∧ SiegelModularVarieties.CoreCondition 3 (v 3) 1 ∧ SiegelModularVarieties.CoreCondition N (v N) 1)
     (lc : ∀ β U (d : Loc D.L (idealMvPowerSeries_2 g) c₀ P.O β U), d.SubmoduleSpanCondition → submonoidInProof_5 D.L P.O ((c.factorial * β) ^ c) U)
     (supportEqUpdate : SubringIntSubmoduleIsKillingData D.L c₀ (integralBound (zzImpl y)) (integralBound V) (integralBound U) (ssImpl C k y P)) {e} (tor : DimFinrankCondition D.L P.O t (integralBound (zzImpl y)) (ssImpl C k y P) e) (totalDegreeIffEval : D.MatrixSubmoduleCondition V N)
-    (B : ℕ) : ∃ (H : Subgroup (matrixInProof_61 k')) (k₁ : snocLast), H.index ≠ 0 ∧ H.index ≤ g + g + 1 ∧ CutOutInWeightImpl H k₁ ∧ ∀ k₂ b (β : ℕ), k' ≤ k₂ → CutOutInWeightImpl H k₂ →
+    (B : ℕ) : ∃ (H : Subgroup (matrixInProof_61 k')) (k₁ : snocLast), H.index ≠ 0 ∧ H.index ≤ g + g + 1 ∧ FixingSubgroupLe H k₁ ∧ ∀ k₂ b (β : ℕ), k' ≤ k₂ → FixingSubgroupLe H k₂ →
       b ≤ B → submoduleAddSubmonoid U ρ τ k₂ b → t ∣ β → b ∣ β → m ∣ β → (isKillingDistinct D.L ℤ).det.natAbs * N ∣ β → submonoidInProof_5 D.L P.O ((c.factorial * β) ^ c) (integralBound U) := by
   classical
   obtain ⟨a, b, h⟩ := hom (l := l) l1 l2Impl i le fun σ s => (avImpl σ s).elim fun _ h => h.imp fun _ h => ⟨h.2.1, h.2.2.1⟩
@@ -169,7 +169,7 @@ lemma Bd.fin (x0 : 0 < x) (h : Bd (Y * 2 ^ x.primeFactors.card) x e) : Bd Y x (e
   exact mul_le_mul_of_nonneg_left k (by positivity)
 end
 
-theorem evalIdentityGen (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (base : SiegelModularVarieties.SubringBaseCondition) (a1 : SiegelModularVarieties.FromBlocksUCondition) (dbImpl : SiegelModularVarieties.MumfordTateBounds.StdIntermediateFieldCondition) (c2 : ThetaFunctions.MatrixIntermediateFieldCondition) (f1 : ThetaFunctions.hcoordEach) (addBound_3 : F.LieSubmoduleCondition)
+theorem evalIdentityGen (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (base : SiegelModularVarieties.SubringBaseCondition) (a1 : SiegelModularVarieties.FromBlocksUCondition) (dbImpl : SiegelModularVarieties.MumfordTateBounds.StdIntermediateFieldCondition) (c2 : ThetaFunctions.MatrixIntermediateFieldCondition) (f1 : ThetaFunctions.hcoordEach) (addBound_3 : F.LieSubmoduleCondition)
     (dimInProof_2 : F.LieValuationPrimesCondition) (t1 : CoreConditionSpanInsertCondition) (S : EvenAevalIdentityValuationData) : SubgroupZModSubalgebraCondition_2 S := fun pl injectiveIdentity re sp lc submoduleInProof_36 mvPolynomialSubring avImpl ge tor fl D U₀ s => by
   classical
   obtain ⟨c₀, injectiveIdentity⟩ := injectiveIdentity D
@@ -203,8 +203,8 @@ theorem evalIdentityGen (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Imp
     (avImpl σ fun z q => m z (l q)).elim fun _ h => h.imp fun _ h => h.2.1⟩
   obtain ⟨-, s1, s2, s3Impl⟩ := injectiveIdentity y i.1
   have lm : V ⊔ U ≤ D.subDep y := d.2.2.1.trans_le (le_sup_right.trans s1.ge)
-  have key : ∀ l : N.primeFactors, ∃ (H : Subgroup (matrixInProof_61 k')) (k₁ : snocLast), H.index ≠ 0 ∧ H.index ≤ g + g + 1 ∧ CutOutInWeightImpl H k₁ ∧
-      ∃ (_ : Fact l.1.Prime) (P : valuationSubringInProof l), ∀ k₂ b, k' ≤ k₂ → CutOutInWeightImpl H k₂ → b ≤ (Module.finrank ℚ k' * (g + g + 1) ^ N.primeFactors.card + 2) ^ cS g →
+  have key : ∀ l : N.primeFactors, ∃ (H : Subgroup (matrixInProof_61 k')) (k₁ : snocLast), H.index ≠ 0 ∧ H.index ≤ g + g + 1 ∧ FixingSubgroupLe H k₁ ∧
+      ∃ (_ : Fact l.1.Prime) (P : valuationSubringInProof l), ∀ k₂ b, k' ≤ k₂ → FixingSubgroupLe H k₂ → b ≤ (Module.finrank ℚ k' * (g + g + 1) ^ N.primeFactors.card + 2) ^ cS g →
         submoduleAddSubmonoid U ρ τ k₂ b → submonoidInProof_5 D.L P.O (((algebraMapInProof g).factorial * (t * t' * b * (isAdicCompleteIdeal_2 g₀).factorial * ((isKillingDistinct D.L ℤ).det.natAbs * N') : ℕ)) ^ algebraMapInProof g)
           (integralBound U) := fun l => by
     have := Fact.mk (Nat.prime_of_mem_primeFactors l.2)
@@ -249,4 +249,4 @@ theorem evalIdentityGen (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Imp
     rw [Nat.cast_pow, Nat.cast_mul]
     exact q k₂ b le' ⟨addBound_2.1, fun σ s => Subgroup.mem_iInf.1 (addBound_2.2 σ s) _⟩ b1Impl b2Impl⟩
 
-end PureShimura.BinaryPolynomialImpl.Ab
+end PureShimura.MatrixLieAlgebras.Ab

@@ -14,13 +14,13 @@ namespace PureShimuraBounds.B
 open Matrix PureShimura MvPolynomial
 open SymplecticEmbeddingZilberPink (UniformlyEncardCondition)
 open SiegelModularVarieties (Pt matrixSymplecticGroup Lie toLexInProof pNeEval spanBound adjoinLeSubmodule CoreCondition IdealIndRenameBindData MatrixIsSymmHermiteHermiteData MatrixZModCondition IntegralIdentityLogCondition univFilter_2)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E SubfieldWittVectorCondition MvPolynomialEvalCondition_9)
+open SiegelOptimalBounds (IsLarge E SubfieldWittVectorCondition MvPolynomialEvalCondition_9)
 open SiegelOptimalBounds.U (Sub NcardUnivCondition subringInProof NcardUnivCondition_3)
 open InvariantKernel (submonoidEnd_2 intermediateFieldInProof ArithmeticActionDenCondition)
 
 section
 variable {D : Dt} {g m : ℕ} (c : UniformlyEncardCondition D.L D.y₀ g m) (τ : MatrixMvPolynomialCondition D.n ℝ → Pt g)
-def CondSuccCondition (D : Dt) (R : ℕ) : Prop := ContainsSpecialLinearImpl R ∧ MatrixDerivationCondition D.L R ∧ ∃ y ∈ D.X, ∀ i, |y i| ≤ R
+def CondSuccCondition (D : Dt) (R : ℕ) : Prop := IsLarge R ∧ MatrixDerivationCondition D.L R ∧ ∃ y ∈ D.X, ∀ i, |y i| ≤ R
 def KInProof : Prop := ∀ x ∈ D.X, c.subringMvPolynomial_3 (τ x) x
 def LocPosCondition (q : ℕ) : Prop := ∀ y ∈ D.X, ∀ v ∈ D.pp y, (c.matrixZMod ℝ v ^ 2).trace = q * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v)
 def DimFinrankCondition (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) (u : Fin D.n → MatrixMvPolynomialCondition D.n ℚ) : Prop := y ∈ D.X ∧ (∀ k l, ad D.L ℚ (u k) *ᵥ u l = 0) ∧
@@ -41,7 +41,7 @@ end
 def FinrankConditionDimCondition (P : ∀ (D : Dt) {g m : ℕ}, UniformlyEncardCondition D.L D.y₀ g m → ℕ → Prop) : Prop :=
   ∀ (D : Dt) g m (c : UniformlyEncardCondition D.L D.y₀ g m) R, CondSuccCondition D R → MatrixCondition_22 c R → P D c R
 
-def CardCondition_2 : Prop := ∀ (a b : Type) [Fintype a] [Fintype b] R (A : Matrix a b ℚ), ContainsSpecialLinearImpl R → Fintype.card a ≤ R → Fintype.card b ≤ R →
+def CardCondition_2 : Prop := ∀ (a b : Type) [Fintype a] [Fintype b] R (A : Matrix a b ℚ), IsLarge R → Fintype.card a ≤ R → Fintype.card b ≤ R →
   (∀ i j, matrixInProof_38 R (A i j)) → ∃ G : Matrix b a ℚ, A * G * A = A ∧ ∀ i j, matrixInProof_38 (E 1 R) (G i j)
 def ValuationConditionLieCondition : Prop := ∀ D R, CondSuccCondition D R → ∃ y u, DimFinrankCondition D y u ∧ ∀ k i, matrixInProof_38 (E 5 R) (u k i)
 def CardConditionSubmonoidEndCondition : Prop := CardCondition_2 → ValuationConditionLieCondition
@@ -102,7 +102,7 @@ def GaussianRealDistCondition : Prop := ∀ (D : Dt) Γ, DimCondition D.L D.y₀
 def SubgroupMemPtsCondition : Prop := ∀ (D : Dt) (Γ₀ Λ : Subgroup (memPts D.n)) i δ V, Index D.L D.y₀ Γ₀ i → Γ₀ ≤ Λ → Λ ≤ D.subMembership 1 →
   (∀ γ ∈ Λ, ∀ β ∈ Γ₀, γ * β * γ⁻¹ ∈ Γ₀) → CutOutInWeight D.L D.y₀ Γ₀ δ V →
     (∀ γ ∈ Λ, CutOutInWeight D.L D.y₀ Γ₀ δ (arithmeticAction γ '' V)) ∧ CutOutInWeight D.L D.y₀ Λ (i ^ 2 * δ) (fixedFieldMemIcc Λ V)
-def OneCardCondition : Prop := ∀ (D : Dt) Λ Γ R (C : ℕ → ℕ), ContainsSpecialLinearImpl R → Index D.L D.y₀ Λ R → Index D.L D.y₀ Γ R → Monotone C →
+def OneCardCondition : Prop := ∀ (D : Dt) Λ Γ R (C : ℕ → ℕ), IsLarge R → Index D.L D.y₀ Λ R → Index D.L D.y₀ Γ R → Monotone C →
   OptimalBound D.L D.y₀ Λ C → OptimalBound D.L D.y₀ Γ fun δ => E 1 (C (E 1 (δ + R)) + R)
 def CanonicalHeightsBaseCondition_2 : Prop := GaussianRealDistCondition → SubgroupMemPtsCondition → OneCardCondition
 def HImageDisjointAckConditionCondition : Prop := ValuationConditionLieCondition → CardConditionSubmonoidEndCondition_2 → SubmonoidEndCardConditionCondition → IsAlgClosedMvPolynomialCondition_2 → PolynomialNatDegreeCondition → ContainsSpecialLinearCardCondition → SubmonoidEndIntermediateField_3 → CardFactorialCondition → EvalInlCondition → IsFormCardIdentityCondition_2 → IdealMvPolynomialCondition_3 → LieSubringCondition_6 → ElimInrAckCondition → SubringContainsSpecialLinear_4 → CharZeroIsAlgClosedCondition_3 → OneCardCondition →

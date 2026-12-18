@@ -25,7 +25,7 @@ private theorem _root_.Arithmetic.ScaleRegime.lamBound_31 (c : ℝ) (b : ℕ)
   exact mul_le_mul_of_nonneg_right (by simpa only [pow_one] using h) (sq_nonneg _)
 theorem _root_.Arithmetic.ScaleRegime.distLePolynomialIff (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a' : ℕ)
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] (hAddLeArithmetic_2 : 2 * a' + 5 ≤ Arithmetic.ScaleRegime.subringInProof.al) : ∃ a : ℕ, a = 2 * a' + 4 ∧ (∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J)
-    (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n →
+    (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n →
     ∀ B : Box (s.logHeightLeFinrank_2 n C₀ (ex n j + 1)) (s.logHeightLeFinrank_2 n C₀ (ex n j)), ∃ z : W.M.F, IsFixedByStabilizer (pairVariables B.X B.Y) z ∧
       (∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.Y) → dist z (s.lamIdentity • entropyFiltration W B.X ⊞₂ s.lamIdentity • T.G j E) ≤ 1) ∧
       (radius (polynomialIff (countableAlgebraicNumbers (toNNRealSubmodule_3 (Arithmetic.ScaleRegime.subringMembership s) s.lam) B z)) ≤ (Arithmetic.ScaleRegime.erImpl s) a * s.lam →
@@ -52,7 +52,7 @@ theorem _root_.Arithmetic.ScaleRegime.distLePolynomialIff (n : ℕ) {C₀ : ℕ}
   linarith
 theorem _root_.Arithmetic.ScaleRegime.polynomialIffLeLam (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a' : ℕ)
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] (hAddLeArithmetic_2 : 4 * a' + 11 ≤ Arithmetic.ScaleRegime.subringInProof.al) : ∃ a : ℕ, a = 4 * a' + 10 ∧ (∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J)
-    (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n →
+    (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n →
     ∀ (B : Box (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) (s.logHeightLeFinrank_2 n C₀ 1)) (δ : ℝ) (yh), SubmoduleSubmoduleConditionCondition T j δ yh →
     ∃ z : W.M.F, IsFixedByStabilizer (pairVariables B.X B.Y) z ∧
       (∀ E₁ E₂, FilterPrimesPrimesCondition s E₁ (lieLeNorm B.X) → FilterPrimesPrimesCondition s E₂ (lieLeNorm B.Y) → dist z (yh E₁ ⊞₂ s.lamIdentity • T.G j E₂) ≤ 4 * δ + 1) ∧

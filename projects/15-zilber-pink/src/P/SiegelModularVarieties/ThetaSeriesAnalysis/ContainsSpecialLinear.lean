@@ -13,7 +13,7 @@ open SiegelModularVarieties.MumfordTateBounds (snocLast subalgebraInProof Deriva
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
 
-def ContainsSpecialLinearImpl (R : ℕ) : Prop := 65536 ≤ R
+def IsLarge (R : ℕ) : Prop := 65536 ≤ R
 def E : ℕ → ℕ → ℕ
   | 0, R => R
   | k + 1, R => iteratedTower (E k R) (E k R)
@@ -56,12 +56,12 @@ def SequenceOfBlowupsSubmoduleCondition : Prop := ∀ g M 𝒯 (𝔉 : Pt g → 
   16 ≤ b → M ≤ b → M ^ (2 * g) ≤ b → 0 < c → (∀ τ ∈ pNeEval g, ∃ γ : submoduleAddSubmonoid g, 𝔉 (arithmeticActionImpl γ.1 τ)) → (∀ τ, 𝔉 τ → MatrixIsSymmHermiteHermiteData c τ) →
   FlipConditionCondition g c b → SubMembershipUnivCondition g M b → UnivCastCondition g M 𝔉 C →
     NumberFieldFinrankCondition_5 g M (fun δ e => (iteratedTower 3 b * (C (δ + 1) (16 * b * e) + 1)) ^ 8) (8 * b)
-def ContainsSpecialLinearCondition_5 : Prop := ∀ g (c : ℝ) R, ContainsSpecialLinearImpl R → g ≤ R → 0 < c → c⁻¹ ≤ R → FlipConditionCondition g c (E 12 R)
+def ContainsSpecialLinearCondition_5 : Prop := ∀ g (c : ℝ) R, IsLarge R → g ≤ R → 0 < c → c⁻¹ ≤ R → FlipConditionCondition g c (E 12 R)
 
-def nonnegativeInProof (g : ℕ) : ℕ := 2 ^ (g + 4) ^ 2
+def siegelSetConst (g : ℕ) : ℕ := 2 ^ (g + 4) ^ 2
 def matrixInProof_43 (v : submoduleInProof_9 g) (i j : Fin g) : ℝ := (sym v i j).im
-def mvPowerSeries (g : ℕ) : Set (submoduleInProof_9 g) := {v | (∀ i, 1 < nonnegativeInProof g * matrixInProof_43 v i i) ∧ (∀ i j, |matrixInProof_43 v i j| < nonnegativeInProof g * matrixInProof_43 v i i) ∧
-  (∀ m : Fin g → ℝ, m ≠ 0 → ∑ i, matrixInProof_43 v i i * m i ^ 2 < nonnegativeInProof g * (m ⬝ᵥ (sym v).map im *ᵥ m)) ∧ ∀ p, |(v p).re| < 2}
+def mvPowerSeries (g : ℕ) : Set (submoduleInProof_9 g) := {v | (∀ i, 1 < siegelSetConst g * matrixInProof_43 v i i) ∧ (∀ i j, |matrixInProof_43 v i j| < siegelSetConst g * matrixInProof_43 v i i) ∧
+  (∀ m : Fin g → ℝ, m ≠ 0 → ∑ i, matrixInProof_43 v i i * m i ^ 2 < siegelSetConst g * (m ⬝ᵥ (sym v).map im *ᵥ m)) ∧ ∀ p, |(v p).re| < 2}
 def minAnalyticAt (v Δ : submoduleInProof_9 g) : ℝ := ∑ p : matrixInProof_34 g, ‖Δ p‖ / min (matrixInProof_43 v p.1.1 p.1.1) (matrixInProof_43 v p.1.2 p.1.2) ^ 2
 def matrixInProof_24 (w : submoduleInProof_9 g → ℝ) (f : submoduleInProof_9 g → ℂ) : Prop :=
   ∀ v ∈ mvPowerSeries g, AnalyticAt ℂ f v ∧ ‖f v‖ ≤ w v ∧ ∀ Δ, ‖fderiv ℂ f v Δ‖ ≤ w v * minAnalyticAt v Δ
@@ -71,9 +71,9 @@ structure SubmoduleMatrixCardSymData (M b : ℕ) {ν : Type} [Fintype ν] (φ : 
     (G : submoduleInProof_9 g → matrixSymplecticGroup g ℂ) (s : submoduleInProof_9 g → ℂ) : Prop where
   card : Fintype.card ν ≤ b
   analyticAtGtPolynomial : ∀ a, AnalyticOnNhd ℂ (φ a) (mvPowerSeries g)
-  small : ∀ p, matrixInProof_24 (fun _ => 1 / (nonnegativeInProof g : ℝ) ^ 4) fun v => ψ v p
+  small : ∀ p, matrixInProof_24 (fun _ => 1 / (siegelSetConst g : ℝ) ^ 4) fun v => ψ v p
   dual : ∀ k, ∀ v ∈ mvPowerSeries g, δ k v + fderiv ℂ ψ v (δ k v) = Pi.single k 1
-  proveClosedDistanceConstraints : ∀ a k, valuationSubringInProof φ b fun v => fderiv ℂ (φ a) v (δ k v)
+  fderiv_isPolynomial : ∀ a k, valuationSubringInProof φ b fun v => fderiv ℂ (φ a) v (δ k v)
   lin : ∀ k, ∃ Ω : submoduleInProof_9 g → matrixSymplecticGroup g ℂ, (∀ i j, valuationSubringInProof φ b fun v => Ω v i j) ∧
     ∀ v ∈ mvPowerSeries g, ∀ i j, fderiv ℂ (fun u => G u i j) v (δ k v) = (G v * Ω v) i j
   sp : ∀ v ∈ mvPowerSeries g, (G v)ᵀ * J (Fin g) ℂ * G v = J (Fin g) ℂ ∧
@@ -96,7 +96,7 @@ def AnalyticAtNhdsCondition : Prop := ∀ (κ ι : Type) [Fintype κ] (f : ι �
 def BinaryPolynomialTopCondition : Prop := ∀ g M b, 0 < M → iteratedTower 3 (g + 8) ≤ b → SubmoduleCardCondition_13 g M b →
   UnivCastCondition g M MatrixDiagonalCondition fun δ e => iteratedTower (16 * g ^ 4 + 27) (δ + e + b)
 
-def ContainsSpecialLinearCardCondition_20 : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (R : ℕ), ContainsSpecialLinearImpl R → Fintype.card ι ≤ R → ∃ c ≤ E 2 R,
+def ContainsSpecialLinearCardCondition_20 : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (R : ℕ), IsLarge R → Fintype.card ι ≤ R → ∃ c ≤ E 2 R,
   ∀ (𝔫 : LieSubalgebra ℚ (Matrix ι ι ℚ)) (q δ : ℕ) (𝒰 : Set (Matrix ι ι ℤ)), ThetaFunctions.SubmoduleSpanCondition_19 (𝔫 : Set (Matrix ι ι ℚ)) →
   0 < q → 0 < δ → (∀ u ∈ 𝒰, IsCoprime u.det q ∧ ThetaFunctions.MatrixCoreConditionCondition_3 (𝔫 : Set (Matrix ι ι ℚ)) q u) →
   (∀ q' : ℕ, q' ∣ q → ∀ x, ThetaFunctions.isAlgebraicIff x ∈ 𝔫 → (∀ u ∈ 𝒰, (q' : ℤ) ∣ (u * x).trace) → ∀ i j, (q' : ℤ) ∣ δ * x i j) →
@@ -122,7 +122,7 @@ def ValuationConditionSubringCondition_3 (g M b : ℕ) : Prop := ValuationCondit
 def SubringValuationConditionCondition : Prop := ∀ g M b, GaloisOrbitLemmas.subringInProof g M → ValuationConditionSubringCondition_3 g M b → SubalgebraSubIffCondition_2 g M (E 40 b)
 def ValuationConditionPolynomial : Prop := ∀ g M b, ValuationCondition g M b → ∀ (τ : Pt g) k η, MatrixIsSymmHermiteHermiteData (1 / polynomialIdentity g) τ → subalgebraInProof M k τ → DerivationMvPolynomialCondition M k τ η →
   ∀ i j, |ofRealIdentity τ i j| ≤ E 4 b * ((Module.finrank ℚ k + 1) * η + 1)
-def ContainsSpecialLinearCondition_3 : Prop := ∀ g M b, ContainsSpecialLinearImpl b → g ≤ b → 0 < M → M ≤ b → SubalgebraSubIffCondition g M b → SubalgebraValuationPrimesCondition_2 g M b → SubalgebraSubIffCondition_2 g M b → SubMembershipUnivCondition g M (E 3 b)
+def ContainsSpecialLinearCondition_3 : Prop := ∀ g M b, IsLarge b → g ≤ b → 0 < M → M ≤ b → SubalgebraSubIffCondition g M b → SubalgebraValuationPrimesCondition_2 g M b → SubalgebraSubIffCondition_2 g M b → SubMembershipUnivCondition g M (E 3 b)
 def HImageDisjointAckConditionCondition : Prop := SubMembershipValuationCondition → SequenceOfBlowupsSubmoduleCondition → ContainsSpecialLinearCondition_5 → ValuationConditionSubmoduleCondition → DifferentiableOnBallCondition_2 → BinaryPolynomialTopCondition → ValuationConditionSubringCondition_2 → ValuationConditionSubringCondition → SubringValuationConditionCondition → ContainsSpecialLinearCondition_3 → ComputableNumberFieldCondition
 
 end SiegelOptimalBounds

@@ -19,7 +19,7 @@ namespace IndepCondition
 variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R)
 structure ProjectiveVarietiesRealConditionData {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleProjectiveVarieties) (α γ : σ) (w : σ × Fin R.n → ℝ≥0) (k : ℕ)
     (N : Fin k → ℤ) (a : ℝ≥0) where
-  g : Fin k → ProjectiveVarietiesImpl
+  g : Fin k → RenamingSeq
   oneBound_33 : ∀ v, N v = 0 → g v = 1
   hRealConditionGt : ∀ v δ, R.RealCondition_2 (g v • Z δ) (Function.update Z α (Z α + (fun _ => N v : uniformOnInProof) • Z γ) δ)
   mvPolynomialInProof_7 : ℕ → S.A.M.F
@@ -36,14 +36,14 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {Z : σ → submoduleProjecti
   {k : ℕ} {N : Fin k → ℤ} {a : ℝ≥0}
 
 private theorem logBound_8 (hZImpl : R.LocMeasureCondition_2 Z z) (hNeInProof : α ≠ γ)
-    (hz : ∀ᶠ i in (R.U : Filter ℕ), z γ i + Real.log (R.J i) ≤ z α i) (u : ℤ) : ∃ g : ProjectiveVarietiesImpl, (u = 0 → g = 1) ∧
+    (hz : ∀ᶠ i in (R.U : Filter ℕ), z γ i + Real.log (R.J i) ≤ z α i) (u : ℤ) : ∃ g : RenamingSeq, (u = 0 → g = 1) ∧
       ∀ δ, R.RealCondition_2 (g • Z δ) (Function.update Z α (Z α + (fun _ => u : uniformOnInProof) • Z γ) δ) := by
   by_cases hu : u = 0
   · refine ⟨1, fun _ => rfl, fun δ => ?_⟩
-    have statement_eq_proof_type : Z α + (fun _ => u : uniformOnInProof) • Z γ = Z α := by
+    have argumentInProof_159 : Z α + (fun _ => u : uniformOnInProof) • Z γ = Z α := by
       funext i ω
       simp [hu]
-    rw [statement_eq_proof_type, Function.update_eq_self, one_smul]
+    rw [argumentInProof_159, Function.update_eq_self, one_smul]
     exact .reflImpl _
   · have small : R.BelowInProof (fun i ω => u * Z γ i ω) fun i => |(u : ℝ)| * Real.exp (z α i) / R.J i := by
       refine (hZImpl.addGtLog γ).finitePlaceEqFinrank.mono' (.of_forall fun _ => measureReal_nonneg) ?_

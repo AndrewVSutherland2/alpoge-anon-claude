@@ -28,7 +28,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -374,4 +374,4 @@ theorem powLeExp_7 (hH : NeZeroMeasurableConditionCondition L) (c₁ : ℕ) : �
     rw [matrixIdentity]
     exact PairMemDomUpperData.AtTopMeasureCondition.mulLeMatrix w (Classical.choice (hJImpl (G.M k) τ' r (hMk k).1 (hMk k).2)) hcLT hX hZImpl hH
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

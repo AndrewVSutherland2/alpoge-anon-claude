@@ -2,7 +2,7 @@ import P.DiophantineApplications.DirectionalValuations.SrcEdge
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 namespace baseSubalgebra
 
 theorem xNeNorm_2 (p : ℕ) [Fact p.Prime] (M : ℝ) (hM : M < 1) :

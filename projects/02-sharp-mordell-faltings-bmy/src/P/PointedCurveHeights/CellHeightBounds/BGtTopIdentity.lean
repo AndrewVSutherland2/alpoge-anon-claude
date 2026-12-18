@@ -4,7 +4,7 @@ noncomputable section
 
 open Set Filter Topology
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 open Hyperbolic (Space)
 
 private lemma aEqZero_53 {X : Type} {σ : ℂ → X} {φ : X → ℝ} {a : ℝ} (h : LogCondition_2 σ φ a)
@@ -27,7 +27,7 @@ private lemma aEqZero_53 {X : Type} {σ : ℂ → X} {φ : X → ℝ} {a : ℝ} 
 
 variable {X : Type} [TopologicalSpace X]
 
-private lemma existsHcontMetric (A : TowerConstantsImpl X) {τ : ℂ → X} {P : A.G → Prop}
+private lemma existsHcontMetric (A : CoveringTower X) {τ : ℂ → X} {P : A.G → Prop}
     (hτ : ∀ᶠ s in 𝓝[≠] (0 : ℂ), ContinuousAt τ s) (h : A.MonoFamIsClosedIInterData τ P) : ∃ g, P g := by
   obtain ⟨ε, hε, hcont⟩ := Metric.eventually_nhds_iff.1 (eventually_nhdsWithin_iff.1 hτ)
   have finsuppSingle_53 : ∀ᶠ r in 𝓝[>] (0 : ℝ), r < ε ∧ 0 < r :=
@@ -61,7 +61,7 @@ private lemma existsHcontMetric (A : TowerConstantsImpl X) {τ : ℂ → X} {P :
   obtain ⟨g, hg, -⟩ := A.principal.trans (γ 0) (γ (2 * Real.pi)) trivial shrinkInProof
   exact ⟨g, hr γ hγ.continuousOn hCircleMapIdentity g hg.symm⟩
 
-private lemma mEqZero_11 (A : TowerConstantsImpl X) {m : ℝ} (h : A.TowerConstantsCondition_2 m 1) : m = 0 := by
+private lemma mEqZero_11 (A : CoveringTower X) {m : ℝ} (h : A.TowerConstantsCondition_2 m 1) : m = 0 := by
   obtain ⟨l, hl, b, hb⟩ := h
   have := hb A.t₀
   simp only [one_pow, one_smul, left_eq_add, mul_eq_zero, Nat.cast_eq_zero] at this
@@ -251,4 +251,4 @@ theorem bGtTopIdentity : ModelConditionCondition_54 := by
   exact ⟨⟨M, fun x hx => by simpa using (abs_le.1 (hM x hx)).2⟩,
     ⟨M, fun x hx => by have := (abs_le.1 (hM x hx)).1; simp only [Pi.zero_apply]; linarith⟩⟩
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

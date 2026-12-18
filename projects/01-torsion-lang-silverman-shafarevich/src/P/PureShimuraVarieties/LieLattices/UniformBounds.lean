@@ -16,7 +16,7 @@ structure MatrixSubmodulePosIsConnectedData (g : MatrixMvPolynomialMatrixZeroLoc
   pos : ∀ v ∈ g.X, (H v).PosDef ∧ ∀ w, matrixInProof_35 ℝ H v w = H v * matrixInProof_35 ℝ K v (I • w)
   inv : ∀ γ, ∀ v ∈ g.X, (cardIdentity_2 (ρ γ))ᵀ * H (submoduleInProof_13 γ v) * cardIdentity_2 (ρ γ) = H v
   matrixEqFinitePlace : ∀ β, AnalyticOnNhd ℂ β HsInProof → Set.MapsTo β HsInProof g.X → ∃ (C : ℝ) (c : ℕ), ∀ u ∈ HsInProof, ∀ i j,
-    |H (β u) i j| ≤ C * zilberPinkHeightsIdentity u ^ c ∧ |(H (β u))⁻¹ i j| ≤ C * zilberPinkHeightsIdentity u ^ c
+    |H (β u) i j| ≤ C * halfPlaneWeight u ^ c ∧ |(H (β u))⁻¹ i j| ≤ C * halfPlaneWeight u ^ c
 structure MatrixIsOpenConvexIsConnectedData (D : Dt) where
   N : ℕ
   B : Matrix (Fin D.n) (Fin N) ℂ
@@ -69,12 +69,12 @@ def submoduleMatrix_65 : Prop := IsOpenDifferentiableOnCondition_2 → Lie.PtsBi
 def SubringMatrixCondition : Prop := ∀ (D : Dt) (c : MatrixIsOpenConvexIsConnectedData D) (M k : ℕ) (f : Fin (c.N + 1) → MatrixMvPolynomialCondition D.n ℝ → ℂ), (∀ i, D.subringInProof_4 M k (f i)) →
   D.subringInProof_4 M ((c.N + 1) * k + 1) fun y => (Matrix.of fun i => Fin.cons (f i y) fun p =>
     fderiv ℂ (fun v => f i (c.pt v)) (c.cd y) (Pi.single p 1) : Matrix (Fin (c.N + 1)) (Fin (c.N + 1)) ℂ).det
-def CanonicalHeightsSubringCondition_4 : Prop := N.EqvSymCondition → N.SubfieldCountableCondition → N.NumberFieldSubmoduleCondition → F.CanonicalHeightsImpl → AutomorphicForms.BasisAevalIdentityCondition → CharZeroCardCondition → SubringMatrixCondition
-def UniformBoundsImpl : Prop := SubmoduleCharZeroCondition fun D M g pt _ _ => ∀ (κ : Type) [Fintype κ] (θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) 𝒯, 0 < M → D.Base M θ 𝒯 →
+def CanonicalHeightsSubringCondition_4 : Prop := N.EqvSymCondition → N.SubfieldCountableCondition → N.NumberFieldSubmoduleCondition → F.MemCongruenceSubgroupIff → AutomorphicForms.BasisAevalIdentityCondition → CharZeroCardCondition → SubringMatrixCondition
+def AffineCoordinateCharts : Prop := SubmoduleCharZeroCondition fun D M g pt _ _ => ∀ (κ : Type) [Fintype κ] (θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) 𝒯, 0 < M → D.Base M θ 𝒯 →
   ∀ T ∈ 𝒯, ∀ 𝒰, T ⊆ 𝒰 → ∀ c₀ ∈ 𝒰, ∃ U : IooCarrierCondition g (Option κ), U.Γ = ⊤ ∧ U.Ω = g.X ∩ pt ⁻¹' elimCard_4 D.X θ 𝒰 ∧
     (U.x = fun v => elimCard_2 θ c₀ 𝒰 (pt v)) ∧ SubmoduleLiftCondition U ∧ IsPreconnected U.Ω ∧ (U.Ω.Nonempty → ∃ P, IsPrimeMvPolynomialCondition_2 U P) ∧
     ∀ v ∈ U.Ω, ∃ f : matrixInProof_34 g → κ, Function.Injective (fderiv ℂ (fun y p => U.x y (some (f p))) v)
-def UniformBoundsMatrixCondition : Prop := IsOpenConvexCondition_2 → MvPolynomialElimCardCondition → CharZeroCardCondition → UniformBoundsImpl
+def UniformBoundsMatrixCondition : Prop := IsOpenConvexCondition_2 → MvPolynomialElimCardCondition → CharZeroCardCondition → AffineCoordinateCharts
 def MatrixOptCondition : Prop := ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (m : Type) [Fintype m] (U : IooCarrierCondition g m) P (f : matrixInProof_34 g → m), IsPrimeMvPolynomialCondition_2 U P →
   ∀ j, PolynomialMvPolynomialCondition_2 U.Ω (fun v p => U.x v (f p)) fun v => U.x v j
 def MatrixBaseCondition_4 : Prop := IdealMvPolynomialCondition_16 → PolynomialDifferentiableCondition → MatrixOptCondition
@@ -83,8 +83,8 @@ def ClosureIsPreconnectedCondition : Prop := SubmoduleCharZeroCondition fun D M 
     (∀ v ∈ U.Ω, θ (pt v) c₀ ≠ 0 ∧ ∀ k, U.x v (some k) = SiegelModularVarieties.F.totalDegreeEqAeval θ c₀ (pt v) k) → ∀ v1 ∈ U.Ω,
       Function.Injective (fderiv ℂ (fun y p => U.x y (some (f p))) v1) → ∃ C : submonoidMatrix U v1, C.f = fun p => some (f p)
 def InlInrSubringCondition : Prop := U1Impl → U2Impl → inlInr_2 → N.EqvSymCondition → N.SubfieldCountableCondition → AutomorphicForms.AtTopDetCondition → CharZeroCardCondition → SubringMatrixCondition → MatrixOptCondition → ClosureIsPreconnectedCondition
-def SubmoduleConditionUniformBounds_2 : Prop := BasisDifferentiableCondition → SubmoduleSubmonoidMatrixCondition → SubmoduleSubmonoidMatrixCondition_2 → SubmoduleSubmonoidMatrixCondition_3 → SubringPullCondition → SubmoduleCondition_7 → HImageDisjointAckConditionCondition → BallSubmoduleSubmoduleCondition → UniformBoundsImpl → ClosureIsPreconnectedCondition → SequenceOfBlowupsCondition
-def SubmoduleConditionUniformBounds : Prop := BasisDifferentiableCondition → CharZeroCardCondition → MvPolynomialElimCardCondition → MvPolynomialSubgroupCondition_15 → IdealMvPolynomialCondition_16 → SubmoduleCondition_7 → UniformBoundsImpl → TorCondition
-def CanonicalHeightsSubringCondition : Prop := F.CanonicalHeightsImpl → AutomorphicForms.submoduleInProof_10 → CharZeroFamCondition_2
+def SubmoduleConditionUniformBounds_2 : Prop := BasisDifferentiableCondition → SubmoduleSubmonoidMatrixCondition → SubmoduleSubmonoidMatrixCondition_2 → SubmoduleSubmonoidMatrixCondition_3 → SubringPullCondition → SubmoduleCondition_7 → HImageDisjointAckConditionCondition → BallSubmoduleSubmoduleCondition → AffineCoordinateCharts → ClosureIsPreconnectedCondition → SequenceOfBlowupsCondition
+def SubmoduleConditionUniformBounds : Prop := BasisDifferentiableCondition → CharZeroCardCondition → MvPolynomialElimCardCondition → MvPolynomialSubgroupCondition_15 → IdealMvPolynomialCondition_16 → SubmoduleCondition_7 → AffineCoordinateCharts → TorCondition
+def CanonicalHeightsSubringCondition : Prop := F.MemCongruenceSubgroupIff → AutomorphicForms.submoduleInProof_10 → CharZeroFamCondition_2
 
 end PureShimura.MonodromyFramework

@@ -39,7 +39,7 @@ theorem powerSeries_8 : PureShimuraBounds.H.PowerSeriesSubIffCondition := by
     have := Nat.ceil_lt_add_one (show 0 ≤ 4 * A by linarith)
     have := pow_le_pow_left₀ zero_le_two (show 2 ≤ A by linarith) 3
     nlinarith⟩
-  have BinaryPolynomialImpl : 2 ≤ P := by exact_mod_cast (show (2 : ℝ) ≤ P by linarith)
+  have argumentInProof_136 : 2 ≤ P := by exact_mod_cast (show (2 : ℝ) ≤ P by linarith)
   have P0 : (0 : ℝ) < P := by linarith
   have hk : Module.finrank ℚ k ≤ P := by exact_mod_cast (show (Module.finrank ℚ k : ℝ) ≤ P by linarith)
   have hN : N ≤ 2 ^ P := by
@@ -50,15 +50,15 @@ theorem powerSeries_8 : PureShimuraBounds.H.PowerSeriesSubIffCondition := by
     rw [← pow_mul]; exact pow_le_pow_right₀ (by linarith) (by cases t <;> omega))
   have t0 := pow_nonneg (show 0 ≤ A by linarith) (4 * (d false + d true))
   have key := valuationIdentity_6 (fun (t : Bool) p => p.Prime ∧ ∃ O : ValuationSubring ℂ, O.valuation (p : ℂ) < 1 ∧ (notInPrime (S.C D) y O ↔ ¬ t) ∧
-      (t → ∃ σ, IsAlgebraicValuationCondition O σ ∧ ∃ a ∈ k, σ a ≠ a ∧ GeneralPositionImpl (S.C D) k y)) (fun _ => 2 * (η / P) + A ^ (4 * (d false + d true))) s (fun p hp => by
+      (t → ∃ σ, IsAlgebraicValuationCondition O σ ∧ ∃ a ∈ k, σ a ≠ a ∧ IsFieldOfDefinition (S.C D) k y)) (fun _ => 2 * (η / P) + A ^ (4 * (d false + d true))) s (fun p hp => by
     obtain ⟨pp, h⟩ := hs' p hp
     by_cases b : ∃ O : ValuationSubring ℂ, O.valuation (p : ℂ) < 1 ∧ notInPrime (S.C D) y O
     · obtain ⟨O, o, b⟩ := b
       exact ⟨false, pp, O, o, by simpa using b, by simp⟩
     · obtain ⟨O, σ, o, i, a, ackBound_6, n⟩ := hasDerivAtEqEta k p pp (h.resolve_right b)
       exact ⟨true, pp, O, o, by simpa using fun c => b ⟨O, o, c⟩, fun _ => ⟨σ, i, a, ackBound_6, n, g⟩⟩) fun t q hq => by
-    have o := sp t y k η U N P v q g.1 hs ⟨a1, a2⟩ pr BinaryPolynomialImpl hk hq
-    have hd := hd t P BinaryPolynomialImpl
+    have o := sp t y k η U N P v q g.1 hs ⟨a1, a2⟩ pr argumentInProof_136 hk hq
+    have hd := hd t P argumentInProof_136
     have IsNoetherianRingIsAlgebraicCondition : 1 ≤ P ^ c t := Nat.one_le_pow _ _ (by omega)
     rw [← Nat.cast_pow] at o
     beta_reduce at hd
@@ -72,7 +72,7 @@ theorem powerSeries_8 : PureShimuraBounds.H.PowerSeriesSubIffCondition := by
     have := PostCarrier.infinitePlaceLeLogHeight (W := submoduleResidueField (S.C D) ζ m₀ (m t) (c t) Q η y v) o (B := Q * (η + 1) / (Q * Q * P : ℕ) + ((Q * Q * P : ℕ) : ℝ) ^ e t)
       (by positivity) (by
         rintro r ⟨I, x, k', _, y', w, rfl, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow⟩
-        refine ((he t I x k' y' U N _ v r w b1Impl (pointSubmoduleLePow _ primrecGtUnpair).1 b2Impl ⟨a1, a2⟩ pr (BinaryPolynomialImpl.trans u1) (b3Impl.trans primrecGtUnpair)
+        refine ((he t I x k' y' U N _ v r w b1Impl (pointSubmoduleLePow _ primrecGtUnpair).1 b2Impl ⟨a1, a2⟩ pr (argumentInProof_136.trans u1) (b3Impl.trans primrecGtUnpair)
           (hN.trans (Nat.pow_le_pow_right two_pos u1)) (pointSubmoduleLePow _ primrecGtUnpair).2).resolve_left fun h => evalEqOne (natDegreeScaleRoots h ?_)).trans (by gcongr)
         rw [pow_succ]; nlinarith [top t])
     have e1 : (Q : ℝ) * (Q * (η + 1) / (Q * Q * P : ℕ)) = η / P + 1 / P := by push_cast; field_simp
@@ -91,7 +91,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd BoundCondition EvalGtMvPolynom
 open SiegelModularVarieties.SequenceOfBlowupsCondition (HsInProof)
 open PureShimura.MonodromyFramework (MatrixMvPolynomialMatrixZeroLocus inrIdentitySubmodule ZModTailDistSigData MvPolynomialSubgroupMemZeroLocusData inrIdentity submoduleInProof_13 submoduleAddSubmonoid submoduleInProof_9)
 attribute [local irreducible] PureShimuraBounds.A
-theorem hscalarInProof_5 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (S : EvenAevalIdentityValuationData) (D : Dt) (sz : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.H.canonicalHeightsUniformBounds S D c) (idealMembership : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.H.ValuationConditionCondition_3 S D c) :
+theorem hscalarInProof_5 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (S : EvenAevalIdentityValuationData) (D : Dt) (sz : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.H.canonicalHeightsUniformBounds S D c) (idealMembership : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.H.ValuationConditionCondition_3 S D c) :
     ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.SubalgebraSubIffCondition_2 (S.C D) c := by
   obtain ⟨c, q, sz⟩ := sz
   obtain ⟨c', q', idealMembership⟩ := idealMembership

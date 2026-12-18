@@ -6,8 +6,8 @@ public import P.BoxTileEstimates.SaturatedSystems.SysCore
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.RpowLeRpowOfNonposRpowMulNatCastTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.RpowLeRpowOfNonposRpowMulNatCastTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ → ℕ} [∀ α, NeZero (q α)]
 
@@ -173,4 +173,4 @@ theorem powBoundInProof_704 {Θ : ℝ} (hmarkedImpl : 100 ≤ Θ) (A : ℕ) :
     _ ≤ Θ ^ (-(A : ℝ)) * 1 := mul_le_mul_of_nonneg_left ((div_le_one (by positivity)).2 hSqrtBound_4) hu0
     _ = Θ ^ (-(A : ℝ)) := mul_one _
 
-end ArtinLSeries.FullImpl.RpowLeRpowOfNonposRpowMulNatCastTheory
+end ArtinLSeries.CoreApproximation.RpowLeRpowOfNonposRpowMulNatCastTheory

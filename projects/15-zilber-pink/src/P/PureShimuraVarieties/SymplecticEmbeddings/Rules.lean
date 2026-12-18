@@ -8,7 +8,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.ExistsFiniteDimensionalArithm
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.SymplecticEmbeddings
-open Matrix BinaryPolynomialImpl
+open Matrix MatrixLieAlgebras
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 open E (snocLast)
 

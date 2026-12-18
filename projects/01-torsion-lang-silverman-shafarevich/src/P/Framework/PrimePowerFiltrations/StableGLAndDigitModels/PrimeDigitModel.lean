@@ -287,7 +287,7 @@ theorem subringDistinct {n : ℕ} {B : FamElimInrDepNilData} {E : Fin n → Mixe
         ∑ α, a α * E α ω = ∑ α, a α * E α ω' := fun a h => by simp only [congrFun h _]
     rw [diteEqLeftConstEq _ hγ (fun μ hμ => hLamBound_3 ⟨μ, hμ, rfl⟩) ((finsuppEqZero.2 hn).cofiniteEqAtTopEventuallyCofinite h₀) hd, hH φ hn h₀, hF _ d sumMemSubmodule_2 d₀ hInlIdentityEqMemRange]
     refine (subringIsClosed B).1.box _ ((subringIsClosed B).1.smul ϱ _ ((subringIsClosed B).1.box _ ?_ _ B.subringTop.2)) _ ?_
-    · exact (submoduleMatrix_3 (hE.1.rootSharpMordellConjecture fun _ _ h => funext fun a => sum a.1 h)).on
+    · exact (submoduleMatrix_3 (hE.1.of_isDeterminedBy fun _ _ h => funext fun a => sum a.1 h)).on
         (on fun _ _ h => funext fun a => sum a.1 h)
     · exact ((D.eqv _ sumMemSubmodule_2).aevalEqU (hg d hInlIdentityEqMemRange ▸ (linearIndependentUniqueIffLinear d₀).locInProof g)).on (on fun _ _ h => sum _ h)
 

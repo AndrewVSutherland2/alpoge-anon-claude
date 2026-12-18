@@ -15,7 +15,7 @@ theorem powBoundInProof_141 {s a c : ℕ} (ha : a ≤ E (100 ^ 1) s) (hc : c ≤
   have c' : Bd 7 300 s c := (Bd.eNNRealIdentity hc (.add (s0 _) m)).mono
   have d : Bd 7 300 s ((s * (2 * s + 1)) ^ s * (a * (2 * s + 1))) := (Bd.mul (b.mono (j' := 101)) m).mono
   exact Bd.mono (j := 302) (.add b.mono (.add c' d))
-theorem supIdentity (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (uniformPoints_12 : UniformPoints.W.LinearIndependentMatrixCondition) (logLeFinrank : UniformPoints.W.BinaryPolynomialTopCondition) : UniformPoints.W.IsAlgClosedAlgCondition := by
+theorem supIdentity (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (uniformPoints_12 : UniformPoints.W.LinearIndependentMatrixCondition) (logLeFinrank : UniformPoints.W.BinaryPolynomialTopCondition) : UniformPoints.W.IsAlgClosedAlgCondition := by
   obtain ⟨a, caImpl, ha⟩ := logLeFinrank
   obtain ⟨c', cc, hc⟩ := uniformPoints_12
   refine ⟨_, fun s => powBoundInProof_141 (caImpl s) (cc _), fun s => ?_⟩

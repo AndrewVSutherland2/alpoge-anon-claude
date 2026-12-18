@@ -1,6 +1,6 @@
 module
 public import P.GaloisPrimeEstimates.BumpProfiles.NeZeroAlgebraMapCondition
-public import P.GaloisPrimeEstimates.ProjectiveLineWindows.TowerConstants
+public import P.GaloisPrimeEstimates.ProjectiveLineWindows.DigitLevelRules
 public import P.ResidueConePoints.DigitShiftInvariance.Matrix
 public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 

@@ -13,7 +13,7 @@ import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ValueEqZero
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -194,4 +194,4 @@ theorem heightBound_12 (w : PairMemDomUpperData L) {k : ℕ} (existsIsUnitFactor
   refine (((w.algebraMapInProof_5.multiplicityLeMul E).1 u hPowIdentity_51).2).trans (le_of_eq ?_)
   rw [e1, e2, e3Impl]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

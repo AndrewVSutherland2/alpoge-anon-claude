@@ -106,7 +106,7 @@ theorem evalDistinct_36 {ι d E : Type} [Countable ι] [Nonempty ι] [Fintype d]
     ⟨b (ball_subset_closedBall m.1), (m.2.resolve_right fun z => z m.1).2⟩⟩
 
 theorem freeAlgebraLePow (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Impl : SiegelModularVarieties.F.ModelClosedConditionCondition_2) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (coreInProof_13 : PolynomialMvPolynomialCondition_4) (f1 : hcoordEach) (f2 : NumberFieldLamCondition) (f3Impl : hscalarImpl) (pairIdentity_2 : MvPolynomialElimCardCondition) (subringInProof_26 : BasisDifferentiableCondition)
-    (ub : UniformBoundsImpl) : G.ValuationConditionSubCondition := by
+    (ub : AffineCoordinateCharts) : G.ValuationConditionSubCondition := by
   intro D M κ _ θ 𝒯 hM h3 hB c' W W' c₀ V y hW hW' evalEqOne h0 _ evalEqFderiv
   obtain ⟨c, hc⟩ := subringInProof_26 D
   obtain ⟨a, ρ, TotalDegreeValuationSubringCondition, matrixInProof_24, integrableGt, h₁, h₂⟩ := hc M

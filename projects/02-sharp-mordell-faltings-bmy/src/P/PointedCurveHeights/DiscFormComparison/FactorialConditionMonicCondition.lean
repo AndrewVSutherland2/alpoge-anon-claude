@@ -27,7 +27,7 @@ theorem filterInProof_2 : BirationalData where
   convergentInProof_7 := hdiscHspan
 
 theorem factorialConditionMonicCondition : ArithmeticGeneratorsCondition_9 ∧ ArithmeticGeneratorsCondition_4 :=
-  filterInProof_2.top GenusImpl.NormalForms.framePre (DiscFormComparison.cellsHCring GenusImpl.NormalForms.framePre) DiscFormComparison.localSubringOfPrime DiscFormComparison.subalgebraHopen
+  filterInProof_2.top PointedCurveNormalForms.NormalForms.framePre (DiscFormComparison.cellsHCring PointedCurveNormalForms.NormalForms.framePre) DiscFormComparison.localSubringOfPrime DiscFormComparison.subalgebraHopen
     DiscFormComparison.memBallZeroIffHs DiscFormComparison.arithmeticInProof_97 DiscFormComparison.projectiveVarietiesMap
 
 end Arithmetic.MilnorWood.MarkedCurves.ValuationSubringSubfieldDerivation

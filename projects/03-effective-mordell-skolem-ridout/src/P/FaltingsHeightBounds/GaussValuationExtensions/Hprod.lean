@@ -30,9 +30,9 @@ public theorem hprodInProof_3 : ArithmeticAbelianHeightsCondition_236 := by
     intro a b a' b' y
     have colIdentityMemValuationSubring : ∀ x, ((τ a b).trans (τ a' b')) (i₁ x) = i₁ (Θ.t (a' + a) x) := fun x => by
       rw [AlgEquiv.trans_apply, (hτ a b).1, (hτ a' b').1, Θ.addGt_5]
-    have BinaryPolynomialImpl : ∀ x, ((τ a b).trans (τ a' b')) (i₂ x) = i₂ (Θ.t (b' + b) x) := fun x => by
+    have argumentInProof_136 : ∀ x, ((τ a b).trans (τ a' b')) (i₂ x) = i₂ (Θ.t (b' + b) x) := fun x => by
       rw [AlgEquiv.trans_apply, (hτ a b).2, (hτ a' b').2, Θ.addGt_5]
-    rw [← huniq (a' + a) (b' + b) _ ⟨colIdentityMemValuationSubring, BinaryPolynomialImpl⟩, AlgEquiv.trans_apply]
+    rw [← huniq (a' + a) (b' + b) _ ⟨colIdentityMemValuationSubring, argumentInProof_136⟩, AlgEquiv.trans_apply]
   set e : H → Φ := fun m => μ (Θ.r m) / i₂ (Θ.r m) with he
   have hi₂ : ∀ m, i₂ (Θ.r m) ≠ 0 := fun m => (map_ne_zero i₂).2 (Θ.valueNeZero_51 m)
   have he0 : ∀ m, e m ≠ 0 := fun m => div_ne_zero ((map_ne_zero μ).2 (Θ.valueNeZero_51 m)) (hi₂ m)

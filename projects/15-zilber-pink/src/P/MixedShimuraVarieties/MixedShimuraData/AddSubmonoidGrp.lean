@@ -95,9 +95,9 @@ theorem EncArrTopEncData.castGtDistinct (c : EncArrTopEncData D μ₀) (A : DimC
     ∃ γ ∈ submoduleRatFunc D Γ 𝒳, ∃ r ∈ G D ℝ 2, idealIdentity ℝ γ.1 = isUnitIffEval D s * isUnitIffEval D r ∧ logHeightLeFinrank_2 (isUnitIffEval D r) ≤ C := by
   have := h.fintype
   obtain ⟨M, M0, q⟩ := c.weierstrassPIdentity A
-  obtain ⟨F, subfieldInProof_4, ρ, e⟩ := SiegelModularVarieties.colIdentityMemValuationSubring.cardIdentityEqSingle fun p : (Fin n ⊕ 𝒳) × Fin n => p.1.elim (fun i j => BinaryPolynomialImpl D ℚ i j) (fun χ => χ.1 ᵥ* BinaryPolynomialImpl D ℚ) p.2
+  obtain ⟨F, subfieldInProof_4, ρ, e⟩ := SiegelModularVarieties.colIdentityMemValuationSubring.cardIdentityEqSingle fun p : (Fin n ⊕ 𝒳) × Fin n => p.1.elim (fun i j => weightTwoProjector D ℚ i j) (fun χ => χ.1 ᵥ* weightTwoProjector D ℚ) p.2
   obtain ⟨C, -, w⟩ := cBound_23 (continuousInProof_77.comp ((continuousAtGtDerivWeierstrass (D := D)).comp
-    ((continuous_const (y := BinaryPolynomialImpl D ℝ)).matrix_mulVec continuous_id))) (M * F)
+    ((continuous_const (y := weightTwoProjector D ℝ)).matrix_mulVec continuous_id))) (M * F)
   refine ⟨C, fun s u => ?_⟩
   have p : (0 : ℝ) < M * F := by positivity
   obtain ⟨t, t1⟩ : ∃ t : MatrixMvPolynomialCondition n ℤ, ‖((M * F : ℝ) • isAdicCompleteIdeal (zeroLocusGt t)) - s‖ ≤ M * F := ⟨fun j => ⌊s j / (M * F)⌋, (pi_norm_le_iff_of_nonneg p.le).2 fun j => by
@@ -105,10 +105,10 @@ theorem EncArrTopEncData.castGtDistinct (c : EncArrTopEncData D μ₀) (A : DimC
     have a2 := (div_lt_iff₀ p).1 (Int.lt_floor_add_one (s j / (M * F)))
     simp only [Pi.sub_apply, Pi.smul_apply, isAdicCompleteIdeal, zeroLocusGt, Rat.cast_intCast, smul_eq_mul, Real.norm_eq_abs, abs_le]
     constructor <;> nlinarith⟩
-  have e1 : zeroLocusGt (fun i => ∑ j, ρ (.inl i, j) * t j) = (F : ℚ) • BinaryPolynomialImpl D ℚ *ᵥ zeroLocusGt t := funext fun i => by
+  have e1 : zeroLocusGt (fun i => ∑ j, ρ (.inl i, j) * t j) = (F : ℚ) • weightTwoProjector D ℚ *ᵥ zeroLocusGt t := funext fun i => by
     simp [zeroLocusGt, ← e, mulVec, dotProduct, Finset.mul_sum, mul_assoc]
-  have e2 : isAdicCompleteIdeal (zeroLocusGt fun i => ∑ j, ρ (.inl i, j) * t j) = (F : ℝ) • BinaryPolynomialImpl D ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt t) := by
-    rw [e1, ← mvPolynomialEqBinaryPolynomial (R := ℝ)]; exact funext fun i => by simp [isAdicCompleteIdeal, show mvPolynomialInProof_5 ℝ (BinaryPolynomialImpl D ℚ) *ᵥ isAdicCompleteIdeal (zeroLocusGt t) = _ from mvPolynomialIdentity_34 _ _]
+  have e2 : isAdicCompleteIdeal (zeroLocusGt fun i => ∑ j, ρ (.inl i, j) * t j) = (F : ℝ) • weightTwoProjector D ℝ *ᵥ isAdicCompleteIdeal (zeroLocusGt t) := by
+    rw [e1, ← mvPolynomialEqBinaryPolynomial (R := ℝ)]; exact funext fun i => by simp [isAdicCompleteIdeal, show mvPolynomialInProof_5 ℝ (weightTwoProjector D ℚ) *ᵥ isAdicCompleteIdeal (zeroLocusGt t) = _ from mvPolynomialIdentity_34 _ _]
   have m := e2.symm ▸ (G D ℝ 2).smul_mem F (prodEqMul (isAdicCompleteIdeal (zeroLocusGt t)))
   obtain ⟨γ, g1, g2⟩ := q _ m
   refine ⟨⟨γ, g1⟩, ⟨_, Submodule.smul_mem _ _ m, g2, fun χ v => Eq.trans (congrArg eeImpl ?_) (oneIdentity_127 (M * ∑ j, ρ (.inr ⟨χ, v⟩, j) * t j))⟩,

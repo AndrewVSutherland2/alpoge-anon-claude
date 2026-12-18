@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing NumberField
 
-namespace Arithmetic.MilnorWood.GenusImpl
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms
 open Cone
 
 def ValuationSubringPolynomialCondition_3 : Prop := ∀ (K₁ K : Type) [Field K₁] [Field K] [Algebra K₁ K] (V : ValuationSubring K) (y : K)
@@ -25,8 +25,8 @@ def AlgHomFilterCondition : Prop := ∀ (L : Type) [Field L] (O : ValuationSubri
     (∀ p ∈ icc_3 g, O.valuation (D'.c p.1 p.2) < 1) → (D.map (residue O)).notInPrime
 
 def DepCardCondition : Prop := ∀ g S₀ Q co cell, 0 < g → DenMinpolyCondition g S₀ Q co cell → ∀ (L : Type) [Field L] [CharZero L],
-  (∀ C : MvPolynomialPolynomialConstBallData L g, C.IsFormImpl S₀ → (Q.IsPointInProof (C.imLmEqReLm co) ↔ C.IsAlgClosedCondition fun _ : Unit => 1) ∧
-    (∀ S : Subring L, IsUnit (small g : S) → (∀ p, C.imLmEqReLm co p ∈ S) → ∃ C₀ : MvPolynomialPolynomialConstBallData S g, C₀.IsFormImpl S₀ ∧ C₀.map S.subtype = C) ∧
+  (∀ C : MvPolynomialPolynomialConstBallData L g, C.IsNormalForm S₀ → (Q.IsPointInProof (C.imLmEqReLm co) ↔ C.IsAlgClosedCondition fun _ : Unit => 1) ∧
+    (∀ S : Subring L, IsUnit (small g : S) → (∀ p, C.imLmEqReLm co p ∈ S) → ∃ C₀ : MvPolynomialPolynomialConstBallData S g, C₀.IsNormalForm S₀ ∧ C₀.map S.subtype = C) ∧
     (Q.LowOrbitRangeActionData (C.imLmEqReLm co) → ∃ (r : ℕ) (C' : Fin r → MvPolynomialPolynomialConstBallData L g), C.CellDataCondition C')) ∧
   (∀ C C' : MvPolynomialPolynomialConstBallData L g, C.IsAdmissibleImpl → C'.IsAdmissibleImpl → C.SubMatrixLowRelEqCases → C'.SubMatrixLowRelEqCases → C.cardLeDistBound = C'.cardLeDistBound → C.imLmEqReLm co = C'.imLmEqReLm co → C = C') ∧
   ∀ (O : ValuationSubring L) (D : MvPolynomialPolynomialConstBallData L g) S, IsUnit (small g : O) → D.IsAdmissibleImpl → D.SubMatrixLowRelEqCases → D.cardLeDistBound = cell S →
@@ -49,15 +49,15 @@ def RingAutAlgebraicNumbersCondition : Prop := ∀ (F E : Type) [Field F] [Numbe
         (v a ≤ 1 ↔ b ∈ (algebraMap O' K').range) ∧ ∃ c : F, v a = v (algebraMap F E c)
 
 def CellNumberFieldCondition : Prop := ∀ g S₀ Q co cell, 0 < g → DenMinpolyCondition g S₀ Q co cell → ∀ (F : Type) [Field F] [NumberField F]
-  (C : MvPolynomialPolynomialConstBallData F g) (S : Set (FinitePlace F)), C.IsFormImpl S₀ → (∀ w ∉ S, ∃ (O : Subring F) (D : MvPolynomialPolynomialConstBallData O g) (μ : Fˣ)
+  (C : MvPolynomialPolynomialConstBallData F g) (S : Set (FinitePlace F)), C.IsNormalForm S₀ → (∀ w ∉ S, ∃ (O : Subring F) (D : MvPolynomialPolynomialConstBallData O g) (μ : Fˣ)
     (Ψ : F⸨X⸩ ≃ₐ[F] F⸨X⸩), (∀ a, a ∈ O ↔ w a ≤ 1) ∧ D.IsAdmissibleImpl ∧ D.IsAlgClosedCondition (fun _ : Unit => 1) ∧ C.subsemiringDep (D.map O.subtype) μ Ψ) →
     Q.AlgebraicNumbersFixedClassesPadic (C.imLmEqReLm co) S
 
 def TopologicalSpaceTowerConstants_8 : Prop := ∀ (n : ℕ) (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (U : SpaceMvPolynomialIsCoveringMapOnData X n)
-  (V : SpaceMvPolynomialIsCoveringMapOnData Y 1) (ι : Y → X) (A : TowerConstantsImpl X) (ψ θ : X → ℝ), U.MvPolynomialEvalCondition → V.MvPolynomialEvalCondition → ContinuousOn ι V.Ω →
+  (V : SpaceMvPolynomialIsCoveringMapOnData Y 1) (ι : Y → X) (A : CoveringTower X) (ψ θ : X → ℝ), U.MvPolynomialEvalCondition → V.MvPolynomialEvalCondition → ContinuousOn ι V.Ω →
   Set.MapsTo ι V.Ω U.Ω → (∀ i, V.MvPolynomialEvalCondition_3 fun y => U.p (ι y) i) → U.ContinuousOnClosedBallCondition ψ → U.ContinuousOnClosedBallCondition θ → U.Le 0 θ → A.PlaceIsOfFinOrderCondition U ψ →
   A.LogConditionCondition_2 U θ → V.Le (θ ∘ ι) 0 → V.Le (ψ ∘ ι) 0 ∧ V.Le 0 (ψ ∘ ι)
 
 def ArithmeticGenusCondition : Prop := CellConditionSystemCondition_4 ∧ CellSmallCondition ∧ CellConditionSystemCondition ∧ CellConditionSystemCondition_2
 
-end Arithmetic.MilnorWood.GenusImpl
+end Arithmetic.MilnorWood.PointedCurveNormalForms

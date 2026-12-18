@@ -144,7 +144,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
       (pow_pos (by linarith [hK.hLe_4]) _)
     rw [NNReal.coe_natCast] at g2
     have hLogEqBy_32 : ((K.Q ^ 24 : ℕ) : ℝ) = (K.Q : ℝ) ^ 24 := Nat.cast_pow _ _
-    have hcol : A.scalarColumnImage q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ 1 / (K.Q : ℝ) ^ 60 := hclImpl.trans hK.tr.2
+    have hcol : A.localBoxSumDefect q (((K.Q ^ 24 : ℕ) : ℝ≥0) • R.y₀) (R.Θ ω) ≤ 1 / (K.Q : ℝ) ^ 60 := hclImpl.trans hK.tr.2
     have hm0 : (0 : ℝ) ≤ m := by linarith
     have hcd : 2 * contDiffAtEqFderiv q ((m : ℝ≥0) • R.Θ ω) ((m : ℝ≥0) • R.y₀) ≤
         2 * m / (K.Q : ℝ) ^ 60 + (m : ℝ) ^ 2 * radius (R.Θ ω).shiftByNegFirstMoment ^ 2 / (K.Q : ℝ) ^ 24 := by

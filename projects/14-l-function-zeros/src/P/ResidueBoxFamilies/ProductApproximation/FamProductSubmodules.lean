@@ -10,14 +10,14 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory_3
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
 theorem famProductSubmodules {N : ℕ} {Γ : Type} [Fintype Γ] {F : Fin N → FamImpl w Γ} {S Λ e : ℝ}
-    (h : ∀ l, distLeAdd (F l) S Λ e) : distLeAdd (FamImpl.productSubmodules F) S (N * Λ) (N * e) := by
+    (h : ∀ l, distLeAdd (F l) S Λ e) : distLeAdd (FamImpl.pi F) S (N * Λ) (N * e) := by
   intro X X' hX hX' τ inlInProof_57 hτ1 hpr
   have hExpLeMul_4 : ∀ l, IsUniformLocal fun o => X o l := fun l =>
     ((iffCardSubmoduleIndep (E := fun l o => X o l)).mp hX).1 l
@@ -34,4 +34,4 @@ theorem famProductSubmodules {N : ℕ} {Γ : Type} [Fintype Γ] {F : Fin N → F
       ≤ ∑ _l : Fin N, (e + Λ * toFunToLex τ S) := Finset.sum_le_sum fun l _ => hl l
     _ = N * e + N * Λ * toFunToLex τ S := by simp; ring
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory_3
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3

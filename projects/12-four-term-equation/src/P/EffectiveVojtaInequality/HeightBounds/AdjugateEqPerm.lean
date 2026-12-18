@@ -9,7 +9,7 @@ open MvPolynomial Finset
 
 variable (S : System)
 
-def deletedCoordinateMinor {F : Type} [Field F] (v : S.σ → S.σ ⊕ S.ν → F) (I : S.σ → S.σ ⊕ S.ν) : F :=
+def adjugateEqPerm {F : Type} [Field F] (v : S.σ → S.σ ⊕ S.ν → F) (I : S.σ → S.σ ⊕ S.ν) : F :=
   (Matrix.of fun s t => v s (I t)).det
 
 theorem univEqZero_5 {F : Type} [Field F] (x : S.σ ⊕ S.ν → F)
@@ -75,44 +75,44 @@ theorem inlIdentity_81 {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ 
     (hb : S.β b = S.β (.inl s)) (hmax : ∀ l, S.β l = S.β (.inl s) → abv (x l) ≤ abv (x b))
     (hxb : x b ≠ 0) :
     ∃ t, S.β (.inl t) = S.β (.inl s) ∧
-      abv (deletedCoordinateMinor S v I) ≤ κ * abv (deletedCoordinateMinor S v (Function.update I t b)) := by
+      abv (adjugateEqPerm S v I) ≤ κ * abv (adjugateEqPerm S v (Function.update I t b)) := by
   classical
   set A : Matrix S.σ S.σ F := Matrix.of fun r t => v r (I t) with hA
-  have hc : ∀ t, Matrix.cramer A (fun r => v r b) t = deletedCoordinateMinor S v (Function.update I t b) := by
+  have hc : ∀ t, Matrix.cramer A (fun r => v r b) t = adjugateEqPerm S v (Function.update I t b) := by
     intro t
-    rw [Matrix.cramer_apply, deletedCoordinateMinor]
+    rw [Matrix.cramer_apply, adjugateEqPerm]
     congr 1
     ext r t'
     by_cases ht : t' = t
     · subst ht
       simp [Matrix.updateCol_apply]
     · simp [Matrix.updateCol_apply, hA, ht, Function.update_of_ne ht]
-  have key : deletedCoordinateMinor S v I * x b = ∑ t, (if S.β (I t) = S.β (.inl s) then x (I t) else 0) *
-      deletedCoordinateMinor S v (Function.update I t b) := by
+  have key : adjugateEqPerm S v I * x b = ∑ t, (if S.β (I t) = S.β (.inl s) then x (I t) else 0) *
+      adjugateEqPerm S v (Function.update I t b) := by
     have e := congrArg (fun y : S.σ → F =>
       ∑ r ∈ univ.filter (fun r => S.β (.inl r) = S.β (.inl s)), x (.inl r) * y r)
       (Matrix.mulVec_cramer A (fun r => v r b))
     simp only [Matrix.mulVec, dotProduct, Pi.smul_apply, smul_eq_mul, hc] at e
     have lhs : ∑ r ∈ univ.filter (fun r => S.β (.inl r) = S.β (.inl s)),
-        x (.inl r) * ∑ t, A r t * deletedCoordinateMinor S v (Function.update I t b) =
-        ∑ t, (if S.β (I t) = S.β (.inl s) then x (I t) else 0) * deletedCoordinateMinor S v (Function.update I t b) := by
+        x (.inl r) * ∑ t, A r t * adjugateEqPerm S v (Function.update I t b) =
+        ∑ t, (if S.β (I t) = S.β (.inl s) then x (I t) else 0) * adjugateEqPerm S v (Function.update I t b) := by
       simp only [Finset.mul_sum, ← mul_assoc]
       rw [Finset.sum_comm]
       refine Finset.sum_congr rfl fun t _ => ?_
       rw [← Finset.sum_mul, ← univIdentity_24 S h]
       rfl
     have rhs : ∑ r ∈ univ.filter (fun r => S.β (.inl r) = S.β (.inl s)), x (.inl r) * (A.det * v r b) =
-        deletedCoordinateMinor S v I * x b := by
+        adjugateEqPerm S v I * x b := by
       simp only [mul_left_comm _ A.det, ← Finset.mul_sum, univIdentity_24 S h, hb, if_true]
       rfl
     rw [← lhs, ← rhs]
     exact e.symm
   obtain ⟨t0, ht0Impl, hmaxt⟩ := Finset.exists_max_image (univ.filter fun t => S.β (.inl t) = S.β (.inl s))
-    (fun t => abv (deletedCoordinateMinor S v (Function.update I t b))) ⟨s, by simp⟩
+    (fun t => abv (adjugateEqPerm S v (Function.update I t b))) ⟨s, by simp⟩
   refine ⟨t0, (Finset.mem_filter.mp ht0Impl).2, ?_⟩
   have hAbvIdentity_2 : 0 < abv (x b) := abv.pos hxb
   have hsum := hκ (fun t => (if S.β (I t) = S.β (.inl s) then x (I t) else 0) *
-      deletedCoordinateMinor S v (Function.update I t b)) (abv (x b) * abv (deletedCoordinateMinor S v (Function.update I t0 b)))
+      adjugateEqPerm S v (Function.update I t b)) (abv (x b) * abv (adjugateEqPerm S v (Function.update I t0 b)))
     (by positivity) (fun t => by
       split_ifs with hCardBound_14
       · rw [map_mul]
@@ -120,16 +120,16 @@ theorem inlIdentity_81 {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ 
       · simp only [zero_mul, map_zero]
         positivity)
   rw [← key, map_mul] at hsum
-  have h2 : abv (deletedCoordinateMinor S v I) * abv (x b) ≤
-      (κ * abv (deletedCoordinateMinor S v (Function.update I t0 b))) * abv (x b) := by
-    calc _ ≤ κ * (abv (x b) * abv (deletedCoordinateMinor S v (Function.update I t0 b))) := hsum
+  have h2 : abv (adjugateEqPerm S v I) * abv (x b) ≤
+      (κ * abv (adjugateEqPerm S v (Function.update I t0 b))) * abv (x b) := by
+    calc _ ≤ κ * (abv (x b) * abv (adjugateEqPerm S v (Function.update I t0 b))) := hsum
       _ = _ := by ring
   exact le_of_mul_le_mul_right h2 hAbvIdentity_2
 
 theorem abvIdentity_2 {F : Type} [Field F] (abv : AbsoluteValue F ℝ) (v : S.σ → S.σ ⊕ S.ν → F)
-    (I : S.σ → S.σ ⊕ S.ν) (e : Equiv.Perm S.σ) : abv (deletedCoordinateMinor S v (I ∘ e)) = abv (deletedCoordinateMinor S v I) := by
-  have h : deletedCoordinateMinor S v (I ∘ e) = (Equiv.Perm.sign e : ℤ) * deletedCoordinateMinor S v I := by
-    rw [deletedCoordinateMinor, deletedCoordinateMinor, ← Matrix.det_permute']
+    (I : S.σ → S.σ ⊕ S.ν) (e : Equiv.Perm S.σ) : abv (adjugateEqPerm S v (I ∘ e)) = abv (adjugateEqPerm S v I) := by
+  have h : adjugateEqPerm S v (I ∘ e) = (Equiv.Perm.sign e : ℤ) * adjugateEqPerm S v I := by
+    rw [adjugateEqPerm, adjugateEqPerm, ← Matrix.det_permute']
     rfl
   rw [h, map_mul]
   rcases Int.units_eq_one_or (Equiv.Perm.sign e) with he | he <;> simp [he]
@@ -143,7 +143,7 @@ theorem inlLeCard_3 {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ →
     ∃ I : S.σ → S.σ ⊕ S.ν, (∀ t, S.β (I t) = S.β (.inl t)) ∧
       (∀ s, lead (S.β (.inl s)) = s → I s = b (S.β (.inl s))) ∧
       ∀ J : S.σ → S.σ ⊕ S.ν, (∀ t, S.β (J t) = S.β (.inl t)) →
-        abv (deletedCoordinateMinor S v J) ≤ κ ^ Fintype.card S.σ * abv (deletedCoordinateMinor S v I) := by
+        abv (adjugateEqPerm S v J) ≤ κ ^ Fintype.card S.σ * abv (adjugateEqPerm S v I) := by
   classical
   set good : Finset (S.σ → S.σ ⊕ S.ν) := univ.filter fun I => (∀ t, S.β (I t) = S.β (.inl t)) ∧
     ∀ s, lead (S.β (.inl s)) = s → I s = b (S.β (.inl s)) with hgood
@@ -154,14 +154,14 @@ theorem inlLeCard_3 {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ →
     split_ifs
     · exact hb t
     · rfl
-  obtain ⟨I, hCircleIntegrableEqCongrCodiscrete, hIsMaximalEqIdeal_2⟩ := Finset.exists_max_image good (fun I => abv (deletedCoordinateMinor S v I)) hNeInProof
+  obtain ⟨I, hCircleIntegrableEqCongrCodiscrete, hIsMaximalEqIdeal_2⟩ := Finset.exists_max_image good (fun I => abv (adjugateEqPerm S v I)) hNeInProof
   have hAbv := hCircleIntegrableEqCongrCodiscrete
   simp only [hgood, Finset.mem_filter, Finset.mem_univ, true_and] at hAbv
   refine ⟨I, hAbv.1, hAbv.2, ?_⟩
   set supportLeLog : (S.σ → S.σ ⊕ S.ν) → Finset S.σ := fun J =>
     univ.filter fun r => lead (S.β (.inl r)) = r ∧ J r ≠ b (S.β (.inl r)) with hUnivGtGood
-  have hM0Impl : 0 ≤ abv (deletedCoordinateMinor S v I) := abv.nonneg _
-  have valuationConditionAlgebraMap : ∀ J, (∀ t, S.β (J t) = S.β (.inl t)) → supportLeLog J = ∅ → abv (deletedCoordinateMinor S v J) ≤ abv (deletedCoordinateMinor S v I) := by
+  have hM0Impl : 0 ≤ abv (adjugateEqPerm S v I) := abv.nonneg _
+  have valuationConditionAlgebraMap : ∀ J, (∀ t, S.β (J t) = S.β (.inl t)) → supportLeLog J = ∅ → abv (adjugateEqPerm S v J) ≤ abv (adjugateEqPerm S v I) := by
     intro J hJImpl hJb
     apply hIsMaximalEqIdeal_2
     simp only [hgood, Finset.mem_filter, Finset.mem_univ, true_and]
@@ -171,7 +171,7 @@ theorem inlLeCard_3 {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ →
     rw [hJb] at hmem
     simp at hmem
   have step : ∀ n : ℕ, ∀ J, (∀ t, S.β (J t) = S.β (.inl t)) → (supportLeLog J).card ≤ n →
-      abv (deletedCoordinateMinor S v J) ≤ κ ^ n * abv (deletedCoordinateMinor S v I) := by
+      abv (adjugateEqPerm S v J) ≤ κ ^ n * abv (adjugateEqPerm S v I) := by
     intro n
     induction n with
     | zero =>
@@ -180,8 +180,8 @@ theorem inlLeCard_3 {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ →
     | succ n ih =>
       intro J hJImpl hc
       by_cases hJb : supportLeLog J = ∅
-      · calc abv (deletedCoordinateMinor S v J) ≤ abv (deletedCoordinateMinor S v I) := valuationConditionAlgebraMap J hJImpl hJb
-          _ ≤ κ ^ (n + 1) * abv (deletedCoordinateMinor S v I) := le_mul_of_one_le_left hM0Impl (one_le_pow₀ hOneStrictBound_3)
+      · calc abv (adjugateEqPerm S v J) ≤ abv (adjugateEqPerm S v I) := valuationConditionAlgebraMap J hJImpl hJb
+          _ ≤ κ ^ (n + 1) * abv (adjugateEqPerm S v I) := le_mul_of_one_le_left hM0Impl (one_le_pow₀ hOneStrictBound_3)
       obtain ⟨s, hs⟩ := Finset.nonempty_iff_ne_empty.mpr hJb
       have hs' : lead (S.β (.inl s)) = s ∧ J s ≠ b (S.β (.inl s)) := by simpa [hUnivGtGood] using hs
       obtain ⟨t, ht, hle⟩ := inlIdentity_81 S h abv κ hκ hJImpl s (hb s) (hmax s) (hxb s)
@@ -218,9 +218,9 @@ theorem inlLeCard_3 {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ →
         omega
       have h2 := ih J' hInlIdentity_19 hc'
       rw [hJ', abvIdentity_2 S] at h2
-      calc abv (deletedCoordinateMinor S v J) ≤ κ * abv (deletedCoordinateMinor S v (Function.update J t (b (S.β (.inl s))))) := hle
-        _ ≤ κ * (κ ^ n * abv (deletedCoordinateMinor S v I)) := mul_le_mul_of_nonneg_left h2 (by linarith)
-        _ = κ ^ (n + 1) * abv (deletedCoordinateMinor S v I) := by ring
+      calc abv (adjugateEqPerm S v J) ≤ κ * abv (adjugateEqPerm S v (Function.update J t (b (S.β (.inl s))))) := hle
+        _ ≤ κ * (κ ^ n * abv (adjugateEqPerm S v I)) := mul_le_mul_of_nonneg_left h2 (by linarith)
+        _ = κ ^ (n + 1) * abv (adjugateEqPerm S v I) := by ring
   intro J hJImpl
   exact step _ J hJImpl (Finset.card_le_univ _)
 

@@ -101,7 +101,7 @@ theorem StdIsUnitSepData.existsMulIffSubmoduleMatrix (ht : t ∈ T H ⊤) (r : �
     obtain ⟨z, z1Impl, z2Impl⟩ := Decompositions.mulIdentity_81 q1Impl v1
     obtain ⟨b, w, b1Impl, -⟩ := mul_mem (topLeSubmonoid ht') s1
     obtain ⟨b', w', b2Impl, -⟩ := mul_mem s1 (topLeSubmonoid ht)
-    have f := δ.statement_eq_proof_type (γ.submoduleBound_2 b).1 (by simpa only [map_zero] using b1Impl.aevalIff_3 0) b' b2Impl (mul_mem a2 y1Impl) (mul_mem z1Impl v2) (by
+    have f := δ.eq_of_unipotent_mul_eq_mul_unipotent (γ.submoduleBound_2 b).1 (by simpa only [map_zero] using b1Impl.aevalIff_3 0) b' b2Impl (mul_mem a2 y1Impl) (mul_mem z1Impl v2) (by
       rw [mul_assoc a', ← mul_assoc y, ← y2, ← mul_one (t' * (u * a) * s), ← v3, ← mul_assoc _ v, ← mul_assoc t', mul_assoc (t' * u), mul_assoc (t' * u), ← e,
         ← mul_one z, ← q3Impl, ← mul_assoc z, ← z2Impl]
       simp only [mul_assoc, ← mul_assoc a', ← mul_assoc t q, a3, q2Impl, one_mul])
@@ -194,6 +194,6 @@ theorem oneLtValuation (elimBound : PadicFrobenius.SubringCountableCondition) (r
   have y2 := (x2Impl.mul v1).mul (mapMatrixInProof_4 τ.toRingHom (x2Impl.fderivIdentity powBoundInProof_2))
   rw [mul_assoc h, ← mul_assoc ϱ, r2, one_mul, mul_assoc, show ϱ.map τ = τ.toRingHom.mapMatrix ϱ from rfl, ← map_mul, ← mul_assoc ϱ, r2, one_mul] at y2
   rw [inv_eq_left_inv a3]
-  exact ⟨y1Impl, fun a b => let ⟨i, q, _⟩ := y2.ex γ.toTwoFamGenSymData y1Impl a; ⟨i, y2.scalarColumnImage b q⟩⟩
+  exact ⟨y1Impl, fun a b => let ⟨i, q, _⟩ := y2.ex γ.toTwoFamGenSymData y1Impl a; ⟨i, y2.apply_eq_zero_of_ne b q⟩⟩
 
 end PureShimura.ChevalleyGroups

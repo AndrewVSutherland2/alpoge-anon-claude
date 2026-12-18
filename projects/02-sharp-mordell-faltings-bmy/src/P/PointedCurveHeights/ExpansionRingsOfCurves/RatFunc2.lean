@@ -40,7 +40,7 @@ theorem fMembership_59 [PerfectField F] (hO : SubringIsDedekindDomainCondition) 
   have hoverImpl : Over F W := fun c => hW' (Subalgebra.algebraMap_mem _ c)
   exact hf W hoverImpl ⟨u, (hW W hoverImpl).1 hW', hu⟩
 
-theorem isDedekindDomainNeIsIntegral [PerfectField F] (b : IndependentGeneratorDimensionData) (monicInProof_37 : PerfectFieldTranscendentalCondition) (logHeightInProof_9 : IsFunctionFieldImpl F K)
+theorem genusZero_regularOff_equiv_polynomial [PerfectField F] (b : IndependentGeneratorDimensionData) (monicInProof_37 : PerfectFieldTranscendentalCondition) (logHeightInProof_9 : IsFunctionFieldImpl F K)
     {g : ℕ} (hg : AlgebraMapRangeCondition F K g) (j : K →ₐ[F] F⸨X⸩) (hj : ∃ t, (j t).order = 1) {u : K}
     (hu : F⟮u⟯ = ⊤) (ho : (j u).order < 0) : AlgebraMapRangeCondition F K 0 ∧
       ∃ e : F[X] ≃ₐ[F] regularOff j, ∀ p, (e p : F⸨X⸩) = j (aeval u p) := by
@@ -138,13 +138,13 @@ theorem wordsKey : GenusConditionCondition_23 := by
         AlgebraMapRangeCondition F P.C.field 0 ∧ f.Separable ∧ f.natDegree = P.degree := by
       rintro u f ⟨hu, tendstoAtTop_26, -, hf⟩
       have ho : (j u).order < 0 := lt_of_not_ge fun h => tendstoAtTop_26 ((hj.2 u).1 h)
-      obtain ⟨h0, e, he⟩ := wordsKey.isDedekindDomainNeIsIntegral b monicInProof_37 logHeightInProof_9 hgen j hj.1 hu ho
+      obtain ⟨h0, e, he⟩ := wordsKey.genusZero_regularOff_equiv_polynomial b monicInProof_37 logHeightInProof_9 hgen j hj.1 hu ho
       exact ⟨h0, wordsKey.separableIdentity_2 hPW P j hj u e he f hf⟩
     refine ⟨⟨fun hg => ?_, fun ⟨u, f, h⟩ => wordsKey.andEq hgen (key u f h).1⟩,
       fun u f h => (key u f h).2⟩
     rw [hg] at hgen
     obtain ⟨⟨u, hu, ho⟩, -⟩ := (monicInProof_37 F P.C.field).2 j hgen hj.1
-    obtain ⟨-, e, he⟩ := wordsKey.isDedekindDomainNeIsIntegral b monicInProof_37 logHeightInProof_9 hgen j hj.1 hu ho
+    obtain ⟨-, e, he⟩ := wordsKey.genusZero_regularOff_equiv_polynomial b monicInProof_37 logHeightInProof_9 hgen j hj.1 hu ho
     obtain ⟨-, I, hI, hI0, -, -⟩ := hPW F P j hj
     let J : Ideal (Polynomial F) := I.comap e
     have hJ0Impl : J ≠ ⊥ := by
@@ -182,7 +182,7 @@ theorem wordsKey : GenusConditionCondition_23 := by
         HahnSeries.order_one, hRatFuncEqHahnSeries, HahnSeries.order_single one_ne_zero] at h1
       omega
     have hu : IntermediateField.adjoin F {u} = ⊤ := wordsKey.ratFuncEqTop_2 e
-    obtain ⟨-, ψ, hψ⟩ := wordsKey.isDedekindDomainNeIsIntegral b monicInProof_37 logHeightInProof_9 hgen j hj1 hu ho
+    obtain ⟨-, ψ, hψ⟩ := wordsKey.genusZero_regularOff_equiv_polynomial b monicInProof_37 logHeightInProof_9 hgen j hj1 hu ho
     let I : Ideal (regularOff j) := (Ideal.span {f}).comap ψ.symm
     have hrf : (Ideal.span {f}).IsRadical := fun y hy => by
       obtain ⟨n, hn⟩ := Ideal.mem_radical_iff.mp hy

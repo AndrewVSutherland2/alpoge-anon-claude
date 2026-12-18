@@ -19,8 +19,8 @@ theorem SubMonoMonotoneShiftData.submoduleSystemSub_9 {τ : PreorderMonotoneMono
   have hO (φ : ℝ) : R.isomRelIdentity.finRelDistinct.subInProof_45 φ Unit = R.idealMvPowerSeries φ := by rw [R.negNegEq, SubmoduleSystem.Sub.nIdentity]
   have hatom : (fun p : T × ℝ => R.U p.1 ⊔ R.isomRelIdentity.finRelDistinct.subInProof_45 p.2 Unit) = R.isomRelIdentity.U :=
     funext fun p => by rw [hO]; rfl
-  have hgen : R.isomRelIdentity.finRelDistinct.GeneralPositionImpl fun p : T × ℝ => R.U p.1 ⊔ R.isomRelIdentity.finRelDistinct.subInProof_45 p.2 Unit :=
-    (congrArg (R.isomRelIdentity.finRelDistinct.GeneralPositionImpl (A := T × ℝ)) hatom).mpr R.isomRelIdentity.gen
+  have hgen : R.isomRelIdentity.finRelDistinct.DenselyGenerates fun p : T × ℝ => R.U p.1 ⊔ R.isomRelIdentity.finRelDistinct.subInProof_45 p.2 Unit :=
+    (congrArg (R.isomRelIdentity.finRelDistinct.DenselyGenerates (A := T × ℝ)) hatom).mpr R.isomRelIdentity.gen
   exact ⟨{
     N := R.isomRelIdentity.finRelDistinct
     powDvdIdeal := R.powDvdIdeal

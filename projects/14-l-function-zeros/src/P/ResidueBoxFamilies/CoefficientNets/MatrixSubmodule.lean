@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.CoefficientNets.ExistsSubmoduleNeZero
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.RationalPointApproximation.FamilyOperations.PointsHy
 public import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixDerivationCondition
@@ -164,7 +164,7 @@ theorem matrixSubmodule_12 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
         (FamilyOperations.distDistBound (5 * ((0 : ℕ) : ℝ≥0)) id (mulNotMemNonunits ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18 ϖ R)) o ∧
     ∀ ζ : ∀ α : matrixInProof_2 κ 0, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl hMap α),
       Le (zMod_15 (𝓔 := ({0} : Finset (matrixInProof_2 κ 0 → ℤ))) (N₁ := N₁)) (mulNotMemNonunits (w := w) ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18 ϖ R)
-        (FamImpl.smul (5 * ((0 : ℕ) : ℝ≥0)) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) o := by
+        (FamImpl.smul (5 * ((0 : ℕ) : ℝ≥0)) (FamImpl.pi fun α => (ζ α).toFamImpl)) o := by
   have hp : (0 : ℝ) ≤ 1 / (ϖ : ℝ) := by positivity
   have hPowIdentity_349 : (66 : ℝ) / ϖ = 66 * (1 / ϖ) := by ring
   have hMulIdentity_263 : (1000 : ℝ) / ϖ = 1000 * (1 / ϖ) := by ring
@@ -182,7 +182,7 @@ theorem matrixSubmodule_12 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
     rw [hPowIdentity_349] at h1 h2
     rw [hMulIdentity_263] at ho
     linarith
-  · have hy : ∀ Z, (FamImpl.smul (5 * ((0 : ℕ) : ℝ≥0)) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)).Y Z = 0 := fun Z => by
+  · have hy : ∀ Z, (FamImpl.smul (5 * ((0 : ℕ) : ℝ≥0)) (FamImpl.pi fun α => (ζ α).toFamImpl)).Y Z = 0 := fun Z => by
       show (5 * ((0 : ℕ) : ℝ≥0)) • _ = 0
       rw [h5, RadialMetricAction.valueEqZero_3]
     rw [hy, boxEqTop, boxEqTop]

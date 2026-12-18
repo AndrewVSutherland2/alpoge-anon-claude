@@ -11,18 +11,18 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
 
-theorem toRingHomEqFinrank {submoduleSubfield_4 ofApplyExtIffEq pAImpl pB Φ₁ Φ₂ : w.W.M.F} {R B B₁ δ E submoduleInProof_120 UniformBoundsImpl : ℝ} (ν : w.CharZeroInjectiveCondition)
-    (hA : w.IsRat submoduleSubfield_4 R B) (hB : w.IsRat ofApplyExtIffEq R B) (hSuppLogBound : w.suppLog ν submoduleSubfield_4 ≤ submoduleInProof_120) (hPolynomialIdentity_2 : w.suppLog ν ofApplyExtIffEq ≤ UniformBoundsImpl)
+theorem toRingHomEqFinrank {submoduleSubfield_4 ofApplyExtIffEq pAImpl pB Φ₁ Φ₂ : w.W.M.F} {R B B₁ δ E submoduleInProof_120 argumentInProof_165 : ℝ} (ν : w.CharZeroInjectiveCondition)
+    (hA : w.IsRat submoduleSubfield_4 R B) (hB : w.IsRat ofApplyExtIffEq R B) (hSuppLogBound : w.suppLog ν submoduleSubfield_4 ≤ submoduleInProof_120) (hPolynomialIdentity_2 : w.suppLog ν ofApplyExtIffEq ≤ argumentInProof_165)
     (hdA : dist submoduleSubfield_4 pAImpl ≤ E) (hdB : dist ofApplyExtIffEq pB ≤ E) (hValueEqZero_47 : Φ₁.firstMoment = 0) (hValueEqZero_48 : Φ₂.firstMoment = 0)
     (hΦ₁ : w.IsHomogeneousSubalgebraCondition Φ₁ R B₁ δ) (hΦ₂ : w.IsHomogeneousSubalgebraCondition Φ₂ R B₁ δ) (hR : 1 ≤ R) (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
     ∃ y : w.W.M.F, w.IsRat y (22 * R + 56) (2 * B + 2 * B₁ + 100 * w.algebraMapInProof * R * Real.log (100 * R / δ)) ∧
       dist y ((pAImpl ⊞₂ (pB ⊞₂ Φ₁)) ⊞₂ Φ₂) ≤ 2 * E + 30 * δ ∧
-      w.suppLog ν y ≤ submoduleInProof_120 + UniformBoundsImpl + 2 * B₁ - boundedDegreeMembership ν Φ₁ - boundedDegreeMembership ν Φ₂ + 100 * w.algebraMapInProof * R * Real.log (100 * R / δ) +
+      w.suppLog ν y ≤ submoduleInProof_120 + argumentInProof_165 + 2 * B₁ - boundedDegreeMembership ν Φ₁ - boundedDegreeMembership ν Φ₂ + 100 * w.algebraMapInProof * R * Real.log (100 * R / δ) +
         30 * δ * w.suppLog_2 ν := by
   obtain ⟨v₁, hv₁, hSmoothPullbackTripleEqBy_2, hDistTriangle_2⟩ :=
     isRatLeSuppLog w (S := R + R + 4) (E := δ + 8 * δ) hB hValueEqZero_47 hΦ₁ hδ hδ1 hR hR rfl rfl
@@ -61,11 +61,11 @@ theorem toRingHomEqFinrank {submoduleSubfield_4 ofApplyExtIffEq pAImpl pB Φ₁ 
     have e₆ := dist_triangle y (v₂ ⊞₂ Φ₂) ((pAImpl ⊞₂ (pB ⊞₂ Φ₁)) ⊞₂ Φ₂)
     simp only [dist_self, add_zero] at e₁ e₅
     linarith
-  · have hT : 0 ≤ δ * w.suppLog_2 ν := mul_nonneg hδ.le (ZeroFreeHalfPlane.Field.QuantitativeImpl.valueNonneg_25 ν)
+  · have hT : 0 ≤ δ * w.suppLog_2 ν := mul_nonneg hδ.le (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.valueNonneg_25 ν)
     have hd₁ : w.suppLog ν v₁ = w.heightImpl v₁ - boundedDegreeMembership ν v₁ := rfl
     have k₁ := hDistTriangle_2 ν
     have k₂ := hDistTriangle ν
     have k₃ := hDy ν
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.MetricSpaceCountablePolynomialDep
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MetricSpaceCountablePolynomialDep

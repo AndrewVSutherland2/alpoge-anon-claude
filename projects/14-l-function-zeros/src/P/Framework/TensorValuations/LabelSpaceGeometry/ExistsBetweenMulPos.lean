@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.LabelSpaceGeometry.FlatAndLiouvilleCertificate
-public import P.Framework.TensorValuations.LabelSpaceGeometry.EvalLePow
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapIdentity31
 
 @[expose] public section
 
@@ -11,18 +11,18 @@ namespace ArithmeticProofFramework.AddSmulMemDistAddLeftTheory
 
 variable {P : Type} (G : TensorValuation P) (ι : EuclideanPlane → P) (c : EuclideanPlane)
 
-noncomputable def comapSubmodule_5 : TensorValuation EuclideanPlane := G.comapSubmodule fun p => ι (c + p)
+noncomputable def comapSubmodule_5 : TensorValuation EuclideanPlane := G.comap fun p => ι (c + p)
 
 noncomputable def existsBetweenMulPos (s : ℝ) : TensorValuation EuclideanPlane :=
-  ((comapSubmodule_5 G ι c).comapSubmodule fun p => s • p).evalIff |s|⁻¹ (inv_nonneg.2 (abs_nonneg s))
+  ((comapSubmodule_5 G ι c).comap fun p => s • p).evalIff |s|⁻¹ (inv_nonneg.2 (abs_nonneg s))
 
-theorem comapSubmoduleIdentity_87 {s : ℝ} (hs : 0 < s) (x : LabelledTensor EuclideanPlane) :
+theorem comapIdentity_87 {s : ℝ} (hs : 0 < s) (x : LabelledTensor EuclideanPlane) :
     (existsBetweenMulPos G ι c s).val x = s⁻¹ * (comapSubmodule_5 G ι c).val (labelledTensor x.T fun v => s • x.y v) := by
   rw [existsBetweenMulPos, TensorValuation.evalIffEqMul_2, abs_of_pos hs]; rfl
 
 theorem polynomialEqMul_2 {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (x : LabelledTensor EuclideanPlane) :
     (existsBetweenMulPos G ι c s).val (labelledTensor x.T fun v => t • x.y v) = t * (existsBetweenMulPos G ι c (s * t)).val x := by
-  simp only [comapSubmoduleIdentity_87 G ι c hs, comapSubmoduleIdentity_87 G ι c (mul_pos hs ht), mul_smul]
+  simp only [comapIdentity_87 G ι c hs, comapIdentity_87 G ι c (mul_pos hs ht), mul_smul]
   field_simp
 
 variable {ι c} {H : Set EuclideanPlane}
@@ -46,7 +46,7 @@ theorem comapSubmoduleBound_10 (hH : Convex ℝ H) (hc : c ∈ H) (hι : ∀ p �
   rw [G.const x.T (fun v => ι (c + (0 : ℝ) • x.y v)) fun _ _ => by simp, mul_zero,
     zero_add] at h
   simp only [one_smul] at h
-  rw [comapSubmoduleIdentity_87 G ι c hr.1, inv_mul_le_iff₀ hr.1]
+  rw [comapIdentity_87 G ι c hr.1, inv_mul_le_iff₀ hr.1]
   exact h
 
 theorem tendstoGt_33 (hH : Convex ℝ H) (hc : H ∈ 𝓝 c)
@@ -58,7 +58,7 @@ theorem tendstoGt_33 (hH : Convex ℝ H) (hc : H ∈ 𝓝 c)
     have := comapSubmoduleBound_10 G hH (mem_of_mem_nhds hc) hι (labelledTensor x.T fun v => t • x.y v) (hsub ht)
       (r := s / t) ⟨div_pos hs.1 ht.1, (div_le_one ht.1).2 hst⟩
     rw [polynomialEqMul_2 G ι c (div_pos hs.1 ht.1) ht.1, div_mul_cancel₀ _ ht.1.ne'] at this
-    simp only [comapSubmoduleIdentity_87 G ι c ht.1, le_inv_mul_iff₀ ht.1]
+    simp only [comapIdentity_87 G ι c ht.1, le_inv_mul_iff₀ ht.1]
     exact this
   exact ⟨_, mono.tendsto_nhdsWithin_Ioo_right (Set.nonempty_Ioo.2 hu)
     ⟨0, by rintro _ ⟨s, -, rfl⟩; exact (existsBetweenMulPos G ι c s).valueNonneg_3 x⟩⟩
@@ -68,7 +68,7 @@ theorem distIdentity_142 (hc : H ∈ 𝓝 c) (hι : ∀ p ∈ H, ∀ q ∈ H, G.
     ∀ᶠ s : ℝ in 𝓝[>] 0, (existsBetweenMulPos G ι c s).d p q = dist p q := by
   filter_upwards [yMembership_5 hc p, yMembership_5 hc q, self_mem_nhdsWithin]
     with s hp hq (hs : 0 < s)
-  simp only [existsBetweenMulPos, TensorValuation.evalIffEqMul, comapSubmodule_5, TensorValuation.comapSubmoduleIdentity_4, hι _ hp _ hq, dist_add_left, dist_smul₀,
+  simp only [existsBetweenMulPos, TensorValuation.evalIffEqMul, comapSubmodule_5, TensorValuation.comapIdentity_4, hι _ hp _ hq, dist_add_left, dist_smul₀,
     Real.norm_eq_abs, abs_of_pos hs, inv_mul_cancel_left₀ hs.ne']
 
 theorem eqOrLtZeroMul (F : Flat)
@@ -96,7 +96,7 @@ theorem comapSubmoduleBound_5 (hH : Convex ℝ H) (hc : H ∈ 𝓝 c)
     (tendsto_const_nhds.congr' ((distIdentity_142 G hc hι p q).mono fun _ h => h.symm))
   refine ⟨⟨F, hDistIdentity⟩, eqOrLtZeroMul G ⟨F, hDistIdentity⟩ hf,
     fun O hO => hF O (.of_forall fun s =>
-      TensorValuation.distLeAdd.evalIff (TensorValuation.distLeAdd.comapSubmodule (TensorValuation.distLeAdd.comapSubmodule hO _) _) _ _),
+      TensorValuation.distLeAdd.evalIff (TensorValuation.distLeAdd.comap (TensorValuation.distLeAdd.comap hO _) _) _ _),
     fun x hx => le_of_tendsto (hf x) ?_⟩
   filter_upwards [Ioc_mem_nhdsGT one_pos] with r hr
   exact comapSubmoduleBound_10 G hH (mem_of_mem_nhds hc) hι x hx hr

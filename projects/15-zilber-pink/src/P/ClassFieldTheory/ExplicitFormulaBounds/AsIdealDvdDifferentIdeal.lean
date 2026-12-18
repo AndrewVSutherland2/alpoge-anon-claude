@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.IdealLSeries.LogBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -17,7 +17,7 @@ theorem heightOneSpectrumLeFinrank (F : Type) [Field F] [NumberField F] (x : ℝ
   classical
   have hfin : {w : HeightOneSpectrum (𝓞 F) | (Ideal.absNorm w.asIdeal : ℝ) ≤ x ∧
       ¬ (Ideal.absNorm w.asIdeal).Prime}.Finite :=
-    (DeductionImpl.InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := F) ⌊x⌋₊).subset (by
+    (ClassFieldTheory.InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := F) ⌊x⌋₊).subset (by
       intro w hw
       obtain ⟨h1, _⟩ := hw
       exact Nat.le_floor h1)
@@ -27,7 +27,7 @@ theorem heightOneSpectrumLeFinrank (F : Type) [Field F] [NumberField F] (x : ℝ
     intro w hw
     rw [Set.Finite.mem_toFinset] at hw
     obtain ⟨hwx, hwp⟩ := hw
-    obtain ⟨p, f, hp, hf, hN⟩ := DeductionImpl.InfinitePlaceIsDedekindDomainTheory.primeEqPow w
+    obtain ⟨p, f, hp, hf, hN⟩ := ClassFieldTheory.InfinitePlaceIsDedekindDomainTheory.primeEqPow w
     rw [hN, hp.pow_minFac hf.ne']
     have hf2 : 2 ≤ f := by
       by_contra hcon
@@ -54,11 +54,11 @@ theorem heightOneSpectrumLeFinrank (F : Type) [Field F] [NumberField F] (x : ℝ
       intro v hvImpl
       rw [← (Finset.mem_filter.1 hvImpl).2]
       exact Nat.minFac_dvd _
-    have hsum := DeductionImpl.InfinitePlaceIsDedekindDomainTheory.logBound_32 p hp _ hdvd
+    have hsum := ClassFieldTheory.InfinitePlaceIsDedekindDomainTheory.logBound_32 p hp _ hdvd
     have hlowImpl : ∀ v ∈ hfin.toFinset.filter (fun w => (Ideal.absNorm w.asIdeal).minFac = p),
         Real.log p ≤ Real.log (Ideal.absNorm v.asIdeal) := by
       intro v hvImpl
-      obtain ⟨q, f, hq, hf, hN⟩ := DeductionImpl.InfinitePlaceIsDedekindDomainTheory.primeEqPow v
+      obtain ⟨q, f, hq, hf, hN⟩ := ClassFieldTheory.InfinitePlaceIsDedekindDomainTheory.primeEqPow v
       have hNeInProof : Ideal.absNorm v.asIdeal ≠ 0 := by
         rw [hN]
         exact pow_ne_zero _ hq.ne_zero
@@ -107,7 +107,7 @@ theorem heightOneSpectrumBound_3 (F : Type) [Field F] [NumberField F] :
     rw [← absNorm_differentIdeal F (𝓞 F)]
     exact map_dvd Ideal.absNorm hw
   have hfin : {w : HeightOneSpectrum (𝓞 F) | w.asIdeal ∣ differentIdeal ℤ (𝓞 F)}.Finite :=
-    (DeductionImpl.InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := F) (discr F).natAbs).subset (fun w hw =>
+    (ClassFieldTheory.InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := F) (discr F).natAbs).subset (fun w hw =>
       Nat.le_of_dvd (Nat.pos_of_ne_zero hD0) (hsub w hw))
   rw [Set.ncard_eq_toFinset_card _ hfin]
   have hmem : ∀ w ∈ hfin.toFinset, w.asIdeal ∣ differentIdeal ℤ (𝓞 F) := fun w hw => by
@@ -124,7 +124,7 @@ theorem heightOneSpectrumBound_3 (F : Type) [Field F] [NumberField F] :
   have h2 : 2 ^ hfin.toFinset.card ≤ ∏ w ∈ hfin.toFinset, Ideal.absNorm w.asIdeal := by
     apply Finset.pow_card_le_prod
     intro w _
-    obtain ⟨p, f, hp, hf, hN⟩ := DeductionImpl.InfinitePlaceIsDedekindDomainTheory.primeEqPow w
+    obtain ⟨p, f, hp, hf, hN⟩ := ClassFieldTheory.InfinitePlaceIsDedekindDomainTheory.primeEqPow w
     rw [hN]
     calc 2 ≤ p := hp.two_le
       _ = p ^ 1 := (pow_one p).symm
@@ -155,4 +155,4 @@ theorem asIdealDvdDifferentIdeal_2 {F L : Type} [Field F] [NumberField F] [Field
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

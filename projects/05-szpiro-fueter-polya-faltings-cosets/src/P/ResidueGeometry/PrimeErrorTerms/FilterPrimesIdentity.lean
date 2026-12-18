@@ -59,7 +59,7 @@ theorem filterPrimesIdentity_2 {A : ArithmeticGaussianGeometry} (d : ArakelovDeg
     κ := (1 - θ ^ 2) / 2
     κ₁ := 1 - θ
     hValuePos_7 := by nlinarith
-    mvPolynomialIff := fun i => zilberPinkHeightsIdentity (R.J i) (Λ (R.J i))
+    mvPolynomialIff := fun i => windowSecondMoment (R.J i) (Λ (R.J i))
     naturalInProof_20 := fun i => subringMembership_3 (R.J i) (Λ (R.J i))
     hTendstoGtLam := hκ.comp R.tendstoFilter
     hTendstoGtLam_2 := hκ₁.comp R.tendstoFilter

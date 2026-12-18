@@ -16,7 +16,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -102,7 +102,7 @@ theorem existsSubmoduleZMod_7 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP :
       simp only [ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard, ZeroFreeHalfPlane.Cone.lNeCard, ZeroFreeHalfPlane.spanIdentity_10]
       congr 1
       funext i
-      simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos h7]
+      simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos h7]
     have hL : ∀ l : Fin (r + 1), Loc (pairVariables T fun o (x : {x : Fin (r + 1) × ν // x.1 < l}) => X x o) :=
       fun l => hU.1.comp (fun z : (Fin (r + 1) × ν → expIdentity w.D q₁) × Θ =>
         (z.2, fun x : {x : Fin (r + 1) × ν // x.1 < l} => z.1 x.1))

@@ -9,7 +9,7 @@ import P.ClassFieldTheory.LSeriesContinuation.IntegrableEqFinrank
 import P.ClassFieldTheory.LSeriesContinuation.ExpPos2
 import P.ClassFieldTheory.LSeriesContinuation.SubEqLogSpace
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -274,4 +274,4 @@ theorem mellinConvergentEqFinrank (S : FractionalIdeal (𝓞 K)⁰ K) (hS : S �
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

@@ -96,7 +96,7 @@ theorem cardIdentityIdentity_15 {D : Dt} {Λ : Subgroup (memPts D.n)} (auImpl : 
   have := SymplecticEmbeddingZilberPink.ToROfAssociativeAlgebraTheory.ofRealIdentity_11 (auImpl _ (inv_mem l)) b
   rwa [← TorCondition.arithmeticActionIdentity, inv_mul_cancel, o] at this
 
-theorem pullIdentity (f : SiegelOptimalBounds.subgroupRingAut) (l1 : SiegelModularVarieties.coefficientNormImpl) (logLeMul : SiegelModularVarieties.ModelSequenceOfBlowupsCondition) (fkImpl : SiegelModularVarieties.IsCompactRelBoundCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (pts : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (mulIdentity_75 : SymplecticEmbeddingZilberPink.UniformBoundsIsTranscendenceBasis) : CharZeroIsAlgClosedCondition_3 := by
+theorem pullIdentity (f : SiegelOptimalBounds.subgroupRingAut) (l1 : SiegelModularVarieties.ComplexStructureFacts) (logLeMul : SiegelModularVarieties.ModelSequenceOfBlowupsCondition) (fkImpl : SiegelModularVarieties.IsCompactRelBoundCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (pts : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (mulIdentity_75 : SymplecticEmbeddingZilberPink.UniformBoundsIsTranscendenceBasis) : CharZeroIsAlgClosedCondition_3 := by
   intro D g m c τ M Λ a w F natDegreeEqQ L lam measureInProof_2 wl mulIdentity_9 off mvPolynomialLeFinrank
   have l2Impl := f.coeffX
   have minpolyIdentity := f.coeffX_7 g M _ L.1

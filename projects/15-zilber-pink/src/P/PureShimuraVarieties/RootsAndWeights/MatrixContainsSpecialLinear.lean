@@ -16,7 +16,7 @@ variable {D : Dt} {J : MatrixMvPolynomialCondition D.n ℝ} {E : dualNumber} {ι
   {z : FlipCondition m ℝ} {n : valuationSubringArithmeticAction → ℤ} {K : SchemeBranchSmoothCurveIntegralData E} {γ : Matrix (Fin m) ι ℂ} {α δ : ℂ} {X : valuationSubringArithmeticAction → PrimrecConstCondition ι} {c : FlipCondition m ℂ}
 
 attribute [local instance 100] LieRing.ofAssociativeRing
-theorem subringEqValuationSubring {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ} (P : Lie.IntermediateFieldMatrixSubmoduleData D.L J E A ⊤) {ϖ s col} (hJImpl : J ∈ D.X) (cm : Lie.FiniteDimensionalStarCondition E) (primeInProof : P.FullImpl)
+theorem subringEqValuationSubring {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ} (P : Lie.IntermediateFieldMatrixSubmoduleData D.L J E A ⊤) {ϖ s col} (hJImpl : J ∈ D.X) (cm : Lie.FiniteDimensionalStarCondition E) (primeInProof : P.ConjugatesCommute)
     (w : submoduleInProof_90 A ϖ s col) : ∃ ρ, subringInProof_27 D J E (fun p : s => ∏ i, (-P.c i)⁻¹ ^ p.1 i) (fun σ p => p.1 ⬝ᵥ P.μ σ) (ofRealIdentity_4 A ϖ s col Finset.univ) ρ ∧
       (∀ σ, ∃ q : ℚ, natDegreeNeEval_2 ρ σ (comapIdentity J) = diagonal fun p : s => I * (q - (p.1 ⬝ᵥ P.μ σ : ℤ))) ∧ ∀ i, ∃ N : ℕ, 0 < N ∧ ∀ σ,
         (natDegreeNeEval_2 ρ σ (ad D.L ℂ (P.e i) *ᵥ P.f i) * natDegreeNeEval_2 ρ σ (ad D.L ℂ (P.e i) *ᵥ P.f i)).trace =
@@ -87,7 +87,7 @@ theorem subringEqValuationSubring {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ} (P 
         (hBoundedDegreeIdentity_2.conj y).trans ((LT.A.triImpl P).mvPolynomialPolynomial_2 i), map_neg, neg_mul_neg, H]
       simp [pow_two]
   · rw [mulVecDotProductEq_6, lie, ((valuationSubringValuation _).resolve_left u i).1]; simp
-theorem matrixContainsSpecialLinear (lv : CanonicalHeightsImpl) : LieColCondition := fun D J E r A P ϖ s col n hJImpl cm primeInProof w hn => by
+theorem matrixContainsSpecialLinear (lv : MinusculeLieAlgebraSimple) : LieColCondition := fun D J E r A P ϖ s col n hJImpl cm primeInProof w hn => by
   classical
   have pt : J ∈ pts D.L := connectedComponentIn_subset _ _ hJImpl
   have := cm.1

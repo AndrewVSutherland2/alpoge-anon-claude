@@ -32,7 +32,7 @@ theorem valueNonneg_233 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
       RationalPointInProof y R' D o → distLeAdd y (sc.T ^ (1 / 1000 : ℝ)) Λ e →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_128 η m α.2).of_applyInProof h η) y (3 * sc.n * Real.log sc.Y) U δ →
       (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
-        Le zMod_2 y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) e₁) →
+        Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl) e₁) →
       RationalPointInProof (restrictImpl 1 (fun _ : matrixInProof_2 κ m => q) y) (R' + Θ ^ C) (D + sc.T ^ c) (o + sc.T ^ (-(49 / 50 : ℝ))) := by
   refine ⟨0, fun ce _ => ⟨4, 280, ?_⟩⟩
   intro C c hC hc B x w sc h η ε Θ m κ kl hMap N R _ hS W q q₁ _ _ _ hWDvdN hqW hLeTransIdentity_10 hq₁ y R' D o U δ e₁ Λ e hMapInjectiveDistinct hD0
@@ -56,11 +56,11 @@ theorem valueNonneg_233 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
   have cardInProof_130 : Θ ^ 2 ≤ sc.T := le_trans (pow_le_pow_right₀ hOneStrictBound_2 (by norm_num)) hSqrtBound_4
   have hσ1 : (1 : ℝ) ≤ Θ ^ 2 := one_le_pow₀ hOneStrictBound_2
   have isPreconnectedInProof_12 : ∀ k : ℕ, k ≤ c → sc.T ^ k ≤ sc.T ^ c := fun k hk => pow_le_pow_right₀ coefficientNormInProof hk
-  have hh : sc.T ^ c ≤ h := hS.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh : sc.T ^ c ≤ h := hS.scales.hPowLeH
   have hh1Impl : (1 : ℝ) ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) hh
   have subgroupInProof_18 : sc.T ^ 6 ≤ h := le_trans (isPreconnectedInProof_12 6 (by omega)) hh
   have logInProof_157 : Real.log (h * sc.T) ≤ Θ := hS.hLogBound_11
-  have hPowIdentity_961 : (h * sc.T) ^ c ≤ sc.ω.Λ := hS.isDedekindDomainNeIsIntegral.hPowBound
+  have hPowIdentity_961 : (h * sc.T) ^ c ≤ sc.ω.Λ := hS.scales.hPowBound
   set H := h * sc.T with hPInProof_3
   have hTsubH : sc.T ≤ H := by rw [hPInProof_3]; exact le_mul_of_one_le_left hT0Impl.le hh1Impl
   have expInProof_149 : (1 : ℝ) ≤ H := le_trans coefficientNormInProof hTsubH

@@ -37,9 +37,9 @@ theorem submoduleMatrixMonoEq {K : Type} [Field K] {W : GaussianGeometry K} [W.I
     fd).2.2.symm
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ}
-  {T : TowerConstantsImpl W n lam η} {j : ℕ} {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)}
+  {T : DigitLevelRules W n lam η} {j : ℕ} {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)}
 
-abbrev polynomialInProof_2 (T : TowerConstantsImpl W n lam η) (j : ℕ) (E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)) (s : ℤ) : W.M.F :=
+abbrev polynomialInProof_2 (T : DigitLevelRules W n lam η) (j : ℕ) (E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)) (s : ℤ) : W.M.F :=
   T.q j (isHomogeneousMemAlgebraMap E₁ E₂ s) ⊞₂ hiN η lam • T.G j E₂
 
 omit [Fact p.Prime] in

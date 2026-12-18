@@ -62,10 +62,10 @@ theorem liftInProof_4 {κ m N N₁ : ℕ} [NeZero N] [NeZero N₁] {𝓔 : Finse
         rw [hfwdImpl] }
   have h2 : IsUniformLocal (pairVariables X₀ (pairVariables (fun o => zMod_19 1 (B' o) (X₀ o)) D)) := submoduleIndep h e₂
   have h3 : IsUniformLocal (pairVariables (pairVariables X₀ D) B') := submoduleIndep h (Equiv.prodAssoc _ _ _).symm
-  refine ⟨submoduleSubmoduleHA h1, Loc.rootSharpMordellConjecture hL (fun _ _ hh => congrArg Prod.fst hh),
-    Loc.rootSharpMordellConjecture hL (fun _ _ hh => congrArg (fun p => p.2.1) hh),
-    Loc.rootSharpMordellConjecture hL (fun _ _ hh => congrArg (fun p => p.2.2) hh),
-    Loc.rootSharpMordellConjecture hL (fun _ _ hh => congrArg (fun p => zMod_19 1 p.2.2 p.1) hh),
+  refine ⟨submoduleSubmoduleHA h1, Loc.of_isDeterminedBy hL (fun _ _ hh => congrArg Prod.fst hh),
+    Loc.of_isDeterminedBy hL (fun _ _ hh => congrArg (fun p => p.2.1) hh),
+    Loc.of_isDeterminedBy hL (fun _ _ hh => congrArg (fun p => p.2.2) hh),
+    Loc.of_isDeterminedBy hL (fun _ _ hh => congrArg (fun p => zMod_19 1 p.2.2 p.1) hh),
     (indepIff.1 h3).2.2, (indepIff.1 h2).2.2, ?_, ?_⟩
   · intro ω ω' hh
     simp only [pairVariables, Prod.mk.injEq] at hh ⊢

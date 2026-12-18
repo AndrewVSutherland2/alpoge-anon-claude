@@ -5,7 +5,7 @@ noncomputable section
 open scoped LaurentSeries
 open HahnSeries (single)
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 open NormalForms
 
 variable {R : Type} [CommRing R] {g : ℕ}
@@ -120,4 +120,4 @@ theorem charZeroRingHom : ArithmeticGenusCondition_5 := by
     fun _ _ hD hiso hd => MvPolynomialPolynomialConstBallData.subsemiringDep.cotGt cells hC hD hiso hd,
     fun hd L _ ρ => MvPolynomialPolynomialConstBallData.notNotInPrime_2 cells hg hC hd L ρ⟩
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

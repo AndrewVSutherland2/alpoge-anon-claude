@@ -92,8 +92,8 @@ def rangeInclusion (l : ℕ) : submoduleInProof_4 (EncArrTopEncData g) :=
 def eeImpl (k : ℕ) : submoduleInProof_4 (EncArrTopEncData g) := ∏ l ∈ range k, rangeInclusion l
 def ddImpl (k : Fin g) : submoduleInProof_4 (EncArrTopEncData g) := fun t => (eeImpl (k + 1) t)⁻¹
 def pointSubmodule_2 (i j : Fin g) : submoduleInProof_4 (EncArrTopEncData g) := fun t => iioInProof (fun a b => isUnitIffEval a b t) (fun k => ddImpl k t) i j
-def coefficientNormImpl (g : ℕ) : List (submoduleInProof_4 (EncArrTopEncData g)) := (univ.toList.map fun l t => (1 + t l * t l)⁻¹) ++ []
-def TendstoFilterCondition (g : ℕ) : List (submoduleInProof_4 (EncArrTopEncData g)) := (univ.toList.map fun l t => arctan (t l)) ++ coefficientNormImpl g
+def arctanDerivs (g : ℕ) : List (submoduleInProof_4 (EncArrTopEncData g)) := (univ.toList.map fun l t => (1 + t l * t l)⁻¹) ++ []
+def TendstoFilterCondition (g : ℕ) : List (submoduleInProof_4 (EncArrTopEncData g)) := (univ.toList.map fun l t => arctan (t l)) ++ arctanDerivs g
 def SubmoduleFinrankCondition (g : ℕ) : List (submoduleInProof_4 (EncArrTopEncData g)) := univ.toList.map ddImpl ++ TendstoFilterCondition g
 def ModelSequenceOfBlowupsCondition (g : ℕ) : List (submoduleInProof_4 (EncArrTopEncData g)) := (univ.toList.map fun (p : ConstVarSaturationData g) t => exp (-(2 * π) * pointSubmodule_2 p.1.1 p.1.2 t)) ++ SubmoduleFinrankCondition g
 
@@ -166,7 +166,7 @@ theorem addMemContDiff (g : ℕ) : MvPolynomialReflMoveIntegerCases (g + 14) (Mo
   have c1 := addMemContDiff_2 (L := []) (α := 0) (D := 2) (u := fun l (t : EncArrTopEncData g → ℝ) => 1 + t l * t l) (h := fun s => s⁻¹)
     ⟨trivial, by simp⟩ (fun l => add_mem (supportedMembership 1) (A.mulMemIteratedPreimage (co _ l) (co _ l)))
     (fun l t => hasDerivAtGtContDiffAt (by nlinarith [mul_self_nonneg (t l)])) (fun _ => mulMemPow_4) univ.toList
-  have c2 := addMemContDiff_2 (L := coefficientNormImpl g) (q := fun l t => (1 + t l * t l)⁻¹) (h := arctan) c1 (co _)
+  have c2 := addMemContDiff_2 (L := arctanDerivs g) (q := fun l t => (1 + t l * t l)⁻¹) (h := arctan) c1 (co _)
     (fun l t => ⟨sq (t l) ▸ hasDerivAt_arctan' _, contDiff_arctan.contDiffAt⟩)
     (fun l => up one_le_two (w1Impl (List.mem_cons_of_mem _ (univMembership_5 (fun l (t : EncArrTopEncData g → ℝ) => (1 + t l * t l)⁻¹) l))))
     univ.toList
@@ -181,7 +181,7 @@ theorem cardLeMul_5 (g : ℕ) : Fintype.card (ConstVarSaturationData g) ≤ g * 
 
 theorem addBound_262 (g : ℕ) : (ModelSequenceOfBlowupsCondition g).length ≤ 5 * (g * g) + g := by
   have := cardLeMul_5 g
-  simp only [ModelSequenceOfBlowupsCondition, SubmoduleFinrankCondition, TendstoFilterCondition, coefficientNormImpl, List.length_append, List.length_map, length_toList, card_univ, Fintype.card_sum,
+  simp only [ModelSequenceOfBlowupsCondition, SubmoduleFinrankCondition, TendstoFilterCondition, arctanDerivs, List.length_append, List.length_map, length_toList, card_univ, Fintype.card_sum,
     Fintype.card_fin, List.length_nil]
   omega
 

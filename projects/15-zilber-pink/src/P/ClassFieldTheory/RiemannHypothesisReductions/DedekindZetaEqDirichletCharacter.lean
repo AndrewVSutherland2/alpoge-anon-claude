@@ -5,9 +5,9 @@ import P.ClassFieldTheory.RiemannHypothesisReductions.ValueNeZero
 import P.ClassFieldTheory.RiemannHypothesisReductions.LFunctionEqExp
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -38,6 +38,6 @@ theorem dedekindZetaEqDirichletCharacter {s : ℂ} (hs : 1 < s.re) :
     add_neg_cancel_right, Complex.exp_sum]
   exact Finset.prod_congr rfl fun χ _ ↦ (lFunctionEqExp χ hs).symm
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

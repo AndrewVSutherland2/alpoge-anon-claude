@@ -7,7 +7,7 @@ open Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.PointsLaurentSeriesTheory
-open GenusImpl (MvPolynomialPolynomialConstBallData)
+open PointedCurveNormalForms (MvPolynomialPolynomialConstBallData)
 open PointedCurveAlgebra (existsMvPolynomialAeval_2 CoeffConditionCondition shift)
 
 private theorem valueEqSum_2 (pl : MetricDistPData) {R : Type} [CommRing R] {g : ℕ} {C : MvPolynomialPolynomialConstBallData R g} (hC : C.IsAdmissibleImpl)

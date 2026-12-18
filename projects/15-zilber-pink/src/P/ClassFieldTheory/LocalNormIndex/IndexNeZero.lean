@@ -1,7 +1,7 @@
 import Mathlib
 import P.ClassFieldTheory.LocalNormIndex.SubgroupAdicCompletion
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -277,4 +277,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

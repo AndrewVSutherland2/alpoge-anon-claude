@@ -6,7 +6,7 @@ open scoped LaurentSeries
 open IsLocalRing
 
 namespace Arithmetic.MilnorWood.PlaneCurves
-open GenusImpl
+open PointedCurveNormalForms
 
 private def SubmoduleSpanCondition_49 {k : Type} [Field k] {g : ℕ} (v : ℕ → Fin g → k) (j : ℕ) : Prop :=
   j = 0 ∨ (1 ≤ j ∧ v (j - 1) ∈ Submodule.span k (v '' Set.Iio (j - 1)))
@@ -25,7 +25,7 @@ private theorem arithmeticEq_26 {R R' : Type} [CommRing R] [CommRing R'] (φ : R
 private theorem algebraMapIdentity_515 {R R' : Type} [CommRing R] [CommRing R'] (φ : R →+* R') :
     (ratFuncLaurentSeries φ).comp (algebraMap R R⸨X⸩) = (algebraMap R' R'⸨X⸩).comp φ := by
   ext a n
-  simp only [RingHom.comp_apply, GenusImpl.algebraMapEqHahnSeries, arithmeticEq_26, HahnSeries.map_coeff,
+  simp only [RingHom.comp_apply, PointedCurveNormalForms.algebraMapEqHahnSeries, arithmeticEq_26, HahnSeries.map_coeff,
     HahnSeries.coeff_single]
   split_ifs <;> simp
 
@@ -68,14 +68,14 @@ private theorem coeffGtCoord {R R' : Type} [CommRing R] [CommRing R'] (φ : R �
     split_ifs with hknImpl
     · obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hknImpl
       simp only [map_mul, map_pow, MvPolynomial.aeval_C, MvPolynomial.aeval_X, map_natCast,
-        GenusImpl.algebraMapIdentity_7, Nat.add_sub_cancel_left]
+        PointedCurveNormalForms.algebraMapIdentity_7, Nat.add_sub_cancel_left]
       linear_combination (algebraMap R' R'⸨X⸩ (l 0) ^ (n + t) * algebraMap R' R'⸨X⸩ (l 2) ^ (n + m - (n + t)) *
         ((n + m).choose (n + t) : R'⸨X⸩) * ratFuncLaurentSeries φ (X 0) ^ t *
           ratFuncLaurentSeries φ (X 2) ^ (n + m - (n + t))) * e1
     · obtain ⟨s, hs⟩ : ∃ s, n + m - k = m + s := ⟨n + m - k - m, by omega⟩
       rw [show n + m - k - m = s by omega, hs]
       simp only [map_mul, map_pow, MvPolynomial.aeval_C, MvPolynomial.aeval_X, map_natCast,
-        GenusImpl.algebraMapIdentity_7]
+        PointedCurveNormalForms.algebraMapIdentity_7]
       linear_combination (algebraMap R' R'⸨X⸩ (l 0) ^ k * algebraMap R' R'⸨X⸩ (l 2) ^ (m + s) *
         ((n + m).choose k : R'⸨X⸩) * ratFuncLaurentSeries φ (X 0) ^ k * ratFuncLaurentSeries φ (X 2) ^ s) * e2
 

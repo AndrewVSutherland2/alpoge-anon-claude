@@ -73,7 +73,7 @@ theorem mulVecLinInProof (h : ArithmeticActionCondition_2 D.L D.y₀ γ) {N : �
   rw [e, ← o v hvImpl, ← vecMul_transpose, ← dotProduct_mulVec]
   change _ ⬝ᵥ _ *ᵥ _ *ᵥ idealIdentity ℚ γ *ᵥ v = _
   rw [mulVec_mulVec, mulVec_mulVec, idealIdentityIdentity_4 h]
-theorem algebraicIndependentEqZero (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (o : D.SubSubmoduleCondition U y) :
+theorem algebraicIndependentEqZero (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (h : ArithmeticActionCondition_2 D.L D.y₀ γ) (o : D.SubSubmoduleCondition U y) :
     D.SubSubmoduleCondition (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) ∧ arithmeticAction γ '' D.submoduleSubmodule U y = D.submoduleSubmodule (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) ∧
       D.minpolyIdentity (U.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) = D.minpolyIdentity U y := by
   obtain ⟨a, b, c, -⟩ := mulVecLinArithmeticAction D D _ U y ((lv D 1).2 γ h) o
@@ -83,7 +83,7 @@ theorem arithmeticActionMemSubmodule {v : MatrixMvPolynomialCondition D.n ℝ} (
   rw [← matrixEqArithmeticAction]
   exact submoduleIdentity_3 (matrixInProof_4 (algebraMapIffMul γ)).mulVecLin _ (fun a ha => by rw [mulVecLin_apply, ← matrixIdentity_113]; exact toRMemSubmodule ⟨a, ha, rfl⟩) hvImpl
 
-theorem mulIdentityAndCongrRight (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (alg : CharZeroFamCondition) : F.LieArithmeticActionCondition := by
+theorem mulIdentityAndCongrRight (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (alg : CharZeroFamCondition) : F.LieArithmeticActionCondition := by
   rintro D _ κ _ θ 𝒯 m0 maxLeMaxRightMap b rfl
   have mulIdentity_9 : ∀ U y, D.IntegralIdentityLogCondition U y → existsSurjectiveMapRingHom D.L D.y₀ U = D.submoduleSubmodule U y := fun U y a => Set.ext fun v => and_congr_right fun _ =>
     ⟨fun h => sub_mem h a.2.2, fun h => by have := add_mem h a.2.2; rwa [sub_add_cancel] at this⟩
@@ -99,9 +99,9 @@ theorem mulIdentityAndCongrRight (lv : F.CanonicalHeightsImpl) (addBound_3 : F.L
     obtain ⟨o, e⟩ := (dimInProof_3 D U y (submoduleSpanInduction a)).1 v hvImpl
     obtain ⟨c, d, f⟩ := algebraicIndependentEqZero lv mulVecLinArithmeticAction (((lv D 3).1 γ).1 hγ).1 o
     exact ⟨γ, hγ, ⟨hp, c.2.1, arithmeticActionMemSubmodule (by simpa using add_mem hvImpl.2 a.2.2)⟩, by rw [← d, matrixIdentity_28 hvImpl.2], f.trans e⟩
-  have zilberPinkConjectureEqToL := fun U y (a : D.IntegralIdentityLogCondition U y) => (alg D 3 κ θ 𝒯 m0 maxLeMaxRightMap b U y (submoduleSpanInduction a)).2
+  have argumentInProof_167 := fun U y (a : D.IntegralIdentityLogCondition U y) => (alg D 3 κ θ 𝒯 m0 maxLeMaxRightMap b U y (submoduleSpanInduction a)).2
   have toSubmoduleInProof_2 : p ∈ D.lieMvPolynomial p := xInclusion _ _ (yMemSubmoduleSubmodule hp)
-  refine ⟨⟨⟨(sp _).2 ⟨_, _, am, rfl⟩, toSubmoduleInProof_2⟩, fun S h => ?_⟩, zilberPinkConjectureEqToL _ _ am, fun N => ⟨?_, ?_⟩⟩
+  refine ⟨⟨⟨(sp _).2 ⟨_, _, am, rfl⟩, toSubmoduleInProof_2⟩, fun S h => ?_⟩, argumentInProof_167 _ _ am, fun N => ⟨?_, ?_⟩⟩
   · obtain ⟨U, y, a, rfl⟩ := (sp S).1 h.1
     obtain ⟨γ, hγ, c, d, -⟩ := mv U y a h.2
     rintro _ ⟨δ, hδ, v, hvImpl, rfl⟩
@@ -109,7 +109,7 @@ theorem mulIdentityAndCongrRight (lv : F.CanonicalHeightsImpl) (addBound_3 : F.L
     exact ⟨δ * γ, mul_mem hδ hγ, w, hw, (arithmeticActionIdentity _ _ _).symm⟩
   · rintro ⟨U, y, a, d, e⟩
     obtain ⟨γ, hγ, c, -, f⟩ := mv U y a (e ▸ toSubmoduleInProof_2)
-    exact ⟨_, c, f.trans ((zilberPinkConjectureEqToL U y a).symm.trans ((congrArg _ e.symm).trans (zilberPinkConjectureEqToL _ _ am))),
+    exact ⟨_, c, f.trans ((argumentInProof_167 U y a).symm.trans ((congrArg _ e.symm).trans (argumentInProof_167 _ _ am))),
       mulVecLinInProof (((lv D 3).1 γ).1 hγ).1 d⟩
   · rintro ⟨U, a, e, d⟩
     exact ⟨U, p, a, d, congrArg (fixedFieldMemIcc (D.subMembership 3)) (((dimInProof_3 D _ p (submoduleSpanInduction am)).2.1 U (submoduleSpanInduction a) (le U a)).2 e.le)⟩

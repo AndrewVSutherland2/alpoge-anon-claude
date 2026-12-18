@@ -108,7 +108,7 @@ theorem StepIciData.mulGeValuation {x : ∀ i, (M i).F} {y : M'.F} (h : StepIciD
   · rw [← h.idealInclusionEqIio hx, ← U.clsEqBot]
     exact congrArg U.idealInclusion (funext fun i => (hx i).2.2)
 
-section CMFieldPropertiesImpl
+section Auxiliary
 variable {k : ℕ} {D : ∀ i, Data (M i) k} {D' : Data M' k} (hg : ∀ i, (D i).g = D'.g) (hR : ∀ i, (D i).R = D'.R)
   (hz : ∀ v a, (U.idealInclusion fun i => ((D i).z v).step a) = (D'.z v).step a)
 
@@ -134,6 +134,6 @@ theorem idealInclusionEqStep [Infinite K] {p : K × K} (hp : p ≠ 0) (a : ℝ) 
     (U.idealInclusion fun i => ((D i).saturatedFiltration.fiber p).step a) = (D'.saturatedFiltration.fiber p).step a := by
   have idx : ∀ i, (D i).sectionCoeffCountAt a = D'.sectionCoeffCountAt a := fun i => by rw [Data.sectionCoeffCountAt, Data.sumR, hR, Data.sectionCoeffCountAt, Data.sumR]
   simp only [Data.stepIdentity_4, idx, Data.isSaturatedIdentity _ _ hp, U.idealInclusionIdentity_4, idealInclusionIdentity_27 hg hR hz]
-end CMFieldPropertiesImpl
+end Auxiliary
 
 end ArithmeticProofFramework.BinaryForms

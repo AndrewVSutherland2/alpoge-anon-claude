@@ -41,7 +41,7 @@ import P.FaltingsHeightBounds.GaussValuationResidues.GenCastNeZero
 import P.FaltingsHeightBounds.GoodReduction.HcoverBiUnion
 import P.FaltingsHeightBounds.GaussValuationExtensions.AddNegEqZeroISup
 import P.FaltingsHeightBounds.GoodReduction.FractionalIdeal
-import P.FaltingsHeightBounds.GaussValuationExtensions.ComapSubmodule
+import P.FaltingsHeightBounds.GaussValuationExtensions.ArithmeticCondition4Comap
 import P.FaltingsHeightBounds.GaussValuationExtensions.MulBoundEven
 import P.FaltingsHeightBounds.GaussValuationExtensions.ToRatAlgHomHaveI
 import P.FaltingsHeightBounds.GaussValuationExtensions.AckGtHaveI

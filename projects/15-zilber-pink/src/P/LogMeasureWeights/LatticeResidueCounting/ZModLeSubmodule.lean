@@ -42,7 +42,7 @@ theorem zModIdentity_56 {H N' : ℕ} (hH : 2 ≤ H) (hN : 2 ≤ N') [NeZero (H *
     obtain ⟨h1, h2⟩ := mulNonneg_4 hH hN o
     rw [ZMod.val_intCast]
     exact Int.emod_eq_of_lt h1 (by exact_mod_cast h2)
-  refine ⟨fun o => (submoduleInProof_92 H N' o : ZMod (H * N')), ⟨(hU.1.rootSharpMordellConjecture hf).comp _, fun c => ?_⟩, ?_⟩
+  refine ⟨fun o => (submoduleInProof_92 H N' o : ZMod (H * N')), ⟨(hU.1.of_isDeterminedBy hf).comp _, fun c => ?_⟩, ?_⟩
   · have e1 : eventProbability (fun o => (submoduleInProof_92 H N' o : ZMod (H * N')) = c) =
         eventProbability (fun o => ((coordVar H 0 o).val : ℤ) + (H : ℤ) * ((coordVar N' 1 o).val : ℤ) + 0 = (c.val : ℤ)) := by
       refine ExportDependsOnTheory.propextSubmoduleEq fun o => ?_

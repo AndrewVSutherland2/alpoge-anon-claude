@@ -185,7 +185,7 @@ def nontrivialTensorProduct : ClosedSubmoduleSystem where
     exact ⟨A.elimFromRows B t, A.comapSubmoduleIdentity_82 B r t⟩
   directSum_mem_C S hS T hT := by
     classical
-    rw [directSumSubmodulesEqMatrix]
+    rw [directSumEqMatrix]
     exact (imC r _).supClosed (imCMembership r _ hS) (imCMembership r _ hT)
   scale t _ _ := finrankEqSubmodule r t
   scale_mem_C t ι _ := by

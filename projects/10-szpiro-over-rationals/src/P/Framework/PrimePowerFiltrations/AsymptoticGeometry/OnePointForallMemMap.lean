@@ -12,7 +12,7 @@ namespace ArithmeticProofFramework.ResidueGeometry.OnePointMeasurableRealToNNRea
 open RadialMetricAction IsCompleteCAT0
 variable {p : ℕ} [Fact p.Prime] {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)}
 
-section Curves
+section CurvesImpl
 variable (N : Finset (OnePoint (ZMod p))) {z z' : OnePoint (ZMod p) → M.F} (s : OnePoint (ZMod p))
 @[simp] theorem invFunEqU (v : OnePoint (ZMod p)) : Function.invFun (onePointEmbedding (K := PrimeFieldClosure p) p) (onePointEmbedding p v) = v :=
   Function.leftInverse_invFun (onePointEmbedding p).injective v
@@ -31,7 +31,7 @@ theorem cardIdentity_36 (c : ℝ≥0) : fibZMod p N (fun v => z v ⊞₂ c • n
   have := sumIdentity_6 p (N.map (onePointEmbedding p)) (fun v => z (Function.invFun (onePointEmbedding p) v)) (onePointEmbedding p s) hn
     (Finset.forall_mem_map.2 fun v hvImpl => by simpa using (hn.sEqStep _).2 (hk v hvImpl)) fun _ => c
   simpa [fibZMod] using this
-end Curves
+end CurvesImpl
 
 section PrimeNeZeroCondition
 variable {s t : OnePoint (ZMod p)}

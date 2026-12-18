@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.GaussianModelRealization.GaussianModels.GramRead
-public import P.Framework.GaussianModelRealization.GaussianModels.UnivInductionOnGt
+public import P.Framework.GaussianModelRealization.GaussianModels.ColumnImageBound4
 public import P.Framework.GaussianModelRealization.GaussianModels.SubBotLeMonoIntervalIntegralData
 
 @[expose] public section
@@ -76,13 +76,13 @@ theorem submoduleMatrixIdentity_2 (h : MatrixMoveTagData r) {x : PartitionPath B
       ((arithmeticActionAevalIdentity h A hx).supLeBelowEq hc hr ρ A.matrixInProof_95 true h₀ (A.source x b hx hs) c).symm⟩
 
 omit [DecidableEq σ] in
-theorem scalarColumnImageStrictBound (h : MatrixMoveTagData r) {x : PartitionPath BinaryIndex} (hx : TagCondition I x) (b : ℝ) (v : σ → ℚ) : ∃ u w, AevalIffInjectiveIdentityCondition A u ∧
+theorem columnImageStrictBound (h : MatrixMoveTagData r) {x : PartitionPath BinaryIndex} (hx : TagCondition I x) (b : ℝ) (v : σ → ℚ) : ∃ u w, AevalIffInjectiveIdentityCondition A u ∧
     ∀ c, columnImage v (step1Impl ρ x c b) ⊔ pow σ (submoduleMatrix_5 ρ) = columnImage w (ρ.U ⟨u, c⟩) ⊔ pow σ (submoduleMatrix_5 ρ) := by
   rcases submoduleMatrixIdentity_2 ρ h hx b with ⟨u, hu, e⟩ | e
   · refine ⟨u, v, hu, fun c => ?_⟩
-    rw [e, scalarColumnImageIdentity, sup_assoc, sup_eq_right.2 (scalarColumnImageBound _ _)]
+    rw [e, columnImageIdentity, sup_assoc, sup_eq_right.2 (columnImageBound _ _)]
   · refine ⟨_, fun _ => 0, .inl rfl, fun c => ?_⟩
-    rw [e, scalarColumnImageEqBot, bot_sup_eq, sup_eq_right.2 (scalarColumnImageBound _ _)]
+    rw [e, columnImageEqBot, bot_sup_eq, sup_eq_right.2 (columnImageBound _ _)]
 
 theorem relIdentity_27 {C R : Type} [Preorder C] [Preorder R] {r : PreorderMatrixColTagData C R} (ρ : PreorderSubMonotoneTagData r) (k : R) (a : ι → C)
     (w : Matrix σ ι ℚ) : ρ.M.rel (detNeZero_2 w (ρ.U ∘ a) ⊔ pow σ (ρ.K k)) (pow σ (ρ.K k)) = r.N (fun _ : σ => k) a w := by
@@ -138,7 +138,7 @@ variable {x}
 omit [DecidableEq σ] in
 theorem matrixIdentity_647 (h : MatrixMoveTagData r) (hx : ∀ i, TagCondition I (x i)) (β : ℝ) : ∃ (u : ι → A.C) (w : Matrix σ ι ℚ),
     (∀ i, AevalIffInjectiveIdentityCondition A (u i)) ∧ ∀ c, cardBound_2 ρ v x β₀ β c = subInProof_161 ρ u w c := by
-  choose u w hu e using fun i => scalarColumnImageStrictBound ρ h (hx i) (β - β₀ i) fun m => v m i
+  choose u w hu e using fun i => columnImageStrictBound ρ h (hx i) (β - β₀ i) fun m => v m i
   exact ⟨u, Matrix.of fun m i => w i m, hu, fun c => leAntisymmSupLeEq_4 fun i => e i c⟩
 
 theorem addEqMin (h : MatrixMoveTagData r) (hx : ∀ i, TagCondition I (x i)) :
@@ -168,9 +168,9 @@ omit [DecidableEq σ] in
 theorem cardBoundBound_2 {a : ℝ} (ha : 0 < a) (β : ℝ) : cardBound_2 ρ v x β₀ β (a * β) ≤ rangeConditionImage ρ v x β₀ a := by
   refine sup_le (Finset.sup_le fun i _ => ?_) le_sup_right
   have e : a * β - a * (β - β₀ i) = a * β₀ i := by ring
-  refine (scalarColumnImageInclusion _ (leRflZeroMulLe ρ _ _ _ _ ha.le)).trans ((scalarColumnImageBound_6 _ _ _).trans (sup_le_sup_right ?_ _))
+  refine (columnImageInclusion _ (leRflZeroMulLe ρ _ _ _ _ ha.le)).trans ((columnImageBound_6 _ _ _).trans (sup_le_sup_right ?_ _))
   rw [e]
-  exact scalarColumnImageBound_4 v (ρ.U ∘ fun i => ⟨A.pc (aevalIffEvalIff (x i) a), a * β₀ i⟩) i
+  exact columnImageBound_4 v (ρ.U ∘ fun i => ⟨A.pc (aevalIffEvalIff (x i) a), a * β₀ i⟩) i
 
 omit [DecidableEq σ] in
 theorem relBound_73 (h : MatrixMoveTagData r) (hx : ∀ i, TagCondition I (x i)) {a : ℝ} (ha : 0 < a) {ε : ℝ≥0∞} (hε : 0 < ε) :
@@ -186,10 +186,10 @@ theorem relBound_73 (h : MatrixMoveTagData r) (hx : ∀ i, TagCondition I (x i))
   rw [ρ.M.rel_eq_zero_of_le le_sup_right, add_zero]
   refine (relBound_28 _ v _ _ fun i => ?_).trans
     ((sum_le_sum fun i _ => hB i).trans ((tsum_fintype δ).ge.trans hsum.le))
-  refine (scalarColumnImageBound_6 _ _ _).trans (sup_le_sup_right (comapSubmoduleIff_3.2 (Finset.sup_le fun b hb => ?_)) _)
-  refine comapSubmoduleIff_3.1 (le_trans ?_ (le_sup (f := fun β => cardBound_2 ρ v x β₀ β (a * β))
+  refine (columnImageBound_6 _ _ _).trans (sup_le_sup_right (comapIff_3.2 (Finset.sup_le fun b hb => ?_)) _)
+  refine comapIff_3.1 (le_trans ?_ (le_sup (f := fun β => cardBound_2 ρ v x β₀ β (a * β))
     (mem_biUnion.2 ⟨i, mem_univ i, mem_image_of_mem _ hb⟩)))
-  refine le_sup_of_le_left (le_trans (le_of_eq ?_) (scalarColumnImageBound_4 v _ i))
+  refine le_sup_of_le_left (le_trans (le_of_eq ?_) (columnImageBound_4 v _ i))
   rw [add_sub_cancel_left, mul_add]
   rfl
 
@@ -197,7 +197,7 @@ theorem integrableEqExp (h : MatrixMoveTagData r) (hx : ∀ i, TagCondition I (x
     (MeasureTheory.Integrable fun β => a * Real.exp (a * β) * relCardBound ρ v x β₀ β) ∧
     (A.r.N (fun _ : σ => ⟨A.pr PartitionPath.zero, 0⟩) (fun i => ⟨A.pc (aevalIffEvalIff (x i) a), a * β₀ i⟩) v : ℝ) =
       ∫ β, a * Real.exp (a * β) * relCardBound ρ v x β₀ β :=
-  (addEqMin ρ v β₀ h hx).bogomolovMiyaokaYauEqArithmetic ha (cardBoundBound_2 ρ v β₀ ha) (NNReal.coe_nonneg _)
+  (addEqMin ρ v β₀ h hx).integrable_and_rel_eq_integral ha (cardBoundBound_2 ρ v β₀ ha) (NNReal.coe_nonneg _)
     ((relIdentity_27 ρ _ _ v).trans ENNReal.ofReal_coe_nnreal.symm) fun _ => relBound_73 ρ v β₀ h hx ha
 
 end ArithmeticProofFramework.FlatRealization.BotSupEqIntegrableOnExpMulIicTheory

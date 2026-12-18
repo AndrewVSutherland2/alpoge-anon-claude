@@ -10,9 +10,9 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.HeckeFrobenius.MapComapEqMapInjectiveOfInjectiveTheory
 open Matrix Module PureShimura.L PureShimura.AdelicGaloisAction PureShimura.AdelicGaloisAction.hMulEqZero_9 PureShimura.Top.MulVecNegTopTheory Submodule
-open matrixInProof_3 (ValuationPrimesFinrankCondition ContainsSpecialLinearImpl)
+open matrixInProof_3 (ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian)
 
-theorem completeSpaceCoeMemConnected (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (c2 : F.C2Impl) (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) : SubringRangeCastCondition := fun D d α Λ h l a b => by
+theorem completeSpaceCoeMemConnected (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (c2 : F.C2Impl) (sp : AdelicGaloisAction.MvPolynomialSubgroupCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) : SubringRangeCastCondition := fun D d α Λ h l a b => by
   obtain ⟨U, c, u1, primrecGtUnpair⟩ := (sp D).1
   have := (ch D).2.2.1.completeSpace_coe
   have : Nonempty D.X := ⟨⟨_, mem_connectedComponentIn D.mem⟩⟩

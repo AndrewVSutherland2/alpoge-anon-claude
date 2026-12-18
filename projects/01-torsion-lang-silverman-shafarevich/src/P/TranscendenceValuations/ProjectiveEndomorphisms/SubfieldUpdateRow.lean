@@ -3,7 +3,7 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.Step
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl
+namespace DynamicalSmallPoints.PreimageHeightDrop
 open ProjectiveDynamics MvPolynomial Module IntermediateField Filter ValuationHeightToolkit FunctionFieldHeights ENNReal
 noncomputable section
 variable {ν : ℕ}
@@ -234,4 +234,4 @@ theorem matrixNeZero_45 {L ι : Type} [Field L] [Fintype ι] [DecidableEq ι] {n
   simpa [Matrix.submatrix] using this
 
 end
-end DynamicalSmallPoints.ContainsSpecialLinearImpl
+end DynamicalSmallPoints.PreimageHeightDrop

@@ -217,7 +217,7 @@ theorem finitePlaceLeInfinitePlace (h4 : mvPolynomialInProof_2.logHeightDistinct
     (hvImpl : v ≠ 0) :
     ((n : ℝ) + 1) * logHeight v ≤ finrank ℚ K * Real.log (((n : ℝ) + 1) * 2) +
       ((4 * n + 5) * formsHeight (n + 1) ![f.F, f.G] + finrank ℚ K * (4 * n + 5) ^ 2) +
-      logHeight (f.arithmeticActionImpl v) := by
+      logHeight (f.evalVec v) := by
   obtain ⟨hP, hQ, hcop, htop, hcoefImpl, hact, -, hnz, -⟩ := h0 K (n + 1) f
   set cVImpl := formCoeffs (n + 1) ![f.F, f.G] with hcVImpl
   set J := formsHeight (n + 1) ![f.F, f.G] with hJImpl
@@ -226,7 +226,7 @@ theorem finitePlaceLeInfinitePlace (h4 : mvPolynomialInProof_2.logHeightDistinct
   have hdegImpl : ∀ j, (PP j).natDegree ≤ n + 1 := Fin.forall_fin_two.mpr ⟨hP, hQ⟩
   have hcoe : ∀ j (k : Fin (n + 1 + 1)), (PP j).coeff k = cVImpl (j, k) :=
     Fin.forall_fin_two.mpr ⟨fun k => (hcoefImpl k).1.symm, fun k => (hcoefImpl k).2.symm⟩
-  have hPolynomialIdentity_11 : ∀ j, logHeightLeFinrank (n + 1) (PP j) v = f.arithmeticActionImpl v j := by
+  have hPolynomialIdentity_11 : ∀ j, logHeightLeFinrank (n + 1) (PP j) v = f.evalVec v j := by
     intro j
     rw [hact, logHeightLeFinrank, Finset.sum_range]
     simp only [hcoe]
@@ -257,7 +257,7 @@ theorem finitePlaceLeInfinitePlace (h4 : mvPolynomialInProof_2.logHeightDistinct
   set r : K := -(c₀ * c' none) with hr
   have hr0 : r ≠ 0 := neg_ne_zero.mpr (mul_ne_zero hp hR)
   have hidImpl : ∀ k, r * v k ^ (n + (n + 1)) =
-      ∑ j, (∑ t : Fin (n + 1), c' (some (k, j, t)) * rowInProof_5 n v t) * f.arithmeticActionImpl v j := by
+      ∑ j, (∑ t : Fin (n + 1), c' (some (k, j, t)) * rowInProof_5 n v t) * f.evalVec v j := by
     intro k
     have hk := sumEqZero_55 n PP hdegImpl c₀ c' hc' k
     have hk' : ∑ j, expAevalIdentity n c' k j * PP j = C r * X ^ yMemTarget n k := by
@@ -274,7 +274,7 @@ theorem finitePlaceLeInfinitePlace (h4 : mvPolynomialInProof_2.logHeightDistinct
     rw [Fin.sum_univ_two, ← hA, ← hA, ← hX, h1]
   set g : Fin 2 × (Fin (n + 1) × Fin 2) → rowInProof_9 n := fun q => some (q.1, q.2.2, q.2.1)
   set A := (r⁻¹ • c') ∘ g
-  set z : Fin (n + 1) × Fin 2 → K := fun q => rowInProof_5 n v q.1 * f.arithmeticActionImpl v q.2
+  set z : Fin (n + 1) × Fin 2 → K := fun q => rowInProof_5 n v q.1 * f.evalVec v q.2
   have hfunImpl : (fun k => ∑ i, A (k, i) * z i) = v ^ (n + (n + 1)) := by
     funext k
     rw [Pi.pow_apply, ← mul_right_inj' hr0, hidImpl k]
@@ -287,7 +287,7 @@ theorem finitePlaceLeInfinitePlace (h4 : mvPolynomialInProof_2.logHeightDistinct
   rw [hfunImpl, logHeight_pow, NumberField.totalWeight_eq_finrank] at hlinImpl
   have coeffInProof_56 : logHeight A ≤ logHeight c' :=
     (logHeight_comp_le g _).trans (logHeight_smul_eq_logHeight c' (inv_ne_zero hr0)).le
-  have hz : logHeight z = logHeight (rowInProof_5 n v) + logHeight (f.arithmeticActionImpl v) :=
+  have hz : logHeight z = logHeight (rowInProof_5 n v) + logHeight (f.evalVec v) :=
     logHeight_fun_mul_eq (valueNeZero_661 n hvImpl) (hnz v hvImpl)
   have hm := localResolutionDataMatrix n hvImpl
   have hCardEqCardLeUniv_4 : (Fintype.card (rowInProof_9 n) : ℝ) = 4 * n + 5 := by
@@ -301,10 +301,10 @@ theorem finitePlaceLeInfinitePlace (h4 : mvPolynomialInProof_2.logHeightDistinct
   linarith
 
 theorem logHeightLeFinrank_3 (h0 : mvPolynomialInProof_2.modelInProof_2) (n : ℕ) (f : ProjectiveLineEndomorphism K (n + 1)) (v : Fin 2 → K) (hvImpl : v ≠ 0) :
-    logHeight (f.arithmeticActionImpl v) ≤ finrank ℚ K * Real.log ((n : ℝ) + 2) + formsHeight (n + 1) ![f.F, f.G] +
+    logHeight (f.evalVec v) ≤ finrank ℚ K * Real.log ((n : ℝ) + 2) + formsHeight (n + 1) ![f.F, f.G] +
       ((n : ℝ) + 1) * logHeight v := by
   obtain ⟨-, -, -, -, -, hact, -, -, -⟩ := h0 K (n + 1) f
-  have hfv : f.arithmeticActionImpl v = fun j => ∑ k, formCoeffs (n + 1) ![f.F, f.G] (j, k) * rowInProof_5 (n + 1) v k :=
+  have hfv : f.evalVec v = fun j => ∑ k, formCoeffs (n + 1) ![f.F, f.G] (j, k) * rowInProof_5 (n + 1) v k :=
     funext fun j => hact v j
   have hlinImpl := logHeight_linearMap_apply_le (formCoeffs (n + 1) ![f.F, f.G]) (rowInProof_5 (n + 1) v)
   rw [← hfv, NumberField.totalWeight_eq_finrank] at hlinImpl

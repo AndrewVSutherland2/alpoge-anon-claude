@@ -26,13 +26,13 @@ section
 variable (D : Dt) (r₀ : ℕ) [Fact r₀.Prime]
 def Zd (h : MatrixMvPolynomialCondition D.n ℚ_[r₀]) : Prop :=
   ∃ s : Finset ℤ, Polynomial.aeval (ad D.L ℚ_[r₀] h) (∏ i ∈ s, (Polynomial.X - Polynomial.C i : Polynomial ℤ)) = 0
-def ContainsSpecialLinearImpl (U₀ : CoeffConstantZeroCondition D.n) : Prop := ∀ a : MatrixMvPolynomialCondition D.n ℚ_[r₀], (minpoly ℚ_[r₀] (ad D.L ℚ_[r₀] a)).Separable →
+def IntegralEigenvalueWitnesses (U₀ : CoeffConstantZeroCondition D.n) : Prop := ∀ a : MatrixMvPolynomialCondition D.n ℚ_[r₀], (minpoly ℚ_[r₀] (ad D.L ℚ_[r₀] a)).Separable →
   (∀ x ∈ U₀, ad D.L ℚ_[r₀] a *ᵥ (fun i => (x i : ℚ_[r₀])) ∈
     Submodule.span ℚ_[r₀] ((fun (x : MatrixMvPolynomialCondition D.n ℚ) i => (x i : ℚ_[r₀])) '' (U₀ : Set (MatrixMvPolynomialCondition D.n ℚ)))) →
   ∃ h h', Zd D r₀ h ∧ Zd D r₀ h' ∧ ad D.L ℚ_[r₀] h *ᵥ a = 0 ∧
     (∀ b b', ad D.L ℚ_[r₀] h *ᵥ b = 0 → ad D.L ℚ_[r₀] h *ᵥ b' = 0 → ad D.L ℚ_[r₀] b *ᵥ b' = 0) ∧
     ∀ b, ad D.L ℚ_[r₀] a *ᵥ b = 0 ↔ ad D.L ℚ_[r₀] h' *ᵥ b = 0
-def subringInProof_5 (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := ∃ U₀, D.IntegralIdentityLogCondition U₀ y ∧ ContainsSpecialLinearImpl D r₀ U₀
+def subringInProof_5 (y : MatrixMvPolynomialCondition D.n ℝ) : Prop := ∃ U₀, D.IntegralIdentityLogCondition U₀ y ∧ IntegralEigenvalueWitnesses D r₀ U₀
 end
 def TopPrimeCondition : Prop := ∀ D U₀, Top.SubmoduleForAllDataCondition D U₀ → ∃ (r₀ : ℕ) (_ : Fact r₀.Prime), 2 < r₀ ∧ ∀ y ∈ D.X, y ∈ submoduleInProof_2 U₀ → subringInProof_5 D r₀ y
 def CoeffEvalCondition (r₀ : ℕ) (γ : ℕ → FlipCondition D.n ℤ) (t : MatrixMvPolynomialCondition D.n ℤ) : Prop := ∃ m : ℕ, ∀ a b : MatrixMvPolynomialCondition D.n ℤ, ∀ j : ℕ, ad D.L ℤ t *ᵥ a = 0 →

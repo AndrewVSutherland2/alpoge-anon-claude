@@ -62,7 +62,7 @@ theorem liftCondition_149 : LiftCondition_151 := by
     omega
   obtain ⟨pairIdentity, rEqZero, hPairIdentityInjective⟩ := independentInProof_3 ℚ X.K X.n d X.D X.y X.injective X.zero X.one
     (liftCondition_149.instFiniteDimensionalFractionRing X) (j0Impl + 1)
-  have hform : ∀ a, X.IsFormImpl m0 (X.y a ^ (j0Impl + 1) * pairIdentity) := by
+  have hform : ∀ a, X.IsRegularLogPluriform m0 (X.y a ^ (j0Impl + 1) * pairIdentity) := by
     intro a O hO
     obtain ⟨u, hu1, hu2⟩ := hPairIdentityInjective O hO.1
     refine ⟨u, fun hg => hu1 hg.2, ?_⟩
@@ -70,7 +70,7 @@ theorem liftCondition_149 : LiftCondition_151 := by
     have := hu2 a
     rw [e] at this
     exact this
-  have hIsFormEqHform : X.IsFormImpl m0 pairIdentity := by simpa [X.one] using hform 1
+  have hIsFormEqHform : X.IsRegularLogPluriform m0 pairIdentity := by simpa [X.one] using hform 1
   obtain ⟨N, e, hSubIdentity_3, hspanImpl⟩ := flatAlgebraMap m0 d m0 X (liftCondition_149.famInProof_5 X hByIdentity_425 hX) le_rfl
   have hPairIdentityEqHspan : pairIdentity ∈ isUnitGtElim e := hspanImpl _ hIsFormEqHform
   obtain ⟨t, ht⟩ : ∃ t, t = G m0 := ⟨_, rfl⟩

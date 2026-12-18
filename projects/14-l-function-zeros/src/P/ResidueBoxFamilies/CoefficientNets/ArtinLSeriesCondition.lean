@@ -36,7 +36,7 @@ def ArtinLSeriesCondition_15 : Prop :=
           ((C : ℝ) / ε) ^ m * sc.T ^ c ≤ N₁ →
           ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
             Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
-              (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))
+              (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl))
               (C * m ^ 3 * √(ε * κ) + ResidueFamilyEstimates.oneInProof sc 7))
 
 set_option maxHeartbeats 800000 in
@@ -216,14 +216,14 @@ theorem submoduleExtMatrix (hF : LogCondition_11) (hH : ZeroFreeHalfPlane.NeZero
       hKlEqLog hmn N₁ hPowEqLeTrans_10 hLogIdentity_194
   have h0 : ∀ naturalInProof_46 : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc Q (icoIndicator_2 g i₀ kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (naturalInProof_46 α)) →
       Le (zMod_15 (𝓔 := 𝓔) (N₁ := Q)) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
-        (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (naturalInProof_46 α).toFamImpl)) ((submoduleExt : ℝ) * (m : ℝ) ^ 2 * √(ε * κ)) :=
+        (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (naturalInProof_46 α).toFamImpl)) ((submoduleExt : ℝ) * (m : ℝ) ^ 2 * √(ε * κ)) :=
     fun naturalInProof_46 hValueNonneg_2 => hsupp Q polynomialCondition_12 ((submoduleExt_15 submoduleExt (by omega) cF m (by omega) le_rfl).trans hHsz_3)
       (fun α Q₀ _ h₁ h₂ => NeZeroMeasureTheoryTheory_2.rowExistsIco hLogIdentity_7 le_rfl hSMemQ α Q₀ h₁ h₂) naturalInProof_46 hValueNonneg_2
   have hValueNonneg_56 := NeZeroMeasureTheoryTheory_2.valuePos_127 sc 7
   have hbase : 0 ≤ (submoduleExt : ℝ) * (m : ℝ) ^ 2 * √(ε * κ) := by positivity
   have hk : ∀ k, k < m → ∀ ζ₂ : ∀ β : matrixInProof_2 κ k, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl hMap β), (∀ β, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₂ β)) →
       Le (matrixZMod_8 (k := k) 𝓔 N (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N ϖ R)
-        (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.productSubmodules fun β => (ζ₂ β).toFamImpl)))
+        (FamilyOperations.add (FamImpl.filterLocal ((m - k : ℕ) : ℝ≥0)) (FamImpl.smul ((4 * m + k : ℕ) : ℝ≥0) (FamImpl.pi fun β => (ζ₂ β).toFamImpl)))
         (((InrInlCondition : ℝ) + DifferentiableCondition_2) * ((submoduleExt : ℝ) * (m : ℝ) ^ 2 * √(ε * κ) + (m + 1) * ResidueFamilyEstimates.oneInProof sc 7)) := by
     intro k injRingHom ζ₂ hζ₂
     have hPowEqPowLtPowLeft : 0 ≤ ((m : ℝ) + 1) * ResidueFamilyEstimates.oneInProof sc 7 := by have := hValueNonneg_56.1; positivity

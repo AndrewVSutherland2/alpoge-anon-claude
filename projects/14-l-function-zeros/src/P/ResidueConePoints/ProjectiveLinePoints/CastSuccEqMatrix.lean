@@ -6,8 +6,8 @@ public import P.ResidueConePoints.ProjectiveLinePoints.AttachOnePoint
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisHouseTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisHouseTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -248,4 +248,4 @@ theorem castSuccEqMatrix_2 (w : PairMemDomUpperData L) {ω : TotalDegreeRegularC
   exact cardBound_205 w E (by linarith only [hXBound_3]) hCardLeR numInProof_5 (by linarith only [hAlgebraMapLeT, isometryInProof_8, hXBound_3])
     (by linarith only [hComputableGt, isometryInProof_8, hXBound_3]) logInProof_157 hPowEqBy_313
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.IsGaloisHouseTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.IsGaloisHouseTheory

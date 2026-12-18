@@ -75,7 +75,7 @@ theorem push (Φ : FamImpl ℚ Ω) {L Q τ : Type} [Field L] [Field Q] [Algebra 
   simp only [wt, ← powIdentity_366]
   exact h
 theorem trueGt {B κ τ : Type} [Fintype B] [Fintype κ] [Fintype τ] {j : B → σ.Q} {u : B → κ → σ.Q} (fb : σ.RepMonoCondition j u 0)
-    (v : τ → σ.Q) {g : σ.Q} (g0Impl : g ≠ 0) (A : ℕ) {f c} (hb : DynamicalSmallPoints.ContainsSpecialLinearImpl.AffineHeightSubfieldCondition σ f c) (key : ∀ O : ValuationSubring σ.Q, Over AlgebraicClosureCarrier O →
+    (v : τ → σ.Q) {g : σ.Q} (g0Impl : g ≠ 0) (A : ℕ) {f c} (hb : DynamicalSmallPoints.PreimageHeightDrop.AffineHeightSubfieldCondition σ f c) (key : ∀ O : ValuationSubring σ.Q, Over AlgebraicClosureCarrier O →
       ∃ β, (∀ i, O.valuation (u β i) = 1) ∧ O.valuation g * valueGroupInProof O v ^ A ≤ O.valuation (j β) ^ A * f O) : A * σ.gam v ≤ c := by
   rcases eq_or_ne v 0 with rfl | v0
   · exact ((congrArg _ (σ.gamEqZero 0)).trans (mul_zero _)).trans_le zero_le
@@ -117,7 +117,7 @@ theorem sMemEval (stepSub : submoduleInProof_109) (loc : IsCompactSpanBoundCondi
         (∀ i ν, (eNNRealIdentity Φ.F)^[ν] (x i) ≠ 0 ∧ σ.gam ((eNNRealIdentity Φ.F)^[ν] (x i)) ≤ H) → AlgebraicIndependentIntermediate Φ.I Φ.κ x → σ.gam (C *ᵥ evalEqSum (A.P a) x) ≤ C₀ := by
   obtain ⟨A, l, c, b, w, hA⟩ := finInProof_2 Ω Φ
   obtain ⟨a₀, h₀⟩ := existsIsAlgebraic_3 Φ y₀ h₀
-  have k : ∀ {l : ℕ} (b : Fin l → Ω), ∃ β ≠ ⊤, DynamicalSmallPoints.ContainsSpecialLinearImpl.AffineHeightSubfieldCondition σ (fun O => max 1 (valueGroupInProof O (algebraMap Ω σ.Q ∘ b))) β := fun b =>
+  have k : ∀ {l : ℕ} (b : Fin l → Ω), ∃ β ≠ ⊤, DynamicalSmallPoints.PreimageHeightDrop.AffineHeightSubfieldCondition σ (fun O => max 1 (valueGroupInProof O (algebraMap Ω σ.Q ∘ b))) β := fun b =>
     ⟨_, σ.gamNeTop (algebraMap Ω σ.Q ∘ b) fun j => (hT _ (mvPowerSeriesPderiv (b j))).2, containsSpecialLinearGtMax _⟩
   obtain ⟨β₁, f1, k1Impl⟩ := k b
   obtain ⟨β₂, f2, k2Impl⟩ := k (Fin.append Φ.b b)
@@ -126,9 +126,9 @@ theorem sMemEval (stepSub : submoduleInProof_109) (loc : IsCompactSpanBoundCondi
   obtain ⟨C, hC, hN⟩ := hA a m m
   clear hA
   refine ⟨C.map (algebraMap Ω σ.Q), by rwa [← RingHom.mapMatrix_apply, ← RingHom.map_det, map_ne_zero], fun x hx hg hi => ?_⟩
-  have k3 : ∀ i, DynamicalSmallPoints.ContainsSpecialLinearImpl.AffineHeightSubfieldCondition σ (valueGroupInProof · ((eNNRealIdentity Φ.F)^[m] (x i))) H := fun i =>
+  have k3 : ∀ i, DynamicalSmallPoints.PreimageHeightDrop.AffineHeightSubfieldCondition σ (valueGroupInProof · ((eNNRealIdentity Φ.F)^[m] (x i))) H := fun i =>
     ⟨_, inferInstance, _, (hg i m).1, fun _ => rfl, (hg i m).2⟩
-  have k4 := ((k1Impl.pow (c * Φ.δ ^ m)).mul (DynamicalSmallPoints.ContainsSpecialLinearImpl.AffineHeightSubfieldCondition.inlMemInr fun i => (k3 i).pow (w a))).mul (k2Impl.pow (Φ.δ ^ m))
+  have k4 := ((k1Impl.pow (c * Φ.δ ^ m)).mul (DynamicalSmallPoints.PreimageHeightDrop.AffineHeightSubfieldCondition.inlMemInr fun i => (k3 i).pow (w a))).mul (k2Impl.pow (Φ.δ ^ m))
   obtain ⟨L, _, _, _, e, z', hz, alg⟩ := isAlgebraicIdentity (K := Ω) x.uncurry
   obtain ⟨z, rfl⟩ : ∃ z : Fin m → Fin (Φ.M + 1) → L, z' = z.uncurry := ⟨Function.curry z', rfl⟩
   obtain rfl : x = fun i => e ∘ z i := funext₂ fun i j => (hz (i, j)).symm

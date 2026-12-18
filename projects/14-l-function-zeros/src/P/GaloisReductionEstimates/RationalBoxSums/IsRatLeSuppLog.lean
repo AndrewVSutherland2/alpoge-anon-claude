@@ -8,7 +8,7 @@ public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MvPolynomialLog
 @[expose] public section
 
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -165,4 +165,4 @@ theorem isRatLeSuppLog {w₁ p : w.W.M.F} {R₁ B₁ R B e δ S E : ℝ} (h₁ :
     simp only [suppLogEqHeight] at h ⊢
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

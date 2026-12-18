@@ -2,7 +2,7 @@ import P.EffectiveAbelianVarieties.ThetaValueHeights.InstGenElimConditionFactori
 
 namespace ExplicitAbelianVarieties.ThetaHeights.PairFilterLogUpdateCommData
 
-open ExplicitAbelianVarieties.ClosedImpl
+open ExplicitAbelianVarieties.IterateBounds
 
 variable {H : ℕ → ℕ} {E C : ℕ → ℕ → ℕ} {s x y z u v i j k l m : ℕ} [GenElimCondition H s x i] [GenElimCondition H s y j]
   [GenElimCondition H s z k] [GenElimCondition H s u l] [GenElimCondition H s v m] [BoundCondition H E] [IterateClass H C]

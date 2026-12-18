@@ -1,5 +1,5 @@
 import P.SiegelModularVarieties.PureShimuraAssembly.TopLie
-import P.PureShimuraBounds.AlgebraicPointConditions.AbcStatementUniform
+import P.PureShimuraBounds.AlgebraicPointConditions.UniformOptimalBounds
 import P.PureShimuraBounds.AlgebraicPointConditions.Restrict2
 import P.PureShimuraBounds.AlgebraicPointConditions.CutClosed
 import P.PureShimuraBounds.AlgebraicPointConditions.Forms
@@ -24,7 +24,7 @@ theorem distBound_5 : SubMembershipIsAlgebraicCondition := addSubgroupLam.subgro
   (subringCount o)
 theorem ofRealIdentity (S : PureShimura.EvenAevalIdentityValuationData) : PureShimura.ToRCondition S := subgroupZModSubIff o S (topSubgroupTop o S) (subgroupSubalgebraSpanBound o S) (subgroupZModFindLie o S)
 theorem detNeAlgebraMap (minpolyIdentity : AlgebraicNumbersIsAlgebraicCondition) : UniformImpl := Nonempty.elim (subgroupSubalgebraSubring o) fun S =>
-  abcStatementUniform (finrankIdentity o) (existsEncArr o) (findLie o) (aevalIdentity_2 o) (NcardLeNcardElimNoneTheory.finrankBaseLeRfl (hcoordEach_3 o) (tendstoAtTop o)) (distBound_5 o) minpolyIdentity (ofRealIdentity o S)
+  uniform_optimalBounds (finrankIdentity o) (existsEncArr o) (findLie o) (aevalIdentity_2 o) (NcardLeNcardElimNoneTheory.finrankBaseLeRfl (hcoordEach_3 o) (tendstoAtTop o)) (distBound_5 o) minpolyIdentity (ofRealIdentity o S)
 theorem minpolyIdentity : AlgebraicNumbersIsAlgebraicCondition := derivationEqTop (canonicalHeights_7 o) (mvPolynomialInProof_58 o) (mvPolynomialInProof_48 o) (mvPolynomialInProof_66 o) (mvPolynomialInProof_75 o) (mvPolynomialInProof_68 o)
 omit o in
 theorem iocLeB (h : DedekindZetaIsArithFrobAtTheory_2.KeepCondition) : UniformImpl := detNeAlgebraMap ⟨h.valuationSubringValuation, h.ch⟩ (minpolyIdentity ⟨h.valuationSubringValuation, h.ch⟩)

@@ -108,7 +108,7 @@ theorem germAtlas : SubmoduleMatrixSymConditionCondition := by
   omega
 
 theorem containsSpecialLinearIff {g r M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} {x : elimAddCases g r M → ℂ} (h : subalgebraMvPolynomial 𝒯 x) :
-    ∃ 𝒰 : Finset (elimAddCases g r M), ContainsSpecialLinearImpl 𝒯 𝒰 ∧ ∀ k, k ∈ 𝒰 ↔ x k ≠ 0 := by
+    ∃ 𝒰 : Finset (elimAddCases g r M), IsAdmissibleIndexSet 𝒯 𝒰 ∧ ∀ k, k ∈ 𝒰 ↔ x k ≠ 0 := by
   classical
   obtain ⟨⟨T, hT, h1⟩, h2⟩ := h
   refine ⟨Finset.univ.filter fun k => x k ≠ 0, ⟨⟨T, hT, fun c hc => ?_⟩, fun o => (h2 o).imp fun c hc => ?_⟩,
@@ -116,7 +116,7 @@ theorem containsSpecialLinearIff {g r M : ℕ} {𝒯 : Finset (Finset (toLexInPr
   · simpa using Finset.prod_ne_zero_iff.1 h1 c hc
   · simpa using hc
 
-theorem prodNeZeroIffImp {g r M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} {𝒰 : Finset (elimAddCases g r M)} (h : ContainsSpecialLinearImpl 𝒯 𝒰)
+theorem prodNeZeroIffImp {g r M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} {𝒰 : Finset (elimAddCases g r M)} (h : IsAdmissibleIndexSet 𝒯 𝒰)
     {x : elimAddCases g r M → ℂ} (hx : ∏ k ∈ 𝒰, x k ≠ 0) : subalgebraMvPolynomial 𝒯 x := by
   obtain ⟨⟨T, hT, h1⟩, h2⟩ := h
   rw [Finset.prod_ne_zero_iff] at hx

@@ -80,7 +80,7 @@ theorem leAddLeftAckBound (mNePolynomial : MvPolynomialTotalDegreeCondition_3) (
         exact this)
     refine ⟨(by omega : card κ ≤ U 1 g).trans monotoneLe, monotoneInProof_8 (g := U 1 (U 35 (U 1 g))) (matrixInProof_45 (matrixInProof_45 (c := 36) le_rfl))
       ((mNePolynomial K (Option κ) Empty (U 35 (U 1 g)) (by simpa using s.1)).2.2.2.2.2.1 _ (by_contra fun z => ?_))⟩
-    refine (i.option_iff_transcendental (a l)).1 (algebraicIndependent_iff.2 fun P e => ?_) (isAlgebraic_adjoin_iff.1 (proveClosedDistanceConstraintsIff.1 m))
+    refine (i.option_iff_transcendental (a l)).1 (algebraicIndependent_iff.2 fun P e => ?_) (isAlgebraic_adjoin_iff.1 (relAlgClosureIff.1 m))
     exact s.2.le (J := ⊥) (fun P e psImpl => by_contra fun n => z ⟨P, n, psImpl, e⟩) e
 
 end BoundedComplexity.K

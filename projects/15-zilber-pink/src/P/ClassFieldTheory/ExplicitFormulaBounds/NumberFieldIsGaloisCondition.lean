@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField IsDedekindDomain
 
@@ -23,4 +23,4 @@ def NumberFieldIsGaloisCondition_47 (C : ℝ) : Prop :=
 
 end
 
-end DeductionImpl
+end ClassFieldTheory

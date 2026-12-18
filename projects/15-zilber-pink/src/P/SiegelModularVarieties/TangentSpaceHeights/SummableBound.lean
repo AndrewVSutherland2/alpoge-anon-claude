@@ -89,7 +89,7 @@ theorem summableBound (sys : MatrixCoreConditionCondition) (act : SubgroupCoreCo
     obtain ⟨⟨-, hT, -, n0, -, rat⟩, ok⟩ := ok
     obtain ⟨root, subIsSymm⟩ := ok L hL
     obtain ⟨S0, inlInr_2⟩ := subringMatrix_6 sys hLNonneg.ne' hT n0
-    have S1 : subringInProof_5 (2 * L) (G.ζ L) (G.U' L) := subringInProof_5.comapSubmodule G.j G.j.injective (by
+    have S1 : subringInProof_5 (2 * L) (G.ζ L) (G.U' L) := subringInProof_5.of_map G.j G.j.injective (by
       simpa only [root, fun a => (subIsSymm a).2] using S0)
     have submoduleMatrix : rootsInProof (2 * L) (G.U' L) := fun a => (inlInr_2 a).imp fun m hm c => hm (by rw [← (subIsSymm _).2, c, map_zero])
     have lowOnePoint : ξ I.z ≠ 0 := fun c => D.ne (by rw [← h.optionEquivLeftEqAeval, c, IntegralClosureBounds.valueEqZero_2])

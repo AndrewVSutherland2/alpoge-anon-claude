@@ -8,7 +8,7 @@ set_option autoImplicit false
 set_option synthInstance.maxSize 9999
 noncomputable section
 namespace PureShimuraBounds.W.ContainsSpecialLinearCondition_4
-open Matrix Finset PureShimura PureShimura.L AckLeAckLtAckRightTheory PureShimura.FixedLocusForms PureShimura.FixedLocusForms.sourceInProof PureShimura.FixedLocusForms.SubmoduleSystem Filter
+open Matrix Finset PureShimura PureShimura.L AckLeAckLtAckRightTheory PureShimura.FixedLocusForms PureShimura.FixedLocusForms.sourceInProof PureShimura.FixedLocusForms.TraceFormEmbeddings Filter
 open PureShimuraBounds.SizeBounds (Sc Zd pNeNatDegree_3 denLeNum submoduleIff_6)
 open PureShimura.W (aevalIff_2 matrixInProof_6 Pair)
 open PureShimura.InvariantKernel (CardSubMembershipCondition)
@@ -24,7 +24,7 @@ theorem Z.mprInProof {s : Finset a} {f : a → K} (n : #s ≤ R) (h : ∀ j, Z R
 theorem subringInProof_33.mprInProof {s : Finset c} {f : c → Matrix a b K} (n : #s ≤ R) (h : ∀ j, subringInProof_33 R k (f j)) : subringInProof_33 R (k + 1) (∑ j ∈ s, f j) := fun u v =>
   Matrix.sum_apply u v s f ▸ Z.mprInProof n fun j => h j u v
 theorem subringMatrix_14 {m : ℕ} {M : FlipCondition m ℚ} (h : (SizeBounds.subringInProof_5 M).p R) : subringInProof_33 R k (matrixInProof_6 M) := fun u v => Z.up (i := 0) (_root_.PureShimuraBounds.K.OptMemAlgebraicClosureIffTheory.algebraMapIff_2 (Rat.castHom ℝ) (pNeNatDegree_3 (h u v)))
-variable (g : ContainsSpecialLinearImpl R)
+variable (g : IsLarge R)
 include g
 theorem starIdentity (k : ℕ) : 2 ≤ finrankEqSubmodule^[k] R := le_trans (le_trans (by norm_num) g) (xLePow_2 k R)
 theorem mvPolynomialPolynomial_3 {z : ℤ} (h : |z| ≤ 2) : Z R k (z : K) := have := starIdentity g (4 * k); subringInProof_14 (by omega) (by omega)
@@ -77,7 +77,7 @@ theorem powLeMul_8 {n : ℕ} {M : FlipCondition n ℝ} (h : M.PosDef) (x : Matri
     exact this.trans_eq (by ring)
   rw [discrim] at this
   linarith
-theorem toBilinLeNorm {m R : ℕ} (g : ContainsSpecialLinearImpl R) (l : m ≤ R) {Q b : FlipCondition m ℝ} (h : Q.PosDef) (p : subringInProof_33 R 20 Q) (r : subringInProof_33 R 20 b) :
+theorem toBilinLeNorm {m R : ℕ} (g : IsLarge R) (l : m ≤ R) {Q b : FlipCondition m ℝ} (h : Q.PosDef) (p : subringInProof_33 R 20 Q) (r : subringInProof_33 R 20 b) :
     ∃ C : ℕ, C ≤ A 1 R ∧ ∀ u, |u ⬝ᵥ b *ᵥ u| ≤ C * (u ⬝ᵥ Q *ᵥ u) := by
   have differentiableOnIdentity : ∀ x : ℝ, Z R 24 x → |x| ≤ (finrankEqSubmodule^[96] R + 1 : ℕ) := fun x e => by
     rw [Nat.cast_succ, ← Real.norm_eq_abs, ← Complex.norm_real]
@@ -118,13 +118,13 @@ theorem cardEqT {n m : ℕ} {ρ B : Fin n → FlipCondition m ℚ} (h : ∑ k, �
   exact sum_eq_zero fun j m => by rw [← vecMul_vecMul, dotProduct_self_eq_zero.1 (k j m), zero_vecMul]
 
 variable [Sc] {D : Dt} {m : ℕ} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ} {y : MatrixMvPolynomialCondition D.n ℝ}
-theorem ackBound (M : ℕ) : SizeBounds.RelativeInequalityAt (SizeBounds.subringInProof_5 M) (SizeBounds.subringInProof_5 ((M.factorial + 1 + (M + 1) * M) * 20 + (M + M + M + M * M * M.factorial ^ 2 * M * M))) 99 :=
+theorem ackBound (M : ℕ) : SizeBounds.SizeBoundAt (SizeBounds.subringInProof_5 M) (SizeBounds.subringInProof_5 ((M.factorial + 1 + (M + 1) * M) * 20 + (M + M + M + M * M * M.factorial ^ 2 * M * M))) 99 :=
   inferInstance
 theorem den (ψ a y z t e) {B : Fin D.n → FlipCondition m ℚ} (h : ∑ k, ρ k * B k = 1) : SizeBounds.matrixInProof_7 (Zd ρ ψ a y z t e) 3 SizeBounds.subringInProof_5 fun N : ℕ => ∃ B : Fin D.n → FlipCondition m ℚ, ∑ k, ρ k * B k = 1 ∧
     (((∀ k u v, (ρ k u v).den ∣ N.factorial) ∧ ∀ k u v, (B k u v).den ∣ N.factorial) ∧ (∀ k u v, (e k u v).den ∣ N.factorial) ∧
       ∀ u v, (ψ u v).den ∣ N.factorial) ∧ (∀ u v, (ψ⁻¹ u v).den ∣ N.factorial) ∧ (∀ u v, (a u v).den ∣ N.factorial) ∧
         ∀ u v, ((isKillingDistinct D.L ℚ)⁻¹ u v).den ∣ N.factorial :=
-  .langSilvermanConjectureArithmetic (j := 1) (((((eventually_all.2 fun k => evalEqDivX (ρ k)).and (eventually_all.2 fun k => evalEqDivX (B k))).and
+  .of_A_bound (j := 1) (((((eventually_all.2 fun k => evalEqDivX (ρ k)).and (eventually_all.2 fun k => evalEqDivX (B k))).and
     ((eventually_all.2 fun k => evalEqDivX (e k)).and (evalEqDivX ψ))).and ((evalEqDivX ψ⁻¹).and ((evalEqDivX a).and (evalEqDivX (isKillingDistinct D.L ℚ)⁻¹)))).exists.imp
       fun _ k => ⟨B, h, k⟩) fun R g s => by
     have d := (submoduleIff_6.1 s.1.1.1).2.1
@@ -139,7 +139,7 @@ theorem den (ψ a y z t e) {B : Fin D.n → FlipCondition m ℚ} (h : ∑ k, ρ 
       o (q s.2.2.2.2.1).up, o ((subringInProof_378 g d).fderivIdentity g d.1).up⟩
 theorem matrixGt_56 (ρ : Fin D.n → FlipCondition m ℚ) (ψ a z t e) (h : y ∈ D.X) : SizeBounds.matrixInProof_7 (Zd ρ ψ a y z t e) 3 SizeBounds.subringInProof_5 fun C : ℕ => ∀ u,
     |u ⬝ᵥ (of fun k l => (matrixInProof_6 (ρ k) * matrixInProof_6 (ρ l)).trace) *ᵥ u| ≤ C * (u ⬝ᵥ D.summableGtExp y *ᵥ u) :=
-  .langSilvermanConjectureArithmetic (j := 1) (singleIdentity_8 (SiegelModularVarieties.ThetaGaloisAction.sumBound_22 (TorCondition.posDefInProof h)) _) fun R g s => by
+  .of_A_bound (j := 1) (singleIdentity_8 (SiegelModularVarieties.ThetaGaloisAction.sumBound_22 (TorCondition.posDefInProof h)) _) fun R g s => by
     have d := (submoduleIff_6.1 s.1.1.1).2.1
     have l : m ≤ R := s.2.1
     have u := subringInProof_438 (k := 0) g d s.1.2.1
@@ -151,11 +151,11 @@ theorem matrixGt_56 (ρ : Fin D.n → FlipCondition m ℚ) (ψ a z t e) (h : y �
     exact this.up
 theorem matrixGt_63 (ρ : Fin D.n → FlipCondition m ℚ) (ψ a y z t e) : SizeBounds.matrixInProof_7 (Zd ρ ψ a y z t e) 3 SizeBounds.subringInProof_5 fun C : ℕ => ∀ u,
     |u ⬝ᵥ (matrixInProof_6 a * matrixInProof_6 a) *ᵥ u| ≤ C * (u ⬝ᵥ (1 : FlipCondition m ℝ) *ᵥ u) :=
-  .langSilvermanConjectureArithmetic (j := 1) (singleIdentity_8 (SiegelModularVarieties.ThetaGaloisAction.sumBound_22 .one) _) fun _ g s =>
+  .of_A_bound (j := 1) (singleIdentity_8 (SiegelModularVarieties.ThetaGaloisAction.sumBound_22 .one) _) fun _ g s =>
     toBilinLeNorm g s.2.1 .one (subringInProof_33.ackMembership g) (subringInProof_33.mul (k := 18) g s.2.1 (subringMatrix_14 s.2.2.2.2.1) (subringMatrix_14 s.2.2.2.2.1))
 theorem matrixInProof_4 (p : Pair D m ρ ψ a z t e) (hy : y ∈ D.X) (f : ∀ i, aevalIff_2 (t i) y = y) : SizeBounds.matrixInProof_7 (Zd ρ ψ a y z t e) 3 SizeBounds.subringInProof_5 fun q : ℚ => 0 < q ∧
     ∀ i, ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v → (elimCard_3 ρ v ^ 2 * matrixInProof_6 (e i)).trace = q * (v ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ v) :=
-  .langSilvermanConjectureArithmetic (j := 1) (aevalIffEqElimCard p hy f) fun R g s => by
+  .of_A_bound (j := 1) (aevalIffEqElimCard p hy f) fun R g s => by
     by_cases o : ∀ i, ∀ v ∈ D.pp y, aevalIff_2 (t i) v = v → v = 0
     · have := one_le_two.trans ((starIdentity g 0).trans (powBoundUnfold g))
       exact ⟨1, ⟨this, this⟩, one_pos, fun i v a b => by simp [o i v a b, elimCard_3]⟩
@@ -190,11 +190,11 @@ theorem matrixInProof_4 (p : Pair D m ρ ψ a z t e) (hy : y ∈ D.X) (f : ∀ i
     rw [e1, mul_inv_cancel_right₀ mvPolynomialInProof] at p3Impl
     exact ⟨P, p0, p1, p2, (Rat.castHom ℝ).injective (((Polynomial.aeval_algHom_apply (Rat.castHom ℝ).toIntAlgHom q P).symm.trans p3Impl).trans
       (map_zero _).symm)⟩
-open SizeBounds (RelativeInequalityAt ValuationSubringValuationCondition) in
-theorem fin {n N zeroLocusGt caImpl C₁ C₂ i j j' k : ℕ} {addBound_2 : Fin 2 → ℕ} (bN : RelativeInequalityAt (Zd ρ ψ a y z t e) (SizeBounds.subringInProof_5 N) 3) (b1Impl : RelativeInequalityAt (Zd ρ ψ a y z t e) (SizeBounds.subringInProof_5 C₁) 3)
-    (b2Impl : RelativeInequalityAt (Zd ρ ψ a y z t e) (SizeBounds.subringInProof_5 C₂) 3) (elimInProof_5 : RelativeInequalityAt ((SizeBounds.subringInProof_5 n).depGt .top) (SizeBounds.subringInProof_5 zeroLocusGt) i) (boundedDegreePolynomial : RelativeInequalityAt (SizeBounds.subringInProof_5 (n * n)) (SizeBounds.subringInProof_5 caImpl) j)
-    (prodEvalIdentity : ∀ u, RelativeInequalityAt ((SizeBounds.subringInProof_5 D).depGt (SizeBounds.subringInProof_5 (t u))) (SizeBounds.subringInProof_5 (addBound_2 u)) j') (l : 99 + (i + j + j' + 3) ≤ k) :
-    RelativeInequalityAt ((Zd ρ ψ a y z t e).depGt (SizeBounds.subringInProof_5 n))
+open SizeBounds (SizeBoundAt ValuationSubringValuationCondition) in
+theorem fin {n N zeroLocusGt caImpl C₁ C₂ i j j' k : ℕ} {addBound_2 : Fin 2 → ℕ} (bN : SizeBoundAt (Zd ρ ψ a y z t e) (SizeBounds.subringInProof_5 N) 3) (b1Impl : SizeBoundAt (Zd ρ ψ a y z t e) (SizeBounds.subringInProof_5 C₁) 3)
+    (b2Impl : SizeBoundAt (Zd ρ ψ a y z t e) (SizeBounds.subringInProof_5 C₂) 3) (elimInProof_5 : SizeBoundAt ((SizeBounds.subringInProof_5 n).depGt .top) (SizeBounds.subringInProof_5 zeroLocusGt) i) (boundedDegreePolynomial : SizeBoundAt (SizeBounds.subringInProof_5 (n * n)) (SizeBounds.subringInProof_5 caImpl) j)
+    (prodEvalIdentity : ∀ u, SizeBoundAt ((SizeBounds.subringInProof_5 D).depGt (SizeBounds.subringInProof_5 (t u))) (SizeBounds.subringInProof_5 (addBound_2 u)) j') (l : 99 + (i + j + j' + 3) ≤ k) :
+    SizeBoundAt ((Zd ρ ψ a y z t e).depGt (SizeBounds.subringInProof_5 n))
       (SizeBounds.subringInProof_5 ((N.factorial + 1 + (zeroLocusGt + 1) * caImpl) * 20 + (addBound_2 0 + addBound_2 1 + C₁ + n * n * N.factorial ^ 2 * C₂ * m))) k := ⟨fun R s => by
   have u : ∀ {x h : ℕ}, x ≤ ValuationSubringValuationCondition h R → h ≤ i + j + j' + 3 → x ≤ ValuationSubringValuationCondition (i + j + j' + 3) R := fun p q => p.trans (SizeBounds.monotoneInProof_5 q le_rfl)
   have h1 := u (bN.le R s.1) (by omega)

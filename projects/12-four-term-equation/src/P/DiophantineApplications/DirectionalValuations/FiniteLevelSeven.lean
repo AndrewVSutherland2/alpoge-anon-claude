@@ -1,7 +1,7 @@
 import P.DiophantineApplications.DirectionalValuations.PrimrecSuccEqZero
 
 namespace Arithmetic.LevelSeven
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 
 theorem finiteLevelSeven : PlaceMaxCondition_8 := by
   rintro ⟨hL, -, hO, hP, -, -, -, -, -, hE⟩ hM K F _ _ _ _ _ D u s - B hB C ⟨-, ty⟩ ⟨x0, h0⟩ k hk hd

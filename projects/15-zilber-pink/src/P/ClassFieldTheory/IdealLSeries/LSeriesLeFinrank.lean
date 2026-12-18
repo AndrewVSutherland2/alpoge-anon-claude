@@ -8,7 +8,7 @@ import P.ClassFieldTheory.IdealLSeries.AckMembershipIdentity
 import P.ClassFieldTheory.IdealLSeries.DivisorsEqCoeff
 import P.ClassFieldTheory.IdealLSeries.LSeriesEqExp
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -134,4 +134,4 @@ theorem lSeriesLeFinrank_2 {s : ℂ} (hs : 1 < s.re) :
 
 end InfinitePlaceIsDedekindDomainTheory
 
-end DeductionImpl
+end ClassFieldTheory

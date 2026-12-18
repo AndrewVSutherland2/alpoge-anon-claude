@@ -6,7 +6,7 @@ public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.ExactModel
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MoveMulUnionComm
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 public import P.Framework.GaussianModelRealization.PartitionPaths.HIDependsOn
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
 public import P.Framework.GaussianModels.StepRankIntegrals.ArithmeticGaussianGeometry
 

@@ -64,7 +64,7 @@ theorem isOpenMemTarget (h : c ∈ D.X) : ∀ᶠ y in 𝓝 c, y ∈ pts D.L → 
   rw [addSubmonoidOneBound, oneLeFinrank, p.sNeMass h0 rfl, ← p.sNeMass h0 t] at this
   have d := (hO.ge (b Y (le_of_add_le_add_left (this.trans a)))).resolve_left this.not_gt
   rw [Set.mem_preimage, mulVec_mulVec, matrixMapNegEq, mul_eq_one_comm.1 (expEqOne_2 _), one_mulVec] at d
-  rw [statement_eq_proof_type h0 k t d]
+  rw [eq_of_ad_sq_eq_of_det_ne_zero h0 k t d]
   exact expMembership Y h
 
 theorem aevalIdentity_12 {n : ℕ} {A : FlipCondition n ℝ} {v : MatrixMvPolynomialCondition n ℝ} {t : ℝ} (p : A *ᵥ A *ᵥ v = -v) (e : exp (t • A) *ᵥ v = v)

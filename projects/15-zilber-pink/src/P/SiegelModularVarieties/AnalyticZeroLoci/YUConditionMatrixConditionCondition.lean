@@ -29,9 +29,9 @@ def MvPolynomialEvalCondition_31 [Fintype κ] {ι : Type} (J : ι → κ) : Prop
     ∀ β, mvPowerSeries_2 η I β (η ∘ I) → β (η ∘ I) = η → Ξ β (η ∘ I) ≠ 0
 end
 def UniformBoundsCondition (P : ∀ {s : ℕ} {κ : Type} [Fintype κ], (κ → ℂ) → (Fin s → κ) → ℕ → Prop) : Prop :=
-  ∀ (s : ℕ) (κ : Type) [Fintype κ] (η : κ → ℂ) (I : Fin s → κ) (R : ℕ), ContainsSpecialLinearImpl R → Fintype.card κ ≤ R → submoduleInProof_22 R η I → P η I R
+  ∀ (s : ℕ) (κ : Type) [Fintype κ] (η : κ → ℂ) (I : Fin s → κ) (R : ℕ), IsLarge R → Fintype.card κ ≤ R → submoduleInProof_22 R η I → P η I R
 
-def AlgebraicNumbersIsAlgebraicCondition : Prop := ∀ (κ : Type) [Fintype κ] (x : κ → ℂ) (f : ℕ → ℕ) (R : ℕ), ContainsSpecialLinearImpl R → (∀ j, IsAlgebraic ℚ (x j)) → (∀ n, A 1 n ≤ f n) →
+def AlgebraicNumbersIsAlgebraicCondition : Prop := ∀ (κ : Type) [Fintype κ] (x : κ → ℂ) (f : ℕ → ℕ) (R : ℕ), IsLarge R → (∀ j, IsAlgebraic ℚ (x j)) → (∀ n, A 1 n ≤ f n) →
   ∃ i ≤ 2 ^ Fintype.card κ, ∃ (s : ℕ) (I : Fin s → κ) (η : κ → ℂ), submoduleInProof_22 (A 1 (f^[i] R)) η I ∧ x ∈ Yv η ∧ Indep (x ∘ I) (f^[i + 1] R)
 def IndepCondition_2 : Prop := UniformBoundsCondition fun η I R => ∀ z : ℂ, SubmoduleMatrixCondition ℂ R η z → rowInProof (A 5 R) (η ∘ I) z
 def ProofCondition : Prop := UniformBoundsCondition fun {s κ} _ η I R => ∀ (ι : Type) [Fintype ι] (π : ι → κ) (I' : Fin s → ι), π ∘ I' = I →
@@ -50,11 +50,11 @@ def MvPolynomialCardCondition_35 : Prop := UniformBoundsCondition fun {_ κ} _ �
   (∀ t, matrixInProof_9 R (g t) ∧ ∃ Q, subringInProof_21 η (a * g t) b (S t) Q) → ∃ a' b', matrixInProof_9 (A 40 R) a' ∧ matrixInProof_9 (A 40 R) b' ∧ a' * b' ∉ idealMvPolynomial_5 AlgebraicNumbersImpl η ∧
     ∀ t, ∃ Q, subringInProof_21 η (a' * g t) b' (S t) Q ∧ Q.natDegree ≤ A 40 R ∧ ∀ i, matrixInProof_9 (A 40 R) (Q.coeff i)
 def SubringPderivGtCondition : Prop := ∀ (k : snocLast) (σ : Type) [Fintype σ] (R : ℕ) (Q : Polynomial (MvPolynomial σ ℂ)) (v : AbsoluteValue k ℝ) (s : ℝ)
-  (y : σ → k) (ω : k), ContainsSpecialLinearImpl R → Fintype.card σ ≤ R → (∀ z : ℂ, IsAlgebraicSubringCondition R z → z ∈ k) → Q.Monic → Q.natDegree ≤ R → (∀ i, matrixInProof_9 R (Q.coeff i)) →
+  (y : σ → k) (ω : k), IsLarge R → Fintype.card σ ≤ R → (∀ z : ℂ, IsAlgebraicSubringCondition R z → z ∈ k) → Q.Monic → Q.natDegree ≤ R → (∀ i, matrixInProof_9 R (Q.coeff i)) →
   0 ≤ s → (∀ p q, v (p + q) ≤ Real.exp s * max (v p) (v q)) → (∀ j, v (y j) ≤ 1) → Q.eval₂ (eval fun j => (y j : ℂ)) ω = 0 →
     v (R.factorial * ω) ≤ Real.exp (A 1 R * s)
 def CharZeroDerivationCondition_26 : Prop := ∀ (K κ : Type) [Field K] [CharZero K] [Fintype κ] (s R : ℕ) (δ : Fin s → Derivation ℚ K K) (e : κ → K) (I : Fin s → κ),
-  ContainsSpecialLinearImpl R → Fintype.card κ ≤ R → IsPrimeMvPolynomialCondition.mvPolynomialInProof_2 δ (Set.range e ∪ Set.range e⁻¹) (e ∘ I) → (∀ j, rowInProof R (e ∘ I) (e j)) → ∀ n ≤ R,
+  IsLarge R → Fintype.card κ ≤ R → IsPrimeMvPolynomialCondition.mvPolynomialInProof_2 δ (Set.range e ∪ Set.range e⁻¹) (e ∘ I) → (∀ j, rowInProof R (e ∘ I) (e j)) → ∀ n ≤ R,
   let L := IsPrimeMvPolynomialCondition.Ls δ (Set.range e ∪ Set.range e⁻¹) n
   L.ncard ≤ A 1 R ∧ ∀ q ∈ L, ∃ a b : MvPolynomial κ ℤ, matrixInProof_9 (A 1 R) a ∧ matrixInProof_9 (A 1 R) b ∧ aeval e b ≠ 0 ∧ q * aeval e b = aeval e a
 def IdealIdentityAlgebraicNumbers : Prop := UniformBoundsCondition fun {_ κ} _ η I R => ∀ (ι : Type) [Fintype ι] (J : ι → κ) (k : snocLast) [NumberField k] (y : κ → k),
@@ -85,7 +85,7 @@ structure ZMembershipSubMembershipAnalyticAt (b M : ℕ) {a : ℕ} (𝒜 : Fin (
   sz : M + a + C.r M + C.r 3 + D.n ≤ b ∧ IsAlgebraicSubringCondition b (C.ζ M) ∧ IsAlgebraicSubringCondition b (C.ζ 3)
   differentiableOnGtEval : (∀ i, ElimCardValuationSubringCondition b (zMembership_4 C M 3 (𝒜 i))) ∧ ∀ γ ∈ D.subMembership 3, ElimCardValuationSubringCondition b (zMembership_4 C M M (algebraMapIffMul γ))
 structure ArithmeticAbelianHeightsDualData (c : MatrixIsOpenConvexIsConnectedData D) (F : ℕ → ℕ) (R : ℕ) : Prop where
-  sz : ContainsSpecialLinearImpl R ∧ D.n + C.r 3 ≤ R ∧ ∃ k ≤ R, ∀ i, D.subringInProof_4 3 k fun y => C.θ 3 y i
+  sz : IsLarge R ∧ D.n + C.r 3 ≤ R ∧ ∃ k ≤ R, ∀ i, D.subringInProof_4 3 k fun y => C.θ 3 y i
   con : ∀ y ∈ D.X, 1 ≤ R * (1 + ‖y‖) ^ R * cardEqT D y ∧ ∃ γ ∈ D.subMembership 3, castSubsemiringDep D (C.θ 3) (C.𝒯 3) y * ‖arithmeticAction γ y‖ ≤ R
   mul : ∃ e ≤ R, ∃ u : D.subMembership 3 → ℝ, Summable u ∧ ∑' γ, u γ ≤ R ∧ ∀ y ∈ D.X, ∀ γ : D.subMembership 3, cardEqT D (arithmeticAction γ.1 y) ^ e ≤ (1 + ‖y‖) ^ e * u γ
   detIdentity_11 : ∃ v₁ ∈ c.Ω, ∃ ε > (0 : ℝ), ∃ e ≤ R, ∀ t r, StarCastGtCondition D t → r = ε * castSubsemiringDep D (C.θ 3) (C.𝒯 3) (t *ᵥ c.pt v₁) ^ e →
@@ -111,7 +111,7 @@ def AlgebraicNumbersCondition_4 : Prop := SubmoduleCompletionCondition_8 fun {D}
 def AnaConditionCondition : Prop := NumberFieldSubfieldCondition → AnalyticAtInjectiveCondition_4 → AnalyticAtPderivDivisibility → SubmoduleSubmoduleCastGtCondition → AnaCondition → AlgebraicNumbersCondition_4
 
 def ValuationSubringCondition_4 (P : ∀ {D : Dt} (_ : D.BaseBaseIsAlgebraicYData) (_ _ : ℕ) {a : ℕ}, (Fin (a + 1) → FlipCondition D.n ℚ) → Prop) : Prop :=
-  ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) b M a (𝒜 : Fin (a + 1) → FlipCondition D.n ℚ), ContainsSpecialLinearImpl b → ZMembershipSubMembershipAnalyticAt C b M 𝒜 → P C b M 𝒜
+  ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) b M a (𝒜 : Fin (a + 1) → FlipCondition D.n ℚ), IsLarge b → ZMembershipSubMembershipAnalyticAt C b M 𝒜 → P C b M 𝒜
 def SubringContainsSpecialLinear_5 : Prop := ValuationSubringCondition_4 fun {D} C b M _ 𝒜 => ∀ c₁, (ElimCardValuationSubringCondition (A 3 b) fun u => ∃ x ∈ D.X, C.θ 3 x c₁ ≠ 0 ∧ totalDegreeEqAeval (C.θ 3) c₁ x = u) ∧
   ∀ p ∈ D.X, C.θ 3 p c₁ ≠ 0 → ∀ c₀ j, SubmoduleMatrixCondition ℂ (A 7 b) (totalDegreeEqAeval (C.θ 3) c₁ p) (subringMembership C M 𝒜 c₀ p j)
 def SubMembershipNotInPrimeCondition : Prop := ValuationSubringCondition_4 fun {D} C b M _ _ => Ab (A 30 b) fun _ O => ∀ x ∈ D.X, ∀ γ ∈ D.subMembership 3, ∀ c₀, ¬ notInPrime C x O → C.θ M x c₀ ≠ 0 →

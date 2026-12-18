@@ -93,8 +93,8 @@ theorem linearIndependentInProof_11 : GermDerivationCondition_2 := by
     (injectiveAlgebraMap_25.2.2.2.2.2.1 (f l) (u b) hR (hU.2 l).1 fun i => hB.1.2 (Sum.inr b) i).1
   have hrank : (𝒢.mvPolynomialIffEval u f)ᵀ.rank = card β := by
     rw [rank_transpose, rank_eq_finrank_span_row, finrank_span_eq_card mulLeAdd]
-  obtain ⟨I, hI⟩ := CutOutInWeightImpl.MatrixLinearIndependentCondition_4.AbsoluteValueMatrixCondition_9.submatrixNeZero _ hrank
-  have hInj := CutOutInWeightImpl.MatrixLinearIndependentCondition_4.AbsoluteValueMatrixCondition_9.injectiveInProof_16 _ I hI
+  obtain ⟨I, hI⟩ := BlockDeterminants.MatrixLinearIndependentCondition_4.AbsoluteValueMatrixCondition_9.submatrixNeZero _ hrank
+  have hInj := BlockDeterminants.MatrixLinearIndependentCondition_4.AbsoluteValueMatrixCondition_9.injectiveInProof_16 _ I hI
   have hdetImpl : (Matrix.of fun b c => 𝒢.mvPolynomialIffEval u f b (I c)).det ≠ 0 := by
     have : (Matrix.of fun b c => 𝒢.mvPolynomialIffEval u f b (I c)) = ((𝒢.mvPolynomialIffEval u f)ᵀ.submatrix I id)ᵀ := rfl
     rwa [this, det_transpose]

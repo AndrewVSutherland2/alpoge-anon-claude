@@ -89,7 +89,7 @@ def LiftLangCondition_4 : Prop := NumberFieldPlaceCondition → PairForm.PairNum
   PairNumberFieldCondition_6 G → ErrPairCondition G'
 def LiftLangCondition : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → PairAlgOfSizeCondition_4 G → PairSpecialisesCondition G → ErrPairCondition G →
   (ArithmeticCondition_187 G → RegularConditionCondition G') ∧ (ArithmeticCondition_139 G → PairMvPolynomialCondition G')
-def LiftLangCondition_2 : Prop := ∀ G G', Lift G G' → LangImpl.PairAlgebraicIndependentCondition_2 G →
+def LiftLangCondition_2 : Prop := ∀ G G', Lift G G' → PairHeightBounds.PairAlgebraicIndependentCondition_2 G →
   (RegularConditionCondition G → LangVojtaWith G') ∧ (PairMvPolynomialCondition G → RegularPairCondition G')
 def LiftSchemeSettingCondition : Prop := NumberFieldCharZeroCondition_4 → CharZeroHasTrdegCondition_2 → NumberFieldCharZeroCondition_2 → IdealSheafHeights.NumberFieldCharZeroCondition_5 →
   ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → LangVojtaWith G → SchemeSetting.BombieriLangWith G'

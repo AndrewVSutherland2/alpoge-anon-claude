@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 public import P.Framework.GaussianModels.StepRankIntegrals.ClosedSubmoduleSystemAction
 
 @[expose] public section
@@ -25,7 +25,7 @@ variable {T : ClosedSubmoduleSystem}
 
 structure DerivationIntermediateFieldCondition (T : ClosedSubmoduleSystem) (P : Set (T.Sub Unit)) : Prop where
   mem : ∀ n ∈ P, n ∈ T.L Unit
-  bdd : ∀ n ∈ P, ∃ φ, T.BoundedDegreeImpl n φ
+  bdd : ∀ n ∈ P, ∃ φ, T.NearUnitLattice n φ
   sup : ∀ n ∈ P, ∀ n' ∈ P, n ⊔ n' ∈ P
   inf : ∀ n ∈ P, ∀ n' ∈ P, n ⊓ n' ∈ P
   finrankEqSubmodule : ∀ n ∈ P, ∀ ϑ, T.scale ϑ n ∈ P
@@ -34,7 +34,7 @@ structure DerivationIntermediateFieldCondition (T : ClosedSubmoduleSystem) (P : 
 theorem nIdentityMem : T.o ∈ T.L Unit := nIdentity T.o ▸ T.pow_mem Unit
 theorem lubMem : T.o ∈ T.C Unit := T.L_le_C Unit nIdentityMem
 
-theorem BoundedDegreeImpl.mono {n : T.Sub Unit} {φ φ' : ℝ} (h : T.BoundedDegreeImpl n φ) (le : φ ≤ φ') : T.BoundedDegreeImpl n φ' :=
+theorem NearUnitLattice.mono {n : T.Sub Unit} {φ φ' : ℝ} (h : T.NearUnitLattice n φ) (le : φ ≤ φ') : T.NearUnitLattice n φ' :=
   ⟨(subAddCancelSubNonnegLe le lubMem).trans h.1, h.2.trans (subAddCancelSubNonnegLe (neg_le_neg le) lubMem)⟩
 
 theorem relEqIntegralIdentity {ι : Type} [Fintype ι] {S S' : T.Sub ι} (hS : S ∈ T.L ι) (hS' : S' ∈ T.L ι)
@@ -65,7 +65,7 @@ theorem xMemAlgebraicIndependent {x : T.X} {φ : ℝ} (hφ : x.pt.1 ≤ T.scale 
   obtain ⟨φ₀, hφ₀⟩ := h.bdd n₀ h₀
   obtain ⟨ψ, hLub, hψ, hEvalEqZero_2⟩ : ∃ ψ, 0 < ψ ∧ φ ≤ ψ ∧ φ₀ ≤ ψ :=
     ⟨max (max φ φ₀) 1, lt_max_of_lt_right one_pos, by simp, by simp⟩
-  have bdd : ∀ n, n₀ ≤ n → n ≤ x.pt.1 → T.BoundedDegreeImpl n ψ := fun n h₁ h₂ =>
+  have bdd : ∀ n, n₀ ≤ n → n ≤ x.pt.1 → T.NearUnitLattice n ψ := fun n h₁ h₂ =>
     ⟨(subAddCancelSubNonnegLe hEvalEqZero_2 lubMem).trans (hφ₀.1.trans h₁), (h₂.trans hφ).trans (subAddCancelSubNonnegLe (neg_le_neg hψ) lubMem)⟩
   let D : Set (T.L Unit) := {n | n.1 ∈ P ∧ n₀ ≤ n.1 ∧ n.1 ≤ x.pt.1}
   have dir : DirectedOn (· ≤ ·) D := fun a ha b hb =>

@@ -100,7 +100,7 @@ theorem appBound : ∃ (T : MetricSpaceCountablePolynomialDep K (eventuallyFixin
     (∀ G, Compatible σ.X G → Φ.AtTopCondition_3 G 0 → G.IsBalancedAt 1 u → Q.AtTopCondition_3 ((G.finrankBound succSuccInjective).topNullCondition E.i)) ∧
     ∀ z, conePairing z ((l • σ.X).f 0) = 0 → conePairing z ((l • σ.X).h 0) = 0 → 0 ≤ conePairing z Φ.H₀ → 0 ≤ conePairing z Φ.fromBlocksIdentity → 0 ≤ conePairing z u →
       0 ≤ conePairing (E.i.linearMapIff z) (Q.F (e p 0)) := by
-  obtain ⟨T, E, c, hc, statement_eq_proof_type, hd⟩ :=
+  obtain ⟨T, E, c, hc, argumentInProof_159, hd⟩ :=
     existsExtSrc (σ.S.finrankBound (valuationEqOne_7 p succSuccInjective)) Φ.b (srcInProof l u) h.srcInProof_3 Φ.filterUpwardsIsAlgClosedEq h.srcIdentity
   obtain ⟨Q, hQ, -, star, -, hG⟩ := Φ.appBound σ.S.src.one (σ.evalRingHomIdentity h.srcInProof_2 Φ).1.le c hc fun g => by
     rw [← E.i.zModEq, Action.subAppEq, h.srcIdentity]
@@ -109,13 +109,13 @@ theorem appBound : ∃ (T : MetricSpaceCountablePolynomialDep K (eventuallyFixin
     rw [← Q.subgroupZMod_4 g _ (valueNeZero_3 0), T.d.zModEq, hQ, h.srcEqConst E hc hd, ← E.i'.zModEq, Action.subAppEq, addEqZMod_2 _ g 0]
   · obtain ⟨G', aevalIff_3, comapBoundZeroLeOneLe⟩ := hG G hK
     obtain ⟨kf, hMap⟩ := h.srcInProof_5 hc' hK hu
-    have efImpl : c.linearMapIff ((G.finrankBound succSuccInjective).f 0) = E.i.linearMapIff ((G.finrankBound succSuccInjective).f 0) := statement_eq_proof_type _ (by rwa [coeffIdentity_10])
-    have submoduleGt_4 : c.linearMapIff ((G.finrankBound succSuccInjective).h 0) = E.i.linearMapIff ((G.finrankBound succSuccInjective).h 0) := statement_eq_proof_type _ (by rwa [finrankBoundIdentity_2])
+    have efImpl : c.linearMapIff ((G.finrankBound succSuccInjective).f 0) = E.i.linearMapIff ((G.finrankBound succSuccInjective).f 0) := argumentInProof_159 _ (by rwa [coeffIdentity_10])
+    have submoduleGt_4 : c.linearMapIff ((G.finrankBound succSuccInjective).h 0) = E.i.linearMapIff ((G.finrankBound succSuccInjective).h 0) := argumentInProof_159 _ (by rwa [finrankBoundIdentity_2])
     rwa [SubDegLowFlagData.AtTopCondition_3, IsBalancedAt, IsBalancedAt, aevalIff_3.1, aevalIff_3.2, efImpl, submoduleGt_4] at comapBoundZeroLeOneLe
   · obtain ⟨mulLeCast, h₃⟩ := h.srcBound hf hh h₁ h₂
     rw [hQ]
     refine le_trans (add_nonneg ?_ ?_) (matrixBound _ _ _)
-    · rw [← statement_eq_proof_type z mulLeCast]
+    · rw [← argumentInProof_159 z mulLeCast]
       exact h₀.trans (matrixBound_10 c.toLaxHom _ _)
     · rwa [SubAppZModLeComapData.linearMapIff, SubAppZModLeComapData.linearMapIff, matrixIdentity_20]
 end SrcSubMembershipConstSrcData

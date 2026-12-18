@@ -1,6 +1,6 @@
 module
 public import P.EllipticGaloisImages.WithoutComplexMultiplication.LogBound
-public import P.EllipticGaloisImages.TorsionQExpansions.StatementEqProofType
+public import P.EllipticGaloisImages.TorsionQExpansions.MatrixPowSixAndEqIffOfSameTau
 
 @[expose] public section
 

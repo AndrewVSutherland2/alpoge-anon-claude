@@ -85,9 +85,9 @@ theorem lamBoundGraphGt (hcomapEq : ArithmeticEffectiveFormCondition_4) (hdInPro
   have hExplicitBoundsIdentity := explicitBounds_8.comp ρ'.powDvdIdeal
   have P0 := aevalGt_4 hD hT hK hNatDegreeLeN submoduleMatrix_8 hExplicitBoundsIdentity (hX.pull (ρ'.trans ρ)) (hφ.pull (ρ'.trans ρ)) ha
   have colIdentityMemValuationSubring := aevalGt_4 hD hT hK hNatDegreeLeN submoduleMatrix_8 hExplicitBoundsIdentity (hX.pull (ρ'.trans ρ)) (hφ.pull (ρ'.trans ρ)) (addGt_125 hD hT hK hNatDegreeLeN Γ'' hExplicitBoundsIdentity ha 0)
-  have BinaryPolynomialImpl := aevalGt_4 hD hT hK hNatDegreeLeN submoduleMatrix_8 hExplicitBoundsIdentity (hX.pull (ρ'.trans ρ)) (hφ.pull (ρ'.trans ρ)) (addGt_125 hD hT hK hNatDegreeLeN Γ'' hExplicitBoundsIdentity ha 1)
+  have argumentInProof_136 := aevalGt_4 hD hT hK hNatDegreeLeN submoduleMatrix_8 hExplicitBoundsIdentity (hX.pull (ρ'.trans ρ)) (hφ.pull (ρ'.trans ρ)) (addGt_125 hD hT hK hNatDegreeLeN Γ'' hExplicitBoundsIdentity ha 1)
   exact submoduleInProof_43.congr (hD.imp (hK.eq submoduleMatrix_8 P0 (zeroGt_2 hT hK submoduleMatrix_8))
-    (hK.eq submoduleMatrix_8 (hK.add submoduleMatrix_8 colIdentityMemValuationSubring (hK.mul submoduleMatrix_8 BinaryPolynomialImpl (hψ.pull ρ'))) (zeroGt_2 hT hK submoduleMatrix_8))) fun _ _ => by simp <;> exact Iff.rfl
+    (hK.eq submoduleMatrix_8 (hK.add submoduleMatrix_8 colIdentityMemValuationSubring (hK.mul submoduleMatrix_8 argumentInProof_136 (hψ.pull ρ'))) (zeroGt_2 hT hK submoduleMatrix_8))) fun _ _ => by simp <;> exact Iff.rfl
 
 omit hT hNatDegreeLeN in
 theorem submoduleGt_65 (extInProof_5 : CardInjectiveSupportMonomialPrimes) (hcomapEq : ArithmeticEffectiveFormCondition_4) {R : ∀ π x, Frame ℂ (C π x).K → Prop} (e : Γ.P → ℕ)

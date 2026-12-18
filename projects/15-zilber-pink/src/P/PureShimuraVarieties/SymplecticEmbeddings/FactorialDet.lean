@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.FreeAlgebraN
 set_option autoImplicit false
 
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 open Matrix
 
 section
@@ -464,4 +464,4 @@ theorem extCondition_2 (S : EvenAevalIdentityValuationData) : ExtCondition S := 
         · exact hPowEqLtTwoPowSelf p' b' hp' (by exact_mod_cast hpb')
     _ = ((Module.finrank ℚ k : ℝ) + η + 2) ^ (2 * factorialDet_3 D.L c0 + 4 * addBound_2) := by ring
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.AdelicGaloisAction.arithmeticActionSubring
 open Matrix SymplecticEmbeddingZilberPink.B
-open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity derivationInProof toR CoreCondition coefficientNormImpl TendstoFilterCondition ModelSequenceOfBlowupsCondition)
+open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 submoduleAddSubmonoid SubringIsHomogeneousOneData pNeEval ofRealIdentity derivationInProof toR CoreCondition ComplexStructureFacts TendstoFilterCondition ModelSequenceOfBlowupsCondition)
 variable {g n : ℕ}
 section
 variable {R : Type} [Field R] [CharZero R]
@@ -97,7 +97,7 @@ end
 def ToRToRIdentityCondition (Y : matrixSymplecticGroup g ℚ) : Prop := SubringIsHomogeneousOneData Y ∧ ∃ τ ∈ pNeEval g, ofRealIdentity τ = toR Y
 theorem toRIdentity_2 (A B : matrixSymplecticGroup g ℚ) : toR (A * B) = toR A * toR B := Matrix.map_mul (f := Rat.castHom ℝ)
 theorem toRIdentity_7 : toR (J (Fin g) ℚ) = J (Fin g) ℝ := by ext (i | i) (j | j) <;> simp [toR, J, one_apply, apply_ite Rat.cast]
-theorem ToRToRIdentityCondition.matrixAckMembership (l1 : coefficientNormImpl) {Y : matrixSymplecticGroup g ℚ} (h : ToRToRIdentityCondition Y) : Y * Y = -1 ∧ ∀ u, subringIdentity u (Y *ᵥ u) ≤ 0 := by
+theorem ToRToRIdentityCondition.matrixAckMembership (l1 : ComplexStructureFacts) {Y : matrixSymplecticGroup g ℚ} (h : ToRToRIdentityCondition Y) : Y * Y = -1 ∧ ∀ u, subringIdentity u (Y *ᵥ u) ≤ 0 := by
   obtain ⟨-, τ, t, e⟩ := h
   obtain ⟨a, -, p, -⟩ := (l1 g).1 τ t
   refine ⟨injectiveToR (by rw [toRIdentity_2, ← e, a]; exact ((map_neg (Rat.castHom ℝ).mapMatrix 1).trans (by rw [map_one])).symm),
@@ -148,7 +148,7 @@ theorem monicEqAlgebraMap {κ : Type} [Fintype κ] (x : κ → ℚ) : ∃ m y : 
   push_cast
   rfl
 
-theorem valuationBound_6 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (φ : matrixSymplecticGroup g ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ) (h1 : ∀ A, SubringIsHomogeneousOneData A → SubringIsHomogeneousOneData (φ A))
+theorem valuationBound_6 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (φ : matrixSymplecticGroup g ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ) (h1 : ∀ A, SubringIsHomogeneousOneData A → SubringIsHomogeneousOneData (φ A))
     (h2 : ∀ A B, SubringIsHomogeneousOneData A → SubringIsHomogeneousOneData B → φ (A * B - B * A) = φ A * φ B - φ B * φ A) (h3 : ∀ B, SubringIsHomogeneousOneData B → ∃ A, SubringIsHomogeneousOneData A ∧ φ A = B)
     (h4 : ∀ A, SubringIsHomogeneousOneData A → φ A = 0 → A = 0) (h5 : ∀ Y, ToRToRIdentityCondition Y → ToRToRIdentityCondition (φ Y)) (h6Impl : ∀ A, SubringIsHomogeneousOneData A → ∃ B, φ (derivationInProof A) = derivationInProof B) :
     ∃ β : submoduleAddSubmonoid g, ∀ A, SubringIsHomogeneousOneData A → φ A * derivationInProof β.1 = derivationInProof β.1 * A := by
@@ -237,7 +237,7 @@ theorem valuationBound_6 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondi
 
 theorem arithmeticActionIdentity_125 (γ : memPts n) (a : MatrixMvPolynomialCondition n ℚ) : isAdicCompleteIdeal (algebraMapIffMul γ *ᵥ a) = arithmeticAction γ (isAdicCompleteIdeal a) := funext fun i => by
   simp [isAdicCompleteIdeal, algebraMapIffMul, arithmeticAction, mulVec, dotProduct]
-theorem AlgebraicNumbersMatrixIntermediate.subgroupEquiv_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) {D : Dt} {b : Fin D.n → matrixSymplecticGroup g ℤ} {π} (h : AlgebraicNumbersMatrixIntermediate D b π) {γ} (a : ArithmeticActionCondition_2 D.L D.y₀ γ) :
+theorem AlgebraicNumbersMatrixIntermediate.subgroupEquiv_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) {D : Dt} {b : Fin D.n → matrixSymplecticGroup g ℤ} {π} (h : AlgebraicNumbersMatrixIntermediate D b π) {γ} (a : ArithmeticActionCondition_2 D.L D.y₀ γ) :
     ∃ β : submoduleAddSubmonoid g, ∀ x, rangeInclusion ℚ b (algebraMapIffMul γ *ᵥ x) * derivationInProof β.1 = derivationInProof β.1 * rangeInclusion ℚ b x := by
   obtain ⟨l, hl⟩ := (rangeInclusion ℚ b).exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 h.injectiveRangeInclusion)
   obtain ⟨φ, e⟩ : ∃ φ : matrixSymplecticGroup g ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ, ∀ x, φ (rangeInclusion ℚ b x) = rangeInclusion ℚ b (idealIdentity ℚ γ *ᵥ x) :=
@@ -260,7 +260,7 @@ theorem AlgebraicNumbersMatrixIntermediate.subgroupEquiv_2 (l1 : coefficientNorm
     refine ⟨e x ▸ h.castMatrix _, τ', t', ?_⟩
     rw [h.ofRealIdentity τ' t', c', e, toREqRangeInclusion, show isAdicCompleteIdeal (idealIdentity ℚ γ *ᵥ x) = _ from arithmeticActionIdentity_125 γ x, ← h.injectiveRangeInclusion c, arithmeticAction, arithmeticAction, mulVec_smul, map_smul]
 
-theorem derivationCondition_2 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) : DerivationCondition := fun _ _ _ _ s _ a => by
+theorem derivationCondition_2 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) : DerivationCondition := fun _ _ _ _ s _ a => by
   obtain ⟨b, rfl, h⟩ := rangeInclusionIdentity s
   exact h.subgroupEquiv_2 l1 l2Impl a
 

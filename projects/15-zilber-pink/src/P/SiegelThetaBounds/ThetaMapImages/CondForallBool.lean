@@ -38,7 +38,7 @@ theorem instLogDetMax_2 (R : ℕ → Prop) (b0Impl : 0 ≤ b) (b1Impl : 0 ≤ b'
   simpa using mvPolynomialNeAeval_2 (W := W) (𝒬 := 𝒬) (fun (t : Bool) p => cond t (p ∈ 𝒬 ∧ R p) (p ∈ 𝒬 ∧ ¬ R p)) (cond · 0 n) (cond · b b')
     (Bool.forall_bool.2 ⟨b1Impl, b0Impl⟩) (fun p a => (em (R p)).elim (fun r => ⟨true, a, r⟩) fun r => ⟨false, a, r⟩)
     (Bool.forall_bool.2 ⟨o', fun s _ a => aevalIff (o s a)⟩)
-theorem infinitePlaceLeLogHeight (h : PostCarrier W n b 𝒬) {B : ℝ} (constantZeroImpl : 0 ≤ B) (w : ∀ s, W s → ∑ p ∈ s, Real.log p ≤ B) :
+theorem infinitePlaceLeLogHeight (h : PostCarrier W n b 𝒬) {B : ℝ} (argumentInProof_141 : 0 ≤ B) (w : ∀ s, W s → ∑ p ∈ s, Real.log p ≤ B) :
     ∑ p ∈ 𝒬, Real.log p ≤ b + n * B := by
   obtain ⟨F, x, y, z⟩ := h
   have l := fun {s t : Finset ℕ} (a : s ⊆ t) => Finset.sum_le_sum_of_subset_of_nonneg a fun p _ _ => Real.log_natCast_nonneg p
@@ -47,12 +47,12 @@ theorem infinitePlaceLeLogHeight (h : PostCarrier W n b 𝒬) {B : ℝ} (constan
       exacts [let ⟨s, d, e⟩ := Finset.mem_sup.1 c; ⟨some ⟨s, d⟩, e⟩, ⟨none, Finset.mem_sdiff.2 ⟨a, c⟩⟩])
     (Option.forall.2 ⟨fun s a => (l a).trans y, fun t s a => (l a).trans (w _ (z _ t.2))⟩)
   simp only [Fintype.sum_option, Option.elim, Finset.sum_const, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul] at this
-  exact this.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right (Nat.cast_le.2 x) constantZeroImpl))
+  exact this.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_right (Nat.cast_le.2 x) argumentInProof_141))
 end PostCarrier
 
 variable {D : Dt} (C : D.BaseBaseIsAlgebraicYData) (ζ : ℂ) (m₀ m c : ℕ)
 def submoduleResidueField (B : ℕ) (η : ℝ) (y : MatrixMvPolynomialCondition D.n ℝ) (v : FlipCondition D.n ℤ) (s : Finset ℕ) : Prop :=
-  ∃ (I : CardZModCondition C m) (x : _) (k' : snocLast) (_ : NumberField k') (y' : Fin m → k') (w : _), x false = y ∧ RelativeInequalityAt I ζ x (fun i => y' i) ∧
+  ∃ (I : CardZModCondition C m) (x : _) (k' : snocLast) (_ : NumberField k') (y' : Fin m → k') (w : _), x false = y ∧ EncodesThetaRatios I ζ x (fun i => y' i) ∧
     y' I.z ≠ 0 ∧ Module.finrank ℚ k' ≤ B ∧ Height.logHeight (fun o : Option (Fin m) => o.elim 1 y') ≤ B * (η + 1) ∧
     ∀ P', B ≤ P' → Is I P' y' ∧ PrimeValuationCondition I ζ m₀ c P' x y' v s w
 variable {C ζ m₀ m c}
@@ -101,7 +101,7 @@ theorem addBoundCls_2 : IsConnectedCondition_2 := by
     have := Nat.ceil_lt_add_one (show 0 ≤ 4 * A by linarith)
     have := pow_le_pow_left₀ zero_le_two (show 2 ≤ A by linarith) 3
     nlinarith⟩
-  have BinaryPolynomialImpl : 2 ≤ P := by exact_mod_cast (show (2 : ℝ) ≤ P by linarith)
+  have argumentInProof_136 : 2 ≤ P := by exact_mod_cast (show (2 : ℝ) ≤ P by linarith)
   have P0 : (0 : ℝ) < P := by linarith
   have hk : Module.finrank ℚ k ≤ P := by exact_mod_cast (show (Module.finrank ℚ k : ℝ) ≤ P by linarith)
   have hN : N ≤ 2 ^ P := by
@@ -112,15 +112,15 @@ theorem addBoundCls_2 : IsConnectedCondition_2 := by
     rw [← pow_mul]; exact pow_le_pow_right₀ (by linarith) (by cases t <;> omega))
   have t0 := pow_nonneg (show 0 ≤ A by linarith) (4 * (d false + d true))
   have key := valuationIdentity_6 (fun (t : Bool) p => p.Prime ∧ ∃ O : ValuationSubring ℂ, O.valuation (p : ℂ) < 1 ∧ (notInPrime (S.C D) y O ↔ ¬ t) ∧
-      (t → ∃ σ, IsAlgebraicValuationCondition O σ ∧ ∃ a ∈ k, σ a ≠ a ∧ GeneralPositionImpl (S.C D) k y)) (fun _ => 2 * (η / P) + A ^ (4 * (d false + d true))) s (fun p hp => by
+      (t → ∃ σ, IsAlgebraicValuationCondition O σ ∧ ∃ a ∈ k, σ a ≠ a ∧ IsFieldOfDefinition (S.C D) k y)) (fun _ => 2 * (η / P) + A ^ (4 * (d false + d true))) s (fun p hp => by
     obtain ⟨pp, h⟩ := hs' p hp
     by_cases b : ∃ O : ValuationSubring ℂ, O.valuation (p : ℂ) < 1 ∧ notInPrime (S.C D) y O
     · obtain ⟨O, o, b⟩ := b
       exact ⟨false, pp, O, o, by simpa using b, by simp⟩
     · obtain ⟨O, σ, o, i, a, ackBound_6, n⟩ := hasDerivAtEqEta k p pp (h.resolve_right b)
       exact ⟨true, pp, O, o, by simpa using fun c => b ⟨O, o, c⟩, fun _ => ⟨σ, i, a, ackBound_6, n, g⟩⟩) fun t q hq => by
-    have o := sp t y k η U N P v q g.1 hs ⟨a1, a2⟩ pr BinaryPolynomialImpl hk hq
-    have hd := hd t P BinaryPolynomialImpl
+    have o := sp t y k η U N P v q g.1 hs ⟨a1, a2⟩ pr argumentInProof_136 hk hq
+    have hd := hd t P argumentInProof_136
     have IsNoetherianRingIsAlgebraicCondition : 1 ≤ P ^ c t := Nat.one_le_pow _ _ (by omega)
     rw [← Nat.cast_pow] at o
     beta_reduce at hd
@@ -134,7 +134,7 @@ theorem addBoundCls_2 : IsConnectedCondition_2 := by
     have := PostCarrier.infinitePlaceLeLogHeight (W := submoduleResidueField (S.C D) ζ m₀ (m t) (c t) Q η y v) o (B := Q * (η + 1) / (Q * Q * P : ℕ) + ((Q * Q * P : ℕ) : ℝ) ^ e t)
       (by positivity) (by
         rintro r ⟨I, x, k', _, y', w, rfl, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow⟩
-        refine ((he t I x k' y' U N _ v r w b1Impl (pointSubmoduleLePow _ primrecGtUnpair).1 b2Impl ⟨a1, a2⟩ pr (BinaryPolynomialImpl.trans u1) (b3Impl.trans primrecGtUnpair)
+        refine ((he t I x k' y' U N _ v r w b1Impl (pointSubmoduleLePow _ primrecGtUnpair).1 b2Impl ⟨a1, a2⟩ pr (argumentInProof_136.trans u1) (b3Impl.trans primrecGtUnpair)
           (hN.trans (Nat.pow_le_pow_right two_pos u1)) (pointSubmoduleLePow _ primrecGtUnpair).2).resolve_left fun h => evalEqOne (natDegreeScaleRoots h ?_)).trans (by gcongr)
         rw [pow_succ]; nlinarith [top t])
     have e1 : (Q : ℝ) * (Q * (η + 1) / (Q * Q * P : ℕ)) = η / P + 1 / P := by push_cast; field_simp

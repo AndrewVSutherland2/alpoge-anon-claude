@@ -33,7 +33,7 @@ end ClosedSubmoduleSystem
 private theorem submoduleSystemIdentity_60 {R : Type} [CommRing R] {M : SubmoduleSystem.{0} R} {ρ κ : Type} [Fintype ρ] [Fintype κ]
     (v : Matrix ρ κ R) (U : κ → M.Sub Unit) (W : M.Sub Unit) :
     (SubmoduleSystem.Sub.isUnitGtElim v fun i => U i ⊔ W) ⊔ W.pow ρ = SubmoduleSystem.Sub.isUnitGtElim v U ⊔ W.pow ρ := by
-  have : (SubmoduleSystem.Sub.isUnitGtElim v fun _ => W) ≤ W.pow ρ := Finset.sup_le fun i _ => DepCondition.scalarColumnImageBound _ _
+  have : (SubmoduleSystem.Sub.isUnitGtElim v fun _ => W) ≤ W.pow ρ := Finset.sup_le fun i _ => DepCondition.columnImageBound _ _
   rw [DepCondition.unfoldUniv, sup_assoc, sup_eq_right.2 this]
 
 namespace PreorderMonotoneMonotoneShiftData

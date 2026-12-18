@@ -372,7 +372,7 @@ public theorem liftCondition_117 : LiftCondition_88 := by
     have := j.isLt
     omega
   rw [coeffIdentity_161]
-  have hc0 := (independentInProof_2.2 β).heightImpl hgenericImage hE.inv hc le_rfl
+  have hc0 := (independentInProof_2.2 β).mem_and_ht_val_le hgenericImage hE.inv hc le_rfl
   refine hc0.2.trans ?_
   have hcast : ((factorialInProof_182 g D : ℕ) : ℝ) * (G (g + 2 * D) + (2 * D).factorial + 1) ≤
       G' (g + D) := by

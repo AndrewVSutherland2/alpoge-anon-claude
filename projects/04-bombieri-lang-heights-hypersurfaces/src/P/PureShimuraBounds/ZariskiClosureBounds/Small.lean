@@ -1,5 +1,5 @@
 import P.PureShimuraBounds.ZariskiClosureBounds.Vright
-import P.PureShimuraBounds.ZariskiClosureBounds.ScalarColumnImage
+import P.PureShimuraBounds.ZariskiClosureBounds.MulMemVanishingIdealIff
 
 set_option autoImplicit false
 set_option linter.deprecated false
@@ -40,9 +40,9 @@ theorem matrixRenameGt (p : 1 ≤ R) (h : ElimCardValuationSubringCondition R S)
     obtain ⟨n, rfl, -⟩ := coeff_rename_ne_zero j P m z
     exact (coeff_rename_mapDomain j i P n).symm ▸ u.2 n⟩
   simpa only [ev, eval_rename, c] using e _ _ (r P u) (r Q v)
-theorem impContainsSpecialLinearGt (coeffEqSign : SubringAddSubmonoidCondition) (b : ContainsSpecialLinearImpl R) (p : contDiffAtEqFderiv ℂ α ≤ R) (q : contDiffAtEqFderiv ℂ β ≤ R) {S : α × β → Prop} (h : ElimCardValuationSubringCondition R S) :
+theorem impContainsSpecialLinearGt (coeffEqSign : SubringAddSubmonoidCondition) (b : IsLarge R) (p : contDiffAtEqFderiv ℂ α ≤ R) (q : contDiffAtEqFderiv ℂ β ≤ R) {S : α × β → Prop} (h : ElimCardValuationSubringCondition R S) :
     ElimCardValuationSubringCondition (A 1 R) fun a => ∃ b, S (a, b) := fun w a w' a' e ⟨x, u⟩ => (coeffEqSign α β R b p q w a w' a' e x).imp fun _ v => h _ _ _ _ v u
-theorem elimCardSumGt (coeffEqSign : SubringAddSubmonoidCondition) (b : ContainsSpecialLinearImpl R) (p : contDiffAtEqFderiv ℂ α ≤ R) (q : contDiffAtEqFderiv ℂ β ≤ R) {S : α × β → Prop} (h : ElimCardValuationSubringCondition R S) :
+theorem elimCardSumGt (coeffEqSign : SubringAddSubmonoidCondition) (b : IsLarge R) (p : contDiffAtEqFderiv ℂ α ≤ R) (q : contDiffAtEqFderiv ℂ β ≤ R) {S : α × β → Prop} (h : ElimCardValuationSubringCondition R S) :
     ElimCardValuationSubringCondition (A 1 R) fun a => ∀ b, S (a, b) := fun w a w' a' e u x => (coeffEqSign α β R b p q w' a' w a (fun P Q p q => (e P Q p q).symm) x).elim
   fun y v => h _ _ _ _ (fun P Q p q => (v P Q p q).symm) (u y)
 theorem addIdentity_415 : contDiffAtEqFderiv ℂ (α × β) = contDiffAtEqFderiv ℂ α + contDiffAtEqFderiv ℂ β := Fintype.card_sum
@@ -69,7 +69,7 @@ theorem aevalEqZero_48 (c : Fintype.card (σ → Fin (d + 1)) ≤ R) (t : 1 + Fi
             map_one, one_mul, one_mul]
           exact congrArg₂ (· * ·) ((Finsupp.prod_single_index (by exact pow_zero _)).trans (pow_one _))
             (Finsupp.prod_mapDomain_index (fun _ => pow_zero _) fun _ _ _ => pow_add _ _ _)).trans (map_sum (aeval x.2) _ _).symm)) fun _ => map_zero _
-theorem small (coeffEqSign : SubringAddSubmonoidCondition) (wt : ContainsSpecialLinearElimCard) (rtImpl : SubringContainsSpecialLinear_6) (b : ContainsSpecialLinearImpl R) {S : α × (σ → ℂ) → Prop} (h : ElimCardValuationSubringCondition R S) (s : Fintype.card σ ≤ R)
+theorem small (coeffEqSign : SubringAddSubmonoidCondition) (wt : ContainsSpecialLinearElimCard) (rtImpl : SubringContainsSpecialLinear_6) (b : IsLarge R) {S : α × (σ → ℂ) → Prop} (h : ElimCardValuationSubringCondition R S) (s : Fintype.card σ ≤ R)
     (c : contDiffAtEqFderiv ℂ α + Fintype.card (σ → Fin (d + 1)) + Fintype.card (σ → Fin (d + 1)) ≤ R) (t : 1 + Fintype.card σ * d ≤ R) {a : α}
     (al : MvPolynomialMatrixCondition ℂ R a) (g : (σ → Fin (d + 1)) → ℂ) {i Z v} {U : Set ((σ → Fin (d + 1)) → ℂ)}
     (e : ∀ v, mNePolynomial d g * mNePolynomial d v ∈ vanishingIdeal ℂ {x | S (a, x)} ↔ v ∈ U) (u : AnalyticOnNhdBallMapsToKroneckerData U i Z v ∧ ∀ c', AnalyticOnNhdBallMapsToKroneckerData U i Z c' → c' = v) (μ) :
@@ -100,7 +100,7 @@ theorem small (coeffEqSign : SubringAddSubmonoidCondition) (wt : ContainsSpecial
     (((Ideal.finite_minimalPrimes_of_isNoetherianRing _ (vanishingIdeal ℂ {x | S (a, x)})).finite_subsets.countable.biUnion
       (t := fun 𝒮 _ => {v | AnalyticOnNhdBallMapsToKroneckerData {v | mNePolynomial d v ∈ sInf 𝒮} i Z v ∧ ∀ c', AnalyticOnNhdBallMapsToKroneckerData {v | mNePolynomial d v ∈ sInf 𝒮} i Z c' → ∀ j, c' j = v j}) fun _ _ =>
         Set.Subsingleton.countable fun x p y q => funext (q.2 x p.1)).mono fun v ⟨g, w⟩ => mem_biUnion (sep_subset _ (mNePolynomial d g ∉ ·)) (by
-          simp only [scalarColumnImage] at w; exact w))).1
+          simp only [mul_mem_vanishingIdeal_iff] at w; exact w))).1
   rw [addIdentity_45] at r
   exact addIdentity_45 1 5 R ▸ rtImpl.1 _ _ _ (l 5 b) (l 5 c0) (l 5 c1) a v (fun j => subringMono (rBound_3 5 R) (al j)) r (μ, ())
 theorem colLeSpan (he : MatrixMvPolynomialCondition_9) (fl : ContainsSpecialLinearNcardCondition) (rtImpl : SubringContainsSpecialLinear_6) (coeffEqSign : SubringAddSubmonoidCondition) (wt : ContainsSpecialLinearElimCard) : ContainsSpecialLinearCardCondition := fun α σ _ _ R S a b c s h => by
@@ -121,7 +121,7 @@ theorem colLeSpan (he : MatrixMvPolynomialCondition_9) (fl : ContainsSpecialLine
       (congrArg (eval · P) (funext (by
         rintro (_ | _)
         exacts [aeval_C _ _, aeval_X _ _])))⟩
-  unfold ContainsSpecialLinearImpl at b
+  unfold IsLarge at b
   obtain ⟨Y, hY⟩ : ∃ Y, Y = ack 6 (E 5 R) := ⟨_, rfl⟩
   obtain ⟨B, hB⟩ : ∃ B, B = ack 6 (E 8 Y) := ⟨_, rfl⟩
   have y0Impl : E 5 R ≤ Y := hY ▸ (lt_ack_right 6 _).le

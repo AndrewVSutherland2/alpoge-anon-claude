@@ -92,13 +92,13 @@ theorem logBound_291 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition)
     ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R,
     ∀ i₀ : ℕ, (i₀ : ℝ) * η ≤ C * Real.log Θ + 1 →
     ∀ e : ℕ, e * Real.log 2 ≤ 9 / 20 * sc.T ^ (1 / 1000 : ℝ) →
-      ZeroFreeHalfPlane.rangeIoi sc.n (FullImpl.rangeIndicator_2 (expMulPos h η hS.hh hS.hη hS.existsCongr i₀ hMap)
+      ZeroFreeHalfPlane.rangeIoi sc.n (CoreApproximation.rangeIndicator_2 (expMulPos h η hS.hh hS.hη hS.existsCongr i₀ hMap)
           fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0)
-        (FullImpl.rangeIndicator_2 (expMulPos h η hS.hh hS.hη hS.existsCongr i₀ hMap)
+        (CoreApproximation.rangeIndicator_2 (expMulPos h η hS.hh hS.hη hS.existsCongr i₀ hMap)
           fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) ≤ sc.T ∧
       ∃ (q : ℕ) (_ : NeZero q), (2 ^ e : ℝ) * 3 ^ m * (m + 1) * sc.T ^ 10 ≤ q ∧
         Real.log q ≤ sc.T ^ (1 / 1000 : ℝ) / 2 ∧
-        Nonempty (w.AtTopMeasureCondition sc q (FullImpl.rangeIndicator_2 (expMulPos h η hS.hh hS.hη hS.existsCongr i₀ hMap)
+        Nonempty (w.AtTopMeasureCondition sc q (CoreApproximation.rangeIndicator_2 (expMulPos h η hS.hh hS.hη hS.existsCongr i₀ hMap)
           fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0)) := by
   intro ce C
   obtain ⟨cF, hF⟩ := BoxShearEstimates.MeasurableCeilLtSelfPowTheory.existsNeZeroMeasurableCondition hH ce
@@ -114,10 +114,10 @@ theorem logBound_291 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition)
   have hFrameIdentity_4 : (0 : ℝ) < Θ := lt_of_lt_of_le (by norm_num) hLe_50
   have isPreconnectedInProof_12 : Θ ^ c ≤ sc.T := hS.hPowBound_11
   have hx : 1 ≤ x := by
-    have h2 : 1 < ⌈x⌉₊ := lt_of_lt_of_le (by norm_num) (le_trans hS.hLe_33 hS.isDedekindDomainNeIsIntegral.addBound_6)
+    have h2 : 1 < ⌈x⌉₊ := lt_of_lt_of_le (by norm_num) (le_trans hS.hLe_33 hS.scales.addBound_6)
     have := (Nat.lt_ceil.mp h2).le
     exact_mod_cast this
-  have hCutOutInWeightIdentity := CutOutInWeightImpl.PostCarrier.leTransMaxBound hx hComputableGt hS.isDedekindDomainNeIsIntegral
+  have hCutOutInWeightIdentity := ProductFamilyEstimates.PostCarrier.leTransMaxBound hx hComputableGt hS.scales
   have hPowEqLeTrans_117 : Θ ^ continuousGtFderiv ≤ sc.T := le_trans (pow_le_pow_right₀ hOneStrictBound_2 hComputableGt) isPreconnectedInProof_12
   have hLogBound_55 : 0 ≤ Real.log Θ := Real.log_nonneg hOneStrictBound_2
   have hi₀' : (i₀ : ℝ) * η ≤ ((max cF C : ℕ) : ℝ) * Real.log Θ + 1 := by
@@ -152,7 +152,7 @@ theorem logBound_291 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition)
   have hLogBound_37 : Real.log sc.T ≤ Θ := by
     have hhT : sc.T ≤ h * sc.T := le_mul_of_one_le_left hT0Impl.le hh1Impl
     exact (Real.log_le_log hT0Impl hhT).trans hS.hLogBound_11
-  have transvectionInProof_6 : ZeroFreeHalfPlane.rangeIoi sc.n (FullImpl.rangeIndicator_2 (expMulPos h η hS.hh hS.hη hS.existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) (FullImpl.rangeIndicator_2 (expMulPos h η hS.hh hS.hη hS.existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) ≤ sc.T := by
+  have transvectionInProof_6 : ZeroFreeHalfPlane.rangeIoi sc.n (CoreApproximation.rangeIndicator_2 (expMulPos h η hS.hh hS.hη hS.existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) (CoreApproximation.rangeIndicator_2 (expMulPos h η hS.hh hS.hη hS.existsCongr i₀ hMap) fun i => if i ∈ BoxNeZeroTheory.rangeFilter_19 η i₀ hMap then m else 0) ≤ sc.T := by
     have hLamIdentity_3 : (1 : ℝ) ≤ 3 * h := by linarith
     refine (ZeroFreeHalfPlane.rangeIoiLeLog hst.1 h1b hLamIdentity_3 fun j μ hNeInProof =>
       ⟨lt_of_le_of_lt hAddBound_15 (hsupp j μ hNeInProof).1, (hsupp j μ hNeInProof).2⟩).trans ?_
@@ -205,7 +205,7 @@ theorem logBound_291 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition)
       exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity)
         (mul_le_mul_of_nonneg_right formHeightInProof_10 hT0Impl.le) cF) (by positivity)
     exact hF w sc (expMulPos h η hS.hh hS.hη hS.existsCongr i₀ hMap) (ZeroFreeHalfPlane.InvAntiLeMulOfOneLeRightTheory.coefficientNormOneLePow   hStepIdentity_2 (le_max_left cF C))
-      hExistsCongrIdentity_2 hS.isDedekindDomainNeIsIntegral.fderivEqElim invLeInv.1.2 _ _ hst hSubmoduleGtSubmoduleCard h1b hYDvdQ
+      hExistsCongrIdentity_2 hS.scales.fderivEqElim invLeInv.1.2 _ _ hst hSubmoduleGtSubmoduleCard h1b hYDvdQ
       (logInProof_150.trans (le_trans (by linarith [Real.rpow_nonneg hT0Impl.le (1 / 1000 : ℝ)])    hScEqHT))
 
 end ArtinLSeries.Base.BaseCeilLtAddOneTheory

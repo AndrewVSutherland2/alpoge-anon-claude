@@ -40,9 +40,9 @@ private theorem existsIco {g : TendstoFinsetSumCondition} {μ : ℝ} (hμ : g.β
       g.hValuePos.le
     linarith
 
-private theorem unfoldTowerConstantsEq {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) {i : ℕ} {μ : ℝ} (hβ : g.β < μ)
+private theorem unfoldTowerConstantsEq {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) {i : ℕ} {μ : ℝ} (hβ : g.β < μ)
     (hμ : μ ∈ g.tendstoGtElimDistinct i) : t.rangeIndicator μ = t.finiteTypeEqSpec i := by
-  unfold TowerConstantsImpl.rangeIndicator
+  unfold AntitoneWindowProfile.rangeIndicator
   simp only [show ¬μ ≤ g.β from not_le.mpr hβ, ↓reduceIte]
   by_cases hi : i < g.K
   · rw [Finset.sum_eq_single i]
@@ -59,32 +59,32 @@ private theorem unfoldTowerConstantsEq {g : TendstoFinsetSumCondition} {L : ℕ}
       exact hi (this ▸ Finset.mem_range.mp hj)
     simp [Set.indicator_of_notMem this]
 
-private theorem existsTowerConstantsAbsurd {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) (μ : ℝ) :
+private theorem existsTowerConstantsAbsurd {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) (μ : ℝ) :
     ∃ i : ℕ, t.rangeIndicator μ = t.finiteTypeEqSpec i ∧ (g.β < μ → μ ∈ g.tendstoGtElimDistinct i) := by
   by_cases hβ : μ ≤ g.β
-  · exact ⟨0, by simp [TowerConstantsImpl.rangeIndicator, hβ], fun h => absurd hβ (not_le.mpr h)⟩
+  · exact ⟨0, by simp [AntitoneWindowProfile.rangeIndicator, hβ], fun h => absurd hβ (not_le.mpr h)⟩
   · obtain ⟨i, hi⟩ := existsIco (not_le.mp hβ)
     exact ⟨i, unfoldTowerConstantsEq t (not_le.mp hβ) hi, fun _ => hi⟩
 
-theorem antitoneInProof_8 {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) : Antitone t.rangeIndicator := by
+theorem antitoneInProof_8 {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) : Antitone t.rangeIndicator := by
   intro μ μ' h
   obtain ⟨j, hj, hj'⟩ := existsTowerConstantsAbsurd t μ'
   rw [hj]
   by_cases hβ : μ ≤ g.β
-  · rw [show t.rangeIndicator μ = t.finiteTypeEqSpec 0 by simp [TowerConstantsImpl.rangeIndicator, hβ]]
+  · rw [show t.rangeIndicator μ = t.finiteTypeEqSpec 0 by simp [AntitoneWindowProfile.rangeIndicator, hβ]]
     exact_mod_cast t.anti (Nat.zero_le j)
   · have hβ' : g.β < μ := not_le.mp hβ
     obtain ⟨i, hi⟩ := existsIco hβ'
     rw [unfoldTowerConstantsEq t hβ' hi]
     exact_mod_cast t.anti (iLeJ_2 hi (hj' (hβ'.trans_le h)) h)
 
-theorem valueNonneg_69 {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) (μ : ℝ) :
+theorem valueNonneg_69 {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) (μ : ℝ) :
     0 ≤ t.rangeIndicator μ ∧ t.rangeIndicator μ ≤ t.n := by
   obtain ⟨i, hi, -⟩ := existsTowerConstantsAbsurd t μ
   rw [hi]
   exact ⟨Nat.cast_nonneg _, by exact_mod_cast t.anti (Nat.zero_le i)⟩
 
-theorem valueEqZero_169 {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) {tA : ℕ} (htA : tA < g.K)
+theorem valueEqZero_169 {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) {tA : ℕ} (htA : tA < g.K)
     (h0 : ∀ i, tA ≤ i → t.finiteTypeEqSpec i = 0) {μ : ℝ} (hμ : g.β * Real.exp (g.K * g.η) ≤ μ) : t.rangeIndicator μ = 0 := by
   have hK : 1 ≤ g.K := by omega
   have hβ : g.β < μ := by

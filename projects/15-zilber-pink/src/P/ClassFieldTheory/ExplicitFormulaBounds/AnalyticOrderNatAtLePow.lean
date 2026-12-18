@@ -4,7 +4,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtCore
 import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtLeLog
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace TendstoIioCondition
 
@@ -85,4 +85,4 @@ theorem analyticOrderNatAtLePow (F : ℂ → ℂ) (hF : Differentiable ℂ F) (h
 
 end TendstoIioCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

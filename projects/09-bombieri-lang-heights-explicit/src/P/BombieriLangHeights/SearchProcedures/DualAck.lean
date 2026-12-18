@@ -5,13 +5,13 @@ import P.BombieriLangHeights.SearchProcedures.FilterConditionSwap
 import P.BombieriLangHeights.SearchProcedures.PureAnd
 import P.BombieriLangHeights.SearchProcedures.Derivation
 import P.BombieriLangHeights.SearchProcedures.OfEqForallCongr
-import P.BombieriLangHeights.SearchProcedures.UniformMordellCountSharpEqRoot
+import P.BombieriLangHeights.SearchProcedures.WordsOfLength
 import P.BombieriLangHeights.SearchProcedures.BasisDerivation
 import P.BombieriLangHeights.SearchProcedures.IsDomainMvPowerSeries
-import P.BombieriLangHeights.SearchProcedures.UniformMordellCountSharpEqRoot2
+import P.BombieriLangHeights.SearchProcedures.WordsOfLength2
 import P.BombieriLangHeights.SearchProcedures.HeightOneSpectrum
 import P.BombieriLangHeights.SearchProcedures.Sound
-import P.BombieriLangHeights.GeneralTypeModels.KerLiftAlgHomogeneousComponent
+import P.BombieriLangHeights.GeneralTypeModels.EvalAlongLine
 import P.BombieriLangHeights.SearchProcedures.SubMembership
 import P.BombieriLangHeights.SearchProcedures.EnumerateFlatMap
 import P.BombieriLangHeights.SearchProcedures.VarInt

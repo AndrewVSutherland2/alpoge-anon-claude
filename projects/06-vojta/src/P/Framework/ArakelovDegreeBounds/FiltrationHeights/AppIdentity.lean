@@ -68,7 +68,7 @@ end Lattice
 
 variable {R : Type} [CommRing R] {N N' : FiniteMassSubmoduleSystem.{u} R}
 
-theorem comapSubmoduleEqSub_2 {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι R) (B : N.Sub κ) :
+theorem comapEqSub_2 {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι R) (B : N.Sub κ) :
     rank (B.comap t : N.Sub ι) = rank (⊤ : N.Sub ι) + rank B - rank ((⊤ : N.Sub ι).map t ⊔ B : N.Sub κ) := by
   have e := congrArg ENNReal.toReal (N.rel_map t ⊤ B)
   rw [relEqSub le_sup_right, relEqSub le_top] at e
@@ -96,13 +96,13 @@ theorem appIdentity_31 {P : ∀ (ι : Type) [Fintype ι], N.Sub ι → N'.Sub ι
   have hbot : ∀ ι [Fintype ι], f ι ⊥ = ⊥ := fun ι _ => CompleteRankLattice.aEqBot ((hlg ι ⊥).trans FiniteMassSubmoduleSystem.rank_bot).le
   have hcomap : ∀ {ι κ} [Fintype ι] [Fintype κ] (t : Matrix κ ι R) (B : N.Sub κ),
       f ι (B.comap t) = (f κ B).comap t := fun {ι κ} _ _ t B => by
-    refine aEqB_4 (Sub.comapSubmoduleIff.1 ?_) (le_of_eq ?_)
+    refine aEqB_4 (Sub.comapIff.1 ?_) (le_of_eq ?_)
     · rw [← hmapImpl]
-      exact OrderHomClass.mono (f κ) (Sub.comapSubmoduleLeB t B)
+      exact OrderHomClass.mono (f κ) (Sub.comapLeB t B)
     · have e : f κ ((⊤ : N.Sub ι).map t ⊔ B) = (⊤ : N'.Sub ι).map t ⊔ f κ B := by
         rw [← htop, ← hmapImpl]
         exact SupHomClass.map_sup (f κ) _ B
-      rw [comapSubmoduleEqSub_2, ← e, ← htop, hlg, hlg, hlg, hlg, comapSubmoduleEqSub_2]
+      rw [comapEqSub_2, ← e, ← htop, hlg, hlg, hlg, hlg, comapEqSub_2]
   exact ⟨⟨fun ι _ => ⟨f ι, htop ι, hbot ι⟩, hmapImpl, hcomap⟩, hlg, ext⟩
 
 end ArithmeticProofFramework.BasisTensorProductTheory

@@ -33,7 +33,7 @@ theorem powLeJ_2 {t J : ℝ} {b : ℕ} (ht : 20 ≤ t) (hpb : t ^ (10 * (b + 30)
 
 theorem powNonneg_6 {t : ℝ} {b : ℕ} {Λ : Finset ℝ} (ht : 0 ≤ t) (hη : 0 < subringMembership t ∧ subringMembership t < 1 / 4)
     (hmem : ∀ l ∈ Λ, 0 < l ∧ ResidueGeometry.hiEnd (subringMembership t) l ≤ t ^ b) (hcard : (Λ.card : ℝ) ≤ 2 * t ^ 2) :
-    0 ≤ zilberPinkHeightsIdentity t Λ ∧ zilberPinkHeightsIdentity t Λ ≤ 2 * t ^ 2 * t ^ (2 * b) := by
+    0 ≤ windowSecondMoment t Λ ∧ windowSecondMoment t Λ ≤ 2 * t ^ 2 * t ^ (2 * b) := by
   obtain ⟨hValueNonneg_21, hOneBound_22⟩ := hη
   have hlo : ∀ l ∈ Λ, 0 ≤ ResidueGeometry.lo (subringMembership t) l ∧ ResidueGeometry.lo (subringMembership t) l ≤ t ^ b := by
     intro l hl
@@ -53,7 +53,7 @@ theorem powNonneg_6 {t : ℝ} {b : ℕ} {Λ : Finset ℝ} (ht : 0 ≤ t) (hη : 
     have := Real.log_le_sub_one_of_pos (by linarith : (0 : ℝ) < (1 + subringMembership t / 2) / (1 - subringMembership t / 4))
     linarith
   refine ⟨Finset.sum_nonneg fun l _ => mul_nonneg (sq_nonneg _) hWLeD.1, ?_⟩
-  calc zilberPinkHeightsIdentity t Λ ≤ Λ.card • (t ^ b) ^ 2 := Finset.sum_le_card_nsmul _ _ _ fun l hl =>
+  calc windowSecondMoment t Λ ≤ Λ.card • (t ^ b) ^ 2 := Finset.sum_le_card_nsmul _ _ _ fun l hl =>
         (mul_le_of_le_one_right (sq_nonneg _) hWLeD.2).trans (pow_le_pow_left₀ (hlo l hl).1 (hlo l hl).2 2)
     _ = (Λ.card : ℝ) * (t ^ b) ^ 2 := nsmul_eq_mul _ _
     _ ≤ 2 * t ^ 2 * (t ^ b) ^ 2 := mul_le_mul_of_nonneg_right hcard (by positivity)
@@ -171,7 +171,7 @@ theorem hzErr : ErrCondition := by
   have hLogIdentity_12 : (20 : ℝ) ≤ W.t := by linarith [hB.hPowBound_14.2.1]
   have hJ0Impl : 0 < W.J := by linarith [hB.hJBound]
   have hz0Impl : 0 ≤ z := by nlinarith
-  have hκ : 0 ≤ zilberPinkHeightsIdentity W.t W.Λ ∧ zilberPinkHeightsIdentity W.t W.Λ ≤ 2 * W.t ^ 2 * W.t ^ (2 * W.b) :=
+  have hκ : 0 ≤ windowSecondMoment W.t W.Λ ∧ windowSecondMoment W.t W.Λ ≤ 2 * W.t ^ 2 * W.t ^ (2 * W.b) :=
     powNonneg_6 (by linarith) (valueNonneg_19 W.logInProof_11.largeImpl) W.logInProof_11.mem W.logInProof_11.card
   have hj : ((j : ℕ) : ℝ) + 1 ≤ W.t := by
     have : ((j : ℕ) : ℝ) + 1 ≤ n := by exact_mod_cast Nat.succ_le_of_lt j.isLt

@@ -9,12 +9,12 @@ noncomputable section
 namespace UniformPoints.RelCardinalTheory.C
 open Set UniformBounds UniformPoints.C
 theorem prodMemF {k F M σ τ ι ι' κ κ' : Type} [Field k] [Field F] [Field M] [Algebra k M] [Algebra F M] [Fintype σ] [DecidableEq σ] [Fintype τ] [DecidableEq τ] {E : σ → Derivation k M M}
-    {E' : τ → Derivation F M M} {Θ carrierInProof : M} {b : ι → M} {b' : ι' → M} {m : ℕ} {f : κ → M} (ε : κ' → κ) (h : ValuationMatrixCondition E' F carrierInProof b' m f) (a : ∀ O, KillKillData F O → ∀ x, RelativeInequalityAt E' O m (x * carrierInProof ^ m) 1 → RelativeInequalityAt E O m (x * Θ ^ m) 1)
+    {E' : τ → Derivation F M M} {Θ carrierInProof : M} {b : ι → M} {b' : ι' → M} {m : ℕ} {f : κ → M} (ε : κ' → κ) (h : ValuationMatrixCondition E' F carrierInProof b' m f) (a : ∀ O, KillKillData F O → ∀ x, BoundedByJacobianPow E' O m (x * carrierInProof ^ m) 1 → BoundedByJacobianPow E O m (x * Θ ^ m) 1)
     (c : ∀ O, KillKillData F O → (∀ i, b i ∈ O) → ∀ i, b' i ∈ O) : ValuationMatrixCondition E F Θ b m (f ∘ ε) := fun O d j l => ⟨fun π u => by
   have := (h O d (ε j) l).1 π u
   rw [mul_right_comm] at this ⊢
   exact a O d _ this, fun n => a O d _ ((h O d (ε j) l).2 (c O d n))⟩
-theorem ringHomBound (flt : UniformPoints.C.CardConditionCardCondition) (hcnImpl : UniformPoints.C.AlgebraMapMatrixCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (rel : UniformBounds.MvPolynomialCardCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) : UniformPoints.C.IdealMvPolynomialCondition_3 := by
+theorem ringHomBound (flt : UniformPoints.C.CardConditionCardCondition) (hcnImpl : UniformPoints.C.AlgebraMapMatrixCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (rel : UniformBounds.MvPolynomialCardCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) : UniformPoints.C.IdealMvPolynomialCondition_3 := by
   intro k K M _ _ _ _ _ _ _ _ σ _ _ z D y E subringInProof_8 gen submoduleZMod _ μ l F _ _ _ _ algebraMapIdentity_5 _ p _ ⟨analyticAtInProof, v, g, tb, g0Impl, hg⟩ d B hp _ aevalLeMul
   have algebraMapIdentity_6 := NsmulOneIsEquivValuationValuationTheory.C.algebraMapIdentity_6 subringInProof_8 submoduleZMod
   have tr := NsmulOneIsEquivValuationValuationTheory.C.algebraicIndependentEqZero subringInProof_8 submoduleZMod
@@ -61,7 +61,7 @@ theorem ringHomBound (flt : UniformPoints.C.CardConditionCardCondition) (hcnImpl
   obtain ⟨D', f', -⟩ := (vEqZero F M submoduleZMod_2 _ _ be).1
   obtain ⟨c, c0, hc⟩ := (uniformPoints_9 k M submoduleZMod.fg _ _ E submoduleZMod).2.2 F _ _ D' f'
   obtain ⟨l, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero analyticAtInProof.ne'
-  obtain ⟨W, ψ, castAddEqEval, hψ⟩ := relativeInequalityAtMembership subringInProof_8 gen submoduleZMod tr fieldRangeInProof_6 uniformBounds_2 tb tt g0Impl l fun o O d n π u => by
+  obtain ⟨W, ψ, castAddEqEval, hψ⟩ := boundedByJacobianPowMembership subringInProof_8 gen submoduleZMod tr fieldRangeInProof_6 uniformBounds_2 tb tt g0Impl l fun o O d n π u => by
     have := (hcnImpl k K M σ z D y E subringInProof_8 gen submoduleZMod _ analyticAtInProof).1 _ (kl o) O d n π u
     simpa only [contDiffAtEqFderiv analyticAtInProof, Nat.add_sub_cancel] using this
   have EvalEvalCondition : algebraMap K M g ≠ 0 := (map_ne_zero _).2 g0Impl

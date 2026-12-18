@@ -16,7 +16,7 @@ noncomputable section
 
 namespace ArtinLSeries.PlaceApproximation
 
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.ClosedImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ArtinLSeries.PlaceApproximation.UnitLatticeChange
 
 variable {𝔽 O : Type} [Field 𝔽] [CharZero 𝔽] [CommRing O] [IsDomain O] [Algebra O 𝔽] {M : FiniteMassSubmoduleSystem.{0} 𝔽}
   {P : Nat.Primes} {𝔓 : Ideal O} (B : PairCondition 𝔽 O M P 𝔓)
@@ -34,7 +34,7 @@ theorem unfoldDifPosEq (h : ElimInrCondition B.T n.pt.1) (z : M.F) :
 
 theorem integralIdentityEqZero_6 (h : ElimInrCondition B.T n.pt.1) (hn : B.surjectiveIffValuation.integralIdentity n = 0) {m : B.T.toLatticeSystem.X}
     (hm : B.surjectiveIffValuation.integralIdentity m = 0) : (B.isTranscendenceBasisInProof n.pt.1 h).surjectiveIffValuation.integralIdentity ((algebraicIndependentEqZero h).symm m) = 0 := by
-  have h1 := ClosedImpl.integralIdentityIdentity_12 h ((algebraicIndependentEqZero h).symm m).pt.2
+  have h1 := UnitLatticeChange.integralIdentityIdentity_12 h ((algebraicIndependentEqZero h).symm m).pt.2
   rw [Fintype.card_unit, Nat.cast_one, one_mul] at h1
   have h2 : B.T.toLatticeSystem.logIndex ((algebraicIndependentEqZero h).symm m).pt.1 = B.T.toLatticeSystem.logIndex m.pt.1 :=
     congrArg B.T.toLatticeSystem.logIndex (subtypeEqInProof_3 h m)
@@ -107,7 +107,7 @@ theorem divLeOneCastNonneg (h : ElimInrCondition B.T n.pt.1) {z : M.F} {a : ℝ}
     rw [div_le_one (by positivity)]
     linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
   have hb := LeOfRealIffToRealLeTendstoOfRealTheory.boundedDegree_64 (tendstoGtInlBound h z hδ) fun k =>
-    (congrArg (fun p => B.T.BoundedDegreeImpl p φ) (subtypeEqInProof h _)).mpr
+    (congrArg (fun p => B.T.NearUnitLattice p φ) (subtypeEqInProof h _)).mpr
       (hφ _ (StepCondition.rangeInlBound_2 hz (hδ k))
         (StepCondition.negLeNegTransLt (StepCondition.inlBound hz (hδ k)) (by linarith [hδ1 k])))
   exact ⟨(algebraicIndependentEqZero h ((B.isTranscendenceBasisInProof n.pt.1 h).surjectiveIffValuation.isUnitIffEval z)).pt.2, φ, hb⟩
@@ -116,7 +116,7 @@ theorem integralIdentityIdentity_25 (h : ElimInrCondition B.T n.pt.1) (z : M.F) 
   rw [unfoldDifPosEq h]
   have h0 : (B.T.isTranscendenceBasisInProof n.pt.1 h).toLatticeSystem.logIndex ((B.isTranscendenceBasisInProof n.pt.1 h).surjectiveIffValuation.isUnitIffEval z).pt.1 = 0 :=
     ((B.isTranscendenceBasisInProof n.pt.1 h).surjectiveIffValuation.integralIdentityIdentity z z).2.1
-  have h1 := ClosedImpl.integralIdentityIdentity_12 h ((B.isTranscendenceBasisInProof n.pt.1 h).surjectiveIffValuation.isUnitIffEval z).pt.2
+  have h1 := UnitLatticeChange.integralIdentityIdentity_12 h ((B.isTranscendenceBasisInProof n.pt.1 h).surjectiveIffValuation.isUnitIffEval z).pt.2
   rw [Fintype.card_unit, Nat.cast_one, one_mul] at h1
   have h2 : B.T.toLatticeSystem.logIndex (algebraicIndependentEqZero h ((B.isTranscendenceBasisInProof n.pt.1 h).surjectiveIffValuation.isUnitIffEval z)).pt.1 =
       B.T.toLatticeSystem.logIndex ((B.isTranscendenceBasisInProof n.pt.1 h).surjectiveIffValuation.isUnitIffEval z).pt.1 :=

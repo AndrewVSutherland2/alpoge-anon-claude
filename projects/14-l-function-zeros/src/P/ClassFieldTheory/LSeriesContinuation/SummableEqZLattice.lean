@@ -7,7 +7,7 @@ import P.ClassFieldTheory.LSeriesContinuation.ExpEqVolume
 import P.ClassFieldTheory.LSeriesContinuation.BasisOfFractionalIdealIdentity
 import P.ClassFieldTheory.LSeriesContinuation.ContinuousConjIdentity
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding Complex MeasureTheory
 
@@ -85,10 +85,10 @@ theorem summableEqZLattice (M : FractionalIdeal (𝓞 K)⁰ K) (hM : M ≠ 0)
     (hgd : ∀ z, ‖g z‖ ≤ C * Real.exp (-c * ‖z‖ ^ 2))
     (hNormLeExp_2 : ∀ z, ‖expConjIdentity K g z‖ ≤ C * Real.exp (-c * ‖z‖ ^ 2)) (r : K) :
     (Summable fun m : (M : Set K) ↦ g (mixedEmbedding K (r + m))) ∧
-    (Summable fun b : DeductionImpl.LSeriesContinuation.hspanLinearMap (M : Set K) ↦ expConjIdentity K g (mixedEmbedding K b)) ∧
+    (Summable fun b : ClassFieldTheory.LSeriesContinuation.hspanLinearMap (M : Set K) ↦ expConjIdentity K g (mixedEmbedding K b)) ∧
     ∑' m : (M : Set K), g (mixedEmbedding K (r + m)) =
       ((ZLattice.covolume (mixedEmbedding.idealLattice K (Units.mk0 M hM)) : ℝ) : ℂ)⁻¹ *
-        ∑' b : DeductionImpl.LSeriesContinuation.hspanLinearMap (M : Set K), expConjIdentity K g (mixedEmbedding K b) *
+        ∑' b : ClassFieldTheory.LSeriesContinuation.hspanLinearMap (M : Set K), expConjIdentity K g (mixedEmbedding K b) *
           exp (((2 * Real.pi * ((Algebra.trace ℚ K (r * b) : ℚ) : ℝ) : ℝ) : ℂ) * I) := by
   set J : (FractionalIdeal (𝓞 K)⁰ K)ˣ := Units.mk0 M hM with hJImpl
   set wittVector_5 := basisOfFractionalIdeal K J with hValueEqZero_18
@@ -96,7 +96,7 @@ theorem summableEqZLattice (M : FractionalIdeal (𝓞 K)⁰ K) (hM : M ≠ 0)
   set cd := wittVector_5.traceDual with hcd
   have heImpl : ∀ i, e i = mixedEmbedding K (wittVector_5 i) := fun i ↦ fractionalIdealLatticeBasis_apply K J i
   set aEqB_32 := equivOfBijective_9 wittVector_5 (M : Set K) (basisOfFractionalIdealIdentity_2 M hM) with wittVector_137
-  set natTheorGt := equivOfBijective_9 cd (DeductionImpl.LSeriesContinuation.hspanLinearMap (M : Set K)) (basisOfFractionalIdealIdentity M hM)
+  set natTheorGt := equivOfBijective_9 cd (ClassFieldTheory.LSeriesContinuation.hspanLinearMap (M : Set K)) (basisOfFractionalIdealIdentity M hM)
     with mixedSpaceInProof_8
   set β : (Module.Free.ChooseBasisIndex ℤ J → ℤ) → mixedSpace K :=
     fun k ↦ mixedEmbedding K (∑ j, (k j : ℚ) • cd j) with hAddIdentity_9
@@ -178,4 +178,4 @@ theorem summableEqZLattice (M : FractionalIdeal (𝓞 K)⁰ K) (hM : M ≠ 0)
     rw [mul_assoc, mul_comm (cexp _)]
     rfl
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

@@ -33,13 +33,13 @@ theorem compactnessRegSpecialise : DomIntegralIdentityFinFaceData :=
   have h := isAlgebraicAdjoin
   have aevalEqPolynomial := charZeroCharZeroOfInjectiveAlgebra_6
   have common := bGtHconn bGt
-  have cardBound := hrangeHdisc h.openPartialHomeomorphEqTarget qualitativeNaturalAbc
+  have cardBound := hrangeHdisc h.openPartialHomeomorphEqTarget adjoinPoints_isEmbedding_range_eq_pts
   have proj := bGtFderivCondition bGt common
   have levels := CoeffCondition.factorialConditionMonicCondition bGt
   ⟨bGt, filterTopBGt, h.logInProof_20, h.spanBound_3, aevalEqPolynomial, powIffMemABound, finiteTypeSubalgebra powIffMemABound, idealSpan_15,
     hcDerivationIdentity, boundOneLeAbs aevalEqPolynomial powIffMemABound hcDerivationIdentity, containsSpecialLinear_3,
-    bGt_3 bGt h.cover qualitativeNaturalAbc cardBound (mvPolynomialAeval_17 qualitativeNaturalAbc cardBound)
-      (hrangeSubalgebra h.bounded qualitativeNaturalAbc) (pointsHrange h.rankLePow h.toSubringLocalRing qualitativeNaturalAbc),
+    bGt_3 bGt h.cover adjoinPoints_isEmbedding_range_eq_pts cardBound (mvPolynomialAeval_17 adjoinPoints_isEmbedding_range_eq_pts cardBound)
+      (hrangeSubalgebra h.bounded adjoinPoints_isEmbedding_range_eq_pts) (pointsHrange h.rankLePow h.toSubringLocalRing adjoinPoints_isEmbedding_range_eq_pts),
     proj, connectedSpaceInProof memClosureIffNhdsNotNonemptyIffEq common preMvPolynomial
       (hSpaceHchart (elimSubsetAdjoin aevalEqPolynomial) preMvPolynomial) keyOpenPartialHomeomorph mvPolynomialAlgebraMap_4 proj,
     inlIdentityExpBound, common,
@@ -55,8 +55,8 @@ theorem principalWeightsHlCommon : FilterConditionBasisCondition :=
 
 theorem hsplitHrange : SystemCondition_2 := hsplitHrange_2 principalWeightsHlCommon
 
-theorem genusInProof_5 : GenusImpl.SystemCharZeroCondition_2 :=
-  genusCondition_5 factorialMulDivCancel pointForms (subalgebraAdjoin GenusImpl.NormalForms.hnormPull) biUnionMinpoly
+theorem genusInProof_5 : PointedCurveNormalForms.SystemCharZeroCondition_2 :=
+  genusCondition_5 factorialMulDivCancel pointForms (subalgebraAdjoin PointedCurveNormalForms.NormalForms.hnormPull) biUnionMinpoly
     formsMembershipHimage
 
 end Arithmetic.MilnorWood.Cone

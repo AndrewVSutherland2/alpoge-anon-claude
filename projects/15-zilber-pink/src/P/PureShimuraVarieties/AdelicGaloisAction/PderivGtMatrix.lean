@@ -7,11 +7,11 @@ noncomputable section
 namespace PureShimura.Top.U
 open Matrix Module PureShimura.L PureShimura.Lie
 
-theorem connectedComponentInNonemptyIffMem (l1 : SiegelModularVarieties.coefficientNormImpl) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) {n g m : ℕ} {L : LieLattice n} {J y : MatrixMvPolynomialCondition n ℝ} (c : SymplecticEmbeddingZilberPink.UniformlyEncardCondition L J g m) (h : y ∈ hermitianDomain L J) :
+theorem connectedComponentInNonemptyIffMem (l1 : SiegelModularVarieties.ComplexStructureFacts) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) {n g m : ℕ} {L : LieLattice n} {J y : MatrixMvPolynomialCondition n ℝ} (c : SymplecticEmbeddingZilberPink.UniformlyEncardCondition L J g m) (h : y ∈ hermitianDomain L J) :
     Nonempty (SymplecticEmbeddingZilberPink.UniformlyEncardCondition L y g m) := by
   obtain ⟨τ, a, b⟩ := on g n m L J c (connectedComponentIn_nonempty_iff.1 ⟨y, h⟩) y h
   exact ⟨{ c with τ₀ := τ, mem := a.1, ofRealIdentity := (((l1 g).1 τ a.1).2.2.2.2 _).2 b.symm }⟩
-theorem pderivGtMatrix (l1 : SiegelModularVarieties.coefficientNormImpl) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (hc : PtsBijOnCondition) (fullEqSingle : PtsCondition) (evalEqFderiv : SubringCharZeroCondition) (matrixEqAeval : MatrixCondition_9) (factorialBound : NumberFieldFinrankCondition_2) (ext : PtsMatrixCondition_2) (mv : IsAlgClosedCharZeroCondition_3)
+theorem pderivGtMatrix (l1 : SiegelModularVarieties.ComplexStructureFacts) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (hc : PtsBijOnCondition) (fullEqSingle : PtsCondition) (evalEqFderiv : SubringCharZeroCondition) (matrixEqAeval : MatrixCondition_9) (factorialBound : NumberFieldFinrankCondition_2) (ext : PtsMatrixCondition_2) (mv : IsAlgClosedCharZeroCondition_3)
     (natDegreeEqQ : InvariantKernel.PtsFullCondition) : SpecialClosureComplexity.MatrixSubmoduleCondition_3 := fun D s notBallCountable => by
   obtain ⟨J, x, E', r, A, valuationBound_23, P, y⟩ := fullEqSingle _ _ _ D.mem
     ⟨Nat.pos_of_ne_zero fun e => s.1 (funext fun i => (Fin.cast e i).elim0), s.2⟩

@@ -106,7 +106,7 @@ theorem polynomialLangCondition : NumberFieldWeierstrassCurveCondition_38 :=
   hNoetherianHadmissible hevenLattice_4 polynomialZpowAdd hzeroInr
     mvPolynomialPolynomial_13 polynomialInProof_85 corollariesInProof_204 huCastNeZero
     inrInl_41 hcoefCard impHcast subalgebraCast_4 hcoefHmult
-    hNoetherianOneLt langCondition_4 hAHB_3 hcoeffAlgebraMap_2
+    hNoetherianOneLt ht_root_le hAHB_3 hcoeffAlgebraMap_2
 
 theorem zModMapOne_3 : NumberFieldWeierstrassCurveCondition_27 :=
   primeInProof_20 zMod_82 mapOne corollariesInProof_68 modularGroupExistsSmulMemFd

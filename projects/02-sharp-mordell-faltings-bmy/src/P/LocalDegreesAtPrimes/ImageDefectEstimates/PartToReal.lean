@@ -22,7 +22,7 @@ theorem subIdentity_115 (A : SubmoduleMaskElimMaskData) {k : ℕ} (E : A.B.Suppo
     E.sections (e + 1) ⊓ (⊥ : A.M.Sub Unit).comap (intMatrixCast A.F (PadicValIntPureTheory.ev 0 (e + 1))) =
       (E.sections e).map (intMatrixCast A.F (PadicValIntPureTheory.renameLeAdd e)) := by
   have off : E.subalgebraMvPolynomial (0, -1) := ⟨by simp, fun v => by simpa [Data.natDegreeNeEval] using h₀.2 v⟩
-  rw [matrixIdentity_525, matrixIdentity_388, submoduleSystemSub_2 (by simp), neg_zero, ← E.comapSubmoduleIdentity_5 off e, SubmoduleSystem.Sub.comapSubmoduleEqSub,
+  rw [matrixIdentity_525, matrixIdentity_388, submoduleSystemSub_2 (by simp), neg_zero, ← E.comapIdentity_5 off e, SubmoduleSystem.Sub.comapEqSub,
     inf_comm]
 
 theorem addEqStepInProof_2 (A : SubmoduleMaskElimMaskData) {k : ℕ} (E : A.B.SupportMonomialDataMatrixDegData k) (h₀ : E.subalgebraMvPolynomial (0, 1)) (e : ℕ) :

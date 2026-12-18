@@ -5,14 +5,14 @@ noncomputable section
 open NumberField Module
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds
 open NormalForms Cone
 
 private theorem arithmeticGenusEq_4 {R R' : Type} [CommRing R] [CommRing R'] {g : ℕ} (C : MvPolynomialPolynomialConstBallData R g) (ρ : R →+* R')
     {N : ℕ} (co : Fin N → ℕ × ℤ) : (C.map ρ).imLmEqReLm co = ρ ∘ C.imLmEqReLm co := rfl
 
 private theorem isForm_2 (hAlgebraMapIdentity_8 : IsAdmissibleCoeffCondition) {R R' : Type} [CommRing R] [CommRing R'] {g : ℕ} {C : MvPolynomialPolynomialConstBallData R g}
-    {S : Finset ℕ} (hC : C.IsFormImpl S) (ρ : R →+* R') : (C.map ρ).IsFormImpl S := by
+    {S : Finset ℕ} (hC : C.IsNormalForm S) (ρ : R →+* R') : (C.map ρ).IsNormalForm S := by
   obtain ⟨-, -, -, -, -, hmapImpl, -⟩ := hAlgebraMapIdentity_8 R g C hC.1
   obtain ⟨hvImpl, -, hn, -⟩ := hmapImpl R' ρ
   refine ⟨hvImpl, fun j w hw => ?_, hn hC.2.2.1, hC.2.2.2⟩
@@ -21,7 +21,7 @@ private theorem isForm_2 (hAlgebraMapIdentity_8 : IsAdmissibleCoeffCondition) {R
 
 private theorem aNeIsAdmissible_2 {g : ℕ} (hAlgebraMapIdentity_8 : IsAdmissibleCoeffCondition) {S₀ : Finset ℕ} {Q : System} {co : Fin Q.N → ℕ × ℤ}
     {cell : Fin Q.r → Finset ℕ} (hd : DenMinpolyCondition g S₀ Q co cell) {F E : Type} [Field F] [Field E] [CharZero E]
-    [Algebra F E] {C : MvPolynomialPolynomialConstBallData F g} (hC : C.IsFormImpl S₀) (v : AbsoluteValue E ℝ) (a : E)
+    [Algebra F E] {C : MvPolynomialPolynomialConstBallData F g} (hC : C.IsNormalForm S₀) (v : AbsoluteValue E ℝ) (a : E)
     (ha : Q.HermiteCondition (algebraMap F E ∘ C.imLmEqReLm co) v a) :
     a ≠ 0 ∧ ∃ (D : MvPolynomialPolynomialConstBallData E g) (Ψ : E⸨X⸩ ≃ₐ[E] E⸨X⸩), D.IsAdmissibleImpl ∧ D.SubMatrixLowRelEqCases ∧ (C.map (algebraMap F E)).subsemiringDep D 1 Ψ ∧
       ∀ p ∈ icc_3 g, v (D.c p.1 p.2) ≤ v a ^ p.2.toNat := by
@@ -136,7 +136,7 @@ theorem htableHgood : ArithmeticGeneratorsCondition_2 := by
   intro hdescInProof_4 _ hgood_9 hgood g r ε B hg hAevalIdentity_6 F _ _ hr A S hA hred
   obtain ⟨C, Φ, hcoverAdm, hCe, shortInProof_3, carrierInProof_16, hΦ, hAC, hmodImpl⟩ := hdescInProof_4.extensionsInProof_4 F g A hg hA
   obtain ⟨Q, co, cell, hdesc, hQ⟩ := hAevalIdentity_6 C.cardLeDistBound ⟨hcoverAdm.card, hcoverAdm.range⟩
-  have hform : C.IsFormImpl C.cardLeDistBound := ⟨hcoverAdm, hCe, shortInProof_3, rfl⟩
+  have hform : C.IsNormalForm C.cardLeDistBound := ⟨hcoverAdm, hCe, shortInProof_3, rfl⟩
   have hptImpl : Q.IsPointInProof (C.imLmEqReLm co) := ((hgood_9 g C.cardLeDistBound Q co cell hg hdesc F).1 C hform).1.2 carrierInProof_16
   have hoff : Q.AlgebraicNumbersFixedClassesPadic (C.imLmEqReLm co) (S : Set (FinitePlace F)) :=
     hgood g C.cardLeDistBound Q co cell hg hdesc F C S hform fun w hw => hmodImpl w (hred w hw)
@@ -211,4 +211,4 @@ theorem htableHgood : ArithmeticGeneratorsCondition_2 := by
     have hsum' := hsum
     nlinarith [hsum', hmul', hrank]
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds

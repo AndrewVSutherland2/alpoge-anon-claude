@@ -8,14 +8,14 @@ public import P.GaloisReductionEstimates.CoordinateRenamings.PairwiseLeFoldr
 import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.MatrixDerivationCondition
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Matrix
-import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
 
 @[expose] public section
 
 noncomputable section
 open scoped NNReal BigOperators
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L)
@@ -85,7 +85,7 @@ theorem isRatLeSpan (hI : ValuationSubringDistCondition w.toSubmoduleMaskElimMas
   have i0 : Fin N := ⟨0, hN⟩
   have hValueNonneg_2 : 0 ≤ ζ := le_trans (valueNonneg _) (hζ _ (indepIff.mp (hIndepEqAlgebraicIndependent i0)).1)
   have hb : radius (boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i)) ≤ √N * ζ := by
-    have h := (matrixConditionEqDist hENNRealBound (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.productSubmodules hENNRealBound.1)) hK hKN (x := fun i => castAddInProof (elimInProof_4 i))
+    have h := (matrixConditionEqDist hENNRealBound (AbsSubLeExpectEqSumDivCardTheory.indepGt (Loc.pi hENNRealBound.1)) hK hKN (x := fun i => castAddInProof (elimInProof_4 i))
       (x' := fun _ => 0) hValueEqZero_18 h0K (y := 0) (y' := 0) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _) (MvPolynomialReflMoveIntegerCases.submoduleMatrix_12 _)).2.1
     simp only [hBoxEqBy, boxEqTop, dist_self] at h
     have hs : ∑ i, dist (castAddInProof (elimInProof_4 i)) 0 ^ 2 ≤ N * ζ ^ 2 := by
@@ -177,4 +177,4 @@ theorem isRatLeSpan (hI : ValuationSubringDistCondition w.toSubmoduleMaskElimMas
     rw [xIdentity_3 (w.toSubmoduleMaskElimMaskData.isClosedMatrixCondition.2.1 _ _ hadmImpl (hValueNonneg_54 p)).eNNRealLeBall, xIdentity_3 hadmImpl.eNNRealLeBall, hc]
     exact (hLamBound_3 p hp (elimInProof_4 i0) (submoduleInProof_680 i0) (G p) (hG3 p i0)).2
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

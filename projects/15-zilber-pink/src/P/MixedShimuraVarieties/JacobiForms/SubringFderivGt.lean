@@ -101,10 +101,10 @@ theorem closedConditionForms (psImpl : ClosedFormsCondition) (h₀ : μ₀ ∈ p
   let ⟨_, _, _, k⟩ := mulIdentity_5 a y subringInProof_19 d t lc fderivGt al auImpl gp totalDegreeIffEval fx im h₀ e finrankEqProd s eA
   let ⟨q, σ, q0, d1, d2⟩ := totalDegreeIffEval n D μ₀ h₀ g r B 𝔲 e
   gen (ofRealIdentity auImpl fx h₀ e) (MonodromyFramework.P.existsAddSubgroup a.G.f.conjInProof_12) psImpl h₀ k auImpl (σ := σ) (q := q) q0 d1 (fun μ F z => (d2 μ F z).1) ne us ar
-theorem subringFderivGt (psImpl : ClosedFormsCondition) (em : MinpolyIdentityFinrankCondition) (zilberPinkConjectureEqToL : IsAlgClosedDenCondition) : ClosedConditionFormsCondition := by
+theorem subringFderivGt (psImpl : ClosedFormsCondition) (em : MinpolyIdentityFinrankCondition) (argumentInProof_167 : IsAlgClosedDenCondition) : ClosedConditionFormsCondition := by
   rintro n D μ₀ h₀ Γ _ ar ⟨U, u1, primrecGtUnpair, ⟨μ, m⟩, rfl⟩
   obtain ⟨g, r, B, 𝔲, ⟨e⟩⟩ := em n D μ₀ h₀
-  obtain ⟨ad, -, vAddRingChar⟩ := (zilberPinkConjectureEqToL n D μ₀ h₀ g r B 𝔲 e).2.2.1 U u1 μ m
+  obtain ⟨ad, -, vAddRingChar⟩ := (argumentInProof_167 n D μ₀ h₀ g r B 𝔲 e).2.2.1 U u1 μ m
   exact closedConditionForms a y subringInProof_19 d t lc fderivGt al auImpl gp totalDegreeIffEval fx im psImpl h₀ e ⟨ad.1.inlEqMvPolynomial a.l, submoduleSpanInduction ad.2⟩ (fun _ u => u.1) vAddRingChar ⟨μ, m⟩
     (fun s u p v => ⟨((auImpl n D μ₀ h₀).2.1 p v.1).1 s (sMembership_4 u), by
       rw [maxBound_6 v.1 (sMembership_4 u)]; exact add_mem v.2 (Submodule.span_mono (image_mono primrecGtUnpair) u)⟩) ar

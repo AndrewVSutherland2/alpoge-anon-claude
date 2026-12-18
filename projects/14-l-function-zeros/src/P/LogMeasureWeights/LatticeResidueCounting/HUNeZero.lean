@@ -2,14 +2,14 @@ module
 public import P.LogMeasureWeights.LatticeResidueCounting.AbsNormEqHP
 import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
 import P.Framework.PrimePowerFiltrations.EquivariantRules.EquivPermSubtype
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace HUMulDivCancelLeftTheory
@@ -61,4 +61,4 @@ theorem subringTri (T : w.IdealPrimesAlgebraMapAbsNormEqData ω Y ζ) (β : L �
 
 end HUMulDivCancelLeftTheory
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

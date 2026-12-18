@@ -59,7 +59,7 @@ def letIAlgS (C : Type) {F ι : Type} [Field C] [Field F] [Algebra C F] (x : ℕ
 def SubmoduleSubringIdentityCondition {F ι : Type} [Field F] [Fintype ι] (x : ι → F) (L : ℕ) : Prop :=
   ∀ e : ι → ℤ, (∀ i, |e i| ≤ (L : ℤ)) → (∀ a ∈ submoduleRatFunc x, a ⬝ᵥ e = 0) → e = 0
 
-def evalIdentity_7 {F ι : Type} [Field F] [CharZero F] [Fintype ι] (x : ι → F) : ℝ := ∑ i, affineHeightImpl (x i)
+def evalIdentity_7 {F ι : Type} [Field F] [CharZero F] [Fintype ι] (x : ι → F) : ℝ := ∑ i, absoluteLogHeight (x i)
 
 abbrev singleIdentityLeD : Type := AlgebraicNumbersImpl ≃ₐ[ℚ] AlgebraicNumbersImpl
 
@@ -124,16 +124,16 @@ def MvPowerSeriesMonomialCondition : Prop :=
 
 def IntermediateFieldFiniteDimensional_3 : Prop :=
   ∀ (F : Type) [Field F] [CharZero F] [Algebra.IsAlgebraic ℚ F],
-    (∀ u v : F, 0 ≤ affineHeightImpl u ∧ affineHeightImpl (u * v) ≤ affineHeightImpl u + affineHeightImpl v ∧ affineHeightImpl (u / v) ≤ affineHeightImpl u + affineHeightImpl v ∧
-      affineHeightImpl (u - 1) ≤ affineHeightImpl u + 1 ∧ ∀ r : ℤ, affineHeightImpl (u ^ r) = |(r : ℝ)| * affineHeightImpl u) ∧
+    (∀ u v : F, 0 ≤ absoluteLogHeight u ∧ absoluteLogHeight (u * v) ≤ absoluteLogHeight u + absoluteLogHeight v ∧ absoluteLogHeight (u / v) ≤ absoluteLogHeight u + absoluteLogHeight v ∧
+      absoluteLogHeight (u - 1) ≤ absoluteLogHeight u + 1 ∧ ∀ r : ℤ, absoluteLogHeight (u ^ r) = |(r : ℝ)| * absoluteLogHeight u) ∧
     (∀ (ι : Type) [Fintype ι] (y : ι → F) (G : MvPolynomial ι ℤ),
-      affineHeightImpl (MvPolynomial.aeval y G) ≤ G.totalDegree * evalIdentity_7 y + IsogenyEstimates.G.l1InProof_2 G) ∧
+      absoluteLogHeight (MvPolynomial.aeval y G) ≤ G.totalDegree * evalIdentity_7 y + IsogenyEstimates.G.l1InProof_2 G) ∧
     (∀ (ι : Type) [Fintype ι] (y : ι → F) (a : ι → ℤ) (T : ℝ), (∀ i, |(a i : ℝ)| ≤ T) →
-      affineHeightImpl (aevalEqZero a y) ≤ T * evalIdentity_7 y) ∧
-    ∀ (n : ℕ) (y : Fin n → F) (a : Fin n → ℤ) (H : ℝ) (Q : ℕ), subgroupInProof_19 y → (∀ i, affineHeightImpl (y i) ≤ H) → a ≠ 0 →
+      absoluteLogHeight (aevalEqZero a y) ≤ T * evalIdentity_7 y) ∧
+    ∀ (n : ℕ) (y : Fin n → F) (a : Fin n → ℤ) (H : ℝ) (Q : ℕ), subgroupInProof_19 y → (∀ i, absoluteLogHeight (y i) ≤ H) → a ≠ 0 →
       aevalEqZero a y = 1 → 1 ≤ Q →
       (∃ b : Fin n → ℤ, b ≠ 0 ∧ (∀ j, |b j| ≤ (Q : ℤ) ^ n) ∧ (∀ j, a j = 0 → b j = 0) ∧
-        affineHeightImpl (aevalEqZero b y) ≤ n * H / Q) ∧
+        absoluteLogHeight (aevalEqZero b y) ≤ n * H / Q) ∧
       (50 * (n : ℝ) * H * (ringHomEqSupport y : ℝ) ^ 3 < Q → ∃ c : Fin n → ℤ, c ≠ 0 ∧ aevalEqZero c y = 1 ∧
         (∀ j, |c j| ≤ 2 * (ringHomEqSupport y : ℤ) ^ 2 * (Q : ℤ) ^ n) ∧ ∀ j, a j = 0 → c j = 0)
 
@@ -147,7 +147,7 @@ def SubmoduleSpanCondition_5 : Prop :=
 def MvPowerSeriesSliceCondition : Prop :=
   ∀ (n : ℕ) (x : Fin n → AlgebraicNumbersImpl), (Set.range fun σ : singleIdentityLeD => cjImpl σ x).Finite ∧
     (Set.range fun σ : singleIdentityLeD => cjImpl σ x).ncard = ringHomEqSupport x ∧ 1 ≤ ringHomEqSupport x ∧
-    ∀ σ : singleIdentityLeD, submoduleRatFunc (cjImpl σ x) = submoduleRatFunc x ∧ ringHomEqSupport (cjImpl σ x) = ringHomEqSupport x ∧ (∀ i, affineHeightImpl (cjImpl σ x i) = affineHeightImpl (x i)) ∧
+    ∀ σ : singleIdentityLeD, submoduleRatFunc (cjImpl σ x) = submoduleRatFunc x ∧ ringHomEqSupport (cjImpl σ x) = ringHomEqSupport x ∧ (∀ i, absoluteLogHeight (cjImpl σ x i) = absoluteLogHeight (x i)) ∧
       ∀ a, aevalEqZero a (cjImpl σ x) = σ (aevalEqZero a x)
 
 def PtsMatrixCondition : Prop :=
@@ -246,13 +246,13 @@ def HeightOneSpectrumValuationCondition (F : Type) [Field F] [NumberField F] {ι
     ∑ v ∈ T, Real.log (Ideal.absNorm v.asIdeal : ℝ) ≤ (Module.finrank ℚ F : ℝ) * θ
 
 def AffineHeightCondition_3 {F : Type} [Field F] [CharZero F] {n : ℕ} (u : Fin n → F) (θ : ℝ) : Prop :=
-  ∀ σ : F ≃ₐ[ℚ] F, cjImpl σ u ≠ u → ∃ b : Fin n → ℤ, aevalEqZero b (cjImpl σ u / u) ≠ 1 ∧ affineHeightImpl (aevalEqZero b (cjImpl σ u / u)) ≤ θ
+  ∀ σ : F ≃ₐ[ℚ] F, cjImpl σ u ≠ u → ∃ b : Fin n → ℤ, aevalEqZero b (cjImpl σ u / u) ≠ 1 ∧ absoluteLogHeight (aevalEqZero b (cjImpl σ u / u)) ≤ θ
 
 def colIdentityMemValuationSubring : Prop :=
   ∀ (F : Type) [Field F] [CharZero F] [Algebra.IsAlgebraic ℚ F] (n Q : ℕ) (u : Fin n → F), subgroupInProof_19 u → 1 ≤ Q →
     SubmoduleSubringIdentityCondition u (Q ^ (n * n)) → AffineHeightCondition_3 u (2 * n * evalIdentity_7 u / Q)
 
-def BinaryPolynomialImpl : Prop :=
+def NonUnitPlaceNormBounds : Prop :=
   ∀ (F ι : Type) [Field F] [NumberField F] [Fintype ι] (y : ι → F), subgroupInProof_19 y →
     HeightOneSpectrumValuationCondition F y (2 * evalIdentity_7 y) ∧ (∀ L : ℕ, 1 ≤ L → SubmoduleSubringIdentityCondition y L → HeightOneSpectrumValuationCondition F y (2 * evalIdentity_7 y / L)) ∧
     0 ≤ logFinrank_12 F y ∧ 0 ≤ logNumberField_2 F ∧
@@ -294,7 +294,7 @@ def ModelSpecCondition_2 : Prop :=
 
 def submoduleMatrix_2 {n : ℕ} (s u : Fin n → AlgebraicNumbersImpl) (Y : ℝ) : Set singleIdentityLeD :=
   {σ | (∀ (τ : singleIdentityLeD) (i : Fin n), σ (τ (u i)) = τ (u i)) ∧ ∀ τ τ' : singleIdentityLeD,
-    (∀ k, affineHeightImpl (τ (s k) / τ' (s k)) ≤ Y) → ∀ l, σ (τ (s l) / τ' (s l)) = τ (s l) / τ' (s l)}
+    (∀ k, absoluteLogHeight (τ (s k) / τ' (s k)) ≤ Y) → ∀ l, σ (τ (s l) / τ' (s l)) = τ (s l) / τ' (s l)}
 
 def SingleLieSubalgebraCases {n : ℕ} (s u : Fin n → AlgebraicNumbersImpl) (Y : ℝ) : Set (Fin n → AlgebraicNumbersImpl) := (fun σ => cjImpl σ s) '' submoduleMatrix_2 s u Y
 
@@ -319,11 +319,11 @@ def logLeFinrank_2 : Prop :=
     ∃ A : ℕ → Fin n → Fin n → ℤ, Proj x X A ∧ ∀ j : ℕ, ∀ᶠ m in hyp, SubmoduleSubringIdentityCondition (finrankEqSubmodule (A m) (x m)) (X m ^ j)
 
 def BinaryPolynomialSubIffCondition_2 : Prop := B1Impl → B2Impl → IntermediateFieldFiniteDimensional_3 → SubmoduleSpanCondition_5 → colIdentityMemValuationSubring
-def BinaryPolynomialSubIffCondition_3 : Prop := B1Impl → BinaryPolynomialImpl
-def BinaryPolynomialSubIffCondition : Prop := B1Impl → IntermediateFieldFiniteDimensional_3 → BinaryPolynomialImpl → subIff
+def BinaryPolynomialSubIffCondition_3 : Prop := B1Impl → NonUnitPlaceNormBounds
+def BinaryPolynomialSubIffCondition : Prop := B1Impl → IntermediateFieldFiniteDimensional_3 → NonUnitPlaceNormBounds → subIff
 def SubIffBinaryPolynomialCondition : Prop := subIff → ModelSpecCondition
 def SubIffBinaryPolynomialCondition_2 : Prop := subIff → ModelSpecCondition_2
-def BaseSubmoduleMatrixCondition_4 : Prop := B1Impl → IntermediateFieldFiniteDimensional_3 → MvPowerSeriesSliceCondition → colIdentityMemValuationSubring → BinaryPolynomialImpl → ModelSpecCondition → ModelSpecCondition_2 → AlgebraicNumbersSubgroupCondition
+def BaseSubmoduleMatrixCondition_4 : Prop := B1Impl → IntermediateFieldFiniteDimensional_3 → MvPowerSeriesSliceCondition → colIdentityMemValuationSubring → NonUnitPlaceNormBounds → ModelSpecCondition → ModelSpecCondition_2 → AlgebraicNumbersSubgroupCondition
 def ProjCondition : Prop := B1Impl → logLeFinrank_2
 
 def NatDegreeCoeffCondition_22 {I : Type} (m : Polynomial (MvPolynomial I ℤ)) (δ : ℕ) : Prop :=
@@ -353,14 +353,14 @@ def MatrixMvPolynomialCondition_3 : Prop :=
   ∀ (ι : Type) [Fintype ι] (y : ℕ → ι → ℂ) (X : ℕ → ℕ), (∀ m, 2 ≤ X m) →
     ∃ η : ℕ → ι → ℂ, ∀ j : ℕ, ∃ j' : ℕ, ∀ᶠ m in hyp, ∀ G : MvPolynomial ι ℤ, IsogenyEstimates.G.EncArrTopEncData G (X m ^ j) →
       (MvPolynomial.aeval (η m) G = 0 ↔ MvPolynomial.aeval (y m) G = 0) ∧
-      (IsAlgebraic ℚ (MvPolynomial.aeval (η m) G) → affineHeightImpl (MvPolynomial.aeval (y m) G) ≤ (X m : ℝ) ^ j')
+      (IsAlgebraic ℚ (MvPolynomial.aeval (η m) G) → absoluteLogHeight (MvPolynomial.aeval (y m) G) ≤ (X m : ℝ) ^ j')
 
 def AlgebraicNumbersSubgroupCondition_2 : Prop :=
   ∀ (ι : Type) [Fintype ι] (y : ℕ → ι → AlgebraicNumbersImpl) (X : ℕ → ℕ), (∀ m, 2 ≤ X m) → (∀ m, subgroupInProof_19 (y m)) →
     ∃ η : ℕ → ι → ℂ, (∀ m, subgroupInProof_19 (η m)) ∧
       (∀ G : MvPolynomial ι ℤ, MvPolynomial.aeval (mulEqDiagonal η) G = 0 ↔ MvPolynomial.aeval (mulEqDiagonal y) G = 0) ∧
       ∀ j : ℕ, ∃ j' : ℕ, ∀ᶠ m in hyp, ∀ a : ι → ℤ, (∀ i, |a i| ≤ (X m : ℤ) ^ j) →
-        (aevalEqZero a (y m) = 1 → aevalEqZero a (η m) = 1) ∧ (a ∈ submoduleInProof_411 AlgebraicNumbersImpl (η m) → affineHeightImpl (aevalEqZero a (y m)) ≤ (X m : ℝ) ^ j')
+        (aevalEqZero a (y m) = 1 → aevalEqZero a (η m) = 1) ∧ (a ∈ submoduleInProof_411 AlgebraicNumbersImpl (η m) → absoluteLogHeight (aevalEqZero a (y m)) ≤ (X m : ℝ) ^ j')
 
 def detEqFromCols {k n : ℕ} (i : Fin k) (L : Submodule ℤ (Fin k × Fin n → ℤ)) : Submodule ℤ (Fin n → ℤ) :=
   Submodule.span ℤ {a | ∃ v ∈ L, (∀ p : Fin k × Fin n, i < p.1 → v p = 0) ∧ a = fun l => v (i, l)}
@@ -374,7 +374,7 @@ def MvPolynomialTotalDegreeCondition_10 : Prop :=
 
 def AffineHeightCondition_2 {n : ℕ} (X : ℕ → ℕ) (s : ℕ → ℕ → Fin n → AlgebraicNumbersImpl) (i : ℕ) (r : ℕ) (φ : Fin n → Fin i → Fin n → ℤ)
     (j m : ℕ) (s' : Fin n → AlgebraicNumbersImpl) : Prop :=
-  0 < r ∧ ∀ l, affineHeightImpl (s' l ^ r / ∏ k : Fin i, aevalEqZero (φ l k) (s k m)) ≤ (X m : ℝ) ^ j
+  0 < r ∧ ∀ l, absoluteLogHeight (s' l ^ r / ∏ k : Fin i, aevalEqZero (φ l k) (s k m)) ≤ (X m : ℝ) ^ j
 
 def AlgebraicNumbersProjCondition : Prop :=
   ∀ (n : ℕ) (x : ℕ → Fin n → AlgebraicNumbersImpl) (X : ℕ → ℕ) (A : ℕ → Fin n → Fin n → ℤ) (σ : ℕ → ℕ → singleIdentityLeD), notInPrime x →
@@ -386,7 +386,7 @@ def AlgebraicNumbersProjCondition_3 : Prop :=
   ∀ (n : ℕ) (x : ℕ → Fin n → AlgebraicNumbersImpl) (X : ℕ → ℕ) (A : ℕ → Fin n → Fin n → ℤ), notInPrime x → (∀ m, 2 ≤ X m) →
     Proj x X A → ∃ t0 j : ℕ, ∀ᶠ m in hyp, ∃ cl : singleIdentityLeD → Fin (t0 + 1), ∀ σ τ : singleIdentityLeD,
       finrankEqSubmodule (A m) (cjImpl σ (x m)) = finrankEqSubmodule (A m) (x m) → finrankEqSubmodule (A m) (cjImpl τ (x m)) = finrankEqSubmodule (A m) (x m) → cl σ = cl τ →
-        ∀ l, affineHeightImpl (σ (x m l) / τ (x m l)) ≤ (X m : ℝ) ^ j
+        ∀ l, absoluteLogHeight (σ (x m l) / τ (x m l)) ≤ (X m : ℝ) ^ j
 
 def AlgebraicNumbersProjCondition_2 : Prop :=
   ∀ (n : ℕ) (x : ℕ → Fin n → AlgebraicNumbersImpl) (X : ℕ → ℕ) (A : ℕ → Fin n → Fin n → ℤ), notInPrime x → (∀ m, 2 ≤ X m) →
@@ -408,7 +408,7 @@ def ValFrameCondition {n : ℕ} (x : ℕ → Fin n → AlgebraicNumbersImpl) : P
 def E1Impl : Prop := ∀ (n : ℕ) (x : ℕ → Fin n → AlgebraicNumbersImpl), notInPrime x → toAffinePoint_2 x → ValFrameCondition x
 def AlgebraicNumbersCondition : Prop := NumberFieldFinrankCondition_114 → ∀ (n : ℕ) (x : ℕ → Fin n → AlgebraicNumbersImpl), notInPrime x → toAffinePoint_2 x → ValFrameCondition x → False
 def BaseCondition_7 : Prop := IntermediateFieldFiniteDimensional_3 → MvPowerSeriesSliceCondition → AlgebraicNumbersIsCMCondition → AlgebraicNumbersSubgroupCondition → logLeFinrank_2 → AlgebraicNumbersProjCondition_2 → E1Impl
-def BaseCondition_9 : Prop := B1Impl → B2Impl → IntermediateFieldFiniteDimensional_3 → MvPowerSeriesSliceCondition → M3Impl → BinaryPolynomialImpl → AlgebraicNumbersCondition
+def BaseCondition_9 : Prop := B1Impl → B2Impl → IntermediateFieldFiniteDimensional_3 → MvPowerSeriesSliceCondition → M3Impl → NonUnitPlaceNormBounds → AlgebraicNumbersCondition
 
 theorem coreSize (m1 : M1Impl) (c3Impl : fEqFinrank) (ofNatCond : logHeightDistinct) (e1 : E1Impl) (e2 : AlgebraicNumbersCondition) (h : NumberFieldFinrankCondition_114) (n : ℕ) : DepConstantFamilyCondition n := by
   induction n using Nat.strong_induction_on with
@@ -456,7 +456,7 @@ def BaseSubmoduleMatrixCondition_3 : Prop := B1Impl → B2Impl → MvPowerSeries
 def PhiCondition_2 : Prop := B1Impl → (NumberFieldFinrankCondition_114 → IdealMvPolynomialCondition_5) → IdealMvPolynomialCondition_25
 def PhiCondition : Prop := IdealMvPolynomialCondition_25 → IdealMvPolynomialCondition_18
 def BinaryPolynomialCondition_4 : Prop := B1Impl → B2Impl → (NumberFieldFinrankCondition_114 → IdealMvPolynomialCondition_5) → IdealMvPolynomialCondition_81
-def ProjectiveVarietiesCondition_46 : Prop := BinaryPolynomialImpl → IdealCondition_6 ∧ IdealCondition_5
+def ProjectiveVarietiesCondition_46 : Prop := NonUnitPlaceNormBounds → IdealCondition_6 ∧ IdealCondition_5
 
 theorem hyperbolicGtAck (b1Impl : B1Impl) (b2Impl : B2Impl) (b3Impl : MatrixDetCondition) (b4Impl : MvPowerSeriesMonomialCondition) (pointSubmoduleLePow : IntermediateFieldFiniteDimensional_3) (phiInProof : SubmoduleSpanCondition_5) (phiInProof_2 : MvPowerSeriesSliceCondition) (ext : PtsMatrixCondition)
     (res : ProjCondition_3) (axImpl : ProjCondition_4) (wz : ProjCondition_2) (m1 : BaseSubmoduleMatrixCondition) (prodEqMul : BaseSubmoduleMatrixCondition_11) (maxLeMaxRightMap : BaseSubmoduleMatrixCondition_9) (c1 : MvPolynomialAlgebraicNumbers) (c2 : BaseSubmoduleMatrixCondition_6)

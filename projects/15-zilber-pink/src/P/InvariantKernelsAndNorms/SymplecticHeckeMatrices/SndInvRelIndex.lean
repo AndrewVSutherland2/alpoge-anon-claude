@@ -65,7 +65,7 @@ theorem ackBound (B N c c₁ : ℕ) {k m : ℕ} (l : k ≤ m) : (2 * (((B + (B +
     (B + N + 2) ^ (((2 * c₁ + 1 + 1) * c * 3 + 1 + 1 + 1 + 1) * m) := by
   rw [pow_mul (B + N + 2)]
   refine (Nat.pow_le_pow_left (Nat.cast_le (α := ℝ).1 ?_) _).trans (Nat.pow_le_pow_right (by positivity) l)
-  have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+  have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
   have submoduleMatrix : (0 : ℝ) ≤ N := N.cast_nonneg
   push_cast
   obtain ⟨x, hx⟩ : ∃ x : ℝ, x = B + N + 2 := ⟨_, rfl⟩

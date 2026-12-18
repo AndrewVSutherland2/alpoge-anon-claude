@@ -29,7 +29,7 @@ theorem primeLogbPrime (h : IsAlgebraicSubringCondition N q) : ⌈q⌉₊ ≤ N 
 theorem den {m n : ℕ} {M : Matrix (Fin m) (Fin n) ℚ} (h : subalgebraInProof_3 N M) : DenMatrixCondition N.factorial M :=
   ⟨_, N.factorial_pos, le_rfl, fun i j => Nat.dvd_factorial (M i j).den_pos ((denIsIntegral N _ (matrixGt_24 (h i j))).2.2.2.2.2.2 _ rfl).1⟩
 end
-variable (g : ContainsSpecialLinearImpl R)
+variable (g : IsLarge R)
 include g
 theorem starIdentity (k : ℕ) : 2 ≤ finrankEqSubmodule^[k] R := le_trans (le_trans (by norm_num) g) (xLePow_2 k R)
 theorem mvPolynomialPolynomial_3 {z : ℤ} (h : |z| ≤ 1) : IsAlgebraicSubringCondition (finrankEqSubmodule^[k] R) (z : ℚ) := have := starIdentity g k; subringInProof_14 (by omega) (by omega)

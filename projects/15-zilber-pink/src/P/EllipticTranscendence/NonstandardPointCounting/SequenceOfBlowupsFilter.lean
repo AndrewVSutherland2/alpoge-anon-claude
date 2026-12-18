@@ -108,7 +108,7 @@ theorem locBound_2 {n : ℕ} {T : ℕ → ℝ} {S S' : SequenceOfBlowups_2 n 0} 
 
 theorem sequenceOfBlowupsContainsSpecial : UnlikelyIntersections.GL.SequenceOfBlowupsContainsSpecial_2 := by
   intro n T S hS
-  let K : Set ℕ := {k | ∃ S' : SequenceOfBlowups_2 n 0, ArgCondition_2 S' S ∧ ContainsSpecialLinearImpl T S' ∧ Module.finrank ℚ (Loc T S') = k}
+  let K : Set ℕ := {k | ∃ S' : SequenceOfBlowups_2 n 0, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ Module.finrank ℚ (Loc T S') = k}
   have hNeInProof : K.Nonempty := ⟨_, S, fun _ => subset_rfl, hS, rfl⟩
   have hbdd : BddAbove K := by
     refine ⟨n, ?_⟩

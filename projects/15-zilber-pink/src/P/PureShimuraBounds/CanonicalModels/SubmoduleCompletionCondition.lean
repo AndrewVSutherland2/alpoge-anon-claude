@@ -21,9 +21,9 @@ def IsHomogeneousCondition_7 : Prop := SubringBaseCondition → AlgebraicCoordin
 def IsHomogeneousCondition_3 : Prop := ∀ (D : Dt) k (κ : Type) [Fintype κ] (u : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ), TrdegOverCondition D k u → (∀ y ∈ D.X, u y ≠ 0) ∧
   ∀ Γ Y j f, MatrixZModCondition D Γ Y → mvPowerSeries_2 D Γ 1 (k * j) f → ∃ C : ℝ, ∀ y ∈ D.X, ‖f y‖ ≤ C * ‖u y‖ ^ j
 def ContainsSpecialLinearCardCondition_29 : Prop := SubringBaseCondition → FixedLocusForms.SubringMatrixCondition_4 → IsHomogeneousCondition_3
-def SubringNumberFieldCondition : Prop := ∀ (Y κ : Type) [Fintype κ] (S : Set Y) (s : Y → κ → ℂ) d R, ContainsSpecialLinearImpl R → Fintype.card κ ≤ R → d ≤ R → (∀ y ∈ S, expAevalIdentity R (s y)) →
+def SubringNumberFieldCondition : Prop := ∀ (Y κ : Type) [Fintype κ] (S : Set Y) (s : Y → κ → ℂ) d R, IsLarge R → Fintype.card κ ≤ R → d ≤ R → (∀ y ∈ S, expAevalIdentity R (s y)) →
   ElimCardValuationSubringCondition (A 1 R) fun p : κ → ℂ => ∀ j ≤ d, ∀ P : MvPolynomial κ ℂ, P.IsHomogeneous j → (∀ y ∈ S, eval (s y) P = 0) → eval p P = 0
-def ContainsSpecialLinearCardCondition_13 : Prop := ∀ (D : Dt) Γ k (κ : Type) [Fintype κ] (s : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) Δ d R, ∀ S ⊆ D.X, ContainsSpecialLinearImpl R → Fintype.card κ ≤ R → d ≤ R →
+def ContainsSpecialLinearCardCondition_13 : Prop := ∀ (D : Dt) Γ k (κ : Type) [Fintype κ] (s : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ) Δ d R, ∀ S ⊆ D.X, IsLarge R → Fintype.card κ ≤ R → d ≤ R →
   Δ * (k + 1) ^ existsFderivContDiff D * (existsFderivContDiff D + 1) ^ existsFderivContDiff D ≤ d → (∀ i, mvPowerSeries_2 D Γ 1 k (s · i)) →
   (∀ k n (f : _ → Fin n → ℂ), (∀ i, mvPowerSeries_2 D Γ 1 k (f · i)) → StarIdentityConstantCoeffCondition D f → n ≤ Δ * (k + 1) ^ existsFderivContDiff D) →
   (∃ L : Matrix (Fin (existsFderivContDiff D + 1)) κ ℂ, AlgebraicIndependentIntermediate D.X fun y => L *ᵥ s y) → (∀ y ∈ S, expAevalIdentity R (s y)) →

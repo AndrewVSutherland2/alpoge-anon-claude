@@ -3,7 +3,7 @@ set_option autoImplicit false
 
 namespace UniformPoints.ComputableAdjoinTheory.W
 open MvPolynomial IntermediateField Set Module
-theorem rowCoordinates : Uncountable ℂ := Complex.ofReal_injective.uncountable
+theorem uncountable_complex : Uncountable ℂ := Complex.ofReal_injective.uncountable
 theorem hyp {k K : Type} [Field k] [Field K] [Algebra k K] {n s : ℕ} {z : Fin (n + 1) → K} (i : AlgebraicIndependent k (z ∘ Fin.succ)) (top : adjoin k (insert (z 0) (range (z ∘ Fin.succ))) = ⊤)
     {P : MvPolynomial (Fin (n + 1)) k} (P0 : P ≠ 0) (Ps : P.totalDegree ≤ s) (MatrixRootCondition : aeval z P = 0) : finrank (adjoin k (range (z ∘ Fin.succ))) K ≤ s ∧ ∃ φ ≠ (0 : K),
       ∀ (O : ValuationSubring K) γ, (∀ q : MvPolynomial (Fin n) k, q.totalDegree ≤ s → O.valuation (aeval (z ∘ Fin.succ) q) ≤ γ) → O.valuation φ ≤ γ ∧ O.valuation φ * O.valuation (z 0) ≤ γ := by

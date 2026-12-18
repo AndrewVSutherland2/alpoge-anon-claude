@@ -60,7 +60,7 @@ theorem mvPolynomialInProof_616 {k K : Type} [Field k] [NumberField k] [Field K]
     [Fintype ι] (w : ι → K) (hw : gen w = ⊤) {n m : ℕ} (aevalEqPolynomial : Basis (Fin n) K (Derivation ℚ K K))
     (t : Fin n → K) (ht : ∀ l, t l ≠ 0) (hJt : mvPolynomialInProof_210 aevalEqPolynomial t ≠ 0) (f : Fin (n + 1) → K)
     (hf : BigDivisorial k m t f) (i : Fin (n + 1)) :
-    ValuationSubringIsDivisorial (rootSharpMordellConjecture_2 w hw aevalEqPolynomial) m 0 (f i * mvPolynomialInProof_210 aevalEqPolynomial t ^ m) := by
+    ValuationSubringIsDivisorial (pairOfGenerators w hw aevalEqPolynomial) m 0 (f i * mvPolynomialInProof_210 aevalEqPolynomial t ^ m) := by
   intro O b hO _
   have epInProof_3 : IsDivisorial k n (show ValuationSubring K from O) := hbal k K n _ hO
   obtain ⟨r, c, z, hc, hz, he⟩ := hf.2 i O epInProof_3
@@ -75,9 +75,9 @@ theorem mvPolynomialInProof_616 {k K : Type} [Field k] [NumberField k] [Field K]
   obtain ⟨u, hu, formallyUnramifiedInProof_5, hmem⟩ := valuationNeMvPolynomial aevalEqPolynomial O (fun l => arithmeticSchemeSetting_4 (t l) (d l)) hd
     (mvPolynomialNeZero_25 aevalEqPolynomial t ht d hJt) c z hc hz _ ha
   refine ⟨u, ?_, ?_, fun _ l => hu l⟩
-  · rw [pairIdentity_4 (rootSharpMordellConjecture_2 w hw aevalEqPolynomial) u]
+  · rw [pairIdentity_4 (pairOfGenerators w hw aevalEqPolynomial) u]
     exact div_ne_zero formallyUnramifiedInProof_5 (Finset.prod_ne_zero_iff.2 fun l _ => zNeZero_4 O (hu l))
-  · rw [pairIdentity_4 (rootSharpMordellConjecture_2 w hw aevalEqPolynomial) u, pow_zero, one_mul]
+  · rw [pairIdentity_4 (pairOfGenerators w hw aevalEqPolynomial) u, pow_zero, one_mul]
     exact hmem
 
 theorem exceptionalLeErr {k K : Type} [Field k] [NumberField k] [Field K] [CharZero K] [Algebra k K]
@@ -94,7 +94,7 @@ theorem exceptionalLeErr {k K : Type} [Field k] [NumberField k] [Field K] [CharZ
         G (G (G (G (G (G g)))) + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) := by
   set t : Fin n → K := fun l => w (T l)
   have hjtImpl : mvPolynomialInProof_210 aevalEqPolynomial t ≠ 0 := mvPolynomialNeZero_17 aevalEqPolynomial t htbImpl
-  set P := rootSharpMordellConjecture_2 w hgen aevalEqPolynomial
+  set P := pairOfGenerators w hgen aevalEqPolynomial
   set f' : Fin (P.n + 1) → P.K := fun i => f i * mvPolynomialInProof_210 aevalEqPolynomial t ^ m
   have h2 : ∀ b', b' ≤ G b' := fun b' => (by omega : b' ≤ b' + 2).trans (addBound_28 hG b')
   have hFInProof : g + 2 ≤ G g := addBound_28 hG g

@@ -15,7 +15,7 @@ def SubSubalgebraCondition : Prop := ∀ (D : Dt) R U, mvPowerSeries_3 D R → C
 def CharZeroIsAlgClosedCondition_11 : Prop := FinrankConditionDimCondition fun D C M R => ∀ Γ, D.subMembership M ≤ Γ → Γ ≤ D.subMembership 1 → ∀ S, ComplexityAtMost D.L D.y₀ Γ R S → ElimZeroCondition (F R) D.X (C.θ M) S
 def AlgebraicNumbersIsAlgebraicCondition : Prop := FinrankConditionDimCondition fun D C M R => ∃ a ≤ F R, ∃ (r : ℕ) (θ' : Fin r → FrameMatrix D.L D.y₀ → ℂ) (ζ' : ℂ),
   C.ζ M ∈ IntermediateField.adjoin ℚ {ζ'} ∧ ModelInProof D.L D.y₀ θ' M (F R) ζ' ∧ PureShimuraBounds.F.subgroupInProof D (C.θ M) θ' ζ' a ∧
-    ∀ b S, ContainsSpecialLinearImpl b → ElimZeroCondition b D.X (C.θ M) S → CutOutOverIntegers D.L D.y₀ θ' (A 9 b) S
+    ∀ b S, IsLarge b → ElimZeroCondition b D.X (C.θ M) S → CutOutOverIntegers D.L D.y₀ θ' (A 9 b) S
 def IntermediateFieldGeneralType : Prop := ∀ (D : Dt) M Γ, 0 < M → D.subMembership M ≤ Γ → Γ ≤ D.subMembership 1 → ∀ S V W, Optimal D.L D.y₀ Γ V W →
   IsLeast {S | Special D.L D.y₀ Γ S ∧ W ⊆ S} S → Comp D.L D.y₀ Γ W (V ∩ S)
 def SubmoduleCompletionAckCondition : Prop := ∀ F, submoduleCompletion F → ComplexityBounds.SSImpl F → ComplexityBounds.MatrixSubmoduleCondition_4 F → SubSubalgebraCondition (casesZero F)

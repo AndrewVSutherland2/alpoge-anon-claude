@@ -58,7 +58,7 @@ theorem matrixEqMul_99 (E : LocalResolutionData L) {ι κ : Type} [Fintype ι] [
     rw [spanUniv_23, boxMidIdentityEq]
   rw [hu, ArithmeticProofFramework.ResidueGeometry.IsDenseEqvTheory_2.matrixIdentity_121, h0, hn, Real.coe_toNNReal _ hs, add_zero]
 
-theorem finitePlaceLeInfinitePlace (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem finitePlaceLeInfinitePlace (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
       E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →

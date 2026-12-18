@@ -87,7 +87,7 @@ def CorollariesCondition_68 : Prop :=
 
 def RangeFactorialCondition_2 : Prop :=
   ∀ K : ℕ, PrimeConditionIsOfFinAddOrder_8 (1 / (rangeFactorial_9 : ℝ)) (corollariesInProof_61 K) →
-    IsOfFinAddOrderCondition_2 corollariesInProof_136 → PrimeConditionIsOfFinAddOrder_2 (jumpVojtaConst K)
+    IsOfFinAddOrderCondition_2 corollariesInProof_136 → PrimeConditionIsOfFinAddOrder_2 (canonicalHeightLowerConst K)
 
 def MaxFactorialCondition_3 : Prop :=
   ∀ K : ℕ, IsOfFinAddOrderCondition → NaiveHeightCondition corollariesInProof_13 → InjectiveXRepCondition corollariesInProof_57 →

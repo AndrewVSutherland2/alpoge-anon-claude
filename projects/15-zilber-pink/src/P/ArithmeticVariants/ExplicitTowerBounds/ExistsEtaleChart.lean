@@ -2,7 +2,7 @@ import Mathlib.NumberTheory.Primorial
 import P.AbcRelativeForms.EtaleCharts.Matrix
 import P.EffectiveVojtaInequality.ModelProximityRelations.SupportFinitePlace
 import P.EffectiveVojtaInequality.UltrafilterFrames.LogMax
-import P.AbcRelativeForms.EtaleCharts.Height
+import P.AbcRelativeForms.EtaleCharts.EtalePointTangentFrames
 
 noncomputable section
 namespace Arithmetic.RelativeForm.NumberFieldMatrixCondition_4
@@ -97,7 +97,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {s r r' : ℕ} {𝓛 : IsAlgC
   (ε : Fin s ≃ σ) {x : σ ⊕ Fin r → F}
   {V : Matrix σ (σ ⊕ Fin r) F} {A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) F} {ν : Matrix (Fin r') (σ ⊕ Fin r) F}
 
-theorem exists_etaleChart (isIntegralInProof_181 : RelativeInequalityAt 𝓛 c₀ x V A) (w : AbsoluteValue F ℝ) (infinitePlaceInProof : EtaleCoordinates σ s 𝓛.s r) (u : Bool × Bool → Fˣ) (D l' : ℕ)
+theorem exists_etaleChart (isIntegralInProof_181 : EtalePointTangentFrames 𝓛 c₀ x V A) (w : AbsoluteValue F ℝ) (infinitePlaceInProof : EtaleCoordinates σ s 𝓛.s r) (u : Bool × Bool → Fˣ) (D l' : ℕ)
     {W : ℕ} (setoidInProof : infinitePlaceInProof.ShiftCondition W) (hu : ∀ b, w (u (b, infinitePlaceInProof.real)) ≤ 1) (hw : if infinitePlaceInProof.real then w 2 = 2 else IsNonarchimedean w)
     (hk : infinitePlaceInProof.kind = 1 → w (infinitePlaceInProof.e infinitePlaceInProof.i₀) = 1 ∧ ∀ l, w (infinitePlaceInProof.e l) ≤ 1)
     (hx : ∀ l, w (x l / 1 * (u (false, infinitePlaceInProof.real) : F) ^ (-infinitePlaceInProof.e l)) ≤ 1 ∧

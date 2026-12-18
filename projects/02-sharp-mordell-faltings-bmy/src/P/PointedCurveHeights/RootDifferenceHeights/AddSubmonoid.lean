@@ -25,7 +25,7 @@ theorem mvPolynomialNorm : AbelianHeights.NumberFieldIsGaloisCondition_28 :=
   AbelianHeights.hspanUnder AbelianHeights.subgroupSubgroup AbelianHeights.differentIdealDifferentIdealNeBot AbelianHeights.algebraMapUnder
     AbelianHeights.hmUnder
 
-theorem addSubmonoidInProof_3 (points : PointsImpl) : RothCondition :=
+theorem addSubmonoidInProof_3 (points : DiffHeightBound) : RothCondition :=
   rothCondition_4 mvPolynomialNorm hrootsInjective algebraMapLogHeightZero univIdentity_4 sumsHSfin pointsCondition_2
     hstabIsUnramifiedInIffForall pointsCondition_7 sumsPoints discrHroots rothCondition_2 smoothHypersurfaces_11
     ltOrGeStarIdentity maxHdisc leadingCoeffMvPolynomial maxInProof_52 ioiProdNonneg discrHsize totalDegreeSum uniformCondition_4

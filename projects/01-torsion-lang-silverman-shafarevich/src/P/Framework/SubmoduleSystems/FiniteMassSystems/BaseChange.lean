@@ -40,7 +40,7 @@ theorem FiniteMassSubmoduleSystem.existsBaseChange {K K' : Type} [Field K] [Fiel
     { app ι _ := (φ.app ι).comp (BasisTensorProductTheory.boundedLatticeHomSub_4 K' M ι)
       hSubGt ι _ A := (hAppIdentity_2 ι _).trans (BasisTensorProductTheory.relIdentity_50 A)
       kroneckerMapApplyOneApplyEq t A := (congrArg _ (BasisTensorProductTheory.algebraMapIdentity_119 t A)).trans (φ.app_map _ _)
-      hAppIdentity t A := (congrArg _ (BasisTensorProductTheory.comapSubmoduleIdentity_39 t A)).trans (φ.app_comap _ _)
+      hAppIdentity t A := (congrArg _ (BasisTensorProductTheory.comapIdentity_39 t A)).trans (φ.app_comap _ _)
       reg F _ _ _ b _ _ _ _ t A := ?_
       dense ι _ B ε hε := ?_ }⟩⟩
   · rw [BoundedLatticeHom.comp_apply, ← φ.app_map, hAppIdentity_2]
@@ -56,7 +56,7 @@ namespace FiniteMassSubmoduleSystem.BaseChange
 variable {K K' : Type} [Field K] [Field K'] [Algebra K K'] {M M' : FiniteMassSubmoduleSystem.{u} K} {N N' : FiniteMassSubmoduleSystem.{u} K'}
   (B : BaseChange M N) {ι κ : Type} [Fintype ι] [Fintype κ]
 theorem appIdentity_9 (A : M.Sub ι) (C : M.Sub κ) : B.app _ (A.directSum C) = (B.app ι A).directSum (B.app κ C) := by
-  rw [SubmoduleSystem.Sub.directSumSubmodulesEqComap, SubmoduleSystem.Sub.directSumSubmodulesEqComap, InfHomClass.map_inf, B.hAppIdentity, B.hAppIdentity, mulVecLinInProof_2, mulVecLinInProof_2]
+  rw [SubmoduleSystem.Sub.directSumEqComap, SubmoduleSystem.Sub.directSumEqComap, InfHomClass.map_inf, B.hAppIdentity, B.hAppIdentity, mulVecLinInProof_2, mulVecLinInProof_2]
 theorem appEqSub {J : Type} [Fintype J] (A : J → M.Sub ι) :
     B.app _ (SubmoduleSystem.Sub.pi A) = SubmoduleSystem.Sub.pi fun j => B.app ι (A j) := by
   simp only [SubmoduleSystem.Sub.subEqUniv, map_finset_inf, Function.comp_def, B.hAppIdentity, mulVecLinInProof_2]
@@ -107,8 +107,8 @@ theorem appIdentity_46 (B' : BaseChange M' N') (ψ : M.toSubmoduleSystem.Hom M'.
   have sup : ∀ {ι} [Fintype ι] {S S' T T'}, P ι S S' → P ι T T' → P ι (S ⊔ T) (S' ⊔ T') := by
     rintro ι _ _ _ _ _ ⟨κ, _, A, t, rfl, rfl⟩ ⟨κ', _, A', t', rfl, rfl⟩
     refine ⟨κ ⊕ κ', inferInstance, A.directSum A', Matrix.fromCols t t', ?_, ?_⟩
-    · rw [B.appIdentity_9, SubmoduleSystem.Sub.directSumSubmodulesIdentity]
-    · rw [ψ.appIdentity_9, B'.appIdentity_9, SubmoduleSystem.Sub.directSumSubmodulesIdentity]
+    · rw [B.appIdentity_9, SubmoduleSystem.Sub.directSumIdentity]
+    · rw [ψ.appIdentity_9, B'.appIdentity_9, SubmoduleSystem.Sub.directSumIdentity]
   have map : ∀ {ι ι'} [Fintype ι] [Fintype ι'] (s : Matrix ι' ι K') {T T'}, P ι T T' → P ι' (T.map s) (T'.map s) := by
     rintro ι ι' _ _ s _ _ ⟨κ, _, A, t, rfl, rfl⟩
     exact ⟨κ, inferInstance, A, s * t, SubmoduleSystem.Sub.hIdentity .., SubmoduleSystem.Sub.hIdentity ..⟩

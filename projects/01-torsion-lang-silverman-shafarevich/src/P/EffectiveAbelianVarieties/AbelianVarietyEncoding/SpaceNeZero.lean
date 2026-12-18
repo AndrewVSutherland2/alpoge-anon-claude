@@ -85,12 +85,12 @@ theorem symIdentity_37 {A : GaloisIsCommMonObjOfIsProperOfTheory.OverSpecGrpGalo
     have u (a : ComplexCarrier g) : (fun i => ((Pi.single a 1 : _ → ℤ) i : ℝ)) = Pi.single a 1 :=
       funext fun i => by simp [Pi.single_apply]
     simp [← hD, u]
-  have statement_eq_proof_type : of D = 16 • E := dIdentity_11 ((Group.isUnit _).map F.law) (inv ⟨s.1, s.2⟩) fun n =>
+  have argumentInProof_159 : of D = 16 • E := dIdentity_11 ((Group.isUnit _).map F.law) (inv ⟨s.1, s.2⟩) fun n =>
     (matrixLaw (s := ⟨s.1, s.2⟩) hχ hσ hjT hsym hD pair n).imp fun _ h => h.2
   have eq (a b) : B a b = 16 * sym a b := by
     obtain ⟨x, rfl⟩ := gEqInl a
     obtain ⟨y, rfl⟩ := gEqInl b
-    rw [hD, hsym, statement_eq_proof_type, show (16 • E).map ((↑) : ℤ → ℝ) = (16 : ℝ) • E.map (↑) from
+    rw [hD, hsym, argumentInProof_159, show (16 • E).map ((↑) : ℤ → ℝ) = (16 : ℝ) • E.map (↑) from
       ext fun a b => Int.cast_mul 16 (E a b), smul_mulVec, dotProduct_smul, smul_eq_mul]
   refine ⟨G, (differentiableAtGtTop eq).1, (differentiableAtGtTop eq).2, fun n n0 => (law n n0).imp fun U => .imp fun d h a o =>
     ⟨(h a o).1.2, (h a o).2.1, fun b q => ((h a o).2.2 b q).trans ?_⟩⟩

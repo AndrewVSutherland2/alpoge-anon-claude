@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.GaussianModels.StepRankIntegrals.ClosedSubPurePureData
-public import P.Framework.GaussianModels.StepRankIntegrals.SMembership
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageEqMatrix
 import P.Framework.GaussianModels.StepRankIntegrals.StepGt
 
 @[expose] public section

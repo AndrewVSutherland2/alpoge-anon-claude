@@ -1,6 +1,6 @@
 import P.PureShimuraVarieties.AdelicGaloisAction.StarMemSInf
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ExpMembership
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 import P.PureShimuraVarieties.GeneralPosition.DecSmulEqZeroOfRight
 
 set_option autoImplicit false

@@ -5,7 +5,7 @@ import P.ClassFieldTheory.HerbrandQuotients.OneIdentity
 import P.ClassFieldTheory.HerbrandQuotients.ExistsSubmoduleFieldExact
 import P.ClassFieldTheory.HerbrandQuotients.RangeOfSurjective
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -96,4 +96,4 @@ end AddMonoidEndTheory
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

@@ -4,7 +4,7 @@ import P.PointedCurveHeights.FamilyHeightBounds.Den
 noncomputable section
 namespace Arithmetic.SmoothCurve.lamInProof
 open MilnorWood NumberField IntermediateField Polynomial HahnSeries
-open GenusImpl (CoeffCondition_2 LowStepFtopData)
+open PointedCurveNormalForms (CoeffCondition_2 LowStepFtopData)
 open scoped LaurentSeries
 
 private lemma normLeSingle_2 (k : ℤ) : LowStepFtopData {a : ℂ | ‖a‖ ≤ 1} (single k 1) := fun n => by

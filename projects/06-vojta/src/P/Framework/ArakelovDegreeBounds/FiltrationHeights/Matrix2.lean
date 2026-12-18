@@ -51,21 +51,21 @@ theorem infIff {J : Type} {s : Finset J} {A : J → M.Sub ι} {x} :
   | empty => simpa using mem_top x
   | insert j s hj ih => simp [Finset.inf_insert, iffIff, ih]
 
-theorem comapSubmoduleLeB (t : Matrix κ ι R) (B : M.Sub κ) : (B.comap t).map t ≤ B := comapSubmoduleIff_3.2 le_rfl
-theorem aLeComapSubmodule (t : Matrix κ ι R) (A : M.Sub ι) : A ≤ (A.map t).comap t := comapSubmoduleIff_3.1 le_rfl
+theorem comapLeB (t : Matrix κ ι R) (B : M.Sub κ) : (B.comap t).map t ≤ B := comapIff_3.2 le_rfl
+theorem aLeComap (t : Matrix κ ι R) (A : M.Sub ι) : A ≤ (A.map t).comap t := comapIff_3.1 le_rfl
 theorem leInfInfLeLeftLe (t : Matrix κ ι R) (A B : M.Sub ι) : (A ⊓ B).map t ≤ A.map t ⊓ B.map t :=
   le_inf (monoIdentity t inf_le_left) (monoIdentity t inf_le_right)
 theorem matrixLeS (c : R) (t : Matrix κ ι R) (A : M.Sub ι) : A.map (c • t) ≤ A.map t := by
   rintro _ ⟨x, hx, rfl⟩
   exact ⟨c • x, A.1.smul_mem c hx, by rw [actIdentity, map_smul]⟩
-theorem comapSubmoduleEqBot [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1) :
+theorem comapEqBot [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1) :
     comap t (⊥ : M.Sub κ) = ⊥ :=
   le_bot_iff.1 fun x hx => subIff_3.2 <| by
     rw [← arithmeticActionEqEval (R := R) x, ← h, arithmeticActionIdentity, subIff_3.1 (submoduleSystemIffArithmeticAction.1 hx), LinearMap.map_zero]
 theorem subEqTop_5 [DecidableEq κ] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : t * s = 1) :
     (⊤ : M.Sub ι).map t = ⊤ :=
   top_le_iff.1 fun y _ => ⟨arithmeticAction M.W s y, xMemSub _, by rw [← arithmeticActionIdentity, h, arithmeticActionEqEval]⟩
-theorem comapSubmoduleIdentity_13 [DecidableEq ι] [DecidableEq κ] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1)
+theorem comapIdentity_13 [DecidableEq ι] [DecidableEq κ] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1)
     (A : M.Sub ι) : A.map t = comap (1 - t * s) ⊥ ⊓ A.comap s := by
   refine aEqB fun y => ?_
   simp only [specIffTop, iffIff, submoduleSystemIffArithmeticAction, subIff_3, arithmeticActionIdentity_8, arithmeticActionEqEval, arithmeticActionIdentity, sub_eq_zero]
@@ -75,7 +75,7 @@ theorem comapSubmoduleIdentity_13 [DecidableEq ι] [DecidableEq κ] {t : Matrix 
     exact ⟨rfl, hx⟩
   · exact fun ⟨h₁, h₂⟩ => ⟨_, h₂, h₁.symm⟩
 
-theorem comapSubmoduleIff_4 {f : κ → ι} {B : M.Sub κ} {x} :
+theorem comapIff_4 {f : κ → ι} {B : M.Sub κ} {x} :
     x ∈ (B.comap (matrixInProof_76 R f)).1 ↔ (fun k => x (f k)) ∈ B.1 := by rw [submoduleSystemIffArithmeticAction, arithmeticActionIdentity_19]
 
 theorem arithmeticActionSumMemLe (t : Matrix κ ι R) (U : M.Sub Unit) : (pow ι U).map t ≤ pow κ U := by
@@ -92,11 +92,11 @@ theorem powEqObj [DecidableEq κ] {t : Matrix κ ι R} {s : Matrix ι κ R} (h :
     exact monoIdentity t (arithmeticActionSumMemLe s U)
 theorem nIdentity (U : M.Sub Unit) : pow Unit U = U :=
   aEqB fun x => by rw [aevalMemSubmodule_3]; exact ⟨fun h => h (), fun h _ => h⟩
-theorem directSumSubmodulesIdentity_6 {ι' κ' : Type} [Fintype ι'] [Fintype κ'] (t : Matrix κ ι R) (t' : Matrix κ' ι' R)
+theorem directSumIdentity_6 {ι' κ' : Type} [Fintype ι'] [Fintype κ'] (t : Matrix κ ι R) (t' : Matrix κ' ι' R)
     (A : M.Sub ι) (A' : M.Sub ι') :
     (A.directSum A').map (Matrix.fromBlocks t 0 0 t') = (A.map t).directSum (A'.map t') := by
   refine aEqB fun y => ?_
-  simp only [specIffTop, directSumSubmodulesIffInl, arithmeticActionEqElim_2, arithmeticActionEqZero, add_zero, zero_add]
+  simp only [specIffTop, directSumIffInl, arithmeticActionEqElim_2, arithmeticActionEqZero, add_zero, zero_add]
   constructor
   · rintro ⟨x, ⟨h, h'⟩, rfl⟩
     exact ⟨⟨_, h, rfl⟩, _, h', rfl⟩
@@ -105,10 +105,10 @@ theorem directSumSubmodulesIdentity_6 {ι' κ' : Type} [Fintype ι'] [Fintype κ
     funext k
     cases k
     exacts [congrFun e _, congrFun e' _]
-theorem directSumSubmodulesIdentity {ι' : Type} [Fintype ι'] (t : Matrix κ ι R) (t' : Matrix κ ι' R)
+theorem directSumIdentity {ι' : Type} [Fintype ι'] (t : Matrix κ ι R) (t' : Matrix κ ι' R)
     (A : M.Sub ι) (A' : M.Sub ι') : (A.directSum A').map (Matrix.fromCols t t') = A.map t ⊔ A'.map t' := by
   refine aEqB fun y => ?_
-  simp only [specIffTop, directSumSubmodulesIffInl, addIff_3, arithmeticActionIdentity_6]
+  simp only [specIffTop, directSumIffInl, addIff_3, arithmeticActionIdentity_6]
   constructor
   · rintro ⟨x, ⟨h, h'⟩, rfl⟩
     exact ⟨_, ⟨_, h, rfl⟩, _, ⟨_, h', rfl⟩, rfl⟩
@@ -143,7 +143,7 @@ theorem matrixLeUniv (U : ι → M.Sub Unit) (j : ι) : (U j).map (matrixInProof
     Finset.univ.inf fun j' => (U j').comap (matrixInProof_76 R fun _ => j') := by
   classical
   rintro _ ⟨x, hx, rfl⟩
-  refine infIff.2 fun j' _ => comapSubmoduleIff_4.2 ?_
+  refine infIff.2 fun j' _ => comapIff_4.2 ?_
   by_cases h : j' = j
   · simpa [arithmeticActionEqSum, matrixInProof_76, h] using hx
   · simp only [arithmeticActionEqSum, matrixInProof_76, Matrix.transpose_apply, h, ite_false, zero_smul, Finset.sum_const_zero]

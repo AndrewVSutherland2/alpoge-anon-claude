@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -82,4 +82,4 @@ theorem inertiaIffRamificationIdx {Q : Ideal (𝓞 L)} [Q.IsMaximal] :
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

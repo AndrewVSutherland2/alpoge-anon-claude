@@ -6,7 +6,7 @@ open NumberField MvPolynomial Matrix
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves.PositionExistsConstTheory
-open GenusImpl GenusImpl.NormalForms
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms
 
 private def toFunAlgebraMap_3 {R R' : Type} [CommRing R] [CommRing R'] (φ : R →+* R') : R⸨X⸩ →+* R'⸨X⸩ where
   toFun y := y.map φ

@@ -12,8 +12,8 @@ public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.OfSurjectiveKerLiftMkTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.OfSurjectiveKerLiftMkTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -23,9 +23,9 @@ theorem eqIffGt {K : Type} [Field K] (M : GaussianGeometry K) {Γ Δ : Type} (f 
 
 theorem posEqTop {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {realInProof : ℝ} {σ : L ≃ₐ[ℚ] L} {p : valuationSubringInProof L}
     {κ : Type} [Fintype κ] [DecidableEq κ] {K : ValuationSubringLogBoundTEqTEqData w c cF sc g realInProof σ p κ} {ν : Type} [Fintype ν]
-    [DecidableEq ν] {AlgebraicNumbersImpl : ν → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
-    {Λ : w.FamImpl sc ν AlgebraicNumbersImpl a bindInProof} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (AlgebraicNumbersImpl γ)} {pos : κ → ν} {ω : ℕ} [NeZero ω]
-    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K AlgebraicNumbersImpl a Λ X pos ω W) {TrdegSubmoduleCondition : FamElimInrDepNilData} (hBX : TrdegSubmoduleCondition.Is (fun o α => X (pos α) o)) (t : κ → ℝ≥0)
+    [DecidableEq ν] {argumentInProof_130 : ν → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] {a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {bindInProof : ℝ}
+    {Λ : w.FamImpl sc ν argumentInProof_130 a bindInProof} {X : ∀ γ, MixedSampleSpace → expIdentity w.D (argumentInProof_130 γ)} {pos : κ → ν} {ω : ℕ} [NeZero ω]
+    {W : κ → MixedSampleSpace → expIdentity w.D ω} (hG : ValuationSubringAlgebraicNumbersNe K argumentInProof_130 a Λ X pos ω W) {TrdegSubmoduleCondition : FamElimInrDepNilData} (hBX : TrdegSubmoduleCondition.Is (fun o α => X (pos α) o)) (t : κ → ℝ≥0)
     (ht : ∀ α, t α ≤ 1) :
     normLeBoundedContinuousFunction w.W (fun α o => submoduleInProof_48 p (X (pos α)) o + submoduleInProof_48 p (W α) o) t ⊞₂ TrdegSubmoduleCondition.top w.W =
       normLeBoundedContinuousFunction w.W (fun α => submoduleInProof_48 p (W α)) t ⊞₂ TrdegSubmoduleCondition.top w.W := by
@@ -36,8 +36,8 @@ theorem posEqTop {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTends
     obtain ⟨x, hx⟩ := e.surjective (c, (e 0).2)
     exact ⟨x, by simp only [hx]⟩
   set E : MixedSampleSpace → κ → 𝓞 L ⧸ RingHom.ker p.1.ι := fun o α => Ideal.Quotient.mk (RingHom.ker p.1.ι) (lieLeNorm (w.linearIndependentMemSubmodule 1) (W α o)) with hBallIdentity_2
-  set Z : MixedSampleSpace → ∀ α, expIdentity w.D (AlgebraicNumbersImpl (pos α)) := fun o α => X (pos α) o with spaceInProof_38
-  set f : (∀ α, expIdentity w.D (AlgebraicNumbersImpl (pos α))) → κ → 𝓞 L ⧸ RingHom.ker p.1.ι := fun z α => Ideal.Quotient.mk (RingHom.ker p.1.ι) (lieLeNorm (w.linearIndependentMemSubmodule 1) (z α)) with hfdefImpl
+  set Z : MixedSampleSpace → ∀ α, expIdentity w.D (argumentInProof_130 (pos α)) := fun o α => X (pos α) o with spaceInProof_38
+  set f : (∀ α, expIdentity w.D (argumentInProof_130 (pos α))) → κ → 𝓞 L ⧸ RingHom.ker p.1.ι := fun z α => Ideal.Quotient.mk (RingHom.ker p.1.ι) (lieLeNorm (w.linearIndependentMemSubmodule 1) (z α)) with hfdefImpl
   obtain ⟨-, hIsUnitEqBy, indepInProof_38⟩ := indepIff.1 hG.hGt
   have squarefreeInProof_10 : IsUniformLocal E := by
     have h1 := ExportDependsOnTheory.submoduleIndep hIsUnitEqBy
@@ -58,8 +58,8 @@ theorem posEqTop {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTends
       have := congrFun h (pos α)
       simp only at this
       simp only [spaceInProof_38, this]
-  have hx := (ZeroFreeHalfPlane.Field.QuantitativeImpl.zModGt_2 (h := w.toSubmoduleMaskElimMaskData) (G := fun _ : κ => 𝓞 L ⧸ RingHom.ker p.1.ι) t).eqv
-  have hle := ZeroFreeHalfPlane.Field.QuantitativeImpl.zModGt_5 (h := w.toSubmoduleMaskElimMaskData) (G := fun _ : κ => 𝓞 L ⧸ RingHom.ker p.1.ι) (s₀ := 1) ht
+  have hx := (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.zModGt_2 (h := w.toSubmoduleMaskElimMaskData) (G := fun _ : κ => 𝓞 L ⧸ RingHom.ker p.1.ι) t).eqv
+  have hle := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.zModGt_5 (h := w.toSubmoduleMaskElimMaskData) (G := fun _ : κ => 𝓞 L ⧸ RingHom.ker p.1.ι) (s₀ := 1) ht
   have key := addIdentity_10 hx hle squarefreeInProof_10 hEZ f
   rw [one_smul] at key
   have htop : TrdegSubmoduleCondition.top w.W = entropyFiltration w.W Z := FamElimInrDepNilData.Is.top hBX
@@ -90,4 +90,4 @@ theorem posEqTop {w : PairMemDomUpperData L} {c cF : ℕ} {sc : UltrafilterTends
   rw [hl, hr]
   exact key
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.OfSurjectiveKerLiftMkTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MaxCandidateOrderCondition.OfSurjectiveKerLiftMkTheory

@@ -2,7 +2,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.CoeMrangeHomEval
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds
 
 open Module IntermediateField Polynomial Arithmetic.FunctionFieldCurves CoeMrangeFiniteDimensionalToTheory
 
@@ -81,4 +81,4 @@ theorem formCanon : CombConditionCondition_3 := by
   norm_cast at h5
   omega
 
-end Arithmetic.FunctionFieldCurves.PointsImpl
+end Arithmetic.FunctionFieldCurves.ModuliBounds

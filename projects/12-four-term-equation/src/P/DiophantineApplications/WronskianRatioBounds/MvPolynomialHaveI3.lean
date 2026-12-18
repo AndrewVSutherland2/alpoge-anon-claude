@@ -2,7 +2,7 @@ import P.DiophantineApplications.WronskianRatioBounds.MvPolynomialHaveI
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 theorem eqOrNeNeZeroIffEq {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F} (S : DualNumberInProof 2 K F D) (e : S.Dir)
     {g : F} (h : primrecSucc (S.w e g) = 0) : S.w e g = S.finsuppStrictBound g := by
@@ -100,7 +100,7 @@ theorem maxIdentity_51 {F : Type} [Field F] {w : Valuation F Γ} {a : Fin 4 → 
     (four (fun _ => hIsAlgebraicIdentity_6.2) (fun _ => k21.1) (fun h => (h rfl).elim) fun _ => hIsAlgebraicIdentity_3.1)
     (four (fun _ => hKeyIdentity_4.2) (fun _ => hFinrankIdentity_10.2) (fun _ => hIsAlgebraicIdentity_3.2) fun h => (h rfl).elim)
 
-theorem mvPolynomialHaveI (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMemValuationSubring) (p2 : binaryPolynomialBinaryPolynomial_4.BinaryPolynomialImpl) : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltrametricDist_3 := by
+theorem mvPolynomialHaveI (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMemValuationSubring) (p2 : binaryPolynomialBinaryPolynomial_4.EqualValuationWronskianBound) : binaryPolynomialBinaryPolynomial_4.NormedFieldIsUltrametricDist_3 := by
   rintro K F _ _ _ _ _ _ D S a ζ X mvPolynomialInProof h2 hζ hs - hN hd hO hk
   haveI : CharZero F := (RingHom.charZero_iff (algebraMap K F).injective).1 inferInstance
   have hPowIdentity_39 : algebraMap K F ζ ^ 8 = -1 := by rw [← map_pow, hζ, map_neg, map_one]

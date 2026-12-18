@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LabelSpaceGeometry.CutAndInteriorCoordinates
+public import P.Framework.TensorValuations.LabelSpaceGeometry.CellIndicator
 
 @[expose] public section
 
@@ -18,13 +18,13 @@ theorem expIntegral_2 (τ : Fin 3 → ℕ) :
   ext z
   simp only [expIntegral, matrixNeNatAbs, Finset.sum_apply, ite_apply, Pi.zero_apply]
 
-theorem cutAndInteriorCoordinates_3 [DecidableEq Q] (h : L 0 + L 1 + L 2 = cutAndInteriorCoordinates Q) :
-    cutAndInteriorCoordinates (Fin k → Q) = ∑ w : Fin k → Fin 3, matrixNeNatAbs L w := by
+theorem cutAndInteriorCoordinates_3 [DecidableEq Q] (h : L 0 + L 1 + L 2 = cellIndicator Q) :
+    cellIndicator (Fin k → Q) = ∑ w : Fin k → Fin 3, matrixNeNatAbs L w := by
   ext z
-  have h' y : L 0 y + L 1 y + L 2 y = cutAndInteriorCoordinates Q y := by simpa using congrFun h y
+  have h' y : L 0 y + L 1 y + L 2 y = cellIndicator Q y := by simpa using congrFun h y
   simp only [Finset.sum_apply, matrixNeNatAbs]
   rw [← Fintype.prod_sum fun i c => L c fun l => z l i]
-  simp only [Fin.sum_univ_three, h', cutAndInteriorCoordinates, Fintype.prod_boole, funext_iff]
+  simp only [Fin.sum_univ_three, h', cellIndicator, Fintype.prod_boole, funext_iff]
   congr 1
   exact propext forall_comm
 

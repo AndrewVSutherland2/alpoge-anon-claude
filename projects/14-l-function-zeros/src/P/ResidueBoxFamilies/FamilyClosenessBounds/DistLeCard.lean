@@ -58,9 +58,9 @@ theorem distLeCard_23 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : σ → ℕ �
     (hζ' : ∀ α, NeZeroSubmoduleZModData (ζ' α)) (hq : ∀ α, (q' α : ℝ) * sc.T ^ 4 ≤ q α) (hQ : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α)
     (hLogLePow_11 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ)) (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (a α))
     {V : MixedSampleSpace → (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α))} (hV : IsUniformLocal V) :
-    dist ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y (fun o => zMod_2 (V o).1 (V o).2) ⊞₂
+    dist ((FamImpl.pi fun α => (ζ α).toFamImpl).Y (fun o => zMod_2 (V o).1 (V o).2) ⊞₂
         entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1))
-      ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) ⊞₂ entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1)) ≤
+      ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) ⊞₂ entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1)) ≤
       √(Fintype.card σ) * oneInProof sc 2 := by
   classical
   have hZu : IsUniformLocal fun o => (V o).1 := (LevelLift.indepGt_5 hV).1
@@ -102,12 +102,12 @@ theorem distLeCard_23 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : σ → ℕ �
   have hk : ∀ k, dist ((ζ k).Y (fun o => zMod_2 (V o).1 (V o).2 k) ⊞₂ entropyFiltration w.A.toGaussianGeometry fun o => (V o).1 k)
       ((ζ' k).Y (fun o => (V o).2 k) ⊞₂ entropyFiltration w.A.toGaussianGeometry fun o => (V o).1 k) ≤ oneInProof sc 2 := fun k =>
     ArtinLSeries.ResidueFamilyEstimates.distBound_83 (hq k) (hQ k) (hLogLePow_11 k) hT (J k) (hζ k) (hζ' k) (hHX_14 k)
-  have hP : (FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y (fun o => zMod_2 (V o).1 (V o).2) ⊞₂
+  have hP : (FamImpl.pi fun α => (ζ α).toFamImpl).Y (fun o => zMod_2 (V o).1 (V o).2) ⊞₂
       entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1) = boxSum Finset.univ fun k =>
         (ζ k).Y (fun o => zMod_2 (V o).1 (V o).2 k) ⊞₂ entropyFiltration w.A.toGaussianGeometry fun o => (V o).1 k := by
     rw [← submoduleValuationSubring, logHeightInProof_10]
     rfl
-  have hP' : (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) ⊞₂
+  have hP' : (FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) ⊞₂
       entropyFiltration w.A.toGaussianGeometry (fun o => (V o).1) = boxSum Finset.univ fun k =>
         (ζ' k).Y (fun o => (V o).2 k) ⊞₂ entropyFiltration w.A.toGaussianGeometry fun o => (V o).1 k := by
     rw [← arithmeticConstantTuple, logHeightInProof_10]
@@ -232,8 +232,8 @@ theorem distLePow_58 {q₀ realInProof_178 Q₀ : ℕ} [NeZero q₀] [NeZero rea
 theorem distBound_210 {a : σ → ℕ → ℝ → ℝ≥0} {θ : ℝ≥0} (hθ : θ ≤ 1)
     (ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (a α)) (ζ' : ∀ α, NeZeroFamZModCellData w sc (q' α) (a α)) (hζ : ∀ α, NeZeroSubmoduleZModData (ζ α))
     (hζ' : ∀ α, NeZeroSubmoduleZModData (ζ' α)) {V : MixedSampleSpace → (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α))} (hV : IsUniformLocal V) :
-    dist (θ • entropyFiltration w.A.toGaussianGeometry V) ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y (fun o => zMod_2 (V o).1 (V o).2)) ≤
-      dist (θ • entropyFiltration w.A.toGaussianGeometry V) ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2)) +
+    dist (θ • entropyFiltration w.A.toGaussianGeometry V) ((FamImpl.pi fun α => (ζ α).toFamImpl).Y (fun o => zMod_2 (V o).1 (V o).2)) ≤
+      dist (θ • entropyFiltration w.A.toGaussianGeometry V) ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2)) +
         √(6 * Fintype.card σ / sc.T) := by
   classical
   obtain ⟨hBoundedDegreeIdentity, overIndep_2⟩ := zModGt_107 hV
@@ -262,7 +262,7 @@ theorem distBound_210 {a : σ → ℕ → ℝ → ℝ≥0} {θ : ℝ≥0} (hθ :
     simp only [Prod.mk.injEq] at h
     simp only [h.2]
   have dBImpl := ZeroFreeHalfPlane.distIdentity_25 w.A overIndep_2 _ _ hx hB
-  have logHeightInProof_8 : (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) =
+  have logHeightInProof_8 : (FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) =
       boxSum Finset.univ fun α => (ζ' α).Y fun o => (V o).2 α := rfl
   have hA : ∀ α, IsFixedByStabilizer (fun o => ((V o).1 α, (V o).2 α)) ((ζ α).Y fun o => zMod_2 (V o).1 (V o).2 α) ∧
       ((ζ α).Y fun o => zMod_2 (V o).1 (V o).2 α).firstMoment = 0 := by
@@ -272,7 +272,7 @@ theorem distBound_210 {a : σ → ℕ → ℝ → ℝ≥0} {θ : ℝ≥0} (hθ :
     simp only [Prod.mk.injEq] at h
     simp only [zMod_2, h.1, h.2]
   have dA := ZeroFreeHalfPlane.distIdentity_25 w.A overIndep_2 _ _ hx hA
-  have absoluteValueInProof_13 : (FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y (fun o => zMod_2 (V o).1 (V o).2) =
+  have absoluteValueInProof_13 : (FamImpl.pi fun α => (ζ α).toFamImpl).Y (fun o => zMod_2 (V o).1 (V o).2) =
       boxSum Finset.univ fun α => (ζ α).Y fun o => zMod_2 (V o).1 (V o).2 α := rfl
   rw [absoluteValueInProof_13, logHeightInProof_8, tendstoAtTop_26]
   have hsum : (∑ α, dist (θ • entropyFiltration w.A.toGaussianGeometry (fun o => ((V o).1 α, (V o).2 α)))
@@ -300,7 +300,7 @@ theorem distLeCard_24 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : σ → ℕ �
     (hq : ∀ α, (q' α : ℝ) * sc.T ^ 4 ≤ q α) (hQ : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α)
     (hLogLePow_11 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ)) (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (a α))
     {V : MixedSampleSpace → (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α))} (hV : IsUniformLocal V) :
-    dist (θ • entropyFiltration w.A.toGaussianGeometry V) ((FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2)) ≤
+    dist (θ • entropyFiltration w.A.toGaussianGeometry V) ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2)) ≤
       √(6 * Fintype.card σ * (sc.T ^ (1 / 1000 : ℝ) + 1)) := by
   classical
   obtain ⟨hBoundedDegreeIdentity, overIndep_2⟩ := zModGt_107 hV
@@ -329,7 +329,7 @@ theorem distLeCard_24 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : σ → ℕ �
     simp only [Prod.mk.injEq] at h
     simp only [h.2]
   have dBImpl := ZeroFreeHalfPlane.distIdentity_25 w.A overIndep_2 _ _ hx hB
-  have logHeightInProof_8 : (FamImpl.productSubmodules fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) =
+  have logHeightInProof_8 : (FamImpl.pi fun α => (ζ' α).toFamImpl).Y (fun o => (V o).2) =
       boxSum Finset.univ fun α => (ζ' α).Y fun o => (V o).2 α := rfl
   rw [logHeightInProof_8, tendstoAtTop_26, ← Real.sqrt_sq dist_nonneg, dBImpl]
   apply Real.sqrt_le_sqrt

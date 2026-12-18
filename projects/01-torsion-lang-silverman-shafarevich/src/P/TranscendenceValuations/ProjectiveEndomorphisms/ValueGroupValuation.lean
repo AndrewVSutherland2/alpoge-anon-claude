@@ -5,7 +5,7 @@ set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
 namespace EffectiveElimination.B
-open MvPolynomial IntermediateField Module ValuationHeightToolkit FunctionFieldHeights ProjectiveDynamics DynamicalSmallPoints.ContainsSpecialLinearImpl Arithmetic.V.EffectiveForm Arithmetic.PolynomialElimination Height
+open MvPolynomial IntermediateField Module ValuationHeightToolkit FunctionFieldHeights ProjectiveDynamics DynamicalSmallPoints.PreimageHeightDrop Arithmetic.V.EffectiveForm Arithmetic.PolynomialElimination Height
 open Arithmetic.V (PointImpl)
 open Fintype (card)
 noncomputable section
@@ -37,7 +37,7 @@ structure AlgebraicNumbersMatrixIntermediate {F ι π : Type} [Field F] [Fintype
   L : Type
   [detIdentity_2 : Field L]
   [charPIsLocalRing : CharZero L]
-  [proveClosedDistanceConstraints : IsAlgClosed L]
+  [isAlgClosed : IsAlgClosed L]
   ξ : ι → L
   η : π → L
   z : PointImpl L F
@@ -45,7 +45,7 @@ structure AlgebraicNumbersMatrixIntermediate {F ι π : Type} [Field F] [Fintype
   alg : ∀ i, AlgOfSize k (fun t : S => ξ t) (ξ i)
   val : (∀ i, z.val (ξ i) = c i) ∧ ∀ p, z.val (η p) = y p
   aMembership_2 : ∀ a, QuotOfSize G (Sum.elim ξ η) a → a ∈ z.A
-attribute [instance] AlgebraicNumbersMatrixIntermediate.detIdentity_2 AlgebraicNumbersMatrixIntermediate.charPIsLocalRing AlgebraicNumbersMatrixIntermediate.proveClosedDistanceConstraints
+attribute [instance] AlgebraicNumbersMatrixIntermediate.detIdentity_2 AlgebraicNumbersMatrixIntermediate.charPIsLocalRing AlgebraicNumbersMatrixIntermediate.isAlgClosed
 def CharZeroCardCondition : Prop := ∀ (F ι π : Type) [Field F] [CharZero F] [Fintype ι] [Fintype π] (c : ι → F) (S : Finset ι) (y : π → F)
   (k G : ℕ), 2 * (card ι + card π) ≤ k → T 2 k ≤ G → (∀ i, AlgOfSize k (fun t : S => c t) (c i)) →
   ¬ Exceptional (T 10 G) (Sum.elim (fun t : S => c t) y) → Nonempty (AlgebraicNumbersMatrixIntermediate c S y (T 2 k) G)

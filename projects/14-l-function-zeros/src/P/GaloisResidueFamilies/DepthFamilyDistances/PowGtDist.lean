@@ -13,7 +13,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.LeDivSelfDivDivEqMulDivTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L}
 
 theorem powGtDist (sc : UltrafilterTendstoAtTopRepData) (hω : w.subalgebraInProof sc.ω) (hc : w.algebraMapInProof ≤ sc.T) {x y : w.W.M.F} (hx0 : x.firstMoment = 0)
     (hy0 : y.firstMoment = 0) (hx : w.IsHomogeneousSubalgebraCondition x sc.G sc.G (sc.e / sc.T ^ 2)) (hy : w.IsHomogeneousSubalgebraCondition y sc.G sc.G (sc.e / sc.T ^ 2)) :
@@ -120,7 +120,7 @@ theorem powGtDist (sc : UltrafilterTendstoAtTopRepData) (hω : w.subalgebraInPro
     div_le_div_of_nonneg_right (by nlinarith [pow_pos hG0Impl 5]) he.le
   refine ⟨?_, ?_⟩
   · rw [prodMulDistribHprod] at h1
-    exact ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w h1 (by linarith) (by linarith) (by linarith)
+    exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w h1 (by linarith) (by linarith) (by linarith)
   · refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω h2 le_rfl fun P _ hP => ?_
     rw [prodMulDistribHprod, hSpanUniv_2] at hP
     linarith

@@ -77,7 +77,7 @@ theorem injectiveInProof_125 (G : BasisPrimesNeZeroData b c) (t : 𝓞 L) : Func
 end ArtinLSeries.ResidueInvariance.BijectiveOfFiniteAddRightCancelTheory
 
 namespace ArtinLSeries.ResidueInvariance.FstSurjectiveBijectiveOfFiniteTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.ResidueInvariance ArtinLSeries.ResidueInvariance.CardLeToExtTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.ResidueInvariance ArtinLSeries.ResidueInvariance.CardLeToExtTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 

@@ -89,7 +89,7 @@ theorem memConnectedComponentInMem_3 (ch : N.EqvSymCondition) (auImpl : N.Subfie
     have c3Impl := ((auImpl D).2.2 _ y0Impl).2.1 _ c1
     have g := powThreeMulVecMulVec c3Impl
     have i := mulEqOne_20 c3Impl
-    have t := mvPolynomialInProof_6.statement_eq_proof_type (comapIdentity_5 (connectedComponentIn_subset _ _ m)) (g.cbImpl i (comapIdentity_5 D.mem)) (by
+    have t := mvPolynomialInProof_6.iff_of_sub_mem (comapIdentity_5 (connectedComponentIn_subset _ _ m)) (g.cbImpl i (comapIdentity_5 D.mem)) (by
       rw [mvPolynomialInProof_6, ← comapIdentityIdentity_2]; exact c2.2)
     refine ⟨fun v a => ?_, fun v a => (t _).2 (g.up i a), i⟩
     have := (g.fderivIdentity i).up (mul_eq_one_comm.1 i) ((t v).1 a)

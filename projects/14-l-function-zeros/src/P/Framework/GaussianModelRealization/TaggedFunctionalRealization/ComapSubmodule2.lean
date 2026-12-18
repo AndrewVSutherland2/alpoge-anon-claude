@@ -62,7 +62,7 @@ theorem supIdentityIdentity_6 (U : N.toSubmoduleSystem.Sub Unit) : supIdentity r
 theorem supIdentityIdentity_15 (A : N.toSubmoduleSystem.Sub ι) (C : N.toSubmoduleSystem.Sub κ) : supIdentity r (A.directSum C) =
     (supIdentity r A).directSum (supIdentity r C) := by
   classical
-  rw [directSumSubmodulesEqMatrix, directSumSubmodulesEqMatrix, supIdentityIdentity_9, supIdentityIdentity_24, supIdentityIdentity_24]
+  rw [directSumEqMatrix, directSumEqMatrix, supIdentityIdentity_9, supIdentityIdentity_24, supIdentityIdentity_24]
 
 theorem antitoneAntitoneConstGt (A : N.toSubmoduleSystem.Sub ι) : SubAntiAntitoneTowData (algebraMapIdentity N) fun q => A ⊔ (algebraMapIdentity N q).pow ι :=
   supLeSupSpanBoundGt antitoneInProof_5 antitone_const
@@ -102,7 +102,7 @@ theorem supIdentityIdentity_26 (t : Matrix κ ι R) (hC : LimTendstoAtTopAntiDat
   dsimp only
   refine (N.toMeasuredSubmoduleSystem.relBound _ le_sup_left).trans ?_
   rw [← N.rel_map]
-  exact N.toMeasuredSubmoduleSystem.relBound_3 (sup_le (comapSubmoduleLeB t _) le_sup_left) _
+  exact N.toMeasuredSubmoduleSystem.relBound_3 (sup_le (comapLeB t _) le_sup_left) _
 
 variable (h : N.lamInProof)
 include h

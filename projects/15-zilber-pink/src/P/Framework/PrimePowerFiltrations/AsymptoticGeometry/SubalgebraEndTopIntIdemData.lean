@@ -147,20 +147,20 @@ theorem existsSub_8 (a : M.F) :
   simp only [SubAntiAntitoneCastSuccLeSuccData.valueNonnegPolynomialLe] at *
   linarith
 
-theorem scalarColumnImageNeIff {v : ι → K} (hvImpl : v ≠ 0) (U : M.Sub Unit) : rank (M := M) (U.columnImage v) = rank U := by
+theorem columnImageNeIff {v : ι → K} (hvImpl : v ≠ 0) (U : M.Sub Unit) : rank (M := M) (U.columnImage v) = rank U := by
   refine subInfBotEq (bot_unique fun x hx => ?_) U
   obtain ⟨i, hi⟩ := Function.ne_iff.1 hvImpl
   have h := congrFun (show arithmeticAction M.W _ x = 0 from hx) i
   simp [arithmeticActionEqSum] at h; show x = 0; funext u; exact h.resolve_left hi
 
-theorem scalarColumnImageIdentity_11 (d : LaxHom M N) (v : ι → K) (U : M.Sub Unit) : d.app ι (U.columnImage v) =
+theorem columnImageIdentity_11 (d : LaxHom M N) (v : ι → K) (U : M.Sub Unit) : d.app ι (U.columnImage v) =
     (d.app Unit U).columnImage v := by
   by_cases hvImpl : v = 0
   · have h0 : ∀ {P : FiniteMassSubmoduleSystem.{0} K} (W : P.Sub Unit), W.columnImage v = ⊥ := fun W => bot_unique fun x hx => by
-      obtain ⟨w, -, rfl⟩ := scalarColumnImageIff.1 hx; show _ = 0; funext i; simp [hvImpl]
+      obtain ⟨w, -, rfl⟩ := columnImageIff.1 hx; show _ = 0; funext i; simp [hvImpl]
     rw [h0, h0, d.subEqBot_9]
   exact (aEqB_4 (d.map_le _ U)
-      ((le_of_eq (by rw [← columnImage, ← columnImage, scalarColumnImageNeIff hvImpl, d.rank_app, d.rank_app, scalarColumnImageNeIff hvImpl])))).symm
+      ((le_of_eq (by rw [← columnImage, ← columnImage, columnImageNeIff hvImpl, d.rank_app, d.rank_app, columnImageNeIff hvImpl])))).symm
 
 section Sum
 
@@ -169,7 +169,7 @@ variable {d : LaxHom M N}
 
 include sup
 
-theorem scalarColumnImageIdentity_12 {κ : Type} [Fintype κ] (v : κ → ι → K) {U : κ → M.Sub Unit}
+theorem columnImageIdentity_12 {κ : Type} [Fintype κ] (v : κ → ι → K) {U : κ → M.Sub Unit}
     (hU : ∀ i, L2Filtration.PairingsCancelAt a b (U i)) :
     SubalgebraEndTopIntIdemData a b (⨆ i, (U i).columnImage (v i) : M.Sub ι) ∧
       d.app ι (⨆ i, (U i).columnImage (v i)) = ⨆ i, ((d.app Unit (U i)).columnImage (v i) : N.Sub ι) := by
@@ -181,7 +181,7 @@ theorem scalarColumnImageIdentity_12 {κ : Type} [Fintype κ] (v : κ → ι →
     | empty => exact ⟨subInProof_142, d.subEqBot_9⟩
     | insert j s hj ih =>
       rw [Finset.sup_insert, Finset.sup_insert]
-      exact ⟨(scalarColumnImage_2 _ (hU j)).submoduleEqTop ih.1, by rw [sup _ _ (scalarColumnImage_2 _ (hU j)) ih.1, ih.2, scalarColumnImageIdentity_11]⟩
+      exact ⟨(scalarColumnImage_2 _ (hU j)).submoduleEqTop ih.1, by rw [sup _ _ (scalarColumnImage_2 _ (hU j)) ih.1, ih.2, columnImageIdentity_11]⟩
   simpa only [← Finset.sup_univ_eq_iSup] using key Finset.univ
 
 end Sum
@@ -218,8 +218,8 @@ theorem submoduleSystemSub_7 {a b b' : M.F} (h : L2Filtration.IsOpposite a b) (h
       rank (M := N) ((⨆ i, columnImage (v i) ((d.mapFiltration (x i)).step (α i))) ⊔
         (⨆ k, columnImage (v' k) ((d.mapFiltration (y k) ⊞₂ a').step (β k)))) := by
     intro c hc hxc hyc
-    have hX := scalarColumnImageIdentity_12 (sup c hc ρ) v (U := fun i => (x i).step (α i)) fun i => hxc i _
-    have hY := scalarColumnImageIdentity_12 (sup c hc ρ) v' (U := fun k => (y k ⊞₂ c).step (β k))
+    have hX := columnImageIdentity_12 (sup c hc ρ) v (U := fun i => (x i).step (α i)) fun i => hxc i _
+    have hY := columnImageIdentity_12 (sup c hc ρ) v' (U := fun k => (y k ⊞₂ c).step (β k))
       fun k => hc.stepInProof (hyc k) hc.constSmulConst _
     rw [← d.rank_app, sup c hc ρ _ _ hX.1 hY.1, hX.2, hY.2]
     congr 2; exact iSup_congr fun k => by rw [← topMatrixIdentityEq grImpl hc (hyc k), LaxHom.stepEqApp]

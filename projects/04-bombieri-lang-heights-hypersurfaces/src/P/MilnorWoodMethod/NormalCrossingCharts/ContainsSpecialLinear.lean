@@ -115,7 +115,7 @@ def DependentEqnMvPolynomialDependent : Prop := ∀ (k K : Type) [Field k] [Char
     MvPolynomial.aeval (Sum.elim z x) g = 1 ∧
       ∀ h, MvPolynomial.aeval (Sum.elim z x) h = 0 → g * h ∈ Ideal.span (range f)
 
-def ContainsSpecialLinearImpl : Prop := ∀ (k K : Type) [Field k] [Field K] [Algebra k K] (d r : ℕ) (y : Fin (d + 2) → K) (x : Fin r → K),
+def BoundedByCoordinatePowers : Prop := ∀ (k K : Type) [Field k] [Field K] [Algebra k K] (d r : ℕ) (y : Fin (d + 2) → K) (x : Fin r → K),
   y 1 = 1 → Algebra.IsAlgebraic (IntermediateField.adjoin k (range y)) K →
     ∃ (s : K) (e : ℕ), s ≠ 0 ∧ ∀ i, DominatesImpl k (fun a => y a ^ e) (s * x i)
 
@@ -242,7 +242,7 @@ def InlIdentityElimConditionCondition : Prop := SubalgebraInjectiveCondition fun
     UnivRelativeInequalityAtCondition U (MvPolynomialAevalCondition.inlIdentity y) (A.expBound U c) T (fun γ => MvPolynomialAevalCondition.val (A.σ (b γ))) (A.a ∘ b) c
 
 def ModelSubmoduleCondition_3 : Prop := SubalgebraInjectiveCondition fun {k K} _ _ _ _ {_ _ y _} A U c => ∀ q : ℕ, 0 < q →
-  U.EffectiveFormImpl (A.expBound U c - maxLeRange (MvPolynomialAevalCondition.inlIdentity y) + (q : ℝ)⁻¹ • U.α) → ∃ (e : ℕ) (f : K), 0 < e ∧ f ≠ 0 ∧
+  U.IsEffective (A.expBound U c - maxLeRange (MvPolynomialAevalCondition.inlIdentity y) + (q : ℝ)⁻¹ • U.α) → ∃ (e : ℕ) (f : K), 0 < e ∧ f ≠ 0 ∧
     ∀ (O : ValuationSubring K) b, (∀ x ∈ A.ring b, x ∈ O) → ∀ j, ∃ i,
       O.valuation (y j ^ (e * q) * f) ≤ O.valuation (A.integralIdentity_3 b) ^ (e * q) * O.valuation (A.w (A.o i)) ^ e
 

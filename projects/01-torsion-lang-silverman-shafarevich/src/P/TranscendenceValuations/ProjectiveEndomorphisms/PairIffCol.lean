@@ -1,6 +1,6 @@
 import P.TranscendenceValuations.ProjectiveEndomorphisms.SMemEval
 import P.TranscendenceValuations.ProjectiveEndomorphisms.LiftConst
-import P.TranscendenceValuations.ProjectiveEndomorphisms.StatementEqProofType
+import P.TranscendenceValuations.ProjectiveEndomorphisms.ForallMemEqZeroIff
 import P.TranscendenceValuations.ProjectiveEndomorphisms.BindFlat
 
 set_option autoImplicit false

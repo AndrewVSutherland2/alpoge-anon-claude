@@ -358,18 +358,18 @@ theorem projIdentityRenamingZIdentity {I : Finset MixedAlphabetIndex} {Z : Mixed
 theorem distLePow_17 {I I₁ σ J} (h : DepConditionCondition I I₁ σ J) {u : X} (hu : RenamingDisjointCondition (I ∪ I₁) u) {N : ℕ} (hN : 0 < N) :
     dist (spanToList (fun i => σ i • u) N) (projMatrix I u) ^ 2 ≤ radius u ^ 2 / N :=
   distLePow_39 (h.matrixInProof_15 hu) (fun i => (distSmulHgEq (σ i) u).le) hN
-structure SubmoduleKeepLocDisjointUnionRight (Z : MixedSampleSpace → Γ) (arithmeticRoth : ℕ → MixedSampleSpace → Δ) (g : ℕ → mixedRenamingGroup) : Prop where
+structure SubmoduleKeepLocDisjointUnionRight (Z : MixedSampleSpace → Γ) (argumentInProof_131 : ℕ → MixedSampleSpace → Δ) (g : ℕ → mixedRenamingGroup) : Prop where
   keep : ∀ i, moveVar (g i) Z = Z
-  move : ∀ i, moveVar (g i) (arithmeticRoth 0) = arithmeticRoth i
-  ind : ∀ i, Indep (arithmeticRoth i) (pairVariables Z fun ω (l : Fin i) => arithmeticRoth l ω)
-theorem distLeTendsto {Z : MixedSampleSpace → Γ} {arithmeticRoth : ℕ → MixedSampleSpace → Δ} {g} (h : SubmoduleKeepLocDisjointUnionRight Z arithmeticRoth g) {u : X} (hu : IsFixedByStabilizer (pairVariables Z (arithmeticRoth 0)) u) :
+  move : ∀ i, moveVar (g i) (argumentInProof_131 0) = argumentInProof_131 i
+  ind : ∀ i, Indep (argumentInProof_131 i) (pairVariables Z fun ω (l : Fin i) => argumentInProof_131 l ω)
+theorem distLeTendsto {Z : MixedSampleSpace → Γ} {argumentInProof_131 : ℕ → MixedSampleSpace → Δ} {g} (h : SubmoduleKeepLocDisjointUnionRight Z argumentInProof_131 g) {u : X} (hu : IsFixedByStabilizer (pairVariables Z (argumentInProof_131 0)) u) :
     (∀ N : ℕ, 0 < N → dist (spanToList (fun i => g i • u) N) (projFixedByStabilizer Z u) ^ 2 ≤ radius u ^ 2 / N) ∧
     Tendsto (grpOver fun i => g i • u) atTop (𝓝 (projFixedByStabilizer Z u)) := by
   have matrixInProof_15 : ILeSqrtOfSqLeTheory.OrderDualCondition (fun i => g i • u) (projFixedByStabilizer Z u) := fun N i => by
-    have fix : ∀ j, IsFixedByStabilizer (pairVariables Z (arithmeticRoth j)) (g j • u) := fun j => by
+    have fix : ∀ j, IsFixedByStabilizer (pairVariables Z (argumentInProof_131 j)) (g j • u) := fun j => by
       simpa only [ILeSqrtOfSqLeTheory.locIdentity_12, h.keep, h.move] using hu.smul (g j)
-    have fn : IsDeterminedBy Z (ILeSqrtOfSqLeTheory.elimInr_4 Z arithmeticRoth i (N + 1)) := fun _ _ e => congrArg Prod.fst e
-    refine ⟨_, mulActionFixedPoints_2 (ILeSqrtOfSqLeTheory.elimInr_4 Z arithmeticRoth i (N + 1)), (submoduleMatrixIsClosed _).1.smul,
+    have fn : IsDeterminedBy Z (ILeSqrtOfSqLeTheory.elimInr_4 Z argumentInProof_131 i (N + 1)) := fun _ _ e => congrArg Prod.fst e
+    refine ⟨_, mulActionFixedPoints_2 (ILeSqrtOfSqLeTheory.elimInr_4 Z argumentInProof_131 i (N + 1)), (submoduleMatrixIsClosed _).1.smul,
       fun j hj hji => (fix j).mono (ILeSqrtOfSqLeTheory.elimInr_34 (Nat.lt_succ_of_le hj) hji), ?_⟩
     refine (mvPolynomialNeAeval (ILeSqrtOfSqLeTheory.locMono (ILeSqrtOfSqLeTheory.indepElimInr h.ind i (N + 1)) fn) fn (fix i)).trans ?_
     exact projIdentity_18 (mulActionFixedPoints_2 Z) (fun _ hy => hy _ (h.keep i)) u

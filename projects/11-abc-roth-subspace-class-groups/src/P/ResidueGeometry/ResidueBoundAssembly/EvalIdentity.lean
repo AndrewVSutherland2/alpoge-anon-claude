@@ -23,7 +23,7 @@ private theorem distBound_160 {X : Type} [MetricSpace X] [RadialMetricAction X] 
     _ = α * dist y x := by rw [dist_self, zero_add, RadialMetricAction.distIdentity, Real.coe_toNNReal _ hα.1]
 
 section Tower
-variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n j : ℕ} {t l η : ℝ} (T : TowerConstantsImpl W n l η) (hj : j < n)
+variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n j : ℕ} {t l η : ℝ} (T : DigitLevelRules W n l η) (hj : j < n)
   {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal (pairVariables E₁ E₂))
 include hj hE
 
@@ -85,7 +85,7 @@ private theorem finsuppMembership (logBound : ParWidthFactorialBoundTestData p n
     rw [TranscendentalAevalCondition.addIdentity_35, TranscendentalAevalCondition.distEqMul T hj hIccEqDetIdentity hL, sub_sub_cancel]
   have step : dist (T.G (j + 1) E₂) (T.G j E₂) = √(windowMass η) := by
     have := TranscendentalAevalCondition.distEqMul T hj (α := 0) ⟨le_rfl, zero_le_one⟩ monicInProof_35
-    rwa [show T.ValuationMvPolynomialCondition j 0 E₂ = T.G j E₂ by simp [TowerConstantsImpl.ValuationMvPolynomialCondition, toNNRealInProof_10], sub_zero, one_mul, dist_comm] at this
+    rwa [show T.ValuationMvPolynomialCondition j 0 E₂ = T.G j E₂ by simp [DigitLevelRules.ValuationMvPolynomialCondition, toNNRealInProof_10], sub_zero, one_mul, dist_comm] at this
   have d₂ : dist (T.ValuationMvPolynomialCondition j (1 / ⌈l⌉₊) E₂) (T.G j E₂) ≤ 1 / ⌈l⌉₊ * √(windowMass η) :=
     (distBound_160 detIdentity_3 _ _).trans_eq (by rw [step])
   set c : ℝ≥0 := (⌈l⌉₊ : ℝ≥0) * toNNRealSubmodule_2 η l with hc

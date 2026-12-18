@@ -56,7 +56,7 @@ theorem grpOverEqSpan_3 (X : Fin l → R) (j j' : ℕ) : ∀ᶠ p in filterInPro
   rw [mvPowerSeries_3.G, a.1, b, c, Set.image_insert_eq, submoduleEqW, ← Set.range_comp]
   exact congrArg _ (Finset.prod_congr rfl fun i _ => by rw [d i, ← Set.range_comp])
 
-theorem polynomialIdentity (rat : MvPolynomialAnalyticOnNhdCondition) (sec : ValuationConditionSubCondition) (subtypeEqIdeal : FullCondition_2) (h : S.SubringLamCondition ℚ) {a n e s c r : ℕ} (f : S.FullImpl a n e) {X : Fin l → R}
+theorem polynomialIdentity (rat : MvPolynomialAnalyticOnNhdCondition) (sec : ValuationConditionSubCondition) (subtypeEqIdeal : FullCondition_2) (h : S.SubringLamCondition ℚ) {a n e s c r : ℕ} (f : S.StableWithDenominator a n e) {X : Fin l → R}
     (hX : span Ω (Set.range X) * S.V ^ c = S.V ^ (s + c)) (hr : c + ν.κ + 1 ≤ a * r) :
     ∀ᶠ p in filterInProof, ∀ [subringMvPolynomial_3 (W ℚ p) (W L p)] [subringMvPolynomial_3 (W Ω p) (W L p)] C, GenLinMonPerfectFieldData p (submoduleInProof_2 (W L p) ∘ S.Z ι) C → ∀ j, p = s * j + r →
       span (ValuationSubringOverCondition (W Ω p)) (C '' (grpOver (W ℚ p) (W L p) (S.G ι ℚ X (ν.q * s) a) ^ j *

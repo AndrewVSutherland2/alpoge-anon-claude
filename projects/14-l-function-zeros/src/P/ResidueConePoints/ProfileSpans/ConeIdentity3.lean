@@ -9,7 +9,7 @@ import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 import P.Framework.SubmoduleSystems.CAT0Geometry.PriorityNormedAddCommGroup
 import P.Framework.SubmoduleSystems.CAT0Geometry.BoxMatrixIdentityEq
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
-import P.Framework.PrimePowerFiltrations.GoodRuleTowers.LowLam
+import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SpanGenerator2
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Surjective
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 
@@ -18,7 +18,7 @@ import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.IsSaturatedImpl.ConesTsubLeTsubIffRightTheory
+namespace ArtinLSeries.ProfileConeEstimates.ConesTsubLeTsubIffRightTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0
 
 section Geometry
@@ -352,4 +352,4 @@ theorem coneIdentity_40 (hW : ZeroFreeHalfPlane.IooCondition) {ξ₁ ξ₂ : σ 
     hXMembership_9.elimBoxEq_2 (coneMembership_2 S hXMembership_9 hXMembership_16 hMeasurableConditionIdentity_16) (coneMembership_2 S hXMembership_9 hXMembership_4 hAddMembership_2) (coneMembership_2 S hXMembership_9 hXMembership_16 hMeasurableConditionIdentity_13)
       (coneMembership_2 S hXMembership_9 hXMembership_4 hMeasurableConditionIdentity_15)]
 
-end ArtinLSeries.IsSaturatedImpl.ConesTsubLeTsubIffRightTheory
+end ArtinLSeries.ProfileConeEstimates.ConesTsubLeTsubIffRightTheory

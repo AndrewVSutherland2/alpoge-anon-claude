@@ -5,9 +5,9 @@ import P.ClassFieldTheory.RiemannHypothesisReductions.MvPolynomialIff
 import P.ClassFieldTheory.RiemannHypothesisReductions.IsOpenIsOpenLtEq
 import P.ClassFieldTheory.RiemannHypothesisReductions.HasZeroFreeRegularizedZetaContinuation
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -45,6 +45,6 @@ theorem dslopeDifferentiableOn (hFE : NumberFieldDifferentiableCondition_2) (h :
   · exact heq
   · exact absurd hz (hA s hgt)
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

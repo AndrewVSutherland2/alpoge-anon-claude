@@ -30,7 +30,7 @@ theorem canonicalHeightsMemPts {F : ℕ → ℕ} (g : PureShimuraBounds.submodul
     refine (Commute.sum_right _ _ _ fun γ m => ?_).smul_right _
     rw [map_zsmul]
     exact (h _ ⟨_, ⟨γ, (q γ m).1, pow_one _⟩, rfl⟩).smul_right _
-  have c2 := PureShimuraBounds.M.detBound_6 g (show PureShimuraBounds.ContainsSpecialLinearImpl (F R) from ch.1.trans ch.2.1) (sd.2.1.1.trans ch.2.1) (E := isKillingDistinct D.L ℤ) (PureShimuraBounds.M.detBound_3 g sd)
+  have c2 := PureShimuraBounds.M.detBound_6 g (show PureShimuraBounds.IsLarge (F R) from ch.1.trans ch.2.1) (sd.2.1.1.trans ch.2.1) (E := isKillingDistinct D.L ℤ) (PureShimuraBounds.M.detBound_3 g sd)
   replace c2 : ((isKillingDistinct D.L ℤ).det * c).natAbs ≤ PureShimuraBounds.casesZero F R := (Int.natAbs_mul _ _).trans_le ((g.mul (F (F (F R))) c2).trans (by omega))
   have κ : ∀ (A : Type) [CommRing A], (isKillingDistinct D.L A).det = ((isKillingDistinct D.L ℤ).det : ℤ) := fun A _ => ((Int.castRingHom A).map_det (isKillingDistinct D.L ℤ)).symm
   replace c0 : (isKillingDistinct D.L ℤ).det * c ≠ 0 := mul_ne_zero (fun z => detNeZero (R := ℚ) D.mem (by simp [κ ℚ, z])) c0

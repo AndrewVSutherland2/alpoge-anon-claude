@@ -12,7 +12,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OneLeCardIdeal
 import P.ClassFieldTheory.ArtinReciprocity.InertiaIffRamificationIdx
 import P.ClassFieldTheory.ArtinReciprocity.UnivStrictBound
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -203,4 +203,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

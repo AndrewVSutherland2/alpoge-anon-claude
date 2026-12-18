@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.SeventhPowerLevelAndComple
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven TwoAdicEighthPowers
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven TwoAdicEighthPowers
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D E : Derivation K F F} {S : DualNumberInProof 2 K F D} {f g : F}
 theorem submoduleIdentity_74 (a : f ∈ S.finsuppStrictBound.valuationSubring) (b : g ∈ S.finsuppStrictBound.valuationSubring) : submoduleInProof_2 S (f + g) = submoduleInProof_2 S f + submoduleInProof_2 S g := submoduleIdentity_15 a b

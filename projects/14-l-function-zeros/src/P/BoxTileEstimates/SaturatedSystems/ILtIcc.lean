@@ -8,7 +8,7 @@ import P.ResidueConePoints.ProfileSpans.ILtIcc
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 theorem iLtIcc : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c sc g →
@@ -23,4 +23,4 @@ theorem iLtIcc : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (s
         DistSubmoduleCondition (ResidueFamilyEstimates.oneInProof sc 6) (coreInProof sc.n ϖ 0 r g f P) (coreInProof_21 (w := w) r 0 r sc.n g i₁ kl hMap P) := by
   exact SysMeasurableSumTheory.iLtIcc
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

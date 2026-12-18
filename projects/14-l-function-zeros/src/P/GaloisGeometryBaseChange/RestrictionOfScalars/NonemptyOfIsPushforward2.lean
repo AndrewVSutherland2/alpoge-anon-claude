@@ -28,7 +28,7 @@ theorem AlgebraicClosureCondition.nonempty_of_isPushforward (L : Type) [Field L]
   exact ⟨⟨BasisRestrictScalarsLatticeHomTheory.relInProof_4 b A, BasisRestrictScalarsLatticeHomTheory.oneIdentity_64,
     fun κ _ => BasisRestrictScalarsLatticeHomTheory.boundedLatticeHomSub_3 κ, fun _ _ => BasisRestrictScalarsLatticeHomTheory.injectiveInProof_67,
     fun S => BasisRestrictScalarsLatticeHomTheory.cardIdentity_40 S, fun t S => BasisRestrictScalarsLatticeHomTheory.subtypeSubmoduleIdentityEq t S,
-    fun t S => BasisRestrictScalarsLatticeHomTheory.comapSubmoduleIdentity_21 t S, fun S => BasisRestrictScalarsLatticeHomTheory.mapMem_2 S,
+    fun t S => BasisRestrictScalarsLatticeHomTheory.comapIdentity_21 t S, fun S => BasisRestrictScalarsLatticeHomTheory.mapMem_2 S,
     fun S h => ⟨BasisRestrictScalarsLatticeHomTheory.submoduleSystemSub_8 S h, BasisRestrictScalarsLatticeHomTheory.sIdentity_20 S h⟩⟩⟩
 
 end ZeroFreeHalfPlane.Field

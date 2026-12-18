@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermFunctionFields
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 open Equiv
 
 namespace dirPointSubmodule
@@ -1070,12 +1070,12 @@ theorem pointSubmoduleLeMax_9 {K F : Type} [Field K] [Field F] [Algebra K F] (D 
     rw [map_one, max_eq_left hT.le, mul_one] at a2
     refine ⟨δ (-tA D a / (1 + tA D a)) + δ (tA D a) / (1 + tA D a) ^ 2, by ring, ?_⟩
     generalize δ (-tA D a / (1 + tA D a)) = valueEqZero_14 at m1 ⊢
-    generalize δ (-tA D a) = zilberPinkConjectureEqToL at m1 a1 ⊢
+    generalize δ (-tA D a) = argumentInProof_167 at m1 a1 ⊢
     generalize δ (1 + tA D a) = swapApplyDef_4 at m1 a2 ⊢
     generalize δ (tA D a) = dX at a1 a2 ⊢
     generalize δ 1 = d1 at a2 hδ1 ⊢
-    have key : valueEqZero_14 + dX / (1 + tA D a) ^ 2 = -((0 - dX - zilberPinkConjectureEqToL) + -tA D a / (1 + tA D a) * d1 +
-        -tA D a / (1 + tA D a) * (swapApplyDef_4 - d1 - dX) + (zilberPinkConjectureEqToL - -tA D a / (1 + tA D a) * swapApplyDef_4 -
+    have key : valueEqZero_14 + dX / (1 + tA D a) ^ 2 = -((0 - dX - argumentInProof_167) + -tA D a / (1 + tA D a) * d1 +
+        -tA D a / (1 + tA D a) * (swapApplyDef_4 - d1 - dX) + (argumentInProof_167 - -tA D a / (1 + tA D a) * swapApplyDef_4 -
         (1 + tA D a) * valueEqZero_14)) / (1 + tA D a) := by
       field_simp; ring
     rw [key, map_div₀, hX1, div_one, Valuation.map_neg]
@@ -1243,7 +1243,7 @@ theorem pointSubmoduleIdentity_9 {K F : Type} [Field K] [IsAlgClosed K] [CharZer
     have h' := withZeroNeZeroIffExistsLt hSwapApplyDef_24 one_ne_zero (by rw [S.hPrimrecSuccEqZero, normRightCongrRight]) hw2Impl
     rwa [valueEqZero_15] at h'
   have hValueNegIdentity_2 : logLeNatAbs Θ < 0 := valueNeg_2 hΘ hN.2.2.2.1 hTBound_3
-  have kappa9Impl : logLeNatAbs Θ ≤ logLeNatAbs (S.finsuppStrictBound (a 1)) - logLeNatAbs (S.finsuppStrictBound (a 3)) := by
+  have argumentInProof_150 : logLeNatAbs Θ ≤ logLeNatAbs (S.finsuppStrictBound (a 1)) - logLeNatAbs (S.finsuppStrictBound (a 3)) := by
     have h' := ltOfLtOfLeZeroLtIffLe hΘ expInProof_149
     rwa [map_div₀, subIdentity_209 (hwn _ (han 1)) (hwn _ (han 3))] at h'
   have hLogIdentity_59 : logLeNatAbs (S.finsuppStrictBound (a 1)) ≤ logLeNatAbs (S.finsuppStrictBound (a 3)) := ltOfLtOfLeZeroLtIffLe (hwn _ (han 1)) (hle3 1)

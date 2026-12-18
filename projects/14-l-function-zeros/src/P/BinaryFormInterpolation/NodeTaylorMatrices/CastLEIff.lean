@@ -2,7 +2,7 @@ module
 
 public import P.BinaryFormInterpolation.NodeTaylorMatrices.AevalIdentity
 public import P.BinaryFormInterpolation.NodePolynomials.NodePolynomial
-public import P.Framework.SubmoduleSystems.MeasuredSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.ExistsIdealMvPolynomial
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.FreeAlgebraLePow2
 public import P.Framework.BinaryFormFiltrations.LocalConditionsAtPoints.AppSub
@@ -56,7 +56,7 @@ theorem arithmeticActionIff_2 (E : SupportMonomialDataMatrixDegData A k) (node :
       (fun _ : Unit => arithmeticAction A.M.W (intMatrixCast ℚ (aevalIdentity_6 (node v) e)) y m) ∈ ((E.z v).step ((R : ℝ) - (m : ℕ))).1 := by
   rw [FromColsSubTheory.lamIdentity_7, BinaryForms.ComapEqTruncTheory.iffKeyInf]
   refine forall_congr' fun v => ?_
-  rw [FromColsSubTheory.existsIdealMvPolynomial, BinaryForms.SubSatTheory.matrixEqComapSubmodule (E.det v), SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, FromColsSubTheory.aevalEqZero_4,
+  rw [FromColsSubTheory.existsIdealMvPolynomial, BinaryForms.SubSatTheory.matrixEqComap (E.det v), SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, FromColsSubTheory.aevalEqZero_4,
     BinaryForms.iffEquivIdentity, hR v, E.cast v, hg v, bindEqP, matrixIdentity_926]
 
 theorem castLEIff (E : SupportMonomialDataMatrixDegData A k) (node : Fin k → ℤ) (hg : ∀ v, E.existsIsUnitFactorial v = zMod_9 (node v)) {R : ℕ}

@@ -6,7 +6,7 @@ set_option synthInstance.maxSize 9999
 set_option synthInstance.maxHeartbeats 400000
 namespace PureShimuraBounds.CanonicalModels.IsHomogeneousMaxSizeTheory
 open PureShimura PureShimuraBounds.K Matrix MvPolynomial
-variable {σ κ ι β : Type} [Fintype σ] [Fintype κ] {Z j n w : ℕ} (z : ContainsSpecialLinearImpl Z) {P : MvPolynomial σ ℂ}
+variable {σ κ ι β : Type} [Fintype σ] [Fintype κ] {Z j n w : ℕ} (z : IsLarge Z) {P : MvPolynomial σ ℂ}
 include z
 theorem aevalInProof_7 (l : Fintype.card σ ≤ Z) (p : matrixInProof_9 Z P) {x : σ → ℂ} (s : ∀ i, IsAlgebraicSubringCondition Z (x i)) : IsAlgebraicSubringCondition (A 1 Z) (eval x P) := by
   classical

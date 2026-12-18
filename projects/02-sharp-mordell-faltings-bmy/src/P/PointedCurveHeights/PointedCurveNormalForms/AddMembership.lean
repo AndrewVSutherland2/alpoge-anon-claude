@@ -6,7 +6,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.CoeffNsmulSingleZeroMulEqSmulTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CoeffNsmulSingleZeroMulEqSmulTheory
 
 open HahnSeries (single)
 
@@ -167,4 +167,4 @@ theorem coeffConditionUnit {a b : ℕ} {y z : R⸨X⸩} {F : MvPolynomial (Fin 2
   · rw [HahnSeries.coeff_smul, logHeightLeFinrank, HahnSeries.coeff_add, hDLeCard _ hn.le, HahnSeries.coeff_nsmul, Pi.smul_apply, hza.2 n hn]
     simp
 
-end Arithmetic.MilnorWood.GenusImpl.CoeffNsmulSingleZeroMulEqSmulTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CoeffNsmulSingleZeroMulEqSmulTheory

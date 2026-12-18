@@ -64,14 +64,14 @@ theorem oneLeValuation (c : MatrixDimDimData ζ R 1000 φ) (mp : Set.MapsTo φ (
       ∀ x ∈ subalgebraInProof a, ∃ w ∈ O, 𝔉 w ∧ subringInProof_35 (A 8 (F^[2] R)) w ∧ ψ w = φ x := by
   obtain ⟨K, -⟩ := addBound_2 D
   have analyticAtGtPolynomial := c.1.analyticAtGtPolynomial
-  have submoduleInProof_70 : ContainsSpecialLinearImpl R := le_trans g.smImpl.1 l
+  have submoduleInProof_70 : IsLarge R := le_trans g.smImpl.1 l
   have gp : ∀ k, ∀ x ∈ RangeIsAlgClosedCondition 900 a, ‖φ x k‖ * ∏ j, ‖x j‖ ^ R ≤ (F^[2] R : ℕ) := fun k =>
     subInProof_6 s ζ F R o submoduleInProof_70 a c.1.1 (φ · k) (fun x u => analyticAt_pi_iff.1 (analyticAtGtPolynomial x u) k) (c.1.elimMono k)
   have MvPolynomialTotalDegreeCondition_18 : R ≤ F^[2] R := ackBound_7 o (j := 0) zero_le_two R
   generalize F^[2] R = S at gp MvPolynomialTotalDegreeCondition_18
   obtain ⟨⟨constantSizeCInProof, -, m, matrixInProof_60, f, oneLtValuation, elimMono, hk⟩, im⟩ := c
   choose ι hι using hk
-  have B : ContainsSpecialLinearImpl S := le_trans submoduleInProof_70 MvPolynomialTotalDegreeCondition_18
+  have B : IsLarge S := le_trans submoduleInProof_70 MvPolynomialTotalDegreeCondition_18
   have matrixOfApply := l.trans MvPolynomialTotalDegreeCondition_18
   have boxSubmoduleZMod := g.smImpl.2.1.trans matrixOfApply
   have oneMemPow : (1 : V a) ∈ subalgebraInProof a := fun j => ⟨one_ne_zero, norm_one.le⟩

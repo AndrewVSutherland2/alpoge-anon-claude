@@ -324,8 +324,8 @@ theorem isAlgebraicGt {α : Type} [DecidableEq α] (s : Finset α) (c : Finset (
     (hc : ∀ x ∈ s, ∃ B ∈ c, x ∈ B) (hs : s.Nonempty) :
     ∃ B ∈ c, s.card ≤ c.card * (s ∩ B).card := by
   obtain ⟨x, hx⟩ := hs
-  obtain ⟨constantZeroImpl, hB0, -⟩ := hc x hx
-  obtain ⟨B, hB, hmax⟩ := c.exists_max_image (fun B => (s ∩ B).card) ⟨constantZeroImpl, hB0⟩
+  obtain ⟨argumentInProof_141, hB0, -⟩ := hc x hx
+  obtain ⟨B, hB, hmax⟩ := c.exists_max_image (fun B => (s ∩ B).card) ⟨argumentInProof_141, hB0⟩
   refine ⟨B, hB, ?_⟩
   have h1 : s ⊆ c.biUnion (fun B => s ∩ B) := by
     intro y hy

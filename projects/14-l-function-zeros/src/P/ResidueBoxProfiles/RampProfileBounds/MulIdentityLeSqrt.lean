@@ -6,9 +6,9 @@ public import P.ResidueBoxProfiles.RampProfileBounds.SumEqCard
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PermCondition.InvRpowSqrtLeOneTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PermCondition.InvRpowSqrtLeOneTheory
 
-open ZeroFreeHalfPlane ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArtinLSeries.ProductFamilyEstimates
 
 theorem submoduleLePow_16 {submoduleInProof_3 D C h W ρ E T Θ : ℝ} {K : ℕ} (hSubmoduleNonneg_3 : 0 ≤ submoduleInProof_3) (hWt : submoduleInProof_3 ≤ Θ) (hD0 : 0 ≤ D) (hD : D ≤ h * Θ)
     (hC0Impl : 0 ≤ C) (hC : C ≤ Θ ^ K) (hPolynomialGtAlgebraMap : 0 ≤ W) (hW : W ≤ Θ ^ 2) (kInProof : 0 ≤ ρ) (hρ : ρ ≤ 2 * Θ)
@@ -205,6 +205,6 @@ theorem mulIdentityLeSqrt {mulIdentity n δ δ₁ η x₁ x₂ x₃ x₄ : ℝ} 
     _ ≤ n * (100 * (δ + δ₁ + Real.sqrt η)) := mul_le_mul_of_nonneg_right hMulIdentityEqSqrt hLogEqAddNonneg
     _ ≤ 400 * n * (δ + δ₁ + Real.sqrt η) := by nlinarith
 
-end ArtinLSeries.CutOutInWeightImpl.PermCondition.InvRpowSqrtLeOneTheory
+end ArtinLSeries.ProductFamilyEstimates.PermCondition.InvRpowSqrtLeOneTheory
 
 end

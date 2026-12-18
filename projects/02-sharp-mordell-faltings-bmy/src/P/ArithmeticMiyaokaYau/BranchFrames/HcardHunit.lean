@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.FrameConst
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -49,4 +49,4 @@ theorem hcardHunit : LiftRegularCondition := by
     have h2 : y.oneLeFinrank 0 φ := by simpa [h1] using hφ y
     exact ⟨h2, by simpa [h1] using valuationIdentityExistsLe cl X h2⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

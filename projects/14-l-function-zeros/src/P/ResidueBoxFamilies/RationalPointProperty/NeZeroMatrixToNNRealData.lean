@@ -59,7 +59,7 @@ structure NeZeroMatrixToNNRealData (sc : UltrafilterTendstoAtTopRepData) (h η �
   abv : ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun α => (finiteIndexInProof_18 α).of_applyInProof h η) y lo U δ
   upper : ∀ ζ₁ : ∀ α : Φ × Fin (r + 1), NeZeroFamZModCellData w sc q₁ ((logbPrimeSmul r η k₀ α.2).of_applyInProof h η),
     (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₁ α)) →
-      Le zMod_2 y (FamImpl.productSubmodules fun α => (ζ₁ α).toFamImpl)
+      Le zMod_2 y (FamImpl.pi fun α => (ζ₁ α).toFamImpl)
         (δ₁ * Real.sqrt (Fintype.card (Φ × Fin (r + 1))))
   mod : distLeAdd y S Λ e
   hPowLeQ : (q₁ : ℝ) * sc.T ^ 10 ≤ q

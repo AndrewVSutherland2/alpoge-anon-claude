@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondit
 public import P.ResidueBoxFamilies.UniformVariables.AlgebraMapCondition
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
 import P.ResidueBoxFamilies.OrderReduction.RationalPointFamZMod
 import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound6
@@ -34,18 +34,18 @@ instance instNeZeroElim (s : σ ⊕ σ) : NeZero (Sum.elim q q' s) := by
 
 def famZMod_8 (θ : ℝ≥0) (q' : σ → ℕ) [∀ α, NeZero (q' α)] (y : FamImpl w (∀ α, ZMod (q α))) :
     FamImpl w (∀ s : σ ⊕ σ, ZMod (Sum.elim q q' s)) :=
-  comapSubmodule (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (ResidueGeometry.uniqueApplySymmApply _)
+  comap (Equiv.sumPiEquivProdPi fun s => ZMod (Sum.elim q q' s)) (ResidueGeometry.uniqueApplySymmApply _)
     (famZMod_4 θ q' y)
 
-private theorem famZModEqComapSubmodule_2 (θ : ℝ≥0) (y : FamImpl w (∀ α, ZMod (q α))) :
-    famZMod_7 θ q' y = distDistBound θ Prod.snd (comapSubmodule (fun a : (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α)) => zMod_2 a.1 a.2)
+private theorem famZModEqComap_2 (θ : ℝ≥0) (y : FamImpl w (∀ α, ZMod (q α))) :
+    famZMod_7 θ q' y = distDistBound θ Prod.snd (comap (fun a : (∀ α, ZMod (q α)) × (∀ α, ZMod (q' α)) => zMod_2 a.1 a.2)
       (OneDivLeOneDivOfLeCoeNonnegTheory.zModGt_19 q') y) := rfl
 
 theorem CondSuccCondition.famZMod_4 (θ : ℝ≥0) {y y' : FamImpl w (∀ α, ZMod (q α))} {e : ℝ} (h : CondSuccCondition y y' e) :
     CondSuccCondition (ResidueFamilyEstimates.famZMod_4 θ q' y) (ResidueFamilyEstimates.famZMod_4 θ q' y') e := by
   have h1 : CondSuccCondition (famZMod_7 θ q' y) (famZMod_7 θ q' y') e := by
-    rw [famZModEqComapSubmodule_2, famZModEqComapSubmodule_2]
-    exact CondSuccCondition.distDistBound θ Prod.snd (CondSuccCondition.comapSubmodule _ h)
+    rw [famZModEqComap_2, famZModEqComap_2]
+    exact CondSuccCondition.distDistBound θ Prod.snd (CondSuccCondition.comap _ h)
   exact CondSuccCondition.univCard θ (CondSuccCondition.distDistBound θ Prod.fst (CondSuccCondition.toExtLeMatrix 2 Prod.fst Prod.snd h1))
 
 theorem rationalPointFamZMod_2 {S S₁ δ : ℝ} (hr : ElimBoundHRData S S₁ δ) (θ : ℝ≥0) (hθ : (θ : ℝ) ≤ S₁) {s : ℝ} (hs : 1 ≤ s)
@@ -124,7 +124,7 @@ theorem famZMod_14 {θ : ℝ≥0} (hθ : θ ≤ 1) {y : FamImpl w (∀ α, ZMod 
     rw [OneDivLeOneDivOfLeCoeNonnegTheory.cardEqProd_2, Real.log_prod (hNeInProof q')]
     exact hq'
   have h1 : distLeAdd (famZMod_7 θ q' y) S (Λ + 2 * θ) e := by
-    rw [famZModEqComapSubmodule_2]
+    rw [famZModEqComap_2]
     exact hXDist θ Prod.snd hc' (comapSubmodule_4 _ h)
   have h2 : distLeAdd (toExtLeMatrix 2 Prod.fst Prod.snd (famZMod_7 θ q' y)) S (Λ + 2 * θ + 2 * (2 : ℝ≥0) + 2 * (2 : ℝ≥0)) e :=
     univCard_4 2 (hXDist 2 Prod.snd hc' (hXDist 2 Prod.fst hc h1))
@@ -154,8 +154,8 @@ theorem neZeroCard_2 : ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
       Nonempty (w.AtTopMeasureCondition sc (Q α) ((1 / 2 : ℝ≥0) • (a α + fun m μ => a α m μ - θ)))) →
     ∀ (Q₂ : σ → ℕ) [∀ α, NeZero (Q₂ α)], (∀ α, (Q α : ℝ) * sc.T ^ 10 ≤ Q₂ α) →
     (∀ α, Real.log (Q₂ α) ≤ sc.T ^ (1 / 1000 : ℝ)) → (∀ α, Nonempty (w.AtTopMeasureCondition sc (Q₂ α) fun m μ => min (a α m μ) θ)) →
-    CondSuccCondition (famZMod_4 θ q' (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))
-      (FamImpl.box (FamImpl.productSubmodules fun α => (hMinGt α).toFamImpl) (FamImpl.productSubmodules fun α => (minInProof_12 α).toFamImpl))
+    CondSuccCondition (famZMod_4 θ q' (FamImpl.pi fun α => (ζ α).toFamImpl))
+      (FamImpl.box (FamImpl.pi fun α => (hMinGt α).toFamImpl) (FamImpl.pi fun α => (minInProof_12 α).toFamImpl))
       (artinLSeries_4 sc * √(Fintype.card σ)) := by
   intro w sc σ _ _ q q' Q _ _ _ a θ hValuePos_26 hOneLeExp hT hσ ζ hMinGt minInProof_12 minInProof_14 hζ hPowEqOne minInProof_13 minInProof_15 minInProof_17 minInProof_18 minInProof_20 minInProof_16 minInProof_19 minInProof_21 hq hQ
     hLogLePow_11 hJImpl hTLeH Q₂ _ hQ₂ hLogLePow_18 minInProof_25
@@ -188,6 +188,6 @@ theorem elimGtFamZMod {p : σ → ℕ → ℝ → ℝ≥0} {lo U δ : ℝ} {θ :
     (h : AlgebraMapCondition_2 sc p y lo U δ) :
     AlgebraMapCondition_2 sc (Sum.elim (fun α m μ => min (p α m μ) θ) fun α m μ => p α m μ - θ) (famZMod_8 θ q' y) lo
       (U - 10 * Real.log sc.T) (δ + oneInProof sc 4) := by
-  exact MulNonnegIffOfPosRightSumPiEquivTheory.elimGtComapSubmodule hT hσ hU hθ hValuePos_26 hq hLogLeU y hex h
+  exact MulNonnegIffOfPosRightSumPiEquivTheory.elimGtComap hT hσ hU hθ hValuePos_26 hq hLogLeU y hex h
 
 end ArtinLSeries.ResidueFamilyEstimates

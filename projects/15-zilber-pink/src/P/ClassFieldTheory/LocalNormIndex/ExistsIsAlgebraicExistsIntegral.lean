@@ -4,7 +4,7 @@ import P.ClassFieldTheory.LocalNormIndex.YMemAdd
 import P.ClassFieldTheory.LocalNormIndex.SubgroupAdicCompletion
 import P.ClassFieldTheory.LocalNormIndex.ArithmeticActionIdentity
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -60,4 +60,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

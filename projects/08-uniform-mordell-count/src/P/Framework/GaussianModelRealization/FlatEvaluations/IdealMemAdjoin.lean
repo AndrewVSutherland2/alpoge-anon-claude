@@ -42,7 +42,7 @@ def idealMemAdjoin {n : ℕ} (e : Fin n → ℝ) (N : Fin n → ℕ) (j : ℕ) (
 theorem cMFieldPropertiesLeLog (hx : TagCondition I x) : ∃ (n : ℕ) (e : Fin n → ℝ), Monotone e ∧ (∀ i, 0 ≤ e i) ∧ ∀ j, #I ≤ j →
     ∃ (N : Fin n → ℕ) (f : UniformDyadicSample I j ≃ ∀ i, Fin (N i)),
       (∀ i, Real.log (N i) ≤ 2 ^ j * Real.log (Fintype.card (MatrixAckData I))) ∧
-      (cMFieldProperties_2 I j x).ZXCondition ((mvPolynomialMatrix.productSubmodules (idealMemAdjoin e N j)).comapSubmodule f) ∧ (mvPolynomialMatrix.subInProof_9 _).ZXCondition ((mvPolynomialMatrix.productSubmodules (idealMemAdjoin 0 N j)).comapSubmodule f) := by
+      (cMFieldProperties_2 I j x).ZXCondition ((mvPolynomialMatrix.pi (idealMemAdjoin e N j)).comap f) ∧ (mvPolynomialMatrix.subInProof_9 _).ZXCondition ((mvPolynomialMatrix.pi (idealMemAdjoin 0 N j)).comap f) := by
   obtain ⟨n, e, he, h0, hE⟩ := strictMonoEqUniv fun e (he : e ∈ singleIdentity_5 x) => ePosInProof he
   refine ⟨n + 1, e, he.monotone, fun i => h0 ▸ he.monotone i.zero_le, fun j hj => ?_⟩
   let Y : Fin (n + 2) → SamplePartition BinaryIndex := Fin.snoc (fun α => x (e α)) ⊤
@@ -57,16 +57,16 @@ theorem cMFieldPropertiesLeLog (hx : TagCondition I x) : ∃ (n : ℕ) (e : Fin 
       rw [hLocGt, hLocGt]
       exact hx.2.mono (he.monotone (Fin.castSucc_le_castSucc_iff.1 hab))
   obtain ⟨N, f, hN, hf⟩ := derivationIdentity hj Y hY (hY0Impl ▸ bot_le) logInProof_161
-  have det : ∀ e', ImpCongrRightData ((mvPolynomialMatrix.productSubmodules (idealMemAdjoin e' N j)).comapSubmodule f) fun ω l => f ω l.1 := fun e' =>
-    (ImpCongrRightData.productSubmodules fun i => elimPosGt _ _ _).comapSubmodule f
-  have word : ∀ {e' ω ω'}, (∀ l, ((mvPolynomialMatrix.productSubmodules (idealMemAdjoin e' N j)).comapSubmodule f).d l = 0 → f ω l.1 = f ω' l.1) → ω = ω' :=
+  have det : ∀ e', ImpCongrRightData ((mvPolynomialMatrix.pi (idealMemAdjoin e' N j)).comap f) fun ω l => f ω l.1 := fun e' =>
+    (ImpCongrRightData.pi fun i => elimPosGt _ _ _).comap f
+  have word : ∀ {e' ω ω'}, (∀ l, ((mvPolynomialMatrix.pi (idealMemAdjoin e' N j)).comap f).d l = 0 → f ω l.1 = f ω' l.1) → ω = ω' :=
     fun h => f.injective (funext fun i => h ⟨i, none⟩ rfl)
   have level : ∀ u : singleIdentity_5 x, ∃ α : Fin (n + 1), e α = u := fun u =>
     let ⟨α, _, hα⟩ := mem_image.1 (hE.symm ▸ u.2 : (u : ℝ) ∈ univ.image fun α : Fin n => e α.succ)
     ⟨_, hα⟩
   have place : ∀ (u : singleIdentity_5 x) (α i : Fin (n + 1)), e α = u → α ≤ i →
-      ((mvPolynomialMatrix.productSubmodules (idealMemAdjoin e N j)).comapSubmodule f).d ⟨i, some α⟩ = (cMFieldProperties_2 I j x).d (some u) := fun u α i hα hi => by
-    simp only [mvPolynomialMatrix.comapSubmodule, mvPolynomialMatrix.productSubmodules, idealMemAdjoin, elimPos, cMFieldProperties_2, cMFieldProperties_3, Option.elim, hi, ite_true, hα]
+      ((mvPolynomialMatrix.pi (idealMemAdjoin e N j)).comap f).d ⟨i, some α⟩ = (cMFieldProperties_2 I j x).d (some u) := fun u α i hα hi => by
+    simp only [mvPolynomialMatrix.comap, mvPolynomialMatrix.pi, idealMemAdjoin, elimPos, cMFieldProperties_2, cMFieldProperties_3, Option.elim, hi, ite_true, hα]
   refine ⟨N, f, fun i => ?_, zXCondition_3 (recGt_2 _ _ _ _) (det e) ?_ ?_ (le_of_eq ?_),
     zXCondition_3 (ImpCongrRightData.subInProof_9 _) (det 0) (fun _ => .inl rfl) (fun _ _ _ => word) (le_of_eq ?_)⟩
   · linarith [hN i, logUnivLeLog (I := I) (j := j) (Y i.castSucc), valueNonneg_286 (I := I) (j := j) (Y i.succ)]
@@ -85,7 +85,7 @@ theorem cMFieldPropertiesLeLog (hx : TagCondition I x) : ∃ (n : ℕ) (e : Fin 
     simp only [← hLocGt, Fintype.card_fin, hN]
     rw [← castSuccEqSucc e h0 (fun i => logUniv_2 (Y i) I j) (by rw [logInProof_161, logUnivEqZero]), mul_sum, ← sum_neg_distrib]
     exact sum_congr rfl fun i _ => by ring
-  · simp [mvPolynomialMatrix.subInProof_9, mvPolynomialMatrix.comapSubmodule, mvPolynomialMatrix.productSubmodules, idealMemAdjoin, elimPos]
+  · simp [mvPolynomialMatrix.subInProof_9, mvPolynomialMatrix.comap, mvPolynomialMatrix.pi, idealMemAdjoin, elimPos]
 
 private theorem mulMemIcc_2 {n : ℕ} {e : Fin n → ℝ} (he : Monotone e) (h0 : ∀ i, 0 ≤ e i) (j : ℕ) (i α : Fin n) :
     (if α ≤ i then e α * derivMemW j else 0) ∈ Set.Icc 0 (e i * derivMemW j) := by
@@ -96,7 +96,7 @@ private theorem mulMemIcc_2 {n : ℕ} {e : Fin n → ℝ} (he : Monotone e) (h0 
 private theorem productSubmodulesLeExp (F : Flat) {s G : ℝ} (hs : 0 < s) (hG : 0 < G) {n : ℕ} {e e' : Fin n → ℝ}
     (he : Monotone e) (h0 : ∀ i, 0 ≤ e i) (heImpl : Monotone e') (h0Impl : ∀ i, 0 ≤ e' i) {N : Fin n → ℕ}
     [Nonempty (∀ i, Fin (N i))] {C : ℝ} (hN : ∀ i, Real.log (N i) ≤ 2 ^ j * C) :
-    (evalEqZero s (mvPolynomialMatrix.productSubmodules (idealMemAdjoin e N j)) (mvPolynomialMatrix.productSubmodules (idealMemAdjoin e' N j))).ex F G ≤
+    (evalEqZero s (mvPolynomialMatrix.pi (idealMemAdjoin e N j)) (mvPolynomialMatrix.pi (idealMemAdjoin e' N j))).ex F G ≤
       ∏ i, Real.exp ((e' i - e i) ^ 2 / (2 * s) * C / G) := by
   refine (productSubmodulesLeProd F hs.le hG (fun i => elimPosGt _ _ _) fun i => elimPosGt _ _ _).trans
     (prod_le_prod₀ (fun i _ => kroneckerMapTraceEnd.valueNonneg_16 _ _ _) fun i _ => ?_)
@@ -117,10 +117,10 @@ private theorem existsExpLog (F : Flat) (hx : TagCondition I x) {s G : ℝ} (hs 
   have : Nonempty (∀ i, Fin (N i)) := (UniformDyadicSample.nonempty_of_isPushforward hj).map f
   constructor
   · refine (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixInProof_132 h₂ h₁) hG).trans ?_
-    rw [comapSubmoduleIdentity_34]
+    rw [comapIdentity_34]
     simpa using productSubmodulesLeExp F hs hG (e := 0) monotone_const (fun _ => le_rfl) he h0 hN
   · refine (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixInProof_132 h₁ h₂) hG).trans ?_
-    rw [comapSubmoduleIdentity_34]
+    rw [comapIdentity_34]
     simpa using productSubmodulesLeExp F hs hG (e' := 0) he h0 monotone_const (fun _ => le_rfl) hN
 
 theorem atTopLeB (F : Flat) {x y : PartitionPath BinaryIndex} (hx : TagCondition I x) (hy : TagCondition I y) {s : ℝ} (hs : 0 < s) :

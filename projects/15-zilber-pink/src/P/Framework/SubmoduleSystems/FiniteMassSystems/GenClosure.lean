@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
 import P.Framework.SubmoduleSystems.FiniteMassSystems.SubRange
 
 @[expose] public section

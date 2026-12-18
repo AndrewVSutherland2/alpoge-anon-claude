@@ -9,7 +9,7 @@ import P.ClassFieldTheory.IdealLSeries.MvPolynomialLeExp
 import P.ClassFieldTheory.IdealLSeries.DerivEqLog
 import P.ClassFieldTheory.IdealLSeries.MvPolynomialEqStarRingEnd
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -69,4 +69,4 @@ theorem coreMvPolynomial_2 (hFE : NumberFieldDifferentiableCondition_2) (K : Typ
 
 end InfinitePlaceIsDedekindDomainTheory
 
-end DeductionImpl
+end ClassFieldTheory

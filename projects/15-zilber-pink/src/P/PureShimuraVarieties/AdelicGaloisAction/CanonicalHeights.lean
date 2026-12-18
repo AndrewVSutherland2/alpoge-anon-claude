@@ -116,7 +116,7 @@ theorem canonicalHeights_20 (ext : PtsMatrixCondition_2) (sp : AdelicGaloisActio
   obtain ⟨q, E, r1, r2, cm, sp, e⟩ := factorialBound (Finset.univ.image E') (G₀.n + ∑ j, k j) fun E h => by
     obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 h
     exact (p j).some.cm
-  obtain ⟨D', β, x, y, o, w⟩ := cardLeMinpoly cm (fun j => (d.smImpl j).hom (d.y0Impl j)) (fun j x => ⟨_, (d.smImpl j).productSubmodules x⟩) (fun x h y _ => by
+  obtain ⟨D', β, x, y, o, w⟩ := cardLeMinpoly cm (fun j => (d.smImpl j).hom (d.y0Impl j)) (fun j x => ⟨_, (d.smImpl j).leftInverse_mulVec x⟩) (fun x h y _ => by
     rw [xEqY_27 d.sum (x := x) (y := 0) fun j => (h j).trans (mulVec_zero _).symm,
       show isAdicCompleteIdeal (0 : MatrixMvPolynomialCondition G₀.n ℚ) = 0 from funext fun _ => Rat.cast_zero, mulVec_zero]) fun j =>
     have t := e _ (Finset.mem_image_of_mem E' (Finset.mem_univ j))
@@ -136,7 +136,7 @@ theorem canonicalHeights_20 (ext : PtsMatrixCondition_2) (sp : AdelicGaloisActio
   refine ((a j).2.1 (MulVecNegTopTheory.injectiveMatrix_8 (LinearMap.ker_eq_bot.2 (i j)) ((add_zero _).symm.trans ((yEqZero_6 hc (xEqZero_2 (G j).mem
     (ext_iff_mulVec.2 fun z => (wMembership (W := ⊥) (fun u _ => ?_) z yMemSubmodule).trans (zero_mulVec z).symm))
       ((l j).mem _ (mem_connectedComponentIn (F j).mem))).trans (mulVec_zero _).symm)))).elim
-  rw [← d.y0Impl, ← (d.smImpl j).productSubmodules u, ← matrixIdentity_8, ← (matrixInProof_486 (d.smImpl j).continuousLinearMapProj).colIdentity, x.ker _ ((mulVec_mulVec u β (ι j)).trans (n.ge trivial)) _
+  rw [← d.y0Impl, ← (d.smImpl j).leftInverse_mulVec u, ← matrixIdentity_8, ← (matrixInProof_486 (d.smImpl j).continuousLinearMapProj).colIdentity, x.ker _ ((mulVec_mulVec u β (ι j)).trans (n.ge trivial)) _
     (mem_connectedComponentIn G₀.mem), mulVec_zero]
   exact zero_mem _
 

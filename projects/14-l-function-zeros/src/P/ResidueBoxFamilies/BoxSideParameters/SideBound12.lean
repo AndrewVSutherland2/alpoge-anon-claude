@@ -81,7 +81,7 @@ theorem sideBound_12 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     simp only [kkImpl]
     push_cast
     linarith
-  have e2 : hOneNeZero = carrierInProof_14 ^ kkImpl C A₁ := by rw [hw.hArtinLSeriesIdentity_2, hw.hArtinLSeriesIdentity, artinLSeries_22]
+  have e2 : hOneNeZero = carrierInProof_14 ^ kkImpl C A₁ := by rw [hw.hArtinLSeriesIdentity_2, hw.hArtinLSeriesIdentity, secondScale]
   have e3Impl : hOrder_17 = hOneNeZero ^ kkImpl C A₁ := by rw [hw.hAevalDistinctIdentity, hw.hArtinLSeriesIdentity_2, aevalDistinct_6]
   have e4 : nEq_2 = hOrder_17 ^ (30 * kkImpl C A₁) := by rw [hw.hAevalDistinctIdentity_2, hw.hAevalDistinctIdentity, aevalDistinct_8]
   have hLogIdentity_3 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
@@ -99,10 +99,10 @@ theorem sideBound_12 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     rw [Real.rpow_one] at this
     linarith
   have hPowEqLeCeil_8 : (x ^ A₁) ^ 2 ≤ κ := by
-    rw [hw.hPowIdentity, zilberPinkHeightsIdentity, hy]
+    rw [hw.hPowIdentity, kappa, hy]
     exact Nat.le_ceil _
   have hLogFactorial : (κ : ℝ) ≤ 2 * (x ^ A₁) ^ 2 := by
-    rw [hw.hPowIdentity, zilberPinkHeightsIdentity, hy]
+    rw [hw.hPowIdentity, kappa, hy]
     exact HN'leEqEqTheory.mulBoundInProof_137 (by nlinarith)
   have hPowEqBy_502 : carrierInProof_14 ^ 25 ≤ N₀ := by
     rw [hw.hProdIdentity, algebraMapNeZero, ← hw.hArtinLSeriesIdentity]

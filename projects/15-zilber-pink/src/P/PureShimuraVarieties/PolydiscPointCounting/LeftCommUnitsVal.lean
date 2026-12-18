@@ -91,7 +91,7 @@ theorem logLeNatAbs {L : LieLattice n} {y : MatrixMvPolynomialCondition n ℝ} (
 
 variable {D : Dt}
 theorem completionEqZero (k3 : DifferentiableOnMapsToCondition) {β : ℂ → MatrixMvPolynomialCondition D.n ℝ} (m : Set.MapsTo β HsInProof D.X) (a : DifferentiableOn ℂ (fun u => D.co D.y₀ (β u)) HsInProof) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ u ∈ HsInProof, ‖β u + D.y₀‖ ≤ C * SiegelModularVarieties.SequenceOfBlowupsCondition.zilberPinkHeightsIdentity u := by
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ u ∈ HsInProof, ‖β u + D.y₀‖ ≤ C * SiegelModularVarieties.SequenceOfBlowupsCondition.halfPlaneWeight u := by
   obtain ⟨b, hb⟩ : ∃ b : ℂ → MatrixMvPolynomialCondition D.n ℝ, ∀ u, b u = fun i => (D.co D.y₀ (β u) i).re := ⟨_, fun _ => rfl⟩
   have h : ∀ u ∈ HsInProof, b u ∈ L.fromBlocksIdentity D.L D.y₀ ∧ (1 - ad D.L ℝ (b u)) *ᵥ (β u + D.y₀) = (2 : ℝ) • D.y₀ := fun u hu => by
     obtain ⟨c, hc, e⟩ := (L.isClosedIdentity D.mem).1.subset (m hu)
@@ -101,7 +101,7 @@ theorem completionEqZero (k3 : DifferentiableOnMapsToCondition) {β : ℂ → Ma
   obtain ⟨s, s0, hs⟩ := MonodromyFramework.AnalyticOnNhdCongrExistsGtTheory.normBoundInProof_7 (h I (by simp : 0 < I.im)).1.2
   refine ⟨2 * (D.n * ‖L.matrixInProof_17 D.L D.y₀ *ᵥ D.y₀‖) / s, by positivity, fun u hu => ?_⟩
   have u0 : 0 < u.im := hu
-  have mvPolynomialInProof : 0 < SiegelModularVarieties.SequenceOfBlowupsCondition.zilberPinkHeightsIdentity u := div_pos (pow_pos (norm_pos_iff.2 fun e => by
+  have mvPolynomialInProof : 0 < SiegelModularVarieties.SequenceOfBlowupsCondition.halfPlaneWeight u := div_pos (pow_pos (norm_pos_iff.2 fun e => by
     have := congrArg im e
     rw [add_im, I_im, zero_im] at this
     linarith) 2) u0
@@ -137,7 +137,7 @@ theorem BsImpl.existsCharZeroIsAlgClosed (h : BsImpl s j x) : BsImpl s j (-x) :=
 theorem BsImpl.intermediateFieldGt (h : BsImpl s j x) (h' : BsImpl s j x') : BsImpl s (j + 1) (x - x') := sub_eq_add_neg x x' ▸ h.add h'.existsCharZeroIsAlgClosed
 theorem BsImpl.ofRealIdentity_3 {z : ℤ} (h : BsImpl s j z) : BsImpl s j (z : K) := by unfold BsImpl at *; exact_mod_cast h
 theorem matrixInProof_20.ackMembership : matrixInProof_20 s j (1 : FlipCondition n K) := fun p q => .subringLinearMap 1 (by rw [one_apply]; split_ifs <;> simp)
-theorem BsImpl.matrixAckMembership {R : ℕ} {b : ContainsSpecialLinearImpl R} (h : BsImpl (cardGt b) j x) (l : j ≤ 9999 := by omega) : |x| ≤ A 1 R := le_trans h (Nat.cast_le.2 (cardGtMvPolynomial b j l))
+theorem BsImpl.matrixAckMembership {R : ℕ} {b : IsLarge R} (h : BsImpl (cardGt b) j x) (l : j ≤ 9999 := by omega) : |x| ≤ A 1 R := le_trans h (Nat.cast_le.2 (cardGtMvPolynomial b j l))
 variable [mulIdentity s n 0]
 theorem BsImpl.mprInProof {f : Fin n → K} (h : ∀ k, BsImpl s j (f k)) : BsImpl s (j + 1) (∑ k, f k) := .subringLinearMap (n * s.mvPolynomialInProof_3 j)
   ((Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ _ fun k _ => h k).trans_eq (by simp)))
@@ -253,10 +253,10 @@ theorem fderivGt (p : PderivGtCondition M y T) {γ : memPts D.n} (l : γ ∈ D.s
   have h1 := hK _ (idealIdentity_26 (pow_mem l (3 ^ k))).1 (y ((I + (0 : ℕ)) • m)) (p.2.1 (mt (hc 0))) i j
   have k1Impl : (1 : ℝ) ≤ 3 ^ k := one_le_pow₀ (by norm_num)
   have k2Impl : (1 : ℝ) ≤ 9 ^ k := one_le_pow₀ (by norm_num)
-  have h2 : SiegelModularVarieties.SequenceOfBlowupsCondition.zilberPinkHeightsIdentity (I + (3 ^ k : ℕ)) ≤ 9 * 9 ^ k := by
+  have h2 : SiegelModularVarieties.SequenceOfBlowupsCondition.halfPlaneWeight (I + (3 ^ k : ℕ)) ≤ 9 * 9 ^ k := by
     have : ‖I + ((3 ^ k : ℕ) : ℂ) + I‖ ≤ _ := norm_add₃_le
     rw [norm_I, norm_natCast, show ((3 ^ k : ℕ) : ℝ) = 3 ^ k by simp] at this
-    rw [SiegelModularVarieties.SequenceOfBlowupsCondition.zilberPinkHeightsIdentity, add_im, I_im, natCast_im, add_zero, div_one, show (9 : ℝ) ^ k = 3 ^ k * 3 ^ k by rw [← mul_pow]; norm_num]
+    rw [SiegelModularVarieties.SequenceOfBlowupsCondition.halfPlaneWeight, add_im, I_im, natCast_im, add_zero, div_one, show (9 : ℝ) ^ k = 3 ^ k * 3 ^ k by rw [← mul_pow]; norm_num]
     exact (pow_le_pow_left₀ (norm_nonneg _) (this.trans (by linarith : _ ≤ (3 : ℝ) * 3 ^ k)) 2).trans_eq (by ring)
   have h3 : ‖y ((I + (3 ^ k : ℕ)) • m)‖ ≤ C * (9 * 9 ^ k) + ‖D.y₀‖ :=
     (norm_le_add_norm_add _ D.y₀).trans (add_le_add ((h _ (hc (3 ^ k))).trans (mul_le_mul_of_nonneg_left h2 C0)) le_rfl)
@@ -280,7 +280,7 @@ theorem wittVector (p : PderivGtCondition M y T) (t3Impl : ∀ j, T j ∈ D.subM
     refine ⟨γ * γ', mul_mem l l', rfl, m' + m, fun j => ⟨by rw [Pi.add_apply, add_im, (r j).1, (r' j).1, add_zero],
       add_nonneg (r' j).2 (r j).2⟩, fun z h => ?_⟩
     rw [← add_assoc, e (z + m') fun j => by rw [Pi.add_apply, add_im, (r' j).1, add_zero]; exact h j, e' z h, arithmeticActionIdentity]
-theorem vanishingIdealIff (b : ContainsSpecialLinearImpl R) [mulIdentity (cardGt b) D.n 0] (hc : ∀ i, matrixInProof_20 (cardGt b) 0 (D.L.c i)) (constantSizeCInProof : a ≤ R) (auImpl : ∀ j, ArithmeticActionCondition_2 D.L D.y₀ (T j))
+theorem vanishingIdealIff (b : IsLarge R) [mulIdentity (cardGt b) D.n 0] (hc : ∀ i, matrixInProof_20 (cardGt b) 0 (D.L.c i)) (constantSizeCInProof : a ≤ R) (auImpl : ∀ j, ArithmeticActionCondition_2 D.L D.y₀ (T j))
     (cm : ∀ i j, Commute (T i).1 (T j).1) (traceEnd : ∀ j, matrixInProof_20 (cardGt b) 13 (T j).1)
     (h : ∀ i j k, ((T k).1 - 1) * (((T j).1 - 1) * ((T i).1 - 1)) = 0) :
     ∃ N, ConeConditionCastAddCondition (A 1 R) N ∧ ∀ j, AutomorphicForms.adjoinEqA D (T j) = D.e2 (comapIdentity (isAdicCompleteIdeal (N j))) := by

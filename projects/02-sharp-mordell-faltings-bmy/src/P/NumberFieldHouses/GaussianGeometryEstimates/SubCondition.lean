@@ -61,14 +61,14 @@ private theorem arithmeticActionMatrix {R : Type} [CommRing R] {W : Type} [AddCo
     arithmeticAction W (intMatrixCast R (inclRightMatrix Unit Unit)) x = Sum.elim (0 : Unit → W) x := by
   ext (i | k) <;> simp [arithmeticActionEqSum, inclRightMatrix, intMatrixCast]
 
-private theorem directSumSubmodulesIdentity_22 (B : NumberFieldPrimesPlaceDegData A₀ F) (S S' : B.M.Sub Unit) :
+private theorem directSumIdentity_22 (B : NumberFieldPrimesPlaceDegData A₀ F) (S S' : B.M.Sub Unit) :
     ((S.directSum S').map (intMatrixCast F mvPolynomialDvdAeval)).map (intMatrixCast F (projLeftMatrix Unit Unit)) = S ⊔ S' := by
-  rw [SubmoduleSystem.Sub.hIdentity, ← mulIdentity_694, matrixEqFromCols, matrixIdentity_150, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS,
+  rw [SubmoduleSystem.Sub.hIdentity, ← mulIdentity_694, matrixEqFromCols, matrixIdentity_150, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.matrixEqS,
     SubmoduleSystem.Sub.matrixEqS]
 
-private theorem directSumSubmodulesIdentity_19 (B : NumberFieldPrimesPlaceDegData A₀ F) (S S' : B.M.Sub Unit) :
+private theorem directSumIdentity_19 (B : NumberFieldPrimesPlaceDegData A₀ F) (S S' : B.M.Sub Unit) :
     ((S.directSum S').map (intMatrixCast F mvPolynomialDvdAeval)).comap (intMatrixCast F (inclRightMatrix Unit Unit)) = S ⊓ S' := SubmoduleSystem.Sub.aEqB fun y => by
-  simp only [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.directSumSubmodulesIffInl, arithmeticActionMatrix, fromBlocksIdentity_20,
+  simp only [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.directSumIffInl, arithmeticActionMatrix, fromBlocksIdentity_20,
     arithmeticActionEqElim_2, arithmeticActionEqEval, arithmeticActionEqZero, zero_add]
   constructor
   · rintro ⟨x, ⟨h, h'⟩, e⟩
@@ -87,9 +87,9 @@ private theorem matrixBound_146 (B : NumberFieldPrimesPlaceDegData A₀ F) (ℓ 
         ≤ ((B.grpOver ℓ (S.directSum S')).map mvPolynomialDvdAeval).map (projLeftMatrix Unit Unit) :=
           SubmoduleSystem.Sub.monoIdentity _ (grpOverBound_8 B ℓ mvPolynomialEqOne_9 mvPolynomialEqOne_16 _)
       _ = B.grpOver ℓ S ⊔ B.grpOver ℓ S' := by
-          rw [SubmoduleSystem.Sub.hIdentity, matrixEqFromCols, B.subInProof_17, SubmoduleSystem.Sub.directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS]
+          rw [SubmoduleSystem.Sub.hIdentity, matrixEqFromCols, B.subInProof_17, SubmoduleSystem.Sub.directSumIdentity, SubmoduleSystem.Sub.matrixEqS, SubmoduleSystem.Sub.matrixEqS]
   unfold NumberFieldPrimesPlaceDegData.relGrpOver at h ⊢
-  rw [directSumSubmodulesIdentity_22] at h ⊢
+  rw [directSumIdentity_22] at h ⊢
   exact ENNReal.toReal_mono h (MeasuredSubmoduleSystem.relBound _ _ hle)
 
 private theorem relBound_45 (B : NumberFieldPrimesPlaceDegData A₀ F) (S S' : B.M.Sub Unit)
@@ -134,7 +134,7 @@ theorem subCondition_2 : SubCondition_5 := by
     simpa [mulVec_mulVec, mvPolynomialEqOne_9] using this
   have himgImpl := A.dg.evalDistinct mvPolynomialDvdAeval _ hX inj
   have hCutEqMin := A.dg.cut _ hSubmoduleSubfieldIdentity_2
-  rw [directSumSubmodulesIdentity_22, directSumSubmodulesIdentity_19] at hCutEqMin
+  rw [directSumIdentity_22, directSumIdentity_19] at hCutEqMin
   rw [A.dg.directSumSubmodules _ _ hS hS'] at himgImpl
   have hUnfoldIdentity := valueNonneg_29 A.B mvPolynomialDvdAeval (S.directSum S')
   have hRelBoundIdentity_4 := relBound_45 A.B S S' (A.dg.summable (projLeftMatrix Unit Unit) _ hSubmoduleSubfieldIdentity_2)

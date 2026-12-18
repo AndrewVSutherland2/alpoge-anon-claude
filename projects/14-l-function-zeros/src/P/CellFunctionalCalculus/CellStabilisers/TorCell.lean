@@ -76,11 +76,11 @@ theorem powGt_18 (F₁ : (subMembershipMem H₁).TorCondition p D c y) (F₂ : (
   · rintro _ ⟨f, g, hf, -, hg, -, rfl⟩
     exact (hf.comp H₁.measurableGtENNReal).map₂ (hg.comp H₂.measurableGtENNReal) (· * ·)
   · rintro _ ⟨f, g, hf, pf, hg, subringInProof_22, rfl⟩
-    rw [addIdentityIdentity (hf.comp H₁.measurableGtENNReal) (hg.comp H₂.measurableGtENNReal), ← comapSubmoduleCellEq H₁ hf, ← comapSubmoduleCellEq H₂ hg, add_div]
+    rw [addIdentityIdentity (hf.comp H₁.measurableGtENNReal) (hg.comp H₂.measurableGtENNReal), ← mapCellEq H₁ hf, ← mapCellEq H₂ hg, add_div]
     exact (F₁ f hf pf).mul (F₂ g hg subringInProof_22)
 theorem measurableFstMeasurableSnd (F₁ : (subMembershipMem H₁).TorCondition p D c y) (F₂ : (subMembershipMem H₂).TorCondition p D c' y) :
     (subMembershipMem (H₁.add H₂)).TorCondition p D (c + c') y := fun f hf hp => by
-  rw [comapSubmoduleCellEq _ hf]
+  rw [mapCellEq _ hf]
   exact powGt_18 H₁ H₂ F₁ F₂ (φ := fun q => f (q.1 + q.2))
     (hf.comp (measurable_fst.add measurable_snd))
     (fun b a => by simpa only [add_right_comm] using hp (a + b))
@@ -108,7 +108,7 @@ theorem torInProof (hp : p ≠ 0) (F₁ : (subMembershipMem H₁).TorCondition p
   have s2 : MeasurableSetRangeCountableCellData ((fun a => (t : K) ^ coeffFinsuppMeasurableId p D a) ∘ h₁ * (fun a => (t : K) ^ coeffFinsuppMeasurableId p D a) ∘ h₂) :=
     (s.comp H₁.measurableGtENNReal).map₂ (s.comp H₂.measurableGtENNReal) (· * ·)
   have key : T₀.1 = T.1 * addIdentity_57 C fun x => (f x : K) := by
-    simp only [T, T₀, Units.val_mul, MatrixZModCondition.torEqPow, comapSubmoduleCellEq _ s]
+    simp only [T, T₀, Units.val_mul, MatrixZModCondition.torEqPow, mapCellEq _ s]
     rw [← addIdentityIdentity (s.comp H₁.measurableGtENNReal) (s.comp H₂.measurableGtENNReal),
       ← addIdentityIdentity s2 (hf.map Units.val)]
     congr 1
@@ -131,8 +131,8 @@ theorem powNeZeroMeasurableId (hp : p ≠ 0) (e : ℕ) (F : (subMembershipMem (H
     show f ((a + _) / _) = _
     rw [add_div, div_div, ← pow_add]
     exact hper _
-  rw [comapSubmoduleCellEq _ hs] at g
-  rw [comapSubmoduleCellEq _ hf, pow_add, mul_div_mul_right _ _ hq]
+  rw [mapCellEq _ hs] at g
+  rw [mapCellEq _ hf, pow_add, mul_div_mul_right _ _ hq]
   convert g using 2
   funext x
   simp [hq]

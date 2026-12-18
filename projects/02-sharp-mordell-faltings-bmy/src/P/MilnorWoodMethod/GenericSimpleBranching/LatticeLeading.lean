@@ -3,7 +3,7 @@ import P.MilnorWoodMethod.GenericSimpleBranching.ContainsSpecialLinear
 
 namespace Arithmetic.MilnorWood.MarkedCurves
 
-theorem PointsLaurentSeriesTheory.latticeLeading (s : PointedCurveAlgebra.BirationalData) (e : FormsL2Norm.DegreeMvPolynomialCondition) (b : GenusImpl.IsAdmissibleNotInPrimeCondition) (p : MetricDistPData) : PointsLaurentSeriesTheory.DegreeMvPolynomialCondition :=
+theorem PointsLaurentSeriesTheory.latticeLeading (s : PointedCurveAlgebra.BirationalData) (e : FormsL2Norm.DegreeMvPolynomialCondition) (b : PointedCurveNormalForms.IsAdmissibleNotInPrimeCondition) (p : MetricDistPData) : PointsLaurentSeriesTheory.DegreeMvPolynomialCondition :=
   ⟨e.leadingInProof, e.arithmeticCondition_3, e.leadingInProof_2, e.arithmeticCondition_6,
     s.arithmeticCondition_16 e.leadingInProof e.arithmeticCondition_3 e.leadingInProof_2 e.arithmeticCondition_6 e.lattice (s.leading e.leadingInProof_2 e.arithmeticCondition_6),
     e.arithmeticCondition_11, s.toAlgebraSubtype, e.leadingInProof_3, s.arithmeticCondition_9 e.arithmeticCondition_3 e.arithmeticCondition_6 e.leadingInProof_3, s.avoid,
@@ -11,7 +11,7 @@ theorem PointsLaurentSeriesTheory.latticeLeading (s : PointedCurveAlgebra.Birati
     s.differentiableOnIdentity_2 e.leadingInProof e.arithmeticCondition_3 e.arithmeticCondition_6 e.leadingInProof_3 s.leadingInProof_4
       (s.frames e.leadingInProof e.arithmeticCondition_3 e.leadingInProof_2 e.arithmeticCondition_6 e.arithmeticCondition_18 e.family), b, p⟩
 
-theorem CardNatAbsCondition.latticeLeading (s : FormsL2Norm.BirationalData) (l : ModelCondition) (x : EtaleCoordinatesCoordConstPrimesData) (e : FormsL2Norm.DegreeMvPolynomialCondition) (b : GenusImpl.IsAdmissibleNotInPrimeCondition)
+theorem CardNatAbsCondition.latticeLeading (s : FormsL2Norm.BirationalData) (l : ModelCondition) (x : EtaleCoordinatesCoordConstPrimesData) (e : FormsL2Norm.DegreeMvPolynomialCondition) (b : PointedCurveNormalForms.IsAdmissibleNotInPrimeCondition)
     (p : MetricDistPData) : CardNatAbsCondition.DegreeMvPolynomialCondition := by
   have form := s.birationalInProof_3 e
   have dual := s.dualInProof_7 e (s.arithmeticCondition_50 e)

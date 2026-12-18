@@ -35,7 +35,7 @@ theorem support_comap_subset_biUnion (h : Y ⟶ X) (E : List X.IdealSheafData)
   refine Set.mem_iUnion₂.mpr ⟨D.comap h, List.mem_map.mpr ⟨D, hD, rfl⟩, ?_⟩
   exact Scheme.IdealSheafData.mem_support_comap.mpr hyDImpl
 
-theorem IsMonomialIn.comapSubmodule {E : List X.IdealSheafData} {M : X.IdealSheafData}
+theorem IsMonomialIn.comap {E : List X.IdealSheafData} {M : X.IdealSheafData}
     (hM : IsMonomialIn E M) (h : Y ⟶ X) :
     IsMonomialIn (E.map (fun D : X.IdealSheafData => D.comap h)) (M.comap h) := by
   intro y
@@ -136,7 +136,7 @@ theorem isMonomialSplitting_comap_of_generalizingMap (h : Y ⟶ X)
       (N.comap h) where
   eq_mul := by rw [hs.eq_mul, Scheme.IdealSheafData.comap_mul]
   monomial_support := support_comap_subset_biUnion h E M hs.monomial_support
-  monomial := hs.monomial.comapSubmodule h
+  monomial := hs.monomial.comap h
   transversalImpl := irreducibleComponents_not_subset_support_comap h hg E N hs.transversalImpl
 
 theorem generalizingMap_base_of_flat (h : Y ⟶ X) [AlgebraicGeometry.Flat h] :

@@ -4,7 +4,7 @@ public import Mathlib
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.LogSqrtSqrtOneTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LogSqrtSqrtOneTheory
 
 theorem cardLeSqrt_2 {d c S z Q : ℝ} (hd0Impl : 0 ≤ d) (hd : d ≤ c) (hc : 100 ≤ c) (hcSImpl : c ^ 10 ≤ S)
     (hAevalGtElim : 0 ≤ Real.log Q) (hQ : Real.log Q ≤ 7 * z) (hCoeffMemS : z ≤ Real.sqrt S) :
@@ -138,4 +138,4 @@ theorem exceptionalLeLogHeight {S G Ls z lam Y Q N d c : ℝ} (hN : 1 ≤ N) (hS
   have hX : 0 ≤ N * (lam * z * Ls ^ 5) := by positivity
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.LogSqrtSqrtOneTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LogSqrtSqrtOneTheory

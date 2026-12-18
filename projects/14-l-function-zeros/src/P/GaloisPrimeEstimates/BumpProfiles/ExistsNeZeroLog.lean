@@ -17,7 +17,7 @@ public import P.ResidueConePoints.DigitShiftInvariance.Matrix
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory ZeroFreeHalfPlane.Field
 
 set_option maxHeartbeats 800000 in
@@ -83,7 +83,7 @@ theorem PairMemDomUpperData.existsNeZeroLog (L : Type) [Field L] [NumberField L]
         hZImpl (P : ℕ) (fun i => ((toNNRealSubmodule i : ℕ) : ℤ))
                  (fun v => l.toNNReal • w.derivationInProof.indicatorIdentity P U fun ω => e₁ ω + ((toNNRealSubmodule v : ℕ) : ZMod (P : ℕ)) * e₂ ω) 6 =
           w.derivationInProof.resInProof_8 P hZeroGe_3 (fun ω => e₁ ω + 6 * e₂ ω) ⊞₂ w.derivationInProof.resInProof_8 P γ₂ (fun ω => e₁ ω + 2 * e₂ ω) :=
-    fun P hP' => w.derivationInProof.zModEqRes (hP P hP').1 (w.derivationInProof.fueterPolyaConjectureStatement.1 P) hη hLe_61 hl (hP P hP').2 measurableSetInProof_34 extInProof hIccMembership
+    fun P hP' => w.derivationInProof.zModEqRes (hP P hP').1 (w.derivationInProof.window_spec.1 P) hη hLe_61 hl (hP P hP').2 measurableSetInProof_34 extInProof hIccMembership
   choose! hZeroGe_3 γ₂ hγ using eReal_10
   classical
   set f : Nat.Primes → ℝ → ℝ≥0 := fun P => if P ∈ ω.S then (fun μ => aevalEqRange (P : ℕ) (hZeroGe_3 P) μ / l.toNNReal) else 0
@@ -93,7 +93,7 @@ theorem PairMemDomUpperData.existsNeZeroLog (L : Type) [Field L] [NumberField L]
   have hMeasurableEqBy : ∀ P : Nat.Primes, ∀ γ : ℝ → ℝ≥0, Measurable γ → Measurable (aevalEqRange (P : ℕ) γ) := by
     intro P γ measurableInProof_42
     unfold aevalEqRange
-    rw [w.derivationInProof.fueterPolyaConjectureStatement.1 P]
+    rw [w.derivationInProof.window_spec.1 P]
     exact measurableInProof_42.indicator measurableSet_Ioo
   have hPrimes : ∀ P : Nat.Primes, ∀ γ : ℝ → ℝ≥0, (∀ μ, (γ μ : ℝ) ≤ 3 * l) → ∀ μ,
       ((aevalEqRange (P : ℕ) γ μ / l.toNNReal : ℝ≥0) : ℝ) ≤ 3 := by
@@ -134,7 +134,7 @@ theorem PairMemDomUpperData.existsNeZeroLog (L : Type) [Field L] [NumberField L]
   have hf : ∀ P ∈ ω.S, ∀ μ, f P μ - (2 - η / 2).toNNReal = (η * maxMin_2 η (μ / l)).toNNReal := by
     intro P hP' μ
     simp only [hfdefImpl, hP', if_true]
-    exact toNNRealEqMaxMin (w.derivationInProof.fueterPolyaConjectureStatement.1 P) hη hLe_61 hl (hP P hP').2 (hγ P hP').2.2.2.2.1 μ
+    exact toNNRealEqMaxMin (w.derivationInProof.window_spec.1 P) hη hLe_61 hl (hP P hP').2 (hγ P hP').2.2.2.2.1 μ
   refine ⟨f, hfm, hfb, hf, ?_⟩
   have hMulBound_31 : ∀ P : Nat.Primes, ∀ γ : ℝ → ℝ≥0, Measurable γ → (∀ μ, (γ μ : ℝ) ≤ 3 * l) →
       IsBoundedWeight (P : ℕ) γ ∧ IsBoundedWeight (P : ℕ) (aevalEqRange (P : ℕ) γ) := by
@@ -170,8 +170,8 @@ theorem PairMemDomUpperData.existsNeZeroLog (L : Type) [Field L] [NumberField L]
     have hSupportEqSumLeCardNsmul : IsUniformLocal (fun ω => e₁ ω + 6 * e₂ ω) := by simpa using hln P e₁ e₂ 6 he
     have primrecGtUnpair : IsUniformLocal (fun ω => e₁ ω + 2 * e₂ ω) := by simpa using hln P e₁ e₂ 2 he
     simp only [hfdefImpl, hgdef, hP', if_true]
-    rw [boxIdentity, w.derivationInProof.toNNRealIdentity_7 (hP P hP').1 (w.derivationInProof.fueterPolyaConjectureStatement.1 P) hAlgebraMapNeZero mulVecAddMulVecSmul hHP_9 hSupportEqSumLeCardNsmul,
-      w.derivationInProof.toNNRealIdentity_7 (hP P hP').1 (w.derivationInProof.fueterPolyaConjectureStatement.1 P) hAlgebraMapNeZero p2 hHP_10 primrecGtUnpair]
+    rw [boxIdentity, w.derivationInProof.toNNRealIdentity_7 (hP P hP').1 (w.derivationInProof.window_spec.1 P) hAlgebraMapNeZero mulVecAddMulVecSmul hHP_9 hSupportEqSumLeCardNsmul,
+      w.derivationInProof.toNNRealIdentity_7 (hP P hP').1 (w.derivationInProof.window_spec.1 P) hAlgebraMapNeZero p2 hHP_10 primrecGtUnpair]
     exact hPolynomialMembership e₁ e₂ he
   have hPowEqLeTrans_48 : Ls ^ c₂ ≤ S := le_trans (pow_le_pow_right₀ (by linarith) (by omega)) hLc
   have pairInProof_27 := hc₂ w ω β S G Ls l η q₁ qYImpl U X Y f g hreg hAlgebraMapLeT hL hSLImpl hPL hPowEqLeTrans_48 hBallMembership toBlocksInProof_2 hPowLeG_3 hPInProof_5 hPInProof_4 hη hLe_61 hl hP
@@ -318,4 +318,4 @@ theorem PairMemDomUpperData.existsNeZeroLog (L : Type) [Field L] [NumberField L]
     rw [e2]
     exact div_le_div_of_nonneg_right (by norm_num) hS0.le
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

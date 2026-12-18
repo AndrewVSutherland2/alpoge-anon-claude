@@ -18,7 +18,7 @@ theorem finrankLeNcard (n d : ℕ) : (finsuppAntidiagUniv n d).card ≤ (d + 1) 
     fun α _ β _ h => DFunLike.coe_injective h
   rwa [Fintype.card_piFinset, Finset.prod_const, Finset.card_range, Finset.card_univ, Fintype.card_fin] at h
 
-theorem evalLeUniv_2 {n m : ℕ} {P : addSubmonoidInProof n} (hP : P.IsHomogeneous m) {B : ℝ} (constantZeroImpl : 0 ≤ B) (hB : ∀ α, ‖P.coeff α‖ ≤ B)
+theorem evalLeUniv_2 {n m : ℕ} {P : addSubmonoidInProof n} (hP : P.IsHomogeneous m) {B : ℝ} (argumentInProof_141 : 0 ≤ B) (hB : ∀ α, ‖P.coeff α‖ ≤ B)
     {x : Fin n → ℂ} (hx : ∀ a, ‖x a‖ ≤ 1) : ‖eval x P‖ ≤ ((m + 1) ^ n : ℕ) * B := by
   rw [eval_eq']
   have h1 : ‖∑ α ∈ P.support, P.coeff α * ∏ i, x i ^ α i‖ ≤ ∑ _α ∈ P.support, B := by
@@ -31,7 +31,7 @@ theorem evalLeUniv_2 {n m : ℕ} {P : addSubmonoidInProof n} (hP : P.IsHomogeneo
     rw [norm_pow]
     exact pow_le_one₀ (norm_nonneg _) (hx i)
   rw [Finset.sum_const, nsmul_eq_mul] at h1
-  refine h1.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (le_trans (Finset.card_le_card fun α hα => ?_) (finrankLeNcard n m))) constantZeroImpl)
+  refine h1.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (le_trans (Finset.card_le_card fun α hα => ?_) (finrankLeNcard n m))) argumentInProof_141)
   have : ∑ i, α i = m := by
     rw [← hP (mem_support_iff.1 hα), Finsupp.weight_apply, Finsupp.sum_fintype] <;> simp
   exact Finset.mem_finsuppAntidiag.2 ⟨this, Finset.subset_univ _⟩
@@ -58,7 +58,7 @@ theorem addNotMemInsert {n d r : ℕ} (d2 : 2 ≤ d) (e : MvPolynomialCertIsHomo
     (co : ∀ α, ‖P.coeff α‖ ≤ B) {l : Fin e.s}
     (h₂ : ∀ i j (x : Fin n → ℂ), (∀ a, ‖x a‖ ≤ 1) → ‖eval x (map (val P) (e.G l i j))‖ ≤ B)
     (hD : 1 ≤ ‖val P (e.φ l)‖ * B ^ r) (hT : (n + 1) * B ^ (r + 1) ≤ T) : EqvMvPolynomialCondition d T P := by
-  have constantZeroImpl : 0 ≤ B := zero_le_one.trans B1Impl
+  have argumentInProof_141 : 0 ≤ B := zero_le_one.trans B1Impl
   have hPowEqLeMulOfOneLeLeft : B ^ (r + 1) ≤ (n + 1) * B ^ (r + 1) :=
     le_mul_of_one_le_left (by positivity) (le_add_of_nonneg_left n.cast_nonneg)
   have powerSeries : 0 ≤ T := le_trans (by positivity) hT
@@ -68,12 +68,12 @@ theorem addNotMemInsert {n d r : ℕ} (d2 : 2 ≤ d) (e : MvPolynomialCertIsHomo
   simp only [map_mul, map_pow, eval_C, eval_X, xiImpl, one_pow, mul_one, map_sum] at q
   have s : ‖val P (e.φ l)‖ ≤ ∑ _j : Fin n, B * ‖fun j => eval x (pderiv j P)‖ := by
     rw [q]
-    refine norm_sum_le_of_le _ fun j _ => (norm_mul_le _ _).trans (mul_le_mul (h₂ i j x x1) ?_ (norm_nonneg _) constantZeroImpl)
+    refine norm_sum_le_of_le _ fun j _ => (norm_mul_le _ _).trans (mul_le_mul (h₂ i j x x1) ?_ (norm_nonneg _) argumentInProof_141)
     exact norm_le_pi_norm (fun j => eval x (pderiv j P)) j
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at s
   refine le_trans ?_ (mul_le_mul_of_nonneg_right hT (norm_nonneg _))
   refine hD.trans ((mul_le_mul_of_nonneg_right s (by positivity)).trans ?_)
-  have t0 := mul_nonneg (pow_nonneg constantZeroImpl (r + 1)) (norm_nonneg fun j => eval x (pderiv j P))
+  have t0 := mul_nonneg (pow_nonneg argumentInProof_141 (r + 1)) (norm_nonneg fun j => eval x (pderiv j P))
   rw [pow_succ] at t0 ⊢
   linarith
 

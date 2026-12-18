@@ -7,9 +7,9 @@ noncomputable section
 open scoped LaurentSeries
 open IsLocalRing
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
-open Arithmetic.MilnorWood.GenusImpl
+open Arithmetic.MilnorWood.PointedCurveNormalForms
 
 theorem residueFieldHC : RegularModelCondition := by
   intro hS O K _ _ _ _ _ _ g C hg hC hy hf
@@ -37,4 +37,4 @@ theorem residueFieldHC : RegularModelCondition := by
   rw [hDf j, hyk j]
   exact this
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

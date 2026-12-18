@@ -9,7 +9,7 @@ open Matrix Complex SiegelModularVarieties Filter Topology
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 
-theorem tendstoAtTop (l1 : coefficientNormImpl) (expLeNorm : SiegelModularVarieties.SubmoduleFinrankCondition) (addBound_3 : LieSubmoduleCondition) (addLePow_2 : GrpOverDetCondition) (powerSeriesCardLe : IsSymmMatrixCondition) (argumentInProof_5 : LieSubmoduleSubmoduleCondition_5) (dimInProof_3 : LieSubmoduleSubmoduleCondition) : powerSeries := by
+theorem tendstoAtTop (l1 : ComplexStructureFacts) (expLeNorm : SiegelModularVarieties.SubmoduleFinrankCondition) (addBound_3 : LieSubmoduleCondition) (addLePow_2 : GrpOverDetCondition) (powerSeriesCardLe : IsSymmMatrixCondition) (argumentInProof_5 : LieSubmoduleSubmoduleCondition_5) (dimInProof_3 : LieSubmoduleSubmoduleCondition) : powerSeries := by
   intro g 𝔫
   by_cases h : ∃ τ, SiegelModularVarieties.SubSubmoduleCondition 𝔫 τ
   swap

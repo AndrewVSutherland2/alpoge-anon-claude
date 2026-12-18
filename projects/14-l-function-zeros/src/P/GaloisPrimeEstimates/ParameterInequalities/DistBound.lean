@@ -9,7 +9,7 @@ public import P.GaloisReductionEstimates.FiltrationReduction.ResIdentity
 
 noncomputable section
 open scoped NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -66,4 +66,4 @@ theorem distBound_46 (w : PairMemDomUpperData L) {Γ : Type} {Z : MixedSampleSpa
   · rw [PairMemDomUpperData.polynomialIdentityIffValuation w hP]
     exact pairInProof_27 (w.pairNode P hP)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

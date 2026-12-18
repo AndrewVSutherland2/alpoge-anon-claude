@@ -97,8 +97,8 @@ theorem intermediateFieldIffAlgebraMap {σ : ℂ ≃+* ℂ} {y : AlgebraicClosur
 theorem isIntegralAlgebraMap_3 {L : GroundImpl} {m m' : ℕ} {J : Type} [Fintype J] {θ θ' : J → AlgebraicClosureCarrier}
     (h : GroundIsIntegralAlgebraMapDownData L m θ θ') (hm : m ∣ m') : GroundIsIntegralAlgebraMapDownData L m' θ θ' := by
   obtain ⟨c, rfl⟩ := hm
-  refine ⟨fun j => ⟨(h.fueterPolyaConjectureStatement j).1, (h.fueterPolyaConjectureStatement j).2.1, ?_⟩, h.one, h.zero⟩
-  have := ((h.fueterPolyaConjectureStatement j).2.2).mul (isIntegral_algebraMap (R := ℤ) (A := AlgebraicClosureCarrier) (x := (c : ℤ)))
+  refine ⟨fun j => ⟨(h.integral j).1, (h.integral j).2.1, ?_⟩, h.one, h.zero⟩
+  have := ((h.integral j).2.2).mul (isIntegral_algebraMap (R := ℤ) (A := AlgebraicClosureCarrier) (x := (c : ℤ)))
   convert this using 1
   push_cast
   ring
@@ -115,15 +115,15 @@ theorem normLePadicAlgCl_2 {L L' : GroundImpl} {m n : ℕ} {J : Type} [Fintype J
   set B : ∀ x, Fin (f x).natDegree → AlgebraicClosureCarrier := fun x k => (f x /ₘ (X - C (α x))).coeff k * s x
   refine ⟨J × ((x : R) → Fin (f x).natDegree), inferInstance, fun p => θ p.1 * ∏ x, A x (p.2 x),
     fun p => θ' p.1 * ∏ x, B x (p.2 x), ⟨fun p => ⟨?_, ?_, ?_⟩, ?_, ?_⟩⟩
-  · exact L'.mul_mem (hCardinalIdentity_2 (hd.fueterPolyaConjectureStatement p.1).1) (prod_mem fun x _ => pow_mem (hMem_50 x) _)
-  · exact (hd.fueterPolyaConjectureStatement p.1).2.1.mul (IsIntegral.prod _ fun x _ => (hIsIntegralIdentity_9 x).pow _)
+  · exact L'.mul_mem (hCardinalIdentity_2 (hd.integral p.1).1) (prod_mem fun x _ => pow_mem (hMem_50 x) _)
+  · exact (hd.integral p.1).2.1.mul (IsIntegral.prod _ fun x _ => (hIsIntegralIdentity_9 x).pow _)
   · have key : ((m * n ^ Fintype.card R : ℕ) : AlgebraicClosureCarrier) * (θ' p.1 * ∏ x, B x (p.2 x)) =
         (m * θ' p.1) * ∏ x, (f x /ₘ (X - C (α x))).coeff (p.2 x) * (n * s x) := by
       simp only [B, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
       push_cast
       ring
     rw [key]
-    exact (hd.fueterPolyaConjectureStatement p.1).2.2.mul (IsIntegral.prod _ fun x _ =>
+    exact (hd.integral p.1).2.2.mul (IsIntegral.prod _ fun x _ =>
       (isIntegralCoeff_2 (fun k => (hf x k).2) (hIsIntegralIdentity_9 x) _).mul (hns x))
   · have := mulEqSupport_2 (RingHom.id AlgebraicClosureCarrier) (RingHom.id AlgebraicClosureCarrier) θ θ' A B
     simp only [RingHom.id_apply] at this
@@ -158,7 +158,7 @@ theorem hbaseSimpleMap : GroundNumberFieldCondition_23 → GroundNumberFieldCond
   have hm : ∀ i, (f i).Monic := fun i => (hΦ i).monic.map _
   have hf : ∀ i k, (f i).coeff k ∈ L ∧ IsIntegral ℤ ((f i).coeff k) := fun i k => by
     rw [hfdefImpl, coeff_map]
-    exact derivationMemIsIntegral ((hΦ i).fueterPolyaConjectureStatement.2 k) u₀
+    exact derivationMemIsIntegral ((hΦ i).integral.2 k) u₀
   have hIntegralClosureMvPolynomial : ∀ i k, IsIntegral ℤ (((b i).map (derivationInProof_2 u₀)).coeff k) := fun i k => by
     rw [coeff_map]
     exact (derivationMemIsIntegral (hab i k).2 u₀).2

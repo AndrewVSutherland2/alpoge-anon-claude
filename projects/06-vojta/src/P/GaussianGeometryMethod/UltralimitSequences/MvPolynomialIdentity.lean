@@ -1,6 +1,6 @@
 module
 
-public import P.GaussianGeometryMethod.UltralimitSequences.TowerConstants
+public import P.GaussianGeometryMethod.UltralimitSequences.StepShiftsMem
 public import P.GaussianGeometryMethod.UltralimitSequences.IsCMCondition
 
 @[expose] public section
@@ -61,7 +61,7 @@ theorem mulLeCard_2 (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFu
     {w : ℝ} (hw : 0 < w) (hu : ∀ b, Tendsto (fun i => Real.log (u b i) / R.J i) (R.U : Filter ℕ) (𝓝 w))
     (hcop : ∀ i, Pairwise fun b b' => Nat.Coprime (u b i) (u b' i)) {r : ℕ} (hr : 0 < r)
     (ht : ∀ k, ∑ b with c b = k, r * w < d.t k) :
-    ∃ H : Fin m → Set ProjectiveVarietiesImpl, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧
+    ∃ H : Fin m → Set RenamingSeq, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧
       ∀ b, ∀ g ∈ H b, ∀ α, d.detEqFromCols α = c b → R.RealZMODCondition (fun i => u b i ^ r) (d.Z α) (g • d.Z α) := by
   refine UltrafilterFilterAtTopUniformOnData.existsProjectiveVarietiesReal_2 (fun α => (d.hElimGt (d.detEqFromCols α)).1 ⟨α, rfl⟩) d.detEqFromCols c (fun b i => u b i ^ r) ?_
     (d.valuationIdentity_2 (fun k i => ∏ b with c b = k, u b i ^ r) (fun k i => ?_) fun k => ?_)
@@ -74,12 +74,12 @@ theorem mulLeCard_2 (d : DistGtValuationSubringFilterDepth.BaseRedAlgebraMapOnFu
 theorem mvPolynomialIdentity_10 (W : ConeActMulActionDepthData R) {𝔖 : Set (ℕ → ℝ)} {Ps : ℕ → Finset ℕ} (hIcoInclusion : ∀ i, Ps i ⊆ R.subInProof i)
     (hgood : ∀ P : ℕ → ℕ, (∀ᶠ i in (R.U : Filter ℕ), P i ∈ Ps i) → W.ValuationCondition 𝔖 P)
     (ok : (valuationSubringInProof.fin fun i => ∏ P ∈ Ps i, P).SubringLamCondition R) {σ : Type} [Fintype σ] (hσ : Fintype.card σ ≤ 2)
-    {z : σ → ℕ → ℝ} (hz : ∀ α, ConeActMulActionDepthData.TowerConstantsImpl R 𝔖 (z α) ∧ 0 < R.logHeightLeFinrank_2 (z α)) {Z : σ → submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 Z z)
-    {r : ℕ} (hr : 0 < r) (G : Subgroup ProjectiveVarietiesImpl)
+    {z : σ → ℕ → ℝ} (hz : ∀ α, ConeActMulActionDepthData.StepShiftsMem R 𝔖 (z α) ∧ 0 < R.logHeightLeFinrank_2 (z α)) {Z : σ → submoduleProjectiveVarieties} (h : R.LocMeasureCondition_2 Z z)
+    {r : ℕ} (hr : 0 < r) (G : Subgroup RenamingSeq)
     (hG : ∀ g ∈ G, ∀ α, R.RealZMODCondition (fun i => (∏ P ∈ Ps i, P) ^ r) (Z α) (g • Z α)) :
     ∃ p : W.B (.fin fun i => ∏ P ∈ Ps i, P), (∀ g ∈ G, g • p = p) ∧
       dist p (W.ν _ ((r : ℝ≥0) • W.K Z fun p => top R.n 1 p.2)) ≤ depthInProof_6 R.n r * r * √W.z2Impl := by
-  have : IsIsometricSMul G (W.B (.fin fun i => ∏ P ∈ Ps i, P)) := ⟨fun g => isometry_smul _ (g : ProjectiveVarietiesImpl)⟩
+  have : IsIsometricSMul G (W.B (.fin fun i => ∏ P ∈ Ps i, P)) := ⟨fun g => isometry_smul _ (g : RenamingSeq)⟩
   obtain ⟨p, fix, isOpenMemTarget⟩ := IsCompleteCAT0.distLeR (G := G)
     (W.ν (.fin fun i => ∏ P ∈ Ps i, P) ((r : ℝ≥0) • W.K Z fun p => top R.n 1 p.2)) (depthInProof_6 R.n r * r * √W.z2Impl)
     fun g => by

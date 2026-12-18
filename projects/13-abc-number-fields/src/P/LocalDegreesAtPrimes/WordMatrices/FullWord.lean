@@ -37,7 +37,7 @@ theorem MatrixFilterCondition.integralIdentityGt_2 (h : MatrixFilterCondition a 
   refine .aInProof (K := Fintype.card ρ + 3) (by positivity) fun ε hε => ?_
   filter_upwards [h, full, algebraicNumbersIffAdjoin, n ε hε, (X.cardGt_2.add X'.cardGt_2).logBound_25 hε] with J h full algebraicNumbersIffAdjoin n lamBinEntropy
   have := d.optionEquivLeftEqZero (X.word J) (X'.word J) (Real.exp_pos _) n (t := t J) (t' := t' J)
-    (comapSubmoduleIff_3.2 fun x hx => (h x hx).1)
+    (comapIff_3.2 fun x hx => (h x hx).1)
     (fun x hx => by rw [SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subIff_3, arithmeticActionIdentity_8, arithmeticActionIdentity, (h x hx).2, sub_self])
     (full.trans algebraicNumbersIffAdjoin.symm)
   rw [algebraicNumbersIffAdjoin, subEqCard, Real.log_exp] at this

@@ -45,7 +45,7 @@ def DifferentiableOnExpCondition : Prop := ∀ k : ℂ → ℂ, DifferentiableOn
   ExpCondition_15 fun u => |(k u).re|
 def AnalyticOnNhdMapsToCondition_6 : Prop := DifferentiableOnMapsToCondition → DifferentiableOnExpCondition
 def AnalyticOnNhdMapsToCondition_2 : Prop := ∀ (g : ℕ) (β : ℂ → submoduleInProof_9 g), AnalyticOnNhd ℂ β HsInProof → Set.MapsTo β HsInProof (submoduleInProof_11 g) →
-  ∃ C : ℝ, ∀ u ∈ HsInProof, (∀ p, ‖β u p‖ ≤ C * zilberPinkHeightsIdentity u) ∧ ∀ i j, |castAddNatAdd (β u) i j| ≤ C * zilberPinkHeightsIdentity u
+  ∃ C : ℝ, ∀ u ∈ HsInProof, (∀ p, ‖β u p‖ ≤ C * halfPlaneWeight u) ∧ ∀ i j, |castAddNatAdd (β u) i j| ≤ C * halfPlaneWeight u
 def IdealConditionMatrixCondition_2 : Prop := LamAlgebraicNumbersCondition → NumberFieldIsCMCondition → IdealCondition → DifferentiableOnMapsToCondition → AnalyticOnNhdMapsToCondition_2
 def MatrixPosDefCondition_4 : Prop := ∀ (p r : Type) [Fintype p] [DecidableEq p] [Fintype r] (H K : ℂ → Matrix p p ℝ)
   (y q : ℂ → Matrix p r ℝ) (u0 : ℂ), AnalyticOnNhdMatrixCondition ℝ H {u0} → AnalyticOnNhdMatrixCondition ℝ K {u0} → AnalyticOnNhdMatrixCondition ℝ y {u0} → AnalyticOnNhdMatrixCondition ℝ q {u0} →

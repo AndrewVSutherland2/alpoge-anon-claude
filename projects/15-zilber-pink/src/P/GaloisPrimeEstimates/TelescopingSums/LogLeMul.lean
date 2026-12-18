@@ -4,7 +4,7 @@ public import Mathlib
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.OneAddMulLePowRepeatTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.OneAddMulLePowRepeatTheory
 
 theorem logBound_6 {M a c : ℕ} (hM : 1 ≤ M) (hc : 1000 * (a + 2) * M ≤ c) :
     (M + 1) * (21 * a + 132) ≤ c := by
@@ -223,4 +223,4 @@ theorem logLeMul_2 {T β N R G' ValuationSubringOverCondition BsImpl B₁ B₂ a
   have hMulMemO : β ≤ N * β := le_mul_of_one_le_left filterInProof_54 hN1
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.OneAddMulLePowRepeatTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.OneAddMulLePowRepeatTheory

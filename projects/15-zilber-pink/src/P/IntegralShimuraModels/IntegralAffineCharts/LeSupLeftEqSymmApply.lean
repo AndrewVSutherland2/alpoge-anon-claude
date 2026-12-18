@@ -170,7 +170,7 @@ omit int
 theorem toRingHomBound (A : W.FinFiniteDimensionalAlgebraicData H N) {σ u Ψ} (f : submoduleMatrix_2 K σ) (t : W.ClosedAppSubAppData σ u Ψ) {e e' : W.F →+* W.F} (k : ∀ a, e (W.κ a) = W.κ a)
     (k' : ∀ a, e' (W.κ a) = W.κ a) (q : ∀ l, Ψ (e (W.f (W.i j) l)) = e' (W.f (W.i j) l)) : ∀ a ∈ W.S j, Ψ (e a) = e' a := by
   have k1Impl : ∀ a, W.κ a ∈ ((Ψ.toRingHom.comp e).eqLocusField e').toSubring := fun a => by
-    obtain ⟨c, p, -, r⟩ := A.zilberPinkHeightsIdentity a
+    obtain ⟨c, p, -, r⟩ := A.exists_integral_algebraicNumber a
     show Ψ (e _) = _
     rw [k, k', r]
     exact t.cs c c (p ▸ (f _ (a : K).2).symm)

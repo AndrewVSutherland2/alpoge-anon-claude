@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.SubmoduleSpan
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -90,4 +90,4 @@ theorem injectiveIdentityLog : PointsFrameConditionCondition_3 := by
     rw [hξ]
     linarith [hB w i, hB w m]
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

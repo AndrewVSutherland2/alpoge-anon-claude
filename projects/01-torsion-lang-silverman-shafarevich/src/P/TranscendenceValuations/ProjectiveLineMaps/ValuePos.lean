@@ -9,7 +9,7 @@ open Polynomial NumberField Finset Module Height
 open Polynomial.Bivariate (swap)
 open scoped Classical
 
-theorem valuePos_6 : BinaryPolynomialImpl → subIff → finitePlaceLeHeight → aLeCard → BoxSwapCondition → SubmoduleSpanCondition_25 → NumberFieldValuationCondition_3 := by
+theorem valuePos_6 : ExistsAddMulEqMax → subIff → finitePlaceLeHeight → aLeCard → BoxSwapCondition → SubmoduleSpanCondition_25 → NumberFieldValuationCondition_3 := by
   intro p2 p3Impl powBoundInProof_2 powBoundInProof_8 finitePlace_4 hMap_132 K L _ _ _ s s' p₀ D n k j Λ U A A' Z Z' α β α' β' hU ⟨g, hg, coeffIffRange⟩ ⟨g', hg', hMulIdentity_17⟩ hn hj hZImpl
     hkerImpl hp
   have mem : ∀ p q φ, φ ∈ submoduleInProof_219 L p q ↔ ∃ G ∈ box p q, ev G = φ := fun p q => (finitePlace_4 L p q 0 0 0 0).2.2.2.2.2.2.2.2.2.2.2

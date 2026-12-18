@@ -16,7 +16,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -29,16 +29,16 @@ open Classical in
 theorem enter {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S G : ℝ} (hreg : w.UltrafilterFilterAtTopUniformOnData ω S G) {n N k M r : ℕ}
     (f : Fin N → ℤ → ℕ) (h η : ℝ) {c₀ : ℝ≥0} (hc₀ : 0 < c₀) (hOneBound_55 : c₀ ≤ 1)
     (hcard : (Fintype.card (((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) : ℝ) ≤ S)
-    (asIdealInProof_4 : ∀ P ∈ ω.S, r < (P : ℕ)) {q₂ q₃ m : ℕ} [NeZero q₂] [NeZero q₃] (hValueNonneg_42 : q₃ = q₂ * m) (hbig : ContainsSpecialLinearImpl ω S n q₂)
+    (asIdealInProof_4 : ∀ P ∈ ω.S, r < (P : ℕ)) {q₂ q₃ m : ℕ} [NeZero q₂] [NeZero q₃] (hValueNonneg_42 : q₃ = q₂ * m) (hbig : PrimePowersLe ω S n q₂)
     (hm : (4 : ℝ) ^ r * S ^ 30 ≤ m) (hq₂ : w.MatrixPosCardBitsData ω S n fun _ : (Fin N × Fin k × Fin M) × Fin (r + 1) => q₂)
     (finiteIndexInProof_34 : MatrixPosCardBitsData ω S n fun _ : (Fin N × Fin k × Fin M) × Fin (r + 1) × w.D => q₃)
     (hK : MeasurableConditionCardCondition ω S n fun _ (ν : (Fin N × Fin k × Fin M) × Fin (r + 1) × w.D) =>
-      c₀ • artinLSeries (n := k) f h η r ν.1 ν.2.1)
+      c₀ • shiftedStepProfile (n := k) f h η r ν.1 ν.2.1)
     {B₁ e₁ : ℝ} (hB : B₁ ≤ G) (he : e₁ ≤ 1)
     (hQ : w.derivationInProof.SrcCompatAevalIffTgtData ω S n (fun _ (ν : (Fin N × Fin k × Fin M) × Fin (r + 1) × w.D) =>
-      c₀ • artinLSeries (n := k) f h η r ν.1 ν.2.1) (fun _ => q₃) B₁ e₁)
+      c₀ • shiftedStepProfile (n := k) f h η r ν.1 ν.2.1) (fun _ => q₃) B₁ e₁)
     (v : ℤ) (hvImpl : 1 ≤ v ∧ v ≤ 3) :
-    CondSuccCondition w ω S n (κ := Fin N × Fin k × Fin M) q₂ (fun β i => c₀ • artinLSeries (n := k) f h η r β i) (fun P _ => ((v : ℤ) : ZMod ((P : ℕ) ^ n)))
+    CondSuccCondition w ω S n (κ := Fin N × Fin k × Fin M) q₂ (fun β i => c₀ • shiftedStepProfile (n := k) f h η r β i) (fun P _ => ((v : ℤ) : ZMod ((P : ℕ) ^ n)))
       (S ^ 5) (B₁ + S ^ 31) (e₁ + 1 / S) (S⁻¹ ^ 11) := by
   intro Z hZImpl
   have hS : (100 : ℝ) ≤ S := hreg.1.1
@@ -57,7 +57,7 @@ theorem enter {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S 
   obtain ⟨evalFinrankIdentity, topInProof_63, hoff⟩ := hU₀.rangeIdentity hI
   have realInProof_91 : ((S.toNNReal : ℝ≥0) : ℝ) ≤ S := by rw [Real.coe_toNNReal _ hS0]
   have hLamBound_3 : ∀ P ∈ ω.S, ∀ (ν : (Fin N × Fin k × Fin M) × Fin (r + 1) × w.D) μ,
-      (c₀ • artinLSeries (n := k) f h η r ν.1 ν.2.1) 0 μ ≤ S.toNNReal := fun P hP ν μ => by
+      (c₀ • shiftedStepProfile (n := k) f h η r ν.1 ν.2.1) 0 μ ≤ S.toNNReal := fun P hP ν μ => by
     rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ hS0]
     exact (hK.1 P hP).2 ν 0 μ
   have hX := BijectiveChooseEqZeroOfLtTheory.submoduleZModGt_15 w hValueNonneg_42 v Z (fun ν o => U₀ o ν) hZU
@@ -67,10 +67,10 @@ theorem enter {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S 
       ∀ E : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ n),
         w.ScCondition P n (rankLeMinpoly S) E (fun ν => w.submoduleInProof_5 1 (Z ν)) →
         dist (ArtinLSeries.GaloisConjugateShifts.toExtLeMatrix (w.A.res P) evalFinrankIdentity S.toNNReal
-            (w.derivationInProof.lNeCard P n (fun ν => c₀ • artinLSeries (n := k) f h η r ν.1 ν.2.1) E'))
-          (resInProof_7 w P n (fun β i => c₀ • artinLSeries (n := k) f h η r β i)
+            (w.derivationInProof.lNeCard P n (fun ν => c₀ • shiftedStepProfile (n := k) f h η r ν.1 ν.2.1) E'))
+          (resInProof_7 w P n (fun β i => c₀ • shiftedStepProfile (n := k) f h η r β i)
             (fun _ => ((v : ℤ) : ZMod ((P : ℕ) ^ n))) E) ≤ 1 / (2 * S) := fun P hP =>
-    BijectiveChooseEqZeroOfLtTheory.zModLeMul_3 hreg (fun β i => c₀ • artinLSeries (n := k) f h η r β i) hK hcard hValueNonneg_42 hbig hm finiteIndexInProof_34 v hvImpl Z
+    BijectiveChooseEqZeroOfLtTheory.zModLeMul_3 hreg (fun β i => c₀ • shiftedStepProfile (n := k) f h η r β i) hK hcard hValueNonneg_42 hbig hm finiteIndexInProof_34 v hvImpl Z
       (fun ν o => U₀ o ν) hZU evalFinrankIdentity topInProof_63 hoff S.toNNReal realInProof_91 hLamBound_3 hP
   choose! E' hZModConditionEqBy submoduleZMod_142 using hat
   have hc := aevalInProof_80 E' hZModConditionEqBy

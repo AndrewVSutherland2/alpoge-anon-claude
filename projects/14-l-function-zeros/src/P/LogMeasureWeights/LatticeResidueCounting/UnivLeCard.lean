@@ -7,7 +7,7 @@ public import P.GaloisPrimeEstimates.AlgebraicIntegerResidues.CardNeZero
 open MeasureTheory
 open scoped BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.DvdModIffTrueTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.DvdModIffTrueTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 private theorem singleEqAdd_4 {O : Type} [CommRing O] {D : Type} [Fintype D] [DecidableEq D]
@@ -270,4 +270,4 @@ theorem univLeCard_7 (T : w.IdealPrimesAlgebraMapAbsNormEqData ω Y ζ) (β : L 
     _ ≤ M * (c / m + m / N') := mul_le_mul_of_nonneg_left (by linarith) hM.le
     _ = (c / m + m / N') * M := by ring
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.DvdModIffTrueTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.DvdModIffTrueTheory

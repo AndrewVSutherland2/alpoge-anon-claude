@@ -155,7 +155,7 @@ theorem existsBasisRepr (s2 : SiegelModularVarieties.S2Impl) (P : memPts D.n) {c
   · have := b i u
     rwa [k, single_dotProduct, one_mul] at this
 
-theorem denProdPos : DifferentiableAtMatrixCondition D := zilberPinkConjectureEqToL specInProof_9 connectedComponentInSubsetMatrix logSym AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity
+theorem denProdPos : DifferentiableAtMatrixCondition D := hermitianDomain_axioms specInProof_9 connectedComponentInSubsetMatrix logSym AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity
   (HasStrictFDerivAtExpZeroMapExpTheory.valuationLtOne_13 continuousContinuous comapIdentityConnectedComponentIn (MatchScalarsInterMemTheory.fixedFieldMemIcc continuousContinuous comapIdentityConnectedComponentIn) AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity)
 section
 variable {x₀ E w : MatrixMvPolynomialCondition D.n ℝ} (M : DifferentiableAtMatrixCondition D) (m0 : x₀ ∈ D.X) (T : A.ConstVarSaturationData (matrixGtEval D x₀) x₀ E w)
@@ -218,7 +218,7 @@ theorem existsSubmoduleIdealIdentity (P : memPts D.n) {c : ℝ} (c0 : 0 < c) (�
   obtain ⟨p1, p2, -, primrecGtPair⟩ := T.evalIffAeval (M.existsFiniteDimensionalFinrank x₀ m0) rfl f5
   choose finrankIdentity_2 u u1 primrecGtUnpair using finrankIdentity_2
   have e := fun k => submoduleEqS_2 (finrankIdentity_2 k)
-  obtain ⟨m, N, k, c, a1, a2, a3⟩ := ContinuousSmulEventuallyMemNhdsIffTheory.coneImpl _ r (fun k => constantCoeffEqAdd (V k)) s (fun k => interior (O k)) (fun _ _ u _ v => finsuppAntidiagIffDegree u v)
+  obtain ⟨m, N, k, c, a1, a2, a3⟩ := ContinuousSmulEventuallyMemNhdsIffTheory.exists_flagAdaptedIntegerBasis _ r (fun k => constantCoeffEqAdd (V k)) s (fun k => interior (O k)) (fun _ _ u _ v => finsuppAntidiagIffDegree u v)
     (le_bot_iff.1 (submoduleIff_2.1 ((e 0).le.trans (v0.le.trans bot_le)))) fun i u =>
       ⟨(e _).ge (hs i u).1.1, fun n => (hs i u).2.1 ((e _).le n), interior_mem_nhds.2 (hs i u).2.2.1⟩
   refine ⟨{i | a (some i) < 0}, A.submoduleInProof_29 bs a 0, m, fun o => o.elim w fun j => u (k j + 1), fun j => isAdicCompleteIdeal (zeroLocusGt (N j)), A.addSubgroupToAffine (mvPolynomialIff D) (matrixGtEval D x₀) x₀ w 0,

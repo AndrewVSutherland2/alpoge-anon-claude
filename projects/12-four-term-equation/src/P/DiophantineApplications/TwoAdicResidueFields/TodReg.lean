@@ -1,8 +1,8 @@
-import P.DiophantineApplications.TwoAdicResidueFields.StatementEqProofType
+import P.DiophantineApplications.TwoAdicResidueFields.ValuationSubSelfLt
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D E : Derivation K F F} {u θ η : Fin 4 → F}
   {B : Set F} {T : (F → F) → (F → F) → Set F} {C : ValuationEvalCondition D B T} {m : Fin 4} {t : Γ}
@@ -110,7 +110,7 @@ theorem mvPolynomialEqAeval [IsAlgClosed K] {x : C.V} (a : SubringLamCondition u
   · exact ⟨1, h.vMembership_4 b m⟩
   obtain ⟨d⟩ := h.toSubfieldExplicitInequalities.differentiableOnGtFderiv x
   have k := aMemIntermediateField_2 _ d (h.tod 7) ((h.toSubfieldExplicitInequalities.subringGt_10 m).le (fun _ => germFilter (algebraMapMemV m u) 0 * adjugateEqDet E (algebraMapMemV m u) ^ 7) (pow_pos h.tendstoAtTop 7).ne' (h.tod 7)
-    (fun e => h.xMemMatrix e m (by simp [tendstoGtCoeff])) (fun _ _ _ _ _ => statement_eq_proof_type) (fun e c _ => by
+    (fun e => h.xMemMatrix e m (by simp [tendstoGtCoeff])) (fun _ _ _ _ _ => valuation_sub_self_lt) (fun e c _ => by
       have c' := h.toSubfieldExplicitInequalities.detNeAlgebraMap c
       rw [map_mul, c'.g0Impl h.ne, one_mul, map_pow, ← h.two e.1]
       exact pow_le_pow_left' (by simpa using (h.vMembership_4 c' m).subringInProof_22) 7)

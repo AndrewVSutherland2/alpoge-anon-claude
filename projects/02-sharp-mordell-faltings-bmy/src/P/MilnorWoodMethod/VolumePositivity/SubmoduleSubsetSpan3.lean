@@ -12,7 +12,7 @@ theorem submoduleSubsetSpan_4 : ModelConditionCondition_38 := by
   have hψ : V.ContinuousOnClosedBallCondition (V.α + (s * t) • B) :=
     Submodule.add_mem _ hSubmoduleIdentity_22 (Submodule.smul_mem _ _ hSubmoduleIdentity_46)
   have hβ : V.ContinuousOnClosedBallCondition (s • φ - V.α) := Submodule.sub_mem _ (Submodule.smul_mem _ _ hResidueField) hSubmoduleIdentity_22
-  have hNInProof_4 : V.EffectiveFormImpl (s • φ - V.α) := ⟨1, one_pos, h, by simpa using hh, listHeightLog⟩
+  have hNInProof_4 : V.IsEffective (s • φ - V.α) := ⟨1, one_pos, h, by simpa using hh, listHeightLog⟩
   have hmono := (comonInProof n X V (V.α + (s * t) • B) hV hψ).2.2.2.1 (s • φ - V.α) hβ hNInProof_4 1 zero_le_one
   have hsecImpl := (midInProof_2 n X V hV).2.2 B (hbasisInProof B hB) (s * t)
   have hTU : U.ContinuousOnClosedBallCondition (φ + t • B) :=

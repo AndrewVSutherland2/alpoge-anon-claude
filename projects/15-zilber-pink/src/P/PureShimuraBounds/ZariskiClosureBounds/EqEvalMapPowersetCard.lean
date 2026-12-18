@@ -97,7 +97,7 @@ theorem maxIdentity (h : subsemiringMvPolynomial n m.z f) : ∃ A, HeckeFrobeniu
     exact congrArg Subtype.val (Equiv.congr_fun y ⟨f, a⟩)
   · rw [Subgroup.relIndex, k, Subgroup.index_ker]
     exact (Subgroup.card_subgroup_dvd_card _).trans (by rw [Nat.card_perm, Nat.card_eq_fintype_card, Fintype.card_coe]; exact Nat.factorial_dvd_factorial d)
-theorem sumMemUniv_2 {σ τ : Type} [Fintype σ] [Fintype τ] (b : ContainsSpecialLinearImpl R) (s : Fintype.card σ ≤ R) (t : Fintype.card τ ≤ R) {a : σ → ℂ} {c : τ → ℂ}
+theorem sumMemUniv_2 {σ τ : Type} [Fintype σ] [Fintype τ] (b : IsLarge R) (s : Fintype.card σ ≤ R) (t : Fintype.card τ ≤ R) {a : σ → ℂ} {c : τ → ℂ}
     (h : ∀ x, SubmoduleMatrixCondition ℂ R a (c x)) (k : ℕ) : subsemiringMvPolynomial (A 18 R) a (∑ t ∈ Finset.univ.powersetCard k, ∏ x ∈ t, -c x) := by
   have : mulIdentity (sAImpl b) _ 0 := ⟨s⟩
   have : mulIdentity (sAImpl b) _ 0 := ⟨t⟩
@@ -145,7 +145,7 @@ theorem existsMvPolynomialAlgebraicNumbers (r : subsemiringMvPolynomial R m.z f)
     refine (gamEqF f).symm.trans ?_
     rw [map_sum, Polynomial.eval_eq_sum]; simp only [one_pow, mul_one, ← gamEqAeval, e]; rfl
   have D := (logDet.subringLinearMap (s := sAImpl b) (rangeGt_17 h (u := fun _ : Unit => f) (subgroupEquivEval (sAImpl b) _ 0) fun _ => r)).comp _
-    (fun w : (m.κ → ℂ) × ℂ => (w.1, fun _ => w.2)) _ (h' := .mk' (h' := .productSubmodules))
+    (fun w : (m.κ → ℂ) × ℂ => (w.1, fun _ => w.2)) _ (h' := .mk' (h' := .pi))
   obtain ⟨Q, s, t, v⟩ := rep (bAImpl b 27) (nBound_7 _ h.2.1) (aMembership_2 (sAImpl b) 27 (h := D)) (P := map (algebraMap AlgebraicNumbersImpl ℂ) _) (nBound_7 _ ((Finset.sup_mono (support_map_subset ..)).trans
     ((totalDegree_finset_sum ..).trans (Finset.sup_le fun j y => (homogeneousComponent_isHomogeneous j P).totalDegree_le.trans
       ((Polynomial.le_natDegree_of_mem_supp j y).trans (multiplicativeIff r)))))) fun w ⟨x, y⟩ => by

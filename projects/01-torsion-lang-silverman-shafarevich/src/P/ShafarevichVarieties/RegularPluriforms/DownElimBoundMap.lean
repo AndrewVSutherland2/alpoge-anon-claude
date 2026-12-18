@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.RegularPluriforms.TangentTangentSmoothHypersurfaces
-import P.ShafarevichVarieties.RegularPluriforms.ProveClosedDistanceConstraints
+import P.ShafarevichVarieties.RegularPluriforms.IsAlgebraicSubringClosureOfAdjoin
 import P.ShafarevichVarieties.RegularPluriforms.TransitionMap3
 set_option autoImplicit false
 

@@ -17,7 +17,7 @@ theorem uniformPoints_56 (integralIdentity : UniformPoints.C.ValuationSubringCon
   have hValuePos_27 : ∀ d, 0 < β d := fun d => (s0.ge.trans (boundedDegreeRename_2 d.zero_le) : 1 ≤ β d)
   rw [show ∏ d ∈ Finset.range (Fintype.card σ), b d = ∏ d ∈ Finset.range (Fintype.card σ + 1), β d by simp only [Finset.prod_range_succ', s0, s1, mul_one]]
   refine ⟨l, (le_or_gt l (2 * (32 * (Fintype.card σ + 3) ^ 3 * β (Fintype.card σ)))).elim (hofEqTop hValuePos_27) fun factorialBound => ?_, lw⟩
-  obtain ⟨ptsImage, tb, intermediateFieldInProof_7⟩ := coneImpl fg isHomogeneousIdentity.tb (aMemIntermediateField trivial)
+  obtain ⟨ptsImage, tb, intermediateFieldInProof_7⟩ := isTranscendenceBasis_ratFunc fg isHomogeneousIdentity.tb (aMemIntermediateField trivial)
   obtain ⟨E, submoduleZMod, -⟩ := (vEqZero k (RatFunc K) ptsImage (Option σ) _ tb).1
   obtain ⟨v1, J, J0Impl, g1, lo⟩ := integralIdentity k K (RatFunc K) σ z D RatFunc.X E isHomogeneousIdentity RatFunc.adjoin_X submoduleZMod μ l singleMembership lw
   have finrankEqSubmodule : ∀ c j, submoduleInProof_184 D μ (RatFunc.X : RatFunc K) c ^ (j + 1) ≤ submoduleInProof_184 D μ RatFunc.X ((j + 1) * c) := fun c j => by
@@ -25,7 +25,7 @@ theorem uniformPoints_56 (integralIdentity : UniformPoints.C.ValuationSubringCon
     | zero => rw [zero_add, pow_one, one_mul]
     | succ j h => rw [pow_succ, add_one_mul (j + 1)]; exact (mul_le_mul' h le_rfl).trans (v1 _ _).2
   have mvPowerSeriesConstantCoeff_5 : ∀ d, (0 : ℝ) < (4 * (32 * (Fintype.card σ + 3) ^ 3 * β d) * J : ℕ) := fun d => Nat.cast_pos.2 (by have := hValuePos_27 d; positivity)
-  refine countImpl hValuePos_27 J0Impl lo (chartAtEqFderiv k (RatFunc K) ptsImage intermediateFieldInProof_7 (Fintype.card σ + 1) (tb.cardinalMk_eq_trdeg.symm.trans (by simp)) (submoduleInProof_184 D μ RatFunc.X (2 * l * J))
+  refine le_two_pow_mul_prod_of_growth hValuePos_27 J0Impl lo (chartAtEqFderiv k (RatFunc K) ptsImage intermediateFieldInProof_7 (Fintype.card σ + 1) (tb.cardinalMk_eq_trdeg.symm.trans (by simp)) (submoduleInProof_184 D μ RatFunc.X (2 * l * J))
     (fun d => ((4 * (32 * (Fintype.card σ + 3) ^ 3 * β d) * J : ℕ) : ℝ)⁻¹) (v1 _ 0).1 (fun e => ?_) g1 (fun d => inv_pos.2 (mvPowerSeriesConstantCoeff_5 d))
     (fun d d' q => inv_anti₀ (mvPowerSeriesConstantCoeff_5 d) (Nat.cast_le.2 (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (boundedDegreeRename_2 q)))))) fun F d j N equivFinInProof tr lt j0Impl powBoundCastInjective => ?_)
   · have := lo 1 one_pos

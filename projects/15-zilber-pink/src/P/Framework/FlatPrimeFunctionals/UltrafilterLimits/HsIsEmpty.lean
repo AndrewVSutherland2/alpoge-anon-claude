@@ -12,9 +12,9 @@ namespace ArithmeticProofFramework.FlatRealization
 open HsNeIffTheory ArbitraryCatTheory
 variable {F : Flat} {I : Finset BinaryIndex} {E : Finset ℝ}
 
-theorem LocalImpl.move {x : PartitionPath BinaryIndex} (hx : LocalImpl I E x) {g : Equiv.Perm (SampleSpace BinaryIndex)}
+theorem IsStepFiltration.move {x : PartitionPath BinaryIndex} (hx : IsStepFiltration I E x) {g : Equiv.Perm (SampleSpace BinaryIndex)}
     (hg : Renaming g I) :
-    LocalImpl I E (x.move g) :=
+    IsStepFiltration I E (x.move g) :=
   localMove hx hg
 
 section aux
@@ -51,12 +51,12 @@ private theorem cardIdentity_80 [Nonempty ρ] (φ : GNonnegMonoGNonnegData (Move
 
 variable [DecidableEq ρ] [DecidableEq ρ'] (Φ : FlatVleftIntegralUltrafilterData F I E)
 
-private theorem FlatVleftIntegralUltrafilterData.valueEqZero_641 [IsEmpty ρ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (LocalImpl I E)) :
+private theorem FlatVleftIntegralUltrafilterData.valueEqZero_641 [IsEmpty ρ] {s : FilteredColumnSystem BinaryIndex ρ κ} (hs : s.IsAdmissible (IsStepFiltration I E)) :
     Φ.q s = 0 :=
   aEqB_28 (Φ.tendstoGtUltrafilter hs) tendsto_const_nhds (.of_forall fun _ => by simp [cardSSup])
 
 private theorem FlatVleftIntegralUltrafilterData.addIdentity_542 {s : FilteredColumnSystem BinaryIndex ρ κ} {s' : FilteredColumnSystem BinaryIndex ρ' κ'}
-    (hs : s.IsAdmissible (LocalImpl I E)) (hs' : s'.IsAdmissible (LocalImpl I E)) (h : IsEmpty ρ ∨ IsEmpty ρ') :
+    (hs : s.IsAdmissible (IsStepFiltration I E)) (hs' : s'.IsAdmissible (IsStepFiltration I E)) (h : IsEmpty ρ ∨ IsEmpty ρ') :
     Φ.q (s.directSum s') = Φ.q s + Φ.q s' := by
   have hss := isAdmissibleInProof_3 hs hs'
   rcases h with hρ | hρ
@@ -109,7 +109,7 @@ theorem hsLeOfTendstoOfTendsto : MatrixIsAdmissibleCondition_2 I E Φ.q := by
 
 theorem hsMove : EquivPermCondition_6 I E Φ.q := by
   intro ρ κ ρ' κ' _ _ _ _ _ _ s s' g hs hs' hg
-  have hm : (s.mapLabels (PartitionPath.move g)).IsAdmissible (LocalImpl I E) := ⟨fun i => (hs.1 i).move hg, hs.2⟩
+  have hm : (s.mapLabels (PartitionPath.move g)).IsAdmissible (IsStepFiltration I E) := ⟨fun i => (hs.1 i).move hg, hs.2⟩
   refine aEqB_28 (Φ.tendstoGtUltrafilter (isAdmissibleInProof_3 hm hs')) (Φ.tendstoGtUltrafilter (isAdmissibleInProof_3 hs hs')) ?_
   filter_upwards [valuePos_37 #I] with p hp
   refine isEmptyOrNonemptyEq rfl fun hn => moveIdentity_21 _ s s' hg ?_ hp.2

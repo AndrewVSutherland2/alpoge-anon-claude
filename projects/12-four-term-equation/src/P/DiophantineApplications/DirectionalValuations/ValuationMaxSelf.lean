@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 namespace charZeroCharZeroOfInjectiveAlgebra_28
 
@@ -436,7 +436,7 @@ theorem subLeMax_7 [CharZero F] {w : Valuation F Γ} {δ : F → F} {a : Fin 4 �
 
 theorem fullInProof_7 [CharZero F] {w : Valuation F Γ} {δ : F → F} {a : Fin 4 → F} {X : Γ}
     (hw : w 2 < 1) (hap : IsHomogeneousSubalgebraCondition 2 w δ) (aevalElim_16 : SubMatrixRelEqCases D a)
-    (h : FullImpl D w δ a X) : FullImpl D w δ (existsFrameFlat a) X := by
+    (h : FlatAt D w δ a X) : FlatAt D w δ (existsFrameFlat a) X := by
   obtain ⟨hZImpl, aMemB⟩ := h
   refine ⟨notNotInProof_3 hZImpl, ?_⟩
   rw [unfoldEqInProof_12 w aevalElim_16.eq, minMaxEq]

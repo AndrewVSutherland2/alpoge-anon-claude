@@ -2,7 +2,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition2
 import P.EffectiveVojtaInequality.HeightBounds.AddBoundInr
 
 noncomputable section
-namespace Arithmetic.PointsImpl.IterateZeroApplyLogHeightZeroTheory
+namespace Arithmetic.ExplicitTowerBounds.IterateZeroApplyLogHeightZeroTheory
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.HeightBounds Arithmetic.V.GrowthSteps Arithmetic.AllDegreesForm
 open Arithmetic.V.PairForm (NumberFieldFinitePlaceCondition_3 PairNumberFieldCondition UniformlyEncardCondition)
 
@@ -93,4 +93,4 @@ theorem exceptionalLeLogHeight_4 (hsum : NumberFieldFinitePlaceCondition_3) (hco
   rw [isPreconnectedInProof_12.1]
   exact sqrtBound_3 hd hh hR hm (hpf.trans hclosedInProof) hfsImpl (hC R hR2Impl)
 
-end Arithmetic.PointsImpl.IterateZeroApplyLogHeightZeroTheory
+end Arithmetic.ExplicitTowerBounds.IterateZeroApplyLogHeightZeroTheory

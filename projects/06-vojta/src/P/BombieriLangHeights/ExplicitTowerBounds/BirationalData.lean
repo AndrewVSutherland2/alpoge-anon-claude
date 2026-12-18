@@ -28,7 +28,7 @@ structure DomIntegralIdentityFinFaceData : Prop where
   langInProof_8 : SizeCalculus.PolynomialMvPolynomialCondition_5
   langInProof_7 : SizeCalculus.MvPolynomialPolynomialCondition_6
   arithmeticInProof : GrowthSteps.MonotoneConditionCondition
-  root : LangImpl.NumberFieldPolynomialCondition (GrowthSteps.arithmeticInProof 0)^[9]
+  root : PairHeightBounds.NumberFieldPolynomialCondition (GrowthSteps.arithmeticInProof 0)^[9]
   height : NumberFieldQuotOfSizeCondition (GrowthSteps.arithmeticInProof 0)^[9]
   sized : CharZeroIsTranscendenceBasis
   reg : CharZeroGermCondition
@@ -65,7 +65,7 @@ structure BirationalData : Prop where
   langInProof_16 : TowerFactorials.CharZeroGenCondition
   langInProof_18 : TowerFactorials.TowerFactorialSizeCondition
   factorialBetaReduce : TowerFactorials.ArithmeticAllDegreesFormCondition_37
-  rootSharpMordellConjecture_11 : TowerFactorials.AbcStatementCondition
+  rootSharpMordellConjecture_11 : TowerFactorials.TowerBoundsOfExplicitBounds
 
 theorem bGtPowLePowRight {a : ℕ} {G : ℕ → ℕ} (h : ∀ i, 0 < i → lamInProof a G^[i]) {i j : ℕ} (hi : 0 < i) (hij : 99 * i ≤ j) :
     MatrixTranslateIsSymmPhaseCases a G^[i] G^[j] := by

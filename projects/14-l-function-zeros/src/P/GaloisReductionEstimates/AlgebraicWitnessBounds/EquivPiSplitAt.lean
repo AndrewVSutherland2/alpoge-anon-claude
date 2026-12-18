@@ -4,7 +4,7 @@ public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocal
 @[expose] public section
 
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.PiSplitAtProdAssocTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.PiSplitAtProdAssocTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry
 
 theorem equivPiSplitAt {ν : Type} [Fintype ν] [DecidableEq ν] {Γ : ν → Type} [∀ γ, Fintype (Γ γ)]
@@ -17,4 +17,4 @@ theorem equivPiSplitAt {ν : Type} [Fintype ν] [DecidableEq ν] {Γ : ν → Ty
   have h := ExportDependsOnTheory.submoduleIndep hX e
   exact ExportDependsOnTheory.submoduleSubmoduleHA (E' := fun o => (e fun γ => X γ o).2) h
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.PiSplitAtProdAssocTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.PiSplitAtProdAssocTheory

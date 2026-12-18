@@ -8,7 +8,7 @@ open SiegelModularVarieties.SequenceOfBlowupsCondition (nonUnitalSubalgebra subm
 open MvPolynomial (eval)
 open SiegelModularVarieties.InrInlCondition
 open SiegelModularVarieties.SequenceOfBlowupsCondition (PderivGtCondition)
-open OptimalSubvarieties.ThetaGaloisOrbits.ExpLieCondition (tLeNatAbs LamTwoExpToSubmoduleData ArtinLSeriesCarrier_2)
+open OptimalSubvarieties.ThetaGaloisOrbits.ExpLieCondition (tLeNatAbs LamTwoExpToSubmoduleData ExistsBoundedNormalizerPoint)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
 
@@ -38,7 +38,7 @@ theorem powIdentity_852 {R : Type} [Zero R] {m n : ℕ} {P : R → Prop} {A B : 
   simp only [powIdentity_2, submatrix_apply]
   rcases finSumFinEquiv.symm a with a | a <;> rcases finSumFinEquiv.symm b with b | b
   exacts [hA a b, h0, h0, hB a b]
-theorem existsLamBaseVar (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (g r : ℕ) : ∃ c : ℕ, ∀ T ∈ detEqUniv g r, ∀ (lam B : ℝ)
+theorem existsLamBaseVar (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (g r : ℕ) : ∃ c : ℕ, ∀ T ∈ detEqUniv g r, ∀ (lam B : ℝ)
     (γ : submoduleAddSubmonoid (g + r)), baseVarInProof γ → 2 ≤ B → |lam + 1| ≤ B → up lam T ∈ pNeEval (g + r) → Bd B (grImpl (arithmeticActionImpl γ.1 T)) →
     Bd (B ^ c) (ofRealIdentity (arithmeticActionImpl γ.1 (up (lam + 1) T))) := by
   obtain ⟨c, H⟩ := existsLam_2 l1 maxLeMaxRightMap modelInProof g r

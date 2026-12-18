@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.CurveOrbitPoints.ScalarColumnImage
+import P.TranscendenceValuations.CurveOrbitPoints.MulVecEqSumSmulColumn
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 set_option linter.unusedSectionVars false

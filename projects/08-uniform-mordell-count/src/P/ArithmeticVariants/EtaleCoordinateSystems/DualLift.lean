@@ -260,7 +260,7 @@ theorem dualLiftInProof : DualConditionLiftCondition := by
     intro y
     have := congrArg (fun d : Derivation ℚ X.K K₁ => d y) h0
     simpa [sub_eq_zero] using this
-  let 𝒯 : TowerConstantsImpl X.K K₁ X.s :=
+  let 𝒯 : TranscendenceBasisDerivations X.K K₁ X.s :=
     { κ := X.κ, T := X.T, basis := X.basis, isAlgebraicAdjoin := hIsAlgebraicEqBy_2, D := D,
       vertical := fun a y hy => hDv a _ (hκ₁ y hy), dual := hDd }
   have hgen : ∀ e ≥ g, Exceptional (G' e) (X.z.val ∘ X.y) ∨ AlgOfSizeCondition e (algebraMap X.K K₁ ∘ X.y) z := by

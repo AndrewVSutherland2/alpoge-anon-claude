@@ -148,7 +148,7 @@ theorem injectiveAppIdentityEq_2 (g : Γ) {ι κ : Type} [Fintype ι] [Fintype �
   simp only [subInProof_33]
   exact a.map g _ _ ((SubalgebraLocCondition.castInProof_15 S).1 hS).1
 
-theorem comapSubmoduleIdentity_89 (g : Γ) {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι ℤ) {S : SubalgebraLocCondition.T'.Sub ι}
+theorem comapIdentity_89 (g : Γ) {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι ℤ) {S : SubalgebraLocCondition.T'.Sub ι}
     (hS : S ∈ SubalgebraLocCondition.T'.C ι) {B : SubalgebraLocCondition.T'.Sub κ} (hB : B ∈ SubalgebraLocCondition.T'.C κ) :
     SubalgebraLocCondition.subInProof_173 a g (S ⊓ B.comap t) = SubalgebraLocCondition.subInProof_173 a g S ⊓ (SubalgebraLocCondition.subInProof_173 a g B).comap t := by
   apply (SubalgebraLocCondition.J ι).injective
@@ -182,7 +182,7 @@ theorem relIdentity_107 (g : Γ) {κ : Type} [Fintype κ] {S S' : SubalgebraLocC
     have := congrArg (fun z => (f : ℝ≥0∞)⁻¹ * z) key
     simpa [← mul_assoc, ENNReal.inv_mul_cancel h0 htop] using this
 
-def arithmeticActionImpl : SubalgebraLocCondition.T'.Action Γ where
+def inducedAction : SubalgebraLocCondition.T'.Action Γ where
   app g := SubalgebraLocCondition.subInProof_173 a g
   mem := by
     intro g ι _ S hS
@@ -217,7 +217,7 @@ def arithmeticActionImpl : SubalgebraLocCondition.T'.Action Γ where
     exact SubalgebraLocCondition.injectiveAppIdentityEq_2 hT hε hu a g t hS
   inf_comap := by
     intro g ι κ _ _ t S hS B hB
-    exact SubalgebraLocCondition.comapSubmoduleIdentity_89 hT hε hu a g t hS hB
+    exact SubalgebraLocCondition.comapIdentity_89 hT hε hu a g t hS hB
   directSum := by
     intro g ι κ _ _ S hS B hB
     classical
@@ -225,7 +225,7 @@ def arithmeticActionImpl : SubalgebraLocCondition.T'.Action Γ where
       SubalgebraLocCondition.T'.map_mem_C _ S hS
     have h2 : B.map (Matrix.fromRows (0 : Matrix ι κ ℤ) (1 : Matrix κ κ ℤ)) ∈ SubalgebraLocCondition.T'.C (ι ⊕ κ) :=
       SubalgebraLocCondition.T'.map_mem_C _ B hB
-    rw [DepCondition.directSumSubmodulesEqMatrix, DepCondition.directSumSubmodulesEqMatrix, SubalgebraLocCondition.injectiveAppIdentityEq hT hε hu a g h1 h2, SubalgebraLocCondition.injectiveAppIdentityEq_2 hT hε hu a g _ hS,
+    rw [DepCondition.directSumEqMatrix, DepCondition.directSumEqMatrix, SubalgebraLocCondition.injectiveAppIdentityEq hT hε hu a g h1 h2, SubalgebraLocCondition.injectiveAppIdentityEq_2 hT hε hu a g _ hS,
       SubalgebraLocCondition.injectiveAppIdentityEq_2 hT hε hu a g _ hB]
   scale := by
     intro g r ι _ S hS
@@ -237,6 +237,6 @@ theorem appIdentity_47 {T : ClosedSubmoduleSystem} {ω : Module.Basis D ℤ O} {
     {ε : ℕ → O} (hε : IdealSpanCondition_2 P ε) {u : ∀ (κ : Type) [Fintype κ], T.Sub (κ × D)}
     (hu : SubCondition T ω ε u) {f : ℕ} (SubalgebraLocCondition : ClosedBasisSubAppData T ω u f) {Γ : Type} [Group Γ] (a : T.Action Γ) :
     ∃ a' : SubalgebraLocCondition.T'.Action Γ, ∀ (g : Γ) {κ : Type} [Fintype κ], ∀ S ∈ SubalgebraLocCondition.T'.C κ, SubalgebraLocCondition.J κ (a'.app g S) = a.app g (SubalgebraLocCondition.J κ S) :=
-  ⟨SubalgebraLocCondition.arithmeticActionImpl hT hε hu a, fun g _ _ _ hS => SubalgebraLocCondition.appIdentity_57 hT hε hu a g hS⟩
+  ⟨SubalgebraLocCondition.inducedAction hT hε hu a, fun g _ _ _ hS => SubalgebraLocCondition.appIdentity_57 hT hε hu a g hS⟩
 
 end ZeroFreeHalfPlane.Field

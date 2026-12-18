@@ -1,5 +1,5 @@
 module
-public import P.ArithmeticVariants.EffectiveNumberFieldBounds.LangCondition
+public import P.ArithmeticVariants.EffectiveNumberFieldBounds.RootHeightLeParamHeight
 public import P.ArithmeticVariants.EffectiveNumberFieldBounds.DerivationAdjoin
 public import P.ArithmeticVariants.EffectiveNumberFieldBounds.HeightBound
 public import P.ArithmeticVariants.EtaleCoordinateSystems.SupportCoeff

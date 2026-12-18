@@ -1,7 +1,7 @@
 import P.ArithmeticVariants.GrowthSteps.ArithmeticVariantsCondition4
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2
 open MvPolynomial NumberField AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps
 open Fintype (card)
 
@@ -175,4 +175,4 @@ theorem hquotAlgebraMap : ArithmeticVariantsCondition_9 := by
   · rw [← derivationEqEval_2]
     exact hqt
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2

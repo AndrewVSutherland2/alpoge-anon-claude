@@ -78,7 +78,7 @@ structure SizedSizedTransferSearchData : Prop where
   searchInProof : PrimrecFactorialCondition
   searchInProof_4 : MvPolynomialTotalDegreeCondition_9
   sized : SizedImpl
-  transfer : HeightTransferImpl
+  transfer : InvariantUnderEmbedding
   searchInProof_5 : CharZeroAbsoluteValueCondition_3
   searchInProof_6 : CharZeroValuationSubringCondition_20
   searchInProof_2 : SmoothHypersurfacesEffectiveForm

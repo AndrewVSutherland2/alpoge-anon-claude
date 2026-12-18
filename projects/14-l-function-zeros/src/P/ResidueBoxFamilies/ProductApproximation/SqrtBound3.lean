@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier.XleRpowZeroTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier.XleRpowZeroTheory
 
 theorem sqrtBound_14 {A A₁ h₁ CP x η aInProof_5 : ℝ} {n eq eA h₀ : ℕ} (frameInProof_4 : 4 ≤ A) (hA₁ : A₁ = 30 * A + 40)
     (hh₁ : A₁ ≤ h₁) (hAddBound_45 : 20 * A + 20 ≤ h₁) (scaleInProof_5 : 1 ≤ CP) (hPowLeX_3 : 10 ^ 4 ≤ x) (hValueNonneg_21 : 0 < η)
@@ -171,4 +171,4 @@ theorem sqrtBound_14 {A A₁ h₁ CP x η aInProof_5 : ℝ} {n eq eA h₀ : ℕ}
     have := key (-h₁) (by linarith); linarith
   exact ⟨colIdentityMemValuationSubring, by linarith only [hQ, ht1Impl], subIff _ hAevalGtElim hQ, by linarith only [hQ, hPowEqBy_766, ht0Impl]⟩
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier.XleRpowZeroTheory
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier.XleRpowZeroTheory

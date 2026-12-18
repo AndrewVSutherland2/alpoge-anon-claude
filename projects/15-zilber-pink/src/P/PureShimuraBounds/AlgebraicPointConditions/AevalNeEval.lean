@@ -66,7 +66,7 @@ theorem evalSubset (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCounta
   obtain ⟨⟨n, l, w⟩, -⟩ := a P p
   exact (Submodule.span_le (p := LinearMap.ker (aeval (θ y)).toLinearMap)).2 (fun Q q => u.2 Q ⟨⟨⟨n, l, q.1⟩, q.2.1⟩, q.2.2⟩)
     (dq B κ V θ K c k n P w fun x m => (e.le m).2 P p)
-theorem zMemK_2 (fl : ContainsSpecialLinearNcardCondition) (b : ContainsSpecialLinearImpl R) : ∃ K, FinitelyGeneratedOfDegree (A 1 R) K ∧ Countable K.toSubfield ∧ ∀ z, IsAlgebraicSubringCondition R z → z ∈ K := by
+theorem zMemK_2 (fl : ContainsSpecialLinearNcardCondition) (b : IsLarge R) : ∃ K, FinitelyGeneratedOfDegree (A 1 R) K ∧ Countable K.toSubfield ∧ ∀ z, IsAlgebraicSubringCondition R z → z ∈ K := by
   obtain ⟨-, -, ζ, ⟨P, p0, p1, -, p2⟩, i, e, -⟩ := fl R {z | IsAlgebraicSubringCondition R z} b fun _ => id
   have j : IsIntegral (IntermediateField.adjoin ℚ (range (Fin.elim0 : Fin 0 → ℂ))) ζ := i.tower_top
   refine ⟨_, ⟨0, Fin.elim0, IntermediateField.adjoin _ {ζ}, algebraicIndependent_empty_type,
@@ -87,7 +87,7 @@ theorem ackBound_9 (k x : ℕ) : iteratedTower k x ≤ ack 4 (x + k) := by
     rw [← add_assoc, show ack 4 (x + k + 1) = ack 3 (ack 4 (x + k)) from ack_succ_succ 3 _, ack_three, pow_add, iteratedTower]
     omega
 
-variable (b : ContainsSpecialLinearImpl R) (c : Fintype.card κ ≤ R) (c' : Fintype.card κ' ≤ R)
+variable (b : IsLarge R) (c : Fintype.card κ ≤ R) (c' : Fintype.card κ' ≤ R)
 include b c c'
 theorem mulIdentityCard_3 (g : ElimCardValuationSubringCondition R (MatrixCardCondition X θ θ')) : ElimCardValuationSubringCondition (A 9 R) (MatrixCardCondition X θ' θ) := by
   have : mulIdentity (sAImpl b) (Fintype.card κ) 0 := ⟨c⟩

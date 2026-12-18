@@ -33,7 +33,7 @@ def ConeCondition_2 : Prop := CharZeroValuationSubringCondition_33 fun _ _ _ _ _
 def ValuationFrameCondition {n : ℕ} {K R : Type} [Field K] [Field R] [Algebra K R] (O : ValuationSubring K) (V : ValuationSubring R)
     (D : Fin n → Derivation K R R) : Prop := ∃ ρ : R, ρ ≠ 0 ∧
   (∀ u : Fin n → R, (∀ i, u i ∈ V) → V.valuation (UniformBoundedness.ReductionModP.J.evalInProof D u) ≤ V.valuation ρ) ∧ ∀ m g, UniformBounds.TwoFamGenSymData D m (fun _ => 1) g →
-    V.valuation g ≤ V.valuation ρ ^ m → ∀ V' : ValuationSubring R, (∀ c ∈ O, algebraMap K R c ∈ V') → UniformBounds.RelativeInequalityAt D V' m g 1
+    V.valuation g ≤ V.valuation ρ ^ m → ∀ V' : ValuationSubring R, (∀ c ∈ O, algebraMap K R c ∈ V') → UniformBounds.BoundedByJacobianPow D V' m g 1
 
 def DerivationUniformBoundsCondition : Prop := CharZeroValuationSubringCondition_33 fun _ n K R _ _ _ O π J x => ∀ V (y : Fin n → R) (D : Fin n → Derivation K R R),
   ContinuousOnPtsCondition π J x V → UniformBounds.subringInProof_4 y D → ValuationFrameCondition O V D
@@ -68,7 +68,7 @@ structure RingsProductRootAdaptData : Prop extends CramerGeneratesSolutionsGloba
   hMap_50 : FieldRangeSubfieldCondition
   hMap_31 : FderivMvPolynomialCondition
   logInProof_28 : ArithmeticAbelianHeightsCondition_5
-  bounded : BoundedDegreeImpl
+  bounded : UniformBoundOfDerivGrowth
   projectiveVarieties_6 : CharZeroIntermediateFieldCondition_4
   hMap_70 : SubalgebraDerivationCondition_2
   matrixCondition_26 : MatrixCondition_18
@@ -83,7 +83,7 @@ structure RingsProductRootAdaptData : Prop extends CramerGeneratesSolutionsGloba
   glue : SmoothHypersurfaces.MaxCandidateOrderCondition
   smoothHypersurfaces_7 : SmoothHypersurfaces.CharZeroIntermediateFieldCondition_21
   bGt : W.ModelCondition
-  cut : W.CutOutInWeightImpl
+  cut : W.SaturationEqOfJacobian
   modelCondition_2 : W.IsDiscreteValuationRingSubmodule
   order : W.Order
   cutOutInWeight : W.CharZeroIdealCondition_4
@@ -134,7 +134,7 @@ structure TangentTangentSmoothHypersurfaces : Prop where
   hMap_204 : RingsProductRootAdaptData → ProjectiveVarietiesCondition_10 → CharZeroAlgebraicClosureCondition_2 → MvPolynomialAevalCondition_21 → CharZeroIsHomogeneousCondition_2 → MvPolynomialAevalCondition_22 → MvPolynomialAlgebraicClosure_3 → NumberFieldFinrankCondition_154
   hMap_182 : RingsProductRootAdaptData → NumberFieldFinrankCondition_133
   hMap_227 : RingsProductRootAdaptData → CharZeroIsHomogeneousCondition_2 → CharZeroInrBoundCondition → NumberFieldFinrankCondition_133 → NumberFieldFinrankCondition_166
-  szpiroConjectureSharpOverField : RingsProductRootAdaptData → NumberFieldFinrankCondition_154 → NumberFieldFinrankCondition_166 → BirationalCase.SzpiroImpl
+  szpiro : RingsProductRootAdaptData → NumberFieldFinrankCondition_154 → NumberFieldFinrankCondition_166 → BirationalCase.SzpiroImpl
   subgroupInProof_28 : RingsProductRootAdaptData → CharZeroIsHomogeneousCondition_2 → CharZeroInrBoundCondition → BirationalCase.SzpiroImpl → BirationalCase.NumberFieldHeightOneSpectrum
   summandInProof_2 : RingsProductRootAdaptData → CharZeroIsAlgClosureCondition_2
   dualInProof_9 : RingsProductRootAdaptData → ConeCondition_2
@@ -185,7 +185,7 @@ theorem hyperbolicGtAck (o : RingsProductRootAdaptData) (q : TangentTangentSmoot
   have hAdapt_19 := q.hMap_204 o hSummandIdentity_3 effectiveInProof_15 adaptInProof_2 hEffectiveIdentity_11 hSummandIdentity_2 hAdapt
   have hAdapt_15 := q.hMap_182 o
   have hAdapt_5 := q.hMap_227 o hEffectiveIdentity_11 hEffectiveIdentity_9 hAdapt_15
-  have argumentInProof_55 := q.szpiroConjectureSharpOverField o hAdapt_19 hAdapt_5
+  have argumentInProof_55 := q.szpiro o hAdapt_19 hAdapt_5
   have hSubgroupIdentity_16 := q.subgroupInProof_28 o hEffectiveIdentity_11 hEffectiveIdentity_9
   have hSummandIdentity := q.summandInProof_2 o
   have hDualIdentity_9 := q.dualInProof_9 o

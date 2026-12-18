@@ -21,7 +21,7 @@ theorem matrixIdentity_150 : intMatrixCast ℚ (fromCols r (1 : Matrix κ κ ℤ
 omit [Fintype ι] [Fintype κ] [DecidableEq κ] in
 theorem fromColsIdentity_4 : intMatrixCast ℚ (fromCols (1 : Matrix ι ι ℤ) (0 : Matrix ι κ ℤ)) = fromCols 1 0 := by
   ext i (j | j) <;> simp [Matrix.one_apply]
-theorem evalDistinctEqComapSubmodule (Γ : A.M.Sub ι) (S : A.M.Sub κ) :
+theorem evalDistinctEqComap (Γ : A.M.Sub ι) (S : A.M.Sub κ) :
     rationalImage (fromCols (1 : Matrix ι ι ℤ) (0 : Matrix ι κ ℤ))
           (restrictedKernel (fromCols r (1 : Matrix κ κ ℤ)) (directSumSubspace Γ S)) =
             Γ ⊓ S.comap (intMatrixCast ℚ r) ∧
@@ -30,7 +30,7 @@ theorem evalDistinctEqComapSubmodule (Γ : A.M.Sub ι) (S : A.M.Sub κ) :
   simp only [rationalImage, restrictedKernel, directSumSubspace, fromColsIdentity_4, matrixIdentity_150]
   refine ⟨SubmoduleSystem.Sub.ext fun y => ?_, bot_unique fun x hx => ?_⟩
   · simp only [SubmoduleSystem.Sub.specIffTop, SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction,
-      SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.subEqBot_3, Submodule.mem_bot, arithmeticActionIdentity_6, arithmeticActionEqEval, arithmeticActionEqZero,
+      SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.subEqBot_3, Submodule.mem_bot, arithmeticActionIdentity_6, arithmeticActionEqEval, arithmeticActionEqZero,
       add_zero]
     constructor
     · rintro ⟨x, ⟨⟨h₁, h₂⟩, h₃⟩, rfl⟩
@@ -46,7 +46,7 @@ theorem evalDistinctEqComapSubmodule (Γ : A.M.Sub ι) (S : A.M.Sub κ) :
 theorem evalDistinctEqTop_2
     (h : FiniteMassSubmoduleSystem.rank Γ + FiniteMassSubmoduleSystem.rank S = FiniteMassSubmoduleSystem.rank (Γ ⊓ S.comap (intMatrixCast ℚ r)) + Fintype.card κ) :
     rationalImage (fromCols r (1 : Matrix κ κ ℤ)) (directSumSubspace Γ S) = ⊤ := by
-  obtain ⟨h₁, h₂⟩ := evalDistinctEqComapSubmodule r Γ S
+  obtain ⟨h₁, h₂⟩ := evalDistinctEqComap r Γ S
   have e₁ : FiniteMassSubmoduleSystem.rank (directSumSubspace Γ S) = FiniteMassSubmoduleSystem.rank (rationalImage (fromCols r (1 : Matrix κ κ ℤ)) (directSumSubspace Γ S)) +
       FiniteMassSubmoduleSystem.rank (restrictedKernel (fromCols r (1 : Matrix κ κ ℤ)) (directSumSubspace Γ S)) := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker _ _
   have e₂ := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (intMatrixCast ℚ (fromCols (1 : Matrix ι ι ℤ) (0 : Matrix ι κ ℤ)))
@@ -55,7 +55,7 @@ theorem evalDistinctEqTop_2
   refine FiniteMassSubmoduleSystem.aEqB_4 le_top ?_
   rw [FiniteMassSubmoduleSystem.rank_top_eq_card_mul_mass, A.mass, mul_one]
   linarith [FiniteMassSubmoduleSystem.rank_directSum Γ S]
-theorem logLeComapSubmodule_2 (ν : CharZeroInjectiveCondition A) (hΓ : A.IsStepGenerated Γ) (hS : A.IsStepGenerated S)
+theorem logLeComap_2 (ν : CharZeroInjectiveCondition A) (hΓ : A.IsStepGenerated Γ) (hS : A.IsStepGenerated S)
     (top : rationalImage (fromCols r (1 : Matrix κ κ ℤ)) (directSumSubspace Γ S) = ⊤) (s : Finset Nat.Primes)
     (hs : Disjoint s ν.supp)
     {q : ℚ} (hq : 0 < q) :
@@ -65,14 +65,14 @@ theorem logLeComapSubmodule_2 (ν : CharZeroInjectiveCondition A) (hΓ : A.IsSte
         lamBinEntropy (Fintype.card ι + Fintype.card κ) ≤ d.degSupp ν (Γ ⊓ S.comap (intMatrixCast ℚ r)) := by
   have hX := submoduleSystemDirectSumSubmodules hΓ hS
   have hK := subSubmoduleSystem (fromCols r (1 : Matrix κ κ ℤ)) hX
-  obtain ⟨h₁, h₂⟩ := evalDistinctEqComapSubmodule r Γ S
+  obtain ⟨h₁, h₂⟩ := evalDistinctEqComap r Γ S
   have a := d.evalDistinctLeIntegralIdentity ν (fromCols r (1 : Matrix κ κ ℤ)) hX s hs
   have b := d.evalDistinctLeIntegralIdentity ν (fromCols (1 : Matrix ι ι ℤ) (0 : Matrix ι κ ℤ)) hK ∅
     (Finset.disjoint_empty_left _)
   rw [← d.integralIdentityIdentity_4 hX, matrixIdentity_150, top, d.subEqZero_11, d.addIdentity_140 ν hΓ hS] at a
   rw [← d.integralIdentityIdentity_4 hK, fromColsIdentity_4, h₁, h₂, d.subEqZero_9, Finset.sum_empty] at b
   have c := d.matrixIdentity_171 hΓ hS (intMatrixCast ℚ r) 1 hq.ne'
-  have e := d.matrixLeCard (submoduleSystemInf hX (comapSubmoduleSub (fromCols (intMatrixCast ℚ r) (q • 1)) subInProof_21))
+  have e := d.matrixLeCard (submoduleSystemInf hX (comapSub (fromCols (intMatrixCast ℚ r) (q • 1)) subInProof_21))
   rw [SubmoduleSystem.Sub.matrixEqS, abs_of_pos (Rat.cast_pos.2 hq)] at c
   simp only [restrictedKernel, matrixIdentity_150] at a b
   linarith

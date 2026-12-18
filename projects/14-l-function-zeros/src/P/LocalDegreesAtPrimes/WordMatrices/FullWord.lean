@@ -35,7 +35,7 @@ theorem MatrixFilterCondition.integralIdentityGt_2 (h : MatrixFilterCondition a 
   filter_upwards [hS, full, h.submoduleMembership_2 full, hg ε hε, (submoduleAddSubmonoid.cardGt_14 X X').logBound_25 (div_pos hε three_pos)]
     with J hS hJ' hJImpl hgJ hmgImpl
   have := d.optionEquivLeftEqZero (X.word J) (X'.word J) (Real.exp_pos _) hgJ
-    (comapSubmoduleIff_3.2 fun x hx => (hS x hx).1)
+    (comapIff_3.2 fun x hx => (hS x hx).1)
     (fun x hx => by simp [arithmeticActionIdentity_8, arithmeticActionIdentity, (hS x hx).2]) (hJ'.trans hJImpl.symm)
   rw [hJImpl, subEqCard, Real.log_exp] at this
   simp only [integralIdentity, Fintype.card_sum] at *

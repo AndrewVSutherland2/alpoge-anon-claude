@@ -117,9 +117,9 @@ theorem closedShape : ArithmeticCondition_290 := by
       exact Submodule.subset_span (.inl ⟨_, (h2.apply i).le, rfl⟩)
     · refine Fin.lastCases (fun _ => by simp [reprIdentity_28 he, up]) (fun j hj => ?_) j
       simp [reprEqAlgebraMap he, h1 i j (Fin.castSucc_lt_castSucc_iff.1 hj)]
-  have back : ∀ N u', GeneralPositionImpl (N - D) V u' → GeneralPositionImpl N V (u' * u) := fun N u' h => by
+  have back : ∀ N u', IsLocalEquation (N - D) V u' → IsLocalEquation N V (u' * u) := fun N u' h => by
     simpa using ((g2 _ _ h).2.2.2 _ _ hu).1
-  have low : ∀ (i : Fin (r + 1)) u', GeneralPositionImpl (M i.castSucc - D) V u' → algebraMap Ω K (m b i i) / u' ∈ V := fun i u' h => by
+  have low : ∀ (i : Fin (r + 1)) u', IsLocalEquation (M i.castSucc - D) V u' → algebraMap Ω K (m b i i) / u' ∈ V := fun i u' h => by
     have := hM.2 V ho _ _ _ (back _ _ h) (hCastSuccIdentity_6 i)
     rwa [mul_comm u', mul_div_mul_left _ _ u0] at this
   refine ⟨fun u' => ?_, fun i u' => ⟨low i u', fun h => ?_⟩, fun a ha ha' i => ?_⟩

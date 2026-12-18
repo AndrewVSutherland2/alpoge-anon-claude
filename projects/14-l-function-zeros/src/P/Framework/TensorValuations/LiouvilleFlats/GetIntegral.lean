@@ -26,7 +26,7 @@ theorem integralBound_3 (F : Flat) (hF : F ∈ flatInProof_8) (L : List (Labelle
         (∀ G ∈ flatInProof_8, (∀ l ∈ L, G.val l ≤ F.val l + δ) → v ≤ G.val x) →
         ∃ (w : ℕ) (Y : Λ → Type) (_ : ∀ p, Fintype (Y p)) (b : (∀ p, Y p) → ℚ), 2 ≤ w ∧
           Integral b ∧
-          MemExpCondition MemConstMaxMaxData.memUniv (push e (cutAndInteriorCoordinates (Fin w))) (tensorKroneckerProduct (tensorPower ϱ (push (π ∘ x.y) x.T)) b) ∧
+          MemExpCondition MemConstMaxMaxData.memUniv (push e (cellIndicator (Fin w))) (tensorKroneckerProduct (tensorPower ϱ (push (π ∘ x.y) x.T)) b) ∧
           ∑ p, Real.log (Fintype.card (Y p)) ≤ B * N ∧
           (∀ z, |(b z : ℝ)| ≤ Real.exp (B * N)) ∧
           Real.log w ≤ B * N ∧ F.val (labelledTensor b pos) ≤ 32 * Real.log w - ϱ * (v - κ * N) := by

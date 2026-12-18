@@ -146,16 +146,16 @@ theorem existsSubgroupZModSubalgebra (derivationCondition_2 : E.DerivationCondit
   have i : τ * τ' = 1 := aEqB_6 mvPolynomialIsHomogeneous h3 fun M _ => normIff_2.2 fun q' => normEqZeroSubEqZero (by
     by_cases c : q' = q
     exacts [c ▸ (t.mul t').1.trans z.exp_mul_exp_neg_self, (t.mul t').2 q' c]) (norm_nonneg _)
-  obtain ⟨B, constantZeroImpl, hB⟩ := (Set.finite_range fun x : Fin D.n × Fin D.n => τ' x.1 x.2 q).isBounded.exists_pos_norm_le
+  obtain ⟨B, argumentInProof_141, hB⟩ := (Set.finite_range fun x : Fin D.n × Fin D.n => τ' x.1 x.2 q).isBounded.exists_pos_norm_le
   refine ⟨τ, subgroupZModMembership_3 h3 i fun M m => ?_, t⟩
   obtain ⟨M', m', c', -, n'⟩ := zMemRange q.1.2 m
   have o := valuePos_20 q (Nat.mul_pos m q.1.2.pos)
-  obtain ⟨α, ⟨a1, ⟨j, a2, a3, A, A', a4Impl, ackBound_2⟩, ackBound_3⟩, a7⟩ := derivationCondition_2 D q.1.1 M' Z notBallCountable m' c' z _ (div_pos o constantZeroImpl)
+  obtain ⟨α, ⟨a1, ⟨j, a2, a3, A, A', a4Impl, ackBound_2⟩, ackBound_3⟩, a7⟩ := derivationCondition_2 D q.1.1 M' Z notBallCountable m' c' z _ (div_pos o argumentInProof_141)
   have k := addIff_2.2 ⟨a2, mul_nonsing_inv _ a3.isUnit, a1, fderivIdentityMulNonsingInv_2 a1 a3, ⟨A, a4Impl⟩, A', ackBound_2⟩
   have s : PosLinMonLinData q ‖((M * q.1.1 : ℕ) : ℚ_[q.1.1])‖ (τ' * matrixInProof_10 p α - 1) := by
-    rw [← mul_div_cancel₀ ‖_‖ constantZeroImpl.ne', ← mul_eq_one_comm.1 i, ← mul_sub]
+    rw [← mul_div_cancel₀ ‖_‖ argumentInProof_141.ne', ← mul_eq_one_comm.1 i, ← mul_sub]
     rw [← t.1] at a7
-    exact PosLinMonLinData.mul (fun i j => hB _ ⟨(i, j), rfl⟩) (fun i j => (a7 i j).le) constantZeroImpl.le (div_pos o constantZeroImpl).le
+    exact PosLinMonLinData.mul (fun i j => hB _ ⟨(i, j), rfl⟩) (fun i j => (a7 i j).le) argumentInProof_141.le (div_pos o argumentInProof_141).le
   refine ⟨_, α, isRelPrimeBind mvPolynomialIsHomogeneous q j, k, normIff_2.2 fun q' => ?_, fun q' => ?_⟩ <;> by_cases c : q' = q
   · exact c ▸ s.mono (oneDivisibility q (dvd_mul_right _ _))
   · have := (normEqZeroSubEqZero (t'.2 q' c) (norm_nonneg _)).coeffMemW (b := matrixInProof_10 p α) (b' := matrixInProof_10 p 1) (fun i j => (matrixInProof_124 q.1.2 ackBound_3 i j ⟨q'.1, fun e =>

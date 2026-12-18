@@ -12,7 +12,7 @@ import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.IsRatExt
 import P.RationalPointApproximation.PlaceApproximation.IsRatExt
 import P.GaloisPrimeEstimates.ParameterInequalities.NumberFieldIdentity
 import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.AppRangeCondition
-import P.GaloisPrimeEstimates.ProjectiveLineWindows.TowerConstants
+import P.GaloisPrimeEstimates.ProjectiveLineWindows.DigitLevelRules
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 import P.GaloisPrimeEstimates.ParameterInequalities.EvalGtNcardConditionMono
 import P.Framework.GaussianModels.StepRankIntegrals.BotLtStep
@@ -26,7 +26,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -384,4 +384,4 @@ theorem quantitativeInProof_15 (w : PairMemDomUpperData L) {ω : TotalDegreeRegu
   rw [dist_comm]
   linarith only [hfin, he₁, he0]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

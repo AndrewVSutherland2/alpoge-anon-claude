@@ -10,9 +10,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl
+namespace ArtinLSeries.ProductFamilyEstimates
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData
 
 theorem artinLSeriesCutOutInWeight_9 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {m : ℕ} {k₀ k₁ : ℤ} {lo U U' zc : ℝ} (hAddGt : U' ≤ U)
     (hS : NumberFieldFinrankCondition_9 w sc h η m k₀ k₁ lo U zc) : NumberFieldFinrankCondition_9 w sc h η m k₀ k₁ lo U' zc := by
@@ -97,4 +97,4 @@ theorem cardBound_159 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperD
   rw [e1, e2] at key
   exact key
 
-end ArtinLSeries.CutOutInWeightImpl
+end ArtinLSeries.ProductFamilyEstimates

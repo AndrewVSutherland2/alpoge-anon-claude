@@ -39,7 +39,7 @@ theorem tBound {y : MatrixMvPolynomialCondition n ℂ} {t ρ} (h : InlCondition 
   refine (norm_sum_le _ _).trans (smImpl _ _ (by positivity) fun i => ?_)
   rw [Matrix.smul_apply, norm_smul, r, map_apply, Complex.norm_intCast]
   exact mul_le_mul_of_nonneg_left (by exact_mod_cast s.2 i k j) tendstoGtAtTop
-theorem toFinsetCoeffs (b : ContainsSpecialLinearImpl R) {Ψ : MvPolynomial (Option (Fin l)) (MvPolynomial (Fin n) ℤ)} (ex : ∀ y : MatrixMvPolynomialCondition n ℂ, ∃ t, InlCondition H y t)
+theorem toFinsetCoeffs (b : IsLarge R) {Ψ : MvPolynomial (Option (Fin l)) (MvPolynomial (Fin n) ℤ)} (ex : ∀ y : MatrixMvPolynomialCondition n ℂ, ∃ t, InlCondition H y t)
     (key : ∀ (y : MatrixMvPolynomialCondition n ℂ) t, InlCondition H y t → MvPolynomial.map (eval₂Hom (Int.castRingHom ℂ) y) Ψ = polynomialMvPolynomial_6 (σ.tailIdentitySubalgebraEnd (Λ := ⊤)).toFinset t) :
     ∀ Q ∈ Ψ.coeffs, Q.totalDegree ≤ submoduleInProof_12 R 3 ∧ ∀ m, |Q.coeff m| ≤ submoduleInProof_12 R 3 := fun Q u => by
   obtain ⟨m, -, rfl⟩ := mem_coeffs_iff.1 u

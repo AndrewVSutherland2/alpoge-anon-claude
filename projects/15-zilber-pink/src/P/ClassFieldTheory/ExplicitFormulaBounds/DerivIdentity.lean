@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace TendstoIioCondition
 
@@ -59,4 +59,4 @@ theorem derivIdentity_7 (F g : ℂ → ℂ) (hF : Differentiable ℂ F) (hg : Di
 
 end TendstoIioCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

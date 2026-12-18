@@ -9,7 +9,7 @@ open scoped NNReal Classical Pointwise MonomialOrder
 
 variable (L Ω : Type) {K F : Type} [Field L] [Field Ω] [Field K] [Field F] [Algebra L Ω] [Algebra Ω K]
 
-def logHeightLeFinrank_2 (D : IsPrimeTrdegCondition K) (V : ValuationSubring K) : V.ValueGroup := V.valuation (Classical.epsilon (GeneralPositionImpl D V))
+def logHeightLeFinrank_2 (D : IsPrimeTrdegCondition K) (V : ValuationSubring K) : V.ValueGroup := V.valuation (Classical.epsilon (IsLocalEquation D V))
 
 def ReadCondition (D D' : IsPrimeTrdegCondition K) : Prop := ∀ V, Over L Ω V → logHeightLeFinrank_2 D V = logHeightLeFinrank_2 D' V
 
@@ -101,7 +101,7 @@ def IsLocalRingIdealCondition {ι : Type} [LinearOrder ι] (Λ : ValuationSubrin
 
 variable (L Ω F) in
 structure CharZeroInjectiveCondition [Module F Y] {ι : Type} (Λ : IsPrimeTrdegCondition K → ValuationSubring K → Set Y) (N : ι → IsPrimeTrdegCondition K) : Prop where
-  statement_eq_proof_type : ∀ D D', ReadCondition L Ω D D' → ∀ V, Over L Ω V → Λ D V = Λ D' V
+  congr : ∀ D D', ReadCondition L Ω D D' → ∀ V, Over L Ω V → Λ D V = Λ D' V
   down : ∀ D (u : F) V φ, φ ∈ Λ (D + isAlgClosedIsLocalRing K {1, u}) V → u • φ ∈ Λ (D + isAlgClosedIsLocalRing K {1, u}) V → φ ∈ Λ D V
   up : ∀ D (u : F) V, ∀ φ ∈ Λ D V, ∀ ψ ∈ Λ D V, φ + u • ψ ∈ Λ (D + isAlgClosedIsLocalRing K {1, u}) V
   submoduleIdentity : ∃ (_ : LinearOrder ι) (p : ι → Y →ₗ[Ω] F), ∀ D, IsLocalRingIdealCondition L (Λ D) p fun i => N i + D
@@ -124,7 +124,7 @@ variable (Ω) in
 def natDegreeBound (S : Finset F) : EqnLocallyOpensToBaseData Ω F := aMemB Ω fun s : S => (s : F)
 
 variable (L) in
-def CutOutInWeightImpl (S : Finset F) (a : F) (Z : Finset (PlaceImpl Ω F)) : Prop := a ≠ 0 ∧
+def IsReducedZeroDivisor (S : Finset F) (a : F) (Z : Finset (PlaceImpl Ω F)) : Prop := a ≠ 0 ∧
   (∃ l : S → L, a = ∑ s : S, coeffEqSupport Ω (l s) * (s : F)) ∧ evalLePow Ω a + natDegreeBound Ω S = ∑ P ∈ Z, Finsupp.single P 1
 
 variable (Ω) in

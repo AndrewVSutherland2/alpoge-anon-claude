@@ -13,7 +13,7 @@ open RadialMetricAction
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n j : ℕ} (hj : j < n)
 include hj
 
-theorem high {lam η : ℝ} {T : TowerConstantsImpl W n lam η} {yh : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hy : Eqv yh)
+theorem high {lam η : ℝ} {T : DigitLevelRules W n lam η} {yh : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hy : Eqv yh)
     {c : ℝ≥0} (hc : lam ≤ c)
     {δ₁ δ₂ D ν : ℝ} (up : DistSubmoduleCondition δ₁ yh fun E => lam.toNNReal • entropyFiltration W E)
     (mapsToIdentity : ∀ E E', IsUniformLocal (pairVariables E E') →
@@ -92,7 +92,7 @@ theorem high {lam η : ℝ} {T : TowerConstantsImpl W n lam η} {yh : (MixedSamp
     (show _ ≤ δ₁ by rw [R1Impl _ hComapEqHB arithmeticConstantTuple, ← R2Impl _ hComapEqHB sBImpl]; exact (distBound_17 _ _ _).trans lieInProof_16)).trans
       (by linarith))
 
-variable {s : Sc} {C₀ : ℕ} (h : PowBoundAddBoundLamSqLeData s n C₀ p) {T : TowerConstantsImpl W n s.lam s.subringMembership} {q : ℕ} [NeZero q] {δ : ℝ}
+variable {s : Sc} {C₀ : ℕ} (h : PowBoundAddBoundLamSqLeData s n C₀ p) {T : DigitLevelRules W n s.lam s.subringMembership} {q : ℕ} [NeZero q] {δ : ℝ}
   {yo : (MixedSampleSpace → ZMod q) → W.M.F} (hS : submoduleInProof_7 T j δ yo) {ρ : ℝ≥0}
 include h hS
 

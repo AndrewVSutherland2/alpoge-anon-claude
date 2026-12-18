@@ -89,7 +89,7 @@ theorem indepIffValuationIdentity : IsUniformLocal L.R := by
     { toFun := fun t => t.2.2.1, map_zero' := rfl, map_add' := fun _ _ => rfl }
   exact L.valuationIdentity_2.comp (cardEqFintypeCardCardSubtype f fun x => ⟨(0, 0, x, 0), rfl⟩)
 
-theorem powLeExp_14 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} {t : TowerConstantsImpl g Lp} {G₀ e₀ ε₀ : ℝ}
+theorem powLeExp_14 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} {t : AntitoneWindowProfile g Lp} {G₀ e₀ ε₀ : ℝ}
     (hF : L.SignIdentityWittVectorCondition c sc g t G₀ e₀ ε₀) {e : ℕ} (he : e ≤ (L.n + 2) * (2 * L.b * L.n + L.b + L.b₀ + L.b₁)) :
     (((L.q₀ : ℕ) ^ e : ℕ) : ℝ) ≤ Real.exp sc.T := by
   have hq : (0 : ℝ) < (L.q₀ : ℕ) := by exact_mod_cast L.q₀.2.pos
@@ -234,7 +234,7 @@ theorem submoduleIdentity_35 (c : ℤ) {k : ℕ} (hk : k < L.n) : L.submoduleInP
   unfold submoduleInProof_97
   simp [show ¬ (L.n < k) by omega]
 
-theorem powBoundInProof_336 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} {t : TowerConstantsImpl g Lp} {G₀ e₀ ε₀ : ℝ}
+theorem powBoundInProof_336 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} {t : AntitoneWindowProfile g Lp} {G₀ e₀ ε₀ : ℝ}
     (hF : L.SignIdentityWittVectorCondition c sc g t G₀ e₀ ε₀) {e e' : ℕ} (h : e + L.b ≤ e') :
     (((L.q₀ : ℕ) ^ e : ℕ) : ℝ) * sc.T ^ c ≤ (((L.q₀ : ℕ) ^ e' : ℕ) : ℝ) := by
   calc (((L.q₀ : ℕ) ^ e : ℕ) : ℝ) * sc.T ^ c ≤ (((L.q₀ : ℕ) ^ e : ℕ) : ℝ) * (L.u : ℝ) :=
@@ -242,7 +242,7 @@ theorem powBoundInProof_336 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g :
     _ = (((L.q₀ : ℕ) ^ (e + L.b) : ℕ) : ℝ) := by simp [u, pow_add]
     _ ≤ _ := by exact_mod_cast Nat.pow_le_pow_right L.q₀.2.pos h
 
-theorem powLeExp_12 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} {t : TowerConstantsImpl g Lp} {G₀ e₀ ε₀ : ℝ}
+theorem powLeExp_12 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} {t : AntitoneWindowProfile g Lp} {G₀ e₀ ε₀ : ℝ}
     (hF : L.SignIdentityWittVectorCondition c sc g t G₀ e₀ ε₀) {e : ℕ} (h1 : L.b₁ ≤ e) (h2 : e ≤ 2 * L.b * L.n + L.b + L.b₀) :
     sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ (((L.q₀ : ℕ) ^ e : ℕ) : ℝ) ∧
       (((L.q₀ : ℕ) ^ e : ℕ) : ℝ) ≤ Real.exp sc.T := by
@@ -250,7 +250,7 @@ theorem powLeExp_12 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : Tendsto
   push_cast
   exact pow_le_pow_right₀ (by exact_mod_cast L.q₀.2.one_lt.le) h1
 
-theorem powBoundInProof_358 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} {t : TowerConstantsImpl g Lp} {G₀ e₀ ε₀ : ℝ}
+theorem powBoundInProof_358 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {Lp : ℕ} {t : AntitoneWindowProfile g Lp} {G₀ e₀ ε₀ : ℝ}
     (hF : L.SignIdentityWittVectorCondition c sc g t G₀ e₀ ε₀) {P : Nat.Primes} (hP : P ∈ sc.ω.S) :
     2 * ((L.n : ℝ) + 1) * (((P : ℕ) ^ sc.n : ℕ) : ℝ) / L.B₀ + 2 * (((P : ℕ) ^ sc.n : ℕ) : ℝ) /
       ((L.q₀ : ℕ) : ℝ) ^ L.b₁ + ((L.n : ℝ) + 1) / L.u ≤ sc.τ / 4 := by

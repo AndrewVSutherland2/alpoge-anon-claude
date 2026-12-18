@@ -6,10 +6,10 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.S
 open SiegelModularVarieties OptimalSubvarieties OptimalSubvarieties.hFMembershipIdentity
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le)
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower
 
-theorem mulBoundInProof_14 {g R : ℕ} (hR : ContainsSpecialLinearImpl R) (h : g ≤ R) : SiegelModularVarieties.N.polynomialIdentity g ≤ E 1 R := by
+theorem mulBoundInProof_14 {g R : ℕ} (hR : IsLarge R) (h : g ≤ R) : SiegelModularVarieties.N.polynomialIdentity g ≤ E 1 R := by
   have a : Le 0 R g := .subInProof_2 h
   have n : ∀ a, a ≤ 9 → Le 0 R a := fun a h => .mvPolynomialOfNat (by omega)
   have n1 := n 1 (by omega)
@@ -18,7 +18,7 @@ theorem mulBoundInProof_14 {g R : ℕ} (hR : ContainsSpecialLinearImpl R) (h : g
     (ad (evalIdentity_4 (ad n2Impl (evalGtIdentity (evalGtIdentity n2Impl (evalIdentity_4 a n2Impl)) (evalIdentity_4 n2Impl a))) a) n1))).mono (by norm_num))
 
 theorem containsSpecialLinearMono_2 (finrankIdentity_2 : SiegelModularVarieties.N.ArithmeticActionPolynomialIdentity) (h : ContainsSpecialLinearLieCondition) : SubringSpecCondition_2 := fun g M lv r R finiteTypeEqSpec => by
-  have hR : ContainsSpecialLinearImpl R := (lv.arithmeticAllDegreesForm_3.E 95).mono finiteTypeEqSpec.1
+  have hR : IsLarge R := (lv.arithmeticAllDegreesForm_3.E 95).mono finiteTypeEqSpec.1
   have hg : g ≤ R := (Nat.le_add_right _ _).trans finiteTypeEqSpec.2
   obtain ⟨e, e1, e2⟩ := h g r (1 / SiegelModularVarieties.N.polynomialIdentity g) (by unfold SiegelModularVarieties.N.polynomialIdentity; positivity) (E 1 R) (hR.E 1) (SiegelOptimalBounds.cardLeMinpoly 1 hg)
     (SiegelOptimalBounds.cardLeMinpoly 1 ((Nat.le_add_left _ _).trans finiteTypeEqSpec.2)) (by rw [one_div, inv_inv]; exact Nat.cast_le.2 (mulBoundInProof_14 hR hg))

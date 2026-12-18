@@ -2,7 +2,7 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.IsHomogeneousHomogeneou
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl.CardToMultisetToFinsuppTheory
+namespace DynamicalSmallPoints.PreimageHeightDrop.CardToMultisetToFinsuppTheory
 open MvPolynomial Module ValuationHeightToolkit ProjectiveDynamics
 noncomputable section
 
@@ -118,4 +118,4 @@ theorem cardBound_124 (hN : 1 ≤ N) {n b : ℕ} (hb : b + 2 ≤ n) :
   exact addBound_680 _ _ (by omega) (by omega) M
 
 end
-end DynamicalSmallPoints.ContainsSpecialLinearImpl.CardToMultisetToFinsuppTheory
+end DynamicalSmallPoints.PreimageHeightDrop.CardToMultisetToFinsuppTheory

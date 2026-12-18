@@ -2,9 +2,9 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -26,6 +26,6 @@ noncomputable def mvPolynomialDiscr (hFE : NumberFieldDifferentiableCondition_2)
 noncomputable def dslopeInProof (hFE : NumberFieldDifferentiableCondition_2) (K : Type) [Field K] [NumberField K] : ℂ → ℂ :=
   dslope (mvPolynomialDiscr hFE K) 0
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

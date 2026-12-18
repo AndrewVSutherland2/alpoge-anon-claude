@@ -78,10 +78,10 @@ theorem distBound_206 (fixInProof_2 : e.SignIdentityWittVectorCondition a Q) (J'
       dist ((J' (e.up π₀)).Y (mvPolynomialPolynomial_2 (fun o => B o (e.up π₀)) (k ∘ β)) ⊞₂ entropyFiltration w.A.toGaussianGeometry β)
         ((J' (e.up π₀)).Y (fun o => B o (e.up π₀)) ⊞₂ entropyFiltration w.A.toGaussianGeometry β) := by
   set F := entropyFiltration w.A.toGaussianGeometry β with finiteDimensionalInProof_43
-  set P : Pl → FamImpl w (Box (e.matrixInProof_10 a Q)) := fun π => add (comapSubmodule (proj (e.up π)) (projInProof_2 _) (J' (e.up π)))
-    (comapSubmodule (zMod_48 e a π) (zMod_44 e fixInProof_2 π) (famZMod_32 π)) with hNatDegreeLeN
+  set P : Pl → FamImpl w (Box (e.matrixInProof_10 a Q)) := fun π => add (comap (proj (e.up π)) (projInProof_2 _) (J' (e.up π)))
+    (comap (zMod_48 e a π) (zMod_44 e fixInProof_2 π) (famZMod_32 π)) with hNatDegreeLeN
   set I : rInProof_4 → FamImpl w (Box (e.matrixInProof_10 a Q)) := fun i =>
-    comapSubmodule (proj (e (Sum.inr i))) (projInProof_2 _) (J' (e (Sum.inr i))) with hId
+    comap (proj (e (Sum.inr i))) (projInProof_2 _) (J' (e (Sum.inr i))) with hId
   have hLinearIndependentGt : famBox_6 e fixInProof_2 J' famZMod_32 = add (sumLeMul_3 P) (sumLeMul_3 I) := rfl
   have hc : ∀ o π, (a : ℤ) ∣ (if π = π₀ then k (β o) else 0) := by
     intro o π; split_ifs
@@ -117,8 +117,8 @@ theorem distBound_206 (fixInProof_2 : e.SignIdentityWittVectorCondition a Q) (J'
   refine le_trans (distBound _ _ _ _) ?_
   rw [dist_self, add_zero]
   refine le_trans (nodupLeDist hβ P hB hB' indepInProof_46 indepInProof_56 π₀ hP _ (Finset.nodup_toList _)) ?_
-  set U := comapSubmodule (proj (e.up π₀)) (projInProof_2 _) (J' (e.up π₀)) with hUdImpl
-  set V := comapSubmodule (zMod_48 e a π₀) (zMod_44 e fixInProof_2 π₀) (famZMod_32 π₀) with hDerivBound
+  set U := comap (proj (e.up π₀)) (projInProof_2 _) (J' (e.up π₀)) with hUdImpl
+  set V := comap (zMod_48 e a π₀) (zMod_44 e fixInProof_2 π₀) (famZMod_32 π₀) with hDerivBound
   have hV : V.Y B = V.Y B' := by
     show (famZMod_32 π₀).Y (fun o => zMod_48 e a π₀ (B o)) = (famZMod_32 π₀).Y (fun o => zMod_48 e a π₀ (B' o))
     rw [hlowImpl π₀]

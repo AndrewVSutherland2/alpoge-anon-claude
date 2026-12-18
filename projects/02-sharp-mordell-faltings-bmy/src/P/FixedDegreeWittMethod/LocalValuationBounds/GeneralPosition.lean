@@ -81,7 +81,7 @@ def NumberFieldIsGaloisCondition_49 : Prop :=
     (S : 𝒞.InjInjectivePadicValNatData (algebraMap ℚ L) A E) (a₀ : A) (multiplicityLeMul : Bool) (Ps : Finset ℕ) (w : ℕ → PrImpl L) (rulesImpl : ℕ → ℕ),
     Nat.card (L ≃ₐ[ℚ] L) ≤ δ → Fintype.card A ≤ δ → (∀ i, Fintype.card (E i) ≤ δ) → 𝒞.D ≠ 0 →
     let v : ℚ[X] → L → L := fun a x => aeval x a / (𝒞.D : L)
-    (∀ q ∈ Ps, Over (w q) q ∧ BoundedDegreeImpl S.Θ (w q) q (rulesImpl q) ∧ (∀ i, BoundedDegreeImpl (S.ρ i) (w q) q (rulesImpl q)) ∧
+    (∀ q ∈ Ps, Over (w q) q ∧ BoundedSeparated S.Θ (w q) q (rulesImpl q) ∧ (∀ i, BoundedSeparated (S.ρ i) (w q) q (rulesImpl q)) ∧
       (∀ a, WithTopCondition (w q) q (-rulesImpl q) (v 𝒞.be (S.Θ a)) ∧ ∀ j, WithTopCondition (w q) q (-rulesImpl q) (v (𝒞.y j) (S.Θ a))) ∧
       (∀ i σ, WithTopCondition (w q) q (-rulesImpl q) (v (𝒞.zzImpl i) (S.ρ i σ))) ∧
       (∀ j, WithTopCondition (w q) q 0 (v (𝒞.y j) (S.Θ a₀))) ∧ (∀ i, WithTopCondition (w q) q 0 (v (𝒞.zzImpl i) (S.ρ i (S.s i a₀)))) ∧

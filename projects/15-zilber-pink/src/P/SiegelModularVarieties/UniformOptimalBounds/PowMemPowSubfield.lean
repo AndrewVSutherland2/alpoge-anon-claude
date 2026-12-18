@@ -105,7 +105,7 @@ theorem lamInProof_9 (fx : subgroupRingAut) : SubalgebraSubringCondition_5 := by
   intro detEqFromCols gen _ int g j M M' e R V V' lv natAbsInProof_2 genInt hM hR hj hM' hm' hμ sV sV' hVV hd c
   classical
   obtain ⟨J, hJImpl⟩ := pEqZero fx lv sV
-  generalize zilberPinkConjectureEqToL M V = v at *
+  generalize algDim M V = v at *
   choose e' P p1 p2 p3Impl primrecGtPair using fun c => hd (Fin.cons c J)
   choose k k1Impl k2Impl using fun c => (p3Impl c).1
   have M0 : 0 < M := lv.1.1

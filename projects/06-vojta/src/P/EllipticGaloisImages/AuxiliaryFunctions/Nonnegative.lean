@@ -23,20 +23,20 @@ variable {U W : Sub p} {i y : ℕ} {X B : matrixZMod_2 p}
 def valuationBound_13 (p : ℕ) [Fact p.Prime] : LinearMap.BilinForm (ZMod p) (matrixZMod_2 p) :=
   LinearMap.mk₂ _ (fun Y X => zMod_12 X Y) (fun _ _ _ => addIdentity_206 _ _ _) (fun _ _ _ => mulIdentity_328 _ _ _)
     (fun _ _ _ => addIdentity_124 _ _ _) fun _ _ _ => by simp only [addIdentity_167, Matrix.smul_apply, smul_eq_mul]; ring
-def SubmoduleSystem (U : Sub p) : Sub p := (valuationBound_13 p).orthogonal U
-theorem submoduleSystemIff_8 : X ∈ SubmoduleSystem U ↔ NegZeroBoxCondition U X := Iff.rfl
+def detOrthogonal (U : Sub p) : Sub p := (valuationBound_13 p).orthogonal U
+theorem submoduleSystemIff_8 : X ∈ detOrthogonal U ↔ NegZeroBoxCondition U X := Iff.rfl
 theorem valuationBoundIsRefl : (valuationBound_13 p).IsRefl := fun _ _ h => (addIdentityEq _ _).trans h
 theorem valuationBoundNondegenerate : (valuationBound_13 p).Nondegenerate := (valuationBoundIsRefl (p := p)).nondegenerate_iff_separatingLeft.2 fun _ h =>
   by_contra fun k => (valueNeZero_268 k).elim fun Y a => a (h Y)
-theorem finrankIdentity_25 (U : Sub p) : finrank (ZMod p) (SubmoduleSystem U) = 4 - finrank (ZMod p) U :=
+theorem finrankIdentity_25 (U : Sub p) : finrank (ZMod p) (detOrthogonal U) = 4 - finrank (ZMod p) U :=
   (LinearMap.BilinForm.finrank_orthogonal valuationBoundNondegenerate U).trans (by simp [finrank_matrix])
 theorem detIdentity_90 (X Y : matrixZMod_2 p) (k : ZMod p) : (X + k • Y).det = X.det + k * zMod_12 X Y + k ^ 2 * Y.det := by
   simp only [det_fin_two, addIdentity_167, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]; ring
-theorem wLeSubmoduleSystem (h : ¬ ∃ B ∈ W, B.det ≠ 0) : W ≤ SubmoduleSystem W := fun X a Y b => by
+theorem wLeSubmoduleSystem (h : ¬ ∃ B ∈ W, B.det ≠ 0) : W ≤ detOrthogonal W := fun X a Y b => by
   push Not at h
   show zMod_12 X Y = 0
   simpa [h _ a, h _ b, h _ (W.add_mem a b)] using (detIdentity_90 X Y 1).symm
-theorem detDistinct (h : MvPolynomialSubringCondition i U) : (∃ B ∈ U, B.det ≠ 0) ∧ (i = 2 → ∃ B ∈ SubmoduleSystem U, B.det ≠ 0) := by
+theorem detDistinct (h : MvPolynomialSubringCondition i U) : (∃ B ∈ U, B.det ≠ 0) ∧ (i = 2 → ∃ B ∈ detOrthogonal U, B.det ≠ 0) := by
   have a : ∃ B ∈ U, B.det ≠ 0 := h.2.elim (fun a => by_contra fun k => by
     have := Submodule.finrank_mono (wLeSubmoduleSystem k); rw [finrankIdentity_25, h.1, a.1] at this; omega) And.right
   refine ⟨a, fun e => by_contra fun k => k ?_⟩
@@ -113,14 +113,14 @@ theorem ringHomBound (h : X ≠ 0) (B : matrixZMod_2 p) : (#{g : SL(2, ZMod p) |
     (le_trans (by rw [mul_left_comm, ← mul_assoc 2, ← mul_assoc 2, pow_three']; gcongr)
       (Nat.mul_le_mul_left 2 (h2.trans_eq (sq _).symm)))
 
-noncomputable def nonnegativeInProof (W : Sub p) (X : matrixZMod_2 p) : ℝ := #{g : SL(2, ZMod p) | g.1 * X ∈ W}
+noncomputable def cardMulMem (W : Sub p) (X : matrixZMod_2 p) : ℝ := #{g : SL(2, ZMod p) | g.1 * X ∈ W}
 
 theorem evalEqZero_3 {ι : Type} [Fintype ι] (X : ι → matrixZMod_2 p) (h0 : ∀ l, X l ≠ 0 ∧ (X l).det = 0)
     (h : ∀ l l', (∀ v, X l *ᵥ v = 0 → X l' *ᵥ v = 0) → l = l') :
-    ∑ l, nonnegativeInProof W (X l) ≤ #{A | A ∈ W ∧ A.det = 0} * (2 * Fintype.card SL(2, ZMod p) / p ^ 2) := by
+    ∑ l, cardMulMem W (X l) ≤ #{A | A ∈ W ∧ A.det = 0} * (2 * Fintype.card SL(2, ZMod p) / p ^ 2) := by
   have p0 : (0 : ℝ) < p := Nat.cast_pos.2 (Fact.out : p.Prime).pos
   refine (sum_le_sum (g := fun l => ∑ A with A ∈ W ∧ A.det = 0, (#{g : SL(2, ZMod p) | g.1 * X l = A} : ℝ)) fun l _ => ?_).trans ?_
-  · rw [nonnegativeInProof, ← Nat.cast_sum, Nat.cast_le]
+  · rw [cardMulMem, ← Nat.cast_sum, Nat.cast_le]
     exact le_trans (card_le_card fun g a => mem_biUnion.2 ⟨g.1 * X l, by simpa [(h0 l).2] using a, by simp⟩) card_biUnion_le
   rw [sum_comm, ← nsmul_eq_mul]
   refine sum_le_card_nsmul _ _ _ fun A _ => ?_
@@ -136,7 +136,7 @@ theorem evalEqZero_3 {ι : Type} [Fintype ι] (X : ι → matrixZMod_2 p) (h0 : 
 theorem detLeFinrank_2 (W : Sub p) (s : ZMod p) : (#{A | A ∈ W ∧ A.det = s} : ℝ) ≤ p ^ finrank (ZMod p) W :=
   (Nat.cast_le.2 (card_le_card (monotone_filter_right _ fun _ _ => And.left))).trans_eq (finrankIdentity_70 W)
 
-theorem nonnegativeLeCard (W : Sub p) (X : matrixZMod_2 p) : nonnegativeInProof W X ≤ Fintype.card SL(2, ZMod p) := Nat.cast_le.2 (card_le_univ _)
+theorem nonnegativeLeCard (W : Sub p) (X : matrixZMod_2 p) : cardMulMem W X ≤ Fintype.card SL(2, ZMod p) := Nat.cast_le.2 (card_le_univ _)
 
 theorem lIdentity_7 {u : Fin 2 → ZMod p} (h : u ≠ 0) (l : Option (ZMod p)) : (elimInProof_7 0 l u ≠ 0 ∧ (elimInProof_7 0 l u).det = 0) ∧
     ∀ l' u', (∀ v, elimInProof_7 0 l' u' *ᵥ v = 0 → elimInProof_7 0 l u *ᵥ v = 0) → l' = l := by
@@ -147,8 +147,8 @@ theorem lIdentity_7 {u : Fin 2 → ZMod p} (h : u ≠ 0) (l : Option (ZMod p)) :
   cases l <;> cases l' <;> simp_all [matrixInProof_165, dotProduct, add_neg_eq_zero]
 
 theorem iccLeCard {v ρ : ℝ} (hvImpl : 0 < v) (ackBound_4 : 0 ≤ ρ) (M : ℕ)
-    (hρ : ∀ u, u ≠ 0 → nonnegativeInProof W (elimInProof_7 0 none u) ≤ Fintype.card SL(2, ZMod p) * ρ) :
-    ∑ a ∈ Icc 1 M, ∑ d ∈ Icc 1 M, ∑ b, (a : ℝ) * (exp (-(v * (a * d))) * nonnegativeInProof W (matrixZMod_4 a b d)) ≤
+    (hρ : ∀ u, u ≠ 0 → cardMulMem W (elimInProof_7 0 none u) ≤ Fintype.card SL(2, ZMod p) * ρ) :
+    ∑ a ∈ Icc 1 M, ∑ d ∈ Icc 1 M, ∑ b, (a : ℝ) * (exp (-(v * (a * d))) * cardMulMem W (matrixZMod_4 a b d)) ≤
       Fintype.card SL(2, ZMod p) / v ^ 2 * (12 * p ^ finrank (ZMod p) W / p ^ 3 + 2 * ρ + 2 / p ^ 3) := by
   have hp := (Fact.out : p.Prime).pos
   have p1 : (1 : ℝ) ≤ p := Nat.one_le_cast.2 hp
@@ -170,7 +170,7 @@ theorem iccLeCard {v ρ : ℝ} (hvImpl : 0 < v) (ackBound_4 : 0 ≤ ρ) (M : ℕ
     simp only [mul_sum]
     exact sum_congr rfl fun a _ => sum_congr rfl fun d _ => by push_cast; ring_nf
   have hw := detLeFinrank_2 W 0
-  have key : ∀ a d : ℕ, ∑ b, nonnegativeInProof W (matrixZMod_4 a b d) ≤ 2 * p ^ finrank (ZMod p) W + p ^ finrank (ZMod p) W *
+  have key : ∀ a d : ℕ, ∑ b, cardMulMem W (matrixZMod_4 a b d) ≤ 2 * p ^ finrank (ZMod p) W + p ^ finrank (ZMod p) W *
       (2 * Fintype.card SL(2, ZMod p) / p ^ 2) * (if p ∣ d then 1 else 0) + p * (Fintype.card SL(2, ZMod p) * ρ) *
       (if p ∣ a then 1 else 0) + Fintype.card SL(2, ZMod p) * if p ∣ a ∧ p ∣ d then 1 else 0 := fun a d => by
     simp only [← ZMod.natCast_eq_zero_iff]
@@ -194,7 +194,7 @@ theorem iccLeCard {v ρ : ℝ} (hvImpl : 0 < v) (ackBound_4 : 0 ≤ ρ) (M : ℕ
         (fun g => g.1 * matrixZMod_4 a b d) (fun g k => by simpa [matrixZMod_4, g.2] using (mem_filter.1 k).2) fun g _ g' _ e => Subtype.ext
         (((isUnit_iff_isUnit_det _).2 (by simp [matrixZMod_4, ha, hd])).mul_right_cancel e))).trans ?_
       simpa [mul_comm] using detLeFinrank (W := W) (a * d) (.inl (mul_ne_zero ha hd))
-  simp only [← mul_assoc _ _ (nonnegativeInProof W _), ← mul_sum _ _ (_ * exp _)]
+  simp only [← mul_assoc _ _ (cardMulMem W _), ← mul_sum _ _ (_ * exp _)]
   refine (sum_le_sum fun a _ => sum_le_sum fun d _ => mul_le_mul_of_nonneg_left (key a d) (by positivity)).trans ?_
   generalize (Fintype.card SL(2, ZMod p) : ℝ) = G at *
   have EvalEvalCondition : 0 ≤ G := by linarith [pow_nonneg (zero_le_one.trans p1) 3]
@@ -209,7 +209,7 @@ theorem iccLeCard {v ρ : ℝ} (hvImpl : 0 < v) (ackBound_4 : 0 ≤ ρ) (M : ℕ
     nlinarith [mul_le_mul_of_nonneg_left hG (mul_nonneg finsuppStrictBound (zero_le_one.trans p1)), mul_le_mul_of_nonneg_left p1 (mul_nonneg finsuppStrictBound EvalEvalCondition)]
 
 theorem matrixEqRange_3 {κ : Type} [Fintype κ] (f : κ → matrixZMod_2 p) (x : ℝ) : ∑ z, wt i y U (f z) x =
-    exp (-(2 * π / √y * x)) * #{z | f z ∈ U} + y / p ^ (4 - i) * (exp (-(2 * π * √y / p ^ 2 * x)) * #{z | f z ∈ SubmoduleSystem U}) := by
+    exp (-(2 * π / √y * x)) * #{z | f z ∈ U} + y / p ^ (4 - i) * (exp (-(2 * π * √y / p ^ 2 * x)) * #{z | f z ∈ detOrthogonal U}) := by
   simp only [wt, sum_add_distrib, ← sum_filter, sum_const, nsmul_eq_mul, submoduleSystemIff_8]
   ring_nf
 

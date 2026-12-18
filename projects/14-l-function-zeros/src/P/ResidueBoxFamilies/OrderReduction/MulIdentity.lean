@@ -40,7 +40,7 @@ theorem mulIdentity_818 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCa
         (Set.Ioc g'.β (g'.β * Real.exp (g'.K * g'.η))).indicator fun _ => (1 : ℝ≥0)) →
     ∀ J : ∀ i, w.AtTopMeasureCondition sc' (2 ^ k i) (ZeroFreeHalfPlane.Cone.coneInProof_2 sc'.n ((Set.Ioc g'.β (g'.β * Real.exp (g'.K * g'.η))).indicator fun _ => (1 : ℝ≥0))),
     ∀ δ₀ : ℝ, Le (zMod_19 (𝓔 := 𝓔) (N := N) (Q := fun i => 2 ^ k i) 1)
-        (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α : matrixInProof_2 κ m => (J α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (MvPolynomialIsHomogeneousCondition (w := w) 𝓔 N ϖ R) δ₀ →
       Le (fun (A : matrixInProof_2 κ m → ZMod (2 ^ sc'.n)) (x : CoeffEvalCondition 𝓔 N) =>
           fun α => A α + ((matrixInProof_47 𝓔 N x α : ℤ) : ZMod (2 ^ sc'.n)))
@@ -134,7 +134,7 @@ theorem mulIdentity_818 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCa
       fun α => A α + ((matrixInProof_47 𝓔 N x α : ℤ) : ZMod (2 ^ sc'.n)))
     (fun x => (Equiv.addRight fun α => ((matrixInProof_47 𝓔 N x α : ℤ) : ZMod (2 ^ sc'.n))).bijective)
     (fun _ _ => rfl) h3
-  have h5 := FamilyOperations.actInProof_3 h4 (ValLtAddMulDivLeftTheory.pushComapSubmodule hknImpl J (5 * m : ℝ≥0) htop)
+  have h5 := FamilyOperations.actInProof_3 h4 (ValLtAddMulDivLeftTheory.pushComap hknImpl J (5 * m : ℝ≥0) htop)
   have hz : FamilyOperations.CondSuccCondition (FamilyOperations.add (MvPolynomialIsHomogeneousCondition (w := w) 𝓔 N ϖ R) FamilyOperations.aevalIff) (MvPolynomialIsHomogeneousCondition (w := w) 𝓔 N ϖ R) 0 := by
     intro X hX
     simp [FamilyOperations.add, FamImpl.famInProof_4, FamilyOperations.aevalIff]

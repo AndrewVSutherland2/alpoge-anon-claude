@@ -12,7 +12,7 @@ open Matrix PureShimura.L PureShimura.LT PureShimura.LT.A.K PureShimura.SpecialC
 open Algebra (adjoin)
 open InvariantKernel (matrixInProof_8)
 open SpecialClosureComplexity.MaxStepsIsLeTheory (HFCondition)
-theorem existsSubmodule_28 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (algebraMapIdentity_3 : CenLieCondition) (D : Dt) (hn : D.n ≤ submoduleInProof_30) (hk : (isKillingDistinct D.L ℤ).det.natAbs ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt_3 D c := by
+theorem existsSubmodule_28 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (algebraMapIdentity_3 : CenLieCondition) (D : Dt) (hn : D.n ≤ submoduleInProof_30) (hk : (isKillingDistinct D.L ℤ).det.natAbs ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt_3 D c := by
   classical
   obtain ⟨-, E, e1, e2, e3Impl, e4⟩ := algebraMapIdentity_3 D
   have hc : ∀ T, (isKillingDistinct D.L ℤ).det.natAbs * (T ^ D.n * ((2 * T + 1) ^ D.n) ^ D.n) ≤ (T + 2) ^ ((isKillingDistinct D.L ℤ).det.natAbs + (D.n + 2 * D.n * D.n)) := fun T => by
@@ -75,7 +75,7 @@ namespace PureShimura.GaloisRepresentations.B1Impl
 open Matrix PureShimura.L PureShimura.LT PureShimura.LT.A.K PureShimura.SpecialClosureComplexity.R PureShimura.AdicIndexBounds
 open Algebra (adjoin commute_of_mem_adjoin_self)
 open SpecialClosureComplexity (adjoinFiniteDimensional aevalIdentity_2)
-theorem elimGt_9 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (dimInProof_2 : F.LieValuationPrimesCondition) (D : Dt) (hn : D.n ≤ submoduleInProof_30) (hk : (isKillingDistinct D.L ℤ).det.natAbs ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.mulIdentity_169 D c := by
+theorem elimGt_9 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (dimInProof_2 : F.LieValuationPrimesCondition) (D : Dt) (hn : D.n ≤ submoduleInProof_30) (hk : (isKillingDistinct D.L ℤ).det.natAbs ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.mulIdentity_169 D c := by
   refine ⟨(D.n.factorial * (D.n * (D.n * D.n) + 1) ^ D.n).factorial * (isKillingDistinct D.L ℤ).det.natAbs, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, mul_pos (Nat.factorial_pos _)
     (Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (isKillingDistinct D.L ℤ)).symm.trans (by rw [z, Int.cast_zero]))),
     fun U y a v d N P tiImpl matrixInProof_6 coeffIffRange id p => ?_⟩
@@ -103,7 +103,7 @@ open Matrix Polynomial PureShimura.L
 open SubgroupZModCondition (isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
 open InvariantKernel (matrixInProof_8)
 open AdicIndexBounds (Val matrixInProof_25)
-theorem existsSubmodule_33 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (D : Dt) (sz : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) (R : ∃ C ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.SubMembershipArithmeticAction_7 D C) : ∃ c ≤ PureShimuraBounds.A 12 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.logBoundFullCondition D c := by
+theorem existsSubmodule_33 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (D : Dt) (sz : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) (R : ∃ C ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.SubMembershipArithmeticAction_7 D C) : ∃ c ≤ PureShimuraBounds.A 12 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.logBoundFullCondition D c := by
   obtain ⟨C, _, R⟩ := R
   obtain ⟨_, hK⟩ := sz
   obtain ⟨K, _, hK⟩ : ∃ K ≤ submoduleInProof_30, ∀ i j k, (D.L.c i j k).natAbs ≤ K := ⟨_, le_rfl, hK⟩
@@ -195,7 +195,7 @@ namespace PureShimura.GaloisRepresentations
 open Matrix
 open Polynomial SpecialClosureComplexity.MaxStepsIsLeTheory PureShimura.L
 open SubgroupZModCondition (isAlgebraicIff MvPolynomialIsHomogeneousCondition_2)
-theorem existsSubmodule_52 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (D : Dt) (hn : D.n ≤ submoduleInProof_30) (submoduleInProof_688 : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.addBoundEvalGt (1 + D.n + D.n) c) : ∃ c ≤ PureShimuraBounds.A 12 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.logBoundFullCondition_2 D c := by
+theorem existsSubmodule_52 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (D : Dt) (hn : D.n ≤ submoduleInProof_30) (submoduleInProof_688 : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.addBoundEvalGt (1 + D.n + D.n) c) : ∃ c ≤ PureShimuraBounds.A 12 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.logBoundFullCondition_2 D c := by
   obtain ⟨c, _, submoduleInProof_688⟩ := submoduleInProof_688
   obtain ⟨e1, he1⟩ : ∃ e, e = (c + 1) + c + (c + 1) * c := ⟨_, rfl⟩
   obtain ⟨e2, he2Impl⟩ : ∃ e, e = (c + 1) + (1 + e1) + c := ⟨_, rfl⟩

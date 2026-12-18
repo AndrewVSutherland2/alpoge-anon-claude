@@ -1,5 +1,5 @@
 import P.SiegelSubdomainBounds.MumfordTateBounds.ValuationEqAeval
-import P.PureShimuraVarieties.HermitianSymmetricDomains.ScalarColumnImage
+import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
 import P.MumfordTateHeights.ThetaFunctions.CardMatrix
 import P.SiegelSubdomainBounds.MumfordTateBounds.UnivPiFinset
 import P.SiegelSubdomainBounds.SiegelReductionTheory.KroneckerMap
@@ -13,7 +13,7 @@ open PureShimura.TorCondition (castInProof)
 open ThetaFunctions (isAlgebraicIff)
 attribute [local irreducible] PureShimuraBounds.A SiegelOptimalBounds.E
 variable {n : ℕ} {U V W : CoeffConstantZeroCondition n} {X Y : ℕ}
-theorem xMemSubmodule {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (l : n ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 3 submoduleInProof_30, ∀ (W : CoeffConstantZeroCondition n) X, CutOutInWeightImpl W X → SubmoduleSpanCondition W ((X + 2) ^ c) := by
+theorem xMemSubmodule {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (l : n ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 3 submoduleInProof_30, ∀ (W : CoeffConstantZeroCondition n) X, CutOutInWeightImpl W X → SubmoduleSpanCondition W ((X + 2) ^ c) := by
   obtain ⟨c, c1, H⟩ := ThetaFunctions.Z.submoduleExistsFunFinFinrankSpanEq (Fin n) submoduleInProof_30 factorialBoundIdentity (by simpa)
   refine ⟨c, PureShimuraBounds.MatrixNatCastNatAbsTheory.submoduleSubfield_2 factorialBoundIdentity c1, fun W X ⟨S, b, e⟩ x hx => ?_⟩
   have t : ∀ (A : FlipCondition n ℚ) s, (A * diagonal s).trace = A.diag ⬝ᵥ s := fun A s => by simp [trace, dotProduct]
@@ -32,7 +32,7 @@ theorem xMemSubmodule {submoduleInProof_30 : ℕ} (factorialBoundIdentity : Pure
   rintro _ ⟨m, z, rfl, b'⟩
   exact Submodule.subset_span ⟨(e _).2 fun s k => (t (isAlgebraicIff z) (zeroLocusGt s)).symm.trans (m _ (Submodule.subset_span ⟨s, k, rfl⟩)), z.diag, rfl,
     fun i => by exact_mod_cast b' i i⟩
-theorem equivFinLeTrans {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (l : n ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 3 submoduleInProof_30, ∀ (V : CoeffConstantZeroCondition n) X, SubmoduleSpanCondition V X → CutOutInWeightImpl V ((X + 2) ^ c) := by
+theorem equivFinLeTrans {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (l : n ≤ submoduleInProof_30) : ∃ c ≤ PureShimuraBounds.A 3 submoduleInProof_30, ∀ (V : CoeffConstantZeroCondition n) X, SubmoduleSpanCondition V X → CutOutInWeightImpl V ((X + 2) ^ c) := by
   obtain ⟨c, c1, H⟩ := xMemSubmodule factorialBoundIdentity l
   refine ⟨c, c1, fun V X h => ?_⟩
   have m : ∀ w, w ∈ ⨅ x ∈ V, inlIdentity_2 x ↔ ∀ x ∈ V, x ⬝ᵥ w = 0 := fun w => by simp only [Submodule.mem_iInf]; rfl
@@ -48,7 +48,7 @@ theorem equivFinLeTrans {submoduleInProof_30 : ℕ} (factorialBoundIdentity : Pu
 theorem mulBoundInProof_461 {D : Dt} {C : ℕ} (h : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D C) (a : MatrixMvPolynomialCondition D.n ℤ) (X : ℕ) (b : ∀ i, |a i| ≤ X) (i j) : |ad D.L ℤ a i j| ≤ (D.n * (X * C) : ℕ) := by
   rw [ad, Matrix.sum_apply]
   exact valuationLePow b fun l => (Int.natCast_natAbs _).symm.trans_le (Int.ofNat_le.2 (h.2 l i j))
-theorem castBound {C : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl C) {D : Dt} (s : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D C) : ∃ c ≤ PureShimuraBounds.A 3 C, ∀ U X y, SubmoduleSpanCondition U X → D.SubSubmoduleCondition U y →
+theorem castBound {C : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge C) {D : Dt} (s : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D C) : ∃ c ≤ PureShimuraBounds.A 3 C, ∀ U X y, SubmoduleSpanCondition U X → D.SubSubmoduleCondition U y →
     ∃ N ≤ (D.n * (X * C) + 2) ^ c * (isKillingDistinct D.L ℤ).det.natAbs ^ 2, D.MatrixSubmoduleCondition U N := by
   have hC := mulBoundInProof_461 s
   obtain ⟨c, c1, H⟩ := ThetaFunctions.Z.submoduleExistsFunFinFinrankSpanEq (Fin D.n) C factorialBoundIdentity (by simpa using s.1)
@@ -115,7 +115,7 @@ attribute [local irreducible] PureShimuraBounds.A SiegelOptimalBounds.E
 variable {n : ℕ} {D : Dt} {U W : CoeffConstantZeroCondition D.n} {x y w z : MatrixMvPolynomialCondition D.n ℝ} {N : ℕ} {v : FlipCondition D.n ℤ} {t : MatrixMvPolynomialCondition D.n ℤ} {γ : memPts D.n}
 def subgroupZModPolynomialIdentity (D : Dt) (P P' : memPts D.n) (c : ℝ) := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : BSImpl ∧ 0 < c => h.1 D P P' c h.2
 def submoduleContainsSpecialLinear (D : Dt) (P : memPts D.n) (c : ℝ) := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : LieDerivationCondition ∧ 0 < c => h.1 D P c h.2
-theorem subIffMulBound {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) {P P' : memPts D.n} {c : ℝ} (hc : 0 < c) (_ : D.n ≤ submoduleInProof_30) (l : c⁻¹ ≤ submoduleInProof_30) (s : PureShimuraBounds.subringMvPolynomial submoduleInProof_30 P) (s' : PureShimuraBounds.subringMvPolynomial submoduleInProof_30 P') {b : ℕ}
+theorem subIffMulBound {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {P P' : memPts D.n} {c : ℝ} (hc : 0 < c) (_ : D.n ≤ submoduleInProof_30) (l : c⁻¹ ≤ submoduleInProof_30) (s : PureShimuraBounds.subringMvPolynomial submoduleInProof_30 P) (s' : PureShimuraBounds.subringMvPolynomial submoduleInProof_30 P') {b : ℕ}
     (u : PureShimuraBounds.A 12 submoduleInProof_30 ≤ b) : subgroupZModPolynomialIdentity D P P' c b := by
   obtain ⟨C, c1, H⟩ := SiegelModularVarieties.MumfordTateBounds.T.mulBoundInProof_53 (κ := Fin D.n) SiegelModularVarieties.kroneckerMapInProof hc (PureShimuraBounds.ValInvImpTheory.factorialBound factorialBoundIdentity (j := 1)) (by simpa using PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity (j := 0) (PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_›) (PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_›))
     (l.trans (Nat.cast_le.2 (PureShimuraBounds.ValInvImpTheory.powIdentity_2 le_rfl)))
@@ -150,7 +150,7 @@ theorem powBoundInProof_709 {P : memPts D.n} {c : ℝ} {C : ℕ} (H : submoduleC
   refine ⟨idealBound ⟨d.1, h⟩ o fun i => Submodule.subset_span ⟨(h _).1, _, rfl, fun j => ?_⟩, v, ⟨d.1, h⟩, b'⟩
   rw [show (v *ᵥ Pi.single i 1) j = v j i by simp]
   exact_mod_cast b' j i
-theorem submoduleInProof_299 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (oneLtLog : MvPolynomialSubgroupCondition) (s : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) {P P' : memPts D.n} {c : ℝ}
+theorem submoduleInProof_299 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (oneLtLog : MvPolynomialSubgroupCondition) (s : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) {P P' : memPts D.n} {c : ℝ}
     (h1 : submoduleContainsSpecialLinear D P c submoduleInProof_30) (h2 : submoduleContainsSpecialLinear D P' c submoduleInProof_30) (h3 : subgroupZModPolynomialIdentity D P P' c submoduleInProof_30) (h4 : subgroupZModPolynomialIdentity D P' P' c submoduleInProof_30) : PureShimuraBounds.MatrixNatCastNatAbsTheory.IntermediateFieldCountableCondition_3 D P P' c (PureShimuraBounds.A 50 submoduleInProof_30) := by
   obtain ⟨a, _, ha⟩ := mulBoundCastBound D submoduleInProof_30 factorialBoundIdentity s
   replace h1 := powBoundInProof_709 h1
@@ -208,7 +208,7 @@ theorem submoduleInProof_299 {submoduleInProof_30 : ℕ} (factorialBoundIdentity
     change (N : ℝ) • matrixInProof_33 γ.1 *ᵥ x - matrixInProof_33 (γ.1 * v) *ᵥ y ∈ _
     rw [mulIdentity_21, ← mulVec_mulVec, ← mulVec_smul, ← mulVec_sub, e, ← smul_sub, ← sub_add]
     exact TorCondition.arithmeticActionMemSubmodule (Submodule.smul_mem _ _ (add_mem m.2 hu))
-theorem submoduleInProof_512 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.ContainsSpecialLinearImpl submoduleInProof_30) (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (ltOfLeOfNeSubAddCancel : PrimesIntegralIdentityCondition) (s : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) (fractionRingAlgebraMap : PureShimuraBounds.ReplaceNormAddLeOfLeTheory.MemPtsEvalGtCondition D submoduleInProof_30) : PureShimuraBounds.MatrixNatCastNatAbsTheory.subgroupZModTop D (PureShimuraBounds.A 50 submoduleInProof_30) := by
+theorem submoduleInProof_512 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (ltOfLeOfNeSubAddCancel : PrimesIntegralIdentityCondition) (s : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) (fractionRingAlgebraMap : PureShimuraBounds.ReplaceNormAddLeOfLeTheory.MemPtsEvalGtCondition D submoduleInProof_30) : PureShimuraBounds.MatrixNatCastNatAbsTheory.subgroupZModTop D (PureShimuraBounds.A 50 submoduleInProof_30) := by
   obtain ⟨c, PP, ⟨hc, R⟩, -, h1⟩ := fractionRingAlgebraMap
   obtain ⟨a, _, ha⟩ := mulBoundCastBound D submoduleInProof_30 factorialBoundIdentity s
   have : submoduleInProof_30 ≤ submoduleInProof_30 := le_rfl

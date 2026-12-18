@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.JacobiForms
 open SiegelModularVarieties Matrix MvPolynomial MixedSiegelBounds MixedSiegelBounds.BaseSubalgebraCondition
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le addIdentity_3 stepIffWIdentityLe monotoneNatOfLeSuccXBoundLe rBound cardLeMinpoly integralBoundEqMin)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le addIdentity_3 stepIffWIdentityLe monotoneNatOfLeSuccXBoundLe rBound cardLeMinpoly integralBoundEqMin)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 theorem submoduleMatrixSubring_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k : ConjData) (b : MvPolynomialSubringCondition_2) (subringInProof_18 : ValuationConditionDifferentiableOn) (go : SubringSubCondition_2) (sp : IsDomainFiniteTypeCondition) (z : SubringConditionCondition) : SubMembershipSubgroupCondition_2 := by
@@ -36,14 +36,14 @@ theorem submoduleMatrixSubring_2 (G : DomIntegralIdentityFinFaceData) (l : submo
       · rwa [toCIdentity_2, tIdentity_3 (inv_mul_cancel₀ n)]
       · rw [tIdentity_3 (inv_mul_cancel₀ n)]; exact oneNeZeroOneSmul _)
   rw [e2] at w1Impl w2Impl submoduleExpSym
-  have sub : {W | OptimalSubvarieties.Optimal (detEqUniv g r) (zilberPinkConjectureEqForms Γ) (SubmoduleSpanSubgroupCondition Γ) V W} ⊆ (fun W' => isGaloisLeFinrank (ArithmeticActionSubgroupCondition Γ)
+  have sub : {W | OptimalSubvarieties.Optimal (detEqUniv g r) (jacobiForms Γ) (SubmoduleSpanSubgroupCondition Γ) V W} ⊆ (fun W' => isGaloisLeFinrank (ArithmeticActionSubgroupCondition Γ)
       {p ∈ detEqUniv g r | aevalEqPolynomial_2 (M : ℚ)⁻¹ p ∈ W'}) '' _ := fun W o => let ⟨⟨W', x, y, _⟩, _⟩ := supportEqUpdate W o; ⟨W', x, y.symm⟩
   refine ⟨(w1Impl.image _).subset sub, le_trans (by
     exact_mod_cast ((Set.ncard_le_ncard sub (w1Impl.image _)).trans (Set.ncard_image_le w1Impl)).trans w2Impl) n1, fun W o => ?_⟩
   obtain ⟨⟨W', x1, -, powBoundInProof_2⟩, powBoundInProof_8⟩ := supportEqUpdate W o
   refine ⟨fun c => ?_, ?_⟩
   · obtain ⟨j, P, p1, p2, p3Impl, primrecGtPair⟩ := mulNeIsHomogeneous (x := fun T => co M T ∘ c) (w1Impl.subset (Set.sep_subset _ fun W' =>
-      F.dim (detEqUniv g r) (F.isHomogeneousIdentity (co M)) W' = OptimalSubvarieties.dim (detEqUniv g r) (zilberPinkConjectureEqForms Γ) W))
+      F.dim (detEqUniv g r) (F.isHomogeneousIdentity (co M)) W' = OptimalSubvarieties.dim (detEqUniv g r) (jacobiForms Γ) W))
       ((Set.ncard_le_ncard (Set.sep_subset _ _) w1Impl).trans w2Impl) fun W' h => by
         have := (submoduleExpSym W' h.1).1
         rw [e1, h.2] at this

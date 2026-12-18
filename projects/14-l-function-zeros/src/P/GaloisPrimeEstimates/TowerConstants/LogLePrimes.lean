@@ -9,7 +9,7 @@ public import P.GaloisPrimeEstimates.TowerConstants.MeasurableNNRealHbase
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 private theorem addBound_188 {Ls : ℝ} (hL : 0 ≤ Ls) : (negOneSmul Ls : ℝ) ≤ 4 * Ls + 1 := by
@@ -158,4 +158,4 @@ theorem logLePrimes (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (c₀ 
   rw [e2]
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

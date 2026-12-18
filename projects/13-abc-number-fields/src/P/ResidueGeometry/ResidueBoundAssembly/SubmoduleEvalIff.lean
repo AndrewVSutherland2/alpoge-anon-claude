@@ -63,7 +63,7 @@ theorem lamSubmoduleInd {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)} (h : IsU
   rw [e] at powMemMem indA
   exact ⟨indepIff.2 ⟨lamSubmodule, hComapEqHB, ind.symm⟩, indepIff.2 ⟨powMemMem, hComapEqHB, indA⟩⟩
 
-variable (T : TowerConstantsImpl W n l η)
+variable (T : DigitLevelRules W n l η)
 
 theorem addIdentity_357 (hj : j < n) (hle : Le (T.G j) (T.G (j + 1)))
     (hU : IsCenteredEquivariant fun E => T.G (j + 1) E ⊞₂ T.G j E)

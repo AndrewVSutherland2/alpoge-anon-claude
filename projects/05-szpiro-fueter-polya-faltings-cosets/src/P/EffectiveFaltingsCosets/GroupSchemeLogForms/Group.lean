@@ -45,7 +45,7 @@ theorem spaceNeZero {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j, T
     (b : Fin (r + 1)) : ∃ (m : ℕ) (g a : Fin m → MvPolynomial (Fin (r + 1)) k),
       (∀ (R : Type) [CommRing R] [Algebra k R] (x : Fin (r + 1) → R), x b = 1 → (∀ j, aeval x (ρ j) = 0) →
         ∑ i, aeval x (a i) * aeval x (g i) = 1) ∧
-      ∀ i (R : Type) [CommRing R] [Algebra k R] (P : T.Pt R) (x : Fin (r + 1) → R), T.RelativeInequalityAt P b x →
+      ∀ i (R : Type) [CommRing R] [Algebra k R] (P : T.Pt R) (x : Fin (r + 1) → R), T.HasChartCoords P b x →
         IsUnit (aeval x (g i)) → ∃ Q : E.Pt R, E.proj Q = P := by
   classical
   obtain ⟨hProjMap, hx₀⟩ := idealEqZero ρ b
@@ -98,7 +98,7 @@ def groupInProof (F : AevalToRingHomCondition ρ) (hρ : Homogeneous ρ) {T : Mv
 
 theorem groupInProof_2 (F : AevalToRingHomCondition ρ) (hρ : Homogeneous ρ) {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j)
     {t : ℕ} (E : GroupMapIdProjData T t)
-    (hE : ∀ d (R : Type) [CommRing R] [Algebra k R] (P : T.Pt R) (x : Fin (r + 1) → R), T.RelativeInequalityAt P (F.chartImpl d) x →
+    (hE : ∀ d (R : Type) [CommRing R] [Algebra k R] (P : T.Pt R) (x : Fin (r + 1) → R), T.HasChartCoords P (F.chartImpl d) x →
       IsUnit (aeval x (F.Φ d)) → ∃ Q : E.Pt R, E.proj Q = P) :
     (groupInProof F hρ hT E).PrimeWittVectorCondition_13 := by
   intro d
@@ -109,7 +109,7 @@ theorem groupInProof_2 (F : AevalToRingHomCondition ρ) (hρ : Homogeneous ρ) {
   obtain ⟨Q₀, inrInProof_38⟩ := hE d _ P₀ x hx hu
   refine ⟨fun R _ _ z => E.map (mvPolynomialInProof_429 F.valueEqZero_46 d z.1 z.2.1 z.2.2) Q₀, ?_, ?_⟩
   · intro R _ _ z
-    change (F.group hρ T hT).RelativeInequalityAt (E.proj (E.map _ Q₀)) d z.1
+    change (F.group hρ T hT).HasChartCoords (E.proj (E.map _ Q₀)) d z.1
     rw [E.proj_map, inrInProof_38]
     have h := (F.group hρ T hT).relativeInequalityAtIff_2 (mvPolynomialInProof_429 F.valueEqZero_46 d z.1 z.2.1 z.2.2) hP₀
     have hzzImpl : (fun l => mvPolynomialInProof_429 F.valueEqZero_46 d z.1 z.2.1 z.2.2 (Ideal.Quotient.mk _ (MvPolynomial.X l))) = z.1 :=

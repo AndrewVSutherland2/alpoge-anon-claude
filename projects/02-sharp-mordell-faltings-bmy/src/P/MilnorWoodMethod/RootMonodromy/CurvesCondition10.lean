@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.RootMonodromy.Curves
+import P.MilnorWoodMethod.RootMonodromy.RootMonodromyInputs
 
 open Set Filter Topology Metric Equiv Arithmetic.MilnorWood.Order Arithmetic.MilnorWood.TranspositionSystems Arithmetic.MilnorWood.RootMonodromy
 
@@ -429,7 +429,7 @@ private theorem allNeOne (cardEqPos : ForAllDataGenCondition) (vertex : FrameUni
   have L := cardEqPos (d + n) (Fin k) (Q.ε' u') v'
   rw [← hab v' hv', ← ((L.2.2.2.2 _).1 _).1, mul_inv_cancel, L.2.1]
 
-private theorem nullConditionAll (fieldEqCorollaries : CurvesImpl) (filterTop_3 : TranspositionSystemsProof.EraseEraseData) (vertex : FrameUnivCondition)
+private theorem nullConditionAll (fieldEqCorollaries : RootMonodromyInputs) (filterTop_3 : TranspositionSystemsProof.EraseEraseData) (vertex : FrameUnivCondition)
     (edges : ContinuousAllCondition) (Q : AllAllEqColData k d n) (u : AtTopMeasureCondition k (d + 2) n) :
     ∀ᶠ u' in 𝓝 u, NullCondition (Q.R'.K (Q.all u) (Q.all u')) (Q.ε' u) (Q.ε' u') := by
   have cardEqPos := fieldEqCorollaries.orderFilter.cardEqPos

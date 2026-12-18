@@ -7,7 +7,7 @@ public import P.ResidueBoxFamilies.OrderReduction.ExistsMatrixNeZero2
 public import P.ResidueBoxFamilies.ProductApproximation.MatrixLeMul
 public import P.ResidueBoxFamilies.OrderReduction.RLeCard2
 public import P.ResidueBoxFamilies.ProductApproximation.DBound
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -16,7 +16,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+namespace ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -181,6 +181,6 @@ theorem sqrtBound_48 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
   refine ⟨s₄, ?_, fun δ hδ => ?_⟩
   · rw [lamInProof_117, hOneStrictBound_7, hy₂, hy₁]
   · rw [lamInProof_117]
-    exact artinLSeriesAct (by linarith) (by push_cast; linarith) (hPowEqBy_243 _ (hab₂ _ (hab₁ δ hδ)))
+    exact productApprox_mono (by linarith) (by push_cast; linarith) (hPowEqBy_243 _ (hab₂ _ (hab₁ δ hδ)))
 
-end ArtinLSeries.CutOutInWeightImpl.LieSubNormalizerClsData
+end ArtinLSeries.ProductFamilyEstimates.LieSubNormalizerClsData

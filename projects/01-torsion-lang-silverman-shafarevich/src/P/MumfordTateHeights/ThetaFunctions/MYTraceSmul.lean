@@ -96,8 +96,8 @@ theorem traceDivisibility {N : ℕ} {a a' x x' y y' : matrixSymplecticGroup g �
 theorem k1Impl : submoduleMatrix_9 := fun g u u' 𝔩 lieInProof_138 h hc hr => by
   refine ⟨pNeNatDegree_2 h hc hr, fun X D ⟨hX, dX⟩ ⟨hD, derivationInProof_6⟩ => ⟨hX, fun A' => ?_⟩⟩
   obtain ⟨B2Impl, prodEqMul, powBoundInProof⟩ := derivationInProof_6 A'
-  obtain ⟨constantZeroImpl, m0, starIdentitySubEqAddNeg⟩ := dX (u' D * A' * u D)
-  obtain ⟨B1Impl, m1, c1⟩ := hc D hD constantZeroImpl m0
+  obtain ⟨argumentInProof_141, m0, starIdentitySubEqAddNeg⟩ := dX (u' D * A' * u D)
+  obtain ⟨B1Impl, m1, c1⟩ := hc D hD argumentInProof_141 m0
   have D0Impl : (D : ℤ) ≠ 0 := Int.natCast_ne_zero.2 hD.ne'
   have maxLeMaxRightMap : (X : ℤ) • B2Impl ∈ weierstrassPIdentity lieInProof_138 := Submodule.smul_mem _ _ prodEqMul
   have mZ := sub_mem maxLeMaxRightMap (Submodule.smul_mem (weierstrassPIdentity lieInProof_138) (D : ℤ) (x := B1Impl) m1)

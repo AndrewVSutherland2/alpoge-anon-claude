@@ -14,7 +14,7 @@ open ArithmeticProofFramework.ZerosVariant
 
 noncomputable section
 open scoped NNReal NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -144,11 +144,11 @@ theorem rangeIoiNonneg (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_2
       have hSupport : ∀ α m μ, b α m μ ≠ 0 → 1 < μ ∧ μ < (P : ℕ) := fun α m μ h =>
         ⟨(hI.hsupp α m μ h).1, lt_of_lt_of_le (hI.hsupp α m μ h).2 (hI.realInProof_4 P errInProof_14)⟩
       have hij : ((none, lab) : Option (σ₀ ⊕ σ₁) × (L ≃ₐ[ℚ] L)) ≠ (some (.inr j), lab) := by simp
-      have hwb := zMODCard (w.sys P h7) b N w.fueterPolyaConjectureStatement (by linarith only [hT]) (hI.hn P errInProof_14) hij cardInProof_137
+      have hwb := zMODCard (w.sys P h7) b N w.window_spec (by linarith only [hT]) (hI.hn P errInProof_14) hij cardInProof_137
         hI.hb hI.hMatrixBound_2 hSupport hI.hint hOnePointNotMemN (by rw [hNBound_5]; exact hI.hk) (by rw [hNBound_5]; exact hI.hMatrixBound)
         (by linarith only [hI.hMatrixBound_4]) E (by convert hE.1)
       have h2 := hwb.2.1 (cN v)
-      rw [(rangeIoiIdentity w.fueterPolyaConjectureStatement b hI.hb hSupport).1] at h2
+      rw [(rangeIoiIdentity w.window_spec b hI.hb hSupport).1] at h2
       have hXEqCore : X = (w.core P).evalEqZero_2 (coneSubmoduleZMod (w.sys P h7) n b E (none, lab) (some (.inr j), lab) (cN v)) := by
         rw [hX, PairMemDomUpperData.coreIdentity w.derivationInProof P h7]
         rfl
@@ -158,7 +158,7 @@ theorem rangeIoiNonneg (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_2
     · have h0 : X = 0 := by
         rw [hX]
         unfold ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard
-        exact spanEqZero_3 fun α _ => by simp [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, h7]
+        exact spanEqZero_3 fun α _ => by simp [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, h7]
       rw [h0]
       exact (show radius _ = (0 : ℝ) from dist_self _).le.trans (Real.sqrt_nonneg _)
   calc radius (D.z v) = radius (w.polynomialIdentity P (D.z v)) := hr.symm
@@ -166,4 +166,4 @@ theorem rangeIoiNonneg (hI : MatrixLabSubmoduleSomeData w ω n T matrixInProof_2
     _ ≤ e₁ + √(rangeIoi_9 n b) := add_le_add hd hValuePos_32
     _ = √(rangeIoi_9 n b) + e₁ := add_comm _ _
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

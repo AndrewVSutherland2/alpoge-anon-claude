@@ -7,7 +7,7 @@ set_option synthInstance.maxSize 9999
 set_option synthInstance.maxHeartbeats 400000
 noncomputable section
 namespace MixedShimuraBounds.E
-open Matrix Complex PureShimura PureShimura.L MixedShimura PureShimuraBounds.K PureShimuraBounds.AckLeAckLtAckRightTheory MixedShimura.ProjectiveVarietiesImpl
+open Matrix Complex PureShimura PureShimura.L MixedShimura PureShimuraBounds.K PureShimuraBounds.AckLeAckLtAckRightTheory MixedShimura.SymplecticEmbedding
 open MixedShimura.S hiding vEqZero_6 addSubmonoidInProof existsEndIsPrimitiveRoot
 open PureShimuraBounds (A IsAlgebraicSubringCondition submoduleCompletion casesZero)
 variable {s : Sc} {n m : ℕ} {D : Datum n} {L' : LieLattice m} {α : Matrix (Fin m) (Fin n) ℚ} {β : Matrix (Fin n) (Fin m) ℚ} {y : MatrixMvPolynomialCondition n ℝ}

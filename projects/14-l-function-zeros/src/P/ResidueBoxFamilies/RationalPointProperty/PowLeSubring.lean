@@ -3,7 +3,7 @@ public import P.ResidueBoxFamilies.RationalPointProperty.Matrix2
 public import P.ResidueBoxFamilies.RationalPointProperty.Split
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
-public import P.ResidueBoxFamilies.RationalPointProperty.Height
+public import P.ResidueBoxFamilies.RationalPointProperty.ExistsRationalApproxBoundedHeight
 public import P.ResidueBoxFamilies.RationalPointProperty.FinitePlaceLeInfinitePlace
 public import P.ResidueBoxFamilies.RationalPointProperty.ExistsNeZeroMatrix2
 public import P.ResidueBoxFamilies.RationalPointProperty.FamZMod2
@@ -52,7 +52,7 @@ theorem powLeSubring_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
         (sc.T ^ (1 / 1000 : ℝ)) 2 0) := by
   have hT0Impl := hT
   obtain ⟨c₀, hQInProof_3⟩ := hT0Impl
-  obtain ⟨submoduleGt_4, ValuationMatrixCondition⟩ := heightImpl hH
+  obtain ⟨submoduleGt_4, ValuationMatrixCondition⟩ := exists_rational_approx_bounded_height hH
   obtain ⟨el, DifferentiableAtInlIdentityCondition⟩ := finitePlaceLeInfinitePlace hH hT
   obtain ⟨ev, matrixCardIdentity⟩ := existsNeZeroMatrix hH
   obtain ⟨em, MvPolynomialIsHomogeneousCondition⟩ := cellLeExp hH
@@ -81,7 +81,7 @@ theorem powLeSubring_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
   have hOneStrictBound_3 : (1 : ℝ) ≤ κ := by
     rw [hS.hPowIdentity]; exact (one_le_pow₀ hSubMemPow).trans (Nat.le_ceil _)
   have hOneBound_61 : (1 : ℝ) ≤ (κ : ℝ) * n := one_le_mul_of_one_le_of_one_le hOneStrictBound_3 hLeTransIdentity_3
-  have isPreconnectedInProof_12 : sc.T ^ c ≤ h := hS.isDedekindDomainNeIsIntegral.hPowLeH
+  have isPreconnectedInProof_12 : sc.T ^ c ≤ h := hS.scales.hPowLeH
   have hScEqHT_2 : (1 : ℝ) ≤ sc.T ^ c := one_le_pow₀ coefficientNormInProof
   have hh1Impl : (1 : ℝ) ≤ h := hScEqHT_2.trans isPreconnectedInProof_12
   have hMulEqOneLeMulOfOneLeOfOneLe : (1 : ℝ) ≤ h * sc.T := one_le_mul_of_one_le_of_one_le hh1Impl coefficientNormInProof
@@ -136,14 +136,14 @@ theorem powLeSubring_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
   have hMatrixZModEqZMod := hS.mono hx (show addSubgroupInProof_2 ≤ C₁ by omega) (show cr ≤ c by omega)
   have invLeInv : ParWidthFactorialBoundTestData c₀ sc hS.normLePow := by
     refine ⟨⟨?_, hS.hExistsCongrBound_2⟩, hS0.wide⟩
-    rw [hS.isDedekindDomainNeIsIntegral.fderivEqElim]
+    rw [hS.scales.fderivEqElim]
     exact inv_anti₀ (pow_pos hLtOfLtOfLeIdentity _) (pow_le_pow_right₀ coefficientNormInProof (by omega))
   have hϖ : ((toNNRealInProof_12 h : ℝ≥0) : ℝ) = 2 / 5 * h := by
     unfold toNNRealInProof_12; exact Real.coe_toNNReal _ (by linarith)
   have hRT : (R : ℝ) ≤ toNNRealInProof_12 h * sc.T := by
     refine hR.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
     exact (pow_le_pow_right₀ hOneStrictBound_2 (by omega)).trans hS.hPowBound_11
-  obtain ⟨𝓔, hNeInProof, hinj, hbdImpl, hWideSubfieldIdentity⟩ := AffineHeightInlIdentityCondition w sc hS.normLePow invLeInv hST.wide hST.hExistsCongrBound hST.isDedekindDomainNeIsIntegral.hPowBound_15 hS.isDedekindDomainNeIsIntegral.fderivEqElim hS.subfieldIdentity_2
+  obtain ⟨𝓔, hNeInProof, hinj, hbdImpl, hWideSubfieldIdentity⟩ := AffineHeightInlIdentityCondition w sc hS.normLePow invLeInv hST.wide hST.hExistsCongrBound hST.scales.hPowBound_15 hS.scales.fderivEqElim hS.subfieldIdentity_2
     ε Θ n κ hS.ε_pos hS.cardDepLe (by show η ≤ 1 / 10; linarith [hS.existsCongr]) hS.hPowIdentity hn1 hS.natAbsLeSubgroup hS.realInProof_9 hS.realInProof_13 hS.hLe_39
     hS.hLogBound_18 hS.leTransLe hST.realInProof_20 hST.hPowBound_11 (toNNRealInProof_12 h) kl kl hMap le_rfl (le_of_eq rfl)
     (by
@@ -257,7 +257,7 @@ theorem powLeSubring_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
   have smoothCurve_4 : ((TorsionValuationSubringCondition : ℝ) / ε) ^ n * sc.T ^ gam_2 ≤ W :=
     (hPowEqBy_429 _ _ (Nat.cast_nonneg _) (by exact_mod_cast (show TorsionValuationSubringCondition ≤ C₁ by omega)) (by omega)).trans hByIdentity_91
   have hExistsCongrIdentity := artinLSeriesBaseGt (q := W) (funext fun α => icoIndicatorEqMatrix hCNeAdd.hh hCNeAdd.hη hCNeAdd.existsCongr kl hMap α)
-    (P := fun f => Le zMod_2 (famMatrix (w := w) 𝓔 subringInProof_13 (toNNRealInProof_12 h) R) (FamImpl.productSubmodules f)
+    (P := fun f => Le zMod_2 (famMatrix (w := w) 𝓔 subringInProof_13 (toNNRealInProof_12 h) R) (FamImpl.pi f)
       ((TorsionValuationSubringCondition : ℝ) * n ^ 3 * Real.sqrt (ε * κ) + ResidueFamilyEstimates.oneInProof sc 7 + ResidueFamilyEstimates.oneInProof sc 9))
     (existsMatrixFinrank W hLeTransIdentity_40 smoothCurve_4)
   have hSubringEqBy_7 : (W : ℝ) * sc.T ^ 10 ≤ subringInProof_13 := by

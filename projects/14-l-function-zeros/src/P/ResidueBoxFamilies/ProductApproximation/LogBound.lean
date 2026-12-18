@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.PostCarrier.LeSubOfAddLeOneSubInvLeLogOfPosTheory
+namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier.LeSubOfAddLeOneSubInvLeLogOfPosTheory
 
 theorem logBound_13 {β logBound_706 B C' x Y : ℝ} {n r G' eq eq₁ w : ℕ} (hβ : 0 < β) (hValuePos_48 : 0 < logBound_706)
     (hPL : 3 * |B| + |C'| + logBound_706 + 300 / β + 30 ≤ Real.log x) (frameInProof_5 : 10 ^ 4 ≤ Real.log x)
@@ -73,4 +73,4 @@ theorem logBound_13 {β logBound_706 B C' x Y : ℝ} {n r G' eq eq₁ w : ℕ} (
   rw [hcast]
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.PostCarrier.LeSubOfAddLeOneSubInvLeLogOfPosTheory
+end ArtinLSeries.ProductFamilyEstimates.PostCarrier.LeSubOfAddLeOneSubInvLeLogOfPosTheory

@@ -1,4 +1,4 @@
-import P.EffectiveAbelianVarieties.RiemannForms.IsForm
+import P.EffectiveAbelianVarieties.RiemannForms.IsNormalizedPeriodMatrix
 import P.EffectiveAbelianVarieties.RiemannForms.MulIdentity2
 import P.EffectiveAbelianVarieties.RiemannForms.MulIdentity
 import P.EffectiveAbelianVarieties.RiemannForms.ComputableSum
@@ -50,7 +50,7 @@ theorem BijectiveCondition.existsSubalgebraAlgebraicIndependent {Ω : Matrix (Fi
 
 theorem MatrixSquareAlternatingBlockData.mulIdentity_200 (h : BijectiveCondition P j) (p : MatrixSquareAlternatingBlockData j E) :
     ∃ (W N : Matrix (Fin g) (Fin g) ℂ) (C : Matrix (Fin g ⊕ Fin g) κ ℤ) (D : Matrix κ (Fin g ⊕ Fin g) ℤ),
-      IsFormImpl P W ∧ N.det ≠ 0 ∧ N * (matrixInProof_84 W * C.map ((↑) : ℤ → ℂ)) = P ∧ Cᵀ * -J (Fin g) ℤ * C = E ∧
+      IsNormalizedPeriodMatrix P W ∧ N.det ≠ 0 ∧ N * (matrixInProof_84 W * C.map ((↑) : ℤ → ℂ)) = P ∧ Cᵀ * -J (Fin g) ℤ * C = E ∧
         C * D = 1 := by
   obtain ⟨W, N, C, s, d, e, f⟩ := mulIdentity_43 h p.alternating p.positive
   have inv : C * (E⁻¹ * (Cᵀ * -J (Fin g) ℤ)) = 1 := (mul_eq_one_comm_of_equiv (Fintype.equivOfCardEq h.cardEqIdeal)).1 (by
@@ -90,7 +90,7 @@ theorem isOfFinOrderEqSum (M₀ : M ≠ 0) (h8Impl : 8 ∣ M) {n : ℕ} (hn : su
   rw [Pi.smul_apply, smul_eq_mul, div_mul_comm, show _ / _ = _ / _ from congrFun q (s, r), div_mul_cancel₀ _ hr]
 
 theorem BijectiveCondition.formDet (h : BijectiveCondition P j) (M₀ : M ≠ 0) (h8Impl : 8 ∣ M) (level : factorialInProof_6 g ∣ M) {n : ℕ}
-    (hn : sumInProof_5 g M H ≤ n) (k : ∀ W, IsFormImpl P W → ∃ (L : GaloisIsCommMonObjOfIsProperOfTheory.snocLast) (_ : NumberField L) (z : MatrixRootIntermediateFieldData g M L),
+    (hn : sumInProof_5 g M H ≤ n) (k : ∀ W, IsNormalizedPeriodMatrix P W → ∃ (L : GaloisIsCommMonObjOfIsProperOfTheory.snocLast) (_ : NumberField L) (z : MatrixRootIntermediateFieldData g M L),
       z.Ω = W ∧ finrank ℚ L ≤ H ∧ mulHeight z.y ≤ H) : MatrixSubringMatrixCondition j n := fun F p => by
   choose W N C D form det mapsToIdentity mNePolynomial inv using fun i => (p i).mulIdentity_200 h
   choose L _ z e hd hy using fun i => k _ (form i)

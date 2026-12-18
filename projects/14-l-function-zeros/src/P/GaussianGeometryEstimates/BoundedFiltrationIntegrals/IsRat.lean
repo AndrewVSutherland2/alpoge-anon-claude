@@ -161,16 +161,16 @@ theorem distBound_31 (hA : NumberFieldAlgebraMapCondition d C) {y z : A.M.F} {R 
   have differentiableOnEqExp := mul_le_mul_of_nonneg_left ((Real.log_le_sub_one_of_pos hS).trans
     (sub_le_self _ one_pos.le)) (mul_nonneg hA.nonneg (by linarith : 0 ≤ S))
   have col := fun ℓ : Nat.Primes =>
-    mul_nonneg (Real.log_natCast_nonneg ℓ) (ArithmeticGaussianGeometry.scalarColumnImageNonneg ℓ y' z')
+    mul_nonneg (Real.log_natCast_nonneg ℓ) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg ℓ y' z')
   have hT := fun T => (d.summableGtLog_2 hδ xEqZero subringInProof_8 hMonoIdentity_40 CardSubringCondition).sum_le_tsum T fun ℓ _ => col ℓ
   have h0 := hT ∅
   rw [Finset.sum_empty] at h0
   simp only [ArakelovDegree.primesLog] at box
-  refine ⟨y', z', fun P => A.scalarColumnImage P y' z', valueEqZero_14, totalDegreeEqElim, xEqZero.box subringInProof_8, (my.2.box idealMvPolynomial.2).mono (by linarith),
-    by linarith, fun P => ArithmeticGaussianGeometry.scalarColumnImageNonneg P _ _, fun T => ?_, fun P => ?_⟩
-  · simp only [mul_comm (A.scalarColumnImage _ y' z')]
+  refine ⟨y', z', fun P => A.localBoxSumDefect P y' z', valueEqZero_14, totalDegreeEqElim, xEqZero.box subringInProof_8, (my.2.box idealMvPolynomial.2).mono (by linarith),
+    by linarith, fun P => ArithmeticGaussianGeometry.localBoxSumDefectNonneg P _ _, fun T => ?_, fun P => ?_⟩
+  · simp only [mul_comm (A.localBoxSumDefect _ y' z')]
     linarith [hT T, d.valueNonneg_4 (xEqZero.box subringInProof_8)]
-  · obtain ⟨h₁, h₂⟩ := d.distLeScalarColumnImage hδ xEqZero subringInProof_8 hMonoIdentity_40 CardSubringCondition P
+  · obtain ⟨h₁, h₂⟩ := d.distLeLocalBoxSumDefect hδ xEqZero subringInProof_8 hMonoIdentity_40 CardSubringCondition P
     refine ⟨h₁, ?_⟩
     rw [integrableOnEqIoi, integrableOnEqIoi, ArithmeticGaussianGeometry.resIdentity_3, ArithmeticGaussianGeometry.resIdentity_3]
     linarith

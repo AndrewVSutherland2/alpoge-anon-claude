@@ -4,7 +4,7 @@ import P.SpecialClosureComplexity.Eigenspaces.BaseSupportEquivBaseSupp
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.W
+namespace PureShimura.MatrixLieAlgebras.W
 open Matrix Module PureShimura.L
 open Lie (Sub)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -233,4 +233,4 @@ theorem lift {V : subringInProof_5 n K} (s : Sub L V) (h : submoduleSubgroup_2 L
     rw [map_sum]
     exact Finset.sum_congr rfl fun p _ => by rw [map_smul, hm]; exact congrArg (· • σ p) (D1 z p)
 
-end PureShimura.BinaryPolynomialImpl.W
+end PureShimura.MatrixLieAlgebras.W

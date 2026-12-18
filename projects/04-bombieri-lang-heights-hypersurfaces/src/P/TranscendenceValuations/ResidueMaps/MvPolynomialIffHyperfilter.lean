@@ -10,7 +10,7 @@ open UniformBoundedness.ReductionModP.J
 open UniformBoundedness.ReductionModP (frameInProof arithmeticEqMvPolynomial)
 open DynamicalSetting (AlgebraicClosureCarrier)
 
-theorem mvPolynomialIffHyperfilter (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) : UniformBounds.SubringCharZeroCondition_2 := by
+theorem mvPolynomialIffHyperfilter (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) : UniformBounds.SubringCharZeroCondition_2 := by
   intro W R L σ _ _ _ _ _ z s r G H s0 subgroupInProof_16 frameIsForm D isHomogeneousIdentity
   have fr : ∀ {z : σ → L} {D}, subringInProof_4 (k := AlgebraicClosureCarrier) z D → frameInProof (k := AlgebraicClosureCarrier) z D := fun h => ⟨h.dual, h.tb.1, h.fin, h.totalDegreeEqAeval_2⟩
   obtain ⟨M, ptsImage, intermediateFieldInProof_7, aevalEqZero⟩ := natDegreeEqZeroLocus (fun M : Submodule AlgebraicClosureCarrier L => UniformBoundedness.RelativeReductionModP.ValuationCondition W z s G {r} (fun _ => H) M)

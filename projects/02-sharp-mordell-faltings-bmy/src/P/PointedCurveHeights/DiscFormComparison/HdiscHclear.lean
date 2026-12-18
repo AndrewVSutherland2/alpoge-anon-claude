@@ -6,7 +6,7 @@ open NumberField
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ValuationSubringSubfieldDerivation
-open GenusImpl GenusImpl.NormalForms DiscFormComparison
+open PointedCurveNormalForms PointedCurveNormalForms.NormalForms DiscFormComparison
 
 private theorem algebraMapIdentity_432 {E : Type} [Field E] (e : E) (k : ℤ) :
     (algebraMap E E⸨X⸩ e).coeff k = if k = 0 then e else 0 := by

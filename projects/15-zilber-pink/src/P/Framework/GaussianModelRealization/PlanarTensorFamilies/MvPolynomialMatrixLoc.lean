@@ -73,7 +73,7 @@ theorem Loc.natDegreeNeEval [Fintype A] {e e' : mvPolynomialMatrix A} (h : e.Loc
   · obtain ⟨α, -, hα⟩ := exists_ne_zero_of_sum_ne_zero h0
     exact hw α x x' (right_ne_zero_of_mul hα) hK0
 
-theorem Loc.comapSubmodule {e e' : mvPolynomialMatrix A} (h : e.Loc e') (f : B → A) : (e.comapSubmodule f).Loc (e'.comapSubmodule f) :=
+theorem Loc.comap {e e' : mvPolynomialMatrix A} (h : e.Loc e') (f : B → A) : (e.comap f).Loc (e'.comap f) :=
   let ⟨K, hK, hT, hw⟩ := h
   ⟨K, hK, fun b => hT (f b), fun b => hw (f b)⟩
 
@@ -134,7 +134,7 @@ theorem Loc.mul {e e' : mvPolynomialMatrix A} {f f' : mvPolynomialMatrix B} (h :
       (hw' _ _ _ (right_ne_zero_of_mul h0) (right_ne_zero_of_mul hK0))
 
 theorem productSubmodulesEqSum {P : Type} [Fintype P] {A : P → Type} (e : ∀ p, mvPolynomialMatrix (A p)) (x) :
-    (productSubmodules e).supportLeUniv x = ∑ p, (e p).supportLeUniv fun l => x ⟨p, l⟩ := by
+    (pi e).supportLeUniv x = ∑ p, (e p).supportLeUniv fun l => x ⟨p, l⟩ := by
   change ∑ l : (p : P) × (e p).L, _ + ∑ p, (e p).finsuppStrictBound = _
   rw [Fintype.sum_sigma, ← sum_add_distrib]
   rfl

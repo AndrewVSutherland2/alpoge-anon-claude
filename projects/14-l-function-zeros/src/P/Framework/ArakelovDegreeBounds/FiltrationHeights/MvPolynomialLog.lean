@@ -1,7 +1,7 @@
 module
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.DivRightStep
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.AddBound
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GaussianReal
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.HasSumLogMulPadicValInt
@@ -113,9 +113,9 @@ theorem measureInProof_4 : ∀ᶠ C in atTop, d.LogPrimesLogCondition C := by
   linarith
 
 include d in
-theorem scalarColumnImageBound_3 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
+theorem localBoxSumDefectBound_3 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R)
     (ℓ : Nat.Primes) (n : A.X ℓ) (hn : (A.pl ℓ).integralIdentity n = 0) :
-    (A.pl ℓ).b y n + (A.pl ℓ).b z n - A.scalarColumnImage ℓ y z ≤ (A.pl ℓ).b (y ⊞₂ z) n := by
+    (A.pl ℓ).b y n + (A.pl ℓ).b z n - A.localBoxSumDefect ℓ y z ≤ (A.pl ℓ).b (y ⊞₂ z) n := by
   have key := d.stepBoundInProof_10 hδ (le_max_right R δ) xEqZero subringInProof_8 (hy.lowNegLeNeg (le_max_left R δ))
     (hz.lowNegLeNeg (le_max_left R δ)) (fun S => A.grpOverPrimes ℓ S n) (ArithmeticGaussianGeometry.subEqZero_5 ℓ n) (ArithmeticGaussianGeometry.subEqZero_4 ℓ hn)
     (fun hMap_8 => if hMap_8 = ℓ then -1 else 0) (1 / Real.log 2) (fun hMap_8 => ?_) 0 le_rfl fun S S' hS hS' => ?_
@@ -132,11 +132,11 @@ theorem scalarColumnImageBound_3 (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerat
   · simp only [sumIdentity_578]
     linarith [ArithmeticGaussianGeometry.addBound_86 ℓ d hS hS' n]
 include d in
-theorem distLeScalarColumnImage (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R) (P : Nat.Primes) :
-    dist (A.reduceFiltration P (y ⊞₂ z)) (A.reduceFiltration P y ⊞₂ A.reduceFiltration P z) ^ 2 ≤ 8 * R * A.scalarColumnImage P y z ∧
-      conePairing (A.reduceFiltration P y) (A.reduceFiltration P z) ≤ conePairing y z + 4 * R * A.scalarColumnImage P y z := by
+theorem distLeLocalBoxSumDefect (hδ : 0 < δ) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z) (hy : StepLogCondition y δ R) (hz : StepLogCondition z δ R) (P : Nat.Primes) :
+    dist (A.reduceFiltration P (y ⊞₂ z)) (A.reduceFiltration P y ⊞₂ A.reduceFiltration P z) ^ 2 ≤ 8 * R * A.localBoxSumDefect P y z ∧
+      conePairing (A.reduceFiltration P y) (A.reduceFiltration P z) ≤ conePairing y z + 4 * R * A.localBoxSumDefect P y z := by
   have hR := rNonneg hy
-  have hl := mul_le_mul_of_nonneg_left (d.measureLeScalarColumnImage hδ xEqZero subringInProof_8 hy hz P) (by linarith : 0 ≤ 2 * (R + R))
+  have hl := mul_le_mul_of_nonneg_left (d.measureLeLocalBoxSumDefect hδ xEqZero subringInProof_8 hy hz P) (by linarith : 0 ≤ 2 * (R + R))
   obtain ⟨h1, h2⟩ := L2Filtration.distLeMeasure (ArithmeticGaussianGeometry.resInProof_11 P (StepLogCondition.box hδ hy hz)).existsComputableEffectiveCase
     (StepLogCondition.box hδ (ArithmeticGaussianGeometry.resInProof_11 P hy) (ArithmeticGaussianGeometry.resInProof_11 P hz)).existsComputableEffectiveCase
   have e1 := powEqMatrix y z
@@ -227,9 +227,9 @@ theorem logBound_30 {C : ℝ} (hC : d.LogPrimesLogCondition C) (hδ : 0 < δ) (h
     d.suppLog ν (y ⊞₂ z) ≤ d.suppLog ν y + d.suppLog ν z + C * R * Real.log (2 * R / δ) := by
   have hb := hC y z δ R hδ hR xEqZero subringInProof_8 hy hz
   have hc := (d.summableGtLog_2 hδ xEqZero subringInProof_8 hy hz).sum_le_tsum ν.supp fun ℓ _ =>
-    mul_nonneg (logNonneg_38 ℓ) (ArithmeticGaussianGeometry.scalarColumnImageNonneg ℓ y z)
+    mul_nonneg (logNonneg_38 ℓ) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg ℓ y z)
   have hl := Finset.sum_le_sum fun ℓ (_ : ℓ ∈ ν.supp) => mul_le_mul_of_nonneg_left
-    (d.scalarColumnImageBound_3 hδ xEqZero subringInProof_8 hy hz ℓ _ (ν.integralIdentity ℓ)) (logNonneg_38 ℓ)
+    (d.localBoxSumDefectBound_3 hδ xEqZero subringInProof_8 hy hz ℓ _ (ν.integralIdentity ℓ)) (logNonneg_38 ℓ)
   simp only [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib] at hl
   simp only [suppLog, primesLog] at hb ⊢
   linarith

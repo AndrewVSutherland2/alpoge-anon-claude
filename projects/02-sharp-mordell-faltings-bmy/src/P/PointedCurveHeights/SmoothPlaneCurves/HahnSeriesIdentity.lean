@@ -8,7 +8,7 @@ open MvPolynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves.MonicEvalEvalCondition
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {R : Type} [CommRing R]
 

@@ -25,7 +25,7 @@ private theorem boundNonneg (τ : S.valuationLePow_3.CharZeroInjectiveCondition)
   · exact mul_nonneg (by positivity) (valueNonneg_235 S τ hm)
 
 private theorem pairwiseEqValuationBound (τ : S.valuationLePow_3.CharZeroInjectiveCondition) :
-    ∃ (g : ProjectiveVarietiesImpl) (I : Fin τ.m → ℕ → Finset MixedAlphabetIndex) (n : Fin τ.m → S.MvPolynomialAevalCondition),
+    ∃ (g : RenamingSeq) (I : Fin τ.m → ℕ → Finset MixedAlphabetIndex) (n : Fin τ.m → S.MvPolynomialAevalCondition),
       (∀ i, Pairwise fun k k' => Disjoint (I k i) (I k' i)) ∧ ∀ k, S.IntegralIdentityFilterCondition (τ.u k) (n k) ∧
         S.mvPolynomialEqAeval (τ.u k) (n k) = τ.pt k ∧ ∀ i, ∀ ℓ ∈ valueEqZero_7 (τ.u k i), ∀ h ∈ adjoinLeSubmodule (coordinatePartition (I k i)),
           (g i * h * (g i)⁻¹) • n k i ℓ = n k i ℓ := by

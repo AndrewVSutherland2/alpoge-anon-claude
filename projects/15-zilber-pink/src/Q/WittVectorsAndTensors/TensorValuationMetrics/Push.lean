@@ -21,7 +21,7 @@ lemma submoduleAddSubmonoid.ext' (h : submoduleAddSubmonoid φ) (f : V → W) (�
       0 < B S ∧ MeasureSubgroupEquivCondition (up f T.f) (U * S).f ∧ r = φ T / B S} := ⟨_, fun _ => rfl⟩
   have memSupportIffCoeffSum : ∀ U S : DerivationConstLinOrdCases K W, (U * S).f = kroneckerMapEqTrace U.f S.f := fun _ _ => rfl
   have of : ∀ z, (1 : DerivationConstLinOrdCases K W).f z = 1 := fun _ => rfl
-  have constantZeroImpl : 0 < B 1 := B1Impl ▸ one_pos
+  have argumentInProof_141 : 0 < B 1 := B1Impl ▸ one_pos
   have e0 : ∀ U : DerivationConstLinOrdCases K W, MeasureSubgroupEquivCondition (up f (matrixInProof_26 (0 : (V → Empty) → K)).f) (U * 1).f :=
     fun _ => ⟨0, fun x => (x default).elim⟩
   have hi : ∀ U (T : DerivationConstLinOrdCases K V) S, 0 < B S → MeasureSubgroupEquivCondition (up f T.f) (U * S).f → φ T / B S ≤ ψ U := by
@@ -35,8 +35,8 @@ lemma submoduleAddSubmonoid.ext' (h : submoduleAddSubmonoid φ) (f : V → W) (�
       ψ U ≤ c := by
     intro U c H
     rw [hψ]
-    exact csSup_le ⟨_, _, 1, constantZeroImpl, e0 U, rfl⟩ fun _ ⟨T, S, hS, hT, e⟩ => e ▸ H T S hS hT
-  have nn : ∀ U, 0 ≤ ψ U := fun U => (div_nonneg (h.valueNonneg_3 _) constantZeroImpl.le).trans (hi U _ 1 constantZeroImpl (e0 U))
+    exact csSup_le ⟨_, _, 1, argumentInProof_141, e0 U, rfl⟩ fun _ ⟨T, S, hS, hT, e⟩ => e ▸ H T S hS hT
+  have nn : ∀ U, 0 ≤ ψ U := fun U => (div_nonneg (h.valueNonneg_3 _) argumentInProof_141.le).trans (hi U _ 1 argumentInProof_141 (e0 U))
   have z0 : ∀ T : DerivationConstLinOrdCases K V, (∀ x, T.f x = 0) → φ T = 0 := by
     rintro ⟨X, F⟩ hF
     obtain rfl : F = 0 := funext hF
@@ -70,7 +70,7 @@ lemma submoduleAddSubmonoid.ext' (h : submoduleAddSubmonoid φ) (f : V → W) (�
       (lo 1 1 fun T S hS hT => by
         rw [div_le_iff₀ hS, one_mul]; simpa [matrixInProof_20, B1Impl] using BbImpl T _ hT)
       (by simpa [h.one, B1Impl] using
-        hi 1 1 1 constantZeroImpl (MeasureSubgroupEquivCondition.sub' (fun _ _ => ((), ())) fun _ => (mul_one _).symm)))
+        hi 1 1 1 argumentInProof_141 (MeasureSubgroupEquivCondition.sub' (fun _ _ => ((), ())) fun _ => (mul_one _).symm)))
     {r | (∃ S, 0 < B S ∧ r = (1, S, B S, 1)) ∨ ∃ T : DerivationConstLinOrdCases K V, r = (φ T, 1, 1, matrixInProof_26 (up f T.f))} (by
       rintro _ (⟨S, hS, rfl⟩ | ⟨T, rfl⟩) U <;> dsimp only <;> rw [one_mul (ψ _)]
       · refine lo _ _ fun T S' hS' hT => ?_

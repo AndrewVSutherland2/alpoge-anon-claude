@@ -6,7 +6,7 @@ import P.ClassFieldTheory.HerbrandQuotients.FinrankIdentity2
 import P.ClassFieldTheory.HerbrandQuotients.CardEqOne
 import P.ClassFieldTheory.HerbrandQuotients.SubgroupLeCard
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -45,4 +45,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

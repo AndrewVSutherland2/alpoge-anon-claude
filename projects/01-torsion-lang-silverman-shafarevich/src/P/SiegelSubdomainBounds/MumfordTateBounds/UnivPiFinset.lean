@@ -2,7 +2,7 @@ import P.SiegelModularVarieties.AnalyticDiscs.ContainsSpecialLinearLieCondition
 import P.MumfordTateHeights.ThetaFunctions.ContainsSpecialLinearCardCondition
 import P.SiegelSubdomainBounds.SiegelReductionTheory.CardFactorial2
 import P.SiegelSubdomainBounds.SiegelReductionTheory.HcCardFactorial2
-import P.MumfordTateHeights.ThetaFunctions.StatementEqProofType
+import P.MumfordTateHeights.ThetaFunctions.ExistsSubCommuteOfSliceEq
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +15,7 @@ section
 variable {κ : Type} [Fintype κ] [DecidableEq κ]
 
 
-theorem mulBoundInProof_200 {c : ℝ} (hc : 0 < c) {R₀ : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hκ : Fintype.card κ ≤ R₀) (hcR : c⁻¹ ≤ R₀) :
+theorem mulBoundInProof_200 {c : ℝ} (hc : 0 < c) {R₀ : ℕ} (hR : SiegelOptimalBounds.IsLarge R₀) (hκ : Fintype.card κ ≤ R₀) (hcR : c⁻¹ ≤ R₀) :
     ∃ C : ℝ, C ≤ SiegelOptimalBounds.E 5 R₀ ∧ ∀ (Q : Matrix κ κ ℝ) χ
     (A : Matrix κ κ ℤ) (ε ν : ℝ), submoduleInProof_3 c Q χ → 0 < ν → (matrixInProof_33 A)ᵀ * Q = ε • (Q * matrixInProof_33 A) →
     ε * (matrixInProof_33 A * matrixInProof_33 A).trace ≤ ν → ∀ i j, |(A i j : ℝ)| ≤ C * ν := by
@@ -29,7 +29,7 @@ theorem mulBoundInProof_200 {c : ℝ} (hc : 0 < c) {R₀ : ℕ} (hR : SiegelOpti
   · rw [mul_assoc, h1, mul_smul_comm, nonsing_inv_mul_cancel_left _ _ u]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨A, rfl, rfl⟩)
 
-theorem mulBoundInProof_53 (s3Impl : NumberFieldIndepConditionCondition) {c : ℝ} (hc : 0 < c) {R₀ : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hκ : Fintype.card (κ ⊕ κ) ≤ R₀) (hcR : c⁻¹ ≤ R₀) :
+theorem mulBoundInProof_53 (s3Impl : NumberFieldIndepConditionCondition) {c : ℝ} (hc : 0 < c) {R₀ : ℕ} (hR : SiegelOptimalBounds.IsLarge R₀) (hκ : Fintype.card (κ ⊕ κ) ≤ R₀) (hcR : c⁻¹ ≤ R₀) :
     ∃ C : ℝ, C ≤ SiegelOptimalBounds.E 5 R₀ ∧ ∀ (Q Q' : Matrix κ κ ℝ) χ χ'
     (B B' : Matrix κ κ ℤ) (ν : ℝ), submoduleInProof_3 c Q χ → submoduleInProof_3 c Q' χ' → 0 < ν → Q * matrixInProof_33 B' = (Q' * matrixInProof_33 B)ᵀ →
     2 * (matrixInProof_33 B' * matrixInProof_33 B).trace ≤ ν → ∀ i j, |(B i j : ℝ)| ≤ C * ν := by
@@ -48,7 +48,7 @@ theorem mulBoundInProof_53 (s3Impl : NumberFieldIndepConditionCondition) {c : �
 
 end
 
-theorem existsSubmoduleMatrix_2 (s3Impl : NumberFieldIndepConditionCondition) {c : ℝ} (hc : 0 < c) {R₀ : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hκ : g ≤ R₀) (hcR : c⁻¹ ≤ R₀) :
+theorem existsSubmoduleMatrix_2 (s3Impl : NumberFieldIndepConditionCondition) {c : ℝ} (hc : 0 < c) {R₀ : ℕ} (hR : SiegelOptimalBounds.IsLarge R₀) (hκ : g ≤ R₀) (hcR : c⁻¹ ≤ R₀) :
     ∃ c' : ℝ, c'⁻¹ ≤ SiegelOptimalBounds.E 4 R₀ ∧ 0 < c' ∧ ∀ τ : Pt g,
     MatrixIsSymmHermiteHermiteData c τ → ∃ χ, submoduleInProof_3 c' (matrixInProof_17 τ ⊗ₖ (matrixInProof_17 τ)⁻¹) χ := by
   obtain ⟨a, b1Impl, ha, H⟩ := cardFactorial_3 g c hc R₀ hR hκ hcR
@@ -59,7 +59,7 @@ theorem existsSubmoduleMatrix_2 (s3Impl : NumberFieldIndepConditionCondition) {c
     pow_pos this 2, fun τ h => ⟨_, ((s3Impl _ _ _ _ _ this ((s3Impl _ Unit _ _ _ ha (H τ h).1).1 _ this
     (min_le_left _ _))).2 _ _ ((s3Impl _ Unit _ _ _ hb (H' _ _ (H τ h).1).2).1 _ this (min_le_right _ _))).1⟩⟩
 
-theorem hcMulBound (h1 : coefficientNormImpl) (h2 : TendstoFilterCondition) (h5 : LieSubmoduleCondition) (s3Impl : NumberFieldIndepConditionCondition) : ContainsSpecialLinearLieCondition_11 := fun g c hc R₀ hR hκ hcR => by
+theorem hcMulBound (h1 : ComplexStructureFacts) (h2 : TendstoFilterCondition) (h5 : LieSubmoduleCondition) (s3Impl : NumberFieldIndepConditionCondition) : ContainsSpecialLinearLieCondition_11 := fun g c hc R₀ hR hκ hcR => by
   obtain ⟨c', b1Impl, hc', w⟩ := existsSubmoduleMatrix_2 (g := g) s3Impl hc hR hκ hcR
   obtain ⟨C, b2Impl, H⟩ := mulBoundInProof_53 (κ := idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) s3Impl hc' (hR.E 4) (SiegelOptimalBounds.up (SiegelOptimalBounds.cardBound_143 hR hκ)) b1Impl
   rw [SiegelOptimalBounds.addIdentity_3] at b2Impl
@@ -106,8 +106,8 @@ theorem hcMulBound (h1 : coefficientNormImpl) (h2 : TendstoFilterCondition) (h5 
       ← transpose_mul, i1Impl, transpose_one, one_kronecker_one, one_mul, e, trace_smul, smul_eq_mul]
     nlinarith [mul_le_mul_of_nonneg_left this D0Impl.le]
 
-theorem submoduleLePow_12 (h1 : coefficientNormImpl) (h3 : SubmoduleFinrankCondition) (h4 : ModelSequenceOfBlowupsCondition) (d1 : StdIntermediateFieldCondition) (z2Impl : ThetaFunctions.ContainsSpecialLinearCardCondition_21) (liftExistsNatGe : ContainsSpecialLinearLieCondition_3) {c : ℝ} (hc : 0 < c)
-    {R₀ : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hκ : g ≤ R₀) (hcR : c⁻¹ ≤ R₀) :
+theorem submoduleLePow_12 (h1 : ComplexStructureFacts) (h3 : SubmoduleFinrankCondition) (h4 : ModelSequenceOfBlowupsCondition) (d1 : StdIntermediateFieldCondition) (z2Impl : ThetaFunctions.ContainsSpecialLinearCardCondition_21) (liftExistsNatGe : ContainsSpecialLinearLieCondition_3) {c : ℝ} (hc : 0 < c)
+    {R₀ : ℕ} (hR : SiegelOptimalBounds.IsLarge R₀) (hκ : g ≤ R₀) (hcR : c⁻¹ ≤ R₀) :
     ∃ a : ℕ, a ≤ SiegelOptimalBounds.E 14 R₀ ∧ ∀ (𝔫 : Lie g) τ (X : ℕ) (x : ℝ), X + 2 ≤ x → MatrixIsSymmHermiteHermiteData c τ → SubSubmoduleCondition 𝔫 τ → MatrixSubmoduleCondition (mulEqDiagonal 𝔫) X →
     ∃ (𝔷 : Lie g) (D : ℕ), SubSubmoduleCondition 𝔷 τ ∧ (∀ A ∈ 𝔫, ∀ B ∈ 𝔷, A * B = B * A) ∧
       (∀ Y, SubringIsHomogeneousOneData Y → (∀ A ∈ 𝔫, Y * toR A = toR A * Y) → Y ∈ submoduleInProof_2 𝔷) ∧ MatrixSubmoduleCondition (mulEqDiagonal 𝔷) D ∧ D ≤ x ^ a := by
@@ -139,7 +139,7 @@ theorem submoduleLePow_12 (h1 : coefficientNormImpl) (h3 : SubmoduleFinrankCondi
     ⟨(s2 Y).2 y1Impl, (powMemAddSubmonoid Y).2 y2⟩, b1Impl, b2Impl.trans (up x2Impl (by positivity) (up x2Impl (by positivity)
       (up x2Impl (by positivity) (pow_le_pow_left₀ (by positivity) hx κ) b) b) κ)⟩
 
-theorem leRfl_18 (h1 : coefficientNormImpl) (h2 : TendstoFilterCondition) (h3 : SubmoduleFinrankCondition) (h4 : ModelSequenceOfBlowupsCondition) (h5 : LieSubmoduleCondition) (h9Impl : LieSubmoduleSubmoduleCondition) (h10Impl : LieValuationPrimesCondition) (h12 : SymplecticGroupSubDepCondition)
+theorem leRfl_18 (h1 : ComplexStructureFacts) (h2 : TendstoFilterCondition) (h3 : SubmoduleFinrankCondition) (h4 : ModelSequenceOfBlowupsCondition) (h5 : LieSubmoduleCondition) (h9Impl : LieSubmoduleSubmoduleCondition) (h10Impl : LieValuationPrimesCondition) (h12 : SymplecticGroupSubDepCondition)
     (leCiSupBddAboveRangeLe : SiegelOptimalBounds.ContainsSpecialLinearCondition_5) (d1 : StdIntermediateFieldCondition) (z2Impl : ThetaFunctions.ContainsSpecialLinearCardCondition_21) (liftExistsNatGe : ContainsSpecialLinearLieCondition_3) (ta : ContainsSpecialLinearLieCondition_11) (tb : IntermediateFieldAlgebraicCondition_3) : ContainsSpecialLinearCardCondition_36 :=
     fun g c hc R₀ hR hκ hcR => by
   obtain ⟨a, hValuePos_27, Ha⟩ := submoduleLePow_12 (g := g) h1 h3 h4 d1 z2Impl liftExistsNatGe hc hR hκ hcR
@@ -226,7 +226,7 @@ theorem leRfl_18 (h1 : coefficientNormImpl) (h2 : TendstoFilterCondition) (h3 : 
       (existsMvPolynomialAeval h1 h5 h10Impl h z1Impl powMemAddSubmonoid finCasesExacts idealSpan)
 
 theorem powBoundInProof_1156 (h4 : ModelSequenceOfBlowupsCondition) (h9Impl : LieSubmoduleSubmoduleCondition) (h11Impl : LieSubmoduleSubmoduleCondition_3) (z2Impl : ThetaFunctions.ContainsSpecialLinearCardCondition_21) (liftExistsNatGe : ContainsSpecialLinearLieCondition_3) {c : ℝ} (hc : 0 < c)
-    {R₀ : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hκ : g ≤ R₀) (hcR : c⁻¹ ≤ R₀) :
+    {R₀ : ℕ} (hR : SiegelOptimalBounds.IsLarge R₀) (hκ : g ≤ R₀) (hcR : c⁻¹ ≤ R₀) :
     ∃ κ : ℕ, κ ≤ SiegelOptimalBounds.E 14 R₀ ∧ ∀ (𝔫 : Lie g) τ τ₁ X N₁, MatrixIsSymmHermiteHermiteData c τ₁ → SubSubmoduleCondition 𝔫 τ → 𝔫 ≤ subDep τ → τ₁ ∈ submoduleSubmodule 𝔫 τ → MatrixSubmoduleCondition (mulEqDiagonal 𝔫) X →
       EncArrTopEncData τ₁ N₁ → ∃ N, EncArrTopEncData τ N ∧ N ≤ (X + N₁ + 2) ^ κ := by
   obtain ⟨κ, hAevalEqDFunLike, H⟩ := liftExistsNatGe g c hc R₀ hR hκ hcR
@@ -287,7 +287,7 @@ theorem powBoundInProof_1156 (h4 : ModelSequenceOfBlowupsCondition) (h9Impl : Li
 
 theorem powBoundInProof_896 (h2 : TendstoFilterCondition) (h4 : ModelSequenceOfBlowupsCondition) (h9Impl : LieSubmoduleSubmoduleCondition) (h11Impl : LieSubmoduleSubmoduleCondition_3) (h12 : SymplecticGroupSubDepCondition) (z2Impl : ThetaFunctions.ContainsSpecialLinearCardCondition_21) (subgroupInProof_2 : subgroupInProof_6)
     (liftExistsNatGe : ContainsSpecialLinearLieCondition_3) {c : ℝ} (hc : 0 < c) (R : ∀ τ ∈ pNeEval g, ∃ γ : submoduleAddSubmonoid g, MatrixIsSymmHermiteHermiteData c (arithmeticActionImpl γ.1 τ))
-    {R₀ : ℕ} (hR : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hκ : g ≤ R₀) (hcR : c⁻¹ ≤ R₀) : ∃ κ : ℕ, κ ≤ SiegelOptimalBounds.E 14 R₀ ∧
+    {R₀ : ℕ} (hR : SiegelOptimalBounds.IsLarge R₀) (hκ : g ≤ R₀) (hcR : c⁻¹ ≤ R₀) : ∃ κ : ℕ, κ ≤ SiegelOptimalBounds.E 14 R₀ ∧
     ∀ (𝔫 : Lie g) τ τ₁ X N₁, SubSubmoduleCondition 𝔫 τ → 𝔫 ≤ subDep τ → τ₁ ∈ submoduleSubmodule 𝔫 τ → MatrixSubmoduleCondition (mulEqDiagonal 𝔫) X →
       EncArrTopEncData τ₁ N₁ → ∃ N, EncArrTopEncData τ N ∧ N ≤ (X + N₁ + 2) ^ κ := by
   obtain ⟨κ, β, H⟩ := powBoundInProof_1156 (g := g) h4 h9Impl h11Impl z2Impl liftExistsNatGe hc hR hκ hcR

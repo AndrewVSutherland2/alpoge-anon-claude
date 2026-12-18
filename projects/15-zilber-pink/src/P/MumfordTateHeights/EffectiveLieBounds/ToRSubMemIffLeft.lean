@@ -62,7 +62,7 @@ theorem submoduleIffLinearMap (h : MatrixMatrixCondition 𝔥) {a : matrixSymple
   | add x y _ _ a b => rw [SubringIsHomogeneousOneData, transpose_add, add_mul, mul_add, add_add_add_comm, a, b, add_zero]
   | smul t x _ a => rw [SubringIsHomogeneousOneData, transpose_smul, smul_mul_assoc, mul_smul_comm, ← smul_add, a, smul_zero]
 
-variable (l1 : coefficientNormImpl) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (hT : T ∈ detEqUniv g r)
+variable (l1 : ComplexStructureFacts) (m1 : SubringSubalgebraCondition) (modelInProof : DetMatrixCondition) (hT : T ∈ detEqUniv g r)
 include m1 in
 theorem bIdentityMem (ε : Bool) (h : ConstVarSaturationData 𝔥 B L) : TwoFamGenSymData (mk ε 𝔥 B L) 𝔥 B L ∧ ∀ A ∈ mk ε 𝔥 B L, LowLieCondition A := by
   have k := ((m1 g r).2.2.2 ε 𝔥 B L h).1

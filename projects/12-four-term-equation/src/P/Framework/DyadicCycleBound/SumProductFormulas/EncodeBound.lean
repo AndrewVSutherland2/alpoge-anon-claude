@@ -179,7 +179,7 @@ lemma submoduleGt_21 [Nonempty ι] (h : SubmoduleValCondition s recInl) (ha : Co
     submoduleInProof_14 (10 * card W₀ + 10 * s) fun x => submoduleInProof_46 recInl (a x) (p x) (y x) :=
   submoduleIdentity_8 ha (submoduleGt_8 hy fun _ => .const 0) ((submoduleInProof_14.lift h).comp (g := fun x => Sum.elim (p x) (y x)) (Sum.rec hp hy))
 lemma submoduleGt_32 [Nonempty ι] (h : SubmoduleValCondition s recInl) (ha : CompCondition a) (hp : ∀ i, CompCondition (p · i)) (hy : ∀ i, CompCondition (y · i)) :
-    submoduleInProof_14 (10 * s + 10 * (card P + card W₀)) fun x => lastPairSeventhPowerSum recInl (a x) (p x) (y x) :=
+    submoduleInProof_14 (10 * s + 10 * (card P + card W₀)) fun x => submoduleInProof_175 recInl (a x) (p x) (y x) :=
   submoduleIdentity_8 ha ((submoduleInProof_14.lift h).comp (g := fun x => Sum.elim (p x) (y x)) (Sum.rec hp hy))
     (submoduleGt_3 (submoduleGt_8 hp fun _ => .const 0) (submoduleGt_8 hy fun _ => .const 0))
 

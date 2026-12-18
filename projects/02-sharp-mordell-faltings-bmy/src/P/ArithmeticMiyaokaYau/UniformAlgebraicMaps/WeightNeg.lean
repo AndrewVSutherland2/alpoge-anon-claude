@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl
 
-open Parshin Parshin.DataImpl Parshin.SlopeInequality.MatrixAddRightEmbeddingData ManyIdTheory
+open Parshin Parshin.BranchFrames Parshin.SlopeInequality.MatrixAddRightEmbeddingData ManyIdTheory
 open Parshin.SpecialisationHeights (submatrixDet)
 
 namespace ManyUpdateColTheory

@@ -17,7 +17,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.AuxInsertEraseTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 section Aux
 open ArithmeticProofFramework.PrimePowerModules
@@ -200,23 +200,23 @@ theorem distIdentity_11 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈
     (hi : Indep (fun o i => E' i o) Z) (g : κ × (L ≃ₐ[ℚ] L) → Δ → ZMod ((P : ℕ) ^ n))
     (hJImpl : IsUniformLocal (fun o (i : κ × (L ≃ₐ[ℚ] L)) => E' ((), i.2) o + g i (Z o))) :
     (boxSum Finset.univ fun i : κ × (L ≃ₐ[ℚ] L) =>
-        w.derivationInProof.coneImpl P n (a i) (fun o => E' ((), i.2) o + g i (Z o))) ⊞₂ w.polynomialIdentity P (entropyFiltration w.W Z) =
-      (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.coneImpl P n (∑ k, a (k, p.2)) (E' p)) ⊞₂
+        w.derivationInProof.localDigitFiltration P n (a i) (fun o => E' ((), i.2) o + g i (Z o))) ⊞₂ w.polynomialIdentity P (entropyFiltration w.W Z) =
+      (boxSum Finset.univ fun p : Unit × (L ≃ₐ[ℚ] L) => w.derivationInProof.localDigitFiltration P n (∑ k, a (k, p.2)) (E' p)) ⊞₂
         w.polynomialIdentity P (entropyFiltration w.W Z) := by
   by_cases h7 : 7 ≤ (P : ℕ)
   · have hip := EmptyInterDisjointIffInterEqEmptyTheory.matrixNonpos_6 w hP a ha ha1Impl h01Impl hYIdentity_2 hZImpl E' hEImpl hi g hJImpl
     rw [w.polynomialIdentityEqRes_2 hP hZImpl.1] at hip
     erw [← (w.derivationInProof.core P).rangeStepEq hZImpl.1] at hip
-    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos h7] at hip
+    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos h7] at hip
     rw [← ZeroFreeHalfPlane.spanIdentity_10, ((w.derivationInProof.core P).isometryDistEqEq_2 _ _).1] at hip
     have key := spanIdentity_147 (w.derivationInProof.sys P h7) a ha ha1Impl hYIdentity_2 hZImpl.1 E' hEImpl hi g hJImpl hip
     have keyImpl := congrArg (w.derivationInProof.core P).evalEqZero_2 key
     erw [(w.derivationInProof.core P).coneIdentityMatrixEq, (w.derivationInProof.core P).coneIdentityMatrixEq, (w.derivationInProof.core P).rangeStepEq hZImpl.1] at keyImpl
     simp only [ZeroFreeHalfPlane.spanIdentity_10] at keyImpl
     rw [w.polynomialIdentityEqRes_2 hP hZImpl.1]
-    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_pos h7]
+    simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_pos h7]
     exact keyImpl
-  · simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, dif_neg h7, spanEqZero_6]
+  · simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, dif_neg h7, spanEqZero_6]
 
 theorem matrixEqZero_41 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.submoduleAddSubmonoid) {n : ℕ} [NeZero ((P : ℕ) ^ n)] {κ : Type}
     [Fintype κ] [DecidableEq κ] [DecidableEq (L ≃ₐ[ℚ] L)] (a : κ × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0)
@@ -226,14 +226,14 @@ theorem matrixEqZero_41 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈
     (hi : Indep (fun o i => E' i o) Z) (g : κ × (L ≃ₐ[ℚ] L) → Δ → ZMod ((P : ℕ) ^ n))
     (hJImpl : IsUniformLocal (fun o (i : κ × (L ≃ₐ[ℚ] L)) => E' ((), i.2) o + g i (Z o))) :
     conePairing (boxSum Finset.univ fun i : κ × (L ≃ₐ[ℚ] L) =>
-             w.derivationInProof.coneImpl P n (a i) (fun o => E' ((), i.2) o + g i (Z o))) (w.polynomialIdentity P (entropyFiltration w.W Z)) = 0 := by
+             w.derivationInProof.localDigitFiltration P n (a i) (fun o => E' ((), i.2) o + g i (Z o))) (w.polynomialIdentity P (entropyFiltration w.W Z)) = 0 := by
   refine le_antisymm (EmptyInterDisjointIffInterEqEmptyTheory.matrixNonpos_6 w hP a ha ha1Impl h01Impl hYIdentity_2 hZImpl E' hEImpl hi g hJImpl) ?_
   have hc := matrixIdentity (boxSum Finset.univ fun i : κ × (L ≃ₐ[ℚ] L) =>
-      w.derivationInProof.coneImpl P n (a i) (fun o => E' ((), i.2) o + g i (Z o))) (w.polynomialIdentity P (entropyFiltration w.W Z))
+      w.derivationInProof.localDigitFiltration P n (a i) (fun o => E' ((), i.2) o + g i (Z o))) (w.polynomialIdentity P (entropyFiltration w.W Z))
   have h := ArithmeticProofFramework.ResidueGeometry.matrixBound_2 (w.polynomialIdentity P (entropyFiltration w.W Z)) Finset.univ fun i : κ × (L ≃ₐ[ℚ] L) =>
-    w.derivationInProof.coneImpl P n (a i) (fun o => E' ((), i.2) o + g i (Z o))
+    w.derivationInProof.localDigitFiltration P n (a i) (fun o => E' ((), i.2) o + g i (Z o))
   have h0 : ∑ i : κ × (L ≃ₐ[ℚ] L), conePairing (w.polynomialIdentity P (entropyFiltration w.W Z))
-      (w.derivationInProof.coneImpl P n (a i) (fun o => E' ((), i.2) o + g i (Z o))) = 0 := by
+      (w.derivationInProof.localDigitFiltration P n (a i) (fun o => E' ((), i.2) o + g i (Z o))) = 0 := by
     refine Finset.sum_eq_zero fun i _ => ?_
     obtain ⟨hu, hind⟩ := indepGt_30 E' hEImpl hi g i
     rw [w.polynomialIdentityEqRes_2 hP hZImpl.1]

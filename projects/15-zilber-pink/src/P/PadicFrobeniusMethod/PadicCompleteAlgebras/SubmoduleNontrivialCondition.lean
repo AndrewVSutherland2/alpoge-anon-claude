@@ -33,7 +33,7 @@ def submoduleBinaryPolynomial : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _
     baseVarInProof r.ρ (F.comp y) → submoduleInProof_12 π (constantCoeff.comp f) (Set.range y ∪ {u | ∃ i j, u = g i j})
 theorem finrankEqSubmodule (w : SubringCountableCondition) (valuationEqMinpoly : CoprimeSubalgebraConditionCondition) (matrixInProof_23 : MatrixLiftCondition_2) (psImpl : InjectiveCondition) (cn : IsUnitSubringCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (hc : FiniteIndexCondition) (ld : SubsemiringDepAevalIffCondition_3) : submoduleBinaryPolynomial :=
   submoduleAbsLeGt matrixInProof_23 <| submoduleAbsLeGt (toE (toP PureShimura.FrobeniusLifts.starIdentity_3)) <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt (toE (toP cn)) <| submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt hc <| submoduleAbsLeGt (toE ld) <| submoduleAbsLeGt (toE (toP isHomogeneousMemAlgebraMap)) <|
-    langSilvermanConjectureCanonical fun D _ p _ e _ _ _ ln _ ld _ hc _ isHomogeneousIdentity _ cn _ psImpl _ fb _ matrixInProof_23 r N M countableMvPolynomial a m U φ I l _ n hn b κ V π y g ⟨m', _, hm, auImpl, F⟩ f Z hf hZImpl matrixInProof => by
+    largePrimes_of_forall_gt_three fun D _ p _ e _ _ _ ln _ ld _ hc _ isHomogeneousIdentity _ cn _ psImpl _ fb _ matrixInProof_23 r N M countableMvPolynomial a m U φ I l _ n hn b κ V π y g ⟨m', _, hm, auImpl, F⟩ f Z hf hZImpl matrixInProof => by
   obtain ⟨⟨φ₁, l₁⟩, k₁⟩ := matrixInProof_23 _ b m'
   have ok := ((matrixInProof_23 _ a m).2 _ l).1
   have amInProof := (k₁ _ l₁).1
@@ -70,7 +70,7 @@ def CountGeneralPositionCondition : Prop := SubgroupTopCondition_2 fun {_ _ p _}
     ((∀ r, (p : e.W) ∣ z (y r) - z' (y r)) → z.comp y = z'.comp y ∧ g.map z = g.map z')
 theorem evalEqSuccAbove (w : SubringCountableCondition) (toAffinePoint : PrimeMatrixCondition) (mvPolynomialSubring : IsHausdorffCondition) (zMod_11 : NontrivialIsSaturatedCondition) (psImpl : InjectiveCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (mapDomainEqDegree : submoduleInProof_47) (sp : PolynomialNatDegreeCondition) : CountGeneralPositionCondition :=
   submoduleAbsLeGt psImpl <| submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt mapDomainEqDegree <| submoduleAbsLeGt sp <|
-    langSilvermanConjectureCanonical fun D _ p _ e _ h3 _ sp _ mapDomainEqDegree _ isHomogeneousIdentity _ psImpl N k M countableMvPolynomial a m U φ I _ _ n b κ V π y g s z hz z' e1 => by
+    largePrimes_of_forall_gt_three fun D _ p _ e _ h3 _ sp _ mapDomainEqDegree _ isHomogeneousIdentity _ psImpl N k M countableMvPolynomial a m U φ I _ _ n b κ V π y g s z hz z' e1 => by
   obtain ⟨T, ρ, ρ', h1, h2, h4, x⟩ := prodIdentity_2 (valuationSubringInProof_3 w _) toAffinePoint mvPolynomialSubring s.2.2.1 s.2.2.1
   have finrankEqSubmodule := (valuationSubringInProof_3 w e.toLoc).2.1
   obtain ⟨v, rfl, rfl⟩ := x _ z z' finrankEqSubmodule.2 e1.symm
@@ -97,7 +97,7 @@ def SubmoduleNontrivialCondition : Prop := SubgroupTopCondition_2 fun {_ _ p _} 
   ∀ b κ V π y g, submoduleInProof_7 N b κ I n V π y g → Nontrivial V.S → (∀ r, ∃ v, (p : V.S) ∣ y r - π v) → ∃ y g, submoduleInProof_7 N b κ I n U (.id _) y g
 theorem totalDegreeIffEval (w : SubringCountableCondition) (mvPolynomialSubring : IsHausdorffCondition) (zMod_11 : NontrivialIsSaturatedCondition) (morSubalgebraEndGt : IntermediateFieldIsAlgClosed) (coeffIffRange : MatrixConditionMonotoneCondition_2) (ar : MatrixConditionNontrivialCondition) (matrixInProof_23 : MatrixLiftCondition_2) (hf : filterInProof_11) (finrankEqSubmodule : submoduleBinaryPolynomial) (evalEqSuccAbove : CountGeneralPositionCondition) : SubmoduleNontrivialCondition :=
   submoduleAbsLeGt (toE coeffIffRange) <| submoduleAbsLeGt (toE ar) <| submoduleAbsLeGt matrixInProof_23 <| submoduleAbsLeGt hf <| submoduleAbsLeGt finrankEqSubmodule <| submoduleAbsLeGt evalEqSuccAbove <| submoduleAbsLeGt (toE (toP PureShimura.FrobeniusLifts.starIdentity_3)) <| submoduleAbsLeGt (toE (toP isHomogeneousMemAlgebraMap)) <|
-    langSilvermanConjectureCanonical fun D _ p _ e _ _ _ ln _ fb _ evalEqSuccAbove _ finrankEqSubmodule _ hf _ matrixInProof_23 _ ar _ ⟨r⟩ N M countableMvPolynomial a m U φ I l nb d n hn b κ V π y g s oneLtValuation h => by
+    largePrimes_of_forall_gt_three fun D _ p _ e _ _ _ ln _ fb _ evalEqSuccAbove _ finrankEqSubmodule _ hf _ matrixInProof_23 _ ar _ ⟨r⟩ N M countableMvPolynomial a m U φ I l nb d n hn b κ V π y g s oneLtValuation h => by
   have W := valuationSubringInProof_3 w e.toLoc
   have hm := s.2.2.1
   have st := (((zMod_11 p _ _ U W).2 V π hm).2.2.1 d oneLtValuation).1
@@ -129,7 +129,7 @@ theorem totalDegreeIffEval (w : SubringCountableCondition) (mvPolynomialSubring 
 theorem valueEqZero_174 (w : SubringCountableCondition) (finrankIdentityNeZero : PrimeLiftCondition) (el : IdealIsAdicCompleteCondition) (ex : SubmonoidSubmoduleCondition) (toAffinePoint : PrimeMatrixCondition) (e1 : ProdSymCondition) (mvPolynomialSubring : IsHausdorffCondition) (zMod_11 : NontrivialIsSaturatedCondition) (morSubalgebraEndGt : IntermediateFieldIsAlgClosed) (coeffIffRange : MatrixConditionMonotoneCondition_2) (ar : MatrixConditionNontrivialCondition)
     (matrixInProof_23 : MatrixLiftCondition_2) (cn : IsUnitSubringCondition) (genIdentity : SubfieldSubringCondition) (ch : DetCondition_2) (finrankEqSubmodule : submoduleBinaryPolynomial) (evalEqSuccAbove : CountGeneralPositionCondition) (totalDegreeIffEval : SubmoduleNontrivialCondition) : IsOfFinAddOrderLinearIndependent :=
   submoduleAbsLeGt (toE coeffIffRange) <| submoduleAbsLeGt (toE ar) <| submoduleAbsLeGt matrixInProof_23 <| submoduleAbsLeGt (toE (toP cn)) <| submoduleAbsLeGt genIdentity <| submoduleAbsLeGt ch <| submoduleAbsLeGt finrankEqSubmodule <| submoduleAbsLeGt evalEqSuccAbove <| submoduleAbsLeGt totalDegreeIffEval <|
-    langSilvermanConjectureCanonical fun D _ p _ e _ _ _ totalDegreeIffEval _ evalEqSuccAbove _ finrankEqSubmodule _ ch _ genIdentity _ cn _ matrixInProof_23 _ ar _ ⟨r⟩ N M countableMvPolynomial a m U φ I l nb n hn P hP pPImpl => by
+    largePrimes_of_forall_gt_three fun D _ p _ e _ _ _ totalDegreeIffEval _ evalEqSuccAbove _ finrankEqSubmodule _ ch _ genIdentity _ cn _ matrixInProof_23 _ ar _ ⟨r⟩ N M countableMvPolynomial a m U φ I l nb n hn P hP pPImpl => by
   have W := valuationSubringInProof_3 w e.toLoc
   obtain ⟨-, pa, -, hCardIdentity_7, -, ac, -⟩ := w.2 p e.toLoc
   have cn := fun U I => ((cn _ _ _ ((matrixInProof_23 _ a m).2 _ l).1 e.W rfl e.toRingHomSubtype U W hCardIdentity_7).2 (4 * N + 1) I).1

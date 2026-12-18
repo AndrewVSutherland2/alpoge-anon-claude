@@ -6,7 +6,7 @@ public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ZModIdentity
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.Bound
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.IsEmptyElimSubmodule
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataSwap
-public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ScalarColumnImage
+public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ColumnSegment
 
 @[expose] public section
 
@@ -18,7 +18,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem powBoundInProof_763 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem powBoundInProof_763 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m r₁ r₂ : ℕ) (F F' : ℕ → MvPolynomialSubringCondition L) (n Q : ℕ) [NeZero Q], UltrafilterTendstoTendstoCharZero E m r₁ r₂ F F' → (∃ e, Q = E.P ^ e) →
       E.NumberFieldCloseLogHeightSetupData m (r₁ + r₂) Q → E.NumberFieldCloseLogHeightSetupData m (r₁ + r₂) (Q * E.Υ ^ 2) → E.NumberFieldCloseLogHeightSetupData m (r₁ + r₂) (Q * E.Υ ^ 4) →
       IntegralIdentityLogCondition E.w E.sc m Q → IntegralIdentityLogCondition E.w E.sc m (Q * E.Υ ^ 2) → ((n + r₂ + 1 : ℕ) : ℝ) ≤ E.Z ^ κ →

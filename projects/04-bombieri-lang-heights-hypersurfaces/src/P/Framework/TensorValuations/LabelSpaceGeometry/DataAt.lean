@@ -51,10 +51,10 @@ theorem mulLeB (p : P) (t : ℝ) : ∃ b, ∀ n : ℕ, n * G.d z (G.aMemIntermed
 
 noncomputable def mvPolynomialEqLam (p : P) (t : ℝ) : Germ G z := ⟨fun n => G.aMemIntermediateField z p (projIccZeroLeOne (t / n)), mulLeB G z p t⟩
 
-def dataAt (n : ℕ) : TensorValuation (Germ G z) := (G.comapSubmodule fun p : Germ G z => p.1 n).evalIff n (Nat.cast_nonneg n)
+def dataAt (n : ℕ) : TensorValuation (Germ G z) := (G.comap fun p : Germ G z => p.1 n).evalIff n (Nat.cast_nonneg n)
 
 theorem dataAtEqMul (n : ℕ) (p q : Germ G z) : (dataAt G z n).d p q = n * G.d (p.1 n) (q.1 n) := by
-  rw [dataAt, TensorValuation.evalIffEqMul, TensorValuation.comapSubmoduleIdentity_4]
+  rw [dataAt, TensorValuation.evalIffEqMul, TensorValuation.comapIdentity_4]
 
 theorem iccDistinct {t : ℝ} (ht : 0 ≤ t) :
     ∀ᶠ n : ℕ in hyperfilter ℕ, (n : ℝ) ≠ 0 ∧ t / n ∈ Set.Icc (0 : ℝ) 1 := by
@@ -85,7 +85,7 @@ theorem blowupImpl : ∃ (Q : Type) (G₁ : IccMaxData Q) (mvPolynomialEqLam : P
     · simp only [dataAtEqMul, germInProof_5, rIdentity_13 hr, mulIdentity_108 G _ _ hr]; ring
     · simp only [dataAtEqMul, germInProof_5, rIdentity_13 hr, mulIdentity_118 G _ _ hr]; ring
   refine ⟨Germ G z, ⟨F, germInProof_5 G z, hExpIdentity_4⟩, mvPolynomialEqLam G z, fun O hO => ?_, fun x => ?_, fun p p' s t hs ht => ?_⟩
-  · exact hmodImpl O (Eventually.of_forall fun n => TensorValuation.distLeAdd.evalIff (TensorValuation.distLeAdd.comapSubmodule hO _) _ _)
+  · exact hmodImpl O (Eventually.of_forall fun n => TensorValuation.distLeAdd.evalIff (TensorValuation.distLeAdd.comap hO _) _ _)
   · refine le_of_tendsto (hF _) ?_
     filter_upwards [iccDistinct zero_le_one] with n ⟨hn, hr⟩
     have h := G.evalLePow x.T (fun _ => z) x.y (fun v => G.aMemIntermediateField z (x.y v) (1 / n)) hr fun v => G.hIccEqMul _ _ _ hr

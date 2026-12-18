@@ -87,11 +87,11 @@ theorem existsMatrixDet (subIsSymm : ∀ m, ∃ c, numberFieldInProof m c) (m d 
   rintro c hc ψ a X u rfl hψ u0 mulBoundInProof ir subRightInProof commuteInProof_60 uniformPointsSucc ta hu ⟨Q₀, q0, q1Impl⟩
   have d0 : 0 < ringHomEqSupport a := ir.natDegree_pos
   have : NeZero (ringHomEqSupport a) := ⟨d0.ne'⟩
-  have zilberPinkConjectureEqToL : ringHomEqSupport a ≤ m := (natDegree_le_of_dvd (minpoly_dvd_charpoly a) a.charpoly_monic.ne_zero).trans_eq (by simp)
+  have argumentInProof_167 : ringHomEqSupport a ≤ m := (natDegree_le_of_dvd (minpoly_dvd_charpoly a) a.charpoly_monic.ne_zero).trans_eq (by simp)
   have pairIdentity := m.factorial_pos
   have tb : ∀ Y, X + 2 ≤ Y → m.factorial + 4 * m ≤ t Y ∧ Y * Y ≤ t Y ∧ m * (1 + X * X) ≤ t Y := fun Y h => ht ▸
     ⟨Nat.le_mul_of_pos_right _ (by nlinarith), Nat.le_mul_of_pos_left _ (by omega), Nat.mul_le_mul (by omega) (by nlinarith)⟩
-  have differentiableOnGtEval := Nat.factorial_le zilberPinkConjectureEqToL
+  have differentiableOnGtEval := Nat.factorial_le argumentInProof_167
   obtain ⟨C, modularFormDiscriminant_2, toSubringInProof⟩ := comp ir uniformPointsSucc
   obtain ⟨Y₀, y0Impl, -⟩ := mulIdentity_41 ir (mul_one 1) (Commute.one_right a) (v := 1) (fun z => one_ne_zero (congrFun z ⟨0, by omega⟩)) (one_mulVec _)
   have kroneckerMapEqTrace : R a * R (matrixInProof_383 a 1) = R (matrixInProof_383 a 1) * R C := by simpa using congrArg R (toSubringInProof 1)
@@ -108,7 +108,7 @@ theorem existsMatrixDet (subIsSymm : ∀ m, ∃ c, numberFieldInProof m c) (m d 
     rw [q, q, pull, pull, mulVec_mulVec x, ← kroneckerMapEqTrace, ← mulVec_mulVec]
     exact (q0.mvPowerSeriesDvdDiagonal q1Impl).2.mono q0 (by rw [neg_mul, trace_neg, ← mulMemAdd_3, traceIdentity_17]; exact_mod_cast ta) _
   have algebraMapIdentity_3 : ∀ T, m * (1 + X * X) ≤ T → -(R C * R C).trace ≤ T := fun T l => (neg_le_abs _).trans ((hG.singleEqProdIdentity (o.mul o X.cast_nonneg)).trans (by
-    rw [Fintype.card_fin]; exact_mod_cast (Nat.mul_le_mul_right _ zilberPinkConjectureEqToL).trans l))
+    rw [Fintype.card_fin]; exact_mod_cast (Nat.mul_le_mul_right _ argumentInProof_167).trans l))
   choose P hP using fun i => (Algebra.adjoin_singleton_eq_range_aeval ℝ (R a)).le (hu i).1
   have isUnitDet_3 : ∀ i, u i * R (matrixInProof_383 a 1) = R (matrixInProof_383 a 1) * aeval (R C) (P i) := fun i => hP i ▸ heightConjectureIffRoot kroneckerMapEqTrace _
   have hp : ∀ i, Commute (aeval (R C) (P i)) (R C) ∧ aeval (R C) (P i) * aeval (R C) (P i) = -1 := fun i => ⟨heightConjectureIffRoot rfl _, overEqLift (R1Impl y0Impl) (by

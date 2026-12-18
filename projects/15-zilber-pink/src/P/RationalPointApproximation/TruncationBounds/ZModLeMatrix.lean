@@ -34,7 +34,7 @@ theorem zModLeMatrix_5 {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (
     intro e
     have hj := matrixIdentity_398 u (2 * R) e
     have hjb := matrixIdentity_299 P u (2 * R) e
-    have e1 := comapSubmoduleEqAdd (matrixInProof_66 (zMod_9 u) (2 * R) e) (𝔟.b e) (mulEqPrime x R)
+    have e1 := comapEqAdd (matrixInProof_66 (zMod_9 u) (2 * R) e) (𝔟.b e) (mulEqPrime x R)
     have hred : A.red P (𝔟.b e ⊓ (mulEqPrime x R).comap (matrixInProof_66 (zMod_9 u) (2 * R) e)) ≤
         A.red P (𝔟.b e) ⊓ (mulEqPrime (A.reduceFiltration P x) R).comap (matrixInProof_66 (toZeroMatrix (onePoint_9 P v)) (2 * R) e) := by
       rw [hj, hjb, ← hL]
@@ -43,7 +43,7 @@ theorem zModLeMatrix_5 {𝔟 : SaturatedFamily A.M} (h : 𝔟.HasFiniteDegree) (
         FiniteMassSubmoduleSystem.rank (A.red P (𝔟.b e) ⊓ (mulEqPrime (A.reduceFiltration P x) R).comap (matrixInProof_66 (toZeroMatrix (onePoint_9 P v)) (2 * R) e)) := by
       rw [← A.rank_red P (𝔟.b e ⊓ (mulEqPrime x R).comap (matrixInProof_66 (zMod_9 u) (2 * R) e))]
       exact FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe hred
-    have e3Impl := comapSubmoduleEqAdd (matrixInProof_66 (toZeroMatrix (onePoint_9 P v)) (2 * R) e) (A.red P (𝔟.b e)) (mulEqPrime (A.reduceFiltration P x) R)
+    have e3Impl := comapEqAdd (matrixInProof_66 (toZeroMatrix (onePoint_9 P v)) (2 * R) e) (A.red P (𝔟.b e)) (mulEqPrime (A.reduceFiltration P x) R)
     have hsub : (A.red P (𝔟.b e)).map (matrixInProof_66 (toZeroMatrix (onePoint_9 P v)) (2 * R) e) ≤
         (resInProof_4 P 𝔟).supportMemIdeal (toZeroMatrix (onePoint_9 P v)) (2 * R) :=
       (le_iSup (fun e => (famRes P 𝔟 e).map (matrixInProof_66 (toZeroMatrix (onePoint_9 P v)) (2 * R) e)) e).trans

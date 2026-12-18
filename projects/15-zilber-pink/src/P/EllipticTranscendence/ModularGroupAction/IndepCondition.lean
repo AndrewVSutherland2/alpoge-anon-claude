@@ -100,12 +100,12 @@ open EmptyValDiscriminantNeZeroTheory
 
 theorem binaryPolynomialHsmul (h3bImpl : MvPolynomialColIdentityCondition) (lamInProof_81 : IndepConditionOverCondition_2) (lamInProof_82 : IndepConditionOverCondition) {n : ℕ} (X : IndepCondition n) : MvPolynomialCondition_35 X := by
   intro i hi p
-  obtain ⟨⟨gcdInProof_2, colIdentityMemValuationSubring, hPrimrecSuccIdentity, hg1, e1, he1, hx1⟩, ⟨gcdInProof_3, BinaryPolynomialImpl, hPrimrecSuccIdentity_2, hg2, e2, he2Impl, hx2⟩⟩ := lamInProof_82 n X i hi
+  obtain ⟨⟨gcdInProof_2, colIdentityMemValuationSubring, hPrimrecSuccIdentity, hg1, e1, he1, hx1⟩, ⟨gcdInProof_3, argumentInProof_136, hPrimrecSuccIdentity_2, hg2, e2, he2Impl, hx2⟩⟩ := lamInProof_82 n X i hi
   have m1 := lamInProof_81 n X gcdInProof_2 colIdentityMemValuationSubring hPrimrecSuccIdentity hg1
-  have prodEqMul := lamInProof_81 n X gcdInProof_3 BinaryPolynomialImpl hPrimrecSuccIdentity_2 hg2
+  have prodEqMul := lamInProof_81 n X gcdInProof_3 argumentInProof_136 hPrimrecSuccIdentity_2 hg2
   obtain ⟨-, haddImpl, hsmulImpl, hbrImpl⟩ := h3bImpl n X.α0 X.S0
   refine ⟨(p 0 / e1) • overInProof_3 gcdInProof_2 colIdentityMemValuationSubring X.S0 + ((p 1 / (2 * e1 * e2)) •
-      colIdentity_4 (overInProof_3 gcdInProof_2 colIdentityMemValuationSubring X.S0) (overInProof_3 gcdInProof_3 BinaryPolynomialImpl X.S0) + (p 2 / e2) • overInProof_3 gcdInProof_3 BinaryPolynomialImpl X.S0),
+      colIdentity_4 (overInProof_3 gcdInProof_2 colIdentityMemValuationSubring X.S0) (overInProof_3 gcdInProof_3 argumentInProof_136 X.S0) + (p 2 / e2) • overInProof_3 gcdInProof_3 argumentInProof_136 X.S0),
     haddImpl _ (hsmulImpl _ _ m1) _ (haddImpl _ (hsmulImpl _ _ (hbrImpl _ m1 _ prodEqMul)) _ (hsmulImpl _ _ prodEqMul)), ?_⟩
   simp only [Pi.add_apply, Pi.smul_apply, colIdentity_4, hx1, hx2]
   have h1 := he1.ne'
@@ -128,13 +128,13 @@ theorem indepCondition_6 (h3bImpl : MvPolynomialColIdentityCondition) (lamInProo
   obtain ⟨i, hi, k, hk, hik, hz⟩ := hallImpl
   obtain ⟨θ, hLam_43, hθ⟩ := lamInProof_97 n X errInProof_14 i hi k hk hik hz
   refine ⟨i, hi, k, hk, hik, ?_⟩
-  obtain ⟨⟨gcdInProof_2, colIdentityMemValuationSubring, hPrimrecSuccIdentity, hg1, e1, he1, hx1⟩, ⟨gcdInProof_3, BinaryPolynomialImpl, hPrimrecSuccIdentity_2, hg2, e2, he2Impl, hx2⟩⟩ := lamInProof_82 n X i hi
+  obtain ⟨⟨gcdInProof_2, colIdentityMemValuationSubring, hPrimrecSuccIdentity, hg1, e1, he1, hx1⟩, ⟨gcdInProof_3, argumentInProof_136, hPrimrecSuccIdentity_2, hg2, e2, he2Impl, hx2⟩⟩ := lamInProof_82 n X i hi
   have t1 : ((colIdentityMemValuationSubring.e k : ℕ) : ℚ) • sNeMass (gcdInProof_2 k 0 0 : ℚ) (gcdInProof_2 k 1 0 : ℚ) = θ (e1 • ![1, 0, 0]) := by
     have := hθ _ (lamInProof_81 n X gcdInProof_2 colIdentityMemValuationSubring hPrimrecSuccIdentity hg1)
     rw [hx1, finCasesEq_33] at this
     exact this
-  have t2 : ((BinaryPolynomialImpl.e k : ℕ) : ℚ) • sNeMass (gcdInProof_3 k 0 0 : ℚ) (gcdInProof_3 k 1 0 : ℚ) = θ (e2 • ![0, 0, 1]) := by
-    have := hθ _ (lamInProof_81 n X gcdInProof_3 BinaryPolynomialImpl hPrimrecSuccIdentity_2 hg2)
+  have t2 : ((argumentInProof_136.e k : ℕ) : ℚ) • sNeMass (gcdInProof_3 k 0 0 : ℚ) (gcdInProof_3 k 1 0 : ℚ) = θ (e2 • ![0, 0, 1]) := by
+    have := hθ _ (lamInProof_81 n X gcdInProof_3 argumentInProof_136 hPrimrecSuccIdentity_2 hg2)
     rw [hx2, finCasesEq_24] at this
     exact this
   obtain ⟨hl, h1⟩ := mapSmulSmulSmulLt θ ![1, 0, 0] _ (by

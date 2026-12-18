@@ -13,7 +13,7 @@ def matrixDependent (X : Site M) (u : Fin X.n → X.K) : X.K := (Matrix.of fun i
 def RegularImpl (X : Site M) (m : ℕ) (f : X.K) : Prop := ∀ O : ValuationSubring X.K, IsDivisorial ℚ X.n O →
   ∃ u : Fin X.n → X.K, (∀ l, u l ∈ O) ∧ matrixDependent X u ≠ 0 ∧ f / matrixDependent X u ^ m ∈ O
 
-def ContainsSpecialLinearImpl (X : Site M) (m : ℕ) : Prop := ∃ q : X.K, q ≠ 0 ∧ ∀ i, RegularImpl X m (X.x i * q)
+def CanonicalGeHyperplane (X : Site M) (m : ℕ) : Prop := ∃ q : X.K, q ≠ 0 ∧ ∀ i, RegularImpl X m (X.x i * q)
 
 def degreeLeFinrank (E : Set (MvPolynomial (Fin (M + 1)) ℤ)) (ρ : MvPolynomial (Fin (M + 1)) ℤ) (F : Type) [Field F] :
     Set (Fin (M + 1) → F) := {z | z 0 = 1 ∧ (∀ P ∈ E, aeval z P = 0) ∧ aeval z ρ ≠ 0}
@@ -29,7 +29,7 @@ def MvPolynomialDataCondition_4 : Prop := ∀ (g M r N m k : ℕ) (B : Fin r →
 
 def MvPolynomialBoundedDegreeCondition_20 : Prop := ∀ (g M : ℕ) (E : Set (MvPolynomial (Fin (M + 1)) ℤ)) (ρ : MvPolynomial (Fin (M + 1)) ℤ),
   M ≤ g → (∀ P ∈ E, Bounded g P) → (∀ (F : Type) [Field F] [NumberField F], (degreeLeFinrank E ρ F).Finite) →
-  (∀ X : Site M, 2 ≤ X.n → X.x ∈ degreeLeFinrank E ρ X.K → ∃ m ≤ g, ContainsSpecialLinearImpl X m) →
+  (∀ X : Site M, 2 ≤ X.n → X.x ∈ degreeLeFinrank E ρ X.K → ∃ m ≤ g, CanonicalGeHyperplane X m) →
   ∀ (F : Type) [Field F] [NumberField F], ∀ y ∈ degreeLeFinrank E ρ F,
     logHeight y ≤ G (g + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|)
 

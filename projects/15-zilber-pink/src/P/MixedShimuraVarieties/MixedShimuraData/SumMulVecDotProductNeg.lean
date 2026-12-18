@@ -118,7 +118,7 @@ def v : MatrixMvPolynomialCondition n R →ₗ[R] subringInProof_9 g r R where
   map_add' x y := by ext; simp [mulVec_add]
   map_smul' c x := by ext; simp [mulVec_smul]
 def s : MatrixMvPolynomialCondition n R →ₗ[R] subalgebraInProof_3 r R where
-  toFun x := diagonal fun j => 2 * ofRealIdentity_3 R (k.χ j) ⬝ᵥ BinaryPolynomialImpl D R *ᵥ x
+  toFun x := diagonal fun j => 2 * ofRealIdentity_3 R (k.χ j) ⬝ᵥ weightTwoProjector D R *ᵥ x
   map_add' x y := by simp [mulVec_add, mul_add]
   map_smul' c x := by ext; simp [mulVec_smul, diagonal_apply, mul_left_comm]
 def ρ₀ (x : MatrixMvPolynomialCondition n R) : matrixSymplecticGroup (g + r) R := analyticAtIdentity (-mapDomainEqDegree D R x) (k.a R x) (k.v R x) (k.s R x)
@@ -138,7 +138,7 @@ theorem aE (x : MatrixMvPolynomialCondition n R) (h : y ∈ G D R 1) :
     (subgroupEquivEqBinaryPolynomial h).2.1, ← k.ePImpl, (singleIdentity_5 x y).2.1, (subgroupEquivEqBinaryPolynomial h).1, (subgroupEquivEqBinaryPolynomial h).2.1, mulVec_zero, add_zero]
 theorem aevalEqCoeff (x : MatrixMvPolynomialCondition n R) : k.a R (subgroupEquiv_4 D R *ᵥ x) = k.a R x := k.ext1 fun _ _ h => by rw [k.aE _ h, k.aE _ h, existsEndIsPrimitiveRoot, (subgroupEquivEqBinaryPolynomial_2 (matrixEqZero_4 x)).1]
 theorem valuationEqOne_9 (x : MatrixMvPolynomialCondition n R) : k.v R (colIdentityMemValuationSubring D R *ᵥ x) = k.v R x := Matrix.ext fun i _ => congrFun (k.ePImpl x) i
-theorem valuationBound_18 (x : MatrixMvPolynomialCondition n R) : k.s R (BinaryPolynomialImpl D R *ᵥ x) = k.s R x := congrArg diagonal (by rw [(mulEqE (prodEqMul x)).2.2])
+theorem valuationBound_18 (x : MatrixMvPolynomialCondition n R) : k.s R (weightTwoProjector D R *ᵥ x) = k.s R x := congrArg diagonal (by rw [(mulEqE (prodEqMul x)).2.2])
 theorem dotProductEqDotProductSum (w : rangeFilter D) (x : MatrixMvPolynomialCondition n R) : SubringIsHomogeneousOneData (k.a R x) := k.ext1 fun j y h => dotProduct_eq _ _ fun u => by
   rw [← k.isUnitGtElim u, dotProduct_sum, zero_mulVec, zero_dotProduct]
   refine Finset.sum_eq_zero fun i _ => ?_
@@ -164,7 +164,7 @@ theorem submoduleInProof_258 (w : rangeFilter D) (x y : MatrixMvPolynomialCondit
   have e : ∀ x y, ((k.v R x)ᵀ * J (Fin g) R * k.v R y) i j = _ := fun x y =>
     (congrFun (congrFun (Matrix.mul_assoc _ _ _) i) j).trans (k.mvPolynomialIdentity_311 x y)
   simp only [bkImpl, s, Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, e, LinearMap.coe_mk, AddHom.coe_mk, diagonal_apply,
-    (singleIdentity_5 x y).2.2, mulVecDotProductEq (BinaryPolynomialImpl D R *ᵥ x), mulVecDotProductEq (colIdentityMemValuationSubring D R *ᵥ y), mulIdentity_77 w _ (prodEqMul _), existsEndIsPrimitiveRoot, dotProduct_add, dotProduct_neg, dotProduct_smul,
+    (singleIdentity_5 x y).2.2, mulVecDotProductEq (weightTwoProjector D R *ᵥ x), mulVecDotProductEq (colIdentityMemValuationSubring D R *ᵥ y), mulIdentity_77 w _ (prodEqMul _), existsEndIsPrimitiveRoot, dotProduct_add, dotProduct_neg, dotProduct_smul,
     smul_eq_mul]
   split_ifs with c
   exacts [by subst c; ring, by simp]

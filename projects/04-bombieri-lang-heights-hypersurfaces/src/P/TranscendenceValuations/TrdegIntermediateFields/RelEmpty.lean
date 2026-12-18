@@ -5,7 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace UniformPoints.IsLocalHomRatFuncTheory.C
 open IntermediateField Set Module Submodule UniformPoints.C
-open UniformBounds (subringInProof_4 IntermediateFieldCharZeroCondition RelativeInequalityAt SubalgebraDerivationCondition KillKillData IsTranscendenceBasisValuation IooCarrierCondition AdjoinDerivationCondition ht aevalIdentity_2 finrankBound)
+open UniformBounds (subringInProof_4 IntermediateFieldCharZeroCondition BoundedByJacobianPow SubalgebraDerivationCondition KillKillData IsTranscendenceBasisValuation IooCarrierCondition AdjoinDerivationCondition ht aevalIdentity_2 finrankBound)
 open DynamicalSetting (AlgebraicClosureCarrier)
 theorem sMemEval (uniformPoints_38 : ValuationSubringInsertCondition_2) (finiteDimensionalEqFinrank : SubmoduleLamCondition) (uniformPoints_6 : ValuationSubringOverCondition_3) (uniformPoints_17 : ValuationSubringOverCondition_6) (hcnImpl : AlgebraMapMatrixCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (pderivGt : UniformBounds.MvPolynomialCardCondition) {k L S M S' σ τ : Type} [Field k] [Algebra AlgebraicClosureCarrier k]
     [Field L] [Field S] [Field M] [Field S'] [Algebra k L] [Algebra L M] [Algebra k M] [IsScalarTower k L M] [Algebra k S] [Algebra S S'] [Algebra k S']
@@ -15,7 +15,7 @@ theorem sMemEval (uniformPoints_38 : ValuationSubringInsertCondition_2) (finiteD
     (t : Transcendental L X) (a : adjoin L {X} = ⊤) (t' : Transcendental S X') (a' : adjoin S {X'} = ⊤) {u : σ → L} {i : σ}
     {E : σ → Derivation k L L} (ε : {j // j ≠ i} ≃ τ) {v : τ → S} {Δ : τ → Derivation k S S} (f : subringInProof_4 (k := k) u E) (f' : subringInProof_4 (k := k) v Δ)
     (p : IooCarrierCondition O' (algebraMap L M (u i))) (h : ∀ j, rel φ (u j.1) (v (ε j))) {R : ℕ → Submodule k L} (hR : ∀ a, ∀ g ∈ R a, u i ^ a * g ∈ O)
-    (cn : ∀ (y : M) D, adjoin L {y} = ⊤ → subringInProof_4 (k := k) (Option.elim · y (algebraMap L M ∘ u)) D → ∃ 𝒱 I, (∀ U ∈ insert I 𝒱, RelativeInequalityAtValuation_2 D (y ^ 2)⁻¹ U) ∧
+    (cn : ∀ (y : M) D, adjoin L {y} = ⊤ → subringInProof_4 (k := k) (Option.elim · y (algebraMap L M ∘ u)) D → ∃ 𝒱 I, (∀ U ∈ insert I 𝒱, BoundedByJacobianPowValuation_2 D (y ^ 2)⁻¹ U) ∧
       IooCarrierCondition I y⁻¹ ∧ ∀ c f, f ∈ span k {f | ∃ a ≤ c, ∃ g ∈ R a, f = algebraMap L M g * y ^ a} ↔ Le 𝒱 I y c f)
     {ι κ : Type} [Finite ι] [Finite κ] {b : ι → S} {g : κ → S} {w m : ℕ} (finsuppStrictBound : 0 < w) (m0 : 0 < m) (fg : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier k) (b0Impl : b ≠ 0)
     (hb : ∀ j, b j ∈ finrankBound φ ((u i ^ w * ·) '' R w) ∧ SubalgebraDerivationCondition Δ w (b j)) (g1 : AdjoinDerivationCondition k (range b))

@@ -18,7 +18,7 @@ theorem arithmeticEffectiveForm_50 :
     NumberFieldMvPolynomialCondition_39 (Arithmetic.V.EffectiveForm.jump^[4] vojtaConst) (atSum (Arithmetic.V.EffectiveForm.jump^[4] vojtaConst)) :=
   hsizeHcard_3 hconstHaveI _ _ corollariesLogCotangent_3
 
-theorem effectiveFaltingsIffRoot : subgroupOfInProof := ofFinitePoly _ _ arithmeticEffectiveForm_50
+theorem coset_or_height_le : subgroupOfInProof := ofFinitePoly _ _ arithmeticEffectiveForm_50
 
 theorem traceArithmetic : GroupCondition :=
   hdenseHaveI

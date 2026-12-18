@@ -2,7 +2,7 @@ import P.PureShimuraVarieties.HermitianSymmetricDomains.LieAddLieSkew
 import P.PureShimuraBounds.PolydiscPointCounting.MapsToCondition
 import P.PureShimuraBounds.PolydiscPointCounting.AckAckThree
 import P.PureShimuraVarieties.GaloisActionOnPoints.EvalEqProdRootsGrw
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 import P.InvariantKernelsAndNorms.RootOfUnityAverages.MatrixMulContinuousConst
 import P.PureShimuraVarieties.HermitianSymmetricDomains.SemiconjByMulVecMulVec
 
@@ -109,7 +109,7 @@ theorem algebraicIndependentEqZero {g : FlipCondition D.n ℂ} (hx : x ∈ D.X) 
       mulVec_mulVec v, mul_eq_one_comm.1 i, one_mulVec, ← mulVec_mulVec, z, mulVec_zero, mulVec_zero]
   · rw [← iffMvPolynomialComapIdentity (yMemPts hx)] at z
     rw [comapIdentityIdentity_2] at z ⊢
-    exact (u.statement_eq_proof_type subIffAsIdeal (MvPolynomialIsHomogeneousCondition.cbImpl k.2 i (comapIdentity_5 (yMemPts hx))) _).2 (MvPolynomialIsHomogeneousCondition.up k.2 i z)
+    exact (u.iff_of_sub_mem subIffAsIdeal (MvPolynomialIsHomogeneousCondition.cbImpl k.2 i (comapIdentity_5 (yMemPts hx))) _).2 (MvPolynomialIsHomogeneousCondition.up k.2 i z)
 
 theorem matrixIdentity_203 {F : ℂ → ℂ} {A M : ℝ} {e : ℕ} (d : ∀ ζ : ℂ, 0 ≤ ζ.im → DifferentiableAt ℂ F ζ)
     (g : ∀ ζ : ℂ, 0 ≤ ζ.im → ‖F ζ‖ ≤ A * (1 + ‖ζ‖) ^ e) (b : ∀ s : ℝ, ‖F s‖ ≤ M) : ‖F I‖ ≤ M := by
@@ -192,7 +192,7 @@ theorem k1Impl (rangeLeStar : N.NumberFieldSubmoduleCondition) (ch : mvPolynomia
   rw [Module.finrank_fin_fun, map_smul, map_smul, LinearMap.smul_apply, smul_eq_mul, smul_eq_mul, ← mul_assoc, ← pow_two, ← comapIdentityIdentity_19] at this
   exact this.trans (by exact_mod_cast n)
 
-theorem infinitePlaceLeLogHeight {n : ℕ} {φ : Fin n → ℝ} {B R : ℝ} (l : n ≤ R) (constantZeroImpl : 0 ≤ B) (k : ∀ i, |φ i| ≤ B) : |∑ i, φ i| ≤ R * B :=
+theorem infinitePlaceLeLogHeight {n : ℕ} {φ : Fin n → ℝ} {B R : ℝ} (l : n ≤ R) (argumentInProof_141 : 0 ≤ B) (k : ∀ i, |φ i| ≤ B) : |∑ i, φ i| ≤ R * B :=
   (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ B fun i _ => k i).trans (by simp; gcongr))
 theorem smImpl {R : ℕ} (s : MatrixDerivationCondition D.L R) (a : MatrixMvPolynomialCondition D.n ℝ) : (∀ b : MatrixMvPolynomialCondition D.n ℝ, ‖ad D.L ℝ a *ᵥ b‖ ≤ R ^ 3 * (‖a‖ * ‖b‖)) ∧
     ∀ b, |a ⬝ᵥ isKillingDistinct D.L ℝ *ᵥ b| ≤ R ^ 6 * (‖a‖ * ‖b‖) := by

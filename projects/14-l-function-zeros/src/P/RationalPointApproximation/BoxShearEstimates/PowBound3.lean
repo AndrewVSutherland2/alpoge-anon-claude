@@ -170,10 +170,10 @@ theorem powBoundInProof_172 (c₁ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤
       sc.ω.EvalGtNcardCondition (sc.T ^ c₁)⁻¹ (fun P =>
         ∀ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), SubmoduleCondition_2 sc.τ E (fun α => lieLeNorm fun o => B o α) →
           dist (w.A.reduceFiltration P ((famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).Y B))
-              (w.coneImpl P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((u : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
-                E (e.lo ()) ω) ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ()))) ≤ (sc.T ^ c₁)⁻¹ ∧
-            |(w.coneImpl P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((u : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
-                E (e.lo ()) ω) ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ()))).firstMoment| ≤ (sc.T ^ c₁)⁻¹) := by
+              (w.localDigitFiltration P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((u : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
+                E (e.lo ()) ω) ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ()))) ≤ (sc.T ^ c₁)⁻¹ ∧
+            |(w.localDigitFiltration P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((u : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
+                E (e.lo ()) ω) ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ()))).firstMoment| ≤ (sc.T ^ c₁)⁻¹) := by
   refine ⟨4 * (c₁ + 2), ?_⟩
   intro c hc σ _ _ w sc e Q _ st J u H hH hu hMatrixBound he B hB
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
@@ -348,23 +348,23 @@ theorem powBoundInProof_172 (c₁ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤
         (w.A.reduceFiltration P ((J (e.up ())).Y submoduleExpIdentity_32) ⊞₂ w.A.reduceFiltration P ((J (e.lo ())).Y hExpIdentityIdentity)) ≤ sc.e + sc.e :=
       (distBound _ _ _ _).trans (add_le_add ((w.distBound_9 P _ _).trans hdx) ((w.distBound_9 P _ _).trans hdy))
     have mulLePow : dist (w.A.reduceFiltration P ((J (e.up ())).Y submoduleExpIdentity_32) ⊞₂ w.A.reduceFiltration P ((J (e.lo ())).Y hExpIdentityIdentity))
-        (w.coneImpl P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ()))) ≤
+        (w.localDigitFiltration P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ()))) ≤
         (sc.e + 4 * toFunToLex (2 * τ') sc.T) + (sc.e + 4 * toFunToLex (2 * τ') sc.T) :=
       (distBound _ _ _ _).trans (add_le_add hxE nonnegativeGt)
     have d := dist_triangle4 (w.A.reduceFiltration P ((J (e.up ())).Y submoduleExpIdentity_32 ⊞₂ (J (e.lo ())).Y hExpIdentityIdentity)) (w.A.reduceFiltration P z)
-      (w.A.reduceFiltration P yx ⊞₂ w.A.reduceFiltration P matrixInProof_43) (w.coneImpl P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ())))
+      (w.A.reduceFiltration P yx ⊞₂ w.A.reduceFiltration P matrixInProof_43) (w.localDigitFiltration P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ())))
     have hDistTriangleIdentity_2 := dist_triangle (w.A.reduceFiltration P yx ⊞₂ w.A.reduceFiltration P matrixInProof_43)
       (w.A.reduceFiltration P ((J (e.up ())).Y submoduleExpIdentity_32) ⊞₂ w.A.reduceFiltration P ((J (e.lo ())).Y hExpIdentityIdentity))
-      (w.coneImpl P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ())))
+      (w.localDigitFiltration P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ())))
     have hAevalDistinct_4 : toFunToLex (2 * τ') sc.T ≤ M⁻¹ / 2 := by rw [matrixInProof_983]; exact hk
     have hdist : dist (w.A.reduceFiltration P ((J (e.up ())).Y submoduleExpIdentity_32 ⊞₂ (J (e.lo ())).Y hExpIdentityIdentity))
-        (w.coneImpl P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ()))) ≤ t := by
+        (w.localDigitFiltration P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ()))) ≤ t := by
       linarith
     rw [hY]
     refine ⟨hdist, ?_⟩
     have hResEqMatrixIdentity : totalRank ((w.A.res P).M.Sub Unit) = 1 := ArithmeticProofFramework.ResidueGeometry.MatrixTranslateIsSymmPhaseCases.matrixIdentity_7 (w.A.res P)
     have hm := ArithmeticProofFramework.L2Filtration.subLeDist_2 hResEqMatrixIdentity (w.A.reduceFiltration P ((J (e.up ())).Y submoduleExpIdentity_32 ⊞₂ (J (e.lo ())).Y hExpIdentityIdentity))
-      (w.coneImpl P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ())))
+      (w.localDigitFiltration P sc.n (st (e.up ())) subringIdentityIdentity_14 ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ())))
     rw [(resIdentity_2 P _).1, ArithmeticProofFramework.L2Filtration.addIdentity, (J (e.up ())).mean submoduleExpIdentity_32 hXLeExp, (J (e.lo ())).mean hExpIdentityIdentity hExpLeMul_4, add_zero,
       zero_sub, abs_neg] at hm
     exact hm.trans hdist

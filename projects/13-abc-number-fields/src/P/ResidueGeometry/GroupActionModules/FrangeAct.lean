@@ -19,7 +19,7 @@ variable {p m : ℕ}
 abbrev aevalIdentity_2 (v : VectorModPow p m) : subringInProof_5 p m := Submodule.span _ {v}
 def subringInProof_44 (p m : ℕ) (k : ℕ →₀ ℤ) (c : ℤ) : subringInProof_5 p m := Finsupp.supported _ _ {l | k l = c}
 def SubringSubmoduleSubfieldCondition (g : stableGLModPow p m) (k k' : ℕ →₀ ℤ) : Prop := ∀ c, valuationStrictBound g (subringInProof_44 p m k c) = subringInProof_44 p m k' c
-def ConstantHAbcStatementCondition (k : ℕ →₀ ℤ) (N : subringInProof_5 p m) : Prop := N = ⨆ c, N ⊓ subringInProof_44 p m k c
+def IsHomogeneous (k : ℕ →₀ ℤ) (N : subringInProof_5 p m) : Prop := N = ⨆ c, N ⊓ subringInProof_44 p m k c
 def submoduleSubfieldZMod (a : ℕ) (u : VectorModPow p m) : VectorModPow p m →ₗ[ZMod (p ^ (m + 1))] VectorModPow p m :=
   LinearMap.id + (Finsupp.lapply a).smulRight (u.erase a)
 theorem eraseIdentity_3 (a : ℕ) (u v : VectorModPow p m) : submoduleSubfieldZMod a u v = v + v a • u.erase a := rfl
@@ -191,7 +191,7 @@ private def addSubgroupInProof_40 (z : Ω.F) : AddSubgroup (ℕ →₀ ℤ) wher
     change (X.powBoundInProof_16 (-k)).DifferentiableOnIccCondition z
     rw [powBoundIdentity]
     exact L2Filtration.PairingsCancelOnSteps.symm h
-theorem powBoundInProof_24 {k : ℕ →₀ ℤ} {N : subringInProof_5 p m} (h : ModulesCondition N) (e : ConstantHAbcStatementCondition k N) : (X.powBoundInProof_16 k).DifferentiableOnIccCondition (X.ζ N) := by
+theorem powBoundInProof_24 {k : ℕ →₀ ℤ} {N : subringInProof_5 p m} (h : ModulesCondition N) (e : IsHomogeneous k N) : (X.powBoundInProof_16 k).DifferentiableOnIccCondition (X.ζ N) := by
   have mem : ∑ c ∈ k.frange, c • SupportedIUnionMemFrangeTheory.adjoinEqTop k c ∈ X.addSubgroupInProof_40 (X.ζ N) := sum_mem fun c hc => zsmul_mem (by
     obtain ⟨⟨fg, cof⟩, up, totalDegreeIffEval⟩ := X.powBoundIdentity_11 k (Finsupp.mem_frange.1 hc).1
     change L2Filtration.PairingsCancelOnSteps _ _ _

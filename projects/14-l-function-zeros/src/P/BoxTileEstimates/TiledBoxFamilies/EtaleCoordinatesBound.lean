@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory.RpowDefOfPosDivInvEqMulTheory
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory.RpowDefOfPosDivInvEqMulTheory
 
 open ZeroFreeHalfPlane
 
@@ -113,6 +113,6 @@ theorem etaleCoordinatesBound {C etaleCoordinates subalgebraMatrixOfReal c m κ 
       _ ≤ N₁ * Θ ^ ((c : ℝ) * Θ) := mul_le_mul_of_nonneg_left hB (Nat.cast_nonneg _)
       _ ≤ q' := hq'
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory.RpowDefOfPosDivInvEqMulTheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory.RpowDefOfPosDivInvEqMulTheory
 
 end

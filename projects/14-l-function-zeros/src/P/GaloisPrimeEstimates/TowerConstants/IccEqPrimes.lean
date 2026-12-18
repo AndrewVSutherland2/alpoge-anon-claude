@@ -9,7 +9,7 @@ public import P.GaloisPrimeEstimates.TowerConstants.HstToNNReal
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 set_option maxHeartbeats 800000 in
@@ -108,4 +108,4 @@ theorem iccEqPrimes (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (c₀ 
     have hMulEqMulNonneg_36 : (0 : ℝ) ≤ η * S := mul_nonneg hη.le hS0.le
     exact div_le_div_of_nonneg_right h9Impl hMulEqMulNonneg_36
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

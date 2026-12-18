@@ -27,7 +27,7 @@ theorem neZeroLeLog_18 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
     (∀ (α : matrixInProof_2 κ m) (Q₂ : ℕ) [NeZero Q₂], sc.T ^ (1 / 2000 : ℝ) ≤ Real.log Q₂ →
       Real.log Q₂ ≤ sc.T ^ (1 / 1000 : ℝ) → Nonempty (w.AtTopMeasureCondition sc Q₂ (icoIndicator_2 g i₀ kl hMap α))) →
     ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_2 g i₀ kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-      Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (ResidueFamilyEstimates.oneInProof sc 5) := by
+      Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (FamImpl.pi fun α => (ζ α).toFamImpl) (ResidueFamilyEstimates.oneInProof sc 5) := by
   obtain ⟨C, c, hp⟩ := BijectiveByContradictionTheory.neZeroLeLog_13 hH
   refine ⟨C, c, ?_⟩
   intro w sc g hE ε Θ r κ m N _ ϖ i₀ kl hMap hS 𝓔 hinj qInProof hToRingEquivEqBy hLogLePow_15 Q _ hQ1Impl hQ2Impl J N₁ _ hN₁ hN₁' hNeZeroMeasurableCondition ζ hζ

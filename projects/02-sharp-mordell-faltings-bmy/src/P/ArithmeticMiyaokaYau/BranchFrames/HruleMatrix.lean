@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Mul
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -36,4 +36,4 @@ theorem hruleMatrix : SystemLeadCondition_2 := by
     rw [h3, h8Impl, Matrix.mul_apply]
     exact sum_mem fun l _ => mul_mem (A⁻¹ i l).2 (hT _ _)
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

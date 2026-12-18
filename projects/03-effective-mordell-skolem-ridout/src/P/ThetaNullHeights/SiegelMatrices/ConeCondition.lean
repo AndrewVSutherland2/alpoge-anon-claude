@@ -1,7 +1,7 @@
 module
 public import P.AbcPolynomialMethod.WittCoordinatePolynomials.Cone
 public import P.ThetaIntegralModels.GenericSmoothness.ExpIdealCondition
-public import P.ThetaNullHeights.SiegelMatrices.ComapSubmodule
+public import P.ThetaNullHeights.SiegelMatrices.Comap
 
 @[expose] public section
 

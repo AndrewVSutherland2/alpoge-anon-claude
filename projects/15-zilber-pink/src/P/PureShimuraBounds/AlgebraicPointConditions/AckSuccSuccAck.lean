@@ -9,7 +9,7 @@ open SiegelOptimalBounds (MvPolynomialEvalCondition_5)
 open SiegelModularVarieties.F (ClosedConditionDimCondition_2)
 variable {D E : Dt} {M R R' d δ : ℕ} {K : IntermediateField ℚ ℂ}
 
-theorem valuationStrictBound_4 (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (lv : F.CanonicalHeightsImpl) {S : EvenAevalIdentityValuationData} (N : ExplicitInequalitiesImpl subfieldInProof_4 S) {e : Fin D.n ⊕ Fin D.n ≃ Fin E.n} (h : SubgroupZModCondition_2 e) (sd : mvPowerSeries_3 D R)
+theorem valuationStrictBound_4 (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (lv : F.MemCongruenceSubgroupIff) {S : EvenAevalIdentityValuationData} (N : ExplicitInequalitiesImpl subfieldInProof_4 S) {e : Fin D.n ⊕ Fin D.n ≃ Fin E.n} (h : SubgroupZModCondition_2 e) (sd : mvPowerSeries_3 D R)
     (starIdentity_2 : mvPowerSeries_3 E R) (l : subringInProof M R) (c : Countable K.toSubfield) (k : ∀ z, IsAlgebraicSubringCondition (subfieldInProof_4 R) z → z ∈ K) {x y} (z : elimBound_2 e x y ∈ E.X)
     (u : MvPolynomialEvalCondition_5 D.X ((S.C D).θ M) K δ (fixedFieldMemIcc (D.subMembership M) {x})) (w : MvPolynomialEvalCondition_5 D.X ((S.C D).θ M) K δ (fixedFieldMemIcc (D.subMembership M) {y})) :
     MvPolynomialEvalCondition_5 E.X ((S.C E).θ M) K 1 (fixedFieldMemIcc (E.subMembership M) {elimBound_2 e x y}) := by
@@ -45,7 +45,7 @@ theorem modelInProof_19 {n r : ℕ} {L : LieLattice n} {J} {θ : Fin r → Frame
   have k : ∀ {κ : Type} {P : MvPolynomial κ ℤ}, TotalDegreeCondition R P → TotalDegreeCondition R' P := fun p => ⟨p.1.trans l, fun m => (p.2 m).trans (Int.ofNat_le.2 l)⟩
   ⟨h.card.trans l, h.form.imp fun _ a => ⟨a.1, a.2.1.trans l, a.2.2⟩, h.ne, h.sep, h.alg.imp fun _ a => ⟨a.1, k a.2.1, a.2.2⟩,
     h.eqn.imp fun _ a => a.imp fun _ a => ⟨fun P p => k (a.1 P p), a.2⟩⟩
-theorem mvPolynomialBound_9 {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 18 R) (s : ℕ) (b : ContainsSpecialLinearImpl (s + 65536)) : (monoMvPolynomial g b).mvPolynomialInProof_3 99 ≤ ackermannBound s := by
+theorem mvPolynomialBound_9 {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ R, IsLarge R → F R ≤ ack 18 R) (s : ℕ) (b : IsLarge (s + 65536)) : (monoMvPolynomial g b).mvPolynomialInProof_3 99 ≤ ackermannBound s := by
   have k : ∀ j, (monoMvPolynomial g b).mvPolynomialInProof_3 j ≤ ack 19 (s + 65536 + j) := fun j => j.rec (lt_ack_right _ _).le fun j i =>
     ((monoMvPolynomial g b).succImpl j).trans_le ((h _ ((monoMvPolynomial g b).factorialBoundIdentity j)).trans ((ack_mono_right 18 i).trans_eq (ack_succ_succ 18 _).symm))
   refine (k 99).trans ((ack_mono_right 19 ?_).trans_eq (ack_succ_succ 19 (s + 8)).symm)
@@ -54,11 +54,11 @@ theorem mvPolynomialBound_9 {F : ℕ → ℕ} (g : submoduleCompletion F) (h : �
   rw [ack_three, show 20 + (s + 7) + 1 + 3 = s + 31 by omega, pow_add]
   omega
 
-theorem dualNumberDirEq (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (subringInProof_18 : CharZeroFamCondition_2) (psImpl : SubMembershipClosedCondition) (fa : SubringAddSubgroupCondition) (fr : MatrixIsHomogeneousCondition)
-    (ho : CastGtContinuousOnCondition) (al : CharZeroFamCondition) (fl : ContainsSpecialLinearNcardCondition) (ms : ContainsSpecialLinearMinpoly) (subInProof_11 : AddSubgroupMatrixCondition_2) (mv : G.PtsCardCarrierCondition) {F : ℕ → ℕ} (g1 : SubmoduleCompletionPairIdentityData F) (g2 : ∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 18 R)
+theorem dualNumberDirEq (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (subringInProof_18 : CharZeroFamCondition_2) (psImpl : SubMembershipClosedCondition) (fa : SubringAddSubgroupCondition) (fr : MatrixIsHomogeneousCondition)
+    (ho : CastGtContinuousOnCondition) (al : CharZeroFamCondition) (fl : ContainsSpecialLinearNcardCondition) (ms : ContainsSpecialLinearMinpoly) (subInProof_11 : AddSubgroupMatrixCondition_2) (mv : G.PtsCardCarrierCondition) {F : ℕ → ℕ} (g1 : SubmoduleCompletionPairIdentityData F) (g2 : ∀ R, IsLarge R → F R ≤ ack 18 R)
     (minpolyIdentity : GeneralTypeCardCondition subfieldInProof_4) (y0Impl : ContainsSpecialLinearPtsCondition F) (powBoundCastInjective : TrdegSubmoduleCondition F) (matrixIdentity_5 : AlgebraicNumbersIsAlgebraicCondition F) : GroundNumberFieldCondition := fun n L J M s m smImpl M0 M3Impl ModelElimCondition => by
   have g := g1.tosubmoduleCompletion
-  have b : ContainsSpecialLinearImpl (s + 65536) := le_add_self
+  have b : IsLarge (s + 65536) := le_add_self
   have o : ∀ i, s ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 i := fun i => le_self_add.trans ((monoMvPolynomial g b).up (Nat.zero_le i))
   have subgroupZMod_6 : ∀ i, MatrixDerivationCondition L ((monoMvPolynomial g b).mvPolynomialInProof_3 i) := fun i => ⟨smImpl.1.trans (o i), fun a j k => (smImpl.2 a j k).trans (Int.ofNat_le.2 (o i))⟩
   obtain ⟨J', j1Impl, j2Impl⟩ := y0Impl n L _ b (subgroupZMod_6 0) J m
@@ -107,7 +107,7 @@ theorem dualNumberDirEq (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneck
         (Nat.pow_le_pow_right (by omega) ((subgroupEquivEval (monoMvPolynomial g b) _ 99).trans mvPolynomialIff))), t.2.2⟩
     rw [mul_comm d, ← mul_assoc]
     exact Nat.mul_le_mul_right d ((Nat.mul_le_mul_right _ (hRLeY 1)).trans ((subgroupEquivEval (monoMvPolynomial g b) _ 99).trans mvPolynomialIff))
-theorem top (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (subringInProof_18 : CharZeroFamCondition_2) (psImpl : SubMembershipClosedCondition) (fa : SubringAddSubgroupCondition) (fr : MatrixIsHomogeneousCondition)
+theorem top (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (subringInProof_18 : CharZeroFamCondition_2) (psImpl : SubMembershipClosedCondition) (fa : SubringAddSubgroupCondition) (fr : MatrixIsHomogeneousCondition)
     (ho : CastGtContinuousOnCondition) (al : CharZeroFamCondition) (fl : ContainsSpecialLinearNcardCondition) : HImageDisjointAckConditionCondition := fun linearMapMulRight vEqZero ms subInProof_11 mv _ ok =>
   dualNumberDirEq n1 kroneckerMapEqTrace dq lv mulVecLinArithmeticAction subringInProof_18 psImpl fa fr ho al fl ms subInProof_11 mv ok.grImpl.1 ok.grImpl.2 ok.minpolyIdentity ok.y0Impl (powBoundCastInjective linearMapMulRight vEqZero ok)
 

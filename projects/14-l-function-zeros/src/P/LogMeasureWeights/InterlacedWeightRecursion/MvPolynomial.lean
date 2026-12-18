@@ -297,7 +297,7 @@ theorem lamIdentity_20 (hw : IooCondition) (h : LamValuePosKPosLamData t lam e S
     rw [hAddLeX, hExpEqTransLe, hq', hp', lamEqCoeffGt_2 h i h0, toNNRealIdentity_16 h0, lamEqCoeffGt_3, toNNRealIdentity_22]
     rw [lamEqCoeffGt_2 h i h0] at hτ
     have hk : SpaceIsCompactCondition.rankLeMinpoly e (ToNNRealZeroKPosTheory.coeffGt t μ) (ToNNRealZeroKPosTheory.primrecGtUnpair_2 lam μ) (ToNNRealZeroKPosTheory.iioIffEval om μ) i *
-        SpaceIsCompactCondition.zilberPinkHeightsIdentity e (ToNNRealZeroKPosTheory.coeffGt t μ) (ToNNRealZeroKPosTheory.primrecGtUnpair_2 lam μ) (ToNNRealZeroKPosTheory.iioIffEval om μ) i =
+        SpaceIsCompactCondition.cappedT e (ToNNRealZeroKPosTheory.coeffGt t μ) (ToNNRealZeroKPosTheory.primrecGtUnpair_2 lam μ) (ToNNRealZeroKPosTheory.iioIffEval om μ) i =
         SpaceIsCompactCondition.rankLeMinpoly e (ToNNRealZeroKPosTheory.coeffGt t μ) (ToNNRealZeroKPosTheory.primrecGtUnpair_2 lam μ) (ToNNRealZeroKPosTheory.iioIffEval om μ) i * ToNNRealZeroKPosTheory.primrecGtUnpair_2 lam μ := by
       rcases hτ.eq_or_lt with h1 | h1
       · rw [← h1, zero_mul, zero_mul]
@@ -306,7 +306,7 @@ theorem lamIdentity_20 (hw : IooCondition) (h : LamValuePosKPosLamData t lam e S
     have hl := h.univIdentity
     unfold SpaceIsCompactCondition.minInProof SpaceIsCompactCondition.toNNRealInProof_9 SpaceIsCompactCondition.p
     generalize SpaceIsCompactCondition.rankLeMinpoly e (ToNNRealZeroKPosTheory.coeffGt t μ) (ToNNRealZeroKPosTheory.primrecGtUnpair_2 lam μ) (ToNNRealZeroKPosTheory.iioIffEval om μ) i = T at hk ⊢
-    generalize SpaceIsCompactCondition.zilberPinkHeightsIdentity e (ToNNRealZeroKPosTheory.coeffGt t μ) (ToNNRealZeroKPosTheory.primrecGtUnpair_2 lam μ) (ToNNRealZeroKPosTheory.iioIffEval om μ) i = K at hk ⊢
+    generalize SpaceIsCompactCondition.cappedT e (ToNNRealZeroKPosTheory.coeffGt t μ) (ToNNRealZeroKPosTheory.primrecGtUnpair_2 lam μ) (ToNNRealZeroKPosTheory.iioIffEval om μ) i = K at hk ⊢
     generalize ToNNRealZeroKPosTheory.primrecGtUnpair_2 lam μ = F at hk hph ⊢
     generalize SpaceIsCompactCondition.q e (ToNNRealZeroKPosTheory.coeffGt t μ) F (ToNNRealZeroKPosTheory.iioIffEval om μ) n i = Q
     generalize SpaceIsCompactCondition.mvPolynomialBound_3 e (ToNNRealZeroKPosTheory.coeffGt t μ) F (ToNNRealZeroKPosTheory.iioIffEval om μ) i = X

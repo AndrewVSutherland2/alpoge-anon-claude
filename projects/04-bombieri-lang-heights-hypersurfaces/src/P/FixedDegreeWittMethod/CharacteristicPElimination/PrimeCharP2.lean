@@ -70,7 +70,7 @@ theorem Arithmetic.WittVectorMethod.CharPAuxiliary.primeCharP_15 : ∀ (p : ℕ)
           split_ifs with hvImpl
           · rw [hvImpl]
             exact (hη β hr A z.f (z.x (𝒯.par β) (𝒯.pos β)) (z.x β) (z.subMembership _ _) (z.subMembership β) (z.rel β hr) v.2).symm
-          · exact (z.statement_eq_proof_type β hr v.1 hvImpl ((v.2 : ℕ) + 1) (by omega)).symm
+          · exact (z.par_coeff_eq β hr v.1 hvImpl ((v.2 : ℕ) + 1) (by omega)).symm
         have hMulEqOne_2 : z.f (𝒯.E β hr).M ^ N * z.f (𝒯.E β hr).M' ^ N = 1 := by
           rw [← mul_pow, ← map_mul, MvPolynomialWittVectorDegJacData.mulEqOne_129, map_one, one_pow]
         have hfe : rootInlBound p K 𝒯 η N Q₀ (n + 1) β =

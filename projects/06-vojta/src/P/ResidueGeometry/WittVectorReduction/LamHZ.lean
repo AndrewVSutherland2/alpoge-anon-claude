@@ -397,7 +397,7 @@ theorem lamHZ_3 : LamGamCondition_4 := by
     have m₁ := mulIdentity_2 hξ.2 _ hY hka ⟨o, ho⟩
     have m₂ := mulIdentity_2 hAevalIffEval.2 _ hY' hka (Fin.last o)
     beta_reduce at m₁ m₂
-    have statement_eq_proof_type : ξ (Sum.elim Z V) (matrixInProof_393 a k s) (arithmeticAllDegreesForm_59 ⟨o, ho⟩ (elimInProof_120 (N + 1))) =
+    have argumentInProof_159 : ξ (Sum.elim Z V) (matrixInProof_393 a k s) (arithmeticAllDegreesForm_59 ⟨o, ho⟩ (elimInProof_120 (N + 1))) =
         finiteIndexInProof (fun α ω => ResidueGeometry.lowDigits p (o + 1) (Sum.elim Z V α ω)) (matrixInProof_393 a k s)
           (arithmeticAllDegreesForm_59 (Fin.last o) (elimInProof_120 (N + 1))) := by
       rw [m₁, m₂]
@@ -450,7 +450,7 @@ theorem lamHZ_3 : LamGamCondition_4 := by
             simp [matrixInProof_184, this]
         exact (coreInProof_95 o ho ξ finiteIndexInProof hξ hAevalIffEval (Sum.elim Z V) (Matrix.of fun _ : Unit => matrixInProof_184 k s (i, j)) hY
           (matrixGt_28 _ (.inr (i, j)) (by simp [matrixInProof_184])) leaf).symm
-    rw [statement_eq_proof_type] at d₁
+    rw [argumentInProof_159] at d₁
     set x := ξ Z (Matrix.of fun _ : Unit => arithmeticAllDegreesForm_48 a k s) (Pi.single ((), ⟨o, ho⟩) 1)
     set x' := finiteIndexInProof (fun α ω => ResidueGeometry.lowDigits p (o + 1) (Z α ω)) (Matrix.of fun _ : Unit => arithmeticAllDegreesForm_48 a k s)
       (Pi.single ((), Fin.last o) 1)

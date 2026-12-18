@@ -3,7 +3,7 @@ import P.DiophantineApplications.WronskianRatioBounds.InjectiveGt
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields.DropZeroLeTheory
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven Equiv
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven Equiv
 
 section
 variable {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F] [CharZero F] [Algebra K F]

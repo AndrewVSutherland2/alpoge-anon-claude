@@ -2,7 +2,7 @@ import P.SpecialClosureComplexity.Eigenspaces.KerEqMaximalIdealIsKilling
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.W
+namespace PureShimura.MatrixLieAlgebras.W
 open Matrix Module PureShimura.L
 open Lie (Sub)
 variable {n : ℕ} {L : LieLattice n} {K F : Type} [Field K] [Field F] [CharZero K] {O : ValuationSubring K} {J : MatrixMvPolynomialCondition n ℝ}
@@ -141,4 +141,4 @@ theorem algebIdentity (hJImpl : J ∈ pts L) (hU : submoduleSubgroup_2 L U) (l :
   exact (Submodule.sub_mem_iff_left _ (show φ ∘ d ∈ valuationLtOne_3 L (φ ∘ x) from (traceIdentityTraceMulCommEq _ _).trans
     ((mapMatrixIdentity_6 φ x d).symm.trans (k ▸ map_zero φ)))).1 d1
 
-end PureShimura.BinaryPolynomialImpl.W
+end PureShimura.MatrixLieAlgebras.W

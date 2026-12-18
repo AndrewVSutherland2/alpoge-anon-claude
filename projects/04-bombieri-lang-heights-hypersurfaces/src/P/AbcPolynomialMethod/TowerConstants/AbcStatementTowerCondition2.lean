@@ -16,7 +16,7 @@ def CardCondition_6 (C : ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintyp
   ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s a k : ℕ), Fintype.card ι ≤ a → Fintype.card κ ≤ a →
     Fintype.card φ ≤ a → 0 < n → n ≤ a → s ≤ a → a ≤ k → C ι κ φ n s k (F a k) (F a k)
 
-def AbcStatementRelativeInequalityAt : Prop := ∀ F, CardCondition_10 F → CardCondition_6 PairwiseIsCoprimeCondition (towerConstantsSize_3 F)
+def CoprimeCriterionBudgetOfRuleBudget : Prop := ∀ F, CardCondition_10 F → CardCondition_6 PairwiseIsCoprimeCondition (towerConstantsSize_3 F)
 
 def CardConditionCondition_2 : Prop := ∀ F, CardCondition_6 PairwiseIsCoprimeCondition F → CardCondition_6 IntegerPrimeVanishingCriterion (arithmeticInProof_16 F)
 

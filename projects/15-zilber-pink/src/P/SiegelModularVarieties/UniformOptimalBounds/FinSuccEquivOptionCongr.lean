@@ -7,7 +7,7 @@ namespace SiegelOptimalBounds.U.SubringContainsSpecialLinear
 open SiegelModularVarieties MvPolynomial
 
 theorem univInProof_25 (k1Impl : F.submoduleMatrix_9) (k2Impl : F.ModelClosedConditionCondition_2) (kroneckerMapEqTrace : F.ModelClosedConditionCondition) (minpolyIdentity : CharZeroCardCondition) {g M ω R : ℕ} {𝒯} {W : Set (Pt g)} (lv : MatrixZModCondition g M 𝒯)
-    (hR : ContainsSpecialLinearImpl R) (hM : M ^ (2 * g) ≤ R) (hω : ω ≤ R) (hW : Sub M W) (hd : MvPolynomialEvalCondition_10 Set.univ M (zilberPinkConjectureEqToL M W) ω W) :
+    (hR : IsLarge R) (hM : M ^ (2 * g) ≤ R) (hω : ω ≤ R) (hW : Sub M W) (hd : MvPolynomialEvalCondition_10 Set.univ M (algDim M W) ω W) :
     MvPolynomialEvalCondition_9 Set.univ M (iteratedTower 11 R) W := by
   classical
   have finsuppAntidiagIffDegree := minpolyIdentity g M _ lv
@@ -15,7 +15,7 @@ theorem univInProof_25 (k1Impl : F.submoduleMatrix_9) (k2Impl : F.ModelClosedCon
   have sub : W ⊆ pNeEval g := by obtain ⟨T, -, e⟩ := hW.1; rw [e]; exact Set.sep_subset _ _
   obtain ⟨c₀, hc⟩ := Function.ne_iff.1 (finsuppAntidiagIffDegree.ne τ₀ (sub h₀))
   obtain ⟨pr, hz, -⟩ := ((k2Impl _ _ _ _ _ finsuppAntidiagIffDegree).2 c₀).1 W hW ⟨τ₀, h₀, hc⟩
-  have autInProof : zilberPinkConjectureEqToL M W = _ := (kroneckerMapEqTrace _ _ _ _ _ finsuppAntidiagIffDegree).2 W c₀ hW ⟨τ₀, h₀, hc⟩
+  have autInProof : algDim M W = _ := (kroneckerMapEqTrace _ _ _ _ _ finsuppAntidiagIffDegree).2 W c₀ hW ⟨τ₀, h₀, hc⟩
   obtain ⟨a1, a2, -⟩ := k1Impl _ _ pr
   obtain ⟨j, hj⟩ := (a1 _).1 autInProof.le
   rw [← autInProof] at a2
@@ -23,7 +23,7 @@ theorem univInProof_25 (k1Impl : F.submoduleMatrix_9) (k2Impl : F.ModelClosedCon
   have mem : ∀ P, (∀ τ ∈ W, spanBound M τ c₀ ≠ 0 → aeval (F.totalDegreeEqAeval (spanBound M) c₀ τ) P = 0) → P ∈ F.existsDifferentiableOnMetric (spanBound M) c₀ W :=
     fun P h => mem_vanishingIdeal_iff.2 (by rintro _ ⟨τ, a, rfl⟩; exact h τ a.1 a.2)
   generalize F.existsDifferentiableOnMetric (spanBound M) c₀ W = 𝔭 at pr hz hj mem
-  generalize zilberPinkConjectureEqToL M W = w at j hj a2 hd
+  generalize algDim M W = w at j hj a2 hd
   have ev : ∀ P, aeval (fun c => Ideal.Quotient.mkₐ ℂ 𝔭 (X c)) P = 0 ↔ P ∈ 𝔭 := fun P => by
     rw [← comp_aeval_apply, aeval_X_left_apply]; exact Ideal.Quotient.eq_zero_iff_mem
   refine ⟨{P | SubfieldWittVectorCondition Set.univ (iteratedTower 11 R) P ∧ P ∈ 𝔭}, fun P h => h.1, Set.Subset.antisymm (fun τ h => ?_) fun τ h => ?_⟩

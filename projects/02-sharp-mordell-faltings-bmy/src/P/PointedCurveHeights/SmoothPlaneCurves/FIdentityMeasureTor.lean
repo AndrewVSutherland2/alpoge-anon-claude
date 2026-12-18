@@ -11,7 +11,7 @@ open NumberField MvPolynomial Module
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PlaneCurves
-open GenusImpl NatCastSumXMulPderivTheory FinsumSetCoeEqFinsumMemOneLeZpowTheory FinprodDefFinsumMemEqZeroOfForallTheory
+open PointedCurveNormalForms NatCastSumXMulPderivTheory FinsumSetCoeEqFinsumMemOneLeZpowTheory FinprodDefFinsumMemEqZeroOfForallTheory
 
 
 
@@ -31,7 +31,7 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
     rintro rfl
     have := hs F (RingHom.id F) ![1, 0, 0] (by simp) (by simp)
     exact one_ne_zero (congrFun this 0)
-  set equivFinInProof : G.support → F := fun m => G.coeff m with constantHImpl
+  set equivFinInProof : G.support → F := fun m => G.coeff m with argumentInProof_140
   have hFInProof_3 : 0 ≤ Height.logHeight equivFinInProof := Height.logHeight_nonneg _
   have hLdNonneg : 0 ≤ Real.log |(NumberField.discr F : ℝ)| :=
     Real.log_nonneg (by exact_mod_cast Int.one_le_abs (NumberField.discr_ne_zero F))
@@ -318,12 +318,12 @@ theorem fIdentityMeasureTor : CellDataCondition_3 := by
     (1 + ε) * (natStarIdentityGt * Real.log (small g) + ld) + B with hZImpl
   have key : finrankInProof_39 * (((δ : ℝ) - 3) * Height.logHeight x + Height.logHeight equivFinInProof) ≤ finrankInProof_39 * Z := by
     have colIdentityMemValuationSubring := mul_le_mul_of_nonneg_left hExpEqBy_21 (by positivity : (0 : ℝ) ≤ 1 / 2 + ε)
-    have BinaryPolynomialImpl := mul_le_mul_of_nonneg_left hpS (by positivity : (0 : ℝ) ≤ finrankInProof_39 * (1 + ε))
+    have argumentInProof_136 := mul_le_mul_of_nonneg_left hpS (by positivity : (0 : ℝ) ≤ finrankInProof_39 * (1 + ε))
     have subIff := mul_le_mul_of_nonneg_left hLogEqSmall (by positivity : (0 : ℝ) ≤ finrankInProof_39 * (1 + ε))
     rw [hex, equivFinInProof_5, hMulIdentity_366] at hY
     rw [hMulIdentity_366] at colIdentityMemValuationSubring
     rw [hZImpl]
-    ring_nf at hY colIdentityMemValuationSubring BinaryPolynomialImpl subIff ⊢
+    ring_nf at hY colIdentityMemValuationSubring argumentInProof_136 subIff ⊢
     linarith
   have h1 : ((δ : ℝ) - 3) * Height.logHeight x + Height.logHeight equivFinInProof ≤ Z := le_of_mul_le_mul_left key hFinrankPosIdentity_2
 

@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.IndepCondition
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.SmulIdentity
 public import P.ResidueBoxFamilies.FamilyOperations.EquivArrowProdEquivProdArrow
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.DistBound2
@@ -119,8 +119,8 @@ theorem distBound_192 (H : IndepCondition w sc grImpl q q' p g g' top lam)
   have hf2 : ∀ V : MixedSampleSpace → ZMod q × ZMod q', IsUniformLocal V → IsUniformLocal fun o => (fun v : ZMod q × ZMod q' => v.1) (V o) :=
     fun V hV => IsUniformLocal.computableGt (E' := fun o => (V o).2) hV
   let derivationGtGt_2 : FamImpl w (ZMod q × ZMod q') :=
-    distDistBound lam Prod.snd (finiteIndexInProof_22.toFamImpl.comapSubmodule (fun v : ZMod q × ZMod q' => v.1 - ((v.2.val : ℕ) : ZMod q)) hf1)
-  let y0Impl : FamImpl w (ZMod q × ZMod q') := distDistBound lam Prod.snd (finiteIndexInProof_22.toFamImpl.comapSubmodule (fun v : ZMod q × ZMod q' => v.1) hf2)
+    distDistBound lam Prod.snd (finiteIndexInProof_22.toFamImpl.comap (fun v : ZMod q × ZMod q' => v.1 - ((v.2.val : ℕ) : ZMod q)) hf1)
+  let y0Impl : FamImpl w (ZMod q × ZMod q') := distDistBound lam Prod.snd (finiteIndexInProof_22.toFamImpl.comap (fun v : ZMod q × ZMod q' => v.1) hf2)
   have valuationAlgebraMap_5 : CondSuccCondition derivationGtGt_2 y0Impl (ResidueFamilyEstimates.oneInProof sc 2) := by
     intro V hV
     have extInProof : IsUniformLocal fun o => (V o).1 := hf2 V hV

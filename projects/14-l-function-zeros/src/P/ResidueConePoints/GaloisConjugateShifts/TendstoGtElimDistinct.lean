@@ -11,7 +11,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -114,9 +114,9 @@ variable {N k M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ h η : ℝ}
 
 theorem matrixOfApply_7 (r : ℕ) (hh : 0 < h) (β : Fin N × Fin k × Fin M)
     (hsupp : ∀ j μ, matrixOfApply f h η β j μ ≠ 0 → μ ≤ 3 * h) (j : ℕ) (μ : ℝ) :
-    ∑ i : Fin (r + 1), artinLSeries_7 (n := k) f h η r h β i j μ = ∑ i : Fin (r + 1), artinLSeries (n := k) f h η r β i j μ := by
+    ∑ i : Fin (r + 1), artinLSeries_7 (n := k) f h η r h β i j μ = ∑ i : Fin (r + 1), shiftedStepProfile (n := k) f h η r β i j μ := by
   by_cases hb : matrixOfApply f h η β j μ = 0
-  · simp [artinLSeries_7, artinLSeries, matrixZModToNNReal, artinLSeries_2, hb]
+  · simp [artinLSeries_7, shiftedStepProfile, matrixZModToNNReal, artinLSeries_2, hb]
   have hμ0 : 0 < μ := by
     by_contra hμ
     exact hb (by simp [matrixOfApply, MatrixInProof.of_applyInProof, hμ])
@@ -138,7 +138,7 @@ theorem matrixOfApply_7 (r : ℕ) (hh : 0 < h) (β : Fin N × Fin k × Fin M)
   have e1 : ∀ i : Fin (r + 1), (r : ℝ) - i = (r : ℝ) / 2 + ProjectiveLineCones.matrixZMod r i := fun i => by
     simp only [ProjectiveLineCones.matrixZMod]; ring
   apply NNReal.eq
-  simp only [artinLSeries_7, artinLSeries, matrixZModToNNReal, artinLSeries_2, NNReal.coe_sum, NNReal.coe_add, NNReal.coe_mul, NNReal.coe_natCast, hnn,
+  simp only [artinLSeries_7, shiftedStepProfile, matrixZModToNNReal, artinLSeries_2, NNReal.coe_sum, NNReal.coe_add, NNReal.coe_mul, NNReal.coe_natCast, hnn,
     hsub, e1]
   rw [Finset.sum_add_distrib, Finset.sum_add_distrib, add_comm]
   congr 1

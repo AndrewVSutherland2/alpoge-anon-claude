@@ -105,17 +105,17 @@ theorem relativeInequalityAtLeRfl : LiftEtaleCoordinatesCondition_5 := by
   obtain ⟨hLead_2, htraceInProof, -⟩ := hgateInProof
   have hG := hL.1
   obtain ⟨M⟩ := coeApply E g ι w hw
-  have RelativeInequalityAt : G g ≤ G^[1] g := le_rfl
+  have argumentInProof_155 : G g ≤ G^[1] g := le_rfl
   have castInProof_2 : card ι ≤ G^[1] g := hw.2.1.trans (hG.valuationStrictBound_2 g).le
   have A1 : 1 ≤ G^[1] g := by have := hG.addBound_4 g; simp only [Function.iterate_one]; omega
   have A2 : 2 ≤ G^[1] g := by have := hG.addBound_4 g; simp only [Function.iterate_one]; omega
   have hupImpl : ∀ {x : ℕ}, x ≤ G^[99] g → x ≤ G' g := fun hx => hx.trans (hL.2 g)
   have hS : factorialInProof_20 (G g) (card ι) ≤ G^[30] g := by
-    have tt := addLeMax_8 hG (mulLeMax_6 hG A2 RelativeInequalityAt) A1
-    exact hG.up (addLeMax_8 hG (addLeMax_8 hG (addLeMax_8 hG RelativeInequalityAt (addLeMax_8 hG (addLeMax_8 hG (mulLeMax_6 hG
-      (mulLeMax_6 hG castInProof_2 RelativeInequalityAt) RelativeInequalityAt) RelativeInequalityAt) A1)) (addLeMax_8 hG (powLeMax_14 hG (addLeMax_8 hG RelativeInequalityAt A1) castInProof_2)
-      (addLeMax_8 hG (mulLeMax_6 hG (mulLeMax_6 hG castInProof_2 RelativeInequalityAt) RelativeInequalityAt) A1))) (addLeMax_8 hG RelativeInequalityAt (addLeMax_8 hG
-      (mulLeMax_6 hG (mulLeMax_6 hG castInProof_2 RelativeInequalityAt) tt) (mulLeMax_6 hG castInProof_2 (mulLeMax_6 hG RelativeInequalityAt (addLeMax_8 hG tt tt))))))
+    have tt := addLeMax_8 hG (mulLeMax_6 hG A2 argumentInProof_155) A1
+    exact hG.up (addLeMax_8 hG (addLeMax_8 hG (addLeMax_8 hG argumentInProof_155 (addLeMax_8 hG (addLeMax_8 hG (mulLeMax_6 hG
+      (mulLeMax_6 hG castInProof_2 argumentInProof_155) argumentInProof_155) argumentInProof_155) A1)) (addLeMax_8 hG (powLeMax_14 hG (addLeMax_8 hG argumentInProof_155 A1) castInProof_2)
+      (addLeMax_8 hG (mulLeMax_6 hG (mulLeMax_6 hG castInProof_2 argumentInProof_155) argumentInProof_155) A1))) (addLeMax_8 hG argumentInProof_155 (addLeMax_8 hG
+      (mulLeMax_6 hG (mulLeMax_6 hG castInProof_2 argumentInProof_155) tt) (mulLeMax_6 hG castInProof_2 (mulLeMax_6 hG argumentInProof_155 (addLeMax_8 hG tt tt))))))
       (by norm_num)
   set g1 := factorialInProof_20 (G g) (card ι)
   have hB1 : G g1 ≤ G^[31] g := hG.powBoundInProof_4 hS
@@ -144,14 +144,14 @@ theorem relativeInequalityAtLeRfl : LiftEtaleCoordinatesCondition_5 := by
     · rw [h]
       rcases a with l | j
       · refine ⟨M.mvPolynomialMembership_40 l, boundedDegree_15 (hupImpl ?_) (M.boundedDegreeMvPolynomial_48 l)⟩
-        exact hG.up (addLeMax_8 hG (addLeMax_8 hG (addLeMax_8 hG RelativeInequalityAt (mulLeMax_6 hG RelativeInequalityAt RelativeInequalityAt))
-          (mulLeMax_6 hG RelativeInequalityAt (addLeMax_8 hG RelativeInequalityAt A1))) (addLeMax_8 hG RelativeInequalityAt A1)) (by norm_num)
+        exact hG.up (addLeMax_8 hG (addLeMax_8 hG (addLeMax_8 hG argumentInProof_155 (mulLeMax_6 hG argumentInProof_155 argumentInProof_155))
+          (mulLeMax_6 hG argumentInProof_155 (addLeMax_8 hG argumentInProof_155 A1))) (addLeMax_8 hG argumentInProof_155 A1)) (by norm_num)
       · change M.powerSeriesExpand (fun β => B (.inl β) j) ∈ evalEqZero_4 w ∧
           Bounded (G' g) (M.powerSeriesExpand fun β => B (.inl β) j)
         refine ⟨M.inlMembership_6 (fun r => B r j) (hcol j), boundedDegree_15 (hupImpl ?_)
           (M.boundedDegreeCard_13 (b := G g1) _ fun β => hBs.2 _ _)⟩
-        exact hG.up (addLeMax_8 hG (addLeMax_8 hG (addLeMax_8 hG hB1 (mulLeMax_6 hG hB1 RelativeInequalityAt))
-          (mulLeMax_6 hG castInProof_2 (mulLeMax_6 hG RelativeInequalityAt (addLeMax_8 hG RelativeInequalityAt A1)))) (powLeMax_14 hG (addLeMax_8 hG RelativeInequalityAt A1) castInProof_2))
+        exact hG.up (addLeMax_8 hG (addLeMax_8 hG (addLeMax_8 hG hB1 (mulLeMax_6 hG hB1 argumentInProof_155))
+          (mulLeMax_6 hG castInProof_2 (mulLeMax_6 hG argumentInProof_155 (addLeMax_8 hG argumentInProof_155 A1)))) (powLeMax_14 hG (addLeMax_8 hG argumentInProof_155 A1) castInProof_2))
           (by norm_num)
   ·
     obtain ⟨k, a, hk⟩ := M.mvPolynomialMemIdeal_6 F
@@ -184,7 +184,7 @@ theorem relativeInequalityAtLeRfl : LiftEtaleCoordinatesCondition_5 := by
       rw [nsmul_eq_mul]
       exact Ideal.mul_mem_left _ _ (hJImpl hk)
     obtain ⟨r1, hr1⟩ := Nat.factorial_dvd_factorial (hupImpl (hG.up hB2 (by norm_num)))
-    have hlead : M.lead ≤ G' g := hupImpl (hG.up (M.size.2.1.trans RelativeInequalityAt) (by norm_num))
+    have hlead : M.lead ≤ G' g := hupImpl (hG.up (M.size.2.1.trans argumentInProof_155) (by norm_num))
     obtain ⟨r2, hr2Impl⟩ := Nat.dvd_factorial M.hLeadPos hlead
     refine ⟨e + k, ?_⟩
     have key : (G' g)! ^ (e + k) • F =

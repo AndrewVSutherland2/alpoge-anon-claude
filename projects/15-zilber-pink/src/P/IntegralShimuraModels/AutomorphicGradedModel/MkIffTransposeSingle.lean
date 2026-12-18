@@ -5,7 +5,7 @@ import P.PureShimuraVarieties.HermitianSymmetricDomains.OneSymmTransSelf
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+namespace PureShimura.MatrixLieAlgebras.subgroupInProof_3
 open Matrix Complex PureShimura.L PureShimura.SymplecticEmbeddings W Ab Filter Topology PadicInt
 open PadicPlaces.M hiding algebraMapIdentity_2 mapMatrixIdentity
 open SiegelModularVarieties (matrixSymplecticGroup derivationInProof ofRealIdentity)
@@ -146,7 +146,7 @@ theorem submoduleMemSubring {c : matrixSymplecticGroup g ℂ} (h : ∀ A : matri
   exact ⟨r, by rw [← e, smul_one_eq_diagonal, scalar_apply]⟩
 variable {π : SiegelModularVarieties.Pt g → MatrixMvPolynomialCondition D.n ℝ} (s : AdelicGaloisAction.InjectiveLinearMapCondition D ρ π)
 include s
-open AdelicGaloisAction AdelicGaloisAction.SubmoduleSystem in
+open AdelicGaloisAction AdelicGaloisAction.ShimuraDatumOperations in
 theorem matrixIdentity_804 (hk : YPairCondition) (psImpl : AdelicGaloisAction.submoduleInProof_10) (sk : SubringSpanBoundCondition) (z : σ (C.ζ 3) = C.ζ 3) {v} (m : SiegelModularVarieties.SrcTgtCoreConditionToRData σ τ τ v) (c : SiegelModularVarieties.CoreCondition 3 (v 3) 1)
     (hb : ∀ j, coeffIffRange j b = SiegelModularVarieties.MumfordTateBounds.fractionRingAlgebraMap _ (v (l ^ j))) : ∃ a : FlipCondition D.n ℤ_[l], intermediateFieldMatrix C σ (π τ) (π τ) a ∧
       ∀ x, b.map (padicAlgCl_2 P) * matrixInProof_30 ρ ℂ x = matrixInProof_30 ρ ℂ (a.map (padicAlgCl_2 P) *ᵥ x) * b.map (padicAlgCl_2 P) := by
@@ -213,4 +213,4 @@ theorem nMembership_14 (pairIdentity : ∀ c : ℂ, (∀ σ : valuationSubringAr
     rw [matrixIdentity_176, s.2.2.2.2.2 τ h]
     exact Matrix.ext fun _ _ => (ofReal_mul 2 _).symm
 
-end PureShimura.BinaryPolynomialImpl.subgroupInProof_3
+end PureShimura.MatrixLieAlgebras.subgroupInProof_3

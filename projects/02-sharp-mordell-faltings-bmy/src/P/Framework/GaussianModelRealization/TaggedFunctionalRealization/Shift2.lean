@@ -20,15 +20,15 @@ variable {M : SubmoduleSystem.{u} R}
 theorem univIdentity_12 (U : M.Sub Unit) :
     U.pow ι = Finset.univ.sup fun j : ι => U.map (matrixInProof_76 R fun _ : Unit => j).transpose := by
   classical
-  refine le_antisymm (le_trans (Finset.le_inf fun j _ x hx => comapSubmoduleIff_4.2 (aevalMemSubmodule_3.1 hx j))
+  refine le_antisymm (le_trans (Finset.le_inf fun j _ x hx => comapIff_4.2 (aevalMemSubmodule_3.1 hx j))
     (univLeB _ _ (matrixEqOne_16 R ι) fun j =>
       Finset.le_sup (f := fun j : ι => U.map (matrixInProof_76 R fun _ : Unit => j).transpose) (Finset.mem_univ j)))
     (Finset.sup_le fun j _ => ?_)
   simpa only [nIdentity] using arithmeticActionSumMemLe (matrixInProof_76 R fun _ : Unit => j).transpose U
 
-theorem directSumSubmodulesEqMatrix [DecidableEq ι] [DecidableEq κ] (A : M.Sub ι) (B : M.Sub κ) :
+theorem directSumEqMatrix [DecidableEq ι] [DecidableEq κ] (A : M.Sub ι) (B : M.Sub κ) :
     A.directSum B = A.map (Matrix.fromRows 1 0) ⊔ B.map (Matrix.fromRows 0 1) := by
-  rw [← directSumSubmodulesIdentity, Matrix.fromCols_fromRows_eq_fromBlocks, Matrix.fromBlocks_one, Sub.matrixEqS]
+  rw [← directSumIdentity, Matrix.fromCols_fromRows_eq_fromBlocks, Matrix.fromBlocks_one, Sub.matrixEqS]
 
 theorem matrixEqInl (v : Matrix ι κ R) (v' : Matrix ι κ' R) (U : κ ⊕ κ' → M.Sub Unit) :
     isUnitGtElim (Matrix.fromCols v v') U = isUnitGtElim v (fun i => U (.inl i)) ⊔ isUnitGtElim v' fun i => U (.inr i) := by
@@ -41,7 +41,7 @@ theorem unfoldUniv (v : Matrix ι κ R) (U V : κ → M.Sub Unit) :
   simp only [isUnitGtElim, columnImage, Sub.subDirectSumSubmodules]
   exact Finset.sup_sup
 
-theorem scalarColumnImageBound (v : ι → R) (U : M.Sub Unit) : U.columnImage v ≤ U.pow ι := by
+theorem columnImageBound (v : ι → R) (U : M.Sub Unit) : U.columnImage v ≤ U.pow ι := by
   have h := arithmeticActionSumMemLe (Matrix.of fun i (_ : Unit) => v i) U
   rwa [nIdentity] at h
 
@@ -124,7 +124,7 @@ theorem leAntisymmUnivIdentityEq (φ : ℝ) : (N.subInProof_45 φ Unit).pow ι =
   refine le_antisymm ?_ fun x hx => aevalMemSubmodule_3.2 fun j => ?_
   · rw [univIdentity_12]
     exact Finset.sup_le fun j _ => shiftIdentitySupEqRightLe _ φ
-  · exact comapSubmoduleIff_4.1 (comapSubmoduleIff.1 (shiftIdentitySupEqRightLe (matrixInProof_76 R fun _ : Unit => j) φ) hx)
+  · exact comapIff_4.1 (comapIff.1 (shiftIdentitySupEqRightLe (matrixInProof_76 R fun _ : Unit => j) φ) hx)
 
 theorem shiftIdentity_10 (s φ : ℝ) (A : N.L ι) :
     (N.shift s ι (A ⊔ shiftInProof N φ ι)).1 = (N.shift s ι A).1 ⊔ N.subInProof_45 (φ - s) ι := by

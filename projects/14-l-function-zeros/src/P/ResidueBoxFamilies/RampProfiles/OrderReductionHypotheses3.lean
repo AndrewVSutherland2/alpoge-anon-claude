@@ -18,7 +18,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 structure OrderReductionHypotheses (ce c : ℕ) (Θ B x : ℝ) (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) (n m r : ℕ) (σ : Type) [Fintype σ] (N' eq eq₂ q₃ : ℕ)
     (k₀ : ℤ) (a b : σ → MatrixInProof) (D R o e U δ δ₁ subringInProof_5 neZeroSubring em : ℝ) : Prop where
-  isDedekindDomainNeIsIntegral : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c B x sc h
+  scales : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce c B x sc h
   n_eq : sc.n = n
   step : PowLeNamesEtaBoxData c Θ sc h η (Fintype.card σ)
   posCardLe : Θ ^ 25 ≤ N'

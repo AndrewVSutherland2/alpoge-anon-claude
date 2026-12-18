@@ -23,8 +23,8 @@ theorem surjectiveBasePoint {K : Ground} (G : GrpOverSpecDomainData K) :
     ext x
     change e.symm (algebraMap Algebraic (Localization.Away f) x) = x
     exact e.symm.commutes x
-  refine ⟨specOverImpl g ≫ Q, ?_⟩
-  change (specOverImpl g ≫ Q) ≫ G.proj.hom.hom = P
+  refine ⟨specMapOver g ≫ Q, ?_⟩
+  change (specMapOver g ≫ Q) ≫ G.proj.hom.hom = P
   have hidImpl := specOverIdentity_5 (IsScalarTower.toAlgHom K Algebraic (Localization.Away f)) g
   rw [hg, specOverIdentity_4] at hidImpl
   rw [Category.assoc, hQ, ← Category.assoc]

@@ -13,9 +13,9 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.MulNegOfNegOfPosEnvTheory
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.MulNegOfNegOfPosEnvTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 theorem logBoundMax_3 : SqrtBoxTheory.ElimNeZeroCondition := by
   obtain ⟨toXInProof, hK⟩ := HcLeDsimpTheory.logBound_143
@@ -26,7 +26,7 @@ theorem logBoundMax_3 : SqrtBoxTheory.ElimNeZeroCondition := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
   have hExpIdentity_6 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := by unfold ResidueFamilyEstimates.oneInProof; exact Real.rpow_nonneg hT0Impl.le _
-  have hn : 0 ≤ radius ((setoidInProof (some (onePointZMod_3 v)) Q (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y
+  have hn : 0 ≤ radius ((setoidInProof (some (onePointZMod_3 v)) Q (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y
       (fun o => zMod_2 (B' o) (Z o))) := dist_nonneg
   rcases isEmpty_or_nonempty Φ with hΦ | hΦ
   ·
@@ -54,7 +54,7 @@ theorem logBoundMax_3 : SqrtBoxTheory.ElimNeZeroCondition := by
   have algebraMapInProof_148 : (1 : ℝ) ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
     have := SqrtBoxTheory.oneBound_111 hN
     unfold artinLSeriesCutOutInWeight_2
-    exact_mod_cast (by omega : 1 ≤ artinLSeriesCutOutInWeight β r + 2 * r)
+    exact_mod_cast (by omega : 1 ≤ stepCount β r + 2 * r)
   have kInProof : (0 : ℝ) < (artinLSeriesCutOutInWeight_2 β r : ℝ) := by linarith
   have hδ : (artinLSeriesCutOutInWeight_2 β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) / (artinLSeriesCutOutInWeight_2 β r : ℝ) =
       ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by
@@ -82,14 +82,14 @@ theorem logBound_356 : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.Pair
     [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ}
     {Θ z lo U envInProof US zc : ℝ} {FixMemMvPolynomialSymplecticGroup Q q₁ elimInProof_9 : ℕ} [NeZero FixMemMvPolynomialSymplecticGroup] [NeZero Q] [NeZero q₁] [NeZero elimInProof_9],
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → 4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁ →
+    4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → 4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁ →
     sc.T ^ C * elimInProof_9 ≤ Q → 10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q → envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup → Real.log FixMemMvPolynomialSymplecticGroup ≤ US →
     zc ≤ Real.log q₁ → zc ≤ Real.log elimInProof_9 → envInProof ≤ Real.log Q → Real.log q₁ ≤ z →
     ∀ J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η),
       ∀ (v : Fin 3) (B' : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q) (Z : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9),
         IsUniformLocal (fun o => (B' o, Z o)) →
           ∑ x : SubringOrderExponentTestData Φ β r, ZeroFreeHalfPlane.rangeIoi sc.n ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η) ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η) ≤
-            radius ((setoidInProof (some (onePointZMod_3 v)) Q (FamImpl.productSubmodules fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y
+            radius ((setoidInProof (some (onePointZMod_3 v)) Q (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y
                     (fun o => zMod_2 (B' o) (Z o))) ^ 2 + C * ResidueFamilyEstimates.oneInProof sc 6 ^ 2 * (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) := by
   obtain ⟨c, C, hC⟩ := SqrtBoxTheory.maxElim logBoundMax_3
   refine ⟨c, C, ?_⟩
@@ -98,4 +98,4 @@ theorem logBound_356 : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.Pair
   have h := hC hN hR hOneLeMul_3 hq₁ placeInProof_29 hY h₁ h₂ h₃ h₄ h₅ h₆ J v B' Z hU
   linarith
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory.MulNegOfNegOfPosEnvTheory
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory.MulNegOfNegOfPosEnvTheory

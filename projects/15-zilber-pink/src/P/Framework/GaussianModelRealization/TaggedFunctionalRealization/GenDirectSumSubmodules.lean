@@ -34,7 +34,7 @@ theorem SubmoduleSystem.Sub.matrixIffEq {M : SubmoduleSystem.{u} R} {t : Matrix 
 private theorem relBound_8 (M : MeasuredSubmoduleSystem.{u} R) (t : Matrix κ ι R) (B B' : M.toSubmoduleSystem.Sub κ) :
     M.rel (B.comap t) (B'.comap t) ≤ M.rel B B' := by
   rw [← M.rel_map t (B.comap t) B', ← M.relIdentity B B']
-  exact M.relBound_3 (sup_le_sup_right (comapSubmoduleLeB t B) _) _
+  exact M.relBound_3 (sup_le_sup_right (comapLeB t B) _) _
 
 namespace GenDirectSumSubmodulesMatrixSubCases
 def genDirectSumSubmodules (f : A → B) : ∀ {ι : Type} [Fintype ι], GenDirectSumSubmodulesMatrixSubCases R A ι → GenDirectSumSubmodulesMatrixSubCases R B ι
@@ -50,20 +50,20 @@ theorem evalIdentity_73 (f : A → B) (U : B → M.Sub Unit) (e : GenDirectSumSu
 theorem evalBoundInProof_7 {U V : A → M.Sub Unit} (h : ∀ a, U a ≤ V a) (e : GenDirectSumSubmodulesMatrixSubCases R A ι) : e.eval U ≤ e.eval V := by
   induction e with
   | gen a => exact h a
-  | directSumSubmodules _ _ ih ih' => exact Sub.directSumSubmodulesBound ih ih'
+  | directSumSubmodules _ _ ih ih' => exact Sub.directSumBound ih ih'
   | map t _ _ ih => exact Sub.monoIdentity t ih
   | elimFromRows t _ _ ih ih' => exact inf_le_inf ih (Sub.monotoneSetoid t ih')
 
 theorem evalIdentity_101 (V : M.Sub Unit) (e : GenDirectSumSubmodulesMatrixSubCases R A ι) : e.eval (fun _ => V) = V.pow ι := by
   induction e with
   | gen a => exact (nIdentity V).symm
-  | directSumSubmodules _ _ ih ih' => simp only [eval, ih, ih', directSumSubmodulesIdentity_2]
+  | directSumSubmodules _ _ ih ih' => simp only [eval, ih, ih', directSumIdentity_2]
   | map t h _ ih =>
     simp only [eval, ih]
     exact SubmoduleSystem.Sub.matrixIffEq h V
   | elimFromRows t _ _ ih ih' =>
     simp only [eval, ih, ih']
-    exact inf_eq_left.2 (Sub.comapSubmoduleIff.1 (arithmeticActionSumMemLe t V))
+    exact inf_eq_left.2 (Sub.comapIff.1 (arithmeticActionSumMemLe t V))
 
 private theorem subIdentity_213 (a : A) {ι κ : Type} [Fintype ι] [Fintype κ] {f : κ → ι}
     (hf : Function.Injective f) (he : ∃ e : GenDirectSumSubmodulesMatrixSubCases R A ι, ∀ (M : SubmoduleSystem.{u} R) (U : A → M.Sub Unit), e.eval U = (U a).pow ι) :
@@ -83,7 +83,7 @@ theorem evalIdentity_21 (a : A) (ι : Type) [Fintype ι] :
     exact subIdentity_213 a e.symm.injective h
   · refine subIdentity_213 a (Equiv.optionEquivSumPUnit.{0} α).injective
       ⟨e.directSumSubmodules (.gen a), fun M U => ?_⟩
-    simp only [eval, he, directSumSubmodulesIdentity_2, nIdentity]
+    simp only [eval, he, directSumIdentity_2, nIdentity]
 
 theorem inductionEmptyOptionOfEquiv (a : A) (ι : Type) [Fintype ι] : Nonempty (GenDirectSumSubmodulesMatrixSubCases R A ι) :=
   (evalIdentity_21.{0} (R := R) a ι).elim fun e _ => ⟨e⟩
@@ -134,12 +134,12 @@ theorem evalBoundInProof_8 {M : SubmoduleSystem.{u} R} {α : Type} {l : Filter �
   induction e with
   | gen a => simpa only [eval, nIdentity] using h a
   | directSumSubmodules _ _ ih ih' =>
-    exact (ih.and ih').mono fun x hx => (directSumSubmodulesIdentity_2 _).trans_le (Sub.directSumSubmodulesBound hx.1 hx.2)
+    exact (ih.and ih').mono fun x hx => (directSumIdentity_2 _).trans_le (Sub.directSumBound hx.1 hx.2)
   | map t ht _ ih =>
     exact ih.mono fun x hx => (SubmoduleSystem.Sub.matrixIffEq ht _).symm.trans_le (Sub.monoIdentity t hx)
   | elimFromRows t _ _ ih ih' =>
     exact (ih.and ih').mono fun x hx =>
-      le_inf hx.1 ((Sub.comapSubmoduleIff.1 (arithmeticActionSumMemLe t _)).trans (Sub.monotoneSetoid t hx.2))
+      le_inf hx.1 ((Sub.comapIff.1 (arithmeticActionSumMemLe t _)).trans (Sub.monotoneSetoid t hx.2))
 end GenDirectSumSubmodulesMatrixSubCases
 
 theorem MeasuredSubmoduleSystem.relIdentity_34 (M : MeasuredSubmoduleSystem.{u} R) {μ : Type} [Fintype μ] {k : Matrix μ ι R} {p : Matrix κ ι R}
@@ -154,12 +154,12 @@ theorem MeasuredSubmoduleSystem.relIdentity_34 (M : MeasuredSubmoduleSystem.{u} 
   set K := Sub.comap (matrixInProof_76 R (Sum.inl : μ → μ ⊕ κ)) (⊥ : M.toSubmoduleSystem.Sub μ)
   have hkerImpl : K ⊓ Sub.comap (matrixInProof_76 R Sum.inr) ⊥ = ⊥ :=
     le_bot_iff.1 fun x hx => Sub.subIff_3.2 <| funext fun j => by
-      rw [iffIff, comapSubmoduleIff_4, comapSubmoduleIff_4, Sub.subIff_3, Sub.subIff_3] at hx
+      rw [iffIff, comapIff_4, comapIff_4, Sub.subIff_3, Sub.subIff_3] at hx
       rcases j with i | i
       exacts [congrFun hx.1 i, congrFun hx.2 i]
   have hV' : (V.pow (μ ⊕ κ) ⊓ K).map (matrixInProof_76 R Sum.inr) = V.pow κ := by
     refine le_antisymm ((Sub.monoIdentity _ inf_le_left).trans (arithmeticActionSumMemLe _ _)) fun y hy => ?_
-    refine ⟨Sum.elim 0 y, ⟨aevalMemSubmodule_3.2 fun j => ?_, comapSubmoduleIff_4.2 (Sub.subIff_3.2 rfl)⟩,
+    refine ⟨Sum.elim 0 y, ⟨aevalMemSubmodule_3.2 fun j => ?_, comapIff_4.2 (Sub.subIff_3.2 rfl)⟩,
       by rw [arithmeticActionIdentity_19]; rfl⟩
     rcases j with i | i
     exacts [V.1.zero_mem, aevalMemSubmodule_3.1 hy i]
@@ -170,6 +170,6 @@ theorem MeasuredSubmoduleSystem.relIdentity_34 (M : MeasuredSubmoduleSystem.{u} 
       (inf_le_left.trans inf_le_right))) (inf_le_inf_left _ inf_le_left)),
     ← M.relIdentity_31 (matrixInProof_76 R (Sum.inr : κ → μ ⊕ κ))
       (le_bot_iff.1 ((inf_le_inf_right _ (sup_le inf_le_right inf_le_right)).trans hkerImpl.le)),
-    ← Sub.comapSubmoduleIdentity_2, Sub.comapEqV, hk, Sub.hIdentity, hp, hV']
+    ← Sub.comapIdentity_2, Sub.comapEqV, hk, Sub.hIdentity, hp, hV']
 
 end ArithmeticProofFramework

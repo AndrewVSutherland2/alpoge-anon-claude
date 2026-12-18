@@ -10,7 +10,7 @@ namespace PureShimuraBounds.U
 open PureShimura PureShimura.mvPolynomialInProof_2 PureShimura.LinearIndependentEvalCondition MvPolynomial Set PureShimuraBounds.K
 open SiegelOptimalBounds (MvPolynomialEvalCondition_5)
 
-theorem starIdentityBound_2 {R : ℕ} (b : ContainsSpecialLinearImpl R) : (starIdentity_4 0 b).mvPolynomialInProof_3 20 ≤ A 1 R := by
+theorem starIdentityBound_2 {R : ℕ} (b : IsLarge R) : (starIdentity_4 0 b).mvPolynomialInProof_3 20 ≤ A 1 R := by
   have k : ∀ j, (starIdentity_4 0 b).mvPolynomialInProof_3 j ≤ ack 5 (R + j) := fun j => j.rec (lt_ack_right _ _).le fun j i =>
     ((starIdentity_4 0 b).succImpl j).trans_le ((ack_mono_right 4 i).trans_eq (ack_succ_succ 4 _).symm)
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' (show 19 ≤ R from le_trans (by decide) b)
@@ -39,7 +39,7 @@ theorem baseThreePos (v : padicAlgCl) (ch : BasisDifferentiableCondition) (fx : 
       obtain ⟨H, r⟩ := d1 x (e.le s).1
       exact (p2 x (e.le s).1).symm.trans (pow_eq_zero_iff mvPolynomialInProof.ne' |>.2 ((a x H r).symm.trans
         (mul_eq_zero_of_left ((e.le s).2 f i H r) _)))⟩⟩
-  have g' : ContainsSpecialLinearImpl (c δ + b) := g.trans le_add_self
+  have g' : IsLarge (c δ + b) := g.trans le_add_self
   have : mulIdentity (starIdentity_4 0 g') k 0 := ⟨k1Impl.trans le_add_self⟩
   have : mulIdentity (starIdentity_4 0 g') (C.r 3) 0 := ⟨N.r.trans le_add_self⟩
   have : mulIdentity (starIdentity_4 0 g') (c δ) 0 := ⟨le_self_add⟩

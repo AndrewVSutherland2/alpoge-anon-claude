@@ -1,4 +1,4 @@
-import P.SiegelThetaBounds.MonodromyBounds.RowCoordinates
+import P.SiegelThetaBounds.MonodromyBounds.UncurryLinearMap
 import P.SiegelModularVarieties.AnalyticDiscs.AddBoundCard
 import P.SiegelModularVarieties.AnalyticDiscs.PropGramCard
 
@@ -51,7 +51,7 @@ theorem ackBound (c₀ n K : ℕ) : ∃ p c : ℕ, K ≤ p ∧ ∀ Y R : ℝ, 2 
   obtain ⟨m, hm⟩ := addLePow_31 (c₀ * (n + 4)) ((K + c₀) * (n + 4) + n + 6)
   obtain ⟨p, hp⟩ : ∃ p, p = (m + 1) * c₀ + K := ⟨_, rfl⟩
   obtain ⟨d, hd⟩ : ∃ d, d = (p + 1) * n + p * 4 := ⟨_, rfl⟩
-  have zilberPinkConjectureEqToL : (d + 6 : ℝ) ≤ 2 ^ m := by
+  have argumentInProof_167 : (d + 6 : ℝ) ≤ 2 ^ m := by
     have : d + 6 ≤ 2 ^ m := le_trans (le_of_eq (by rw [hd, hp]; ring)) hm
     exact_mod_cast this
   obtain ⟨c, hc⟩ := powBoundInProof_26 ((d + 6) ^ c₀) c₀
@@ -86,7 +86,7 @@ theorem ackBound (c₀ n K : ℕ) : ∃ p c : ℕ, K ≤ p ∧ ∀ Y R : ℝ, 2 
     linarith
   · rw [hp, pow_add E, pow_mul E, pow_succ E m]
     exact mul_le_mul_of_nonneg_right (a.trans (pow_le_pow_left₀ (by positivity) (mul_le_mul
-      (zilberPinkConjectureEqToL.trans (pow_le_pow_left₀ zero_le_two (by linarith) m)) (by linarith) (by linarith) (by positivity)) _)) (by positivity)
+      (argumentInProof_167.trans (pow_le_pow_left₀ zero_le_two (by linarith) m)) (by linarith) (by linarith) (by positivity)) _)) (by positivity)
 
 theorem genIdentity : ArithmeticActionCondition_4 := fun addBound_3 algebraMapIdentity_3 eq ch continuousLinearMapProj baseSuppIdentity gramCard D c₀ => by
   obtain ⟨subalgebraMatrixOfReal, hE⟩ := eq D

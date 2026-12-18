@@ -21,7 +21,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry Arithmeti
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem residueFieldLeCommuteIdentity (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem residueFieldLeCommuteIdentity (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ → ∀ j : Fin F.M,
       E.S.b (spanUniv_25 F (supportEqAlgebraMap F j)) (E.mLeN_2 (residueFieldInProof F (supportEqAlgebraMap F j))) - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b F.Y (F.commuteIdentity j) := by
   intro κ k
@@ -111,8 +111,8 @@ theorem residueFieldLeCommuteIdentity (hH : QuantitativeImpl.NeZeroMeasurableCon
     have h2' : radius (spanUniv_13 F) ≤ F.M * E.Z ^ 2 := h2
     rw [hXIdentity_2]
     nlinarith
-  have hn0Impl : E.S.surjectiveIffValuation.integralIdentity (E.mLeN_2 u') = 0 := ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation _
-  have hCoeffNeMapZero : E.S.surjectiveIffValuation.integralIdentity (E.mLeN_2 u) = 0 := ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation _
+  have hn0Impl : E.S.surjectiveIffValuation.integralIdentity (E.mLeN_2 u') = 0 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation _
+  have hCoeffNeMapZero : E.S.surjectiveIffValuation.integralIdentity (E.mLeN_2 u) = 0 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation _
   have hL := E.S.surjectiveIffValuation.distSubSelf (spanUniv_25 F (supportEqAlgebraMap F j)) F.Y hn0Impl
   have hR := E.S.surjectiveIffValuation.distH0 F.Y hn0Impl hCoeffNeMapZero
   have hsMem : dist (E.mLeN_2 u') L2Point.o ≤ E.A * N := by
@@ -121,7 +121,7 @@ theorem residueFieldLeCommuteIdentity (hH : QuantitativeImpl.NeZeroMeasurableCon
     rw [valuationIdentity_3]
     exact mul_le_mul_of_nonneg_left instIsUltrametricDistMatrix (NNReal.coe_nonneg _)
   have hdn : dist (E.mLeN_2 u') (E.mLeN_2 u) ≤ E.A * ε := by
-    refine (ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory.distBound_26 E.S.surjectiveIffValuation _ _).trans ?_
+    refine (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory.distBound_26 E.S.surjectiveIffValuation _ _).trans ?_
     rw [RadialMetricAction.dist_smul_eq_mul]
     exact mul_le_mul_of_nonneg_left derivationSubmodule (NNReal.coe_nonneg _)
   have hε0 : 0 ≤ ε := le_trans dist_nonneg detLaw

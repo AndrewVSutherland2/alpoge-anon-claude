@@ -109,7 +109,7 @@ def SubmonoidExistsSingleCondition {L : ℕ} {a : MvPolynomialTotalDegreeConditi
 def submonoidInProof : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => ∀ N, MatrixLiftCondition_4 e (4 * N + 1) fun {L _ U _} I => U.TrdegOverCondition → ∀ n ∈ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N,
   ∃ a' ∈ e.𝒜 L, ∃ κ ∈ existsSingle D p 3, U.MvPolynomialIsHomogeneousCondition_2 {z | ∃ x' g, IsUnitCondition e.H.L g ∧ SubmonoidExistsSingleCondition N a' κ (z.comp I.x) x' (g * n * I.e.map z)}
 theorem cartanMatrixIdentity (w : SubringCountableCondition) (idealMvPolynomial : SubalgebraEvalGtCondition) (rtImpl : LogHeightCondition) (integrableGt : EvalConditionCondition) (grImpl : AddSubgroupMatrixCondition) : submonoidInProof := submoduleAbsLeGt (toE idealMvPolynomial) <| submoduleAbsLeGt rtImpl <| submoduleAbsLeGt integrableGt <| submoduleAbsLeGt grImpl <|
-    langSilvermanConjectureCanonical fun D C p _ e _ h3 _ grImpl _ integrableGt _ ⟨E₀, rtImpl⟩ _ idealMvPolynomial N M c a m U φ I l nb zilberPinkConjectureEqToL _ ⟨ν, g₀, m₀, hν, en⟩ => by
+    largePrimes_of_forall_gt_three fun D C p _ e _ h3 _ grImpl _ integrableGt _ ⟨E₀, rtImpl⟩ _ idealMvPolynomial N M c a m U φ I l nb argumentInProof_167 _ ⟨ν, g₀, m₀, hν, en⟩ => by
   subst en
   obtain ⟨g₁, m₁, i₁⟩ := idealMvPolynomial.2.1 g₀ m₀
   obtain ⟨𝓕, f1, f2, f3Impl⟩ := e.matrixInProof_50.fin M c
@@ -118,7 +118,7 @@ theorem cartanMatrixIdentity (w : SubringCountableCondition) (idealMvPolynomial 
   haveI : NeZero (3 * M) := ⟨fun z => by
     obtain rfl : M = 0 := by omega
     simp at c; omega⟩
-  refine (logPos_2 zilberPinkConjectureEqToL (integrableGt _ E₀ rtImpl M c a m U φ I l nb g₁ m₁) (fun i : ↥𝓕 × FlipCondition D.n (ZMod (3 * M)) => {z | ∃ x' g, IsUnitCondition e.H.L g ∧
+  refine (logPos_2 argumentInProof_167 (integrableGt _ E₀ rtImpl M c a m U φ I l nb g₁ m₁) (fun i : ↥𝓕 × FlipCondition D.n (ZMod (3 * M)) => {z | ∃ x' g, IsUnitCondition e.H.L g ∧
     SubmonoidExistsSingleCondition N i.1.1 (κ i.2) (z.comp I.x) x' (g * (sumSubDistribSubEqAddNegGt p e.H e.μ N ν e.W * g₀) * I.e.map z)}) ?_).elim fun i h => ⟨i.1, f1 i.1.2, _, k1Impl i.2, h⟩
   rintro z - ⟨-, β, E, ε, ⟨d, cd, hb⟩, u, e4, cp⟩
   obtain ⟨⟨F, t, ht, f, rfl⟩, r⟩ := rtImpl

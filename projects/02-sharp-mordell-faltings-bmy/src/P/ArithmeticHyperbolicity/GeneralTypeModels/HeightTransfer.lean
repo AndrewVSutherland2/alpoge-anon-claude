@@ -77,7 +77,7 @@ def ModelIntermediateFieldCondition : Prop := ∀ (L K : Type) [Field L] [Field 
   (P : Set (Fin (X.M + 1) → F)), 0 < p → HasTrdeg L E p → G.IsHomogeneous g → aeval Y.x G ≠ 0 → ProjectivizationAevalCondition X Y G P →
     ¬ IsDense X P
 
-def HeightTransferImpl : Prop := ∀ (L K : Type) [Field L] [CharZero L] [Field K] [Algebra L K] (X X' : Model L K) (F : Type)
+def DensityTransfer : Prop := ∀ (L K : Type) [Field L] [CharZero L] [Field K] [Algebra L K] (X X' : Model L K) (F : Type)
   [Field F] [CharZero F] [Algebra F L], (⊤ : IntermediateField ℚ F).FG →
   IsDense X {y : Fin (X.M + 1) → F | AdditiveToMulCondition X (algebraMap F L ∘ y)} → ∃ F' : IntermediateField ℚ L,
     (⊤ : IntermediateField ℚ F').FG ∧ IsDense X' {y : Fin (X'.M + 1) → F' | AdditiveToMulCondition X' (algebraMap F' L ∘ y)}

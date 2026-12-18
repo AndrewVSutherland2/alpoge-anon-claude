@@ -31,9 +31,9 @@ private theorem matrixBound_265 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (e :
     (st : Fin 2 → ℕ → ℝ → ℝ≥0) (s : ℕ → ℝ → ℝ≥0) (hst : ∀ α, MeasurableCondition n (st α)) (hs : MeasurableCondition n s)
     (hle : ∀ α j μ, st α j μ ≤ s j μ) (u : ℤ) (E : Fin 2 → MixedSampleSpace → ZMod ((P : ℕ) ^ n))
     (hE : IsUniformLocal fun ω α => E α ω) {Γ : Type} (V : MixedSampleSpace → Γ) (hV : Loc V) :
-    conePairing (w.coneImpl P n (st (e.up ())) (fun ω => E (e.up ()) ω + ((u : ℤ) : ZMod ((P : ℕ) ^ n)) * E (e.lo ()) ω) ⊞₂
-             w.coneImpl P n (st (e.lo ())) (E (e.lo ()))) (entropyFiltration (w.A.res P) V) ≤
-      conePairing (boxSum Finset.univ fun α => w.coneImpl P n s (E α)) (entropyFiltration (w.A.res P) V) := by
+    conePairing (w.localDigitFiltration P n (st (e.up ())) (fun ω => E (e.up ()) ω + ((u : ℤ) : ZMod ((P : ℕ) ^ n)) * E (e.lo ()) ω) ⊞₂
+             w.localDigitFiltration P n (st (e.lo ())) (E (e.lo ()))) (entropyFiltration (w.A.res P) V) ≤
+      conePairing (boxSum Finset.univ fun α => w.localDigitFiltration P n s (E α)) (entropyFiltration (w.A.res P) V) := by
   have hNeInProof : e.up () ≠ e.lo () := by
     intro h
     have := e.injective h
@@ -48,7 +48,7 @@ private theorem matrixBound_265 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (e :
       · exact Or.inr rfl
     · exact y.elim
   by_cases h7 : 7 ≤ (P : ℕ)
-  · simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, h7, ↓reduceDIte]
+  · simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, h7, ↓reduceDIte]
     rw [← ArithmeticProofFramework.ResidueGeometry.Core.coneIdentityMatrixEq, ← ZeroFreeHalfPlane.Core.spanIdentity_10, ← ArithmeticProofFramework.ResidueGeometry.Core.rangeStepEq (w.core P) hV,
       ((w.core P).isometryDistEqEq_2 _ _).1, ((w.core P).isometryDistEqEq_2 _ _).1]
     have key := ArtinLSeries.MatrixDimDimData.zModLeMatrix_6 (w.sys P h7) (n := n) hst hs hle
@@ -71,7 +71,7 @@ private theorem matrixBound_265 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (e :
       generalize e.up () = a at hNeInProof ⊢
       generalize e.lo () = b at hNeInProof ⊢
       fin_cases a <;> fin_cases b <;> simp at hNeInProof ⊢
-  · simp only [ZeroFreeHalfPlane.PairMemDomUpperData.coneImpl, h7, ↓reduceDIte]
+  · simp only [ZeroFreeHalfPlane.PairMemDomUpperData.localDigitFiltration, h7, ↓reduceDIte]
     rw [huniv, ArithmeticProofFramework.ResidueGeometry.LevelLift.spanIdentity_14 hNeInProof]
 
 private theorem measurableCondition_58 (g : TendstoFinsetSumCondition) {m n : ℕ} (hm : m ≤ n) (l L : ℕ) :
@@ -169,8 +169,8 @@ private theorem boxGt (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
       have hmono := matrixBound_265 w e P sc.n st (BoxDepthTheory.icoInProof_6 g m l L) (fun α => (J α).of_applyInProof)
         (measurableCondition_58 g hC.depth l L) (zeroLeSuppLe hC) u E hE B' hB'.1
       set F := entropyFiltration (w.A.res P) B'
-      set y := w.coneImpl P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((u : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
-        E (e.lo ()) ω) ⊞₂ w.coneImpl P sc.n (st (e.lo ())) (E (e.lo ()))
+      set y := w.localDigitFiltration P sc.n (st (e.up ())) (fun ω => E (e.up ()) ω + ((u : ℤ) : ZMod ((P : ℕ) ^ sc.n)) *
+        E (e.lo ()) ω) ⊞₂ w.localDigitFiltration P sc.n (st (e.lo ())) (E (e.lo ()))
       set x := w.A.reduceFiltration P ((famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).Y fun o => zMod_2 (B' o) (Z o))
       have hlip : conePairing x F ≤ conePairing y F + radius F * dist x y := by
         have h := matrixLeDist_2 F x y

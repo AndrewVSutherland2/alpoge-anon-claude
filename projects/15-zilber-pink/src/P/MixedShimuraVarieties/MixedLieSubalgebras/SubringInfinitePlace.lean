@@ -9,7 +9,7 @@ namespace MixedShimura.J
 open PureShimura MixedShimura.L SubmoduleFinAttributeCandData SiegelModularVarieties.F
 open OptimalSubvarieties (detNeAlgebraMap baseVarInProof)
 open OptimalSubvarieties.N (wSubsetX_2)
-open PureShimuraBounds (mvPowerSeries_3 ContainsSpecialLinearImpl)
+open PureShimuraBounds (mvPowerSeries_3 IsLarge)
 open PureShimuraBounds.K (monoMvPolynomial subgroupEquivEval)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {R R' : ℕ}

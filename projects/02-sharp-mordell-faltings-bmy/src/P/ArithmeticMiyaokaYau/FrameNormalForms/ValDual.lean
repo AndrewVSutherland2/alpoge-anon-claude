@@ -23,7 +23,7 @@ theorem valDual (h1 : SpanCondition_6) (h2 : SpanCondition_4) (h3 : SpanValCondi
   have hIntegralIdentity_4 : Integral := h12 hPolyIdentity_3 hCompare_9
   have bound' : NumberFieldFinrankCondition_5 := h13
   have compare' : DepMatrixCondition := depCondition_6 hCompare_2 hIntegralIdentity_4 bound'
-  have hAlgebraicIdentity : AlgebraicImpl := depInProof_131
+  have hAlgebraicIdentity : BoundedByGeneratorPowers := depInProof_131
   have hCompareIdentity_2 : HyperbolicUniformPointsCondition := expInProof_148 p hCompare_2 compare'
   have hCompare_6 : ArithmeticCondition_177 := depInProof_132 p hAlgebraicIdentity hCompareIdentity_2
   have hCompare_8 : ArithmeticLocCondition := memComplSingletonIff_4 a hCompare_2

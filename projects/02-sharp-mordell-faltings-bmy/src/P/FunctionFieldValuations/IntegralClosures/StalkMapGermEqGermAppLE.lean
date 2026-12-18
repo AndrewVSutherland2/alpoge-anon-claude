@@ -23,7 +23,7 @@ theorem aevalAevalMemGen {C : Subring L} {x y : L} (hx : x ∈ C) (hy : y ∈ C)
   rw [map_mul, map_pow, aevalAeval_C, aevalAeval_Y, aeval_eq_sum_range]
   exact mul_mem (sum_mem fun j _ => by rw [Algebra.smul_def]; exact mul_mem (hp i j) (pow_mem hx j)) (pow_mem hy i)
 
-variable {Q : Fin m → valuationSubringInProof K L} {d : Derivation K L L} {k : ℕ} {A : GenIndexLocRedData Q d k} (S : SpaceImpl A)
+variable {Q : Fin m → valuationSubringInProof K L} {d : Derivation K L L} {k : ℕ} {A : GenIndexLocRedData Q d k} (S : ProperChartModel A)
 
 theorem expLtMatrix [CharZero K] (h : CharZeroOpensCondition) {j : Fin A.n} (hj : j ∈ A.J) {b : Bool} {c : EtaleCoordinates K L m}
     (hc : c ∈ (A.Δ j).valuationConditionIff b) : ∃ O ≤ S.U j b, S.X.CommGroupTopologicalSpaceOpenData O (c.ring (natDegreeLtDerivative A.ρ j)) := by

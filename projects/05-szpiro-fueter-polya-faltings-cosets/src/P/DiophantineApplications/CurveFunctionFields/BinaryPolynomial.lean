@@ -26,7 +26,7 @@ theorem coneFunctionField : ArithmeticSchemeSettingCondition_24 := by
   set a : Fin 4 → K := ![1, P.x, P.y, s] with ha
   have h0 : a 0 = 1 := rfl
   have hb := mvPolynomialNotMemCone a h0
-  let V := coneImpl a h0
+  let V := pointLocus a h0
   let L := V.functionFieldInProof
   let w := encodeBound V (1 : ℚ) hb
   let T : Fin 2 → Fin (V.M + 1) := ![1, 2]

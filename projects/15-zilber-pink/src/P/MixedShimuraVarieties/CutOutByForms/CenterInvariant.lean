@@ -3,7 +3,7 @@ import P.MixedShimuraVarieties.MixedCaseAssembly.MatrixRadicalDecreasingBy
 
 set_option autoImplicit false
 noncomputable section
-namespace MixedShimuraBounds.IsSaturatedImpl
+namespace MixedShimuraBounds.UnipotentReduction
 open Matrix PureShimura MixedShimura Set Module
 open MixedShimura.SubmoduleFinAttributeCandData hiding up
 open SiegelModularVarieties (IdealIndRenameBindData)
@@ -127,4 +127,4 @@ theorem closedConditionEqDim (a : SubmoduleFrameSubalgebraEmbGraphData) (sumMemM
   rw [finrank_bot, add_zero] at tendstoGtAtTop
   exact d0.trans ((tendstoGtAtTop.1.antisymm tendstoGtAtTop.2.1).trans (r1.trans (congrArg (· + _) d1.symm)))
 
-end MixedShimuraBounds.IsSaturatedImpl
+end MixedShimuraBounds.UnipotentReduction

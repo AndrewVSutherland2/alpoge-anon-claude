@@ -12,7 +12,7 @@ open NumberField Height Module MvPolynomial Arithmetic.V.EffectiveForm
 
 def BallEtaleSizedIteratesData (G : ℕ → ℕ) : Prop :=
   SizeCalculus.ModelCondition G ∧ Field.MvPolynomialSpecialisesCondition ∧ Field.FamGenCondition G ∧ Field.FamAlgOfSizeCondition G ∧ Field.FamGenCondition_2 G ∧
-    NumberFieldQuotOfSizeCondition G ∧ LangImpl.NumberFieldPolynomialCondition G ∧ LangImpl.PairAlgebraicIndependentCondition_2 G ∧ HeightBounds.PairCardCondition G
+    NumberFieldQuotOfSizeCondition G ∧ PairHeightBounds.NumberFieldPolynomialCondition G ∧ PairHeightBounds.PairAlgebraicIndependentCondition_2 G ∧ HeightBounds.PairCardCondition G
 
 namespace UltrafilterTendstoTendstoCharZero
 variable (S : UltrafilterTendstoTendstoCharZero)

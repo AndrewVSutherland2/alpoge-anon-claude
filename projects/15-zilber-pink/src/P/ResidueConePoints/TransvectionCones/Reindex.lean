@@ -36,12 +36,12 @@ theorem PairMemDomUpperData.coneIdentity_12 (w : PairMemDomUpperData) (P : Nat.P
     {E : κ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal fun ω k => E k ω) :
     w.lNeCard P n (fun i => a (e i)) (fun i => E (e i)) = w.lNeCard P n a E := by
   by_cases hP : 7 ≤ (P : ℕ)
-  · unfold PairMemDomUpperData.lNeCard PairMemDomUpperData.coneImpl
+  · unfold PairMemDomUpperData.lNeCard PairMemDomUpperData.localDigitFiltration
     simp only [dif_pos hP]
     rw [← spanIdentity_10, ← spanIdentity_10]
     congr 1
     exact Cone.coneIdentity_12 (w.sys P hP) e ha hE
-  · unfold PairMemDomUpperData.lNeCard PairMemDomUpperData.coneImpl
+  · unfold PairMemDomUpperData.lNeCard PairMemDomUpperData.localDigitFiltration
     simp only [dif_neg hP]
     rw [LevelLift.spanEqZero_4 (fun _ _ => rfl), LevelLift.spanEqZero_4 (fun _ _ => rfl)]
 

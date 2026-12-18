@@ -61,18 +61,18 @@ private theorem distBoundBound_6 (hu : u 0 1 = 0) (q e : ℕ) {X : ℕ → M.Sub
 private theorem mulBoundInProof_168 (𝔟 : SaturatedFamily M) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (hu : u 0 1 = 0)
     (hd : u.det ≠ 0) (q : ℕ) {X : ℕ → M.Sub Unit} (hX : Monotone X) : 𝔟.truncInProof (u * g) q X ≤ 𝔟.truncInProof g q X := by
   have hg' : (u * g).det ≠ 0 := by rw [Matrix.det_mul]; exact mul_ne_zero hd hg
-  have mono := 𝔟.monotoneGtComapSubmodule hg' q
+  have mono := 𝔟.monotoneGtComap hg' q
   rw [SaturatedFamily.truncInProof, inf_comm, SaturatedFamily.supportMemIdeal, CompleteRankLattice.infLeInfLeftRelBoundEq mono.directed_le]
   refine (CompleteRankLattice.isLUBGt (monotone_const.inf mono).directed_le).2 ?_
   rintro _ ⟨e, rfl⟩
   refine (RealValuedLattice.strictMonotoneLe (inf_le_inf_left _ (mono (le_max_left e q)))).trans ?_
   have ker : SubmoduleSystem.Sub.comap (M := M.toSubmoduleSystem) (distBound_6 u q (max e q)) ⊥ = ⊥ :=
-    comapSubmoduleEqBot (Matrix.nonsing_inv_mul _ (distBoundNeZero hu hd q _).isUnit)
+    comapEqBot (Matrix.nonsing_inv_mul _ (distBoundNeZero hu hd q _).isUnit)
   rw [FiniteMassSubmoduleSystem.subCardEq, ← FiniteMassSubmoduleSystem.subInfBotEq ker, SaturatedFamily.truncInProof, inf_comm (𝔟.supportMemIdeal g q)]
   refine RealValuedLattice.strictMonotoneLe ((leInfInfLeLeftLe _ _ _).trans (inf_le_inf (distBoundBound_6 hu q _ hX) ?_))
   refine le_iSup_of_le (max e q) ?_
   rw [Sub.hIdentity, ← truncEqDistBound hu (le_max_right e q), ← Sub.hIdentity, matrixIdentity_16, ← Sub.comapEqV]
-  exact Sub.monoIdentity _ (comapSubmoduleLeB _ _)
+  exact Sub.monoIdentity _ (comapLeB _ _)
 
 private theorem matrixNonsingInvMulCancelRightLe (𝔟 : SaturatedFamily M) {g g' : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) (hg' : g'.det ≠ 0)
     {a : K} (h : g' 0 = a • g 0) (q : ℕ) {X : ℕ → M.Sub Unit} (hX : Monotone X) :
@@ -132,10 +132,10 @@ theorem SaturatedFamily.pullEqSum (𝔟 : SaturatedFamily M) (Λ : Frobenius K) 
   let e : Fin m × Fin Λ.q ≃ Fin (Λ.q * m) := finProdFinEquiv.trans (finCongr (mul_comm _ _))
   have he : ∀ j r, e (j, r) = ⟨Λ.q * j + r, addLtTop j r⟩ := fun j r => Fin.ext (by simp [e, add_comm])
   simp only [SaturatedFamily.truncInProof]
-  rw [← FiniteMassSubmoduleSystem.submoduleSystemEqSum, ← FiniteMassSubmoduleSystem.comapSubmoduleSel e, 𝔟.pullEqFam]
+  rw [← FiniteMassSubmoduleSystem.submoduleSystemEqSum, ← FiniteMassSubmoduleSystem.comapSel e, 𝔟.pullEqFam]
   congr 1
   refine aEqB fun x => ?_
-  rw [comapSubmoduleIff_2, Sub.submoduleSystemIff]
+  rw [comapIff_2, Sub.submoduleSystemIff]
   simp only [Sub.iffIff, frameIff, iffEquivIdentity, Function.comp_apply, he, forall_and]
   refine and_congr_right fun _ => ⟨fun h r j => h ⟨_, addLtTop j r⟩, fun h i => ?_⟩
   obtain ⟨⟨j, r⟩, rfl⟩ := e.surjective i

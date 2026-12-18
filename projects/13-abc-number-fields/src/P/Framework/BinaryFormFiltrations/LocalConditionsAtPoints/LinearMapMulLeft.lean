@@ -146,7 +146,7 @@ theorem stepBoundInProof_48 (D : Data M k) (hk : 2 ≤ k) {v₀ : Fin k} (h₀ :
     ⟨by simp [onePointMatrix, hc], fun v => by simpa [Data.natDegreeNeEval, onePointMatrix, h₁, hc] using hoff.2 v⟩
   refine (D.addEqIsSaturated hg hoff' (D.sectionCoeffCountAt β) q q le_rfl).ge.trans ?_
   rcases eq_or_ne (D.sectionCoeffCountAt β) 0 with h | h
-  · rw [h, SubmoduleSystem.Sub.comapSubmoduleIff]
+  · rw [h, SubmoduleSystem.Sub.comapIff]
     refine iSup_le fun i => ?_
     rintro _ ⟨x, -, rfl⟩
     rw [Subsingleton.elim x 0, map_zero]

@@ -74,12 +74,12 @@ theorem finrankIdentity_115 {F K₀ K : Type} [Field F] [Field K₀] [Field K] [
 end schemeTower
 
 theorem schemeTower : ValuationConditionBaseBoundCondition := by
-  intro evalEqPow schemeInProof_5 detIdentityLeM schemeInProof_3 schemeInProof_6 towerImpl F _ _ C n z G hG
-  obtain ⟨hff, idealSpan_48, -, -⟩ := evalEqPow.uniformMordellCountSharpEqRoot F C
+  intro evalEqPow schemeInProof_5 detIdentityLeM schemeInProof_3 schemeInProof_6 argumentInProof_163 F _ _ C n z G hG
+  obtain ⟨hff, idealSpan_48, -, -⟩ := evalEqPow.functionFieldGenusAndPoints F C
   obtain ⟨-, ⟨t, ht⟩, hbij⟩ := evalEqPow.mvPolynomialInProof_17 F C.field hff.1
   obtain ⟨d, hdt, -, -, hDimIdentity_3, -⟩ := schemeInProof_5 F C t ht.1
   obtain ⟨K, iK, hEmb_16, hESubtypeRange, hEmb_14, hEmb_15, hEmb_11, hEmb_13, hEmb_9, t0, t1, t2, t3Impl, hPolynomialMembership, X, hupImpl, hi, hadj, hx,
-    hD0, hD1⟩ := towerImpl F F C.field C.field (RingHom.id _) t d d hff hff (fun a => rfl)
+    hD0, hD1⟩ := argumentInProof_163 F F C.field C.field (RingHom.id _) t d d hff hff (fun a => rfl)
       (by rw [RingHom.coe_id, Set.range_id, IntermediateField.adjoin_univ]) hdt hdt
   clear hD1 hi hupImpl t2 t3Impl
   clear hEmb_9 hEmb_11 hESubtypeRange

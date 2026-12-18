@@ -114,7 +114,7 @@ theorem matrixValuation (H : MatrixCoreConditionCondition) : OddValuationSubring
   have s1 : ∀ x, submoduleInProof_39 L x → ∀ i, (L : ℤ) ∣ pp (a *ᵥ x - b *ᵥ x) i := fun x hx => by
     let ζ' : ℤ → v.valuationSubring := fun n => ⟨ζ n, (z n).le⟩
     let u' : LtImpl (g + r) → v.valuationSubring := fun a => ⟨u a, (ga a).1⟩
-    have S' : subringInProof_5 (2 * L) ζ' u' := subringInProof_5.comapSubmodule v.valuationSubring.subtype Subtype.val_injective S
+    have S' : subringInProof_5 (2 * L) ζ' u' := subringInProof_5.of_map v.valuationSubring.subtype Subtype.val_injective S
     let ρ := IsLocalRing.residue v.valuationSubring
     have S'' := S'.map ρ
     refine subDivisibility_13 L hL S'' (fun a => ?_) (fun c => ?_) (fun n hn => hP n ?_) (finsuppStrictBound x) (κ := ρ ⟨κ, hInfinitePlaceEqNormEmbeddingEq.le⟩) fun c => ?_

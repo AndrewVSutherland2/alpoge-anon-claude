@@ -53,7 +53,7 @@ theorem InjectiveMulVecCondition.mono {ce C c C' c' : ℕ} {B x : ℝ} {sc : Ult
   have hIntegrableGtMul : (C' : ℝ) ≤ C := Nat.cast_le.mpr hC
   refine
     { hS with
-      isDedekindDomainNeIsIntegral := oneLePowCoefficientNorm hS.isDedekindDomainNeIsIntegral hx coefficientNormInProof hc
+      scales := oneLePowCoefficientNorm hS.scales hx coefficientNormInProof hc
       wide := ?_
       hExistsCongrBound := ?_
       hPowBound_11 := ?_

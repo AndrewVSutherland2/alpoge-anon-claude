@@ -55,7 +55,7 @@ private theorem zModLeDist {Γ : Type} {T : MixedSampleSpace → Γ} {S : Γ →
   · rw [ENNRealIsDenseTheory.valueEqZero_28 fun ω h => h (congrFun hSubmoduleSubfieldIdentity_2 ω)]
     positivity
   · have hloc : Loc fun ω => E₀ ω ≠ submoduleInProof_2 _ (lieLeNorm X) ω :=
-      AbsSubLeExpectEqSumDivCardTheory.locGt distInProof_12.1 (hX.1.rootSharpMordellConjecture fun ω ω' h => by simp [submoduleInProof_2, lieLeNorm, h]) fun u v => u ≠ v
+      AbsSubLeExpectEqSumDivCardTheory.locGt distInProof_12.1 (hX.1.of_isDeterminedBy fun ω ω' h => by simp [submoduleInProof_2, lieLeNorm, h]) fun u v => u ≠ v
     have existsMatrixFull := locIdentity_2 g hloc
     have wrap := submoduleZModLePow (V := fun ω => S (T ω)) hX
       (ENNRealIsDenseTheory.indepInProof_2 hNormLeT fun ω ω' h => by simp only [h]) hS
@@ -129,7 +129,7 @@ private theorem insertGtMul (resInProof_21 : SubmoduleIndepCondition_2) [W.IsDen
   have distInProof_12 : IsUniformLocal E₀ := hCoeffMemExpBound.locInProof h
   have hSubmoduleEqBy_2 : eventProbability (fun ω => E₀ ω ≠ submoduleInProof_2 _ (lieLeNorm X) ω) ≤ J⁻¹ ^ 5 := by
     have hloc : Loc fun ω => E₁ ω ≠ submoduleInProof_2 _ (lieLeNorm X) ω :=
-      AbsSubLeExpectEqSumDivCardTheory.locGt hCoeffMemExpBound.1 (hX.1.rootSharpMordellConjecture fun ω ω' h => by simp [submoduleInProof_2, lieLeNorm, h]) fun u v => u ≠ v
+      AbsSubLeExpectEqSumDivCardTheory.locGt hCoeffMemExpBound.1 (hX.1.of_isDeterminedBy fun ω ω' h => by simp [submoduleInProof_2, lieLeNorm, h]) fun u v => u ≠ v
     refine le_trans (le_of_eq ?_) ((locIdentity_2 h hloc).trans_le hWrap_3)
     refine ENNRealIsDenseTheory.propextSubmoduleEq fun ω => ?_
     have hx : X (h.1.symm ω) = X ω := congrFun hAddIdentity_31 ω

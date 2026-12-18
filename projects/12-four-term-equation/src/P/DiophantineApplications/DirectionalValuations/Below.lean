@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace arithmeticLevelSeven_6
@@ -2392,7 +2392,7 @@ theorem primrecSuccNonneg_30 {K F : Type} [Field K] [Field F] [Algebra K F]
         have hRingHomIdentity_10 : ((toFunInvFun i u 0 + toFunInvFun i u 1) / toFunInvFun i u 3)⁻¹ ∈ R := by
           rw [inv_div]; exact hdivImpl _ _ (hU 3).1 hS.2
         have hRLeJ : Arithmetic.LevelSeven.nonnegativeMaxNonnegative D δ (toFunInvFun i u) ∈ R := by
-          unfold Arithmetic.LevelSeven.nonnegativeMaxNonnegative Arithmetic.LevelSeven.jjImpl Arithmetic.FourTermSeventhPowers.symbol
+          unfold Arithmetic.LevelSeven.nonnegativeMaxNonnegative Arithmetic.LevelSeven.jjImpl Arithmetic.ValuationComplexes.symbol
           refine hdivImpl _ _ (R.mul_mem hS.1 (hdivImpl _ _ (hdivImpl _ _ (R.sub_mem
             (R.mul_mem (hc _ hg1).2.1 (hc _ hh1Impl).1) (R.mul_mem (hc _ hh1Impl).2.1 (hc _ hg1).1)) ?_)
             h2)) ?_
@@ -3014,7 +3014,7 @@ theorem addStrictBound_15 (hG : placeMax) (K F : Type) [Field K] [IsAlgClosed K]
     rw [hs] at h'
     exact lt_irrefl _ h'
   have hscImpl := (hT.2.1 valuationAlgebraMap_5).1
-  unfold Arithmetic.FourTermSeventhPowers.smallerPairValuationRatio at hscImpl
+  unfold Arithmetic.ValuationComplexes.smallerPairValuationRatio at hscImpl
   simp only [Function.comp_apply, unfoldLeAntisymmEq_19] at hscImpl
   have hN : 0 < maxCoordinateValuation S.finsuppStrictBound u := lt_of_lt_of_le ((Valuation.pos_iff _).2 (aevalElim_16.ne (σ 1)))
     (Finset.le_sup (f := fun i => S.finsuppStrictBound (u i)) (Finset.mem_univ _))

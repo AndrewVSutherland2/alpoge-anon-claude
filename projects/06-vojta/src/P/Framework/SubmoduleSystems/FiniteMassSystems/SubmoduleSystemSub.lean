@@ -44,7 +44,7 @@ theorem subEqApp {G : I → Type} [∀ i, Group (G i)] (a : ∀ i, ClosedAppSubA
 theorem appEqIdealInclusion {G : Type} [Group G] (a : ∀ i, ClosedAppSubAppData G (M i)) : ∃ b : ClosedAppSubAppData G N,
     ∀ g ι [Fintype ι] S, (b.hom g).app ι (U.idealInclusion S) = U.idealInclusion fun i => ((a i).hom g).app ι (S i) :=
   let ⟨b, hb⟩ := U.subEqApp a
-  ⟨b.comapSubmodule (Pi.constMonoidHom I G), fun g => hb fun _ => g⟩
+  ⟨b.compHom (Pi.constMonoidHom I G), fun g => hb fun _ => g⟩
 theorem clsIdentity_2 (U' : UltrafilterSubmoduleSystemProduct 𝒰 M' N') (d : ∀ i, LaxHom (M i) (M' i)) : ∃ D : LaxHom N N',
     ∀ ι [Fintype ι] S, D.app ι (U.idealInclusion S) = U'.idealInclusion fun i => (d i).app ι (S i) := by
   have pass : ∀ ι [Fintype ι], ∃ F : N.Sub ι →o N'.Sub ι, ∀ S, F (U.idealInclusion S) = U'.idealInclusion fun i => (d i).app ι (S i) :=

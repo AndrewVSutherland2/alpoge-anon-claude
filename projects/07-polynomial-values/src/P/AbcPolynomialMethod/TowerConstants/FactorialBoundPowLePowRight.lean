@@ -175,7 +175,7 @@ theorem primeMin (a s n : ℕ) (h : WittCoordinateVanishing.PrimeIsAlgClosedCond
   intro d n M
   simpa only [CardNatAbsCondition.normLePow] using primeMin_2 0 h d n M
 
-theorem letILarge : AbcStatementRelativeInequalityAt := by
+theorem letILarge : CoprimeCriterionBudgetOfRuleBudget := by
   intro hS F hF ι κ φ _ _ _ n s a k hι hκ hφ ha hak hn hnk hs
   letI := factorialBoundPowLePowRight a s n
   have largeImpl : toAffinePoint_2 ι κ φ n s k :=

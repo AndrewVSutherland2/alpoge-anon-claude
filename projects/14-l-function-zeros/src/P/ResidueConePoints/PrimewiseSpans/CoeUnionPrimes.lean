@@ -6,7 +6,7 @@ public import P.ResidueConePoints.PrimewiseSpans.MeasurableConditionCardConditio
 public import P.ResidueConePoints.PrimewiseSpans.InlIdentity
 public import P.ResidueConePoints.PrimewiseSpans.DistEqCone
 public import P.GaloisPrimeEstimates.ParameterInequalities.EvalGtNcardConditionMono
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 import P.Framework.PrimePowerFiltrations.LiftingModels.EqvPerm
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
@@ -16,8 +16,8 @@ import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.CoeUnionPrimesTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CoeUnionPrimesTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -33,12 +33,12 @@ theorem submoduleConditionGt_3 {w : PairMemDomUpperData L} {P : Nat.Primes} {n :
   ⟨submoduleIndepEquivGt_2 h.1, fun _ => h.2⟩
 
 theorem coneIdentity_26 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (n : ℕ) (a : ℕ → ℝ → ℝ≥0)
-    (E : Unit → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) : w.lNeCard P n (fun _ : Unit => a) E = w.coneImpl P n a (E ()) := by
+    (E : Unit → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) : w.lNeCard P n (fun _ : Unit => a) E = w.localDigitFiltration P n a (E ()) := by
   unfold ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard boxSum
   simp [Finset.univ_unique, boxEqTop]
 
 theorem coneIdentity_25 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (n : ℕ) (a : ℕ → ℝ → ℝ≥0)
-    (E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)) : w.lNeCard P n (fun _ : Unit => a) (fun _ => E) = w.coneImpl P n a E := by
+    (E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)) : w.lNeCard P n (fun _ : Unit => a) (fun _ => E) = w.localDigitFiltration P n a E := by
   simp [ZeroFreeHalfPlane.PairMemDomUpperData.lNeCard, boxSum, boxEqTop]
 
 theorem polynomialIdentityEqRes_4 (w : PairMemDomUpperData L) {P : Nat.Primes} (hP : P ∈ w.submoduleAddSubmonoid) (y : w.W.M.F) :
@@ -88,7 +88,7 @@ theorem locInProof_33 (w : PairMemDomUpperData L) {ω : TotalDegreeRegularCondit
   rw [coneIdentity_26, coneIdentity_26] at hm
   simp only [ExportDependsOnTheory.zIdentity_4] at hm
   rw [polynomialIdentityIdentity_18 w hSp, ← hm]
-  calc _ = dist (w.polynomialIdentity P x) (w.derivationInProof.coneImpl P n a (moveVar g⁻¹ E)) := _root_.dist_smul g _ _
+  calc _ = dist (w.polynomialIdentity P x) (w.derivationInProof.localDigitFiltration P n a (moveVar g⁻¹ E)) := _root_.dist_smul g _ _
     _ ≤ e := hQ _ hEImpl
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.CoeUnionPrimesTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.CoeUnionPrimesTheory

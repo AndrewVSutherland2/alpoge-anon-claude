@@ -1,5 +1,5 @@
 import P.SpecialClosureComplexity.AdicRootDecompositions.Erase
-import P.SpecialClosureComplexity.AdicRootDecompositions.RelativeInequalityAt
+import P.SpecialClosureComplexity.AdicRootDecompositions.StabilizerIndexBound
 
 set_option autoImplicit false
 noncomputable section
@@ -36,7 +36,7 @@ theorem mapDomainEqDegree {𝕜 : Type} [CommRing 𝕜] [Algebra 𝕜 R] {m : �
   · rw [map_add, map_add, Matrix.mul_add, Matrix.add_mul, hp, hq]
   · rw [pow_succ, ← mul_assoc, map_mul (aeval M), map_mul (aeval N), aeval_X, aeval_X, ← Matrix.mul_assoc, ih, Matrix.mul_assoc, h,
       Matrix.mul_assoc]
-theorem arithmeticActionImpl {A : FlipCondition n R} {μ : R} {y : MatrixMvPolynomialCondition n R} (hy : A *ᵥ y = μ • y) (p : R[X]) : aeval A p *ᵥ y = p.eval μ • y := by
+theorem aeval_mulVec_of_mulVec_eq_smul {A : FlipCondition n R} {μ : R} {y : MatrixMvPolynomialCondition n R} (hy : A *ᵥ y = μ • y) (p : R[X]) : aeval A p *ᵥ y = p.eval μ • y := by
   refine Polynomial.induction_on p (fun a => ?_) (fun p q hp hq => ?_) (fun k a ih => ?_)
   · simp [Algebra.algebraMap_eq_smul_one, Matrix.smul_mulVec]
   · rw [map_add, eval_add, add_mulVec, hp, hq, add_smul]
@@ -161,7 +161,7 @@ theorem univGtPow {c : ℕ} {h : MatrixMvPolynomialCondition n K} (z : Zd L c h)
   classical
   refine ⟨Lagrange.interpolate (Finset.Icc (-c : ℤ) c) μ r, fun i y m => ?_⟩
   by_cases hi : i ∈ Set.Icc (-c : ℤ) c
-  · rw [arithmeticActionImpl (e i y m), Lagrange.eval_interpolate_at_node _ (by rwa [Finset.coe_Icc]) (Finset.mem_Icc.2 hi)]
+  · rw [aeval_mulVec_of_mulVec_eq_smul (e i y m), Lagrange.eval_interpolate_at_node _ (by rwa [Finset.coe_Icc]) (Finset.mem_Icc.2 hi)]
   · simp [yEqZero_9 L z hi m]
 theorem tor {c : ℕ} {x : MatrixMvPolynomialCondition n K} (z : Zd L c x) {u : K} (u0 : u ≠ 0) : ∃ t ∈ G L K, (∀ i, ∀ y ∈ wt L x i, t.1 *ᵥ y = u ^ i • y) ∧
     ∀ M, M * ad L K x = ad L K x * M → M * t.1 = t.1 * M := by

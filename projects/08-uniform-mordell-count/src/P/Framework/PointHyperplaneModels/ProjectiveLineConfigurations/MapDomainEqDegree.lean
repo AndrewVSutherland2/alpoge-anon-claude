@@ -31,7 +31,7 @@ theorem subBound_3 (t : Matrix κ ι K) (A : M.Sub ι) : rank (M := M) (A.map t)
   rw [rank_eq_rank_map_add_rank_inf_ker t A]
   exact le_add_of_nonneg_right (valueNonneg_5 _)
 
-theorem comapSubmoduleSupLeLe (t : Matrix κ ι K) {A : M.Sub ι} {B Z : M.Sub κ} (h : A.map t ≤ B ⊔ Z) :
+theorem comapSupLeLe (t : Matrix κ ι K) {A : M.Sub ι} {B Z : M.Sub κ} (h : A.map t ≤ B ⊔ Z) :
     rank A ≤ rank (M := M) (A ⊓ Z.comap t) + rank B := by
   have h₁ := rank_eq_rank_map_add_rank_inf_ker t A
   have h₂ := rank_eq_rank_map_add_rank_inf_ker t (A ⊓ Z.comap t)
@@ -39,7 +39,7 @@ theorem comapSubmoduleSupLeLe (t : Matrix κ ι K) {A : M.Sub ι} {B Z : M.Sub �
   have h₄ := rank_sup_add_rank_inf B Z
   have h₅ := powLePowLeftSuccLeSuccLe (M := M) (sup_le h le_sup_right)
   have h₆ := valueNonneg_5 (B ⊓ Z)
-  rw [comapSubmoduleIdentity_2, inf_assoc, inf_eq_right.2 (monotoneSetoid t (bot_le : ⊥ ≤ Z))] at h₂
+  rw [comapIdentity_2, inf_assoc, inf_eq_right.2 (monotoneSetoid t (bot_le : ⊥ ≤ Z))] at h₂
   linarith
 
 theorem mulAddMulAssocLe {g g' : Matrix (Fin 2) (Fin 2) K} (hg' : g'.det ≠ 0) {c : K} (h : g 0 = c • g' 0)
@@ -56,7 +56,7 @@ theorem rangeBound_14 {a : GradedFamily M} {p : K × K} (hp : p ≠ 0)
   induction e with
   | zero => rw [sIdentity_2 (a 0) ⊥, FiniteMassSubmoduleSystem.rank_bot, Finset.sum_range_zero]
   | succ e ih =>
-    rw [Finset.sum_range_succ, rank_eq_rank_map_add_rank_inf_ker (monomialRow p (e + 1)), submoduleSystemSub_2 hp, inf_comm, ← comapSubmoduleEqSub]
+    rw [Finset.sum_range_succ, rank_eq_rank_map_add_rank_inf_ker (monomialRow p (e + 1)), submoduleSystemSub_2 hp, inf_comm, ← comapEqSub]
     linarith [subBound_3 (linearMulMatrix p.2 (-p.1) e) ((a (e + 1)).comap (linearMulMatrix p.2 (-p.1) e)), powLePowLeftSuccLeSuccLe (h e)]
 
 theorem mulEqEval_2 (s : K) {q : K[X]} {e e' : ℕ} (h : e + q.natDegree ≤ e') :
@@ -131,14 +131,14 @@ theorem rangeBound_17 (S : M.Sub Unit) (i : ℕ) {p : K × K} (hp : p ≠ 0) (e 
         (D.sections (k * i + e + 1) ⊓ piSubspace fun _ => S).1 := by
       rw [arithmeticActionIdentity_4, ← comm, ← arithmeticActionIdentity_4]
       exact hx
-    exact ⟨(D.comapSubmoduleIdentity_5 (α := 1) (β := -s) hoff _).le hx'.1, (GradedFamily.famGt_2 S 1 (-s) _ (by simp)).le hx'.2⟩
+    exact ⟨(D.comapIdentity_5 (α := 1) (β := -s) hoff _).le hx'.1, (GradedFamily.famGt_2 S 1 (-s) _ (by simp)).le hx'.2⟩
   · let 𝔟 := (D.saturatedHull (k * i + r + 1)).degreeOfLeN (SaturatedFamily.const S)
     have h₁ : (mapDomainEqDegree D S i (r + 1)).map (monomialRow (s, 1) (r + 1)) ≤ 𝔟.fiber (s, 1) := by
       have hc : (matrixMatrix_14 D i).eval s ≠ 0 := by
         rw [matrixMatrix_14, eval_prod]
         exact Finset.prod_ne_zero_iff.2 fun v _ => by rw [eval_pow]; exact pow_ne_zero _ (hs v)
       rw [← smulMemMapSmulEq hc.isUnit, ← mulEqEval_2 s (e' := k * i + (r + 1)) (by omega), ← SubmoduleSystem.Sub.hIdentity]
-      refine le_iSup_of_le (k * i + r + 1) (monoIdentity _ ((comapSubmoduleLeB _ _).trans ?_))
+      refine le_iSup_of_le (k * i + r + 1) (monoIdentity _ ((comapLeB _ _).trans ?_))
       exact inf_le_inf_right _ (D.leRflMonotoneLe le_rfl)
     have h₂ : 𝔟.fiber p ≤ S ⊓ (D.saturatedFiltration.fiber p).step (D.sumR - (k * i + r : ℕ)) := by
       refine le_inf ((SaturatedFamily.iSupMonoSubmoduleSystemLe (fun _ => inf_le_right) p).trans_eq (SaturatedFamily.constEqS S p)) ?_

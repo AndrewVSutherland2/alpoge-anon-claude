@@ -99,14 +99,14 @@ private theorem hNeBoundedDegree (hH : NumberFieldLmulCharpolyCondition_2 G) (hS
     (hH X b s r d F x₀ S₀ hd hX hb hLogLeAbcStatement) (fun q => ⟨(hq q).1, fun hlt i h hh => ?_⟩) ?_
   · obtain ⟨γ, ρ, hγ, hact, permInProof_11⟩ := (hq q).2.2.2.2 (hat.card.trans_lt hlt)
     rw [hβ]
-    have fix : γ ∈ MulAction.stabilizer (L ≃ₐ[ℚ] L) ((H q (π q i)).valueImpl ζ fun i => σ i x₀) :=
+    have fix : γ ∈ MulAction.stabilizer (L ≃ₐ[ℚ] L) ((H q (π q i)).resolventPow ζ fun i => σ i x₀) :=
       hF L ζ _ γ _ hgen.prim ((hq q).2.2.1 _) (by rwa [permInProof_11])
     exact (Subgroup.zpowers_le.2 fix (hγ.2 h hh) :)
   · have eps : ∀ q, 𝓜.valuationValue Empty.elim S₀.imLmEqReLm ϑ (w q) (β q) =
         valuationInProof_6 ζ (fun i => σ i x₀) (w q) (H q) := fun q => by
       rw [MvPolynomialPolynomialRootClsData.valuationValue, valuationInProof_6]
       refine if_congr ?_ rfl rfl
-      simp only [hβ, PermEquivPermData.valueImpl, valuationIff_22 _ _ d.factorial_ne_zero]
+      simp only [hβ, PermEquivPermData.resolventPow, valuationIff_22 _ _ d.factorial_ne_zero]
       exact (π q).forall_congr_right
         (q := fun a => (w q).valuation L ((H q a).algebraMapIdentity ζ fun i => σ i x₀) = 1)
     simp only [fun q => valuationAIdentityEq (w q) (q : Nat.Primes) (hph q), eps, logIdentity_58 τ hGenIdentity,

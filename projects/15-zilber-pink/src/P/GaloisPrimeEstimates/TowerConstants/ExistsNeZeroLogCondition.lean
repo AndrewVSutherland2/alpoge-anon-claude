@@ -21,7 +21,7 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 open ZeroFreeHalfPlane.PiCongrLeftMGeTheory
 
@@ -67,7 +67,7 @@ theorem existsNeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois 
       logCondition hS1 hw1 hm1 hInfinitePlaceEqLeMaxLeft (containsSpecialLinearLog _)
     have := hArtinLSeriesIdentity_3 w sc.ω β g Lp m h k Y (q (hEquiv.symm (a₀, a))) ℓ S G wd _ _ hR₀ hb hj₁ hj₁₂ htop
     rw [hI, ht]
-    exact ZeroFreeHalfPlane.Field.QuantitativeImpl.PiCongrLeftMGeTheory.mGe_2 (funext fun α => (hqa a α).symm) this
+    exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PiCongrLeftMGeTheory.mGe_2 (funext fun α => (hqa a α).symm) this
   have hConstantCoeffEqZero : ∀ μ, 0 ≤ logExp_4 g Lp m ℓ wd μ := valueNonneg_83 g Lp m hLogEqLeTrans wd
   have hI0 : 0 ≤ I := by rw [hI]; exact integral_nonneg hConstantCoeffEqZero
   have hAI : ((2 ^ h : ℕ) : ℝ) * I ≤
@@ -132,7 +132,7 @@ theorem existsNeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois 
       have hMulLeMulIdentity_2 : ℓ ≤ S := by linarith [hR.1.hPowLeM, hR.1.hPowLeS, hR.1.hLe_8]
       simp only [Nat.cast_one, one_mul]
       exact (hR.1.hLogLePow P hP).trans hMulLeMulIdentity_2
-  have hσ := ZeroFreeHalfPlane.Field.QuantitativeImpl.PiCongrLeftMGeTheory.hXEquivGt hEquiv hPrimesGt_6 (q := q) hprodImpl
+  have hσ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PiCongrLeftMGeTheory.hXEquivGt hEquiv hPrimesGt_6 (q := q) hprodImpl
   intro X hX
   have : Nonempty σ := ⟨hEquiv.symm (a₀, a₀)⟩
   have hcard : (Fintype.card σ : ℝ) = ((2 ^ h : ℕ) : ℝ) * ((2 ^ h : ℕ) : ℝ) := by
@@ -221,4 +221,4 @@ theorem existsNeZeroLogCondition (L : Type) [Field L] [NumberField L] [IsGalois 
   rw [hcard, Real.sq_sqrt (by positivity), Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   exact sqrtBound_9 hR.1 hκ he
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

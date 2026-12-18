@@ -1,9 +1,9 @@
 module
 
-public import P.Framework.GaussianModels.StepRankIntegrals.SMembership
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageEqMatrix
 public import P.Framework.GaussianModels.StepRankIntegrals.GaussianRealSub
 import P.Framework.GaussianModels.StepRankIntegrals.MatrixZMod
-import P.Framework.GaussianModels.StepRankIntegrals.InrBoundLeSum
+import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound
 
 @[expose] public section
 
@@ -24,7 +24,7 @@ theorem matrixMulApply_3 [DecidableEq ρ] {v : Matrix ρ κ ℤ} (h : GaussianRe
   refine ⟨Matrix.of fun i j => if i = c j then 1 else 0, fun j j' => ?_⟩
   simp [Matrix.mul_apply, hc]
 
-theorem scalarColumnImageIdentity_2 (t : ℝ) (v : ρ → ℤ) {U : T.Sub Unit} (hU : U ∈ T.C Unit) :
+theorem columnImageIdentity_2 (t : ℝ) (v : ρ → ℤ) {U : T.Sub Unit} (hU : U ∈ T.C Unit) :
     T.scale t (U.columnImage v) = (T.scale t U).columnImage v := mapMatrixEqUnits t _ hU
 
 theorem inrBoundInclusion (hS : S ∈ T.C ρ) (hS' : S' ∈ T.C ρ) (ho : S' ≤ T.o.pow ρ) (le : S ≤ S') : T.inrBound S ≤ T.inrBound S' :=
@@ -61,8 +61,8 @@ theorem sumBound_65 [DecidableEq ρ] {c : ρ → κ} (hc : ∀ j j', v j' (c j) 
     refine (AntitoneIoiTheory.relBound_22 T.toMeasuredSubmoduleSystem 1 _ (V := fun j => T.subInProof φ (U (c j))) fun j => ?_).trans
       (Finset.sum_le_sum fun j _ => ?_)
     · simp only [ClosedSubmoduleSystem.subInProof, univIdentitySupIdentityEq φ submoduleSystemSubMem, SubmoduleSystem.Sub.nIdentity]
-      refine (SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _).trans_le (sup_le_sup ?_ (AntitoneIoiTheory.scalarColumnImageBound _ _))
-      simpa only [hc, Matrix.one_apply, columnImage] using AntitoneIoiTheory.scalarColumnImageBound_2 v U (c j)
+      refine (SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _).trans_le (sup_le_sup ?_ (AntitoneIoiTheory.columnImageBound _ _))
+      simpa only [hc, Matrix.one_apply, columnImage] using AntitoneIoiTheory.columnImageBound_2 v U (c j)
     · have h := cardIdentity_5.1.relLeENNReal_2 (hU (c j)) hφ.le
       rwa [inf_eq_right.2 (hU _).2.1, cardIdentity_5.2, SubmoduleSystem.Sub.nIdentity, Fintype.card_unit, Nat.cast_one] at h
   have split := SubalgebraIsFractionRingCondition.relIdentity_18 (submoduleSystemSubLe_4 (v := v) hU) φ
@@ -75,10 +75,10 @@ theorem sumBound_65 [DecidableEq ρ] {c : ρ → κ} (hc : ∀ j j', v j' (c j) 
   linarith
 
 omit hU in
-theorem scalarColumnImageLeS {A : ℝ → T.Sub Unit} (hA : ∀ b, A b ∈ T.C Unit) {U : T.Sub Unit}
+theorem columnImageLeS {A : ℝ → T.Sub Unit} (hA : ∀ b, A b ∈ T.C Unit) {U : T.Sub Unit}
     (h : T.SubSubConditionCondition (Set.range fun b => T.scale (-b) (A b)) U) (w : ρ → ℤ) (hS : S ∈ T.C ρ)
     (le : ∀ b, T.scale (-b) ((A b).columnImage w) ≤ S) : U.columnImage w ≤ S := by
-  refine comapSubmoduleIff.2 ((h.2.2 _ (T.inf_comap_mem_C _ U h.1 S hS) (Set.forall_mem_range.2 fun b => ?_)).trans inf_le_right)
-  exact le_inf (h.2.1 _ ⟨b, rfl⟩) (comapSubmoduleIff.1 ((scalarColumnImageIdentity_2 (-b) w (hA b)).ge.trans (le b)))
+  refine comapIff.2 ((h.2.2 _ (T.inf_comap_mem_C _ U h.1 S hS) (Set.forall_mem_range.2 fun b => ?_)).trans inf_le_right)
+  exact le_inf (h.2.1 _ ⟨b, rfl⟩) (comapIff.1 ((columnImageIdentity_2 (-b) w (hA b)).ge.trans (le b)))
 
 end ArithmeticProofFramework.ToRealLeOfLeOfRealLeInfTheory

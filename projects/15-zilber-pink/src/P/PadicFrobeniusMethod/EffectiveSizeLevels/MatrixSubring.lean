@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.WeightSupportedMatrices.SubmoduleSystem
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.WeightProjectionMulSelf
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
 set_option synthInstance.maxSize 9999
 set_option exponentiation.threshold 999

@@ -20,7 +20,7 @@ variable {N m : ℕ} (l : Fin m → (Fin N → ℂ) → ℂ)
 end
 variable {D : Dt} {M w : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} (c : MatrixIsOpenConvexIsConnectedData D)
 omit c in
-theorem starIdentityAddBound (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (fr : Lie.MatrixIsHomogeneousCondition) (lv : F.CanonicalHeightsImpl) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition)
+theorem starIdentityAddBound (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (fr : Lie.MatrixIsHomogeneousCondition) (lv : F.MemCongruenceSubgroupIff) (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition)
     (matrixInProof_30 : IsCompactIsOpenCondition) (comapIffValuation : IntermediateFieldAdjoinCondition.SubMembershipArithmeticAction) (subIsSymm : MatrixSubmoduleCondition_2) (wz : AdelicGaloisAction.MinpolyIdentityPderivDivisibility) (he : IsOpenConvexCondition_3) (boundedDegreePolynomial : SubringBaseCondition) (dg : IsOpenConvexCondition_4) (starIdentity_2 : MvPolynomialTopCondition_88) : MvPolynomialTopCondition_64 := fun n => by
   obtain ⟨c₁, -, H⟩ := starIdentity_2 n
   refine ⟨c₁ * (2 * ((n + 1) * (4 * n + 1)) + 1), fun D _ hn _ _ M w s p d finsuppStrictBound fs h k hk y hy g rationalPointAlgebraicNumbersMem => ?_⟩

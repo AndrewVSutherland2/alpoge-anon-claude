@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.AlternantForms.DeriveConstantRatioFlowData
-import P.ShafarevichVarieties.AlternantForms.ScalarColumnImage
+import P.ShafarevichVarieties.AlternantForms.ExistsDetNeZeroOfLinearIndependent
 
 set_option autoImplicit false
 noncomputable section
@@ -40,7 +40,7 @@ theorem powerSeriesFieldIdentity : MatrixValCondition_2 := by
       by_contra h
       push_neg at h
       exact hx (funext h)
-    obtain ⟨s, hs⟩ := hInlGt.scalarColumnImage hw
+    obtain ⟨s, hs⟩ := hInlGt.exists_det_ne_zero_of_linearIndependent hw
     have h1 := hc l fun _ => s
     have h2 := hc' l fun _ => s
     beta_reduce at h1 h2

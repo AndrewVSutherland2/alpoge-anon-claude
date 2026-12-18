@@ -36,7 +36,7 @@ theorem localResolutionDataLeM {ι κ : Type} [Fintype κ] [DecidableEq ι] (det
     rw [Finset.sum_eq_zero h]
     exact Nat.zero_le _
 
-theorem logHeightLeFinrank_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem logHeightLeFinrank_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
       E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
@@ -88,7 +88,7 @@ theorem logHeightLeFinrank_3 (hH : QuantitativeImpl.NeZeroMeasurableConditionCon
   set Y' := E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb with updateLimUnder
   set u' := E.spanUniv Θ (fun _ => q') Xb ⊞₂ s' • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb with maxInProof_126
   have hM : dist Y Y' ≤ (E.Z ^ (k + infinitePlaceInProof + 5))⁻¹ := h₁ E hCoeffMemExpBound detEqFromCols m q q' X Xb hF f hf hd
-  have hlip := E.S.surjectiveIffValuation.distSubSelf Y Y' (ZeroFreeHalfPlane.Field.QuantitativeImpl.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation (E.A • u'))
+  have hlip := E.S.surjectiveIffValuation.distSubSelf Y Y' (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.LeTopExfalsoTheory.integralIdentityEqZero_2 E.S.surjectiveIffValuation (E.A • u'))
   have hAbsLeIdentity : E.S.b Y (E.S.isUnitIffEval (E.A • u')) - E.S.b Y' (E.S.isUnitIffEval (E.A • u')) ≤
       2 * dist Y Y' * dist (E.S.isUnitIffEval (E.A • u')) L2Point.o := (abs_le.mp hlip).2
   have spanUniv_33 : (E.A • u').firstMoment = 0 := by

@@ -29,7 +29,7 @@ theorem rangeIoiLeMatrix_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card �
     (coeNonneg : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α)) (p1InProof : ∀ α, w.AtTopMeasureCondition sc (Q α) (g α))
     {ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (g α)} (hζ : ∀ α, NeZeroSubmoduleZModData (ζ α)) {X : MixedSampleSpace → ∀ α, ZMod (q α)} (hX : IsUniformLocal X) :
     ∑ α, rangeIoi sc.n (p α) (g α) - 10 * (δ + artinLSeries_4 sc) * Fintype.card σ * mulIdentity ≤
-      conePairing (y.Y X) ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X) := by
+      conePairing (y.Y X) ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) := by
   classical
   have hle := h Q hQ hQl coeNonneg
   have key := mulIdentityLeMatrix_3 hT hσ hMulIdentityEqSqrt hMulIdentityLePow hgp hgg coeNonneg y hy hle hQ hLogLePow_11 p1InProof hζ hX
@@ -55,7 +55,7 @@ theorem famGtRangeIoi (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
     {Q : σ → ℕ} [∀ α, NeZero (Q α)] (hQ : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α)
     (hQl : ∀ α, lo ≤ Real.log (Q α) ∧ Real.log (Q α) ≤ U) (hLogLePow_11 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (coeNonneg : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α)) {ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (p α)} (hζ : ∀ α, NeZeroSubmoduleZModData (ζ α)) :
-    CondSuccCondition y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)
+    CondSuccCondition y (FamImpl.pi fun α => (ζ α).toFamImpl)
       √(2 * e₀ * √(∑ α, rangeIoi sc.n (p α) (p α)) + e₀ ^ 2 + Fintype.card σ / sc.T +
         20 * (δ + artinLSeries_4 sc) * Fintype.card σ * mulIdentity) := by
   classical
@@ -64,14 +64,14 @@ theorem famGtRangeIoi (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
   have hXc := (iffCardSubmoduleIndep (E := fun α ω => X ω α)).1 hX
   have mZ : ∀ α, (ζ α).Y (fun o => X o α) ∈ submoduleMatrix_14 w.A (fun o => X o α) :=
     fun α => ⟨(ζ α).fix _ (hXc.1 α), (ζ α).mean _ (hXc.1 α)⟩
-  have P : radius ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X) ^ 2 =
+  have P : radius ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) ^ 2 =
       ∑ α, radius ((ζ α).Y fun o => X o α) ^ 2 := by
     rw [← matrixEqPow]
     simp only [← matrixEqPow]
     exact InvLeInvMulLtMulTheory.matrixIdentity_82 hXc.2 mZ mZ
   have powNeZero : ∀ α, radius ((ζ α).Y fun o => X o α) ^ 2 ≤ rangeIoi sc.n (p α) (p α) + 1 / sc.T :=
     fun α => by linarith [(abs_le.1 ((hζ α).powEqFinrank _ (hXc.1 α))).2]
-  have hsum : radius ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X) ^ 2 ≤
+  have hsum : radius ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) ^ 2 ≤
       ∑ α, rangeIoi sc.n (p α) (p α) + Fintype.card σ / sc.T := by
     rw [P]
     refine (Finset.sum_le_sum fun α _ => powNeZero α).trans (le_of_eq ?_)
@@ -87,8 +87,8 @@ theorem famGtRangeIoi (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
   have hny := hn X hX
   have hy0 := valueNonneg (y.Y X)
   have hRangeIoiIdentity : radius (y.Y X) ^ 2 ≤ G + 2 * e₀ * √G + e₀ ^ 2 := by nlinarith
-  have hd := integrableOnEqIoi (y.Y X) ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X)
-  have hd2Impl : dist (y.Y X) ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X) ^ 2 ≤
+  have hd := integrableOnEqIoi (y.Y X) ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X)
+  have hd2Impl : dist (y.Y X) ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) ^ 2 ≤
       2 * e₀ * √G + e₀ ^ 2 + Fintype.card σ / sc.T +
         20 * (δ + artinLSeries_4 sc) * Fintype.card σ * mulIdentity := by
     rw [hd]

@@ -18,7 +18,7 @@ import P.ClassFieldTheory.ArtinReciprocity.IsDedekindDomainHeightOneSpectrum
 import P.ClassFieldTheory.ArtinReciprocity.ToFunArithmeticFunction
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -115,4 +115,4 @@ theorem cardIdentityFiniteOrInfinite (hH : NumberFieldDifferentiableCondition) :
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

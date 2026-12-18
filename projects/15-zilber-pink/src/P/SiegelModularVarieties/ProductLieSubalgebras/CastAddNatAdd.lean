@@ -82,7 +82,7 @@ theorem lamIff (maxLeMaxRightMap : MorGtIsSymmCondition) {T : Pt (g + r)} (hT : 
   ext i j
   by_cases e : i = j <;> simp [e]
 
-theorem powLeMul_36 (l1 : coefficientNormImpl) {τ : Pt g} (h : τ ∈ pNeEval g) {B : ℝ} (hB : Bd B (ofRealIdentity τ)) (x : Fin g → ℝ) (a : Fin g) :
+theorem powLeMul_36 (l1 : ComplexStructureFacts) {τ : Pt g} (h : τ ∈ pNeEval g) {B : ℝ} (hB : Bd B (ofRealIdentity τ)) (x : Fin g → ℝ) (a : Fin g) :
     x a ^ 2 ≤ B * (x ⬝ᵥ τ.map im *ᵥ x) := by
   have := (aevalIdentityPos_2 l1 τ h B hB (Sum.elim (τ.map re *ᵥ x) x) (.inr a)).2
   rwa [aevalIdentityEqAdd τ h.1, sub_self, zero_dotProduct, zero_add] at this
@@ -122,7 +122,7 @@ theorem lamMemAdd {lam : ℝ} {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (h : L
     rw [lamIdentity_111]
     exact add_pos_of_nonneg_of_pos (h x)
       (Finset.sum_pos' (fun _ _ => sq_nonneg _) ⟨j, Finset.mem_univ _, by positivity⟩)
-theorem lamInProof_35 (l1 : coefficientNormImpl) {lam B M : ℝ} {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (h : LamPosSemidefCondition lam T) (h0 : 0 ≤ B) (h1 : 0 ≤ M)
+theorem lamInProof_35 (l1 : ComplexStructureFacts) {lam B M : ℝ} {T : Pt (g + r)} (hT : T ∈ detEqUniv g r) (h : LamPosSemidefCondition lam T) (h0 : 0 ≤ B) (h1 : 0 ≤ M)
     (hB : Bd B (ofRealIdentity (rankLeMinpoly T))) (hM : Bd M ((up (lam + 1) T).map im)) :
     Bd (1 + B * (2 + 2 * ((g + r : ℕ) * ((g + r : ℕ) * M)))) ((up (lam + 1) T).map im)⁻¹ := by
   have hQ := lamMemAdd hT h
@@ -167,7 +167,7 @@ theorem submonoidInProof_3.isUnitEqResidue {τ : ι → Pt g} (h : ∀ i, τ i �
     leTransInr _ (h i).1 _ (one_le_two.trans (hB i)) (h i).2
 end
 
-theorem logHeightBound (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) : IsAlgClosedMvPolynomialCondition := by
+theorem logHeightBound (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) : IsAlgClosedMvPolynomialCondition := by
   intro g r
   let ι := {x : ℝ × submoduleInProof_9 (g + r) × ℝ // x.2.1 ∈ submoduleInProof_11 (g + r) ∧ 2 ≤ x.2.2 ∧ |x.1| ≤ x.2.2 ∧ Bd x.2.2 (castAddNatAdd x.2.1)}
   let B : ι → ℝ := fun i => i.1.2.2
@@ -201,7 +201,7 @@ theorem inlIdentity_65 {R : Type} [Field R] (c : R) (a : matrixSymplecticGroup g
     ∀ p q, analyticAtIdentity c a v S (e3Impl g r (.inr (.inl p))) (e3Impl g r (.inr (.inr q))) = S p q := by
   refine ⟨fun p q => ?_, fun p q => ?_, fun p q => ?_⟩ <;> simp [analyticAtIdentity, detEqFromCols]
 
-theorem existsLam_2 (l1 : coefficientNormImpl) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (g r : ℕ) : ∃ c : ℕ, ∀ T ∈ detEqUniv g r, ∀ lam B : ℝ, 2 ≤ B → |lam + 1| ≤ B →
+theorem existsLam_2 (l1 : ComplexStructureFacts) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (g r : ℕ) : ∃ c : ℕ, ∀ T ∈ detEqUniv g r, ∀ lam B : ℝ, 2 ≤ B → |lam + 1| ≤ B →
     LamPosSemidefCondition lam T → Bd B (grImpl T) → Bd (B ^ c) (ofRealIdentity (up (lam + 1) T)) := by
   let ι := {x : ℝ × Pt (g + r) × ℝ // x.2.1 ∈ detEqUniv g r ∧ 2 ≤ x.2.2 ∧ |x.1 + 1| ≤ x.2.2 ∧ LamPosSemidefCondition x.1 x.2.1 ∧ Bd x.2.2 (grImpl x.2.1)}
   let B : ι → ℝ := fun i => i.1.2.2

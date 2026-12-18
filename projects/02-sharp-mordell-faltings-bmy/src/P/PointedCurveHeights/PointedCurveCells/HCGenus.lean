@@ -4,7 +4,7 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells
 
 open NormalForms
 open HahnSeries (single)
@@ -144,7 +144,7 @@ private theorem nthEqMatrix (hB : IsAdmissibleCoeffCondition) (hC : C.IsAdmissib
       (t * (matrixInProof_541 C Φ C'.cardLeDistBound).adjugate b a) • Φ (C.f (Nat.nth (· ∉ C.cardLeDistBound) a)) := by
   rw [← sub_eq_zero]
   refine yEqZero_11 hB hC' (sub_mem (subsetAdjoinMem C' _) (sum_mem fun a _ =>
-    GenusImpl.aMembership_4 _ _ (subalgebraMemMapMem_3 hiso _))) fun k hk => ?_
+    PointedCurveNormalForms.aMembership_4 _ _ (subalgebraMemMapMem_3 hiso _))) fun k hk => ?_
   rw [HahnSeries.coeff_sub, HahnSeries.coeff_sum]
   simp only [HahnSeries.coeff_smul, smul_eq_mul]
   by_cases hk2Impl : k < 2 * g
@@ -177,7 +177,7 @@ private theorem rangeIdentity_228 (hB : IsAdmissibleCoeffCondition) (hC : C.IsAd
     simp
   rw [← sub_eq_zero]
   refine yEqZero_11 hB hC' (sub_mem (subsetAdjoinMem C' _) (sub_mem (subalgebraMemMapMem_3 hiso _)
-    (sum_mem fun l _ => GenusImpl.aMembership_4 _ _ (subsetAdjoinMem C' _)))) fun k hk => ?_
+    (sum_mem fun l _ => PointedCurveNormalForms.aMembership_4 _ _ (subsetAdjoinMem C' _)))) fun k hk => ?_
   rw [HahnSeries.coeff_sub, HahnSeries.coeff_sub, HahnSeries.coeff_sum]
   simp only [HahnSeries.coeff_smul, smul_eq_mul, coeffIdentity_156 hC' _ hk, mul_ite, mul_one,
     mul_zero, Finset.sum_ite_eq, Finset.mem_range]
@@ -352,4 +352,4 @@ theorem hCGenus : ArithmeticGenusCondition_19 := by
     _ = ex^[4 + (4 * g + 4)] s := by rw [Function.iterate_add_apply, hLdef]; rfl
     _ ≤ ex^[9 * (g + 2)] s := powBoundInProof_644 s (by omega)
 
-end Arithmetic.MilnorWood.GenusImpl.PointedCurveCells
+end Arithmetic.MilnorWood.PointedCurveNormalForms.PointedCurveCells

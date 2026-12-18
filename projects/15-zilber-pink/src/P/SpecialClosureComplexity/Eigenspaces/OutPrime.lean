@@ -27,7 +27,7 @@ theorem mulEqNorm_4 (r : ValuationSubmonoidCondition D.L π π') (mk : lieInProo
   obtain ⟨Θ, hΘ⟩ : ∃ Θ, Θ = π + π' * (1 - π) := ⟨_, rfl⟩
   have hEqInProof_53 : idealEqFinrank ℝ Θ = idealEqFinrank ℝ π + idealEqFinrank ℝ π' * (1 - idealEqFinrank ℝ π) := by rw [hΘ, map_add, map_mul, map_sub, map_one]
   have ty : idealEqFinrank ℝ Θ *ᵥ y = y := by
-    rw [hEqInProof_53, add_mulVec, ← mulVec_mulVec, sub_mulVec, one_mulVec, (r.map ℝ).hCIdentity_2 _ ((r.map ℝ).arithmeticActionImpl ny), add_sub_cancel]
+    rw [hEqInProof_53, add_mulVec, ← mulVec_mulVec, sub_mulVec, one_mulVec, (r.map ℝ).hCIdentity_2 _ ((r.map ℝ).ad_sub_mulVec_mul_eq_zero ny), add_sub_cancel]
   have k1Impl : Continuous fun t : MatrixMvPolynomialCondition D.n ℝ => idealEqFinrank ℝ Θ *ᵥ t := continuous_const.matrix_mulVec continuous_id
   have mvPolynomialInProof := (k1Impl.subtype_mk (p := (· ∈ V)) fun t => ⟨hEqInProof_53 ▸ polynomialMvPolynomial ℝ _ _ (r.map ℝ) (detNeZero D.mem) t, mul_zero _⟩).tendsto' y
     ⟨y, ny, mul_zero _⟩ (Subtype.ext ty)

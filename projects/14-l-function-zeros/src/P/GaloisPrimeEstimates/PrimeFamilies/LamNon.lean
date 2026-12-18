@@ -16,7 +16,7 @@ public import P.GaloisPrimeEstimates.PrimeFamilies.ValueEqZero
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 private theorem sqrtLeMul {c : ℕ} {T lam lo hi S : ℝ} (hD : HiLtInvRpowTheory.DataImpl c T lam lo hi S) :
@@ -171,7 +171,7 @@ theorem lamNon (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (h : NeZero
     calc ((P : ℕ) : ℝ) ^ n = (S ^ 20)⁻¹ * (S ^ 20 * ((P : ℕ) : ℝ) ^ n) := (inv_mul_cancel_left₀ hValueNonneg_28.ne' _).symm
       _ ≤ (S ^ 20)⁻¹ * q :=
         mul_le_mul_of_nonneg_left (by nlinarith [mul_nonneg hPowEqPowPos_4 hValueNonneg_28.le]) (inv_nonneg.2 hValueNonneg_28.le)
-  obtain ⟨ζ⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.unfoldEqv (measurableConditionCone hjn measurableSet_Ioc) (ϱ := 1)
+  obtain ⟨ζ⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.unfoldEqv (measurableConditionCone hjn measurableSet_Ioc) (ϱ := 1)
     (fun i μ => oneBound_49 j _ i μ) (S := T) naturalInProof_40 hD.cardLePow_2 hD.powBoundInProof_236 submoduleZMod_124 hswapInProof
   have hErrBound := sqrtLeMul hD
   have realInProof_51 := hD.powLeS0
@@ -180,8 +180,8 @@ theorem lamNon (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (h : NeZero
   have hTi : 0 ≤ T⁻¹ := inv_nonneg.2 hT0Impl.le
   have carrierInProof_15 : hi * (100 * T ^ 2) ^ cW + S ^ 30 ≤ lam * T ^ HiLtInvRpowTheory.eeInProof (cW + 4) := by
     nlinarith [hD.exceptionalLeLogHeight, mul_le_mul_of_nonneg_left isPreconnectedInProof_12 hHiNonneg]
-  obtain ⟨ζ', -⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.mono w ζ hD.sqrtBound_4 carrierInProof_15
+  obtain ⟨ζ', -⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NeZeroSubmoduleZModDigitsData.mono w ζ hD.sqrtBound_4 carrierInProof_15
     (by simp only [NNReal.coe_one, mul_one]; linarith) le_rfl (by linarith)
   exact ⟨ζ'⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

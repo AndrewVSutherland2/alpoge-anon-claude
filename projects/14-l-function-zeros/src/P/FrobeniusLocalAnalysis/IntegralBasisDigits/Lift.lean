@@ -36,7 +36,7 @@ theorem liftInProof_22 {D : Type} [Fintype D] [DecidableEq D] {Ω M : ℕ} [NeZe
 theorem submoduleIdentity_236 (E : LocalResolutionData L) {Ω M : ℕ} [NeZero Ω] [NeZero M] (X : MixedSampleSpace → expIdentity E.w.D Ω)
     (V : MixedSampleSpace → expIdentity E.w.D M) (o : MixedSampleSpace) :
     E.w.submoduleInProof_5 1 (lift X V) o = 1 * E.w.submoduleInProof_5 1 X o + (Ω : 𝓞 L) * lieLeNorm (E.w.linearIndependentMemSubmodule 1) (V o) := by
-  simp only [QuantitativeImpl.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, lift, one_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
+  simp only [GaloisPrimeEstimates.PairMemDomUpperData.submoduleInProof_5, ZeroFreeHalfPlane.Field.lieLeNorm, lift, one_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun j _ => ?_
   have hx : (X o j).val < Ω := ZMod.val_lt _
   have hvImpl : (V o j).val < M := ZMod.val_lt _
@@ -143,12 +143,12 @@ theorem equivEqZero : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L
     rw [← htop]; exact matrixEqZero_8 (FamElimInrDepNilData.topInProof_2 evalFinrankIdentity).1 (FamElimInrDepNilData.subringTop evalFinrankIdentity).1 hLift_2
   have hyf : conePairing (entropyFiltration E.w.W V) (E.ℛ.fractionRingAlgebraMap a N Y) = 0 := by
     rw [← htop]; exact matrixEqZero_8 (FamElimInrDepNilData.topInProof_2 evalFinrankIdentity).1 (FamElimInrDepNilData.subringTop evalFinrankIdentity).1 hFinSuccEquivEqBy
-  have hQuantitativeIdentity_3 : QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W V) := ZeroFreeHalfPlane.Field.QuantitativeImpl.setoidKer_2 (h := E.w.toSubmoduleMaskElimMaskData) hV.1
-  have hQuantitativeIdentity_5 : QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (evalFinrankIdentity.existsCharZeroIsAlgClosed E.w.W) := ZeroFreeHalfPlane.Field.QuantitativeImpl.renamingConditionSubmodule (h := E.w.toSubmoduleMaskElimMaskData) evalFinrankIdentity
+  have hQuantitativeIdentity_3 : GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W V) := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.setoidKer_2 (h := E.w.toSubmoduleMaskElimMaskData) hV.1
+  have hQuantitativeIdentity_5 : GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (evalFinrankIdentity.existsCharZeroIsAlgClosed E.w.W) := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.renamingConditionSubmodule (h := E.w.toSubmoduleMaskElimMaskData) evalFinrankIdentity
   obtain ⟨hTopInProof_48, -, hLift_11⟩ := E.S.resEqMatrix hQuantitativeIdentity_3 hQuantitativeIdentity_5 ihInProof_2 hkx
   obtain ⟨hLift_12, hLift_7, -⟩ := E.S.resEqMatrix hQuantitativeIdentity_3 hQuantitativeIdentity_5 ihInProof_2 uInProof_2
   have uInProof_3 := E.S.polynomialIdentity_12 hQuantitativeIdentity_3 hQuantitativeIdentity_5 ihInProof_2
-  have hfm : (entropyFiltration E.w.W V).firstMoment = 0 := ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition.valueEqZero_6 hQuantitativeIdentity_3
+  have hfm : (entropyFiltration E.w.W V).firstMoment = 0 := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition.valueEqZero_6 hQuantitativeIdentity_3
   have hgm := E.S.res.resIdentity_2 (entropyFiltration E.w.W V)
   have hnfImpl : radius (entropyFiltration E.w.W V) ≤ E.Z ^ 4 := by
     have h2 : radius (entropyFiltration E.w.W V) ^ 2 ≤ (E.Z ^ 4) ^ 2 := by

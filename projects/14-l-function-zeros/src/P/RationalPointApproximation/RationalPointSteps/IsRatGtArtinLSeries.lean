@@ -1,6 +1,6 @@
 module
 
-public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ArtinLSeries
+public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ShiftedStepProfile
 public import P.GaloisPrimeEstimates.ProfileRealization.OneDivLeOneDivOfLeSqrtLog
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.Derivation
 public import P.GaloisReductionEstimates.UniformModularVariables.ToExtLeMatrix
@@ -10,7 +10,7 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
 public import P.GaloisPrimeEstimates.ProfileRealization.IsRatLePrimes
 public import P.GaloisPrimeEstimates.ProfileRealization.IsRatLeDist
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MoveMulUnionComm
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 
@@ -21,7 +21,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -130,8 +130,8 @@ theorem isRatGtArtinLSeries {w : PairMemDomUpperData L} {ω : TotalDegreeRegular
     have := mul_le_mul_of_nonneg_right (by linarith : (1000 : ℝ) ≤ S) (by positivity : (0 : ℝ) ≤ S ^ 3)
     have e : S * S ^ 3 = S ^ 4 := by ring
     linarith
-  obtain ⟨t0, hQuantitativeSetoidKer_2, -, hQuantitativeSetoidKer⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.isRatLePrimes_2 w (setoidKer (ExportDependsOnTheory.locSubmoduleSize evalFinrankIdentity.I)) hS1 hPowIdentity_705 hPowEqPowLeOne_8 logHeightInProof_10
-  obtain ⟨n0, hQuantitative_3, -, hQuantitative_2⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.isRatLePrimes_3 w evalFinrankIdentity.I hS1 hPowIdentity_705 hPowEqPowLeOne_8 hRangeImageIdentity
+  obtain ⟨t0, hQuantitativeSetoidKer_2, -, hQuantitativeSetoidKer⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.isRatLePrimes_2 w (setoidKer (ExportDependsOnTheory.locSubmoduleSize evalFinrankIdentity.I)) hS1 hPowIdentity_705 hPowEqPowLeOne_8 logHeightInProof_10
+  obtain ⟨n0, hQuantitative_3, -, hQuantitative_2⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.isRatLePrimes_3 w evalFinrankIdentity.I hS1 hPowIdentity_705 hPowEqPowLeOne_8 hRangeImageIdentity
   have ht := (PairMemDomUpperData.IsRat.g w hQuantitativeSetoidKer_2 evalFinrankIdentity.g).smul ϱ
   have hn := (PairMemDomUpperData.IsRat.g w hQuantitative_3 evalFinrankIdentity.g).smul ϱ
   have hAlgebraMapIdentity_282 : w.algebraMapInProof ≤ 2 * G := by linarith
@@ -143,12 +143,12 @@ theorem isRatGtArtinLSeries {w : PairMemDomUpperData L} {ω : TotalDegreeRegular
     have h3 : (G ^ 2) ^ 10 ≤ G ^ 1000 := by rw [← pow_mul]; exact pow_le_pow_right₀ hG1Impl (by norm_num)
     linarith
   have hmarkedImpl : (100 : ℝ) ≤ 2 * G := by linarith
-  obtain ⟨v1, hPowEqBy_239, -, hQuantitativeHmarked_2⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.isRatLeDist w ω hω (S := 2 * G) (δ := S⁻¹ ^ 13) hmarkedImpl hAlgebraMapIdentity_282 hPowEqBy_56 hPowEqPowLeOne_7
+  obtain ⟨v1, hPowEqBy_239, -, hQuantitativeHmarked_2⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.isRatLeDist w ω hω (S := 2 * G) (δ := S⁻¹ ^ 13) hmarkedImpl hAlgebraMapIdentity_282 hPowEqBy_56 hPowEqPowLeOne_7
     (by linarith) (by linarith) (by linarith) (by linarith) finrankInProof_24 hy ht
   have hX1 : R + (ϱ : ℝ) * (20 * S * (1 + Real.log (S / S⁻¹ ^ 14))) + 1 ≤ 322 * S ^ 7 := by linarith
   have expInProof_149 := submoduleLePow_18 hAlgebraMapNonneg hCBound_6 hLogEqLogNonneg_141 hLogEqBy_214 hX1 (by positivity)
   have e1 : 20 * S ^ 2 * (322 * S ^ 7) = 6440 * S ^ 9 := by ring
-  obtain ⟨v2, hQuantitativeHmarked, -, hQuantitativeHmarked_3⟩ := ZeroFreeHalfPlane.Field.QuantitativeImpl.isRatLeDist w ω hω (S := 2 * G) (δ := S⁻¹ ^ 13) hmarkedImpl hAlgebraMapIdentity_282 hPowEqBy_56 hPowEqPowLeOne_7
+  obtain ⟨v2, hQuantitativeHmarked, -, hQuantitativeHmarked_3⟩ := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.isRatLeDist w ω hω (S := 2 * G) (δ := S⁻¹ ^ 13) hmarkedImpl hAlgebraMapIdentity_282 hPowEqBy_56 hPowEqPowLeOne_7
     (by linarith) (by linarith) (by linarith) (by linarith) finrankInProof_24 hPowEqBy_239 hn
   have hX2 : R + (ϱ : ℝ) * (20 * S * (1 + Real.log (S / S⁻¹ ^ 14))) + S⁻¹ ^ 13 +
       (ϱ : ℝ) * (20 * S * (1 + Real.log (S / S⁻¹ ^ 14))) + 1 ≤ 643 * S ^ 7 := by linarith

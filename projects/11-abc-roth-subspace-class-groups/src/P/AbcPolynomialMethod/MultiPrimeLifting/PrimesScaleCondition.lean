@@ -6,7 +6,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits ArithmeticPro
 
 def PrimesScaleCondition_2 : Prop := ∀ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (W : RootAckScaleLargeScaleData d n),
   ∀ P ∈ primesInProof_5 W.scale,
-  SubmoduleZModSmulOnePointData (W.matrixNeZero P) (zilberPinkHeightsIdentity W.scale W.subringMembershipScale_3) (subringMembership_3 W.scale W.subringMembershipScale_3)
+  SubmoduleZModSmulOnePointData (W.matrixNeZero P) (windowSecondMoment W.scale W.subringMembershipScale_3) (subringMembership_3 W.scale W.subringMembershipScale_3)
     (leCeilPrimes W.naturalInProof_14 W.scale) ∧
   PrimePowerModules.ValuationSubringMvPolynomial (W.hResIdentity P) (PrimePowerModules.zetaInProof (subringMembership W.scale) W.subringMembershipScale_3) ∧
   (∀ {σ : Type} [Fintype σ] [DecidableEq σ] (E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n))

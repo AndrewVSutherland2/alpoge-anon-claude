@@ -8,7 +8,7 @@ public import P.LogMeasureWeights.WeightFamilyBounds.DistEqFinrankZMod
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.SubgroupZModOnePointZModPairAddData
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.ExactModel
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
-public import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.StableGL
 public import P.ResidueGeometry.UnipotentAveraging.DistBound
 public import P.Framework.PrimePowerFiltrations.AsymptoticGeometry.OnePointForallMemMap
@@ -20,7 +20,7 @@ public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.MatrixEqZero
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 BinaryForms ZeroFreeHalfPlane.Cone ZeroFreeHalfPlane.ToNNRealZeroKPosTheory ZeroFreeHalfPlane.AeOfAllMinLtIffTheory
 
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} {IsSymmSubCondition : PrimePowerFiltrationSystem D} {n : ℕ}
@@ -232,7 +232,7 @@ theorem submonoidEndLeLam (F : SubmoduleZModLamOnePointData IsSymmSubCondition n
     intro j
     have hclImpl : ((((sl (a' j) : ℤ)) : ZMod p) : OnePoint (ZMod p)) =
         ((((sl (a j) : ℤ)) : ZMod p) : OnePoint (ZMod p)) := by
-      rw [F.lifts.statement_eq_proof_type j]
+      rw [F.lifts.sl_cast_eq j]
     simp only [hf, hclImpl]
     split_ifs with h
     · obtain ⟨c, hc, hcb, -⟩ := hA' h
@@ -277,4 +277,4 @@ theorem submonoidEndLeLam (F : SubmoduleZModLamOnePointData IsSymmSubCondition n
   rw [spanUniv_33]
   nlinarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.GeneralPositionImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ProjectiveLinePointBounds

@@ -7,7 +7,7 @@ public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.BoxInner
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsCenteredEquivariant
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistBound
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MoveMulUnionComm
 public import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize

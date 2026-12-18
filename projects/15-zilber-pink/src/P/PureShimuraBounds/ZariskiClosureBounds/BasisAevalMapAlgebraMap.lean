@@ -11,7 +11,7 @@ namespace PureShimuraBounds.AnalyticAtCondition_3
 open MvPolynomial ValInvImpTheory K K.OptMemAlgebraicClosureIffTheory
 open AckLeAckLtAckRightTheory (subringMono sumMembership_3 prodIffFilter subringCard_2)
 open scoped Classical
-variable {R : ℕ} (b : ContainsSpecialLinearImpl R)
+variable {R : ℕ} (b : IsLarge R)
 include b
 theorem factorialIdentity_30 {E : Type} [Field E] [NumberField E] (p : PowerBasis ℚ E) (d : Module.finrank ℚ E ≤ R) (g : IsAlgebraicSubringCondition R p.gen) {a : E} (h : IsAlgebraicSubringCondition R a) (i) :
     ∃ y : ℤ, |y| ≤ A 5 R ∧ (y : ℂ) = (A 3 R).factorial * Algebra.trace ℚ E (a * p.basis i) := by

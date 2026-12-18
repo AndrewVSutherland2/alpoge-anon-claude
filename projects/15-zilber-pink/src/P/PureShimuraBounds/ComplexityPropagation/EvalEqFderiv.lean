@@ -17,10 +17,10 @@ theorem subringFromBlocks [CommRing K] {a : Matrix σ σ K} {b : Matrix σ τ K}
   rintro (i | i) (j | j)
   exacts [p i j, q i j, r i j, s i j]
 omit [Fintype ι] in
-theorem subringDiagonal_2 [CommRing K] (b : ContainsSpecialLinearImpl R) {d : ι → K} (h : submoduleInProof_32 R d) : subringInProof_5 R (diagonal d) := fun i j => by
+theorem subringDiagonal_2 [CommRing K] (b : IsLarge R) {d : ι → K} (h : submoduleInProof_32 R d) : subringInProof_5 R (diagonal d) := fun i j => by
   rw [diagonal_apply]; split_ifs; exacts [h i, subringCard (b2Impl b)]
 section
-variable (g : submoduleCompletion F) (b : ContainsSpecialLinearImpl R)
+variable (g : submoduleCompletion F) (b : IsLarge R)
 include g b
 theorem subringMonoCard {z : ℂ} (h : IsAlgebraicSubringCondition R z) : IsAlgebraicSubringCondition (F R) z.re := subringMono ((algebraicIndependentAlgebraic_2.2.2 R z b).1 h (0 : Fin 2)) (monotoneSubmoduleCompletion g R)
 theorem subringMonoCard_2 {z : ℂ} (h : IsAlgebraicSubringCondition R z) : IsAlgebraicSubringCondition (F R) z.im := subringMono ((algebraicIndependentAlgebraic_2.2.2 R z b).1 h (1 : Fin 2)) (monotoneSubmoduleCompletion g R)

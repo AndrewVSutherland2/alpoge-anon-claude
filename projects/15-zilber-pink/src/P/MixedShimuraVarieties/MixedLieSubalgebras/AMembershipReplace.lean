@@ -24,9 +24,9 @@ theorem toSubmoduleInProof_7 {G X Y : ℕ} {𝔫 𝔨 : Lie G} (h : SubmoduleSpa
     (h'.trans (Submodule.span_mono fun _ k => ?_)))
   · exact ⟨(le_sup_left : 𝔫 ≤ 𝔫 ⊔ 𝔨) k.1, IBImpl.mono k.2 (Nat.le_add_right _ _)⟩
   · exact ⟨(le_sup_right : 𝔨 ≤ 𝔫 ⊔ 𝔨) k.1, IBImpl.mono k.2 (Nat.le_add_left _ _)⟩
-theorem aMembershipReplace (a : SubmoduleFrameSubalgebraEmbGraphData) (l1 : SiegelModularVarieties.coefficientNormImpl) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (addBound_3 : SiegelModularVarieties.LieSubmoduleCondition) (z1Impl : SiegelModularVarieties.matrixInProof_59) (powMemAddSubmonoid : SiegelModularVarieties.NumberFieldIndepConditionCondition) {F : ℕ → ℕ} (grImpl : PureShimuraBounds.submoduleCompletion F) : ContainsSpecialLinearLieCondition_5 F := by
+theorem aMembershipReplace (a : SubmoduleFrameSubalgebraEmbGraphData) (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (addBound_3 : SiegelModularVarieties.LieSubmoduleCondition) (z1Impl : SiegelModularVarieties.matrixInProof_59) (powMemAddSubmonoid : SiegelModularVarieties.NumberFieldIndepConditionCondition) {F : ℕ → ℕ} (grImpl : PureShimuraBounds.submoduleCompletion F) : ContainsSpecialLinearLieCondition_5 F := by
   rintro g r N hB hg 𝔮 𝔫 lieInProof_139 𝔲 subInProof_23 T T' subIsSymm hLogInProof_6 s u aMembership n w pInProof_2 valuationLtOne sz ⟨𝔨, k1Impl, k2Impl, k3, k4⟩
-  replace hB : SiegelOptimalBounds.ContainsSpecialLinearImpl N := hB
+  replace hB : SiegelOptimalBounds.IsLarge N := hB
   have n0 : 65536 ≤ N := hB
   obtain ⟨c₀, c1, c0, red⟩ := EffectiveLieBounds.existsValuationSubringMatrix g N hB (by omega)
   obtain ⟨d1, -, -, -, valuationIdentity_8, valueEqZero_18⟩ : subalgebraInProof_5 g r (E 10 N) := subalgebraInProof_51 hB (by omega) (by omega) (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by decide) _)

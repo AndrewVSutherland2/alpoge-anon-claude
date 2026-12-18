@@ -6,7 +6,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.PowIdentity
 import P.ClassFieldTheory.ExplicitFormulaBounds.NormBound
 import P.ClassFieldTheory.ExplicitFormulaBounds.IntegralEqMul
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace IsCompactContDiffCondition
 
@@ -108,4 +108,4 @@ theorem integralEqMul_2 (x : ℝ) (hx : 2 ≤ x) (ρ : ℂ) (hρ : ρ.re < 2) :
 
 end IsCompactContDiffCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

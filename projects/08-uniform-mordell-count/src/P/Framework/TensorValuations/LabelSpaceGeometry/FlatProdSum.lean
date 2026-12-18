@@ -97,13 +97,13 @@ theorem ackBoundIff (ω : SubGenBotBotMemCases g k j) (A A' : ℕ) :
 
 variable [Fintype Q] [DecidableEq Q] (L : Fin 3 → (weierstrassCurveSubmodule → Q) → ℚ)
 
-def valueImpl (ω : SubGenBotBotMemCases g k j) (x : mvPolynomialMatrix g → Fin j → Fin k → Q) : ℚ :=
+def term (ω : SubGenBotBotMemCases g k j) (x : mvPolynomialMatrix g → Fin j → Fin k → Q) : ℚ :=
   ∏ i, algebraMapIdentity_15 (fun s => matrixNeNatAbs L (ω i s)) fun e => x e i
 
-theorem valueIdentity_20 (h : L 0 + L 1 + L 2 = cutAndInteriorCoordinates Q) (x : mvPolynomialMatrix g → Fin j → Fin k → Q) :
-    tensorPower j (evalIdentity_9 g (Fin k → Q)) x = ∑ ω : SubGenBotBotMemCases g k j, valueImpl L ω x := by
-  rw [← cutAndInteriorCoordinatesEqEval, cutAndInteriorCoordinates_3 L h, algPolynomialGt]
-  simp only [tensorPower, Finset.sum_apply, Fintype.prod_sum, valueImpl]
+theorem valueIdentity_20 (h : L 0 + L 1 + L 2 = cellIndicator Q) (x : mvPolynomialMatrix g → Fin j → Fin k → Q) :
+    tensorPower j (evalIdentity_9 g (Fin k → Q)) x = ∑ ω : SubGenBotBotMemCases g k j, term L ω x := by
+  rw [← cellIndicatorEqEval, cutAndInteriorCoordinates_3 L h, algPolynomialGt]
+  simp only [tensorPower, Finset.sum_apply, Fintype.prod_sum, term]
 
 theorem pushIdentity_4 (τ : GeneratorsCondition g k) : elimEqMatrix L τ = ∑ w : LamDenseIsDenseLamData g → Fin k → Fin 3,
     if ∀ s c, #{l | w s l = c} = τ s c then algebraMapIdentity_15 fun s => matrixNeNatAbs L (w s) else 0 := by
@@ -114,39 +114,39 @@ theorem pushIdentity_4 (τ : GeneratorsCondition g k) : elimEqMatrix L τ = ∑ 
 
 theorem integralInProof_26 (τ : Fin j → GeneratorsCondition g k) (x : mvPolynomialMatrix g → Fin j → Fin k → Q) :
     integralInProof (X := fun _ _ => Fin k → Q) (fun i => elimEqMatrix L (τ i)) x =
-      ∑ ω : SubGenBotBotMemCases g k j, if cardEqGenus ω = τ then valueImpl L ω x else 0 := by
+      ∑ ω : SubGenBotBotMemCases g k j, if cardEqGenus ω = τ then term L ω x else 0 := by
   simp only [integralInProof, pushIdentity_4, Finset.sum_apply, Fintype.prod_sum, ite_apply, Pi.zero_apply,
-    Fintype.prod_ite_zero, valueImpl]
+    Fintype.prod_ite_zero, term]
   refine sum_congr rfl fun ω _ => ?_
   congr 1
   simp only [funext_iff, cardEqGenus, Fin.ext_iff]
 
 theorem sumMemIntegral (A A' : ℕ) (x : mvPolynomialMatrix g → Fin j → Fin k → Q) :
     ∑ τ ∈ comapBoundZeroLeOneLe g k j A A', integralInProof (X := fun _ _ => Fin k → Q) (fun i => elimEqMatrix L (τ i)) x =
-      ∑ ω : SubGenBotBotMemCases g k j, if ackBound ω 2 < A ∧ ackBound ω 1 < A' then valueImpl L ω x else 0 := by
+      ∑ ω : SubGenBotBotMemCases g k j, if ackBound ω 2 < A ∧ ackBound ω 1 < A' then term L ω x else 0 := by
   simp only [integralInProof_26]
   rw [sum_comm]
   simp only [sum_ite_eq, ackBoundIff]
 
 theorem integrableEqExp (ω : SubGenBotBotMemCases g k j) (x : mvPolynomialMatrix g → Fin j → Fin k → Q) :
-    valueImpl L ω x = ∑ E : Fin j → MeasureProdCondition g → Fin k → Q, if ∀ i p, E i (lastInProof p) = x p i then
+    term L ω x = ∑ E : Fin j → MeasureProdCondition g → Fin k → Q, if ∀ i p, E i (lastInProof p) = x p i then
       ∏ p : ElimInrCondition_2 g k j, L (flat ω p) (fun l => E p.1 (succCastSucc p.2.1 l) p.2.2) else 0 := by
-  simp only [valueImpl, algebraMapIdentity_15, Fintype.prod_sum, Fintype.prod_ite_zero, Fintype.prod_prod_type, matrixNeNatAbs]
+  simp only [term, algebraMapIdentity_15, Fintype.prod_sum, Fintype.prod_ite_zero, Fintype.prod_prod_type, matrixNeNatAbs]
   refine sum_congr rfl fun E _ => ?_
   congr
 
 variable {L} {e b : ℝ}
 
 theorem ackBoundEqPow (h : ArithmeticCondition L e b) (A : ℕ) (x : mvPolynomialMatrix g → Fin j → Fin k → Q) :
-    ∃ n : ℤ, ∑ ω : SubGenBotBotMemCases g k j, (if A ≤ ackBound ω 2 then valueImpl L ω x else 0) = 2 ^ A * n := by
+    ∃ n : ℤ, ∑ ω : SubGenBotBotMemCases g k j, (if A ≤ ackBound ω 2 then term L ω x else 0) = 2 ^ A * n := by
   have hs : ∀ z, ∃ n : ℤ, L 0 z + L 1 z + L 2 z = n := fun z => by
     refine ⟨if ∀ i, z (i, true) = z (i, false) then 1 else 0, (congrFun h.sum z).trans ?_⟩
-    rw [cutAndInteriorCoordinates]
+    rw [cellIndicator]
     split_ifs <;> simp
-  suffices H : ∑ ω : SubGenBotBotMemCases g k j, (if A ≤ ackBound ω 2 then valueImpl L ω x else 0) ∈ AddSubgroup.zmultiples (2 ^ A : ℚ) by
+  suffices H : ∑ ω : SubGenBotBotMemCases g k j, (if A ≤ ackBound ω 2 then term L ω x else 0) ∈ AddSubgroup.zmultiples (2 ^ A : ℚ) by
     obtain ⟨n, hn⟩ := H
     exact ⟨n, by rw [← hn, mul_comm]; exact zsmul_eq_mul ..⟩
-  have hswap : ∑ ω : SubGenBotBotMemCases g k j, (if A ≤ ackBound ω 2 then valueImpl L ω x else 0) =
+  have hswap : ∑ ω : SubGenBotBotMemCases g k j, (if A ≤ ackBound ω 2 then term L ω x else 0) =
       ∑ E : Fin j → MeasureProdCondition g → Fin k → Q, if ∀ i p, E i (lastInProof p) = x p i then
         ∑ w : ElimInrCondition_2 g k j → Fin 3, (if A ≤ #{p | w p = 2} then
           ∏ p : ElimInrCondition_2 g k j, L (w p) (fun l => E p.1 (succCastSucc p.2.1 l) p.2.2) else 0) else 0 := by
@@ -165,7 +165,7 @@ theorem ackBoundEqPow (h : ArithmeticCondition L e b) (A : ℕ) (x : mvPolynomia
 theorem ArithmeticCondition.valueNonneg_3 (h : ArithmeticCondition L e b) : 0 ≤ e := (sum_nonneg fun _ _ => abs_nonneg _).trans h.small
 
 theorem valueLePow_3 (h : ArithmeticCondition L e b) {A' : ℕ} {ω : SubGenBotBotMemCases g k j} (hω : A' ≤ ackBound ω 1)
-    (x : mvPolynomialMatrix g → Fin j → Fin k → Q) : |(valueImpl L ω x : ℝ)| ≤ e ^ A' * b ^ (j * k * g ^ 2 - A') := by
+    (x : mvPolynomialMatrix g → Fin j → Fin k → Q) : |(term L ω x : ℝ)| ≤ e ^ A' * b ^ (j * k * g ^ 2 - A') := by
   have he := ArithmeticCondition.valueNonneg_3 h
   have hb := h.one_le
   obtain ⟨S, hS, rfl⟩ := exists_subset_card_eq hω
@@ -176,8 +176,8 @@ theorem valueLePow_3 (h : ArithmeticCondition L e b) {A' : ℕ} {ω : SubGenBotB
     · generalize flat ω p = c
       fin_cases c
       exacts [h.first, h.small.trans (h.le_one.trans hb), h.last]
-  calc |(valueImpl L ω x : ℝ)| ≤ ∏ i, ∏ s, ∑ z, |(matrixNeNatAbs L (ω i s) z : ℝ)| := by
-        rw [valueImpl, Rat.cast_prod, abs_prod]
+  calc |(term L ω x : ℝ)| ≤ ∏ i, ∏ s, ∑ z, |(matrixNeNatAbs L (ω i s) z : ℝ)| := by
+        rw [term, Rat.cast_prod, abs_prod]
         exact prod_le_prod₀ (fun _ _ => abs_nonneg _) fun i _ => sumBound_25 _ _
     _ = ∏ p, ∑ z, |(L (flat ω p) z : ℝ)| := by
         simp only [sumIdentity_121, Fintype.prod_prod_type]
@@ -190,7 +190,7 @@ theorem valueLePow_3 (h : ArithmeticCondition L e b) {A' : ℕ} {ω : SubGenBotB
         simp
 
 theorem ackBoundValue (h : ArithmeticCondition L e b) (A A' : ℕ) (x : mvPolynomialMatrix g → Fin j → Fin k → Q) :
-    |((∑ ω : SubGenBotBotMemCases g k j, if ackBound ω 2 < A ∧ A' ≤ ackBound ω 1 then valueImpl L ω x else 0 : ℚ) : ℝ)| ≤
+    |((∑ ω : SubGenBotBotMemCases g k j, if ackBound ω 2 < A ∧ A' ≤ ackBound ω 1 then term L ω x else 0 : ℚ) : ℝ)| ≤
       3 ^ (j * k * g ^ 2) * e ^ A' * b ^ (j * k * g ^ 2 - A') := by
   have he := ArithmeticCondition.valueNonneg_3 h
   have hb := zero_le_one.trans h.one_le
@@ -221,8 +221,8 @@ theorem powerSeriesExpand (h : ArithmeticCondition L e b) (g k j A A' : ℕ) (θ
   refine ⟨t / 2 ^ A, fun x => m * u x + t * n x, fun x => ?_⟩
   have hdrop := ackBoundValue h A A' x
   rw [← Rat.cast_sum, sumMemIntegral]
-  set mvPolynomialIff := ∑ ω : SubGenBotBotMemCases g k j, if ackBound ω 2 < A ∧ ackBound ω 1 < A' then valueImpl L ω x else 0 with hkp
-  set comapInProof := ∑ ω : SubGenBotBotMemCases g k j, if ackBound ω 2 < A ∧ A' ≤ ackBound ω 1 then valueImpl L ω x else 0 with hdr
+  set mvPolynomialIff := ∑ ω : SubGenBotBotMemCases g k j, if ackBound ω 2 < A ∧ ackBound ω 1 < A' then term L ω x else 0 with hkp
+  set comapInProof := ∑ ω : SubGenBotBotMemCases g k j, if ackBound ω 2 < A ∧ A' ≤ ackBound ω 1 then term L ω x else 0 with hdr
   have hallImpl : (u x : ℚ) = 2 ^ A * n x + mvPolynomialIff + comapInProof := by
     rw [← hu, valueIdentity_20 L h.sum, ← hn, hkp, hdr, ← sum_add_distrib, ← sum_add_distrib]
     refine sum_congr rfl fun ω _ => ?_

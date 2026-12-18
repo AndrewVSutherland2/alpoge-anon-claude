@@ -56,14 +56,14 @@ theorem addLePow_221 {x ℓ D m n : ℝ} (hℓ : 1 ≤ ℓ) (hx : 1 ≤ x) (hD :
     _ = x ^ 2 := by ring
 
 theorem topBound_3 :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
       (∀ p : R.supp, (R.L' p).TopCondition subalgebraInProof.mvPolynomialInProof_5 subalgebraInProof.mvPolynomialInProof_5 subalgebraInProof.q ∧ (R.L' p).NumberFieldCloseLogHeightSetupData subalgebraInProof.mvPolynomialInProof_5 (subalgebraInProof.mvPolynomialInProof_5 / 2) R.q' ∧
         R.q' * (R.L' p).Υ ≤ (R.L' p).top ∧ ((subalgebraInProof.q : ℝ) * (R.L' p).Υ ≤ Real.exp (R.Z ^ 2))) ∧
       (∀ p ∈ R.suppInProof_2, (R.L' p).TopCondition subalgebraInProof.sc.n R.r' subalgebraInProof.q) ∧
       (∀ p : R.supp, (p.1.1.P : ℕ) = R.q₀ → (R.L' p).NumberFieldCloseLogHeightSetupData subalgebraInProof.mvPolynomialInProof_5 subalgebraInProof.sc.n R.q') := by
   intro β₀ A a K₀ Q cH
-  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 primitiveElementConstantImpl c B => ?_⟩
+  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 argumentInProof_152 c B => ?_⟩
   obtain ⟨E, hE⟩ : ∃ E : ℝ, E = (a + 12) * cH + 10 * (a + 8) := ⟨_, rfl⟩
   obtain ⟨D, hD⟩ : ∃ D : ℝ, D = |B| + 2 + 2 * |E| := ⟨_, rfl⟩
   have hD0 : 0 ≤ D := by rw [hD]; positivity
@@ -104,7 +104,7 @@ theorem topBound_3 :
   have hNormLeMul : Real.log subalgebraInProof.x ≤ E * Real.log subalgebraInProof.x := le_mul_of_one_le_left hAlgebraMapNeZero hE1
   have hlg : Real.log subalgebraInProof.x ≤ Real.log R.q₀ := le_trans hNormLeMul hLogEqBy_245
   have hg0 : 0 ≤ Real.log R.q₀ := by linarith
-  have hsetImpl := subalgebraInProof.isDedekindDomainNeIsIntegral
+  have hsetImpl := subalgebraInProof.scales
   have hZ1 : (1 : ℝ) ≤ R.Z := le_trans (by norm_num) R.hZBound
   have hh1Impl : 1 ≤ subalgebraInProof.h := le_trans (one_le_pow₀ hZ1) R.hGamLeSubalgebra
   have hT : (100 : ℝ) ≤ subalgebraInProof.sc.T := subalgebraInProof.sc.tEqLeSelfPowLe

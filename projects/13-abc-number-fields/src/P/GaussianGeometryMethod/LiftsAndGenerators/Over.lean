@@ -5,7 +5,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.GaussianGeometryMethod
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits NumberField
-open Arithmetic.E (PrimesPminLogPminData PowBoundAddBoundLamSqLeData ContainsSpecialLinearImpl maxInProof_2 maxSubmodule)
+open Arithmetic.E (PrimesPminLogPminData PowBoundAddBoundLamSqLeData IsAdmissibleScale maxInProof_2 maxSubmodule)
 
 variable {A : SubmoduleMaskElimMaskData} {n : ℕ}
 structure Over (S₀ : PrimesPminLogPminData A.d₀ n) (S : SubReadSurjReadData A n) : Prop where

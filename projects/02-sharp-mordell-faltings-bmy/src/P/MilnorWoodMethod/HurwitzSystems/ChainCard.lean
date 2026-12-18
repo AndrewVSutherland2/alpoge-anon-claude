@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.HurwitzSystems.OrderAndNormalFormInputs
+import P.MilnorWoodMethod.HurwitzSystems.TranspositionSystemFacts
 
 namespace Arithmetic.MilnorWood.MarkedCurves.TranspositionSystemsProof
 open Arithmetic.MilnorWood.Order Arithmetic.MilnorWood.TranspositionSystems
@@ -303,12 +303,12 @@ private abbrev OrderDualNumberCarrier {d : ℕ} {V : Type} [DecidableEq V] (ε :
   {t : Order.DualNumberInProof (d + 2) // endInProof_2 ε v t = t ∧ subalgebraMvPolynomial ε .univ v t}
 
 theorem chainCard : CMFieldPropertiesCondition_6 := by
-  intro uniformMordellCountSharpEqRoot d V _ _ ε v hR
-  have hOrdNonneg := uniformMordellCountSharpEqRoot.normalFormInProof_4
-  have hNormalFormIdentity := uniformMordellCountSharpEqRoot.normalFormInProof_3
-  have hW := uniformMordellCountSharpEqRoot.arithmeticCondition_4
-  have skelInProof_4 := uniformMordellCountSharpEqRoot.arithmeticCondition_13
-  have orderInProof_33 := uniformMordellCountSharpEqRoot.chain
+  intro argumentInProof_166 d V _ _ ε v hR
+  have hOrdNonneg := argumentInProof_166.normalFormInProof_4
+  have hNormalFormIdentity := argumentInProof_166.normalFormInProof_3
+  have hW := argumentInProof_166.arithmeticCondition_4
+  have skelInProof_4 := argumentInProof_166.arithmeticCondition_13
+  have orderInProof_33 := argumentInProof_166.chain
   classical
   have hC : UnitCardIdentityLeastMulAutData (epsilonInProof (d := d + 2)) δ := hNormalFormIdentity d
   obtain ⟨k, hLogHeight_12⟩ : ∃ k : ℤ, (Fintype.card V : ℤ) = k := ⟨_, rfl⟩

@@ -128,7 +128,7 @@ theorem existsMinSqrtPos : ArithmeticSubmoduleMatrixCondition_11 := by
   obtain ⟨A, E, _, _, _, S, a₀, _, hΘ, hA, hE, -, -, -, hτ⟩ := uniformPoints J c t L ϑ hptImpl
   obtain ⟨hPsum_3, hOfComplex, hPsum_2⟩ := hτ τ
   have hJImpl : 1 ≤ J := hptImpl.size.1
-  have hD : (ptsIdentity 𝒜 𝒜.inf c t).D ≠ 0 := hptImpl.theoremProved.2.1
+  have hD : (ptsIdentity 𝒜 𝒜.inf c t).D ≠ 0 := hptImpl.relations_ne_separable.2.1
   have hxi : ∀ i, S.ρ i (S.s i a₀) = 𝒜.nodeInProof c t ϑ 𝒜.inf i := by
     intro i
     rw [← S.polynomialMvPolynomial i a₀, hΘ]

@@ -5,8 +5,8 @@ noncomputable section
 
 namespace Arithmetic.MilnorWood.MarkedCurves.SubmoduleMvPolynomialCondition_3
 
-open GenusImpl.MetricBallCondition
-open GenusImpl.MetricBallCondition Set Cone GenusImpl
+open PointedCurveNormalForms.MetricBallCondition
+open PointedCurveNormalForms.MetricBallCondition Set Cone PointedCurveNormalForms
 open scoped LaurentSeries
 
 namespace cellFormHeight
@@ -31,8 +31,8 @@ theorem evalIdentityIdentity_4 {R R' : Type} [CommRing R] [CommRing R'] {g n : �
   funext p
   cases p <;> rfl
 
-theorem isForm_10 (cells : GenusImpl.NormalForms.TopIntSmulSubData) {K R' : Type} [Field K] [CommRing R'] {g : ℕ}
-    {S₀ : Finset ℕ} (C : MvPolynomialPolynomialConstBallData K g) (hC : C.IsFormImpl S₀) (ρ : K →+* R') : (C.map ρ).IsFormImpl S₀ := by
+theorem isForm_10 (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) {K R' : Type} [Field K] [CommRing R'] {g : ℕ}
+    {S₀ : Finset ℕ} (C : MvPolynomialPolynomialConstBallData K g) (hC : C.IsNormalForm S₀) (ρ : K →+* R') : (C.map ρ).IsNormalForm S₀ := by
   have hm := ((cells.rootIff.genusInProof K g C hC.1).2.2.2.2.2.1 R' ρ)
   refine ⟨hm.1, ?_, hm.2.2.1 hC.2.2.1, hC.2.2.2⟩
   intro j w hw
@@ -44,10 +44,10 @@ theorem isUnitSmall {K : Type} [Field K] [CharZero K] (g : ℕ) : IsUnit (small 
 
 theorem isForm_2 (aevalEqZero_7 : RestrictIsOpenBaseSecData) (cellsInProof_12 : IsUnitSmallCondition_3) {K R' : Type} [Field K] [CommRing R']
     {g n : ℕ} {S₀ : Finset ℕ} (hg : 0 < g) (hs : IsUnit (small g : K)) (M : CellData K g n)
-    (hM : M.IsFormImpl S₀) (ρ : K →+* R') : (M.map ρ).IsFormImpl S₀ :=
+    (hM : M.IsNormalForm S₀) (ρ : K →+* R') : (M.map ρ).IsNormalForm S₀ :=
   ⟨isForm_10 aevalEqZero_7.cells M.toMvPolynomialPolynomialConstBallData hM.1 ρ, (cellsInProof_12 g n K R' (Fin 1) ρ M hg hs hM.2).1⟩
 
-theorem nEq (cells : GenusImpl.NormalForms.TopIntSmulSubData) {K : Type} [Field K] {g : ℕ} (C D : MvPolynomialPolynomialConstBallData K g)
+theorem nEq (cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData) {K : Type} [Field K] {g : ℕ} (C D : MvPolynomialPolynomialConstBallData K g)
     (Φ : K⸨X⸩ ≃ₐ[K] K⸨X⸩) (h : C.subsemiringDep D 1 Φ) : D.subsemiringDep C 1⁻¹ Φ.symm := by
   refine ⟨(((cells.rootIff.genusInProof_2 K).2 1).2 Φ h.1).1, ?_⟩
   rw [← h.2, Subalgebra.map_map]
@@ -60,7 +60,7 @@ theorem subsemiringDepAlgEquiv {R : Type} [CommRing R] {g : ℕ} (C : MvPolynomi
   rw [AlgEquiv.refl_toAlgHom, Subalgebra.map_id]
 
 theorem hahnSeriesSingle (aevalEqZero_7 : RestrictIsOpenBaseSecData) {K : Type} [Field K] {g n : ℕ} {S₀ : Finset ℕ} (hg : 0 < g)
-    (hs : IsUnit (small g : K)) (M : CellData K g n) (hM : M.IsFormImpl S₀) : M.SmoothMatrixMembershipCondition M.cardLeDistBound 0 M := by
+    (hs : IsUnit (small g : K)) (M : CellData K g n) (hM : M.IsNormalForm S₀) : M.SmoothMatrixMembershipCondition M.cardLeDistBound 0 M := by
   have hfnImpl : (AlgEquiv.refl : K⸨X⸩ ≃ₐ[K] K⸨X⸩) (M.instMulIdentityCard (0 : Fin (2 * g) → K)) =
       HahnSeries.single (-(2 * g : ℕ) : ℤ) 1 := by
     simp only [AlgEquiv.coe_refl, id, MvPolynomialPolynomialConstBallData.instMulIdentityCard, Pi.zero_apply, zero_smul, Finset.sum_const_zero,
@@ -122,7 +122,7 @@ theorem cellFormHeight : ArithmeticGeneratorsCondition_30 := by
     by_contra hNeInProof
     push Not at hNeInProof
     obtain ⟨b, ⟨⟨-, hVc, -, Φ, hIso, -⟩, hN, -⟩, -, -⟩ := toBlocksInProof_2.1 a
-    have hne' : ∀ p ∈ GenusImpl.icc_3 g, (M' a).c p.1 p.2 = 0 := fun p hp =>
+    have hne' : ∀ p ∈ PointedCurveNormalForms.icc_3 g, (M' a).c p.1 p.2 = 0 := fun p hp =>
       hNeInProof (Sum.inl p) (Finset.inl_mem_disjSum.2 hp)
     have hNotInPrimeEqCells : (M' a).toMvPolynomialPolynomialConstBallData.notInPrime :=
       (aevalEqZero_7.cells.constantInProof K g (M' a).toMvPolynomialPolynomialConstBallData hg hVc).2.1 hsK.ne_zero hN hne'

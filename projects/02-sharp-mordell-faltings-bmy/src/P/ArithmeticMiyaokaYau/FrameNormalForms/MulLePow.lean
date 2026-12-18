@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.Parshin.SlopeInequality.MatrixAddRightEmbeddingData
 
-open Module FunctionFieldCurves SpecialisationHeights UnivFilterCondition DataImpl Matrix
+open Module FunctionFieldCurves SpecialisationHeights UnivFilterCondition BranchFrames Matrix
 
 variable {k : Type} [Field k] {M r : ℕ} (v : AbsoluteValue k ℝ) (A : Matrix (Fin r) (Fin M) k) {ω : Fin M → ℝ}
 

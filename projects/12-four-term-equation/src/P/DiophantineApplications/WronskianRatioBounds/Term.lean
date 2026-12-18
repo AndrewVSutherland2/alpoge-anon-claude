@@ -3,7 +3,7 @@ import P.DiophantineApplications.WronskianRatioBounds.MvPolynomialHaveI3
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 theorem hfHg : binaryPolynomialBinaryPolynomial_4.SupportMonomialCondition := by
   intro K F _ _ _ D B T C Θ A P R hR h1 h2 h3

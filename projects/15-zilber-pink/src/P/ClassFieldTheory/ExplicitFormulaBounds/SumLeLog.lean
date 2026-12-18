@@ -9,7 +9,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.SumLeLog2
 import P.ClassFieldTheory.ExplicitFormulaBounds.LSeriesSummable
 import P.ClassFieldTheory.ExplicitFormulaBounds.SumLeMul
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 
 open Complex
@@ -191,4 +191,4 @@ theorem sumLeLog_28 {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ) (c : �
         push_cast; ring
 
 end Core
-end DeductionImpl
+end ClassFieldTheory

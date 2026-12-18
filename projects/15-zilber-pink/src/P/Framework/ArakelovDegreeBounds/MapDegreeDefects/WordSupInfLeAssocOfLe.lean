@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.ScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RedBound
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.InfLeOfRightLeInfLeOfLeftLe
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.RelIdentity
@@ -86,7 +86,7 @@ include d
 
 theorem relGt_7 (ha : a.ValuationCondition) (hb : b.ValuationCondition) :
     PrimesENNRealCondition fun ℓ => (A.pl ℓ).T.rel (A.realize ℓ (a.1 ⊔ b.1)) (A.realize ℓ a.1 ⊔ A.realize ℓ b.1) := by
-  simpa [PrimesENNRealCondition, globalImageDefectENNReal, localImageDefectENNReal, intMatrixCast, Matrix.fromCols_map, SubmoduleSystem.Sub.directSumSubmodulesIdentity, A.realize_directSum] using
+  simpa [PrimesENNRealCondition, globalImageDefectENNReal, localImageDefectENNReal, intMatrixCast, Matrix.fromCols_map, SubmoduleSystem.Sub.directSumIdentity, A.realize_directSum] using
     d.summable (Matrix.fromCols 1 1 : Matrix Unit (Unit ⊕ Unit) ℤ) _ (submoduleSystemDirectSumSubmodules ha.word hb.word)
 
 theorem ValuationCondition.submoduleEqTop (ha : a.ValuationCondition) (hb : b.ValuationCondition) : (a ⊔ b).ValuationCondition :=

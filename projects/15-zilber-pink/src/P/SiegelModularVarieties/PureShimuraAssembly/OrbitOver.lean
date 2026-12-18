@@ -23,7 +23,7 @@ theorem intermediateFieldIff_8 {K L R : Type} [Field K] [Field L] [Algebra K L] 
       have h1 : ∀ a : intermediateFieldInProof_13, O'.valuation (a : L) ≤ 1 → O.valuation (ι a) ≤ 1 := fun a l => by_contra fun l' => h ⟨a, l, l'⟩
       refine hn ⟨ι, fun a => ?_⟩
       rw [← O.valuation_le_one_iff, ← O'.valuation_le_one_iff]
-      exact ⟨h1 a, (d.comapSubmodule ι).oneBound_124 (d'.comapSubmodule intermediateFieldInProof_13.val) h1⟩
+      exact ⟨h1 a, (d.comap ι).oneBound_124 (d'.comap intermediateFieldInProof_13.val) h1⟩
     obtain ⟨a, h1, h2⟩ := this
     obtain ⟨m, hm⟩ := subStrictBound_3 (K := K) d.nat a
     refine ⟨_, fun σ => (em _).elim (fun l => ((hm σ).1 l).le) fun l => ((hm σ).2 l).le, (hm ι).2 h2, ?_⟩
@@ -37,7 +37,7 @@ theorem intermediateFieldIff_8 {K L R : Type} [Field K] [Field L] [Algebra K L] 
   let x : intermediateFieldInProof_13 := ∏ i, s i
   set N := (minpoly K (x : L)).natDegree
   have h1 : (x : L) ^ N / algebraMap K L q ∈ O' := aMemO_7 (K := K) O' fun i =>
-    hO.statement_eq_proof_type hF hπ hO' (rangeNonneg O.toSubring (fun g => by
+    hO.algebraMap_mem_of_over hF hπ hO' (rangeNonneg O.toSubring (fun g => by
       have l : O.valuation (IntegralClosureBounds.submoduleInProof_2 intermediateFieldInProof_13 g x) < 1 := by
         simp only [x, map_prod]; exact prodLtOne (fun k _ => s1 k _) (Finset.mem_univ _) (s2 _)
       have l2Impl := d.derivIdealSheafIterate_pow_le (a := g x) (Algebra.IsIntegral.isIntegral _) l (N := N) (by rw [minpoly.algEquiv_eq])

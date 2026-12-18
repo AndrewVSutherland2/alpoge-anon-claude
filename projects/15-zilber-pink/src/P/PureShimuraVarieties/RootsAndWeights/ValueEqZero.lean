@@ -136,7 +136,7 @@ theorem existsMatrixMatrix_4 (s : Lie.Sub L (integralBound U)) : ∃ (m : ℕ) (
 theorem fullEqMatrix (h : J ∈ pts L) (P : IntermediateFieldMatrixSubmoduleData L J E A U) : ∃ (m : ℕ) (L' : LieLattice m) (φ : Matrix (Fin n) (Fin m) ℤ), ∃ J' ∈ pts L',
     (RankMatrixCondition L L' φ ∧ ad L ℝ (J - matrixInProof_65 φ *ᵥ J') * matrixInProof_65 φ = 0 ∧ (∀ x, zeroLocusGt x ∈ U ↔ ∃ y, x = φ *ᵥ y) ∧
       (fun y => J + matrixInProof_65 φ *ᵥ (y - J')) '' hermitianDomain L' J' = {x ∈ hermitianDomain L J | x - J ∈ submoduleInProof_2 U} ∧
-      (∃ q : ℚ, 0 < q ∧ (matrixInProof_65 φ)ᵀ * isKillingDistinct L ℝ * matrixInProof_65 φ = q • isKillingDistinct L' ℝ) ∧ ∃ P' : IntermediateFieldMatrixSubmoduleData L' J' E A ⊤, P'.μ = P.μ ∧ (P.FullImpl → P'.FullImpl)) ∧
+      (∃ q : ℚ, 0 < q ∧ (matrixInProof_65 φ)ᵀ * isKillingDistinct L ℝ * matrixInProof_65 φ = q • isKillingDistinct L' ℝ) ∧ ∃ P' : IntermediateFieldMatrixSubmoduleData L' J' E A ⊤, P'.μ = P.μ ∧ (P.ConjugatesCommute → P'.ConjugatesCommute)) ∧
     Function.Injective (matrixInProof_49 φ).mulVec ∧ (∀ x y, matrixInProof_49 φ *ᵥ B L' x y = B L (matrixInProof_49 φ *ᵥ x) (matrixInProof_49 φ *ᵥ y)) ∧
       (∀ y, matrixInProof_49 φ *ᵥ B L' (comapIdentity J') y = B L (comapIdentity J) (matrixInProof_49 φ *ᵥ y)) ∧ ∀ v, v ∈ integralBound U ↔ ∃ x, matrixInProof_49 φ *ᵥ x = v := by
   have t := triImpl P

@@ -6,7 +6,7 @@ import P.ClassFieldTheory.ArtinReciprocity.IsArithFrobAtRestrictNormal
 import P.ClassFieldTheory.ArtinReciprocity.IsArithFrobAtValuationBound
 import P.ClassFieldTheory.ArtinReciprocity.InertiaIffRamificationIdx
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -67,7 +67,7 @@ private theorem idealEqRestrictScalars_2 {K E L L' : Type} [Field K] [NumberFiel
   have hg : IsArithFrobAt (𝓞 E) g P' := isArithFrobAtValuationBound hMulIdentity_201 hSubringGtMvPolynomial hPowIdentity_324 P' hUnderEqIdeal_3
   set F := valuationBound_3 K L' p with hArgIdentity
   have hF : IsArithFrobAt (𝓞 K) F P' := isArithFrobAtValuationBound hab hpmImpl isDedekindDomainHeightOneSpectrum_8 P' hUnderEqIdeal
-  have constantHImpl : g.restrictScalars K = F ^ P.inertiaDeg (𝓞 K) := by
+  have argumentInProof_140 : g.restrictScalars K = F ^ P.inertiaDeg (𝓞 K) := by
     have h := restrictScalarsMemInertia (K := K) P' g hg F hF
     rw [hInertiaEqBot_2, Subgroup.mem_bot, hUnderEqIdeal_3, mul_inv_eq_one] at h
     exact h
@@ -90,7 +90,7 @@ private theorem idealEqRestrictScalars_2 {K E L L' : Type} [Field K] [NumberFiel
     rw [← hPEqIdeal]
     exact valuationBoundIdentity_9 hPowEqCast P'' hAlgebraMapIdentity_121 _ hSubmoduleLeM
   refine ⟨g, ?_, ?_⟩
-  · rw [idealEqUnder P, powEqValuationBound_2 ψ hpmImpl hp0, hValuationBoundEqRestrictNormal, constantHImpl]
+  · rw [idealEqUnder P, powEqValuationBound_2 ψ hpmImpl hp0, hValuationBoundEqRestrictNormal, argumentInProof_140]
     have h3 : (F ^ P.inertiaDeg (𝓞 K)).restrictNormal L =
         (F.restrictNormal L) ^ P.inertiaDeg (𝓞 K) :=
       map_pow (AlgEquiv.restrictNormalHom (F := K) (K₁ := L') L) F _
@@ -157,4 +157,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

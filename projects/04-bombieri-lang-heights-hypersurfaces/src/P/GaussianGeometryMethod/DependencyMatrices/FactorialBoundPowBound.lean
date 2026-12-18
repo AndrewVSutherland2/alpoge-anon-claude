@@ -95,7 +95,7 @@ theorem factorialBoundPowBound : SubmoduleConditionArithmetic_4 := by
       addBound_6 := hP.addBound_6
       powBoundInProof_9 := ?_
       powBoundInProof_15 := ?_
-      zilberPinkHeightsIdentity := ?_
+      kappa_bounds := ?_
       eXImpl := ?_
       tr := ?_
       lamBinEntropy := ?_
@@ -116,7 +116,7 @@ theorem factorialBoundPowBound : SubmoduleConditionArithmetic_4 := by
       _ ≤ t := ht
       _ ≤ t ^ 20 := le_self_pow₀ ht1Impl (by norm_num)
       _ ≤ S.lam := hlam
-  · obtain ⟨k1Impl, k2Impl, -, k4⟩ := hP.num.zilberPinkHeightsIdentity
+  · obtain ⟨k1Impl, k2Impl, -, k4⟩ := hP.num.kappa_bounds
     exact ⟨k1Impl, k2Impl, k4⟩
   ·
     show 0 ≤ S.eXImpl ∧ S.eXImpl * (Q : ℝ) ^ 2 ≤ (S.lam : ℝ) / (Q : ℝ) ^ 60

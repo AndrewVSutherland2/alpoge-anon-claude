@@ -30,7 +30,7 @@ theorem transLeMatrix {S : EvenAevalIdentityValuationData} (nm : ExplicitInequal
     split_ifs
     exacts [by simpa using AckLeAckLtAckRightTheory.subringInProof_14 (K := ℚ) (c := 1) (by simpa using R1Impl) R1Impl, AckLeAckLtAckRightTheory.subringCard R1Impl]) (fun _ => AckLeAckLtAckRightTheory.subringCard R1Impl) (matrixEqOne_31 D)
   simpa only [matrixInProof_4, Matrix.map_one _ Rat.cast_zero Rat.cast_one, Matrix.one_mulVec, add_zero] using d
-theorem appendIdentity_3 (B : ContainsSpecialLinearImpl R) {T : (Fin r → ℂ) × (Fin r' → ℂ) → Prop} (h : ElimCardValuationSubringCondition a T) (l : a ≤ R) (u : r ≤ R) (u' : r' ≤ R) :
+theorem appendIdentity_3 (B : IsLarge R) {T : (Fin r → ℂ) × (Fin r' → ℂ) → Prop} (h : ElimCardValuationSubringCondition a T) (l : a ≤ R) (u : r ≤ R) (u' : r' ≤ R) :
     ElimCardValuationSubringCondition (A 9 R) (· ∈ {p : Fin (r + r') → ℂ | ∃ x x', T (x, x') ∧ p = Fin.append x x'}) := by
   have : mulIdentity (sAImpl B) a 0 := ⟨l⟩
   have : mulIdentity (sAImpl B) r 0 := ⟨u⟩
@@ -42,7 +42,7 @@ theorem appendIdentity_3 (B : ContainsSpecialLinearImpl R) {T : (Fin r → ℂ) 
 
 theorem matrixIdentityEval (F : ℕ → ℕ) (S : EvenAevalIdentityValuationData) : SpanCondition_5 F S := fun zp tendstoGtCoeff g nm wr ge fractionRingAlgebraMap nu matrixIdentity_5 evalInProof lo D M R h valueEqZero_22 => by
   obtain ⟨-, c, hB, matrixValuationSubring⟩ := ge D R _ h le_rfl
-  have expLeNorm : ∀ x, ContainsSpecialLinearImpl x → subringInProof 3 x := fun x u => ⟨by decide, dvd_rfl, le_trans (by decide) u⟩
+  have expLeNorm : ∀ x, IsLarge x → subringInProof 3 x := fun x u => ⟨by decide, dvd_rfl, le_trans (by decide) u⟩
   have toNNRealSubmodule := nm.nm D 3 R h (expLeNorm R h.1)
   have powBoundInProof_57 := nm.nm D M R h valueEqZero_22
   obtain ⟨k, k1Impl, bs⟩ := toNNRealSubmodule.bs

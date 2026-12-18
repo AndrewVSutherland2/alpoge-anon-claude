@@ -261,7 +261,7 @@ theorem inrLeMatrix (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
   obtain ⟨-, hMatrixZModDet, -⟩ := w.logBound_41 hValueNonneg hSBound_5 (hfin v) xEqZero mulRightInProof hRes
   set CoeffWeightedHomogeneousComponent : ℝ := w.d.D (D.z v) + w.d.D y + 2000 * S * Real.log (2 * S / δ) with renameInl_11
   have hK0 : 0 < T / (4 * S) := by positivity
-  have hmkImpl := ω.mulGt (fun P => w.A.scalarColumnImage P (D.z v) y) (fun P => ArithmeticGaussianGeometry.scalarColumnImageNonneg P _ _) hK0 (hMatrixZModDet ω.S)
+  have hmkImpl := ω.mulGt (fun P => w.A.localBoxSumDefect P (D.z v) y) (fun P => ArithmeticGaussianGeometry.localBoxSumDefectNonneg P _ _) hK0 (hMatrixZModDet ω.S)
   have boundedDegree_138 : CoeffWeightedHomogeneousComponent ≤ 3 * 10 ^ 9 * X ^ 7 := by
     have isometryInProof_8 : T ≤ X := by linarith only [hAlgebraMapEqEval, hR1, hB0]
     have hBX : B ≤ X := by linarith only [hAlgebraMapEqEval, hR1, hT]
@@ -286,7 +286,7 @@ theorem inrLeMatrix (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
   have hU := zModToFunGt hE.1 (Option.some_ne_none (Sum.inr j)).symm ((c v : ℤ) : ZMod ((P : ℕ) ^ n))
   have hneg := Cone.sumLeMatrix (w.sys P h7) hb hU evalFinrankIdentity
   have hENNRealGt : ∑ α, Cone.eNNRealLeMetric P n (b α) = rangeIoi_3 n b := by
-    have := (rangeIoiIdentity w.fueterPolyaConjectureStatement b hb (fun α m μ h =>
+    have := (rangeIoiIdentity w.window_spec b hb (fun α m μ h =>
       ⟨(hsupp α m μ h).1, lt_of_lt_of_le (hsupp α m μ h).2 (realInProof_4 P errInProof_14)⟩)).2
     exact this
   have hMatrixInr : conePairing (w.lNeCard P n b (submoduleZMod_3 E none (some (.inr j)) ((c v : ℤ) : ZMod ((P : ℕ) ^ n))))
@@ -298,7 +298,7 @@ theorem inrLeMatrix (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
     rw [← resIdentity_38, ArithmeticGaussianGeometry.resIdentity_3]
   have hnz : radius (w.A.reduceFiltration P (D.z v)) = radius (D.z v) := ArithmeticGaussianGeometry.resIdentity_3 _ _
   have h2 := matrixLeDist_2 (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) (w.A.reduceFiltration P (D.z v)) L
-  have h3 := (ArakelovDegree.distLeScalarColumnImage w.d hValueNonneg (hfin v) xEqZero mulRightInProof hRes P).2
+  have h3 := (ArakelovDegree.distLeLocalBoxSumDefect w.d hValueNonneg (hfin v) xEqZero mulRightInProof hRes P).2
   have h4 := matrixLeDist_2 (w.A.reduceFiltration P (D.z v)) (w.A.reduceFiltration P y) (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P))
   have h5 := matrixLeDist_2 (D.z v) (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) y
   have hdr : dist (w.A.reduceFiltration P y) (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) ≤ dist y (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
@@ -312,10 +312,10 @@ theorem inrLeMatrix (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
     have e : 2 * X * (3 / (16 * X)) = 3 / 8 := by field_simp; ring
     linarith only [this, e]
   have hB : e₁ * radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) ≤ e₁ * T := mul_le_mul_of_nonneg_left hByIdentity_56 hLeTransIdentity_2
-  have hC : 4 * S * w.A.scalarColumnImage P (D.z v) y < T := by
+  have hC : 4 * S * w.A.localBoxSumDefect P (D.z v) y < T := by
     have hS0 : 0 < 4 * S := by positivity
     have := (lt_div_iff₀ hS0).1 (by simpa [mul_comm] using hColIdentity)
-    linarith only [this, show w.A.scalarColumnImage P (D.z v) y * (4 * S) = 4 * S * w.A.scalarColumnImage P (D.z v) y by ring]
+    linarith only [this, show w.A.localBoxSumDefect P (D.z v) y * (4 * S) = 4 * S * w.A.localBoxSumDefect P (D.z v) y by ring]
   have hD1 : dist (w.A.reduceFiltration P (D.z v)) L ≤ e₁ := hd
   have hB' : radius (evalFinrankIdentity.existsCharZeroIsAlgClosed (w.A.res P)) * dist (w.A.reduceFiltration P (D.z v)) L ≤ e₁ * radius (evalFinrankIdentity.existsCharZeroIsAlgClosed w.A.toGaussianGeometry) := by
     rw [hResIdentity_5, mul_comm]; exact mul_le_mul_of_nonneg_right hD1 hValueNonnegIdentity_4

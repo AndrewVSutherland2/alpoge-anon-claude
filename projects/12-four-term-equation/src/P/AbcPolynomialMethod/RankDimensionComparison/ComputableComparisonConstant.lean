@@ -20,7 +20,7 @@ def PrimeNeZeroCondition_87 {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι 
 
 def DepCondition_14 : Prop := G.DepPrimeNeZeroDepData → ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (dep : ι → ℕ) (n k : ℕ), Nonempty ι →
   (∀ l, 0 < dep l ∧ dep l ≤ n) → 1 ≤ k →
-  ∀ (C ε : ℝ) (hε : 0 < ε), 0 ≤ C → DepConditionDepCondition dep C 1 → ε ≤ 1 → 100 * ((eighthPowerGapRatio dep : ℝ) + 1) * ε ≤ 1 →
+  ∀ (C ε : ℝ) (hε : 0 < ε), 0 ≤ C → DepConditionDepCondition dep C 1 → ε ≤ 1 → 100 * ((subgroupEquivEval dep : ℝ) + 1) * ε ≤ 1 →
   C * k * ε ≤ 1 / k →
   ∀ (A ρ v₀ σ₀ : ℝ) (hA : 0 < A), 0 < v₀ →
   (∀ σ, σ₀ ≤ σ → ∃ P : PrimePowerModules.WittCellGeometry.IdealIndRenameBindData, P.A = A * σ ∧ P.N = ε / A * σ ∧ P.R = ρ * σ ∧ P.ε = ε ∧

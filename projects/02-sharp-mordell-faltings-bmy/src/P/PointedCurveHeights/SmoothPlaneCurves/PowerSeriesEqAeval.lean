@@ -3,7 +3,7 @@ import Mathlib
 open scoped LaurentSeries
 open MvPolynomial Matrix
 
-namespace Arithmetic.MilnorWood.PlaneCurves.StepProofs.IsHomogeneousIsSmoothFormCondition.HomogeneousImpl
+namespace Arithmetic.MilnorWood.PlaneCurves.StepProofs.IsHomogeneousIsSmoothFormCondition.PowerSeriesEval
 
 theorem aevalEqAlgebraMap_2 {σ R A : Type} [Fintype σ] [CommRing R] [CommRing A] [Algebra R A]
     {G : MvPolynomial σ R} {d : ℕ} (hG : G.IsHomogeneous d) (t : A) (v : σ → A) :
@@ -69,4 +69,4 @@ theorem powerSeriesEqAeval_2 {σ R : Type} [CommRing R] (G : MvPolynomial σ R)
   show eval₂ _ _ G = eval₂ _ _ G
   congr 1
 
-end Arithmetic.MilnorWood.PlaneCurves.StepProofs.IsHomogeneousIsSmoothFormCondition.HomogeneousImpl
+end Arithmetic.MilnorWood.PlaneCurves.StepProofs.IsHomogeneousIsSmoothFormCondition.PowerSeriesEval

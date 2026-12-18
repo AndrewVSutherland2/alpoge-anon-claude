@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.OneLePowOfOneLeLeMulOfOneLeRightTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.OneLePowOfOneLeLeMulOfOneLeRightTheory
 
 variable {K : Type*} [Field K] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
 
@@ -78,4 +78,4 @@ theorem powIdentity_152 (v : Valuation K Γ₀) {a b : ℕ} (ha : 0 < a) (hb : 0
     rw [h, map_zero, map_pow] at key
     exact hc key.symm
 
-end Arithmetic.MilnorWood.GenusImpl.CellHeightBounds.OneLePowOfOneLeLeMulOfOneLeRightTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.OneLePowOfOneLeLeMulOfOneLeRightTheory

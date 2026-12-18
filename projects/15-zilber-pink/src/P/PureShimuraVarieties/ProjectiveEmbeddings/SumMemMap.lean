@@ -9,7 +9,7 @@ open PureShimura.AutomorphicForms (adjoinEqA)
 
 theorem sumMemMap : LamCondition_15 := fun lv fr ho D => by
   obtain ⟨B, T, d, c, c0, analyticAtGtPolynomial, ⟨E, e⟩, h⟩ := fr D
-  have zilberPinkConjectureEqToL : ∀ (F : Matrix (Fin D.n) (Fin (PureShimura.complexDimension D.L D.y₀)) ℂ) (u : FlipCondition (PureShimura.complexDimension D.L D.y₀) ℂ), d (F * u :) = d F * u.det := fun F u =>
+  have argumentInProof_167 : ∀ (F : Matrix (Fin D.n) (Fin (PureShimura.complexDimension D.L D.y₀)) ℂ) (u : FlipCondition (PureShimura.complexDimension D.L D.y₀) ℂ), d (F * u :) = d F * u.det := fun F u =>
     (e _).trans (((congrArg det (Matrix.mul_assoc E F u).symm).trans (det_mul _ _)).trans (congrArg (· * _) (e F).symm))
   refine ⟨fun y => starIdentity_3 D B y, fun y u => (h y u).1, fun y F b => ?_, fun Γ le k => ⟨fun f a => ?_, fun f a l ⟨C, hC⟩ => ?_⟩⟩
   · obtain ⟨w, finsuppStrictBound, w1Impl, -⟩ := ((h y b.1).2.2.2.2.2 F b).2
@@ -18,7 +18,7 @@ theorem sumMemMap : LamCondition_15 := fun lv fr ho D => by
     exact a.wt _ _ (h y b.1).1 w finsuppStrictBound
   · obtain ⟨C, hC⟩ := a.bdd
     refine ⟨⟨_, a.holo.differentiableOn.comp (f := fun ξ i j => (D.e2 ξ * of B) i j) (fun ξ _ =>
-      ((analyticAtGt_2 ξ).mul (SymplecticEmbeddingZilberPink.ToCConjOfRealTheory.subringInProof_2.const _)).productSubmodules.differentiableAt.differentiableWithinAt)
+      ((analyticAtGt_2 ξ).mul (SymplecticEmbeddingZilberPink.ToCConjOfRealTheory.subringInProof_2.const _)).analyticAt.differentiableAt.differentiableWithinAt)
       (forall_mem_image.2 fun y u => ⟨y, (h y u).1⟩), fun _ _ => rfl⟩, fun γ v y u => ?_, C / c ^ k, fun y u => ?_⟩
     · have u' := arithmeticActionMembership lv (le v) u
       obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ((h _ u').2.2.2.2.2 _ (ofRealIdentity_11 (subgroupEquiv_2 lv (le v)) (h y u).1)).2
@@ -33,13 +33,13 @@ theorem sumMemMap : LamCondition_15 := fun lv fr ho D => by
     refine ⟨fun F => φ (T F) / d F ^ k, ⟨fun F ⟨y, b⟩ => (((p1 _ ⟨y, b.1, ((h y b.1).2.2.2.2.2 F b).1.symm⟩).comp
       ((analyticAtGtPolynomial F).2 (v y F b).2)).div ((analyticAtGtPolynomial F).1.pow k) (pow_ne_zero _ (v y F b).2)).analyticWithinAt, fun y F b u u0 => ?_,
       fun γ t y F b => ?_, C * c ^ k, fun y F b => ?_⟩, fun y u => ?_⟩
-    · rw [(v y _ (consSpace b u0)).1, (v y F b).1, zilberPinkConjectureEqToL, mul_pow, ← div_div, div_mul_cancel₀ _ (pow_ne_zero _ u0)]
+    · rw [(v y _ (consSpace b u0)).1, (v y F b).1, argumentInProof_167, mul_pow, ← div_div, div_mul_cancel₀ _ (pow_ne_zero _ u0)]
       rfl
     · obtain ⟨w, -, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
       obtain ⟨a1, a2⟩ := v _ _ (ofRealIdentity_11 (subgroupEquiv_2 lv (le t)) b)
       have a3 : d (idealIdentity ℂ γ * of F :) = D.castGt (adjoinEqA D γ) y * d F :=
         (congrArg d ((congrArg (idealIdentity ℂ γ * ·) w1Impl).trans (Matrix.mul_assoc _ _ w).symm)).trans
-          ((zilberPinkConjectureEqToL _ w).trans (congrArg₂ (· * ·) ((h y b.1).2.2.2.2.1 _) w2Impl.symm))
+          ((argumentInProof_167 _ w).trans (congrArg₂ (· * ·) ((h y b.1).2.2.2.2.1 _) w2Impl.symm))
       rw [a3] at a2
       rw [a1, a3, (v y F b).1, l γ t y b.1, mul_pow, mul_div_mul_left _ _ (pow_ne_zero _ (left_ne_zero_of_mul a2))]
     · obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ((h y b.1).2.2.2.2.2 F b).2
@@ -54,7 +54,7 @@ theorem sumMemMap : LamCondition_15 := fun lv fr ho D => by
       rw [mul_pow, mul_pow, div_pow, e2, ← mul_assoc, div_mul_cancel₀ _ (by positivity)]
       ring
     · obtain ⟨w, finsuppStrictBound, w1Impl, w2Impl⟩ := ((h y u).2.2.2.2.2 _ (h y u).1).2
-      have o := mul_left_cancel₀ (v y _ (h y u).1).2 (((zilberPinkConjectureEqToL _ w).symm.trans (congrArg d w1Impl.symm)).trans (mul_one _).symm)
+      have o := mul_left_cancel₀ (v y _ (h y u).1).2 (((argumentInProof_167 _ w).symm.trans (congrArg d w1Impl.symm)).trans (mul_one _).symm)
       show φ (T (starIdentity_3 D B y)) / d (starIdentity_3 D B y) ^ k = _
       rw [(v y _ (h y u).1).1, w2Impl.trans o, one_pow, div_one]
 

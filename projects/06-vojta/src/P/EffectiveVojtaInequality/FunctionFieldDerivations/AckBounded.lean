@@ -3,7 +3,7 @@ import P.EffectiveVojtaInequality.FunctionFieldDerivations.VojtaBound
 import P.AbcRelativeForms.TowerExponentBounds.ValueNonnegUnfold
 
 namespace Arithmetic.AllDegreesForm
-open E E.LamIdentityAbcStatementCondition V.EffectiveForm NumberField Module
+open E E.ConstantTowerBounds V.EffectiveForm NumberField Module
 open AbcStatement (tower)
 
 section

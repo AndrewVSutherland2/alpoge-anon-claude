@@ -1,7 +1,7 @@
 module
 public import P.ResidueGeometry.PrimeErrorTerms.Exact
 public import P.ResidueGeometry.PrimeErrorTerms.ResAtTop
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 import P.ResidueGeometry.LiftingModels.PrimeLeIcc
 import P.ResidueGeometry.PrimeErrorTerms.ExistsAlgebraicClosureZMod
 import P.Framework.PrimePowerFiltrations.GoodRuleTowers.DropMaps

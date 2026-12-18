@@ -7,7 +7,7 @@ import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.MulNonnegIffOfPosLeftHRTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MulNonnegIffOfPosLeftHRTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -91,4 +91,4 @@ theorem polynomialIdentityIffValuation (w : PairMemDomUpperData L) {P : Nat.Prim
   unfold PairMemDomUpperData.polynomialIdentity PairMemDomUpperData.pairNode
   rw [dif_pos hP]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.MulNonnegIffOfPosLeftHRTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.MulNonnegIffOfPosLeftHRTheory

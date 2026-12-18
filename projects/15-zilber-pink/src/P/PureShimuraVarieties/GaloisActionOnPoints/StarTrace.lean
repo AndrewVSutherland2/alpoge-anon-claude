@@ -80,7 +80,7 @@ theorem matrixEqStarIdentity (x : ℂ × MatrixMvPolynomialCondition D.n ℂ) (p
   rw [mulVec_mulVec, i, one_mulVec] at g
   generalize D.e2 (-(K.B *ᵥ p.2)) *ᵥ x.2 = b at g ⊢
   have m : D.pm D.y₀ *ᵥ D.pm D.y₀ *ᵥ b = D.pm D.y₀ *ᵥ b := by rw [← coeffGtIdentity_2 K b, mulVecMulVecCoeffGtEq]
-  have k := ArtinLSeriesCutOutInWeightCondition mvPolynomialEqSum (Z := b - D.pm D.y₀ *ᵥ b) (by rw [mulVec_sub, m, sub_self])
+  have k := ad_preserves_eigenspace_I mvPolynomialEqSum (Z := b - D.pm D.y₀ *ᵥ b) (by rw [mulVec_sub, m, sub_self])
   have pb : D.natDegreeNeEval_2 D.y₀ * K.B.map star = K.B.map star := by rw [p1, Matrix.mul_assoc, p2, Matrix.mul_one]
   have ae : K.A.map star * D.e2 (K.B *ᵥ p.2) = K.A.map star := by
     have : K.A.map star * D.natDegreeNeEval_2 D.y₀ = K.A.map star := by rw [p1, ← Matrix.mul_assoc, p2, Matrix.one_mul]

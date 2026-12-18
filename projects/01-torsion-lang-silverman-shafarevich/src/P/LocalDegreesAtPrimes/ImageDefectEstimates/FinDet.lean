@@ -38,7 +38,7 @@ theorem grpOverEqUniv (U : ι → A.M.Sub Unit) : A.B.grpOver ℓ (BinaryForms.p
   rw [show BinaryForms.piSubspace U = Finset.univ.inf fun j => (U j).comap (matrixInProof_76 A.F fun _ : Unit => j) from
     (Finset.inf_univ_eq_iInf _).symm, h]
   refine inf_eq_right.2 fun x hx => aevalMemSubmodule_3.2 fun j => ?_
-  have := (A.B.hGrpOverIdentity ℓ (U j)).1.2.1 (comapSubmoduleIff_4.1 (infIff.1 hx j (Finset.mem_univ j)))
+  have := (A.B.hGrpOverIdentity ℓ (U j)).1.2.1 (comapIff_4.1 (infIff.1 hx j (Finset.mem_univ j)))
   rwa [nIdentity] at this
 
 theorem matrixDistinct {t : Matrix κ ι ℤ} {S : A.M.Sub ι} (h : A.B.primesENNReal t S ≠ ∞) : A.B.relGrpOver ℓ t S ≠ ∞ := by
@@ -108,14 +108,14 @@ theorem relLeENNReal_3 {H : A.M.Sub (Fin n)} (hN : H.map (intMatrixCast A.F (shi
     (fun i => (A.B.grpOver ℓ).mono (inf_le_inf_left H (subTopUniqueLe fun j => mono (by omega)))) ?_ (Nat.cast_nonneg _)
     (fun i => ?_) n
   · rwa [(A.B.hGrpOverIdentity ℓ _).2, (A.B.hGrpOverIdentity ℓ _).2, last, ← MeasuredSubmoduleSystem.relIdentity_6] at h
-  · refine ((A.B.grpOver ℓ).mono inf_le_right).trans (comapSubmoduleIff.1 ?_)
+  · refine ((A.B.grpOver ℓ).mono inf_le_right).trans (comapIff.1 ?_)
     rw [grpOverEqUniv]
     refine univLeZ _ _ fun j => ?_
     rw [depIdentity_2, A.B.normLeN ℓ _ (A.B.hGrpOverIdentity ℓ _).1.1 _ (pow_ne_zero _ hu), padicValIntIdentity_2]
     exact hRingHomIdentity_2 j
   · have pure := (A.B.hGrpOverIdentity ℓ (F (i + 1))).1
     rw [← A.B.normLeN ℓ _ pure.1 u hu, ← add_sub_cancel (shift n) (u • 1)]
-    refine (addBound_21 _ _ _).trans (sup_le_sup ((toLinearMapIdentity A ℓ _ _).trans ((A.B.grpOver ℓ).mono ?_)) (comapSubmoduleIff.1 ?_))
+    refine (addBound_21 _ _ _).trans (sup_le_sup ((toLinearMapIdentity A ℓ _ _).trans ((A.B.grpOver ℓ).mono ?_)) (comapIff.1 ?_))
     · refine (leInfInfLeLeftLe _ _ _).trans (inf_le_inf hN ?_)
       rw [shiftIdentity_3]
       exact addBound_108 U n i

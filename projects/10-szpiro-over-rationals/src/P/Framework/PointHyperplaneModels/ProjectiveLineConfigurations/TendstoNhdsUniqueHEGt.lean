@@ -71,12 +71,12 @@ theorem tendstoNhdsUniqueHEGt {𝒰 𝒰' : Set (OneCoordSub M)} (h : Indep 𝒰
   obtain ⟨E', hEImpl⟩ := labGt p N f z'
   obtain ⟨E'', hE''⟩ := existsInjInjective p N f (y := fun v => lab p f (z v) ⊞₂ lab p f (z' v)) fun v _ =>
     ⟨_, by rw [boxIdentity]; exact (labGe p f _).box (labGe p f _)⟩
-  have uniformMordellCountSharpEqRoot : ∀ {𝒱 : Set (OneCoordSub M)} {y : OneCoordFiltration M}, (∀ a, SubmoduleSystem.GeneratedBy 𝒱 Unit (y.step a)) →
+  have argumentInProof_166 : ∀ {𝒱 : Set (OneCoordSub M)} {y : OneCoordFiltration M}, (∀ a, SubmoduleSystem.GeneratedBy 𝒱 Unit (y.step a)) →
       ∀ a, SubmoduleSystem.GeneratedBy 𝒱 Unit (((p : ℝ≥0) ^ f • lab p f y).step a) := fun hy a => by
     rw [L2Filtration.stepBoundInProof (algebraMapNeZero_3 p _)]
     exact labMembership p (𝒟 := {A | SubmoduleSystem.GeneratedBy _ Unit A}) (SubmoduleSystem.GeneratedBy.top _) (.bot _) hy f _
-  have level := BinaryForms.add h E E' E'' (fun v => hE.z v ▸ uniformMordellCountSharpEqRoot (hz _ (algebraMapMemI N v)))
-    (fun v => hEImpl.z v ▸ uniformMordellCountSharpEqRoot (hz' _ (algebraMapMemI N v))) ⟨hEImpl.g.trans hE.g.symm, hE''.g.trans hE.g.symm⟩
+  have level := BinaryForms.add h E E' E'' (fun v => hE.z v ▸ argumentInProof_166 (hz _ (algebraMapMemI N v)))
+    (fun v => hEImpl.z v ▸ argumentInProof_166 (hz' _ (algebraMapMemI N v))) ⟨hEImpl.g.trans hE.g.symm, hE''.g.trans hE.g.symm⟩
     (fun v => by rw [hE''.z, hE.z, hEImpl.z, boxIdentity]) _ (valueNeZero_4 (pNeNatDegree p f s))
   rw [hE.fib, hEImpl.fib, hE''.fib, ← boxIdentity] at level
   exact (xEqY_20 (algebraMapNeZero_3 p _) level).symm

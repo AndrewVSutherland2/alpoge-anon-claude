@@ -18,7 +18,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {Λ : σ → Type} [∀ α, F
 open Classical in
 theorem univFilter_20 (hT : MutuallyIndependent T) {Δ : σ → Type} {A : ∀ α, MixedSampleSpace → Δ α}
     (hA : ∀ α, IsDeterminedBy (A α) (T α)) : MutuallyIndependent A := by
-  refine ⟨fun α => (hT.1 α).rootSharpMordellConjecture (hA α), fun c => ?_⟩
+  refine ⟨fun α => (hT.1 α).of_isDeterminedBy (hA α), fun c => ?_⟩
   let S : ∀ α, Finset (Λ α) := fun α => Finset.univ.filter fun v => ∃ ω, T α ω = v ∧ A α ω = c α
   have hS : ∀ α ω, A α ω = c α ↔ T α ω ∈ S α := by
     intro α ω
@@ -28,7 +28,7 @@ theorem univFilter_20 (hT : MutuallyIndependent T) {Δ : σ → Type} {A : ∀ �
     · intro h
       obtain ⟨ω', h1, h2⟩ := (Finset.mem_filter.1 h).2
       exact (hA α ω' ω h1).symm.trans h2
-  have hloc : Loc fun ω α => T α ω := Loc.productSubmodules hT.1
+  have hloc : Loc fun ω α => T α ω := Loc.pi hT.1
   have e1 : eventProbability (fun ω => ∀ α, A α ω = c α) = eventProbability (fun ω => (fun α => T α ω) ∈ Fintype.piFinset S) := by
     refine propextSubmoduleEq fun ω => ?_
     rw [Fintype.mem_piFinset]
@@ -55,7 +55,7 @@ theorem indepGt_8 (hT : MutuallyIndependent T) {Δ Δ' : σ → Type} {A : ∀ �
   have iA := univFilter_20 hT hA
   have iMemRules := univFilter_20 hT hB
   have hEvalDistinctEqPull := univFilter_20 hT hAB
-  refine ⟨Loc.productSubmodules iA.1, Loc.productSubmodules iMemRules.1, fun a b => ?_⟩
+  refine ⟨Loc.pi iA.1, Loc.pi iMemRules.1, fun a b => ?_⟩
   have e1 : eventProbability (fun ω => (fun α => A α ω) = a ∧ (fun α => B α ω) = b) =
       eventProbability (fun ω => ∀ α, pairVariables (A α) (B α) ω = (a α, b α)) := by
     refine propextSubmoduleEq fun ω => ?_

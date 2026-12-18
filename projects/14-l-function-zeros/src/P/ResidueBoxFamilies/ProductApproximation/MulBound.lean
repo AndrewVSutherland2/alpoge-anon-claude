@@ -9,7 +9,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.ToExtBigOperatorsTheory
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.ToExtBigOperatorsTheory
 
 open ZeroFreeHalfPlane
 
@@ -362,4 +362,4 @@ theorem mulBoundInProof_96 : ∀ c' : ℕ, ∃ naturalInProof_34 C₀ : ℕ, ∃
     have hTi : sc.T⁻¹ = (q ^ 100000)⁻¹ := by rw [hPowEqLeTrans_14]
     linarith
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2.ToExtBigOperatorsTheory
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.ToExtBigOperatorsTheory

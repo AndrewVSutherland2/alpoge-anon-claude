@@ -1,4 +1,4 @@
-import P.FaltingsHeightBounds.SmoothModels.ArithmeticAbelianHeightsCondition
+import P.FaltingsHeightBounds.SmoothModels.IsUnitHasHomogeneousCoordsCondition
 
 noncomputable section
 

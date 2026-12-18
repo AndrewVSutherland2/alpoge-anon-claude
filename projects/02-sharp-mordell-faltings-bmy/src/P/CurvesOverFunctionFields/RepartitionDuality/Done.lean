@@ -9,9 +9,9 @@ import P.CurvesOverFunctionFields.RepartitionDuality.FormHeightHspan
 import P.CurvesOverFunctionFields.RepartitionDuality.FormHeightAlgHom
 import P.CurvesOverFunctionFields.RepartitionDuality.AlgHgen
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds
 
 theorem done : SchemeBranchSmoothCurveIntegralData → NumberFieldFinrankCondition_5 → FrameDerivationConditionCondition ∧ FilterConditionCondition_7 ∧ FilterConditionIntermediateField ∧ FilterConditionLogBoundCondition :=
   valDual pairingInProof letIToAlgebra_8 algHgen submoduleSubfieldZMod_3 formHeightHspan_2 formHspan boundPush formCanon formHeightAlgHom
 
-end Arithmetic.FunctionFieldCurves.PointsImpl
+end Arithmetic.FunctionFieldCurves.ModuliBounds

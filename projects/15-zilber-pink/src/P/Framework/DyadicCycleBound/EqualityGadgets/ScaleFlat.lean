@@ -29,7 +29,7 @@ def SubmoduleLabCondition {l} (𝓜 : IntermediateFieldBaseSubmoduleSum l) (P : 
     card R ≤ 2 ^ (a * I) * n ∧ card submoduleInProof_49 ≤ 2 ^ (a * I) * n ∧ 2 ^ I * card X ≤ a * n ∧
     card Λ ≤ 2 ^ (a * I) ∧ card C ≤ 2 ^ (a * I) ∧
     (∀ v i, DecCardCondition (a * I) (2 ^ (a * I)) (st v i)) ∧ (∀ v c, DecCardCondition (a * I) (2 ^ (a * I)) (op v c)) ∧
-    (∀ v c κ, op v c κ = 1 ∨ 𝓜.RelativeInequalityAt Λ (op v c κ)) ∧
+    (∀ v c κ, op v c κ = 1 ∨ 𝓜.IsShiftedBaseInstance Λ (op v c κ)) ∧
     (∀ κ, ValuationCondition σ₁ lab κ →
       #{p : X × Λ | st p.1 p.2 κ ≠ none} + #{p : X × C | op p.1 p.2 κ ≠ 1} ≤ a * I * n ∧
       2 ^ I * #{p : X × Λ | ∃ t, st p.1 p.2 κ = some (some (.inr t))} ≤ a * n) ∧
@@ -38,7 +38,7 @@ def SubmoduleLabCondition {l} (𝓜 : IntermediateFieldBaseSubmoduleSum l) (P : 
       ∀ b v i, st v i κ ≠ some (some (.inr (t, b)))) ∧
     ∀ κ x, V κ x = ∑ y : submoduleInProof_49 → submoduleInProof_6 l,
       adjoinEqTop (∀ t, (∀ b v i, st v i κ ≠ some (some (.inr (t, b)))) → y t = 0) *
-      ∏ v, ∑ w : Λ → submoduleInProof_6 l, adjoinEqTop (∀ i, IsSaturatedImpl (Sum.elim x fun t => y t.1) (st v i κ) (w i)) *
+      ∏ v, ∑ w : Λ → submoduleInProof_6 l, adjoinEqTop (∀ i, SatisfiesConstraint (Sum.elim x fun t => y t.1) (st v i κ) (w i)) *
         ∏ c, op v c κ w
 
 def Core (a e : ℕ) {H G : Type} [Fintype H] [Fintype G] [AddCommGroup H] (fl : G → Equiv.Perm H)
@@ -69,10 +69,10 @@ private lemma lab_9 {p : FrameFrameNormData} {k : ℕ} {X R : Type} [Fintype X] 
 
 private lemma valDual {l D₀ finsuppAntidiagIffDegree z k k' km σ₁ valInProof_36 nR N K oneLeMulOfOneLeOfOneLe s B B' a I n : ℕ} [Fact (2 ≤ z)] {𝓜 : IntermediateFieldBaseSubmoduleSum l}
     {vanishingIdealMvPolynomial : Val}
-    {h : RelativeInequalityAtSubmodule 𝓜 vanishingIdealMvPolynomial} {submoduleInProof_23 D : Type} [Fintype submoduleInProof_23] [Fintype D] {Γ : RealDepData (Fin z) z} {P : FrameFrameNormData}
+    {h : IsShiftedBaseInstanceSubmodule 𝓜 vanishingIdealMvPolynomial} {submoduleInProof_23 D : Type} [Fintype submoduleInProof_23] [Fintype D] {Γ : RealDepData (Fin z) z} {P : FrameFrameNormData}
     {p : AddMonoidAlgebraData}
     {f : (submoduleInProof_23 → submoduleInProof_6 l) → submoduleInProof_3}
-    (H : submoduleInProof_10 ⟨relativeInequalityAtMono h D₀ finsuppAntidiagIffDegree, submoduleInProof_23, z, Γ, P, p, k, km, σ₁, valInProof_36, f⟩ 0 D nR N K oneLeMulOfOneLeOfOneLe s (B / 2 ^ I)
+    (H : submoduleInProof_10 ⟨isShiftedBaseInstanceMono h D₀ finsuppAntidiagIffDegree, submoduleInProof_23, z, Γ, P, p, k, km, σ₁, valInProof_36, f⟩ 0 D nR N K oneLeMulOfOneLeOfOneLe s (B / 2 ^ I)
       ((B' / 2 ^ I) ^ 2))
     (hF : P.frameInProof.Flat P.i₀ (P.i₀ + (k + k')) P.h) (h1 : nR ≤ 2 ^ (a * I) * n)
     (h2 : card D * (B * z) ≤ 2 ^ (a * I) * n)
@@ -90,7 +90,7 @@ private lemma valDual {l D₀ finsuppAntidiagIffDegree z k k' km σ₁ valInProo
   have he : ∀ κ x, CoeffSupportCondition 0 (P.i₀ + k) (V κ x) := fun κ x => by
     rw [hV]
     exact CoeffSupportCondition.mprInProof fun a _ => (CoeffSupportCondition.inlMemInr fun v _ => (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul
-      (CoeffSupportCondition.inlMemInr fun j _ => (show RelativeInequalityAtCondition_3 𝓜 D₀ finsuppAntidiagIffDegree _ _ _ from isIntegralInProof_181 v j κ).2.1 _)).mul (SignTypeExactsCondition.adjoinEqTop _).epImpl
+      (CoeffSupportCondition.inlMemInr fun j _ => (show IsShiftedBaseInstanceCondition_3 𝓜 D₀ finsuppAntidiagIffDegree _ _ _ from isIntegralInProof_181 v j κ).2.1 _)).mul (SignTypeExactsCondition.adjoinEqTop _).epImpl
   refine ⟨R, X, Λ ⊕ D × Bool × Fin z, C ⊕ D × Bool × Fin z, D × X × Fin z, inferInstance,
       inferInstance,
     inferInstance, inferInstance, inferInstance, fun v i κ => LatticeIndexCardCarrierCoordinate.submoduleInProof_242 π (m · · κ) (st · · κ) v i,
@@ -99,7 +99,7 @@ private lemma valDual {l D₀ finsuppAntidiagIffDegree z k k' km σ₁ valInProo
     by simpa using (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right z
       ((Nat.le_mul_of_pos_left _ (by positivity)).trans hX2))).trans h2, hX2.trans h3,
     by simp; omega, by simp; omega, ?_, ?_, ?_, ?_, fun κ o => LatticeIndexCardCarrierCoordinate.submoduleEqInl _ _ _ (huqImpl κ o),
-    fun κ t => LatticeIndexCardCarrierCoordinate.submoduleNeInr _ _ _ t, fun κ x => (hV κ x).trans (LatticeIndexCardCarrierCoordinate.valueImpl ..)⟩
+    fun κ t => LatticeIndexCardCarrierCoordinate.submoduleNeInr _ _ _ t, fun κ x => (hV κ x).trans (LatticeIndexCardCarrierCoordinate.sum_constraint_eq_sum_gadgets ..)⟩
   · rintro v (i | i)
     exacts [((hst v i).map fun o => o.map (·.map Sum.inl)).powLePowIffRightOneLtTwo hs0 hs0,
       ((hm i.1 _).map (LatticeIndexCardCarrierCoordinate.submoduleInProof_250 π submoduleInProof_23 v i)).powLePowIffRightOneLtTwo hz2 hs0]
@@ -107,11 +107,11 @@ private lemma valDual {l D₀ finsuppAntidiagIffDegree z k k' km σ₁ valInProo
     exacts [((hopImpl v j).map fun g (w : Λ ⊕ D × Bool × Fin z → submoduleInProof_6 l) => g (w ∘ Sum.inl)).powLePowIffRightOneLtTwo hs0 hs0,
         ((hm i.1 _).map (LatticeIndexCardCarrierCoordinate.submoduleInProof_278 cl (submoduleInProof_6 l) i)).powLePowIffRightOneLtTwo hz2 hs0]
   · rintro v (j | i) κ
-    exacts [(RelativeInequalityAtCondition_3.supportEqAlgebraMap (show RelativeInequalityAtCondition_3 𝓜 D₀ finsuppAntidiagIffDegree _ _ _ from isIntegralInProof_181 v j κ)
+    exacts [(IsShiftedBaseInstanceCondition_3.supportEqAlgebraMap (show IsShiftedBaseInstanceCondition_3 𝓜 D₀ finsuppAntidiagIffDegree _ _ _ from isIntegralInProof_181 v j κ)
       fun i => some (Sum.inl i : Λ ⊕ D × Bool × Fin z)).1, by
-      show LatticeIndexCardCarrierCoordinate.submoduleInProof_278 cl (submoduleInProof_6 l) i _ = 1 ∨ 𝓜.RelativeInequalityAt _ (LatticeIndexCardCarrierCoordinate.submoduleInProof_278 cl (submoduleInProof_6 l) i _)
+      show LatticeIndexCardCarrierCoordinate.submoduleInProof_278 cl (submoduleInProof_6 l) i _ = 1 ∨ 𝓜.IsShiftedBaseInstance _ (LatticeIndexCardCarrierCoordinate.submoduleInProof_278 cl (submoduleInProof_6 l) i _)
       unfold LatticeIndexCardCarrierCoordinate.submoduleInProof_278; split_ifs
-      exacts [(RelativeInequalityAtCondition_3.eq (D := 0) (finsuppAntidiagIffDegree := 0) (i := 0) h _ _).1, .inl rfl]]
+      exacts [(IsShiftedBaseInstanceCondition_3.eq (D := 0) (finsuppAntidiagIffDegree := 0) (i := 0) h _ _).1, .inl rfl]]
   · intro κ hκ
     have hl := sumLeB_4 (hΨ κ hκ) flatInProof_19
     have c1 := LatticeIndexCardCarrierCoordinate.finsuppLeCard (z := z) π cl (m · · κ) (st · · κ) (op · · κ)
@@ -127,9 +127,9 @@ private lemma measurableSetLeVolume {hyp : ZeroRelativeInequalityAtSubmodule_2 �
     (hD : 4 ≤ card D)
     (h : InjInjectivePadicValNatData hyp D c f e) (a1 : (c + 3) * (2 * c + 2 * card D + 20) ≤ a)
     (a2 : (5 * c + 1) * (card D * 2) ≤ a)
-    (a3 : c + f ≤ a) {l s I : ℕ} {𝓜 : IntermediateFieldBaseSubmoduleSum l} {vanishingIdealMvPolynomial : Val} (hM : RelativeInequalityAtSubmodule 𝓜 vanishingIdealMvPolynomial) {p : AddMonoidAlgebraData} {P : FrameFrameNormData}
+    (a3 : c + f ≤ a) {l s I : ℕ} {𝓜 : IntermediateFieldBaseSubmoduleSum l} {vanishingIdealMvPolynomial : Val} (hM : IsShiftedBaseInstanceSubmodule 𝓜 vanishingIdealMvPolynomial) {p : AddMonoidAlgebraData} {P : FrameFrameNormData}
     (hV : vanishingIdealMvPolynomial.SubringLamCondition P.frameInProof.D 0 P.i₀) (hs : 2 ^ l ≤ s) (hI : 1 ≤ I) (hα : vanishingIdealMvPolynomial.a + 3 ≤ 2 ^ I)
-    (hg : ∀ j, P.i₀ ≤ j → j < P.i₀ + (e + 1) * I → hyp (relativeInequalityAtMono hM P.frameInProof.D (2 * s)) p j)
+    (hg : ∀ j, P.i₀ ≤ j → j < P.i₀ + (e + 1) * I → hyp (isShiftedBaseInstanceMono hM P.frameInProof.D (2 * s)) p j)
     {T' T y n σ₁ : ℕ}
     (ε : zMod T' × zMod l ≃+ zMod T) {Pl : Type} [Fintype Pl] (hy : 1 ≤ y) (hP : card Pl ≤ y)
     (hn : n = (vanishingIdealMvPolynomial.a + 3) ^ 2 * y * 2 ^ T') (hT : (vanishingIdealMvPolynomial.a + 3) ^ 2 * y * 2 ^ (a * I) ≤ 2 ^ T')

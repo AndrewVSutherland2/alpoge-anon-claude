@@ -53,7 +53,7 @@ theorem jumpInProof_30 {G₀ G : ℕ → ℕ} (t : BallEtaleSizedIteratesData G)
   have aevalMemSubmodule := h₂.liftInProof_3 0 fun _ h => hgoodProper pl _ _ h ((l₁.next h₁).at h₂ 0) ((pa.next h₁).at h₂ 0)
     (submoduleInProof_2.at h₂ 0)
   exact ⟨lamIdentityDistIdentity pl, CoversAndRothBounds.univIdentity_4,
-    CoversAndRothBounds.sumsHSfin CoversAndRothBounds.mvPolynomialNorm CoversAndRothBounds.univIdentity_4, CurvesImpl.filterInProof_2.curvesInProof,
+    CoversAndRothBounds.sumsHSfin CoversAndRothBounds.mvPolynomialNorm CoversAndRothBounds.univIdentity_4, SuperellipticBounds.filterInProof_2.curvesInProof,
     ((pa.next h₁).next h₂).next h₃, (aevalMemSubmodule.next h₂).next h₃, (((fs.next h₀).next h₁).next h₂).next h₃⟩
 
 theorem jumpInProof_12 (e : TupleHeightInequality.BirationalData) (p : Cone.BirationalData) {G₀ G : ℕ → ℕ} (h₀ : ValuationCondition G) (hLe_70 : ∀ b, G₀ b ≤ G b)

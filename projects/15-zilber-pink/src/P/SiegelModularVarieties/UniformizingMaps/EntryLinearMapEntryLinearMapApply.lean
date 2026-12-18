@@ -103,7 +103,7 @@ theorem mulIdentity_296 {f : Γ → ℚ} (hf : f ∈ aevalEqZero_4 π) : (fun γ
   | mul x y _ _ hx hy => exact completionIdentity_2 hx hy
 end
 
-theorem co : TorsionPointsImpl := fun _ _ _ _ f hf => by
+theorem co : MatrixCoeffAlgebraHopf := fun _ _ _ _ f hf => by
   refine ⟨mulIdentity_296 hf, fun δ δ' => mulMembership_74 (mulMembership_65 hf δ') δ, ?_⟩
   obtain ⟨ι, _, u, w, h1, h2⟩ := mulEqSum_15 hf
   exact ⟨_, u ∘ (Fintype.equivFin ι).symm, w ∘ (Fintype.equivFin ι).symm, fun k => h1 _, fun γ δ => by

@@ -20,7 +20,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MemConsSelfFoldrConsTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MemConsSelfFoldrConsTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane
 
 theorem valueEqZero_651 {K : Type} [Field K] (W : GaussianGeometry K) {ι : Type} [Fintype ι] {Γ : ι → Type}
@@ -39,10 +39,10 @@ theorem valueEqZero_651 {K : Type} [Field K] (W : GaussianGeometry K) {ι : Type
   obtain ⟨j, -, rfl⟩ := List.mem_map.1 hx
   rw [L2Filtration.mulIdentity_2, ZeroFreeHalfPlane.valueEqZero_44 W (hL j), mul_zero]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.MemConsSelfFoldrConsTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.MemConsSelfFoldrConsTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisLetITheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisLetITheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -68,4 +68,4 @@ theorem valuationSubringBound (w : PairMemDomUpperData L) (p : valuationSubringI
   change valuationSubringInProof_6 * conePairing (w.resInProof p y).shiftByNegFirstMoment (w.resInProof p (submoduleInProof_115 w p X t)).shiftByNegFirstMoment + 2 * radius y.shiftByNegFirstMoment = _
   rw [hred, L2Filtration.matrixIdentity_23 hENNRealGt, hm, mul_zero, sub_zero]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.IsGaloisLetITheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.IsGaloisLetITheory

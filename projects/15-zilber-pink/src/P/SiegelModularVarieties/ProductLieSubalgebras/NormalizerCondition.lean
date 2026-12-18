@@ -49,7 +49,7 @@ def IsAlgClosedCharZeroCondition_4 : Prop := ∀ g (𝔥 : Lie g) (τ : Pt g) (�
 def CoeffMembershipCondition : Prop := ∀ g r, ∃ c : ℕ, ∀ (G : Type) [Group G] (ρ : Bool → G →* submoduleAddSubmonoid (g + r)) π 𝒯 (R : G) (N : ℕ), MemBaseVarCoeffMembershipData ρ π 𝒯 →
   ((ρ true R).1 - 1) * ((ρ true R).1 - 1) = 0 → SubringIsHomogeneousOneData ((ρ true R).1 - 1) → coeffMembership (ρ true R).1 ≠ 1 →
   ∀ a ∈ 𝒯, TotalDegreeCondition (closedBallMembership ⊥ (boundedDegreeMembership (a false) (a true))) N → (∀ T ∈ 𝒯, OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (boundedDegreeMembership (a false) (a true))) (boundedDegreeMembership (T false) (T true))) →
-  ∀ s ∈ 𝒯, (∀ γ, derivationInProof ((ρ true (γ * R * γ⁻¹)).1 - 1) ∈ (closedBallMembership (subInProof_28 r) (s true)).normalizer) → ArtinLSeriesCarrier ((N + 2) ^ c) (s true)
+  ∀ s ∈ 𝒯, (∀ γ, derivationInProof ((ρ true (γ * R * γ⁻¹)).1 - 1) ∈ (closedBallMembership (subInProof_28 r) (s true)).normalizer) → HasSliceWitness ((N + 2) ^ c) (s true)
 def adjoinMembership_2 {d e : Type} (S : Set (inrIdentitySubmodule (subgroupEquiv g r) d e)) : Set (Bool → Pt (g + r)) := (fun p j => tj j p.2.1) '' S
 def MvPolynomialSubgroupEquivCondition_2 : Prop := ∀ (g r c₀ : ℕ) (d : Type) [Fintype d], ∃ c : ℕ, ∀ (X : ℕ) (e : Type) [Fintype e]
   (h : MvPolynomial (Option d) ℤ) (S : Set (inrIdentitySubmodule (subgroupEquiv g r) (Option d) e)) Γ ρ, 2 ≤ X → MvPolynomial.X none ∣ h →
@@ -81,9 +81,9 @@ def NumberFieldValuationSubringCondition_2 : Prop := ∀ g M, Lw g M → ∀ r (
   O.valuation (π : ℂ) < 1 → π ≠ 0 → κ.IsSymm → (∀ o c', O.valuation (OptimalSubvarieties.co M T (o, c')) ≤ O.valuation (OptimalSubvarieties.co M T (o, c o))) →
   (∀ o, idealSpan_2 κ o = a o ∧ O.valuation (OptimalSubvarieties.co M T (some o, c (some o)) / OptimalSubvarieties.co M T (none, c none)) = O.valuation (π : ℂ) ^ a o) →
     analyticAtIdentity 0 0 0 κ ∈ OptimalSubvarieties.subDep T
-def SubNumberFieldCondition : Prop := ∀ g r, ∃ c : ℕ, ∀ (X : ℝ) (𝔲 : Sub r), IsSymmSubCondition 𝔲 → ∀ T ∈ detEqUniv g r, ArtinLSeriesCarrier X T → SubValuationSubringCondition 𝔲 (⌊(X + 2) ^ c⌋₊) T
+def SubNumberFieldCondition : Prop := ∀ g r, ∃ c : ℕ, ∀ (X : ℝ) (𝔲 : Sub r), IsSymmSubCondition 𝔲 → ∀ T ∈ detEqUniv g r, HasSliceWitness X T → SubValuationSubringCondition 𝔲 (⌊(X + 2) ^ c⌋₊) T
 def NumberFieldSubCondition : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ r, ∃ c : ℕ, ∀ (X : ℝ) (T : Pt (g + r)) (k : snocLast) [NumberField k] y, 2 ≤ X →
-  MvPolynomialAevalCondition M T k y → ArtinLSeriesCarrier X T → ∃ g₀ < g, ∃ (T₀ : Pt (g₀ + r)) (subInProof_23 : Sub r) (k₀ : snocLast) (_ : NumberField k₀) (y₀ : _ → k₀), k ≤ k₀ ∧
+  MvPolynomialAevalCondition M T k y → HasSliceWitness X T → ∃ g₀ < g, ∃ (T₀ : Pt (g₀ + r)) (subInProof_23 : Sub r) (k₀ : snocLast) (_ : NumberField k₀) (y₀ : _ → k₀), k ≤ k₀ ∧
     (Module.finrank ℚ k₀ : ℝ) ≤ X ^ c * Module.finrank ℚ k ∧ MvPolynomialAevalCondition M T₀ k₀ y₀ ∧ ht y₀ ≤ X ^ c * (ht y + 1) ∧ IsSymmSubCondition subInProof_23 ∧
     ∀ (σ : ℂ ≃+* ℂ) T' imageInProof_22 𝔲 (Y : ℝ), IsSymmSubCondition 𝔲 → σ (ThetaGaloisOrbits.mvPolynomialInProof_7 M) = ThetaGaloisOrbits.mvPolynomialInProof_7 M → F.ClosedConditionDimCondition_2 (detEqUniv g r) (OptimalSubvarieties.co M) σ T T' →
       F.ClosedConditionDimCondition_2 (detEqUniv g₀ r) (OptimalSubvarieties.co M) σ T₀ imageInProof_22 → LieTCondition (𝔲 ⊔ subInProof_23) Y imageInProof_22 T₀ → LieTCondition 𝔲 ((X + Y) ^ c) T' T

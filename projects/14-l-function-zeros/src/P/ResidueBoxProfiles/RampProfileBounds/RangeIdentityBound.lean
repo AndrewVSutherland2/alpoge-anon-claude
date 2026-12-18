@@ -9,9 +9,9 @@ open scoped NNReal
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.matrixInProof_102.IndicatorApplyEqZeroHPosTheory
+namespace ArtinLSeries.ProductFamilyEstimates.matrixInProof_102.IndicatorApplyEqZeroHPosTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArtinLSeries.ProductFamilyEstimates
 
 variable {h η β : ℝ} {r : ℕ} {k₀ : ℤ}
 
@@ -51,8 +51,8 @@ theorem mulBoundInProof_284 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {b
     maxMin_4 h β r b (r * b) l μ ≤ 2 / 3 := by
   have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; linarith [hN.h_pos]
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
-  have hValueNonneg_55 : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r := Nat.cast_nonneg _
-  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = artinLSeriesCutOutInWeight β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
+  have hValueNonneg_55 : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
+  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
   have hden : 0 < 3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) := by rw [hρ]; nlinarith
   have hab : 0 ≤ artinLSeriesCutOutInWeight_3 h * b := mul_nonneg ha.le hb0Impl
   have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg _
@@ -61,11 +61,11 @@ theorem mulBoundInProof_284 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {b
   have hM0Impl : 0 ≤ M := le_max_left _ _
   have hMulIdentity_253 : M ≤ artinLSeriesCutOutInWeight_3 h * b :=
     max_le hab (by linarith [min_le_left (artinLSeriesCutOutInWeight_3 h * b) μ, min_le_right (artinLSeriesCutOutInWeight_3 h * b) μ])
-  have h1 : M * ((artinLSeriesCutOutInWeight β r : ℝ) / 2 - l) ≤ artinLSeriesCutOutInWeight_3 h * b * ((artinLSeriesCutOutInWeight β r : ℝ) / 2) :=
-    calc M * ((artinLSeriesCutOutInWeight β r : ℝ) / 2 - l) ≤ M * ((artinLSeriesCutOutInWeight β r : ℝ) / 2) :=
+  have h1 : M * ((stepCount β r : ℝ) / 2 - l) ≤ artinLSeriesCutOutInWeight_3 h * b * ((stepCount β r : ℝ) / 2) :=
+    calc M * ((stepCount β r : ℝ) / 2 - l) ≤ M * ((stepCount β r : ℝ) / 2) :=
           mul_le_mul_of_nonneg_left (by linarith) hM0Impl
-      _ ≤ artinLSeriesCutOutInWeight_3 h * b * ((artinLSeriesCutOutInWeight β r : ℝ) / 2) := mul_le_mul_of_nonneg_right hMulIdentity_253 (by positivity)
-  have h2 : artinLSeriesCutOutInWeight_3 h * b * (3 * r + 2 * artinLSeriesCutOutInWeight β r) ≤ artinLSeriesCutOutInWeight_3 h * (3 * r + 2 * artinLSeriesCutOutInWeight β r) := by
+      _ ≤ artinLSeriesCutOutInWeight_3 h * b * ((stepCount β r : ℝ) / 2) := mul_le_mul_of_nonneg_right hMulIdentity_253 (by positivity)
+  have h2 : artinLSeriesCutOutInWeight_3 h * b * (3 * r + 2 * stepCount β r) ≤ artinLSeriesCutOutInWeight_3 h * (3 * r + 2 * stepCount β r) := by
     have hb' : artinLSeriesCutOutInWeight_3 h * b ≤ artinLSeriesCutOutInWeight_3 h := by nlinarith
     exact mul_le_mul_of_nonneg_right hb' (by positivity)
   have h3 : 0 ≤ artinLSeriesCutOutInWeight_3 h * r := by positivity
@@ -76,8 +76,8 @@ theorem leSupMemUnivLe_3 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i l 
     ((PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l j k : ℝ≥0) : ℝ) ≤ 1 - 10 * η := by
   have existsCongr : 10 * η ≤ 1 / 200 := by linarith [hN.hLe_3, hN.hLe_12]
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
-  have hValueNonneg_55 : (0 : ℝ) ≤ artinLSeriesCutOutInWeight β r := Nat.cast_nonneg _
-  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = artinLSeriesCutOutInWeight β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
+  have hValueNonneg_55 : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
+  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
   have hb1 : (RampProfiles.logbPrimeSmul r η k₀ i j k : ℝ) ≤ 1 := by exact_mod_cast oneBound_491 i j k
   unfold PpImpl
   split_ifs with hI hW hj
@@ -93,19 +93,19 @@ theorem leSupMemUnivLe_3 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i l 
     nlinarith [mul_nonneg hN.hValuePos.le hValueNonneg_55]
   all_goals simp only [NNReal.coe_zero]; linarith
 
-theorem rangeIdentityBound_2 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) (l : Fin (artinLSeriesCutOutInWeight β r + 1)) (j : ℕ)
+theorem rangeIdentityBound_2 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) (l : Fin (stepCount β r + 1)) (j : ℕ)
     (μ : ℝ) : toNNRealOfApply h η β r k₀ i l j μ ≤ ((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r * matrixOfApply_4 h η r k₀ j μ := by
   classical
   have hh := hN.h_pos
   have hη := hN.hValuePos_2
   have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; linarith
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
-  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = artinLSeriesCutOutInWeight β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
+  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
   have hDominantModulusEqLtOfLeOfNe : (0 : ℝ) < artinLSeriesCutOutInWeight_2 β r := by rw [hρ]; positivity
   have hMulEqMulNonneg_3 : 0 < artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := mul_pos ha hDominantModulusEqLtOfLeOfNe
   have hZeroLtIffIdentity_3 : 0 < 3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) := by nlinarith
   have hMulIdentity_259 : 0 < 30 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) * η := by nlinarith
-  have hl : (l : ℕ) ≤ artinLSeriesCutOutInWeight β r := Nat.lt_succ_iff.mp l.isLt
+  have hl : (l : ℕ) ≤ stepCount β r := Nat.lt_succ_iff.mp l.isLt
   have hok := logInProof_68 hN i hl
   unfold toNNRealOfApply matrixOfApply_4 MatrixInProof.of_applyInProof
   by_cases hμ : 0 < μ
@@ -166,4 +166,4 @@ theorem rangeIdentityBound_2 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBou
     simp only [hμ, if_false, hI0]
     simp
 
-end ArtinLSeries.CutOutInWeightImpl.matrixInProof_102.IndicatorApplyEqZeroHPosTheory
+end ArtinLSeries.ProductFamilyEstimates.matrixInProof_102.IndicatorApplyEqZeroHPosTheory

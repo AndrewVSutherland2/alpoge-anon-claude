@@ -1,4 +1,4 @@
-import P.MixedShimuraVarieties.MixedLieSubalgebras.StatementEqProofType
+import P.MixedShimuraVarieties.MixedLieSubalgebras.SliceEqOfMemOfDimLe
 
 set_option autoImplicit false
 noncomputable section
@@ -41,7 +41,7 @@ theorem submoduleSubmoduleGt_2 {Θ : B.P r → κ → ℂ} (h : ∀ (β : Type) 
   refine ⟨x, u1, m, fun t w P v => primrecGtUnpair t w ⟨P, v⟩, fun k v w => tendstoBound_5 (wittVector k v w) (Nat.add_le_add_left ?_ 1)⟩
   obtain ⟨⟨v1, v2⟩, v3, gLePow⟩ := And.intro (submoduleSubmoduleIdentity_4 a v n2Impl) (submoduleSubmoduleIdentity_4 a v ((L _ _).1 ((l1 g r B).1 𝔲 subIsSymm _ (hF _ m).1.zModIff).1).1)
   refine minpolyIdentityBound_4 l1 v1 v3 ?_
-  rw [v2, gLePow, toNNRealSubmodule, ← statement_eq_proof_type a l1 subIsSymm (hF _ m').1.zModIff (b3Impl p' m' u) ((hF _ m').2.2.1.trans (hF _ m).2.2.1.symm).le]
+  rw [v2, gLePow, toNNRealSubmodule, ← slice_eq_of_mem_of_dim_le a l1 subIsSymm (hF _ m').1.zModIff (b3Impl p' m' u) ((hF _ m').2.2.1.trans (hF _ m).2.2.1.symm).le]
   exact Set.inter_subset_inter_right _ (b3Impl p' m')
 omit l1 subIsSymm
 variable {B₂ : SubmoduleFinAttributeCandData (g + g)} {e : Fin B.D.n ⊕ Fin B.D.n ≃ Fin B₂.D.n} (q : AdelicGaloisAction.SubgroupZModCondition_2 e) [Fintype κ] {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {𝒯 finiteSet}
@@ -54,18 +54,18 @@ include q
 theorem aevalNeEval {α : Type} [Fintype α] {η : SiegelModularVarieties.Pt (g + r) → α → ℂ} (n1 : ∀ T ∈ OptimalSubvarieties.detEqUniv g r, η T ≠ 0) (s1 : ∀ T ∈ OptimalSubvarieties.detEqUniv g r,
     ∀ T' ∈ OptimalSubvarieties.detEqUniv g r, IdealIndRenameBindData (η T) (η T') → ∃ γ ∈ OptimalSubvarieties.subgroupInProof_5 g r M, T' = SiegelModularVarieties.arithmeticActionImpl γ.1 T) (hb : B.D.Base M θ finiteSet) {f : Finset (MvPolynomial (α × κ) ℂ)} (hf : ∀ P ∈ f, ∃ e, P.IsHomogeneous e) :
     ∃ (β : Type) (_ : Fintype β) (δ : ℕ), ∀ s ∈ B.X r, ∃ f₂ : β → MvPolynomial _ ℂ, (∀ k, ∃ e ≤ δ, (f₂ k).IsHomogeneous e) ∧
-      (∀ p, (∀ P ∈ f, eval (intermediateFieldIdentity η θ p) P = 0) → ∀ k, eval (intermediateFieldIdentity (artinLSeries_22 η) (AdelicGaloisAction.intermediateFieldIdentity e θ θ) (jjImpl e s p)) (f₂ k) = 0) ∧
-      ∀ z ∈ B₂.X (r + r), (∀ k, eval (intermediateFieldIdentity (artinLSeries_22 η) (AdelicGaloisAction.intermediateFieldIdentity e θ θ) z) (f₂ k) = 0) → ∃ s' ∈ B.X r, ∃ p ∈ B.X r, z = jjImpl e s' p ∧
+      (∀ p, (∀ P ∈ f, eval (intermediateFieldIdentity η θ p) P = 0) → ∀ k, eval (intermediateFieldIdentity (blockProductFamily η) (AdelicGaloisAction.intermediateFieldIdentity e θ θ) (jjImpl e s p)) (f₂ k) = 0) ∧
+      ∀ z ∈ B₂.X (r + r), (∀ k, eval (intermediateFieldIdentity (blockProductFamily η) (AdelicGaloisAction.intermediateFieldIdentity e θ θ) z) (f₂ k) = 0) → ∃ s' ∈ B.X r, ∃ p ∈ B.X r, z = jjImpl e s' p ∧
         (∃ γ : SiegelModularVarieties.submoduleAddSubmonoid (g + r) × memPts B.D.n, valuationStrictBound γ.1 γ.2 s = s') ∧ ∀ P ∈ f, eval (intermediateFieldIdentity η θ p) P = 0 := by
   choose d hd using fun P : f => hf P P.2
   obtain ⟨δ, hδ⟩ := Finite.exists_le d
-  obtain ⟨ι, e1⟩ : ∃ ι : α × κ → α × κ → _, ∀ (s p : B.P r) i j, intermediateFieldIdentity (artinLSeries_22 η) (AdelicGaloisAction.intermediateFieldIdentity e θ θ) (jjImpl e s p) (ι i j) =
+  obtain ⟨ι, e1⟩ : ∃ ι : α × κ → α × κ → _, ∀ (s p : B.P r) i j, intermediateFieldIdentity (blockProductFamily η) (AdelicGaloisAction.intermediateFieldIdentity e θ θ) (jjImpl e s p) (ι i j) =
       intermediateFieldIdentity η θ s i * intermediateFieldIdentity η θ p j := ⟨fun i j => (some (i.1, j.1), i.2, j.2), fun s p i j => by
-    simp only [intermediateFieldIdentity, jjImpl, artinLSeries_22, sIdentity_50, tIdentity_15, AdelicGaloisAction.intermediateFieldIdentity, inlIdentity_8, inrIdentity_3, Option.elim]
+    simp only [intermediateFieldIdentity, jjImpl, blockProductFamily, sIdentity_50, tIdentity_15, AdelicGaloisAction.intermediateFieldIdentity, inlIdentity_8, inrIdentity_3, Option.elim]
     ring⟩
-  have e2 : ∀ (s p : B.P r) i (P : f), eval (intermediateFieldIdentity (artinLSeries_22 η) (AdelicGaloisAction.intermediateFieldIdentity e θ θ) (jjImpl e s p)) (rename (ι i) P.1) =
+  have e2 : ∀ (s p : B.P r) i (P : f), eval (intermediateFieldIdentity (blockProductFamily η) (AdelicGaloisAction.intermediateFieldIdentity e θ θ) (jjImpl e s p)) (rename (ι i) P.1) =
       intermediateFieldIdentity η θ s i ^ d P * eval (intermediateFieldIdentity η θ p) P.1 := fun s p i P => by
-    rw [eval_rename, show intermediateFieldIdentity (artinLSeries_22 η) (AdelicGaloisAction.intermediateFieldIdentity e θ θ) (jjImpl e s p) ∘ ι i = intermediateFieldIdentity η θ s i • intermediateFieldIdentity η θ p from funext (e1 s p i), mvPolynomialIdentity_2 (hd P)]
+    rw [eval_rename, show intermediateFieldIdentity (blockProductFamily η) (AdelicGaloisAction.intermediateFieldIdentity e θ θ) (jjImpl e s p) ∘ ι i = intermediateFieldIdentity η θ s i • intermediateFieldIdentity η θ p from funext (e1 s p i), mvPolynomialIdentity_2 (hd P)]
   have n0 : ∀ p ∈ B.X r, ∃ i, intermediateFieldIdentity η θ p i ≠ 0 := fun p h =>
     let ⟨i, u⟩ := Function.ne_iff.1 (n1 _ h.1); let ⟨j, v⟩ := Function.ne_iff.1 (hb.model.ne _ h.2); ⟨(i, j), mul_ne_zero u v⟩
   refine ⟨(κ × κ) ⊕ ((α × κ) × f) ⊕ (α × κ) × (α × κ) × α × κ, inferInstance, δ + 1, fun s hs => ⟨Sum.elim (fun j => X (none, j)) (Sum.elim
@@ -75,7 +75,7 @@ theorem aevalNeEval {α : Type} [Fintype α] {η : SiegelModularVarieties.Pt (g 
     exacts [⟨1, le_add_self, isHomogeneous_X _ _⟩, ⟨_, (hδ i.2).trans le_self_add, (hd i.2).rename_isHomogeneous⟩,
       ⟨1, le_add_self, (isHomogeneous_C_mul_X _ _).sub (isHomogeneous_C_mul_X _ _)⟩]
   · rintro (j | i | i) <;> simp only [Sum.elim_inl, Sum.elim_inr, map_sub, map_mul, eval_C, eval_X, e1]
-    · simp only [intermediateFieldIdentity, artinLSeries_22, jjImpl, sIdentity_50, tIdentity_15, Option.elim, if_true, zero_mul]
+    · simp only [intermediateFieldIdentity, blockProductFamily, jjImpl, sIdentity_50, tIdentity_15, Option.elim, if_true, zero_mul]
     · rw [e2, m _ i.2.2, mul_zero]
     · ring
   rintro ⟨T, y⟩ w u
@@ -84,7 +84,7 @@ theorem aevalNeEval {α : Type} [Fintype α] {η : SiegelModularVarieties.Pt (g 
   obtain ⟨T, T', rfl⟩ : ∃ s p, T = boundedDegreeMembership s p := ⟨_, _, by_contra fun v => by
     obtain ⟨⟨i, gLePow⟩, j, isDedekindDomainHeightOneSpectrum⟩ := And.intro (Function.ne_iff.1 (hb.model.ne _ v2)) (Function.ne_iff.1 (hb.model.ne _ v3))
     have := u (.inl (i, j))
-    rw [Sum.elim_inl, eval_X, intermediateFieldIdentity, artinLSeries_22, Option.elim, if_neg v, one_mul] at this
+    rw [Sum.elim_inl, eval_X, intermediateFieldIdentity, blockProductFamily, Option.elim, if_neg v, one_mul] at this
     simp only [AdelicGaloisAction.intermediateFieldIdentity, inlIdentity_8, inrIdentity_3] at this
     exact mul_ne_zero gLePow isDedekindDomainHeightOneSpectrum this⟩
   obtain ⟨hCardEqCardFin, hAlgebraMapIdentity_21⟩ := ((a.l.lieCondition g r g r).1 _ _).1.1 w.1
@@ -132,7 +132,7 @@ theorem existsBall_2 {z : ℂ → B₂.P (r + r)} (u : MetricBallCondition z) {s
     fun n v j => (v (φ' ∘ j)).imp fun P o => ⟨o.1, fun t m => (congrArg (eval · P) (funext fun i => (k t m (j i)).2)).trans (o.2 t m)⟩⟩
 include l1 subIsSymm
 theorem twoOffGt (y₀ : SubgroupZModSpanIdentityDerivation) (two : MeasurableSpaceMeasureCondition) (submoduleInProof_8 : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒯) (hb : B.D.Base M θ finiteSet) (h : ∀ (β : Type) [Fintype β] δ ε, 0 < ε →
-      MvPolynomialTotalDegreeCondition (intermediateFieldIdentity (artinLSeries_22 (OptimalSubvarieties.co M)) (AdelicGaloisAction.intermediateFieldIdentity e θ θ)) β δ ε {z | ∃ s p : B.P r, mvPowerSeries PP c s ∧ mvPowerSeries PP c p ∧ z = jjImpl e s p}) :
+      MvPolynomialTotalDegreeCondition (intermediateFieldIdentity (blockProductFamily (OptimalSubvarieties.co M)) (AdelicGaloisAction.intermediateFieldIdentity e θ θ)) β δ ε {z | ∃ s p : B.P r, mvPowerSeries PP c s ∧ mvPowerSeries PP c p ∧ z = jjImpl e s p}) :
     PosLinMonLinData (intermediateFieldIdentity (OptimalSubvarieties.co M) θ) 𝔲 PP c fun (s : {s : B.P r // mvPowerSeries PP c s}) => SubmoduleSubmoduleLieCondition_3 e 𝔲 s.1 := fun f ε hf hε => by
   classical
   obtain ⟨E₂, e₂, q₂⟩ := y₀.pd B.E B.E
@@ -157,7 +157,7 @@ theorem twoOffGt (y₀ : SubgroupZModSpanIdentityDerivation) (two : MeasurableSp
   obtain ⟨⟨k₂, k1Impl, k2Impl, -⟩, k₃, k3, k4, k5⟩ := And.intro (mapDomainEqDegree s hs.zModIff k _ v) (mapDomainEqDegree s hs.zModIff _ _ v3)
   obtain ⟨v1, v2⟩ := submoduleSubmoduleIdentity_4 a k1Impl n2Impl
   refine tendstoBound_5 (powBoundInProof_2 _ (wittVector k₂ k1Impl fun t o => k2Impl.ge ⟨_, w t o, (x2Impl t o).1.symm⟩)) (Nat.add_le_add_left ((minpolyIdentityBound_4 l1 v1 k3 ?_).trans k5.le) 1)
-  rw [v2, k2Impl, k4, gLePow, ← statement_eq_proof_type a l1 subIsSymm (hF _ m').1.zModIff (b3Impl p' m' _ (hF _ m).1.zModIff ad) ((hF _ m').2.2.1.trans (hF _ m).2.2.1.symm).le]
+  rw [v2, k2Impl, k4, gLePow, ← slice_eq_of_mem_of_dim_le a l1 subIsSymm (hF _ m').1.zModIff (b3Impl p' m' _ (hF _ m).1.zModIff ad) ((hF _ m').2.2.1.trans (hF _ m).2.2.1.symm).le]
   rintro _ ⟨⟨o, oneMemPow, rfl⟩, powBoundInProof⟩
   exact ⟨o, ⟨oneMemPow, b3Impl p' m' o ((((l1 g r B).2 _ _).2 v).2.1 oneMemPow) ((toNNRealSubmodule _).1 powBoundInProof)⟩, rfl⟩
 end MixedShimura.J

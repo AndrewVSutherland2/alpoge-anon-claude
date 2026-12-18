@@ -14,7 +14,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem toExtSqrt (w : QuantitativeImpl.PairMemDomUpperData L) {Γ : Type} {Y : MixedSampleSpace → Γ} (hY : Loc Y) {T : ℝ} (hT : 10 ^ 8 ≤ T)
+theorem toExtSqrt (w : GaloisPrimeEstimates.PairMemDomUpperData L) {Γ : Type} {Y : MixedSampleSpace → Γ} (hY : Loc Y) {T : ℝ} (hT : 10 ^ 8 ≤ T)
     (hH : ArithmeticProofFramework.ResidueGeometry.H Y ≤ T ^ (1 / 4 : ℝ)) : subringPadicAlgCl w.toExt (Real.sqrt T) (T ^ 3)⁻¹ (entropyFiltration w.W Y) := by
   have hT0Impl : 0 < T := lt_of_lt_of_le (by norm_num) hT
   let a : ℝ≥0 := ⟨Real.sqrt T, Real.sqrt_nonneg T⟩

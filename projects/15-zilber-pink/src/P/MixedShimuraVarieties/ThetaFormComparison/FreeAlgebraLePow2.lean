@@ -7,16 +7,16 @@ open Matrix Complex PureShimura PureShimura.L MixedShimura.S MvPolynomial
 open MixedShimura hiding toLexInProof
 open SiegelModularVarieties (Pt toLexInProof idealMvPowerSeries_2 pNeEval spanBound MatrixZModCondition univFilter_2)
 open OptimalSubvarieties (co detEqUniv ssImpl rankLeMinpoly elimAddCases Ox)
-open SiegelOptimalBounds (E Le ContainsSpecialLinearImpl polynomialIdentity_2 integralBoundEqMin cardLeMinpoly)
+open SiegelOptimalBounds (E Le IsLarge polynomialIdentity_2 integralBoundEqMin cardLeMinpoly)
 open PureShimuraBounds.B
 variable {g M R : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))}
 
-theorem freeAlgebraLePow (lv : F.CanonicalHeightsImpl) (go : MixedSiegelBounds.SubringSubCondition_2) (comapIffValuation : SubmonoidEndCardConditionCondition) (sp : ValuationConditionLieCondition) (mulIdentity_28 : SubmonoidEndIntermediateField_3) (mu : CardFactorialCondition) : ValuationConditionSubCondition := by
+theorem freeAlgebraLePow (lv : F.MemCongruenceSubgroupIff) (go : MixedSiegelBounds.SubringSubCondition_2) (comapIffValuation : SubmonoidEndCardConditionCondition) (sp : ValuationConditionLieCondition) (mulIdentity_28 : SubmonoidEndIntermediateField_3) (mu : CardFactorialCondition) : ValuationConditionSubCondition := by
   intro n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R starIdentity_2 cs natDegreeEqQ q0 matrixInProof_82 bal valueEqZero_22
   have G := (go g' M (valueEqZero_22.mono (by norm_num) le_add_self)).good
   have l := G.maxIdentity
   obtain ⟨hAckBound, smImpl, -⟩ : PureShimuraBounds.mvPowerSeries_3 B.D R := starIdentity_2.2.2.1.1
-  replace hAckBound : ContainsSpecialLinearImpl R := hAckBound
+  replace hAckBound : IsLarge R := hAckBound
   obtain ⟨R', h⟩ := exists_nat_ge ‖B.D.y₀‖
   have finrankEqProd : CondSuccCondition B.D (R + R') := ⟨hAckBound.mono le_self_add, ⟨smImpl.1.trans le_self_add, fun i j k => (smImpl.2 i j k).trans (Int.ofNat_le.2 le_self_add)⟩,
     _, mem_connectedComponentIn B.D.mem, fun i => (norm_le_pi_norm _ i).trans (h.trans (Nat.cast_le.2 le_add_self))⟩

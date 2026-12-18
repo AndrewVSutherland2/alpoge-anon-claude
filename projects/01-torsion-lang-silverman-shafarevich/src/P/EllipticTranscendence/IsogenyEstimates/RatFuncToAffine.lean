@@ -1,5 +1,5 @@
 import Mathlib
-import P.EllipticTranscendence.IsogenyEstimates.AffineHeight
+import P.EllipticTranscendence.IsogenyEstimates.AbsoluteLogHeight
 import P.EllipticTranscendence.IsogenyEstimates.RatFuncDenom
 
 set_option autoImplicit false
@@ -121,12 +121,12 @@ def NumberFieldAddSubgroupCondition_3 : Prop :=
   ∀ (F : Type) [Field F] [NumberField F] [DecidableEq F] (l : F), l ≠ 0 → l ≠ 1 →
     ∀ (C : AddSubgroup (weierstrassCurveSubmodule l).toAffine.Point) [Finite C],
       Height.logHeight (submoduleInProof_283 l C) / (Module.finrank ℚ F : ℝ) ≤
-        5 * affineHeightImpl l + 25 * Real.log (6 * (valuationIdentity l C : ℝ))
+        5 * absoluteLogHeight l + 25 * Real.log (6 * (valuationIdentity l C : ℝ))
 
 def NumberFieldAddSubgroupCondition_2 : Prop :=
   ∀ (F : Type) [Field F] [NumberField F] [DecidableEq F] (l : F) (hl : l ≠ 0), l ≠ 1 →
     ∀ (C : AddSubgroup (weierstrassCurveSubmodule l).toAffine.Point) [Finite C], toAffinePoint_6 l hl ∉ C →
-      affineHeightImpl (gam l C) ≤ 2 * affineHeightImpl l + 20 * Real.log (2 * (valuationIdentity l C : ℝ))
+      absoluteLogHeight (gam l C) ≤ 2 * absoluteLogHeight l + 20 * Real.log (2 * (valuationIdentity l C : ℝ))
 
 end
 

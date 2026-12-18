@@ -4,7 +4,7 @@ import P.PointedCurveHeights.CurvesDiscsAndForms.PosExistsNatOneDivLt2
 open NumberField Height Module Arithmetic.V.EffectiveForm
 
 namespace Arithmetic.MilnorWood.PlaneCurves
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem logHeightNonnegSupport {δ r r' : ℕ} {ε ε' B B' : ℝ} (h : NumberFieldFinrankCondition_68 δ r ε B) (hr : r' ≤ r) (hε : ε ≤ ε')
     (hB : B ≤ B') : NumberFieldFinrankCondition_68 δ r' ε' B' := by

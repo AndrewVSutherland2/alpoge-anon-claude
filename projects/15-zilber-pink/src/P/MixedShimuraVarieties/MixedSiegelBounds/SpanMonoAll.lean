@@ -13,13 +13,13 @@ theorem prodLeDegree {g r N N' : ℕ} {𝔥 : Lie (g + r)} (h : TotalDegreeCondi
   let ⟨γ, a, b⟩ := h
   ⟨γ, a, b.trans (Submodule.span_mono fun _ ⟨a, B, b, c⟩ => ⟨a, B, fun i j => (b i j).trans (Nat.cast_le.2 l), c⟩)⟩
 
-def SubringCharZeroCondition_3 : Prop := ∀ g M, subringInProof 9 g M → ContainsSpecialLinearImpl M ∧ subringInProof 7 g M ∧ ∀ r 𝔲 (D : distLeAdd g r M 𝔲),
+def SubringCharZeroCondition_3 : Prop := ∀ g M, subringInProof 9 g M → IsLarge M ∧ subringInProof 7 g M ∧ ∀ r 𝔲 (D : distLeAdd g r M 𝔲),
   F.Spec (detEqUniv g r) D.θ D.subMembershipSubalgebra D.aevalIdentity_2 D.EncArrTopEncData (mvPolynomialInProof_7 M) ∧ ∀ R, repEqTop g r M R → D.EncArrTopEncData (detEqUniv g r) (E 9 R)
 
 theorem containsSpecialLinearMono (memSupportIffCoeffSum : LieSubmoduleSubmoduleCondition_2) (mvPolynomialEqAeval_2 : SubringCharZeroCondition_3) (pt : SubringConditionAevalIdentity) (dg : SubringConditionNcardCondition) (all : ModelSpecCondition_3) : SubringConditionCondition := by
   intro g M lv r 𝔲 D R finiteTypeEqSpec
   obtain ⟨bM, powerSeriesCardLe, s⟩ := mvPolynomialEqAeval_2 g M lv
-  have hAckBound : ContainsSpecialLinearImpl R := (bM.E 95).mono finiteTypeEqSpec.1.1
+  have hAckBound : IsLarge R := (bM.E 95).mono finiteTypeEqSpec.1.1
   have finsuppAntidiagIffDegree : ∀ S N N', N ≤ N' → D.EncArrTopEncData S N → D.EncArrTopEncData S N' := fun S N N' l ⟨𝔥, T, a, b, c⟩ => ⟨𝔥, T, a, prodLeDegree b l, c⟩
   have p := pt g M lv r 𝔲 D _ (finiteTypeEqSpec.mono (rBound 1 R))
   beta_reduce at p

@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.FreeAlgebraN
 import P.PureShimuraVarieties.SymplecticEmbeddings.SubSubmoduleCondition
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl
+namespace PureShimura.MatrixLieAlgebras
 open Matrix
 
 section
@@ -354,4 +354,4 @@ theorem integralBound_14 : SubSubmoduleCondition_4 := by
 
 theorem integralBound_24 (hz : IntegralBoundSubmoduleCondition) (he : IntegralBoundCondition) : CastGtCardCondition := nMap hz he integralBound_14
 
-end PureShimura.BinaryPolynomialImpl
+end PureShimura.MatrixLieAlgebras

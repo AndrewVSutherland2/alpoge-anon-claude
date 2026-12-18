@@ -40,14 +40,14 @@ theorem neIffEval_2 {B κ μ : Type} {Y : Set B} {θ : B → κ → ℂ} {Θ : B
       ⟨fun i => ?_, fun n => (c y v).2 (right_ne_zero_of_mul ((k y v t).symm.trans_ne n))⟩⟩
   rw [k y v, k y v, mul_left_comm, (c y v).1 i, mul_left_comm]
 variable {R r l : ℕ} {ζ : ℂ}
-theorem matrixAlgebraMap_5 {σ : Type} {P : MvPolynomial σ ℤ} (B : ContainsSpecialLinearImpl R) (h : TotalDegreeCondition R P) : matrixInProof_9 R (map (algebraMap ℤ ℂ) P) :=
+theorem matrixAlgebraMap_5 {σ : Type} {P : MvPolynomial σ ℤ} (B : IsLarge R) (h : TotalDegreeCondition R P) : matrixInProof_9 R (map (algebraMap ℤ ℂ) P) :=
   ⟨(Finset.sup_mono (support_map_subset _ _)).trans h.1, fun m => coeff_map (algebraMap ℤ ℂ) P m ▸ AckLeAckLtAckRightTheory.subringInProof_14 (h.2 m) (le_trans (by omega) B)⟩
-theorem valuationSubringCardGt (B : ContainsSpecialLinearImpl R) {P : MvPolynomial Unit ℤ} (o : P ≠ 0) (h : TotalDegreeCondition R P) (e : aeval (fun _ => ζ) P = 0) : IsAlgebraicSubringCondition (A 2 R) ζ := by
+theorem valuationSubringCardGt (B : IsLarge R) {P : MvPolynomial Unit ℤ} (o : P ≠ 0) (h : TotalDegreeCondition R P) (e : aeval (fun _ => ζ) P = 0) : IsAlgebraicSubringCondition (A 2 R) ζ := by
   have := valuationSubringInProof.aevalEqEval (s := cardGt B) (matrixAlgebraMap_5 B h) (Unit × ℂ) (fun a _ => a.2) _
   refine ForAllDataInProof.algebraicIndependentAlgebraic_2.1 Unit ℂ _ (ValInvImpTheory.factorialBound (j := 1) B) (containsSpecialLinearIntermediate B _) (containsSpecialLinearIntermediate B _) () ζ (·.elim)
     (polynomialNotForall (K.P.mono this.h (cardGtMvPolynomial B _ (by decide))) ((eval_map _ _ _).trans e) (not_forall.1 fun k => o ?_)) ()
   exact map_injective (algebraMap ℤ ℂ) Int.cast_injective ((MvPolynomial.funext fun x => (k (x ())).trans (map_zero _).symm).trans (map_zero _).symm)
-theorem supportEqUpdate (B : ContainsSpecialLinearImpl R) (c : r ≤ R) (c' : l ≤ R) (z : IsAlgebraicSubringCondition R ζ) {𝓔 𝓧 : Set (MvPolynomial (Option (Fin r)) ℤ)} (h : ∀ P ∈ 𝓔 ∪ 𝓧, TotalDegreeCondition R P) :
+theorem supportEqUpdate (B : IsLarge R) (c : r ≤ R) (c' : l ≤ R) (z : IsAlgebraicSubringCondition R ζ) {𝓔 𝓧 : Set (MvPolynomial (Option (Fin r)) ℤ)} (h : ∀ P ∈ 𝓔 ∪ 𝓧, TotalDegreeCondition R P) :
     ElimCardValuationSubringCondition (A 1 R) fun u : Fin r × Fin r → ℂ => ∃ (v : Option (Fin r) → ℂ) (s : ℂ), v none = ζ ∧
       ((∀ P : 𝓔, eval v (map (algebraMap ℤ ℂ) P.1) = 0) ∧ ∃ P : 𝓧, eval v (map (algebraMap ℤ ℂ) P.1) ≠ 0) ∧
         s ≠ 0 ∧ ∀ m, u m = s * (v (some m.1) * v (some m.2) ^ l) := by
@@ -58,7 +58,7 @@ theorem supportEqUpdate (B : ContainsSpecialLinearImpl R) (c : r ≤ R) (c' : l 
   have := fun P : 𝓧 => valuationSubringInProof.aevalEqEval (s := cardGt B) (matrixAlgebraMap_5 B (h P.1 (.inr P.2)))
   exact addSubmonoidImp B
 
-theorem fderivIdentity (lv : PureShimura.F.CanonicalHeightsImpl) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) : IdealValuationSubringCondition := by
+theorem fderivIdentity (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) : IdealValuationSubringCondition := by
   rintro D M k₀ n θ r θ' R ζ M0 - ⟨⟨𝒯, b, one⟩, mvPolynomialInProof, isHomogeneousIdentity, -, full⟩ B hLe_87 minpolyIdentity
   classical
   have le : D.subMembership M ≤ D.subMembership 1 := fun _ u => mvPolynomialInProof_2.subMembershipMembership lv (mvPolynomialInProof_2.subgroupEquiv_2 lv u)

@@ -71,7 +71,7 @@ namespace PureShimura.InvariantKernel.J
 open AutomorphicForms (adjoinEqA BasisAevalIdentityCondition IsCompactIsOpenCondition)
 open AutomorphicForms.P (subalgebraInProof_6 arithmeticActionMembership arithmeticActionEqEval arithmeticActionIdentity logBound_2 castGtEqOne)
 
-theorem _root_.PureShimuraBounds.SepSmulRightInjectiveTheory.ContinuousAtSndContinuousAtFstTheory.submoduleSubring (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (fr : Lie.MatrixIsHomogeneousCondition) (lv : F.CanonicalHeightsImpl) (cn : BasisAevalIdentityCondition)
+theorem _root_.PureShimuraBounds.SepSmulRightInjectiveTheory.ContinuousAtSndContinuousAtFstTheory.submoduleSubring (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (fr : Lie.MatrixIsHomogeneousCondition) (lv : F.MemCongruenceSubgroupIff) (cn : BasisAevalIdentityCondition)
     (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (finsuppAntidiagIffDegree : MonodromyFramework.CharZeroCardCondition) (matrixInProof_30 : IsCompactIsOpenCondition) (comapIffValuation : AutomorphicForms.IntermediateFieldAdjoinCondition.SubMembershipArithmeticAction) (subIsSymm : MatrixSubmoduleCondition_2) (wz : AdelicGaloisAction.MinpolyIdentityPderivDivisibility) (he : IsOpenConvexCondition_3) (boundedDegreePolynomial : SubringBaseCondition) (dg : IsOpenConvexCondition_4) :
     PureShimuraBounds.SepSmulRightInjectiveTheory.SubMembershipContainsSpecialLinear := by
   intro D M k r s 𝒯 p d _ wt Γ le b w hb hn hr hk hw y hy

@@ -6,7 +6,7 @@ namespace SiegelModularVarieties.SequenceOfBlowupsCondition
 open Matrix Complex Filter Topology Metric
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
-def constantZeroImpl : Prop := ∀ (κ : Type) [Fintype κ] (y : ℂ → κ → ℂ) (A : ℂ → κ → κ → ℂ) (t0 : ℂ),
+def LinearODEUniqueness : Prop := ∀ (κ : Type) [Fintype κ] (y : ℂ → κ → ℂ) (A : ℂ → κ → κ → ℂ) (t0 : ℂ),
   (∀ k, AnalyticAt ℂ (fun t => y t k) t0) → (∀ k l, AnalyticAt ℂ (fun t => A t k l) t0) →
     (∀ᶠ t in 𝓝 t0, ∀ k, deriv (fun s => y s k) t = ∑ l, A t k l * y t l) → y t0 = 0 → ∀ᶠ t in 𝓝 t0, y t = 0
 def MvPowerSeriesCondition_2 : Prop := ∀ (d n : Type) [Fintype d] [DecidableEq d] [Fintype n] [DecidableEq n]
@@ -29,7 +29,7 @@ def MvPowerSeriesCondition_4 : Prop := ∀ (d n : Type) [Fintype d] [DecidableEq
     (∀ᶠ u in 𝓝 primrecGtUnpair, ∑ i, deriv (fun t => a t i) u • ω i (a u) = 0 ∧ ∀ j, ∑ i, deriv (fun t => a t i) u •
       (matrixInProof_35 ℂ (ω j) (a u) (Pi.single i 1) - matrixInProof_35 ℂ (ω i) (a u) (Pi.single j 1)) = 0) →
     ∀ᶠ u in 𝓝 primrecGtUnpair, ∀ j, ω j (a u) ∈ Submodule.span ℂ (Set.range fun i => ω i (a primrecGtUnpair))
-def ConstantZeroMatrixCondition : Prop := constantZeroImpl → MvPowerSeriesCondition_4
+def ConstantZeroMatrixCondition : Prop := LinearODEUniqueness → MvPowerSeriesCondition_4
 def B1Impl : Prop := ∀ (d n : Type) [Fintype d] [DecidableEq d] [Fintype n] [DecidableEq n]
   (c : (d → ℂ) → Matrix n n ℂ) (a : ℂ → d → ℂ) (Δ : Set ℂ) (D : Set (d → ℂ)), IsOpenConvConvexAnalyticOnNhdData a Δ D → AnalyticOnNhdMatrixCondition ℂ c D →
     (∀ w ∈ D, (c w).det ≠ 0) → (∀ u ∈ Δ, c (a u) = 1) → (∀ i p q, MvPolynomialEvalCondition_11 D fun w => subringIdentity c i w p q) →
@@ -41,7 +41,7 @@ def B2Impl : Prop := ∀ (d n : Type) [Fintype d] [DecidableEq d] [Fintype n] [D
   (c : (d → ℂ) → Matrix n n ℂ) (D : Set (d → ℂ)) (𝔥 : Submodule ℂ (Matrix n n ℂ)), IsOpen D → Convex ℝ D →
     AnalyticOnNhdMatrixCondition ℂ c D → (∀ w ∈ D, (c w).det ≠ 0) → (∀ w ∈ D, ∀ j, subringIdentity c j w ∈ 𝔥) →
     (∃ w1Impl ∈ D, c w1Impl = 1) → ∀ w ∈ D, c w ∈ matrixInProof_38 𝔥
-def ConstantZeroIdealIdentityCondition : Prop := U1Impl → U2Impl → constantZeroImpl → MvPowerSeriesCondition_2 → B2Impl
+def ConstantZeroIdealIdentityCondition : Prop := U1Impl → U2Impl → LinearODEUniqueness → MvPowerSeriesCondition_2 → B2Impl
 def MvPowerSeriesToRealCondition : Prop := ∀ (g : ℕ) (d : Type) [Fintype d] (idealIdentity : (d → ℂ) → matrixSymplecticGroup g ℂ) (σ : (d → ℂ) → submoduleInProof_9 g) (w z : d → ℂ),
   AnalyticOnNhdMatrixCondition ℂ idealIdentity {w} → AnalyticAt ℂ σ w → (∀ᶠ y in 𝓝 w, (idealIdentity y).toBlocks₁₂ = sym (σ y) * (idealIdentity y).toBlocks₂₂) →
     (idealIdentity w).det ≠ 0 → fderiv ℂ σ w z = 0 → ev (sym (σ w)) (matrixInProof_35 ℂ idealIdentity w z * (idealIdentity w)⁻¹) = 0
@@ -87,7 +87,7 @@ def AnalyticAtCondition_8 : Prop := LieSubalgebraSubmoduleCondition → Submodul
 theorem powBoundInProof_417 (mon : SubmoduleCondition_7) (u1 : U1Impl) (primrecGtUnpair : SymCondition_2) (j1Impl : LamAlgebraicNumbersCondition) (j2Impl : NumberFieldIsCMCondition) (exactsSubmoduleIdentity : IdealConditionIsOpenCondition) (hValuationSubringGtPowerSeries : submoduleMatrixIdealCondition_2) (c0 : addSubgroupToAffine) (coreInProof_23 : AnalyticAtInjectiveCondition)
     (coreInProof_58 : MvPolynomialEvalCondition_15) (coreInProof_50 : MvPolynomialEvalCondition_12) (coreInProof_20 : ZeroLocusCondition) (c1 : MvPolynomialSubgroupCondition_21) (coreInProof_11 : MvPolynomialSubgroupCondition_7) (coreInProof_9 : MvPolynomialSubgroupCondition_14) (coreInProof_8 : SubgroupLieSubalgebraCondition) (coreInProof_16 : LieSubalgebraSubmoduleCondition)
     (a3 : BallEncardCondition) (coreInProof_41 : TopologicalSpaceSubmoduleCondition) (coreInProof_44 : SubmoduleSingleIdentityCondition) (n0 : inlInr_2) (n1 : submoduleMatrix) (coreInProof_15 : NormedAddCommGroupNormedSpace_15) (coreInProof_18 : InlInrElimCondition) (elimCondition : ElimCondition_3)
-    (coreInProof_13 : PolynomialMvPolynomialCondition_4) (powBoundInProof_3 : InlInrSubmoduleCondition) (addLePow : SubmoduleMatrixSubmoduleCondition) (coreInProof_25 : SubmoduleMatrixSubmoduleCondition_2) (coreInProof_28 : SubmoduleSubmonoidMatrixCondition_8) (coreInProof_31 : InlInrSubmoduleMatrixCondition) (coreInProof_4 : InlInrIdealIdentityCondition) (b0Impl : constantZeroImpl)
+    (coreInProof_13 : PolynomialMvPolynomialCondition_4) (powBoundInProof_3 : InlInrSubmoduleCondition) (addLePow : SubmoduleMatrixSubmoduleCondition) (coreInProof_25 : SubmoduleMatrixSubmoduleCondition_2) (coreInProof_28 : SubmoduleSubmonoidMatrixCondition_8) (coreInProof_31 : InlInrSubmoduleMatrixCondition) (coreInProof_4 : InlInrIdealIdentityCondition) (b0Impl : LinearODEUniqueness)
     (matrixCondition_18 : MatrixCondition_31) (coreInProof_52 : InlInrSubmoduleMatrixCondition_3) (coreInProof_57 : ConstantZeroMatrixCondition) (b1Impl : InlInrSubmoduleMatrixCondition_2) (b2Impl : ConstantZeroIdealIdentityCondition) (coreInProof_19 : SubmoduleInrCondition) (coreInProof_26 : MvPowerSeriesElimCondition)
     (t1 : SubmoduleSubmonoidMatrixCondition_6) (t2 : T2Impl) (t3Impl : submoduleMatrix_58) (core : SubmoduleSizeNumberFieldCondition) (univPiFinset : submoduleMatrix_73) (powBoundInProof_184 : AnalyticAtCondition_8) : SubmoduleSubmonoidMatrixCondition_9 :=
   have hAnalyticAt := hValuationSubringGtPowerSeries u1 j1Impl j2Impl

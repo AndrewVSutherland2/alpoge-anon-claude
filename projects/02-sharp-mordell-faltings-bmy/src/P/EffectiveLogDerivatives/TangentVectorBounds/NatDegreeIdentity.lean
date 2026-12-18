@@ -31,7 +31,7 @@ include hom hV hrel
 
 theorem powIdentity_630 (a b : ι) (ha : D.y a ≠ 0) (hb : D.y b ≠ 0) :
     V (D.evalEqZero a b ha hb) = (D.v V a * D.y b - D.y a * D.v V b) / D.y b ^ 2 := by
-  have h := D.tangentImpl hom V hV hrel (D.evalEqZero a b ha hb)
+  have h := D.tangent_coord_eq_quotient_rule hom V hV hrel (D.evalEqZero a b ha hb)
   rw [show (D.evalEqZero a b ha hb).1 = .inl (a, b) from rfl, show D.ackBound (.inl (a, b)) = X a from rfl,
     show D.den (.inl (a, b)) = X b from rfl, mvPolynomialIdentity_109, mvPolynomialIdentity_109, aeval_X, aeval_X] at h
   exact h
@@ -39,7 +39,7 @@ theorem powIdentity_630 (a b : ι) (ha : D.y a ≠ 0) (hb : D.y b ≠ 0) :
 theorem aevalIdentity_630 (j : κ) (k : μ) (b : ι) (hk : aeval D.y (D.p j k) ≠ 0) (hb : D.y b ≠ 0) :
     V (D.natDegreeIdentity j k b hk hb) / D.x (D.natDegreeIdentity j k b hk hb) =
       differentiableOnGtFderiv D.y (D.v V) (D.p j k) / aeval D.y (D.p j k) - D.e j * D.v V b / D.y b := by
-  have h := D.tangentImpl hom V hV hrel (D.natDegreeIdentity j k b hk hb)
+  have h := D.tangent_coord_eq_quotient_rule hom V hV hrel (D.natDegreeIdentity j k b hk hb)
   rw [show (D.natDegreeIdentity j k b hk hb).1 = .inr (.inl ((j, k), b)) from rfl,
     show D.ackBound (.inr (.inl ((j, k), b))) = D.p j k from rfl,
     show D.den (.inr (.inl ((j, k), b))) = X b ^ D.e j from rfl, map_pow, aeval_X] at h

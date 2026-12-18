@@ -61,7 +61,7 @@ theorem elimBoundMembership_2 (m : f ∈ E.castGtDet) (b : x ∈ D.X) : (fun x' 
       (matrixEqFinitePlace h c b b').trans_eq (by rw [mul_pow]; ring)⟩
   rintro _ ⟨x', b', rfl⟩
   exact ⟨elimBound_2 e x x', (elimBoundIff h x x').2 ⟨b, b'⟩, elimBoundIdentity_12 h ch b b'⟩
-variable (lv : F.CanonicalHeightsImpl) {M k : ℕ} (h3 : 3 ∣ M) (m : E.subringInProof_4 M k f)
+variable (lv : F.MemCongruenceSubgroupIff) {M k : ℕ} (h3 : 3 ∣ M) (m : E.subringInProof_4 M k f)
 include lv h3 m
 theorem elimBoundEqCastGt {γ δ} (g : γ ∈ D.subMembership M) (g' : δ ∈ D'.subMembership M) (b : x ∈ D.X) (b' : x' ∈ D'.X) :
     f (elimBound_2 e (arithmeticAction γ x) (arithmeticAction δ x')) = (D.castGt (idealIdentity ℂ γ) x * D'.castGt (idealIdentity ℂ δ) x') ^ k * f (elimBound_2 e x x') := by
@@ -77,7 +77,7 @@ theorem subringGtElimBound (cn : AutomorphicForms.BasisAevalIdentityCondition) (
     rwa [TorCondition.arithmeticActionEqEval, idealIdentityEqOne, AutomorphicForms.P.castGtEqOne cn b, one_mul] at this⟩
 omit h ch lv h3 m
 
-theorem baseEvalGt (ch : N.EqvSymCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.CanonicalHeightsImpl) (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2) : BaseClosedCondition := by
+theorem baseEvalGt (ch : N.EqvSymCondition) (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv : F.MemCongruenceSubgroupIff) (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2) : BaseClosedCondition := by
   intro D D' E e h M κ κ' _ _ θ 𝒯 θ' finiteSet m0 maxLeMaxRightMap B B' W
   refine ⟨fun cl => ?_, ?_⟩
   · obtain ⟨r, Θ, 𝒮, A⟩ := base E M m0 maxLeMaxRightMap

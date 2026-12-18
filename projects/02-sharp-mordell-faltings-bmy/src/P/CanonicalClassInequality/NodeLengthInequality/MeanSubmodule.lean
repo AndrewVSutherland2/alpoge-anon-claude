@@ -239,9 +239,9 @@ theorem meanSubmodule : ArithmeticCondition_226 := by
   have hAddNeNegZero := hAddIdentity_291 h12 h2
   refine ⟨detLog_5 + (-1 : ℝ) • φs + (-(1 / 3) : ℝ) • detLog_6 + ((E.k : ℝ) / 3) • maxInProof_114, hAddIdentity_291 hAddNeNegZero h3, ?_, ?_⟩
   · have I := aevalEqZero.vInProof
-    have mvPolynomialSubring : affineHeightImpl L (fun i : d => i.1.s) t y = -eNNRealLeBall φs := rfl
-    have eg : affineHeightImpl L (fun i : d => i.1.g.2) t y = -eNNRealLeBall detLog_5 := rfl
-    have el : affineHeightImpl L (fun q : E.l => q.1) t y = -eNNRealLeBall detLog_6 := rfl
+    have mvPolynomialSubring : heightAt L (fun i : d => i.1.s) t y = -eNNRealLeBall φs := rfl
+    have eg : heightAt L (fun i : d => i.1.g.2) t y = -eNNRealLeBall detLog_5 := rfl
+    have el : heightAt L (fun q : E.l => q.1) t y = -eNNRealLeBall detLog_6 := rfl
     rw [I.add _ _ hAddNeNegZero h3, I.add _ _ h12 h2, I.add _ _ hgs h1, I.smul _ _ hs, I.smul _ _ hls, I.smul _ _ hTs, hTm,
       mvPolynomialSubring, eg, el]
     ring

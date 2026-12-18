@@ -61,7 +61,7 @@ theorem submoduleIdentity_129 {a : ℕ} (ha : a ≠ 0) {w : VectorModPow p m} (h
     smul_eq_mul, mul_zero, add_zero, add_smul, smul_add, mul_smul]
   abel
 theorem aevalIdentity_59 (v : VectorModPow p m) : ModulesCondition (aevalIdentity_2 v) := Or.inl (Submodule.fg_span_singleton v)
-theorem aevalIdentitySubmoduleSubfield_2 (k : ℕ →₀ ℤ) (a : ℕ) : ConstantHAbcStatementCondition k (aevalIdentity_2 (basisVec a : VectorModPow p m)) :=
+theorem aevalIdentitySubmoduleSubfield_2 (k : ℕ →₀ ℤ) (a : ℕ) : IsHomogeneous k (aevalIdentity_2 (basisVec a : VectorModPow p m)) :=
   leAntisymmLeISupOfLe (c := k a) ((Submodule.span_singleton_le_iff_mem _ _).2 (Finsupp.single_mem_supported _ _ rfl))
 end ValuationFilterCondition
 

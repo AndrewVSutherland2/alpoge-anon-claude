@@ -119,9 +119,9 @@ theorem distLeBinEntropy_2 {δ τ : ℝ} {x : (MixedSampleSpace → Γ) → W.M.
     dist (x E) (x E') ≤
       2 * δ + 4 * ϱ * √(Real.binEntropy τ + τ * Real.log (Fintype.card Γ)) := by
   have binEntropyBound := binEntropyBound_2 ((hE.1.evalEqZero hEImpl.1).comp fun p : Γ × Γ => p.1 - p.2) 0
-  have statement_eq_proof_type : (eventProbability fun ω => ((fun p : Γ × Γ => p.1 - p.2) ∘ pairVariables E E') ω ≠ 0) =
+  have argumentInProof_159 : (eventProbability fun ω => ((fun p : Γ × Γ => p.1 - p.2) ∘ pairVariables E E') ω ≠ 0) =
       eventProbability fun ω => E ω ≠ E' ω := propextSubmoduleEq fun ω => sub_ne_zero
-  rw [statement_eq_proof_type] at binEntropyBound
+  rw [argumentInProof_159] at binEntropyBound
   have p0 := ExportDependsOnTheory.valueNonneg_6 fun ω => E ω ≠ E' ω
   have mono := Real.binEntropy_strictMonoOn.monotoneOn ⟨p0, by linarith⟩
     ⟨p0.trans hτ, by linarith⟩ hτ

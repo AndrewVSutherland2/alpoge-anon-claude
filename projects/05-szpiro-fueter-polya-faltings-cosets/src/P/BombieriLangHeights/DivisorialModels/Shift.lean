@@ -72,7 +72,7 @@ theorem sqrtBound {G G' : ℕ → ℕ} {g : ℕ} {P : Pair} {T : Fin P.n → Fin
         AlgOfSize (G' g) (P.x ∘ T) (P.matrixDet (shift t I S)) := by
   classical
   have hgood := hG.1
-  have hn : P.n ≤ g := LangCondition_3.gBound_2 hP
+  have hn : P.n ≤ g := PlaceLogJacobianBound.gBound_2 hP
   have hg : 1 ≤ g := by obtain ⟨j, -⟩ := P.proper; have := j.pos; have := hP.1; omega
   have hlift : ∀ {i x}, x ≤ G^[i] g → i ≤ 99 → x ≤ G' g := fun hx hi => hG.le hx hi
   have hupImpl : ∀ i, g ≤ G^[i] g := fun i => hgood.bLePow i g
@@ -113,7 +113,7 @@ theorem sqrtBound {G G' : ℕ → ℕ} {g : ℕ} {P : Pair} {T : Fin P.n → Fin
       hgood.mulLeMax (i := 1) (by have := hgood.valuationStrictBound_2 g; simp only [Function.iterate_one]; omega) (hupImpl 1)
     exact hlift (hgood.add_memInProof h4 (hgood.up h2 (by norm_num))) (by norm_num)
   · exact algOfSize_4 (hlift le_rfl (by norm_num)) (hjacImpl I)
-  · have h := (LangCondition_3.algOfSizeMatrixDet hgood hS (powLePowRightTwoPos_3 (hupImpl 1) hP) hD
+  · have h := (PlaceLogJacobianBound.algOfSizeMatrixDet hgood hS (powLePowRightTwoPos_3 (hupImpl 1) hP) hD
       (algOfSize_4 (hupImpl 1) hb) (hshift I S)).1
     rw [← Function.iterate_add_apply] at h
     exact algOfSize_4 (hlift le_rfl (by norm_num)) h

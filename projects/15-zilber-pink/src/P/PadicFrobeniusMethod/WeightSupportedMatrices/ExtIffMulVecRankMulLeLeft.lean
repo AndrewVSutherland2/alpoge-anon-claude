@@ -1,6 +1,6 @@
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.PowerSeriesMvPowerSeries
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.MvPolynomialPolynomial
-import P.PureShimuraVarieties.HermitianSymmetricDomains.StatementEqProofType2
+import P.PureShimuraVarieties.HermitianSymmetricDomains.IffOfSubMem
 
 set_option autoImplicit false
 noncomputable section
@@ -39,8 +39,8 @@ theorem lamIff (cbImpl : MvPolynomialValuationCondition s.H.L c) : mvPolynomialI
     simp only [noncommRing, smul_mul_assoc, mul_smul_comm, sub_mul, mul_sub, ← mul_assoc, h]
     module
   rw [← matrixIdentity_497.2.1, ← matrixIdentity_497.2.2]
-  refine ⟨fun u => ⟨ext_iff_mulVec.2 fun v => (mulVec_mulVec _ _ _).symm.trans ((u.statement_eq_proof_type matrixIdentity_497.1 cbImpl _).2 (pp cbImpl v)),
-    mulIff_30.1 (ext_iff_mulVec.2 fun v => (mulVec_mulVec _ _ _).symm.trans ((u.statement_eq_proof_type matrixIdentity_497.1 cbImpl _).1 (pp matrixIdentity_497.1 v)))⟩,
+  refine ⟨fun u => ⟨ext_iff_mulVec.2 fun v => (mulVec_mulVec _ _ _).symm.trans ((u.iff_of_sub_mem matrixIdentity_497.1 cbImpl _).2 (pp cbImpl v)),
+    mulIff_30.1 (ext_iff_mulVec.2 fun v => (mulVec_mulVec _ _ _).symm.trans ((u.iff_of_sub_mem matrixIdentity_497.1 cbImpl _).1 (pp matrixIdentity_497.1 v)))⟩,
     fun ⟨a, b⟩ => ?_⟩
   have a' := mulIff_30.1 a
   have b' := mulIff_30.2 b
@@ -57,15 +57,15 @@ theorem lamIff (cbImpl : MvPolynomialValuationCondition s.H.L c) : mvPolynomialI
     rw [dotProduct_neg]; omega, trivial⟩)
   rw [e]
   refine submoduleAddSubmonoid.add (fun i j n => ?_) fun i j n => ?_
-  · have h1 := Matrix.ext_iff.2 ((sub_mul _ _ _).trans (congrArg₂ (· - ·) SubmoduleSystem a')) i j
-    have h2 := Matrix.ext_iff.2 ((mul_sub _ _ _).trans ((congrArg₂ (· - ·) SubmoduleSystem b).trans (sub_self _))) i j
+  · have h1 := Matrix.ext_iff.2 ((sub_mul _ _ _).trans (congrArg₂ (· - ·) weightProjection_mul_self a')) i j
+    have h2 := Matrix.ext_iff.2 ((mul_sub _ _ _).trans ((congrArg₂ (· - ·) weightProjection_mul_self b).trans (sub_self _))) i j
     generalize matrixInProof_40 s.H s.μ ℂ - noncommRing_2 (homogeneousComponentEqBind s.H.L c) = X at n h1 h2
     simp only [matrixInProof_40, mul_diagonal, diagonal_mul, Matrix.zero_apply] at h1 h2
     have := w i
     rw [Set.mem_setOf, sub_dotProduct]
     split_ifs at h1 h2 <;> first | omega | simp_all
-  · have h1 := Matrix.ext_iff.2 ((mul_sub _ _ _).trans (congrArg₂ (· - ·) a SubmoduleSystem)) i j
-    have h2 := Matrix.ext_iff.2 ((sub_mul _ _ _).trans ((congrArg₂ (· - ·) b' SubmoduleSystem).trans (sub_self _))) i j
+  · have h1 := Matrix.ext_iff.2 ((mul_sub _ _ _).trans (congrArg₂ (· - ·) a weightProjection_mul_self)) i j
+    have h2 := Matrix.ext_iff.2 ((sub_mul _ _ _).trans ((congrArg₂ (· - ·) b' weightProjection_mul_self).trans (sub_self _))) i j
     generalize noncommRing (homogeneousComponentEqBind s.H.L c) - matrixInProof_40 s.H (-s.μ) ℂ = X at n h1 h2
     simp only [matrixInProof_40, mul_diagonal, diagonal_mul, Matrix.zero_apply, dotProduct_neg] at h1 h2
     have := w j
@@ -188,13 +188,13 @@ theorem mvPowerSeries_2.expOfReal (h : mvPowerSeries_2 E S) (f : mvPolynomialInP
   have c : ∀ z, q *ᵥ q' *ᵥ z = z := fun z => by rw [mulVec_mulVec, e, one_mulVec]
   rw [matrixIffMvPolynomial k, and_iff_right ⟨_, h'⟩, comapIdentityIdentity_2]
   refine ⟨fun u => ?_, fun u => ?_⟩
-  · have := congrArg (S *ᵥ ·) (a.up e ((u.statement_eq_proof_type matrixIdentity_497.1 (h'.cbImpl k) _).1 (f.intermediateFieldGt u)))
+  · have := congrArg (S *ᵥ ·) (a.up e ((u.iff_of_sub_mem matrixIdentity_497.1 (h'.cbImpl k) _).1 (f.intermediateFieldGt u)))
     simp only [← mulVec_mulVec, c, ← (h.smulMulVecSubMulVecEq _ _).1, sub_sub_sub_cancel_left] at this
     rwa [mulVec_sub q, c, mulVec_sub S, h.starIdentity_2 k, ← add_zero (S *ᵥ _), ← sub_self (comapIdentity y), ← congrArg (comapIdentity y - ·) (h.starIdentity_2 m),
       ← mvPolynomialEqF] at this
   · have := (a.fderivIdentity e).up e' ((h.ofRealIdentity_18 _ _).1.symm.trans (congrArg (E *ᵥ ·) u))
     rw [mulVec_sub, h.subtypeEqP, mulVec_sub, mulVec_mulVec _ q' q, e', one_mulVec, mulVec_mulVec] at this
     simpa only [sub_sub_sub_eq, add_sub_add_right_eq_sub, sub_add_cancel, sub_sub, add_sub_cancel] using
-      f.intermediateFieldGt ((f.statement_eq_proof_type matrixIdentity_497.1 (h.cbImpl m) _).2 ((this.statement_eq_proof_type (h'.cbImpl k) (h.cbImpl m) _).1 this))
+      f.intermediateFieldGt ((f.iff_of_sub_mem matrixIdentity_497.1 (h.cbImpl m) _).2 ((this.iff_of_sub_mem (h'.cbImpl k) (h.cbImpl m) _).1 this))
 
 end PureShimura.PowerSeriesExpansions.Q

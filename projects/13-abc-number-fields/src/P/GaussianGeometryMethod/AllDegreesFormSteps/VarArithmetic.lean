@@ -34,7 +34,7 @@ theorem varArithmetic : VarRepInlConditionLiouvilleData where
     ⟨e1, e2, i1Impl, w1Impl, mk, isHomogeneousEqSum, prodEqMul, r1, r2, sumMemSubmodule_2⟩
   cardBound := UnivFilterCondition.indepTop arithmeticElimInr arithmeticInProof_83 InlCondition.arithmeticFilter_2
   exact := ValuationSubringMvPolynomial.bGt
-  uniformMordellCountSharpEqRoot := AtomRulesTheory.filterInProof.rulesForAllData AtomRulesTheory.cardDep AtomRulesTheory.relativeInequalityAtDistCondition AtomRulesTheory.hokRelativeInequalityAt AtomRulesTheory.ruleUnfold
+  ruleTerms_spec := AtomRulesTheory.filterInProof.rulesForAllData AtomRulesTheory.cardDep AtomRulesTheory.atomDistCondition AtomRulesTheory.hokAtom AtomRulesTheory.ruleUnfold
       AtomRulesTheory.filterInProof.ruleForAllData
 
 end Arithmetic.E.RuleSystemTransfer

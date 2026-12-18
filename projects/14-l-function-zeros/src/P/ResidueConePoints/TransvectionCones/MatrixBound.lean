@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 public import P.ResidueConePoints.TransvectionCones.TransvectionCone
 public import P.ResidueConePoints.ProfileSpans.ValuePos
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistBound
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MoveMulUnionComm
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
@@ -249,7 +249,7 @@ theorem matrixBound_249 {sc : UltrafilterTendstoAtTopRepData} {q q' : σ → ℕ
       ∀ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (fun ω α => E α ω) →
         (∀ α, eventProbability (fun ω => E α ω ≠ submoduleInProof_2 _ (lieLeNorm (X α)) ω) ≤ sc.τ) →
         conePairing (w.A.reduceFiltration P (w.spanUniv_2 J X')) (entropyFiltration (w.A.res P) V) ≤
-          1 * conePairing (boxSum Finset.univ fun α => w.coneImpl P sc.n s (E α)) (entropyFiltration (w.A.res P) V) + δ := by
+          1 * conePairing (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n s (E α)) (entropyFiltration (w.A.res P) V) + δ := by
     refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt sc.ω hA hB) (by norm_num) ?_
     rintro P errInProof_14 ⟨absoluteValueInProof_13, logHeightInProof_8⟩ E squarefreeInProof_10 hOneLeMul_5
     haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
@@ -271,17 +271,17 @@ theorem matrixBound_249 {sc : UltrafilterTendstoAtTopRepData} {q q' : σ → ℕ
     have hrf : w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry V) = entropyFiltration (w.A.res P) V := resIdentity_4 P hV
     have hResIdentity_9 : radius (entropyFiltration (w.A.res P) V) = radius (entropyFiltration w.A.toGaussianGeometry V) := by
       rw [← hrf, ArithmeticGaussianGeometry.resIdentity_3]
-    have hCNotMemAdjoin : (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (G α)) =
+    have hCNotMemAdjoin : (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (G α)) =
         (w.core P).evalEqZero_2 (lNeCard (w.sys P h7) sc.n a fun ω =>
           g.map (Int.cast : ℤ → ZMod ((P : ℕ) ^ sc.n)) *ᵥ fun β => Ê β ω) := by
       rw [hG]
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7, lNeCard, ZeroFreeHalfPlane.spanIdentity_10]
-    have hcSImpl : (boxSum Finset.univ fun α => w.coneImpl P sc.n s (Ê α)) =
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7, lNeCard, ZeroFreeHalfPlane.spanIdentity_10]
+    have hcSImpl : (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n s (Ê α)) =
         (w.core P).evalEqZero_2 (lNeCard (w.sys P h7) sc.n (fun _ => s) fun ω β => Ê β ω) := by
-      simp only [PairMemDomUpperData.coneImpl, dif_pos h7, lNeCard, ZeroFreeHalfPlane.spanIdentity_10]
+      simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7, lNeCard, ZeroFreeHalfPlane.spanIdentity_10]
     have hmono := zModLeMatrix_6 (w.sys P h7) (fun α => (J α).of_applyInProof) hs hle g (hgPImpl P errInProof_14) hArtinLSeries hV
-    have hSubmoduleIdentity_8 : conePairing (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (G α)) (entropyFiltration (w.A.res P) V) ≤
-        conePairing (boxSum Finset.univ fun α => w.coneImpl P sc.n s (Ê α)) (entropyFiltration (w.A.res P) V) := by
+    have hSubmoduleIdentity_8 : conePairing (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (G α)) (entropyFiltration (w.A.res P) V) ≤
+        conePairing (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n s (Ê α)) (entropyFiltration (w.A.res P) V) := by
       rw [hCNotMemAdjoin, hcSImpl, ← (w.core P).rangeStepEq hV, ((w.core P).isometryDistEqEq_2 _ _).1, ((w.core P).isometryDistEqEq_2 _ _).1]
       exact hmono
     have L : ∀ x y : (w.A.res P).M.F, conePairing x (entropyFiltration (w.A.res P) V) ≤
@@ -289,9 +289,9 @@ theorem matrixBound_249 {sc : UltrafilterTendstoAtTopRepData} {q q' : σ → ℕ
       have h1 := matrixLeDist (entropyFiltration (w.A.res P) V) x y
       rw [RadialMetricAction.matrixIdentity (entropyFiltration (w.A.res P) V), RadialMetricAction.matrixIdentity (entropyFiltration (w.A.res P) V)] at h1
       exact sub_le_iff_le_add'.mp h1
-    have l1 := L (w.A.reduceFiltration P (w.spanUniv_2 J X')) (boxSum Finset.univ fun α => w.coneImpl P sc.n (a α) (G α))
-    have l2Impl := L (boxSum Finset.univ fun α => w.coneImpl P sc.n s (Ê α)) (w.A.reduceFiltration P (w.spanUniv_2 J' X))
-    have expLeNorm := L (w.A.reduceFiltration P (w.spanUniv_2 J' X)) (boxSum Finset.univ fun α => w.coneImpl P sc.n s (E α))
+    have l1 := L (w.A.reduceFiltration P (w.spanUniv_2 J X')) (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (G α))
+    have l2Impl := L (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n s (Ê α)) (w.A.reduceFiltration P (w.spanUniv_2 J' X))
+    have expLeNorm := L (w.A.reduceFiltration P (w.spanUniv_2 J' X)) (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n s (E α))
     rw [hResIdentity_9] at l1 l2Impl expLeNorm
     rw [dist_comm] at l2Impl
     have m1 := mul_le_mul_of_nonneg_left d1 polyMemSymplecticGroup

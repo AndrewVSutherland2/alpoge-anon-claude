@@ -28,11 +28,11 @@ theorem depWide : ArithmeticConstantFamilyCondition_2 := by
     (by linarith) (by linarith)).trans (encardBoundDep dep S _ θ' hτ)
   have low := ProbabilityTheoryMeasureRealMonoTheory.zModLeAnalyticAt h hτ θ'
   have high := encardBound_2 dep C₀ S t h _ θ θ' hτ (by linarith)
-  have split : maxInProof_22 (eighthPowerGapRatio dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P = maxInProof_28 (eighthPowerGapRatio dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P +
-      20 * (Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℝ) * S.P.ε * S.X.analyticAtInProof S.P + maxInProof_26 (eighthPowerGapRatio dep) * S.P.ε * S.X.analyticAtInProof S.P +
-      maxInProof_35 (eighthPowerGapRatio dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P + 2 * (2 * |C₀| * S.P.ε * S.X.analyticAtInProof S.P) := by
-    simp only [maxInProof_22, eighthPowerGapRatio]; ring
-  show _ ≤ maxInProof_22 (eighthPowerGapRatio dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P
+  have split : maxInProof_22 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P = maxInProof_28 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P +
+      20 * (Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℝ) * S.P.ε * S.X.analyticAtInProof S.P + maxInProof_26 (subgroupEquivEval dep) * S.P.ε * S.X.analyticAtInProof S.P +
+      maxInProof_35 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P + 2 * (2 * |C₀| * S.P.ε * S.X.analyticAtInProof S.P) := by
+    simp only [maxInProof_22, subgroupEquivEval]; ring
+  show _ ≤ maxInProof_22 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P
   rw [split]
   linarith
 
@@ -44,19 +44,19 @@ theorem depSubmodule_3 : ArithmeticConstantFamilyCondition_3 := by
   have wide : (Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℝ) * 1 ≤ Fintype.card (WittCoordinatePolynomials.elimInr dep) * S.P.Δ :=
     mul_le_mul_of_nonneg_left (by linarith [S.factorialBoundValuePosLe]) (Nat.cast_nonneg _)
   have one : (1 : ℝ) ≤ Fintype.card (WittCoordinatePolynomials.elimInr dep) := Nat.one_le_cast.2 (Fintype.card_pos_iff.2 ⟨mulMemOfReal.choose⟩)
-  show _ ≤ maxInProof_37 (eighthPowerGapRatio dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P
+  show _ ≤ maxInProof_37 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P
   rw [RealValuedLattice.supCommInfCommEq, RealValuedLattice.subIdentity_3 (S.subDepBound_4 h ω γ), subCardEq, subCardEq, ProbabilityTheoryMeasureRealMonoTheory.finrankIdentity_7]
   have len := (abs_le.1 (depInProof_140 dep C₀ S hε t h _ (S.leSupRightSupLeLe_2 ω γ).1 (S.leSupRightSupLeLe_2 ω γ).2)).2
   have sizeZMod := S.subLeAnalyticAt_2 ω γ
   have flat := (abs_le.1 (ProbabilityTheoryMeasureRealMonoTheory.depLeCard S (fun β => ω β.1.1) (γ - 1))).1
-  have fueterPolyaConjectureStatement := (abs_le.1 (encardBound_21 dep C₀ S hε t h)).1
+  have argumentInProof_144 := (abs_le.1 (encardBound_21 dep C₀ S hε t h)).1
   have dim := mul_le_mul_of_nonneg_right (ProbabilityTheoryMeasureRealMonoTheory.cardLeFinrank_3 S ω γ) (CompleteRankLattice.padicValRatNonneg (S.oneLeValuation t))
   have high := encardBound_2 dep C₀ S t h _ γ (γ - 1) hτ (by linarith)
   rw [subCardEq] at dim
-  have split : maxInProof_37 (eighthPowerGapRatio dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P = maxInProof_28 (eighthPowerGapRatio dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P +
-      20 * (Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℝ) * S.P.ε * S.X.analyticAtInProof S.P + maxInProof_30 (eighthPowerGapRatio dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P +
-      maxInProof_35 (eighthPowerGapRatio dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P := by
-    simp only [maxInProof_37, eighthPowerGapRatio]; ring
+  have split : maxInProof_37 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P = maxInProof_28 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P +
+      20 * (Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℝ) * S.P.ε * S.X.analyticAtInProof S.P + maxInProof_30 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P +
+      maxInProof_35 (subgroupEquivEval dep) C₀ * S.P.ε * S.X.analyticAtInProof S.P := by
+    simp only [maxInProof_37, subgroupEquivEval]; ring
   rw [split]
   linarith
 
@@ -99,7 +99,7 @@ theorem subDepLeMax_2 (depInProof_144 : DepDepConditionCondition_2) (depInProof_
     (t : WittCoordinatePolynomials.elimInr dep → ℕ) (ht : S.GeneralPositionImpl t C₀) (Z : S.Ω.Sub Unit)
     (b : Submodule (intermediateFieldAlgebraicClosure S.p) (WittCoordinatePolynomials.DualSubmoduleDepCarrier S.p dep (intermediateFieldAlgebraicClosure S.p) S.P.N)) (pair : S.Pair Z b) :
     (S.X.idealMvPowerSeries S.P ≤ Z ∧ Z ≤ S.X.M S.P) ∧
-      RealValuedLattice.rankDistance (S.existsAlgebraicIndepOnInjective t Z) (S.subDep t b) ≤ max (maxInProof_22 (eighthPowerGapRatio dep) C₀) (maxInProof_37 (eighthPowerGapRatio dep) C₀) * S.P.ε * S.X.analyticAtInProof S.P := by
+      RealValuedLattice.rankDistance (S.existsAlgebraicIndepOnInjective t Z) (S.subDep t b) ≤ max (maxInProof_22 (subgroupEquivEval dep) C₀) (maxInProof_37 (subgroupEquivEval dep) C₀) * S.P.ε * S.X.analyticAtInProof S.P := by
   rcases pair with ⟨z, T, θ, hT, rfl, rfl⟩ | ⟨ω, γ, h₁, h₂, rfl, rfl⟩
   · exact ⟨S.leSupRightSupLeLe z T θ, (depInProof_144 dep C₀ S hS t ht z T θ hT).trans (analyticAtBound_2 S (le_max_left _ _))⟩
   · exact ⟨S.leSupRightSupLeLe_2 ω γ, (depInProof_143 dep C₀ S hS t ht ω γ h₁ h₂).trans (analyticAtBound_2 S (le_max_right _ _))⟩
@@ -108,12 +108,12 @@ end depInProof_167
 theorem depMax : ArithmeticConstantFamilyCondition_7 := by
   intro depInProof_141 depInProof_144 depInProof_143 depInProof_140 encardBound_21
   intro ι _ _ dep S hS α Z b x y hx hy
-  have hD : maxInProof_15 (eighthPowerGapRatio dep) = 6 * max (max (max (maxInProof_22 (eighthPowerGapRatio dep) (coeffEqF (eighthPowerGapRatio dep))) (maxInProof_37 (eighthPowerGapRatio dep) (coeffEqF (eighthPowerGapRatio dep))))
-      (maxInProof_28 (eighthPowerGapRatio dep) (coeffEqF (eighthPowerGapRatio dep)))) (maxInProof_30 (eighthPowerGapRatio dep) (coeffEqF (eighthPowerGapRatio dep))) := rfl
-  show _ ≤ maxInProof_15 (eighthPowerGapRatio dep) * (subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y) * S.P.ε * S.X.analyticAtInProof S.P
+  have hD : maxInProof_15 (subgroupEquivEval dep) = 6 * max (max (max (maxInProof_22 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep))) (maxInProof_37 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep))))
+      (maxInProof_28 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep)))) (maxInProof_30 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep))) := rfl
+  show _ ≤ maxInProof_15 (subgroupEquivEval dep) * (subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y) * S.P.ε * S.X.analyticAtInProof S.P
   rw [hD]
-  set C := max (max (max (maxInProof_22 (eighthPowerGapRatio dep) (coeffEqF (eighthPowerGapRatio dep))) (maxInProof_37 (eighthPowerGapRatio dep) (coeffEqF (eighthPowerGapRatio dep))))
-      (maxInProof_28 (eighthPowerGapRatio dep) (coeffEqF (eighthPowerGapRatio dep)))) (maxInProof_30 (eighthPowerGapRatio dep) (coeffEqF (eighthPowerGapRatio dep))) with hC
+  set C := max (max (max (maxInProof_22 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep))) (maxInProof_37 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep))))
+      (maxInProof_28 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep)))) (maxInProof_30 (subgroupEquivEval dep) (coeffEqF (subgroupEquivEval dep))) with hC
   obtain ⟨t, ht⟩ := depInProof_141 dep S hS
   have encodeBound : ∀ a, S.Pair (Z a) (b a) → (S.X.idealMvPowerSeries S.P ≤ Z a ∧ Z a ≤ S.X.M S.P) ∧
       RealValuedLattice.rankDistance (S.existsAlgebraicIndepOnInjective t (Z a)) (S.subDep t (b a)) ≤ C * S.P.ε * S.X.analyticAtInProof S.P := fun a pa =>
@@ -123,15 +123,15 @@ theorem depMax : ArithmeticConstantFamilyCondition_7 := by
       |rank (S.existsAlgebraicIndepOnInjective t Z') - (rank Z' - rank (S.X.idealMvPowerSeries S.P))| ≤ C * S.P.ε * S.X.analyticAtInProof S.P := fun Z' h₁ h₂ =>
     (depInProof_140 dep _ S hS t ht Z' h₁ h₂).trans (analyticAtBound_2 S (le_max_of_le_left (le_max_right _ _)))
   have mass := (encardBound_21 dep _ S hS t ht).trans (analyticAtBound_2 S (le_max_right _ _) : _ ≤ C * S.P.ε * S.X.analyticAtInProof S.P)
-  have uniformMordellCountSharpEqRoot := relEval (f := S.existsAlgebraicIndepOnInjective t) (b := fun a => S.subDep t (b a)) (fun Z _ => S.liftInfMatrixDepEq t Z) addBound_58
+  have argumentInProof_166 := relEval (f := S.existsAlgebraicIndepOnInjective t) (b := fun a => S.subDep t (b a)) (fun Z _ => S.liftInfMatrixDepEq t Z) addBound_58
     (hx.mono fun a => encodeBound a) (hy.mono fun a => encodeBound a)
   have finrankDim_2 := analyticAtFinrank_2 S t (x.eval b) (y.eval b) mass
   have err : 0 ≤ C * S.P.ε * S.X.analyticAtInProof S.P := (abs_nonneg _).trans finrankDim_2
   have size : (1 : ℝ) ≤ subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y := by exact_mod_cast (oneBound_17 x).trans (Nat.le_add_right ..)
-  rw [S.relEqEval] at uniformMordellCountSharpEqRoot
+  rw [S.relEqEval] at argumentInProof_166
   calc _ ≤ _ := abs_sub_le _ (finrankInProof (x.eval b) (y.eval b) * rank (S.oneLeValuation t)) _
     _ ≤ 5 * (subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y) * (C * S.P.ε * S.X.analyticAtInProof S.P) + (subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y) * (C * S.P.ε * S.X.analyticAtInProof S.P) :=
-      add_le_add uniformMordellCountSharpEqRoot (finrankDim_2.trans (le_mul_of_one_le_left err size))
+      add_le_add argumentInProof_166 (finrankDim_2.trans (le_mul_of_one_le_left err size))
     _ = _ := by ring
 
 end Arithmetic.E.ConstantFamily

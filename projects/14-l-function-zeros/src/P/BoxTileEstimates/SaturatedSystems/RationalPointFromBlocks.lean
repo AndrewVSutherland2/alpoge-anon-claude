@@ -12,7 +12,7 @@ open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.SqrtEqRpowInvMulEqDivTheory
+namespace ArtinLSeries.CoreApproximation.SqrtEqRpowInvMulEqDivTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FamilyOperations
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
@@ -104,9 +104,9 @@ theorem famSmul_11 {Γ : Type} [Fintype Γ] {sc : UltrafilterTendstoAtTopRepData
   rw [e, e6]
   linarith
 
-end ArtinLSeries.FullImpl.SqrtEqRpowInvMulEqDivTheory
+end ArtinLSeries.CoreApproximation.SqrtEqRpowInvMulEqDivTheory
 
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FamilyOperations
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
@@ -230,4 +230,4 @@ theorem rationalPointFromBlocks {sc : UltrafilterTendstoAtTopRepData} (hscImpl :
     fin_cases i
     exacts [hFamGt_4, hFamGt_2 _, hFamGt_2 _]
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

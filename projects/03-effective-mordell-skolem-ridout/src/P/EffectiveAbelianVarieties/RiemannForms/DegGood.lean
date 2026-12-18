@@ -8,7 +8,7 @@ namespace ExplicitAbelianVarieties
 
 open BotLtDvdMulTheory NumberField Module Real AlgebraicNumberSetting ThetaConstants ThetaConstants.repEqZero subgroupInProof_3
 
-def factorialTowerConst (n : ℕ) : ℕ := factorialInProof_4 n + towerConstImpl (factorialInProof_4 n)
+def factorialTowerConst (n : ℕ) : ℕ := factorialInProof_4 n + discrBoundConst (factorialInProof_4 n)
 
 theorem computableInProof_2 : Computable factorialTowerConst := by
   have hc : Computable factorialInProof_4 := by
@@ -18,7 +18,7 @@ theorem computableInProof_2 : Computable factorialTowerConst := by
 
 theorem NumberFieldLogHeightCondition_4.le {g M n B : ℕ} {C : ℕ → ℕ} (h : NumberFieldLogHeightCondition_4 g M C) (hB : ∀ k ≤ factorialTowerConst n, C k ≤ B) {L : snocLast}
     [NumberField L] (y : MatrixRootIntermediateFieldData g M L) (deg : finrank ℚ L ≤ factorialInProof_4 n) {s : ℝ} {a : ℤ} (hs : 0 ≤ s)
-    (metricStrictBound : log |(discr L : ℝ)| ≤ towerConstImpl (factorialInProof_4 n) * (s + log |(a : ℝ)| + 1)) :
+    (metricStrictBound : log |(discr L : ℝ)| ≤ discrBoundConst (factorialInProof_4 n) * (s + log |(a : ℝ)| + 1)) :
     Height.logHeight y.y ≤ (factorialTowerConst n * B : ℕ) * (s + log |(a : ℝ)| + 1) := by
   have hD (a : ℤ) : 0 ≤ log |(a : ℝ)| := log_abs (a : ℝ) ▸ log_intCast_nonneg a
   have h1 : (1 : ℝ) ≤ factorialInProof_4 n := Nat.one_le_cast.2 (finrank_pos.trans_le deg)

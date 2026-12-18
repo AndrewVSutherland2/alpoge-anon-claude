@@ -3,7 +3,7 @@ import P.NumberFieldHouses.IdealNormBounds.Split
 import P.NumberFieldHouses.IdealNormBounds.FinrankBoundFinrankNonneg
 
 noncomputable section
-namespace Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+namespace Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates
 open NumberField Module Arithmetic.modularFormCard Arithmetic.AllDegreesForm
 open ArithmeticProofFramework.PrimePowerModules.RadicalEqProdPrimeFactorsRadicalTheory (ex)
 open scoped nonZeroDivisors
@@ -244,4 +244,4 @@ theorem arithmeticInProof_133 : NumberFieldFractionalIdealCondition → Arithmet
     rw [e, div_le_iff₀ hd]
     linarith
 
-end Arithmetic.AllDegreesForm.BinaryForms.DataImpl
+end Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates

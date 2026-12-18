@@ -17,12 +17,12 @@ namespace Corollaries.SumProduct.ExplicitConstantsForm
 
 theorem sumEqSubmodule : FieldIdentitySubmatrixCondition fun g => AbcStatement.tower 5 (10 ^ 8 * (g + 1) ^ 3) := elimBoundCons hTMulLeMulOfNonnegLeft _ towerGt_3
 
-theorem szpiroCount : ThreeSets ∧ ManyTerms :=
+theorem threeSets_and_manyTerms : ThreeSets ∧ ManyTerms :=
   hyperbolicGtAck (cardBound_162 castNonnegLtOrGe_2 topSmoothHypersurfaces castNonnegLtOrGe matrixInProof_636 hCCastNonneg) monotoneTowerTowerBound
     divLeOneCastNonneg_4 (corollariesSumProduct oneLePowHCdef toFinsetPiFinset _ sumEqSubmodule)
 
-theorem threeSets : ThreeSets := szpiroCount.1
+theorem threeSets : ThreeSets := threeSets_and_manyTerms.1
 
-theorem manyTerms : ManyTerms := szpiroCount.2
+theorem manyTerms : ManyTerms := threeSets_and_manyTerms.2
 
 end Corollaries.SumProduct.ExplicitConstantsForm

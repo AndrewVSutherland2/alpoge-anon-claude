@@ -18,7 +18,7 @@ variable (Y P) in
 def subfieldInProof_2 (e : μ → κ →₀ ℕ) (y : κ → ℂ) (l : ι) (v : ι → μ → ℂ) : Prop := (∀ w, Y w → (∃ i, ¬E e (v i) w = 0) ∧
   ∀ i (s : ℂ), s * E e (v l) w = E e (v i) w → E e (v l) w = 0 ∨ ev (w, s) (P i l) = 0) ∧ E e (v l) y = 1
 section
-variable (coeffEqSign : SubringAddSubmonoidCondition) (b : ContainsSpecialLinearImpl R) (n : Fintype.card κ ≤ R) (d : ElimCardValuationSubringCondition R Y) (p : ∀ i l, matrixInProof_9 R (P i l))
+variable (coeffEqSign : SubringAddSubmonoidCondition) (b : IsLarge R) (n : Fintype.card κ ≤ R) (d : ElimCardValuationSubringCondition R Y) (p : ∀ i l, matrixInProof_9 R (P i l))
 include coeffEqSign b n d p
 theorem inrLeCard : ElimCardValuationSubringCondition (A 9 R) fun a : Unit × (κ → ℂ) => Y a.2 ∧ ∀ i l, ∃ t : ℂ, ¬ev (a.2, t) (P i l) = 0 := by
   have := SubringEqvCondition.sAImpl coeffEqSign b

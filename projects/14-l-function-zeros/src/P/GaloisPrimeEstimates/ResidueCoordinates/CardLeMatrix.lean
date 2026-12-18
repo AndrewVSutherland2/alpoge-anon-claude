@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ResidueMeasureConditions.PowLeMatrix
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.DistLeAdd
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.DistLeAdd4
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DisjointBound
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.DistBound
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.ValueEqZero
@@ -15,7 +15,7 @@ public import P.GaloisPrimeEstimates.ResidueVariableSplitting.ValueEqZero
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepData} {β : L ≃ₐ[ℚ] L}
@@ -263,4 +263,4 @@ theorem PairMemDomUpperData.cardLeMatrix_4 {b a c : σ → ℕ → ℝ → ℝ�
   simp only [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at hsum
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

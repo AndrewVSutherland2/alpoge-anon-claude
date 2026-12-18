@@ -86,7 +86,7 @@ theorem effectiveData_5 : C.EffectiveData :=
 theorem sizedArithmeticCondition : CharZeroIntermediateFieldCondition_17 :=
   sizedInProof_7 E.smoothHypersurfacesHeightTransfer.sized E.smoothHypersurfacesHeightTransfer.searchInProof_6 (arithmeticCondition_15 Arithmetic.BombieriLang.algebraicClosureInProof_3 SmoothHypersurfaces.explicitBounds_15.compactness)
 
-theorem arithmeticPoints_6 : PrimrecNumberFieldCondition := arithmeticPoints_2 primrecNatAdd isOpenCommMap (aevalElimMap isOpenCommMap) (inlInrPairIdentityMap E.smoothHypersurfacesHeightTransfer.searchInProof_5) Arithmetic.PointsImpl.towerCondition
+theorem arithmeticPoints_6 : PrimrecNumberFieldCondition := arithmeticPoints_2 primrecNatAdd isOpenCommMap (aevalElimMap isOpenCommMap) (inlInrPairIdentityMap E.smoothHypersurfacesHeightTransfer.searchInProof_5) Arithmetic.ExplicitTowerBounds.towerCondition
 
 end ProjectiveVarieties.K
 
@@ -101,7 +101,7 @@ theorem evalLtTaylor : CharZeroIntermediateFieldCondition_2 :=
     idealSheafData_3.1 K.fieldsArithmetic K.arithmeticPoints_6 B.resolveProjectiveVarieties.cutOutInWeight B.resolveProjectiveVarieties.bGt F.smoothHypersurfacesBGt
 
 theorem projectiveVarieties_2 : FieldCase.CharZeroIntermediateFieldCondition := (F.hyperbolicGtAck B.resolveProjectiveVarieties.bGt F.smoothHypersurfacesBGt).2.2
-  (K.GeneralPositionImpl.schemeSettingTop K.uniformPointsTop K.effectiveData_5 K.gaugeLevelCBMap (E.sizedHeightTransfer.search E.subalgebraMatrixCondition) B.smoothHypersurfacesExplicitBounds K.fieldsArithmetic K.sizedArithmeticCondition K.arithmeticPoints_6)
+  (K.GoodReductionCount.schemeSettingTop K.uniformPointsTop K.effectiveData_5 K.gaugeLevelCBMap (E.sizedHeightTransfer.search E.subalgebraMatrixCondition) B.smoothHypersurfacesExplicitBounds K.fieldsArithmetic K.sizedArithmeticCondition K.arithmeticPoints_6)
 
 theorem countImpl : GeneralTypeCase.CountImpl := (G.hyperbolicGtAck K.idealIdentity_36 K.chartAtInProof_2).1 projectiveVarieties_2
 

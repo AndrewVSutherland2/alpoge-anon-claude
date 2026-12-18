@@ -66,7 +66,7 @@ theorem CanonicalHeights.P.spanBound (canonicalHeights_6 : CanonicalHeights.Fact
       rw [map_sum]
       exact Finset.sum_congr rfl fun b _ => by rw [hz, eval_monomial, eval_monomial, one_mul, smul_eq_mul, mul_comm]
     · exact Finset.sum_eq_zero fun b _ => by rw [hP.coeff_eq_zero fun e => q (e.symm.trans (c1 b)), smul_zero]
-  have constantZeroImpl : 0 ≤ dNotMemAdjoin v y ^ t * dNotMemAdjoin v (F *ᵥ optionEquivLeftEqZero δ y) / dNotMemAdjoin v y ^ δ :=
+  have argumentInProof_141 : 0 ≤ dNotMemAdjoin v y ^ t * dNotMemAdjoin v (F *ᵥ optionEquivLeftEqZero δ y) / dNotMemAdjoin v y ^ δ :=
     div_nonneg (mul_nonneg (pow_pos m0 t).le (valueNonneg_110 v _)) (pow_pos m0 δ).le
   have hb : ∀ a, v (∑ b, z b • M a b) ≤ dNotMemAdjoin v y ^ t * dNotMemAdjoin v (F *ᵥ optionEquivLeftEqZero δ y) / dNotMemAdjoin v y ^ δ := fun a => by
     simp only [hM]
@@ -78,20 +78,20 @@ theorem CanonicalHeights.P.spanBound (canonicalHeights_6 : CanonicalHeights.Fact
       · rw [map_mul, map_mul, evalIdentity_242, le_div_iff₀ (pow_pos m0 δ), ← q, pow_add, mul_right_comm]
         exact mul_le_mul (mul_le_mul_of_nonneg_right (localResolutionDataMatrix v y _) (pow_pos m0 δ).le) (leCiSupFiniteRangeLe v (F *ᵥ optionEquivLeftEqZero δ y) l) (v.nonneg _)
           (mul_nonneg (pow_pos m0 _).le (pow_pos m0 δ).le)
-      · exact (map_zero v).trans_le constantZeroImpl
+      · exact (map_zero v).trans_le argumentInProof_141
     · change v (∑ b, z b • (monomial (γ a) 1 * valuationBound_13 (G l)).coeff (c b)) ≤ _
       rw [hom _ _ ((isHomogeneous_monomial 1 rfl).mul (valuationBoundIsHomogeneous (G l)))]
       have g0Impl : G l ⬝ᵥ optionEquivLeftEqZero β y = 0 := congrFun hG l
       rw [map_mul, evalIdentity_242, g0Impl, mul_zero, ite_self]
-      exact (map_zero v).trans_le constantZeroImpl
+      exact (map_zero v).trans_le argumentInProof_141
   have dl := valuationBound_19 v (M.updateCol w fun a => ∑ b, z b • M a b)
     (fun b => E * if b = w then dNotMemAdjoin v y ^ t * dNotMemAdjoin v (F *ᵥ optionEquivLeftEqZero δ y) / dNotMemAdjoin v y ^ δ else 1) fun a b => by
       rw [updateCol_apply]
       split_ifs
-      · exact (hb a).trans (le_mul_of_one_le_left constantZeroImpl E1Impl)
+      · exact (hb a).trans (le_mul_of_one_le_left argumentInProof_141 E1Impl)
       · exact (en a b).trans_eq (mul_one E).symm
   rw [det_updateCol_sum, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Finset.prod_ite_eq', if_pos (Finset.mem_univ _),
     smul_eq_mul, map_mul, inrEqPow, ← mul_assoc] at dl
-  have d2 := dl.trans (mul_le_mul_of_nonneg_right tot constantZeroImpl)
+  have d2 := dl.trans (mul_le_mul_of_nonneg_right tot argumentInProof_141)
   rw [← mul_div_assoc, le_div_iff₀ (pow_pos m0 δ), mul_assoc, mul_left_comm K] at d2
   exact le_of_mul_le_mul_left d2 (pow_pos m0 t)

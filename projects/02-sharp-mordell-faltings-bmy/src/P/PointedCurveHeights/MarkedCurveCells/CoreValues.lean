@@ -7,39 +7,39 @@ open MvPolynomial Arithmetic.V.EffectiveForm
 
 namespace Arithmetic.MilnorWood.MarkedCurves.ProofTable
 
-private theorem monotoneGenus : Monotone GenusImpl.ex := fun a b h => by
-  simp only [GenusImpl.ex]
+private theorem monotoneGenus : Monotone PointedCurveNormalForms.ex := fun a b h => by
+  simp only [PointedCurveNormalForms.ex]
   calc (a + 2) ^ (a + 2) ≤ (b + 2) ^ (a + 2) := Nat.pow_le_pow_left (by omega) _
     _ ≤ (b + 2) ^ (b + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private theorem yLeGenus (d y : ℕ) : y ≤ GenusImpl.ex^[d] y := by
+private theorem yLeGenus (d y : ℕ) : y ≤ PointedCurveNormalForms.ex^[d] y := by
   induction d generalizing y with
   | zero => exact le_rfl
   | succ d ih =>
     rw [Function.iterate_succ_apply]
     refine le_trans ?_ (ih _)
-    simp only [GenusImpl.ex]
+    simp only [PointedCurveNormalForms.ex]
     calc y ≤ y + 2 := by omega
       _ = (y + 2) ^ 1 := (pow_one _).symm
       _ ≤ (y + 2) ^ (y + 2) := Nat.pow_le_pow_right (by omega) (by omega)
 
-private theorem genusBound_3 {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') : GenusImpl.ex^[i] b ≤ GenusImpl.ex^[j] b' := by
+private theorem genusBound_3 {i j b b' : ℕ} (hij : i ≤ j) (hb : b ≤ b') : PointedCurveNormalForms.ex^[i] b ≤ PointedCurveNormalForms.ex^[j] b' := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hij
   rw [add_comm i d, Function.iterate_add_apply]
   exact (monotoneGenus.iterate i hb).trans (yLeGenus d _)
 
 private theorem genusBound_4 (g n : ℕ) (hg : 0 < g) :
-    (n + 1) * GenusImpl.powLeAck_2 g ≤ arithmeticGeneratorsCondition g n ∧ 2 * GenusImpl.powLeAck_2 g ≤ arithmeticGeneratorsCondition g n := by
-  have hH : GenusImpl.powLeAck_2 g ≤ GenusImpl.powLeAck_2 (g + n) := by
-    simp only [GenusImpl.powLeAck_2]
+    (n + 1) * PointedCurveNormalForms.powLeAck_2 g ≤ arithmeticGeneratorsCondition g n ∧ 2 * PointedCurveNormalForms.powLeAck_2 g ≤ arithmeticGeneratorsCondition g n := by
+  have hH : PointedCurveNormalForms.powLeAck_2 g ≤ PointedCurveNormalForms.powLeAck_2 (g + n) := by
+    simp only [PointedCurveNormalForms.powLeAck_2]
     exact genusBound_3 (genusBound_3 le_rfl (by omega)) (by omega)
-  have hgn : g + n ≤ GenusImpl.powLeAck_2 (g + n) := by
-    simp only [GenusImpl.powLeAck_2]
+  have hgn : g + n ≤ PointedCurveNormalForms.powLeAck_2 (g + n) := by
+    simp only [PointedCurveNormalForms.powLeAck_2]
     exact yLeGenus _ _
-  have hex : GenusImpl.ex (GenusImpl.powLeAck_2 (g + n)) ≤ arithmeticGeneratorsCondition g n := by
-    simpa [arithmeticGeneratorsCondition] using genusBound_3 (i := 1) (j := 3) (by norm_num) (le_refl (GenusImpl.powLeAck_2 (g + n)))
-  have hsq : (GenusImpl.powLeAck_2 (g + n) + 2) * (GenusImpl.powLeAck_2 (g + n) + 2) ≤ GenusImpl.ex (GenusImpl.powLeAck_2 (g + n)) := by
-    simp only [GenusImpl.ex]
+  have hex : PointedCurveNormalForms.ex (PointedCurveNormalForms.powLeAck_2 (g + n)) ≤ arithmeticGeneratorsCondition g n := by
+    simpa [arithmeticGeneratorsCondition] using genusBound_3 (i := 1) (j := 3) (by norm_num) (le_refl (PointedCurveNormalForms.powLeAck_2 (g + n)))
+  have hsq : (PointedCurveNormalForms.powLeAck_2 (g + n) + 2) * (PointedCurveNormalForms.powLeAck_2 (g + n) + 2) ≤ PointedCurveNormalForms.ex (PointedCurveNormalForms.powLeAck_2 (g + n)) := by
+    simp only [PointedCurveNormalForms.ex]
     rw [← pow_two]
     exact Nat.pow_le_pow_right (by omega) (by omega)
   constructor
@@ -49,7 +49,7 @@ private theorem genusBound_4 (g n : ℕ) (hg : 0 < g) :
 theorem coreValues : ArithmeticGeneratorsCondition_29 := by
   intro coreInProof_3 values g n N S co hg hS hcoImpl hrange
   classical
-  let B := GenusImpl.rangeIccInProof g
+  let B := PointedCurveNormalForms.rangeIccInProof g
   let cardEquivFin_9 : Fin B.card → ℕ × ℤ := fun k => (B.equivFin.symm k).1
   have hInjectiveEqEquivFin_3 : Function.Injective cardEquivFin_9 := fun k k' h => B.equivFin.symm.injective (Subtype.ext h)
   have hRangeIdentity_21 : Set.range cardEquivFin_9 = B := by
@@ -80,16 +80,16 @@ theorem coreValues : ArithmeticGeneratorsCondition_29 := by
   obtain ⟨E₁, hValuesCard, hCoeffMemExpBound⟩ := values g B.card S cardEquivFin_9 hg hS hInjectiveEqEquivFin_3 hRangeIdentity_21
   let σ : Fin n → Fin B.card ⊕ Fin (4 * g + 2) → MvPolynomial (Fin N) ℤ := fun i =>
     Sum.elim (fun k => X (a k)) fun j => (b i j).elim (C 1) X
-  let G : Option (Fin n) × Fin (GenusImpl.powLeAck_2 g) → MvPolynomial (Fin N) ℤ := fun t =>
+  let G : Option (Fin n) × Fin (PointedCurveNormalForms.powLeAck_2 g) → MvPolynomial (Fin N) ℤ := fun t =>
     t.1.elim (rename a (E₀ t.2)) fun i => aeval (σ i) (E₁ t.2)
 
-  have hBaseMembership : ∀ t, Bounded (2 * GenusImpl.powLeAck_2 g) (G t) := by
+  have hBaseMembership : ∀ t, Bounded (2 * PointedCurveNormalForms.powLeAck_2 g) (G t) := by
     rintro ⟨_ | i, r⟩
     · obtain ⟨-, -, -, -, -, -, -, -, -, hAevalIdentity_4, -⟩ :=
-        boundedDegree_2 (Fin B.card) (Fin N) (GenusImpl.powLeAck_2 g) 0 (E₀ r) 0
-      exact (boundedDegree_2 (Fin N) (Fin N) _ (2 * GenusImpl.powLeAck_2 g) _ 0).1 (by omega) (hAevalIdentity_4 (hCorePoint r) a)
+        boundedDegree_2 (Fin B.card) (Fin N) (PointedCurveNormalForms.powLeAck_2 g) 0 (E₀ r) 0
+      exact (boundedDegree_2 (Fin N) (Fin N) _ (2 * PointedCurveNormalForms.powLeAck_2 g) _ 0).1 (by omega) (hAevalIdentity_4 (hCorePoint r) a)
     · obtain ⟨-, -, -, -, -, -, -, -, -, -, -, hComapAlgebraMap, -⟩ :=
-        boundedDegree_2 (Fin B.card ⊕ Fin (4 * g + 2)) (Fin N) (GenusImpl.powLeAck_2 g) 1 (E₁ r) 0
+        boundedDegree_2 (Fin B.card ⊕ Fin (4 * g + 2)) (Fin N) (PointedCurveNormalForms.powLeAck_2 g) 1 (E₁ r) 0
       obtain ⟨-, -, hX, hC, -⟩ := boundedDegree_2 (Fin N) (Fin N) 1 1 0 0
       have hσ : ∀ v, Bounded 1 (σ i v) := by
         rintro (k | j)
@@ -99,8 +99,8 @@ theorem coreValues : ArithmeticGeneratorsCondition_29 := by
           | none => exact hC 1 (by norm_num)
           | some k => exact hX k
       have := hComapAlgebraMap (hValuesCard r) (σ i) hσ
-      exact (boundedDegree_2 _ (Fin N) _ (2 * GenusImpl.powLeAck_2 g) _ 0).1 (by omega) this
-  have hGval : ∀ (L : Type) [Field L] [CharZero L] (x : Fin N → L) (t : Option (Fin n) × Fin (GenusImpl.powLeAck_2 g)),
+      exact (boundedDegree_2 _ (Fin N) _ (2 * PointedCurveNormalForms.powLeAck_2 g) _ 0).1 (by omega) this
+  have hGval : ∀ (L : Type) [Field L] [CharZero L] (x : Fin N → L) (t : Option (Fin n) × Fin (PointedCurveNormalForms.powLeAck_2 g)),
       aeval x (G t) = t.1.elim (aeval (x ∘ a) (E₀ t.2))
         fun i => aeval (Sum.elim (x ∘ a) fun j => (b i j).elim 1 x) (E₁ t.2) := by
     intro L _ _ x t
@@ -118,7 +118,7 @@ theorem coreValues : ArithmeticGeneratorsCondition_29 := by
     intro L _ M x hx
     funext k
     rw [← hx]
-    simp [CellData.evalIdentity_2, GenusImpl.MvPolynomialPolynomialConstBallData.imLmEqReLm, ha]
+    simp [CellData.evalIdentity_2, PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.imLmEqReLm, ha]
   have hValuationSubringIdentity : ∀ (L : Type) [Field L] (M : CellData L g n) (x : Fin N → L), M.evalIdentity_2 ∘ co = x → M.IsAdmissibleImpl →
       ∀ i (j : Fin (4 * g + 2)), M.val i j = (b i j).elim 1 x := by
     intro L _ M x hx hM i j
@@ -129,7 +129,7 @@ theorem coreValues : ArithmeticGeneratorsCondition_29 := by
       rw [hk, ← hx]
       simp [CellData.evalIdentity_2, hTotalDegreeLePow]
   have key : ∀ (L : Type) [Field L] [CharZero L] (x : Fin N → L),
-      (∀ t, aeval x (G t) = 0) ↔ ∃ M : CellData L g n, M.IsFormImpl S ∧ M.evalIdentity_2 ∘ co = x := by
+      (∀ t, aeval x (G t) = 0) ↔ ∃ M : CellData L g n, M.IsNormalForm S ∧ M.evalIdentity_2 ∘ co = x := by
     intro L _ _ x
     simp only [hGval]
     constructor
@@ -147,7 +147,7 @@ theorem coreValues : ArithmeticGeneratorsCondition_29 := by
         have hq : cardEquivFin_9 (B.equivFin ⟨q, hk⟩) = q := by simp [cardEquivFin_9]
         have hak : a (B.equivFin ⟨q, hk⟩) = k := hcoImpl (by rw [ha, hq, hTotalDegreeLePow])
         have := congrFun hValueNonneg_34 (B.equivFin ⟨q, hk⟩)
-        simp only [Function.comp_apply, hak, GenusImpl.MvPolynomialPolynomialConstBallData.imLmEqReLm, hq] at this
+        simp only [Function.comp_apply, hak, PointedCurveNormalForms.MvPolynomialPolynomialConstBallData.imLmEqReLm, hq] at this
         simp [CellData.evalIdentity_2, hTotalDegreeLePow, this]
       · rw [hTotalDegreeLePow] at hk
         simp only [rangeIccInProof, Finset.inr_mem_disjSum, Finset.mem_product, Finset.mem_univ, true_and,
@@ -163,10 +163,10 @@ theorem coreValues : ArithmeticGeneratorsCondition_29 := by
       · simp only [Option.elim_some]
         rw [hcoords L M x hAevalEqZero]
         exact (hCoeffMemExpBound L M.toMvPolynomialPolynomialConstBallData _ hM.1).2 ⟨M.val i, hM.2.2 i, hValuationSubringIdentity L M x hAevalEqZero hM.2 i⟩ r
-  let e := Fintype.equivFin (Option (Fin n) × Fin (GenusImpl.powLeAck_2 g))
-  have hcard : Fintype.card (Option (Fin n) × Fin (GenusImpl.powLeAck_2 g)) ≤ arithmeticGeneratorsCondition g n := by
+  let e := Fintype.equivFin (Option (Fin n) × Fin (PointedCurveNormalForms.powLeAck_2 g))
+  have hcard : Fintype.card (Option (Fin n) × Fin (PointedCurveNormalForms.powLeAck_2 g)) ≤ arithmeticGeneratorsCondition g n := by
     simpa [Fintype.card_prod, Fintype.card_option] using (genusBound_4 g n hg).1
-  refine ⟨fun k => if h : (k : ℕ) < Fintype.card (Option (Fin n) × Fin (GenusImpl.powLeAck_2 g))
+  refine ⟨fun k => if h : (k : ℕ) < Fintype.card (Option (Fin n) × Fin (PointedCurveNormalForms.powLeAck_2 g))
     then G (e.symm ⟨k, h⟩) else 0, fun k => ?_, fun L _ _ x => ?_⟩
   · dsimp only
     split_ifs

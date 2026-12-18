@@ -3,7 +3,7 @@ import P.MixedShimuraVarieties.MixedShimuraData.CastAddToLinToMatrix
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 noncomputable section
-namespace MixedShimura.ProjectiveVarietiesImpl
+namespace MixedShimura.SymplecticEmbedding
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S
 open SiegelModularVarieties (idealMvPowerSeries_2 SubringIsHomogeneousOneData matrixSymplecticGroup ofRealIdentity derivationInProof submoduleAddSubmonoid)
 open OptimalSubvarieties (analyticAtIdentity bkImpl detEqFromCols mulMembership e3Impl subringInProof_9 subalgebraInProof_3 rankLeMinpoly matrixInProof_12 baseVarInProof mapMatrixIdentity_2)
@@ -139,7 +139,7 @@ theorem mvPolynomialEqMul : ∃ φ : ℂ →ₗ[ℚ] ℚ, ∀ μ ∈ hermitianDo
   have k := mulEqMatrix_8 e a m (φ ∘ₗ imLm.restrictScalars ℚ)
   rw [← hx, show (matrixInProof_12 _).map (φ ∘ₗ imLm.restrictScalars ℚ) = 0 from Matrix.ext fun _ _ => φ.map_zero, show (φ ∘ₗ imLm.restrictScalars ℚ) I = 1 from h] at k
   refine ⟨k, inj e ?_ ?_⟩
-  · rw [show subgroupEquiv_4 D ℚ *ᵥ x = x + (-1 : ℚ) • colIdentityMemValuationSubring D ℚ *ᵥ x + (-1 : ℚ) • BinaryPolynomialImpl D ℚ *ᵥ x by linear_combination (norm := module) mulEqSubring (D := D) x]
+  · rw [show subgroupEquiv_4 D ℚ *ᵥ x = x + (-1 : ℚ) • colIdentityMemValuationSubring D ℚ *ᵥ x + (-1 : ℚ) • weightTwoProjector D ℚ *ᵥ x by linear_combination (norm := module) mulEqSubring (D := D) x]
     simp only [map_add, map_smul, map_neg, e.inj.2.2.1, neg_neg]
     rw [k, cartanMatrixIdentity e a (matrixEqOne_4 x), univIdentity_2 e a (prodEqMul x), (pPImpl e a x).2.1, (pPImpl e a x).2.2]
     simp only [((a.l.extInProof_7 g r).1 ℚ _ _ _ _ _ _ _ _ _).1]
@@ -160,4 +160,4 @@ theorem addIdentity_295 (h₀ : μ₀ ∈ pts D) {s} (h : s ∈ G D ℂ 2) : (1 
     rw [mapDomainEqDegree, smul_dotProduct, ← mapDomainEqDegree, smul_eq_mul] at this
     rw [show 2 * mapDomainEqDegree D ℂ μ = -1 from mul_left_cancel₀ I_ne_zero (by linear_combination this)]
     simp
-end MixedShimura.ProjectiveVarietiesImpl
+end MixedShimura.SymplecticEmbedding

@@ -66,18 +66,18 @@ theorem prodCongrIdentity_3 (e : ι ≃ κ) (S : N.Sub ι) :
     st.e κ (S.map (reindexMatrix 𝔽 e)) = ArithmeticGaussianGeometry.reindexSubspace (e.prodCongr (Equiv.refl n)) (st.e ι S) := by
   rw [st.map, prodCongrIdentity_2]
 
-theorem directSumSubmodulesEqEquiv (S : N.Sub ι) (S' : N.Sub κ) :
+theorem directSumEqEquiv (S : N.Sub ι) (S' : N.Sub κ) :
     st.e (ι ⊕ κ) (S.directSum S') =
       ArithmeticGaussianGeometry.reindexSubspace (Equiv.sumProdDistrib ι κ n).symm (ArithmeticGaussianGeometry.directSumSubspace (st.e ι S) (st.e κ S')) := by
   have h : (S.directSum S' : N.Sub (ι ⊕ κ)) = S.comap (selImpl 𝔽 Sum.inl) ⊓ S'.comap (selImpl 𝔽 Sum.inr) :=
     SubmoduleSystem.Sub.aEqB fun x => by
-      simp only [SubmoduleSystem.Sub.directSumSubmodulesIffInl, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_7]; rfl
+      simp only [SubmoduleSystem.Sub.directSumIffInl, SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_7]; rfl
   rw [h, map_inf, st.comap, st.comap, selIdentity_3, selIdentity_3]
   refine SubmoduleSystem.Sub.aEqB fun x => ?_
-  simp only [SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_7, MatrixDegreeCalculus.iffSub, SubmoduleSystem.Sub.directSumSubmodulesIffInl]
+  simp only [SubmoduleSystem.Sub.iffIff, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_7, MatrixDegreeCalculus.iffSub, SubmoduleSystem.Sub.directSumIffInl]
   rfl
 
-theorem comapSubmoduleEqFlat (S : N.Sub (ι ⊕ κ)) :
+theorem comapEqFlat (S : N.Sub (ι ⊕ κ)) :
     st.e κ (S.comap (intMatrixCast 𝔽 (inclRightMatrix ι κ))) = ArithmeticGaussianGeometry.flat (ArithmeticGaussianGeometry.reindexSubspace (Equiv.sumProdDistrib ι κ n) (st.e (ι ⊕ κ) S)) := by
   rw [st.comap, matrixOfApplyEq_2]
   refine SubmoduleSystem.Sub.aEqB fun y => ?_
@@ -362,7 +362,7 @@ def degFinrank_3 : NumberFieldDegSubDegData d B where
   summable t S hS := summableFinrankNe parInProof_2 d t S hS
   nonpos S hS := div_nonpos_of_nonpos_of_nonneg (d.nonpos _ (parInProof_2.word _ S hS)) (Nat.cast_nonneg _)
   directSumSubmodules S S' hS hS' := by
-    rw [directSumSubmodulesEqEquiv parInProof_2.st, d.reindex _ _ (ArithmeticGaussianGeometry.submoduleSystemDirectSumSubmodules (parInProof_2.word _ S hS) (parInProof_2.word _ S' hS')),
+    rw [directSumEqEquiv parInProof_2.st, d.reindex _ _ (ArithmeticGaussianGeometry.submoduleSystemDirectSumSubmodules (parInProof_2.word _ S hS) (parInProof_2.word _ S' hS')),
       d.directSum _ _ (parInProof_2.word _ S hS) (parInProof_2.word _ S' hS'), add_div]
   reindex e S hS := by
     rw [prodCongrIdentity_3 parInProof_2.st, d.reindex _ _ (parInProof_2.word _ S hS)]
@@ -379,7 +379,7 @@ def degFinrank_3 : NumberFieldDegSubDegData d B where
     have hD := finrankStrictBound_4 (𝔽 := 𝔽)
     have hX := parInProof_2.word _ S hS
     have h := d.cut _ (ArithmeticGaussianGeometry.subInProof_16 (reindexMatrix ℚ (Equiv.sumProdDistrib _ _ (Fin (finrank ℚ 𝔽)))) hX)
-    rw [d.reindex _ _ hX, equivIdentity_11, finrankIdentity_98 parInProof_2, ← comapSubmoduleEqFlat parInProof_2.st, ← elimIdentity_81 parInProof_2.st] at h
+    rw [d.reindex _ _ hX, equivIdentity_11, finrankIdentity_98 parInProof_2, ← comapEqFlat parInProof_2.st, ← elimIdentity_81 parInProof_2.st] at h
     simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Nat.cast_add, Nat.cast_mul] at h ⊢
     rw [← add_div, div_add' _ _ _ hD.ne', div_sub' hD.ne', div_le_div_iff_of_pos_right hD]
     linarith

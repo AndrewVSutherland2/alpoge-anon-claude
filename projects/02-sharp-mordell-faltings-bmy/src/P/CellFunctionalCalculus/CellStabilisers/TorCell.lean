@@ -72,7 +72,7 @@ theorem powGt_18 (F₁ : (subMembershipMem H₁).TorCondition p D c y) (F₂ : (
   · rintro _ ⟨f, g, hf, hg, rfl⟩
     exact (hf.1.comp H₁.measurableGtENNReal).map₂ (hg.1.comp H₂.measurableGtENNReal) (· * ·)
   · rintro _ ⟨f, g, hf, hg, rfl⟩
-    rw [addIdentityIdentity (hf.1.comp H₁.measurableGtENNReal) (hg.1.comp H₂.measurableGtENNReal), ← comapSubmoduleCellEq H₁ hf.1, ← comapSubmoduleCellEq H₂ hg.1, add_div]
+    rw [addIdentityIdentity (hf.1.comp H₁.measurableGtENNReal) (hg.1.comp H₂.measurableGtENNReal), ← mapCellEq H₁ hf.1, ← mapCellEq H₂ hg.1, add_div]
     exact (F₁ f hf.1 hf.2).mul (F₂ g hg.1 hg.2)
   · refine Measurable.prodMk (m := .generateFrom (indicatorSubmodule S)) (measurableGenerateFrom fun T hT => ?_)
       (measurableGenerateFrom fun T hT => ?_)
@@ -80,7 +80,7 @@ theorem powGt_18 (F₁ : (subMembershipMem H₁).TorCondition p D c y) (F₂ : (
     · exact ⟨1, _, one, ind T hT, (one_mul _).symm⟩
 theorem measurableFstMeasurableSnd (F₁ : (subMembershipMem H₁).TorCondition p D c y) (F₂ : (subMembershipMem H₂).TorCondition p D c' y) : (subMembershipMem (H₁.add H₂)).TorCondition p D (c + c') y := by
   intro f hf hp
-  rw [comapSubmoduleCellEq _ hf]
+  rw [mapCellEq _ hf]
   have hφ : MeasurableSetRangeCountableCellData fun q : ℝ × ℝ => f (q.1 + q.2) := hf.comp (measurable_fst.add measurable_snd)
   have p₁ : ∀ b, PderivGtCondition p D fun a => f (a + b) := fun b a => by
     simp only
@@ -112,7 +112,7 @@ theorem torInProof (hp : p ≠ 0) (F₁ : (subMembershipMem H₁).TorCondition p
   have hu' : u.1 = addIdentity_57 C fun x => ψ (h₁ x, h₂ x) := by
     rw [← T.mul_right_inj, ← Units.val_mul, ← hu, hT, Units.val_mul]
     simp only [MatrixZModCondition.torEqPow]
-    rw [comapSubmoduleCellEq _ tor, comapSubmoduleCellEq _ tor, comapSubmoduleCellEq _ tor, ← addIdentityIdentity (tor.comp H₁.measurableGtENNReal) (tor.comp H₂.measurableGtENNReal),
+    rw [mapCellEq _ tor, mapCellEq _ tor, mapCellEq _ tor, ← addIdentityIdentity (tor.comp H₁.measurableGtENNReal) (tor.comp H₂.measurableGtENNReal),
       ← addIdentityIdentity (by exact (tor.comp H₁.measurableGtENNReal).map₂ (tor.comp H₂.measurableGtENNReal) (· * ·)) (hψ'.map Units.val)]
     congr 1
     funext x
@@ -134,8 +134,8 @@ theorem powNeZeroMeasurableId (hp : p ≠ 0) (e : ℕ) (F : (subMembershipMem (H
     exact hper _
   have e₁ : (f ∘ fun b => b / (p : ℝ) ^ e) ∘ (fun x => (p : ℝ) ^ e * h₁ x) = f ∘ h₁ :=
     funext fun x => congrArg f (mul_div_cancel_left₀ _ hq)
-  rw [comapSubmoduleCellEq _ hg, e₁] at h
-  rw [comapSubmoduleCellEq _ hf, pow_add, mul_div_mul_right _ _ hq]
+  rw [mapCellEq _ hg, e₁] at h
+  rw [mapCellEq _ hf, pow_add, mul_div_mul_right _ _ hq]
   exact h
 end Cell
 

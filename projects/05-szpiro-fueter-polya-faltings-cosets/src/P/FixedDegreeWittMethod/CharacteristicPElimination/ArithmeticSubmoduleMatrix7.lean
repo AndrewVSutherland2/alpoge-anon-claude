@@ -87,7 +87,7 @@ def arithmeticSubmoduleMatrix_25 (g : ℕ) : ℕ := towerConstantsLamIdentity g 
 theorem finrankBoundValuationSubring (hT : BallEtaleSizedIteratesData) (dualCondition_6 : ArithmeticSubmoduleMatrixCondition_18) (hconstInProof : MvPolynomialTotalDegreeCondition_30) (iffInProof_2 : MvPolynomialInjectiveCondition) (hCD : HeightLogHeightCondition_2) (skelInProof_6 : ClsPrimesCondition)
     (hPR : ClsPrimesCondition_3) (hVBImpl : MvPolynomialTotalDegreeCondition_23) : FinrankBoundSizeCondition arithmeticSubmoduleMatrix_25 := by
   classical
-  intro zilberPinkHeightsIdentity finrankBound_3 hM σ ν ζ φ _ _ _ _ n k g m hn hk hg
+  intro argumentInProof_168 finrankBound_3 hM σ ν ζ φ _ _ _ _ n k g m hn hk hg
   have valuationSubringInProof_2 : n ≤ g := by omega
   have neBotIffMemIff : k ≤ g := by omega
   have c1 : Fintype.card σ ≤ g := by omega

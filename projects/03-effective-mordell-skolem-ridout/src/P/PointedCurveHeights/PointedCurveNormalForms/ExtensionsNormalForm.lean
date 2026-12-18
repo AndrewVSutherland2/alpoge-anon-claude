@@ -1,6 +1,6 @@
 import P.PointedCurveHeights.CurvesDiscsAndForms.OrderOneCentersIsolated
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms
 
 structure NormedAddCommGroupInnerProduct_4 : Prop where
   extensionsInProof_5 : CoeffCoeffConditionCondition
@@ -164,4 +164,4 @@ theorem BirationalData.top (s : BirationalData) : TopIntSmulSubData := by
       model, existsDominatesLocalRing, powMemO, constantInProof, strictValuation, extensionsInProof_3, extensionsInProof_9, extensionsInProof_4, extensionsInProof_10⟩
   exact cells
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms

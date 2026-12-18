@@ -8,7 +8,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem isAlgClosedExistsPowNatEq_5 : ArithmeticCondition_493 := by
   intro hC hG hF hD hOneEqBy hi'0InProof g k d hk

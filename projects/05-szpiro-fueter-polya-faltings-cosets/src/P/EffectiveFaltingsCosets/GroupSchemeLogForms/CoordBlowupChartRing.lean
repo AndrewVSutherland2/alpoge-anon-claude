@@ -60,7 +60,7 @@ variable {T} (ho : T.CommGroupTopologicalSpaceOpenData o)
 def coordBlowupChartRing_2 : T.Pt (coordBlowupChartRing ρ o) :=
   (T.existsRelativeInequalityAt ho oneIdentity_474 aevalEqZero_98).choose
 
-theorem relativeInequalityAt_21 : T.RelativeInequalityAt (coordBlowupChartRing_2 ho) o (arithmeticAbelianHeights_81 ρ o) :=
+theorem relativeInequalityAt_21 : T.HasChartCoords (coordBlowupChartRing_2 ho) o (arithmeticAbelianHeights_81 ρ o) :=
   (T.existsRelativeInequalityAt ho oneIdentity_474 aevalEqZero_98).choose_spec
 
 def awayMvPolynomial : Spec (.of (coordBlowupChartRing ρ o)) ⟶ G.X.left :=
@@ -74,7 +74,7 @@ variable {ψ}
 theorem pEqQ_12 {P Q : T.Pt R} (h : (ψ R P).toMul.left = (ψ R Q).toMul.left) : P = Q :=
   (ψ R).injective (Additive.toMul.injective (Over.OverMorphism.ext h))
 
-theorem toMulEqSpecMap (hψ : NumberFieldIdealCondition_2 T ψ) {P : T.Pt R} {x} (h : T.RelativeInequalityAt P o x) :
+theorem toMulEqSpecMap (hψ : NumberFieldIdealCondition_2 T ψ) {P : T.Pt R} {x} (h : T.HasChartCoords P o x) :
     (ψ R P).toMul.left = specMap (homogeneousLocalizationAway_2 x (T.relativeInequalityAtIff h).1 (T.relativeInequalityAtIff h).2 : coordBlowupChartRing ρ o →+* R) ≫ awayMvPolynomial ψ ho := by
   have e : T.map (homogeneousLocalizationAway_2 x (T.relativeInequalityAtIff h).1 (T.relativeInequalityAtIff h).2) (coordBlowupChartRing_2 ho) = P := by
     refine T.ext (T.relativeInequalityAtIff_2 _ (relativeInequalityAt_21 ho)) ?_

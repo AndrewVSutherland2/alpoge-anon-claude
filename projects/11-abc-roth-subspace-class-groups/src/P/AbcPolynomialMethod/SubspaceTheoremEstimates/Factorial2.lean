@@ -392,19 +392,19 @@ theorem factorialInProof_102 : NumberFieldFinitePlaceCondition_9 factorialInProo
   have permInProof_12 : 1 + listHeight L ≤ listHeightLog L := by unfold listHeightLog; linarith
   have hC0Impl : (0 : ℝ) ≤ factorialInProof_108 n q := Nat.cast_nonneg _
   set matrixInProof_34 := ∑ w : InfinitePlace K, (w.mult : ℝ) * Real.log (max 1 (⨆ j, infiniteNorm w (L j))) with hSI
-  set SmoothHypersurfacesImpl := ∑ v ∈ U, Real.log (max 1 (⨆ j, finiteNorm v (L j))) with modMonomialInProof
-  have hMatrixEqBy_20 : 0 ≤ matrixInProof_34 + SmoothHypersurfacesImpl := by
+  set argumentInProof_158 := ∑ v ∈ U, Real.log (max 1 (⨆ j, finiteNorm v (L j))) with modMonomialInProof
+  have hMatrixEqBy_20 : 0 ≤ matrixInProof_34 + argumentInProof_158 := by
     rw [hSI, modMonomialInProof]
     exact add_nonneg (Finset.sum_nonneg fun w _ => mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg
         (le_max_left _ _)))
       (Finset.sum_nonneg fun v _ => Real.log_nonneg (le_max_left _ _))
   have hn0Impl : (0 : ℝ) ≤ n := Nat.cast_nonneg _
   have hAevalGtElim : (0 : ℝ) ≤ (q : ℝ) ^ n := by positivity
-  have h1 : ((n : ℝ) + ((q - n : ℕ) : ℝ) * ((n : ℝ) + 1)) * (matrixInProof_34 + SmoothHypersurfacesImpl) ≤
+  have h1 : ((n : ℝ) + ((q - n : ℕ) : ℝ) * ((n : ℝ) + 1)) * (matrixInProof_34 + argumentInProof_158) ≤
       ((n : ℝ) + ((q - n : ℕ) : ℝ) * ((n : ℝ) + 1)) * (q * ((Module.finrank ℚ K : ℝ) * listHeight L)) :=
     mul_le_mul_of_nonneg_left hSM ha0
   have h3 : ((q - n : ℕ) : ℝ) * ((q : ℝ) ^ n * ((Module.finrank ℚ K : ℝ) * Real.log n.factorial +
-      n * (matrixInProof_34 + SmoothHypersurfacesImpl))) ≤
+      n * (matrixInProof_34 + argumentInProof_158))) ≤
       ((q - n : ℕ) : ℝ) * ((q : ℝ) ^ n * ((Module.finrank ℚ K : ℝ) * Real.log n.factorial +
         n * (q * ((Module.finrank ℚ K : ℝ) * listHeight L)))) :=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (add_le_add (le_refl _)

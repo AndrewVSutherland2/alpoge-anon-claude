@@ -27,7 +27,7 @@ theorem pNeTotalDegree (p1 : IntegralClosureBounds.colIdentityMemValuationSubrin
   exact Int.cast_eq_zero.1 ((comp_aeval_apply x (Algebra.ofId ℤ ℂ) P).trans (Eq.trans (congrArg (aeval · P)
     (funext fun o => by cases o <;> simp [mul_div_cancel₀ _ a3])) ackBound_2.symm))
 
-theorem gen (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (a2' : submoduleMatrix_4) (p2 : F.BinaryPolynomialImpl) (finsuppAntidiagIffDegree : CharZeroCardCondition) (al : LieSubmoduleSubmoduleCondition_6) (existsSubalgebraIsAlgebraic : subalgebraPowerSeries) {g M : ℕ}
+theorem gen (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (a2' : submoduleMatrix_4) (p2 : F.GenericPointDimEqTrdeg) (finsuppAntidiagIffDegree : CharZeroCardCondition) (al : LieSubmoduleSubmoduleCondition_6) (existsSubalgebraIsAlgebraic : subalgebraPowerSeries) {g M : ℕ}
     {𝒯 : Finset (Finset (toLexInProof g M))} (lv : MatrixZModCondition g M 𝒯) (g1 : FromBlocksMetricCondition g M) {c₀ : toLexInProof g M}
     {τ : Pt g} (hτ : τ ∈ pNeEval g) (h0 : spanBound M τ c₀ ≠ 0) : ∃ p ∈ pNeEval g, spanBound M p c₀ ≠ 0 ∧
       (∃ j : SequenceOfBlowupsCondition.matrixInProof_34 g → toLexInProof g M, AlgebraicIndependent ℚ (matrixIdentity_3 M c₀ p ∘ j)) ∧ ∀ Q : MvPolynomial (toLexInProof g M) F.AlgebraicNumbersImpl,
@@ -54,7 +54,7 @@ theorem gen (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (a2' : submoduleMa
   rw [coeff_map]
   exact Subtype.prop _
 
-theorem cutSpanBound (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (a2' : submoduleMatrix_4) (p2 : F.BinaryPolynomialImpl) (finsuppAntidiagIffDegree : CharZeroCardCondition) (al : LieSubmoduleSubmoduleCondition_6) (existsSubalgebraIsAlgebraic : subalgebraPowerSeries) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) : mvPolynomialAeval_10 :=
+theorem cutSpanBound (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (a2' : submoduleMatrix_4) (p2 : F.GenericPointDimEqTrdeg) (finsuppAntidiagIffDegree : CharZeroCardCondition) (al : LieSubmoduleSubmoduleCondition_6) (existsSubalgebraIsAlgebraic : subalgebraPowerSeries) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) : mvPolynomialAeval_10 :=
     fun eq cut g M b G lv c₀ => by
   by_cases h0 : ∃ τ ∈ pNeEval g, spanBound M τ c₀ ≠ 0
   swap

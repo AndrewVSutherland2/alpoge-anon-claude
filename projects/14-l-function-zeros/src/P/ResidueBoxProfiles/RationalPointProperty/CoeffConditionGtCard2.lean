@@ -60,7 +60,7 @@ theorem rationalPointFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl r
   have hL1Impl : 1 ≤ Real.log S₁ := by
     have := Real.log_le_log (Real.exp_pos 1) (show Real.exp 1 ≤ S₁ by linarith [Real.exp_one_lt_d9])
     rwa [Real.log_exp] at this
-  have hc := rationalPointComapSubmodule (e.submoduleCondition_3 v) h
+  have hc := rationalPointComap (e.submoduleCondition_3 v) h
   have hD' : D ≤ S / 10 ^ 9 := by
     have : S / 10 ^ 10 ≤ S / 10 ^ 9 := div_le_div_of_nonneg_left (by linarith) (by norm_num) (by norm_num)
     linarith
@@ -68,12 +68,12 @@ theorem rationalPointFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl r
   rcases isEmpty_or_nonempty σ with hσ | hσ
   ·
     have : IsEmpty Pl := ⟨fun π => hσ.false (e.up π)⟩
-    have key : ∀ X : MixedSampleSpace → Box q, (e.famBox_2 v y).Y X = (comapSubmodule (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) y).Y X := by
+    have key : ∀ X : MixedSampleSpace → Box q, (e.famBox_2 v y).Y X = (comap (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) y).Y X := by
       intro X
       have hconst : (fun o => e.boxInProof_7 v (X o)) = fun _ => (fun π => isEmptyElim π : Pl → Fin 2) := by
         funext o π
         exact isEmptyElim π
-      show (comapSubmodule (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) y).Y X ⊞₂
+      show (comap (e.mvPolynomialDvdAeval v) (e.submoduleCondition_3 v) y).Y X ⊞₂
           (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => e.boxInProof_7 v (X o)) = _
       rw [hconst, valueEqZero_20, ArithmeticProofFramework.RadialMetricAction.valueEqZero_10, ArithmeticProofFramework.RadialMetricAction.boxEqTop]
     have h0 : RationalPointInProof (e.famBox_2 v y) R D o := by
@@ -171,7 +171,7 @@ theorem coeffConditionGtCard_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc :
     [DecidableEq Pl] (e : InjectiveElimCondition Pl rInProof_4 σ) {q : σ → ℕ} [∀ α, NeZero (q α)] {st : σ → ℕ → ℝ → ℝ≥0}
     (ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (st α)) (hζ : ∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) (v : ℤ) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc)
     (hM : (Fintype.card σ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) :
-    CoeffCondition_3 (e.famBox_2 v (FamImpl.productSubmodules fun α => (ζ α).toFamImpl))
+    CoeffCondition_3 (e.famBox_2 v (FamImpl.pi fun α => (ζ α).toFamImpl))
       (sc.G * Fintype.card σ + 60 * Real.sqrt (Fintype.card σ) * Real.log sc.T + 1) ((Fintype.card σ + 3) / sc.T) := by
   intro X hX
   have hX' : IsUniformLocal fun o => e.mvPolynomialDvdAeval v (X o) := comapGt (e.submoduleCondition_3 v) X hX

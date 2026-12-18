@@ -11,8 +11,8 @@ open ArithmeticProofFramework.ZerosVariant
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -77,12 +77,12 @@ theorem ValuationSubringLogBoundTEqTEqData.inlInrLeSelfPow (K : ValuationSubring
   rw [K.hTEqIdentity.2.2.2.1, K.T_eq]
   linarith
 
-def ValuationSubringLogBoundTEqTEqData.MeasurableConditionAlgebraic (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) {ν : Type} (AlgebraicNumbersImpl : ν → ℕ)
+def ValuationSubringLogBoundTEqTEqData.MeasurableConditionAlgebraic (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) {ν : Type} (argumentInProof_130 : ν → ℕ)
     (a : ν × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0) : Prop :=
-  (∀ i, MeasurableCondition sc.n (a i) ∧ g.LamCondition (a i) ∧ ∀ m μ, a i m μ ≤ 1) ∧ ∀ γ, K.CardLogCondition (AlgebraicNumbersImpl γ)
+  (∀ i, MeasurableCondition sc.n (a i) ∧ g.LamCondition (a i) ∧ ∀ m μ, a i m μ ≤ 1) ∧ ∀ γ, K.CardLogCondition (argumentInProof_130 γ)
 
 theorem ValuationSubringLogBoundTEqTEqData.tEq_2 (K : ValuationSubringLogBoundTEqTEqData w c₂ cF sc g realInProof σ p κ) {N : κ → ℕ} (h : ∀ α, K.NumberFieldCloseLogHeightSetupData (N α)) :
     K.U.IntegralIdentityLogCondition N :=
   K.inlInrLeSelfPow fun α => K.inlInrOneLeIffNeZero (h α)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

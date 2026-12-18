@@ -122,7 +122,7 @@ theorem subfieldGtElim_2 {X Y : κ → submoduleProjectiveVarieties} {W : τ →
   rw [hF]
   refine (addBound_17 _ ((Measure.pi fun α => measureInProof_4
       (Sum.elim (fun _ => x) (Sum.elim (fun _ => y) w) α i)).map F) _).trans
-    (add_le_add (discreteMeasurableSpaceLe (ResidueGeometry.Loc.productSubmodules fun α => h.1 α i) F _) ?_)
+    (add_le_add (discreteMeasurableSpaceLe (ResidueGeometry.Loc.pi fun α => h.1 α i) F _) ?_)
   refine (measureLeInl _ (fun α => measureInProof_6 (Q α i)) φ ψ).trans
     (add_le_add (Finset.sum_le_sum fun k _ => ?_) le_rfl)
   exact measureLeExp_5 (x i) (y i) hu.1 (by exact_mod_cast h1 _ i) (by exact_mod_cast h1 _ i)

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 noncomputable section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ReduceAddZpowOfNatTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ReduceAddZpowOfNatTheory
 
 theorem matrixLePow_16 {T β matrixInProof_19 k : ℝ} (hT : 100 ≤ T) (hβ : 1 ≤ β) (isCoprimeAlgebraMap_2 : β ≤ matrixInProof_19) (hk : 0 < k) :
     4 * T ^ (-9 : ℤ) + √(2 * (k * matrixInProof_19 * (β * T ^ 2) * (6 * (4 * T ^ (-9 : ℤ)) * √T + T ^ (-8 : ℤ))) / k) / matrixInProof_19 ≤
@@ -174,4 +174,4 @@ theorem bindLeSubmoduleZMod {submoduleZMod_30 T β ε t nz resInProof_6 hNormIde
   have hPowEqMulNonneg_21 : 0 ≤ ε * x ^ 31 := mul_nonneg hε0.le (hxp 31)
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.ReduceAddZpowOfNatTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.ReduceAddZpowOfNatTheory

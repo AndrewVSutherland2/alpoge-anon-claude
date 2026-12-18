@@ -113,13 +113,13 @@ theorem matrixLeSubMembership (h : ℝ) :
   rw [matrixIdentity_725]
   refine bBound_7 ?_
   rintro ⟨i | i, j | j⟩ <;> simp only [Function.comp, Sum.elim_inl, Sum.elim_inr, subMembership, Tag.mul, add_zero, zero_add]
-  · refine le_sup_of_le_left (le_sup_of_le_left (le_trans ?_ (scalarColumnImageBound_4 _ _ (i, j))))
+  · refine le_sup_of_le_left (le_sup_of_le_left (le_trans ?_ (columnImageBound_4 _ _ (i, j))))
     exact le_rfl
-  · refine le_sup_of_le_left (le_sup_of_le_right (le_sup_of_le_left (le_trans ?_ (scalarColumnImageBound_4 _ _ (i, j)))))
+  · refine le_sup_of_le_left (le_sup_of_le_right (le_sup_of_le_left (le_trans ?_ (columnImageBound_4 _ _ (i, j)))))
     exact le_rfl
-  · refine le_sup_of_le_left (le_sup_of_le_right (le_sup_of_le_right (le_trans ?_ (scalarColumnImageBound_4 _ _ (i, j)))))
+  · refine le_sup_of_le_left (le_sup_of_le_right (le_sup_of_le_right (le_trans ?_ (columnImageBound_4 _ _ (i, j)))))
     exact le_rfl
-  · refine le_sup_of_le_right (le_trans ?_ (scalarColumnImageBound_4 _ _ (i, j)))
+  · refine le_sup_of_le_right (le_trans ?_ (columnImageBound_4 _ _ (i, j)))
     exact le_rfl
 
 variable {v v'}

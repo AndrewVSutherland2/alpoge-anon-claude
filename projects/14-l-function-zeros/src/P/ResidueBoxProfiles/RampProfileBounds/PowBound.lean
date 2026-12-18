@@ -8,16 +8,16 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory_3
+namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.CutOutInWeightImpl
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
 theorem powBoundInProof_558 (c₀ : ℕ) : ∃ c : ℕ, c₀ ≤ c ∧ ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type}
     [Fintype Φ] [DecidableEq Φ] {k₀ : ℤ} {Θ z lo U envInProof US zc δ δ₁ o e Λ : ℝ} {q₁ q₂ q' : ℕ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc δ δ₁ o e Λ → 0 < q₂ →
-    4 ^ artinLSeriesCutOutInWeight β r * sc.T ^ c * q₂ ≤ q₁ → (q₂ : ℝ) * sc.T ^ 20 ≤ q' →
+    4 ^ stepCount β r * sc.T ^ c * q₂ ≤ q₁ → (q₂ : ℝ) * sc.T ^ 20 ≤ q' →
     ∃ elimInProof_9 q₁' R' : ℕ, 0 < elimInProof_9 ∧ 0 < q₁' ∧ (q₂ : ℝ) * sc.T ^ 10 ≤ elimInProof_9 ∧ (elimInProof_9 : ℝ) * sc.T ^ 4 ≤ q' ∧
-      4 ^ artinLSeriesCutOutInWeight β r * (artinLSeriesCutOutInWeight β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁' ∧ (q₁' : ℝ) * sc.T ^ c₀ ≤ q₁ ∧ (q₂ : ℝ) ≤ q₁' ∧
+      4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁' ∧ (q₁' : ℝ) * sc.T ^ c₀ ≤ q₁ ∧ (q₂ : ℝ) ≤ q₁' ∧
       artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 + 2 ≤ R' ∧ (R' : ℝ) ≤ sc.G ^ 4 := by
   refine ⟨c₀ + 22, by omega, ?_⟩
   intro w sc h η β r Φ _ _ k₀ Θ z lo U envInProof US zc δ δ₁ o e Λ q₁ q₂ q' hN hR hq₂ hq₁ hq'
@@ -29,7 +29,7 @@ theorem powBoundInProof_558 (c₀ : ℕ) : ∃ c : ℕ, c₀ ≤ c ∧ ∀ {w : 
   clear h8Impl hT
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
   have hβ := hN.hValuePos
-  have hrN : (r : ℝ) ≤ artinLSeriesCutOutInWeight β r := by
+  have hrN : (r : ℝ) ≤ stepCount β r := by
     have h1 : (r : ℝ) ≤ 60 * r / β := by
       rw [le_div_iff₀ hβ]
       have := hN.hLe_12
@@ -37,9 +37,9 @@ theorem powBoundInProof_558 (c₀ : ℕ) : ∃ c : ℕ, c₀ ≤ c ∧ ∀ {w : 
       nlinarith
     exact h1.trans (Nat.le_ceil _)
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
-  have hN1 : (1 : ℝ) ≤ artinLSeriesCutOutInWeight β r := hr1.trans hrN
+  have hN1 : (1 : ℝ) ≤ stepCount β r := hr1.trans hrN
   have hOneStrictBound_2 : 1 ≤ Θ := hN1.trans hR.realInProof_8
-  have cardInProof_125 : (artinLSeriesCutOutInWeight β r : ℝ) ≤ sc.T :=
+  have cardInProof_125 : (stepCount β r : ℝ) ≤ sc.T :=
     hR.realInProof_8.trans ((le_self_pow₀ hOneStrictBound_2 (by omega)).trans hR.env.hPowBound_10)
   have hOneLeIffNeZeroIdentity_7 : (1 : ℝ) ≤ q₂ := by exact_mod_cast hq₂
   have hPowEqOneLePow_13 : (1 : ℝ) ≤ sc.T ^ 10 := one_le_pow₀ coefficientNormInProof
@@ -48,17 +48,17 @@ theorem powBoundInProof_558 (c₀ : ℕ) : ∃ c : ℕ, c₀ ≤ c ∧ ∀ {w : 
   have hPowEqBy_715 : ((⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ) : ℝ) ≤ 2 * ((q₂ : ℝ) * sc.T ^ 10) := by
     have := Nat.ceil_lt_add_one (show (0 : ℝ) ≤ (q₂ : ℝ) * sc.T ^ 10 by positivity)
     linarith
-  have hMulEqMulNonneg_11 : (1 : ℝ) ≤ (4 : ℝ) ^ artinLSeriesCutOutInWeight β r := one_le_pow₀ (by norm_num)
-  have hB1 : (1 : ℝ) ≤ (4 : ℝ) ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 := by
-    have : (1 : ℝ) ≤ (artinLSeriesCutOutInWeight β r : ℝ) + 1 := by linarith
+  have hMulEqMulNonneg_11 : (1 : ℝ) ≤ (4 : ℝ) ^ stepCount β r := one_le_pow₀ (by norm_num)
+  have hB1 : (1 : ℝ) ≤ (4 : ℝ) ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 := by
+    have : (1 : ℝ) ≤ (stepCount β r : ℝ) + 1 := by linarith
     have := one_le_mul_of_one_le_of_one_le hMulEqMulNonneg_11 this
     exact one_le_mul_of_one_le_of_one_le this hPowEqOneLePow_13
   have hPowBound_126 : ((⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ) : ℝ) ≤
-      (4 : ℝ) ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 * (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ) := by
+      (4 : ℝ) ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 * (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ) := by
     have : (0 : ℝ) ≤ ((⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ) : ℝ) := by positivity
     nlinarith
   have hX1 : (1 : ℝ) ≤
-      (4 : ℝ) ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 * (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ) := by
+      (4 : ℝ) ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 * (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ) := by
     linarith
   have hρ : ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ) ≤ 3 * sc.T := by
     simp only [artinLSeriesCutOutInWeight_2]; push_cast; linarith
@@ -69,7 +69,7 @@ theorem powBoundInProof_558 (c₀ : ℕ) : ∃ c : ℕ, c₀ ≤ c ∧ ∀ {w : 
     (le_self_pow₀ hhT (by omega)).trans hR.env.hPowBound_5
   have hMap_15 : (8 : ℝ) ≤ sc.G := by nlinarith
   refine ⟨⌈(q₂ : ℝ) * sc.T ^ 10⌉₊,
-    ⌈(4 : ℝ) ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 * (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ)⌉₊,
+    ⌈(4 : ℝ) ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 * (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ)⌉₊,
     ⌈artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) * sc.G ^ 2 + 2⌉₊, ?_, ?_, hPowEqLeCeil_14, ?_, ?_, ?_, ?_, Nat.le_ceil _, ?_⟩
   · exact Nat.ceil_pos.mpr (by positivity)
   · exact Nat.ceil_pos.mpr (by linarith)
@@ -86,21 +86,21 @@ theorem powBoundInProof_558 (c₀ : ℕ) : ∃ c : ℕ, c₀ ≤ c ∧ ∀ {w : 
       _ ≤ q' := hq'
   · exact_mod_cast Nat.le_ceil _
   · have hc := Nat.ceil_lt_add_one (show (0 : ℝ) ≤
-      (4 : ℝ) ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 * (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ) by positivity)
-    have h2 : (4 : ℝ) * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) ≤ sc.T ^ 2 := by nlinarith
+      (4 : ℝ) ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 * (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ) by positivity)
+    have h2 : (4 : ℝ) * ((stepCount β r : ℝ) + 1) ≤ sc.T ^ 2 := by nlinarith
     have hPc : (0 : ℝ) ≤ sc.T ^ c₀ := by positivity
-    calc ((⌈(4 : ℝ) ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 *
+    calc ((⌈(4 : ℝ) ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 *
             (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ)⌉₊ : ℕ) : ℝ) * sc.T ^ c₀
-        ≤ (2 * ((4 : ℝ) ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 *
+        ≤ (2 * ((4 : ℝ) ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 *
             (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ))) * sc.T ^ c₀ := by gcongr; linarith
-      _ ≤ (2 * ((4 : ℝ) ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 *
+      _ ≤ (2 * ((4 : ℝ) ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 *
             (2 * ((q₂ : ℝ) * sc.T ^ 10)))) * sc.T ^ c₀ := by gcongr
-      _ = (4 : ℝ) ^ artinLSeriesCutOutInWeight β r * (4 * ((artinLSeriesCutOutInWeight β r : ℝ) + 1)) * sc.T ^ (20 + c₀) * q₂ := by ring
-      _ ≤ (4 : ℝ) ^ artinLSeriesCutOutInWeight β r * sc.T ^ 2 * sc.T ^ (20 + c₀) * q₂ := by gcongr
-      _ = (4 : ℝ) ^ artinLSeriesCutOutInWeight β r * sc.T ^ (c₀ + 22) * q₂ := by ring
+      _ = (4 : ℝ) ^ stepCount β r * (4 * ((stepCount β r : ℝ) + 1)) * sc.T ^ (20 + c₀) * q₂ := by ring
+      _ ≤ (4 : ℝ) ^ stepCount β r * sc.T ^ 2 * sc.T ^ (20 + c₀) * q₂ := by gcongr
+      _ = (4 : ℝ) ^ stepCount β r * sc.T ^ (c₀ + 22) * q₂ := by ring
       _ ≤ q₁ := hq₁
   · have : (q₂ : ℝ) ≤ (q₂ : ℝ) * sc.T ^ 10 := le_mul_of_one_le_right (by positivity) hPowEqOneLePow_13
-    have := Nat.le_ceil ((4 : ℝ) ^ artinLSeriesCutOutInWeight β r * ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * sc.T ^ 10 *
+    have := Nat.le_ceil ((4 : ℝ) ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 *
       (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ))
     linarith
   · have hc := Nat.ceil_lt_add_one (show (0 : ℝ) ≤ artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) * sc.G ^ 2 + 2 by
@@ -121,4 +121,4 @@ theorem powBoundInProof_558 (c₀ : ℕ) : ∃ c : ℕ, c₀ ≤ c ∧ ∀ {w : 
         _ = sc.G ^ 4 := by ring
     linarith
 
-end ArtinLSeries.CutOutInWeightImpl.EnvBoxTheory_3
+end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3

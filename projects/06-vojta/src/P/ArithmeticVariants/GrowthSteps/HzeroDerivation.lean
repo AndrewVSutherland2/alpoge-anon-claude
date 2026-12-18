@@ -2,7 +2,7 @@ import P.ArithmeticVariants.GrowthSteps.MvPolynomialAlgebraicIndependent
 import P.ArithmeticVariants.GrowthSteps.DomainGtForm
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2
 open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.V.GrowthSteps.FinsetProdPowSubTheory
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 
@@ -80,4 +80,4 @@ theorem hzeroDerivation_2 : SubringAlgebraMapCondition_2 := by
   · exact hvT l hl
   · exact congrFun hw ⟨l, hl⟩
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2

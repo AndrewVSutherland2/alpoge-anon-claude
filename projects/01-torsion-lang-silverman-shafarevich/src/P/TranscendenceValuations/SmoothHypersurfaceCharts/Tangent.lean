@@ -70,7 +70,7 @@ theorem valuationBound_86 (D : Fin n → Derivation k E E) (O : ValuationSubring
     rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
     exact (mul_le_of_le_one_right' (Finset.prod_le_one' fun _ _ => (O.valuation_le_one_iff _).2 (h _ _))).trans (hi _)
 
-theorem tangentImpl [CharZero k] (O : ValuationSubring E) (hO : KillKillData k O) (δ : Derivation k E E) (hδ : ∀ a ∈ O, δ a ∈ O) (e : E) (e0 : e ≠ 0)
+theorem valuation_derivation_lt_one [CharZero k] (O : ValuationSubring E) (hO : KillKillData k O) (δ : Derivation k E E) (hδ : ∀ a ∈ O, δ a ∈ O) (e : E) (e0 : e ≠ 0)
     (e1 : O.valuation e < 1) (he : δ e / e ∈ O) (x : E) (hx : O.valuation x < 1) : O.valuation (δ x) < 1 := by
   have := hO.1
   have := zeroLocusGt k E
@@ -113,7 +113,7 @@ theorem chartAtEqFderiv (F : subringInProof_4 z D) (D' : Fin n → Derivation k 
   exact evalIdentity_30 F.dual (AlgHom.id k E) D' u
 
 theorem idealMemAdjoin (F : subringInProof_4 z D) (D' : Fin n → Derivation k E E) (O : ValuationSubring E) (h : ∀ b, ∀ a ∈ O, D' b a ∈ O) {M : ℕ} {g : E}
-    (hg : RelativeInequalityAt D O M g 1) : g * evalInProof D' z ^ M ∈ O := by
+    (hg : BoundedByJacobianPow D O M g 1) : g * evalInProof D' z ^ M ∈ O := by
   obtain ⟨u, hu, h1⟩ := hg
   have h2 := valuationLeOne_18 D' O u fun a b => h a _ (hu b)
   rw [chartAtEqFderiv F, map_mul] at h2
@@ -136,7 +136,7 @@ theorem logBound_184 (F : subringInProof_4 z D) (D' : Fin n → Derivation k E E
         mul_le_mul' le_rfl ((mul_le_mul' le_rfl (pow_le_pow_right_of_le_one' isUnitInProof_122 hs)).trans hg)
     _ ≤ O.valuation π ^ M := by rw [← mul_pow]; exact pow_le_pow_left' h M
 
-theorem freeAlgebraLePow (valuationIff : RelativeInequalityAtValuation) (F : subringInProof_4 z D) {A : Subalgebra k E} {𝓛 : Set (ValuationSubring E)} (c : HasDerivAtCondition A 𝓛) (D' : Fin n → Derivation k E E)
+theorem freeAlgebraLePow (valuationIff : BoundedByJacobianPowValuation) (F : subringInProof_4 z D) {A : Subalgebra k E} {𝓛 : Set (ValuationSubring E)} (c : HasDerivAtCondition A 𝓛) (D' : Fin n → Derivation k E E)
     (hD : ∀ b, ∀ a ∈ A, D' b a ∈ A) (finsuppStrictBound : evalInProof D' z ≠ 0) (q : E)
     (hq : ∀ O ∈ 𝓛, ∀ (u : Fin n → E) i, IsTranscendenceBasisValuation k O u i → IooCarrierCondition O (u i) → q ∈ O) (O : ValuationSubring E) (hO : ∀ a ∈ A, a ∈ O) : q ∈ O := by
   refine c.completionEqZero q (fun O' h' => ?_) O hO
@@ -146,11 +146,11 @@ theorem freeAlgebraLePow (valuationIff : RelativeInequalityAtValuation) (F : sub
   · exact hq O' h' u i h1 h2
 
 omit [CharZero k] in
-theorem relativeInequalityAt_37 {O : ValuationSubring E} (h : ∀ a, RelativeInequalityAt D O 1 a 1) (M : ℕ) (g : E) : RelativeInequalityAt D O (M + 1) g 1 := by
+theorem relativeInequalityAt_37 {O : ValuationSubring E} (h : ∀ a, BoundedByJacobianPow D O 1 a 1) (M : ℕ) (g : E) : BoundedByJacobianPow D O (M + 1) g 1 := by
   simpa using ((h 1).pow M).mul (h g)
 
 theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (ex : ∀ A : Subalgebra k E, A.FG → IsFractionRing A E → ∃ 𝓛, HasDerivAtCondition A 𝓛) {q : ℕ} (y : Fin q → E)
-    (μ : ValuationSubring E → ℕ) (F : subringInProof_4 z D) (fixedFieldMemIcc : AdjoinRangeCondition_10 k y μ) : ∃ 𝒜, UnivRelativeInequalityAtCondition D μ 𝒜 := by
+    (μ : ValuationSubring E → ℕ) (F : subringInProof_4 z D) (fixedFieldMemIcc : AdjoinRangeCondition_10 k y μ) : ∃ 𝒜, UnivBoundedByJacobianPowCondition D μ 𝒜 := by
   obtain ⟨q₁, P, A, z₁, D₁, hA, isAdicCompleteIdeal_2⟩ := o.toFrameInProof k E (range y) (finite_range y) fixedFieldMemIcc.1
   obtain ⟨q₂, B, e, D₂, z₂, hB, cBImpl⟩ := o.projectiveVarieties_6 k E n z (range y) F.fg F.tb (finite_range y)
   obtain rfl : P = n := by
@@ -180,7 +180,7 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (ex : ∀ A : Subal
     hValuationSubring_2 _ (fun ν => kf _ _ (locInProof_63 ν) (hA ν).1 (specInProof ν)) fun ν => kf _ _ (hlowerEq ν) (hB ν).1 (specInProof_3 ν), fun M g H => ?_⟩
   have one : ∀ (O : ValuationSubring E) (π : E), (∀ i, y i ∈ O) → g * π ^ (M - M ⌈/⌉ μ O) = g := fun O π h => by
     rw [fixedFieldMemIcc.2.1 O h, ceilDiv_one, Nat.sub_self, pow_zero, mul_one]
-  have hRelativeInequalityAtEqBy_2 : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → RelativeInequalityAt D O M (g * π ^ M) 1 := by
+  have hRelativeInequalityAtEqBy_2 : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → BoundedByJacobianPow D O M (g * π ^ M) 1 := by
     intro O hO π hπ
     obtain ⟨ν, sub, -, dt⟩ := cBImpl O hO.2
     have e1 : (Matrix.of fun b i => D₂ ν b (z₂ ν i) / z₂ ν i).det = (∏ i, z₂ ν i)⁻¹ * evalInProof (D₂ ν) (z₂ ν) := by
@@ -207,7 +207,7 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (ex : ∀ A : Subal
         rw [one_mul] at h6Impl
         have valuationSubringInProof_7 := (o.uniformBounds k E F.fg (Fin P) O' u i h1).2.1
         exact logBound_184 F _ O' u (u i) h2.1 h2.2.1.le (valuationBound_86 _ O' u (fun a b => mvPolynomialIff a _ (valuationSubringInProof_7 b)) i _ fun a => h2.2.2 _
-          (tangentImpl O' comapInProof _ (mvPolynomialIff a) (e ν) (hB ν).2.2.1 h4 (constantCoeffEqAdd _ ((hB ν).2.2.2.2 a).2) _ h2.2.1)) (Nat.sub_le _ _) h6Impl
+          (valuation_derivation_lt_one O' comapInProof _ (mvPolynomialIff a) (e ν) (hB ν).2.2.1 h4 (constantCoeffEqAdd _ ((hB ν).2.2.2.2 a).2) _ h2.2.1)) (Nat.sub_le _ _) h6Impl
     rcases o.valuationIff k E F.fg (Fin P) z D F O hO with h | ⟨u, i, h1, h2⟩
     · rcases M with _ | M
       · rw [pow_zero] at hq ⊢

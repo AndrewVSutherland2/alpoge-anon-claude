@@ -76,7 +76,7 @@ theorem evalEqFderiv {y' : ι → L} {h h' : Fin c → κ → K} {H H' : Fin c �
 end fEqFinrank
 open fEqFinrank
 
-theorem heightTransfer_2 : HeightTransferImpl := by
+theorem heightTransfer_2 : InvariantUnderEmbedding := by
   intro ι K L _ _ _ φ E b p y
   have z : ∀ {s : K}, φ s ≠ 0 ↔ s ≠ 0 := map_ne_zero φ
   have j0Impl : ∀ (u : Fin p → K) (v : Fin p → Fin p → K), arithmeticEqMvPolynomial (φ ∘ u) (fun a i => φ (v a i)) ≠ 0 ↔ arithmeticEqMvPolynomial u v ≠ 0 := fun u v => by rw [evalInProof, z]

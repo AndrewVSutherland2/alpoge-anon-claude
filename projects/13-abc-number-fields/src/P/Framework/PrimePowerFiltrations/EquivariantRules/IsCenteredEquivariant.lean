@@ -188,7 +188,7 @@ private theorem matrixConditionSmulEq {D : MixedSampleSpace → Γ} {T : MixedSa
     (ha : IsFixedByStabilizer T a) (ϱ : ℝ≥0) : a ⊞₂ ϱ • entropyFiltration W (pairVariables D Z) = (a ⊞₂ ϱ • entropyFiltration W D) ⊞₂ ϱ • entropyFiltration W Z ∧
       a ⊞₂ ϱ • entropyFiltration W (pairVariables D Z) = ϱ • entropyFiltration W D ⊞₂ (a ⊞₂ ϱ • entropyFiltration W Z) := by
   have n := (matrixCondition (W := W) h.1).smul ϱ
-  have subringInProof_8 := (submoduleMatrix_122 (W := W) (h.2.1.rootSharpMordellConjecture hZImpl) ϱ).mono hZImpl
+  have subringInProof_8 := (submoduleMatrix_122 (W := W) (h.2.1.of_isDeterminedBy hZImpl) ϱ).mono hZImpl
   have e₁ := (distIdentity_3 h n (submoduleMatrix_122 h.1 ϱ) ha subringInProof_8).2
   have e₂ := (distIdentity_3 h n (submoduleMatrix_122 h.1 ϱ) subringInProof_8 ha).2
   rw [← boxIdentity, ← (entropyFiltration_pair_and_orthogonal_of_indep (h.mono (submoduleInjectiveSubmodule D) hZImpl)).1, boxMidIdentityEq _ a, boxMidIdentityEq _ a] at e₂
@@ -206,12 +206,12 @@ theorem distBoundMove {δ : ℝ} {x : (MixedSampleSpace → Γ) → W.M.F} (hx :
   obtain ⟨D, t⟩ := qEqZero hE hi
   have hIndepIdentity_93 := distBound_263 hx h t
   have move₂ := distBound_263 hx h ((t.left fun p => κ p.2).right fun z => -κ z)
-  have statement_eq_proof_type : entropyFiltration W (pairVariables (fun ω => D ω + -κ (Z ω)) Z) = entropyFiltration W (pairVariables D Z) :=
+  have argumentInProof_159 : entropyFiltration W (pairVariables (fun ω => D ω + -κ (Z ω)) Z) = entropyFiltration W (pairVariables D Z) :=
     leAntisymmSetoidBoundEq (dependsOnGt (fun p : Γ × Δ => (p.1 + -κ p.2, p.2)) (pairVariables D Z)) fun ω ω' e => by
       obtain ⟨e₁, e₂⟩ := Prod.ext_iff.1 e
       exact Prod.ext (add_right_cancel (e₁.trans (congrArg (fun z => D ω' + -κ z) e₂.symm))) e₂
   have sum : (fun ω => E ω + κ (Z ω) + (D ω + -κ (Z ω))) = fun ω => E ω + D ω := funext fun _ => by abel
-  rw [statement_eq_proof_type, sum] at move₂
+  rw [argumentInProof_159, sum] at move₂
   have f₁ : IsFixedByStabilizer (pairVariables E Z) (x fun ω => E ω + κ (Z ω)) :=
     (hx.aevalEqU (shift hE hi κ).1).mono (dependsOnGt (fun p : Γ × Δ => p.1 + κ p.2) (pairVariables E Z))
   have f₂ : IsFixedByStabilizer (pairVariables E Z) (x E) := (hx.aevalEqU hE).mono (submoduleInjective E Z)
@@ -263,10 +263,10 @@ private theorem distLeMul_100 {D V : MixedSampleSpace → Γ} (hD : IsUniformLoc
     dist (entropyFiltration W fun ω => D ω + V ω) (entropyFiltration W D) ≤ 2 * √(H V) := by
   have valuationLtOne_7 : H (pairVariables (fun ω => D ω + V ω) D) ≤ H D + H V :=
     (logIdentityCardBoundLe (hD.1.evalEqZero hV) (dependsOnGt (fun p : Γ × Γ => (p.1 + p.2, p.1)) (pairVariables D V))).trans (addBound_24 hD.1 hV)
-  have statement_eq_proof_type : H (fun ω => D ω + V ω) = H D := hD'.H.trans hD.H.symm
+  have argumentInProof_159 : H (fun ω => D ω + V ω) = H D := hD'.H.trans hD.H.symm
   have root : √(H (pairVariables (fun ω => D ω + V ω) D) - H D) ≤ √(H V) := Real.sqrt_le_sqrt (by linarith)
   have := dist_entropyFiltration_le_sqrt_condEntropy_add (W := W) hD'.1 hD.1
-  rw [statement_eq_proof_type] at this
+  rw [argumentInProof_159] at this
   linarith
 theorem distLeAdd {δ : ℝ} {x : (MixedSampleSpace → Γ) → W.M.F} (hx : Eqv x) {ϱ : ℝ≥0} (h : DistSubmoduleCondition δ x fun E => ϱ • entropyFiltration W E)
     {E₁ E₂ : MixedSampleSpace → Γ} (h₁ : IsUniformLocal E₁) (h₂ : IsUniformLocal E₂) :
@@ -344,7 +344,7 @@ theorem polynomialIffBound {δ : ℝ} {y q : (MixedSampleSpace → Γ) → W.M.F
   rw [boxMidIdentityEq _ (q E'), boxMidIdentityEq _ (q E')] at isOpenMemTarget
   rw [projectionToBaseCongrMatrixEq algebraicIndependentGt_7.symm (submoduleInjectiveSubmodule _) n algebraMapIdentity_5 (hy.aevalEqU hS), uIdentity_4 (hy.aevalEqU hS), NNReal.coe_one, one_mul] at evalBoundInProof
   have triImpl := dist_triangle (y fun ω => E ω + E' ω) (projFixedByStabilizer (fun ω => E ω + E' ω) (q E' ⊞₂ y E)) 0
-  have statement_eq_proof_type := conjHEEq hy hS hE
+  have argumentInProof_159 := conjHEEq hy hS hE
   have short : radius (projFixedByStabilizer (fun ω => E ω + E' ω) (q E' ⊞₂ y E)) ≤ radius (q E) + radius (polynomialIff (y E)) :=
     abs_le_of_sq_le_sq' (by nlinarith [mul_nonneg (valueNonneg (q E)) (valueNonneg (polynomialIff (y E)))])
       (add_nonneg (valueNonneg _) (valueNonneg _)) |>.2

@@ -323,7 +323,7 @@ theorem adjugateSub (addBound_3 : F.LieSubmoduleCondition) : SubgroupSubalgebraS
     show matrixInProof_4 (s⁻¹ • C) = ((s⁻¹ : ℚ) : ℝ) • matrixInProof_4 C from Matrix.ext fun i j => Rat.cast_mul _ _, map_smul, LinearMap.smul_apply, eCImpl,
     supportIdentity hp fun a m => h5 a m _ (matrixEqCast_2 z ▸ commuteSpanInsert q), smul_zero, mul_zero, Int.cast_zero]
 
-theorem valuationPrimesMulVecLin_2 (lv : F.CanonicalHeightsImpl) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : SubMembershipValuationPrimes := fun D y γ m => by
+theorem valuationPrimesMulVecLin_2 (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : SubMembershipValuationPrimes := fun D y γ m => by
   have g := (((lv D 3).1 γ).1 m).1
   have tt : ∀ V, D.valuationPrimes V y → D.valuationPrimes (V.map (algebraMapIffMul γ).mulVecLin) (arithmeticAction γ y) := fun V t =>
     TorCondition.matrixEqArithmeticAction γ ▸ (mulVecLinArithmeticAction D D _ V y ((lv D 1).2 γ g) t.1).2.2.2.2 t

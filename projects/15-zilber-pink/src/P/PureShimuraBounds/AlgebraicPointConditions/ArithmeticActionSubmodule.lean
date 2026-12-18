@@ -57,7 +57,7 @@ theorem vMembership_26 (c : CutOutOverField D.L D.y₀ Θ K ω V) {σ : ℂ ≃+
   have : MvPolynomial.map σ.toRingHom P = P := MvPolynomial.ext _ _ fun d => (coeff_map _ _ _).trans (f _ ((g P p).2 d))
   rw [← this, eval_map]
   exact (eval₂_comp σ.toRingHom x P).symm.trans (by rw [m.2 P p x w, map_zero])
-variable (lv : PureShimura.F.CanonicalHeightsImpl)
+variable (lv : PureShimura.F.MemCongruenceSubgroupIff)
 include lv
 theorem coneIdentity_39 (h : ∀ i, IsForm D.L D.y₀ Γ k (Θ i)) (l : Γ ≤ D.subMembership M) (g : γ ∈ Γ) (y : MatrixMvPolynomialCondition D.n ℝ) :
     cone D.L D.y₀ Θ {arithmeticAction γ y} = cone D.L D.y₀ Θ {y} := by

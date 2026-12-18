@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.FamilyOperations.FamZMod
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 
 @[expose] public section
 
@@ -108,7 +108,7 @@ theorem inrIdentity_44 (V : Box (fun a : σ' => q (d (Sum.inl a))) × Box (fun b
   simp [boxInProof_19]
 
 theorem famIdentity_2 (F : ∀ α, FamImpl w (ZMod (q α))) (X : MixedSampleSpace → Box fun a : σ' => q (d (Sum.inl a)))
-    (hX : IsUniformLocal X) : (famZMod_12 d (FamImpl.productSubmodules F)).Y X = (FamImpl.productSubmodules fun a => F (d (Sum.inl a))).Y X := by
+    (hX : IsUniformLocal X) : (famZMod_12 d (FamImpl.pi F)).Y X = (FamImpl.pi fun a => F (d (Sum.inl a))).Y X := by
   obtain ⟨U, hU, hUX⟩ := isRatLeSqrt (Box fun b : σ'' => q (d (Sum.inr b))) hX.1
   have evalInProof_31 : IsUniformLocal (pairVariables X U) := indepIff.2 ⟨hX, hU, hUX.symm⟩
   have hV : IsUniformLocal fun o => boxInProof_19 d (pairVariables X U o) := comapGt (boxInProof_15 d) _ evalInProof_31
@@ -129,20 +129,20 @@ theorem famIdentity_2 (F : ∀ α, FamImpl w (ZMod (q α))) (X : MixedSampleSpac
     congr 1
     funext o
     exact inrIdentity_44 d _ b
-  have hfix : ResidueGeometry.IsFixedByStabilizer X ((FamImpl.productSubmodules fun a => F (d (Sum.inl a))).Y X) :=
-    (FamImpl.productSubmodules fun a => F (d (Sum.inl a))).fix X hX
-  have hFamIdentity_6 : ResidueGeometry.IsFixedByStabilizer U ((FamImpl.productSubmodules fun b => F (d (Sum.inr b))).Y U) :=
-    (FamImpl.productSubmodules fun b => F (d (Sum.inr b))).fix U hU
-  have hNUImpl : IsPolarToInvariants ((FamImpl.productSubmodules fun b => F (d (Sum.inr b))).Y U) :=
-    matrixCondition_2 ((FamImpl.productSubmodules fun b => F (d (Sum.inr b))).mean U hU)
+  have hfix : ResidueGeometry.IsFixedByStabilizer X ((FamImpl.pi fun a => F (d (Sum.inl a))).Y X) :=
+    (FamImpl.pi fun a => F (d (Sum.inl a))).fix X hX
+  have hFamIdentity_6 : ResidueGeometry.IsFixedByStabilizer U ((FamImpl.pi fun b => F (d (Sum.inr b))).Y U) :=
+    (FamImpl.pi fun b => F (d (Sum.inr b))).fix U hU
+  have hNUImpl : IsPolarToInvariants ((FamImpl.pi fun b => F (d (Sum.inr b))).Y U) :=
+    matrixCondition_2 ((FamImpl.pi fun b => F (d (Sum.inr b))).mean U hU)
   rw [famZMod_12, pushIdentity _ X U evalInProof_31]
   change projFixedByStabilizer X (boxSum Finset.univ fun α => (F α).Y fun o => boxInProof_19 d (pairVariables X U o) α) = _
   rw [spanIdentity_145 hK d hxK, edgeInProof_6, hdrop, boxMidIdentityEq]
-  change projFixedByStabilizer X ((FamImpl.productSubmodules fun b => F (d (Sum.inr b))).Y U ⊞₂ (FamImpl.productSubmodules fun a => F (d (Sum.inl a))).Y X) = _
+  change projFixedByStabilizer X ((FamImpl.pi fun b => F (d (Sum.inr b))).Y U ⊞₂ (FamImpl.pi fun a => F (d (Sum.inl a))).Y X) = _
   rw [projectionToBaseCongrMatrixEq hUX (fun _ _ e => e) hNUImpl hFamIdentity_6 hfix, uIdentity_26 hfix]
 
-theorem comapSubmoduleIdentity_79 {Γ Γ' : Type} [Fintype Γ] [Fintype Γ'] {f g : Γ' → Γ} (hfg : f = g)
-    (hf : ResidueGeometry.SubmoduleCondition_3 f) (hg : ResidueGeometry.SubmoduleCondition_3 g) (y : FamImpl w Γ) : comapSubmodule f hf y = comapSubmodule g hg y := by
+theorem comapIdentity_79 {Γ Γ' : Type} [Fintype Γ] [Fintype Γ'] {f g : Γ' → Γ} (hfg : f = g)
+    (hf : ResidueGeometry.SubmoduleCondition_3 f) (hg : ResidueGeometry.SubmoduleCondition_3 g) (y : FamImpl w Γ) : comap f hf y = comap g hg y := by
   subst hfg
   rfl
 
@@ -165,7 +165,7 @@ theorem surjectiveInlIdentity : (boxInProof_19 d (q := q)) = fun V => (ResidueFa
 theorem unfoldEqInProof_21 (y : FamImpl w (Box q)) : famZMod_12 d y = ResidueFamilyEstimates.famZMod_25 d.symm y := by
   unfold famZMod_12 ResidueFamilyEstimates.famZMod_25
   congr 1
-  exact comapSubmoduleIdentity_79 (surjectiveInlIdentity d) _ _ _
+  exact comapIdentity_79 (surjectiveInlIdentity d) _ _ _
 
 end Drop
 

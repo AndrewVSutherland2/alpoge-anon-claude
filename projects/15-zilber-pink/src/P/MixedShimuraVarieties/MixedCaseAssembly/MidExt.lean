@@ -7,7 +7,7 @@ import P.MixedShimuraVarieties.MixedCaseAssembly.DerivInd
 import P.MixedShimuraVarieties.MixedCaseAssembly.BIsHomogeneousX
 import P.MixedShimuraVarieties.MixedCaseAssembly.MvPolynomial
 import P.MixedShimuraVarieties.MixedCaseAssembly.C0Deriv
-import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.ProductSubmodules2
+import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.AnalyticAt
 import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.InstNoIndexOfNat
 import P.SiegelSubdomainBounds.SymplecticEmbeddingZilberPink.MatrixMulTraceMulCycle
 
@@ -58,7 +58,7 @@ theorem symCondition_2 (r : TruncCarrier) (e : Ext) : OfAddZModCondition ∧ Sym
   have extInProof_25 : MatrixPosDefCondition_4 := r.extInProof_25 e.extInProof
   have extInProof_54 : StabSubringCondition_3 := r.extInProof_54 hHV hHT extInProof_4
   have extInProof_80 : StabSubringCondition_4 := r.extInProof_80 e.extInProof e.hJ1 e.idealCondition e.extInProof_18 extInProof_53 extInProof_25 extInProof_22 extInProof_54
-  have torsionPoints_3 : TorsionPointsImpl := r.torsionPoints_3
+  have torsionPoints_3 : MatrixCoeffAlgebraHopf := r.torsionPoints_3
   have hD0 : D0Impl := r.hD0 torsionPoints_3 extInProof_81 extInProof_75 extInProof_64 extInProof_80
   have extInProof_60 : SubmoduleSpanCondition_21 := r.extInProof_60 extInProof_22 extInProof_89
   have hW1Impl : uniformPointsIffValuationSubring := r.hW1Impl extInProof_81 extInProof_16 extInProof_75 extInProof_64 extInProof_80 hD0 extInProof_60

@@ -85,7 +85,7 @@ theorem idealInProof_40 (auImpl : SubfieldCountableCondition) (cn : BasisAevalId
 def SubmoduleSubmoduleSubMembership : Prop := ∀ (D : Dt) (M : ℕ) U y, 0 < M → D.SubSubmoduleCondition U y → ∃ 𝒞 : Set D.IsCompactIndLinearIndependentYData, 𝒞.Finite ∧
   (∀ x ∈ D.submoduleSubmodule U y, ∃ γ ∈ D.subMembership M, ∃ a ∈ 𝒞, arithmeticAction γ x ∈ a.set) ∧
   ∀ a ∈ 𝒞, a.K ⊆ D.submoduleSubmodule U y ∧ (∀ j, zeroLocusGt (a.N j) ∈ U) ∧ ∃ k f, 0 < k ∧ D.subringInProof_4 M k f ∧ SubmoduleCondition a k f
-theorem redSubMembership (red : SubmoduleIsHomogeneousCondition) (auImpl : SubfieldCountableCondition) (lv : F.CanonicalHeightsImpl) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (submoduleInProof_37 : F.RelBoundSubmoduleSubmoduleCondition) (cn : BasisAevalIdentityCondition) (subringInProof_501 : SubalgebraCastGtCondition) (bp : SubmoduleSubmoduleSubringCondition) : SubmoduleSubmoduleSubMembership := by
+theorem redSubMembership (red : SubmoduleIsHomogeneousCondition) (auImpl : SubfieldCountableCondition) (lv : F.MemCongruenceSubgroupIff) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (submoduleInProof_37 : F.RelBoundSubmoduleSubmoduleCondition) (cn : BasisAevalIdentityCondition) (subringInProof_501 : SubalgebraCastGtCondition) (bp : SubmoduleSubmoduleSubringCondition) : SubmoduleSubmoduleSubMembership := by
   intro D M U y M0 h
   obtain ⟨c, PP, c0, red⟩ := red D
   have ia := fun γ : D.subMembership 3 => (((lv D 3).1 γ.1).1 γ.2).1

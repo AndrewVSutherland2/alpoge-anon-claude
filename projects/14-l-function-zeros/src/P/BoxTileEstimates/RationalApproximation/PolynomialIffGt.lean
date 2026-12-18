@@ -15,7 +15,7 @@ public import P.BoxTileEstimates.RationalApproximation.HcposSqrt
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.ExistsLeOfExpectLeExpectSumCommTheory
+namespace ArtinLSeries.CoreApproximation.ExistsLeOfExpectLeExpectSumCommTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData}
@@ -246,4 +246,4 @@ theorem polynomialIffGt (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) (h
   rw [dist_comm y x] at hyx
   linarith
 
-end ArtinLSeries.FullImpl.ExistsLeOfExpectLeExpectSumCommTheory
+end ArtinLSeries.CoreApproximation.ExistsLeOfExpectLeExpectSumCommTheory

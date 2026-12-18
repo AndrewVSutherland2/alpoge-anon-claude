@@ -31,8 +31,8 @@ theorem langCondition_18 (size : ModelConditionCondition_7) (all : ArithmeticVar
   have hJumpEqSize_2 : SizeCalculus.ModelCondition (jump^[6] G) := size G hG hC _ fun b => hG.jumpLeRoot 3 3 b
   have point : Field.FamGenCondition (jump^[6] G) := Field.liftCondition_2 _ _ (liftJump hG 5 fun _ => le_rfl) hJumpEqSize
   have quot : NumberFieldQuotOfSizeCondition (jump^[5] G) := finrankFinrankPos_3 _ _ (liftJump hG 4 fun _ => le_rfl)
-  have root : LangImpl.NumberFieldPolynomialCondition (jump^[6] G) := hliftHquot _ _ (liftJump hG 5 fun _ => le_rfl) quot
-  have sections : LangImpl.PairAlgebraicIndependentCondition_2 (jump^[7] G) :=
+  have root : PairHeightBounds.NumberFieldPolynomialCondition (jump^[6] G) := hliftHquot _ _ (liftJump hG 5 fun _ => le_rfl) quot
+  have sections : PairHeightBounds.PairAlgebraicIndependentCondition_2 (jump^[7] G) :=
     langCondition _ _ (liftJump hG 6 fun _ => le_rfl) hJumpEqSize_2 point root
   have impArithmeticGt : AbcStatementPairCondition (jump^[7] G) (atSum (jump^[7] G)) := (all G hG hC _ fun _ => le_rfl).2.2.2.2.2
   exact langCondition_10 _ _ (liftJump hG 7 hG') sections impArithmeticGt

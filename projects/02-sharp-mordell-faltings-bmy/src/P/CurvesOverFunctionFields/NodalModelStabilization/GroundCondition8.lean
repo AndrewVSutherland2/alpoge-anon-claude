@@ -84,7 +84,7 @@ theorem groundCondition_3 : GroundCondition_20 := by
     have primrecGtUnpair := hu.2 (S.topInProof β) (.inr rfl)
     have h1 := (hI L Ω F t hB X b S M hM β c C.m hc0 hc.idealMembership hc.mid).1 u hu.genMembership_2
     rw [β.2.aevalEqC hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2 (c := 1) (by simpa using u1.2), map_one] at h1
-    have h2 := hW.smulSubMulLtMulOfPosLeftEq hC hR g2 P (a := algebraMap Ω F 1) (a' := u) (by simpa [CutOutInWeightImpl.scaleInProof] using h1)
+    have h2 := hW.smulSubMulLtMulOfPosLeftEq hC hR g2 P (a := algebraMap Ω F 1) (a' := u) (by simpa [RationalComponent.scaleInProof] using h1)
     rw [hW.algebraMapEqZero_11 hC hR P one_ne_zero] at h2
     have z1Impl := valueEqZero_413 (p := fun x => M.Over x β ∧ C.τ x = l) fun x hx => (hu.1 x hx.1).1
     simp only [φ, h2, hV.valuationIdentityIdentity_37 hC hR _ u1.1, hV.valuationIdentityIdentity_37 hC hR _ primrecGtUnpair.1, β.2.valuationIdentityEqZero_2 hC u1.2,

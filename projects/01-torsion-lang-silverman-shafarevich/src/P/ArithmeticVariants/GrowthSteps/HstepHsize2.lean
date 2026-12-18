@@ -3,11 +3,11 @@ import P.ArithmeticVariants.GrowthSteps.HzeroDerivation
 import P.ArithmeticVariants.GrowthSteps.HstepHsize
 
 noncomputable section
-namespace Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+namespace Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2
 open MvPolynomial NumberField AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.GrowthSteps Arithmetic.V.GrowthSteps.InverseInverseMulCancelRightTheory
 open Arithmetic.V.GrowthSteps.FinsetProdPowSubTheory Arithmetic.V.GrowthSteps.DegreeMapDomainDegreeDerivativeLtTheory
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
-open Arithmetic.RelativeForm (RelativeInequalityAt heightImpl)
+open Arithmetic.RelativeForm (EtalePointTangentFrames heightImpl)
 open Fintype (card)
 
 namespace MvPowerSeriesCondition
@@ -310,4 +310,4 @@ theorem hstepHsize_3 : ArithmeticPointsCondition_2 := by
       exact addBound_599 (Nat.cast_nonneg _) hNLeT_2 hPowIdentity_962 carrierInProof_15 (abs_nonneg h)
     · exact Or.inr hR
 
-end Arithmetic.Variants.PointsImpl.HeightTransferCondition_2
+end Arithmetic.Variants.GrowthSteps.HeightTransferCondition_2

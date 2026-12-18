@@ -4,9 +4,9 @@ import P.ClassFieldTheory.RiemannHypothesisReductions.IsPrimePowIdeal
 import P.ClassFieldTheory.RiemannHypothesisReductions.PowEqOrderOf
 import P.ClassFieldTheory.RiemannHypothesisReductions.DirichletCharacterEqOrderOf
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -74,6 +74,6 @@ theorem dirichletCharacterIdentity (n : ℕ) :
     rw [hK, hUnivGtGood, hΛ]
     simp
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

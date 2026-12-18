@@ -19,12 +19,12 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 namespace REqDivLtIffLtMulTheory
 
 theorem xEqY_95 {D : Type} [Fintype D] [DecidableEq D] {P M N : ℕ} [NeZero N] (hN : N = P * M)
-    {x y : expIdentity D N} (h1 : LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 P x = LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12 P y)
-    (h2 : LocalImpl.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq P M x = LocalImpl.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq P M y) : x = y := by
+    {x y : expIdentity D N} (h1 : ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 P x = ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12 P y)
+    (h2 : ResidueTowers.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq P M x = ResidueTowers.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq P M y) : x = y := by
   funext c
   have e1 := congrFun h1 c
   have e2 := congrFun h2 c
-  simp only [LocalImpl.ZeroEmodSubEmodTheory.expIdentity_12, LocalImpl.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq] at e1 e2
+  simp only [ResidueTowers.ZeroEmodSubEmodTheory.expIdentity_12, ResidueTowers.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq] at e1 e2
   rw [ZMod.natCast_eq_natCast_iff'] at e1 e2
   have inlInr : 0 < N := Nat.pos_of_ne_zero (NeZero.ne N)
   have hP : 0 < P := by
@@ -55,13 +55,13 @@ theorem distBound_60 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsComple
     simp only [List.map_cons, List.foldr_cons, List.sum_cons]
     exact (distBound _ _ _ _).trans (add_le_add le_rfl ih)
 
-theorem distLeMul_93 (E : LocalResolutionData L) {S : LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3}
-    (X : LocalImpl.ZeroEmodSubEmodTheory.RedData S E.w.D) {j : ℕ} (hj : j < S.r) {τ T : ℝ}
+theorem distLeMul_93 (E : LocalResolutionData L) {S : ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3}
+    (X : ResidueTowers.ZeroEmodSubEmodTheory.RedData S E.w.D) {j : ℕ} (hj : j < S.r) {τ T : ℝ}
     (hτ : 2 * (Fintype.card E.w.D : ℝ) * S.Ω / S.N (j + 1) ≤ τ) (hτ2 : τ ≤ 1 / 2)
     (hT : Real.log (Fintype.card (expIdentity E.w.D S.P × expIdentity E.w.D (S.AlgSpanBoundCondition j))) ≤ T) :
     dist (entropyFiltration E.w.W (X.X' j)) (entropyFiltration E.w.W fun ω => (X.δ j ω, X.H j ω)) ≤ 2 * ZeroFreeHalfPlane.binEntropyBound τ T := by
   have hsplit : entropyFiltration E.w.W (X.X' j) =
-      entropyFiltration E.w.W fun ω => (X.δ j ω, LocalImpl.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq S.P (S.AlgSpanBoundCondition j) (X.X' j ω)) := by
+      entropyFiltration E.w.W fun ω => (X.δ j ω, ResidueTowers.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq S.P (S.AlgSpanBoundCondition j) (X.X' j ω)) := by
     apply unfoldSetoidEq E
     intro ω ω'
     beta_reduce
@@ -72,33 +72,33 @@ theorem distLeMul_93 (E : LocalResolutionData L) {S : LocalImpl.ZeroEmodSubEmodT
     · intro e
       exact xEqY_95 (S.mulIdentity_180 j) (Prod.mk.inj e).1 (Prod.mk.inj e).2
   have hLocEqBy_12 : Loc (X.X' j) := by
-    refine (X.matrixZModZModGt (j + 1) (by omega)).1.rootSharpMordellConjecture ?_
+    refine (X.matrixZModZModGt (j + 1) (by omega)).1.of_isDeterminedBy ?_
     intro ω ω' e
     have h := congrArg (fun t => t.1 ⟨j, by omega⟩) e
     simpa using h
-  have hLogDerivIdealSheafIterateLePow : Loc fun ω => (X.δ j ω, LocalImpl.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq S.P (S.AlgSpanBoundCondition j) (X.X' j ω)) := by
-    refine hLocEqBy_12.rootSharpMordellConjecture ?_
+  have hLogDerivIdealSheafIterateLePow : Loc fun ω => (X.δ j ω, ResidueTowers.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq S.P (S.AlgSpanBoundCondition j) (X.X' j ω)) := by
+    refine hLocEqBy_12.of_isDeterminedBy ?_
     intro ω ω' e
     beta_reduce
     rw [← X.expIdentityIdentity_7 j ω, ← X.expIdentityIdentity_7 j ω', e]
   have hLocEqBy_15 : Loc fun ω => (X.V ω, X.A ω) := by
-    refine X.valuationIdentity_2.1.rootSharpMordellConjecture ?_
+    refine X.valuationIdentity_2.1.of_isDeterminedBy ?_
     intro ω ω' e
     simp only [Prod.mk.injEq] at e ⊢
     exact ⟨e.2.1, e.2.2.1⟩
   have logDiscr_22 : Loc (X.H j) := by
-    refine (hLocEqBy_15.rootSharpMordellConjecture X.redDataGt).rootSharpMordellConjecture ?_
+    refine (hLocEqBy_15.of_isDeterminedBy X.redDataGt).of_isDeterminedBy ?_
     intro ω ω' e
     exact congrFun e ⟨j, hj⟩
   have hLocEqBy_13 : Loc (X.δ j) := by
-    refine hLocEqBy_12.rootSharpMordellConjecture ?_
+    refine hLocEqBy_12.of_isDeterminedBy ?_
     intro ω ω' e
     rw [← X.expIdentityIdentity_7 j ω, ← X.expIdentityIdentity_7 j ω', e]
   have hBaseVariants : Loc fun ω => (X.δ j ω, X.H j ω) := hLocEqBy_13.evalEqZero logDiscr_22
-  have hpr : eventProbability (fun ω => (X.δ j ω, LocalImpl.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq S.P (S.AlgSpanBoundCondition j) (X.X' j ω)) ≠
+  have hpr : eventProbability (fun ω => (X.δ j ω, ResidueTowers.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq S.P (S.AlgSpanBoundCondition j) (X.X' j ω)) ≠
       (X.δ j ω, X.H j ω)) ≤ τ := by
-    have he : (fun ω => (X.δ j ω, LocalImpl.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq S.P (S.AlgSpanBoundCondition j) (X.X' j ω)) ≠
-        (X.δ j ω, X.H j ω)) = fun ω => LocalImpl.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq S.P (S.AlgSpanBoundCondition j) (X.X' j ω) ≠ X.H j ω := by
+    have he : (fun ω => (X.δ j ω, ResidueTowers.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq S.P (S.AlgSpanBoundCondition j) (X.X' j ω)) ≠
+        (X.δ j ω, X.H j ω)) = fun ω => ResidueTowers.ZeroEmodSubEmodTheory.mapDivAlgebraMapEq S.P (S.AlgSpanBoundCondition j) (X.X' j ω) ≠ X.H j ω := by
       funext ω
       simp only [ne_eq, Prod.mk.injEq, true_and]
     rw [he]
@@ -109,7 +109,7 @@ theorem distLeMul_93 (E : LocalResolutionData L) {S : LocalImpl.ZeroEmodSubEmodT
 end REqDivLtIffLtMulTheory
 
 open REqDivLtIffLtMulTheory in
-theorem binEntropyBound (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem binEntropyBound (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.LocalLogConditionRLeTopLeData, E.NeZeroSubmoduleCondition F.m F.r (E.Z ^ k')⁻¹ (E.coneAckMembershipNe F.v) →
       E.S.b F.B (E.S.isUnitIffEval F.spanUniv_14) - E.g.β * (E.Z ^ k)⁻¹ ≤ E.S.b F.B (E.S.isUnitIffEval (spanUniv_19 F)) := by
   intro k
@@ -161,7 +161,7 @@ theorem binEntropyBound (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
     rw [one_div]
     exact inv_anti₀ (by norm_num) (le_trans (by norm_num) (hEqInProof_35.trans (le_self_pow₀ (by linarith) (by norm_num))))
   have hCardEqBy : ZeroFreeHalfPlane.binEntropyBound ((E.Z ^ (k + 5)) ^ 40)⁻¹ ((E.Z ^ (k + 5)) ^ 20) ≤ 2 * ((E.Z ^ (k + 5)) ^ 10)⁻¹ :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.AbsLeOfSqLeSqScTheory.powBoundInProof_178 hEqInProof_35 (by positivity) le_rfl
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AbsLeOfSqLeSqScTheory.powBoundInProof_178 hEqInProof_35 (by positivity) le_rfl
   have hd : ∀ j : Fin F.S.r, dist (entropyFiltration E.w.W (F.X.X' j)) (entropyFiltration E.w.W fun ω => (F.X.δ j ω, F.X.H j ω)) ≤
       2 * ZeroFreeHalfPlane.binEntropyBound ((E.Z ^ (k + 5)) ^ 40)⁻¹ ((E.Z ^ (k + 5)) ^ 20) := by
     intro j
@@ -170,7 +170,7 @@ theorem binEntropyBound (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
     · have hN : F.S.Ω * E.Υ ^ 2 ≤ F.S.N ((j : ℕ) + 1) := by
         have a3 : F.S.N F.r ≤ F.S.N ((j : ℕ) + 1) := by
           rw [← F.r_eq]
-          unfold LocalImpl.ZeroEmodSubEmodTheory.LogCondition_3.N
+          unfold ResidueTowers.ZeroEmodSubEmodTheory.LogCondition_3.N
           exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (Nat.pos_of_ne_zero (NeZero.ne _))
             (Nat.add_le_add_left (Nat.mul_le_mul_right _ (by omega)) _))
         calc F.S.Ω * E.Υ ^ 2 = E.Υ * (E.Υ * F.S.Ω) := by ring

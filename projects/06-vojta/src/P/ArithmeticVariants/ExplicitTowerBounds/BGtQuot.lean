@@ -2,7 +2,7 @@ import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition2
 import P.ArithmeticVariants.ExplicitTowerBounds.Arithmetic
 
 noncomputable section
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.HeightBounds
 open Arithmetic.V.valuationInProof IsWeightedHomogeneousLogHeightTheory
 open Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
@@ -323,4 +323,4 @@ theorem bGtQuot : MonotoneMonotoneConditionCondition := by
     rw [hLogHeightIdentity_11] at hε
     linarith
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

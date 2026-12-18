@@ -126,7 +126,7 @@ theorem cellIff : ∃ C, d.ZIdentityComapBoundClipData C := by
   obtain ⟨C₀, coord, comapBound⟩ := d.specIdentity_2.cellIff
   let π : (σ × Bool → ℝ) → subringInProof σ := fun q β => (q (β, false), q (β, true))
   have hπ : Measurable π := measurable_pi_iff.2 fun β => by fun_prop
-  refine ⟨C₀.comapSubmodule π hπ, fun β a => ?_, fun β a => (coord (β, false) a).2, fun β a => ?_,
+  refine ⟨C₀.map π hπ, fun β a => ?_, fun β a => (coord (β, false) a).2, fun β a => ?_,
     fun β a => (coord (β, true) a).2, fun S hS E hE => comapBound S (fun ⟨β, b⟩ => ?_) _ (hπ hE)⟩
   · rw [prodIdentityEqSpan_2]; exact (coord (β, false) a).1
   · rw [spanIdentity_116]; exact (coord (β, true) a).1

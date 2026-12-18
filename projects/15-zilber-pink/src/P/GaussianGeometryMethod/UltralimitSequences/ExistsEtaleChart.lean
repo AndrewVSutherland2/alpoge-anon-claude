@@ -86,7 +86,7 @@ theorem projectiveVarietiesMemReal {R : UltrafilterFilterAtTopUniformOnData} {Z 
     (hQ : ∀ᶠ i in (R.U : Filter ℕ), (∀ b α, 2 ≤ Q b α i) ∧
       ∀ α, Pairwise fun b b' => Nat.Coprime (Q b α i) (Q b' α i))
     (hu : R.MeasureUniformOnCondition_3 Z fun α i => ∏ b, Q b α i) :
-    ∃ H : κ → Set ProjectiveVarietiesImpl, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧
+    ∃ H : κ → Set RenamingSeq, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧
       ∀ b, ∀ g ∈ H b, ∀ α, R.RealZMODCondition (Q b α) (Z α) (g • Z α) := by
   classical
   let idx : κ × σ ↪ ℕ := (Fintype.equivFin _).toEmbedding.trans Fin.valEmbedding

@@ -1,6 +1,6 @@
 import P.PureShimuraBounds.AlgebraicPointConditions.AevalNeEval
 import P.PureShimuraBounds.AlgebraicPointConditions.ThreePosCountable
-import P.PureShimuraBounds.AlgebraicPointConditions.AbcStatementUniform
+import P.PureShimuraBounds.AlgebraicPointConditions.UniformOptimalBounds
 import P.PureShimuraBounds.AlgebraicPointConditions.SubringMvPolynomial
 
 set_option autoImplicit false
@@ -13,7 +13,7 @@ open SiegelModularVarieties.F (isHomogeneousIdentity)
 open MixedSiegelBounds (MvPolynomialUnivCondition)
 open PureShimura.mvPolynomialInProof_2 (mvPolynomialIdentity_11)
 
-def ContainsSpecialLinearCardCondition_44 : Prop := ∀ (κ : Type) [Fintype κ] v d j R, ContainsSpecialLinearImpl R → Fintype.card κ ≤ R → d ≤ R → j ≤ R →
+def ContainsSpecialLinearCardCondition_44 : Prop := ∀ (κ : Type) [Fintype κ] v d j R, IsLarge R → Fintype.card κ ≤ R → d ≤ R → j ≤ R →
   ∀ c : Fin (evalGtIdentity (Fintype.card κ) d + j * v + 2) → Fin j → κ, ∃ (P : MvPolynomial _ ℂ) (k : ℕ), P ≠ 0 ∧ k ≤ A 45 R ∧ P.IsHomogeneous k ∧
     (∀ σ : ℂ ≃+* ℂ, (∀ z, IsAlgebraicSubringCondition (A 45 R) z → σ z = z) → ∀ m, σ (P.coeff m) = P.coeff m) ∧
     ∀ (B : Type) (X : Set B) (θ : B → κ → ℂ) 𝒯 V, SiegelModularVarieties.F.ModelInProof X θ 𝒯 → SiegelModularVarieties.F.Subvariety X (isHomogeneousIdentity θ) V → SiegelModularVarieties.F.dim X (isHomogeneousIdentity θ) V = v →
@@ -23,7 +23,7 @@ theorem elimMapRatCast (h : SubringContainsSpecialLinear_3) : ContainsSpecialLin
 
 theorem valueNeZero_13 {σ : Type} {P : MvPolynomial σ ℂ} (h : P ≠ 0) : ∃ x, eval x P ≠ 0 :=
   not_forall.1 fun z => h (MvPolynomial.funext fun x => (z x).trans (map_zero _).symm)
-theorem mulEqZero (fl : ContainsSpecialLinearNcardCondition) {α : Type} [LstSubgroupCondition ℂ α] {R : ℕ} (b : ContainsSpecialLinearImpl R) {S : α → Prop} (h : ElimCardValuationSubringCondition R S) {a : α}
+theorem mulEqZero (fl : ContainsSpecialLinearNcardCondition) {α : Type} [LstSubgroupCondition ℂ α] {R : ℕ} (b : IsLarge R) {S : α → Prop} (h : ElimCardValuationSubringCondition R S) {a : α}
     (g : AlgebraicIndependent (algebraicClosure ℚ ℂ) (LstSubgroupCondition.e (K := ℂ) a)) (n : ¬ S a) : ∃ f ≠ 0, ∀ x, S x → ev (K := ℂ) x f = 0 := by
   classical
   have f : {P : MvPolynomial (LstSubgroupCondition.ι ℂ α) ℂ | matrixInProof_9 R P}.Finite := Finite.of_injOn (t := pi univ fun _ => {z | IsAlgebraicSubringCondition R z})

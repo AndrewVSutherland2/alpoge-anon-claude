@@ -3,7 +3,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.ValuationIdentityDistinct
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -53,4 +53,4 @@ theorem evalIdentityValuation : ValuationConditionRegularCondition := by
   rw [P.mul, P.const]
   exact (mul_le_mul (ht l hl) (hb l hl) (g0Impl _) t0).trans (mul_one t).le
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

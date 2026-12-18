@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.RootMonodromy.Curves
+import P.MilnorWoodMethod.RootMonodromy.RootMonodromyInputs
 
 namespace Arithmetic.MilnorWood.MarkedCurves.InjectiveElimCondition
 open Set Filter Arithmetic.MilnorWood.Order TranspositionSystems RootMonodromy
@@ -20,7 +20,7 @@ private theorem tIdentity_36 {a : ℕ → ℝ} {β : ℕ → ℂ} {L t t' : ℕ}
     linarith [h1.1, h2.2]
 
 private theorem closedInProof_27 (hw : ForAllDataGenCondition) {m : ℕ} {V : Type} [DecidableEq V] [Fintype V]
-    (ε : Fin (m + 2) → Sym2 V) (v : V) : ClosedImpl ε ∅ v := by
+    (ε : Fin (m + 2) → Sym2 V) (v : V) : HasTrivialCocyclePower ε ∅ v := by
   refine ⟨1, one_pos, ?_⟩
   have hc : cardLeAdd (∅ : Finset (Fin (m + 2))) = 1 := by simp [cardLeAdd, matrixNeNatAbs]
   rw [hc, one_pow]
@@ -65,7 +65,7 @@ theorem filterTopCurvesCondition : CurvesSeparableConditionCondition_2 := by
           obtain ⟨π, σ, -, -, hIsBlowupAlongIdealSheafIdentity, hπ⟩ :=
             filterTop_3.erase d (d + n) (Fin k) (Q.j u) (Q.ε u.aevalEqAlgebraMap) (Q.ε' u) (Q.extend u)
           obtain ⟨N, inlInr, hN1⟩ := hallImpl (Q.j u i) w
-          have hclosed : ClosedImpl (Q.ε u.aevalEqAlgebraMap) {i' | Q.j u i' ∈ elimEqMatrix col (Q.j u i)} w := by
+          have hclosed : HasTrivialCocyclePower (Q.ε u.aevalEqAlgebraMap) {i' | Q.j u i' ∈ elimEqMatrix col (Q.j u i)} w := by
             refine ⟨N, inlInr, ?_⟩
             rw [← hIsBlowupAlongIdealSheafIdentity, ← map_pow, ((hπ w).1 _).2, hN1, map_one]
           convert hclosed using 2

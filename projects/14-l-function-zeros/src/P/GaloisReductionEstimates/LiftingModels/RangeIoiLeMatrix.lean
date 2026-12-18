@@ -3,7 +3,7 @@ public import P.GaloisReductionEstimates.LiftingModels.ExpIdentityEqW
 public import P.GaloisReductionEstimates.LiftingModels.PowLtCard
 public import P.GaloisReductionEstimates.LiftingModels.ElimInr
 public import P.GaloisPrimeEstimates.ScaleParameters.CardBound
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 public import P.GaloisReductionEstimates.LiftingModels.ResTop
 public import P.GaloisReductionEstimates.LiftingModels.TopToExt
 public import P.GaloisReductionEstimates.LiftingModels.HuMove
@@ -16,14 +16,14 @@ public import P.GaloisReductionEstimates.LiftingModels.TopEqZero
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.KerDefPartTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.KerDefPartTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem quantitativeInProof_25 {Γ Δ : Type} {B : FamElimInrDepNilData} {Z : MixedSampleSpace → Γ} {Z' : MixedSampleSpace → Δ} (h : B.LocSetoidCondition Z) (h' : IsDeterminedBy Z' Z) :
     B.LocSetoidCondition Z' :=
-  ⟨h.1.rootSharpMordellConjecture h', fun a b hab => h' a b (h.2 hab)⟩
+  ⟨h.1.of_isDeterminedBy h', fun a b hab => h' a b (h.2 hab)⟩
 
 theorem quantitativeInProof_24 {Γ Δ : Type} (Z : MixedSampleSpace → Γ) (Z' : MixedSampleSpace → Δ) : IsDeterminedBy (pairVariables Z' Z) (pairVariables Z Z') := fun a b h => by
   have h1 : Z a = Z b := congrArg Prod.fst h
@@ -79,7 +79,7 @@ theorem rangeIoiLeMatrix (hH : NeZeroMeasurableConditionCondition L) : ∃ c₂ 
   have hSpanUniv := topInProof_26 K N hN Ls hL α CharZeroGeneralTypeCondition hRangeIdentity_63 hRangeIdentity_61
   have normAddLe : submoduleInProof_70.top w.W = entropyFiltration w.W R := by unfold FamElimInrDepNilData.top entropyFiltration; rw [hSubmoduleRangeIdentity_2]
   have eNNRealOfReal_9 : CharZeroGeneralTypeCondition.top w.W = entropyFiltration w.W (Ls α) := by unfold FamElimInrDepNilData.top entropyFiltration; rw [hRangeIdentity_63]
-  have hLocIdentity_23 : Loc (submoduleInProof_48 p (Ls α)) := hXLeExp.1.rootSharpMordellConjecture hEX
+  have hLocIdentity_23 : Loc (submoduleInProof_48 p (Ls α)) := hXLeExp.1.of_isDeterminedBy hEX
   have hSubmoduleIdentity_53 : entropyFiltration w.W (Ls α) = entropyFiltration w.W (submoduleInProof_48 p (Ls α)) ⊞₂ submoduleInProof_70.top w.W := by
     rw [normAddLe, ← (entropyFiltration_pair_and_orthogonal_of_indep (W := w.W) hAlgebraMapMembership).1]
     unfold entropyFiltration
@@ -189,4 +189,4 @@ theorem rangeIoiLeMatrix (hH : NeZeroMeasurableConditionCondition L) : ∃ c₂ 
           conePairing (w.resInProof p (K.U.rationalPointEqOne N hN Ls)) (w.resInProof p (submoduleInProof_70.existsCharZeroIsAlgClosed w.W)) := add_le_add coefficientNormInProof hb
     _ ≤ _ := matrixBound _ _ _
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqIndepTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqIndepTheory

@@ -92,9 +92,9 @@ private theorem trdegLeCardinal_3 {E L m p : Type} [Field E] [Field L] [Algebra 
   classical
   set F := IntermediateField.adjoin E (Set.range (Sum.elim v g))
   have hFInProof_2 : ∀ j, v j ∈ F := fun j => IntermediateField.subset_adjoin E _ ⟨Sum.inl j, rfl⟩
-  have constantHImpl : ∀ j, g j ∈ F := fun j => IntermediateField.subset_adjoin E _ ⟨Sum.inr j, rfl⟩
+  have argumentInProof_140 : ∀ j, g j ∈ F := fun j => IntermediateField.subset_adjoin E _ ⟨Sum.inr j, rfl⟩
   let v' : m → F := fun j => ⟨v j, hFInProof_2 j⟩
-  let g' : p → F := fun j => ⟨g j, constantHImpl j⟩
+  let g' : p → F := fun j => ⟨g j, argumentInProof_140 j⟩
   set F₀ := IntermediateField.adjoin E (Set.range g')
   have hmapImpl : F₀.map F.val = IntermediateField.adjoin E (Set.range g) := by
     rw [IntermediateField.adjoin_map, ← Set.range_comp]

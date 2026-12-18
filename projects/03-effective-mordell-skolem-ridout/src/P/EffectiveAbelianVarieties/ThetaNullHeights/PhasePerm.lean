@@ -24,7 +24,7 @@ def PermEquivPermPhaseData.NullCondition (Φ : Matrix (Fin g) (Fin g) ℂ → δ
 def PermEquivPermPhaseData.NullConditionCondition (Φ : Matrix (Fin g) (Fin g) ℂ → δ → ℂ) (k : ℕ) (t : PermEquivPermPhaseData g M δ) : Prop :=
   (∀ Ω, subringMvPolynomial Ω → ∃ W, subringMvPolynomial W ∧ t.NullCondition Φ k Ω W) ∧ ∀ W, subringMvPolynomial W → ∃ Ω, subringMvPolynomial Ω ∧ t.NullCondition Φ k Ω W
 
-def PermEquivPermPhaseData.valueImpl (Φ : Matrix (Fin g) (Fin g) ℂ → δ → ℂ) (n : ℕ) (t : PermEquivPermPhaseData g M δ)
+def PermEquivPermPhaseData.twistedFourthPow (Φ : Matrix (Fin g) (Fin g) ℂ → δ → ℂ) (n : ℕ) (t : PermEquivPermPhaseData g M δ)
     (W : Matrix (Fin g) (Fin g) ℂ) (j : δ) : ℂ :=
   (t.phase j * ((n : ℂ) * Φ W (t.perm j))) ^ 4
 
@@ -85,14 +85,14 @@ theorem existsNullCondition_10 (hΦ : EquivPermCondition_9 M Φ k) {Ω W : Matri
 
 theorem cNeNull {t t' : PermEquivPermPhaseData g M δ} {Ω W Z : Matrix (Fin g) (Fin g) ℂ} (ht : t.NullCondition Φ k Ω W)
     (ht' : t'.NullCondition Φ k Ω Z) (n : ℕ) : ∃ c : ℂ, c ≠ 0 ∧ t.sub.null W = c • t'.sub.null Z ∧
-      t.valueImpl Φ n W = c ^ (4 * k) • t'.valueImpl Φ n Z := by
+      t.twistedFourthPow Φ n W = c ^ (4 * k) • t'.twistedFourthPow Φ n Z := by
   obtain ⟨c, hc, h₁, h₂⟩ := ht
   obtain ⟨d, hd, k₁, k₂⟩ := ht'
   refine ⟨c⁻¹ * d, mul_ne_zero (inv_ne_zero hc) hd, ?_, funext fun j => ?_⟩
   · rw [mul_smul, ← k₁, h₁, inv_smul_smul₀ hc]
   · have e := (h₂ j).symm.trans (k₂ j)
     have c0 : c ^ (4 * k) ≠ 0 := pow_ne_zero _ hc
-    simp only [PermEquivPermPhaseData.valueImpl, Pi.smul_apply, smul_eq_mul]
+    simp only [PermEquivPermPhaseData.twistedFourthPow, Pi.smul_apply, smul_eq_mul]
     apply mul_left_cancel₀ c0
     calc c ^ (4 * k) * (t.phase j * ((n : ℂ) * Φ W (t.perm j))) ^ 4
         = (n : ℂ) ^ 4 * (c ^ (4 * k) * (t.phase j * Φ W (t.perm j)) ^ 4) := by ring
@@ -140,12 +140,12 @@ private theorem phaseEqOne (hM : M ≠ 0) (t : PermEquivPermPhaseData g M δ) (j
   norm_eq_one_of_pow_eq_one (t.powEqOne j) (by positivity)
 
 private theorem valueEqPerm (hM : M ≠ 0) (t : PermEquivPermPhaseData g M δ) (n : ℕ) (W : Matrix (Fin g) (Fin g) ℂ) (j : δ) :
-    ‖t.valueImpl Φ n W j‖ = ‖(n : ℂ) * Φ W (t.perm j)‖ ^ 4 := by
-  rw [PermEquivPermPhaseData.valueImpl, norm_pow, norm_mul (t.phase j), phaseEqOne hM, one_mul]
+    ‖t.twistedFourthPow Φ n W j‖ = ‖(n : ℂ) * Φ W (t.perm j)‖ ^ 4 := by
+  rw [PermEquivPermPhaseData.twistedFourthPow, norm_pow, norm_mul (t.phase j), phaseEqOne hM, one_mul]
 
 private theorem mulGtIsRight [Fintype δ] {n A : ℕ} (hM : M ≠ 0) (hs : PosCardLeCardVectorData M Φ n A) (t : PermEquivPermPhaseData g M δ)
     (j : δ) : DegreeMvPowerSeriesCondition {ξ | subringMvPolynomial (matrixInProof_94 M ξ)} (4 * (A + Fintype.card (Sym2 (Fin g)))) fun ξ =>
-      t.valueImpl Φ n (matrixInProof_94 M ξ) j :=
+      t.twistedFourthPow Φ n (matrixInProof_94 M ξ) j :=
   ((hs.domainGtNull (t.perm j)).mulGt_2
     (isOfFinOrder_iff_pow_eq_one.2 ⟨_, by positivity, t.powEqOne j⟩)).pow 4
 
@@ -244,7 +244,7 @@ theorem liftCondition_153 : LiftCondition_219 := by
   have unit : ∀ B, DegreeMvPowerSeriesCondition {ξ | subringMvPolynomial (matrixInProof_94 M ξ)} B fun ξ => expInProof_13 (0 : Sym2 (Fin g) →₀ ℕ) ξ * 1 :=
     fun B => ((DegreeMvPowerSeriesCondition.const IsOfFinOrder.one).congr fun ξ _ => by simp [expInProof_13]).mono B.zero_le
   have zMod_76 : ∀ (t : PermEquivPermPhaseData g M δ) {ξ : Sym2 (Fin g) → ℂ},
-      PhaseCondition_2 (1 / (4 * (g + 1).factorial : ℕ)) (matrixInProof_94 M ξ) → ∀ j, ‖t.valueImpl Φ n (matrixInProof_94 M ξ) j‖ ≤ D :=
+      PhaseCondition_2 (1 / (4 * (g + 1).factorial : ℕ)) (matrixInProof_94 M ξ) → ∀ j, ‖t.twistedFourthPow Φ n (matrixInProof_94 M ξ) j‖ ≤ D :=
     fun t ξ h j => (valueEqPerm hM t n _ j).trans_le ((pow_le_pow_left₀ (norm_nonneg _)
       (hs.norm_le _ (h.mvPolynomialPolynomial_3 (by positivity)) h _) 4).trans powBoundInProof_717)
   let X : DomainReducedBaseDomainData (Sym2 (Fin g)) (CharZeroDerivationRankGermData g M) Unit δ {t : PermEquivPermPhaseData g M δ // t.NullConditionCondition Φ k}
@@ -253,7 +253,7 @@ theorem liftCondition_153 : LiftCondition_219 := by
       reduced := {ξ | MatrixIsSymmHermiteHermiteData (matrixInProof_94 M ξ)}
       base := fun t ξ => t.1.sub.null (matrixInProof_94 M ξ)
       fibre := fun _ _ => 1
-      form := fun t ξ => t.1.valueImpl Φ n (matrixInProof_94 M ξ)
+      form := fun t ξ => t.1.twistedFourthPow Φ n (matrixInProof_94 M ξ)
       denominator := 0
       size := fun ξ => hermiteInProof (matrixInProof_94 M ξ)
       isOpen := isOpenMatrix
@@ -329,7 +329,7 @@ theorem liftCondition_153 : LiftCondition_219 := by
     refine ⟨c ^ 4, by positivity, fun t ξ hξ => ?_⟩
     obtain ⟨j, hj⟩ := hc _ hξ
     refine ⟨t.1.perm.symm j, ?_⟩
-    change _ * Real.exp (-(_ * hermiteInProof (matrixInProof_94 M ξ))) ≤ ‖t.1.valueImpl Φ n (matrixInProof_94 M ξ) (t.1.perm.symm j)‖
+    change _ * Real.exp (-(_ * hermiteInProof (matrixInProof_94 M ξ))) ≤ ‖t.1.twistedFourthPow Φ n (matrixInProof_94 M ξ) (t.1.perm.symm j)‖
     rw [valueEqPerm hM, Equiv.apply_symm_apply, norm_mul, Complex.norm_natCast]
     have n1 : (1 : ℝ) ≤ n := Nat.one_le_cast.2 hs.pos
     calc c ^ 4 * Real.exp (-(4 * r * hermiteInProof (matrixInProof_94 M ξ)))
@@ -342,6 +342,6 @@ theorem liftCondition_153 : LiftCondition_219 := by
       _ ≤ (n * ‖Φ (matrixInProof_94 M ξ) j‖) ^ 4 :=
           pow_le_pow_left₀ (norm_nonneg _) (le_mul_of_one_le_left (norm_nonneg _) n1) 4
   · obtain ⟨ξ, rfl⟩ := matrixIdentity_89 hM mvPowerSeriesPderiv.1
-    exact ⟨ξ, mvPowerSeriesPderiv, PermEquivPermPhaseData.reflIdentity_3 _, funext fun j => by simp [X, PermEquivPermPhaseData.valueImpl, PermEquivPermPhaseData.reflImpl]⟩
+    exact ⟨ξ, mvPowerSeriesPderiv, PermEquivPermPhaseData.reflIdentity_3 _, funext fun j => by simp [X, PermEquivPermPhaseData.twistedFourthPow, PermEquivPermPhaseData.reflImpl]⟩
 
 end Arithmetic.AbelianHeights.ThetaNullHeight

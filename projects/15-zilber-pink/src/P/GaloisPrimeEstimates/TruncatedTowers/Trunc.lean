@@ -13,7 +13,7 @@ noncomputable section
 namespace ZeroFreeHalfPlane
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
-def TowerConstantsImpl.trunc {g : TendstoFinsetSumCondition} {L : ℕ} (t : TowerConstantsImpl g L) (r : ℕ) : DepTauCardDepData g where
+def AntitoneWindowProfile.trunc {g : TendstoFinsetSumCondition} {L : ℕ} (t : AntitoneWindowProfile g L) (r : ℕ) : DepTauCardDepData g where
   φ := fun _ => 1
   f := fun i => min (t.finiteTypeEqSpec i) r - min (t.finiteTypeEqSpec (i + L)) r
   hOneBound_4 := fun _ => le_rfl
@@ -28,7 +28,7 @@ def toAffinePoint_7 (J : ∀ r k, w.NeZeroSubmoduleZModDigitsData sc.ω (L.submo
 def spanRange_11 (J : ∀ r k, w.NeZeroSubmoduleZModDigitsData sc.ω (L.M k) sc.n (a r) G₀ G₀ e₀ sc.τ ε₀) : w.A.M.F :=
   boxSum (Finset.range L.n) fun k => (J (L.n - k) k).Y (submoduleInProof_2 (L.M k) (L.factorialBound k))
 
-structure SignIdentityWittVectorCondition (L : PrimesSubmoduleZModTopData) (c : ℕ) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) {Lp : ℕ} (t : TowerConstantsImpl g Lp) (G₀ e₀ ε₀ : ℝ) :
+structure SignIdentityWittVectorCondition (L : PrimesSubmoduleZModTopData) (c : ℕ) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition) {Lp : ℕ} (t : AntitoneWindowProfile g Lp) (G₀ e₀ ε₀ : ℝ) :
     Prop where
   logBound : ParWidthFactorialBoundTestData c sc g
   hSubalgebraBound : ((L.q₀ : ℕ) : ℝ) ≤ sc.T

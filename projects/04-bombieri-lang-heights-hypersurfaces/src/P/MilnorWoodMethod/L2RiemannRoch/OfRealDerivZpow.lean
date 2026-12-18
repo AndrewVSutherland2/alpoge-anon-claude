@@ -2,7 +2,7 @@ import P.MilnorWoodMethod.L2RiemannRoch.SaturationPointCount
 
 noncomputable section
 
-namespace Arithmetic.MilnorWood.CountImpl
+namespace Arithmetic.MilnorWood.L2RiemannRoch
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal NNReal
@@ -501,4 +501,4 @@ theorem hcontFderivIdentity : ModelConditionCondition_51 := by
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, SpaceMvPolynomialIsCoveringMapOnData.α, detIdentity, Fin.sum_univ_one,
       ((shrinkInProof i).2.2.2 s hs).2]
 
-end Arithmetic.MilnorWood.CountImpl
+end Arithmetic.MilnorWood.L2RiemannRoch

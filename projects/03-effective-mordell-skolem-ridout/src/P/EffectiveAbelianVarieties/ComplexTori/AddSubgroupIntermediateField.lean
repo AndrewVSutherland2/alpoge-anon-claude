@@ -1,7 +1,7 @@
 import P.EffectiveAbelianVarieties.ComplexTori.BilinFormNsmulRightInjective
 import P.EffectiveAbelianVarieties.ComplexTori.DistBound
 import P.EffectiveAbelianVarieties.ComplexTori.PosDecAltData
-import P.EffectiveAbelianVarieties.ComplexTori.ExistsExpSymAddSubgroup
+import P.EffectiveAbelianVarieties.ComplexTori.ExistsHasHomogeneousCoordsXIdentity
 
 namespace subgroupInProof_3.J
 

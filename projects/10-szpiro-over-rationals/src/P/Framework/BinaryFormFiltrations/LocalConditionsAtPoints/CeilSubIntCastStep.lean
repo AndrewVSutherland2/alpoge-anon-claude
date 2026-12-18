@@ -39,8 +39,8 @@ theorem StepCondition_6.stepEqIcc (h : StepCondition_6 z) (h' : StepCondition_6 
   simp only [h.stepIdentity_61 h']
   refine le_antisymm ?_ (le_iInf₂ fun c' hc' => iSup_mono fun a => inf_le_inf_left _ (z'.anti ?_))
   · obtain ⟨c', low, high⟩ := exists_between (show (⌈c⌉ : ℝ) - 1 < c by linarith [Int.ceil_lt_add_one c])
-    have statement_eq_proof_type : ⌈c'⌉ = ⌈c⌉ := Int.ceil_eq_iff.2 ⟨low, high.le.trans (Int.le_ceil c)⟩
-    exact iInf₂_le_of_le c' high (by rw [statement_eq_proof_type])
+    have argumentInProof_159 : ⌈c'⌉ = ⌈c⌉ := Int.ceil_eq_iff.2 ⟨low, high.le.trans (Int.le_ceil c)⟩
+    exact iInf₂_le_of_le c' high (by rw [argumentInProof_159])
   · exact Int.cast_le.2 (sub_le_sub_right (Int.ceil_mono (le_of_lt hc')) a)
 
 theorem StepCondition_6.box (h : StepCondition_6 z) (h' : StepCondition_6 z') : StepCondition_6 (z ⊞₂ z') := fun c => by

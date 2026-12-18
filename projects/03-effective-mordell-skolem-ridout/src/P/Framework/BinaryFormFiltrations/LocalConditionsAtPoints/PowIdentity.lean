@@ -55,7 +55,7 @@ theorem famIdentity_21 (hq : ExpandCondition K q) (D D' : Data M k) (hg : ∀ v 
     simp only [hz, hR, stepIdentity_67 hq.1 (D.int v)]
   have comap : ∀ (n : ℕ) (t : Matrix (Fin n) (Fin e) K) (B : Fin k → M.Sub (Fin n)),
       (⨅ v, B v).comap t = ⨅ v, (B v).comap t := fun n t B =>
-    GaloisConnection.u_iInf (l := SubmoduleSystem.Sub.map t) (u := SubmoduleSystem.Sub.comap t) fun _ _ => SubmoduleSystem.Sub.comapSubmoduleIff
+    GaloisConnection.u_iInf (l := SubmoduleSystem.Sub.map t) (u := SubmoduleSystem.Sub.comap t) fun _ _ => SubmoduleSystem.Sub.comapIff
   simp only [stepIdentity_42, node, GradedFamily.pull, comap]
   exact iInf_comm
 

@@ -88,8 +88,8 @@ theorem equivEqCard {H G₁ G : Type} [Fintype H] [Fintype G₁] [Fintype G] (D 
     have := hW ω hω
     rw [← mul_sum, sum_add_distrib, mul_comm 2, mul_assoc, sumIdentity_170 π' ε v fun k x => n k x ω]
     exact Nat.mul_le_mul_left _ (by simp; omega)
-  have oneMemPow : ∀ k o, MonoCondition 𝒜.Γ c₁ fun ω f => n k (ε (o, f)) ω := fun k o => hc₁ ▸ MonoCondition.productSubmodules fun f => h3 k _
-  have powBoundInProof : ∀ o, MonoCondition 𝒜.Γ c₂ (al o) := fun o => hc₂ ▸ MonoCondition.productSubmodules fun p : (D × Bool) × H => h3 p.1.1 _
+  have oneMemPow : ∀ k o, MonoCondition 𝒜.Γ c₁ fun ω f => n k (ε (o, f)) ω := fun k o => hc₁ ▸ MonoCondition.pi fun f => h3 k _
+  have powBoundInProof : ∀ o, MonoCondition 𝒜.Γ c₂ (al o) := fun o => hc₂ ▸ MonoCondition.pi fun p : (D × Bool) × H => h3 p.1.1 _
   obtain ⟨Λ₁, _, ce, ci, s1⟩ := portGt port hL oneMemPow (fun k o ω => by have := b1Impl k o ω; omega) hW h2
   obtain ⟨Λ₂, _, μ₂, padicIntDistinct, isUnitComap, s2⟩ := submoduleCompletionGt hP ε powBoundInProof (cl := ci)
     (fun o ω p => (h4 ..).trans ((K.le_succ.trans (Nat.le_mul_of_pos_left _ ht1Impl)).trans hz.le))

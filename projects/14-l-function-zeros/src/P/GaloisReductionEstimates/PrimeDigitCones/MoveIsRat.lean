@@ -8,7 +8,7 @@ import P.ResidueGeometry.UnipotentAveraging.DistBound
 import P.Framework.PrimePowerFiltrations.EquivariantRules.ShiftProj
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 @[expose] public section
 

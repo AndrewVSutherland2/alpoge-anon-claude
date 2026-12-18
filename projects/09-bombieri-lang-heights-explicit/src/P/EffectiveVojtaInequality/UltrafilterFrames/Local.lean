@@ -77,7 +77,7 @@ structure MonoValuesLiftExpansionData : Prop where
   dichotomy : LiftBoundConditionCondition
   commuting : LiftProCondition
   wronskian : LiftCondition_117
-  uniformMordellCountSharpEqRoot : LiftCondition_112
+  algOfSize_derivation_prod : LiftCondition_112
   liftCondition_79 : LiftCondition_122
   degree : LiftCondition_99
   pNeEval : LiftCondition_19
@@ -91,7 +91,7 @@ structure MonoValuesLiftExpansionData : Prop where
   gate : LiftHeightTransferCondition_4
   quotient : LiftHeightTransferCondition_5
   space : LiftCondition_10
-  towerImpl : DualConditionLiftCondition
+  lift_simple_roots : DualConditionLiftCondition
   expansionInProof_2 : DualConditionLiftCondition_2
   sum : LiftCondition_116
 
@@ -106,7 +106,7 @@ structure LevelAdjoinHeightExpansionData : Prop where
   free : LiftConditionSubmoduleCondition
   lLeSubring : ValuationConditionJumpCondition_2
   pole : LiftCondition_43
-  towerImpl : AbcStatementTowerCondition
+  log_deriv_det_bound_of_lift : LogJacobianBoundOfLift
   base : EtaleCoordinatesCondition_7
   minpoly : NumberFieldMinpolyCondition
   liftCondition_34 : LiftCondition_66
@@ -154,13 +154,13 @@ theorem jumpLocal (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpans
   have sd := h₀.liftInProof_3 0 fun _ h => s.split k.expansion _ _ h (polyInProof_5.at h₀ 0).1
   have sg := h₀.liftInProof_3 3 fun _ h => s.gate s.mono k.dual k.expansionInProof_4 k.idealNeZero _ _ h (polyInProof_5.at h₀ 3).1 (va.at h₀ 3)
     (ce.at h₀ 3) (pu.at h₀ 3) (polyInProof_5.at h₀ 3).2.2.2.2.1
-  have mapMulMulNeZeroEq := h₀.liftInProof_3 1 fun _ h => s.towerImpl k.dual k.ext s.lift _ _ h (polyInProof_5.at h₀ 1).1 (toPArithmeticAction.at h₀ 1)
+  have mapMulMulNeZeroEq := h₀.liftInProof_3 1 fun _ h => s.lift_simple_roots k.dual k.ext s.lift _ _ h (polyInProof_5.at h₀ 1).1 (toPArithmeticAction.at h₀ 1)
   have cf := h₀.liftInProof_3 0 fun _ h =>
     s.expansionInProof_2 k.dual k.ext k.compare _ _ h (polyInProof_5.at h₀ 0).1 (polyInProof_5.at h₀ 0).2.2.1 (polyInProof_5.at h₀ 0).2.2.2.2.2.1
   have constantCoeffEqAdd := h₀.liftInProof_3 0 fun _ h => s.sum k.above k.rankOne _ _ h
   have differentiableOnIdentity := h₁.effectiveFormJump fun _ h => s.isAlgebraicAdjoin k.simple k.matrixInProof_15 k.isOpenMemTarget _ _ h ((polyInProof_5.next h₀).at h₁ 0).1
     ((toPArithmeticAction.next h₀).at h₁ 0) ((mp.next h₀).at h₁ 0)
-  have wo := h₀.effectiveFormJump fun _ h => s.uniformMordellCountSharpEqRoot _ _ h (polyInProof_5.at h₀ 0).1
+  have wo := h₀.effectiveFormJump fun _ h => s.algOfSize_derivation_prod _ _ h (polyInProof_5.at h₀ 0).1
   have i₁ := polyInProof_5.next h₀
   have io := h₁.liftInProof_3 0 fun _ h => s.liftCondition_79 k.expansion wr _ _ h (i₁.at h₁ 0).1 (wo.at h₁ 0)
   have subringInProof_22 := h₁.liftInProof_3 0 fun _ h => s.rangeMemNonunits k.maximalIdealEqLog s.level _ _ h (i₁.at h₁ 0).1 ((va.next h₀).at h₁ 0)
@@ -232,21 +232,21 @@ theorem jumpInProof_4 {P : (ℕ → ℕ) → Prop} (hG : ValuationCondition G) (
   fun _ h' => h _ fun b => (Nat.zero_add n ▸ hG.jumpLeRoot 0 n b :).trans (h' b)
 
 theorem jumpInProof_11 (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpansionData) (t : LevelAdjoinHeightExpansionData) (h : ValuationCondition G) (loc : ChainLiftValidData G LocalImpl)
-    (free : CharZeroCondition_6 G fun _ => True) : LamIdentityAbcStatementCondition (jump^[3 + 1] G) := by
+    (free : CharZeroCondition_6 G fun _ => True) : LogJacobianBound (jump^[3 + 1] G) := by
   have h₃ := h.valuationConditionEffectiveForm 3
   have pole : EtaleCoordinatesPrimesCondition (jump^[3] G)^[99 ^ (0 + 1)] :=
     t.pole s.mono k.ext k.maximalIdealEqLog s.level _ _ _ _ (jumpInProof_2 h 0 fun _ => le_rfl) (loc _ fun _ => le_rfl).1.1
       (loc _ fun _ => le_rfl).2.1 free (jumpInProof_9 t h loc)
   obtain ⟨⟨la, -⟩, va, -, -, -, -, -, -, -, -, -, -, -, cf, le, constantCoeffEqAdd⟩ := (arithmeticInProof_93 (jumpInProof_4 h loc 3)).at h₃ (0 + 1)
   rw [Function.iterate_succ_apply']
-  exact t.towerImpl s.mono _ _ (h₃.liftInProof_6 (0 + 1) (h₃.powLeJump (by norm_num))) la va cf le pole constantCoeffEqAdd
+  exact t.log_deriv_det_bound_of_lift s.mono _ _ (h₃.liftInProof_6 (0 + 1) (h₃.powLeJump (by norm_num))) la va cf le pole constantCoeffEqAdd
 
 theorem jumpInProof_26 (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpansionData) (t : LevelAdjoinHeightExpansionData) (h : ValuationCondition G) (loc : ChainLiftValidData G LocalImpl)
-    (towerImpl : LamIdentityAbcStatementCondition G) : MvPolynomialCardCondition_13 (jump^[3 + 1] G) := by
+    (argumentInProof_163 : LogJacobianBound G) : MvPolynomialCardCondition_13 (jump^[3 + 1] G) := by
   obtain ⟨⟨la, -, -, ta, -⟩, -, -, -, -, -, -, -, -, -, -, -, mapMulMulNeZeroEq, -⟩ := loc _ fun _ => le_rfl
   rw [Function.iterate_succ_apply']
   exact t.liftCondition_34 s.mono t.base t.minpoly k.tangent _ _ _ _ (jumpInProof_2 h 0 ((h.valuationConditionEffectiveForm 3).powLeJump (by norm_num)))
-    la ta mapMulMulNeZeroEq towerImpl (jumpInProof_9 t h loc)
+    la ta mapMulMulNeZeroEq argumentInProof_163 (jumpInProof_9 t h loc)
 
 theorem hyperbolicGtAck (k : DualDualConditionExpansionData) (t : LevelAdjoinHeightExpansionData) (h : ValuationCondition G) (loc : ChainLiftValidData G LocalImpl) (normedFieldEqNorm : MvPolynomialCardCondition_13 G) :
     ArithmeticCondition_20 (jump G) := by

@@ -5,7 +5,7 @@ import P.MumfordTateHeights.ThetaFunctions.MYTraceSmul
 import P.MumfordTateHeights.ThetaFunctions.SubringMatrix
 import P.MumfordTateHeights.ThetaFunctions.TraceTraceSingleMul
 import P.MumfordTateHeights.ThetaFunctions.Count
-import P.MumfordTateHeights.ThetaFunctions.StatementEqProofType
+import P.MumfordTateHeights.ThetaFunctions.ExistsSubCommuteOfSliceEq
 import P.MumfordTateHeights.ThetaFunctions.LinearCombinationTraceSingleMul
 import P.MumfordTateHeights.ThetaFunctions.SubmoduleMatrix4
 import P.MumfordTateHeights.ThetaFunctions.SubmoduleMatrix5

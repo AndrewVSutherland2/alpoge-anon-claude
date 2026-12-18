@@ -311,7 +311,7 @@ theorem famGtCard_3 (hT : TendstoNhdsCondition sc) {Q₀ : σ → ℕ} [∀ α, 
     (hσ : (Fintype.card σ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ))
     (hLogLePow_11 : ∀ α, Real.log (Q₀ α) ≤ sc.T ^ (1 / 1000 : ℝ)) (J₀ : ∀ α, w.AtTopMeasureCondition sc (Q₀ α) (a α)) {S : ℝ}
     (hS : ∑ α, Real.log (Q₀ α) ≤ S) :
-    distLeAdd (FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) S (100 * Fintype.card σ * √sc.T)
+    distLeAdd (FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl) S (100 * Fintype.card σ * √sc.T)
       (Fintype.card σ * sc.T ^ (-10 : ℝ)) := by
   intro X X' hX hX' τ inlInProof_57 hτ1 hpr
   have hS0 : 0 ≤ S := le_trans (Finset.sum_nonneg fun α _ => Real.log_natCast_nonneg _) hS
@@ -320,8 +320,8 @@ theorem famGtCard_3 (hT : TendstoNhdsCondition sc) {Q₀ : σ → ℕ} [∀ α, 
   have hsTImpl : 1 ≤ √sc.T := by rw [← Real.sqrt_one]; exact Real.sqrt_le_sqrt coefficientNormInProof
   have hk0Impl : 0 ≤ toFunToLex τ S := Real.sqrt_nonneg _
   have hPowEqPolynomial : 0 ≤ sc.T ^ (-10 : ℝ) := Real.rpow_nonneg (by linarith) _
-  have prodMulDistribHprod : dist ((FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X)
-      ((FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X') ≤
+  have prodMulDistribHprod : dist ((FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X)
+      ((FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X') ≤
       ∑ α, dist ((J₀ α).Y fun o => X o α) ((J₀ α).Y fun o => X' o α) :=
     distBound_284 _ _ _
   by_cases hτ : τ ≤ 1 / 4

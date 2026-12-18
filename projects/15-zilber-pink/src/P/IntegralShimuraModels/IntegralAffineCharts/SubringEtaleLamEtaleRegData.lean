@@ -55,7 +55,7 @@ theorem spanBoundArithmeticAction (matrixEqExp : PtsCardCarrierCondition) (k : D
     (C.wf _ _ _ _ m').2.2.1) (expSym_2 (((matrixEqExp D C σ d α y y' u k m).2.1 _ _ _ _ m' g).2.2.2 E E' e e' _ o) (expSym_8 expSym_3 (isSymmInProof b)))
   exact h σ x x' w w' z c n n' g'
 theorem aIdentity_126 (f : submoduleMatrix_2 K σ) (t : W.ClosedAppSubAppData σ u Ψ) : ∀ a ∈ W.S j, Ψ a = a := by
-  have k : ∀ a, W.κ a ∈ Ψ.toRingHom.eqLocus (.id _) := fun a => let ⟨c, e, _, u⟩ := A.zilberPinkHeightsIdentity a
+  have k : ∀ a, W.κ a ∈ Ψ.toRingHom.eqLocus (.id _) := fun a => let ⟨c, e, _, u⟩ := A.exists_integral_algebraicNumber a
     u ▸ t.cs c c (e ▸ (f _ (a : K).2).symm)
   exact (A.setoidBound (S := Ψ.toRingHom.eqLocus (.id _))).2 ⟨⟨k, t.fx _⟩, by simp, (map_inv₀ Ψ _).trans (congrArg _ (evalBoundInProof_2 k (t.fx _) _))⟩
 theorem mulEqA_8 (k : DenEqvCondition D D d α) (m : γ ∈ D.subMembership 3) : ∃ Ψ, SubgroupEquivSubmoduleCondition W v Ψ α (isAlgebraicIff γ.1 * α) ∧ ∀ a, Ψ a = a := by
@@ -272,7 +272,7 @@ theorem logBound_4 (algebraizeAlgebraMap : RangeEtaleCondition) (etaleLamMvPolyn
     rintro y o ⟨_, c, r, rfl⟩
     exact ((A.algebraMapMemSubring m c).2.2.symm.trans (RingHom.congr_fun a ⟨_, c, r, rfl⟩).symm) ▸ A.algebraMapMemSubring o c
   obtain ⟨y, o⟩ := ((pt _ _ _ _ W _ H N A j).2.1 ((z.comp μ).comp (inclusion le_sup_left))).1.2 fun ⟨_, _⟩ r f => by
-    obtain ⟨c, g, -, g'⟩ := A.zilberPinkHeightsIdentity r
+    obtain ⟨c, g, -, g'⟩ := A.exists_integral_algebraicNumber r
     subst f
     exact (a' x m ⟨_, c, zIdentity_101.2 fun σ h => submoduleMatrix_188 A V h c.1 (g ▸ (r : K).2), g'.symm⟩).toPIdentity (A.lamBound_11 m r)
   obtain ⟨β, k⟩ := rtImpl y z (o.submoduleEqTop (a' y o.zModIff))

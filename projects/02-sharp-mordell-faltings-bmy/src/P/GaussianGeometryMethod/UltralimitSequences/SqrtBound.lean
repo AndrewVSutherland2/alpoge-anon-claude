@@ -22,7 +22,7 @@ theorem unionEqNumberField (W : DistGtValuationSubringFilterDepth R a b c) (d : 
     ∃ (u : Fin m → ℕ → ℕ) (pt : ∀ β, W.B (.fin (u β))), (∀ β, (valuationSubringInProof.fin (u β)).SubringLamCondition R ∧ (valuationSubringInProof.fin (u β)).depth R = w) ∧
       (∀ i, Pairwise fun β β' => Nat.Coprime (u β i) (u β' i)) ∧ (∀ β i, Squarefree (u β i)) ∧
       (∀ β i, Nat.Coprime (u β i) (N i)) ∧
-      (∃ H : Fin m → Set ProjectiveVarietiesImpl, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧ ∀ β, ∀ g ∈ H β, g • pt β = pt β) ∧
+      (∃ H : Fin m → Set RenamingSeq, UltrafilterFilterAtTopUniformOnData.ProjectiveVarietiesPairwiseCondition H ∧ ∀ β, ∀ g ∈ H β, g • pt β = pt β) ∧
       ∀ β, dist (pt β) (W.ν _ ((r : ℝ≥0) • subringIdentity W d (l β))) ≤ depthInProof_6 R.n r * r * √W.toConeActMulActionDepthData.z2Impl := by
   obtain ⟨𝒢, hIcoInclusion, hDepGtIdentity, hgood⟩ := W.good (sqrtBound d) (Set.countable_range _)
   obtain ⟨Ps, hPs, hdisj, hoff, hTendstoGtLog⟩ := R.pairwiseGtDisjoint_2 𝒢 hIcoInclusion hDepGtIdentity N hN inlInr m hw

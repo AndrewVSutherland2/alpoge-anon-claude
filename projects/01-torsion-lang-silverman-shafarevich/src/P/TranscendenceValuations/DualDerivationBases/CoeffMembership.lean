@@ -4,7 +4,7 @@ import P.TranscendenceValuations.DualDerivationBases.DetLog
 set_option autoImplicit false
 open UniformBoundedness.Val
 
-theorem UniformBounds.ValuationSurjectivePosIffTheory.coeffMembership (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) : UniformBounds.OverRelativeInequalityAtCondition :=
+theorem UniformBounds.ValuationSurjectivePosIffTheory.coeffMembership (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) : UniformBounds.OverBoundedByJacobianPowCondition :=
   UniformBounds.ValuationSurjectivePosIffTheory.IsAlgClosedLamCondition_2.existsEquivFinEval vEqZero uniformBounds valuationIff uniformBounds_2 fun k L _ _ _ _ _ n m D y g tb du m0 h U o ne => by
     obtain ⟨γ, rfl⟩ := IsAlgClosed.exists_pow_nat_eq g m0
     have v : ∀ O : ValuationSubring L, ValuationHeightToolkit.valueGroupInProof O (fun _ : Fin 1 => 1) = 1 := fun O => (Finset.sup_const Finset.univ_nonempty _).trans (map_one _)

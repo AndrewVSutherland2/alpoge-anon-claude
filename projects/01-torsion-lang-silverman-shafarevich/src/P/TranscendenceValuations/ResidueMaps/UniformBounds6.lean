@@ -36,7 +36,7 @@ theorem uniformBounds_103 : UniformBounds.UniformBoundsCondition_6 := by
       exact (Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ h)) (Nat.le_mul_of_pos_left _ (by omega))).trans (Nat.le_add_right _ _)) (by ring) (finsuppStrictBound i) g (hK i h p)
   generalize m₀ * c * q = N at ld finsuppStrictBound hSubalgebraIdentity_22
   have submoduleZMod_8 : ∀ i ≤ ρ, (K i).FG := fun i h => ((fg_span_singleton _).mul ((aevalIdentity_58 x).pow _)).of_le (hK i h)
-  have proveClosedDistanceConstraints := dNeCoeff Ω R τ κ t y D μ permInProof_13 tb xEqZero aMemIntermediateField sys W hW m m1 N ρ V K fVImpl hV fun i h => ⟨submoduleZMod_8 i h, fun g p => (hSubalgebraIdentity_22 i h g p).1⟩
+  have argumentInProof_154 := dNeCoeff Ω R τ κ t y D μ permInProof_13 tb xEqZero aMemIntermediateField sys W hW m m1 N ρ V K fVImpl hV fun i h => ⟨submoduleZMod_8 i h, fun g p => (hSubalgebraIdentity_22 i h g p).1⟩
   have init : ∀ w > 0, ∀ U : Submodule Ω R, U.FG → (∀ g ∈ U, subalgebraInProof_8 D μ.ackMembership w (fun _ => 1) g ∧ SubalgebraDerivationCondition D w g) → ∃ (l : ℕ) (b : Fin l → Ω) (n : ℕ) (g : Fin n → R), aevalIdentity_2 Ω g = U ∧
       ∀ (I : Type) [Fintype I] [DecidableEq I], ∃ c, CharZeroCondition_3 AlgebraicClosureCarrier Ω R I fun _ _ _ _ _ ι => ∀ J : I → Fin n, SubringSubalgebraCondition_4 AlgebraicClosureCarrier μ t y ι w c b (∏ i, ι i (g (J i))) := fun w h U f p => by
     obtain ⟨n, g, e⟩ := Submodule.fg_iff_exists_fin_generating_family.1 f
@@ -52,7 +52,7 @@ theorem uniformBounds_103 : UniformBounds.UniformBoundsCondition_6 := by
   have subalgebraInProof_4 : E ≠ ⊥ := fun z => s0 (funext fun i => (mul_eq_zero.1 ((Submodule.mem_bot Ω).1 (z.le (algebraMapInl_3 _ ⟨i, rfl⟩)))).resolve_left (pow_ne_zero a valueNeZero_6))
   have E1Impl : AdjoinDerivationCondition Ω (E : Set R) := top_unique (valuationLtIsAlgebraic.ge.trans (IntermediateField.adjoin.mono _ _ _ fun _ ⟨g, p, g', p', e⟩ =>
     ⟨_, algebraMapInl_3 g p, _, algebraMapInl_3 g' p', e.trans (mul_div_mul_left _ _ (pow_ne_zero a valueNeZero_6)).symm⟩))
-  have ev := contDiffAtGtFderiv Ω R τ κ t y D μ permInProof_13 tb xEqZero aMemIntermediateField sys W hW m m1 N ρ E V K D' f' fVImpl ρV MvPolynomialCardCondition_5 ch proveClosedDistanceConstraints ld
+  have ev := contDiffAtGtFderiv Ω R τ κ t y D μ permInProof_13 tb xEqZero aMemIntermediateField sys W hW m m1 N ρ E V K D' f' fVImpl ρV MvPolynomialCardCondition_5 ch argumentInProof_154 ld
   obtain ⟨lb, b, -, hb⟩ := (((finite_range t).union (finite_range b₀)).union (finite_iUnion fun i => finite_range (wittVector_5 i))).fin_param
   have := permInProof_13.coeffIffRange
   have := submoduleZMod_10.coeffIffRange
@@ -100,7 +100,7 @@ theorem uniformBounds_103 : UniformBounds.UniformBoundsCondition_6 := by
       exact h
     | succ a ih =>
       obtain ⟨M, u1, primrecGtUnpair, wittVector⟩ := ih
-      obtain ⟨M', v1, v2, v3⟩ := (s4Impl M fVImpl u1).2 m m1 N ρ _ lb b K 𝒦 (hb ▸ subset_union_left.trans subset_union_left) proveClosedDistanceConstraints spanInProof_19 primrecGtUnpair
+      obtain ⟨M', v1, v2, v3⟩ := (s4Impl M fVImpl u1).2 m m1 N ρ _ lb b K 𝒦 (hb ▸ subset_union_left.trans subset_union_left) argumentInProof_154 spanInProof_19 primrecGtUnpair
       refine ⟨M', v1, fun g q => ⟨monoPowLePowLeft (v2 g q).1 (by omega) subset_rfl, (v2 g q).2⟩, ?_⟩
       filter_upwards [wittVector, v3] with p h h' _ C j J c1 c2 c3Impl F n q
       exact h' C j J c1 c2 c3Impl _ (q.2 a).1 _ (q.2 a).2.2.1 _ (q.2 (a + 1)).2.2.1 (q.2 a).2.2.2.1 (h C j J c1 c2 c3Impl F n q)

@@ -9,7 +9,7 @@ open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.MarkedCurves.EqnLocallyOpensToBaseData
 open CoversAndRothBounds
-open GenusImpl.NormalForms (TopIntSmulSubData)
+open PointedCurveNormalForms.NormalForms (TopIntSmulSubData)
 
 section
 variable {F L : Type} [Field F] [Field L] [Algebra F L] {A : Subalgebra F F⸨X⸩}
@@ -76,7 +76,7 @@ def SubalgebraConditionCondition_6 : Prop := NumberFieldFinitePlaceCondition →
 
 theorem lastSums (ext : EtaleCoordinatesCoordConstPrimesData) (aevalEqAlgebraMap : SubalgebraConditionCondition_4) (model : SubalgebraConditionCondition_14) (finrankEqA : SubalgebraConditionCondition_19)
     (split : NumberFieldSquarefreeCondition) (matrixInProof_15 : NumberFieldIdealCondition_22) (formallyUnramifiedLocalization : NumberFieldIsGaloisCondition_50) (metricStrictBound : SubalgebraAbsoluteValueCondition_2)
-    (last : SubalgebraConditionCondition_6) (c : TopIntSmulSubData) (sumsImpl : NumberFieldFinitePlaceCondition) (mvPolynomialNorm : NumberFieldIsGaloisCondition_22) : SubmoduleSystemBasisSubmoduleRetData :=
-  last sumsImpl mvPolynomialNorm ext (aevalEqAlgebraMap c ext) (model c sumsImpl ext) (finrankEqA c) split matrixInProof_15 formallyUnramifiedLocalization metricStrictBound
+    (last : SubalgebraConditionCondition_6) (c : TopIntSmulSubData) (argumentInProof_160 : NumberFieldFinitePlaceCondition) (mvPolynomialNorm : NumberFieldIsGaloisCondition_22) : SubmoduleSystemBasisSubmoduleRetData :=
+  last argumentInProof_160 mvPolynomialNorm ext (aevalEqAlgebraMap c ext) (model c argumentInProof_160 ext) (finrankEqA c) split matrixInProof_15 formallyUnramifiedLocalization metricStrictBound
 
 end Arithmetic.MilnorWood.MarkedCurves.EqnLocallyOpensToBaseData

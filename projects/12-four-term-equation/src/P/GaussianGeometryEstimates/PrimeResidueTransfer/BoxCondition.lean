@@ -26,19 +26,19 @@ theorem supportMonomialLeDist (xEqZero : A.IsFiniteStepGenerated y) {r : ℝ} (h
     rw [abs_neg, abs_of_nonneg hθ.1] at shift
     linarith [dist_triangle (((t • y).discretize 1 θ one_pos).shift (-θ)) ((t • y).discretize 1 θ one_pos) (t • y), hθ.2]
 
-theorem scalarColumnImageLePow {C : ℝ} (hA : d.NumberFieldAlgebraMapCondition C) {r : ℕ} (hr : 1 ≤ r) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z)
+theorem localBoxSumDefectLePow {C : ℝ} (hA : d.NumberFieldAlgebraMapCondition C) {r : ℕ} (hr : 1 ≤ r) (xEqZero : A.IsFiniteStepGenerated y) (subringInProof_8 : A.IsFiniteStepGenerated z)
     (hy : BinaryForms.IsIntegerStepWithin y r) (hz : BinaryForms.IsIntegerStepWithin z r) (T : Finset Nat.Primes) :
-    d.D (y ⊞₂ z) + ∑ P ∈ T, A.scalarColumnImage P y z * Real.log P ≤ d.D y + d.D z + 2 * C * (r : ℝ) ^ 2 := by
+    d.D (y ⊞₂ z) + ∑ P ∈ T, A.localBoxSumDefect P y z * Real.log P ≤ d.D y + d.D z + 2 * C * (r : ℝ) ^ 2 := by
   have hr' : (1 : ℝ) ≤ r := by exact_mod_cast hr
   have my := supportMonomialIff.2 hy
   have idealMvPolynomial := supportMonomialIff.2 hz
   have box := hA.box y z 1 r one_pos hr' xEqZero subringInProof_8 my idealMvPolynomial
   have part := (d.summableGtLog_2 one_pos xEqZero subringInProof_8 my idealMvPolynomial).sum_le_tsum T fun ℓ _ =>
-    mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.scalarColumnImageNonneg ℓ y z)
+    mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg ℓ y z)
   have log : Real.log (2 * r) ≤ 2 * r := (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have powLeAdd := mul_le_mul_of_nonneg_left log (mul_nonneg hA.nonneg (by linarith : (0 : ℝ) ≤ r))
   simp only [ArakelovDegree.primesLog, div_one] at box
-  simp only [mul_comm (A.scalarColumnImage _ y z)]
+  simp only [mul_comm (A.localBoxSumDefect _ y z)]
   linarith
 
 variable {ι : Type} (y : ι → A.M.F)
@@ -67,16 +67,16 @@ theorem existsErrSupportMonomial {C : ℝ} (hA : d.NumberFieldAlgebraMapConditio
     obtain ⟨Y, err, coreInProof_14, h⟩ := ih (by omega)
     have hSupportMonomialEqLab : BinaryForms.IsIntegerStepWithin (y l) ρ := (lab l).lamInProof_2 (by omega)
     have hSupportMonomialEqLam : BinaryForms.IsIntegerStepWithin Y ρ := coreInProof_14.lamInProof_2 (by omega)
-    have col := fun P => ArithmeticGaussianGeometry.scalarColumnImageNonneg P (y l) Y
-    refine ⟨y l ⊞₂ Y, fun P => A.scalarColumnImage P (y l) Y + err P, ((lab l).castAddBox coreInProof_14).lamInProof_2 ?_, (fin l).box h.fin, ?_,
+    have col := fun P => ArithmeticGaussianGeometry.localBoxSumDefectNonneg P (y l) Y
+    refine ⟨y l ⊞₂ Y, fun P => A.localBoxSumDefect P (y l) Y + err P, ((lab l).castAddBox coreInProof_14).lamInProof_2 ?_, (fin l).box h.fin, ?_,
       fun P => add_nonneg (col P) (h.valueNonneg_13 P), fun T => ?_, fun P W _ f a f₀ add => ?_⟩
     · rw [Finset.card_cons, add_one_mul, add_comm]
     · rw [L2Filtration.addIdentity, h.mean, Finset.sum_cons]
-    · have step := scalarColumnImageLePow d hA hρ (fin l) h.fin hSupportMonomialEqLab hSupportMonomialEqLam T
+    · have step := localBoxSumDefectLePow d hA hρ (fin l) h.fin hSupportMonomialEqLab hSupportMonomialEqLam T
       simp only [add_mul, Finset.sum_add_distrib, Finset.sum_cons, Finset.card_cons, Nat.cast_add, Nat.cast_one]
       linarith [h.height T]
-    · have step := (d.distLeScalarColumnImage one_pos (fin l) h.fin (supportMonomialIff.2 hSupportMonomialEqLab) (supportMonomialIff.2 hSupportMonomialEqLam) P).1
-      have mono : ∀ {e : ℝ}, e ≤ A.scalarColumnImage P (y l) Y + err P → √(8 * ρ * e) ≤ √(8 * ρ * (A.scalarColumnImage P (y l) Y + err P)) :=
+    · have step := (d.distLeLocalBoxSumDefect one_pos (fin l) h.fin (supportMonomialIff.2 hSupportMonomialEqLab) (supportMonomialIff.2 hSupportMonomialEqLam) P).1
+      have mono : ∀ {e : ℝ}, e ≤ A.localBoxSumDefect P (y l) Y + err P → √(8 * ρ * e) ≤ √(8 * ρ * (A.localBoxSumDefect P (y l) Y + err P)) :=
         fun he => Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left he (by positivity))
       have new := (Real.le_sqrt_of_sq_le step).trans (mono (le_add_of_nonneg_right (h.valueNonneg_13 P)))
       have toLexIdentity := mul_le_mul_of_nonneg_left (mono (le_add_of_nonneg_left (col P))) (Nat.cast_nonneg (α := ℝ) s.card)

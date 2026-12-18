@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.ComputableDegreeBounds.ScalarColumnImage
+import P.TranscendenceValuations.ComputableDegreeBounds.PairBlock
 import P.TranscendenceValuations.ComputableDegreeBounds.Val
 import P.TranscendenceValuations.ComputableDegreeBounds.OptPderiv
 import P.TranscendenceValuations.ComputableDegreeBounds.Hom
@@ -44,7 +44,7 @@ theorem ackMembership (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (fa
   exact gt
 end
 
-theorem uniformPoints_135 (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomialTotalDegreeCondition_9) (tr : SmoothHypersurfaces.EffectiveFormImpl.HeightTransferImpl) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) (uniformBounds_18 : UniformBounds.IntermediateFieldEncardCondition) (isSmoothForm : UniformBounds.IdealMvPolynomialBaseDenData) (grw : UniformPoints.ValAlgCondition) (mvPolynomialIffValuation : UniformPoints.ValuationSubringComapCondition) (aMemE : UniformPoints.AlgebraMapAlgCondition)
+theorem uniformPoints_135 (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomialTotalDegreeCondition_9) (tr : SmoothHypersurfaces.EffectiveFormImpl.InvariantUnderEmbedding) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) (uniformBounds_18 : UniformBounds.IntermediateFieldEncardCondition) (isSmoothForm : UniformBounds.IdealMvPolynomialBaseDenData) (grw : UniformPoints.ValAlgCondition) (mvPolynomialIffValuation : UniformPoints.ValuationSubringComapCondition) (aMemE : UniformPoints.AlgebraMapAlgCondition)
     (uniformPoints_30 : UniformPoints.AdjoinRangeCondition_5) : UniformPoints.ProConditionCondition_2 := by
   intro m C N s r e ξ η f
   by_contra no
@@ -54,7 +54,7 @@ theorem uniformPoints_135 (wd : SmoothHypersurfaces.EffectiveFormImpl.MvPolynomi
   have fg : (⊤ : IntermediateField F L).FG := by
     rw [← hMonomialEqMemHomogeneousSubmodule]
     exact fg_adjoin_of_finite (finite_range ξ)
-  choose x hx gt using fun i => ackMembership φ vEqZero factorialBound mvPolynomialIffValuation aMemE uniformPoints_30 κ e relIntermediateField (scalarColumnImage C e i) ξ (η := η i) (f := f i) (m := m) (by_contra fun q => no i ⟨i, le_rfl, .inl q⟩)
+  choose x hx gt using fun i => ackMembership φ vEqZero factorialBound mvPolynomialIffValuation aMemE uniformPoints_30 κ e relIntermediateField (pairBlock C e i) ξ (η := η i) (f := f i) (m := m) (by_contra fun q => no i ⟨i, le_rfl, .inl q⟩)
     ((eventually_ge_atTop i).mono fun n l z q c => no n ⟨i, l, .inr (by
       subst q
       exact c.imp (fun ⟨A, a, b, d⟩ => ⟨A, a, impAlg (valuationStrictBound grw _ _) b, d⟩) fun ⟨o, b⟩ => .inl ⟨o, impAlgGrw (valuationStrictBound grw _ _) b⟩)⟩)

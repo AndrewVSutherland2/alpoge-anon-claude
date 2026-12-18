@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace OptimalSubvarieties.matrixInProof_45
 open SiegelModularVarieties Matrix MvPolynomial MixedSiegelBounds
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E MvPolynomialEvalCondition_5 SubfieldWittVectorCondition Le polynomialIdentity_2 integralBoundEqMin rBound monotoneNatOfLeSuccXBoundLe addIdentity_3)
+open SiegelOptimalBounds (IsLarge E MvPolynomialEvalCondition_5 SubfieldWittVectorCondition Le polynomialIdentity_2 integralBoundEqMin rBound monotoneNatOfLeSuccXBoundLe addIdentity_3)
 open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
@@ -75,25 +75,25 @@ theorem mvPolynomialEqOne_5 {M : ℕ} (hM : 0 < M) : ThetaGaloisOrbits.mvPolynom
   exact Complex.exp_two_pi_mul_I
 def mulEqDiagonal {α₀ α β : Type} {j M : ℕ} (c : elimAddCases g r M) (a₀ : α₀ → ℂ) (a : α → ℂ) (b : β → ℂ) (p : Fin j → Pt (g + r)) :
     (α₀ ⊕ α) ⊕ β ⊕ Fin j × elimAddCases g r M → ℂ := Sum.elim (Sum.elim a₀ a) (Sum.elim b fun x => F.totalDegreeEqAeval (co M) c (p x.1) x.2)
-theorem valueEqZero_11 (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0Impl : F.IdealMvPolynomialCondition_11) {α₀ α β : Type} [Fintype α₀] [Fintype α] [Fintype β] {R j M : ℕ} (hAckBound : SiegelOptimalBounds.ContainsSpecialLinearImpl R)
+theorem valueEqZero_11 (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0Impl : F.IdealMvPolynomialCondition_11) {α₀ α β : Type} [Fintype α₀] [Fintype α] [Fintype β] {R j M : ℕ} (hAckBound : SiegelOptimalBounds.IsLarge R)
     (hM : 0 < M) (submoduleInProof_8 : OffMonoBaseVarTData g r M (univFilter_2 g M)) (eq : InlInrCondition_4 g r M R) (c0 : 8 * M ^ 2 ≤ R) (c1 : Fintype.card (α₀ ⊕ α) ≤ R)
     (c2 : Fintype.card β + j * Fintype.card (elimAddCases g r M) + 1 ≤ R) (K : Subfield ℂ) [Countable K] [IsAlgClosed K]
     (c : elimAddCases g r M) (a₀ : α₀ → ℂ) (a : α → ℂ) (b : β → ℂ) {p : Fin j → Pt (g + r)}
     (hp : ∀ i, p i ∈ detEqUniv g r ∧ co M (p i) c ≠ 0) : (∃ f : MvPolynomial (α₀ ⊕ α) ℤ, submoduleInProof_10 f (E 2 R) (2 ^ E 2 R) ∧
       aeval (Sum.elim a₀ a) f = 0 ∧ ∃ y, aeval (Sum.elim a₀ y) f ≠ 0) ∨ ∃ a' b' p', AlgebraicIndependent K a' ∧
-      (∀ i, p' i ∈ detEqUniv g r ∧ co M (p' i) c ≠ 0) ∧ (∀ f, SmoothHypersurfacesImpl R f → f (mulEqDiagonal c a₀ a b p) = 0 → f (mulEqDiagonal c a₀ a' b' p') = 0) ∧
+      (∀ i, p' i ∈ detEqUniv g r ∧ co M (p' i) c ≠ 0) ∧ (∀ f, IntPolyFunOfSize R f → f (mulEqDiagonal c a₀ a b p) = 0 → f (mulEqDiagonal c a₀ a' b' p') = 0) ∧
       ∀ f, submoduleSubmodule_2 K f → f (mulEqDiagonal c a₀ a' b' p') = 0 → f (mulEqDiagonal c a₀ a b p) = 0 := by
   refine (elimEqZero_2 valuationLtOne g0Impl hAckBound c1 (β := Option (β ⊕ Fin j × elimAddCases g r M)) (by simpa using c2) K a₀ a
     fun o => o.elim (ThetaGaloisOrbits.mvPolynomialInProof_7 M) (Sum.elim b fun x => F.totalDegreeEqAeval (co M) c (p x.1) x.2)).imp_right ?_
   rintro ⟨a', b', h1, h2, h3⟩
   have R1Impl : 1 ≤ R := le_trans (by norm_num) hAckBound
-  have z1Impl : b' none ^ (8 * M ^ 2) - 1 = 0 := h2 _ (SmoothHypersurfacesImpl.intermediateFieldGt (((MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (Sum.inr none)).pow _).mono c0)
+  have z1Impl : b' none ^ (8 * M ^ 2) - 1 = 0 := h2 _ (IntPolyFunOfSize.intermediateFieldGt (((MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights (Sum.inr none)).pow _).mono c0)
     (MvPolynomialSubmoduleCondition_2.ackMembership.mono (Nat.zero_le _)) R1Impl) (sub_eq_zero.2 (mvPolynomialEqOne_5 hM))
   have z2Impl : ThetaGaloisOrbits.mvPolynomialInProof_7 M - b' none = 0 := h3 _ ((submoduleSubmodule_2.existsArithmeticAbelianHeights (Sum.inr none)).intermediateFieldGt (submoduleSubmodule_2.const (algebraicClosureLeMvPolynomial K (algebraicNumbersIffIsAlgebraic.2
     (IsAlgebraic.of_pow (by positivity : 0 < 8 * M ^ 2) (by rw [sub_eq_zero.1 z1Impl]; exact isAlgebraic_one)))))) (sub_self _)
   obtain ⟨𝓔, e1, e2⟩ := eq c
   choose p' p1 p2 p3Impl using fun i => e2 (fun k => b' (some (Sum.inr (i, k)))) (fun f hf => by
-    have key := h2 _ (SmoothHypersurfacesImpl.comp (d := 1) (e1 f hf).1 (σ := (α₀ ⊕ α) ⊕ Option (β ⊕ Fin j × elimAddCases g r M))
+    have key := h2 _ (IntPolyFunOfSize.comp (d := 1) (e1 f hf).1 (σ := (α₀ ⊕ α) ⊕ Option (β ⊕ Fin j × elimAddCases g r M))
       (e := fun x o => o.elim (x (Sum.inr none)) fun k => x (Sum.inr (some (Sum.inr (i, k)))))
       (fun o => by cases o <;> exact MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights _) (by omega) le_rfl)
     simp only [Sum.elim_inr, Option.elim_none, Option.elim_some, ← sub_eq_zero.1 z2Impl] at key

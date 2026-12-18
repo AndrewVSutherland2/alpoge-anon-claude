@@ -29,7 +29,7 @@ theorem existsNullCondition_5 (O : FamIsClosedIInterData K (eventuallyFixingGL p
   refine ⟨O₁, valuationSubringRatFunc_4, d, j, germInProof_17, fun u hu => ?_, eqv⟩
   have fix : ∀ g, O₁.a.smul g (j.linearMapIff u) = j.linearMapIff u := fun g => by rw [← j.zModEq, hu]
   obtain ⟨O₂, c, V', grImpl, -⟩ := existsZModFix O₁ (j.linearMapIff u) fix
-  have statement_eq_proof_type := min O₂ c fun i => (topDistIdentity grImpl (comapBound i) fun t =>
+  have argumentInProof_159 := min O₂ c fun i => (topDistIdentity grImpl (comapBound i) fun t =>
     fixFix (fun k => h₁ k i) (cl (u.step t)) fun g => congrArg (L2Filtration.step · t) (fix g)).1
   let 𝒰 : Set (valuationSubringRatFunc_4.M.Sub Unit) := {S | j.hom.app Unit S ∈ Set.range (d.app Unit)}
   have top : ⊤ ∈ 𝒰 := ⟨⊤, (d.app_top Unit).trans j.hom.appEqTop.symm⟩
@@ -39,7 +39,7 @@ theorem existsNullCondition_5 (O : FamIsClosedIInterData K (eventuallyFixingGL p
     exacts [⟨_, e.symm⟩, ⟨_, e.symm⟩]
   obtain ⟨φ, hφ⟩ := subIdentity_55 (j.valueNonnegPolynomialLe.trans c).toLaxHom top vEqAdd fun m n t A hA => by
     choose B hB using hA
-    have e := congrFun statement_eq_proof_type ⟨m, n, t, B⟩
+    have e := congrFun argumentInProof_159 ⟨m, n, t, B⟩
     simp only [supUnivEqISup, ZModSubAppLeComapData.trans, OrderHom.comp_coe, Function.comp_apply, hB] at e
     rw [← j.logLeNatAbs, FiniteMassSubmoduleSystem.appIdentity_14]
     simp only [SubmoduleSystem.Hom.appIdentity_6]

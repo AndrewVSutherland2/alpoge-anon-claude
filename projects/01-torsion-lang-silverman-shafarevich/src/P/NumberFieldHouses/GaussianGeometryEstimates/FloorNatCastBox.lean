@@ -15,11 +15,11 @@ theorem convIdentity_4 (ℓ : Nat.Primes) {y z : A.M.F} {R : ℕ} (hy : StepLogC
   have h := hy.stepEqIcc one_pos hz i
   simp only [div_one, Nat.floor_natCast, mul_one] at h
   simp only [mul_one]
-  rw [ConvIndexTheory.InrInlCondition_3.index, ConvIndexTheory.PrimesScalarColumnImageCondition.convIdentity, ConvIndexTheory.PrimesScalarColumnImageCondition.convEqIcc, relGrpOver_6, h, NumberFieldFinrankCondition_10.conv]
+  rw [ConvIndexTheory.InrInlCondition_3.index, ConvIndexTheory.PrimesLocalBoxSumDefectCondition.convIdentity, ConvIndexTheory.PrimesLocalBoxSumDefectCondition.convEqIcc, relGrpOver_6, h, NumberFieldFinrankCondition_10.conv]
 
 end PrimesSupportMonomialCondition_3
 
-theorem hyHz (cellInProof : ConvIndexTheory.PrimesScalarColumnImageCondition) : PrimesSupportMonomialCondition_3 := by
+theorem hyHz (cellInProof : ConvIndexTheory.PrimesLocalBoxSumDefectCondition) : PrimesSupportMonomialCondition_3 := by
   intro A ℓ y z R hy hz
   have hy' : StepLogCondition y 1 R := supportMonomialIff.2 hy
   have hz' : StepLogCondition z 1 R := supportMonomialIff.2 hz

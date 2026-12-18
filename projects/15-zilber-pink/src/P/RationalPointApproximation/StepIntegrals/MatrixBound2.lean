@@ -4,7 +4,7 @@ import P.RationalPointApproximation.StepIntegrals.GrpOverLeMatrix
 import P.GaloisReductionEstimates.FiltrationReduction.DistBound
 import P.GaloisGeometryBaseChange.MatrixProductPolynomials.RedEqSupportMonomial
 import P.Framework.GaussianModels.StepRankIntegrals.GeometryPlace
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 import P.Framework.GaussianModels.StepRankIntegrals.GrpOverStep
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MatrixIdentity
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist

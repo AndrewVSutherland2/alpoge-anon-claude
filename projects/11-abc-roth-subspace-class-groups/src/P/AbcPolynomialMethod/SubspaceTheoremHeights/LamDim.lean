@@ -442,7 +442,7 @@ theorem lamDim {C₃ : ℕ → ℕ → ℕ → ℕ} (h₃ : NumberFieldFinrankCo
   have hs : 1 + h₁ ≤ logDiscr_5 K h₁ := by unfold logDiscr_5; linarith
   have hAevalGtElim : (0 : ℝ) ≤ 16 * ((R : ℝ) ^ n + 1) * 2 ^ n * ((n : ℝ) + 1) ^ 3 := by positivity
   have colIdentityMemValuationSubring := mul_le_mul_of_nonneg_left hconst hd0Impl.le
-  have BinaryPolynomialImpl := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hs hAevalGtElim) hd0Impl.le
+  have argumentInProof_136 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hs hAevalGtElim) hd0Impl.le
   have aevalCoeff_5 : (R : ℝ) ^ k ≤ (R : ℝ) ^ n := pow_le_pow_right₀ (by exact_mod_cast hR1) hk.le
   have subIff := mul_le_mul_of_nonneg_right aevalCoeff_5 (mul_nonneg hd0Impl.le finrankBound_20)
   have hLogDiscrEqMulNonneg : 0 ≤ (C₃ n R d : ℝ) * logDiscr_5 K h₁ :=
@@ -461,6 +461,6 @@ theorem lamDim {C₃ : ℕ → ℕ → ℕ → ℕ} (h₃ : NumberFieldFinrankCo
   have ModelSpecCondition_2 := mul_lt_mul_of_pos_left hMatrixBound_10 hd0Impl
   have AlgebraicNumbersSubgroupCondition := mul_nonneg hd0Impl.le finrankBound_20
   rw [hLogEqAffineHeight] at differentiableOnEqExp
-  linarith [differentiableOnEqExp, colIdentityMemValuationSubring, BinaryPolynomialImpl, subIff, ModelSpecCondition, ModelSpecCondition_2, AlgebraicNumbersSubgroupCondition]
+  linarith [differentiableOnEqExp, colIdentityMemValuationSubring, argumentInProof_136, subIff, ModelSpecCondition, ModelSpecCondition_2, AlgebraicNumbersSubgroupCondition]
 
 end ExplicitBounds.SubspaceTheorem

@@ -6,7 +6,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 theorem xIdentity_93 (dl : SubalgebraCoeffConditionCondition_2) (colIdentity : SubalgebraCoeffConditionCondition_3) {k d γ : ℕ} {A B : Subalgebra ℂ ℂ⸨X⸩} (i : A ≤ B)
     (hB : OrderEncardCondition B γ) (hn : IsIntegrallyClosed B) (hk : 0 < k) {φ f : A} {u : ComputableIrreducibleCondition k d} (hu : CoeffConditionCondition φ f u) {β : ℂ}

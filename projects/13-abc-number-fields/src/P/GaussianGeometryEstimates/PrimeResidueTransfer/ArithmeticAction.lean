@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.AllDegreesAbc.ScalarColumnImage
+import P.AbcPolynomialMethod.AllDegreesAbc.LocalBoxSumDefect
 import P.GaussianGeometryEstimates.PrimeResidueTransfer.BoxCondition
 
 open MeasureTheory Filter Topology
@@ -21,7 +21,7 @@ namespace SubmoduleMaskElimMaskData
 variable (A : SubmoduleMaskElimMaskData)
 abbrev toMassActSubmoduleSystemChainData : GaussianGeometry A.F := A.B.toGaussianGeometry
 abbrev M : FiniteMassSubmoduleSystem.{0} A.F := A.B.toGaussianGeometry.M
-abbrev arithmeticActionImpl := A.B.toGaussianGeometry.act
+abbrev act := A.B.toGaussianGeometry.act
 abbrev idealMvPowerSeries : Type := 𝓞 A.F
 abbrev PrImpl : Type := Pair A.F
 def dim : ℝ := Module.finrank ℚ A.F
@@ -32,7 +32,7 @@ abbrev natDegreeNeEval_2 (q : Nat.Primes) : GeometryPlace (A.M.Sub Unit) := A.B.
 abbrev X (q : Nat.Primes) := A.B.X q
 abbrev SubGenBotBotMemCases (S : A.M.Sub Unit) : Prop := A.B.toGaussianGeometry.IsStepGenerated S
 def RangeStepCondition (y : A.M.F) : Prop := (Set.range y.step).Finite ∧ ∀ a, A.SubGenBotBotMemCases (y.step a)
-abbrev cardPos_2 (g : subgroupEquiv) (T : A.M.Sub Unit) : A.M.Sub Unit := (A.arithmeticActionImpl.hom g).app Unit T
+abbrev cardPos_2 (g : subgroupEquiv) (T : A.M.Sub Unit) : A.M.Sub Unit := (A.act.hom g).app Unit T
 def asIdealEqP (S : A.M.Sub Unit) : ℝ := A.dg.deg S
 def D (y : A.M.F) : ℝ := -∫ a, A.asIdealEqP (y.step a)
 def polynomialInProof_2 (q : Nat.Primes) (n : A.X q) (T : A.M.Sub Unit) : ℝ := A.asIdealEqP T + Real.log q * A.B.grpOverPrimes q T n
@@ -60,7 +60,7 @@ theorem integralIdentityIdentity_3 (ℓ) (g : subgroupEquiv) (n : A.X ℓ) :
 private theorem hyRangeEq (ℓ) (g : subgroupEquiv) {y : A.M.F} (hy : (Set.range y.step).Finite) :
     (A.natDegreeNeEval_2 ℓ).realizeFiltration (A.toMassActSubmoduleSystemChainData.actFiltration g y) = (A.B.aevalEqValuationSubring ℓ).shiftBoundSubtype g ((A.natDegreeNeEval_2 ℓ).realizeFiltration y) := by
   have hy' : (Set.range (A.toMassActSubmoduleSystemChainData.actFiltration g y).step).Finite :=
-    (hy.image ((A.arithmeticActionImpl.hom g).app Unit)).subset (Set.range_subset_iff.2 fun a => ⟨_, ⟨a, rfl⟩, rfl⟩)
+    (hy.image ((A.act.hom g).app Unit)).subset (Set.range_subset_iff.2 fun a => ⟨_, ⟨a, rfl⟩, rfl⟩)
   have hC : ∀ S, (A.natDegreeNeEval_2 ℓ).realize S ∈ (A.natDegreeNeEval_2 ℓ).T.C Unit := fun S => ((A.natDegreeNeEval_2 ℓ).pure S).1
   refine L2Point.ext (Subtype.ext ((A.B.aevalEqValuationSubring ℓ).appIdentity_16 g
       (fun β => (A.natDegreeNeEval_2 ℓ).T.scale_mem_C _ _ (hC _))
@@ -84,7 +84,7 @@ theorem submoduleSystemInf {S S' : A.M.Sub Unit} (h : A.SubGenBotBotMemCases S) 
   SubmoduleSystem.GeneratedBy.inf h h'
 theorem submoduleSystemSup {S S' : A.M.Sub Unit} (h : A.SubGenBotBotMemCases S) (h' : A.SubGenBotBotMemCases S') : A.SubGenBotBotMemCases (S ⊔ S') :=
   SubmoduleSystem.GeneratedBy.sup h h'
-theorem actApp (g : subgroupEquiv) {S : A.M.Sub Unit} (h : A.SubGenBotBotMemCases S) : A.SubGenBotBotMemCases (A.cardPos_2 g S) := h.arithmeticActionImpl g
+theorem actApp (g : subgroupEquiv) {S : A.M.Sub Unit} (h : A.SubGenBotBotMemCases S) : A.SubGenBotBotMemCases (A.cardPos_2 g S) := h.act_app g
 variable {y z : A.M.F} {δ : ℝ}
 theorem RangeStepCondition.totalDegreeEqC {s : Set (A.M.Sub Unit)} (fin : s.Finite) (hs : ∀ S ∈ s, A.SubGenBotBotMemCases S)
     (h : ∀ a, y.step a = ⊤ ∨ y.step a = ⊥ ∨ y.step a ∈ s) : A.RangeStepCondition y := by
@@ -111,7 +111,7 @@ theorem RangeStepCondition.inlConditionLeDist (h : A.RangeStepCondition y) (a : 
 theorem RangeStepCondition.inlBound (h : A.RangeStepCondition y) {δ : ℝ} (θ : ℝ) (hδ : 0 < δ) : A.RangeStepCondition (y.discretize δ θ hδ) :=
   h.subBound_6 fun _ => .inr (.inr ⟨_, rfl⟩)
 theorem RangeStepCondition.valuationStrictBound (h : A.RangeStepCondition y) (g : subgroupEquiv) : A.RangeStepCondition (A.toMassActSubmoduleSystemChainData.actFiltration g y) :=
-  ⟨(h.1.image ((A.arithmeticActionImpl.hom g).app Unit)).subset (Set.range_subset_iff.2 fun a => ⟨_, ⟨a, rfl⟩, rfl⟩),
+  ⟨(h.1.image ((A.act.hom g).app Unit)).subset (Set.range_subset_iff.2 fun a => ⟨_, ⟨a, rfl⟩, rfl⟩),
     fun a => actApp g (h.2 a)⟩
 theorem RangeStepCondition.box (h : A.RangeStepCondition y) (h' : A.RangeStepCondition z) : A.RangeStepCondition (y ⊞₂ z) :=
   ⟨L2Filtration.rangeStep_4 h.1 h'.1, L2Filtration.stepMembership (𝒟 := {S | A.SubGenBotBotMemCases S})

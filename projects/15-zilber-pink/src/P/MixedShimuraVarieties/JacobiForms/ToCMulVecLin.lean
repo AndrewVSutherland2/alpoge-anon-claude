@@ -252,7 +252,7 @@ theorem expIdentity_5 : B.E.slice (e.lieSubalgebraLieSpan ⊤).2 (B.filterInProo
   · rintro _ ⟨x, h, rfl⟩
     refine ⟨toCMemIntegralBound.2 fun φ => ⟨_, trivial, (castHomIdentity_2 φ _ x).symm⟩, _, (q2Impl e a p m x).trans (congrArg (mvPolynomialInProof_5 ℂ (H e P) *ᵥ ·) ?_)⟩
     simp only [Q, canonicalHeightsIdentity_2.1 h, mulVec_neg]; module
-theorem e2 : OptimalSubvarieties.minpolyIdentity ((e.lieSubalgebraLieSpan ⊤).1 ⊓ nonnegativeInProof g r) (e.σ μ).1 =
+theorem e2 : OptimalSubvarieties.minpolyIdentity ((e.lieSubalgebraLieSpan ⊤).1 ⊓ blockKernel g r) (e.σ μ).1 =
     finrank ℂ ((E (ad D.L ℂ μ) ⊓ LinearMap.ker (mvPolynomialInProof_5 ℂ (H e P)).mulVecLin).map (ev e.ρ (e.σ μ).1)) := by
   have s : ∀ x ∈ (⊤ : CoeffConstantZeroCondition n), ∀ y ∈ (⊤ : CoeffConstantZeroCondition n), ad D.L ℚ x *ᵥ y ∈ (⊤ : CoeffConstantZeroCondition n) := fun _ _ _ _ => trivial
   refine congrArg (fun W : Submodule ℂ _ => finrank ℂ W) (le_antisymm (Submodule.span_le.2 ?_) (Submodule.map_le_iff_le_comap.2 fun x h =>
@@ -281,7 +281,7 @@ theorem dim (addBound_3 : F.LieSubmoduleCondition) : minpolyIdentity (e.lieSubal
     rw [canonicalHeightsIdentity_2.1 h.1, map_neg, smul_neg] at this
     rw [sub_eq_add_neg, this, add_sub_cancel]) z) ((mvPolynomialIff_8 e).1 h.2).2
   have w := (ad D.L ℂ μ + 1).mulVecLin.finrank_range_add_finrank_ker.trans (finrank_fin_fun ℂ)
-  rw [minpolyIdentity, inf_eq_left.2 u, ← (addBound_3 _ _ _ (submoduleSpanInduction (top e a p m).2)).2.2.2.2.2.2.1, expIdentity_5 e a p m, ← nonnegativeInProof, e2 e a p m, v, add_comm, finrankIdentity]
+  rw [minpolyIdentity, inf_eq_left.2 u, ← (addBound_3 _ _ _ (submoduleSpanInduction (top e a p m).2)).2.2.2.2.2.2.1, expIdentity_5 e a p m, ← blockKernel, e2 e a p m, v, add_comm, finrankIdentity]
   exact eq_tsub_of_add_eq ((add_comm _ _).trans w)
 omit p e m
 theorem normBoundInProof_55 (x : LieCanonicalHeightsAddBoundGraphData) (l1 : LieMinpolyIdentityCondition) : IsAlgClosedDenCondition := by

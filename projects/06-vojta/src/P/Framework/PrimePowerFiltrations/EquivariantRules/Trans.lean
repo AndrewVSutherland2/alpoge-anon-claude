@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.HGToNNReal
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Right
 

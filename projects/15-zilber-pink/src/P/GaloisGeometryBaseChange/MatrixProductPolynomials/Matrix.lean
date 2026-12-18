@@ -102,7 +102,7 @@ theorem lamIdentity_13 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K
     rw [matrixIdentity_1038 φ existsIsUnitFactorial one]
     ext i j
     simp only [Matrix.of_apply, hg]
-  rw [mulLeAdd, D.comapSubmoduleIdentity_11]
+  rw [mulLeAdd, D.comapIdentity_11]
   simp only [mulEqPrime, lam, piSubspace, FiniteMassSubmoduleSystem.comap_iInfImpl, SubmoduleSystem.Sub.comapEqV]
   rw [iInf_sigma]
   refine iInf_congr fun v => iInf_congr fun j => ?_

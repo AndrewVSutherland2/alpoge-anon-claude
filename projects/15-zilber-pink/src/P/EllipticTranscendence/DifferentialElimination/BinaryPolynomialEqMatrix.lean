@@ -11,13 +11,13 @@ open Matrix
 noncomputable section
 
 def CharZeroDerivationCondition_30 : Prop :=
-  ∀ (zilberPinkHeightsIdentity K : Type) [Field zilberPinkHeightsIdentity] [CharZero zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K]
-    (s : K) (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l : K), UltrafilterTendstoTendstoCharZero s ddImpl l →
+  ∀ (argumentInProof_168 K : Type) [Field argumentInProof_168] [CharZero argumentInProof_168] [Field K] [Algebra argumentInProof_168 K]
+    (s : K) (ddImpl : Derivation argumentInProof_168 K K) (l : K), UltrafilterTendstoTendstoCharZero s ddImpl l →
     ∀ r : K, 2 * l * (l - 1) * ddImpl r + ddImpl l * (l ^ 2 - l + r ^ 2) ≠ 0
 
 section Field
 
-variable {zilberPinkHeightsIdentity K : Type*} [Field zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K]
+variable {argumentInProof_168 K : Type*} [Field argumentInProof_168] [Field K] [Algebra argumentInProof_168 K]
 
 def colIdentity (n m : Fin 3 → K) : Fin 3 → K :=
   ![2 * (n 1 * m 0 - n 0 * m 1), n 2 * m 0 - n 0 * m 2, 2 * (n 2 * m 1 - n 1 * m 2)]
@@ -25,17 +25,17 @@ def colIdentity (n m : Fin 3 → K) : Fin 3 → K :=
 def binaryPolynomialEqMatrix (n m p : Fin 3 → K) : K :=
   n 0 * (m 1 * p 2 - m 2 * p 1) - n 1 * (m 0 * p 2 - m 2 * p 0) + n 2 * (m 0 * p 1 - m 1 * p 0)
 
-theorem valueEqZero_1459 (ddImpl : Derivation zilberPinkHeightsIdentity K K) : ddImpl (2 : K) = 0 := by
+theorem valueEqZero_1459 (ddImpl : Derivation argumentInProof_168 K K) : ddImpl (2 : K) = 0 := by
   simpa using ddImpl.map_natCast 2
 
-theorem addIdentity_796 (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l : K) (n : Fin 3 → K) :
+theorem addIdentity_796 (ddImpl : Derivation argumentInProof_168 K K) (l : K) (n : Fin 3 → K) :
     matrixMulVec ddImpl l n 0 = ddImpl (n 0) - ddImpl l * (2 * IsogenyEstimates.a l * n 1) ∧
     matrixMulVec ddImpl l n 1 = ddImpl (n 1) - ddImpl l * (-(1 / 2) * n 0 + IsogenyEstimates.a l * n 2) ∧
     matrixMulVec ddImpl l n 2 = ddImpl (n 2) - ddImpl l * (-(2 * (1 / 2)) * n 1) := by
   refine ⟨?_, ?_, ?_⟩ <;>
     simp [matrixMulVec, matrixInProof_135, matrixInProof_162, Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;> ring
 
-theorem colIdentityIdentity_19 (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l : K) (n m : Fin 3 → K) :
+theorem colIdentityIdentity_19 (ddImpl : Derivation argumentInProof_168 K K) (l : K) (n m : Fin 3 → K) :
     matrixMulVec ddImpl l (colIdentity n m) = colIdentity (matrixMulVec ddImpl l n) m + colIdentity n (matrixMulVec ddImpl l m) := by
   obtain ⟨a0, a1, a2⟩ := addIdentity_796 ddImpl l (colIdentity n m)
   obtain ⟨n0, n1, n2Impl⟩ := addIdentity_796 ddImpl l n
@@ -74,11 +74,11 @@ theorem mIdentity_40 [CharZero K] {n m : Fin 3 → K} (hn : n ≠ 0) (h : colIde
   · refine ⟨m 0 / n 0, ?_⟩
     funext i; fin_cases i <;> simp <;> field_simp <;> (first | (simp_all; done) | linear_combination h0 | linear_combination -h0 | linear_combination h1 | linear_combination -h1 | linear_combination h2 | linear_combination -h2)
 
-theorem detIdentity_70 (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l : K) (n : Fin 3 → K) :
+theorem detIdentity_70 (ddImpl : Derivation argumentInProof_168 K K) (l : K) (n : Fin 3 → K) :
     (matrixInProof_256 ddImpl l n).det = binaryPolynomialEqMatrix n (matrixMulVec ddImpl l n) (matrixMulVec ddImpl l (matrixMulVec ddImpl l n)) := by
   simp [matrixInProof_256, Matrix.det_fin_three, binaryPolynomialEqMatrix]; ring
 
-theorem existsColIdentityMIdentity [CharZero K] (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l : K) (n : Fin 3 → K) (hn : n ≠ 0)
+theorem existsColIdentityMIdentity [CharZero K] (ddImpl : Derivation argumentInProof_168 K K) (l : K) (n : Fin 3 → K) (hn : n ≠ 0)
     (hd : binaryPolynomialEqMatrix n (matrixMulVec ddImpl l n) (matrixMulVec ddImpl l (matrixMulVec ddImpl l n)) = 0) :
     ∃ v : Fin 3 → K, v ≠ 0 ∧ ∃ β : K, matrixMulVec ddImpl l v = β • v := by
   by_cases hc : colIdentity n (matrixMulVec ddImpl l n) = 0
@@ -92,16 +92,16 @@ end Field
 
 section Main
 
-variable {zilberPinkHeightsIdentity K : Type*} [Field zilberPinkHeightsIdentity] [Field K] [Algebra zilberPinkHeightsIdentity K] [CharZero K]
+variable {argumentInProof_168 K : Type*} [Field argumentInProof_168] [Field K] [Algebra argumentInProof_168 K] [CharZero K]
 
-theorem mulEqAdd_133 (ddImpl : Derivation zilberPinkHeightsIdentity K K) (x y z : K) :
+theorem mulEqAdd_133 (ddImpl : Derivation argumentInProof_168 K K) (x y z : K) :
     ddImpl (x * y * z) = ddImpl x * y * z + x * ddImpl y * z + x * y * ddImpl z := by
   simp [Derivation.leibniz]; ring
 
-theorem valueEqZero_849 (ddImpl : Derivation zilberPinkHeightsIdentity K K) : ddImpl ((2 : K)⁻¹) = 0 := by
+theorem valueEqZero_849 (ddImpl : Derivation argumentInProof_168 K K) : ddImpl ((2 : K)⁻¹) = 0 := by
   rw [Derivation.leibniz_inv, valueEqZero_1459]; simp
 
-theorem addIdentity_1095 (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l β : K) (v : Fin 3 → K)
+theorem addIdentity_1095 (ddImpl : Derivation argumentInProof_168 K K) (l β : K) (v : Fin 3 → K)
     (hvImpl : matrixMulVec ddImpl l v = β • v) :
     ddImpl (v 0) = β * v 0 + ddImpl l * (2 * IsogenyEstimates.a l * v 1) ∧
     ddImpl (v 1) = β * v 1 + ddImpl l * (-(2⁻¹) * v 0 + IsogenyEstimates.a l * v 2) ∧
@@ -124,7 +124,7 @@ theorem mulEqOne_134 {l : K} (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) :
   have : l - 1 ≠ 0 := sub_ne_zero.mpr hl1Impl
   simp only [IsogenyEstimates.a]; field_simp
 
-theorem valueNeZero_583 (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l β : K) (v : Fin 3 → K) (hdl : ddImpl l ≠ 0)
+theorem valueNeZero_583 (ddImpl : Derivation argumentInProof_168 K K) (l β : K) (v : Fin 3 → K) (hdl : ddImpl l ≠ 0)
     (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) (hv0Impl : v ≠ 0) (hvImpl : matrixMulVec ddImpl l v = β • v) : v 0 ≠ 0 := by
   obtain ⟨h0, h1, _⟩ := addIdentity_1095 ddImpl l β v hvImpl
   have ha := valueNeZero_44 hAlgebraMapNeZero hl1Impl
@@ -143,16 +143,16 @@ theorem valueNeZero_583 (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l �
     · simpa [ha] using h
   apply hv0Impl; funext i; fin_cases i <;> simp [e0, e1, e2]
 
-theorem mulIdentity_1145 (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l β : K) (v : Fin 3 → K) (hvImpl : matrixMulVec ddImpl l v = β • v) :
+theorem mulIdentity_1145 (ddImpl : Derivation argumentInProof_168 K K) (l β : K) (v : Fin 3 → K) (hvImpl : matrixMulVec ddImpl l v = β • v) :
     ddImpl (v 1 * v 1 - v 0 * v 2) = 2 * β * (v 1 * v 1 - v 0 * v 2) := by
   obtain ⟨h0, h1, h2⟩ := addIdentity_1095 ddImpl l β v hvImpl
   simp only [map_sub, Derivation.leibniz, smul_eq_mul, h0, h1, h2]; ring
 
-theorem charZeroCharZeroOfInjectiveAlgebra_44 (hM2 : AlgebraicNumbersIsCMCondition) (zilberPinkHeightsIdentity K : Type) [Field zilberPinkHeightsIdentity] [CharZero zilberPinkHeightsIdentity] [Field K]
-    [Algebra zilberPinkHeightsIdentity K] (s : K) (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l : K) (hS : UltrafilterTendstoTendstoCharZero s ddImpl l) (β : K)
+theorem charZeroCharZeroOfInjectiveAlgebra_44 (hM2 : AlgebraicNumbersIsCMCondition) (argumentInProof_168 K : Type) [Field argumentInProof_168] [CharZero argumentInProof_168] [Field K]
+    [Algebra argumentInProof_168 K] (s : K) (ddImpl : Derivation argumentInProof_168 K K) (l : K) (hS : UltrafilterTendstoTendstoCharZero s ddImpl l) (β : K)
     (v : Fin 3 → K) (hv0Impl : v ≠ 0) (hvImpl : matrixMulVec ddImpl l v = β • v)
     (hq : v 1 * v 1 - v 0 * v 2 ≠ 0) : False := by
-  have : CharZero K := charZero_of_injective_algebraMap (algebraMap zilberPinkHeightsIdentity K).injective
+  have : CharZero K := charZero_of_injective_algebraMap (algebraMap argumentInProof_168 K).injective
   obtain ⟨htrImpl, hfin, hdl, hAlgebraMapNeZero, hl1Impl⟩ := hS
   have he := valueNeZero_583 ddImpl l β v hdl hAlgebraMapNeZero hl1Impl hv0Impl hvImpl
   obtain ⟨h0, h1, h2⟩ := addIdentity_1095 ddImpl l β v hvImpl
@@ -173,13 +173,13 @@ theorem charZeroCharZeroOfInjectiveAlgebra_44 (hM2 : AlgebraicNumbersIsCMConditi
       smul_eq_mul, mulEqAdd_133]
     fin_cases i <;> fin_cases j <;>
       simp [matrixInProof_135, matrixInProof_162, hw0, hw1, hw2Impl, Derivation.leibniz, valueEqZero_849, h0, h1, h2, hSubmoduleMatrixIdentity_102] <;> ring
-  have := hM2 zilberPinkHeightsIdentity K s ddImpl l l ⟨htrImpl, hfin, hdl, hAlgebraMapNeZero, hl1Impl⟩ hAlgebraMapNeZero hl1Impl Ψ hΨ
+  have := hM2 argumentInProof_168 K s ddImpl l l ⟨htrImpl, hfin, hdl, hAlgebraMapNeZero, hl1Impl⟩ hAlgebraMapNeZero hl1Impl Ψ hΨ
   have e : Ψ 0 2 = v 0 * (-(v 0) * 2⁻¹) * submoduleMatrix_20 := rfl
   rw [e] at this
   have hValuationDistinct_37 : submoduleMatrix_20 ≠ 0 := inv_ne_zero hq
   simp [he, hValuationDistinct_37] at this
 
-theorem powEqZero_36 (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l β : K) (v : Fin 3 → K)
+theorem powEqZero_36 (ddImpl : Derivation argumentInProof_168 K K) (l β : K) (v : Fin 3 → K)
     (hdl : ddImpl l ≠ 0) (hAlgebraMapNeZero : l ≠ 0) (hl1Impl : l ≠ 1) (hv0Impl : v ≠ 0) (hvImpl : matrixMulVec ddImpl l v = β • v)
     (hq : v 1 * v 1 - v 0 * v 2 = 0) :
     2 * l * (l - 1) * ddImpl (v 1 / v 0) + ddImpl l * (l ^ 2 - l + (v 1 / v 0) ^ 2) = 0 := by
@@ -199,15 +199,15 @@ theorem powEqZero_36 (ddImpl : Derivation zilberPinkHeightsIdentity K K) (l β :
   · exact absurd (pow_eq_zero_iff two_ne_zero |>.mp h) he
 
 theorem charZeroCharZeroOfInjectiveAlgebra_20 (hM2 : AlgebraicNumbersIsCMCondition) (hR : CharZeroDerivationCondition_30) : M3Impl := by
-  intro zilberPinkHeightsIdentity K _ _ _ _ s ddImpl l hS n hn hdetImpl
-  have : CharZero K := charZero_of_injective_algebraMap (algebraMap zilberPinkHeightsIdentity K).injective
+  intro argumentInProof_168 K _ _ _ _ s ddImpl l hS n hn hdetImpl
+  have : CharZero K := charZero_of_injective_algebraMap (algebraMap argumentInProof_168 K).injective
   rw [detIdentity_70] at hdetImpl
   obtain ⟨v, hv0Impl, β, hvImpl⟩ := existsColIdentityMIdentity ddImpl l n hn hdetImpl
   by_cases hq : v 1 * v 1 - v 0 * v 2 = 0
   · obtain ⟨htrImpl, hfin, hdl, hAlgebraMapNeZero, hl1Impl⟩ := hS
-    exact hR zilberPinkHeightsIdentity K s ddImpl l ⟨htrImpl, hfin, hdl, hAlgebraMapNeZero, hl1Impl⟩ (v 1 / v 0)
+    exact hR argumentInProof_168 K s ddImpl l ⟨htrImpl, hfin, hdl, hAlgebraMapNeZero, hl1Impl⟩ (v 1 / v 0)
       (powEqZero_36 ddImpl l β v hdl hAlgebraMapNeZero hl1Impl hv0Impl hvImpl hq)
-  · exact charZeroCharZeroOfInjectiveAlgebra_44 hM2 zilberPinkHeightsIdentity K s ddImpl l hS β v hv0Impl hvImpl hq
+  · exact charZeroCharZeroOfInjectiveAlgebra_44 hM2 argumentInProof_168 K s ddImpl l hS β v hv0Impl hvImpl hq
 
 end Main
 

@@ -930,7 +930,7 @@ theorem lamPolynomialDistinct (h5 : MvPolynomialTotalDegreeCondition_29) : Numbe
     (Real.log_le_self (Nat.cast_nonneg _)).trans (by exact_mod_cast hdegImpl)
   have hfin : K + 1 + E + K ≤ AddSubmonoidIsFormCondition δ := by
     unfold AddSubmonoidIsFormCondition; exact CountPosIffAevalEquivApplyCoeTheory.factorialLePow_2 z δ hz hδ
-  calc affineHeightImpl (y 0) ≤ _ := hh
+  calc absoluteLogHeight (y 0) ≤ _ := hh
     _ ≤ ((K + 1 + E : ℕ) : ℝ) + (K : ℝ) := add_le_add hLogBound_38 hLogEqLogNonneg_3
     _ ≤ (AddSubmonoidIsFormCondition δ : ℝ) := by exact_mod_cast hfin
 

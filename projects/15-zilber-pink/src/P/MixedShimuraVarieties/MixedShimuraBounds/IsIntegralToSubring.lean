@@ -11,7 +11,7 @@ set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace MixedShimuraBounds.H.TXPowSubCNeZeroTheory
 open MvPolynomial PureShimuraBounds.K PureShimuraBounds.K.P PureShimuraBounds.AckLeAckLtAckRightTheory
-open PureShimuraBounds (ContainsSpecialLinearImpl A ElimCardValuationSubringCondition IsAlgebraicSubringCondition matrixInProof_9 LstSubgroupCondition contDiffAtEqFderiv intermediateFieldInProof_2)
+open PureShimuraBounds (IsLarge A ElimCardValuationSubringCondition IsAlgebraicSubringCondition matrixInProof_9 LstSubgroupCondition contDiffAtEqFderiv intermediateFieldInProof_2)
 open SiegelModularVarieties (IdealIndRenameBindData)
 open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10)
 open Fintype (card)
@@ -27,7 +27,7 @@ theorem castNeZeroNe_5 {n : ℕ} (h : 0 < n) : IsAlgebraicSubringCondition n (Si
     split_ifs <;> simp <;> omega
   · rw [map_sub, map_pow, Polynomial.aeval_X, Polynomial.aeval_C, map_one, SiegelModularVarieties.ex, ← Complex.exp_nat_mul, sub_eq_zero]
     exact (congrArg Complex.exp (by field_simp)).trans Complex.exp_two_pi_mul_I
-theorem finrankCastPos_6 (al : PureShimuraBounds.MatrixNatCastNatAbsTheory.IntermediateFieldContainsSpecial) (b : ContainsSpecialLinearImpl R) {ι : Type} [Fintype ι] {x : ι → ℂ} (h : MixedSiegelBounds.NumberFieldFinrankCondition_4 x R R) (i : ι) : IsAlgebraicSubringCondition (A 5 R) (x i) := by
+theorem finrankCastPos_6 (al : PureShimuraBounds.MatrixNatCastNatAbsTheory.IntermediateFieldContainsSpecial) (b : IsLarge R) {ι : Type} [Fintype ι] {x : ι → ℂ} (h : MixedSiegelBounds.NumberFieldFinrankCondition_4 x R R) (i : ι) : IsAlgebraicSubringCondition (A 5 R) (x i) := by
   obtain ⟨k, _, y, d, e, t⟩ := h
   have p : (0 : ℝ) < Module.finrank ℚ k := Nat.cast_pos.2 Module.finrank_pos
   have t2 : Height.mulHeight₁ (y i) ≤ Real.exp (R * R : ℕ) := (Real.log_le_iff_le_exp (Height.mulHeight₁_pos _)).1
@@ -50,7 +50,7 @@ theorem finrankCastPos_6 (al : PureShimuraBounds.MatrixNatCastNatAbsTheory.Inter
         (Real.exp_pos _).le).trans ?_
       rw [← Real.exp_add, ← Nat.cast_add]
       exact Real.exp_le_exp.2 (Nat.cast_le.2 l1)⟩
-  have b' : ContainsSpecialLinearImpl (A 3 (A 1 R)) := b.trans ((rBound_3 1 R).trans (rBound_3 3 _))
+  have b' : IsLarge (A 3 (A 1 R)) := b.trans ((rBound_3 1 R).trans (rBound_3 3 _))
   have c : IsAlgebraicSubringCondition (A 3 (A 1 R)) ((s : ℤ) : ℂ) := subringInProof_14 (by rw [Nat.abs_cast]; exact Int.ofNat_le.2 (s3Impl.trans (l2Impl.trans (rBound_3 3 _)))) (starIdentity b')
   have := subringMono (subringCard_2 (subringFderivIdentity c) a (starIdentity b')) (powBoundUnfold b')
   rwa [Int.cast_natCast, inv_mul_cancel_left₀ (Nat.cast_ne_zero.2 s0), submoduleSubfield, submoduleSubfield] at this
@@ -66,7 +66,7 @@ theorem logDetEqMax {s : PureShimuraBounds.K.Sc} {α σ : Type} [LstSubgroupCond
   refine ⟨subgroupEquivEval s _ _, fun _ a _ a' e u P m => ?_⟩
   have q : logDet intermediateFieldInProof_2 s _ (max i (max j k) + 20) := (logDet.rel (T := intermediateFieldInProof_2) (h := valuationSubringInProof.aevalEqEval (s := s) (submoduleSupport (g P m)) α f i) (g := fun _ => 0)).up
   exact (MixedSiegelBounds.P.evalEqAeval_4 _ _).symm.trans (q.h _ _ _ _ e ((MixedSiegelBounds.P.evalEqAeval_4 _ _).trans (u P m)))
-theorem supportEqUpdate {κ μ : Type} [Fintype κ] [Fintype μ] (b : ContainsSpecialLinearImpl R) (n : card κ ≤ R) (m : card μ ≤ R) {ζ : ℂ} (a : IsAlgebraicSubringCondition R ζ) {ρ : μ → ℂ}
+theorem supportEqUpdate {κ μ : Type} [Fintype κ] [Fintype μ] (b : IsLarge R) (n : card κ ≤ R) (m : card μ ≤ R) {ζ : ℂ} (a : IsAlgebraicSubringCondition R ζ) {ρ : μ → ℂ}
     (a' : ∀ i, IsAlgebraicSubringCondition R (ρ i)) {D D' : ℕ} (d : D ≤ R) (d' : D' ≤ R) {𝓔 : Set (MvPolynomial (Option κ) ℤ)} {𝒢 : Set (MvPolynomial (μ ⊕ κ) ℤ)}
     (e : ∀ f ∈ 𝓔, submoduleInProof_10 f D (2 ^ D)) (g : ∀ f ∈ 𝒢, submoduleInProof_10 f D' (2 ^ D')) (N : Set κ) : ElimCardValuationSubringCondition (A 1 R) fun z : κ → ℂ => ∃ t : ℂ,
       (∀ f ∈ 𝓔, aeval (fun o : Option κ => o.elim ζ (t • z)) f = 0) ∧ (∀ f ∈ 𝒢, aeval (Sum.elim ρ z) f = 0) ∧ ∀ k ∈ N, t * z k ≠ 0 := by
@@ -79,7 +79,7 @@ theorem supportEqUpdate {κ μ : Type} [Fintype κ] [Fintype μ] (b : ContainsSp
   have p : ∀ o : Option κ, MvPolynomialCarrier_3 ℂ (cardGt b) (fun p : (κ → ℂ) × ℂ => (o.elim ζ (p.2 • p.1) : ℂ)) 9 := fun o => by
     rcases o with _ | k
     exacts [⟨⟨subgroupEquivEval _ _ _, natDegreeNeEval_2 _ _ (f := fun _ : (κ → ℂ) × ℂ => ζ)⟩⟩, ⟨⟨subgroupEquivEval _ _ _, natDegreeNeEval_2 _ _ (f := fun p : (κ → ℂ) × ℂ => p.2 * p.1 k)⟩⟩]
-  have h1 := logDetEqMax (s := cardGt b) (fun (p : (κ → ℂ) × ℂ) (o : Option κ) => o.elim ζ (p.2 • p.1)) (h := MvPolynomialCarrier_3.productSubmodules (h := p)) e
+  have h1 := logDetEqMax (s := cardGt b) (fun (p : (κ → ℂ) × ℂ) (o : Option κ) => o.elim ζ (p.2 • p.1)) (h := MvPolynomialCarrier_3.pi (h := p)) e
   have h2 := logDetEqMax (s := cardGt b) (fun p : (κ → ℂ) × ℂ => Sum.elim ρ p.1) g
   have h3 : logDet intermediateFieldInProof_2 (cardGt b) (fun _ (p : (κ → ℂ) × ℂ) => ∀ k ∈ N, p.2 * p.1 k ≠ 0) 20 := ⟨subgroupEquivEval _ _ _, aMembership_2 _ _⟩
   exact addSubmonoidImp b (h := logDet.ex (h := logDet.depGt (h := h1) (h' := logDet.depGt (h := h2) (h' := h3))))
@@ -88,7 +88,7 @@ theorem oneNeZeroIsHomogeneousOne {g r M : ℕ} {𝒯} {x y : OptimalSubvarietie
 theorem isIntegralToSubring (submoduleInProof_8 : OptimalSubvarieties.MBImpl) (idealIdentity : MixedSiegelBounds.SubringSubCondition_2) (eq : MixedSiegelBounds.SubringMvPolynomialCondition_2) (ht : MixedSiegelBounds.SubringLieCondition) (al : PureShimuraBounds.MatrixNatCastNatAbsTheory.IntermediateFieldContainsSpecial) : UniformBoundsGeneralPosition := fun g M lv r R finiteTypeEqSpec 𝔥 T ad sz => by
   have addLePow_2 : MixedSiegelBounds.subringInProof 6 g M := lv.mono (by norm_num) le_rfl
   have m1 : M ≤ R := (SiegelOptimalBounds.rBound 95 M).trans finiteTypeEqSpec.1
-  have b : ContainsSpecialLinearImpl R := ((MixedSiegelBounds.subringInProof.factorialBound g).E 8).mono (lv.le.trans m1)
+  have b : IsLarge R := ((MixedSiegelBounds.subringInProof.factorialBound g).E 8).mono (lv.le.trans m1)
   have b0Impl : 65536 ≤ R := b
   have e1 : ∀ k ≤ 999, SiegelOptimalBounds.E k R ≤ A 1 R := fun k l => (ackBound_13 (by omega) (by omega)).trans_eq (by unfold PureShimuraBounds.A; rfl)
   have l1 : A 1 R ≤ A 6 R := monotoneIterateOfIdLeLtAckRightLe_2 (by norm_num) R

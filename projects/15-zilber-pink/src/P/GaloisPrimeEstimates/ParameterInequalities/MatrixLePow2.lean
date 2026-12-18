@@ -168,23 +168,23 @@ theorem powBoundInProof_243 {T e τ : ℝ} {c : ℕ} (hT : 100 ≤ T) (hc : 1000
   have h5 : e ^ 4 ≤ e := pow_le_of_le_one he0.le he1 (by norm_num)
   linarith
 
-theorem algebraicNumbersLePow {T k AlgebraicNumbersImpl subringInProof_13 : ℝ} {c : ℕ} (hT : 100 ≤ T) (hc : 1000 ≤ c) (hk : k ≤ T ^ 61)
-    (hAevalGtElim : 0 < AlgebraicNumbersImpl) (polynomialCondition_12 : AlgebraicNumbersImpl * T ^ c ≤ subringInProof_13) : (k + 2) * AlgebraicNumbersImpl / subringInProof_13 ≤ 3 * (T ^ 939)⁻¹ := by
+theorem algebraicNumbersLePow {T k argumentInProof_130 subringInProof_13 : ℝ} {c : ℕ} (hT : 100 ≤ T) (hc : 1000 ≤ c) (hk : k ≤ T ^ 61)
+    (hAevalGtElim : 0 < argumentInProof_130) (polynomialCondition_12 : argumentInProof_130 * T ^ c ≤ subringInProof_13) : (k + 2) * argumentInProof_130 / subringInProof_13 ≤ 3 * (T ^ 939)⁻¹ := by
   have hT0Impl : 0 < T := by linarith
   have coefficientNormInProof : 1 ≤ T := by linarith
   have hc' : T ^ 1000 ≤ T ^ c := pow_le_pow_right₀ coefficientNormInProof hc
   have inlInr : 0 < subringInProof_13 := lt_of_lt_of_le (by positivity) polynomialCondition_12
   rw [div_le_iff₀ inlInr]
   have hvImpl : (T ^ 939)⁻¹ * T ^ 939 = 1 := inv_mul_cancel₀ (by positivity)
-  have hN' : AlgebraicNumbersImpl * (T ^ 939 * T ^ 61) ≤ subringInProof_13 := by
+  have hN' : argumentInProof_130 * (T ^ 939 * T ^ 61) ≤ subringInProof_13 := by
     have : T ^ 1000 = T ^ 939 * T ^ 61 := by ring
     rw [← this]
     exact le_trans (mul_le_mul_of_nonneg_left hc' hAevalGtElim.le) polynomialCondition_12
   have hv0Impl : 0 ≤ (T ^ 939)⁻¹ := by positivity
   have h1 := mul_le_mul_of_nonneg_left hN' hv0Impl
-  have e : (T ^ 939)⁻¹ * (AlgebraicNumbersImpl * (T ^ 939 * T ^ 61)) = AlgebraicNumbersImpl * T ^ 61 := by
-    calc (T ^ 939)⁻¹ * (AlgebraicNumbersImpl * (T ^ 939 * T ^ 61)) = ((T ^ 939)⁻¹ * T ^ 939) * (AlgebraicNumbersImpl * T ^ 61) := by ring
-      _ = AlgebraicNumbersImpl * T ^ 61 := by rw [hvImpl, one_mul]
+  have e : (T ^ 939)⁻¹ * (argumentInProof_130 * (T ^ 939 * T ^ 61)) = argumentInProof_130 * T ^ 61 := by
+    calc (T ^ 939)⁻¹ * (argumentInProof_130 * (T ^ 939 * T ^ 61)) = ((T ^ 939)⁻¹ * T ^ 939) * (argumentInProof_130 * T ^ 61) := by ring
+      _ = argumentInProof_130 * T ^ 61 := by rw [hvImpl, one_mul]
   rw [e] at h1
   have h2 : k + 2 ≤ 3 * T ^ 61 := by
     have : 1 ≤ T ^ 61 := one_le_pow₀ coefficientNormInProof
@@ -205,16 +205,16 @@ theorem addLePow_14 {T τ w : ℝ} (hT : 100 ≤ T) (inlInProof_57 : 0 ≤ τ) (
     linarith
   linarith
 
-theorem subringLePow {T PullBindCondition evalTaylor_3 G AlgebraicNumbersImpl subringInProof_13 : ℝ} {c : ℕ} (hT : 100 ≤ T) (hc : 1000 ≤ c) (hP0 : 0 ≤ PullBindCondition)
-    (hPY : PullBindCondition ≤ evalTaylor_3) (hG : 1 ≤ G) (hMulLeAlgebraicNumbers : evalTaylor_3 * G ≤ AlgebraicNumbersImpl) (polynomialCondition_12 : AlgebraicNumbersImpl * T ^ c ≤ subringInProof_13) : PullBindCondition / subringInProof_13 ≤ (T ^ 1000)⁻¹ := by
+theorem subringLePow {T PullBindCondition evalTaylor_3 G argumentInProof_130 subringInProof_13 : ℝ} {c : ℕ} (hT : 100 ≤ T) (hc : 1000 ≤ c) (hP0 : 0 ≤ PullBindCondition)
+    (hPY : PullBindCondition ≤ evalTaylor_3) (hG : 1 ≤ G) (hMulLeAlgebraicNumbers : evalTaylor_3 * G ≤ argumentInProof_130) (polynomialCondition_12 : argumentInProof_130 * T ^ c ≤ subringInProof_13) : PullBindCondition / subringInProof_13 ≤ (T ^ 1000)⁻¹ := by
   have coefficientNormInProof : 1 ≤ T := by linarith
   have hY0Impl : 0 ≤ evalTaylor_3 := le_trans hP0 hPY
   have hc' : T ^ 1000 ≤ T ^ c := pow_le_pow_right₀ coefficientNormInProof hc
   have hS : 0 < T ^ 1000 := by positivity
   have hN : PullBindCondition * T ^ 1000 ≤ subringInProof_13 := by
     have a1 : PullBindCondition * T ^ 1000 ≤ evalTaylor_3 * T ^ c := mul_le_mul hPY hc' hS.le hY0Impl
-    have a2 : evalTaylor_3 ≤ AlgebraicNumbersImpl := le_trans (le_mul_of_one_le_right hY0Impl hG) hMulLeAlgebraicNumbers
-    have a3 : evalTaylor_3 * T ^ c ≤ AlgebraicNumbersImpl * T ^ c := mul_le_mul_of_nonneg_right a2 (by positivity)
+    have a2 : evalTaylor_3 ≤ argumentInProof_130 := le_trans (le_mul_of_one_le_right hY0Impl hG) hMulLeAlgebraicNumbers
+    have a3 : evalTaylor_3 * T ^ c ≤ argumentInProof_130 * T ^ c := mul_le_mul_of_nonneg_right a2 (by positivity)
     linarith
   rcases hP0.lt_or_eq with hP | hP
   · have inlInr : 0 < subringInProof_13 := lt_of_lt_of_le (by positivity) hN

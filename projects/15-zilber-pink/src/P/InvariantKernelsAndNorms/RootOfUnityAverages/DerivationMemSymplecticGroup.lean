@@ -7,13 +7,13 @@ noncomputable section
 namespace PureShimuraBounds.submoduleInProof_47
 open Matrix Complex Metric Filter Topology PureShimura PureShimura.SupportMonomialCondition_2
 open W (subgroupInProof_4 subgroupRingAut)
-open InvariantKernel (instValuationSubringMax derivLogDeriv matrixZMod mvPolynomialInProof_22 FlipClosedCondition ModelClosedConditionCondition IsHomogeneousAevalCondition artinLSeriesFilter)
+open InvariantKernel (instValuationSubringMax derivLogDeriv matrixZMod mvPolynomialInProof_22 FlipClosedCondition ModelClosedConditionCondition IsHomogeneousAevalCondition TransverseInvolutions)
 open AutomorphicForms (cardEqT kroneckerMapEqTrace BasisAevalIdentityCondition)
 open AutomorphicForms.P (castGtMembership castGtEqOne)
 open FixedLocusForms.Std (subringMatrixIdentityEq)
 variable {D : Dt}
 
-theorem mulIdentityCard {t : Fin 2 → FlipCondition D.n ℝ} (h : artinLSeriesFilter D t) (w : MatrixMvPolynomialCondition D.n ℝ) (e : (1 + t 0 + (1 + t 1)) *ᵥ ad D.L ℝ D.y₀ *ᵥ w = 0) :
+theorem mulIdentityCard {t : Fin 2 → FlipCondition D.n ℝ} (h : TransverseInvolutions D t) (w : MatrixMvPolynomialCondition D.n ℝ) (e : (1 + t 0 + (1 + t 1)) *ᵥ ad D.L ℝ D.y₀ *ᵥ w = 0) :
     ad D.L ℝ D.y₀ *ᵥ w = 0 := h.2 _ ⟨w, rfl⟩ (by
   simp only [add_mulVec, one_mulVec] at e
   generalize ad D.L ℝ D.y₀ *ᵥ w = v at e
@@ -30,7 +30,7 @@ theorem mulIdentityCard {t : Fin 2 → FlipCondition D.n ℝ} (h : artinLSeriesF
     linarith
   exact Fin.forall_fin_two.2 ⟨by linear_combination (norm := module) (2⁻¹ : ℝ) • e1 + (2⁻¹ : ℝ) • e3Impl,
     by linear_combination (norm := module) (2⁻¹ : ℝ) • e1 - (2⁻¹ : ℝ) • e3Impl⟩)
-theorem addEqOfReal {t : Fin 2 → FlipCondition D.n ℝ} (h : artinLSeriesFilter D t) {R e : ℕ} (am : matrixInProof_19 R (1 + t 0 + (1 + t 1))) {β : (Fin e → ℂ) →L[ℂ] MatrixMvPolynomialCondition D.n ℂ}
+theorem addEqOfReal {t : Fin 2 → FlipCondition D.n ℝ} (h : TransverseInvolutions D t) {R e : ℕ} (am : matrixInProof_19 R (1 + t 0 + (1 + t 1))) {β : (Fin e → ℂ) →L[ℂ] MatrixMvPolynomialCondition D.n ℂ}
     {μ : MatrixMvPolynomialCondition D.n ℂ →L[ℂ] (Fin e → ℂ)} (μβ : ∀ a, μ (β a) = a) (p : ∀ a, D.pm D.y₀ *ᵥ β a = β a)
     (k : ∀ i a, R * ‖a‖ < 1 → ∃ a', β a' = (t i).map ofReal *ᵥ β a ∧ ‖a'‖ ≤ R * ‖a‖) (a : Fin e → ℂ) :
     ∃ z : Fin 2 → Fin e → ℂ, z 0 + z 1 = a ∧ ∀ i, (t i).map ofReal *ᵥ β (z i) = β (z i) ∧ R * ‖z i‖ ≤ (2 + 2 * R) ^ (R + 5) * ‖a‖ := by
@@ -68,7 +68,7 @@ theorem addEqOfReal {t : Fin 2 → FlipCondition D.n ℝ} (h : artinLSeriesFilte
     (mul_le_mul_of_nonneg_right (by linarith) (by positivity)) (by positivity) (by positivity)) (norm_nonneg _)) (by positivity)
       (by positivity)) (by positivity) (by positivity)
 
-theorem derivationMemSymplecticGroup (tr : FlipClosedCondition) (topEquivFin : ModelClosedConditionCondition) (gp : IsHomogeneousAevalCondition) (cn : BasisAevalIdentityCondition) (hn : SubmoduleFiniteDimensionalCondition) {t : Fin 2 → FlipCondition D.n ℝ} (h : artinLSeriesFilter D t) {R : ℕ} (notBallCountable : SubfieldExplicitInequalities R D.n)
+theorem derivationMemSymplecticGroup (tr : FlipClosedCondition) (topEquivFin : ModelClosedConditionCondition) (gp : IsHomogeneousAevalCondition) (cn : BasisAevalIdentityCondition) (hn : SubmoduleFiniteDimensionalCondition) {t : Fin 2 → FlipCondition D.n ℝ} (h : TransverseInvolutions D t) {R : ℕ} (notBallCountable : SubfieldExplicitInequalities R D.n)
     (am : matrixInProof_19 R (1 + t 0 + (1 + t 1))) {C : ℝ} (hC : (2 + 2 * R) ^ (R + 5) ≤ C) {ν : Seminorm ℝ (MatrixMvPolynomialCondition D.n ℝ)}
     (hν : ∀ v, ν v ^ 2 = instValuationSubringMax D D.y₀ v) :
     ∃ (e : ℕ) (d : Fin 2 → ℕ) (S : submoduleAddSubmonoid (submonoidInProof_9 gp D) D.X e d) (μ : MatrixMvPolynomialCondition D.n ℂ →L[ℂ] (Fin e → ℂ)), S.y = y0Impl D ∧ S.c = C ∧

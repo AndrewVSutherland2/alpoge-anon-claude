@@ -49,7 +49,7 @@ theorem powIdentity_390 (hp : 5 ≤ p) {J : Matrix (Fin 2) (Fin 2) (ZMod p)} {a 
     have : a 0 * ((J 0 0 - c) * (J 1 1 - c) - J 0 1 * J 1 0) = 0 := by
       linear_combination (J 1 1 - c) * E1Impl - J 1 0 * E2
     exact (mul_eq_zero.1 this).resolve_left ha0
-  have BinaryPolynomialImpl : (J 0 0 + c) * (J 1 1 + c) - J 0 1 * J 1 0 = 0 := by
+  have argumentInProof_136 : (J 0 0 + c) * (J 1 1 + c) - J 0 1 * J 1 0 = 0 := by
     have : b 0 * ((J 0 0 + c) * (J 1 1 + c) - J 0 1 * J 1 0) = 0 := by
       linear_combination (J 1 1 + c) * E3 - J 1 0 * SubPairwiseCondition
     exact (mul_eq_zero.1 this).resolve_left hb0Impl
@@ -61,7 +61,7 @@ theorem powIdentity_390 (hp : 5 ≤ p) {J : Matrix (Fin 2) (Fin 2) (ZMod p)} {a 
       omega
     exact_mod_cast this
   have htrImpl : J 0 0 + J 1 1 = 0 := by
-    have : (2 * c) * (J 0 0 + J 1 1) = 0 := by linear_combination BinaryPolynomialImpl - colIdentityMemValuationSubring
+    have : (2 * c) * (J 0 0 + J 1 1) = 0 := by linear_combination argumentInProof_136 - colIdentityMemValuationSubring
     exact (mul_eq_zero.1 this).resolve_left (mul_ne_zero h2p hc)
   refine ⟨by linear_combination htrImpl, ?_⟩
   linear_combination colIdentityMemValuationSubring + c * htrImpl

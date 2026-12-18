@@ -4,7 +4,7 @@ namespace Arithmetic.SmoothCurve
 open MilnorWood
 
 structure CellsGenusHaveIPrimeDimensionData : Prop extends DegreeMvPolynomialCondition where
-  cells : GenusImpl.NormalForms.TopIntSmulSubData
+  cells : PointedCurveNormalForms.NormalForms.TopIntSmulSubData
   haveIPrime : Field.NumberFieldPlaceCondition
   dimensionInProof_3 : Field.OrderCondition_3
   cardLeDistBound : Field.IsIntegrallyClosedCondition
@@ -43,9 +43,9 @@ structure IndependentGeneratorDimensionData : Prop extends CellsGenusHaveIPrimeD
   dimensionInProof_112 : AevalToRingHomCondition_2
   dimensionInProof_174 : AevalToRingHomCondition
   dimensionInProof_125 : IsDomainIsDiscreteValuationRing_4
-  bounded' : BoundedDegreeImpl
+  bounded' : SubmoduleFGOfNoLine
   dimensionInProof_143 : FiniteDimensionalSubalgebraCondition
-  generateInProof_3 : GenerateImpl
+  generateInProof_3 : ExistsDominatingValuation
   dimensionInProof_23 : ModelAdjoinCondition
   matrixInProof_490 : MatrixInProof_4
   filterCondition_3 : FilterCondition

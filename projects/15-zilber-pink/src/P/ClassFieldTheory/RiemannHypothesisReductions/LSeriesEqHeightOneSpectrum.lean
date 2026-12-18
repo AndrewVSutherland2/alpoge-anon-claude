@@ -2,9 +2,9 @@ import Mathlib
 import P.ClassFieldTheory.RiemannHypothesisReductions.Dslope
 import P.ClassFieldTheory.RiemannHypothesisReductions.HasSumEqLog
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -87,6 +87,6 @@ theorem lSeriesEqHeightOneSpectrum {N : ℕ} (hN : N ≠ 0) {s : ℂ} (hs : 0 < 
     by_contra integralClosureAdjoin
     exact hvImpl (ite_eq_right integralClosureAdjoin)
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

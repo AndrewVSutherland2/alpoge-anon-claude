@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+namespace ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition
 
 open Complex MeasureTheory
 
@@ -118,4 +118,4 @@ theorem summableInProof_5 {ι E : Type*} [Fintype ι] [NormedAddCommGroup E]
     (fun m ↦ by positivity) summableGtPow_7).mul_left C'
   exact Summable.of_nonneg_of_le (fun k ↦ norm_nonneg _) (fun k ↦ hC' _) hs
 
-end DeductionImpl.LSeriesContinuation.AddSubmonoidIsFormCondition
+end ClassFieldTheory.LSeriesContinuation.AddSubmonoidIsFormCondition

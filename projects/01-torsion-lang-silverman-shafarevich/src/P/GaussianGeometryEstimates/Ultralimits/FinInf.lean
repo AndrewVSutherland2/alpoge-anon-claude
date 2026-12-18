@@ -22,13 +22,13 @@ theorem ArakelovDegree.logBound_292 {A : ArithmeticGaussianGeometry} (d : Arakel
   have my := supportMonomialIff.2 hy
   have idealMvPolynomial := supportMonomialIff.2 hz
   have part := (d.summableGtLog_2 one_pos xEqZero subringInProof_8 my idealMvPolynomial).sum_le_tsum (Finset.univ.biUnion s) fun ℓ _ =>
-    mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.scalarColumnImageNonneg ℓ y z)
+    mul_nonneg (Real.log_natCast_nonneg _) (ArithmeticGaussianGeometry.localBoxSumDefectNonneg ℓ y z)
   rw [Finset.sum_biUnion fun a _ a' _ ne => hs ne] at part
   refine sub_le_sub_left (le_trans (Finset.sum_le_sum fun a _ => ?_) part) _
   rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
   refine Finset.sum_le_sum fun ℓ _ => ?_
   rw [← mul_add, ← mul_sub]
-  exact mul_le_mul_of_nonneg_left (by linarith [d.scalarColumnImageBound_3 one_pos xEqZero subringInProof_8 my idealMvPolynomial ℓ (n a ℓ) (hn a ℓ)])
+  exact mul_le_mul_of_nonneg_left (by linarith [d.localBoxSumDefectBound_3 one_pos xEqZero subringInProof_8 my idealMvPolynomial ℓ (n a ℓ) (hn a ℓ)])
     (Real.log_natCast_nonneg _)
 
 namespace Ultralimits

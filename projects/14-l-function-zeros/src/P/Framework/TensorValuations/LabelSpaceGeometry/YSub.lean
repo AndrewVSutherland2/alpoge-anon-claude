@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.LabelSpaceGeometry.ExpBound
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapComapSubmoduleInlToRightData
+public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapComapInlToRightData
 
 @[expose] public section
 
@@ -65,7 +65,7 @@ theorem eqOrNeTransLeLe {S : (∀ v, Y v) → ℚ} {T : (∀ v, Y' v) → ℚ} (
   rcases eq_or_ne S 0 with rfl | hS
   · exact D.valuationLeGam.trans_le (D.valueNonneg_173 T)
   rw [D.expIdentity_46 hS, D.expIdentity_46 (h.lamNeZero hS), Real.exp_le_exp, div_le_div_iff_of_pos_right D.valuePos_63]
-  exact sum_le_sum fun ω _ => mul_le_mul_of_nonneg_left ((D.F.comapSubmodule _).finrankBound h id) (D.nonneg ω)
+  exact sum_le_sum fun ω _ => mul_le_mul_of_nonneg_left ((D.F.comap _).finrankBound h id) (D.nonneg ω)
 
 theorem mulIdentity_474 (S : (∀ v, Y v) → ℚ) (T : (∀ v, Y' v) → ℚ) : D.u (tensorKroneckerProduct S T) = D.u S * D.u T := by
   rcases eq_or_ne S 0 with rfl | hS
@@ -153,7 +153,7 @@ theorem IntegralCondition.existsIntegralCondition {S S' : (∀ v, Y'' v) → ℚ
   obtain ⟨T₁, hT₁, hAdjoinEqTop_2⟩ : ∃ T₁ : (∀ v, Y v × Y' v) → ℚ, MaxCondition T₁ T ∧ IsRationalTensorRestriction T T₁ :=
     ⟨_, MaxCondition.intermediateFieldGt (fun v z => if z.2 = w₀ v then 1 else 0) (fun _ => Prod.fst) fun _ => rfl,
       (MaxCondition.sub' (fun v y => (y, w₀ v)) fun y => by simp).finrankBound⟩
-  obtain ⟨W₁, hW₁, artinLSeriesCutOutInWeight⟩ : ∃ W₁ : (∀ v, Y v × Y' v) → ℚ, MaxCondition W₁ W ∧ IsRationalTensorRestriction W W₁ :=
+  obtain ⟨W₁, hW₁, argumentInProof_134⟩ : ∃ W₁ : (∀ v, Y v × Y' v) → ℚ, MaxCondition W₁ W ∧ IsRationalTensorRestriction W W₁ :=
     ⟨_, MaxCondition.intermediateFieldGt (fun v z => if z.1 = t₀ v then 1 else 0) (fun _ => Prod.snd) fun _ => rfl,
       (MaxCondition.sub' (fun v y => (t₀ v, y)) fun y => by simp).finrankBound⟩
   have hOneMulVecIdentity := hT₁.valuationLeMul h.valuationLeMul
@@ -161,8 +161,8 @@ theorem IntegralCondition.existsIntegralCondition {S S' : (∀ v, Y'' v) → ℚ
   obtain ⟨R, hR, toExtInProof_20⟩ := sumIdentity_58 fun b => cond b T₁ W₁
   refine ⟨sumMemSubmodule fun b => cond b T₁ W₁, ?_, ?_⟩
   · simpa using MemExpCondition.orderDualInProof (S := fun b => cond b S S') (T := fun b => cond b T₁ W₁)
-      (Bool.forall_bool.2 ⟨⟨subtypeRange, artinLSeriesCutOutInWeight.lamNeZero hW⟩, hOneMulVecIdentity, hAdjoinEqTop_2.lamNeZero hT⟩)
-      (Bool.forall_bool.2 ⟨hS'.zXCondition_5 subtypeRange artinLSeriesCutOutInWeight, hS.zXCondition_5 hOneMulVecIdentity hAdjoinEqTop_2⟩)
+      (Bool.forall_bool.2 ⟨⟨subtypeRange, argumentInProof_134.lamNeZero hW⟩, hOneMulVecIdentity, hAdjoinEqTop_2.lamNeZero hT⟩)
+      (Bool.forall_bool.2 ⟨hS'.zXCondition_5 subtypeRange argumentInProof_134, hS.zXCondition_5 hOneMulVecIdentity hAdjoinEqTop_2⟩)
   · rw [hR, Fintype.sum_bool]
     exact (h.finrankBound_19 ((toExtInProof_20 true).trans hT₁)).add (h'.finrankBound_19 ((toExtInProof_20 false).trans hW₁))
 

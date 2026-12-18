@@ -258,7 +258,7 @@ theorem disjointDep (a : ℝ) (B : Set ℝ) {e e' : ℕ} (h : e ≠ e') :
   · have h'' : (e' : ℝ) + 1 ≤ e := by exact_mod_cast h'
     nlinarith [mul_le_mul_of_nonneg_right h'' hμ.le]
 
-theorem artinLSeries_41 {I I' : Set ℝ} (h : I ⊆ I') {t : FinSignTypeAttributeData r} (ht : ArtinLSeriesCondition_9 I t) : ArtinLSeriesCondition_9 I' t :=
+theorem supportedIn_mono {I I' : Set ℝ} (h : I ⊆ I') {t : FinSignTypeAttributeData r} (ht : ArtinLSeriesCondition_9 I t) : ArtinLSeriesCondition_9 I' t :=
   fun i j μ hμ => ht i j μ fun hMvPolynomialIdentity_16 => hμ (h hMvPolynomialIdentity_16)
 
 theorem indicatorInProof_11 (a : ℝ) (b c : ℕ → ℝ → ℝ≥0) : ArtinLSeriesCondition_9 (artinLSeries_5 a) (indicatorMatrixZMod r a b c) := by

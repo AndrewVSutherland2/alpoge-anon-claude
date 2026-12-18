@@ -49,7 +49,7 @@ theorem supIdentity (ijImpl : ValuationSubringAevalCondition) (G : TwoFamGenSymD
     obtain ⟨N, b, q, q'⟩ := d.reg j a ⟨_, arithmeticMemR G c I⟩ rfl
     refine mul_left_cancel₀ (pow_ne_zero N ((map_ne_zero e).2 fun z => (valuationLtOne_48 k.1.1 ((R.1 ⟨_, arithmeticMemR G c I⟩).1 z)).ne u)) ?_
     rw [← map_pow, ← map_mul, q, map_pow, he, he, ← map_pow, ← map_mul]
-    exact congrArg η (injectiveMvPowerSeries V (by rw [map_mul, map_pow, ← pderivEqMvPowerSeries, s, s, s, ← colEqFderiv]; exact (q' x τ (hNeInProof u).1 k.2.2).symm))
+    exact congrArg η (injectiveMvPowerSeries V (by rw [map_mul, map_pow, ← pderivEqMvPowerSeries, s, s, s, ← colEqFderiv]; exact (q' x τ (prodMemF_ne_zero_of_valuation_eq_one u).1 k.2.2).symm))
   obtain ⟨a, b, z, t⟩ := mvPolynomialEqEval R y
   have := h2 j (F * σ b - σ a) (by rw [map_sub, map_mul, ← q, ← he, ← he, ← map_mul, t, sub_self])
   simp only [map_sub, map_add, map_mul, Derivation.leibniz, smul_eq_mul, ← uniformPointsSucc, ← he, ← q, ← t] at this
@@ -93,10 +93,10 @@ theorem canSupIdentity (ijImpl : ValuationSubringAevalCondition) (cm : Intermedi
     vecMulVec (Pi.single 0 1) fun i => r (onePointSubfield m V (I i))) (fun z => ?_) ?_))
   · have y0Impl := (valuationIdentity_13 (pt.1 _) (m.vMembership pt.1 _ (topMembership G I)) (valuationIdentity_13 (m.vMembership pt.1 _ (m.aevalMemDegree V (K := ⊤) c₀))
       (mul_mem (pt.1 (I 0)) (m.vMembership pt.1 _ (topMembership G I))) (by rwa [← map_mul, ← map_mul])).2).1
-    have vandermondeEqProd : ∀ i f, v i f = ∑ b, v i (m.z (I b)) * constantCoeff (pderiv b (τ f)) := fun i => constantCoeffIdentity_15 G hc (hNeInProof u).1 t (v i).toAddMonoidHom (v1 i) fun a => by
+    have vandermondeEqProd : ∀ i f, v i f = ∑ b, v i (m.z (I b)) * constantCoeff (pderiv b (τ f)) := fun i => constantCoeffIdentity_15 G hc (prodMemF_ne_zero_of_valuation_eq_one u).1 t (v i).toAddMonoidHom (v1 i) fun a => by
       rw [Algebra.algebraMap_eq_smul_one]
       exact (map_smul (v i) a 1).trans (smul_eq_zero_of_right _ (by simpa using v1 i 1 1))
-    have euImpl := fun f => evalIdentity_29 G hc (hNeInProof u).1 t (f := f)
+    have euImpl := fun f => evalIdentity_29 G hc (prodMemF_ne_zero_of_valuation_eq_one u).1 t (f := f)
     refine (h1 (∑ j, adjugate (of fun i b => pderiv i (σ j (onePointSubfield m V (I b)))) + vecMulVec (Pi.single 0 1) fun i => σ₀ (onePointSubfield m V (I i))).det
       (by rw [← map_zero e, ← z, mp, mp]; simp only [of_apply, h4 _ _ u d _ _ _ (s1 _ _).2, ← (s0 _).2]; rfl)).ne
       ((congrArg _ (mp (V.subtype.comp constantCoeff) _ _)).trans ?_)
@@ -134,7 +134,7 @@ theorem maxLeRange (ijImpl : ValuationSubringAevalCondition) (cm : IntermediateF
   rintro T m - V p κ - _ - r - G - R - can cp x s δ Φ φ F d D S D0Impl hD it hS j l
   obtain ⟨-, g, H⟩ := dp T m m V p κ κ r r G G R R can x s δ Φ φ F
   obtain ⟨χ, c1, c2, c3Impl, -⟩ := toPArithmeticAction T m m V p κ κ r r G G R R can cp cp _ g H
-  choose P colIdentityMemValuationSubring BinaryPolynomialImpl using fun j => hD _ (c1.1 j) (c3Impl j)
+  choose P colIdentityMemValuationSubring argumentInProof_136 using fun j => hD _ (c1.1 j) (c3Impl j)
   by_cases z : r (onePointSubfield m V l) = 0
   · simp [z, G.1.ne_zero]
   have q := c2 _ (eqOrNeDivZero (zeroAddAddAddAddComm (a := onePointSubfield m V j) (m.z1Impl _)) (zeroAddAddAddAddComm (a := onePointSubfield m V l) (m.z1Impl _)))
@@ -167,7 +167,7 @@ theorem maxLeRange (ijImpl : ValuationSubringAevalCondition) (cm : IntermediateF
         rw [← sub_eq_zero, ← map_pow, ← map_sub, e2]; simpa [onePointSubfield] using fpImpl i
       have a := (valuationEqOne_14 _).2 (h1 (σ₀ (P j) ^ p * σ (onePointSubfield m V l) - σ₀ (P l) ^ p * σ (onePointSubfield m V j)) (by
         rw [map_div₀, map_div₀, div_pow, div_eq_div_iff (pow_ne_zero p z') ((map_ne_zero _).2 z)] at q
-        simp only [map_sub, map_mul, map_pow, ← (s0 _).2, ← (s1 _).2, RingHom.one_def, RingHom.id_apply, ← BinaryPolynomialImpl]
+        simp only [map_sub, map_mul, map_pow, ← (s0 _).2, ← (s1 _).2, RingHom.one_def, RingHom.id_apply, ← argumentInProof_136]
         linear_combination e (r D) ^ p * (by simpa only [map_mul, map_pow] using congrArg e q :
           e (χ (r (onePointSubfield m V j))) ^ p * _ = _ * e (χ (r (onePointSubfield m V l))) ^ p)))
       have := Fact.mk G.1
@@ -175,7 +175,7 @@ theorem maxLeRange (ijImpl : ValuationSubringAevalCondition) (cm : IntermediateF
       rw [← e2, ← pow_eq_zero_iff G.1.ne_zero, map_sub, map_mul, map_mul, sub_pow_char, mul_pow, mul_pow, e3Impl, e3Impl]
       simp only [map_sub, map_mul, map_pow, e1] at a
       exact a)
-  rw [map_sub, map_mul, map_mul, ← BinaryPolynomialImpl, ← BinaryPolynomialImpl, sub_eq_zero, mul_assoc, mul_assoc, mul_right_inj' D0Impl, mul_comm _ (r (onePointSubfield m V j)),
+  rw [map_sub, map_mul, map_mul, ← argumentInProof_136, ← argumentInProof_136, sub_eq_zero, mul_assoc, mul_assoc, mul_right_inj' D0Impl, mul_comm _ (r (onePointSubfield m V j)),
     ← div_eq_div_iff z' z] at this
   rw [← q, map_div₀, this]
 

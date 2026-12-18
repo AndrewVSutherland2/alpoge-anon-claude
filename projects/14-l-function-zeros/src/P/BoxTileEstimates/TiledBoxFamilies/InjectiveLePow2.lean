@@ -281,7 +281,7 @@ theorem injectiveLePow_3 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
     have hSubringMembershipIdentity : ((lo.toNNReal : ℝ≥0) : ℝ) = lo := Real.coe_toNNReal lo hLoNonneg_2
     have hToNNRealEqCoeToNNReal_3 : ((hi.toNNReal : ℝ≥0) : ℝ) = hi := Real.coe_toNNReal hi hHiNonneg
     have hcard : (ArithmeticProofFramework.ResidueGeometry.SrcSubMembershipConstSrcData.rangeBound (P : ℕ) ν).card = k := ArithmeticProofFramework.ResidueGeometry.SrcSubMembershipConstSrcData.onePointIdentity hinj
-    have hwit := powLeCard_17 (w.sys        P h7) w.fueterPolyaConjectureStatement (a := st (e.up ())) (c := st (e.lo ()))
+    have hwit := powLeCard_17 (w.sys        P h7) w.window_spec (a := st (e.up ())) (c := st (e.lo ()))
       (J _).of_applyInProof (J _).of_applyInProof hC.depth (hC.of_applyInProof _) (hC.of_applyInProof _)
       (fun j μ _ => ⟨(hC.finsuppEqAdd () j  μ).1, (hC.finsuppEqAdd () j μ).2.1⟩) (J _).le_one
       (lo := lo.toNNReal) (hi := hi.toNNReal)
@@ -299,8 +299,8 @@ theorem injectiveLePow_3 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) 
         exact hMulLeCard))
       (ArithmeticProofFramework.ResidueGeometry.SrcSubMembershipConstSrcData.existsIdealMvPolynomial (P : ℕ) s)
     have hPropDecidable : sc.lo ≤ ((P : ℕ) : ℝ) := hPY.1
-    rw [rangeIoiIdentity_11 w.fueterPolyaConjectureStatement hPropDecidable (J _).supp (J _).supp,
-      subIdentity_87 w.fueterPolyaConjectureStatement hPropDecidable (J _).of_applyInProof.1 (J _).of_applyInProof.1 (J _).le_one (J _).le_one (J _).supp (J _).supp,
+    rw [rangeIoiIdentity_11 w.window_spec hPropDecidable (J _).supp (J _).supp,
+      subIdentity_87 w.window_spec hPropDecidable (J _).of_applyInProof.1 (J _).of_applyInProof.1 (J _).le_one (J _).le_one (J _).supp (J _).supp,
       hcard] at hwit
     rw [hToNNRealEqCoeToNNReal_3] at hwit
     have hsq : rangeIoi_4 sc.n st = rangeIoi sc.n (st (e.up ())) (st (e.up ())) +

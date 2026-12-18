@@ -1,5 +1,5 @@
 import P.FunctionFieldValuations.UltraproductFunctionFields.SmoothCurve
-import P.FunctionFieldValuations.LaurentExpansions.Szpiro
+import P.FunctionFieldValuations.LaurentExpansions.DivDerivPowMemOfOneCoordinate
 import P.FunctionFieldValuations.LaurentExpansions.DistIdentityMapPow
 import P.FunctionFieldValuations.LaurentExpansions.InjValuationSubring
 import P.FunctionFieldValuations.LaurentExpansions.TransitionMap
@@ -76,7 +76,7 @@ theorem smoothCurve (h : DescendProjectiveData) : SmoothCurve.DiscsOfWeil :=
   have h12 : LaurentExpansions.ValuationSubringData_28 := ⟨h11Impl, LaurentExpansions.zMembershipEqOrNe h11Impl⟩
   have h13 : LaurentExpansions.ValuationSubringData_21 := ⟨h12, LaurentExpansions.baseInProof_9 h12⟩
   have depCondition_6 : LaurentExpansions.ValuationSubringData_6 := ⟨h13, LaurentExpansions.factorialBoundOff h13⟩
-  have depInProof_131 : LaurentExpansions.ForAllDataValuationSubringData := ⟨depCondition_6, LaurentExpansions.szpiro depCondition_6⟩
+  have depInProof_131 : LaurentExpansions.ForAllDataValuationSubringData := ⟨depCondition_6, LaurentExpansions.div_deriv_pow_mem_of_one_coordinate depCondition_6⟩
   have expInProof_148 : LaurentExpansions.ValuationSubringData_27 := ⟨depInProof_131, LaurentExpansions.injValuationSubring depInProof_131⟩
   have depInProof_132 : LaurentExpansions.ValuationSubringData := ⟨expInProof_148, LaurentExpansions.valuationNeIff expInProof_148⟩
   have memComplSingletonIff_4 : LaurentExpansions.ValuationSubringData_19 := ⟨depInProof_132, LaurentExpansions.powBoundCardGt depInProof_132⟩

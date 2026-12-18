@@ -1,12 +1,12 @@
 import P.TranscendenceValuations.TranscendenceBasisExistence.GeneralPositionUniformBounds
-import P.TranscendenceValuations.CurvePlaces.EncardIsTranscendenceBasis
+import P.TranscendenceValuations.CurvePlaces.PluricanonicalBirational
 import P.TranscendenceValuations.ResidueMaps.TransitionMap
 
 set_option autoImplicit false
 noncomputable section
 namespace UniformBounds
 open IntermediateField GT ValuationHeightToolkit UniformBoundedness.ReductionModP.J Submodule Set Filter Module MvPowerSeries
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {k F K σ : Type} [Field k] [Field F] [Field K] [Algebra k F] [Algebra F K] [Algebra k K] [Fintype σ] [DecidableEq σ]
 structure SubringDerivationMvPowerSeriesData (t : σ → F) (D : σ → Derivation k F F) (τ : F →ₐ[k] MvPowerSeries σ F) : Prop extends subringInProof_4 t D where
   const : ∀ f, constantCoeff (τ f) = f
@@ -28,7 +28,7 @@ def AdjoinDerivationCondition (U : Set K) : Prop := adjoin k {a | ∃ g ∈ U, �
 def ratFuncSubmodule (D : σ → Derivation k K K) (m : ℕ) : Submodule k K := submoduleInProof_153 D m fun _ => 1
 variable (k K) in
 def subringInProof (m : ℕ) : Prop := ∃ (σ : Type) (_ : Fintype σ) (_ : DecidableEq σ) (z : σ → K) (D : _), subringInProof_4 (k := k) z D ∧ ∃ g ≠ 0, TwoFamGenSymData D m (fun O => (ht z O)⁻¹) g
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 def SubalgebraEndCondition (p : ∀ (k F K : Type) [Field k] [Field F] [Field K] [Algebra k F] [Algebra F K] [Algebra k K] (q : ℕ), (F →ₐ[k] MvPowerSeries (Fin q) F) → Submodule k K → Prop) : Prop :=
   BGtPrimePrimeSetoidData fun k F K _ _ _ _ _ _ => IntermediateFieldCharZeroCondition k K → NumberFieldHeightOneSpectrum k K → ∀ q t D τ U, SubringDerivationMvPowerSeriesData t D τ → U.FG → p k F K q τ U
 def AlgebrConditionCondition_2 (p : ∀ (k K : Type) [Field k] [Field K] [Algebra k K] (n : ℕ), (K →ₐ[k] MvPowerSeries (Fin n) K) → Submodule k K → Prop) : Prop :=

@@ -4,7 +4,7 @@ public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.LocalResolutionDataIn
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.GaussianModelRealization.PartitionPaths.HIDependsOn
-import P.Framework.PrimePowerFiltrations.EquivariantRules.ZilberPinkHeightsIdentity
+import P.Framework.PrimePowerFiltrations.EquivariantRules.EntropyDistBound
 
 @[expose] public section
 
@@ -30,7 +30,7 @@ theorem icoLeSqrt (E : LocalResolutionData L) {r q : ℕ} [NeZero q] (σ : ℕ �
       have e2 : E.finrankBound (j + 1) X ω' = E.finrankBound (j + 1) (fun _ => X ω') ω := rfl
       rw [e1, e2, h]
     have hsq : radius (entropyFiltration E.w.W (E.finrankBound (j + 1) X)) ^ 2 ≤ Fintype.card E.w.D * Real.log q := by
-      rw [radius_sq_entropyFiltration_eq_entropy (hX.1.rootSharpMordellConjecture hfunImpl)]
+      rw [radius_sq_entropyFiltration_eq_entropy (hX.1.of_isDeterminedBy hfunImpl)]
       refine (logIdentityCardBoundLe hX.1 hfunImpl).trans_eq ?_
       rw [hX.H, Fintype.card_fun, ZMod.card]
       push_cast

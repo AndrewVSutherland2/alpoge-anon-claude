@@ -116,7 +116,7 @@ theorem distLeOne_3 (h : ∀ᶠ i in (R.U : Filter ℕ), S.A.IsFiniteStepGenerat
       S.d.D (y i) ≤ R.sumIffAeval i ^ 60)
     (h' : ∀ᶠ i in (R.U : Filter ℕ), S.A.IsFiniteStepGenerated (z i) ∧ BinaryForms.IsIntegerStepWithin (z i) (3 * R.matrixZMod i) ∧ S.d.D (z i) ≤ R.sumIffAeval i ^ 60) :
     ∀ᶠ p in R.filterPrimes, dist (S.A.reduceFiltration p.2 (y p.1 ⊞₂ z p.1)) (S.A.reduceFiltration p.2 (y p.1) ⊞₂ S.A.reduceFiltration p.2 (z p.1)) ≤ 1 := by
-  refine (scalarColumnImageLeDist (ρ := fun i => 3 * R.matrixZMod i) ?_).mono fun _ hp => hp.2
+  refine (localBoxSumDefectLeDist (ρ := fun i => 3 * R.matrixZMod i) ?_).mono fun _ hp => hp.2
   filter_upwards [h, h', R.powIdentity_142, R.oneLeMatrixZMod, R.cBound_7 6]
     with i ⟨xEqZero, ly, valueEqZero_14⟩ ⟨subringInProof_8, mvPolynomialInProof_15, totalDegreeEqElim⟩ ⟨hJImpl, _⟩ ⟨r1, _, r2⟩ powBoundInProof_10
   have t1 : (1 : ℝ) ≤ R.sumIffAeval i := by linarith

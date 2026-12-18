@@ -98,8 +98,8 @@ private theorem coeffIdentity_171 {τ : Matrix (Fin 2) (Fin 2) K} (h : τ 0 1 = 
 
 private theorem existsNeZeroLog_2 {τ : Matrix (Fin 2) (Fin 2) K} (h : τ 0 1 = 0) (hτ : τ.det ≠ 0) (hg : g.det ≠ 0)
     (𝔟 : SaturatedFamily M) (z : M.F) {R : ℕ} (j : Fin (2 * R + 1)) : 𝔟.oneLeValuation (τ * g) z R j ≤ 𝔟.oneLeValuation g z R j := by
-  have mono := 𝔟.monotoneGtComapSubmodule (g := τ * g) (by simp [hτ, hg]) (2 * R + 1)
-  refine sup_le (comapSubmoduleIff.2 ?_) le_sup_right
+  have mono := 𝔟.monotoneGtComap (g := τ * g) (by simp [hτ, hg]) (2 * R + 1)
+  refine sup_le (comapIff.2 ?_) le_sup_right
   rw [inf_comm, SaturatedFamily.supportMemIdeal, CompleteRankLattice.infLeInfLeftRelBoundEq mono.directed_le]
   refine iSup_le fun e₀ x' hx' => ?_
   obtain ⟨e, he, he₀⟩ : ∃ e, 2 * R + 1 ≤ e ∧ e₀ ≤ e := ⟨_, le_max_left _ _, le_max_right _ _⟩

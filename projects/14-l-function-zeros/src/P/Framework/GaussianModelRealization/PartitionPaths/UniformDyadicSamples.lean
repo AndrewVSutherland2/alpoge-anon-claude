@@ -2,7 +2,7 @@ module
 
 public import P.Framework.GaussianModelRealization.PartitionPaths.PartitionPathsAndColumnAxioms
 import P.Framework.GaussianModelRealization.PartitionPaths.ElimInr
-import P.Framework.GaussianModelRealization.PartitionPaths.UniformMordellCountSharpEqRoot
+import P.Framework.GaussianModelRealization.PartitionPaths.BalancedMaps
 import P.Framework.GaussianModelRealization.PartitionPaths.DetLogIff
 import P.Framework.GaussianModelRealization.PartitionPaths.IntegrableOnEqSucc
 
@@ -152,7 +152,7 @@ theorem elimInrBound (I : Finset BinaryIndex) : ∃ C : ℝ, ∀ (Y : SamplePart
     ext b; rw [mem_filter, idealInclusionIffLow]; simp [idealInclusion, Y.comm']
   simp only [e2, Fintype.card_fin] at key
   have e1 : univ.image (UniformDyadicSample.lab Y : UniformDyadicSample I j → OnePointZModCondition I j) =
-      (EqOfMulEqMulRightCardSubtypeTheory.uniformMordellCountSharpEqRoot _ _ (2 ^ j)).image (idealInclusion Y ∘ ·) := by
+      (EqOfMulEqMulRightCardSubtypeTheory.balancedMaps _ _ (2 ^ j)).image (idealInclusion Y ∘ ·) := by
     ext L
     simp only [mem_image, mem_univ, true_and, EqOfMulEqMulRightCardSubtypeTheory.iffStirling]
     exact ⟨fun ⟨ω, h⟩ => ⟨ω.1, ω.2, h⟩, fun ⟨ω, hω, h⟩ => ⟨⟨ω, hω⟩, h⟩⟩

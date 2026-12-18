@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.BoundedDegree
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.ShiftAddBotMem
 public import P.Framework.SubmoduleSystems.LatticeSystemsAndDegrees.RelBound
 

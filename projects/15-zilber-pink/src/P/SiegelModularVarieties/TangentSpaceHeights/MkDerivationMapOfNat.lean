@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.H
 open SiegelModularVarieties OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl iteratedTower)
+open SiegelOptimalBounds (IsLarge iteratedTower)
 namespace MatrixPosDefCondition_4
 variable {σ κ : Type} {a b : ℕ} {f f' : MvPolynomial σ ℚ}
 theorem mk' {P : MvPolynomial σ ℤ} {D c : ℕ} {B : ℝ} (e : map (Int.castRingHom ℚ) P = 2 ^ a * f) (h : IntegralClosureBounds.submoduleInProof_10 P D B)

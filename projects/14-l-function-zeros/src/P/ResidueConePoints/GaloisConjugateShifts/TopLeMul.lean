@@ -13,11 +13,11 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.CardLeOfSurjectiveHsurjTheory
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem topLeMul_2 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) {r : ℕ} {ν : Type} [Fintype ν] [DecidableEq ν] {q₁ m : ℕ}
+theorem topLeMul_2 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) {r : ℕ} {ν : Type} [Fintype ν] [DecidableEq ν] {q₁ m : ℕ}
     [NeZero q₁] [NeZero m] (X : Fin (r + 1) × ν → MixedSampleSpace → expIdentity w.D q₁) (T : MixedSampleSpace → Fin (r + 1) × ν → expIdentity w.D m)
     (hU : IsUniformLocal (pairVariables (fun o x => X x o) T)) {S : ℝ} (hH : H (pairVariables (fun o x => X x o) T) ≤ S ^ 2) (B : FamElimInrDepNilData)
     (j : Fin (r + 1)) (hB : B.Is (pairVariables T fun o (x : {x : Fin (r + 1) × ν // x.1 < j}) => X x o)) :

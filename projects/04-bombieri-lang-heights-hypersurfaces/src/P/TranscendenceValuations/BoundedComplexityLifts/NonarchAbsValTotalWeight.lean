@@ -35,16 +35,16 @@ theorem optionEquivLeftEqAeval_2 (n : IsNonarchimedean v) (P : MvPolynomial κ �
 theorem pNeNatDegree {p : Polynomial K} {a : K} {N B : ℝ} (ha : p.eval a = 0) (hN : 1 ≤ N) (hB : ∀ i, v (p.coeff i) ≤ B)
     (hs : ∀ (f : ℕ → K) (C : ℝ), 0 ≤ C → (∀ i ∈ Finset.range p.natDegree, v (f i) ≤ C) →
       v (∑ i ∈ Finset.range p.natDegree, f i) ≤ N * C) : v p.leadingCoeff * max (v a) 1 ≤ N * B := by
-  have constantZeroImpl : 0 ≤ B := (v.nonneg _).trans (hB 0)
+  have argumentInProof_141 : 0 ≤ B := (v.nonneg _).trans (hB 0)
   rcases le_total (v a) 1 with h | h
   · rw [max_eq_right h, mul_one]
-    exact (hB _).trans (le_mul_of_one_le_left constantZeroImpl hN)
+    exact (hB _).trans (le_mul_of_one_le_left argumentInProof_141 hN)
   rw [max_eq_left h]
   have a0 : 0 < v a := one_pos.trans_le h
   rw [Polynomial.eval_eq_sum_range, Finset.sum_range_succ] at ha
   have := hs (fun i => p.coeff i * a ^ i * a) (B * v a ^ p.natDegree) (by positivity) fun i hi => by
     rw [mul_assoc, ← pow_succ, map_mul, map_pow]
-    exact mul_le_mul (hB i) (pow_le_pow_right₀ h (Finset.mem_range.1 hi)) (by positivity) constantZeroImpl
+    exact mul_le_mul (hB i) (pow_le_pow_right₀ h (Finset.mem_range.1 hi)) (by positivity) argumentInProof_141
   rw [← Finset.sum_mul, eq_neg_of_add_eq_zero_left ha, map_mul, v.map_neg, map_mul, map_pow] at this
   refine le_of_mul_le_mul_right ?_ (pow_pos a0 p.natDegree)
   rw [Polynomial.leadingCoeff]

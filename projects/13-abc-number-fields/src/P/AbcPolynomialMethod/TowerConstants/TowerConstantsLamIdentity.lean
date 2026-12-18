@@ -7,7 +7,7 @@ import P.AbcPolynomialMethod.DerivativeIdealElimination.FactorialCondition
 import P.AbcPolynomialMethod.TowerConstants.ConstantH
 
 namespace Arithmetic.SubIffFamCondition_2
-open E modularFormCard E.LamIdentityAbcStatementCondition WittCoordinateVanishing
+open E modularFormCard E.ConstantTowerBounds WittCoordinateVanishing
 open TowerConstantsImpl (belowInProof_3)
 
 theorem belowInProof_4 {y c y' a : ℕ} (h : BelowInProof 0 y c a) (le : y + c ≤ y') : BelowInProof 0 y' 0 a :=

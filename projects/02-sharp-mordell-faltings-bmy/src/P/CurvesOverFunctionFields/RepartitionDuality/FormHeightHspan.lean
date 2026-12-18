@@ -2,7 +2,7 @@ import P.CurvesOverFunctionFields.RepartitionDuality.ArithmeticPointsCondition
 
 noncomputable section
 
-namespace Arithmetic.FunctionFieldCurves.PointsImpl
+namespace Arithmetic.FunctionFieldCurves.ModuliBounds
 
 open Module TensorProduct
 
@@ -71,4 +71,4 @@ theorem formHeightHspan_2 : CardConditionDistConditionCondition := by
       RingHom.coe_coe, n, Algebra.TensorProduct.lift_tmul, map_one, one_mul]
     rfl
 
-end Arithmetic.FunctionFieldCurves.PointsImpl
+end Arithmetic.FunctionFieldCurves.ModuliBounds

@@ -72,7 +72,7 @@ theorem cjImpl (l : PrimesPminLogPminData M) (h : a ∈ W.subringInProof M) : W.
   obtain ⟨N, inlInr_2, hN⟩ := (o.op _).1 ((T.up _ oneMemPow).2.1 _ powBoundInProof)
   obtain ⟨γ, idealIdentity, w, toSubmoduleInProof_3, padicIntDistinct⟩ := numMemSpan m₀ mk l c (mul_pos three_pos inlInr_2)
   obtain ⟨G, hG⟩ := (o.inj.2 _).2 ⟨1, subMembershipAddIff idealIdentity⟩
-  obtain ⟨t, ht⟩ := mv N ((A₁ ⊓ A₂).comap (MulAut.conj G⁻¹).toMonoidHom) inlInr_2 (fun h δ zilberPinkConjectureEqToL e => by
+  obtain ⟨t, ht⟩ := mv N ((A₁ ⊓ A₂).comap (MulAut.conj G⁻¹).toMonoidHom) inlInr_2 (fun h δ argumentInProof_167 e => by
     obtain ⟨δ', autInProof, e'⟩ := mulIdentity_362 (M := N) (subMembershipAddIff idealIdentity) (δ := δ) (by rwa [one_pow, mul_one])
     rw [one_mul, mul_one] at e
     exact hN (G⁻¹ * h * G⁻¹⁻¹) δ' autInProof (by rw [inv_inv, map_mul, map_mul, e', matIdentity_3, hG, e])) (G • X) X' w

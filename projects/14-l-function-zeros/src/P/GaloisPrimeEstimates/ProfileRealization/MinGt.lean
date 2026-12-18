@@ -8,7 +8,7 @@ public import P.GaloisPrimeEstimates.ProfileRealization.Reindex3
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -133,4 +133,4 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.minGt {w : PairMemDomUpperD
     have h4 : (0 : ℝ) ≤ 4 / S := by positivity
     exact (h₁ X hX).mono (by linarith) (by linarith)
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

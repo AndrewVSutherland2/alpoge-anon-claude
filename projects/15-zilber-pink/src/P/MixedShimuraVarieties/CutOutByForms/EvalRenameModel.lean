@@ -7,7 +7,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedShimuraBounds.ToFiniteDimensionalCoeffRenameNeTheory
 open MixedShimura MvPolynomial
-open PureShimuraBounds (ContainsSpecialLinearImpl A IsAlgebraicSubringCondition matrixInProof_9 ElimCardValuationSubringCondition LstSubgroupCondition)
+open PureShimuraBounds (IsLarge A IsAlgebraicSubringCondition matrixInProof_9 ElimCardValuationSubringCondition LstSubgroupCondition)
 open PureShimuraBounds.AckLeAckLtAckRightTheory (subringMono subringCard cardBound_8)
 open SiegelModularVarieties (IdealIndRenameBindData)
 open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10)
@@ -75,14 +75,14 @@ theorem evalDistinct (S : FinModelModelPData) {p : S.A} (m : p ∈ S.X) {u x : S
   rintro q v _ ⟨t, -, rfl⟩
   rw [OptimalSubvarieties.mvPolynomialIdentity_2 b, c q v, mul_zero]
 theorem addIdentity_4 (m n R : ℕ) : A m (A n R) = A (m + n) R := (Function.iterate_add_apply _ _ _ _).symm
-theorem rBound_3 {a : ℕ} (b : ContainsSpecialLinearImpl R) (h : Le 99 R a) : a ≤ A 1 R :=
+theorem rBound_3 {a : ℕ} (b : IsLarge R) (h : Le 99 R a) : a ≤ A 1 R :=
   have : 65536 ≤ R := b
   (integralBoundEqMin b h).trans (ackBound_13 (by omega) (by omega))
 theorem rBound_37 (k R : ℕ) : R ≤ A k R := monotoneIterateOfIdLeLtAckRightLe_2 (Nat.zero_le k) R
 attribute [local irreducible] PureShimuraBounds.A
 
 theorem detIdentityContainsSpecialLinear (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) : ExplicitInequalitiesRedCondition := fun colLeSpan detIdentity_2 b B => by
-  have B1Impl : ∀ k, ContainsSpecialLinearImpl (A k b) := fun k => le_trans B (rBound_37 k b)
+  have B1Impl : ∀ k, IsLarge (A k b) := fun k => le_trans B (rBound_37 k b)
   obtain ⟨-, -, ζ, z1Impl, z2Impl, powMemAddSubmonoid, finCasesExacts, connInProof⟩ := detIdentity_2 (A 10 b) {z | IsAlgebraicSubringCondition (A 10 b) z} (B1Impl 10) fun _ h => h
   rw [addIdentity_4] at z1Impl finCasesExacts connInProof
   have l1 : A (1 + 10) b ≤ A 20 b := monotoneIterateOfIdLeLtAckRightLe_2 (by norm_num) b

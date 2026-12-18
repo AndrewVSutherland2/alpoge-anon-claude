@@ -34,7 +34,7 @@ def SingleSubmoduleCondition (z : {p : Fin r // {p} ∈ 𝒯} × (Fin r ⊕ Fin 
 variable {j Φ Y}
 set_option synthInstance.maxSize 100000 in
 set_option synthInstance.maxHeartbeats 400000 in
-theorem evalEqInl_2 (B : ContainsSpecialLinearImpl b) (l : r + j + m ≤ b) (d : ElimCardValuationSubringCondition b (· ∈ Y)) (p : matrixInProof_9 b Φ) :
+theorem evalEqInl_2 (B : IsLarge b) (l : r + j + m ≤ b) (d : ElimCardValuationSubringCondition b (· ∈ Y)) (p : matrixInProof_9 b Φ) :
     ElimCardValuationSubringCondition (A 1 b) fun z : {p : Fin r // {p} ∈ 𝒯} × (Fin r ⊕ Fin m) → ℂ => ∃ (c : ℂ) (x : Fin r → ℂ) (v : Fin m → ℂ), c ≠ 0 ∧ x ∈ Y ∧
       (∀ w : Fin r ⊕ Option (Fin m) → ℂ, (∀ i, w (.inl i) = x i) → w (.inr none) = ∑ a, w (.inr (some a)) * v a → eval w Φ = 0) ∧
         ∀ q, (∀ i, z (q, .inl i) = c * (x q.1 ^ j * x i)) ∧ ∀ a, z (q, .inr a) = c * (x q.1 * v a) := by
@@ -44,7 +44,7 @@ theorem evalEqInl_2 (B : ContainsSpecialLinearImpl b) (l : r + j + m ≤ b) (d :
   have := (logDet.subringLinearMap (s := cardGt B) d).comp
   have := valuationSubringInProof.aevalEqEval (s := cardGt B) p
   exact addSubmonoidImp B
-theorem supportEqUpdate (B : ContainsSpecialLinearImpl b) (l : r + j + m ≤ b) (d : ElimCardValuationSubringCondition b (· ∈ Y)) (p : matrixInProof_9 b Φ) : ElimCardValuationSubringCondition (A 1 b) (SingleSubmoduleCondition 𝒯 j Φ Y) := by
+theorem supportEqUpdate (B : IsLarge b) (l : r + j + m ≤ b) (d : ElimCardValuationSubringCondition b (· ∈ Y)) (p : matrixInProof_9 b Φ) : ElimCardValuationSubringCondition (A 1 b) (SingleSubmoduleCondition 𝒯 j Φ Y) := by
   rintro _ _ _ z e ⟨c, x, v, c0, y, h, rfl⟩
   obtain ⟨c, x, v, c0, y, h, k⟩ := evalEqInl_2 𝒯 B l d p _ _ _ _ e ⟨c, x, v, c0, y, fun w a a' => by
     refine .trans ?_ (h fun a => w (.inr (some a)))
@@ -90,7 +90,7 @@ theorem evalDistinct {D : Dt} {n : ℕ} {θ : MatrixMvPolynomialCondition D.n �
     exact sub_eq_zero.1 this
 end
 
-theorem coeffIffRange (lv : PureShimura.F.CanonicalHeightsImpl) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (de : SubmoduleAnalyticOnNhdCondition) : mvPolynomialInProof_154 := by
+theorem coeffIffRange (lv : PureShimura.F.MemCongruenceSubgroupIff) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (de : SubmoduleAnalyticOnNhdCondition) : mvPolynomialInProof_154 := by
   rintro D M k r θ 𝒯 M0 - bs wt one j N m u Γ o Φ b j0Impl B l d psImpl ⟨⟨mulNotMemNonunits, valuationLtOne_3⟩, inj, le, st, tr⟩ ⟨primrecGtUnpair_2, E, hE⟩
   obtain ⟨n, rfl⟩ : ∃ n, j = n + 1 := ⟨j - 1, by omega⟩
   have lw : ∀ γ ∈ D.subMembership M, ∀ y ∈ D.X, θ (arithmeticAction γ y) = D.castGt (AutomorphicForms.adjoinEqA D γ) y ^ k • θ y := fun γ g y v => funext fun i => by

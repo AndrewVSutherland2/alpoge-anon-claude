@@ -36,7 +36,7 @@ theorem powBoundInProof_588 {b : ℕ} (hb : 16 ≤ b) : SharpInequalityReduction
   have := p (by norm_num : 1 ≤ 8)
   omega
 
-theorem dualContractionCoordinateCompare : AbcRelativeFixedDegreeCondition := by
+theorem dualContractionCoordinateCompare : SharpInequalityOfSteps := by
   intro hD hZImpl hM hS d n F _ _ hd x₀ h0 h1
   by_contra hlt
   rw [not_le] at hlt

@@ -2,7 +2,7 @@ import P.DiophantineApplications.DirectionalValuations.PrimrecSuccEqZero
 import P.DiophantineApplications.DirectionalValuations.ArithmeticLevelSevenCondition
 
 namespace Arithmetic.LevelSeven
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
 
@@ -97,7 +97,7 @@ theorem iffMulLtOfLtOneLeftZeroLtIff [IsAlgClosed K] [CharZero K] (hL : Loc) (hE
   have mv : ∀ σ : Equiv.Perm (Fin 4), σ 0 = k → (σ⁻¹ * ρ) 0 = 0 ∧ GamEquivCondition D (S.w d) (S.δ d) (q d) ((u ∘ σ) ∘ ⇑(σ⁻¹ * ρ)) G ∧
       ∀ w, isUnitIffEval w (u ∘ σ) G = isUnitIffEval w (u ∘ ρ) G := fun σ c =>
     ⟨by simp [k1Impl, ← c], by convert i1Impl using 1; ext; simp, fun w => by rw [prodIdentity_10, prodIdentity_10, c, k1Impl]⟩
-  have statement_eq_proof_type : ∀ (w : Valuation F Γ) (σ : Equiv.Perm (Fin 4)) E X, isUnitIffEval w (u ∘ σ) (E - G) < X →
+  have argumentInProof_159 : ∀ (w : Valuation F Γ) (σ : Equiv.Perm (Fin 4)) E X, isUnitIffEval w (u ∘ σ) (E - G) < X →
       (isUnitIffEval w (u ∘ σ) E = X ↔ isUnitIffEval w (u ∘ σ) G = X) := fun w σ E X lt => by
     simp only [prodIdentity_10] at lt ⊢
     constructor <;> intro c
@@ -119,14 +119,14 @@ theorem iffMulLtOfLtOneLeftZeroLtIff [IsAlgClosed K] [CharZero K] (hL : Loc) (hE
       rcases y1Impl with y1Impl | y1Impl <;> rcases y2 with y2 | y2 <;> first | linarith [y1Impl.1] | linarith | exact y2.2.false
     · have g0Impl : G ≠ 0 := fun z => subIsSymm.1 (by simp [← t.1 c, z])
       exact aEqB_8 (by simpa) subIsSymm.1 (by rw [← t.1 c, S.size]) (by rw [hImageMonoIdentity, S.hPrimrecSuccEqZero])
-  have a0 := fun σ c E hBoundedDegreeIdentity_2 => statement_eq_proof_type S.finsuppStrictBound σ E _ ((hA K F D _ (s.cardLeFactorial σ) S _ _ b h0 h d _ E G (mv σ c).1 hBoundedDegreeIdentity_2
+  have a0 := fun σ c E hBoundedDegreeIdentity_2 => argumentInProof_159 S.finsuppStrictBound σ E _ ((hA K F D _ (s.cardLeFactorial σ) S _ _ b h0 h d _ E G (mv σ c).1 hBoundedDegreeIdentity_2
     (mv σ c).2.1).trans_lt (by rw [subIsSymm.2.1]; exact smImpl s0 subIsSymm.1))
   refine ⟨⟨fun ⟨σ, E, c, hBoundedDegreeIdentity_2, r⟩ => i0.1 ((mv σ c).2.2 _ ▸ (a0 σ c E hBoundedDegreeIdentity_2).1 r), fun c => ?_⟩,
     ⟨fun ⟨σ, E, c, hBoundedDegreeIdentity_2, r⟩ => id.1 ?_, fun c => ⟨ρ, G, k1Impl, i1Impl, eXImpl ▸ id.2 c⟩⟩⟩
   · obtain ⟨σ, E, c0, hBoundedDegreeIdentity_2⟩ := (hN K F D u s _ _ _ s0 S.subgroupEquivIdentity h0).1 k
     exact ⟨σ, E, c0, hBoundedDegreeIdentity_2, (a0 σ c0 E hBoundedDegreeIdentity_2).2 (((mv σ c0).2.2 _).trans (i0.2 c))⟩
   · rw [← eXImpl, ← (mv σ c).2.2]
-    exact (statement_eq_proof_type _ σ E _ ((((hN K F D _ (s.cardLeFactorial σ) _ _ _ (s2 d) (S.ap d) (h d)).2 E hBoundedDegreeIdentity_2).2 _ G (mv σ c).1
+    exact (argumentInProof_159 _ σ E _ ((((hN K F D _ (s.cardLeFactorial σ) _ _ _ (s2 d) (S.ap d) (h d)).2 E hBoundedDegreeIdentity_2).2 _ G (mv σ c).1
       (mv σ c).2.1).trans_lt (by rw [sd.2.1]; exact smImpl (s2 d) sd.1))).1 r
 
 theorem iffArithmeticLevelSeven {w : Valuation F Γ} {δ q : F → F} {u : Fin 4 → F} (τ : Equiv.Perm (Fin 4))

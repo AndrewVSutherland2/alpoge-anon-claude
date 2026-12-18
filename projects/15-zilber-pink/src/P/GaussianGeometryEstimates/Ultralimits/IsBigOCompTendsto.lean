@@ -20,7 +20,7 @@ theorem addGt_9 {Z : submoduleProjectiveVarieties} {z} {V : τ → submoduleProj
       R.ProdRealCondition (fun i ω => Z i ω + f i fun β => V β i ω) V := by
   obtain ⟨C, hC⟩ := hb
   obtain ⟨l₀, hz, -⟩ := locIff_2.1 h
-  have locFinrankCondition : ∀ i, Loc fun ω β => V β i ω := fun i => ResidueGeometry.Loc.productSubmodules fun β => l β i
+  have locFinrankCondition : ∀ i, Loc fun ω β => V β i ω := fun i => ResidueGeometry.Loc.pi fun β => l β i
   refine MeasureProdCondition.measureFIdentity (fIdentity_5 (FilterRealCondition.add (fIdentityLocIff h hi)
     (FilterRealCondition.add (mulOneDivIsBigOReflGt (2 * |C|)) hC)) (fun _ => valueNonneg_27 _ _) ?_)
     (fun i => ((l₀ i).evalEqZero (locFinrankCondition i)).comp fun c => c.1 + f i c.2) l hz
@@ -60,7 +60,7 @@ theorem measureFIdentityFIdentity {Z₁ Z₀ : submoduleProjectiveVarieties} {z}
     (fun _ => valueNonneg_27 _ _) ?_) (fun i => (l₂ i).comp fun c => (u i : ℤ) * c.1 + c.2) l hz
   filter_upwards [hu] with i hi
   have := isProbabilityMeasureMeasure_2 (z i) hi.1
-  exact (prodBound_5 (l₂ i) (ResidueGeometry.Loc.productSubmodules fun β => l β i) (measureInProof_10 (z i) (u i)) (measureInProof_4 (z i))
+  exact (prodBound_5 (l₂ i) (ResidueGeometry.Loc.pi fun β => l β i) (measureInProof_10 (z i) (u i)) (measureInProof_4 (z i))
     fun c => (u i : ℤ) * c.1 + c.2).trans (add_le_add le_rfl (measureLeExp_3 (z i) hi.1))
 
 theorem LocMeasureCondition_2.detNeAlgebraMap {Z : σ → submoduleProjectiveVarieties} {z} (h : R.LocMeasureCondition_2 Z z) : R.subfieldInProof_2 Z fun α => R.logHeightLeFinrank_2 (z α) := by
@@ -93,7 +93,7 @@ theorem subfieldInProof_2.comp {Z : σ → submoduleProjectiveVarieties} {t} (h 
     (fun _ => valueNonneg_27 _ _) fun i => ?_
   have := fun α => isProbabilityMeasureMeasure (u := Function.extend e Q 1 α i) (by exact_mod_cast h1Impl α i)
   have h' := discreteMeasurableSpaceLe
-    (ResidueGeometry.Loc.productSubmodules fun α => (l α i).comp (· % (Function.extend e Q 1 α i : ℤ)))
+    (ResidueGeometry.Loc.pi fun α => (l α i).comp (· % (Function.extend e Q 1 α i : ℤ)))
     (fun x b => x (e b)) (Measure.pi fun α => measureInProof_6 (Function.extend e Q 1 α i))
   rw [measureIdentity_11] at h'
   simpa only [e.injective.extend_apply, Function.comp_apply] using h'
@@ -110,7 +110,7 @@ private theorem addGt_114 {X Y W : submoduleProjectiveVarieties} {x y} (h : R.Lo
     (fun i => (h.1 0 i).comp (· % (Q i : ℤ))) (fun _ => h.1 1) (hW.2.1 ()) Q hQ
     (fIdentity_5 ((hW.measureGt.add hd).add (FilterRealCondition.add hj hd)) (fun _ => valueNonneg_27 _ _)
       (hQ.mono fun i hq =>
-        prodLeMeasure (hW.1 () i) (h.1 0 i) (ResidueGeometry.Loc.productSubmodules fun _ => h.1 1 i) (x i) hq.1 (hi i)))
+        prodLeMeasure (hW.1 () i) (h.1 0 i) (ResidueGeometry.Loc.pi fun _ => h.1 1 i) (x i) hq.1 (hi i)))
   exact optionFinCases_2 h₁ (h.addGtLog 1) h₂
 
 theorem existsRealZMODCondition {X Y X₂ Y₂ : submoduleProjectiveVarieties} {x y} (h : R.LocMeasureCondition_2 ![X, Y] ![x, y])
@@ -157,11 +157,11 @@ theorem FilterPrimesPrimesCondition.comp {Z : σ → submoduleProjectiveVarietie
   fIdentityValueNonnegGt h (fun _ => AddMonoidHom.mk' (· ∘ e) fun _ _ => rfl)
     (Eventually.of_forall fun _ => e.injective.surjective_comp_right) fun _ _ => rfl
 
-theorem FilterPrimesPrimesCondition.smul {Z : σ → submoduleProjectiveVarieties} {E} (h : R.FilterPrimesPrimesCondition Z E) (l : ∀ α i, Loc (Z α i)) (g : ProjectiveVarietiesImpl) :
+theorem FilterPrimesPrimesCondition.smul {Z : σ → submoduleProjectiveVarieties} {E} (h : R.FilterPrimesPrimesCondition Z E) (l : ∀ α i, Loc (Z α i)) (g : RenamingSeq) :
     R.FilterPrimesPrimesCondition (fun α => g • Z α) fun p α => moveVar (g p.1) (E p α) := by
   refine ⟨h.1.mono fun p hp => hp.locInProof (g p.1), h.2.congr' ?_ EventuallyEq.rfl⟩
   filter_upwards [h.1] with p hp
-  exact (ResidueGeometry.locIdentity_2 (g p.1) ((hp.1.evalEqZero (ResidueGeometry.Loc.productSubmodules fun α => l α p.1)).comp
+  exact (ResidueGeometry.locIdentity_2 (g p.1) ((hp.1.evalEqZero (ResidueGeometry.Loc.pi fun α => l α p.1)).comp
     fun c => ∃ α, c.1 α ≠ (c.2 α : ZMod _))).symm
 
 theorem FilterPrimesPrimesCondition.fIdentityIsBigO {Z Z' : σ → submoduleProjectiveVarieties} {E} (h : R.FilterPrimesPrimesCondition Z E) (e : ∀ α, R.RealCondition_2 (Z α) (Z' α)) :
@@ -204,7 +204,7 @@ theorem MeasureUniformOnCondition_2.comp {Z : σ → submoduleProjectiveVarietie
   refine fIdentity_5 h (fun _ => valueNonneg_27 _ _) ?_
   filter_upwards [primeInProof_13] with p hp
   have := isProbabilityMeasureMeasure (u := (p.2 : ℤ) ^ R.n) (one_le_pow₀ (by exact_mod_cast hp.one_lt.le))
-  have h' := discreteMeasurableSpaceLe (ResidueGeometry.Loc.productSubmodules fun α => (l α p.1).comp (· % (p.2 : ℤ) ^ R.n))
+  have h' := discreteMeasurableSpaceLe (ResidueGeometry.Loc.pi fun α => (l α p.1).comp (· % (p.2 : ℤ) ^ R.n))
     (fun x b => x (e b)) (Measure.pi fun _ => measureInProof_6 ((p.2 : ℤ) ^ R.n))
   rwa [measureIdentity_11] at h'
 
@@ -213,9 +213,9 @@ theorem MeasureUniformOnCondition_2.monoValueNonneg_2 {Z Z' : σ → submodulePr
   refine fIdentity_5 ((IsBigO.comp_tendsto hl.symm R.tendstoFilter_4).add h) (fun _ => valueNonneg_27 _ _) ?_
   filter_upwards [primeInProof_13] with p hp
   have := isProbabilityMeasureMeasure (u := (p.2 : ℤ) ^ R.n) (one_le_pow₀ (by exact_mod_cast hp.one_lt.le))
-  have h' := discreteMeasurableSpaceLe (ResidueGeometry.Loc.productSubmodules (l' · p.1)) (fun x α => x α % (p.2 : ℤ) ^ R.n)
+  have h' := discreteMeasurableSpaceLe (ResidueGeometry.Loc.pi (l' · p.1)) (fun x α => x α % (p.2 : ℤ) ^ R.n)
     (productUniformMeasure.map fun ω α => Z α p.1 ω)
-  rw [measureMapMapGt (ResidueGeometry.Loc.productSubmodules (l · p.1))] at h'
+  rw [measureMapMapGt (ResidueGeometry.Loc.pi (l · p.1))] at h'
   exact (addBound_17 _ _ _).trans (add_le_add h' le_rfl)
 
 theorem MeasureUniformOnCondition_2.mvPolynomialDvdAeval [DecidableEq σ] {Z : σ → submoduleProjectiveVarieties} (h : R.MeasureUniformOnCondition_2 Z) (l : ∀ α i, Loc (Z α i))

@@ -8,7 +8,7 @@ open MvPolynomial
 
 namespace ProjectiveVarieties.W
 
-theorem smoothHypersurfacesEffectiveForm : CramerGeneratesSolutionsGlobalData → SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition → ModelCondition → IsDomainIsDiscreteValuationRing_2 → CutOutInWeightImpl := by
+theorem smoothHypersurfacesEffectiveForm : CramerGeneratesSolutionsGlobalData → SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition → ModelCondition → IsDomainIsDiscreteValuationRing_2 → SaturationEqOfJacobian := by
   intro o _ _ ld N n d a b K _ _ O I hO hM _ q G hG hr hz
   have := (OverIndepCondition.isPrimeIffEval hM).1
   obtain ⟨L, _, ψ, ξ, hξ⟩ := submoduleInProof_24.specIdentity I

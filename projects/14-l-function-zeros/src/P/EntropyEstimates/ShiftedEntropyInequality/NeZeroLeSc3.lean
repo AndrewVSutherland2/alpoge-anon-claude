@@ -60,7 +60,7 @@ theorem neZeroLeSc_6 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, 
     ∀ J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q' α.2) (icoIndicator_2 g i₀ kl hMap α),
     ∀ B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q', IsUniformLocal B →
       sc.ω.EvalGtNcardCondition (1 / 2) fun P =>
-        5 * κ * (subringInProof_13 m : ℝ) * (gam - ε / 2) - 1 / 2 ≤ conePairing (w.A.reduceFiltration P ((famInProof_10 (κ := κ) ϖ R' K).Y B)) (w.A.reduceFiltration P ((FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B)) := by
+        5 * κ * (subringInProof_13 m : ℝ) * (gam - ε / 2) - 1 / 2 ≤ conePairing (w.A.reduceFiltration P ((famInProof_10 (κ := κ) ϖ R' K).Y B)) (w.A.reduceFiltration P ((FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B)) := by
   obtain ⟨MatrixConditionCondition, caImpl, ha⟩ := neZeroLeSc hH
   obtain ⟨cjImpl, hj⟩ := IndicatorConeTheory.existsNeZeroMatrix_17
   obtain ⟨CsImpl, cs, hs⟩ := IndicatorConeTheory.neZeroLeSc_2 hH
@@ -215,7 +215,7 @@ theorem neZeroLeSc_6 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, 
     have := hS.hLe_36
     linarith
   have hIooIdentity : iocExp g i₀ kl hMap ⊆ ArithmeticProofFramework.PrimePowerModules.windowRange (P : ℕ) := by
-    rw [w.fueterPolyaConjectureStatement.1 (P : ℕ)]
+    rw [w.window_spec.1 (P : ℕ)]
     rintro μ ⟨h1, h2⟩
     exact ⟨by linarith, by linarith⟩
   have hQPos : ∀ α : matrixInProof_2 κ m, (0 : ℝ) < Q' α.2 := fun α => by
@@ -244,12 +244,12 @@ theorem neZeroLeSc_6 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, 
     ExportDependsOnTheory.submoduleIndep idealSpan_49.1 (Equiv.curry (Fin κ) (Fin (m + 1)) (ZMod ((P : ℕ) ^ sc.n)))
   have hxs := hPs h7 (fun o k i => E (k, i) o) idealSpan_49
   have hxj := hPj h7 (fun o k i => E (k, i) o) idealSpan_49
-  obtain ⟨hfix, hx'⟩ := IndicatorConeTheory.matrixBound_40 (w.sys P h7) w.fueterPolyaConjectureStatement h7 hMStrictBound_2 sc.nBound hmn hZu hlev hmeas hIooIdentity
-  have hSysIdentity_2 := subringLeMatrix (w.sys P h7) w.fueterPolyaConjectureStatement h7 hMStrictBound_2 sc.nBound hmn hZu (ε := ε / 2) (by linarith)
+  obtain ⟨hfix, hx'⟩ := IndicatorConeTheory.matrixBound_40 (w.sys P h7) w.window_spec h7 hMStrictBound_2 sc.nBound hmn hZu hlev hmeas hIooIdentity
+  have hSysIdentity_2 := subringLeMatrix (w.sys P h7) w.window_spec h7 hMStrictBound_2 sc.nBound hmn hZu (ε := ε / 2) (by linarith)
     (by linarith [hS.cardDepLe]) hPStrictBound hlev hmeas hsub hIooIdentity (IndicatorConeTheory.icoIndicator_6 g hmn i₀ kl hMap)
     (IndicatorConeTheory.icoIndicatorIdentity_2 g m i₀ kl hMap) hhi hScIdentity_5 hfix hx'
   have hna : radius (w.A.reduceFiltration P ((famInProof_10 (κ := κ) ϖ R' K).Y B)) ≤ Θ ^ MatrixConditionCondition := by rw [ArithmeticGaussianGeometry.resIdentity_3]; exact hnx
-  have hnb : radius (w.A.reduceFiltration P ((FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B)) ≤ Θ ^ MatrixConditionCondition := by
+  have hnb : radius (w.A.reduceFiltration P ((FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B)) ≤ Θ ^ MatrixConditionCondition := by
     rw [ArithmeticGaussianGeometry.resIdentity_3]; exact hny
   have hfin := addLeMatrix_10 (w.core P).evalEqZero_2 (fun u v => ((w.core P).isometryDistEqEq_2 u v).1) hValueNeZero_16
     (L := 5 * κ * (subringInProof_13 m : ℝ) * (gam - ε / 2)) (by

@@ -157,7 +157,7 @@ theorem rangeInclusionMemRange {N n M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ 
         (∑ i : Fin (rangeInclusion n + 1), ((rangeInclusion n - i : ℕ) : ℝ)) * (matrixOfApply f 1 η β j μ : ℝ) +
           (rangeInclusion n + 1) * ∑ k' : Fin n, (matrixOfApply f 1 η (β.1, k', β.2.2) j μ : ℝ) := by
       rw [← NNReal.coe_sum, matrixOfApply_7 f (rangeInclusion n) one_pos β hsupp j μ, NNReal.coe_sum]
-      simp only [artinLSeries, artinLSeries_2, matrixOfApply_2, Finset.sum_apply, NNReal.coe_add, NNReal.coe_mul, NNReal.coe_natCast,
+      simp only [shiftedStepProfile, artinLSeries_2, matrixOfApply_2, Finset.sum_apply, NNReal.coe_add, NNReal.coe_mul, NNReal.coe_natCast,
         NNReal.coe_sum]
       rw [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
         nsmul_eq_mul]

@@ -44,7 +44,7 @@ def submoduleZModMatrix (j : ℕ) (θ : ℝ≥0) (u : W.M.F) (i : ℕ) : W.M.F :
 
 def matrixSubmoduleZMod_2 (W : ResidueGaussianGeometry p) (j : ℕ) : W.M.F := truncEntropySum W (j + 1) (submoduleZMod_6 p j 0) ⊞₂ truncEntropySum W (j + 1) (submoduleZMod_6 p j 1)
 
-theorem generalPositionSubmoduleZMod_3 {a b : ℕ} (h : a ≠ b) : GeneralPositionImpl (flatInProof p j a b) (submoduleZMod_60 p j a b) := by
+theorem generalPositionSubmoduleZMod_3 {a b : ℕ} (h : a ≠ b) : IsUniformEncoding (flatInProof p j a b) (submoduleZMod_60 p j a b) := by
   unfold submoduleZMod_60
   exact (generalPositionSubmoduleZMod h).bijectiveGtSmoothCurve ((zMod_30 p (j + 1)).bijective.prodMap (zMod_30 p (j + 1)).bijective)
 
@@ -187,13 +187,13 @@ theorem SubmoduleMatrixCondition_3.submoduleZMod_89 (R : SubmoduleMatrixConditio
     unfold RadialMetricAction.IdealIndRenameBindData at this
     linarith [RadialMetricAction.matrixIdentity (entropyFiltration W Z) (negCoordinateFiltration W (flatInProof p j 0 1 ∪ flatInProof p j m m')),
       RadialMetricAction.matrixIdentity (entropyFiltration W Z) (entropyFiltration W (pairVariables (submoduleZMod_9 p j 0 1) (submoduleZMod_9 p j m m')))]
-  have liftInProof_8 : Loc fun ω => submoduleZMod_9 p j 0 1 ω + submoduleZMod_9 p j m m' ω := dotProductInProof.valuationIdentity_2.1.rootSharpMordellConjecture (xInProof_8 (· + ·))
+  have liftInProof_8 : Loc fun ω => submoduleZMod_9 p j 0 1 ω + submoduleZMod_9 p j m m' ω := dotProductInProof.valuationIdentity_2.1.of_isDeterminedBy (xInProof_8 (· + ·))
   have mvPolynomialLam : IsDeterminedBy (fun ω => submoduleZMod_60 p j 0 1 ω + submoduleZMod_60 p j m m' ω) (pairVariables (submoduleZMod_9 p j 0 1) (submoduleZMod_9 p j m m')) :=
     xInProof_8 fun x y =>
       Prod.map (zMod_30 p (j + 1)) (zMod_30 p (j + 1)) x + Prod.map (zMod_30 p (j + 1)) (zMod_30 p (j + 1)) y
   have tNotMem : IsAsymptotic Ξ (submoduleZMod_24 W j m m') (submoduleZModMatrix_2 W j m m') := by
     refine (matrixInProof_107 R.topInProof instFintypeInProof traceEqMul_2 hLamEqLamSubmodule (leAntisymmTransEq _ _)).2 (le_of_eq ?_)
-    rw [hSubmoduleLoc (dotProductInProof.valuationIdentity_2.1.rootSharpMordellConjecture mvPolynomialLam) mvPolynomialLam, hSubmoduleLoc liftInProof_8 (xInProof_8 (· + ·)), hLamEqLamSubmodule.castGtNeSec.2.1]
+    rw [hSubmoduleLoc (dotProductInProof.valuationIdentity_2.1.of_isDeterminedBy mvPolynomialLam) mvPolynomialLam, hSubmoduleLoc liftInProof_8 (xInProof_8 (· + ·)), hLamEqLamSubmodule.castGtNeSec.2.1]
   have hBoxIdentity_6 : L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (submoduleZModMatrix_2 W j m m') := SubmoduleCardCondition_3.box _ instFintypeInProof _ traceEqMul_2
   have finrankInProof_3 : IsAsymptotic Ξ u b := by
     unfold IsAsymptotic; rwa [R.two 0 d0 1 d1 zero_ne_one u b (hu.renamingZIdentity hI.mvPolynomialEqZero) (hb.renamingZIdentity hI.mvPolynomialEqZero)]

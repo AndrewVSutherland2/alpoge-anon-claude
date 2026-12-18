@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.Box
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -68,4 +68,4 @@ theorem genusZeroLe : InterCondition := by
     prodEqMul.trans (mul_le_mul_of_nonneg_left (le _ h6Impl) (by positivity)),
     fun v hvImpl h => maxLeMaxRightMap v hvImpl (factorialEqOne_11 hvImpl h4Impl.valuationBound_2.2 h)⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

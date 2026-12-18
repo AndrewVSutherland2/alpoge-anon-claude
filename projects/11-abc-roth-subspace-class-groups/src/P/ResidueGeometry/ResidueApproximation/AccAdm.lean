@@ -139,7 +139,7 @@ theorem genEqAeval (uXYInProof : SubmoduleIndepCondition_2) (B : Box q q') (hs :
   have hUXY_2 : IsUniformLocal (pairVariables E₁ E₂) :=
     indepIff.2 ⟨hE.locInProof g, hH.locInProof g₂, (ENNRealIsDenseTheory.indepInProof_2 hIndepIdentity_5 (ENNRealIsDenseTheory.submoduleInjective _ _)).symm⟩
   have locInProof_4 := hs.locInProof_22 B
-  have hLocIdentity_3 : Loc (lieLeNorm (submoduleZMod_4 B 6)) := hSupportEqSumLeCardNsmul.computableGt.1.rootSharpMordellConjecture (shareInProof _)
+  have hLocIdentity_3 : Loc (lieLeNorm (submoduleZMod_4 B 6)) := hSupportEqSumLeCardNsmul.computableGt.1.of_isDeterminedBy (shareInProof _)
   have h₁ : eventProbability (fun ω => E₁ ω ≠ submoduleInProof_2 _ (lieLeNorm (submoduleZMod_4 B 6)) ω) ≤ s.J⁻¹ ^ 4 / 2 := by
     have := locEqSubmodule_2 hE.1 hLocIdentity_3 g
     rw [show moveVar g (lieLeNorm (submoduleZMod_4 B 6)) = lieLeNorm (moveVar g (submoduleZMod_4 B 6)) from rfl, show moveVar g (submoduleZMod_4 B 6) = submoduleZMod_4 B 6 from hg] at this

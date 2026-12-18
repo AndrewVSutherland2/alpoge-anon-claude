@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.WeightSupportedMatrices.SubmoduleSystem
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.WeightProjectionMulSelf
 import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.Trans
 import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.ToSubringSubtype
 

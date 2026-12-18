@@ -103,7 +103,7 @@ theorem logLeOfApply_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
     have h3 : (16 : ℝ) / ε = 16 * ε⁻¹ := by ring
     nlinarith
   have hSup := hcSImpl c hLeTransIdentity_131 B x w sc h η m (-(kl : ℤ)) (hMap : ℤ) q₀
-    (((sc.n : ℝ) + 2) * Real.log sc.Y + cS * Real.log sc.T) (sc.T / 4) hS.isDedekindDomainNeIsIntegral hS.subfieldIdentity_2 hη existsCongr
+    (((sc.n : ℝ) + 2) * Real.log sc.Y + cS * Real.log sc.T) (sc.T / 4) hS.scales hS.subfieldIdentity_2 hη existsCongr
     (by omega) hExistsPrimeLtAndLeTwoMulExp hByIdentity_513
     (by
       refine le_trans (Real.exp_le_exp.mpr (?_ : _ ≤ Real.log 2 + Real.log ε⁻¹ + 2 * η)) ?_

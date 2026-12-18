@@ -52,7 +52,7 @@ theorem trans {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] {x y z : Ω} (h 
 end EventuallyExistsIffDvdIffTheory
 
 open FunctionFieldEqInvOfMulEqOneRightTheory EventuallyExistsIffDvdIffTheory in
-theorem boundedDegree_43 (h : ValuationSubringData_2) : SubringMapsCondition.BoundedDegreeImpl := by
+theorem boundedDegree_43 (h : ValuationSubringData_2) : SubringMapsCondition.UniformLeOfLocalLe := by
   classical
   intro Φ Φ'
   by_contra! H

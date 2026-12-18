@@ -19,7 +19,7 @@ theorem vertexPre : ArithmeticConditionCondition_38 := by
     | zero => exact le_rfl
     | succ j ih => exact Function.iterate_succ_apply' _ j f ▸ (aevalEqPolynomial _).trans ih
   refine ⟨fun s hs hvImpl => ?_, fun I _ q q' hq hq' hvImpl => valuationBoundIffEval.2 fun j hj => ?_⟩
-  · have hs' : (w ^ a) ⊗ₜ[Ω] (w ^ a') * s ∈ sumsImpl Ω {f | M.v v f ≤ 1} {f | M.v v f ≤ 1} :=
+  · have hs' : (w ^ a) ⊗ₜ[Ω] (w ^ a') * s ∈ tmulClosure Ω {f | M.v v f ≤ 1} {f | M.v v f ≤ 1} :=
       mulMemSums (fun f hf => e a f ▸ hf) (fun f hf => e a' f ▸ hf) hs
     rw [EtaleCoordinates.mvPolynomialEqEval_2, e, zpow_add₀ hw0, zpow_add₀ hw0, zpow_natCast, ← (hL Ω F X.D w _ _ i s hvImpl).2]
     refine addSubgroupClosureInduction (p := fun s => M.v v (idealIdentity (w • X.D) i s) ≤ 1) (fun f hf q hq => ?_) (by simp)

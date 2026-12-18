@@ -23,7 +23,7 @@ abbrev subInProof_132 (Λ : ∀ v, M.Sub (Fin (q v))) : M.Sub (Σ v, Fin (q v)) 
 theorem sumIdentity_140 (Λ : ∀ v, M.Sub (Fin (q v))) : rank (subInProof_132 q Λ) = ∑ v, rank (Λ v) :=
   sumIdentity_34 Function.bijective_id Λ
 
-theorem comapSubmoduleIdentity_36 (Λ : ∀ v, M.Sub (Fin (q v))) (e : ℕ) :
+theorem comapIdentity_36 (Λ : ∀ v, M.Sub (Fin (q v))) (e : ℕ) :
     (subInProof_132 q Λ).comap (matrixInProof_389 g q e) = ⨅ v, (Λ v).comap (matrixInProof_66 (g v) (q v) e) :=
   aEqB fun _ => (submoduleSystemIffArithmeticAction.trans (iffApp _)).trans (Iff.symm iffKeyInf)
 
@@ -31,7 +31,7 @@ variable {g} (hg : ∀ v, (g v).det ≠ 0)
 include hg
 
 theorem matrixBound_164 (e : ℕ) : (𝔟.b e).map (matrixInProof_389 g q e) ≤ subInProof_132 q fun v => 𝔟.supportMemIdeal (g v) (q v) :=
-  iffAppLe _ fun v => (comapSubmoduleIdentity_19 (hg v) (q v) _).trans_le
+  iffAppLe _ fun v => (comapIdentity_19 (hg v) (q v) _).trans_le
     (le_iSup (fun e => ((𝔟.b e).comap (symPowMatrix (g v) e)).map (trunc K (q v) e)) e)
 
 theorem satMkEqZero : FamDegNatDegreeTruncData 𝔟.b (∏ v, rowPolynomial (g v) 0 ^ q v) (∑ v, q v) :=
@@ -49,14 +49,14 @@ theorem prodNeZero : ∏ v, rowPolynomial (g v) 0 ^ q v ≠ 0 :=
 variable (matrixInProof_15 : Pairwise fun v w => g v 0 0 * g w 0 1 ≠ g v 0 1 * g w 0 0)
 include matrixInProof_15
 
-theorem comapSubmoduleMatrix_2 (e : ℕ) (T : M.Sub (Σ v, Fin (q v))) :
+theorem comapMatrix_2 (e : ℕ) (T : M.Sub (Σ v, Fin (q v))) :
     rank (M := M) (𝔟.b (e + ∑ v, q v) ⊓ T.comap (matrixInProof_389 g q _)) - rank (𝔟.b e) =
       rank (M := M) ((𝔟.b (e + ∑ v, q v)).map (matrixInProof_389 g q _) ⊓ T) := by
   have hsatImpl := satMkEqZero 𝔟 q hg
   have hkerImpl : SubmoduleSystem.Sub.comap (matrixInProof_389 g q (e + ∑ v, q v)) (⊥ : M.Sub _) = _ := (matrixInProof_160 g hg matrixInProof_15 q e).2
   have htop : (T.comap (matrixInProof_389 g q (e + ∑ v, q v))).comap (polyMulMatrix (∏ v, rowPolynomial (g v) 0 ^ q v) e _) = ⊤ :=
-    top_unique (comapSubmoduleIff.1 (hkerImpl.ge.trans (monotoneSetoid _ bot_le)))
-  rw [comapSubmoduleInfCommEq (submoduleSystemSub_5 (prodNeZero q hg) e _ hsatImpl.deg) hkerImpl, comapSubmoduleIdentity_2, comapSubmoduleIdentity_3, htop,
+    top_unique (comapIff.1 (hkerImpl.ge.trans (monotoneSetoid _ bot_le)))
+  rw [comapInfCommEq (submoduleSystemSub_5 (prodNeZero q hg) e _ hsatImpl.deg) hkerImpl, comapIdentity_2, comapIdentity_3, htop,
     inf_top_eq, hsatImpl.comap_eq e _ rfl, add_sub_cancel_right]
 
 theorem tendstoGt_5 (Λ : ∀ v, M.Sub (Fin (q v))) :
@@ -69,8 +69,8 @@ theorem tendstoGt_5 (Λ : ∀ v, M.Sub (Fin (q v))) :
     have h := tendstoGtAtTop_23 𝔟 (∑ v, q v)
     simp only [hT, sumIdentity_140, mulIdentity_17 _ (hg _), ← Finset.sum_mul, ← Nat.cast_sum]
     refine h.congr fun e => ?_
-    simpa using comapSubmoduleMatrix_2 𝔟 q hg matrixInProof_15 e ⊤
-  simp only [← comapSubmoduleIdentity_36, comapSubmoduleMatrix_2 𝔟 q hg matrixInProof_15]
+    simpa using comapMatrix_2 𝔟 q hg matrixInProof_15 e ⊤
+  simp only [← comapIdentity_36, comapMatrix_2 𝔟 q hg matrixInProof_15]
   rw [← sumIdentity_140, show (subInProof_132 q fun v => 𝔟.supportMemIdeal (g v) (q v) ⊓ Λ v) = T ⊓ subInProof_132 q Λ from
     (iffIffForallAndGt _ _ _).symm]
   have hlowImpl : Tendsto (fun e => rank (M := M) (T ⊓ subInProof_132 q Λ) - (rank T - rank (I e))) atTop

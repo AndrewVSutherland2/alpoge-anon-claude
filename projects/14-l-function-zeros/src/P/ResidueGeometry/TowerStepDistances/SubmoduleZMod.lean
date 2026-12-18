@@ -90,7 +90,7 @@ theorem submoduleZModIdentity_29 [W.IsDense] {Γ : Type} {Z : MixedSampleSpace �
 end Defs
 
 variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} [W.IsDense] {n : ℕ} {lam η : ℝ}
-  {T : TowerConstantsImpl W n lam η}
+  {T : DigitLevelRules W n lam η}
   {j : ℕ} (hj : j < n) {q : ℕ} [NeZero q] {δ m : ℝ} {yo : (MixedSampleSpace → ZMod q) → W.M.F} (hy : Eqv yo)
   (hP : SubmoduleZModIndepLamData T j δ m yo) (hm : 2 * (p : ℝ) ^ (n + 1) ≤ m) (l ρ : ℝ≥0)
 

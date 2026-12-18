@@ -1,9 +1,9 @@
 import Mathlib
 import P.ClassFieldTheory.RiemannHypothesisReductions.Dslope
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
-namespace SchemeSettingImpl
+namespace CyclotomicZetaFactorization
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
@@ -41,6 +41,6 @@ theorem dslopeIdentity {s : ℂ} (hs : s ≠ 0) : dslopeInProof hFE K s = mvPoly
   unfold dslopeInProof
   rw [dslope_of_ne _ hs, slope_def_field, valueEqZero_1234, sub_zero, sub_zero]
 
-end SchemeSettingImpl
+end CyclotomicZetaFactorization
 
-end DeductionImpl
+end ClassFieldTheory

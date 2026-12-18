@@ -60,7 +60,7 @@ theorem const (subIdentity_4 : SubmoduleSpanCondition_4 D e) (a : ∀ x ∈ D.X,
       fun q => shift H B subIdentity_4 p q ⟨T, t1, rfl, t3Impl, rfl⟩⟩) (fun _ _ _ _ _ _ p q => q ∘ p) hx hy
 
 omit B in
-theorem subIdentityEval_2 (la : ProConditionRelativeInequalityAt) (cm : SubsemiringDepMatrixCondition_4) : PlaceMaxPrimeCondition := by
+theorem subIdentityEval_2 (la : ProConditionConjugatesJetsAt) (cm : SubsemiringDepMatrixCondition_4) : PlaceMaxPrimeCondition := by
   intro D K k r θ B e c subIdentity_4 he evalInProof t
   refine ⟨fun j f m => ⟨?_, ?_⟩, fun g d q s p jd => ?_⟩
   · exact (up H B evalInProof (fun x hx => (t x hx).2) (ι := Unit) (fun _ => dvd_mul_right k j) fun _ => m).elim fun f h => ⟨_, h.1 ()⟩
@@ -91,6 +91,6 @@ theorem subIdentityEval_2 (la : ProConditionRelativeInequalityAt) (cm : Subsemir
 
 omit H B in
 theorem ballContinuousAt (cn : AutomorphicForms.BasisAevalIdentityCondition) (ofRealIdentity : ToRCondition) (matrixIdentityEqToP : LamBijectiveCondition) (epImpl : OfRealCondition) (it : DifferentiableAnalyticOnNhdCondition) (rk : ProConditionIdealCondition) (un : MatrixIsNilpotentCondition) (natDegreeEqQ : ProConditionSubmoduleCondition) (fromBlocksIdentity : ContractibleSpaceIsPreconnected) (el : IsAlgebraicSubDepCondition)
-    (la : ProConditionRelativeInequalityAt) (cm : SubsemiringDepMatrixCondition_4) : PlaceMaxPrimeCondition := subIdentityEval_2 ⟨cn, ofRealIdentity, matrixIdentityEqToP, epImpl, it, rk, un, natDegreeEqQ, fromBlocksIdentity, el⟩ la cm
+    (la : ProConditionConjugatesJetsAt) (cm : SubsemiringDepMatrixCondition_4) : PlaceMaxPrimeCondition := subIdentityEval_2 ⟨cn, ofRealIdentity, matrixIdentityEqToP, epImpl, it, rk, un, natDegreeEqQ, fromBlocksIdentity, el⟩ la cm
 
 end PureShimura.GaloisActionOnPoints.subgroupInProof_12

@@ -16,7 +16,7 @@ lemma aevalEqZero_12 : y ∈ Yv η ↔ ∀ Q : MvPolynomial κ AlgebraicNumbersI
   · obtain ⟨Q, rfl⟩ := OptimalSubvarieties.MatrixTopCondition.specIff.1 a
     rw [aeval_map_algebraMap]
     exact h Q ((aeval_map_algebraMap ℂ η Q).symm.trans e)
-lemma artinLSeriesLocalResolutionDataEq : η ∈ Yv η := aevalEqZero_12.2 fun _ => id
+lemma mem_zeroLocus_vanishingIdeal_self : η ∈ Yv η := aevalEqZero_12.2 fun _ => id
 lemma aevalRenameMvPolynomialMem (π : κ' → κ) (h : y ∈ Yv η) : y ∘ π ∈ Yv (η ∘ π) := aevalEqZero_12.2 fun Q e => by
   rw [← aeval_rename] at e ⊢
   exact aevalEqZero_12.1 h _ e

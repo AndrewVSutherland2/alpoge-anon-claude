@@ -67,7 +67,7 @@ theorem spanIdentity_155 {σ : Type} {G : Set W.M.F} (s : Finset σ) (u : σ →
   obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hx
   exact hu i (Finset.mem_toList.1 hi)
 
-theorem artinLSeries_41 {I J : Set ℝ} (hIJ : I ⊆ J) {t : FinSignTypeAttributeData r} (ht : ArtinLSeriesCondition_9 I t) : ArtinLSeriesCondition_9 J t :=
+theorem supportedIn_mono {I J : Set ℝ} (hIJ : I ⊆ J) {t : FinSignTypeAttributeData r} (ht : ArtinLSeriesCondition_9 I t) : ArtinLSeriesCondition_9 J t :=
   fun i j μ hμ => ht i j μ fun h => hμ (hIJ h)
 
 theorem pairwiseDisjointGtDep (a : ℝ) (B : Set ℝ) (s : Finset ℕ) :
@@ -158,17 +158,17 @@ theorem zModBound_22 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 
   set C := coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s with hC
   have hInrMvPolynomial : X = 0 ∨ BoxAPosCases (coneRev_4 S n Z (artinLSeries_5 (L.a : ℝ))ᶜ) X :=
     hSpanIdentityEqConeRev.spanIdentity_155 _ _ fun e _ =>
-      ⟨_, u e, hSubmoduleLeH e, hSpanIdentityEqConeRev.artinLSeries_41 (hDepIdentity_13 e) (hDepEqBy_4 e), rfl⟩
+      ⟨_, u e, hSubmoduleLeH e, hSpanIdentityEqConeRev.supportedIn_mono (hDepIdentity_13 e) (hDepEqBy_4 e), rfl⟩
   have modInProof : conePairing A X ≤ 0 := by
     rcases hInrMvPolynomial with h0 | hw
     · rw [h0, matrixEqZero]
     · exact matrixNonpos_11 S hW hn hZImpl hIsIntegralIdentity_7 intermediateFieldInProof_131 hArtinLSeriesEqBy s hw
   have hConeRevEqBy : BoxAPosCases (coneRev_4 S n Z (rangeFilterDep (L.a : ℝ) L.lo B)ᶜ) (A ⊞₂ X) := by
     have hConeRevIdentity_2 : A ∈ coneRev_4 S n Z (rangeFilterDep (L.a : ℝ) L.lo B)ᶜ :=
-      ⟨_, s, intermediateFieldInProof_131, hSpanIdentityEqConeRev.artinLSeries_41 hInlIdentity_46 hArtinLSeriesEqBy, rfl⟩
+      ⟨_, s, intermediateFieldInProof_131, hSpanIdentityEqConeRev.supportedIn_mono hInlIdentity_46 hArtinLSeriesEqBy, rfl⟩
     rcases hSpanIdentityEqConeRev.spanIdentity_155 (G := coneRev_4 S n Z (rangeFilterDep (L.a : ℝ) L.lo B)ᶜ)
         (rangeFilter_14 L.a L.lo) (fun e => coneRev S n (depIndicator r L.a L.c L.polynomialInProof_4 B e) Z (u e))
-        (fun e he => ⟨_, u e, hSubmoduleLeH e, hSpanIdentityEqConeRev.artinLSeries_41 (hDepIdentity_22 e he) (hDepEqBy_4 e), rfl⟩) with h0 | hw
+        (fun e he => ⟨_, u e, hSubmoduleLeH e, hSpanIdentityEqConeRev.supportedIn_mono (hDepIdentity_22 e he) (hDepEqBy_4 e), rfl⟩) with h0 | hw
     · rw [← hX] at h0
       rw [h0, boxEqTop]
       exact BoxAPosCases.pt hConeRevIdentity_2

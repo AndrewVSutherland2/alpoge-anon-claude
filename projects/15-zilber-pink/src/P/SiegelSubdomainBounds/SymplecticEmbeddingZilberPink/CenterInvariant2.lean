@@ -4,12 +4,12 @@ set_option autoImplicit false
 noncomputable section
 namespace SymplecticEmbeddingZilberPink.MapLieAddMemIffLeftTheory
 open Matrix Complex SubdomainZilberPink Finset SymplecticEmbeddingZilberPink.B SymplecticEmbeddingZilberPink.VecDotProductVecVecEqZeroIffTheory
-open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData coefficientNormImpl TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition LieSubmoduleSubmoduleCondition LieSubmoduleSubmoduleCondition_3 BallEncardCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
+open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData ComplexStructureFacts TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition LieSubmoduleSubmoduleCondition LieSubmoduleSubmoduleCondition_3 BallEncardCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
 open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame ArithmeticActionCondition_2 DimCondition)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ} (c : UniformlyEncardCondition L J₀ g m) (h₀ : J₀ ∈ pts L)
 
-theorem arithmeticMem (l1 : coefficientNormImpl) {𝔨 : Lie g} {τ : Pt g} (h : τ ∈ pNeEval g) : τ ∈ existsSurjectiveMapRingHom 𝔨 ↔ ofRealIdentity τ ∈ submoduleInProof_2 𝔨 :=
+theorem arithmeticMem (l1 : ComplexStructureFacts) {𝔨 : Lie g} {τ : Pt g} (h : τ ∈ pNeEval g) : τ ∈ existsSurjectiveMapRingHom 𝔨 ↔ ofRealIdentity τ ∈ submoduleInProof_2 𝔨 :=
   ⟨fun ⟨_, _, a, b⟩ => (((l1 g).1 τ h).2.2.2.2 _).1 b ▸ a, fun a => ⟨h, _, a, (((l1 g).1 τ h).2.2.2.2 _).2 rfl⟩⟩
 
 abbrev aevalIdentity_2 (U : Submodule ℚ (Fin n → ℚ)) : Submodule ℝ (Fin n → ℝ) :=
@@ -38,7 +38,7 @@ theorem centerInvariant {𝔨 : Lie g} {U : Submodule ℚ (Fin n → ℚ)} (h1 :
     obtain ⟨_, ⟨y, b, rfl⟩, _, ⟨w', rfl⟩, e⟩ := Submodule.mem_sup.1 (this h)
     exact xEqY_11 c h₀ (commuteInProof_5 c w') (commuteInProof_5 c w) e ▸ b
 
-theorem iffAevalIdentitySmulMemIff (l1 : coefficientNormImpl) (p : FamIsAlgClosedCondition) {𝔨 : Lie g} {U : Submodule ℚ (Fin n → ℚ)}
+theorem iffAevalIdentitySmulMemIff (l1 : ComplexStructureFacts) (p : FamIsAlgClosedCondition) {𝔨 : Lie g} {U : Submodule ℚ (Fin n → ℚ)}
     (k : ∀ x, x ∈ aevalIdentity_2 U ↔ ∃ w, continuousLinearMapProj_2 ℝ c x + lowOnePoint ℝ c w ∈ submoduleInProof_2 𝔨) {τ : Pt g} {x : Fin n → ℝ} (o : c.subringMvPolynomial_3 τ x)
     (b : ∀ w, continuousLinearMapProj_2 ℝ c x + lowOnePoint ℝ c w ∈ submoduleInProof_2 𝔨 → τ ∈ existsSurjectiveMapRingHom 𝔨) : τ ∈ existsSurjectiveMapRingHom 𝔨 ↔ x ∈ PureShimura.existsSurjectiveMapRingHom L J₀ U := by
   refine ⟨fun h => ⟨xMembership_13 p h₀ o, ((aevalIdentity_2 U).smul_mem_iff (two_ne_zero (α := ℝ))).1 ((k _).2 ⟨c.t, ?_⟩)⟩,
@@ -85,7 +85,7 @@ theorem subgroupEquiv_2 (γ : GL (Fin n) ℤ) (h : ArithmeticActionCondition_2 L
     rfl
 
 omit h₀
-theorem mulIdentity_75 (l1 : coefficientNormImpl) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (p : FamIsAlgClosedCondition) : UniformBoundsIsTranscendenceBasis := fun g n m L J₀ c h₀ => by
+theorem mulIdentity_75 (l1 : ComplexStructureFacts) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (p : FamIsAlgClosedCondition) : UniformBoundsIsTranscendenceBasis := fun g n m L J₀ c h₀ => by
   refine ⟨fun U hU => ?_, fun 𝔨 le ⟨τ₁, h₁⟩ => ?_, subgroupEquiv_2 c h₀⟩
   · let 𝔨 : Lie g := { U.map (continuousLinearMapProj_2 ℚ c) ⊔ (lowOnePoint ℚ c).range with
       lie_mem' := fun {A B} a b => by

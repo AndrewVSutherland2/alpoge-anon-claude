@@ -27,7 +27,7 @@ theorem differentiableGtDet {E n : Type} [NormedAddCommGroup E] [NormedSpace ℂ
   exact Differentiable.fun_sum fun σ _ x =>
     ((HasFDerivAt.finsetProd fun i _ => (h _ _ x).hasFDerivAt).differentiableAt).const_mul _
 
-theorem sMemEval (l1 : SiegelModularVarieties.coefficientNormImpl) {u : matrixSymplecticGroup g ℝ} (hu : u ∈ symplecticGroup (Fin g) ℝ) {τ : Pt g} (h : τ ∈ pNeEval g) :
+theorem sMemEval (l1 : SiegelModularVarieties.ComplexStructureFacts) {u : matrixSymplecticGroup g ℝ} (hu : u ∈ symplecticGroup (Fin g) ℝ) {τ : Pt g} (h : τ ∈ pNeEval g) :
     IsUnit (ofRealToBlocks u τ).det ∧ elimPos_3 u τ ∈ pNeEval g ∧ ofRealIdentity (elimPos_3 u τ) = u * ofRealIdentity τ * u⁻¹ ∧
       ‖(ofRealToBlocks u τ).det‖ ^ 2 * ((elimPos_3 u τ).map im).det = (τ.map im).det := by
   obtain ⟨-, -, p, -, c⟩ := (l1 g).1 τ h
@@ -88,7 +88,7 @@ theorem sMemEval (l1 : SiegelModularVarieties.coefficientNormImpl) {u : matrixSy
     erw [← ofRealHom.map_det, ← ofRealHom.map_det] at this
     exact ofReal_injective (by push_cast; exact this)
 
-theorem matrixIdentity_107 (l1 : SiegelModularVarieties.coefficientNormImpl) : SubringCoreConditionCondition := by
+theorem matrixIdentity_107 (l1 : SiegelModularVarieties.ComplexStructureFacts) : SubringCoreConditionCondition := by
   refine fun g => ⟨fun δ τ => ?_, fun δ => ?_, fun τ => ?_, fun u hu => ?_⟩
   · have : (matrixInProof_65 δ).map ofReal = δ.1.map (Int.cast : ℤ → ℂ) := by ext; simp [matrixInProof_65]
     simp only [elimPos_3, ofRealToBlocks, this]

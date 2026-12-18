@@ -7,7 +7,7 @@ import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp2
 import P.BoxTileEstimates.SaturatedSystems.OnePointNatCastApply
 import P.BoxTileEstimates.SaturatedSystems.MulGeMatrix
 import P.ResidueBoxProfiles.RampProfileBounds.OnePointZMod
-import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 import P.ResidueBoxProfiles.RampProfileBounds.CoeffCondition
 import P.GaloisPrimeEstimates.ScaleParameters.LogBound
 
@@ -16,7 +16,7 @@ import P.GaloisPrimeEstimates.ScaleParameters.LogBound
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 theorem powBoundInProof_1400 {Θ T m : ℝ} {c k : ℕ} (hΘ : 1 ≤ Θ) (hT : Θ ^ c ≤ T) (hm : 0 < m) (hk : (k : ℝ) * m ≤ c) :
@@ -52,7 +52,7 @@ theorem submoduleMembership_2 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdr
       Real.log q + Real.log q' ≤ sc.T ^ (1 / 1000 : ℝ) → (C : ℝ) ^ r * sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ q' →
     ∀ (J : w.AtTopMeasureCondition sc q (rangeIndicator_2 g f)) (J' : ∀ l : Fin (r + 1), w.AtTopMeasureCondition sc q' (rangeIndicator_3 g f r l)),
       FamilyOperations.CondSuccCondition (famZMod_6 r 0 J q' ϖ R)
-        (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        (FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (Θ ^ (-(A : ℝ))) := by
   obtain ⟨c₀, hc₀⟩ := MulLeMulOfNonnegLeftCeilMonoTheory.existsLogExp_6 hTS hdropHyp
   refine ⟨c₀, fun ce hce A => ?_⟩
@@ -168,7 +168,7 @@ theorem submoduleMembership_2 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdr
     · simp <;> linarith only [hT2Impl, hTBound_3, hΘ]
     · simp <;> linarith only [hT2Impl, hTBound_3, hΘ]
   have hPowEqLeTrans_57 : sc.G ^ 100 ≤ sc.ω.Λ := le_trans (pow_le_pow_right₀ hG1Impl (by omega)) hPowEqPowLePowRight
-  have hNormLeX := fun i : Fin 3 => ArtinLSeries.CutOutInWeightImpl.MeasureTheoryMonoTheory.coeffCondition_4
+  have hNormLeX := fun i : Fin 3 => ArtinLSeries.ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4
     (ShiftedCoefficientFamilies.coeffConditionFam (Q := fun _ : Unit × Fin (r + 1) => q) (Q' := fun _ : Unit × Fin (r + 1) => q')
       (g := fun _ => rangeIndicator_2 g f) hByIdentity (artinLSeriesFilter_2 i) (hvImpl i) (artinLSeriesFull 0 (artinLSeriesFilter_2 i)) (padicIntDistinct (artinLSeriesFilter_2 i)) (hc3 i)
       (fun _ => J) (fun _ => hPowEqBy_51) (fun _ => hlq) hcard) hTBound_8
@@ -197,8 +197,8 @@ theorem submoduleMembership_2 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdr
       exact hd.trans (le_of_eq (by ring)))
   intro X hX
   have h1 := FamilyOperations.CondSuccCondition.smul 3 valuationAlgebraMap_5 X hX
-  have e2 : ((FamImpl.smul (10 * r : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X) =
-      (FamImpl.smul 3 (FamImpl.smul (10 * r / 3 : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))).Y X := by
+  have e2 : ((FamImpl.smul (10 * r : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X) =
+      (FamImpl.smul 3 (FamImpl.smul (10 * r / 3 : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))).Y X := by
     show (10 * r : ℝ≥0) • _ = (3 : ℝ≥0) • ((10 * r / 3 : ℝ≥0) • _)
     rw [smul_smul]; congr 1; exact NNReal.eq (by push_cast; ring)
   rw [e2]
@@ -222,8 +222,8 @@ theorem adjugateEqPerm (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp :
     ∀ (J : w.AtTopMeasureCondition sc q (rangeIndicator_2 g fun i => if i ∈ U then n' else 0))
       (J' : ∀ l : Fin (r + 1), w.AtTopMeasureCondition sc q' (filterIndicator g U r l)),
       FamilyOperations.CondSuccCondition (FamilyOperations.univCard (5 * r : ℝ≥0) (famZMod_6 r 0 J q' ϖ R))
-        (FamImpl.smul (r : ℝ≥0) (FamImpl.productSubmodules fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        (FamImpl.smul (r : ℝ≥0) (FamImpl.pi fun α : Unit × Fin (r + 1) => (J' α.2).toNeZeroSubmoduleZModDigitsData.toFamImpl))
         (Θ ^ (-(A : ℝ))) :=
   MulLeMulOfNonnegLeftCeilMonoTheory.existsLogExp_7 hTS hdropHyp (submoduleMembership_2 hTS hdropHyp)
 
-end ArtinLSeries.FullImpl
+end ArtinLSeries.CoreApproximation

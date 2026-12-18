@@ -1,6 +1,6 @@
 import P.PureShimuraBounds.ZariskiClosureBounds.ExplicitInequalities
 import P.PureShimuraBounds.SpreadingOutSubrings.PriorityUp
-import P.PureShimuraVarieties.LieLattices.CutOutInWeight
+import P.PureShimuraVarieties.LieLattices.FixingInvolutionPair
 
 set_option autoImplicit false
 set_option synthInstance.maxSize 9999

@@ -177,7 +177,7 @@ lemma submoduleIdentity_111 (h : ∀ s x, ψ s x =
         (fun j hj => if_neg fun hq => hj ⟨⟨j, hq.2⟩, rfl⟩) fun _ => rfl
   · simp [mulIdentity_50, submoduleInProof_256, Fintype.prod_option, ArithmeticProofFramework.DyadicCycleBound.valueEqZero_9 hok]
 
-lemma mulIdentityRow (hA : ∀ s side, 𝓦.RelativeInequalityAt _ (A row s side))
+lemma mulIdentityRow (hA : ∀ s side, 𝓦.Mem _ (A row s side))
     (h : ∀ s x, ψ s x = ∑ θ, ∏ side, A row s side (Sum.elim (fun p => x (condSide row side p.1) p.2) θ))
     (hc : 8 * c ≤ z) (cl : Fin 4 → ℕ → Λ) (st : Fin z → Bool ⊕ Bool) (ok : Prop) :
     RelativeInequalityAtFinrankCondition (U := Bool × Fin z) (52 * c + 4) (mulIdentity_50 ψ c cl st ok) (CondSideRowCondition row c (subgroupEquivEval (RowSubmoduleCondition row c st)) cl)

@@ -92,7 +92,7 @@ theorem detLog (ch : EqvSymCondition) (auImpl : SubfieldCountableCondition) (ran
     · rw [Function.comp_apply, e]; exact b2Impl _ (bs p m).1.1.1 (bs p m).2.2 z y hz t
   obtain ⟨F₀, ⟨f1, f2, -⟩, f3Impl⟩ := ex' _ _ hf
   obtain ⟨ε, ε0, lw⟩ := lw
-  obtain ⟨B, b, constantZeroImpl, hB⟩ := castGtNonneg a cn
+  obtain ⟨B, b, argumentInProof_141, hB⟩ := castGtNonneg a cn
   have B1Impl : 0 < (B * (1 + η) ^ b + 1) ^ k₀ := by positivity
   have cbImpl := closedBall_subset_ball (x := (0 : Fin (a.m + k) → ℂ)) realInProof_37
   refine ⟨⟨closedBall 0 _ ∩ F₀ ⁻¹' {w | ε / (B * (1 + η) ^ b + 1) ^ k₀ ≤ ‖w‖}, _, _, _, _, k₀, f₀, _,
@@ -224,9 +224,9 @@ theorem redSubring : CanonicalHeightsSubmoduleCondition := by
     rw [← norm_pow, mul_pow, ← pow_mul, ← hd, norm_mul, ← hπ _ p m.2, e.symm_apply_apply]; rfl
 
 theorem addBoundVarAtlas : SubmoduleCanonicalHeightsCondition := by
-  intro addBound_3 subringInProof_501 psImpl varAtlas zilberPinkConjectureEqToL D M U y M0 M3Impl h
+  intro addBound_3 subringInProof_501 psImpl varAtlas argumentInProof_167 D M U y M0 M3Impl h
   obtain ⟨k, A, mvPolynomialInProof, hA⟩ := varAtlas D M U y M0 M3Impl h
-  obtain ⟨C, hC⟩ := zilberPinkConjectureEqToL _ _ A
+  obtain ⟨C, hC⟩ := argumentInProof_167 _ _ A
   obtain ⟨g, O, hO, -, p⟩ := psImpl D M M0 M3Impl y h.1
   obtain ⟨E, e1, e2, -⟩ := p _ (subringGtPow subringInProof_501 (submoduleInProof_630 subringInProof_501 D M 0).zero_mem 0).1
   obtain ⟨k₀, hk⟩ := eventually_atTop.1 (e1.and ((e2.tendsto_at (mem_of_mem_nhdsWithin h.1 hO)).eventually_ne one_ne_zero))

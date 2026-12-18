@@ -36,7 +36,7 @@ structure SubmoduleMvPolynomialOutRowData (R : ℕ) (s : DepTauCardDepData) {l :
       Commute u (matrixMembership s k) ∧ (∀ Q ∈ 𝒬, constantCoeffEqAdd (Int.castRingHom k) u Q = map (Int.castRingHom k) Q) ∧ u.map (· ^ p ^ e) * g = u
 variable (F : ℕ → ℕ)
 def MvPolynomialTotalDegreeCondition_13 (Q : ∀ (_ : ℕ) {σ B : Type} [Fintype σ] [CommRing B], (σ → B) → Prop) : Prop :=
-  ∀ R (σ B : Type) [Fintype σ] [CommRing B] [IsDomain B] [CharZero B] (ρ : σ → B), ContainsSpecialLinearImpl R → MatrixRootCondition R ρ → Q R ρ
+  ∀ R (σ B : Type) [Fintype σ] [CommRing B] [IsDomain B] [CharZero B] (ρ : σ → B), IsLarge R → MatrixRootCondition R ρ → Q R ρ
 def CardCondition_64 : Prop := MvPolynomialTotalDegreeCondition_13 fun R _ B _ _ ρ => ∀ (ι : Type) [Fintype ι] (a : ι → B) b, Fintype.card ι ≤ R → (∀ i, AnalyticOnNhdBallMapsToKroneckerData R ρ (a i)) → AnalyticOnNhdBallMapsToKroneckerData R ρ b →
   (∀ x : B →+* ℂ, (∀ i, x (a i) = 0) → x b = 0) → ∃ N e : ℕ, 0 < N ∧ N ≤ F R ∧ e ≤ F R ∧ ∃ c : ι → B, (∀ i, AnalyticOnNhdBallMapsToKroneckerData (F R) ρ (c i)) ∧
     N * b ^ e = ∑ i, c i * a i
@@ -49,7 +49,7 @@ def IsLocalizationAwayCondition : Prop := ∀ R N (s : DepTauCardDepData) (σ B 
   (P : RangeIsAlgClosedCondition B s.N s.m) P' 𝒬, P.mvPolynomialInProof_6 (algebraMap B B') 𝒬 P' → IdealIsMaximalCondition_3 N R ρ P 𝒬 →
     IdealIsMaximalCondition_3 1 R (algebraMap B B' ∘ ρ) P' 𝒬
 def subgroupInProof_3 (R : ℕ) {K : dualNumber} (ζ : 𝓞 K) : Prop := IsAlgebraicSubringCondition R ζ ∧ K = .adjoin ℚ {((ζ : K) : ℂ)}
-def ContainsSpecialLinearElimCard_3 : Prop := ∀ R, ContainsSpecialLinearImpl R → ∃ (ζ : 𝓞 (existsSingle_2 R)) (N : ℕ), 0 < N ∧ N ≤ F R ∧ subgroupInProof_3 (F R) ζ ∧
+def ContainsSpecialLinearElimCard_3 : Prop := ∀ R, IsLarge R → ∃ (ζ : 𝓞 (existsSingle_2 R)) (N : ℕ), 0 < N ∧ N ≤ F R ∧ subgroupInProof_3 (F R) ζ ∧
   (∀ z, IsAlgebraicSubringCondition R z → AnalyticOnNhdBallMapsToKroneckerData (F R) ![((ζ : existsSingle_2 R) : ℂ), (N : ℂ)⁻¹] z) ∧ (∀ a : 𝓞 (existsSingle_2 R), ((a : existsSingle_2 R) : ℂ) ∈ Subring.closure {((ζ : existsSingle_2 R) : ℂ), (N : ℂ)⁻¹}) ∧
     Ab (F R) fun p V => ∀ a ∈ existsSingle_2 R, V.valuation a < 1 → a / p ∈ V
 

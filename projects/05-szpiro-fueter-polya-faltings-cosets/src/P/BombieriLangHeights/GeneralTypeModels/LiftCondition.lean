@@ -27,7 +27,7 @@ private theorem exceptionalLeFinrank_2 {k K : Type} [Field k] [NumberField k] [F
         G (G (G (G (G (G (G (G g)))))) + finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) := by
   set t : Fin n → K := fun l => w (T l) with adicAbvAddLeMax_2
   have hjtImpl : mvPolynomialInProof_210 aevalEqPolynomial t ≠ 0 := mvPolynomialNeZero_17 aevalEqPolynomial t htbImpl
-  set P := rootSharpMordellConjecture_2 w hgen aevalEqPolynomial with hP
+  set P := pairOfGenerators w hgen aevalEqPolynomial with hP
   set f' : Fin (P.n + 1) → P.K := fun i => f i * mvPolynomialInProof_210 aevalEqPolynomial t ^ m with hf'
   have h2 : ∀ b', b' ≤ G b' := fun b' => (by omega : b' ≤ b' + 2).trans (addBound_28 hG b')
   have hFInProof : g + 2 ≤ G g := addBound_28 hG g

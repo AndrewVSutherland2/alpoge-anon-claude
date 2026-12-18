@@ -1,6 +1,6 @@
 import Mathlib
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.PderivCZeroEtaTheory
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.PderivCZeroEtaTheory
 
 open MvPolynomial
 
@@ -71,4 +71,4 @@ theorem evalIffAeval_3 (y z : A) (F : MvPolynomial (Fin 2) L)
     apply hs
     simpa using h1
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.PderivCZeroEtaTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.MetricBallTheory.CharZeroValuationSubringCondition_2.PderivCZeroEtaTheory

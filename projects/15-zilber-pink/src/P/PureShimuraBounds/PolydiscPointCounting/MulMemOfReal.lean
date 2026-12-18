@@ -1,4 +1,4 @@
-import P.PureShimuraBounds.PolydiscPointCounting.RowCoordinates
+import P.PureShimuraBounds.PolydiscPointCounting.BoundedOfNormProdMulLe
 
 set_option autoImplicit false
 noncomputable section

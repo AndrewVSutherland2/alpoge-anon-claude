@@ -74,7 +74,7 @@ theorem transitionMapImpl (f : Function.Injective φ) (u : ∀ b, IsUnit ((w (.i
   rw [a, b] at h
   exact ⟨_, _, h.keyMvPolynomial φ f⟩
 
-theorem zilberPinkConjectureEqToL {α β γ : Type} [Fintype β] (d : Derivation ℤ A A) (M : Matrix α β A) (M' : Matrix β γ A) :
+theorem map_mul_leibniz {α β γ : Type} [Fintype β] (d : Derivation ℤ A A) (M : Matrix α β A) (M' : Matrix β γ A) :
     (M * M').map d = M.map d * M' + M * M'.map d := by
   ext i j
   simp only [Matrix.mul_apply, Matrix.add_apply, Matrix.map_apply, map_sum, Derivation.leibniz, smul_eq_mul, ← Finset.sum_add_distrib]
@@ -87,7 +87,7 @@ theorem traceIdentity_5 {m : ℕ} {ρ : Matrix U (Fin m) A} {V : Matrix (Fin N) 
     ∃ Γ e, rowInProof I (fun o => j.map (iSqEval π d o)) (cardBound_4 d κ t) Γ e := by
   have w1Impl : ρ * W = j := by rw [← fIff, Matrix.mul_assoc, valuationLePow_2, Matrix.mul_one]
   have w2Impl : ∀ i, j * (V.map (d i) * W) + j.map (d i) = ρ.map (d i) * W := fun i => by
-    rw [← fIff, zilberPinkConjectureEqToL, Matrix.add_mul, Matrix.mul_assoc, valuationLePow_2, Matrix.mul_one, Matrix.mul_assoc, add_comm]
+    rw [← fIff, map_mul_leibniz, Matrix.add_mul, Matrix.mul_assoc, valuationLePow_2, Matrix.mul_one, Matrix.mul_assoc, add_comm]
   have submoduleExpSym : κ * j = κ * ρ * W := by rw [Matrix.mul_assoc, w1Impl]
   refine ⟨fun i => V.map (d i) * W, V.map π * g * W, fun i u u' h => ?_, ?_, ?_, fun i => ?_⟩
   · exact (congrFun (w2Impl i) u).trans ((congrArg (· ᵥ* W) (a i u u' h)).trans (congrFun w1Impl u'))
@@ -102,7 +102,7 @@ theorem traceIdentity_5 {m : ℕ} {ρ : Matrix U (Fin m) A} {V : Matrix (Fin N) 
     rfl
   · change (κ.map (d i) * j + κ * (j * (V.map (d i) * W) + j.map (d i))).submatrix I.β id =
       ∑ l, d i (t l) • (κ * j).submatrix (I.finiteIndexInProof_6 l) id
-    rw [w2Impl, submoduleExpSym, ← w1Impl, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Matrix.add_mul, ← zilberPinkConjectureEqToL]
+    rw [w2Impl, submoduleExpSym, ← w1Impl, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Matrix.add_mul, ← map_mul_leibniz]
     funext p
     refine (congrArg (· ᵥ* W) (e i p)).trans (funext fun q => ?_)
     simp only [sum_vecMul, smul_vecMul, Finset.sum_apply, Pi.smul_apply, Matrix.sum_apply]
@@ -115,14 +115,14 @@ theorem flat (h : rowInProof I (fun o => j.map (iSqEval π d o)) (cardBound_4 d 
   have c : ((κ * j).submatrix I.β id).map (d i) + (κ * j).submatrix I.β id * Γ i = ∑ l, d i (t l) • (κ * j).submatrix (I.finiteIndexInProof_6 l) id := by
     refine Eq.trans ?_ (h.2.2.2 i)
     change ((κ * j).map (d i) + κ * j * Γ i).submatrix I.β id = (κ.map (d i) * j + κ * (j * Γ i + j.map (d i))).submatrix I.β id
-    rw [zilberPinkConjectureEqToL, Matrix.mul_add, Matrix.mul_assoc, add_assoc, add_comm (κ * j.map _)]
+    rw [map_mul_leibniz, Matrix.mul_add, Matrix.mul_assoc, add_assoc, add_comm (κ * j.map _)]
   have f : ((j.submatrix I.β id).map π).map (d i) = ∑ l, d i (t l) • ((j.submatrix I.β id).map (d l)).map π :=
     Matrix.ext fun p q => by rw [Matrix.sum_apply]; exact ch i _
   have z' : Z.map π * (j.submatrix I.β id).map π = 1 := by rw [← Matrix.map_mul, z, Matrix.map_one _ π.map_zero π.map_one]
   simp only [← b] at c
   generalize j.submatrix I.β id = B at *
   refine (IsUnit.of_mul_eq_one_right _ z').mul_left_cancel ?_
-  rw [zilberPinkConjectureEqToL, f, add_assoc, ← eq_sub_iff_add_eq', mul_assoc, ← mul_add] at c
+  rw [map_mul_leibniz, f, add_assoc, ← eq_sub_iff_add_eq', mul_assoc, ← mul_add] at c
   rw [c]
   simp only [Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm, ← mul_assoc, ← Matrix.map_mul, g,
     Matrix.map_sub _ π.map_sub, sub_mul, smul_sub, Finset.sum_sub_distrib]
@@ -134,7 +134,7 @@ theorem tj (i : Fin n) (r : MatrixMvPolynomialCondition N A) : (of fun j => (P.d
     (of fun j => r ᵥ* P.c j).map (P.d i) + (of fun j => r ᵥ* P.c j) * P.Γ i + (P.Γ i)ᵀ * of fun j => r ᵥ* P.c j := by
   funext j
   have a : (of fun j => r ᵥ* P.c j).map (P.d i) j = (P.d i ∘ r) ᵥ* P.c j + r ᵥ* (P.c j).map (P.d i) :=
-    congrFun (zilberPinkConjectureEqToL (P.d i) (of fun _ : Unit => r) (P.c j)) ()
+    congrFun (map_mul_leibniz (P.d i) (of fun _ : Unit => r) (P.c j)) ()
   have b : ((P.Γ i)ᵀ * of fun j => r ᵥ* P.c j) j = r ᵥ* continuousInProof_2 P.c ((P.Γ i)ᵀ j) := by
     rw [continuousInProof_2, vecMul_sum]
     funext k
@@ -153,7 +153,7 @@ theorem uEqToLex [NoZeroDivisors A] [CharZero A] : ∃ X : Matrix (Fin N) (Fin n
   have b : P.l *ᵥ P.h = 0 := neg_eq_zero.1 (by rw [← neg_mulVec, ← ok.grImpl.2, ← mulVec_mulVec, a, mulVec_zero])
   refine ⟨(of fun i => P.d i ∘ P.h - P.Γ i *ᵥ P.h)ᵀ, Matrix.ext fun p i => ?_⟩
   have c : P.d i (P.l p ⬝ᵥ P.h) = (P.d i ∘ P.l p) ⬝ᵥ P.h + P.l p ⬝ᵥ (P.d i ∘ P.h) :=
-    congrFun₂ (zilberPinkConjectureEqToL (P.d i) P.l (of fun k (_ : Unit) => P.h k)) p ()
+    congrFun₂ (map_mul_leibniz (P.d i) P.l (of fun k (_ : Unit) => P.h k)) p ()
   have e : (P.d i ∘ P.l p + P.l p ᵥ* P.Γ i) ⬝ᵥ P.h = _ := ok.flipCondition i p
   rw [show P.l p ⬝ᵥ P.h = 0 from congrFun b p, map_zero] at c
   rw [add_dotProduct, ← dotProduct_mulVec] at e
@@ -185,7 +185,7 @@ theorem mvPolynomialRename_14 {c : γ} (h : SubmoduleMatrixCondition ℂ R x c) 
   have v : ∀ t : ℂ, ev (K := ℂ) ((a, x), t) (MvPolynomial.rename (Sum.map Sum.inr id) P) = ev (x, t) P := fun t =>
     (MvPolynomial.eval_rename _ _ _).trans (congrArg (MvPolynomial.eval · P) (funext (Sum.rec (fun _ => rfl) fun _ => rfl)))
   exact ⟨_, AckLeAckLtAckRightTheory.submoduleRename (Sum.inr_injective.sumMap Function.injective_id) p, (v _).trans e, t, (v t).trans_ne n⟩
-variable (H : filterInProof_5 F) (b : ContainsSpecialLinearImpl R) {f : β → γ} (i : ℕ) (hf : submoduleInProof_4 intermediateFieldInProof_2 (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity i)) f 30)
+variable (H : filterInProof_5 F) (b : IsLarge R) {f : β → γ} (i : ℕ) (hf : submoduleInProof_4 intermediateFieldInProof_2 (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity i)) f 30)
 theorem relIntermediateField (j : ℕ) (l : j ≤ 36 := by omega) : A j ((monoMvPolynomial H.g b).mvPolynomialInProof_3 i) ≤ (monoMvPolynomial H.g b).mvPolynomialInProof_3 (i + 4) :=
   (K.powBoundInProof_5 H.g (n := 4) l _).trans_eq ((Function.iterate_add_apply F 4 i R).symm.trans (congrArg (F^[·] R) (add_comm 4 i)))
 include hf
@@ -332,8 +332,8 @@ section
 variable {F : ℕ → ℕ} (H : filterInProof_5 F) {T : subgroupInProof} {m : T.AlgebraicNumbersMatrixIntermediate} {n N R : ℕ} (a : subalgebraInProof_5 m n) {x ξ : T.X} {ε : T.F →+* ℂ} {g : T.G} {π : T.F →+* T.F}
   {U V κ : Type} [Fintype U] [Fintype V] [Fintype κ]
 theorem rBound_26 (h : Fintype.card κ ≤ R) : contDiffAtEqFderiv ℂ (κ → ℂ) ≤ R := ((Fintype.card_prod κ Unit).trans (mul_one _)).trans_le h
-theorem algebraMapNeZero (b : ContainsSpecialLinearImpl R) {k : ℕ} (h : k ≤ R) (i : ℕ) : mulIdentity (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity i)) k 0 := ⟨h.trans ((monoMvPolynomial H.g b).up (Nat.zero_le i))⟩
-theorem matrixEqN (b : ContainsSpecialLinearImpl R) (k i : ℕ) {j : ℕ} [mulIdentity (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity 0)) k j] (l : j ≤ 9 := by decide) :
+theorem algebraMapNeZero (b : IsLarge R) {k : ℕ} (h : k ≤ R) (i : ℕ) : mulIdentity (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity i)) k 0 := ⟨h.trans ((monoMvPolynomial H.g b).up (Nat.zero_le i))⟩
+theorem matrixEqN (b : IsLarge R) (k i : ℕ) {j : ℕ} [mulIdentity (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity 0)) k j] (l : j ≤ 9 := by decide) :
     mulIdentity (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity (i + 1))) k 0 := ⟨((subgroupEquivEval (sAImpl ((monoMvPolynomial H.g b).factorialBoundIdentity 0)) k 9 l).trans (H.g.le R)).trans ((monoMvPolynomial H.g b).up (Nat.le_add_left 1 i))⟩
 theorem polynomialMvPolynomial_3 {B : Subgroup T.G} (c : κ → AlgebraicNumbersImpl) {f : κ → T.F} {v : κ → ℂ} (h : ∀ i, Val B x (f i) (v i)) :
     Val B x (∑ i, algebraicNumbers_7 T (c i) * f i) ((fun i => (c i : ℂ)) ⬝ᵥ v) := algebraMapEqSum _ fun i => valInProof_10 (valAlgebraMap _) (h i)

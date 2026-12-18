@@ -12,7 +12,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.WIdentity
 import P.ClassFieldTheory.ExplicitFormulaBounds.FinrankBound
 import P.ClassFieldTheory.ExplicitFormulaBounds.LogBound3
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open NumberField IsDedekindDomain
@@ -204,5 +204,5 @@ theorem leOrGtFinrankLog {C : ℝ} (hC : 3 / 2 ≤ C) (h : NumberFieldIsGaloisCo
   · exact hwExp hC K L σ x hx h1.le
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory
 

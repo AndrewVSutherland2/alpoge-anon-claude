@@ -22,11 +22,11 @@ theorem doneInterDone (s : SubElimCondition.CharZeroIntermediateFieldCondition_1
 
 theorem subgroupBGt_3 (f : GenusConditionDerivationCondition_2) (d : IntermediateFieldAdjoinCondition_3) : NumberFieldFinrankCondition_100 :=
   have v := subgroupInProof_28.bGt evalEqPow
-  haveIPrimePolynomialIdentityMap evalEqPow.aevalEqAlgebraMap v d (DataImpl.SubringOrderExponentTestData.done evalEqPow (FunctionFieldCurves.VariantsImpl.done FunctionFieldCurves.detGtFromBlocks).2.2.1 v haveIPrime bGtSpanRange
+  haveIPrimePolynomialIdentityMap evalEqPow.aevalEqAlgebraMap v d (BranchFrames.SubringOrderExponentTestData.done evalEqPow (FunctionFieldCurves.DifferentialDegreeFormula.done FunctionFieldCurves.detGtFromBlocks).2.2.1 v haveIPrime bGtSpanRange
     bGtSubgroup (Loc.poleSpanRangeMap (Loc.hGGIndepHspanHsize evalEqPow (NodalReduction.done evalEqPow) v)) f)
 
-open DataImpl in
-theorem multiplicityLeMul : DataImpl.FrameCondition_5 :=
+open BranchFrames in
+theorem multiplicityLeMul : BranchFrames.FrameCondition_5 :=
   have v := subgroupInProof_28.bGt evalEqPow
   have re := hcardHunit evalEqPow.aevalEqAlgebraMap v.cardIffValuationIdentity
   have evalIdentity_4 := idealBoundTwo evalEqPow.aevalEqAlgebraMap v.valuationInProof_4 re (powBoundEvalDistinct evalEqPow.aevalEqAlgebraMap v re)
@@ -47,7 +47,7 @@ theorem mvPolynomialGamMax (g : ConeFintypeDecEqLabelData.DomIntegralIdentityFin
   have tendstoGtCoeff := letIField g.aevalEqAlgebraMap g.place g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_8 g.schemeInProof_3 g.schemeInProof_4 g.schemeInProof_9 toSubmoduleInProof_2
   have ex := hcompOfAlgebraMapEq g.schemeInProof g.place
   relBound_29 g.place g.schemeInProof_7 (schemeCondition_3 g.aevalEqAlgebraMap g.schemeInProof g.schemeInProof_5 g.schemeInProof_10 toSubmoduleInProof_2) tendstoGtCoeff
-    (schemeTower g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.towerImpl) (Scheme.schemeInProof_14 g.schemeInProof g.aevalEqAlgebraMap) ex
+    (schemeTower g.schemeInProof g.schemeInProof_5 g.detIdentityLeM g.schemeInProof_3 g.schemeInProof_6 g.common_extension) (Scheme.schemeInProof_14 g.schemeInProof g.aevalEqAlgebraMap) ex
     (onePosHspan g.change g.place lo tendstoGtCoeff ex) multiplicityLeMul p b
 
 theorem subgroupBGt (k : Scheme.CMFieldPropertiesCentreSmoothCurve) (w : SmoothCurve.PerfectFieldIsAlgebraicCondition) (p : ∀ g, 2 ≤ g → SmoothCurve.NumberFieldSmoothCurveCondition g)

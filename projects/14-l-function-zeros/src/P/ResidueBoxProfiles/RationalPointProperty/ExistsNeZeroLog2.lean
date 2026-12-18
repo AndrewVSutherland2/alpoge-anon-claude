@@ -13,7 +13,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.BoxNeZeroTheory
+namespace ArtinLSeries.ProductFamilyEstimates.BoxNeZeroTheory
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations
 open ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory
@@ -32,7 +32,7 @@ private theorem rationalPointFam_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {
     [∀ α, Fintype (Γ α)] {S δ : ℝ} (hS : 100 ≤ S) (hSBound_5 : 1 / S ≤ δ) (hδ₁ : δ ≤ 1) (ω : TotalDegreeRegularCondition)
     (hΛ : S ^ 70 ≤ ω.Λ) (hN : (Fintype.card σ : ℝ) ≤ S) {F : ∀ α, FamImpl w (Γ α)} {R D o : ℝ}
     (hRS : R ≤ S) (hDS : D ≤ S) (h : ∀ α, RationalPointInProof (F α) R D o) :
-    RationalPointInProof (FamImpl.productSubmodules F) (Fintype.card σ * R + δ)
+    RationalPointInProof (FamImpl.pi F) (Fintype.card σ * R + δ)
       (Fintype.card σ * D + 2 * 10 ^ 5 * Fintype.card σ * (Fintype.card σ * R + 1) * Real.log S)
       (Fintype.card σ * o + δ) := by
   intro X hX
@@ -58,7 +58,7 @@ theorem existsNeZeroLog_8 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUp
     {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ} {Q Q' : ℕ} [NeZero Q] [NeZero Q'] {st : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 → Real.log Q ≤ US →
     Real.log Q' ≤ US → ∀ J : ∀ α, w.AtTopMeasureCondition sc Q (st α), ∀ i : Fin 3,
-    CoeffCondition_3 (setoidInProof (β := β) (some (onePointZMod_3 i)) Q' (valuationSubringInProof_9 (β := β) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+    CoeffCondition_3 (setoidInProof (β := β) (some (onePointZMod_3 i)) Q' (valuationSubringInProof_9 (β := β) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
       (sc.G ^ 2) (ResidueFamilyEstimates.oneInProof sc 6) := by
   obtain ⟨C, hC0Impl, hC⟩ := existsNeZeroFam
   refine ⟨3000 + ⌈C⌉₊, ?_⟩
@@ -115,16 +115,16 @@ theorem existsNeZeroLog_8 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUp
     linarith [env.hCardLePow]
   have hm0 : (0 : ℝ) ≤ Fintype.card (Φ × Fin (r + 1)) := Nat.cast_nonneg _
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hquotInProof_2.hOneLeR
-  have hAddNeZero : 2 * (r : ℝ) ≤ artinLSeriesCutOutInWeight β r := by
-    have h1 : 60 * (r : ℝ) / β ≤ (artinLSeriesCutOutInWeight β r : ℝ) := by unfold artinLSeriesCutOutInWeight; exact Nat.le_ceil _
+  have hAddNeZero : 2 * (r : ℝ) ≤ stepCount β r := by
+    have h1 : 60 * (r : ℝ) / β ≤ (stepCount β r : ℝ) := by unfold stepCount; exact Nat.le_ceil _
     have h2 : 60 * (r : ℝ) ≤ 60 * (r : ℝ) / β := by
       rw [le_div_iff₀ filterInProof_54]; nlinarith
     linarith
-  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = artinLSeriesCutOutInWeight β r + 2 * r := by simp [artinLSeriesCutOutInWeight_2]
+  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by simp [artinLSeriesCutOutInWeight_2]
   have algebraMapInProof_148 : (1 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by rw [hρ]; linarith
   have realInProof_71 : (artinLSeriesCutOutInWeight_2 β r : ℝ) ≤ 2 * sc.T := by rw [hρ]; linarith [isLtInProof_6.realInProof_8]
-  have hAddEqReal : (artinLSeriesCutOutInWeight β r : ℝ) + 1 ≤ 2 * sc.T := by linarith [isLtInProof_6.realInProof_8]
-  have hMaxEqMaxLt : (1 : ℝ) ≤ (artinLSeriesCutOutInWeight β r : ℝ) + 1 := by linarith [(Nat.cast_nonneg (artinLSeriesCutOutInWeight β r) : (0 : ℝ) ≤ _)]
+  have hAddEqReal : (stepCount β r : ℝ) + 1 ≤ 2 * sc.T := by linarith [isLtInProof_6.realInProof_8]
+  have hMaxEqMaxLt : (1 : ℝ) ≤ (stepCount β r : ℝ) + 1 := by linarith [(Nat.cast_nonneg (stepCount β r) : (0 : ℝ) ≤ _)]
   have hz1Impl : (1 : ℝ) ≤ max US 1 := le_max_right _ _
   have hQz : Real.log Q ≤ max US 1 := hQ.trans (le_max_left _ _)
   have hzT : max US 1 ≤ sc.T := max_le (isLtInProof_6.hUSLePow.trans hPowEqPowLePowRight_4) coefficientNormInProof
@@ -161,11 +161,11 @@ theorem existsNeZeroLog_8 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUp
           Real.sqrt_le_sqrt h2
       _ = 2 * sc.T := Real.sqrt_sq (by linarith)
   have hSqrtEqSqrtNonneg : 0 ≤ Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * max US 1 + 1) := Real.sqrt_nonneg _
-  have hsr : Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) ≤ (artinLSeriesCutOutInWeight β r : ℝ) + 1 := by
-    have h1 : (artinLSeriesCutOutInWeight β r : ℝ) + 1 ≤ ((artinLSeriesCutOutInWeight β r : ℝ) + 1) ^ 2 := by nlinarith only [hMaxEqMaxLt]
-    calc Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) ≤ Real.sqrt (((artinLSeriesCutOutInWeight β r : ℝ) + 1) ^ 2) := Real.sqrt_le_sqrt h1
-      _ = (artinLSeriesCutOutInWeight β r : ℝ) + 1 := Real.sqrt_sq (by linarith)
-  have hSqrtEqSqrtNonneg_5 : 0 ≤ Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) := Real.sqrt_nonneg _
+  have hsr : Real.sqrt ((stepCount β r : ℝ) + 1) ≤ (stepCount β r : ℝ) + 1 := by
+    have h1 : (stepCount β r : ℝ) + 1 ≤ ((stepCount β r : ℝ) + 1) ^ 2 := by nlinarith only [hMaxEqMaxLt]
+    calc Real.sqrt ((stepCount β r : ℝ) + 1) ≤ Real.sqrt (((stepCount β r : ℝ) + 1) ^ 2) := Real.sqrt_le_sqrt h1
+      _ = (stepCount β r : ℝ) + 1 := Real.sqrt_sq (by linarith)
+  have hSqrtEqSqrtNonneg_5 : 0 ≤ Real.sqrt ((stepCount β r : ℝ) + 1) := Real.sqrt_nonneg _
   have hValueNonneg : (0 : ℝ) ≤ (sc.G ^ 2)⁻¹ := by positivity
   have hδ1 : (sc.G ^ 2)⁻¹ ≤ 1 := hCardLeR.hOneBound
   set m : ℝ := (Fintype.card (Φ × Fin (r + 1)) : ℝ) with hm
@@ -183,13 +183,13 @@ theorem existsNeZeroLog_8 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUp
     have : sc.T ^ 3 ≤ sc.T ^ 5 := pow_le_pow_right₀ coefficientNormInProof (by norm_num)
     linarith only [hPc, errInProof_16, mul_le_mul_of_nonneg_left this hcomapImpl, hPowEqMulNonneg_17, coefficientNormInProof_3]
   have sqrtInProof_24 : C * artinLSeriesCutOutInWeight_2 β r * (m * sc.G + δ + 1 + Real.sqrt (m * max US 1 + 1) * Real.log (sc.G ^ 2)) *
-      (artinLSeriesCutOutInWeight β r + 1) ≤ sc.G ^ 2 := by
-    calc C * artinLSeriesCutOutInWeight_2 β r * (m * sc.G + δ + 1 + Real.sqrt (m * max US 1 + 1) * Real.log (sc.G ^ 2)) * (artinLSeriesCutOutInWeight β r + 1)
+      (stepCount β r + 1) ≤ sc.G ^ 2 := by
+    calc C * artinLSeriesCutOutInWeight_2 β r * (m * sc.G + δ + 1 + Real.sqrt (m * max US 1 + 1) * Real.log (sc.G ^ 2)) * (stepCount β r + 1)
         ≤ C * (2 * sc.T) * (6 * sc.T * sc.G) * (2 * sc.T) := by gcongr
       _ = (24 * C * sc.T ^ 3) * sc.G := by ring
       _ ≤ sc.G * sc.G := by gcongr
       _ = sc.G ^ 2 := by ring
-  have hRootInProof_5 : (artinLSeriesCutOutInWeight_2 β r : ℝ) * (artinLSeriesCutOutInWeight β r + 1) ^ 2 *
+  have hRootInProof_5 : (artinLSeriesCutOutInWeight_2 β r : ℝ) * (stepCount β r + 1) ^ 2 *
       (m * sc.G + 2 * 10 ^ 5 * m * (m * sc.G + 1) * Real.log (sc.G ^ 16)) ≤ sc.G ^ 16 / 10 ^ 10 := by
     have hD : m * sc.G + 2 * 10 ^ 5 * m * (m * sc.G + 1) * Real.log (sc.G ^ 16) ≤
         65 * 10 ^ 5 * sc.T ^ 2 * sc.G ^ 2 := by
@@ -201,7 +201,7 @@ theorem existsNeZeroLog_8 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUp
       linarith only [h1, h3, hPowIdentity_335, h4]
     have hD0 : 0 ≤ m * sc.G + 2 * 10 ^ 5 * m * (m * sc.G + 1) * Real.log (sc.G ^ 16) := by positivity
     have hGammaEqGammaPosOfPos : sc.G ≤ sc.G ^ 14 := le_self_pow₀ hG1Impl (by norm_num)
-    calc (artinLSeriesCutOutInWeight_2 β r : ℝ) * (artinLSeriesCutOutInWeight β r + 1) ^ 2 * (m * sc.G + 2 * 10 ^ 5 * m * (m * sc.G + 1) * Real.log (sc.G ^ 16))
+    calc (artinLSeriesCutOutInWeight_2 β r : ℝ) * (stepCount β r + 1) ^ 2 * (m * sc.G + 2 * 10 ^ 5 * m * (m * sc.G + 1) * Real.log (sc.G ^ 16))
         ≤ (2 * sc.T) * (2 * sc.T) ^ 2 * (65 * 10 ^ 5 * sc.T ^ 2 * sc.G ^ 2) := by gcongr
       _ = (52 * 10 ^ 6 * sc.T ^ 5) * sc.G ^ 2 := by ring
       _ ≤ (sc.G ^ 14 / 10 ^ 10) * sc.G ^ 2 := by
@@ -209,9 +209,9 @@ theorem existsNeZeroLog_8 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUp
           rw [le_div_iff₀ (by norm_num)]
           linarith only [hPc, errInProof_16, hGammaEqGammaPosOfPos, hPowEqMulNonneg_17, coefficientNormInProof_3]
       _ = sc.G ^ 16 / 10 ^ 10 := by ring
-  have hValueNeZero_21 := hC (q := Q) (q' := Q') (y := FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (S₁ := sc.G ^ 2)
+  have hValueNeZero_21 := hC (q := Q) (q' := Q') (y := FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (S₁ := sc.G ^ 2)
     (z := max US 1) hquotInProof_2 hCardLeR hpi hQz hz1Impl sqrtInProof_24 hRootInProof_5 i
-  have realInProof_64 : C * (Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * (m * sc.e + δ) + δ) ≤ ResidueFamilyEstimates.oneInProof sc 6 := by
+  have realInProof_64 : C * (Real.sqrt ((stepCount β r : ℝ) + 1) * (m * sc.e + δ) + δ) ≤ ResidueFamilyEstimates.oneInProof sc 6 := by
     set P : ℝ := sc.T ^ (3000 + ⌈C⌉₊) with hP
     have hP0 : 0 < P := by linarith
     have he : sc.e ≤ P⁻¹ := env.addLeLog
@@ -220,12 +220,12 @@ theorem existsNeZeroLog_8 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUp
     have logHeightInProof_11 : P * P⁻¹ = 1 := mul_inv_cancel₀ hP0.ne'
     have hInvAntiIdentity : δ ≤ P⁻¹ := inv_anti₀ hP0 (errInProof_16.trans hG2Impl)
     have h1 : m * sc.e ≤ sc.T * P⁻¹ := mul_le_mul hMulLeT he he0 hT0Impl.le
-    have h2 : Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * (m * sc.e + δ) ≤ (2 * sc.T) * (2 * sc.T * P⁻¹) := by
+    have h2 : Real.sqrt ((stepCount β r : ℝ) + 1) * (m * sc.e + δ) ≤ (2 * sc.T) * (2 * sc.T * P⁻¹) := by
       apply mul_le_mul (hsr.trans hAddEqReal)
         (by linarith only [h1, hInvAntiIdentity, le_mul_of_one_le_left hUnivIdentity_18 coefficientNormInProof]) (by positivity) (by linarith)
-    have h3 : C * (Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * (m * sc.e + δ) + δ) ≤ 5 * C * sc.T ^ 2 * P⁻¹ := by
+    have h3 : C * (Real.sqrt ((stepCount β r : ℝ) + 1) * (m * sc.e + δ) + δ) ≤ 5 * C * sc.T ^ 2 * P⁻¹ := by
       have hT2Impl : (1 : ℝ) ≤ sc.T ^ 2 := one_le_pow₀ coefficientNormInProof
-      have : Real.sqrt ((artinLSeriesCutOutInWeight β r : ℝ) + 1) * (m * sc.e + δ) + δ ≤ 5 * sc.T ^ 2 * P⁻¹ := by
+      have : Real.sqrt ((stepCount β r : ℝ) + 1) * (m * sc.e + δ) + δ ≤ 5 * sc.T ^ 2 * P⁻¹ := by
         linarith only [h2, hInvAntiIdentity, le_mul_of_one_le_left hUnivIdentity_18 hT2Impl]
       have h' := mul_le_mul_of_nonneg_left this hcomapImpl
       linarith only [h']
@@ -240,12 +240,12 @@ theorem existsNeZeroLog_8 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUp
       rw [one_div, ← Real.rpow_neg_one]
       exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
     linarith
-  have hR' : C * (m * sc.G + δ + 1 + Real.sqrt (m * max US 1 + 1) * Real.log (sc.G ^ 2)) * (artinLSeriesCutOutInWeight β r + 1) ≤
+  have hR' : C * (m * sc.G + δ + 1 + Real.sqrt (m * max US 1 + 1) * Real.log (sc.G ^ 2)) * (stepCount β r + 1) ≤
       sc.G ^ 2 := by
     refine le_trans ?_ sqrtInProof_24
-    have : 0 ≤ C * (m * sc.G + δ + 1 + Real.sqrt (m * max US 1 + 1) * Real.log (sc.G ^ 2)) * (artinLSeriesCutOutInWeight β r + 1) := by
+    have : 0 ≤ C * (m * sc.G + δ + 1 + Real.sqrt (m * max US 1 + 1) * Real.log (sc.G ^ 2)) * (stepCount β r + 1) := by
       positivity
     linarith only [mul_le_mul_of_nonneg_left algebraMapInProof_148 this]
   exact ArtinLSeries.BoxShearEstimates.coeffCondition_7 (rationalPoint hValueNeZero_21 hR' le_rfl realInProof_64)
 
-end ArtinLSeries.CutOutInWeightImpl.BoxNeZeroTheory
+end ArtinLSeries.ProductFamilyEstimates.BoxNeZeroTheory

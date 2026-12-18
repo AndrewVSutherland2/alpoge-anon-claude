@@ -1,4 +1,4 @@
-import P.PureShimuraVarieties.LieLattices.CutOutInWeight
+import P.PureShimuraVarieties.LieLattices.FixingInvolutionPair
 import P.PureShimuraVarieties.AdelicGaloisAction.ProdGt
 import P.PureShimuraVarieties.DerivativeEstimates.ArithmeticActionIdentity
 
@@ -25,7 +25,7 @@ theorem rIdentity_11 {Q T : FlipCondition D.n ℝ} (h : Q.PosDef) (s : Tᵀ * Q 
     det_one, one_mul, det_diagonal, Finset.prod_eq_zero_iff] at z
   obtain ⟨i, -, a⟩ := z
   exact ⟨_, sub_eq_zero.1 a⟩
-theorem finrankIff (s : IsStarProjectionCondition D) (b : ContainsSpecialLinearImpl D) : ∃ (K : Type) (_ : Field K) (_ : NumberField K) (_ : IsTotallyReal K) (ρ : K →+* FlipCondition D.n ℚ),
+theorem finrankIff (s : IsStarProjectionCondition D) (b : HasNonscalarCommutant D) : ∃ (K : Type) (_ : Field K) (_ : NumberField K) (_ : IsTotallyReal K) (ρ : K →+* FlipCondition D.n ℚ),
     1 < finrank ℚ K ∧ ∀ ω, ω ∈ TrdegOverCondition_2 D ↔ ∃ x, ρ x = ω := by
   have : Nonempty (Fin D.n) := (Function.ne_iff.1 s.1).nonempty
   have f : IsField (prodGt D.L ℚ) := ⟨exists_pair_ne _, fun x y => Subtype.ext (mulIdentity_40 D.mem x.2 y.2), fun {a} h =>

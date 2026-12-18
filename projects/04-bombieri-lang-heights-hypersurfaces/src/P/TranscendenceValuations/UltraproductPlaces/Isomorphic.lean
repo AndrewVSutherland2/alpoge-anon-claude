@@ -752,9 +752,9 @@ theorem mulIff_60 {w : PlaceImpl κ L} {v : PlaceImpl κ Φ} {e : ℕ} (h : Alge
 omit hgen in
 theorem algebraicNumbersEqEval {w : PlaceImpl κ L} {v : PlaceImpl κ Φ} {e : ℕ} {ψ : MeasureSubgroupEquivCondition v →ₐ[κ] MeasureSubgroupEquivCondition w}
     (h : valuationInProof j μ w v e ψ) (Q : MvPolynomial σ Φ) (hQ : ∀ α, v.WithTopCondition (Q.coeff α) 0) :
-    ∃ (AlgebraicNumbersImpl : MvPolynomial σ (MeasureSubgroupEquivCondition v)) (hm : eval₂ j.toRingHom μ Q ∈ valuationSubringInProof_12 w),
-      (∀ α, AlgebraicNumbersImpl.coeff α = polynomialIdentity v (Q.coeff α)) ∧
-      IsLocalRing.residue (valuationSubringInProof_12 w) ⟨_, hm⟩ = eval₂ ψ.toRingHom (fun s => polynomialIdentity w (μ s)) AlgebraicNumbersImpl := by
+    ∃ (argumentInProof_130 : MvPolynomial σ (MeasureSubgroupEquivCondition v)) (hm : eval₂ j.toRingHom μ Q ∈ valuationSubringInProof_12 w),
+      (∀ α, argumentInProof_130.coeff α = polynomialIdentity v (Q.coeff α)) ∧
+      IsLocalRing.residue (valuationSubringInProof_12 w) ⟨_, hm⟩ = eval₂ ψ.toRingHom (fun s => polynomialIdentity w (μ s)) argumentInProof_130 := by
   obtain ⟨Q', hQ'⟩ : Q ∈ Set.range (MvPolynomial.map (valuationSubringInProof_12 v).subtype) := by
     rw [MvPolynomial.mem_range_map_iff_coeffs_subset]
     intro c hc
@@ -787,8 +787,8 @@ omit hgen in
 theorem evalEqOne_9 {w : PlaceImpl κ L} {v : PlaceImpl κ Φ} {e : ℕ} {ψ : MeasureSubgroupEquivCondition v →ₐ[κ] MeasureSubgroupEquivCondition w}
     (h : valuationInProof j μ w v e ψ) (Q : MvPolynomial σ Φ) (hQ : ∀ α, v.WithTopCondition (Q.coeff α) 0) (α₀ : σ →₀ ℕ)
     (h1 : Q.coeff α₀ = 1) : w.val (eval₂ j.toRingHom μ Q) = 1 := by
-  obtain ⟨AlgebraicNumbersImpl, hm, hc, hr⟩ := algebraicNumbersEqEval h Q hQ
-  have hQb : AlgebraicNumbersImpl ≠ 0 := by
+  obtain ⟨argumentInProof_130, hm, hc, hr⟩ := algebraicNumbersEqEval h Q hQ
+  have hQb : argumentInProof_130 ≠ 0 := by
     intro h0
     have := hc α₀
     rw [h0, h1, polynomialIdentityEqIsLocalRing_10 v 1 (valuationSubringInProof_12 v).one_mem] at this
@@ -796,9 +796,9 @@ theorem evalEqOne_9 {w : PlaceImpl κ L} {v : PlaceImpl κ Φ} {e : ℕ} {ψ : M
     simp at this
   let f : MeasureSubgroupEquivCondition v →+* ψ.fieldRange :=
     (ψ.toRingHom).codRestrict ψ.fieldRange (fun x => AlgHom.mem_fieldRange.2 ⟨x, rfl⟩)
-  have hNeInProof : eval₂ ψ.toRingHom (fun s => polynomialIdentity w (μ s)) AlgebraicNumbersImpl ≠ 0 := by
+  have hNeInProof : eval₂ ψ.toRingHom (fun s => polynomialIdentity w (μ s)) argumentInProof_130 ≠ 0 := by
     have hfi : Function.Injective (MvPolynomial.map (σ := σ) f) := MvPolynomial.map_injective _ f.injective
-    have : eval₂ ψ.toRingHom (fun s => polynomialIdentity w (μ s)) AlgebraicNumbersImpl = aeval (fun s => polynomialIdentity w (μ s)) (MvPolynomial.map f AlgebraicNumbersImpl) := by
+    have : eval₂ ψ.toRingHom (fun s => polynomialIdentity w (μ s)) argumentInProof_130 = aeval (fun s => polynomialIdentity w (μ s)) (MvPolynomial.map f argumentInProof_130) := by
       rw [aeval_def, MvPolynomial.eval₂_map]; rfl
     rw [this]
     intro h0
@@ -935,9 +935,9 @@ theorem subfieldEqTop_4 {w : PlaceImpl κ L} {v : PlaceImpl κ Φ} {e : ℕ} {ψ
   rw [eq_top_iff]
   intro r _
   set F := Subfield.closure (Set.range ψ ∪ Set.range fun s => polynomialIdentity w (μ s))
-  have logHeightLeFinrank : ∀ AlgebraicNumbersImpl : MvPolynomial σ (MeasureSubgroupEquivCondition v), eval₂ ψ.toRingHom (fun s => polynomialIdentity w (μ s)) AlgebraicNumbersImpl ∈ F := by
-    intro AlgebraicNumbersImpl
-    induction AlgebraicNumbersImpl using MvPolynomial.induction_on with
+  have logHeightLeFinrank : ∀ argumentInProof_130 : MvPolynomial σ (MeasureSubgroupEquivCondition v), eval₂ ψ.toRingHom (fun s => polynomialIdentity w (μ s)) argumentInProof_130 ∈ F := by
+    intro argumentInProof_130
+    induction argumentInProof_130 using MvPolynomial.induction_on with
     | C a =>
       have ha : ψ a ∈ F := Subfield.subset_closure (Or.inl ⟨a, rfl⟩)
       simpa using ha
@@ -964,7 +964,7 @@ theorem subfieldEqTop_4 {w : PlaceImpl κ L} {v : PlaceImpl κ Φ} {e : ℕ} {ψ
     rw [← evalIffCoeff hgen h, PlaceImpl.valuationIff_10, hAlgebraicNumbersDivisibility, map_mul, hValuationLtOne_3, mul_one]
     exact (Valuation.mem_valuationSubring_iff _ _).1 y.2
   obtain ⟨PbImpl, hMStrictBound_2, -, asIdealInProof_4⟩ := algebraicNumbersEqEval h _ hPi
-  obtain ⟨AlgebraicNumbersImpl, hMLeIntermediateField, -, hLeTransIdentity_23⟩ := algebraicNumbersEqEval h _ hQi
+  obtain ⟨argumentInProof_130, hMLeIntermediateField, -, hLeTransIdentity_23⟩ := algebraicNumbersEqEval h _ hQi
   have hIsLocalRingDistinct_3 : IsLocalRing.residue (valuationSubringInProof_12 w) ⟨_, hMLeIntermediateField⟩ ≠ 0 := by
     have hu : IsUnit (⟨_, hMLeIntermediateField⟩ : valuationSubringInProof_12 w) := by
       have hmi : (eval₂ j.toRingHom μ (C c⁻¹ * Q))⁻¹ ∈ valuationSubringInProof_12 w := by

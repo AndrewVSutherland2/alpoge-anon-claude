@@ -53,17 +53,17 @@ theorem existsNeZeroMatrix_11 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
       0 ≤ δ → 0 ≤ e₁ → 0 ≤ e → 0 ≤ o →
       (∀ (Q : ℕ) [NeZero Q], (∃ k : ℕ, Q = 2 ^ k) → (N : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * (h * sc.T) ^ c ≤ Q → (3 * sc.n * Real.log sc.Y) ≤ Real.log Q → Real.log Q ≤ U →
         ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc Q ((matrixInProof_128 η m α.2).of_applyInProof h η),
-          Le (matrixZMod_14 𝓔 N Q) (FamImpl.smul (m : ℝ≥0) (FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R)
+          Le (matrixZMod_14 𝓔 N Q) (FamImpl.smul (m : ℝ≥0) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R)
             (δ * Real.sqrt (Fintype.card (matrixInProof_2 κ m)))) →
       (∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * sc.T ^ cs ≤ N →
           ((CsImpl : ℝ) / ε) ^ m * sc.T ^ cs ≤ N₁ →
           ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-          Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)) e₁) →
+          Le (zMod_15 (𝓔 := 𝓔) (N₁ := N₁)) (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)) e₁) →
       distLeAdd (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) S Λ e → RationalPointInProof (mulNotMemNonunits (w := w) 𝓔 N (toNNRealInProof_12 h) R) R' D o →
       (∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (CsImpl : ℝ) ^ m * ((κ : ℝ) * m) ^ CsImpl * sc.T ^ cs ≤ N →
           ((CsImpl : ℝ) / ε) ^ m * sc.T ^ cs ≤ N₁ →
           ∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 hS.normLePow kl kl hMap α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
-            Le zMod_2 (famMatrix (w := w) 𝓔 N (toNNRealInProof_12 h) R) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (e₁ + ResidueFamilyEstimates.oneInProof sc 9)) := by
+            Le zMod_2 (famMatrix (w := w) 𝓔 N (toNNRealInProof_12 h) R) (FamImpl.pi fun α => (ζ α).toFamImpl) (e₁ + ResidueFamilyEstimates.oneInProof sc 9)) := by
   refine ⟨0, fun ce _ CsImpl cs => ⟨0, 0, ?_⟩⟩
   intro B x w sc h η ε Θ m κ kl hMap N R _ hS 𝓔 actInProof_41 U δ e₁ S Λ e R' D o
     _ _ _ _ _ _ _ _ _ _ _ _ he₁ _ _ _ hupImpl _ _ N₁ _ hN hN₁ ζ hζ
@@ -78,11 +78,11 @@ theorem existsNeZeroMatrix_11 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
   have h4 := pushInProof (Φ := ↥𝓔) (hMap_290 := zMod_2 (Q := fun _ => N) (q := fun _ => N₁))
     (fun d => bijectiveGt d) (fun _ _ => rfl) h3
   have h5 := actSmul h4 (5 * m : ℝ≥0)⁻¹
-  have hn : CondSuccCondition (FamImpl.smul (5 * m : ℝ≥0)⁻¹ (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)))
-      (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) 0 := by
+  have hn : CondSuccCondition (FamImpl.smul (5 * m : ℝ≥0)⁻¹ (FamImpl.smul (5 * m : ℝ≥0) (FamImpl.pi fun α => (ζ α).toFamImpl)))
+      (FamImpl.pi fun α => (ζ α).toFamImpl) 0 := by
     intro X _
-    show dist ((5 * m : ℝ≥0)⁻¹ • (5 * m : ℝ≥0) • (FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X)
-      ((FamImpl.productSubmodules fun α => (ζ α).toFamImpl).Y X) ≤ 0
+    show dist ((5 * m : ℝ≥0)⁻¹ • (5 * m : ℝ≥0) • (FamImpl.pi fun α => (ζ α).toFamImpl).Y X)
+      ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) ≤ 0
     rw [smul_smul, inv_mul_cancel₀ hc0, one_smul, dist_self]
   have h6Impl := actInProof_2 h5 hn
   refine actInProof h6Impl ?_

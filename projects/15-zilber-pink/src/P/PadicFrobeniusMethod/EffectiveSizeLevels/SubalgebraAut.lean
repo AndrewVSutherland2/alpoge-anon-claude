@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusLiftConnections.ComapSubmodule
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.OfForallMap
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.AnalyticAtFderivCondition
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.ExplicitInequalities
 import P.PadicFrobeniusMethod.EffectiveSizeLevels.SubringIsAdicComplete

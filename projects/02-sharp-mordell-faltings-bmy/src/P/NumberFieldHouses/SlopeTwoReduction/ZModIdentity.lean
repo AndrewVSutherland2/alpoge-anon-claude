@@ -39,7 +39,7 @@ theorem subEqSubmoduleSystem_2 (hP : NumberFieldIdealCondition) (hB : ElimInrCon
   have hθ := valueNonneg_50 hB
   obtain ⟨-, h0⟩ := hB.eq
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
-  have hByIdentity_16 := (Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F).1
+  have hByIdentity_16 := (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).1
   choose ϖ hValueNeZero_16 hϖ using fun v : HeightOneSpectrum (𝓞 F) => asIdealEqIdeal v
   have hD0 : differentIdeal ℤ (𝓞 F) ≠ ⊥ := differentIdeal_ne_bot
   have hI : idealInProof_15 F ≠ ⊥ := mul_ne_zero hD0 fun h => hD0 (le_bot_iff.1 (by
@@ -59,7 +59,7 @@ theorem subEqSubmoduleSystem_2 (hP : NumberFieldIdealCondition) (hB : ElimInrCon
     (W / finrank ℚ F) hI (by rw [hν, ← hW]; simp [map_one])
   refine ⟨z, hz0Impl, ?_, fun v hvImpl => ?_, hUnivIdentity_14⟩
   ·
-    have hcR := (Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F).2.1
+    have hcR := (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).2.1
     have realInProof_32 : 0 ≤ W / finrank ℚ F := div_nonneg hPolynomialGtAlgebraMap hd.le
     have hBBound_8 : ∀ w : InfinitePlace F, w (z : F) ≤ 3 * finrankExp F * Real.exp (W / finrank ℚ F) := fun w => by
       simpa [map_one] using lastInProof_7 w
@@ -139,7 +139,7 @@ theorem logBound_8 (hP : NumberFieldIdealCondition) (hB : ElimInrCondition x θ 
     fun v hvImpl => asIdealNeValuationIdentity v (multiplicityAsIdeal v) hAlgebraMapNeZero hValueNeZero_41 (hloc v hvImpl)
   choose! c absNormEqZeroIff hcneImpl hc1 hc2Impl using hex
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
-  have hByIdentity_16 := (Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F).1
+  have hByIdentity_16 := (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).1
   have hD0 : differentIdeal ℤ (𝓞 F) ≠ ⊥ := differentIdeal_ne_bot
   have hI : idealInProof_15 F ≠ ⊥ := mul_ne_zero hD0 fun h => hD0 (le_bot_iff.1 (by
     rw [← Ideal.zero_eq_bot, ← h]
@@ -166,7 +166,7 @@ theorem logBound_8 (hP : NumberFieldIdealCondition) (hB : ElimInrCondition x θ 
     rw [show ![a, b, a + b] f.fieldIdentity - A * ![b, a, a] f.fieldIdentity - (![a, b, a + b] f.fieldIdentity - c v * ![b, a, a] f.fieldIdentity) =
       -((A - c v) * ![b, a, a] f.fieldIdentity) by ring]
     exact Ideal.pow_le_pow_right (by have := hc2Impl v hvImpl; omega) h1
-  have hcR := (Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F).2.1
+  have hcR := (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).2.1
   have realInProof_32 : 0 ≤ W / finrank ℚ F := div_nonneg hPolynomialGtAlgebraMap hd.le
   have hBBound_8 : ∀ w : InfinitePlace F, w (A : F) ≤ 3 * finrankExp F * Real.exp (W / finrank ℚ F) := fun w => by
     simpa [map_one] using hInfMatrixDistinct w
@@ -235,7 +235,7 @@ theorem powStrictBound_28 (hP : NumberFieldIdealCondition) (hB : ElimInrConditio
   obtain ⟨-, h0⟩ := hB.eq
   obtain ⟨-, hValueNeZero_41, -, hFieldIdentity_13, -⟩ := addNeHeightOneSpectrum hB f.fieldIdentity
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
-  have hByIdentity_16 := (Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F).1
+  have hByIdentity_16 := (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).1
   obtain ⟨Q, hQEqAdd⟩ : ∃ Q, π ^ f.k * ![b, a, a] f.fieldIdentity = Q := ⟨_, rfl⟩
   have hAevalGtElim : Q ≠ 0 := hQEqAdd ▸ mul_ne_zero (pow_ne_zero _ hπ) hValueNeZero_41
   have logInProof_156 : varLocalHeight Q ≤ (7 * f.k + 1) * θ := by
@@ -287,7 +287,7 @@ theorem powStrictBound_28 (hP : NumberFieldIdealCondition) (hB : ElimInrConditio
     simp only [map_mul] at this
     rw [mul_div_assoc', eq_div_iff hQF]
     linear_combination -this
-  have hcR := (Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F).2.1
+  have hcR := (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).2.1
   have hPolynomialGtAlgebraMap : 0 ≤ W := by
     rw [← hW]
     refine add_nonneg (add_nonneg (Finset.sum_nonneg fun v _ => mul_nonneg (by positivity) (hENNRealGt v))
@@ -318,7 +318,7 @@ theorem powStrictBound_28 (hP : NumberFieldIdealCondition) (hB : ElimInrConditio
     · nlinarith
     · rw [hEF, map_mul]
       nlinarith
-  have hcR := (Arithmetic.AllDegreesForm.BinaryForms.DataImpl.finrankBoundValueNonneg F).2.1
+  have hcR := (Arithmetic.AllDegreesForm.BinaryForms.HouseEstimates.finrankBoundValueNonneg F).2.1
   have hLogIdentity_234 : Real.log (finrankExp F) = Real.log 2 + 2 * Real.log (finrank ℚ F) + cfInProof F := by
     unfold finrankExp
     rw [Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity), Real.log_exp,

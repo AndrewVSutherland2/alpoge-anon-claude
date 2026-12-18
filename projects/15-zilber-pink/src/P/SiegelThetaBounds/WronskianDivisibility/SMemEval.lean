@@ -64,7 +64,7 @@ theorem mulEqDiagonal {n k : ℕ} {a b : FlipCondition n ℤ} (p : ∀ i j, |a i
   rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← mul_assoc, pow_succ']
   exact_mod_cast Nat.mul_le_mul_right _ (Nat.le_succ _)
 
-variable (lv : PureShimura.F.CanonicalHeightsImpl) (bs : PureShimura.SubringBaseCondition) (subringInProof_8 : PureShimura.H.BaseConditionMvPolynomialCondition)
+variable (lv : PureShimura.F.MemCongruenceSubgroupIff) (bs : PureShimura.SubringBaseCondition) (subringInProof_8 : PureShimura.H.BaseConditionMvPolynomialCondition)
 include lv bs subringInProof_8
 theorem cardBound_4 (ge : SubMembershipSubgroupCondition D 3 R) (m : y ∈ D.X) {u : FlipCondition D.n ℂ} (h : ∀ δ ∈ D.subMembership 3, (∀ i j, |δ.1 i j| ≤ ((D.n * R + 1) ^ (D.n * D.n) : ℕ)) →
     (1 - D.natDegreeNeEval_2 (arithmeticAction δ y)) * u * D.natDegreeNeEval_2 (arithmeticAction δ y) = 0) : elimAddCases D u := by

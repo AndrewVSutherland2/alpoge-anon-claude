@@ -213,7 +213,7 @@ theorem filterRangeEqCoeff_2 (G : (MvPolynomial (Fin 2) R)[X]) (i j : ℕ) :
   refine Finset.sum_congr rfl fun m _ => ?_
   simp [Fin.prod_univ_two, Polynomial.coeff_C_mul_X_pow, Polynomial.algebraMap_eq]
 
-theorem MvPolynomialMonicMonicWittVectorData.szpiroConjectureEqRoot {a N i : ℕ} {G : (MvPolynomial (Fin 2) R)[X]} (hG : MvPolynomialMonicMonicWittVectorData a N G) {m : Fin 2 →₀ ℕ}
+theorem MvPolynomialMonicMonicWittVectorData.le_and_sum_eq_of_mem_support {a N i : ℕ} {G : (MvPolynomial (Fin 2) R)[X]} (hG : MvPolynomialMonicMonicWittVectorData a N G) {m : Fin 2 →₀ ℕ}
     (hm : m ∈ (G.coeff i).support) : i ≤ N ∧ m 0 + m 1 = a * (N - i) := by
   by_cases hi : i ≤ N
   · refine ⟨hi, ?_⟩
@@ -231,7 +231,7 @@ theorem MvPolynomialMonicMonicWittVectorData.polynomialNatDegreeMapLe {a N : ℕ
   simp only [filterRange] at this
   rw [this]
   refine Finset.sum_eq_zero fun m hm => if_neg fun hjm => ?_
-  obtain ⟨-, h⟩ := hG.szpiroConjectureEqRoot hm
+  obtain ⟨-, h⟩ := hG.le_and_sum_eq_of_mem_support hm
   have : a * (N - i) ≤ a * N := Nat.mul_le_mul_left _ (Nat.sub_le _ _)
   have : (a * N : ℕ) < j := by exact_mod_cast hj
   omega
@@ -263,8 +263,8 @@ theorem MvPolynomialMonicMonicWittVectorData.expInProof_120 {a N : ℕ} {G : (Mv
   have hcard : ((G.coeff i).support.filter (fun m => j = m 1)).card ≤ 1 := by
     refine Finset.card_le_one.2 fun m hm m' hm' => ?_
     rw [Finset.mem_filter] at hm hm'
-    have h1 := (hG.szpiroConjectureEqRoot hm.1).2
-    have h2 := (hG.szpiroConjectureEqRoot hm'.1).2
+    have h1 := (hG.le_and_sum_eq_of_mem_support hm.1).2
+    have h2 := (hG.le_and_sum_eq_of_mem_support hm'.1).2
     have h3 := hm.2
     have h4 := hm'.2
     ext k

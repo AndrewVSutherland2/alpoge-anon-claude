@@ -28,11 +28,11 @@ theorem powEqI {m n a b : ℕ} (h : m ≤ n) (h' : a ≤ b) : ex m ^ a ≤ ex n 
 variable {A B D n δ v : ℕ} {ν : ℕ → ℕ}
 
 theorem frameInProof_33 (h : OrderReductionHypotheses A B ν n) {a b : ℕ} (hab : a ≤ b) :
-    (4 * A * D * ν a) ^ (2 * zilberPinkHeightsIdentity B) ≤ (4 * A * D * ν b) ^ (2 * zilberPinkHeightsIdentity B) :=
+    (4 * A * D * ν a) ^ (2 * boundExponent B) ≤ (4 * A * D * ν b) ^ (2 * boundExponent B) :=
   Nat.pow_le_pow_left (Nat.mul_le_mul_left _ (h.mono hab)) _
 
-theorem aLePow_17 (h : OrderReductionHypotheses A B ν n) (hD : 1 ≤ D) (a : ℕ) : a ≤ (4 * A * D * ν a) ^ (2 * zilberPinkHeightsIdentity B) := by
-  have h1 : 2 * zilberPinkHeightsIdentity B ≠ 0 := by unfold zilberPinkHeightsIdentity; positivity
+theorem aLePow_17 (h : OrderReductionHypotheses A B ν n) (hD : 1 ≤ D) (a : ℕ) : a ≤ (4 * A * D * ν a) ^ (2 * boundExponent B) := by
+  have h1 : 2 * boundExponent B ≠ 0 := by unfold boundExponent; positivity
   have h2 : 0 < 4 * A * D := Nat.mul_pos (Nat.mul_pos (by norm_num) h.one) hD
   exact ((h.le a).trans (Nat.le_mul_of_pos_left _ h2)).trans (Nat.le_self_pow h1 _)
 

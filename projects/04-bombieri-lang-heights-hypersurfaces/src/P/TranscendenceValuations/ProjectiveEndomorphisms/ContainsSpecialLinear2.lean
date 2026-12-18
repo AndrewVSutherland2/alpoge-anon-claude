@@ -3,16 +3,16 @@ set_option autoImplicit false
 
 namespace EffectiveElimination.Q
 def mapDomainEqDegree (k x : ℕ) : ℕ := x ^ 2 ^ k
-def ContainsSpecialLinearImpl (R : ℕ) : Prop := 65536 ≤ R
+def IsLarge (R : ℕ) : Prop := 65536 ≤ R
 theorem addEqPow (k x : ℕ) : mapDomainEqDegree (k + 1) x = mapDomainEqDegree k x * mapDomainEqDegree k x := by rw [mapDomainEqDegree, mapDomainEqDegree, pow_succ, pow_mul, sq]
 theorem addIdentity_19 (a b x : ℕ) : mapDomainEqDegree a (mapDomainEqDegree b x) = mapDomainEqDegree (a + b) x := by rw [mapDomainEqDegree, mapDomainEqDegree, mapDomainEqDegree, ← pow_mul, ← pow_add, add_comm]
 theorem monotoneNatOfLeSuccAddBoundLe {a b : ℕ} (h : a ≤ b) (x : ℕ) : mapDomainEqDegree a x ≤ mapDomainEqDegree b x :=
   monotone_nat_of_le_succ (f := fun k => mapDomainEqDegree k x) (fun k => (Nat.le_mul_self _).trans_eq (addEqPow k x).symm) h
 theorem xBound (k x : ℕ) : x ≤ mapDomainEqDegree k x := Nat.le_self_pow (by positivity) x
 theorem succPowLePowRightLe (k : ℕ) {x y : ℕ} (h : x ≤ y) : mapDomainEqDegree k x ≤ mapDomainEqDegree k y := Nat.pow_le_pow_left h _
-theorem ContainsSpecialLinearImpl.mono {R R' : ℕ} (h : ContainsSpecialLinearImpl R) (h' : R ≤ R') : ContainsSpecialLinearImpl R' := le_trans h h'
-theorem ContainsSpecialLinearImpl.mapDomainEqDegree {R : ℕ} (h : ContainsSpecialLinearImpl R) (j : ℕ) : ContainsSpecialLinearImpl (mapDomainEqDegree j R) := h.mono (xBound j R)
-def Le (j R a : ℕ) : Prop := ContainsSpecialLinearImpl R → a ≤ mapDomainEqDegree j R
+theorem IsLarge.mono {R R' : ℕ} (h : IsLarge R) (h' : R ≤ R') : IsLarge R' := le_trans h h'
+theorem IsLarge.mapDomainEqDegree {R : ℕ} (h : IsLarge R) (j : ℕ) : IsLarge (mapDomainEqDegree j R) := h.mono (xBound j R)
+def Le (j R a : ℕ) : Prop := IsLarge R → a ≤ mapDomainEqDegree j R
 namespace Le
 variable {j R a b : ℕ}
 theorem subInProof_2 (h : a ≤ R) : Le j R a := fun _ => h.trans (xBound j R)
@@ -28,7 +28,7 @@ theorem pow (i : ℕ) (ha : Le j R a) (hb : b ≤ 2 ^ i) : Le (j + i) R (a ^ b) 
   ((Nat.pow_le_pow_right (le_trans (by norm_num) (hR.mapDomainEqDegree j)) hb).trans_eq ((addIdentity_19 i j R).trans (by rw [add_comm])))
 end Le
 def T (k x : ℕ) : ℕ := mapDomainEqDegree k (x + 65536)
-theorem containsSpecialLinear (k x : ℕ) : ContainsSpecialLinearImpl (T k x) := (Nat.le_add_left _ _).trans (xBound k _)
+theorem containsSpecialLinear (k x : ℕ) : IsLarge (T k x) := (Nat.le_add_left _ _).trans (xBound k _)
 theorem xBound_2 (k x : ℕ) : x ≤ T k x := (Nat.le_add_right _ _).trans (xBound k _)
 theorem unfoldContainsSpecialLinearLe {j k x y : ℕ} (h : j ≤ k) (h' : x ≤ y) : T j x ≤ T k y :=
   (monotoneNatOfLeSuccAddBoundLe h _).trans (succPowLePowRightLe _ (Nat.add_le_add_right h' _))

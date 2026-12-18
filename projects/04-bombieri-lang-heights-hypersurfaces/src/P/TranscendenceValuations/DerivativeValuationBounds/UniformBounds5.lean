@@ -49,7 +49,7 @@ theorem evalMemMul (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (unifo
   rw [mul_assoc, ← mul_pow, ← map_mul, mul_assoc, map_mul]
   exact mul_le_mul' le_rfl (pow_le_pow_left' (mul_le_of_le_one_right' hx1) m)
 
-theorem valuationBound_4 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (rel : UniformBounds.MvPolynomialCardCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) (pow : UniformBounds.NumberFieldSubfieldCondition) (uniformBounds_20 : UniformBounds.IsTranscendenceBasisOverCondition) (diag : UniformBounds.ValuationSubringElimCondition)
+theorem valuationBound_4 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (rel : UniformBounds.MvPolynomialCardCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) (pow : UniformBounds.NumberFieldSubfieldCondition) (uniformBounds_20 : UniformBounds.IsTranscendenceBasisOverCondition) (diag : UniformBounds.ValuationSubringElimCondition)
     (wp : SubmoduleCondition_47 k) (permInProof_13 : subringInProof_4 t D₀) (submoduleZMod_10 : subringInProof_4 y D) (aMemIntermediateField : NumberFieldHeightOneSpectrum Ω R) (gt : GeneralType Ω R) (g₀ : GeneralType k Ω)
     (f' : subringInProof_4 (Sum.elim (algebraMap Ω R ∘ t) y) D') {ι' : Type} [Fintype ι'] (b' : ι' → Ω) (N : ℕ) :
     ∃ M, ∃ G ≠ 0, TwoFamGenSymData D' M (fun O => (ht (algebraMap Ω R ∘ b') O ^ N)⁻¹) G := by
@@ -66,16 +66,16 @@ theorem valuationBound_4 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
   have b1Impl : algebraMap Ω R β ≠ 0 := (map_ne_zero _).2 b0Impl
   have hb : ht (algebraMap Ω R ∘ b') O ≤ O.valuation (algebraMap Ω R β) :=
     valuationBound_48 _ rfl ((logHeightBound_2 (by rintro _ ⟨i, rfl⟩; exact ⟨.inr i, rfl⟩)).trans eβ.ge)
-  refine relativeInequalityAtIff_3 (β := algebraMap Ω R β ^ N) ?_ (pow_pos (valuePos_14 _ _) _) ((pow_le_pow_left' hb N).trans_eq (map_pow _ _ _).symm)
+  refine boundedByJacobianPowIff_3 (β := algebraMap Ω R β ^ N) ?_ (pow_pos (valuePos_14 _ _) _) ((pow_le_pow_left' hb N).trans_eq (map_pow _ _ _).symm)
   rcases valuationIff k R f'.fg _ _ D' f' O comapInProof with h | ⟨v, i, hvImpl, -⟩
   · exact relativeInequalityAt_11 h (by positivity) _
   rcases uniformBounds_20 k Ω R f'.fg τ κ t v O i permInProof_13.tb hvImpl with o | ⟨u, w, i₀, hd, hd₀, hUniformBoundsResolveLeft, mapDomainEqDegree⟩
   · have hComapIdentity_4 : KillKillData Ω O := ⟨comapInProof.1, o⟩
     refine ((pderivGt rel submoduleZMod_10 f').2 O hComapIdentity_4 _ _ _).2 ?_
-    have h : ∑ J, a J • ∏ i, ψ (J i) ∈ submoduleInProof_104 D ((n + 1 + 1) * m) 1 Ω o := sum_mem fun J _ => smul_mem _ _ (show RelativeInequalityAt D O _ _ 1 by
-      simpa using relativeInequalityAtMemProd Finset.univ (m := fun _ => m) (γ := fun _ => 1) fun i _ => hψ (J i) O hComapIdentity_4)
+    have h : ∑ J, a J • ∏ i, ψ (J i) ∈ submoduleInProof_104 D ((n + 1 + 1) * m) 1 Ω o := sum_mem fun J _ => smul_mem _ _ (show BoundedByJacobianPow D O _ _ 1 by
+      simpa using boundedByJacobianPowMemProd Finset.univ (m := fun _ => m) (γ := fun _ => 1) fun i _ => hψ (J i) O hComapIdentity_4)
     rw [mul_assoc, mul_comm (_ ^ m₁), ← map_pow, ← map_pow, ← map_mul]
-    exact (RelativeInequalityAt.pow h m₁).smul (by rw [one_pow, mul_one]; exact (O.valuation_le_one_iff _).2 (o _))
+    exact (BoundedByJacobianPow.pow h m₁).smul (by rw [one_pow, mul_one]; exact (O.valuation_le_one_iff _).2 (o _))
   obtain ⟨AddSubgroupCondition, primeInProof⟩ := finrankIdentity vEqZero permInProof_13.fg hd₀.1
   obtain ⟨arithmeticInProof_3, submoduleInProof_37⟩ := finrankIdentity vEqZero submoduleZMod_10.fg mapDomainEqDegree
   have j0Impl := (matrixMvPolynomial vEqZero permInProof_13 primeInProof).1
@@ -92,11 +92,11 @@ theorem valuationBound_4 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
   have e := detEqFromCols rel permInProof_13 submoduleZMod_10 f' u w
   by_cases un : IooCarrierCondition O (algebraMap Ω R (u i₀))
   · have jjImpl := mul_ne_zero hAlgebraMapNeMapNeZero_4 j1Impl
-    refine relativeInequalityAt (uniformBounds k R f'.fg _ O _ _ hd).2.1 (e ▸ jjImpl) (elimEqMonomial O b1Impl (by simp) hAlgebraMapNeMapNeZero_4 j1Impl (e ▸ jjImpl) (h1 1 (.inr ⟨rfl, un⟩)) h2 ?_ h4 hn)
+    refine boundedByJacobianPow_of_div_pow_mem (uniformBounds k R f'.fg _ O _ _ hd).2.1 (e ▸ jjImpl) (elimEqMonomial O b1Impl (by simp) hAlgebraMapNeMapNeZero_4 j1Impl (e ▸ jjImpl) (h1 1 (.inr ⟨rfl, un⟩)) h2 ?_ h4 hn)
     rw [e, map_one, mul_one, div_self (pow_ne_zero _ jjImpl)]
     exact O.one_mem
   · obtain ⟨u', p, q, h3⟩ := hasDerivAtEqEta vEqZero uniformBounds f' hd un n
-    exact relativeInequalityAt p q (elimEqMonomial O b1Impl (hd.1.1.ne_zero (.inl i₀)) hAlgebraMapNeMapNeZero_4 j1Impl q (h1 _ (.inl rfl)) h2 (e ▸ h3) h4 hn)
+    exact boundedByJacobianPow_of_div_pow_mem p q (elimEqMonomial O b1Impl (hd.1.1.ne_zero (.inl i₀)) hAlgebraMapNeMapNeZero_4 j1Impl q (h1 _ (.inl rfl)) h2 (e ▸ h3) h4 hn)
 
 theorem ackMembership (model : UniformBounds.GeneralTypeCardCondition) (init : UniformBounds.CardAevalIdentityCondition) (permInProof_13 : subringInProof_4 t D₀) (submoduleZMod_10 : subringInProof_4 y D) (aMemIntermediateField : NumberFieldHeightOneSpectrum Ω R) (gt : GeneralType Ω R)
     (f' : subringInProof_4 (Sum.elim (algebraMap Ω R ∘ t) y) D') : ∃ (ι' : Type) (_ : Fintype ι') (b' : ι' → Ω) (e c : ℕ) (θ : R), 0 < e ∧ θ ≠ 0 ∧ range t ⊆ range b' ∧
@@ -128,7 +128,7 @@ theorem ackMembership (model : UniformBounds.GeneralTypeCardCondition) (init : U
   · rintro _ ⟨i, rfl⟩
     exact ⟨.inl i, rfl⟩
 
-theorem uniformBounds_35 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (rel : UniformBounds.MvPolynomialCardCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) (pow : UniformBounds.NumberFieldSubfieldCondition) (uniformBounds_20 : UniformBounds.IsTranscendenceBasisOverCondition)
+theorem uniformBounds_35 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (rel : UniformBounds.MvPolynomialCardCondition) (factorialBound : UniformBounds.NumberFieldFinrankCondition_2) (pow : UniformBounds.NumberFieldSubfieldCondition) (uniformBounds_20 : UniformBounds.IsTranscendenceBasisOverCondition)
     (model : UniformBounds.GeneralTypeCardCondition) (init : UniformBounds.CardAevalIdentityCondition) (diag : UniformBounds.ValuationSubringElimCondition) : UniformBounds.SubmoduleConditionGeneralType := by
   intro k _ _ wp Ω R τ κ _ _ _ _ _ _ _ _ _ _ t y D fg tb submoduleZMod_10 aMemIntermediateField gt g₀
   obtain ⟨D₀, permInProof_13⟩ := finrankIdentity vEqZero fg tb
@@ -137,8 +137,8 @@ theorem uniformBounds_35 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
   obtain ⟨M, G, EvalEvalCondition, hG⟩ := valuationBound_4 vEqZero uniformBounds valuationIff uniformBounds_2 rel factorialBound pow uniformBounds_20 diag wp permInProof_13 submoduleZMod_10 aMemIntermediateField gt g₀ f' b' (c + 1)
   refine (factorialBound k R f'.fg _ _ D' f' _ _).2 f'.tb.isAlgebraic_field (M + e) (Nat.add_pos_right _ e0) _ (mul_ne_zero EvalEvalCondition t0) fun O comapInProof => ?_
   obtain ⟨β, mem, -, eβ⟩ := valuationDistinct (Sum.elim (algebraMap Ω R ∘ t) y) O
-  refine relativeInequalityAtIff_3 ?_ (valuePos_14 _ _) eβ.ge
-  have h : ∀ a, O.valuation a ≤ ht (algebraMap Ω R ∘ b') O → ∀ f ∈ insert 1 (range y), RelativeInequalityAt D' O (M + e) (G * θ * (a * f)) 1 := fun a p f q => by
+  refine boundedByJacobianPowIff_3 ?_ (valuePos_14 _ _) eβ.ge
+  have h : ∀ a, O.valuation a ≤ ht (algebraMap Ω R ∘ b') O → ∀ f ∈ insert 1 (range y), BoundedByJacobianPow D' O (M + e) (G * θ * (a * f)) 1 := fun a p f q => by
     rw [show G * θ * (a * f) = a * (G * (θ * f)) by ring]
     refine ((hG O comapInProof).mul (hθ f q O comapInProof)).smul ((mul_le_mul' p le_rfl).trans_eq ?_)
     rw [mul_left_comm, ← pow_succ', inv_mul_cancel₀ (pow_pos (valuePos_14 _ _) _).ne']

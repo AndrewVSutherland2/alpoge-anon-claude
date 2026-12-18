@@ -14,19 +14,19 @@ namespace MvPolynomialGroupMapIdDualNumberData
 variable (T : MvPolynomialGroupMapIdDualNumberData ρ)
 
 private theorem xEqY_19 {R : Type} [CommRing R] [Algebra k R] {P : T.Pt R} {j : Fin (r + 1)}
-    {x y : Fin (r + 1) → R} (hx : T.RelativeInequalityAt P j x) (hy : T.RelativeInequalityAt P j y) : x = y := by
+    {x y : Fin (r + 1) → R} (hx : T.HasChartCoords P j x) (hy : T.HasChartCoords P j y) : x = y := by
   have h := T.hXIdentity hx hy
   rwa [(T.relativeInequalityAtIff hx).1, one_smul] at h
 
 private theorem relativeInequalityAtGt_2 {R S S' : Type} [CommRing R] [Algebra k R] [CommRing S] [Algebra k S]
     [CommRing S'] [Algebra k S'] (f : R →ₐ[k] S) (g : S →ₐ[k] S') {P : T.Pt R} {j : Fin (r + 1)}
-    {x : Fin (r + 1) → S} (h : T.RelativeInequalityAt (T.map f P) j x) : T.RelativeInequalityAt (T.map (g.comp f) P) j fun l => g (x l) := by
+    {x : Fin (r + 1) → S} (h : T.HasChartCoords (T.map f P) j x) : T.HasChartCoords (T.map (g.comp f) P) j fun l => g (x l) := by
   rw [← T.map_map]
   exact T.relativeInequalityAtIff_2 g h
 
 private def RelativeInequalityAtIsUnitCondition {R : Type} [CommRing R] [Algebra k R] (P : T.Pt R) (b : Fin (r + 1))
     (q : MvPolynomial (Fin (r + 1)) k) {S : Type} [CommRing S] [Algebra k S] (f : R →ₐ[k] S) : Prop :=
-  ∃ x, T.RelativeInequalityAt (T.map f P) b x ∧ IsUnit (aeval x q)
+  ∃ x, T.HasChartCoords (T.map f P) b x ∧ IsUnit (aeval x q)
 
 end MvPolynomialGroupMapIdDualNumberData
 
@@ -72,7 +72,7 @@ private theorem isUnitIff_21 {R S : Type} [CommRing R] [Algebra k R] [CommRing S
 theorem MvPolynomialGroupMapIdDualNumberData.relativeInequalityAtIffTop (T : MvPolynomialGroupMapIdDualNumberData ρ) {R : Type} [CommRing R] [Algebra k R]
     (P : T.Pt R) (b : Fin (r + 1)) (q : MvPolynomial (Fin (r + 1)) k) :
     ∃ I : Ideal R, ∀ (S : Type) [CommRing S] [Algebra k S] (f : R →ₐ[k] S),
-      (∃ x, T.RelativeInequalityAt (T.map f P) b x ∧ IsUnit (aeval x q)) ↔ I.map f = ⊤ := by
+      (∃ x, T.HasChartCoords (T.map f P) b x ∧ IsUnit (aeval x q)) ↔ I.map f = ⊤ := by
   obtain ⟨submoduleHb, hIntegrableGt_2⟩ := T.isOpen P b
   refine ⟨Ideal.span {a | ∀ (S : Type) [CommRing S] [Algebra k S] (f : R →ₐ[k] S), IsUnit (f a) →
     T.RelativeInequalityAtIsUnitCondition P b q f}, fun S _ _ f => ⟨?_, fun h => ?_⟩⟩
@@ -92,7 +92,7 @@ theorem MvPolynomialGroupMapIdDualNumberData.relativeInequalityAtIffTop (T : MvP
     obtain ⟨⟨r₀, d, hd⟩, hz⟩ := IsLocalization.surj (Submonoid.powers a₀) (aeval x₀ q)
     have key : ∀ (S' : Type) [CommRing S'] [Algebra k S'] (f' : R →ₐ[k] S')
         (h : Localization.Away a₀ →ₐ[k] S'), h.comp (IsScalarTower.toAlgHom k R (Localization.Away a₀)) = f' →
-        T.RelativeInequalityAt (T.map f' P) b (fun l => h (x₀ l)) ∧
+        T.HasChartCoords (T.map f' P) b (fun l => h (x₀ l)) ∧
           (IsUnit (aeval (fun l => h (x₀ l)) q) ↔ IsUnit (f' r₀)) := by
       intro S' _ _ f' h hh
       subst hh
@@ -126,7 +126,7 @@ theorem MvPolynomialGroupMapIdDualNumberData.relativeInequalityAtIffTop (T : MvP
         rw [h, top_le_iff] at hle
         exact hm.ne_top hle
       exact ha _ _ ((isUnitIff_13 (k := k) m _).2 ham)
-    obtain ⟨x, hx⟩ : ∃ x, T.RelativeInequalityAt (T.map f P) b x := by
+    obtain ⟨x, hx⟩ : ∃ x, T.HasChartCoords (T.map f P) b x := by
       refine (hIntegrableGt_2 S f).2 (by_contra fun hNeInProof => ?_)
       obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal _ hNeInProof
       haveI := hm

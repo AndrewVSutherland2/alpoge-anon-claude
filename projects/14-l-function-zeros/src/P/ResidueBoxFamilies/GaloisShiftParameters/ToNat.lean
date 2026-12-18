@@ -7,7 +7,7 @@ public import P.ResidueBoxFamilies.GaloisShiftParameters.QuantitativeLogConditio
 
 namespace ArtinLSeries.SubTranscendentalCondition
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {F : Type} [Field F] [Fintype F] [DecidableEq F]
 

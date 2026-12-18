@@ -21,7 +21,7 @@ theorem mvPowerSeriesEqFinsupp {E : Type} [Field E] [CharZero E] (D : Derivation
     Nat.sum_antidiagonal_succ, Nat.sum_antidiagonal_succ']
   simp only [Derivation.leibniz, t1, smul_eq_mul, sum_add_distrib, Nat.cast_zero, zero_mul, mul_zero, zero_add]
   exact (add_comm _ _).trans (congrArg (· + _) (sum_congr rfl fun _ _ => mul_comm _ _))
-theorem uniformMordellCountSharpEqRoot {σ E : Type} [Fintype σ] [DecidableEq σ] [Field E] (D : σ → Derivation ℤ E E) (B : Set E) (c : E)
+theorem exists_divided_derivative_mem {σ E : Type} [Fintype σ] [DecidableEq σ] [Field E] (D : σ → Derivation ℤ E E) (B : Set E) (c : E)
     (cm : ∀ i j u, D i (D j u) = D j (D i u)) (hc : ∀ i, D i c = 0)
     (h : ∀ i m, ∀ f ∈ B, ∃ b ∈ B, m.factorial * b = c ^ (2 * m) * (D i)^[m] f) {f : E} (hf : f ∈ B) (l : List σ) :
     ∃ b ∈ B, maxFactorial l * b = c ^ (2 * l.length) * l.foldr (D ·) f := by
@@ -245,7 +245,7 @@ theorem rangeEqIdeal (hsvImpl : CharZeroFiniteDimensionalCondition_6) [IsAlgClos
       have hAlgebraMapNeZero_2 : π ≠ 0 := fun z => hVNotMem (by simp [z])
       obtain ⟨A, a1, a2⟩ := ackMembership V hsvImpl hj hD ((V.mem_or_inv_mem π).resolve_right hVNotMem) hVNotMem
       have onePointSubfield : ∀ p, ι (map i₀ p) ∈ A := fun p => (a1 _).2 fun μ => coeff_map i₀ p μ ▸ v1 ((hZImpl _).2 ⟨_, rfl⟩)
-      obtain ⟨b, b1Impl, b2Impl⟩ := uniformMordellCountSharpEqRoot D (integralClosure A E) _ cm (fun i => by simp [Derivation.leibniz_pow, hD]) a2 (f := f)
+      obtain ⟨b, b1Impl, b2Impl⟩ := exists_divided_derivative_mem D (integralClosure A E) _ cm (fun i => by simp [Derivation.leibniz_pow, hD]) a2 (f := f)
         (hf.elim fun P h => ⟨P.map (((ι).comp (map i₀)).codRestrict A onePointSubfield), h.1.map _, by
           rw [Polynomial.eval₂_map, ← h.2]; congr 1; exact RingHom.ext fun a => (hj _).symm⟩) l
       have i1Impl : IsIntegral A (ι (C π) ^ (3 * (2 * l.length)) • y) := by

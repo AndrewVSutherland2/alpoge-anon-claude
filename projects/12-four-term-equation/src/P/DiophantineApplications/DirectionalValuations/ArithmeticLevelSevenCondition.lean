@@ -1,7 +1,7 @@
 import P.DiophantineApplications.DirectionalValuations.DirRatFunc
 
 namespace Arithmetic.LevelSeven
-open Arithmetic.FourTermSeventhPowers
+open Arithmetic.ValuationComplexes
 
 def SubmoduleGenCondition {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F) (w : Valuation F Γ) (δ q : F → F)
     (u : Fin 4 → F) (k : Fin 4) : Prop :=

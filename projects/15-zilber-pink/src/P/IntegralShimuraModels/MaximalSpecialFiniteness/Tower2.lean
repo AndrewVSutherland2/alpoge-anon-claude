@@ -6,18 +6,18 @@ noncomputable section
 namespace PureShimura.HeckeFrobenius.hInlGt
 open Matrix MvPowerSeries PureShimura.GradedRingModels PureShimura.IntegralExpansions
 open PureShimura.GradedRingModels.subgroupInProof hiding X ext
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ValuationPrimesFinrankCondition ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero ActValidCondition MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition Bd subfieldInProof_2 OverValuationCondition_2 SubmoduleSubmoduleValuationCondition)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero ActValidCondition MvPolynomialIsHomogeneousCondition_4 HasDerivAtCondition Bd subfieldInProof_2 OverValuationCondition_2 SubmoduleSubmoduleValuationCondition)
 open Filter Topology
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {T T' : subgroupInProof} {o : SubgroupMatRangeMatData T D} {m : T.AlgebraicNumbersMatrixIntermediate} {m' : T'.AlgebraicNumbersMatrixIntermediate} {M r p : ℕ} {Δ : Subgroup T.G} {x : T.X} {y : T'.X} {t : ℂˣ}
   {V : ValuationSubring ℂ}
 
 theorem secAdjoinIffEq (t : ℂˣ) (x : T.X) : o.pr (t • x) = o.pr x := ((o.im.2 _ _).2 ⟨t, rfl⟩).symm
-theorem towerImpl (detMatrix : MatrixMatrixCondition_3) (C : D.BaseBaseIsAlgebraicYData) (M0 : 0 < M) (M3Impl : 3 ∣ M) : ∃ (T : subgroupInProof) (o : SubgroupMatRangeMatData T D) (m : T.AlgebraicNumbersMatrixIntermediate), Is o 1 C M m :=
+theorem exists_level_model (detMatrix : MatrixMatrixCondition_3) (C : D.BaseBaseIsAlgebraicYData) (M0 : 0 < M) (M3Impl : 3 ∣ M) : ∃ (T : subgroupInProof) (o : SubgroupMatRangeMatData T D) (m : T.AlgebraicNumbersMatrixIntermediate), Is o 1 C M m :=
   have h : D.Hom D 1 := ⟨by simp, fun y hy => by simpa using hy⟩
   let ⟨T, o, h⟩ := detMatrix D 1 (fun _ => D) (fun _ => C) (fun _ => 1) (fun _ => M) one_pos fun _ =>
     ⟨⟨1, one_pos, h, 1, h, one_mul _, one_mul _, fun i j => by simp only [one_apply]; split_ifs <;> simp⟩, M0, M3Impl⟩
   ⟨T, o, h 0⟩
-theorem multiplicativeIff (lv : F.CanonicalHeightsImpl) (is : Is o 1 C M m) (g : submoduleCompletion o (EqvCenCondition D r M) Δ) : m.Γ ≤ Δ := fun a h => (g a).2 (by
+theorem multiplicativeIff (lv : F.MemCongruenceSubgroupIff) (is : Is o 1 C M m) (g : submoduleCompletion o (EqvCenCondition D r M) Δ) : m.Γ ≤ Δ := fun a h => (g a).2 (by
   have e : ∀ a ∈ m.Γ, ∃ γ ∈ D.subMembership M, o.mat a = isAlgebraicIff γ.1 := fun a h => by simpa using (is.subMembership a).1 h
   obtain ⟨γ, k, e1⟩ := e a h
   obtain ⟨γ', -, e2⟩ := e _ (inv_mem h)
@@ -80,12 +80,12 @@ theorem derivMemW (u0 : U0Impl) (G : TwoFamGenSymData m' V p) {I₁ τ} (c : Ove
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   linear_combination -this
 
-theorem detMatrixInj (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (rangeLeStar : N.NumberFieldSubmoduleCondition) (lv : F.CanonicalHeightsImpl) (tm : MBImpl.ForAllDataIsLocalRingCondition) (injSubringIdentity : SubringIsDomainCondition) : FullConditionDynamicalSetting := by
+theorem detMatrixInj (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (rangeLeStar : N.NumberFieldSubmoduleCondition) (lv : F.MemCongruenceSubgroupIff) (tm : MBImpl.ForAllDataIsLocalRingCondition) (injSubringIdentity : SubringIsDomainCondition) : FullConditionDynamicalSetting := by
   intro detMatrix submoduleFiniteDimensional subtypeEqIdeal _ u0 sub inj cardEqNatDegree cp rangeGam matrixMemSubgroup valuationCen oneLtLog derivationIdentity_6 inlLeExp adjoinIffDetMatrix pderivGt iffNeZero valuationLeFinrank ext msInProof colIdentityIntegrableGt S al D c 𝔱 M T o m factorialBoundIdentity M0 M3Impl is
   have := (pderivGt D c 𝔱 factorialBoundIdentity).2.1.to_subtype
   refine impValuationSubring (maxGtLeISup (R := fun (U : {U | ValuationPrimesFinrankCondition c 𝔱 U}) r _ => ElimSubmoduleCondition (S.C D) c o m M r U.1) fun ⟨U, rk⟩ => ?_) fun r _ _ a U k => a ⟨U, k⟩
   obtain ⟨D₁, differentiableAtInProof_34, φ, z, l⟩ := valuationLeFinrank D c 𝔱 U factorialBoundIdentity rk
-  obtain ⟨T₁, o₁, m₁, hSec⟩ := towerImpl detMatrix (S.C D₁) three_pos dvd_rfl
+  obtain ⟨T₁, o₁, m₁, hSec⟩ := exists_level_model detMatrix (S.C D₁) three_pos dvd_rfl
   obtain ⟨ρ⟩ := cardEqNatDegree _ _ l.one.1
   obtain ⟨T', m', e, L, can, lp, differentiableAtGtTop⟩ := msInProof _ _ _ _ o m M0 M3Impl is _ _ _ _ o₁ m₁ three_pos dvd_rfl hSec _ z l.natDegreeEqQ.1
   refine impValuationSubring (maxGt (inlLeExp _ _ ρ _ _ _ o₁ m₁ l.one.1 three_pos dvd_rfl hSec) (algebraicNumbersIsFractionRingGt three_pos)) fun r _ hr ⟨den, addBound⟩ x pxImpl submatrixInProof I => ?_

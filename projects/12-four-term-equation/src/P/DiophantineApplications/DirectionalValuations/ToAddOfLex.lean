@@ -2,7 +2,7 @@ import P.DiophantineApplications.DirectionalValuations.PortSrc
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 namespace baseSubalgebra
 
 section NumberFieldFinitePlaceCondition_24

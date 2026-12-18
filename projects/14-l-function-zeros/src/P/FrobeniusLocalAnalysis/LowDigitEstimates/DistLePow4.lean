@@ -15,7 +15,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
   (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
 
 theorem distLePow_2 {m q q' q'' : ℕ} [NeZero q] [NeZero q'] [NeZero q''] {a a' : MeasurableBddAboveCarrier L}
@@ -33,7 +33,7 @@ theorem distLePow_2 {m q q' q'' : ℕ} [NeZero q] [NeZero q'] [NeZero q''] {a a'
   have hx := MulNonposIffHPosTheory.depthGtSubmodule_3 R ha₀ ha' hq'' hq' hX' hY
   have hx' := MulNonposIffHPosTheory.depthGtSubmodule_3 R ha₀ ha' hq hq' hX hY
   obtain ⟨⟨⟨-, hArithmeticActionMemSubmodule⟩, -, -, hPowBound_72, hLoBound_3, -⟩, -, consValFinOne, hAlgebraMapLeT⟩ := hAddLeFoldl
-  have hinImpl : w.subalgebraInProof sc.ω := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.SubalgebraIdealCondition.subalgebraInProof_10 w consValFinOne
+  have hinImpl : w.subalgebraInProof sc.ω := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.SubalgebraIdealCondition.subalgebraInProof_10 w consValFinOne
   have hd1Impl : (1 : ℝ) ≤ Fintype.card w.D := by exact_mod_cast w.oneLeCard
   have algebraMapInProof_150 : (Fintype.card w.D : ℝ) ≤ w.algebraMapInProof := w.cardLeAlgebraMap
   have hOneLeC_2 : 1 ≤ w.algebraMapInProof := hd1Impl.trans algebraMapInProof_150

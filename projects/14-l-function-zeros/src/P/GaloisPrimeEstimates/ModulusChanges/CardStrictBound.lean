@@ -136,9 +136,9 @@ theorem PairMemDomUpperData.spanIdentity_20 {σ : Type} [Fintype σ] [DecidableE
     (P : Nat.Primes) (n : ℕ) (a : σ → ℕ → ℝ → ℝ≥0) (ha : ∀ α, MeasurableCondition n (a α))
     (E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)) (hE : IsUniformLocal fun ω α => E α ω) (s : Finset ι) (e : ι → σ)
     (he : ∀ i ∈ s, ∀ j ∈ s, e i = e j → i = j) (ha0 : ∀ α, (∀ i ∈ s, e i ≠ α) → a α = 0) :
-    boxSum s (fun i => w.coneImpl P n (a (e i)) (E (e i))) = boxSum Finset.univ fun α => w.coneImpl P n (a α) (E α) := by
+    boxSum s (fun i => w.localDigitFiltration P n (a (e i)) (E (e i))) = boxSum Finset.univ fun α => w.localDigitFiltration P n (a α) (E α) := by
   by_cases h7 : 7 ≤ (P : ℕ)
-  · simp only [PairMemDomUpperData.coneImpl, dif_pos h7]
+  · simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7]
     rw [← Core.spanIdentity_10, ← Core.spanIdentity_10]
     congr 1
     have hHyx := evalAddMonoidHomZMod hE
@@ -153,7 +153,7 @@ theorem PairMemDomUpperData.spanIdentity_20 {σ : Type} [Fintype σ] [DecidableE
     show spanRange (w.sys P h7) n (a α) (E α) = 0
     rw [ha0 α hα']
     exact ZeroFreeHalfPlane.Cone.valueEqZero_37 (w.sys P h7) (hHyx α)
-  · simp only [PairMemDomUpperData.coneImpl, dif_neg h7]
+  · simp only [PairMemDomUpperData.localDigitFiltration, dif_neg h7]
     rw [spanEqZero_6, spanEqZero_6]
 
 theorem cardStrictBound (sc : UltrafilterTendstoAtTopRepData) :

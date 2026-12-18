@@ -10,7 +10,7 @@ open AbcStatement Corollaries Arithmetic.IntegerAbcCorollaries Arithmetic.Intege
 
 namespace IocConditionCondition_2
 
-theorem szpiroConjectureEqRoot (k j : ℕ) :
+theorem sub_inv_two_mul_succ_eq (k j : ℕ) :
     (k : ℝ) - 1 - 1 / (((2 * j + 1 : ℕ) : ℝ) + 1) = (k : ℝ) - 1 - 1 / ((j : ℝ) + 1) / 2 := by
   have hj : (0 : ℝ) < (j : ℝ) + 1 := by positivity
   push_cast
@@ -32,7 +32,7 @@ theorem iocNaturalRadical : IocConditionCondition_2 := by
   set C : ℝ := (c k (2 * j + 1) : ℝ) with hC
   have hradImpl : x ≤ C * (naturalRadical P : ℝ) := by
     have := hc k hk (2 * j + 1) n hn
-    rwa [szpiroConjectureEqRoot] at this
+    rwa [sub_inv_two_mul_succ_eq] at this
   have hR0Impl : (0 : ℝ) < naturalRadical P := by exact_mod_cast naturalRadicalPos P
   have hmainImpl : ((∏ m ∈ Finset.Ioc n (n + k), primeFactorsFactorization_2 m : ℕ) : ℝ) * (naturalRadical P : ℝ) ^ 2 ≤
       (P : ℝ) ^ 2 := by exact_mod_cast iocBound_11 hB hR n k

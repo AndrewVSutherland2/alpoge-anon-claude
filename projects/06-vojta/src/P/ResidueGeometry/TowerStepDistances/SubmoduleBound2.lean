@@ -31,7 +31,7 @@ private theorem lamIdentity_22 {s : Sc} {n C₀ p : ℕ} (h : Arithmetic.ScaleRe
 variable (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀)
 include h₀
 theorem _root_.Arithmetic.ScaleRegime.arithmeticSubIff_13
-    [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s))
+    [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] : ∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense] (T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s))
     (j : ℕ), j < n → ∀ (δ : ℝ) (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → W.M.F), submoduleInProof_7 T j δ yo →
     PderivGtCondition T s j δ (s.logHeightLeFinrank_2 n C₀ (ex n j)) yo → SubmoduleZModIndepLamData T j (10 * δ + 1) (2 * s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) yo := by
   filter_upwards [Arithmetic.ScaleRegime.subIff_12 n h₀,
@@ -51,7 +51,7 @@ theorem _root_.Arithmetic.ScaleRegime.arithmeticSubIff_13
     exact_mod_cast h.powBoundInProof_144 _
 theorem _root_.Arithmetic.ScaleRegime.existsSubIffIsDense (a' : ℕ)
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] (hAddLeArithmetic_2 : 6 * a' + 9 ≤ Arithmetic.ScaleRegime.subringInProof.al) : ∃ r a : ℕ, r = 2 * a' + 2 ∧ a = 6 * a' + 8 ∧ (∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n → ∀ (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → W.M.F)
+    (T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n → ∀ (yo : (MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) → W.M.F)
     (X : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n j + 1))) (X' : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))),
     submoduleInProof_7 T j ((Arithmetic.ScaleRegime.erImpl s) a * s.lam) yo → SubmoduleZModIndepLamData T j ((Arithmetic.ScaleRegime.erImpl s) a * s.lam) (2 * s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1)) yo →
     IsUniformLocal (pairVariables X X') →
@@ -93,7 +93,7 @@ theorem _root_.Arithmetic.ScaleRegime.existsSubIffIsDense (a' : ℕ)
   exact ⟨yh, hM.mono fin, fun E hE => (hd E hE).trans fin⟩
 theorem _root_.Arithmetic.ScaleRegime.distLeLam_4 (a' : ℕ)
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] (hAddLeArithmetic_2 : 2 * a' + 3 ≤ Arithmetic.ScaleRegime.subringInProof.al) : ∃ r : ℕ, r = 2 * a' + 2 ∧ (∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (p : submoduleInProof_12 C₀ s.J) (W : ResidueGaussianGeometry p.1) [W.IsDense]
-    (T : TowerConstantsImpl W n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n → ∀ (X' : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))) (V : MixedSampleSpace → ℤ),
+    (T : DigitLevelRules W n s.lam (Arithmetic.ScaleRegime.subringMembership s)) (j : ℕ), j < n → ∀ (X' : MixedSampleSpace → ZMod (s.logHeightLeFinrank_2 n C₀ (ex n (j + 1) + 1))) (V : MixedSampleSpace → ℤ),
     IsUniformLocal X' → Indep X' V → MatrixPosCardBitsData s n C₀ V → (∀ ω, |(V ω : ℝ)| ≤ s.logHeightLeFinrank_2 n C₀ (ex n (j + 1))) →
     ∃ E₀, FilterPrimesPrimesCondition s E₀ (lieLeNorm X') ∧ ∀ E, FilterPrimesPrimesCondition s E V →
       dist (projFixedByStabilizer V ((Arithmetic.ScaleRegime.matrixZMod s) r • T.q j E₀ ⊞₂ s.lamIdentity • entropyFiltration W (mvPolynomialPolynomial_2 X' V))) (s.lamIdentity • T.G (j + 1) E) ≤ (Arithmetic.ScaleRegime.erImpl s) a' * s.lam) := by

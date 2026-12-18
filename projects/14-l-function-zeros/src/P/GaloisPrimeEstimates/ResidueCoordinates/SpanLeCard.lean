@@ -13,8 +13,8 @@ public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.ECardPiTheory
-open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ECardPiTheory
+open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 variable {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {lab : L ≃ₐ[ℚ] L} {σ : Type} [Fintype σ] [DecidableEq σ]
@@ -164,7 +164,7 @@ theorem spanLeCard_5 (w : PairMemDomUpperData L) {z : ℝ} {carrierInProof_19 : 
     simp only [Z] at h
     dsimp only
     rw [h]
-  have hLF : ∀ α, Loc (fun ω => F α (X ω α, Rx ω α)) := fun α => Loc.rootSharpMordellConjecture (hL α) (hfunImpl α)
+  have hLF : ∀ α, Loc (fun ω => F α (X ω α, Rx ω α)) := fun α => Loc.of_isDeterminedBy (hL α) (hfunImpl α)
   have hC := w.toSubmoduleMaskElimMaskData.toExt.isClosedMatrixCondition
   have hc : ∀ α, IsPolarToInvariants (s' α • entropyFiltration w.W (fun ω => F α (X ω α, Rx ω α))) ∧
       IsFixedByStabilizer (Z α) (s' α • entropyFiltration w.W (fun ω => F α (X ω α, Rx ω α))) := fun α =>
@@ -201,4 +201,4 @@ theorem spanLeCard_5 (w : PairMemDomUpperData L) {z : ℝ} {carrierInProof_19 : 
     _ = s₀ * √(2 * Fintype.card σ * z) := by
         rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (NNReal.coe_nonneg s₀)]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.ECardPiTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.ECardPiTheory

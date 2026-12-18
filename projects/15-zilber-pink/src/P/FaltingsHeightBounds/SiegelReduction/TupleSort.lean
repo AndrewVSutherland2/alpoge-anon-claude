@@ -128,7 +128,7 @@ theorem tupleSort_2 (h : MatrixPosDefCondition_7) : MatrixPosDefCondition_2 := b
       rw [detIdentity_45 hU]
       exact (hminImpl V hV).trans hVleImpl
     have hsym : ∀ i j, congr U Y j i = congr U Y i j := by
-      intro i j; rw [scalarColumnImageIdentity_7, scalarColumnImageIdentity_7, conjTransposeEqTransposeOfTrivialEq hY.1]
+      intro i j; rw [realColumnIdentity_7, realColumnIdentity_7, conjTransposeEqTransposeOfTrivialEq hY.1]
     have hnn : ∀ x : Fin g → ℝ, 0 ≤ x ⬝ᵥ congr U Y *ᵥ x := by
       intro x
       have hcast : congr U Y = (U.map ((↑) : ℤ → ℝ))ᴴ * Y * U.map ((↑) : ℤ → ℝ) := by

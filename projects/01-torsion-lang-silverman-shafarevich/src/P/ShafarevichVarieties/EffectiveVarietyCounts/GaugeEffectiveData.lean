@@ -34,8 +34,8 @@ structure ConductorGenConditionEffectiveData : Prop extends RingsProductRootAdap
   effectiveInProof_8 : GenValuationSubringCondition
   traceDual : SmoothHypersurfaces.NumberFieldIsIntegralCondition
   hull : SmoothHypersurfaces.PlaceSubmoduleCondition
-  level : UniformPoints.GeneralPositionImpl.BoundedDegreeImpl
-  maps : UniformPoints.GeneralPositionImpl.IdealMvPolynomialBaseDenData
+  level : UniformPoints.PointBoundStatements.PluricanonicalBirational
+  maps : UniformPoints.PointBoundStatements.IdealMvPolynomialBaseDenData
 
 structure EffectiveData : Prop extends LogPairUnpairMoreSearchData where
   effectiveInProof_4 : MvPolynomialCoeffCondition

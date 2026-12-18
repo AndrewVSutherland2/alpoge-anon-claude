@@ -14,8 +14,8 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 
-theorem gamLeSubalgebra : ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ x₀ : ℝ, ∀ (gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c : ℕ) (B : ℝ)
-    (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem gamLeSubalgebra : ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ x₀ : ℝ, ∀ (gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c : ℕ) (B : ℝ)
+    (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ p : R.supp,
       (R.L' p).intermediateFieldAlgebraicClosure * (R.L' p).g.η + (⌈subalgebraInProof.x ^ (a + 3)⌉₊ : ℝ) * ((R.L' p).localResolutionData_2 + 2 * (R.L' p).g.η) ≤
         8 * subalgebraInProof.x ^ (-27 : ℝ) := by
@@ -34,7 +34,7 @@ theorem gamLeSubalgebra : ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ x₀ : �
     exact (le_abs_self _).trans hx
   obtain ⟨x₀, hx₀⟩ := Filter.eventually_atTop.mp logHeightLeFinrank
   refine ⟨x₀, ?_⟩
-  intro gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c B subalgebraInProof R hx
+  intro gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c B subalgebraInProof R hx
   obtain ⟨hxe, hxl⟩ := hx₀ _ hx
   have hx3 : 3 ≤ subalgebraInProof.x := by linarith [Real.add_one_le_exp (2 : ℝ)]
   have hx1 : 1 ≤ subalgebraInProof.x := by linarith
@@ -177,8 +177,8 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 set_option maxHeartbeats 800000 in
 theorem subalgebraBound :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ p ∈ R.suppInProof_2,
       (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) * ((R.r' : ℝ) * subalgebraInProof.sc.n * subalgebraInProof.a₀ *
           (2 * ((R.L' p).N₁ * (R.L' p).g.η) * Real.log subalgebraInProof.x + (⌈subalgebraInProof.x ^ (a + 3)⌉₊ : ℝ) * (R.L' p).localResolutionData_2 +
@@ -186,7 +186,7 @@ theorem subalgebraBound :
         subalgebraInProof.I * subalgebraInProof.a₀ * subalgebraInProof.x ^ (-8 : ℝ) / (4 * (Fintype.card R.cardCharZero : ℝ)) := by
   intro β₀ A a K₀ Q cH
   obtain ⟨x₁, hx₁⟩ := IsLittleOConstIdAtTopIPosTheory_3.gamLeSubalgebra (L := L) β₀ A a K₀ Q cH
-  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 primitiveElementConstantImpl c B => ?_⟩
+  refine ⟨0, fun gamPrimitiveElementConstant_8 _ gam_2 argumentInProof_152 c B => ?_⟩
   have hlo : (fun x : ℝ => 3 * |(a + 12) * (cH : ℝ) + 10 * (a + 8)| * Real.log x + 3 * Real.log 2)
       =o[Filter.atTop] id :=
     (Real.isLittleO_log_id_atTop.const_mul_left _).add (Asymptotics.isLittleO_const_id_atTop _)
@@ -202,7 +202,7 @@ theorem subalgebraBound :
   refine ⟨max x₁ x₂, ?_⟩
   intro subalgebraInProof R hx p hp
   obtain ⟨hxe, hSubalgebraEqLeTrans, hxl⟩ := hx₂ _ (le_trans (le_max_right _ _) hx)
-  have hb := hx₁ gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl c B subalgebraInProof R (le_trans (le_max_left _ _) hx) p
+  have hb := hx₁ gam_2 gamPrimitiveElementConstant_8 argumentInProof_152 c B subalgebraInProof R (le_trans (le_max_left _ _) hx) p
   have hx3 : 3 ≤ subalgebraInProof.x := by linarith [Real.add_one_le_exp (2 : ℝ)]
   have hx1 : 1 ≤ subalgebraInProof.x := by linarith
   have hxpos : 0 < subalgebraInProof.x := by linarith
@@ -270,11 +270,11 @@ theorem subalgebraBound :
     rw [e]
     linarith
   have coefficientNormInProof : (1 : ℝ) ≤ subalgebraInProof.sc.T := by linarith [subalgebraInProof.sc.tEqLeSelfPowLe]
-  have hh1Impl : 1 ≤ subalgebraInProof.h := le_trans (one_le_pow₀ coefficientNormInProof) subalgebraInProof.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : 1 ≤ subalgebraInProof.h := le_trans (one_le_pow₀ coefficientNormInProof) subalgebraInProof.scales.hPowLeH
   have hA0Impl : 0 ≤ subalgebraInProof.a₀ := by unfold QuantitativeNeZeroStartScData.a₀; positivity
   have hr : (R.r' : ℝ) ≤ 2 * subalgebraInProof.x ^ 2 := by
     have hhT : 1 ≤ subalgebraInProof.h * subalgebraInProof.sc.T := one_le_mul_of_one_le_of_one_le hh1Impl coefficientNormInProof
-    have hOneLeLo : 1 ≤ subalgebraInProof.sc.lo := le_trans (one_le_pow₀ hhT) subalgebraInProof.isDedekindDomainNeIsIntegral.mulBoundInProof_2
+    have hOneLeLo : 1 ≤ subalgebraInProof.sc.lo := le_trans (one_le_pow₀ hhT) subalgebraInProof.scales.mulBoundInProof_2
     have hq0Impl : (1 : ℝ) ≤ (R.q₀ : ℝ) := by exact_mod_cast R.primeInProof_2.one_lt.le
     have hPowEqOneLePow_5 : (5 : ℝ) ≤ Q := by exact_mod_cast R.hQBound_2
     have hPowEqRpowPosOfPos_3 : (Q : ℝ) ^ R.r' ≤ subalgebraInProof.q := by
@@ -293,7 +293,7 @@ theorem subalgebraBound :
     have h4 : (R.r' : ℝ) ≤ R.r' * Real.log Q := le_mul_of_one_le_right (Nat.cast_nonneg _) hLogLePow_12
     linarith [subalgebraInProof.logBound_14]
   have hn : (subalgebraInProof.sc.n : ℝ) ≤ 2 * subalgebraInProof.x := by
-    rw [subalgebraInProof.isDedekindDomainNeIsIntegral.n_eq]
+    rw [subalgebraInProof.scales.n_eq]
     have := Nat.ceil_lt_add_one hxpos.le
     linarith
   have hcard : Fintype.card R.cardCharZero = subalgebraInProof.N + subalgebraInProof.I * R.evalIdentity_12 := by

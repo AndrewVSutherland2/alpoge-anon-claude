@@ -17,7 +17,7 @@ theorem sLePow_3 {G : ℕ → ℕ} (h : ValuationCondition G) (b : ℕ) : G b �
 
 theorem valuationCondition_88 {G : ℕ → ℕ} (h : ValuationCondition G) : ValuationCondition G^[99] := ⟨h.1.iterate 99, fun b => (h.2 b).trans (sLePow_3 h b)⟩
 
-theorem explicitInequalities_4 {E G : ℕ → ℕ} (h : PointsImpl.MvPolynomialCardCondition_8 E) (le : ∀ g, E g ≤ G g) : ExplicitInequalitiesImpl.MvPolynomialCardCondition_26 G :=
+theorem explicitInequalities_4 {E G : ℕ → ℕ} (h : ExplicitTowerBounds.MvPolynomialCardCondition_8 E) (le : ∀ g, E g ≤ G g) : ExplicitInequalitiesImpl.MvPolynomialCardCondition_26 G :=
   fun g σ ν κ _ _ _ _ _ ρ p q h1 h2 h3 F _ _ x v u v' h4 h5 h6Impl =>
     have k : g ≤ 2 ^ 2 ^ g := Nat.lt_two_pow_self.le.trans Nat.lt_two_pow_self.le
     (h g σ ν κ ρ p q h1 (fun i => ⟨(h2 i).1.trans k, (h2 i).2.trans (Nat.pow_le_pow_right two_pos k)⟩) h3 F x v u v'
@@ -26,7 +26,7 @@ theorem explicitInequalities_4 {E G : ℕ → ℕ} (h : PointsImpl.MvPolynomialC
       fun e a b ha hb => (e a b ha hb).trans (add_le_add le_rfl
         (mul_le_mul_of_nonneg_left ((valueNonnegUnfold_2 F).2.1 _ _ (le g)) (Nat.cast_nonneg _)))
 
-theorem valuationInProof_8 {E G : ℕ → ℕ} (h : PointsImpl.MvPolynomialCardCondition_8 E) (hG : ValuationCondition G) (le : ∀ g, E g ≤ G g) :
+theorem valuationInProof_8 {E G : ℕ → ℕ} (h : ExplicitTowerBounds.MvPolynomialCardCondition_8 E) (hG : ValuationCondition G) (le : ∀ g, E g ≤ G g) :
     ExplicitInequalitiesImpl.MvPolynomialCardCondition_3 ((G^[99] : ℕ → ℕ)^[99] : ℕ → ℕ)^[99] :=
   ExplicitInequalitiesImpl.systemHomogeneous valueNonnegUnfold_2 _ _ ⟨valuationCondition_88 (valuationCondition_88 hG), fun _ => le_rfl⟩
     (ExplicitInequalitiesImpl.eulerQuot valueNonnegUnfold_2 valuationInProof.hzeroSingle _ _ ⟨valuationCondition_88 hG, fun _ => le_rfl⟩
@@ -48,7 +48,7 @@ theorem valuationConditionAck_2 : ValuationCondition algebraMapIdentity :=
     fun _ => Nat.le_add_left _ _⟩
 
 theorem explicitInequalitiesSize : ExplicitInequalitiesImpl.MvPolynomialCardCondition_3 size :=
-  valuationInProof_8 (PointsImpl.hcardHv valueNonnegUnfold _ PointsImpl.towerCondition) valuationConditionAck_2 fun _ => Nat.le_add_right _ _
+  valuationInProof_8 (ExplicitTowerBounds.hcardHv valueNonnegUnfold _ ExplicitTowerBounds.towerCondition) valuationConditionAck_2 fun _ => Nat.le_add_right _ _
 
 theorem finrankBound_8 (B : ℕ) (F : Type) [Field F] [NumberField F] : finrank ℚ F * sizeMvPolynomial B F ≤
     ((B * finrank ℚ F ^ (B + 1) : ℕ) : ℝ) * (1 + Real.log |(discr F : ℝ)|) := by

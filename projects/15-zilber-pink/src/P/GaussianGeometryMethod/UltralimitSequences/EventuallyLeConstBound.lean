@@ -1,5 +1,5 @@
 module
-public import P.GaussianGeometryMethod.UltralimitSequences.TowerConstants
+public import P.GaussianGeometryMethod.UltralimitSequences.StepShiftsMem
 public import P.GaussianGeometryMethod.UltralimitSequences.IsCMCondition
 import P.GaussianGeometryMethod.UltralimitSequences.SqrtBound
 

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 noncomputable section
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.SqrtZeroInvLeCommTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.SqrtZeroInvLeCommTheory
 
 set_option maxHeartbeats 800000 in
 theorem bindLePow {realInProof T β matrixInProof_19 k ε t lo bindInProof ny hLamEqLamSubmodule hNormIdentity_5 Or : ℝ} (hT : 100 ≤ realInProof) (hTe : T = realInProof ^ 30)
@@ -185,4 +185,4 @@ theorem bindLePow {realInProof T β matrixInProof_19 k ε t lo bindInProof ny hL
   have := mul_le_mul_of_nonneg_left hfin hε0.le
   linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.SqrtZeroInvLeCommTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.SqrtZeroInvLeCommTheory

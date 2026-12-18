@@ -11,7 +11,7 @@ variable {F G : Sc} {R n m : ℕ} {D H : Dt}
 
 theorem valuationStrictBound {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) (M : Matrix (Fin n) (Fin m) A) (x) : f ∘ (M *ᵥ x) = M.map f *ᵥ (f ∘ x) :=
   funext (f.map_mulVec M x)
-theorem submoduleEqM (li : CardCondition_2 F) (b : ContainsSpecialLinearImpl R) (l : m ≤ R) {M : Matrix (Fin n) (Fin m) ℚ} (i : Function.Injective M.mulVec) (s : subringInProof_5 R M) {x}
+theorem submoduleEqM (li : CardCondition_2 F) (b : IsLarge R) (l : m ≤ R) {M : Matrix (Fin n) (Fin m) ℚ} (i : Function.Injective M.mulVec) (s : subringInProof_5 R M) {x}
     (t : submoduleInProof_32 R (M *ᵥ x)) : submoduleInProof_32 (F R) x := by
   obtain ⟨y, e, q⟩ := (li R _ _ _ _ ⊥ b ((Fintype.card_fin m).trans_le l) (s.map (Rat.castHom ℂ))
     fun j => algebraMapIff_2 (Rat.castHom ℂ) (t j)).2 x (valuationStrictBound (Rat.castHom ℂ) M x).symm

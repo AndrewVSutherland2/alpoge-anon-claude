@@ -10,7 +10,7 @@ open W (PowLePowRightOneLeTwoCondition)
 
 def Tn (s : submoduleInProof_7) (Λ : ChevalleyGroups.LtImpl s.l) (a : MatrixMvPolynomialCondition s.s.N ℂ) : Prop := ∀ Z, SubmoduleCondition s.H s.μ Λ Z → ∀ i, s.H.wt i ⬝ᵥ s.μ = -1 →
   (ex s.H (-Z) *ᵥ a) i ≠ 0 → s.H.wt i ∈ Λ
-def GeneralPositionSubalgebraCondition : Prop := LieRingLieAlgebraCondition fun D s E y => ∀ U t, GeneralPositionImpl D U t y → ∃ q ∈ ChevalleyGroups.G s.H ⊤ ⊤, AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ q ∧ ∃ Λ, GeneralPositionMatrixCondition_2 s U t y Λ (q * E)
+def GeneralPositionSubalgebraCondition : Prop := LieRingLieAlgebraCondition fun D s E y => ∀ U t, CentralInSubalgebraContainingCentralizer D U t y → ∃ q ∈ ChevalleyGroups.G s.H ⊤ ⊤, AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ q ∧ ∃ Λ, GeneralPositionMatrixCondition_2 s U t y Λ (q * E)
 def FrameSubmoduleCondition_2 : Prop := ∀ (D : Dt) s U t y Λ (E : frameInProof s D), GeneralPositionMatrixCondition_2 s U t y Λ E → ∀ a, a ∈ continuousLinearMapProj_3 s Λ ↔
   ad s.H.L ℂ (E *ᵥ fun i => (t i : ℂ)) *ᵥ a = 0 ∧ Tn s Λ a
 def SubmoduleLieCondition : Prop := ∀ (s : submoduleInProof_7) Λ q (T : Set (MatrixMvPolynomialCondition s.s.N ℂ)), Lie.IsUnitCondition s.H.L q → (∀ Z ∈ T, SubmoduleCondition s.H s.μ Λ Z ∧ ∃ Z', SubmoduleCondition s.H s.μ Λ Z' ∧
@@ -32,7 +32,7 @@ def CardConditionSubmonoidEndCondition_2 : Prop := SubgroupTopCondition_2 fun {_
   ∀ (ev : MvPowerSeries (Fin e.s.m) e.w.V →ₐ[e.w.V] e.w.V) Q y E,
     ElimInrCondition_2 P h (∑ k, ((p : ℂ) * (ev (.X k)).1) • Pi.single (e.s.low k).1 1) Q → subsemiringMvPolynomial 3 1 Q y E →
       C.θ 3 y i ≠ 0 ∧ ∀ a, SiegelModularVarieties.F.totalDegreeEqAeval (C.θ 3) i y a = (ev (G a)).1
-def FCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => ∀ U t Λ (P : Pt e) b γ η j, GeneralPositionImpl D U t P.y → MvPolynomialTotalDegreeCondition_22 U t Λ P → BsImpl P b γ → PpImpl P γ η j →
+def FCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => ∀ U t Λ (P : Pt e) b γ η j, CentralInSubalgebraContainingCentralizer D U t P.y → MvPolynomialTotalDegreeCondition_22 U t Λ P → BsImpl P b γ → PpImpl P γ η j →
   η *ᵥ isAdicCompleteIdeal_2 p (zeroLocusGt t) = isAdicCompleteIdeal_2 p (zeroLocusGt t) → (∀ a ∈ U, η *ᵥ isAdicCompleteIdeal_2 p a ∈ Submodule.span (expAevalIdentity p) (isAdicCompleteIdeal_2 p '' (U : Set (MatrixMvPolynomialCondition D.n ℚ)))) →
   ∃ n : ℕ, 0 < n ∧ ∀ a, e.C j ^ n *ᵥ a ∈ continuousLinearMapProj_3 e.tosubmoduleInProof_7 Λ → Tn e.tosubmoduleInProof_7 Λ a
 def FConditionSubalgebraCondition : Prop := AddSubgroupMatrixCondition → MvPolynomialAnalyticOnNhdCondition → SubringFinrankIdentityCondition → ValuationConditionInlCondition → MatrixLieCondition_2 → FrameSubmoduleSubmoduleCondition → MvPolynomialTotalDegreeCondition_11 → LocMvPowerSeriesCondition → MatrixPosDefCondition_3 → ElimIsHomogeneousCondition → CardConditionSubmonoidEndCondition_2 → NontriviallyNormedFieldComplete → SubmoduleLieCondition → FCondition
@@ -48,7 +48,7 @@ def SubmoduleMatrixCondition_9 : Prop := ∀ (D : Dt) (C : D.BaseBaseIsAlgebraic
   3 ∣ M → g.subringInProof_3 x y E → (∀ r, σ (x r) = x r) → σ (C.ζ 3) = C.ζ 3 → C.SrcTgtCoreConditionToRData σ y y u → AdelicGaloisAction.submoduleResidueField D M S →
   addSubgroupInProof s E Z w → addSubgroupInProof s E (σ ∘ Z) w' →
   (∀ᶠ z in 𝓝 (0 : ℂ), w z ∈ S) → ∀ᶠ z in 𝓝 (0 : ℂ), w' z ∈ SiegelModularVarieties.F.evalDistinct (C.CoreConditionGeneralPosition σ u M) S
-def SubgroupTopCondition_5 (S : EvenAevalIdentityValuationData) : Prop := ∀ D (g : subgroupInProof_12 D (S.C D)), Top.CastAddCondition D → ∀ a ∈ g.𝒢, ∀ x y E U t (σ : ℂ ≃+* ℂ), a.subringInProof_3 x y E → GeneralPositionImpl D U t y →
+def SubgroupTopCondition_5 (S : EvenAevalIdentityValuationData) : Prop := ∀ D (g : subgroupInProof_12 D (S.C D)), Top.CastAddCondition D → ∀ a ∈ g.𝒢, ∀ x y E U t (σ : ℂ ≃+* ℂ), a.subringInProof_3 x y E → CentralInSubalgebraContainingCentralizer D U t y →
   (∀ r, σ (x r) = x r) → ∀ z ∈ E.mulVec '' subInProof_11 D U t y, σ ∘ z ∈ E.mulVec '' subInProof_11 D U t y
 def MatrixConditionSubringCondition : Prop := ∀ d J : ℕ, ∃ c : ℕ, ∀ (X : ℝ) (τ : Fin d → ℂ) (φ : MvPowerSeries (Fin d) ℂ) (P : MvPolynomial (Option (Fin d)) ℂ),
   2 ≤ X → P ≠ 0 → (P.totalDegree : ℝ) ≤ X → (∀ μ, PowLePowRightOneLeTwoCondition X (P.coeff μ)) → (∀ i, TrdegGeneralTypeCondition X (τ i)) →
@@ -81,7 +81,7 @@ def SubmoduleMvPowerSeriesCondition : Prop := ∀ s : submoduleInProof_7, (∀ a
     (∃ L : FlipCondition s.s.N ℂ, (∀ i j, TrdegGeneralTypeCondition (X ^ c) (L i j)) ∧ ∀ a, Tn s Λ (q *ᵥ a) ↔ L *ᵥ a = 0) ∧
       (Λ = ⊤ → (∀ i (ν : _ →₀ ℕ), ν.degree ≤ 3 → TrdegGeneralTypeCondition X ((Z i).coeff ν)) → ∀ i j, TrdegGeneralTypeCondition (X ^ c) (q i j))
 def ContainsSpecialLinearCardCondition_5 (S : EvenAevalIdentityValuationData) : Prop := ∀ D (g : subgroupInProof_12 D (S.C D)), Top.CastAddCondition D → InvariantKernel.PlaceValuationIdentityCondition D → ∃ c : ℕ, ∀ a ∈ g.𝒢, ∀ x y E k η U t (B : ℕ), a.subringInProof_3 x y E →
-  (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η → GeneralPositionImpl D U t y → D.MatrixSubmoduleCondition U B → (∀ i, |t i| ≤ B) → ∃ L : Fin 2 → FlipCondition g.s.N ℂ,
+  (S.C D).subalgebraInProof k y → (S.C D).DerivationMvPolynomialCondition k y η → CentralInSubalgebraContainingCentralizer D U t y → D.MatrixSubmoduleCondition U B → (∀ i, |t i| ≤ B) → ∃ L : Fin 2 → FlipCondition g.s.N ℂ,
     (∀ l i j, TrdegGeneralTypeCondition ((Module.finrank ℚ k + η + B + 2) ^ c) (L l i j)) ∧ ∀ z, z ∈ E.mulVec '' subInProof_11 D U t y ↔ ∀ l, L l *ᵥ z = 0
 def MvPolynomialFiniteDimensional : Prop := ∀ S, SpecialClosureComplexity.PlaceGenusCondition S → SpecialClosureComplexity.subalgebraInProof_28 → IntermediateFieldPrimesCondition → MatrixLieCondition_2 → FrameSubmoduleSubmoduleCondition → GeneralPositionSubalgebraCondition → FrameSubmoduleCondition_2 → MatrixConditionSubringCondition → SubmoduleMatrixCondition_7 → MvPowerSeriesDegreeCondition → SubmoduleMvPowerSeriesCondition → ContainsSpecialLinearCardCondition_5 S
 def NumberFieldCardCondition_11 : Prop := ∀ (κ κ' : Type) [Fintype κ] [Fintype κ'] (𝓡 : Set (MvPolynomial (κ ⊕ κ') ℚ)), ∃ c : ℕ, ∀ (x : κ → ℂ) (k : H.snocLast) (X : ℝ),
@@ -98,7 +98,7 @@ def FiniteDimensionalNumberField_2 : Prop := ∀ n : ℕ, ∃ c : ℕ, ∀ (k : 
     (∀ q : ℕ, q.Prime → (q : ℤ) ∣ NumberField.discr (IntermediateField.adjoin ℚ (Set.range b)) → q ∣ r) ∧
     ∀ p (v : MatrixSubmoduleArithmeticAction p), ¬ p ∣ r → (∀ i, v.ν (b i) ≤ 1) ∧ ((∀ i, v.σ (b i) = b i) →
       ∀ a ∈ IntermediateField.adjoin ℚ (Set.range b), ∀ ε : ℝ, 0 < ε → ∃ q : ℚ, v.ν (a - q) < ε)
-def TopSubalgebraCondition : Prop := ∀ S, Top.IdealMvPolynomialCondition_3 → ChevalleyGroups.MvPolynomialCardCondition → SubringCountableCondition → MatrixLiftCondition_2 → MvPolynomialSubringCondition_2 → PadicFrobenius.SubmoduleIsHomogeneousCondition → SubringFinrankIdentityCondition → RelativeInequalityAtSubringCondition → ColIdentityCardCondition → GeneralPositionSubalgebraCondition → SubgroupTopCondition_5 S → ContainsSpecialLinearCardCondition_5 S → NumberFieldValuationSubringCondition → FiniteDimensionalNumberField_2 → SubgroupCondition_2 S
+def TopSubalgebraCondition : Prop := ∀ S, Top.IdealMvPolynomialCondition_3 → ChevalleyGroups.MvPolynomialCardCondition → SubringCountableCondition → MatrixLiftCondition_2 → MvPolynomialSubringCondition_2 → PadicFrobenius.SubmoduleIsHomogeneousCondition → SubringFinrankIdentityCondition → PresentedInChartSubringCondition → ColIdentityCardCondition → GeneralPositionSubalgebraCondition → SubgroupTopCondition_5 S → ContainsSpecialLinearCardCondition_5 S → NumberFieldValuationSubringCondition → FiniteDimensionalNumberField_2 → SubgroupCondition_2 S
 def YUConditionCondition_4 : Prop := ∀ S, InvariantKernel.EtaleCoordinatesCondition S → H.PtsTailGtCondition → YUCondition → ColIdentityCardCondition → MvPolynomialTotalDegreeCondition_11 → AffineHeightSubfieldCondition S
 
 end PureShimura.PowerSeriesExpansions

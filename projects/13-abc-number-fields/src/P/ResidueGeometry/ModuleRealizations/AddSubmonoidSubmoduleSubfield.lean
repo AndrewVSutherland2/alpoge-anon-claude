@@ -242,29 +242,29 @@ namespace PrimeNeZeroCondition_30
 variable {p m : ℕ} [Fact p.Prime]
 
 open Classical in
-def rootSharpMordellConjecture_3 {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (L : VectorModPow p m → MatrixZModCondition M) (D : ℕ) : VectorModPow p m → List (VectorModPow p m × PrimeFieldClosure p) →
+def torPathProd {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (L : VectorModPow p m → MatrixZModCondition M) (D : ℕ) : VectorModPow p m → List (VectorModPow p m × PrimeFieldClosure p) →
     (mvPolynomialMatrix M)ˣ
   | _, [] => 1
-  | v, l :: u => if h : l.2 = 0 then rootSharpMordellConjecture_3 L D v u else
-      ((L v).tor p D (Units.mk0 _ h))⁻¹ * (L (v + l.1)).tor p D (Units.mk0 _ h) * rootSharpMordellConjecture_3 L D
+  | v, l :: u => if h : l.2 = 0 then torPathProd L D v u else
+      ((L v).tor p D (Units.mk0 _ h))⁻¹ * (L (v + l.1)).tor p D (Units.mk0 _ h) * torPathProd L D
           (v + l.1) u
 
 variable {Ω : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {κ : ℝ} (X : SubfieldActSubgroupZModModulesData m Ω κ)
 
 theorem indicatorIdentity_9 (D : ℕ) (v : VectorModPow p m) (u : List (VectorModPow p m × PrimeFieldClosure p)) : X.maxLeRange D v u =
-    rootSharpMordellConjecture_3 X.mvPolynomialInProof_3 D v u := by
+    torPathProd X.mvPolynomialInProof_3 D v u := by
   induction u generalizing v with
   | nil => rfl
-  | cons l u ih => simp only [SubfieldActSubgroupZModModulesData.maxLeRange, rootSharpMordellConjecture_3, ih]
+  | cons l u ih => simp only [SubfieldActSubgroupZModModulesData.maxLeRange, torPathProd, ih]
 
 theorem unitsIdentity_7 {M M' : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {Φ : M.toSubmoduleSystem.Hom M'.toSubmoduleSystem} (hΦ : FiniteMassSubmoduleSystem.SubAppCondition Φ)
     (L : VectorModPow p m → MatrixZModCondition M)
     (D : ℕ) (v : VectorModPow p m) (u : List (VectorModPow p m × PrimeFieldClosure p)) :
-    Units.map (appIdentitySub Φ).toMonoidHom (rootSharpMordellConjecture_3 L D v u) = rootSharpMordellConjecture_3 (fun w => MatrixZModCondition.map hΦ (L w)) D v u := by
+    Units.map (appIdentitySub Φ).toMonoidHom (torPathProd L D v u) = torPathProd (fun w => MatrixZModCondition.map hΦ (L w)) D v u := by
   induction u generalizing v with
   | nil => exact map_one _
   | cons l u ih =>
-    simp only [rootSharpMordellConjecture_3]
+    simp only [torPathProd]
     split_ifs
     · exact ih v
     · rw [map_mul, map_mul, map_inv, MatrixZModCondition.unitsEqTor, MatrixZModCondition.unitsEqTor, ih]
@@ -272,14 +272,14 @@ theorem unitsIdentity_7 {M M' : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure
 theorem nilConsMem {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} (L L' : VectorModPow p m → MatrixZModCondition M) (g : stableGLModPow p m)
     (P : AddSubmonoid (VectorModPow p m))
     (hL : ∀ w ∈ P, L w = L' (g.1 w)) (D : ℕ) (u : List (VectorModPow p m × PrimeFieldClosure p)) (hu : ∀ l ∈ u, l.1 ∈ P) :
-    ∀ v ∈ P, rootSharpMordellConjecture_3 L D v u = rootSharpMordellConjecture_3 L' D (g.1 v) (u.map fun l => (g.1 l.1, l.2)) := by
+    ∀ v ∈ P, torPathProd L D v u = torPathProd L' D (g.1 v) (u.map fun l => (g.1 l.1, l.2)) := by
   induction u with
   | nil => intro v _; rfl
   | cons l u ih =>
     intro v hvImpl
     have ih := ih fun l hl => hu l (List.mem_cons_of_mem _ hl)
     have hl := add_mem hvImpl (hu l List.mem_cons_self)
-    simp only [List.map_cons, rootSharpMordellConjecture_3]
+    simp only [List.map_cons, torPathProd]
     split_ifs
     · exact ih v hvImpl
     · rw [hL v hvImpl, hL _ hl, ih _ hl, map_add]
@@ -304,7 +304,7 @@ theorem mvPolynomialIdentity_48 (D : ℕ) (u : List (VectorModPow p m × PrimeFi
 
 theorem isHomogeneousEqMvPolynomial {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {Φ : Ω.toSubmoduleSystem.Hom M.toSubmoduleSystem} (hΦ : FiniteMassSubmoduleSystem.SubAppCondition Φ) (D : ℕ)
     (u : List (VectorModPow p m × PrimeFieldClosure p)) :
-    isHomogeneousInProof hΦ (X.finrankEqSubmodule D u) = subgroupSub (rootSharpMordellConjecture_3 (fun w => MatrixZModCondition.map hΦ (X.mvPolynomialInProof_3 w)) D 0 u) •
+    isHomogeneousInProof hΦ (X.finrankEqSubmodule D u) = subgroupSub (torPathProd (fun w => MatrixZModCondition.map hΦ (X.mvPolynomialInProof_3 w)) D 0 u) •
         (MatrixZModCondition.map hΦ (X.mvPolynomialInProof_3 (supportLeUniv u))).up := by
   rw [mvPolynomialIdentity_48, isHomogeneousEqSubgroupSub, indicatorIdentity_9, unitsIdentity_7]
   rfl

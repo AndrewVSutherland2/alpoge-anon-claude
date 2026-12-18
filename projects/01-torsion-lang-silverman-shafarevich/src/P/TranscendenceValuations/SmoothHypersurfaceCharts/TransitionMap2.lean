@@ -43,7 +43,7 @@ theorem transitionMapInProof.trdegEqCardinal {F k : Type} [Field F] [Field k] [A
   have := Fintype.ofFinite s
   exact ⟨_, _, hs.comp_equiv (Fintype.equivFin s).symm⟩
 
-theorem countInProof_12 : SmoothHypersurfacesProjectiveData → NumberFieldFinProdFinEquivCondition → MvPolynomialIsHomogeneousCondition_10 → MatrixUnivCondition_2 → ExpSymSubmoduleValuationSubringData → CountImpl → FlatIntermediateFieldCondition → SubringMatrixCondition_2 → IsAlgebraicAdjoinCondition_2 → NormedAddCommGroupInnerProduct →
+theorem countInProof_12 : SmoothHypersurfacesProjectiveData → NumberFieldFinProdFinEquivCondition → MvPolynomialIsHomogeneousCondition_10 → MatrixUnivCondition_2 → ExpSymSubmoduleValuationSubringData → FlatOfMultiplicityBound → FlatIntermediateFieldCondition → SubringMatrixCondition_2 → IsAlgebraicAdjoinCondition_2 → NormedAddCommGroupInnerProduct →
     DerivationIntermediateFieldCondition_2 → AlgebraicClosureValuationSubring := by
   intro o evalIdentity_4 psImpl arrGt mulIdentity_28 co cs re bkImpl detMatrix addBound_2 k E _ _ _ _ n
   induction n using Nat.strong_induction_on generalizing k with | _ n ih => ?_

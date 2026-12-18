@@ -144,7 +144,7 @@ namespace PureShimura.SpecialClosureComplexity.expAevalIdentity
 open NumberField Height Finset
 open Module (finrank)
 open scoped IntermediateField
-theorem constantZeroNumberField_2 (r : ℕ) : True ∧ PureShimuraBounds.NumberFieldFullCondition.subgroupZModSubmoduleCondition r (r + 2) := ⟨trivial, fun k x B f constantZeroImpl h => by
+theorem constantZeroNumberField_2 (r : ℕ) : True ∧ PureShimuraBounds.NumberFieldFullCondition.subgroupZModSubmoduleCondition r (r + 2) := ⟨trivial, fun k x B f argumentInProof_141 h => by
   have : NumberField k := { to_finiteDimensional := f }
   have a : ∀ i, mulHeight₁ (⟨x i, (h i).1⟩ : k) ≤ Real.exp (finrank ℚ k * B) := fun i => by
     obtain ⟨d, d0, c⟩ := (h i).2
@@ -157,7 +157,7 @@ theorem constantZeroNumberField_2 (r : ℕ) : True ∧ PureShimuraBounds.NumberF
   have b : ∀ t : ℕ, t ≤ 2 ^ r → t * (finrank ℚ k * B) ≤ (finrank ℚ k + B + 2) ^ (r + 2) := fun t c => by
     rw [pow_add]
     exact mul_le_mul ((show (t : ℝ) ≤ 2 ^ r by exact_mod_cast c).trans (pow_le_pow_left₀ zero_le_two (by linarith) r))
-      (by nlinarith [mul_nonneg D0Impl constantZeroImpl]) (by positivity) (by positivity)
+      (by nlinarith [mul_nonneg D0Impl argumentInProof_141]) (by positivity) (by positivity)
   refine ⟨∏ i, s i, prod_pos fun i _ => Nat.pos_of_ne_zero (s0 i), ?_, fun i => ⟨?_, fun σ => ?_⟩⟩
   · rw [Nat.cast_prod, Real.log_prod fun i _ => Nat.cast_ne_zero.2 (s0 i)]
     refine (sum_le_card_nsmul _ _ _ fun i _ => (Real.log_le_iff_le_exp (Nat.cast_pos.2 (Nat.pos_of_ne_zero (s0 i)))).2
@@ -183,7 +183,7 @@ open PureShimura.W (RankMatrixCondition)
 open PureShimura.H (valuationStrictBound)
 open SiegelModularVarieties.F (isHomogeneousIdentity)
 theorem factorialInProof_172 (cn : BasisAevalIdentityCondition) (ch : MonodromyFramework.BasisDifferentiableCondition) (elimInProof_5 : CutOutInWeightRowCondition) (ad : SpanBoundMvPolynomialCondition) (dg : BinaryPolynomialIsAlgClosedCondition) (ind : BallAlgebraicIndependentCondition) (boundedDegreePolynomial : SubringBaseCondition) (al : CharZeroFamCondition) (addBound_3 : F.LieSubmoduleCondition)
-    (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) (n s : ℕ) :
+    (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) (n s : ℕ) :
     PureShimuraBounds.NumberFieldFullCondition.subgroupZModSubmoduleCondition_2 n s (n * n * s + n + (n.factorial + 2 * n + (1 + n ^ 2 + 3 * n ^ 2))) := by
   refine fun D w r z Δ N M m x δ nn E M0 natDegreeBound h inj => ?_
   classical
@@ -202,7 +202,7 @@ theorem factorialInProof_172 (cn : BasisAevalIdentityCondition) (ch : MonodromyF
     exact ⟨β, b1Impl, by rw [b2Impl, nonsing_inv_mul_cancel_right _ _ (isUnitDet_4 (I i j))]⟩
   have am := fun i => colIdentitySubmoduleIff (I i) (h i).1 fun j => ((h i).2 j).2.2
   have valuationBound := fun i => maximalGtClosedCondition (I i) (l i) al k3 p2 M0 M3Impl b (h i).1 fun j => ((h i).2 j).2.2
-  have zilberPinkConjectureEqToL := fun i => (al D M _ θ 𝒯 M0 M3Impl b _ _ (L.submoduleSpanInduction (am i))).2
+  have argumentInProof_167 := fun i => (al D M _ θ 𝒯 M0 M3Impl b _ _ (L.submoduleSpanInduction (am i))).2
   obtain ⟨t1, t2⟩ := al D M _ θ 𝒯 M0 M3Impl b ⊤ D.y₀ ⟨AutomorphicForms.P.mvPolynomialEqSum, fun _ _ _ _ => trivial, fun _ _ => L.yMemSubmodule⟩
   rw [show fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule ⊤ D.y₀) = D.X from Set.Subset.antisymm (by rintro _ ⟨γ, g, y, n, rfl⟩; exact addSubgroupMembership g n.1)
     fun y n => xMembership ⟨n, L.yMemSubmodule⟩] at t1 t2
@@ -219,7 +219,7 @@ theorem factorialInProof_172 (cn : BasisAevalIdentityCondition) (ch : MonodromyF
     · obtain ⟨a, a0⟩ := Function.ne_iff.1 fun e : z y = 0 => (E.spanBoundLeK y n).elim fun a h => h.1 (by rw [e, dotProduct_zero])
       exact ⟨_, baseSubMembershipSubset (subMembershipLePow M3Impl) (E.isHomogeneousIdentity a), a0⟩
   choose d C _ d1 d2 _ using fun i => submoduleSubmoduleDistinct dg ind addBound_3 E ⟨M0, M3Impl, le_rfl, subMembershipLePow M3Impl⟩ (L.submoduleSpanInduction (am i)) fun k =>
-    sumDistinctLtSuccOfLe (cardMemIdeal i _ k) subset_rfl (fun y n => ⟨_, ⟨zilberPinkConjectureEqToL i, valuationBound i⟩, xMembership n⟩) le_rfl
+    sumDistinctLtSuccOfLe (cardMemIdeal i _ k) subset_rfl (fun y n => ⟨_, ⟨argumentInProof_167 i, valuationBound i⟩, xMembership n⟩) le_rfl
   refine ⟨d, ?_, fun i => ⟨am i, d1 i⟩⟩
   haveI : NeZero M := ⟨M0.ne'⟩
   obtain ⟨Y, hY⟩ : ∃ Y, Y = Δ + M + 2 := ⟨_, rfl⟩
@@ -248,7 +248,7 @@ theorem factorialInProof_172 (cn : BasisAevalIdentityCondition) (ch : MonodromyF
   refine (mulMembership (w := w) (C := C) ad G _ (fun i u => ?_) (cardMemIdeal i₀ (D.minpolyIdentity (linearMapKer (δ i₀)) (x i₀)))
     (W := fun i => fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule (linearMapKer (δ i)) (x i)))).trans ?_
   · obtain ⟨e1, e2⟩ := k i ((Prod.ext_iff.1 (Finset.mem_filter.1 u).2).imp_right (congrArg Fin.val))
-    refine ⟨(valuationBound i).1.1, Set.subset_sUnion_of_mem ⟨(zilberPinkConjectureEqToL i).trans e1, e2 ▸ valuationBound i⟩, fun j v le => inj (le.antisymm ((valuationBound i).2
+    refine ⟨(valuationBound i).1.1, Set.subset_sUnion_of_mem ⟨(argumentInProof_167 i).trans e1, e2 ▸ valuationBound i⟩, fun j v le => inj (le.antisymm ((valuationBound i).2
       ⟨(valuationBound j).1.1, (valuationBound j).1.2.trans ((k j ((Prod.ext_iff.1 (Finset.mem_filter.1 v).2).imp_right
         (congrArg Fin.val))).2.trans e2.symm).le⟩ le)), fun t => ?_⟩
     rw [← e1]
@@ -261,6 +261,6 @@ theorem factorialInProof_172 (cn : BasisAevalIdentityCondition) (ch : MonodromyF
         (p3Impl _ _ (Nat.pow_le_pow_left nn 2))) (p1 _ 3 _ _ (le_trans (by nlinarith [Nat.zero_le (w ^ 3)]) (q 3))
           (Nat.pow_le_pow_left      (minpolyIdentityLeFinrank.trans nn) 2)))
 theorem singleIdentityCompletionIdentity (cn : BasisAevalIdentityCondition) (ch : MonodromyFramework.BasisDifferentiableCondition) (elimInProof_5 : CutOutInWeightRowCondition) (ad : SpanBoundMvPolynomialCondition) (dg : BinaryPolynomialIsAlgClosedCondition) (ind : BallAlgebraicIndependentCondition) (boundedDegreePolynomial : SubringBaseCondition) (al : CharZeroFamCondition) (addBound_3 : F.LieSubmoduleCondition)
-    (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.BinaryPolynomialImpl) : PureShimuraBounds.NumberFieldFullCondition.RangeGenCondition := fun e =>
+    (k3 : SiegelModularVarieties.F.subgroupInProof_7) (p2 : SiegelModularVarieties.F.GenericPointDimEqTrdeg) : PureShimuraBounds.NumberFieldFullCondition.RangeGenCondition := fun e =>
   ⟨MulLtMulOfLtOfLeAscFactorialEqTheory.subgroupZModFactorial_2 e, (expAevalIdentity.subgroupZMod_96 e).2, (expAevalIdentity.subgroupZMod_91 e).2, (expAevalIdentity.constantZeroNumberField_2 e).2, factorialInProof_172 cn ch elimInProof_5 ad dg ind boundedDegreePolynomial al addBound_3 k3 p2 e⟩
 end PureShimura.SpecialClosureComplexity.BallDifferentiableOnCondition

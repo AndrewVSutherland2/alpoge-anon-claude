@@ -3,7 +3,7 @@ public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.SmulIdentity
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound10
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.IndepCondition
@@ -68,11 +68,11 @@ theorem distBound_172 (hlam : lam ≤ 1) (hT : ResidueFamilyEstimates.TendstoNhd
     comapGt toFunInvFunMap
   let sh : ZMod q × ZMod q' → ZMod q := fun a => a.1 - ((a.2.val : ℕ) : ZMod q)
   let y₀ : FamImpl w (ZMod q × ZMod q') :=
-    distDistBound lam Prod.snd (add (ζ₁.toFamImpl.comapSubmodule sh hU) ((ζ₂.toFamImpl.comapSubmodule Prod.snd hS).smul (1 - lam)))
-  let y₁ : FamImpl w (ZMod q × ZMod q') := distDistBound lam Prod.snd (finiteIndexInProof_22.toFamImpl.comapSubmodule sh hU)
-  let y₂ : FamImpl w (ZMod q × ZMod q') := add (lamInProof_95.toFamImpl.comapSubmodule sh hU) (lamInProof_89.toFamImpl.comapSubmodule Prod.snd hS)
-  let famZMod_33 : FamImpl w (ZMod q × ZMod q') := distDistBound lam Prod.snd (finiteIndexInProof_22.toFamImpl.comapSubmodule Prod.fst hF)
-  let y₂' : FamImpl w (ZMod q × ZMod q') := add (lamInProof_99.toFamImpl.comapSubmodule Prod.snd hS) (lamInProof_98.toFamImpl.comapSubmodule Prod.fst hF)
+    distDistBound lam Prod.snd (add (ζ₁.toFamImpl.comap sh hU) ((ζ₂.toFamImpl.comap Prod.snd hS).smul (1 - lam)))
+  let y₁ : FamImpl w (ZMod q × ZMod q') := distDistBound lam Prod.snd (finiteIndexInProof_22.toFamImpl.comap sh hU)
+  let y₂ : FamImpl w (ZMod q × ZMod q') := add (lamInProof_95.toFamImpl.comap sh hU) (lamInProof_89.toFamImpl.comap Prod.snd hS)
+  let famZMod_33 : FamImpl w (ZMod q × ZMod q') := distDistBound lam Prod.snd (finiteIndexInProof_22.toFamImpl.comap Prod.fst hF)
+  let y₂' : FamImpl w (ZMod q × ZMod q') := add (lamInProof_99.toFamImpl.comap Prod.snd hS) (lamInProof_98.toFamImpl.comap Prod.fst hF)
   have hsum : CondSuccCondition y₀ (add y₁ y₂) (3 * ResidueFamilyEstimates.oneInProof sc 2) := fun W hW =>
     TilesConstSmulTheory.distLeMul_50 (Z := fun o => (W o).1) (X' := fun o => (W o).2) H hζ₁ hζ₂ rpowLeRpowOfExponentLe tmInProof_2 tmInProof hW
   have hg₁ : CondSuccCondition (toExtLeMatrix 2 Prod.fst Prod.snd y₁) famZMod_33 (ResidueFamilyEstimates.oneInProof sc 2) := fun W hW =>

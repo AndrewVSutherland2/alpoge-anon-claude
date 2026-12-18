@@ -100,7 +100,7 @@ theorem liftHeight_2 (bGt : NumberFieldLogCondition) (logInProof : NumberFieldLo
   exact ((h₀.liftInProof_3 4 fun _ h => step bGt (basis dual ext) _ _ h (la.at h₀ 4) (ta.at h₀ 4) (singleMembership.at h₀ 4) (evalIdentity_4.at h₀ 4)
     (sr.at h₀ 4)).next h₀) _ hG.2
 
-theorem stepFinal (bGt : NumberFieldLogCondition) (normLeEval : EffectiveForm.ValuationConditionJumpCondition) (level : AbcStatementRelativeInequalityAt_2) (final : LiftConditionLiftCondition) :
+theorem stepFinal (bGt : NumberFieldLogCondition) (normLeEval : EffectiveForm.ValuationConditionJumpCondition) (level : EliminationStepOfTrichotomy) (final : LiftConditionLiftCondition) :
     ModelConditionCondition_8 := fun G _ h next step =>
   final bGt _ _ ((normLeEval G h.1).2.2.2.2.2.2.2.2.2.2 1 _ h).2 (level bGt G _ ⟨h.1, fun _ => le_rfl⟩ next step)
 
@@ -135,8 +135,8 @@ theorem liftHeight (bGt : NumberFieldLogCondition) (dual : DualCondition_2) (ext
   exact ⟨(fr.next h₀) _ hG.2, (ga.next h₀) _ hG.2, (mapMulMulNeZeroEq.next h₀) _ hG.2, (hy.next h₀) _ hG.2,
     impArithmeticGt dual ext _ ((vandermondeEqProd.next h₀) _ hG.2)⟩
 
-theorem vojtaBoundBlockSize (bGt : NumberFieldLogCondition) (normLeEval : EffectiveForm.ValuationConditionJumpCondition) (base : ValuationConditionBaseBoundCondition) (next : EffectiveForm.LiftCardConditionCondition)
-    (size : EffectiveForm.CardConditionCondition_4) (gate : CardConditionCondition_3) (step : ModelConditionCondition_6) (algebraicIndependentGtIdeal : ModelConditionCondition_8) (szpiroCount : ModelConditionCondition_4) {B : ℕ → ℕ}
+theorem vojtaBoundImpl_allDegreesForm (bGt : NumberFieldLogCondition) (normLeEval : EffectiveForm.ValuationConditionJumpCondition) (base : ValuationConditionBaseBoundCondition) (next : EffectiveForm.LiftCardConditionCondition)
+    (size : EffectiveForm.CardConditionCondition_4) (gate : CardConditionCondition_3) (step : ModelConditionCondition_6) (algebraicIndependentGtIdeal : ModelConditionCondition_8) (argumentInProof_161 : ModelConditionCondition_4) {B : ℕ → ℕ}
     (maxInProof_9 : HouseConditionCondition B) : ArithmeticAllDegreesFormCondition_8 (vojtaBoundImpl B) := by
   obtain ⟨h₀, hc⟩ := base bGt B maxInProof_9
   unfold vojtaBoundImpl
@@ -151,7 +151,7 @@ theorem vojtaBoundBlockSize (bGt : NumberFieldLogCondition) (normLeEval : Effect
   have hs : MvPolynomialCardCondition_22 (jump^[4] G) :=
     step _ _ (mid 3 1) (fun _ h => size _ _ ⟨h₀, h⟩) fun _ h => gate _ _ ⟨h₀, h⟩ hc
   have hn : NumberFieldCardCondition_2 (jump^[4] G) := next _ _ ((normLeEval _ h₀).2.2.2.2.2.2.2.2.2.2 0 _ (up 1 3)).1
-  exact szpiroCount _ _ (mid 6 1) (fun _ h => size _ _ ⟨h₀, fun b => ((up 3 3).2 b).trans (h b)⟩)
+  exact argumentInProof_161 _ _ (mid 6 1) (fun _ h => size _ _ ⟨h₀, fun b => ((up 3 3).2 b).trans (h b)⟩)
     fun _ h => algebraicIndependentGtIdeal _ _ ⟨good 4, fun b => ((mid 4 2).2 b).trans (h b)⟩ hn hs
 
 end Arithmetic.AllDegreesForm.UniformVojtaSteps.ExplicitInequalitiesImpl

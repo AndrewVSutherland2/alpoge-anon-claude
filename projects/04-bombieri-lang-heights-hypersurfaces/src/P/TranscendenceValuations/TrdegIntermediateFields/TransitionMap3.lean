@@ -26,9 +26,9 @@ theorem singleMembership (h : AddSubgroupEncardCondition k μ) : AddSubgroupEnca
 end
 
 variable [CharZero k] [CharZero F] [Fintype σ] [DecidableEq σ] {z : σ → K} {D : σ → Derivation k K K} {D' : σ → Derivation F L L} {m : ℕ}
-  (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds : UniformBounds.UpdateSubringCondition)
+  (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds : UniformBounds.UpdateSubringCondition)
 include vEqZero valuationIff uniformBounds in
-theorem pullMembership_5 (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (uniformPoints_9 : SubmoduleSubalgebraCondition_2) {z' : σ → L} (f : subringInProof_4 z D) (f' : subringInProof_4 z' D') (φ : K →+* L)
+theorem pullMembership_5 (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (uniformPoints_9 : SubmoduleSubalgebraCondition_2) {z' : σ → L} (f : subringInProof_4 z D) (f' : subringInProof_4 z' D') (φ : K →+* L)
     (hc : ∀ c, ∃ c', φ (algebraMap k K c) = algebraMap F L c') (cm : ∀ a x, D' a (φ x) = φ (D a x)) {g : K} (h : g ∈ submoduleInProof_30 D μ m) :
     φ g ∈ submoduleInProof_30 D' (pull μ φ) m := subset_span fun O comapInProof π un => by
   by_cases t : ∀ a, φ a ∈ O
@@ -121,7 +121,7 @@ theorem transitionMapImpl (eta : UniformBounds.ValuationSubringPolynomialConditi
   rw [map_div₀, map_div₀, map_pow, map_pow]
   exact div_le_one_of_le₀ (hy.trans (pow_le_pow_left' (mul_le_of_le_one_right' l1) m)) zero_le
 
-theorem rangeEqIdeal (eta : UniformBounds.ValuationSubringPolynomialCondition) (existsMvPolynomialTotalDegree : UniformBounds.IsIntegralComapCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (uniformPoints_9 : SubmoduleSubalgebraCondition_2) (m0 : 0 < m) (hf : AddSubgroupEncardCondition k μ) {g : L}
+theorem rangeEqIdeal (eta : UniformBounds.ValuationSubringPolynomialCondition) (existsMvPolynomialTotalDegree : UniformBounds.IsIntegralComapCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (uniformPoints_9 : SubmoduleSubalgebraCondition_2) (m0 : 0 < m) (hf : AddSubgroupEncardCondition k μ) {g : L}
     (h : g ∈ submoduleInProof_30 D' (pull μ (j : K →+* L)) m) : g ∈ span F (j '' submoduleInProof_30 D μ m) := by
   have hAlgebraicClosureIdentity := zeroLocusGt F (AlgebraicClosure F)
   obtain ⟨L', _, _, _, _, j', fr'⟩ := evalEqSum.2 F L f'.fg (AlgebraicClosure F)
@@ -147,7 +147,7 @@ theorem rangeEqIdeal (eta : UniformBounds.ValuationSubringPolynomialCondition) (
 end UniformPoints.TrivExistsEqSuccOfNeZeroTheory.C
 
 open UniformBounds UniformPoints.C in
-theorem UniformPoints.TrivExistsEqSuccOfNeZeroTheory.C.canonicalHeights_17 (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (uniformBounds_7 : UniformBounds.SubringSpanCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.RelativeInequalityAtValuation) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (eta : UniformBounds.ValuationSubringPolynomialCondition)
+theorem UniformPoints.TrivExistsEqSuccOfNeZeroTheory.C.canonicalHeights_17 (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (uniformBounds_7 : UniformBounds.SubringSpanCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (eta : UniformBounds.ValuationSubringPolynomialCondition)
     (existsMvPolynomialTotalDegree : UniformBounds.IsIntegralComapCondition) (evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition) : UniformPoints.C.LogFinrankCondition := by
   intro k F L _ _ _ _ _ _ _ _ K _ _ j ge fr σ _ _ z D D' f f'
   have addBound_2 : topInProof_67.TorsionValuationSubringCondition := fun k F L _ _ _ _ _ _ _ _ K _ _ j σ _ _ z t =>

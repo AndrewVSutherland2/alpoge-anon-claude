@@ -55,7 +55,7 @@ theorem jumpGt_7 (k : CompleteVarieties.DualDualConditionExpansionData) (s : Bou
   have wittVector_6 := h₀.liftInProof_3 0 fun _ h => k.transfer _ _ h (bGt 0) (tendstoGtCoeff.at h₀ 0).existsLift.2.2.2.2.2.2.1
   have finsuppAntidiagIffDegree := h₀.liftInProof_3 0 fun _ h => a.monic _ _ h (bGt 0)
   have re := h₀.liftInProof_3 0 fun _ h => p.isTranscendenceBasisInProof p.sizes _ _ h (bGt 0)
-  have pt := h₀.liftInProof_3 1 fun _ h => s.langCondition_8 s.maximalIdealEqLog _ _ h (bGt 1) (wittVector_6.at h₀ 1)
+  have pt := h₀.liftInProof_3 1 fun _ h => s.lower_bound_of_no_common_zero s.maximalIdealEqLog _ _ h (bGt 1) (wittVector_6.at h₀ 1)
   have ge := h₀.liftInProof_3 1 fun _ h => p.generator p.sizes a.dual _ _ h (bGt 1) (finsuppAntidiagIffDegree.at h₀ 1)
   have sh := h₀.liftInProof_3 2 fun _ h => p.shadow _ _ h (bGt 2) (ce.at h₀ 2) (pt.at h₀ 2)
   have mulBoundInProof := h₀.liftInProof_3 2 fun _ h => p.liftCondition_211 p.sizes p.langInProof_4 p.fraction p.cardIffValuationIdentity p.descend
@@ -77,7 +77,7 @@ theorem jumpInProof_8 (k : CompleteVarieties.DualDualConditionExpansionData) (s 
   have hs := h₁.liftInProof_3 0 fun _ h =>
     k.sections _ _ h (bGt 0) (tendstoGtCoeff.at h₁ 0).existsLift.2.2.2.2.2.2.2.1 (tendstoGtCoeff.at h₁ 0).encardInProof
   have psImpl := h₁.liftInProof_3 0 fun _ h => p.liftCondition_205 s.maximalIdealEqLog _ _ h (bGt 0) (tendstoGtCoeff.at h₁ 0).existsLift.2.2.1
-  have pt := h₁.liftInProof_3 1 fun _ h => s.langCondition_8 s.maximalIdealEqLog _ _ h (bGt 1) (wittVector_6.at h₁ 1)
+  have pt := h₁.liftInProof_3 1 fun _ h => s.lower_bound_of_no_common_zero s.maximalIdealEqLog _ _ h (bGt 1) (wittVector_6.at h₁ 1)
   have gp := h₁.liftInProof_3 1 fun _ h => p.specIdentity _ _ h (bGt 1) (ce.at h₁ 1) (tendstoGtCoeff.at h₁ 1).existsLift.2.2.2.2.2.2.2.1
   have submoduleInProof_37 := h₁.liftInProof_3 1 fun _ h => (s.infinitePlaceMult s.maximalIdealEqLog _ _ h (bGt 1) (ce.at h₁ 1)).2 (tendstoGtCoeff.at h₁ 1).vojtaConstArithmetic
   have pa := h₁.liftInProof_3 2 fun _ h => q.atlasInProof s.maximalIdealEqLog _ _ h (bGt 2) (ce.at h₁ 2) (pt.at h₁ 2) (fr.at h₁ 2)

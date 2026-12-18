@@ -2,7 +2,7 @@ import P.DiophantineApplications.PadicValuationGraphs.SeventhPowerValuationData
 
 noncomputable section
 namespace Arithmetic.LevelSeven
-open Classical Arithmetic.FourTermSeventhPowers
+open Classical Arithmetic.ValuationComplexes
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
   (w : Valuation F Γ) (δ q : F → F) (u : Fin 4 → F)

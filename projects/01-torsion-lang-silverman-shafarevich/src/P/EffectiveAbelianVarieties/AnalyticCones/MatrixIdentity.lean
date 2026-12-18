@@ -1,5 +1,5 @@
 import P.EffectiveAbelianVarieties.ProjectiveThetaEmbeddings.ToOverIsMonHom
-import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.ArithmeticAction2
+import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.ExistsActionQuotientOfLifts
 import P.EffectiveAbelianVarieties.RiemannForms.FlatLeCard
 import P.EffectiveAbelianVarieties.QuasiPeriodicFunctions.SubmoduleLePow
 import P.EffectiveAbelianVarieties.AlgebraicNumberEmbeddings.AlgebraicNumbersIdentity
@@ -34,7 +34,7 @@ theorem subMembership {X : Ab M e ε (Fin g)} {π : ZmultiplesCarrier (Fin g) �
     (H : ∀ (γ : DualCondition k) a, ∃ a', (∀ i, AlgebraicNumberSetting.finrankBound le γ • π (φ i a) = π (φ i a')) ∧ (a ∈ ChartsAndUniformization.submoduleInProof_19 _ → a' ∈ ChartsAndUniformization.submoduleInProof_19 _)) :
     ∃ (k' : snocLast) (_ : NumberField k') (le' : k ≤ k'), finrank ℚ k' ≤ (32 ^ (2 * h)).factorial * finrank ℚ k ∧
       ∀ (γ : DualCondition k') a a', 32 • a ∈ ChartsAndUniformization.submoduleInProof_19 _ → (∀ i, AlgebraicNumberSetting.finrankBound (le.trans le') γ • π (φ i a) = π (φ i a')) → a' - a ∈ ChartsAndUniformization.submoduleInProof_19 _ := by
-  obtain ⟨w, hw⟩ := FactorialMulFactorialDvdFactorialTheory.arithmeticActionImpl ((DistribMulAction.toAddMonoidEnd (DualCondition K) (Fin 8 → AllData.MatrixMvPolynomialMatrixZeroLocus A)).comp (AlgebraicNumberSetting.finrankBound le))
+  obtain ⟨w, hw⟩ := FactorialMulFactorialDvdFactorialTheory.exists_action_quotient_of_lifts ((DistribMulAction.toAddMonoidEnd (DualCondition K) (Fin 8 → AllData.MatrixMvPolynomialMatrixZeroLocus A)).comp (AlgebraicNumberSetting.finrankBound le))
     (AddMonoidHom.mk' (fun a i => π (φ i a)) fun a b => funext fun i => by rw [map_add, map_add]; rfl) (ChartsAndUniformization.submoduleInProof_19 _)
     (fun a o => z.low a fun i => congrFun o i) fun γ a => (H γ a).imp fun a' q => ⟨funext q.1, q.2⟩
   have h32 : 32 ≠ 0 := by norm_num

@@ -63,7 +63,7 @@ theorem subLeLog_6 {q : ℕ} {U X X' : MixedSampleSpace → ZMod q} (hX : Residu
   have e : (fun ω => (U ω + d * X ω) - (U ω + d * X' ω)) = fun ω => (d : ZMod q) * (X ω - X' ω) :=
     funext fun ω => by ring
   rw [e]
-  exact ResidueGeometry.logIdentityCardBoundLe ((hX.evalEqZero hX').rootSharpMordellConjecture fun ω ω' h => congrArg (fun x => x.1 - x.2) h)
+  exact ResidueGeometry.logIdentityCardBoundLe ((hX.evalEqZero hX').of_isDeterminedBy fun ω ω' h => congrArg (fun x => x.1 - x.2) h)
     fun ω ω' h => congrArg (fun x => (d : ZMod q) * x) h
 
 theorem singleLeMul_2 {W : ResidueGeometry.ResidueGaussianGeometry p} [NeZero p] {n : ℕ} {ζ : BotStepLinesCases W n} {ξ : SubmoduleZModCarrier W n} {κ κ₁ : ℝ}
@@ -76,8 +76,8 @@ theorem singleLeMul_2 {W : ResidueGeometry.ResidueGaussianGeometry p} [NeZero p]
       4 * l * √(ResidueGeometry.H fun ω => Z k ω - Z' k ω) := by
   rw [inrIdentity_30 rule hY, inrIdentity_30 rule hY']
   refine (hz.mod _ _ _ (inrGt_11 hY b k d) (inrGt_11 hY' b k d)).trans ?_
-  have hZImpl : ResidueGeometry.Loc fun ω => Z k ω := hY.1.rootSharpMordellConjecture fun ω ω' e => congrFun e (Sum.inl k)
-  have hZ' : ResidueGeometry.Loc fun ω => Z' k ω := hY'.1.rootSharpMordellConjecture fun ω ω' e => congrFun e (Sum.inl k)
+  have hZImpl : ResidueGeometry.Loc fun ω => Z k ω := hY.1.of_isDeterminedBy fun ω ω' e => congrFun e (Sum.inl k)
+  have hZ' : ResidueGeometry.Loc fun ω => Z' k ω := hY'.1.of_isDeterminedBy fun ω ω' e => congrFun e (Sum.inl k)
   have hH := subLeLog_6 (U := V b) hZImpl hZ' d
   have hs : ∑ i, (Pi.single ((), j) 1 : Unit × Fin n → ℝ≥0) ((), i) = 1 := by simp [Pi.single_apply]
   simp only [Sum.elim_inr, Sum.elim_inl, hs, NNReal.coe_one, mul_one]

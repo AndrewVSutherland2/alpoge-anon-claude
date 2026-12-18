@@ -36,7 +36,7 @@ private theorem transEqConstIdentityEq {R j : ℕ} (hj : j < 2 * R + 1) :
     (SaturatedFamily.iSupMonoSubmoduleSystemLe_2 hConstBound g _).trans (SaturatedFamily.constIdentity A hg _).le
   have lead : ∀ Z : Fin (2 * R + 1) → M.Sub Unit,
       (𝔟.supportMemIdeal g (2 * R + 1) ⊓ piSubspace Z).map (coordImpl K (2 * R + 1) j) ≤ A := fun Z => by
-    refine SubmoduleSystem.Sub.comapSubmoduleIff.2 (inf_le_left.trans (matrixInProof_954.trans ((iInf_le _ ⟨j, hj⟩).trans_eq ?_)))
+    refine SubmoduleSystem.Sub.comapIff.2 (inf_le_left.trans (matrixInProof_954.trans ((iInf_le _ ⟨j, hj⟩).trans_eq ?_)))
     congr 1; funext _ i; simp only [coordImpl]; split_ifs <;> simp_all [Fin.ext_iff]
   unfold SaturatedFamily.oneLeValuation; rw [sup_inf_assoc_of_le _ (lead _), sup_inf_assoc_of_le _ (lead _), h.z]
   congr 2; rw [← inf_eq_left.2 matrixInProof_954, inf_assoc, inf_assoc, submoduleSystemSubGt, submoduleSystemSubGt]

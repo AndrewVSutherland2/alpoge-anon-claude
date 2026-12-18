@@ -1,4 +1,4 @@
-import P.FunctionFieldValuations.ProperModelCharts.StatementEqProofType
+import P.FunctionFieldValuations.ProperModelCharts.DifferentialRatioMemRing
 
 noncomputable section
 namespace Arithmetic.FunctionFieldValuations.QuotientMapSurjectiveStalkFunctionTheory
@@ -46,7 +46,7 @@ theorem algebraMapEqA_18 (X : Scheme.{0}) [IsIntegral X] (a : X.functionField) :
 end
 
 variable {K L : Type} [Field K] [Field L] [Algebra K L] {m : ℕ} {Q : Fin m → valuationSubringInProof K L} {d : Derivation K L L} {k : ℕ}
-  {A : GenIndexLocRedData Q d k} (S : SpaceImpl A)
+  {A : GenIndexLocRedData Q d k} (S : ProperChartModel A)
 
 theorem algebraMapIdentity (a : S.T.X.presheaf.stalk (S.π (genericPoint S.X.X))) :
     S.X.ι (algebraMap (Base S.π) S.X.X.functionField a) = algebraMap K L (S.T.ι (algebraMap _ _ a)) := by

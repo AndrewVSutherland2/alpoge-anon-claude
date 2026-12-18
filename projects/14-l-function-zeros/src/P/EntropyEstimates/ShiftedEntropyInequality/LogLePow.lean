@@ -42,7 +42,7 @@ private lemma powBoundInProof_1561 {sc : UltrafilterTendstoAtTopRepData} {q : �
 private lemma famLeCard_2 {σ : Type} [Fintype σ] [DecidableEq σ] {Γ : σ → Type} [∀ α, Fintype (Γ α)]
     {B M : ℝ} (F : ∀ α, FamImpl w (Γ α)) (c : σ → ℝ≥0) (hc : ∀ α, (c α : ℝ) ≤ M)
     (hF : ∀ α (Z : MixedSampleSpace → Γ α), IsUniformLocal Z → radius ((F α).Y Z) ≤ B) (X : MixedSampleSpace → ∀ α, Γ α) (hX : IsUniformLocal X) :
-    radius ((FamImpl.productSubmodules fun α => FamImpl.smul (c α) (F α)).Y X) ≤ Fintype.card σ * (M * B) := by
+    radius ((FamImpl.pi fun α => FamImpl.smul (c α) (F α)).Y X) ≤ Fintype.card σ * (M * B) := by
   show radius (boxSum Finset.univ fun α => (c α) • (F α).Y fun o => X o α) ≤ _
   refine (spanLeSum _ _).trans ?_
   have hHyx_2 := ((iffCardSubmoduleIndep (E := fun α o => X o α)).mp hX).1

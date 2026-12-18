@@ -91,7 +91,7 @@ theorem supportMonomialPos {a c : ℕ} (ha : 0 < a) (hac : a ≤ c) (he : 2 * R�
     (fun j => subringInProof_8.2 _) (q := q) (fun j => (pos j).ne') (fun j => castAbsCastOne hx j)
     (fun j => (monoIdentity _ le).trans (iteEqRightLeTotalLe hy _ j))
     (aevalIdentityEqEvalIff (by positivity) (by positivity) he)
-    (by rw [directSumSubmodulesIdentity, smulMemMapSmulEq hq.ne'.isUnit, SubmoduleSystem.Sub.matrixEqS]; exact top)
+    (by rw [directSumIdentity, smulMemMapSmulEq hq.ne'.isUnit, SubmoduleSystem.Sub.matrixEqS]; exact top)
   have mvPolynomialIffEval := Finset.sum_le_sum fun (j : Fin (2 * R₁)) (_ : j ∈ Finset.univ) =>
     fromColsLeLog d (rootSub xEqZero R₀) gEqInl (subringInProof_8.2 (R₁ - j)) (pos j) hq (hn j)
   have b : d.logBound_16 z y R₁ R₀ (c / a) = ∑ j : Fin (2 * R₁), (d.supportGtLog (subInProof_37 y R₀) (matrixInProof_110 (c / a) R₀)

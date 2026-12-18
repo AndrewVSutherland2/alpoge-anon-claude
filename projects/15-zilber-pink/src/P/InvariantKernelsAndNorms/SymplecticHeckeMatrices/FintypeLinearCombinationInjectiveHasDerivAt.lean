@@ -1,5 +1,5 @@
 import P.SpecialClosureComplexity.AlgebraicDependenceBounds.HImageDisjointAckConditionCondition
-import P.SpecialClosureComplexity.AlgebraicDependenceBounds.IsWeightedHomogeneousIsWeightedHomogeneousMonomial
+import P.SpecialClosureComplexity.AlgebraicDependenceBounds.EvalAlongWeightedLine
 import P.PureShimuraVarieties.DerivativeEstimates.BijDifferentiableOn
 import P.PureShimuraVarieties.LieLattices.LieIMulI
 

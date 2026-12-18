@@ -82,7 +82,7 @@ def PrimeCharPCondition_10 : Prop := FrameCondition_7 fun _ _ _ _ _ X _ b => ∀
 def FrameConditionDerivationCondition : Prop := FrameCondition_7 fun k K _ _ _ X _ b => ∀ (d : Derivation ℤ k k) (a : Derivation ℤ K K), RedAlgebraMapMapAlgebraMapOnFunData d a →
   a X.x = 0 → ∀ η ∈ X.R 2 0, flipCondition X a η = -∑ i, d (b i) * submoduleInProof_2 X (b i) η
 
-def ConstantHAbcStatementCondition : Prop := FrameCondition_7 fun k _ _ _ _ X _ b => ∀ v : k → ℝ, (∀ a, 0 ≤ v a) → v 0 = 0 →
+def LocalSizeHomogeneous : Prop := FrameCondition_7 fun k _ _ _ _ X _ b => ∀ v : k → ℝ, (∀ a, 0 ≤ v a) → v 0 = 0 →
   (∀ a a', v (a * a') = v a * v a') → ∀ w : ℕ, ∀ φ ∈ X.R w 0, ∀ a : k,
     (∀ c ρ, 0 ≤ ρ → 0 ≤ valuationLtIsAlgebraic v X b w φ c ρ ∧ valuationLtIsAlgebraic v X b w (a • φ) c ρ = v a * valuationLtIsAlgebraic v X b w φ c ρ) ∧
       0 ≤ matrixInProof_26 v X b w φ ∧ matrixInProof_26 v X b w (a • φ) = v a * matrixInProof_26 v X b w φ
@@ -169,7 +169,7 @@ def ValuationConditionCondition_22 : Prop := CardInjectiveSupportMonomialPrimes 
 def ArithmeticCondition_121 : Prop := CardInjectiveSupportMonomialPrimes → FiniteDimensionalSubalgebraCondition → FramePlaceCondition_10 → FrameConditionPlaceCondition_2 → FrameConditionSubmoduleCondition → PrimeCharPCondition_10
 def ValuationConditionBelowCondition : Prop := CardInjectiveSupportMonomialPrimes → FiniteDimensionalSubalgebraCondition → FrameConditionDerivationCondition
 def ValuationConditionBelowCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → FrameDerivationCondition → FiniteDimensionalSubalgebraCondition → PrimeCharPCondition_10 → FrameConditionDerivationCondition → FrameDerivationCondition_3
-def CardConditionCondition_2 : Prop := FiniteDimensionalSubalgebraCondition → FrameConditionNatDegreeCondition → ConstantHAbcStatementCondition
+def CardConditionCondition_2 : Prop := FiniteDimensionalSubalgebraCondition → FrameConditionNatDegreeCondition → LocalSizeHomogeneous
 def ValuationConditionBelowCondition_4 : Prop := ValuationCondition_7 → ValuationTranscendentalCondition → FiniteDimensionalCharZeroCondition_3 → FiniteDimensionalSubalgebraCondition → FrameConditionNatDegreeCondition → FrameConditionValuationCondition_9
 def ValuationConditionBelowCondition_3 : Prop := ValuationCondition_7 → FiniteDimensionalCharZeroCondition_2 → FiniteDimensionalSubalgebraCondition → FrameConditionNatDegreeCondition → BelowInProof
 def ValuationConditionOrderOneCenters_2 : Prop := ValuationCondition_7 → ValuationValuationSubringCondition_2
@@ -182,7 +182,7 @@ def ValuationConditionCondition_12 : Prop := ValuationCondition_7 → ValuationM
 def ValuationConditionCondition_36 : Prop := ValuationCondition_7 → FiniteDimensionalSubalgebraCondition → FrameConditionSubmoduleCondition → PrimeCharPCondition_10 → ValuationMaxCondition → FrameConditionValuationCondition_3
 def ArithmeticValCondition_2 : Prop := ValuationInjectiveCondition
 def ArithmeticValCondition : Prop := ValuationInjectiveCondition → MvPolynomialWittVectorDegJacData
-def ArithmeticValCondition_5 : Prop := FrameConditionSubmoduleCondition → PrimeCharPCondition_10 → ConstantHAbcStatementCondition → FrameConditionValuationCondition_3 → ValuationInjectiveCondition → FrameConditionValuationCondition_5
+def ArithmeticValCondition_5 : Prop := FrameConditionSubmoduleCondition → PrimeCharPCondition_10 → LocalSizeHomogeneous → FrameConditionValuationCondition_3 → ValuationInjectiveCondition → FrameConditionValuationCondition_5
 def ArithmeticValCondition_3 : Prop := FrameConditionSubmoduleCondition → PrimeCharPCondition_10 → FrameConditionValuationCondition_3 → MvPolynomialWittVectorDegJacData → FrameConditionValuationCondition_7
 def ArithmeticValCondition_6 : Prop := MatrixMvPolynomialCondition_23
 def ArithmeticValCondition_7 : Prop := MatrixMvPolynomialCondition_23 → ValuationMvPolynomialCondition_5
@@ -201,7 +201,7 @@ structure ModelCondition : Prop where
   valuationInProof_15 : FrameConditionSubmoduleCondition
   traceForm : PrimeCharPCondition_10
   valuationInProof_13 : FrameDerivationCondition_3
-  evalDistinct_2 : ConstantHAbcStatementCondition
+  evalDistinct_2 : LocalSizeHomogeneous
   valuationInProof_12 : FrameConditionValuationCondition_9
   below : BelowInProof
   valuationInProof_16 : FrameConditionValuationCondition_4

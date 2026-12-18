@@ -18,11 +18,11 @@ theorem factorialMemSubring {σ τ : Type} {α : Matrix σ τ ℚ} (h : subalgeb
   obtain ⟨k, e⟩ := Nat.dvd_factorial (α i j).den_pos
     ((K.ForAllDataInProof.denIsIntegral R (α i j) (K.OptMemAlgebraicClosureIffTheory.algebraMapIff_2 (Rat.castHom ℂ) (h i j))).2.2.2.2.2.2 _ rfl).1
   exact Subring.mem_bot.2 ⟨k * (α i j).num, by rw [e, Int.cast_mul, ← Rat.den_mul_eq_num]; push_cast; ring⟩
-theorem sumLeCard_6 {K ι : Type} [Field K] [Fintype ι] {f : ι → K} (b : ContainsSpecialLinearImpl R) (c : Fintype.card ι ≤ R) (h : ∀ i, IsAlgebraicSubringCondition R (f i)) :
+theorem sumLeCard_6 {K ι : Type} [Field K] [Fintype ι] {f : ι → K} (b : IsLarge R) (c : Fintype.card ι ≤ R) (h : ∀ i, IsAlgebraicSubringCondition R (f i)) :
     IsAlgebraicSubringCondition (A 1 R) (∑ i, f i) := impOfNatLe (AckLeAckLtAckRightTheory.sumMembership_3 c fun i _ => h i) (AckLeAckLtAckRightTheory.powBoundUnfold b)
-theorem containsSpecialLinearSubalgebra {K ι : Type} [Field K] [Fintype ι] {f : ι → K} (b : ContainsSpecialLinearImpl R) (c : Fintype.card ι ≤ R) (h : ∀ i, IsAlgebraicSubringCondition R (f i)) :
+theorem containsSpecialLinearSubalgebra {K ι : Type} [Field K] [Fintype ι] {f : ι → K} (b : IsLarge R) (c : Fintype.card ι ≤ R) (h : ∀ i, IsAlgebraicSubringCondition R (f i)) :
     IsAlgebraicSubringCondition (A 1 R) (∏ i, f i) := impOfNatLe (AckLeAckLtAckRightTheory.prodIffFilter c fun i _ => h i) (AckLeAckLtAckRightTheory.powBoundUnfold b)
-theorem mulIdentityCast (b : ContainsSpecialLinearImpl R) (n : D.n ≤ R) (h : subalgebraInProof_3 R α) (s : MvPolynomialMatrixCondition ℝ R y) : MvPolynomialMatrixCondition ℝ (A 2 R) (matrixInProof_4 α *ᵥ y) := fun j =>
+theorem mulIdentityCast (b : IsLarge R) (n : D.n ≤ R) (h : subalgebraInProof_3 R α) (s : MvPolynomialMatrixCondition ℝ R y) : MvPolynomialMatrixCondition ℝ (A 2 R) (matrixInProof_4 α *ᵥ y) := fun j =>
   sumLeCard_6 (R := A 1 R) (ValInvImpTheory.factorialBound b) (powIdentity_2 ((Fintype.card_fin _).trans_le n)) fun i => impOfNatLe (AckLeAckLtAckRightTheory.subringCard_2
     (K.OptMemAlgebraicClosureIffTheory.algebraMapIff_2 (Rat.castHom ℝ) (h j.1 i)) (s (i, ())) (le_trans (by norm_num) b)) (AckLeAckLtAckRightTheory.powBoundUnfold b)
 theorem toFSubmoduleCompletion (g : submoduleCompletion F) {j : ℕ} (h : a ≤ A j (F (F (F B)))) (l : j ≤ 9 := by omega) : a ≤ casesZero F B :=

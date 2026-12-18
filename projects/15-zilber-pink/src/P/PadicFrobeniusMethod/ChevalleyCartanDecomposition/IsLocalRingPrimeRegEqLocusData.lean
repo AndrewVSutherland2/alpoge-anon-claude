@@ -182,7 +182,7 @@ theorem evalConditionIdentity [IsDomain W] (w : IsLocalRingPrimeRegEqLocusData p
     · obtain ⟨y, rfl⟩ := (residue_surjective (R := W)).comp_left y
       exact algebraMapIdentity_2 (H := H) (residue W) y ▸ (p2 y).map (residue W).mapMatrix
     · obtain ⟨y, d, hd, -, -, d2⟩ := (γ.map ι).idealMemAdjoin
-      have c1 := Decompositions.scalarColumnImage (g := π) (i := b) (j := b) fun r o => (d2 r b fun u => o (H.one _ _ u.symm f).symm).mul_right_eq_zero.1 (by
+      have c1 := Decompositions.mulVec_single_eq_smul_single (g := π) (i := b) (j := b) fun r o => (d2 r b fun u => o (H.one _ _ u.symm f).symm).mul_right_eq_zero.1 (by
         have := congrFun₂ (p2 y).eq r b
         rw [hd, mul_diagonal, diagonal_mul] at this
         linear_combination -this)

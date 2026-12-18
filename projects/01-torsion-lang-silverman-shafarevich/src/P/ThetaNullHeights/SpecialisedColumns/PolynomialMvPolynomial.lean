@@ -60,7 +60,7 @@ theorem cardLePow_76 {G : ℕ → ℕ} (hG : ValuationCondition G) {s : ℕ} [Fi
   exact hG.add_memInProof (i := 1) (hs.trans (hG.bLePow 1 s)) (hG.mulLeMax (i := 0) hτ hs)
 
 theorem cardLePow_91 {G : ℕ → ℕ} (hG : ValuationCondition G) {s : ℕ} (hS : 𝓗.SizedImpl s) (hk : k ≤ g) :
-    card (VariantsImpl 𝓗 k) ≤ G^[5] s := by
+    card (AuxVarIndex 𝓗 k) ≤ G^[5] s := by
   obtain ⟨hθ, -, hΦ, hE, hg, -⟩ := finrankLeNcard hS
   have hr : g - k ≤ s := (Nat.sub_le g k).trans hg
   simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, Fintype.card_unit]
@@ -182,13 +182,13 @@ theorem liftCondition_208 (hSK : ColMatrixCondition) (extInProof_25 : MvPolynomi
   set aevalEqEvalEval := mvPolynomialBase_3 𝓗 a₀ E₀ col σ * rename Sum.inl (𝓗.D E₀) * ∏ j, variantsMvPolynomial_2 𝓗 a₀ E₀ col σ T idealInProof_3 α f j
     with colInProof_6
   have hCardEqBy_2 : Bounded (G^[11] s) aevalEqEvalEval := by
-    have h1 : Bounded (G^[4] s + s + (Finset.univ : Finset (VariantsImpl 𝓗 k)).card * G^[9] s) aevalEqEvalEval :=
+    have h1 : Bounded (G^[4] s + s + (Finset.univ : Finset (AuxVarIndex 𝓗 k)).card * G^[9] s) aevalEqEvalEval :=
       boundedDegree_3 (boundedDegree_3 (boundedDegreeCol_2 hG hS a₀ E₀ col σ hk) (boundedDegreeRename (hS.formsImpl.2.1 E₀) _))
         (boundedDegreeMembership_3 Finset.univ _ fun j _ => boundedDegreeCol hG hS a₀ E₀ col σ T idealInProof_3 α f hk idealInProof_82 j)
     refine boundedDegree h1 ?_
     rw [Finset.card_univ]
     have hc := cardLePow_91 𝓗 hG hS hk
-    have h2 : card (VariantsImpl 𝓗 k) * G^[9] s ≤ G^[10] s := hG.mulLeMax (hG.up hc (by norm_num)) le_rfl
+    have h2 : card (AuxVarIndex 𝓗 k) * G^[9] s ≤ G^[10] s := hG.mulLeMax (hG.up hc (by norm_num)) le_rfl
     have h3 : G^[4] s + s ≤ G^[10] s := hG.up (hG.add_memInProof (i := 4) le_rfl (hG.bLePow 4 s)) (by norm_num)
     exact hG.add_memInProof h3 h2
   have listHeightLog : aeval W₀ aevalEqEvalEval ≠ 0 := by
@@ -220,10 +220,10 @@ theorem liftCondition_208 (hSK : ColMatrixCondition) (extInProof_25 : MvPolynomi
     change aeval X₀ (rename Sum.inl (𝓗.U α * 𝒞.W f * 𝓗.D E₀)) ≠ 0 at h
     rw [aeval_rename, map_mul, map_mul] at h
     exact right_ne_zero_of_mul (left_ne_zero_of_mul h)
-  set x' : Base 𝒞 E.τ ⊕ VariantsImpl 𝓗 k → F :=
+  set x' : Base 𝒞 E.τ ⊕ AuxVarIndex 𝓗 k → F :=
     Sum.elim X₀ fun j => aeval X₀ (variantsMvPolynomial 𝓗 a₀ E₀ col σ j) / aeval X₀ (variantsMvPolynomial_2 𝓗 a₀ E₀ col σ T idealInProof_3 α f j) with truncateInProof_7
   have hspec' : Specialises w₁ x' :=
-    extInProof_25 (Base 𝒞 E.τ) (VariantsImpl 𝓗 k) E.K F W₀ X₀ (variantsMvPolynomial 𝓗 a₀ E₀ col σ) (variantsMvPolynomial_2 𝓗 a₀ E₀ col σ T idealInProof_3 α f) hspec hden hAevalDistinct_51
+    extInProof_25 (Base 𝒞 E.τ) (AuxVarIndex 𝓗 k) E.K F W₀ X₀ (variantsMvPolynomial 𝓗 a₀ E₀ col σ) (variantsMvPolynomial_2 𝓗 a₀ E₀ col σ T idealInProof_3 α f) hspec hden hAevalDistinct_51
   have hMatrixEqCol : (Matrix.of fun a b => ∑ j, C (E₀ (σ (.inr a))) j * A j (col b)) = P • matrixInProof_285 A col σ := by
     ext a b
     simp [hdiag, matrixInProof_285]
@@ -245,8 +245,8 @@ theorem liftCondition_208 (hSK : ColMatrixCondition) (extInProof_25 : MvPolynomi
     aevalIdentity_318 𝓗 a₀ E₀ col σ W₀
   let Λ := encodeBound 𝓗 E w aevalEqPolynomial a₀ E₀ col σ T idealInProof_3 α f argumentInProof_51 leMaxRight.one transcendentalAlgebraMap_9 leMaxRight.dual hD hμ' hkerImpl_2 hunit
     fun c => ⟨idealInProof_78 c, idealInProof_80 c⟩
-  have extInProof_4 := derivationInProof_134 𝒞 g (g - k) k b s 𝓗 σ (Base 𝒞 E.τ ⊕ VariantsImpl 𝓗 k) E.K E.τ w₁ Λ logHeightInProof_12 colInProof_5
-  have hInrIdentity_53 : Λ.u = fun I => (.inr (.inr (.inl I)) : Base 𝒞 E.τ ⊕ VariantsImpl 𝓗 k) := rfl
+  have extInProof_4 := derivationInProof_134 𝒞 g (g - k) k b s 𝓗 σ (Base 𝒞 E.τ ⊕ AuxVarIndex 𝓗 k) E.K E.τ w₁ Λ logHeightInProof_12 colInProof_5
+  have hInrIdentity_53 : Λ.u = fun I => (.inr (.inr (.inl I)) : Base 𝒞 E.τ ⊕ AuxVarIndex 𝓗 k) := rfl
   have hInrEqAeval : ∀ j, w₁ (.inr j) = aeval W₀ (variantsMvPolynomial 𝓗 a₀ E₀ col σ j) / aeval W₀ (variantsMvPolynomial_2 𝓗 a₀ E₀ col σ T idealInProof_3 α f j) :=
     fun j => rfl
   have hu : w₁ ∘ Λ.u ≠ 0 := by
@@ -275,7 +275,7 @@ theorem liftCondition_208 (hSK : ColMatrixCondition) (extInProof_25 : MvPolynomi
   have finInfLeD : E.FamImpl (G^[11] s) w₁ := by
     refine ⟨tendstoAtTop_25.trans (hG.bLePow 11 s), ?_, fun l => algOfSize (hEncodeBoundEqBy l) (hG.powLeSize (by norm_num) le_rfl)⟩
     rw [Fintype.card_sum]
-    have h6Impl : card (Base 𝒞 E.τ) + card (VariantsImpl 𝓗 k) ≤ G^[6] s :=
+    have h6Impl : card (Base 𝒞 E.τ) + card (AuxVarIndex 𝓗 k) ≤ G^[6] s :=
       hG.add_memInProof (hG.up (cardLePow_76 hG realInProof_115 tendstoAtTop_25) (by norm_num : 2 ≤ 5)) (cardLePow_91 𝓗 hG hS hk)
     exact hG.up h6Impl (by norm_num : 6 ≤ 11)
   have hCard_9 : card 𝒞.θ + card (Fin k → 𝓗.E) + card ((Fin g → 𝓗.E) × 𝒞.Φ) + (g - k) * (𝒞.k₁ + 1) +
@@ -297,7 +297,7 @@ theorem liftCondition_208 (hSK : ColMatrixCondition) (extInProof_25 : MvPolynomi
     have s4Impl : card 𝒞.θ + card 𝓗.E ^ k + card 𝓗.E ^ g * card 𝒞.Φ + (g - k) * (𝒞.k₁ + 1) + (g - k) * b ≤
         G^[6] s := hG.add_memInProof s3Impl (hG.up h4 (by norm_num : 2 ≤ 5))
     exact hG.up s4Impl (by norm_num : 6 ≤ 11)
-  have hBaseVariants := hLogDerivIdealSheafIterateLePow E (G^[11] s) ((g - k) * (𝒞.k₁ + 1)) ((g - k) * b) (Base 𝒞 E.τ ⊕ VariantsImpl 𝓗 k) 𝒞.θ (Fin k → 𝓗.E)
+  have hBaseVariants := hLogDerivIdealSheafIterateLePow E (G^[11] s) ((g - k) * (𝒞.k₁ + 1)) ((g - k) * b) (Base 𝒞 E.τ ⊕ AuxVarIndex 𝓗 k) 𝒞.θ (Fin k → 𝓗.E)
     ((Fin g → 𝓗.E) × 𝒞.Φ) w₁ (Λ.point ∘ .inl) Λ.u Λ.target T finInfLeD hCard_9 (funext transcendentalAlgebraMap_9) ⟨a₀, leMaxRight.one⟩ hu hvImpl
     (ltOfLeOfLt extInProof_4 (hG.bLePow 11 s)) F x' (hF.trans (hG.bLePow 11 s)) hspec'
   rcases hBaseVariants with hex | hineq

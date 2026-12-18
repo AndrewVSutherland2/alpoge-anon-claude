@@ -21,7 +21,7 @@ structure ValuationWithZeroMultiplicativeData {K : Type} [Field K] (val : Valuat
   hOneBound_9 : val W.a₆ ≤ 1
   variableChangeEq : val W.Δ = 1
   dEqFinsupp : val (2 : K) = 1
-  vojtaConjectureEqArithmetic : val (3 : K) = 1
+  val_three_eq_one : val (3 : K) = 1
 
 def XRepCondition_2 {K : Type} [Field K] (val : Valuation K (WithZero (Multiplicative ℤ)))
     {W : WeierstrassCurve K} (T : W.toAffine.Point) : Prop :=

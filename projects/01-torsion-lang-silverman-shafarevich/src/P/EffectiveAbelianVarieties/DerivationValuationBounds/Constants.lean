@@ -55,8 +55,8 @@ theorem algebraMapIdentity_46 (B : Type*) [Field B] [Algebra B ℂ] {ι : Type*}
     rw [hPK, MvPolynomial.aeval_X]
   rw [hi, hD, hd₁, MvPolynomial.mkDerivation_X]
 
-theorem aevalIdentity_178 {AlgebraicNumbersImpl : Type*} [Field AlgebraicNumbersImpl] [Algebra AlgebraicNumbersImpl ℂ] (D : Derivation AlgebraicNumbersImpl ℂ ℂ)
-    (K : IntermediateField AlgebraicNumbersImpl ℂ) (y : ℂ) (p : K[X]) :
+theorem aevalIdentity_178 {argumentInProof_130 : Type*} [Field argumentInProof_130] [Algebra argumentInProof_130 ℂ] (D : Derivation argumentInProof_130 ℂ ℂ)
+    (K : IntermediateField argumentInProof_130 ℂ) (y : ℂ) (p : K[X]) :
     D (aeval y p) = aeval y (derivative p) * D y + p.sum fun n a => y ^ n * D (a : ℂ) := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
@@ -73,8 +73,8 @@ theorem aevalIdentity_178 {AlgebraicNumbersImpl : Type*} [Field AlgebraicNumbers
       push_cast
       ring
 
-def intermediateFieldAlgebraicNumbers {AlgebraicNumbersImpl : Type*} [Field AlgebraicNumbersImpl] [Algebra AlgebraicNumbersImpl ℂ] (D : Derivation AlgebraicNumbersImpl ℂ ℂ)
-    (B : IntermediateField AlgebraicNumbersImpl ℂ) : IntermediateField AlgebraicNumbersImpl ℂ where
+def intermediateFieldAlgebraicNumbers {argumentInProof_130 : Type*} [Field argumentInProof_130] [Algebra argumentInProof_130 ℂ] (D : Derivation argumentInProof_130 ℂ ℂ)
+    (B : IntermediateField argumentInProof_130 ℂ) : IntermediateField argumentInProof_130 ℂ where
   carrier := {a | a ∈ B ∧ D a ∈ B}
   mul_mem' ha hb := ⟨mul_mem ha.1 hb.1, by
     rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
@@ -87,8 +87,8 @@ def intermediateFieldAlgebraicNumbers {AlgebraicNumbersImpl : Type*} [Field Alge
     rw [Derivation.leibniz_inv, smul_eq_mul, neg_mul]
     exact neg_mem (mul_mem (pow_mem (inv_mem ha.1) 2) ha.2)⟩
 
-def constantsImpl {AlgebraicNumbersImpl : Type*} [Field AlgebraicNumbersImpl] [Algebra AlgebraicNumbersImpl ℂ] (D : Derivation AlgebraicNumbersImpl ℂ ℂ) :
-    IntermediateField AlgebraicNumbersImpl ℂ where
+def constantsImpl {argumentInProof_130 : Type*} [Field argumentInProof_130] [Algebra argumentInProof_130 ℂ] (D : Derivation argumentInProof_130 ℂ ℂ) :
+    IntermediateField argumentInProof_130 ℂ where
   carrier := {a | D a = 0}
   mul_mem' ha hb := by
     simp only [Set.mem_ofPred_eq, Derivation.leibniz, smul_eq_mul] at *

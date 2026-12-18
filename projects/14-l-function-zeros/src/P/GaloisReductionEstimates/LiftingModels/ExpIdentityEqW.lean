@@ -14,7 +14,7 @@ public import P.GaloisPrimeEstimates.WitnessContexts.LogBound
 noncomputable section
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.FrobNatCastEqNatCastIffTheory
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.FrobNatCastEqNatCastIffTheory
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 theorem decInProof {Γ Δ : Type} {Y : MixedSampleSpace → Δ} {Z : MixedSampleSpace → Γ} (f : Γ → Δ) (h : ∀ ω, Y ω = f (Z ω)) :
@@ -28,11 +28,11 @@ theorem submoduleHA {A B C : Type} [Fintype A] [Fintype B] [Fintype C] {X : Mixe
     ((Equiv.prodAssoc A B C).trans
       ((Equiv.prodCongr (Equiv.refl A) (Equiv.prodComm B C)).trans (Equiv.prodAssoc A C B).symm))
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.FrobNatCastEqNatCastIffTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.FrobNatCastEqNatCastIffTheory
 
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
-open ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.TEqSumEmptyTheory ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.FrobNatCastEqNatCastIffTheory
+open ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.TEqSumEmptyTheory ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.FrobNatCastEqNatCastIffTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
@@ -220,4 +220,4 @@ theorem expIdentityEqW (hH : NeZeroMeasurableConditionCondition L) : ∃ c₂ : 
     rw [dist_comm] at dA
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

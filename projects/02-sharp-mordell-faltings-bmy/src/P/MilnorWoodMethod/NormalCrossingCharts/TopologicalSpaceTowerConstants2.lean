@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.NormalCrossingCharts.TowerConstants
+import P.MilnorWoodMethod.NormalCrossingCharts.CoveringTower
 import P.MilnorWoodMethod.BoundedCocycles.BirationalData
 import P.MilnorWoodMethod.NormalCrossingCharts.Isomorphic
 
@@ -43,7 +43,7 @@ def TopologicalSpaceMulActionCondition_12 : Prop := ∀ (X Z G T : Type) [Topolo
   PullExpCondition C π s L → (∃ t ∉ aevalIdentity_13 C, ChartPushforward C π s (mvPolynomialEqAeval t)) →
   (∀ σ a, C.PowerSeriesCoeffCondition σ → LogCondition_2 σ ψ a → ContinuousOnIccCondition G π σ (MatrixAlgCondition c (-a))) → C.transcendentalEqFinrank ψ ≤ 2 * C.transcendentalEqFinrank L
 
-def TopologicalSpaceTowerConstants_9 : Prop := ∀ (X : Type) [TopologicalSpace X] (A : TowerConstantsImpl X) (i k : ℕ) (V : SpaceMvPolynomialIsCoveringMapOnData (A.GenElimCondition i) k)
+def TopologicalSpaceTowerConstants_9 : Prop := ∀ (X : Type) [TopologicalSpace X] (A : CoveringTower X) (i k : ℕ) (V : SpaceMvPolynomialIsCoveringMapOnData (A.GenElimCondition i) k)
   (L : A.GenElimCondition i → ℝ) (c : ℝ), V.IsConnectedCondition → V.IsCoveringMapOnCondition L → 0 < c →
   (∃ᶠ j in atTop, ∃ h : i ≤ j, c * (A.N j).index ≤ dim ((V.pull (A.polynomialIdentity_2 h)).isBoundedAtImInftyGtModularForm (L ∘ A.polynomialIdentity_2 h))) →
     ∃ f : A.Z → ℂ, PullExpCondition V Quotient.mk'' f L ∧ ∃ z, Quotient.mk'' z ∈ V.Ω ∧ f z ≠ 0
@@ -80,16 +80,16 @@ def TopologicalSpaceElimCondition_2 : Prop := ∀ (n N : ℕ) (X : Type) [Topolo
     (∃ᶠ s in 𝓝[≠] (0 : ℂ), h (σ s) ≠ 0) →
       ∃ γ ζ, AnalyticAtBallCondition (T γ) ζ ∧ ζ 0 ∈ closedBall (T γ).c (T γ).r ∧ σ =ᶠ[𝓝[≠] 0] (T γ).ι ∘ ζ
 
-def TopologicalSpaceTowerConstants_10 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (A : TowerConstantsImpl X) (T : ValuationAlgebraMapNatTraceDualData X n)
+def TopologicalSpaceTowerConstants_10 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (A : CoveringTower X) (T : ValuationAlgebraMapNatTraceDualData X n)
   (θ : X → ℝ) (a : Fin n → ℕ), U.IsConnectedCondition → T.MonoMonotoneFiniteSetoidData U → T.IsomorphicImpl_2 θ (fun ζ => (∏ i, ζ i ^ a i)⁻¹) → A.LogConditionCondition_2 U θ →
   ∀ isOfFinOrderInProof_8 ∈ ball T.c (2 * T.r), ∃ ρ > (0 : ℝ), ∃ m : (Fin n → ℕ) → A.G, ∀ ζ, AnalyticAtBallCondition T ζ → ζ 0 ∈ ball isOfFinOrderInProof_8 ρ →
     A.MonoFamIsClosedIInterData (T.ι ∘ ζ) (IsConj (m fun i => a i * analyticOrderNatAt (fun s => ζ s i) 0))
 
-def TopologicalSpaceTowerConstants_4 : Prop := ∀ (n N : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (A : TowerConstantsImpl X)
+def TopologicalSpaceTowerConstants_4 : Prop := ∀ (n N : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (A : CoveringTower X)
   (T : Fin N → ValuationAlgebraMapNatTraceDualData X n) (θ : X → ℝ) (a : Fin N → Fin n → ℕ), U.IsConnectedCondition → ElimCondition_2 U T →
   (∀ γ, (T γ).IsomorphicImpl_2 θ fun ζ => (∏ i, ζ i ^ a γ i)⁻¹) → A.LogConditionCondition_2 U θ → A.AtTopPullCondition U θ
 
-def TopologicalSpaceTowerConstants_5 : Prop := ∀ (n N : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (A : TowerConstantsImpl X)
+def TopologicalSpaceTowerConstants_5 : Prop := ∀ (n N : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (A : CoveringTower X)
   (T : Fin N → ValuationAlgebraMapNatTraceDualData X n) (θ κ Λ : X → ℝ) (a : Fin N → Fin n → ℕ), U.IsConnectedCondition → ElimCondition_2 U T → ContinuousOn κ U.Ω →
   ContinuousOn Λ U.Ω → (∀ γ, ((T γ).IsomorphicImpl_2 θ fun ζ => (∏ i, ζ i ^ a γ i)⁻¹) ∧ (T γ).CharZeroSchemeCondition Λ ∧
     (T γ).IsomorphicImpl_2 κ fun ζ => (T γ).J ((T γ).ι ζ) / divNatInProof (a γ) ζ) → A.LogConditionCondition_2 U θ → A.GenusConditionDerivationCondition U κ Λ

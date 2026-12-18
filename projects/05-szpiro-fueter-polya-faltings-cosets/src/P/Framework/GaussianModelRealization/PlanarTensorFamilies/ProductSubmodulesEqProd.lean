@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ComapSubmodule
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ScalarColumnImage2
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Comap
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Column
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.Pattern
 
 @[expose] public section
@@ -78,7 +78,7 @@ theorem mulIdentity_69 (t u : mvPolynomialMatrix A) (t' u' : mvPolynomialMatrix 
   simp only [withLpIdentity, kroneckerMapTraceEnd.expIdentity_8, expIdentity_49, Prod.ext_iff, aevalIdentityIdentity_4]
   rw [mulIdentity_289 F s G t u t' u' (fun β α => aevalIdentity_3 (β = α)) fun β α => aevalIdentity_3 (β = α), mul_mul_mul_comm]
 
-theorem productSubmodulesEqProd_2 (Y : P → kroneckerMapTraceEnd) : (IteNeRightIffFlatTheory.productSubmodules Y).ex F G = ∏ p, (Y p).ex F G := by
+theorem productSubmodulesEqProd_2 (Y : P → kroneckerMapTraceEnd) : (IteNeRightIffFlatTheory.pi Y).ex F G = ∏ p, (Y p).ex F G := by
   by_cases h : ∀ p, (Y p).T ≠ 0
   · simp only [kroneckerMapTraceEnd.expIdentity_20 F G (IteNeRightIffFlatTheory.productSubmodulesNeZero h), kroneckerMapTraceEnd.expIdentity_20 F G (h _), IteNeRightIffFlatTheory.productSubmodulesEqSum_2 F Y h, sum_div,
       Real.exp_sum]
@@ -89,22 +89,22 @@ theorem productSubmodulesEqProd_2 (Y : P → kroneckerMapTraceEnd) : (IteNeRight
 variable [DecidableEq P] {𝒜 ℬ : P → Type} [∀ p, Fintype (𝒜 p)] [∀ p, Fintype (ℬ p)]
   (t : ∀ p, mvPolynomialMatrix (ℬ p)) (u : ∀ p, mvPolynomialMatrix (𝒜 p)) (k : ∀ p, ℬ p → 𝒜 p → ℚ)
 
-private theorem productSubmodulesEqInl (z) : (integralIdentityIdentity_2 s (mvPolynomialMatrix.productSubmodules t) (mvPolynomialMatrix.productSubmodules u) fun β α => ∏ p, k p (β p) (α p)).T z =
+private theorem productSubmodulesEqInl (z) : (integralIdentityIdentity_2 s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u) fun β α => ∏ p, k p (β p) (α p)).T z =
     ∏ p, ∑ β, ∑ α, k p β α * (t p).T β (fun l => z (.inl ⟨p, l⟩)) * (u p).T α fun l => z (.inr ⟨p, l⟩) := by
   refine Eq.symm ((Fintype.prod_sum _).trans (sum_congr rfl fun β _ => (Fintype.prod_sum _).trans
     (sum_congr rfl fun α _ => ?_)))
   exact prod_mul_distrib.trans (congrArg (· * _) prod_mul_distrib)
 
-private theorem productSubmodulesEqInl_3 (K) (z) : (integralIdentityIdentity_2 s (mvPolynomialMatrix.productSubmodules t) (mvPolynomialMatrix.productSubmodules u) K).supportLeUniv z =
+private theorem productSubmodulesEqInl_3 (K) (z) : (integralIdentityIdentity_2 s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u) K).supportLeUniv z =
     ∑ p, ((t p).supportLeUniv (fun l => z (.inl ⟨p, l⟩)) + (u p).supportLeUniv fun l => z (.inr ⟨p, l⟩)) :=
   (inlIdentity_5 ..).trans ((congrArg₂ (· + ·) (mvPolynomialMatrix.productSubmodulesEqSum ..) (mvPolynomialMatrix.productSubmodulesEqSum ..)).trans sum_add_distrib.symm)
 
 omit [DecidableEq P] in
-private theorem productSubmodulesEqInl_2 (z) : (IteNeRightIffFlatTheory.productSubmodules fun p => integralIdentityIdentity_2 s (t p) (u p) (k p)).supportLeUniv z =
+private theorem productSubmodulesEqInl_2 (z) : (IteNeRightIffFlatTheory.pi fun p => integralIdentityIdentity_2 s (t p) (u p) (k p)).supportLeUniv z =
     ∑ p, ((t p).supportLeUniv (fun l => z ⟨p, .inl l⟩) + (u p).supportLeUniv fun l => z ⟨p, .inr l⟩) :=
   (IteNeRightIffFlatTheory.productSubmodulesEqSum ..).trans (sum_congr rfl fun _ _ => inlIdentity_5 ..)
 
-theorem productSubmodulesEqProd_3 : (integralIdentityIdentity_2 s (mvPolynomialMatrix.productSubmodules t) (mvPolynomialMatrix.productSubmodules u) fun β α => ∏ p, k p (β p) (α p)).ex F G =
+theorem productSubmodulesEqProd_3 : (integralIdentityIdentity_2 s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u) fun β α => ∏ p, k p (β p) (α p)).ex F G =
     ∏ p, (integralIdentityIdentity_2 s (t p) (u p) (k p)).ex F G := by
   rw [← productSubmodulesEqProd_2]
   refine kroneckerMapTraceEnd.notNotIteTrueEq F G ?_ ?_
@@ -129,7 +129,7 @@ theorem expIdentity_56 (h : ∀ p, Nonempty (𝒜 p)) : Real.exp (-(s * Real.log
     ← sum_neg_distrib, sum_div, Real.exp_sum]
 
 theorem productSubmodulesEqProd (t u : ∀ p, mvPolynomialMatrix (𝒜 p)) :
-    (evalEqZero s (mvPolynomialMatrix.productSubmodules t) (mvPolynomialMatrix.productSubmodules u)).ex F G = ∏ p, (evalEqZero s (t p) (u p)).ex F G := by
+    (evalEqZero s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u)).ex F G = ∏ p, (evalEqZero s (t p) (u p)).ex F G := by
   by_cases h : ∀ p, Nonempty (𝒜 p)
   · simp only [withLpIdentity, kroneckerMapTraceEnd.expIdentity_8, expIdentity_56 s G h, funext_iff, aevalIdentityIdentity_16, prod_mul_distrib]
     rw [productSubmodulesEqProd_3 F s G t u fun _ β α => aevalIdentity_3 (β = α)]

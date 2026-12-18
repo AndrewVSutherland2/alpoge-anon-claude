@@ -96,7 +96,7 @@ theorem logBound_136 (hn : 0 < n) (h : moveCarrier s I E j n τ ≠ 0) (e : E) :
     fun i => Fintype.piFinset fun k => univ.image (UniformDyadicSample.lab (s.x (i k) e)))
     (fun p k => (.inl (p.1 k), p.2 k)) (fun x hx => ?_) ?_
   · obtain ⟨r, i, ω, hr, rfl⟩ := evalIdentityIdentity_5 hx
-    exact ⟨⟨i, _⟩, mem_sigma.2 ⟨mem_filter.2 ⟨mem_univ _, hr.scalarColumnImage⟩,
+    exact ⟨⟨i, _⟩, mem_sigma.2 ⟨mem_filter.2 ⟨mem_univ _, hr.column⟩,
       Fintype.mem_piFinset.2 fun k => mem_image_of_mem _ (mem_univ (ω k))⟩, rfl⟩
   rw [card_sigma, Nat.cast_sum, Real.exp_add]
   refine (sum_le_card_nsmul _ _ (Real.exp (∑ c, logUniv_2 (s.x c e) I j * inlInr_17 τ c))

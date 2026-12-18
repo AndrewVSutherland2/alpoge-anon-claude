@@ -4,7 +4,7 @@ public import P.Framework.DyadicCycleBound.MatchingTransfer.ArithmeticAction
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+namespace ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer
 open Finset hPowIdentity_7 Classical
 open MulUnusedSectionVarsTheory (zMod)
 open W (F)
@@ -138,4 +138,4 @@ lemma submoduleEqMatrix_4 (C : submoduleMatrix_23 π) (x : J × Bool × L → F)
     funext fun p => by simpa [C.inv] using (h.1 (C.σ false p.1) p.2).symm⟩).symm
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.HeightTransferImpl
+end ArithmeticProofFramework.DyadicCycleBound.MatchingTransfer

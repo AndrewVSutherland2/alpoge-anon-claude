@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial Equiv
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial Equiv
 open Classical
 
 namespace hnnInProof_4
@@ -1239,14 +1239,14 @@ theorem powLeEquiv {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivatio
   have hxa : x0 / a ≤ s := (div_le_iff₀ ha).2 h0
   have hPowEqOneLeRpow : x1 / a ≤ s := (div_le_iff₀ ha).2 h1
   have hSumUnivSixIdentity : s ^ 6 * X < X := mul_lt_of_lt_one_left hX (pow_lt_one₀ zero_le hs (by norm_num))
-  set scaledMinorValuationRatio := subringIdentity D (v 1 / v 3) * subringIdentity D (v 0 / v 1) / v 2 with hMulEqBy_105
-  have hmn : w scaledMinorValuationRatio = mvPolynomialBound_5 * hAddNeOff / a := by
+  set aevalEqZero := subringIdentity D (v 1 / v 3) * subringIdentity D (v 0 / v 1) / v 2 with hMulEqBy_105
+  have hmn : w aevalEqZero = mvPolynomialBound_5 * hAddNeOff / a := by
     rw [hMulEqBy_105, map_div₀, map_mul, h2aImpl]
   have hE : v 0 * prodMemF D δ q (v ∘ Equiv.swap 0 2) / v 2 ^ 2 + subringIdentity D (v 1 / v 3) * gam D v / v 2 =
-      scaledMinorValuationRatio + (subringIdentity D (v 1 / v 3) * subringIdentity D (v 2 / v 3) / v 2 +
+      aevalEqZero + (subringIdentity D (v 1 / v 3) * subringIdentity D (v 2 / v 3) / v 2 +
         v 0 * prodMemF D δ q (v ∘ Equiv.swap 0 2) / v 2 ^ 2) := by
     rw [hMulEqBy_105]; unfold gam; ring
-  have hr1 : w (subringIdentity D (v 1 / v 3) * subringIdentity D (v 2 / v 3) / v 2) < w scaledMinorValuationRatio := by
+  have hr1 : w (subringIdentity D (v 1 / v 3) * subringIdentity D (v 2 / v 3) / v 2) < w aevalEqZero := by
     rw [hmn, map_div₀, map_mul, h2aImpl]
     set hSubringIdentityEqBy := w (subringIdentity D (v 2 / v 3))
     show mvPolynomialBound_5 * hSubringIdentityEqBy / a < mvPolynomialBound_5 * hAddNeOff / a
@@ -1268,9 +1268,9 @@ theorem powLeEquiv {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivatio
     rw [subringIdentityIdentity_181, subringIdentityIdentity_181]
     exact max_le hjn
       (max_le (le_max_of_le_right (le_max_left _ _)) (le_max_of_le_right (le_max_right _ _)))
-  have htermImpl : ∀ t : Γ, c * (x0 * t ^ 2 / a ^ 2) ^ 7 < X → x0 * t ^ 2 / a ^ 2 < w scaledMinorValuationRatio := by
+  have htermImpl : ∀ t : Γ, c * (x0 * t ^ 2 / a ^ 2) ^ 7 < X → x0 * t ^ 2 / a ^ 2 < w aevalEqZero := by
     intro t ht; rw [hmn]; exact key _ ht
-  have hmax : x0 * max mvPolynomialInProof_56 (max mvPolynomialBound_5 submoduleInProof_700) ^ 2 / a ^ 2 < w scaledMinorValuationRatio := by
+  have hmax : x0 * max mvPolynomialInProof_56 (max mvPolynomialBound_5 submoduleInProof_700) ^ 2 / a ^ 2 < w aevalEqZero := by
     rcases max_choice mvPolynomialInProof_56 (max mvPolynomialBound_5 submoduleInProof_700) with hm | hm <;> rw [hm]
     · refine htermImpl _ (lt_of_le_of_lt ?_ hSumUnivSixIdentity)
       have e : c * (x0 * mvPolynomialInProof_56 ^ 2 / a ^ 2) ^ 7 = (x0 / a) ^ 6 * (x0 * x1 * mvPolynomialInProof_56 ^ 7 / a ^ 2) ^ 2 := by
@@ -1290,13 +1290,13 @@ theorem powLeEquiv {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivatio
         rw [e]
         refine mul_le_mul' (pow_le_pow_left₀ zero_le hxa 6) (le_trans ?_ hnnInProof_3)
         exact pow_le_pow_left₀ zero_le (mul_le_mul' hPowEqOneLeRpow le_rfl) 2
-  have hr2Impl : w (v 0 * prodMemF D δ q (v ∘ Equiv.swap 0 2) / v 2 ^ 2) < w scaledMinorValuationRatio := by
+  have hr2Impl : w (v 0 * prodMemF D δ q (v ∘ Equiv.swap 0 2) / v 2 ^ 2) < w aevalEqZero := by
     refine lt_of_le_of_lt ?_ hmax
     rw [map_div₀, map_mul, map_pow, h2aImpl, div_le_iff₀ (pow_pos ha 2),
       div_mul_cancel₀ _ (pow_pos ha 2).ne']
     exact mul_le_mul' le_rfl coneInProof_47
   have hw : w (v 0 * prodMemF D δ q (v ∘ Equiv.swap 0 2) / v 2 ^ 2 + subringIdentity D (v 1 / v 3) * gam D v / v 2) =
-      w scaledMinorValuationRatio := by
+      w aevalEqZero := by
     rw [hE]
     exact Valuation.map_add_eq_of_lt_left w (Valuation.map_add_lt w hr1 hr2Impl)
   unfold isUnitIffEval

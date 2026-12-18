@@ -5,9 +5,9 @@ noncomputable section
 namespace Arithmetic.MilnorWood.MarkedCurves.CardNatAbsCondition
 
 open Set Filter Topology Metric
-open GenusImpl (small IsAdmissibleNotInPrimeCondition)
+open PointedCurveNormalForms (small IsAdmissibleNotInPrimeCondition)
 open FormsL2Norm (adjugateEqPerm aIdentity PosDefOrderCondition)
-open GenusImpl (small IsAdmissibleNotInPrimeCondition)
+open PointedCurveNormalForms (small IsAdmissibleNotInPrimeCondition)
 open FormsL2Norm (adjugateEqPerm aIdentity PosDefOrderCondition)
 
 namespace containsSpecialLinear_3

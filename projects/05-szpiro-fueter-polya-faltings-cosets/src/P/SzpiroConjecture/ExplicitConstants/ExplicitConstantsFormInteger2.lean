@@ -43,7 +43,7 @@ theorem rangeFactorialExplicitConstants :
     (hpropHdet_2 unfoldLogCondition castNonnegLogNonneg corollariesInProof_82)
     primeCondition_14.2.1 primeCondition_14.2.2 (corollariesInProof_101 _ explicitConstantsFormInteger)
 
-theorem explicitConstantsFormInteger_11 : PrimeConditionIsOfFinAddOrder_2 (jumpVojtaConst (ExplicitConstantsForm.integerConstant 49)) :=
+theorem explicitConstantsFormInteger_11 : PrimeConditionIsOfFinAddOrder_2 (canonicalHeightLowerConst (ExplicitConstantsForm.integerConstant 49)) :=
   hpropHdetPrimeCondition unfoldLogCondition hstepNaiveHeight castNonnegLogNonneg
     corollariesInProof_82 corollariesInProof_101 rangeFactorialAddBound eraseImage
     hcountHMdef rangeFactorialOneDivPos _ explicitConstantsFormInteger

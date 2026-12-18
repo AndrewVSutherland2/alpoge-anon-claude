@@ -53,7 +53,7 @@ theorem modExistsDim (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonica
     exact ⟨c, fun 𝒢 i => monoModel (o 𝒢 i) (l ⟨𝒢, fun F m => v F ⟨(p1 _ F R _ (i F m).1).1, fun μ => by
       exact_mod_cast (p1 _ F R _ (i F m).1).2 μ⟩, rfl⟩)⟩
   choose setInProof_3 hEqInProof_40 k c k' using k
-  obtain ⟨b, b1Impl, b2Impl, b3Impl, b4Impl⟩ : ∃ b, PureShimuraBounds.ContainsSpecialLinearImpl b ∧ Fintype.card (OptimalSubvarieties.elimAddCases g r M × Fin ((S.C B.D).r M)) ≤ b ∧ b₀ ≤ b ∧ (g + r) ^ 2 + B.E.n ≤ b :=
+  obtain ⟨b, b1Impl, b2Impl, b3Impl, b4Impl⟩ : ∃ b, PureShimuraBounds.IsLarge b ∧ Fintype.card (OptimalSubvarieties.elimAddCases g r M × Fin ((S.C B.D).r M)) ≤ b ∧ b₀ ≤ b ∧ (g + r) ^ 2 + B.E.n ≤ b :=
     (((Filter.eventually_ge_atTop 65536).and ((Filter.eventually_ge_atTop _).and ((Filter.eventually_ge_atTop _).and
       (Filter.eventually_ge_atTop _))))).exists
   obtain ⟨C, c1, c2⟩ : ∃ C : ℕ → ℕ, Monotone C ∧ ∀ R j, j ≤ R → c j R ≤ C R := ⟨_, (partialSups fun R => partialSups (c · R) R).monotone,

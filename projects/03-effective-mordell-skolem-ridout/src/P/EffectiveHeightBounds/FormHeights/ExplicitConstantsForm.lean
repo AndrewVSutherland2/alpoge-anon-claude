@@ -36,7 +36,7 @@ theorem mulLeMulOfNonnegRightCastLe_6 {n e d A A' : ℕ} (h : NumberFieldFinrank
 def abcStatementTower_3 (n e d : ℕ) : ℕ := 2 ^ 2 ^ AbcStatement.tower 4 (n + e + d + 440)
 
 namespace ExplicitConstantsFormImpl
-open LamIdentityAbcStatementCondition
+open ConstantTowerBounds
 
 variable {y n N q d t s u : ℕ}
 

@@ -6,7 +6,7 @@ import P.ClassFieldTheory.HerbrandQuotients.QuotientGroupEqOrderOf
 import P.ClassFieldTheory.HerbrandQuotients.MulIdentity
 import P.ClassFieldTheory.HerbrandQuotients.SubmoduleFieldEquiv
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -21,7 +21,7 @@ open NumberField NumberField.InfinitePlace
 variable {K M : Type} [Field K] [NumberField K] [Field M] [NumberField M] [Algebra K M]
   [IsGalois K M] {v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)}
 
-open DeductionImpl.ArtinReciprocity.AddMonoidEndTheory
+open ClassFieldTheory.ArtinReciprocity.AddMonoidEndTheory
 
 private theorem linearIndependentGtIsIntegral (K M : Type) [Field K] [NumberField K] [Field M] [NumberField M]
     [Algebra K M] [IsGalois K M] :
@@ -331,4 +331,4 @@ end NormIndex
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

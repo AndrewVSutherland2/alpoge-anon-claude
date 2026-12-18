@@ -6,7 +6,7 @@ open Set Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {R R' : Type} [CommRing R] [CommRing R']
 
@@ -114,7 +114,7 @@ theorem orderIdentity_13 {m : ℤ} {y : R⸨X⸩} (hy : AbsoluteValueMvPolynomia
 
 end Arithmetic.MilnorWood.PointedCurveAlgebra
 
-namespace Arithmetic.MilnorWood.GenusImpl.CoeffCondition_2
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.CoeffCondition_2
 open PointedCurveAlgebra
 
 variable {R R' : Type} [CommRing R] [CommRing R'] {k l : ℕ} {y z : R⸨X⸩}
@@ -149,10 +149,10 @@ theorem coeffInProof_8 (hy : CoeffCondition_2 k y) (hz : AbsoluteValueMvPolynomi
   (hz.intermediateFieldGt (hy.arithmeticInProof_124.smul _)).succAevalIff (by
     rw [HahnSeries.coeff_sub, HahnSeries.coeff_smul, hy.1, smul_eq_mul, mul_one, sub_self])
 
-end Arithmetic.MilnorWood.GenusImpl.CoeffCondition_2
+end Arithmetic.MilnorWood.PointedCurveNormalForms.CoeffCondition_2
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {R R' : Type} [CommRing R] [CommRing R']
 

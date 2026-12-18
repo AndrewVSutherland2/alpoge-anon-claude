@@ -225,9 +225,9 @@ theorem comapDistinct (w : MemPtsSubMembershipCondition) (h : SubsemiringDepMatr
     refine QuotientGroup.eq.2 (Subgroup.mem_subgroupOf.2 (Set.mem_of_eq_of_mem (eq_inv_of_mul_eq_one_right (a := γ') (by_contra fun d => ?_))
       (Γ'.inv_mem ⟨_, m, e2, e1⟩)))
     have k := ((w H W I.o'.1 I.o'.2.1 I.o'.2.2.1 3 W _ (t1 δ')).2 _ (mul_mem m' (δ⁻¹ * δ').2) d dvd_rfl).1
-    have constantZeroImpl : (1 : ℝ) < W ^ (b + 1) := one_lt_pow₀ (by linarith) b.succ_ne_zero
+    have argumentInProof_141 : (1 : ℝ) < W ^ (b + 1) := one_lt_pow₀ (by linarith) b.succ_ne_zero
     have k2Impl := algebraicNumbersEqAlgebraic I.o.1 t ((subringIdealIdentity (v.1 (g1 δ))).2 _ (I.L.zModIff (t1 δ).1).1) ((subringIdealIdentity (v.1 (g1 δ'))).2 _ (I.L.zModIff (t1 δ').1).1)
-      (e ▸ subgroupInProof_2 δ) (subgroupInProof_2 δ') (by rw [Nat.cast_pow]; exact pow_le_one₀ (by positivity) ((div_le_one (by linarith)).2 constantZeroImpl.le))
+      (e ▸ subgroupInProof_2 δ) (subgroupInProof_2 δ') (by rw [Nat.cast_pow]; exact pow_le_one₀ (by positivity) ((div_le_one (by linarith)).2 argumentInProof_141.le))
     rw [← mul_inv_cancel_left (γ δ') (γ δ), idealIdentityIdentity_2, ← mulVec_mulVec, ← mulVec_sub, idealIdentityMulVecMulVecEq (subringIdealIdentity (v.1 (g1 δ'))).1, ← matrixEqIdealIdentity,
       show matrixInProof_6 _ *ᵥ (_ + c) = _ from (mulVec_add _ _ _).trans (congrArg₂ _ (matrixIdentity_242 e2 _) (I.subEqMul (v.1 m) e1)), add_sub_add_right_eq_sub,
       ← mulVec_sub, I.L.atTopElim, I.L.residueIffSub, Nat.cast_pow, one_div, inv_pow, le_mul_inv_iff₀ (by positivity)] at k2Impl

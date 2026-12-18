@@ -12,7 +12,7 @@ public import P.ResidueBoxFamilies.RampProfiles.LogLeOfApply
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ExistsOneDivInvAnti
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.CoefficientNormLeTrans
 public import P.RationalPointApproximation.FamilyOperations.PointsHy
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxProfiles.RationalPointProperty.Chart
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.UnivCard
 public import P.GaloisPrimeEstimates.WitnessContexts.LogBound
@@ -44,7 +44,7 @@ theorem logLePow_78 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
     ∀ S : NeZeroMvPolynomialMatrixBoxData w sc h η σ₀ g q D R o ε (3 * sc.n * Real.log sc.Y) U δ,
       ∃ ζ : ∀ α : σ₀ × Fin (r + 1), NeZeroFamZModCellData w sc q' ((matrixInProof_103 r (g α.1) α.2).of_applyInProof h η),
         (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) ∧
-        CondSuccCondition (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair) (FamImpl.productSubmodules fun α => (ζ α).toFamImpl)
+        CondSuccCondition (famBox_10 r S.st.y q' (Real.toNNReal (2 / 5 * h)) unpairPair) (FamImpl.pi fun α => (ζ α).toFamImpl)
           ((C * ε + C * r ^ 2 * o + Θ ^ (-A)) * Real.sqrt (Fintype.card (σ₀ × Fin (r + 1)))) := by
   obtain ⟨hPowBound_171, hI⟩ := PowLeHqTheory.powBoundInProof_374 hH hT
   obtain ⟨hSubringConditionPowBound, hF⟩ := PowLeNamesTheory.CeilNonnegThinTheory.logLeOfApply hH
@@ -236,7 +236,7 @@ theorem logLePow_78 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
         (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.artinLSeriesFilter_2 i) 0 (famBox_5 r S.st.y)))
       (FamImpl.smul (ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.artinLSeriesFilter_2 i))
         (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.artinLSeriesFilter_2 i) 0
-          (famBox_5 r (FamImpl.productSubmodules fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl))))
+          (famBox_5 r (FamImpl.pi fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl))))
       (4 * (r * Real.sqrt (r + 1) * equivRefl)) := fun i =>
     existsEqAddOfLeIterateAddApplySubset (CondSuccCondition.smul _ (ShiftedCoefficientFamilies.evalIdentity_33 (q' := fun _ : σ₀ × Fin (r + 1) => q') _ 0 hrows))
       (mul_le_mul_of_nonneg_right (algebraMapInProof_149 _) hRangeDistinct_2)
@@ -261,7 +261,7 @@ theorem logLePow_78 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
   have h2 : CondSuccCondition (ArtinLSeries.Filter.famInProof_3 (Real.toNNReal (2 / 5 * h)) (Fintype.card σ₀ * R₀) fun v =>
         ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') v 0 (famBox_5 r S.st.y))
       (ArtinLSeries.Filter.famInProof_3 (Real.toNNReal (2 / 5 * h)) (Fintype.card σ₀ * R₀) fun v =>
-        ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') v 0 (famBox_5 r (FamImpl.productSubmodules fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
+        ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') v 0 (famBox_5 r (FamImpl.pi fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
       (3 * (4 * (r * Real.sqrt (r + 1) * equivRefl) + 2 / (2 / 5 * h))) := by
     have h0 := CondSuccCondition.smul 3 (CondSuccCondition.aevalEqAlgebraMap ArtinLSeries.Filter.injectiveInProof_2 hptImpl (by norm_num) hNNRealIdentity_2 (Fintype.card σ₀ * R₀) hlab)
     refine existsEqAddOfLeIterateAddApplySubset h0 (le_of_eq ?_)
@@ -279,7 +279,7 @@ theorem logLePow_78 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
       ζ.toFamImpl = (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl ∧ ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := fun α => ResidueFamilyEstimates.existsOneDivInvAnti hByIdentity hLogIdentity_333 (J₀ α)
   choose ζ hPowEqYIdentity hCardIdentity_49 using hζ
   refine ⟨ζ, hCardIdentity_49, ?_⟩
-  have hpi : (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) = FamImpl.productSubmodules fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
+  have hpi : (FamImpl.pi fun α => (ζ α).toFamImpl) = FamImpl.pi fun α => (J₀ α).toNeZeroSubmoduleZModDigitsData.toFamImpl := by
     congr 1
     funext α
     exact hPowEqYIdentity α

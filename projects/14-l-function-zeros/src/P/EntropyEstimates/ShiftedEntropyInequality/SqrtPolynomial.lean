@@ -77,7 +77,7 @@ def matrixInProof_317 {R : Type*} [CommRing R] (r : ℕ) (v : Fin 3) : Matrix (F
 def toSubmoduleAlg {R : Type*} [CommRing R] {r : ℕ} (v : Fin 3) (Z : Fin (r + 1) → R) : Fin (r + 1) → R :=
   matrixInProof_317 r v *ᵥ Z
 
-def artinLSeriesFilter {κ r N : ℕ} (Y : Fin κ → Fin (r + 1) → ℤ) (Ξ : Fin κ → Fin (r + 1) → ZMod N) :
+def residueEncoding {κ r N : ℕ} (Y : Fin κ → Fin (r + 1) → ℤ) (Ξ : Fin κ → Fin (r + 1) → ZMod N) :
     Fin κ → Fin (r + 1) → ℤ :=
   fun k l => (N : ℤ) * Y k l + ((Ξ k l).val : ℤ)
 

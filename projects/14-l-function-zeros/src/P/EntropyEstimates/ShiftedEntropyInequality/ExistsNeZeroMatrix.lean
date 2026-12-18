@@ -33,13 +33,13 @@ private theorem coreEqSpan (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.
     (hE : IsUniformLocal fun o α => E α o) :
     (w.core P).evalEqZero_2 (boxSum Finset.univ fun k : Fin κ =>
         ZeroFreeHalfPlane.Cone.lNeCard (w.sys P h7) n a (fun o i => E (k, i) o)) =
-      boxSum Finset.univ fun α : matrixInProof_2 κ m => w.coneImpl P n (a α.2) (E α) := by
+      boxSum Finset.univ fun α : matrixInProof_2 κ m => w.localDigitFiltration P n (a α.2) (E α) := by
   classical
   have hHyx := evalAddMonoidHomZMod hE
   obtain ⟨K, hK, hmem, -⟩ := matrixConditionMembership (cardZModGt hE) (x := fun α => spanRange (w.sys P h7) n (a α.2) (E α))
     fun α => ⟨(ZeroFreeHalfPlane.Cone.spanRange_4 (w.sys P h7) (ha α)).isCentered _ (hHyx α),
       (ZeroFreeHalfPlane.Cone.spanRange_4 (w.sys P h7) (ha α)).eqv.aevalEqU (hHyx α)⟩
-  simp only [PairMemDomUpperData.coneImpl, h7, ↓reduceDIte]
+  simp only [PairMemDomUpperData.localDigitFiltration, h7, ↓reduceDIte]
   rw [← Core.spanIdentity_10]
   congr 1
   rw [SmulBoxMatrixInfixlData.spanIdentity_15 hK (w := fun α : matrixInProof_2 κ m => spanRange (w.sys P h7) n (a α.2) (E α)) hmem]
@@ -114,7 +114,7 @@ theorem existsNeZeroMatrix_17 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemD
       (B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q), IsUniformLocal B →
       sc.ω.EvalGtNcardCondition (1 / 8) fun P => ∀ (h7 : 7 ≤ (P : ℕ)) (Z : MixedSampleSpace → Fin κ → Fin (m + 1) → ZMod ((P : ℕ) ^ sc.n)),
         SubmoduleCondition_2 sc.τ (fun α o => Z o α.1 α.2) (fun α o => ((B o α).val : ℤ)) →
-        dist (w.A.reduceFiltration P ((FamImpl.productSubmodules fun α : matrixInProof_2 κ m => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B))
+        dist (w.A.reduceFiltration P ((FamImpl.pi fun α : matrixInProof_2 κ m => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B))
           ((w.core P).evalEqZero_2 (boxSum Finset.univ fun k : Fin κ =>
             coneRev (w.sys P h7) sc.n a (fun ω => Z ω k) (some 0))) ≤ ResidueFamilyEstimates.oneInProof sc 4 := by
   classical
@@ -154,7 +154,7 @@ theorem existsNeZeroMatrix_17 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemD
   simp only [one_smul] at hOrderOfEqP
   have hCardEqStep := TotalDegreeRegularCondition.inductionOnEmptyMem sc.ω (Finset.univ : Finset (matrixInProof_2 κ m)) (fun _ => sc.e)
     (fun α P => ∀ E : MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), ZModCondition_2 sc.τ E (lieLeNorm fun o => B o α) →
-      dist (w.A.reduceFiltration P (x α)) (w.coneImpl P sc.n (a α.2) E) ≤ sc.e)
+      dist (w.A.reduceFiltration P (x α)) (w.localDigitFiltration P sc.n (a α.2) E) ≤ sc.e)
     fun α _ => (J α).names _ (hCells α)
   simp only [Finset.sum_const, nsmul_eq_mul, Finset.card_univ] at hCardEqStep
   have hcard : (Fintype.card (matrixInProof_2 κ m) : ℝ) = N - 1 := by rw [hXIdentity_2]; push_cast; ring
@@ -179,11 +179,11 @@ theorem existsNeZeroMatrix_17 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemD
   rw [finiteIndexInProof_17, coreEqSpan w P h7 sc.n a ha E hZImpl.1]
   show dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => x α)) _ ≤ _
   have hsum : dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => x α))
-      (boxSum Finset.univ fun α : matrixInProof_2 κ m => w.coneImpl P sc.n (a α.2) (E α)) ≤ 21 * N * sc.e := by
+      (boxSum Finset.univ fun α : matrixInProof_2 κ m => w.localDigitFiltration P sc.n (a α.2) (E α)) ≤ 21 * N * sc.e := by
     calc _ ≤ dist (w.A.reduceFiltration P (boxSum Finset.univ fun α => x α)) (boxSum Finset.univ fun α => w.A.reduceFiltration P (x α)) +
           dist (boxSum Finset.univ fun α => w.A.reduceFiltration P (x α))
-            (boxSum Finset.univ fun α : matrixInProof_2 κ m => w.coneImpl P sc.n (a α.2) (E α)) := dist_triangle _ _ _
-      _ ≤ (20 * N * sc.e + sc.e) + ∑ α : matrixInProof_2 κ m, dist (w.A.reduceFiltration P (x α)) (w.coneImpl P sc.n (a α.2) (E α)) :=
+            (boxSum Finset.univ fun α : matrixInProof_2 κ m => w.localDigitFiltration P sc.n (a α.2) (E α)) := dist_triangle _ _ _
+      _ ≤ (20 * N * sc.e + sc.e) + ∑ α : matrixInProof_2 κ m, dist (w.A.reduceFiltration P (x α)) (w.localDigitFiltration P sc.n (a α.2) (E α)) :=
           add_le_add hm' (distBound_7 _ _ _)
       _ ≤ (20 * N * sc.e + sc.e) + ∑ _α : matrixInProof_2 κ m, sc.e := by
           gcongr with α

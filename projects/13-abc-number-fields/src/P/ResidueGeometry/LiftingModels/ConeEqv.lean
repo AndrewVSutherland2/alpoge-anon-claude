@@ -5,7 +5,7 @@ section
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.DenseGeometryEstimates.CutOutInWeightImpl
+namespace Arithmetic.E.DenseGeometryEstimates.WindowTentLift
 open ArithmeticProofFramework RadialMetricAction IsCompleteCAT0 ResidueGeometry ResidueGeometry.LevelLift
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} {j : ℕ} {η l η' l' : ℝ} {D : PrimeDigitModel W} {G : PrimePowerFiltrationRule W j}
 variable [K : MeasurableSetIndicatorIndicatorClass]
@@ -121,7 +121,7 @@ theorem subfieldInProof_3.lift (hΦ : subfieldInProof_3 O η' l' u Φ) (h' : Res
       ((submoduleMatrixIsClosed _).1.box _ (((submoduleMatrixIsClosed _).1.smul _ _ (submoduleMatrix_3 lamSubmodule.1)).mono (submoduleInjective_2 _ _)) _
         (hu.fix.mono (submoduleInjective _ _))) submoduleZMod_19.1
     have e := monoSubsetUnionRightEq τ plus (aevalIdentity_4 η' l')
-    rw [fixed, lamSubmoduleIdentity lamSubmodule i₂.symm hu.fix (vojtaConjectureEqArithmetic h' ▸ le_add_self), vojtaConjectureEqArithmetic h',
+    rw [fixed, lamSubmoduleIdentity lamSubmodule i₂.symm hu.fix (card_mul_eq_hiEndNNReal_add h' ▸ le_add_self), card_mul_eq_hiEndNNReal_add h',
         add_tsub_cancel_right,
       hΦ.cut (hΦ.aevalEqU h hG), split, ← hEqv_8, isometrySmulLipschitzWithEq, isometrySmulLipschitzWithEq, smul_comm, smul_comm τ, locIdentity τ lamSubmodule.1,
           eqv τ _ u₀,
@@ -200,4 +200,4 @@ theorem subfieldInProof_3.lift (hΦ : subfieldInProof_3 O η' l' u Φ) (h' : Res
     exact ((lipschitzWithProj ((submoduleMatrixIsClosed (submoduleZMod_6 p j 0)).1.projIdentitySmul (submoduleMatrixIsClosed _).2)).dist_le_mul _ _).trans_eq
         (one_mul _)
 
-end Arithmetic.E.DenseGeometryEstimates.CutOutInWeightImpl
+end Arithmetic.E.DenseGeometryEstimates.WindowTentLift

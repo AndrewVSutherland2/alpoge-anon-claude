@@ -27,7 +27,7 @@ theorem powIdentity_498 {D : Dt} (C : D.BaseBaseIsAlgebraicYData) (c : MatrixIsO
   refine ⟨s, r, a, mul_right_cancel₀ (pow_ne_zero k ((map_ne_zero σ).2 hI)) ?_⟩
   linear_combination h1
 
-theorem submoduleInProof_490 (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.CanonicalHeightsImpl) (wo : MonodromyFramework.SubringMatrixCondition) (wz : MinpolyIdentityPderivDivisibility) (disjointCen : SubringPderivDivisibilityCondition) (sl : SL) :
+theorem submoduleInProof_490 (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (cn : BasisAevalIdentityCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (wo : MonodromyFramework.SubringMatrixCondition) (wz : MinpolyIdentityPderivDivisibility) (disjointCen : SubringPderivDivisibilityCondition) (sl : SL) :
     PureShimuraBounds.submoduleInProof_11.MeasurableConditionSubsemiringDep := fun D C c k w R z ζ hq mvPolynomialInProof_7 hK => by
   have H := powIdentity_498 C c wz disjointCen w hq mvPolynomialInProof_7 hK
   have z0 : z ≠ 0 := hq.1

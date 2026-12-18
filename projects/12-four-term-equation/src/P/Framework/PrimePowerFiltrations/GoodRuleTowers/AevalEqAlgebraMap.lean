@@ -24,7 +24,7 @@ theorem aevalIdentityIdentity_17 (hb : PrimeIcoLinearIndependentIndicator p η' 
       simp [hS, z]
   have minus : S.indicator primeInProof_37 μ - aevalIdentity_4 η' l' = 0 := by
     by_cases hS : μ ∈ S <;> simp [hS, tsub_eq_zero_of_le v₁]
-  rw [vojtaConjectureEqArithmetic h']
+  rw [card_mul_eq_hiEndNNReal_add h']
   by_cases hw : μ ∈ window η l
   · rcases lt_trichotomy i j with lt | rfl | gt
     · simp [liftDigitWeight, windowIndicator, ite_apply, hw, lt, lt.ne]
@@ -37,11 +37,11 @@ variable (D) in
 theorem indicatorIdentity_11 (hb : PrimeIcoLinearIndependentIndicator p η' l' primeInProof_36 primeInProof_37) (h : ResidueGeometry.IsAdmissibleWindow p η l) (hS : MeasurableSet S) (c : ℝ≥0)
     {X Y : MixedSampleSpace → ZMod (p ^ (j + 1))} (hE : IsUniformLocal (pairVariables X Y)) :
     c • onePointZMod_13 D η l j X Y ⊞₂ indicatorIdentityZMod D η l j (S.indicator fun _ => l'.toNNReal) (onePointZMod_5 p) X Y (6 : ZMod p) =
-      liftDigitFiltration D η l j c (S.indicator primeInProof_36) (coordinateWronskian 1 6 X Y) ⊞₂ liftDigitFiltration D η l j c (S.indicator primeInProof_37) (coordinateWronskian 1 2 X Y) := by
+      liftDigitFiltration D η l j c (S.indicator primeInProof_36) (natDegreeNeEval_2 1 6 X Y) ⊞₂ liftDigitFiltration D η l j c (S.indicator primeInProof_37) (natDegreeNeEval_2 1 2 X Y) := by
   have hw : MeasurableSet (window η l) := measurableSet_Ioo
   have powMemMem := zModInjectiveIffBijective one_ne_zero 6 hE
-  have e : coordinateWronskian (-4) 1 Y (coordinateWronskian 1 6 X Y) = coordinateWronskian 1 2 X Y := funext fun ω => by
-    simp only [coordinateWronskian, Equiv.apply_symm_apply]
+  have e : natDegreeNeEval_2 (-4) 1 Y (natDegreeNeEval_2 1 6 X Y) = natDegreeNeEval_2 1 2 X Y := funext fun ω => by
+    simp only [natDegreeNeEval_2, Equiv.apply_symm_apply]
     congr 1
     module
   have hNegNeZeroIdentity := zModInjectiveIffBijective (neg_ne_zero.2 (zModNeZero_6 h)) 1 (submoduleHA powMemMem)
@@ -61,10 +61,10 @@ theorem indicatorIdentity_11 (hb : PrimeIcoLinearIndependentIndicator p η' l' p
     funext i
     rw [liftDigitWeight, add_assoc]
     simp [ω]
-  have V : onePointZMod_13 D η l j X Y = digitFiltration D (j + 1) ω (coordinateWronskian 1 6 X Y) ⊞₂ digitFiltration D (j + 1) ω (coordinateWronskian 1 2 X Y) := by
+  have V : onePointZMod_13 D η l j X Y = digitFiltration D (j + 1) ω (natDegreeNeEval_2 1 6 X Y) ⊞₂ digitFiltration D (j + 1) ω (natDegreeNeEval_2 1 2 X Y) := by
     rw [onePointZMod_13, windowDigitFiltration, spanRangeIdentity_5 j.le_succ (fun _ => indicatorBase_2 η l) (indepIff.1 hE).1,
       spanRangeIdentity_5 j.le_succ (fun _ => indicatorBase_2 η l) (indepIff.1 hE).2.1,
-      ← spanIdentityMemRangeEq_2 D hω hω (fun _ _ _ => le_rfl) hE one_ne_zero 6, boxMidIdentityEq, boxMidIdentityEq (digitFiltration D _ ω (coordinateWronskian 1 6 X Y)),
+      ← spanIdentityMemRangeEq_2 D hω hω (fun _ _ _ => le_rfl) hE one_ne_zero 6, boxMidIdentityEq, boxMidIdentityEq (digitFiltration D _ ω (natDegreeNeEval_2 1 6 X Y)),
       ← e, spanIdentityMemRangeEq_2 D hω hω (fun _ _ _ => le_rfl) (submoduleHA powMemMem) (neg_ne_zero.2 (zModNeZero_6 h)) 1]
   have p₁ := hb.hp.indicatorInProof (hS.diff hw)
   have p₂ := hb.hm.indicatorInProof (hS.diff hw)
@@ -95,7 +95,7 @@ theorem aevalEqAlgebraMap (hb : PrimeIcoLinearIndependentIndicator p η' l' prim
   have fix : ∀ v : OnePoint (ZMod p), IsFixedByStabilizer (pairVariables (evenForm (column g 0)) (evenForm (column g 1)))
       (lab x (fun E => l'.toNNReal • G.up (j + 1) E) (evenForm (column g 0)) (evenForm (column g 1)) v) := fun v =>
     (submoduleMatrix_18 hx.isCenteredEquivariant.eqv ny.eqv (zModInfty hE v).1).mono (zModInfty hE v).2.1
-  refine ⟨((submoduleMatrix_36 _).fib _ _ _ fun v _ => fix v).mono hg.rootSharpMordellConjecture, finsuppSingle_5 h hG hg.sp ?_, ?_, ?_, ?_⟩
+  refine ⟨((submoduleMatrix_36 _).fib _ _ _ fun v _ => fix v).mono hg.evenForm_columns_isDeterminedBy, finsuppSingle_5 h hG hg.sp ?_, ?_, ?_, ?_⟩
   · have := AtTopMatrixCondition.ringHomBound h hG (onePointZMod_5 p) (fun v _ => (hx.finsuppEqZMod h hG g v).1) (6 : ZMod p)
     convert this using 1
     rw [finsuppSingleEqFinsupp zero_ne_one, aevalIdentity_8, Finset.sum_const, smul_add, Finsupp.smul_single, Finsupp.smul_single]
@@ -116,7 +116,7 @@ theorem aevalEqAlgebraMap (hb : PrimeIcoLinearIndependentIndicator p η' l' prim
     rw [matrixSubmoduleZMod_2, e]
     exact valuationStrictBound_3 n₁ (leAntisymmTransEq_3 n₂)
   · obtain ⟨-, powMemMem, iA⟩ := indepIff.1 (submoduleZMod_19 (p := p) (j := j))
-    have i := iA.mono hg.rootSharpMordellConjecture fun _ _ e => e
+    have i := iA.mono hg.evenForm_columns_isDeterminedBy fun _ _ e => e
     have u₃ := indepIff.2 ⟨hE, powMemMem, i⟩
     obtain ⟨eqvInProof_51, -, iX⟩ := indepIff.1 (u₃.comp (uniqueApplySymmApply (Equiv.prodAssoc _ _ _)) :
       IsUniformLocal (pairVariables (evenForm (column g 0)) (pairVariables (evenForm (column g 1)) (submoduleZMod_6 p j 2))))

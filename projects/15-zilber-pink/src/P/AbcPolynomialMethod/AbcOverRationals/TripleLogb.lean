@@ -32,8 +32,8 @@ def UniformCriterionBudget (C : ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] 
   ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s a k : ℕ), Fintype.card ι ≤ a → Fintype.card κ ≤ a →
     Fintype.card φ ≤ a → 0 < a → a ≤ k → 0 < n → n ≤ k → s ≤ k → C ι κ φ n s k (F a s n k) (F a s n k)
 
-def AbcStatementRelativeInequalityAt_3 : Prop := SubIffFamCondition_2.LogCardCondition_2 → CardCondition_10 constantFamilyComparisonConstant_2
-def AbcStatementRelativeInequalityAt : Prop := WittCoordinateVanishing.PrimeIsAlgClosedCondition WittCoordinateVanishing.arithmeticExplicitInequalities → ∀ F, CardCondition_10 F → UniformCriterionBudget PairwiseIsCoprimeCondition (towerConstantsSize_3 F)
+def RuleCriterionBudgetOfPrimeFamilies : Prop := SubIffFamCondition_2.LogCardCondition_2 → CardCondition_10 constantFamilyComparisonConstant_2
+def CoprimeCriterionBudgetOfRuleBudget : Prop := WittCoordinateVanishing.PrimeIsAlgClosedCondition WittCoordinateVanishing.arithmeticExplicitInequalities → ∀ F, CardCondition_10 F → UniformCriterionBudget PairwiseIsCoprimeCondition (towerConstantsSize_3 F)
 def CardConditionCondition_2 : Prop := ∀ F, UniformCriterionBudget PairwiseIsCoprimeCondition F → UniformCriterionBudget IntegerPrimeVanishingCriterion (arithmeticInProof_16 F)
 
 def CardConditionLogCondition_2 : Prop := ∀ h t : ℕ, 1000 ≤ t →
@@ -43,8 +43,8 @@ def DepthSizeDepthCondition : Prop := ∀ j : ℕ, 2 ≤ j → IsFirstStageAdmis
 def CardConditionSizeCondition : Prop := CardConditionLogCondition_2 → DepthSizeDepthCondition → CardConditionFactorialCondition → PlaceCarrierPlaceCondition →
   ∀ B, UniformCriterionBudget IntegerPrimeVanishingCriterion B → ∀ j, 2 ≤ j → LogRadicalBoundAbove j (logRadicalCutoff B j)
 def SizeDepthCondition : Prop := ∀ j : ℕ, 2 ≤ j → size j ≤ 2 ^ (48 * j * (depth j + 1))
-def LamIdentityAbcStatementCondition : Prop := ∀ j : ℕ, 2 ≤ j → logRadicalCutoff towerConstantsSize j ≤ AbcStatement.tower 2 (36 * j + 107)
-def AbcStatementTowerCondition : Prop := SizeDepthCondition → LamIdentityAbcStatementCondition
+def LogRadicalCutoffLeTower : Prop := ∀ j : ℕ, 2 ≤ j → logRadicalCutoff towerConstantsSize j ≤ AbcStatement.tower 2 (36 * j + 107)
+def AbcStatementTowerCondition : Prop := SizeDepthCondition → LogRadicalCutoffLeTower
 def NaturalInequalityAtOfLogRadicalBound : Prop := ∀ n B x : ℕ, B ≤ AbcStatement.tower 2 x → LogRadicalBoundAbove (n + 2) B →
   AbcStatement.NaturalInequalityAt (1 / (n + 1)) (AbcStatement.tower 3 (x + 1) : ℕ)
 def CoprimeLogbCondition (A C : ℝ) : Prop := ∀ a b c : ℕ, 0 < a → 0 < b → a.Coprime b → a + b = c → 4 ≤ c →
@@ -55,7 +55,7 @@ def AbcStatementTowerCondition_3 : Prop := ∀ A C : ℕ, 0 < A → (∀ j, 2 �
 
 section
 variable (span : WittCoordinateVanishing.PrimeIsAlgClosedCondition WittCoordinateVanishing.arithmeticExplicitInequalities) (elim : WittCoordinateVanishing.MvPolynomialCertIsHomogeneousData)
-  (aux : ChartVanishingPolynomial.PrimeCharPCondition_6) (level : SubIffFamCondition_2.LogCardCondition_2) (cardIdentityDepHne : AbcStatementRelativeInequalityAt_3) (loc : AbcStatementRelativeInequalityAt)
+  (aux : ChartVanishingPolynomial.PrimeCharPCondition_6) (level : SubIffFamCondition_2.LogCardCondition_2) (cardIdentityDepHne : RuleCriterionBudgetOfPrimeFamilies) (loc : CoprimeCriterionBudgetOfRuleBudget)
   (evalDistinct_2 : CardConditionCondition_2) (logBound : CardConditionLogCondition_2) (par : DepthSizeDepthCondition) (cert : CardConditionCondition) (aIdentity_10 : PrimePlaceCarrierCondition_2)
   (elimInl_9 : PrimePlaceCarrierCondition) (maxNatDegree : PrimeSubmoduleDepCondition_4) (mvPolynomialIffValuation : ArithmeticConditionCondition_16) (first : ArithmeticConditionCondition_3)
   (second : ArithmeticConditionCondition_11) (sort : PrimePowerGroupingBound) (castNonnegDivNonneg : ArithmeticCondition_62) (triple : SmallRadicalEncodingOfGrouping) (tripleInProof : ArithmeticConditionCondition_8)
@@ -67,12 +67,12 @@ theorem idealMembershipLogBound (j : ℕ) (hj : 2 ≤ j) : LogRadicalBoundAbove 
     (evalDistinct_2 _ (loc span _ (cardIdentityDepHne level))) j hj
 end
 
-theorem abcStatementNaturalInequalityAt (idealMembership : ∀ j, 2 ≤ j → LogRadicalBoundAbove j (logRadicalCutoff towerConstantsSize j)) (towerImpl : LamIdentityAbcStatementCondition) (nat : NaturalInequalityAtOfLogRadicalBound)
+theorem abcStatementNaturalInequalityAt (idealMembership : ∀ j, 2 ≤ j → LogRadicalBoundAbove j (logRadicalCutoff towerConstantsSize j)) (argumentInProof_163 : LogRadicalCutoffLeTower) (nat : NaturalInequalityAtOfLogRadicalBound)
     (n : ℕ) : AbcStatement.NaturalInequalityAt (1 / (n + 1)) (AbcStatement.tower 3 (36 * n + 180) : ℕ) :=
-  nat n _ (36 * (n + 2) + 107) (towerImpl _ (by omega)) (idealMembership _ (by omega))
+  nat n _ (36 * (n + 2) + 107) (argumentInProof_163 _ (by omega)) (idealMembership _ (by omega))
 
-theorem towerIdealMembership (idealMembership : ∀ j, 2 ≤ j → LogRadicalBoundAbove j (logRadicalCutoff towerConstantsSize j)) (towerImpl : LamIdentityAbcStatementCondition)
+theorem towerIdealMembership (idealMembership : ∀ j, 2 ≤ j → LogRadicalBoundAbove j (logRadicalCutoff towerConstantsSize j)) (argumentInProof_163 : LogRadicalCutoffLeTower)
     (h : AbcStatementTowerCondition_3) : CoprimeLogbCondition (36 : ℕ) (144 : ℕ) :=
-  h 36 107 (by norm_num) fun j hj => ⟨_, towerImpl j hj, idealMembership j hj⟩
+  h 36 107 (by norm_num) fun j hj => ⟨_, argumentInProof_163 j hj, idealMembership j hj⟩
 
 end Arithmetic.RationalAbc

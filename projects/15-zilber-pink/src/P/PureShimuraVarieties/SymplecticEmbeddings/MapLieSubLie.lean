@@ -3,7 +3,7 @@ import P.PureShimuraVarieties.SymplecticEmbeddings.DerivedSeriesToEnd
 
 set_option autoImplicit false
 noncomputable section
-namespace PureShimura.BinaryPolynomialImpl.X
+namespace PureShimura.MatrixLieAlgebras.X
 open LieAlgebra LieModule Module
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {𝔤 𝔲 V : Type} [LieRing 𝔤] [LieAlgebra ℂ 𝔤] [LieRing 𝔲] [LieAlgebra ℂ 𝔲] [AddCommGroup V] [Module ℂ V]
@@ -233,4 +233,4 @@ theorem sym [IsKilling ℂ 𝔥] (h : ∀ x ∈ 𝔥, ⁅f x, a⁆ = 0) (w : �
     rwa [sub_lie, ← lie_skew a, h y k, neg_zero, zero_sub, neg_eq_zero, ← f.map_lie] at this), map_zero, sub_zero] at o
   rw [← lie_skew, o, neg_zero]
 
-end PureShimura.BinaryPolynomialImpl.X
+end PureShimura.MatrixLieAlgebras.X

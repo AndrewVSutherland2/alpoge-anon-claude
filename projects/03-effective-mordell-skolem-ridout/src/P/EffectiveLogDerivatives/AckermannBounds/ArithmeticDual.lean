@@ -64,7 +64,7 @@ theorem existsLift {B : ℕ → ℕ} (hB : HermiteCondition B) {M₃ : ℕ → �
     have hAddIdentity_300 := h₂.valuationStrictBound_2 (H (H (H (g + M + s₀))))
     obtain ⟨P, hP⟩ := hgoodMono subfieldSubfield _ _ L₁ t₁ g M _ hlev (by omega)
       (hgoodValuationCondition _ _ L₁ g M _ hlev (by omega) hrel)
-    refine ⟨_, by omega, ?_, hgoodLevel _ _ L₁ t₁ (rootSharpMordellConjecture_2 _ _ L₀ t₀) g M _ P hlev hP⟩
+    refine ⟨_, by omega, ?_, hgoodLevel _ _ L₁ t₁ (pair_of_lift _ _ L₀ t₀) g M _ P hlev hP⟩
     refine le_trans (h₂.powLeSize (i := 4) (j := 99 ^ 1) (by norm_num) le_rfl)
       ((h₂.powLeJump (by norm_num) _).trans (hG _))
   · intro g hg n

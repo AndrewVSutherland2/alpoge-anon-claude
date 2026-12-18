@@ -123,7 +123,7 @@ theorem hconnSubring_2 : StabSubringCondition_5 := by
     refine ⟨max C (2 * C + 2 * (C' * ∑ i, ∑ j, |l (single i j 1)|)), fun u hu => ⟨le_trans ?_
       (mul_le_mul_of_nonneg_right (le_max_right _ _) (zero_le_one.trans (oneBound_55 hu))), fun i j => ((hC u hu).2 i j).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (add_nonneg zero_le_one (le_of_lt hu)))⟩⟩
-    have h1 : ((matrixInProof_4 v₀)ᵀ * (matrixCardIdentity (X.pr (β u).2.1) * matrixInProof_4 v₀)).trace ≤ (C' * ∑ i, ∑ j, |l (single i j 1)|) * zilberPinkHeightsIdentity u := by
+    have h1 : ((matrixInProof_4 v₀)ᵀ * (matrixCardIdentity (X.pr (β u).2.1) * matrixInProof_4 v₀)).trace ≤ (C' * ∑ i, ∑ j, |l (single i j 1)|) * halfPlaneWeight u := by
       refine (singleIdentity_39 l (castAddNatAdd (X.pr (β u).2.1))).trans_le ?_
       rw [mul_right_comm, Finset.mul_sum]
       refine Finset.sum_le_sum fun i _ => ?_

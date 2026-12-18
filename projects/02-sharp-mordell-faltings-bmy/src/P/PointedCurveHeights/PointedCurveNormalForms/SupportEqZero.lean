@@ -4,8 +4,8 @@ noncomputable section
 
 open scoped LaurentSeries
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.InstIsTorsionFreeCharpolyNatDegreeTheory
-open Arithmetic.MilnorWood.GenusImpl MvPolynomial
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.InstIsTorsionFreeCharpolyNatDegreeTheory
+open Arithmetic.MilnorWood.PointedCurveNormalForms MvPolynomial
 
 private theorem finrankEqZero_2 {B A : Type} [CommRing B] [IsDomain B] [IsPrincipalIdealRing B]
     [CommRing A] [Algebra B A] [Module.Finite B A] [Module.IsTorsionFree B A] (z : A) :
@@ -78,4 +78,4 @@ theorem supportEqZero_3 {K : Type} [Field K] (A : Subalgebra K K⸨X⸩) (y z : 
     funext i; fin_cases i <;> rfl
   rw [hvImpl, ← comp_aeval_apply, h, map_zero]
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.InstIsTorsionFreeCharpolyNatDegreeTheory
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.InstIsTorsionFreeCharpolyNatDegreeTheory

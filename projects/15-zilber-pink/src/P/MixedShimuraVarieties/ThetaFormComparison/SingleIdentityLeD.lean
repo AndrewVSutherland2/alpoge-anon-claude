@@ -3,7 +3,7 @@ import P.MixedShimuraVarieties.ThetaFormComparison.SymplecticGroupMulVecAdd
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 noncomputable section
-namespace MixedShimura.ProjectiveVarietiesImpl
+namespace MixedShimura.SymplecticEmbedding
 open Matrix Complex PureShimura PureShimura.L MixedShimura.S
 open SiegelModularVarieties (idealMvPowerSeries_2 SubringIsHomogeneousOneData matrixSymplecticGroup ofRealIdentity derivationInProof submoduleAddSubmonoid PrimesPminLogPminData)
 open OptimalSubvarieties (e3Impl rankLeMinpoly baseVarInProof mapMatrixIdentity_2)
@@ -126,4 +126,4 @@ theorem mulMembership (x : LieCanonicalHeightsAddBoundGraphData) : AddSubgroupMa
     rw [h, mulVec_mulVec, ← mvPolynomialIdentity_15, (invEqRightInvMemPtsEq γ).2, mvPolynomialEqOne, one_mulVec] at m1
     obtain ⟨β, s, δ, t, _, rfl, k⟩ := (c1 _ m1 _ m').2 ⟨γ, i, h⟩
     exact ⟨β, s, δ, t, _, (submoduleSubmoduleIffSubmodule e a m).2 ⟨v, o, m1, rfl⟩, k⟩
-end MixedShimura.ProjectiveVarietiesImpl
+end MixedShimura.SymplecticEmbedding

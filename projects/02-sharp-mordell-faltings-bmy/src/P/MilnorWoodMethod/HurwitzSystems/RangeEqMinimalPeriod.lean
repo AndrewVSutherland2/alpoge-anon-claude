@@ -51,7 +51,7 @@ private theorem pass [Fintype V] (hN : MvPolynomialHouseExpHouseData) (hB : Anal
 
 theorem rangeEqMinimalPeriod (hN : MvPolynomialHouseExpHouseData) (hB : AnalyticOnNhdSubfieldCondition) (hW : ForAllDataGenCondition) (hC : ForAllDataIccCondition)
     {d : ℕ} {V : Type} [DecidableEq V] [Fintype V] (ε : Fin (d + 2) → Sym2 V) (hε : ∀ i, ¬(ε i).IsDiag)
-    (S : Finset (Fin (d + 2))) (v : V) (hvImpl : ClosedImpl ε S v) :
+    (S : Finset (Fin (d + 2))) (v : V) (hvImpl : HasTrivialCocyclePower ε S v) :
     ∑ j ∈ Finset.range (minimalPeriod (fun w => subalgebraMatrixInl ε w (cardLeAdd S)) v),
         ((existsNumberFieldFinrank (endInProof_2 ε ((fun w => subalgebraMatrixInl ε w (cardLeAdd S))^[j] v) (cardLeAdd S))).length : ℤ) =
       2 * (minimalPeriod (fun w => subalgebraMatrixInl ε w (cardLeAdd S)) v : ℤ) - 2 := by

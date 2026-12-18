@@ -126,7 +126,7 @@ variable (T : subgroupInProof G A) {a b N r k : ℕ} {g h γ : G} {f : A → ℂ
 abbrev F (a : ℕ) := subfieldInProof_13 T.Ω T.J T.𝓜 (T.Γ a)
 abbrev submoduleResidueField (a : ℕ) := ClosedImpl T.Ω (isHomogeneousIdentity (T.θ a))
 abbrev submoduleInProof_32 (a : ℕ) := Subvariety T.Ω (isHomogeneousIdentity (T.θ a))
-abbrev zilberPinkConjectureEqToL (a : ℕ) := dim T.Ω (isHomogeneousIdentity (T.θ a))
+abbrev algDim (a : ℕ) := dim T.Ω (isHomogeneousIdentity (T.θ a))
 def idealInProof (g : G) (k : ℕ) (f : A → ℂ) : A → ℂ := fun x => f (g • x) / T.J g x ^ k
 theorem detNeAlgebraMap {𝒞 : Set (Set A)} (h : 𝒞.Finite) (c : ∀ Y ∈ 𝒞, T.submoduleResidueField a Y) : T.submoduleResidueField a (⋃₀ 𝒞) ∧ ∀ W, T.submoduleInProof_32 a W → W ⊆ ⋃₀ 𝒞 → ∃ Y ∈ 𝒞, W ⊆ Y :=
   (T.n1 _ _ _ (T.kroneckerMapEqTrace _ _ _ _ _ (T.minpolyIdentity a).minpolyIdentity.1).1).2.2.1 𝒞 h c

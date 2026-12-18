@@ -39,7 +39,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.UltrafilterEventuallyExistsIff
 import P.ArithmeticMiyaokaYau.BranchFrames.SchemeCondition
 import P.ArithmeticMiyaokaYau.BranchFrames.EvalIdentityMatrixIdentity
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 theorem done : SchemeBranchSmoothCurveIntegralData → FunctionFieldCurves.GenusConditionCondition → Val.ModelCondition → PluricanonicalDegree.NumberFieldPlaceCondition → SpecialisationHeights.ModelCondition → UnivFilterCondition.ModelCondition → LocalImpl → MvPolynomialIsHomogeneousCondition_6 → DimCondition ∧ OddMvPolynomialCondition :=
   valDual evalIdentityValuation hcardHunit powBoundEvalDistinct twoFin idealBoundTwo finParam hruleMatrix hprodDerivIdealSheafIteratePowLe valCondition_6 algMon_2 algMon
@@ -47,4 +47,4 @@ theorem done : SchemeBranchSmoothCurveIntegralData → FunctionFieldCurves.Genus
     schemeSettingToFinset charZeroAlgebraRat matrixIdentityStarIdentity keyDim dimRange ultrafilterEventuallyExistsIff leSelfPowNatAbs famCondition genusZeroLe coneExacts mulIdentityEvalIdentity repLoc coreCast
     castMax
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

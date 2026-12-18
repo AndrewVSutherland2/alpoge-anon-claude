@@ -30,7 +30,7 @@ structure Pair.Split {F : Type} [Field F] (P : Pair F) (E : Type) [Field E] [Alg
 def NumberFieldPairCondition_16 (g n d : ℕ) (Q : ∀ {F E : Type} [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
     {P : Pair F}, P.Split E n → Finset (IsDedekindDomain.HeightOneSpectrum (𝓞 F)) → Prop) : Prop := ∀ (F E : Type)
   [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E] (P : Pair F) (σ : P.Split E n) S,
-    finrank ℚ F ≤ d → P.C.genus = g → P.PrimeIsDedekindDomainCondition S → Q σ S
+    finrank ℚ F ≤ d → P.C.genus = g → P.IsGoodOutside S → Q σ S
 
 namespace PointedFamily
 attribute [instance] closed etale
@@ -88,7 +88,7 @@ def FunctionFieldCondition_4 : Prop := ∀ n : ℕ, 2 ≤ n →
 def FunctionFieldCondition_2 : Prop := ∀ n : ℕ, (∀ d : ℕ, ∃ B, PairHeightAt 1 n d 1 B) → InsertRangeCondition_3 1 n
 
 def NumberFieldSmoothCurveCondition_44 (g : ℕ) : Prop := ∀ d : ℕ, ∃ (n : ℕ) (A : ℝ), ∀ (F : Type) [Field F] [NumberField F]
-  (C : SmoothCurve F) S, finrank ℚ F ≤ d → C.genus = g → C.PrimeIsDedekindDomainCondition S → ∃ z : Fin 2 → C.field,
+  (C : SmoothCurve F) S, finrank ℚ F ≤ d → C.genus = g → C.IsGoodOutside S → ∃ z : Fin 2 → C.field,
     ∃ G : MvPolynomial (Fin 2) F, CoeffConditionCondition n z G ∧ Irreducible G ∧ supportLogHeight G ≤ bound S A A A
 
 def ArithmeticCondition_103 : Prop := ∀ d n : ℕ, ∃ A : ℝ, ∀ (E : Type) [Field E] [NumberField E] (i : E →+* AlgebraicClosure ℚ)

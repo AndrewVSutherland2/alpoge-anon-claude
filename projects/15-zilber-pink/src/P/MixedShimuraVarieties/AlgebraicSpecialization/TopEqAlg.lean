@@ -5,11 +5,11 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.K
 open MvPolynomial Finset SiegelModularVarieties.IntegralClosureBounds
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le)
-open IsogenyEstimates (affineHeightImpl)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le)
+open IsogenyEstimates (absoluteLogHeight)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht)
 
-theorem submoduleEqAeval_3 {α β : Type} [Fintype α] [Fintype β] {R : ℕ} (hR : ContainsSpecialLinearImpl R) (hα : Fintype.card α ≤ R)
+theorem submoduleEqAeval_3 {α β : Type} [Fintype α] [Fintype β] {R : ℕ} (hR : IsLarge R) (hα : Fintype.card α ≤ R)
     (hβ : Fintype.card β ≤ R) {a : α → ℂ} {b : β → ℂ} {j : β} (h : ∀ (L : Type) [Field L] [Algebra ℂ L] (y : β → L),
       intermediateFieldInProof R (Sum.elim a b) (Sum.elim (fun i => algebraMap ℂ L (a i)) y) → y j = algebraMap ℂ L (b j)) :
     ∃ f : MvPolynomial (Option α) ℤ, submoduleInProof_10 f (E 2 R) (2 ^ E 2 R) ∧ aeval (fun o => o.elim (b j) a) f = 0 ∧
@@ -50,7 +50,7 @@ theorem finrankLeCard_12 {k : Type} [Field k] [Algebra k ℂ] {D : ℕ} (s : Fin
     exact (finrank_sup_le _ _).trans (Nat.mul_le_mul ((adjoin.finrank (h x (mem_insert_self _ _)).1).trans_le
       (h x (mem_insert_self _ _)).2) (ih fun y v => h y (mem_insert_of_mem v)))
 
-theorem logIdentity_2 {k : snocLast} [NumberField k] {ι : Type} [Fintype ι] (y : ι → k) : ht y = ∑ i, affineHeightImpl (y i) := by
+theorem logIdentity_2 {k : snocLast} [NumberField k] {ι : Type} [Fintype ι] (y : ι → k) : ht y = ∑ i, absoluteLogHeight (y i) := by
   simp only [ht, IsogenyEstimates.G.coreInProof_45 k, ← mul_sum]
   exact mul_div_cancel_left₀ _ (Nat.cast_ne_zero.2 Module.finrank_pos.ne')
 
@@ -59,7 +59,7 @@ theorem normLeRange {k : snocLast} [NumberField k] {α : Type} [Fintype α] {Y T
     (h2 : aeval (fun o : Option α => o.elim u fun i => (y i : ℂ)) f = 0)
     (h3 : ∃ n, aeval (fun i => (y i : ℂ)) ((optionEquivLeft ℤ α f).coeff n) ≠ 0)
     (hT : ((Y + 1) ^ 2 + 1) ^ Y * 2 ^ (Y + 1) ^ 2 ≤ T) :
-    (IsIntegral k u ∧ (minpoly k u).natDegree ≤ Y) ∧ affineHeightImpl u ≤ T * (T * (ht y + 1) + 1) := by
+    (IsIntegral k u ∧ (minpoly k u).natDegree ≤ Y) ∧ absoluteLogHeight u ≤ T * (T * (ht y + 1) + 1) := by
   obtain ⟨m1, prodEqMul⟩ := aevalEqZero_4 h1 hα
   rw [optionEquivLeftEqAeval_5] at h2
   have w1Impl : Y + 1 ≤ (Y + 1) ^ 2 := Nat.le_self_pow two_ne_zero _
@@ -77,7 +77,7 @@ theorem normLeRange {k : snocLast} [NumberField k] {α : Type} [Fintype α] {Y T
   obtain ⟨g1, g2, -⟩ := DimFinrankCondition_2.ModelSpecCondition.isAlgClosedLift_3 k
   have h0 : 0 ≤ ht y := by rw [logIdentity_2]; exact sum_nonneg fun _ _ => (g1 _ 0).1
   have f2 : (p.map (algebraMap k ℂ)).natDegree + 1 ≤ T := by rw [Polynomial.natDegree_map]; omega
-  have f3Impl : ∀ n, affineHeightImpl ((p.map (algebraMap k ℂ)).coeff n) ≤ T * (ht y + 1) := fun n => by
+  have f3Impl : ∀ n, absoluteLogHeight ((p.map (algebraMap k ℂ)).coeff n) ≤ T * (ht y + 1) := fun n => by
     obtain ⟨c1, c2⟩ := subgroupInProof_6.valuationEqOne_3 _ _ _ _ (prodEqMul n)
     rw [Polynomial.coeff_map, IsogenyEstimates.G.coreInProof_30 _ _ (algebraMap k ℂ), p2, mul_add_one]
     refine (g2 _ y _).trans (add_le_add (mul_le_mul (Nat.cast_le.2 (c1.trans w2Impl)) (logIdentity_2 y).ge (h0.trans_eq (logIdentity_2 y))

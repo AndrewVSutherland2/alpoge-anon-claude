@@ -92,7 +92,7 @@ theorem centerInvariant (m : ρ ∈ S.V ^ i) (z : ρ ≠ 0) (l : ν.D * (i + 2 *
     obtain u | u := lt_or_ge (p - 1 - α i + β i) p
     · rw [Nat.mod_eq_of_lt u]; omega
     · rw [Nat.mod_eq_sub_mod u, Nat.mod_eq_of_lt (by omega)]; omega
-variable (f : S.FullImpl a n e)
+variable (f : S.StableWithDenominator a n e)
 include f
 theorem finrankBound_4 (l : ν.D * (e + (a + ν.c + 1) + 2 * ν.d) + e + (a + ν.c + 1) < p) (m : g ∈ S.V ^ (a * p - (ν.κ + 1))) : C g ∈ S.E n a := by
   obtain ⟨Δ, d1, d2, d3⟩ := f.del

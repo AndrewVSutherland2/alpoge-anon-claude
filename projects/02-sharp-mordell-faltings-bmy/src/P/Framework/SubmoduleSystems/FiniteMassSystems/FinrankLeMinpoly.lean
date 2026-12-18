@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.SubmoduleSystems.FiniteMassSystems.ComapSubmodule2
-public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.ComapSubmodule
+public import P.Framework.SubmoduleSystems.FiniteMassSystems.CompHom
+public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.Map
 import P.MetricUltralimits.QuotientAndGradedSystems.SubLeS
 import P.Framework.SubmoduleSystems.FiniteMassSystems.GenXIdentity
 

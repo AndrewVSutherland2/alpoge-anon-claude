@@ -39,7 +39,7 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
     ∀ J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α),
     ∀ (B' : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N), IsUniformLocal (pairVariables B' X) →
       dist ((arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X ⊞₂ entropyFiltration w.A.toGaussianGeometry B')
-        ((FamImpl.productSubmodules fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤
+        ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y (fun o => zMod_19 1 (B' o) (X o)) ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤
         ResidueFamilyEstimates.oneInProof sc 5 := by
   classical
   obtain ⟨subringInProof_20, interInProof⟩ := ArtinLSeries.InvAntiPowLeOfLeOneTheory.ScLeOneTheory.zModEqComb hH 100
@@ -160,14 +160,14 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
     have h2 := IsUniformLocal.addGt h1 (fun p : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N => fun α : matrixInProof_2 κ m =>
       ((((p.1 α).val : ℤ) + matrixInProof_47 𝓔 N p.2 α : ℤ) : ZMod (Q₂ α)))
     exact ((indepIff).1 h2).1
-  set a := (FamImpl.productSubmodules F).Y V with mvPowerSeriesSlice
-  set a₂ := (FamImpl.productSubmodules F₂).Y V₂ with famProductSubmodules_8
-  have ha : a.firstMoment = 0 := (FamImpl.productSubmodules F).mean V hOneIdentity_15
-  have hfaImpl : IsFixedByStabilizer (pairVariables B' X) a := IsFixedByStabilizer.mono ((FamImpl.productSubmodules F).fix V hOneIdentity_15) (fun ω ω' h => by
+  set a := (FamImpl.pi F).Y V with mvPowerSeriesSlice
+  set a₂ := (FamImpl.pi F₂).Y V₂ with famProductSubmodules_8
+  have ha : a.firstMoment = 0 := (FamImpl.pi F).mean V hOneIdentity_15
+  have hfaImpl : IsFixedByStabilizer (pairVariables B' X) a := IsFixedByStabilizer.mono ((FamImpl.pi F).fix V hOneIdentity_15) (fun ω ω' h => by
     simp only [Prod.mk.injEq] at h
     simp only [V, h.1, h.2])
-  have ha₂ : a₂.firstMoment = 0 := (FamImpl.productSubmodules F₂).mean V₂ hByIdentity_313
-  have hSubmoduleMatrixGtAdd : IsFixedByStabilizer (pairVariables (fun ω => D ω + ι (B' ω)) X) a₂ := IsFixedByStabilizer.mono ((FamImpl.productSubmodules F₂).fix V₂ hByIdentity_313) (fun ω ω' h => by
+  have ha₂ : a₂.firstMoment = 0 := (FamImpl.pi F₂).mean V₂ hByIdentity_313
+  have hSubmoduleMatrixGtAdd : IsFixedByStabilizer (pairVariables (fun ω => D ω + ι (B' ω)) X) a₂ := IsFixedByStabilizer.mono ((FamImpl.pi F₂).fix V₂ hByIdentity_313) (fun ω ω' h => by
     simp only [Prod.mk.injEq] at h
     funext α
     have h1 := congrFun h.1 α
@@ -190,7 +190,7 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
     nlinarith
   have hd0Impl := ArtinLSeries.HgoalCoprimeOneLeftTheory.distLeSum_10 w J' J₂ (fun α => hQ₂ α) hcard hNormLeExp (fun x α => matrixInProof_47 𝓔 N x α)
     (fun x α => matrixInProof_955 x α) extInProof_16
-  have hA : (FamImpl.productSubmodules fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
+  have hA : (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y
       (fun ω α => B' ω α + ((matrixInProof_47 𝓔 N (X ω) α : ℤ) : ZMod (Q α.2))) = a := by
     show FamImpl.spanUniv_5 _ _ = FamImpl.spanUniv_5 _ _
     unfold FamImpl.spanUniv_5
@@ -219,7 +219,7 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
   have withZeroInProof : (arithmeticSearchHeights (N := N) 𝓔 fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y X = projFixedByStabilizer X (a ⊞₂ entropyFiltration w.A.toGaussianGeometry B') := by
     unfold arithmeticSearchHeights
     rw [ArtinLSeries.FamImpl.projIdentity_3 _ B' X hU]
-    simp only [FamilyOperations.distDistBound, FamilyOperations.comapSubmodule, FamImpl.comapSubmodule, one_smul]
+    simp only [FamilyOperations.distDistBound, FamilyOperations.comap, FamImpl.comap, one_smul]
     rfl
   rw [withZeroInProof, dist_comm]
   refine hDistGtToNNReal.2.2.trans ?_

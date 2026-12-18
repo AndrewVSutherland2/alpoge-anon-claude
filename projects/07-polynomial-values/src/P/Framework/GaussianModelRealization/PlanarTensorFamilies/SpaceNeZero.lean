@@ -10,7 +10,7 @@ variable {G I : Type} [Group G] [Fintype I] [DecidableEq I] [MulAction G I] [Mul
 
 theorem cardIdentity_121 [Fintype G] (i z : I) :
     #{g : G | g • i = z} * Fintype.card I = Fintype.card G := by
-  have statement_eq_proof_type : ∀ z' : I, #{g : G | g • i = z'} = #{g : G | g • i = z} := by
+  have argumentInProof_159 : ∀ z' : I, #{g : G | g • i = z'} = #{g : G | g • i = z} := by
     intro z'
     obtain ⟨a, ha⟩ := MulAction.exists_smul_eq G z' z
     refine card_bij (fun g _ => a * g) ?_ ?_ ?_
@@ -27,7 +27,7 @@ theorem cardIdentity_121 [Fintype G] (i z : I) :
   have total := card_eq_sum_card_fiberwise (s := (univ : Finset G)) (t := (univ : Finset I))
     (f := fun g => g • i) (fun _ _ => mem_coe.2 (mem_univ _))
   rw [card_univ] at total
-  rw [total, sum_congr rfl fun z' _ => statement_eq_proof_type z', sum_const, card_univ, smul_eq_mul, mul_comm]
+  rw [total, sum_congr rfl fun z' _ => argumentInProof_159 z', sum_const, card_univ, smul_eq_mul, mul_comm]
 
 theorem cardLeSum_2 [Fintype G] (B : I → Finset I) :
     ∃ g : G, Fintype.card I * #{i | g • i ∈ B i} ≤ ∑ i, #(B i) := by

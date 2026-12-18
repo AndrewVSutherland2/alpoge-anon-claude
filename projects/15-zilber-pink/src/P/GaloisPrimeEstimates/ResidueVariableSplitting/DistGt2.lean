@@ -21,8 +21,8 @@ variable (w : PairMemDomUpperData) {sc : UltrafilterTendstoAtTopRepData}
 
 theorem PairMemDomUpperData.matrixNonneg_9 (P : Nat.Primes) {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a)
     {E : MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal E) {Γ : Type} {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) :
-    0 ≤ conePairing (w.coneImpl P n a E) (entropyFiltration (w.A.res P) Z) := by
-  unfold PairMemDomUpperData.coneImpl
+    0 ≤ conePairing (w.localDigitFiltration P n a E) (entropyFiltration (w.A.res P) Z) := by
+  unfold PairMemDomUpperData.localDigitFiltration
   split_ifs with h
   · rw [← (w.core P).rangeStepEq hZImpl, ((w.core P).isometryDistEqEq_2 _ _).1]
     exact ZeroFreeHalfPlane.Cone.valuePos_11 (w.sys P h) ha hE ((submoduleMatrix_3 hZImpl).impMono hZImpl)
@@ -71,19 +71,19 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distGt_2 {q : ℕ} [NeZero q] 
   have hpos := w.matrixNonneg_9 P J.of_applyInProof hE.valuationIdentity_2 hZImpl
   have hAddBound_16 : radius (entropyFiltration (w.A.res P) Z) ^ 2 = H Z := radius_sq_entropyFiltration_eq_entropy hZImpl
   have hr : radius (w.A.reduceFiltration P (J.Y X)) = radius (J.Y X) := ArithmeticGaussianGeometry.resIdentity_3 P _
-  have hnc : radius (w.coneImpl P sc.n a E) ≤ radius (J.Y X) + sc.e := by
-    have htriImpl := dist_triangle (w.coneImpl P sc.n a E) (w.A.reduceFiltration P (J.Y X)) 0
-    have h1Impl : dist (w.coneImpl P sc.n a E) (w.A.reduceFiltration P (J.Y X)) ≤ sc.e := by rw [dist_comm]; exact h1
-    have hc0 : radius (w.coneImpl P sc.n a E) = dist (w.coneImpl P sc.n a E) 0 := rfl
+  have hnc : radius (w.localDigitFiltration P sc.n a E) ≤ radius (J.Y X) + sc.e := by
+    have htriImpl := dist_triangle (w.localDigitFiltration P sc.n a E) (w.A.reduceFiltration P (J.Y X)) 0
+    have h1Impl : dist (w.localDigitFiltration P sc.n a E) (w.A.reduceFiltration P (J.Y X)) ≤ sc.e := by rw [dist_comm]; exact h1
+    have hc0 : radius (w.localDigitFiltration P sc.n a E) = dist (w.localDigitFiltration P sc.n a E) 0 := rfl
     have hr0 : radius (w.A.reduceFiltration P (J.Y X)) = dist (w.A.reduceFiltration P (J.Y X)) 0 := rfl
     linarith
-  have hdc : dist (w.coneImpl P sc.n a E) (entropyFiltration (w.A.res P) Z) ≤ √((radius (J.Y X) + sc.e) ^ 2 + H Z) := by
+  have hdc : dist (w.localDigitFiltration P sc.n a E) (entropyFiltration (w.A.res P) Z) ≤ √((radius (J.Y X) + sc.e) ^ 2 + H Z) := by
     apply Real.le_sqrt_of_sq_le
     rw [integrableOnEqIoi]
-    have h0 := valueNonneg (w.coneImpl P sc.n a E)
+    have h0 := valueNonneg (w.localDigitFiltration P sc.n a E)
     nlinarith
   calc dist (w.A.reduceFiltration P (J.Y X)) (entropyFiltration (w.A.res P) Z)
-      ≤ dist (w.A.reduceFiltration P (J.Y X)) (w.coneImpl P sc.n a E) + dist (w.coneImpl P sc.n a E) (entropyFiltration (w.A.res P) Z) :=
+      ≤ dist (w.A.reduceFiltration P (J.Y X)) (w.localDigitFiltration P sc.n a E) + dist (w.localDigitFiltration P sc.n a E) (entropyFiltration (w.A.res P) Z) :=
         dist_triangle _ _ _
     _ ≤ sc.e + √((radius (J.Y X) + sc.e) ^ 2 + H Z) := add_le_add h1 hdc
 

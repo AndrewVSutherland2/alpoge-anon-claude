@@ -12,7 +12,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -354,4 +354,4 @@ theorem isRatLeDist_4 (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
     rw [polynomialIdentityIdentity_28, RadialMetricAction.distIdentity]
     nlinarith [dist_nonneg (x := w.polynomialIdentity P v) (y := ResidueGeometry.succBoxMem (fun i => w.polynomialIdentity P (u i)) N)]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

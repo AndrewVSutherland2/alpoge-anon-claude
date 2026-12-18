@@ -1,7 +1,7 @@
 module
 
 public import P.FrobeniusLocalAnalysis.IteratedBoxSums.Spec
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Surjective
 
 @[expose] public section

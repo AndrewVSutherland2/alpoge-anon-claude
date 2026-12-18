@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.FrameNormalForms.DimDelta
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -32,7 +32,7 @@ def FrameConditionCondition_3 (p : ∀ (k K : Type) [Field k] [Field K] [Algebra
   FrameCondition_7 fun k K _ _ _ X s b => ∀ (L w M : ℕ) (Q : Fin M → PlaceImpl k K) (r : ℕ) (f : Fin r → K), 0 < w →
     AtTopMeasureCondition X s w L → Set.range Q = normLePow X b L → (∀ i, f i ∈ X.R w 0) → p k K X s b L w M Q r f
 
-def PointsImpl : Prop := FrameConditionCondition_3 fun k K _ _ _ X s b L w M Q r f =>
+def EvalAtPlaces : Prop := FrameConditionCondition_3 fun k K _ _ _ X s b L w M Q r f =>
   (LinearIndependent k f → LinearIndependent k (valuationBound_9 Q f)) ∧
   (∀ (r' : ℕ) (g : Matrix (Fin r') (Fin r) k), valuationBound_9 Q (fun i => ∑ j, g i j • f j) = g * valuationBound_9 Q f ∧
     valuationBound_9 Q (fun i => X.D (∑ j, g i j • f j)) = g * valuationBound_9 Q fun j => X.D (f j)) ∧
@@ -233,16 +233,16 @@ def ValuationConditionRegularCondition : Prop := ValuationCondition_7 → UnivEr
 def LiftRegularCondition : Prop := CardInjectiveSupportMonomialPrimes → FiniteDimensionalSubalgebraCondition → RegularImpl
 def ValRegularCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → Val.ModelCondition → RegularImpl → FrameConditionValuationCondition_6
 def ValRegularCondition : Prop := CardInjectiveSupportMonomialPrimes → Val.ModelCondition → FrameConditionPlaceCondition_2 → UnivEraseCondition → RegularImpl → FrameConditionValuationCondition_2
-def PointsSpanCondition : Prop := CardInjectiveSupportMonomialPrimes → AbsoluteValueValuationCondition → RegularImpl → FrameConditionValuationCondition_6 → FrameConditionValuationCondition_2 → PointsImpl
+def PointsSpanCondition : Prop := CardInjectiveSupportMonomialPrimes → AbsoluteValueValuationCondition → RegularImpl → FrameConditionValuationCondition_6 → FrameConditionValuationCondition_2 → EvalAtPlaces
 def PointsRegularCondition : Prop := CardInjectiveSupportMonomialPrimes → FiniteDimensionalSubalgebraCondition → OnePointInjInjectiveData
-def SystemLeadCondition_2 : Prop := TruncCarrier → PointsImpl → SubMatrixLowRelEqCases
-def ArithmeticLocCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → SpecialisationHeights.ModelCondition → RegularImpl → PointsImpl → AbsoluteValueIsNonarchimedean
-def ValCondition_6 : Prop := FrameDerivationCondition_3 → SpecialisationHeights.ModelCondition → PointsImpl → AbsoluteValueIsNonarchimedean → FinrankFrameCondition
+def SystemLeadCondition_2 : Prop := TruncCarrier → EvalAtPlaces → SubMatrixLowRelEqCases
+def ArithmeticLocCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → SpecialisationHeights.ModelCondition → RegularImpl → EvalAtPlaces → AbsoluteValueIsNonarchimedean
+def ValCondition_6 : Prop := FrameDerivationCondition_3 → SpecialisationHeights.ModelCondition → EvalAtPlaces → AbsoluteValueIsNonarchimedean → FinrankFrameCondition
 def TangentPointsCondition : Prop := SpecialisationHeights.ModelCondition → SubfieldSubalgebraConditionCondition_2
 def TangentPointsCondition_2 : Prop := SpecialisationHeights.ModelCondition → SubfieldSubalgebraConditionCondition_2 → SubfieldSubalgebraConditionCondition
 def TangentSmoothEtaleChartCondition : Prop := TruncCarrier → TangentImpl
 def PointsTangentCondition : Prop := CardInjectiveSupportMonomialPrimes → DerivationAlgebraMapCondition_2
-def FamIndepCondition_3 : Prop := NormValuationMeanVData → GenusConditionMatrixCondition → SpecialisationHeights.ModelCondition → PointsImpl → ElimConditionValuationCondition
+def FamIndepCondition_3 : Prop := NormValuationMeanVData → GenusConditionMatrixCondition → SpecialisationHeights.ModelCondition → EvalAtPlaces → ElimConditionValuationCondition
 def TangentDualConditionCondition : Prop := SchemeBranchSmoothCurveIntegralData → GenusConditionCondition → FrameDerivationCondition_3 → GenusConditionGenusCondition → MvPolynomialIsHomogeneousCondition_6 → FinrankFrameCondition → TangentImpl → DerivationAlgebraMapCondition_2 → ElimConditionValuationCondition → MatrixMvPolynomialMatrixZeroLocus
 def DualConditionTangentCondition : Prop := UnivFilterCondition.ModelCondition → PushAckBoundCondition
 def DualCondition_3 : Prop := SpecialisationHeights.ModelCondition → UnivFilterCondition.ModelCondition → SubfieldSubalgebraConditionCondition → TangentImpl → MatrixMvPolynomialMatrixZeroLocus → PushAckBoundCondition → ValuationBoundUltrafilterCarrier
@@ -250,9 +250,9 @@ def TruncCarrierModelConditionCondition : Prop := AbsoluteValueValuationConditio
 def FamIndepCondition_2 : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → ExtIsNonarchimedeanCondition → SubTranscendentalCondition
 def PointsFrameConditionCondition_3 : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → ExtIsNonarchimedeanCondition → ToMultisetCondition
 def PointsFrameConditionCondition_2 : Prop := CardInjectiveSupportMonomialPrimes → FiniteDimensionalSubalgebraCondition → TruncCarrier → AbsoluteValuePlaceCondition
-def AbcStatementRelativeInequalityAt_2 : Prop := SpecialisationHeights.ModelCondition → UnivFilterCondition.ModelCondition → OnePointInjInjectiveData → SubfieldSubalgebraConditionCondition → AbsoluteValuePlaceCondition → GenElimCondition
-def PointsFrameConditionCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → TruncCarrier → PointsImpl → OnePointInjInjectiveData → ExtIsNonarchimedeanCondition → ToMultisetCondition → AbsoluteValuePlaceCondition → GenElimCondition → FrameCondition_5
-def SchemeCondition : Prop := TruncCarrier → PointsImpl → SubMatrixLowRelEqCases → FinrankFrameCondition → ExtIsNonarchimedeanCondition → AbsoluteValuePlaceCondition → NumberFieldFinrankCondition_17
+def DifferentialBasisDetHeightOfSteps : Prop := SpecialisationHeights.ModelCondition → UnivFilterCondition.ModelCondition → OnePointInjInjectiveData → SubfieldSubalgebraConditionCondition → AbsoluteValuePlaceCondition → GenElimCondition
+def PointsFrameConditionCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → TruncCarrier → EvalAtPlaces → OnePointInjInjectiveData → ExtIsNonarchimedeanCondition → ToMultisetCondition → AbsoluteValuePlaceCondition → GenElimCondition → FrameCondition_5
+def SchemeCondition : Prop := TruncCarrier → EvalAtPlaces → SubMatrixLowRelEqCases → FinrankFrameCondition → ExtIsNonarchimedeanCondition → AbsoluteValuePlaceCondition → NumberFieldFinrankCondition_17
 def FinrankConditionCutOutInWeight_3 : Prop := CardInjectiveSupportMonomialPrimes → NodalReduction.FramePlaceCondition → FinrankCondition_5
 def RegularValCondition : Prop := CardInjectiveSupportMonomialPrimes → FiniteDimensionalSubalgebraCondition → RegularImpl → FrameConditionRangeCondition
 def BirationalLiftConditionCondition : Prop := CardInjectiveSupportMonomialPrimes → Val.ModelCondition → FrameConditionPlaceCondition_2 → RegularImpl → ModelDominatesCondition
@@ -261,13 +261,13 @@ def AppendCondition : Prop := UnivFilterCondition.ModelCondition → FinrankCond
 def BoundedDegreeCondition_6 : Prop := UnivFilterCondition.ModelCondition → SubalgebraValuationSubringCondition
 def MvPolynomialCardCarrierCondition : Prop := CardInjectiveSupportMonomialPrimes → UnivFilterCondition.ModelCondition → FrameConditionAdjoinCondition → mvPolynomialInProof_6
 def LiftCountCondition_2 : Prop := UnivFilterCondition.ModelCondition → FrameConditionAdjoinCondition → SubalgebraValuationSubringCondition → AlgOfSizeQuotOfSizeCondition
-def FamCondition : Prop := SpecialisationHeights.ModelCondition → UnivFilterCondition.ModelCondition → PointsImpl → OnePointInjInjectiveData → SubfieldSubalgebraConditionCondition → SubalgebraValuationSubringCondition → PrimeAlgebraicNumbersPadicAlgClMul
+def FamCondition : Prop := SpecialisationHeights.ModelCondition → UnivFilterCondition.ModelCondition → EvalAtPlaces → OnePointInjInjectiveData → SubfieldSubalgebraConditionCondition → SubalgebraValuationSubringCondition → PrimeAlgebraicNumbersPadicAlgClMul
 def InterCondition : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → SpecialisationHeights.ModelCondition → UnivFilterCondition.ModelCondition → ForAllDataSubmoduleCondition → SubalgebraValuationSubringCondition → AlgOfSizeQuotOfSizeCondition → PrimeAlgebraicNumbersPadicAlgClMul → GenusBoxCondition
 def DualCondition_4 : Prop := UnivFilterCondition.ModelCondition → OnePointInjInjectiveData → SubMatrixLowRelEqCases → CharZeroIsAlgClosedCondition_9
-def DistConditionCondition_2 : Prop := FrameDerivationCondition_3 → UnivFilterCondition.ModelCondition → PointsImpl → OnePointInjInjectiveData → SubMatrixLowRelEqCases → SupportMonomialCondition
+def DistConditionCondition_2 : Prop := FrameDerivationCondition_3 → UnivFilterCondition.ModelCondition → EvalAtPlaces → OnePointInjInjectiveData → SubMatrixLowRelEqCases → SupportMonomialCondition
 def HeightTransferCondition_5 : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → UnivFilterCondition.ModelCondition → TangentImpl → PushAckBoundCondition → ValuationBoundUltrafilterCarrier → SubTranscendentalCondition → NumberFieldFinrankCondition_17 → mvPolynomialInProof_6 → CharZeroIsAlgClosedCondition_9 → SupportMonomialCondition →
   SubmoduleSubgroupEquivCondition
 def CoreCondition_3 : Prop := OddGenusConditionCondition → GenElimCondition → GenusBoxCondition → SubmoduleSubgroupEquivCondition → AlgebraMapCondition_5
 def FrameConditionCondition_2 : Prop := PluricanonicalDegree.NumberFieldPlaceCondition → FrameCondition_5 → AlgebraMapCondition_5 → DimCondition
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

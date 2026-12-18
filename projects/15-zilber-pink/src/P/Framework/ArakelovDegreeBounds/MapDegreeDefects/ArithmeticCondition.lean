@@ -69,7 +69,7 @@ structure ArithmeticCondition {R ι κ : Type} [CommRing R] [Fintype ι] [Fintyp
     (s : Matrix κ ι R) (r : Matrix ι κ R) (c : ι → R) (d : Matrix Unit ι R) : Prop where
   bijectiveKer : s * r = 1
   hValueEqZero_4 : s * matrixInProof_287 c = 0
-  fueterPolyaConjectureStatement : r * s + matrixInProof_287 c * d = 1
+  mul_add_mul_eq_one : r * s + matrixInProof_287 c * d = 1
 
 namespace ArithmeticCondition
 variable {R : Type} [CommRing R] {M : SubmoduleSystem.{u} R} {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
@@ -82,7 +82,7 @@ theorem ofRealIdentity_3 {R' : Type} [CommRing R'] (f : R →+* R') (h : Arithme
   · change s.map f * (matrixInProof_287 c).map f = 0
     rw [← Matrix.map_mul, h.hValueEqZero_4, Matrix.map_zero _ f.map_zero]
   · change r.map f * s.map f + (matrixInProof_287 c).map f * d.map f = 1
-    rw [← Matrix.map_mul, ← Matrix.map_mul, ← Matrix.map_add _ f.map_add, h.fueterPolyaConjectureStatement,
+    rw [← Matrix.map_mul, ← Matrix.map_mul, ← Matrix.map_add _ f.map_add, h.mul_add_mul_eq_one,
       Matrix.map_one _ f.map_zero f.map_one]
 
 theorem arithmeticActionEqY_4 (h : ArithmeticCondition s r c d) (y : κ → M.W) : arithmeticAction M.W s (arithmeticAction M.W r y) = y := by rw [← ArithmeticProofFramework.arithmeticActionIdentity, h.bijectiveKer, ArithmeticProofFramework.arithmeticActionEqEval]
@@ -91,16 +91,16 @@ theorem arithmeticActionEqZero_3 (h : ArithmeticCondition s r c d) (z : Unit →
 
 theorem arithmeticActionEqX_4 (h : ArithmeticCondition s r c d) {x : ι → M.W} (hx : arithmeticAction M.W s x = 0) :
     arithmeticAction M.W (matrixInProof_287 c) (arithmeticAction M.W d x) = x := by
-  have e := congrArg (fun t : Matrix ι ι R => arithmeticAction M.W t x) h.fueterPolyaConjectureStatement
+  have e := congrArg (fun t : Matrix ι ι R => arithmeticAction M.W t x) h.mul_add_mul_eq_one
   simpa only [ArithmeticProofFramework.arithmeticActionIdentity_5, ArithmeticProofFramework.arithmeticActionIdentity, ArithmeticProofFramework.arithmeticActionEqEval, hx, map_zero, zero_add] using e
 
 variable (U : M.Sub Unit)
 
-theorem comapSubmoduleEqSub (h : ArithmeticCondition s r c d) {Y : M.Sub κ} (hY : Y ≤ U.pow κ) : (U.pow ι ⊓ Y.comap s).map s = Y := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleIdentity_2]
+theorem comapEqSub (h : ArithmeticCondition s r c d) {Y : M.Sub κ} (hY : Y ≤ U.pow κ) : (U.pow ι ⊓ Y.comap s).map s = Y := by
+  rw [SubmoduleSystem.Sub.comapIdentity_2]
   exact inf_eq_right.2 fun y hy => ⟨arithmeticAction M.W r y, arithmeticActionMembership_11 r (hY hy), h.arithmeticActionEqY_4 y⟩
 
-theorem scalarColumnImageEqComapSubmodule (h : ArithmeticCondition s r c d) (B : M.Sub κ) (u : κ → R) :
+theorem columnImageEqComapSubmodule (h : ArithmeticCondition s r c d) (B : M.Sub κ) (u : κ → R) :
     U.pow ι ⊓ (B ⊔ U.columnImage u).comap s = (U.pow ι ⊓ B.comap s) ⊔ U.columnImage (r.mulVec u) := by
   have hvImpl : ∀ (v : ι → R) (w : M.W), (fun i => v i • w) = arithmeticAction M.W (matrixInProof_287 v) (fun _ : Unit => w) := by intro v w; funext i; simp [ArithmeticProofFramework.arithmeticActionEqSum, matrixInProof_287]
   have hs : ∀ w : M.W, arithmeticAction M.W s (fun i => r.mulVec u i • w) = fun k => u k • w := by
@@ -112,24 +112,24 @@ theorem scalarColumnImageEqComapSubmodule (h : ArithmeticCondition s r c d) (B :
     have hx' : x ∈ (U.pow ι).1 ⊓ ((B ⊔ U.columnImage u).comap s).1 := hx
     obtain ⟨hxU, hxs⟩ := Submodule.mem_inf.1 hx'
     obtain ⟨b, hb, z, hz, hbz⟩ := Submodule.mem_sup.1 (SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction.1 hxs)
-    obtain ⟨w, hw, rfl⟩ := SubmoduleSystem.Sub.scalarColumnImageIff.1 hz
+    obtain ⟨w, hw, rfl⟩ := SubmoduleSystem.Sub.columnImageIff.1 hz
     have hcol : (fun i => r.mulVec u i • w) ∈ (U.pow ι).1 := by
       rw [hvImpl]
       exact arithmeticActionMembership_9 _ hw
-    refine Submodule.mem_sup.2 ⟨x - fun i => r.mulVec u i • w, ?_, _, SubmoduleSystem.Sub.scalarColumnImageIff.2 ⟨w, hw, rfl⟩, sub_add_cancel _ _⟩
+    refine Submodule.mem_sup.2 ⟨x - fun i => r.mulVec u i • w, ?_, _, SubmoduleSystem.Sub.columnImageIff.2 ⟨w, hw, rfl⟩, sub_add_cancel _ _⟩
     refine Submodule.mem_inf.2 ⟨sub_mem hxU hcol, ?_⟩
     show arithmeticAction M.W s (x - fun i => r.mulVec u i • w) ∈ B.1
     rw [map_sub, hs, ← hbz, add_sub_cancel_right]
     exact hb
   · refine sup_le (inf_le_inf_left _ (SubmoduleSystem.Sub.monotoneSetoid s le_sup_left)) ?_
     intro x hx
-    obtain ⟨w, hw, rfl⟩ := SubmoduleSystem.Sub.scalarColumnImageIff.1 hx
+    obtain ⟨w, hw, rfl⟩ := SubmoduleSystem.Sub.columnImageIff.1 hx
     refine Submodule.mem_inf.2 ⟨?_, ?_⟩
     · rw [hvImpl]
       exact arithmeticActionMembership_9 _ hw
     · show arithmeticAction M.W s (fun i => r.mulVec u i • w) ∈ (B ⊔ U.columnImage u).1
       rw [hs]
-      exact Submodule.mem_sup_right (SubmoduleSystem.Sub.scalarColumnImageIff.2 ⟨w, hw, rfl⟩)
+      exact Submodule.mem_sup_right (SubmoduleSystem.Sub.columnImageIff.2 ⟨w, hw, rfl⟩)
 
 theorem algebraMapEqI (h : ArithmeticCondition s r c d) {Z : M.Sub ι} (hZImpl : Z ≤ U.pow ι) :
     U.pow ι ⊓ (Z.map s).comap s = Z ⊔ U.columnImage c := by
@@ -143,7 +143,7 @@ theorem algebraMapEqI (h : ArithmeticCondition s r c d) {Z : M.Sub ι} (hZImpl :
     have hd : arithmeticAction M.W d (x - z) ∈ U.1 := iffArithmeticCondition.1 (arithmeticActionMembership_11 d (sub_mem hxU hzUImpl))
     have hcol : x - z ∈ (U.columnImage c).1 := ⟨_, hd, h.arithmeticActionEqX_4 hk⟩
     exact Submodule.mem_sup.2 ⟨z, hz, x - z, hcol, add_sub_cancel _ _⟩
-  · refine sup_le (le_inf hZImpl (SubmoduleSystem.Sub.comapSubmoduleIff.1 le_rfl)) ?_
+  · refine sup_le (le_inf hZImpl (SubmoduleSystem.Sub.comapIff.1 le_rfl)) ?_
     intro x hx
     obtain ⟨w, hw, rfl⟩ := SubmoduleSystem.Sub.specIffTop.1 hx
     refine Submodule.mem_inf.2 ⟨arithmeticActionMembership_9 c hw, ?_⟩
@@ -173,12 +173,12 @@ theorem ArithmeticCondition.relIdentity_54 (h : ArithmeticCondition s r c d) (M 
         rw [← inf_assoc, inf_eq_left.2 hP]
     _ = M.rel (U.pow ι ⊓ Y.comap s) (B.comap s) := M.rel_inf _ _
     _ = M.rel ((U.pow ι ⊓ Y.comap s).map s ⊔ B) B := (M.rel_map s _ _).symm
-    _ = M.rel Y B := by rw [h.comapSubmoduleEqSub U hY, relEqENNReal_16]
+    _ = M.rel Y B := by rw [h.comapEqSub U hY, relEqENNReal_16]
 
-theorem ArithmeticCondition.comapSubmoduleEqSub_2 (h : ArithmeticCondition s r c d) (M : FiniteMassSubmoduleSystem.{u} R) (hc : Fintype.card ι = Fintype.card κ + 1)
+theorem ArithmeticCondition.comapEqSub_2 (h : ArithmeticCondition s r c d) (M : FiniteMassSubmoduleSystem.{u} R) (hc : Fintype.card ι = Fintype.card κ + 1)
     (T : M.Sub κ) : FiniteMassSubmoduleSystem.rank (M := M) (T.comap s) = FiniteMassSubmoduleSystem.rank T + M.mass := by
   have hsurj : (⊤ : M.Sub ι).map s = ⊤ := by
-    have e := h.comapSubmoduleEqSub (⊤ : M.Sub Unit) (Y := ⊤) (by simp)
+    have e := h.comapEqSub (⊤ : M.Sub Unit) (Y := ⊤) (by simp)
     rwa [subEqTop_15, subEqTop_2, inf_top_eq] at e
   have hkerImpl : FiniteMassSubmoduleSystem.rank (M := M) ((⊥ : M.Sub κ).comap s) = M.mass := by
     have e := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (M := M) s (⊤ : M.Sub ι)
@@ -186,7 +186,7 @@ theorem ArithmeticCondition.comapSubmoduleEqSub_2 (h : ArithmeticCondition s r c
     push_cast at e
     linear_combination -e
   have e := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (M := M) s (T.comap s)
-  rw [SubmoduleSystem.Sub.comapSubmoduleEqSub, hsurj, top_inf_eq, inf_eq_right.2 (SubmoduleSystem.Sub.monotoneSetoid s bot_le), hkerImpl] at e
+  rw [SubmoduleSystem.Sub.comapEqSub, hsurj, top_inf_eq, inf_eq_right.2 (SubmoduleSystem.Sub.monotoneSetoid s bot_le), hkerImpl] at e
   exact e
 
 end Rel

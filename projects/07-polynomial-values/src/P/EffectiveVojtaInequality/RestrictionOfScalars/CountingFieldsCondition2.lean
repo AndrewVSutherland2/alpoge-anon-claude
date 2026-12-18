@@ -1,6 +1,6 @@
 module
 public import P.EffectiveVojtaInequality.RestrictionOfScalars.AtMostFinrankCondition
-public import P.EffectiveVojtaInequality.UltrafilterFrames.TowerConstants
+public import P.EffectiveVojtaInequality.UltrafilterFrames.TranscendenceBasisDerivations
 public import P.EffectiveVojtaInequality.RestrictionOfScalars.NumberFieldPolynomialCondition
 
 @[expose] public section
@@ -46,7 +46,7 @@ def CharZeroDerivationCondition_42 : Prop := ∀ (K K₁ : Type) [Field K] [Char
     ∃ R : K[X], ∀ y : K₁, aeval y h = 0 → D₁ y = aeval y R
 
 def CharZeroTowerConstantsCondition_2 : Prop := ∀ (K K₁ : Type) [Field K] [CharZero K] [Field K₁] [CharZero K₁] [Algebra K K₁] (s k : ℕ)
-  (𝒯 : TowerConstantsImpl K K₁ s) (t : Fin k → K₁),
+  (𝒯 : TranscendenceBasisDerivations K K₁ s) (t : Fin k → K₁),
   (∀ P : MvPolynomial (Fin k) K, (∀ a, P.coeff a ∈ 𝒯.κ) → MvPolynomial.aeval t P = 0 → P = 0) →
     LinearIndependent K₁ fun j a => 𝒯.D a (t j)
 
@@ -126,13 +126,13 @@ def CountingFieldsCondition_10 : Prop := NumberFieldFinrankCondition_95 → Numb
 def CountingFieldsCondition_7 : Prop := NumberFieldPrimeCondition_9 → NumberFieldFinrankCondition_134 → ExpCardCondition_7 → CountingFields.AtMostFinrankCondition_3
 
 theorem countingFields (dual : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5) (expansion : ContinuousDifferentiableAtCondition.CharZeroIntermediateFieldCondition_6) (values : ContinuousDifferentiableAtCondition.DerivationValuationCondition)
-    (points : ContinuousDifferentiableAtCondition.UltrafilterNumberFieldCondition_2) (ambientImpl : UltrafilterNumberFieldCondition) (isAlgebraicAdjoin : UltrafilterNumberFieldCondition_3) (towerImpl : EtaleCoordinatesCharZeroCondition)
+    (points : ContinuousDifferentiableAtCondition.UltrafilterNumberFieldCondition_2) (ambientImpl : UltrafilterNumberFieldCondition) (isAlgebraicAdjoin : UltrafilterNumberFieldCondition_3) (argumentInProof_163 : EtaleCoordinatesCharZeroCondition)
     (logBound_33 : CharZeroTowerConstantsCondition) (pole : EtaleCoordinatesPrimesCondition) (maximalIdealEqLog : NumberFieldFinitePlaceCondition_4) (theta : NumberFieldFinrankCondition_95)
     (choice : ExpCardCondition_6) (diamondInProof_12 : TopologicalSpaceSpaceCondition_7) (derivative : CharZeroDerivationCondition_42) (radical : NumberFieldPrimeCondition_13)
     (discriminant : NumberFieldPrimeCondition_9) (rank : ArithmeticTorsionCondition) (mvPolynomialInProof_103 : ArithmeticTorsionCondition_3)
     (parInProof_22 : TorsionChoiceCondition) (castNonnegDivNonneg : TorsionChoiceCondition_3) (sequence : TorsionChoiceCondition_2) (relation : CountingFieldsCondition_9)
     (count : CountingFieldsCondition_8) (generated : CountingFieldsCondition_10) (core : CountingFieldsCondition_7) : CountingFields.AtMostFinrankCondition_3 :=
-  core discriminant (generated theta) (count diamondInProof_12 choice (relation ambientImpl (sequence values points isAlgebraicAdjoin towerImpl
+  core discriminant (generated theta) (count diamondInProof_12 choice (relation ambientImpl (sequence values points isAlgebraicAdjoin argumentInProof_163
     logBound_33 pole derivative (rank dual expansion) (castNonnegDivNonneg values) (parInProof_22 diamondInProof_12 (mvPolynomialInProof_103 maximalIdealEqLog radical)))))
 
 end Arithmetic.V.TorsionImpl

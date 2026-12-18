@@ -7,7 +7,7 @@ import P.ThetaIntegralModels.ThetaConstants.ArithmeticAbelianHeights2
 set_option autoImplicit false
 
 noncomputable section
-namespace SiegelModularVarieties.SchemeSettingImpl
+namespace SiegelModularVarieties.ThetaCharacteristicMaps
 open Arithmetic.AbelianHeights Matrix Complex MvPolynomial
 
 variable {g : ℕ}
@@ -251,4 +251,4 @@ theorem baseInProof_3 : SubringBaseCondition := bijOnInProof_4 keyRenameCardHpro
 
 theorem bijOnInProof_2 (hA : submoduleMatrix_10) : UnivFilterCondition_7 := bijOnInProof_3 keyRenameCardHprop minLeLeft hA
 
-end SiegelModularVarieties.SchemeSettingImpl
+end SiegelModularVarieties.ThetaCharacteristicMaps

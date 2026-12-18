@@ -49,7 +49,7 @@ theorem ackBound_12 {R x : ℕ} (h : R ≤ ack 5 x) (k : ℕ) : E k R ≤ ack 5 
     refine (ackBound_27 _ _).trans (ack_le_ack le_rfl (le_trans ?_ (ack_le_ack (show 2 ≤ 4 by norm_num) ih)))
     rw [ack_two]; omega
 
-theorem subringIdentityLeLam (n : ℕ) {x b₁ b₂ δ e : ℕ} (powBoundCastInjective : ContainsSpecialLinearImpl x) (x1 : b₁ ≤ x) (x2Impl : b₂ ≤ x) (powBoundInProof_2 : δ ≤ x) (powBoundInProof_8 : e ≤ x) :
+theorem subringIdentityLeLam (n : ℕ) {x b₁ b₂ δ e : ℕ} (powBoundCastInjective : IsLarge x) (x1 : b₁ ≤ x) (x2Impl : b₂ ≤ x) (powBoundInProof_2 : δ ≤ x) (powBoundInProof_8 : e ≤ x) :
     (iteratedTower 3 b₁ * (iteratedTower (n + 27) (δ + 1 + 16 * b₁ * e + b₂) + 1)) ^ 8 ≤ iteratedTower (n + 40) x := by
   have y1Impl : iteratedTower 3 b₁ ≤ iteratedTower (n + 31) x := (succPowLePowRightLe 3 x1).trans (monotoneNatOfLeSuccAddBoundLe (by omega) x)
   have y2 : iteratedTower (n + 27) (δ + 1 + 16 * b₁ * e + b₂) ≤ iteratedTower (n + 31) x := by
@@ -83,18 +83,18 @@ theorem top (hq : ∀ g M, 0 < M → ∀ T, T ∈ univFilter_2 g M ↔ GaloisOrb
   have f := frame g M _ N.MatrixDiagonalCondition _ _ _ valuationLtOne.maxIdentity valuationLtOne.overSpec valuationLtOne.as (le_trans (by norm_num) (factorialBoundIdentity.E _)) (cardLeMinpoly _ valuationLtOne.le.1) (cardLeMinpoly _ valuationLtOne.le.2)
     (one_div_pos.2 residueEqZero) valuationLtOne.red.1 valuationLtOne.red.2.1 ((powBoundInProof_36 g _ b factorialBoundIdentity valuationLtOne.subalgebraBound_2 (one_div_pos.2 residueEqZero)
       (by rw [one_div, inv_inv]; exact_mod_cast valuationLtOne.red.2.2)).mono (castLeRBound le_rfl)) c (logLeFinrank g M _ hM (cardLeMinpoly _ lo) t)
-  have k : E 74 b ≤ zilberPinkHeightsIdentity M := by
+  have k : E 74 b ≤ ackermannBound M := by
     rw [← hb, addIdentity_3]
     exact (ackBound_12 (lt_ack_right 5 M).le _).trans (ack_le_ack le_rfl (by norm_num))
   refine f.mono (fun δ e => ?_) (fun δ => Nat.two_pow_pos _)
     (le_trans (polynomialIdentity_2 factorialBoundIdentity (Le.mul Le.ackBound (Le.subInProof_2 le_rfl))) k)
   unfold submoduleInProof
-  generalize zilberPinkHeightsIdentity M = κ at k
+  generalize ackermannBound M = κ at k
   have x1 : E (3 + (40 + 30)) b ≤ δ + e + κ := (up le_rfl).trans (k.trans (Nat.le_add_left _ _))
   have x2Impl : E (1 + 2) b ≤ δ + e + κ := (up le_rfl).trans x1
   have powBoundInProof_2 : δ ≤ δ + e + κ := by omega
   have powBoundInProof_8 : e ≤ δ + e + κ := by omega
-  have powBoundCastInjective : ContainsSpecialLinearImpl (δ + e + κ) := (factorialBoundIdentity.E _).mono x1
+  have powBoundCastInjective : IsLarge (δ + e + κ) := (factorialBoundIdentity.E _).mono x1
   exact subringIdentityLeLam _ powBoundCastInjective x1 x2Impl powBoundInProof_2 powBoundInProof_8
 
 end SiegelOptimalBounds

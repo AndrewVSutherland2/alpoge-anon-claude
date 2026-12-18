@@ -126,9 +126,9 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArithmeticProofFramework Arithmet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem aevalIdentity_4 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMeasurableConditionCondition L) :
-    ∀ (k' : ℕ) (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+theorem aevalIdentity_4 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
+    ∀ (k' : ℕ) (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ p : R.supp, (∀ k, (R.L' p).MatrixPosCardBitsData subalgebraInProof.mvPolynomialInProof_5 ((R.L' p).idealInclusion ((R.L' p).flat subalgebraInProof.a₀ (R.S k))) subalgebraInProof.q) ∧
     ∀ b : Fin subalgebraInProof.I, ∃ v : LocalResolutionData.PrimesResLargeErrData L,
       (R.L' p).SubringLocalResolutionDataCondition subalgebraInProof.mvPolynomialInProof_5 (subalgebraInProof.bMembership p.1) v ∧
@@ -147,10 +147,10 @@ theorem aevalIdentity_4 (hH : ZeroFreeHalfPlane.Field.QuantitativeImpl.NeZeroMea
   obtain ⟨c₁, h₁⟩ := SubalgebraGamPrimitiveElementData.algebraMapMapRingHom (L := L) β₀ A a K₀ Q cH
   obtain ⟨c₂, h₂⟩ := IsGaloisSqrtTheory.subalgebraDistinct_2 (L := L) β₀ A a K₀ Q cH
   obtain ⟨c₃, h₃⟩ := IsGaloisSqrtTheory.subalgebraBound_21 hH k' β₀ A a K₀ Q cH
-  refine ⟨max (max spanBoundSubmodule c₁) (max c₂ c₃), fun gamPrimitiveElementConstant_8 hc gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨x₁, hx₁⟩ := h₁ gamPrimitiveElementConstant_8 (le_trans (by omega) hc) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₂, hx₂⟩ := h₂ gamPrimitiveElementConstant_8 (le_trans (by omega) hc) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₃, hx₃⟩ := h₃ gamPrimitiveElementConstant_8 (le_trans (by omega) hc) gam_2 primitiveElementConstantImpl c B
+  refine ⟨max (max spanBoundSubmodule c₁) (max c₂ c₃), fun gamPrimitiveElementConstant_8 hc gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨x₁, hx₁⟩ := h₁ gamPrimitiveElementConstant_8 (le_trans (by omega) hc) gam_2 argumentInProof_152 c B
+  obtain ⟨x₂, hx₂⟩ := h₂ gamPrimitiveElementConstant_8 (le_trans (by omega) hc) gam_2 argumentInProof_152 c B
+  obtain ⟨x₃, hx₃⟩ := h₃ gamPrimitiveElementConstant_8 (le_trans (by omega) hc) gam_2 argumentInProof_152 c B
   refine ⟨max (max x₁ x₂) (max x₃ 1), fun subalgebraInProof R hx p => ?_⟩
   have hx1 : x₁ ≤ subalgebraInProof.x := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hx
   have hx2 : x₂ ≤ subalgebraInProof.x := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hx

@@ -28,7 +28,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 set_option maxHeartbeats 800000 in
@@ -227,4 +227,4 @@ theorem eLePow (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] :
     simp only [Int.cast_natCast, Int.cast_one] at this
     linarith [heightLeFinrank.2.2.2.1]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

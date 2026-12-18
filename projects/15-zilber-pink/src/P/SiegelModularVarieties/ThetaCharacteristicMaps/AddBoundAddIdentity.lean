@@ -17,7 +17,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd Dv FamImpl kroneckerMapCast_2 
 open SiegelModularVarieties.GaloisOrbitLemmas.G hiding detNeAlgebraMap sMemEval
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
-theorem derivationIdentity_120 (l1 : coefficientNormImpl) (cardFactorial_4 : ContainsSpecialLinearCardCondition_15) (g : ℕ) (R₀ : ℕ) (hB₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg₀ : g ≤ R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 7 R₀ ∧
+theorem derivationIdentity_120 (l1 : ComplexStructureFacts) (cardFactorial_4 : ContainsSpecialLinearCardCondition_15) (g : ℕ) (R₀ : ℕ) (hB₀ : SiegelOptimalBounds.IsLarge R₀) (hg₀ : g ≤ R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 7 R₀ ∧
     ∀ (𝔥 : Lie g) τ (N : ℕ) (ε : matrixSymplecticGroup g ℚ), SiegelModularVarieties.IntegralIdentityLogCondition 𝔥 τ →
     SubmoduleSpanCondition 𝔥.toSubmodule N → ε * ε = ε → εᵀ * J (Fin g) ℚ = J (Fin g) ℚ * ε → (∀ A ∈ 𝔥, A * ε = ε * A) →
     (∀ φ : matrixSymplecticGroup g ℚ, (∀ A ∈ 𝔥, A * φ = φ * A) → φ * ε = ε * φ) → ∃ (q : ℕ) (e : matrixSymplecticGroup g ℤ), 0 < q ∧ q ≤ (N + 2) ^ c ∧
@@ -122,7 +122,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd Dv FamImpl kroneckerMapCast_2 
 open SiegelModularVarieties.GaloisOrbitLemmas.G hiding detNeAlgebraMap sMemEval
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
-theorem frameInProof.elimGt_9 (F : frameInProof) (evalIdentity_55 : ContainsSpecialLinearLieCondition) (g r : ℕ) {c : ℝ} (hc : 0 < c) (R₀ : ℕ) (hB₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg₀ : g ≤ R₀) (hr₀ : r ≤ R₀)
+theorem frameInProof.elimGt_9 (F : frameInProof) (evalIdentity_55 : ContainsSpecialLinearLieCondition) (g r : ℕ) {c : ℝ} (hc : 0 < c) (R₀ : ℕ) (hB₀ : SiegelOptimalBounds.IsLarge R₀) (hg₀ : g ≤ R₀) (hr₀ : r ≤ R₀)
     (hc₀ : c⁻¹ ≤ SiegelOptimalBounds.E 1 R₀) : ∃ e : ℕ, e ≤ SiegelOptimalBounds.E 11 R₀ ∧ ∀ (a : Bool → Pt (g + r)) (N : ℕ), (∀ j, MorGtSubmoduleCondition c (a j)) →
     TotalDegreeCondition (closedBallMembership ⊥ (powIdentity_2 a)) N → ∃ 𝔮, TotalDegreeCondition 𝔮 ((N + 2) ^ e) ∧ OptimalSubvarieties.subDep (a true) ≤ 𝔮 ∧ 𝔮 ≤ closedBallMembership ⊥ (a true) ∧
       ∀ T : Bool → Pt (g + r), (∀ j, T j ∈ detEqUniv g r) → OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 T) → grImpl (T true) ∈ OptimalSubvarieties.integralBound (OptimalSubvarieties.subDep (a true)) := by
@@ -183,7 +183,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd Dv FamImpl kroneckerMapCast_2 
 open SiegelModularVarieties.GaloisOrbitLemmas.G hiding detNeAlgebraMap sMemEval
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
-theorem frameInProof.morGtMemSubmoduleMatrix (F : frameInProof) (lieInProof_5 : IsSymmSubDepCondition) (ms : ContainsSpecialLinearLieCondition_4) (g r : ℕ) {c : ℝ} (hc : 0 < c) (R₀ : ℕ) (hB₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg₀ : g ≤ R₀) (hr₀ : r ≤ R₀)
+theorem frameInProof.morGtMemSubmoduleMatrix (F : frameInProof) (lieInProof_5 : IsSymmSubDepCondition) (ms : ContainsSpecialLinearLieCondition_4) (g r : ℕ) {c : ℝ} (hc : 0 < c) (R₀ : ℕ) (hB₀ : SiegelOptimalBounds.IsLarge R₀) (hg₀ : g ≤ R₀) (hr₀ : r ≤ R₀)
     (hc₀ : c⁻¹ ≤ SiegelOptimalBounds.E 1 R₀) : ∃ e : ℕ, e ≤ SiegelOptimalBounds.E 11 R₀ ∧ ∀ (𝔮 : Lie (g + r)) a N,
     MorGtSubmoduleCondition c a → OptimalSubvarieties.IntegralIdentityLogCondition 𝔮 a → TotalDegreeCondition 𝔮 N → ∃ (q : ℕ) (v₀ : OptimalSubvarieties.subringInProof_9 g r ℤ) (𝔥 : Lie g) (B : Submodule ℚ (OptimalSubvarieties.subringInProof_9 g r ℚ)), 0 < q ∧
       q ≤ (N + 2) ^ e ∧ Bd ((N + 2) ^ e : ℕ) v₀ ∧ SubmoduleSpanCondition 𝔥.toSubmodule ((N + 2) ^ e) ∧ SubmoduleSpanCondition B ((N + 2) ^ e) ∧
@@ -208,11 +208,11 @@ theorem frameInProof.morGtMemSubmoduleMatrix (F : frameInProof) (lieInProof_5 : 
     rw [t3Impl, univPiFinset] at this
     exact ⟨this.1, this.2.1⟩
 theorem existsCastMatrixCoeffMembership (F : frameInProof) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (lieInProof_5 : IsSymmSubDepCondition) (ms : ContainsSpecialLinearLieCondition_4) (evalIdentity_55 : ContainsSpecialLinearLieCondition) (cardFactorial_4 : ContainsSpecialLinearCardCondition_15) (g r : ℕ) {c₀ : ℝ}
-    (hc : 0 < c₀) (R₀ : ℕ) (hB₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg₀ : g ≤ R₀) (hr₀ : r ≤ R₀) (hc₀ : c₀⁻¹ ≤ SiegelOptimalBounds.E 1 R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 20 R₀ ∧
+    (hc : 0 < c₀) (R₀ : ℕ) (hB₀ : SiegelOptimalBounds.IsLarge R₀) (hg₀ : g ≤ R₀) (hr₀ : r ≤ R₀) (hc₀ : c₀⁻¹ ≤ SiegelOptimalBounds.E 1 R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 20 R₀ ∧
     ∀ (G : Type) [Group G] (ρ : Bool → G →* submoduleAddSubmonoid (g + r)) π 𝒯 (R : G) (N : ℕ), MemBaseVarCoeffMembershipData ρ π 𝒯 →
     (castMatrix ℚ (ρ true R) - 1) * (castMatrix ℚ (ρ true R) - 1) = 0 → SubringIsHomogeneousOneData (castMatrix ℚ (ρ true R) - 1) → coeffMembership (castMatrix ℚ (ρ true R) - 1) ≠ 0 →
     ∀ a ∈ 𝒯, (∀ j, MorGtSubmoduleCondition c₀ (a j)) → TotalDegreeCondition (closedBallMembership ⊥ (powIdentity_2 a)) N → (∀ T ∈ 𝒯, OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 T)) → ∀ s ∈ 𝒯,
-    (∀ γ, castMatrix ℚ (ρ true (γ * R * γ⁻¹)) - 1 ∈ closedBallMembership (subInProof_28 r) (s true)) → ∃ N' ≤ (N + 2) ^ c, CutOutInWeightImpl N' (s true) := by
+    (∀ γ, castMatrix ℚ (ρ true (γ * R * γ⁻¹)) - 1 ∈ closedBallMembership (subInProof_28 r) (s true)) → ∃ N' ≤ (N + 2) ^ c, IdempotentSliceWitness N' (s true) := by
   obtain ⟨c₁, hCardFactorialCardBound, continuousLinearMapProj⟩ := F.elimGt_9 evalIdentity_55 g r hc R₀ hB₀ hg₀ hr₀ hc₀
   obtain ⟨c₂, hMatrixMembershipLie, matrixMembership⟩ := F.morGtMemSubmoduleMatrix lieInProof_5 ms g r hc R₀ hB₀ hg₀ hr₀ hc₀
   obtain ⟨c₃, hDerivationIdentityCardFactorial, hDerivationIdentityCardFactorial_2⟩ := derivationIdentity_120 F.l1 cardFactorial_4 g R₀ hB₀ hg₀
@@ -421,7 +421,7 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd Dv FamImpl kroneckerMapCast_2 
 open SiegelModularVarieties.GaloisOrbitLemmas.G hiding detNeAlgebraMap sMemEval
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g r : ℕ}
-theorem mulIdentityPos_4 (aevalEqSpan : GaloisOrbitLemmas.ContainsSpecialLinearCondition_8) (gp : ContainsSpecialLinearCardCondition_22) (G R₀ : ℕ) (hB₀ : SiegelOptimalBounds.ContainsSpecialLinearImpl R₀) (hg₀ : G ≤ R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 5 R₀ ∧
+theorem mulIdentityPos_4 (aevalEqSpan : GaloisOrbitLemmas.ContainsSpecialLinearCondition_8) (gp : ContainsSpecialLinearCardCondition_22) (G R₀ : ℕ) (hB₀ : SiegelOptimalBounds.IsLarge R₀) (hg₀ : G ≤ R₀) : ∃ c : ℕ, c ≤ SiegelOptimalBounds.E 5 R₀ ∧
     ∀ (Γ : Type) [Group Γ] (σ σ' : Γ →* submoduleAddSubmonoid G) (α α' : submoduleAddSubmonoid G) (A : Set Γ)
     (y : DerivationConstLinOrdCases G ℤ) (K : ℕ) (B : ℝ), Submonoid.closure A = ⊤ → (∀ γ, CoreCondition 4 (σ γ).1 1) → (∀ γ, CoreCondition 4 (σ' γ).1 1) → 2 ≤ B →
     Bd B (kroneckerMapCast_2 α * y * kroneckerMapCast_2 α'⁻¹) → GaloisOrbitLemmas.submoduleInProof_7 (mulAutConj α σ) A B → GaloisOrbitLemmas.submoduleInProof_7 (mulAutConj α' σ') A B → ∃ mulIdentity : ℕ, 0 < mulIdentity ∧

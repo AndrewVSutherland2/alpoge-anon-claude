@@ -80,7 +80,7 @@ theorem matrixEqExp (Z Y x y : MatrixMvPolynomialCondition D.n ℝ) (h : D.subri
   rw [s'.eq, ComapIdentitySubmoduleCondition, ← mulVec_mulVec, ← comapIdentityEqOfReal _ x] at this
   exact this
 
-theorem zilberPinkConjectureEqToL (sp : IsDomainFiniteTypeCondition) (s2 : ColIdentityCondition) (tr : SubringComapIdentityCondition) (ev : ExpSubmoduleCondition) (lt : LT) : DifferentiableAtMatrixCondition D where
+theorem hermitianDomain_axioms (sp : IsDomainFiniteTypeCondition) (s2 : ColIdentityCondition) (tr : SubringComapIdentityCondition) (ev : ExpSubmoduleCondition) (lt : LT) : DifferentiableAtMatrixCondition D where
   existsFiniteDimensionalFinrank _ := existsFiniteDimensionalFinrank sp
   polynomialMvPolynomial y v := by
     show matrixInProof_21 D.L y *ᵥ v = v + (2 : ℝ) • ad D.L ℝ y *ᵥ ad D.L ℝ y *ᵥ v

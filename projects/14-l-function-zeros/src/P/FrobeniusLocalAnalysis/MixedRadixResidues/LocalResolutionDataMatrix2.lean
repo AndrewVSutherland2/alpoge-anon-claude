@@ -81,17 +81,17 @@ theorem localResolutionDataMatrix_6 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
   have initInProof_2 : ∀ {b : MeasurableBddAboveCarrier L} {qq : ℕ}, E.MatrixPosCardBitsData m b qq → lamInProof E.w E.sc E.matrixInProof_11 E.B m b :=
     fun hf => ⟨hf.1, hf.2.1, E.g, E.logBound, E.hMulLeB, hf.2.2.2.1⟩
   have hSubmoduleMatrixEqBy : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer IsIntegralSubgroupCondition (E.spanUniv a mvPolynomialGt_2 X') :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
       (E.ℛ.fix (X' i) (initInProof_2 (ha i)) (ha i).2.2.2.2 (hDInProof_2 i)).mono (fun o o' h => congrFun h i)
   have hSubgroupAbcAndLogarithmic : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer (pairVariables Dt matrixInProof_38) (E.spanUniv (fun _ => s) naturalInProof_52 D) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
       (E.ℛ.fix (D i) (initInProof_2 (hs i)) (hs i).2.2.2.2 (hDi i)).mono (fun o o' h => congrArg (fun p => p.1 i) h)
-  have hNS : IsPolarToInvariants (E.spanUniv (fun _ => s) naturalInProof_52 D) := ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.matrixConditionSpan_3 E.w _ fun i _ =>
+  have hNS : IsPolarToInvariants (E.spanUniv (fun _ => s) naturalInProof_52 D) := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.matrixConditionSpan_3 E.w _ fun i _ =>
     E.ℛ.topInProof_2 (D i) (initInProof_2 (hs i)) (hs i).2.2.2.2 (hDi i)
   have hSubmoduleMatrixEqBy_2 : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer submoduleInProof_3 (E.spanUniv c (fun _ => E.top) W) :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
       (E.ℛ.fix (W i) (initInProof_2 (hc i)) (hc i).2.2.2.2 (coeffReverse i)).mono (fun o o' h => congrFun h i)
-  have hNB : IsPolarToInvariants (E.spanUniv c (fun _ => E.top) W) := ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.matrixConditionSpan_3 E.w _ fun i _ =>
+  have hNB : IsPolarToInvariants (E.spanUniv c (fun _ => E.top) W) := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.matrixConditionSpan_3 E.w _ fun i _ =>
     E.ℛ.topInProof_2 (W i) (initInProof_2 (hc i)) (hc i).2.2.2.2 (coeffReverse i)
   have hDIdentity_3 : ∀ i o o', (∀ l, D l o = D l o') → (∀ l, H l o = H l o') → D'' i o = D'' i o' := by
     intro i o o' h1 h2
@@ -102,14 +102,14 @@ theorem localResolutionDataMatrix_6 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
     funext j
     simp only [submoduleExpIdentity_7, LocalResolutionData.submoduleExpIdentity_6, hres, h2 i]
   have hSubmoduleMatrixIdentity_45 : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer (pairVariables Dt matrixInProof_38) (E.spanUniv c (fun _ => E.top) D'') :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
       (E.ℛ.fix (D'' i) (initInProof_2 (hc i)) (hc i).2.2.2.2 (hDIdentity_4 i)).mono (fun o o' h =>
         hDIdentity_3 i o o' (fun l => congrArg (fun p => p.1 l) h) (fun l => congrArg (fun p => p.2 l) h))
   have hMatrixConditionIdentity_9 : IsPolarToInvariants (E.spanUniv c (fun _ => E.top) D'') :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.matrixConditionSpan_3 E.w _ fun i _ =>
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.matrixConditionSpan_3 E.w _ fun i _ =>
       E.ℛ.topInProof_2 (D'' i) (initInProof_2 (hc i)) (hc i).2.2.2.2 (hDIdentity_4 i)
   have hLocIdentity_17 : ArithmeticProofFramework.ResidueGeometry.Loc IsIntegralSubgroupCondition := hZu.1
-  have hQuantitativeIdentity : ZeroFreeHalfPlane.Field.QuantitativeImpl.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W IsIntegralSubgroupCondition) := ZeroFreeHalfPlane.Field.QuantitativeImpl.setoidKer_2 hLocIdentity_17
+  have hQuantitativeIdentity : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W IsIntegralSubgroupCondition) := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.setoidKer_2 hLocIdentity_17
   obtain ⟨u', hu', ho', hHuHo_2, hHuHo⟩ := ArtinLSeries.LamDenseIsDenseLamData.algebraMapMemCardIdentity (h := E.w.toSubmoduleMaskElimMaskData) hPowLeQ_3 (1 : ℝ≥0)
   obtain ⟨u'', hu'', hPowEqHo, hUHu_2, hUHu⟩ := ArtinLSeries.LamDenseIsDenseLamData.algebraMapMemCardIdentity (h := E.w.toSubmoduleMaskElimMaskData) hUbImpl (1 : ℝ≥0)
   simp only [one_smul] at ho' hHuHo_2 hHuHo hPowEqHo hUHu

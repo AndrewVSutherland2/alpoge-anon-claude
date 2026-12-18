@@ -425,7 +425,7 @@ theorem mvPolynomialGt_18 {k K : Type} [Field k] [NumberField k] [Field K] [Char
     (hn : HasTrdeg k K n) (aevalEqPolynomial : Basis (Fin n) K (Derivation ℚ K K)) (t : Fin n → K)
     (htbImpl : IsTranscendenceBasis ℚ t) (f : Fin (n + 1) → K) (hf : BigDivisorial k m t f)
     (y : Fin 0 → K) (A : Fin J → EtaleChart y n) (hA : ValuationSubringGenCondition A) :
-    ExplicitHeights.EqnCondition_2 (rootSharpMordellConjecture_2 w hw aevalEqPolynomial) m 0 (cardInProof_78 A t : _ → K)
+    ExplicitHeights.EqnCondition_2 (pairOfGenerators w hw aevalEqPolynomial) m 0 (cardInProof_78 A t : _ → K)
       (fun i => f i * mvPolynomialInProof_210 aevalEqPolynomial t ^ m) := by
   intro O b' hO _
   obtain ⟨I, h1, h2, h3⟩ := cardNeValuation_3 hE hS hR hF hn aevalEqPolynomial t htbImpl f hf y A hA O hO

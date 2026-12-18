@@ -30,7 +30,7 @@ lemma cEqCoeff_2 (c : MvPolynomial Empty ℤ) : c = C (c.coeff 0) := by
   ext m
   rw [Subsingleton.elim m 0, coeff_C, if_pos rfl]
 
-lemma boundedDegreeEmptyLe {G : ℕ → ℕ} (hR : LangImpl.NumberFieldPolynomialCondition G) [NumberField F] (g : ℕ) (x : F)
+lemma boundedDegreeEmptyLe {G : ℕ → ℕ} (hR : PairHeightBounds.NumberFieldPolynomialCondition G) [NumberField F] (g : ℕ) (x : F)
     (h : Exceptional g fun _ : Fin 1 => x) : ht x ≤ G g := by
   obtain ⟨H, hH0, boundedDegree_138, hAevalIdentity_5⟩ := h
   obtain ⟨-, -, -, -, -, -, -, -, -, hAevalIdentity_4, -⟩ := boundedDegree_2 (Fin 1) (Option Empty) g g H H

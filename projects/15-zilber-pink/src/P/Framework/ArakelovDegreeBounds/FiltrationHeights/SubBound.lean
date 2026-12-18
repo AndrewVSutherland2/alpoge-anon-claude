@@ -63,31 +63,31 @@ theorem relIdentity_31 (t : Matrix κ ι R) {A B : M.toSubmoduleSystem.Sub ι}
 
 theorem relIdentity_10 [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1)
     (A B : M.toSubmoduleSystem.Sub ι) : M.rel (A.map t) (B.map t) = M.rel A B := by
-  rw [relIdentity_21, comapSubmoduleEqBot h, sup_bot_eq]
+  rw [relIdentity_21, comapEqBot h, sup_bot_eq]
 
 private theorem relIdentity_99 (X : M.toSubmoduleSystem.Sub ι) (Y Z : M.toSubmoduleSystem.Sub κ) :
     M.rel (X.directSum Y) ((⊤ : M.toSubmoduleSystem.Sub ι).directSum Z) = M.rel Y Z := by
-  rw [directSumSubmodulesEqComap ⊤ Z, subEqTop_2, top_inf_eq, ← relIdentity_6]
+  rw [directSumEqComap ⊤ Z, subEqTop_2, top_inf_eq, ← relIdentity_6]
   congr
   ext y
-  simp only [selIff, directSumSubmodulesIffInl]
+  simp only [selIff, directSumIffInl]
   exact ⟨fun ⟨x, ⟨_, hx⟩, e⟩ => e ▸ hx, fun hy => ⟨Sum.elim 0 y, ⟨X.1.zero_mem, hy⟩, rfl⟩⟩
 
 private theorem relIdentity_92 (X W : M.toSubmoduleSystem.Sub ι) (Y : M.toSubmoduleSystem.Sub κ) :
     M.rel (X.directSum Y) (W.directSum (⊤ : M.toSubmoduleSystem.Sub κ)) = M.rel X W := by
-  rw [directSumSubmodulesEqComap W ⊤, subEqTop_2, inf_top_eq, ← relIdentity_6]
+  rw [directSumEqComap W ⊤, subEqTop_2, inf_top_eq, ← relIdentity_6]
   congr
   ext y
-  simp only [selIff, directSumSubmodulesIffInl]
+  simp only [selIff, directSumIffInl]
   exact ⟨fun ⟨x, ⟨hx, _⟩, e⟩ => e ▸ hx, fun hy => ⟨Sum.elim y 0, ⟨hy, Y.1.zero_mem⟩, rfl⟩⟩
 
 theorem relIdentity_13 (A B : M.toSubmoduleSystem.Sub ι) (A' B' : M.toSubmoduleSystem.Sub κ) :
     M.rel (A.directSum A') (B.directSum B') = M.rel A B + M.rel A' B' := by
-  rw [← M.rel_inf (A.directSum A'), directSumSubmodulesIdentity_3,
-    M.rel_add (directSumSubmodulesBound le_rfl inf_le_left) (directSumSubmodulesBound inf_le_left le_rfl),
+  rw [← M.rel_inf (A.directSum A'), directSumIdentity_3,
+    M.rel_add (directSumBound le_rfl inf_le_left) (directSumBound inf_le_left le_rfl),
     ← relIdentity_92 M A B A', ← relIdentity_99 M (A ⊓ B) A' B',
     ← M.rel_inf _ (B.directSum ⊤), ← M.rel_inf _ ((⊤ : M.toSubmoduleSystem.Sub ι).directSum B')]
-  simp only [directSumSubmodulesIdentity_3, inf_top_eq]
+  simp only [directSumIdentity_3, inf_top_eq]
 end MeasuredSubmoduleSystem
 
 namespace FiniteMassSubmoduleSystem

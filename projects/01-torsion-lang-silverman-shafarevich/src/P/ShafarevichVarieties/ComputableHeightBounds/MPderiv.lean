@@ -80,13 +80,13 @@ theorem valIdealSpanGt (hb : PrimrecPredEncCondition Γ b) (hy : MatrixMvPolynom
     have b' := oneLtValuation K m hb
     have y' := comapIffValuation_3 K m hy
     have f := measureUnitAddTorus K hs (matrixGtEval K m h)
-    have a := analyticAtGtPolynomial K (nonnegativeInProof K (tendstoGtAtTop_2 K hs)) (analyticAtGtPolynomial K (valGt_3 K t' b' y' hs) (valGt_3 K t' b' y' f))
+    have a := analyticAtGtPolynomial K (definable_not K (tendstoGtAtTop_2 K hs)) (analyticAtGtPolynomial K (valGt_3 K t' b' y' hs) (valGt_3 K t' b' y' f))
     exact a
 theorem isAlgebraicInProof_14 (hb : PrimrecPredEncCondition Γ b) (hy : MatrixMvPolynomialCondition Γ y) (h : matrixInProof_24 Γ F) : MatrixPderivGtNotAndCases Γ fun a => AlgImpl (b a) (y a) (F a) :=
   existsIsNoetherianNoetherian K (smoothHypersurfacesEffectiveFormGt K hb) (Φ := fun a c => c ≠ 0 ∧ (∀ k, Val (b a) (y a) (c k)) ∧ ∑ k, c k * F a ^ (k : ℕ) = 0) fun Δ σ m c hc => by
     have b' := oneLtValuation K m hb
     have f := smoothHypersurfacesEffectiveFormGt K b'
-    have a1 := nonnegativeInProof K (valueEqZero_361 K f hc)
+    have a1 := definable_not K (valueEqZero_361 K f hc)
     have a2 : MatrixPderivGtNotAndCases Δ fun z => ∀ k, Val (b (σ z)) (y (σ z)) (c z k) :=
       natNonnegativeGt K f (Φ := fun z k => Val (b (σ z)) (y (σ z)) (c z k)) fun Θ τ m' k hk => by
         have M := renameEqCoeff K m m'
@@ -105,7 +105,7 @@ theorem isAlgebraicInProof_14 (hb : PrimrecPredEncCondition Γ b) (hy : MatrixMv
     have a := analyticAtGtPolynomial K a1 (analyticAtGtPolynomial K a2 (tendstoGtAtTop_2 K a3))
     exact a
 theorem nonnegativeSubmoduleGtGt (hb : PrimrecPredEncCondition Γ b) (hy : MatrixMvPolynomialCondition Γ y) : MatrixPderivGtNotAndCases Γ fun a => LeadInlCarrier (b a) (y a) := by
-  refine continuousAtGt (nonnegativeInProof K (submoduleGt_47 K t hb (Φ := fun a P => aeval (y a) P = 0 ∧ ¬ ∀ x : ι a → ℂ, aeval x P = 0) fun Δ σ m P hP => ?_)) fun a => valuationEqOne_38 (b a) (y a)
+  refine continuousAtGt (definable_not K (submoduleGt_47 K t hb (Φ := fun a P => aeval (y a) P = 0 ∧ ¬ ∀ x : ι a → ℂ, aeval x P = 0) fun Δ σ m P hP => ?_)) fun a => valuationEqOne_38 (b a) (y a)
   have t' := idealSpan_4 K m t
   have y' := comapIffValuation_3 K m hy
   have a1 := tendstoGtAtTop_2 K (matrixGtAeval_2 K t' hP y')
@@ -114,7 +114,7 @@ theorem nonnegativeSubmoduleGtGt (hb : PrimrecPredEncCondition Γ b) (hy : Matri
       have t₂ := idealSpan_4 K m' t'
       have P₂ := unfoldSubmoduleZModGt K m' hP
       exact (tendstoGtAtTop_2 K (matrixGtAeval_2 K t₂ P₂ hx) :)
-  exact (analyticAtGtPolynomial K a1 (nonnegativeInProof K a2) :)
+  exact (analyticAtGtPolynomial K a1 (definable_not K a2) :)
 theorem elimGtElimGt (hb : PrimrecPredEncCondition Γ b) (hy : MatrixMvPolynomialCondition Γ y) (h : matrixInProof_24 Γ F) (hx : MatrixMvPolynomialCondition Γ x) : MatrixPderivGtNotAndCases Γ fun a => SubmonoidMatrixSubmoduleIdealData (b a) (y a) (F a) (x a) := by
   have o := smoothHypersurfacesEffectiveFormGt_2 K t
   have e := elimGt_54 K t h hy
@@ -137,7 +137,7 @@ theorem elimGtElimGt (hb : PrimrecPredEncCondition Γ b) (hy : MatrixMvPolynomia
       have b2Impl := matrixGt_9 K M hx hi
       have b3Impl := matrixGtEval K m' d
       exact (tendstoGtAtTop_2 K (kroneckerMapCast K b1Impl (measureUnitAddTorus K b2Impl b3Impl)) :)
-  have a := analyticAtGtPolynomial K a1 (analyticAtGtPolynomial K (nonnegativeInProof K (tendstoGtAtTop_2 K d)) a3)
+  have a := analyticAtGtPolynomial K a1 (analyticAtGtPolynomial K (definable_not K (tendstoGtAtTop_2 K d)) a3)
   exact a
 end SmoothHypersurfaces.EffectiveFormImpl.BddSigmaTheory
 
@@ -230,7 +230,7 @@ theorem sumIdentity_411 {g g' : ∀ a, Fin (n a) → Fin (n a) → ℂ} (hg : Pr
       have b1Impl := matrixGt_18 K (unfoldMatrixGtGt K g₃ i₃) hj
       have b2Impl := matrixGt_18 K (unfoldMatrixGtGt K g₄ hj) k₃
       exact (measureUnitAddTorus K b1Impl b2Impl :)
-  have a := analyticAtGtPolynomial K (integrableGtNorm K e (matrixGt_16 K s (matrixGt_37 K))) (integrableGtNorm K (nonnegativeInProof K e) (tendstoGtAtTop_2 K s))
+  have a := analyticAtGtPolynomial K (integrableGtNorm K e (matrixGt_16 K s (matrixGt_37 K))) (integrableGtNorm K (definable_not K e) (tendstoGtAtTop_2 K s))
   exact a
 
 theorem matrixEqAlg {ι : Γ.α → Type} [∀ a, subalgebraEnd_2 (ι a)] [∀ a, Fintype (ι a)] (t : PrimrecPrimrecRelCondition Γ ι) {b p : Γ.α → ℕ} (hb : PrimrecPredEncCondition Γ b) (hp : PrimrecPredEncCondition Γ p) {y : ∀ a, ι a → ℂ} (hy : MatrixMvPolynomialCondition Γ y)

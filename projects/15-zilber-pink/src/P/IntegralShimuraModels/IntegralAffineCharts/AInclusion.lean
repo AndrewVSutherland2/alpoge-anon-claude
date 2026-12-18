@@ -152,13 +152,13 @@ variable {l N : ℕ} {H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s
 include A
 namespace FinFiniteDimensionalAlgebraicData
 theorem aIdentity_50 (h : W.ClosedAppSubAppData σ u Ψ) (k : submoduleMatrix_2 K σ) (m : a ∈ W.S j) : Ψ a = a := by
-  have c : ∀ b, Ψ (W.κ b) = W.κ b := fun b => let ⟨c, e, _, w⟩ := A.zilberPinkHeightsIdentity b; w ▸ h.cs c c (e ▸ k _ (b : K).2).symm
+  have c : ∀ b, Ψ (W.κ b) = W.κ b := fun b => let ⟨c, e, _, w⟩ := A.exists_integral_algebraicNumber b; w ▸ h.cs c c (e ▸ k _ (b : K).2).symm
   refine (A.setoidBound (S := Ψ.toRingHom.eqLocus (.id _))).2 ⟨⟨c, h.fx _⟩, by simp, (map_inv₀ Ψ _).trans (congrArg _ ?_)⟩ m
   exact evalBoundInProof_2 (S := Ψ.toRingHom.eqLocus (.id _)) c (h.fx _) _
 theorem existsIsIntegralCoreCondition (k : submoduleMatrix_2 K σ) : intermediateFieldMatrix C σ 3 :=
   ⟨_, (C.ex 3 σ three_pos dvd_rfl (k _ A.fin.2.1)).1 _ (mem_connectedComponentIn D.mem)⟩
 theorem submoduleMatrix_193 (l : W.S j ≤ S) (h : W.submonoidAbsoluteValue S σ) : submoduleMatrix_2 K σ :=
-  haveI := A.fin.1; submoduleMatrix_37 fun a => let ⟨c, e, _, w⟩ := A.zilberPinkHeightsIdentity a; e ▸ h c (w ▸ l (A.setoidBoundLeRflMem a))
+  haveI := A.fin.1; submoduleMatrix_37 fun a => let ⟨c, e, _, w⟩ := A.exists_integral_algebraicNumber a; e ▸ h c (w ▸ l (A.setoidBoundLeRflMem a))
 theorem algebraMapInProof_51 (c : AlgebraicNumbersImpl) : W.numberFieldHeight σ M u₀ (algebraMap _ _ c) (algebraMap _ _ (sNeMass σ c)) := fun _ _ _ _ m _ e =>
   (A.algebraMapMemSubring e.1 c).toPIdentity e ▸ A.algebraMapMemSubring (C.wf _ _ _ _ m).2.1 _
 theorem factorialMat (l : 0 < M) (m : a' ∈ W.subringInProof M)

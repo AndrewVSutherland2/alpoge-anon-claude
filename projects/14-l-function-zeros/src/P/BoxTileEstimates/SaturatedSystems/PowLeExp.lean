@@ -9,7 +9,7 @@ open scoped NNReal
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.SysMeasurableSumTheory.InvLeInvPowLePowOfLeOneTheory
+namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory.InvLeInvPowLePowOfLeOneTheory
 
 open ZeroFreeHalfPlane
 
@@ -38,7 +38,7 @@ theorem tInProof_2 {c₀ c c' : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : 
   have hAddBound_15 : 1 ≤ g.β := le_trans (one_le_pow₀ coefficientNormInProof) (powBoundInProof_1693 invLeInv)
   have logInProof_149 : 1 ≤ g.β * sc.T := one_le_mul_of_one_le_of_one_le hAddBound_15 coefficientNormInProof
   have hG1Impl : 1 ≤ sc.G := coefficientNormInProof.trans sc.maxBound
-  exact ⟨ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory.coefficientNormOneLePow hcc hW, (pow_le_pow_right₀ logInProof_149 hcc).trans hG,
+  exact ⟨ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory.coefficientNormOneLePow hcc hW, (pow_le_pow_right₀ logInProof_149 hcc).trans hG,
     (pow_le_pow_right₀ hG1Impl hcc).trans hΛ⟩
 
 theorem powBoundExpLe {c₀ : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} (invLeInv : ParWidthFactorialBoundTestData c₀ sc g) (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) {ϖ : ℝ≥0}
@@ -65,6 +65,6 @@ theorem powLeExp_16 {c₀ : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : Tend
   have h' : sc.T ≤ g.β * sc.T := le_mul_of_one_le_left (by linarith) hAddBound_15
   linarith
 
-end ArtinLSeries.FullImpl.SysMeasurableSumTheory.InvLeInvPowLePowOfLeOneTheory
+end ArtinLSeries.CoreApproximation.SysMeasurableSumTheory.InvLeInvPowLePowOfLeOneTheory
 
 end

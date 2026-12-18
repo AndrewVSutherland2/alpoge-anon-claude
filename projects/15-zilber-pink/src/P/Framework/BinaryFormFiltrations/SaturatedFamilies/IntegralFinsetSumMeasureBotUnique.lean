@@ -43,9 +43,9 @@ theorem iffEquivIdentity (A : J → M.Sub Unit) (x : J → M.W) : x ∈ (piSubsp
   exact (arithmeticActionEqSum _ x u).trans (by classical simp)
 theorem sumIdentity_7 (A : J → M.Sub Unit) : FiniteMassSubmoduleSystem.rank (piSubspace A) = ∑ j, FiniteMassSubmoduleSystem.rank (A j) := by
   have e : piSubspace A = (SubmoduleSystem.Sub.pi A).comap (selImpl K (Equiv.punitProd J)) := SubmoduleSystem.Sub.ext fun x => by
-    rw [iffEquivIdentity, SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.submoduleSystemIff]
+    rw [iffEquivIdentity, SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.submoduleSystemIff]
     rfl
-  rw [e, FiniteMassSubmoduleSystem.comapSubmoduleSel, FiniteMassSubmoduleSystem.submoduleSystemEqSum]
+  rw [e, FiniteMassSubmoduleSystem.comapSel, FiniteMassSubmoduleSystem.submoduleSystemEqSum]
 theorem submoduleSystemSubGt (A B : J → M.Sub Unit) : piSubspace A ⊓ piSubspace B = piSubspace fun j => A j ⊓ B j :=
   SubmoduleSystem.Sub.ext fun x => by simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, iffEquivIdentity, forall_and]
 theorem subTopUniqueLe {A B : J → M.Sub Unit} (h : ∀ j, A j ≤ B j) : piSubspace A ≤ piSubspace B :=

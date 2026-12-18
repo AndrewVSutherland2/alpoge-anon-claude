@@ -3,7 +3,7 @@ module
 public import P.ResidueConePoints.PrimewiseSpans.OnePointEqSpan
 public import P.GaloisReductionEstimates.PrimeDigitCones.DigitsCore
 public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 public import P.ResidueConePoints.PrimewiseSpans.AevalIdentityEqCore
 public import P.ResidueConePoints.TransvectionCones.AppIncGt
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.Trans
@@ -81,7 +81,7 @@ theorem univEqAevalIdentity (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat
          congr 1
          change (((cc i : ℤ) : ZMod (P : ℕ)).val : ℤ) = cc i
          rw [hvalImpl i])
-  have h4 := onePointEqSpan S w.fueterPolyaConjectureStatement hn hdimLe hrp hZImpl ha b c hb hc hb01 hbs hcb s
+  have h4 := onePointEqSpan S w.window_spec hn hdimLe hrp hZImpl ha b c hb hc hb01 hbs hcb s
   rw [h1, ← h2, h3, h4]
   exact (UnivProductUnivToNNRealLeToNNRealTheory.aevalIdentityEqCore w P h7 hZImpl _
     (fun β => UnivProductUnivToNNRealLeToNNRealTheory.matrixZModToNNReal_2 ha (hb β) (hc β) (hb01 β) fun j μ h => ⟨(hbs β j μ h).2.1, (hbs β j μ h).2.2⟩) s).symm

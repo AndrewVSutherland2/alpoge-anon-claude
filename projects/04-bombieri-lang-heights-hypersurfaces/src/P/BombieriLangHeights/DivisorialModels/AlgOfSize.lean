@@ -77,7 +77,7 @@ theorem algOfSize_17 : LiftLiftConditionCondition_2 := by
   have he : e ≤ g := hreg.2.2.2.1
   have ht : ∀ j, AlgOfSize g (P.x ∘ T) (t j) := hreg.2.2.2.2.1
   have hb : AlgOfSize g (P.x ∘ T) b := hreg.2.2.2.2.2.1
-  have hn : P.n ≤ g := LangCondition_3.gBound_2 hP
+  have hn : P.n ≤ g := PlaceLogJacobianBound.gBound_2 hP
   let E : FieldCharZeroCharZeroQuotData := { K := P.K, τ := Fin P.n, y := P.x ∘ T, indep := hP.2.1 }
   set g₂ := G^[6] g
   have hupImpl : ∀ i, i ≤ 6 → G^[i] g ≤ g₂ := fun i hi => hG.powLeSize hi le_rfl
@@ -87,7 +87,7 @@ theorem algOfSize_17 : LiftLiftConditionCondition_2 := by
   have hA : ∀ i, i ≤ 6 → ∀ x, AlgOfSize (G^[i] g) (P.x ∘ T) x → x ∈ z.A :=
     fun i hi x hx => hz x (algOfSize (liftInProof_39.le (i := i) le_rfl (by omega)) hx)
   have hJImpl : AlgOfSize (G^[3] g) (P.x ∘ T) (P.matrixDet u) :=
-    (LangCondition_3.algOfSizeMatrixDet hG hL hP hT hb hu.1).1
+    (PlaceLogJacobianBound.algOfSizeMatrixDet hG hL hP hT hb hu.1).1
   have hc : AlgOfSize (G^[4] g) (P.x ∘ T) (b * P.matrixDet u ^ e) := by
     have hw' : ∀ l, AlgOfSize (G^[3] g) E.y (![b, P.matrixDet u] l) := by
       intro l
@@ -129,7 +129,7 @@ theorem algOfSize_17 : LiftLiftConditionCondition_2 := by
     rwa [algebraMapInProof_2 z hMem_21 (z.A.pow_mem hJA e), valuationEqUnder z hJA, map_mul, map_pow] at h1
   ·
     have hJ' : AlgOfSize (G^[4] g) (P.x ∘ T) (P.matrixDet u') :=
-      (LangCondition_3.algOfSizeMatrixDet hG hL (boundedDegree_9 (hG.bLePow 1 g) hP) hT
+      (PlaceLogJacobianBound.algOfSizeMatrixDet hG hL (boundedDegree_9 (hG.bLePow 1 g) hP) hT
         (algOfSize (hG.bLePow 1 g) hb) hu'.1).1
     have hTripleAtLengthIdentity : P.matrixDet u' ≠ 0 := hu'.2
     set q := P.matrixDet u / P.matrixDet u' with hq

@@ -1,4 +1,4 @@
-import P.GaussianGeometryEstimates.ExplicitResidueBounds.ScalarColumnImageDistCondition
+import P.GaussianGeometryEstimates.ExplicitResidueBounds.LocalBoxSumDefectDistCondition
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.InjectiveGtMatrix
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2

@@ -8,7 +8,7 @@ public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries4
 
 namespace ArtinLSeries.SubTranscendentalCondition
 
-open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.QuantitativeImpl ArtinLSeries.SubTranscendentalCondition.RhsAddLeftTheory
+open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ArtinLSeries.SubTranscendentalCondition.RhsAddLeftTheory
 
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
 variable {F : Type} [Field F] [Fintype F] [DecidableEq F] {ι : Type} [Fintype ι] [DecidableEq ι]

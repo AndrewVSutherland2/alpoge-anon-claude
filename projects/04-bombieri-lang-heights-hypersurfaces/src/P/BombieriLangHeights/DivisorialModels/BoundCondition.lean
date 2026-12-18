@@ -45,7 +45,7 @@ structure BirationalData : Prop where
   shrink : ModelConditionCondition_13
   liftCondition_199 : LiftCondition_151
   generatorInProof_6 : LiftLogConditionCondition_2
-  algebraicIndependentGtIdeal : AbcRelativeFixedDegreeCondition
+  algebraicIndependentGtIdeal : TupleSpecialisationOfSteps
   birationalInProof_13 : ConeAnalyticOnNhdCondition
   points : ValuationConditionLiftCondition_2
   goodRegFilter : ValuationConditionLiftCondition
@@ -95,30 +95,30 @@ theorem jumpInProof_17 (t : BallEtaleSizedIteratesData G) (p : BirationalData) (
   exact h₄.liftInProof_3 0 fun _ h => p.liftCondition_199 formsImpl (p.power (p.liftCondition_62 t.generatorInProof t.dual t.ext)) _ _ h
     (((l₂.next h₂).next h₃).at h₄ 0) (((((fs.next h₀).next h₁).next h₂).next h₃).at h₄ 0) (sh.at h₄ 0)
 
-theorem jumpGt_4 (t : BallEtaleSizedIteratesData G) (p : BirationalData) (sumsImpl : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {G₀ H : ℕ → ℕ} (h₀ : ValuationCondition H)
+theorem jumpGt_4 (t : BallEtaleSizedIteratesData G) (p : BirationalData) (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) {G₀ H : ℕ → ℕ} (h₀ : ValuationCondition H)
     (hLe_70 : ∀ b, G₀ b ≤ H b) (le : ∀ b, G b ≤ H b) (small : ChainLiftValidData H^[99 ^ 1] FamAlgOfSizeCondition_3) :
     (DivisorialModels.PairMvPolynomialCondition G₀ → ChainLiftValidData (jump (jump H))^[99 ^ 1] (ArithmeticCondition_3 NumberFieldFinrankCondition_157)) ∧
       (LogCondition_18 G₀ → ChainLiftValidData (jump (jump H))^[99 ^ 1] (ArithmeticCondition_3 fun d _ => NumberFieldInjectiveCondition_5 d)) := by
   have h₁ := h₀.jumpImpl
   have bGt : ChainLiftValidData H^[99 ^ 0] SizeCalculus.ModelCondition := fun _ h => t.bGt _ fun b => (le b).trans (h b)
-  have elimMono := p.generatorInProof_6 t.count sumsImpl G₀ _ _ (fun b => (hLe_70 b).trans (h₀.factorialBound_2 (Nat.zero_le 1) b))
+  have elimMono := p.generatorInProof_6 t.count argumentInProof_160 G₀ _ _ (fun b => (hLe_70 b).trans (h₀.factorialBound_2 (Nat.zero_le 1) b))
     (h₀.liftInProof_6 1 (h₀.powLeJump (by norm_num))) (bGt.at h₀ 1) (small.at h₀ 1)
   have de := p.algebraicIndependentGtIdeal t.lift t.etale t.dual t.ext _ h₁ ((bGt.next h₀).at h₁ 0)
-  exact ⟨fun v => h₁.jumpImpl.liftInProof_3 0 fun _ h => p.points sumsImpl p.birationalInProof_13 _ _ _ h₁ h de (elimMono.1 v),
-    fun v => h₁.jumpImpl.liftInProof_3 0 fun _ h => p.goodRegFilter sumsImpl p.birationalInProof_13 _ _ _ h₁ h de (elimMono.2 v)⟩
+  exact ⟨fun v => h₁.jumpImpl.liftInProof_3 0 fun _ h => p.points argumentInProof_160 p.birationalInProof_13 _ _ _ h₁ h de (elimMono.1 v),
+    fun v => h₁.jumpImpl.liftInProof_3 0 fun _ h => p.goodRegFilter argumentInProof_160 p.birationalInProof_13 _ _ _ h₁ h de (elimMono.2 v)⟩
 
-theorem jumpInProof_27 (s : BoundCondition) (stepBoundInProof_2 : CurvesImpl.NumberFieldInjectiveCondition_2) (lower : CurvesImpl.NumberFieldInjectiveCondition_4) (h₀ : ValuationCondition G)
+theorem jumpInProof_27 (s : BoundCondition) (stepBoundInProof_2 : SuperellipticBounds.NumberFieldInjectiveCondition_2) (lower : SuperellipticBounds.NumberFieldInjectiveCondition_4) (h₀ : ValuationCondition G)
     (evalIdentity_4 : ChainLiftValidData G^[99 ^ 1] (ArithmeticCondition_3 NumberFieldFinrankCondition_157)) : ChainLiftValidData (jump G) (ArithmeticCondition_3 ArithmeticCondition_179) := by
   have up : ∀ {P Q} (i : ℕ), LiftCondition_210 P Q → ChainLiftValidData G^[99 ^ i] (ArithmeticCondition_3 P) → ChainLiftValidData G^[99 ^ (i + 1)] (ArithmeticCondition_3 Q) :=
     fun i y f => h₀.liftInProof_3 i fun _ h => y _ _ h (f.at h₀ i le_rfl)
   have detMatrix := up 1 s.divisors evalIdentity_4
-  have zilberPinkConjectureEqToL := up 3 s.generatorInProof_3 (up 2 s.complex detMatrix)
-  have aevalLeMul := up 4 (s.generatorInProof_5 s.size s.generatorInProof_4) zilberPinkConjectureEqToL
+  have argumentInProof_167 := up 3 s.generatorInProof_3 (up 2 s.complex detMatrix)
+  have aevalLeMul := up 4 (s.generatorInProof_5 s.size s.generatorInProof_4) argumentInProof_167
   have polynomialMvPolynomial := up 5 (s.integralInProof_7 s.size s.mvPolynomialDvdAeval) aevalLeMul
   intro G' h g d hd
   exact ⟨evalIdentity_4.next h₀ (by norm_num) G' h g d hd, detMatrix.next h₀ (by norm_num) G' h g d hd,
-    (up 1 s.integers evalIdentity_4).next h₀ (by norm_num) G' h g d hd, zilberPinkConjectureEqToL.next h₀ (by norm_num) G' h g d hd,
-    (up 4 s.monic zilberPinkConjectureEqToL).next h₀ (by norm_num) G' h g d hd, (up 4 (s.arithmeticInProof_148 s.size) zilberPinkConjectureEqToL).next h₀ (by norm_num) G' h g d hd,
+    (up 1 s.integers evalIdentity_4).next h₀ (by norm_num) G' h g d hd, argumentInProof_167.next h₀ (by norm_num) G' h g d hd,
+    (up 4 s.monic argumentInProof_167).next h₀ (by norm_num) G' h g d hd, (up 4 (s.arithmeticInProof_148 s.size) argumentInProof_167).next h₀ (by norm_num) G' h g d hd,
     (up 2 (s.canonical stepBoundInProof_2 lower) detMatrix).next h₀ (by norm_num) G' h g d hd, fun h₃ =>
       ⟨aevalLeMul.next h₀ (by norm_num) G' h g d hd h₃, polynomialMvPolynomial.next h₀ (by norm_num) G' h g d hd h₃,
         (up 6 s.powers polynomialMvPolynomial).next h₀ (by norm_num) G' h g d hd h₃⟩⟩

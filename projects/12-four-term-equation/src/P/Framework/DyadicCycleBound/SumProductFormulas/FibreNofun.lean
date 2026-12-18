@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.DyadicCycleBound.SumProductFormulas.NormFlags
-import P.Framework.DyadicCycleBound.SumProductFormulas.ProductSubmodules
+import P.Framework.DyadicCycleBound.SumProductFormulas.Pi
 
 @[expose] public section
 
@@ -51,7 +51,7 @@ lemma congr (h : FilterExpCondition_2 D i p u m f f' n) {g : X → submoduleInPr
 lemma ackMembership {I : X → Prop} {g : X → addMonoidAlgebra → submoduleInProof_3} (h : ∀ x, ConstVarSaturationData D i p (I x) (g x)) :
     FilterExpCondition_2 D i p 1 0 (fun x => adjoinEqTop (I x)) g fun _ s c => if s = some c then 1 else 0 := by
   refine funextIff (U := Unit) (by simp) fun x => ⟨Unit, inferInstance, fun _ => 1, fun _ _ => I x, fun _ _ => g x,
-    fun _ => SignTypeExactsCondition.ackMembership.maxWronskianRatio, by simp, fun _ _ => h x, by simp, fun G => ?_⟩
+    fun _ => SignTypeExactsCondition.ackMembership.epImpl, by simp, fun _ _ => h x, by simp, fun G => ?_⟩
   rw [Fintype.sum_unique, one_mul]
   refine Fintype.sum_equiv (Equiv.funUnique Unit addMonoidAlgebra) _ _ fun st => ?_
   have count : submoduleCondition_18 st = fun c => if st default = some c then 1 else 0 :=
@@ -87,7 +87,7 @@ theorem rw {frameInProof : Frame} {Z T : Type} [Fintype Z] [Fintype T] {h h' c �
     rw [Fintype.sum_sigma]
     exact Fintype.sum_eq_single x fun x' e => sum_eq_zero fun y _ => h0 ⟨x', y⟩ e
   refine (SubmoduleSpanCondition_3.powerSeriesExpand (Y := Σ x, Y x) (U := Fin u) (m := m) hF (fun z a b y => adjoinEqTop (y.1 = (z, a, b)) * L y.1 y.2)
-    (fun _ _ _ y => I y.1 y.2) (fun _ _ _ y => g y.1 y.2) (fun z a b y => (SignTypeExactsCondition.adjoinEqTop _).maxWronskianRatio.mul (hL _ _))
+    (fun _ _ _ y => I y.1 y.2) (fun _ _ _ y => g y.1 y.2) (fun z a b y => (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (hL _ _))
     (fun z a b => ?_) (fun z a b y v => hg _ _ _) (by simp) hc hp).congr (fun z a b => ?_) fun z a b => ?_
   · rw [fibre (z, a, b) _ fun y e => by rw [valueEqZero_9 e, zero_mul, valueEqZero_8]]
     simpa using hn (z, a, b)

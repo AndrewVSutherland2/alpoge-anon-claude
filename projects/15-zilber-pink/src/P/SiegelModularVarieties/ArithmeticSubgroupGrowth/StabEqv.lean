@@ -38,7 +38,7 @@ def AnalyticOnNhdMapsToCondition_3 : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ (m : �
   AnalyticOnNhd ℂ (fun u => D.co D.y₀ (β u)) HsInProof → 0 < m → expSym 4 T.1.1 1 → (∀ u ∈ HsInProof, β (u + m) = arithmeticAction T.1 (β u)) →
   IsNilpotent (T.1.1 - 1) ∧ (T = 1 → ∃ b, subfieldInProof_3 D β b) ∧ (valuationSubringInProof_8 D β → T = 1) ∧ Eqv D ((m + 2) ^ c) (β I) (arithmeticAction T.1 (β I)) ∧
     ∀ b, subfieldInProof_3 D β b → Eqv D ((m + 2) ^ c) (β I) b
-def MvPolynomialSubgroupCondition_24 : Prop := F.CanonicalHeightsImpl → MonodromyFramework.BasisDifferentiableCondition → supportMonomialSubalgebraCondition → AevalIdentityArithmeticAction → MatrixIsNilpotentCondition → AnalyticOnNhdMapsToCondition_3
+def MvPolynomialSubgroupCondition_24 : Prop := F.MemCongruenceSubgroupIff → MonodromyFramework.BasisDifferentiableCondition → supportMonomialSubalgebraCondition → AevalIdentityArithmeticAction → MatrixIsNilpotentCondition → AnalyticOnNhdMapsToCondition_3
 def spanInsert {n : ℕ} (y : FlipCondition n ℤ) : FlipCondition n ℝ := y.map Int.cast
 def submoduleInProof_67 {n : ℕ} (Λ : Set (FlipCondition n ℤ)) : Submodule ℝ (FlipCondition n ℝ) := Submodule.span ℝ (spanInsert '' Λ)
 def Dd (a b : MatrixMvPolynomialCondition D.n ℝ) : Module.End ℝ (FlipCondition D.n ℝ) := LinearMap.mulLeft ℝ (ad D.L ℝ a) - LinearMap.mulRight ℝ (ad D.L ℝ b)
@@ -61,7 +61,7 @@ def asIdealLeFinrank {d e : Type} (R : PrImpl D g) (S : Set (inrIdentitySubmodul
 def rangeInclusion (R : PrImpl D g) (Γ : Subgroup (submoduleAddSubmonoid g)) (j : Bool) : Γ →* D.subMembership 3 := (R.ρ j).comp Γ.subtype
 def MvPolynomialSubgroupCondition_3 : Prop := ∀ (D : Dt) (g : MatrixMvPolynomialMatrixZeroLocus) (R : PrImpl D g) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ) (S : Set (inrIdentitySubmodule g d e)) Γ,
   MvPolynomialSubgroupMemZeroLocusData h S Γ → IsConnected S → (∀ γ ∈ Γ, ∀ j, expSym 4 (R.ρ j γ).1.1 1) → FamImpl (rangeInclusion R Γ) (asIdealLeFinrank R S)
-def SymCondition_3 : Prop := F.CanonicalHeightsImpl → F.LieSubmoduleCondition → F.LieValuationPrimesCondition → F.SymplecticGroupSubDepCondition → F.C2Impl → MonodromyFramework.BasisDifferentiableCondition → AutomorphicForms.MapsToAnalyticOnNhdCondition → MonodromyFramework.hImageDisjoint → MvPolynomialIsConnectedCondition_3 → MvPolynomialSubgroupCondition_3
+def SymCondition_3 : Prop := F.MemCongruenceSubgroupIff → F.LieSubmoduleCondition → F.LieValuationPrimesCondition → F.SymplecticGroupSubDepCondition → F.C2Impl → MonodromyFramework.BasisDifferentiableCondition → AutomorphicForms.MapsToAnalyticOnNhdCondition → MonodromyFramework.hImageDisjoint → MvPolynomialIsConnectedCondition_3 → MvPolynomialSubgroupCondition_3
 def FamSubmonoidCondition_3 (P : ∀ (D : Dt) (_ : ℕ) (G : Type) [Group G], (Bool → G →* D.subMembership 3) → Set (Bool → MatrixMvPolynomialCondition D.n ℝ) → Set G → ℝ → Prop) : Prop :=
   ∀ D : Dt, ∃ c : ℕ, ∀ (G : Type) [Group G] ρ 𝒯 A B, FamImpl ρ 𝒯 → Submonoid.closure A = ⊤ → 2 ≤ B → P D c G ρ 𝒯 A B
 def IsHomogeneousAevalCondition : Prop := ∀ n, ∃ c : ℕ, ∀ (G : Type) [Group G] (y : G → FlipCondition n ℤ) (A : Set G) (K : ℕ) (B : ℝ),
@@ -84,10 +84,10 @@ def SubmoduleCoreCondition_2 : Prop := FamSubmonoidCondition_3 fun D c _ _ ρ �
     ∀ l v', (∀ γ, fractionRingAlgebraMap l (ρ true γ * (ρ false γ)⁻¹).1.1 * fractionRingAlgebraMap l v = v' * fractionRingAlgebraMap l (ρ true γ * (ρ false γ)⁻¹).1.1) → l ∣ m) ∧
   ∀ T, Bd B (ρ false T).1.1 → ρ false T ≠ 1 → Core (ρ false) v (s false) ∨ ∃ m : ℕ, 0 < m ∧ (m : ℝ) ≤ B ^ c ∧
     ∀ l, (∀ γ, Commute (fractionRingAlgebraMap l (ρ false (γ * T * γ⁻¹)).1.1) (fractionRingAlgebraMap l v)) → l ∣ m
-def CanonicalHeightsCoreCondition : Prop := F.CanonicalHeightsImpl → AevalIdentityArithmeticAction → MatrixIsNilpotentCondition → SubmonoidCondition → LieLinearIndependentCondition → SubmoduleCoreCondition_2
+def CanonicalHeightsCoreCondition : Prop := F.MemCongruenceSubgroupIff → AevalIdentityArithmeticAction → MatrixIsNilpotentCondition → SubmonoidCondition → LieLinearIndependentCondition → SubmoduleCoreCondition_2
 def SubfieldAddSubmonoidCondition : Prop := FamSubmonoidCondition_3 fun D c _ _ ρ 𝒯 _ B => ∀ s ∈ 𝒯, ∀ τ ∈ 𝒯, ∀ U N v U' (N' : ℕ), LieValuationPrimesCondition_3 D U (s false) → D.AddSubmonoidFormIsHomogeneousData U N v →
   Core (ρ false) v (s false) → LieValuationPrimesCondition_3 D U' (τ false) → D.MatrixSubmoduleCondition U' N' → (N' : ℝ) ≤ B → D.SubSubmoduleCondition U' (s false) → MatrixDerivationCondition D (s false) (B ^ c)
-def CoefficientNormCondition : Prop := F.CanonicalHeightsImpl → F.LieSubmoduleCondition → F.LieSubmoduleSubmoduleCondition → F.LieValuationPrimesCondition → F.LieSubmoduleSubmoduleCondition_3 → MatrixContainsSpecialLinearCondition → ContainsSpecialLinearCardCondition → SubfieldAddSubmonoidCondition
+def CoefficientNormCondition : Prop := F.MemCongruenceSubgroupIff → F.LieSubmoduleCondition → F.LieSubmoduleSubmoduleCondition → F.LieValuationPrimesCondition → F.LieSubmoduleSubmoduleCondition_3 → MatrixContainsSpecialLinearCondition → ContainsSpecialLinearCardCondition → SubfieldAddSubmonoidCondition
 def DifferentiableCondition : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ z : FlipCondition D.n ℝ, ∃ F : Bool → FlipCondition D.n (MvPolynomial (Fin D.n) ℂ), ∀ y ∈ D.X,
   let f := fun b => (F b).map (eval (D.co D.y₀ y))
   (Dd y y z = 0 → f = 0) ∧ ∀ B μ : ℝ, 2 ≤ B → (Bd μ z → ∀ b, Bd (B ^ c * μ) (f b)) ∧
@@ -95,7 +95,7 @@ def DifferentiableCondition : Prop := ∀ D : Dt, ∃ c : ℕ, ∀ z : FlipCondi
 def FamSubmonoidCondition : Prop := FamSubmonoidCondition_3 fun _ c _ _ ρ 𝒯 A B => ∀ (η : ℝ) v, submoduleInProof_7 (ρ false) A B → Bd B v → ∀ τ ∈ 𝒯, ‖τ false‖ ≤ B →
   Dd (τ false) (τ false) (spanInsert v) = 0 → η * B ^ c ≤ 1 → (∀ γ, SubGenBotBotMemCases A c γ →
     Bd η (Dd (arithmeticAction (ρ false γ).1 (τ false)) (arithmeticAction (ρ false γ).1 (τ false)) (spanInsert v))) → ∀ τ' ∈ 𝒯, Dd (τ' false) (τ' false) (spanInsert v) = 0
-def CoefficientNormExpCondition : Prop := F.CanonicalHeightsImpl → SiegelModularVarieties.GaloisOrbitLemmas.LinearIndependentCondition_3 → SubmonoidCondition → FamSubmonoidCondition
+def CoefficientNormExpCondition : Prop := F.MemCongruenceSubgroupIff → SiegelModularVarieties.GaloisOrbitLemmas.LinearIndependentCondition_3 → SubmonoidCondition → FamSubmonoidCondition
 structure TwoFamGenSymData (c₀ : ℕ) (R : PrImpl D g) (Γ : Subgroup (submoduleAddSubmonoid g)) (𝒯 : Set (Bool → MatrixMvPolynomialCondition D.n ℝ)) (A : Set Γ) (a : AnalyticOnNhdBallMapsToKroneckerData g) (Y : ℝ) : Prop where
   two : 2 ≤ Y
   evalEqZero_3 : FamImpl (rangeInclusion R Γ) 𝒯
@@ -110,7 +110,7 @@ def MatrixAnalyticOnNhdCondition_2 : Prop := supportMonomialSubalgebraCondition 
 def ExpLieCondition : Prop := ∀ (D : Dt) c₀, ∃ c : ℕ, ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (R : PrImpl D g) Γ 𝒯 A a (Y : ℝ), TwoFamGenSymData c₀ R Γ 𝒯 A a Y →
   ‖R.pt false (a.β 0)‖ ≤ Real.exp Y → ∃ τ ∈ 𝒯, ∃ (U : _) (N : ℕ), LieValuationPrimesCondition_3 D U (τ false) ∧ D.MatrixSubmoduleCondition U N ∧ (N : ℝ) ≤ Y ^ c ∧ ∀ τ' ∈ 𝒯, D.SubSubmoduleCondition U (τ' false)
 def ArithmeticActionCondition_4 : Prop := F.LieSubmoduleCondition → SiegelModularVarieties.GaloisOrbitLemmas.DifferentiableOnBallCondition_2 → AevalIdentityArithmeticAction → EqvSymCondition → MatrixContainsSpecialLinearCondition → DifferentiableCondition → FamSubmonoidCondition → ExpLieCondition
-def CanonicalHeightsSubmoduleCondition_2 : Prop := F.CanonicalHeightsImpl → F.LieSubmoduleCondition → F.SymplecticGroupSubDepCondition → MonodromyFramework.MatrixIntermediateFieldCondition_3 → SiegelModularVarieties.GaloisOrbitLemmas.MvPolynomialBallCondition → SiegelModularVarieties.GaloisOrbitLemmas.BallAlgebraicIndependentCondition → supportMonomialSubalgebraCondition → MvPolynomialSubgroupCondition_31 → submoduleInProof_70 → AevalIdentityArithmeticAction → AnalyticOnNhdMapsToCondition_3 → MvPolynomialSubgroupCondition_3 → IsHomogeneousAevalCondition → SubmonoidCondition → MatrixContainsSpecialLinearCondition →
+def CanonicalHeightsSubmoduleCondition_2 : Prop := F.MemCongruenceSubgroupIff → F.LieSubmoduleCondition → F.SymplecticGroupSubDepCondition → MonodromyFramework.MatrixIntermediateFieldCondition_3 → SiegelModularVarieties.GaloisOrbitLemmas.MvPolynomialBallCondition → SiegelModularVarieties.GaloisOrbitLemmas.BallAlgebraicIndependentCondition → supportMonomialSubalgebraCondition → MvPolynomialSubgroupCondition_31 → submoduleInProof_70 → AevalIdentityArithmeticAction → AnalyticOnNhdMapsToCondition_3 → MvPolynomialSubgroupCondition_3 → IsHomogeneousAevalCondition → SubmonoidCondition → MatrixContainsSpecialLinearCondition →
   SubmoduleCoreCondition_2 → SubfieldAddSubmonoidCondition → EqvSymCondition → ExpLieCondition → IdealMvPolynomialCondition_8
 theorem idealMembershipAddBound (ht : SubIffHscalarCondition) (sz : ∀ S, NumberFieldSubalgebraCondition S) (idealMembership : IsConnectedCondition_2) (addBound_3 : F.LieSubmoduleCondition) (hasDerivAtEqEta : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) (cls : SubringNumberFieldCondition) (s1 : arithmeticActionSubring true) (s2 : arithmeticActionSubring false)
     (aevalIff_3 : CharZeroIsAlgClosedCondition_26) (cjImpl : LieValuationPrimesCondition_2) (matrixInProof_26 : CoreConditionSpanInsertCondition) (smImpl : ∀ S, SubmoduleSubringCondition S) (S : EvenAevalIdentityValuationData) (e : ContainsSpecialLinearCondition S) : AffineHeightInlIdentityCondition S :=

@@ -3,7 +3,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.TacticOfNat
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Polynomial IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Polynomial IntermediateField
 
 theorem cNeValuation {k L G : Type} [Field k] [IsAlgClosed k] [Field L] [Algebra k L] [LinearOrderedCommGroupWithZero G]
     (v : Valuation L G) (hk : ∀ c : k, c ≠ 0 → v (algebraMap k L c) = 1) {y : L}

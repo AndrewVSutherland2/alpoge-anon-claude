@@ -30,7 +30,7 @@ def DegreeLeBoundedDegreeCondition_2 : Prop := DegreeMvPolynomialCondition → E
 def DegreeLeBoundedDegreeCondition_3 : Prop := DegreeMvPolynomialCondition → EvenLatticeCondition → TranscendentalElimConditionCondition → TranscendentalFiniteDimensional_2
 def DegreeLeBoundedDegreeCondition : Prop := DegreeMvPolynomialCondition → PerfectFieldIsFunctionFieldCondition → IsPushoutIsFunctionFieldCondition → ArithmeticSmoothCurveCondition_11 → DegreeLeImpl → ValuationSubringSurjectiveCondition →
   NumberFieldIsAlgClosureCondition_2
-def CardConditionSchemeSettingCondition : Prop := IsDomainIsDiscreteValuationRing_4 → BoundedDegreeImpl → FiniteDimensionalSubalgebraCondition
+def CardConditionSchemeSettingCondition : Prop := IsDomainIsDiscreteValuationRing_4 → SubmoduleFGOfNoLine → FiniteDimensionalSubalgebraCondition
 def MatrixFilterConditionCondition_3 : Prop := IsDomainIsIntegrallyClosedCondition_3 → AevalToRingHomCondition_2 → ModelAdjoinCondition
 def MatrixFilterConditionCondition_2 : Prop := IsDomainIsIntegrallyClosedCondition_3 → AevalToRingHomCondition_2 → ValuationSubringSurjectiveCondition → MatrixInProof_4
 def FilterConditionCondition_3 : Prop := IsDomainIsIntegrallyClosedCondition_3 → AevalToRingHomCondition_2 → ValuationSubringSurjectiveCondition → FilterCondition
@@ -40,9 +40,9 @@ def BirationalLiftConditionCondition : Prop := FilterCondition → ModelDominate
 def FilterConditionGenerateCondition : Prop := TranscendentalElimConditionCondition → primeAlgebraicNumbers → ValuationSubringSurjectiveCondition → FilterCondition → ModelTranscendentalCondition
 def GenerateFilterConditionCondition_2 : Prop := TranscendentalElimConditionCondition → primeAlgebraicNumbers → SubringIsDedekindDomainCondition → ClsPrimesCondition → ModelAdjoinCondition → ValuationSubringIntComputablePred
 def GroundCoreConditionCondition : Prop := TranscendentalElimConditionCondition → SubringIsDedekindDomainCondition → ValuationSubringSurjectiveCondition → ModelDominatesCondition → ModelTranscendentalCondition → ValuationSubringIntComputablePred → ModelValuationSubringCondition
-def GenerateFilterConditionCondition : Prop := EvenLatticeCondition → TranscendentalElimConditionCondition → FiniteDimensionalSubalgebraCondition → GenerateImpl → ValuationSubringIntComputablePred → ModelValuationSubringCondition → EvalConditionCondition_2
+def GenerateFilterConditionCondition : Prop := EvenLatticeCondition → TranscendentalElimConditionCondition → FiniteDimensionalSubalgebraCondition → ExistsDominatingValuation → ValuationSubringIntComputablePred → ModelValuationSubringCondition → EvalConditionCondition_2
 def GroundLiftCondition : Prop := EvenLatticeCondition → TranscendentalElimConditionCondition → primeAlgebraicNumbers → FilterCondition → ValuationSubringSurjectiveCondition → EvalConditionCondition_2 → DegSubSummableDegData
-def ArithmeticCondition_38 : Prop := NumberFieldHeightOneSpectrum → IsDomainIsIntegrallyClosedCondition_3 → IsDomainIsDiscreteValuationRing_4 → BoundedDegreeImpl → FilterCondition → ModelSubmoduleCondition
+def ArithmeticCondition_38 : Prop := NumberFieldHeightOneSpectrum → IsDomainIsIntegrallyClosedCondition_3 → IsDomainIsDiscreteValuationRing_4 → SubmoduleFGOfNoLine → FilterCondition → ModelSubmoduleCondition
 def RegularCondition_5 : Prop := FilterCondition → ValuationSubringSurjectiveCondition → ModelSubmoduleCondition → ModelSubmoduleCondition_2
 def FilterConditionModelCondition_3 : Prop := primeAlgebraicNumbers → FilterCondition → ValuationSubringSurjectiveCondition → ModelValuationSubringCondition_2 → ModelTranscendentalCondition → DegSubSummableDegData → ModelTranscendentalCondition_2
 def FilterConditionModelCondition_2 : Prop := DegreeMvPolynomialCondition → EvenLatticeCondition → ValuationSubringFiniteDimensional → TranscendentalFiniteDimensional_2 → FilterCondition → ModelTranscendentalCondition → DegSubSummableDegData → ModelSubmoduleCondition_2 →
@@ -111,9 +111,9 @@ structure BirationalData : Prop where
   dimensionInProof_27 : AevalToRingHomCondition_2
   dimensionInProof_74 : AevalToRingHomCondition
   dimensionInProof_107 : IsDomainIsDiscreteValuationRing_4
-  boundedDegree_54 : BoundedDegreeImpl
+  boundedDegree_54 : SubmoduleFGOfNoLine
   dimensionInProof_49 : CardConditionSchemeSettingCondition
-  generateInProof_2 : GenerateImpl
+  generateInProof_2 : ExistsDominatingValuation
   dimensionInProof_92 : MatrixFilterConditionCondition_3
   dimensionInProof_66 : MatrixFilterConditionCondition_2
   dimensionInProof_51 : FilterConditionCondition_3
@@ -170,7 +170,7 @@ structure BirationalData : Prop where
   dimensionInProof_105 : MatrixConditionCMFieldProperties
 
 structure EffectiveCaseTorsionCondition : Prop where
-  uniformMordellCountSharpEqRoot : FunctionFieldGenusAndPoints
+  functionFieldGenusAndPoints : FunctionFieldGenusAndPoints
   szpiroCount_3 : PerfectFieldSmoothCurveCondition
   szpiroCount_4 : NumberFieldSmoothCurveCondition_2
   detCastDet : InjectiveSupportMonomialCondition

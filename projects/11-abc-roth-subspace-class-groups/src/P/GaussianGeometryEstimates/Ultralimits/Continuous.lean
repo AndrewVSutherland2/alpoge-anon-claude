@@ -29,7 +29,7 @@ theorem mapTopMapBot {A : GaussianGeometry K} {y : A.M.F} (h : BinaryForms.IsInt
 theorem lamInProof_33 {A : ArithmeticGaussianGeometry} {lam : ℕ → ℕ} {c c' : ℕ} {y : ℕ → A.M.F} (h : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (hc : c ≤ c') :
     A.SubmoduleSubmoduleConditionCondition_2 lam c' y := fun i => ⟨(h i).1, topLeIffAnti (h i).2 (Nat.mul_le_mul_right _ hc)⟩
 
-theorem lamGt_11 {A : ArithmeticGaussianGeometry} {lam : ℕ → ℕ} {c : ℕ} {y : ℕ → A.M.F} (h : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (g : ProjectiveVarietiesImpl) :
+theorem lamGt_11 {A : ArithmeticGaussianGeometry} {lam : ℕ → ℕ} {c : ℕ} {y : ℕ → A.M.F} (h : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (g : RenamingSeq) :
     A.SubmoduleSubmoduleConditionCondition_2 lam c fun i => A.toGaussianGeometry.actFiltration (g i) (y i) := fun i => ⟨(h i).1.valuationStrictBound _, mapTopMapBot (h i).2 _⟩
 end T2SpaceCeilNatCastTheory
 
@@ -105,7 +105,7 @@ theorem continuousExtOnEq_2 {Y : Type*} [TopologicalSpace Y] [T2Space Y] {f g : 
   obtain ⟨c, y, y', -, hy, hy', -, -, sl, sl'⟩ := lamIdentity_18 hp.1 hp.2
   exact h p.1 p.2 c y y' hy hy' sl sl'
 
-theorem isometryGt (g : ProjectiveVarietiesImpl) : Isometry fun x : S.X => g • x := Isometry.of_dist_eq fun x z => by
+theorem isometryGt (g : RenamingSeq) : Isometry fun x : S.X => g • x := Isometry.of_dist_eq fun x z => by
   have e : ∀ x z : S.X, MetricSpaceZeroMulActionCombClass.matrixInProof (g • x) (g • z) = MetricSpaceZeroMulActionCombClass.matrixInProof x z := fun x z => S.matrixIdentity_389 g x.1 z.1
   rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, MetricSpaceZeroMulActionCombClass.distEqSubmodule, MetricSpaceZeroMulActionCombClass.distEqSubmodule, e, e, e]
 

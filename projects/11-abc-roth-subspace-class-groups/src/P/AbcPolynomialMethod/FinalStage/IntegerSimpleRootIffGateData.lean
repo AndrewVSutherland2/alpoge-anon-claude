@@ -33,7 +33,7 @@ structure IntegerSimpleRootIffGateData : Prop where
   iooNeHasDerivAt : ArithmeticRelativeFormCondition_6
   matrixCard : NumberFieldMatrixCondition_6
   step : LiftCondition
-  algebraicIndependentGtIdeal : AbcRelativeFixedDegreeCondition
+  algebraicIndependentGtIdeal : SharpInequalityOfSteps
   bound : AbcStatementTowerCondition_4
 
 theorem computableCurves (s : IntegerSimpleRootIffGateData) (bGt : MonotoneConditionCondition) (gate : ∀ a, NumberFieldCardCondition a (existsLogCard a 8))

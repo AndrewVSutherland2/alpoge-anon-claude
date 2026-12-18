@@ -133,12 +133,12 @@ def EvenNumberFieldCondition_2 : Prop :=
   ∀ N : ℕ, 6 ≤ N → Even N → ∀ (L : Type) [Field L] [NumberField L] (e : Fin N → L) (x : L),
     InjectiveCondition_2 e → (∀ a, x ≠ e a) → IsSquare (polynomialHasseDeriv e x) → sumInProof_2 e x ≤ 3 / 4 * mvPolynomialEval_11 e x
 
-def LocalImpl : Prop :=
+def HyperellipticHeightBound : Prop :=
   ∀ N : ℕ, 6 ≤ N → Even N → ∀ (L : Type) [Field L] [NumberField L] (e : Fin N → L) (x : L),
     InjectiveCondition_2 e → (∀ a, x ≠ e a) → IsSquare (polynomialHasseDeriv e x) →
       mvPolynomialEval_11 e x / 4 - log 2 ≤ logHeightFinrank_4 (encardInProof_2 e x) - heightOneSpectrumValuation_23 e x
 
-def AbcStatementRelativeInequalityAt : Prop := NumberFieldInjectiveCondition_8 → EvenNumberFieldCondition_2 → LocalImpl
+def BranchCountBoundOfSquareBound : Prop := NumberFieldInjectiveCondition_8 → EvenNumberFieldCondition_2 → HyperellipticHeightBound
 
 def NumberFieldInjectiveCondition_15 : Prop :=
   ∀ N : ℕ, ∃ C : ℝ, ∀ (L : Type) [Field L] [NumberField L] (e : Fin N → L),
@@ -254,20 +254,20 @@ def NumberFieldIdealCondition_27 : Prop :=
     IsPrimeCondition_2 P → ∃ B : ℕ, ∀ (e : Fin N → L) (S : Set L),
       InjectiveConditionIsSquareCondition e S → S.Finite → AevalCondition_7 P e → S.encard ≤ B
 
-def ArithmeticAllDegreesFormCondition_14 : Prop := IdealMvPolynomialCondition_32 encardInProof_3 → LocalImpl → NumberFieldInjectiveCondition_15 → UnivFilterCondition → NumberFieldFinrankCondition_346 → NumberFieldIntermediateField_24 → IdealMvPolynomialCondition_120
+def ArithmeticAllDegreesFormCondition_14 : Prop := IdealMvPolynomialCondition_32 encardInProof_3 → HyperellipticHeightBound → NumberFieldInjectiveCondition_15 → UnivFilterCondition → NumberFieldFinrankCondition_346 → NumberFieldIntermediateField_24 → IdealMvPolynomialCondition_120
 
-def LocalCondition_2 : Prop := IdealMvPolynomialCondition_32 encardInProof_5 → LocalImpl → NumberFieldInjectiveCondition_15 → UnivFilterCondition → NumberFieldIdealCondition_27
+def LocalCondition_2 : Prop := IdealMvPolynomialCondition_32 encardInProof_5 → HyperellipticHeightBound → NumberFieldInjectiveCondition_15 → UnivFilterCondition → NumberFieldIdealCondition_27
 
 def EncardCondition_6 : Prop := (IdealMvPolynomialCondition_120 → EvenNumberFieldCondition) ∧ (NumberFieldIdealCondition_27 → NumberFieldEvenCondition)
 
 def MaxCandidateOrderCondition : Prop :=
-  Frame → NumberFieldInjectiveCondition_8 → EvenNumberFieldCondition_2 → AbcStatementRelativeInequalityAt → NumberFieldInjectiveCondition_15 → NumberFieldInjectiveCondition_11 → NumberFieldInjectiveCondition_23 →
+  Frame → NumberFieldInjectiveCondition_8 → EvenNumberFieldCondition_2 → BranchCountBoundOfSquareBound → NumberFieldInjectiveCondition_15 → NumberFieldInjectiveCondition_11 → NumberFieldInjectiveCondition_23 →
     Arithmetic.NumberFieldProjectivizationCondition.NumberFieldFinrankCondition_21 → CardConditionDistConditionCondition → Arithmetic.NumberFieldProjectivizationCondition.NumberFieldFinrankCondition_15 → ArithmeticCondition_630 →
     IdealMvPolynomialCondition_69 → IdealMvPolynomialCondition_92 → IdealMvPolynomialCondition_57 → NumberFieldHeightCondition_9 → PairUnivCondition → IdealMvPolynomialCondition_79 →
     PairConditionCondition_10 → NumberFieldIntermediateField_24 → ArithmeticAllDegreesFormCondition_14 → EncardCondition_6 → PairConditionCondition_28
 
 def FilterConditionAbcStatementCondition : Prop :=
-  EncardCondition_5 → NumberFieldInjectiveCondition_8 → EvenNumberFieldCondition_2 → AbcStatementRelativeInequalityAt → NumberFieldInjectiveCondition_15 → NumberFieldInjectiveCondition_11 → NumberFieldInjectiveCondition_23 →
+  EncardCondition_5 → NumberFieldInjectiveCondition_8 → EvenNumberFieldCondition_2 → BranchCountBoundOfSquareBound → NumberFieldInjectiveCondition_15 → NumberFieldInjectiveCondition_11 → NumberFieldInjectiveCondition_23 →
     Arithmetic.NumberFieldProjectivizationCondition.NumberFieldFinrankCondition_21 → CardConditionDistConditionCondition →
     IdealMvPolynomialCondition_69 → IdealMvPolynomialCondition_92 → IdealMvPolynomialCondition_57 → NumberFieldHeightCondition_9 → PairUnivCondition → IdealMvPolynomialCondition_79 →
     PairConditionCondition_10 → LocalCondition_2 → EncardCondition_6 → PairConditionCondition_8

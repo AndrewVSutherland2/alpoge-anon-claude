@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.FrobeniusLiftConnections.ComapSubmodule
+import P.PadicFrobeniusMethod.FrobeniusLiftConnections.OfForallMap
 import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.ToSubringDotProductNeg
 import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.AbsApplyAbsEqNatAbs
 
@@ -200,11 +200,11 @@ theorem mulEqOneCommFderivIdentity : SubMatrixRelEqCases H w.symm g' g := ⟨mul
   have e : H.wt b = w (H.wt a) := by rw [q, w.apply_symm_apply]
   obtain ⟨k', f⟩ := singleIdentity_7 σ (i := a) (by rw [← ht, ← e, p]; simp)
   have := congrFun₂ (show g' * g = 1 from mul_eq_one_comm.1 s.inv) a a
-  rwa [mul_apply, Finset.sum_eq_single_of_mem b (Finset.mem_univ _) fun c _ u => by rw [s.mon.scalarColumnImage (by simp [f]) e c u, mul_zero],
+  rwa [mul_apply, Finset.sum_eq_single_of_mem b (Finset.mem_univ _) fun c _ u => by rw [s.mon.apply_eq_zero_of_ne (by simp [f]) e c u, mul_zero],
     s.idealEqLog b a k' f e, mul_one, one_apply_eq] at this⟩
 theorem matrixInProof_661 (δ : StdIsUnitSepKaData H K) {r} (e : ∀ a, H.wt a = w (H.wt (r a))) : matrixInProof_2 H H r g := ⟨δ, s.hm, fun i a =>
     have z : H.wt (r i) ≠ 0 := fun z => a (by rw [e, z, map_zero])
-    ⟨z, let ⟨b, f⟩ := Decompositions.valueNeZero_27 s.inv (r i); not_not.1 (mt (s.mon.scalarColumnImage z (e i) b) f) ▸ f, s.mon.scalarColumnImage z (e i), fun j f => s.mon i j fun u =>
+    ⟨z, let ⟨b, f⟩ := Decompositions.valueNeZero_27 s.inv (r i); not_not.1 (mt (s.mon.apply_eq_zero_of_ne z (e i) b) f) ▸ f, s.mon.apply_eq_zero_of_ne z (e i), fun j f => s.mon i j fun u =>
       f (H.one _ _ (w.injective ((e i).symm.trans u)) z).symm⟩,
   fun a j p q => s.mon a j fun u => q (w.map_eq_zero_iff.1 (u.symm.trans p)), fun i k p =>
     let ⟨k', f⟩ := singleIdentity_7 σ (i := r i) (by rw [← ht, ← e, p]; simp); s.idealEqLog i _ k' f (e i)⟩

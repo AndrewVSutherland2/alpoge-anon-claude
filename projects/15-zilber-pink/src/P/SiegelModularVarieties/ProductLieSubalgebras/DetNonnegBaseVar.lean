@@ -8,7 +8,7 @@ open MvPolynomial (eval)
 open OptimalSubvarieties.ThetaGaloisOrbits.ExpLieCondition (MatrixDetCondition BaseVarArithmeticActionCondition)
 variable {g r : ℕ}
 
-theorem detNonneg (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (s4Impl : mvPolynomialInProof_18) (g : ℕ) {c : ℝ} (hc : 0 < c) : ∃ K : ℝ, 1 ≤ K ∧ ∀ τ ∈ pNeEval g,
+theorem detNonneg (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (s4Impl : mvPolynomialInProof_18) (g : ℕ) {c : ℝ} (hc : 0 < c) : ∃ K : ℝ, 1 ≤ K ∧ ∀ τ ∈ pNeEval g,
     ∀ (γ : submoduleAddSubmonoid g) (B : ℝ), 1 ≤ B → Bd B (ofRealIdentity τ) → MatrixIsSymmHermiteHermiteData c (arithmeticActionImpl γ.1 τ) → Bd (K * B) (castMatrix ℝ γ) := by
   obtain ⟨c', h', s4Impl⟩ := s4Impl g c hc
   have k1Impl : 0 < c⁻¹ / c' := by positivity
@@ -68,7 +68,7 @@ theorem derivationEqMulMembership_2 (l2Impl : TendstoFilterCondition) (prodEqMul
   ext i j
   simp [matrixInProof_12]
 
-theorem detNonnegBaseVar (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (s4Impl : mvPolynomialInProof_18) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) : BaseVarArithmeticActionCondition := by
+theorem detNonnegBaseVar (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (s4Impl : mvPolynomialInProof_18) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) : BaseVarArithmeticActionCondition := by
   intro g r c hc
   obtain ⟨K, hK, H⟩ := detNonneg l1 l2Impl s4Impl g hc
   let ι := {x : Pt (g + r) × submoduleAddSubmonoid (g + r) × ℝ // x.1 ∈ detEqUniv g r ∧ 2 ≤ x.2.2 ∧ MatrixDetCondition x.2.2 x.1 ∧ baseVarInProof x.2.1 ∧

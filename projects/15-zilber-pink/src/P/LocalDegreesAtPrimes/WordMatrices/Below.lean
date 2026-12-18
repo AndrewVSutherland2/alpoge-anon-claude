@@ -42,7 +42,7 @@ variable {S' : A.M.Sub ι'} {t' : Matrix Unit ι' ℚ} {S : A.M.Sub ι} {t : Mat
 
 theorem nullConditionIffSub {g : Matrix ι ι' ℚ} : NullCondition g S' t' S t ↔
     (S'.map g : A.M.Sub ι) ≤ S ∧ S' ≤ SubmoduleSystem.Sub.comap (t' - t * g) ⊥ := by
-  rw [SubmoduleSystem.Sub.comapSubmoduleIff]
+  rw [SubmoduleSystem.Sub.comapIff]
   simp only [NullCondition, SubmoduleSystem.Sub.xMembership_4, SubmoduleSystem.Sub.submoduleSystemIffArithmeticAction, SubmoduleSystem.Sub.subIff_3, arithmeticActionIdentity_8, arithmeticActionIdentity,
     sub_eq_zero]
   exact ⟨fun h => ⟨fun x hx => (h x hx).1, fun x hx => (h x hx).2⟩,
@@ -149,7 +149,7 @@ variable {κ : Type} [Fintype κ]
 
 theorem inlIff_4 (l : κ → SubMatrixWordWordData A σ) (J : ℕ) (x) :
     x ∈ (subInProof_87 Unit l J).1 ↔ ∀ i, (fun a => x (.inl ⟨i, a⟩)) ∈ ((l i).S J).1 := by
-  refine SubmoduleSystem.Sub.directSumSubmodulesIffInl.trans ((and_iff_left (SubmoduleSystem.Sub.xMemSub _)).trans ?_)
+  refine SubmoduleSystem.Sub.directSumIffInl.trans ((and_iff_left (SubmoduleSystem.Sub.xMemSub _)).trans ?_)
   rw [← Finset.inf_univ_eq_iInf]
   refine (SubmoduleSystem.Sub.infIff (M := A.M.toSubmoduleSystem)).trans (forall_congr' fun i => ?_)
   rw [imp_iff_right (Finset.mem_univ i)]
@@ -170,7 +170,7 @@ theorem tendstoGtMatrix_20 (φ : ℝ) (l : κ → SubMatrixWordWordData A σ) {�
       Finset.univ.sup fun i => R.U (l i) := Finset.sup_congr rfl fun i _ => SubmoduleSystem.Sub.matrixEqS _
   rw [← span, R.value φ (fun _ _ => (1 : ℤ) : Matrix Unit κ ℤ) l]
   refine (tendstoGtMatrix_9 d φ _ l).congr fun J => congrArg (· / σ.u J) (submoduleSystemSubEq d
-    (Equiv.sumCongr (e J) (Equiv.refl Unit)) (wordInProof_4 l J) (fun x => SubmoduleSystem.Sub.directSumSubmodulesIffInl.trans
+    (Equiv.sumCongr (e J) (Equiv.refl Unit)) (wordInProof_4 l J) (fun x => SubmoduleSystem.Sub.directSumIffInl.trans
       ((and_iff_left (SubmoduleSystem.Sub.xMemSub _)).trans ((hS J _).trans
         (inlIff_4 l J (x ∘ Equiv.sumCongr (e J) (Equiv.refl Unit))).symm))) ?_).symm
   rintro ⟨⟩ (⟨i, a⟩ | ⟨⟩) <;> simp [matrixInProof_418, Matrix.fromCols, ht]
@@ -197,7 +197,7 @@ theorem tendstoGtMatrix_11 (φ : ℝ) (l l' : SubMatrixWordWordData A σ) :
       Sum.elim (fun a => ⟨true, a⟩) fun a => ⟨false, a⟩,
       by rintro ⟨_ | _, a⟩ <;> rfl, by rintro (a | a) <;> rfl⟩)
     (fun J => directSumSubspace (l.S J) (l'.S J)) (fun J => Matrix.fromCols (l.t J) (l'.t J))
-    (fun J x => by rw [Bool.forall_bool]; exact SubmoduleSystem.Sub.directSumSubmodulesIffInl.trans and_comm)
+    (fun J x => by rw [Bool.forall_bool]; exact SubmoduleSystem.Sub.directSumIffInl.trans and_comm)
     fun J b a => by cases b <;> rfl
   simpa only [Fintype.univ_bool, Finset.sup_insert, Finset.sup_singleton, cond_true,
     cond_false] using this

@@ -171,7 +171,7 @@ theorem matrixEqFromBlocks (v : submoduleInProof_9 g) (m : Fin g → ℝ) : m �
 
 theorem nonnegativeUnfold (h0 : NormedAddCommGroupNormedSpace_7) : ExpSymExpCondition := by
   intro g
-  have n0 : (0 : ℝ) < nonnegativeInProof g := by unfold nonnegativeInProof; positivity
+  have n0 : (0 : ℝ) < siegelSetConst g := by unfold siegelSetConst; positivity
   refine ⟨expSymGtZ, fun w => ⟨expSymSingleGt w, expGt_18 w fun _ => le_rfl⟩, fun F F' h h' => ⟨addGt_5 h h', mulEqHasAntidiagonal_2 h h'⟩, ?_, ?_, ?_,
     fun Λ a b h => coeffEqZero_7 a b h h0, fun M c v => ⟨mulGt_91 (coeffEqZero_7 _ _ one_pos h0) _, ?_, fun j => inrGt_14 M c _ v⟩⟩
   · rintro v ⟨h1, -, h3, -⟩
@@ -183,14 +183,14 @@ theorem nonnegativeUnfold (h0 : NormedAddCommGroupNormedSpace_7) : ExpSymExpCond
   · have c := continuousGtMatrix_2 (g := g)
     refine isOpen_iff_mem_nhds.2 fun v ⟨h1, h2, h3, h4⟩ => ?_
     have k : ∀ᶠ u in 𝓝 v, ∀ m ∈ Metric.sphere (0 : Fin g → ℝ) 1,
-        ∑ i, matrixInProof_43 u i i * m i ^ 2 < nonnegativeInProof g * ∑ i, ∑ j, m i * m j * matrixInProof_43 u i j :=
+        ∑ i, matrixInProof_43 u i i * m i ^ 2 < siegelSetConst g * ∑ i, ∑ j, m i * m j * matrixInProof_43 u i j :=
       (isCompact_sphere _ _).eventually_forall_of_forall_eventually fun m hm =>
         ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) (by
           rw [← matrixEqFromBlocks]; exact h3 m (ne_zero_of_mem_unit_sphere ⟨m, hm⟩))
     filter_upwards [k, eventually_all.2 fun i => ContinuousAt.eventually_lt (f := fun _ => (1 : ℝ))
-        (g := fun u => nonnegativeInProof g * matrixInProof_43 u i i) (by fun_prop) (by fun_prop) (h1 i),
+        (g := fun u => siegelSetConst g * matrixInProof_43 u i i) (by fun_prop) (by fun_prop) (h1 i),
       eventually_all.2 fun i => eventually_all.2 fun j => ContinuousAt.eventually_lt (f := fun u => |matrixInProof_43 u i j|)
-        (g := fun u => nonnegativeInProof g * matrixInProof_43 u i i) (by fun_prop) (by fun_prop) (h2 i j),
+        (g := fun u => siegelSetConst g * matrixInProof_43 u i i) (by fun_prop) (by fun_prop) (h2 i j),
       eventually_all.2 fun p => ContinuousAt.eventually_lt (f := fun u : submoduleInProof_9 g => |(u p).re|) (g := fun _ => (2 : ℝ))
         (Continuous.continuousAt (by fun_prop)) (by fun_prop) (h4 p)] with u k k1Impl k2Impl k4
     refine ⟨k1Impl, k2Impl, fun m hm => ?_, k4⟩

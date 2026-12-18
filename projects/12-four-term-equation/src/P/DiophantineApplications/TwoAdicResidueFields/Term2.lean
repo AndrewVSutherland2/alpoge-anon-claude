@@ -2,7 +2,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.TodReg
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 
 variable {K F : Type} [Field K] [IsAlgClosed K] [Field F] [CharZero F] [Algebra K F] {D E : Derivation K F F}
   {u θ η : Fin 4 → F} {B : Set F} {T : (F → F) → (F → F) → Set F} {C : ValuationEvalCondition D B T} {m : Fin 4} {t : Γ}
@@ -202,7 +202,7 @@ theorem haveIFinite (hw : ∀ e m, subringInProof_5 u m (W C e) → W C e (inrEq
     (h.valuationEqOne_9 c (by simp [tendstoGtCoeff]) (pow_pos ContainsSpecialLinearPtsCondition 4).ne' hPrimrecSuccEqMapPow a.2)
   have g0Impl : ∀ e, subringInProof_5 u m (W C e) → W C e (germFilter (algebraMapMemV m u) 0) < 1 := fun e a => ((N.notBallCountable e m a).g0Impl h.ne).2.2 a
   have toLocInProof_2 := R.valuationStrictBound_2 (fun _ => germFilter (algebraMapMemV m u) 0 * subringIdentityColIdentity E (algebraMapMemV m u) 0 3 ^ 8) one_ne_zero normRightCongrRight (fun e => h.xMemMatrix e m (by simp [tendstoGtCoeff]))
-    (fun _ _ _ _ _ a => statement_eq_proof_type (zero_lt_one.trans_le a)) (fun e a b => by
+    (fun _ _ _ _ _ a => valuation_sub_self_lt (zero_lt_one.trans_le a)) (fun e a b => by
       rw [map_mul, map_pow, h.oneIdentity_25 e (by decide) ((sumEqSubmodule (h.vMembership_4 (N.detNeAlgebraMap a) m)).2 0 (by decide)).1, one_pow, mul_one]
       exact g0Impl e b.1)
     fun e a => h.fin (N.notBallCountable e m a.1) (h.xMemMatrix e m (by simp [tendstoGtCoeff])) (fun R r g _ => (r.vEqAlgebraicIndependent g).2.2.2.2.2.1) fun v z n c => by
@@ -230,7 +230,7 @@ theorem haveIFinite (hw : ∀ e m, subringInProof_5 u m (W C e) → W C e (inrEq
       rw [c.reg.toDt.existsIsIntegralStar] at this
       exact (congrArg v (by rw [NumberFieldIsCMCondition]; ring)).trans_le this
   have t1 := fun e => h.tm e m 1 (by simp [tendstoGtCoeff]) (germFilter (algebraMapMemV m u) 0) (by simp [tendstoGtCoeff])
-  have fin := R.le (fun _ => 1 / germFilter (algebraMapMemV m u) 0) one_ne_zero normRightCongrRight t1 (fun _ _ _ _ _ => statement_eq_proof_type)
+  have fin := R.le (fun _ => 1 / germFilter (algebraMapMemV m u) 0) one_ne_zero normRightCongrRight t1 (fun _ _ _ _ _ => valuation_sub_self_lt)
     (fun e a _ => by rw [map_div₀, (N.detNeAlgebraMap a).g0Impl h.ne, map_one, div_one])
     (fun e a => h.fin (N.notBallCountable e m a.1) (t1 e) (fun R _ g _ => by rw [one_div]; exact g.2) fun v z n c => by
       have o := N.notBallCountable e m a.1

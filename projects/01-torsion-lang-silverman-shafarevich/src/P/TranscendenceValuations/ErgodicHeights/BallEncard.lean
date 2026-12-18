@@ -11,7 +11,7 @@ open Function (Injective update)
 open MapsToBijectiveTheory.Bd (idealMvPolynomial_9 repEqZero subringInProof_2)
 open VectorFieldLieBracketTheory.submoduleResidueField (E submoduleCompletion coneImpl)
 
-section uniformMordellCountSharpEqRoot
+section Auxiliary
 variable {ι : Type} [Fintype ι] {k : ℕ}
 def elimInr (k : ℕ) (Z : Set (ι → ℂ)) : Prop := ∃ (p : Ideal (MvPolynomial ι ℂ)) (σ : MvPolynomial ι ℂ), p.IsPrime ∧ σ ∉ p ∧
   Algebra.trdeg ℂ (MvPolynomial ι ℂ ⧸ p) = k ∧ Z = {x ∈ idealMvPolynomial_9 p | eval x σ ≠ 0}
@@ -30,7 +30,7 @@ def ratFuncSubmodule {μ : Type} [Fintype μ] (Z : Set (ι → ℂ)) (π : (ι �
 def finrankEqProd (o : ι) (x : ι → ℂ) : ι → ℂ := (x o)⁻¹ • x
 def idealInProof (p : Ideal (MvPolynomial ι ℂ)) (o : ι) : Set (ι → ℂ) := {x ∈ idealMvPolynomial_9 p | x o = 1}
 def elimInProof_6 (r : ℕ) (p : Ideal (MvPolynomial ι ℂ)) (o : ι) : Prop := p.IsPrime ∧ Hom p ∧ X o ∉ p ∧ Algebra.trdeg ℂ (MvPolynomial ι ℂ ⧸ p) = (r + 1 : ℕ)
-end uniformMordellCountSharpEqRoot
+end Auxiliary
 def ElimInrCondition_3 (P : ∀ {ι : Type} [Fintype ι] (k : ℕ), Set (ι → ℂ) → Prop) : Prop := ∀ (ι : Type) [Fintype ι] k (Z : Set (ι → ℂ)), elimInr k Z → P k Z
 
 def ElimInrBindCondition : Prop := (ElimInrCondition_3 fun {ι _} k Z => (∀ P, rootsInProof Z P → elimInr k (existsMvPolynomialAeval Z P)) ∧ ∃ p y N w, ∃ C : ℝ, 0 < N ∧ Z ⊆ idealMvPolynomial_9 p ∧ repEqZero p ⊥ (ev (μ := Fin k) y) N w ∧

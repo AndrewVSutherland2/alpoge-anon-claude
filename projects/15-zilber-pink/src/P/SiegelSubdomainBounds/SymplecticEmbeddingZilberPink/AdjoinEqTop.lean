@@ -5,12 +5,12 @@ set_option autoImplicit false
 noncomputable section
 namespace SymplecticEmbeddingZilberPink.ToROfAssociativeAlgebraTheory
 open Matrix Complex SubdomainZilberPink SubdomainZilberPink.ColIdentityBallData SymplecticEmbeddingZilberPink.B
-open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData coefficientNormImpl TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
+open SiegelModularVarieties (Pt matrixSymplecticGroup submoduleAddSubmonoid Lie idealMvPowerSeries_2 arithmeticActionImpl den OfRealFromRowsCondition existsSurjectiveMapRingHom pNeEval ofRealIdentity toR derivationInProof IntegralIdentityLogCondition minpolyIdentity submoduleInProof_2 normLeSingle SubringIsHomogeneousOneData ComplexStructureFacts TendstoFilterCondition SubmoduleFinrankCondition ModelSequenceOfBlowupsCondition matrixInProof_17 SubSubmoduleCondition submoduleSubmodule)
 open PureShimura (LieLattice ad isKillingDistinct pts hermitianDomain complexDimension FrameMatrix IsFrame ArithmeticActionCondition_2 DimCondition)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g n m : ℕ} {L : LieLattice n} {J₀ : Fin n → ℝ}
 
-theorem adjoinEqTop_12 (l1 : coefficientNormImpl) : AnalyticOnCondition := by
+theorem adjoinEqTop_12 (l1 : ComplexStructureFacts) : AnalyticOnCondition := by
   intro differentiableAtGtFderiv main bas pt gEqInl vEqZero nu idealIdentityArithmeticAction uniformBounds_7 mulIdentity_75 n L J₀ Γ h ⟨g, m, ⟨c⟩⟩ ar
   obtain ⟨hBas, starIdentitySubEqAddNeg, hd, -⟩ := bas g n m L J₀ c h
   replace pt := pt g n m L J₀ c h
@@ -98,7 +98,7 @@ theorem adjoinEqTop_12 (l1 : coefficientNormImpl) : AnalyticOnCondition := by
     · rintro ⟨hx, γ, -, τ, u, v⟩
       obtain ⟨y, y1Impl, y2⟩ := up τ u
       exact ⟨γ.1, γ.2, y, y1Impl, hXEqInjectiveMatrix (hφ x hx) (v.symm ▸ ha γ τ y y2)⟩
-  have z := SubdomainZilberPink.artinLSeries.subringCoefficientNormMap _ _ (hermitianDomain L J₀) (existsSurjectiveMapRingHom c.prodMemF) φ 𝓕
+  have z := SubdomainZilberPink.CliffordEmbedding.subringCoefficientNormMap _ _ (hermitianDomain L J₀) (existsSurjectiveMapRingHom c.prodMemF) φ 𝓕
     (analyticOnInProof c.prodMemF a j (fun τ => ‖((of (B τ))ᴴ * isKillingDistinct L ℂ * of (B τ)).det‖) ⊤) (PureShimura.Special L J₀ Γ) (ArithmeticActionCondition c.prodMemF a ⊤)
     (fun p q => ∃ γ ∈ Γ, q = PureShimura.arithmeticAction γ p) (fun p q => ∃ γ, q = a γ p) _
     (Set.Subset.antisymm (fun _ ⟨x, u, e⟩ => e ▸ (hφ x u).1) fun τ u => (pt τ u).imp fun x o => ⟨o.1, submoduleEqM (hφ x o.1) o.2⟩)

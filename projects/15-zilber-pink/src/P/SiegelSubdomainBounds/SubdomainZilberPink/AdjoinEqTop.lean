@@ -9,7 +9,7 @@ open SiegelModularVarieties hiding ClosedImpl ClosedCondition monotoneInProof_2 
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ} {𝔥 : Lie g} {G : Type} [Group G] {a : G → Pt g → Pt g} {j : G → Pt g → ℂ} {ν : Pt g → ℝ}
 
-theorem mvPolynomialEqAdjoin (l1 : coefficientNormImpl) (D : CardSubMembershipCondition 𝔥 a j ν) (γ : G) (𝔨 : Lie g) (le : 𝔨 ≤ 𝔥) : ∃ lieComap ≤ 𝔥, a γ '' existsSurjectiveMapRingHom 𝔨 = existsSurjectiveMapRingHom lieComap := by
+theorem mvPolynomialEqAdjoin (l1 : ComplexStructureFacts) (D : CardSubMembershipCondition 𝔥 a j ν) (γ : G) (𝔨 : Lie g) (le : 𝔨 ≤ 𝔥) : ∃ lieComap ≤ 𝔥, a γ '' existsSurjectiveMapRingHom 𝔨 = existsSurjectiveMapRingHom lieComap := by
   obtain ⟨φ, ψ, h1, h3⟩ := D.rat γ
   have h2 : ∀ τ ∈ existsSurjectiveMapRingHom 𝔥, ∀ Y, OfRealFromRowsCondition τ Y → OfRealFromRowsCondition (a γ τ) (ψ Y) := fun τ h Y c =>
     (((l1 g).1 _ ((D.mul τ h).2 γ).1.1).2.2.2.2 _).2 (by rw [h3 τ h, (((l1 g).1 τ h.1).2.2.2.2 Y).1 c])
@@ -64,7 +64,7 @@ theorem ratDifferentiableOnMem (D : CardSubMembershipCondition 𝔥 a j ν) (γ 
   rw [mul_assoc, ← mul_pow]
   exact mul_le_mul (le_abs_self C) (pow_le_pow_left₀ h6Impl h7 n) (pow_nonneg h6Impl n) (abs_nonneg C)
 
-theorem adjoinEqTop_6 (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) (n2Impl : F.submoduleMatrix_16) (q : F.SubgroupClosedCondition) : ExplicitConstantsFormCondition := by
+theorem adjoinEqTop_6 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (n2Impl : F.submoduleMatrix_16) (q : F.SubgroupClosedCondition) : ExplicitConstantsFormCondition := by
   intro iffClosedForms isSymmEqFromRows singleMembership g 𝔥 G _ a j ν d totalDegreeIffEval τ hτ
   have am := fun γ x hx => ((d.mul x hx).2 γ).1
   have mu := fun δ γ x hx => (((d.mul x hx).2 γ).2 δ).1

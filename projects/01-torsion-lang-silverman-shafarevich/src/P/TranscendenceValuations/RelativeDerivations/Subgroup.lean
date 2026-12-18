@@ -55,7 +55,7 @@ theorem modelCert : SubmoduleConditionUniformBounds_3 := by
   have submoduleZMod_10 := permInProof_13.trans xEqZero.fg
   obtain ⟨D₀, f₀, -⟩ := (vEqZero AlgebraicClosureCarrier Ω permInProof_13 τ t tb).1
   obtain ⟨D', f', -⟩ := (vEqZero AlgebraicClosureCarrier R submoduleZMod_10 _ _ (isTranscendenceBasisElim tb xEqZero.tb)).1
-  obtain ⟨l, K, hl, ch, hK, d, zilberPinkConjectureEqToL, d0, addSubmonoidInProof_2⟩ := chartAtEqFderiv Ω R xEqZero.fg κ y D xEqZero M x θ e N minpolyIdentity τ (fun a => (D' (.inl a)).restrictScalars ℤ) V m (Module.finrank Ω V + 1)
+  obtain ⟨l, K, hl, ch, hK, d, argumentInProof_167, d0, addSubmonoidInProof_2⟩ := chartAtEqFderiv Ω R xEqZero.fg κ y D xEqZero M x θ e N minpolyIdentity τ (fun a => (D' (.inl a)).restrictScalars ℤ) V m (Module.finrank Ω V + 1)
     (fun a c => ⟨_, ((f₀.algebraMapIdentity f' c).1 a).symm⟩) fVImpl (zero_lt_one.trans m1)
   have ρV := Nat.lt_add_one (Module.finrank Ω V)
   generalize Module.finrank Ω V + 1 = ρ at hl ch hK ρV
@@ -64,8 +64,8 @@ theorem modelCert : SubmoduleConditionUniformBounds_3 := by
     rw [mul_comm i, mul_assoc]
     exact Nat.mul_le_mul_left _ ((Nat.mul_le_mul_right _ h).trans hl)
   have submoduleZMod_8 : ∀ i ≤ ρ, (K i).FG := fun i h => (fgSpanSingletonAevalIdentity _ x θ _ _).of_le (hK i h)
-  have proveClosedDistanceConstraints := spanBound_4 Ω R τ κ t y D permInProof_13 tb xEqZero aMemIntermediateField gt W hW m m1 (e * l) ρ V K fVImpl hV fun i h => ⟨submoduleZMod_8 i h, fun g p => wt i ▸ addBound_2 _ _ (sd i h) g (hK i h p)⟩
-  have ld := uniformBounds_9 Ω R τ κ t y D permInProof_13 tb xEqZero aMemIntermediateField gt W hW M x θ e N l (K 0) minpolyIdentity m hm d zilberPinkConjectureEqToL d0 addSubmonoidInProof_2
+  have argumentInProof_154 := spanBound_4 Ω R τ κ t y D permInProof_13 tb xEqZero aMemIntermediateField gt W hW m m1 (e * l) ρ V K fVImpl hV fun i h => ⟨submoduleZMod_8 i h, fun g p => wt i ▸ addBound_2 _ _ (sd i h) g (hK i h p)⟩
+  have ld := uniformBounds_9 Ω R τ κ t y D permInProof_13 tb xEqZero aMemIntermediateField gt W hW M x θ e N l (K 0) minpolyIdentity m hm d argumentInProof_167 d0 addSubmonoidInProof_2
   obtain ⟨l₀, b₀, n₀, g₀, s₀, t₀, h₀⟩ := init AlgebraicClosureCarrier Ω R τ κ t y D permInProof_13 tb xEqZero aMemIntermediateField gt M x θ e N minpolyIdentity (Fintype.card κ + 2) 1 (by omega) _ le_rfl
   choose hXIdentity_3 wittVector_5 hAbsNormMulFinprodFinitePlaceEqOne dotProductInProof submoduleMatrix_6 _ hK' using fun i : Fin (ρ + 1) =>
     init AlgebraicClosureCarrier Ω R τ κ t y D permInProof_13 tb xEqZero aMemIntermediateField gt M x θ e N minpolyIdentity _ _ (sd i i.is_le) _ (hK i i.is_le)
@@ -79,7 +79,7 @@ theorem modelCert : SubmoduleConditionUniformBounds_3 := by
     simpa only [mul_one] using Submodule.mul_mem_mul (Submodule.mul_mem_mul (mem_span_singleton_self (θ ^ (Fintype.card κ + 2))) w) (show a ∈ aevalIdentity_2 Ω x from Submodule.subset_span h)
   rw [← hm] at h₀
   generalize submoduleAddSubmonoid Ω (D ·) x θ (Fintype.card κ + 2) 1 = E at ld s₀ MvPolynomialCardCondition_5 algebraMapInl_3
-  have ev := uniformBounds_28 Ω R τ κ t y D permInProof_13 tb xEqZero aMemIntermediateField gt W hW m m1 (e * l) ρ E V K D' f' fVImpl ρV MvPolynomialCardCondition_5 ch proveClosedDistanceConstraints ld
+  have ev := uniformBounds_28 Ω R τ κ t y D permInProof_13 tb xEqZero aMemIntermediateField gt W hW m m1 (e * l) ρ E V K D' f' fVImpl ρV MvPolynomialCardCondition_5 ch argumentInProof_154 ld
   obtain ⟨lb, b, -, hb⟩ := ((finite_range b₀).union (finite_iUnion fun i => finite_range (wittVector_5 i))).fin_param
   have valueNeZero_6 := pow_ne_zero (Fintype.card κ + 2) minpolyIdentity.ne
   have x1 := algebraMapInl_3 1 (minpolyIdentity.mem (.inl rfl))
@@ -131,7 +131,7 @@ theorem modelCert : SubmoduleConditionUniformBounds_3 := by
       exact h
     | succ a ih =>
       obtain ⟨M, u1, primrecGtUnpair, wittVector⟩ := ih
-      obtain ⟨M', v1, v2, v3⟩ := (s4Impl M fVImpl u1).2 m m1 (e * l) ρ _ lb b K 𝒦 (t₀.trans (hb ▸ subset_union_left)) proveClosedDistanceConstraints spanInProof_19 primrecGtUnpair
+      obtain ⟨M', v1, v2, v3⟩ := (s4Impl M fVImpl u1).2 m m1 (e * l) ρ _ lb b K 𝒦 (t₀.trans (hb ▸ subset_union_left)) argumentInProof_154 spanInProof_19 primrecGtUnpair
       refine ⟨M', v1, fun g q => ⟨(v2 g q).1.mono (by omega) subset_rfl, (v2 g q).2⟩, ?_⟩
       filter_upwards [wittVector, v3] with p h h' _ C j J c1 c2 c3Impl F n q
       exact h' C j J c1 c2 c3Impl _ (q.2 a).1 _ (q.2 a).2.2.1 _ (q.2 (a + 1)).2.2.1 (q.2 a).2.2.2.1 (h C j J c1 c2 c3Impl F n q)

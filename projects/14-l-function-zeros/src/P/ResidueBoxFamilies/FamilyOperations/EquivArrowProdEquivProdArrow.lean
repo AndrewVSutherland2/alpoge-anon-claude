@@ -6,7 +6,7 @@ import P.Framework.PrimePowerFiltrations.EquivariantRules.ShiftProj
 import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 import P.Framework.PrimePowerFiltrations.EquivariantRules.MoveMulUnionComm
 import P.ResidueGeometry.UnipotentAveraging.DistBound
-import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
 import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.VarInsertSubsetIff
 import P.Framework.PrimePowerFiltrations.EquivariantRules.Subgroup
@@ -126,7 +126,7 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {Γ Φ : σ → Type} [∀ α
   [∀ α, Fintype (Φ α)]
 
 theorem univCardEqFam (θ : ℝ≥0) (F : ∀ α, FamImpl w (Γ α)) (X : MixedSampleSpace → ∀ α, Γ α) (hX : IsUniformLocal X) :
-    (univCard θ (FamImpl.productSubmodules F)).Y X = (FamImpl.productSubmodules fun α => univCard θ (F α)).Y X := by
+    (univCard θ (FamImpl.pi F)).Y X = (FamImpl.pi fun α => univCard θ (F α)).Y X := by
   classical
   show aevalEqRange w.A.toGaussianGeometry θ (FamImpl.spanUniv_5 F X) = FamImpl.spanUniv_5 (fun α => univCard θ (F α)) X
   unfold FamImpl.spanUniv_5
@@ -165,14 +165,14 @@ theorem univCardEqFam (θ : ℝ≥0) (F : ∀ α, FamImpl w (Γ α)) (X : MixedS
 def equivArrowProdEquivProdArrow : (∀ α, Γ α) × (∀ α, Φ α) ≃ ∀ α, Γ α × Φ α := (Equiv.arrowProdEquivProdArrow _ _ _).symm
 
 theorem pushEqFam [∀ α, Nonempty (Φ α)] (F : ∀ α, FamImpl w (Γ α × Φ α)) (X : MixedSampleSpace → ∀ α, Γ α) (hX : IsUniformLocal X) :
-    (push (comapSubmodule equivArrowProdEquivProdArrow (uniqueApplySymmApply equivArrowProdEquivProdArrow) (FamImpl.productSubmodules F))).Y X = (FamImpl.productSubmodules fun α => push (F α)).Y X := by
+    (push (comap equivArrowProdEquivProdArrow (uniqueApplySymmApply equivArrowProdEquivProdArrow) (FamImpl.pi F))).Y X = (FamImpl.pi fun α => push (F α)).Y X := by
   classical
   obtain ⟨U, hU, hUX⟩ := isRatLeSqrt (∀ α, Φ α) hX.1
   have evalInProof_31 : IsUniformLocal (pairVariables X U) := indepIff.2 ⟨hX, hU, hUX.symm⟩
   have hV : IsUniformLocal fun ω α => (X ω α, U ω α) := comapGt (uniqueApplySymmApply equivArrowProdEquivProdArrow) (pairVariables X U) evalInProof_31
   have hByIdentity_11 := (iffCardSubmoduleIndep (E := fun α ω => (X ω α, U ω α))).1 hV
   rw [pushIdentity _ X U evalInProof_31]
-  have hR : (FamImpl.productSubmodules fun α => push (F α)).Y X =
+  have hR : (FamImpl.pi fun α => push (F α)).Y X =
       boxSum Finset.univ fun α => projFixedByStabilizer (fun o => X o α) ((F α).Y fun o => (X o α, U o α)) := by
     show boxSum _ _ = _
     exact LevelLift.spanIdentity fun α _ => pushIdentity (F α) _ _ (hByIdentity_11.1 α)

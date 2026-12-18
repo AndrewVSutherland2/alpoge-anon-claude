@@ -2,7 +2,7 @@ import P.DiophantineApplications.PadicValuationGraphs.Complex
 
 noncomputable section
 
-namespace Arithmetic.FourTermSeventhPowers
+namespace Arithmetic.ValuationComplexes
 
 open Classical
 
@@ -2305,4 +2305,4 @@ theorem padicAlgCl_7 : PrimePadicAlgClCondition := by
   intro p _
   exact padicAlgCl_7.normLePadicAlgCl_2 p
 
-end Arithmetic.FourTermSeventhPowers
+end Arithmetic.ValuationComplexes

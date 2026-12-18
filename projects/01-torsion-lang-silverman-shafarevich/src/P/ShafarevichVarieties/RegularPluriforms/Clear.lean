@@ -80,8 +80,8 @@ theorem rangeEqIdeal [Finite κ] (y : ι → L) (f : L) (g : κ → L)
     simp
   obtain ⟨a, ha⟩ := mvPolynomialIdentity (k := k) y (fun j => g j / f) fun O p q => (H O p q).imp fun j e => by
     rwa [map_div₀, one_le_div₀ (zero_lt_iff.2 ((map_ne_zero _).2 pairIdentity))]
-  choose B c constantZeroImpl hB using fun j => valuationLePow (a j)
-  have S0 : 0 ≤ ∑ j, B j := Finset.sum_nonneg fun j _ => constantZeroImpl j
+  choose B c argumentInProof_141 hB using fun j => valuationLePow (a j)
+  have S0 : 0 ≤ ∑ j, B j := Finset.sum_nonneg fun j _ => argumentInProof_141 j
   refine ⟨∑ j, B j + 1, ∑ j, c j, ?_⟩
   rintro C φ y' f' g' R e1 rfl e2 r hy
   have tendstoGtAtTop : 1 ≤ R ^ ∑ j, c j := one_le_pow₀ r
@@ -104,7 +104,7 @@ theorem rangeEqIdeal [Finite κ] (y : ι → L) (f : L) (g : κ → L)
       refine norm_sum_le_of_le _ fun i _ => ?_
       rw [map_mul, aeval_X, norm_mul, ← mul_assoc]
       refine mul_le_mul ((hB i _ R r ?_).trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ r
-        (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i))) (constantZeroImpl i))) (hj i) (norm_nonneg _) (mul_nonneg (constantZeroImpl i) (by positivity))
+        (Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_univ i))) (argumentInProof_141 i))) (hj i) (norm_nonneg _) (mul_nonneg (argumentInProof_141 i) (by positivity))
       rintro (l' | l')
       exacts [hy l', (hj l').trans (l.trans r)]
     rw [← Finset.sum_mul] at univPiFinset

@@ -1,8 +1,8 @@
 module
-public import P.Framework.GaussianModels.StepRankIntegrals.SMembership
+public import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageEqMatrix
 public import P.Framework.GaussianModels.StepRankIntegrals.GaussianRealSub
 import P.Framework.GaussianModels.StepRankIntegrals.MatrixZMod
-import P.Framework.GaussianModels.StepRankIntegrals.InrBoundLeSum
+import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound
 
 @[expose] public section
 
@@ -25,7 +25,7 @@ theorem matrixMulApply_3 [DecidableEq ρ] {v : Matrix ρ κ ℤ} (h : GaussianRe
     Finset.mem_univ, ite_true, hc j' j]
   split_ifs <;> simp_all
 
-theorem scalarColumnImageIdentity_2 (t : ℝ) (v : ρ → ℤ) {U : T.Sub Unit} (hU : U ∈ T.C Unit) :
+theorem columnImageIdentity_2 (t : ℝ) (v : ρ → ℤ) {U : T.Sub Unit} (hU : U ∈ T.C Unit) :
     T.scale t (U.columnImage v) = (T.scale t U).columnImage v :=
   ClosedSubmoduleSystem.mapMatrixEqUnits t (Matrix.of fun i _ => v i) hU
 
@@ -62,20 +62,20 @@ theorem sumBound_65 [DecidableEq ρ] {c : ρ → κ} (hc : ∀ j j', v j' (c j) 
   let e := Equiv.uniqueProd ρ Unit
   have hD : (SubmoduleSystem.Sub.pi fun j => U (c j)).comap (selImpl ℤ e) ≤ isUnitGtElim v U := by
     intro x hx
-    rw [SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.submoduleSystemIff] at hx
+    rw [SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.submoduleSystemIff] at hx
     have hx' : x = ∑ j, fun i => v i (c j) • x j := by
       funext i; simp [Finset.sum_apply, hc]
     rw [hx']
-    exact Submodule.sum_mem _ fun j _ => AntitoneIoiTheory.scalarColumnImageBound_2 v U (c j) (SubmoduleSystem.Sub.scalarColumnImageIff.2 ⟨x j, hx j, by
+    exact Submodule.sum_mem _ fun j _ => AntitoneIoiTheory.columnImageBound_2 v U (c j) (SubmoduleSystem.Sub.columnImageIff.2 ⟨x j, hx j, by
       funext i; exact (int_smul_eq_zsmul _ _ _).symm⟩)
   have hAevalEqPow : T.scale φ (T.o.pow ρ) = (SubmoduleSystem.Sub.pi fun _ : ρ => T.scale φ (T.o.pow Unit)).comap (selImpl ℤ e) := by
     rw [ClosedSubmoduleSystem.univIdentitySupIdentityEq φ submoduleSystemSubMem, ClosedSubmoduleSystem.nIdentity]
-    exact SubmoduleSystem.Sub.ext fun x => by rw [SubmoduleSystem.Sub.aevalMemSubmodule_3, SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.submoduleSystemIff]; rfl
+    exact SubmoduleSystem.Sub.ext fun x => by rw [SubmoduleSystem.Sub.aevalMemSubmodule_3, SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.submoduleSystemIff]; rfl
   have h₁ : selImpl ℤ e * selImpl ℤ e.symm = 1 := by rw [selIdentity, Equiv.symm_comp_self, oneIdentity_6]
   have h₂ : selImpl ℤ e.symm * selImpl ℤ e = 1 := by rw [selIdentity, Equiv.self_comp_symm, oneIdentity_6]
   have key : T.normLeN ((SubmoduleSystem.Sub.pi fun j => U (c j)).comap (selImpl ℤ e)) φ = ∑ j, T.normLeN (U (c j)) φ := by
     unfold ClosedSubmoduleSystem.normLeN
-    rw [hAevalEqPow, ← SubmoduleSystem.Sub.comapSubmoduleIdentity h₂ h₁, ← SubmoduleSystem.Sub.comapSubmoduleIdentity h₂ h₁, MeasuredSubmoduleSystem.relIdentity_10 _ h₁, MeasuredSubmoduleSystem.relIdentity_12,
+    rw [hAevalEqPow, ← SubmoduleSystem.Sub.comapIdentity h₂ h₁, ← SubmoduleSystem.Sub.comapIdentity h₂ h₁, MeasuredSubmoduleSystem.relIdentity_10 _ h₁, MeasuredSubmoduleSystem.relIdentity_12,
       ENNReal.toReal_sum fun j _ => SubalgebraIsFractionRingCondition.relDistinct_2 (hU (c j)).2.1 hφ.le]
   have hell : ∀ j, T.normLeN (U (c j)) φ = φ * T.localRank (U (c j)) := fun j =>
     (ClosedSubmoduleSystem.mulIdentity_63 (hU (c j)).1 (hU (c j)).2.1).1 (hU (c j)) φ hφ.le
@@ -84,14 +84,14 @@ theorem sumBound_65 [DecidableEq ρ] {c : ρ → κ} (hc : ∀ j j', v j' (c j) 
     _ ≤ _ := div_le_div_of_nonneg_right (AntitoneIoiTheory.eNNRealToRealMonoLe (submoduleSystemSubLe_4 hU) hD φ) hφ.le
 
 omit hU in
-theorem scalarColumnImageLeS {A : ℝ → T.Sub Unit} (hA : ∀ b, A b ∈ T.C Unit) {U : T.Sub Unit}
+theorem columnImageLeS {A : ℝ → T.Sub Unit} (hA : ∀ b, A b ∈ T.C Unit) {U : T.Sub Unit}
     (h : T.SubSubConditionCondition (Set.range fun b => T.scale (-b) (A b)) U) (w : ρ → ℤ) (hS : S ∈ T.C ρ)
     (le : ∀ b, T.scale (-b) ((A b).columnImage w) ≤ S) : U.columnImage w ≤ S := by
   obtain ⟨boundInProof_9, hupImpl, hIsLeastSubsetS⟩ := h
   have hB := T.inf_comap_mem_C (Matrix.of fun i (_ : Unit) => w i) U boundInProof_9 S hS
-  refine SubmoduleSystem.Sub.comapSubmoduleIff.2 ((hIsLeastSubsetS _ hB ?_).trans inf_le_right)
+  refine SubmoduleSystem.Sub.comapIff.2 ((hIsLeastSubsetS _ hB ?_).trans inf_le_right)
   rintro _ ⟨b, rfl⟩
-  refine le_inf (hupImpl _ ⟨b, rfl⟩) (SubmoduleSystem.Sub.comapSubmoduleIff.1 ?_)
+  refine le_inf (hupImpl _ ⟨b, rfl⟩) (SubmoduleSystem.Sub.comapIff.1 ?_)
   rw [← ClosedSubmoduleSystem.mapMatrixEqUnits (-b) _ (hA b)]
   exact le b
 

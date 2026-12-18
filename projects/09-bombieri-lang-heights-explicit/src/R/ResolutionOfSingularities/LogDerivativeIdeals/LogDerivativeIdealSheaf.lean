@@ -23,7 +23,7 @@ private theorem map_logDerivIdeal_basicOpen (k : Type u) [CommRing k] [IsNoether
   let algV : Algebra k Γ(X, X.basicOpen f) := sectionsAlgebra k p (X.basicOpen f)
   let algUV : Algebra Γ(X, U.1) Γ(X, X.basicOpen f) :=
     (X.presheaf.map (homOfLE (X.basicOpen_le f)).op).hom.toAlgebra
-  have towerImpl : IsScalarTower k Γ(X, U.1) Γ(X, X.basicOpen f) :=
+  have argumentInProof_163 : IsScalarTower k Γ(X, U.1) Γ(X, X.basicOpen f) :=
     isScalarTower_sections k p U.1 f rfl rfl rfl
   have loc : IsLocalization.Away f Γ(X, X.basicOpen f) := hUaff.isLocalization_basicOpen f
   have fpImpl : Module.FinitePresentation Γ(X, U.1) (KaehlerDifferential k Γ(X, U.1)) :=

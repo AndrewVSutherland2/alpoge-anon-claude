@@ -110,7 +110,7 @@ def MvPolynomialMemEvalIsPrimeData (l : FlipCondition D.n ℚ) (k : ℕ) : Prop 
   Span D (subgroupRingAut D (matrixInProof_6 l)) (mvPowerSeries_2 D Γ l (p * k)) φ ∧ ∀ T y, aevalIff_2 l y = y → submoduleAddSubmonoid D T y →
     CardCondition ((B + T + k + 2) ^ c) (Sum.elim (fun i => fderivEqAdd D τ M b 𝒥 y i ^ k) (φ y))
 end
-def GeneralTypeCardCondition : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ D₀ n q p b c₁, IsStarProjectionCondition D₀ → ContainsSpecialLinearImpl D₀ → 0 < b → ArithmeticActionDenCondition g M b → ∃ c : ℕ, ∀ D ι r τ B 𝒥 Γ d k,
+def GeneralTypeCardCondition : Prop := ∀ g, PrimesPminLogPminData fun M => ∀ D₀ n q p b c₁, IsStarProjectionCondition D₀ → HasNonscalarCommutant D₀ → 0 < b → ArithmeticActionDenCondition g M b → ∃ c : ℕ, ∀ D ι r τ B 𝒥 Γ d k,
   IsStarProjectionCondition D → D.n ≤ n → PrimeMatrixCondition D₀ D ι B B → submonoidEnd_2 (g := g) D 1 r τ B q → intermediateFieldInProof D 1 τ p b 𝒥 → MatrixZModCondition D Γ B → d ≤ B →
   SubmoduleLiftCondition D 1 τ (fun _ => Γ) D.X d → ModelEmbZetaZetaData D τ M p b 𝒥 Γ B c₁ → MvPolynomialMemEvalIsPrimeData D τ M p b 𝒥 Γ B c 1 k
 def SubmonoidEndIntermediateField_6 : Prop := SiegelModularVarieties.SubringBaseCondition → SubringSubalgebraCondition_2 → CardConditionSpanBoundCondition → CastTraceCondition → MatrixInjOnCondition → CoreConditionArithmeticAction → IsAlgClosedMvPolynomialCondition → SmoothAdjoinCondition → IsHomogeneousAdjoinCondition → LieCardCondition → ContainsSpecialLinearCondition_2 → FlipConditionCondition_2 → RangeFinrankCondition → GeneralTypeCardCondition

@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.FourTermEighthPowers
 
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs IntermediateField
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs IntermediateField
 
 namespace submoduleInProof_372
 
@@ -4692,44 +4692,44 @@ theorem maxUnfoldEq {F : Type} [Field F] (u : Valuation F Γ) (c : Fin 4 → F)
   rw [← hEps_15, max_self] at h23
   exact ⟨h23, hEps_15 ▸ h23⟩
 
-theorem powBoundInProof_1445 (w2Impl em maxWronskianRatio N c1 t P : Γ) (hw : w2Impl ≤ 1) (hc1 : c1 ≤ em * N)
-    (hC1LeN : c1 ≤ N) (ht : t ≤ w2Impl ^ 3 * (em * maxWronskianRatio * N ^ 3)) (hP : P ≤ maxWronskianRatio * (em * maxWronskianRatio) * N ^ 13) :
-    c1 ^ 7 * t ^ 2 * N ≤ w2Impl * (w2Impl * (em * maxWronskianRatio) ^ 2) * N ^ 14 ∧
-      c1 ^ 7 * t ^ 2 * P * N ^ 2 ≤ (w2Impl * (w2Impl * (em * maxWronskianRatio) ^ 2)) ^ 2 * (N ^ 14) ^ 2 := by
+theorem powBoundInProof_1445 (w2Impl em epImpl N c1 t P : Γ) (hw : w2Impl ≤ 1) (hc1 : c1 ≤ em * N)
+    (hC1LeN : c1 ≤ N) (ht : t ≤ w2Impl ^ 3 * (em * epImpl * N ^ 3)) (hP : P ≤ epImpl * (em * epImpl) * N ^ 13) :
+    c1 ^ 7 * t ^ 2 * N ≤ w2Impl * (w2Impl * (em * epImpl) ^ 2) * N ^ 14 ∧
+      c1 ^ 7 * t ^ 2 * P * N ^ 2 ≤ (w2Impl * (w2Impl * (em * epImpl) ^ 2)) ^ 2 * (N ^ 14) ^ 2 := by
   have hOneBound_37 : w2Impl ^ 4 ≤ 1 := pow_le_one₀ zero_le' hw
   have hw2Impl : w2Impl ^ 2 ≤ 1 := pow_le_one₀ zero_le' hw
   constructor
-  · calc c1 ^ 7 * t ^ 2 * N ≤ N ^ 7 * (w2Impl ^ 3 * (em * maxWronskianRatio * N ^ 3)) ^ 2 * N := by gcongr
-      _ = w2Impl * (w2Impl * (em * maxWronskianRatio) ^ 2) * N ^ 14 * w2Impl ^ 4 := by
+  · calc c1 ^ 7 * t ^ 2 * N ≤ N ^ 7 * (w2Impl ^ 3 * (em * epImpl * N ^ 3)) ^ 2 * N := by gcongr
+      _ = w2Impl * (w2Impl * (em * epImpl) ^ 2) * N ^ 14 * w2Impl ^ 4 := by
         simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-      _ ≤ w2Impl * (w2Impl * (em * maxWronskianRatio) ^ 2) * N ^ 14 * 1 := by gcongr
+      _ ≤ w2Impl * (w2Impl * (em * epImpl) ^ 2) * N ^ 14 * 1 := by gcongr
       _ = _ := mul_one _
   · have hc7 : c1 ^ 7 ≤ em * N * N ^ 6 := by
       rw [pow_succ']; gcongr
-    calc c1 ^ 7 * t ^ 2 * P * N ^ 2 ≤ em * N * N ^ 6 * (w2Impl ^ 3 * (em * maxWronskianRatio * N ^ 3)) ^ 2 *
-          (maxWronskianRatio * (em * maxWronskianRatio) * N ^ 13) * N ^ 2 := by gcongr
-      _ = (w2Impl * (w2Impl * (em * maxWronskianRatio) ^ 2)) ^ 2 * (N ^ 14) ^ 2 * w2Impl ^ 2 := by
+    calc c1 ^ 7 * t ^ 2 * P * N ^ 2 ≤ em * N * N ^ 6 * (w2Impl ^ 3 * (em * epImpl * N ^ 3)) ^ 2 *
+          (epImpl * (em * epImpl) * N ^ 13) * N ^ 2 := by gcongr
+      _ = (w2Impl * (w2Impl * (em * epImpl) ^ 2)) ^ 2 * (N ^ 14) ^ 2 * w2Impl ^ 2 := by
         simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-      _ ≤ (w2Impl * (w2Impl * (em * maxWronskianRatio) ^ 2)) ^ 2 * (N ^ 14) ^ 2 * 1 := by gcongr
+      _ ≤ (w2Impl * (w2Impl * (em * epImpl) ^ 2)) ^ 2 * (N ^ 14) ^ 2 * 1 := by gcongr
       _ = _ := mul_one _
 
-theorem powBoundInProof_1453 (w2Impl em maxWronskianRatio N t P : Γ) (hw : w2Impl ≤ 1)
-    (ht : t ≤ w2Impl ^ 3 * (em * maxWronskianRatio * N ^ 3)) (hP : P ≤ (em * maxWronskianRatio) ^ 2 * N ^ 6) :
-    t ^ 2 * N ≤ w2Impl * (w2Impl * (em * maxWronskianRatio) ^ 2) * N ^ 7 ∧
-      t ^ 2 * P * N ^ 2 ≤ (w2Impl * (w2Impl * (em * maxWronskianRatio) ^ 2)) ^ 2 * (N ^ 7) ^ 2 := by
+theorem powBoundInProof_1453 (w2Impl em epImpl N t P : Γ) (hw : w2Impl ≤ 1)
+    (ht : t ≤ w2Impl ^ 3 * (em * epImpl * N ^ 3)) (hP : P ≤ (em * epImpl) ^ 2 * N ^ 6) :
+    t ^ 2 * N ≤ w2Impl * (w2Impl * (em * epImpl) ^ 2) * N ^ 7 ∧
+      t ^ 2 * P * N ^ 2 ≤ (w2Impl * (w2Impl * (em * epImpl) ^ 2)) ^ 2 * (N ^ 7) ^ 2 := by
   have hOneBound_37 : w2Impl ^ 4 ≤ 1 := pow_le_one₀ zero_le' hw
   have hw2Impl : w2Impl ^ 2 ≤ 1 := pow_le_one₀ zero_le' hw
   constructor
-  · calc t ^ 2 * N ≤ (w2Impl ^ 3 * (em * maxWronskianRatio * N ^ 3)) ^ 2 * N := by gcongr
-      _ = w2Impl * (w2Impl * (em * maxWronskianRatio) ^ 2) * N ^ 7 * w2Impl ^ 4 := by
+  · calc t ^ 2 * N ≤ (w2Impl ^ 3 * (em * epImpl * N ^ 3)) ^ 2 * N := by gcongr
+      _ = w2Impl * (w2Impl * (em * epImpl) ^ 2) * N ^ 7 * w2Impl ^ 4 := by
         simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-      _ ≤ w2Impl * (w2Impl * (em * maxWronskianRatio) ^ 2) * N ^ 7 * 1 := by gcongr
+      _ ≤ w2Impl * (w2Impl * (em * epImpl) ^ 2) * N ^ 7 * 1 := by gcongr
       _ = _ := mul_one _
   · calc t ^ 2 * P * N ^ 2
-          ≤ (w2Impl ^ 3 * (em * maxWronskianRatio * N ^ 3)) ^ 2 * ((em * maxWronskianRatio) ^ 2 * N ^ 6) * N ^ 2 := by gcongr
-      _ = (w2Impl * (w2Impl * (em * maxWronskianRatio) ^ 2)) ^ 2 * (N ^ 7) ^ 2 * w2Impl ^ 2 := by
+          ≤ (w2Impl ^ 3 * (em * epImpl * N ^ 3)) ^ 2 * ((em * epImpl) ^ 2 * N ^ 6) * N ^ 2 := by gcongr
+      _ = (w2Impl * (w2Impl * (em * epImpl) ^ 2)) ^ 2 * (N ^ 7) ^ 2 * w2Impl ^ 2 := by
         simp only [pow_succ, pow_zero, one_mul]; ac_rfl
-      _ ≤ (w2Impl * (w2Impl * (em * maxWronskianRatio) ^ 2)) ^ 2 * (N ^ 7) ^ 2 * 1 := by gcongr
+      _ ≤ (w2Impl * (w2Impl * (em * epImpl) ^ 2)) ^ 2 * (N ^ 7) ^ 2 * 1 := by gcongr
       _ = _ := mul_one _
 
 theorem equivPermStrictBound_7 (hR : ValuationSubmonoidCondition) (hC : Choice) (hT : ForAllDataValCondition) (K F : Type) [Field K] [IsAlgClosed K]

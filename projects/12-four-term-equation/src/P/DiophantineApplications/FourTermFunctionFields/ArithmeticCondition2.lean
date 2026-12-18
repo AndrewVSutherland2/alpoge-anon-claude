@@ -2,7 +2,7 @@ import P.DiophantineApplications.FourTermFunctionFields.ArithmeticCondition
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 
 def PrimrecSuccCondition_4 : Prop := SubmonoidEndCondition fun {_ _} _ _ _ {D} u {_} C => (∃ x, ¬ NonnegativeMaxNonnegativeCondition D (C.S x).finsuppStrictBound u) →
   (∀ x d m i, (C.S x).w d (u m) < maxCoordinateValuation ((C.S x).w d) u → i ≠ m → (C.S x).w d (u i) = maxCoordinateValuation ((C.S x).w d) u) ∧

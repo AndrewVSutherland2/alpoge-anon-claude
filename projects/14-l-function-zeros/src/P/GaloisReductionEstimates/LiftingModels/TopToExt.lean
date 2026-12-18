@@ -10,7 +10,7 @@ public import P.GaloisReductionEstimates.LiftingModels.Height
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (h : SubmoduleMaskElimMaskData L)
@@ -37,4 +37,4 @@ theorem topInProof_25 (B : FamElimInrDepNilData) {c : ℝ≥0} (hc : c ≠ 0) {y
     L2Filtration.IsOpposite (c • B.top h.W) (c • B.existsCharZeroIsAlgClosed h.W) ∧ L2Filtration.PairingsCancelOnSteps (c • B.top h.W) (c • B.existsCharZeroIsAlgClosed h.W) y :=
   ⟨(topInProof_6 h B).smul c, (topInProof_6 h B).smulStepCondition hy c⟩
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses

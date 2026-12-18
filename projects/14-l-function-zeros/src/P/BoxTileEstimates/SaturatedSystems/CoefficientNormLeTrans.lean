@@ -5,7 +5,7 @@ public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 
 noncomputable section
 
-namespace ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
+namespace ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
 
 open ZeroFreeHalfPlane
 
@@ -46,4 +46,4 @@ theorem coefficientNormLeTrans_3 {c c' : ℕ} {sc : UltrafilterTendstoAtTopRepDa
   have hT0Impl : (0 : ℝ) < sc.T := by linarith [sc.tEqLeSelfPowLe]
   exact ⟨⟨he.trans (inv_anti₀ (pow_pos hT0Impl c) (pow_le_pow_right₀ hT hcc)), hβ⟩, coefficientNormOneLePow hcc hw⟩
 
-end ArtinLSeries.FullImpl.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory
+end ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory

@@ -106,7 +106,7 @@ theorem cardOnePoint_2 {α : Type} [Zero α] {S : Set α} {B : ℕ} (h : S.encar
     exact_mod_cast h)
   exact ⟨Function.extend e Subtype.val 0, fun a ha => ⟨e ⟨a, ha⟩, e.injective.extend_apply _ _ _⟩⟩
 
-theorem uniformMordellCountSharpEqRoot [Fintype ν] {x : ν → K} {s : ℕ} {u : K} (h : u ∈ Submodule.span k (range x) ^ s) :
+theorem exists_sum_smul_prod_of_mem_span_pow [Fintype ν] {x : ν → K} {s : ℕ} {u : K} (h : u ∈ Submodule.span k (range x) ^ s) :
     ∃ c : (Fin s → ν) → k, ∑ w, c w • ∏ a, x (w a) = u := by
   rw [Submodule.span_pow] at h
   refine (Submodule.mem_span_range_iff_exists_fun k).1 (Submodule.span_mono (fun a ha => ?_) h)
@@ -193,7 +193,7 @@ theorem finrankBound_12 {M n s : ℕ} {x : Fin M → K} {y : Fin n → K} (tb : 
 
 theorem evalIffAeval {ν : Type} [Fintype ν] {x : ν → K} {s : ℕ} {u : ι → K} (h : ∀ l, u l ∈ UniformBounds.aevalIdentity_2 k x ^ s) : ∃ t : (Fin s → ν) × ι → k,
     ∑ j, t j • (fun j : (Fin s → ν) × ι => (C (∏ a, x (j.1 a)) * X j.2 : MvPolynomial ι K)) j = ∑ l, C (u l) * X l := by
-  choose c hc using fun l => uniformMordellCountSharpEqRoot (h l)
+  choose c hc using fun l => exists_sum_smul_prod_of_mem_span_pow (h l)
   exact ⟨fun j => c j.2 j.1, (mvPolynomialEqSum_4 (fun w : Fin s → ν => ∏ a, x (w a)) c).trans (by simp only [hc])⟩
 
 theorem algebraMapDistinct_4 {u : ι → K} (h : u ≠ 0) : (∑ l, C (u l) * X l : MvPolynomial ι K) ≠ 0 := fun z =>

@@ -4,7 +4,7 @@ noncomputable section
 
 namespace Arithmetic.LevelSeven.ExplicitInequalitiesImpl
 
-open Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 open Classical MvPolynomial IntermediateField NumberField Height Module
 
 namespace valuationIdentity_6

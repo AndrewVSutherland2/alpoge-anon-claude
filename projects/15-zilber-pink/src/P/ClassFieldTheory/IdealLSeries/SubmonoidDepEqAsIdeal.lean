@@ -4,7 +4,7 @@ import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.IdealLSeries.IdealAbsNorm
 import P.ClassFieldTheory.IdealLSeries.FiniteUnivEqCard
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
@@ -95,4 +95,4 @@ theorem submonoidDepEqAsIdeal (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

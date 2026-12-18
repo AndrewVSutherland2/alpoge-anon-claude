@@ -29,7 +29,7 @@ theorem distBound_143 {ε : ℝ} (hε : 0 < ε) : ∃ δ > 0, ∀ O : OneCoordSu
   obtain ⟨A, hA⟩ := PerfectRingLaxTheory.distBound_29 N z (show 0 < ε / 4 by positivity)
   obtain ⟨w, hw⟩ : ∃ w : OnePoint K → OneCoordFiltration M, w = fun v => (z v).truncate A := ⟨_, rfl⟩
   obtain ⟨B, hB⟩ : ∃ B : ℝ, B = 2 * (N.card * A) * (2 * ∑ v ∈ N, radius (w v)) := ⟨_, rfl⟩
-  have constantZeroImpl : 0 ≤ B := hB ▸ mul_nonneg (by positivity) (mul_nonneg two_pos.le (Finset.sum_nonneg fun _ _ => valueNonneg _))
+  have argumentInProof_141 : 0 ≤ B := hB ▸ mul_nonneg (by positivity) (mul_nonneg two_pos.le (Finset.sum_nonneg fun _ _ => valueNonneg _))
   refine ⟨((ε / 2) ^ 2 / (B + 1)) ^ 2, by positivity, fun O hO => ?_⟩
   have tail : ∑ v ∈ N, dist (z v) (w v) < ε / 4 := hw ▸ hA
   have h₁ := (distBound_8 p N (fun v => constantCoeffMemRange ⊤ O le_top (z v)) (fun v => constantCoeffMemRange ⊤ O le_top (w v)) s).trans

@@ -125,7 +125,7 @@ theorem subringEqOne [Fintype κ] {ω : κ → ℂ} {j : Fin e → κ} (ho : ∀
       (v ∘ j = fun i => (n i : ℂ)) → eval v f = 0) : ∀ v ∈ IsOpenIsConnectedCondition ω, eval v f = 0 := by
   classical
   let p : Option (Fin (e + 1)) → MvPolynomial κ ℂ := fun o => o.elim f (Fin.cons 1 fun i => X (j i))
-  obtain ⟨F, pairIdentity, f1, -, f2⟩ := countImpl (ringHomEqSupport _ ω h (wt := valuationSubringInProof_3 k) (p := p) fun o => by
+  obtain ⟨F, pairIdentity, f1, -, f2⟩ := exists_weightedHomogeneous_relation (ringHomEqSupport _ ω h (wt := valuationSubringInProof_3 k) (p := p) fun o => by
     rcases o with _ | i
     · exact hf
     · cases i using Fin.cases <;> simp [p, Nat.succ_le_of_lt LatticeSubmoduleCondition]) k X fun o => isWeightedHomogeneous_X ℂ _ o

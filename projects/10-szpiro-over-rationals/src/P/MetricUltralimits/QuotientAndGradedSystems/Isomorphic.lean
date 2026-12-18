@@ -21,7 +21,7 @@ theorem inrIff_12 (t : Matrix κ κ M.subalgebraEnd) (B : M.Sub κ) : ∃ X : M.
     x ∈ X.1 ↔ (fun k => x (.inr (), k)) - linearMapProj t (fun k => x (.inl (), k)) ∈ B.1 := by
   classical
   refine ⟨(B.subInProof_53 (Matrix.fromCols (-t) 1)).comap
-    (selImpl R (Sum.elim (fun k => (.inl (), k)) fun k => (.inr (), k))), fun x => Sub.comapSubmoduleIff_2.trans ?_⟩
+    (selImpl R (Sum.elim (fun k => (.inl (), k)) fun k => (.inr (), k))), fun x => Sub.comapIff_2.trans ?_⟩
   refine iff_of_eq (congrArg (· ∈ B.1) (funext fun k => ?_))
   simp [sumIdentity_15, Fintype.sum_sum_type, Matrix.one_apply, apply_ite, ite_apply, sub_eq_neg_add]
 

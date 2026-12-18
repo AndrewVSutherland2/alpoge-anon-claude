@@ -15,7 +15,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ}
   (R : QuantitativeNeZeroSubmoduleDepthData w sc c B)
 
 theorem distLePow_29 {tEq : UltrafilterTendstoAtTopRepData} (hω : tEq.ω = sc.ω) (hlo : tEq.lo = sc.lo) (hY : tEq.Y = sc.Y) {m q : ℕ}
@@ -49,7 +49,7 @@ theorem distLePow_29 {tEq : UltrafilterTendstoAtTopRepData} (hω : tEq.ω = sc.�
     exact ⟨(J τ).toNeZeroSubmoduleZModDigitsData, rfl⟩
   choose ζ hζ using hValueNonneg_2
   have hptImpl : w.pderivIdentity J X = boxSum Finset.univ fun τ => (ζ τ).Y X := by
-    simp only [ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.pderivIdentity, hζ]
+    simp only [ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.pderivIdentity, hζ]
   rw [hptImpl]
   obtain ⟨M, hMdefImpl⟩ : ∃ M : ℝ, M = max (tEq.G / tEq.e) (sc.G / sc.e) := ⟨_, rfl⟩
   have hOneBound_23 : tEq.G / tEq.e ≤ M := hMdefImpl ▸ le_max_left _ _
@@ -169,7 +169,7 @@ theorem distLeCard_29 {m q n : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L}
       ∀ τ, w.NameSpanChartKindData sc.ω n (a τ) τ X ((J τ).Y X) matrixInProof_52 τ' (max ε₁ 0) := by
     rcases le_or_gt ((Fintype.card w.D : ℝ) / sc.lo) τ₁ with hA | hB
     · have hnA : ∀ τ, w.NameSpanChartKindData sc.ω n (a τ) τ X ((J τ).Y X) eA τ₁ (max ε₁ 0) := fun τ =>
-        ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NameSpanChartKindData.mono w ((J τ).names X hX) hLeMaxLeftIdentity_29 le_rfl (le_max_left _ _)
+        ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NameSpanChartKindData.mono w ((J τ).names X hX) hLeMaxLeftIdentity_29 le_rfl (le_max_left _ _)
       exact ⟨τ₁, eA, hA, hEALeEq.le, by linarith, hnA⟩
     · have hValueNeZero_26 : 0 ≤ (Fintype.card w.D : ℝ) / sc.lo := by positivity
       have hAddEqLeTrans := sc.hPowBound_2
@@ -192,8 +192,8 @@ theorem distLeCard_29 {m q n : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L}
         eA + 4 * binEntropyBound (τ₁ + (Fintype.card w.D : ℝ) / sc.lo) sc.T, le_rfl, by positivity,
         by linarith only [hf],
         fun τ => ?_⟩
-      have hW := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NameSpanChartKindData.negLeNegTransLt w (hst τ) (hdiscInProof_2 τ).2.2 ((J τ).names X hX) (fun P hP => submoduleZMod_124 P hP τ) hTn hs
-      exact ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.NameSpanChartKindData.mono w hW (by linarith) le_rfl (le_max_left _ _)
+      have hW := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NameSpanChartKindData.negLeNegTransLt w (hst τ) (hdiscInProof_2 τ).2.2 ((J τ).names X hX) (fun P hP => submoduleZMod_124 P hP τ) hTn hs
+      exact ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.NameSpanChartKindData.mono w hW (by linarith) le_rfl (le_max_left _ _)
   have hG1Impl : (1 : ℝ) ≤ sc.G := by linarith
   obtain ⟨M, hMdefImpl⟩ : ∃ M : ℝ, M = sc.G / sc.e := ⟨_, rfl⟩
   have logSc : sc.G ≤ M := hMdefImpl ▸ le_div_self (by linarith) hep he1
@@ -219,7 +219,7 @@ theorem distLeCard_29 {m q n : ℕ} [NeZero q] {a : MeasurableBddAboveCarrier L}
     hd1Impl hdc hcM hG1Impl logSc (by linarith) logSc hEALeEq hMaxLeIdentity_7 hPowEqBy_507 hep he1 hOneLeMul_6 (by linarith) logSc hLeDivSelf hΛ
     rfl rfl rfl
   have polynomialPadicAlgCl_2 := HnnCastHomApplyTheory.distLeCard_31 R hc ha hq hn hX (fun τ => (J τ).Y X)
-    (fun τ => ((J τ).topInProof_2 X hX).eNNRealLeBall) (fun τ => ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w ((J τ).approx X hX) hR hBBound_6 hLeMaxLeftIdentity_29) hnm
+    (fun τ => ((J τ).topInProof_2 X hX).eNNRealLeBall) (fun τ => ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w ((J τ).approx X hX) hR hBBound_6 hLeMaxLeftIdentity_29) hnm
     hst hG1Impl (by linarith) hEALeEq hMaxLeIdentity_7 hMatrixCard (le_max_right _ _) hDistEqTransLe_2 hτ' rfl rfl rfl cardInProof_133 cardInProof_135
   have h1 : (Fintype.card w.D : ℝ) * eA ≤ (Fintype.card w.D : ℝ) * e₁ +
       (Fintype.card w.D : ℝ) * (sc.e / sc.T ^ 3) := by

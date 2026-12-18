@@ -17,11 +17,11 @@ theorem ofMulIdentity {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j,
       φ S (E.map f P) = T'.map f (φ R P)) :
     ∃ T₀ : Finset k, ∀ (L : Type) [Field L] [Algebra k L] (O : ValuationSubring L),
       (∀ c ∈ T₀, algebraMap k L c ∈ O) → ∀ P : E.Pt L, ∃ (Q : E.Pt L) (u : Fin t → Lˣ),
-        P = Q + E.submoduleLeSum (.ofMul u) ∧ ∃ j z, T'.CommGroupTopologicalSpaceOpenData j ∧ T'.RelativeInequalityAt (φ L Q) j z ∧ ∀ l, z l ∈ O := by
+        P = Q + E.submoduleLeSum (.ofMul u) ∧ ∃ j z, T'.CommGroupTopologicalSpaceOpenData j ∧ T'.HasChartCoords (φ L Q) j z ∧ ∀ l, z l ∈ O := by
   classical
   let I : Fin (r + 1) → Ideal (MvPolynomial (Fin (r + 1)) k) := fun b => Ideal.span (insert (X b - 1) (Set.range ρ))
   have hU : ∀ b, ∃ U : T.Pt (MvPolynomial (Fin (r + 1)) k ⧸ I b),
-      T.RelativeInequalityAt U b fun l => Ideal.Quotient.mkₐ k (I b) (X l) := fun b => by
+      T.HasChartCoords U b fun l => Ideal.Quotient.mkₐ k (I b) (X l) := fun b => by
     refine T.existsRelativeInequalityAt (hT b) ?_ fun i => ?_
     · rw [← map_one (Ideal.Quotient.mkₐ k (I b)), Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq]
       exact Ideal.subset_span (Set.mem_insert _ _)
@@ -55,7 +55,7 @@ theorem ofMulIdentity {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j,
     rw [h0, hxj, map_zero, map_one] at h1
     exact not_le.2 zero_lt_one h1
   set x' : Fin (r + 1) → L := (x b)⁻¹ • x with truncateInProof_7
-  have hx' : T.RelativeInequalityAt (E.proj P) b x' := T.smul (hT b) hx (inv_mul_cancel₀ hxb)
+  have hx' : T.HasChartCoords (E.proj P) b x' := T.smul (hT b) hx (inv_mul_cancel₀ hxb)
   have hOMembership_7 : ∀ l, x' l ∈ O := fun l => by
     rw [← O.valuation_le_one_iff, truncateInProof_7, Pi.smul_apply, smul_eq_mul, map_mul, map_inv₀, mul_comm]
     calc O.valuation (x l) * (O.valuation (x b))⁻¹ ≤ O.valuation (x b) * (O.valuation (x b))⁻¹ :=
@@ -84,7 +84,7 @@ theorem ofMulIdentity {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j,
     simp [ψ', IsLocalization.Away.lift_eq]
   obtain ⟨j', z, hj', hz, hzO⟩ := hF b i L O ψ' fun w hw =>
     ha b i w L O ψ'.toRingHom (by simpa [hcomp] using haO i w hw) (by simpa [hcomp] using wittVector_120)
-  have h2 : T.RelativeInequalityAt (T.map ψ (U b)) b x' := by
+  have h2 : T.HasChartCoords (T.map ψ (U b)) b x' := by
     have h := T.relativeInequalityAtIff_2 ψ (hU b)
     simp only [hψ] at h
     exact h
@@ -104,7 +104,7 @@ theorem relativeInequalityAtMemO_2 {T : MvPolynomialGroupMapIdDualNumberData ρ}
       φ S (E.map f P) = T'.map f (φ R P)) :
     ∃ T₀ : Finset k, ∀ (L : Type) [Field L] [Algebra k L] (O : ValuationSubring L),
       (∀ c ∈ T₀, algebraMap k L c ∈ O) → ∀ u : Fin t → Lˣ, (∀ i, (u i : L) ∈ O ∧ (u i : L)⁻¹ ∈ O) →
-        ∃ j z, T'.CommGroupTopologicalSpaceOpenData j ∧ T'.RelativeInequalityAt (φ L (E.submoduleLeSum (.ofMul u))) j z ∧ ∀ l, z l ∈ O := by
+        ∃ j z, T'.CommGroupTopologicalSpaceOpenData j ∧ T'.HasChartCoords (φ L (E.submoduleLeSum (.ofMul u))) j z ∧ ∀ l, z l ∈ O := by
   classical
   have hunit : ∀ i, IsUnit (algebraMap (MvPolynomial (Fin t) k) (Localization.Away (∏ i, X i : MvPolynomial (Fin t) k))
       (X i)) := fun i =>

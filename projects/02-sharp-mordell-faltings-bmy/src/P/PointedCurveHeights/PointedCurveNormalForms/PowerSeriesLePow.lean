@@ -4,7 +4,7 @@ noncomputable section
 
 open PowerSeries Finset
 
-namespace Arithmetic.MilnorWood.GenusImpl.NormalForms.SumIcoIcoCommCoeffZeroXMulTheory_3
+namespace Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.SumIcoIcoCommCoeffZeroXMulTheory_3
 
 section
 
@@ -469,4 +469,4 @@ theorem powerSeriesLePow_2 {E : Type} [Field E] (v : AbsoluteValue E ℝ) {ι : 
     rw [hr, one_div_pow, mul_one_div, div_le_one (by positivity)] at h1
     exact h1
 
-end Arithmetic.MilnorWood.GenusImpl.NormalForms.SumIcoIcoCommCoeffZeroXMulTheory_3
+end Arithmetic.MilnorWood.PointedCurveNormalForms.NormalForms.SumIcoIcoCommCoeffZeroXMulTheory_3

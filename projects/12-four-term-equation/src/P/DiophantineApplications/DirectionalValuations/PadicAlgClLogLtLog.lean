@@ -2,7 +2,7 @@ import P.DiophantineApplications.DirectionalValuations.ToAddOfLex
 
 noncomputable section
 namespace Arithmetic.PadicValuationGraphs
-open Arithmetic.FourTermSeventhPowers Classical
+open Arithmetic.ValuationComplexes Classical
 namespace baseSubalgebra
 
 theorem xEqMultiplicative (x : Γ) (hx : x ≠ 0) :

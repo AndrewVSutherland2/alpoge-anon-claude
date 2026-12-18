@@ -4,7 +4,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimura.IntegralExpansions
 open Matrix PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof
-open matrixInProof_3 (DenEqvCondition Eqv DimFinrankCondition ValuationPrimesFinrankCondition ContainsSpecialLinearImpl isAlgebraicIff idealEqFinrank algebraicIndependentEqZero)
+open matrixInProof_3 (DenEqvCondition Eqv DimFinrankCondition ValuationPrimesFinrankCondition IsAdaptedMaximalAbelian isAlgebraicIff idealEqFinrank algebraicIndependentEqZero)
 
 def mulIdentity {G : Type} [Group G] (Γ : Subgroup G) (𝓗 : Set G) (p : ℕ) : Prop := (∀ β ∈ 𝓗, β⁻¹ ∈ 𝓗 ∧ (∀ γ ∈ Γ, γ * β ∈ 𝓗) ∧
   ∃ γ ∈ Γ, β⁻¹ * γ * β ∉ Γ) ∧ ∃ S : Finset G, S.card ≤ p + 1 ∧ ∀ β ∈ 𝓗, ∃ t ∈ S, t⁻¹ * β ∈ Γ
@@ -28,7 +28,7 @@ structure SubmoduleMatrixCondition (D : Dt) (𝔱 : CoeffConstantZeroCondition D
   cenImpl : Function.Injective a ∧ (∀ x, ω * ad D.L ℤ x = ad D.L ℤ x * ω) ∧ ∀ i, ω.map Int.cast *ᵥ e i = a i.1 • e i
   J : Fin (complexDimension D.L D.y₀) ↪ Fin r
   subgroupZMod_3 : Complex.I • comapIdentity D.y₀ = ∑ j, e (J j, 1)
-def One (D : Dt) (𝔱 : CoeffConstantZeroCondition D.n) : Prop := ContainsSpecialLinearImpl D D.y₀ 𝔱 ∧ ValuationPrimesFinrankCondition D.y₀ 𝔱 ⊤
+def One (D : Dt) (𝔱 : CoeffConstantZeroCondition D.n) : Prop := IsAdaptedMaximalAbelian D D.y₀ 𝔱 ∧ ValuationPrimesFinrankCondition D.y₀ 𝔱 ⊤
 def PolynomialSubringCondition : Prop := ∀ D 𝔱, One D 𝔱 → Nonempty (SubmoduleMatrixCondition D 𝔱)
 def ValuationPrimesSubmoduleCondition : Prop := ∀ (D : Dt) M, 0 < M → 3 ∣ M → D.valuationPrimes ⊤ D.y₀ → ∀ x, ad D.L ℚ x ∈ Submodule.span ℚ (algebraMapIffMul '' (D.subMembership M : Set (memPts D.n)))
 def SubmoduleMatrixCondition.H {D : Dt} {𝔱 : CoeffConstantZeroCondition D.n} (ρ : SubmoduleMatrixCondition D 𝔱) (V : ValuationSubring ℂ) (p M : ℕ) (σ : Fin ρ.r) : Set (FlipCondition D.n ℚ) :=

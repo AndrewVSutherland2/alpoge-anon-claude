@@ -9,7 +9,7 @@ open SiegelModularVarieties.IntegralClosureBounds hiding PbImpl
 open SiegelOptimalBounds (E)
 open PureShimuraBounds.IdealMvPolynomialCondition_6 (subringInProof_5 expIdentity_5 matrixMonomial matrixRename)
 
-theorem ackBound {B N M n : ℕ} (hB : SiegelOptimalBounds.ContainsSpecialLinearImpl B) (h1 : N ≤ B) (h2 : M ≤ B) (h3 : n ≤ B) : ∃ W ofNatCond dvdRflAlg, SiegelOptimalBounds.ContainsSpecialLinearImpl W ∧ B + 9 ≤ W ∧
+theorem ackBound {B N M n : ℕ} (hB : SiegelOptimalBounds.IsLarge B) (h1 : N ≤ B) (h2 : M ≤ B) (h3 : n ≤ B) : ∃ W ofNatCond dvdRflAlg, SiegelOptimalBounds.IsLarge W ∧ B + 9 ≤ W ∧
     E 1 B + N * M + 1 ≤ W ∧ n ^ n ≤ W ∧ W ≤ ofNatCond ∧ E 1 W = ofNatCond ∧ ofNatCond ≤ E 9 B ∧ E 5 (E 1 B) = dvdRflAlg ∧ dvdRflAlg ≤ E 9 B := by
   have l := SiegelOptimalBounds.rBound 1 B
   have a1 := h1.trans l
@@ -18,7 +18,7 @@ theorem ackBound {B N M n : ℕ} (hB : SiegelOptimalBounds.ContainsSpecialLinear
   refine ⟨E 1 (E 1 B), _, _, (hB.E 1).E 1, expIdentity_5 (hB.E 1), expIdentity_5 (hB.E 1), expIdentity_5 (hB.E 1), SiegelOptimalBounds.rBound 1 _, rfl, ?_, rfl, ?_⟩
   · rw [SiegelOptimalBounds.addIdentity_3, SiegelOptimalBounds.addIdentity_3]; exact SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by decide) B
   · rw [SiegelOptimalBounds.addIdentity_3]; exact SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by decide) B
-theorem rel {σ L : Type} [Field L] {T : σ → L} {a : L} {N B : ℕ} (hB : SiegelOptimalBounds.ContainsSpecialLinearImpl B) (inlInr_2 : 0 < N) (hN : N ≤ B) (h : subringInProof_5 T (N * a) B) :
+theorem rel {σ L : Type} [Field L] {T : σ → L} {a : L} {N B : ℕ} (hB : SiegelOptimalBounds.IsLarge B) (inlInr_2 : 0 < N) (hN : N ≤ B) (h : subringInProof_5 T (N * a) B) :
     ∃ P : MvPolynomial (Option σ) ℤ, P ≠ 0 ∧ matrixInProof_9 P (E 1 B) ∧ aeval (fun o : Option σ => o.elim a T) P = 0 := by
   obtain ⟨p, u, z⟩ := h
   have ev : ∀ {F : Type} [Field F] (v : F) (w : σ → F), mvPolynomialInProof_8 (fun o : Option σ => o.elim v w)
@@ -35,7 +35,7 @@ theorem rel {σ L : Type} [Field L] {T : σ → L} {a : L} {N B : ℕ} (hB : Sie
     · exact Nat.add_le_add_left (Nat.mul_le_mul_right _ ((Nat.lt_succ_iff.1 (Finset.mem_range.1 m)).trans u.2.1)) _
     · rw [Finset.card_range]
       exact u.2.1.trans_lt Nat.lt_two_pow_self
-theorem aevalEqRange {K σ : Type} [Field K] [CharZero K] {N B : ℕ} (hB : SiegelOptimalBounds.ContainsSpecialLinearImpl B) (j : K →+* ℂ) (Ψ : Finset K) {t : σ → K}
+theorem aevalEqRange {K σ : Type} [Field K] [CharZero K] {N B : ℕ} (hB : SiegelOptimalBounds.IsLarge B) (j : K →+* ℂ) (Ψ : Finset K) {t : σ → K}
     (ht : AlgebraicIndependent ℚ t) (m : ∀ r, t r ∈ Ψ) (c : Ψ.card ≤ B) (inlInr_2 : 0 < N) (hN : N ≤ B) (h : ∀ ψ ∈ Ψ, subringInProof_5 t (N * ψ) B) :
     ∃ 𝓔 : Finset (MvPolynomial Ψ ℤ), (∀ f ∈ 𝓔, matrixInProof_9 f (E 5 (E 1 B)) ∧ aeval Subtype.val f = 0) ∧
       ∀ (F : Type) [Field F] [CharZero F] (_ : F →+* ℂ) (x : Ψ → F), (∀ f ∈ 𝓔, aeval x f = 0) →

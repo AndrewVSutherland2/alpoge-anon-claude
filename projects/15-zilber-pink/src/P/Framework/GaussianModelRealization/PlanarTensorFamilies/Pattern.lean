@@ -99,14 +99,14 @@ variable (h : ∀ m, #(ringHomBound (fun i => c (z (.inl v₀) i)) m) = k m)
 include hc
 
 theorem labIdentity_14 : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).T z =
-    (lab a v₀ c n k).T (fun v => z (.inl v)) * (productSubmodules fun m => pow (Y m) (k m)).T ξ := by
+    (lab a v₀ c n k).T (fun v => z (.inl v)) * (pi fun m => pow (Y m) (k m)).T ξ := by
   have hk : logLeFinrank c (z (.inl v₀)) = k := funext h
   simp only [tensorPower, ite_eq_left hk, kroneckerMapTraceEnd.recInl_2, prod_mul_distrib]
   congr 1
   exact productSubmodulesProdFiberwise Y h hc
 
 theorem labIdentity_23 : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).supportLeUniv z =
-    (lab a v₀ c n k).supportLeUniv (fun v => z (.inl v)) + (productSubmodules fun m => pow (Y m) (k m)).supportLeUniv ξ := by
+    (lab a v₀ c n k).supportLeUniv (fun v => z (.inl v)) + (pi fun m => pow (Y m) (k m)).supportLeUniv ξ := by
   refine (sumIdentity_138 (a.recInl_2 v₀ c Y) n z).trans ((sum_congr rfl fun i _ => inlIdentity_14 a v₀ c Y
       _).trans ?_)
   exact sum_add_distrib.trans (congrArg₂ (· + ·) (sumIdentity_138 a n _).symm (elimEqProductSubmodules Y h hc))
@@ -115,7 +115,7 @@ omit hc
 variable (a v₀ c Y n k)
 
 theorem labGt_6 :
-    ((lab a v₀ c n k).mul (productSubmodules fun m => pow (Y m) (k m))).MatrixTranslateIsSymmPhaseCases (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n
+    ((lab a v₀ c n k).mul (pi fun m => pow (Y m) (k m))).MatrixTranslateIsSymmPhaseCases (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n
         k) := by
   refine MatrixTranslateIsSymmPhaseCases.eqvInProof_13 ⟨(a.recInl_2 v₀ c Y).V, (a.recInl_2 v₀ c Y).y, id, id, fun _ => rfl, fun _ => rfl,
     fun s x x' => match s with
@@ -179,7 +179,7 @@ theorem labIdentity_15 (x : ∀ v, Fin n → (recGt_6 a v₀ c Y).X v) :
     (sumIdentity_138 a n _).symm)
 
 theorem labGt_7 : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).MatrixTranslateIsSymmPhaseCases
-    ((lab (recGt_6 a v₀ c Y) (.inl v₀) c n k).mul (productSubmodules fun m => pow (Y m) (k m))) := by
+    ((lab (recGt_6 a v₀ c Y) (.inl v₀) c n k).mul (pi fun m => pow (Y m) (k m))) := by
   refine MatrixTranslateIsSymmPhaseCases.eqvInProof_13 ⟨(a.recInl_2 v₀ c Y).V, (a.recInl_2 v₀ c Y).y, id, Sum.elim id Sum.inr, fun _ =>
       rfl,
     by rintro ((v | p) | p) <;> rfl,
@@ -224,7 +224,7 @@ theorem labGt_7 : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).MatrixTranslateI
   · intro x hx
     obtain ⟨hk, hpat⟩ := pattern hx
     choose ξ hξ using fun p : Σ m, (Y m).V => existsNeNoneIffExistsOrderEmbOfFin (hk p.1) (hpat p)
-    let x' : ∀ v, ((lab (recGt_6 a v₀ c Y) (.inl v₀) c n k).mul (productSubmodules fun m => pow (Y m) (k m))).X v
+    let x' : ∀ v, ((lab (recGt_6 a v₀ c Y) (.inl v₀) c n k).mul (pi fun m => pow (Y m) (k m))).X v
         :=
       fun s => match s with
         | .inl (.inl v) => x (.inl v)
@@ -246,10 +246,10 @@ private theorem valueNeZero_457 {b b' : kroneckerMapTraceEnd} (h : (b.mul b').T 
 variable {a Y} (ha : a.T ≠ 0) (hY : ∀ m, (Y m).T ≠ 0)
 include hY
 
-theorem productSubmodulesNeZero_2 : (productSubmodules fun m => pow (Y m) (k m)).T ≠ 0 :=
+theorem productSubmodulesNeZero_2 : (pi fun m => pow (Y m) (k m)).T ≠ 0 :=
   productSubmodulesNeZero fun m => valueNeZero_474 (hY m) _
 
-theorem productSubmodulesEqZMod : (productSubmodules fun m => pow (Y m) (k m)).zMod_7 F = ∑ m, k m * (Y m).zMod_7 F :=
+theorem productSubmodulesEqZMod : (pi fun m => pow (Y m) (k m)).zMod_7 F = ∑ m, k m * (Y m).zMod_7 F :=
   (productSubmodulesEqSum_2 F _ fun m => valueNeZero_474 (hY m) _).trans (sum_congr rfl fun m _ => mulIdentity_327 F (hY m) _)
 
 include ha

@@ -2,7 +2,7 @@ import P.ArithmeticMiyaokaYau.BranchFrames.FrameConst
 
 noncomputable section
 
-namespace Arithmetic.Parshin.DataImpl
+namespace Arithmetic.Parshin.BranchFrames
 
 open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilterCondition Filter DynamicalSetting Val
 open scoped Classical NNReal
@@ -34,4 +34,4 @@ theorem algMon : TangentPointsCondition_2 := by
     (tr.log _ (mapMulMulNeZeroEq.mat K _ A _ (fun τ => z.V.map τ.φ) _ (fun i j => al.atom _ (modelInProof_3 i j)) (h1 _ _ _ _ _ m1 modelInProof)).1))
     (tr.log _ (mapMulMulNeZeroEq.mat K _ A _ (fun τ => z.V₁.map τ.φ) _ (fun i j => al.atom _ (lieInProof_5 i j)) (h1 _ _ _ _ _ m1 sizeInProof)).1)⟩
 
-end Arithmetic.Parshin.DataImpl
+end Arithmetic.Parshin.BranchFrames

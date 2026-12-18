@@ -8,7 +8,7 @@ noncomputable section
 namespace MixedShimuraBounds.E
 open Matrix PureShimura PureShimura.L MixedShimura PureShimuraBounds.K PureShimuraBounds.AckLeAckLtAckRightTheory Filter
 open MixedShimura.S hiding vEqZero_6 addSubmonoidInProof
-open PureShimuraBounds (ContainsSpecialLinearImpl A IsAlgebraicSubringCondition MvPolynomialMatrixCondition LstSubgroupCondition contDiffAtEqFderiv intermediateFieldInProof_9)
+open PureShimuraBounds (IsLarge A IsAlgebraicSubringCondition MvPolynomialMatrixCondition LstSubgroupCondition contDiffAtEqFderiv intermediateFieldInProof_9)
 variable {s : Sc} {n m g r i j l R : ℕ} {D : Datum n}
 
 theorem existsSubmodule_37 [u : submoduleInProof_25 s D.L 0] [CsImpl ℚ s D.w 0] : ∃ (m : ℕ) (L' : LieLattice m), ∃ α β, InrInlCondition_2 D L' α β ∧ submoduleInProof_25 s L' 60 ∧ CsImpl ℚ s α 60 := by
@@ -40,7 +40,7 @@ theorem existsSubmodule_37 [u : submoduleInProof_25 s D.L 0] [CsImpl ℚ s D.w 0
   have := coeffGt s 60 (q := (N⁻¹ • α * ad D.L ℚ ((N • β) *ᵥ Pi.single i 1) * N • β) j k)
   rw [q, mulVec_mulVec, Matrix.mul_assoc, b', one_mulVec, Matrix.mul_one] at this
   simpa [ad, Pi.single_apply] using this
-variable (B : ContainsSpecialLinearImpl R) [u : submoduleInProof_25 (sAImpl B) D.L 0] [CsImpl ℚ (sAImpl B) D.w 0] {y : MatrixMvPolynomialCondition n ℝ} (h : SubRelCondition D y)
+variable (B : IsLarge R) [u : submoduleInProof_25 (sAImpl B) D.L 0] [CsImpl ℚ (sAImpl B) D.w 0] {y : MatrixMvPolynomialCondition n ℝ} (h : SubRelCondition D y)
 include h
 theorem dimForAllData {L' : LieLattice m} {α β} (a : InrInlCondition_2 D L' α β) [CsImpl ℚ (sAImpl B) α 0] [CsImpl ℝ (sAImpl B) (mvPolynomialInProof_5 ℝ α *ᵥ y) 0] : MvPolynomialMatrixCondition ℝ (A 60 R) y := by
   have := u.dim

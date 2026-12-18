@@ -6,7 +6,7 @@ namespace TorsionPoints
 open Matrix Module
 open SiegelModularVarieties (Pt submoduleInProof_3)
 open SiegelModularVarieties.MumfordTateBounds (snocLast)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl)
+open SiegelOptimalBounds (IsLarge)
 open Fintype (card)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
@@ -35,17 +35,17 @@ def OneCondition_4 : Prop := One fun {Γ ι} _ _ _ L => ∀ χ E, IsAlgebraicInl
 def MatrixPosDefCondition_3 : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (Q b c : Matrix ι ι ℝ), Q.PosDef → (Q * b).PosDef →
   (Q * c).IsSymm → (∀ k : ℕ, (c * c ^ k).trace = (b * c ^ k).trace) → (Q * c).PosDef
 def AddSubgroupMatrixCondition_6 : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (R X : ℕ) (U : AddSubgroup (Matrix ι ι ℤ)) (x : Matrix ι ι ℤ),
-  ContainsSpecialLinearImpl R → card ι ≤ R → Small X (U : Set (Matrix ι ι ℤ)) → (∀ y ∈ U, (∀ z ∈ U, (y * z).trace = 0) → y = 0) →
+  IsLarge R → card ι ≤ R → Small X (U : Set (Matrix ι ι ℤ)) → (∀ y ∈ U, (∀ z ∈ U, (y * z).trace = 0) → y = 0) →
     (∀ i j, |x i j| ≤ X) → ∃ N : ℕ, ∃ y ∈ U, 0 < N ∧ (∀ i j, |y i j| ≤ finrankEqSubmodule 1 R X) ∧ ∀ z ∈ U, ((N • x - y) * z).trace = 0
 def MatrixCoreCondition_2 : Prop := ∀ (ι : Type) [Fintype ι] [DecidableEq ι] h R X (τ : Pt h) (j : Matrix ι ι ℝ) E w, Sc h R → MatrixOverCondition j τ →
   Core τ X → IsRiemannForm j E → submoduleInProof_3 (1 / (card ι + 1).factorial) (jᵀ * adjoinEqA ℝ E) w →
     ∃ E₀, IsRiemannForm j E₀ ∧ ∀ a b, |E₀ a b| ≤ finrankEqSubmodule 24 R X
-def OneCoreCondition : Prop := One fun L => ∀ h R X (τ : Pt h) χ, Sc h R → MatrixOverCondition L.j τ → Core τ X → addSubmonoidInProof χ L → FullImpl (L.mprInProof L) ⊤ X →
+def OneCoreCondition : Prop := One fun L => ∀ h R X (τ : Pt h) χ, Sc h R → MatrixOverCondition L.j τ → Core τ X → addSubmonoidInProof χ L → IsogenousProjBound (L.mprInProof L) ⊤ X →
   ∃ E, IsAlgebraicInlIdentityCondition χ L E ∧ E.det ≤ finrankEqSubmodule 30 R X
 def CardFiniteDimensionalCondition : Prop := ∀ (k : snocLast) (ι : Type) [Fintype ι] [DecidableEq ι] (L : EvenAevalIdentityValuationData (subgroupRingAut k) ι), card ι = 2 →
   FiniteDimensional ℚ k → intermediateFieldMatrix k L → TotientCardCondition L (finrank ℚ k)
 def OneCardCondition : Prop := One fun {_ ι} _ _ _ L => ∀ M D, card ι = 2 → 0 < M → MatrixZModCondition L M → TotientCardCondition L D → CardZModCondition L (D * M ^ 4)
-def OneCardCondition_2 : Prop := One fun {_ ι} _ _ _ L => ∀ R k D, card ι = 2 → ContainsSpecialLinearImpl R → IndexMatrixCondition L (SiegelOptimalBounds.E k R) D →
+def OneCardCondition_2 : Prop := One fun {_ ι} _ _ _ L => ∀ R k D, card ι = 2 → IsLarge R → IndexMatrixCondition L (SiegelOptimalBounds.E k R) D →
   ∃ M, 0 < M ∧ M ≤ finrankEqSubmodule (k + 5) R D ∧ MatrixZModCondition L M
 
 end TorsionPoints

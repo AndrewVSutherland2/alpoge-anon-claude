@@ -36,9 +36,9 @@ theorem valueNonneg_279 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
       RationalPointInProof y R' D o → distLeAdd y (sc.T ^ (1 / 1000 : ℝ)) Λ e →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_128 η m α.2).of_applyInProof h η) y (3 * sc.n * Real.log sc.Y) U δ →
       (∀ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ α)) →
-        Le zMod_2 y (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) e₁) →
+        Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl) e₁) →
       ∀ ζ₁ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc q₁ ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η), (∀ α, NeZeroSubmoduleZModData (ζ₁ α)) →
-        Le zMod_2 (restrictImpl 1 (fun _ : matrixInProof_2 κ m => q) y) (FamImpl.productSubmodules fun α => (ζ₁ α).toFamImpl) (e₁ + e + oneInProof sc 9) := by
+        Le zMod_2 (restrictImpl 1 (fun _ : matrixInProof_2 κ m => q) y) (FamImpl.pi fun α => (ζ₁ α).toFamImpl) (e₁ + e + oneInProof sc 9) := by
   obtain ⟨hHcomap_2, hC⟩ := MPosExistsPrimeLtAndLeTwoMulTheory.wLeMatrix_2 hH
   obtain ⟨hSubringConditionPowBound, hF⟩ := LeRpowInvIffOfPosMPosTheory.neZeroBound_4 hH
   refine ⟨max hHcomap_2 hSubringConditionPowBound, fun ce hce => ?_⟩
@@ -85,7 +85,7 @@ theorem valueNonneg_279 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
     have : (κ : ℝ) * (m + 1) ≤ Θ * (Θ + 1) := mul_le_mul hLe_51 (by linarith) (by linarith) (by linarith)
     nlinarith
   have hle1 := restrictInProof_121 (q' := fun _ : matrixInProof_2 κ m => q) (q₁' := fun _ : matrixInProof_2 κ m => q₁) y
-    (FamImpl.productSubmodules fun α => (ζ α).toFamImpl) (hcell ζ hζ) hmodImpl hS.subfieldIdentity_2 hσ (fun _ => hWDvdN) (fun _ => hLeTransIdentity_10)
+    (FamImpl.pi fun α => (ζ α).toFamImpl) (hcell ζ hζ) hmodImpl hS.subfieldIdentity_2 hσ (fun _ => hWDvdN) (fun _ => hLeTransIdentity_10)
     (fun _ => le_trans hLeTransIdentity_10 hLeTransIdentity_114)
   have hByIdentity_91 : (q₁ : ℝ) * sc.T ^ 4 ≤ W :=
     le_trans (mul_le_mul_of_nonneg_left hcoordEach_2 (Nat.cast_nonneg _)) (le_trans hLeTransIdentity_10 hLeTransIdentity_114)

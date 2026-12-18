@@ -6,7 +6,7 @@ public import P.LogMeasureWeights.ConePointApproximation.MeasurePrimeBound
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.GeneralPositionImpl
+namespace ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.WeightInnerProduct
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction IsCompleteCAT0 BinaryForms
 
 variable {p : ℕ} [Fact p.Prime] {n : ℕ} {ι : Type} [Fintype ι] {A C : ℕ → ℝ → ℝ≥0} {J : Type}
@@ -23,4 +23,4 @@ theorem measurableGe (hIooIdentity : MeasurableSet (windowRange p)) {x : ℕ →
 
 variable {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {E₁ E₂ : MixedSampleSpace → ZMod (p ^ n)}
 
-end ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.GeneralPositionImpl
+end ZeroFreeHalfPlane.Cone.MeasurableSetConeTheory.WeightInnerProduct

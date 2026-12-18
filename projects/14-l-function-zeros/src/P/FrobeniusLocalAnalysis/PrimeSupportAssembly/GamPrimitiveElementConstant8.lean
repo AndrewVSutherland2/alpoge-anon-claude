@@ -22,8 +22,8 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 set_option maxHeartbeats 800000 in
 theorem SubalgebraGamPrimitiveElementData.gamPrimitiveElementConstant_3 :
-    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 primitiveElementConstantImpl c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
-    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 primitiveElementConstantImpl), x₀ ≤ subalgebraInProof.x →
+    ∀ (β₀ A a : ℝ) (K₀ Q cH : ℕ), ∃ c₀ : ℕ, ∀ gamPrimitiveElementConstant_8 : ℕ, c₀ ≤ gamPrimitiveElementConstant_8 → ∀ (gam_2 argumentInProof_152 c : ℕ) (B : ℝ), ∃ x₀ : ℝ,
+    ∀ (subalgebraInProof : QuantitativeNeZeroStartScData L β₀ A a c B) (R : SubalgebraGamPrimitiveElementData subalgebraInProof K₀ Q cH gam_2 gamPrimitiveElementConstant_8 argumentInProof_152), x₀ ≤ subalgebraInProof.x →
     ∀ (X : R.cardCharZero → MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q) (Xb : Fin subalgebraInProof.I → MixedSampleSpace → expIdentity subalgebraInProof.w.D R.q'), R.HaveISubalgebraCondition X Xb →
       (R.submoduleZMod_17 X).firstMoment = 0 ∧ (R.subalgebraInProof_13 X Xb).firstMoment = 0 ∧ (R.NumberFieldLamCondition X Xb).firstMoment = 0 ∧
       (∀ v : R.supp → Fin subalgebraInProof.I → LocalResolutionData.PrimesResLargeErrData L, (∀ p b, (R.L' p).SubringLocalResolutionDataCondition subalgebraInProof.mvPolynomialInProof_5 (subalgebraInProof.bMembership p.1) (v p b)) →
@@ -32,9 +32,9 @@ theorem SubalgebraGamPrimitiveElementData.gamPrimitiveElementConstant_3 :
   intro β₀ A a K₀ Q cH
   obtain ⟨c₁, hc₁⟩ := NEqNumLeTheory.powDvdIdeal (L := L) β₀ A a K₀ Q cH
   obtain ⟨c₂, hc₂⟩ := NEqNumLeTheory.topBound_3 (L := L) β₀ A a K₀ Q cH
-  refine ⟨max c₁ c₂, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 primitiveElementConstantImpl c B => ?_⟩
-  obtain ⟨x₁, hx₁⟩ := hc₁ gamPrimitiveElementConstant_8 (le_of_max_le_left hOneBound_41) gam_2 primitiveElementConstantImpl c B
-  obtain ⟨x₂, hx₂⟩ := hc₂ gamPrimitiveElementConstant_8 (le_of_max_le_right hOneBound_41) gam_2 primitiveElementConstantImpl c B
+  refine ⟨max c₁ c₂, fun gamPrimitiveElementConstant_8 hOneBound_41 gam_2 argumentInProof_152 c B => ?_⟩
+  obtain ⟨x₁, hx₁⟩ := hc₁ gamPrimitiveElementConstant_8 (le_of_max_le_left hOneBound_41) gam_2 argumentInProof_152 c B
+  obtain ⟨x₂, hx₂⟩ := hc₂ gamPrimitiveElementConstant_8 (le_of_max_le_right hOneBound_41) gam_2 argumentInProof_152 c B
   obtain ⟨x₃, hx₃⟩ := Filter.eventually_atTop.1
     ((Real.isLittleO_pow_log_id_atTop (n := 3)).bound (c := 1 / (3 * |B| + 1)) (by positivity))
   obtain ⟨x₄, hSubalgebraEqLeTrans_4⟩ := Filter.eventually_atTop.1
@@ -83,7 +83,7 @@ theorem SubalgebraGamPrimitiveElementData.gamPrimitiveElementConstant_3 :
     have hZ1 : (1 : ℝ) ≤ R.Z := le_trans (by norm_num) R.hZBound
     have hh : (1 : ℝ) ≤ subalgebraInProof.h := le_trans (one_le_pow₀ hZ1) R.hGamLeSubalgebra
     have coefficientNormInProof : (1 : ℝ) ≤ subalgebraInProof.sc.T := le_trans (by norm_num) subalgebraInProof.sc.tEqLeSelfPowLe
-    exact le_trans (one_le_pow₀ (one_le_mul_of_one_le_of_one_le hh coefficientNormInProof)) subalgebraInProof.isDedekindDomainNeIsIntegral.mulBoundInProof_2
+    exact le_trans (one_le_pow₀ (one_le_mul_of_one_le_of_one_le hh coefficientNormInProof)) subalgebraInProof.scales.mulBoundInProof_2
   have realInProof_54 : (R.q' : ℝ) ≤ subalgebraInProof.q := by
     have hc : (R.q' : ℝ) = (Q : ℝ) ^ R.r' * (R.q₀ : ℝ) ^ subalgebraInProof.sc.n := by simp [SubalgebraGamPrimitiveElementData.q']
     have hCastPosIdentity_2 : (0 : ℝ) ≤ R.q' := Nat.cast_nonneg _
@@ -184,7 +184,7 @@ theorem SubalgebraGamPrimitiveElementData.gamPrimitiveElementConstant_3 :
     have logInProof_150 : subalgebraInProof.x ^ 2 ≤ Real.log subalgebraInProof.q := subalgebraInProof.hPowLeLog
     have hexpImpl : 3 * (m : ℝ) * Real.log |Y| ≤ 2 * Real.log subalgebraInProof.q := by
       rw [Real.log_abs]
-      have hY := subalgebraInProof.isDedekindDomainNeIsIntegral.hLogBound_5
+      have hY := subalgebraInProof.scales.hLogBound_5
       rcases le_or_gt B 0 with hB | hB
       · have : Real.log Y ≤ 0 := le_trans hY (mul_nonpos_of_nonpos_of_nonneg hB differentiableOnEqExp)
         have : 3 * (m : ℝ) * Real.log Y ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) this

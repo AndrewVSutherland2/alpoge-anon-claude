@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.HurwitzSystems.OrderAndNormalFormInputs
+import P.MilnorWoodMethod.HurwitzSystems.TranspositionSystemFacts
 
 namespace Arithmetic.MilnorWood.MarkedCurves.TranspositionSystemsProof
 open _root_.Arithmetic.MilnorWood.Order _root_.Arithmetic.MilnorWood.TranspositionSystems Equiv
@@ -94,13 +94,13 @@ private lemma genEqOne_3 (hW : ForAllDataGenCondition) (η : Fin (d + 2) → Sym
     vIdentity_17 hx, ← hmul, inv_mul_cancel, (hW d V η v).2.2.1]
 
 theorem hmonomialKey : CMFieldPropertiesCondition := by
-  intro uniformMordellCountSharpEqRoot d V _ _ ε π φ ε' hφ hVIdentity hmonomial
-  have hW := uniformMordellCountSharpEqRoot.arithmeticCondition_4
-  have hC := uniformMordellCountSharpEqRoot.arithmeticCondition_13
-  have hTopInProof_2 := uniformMordellCountSharpEqRoot.normalFormInProof
-  have hSC := uniformMordellCountSharpEqRoot.arithmeticCondition_26
+  intro argumentInProof_166 d V _ _ ε π φ ε' hφ hVIdentity hmonomial
+  have hW := argumentInProof_166.arithmeticCondition_4
+  have hC := argumentInProof_166.arithmeticCondition_13
+  have hTopInProof_2 := argumentInProof_166.normalFormInProof
+  have hSC := argumentInProof_166.arithmeticCondition_26
   have key : ∀ π : Perm (Fin (d + 2)), ∃ ψ ε'', RedAlgebraMapMapAlgebraMapOnFunData π ψ ∧ NullCondition ψ ε ε'' := by
-    refine uniformMordellCountSharpEqRoot.normalFormInProof_2 (d + 2) _ ⟨1, ε, ?_, (hC d V ε).1⟩ ?_
+    refine argumentInProof_166.normalFormInProof_2 (d + 2) _ ⟨1, ε, ?_, (hC d V ε).1⟩ ?_
     · intro p
       have : ({q | (1 : Perm (Fin (d + 2))) p < q ∧ (1 : Perm (Fin (d + 2)))⁻¹ q < p} :
           Finset (Fin (d + 2))) = ∅ := by

@@ -75,7 +75,7 @@ private theorem xEqZero_34 {q : K[X]} (hq : q ≠ 0) {e m : ℕ} (hm : q.natDegr
   rfl
 theorem submoduleSystemSub_5 {q : K[X]} (hq : q ≠ 0) (e m : ℕ) (hm : q.natDegree ≤ m) :
     SubmoduleSystem.Sub.comap (M := M.toSubmoduleSystem) (polyMulMatrix q e (e + m)) ⊥ = ⊥ :=
-  SubmoduleSystem.Sub.comapSubmoduleEqBot_4 (xEqZero_34 hq hm)
+  SubmoduleSystem.Sub.comapEqBot_4 (xEqZero_34 hq hm)
 theorem submoduleSystemSub_2 {p : K × K} (hp : p ≠ 0) (e : ℕ) :
     SubmoduleSystem.Sub.comap (M := M.toSubmoduleSystem) (monomialRow p (e + 1)) ⊥ = SubmoduleSystem.Sub.map (linearMulMatrix p.2 (-p.1) e) ⊤ := by
   have h₀ : monomialRow p (e + 1) * linearMulMatrix p.2 (-p.1) e = 0 := by
@@ -87,7 +87,7 @@ theorem submoduleSystemSub_2 {p : K × K} (hp : p ≠ 0) (e : ℕ) :
     refine h.trans (mul_eq_zero_of_left ?_ _)
     simp [coeff_X, coeff_C]
     ring
-  refine SubmoduleSystem.Sub.comapSubmoduleEqTop_2 h₀ (ValInjValAddNatTheory.xIdentity_61 h₀ ?_ ?_ (by simp))
+  refine SubmoduleSystem.Sub.comapEqTop_2 h₀ (ValInjValAddNatTheory.xIdentity_61 h₀ ?_ ?_ (by simp))
   · rw [matrixIdentity_30]
     refine xEqZero_34 (fun h => hp ?_) natDegree_linear_le
     have h₀ := congrArg (coeff · 0) h
@@ -113,7 +113,7 @@ theorem matrixInProof_160 {k : ℕ} (g : Fin k → Matrix (Fin 2) (Fin 2) K) (hg
     obtain ⟨u, hu, rfl⟩ := ValInjValAddNatTheory.countEqProd hg q matrixInProof_15 hf ((hJImpl _).1 hx)
     exact ⟨_, ValInjValAddNatTheory.matrixEqProdGt _ hu _⟩
   refine ⟨SubmoduleSystem.Sub.subEqTop_10 (ValInjValAddNatTheory.surjectiveMulVec_2 hkerImpl (by simp)),
-    SubmoduleSystem.Sub.comapSubmoduleEqTop_2 ?_ hkerImpl⟩
+    SubmoduleSystem.Sub.comapEqTop_2 ?_ hkerImpl⟩
   ext i j
   exact congrFun ((hJImpl _).2 (ValInjValAddNatTheory.matrixEqZero_52 hg q (ValInjValAddNatTheory.degreeLtE_3 j))) i
 

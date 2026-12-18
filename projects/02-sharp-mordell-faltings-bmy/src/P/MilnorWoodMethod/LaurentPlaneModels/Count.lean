@@ -7,7 +7,7 @@ open Set Filter Topology Metric Polynomial
 open scoped LaurentSeries
 
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
-open GenusImpl
+open PointedCurveNormalForms
 
 variable {B : Subalgebra ℂ ℂ⸨X⸩} {k d : ℕ} {φ f : B} {b : Fin k → B} {u : ComputableIrreducibleCondition k d}
   {Δ : MvPolynomial (Fin 1) ℂ} {x : ℂ × ℂ → B →ₐ[ℂ] ℂ}
@@ -55,7 +55,7 @@ theorem MvPolynomialPosIndexPosIndexPosData.valuedLeMultiplicative (hE : MvPolyn
   rw [(H.point _ h₃).1, h₄]
 
 theorem countInProof_11 {F G : ℂ → ℂ} (hG : AnalyticAt ℂ G 0) (hF : G =ᶠ[𝓝[≠] 0] F) {n : ℕ}
-    (h : ∀ m < n, iteratedDeriv m G 0 = 0) : CountImpl.ArithmeticCountCondition F n := by
+    (h : ∀ m < n, iteratedDeriv m G 0 = 0) : L2RiemannRoch.ArithmeticCountCondition F n := by
   obtain ⟨g, hg, hDerivativeIdentity_2⟩ := (natCast_le_analyticOrderAt hG).1
     ((natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero hG).2 h)
   refine ⟨‖g 0‖ + 1, ?_⟩

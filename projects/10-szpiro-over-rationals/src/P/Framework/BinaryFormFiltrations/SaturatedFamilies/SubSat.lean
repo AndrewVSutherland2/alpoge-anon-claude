@@ -36,9 +36,9 @@ theorem nodeLabEq {D : Data M k} {D' : Data M k'} {e : Fin k ↪ Fin k'} {q : Fi
 
 theorem matrixIdentity_813 {D D' : Data M k} (γ : GL (Fin 2) K) (hg : ∀ v, D'.g v = D.g v * γ) (hz : D'.z = D.z)
     (hR : D'.R = D.R) (n : ℕ) : D'.sections n = (D.sections n).map (symPowMatrix (γ : Matrix (Fin 2) (Fin 2) K) n) := by
-  rw [ValCastSuccValSuccTheory.matrixEqComapSubmodule_2, Data.sections, Data.sections, FiniteMassSubmoduleSystem.comap_iInfImpl]
+  rw [ValCastSuccValSuccTheory.matrixEqComap_2, Data.sections, Data.sections, FiniteMassSubmoduleSystem.comap_iInfImpl]
   refine iInf_congr fun v => ?_
-  rw [← ValCastSuccValSuccTheory.matrixEqComapSubmodule_2, Sub.hIdentity, hg, hz, hR, matrixIdentity_16]
+  rw [← ValCastSuccValSuccTheory.matrixEqComap_2, Sub.hIdentity, hg, hz, hR, matrixIdentity_16]
 
 theorem appIdentity_35 {φ : M.toSubmoduleSystem.Hom N.toSubmoduleSystem} (hφ : FiniteMassSubmoduleSystem.SubAppCondition φ) {D : Data M k} {D' : Data N k} (hg : D'.g = D.g)
     (hz : ∀ v a, (D'.z v).step a = φ.app Unit ((D.z v).step a)) (hR : D'.R = D.R) (e e' : ℕ) :
@@ -73,9 +73,9 @@ theorem iSupMonoTransLeLe {f : M.toSubmoduleSystem.subalgebraEnd} {𝔟 limInPro
   exact iSup_mono fun e => (subtypeSubmoduleEq f _ _).trans_le (Sub.monoIdentity _ (h e))
 
 theorem algebraMapIff_31 (γ : GL (Fin 2) K) {𝔟 limInProof_3 : SaturatedFamily M} : 𝔟.algebraMapInProof_7 γ ≤ limInProof_3 ↔ 𝔟 ≤ limInProof_3.algebraMapInProof_7 γ⁻¹ :=
-  forall_congr' fun e => comapSubmoduleIff.trans (by
+  forall_congr' fun e => comapIff.trans (by
     change _ ↔ _ ≤ (limInProof_3.b e).map _
-    rw [ValCastSuccValSuccTheory.matrixEqComapSubmodule_2, inv_inv])
+    rw [ValCastSuccValSuccTheory.matrixEqComap_2, inv_inv])
 
 variable [Infinite K]
 
@@ -89,9 +89,9 @@ theorem stepIdentity_39 {D : Data M k} {D' : Data M k'} {q : ℤ} (hG : ∀ n, D
 theorem algebraMapIdentity_98 {D D' : Data M k} (γ : GL (Fin 2) K) (hg : ∀ v, D'.g v = D.g v * γ) (hz : D'.z = D.z)
     (hR : D'.R = D.R) (e : ℕ) : D'.saturatedHull e = (D.saturatedHull e).algebraMapInProof_7 γ := by
   refine eq_of_forall_ge_iff fun 𝔟 => ?_
-  rw [algebraMapIff_31, iffLeRfl, iffLeRfl, matrixIdentity_813 γ hg hz hR, comapSubmoduleIff]
+  rw [algebraMapIff_31, iffLeRfl, iffLeRfl, matrixIdentity_813 γ hg hz hR, comapIff]
   change _ ↔ _ ≤ (𝔟.b e).map _
-  rw [ValCastSuccValSuccTheory.matrixEqComapSubmodule_2, inv_inv]
+  rw [ValCastSuccValSuccTheory.matrixEqComap_2, inv_inv]
 
 theorem lLeSubSatLe {f : M.toSubmoduleSystem.subalgebraEnd} {D D' : Data M k} (hg : D'.g = D.g) (hR : D'.R = D.R)
     (hz : ∀ v a, ((D.z v).step a).subInProof_3 f ≤ (D'.z v).step a) (e e' : ℕ) :

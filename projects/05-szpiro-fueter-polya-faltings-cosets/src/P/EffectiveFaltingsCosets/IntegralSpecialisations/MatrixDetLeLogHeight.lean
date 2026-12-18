@@ -1,6 +1,6 @@
 module
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.LamMatrixDetCondition
-public import P.EffectiveFaltingsCosets.IntegralSpecialisations.GenGenIdentity
+public import P.EffectiveFaltingsCosets.IntegralSpecialisations.GPointConditionConditionGenerator
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.CardLead
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.CardIdentity
 public import P.EffectiveFaltingsCosets.IntegralSpecialisations.FinitePlaceLeLogHeight
@@ -233,7 +233,7 @@ theorem matrixDetLeLogHeight {G G' : ℕ → ℕ} (hJImpl : ClosedConditionDimCo
     rw [(aevalIdentity_136 z _ algebraMapInProof_153 _).2]
     exact hzeroImpl
   obtain ⟨v₀⟩ : Nonempty (InfinitePlace F) := inferInstance
-  have hR : LangImpl.NumberFieldPolynomialCondition G := hT.2.2.2.2.2.2.1
+  have hR : PairHeightBounds.NumberFieldPolynomialCondition G := hT.2.2.2.2.2.2.1
   set δ := (Matrix.of fun i' i => Φ.D i (ξ (σ.symm i'))).det with hδ
   set idealInProof_3 := ∏ j : U, algebraMap k K (c j) with hPc
   have hIdealDistinct_16 : δ * idealInProof_3 ≠ 0 := by

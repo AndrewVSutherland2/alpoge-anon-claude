@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.NormalCrossingCharts.TowerConstants
+import P.MilnorWoodMethod.NormalCrossingCharts.CoveringTower
 
 noncomputable section
 
@@ -59,6 +59,6 @@ def TopologicalSpaceContinuousOn : Prop := ∀ (k d : ℕ) (u : ComputableIrredu
 
 def TopologicalSpaceIsPreconnected_2 : Prop := ∀ (n k d : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (y : X → ComputableIrreducibleCondition k (d + 2))
   (ψ θ : X → ℝ), 0 < k → k ≤ d + 2 → IsPreconnected U.Ω → Continuous y → (∀ x, (y x).ValuationCondition) → U.NotInPrimeIsIntegrallyClosed y ψ θ →
-    ∃ A : TowerConstantsImpl X, A.PlaceIsOfFinOrderCondition U ψ ∧ A.LogConditionCondition_2 U θ
+    ∃ A : CoveringTower X, A.PlaceIsOfFinOrderCondition U ψ ∧ A.LogConditionCondition_2 U θ
 
 end Arithmetic.MilnorWood

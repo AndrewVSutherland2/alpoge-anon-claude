@@ -101,11 +101,11 @@ theorem matrixFinCases : DegLogCondition := by
     exact h (by linear_combination -h')
   have hflatImpl : ((subInProof_80 E s (e + 1)).map (reindexMatrix A.F (toFunTail e))).comap (intMatrixCast A.F (inclRightMatrix Unit (Fin e))) =
       subInProof_80 E s e := by
-    rw [SubmoduleSystem.Sub.comapSubmoduleIdentity (matrixEqOne_41 e) (matrixEqOne_82 e), SubmoduleSystem.Sub.comapEqV,
+    rw [SubmoduleSystem.Sub.comapIdentity (matrixEqOne_41 e) (matrixEqOne_82 e), SubmoduleSystem.Sub.comapEqV,
       matrixEqSupportMonomial, subInProof_80, subInProof_80, hσ, hσ,
-      SubmoduleSystem.Sub.comapSubmoduleIdentity (matrixEqOne_56 _ _) (matrixEqOne_77 _ _),
-      SubmoduleSystem.Sub.comapSubmoduleIdentity (matrixEqOne_56 _ _) (matrixEqOne_77 _ _),
-      SubmoduleSystem.Sub.comapEqV, addIdentity_104, ← SubmoduleSystem.Sub.comapEqV, BinaryForms.Data.comapSubmoduleIdentity_5 _ hoff]
+      SubmoduleSystem.Sub.comapIdentity (matrixEqOne_56 _ _) (matrixEqOne_77 _ _),
+      SubmoduleSystem.Sub.comapIdentity (matrixEqOne_56 _ _) (matrixEqOne_77 _ _),
+      SubmoduleSystem.Sub.comapEqV, addIdentity_104, ← SubmoduleSystem.Sub.comapEqV, BinaryForms.Data.comapIdentity_5 _ hoff]
   have hcard : ((Fintype.card (Unit ⊕ Fin e) : ℕ) : ℝ) = e + 1 := by simp [add_comm]
   rw [hreImpl, himageInProof, hflatImpl, hcard] at hCutEqMin
   unfold SubmoduleMaskElimMaskData.asIdealEqP

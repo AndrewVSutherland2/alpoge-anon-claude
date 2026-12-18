@@ -5,7 +5,7 @@ import P.DiophantineApplications.TwoAdicResidueFields.Term5
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.TwoAdicEighthPowers.elimInProof_16 Arithmetic.TwoAdicEighthPowers.StdElimCondition Arithmetic.TwoAdicEighthPowers.SupportMonomialCondition_2 Arithmetic.TwoAdicEighthPowers.AlgEtaleCoordinatesCondition Arithmetic.TwoAdicEighthPowers.ArithmeticBoundConditionCondition
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.TwoAdicEighthPowers.elimInProof_16 Arithmetic.TwoAdicEighthPowers.StdElimCondition Arithmetic.TwoAdicEighthPowers.SupportMonomialCondition_2 Arithmetic.TwoAdicEighthPowers.AlgEtaleCoordinatesCondition Arithmetic.TwoAdicEighthPowers.ArithmeticBoundConditionCondition
 
 theorem indepConditionNormZero : ForAllDataIndepConditionCondition := by
   intro K F _ _ _ _ _ _ D a la h2

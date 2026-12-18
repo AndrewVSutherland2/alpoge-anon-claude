@@ -1,4 +1,4 @@
-import P.PureShimuraBounds.CongruenceSpans.Szpiro
+import P.PureShimuraBounds.CongruenceSpans.ModelReductionAlmostAllPrimes
 import P.IntegralShimuraModels.AutomorphicGradedModel.DynamicalSetting
 
 set_option autoImplicit false
@@ -6,7 +6,7 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace PureShimura.MBImpl
 open PureShimura.AdelicGaloisAction hiding k
-open Matrix PureShimura.L PureShimura.AdelicGaloisAction.SubmoduleSystem PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate
+open Matrix PureShimura.L PureShimura.AdelicGaloisAction.ShimuraDatumOperations PureShimura.GradedRingModels PureShimura.GradedRingModels.subgroupInProof PureShimura.GradedRingModels.subgroupInProof.AlgebraicNumbersMatrixIntermediate
 variable {T : subgroupInProof} {a : Fin (T.n + 1) → T.R} {J : T.R}
 
 def MatrixSuccCondition (a : Fin (T.n + 1) → T.R) (J : T.R) : Prop := (∀ b, T.matrixInProof_16 1 (a b)) ∧ ∀ t : Fin T.n → T.F,
@@ -78,7 +78,7 @@ theorem aevalDistinct_5 (fn : YUCondition) : HeckeFrobenius.ExpSymMatCondition :
 theorem matrixInProof_862 (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition_2) (p1 : SiegelModularVarieties.F.colIdentityMemValuationSubring) (g0Impl : SiegelModularVarieties.F.IdealMvPolynomialCondition_11) (lieClosure : F.LieClosureCondition) (c2 : F.C2Impl) (mkHu : F.CardMvPolynomialCondition) (ib : IdealMvPolynomialCondition_7) (singleMembership : IsDomainIsIntegrallyClosedCondition)
     (detMatrix : MatrixMatrixCondition_3) (sg : AlgSubfieldCondition) (b2Impl : ValuationSubringExpSymCondition) : matrixInProof_3.SubmoduleMatrixCondition_20 := fun ⟨_, _, _, _, fn, mapMulMulNeZeroEq, _, dep, _, _, _, _, _, sp, _⟩ =>
   have injectiveIdentity := lieClosureMkHu auImpl lieClosure mkHu (valuationDistinct_9 c2) mapMulMulNeZeroEq (pNeNatDegree sp)
-  szpiro auImpl lieClosure (valuationDistinct_9 c2) detMatrix sg vEqAlgebraicIndependent powDvdIdeal ringHomCoeCoe hk2Impl mulIdentityAevalIdentity b2Impl (move fn) injectiveIdentity (mkHuLieClosure auImpl mkHu lieClosure detMatrix sg vEqAlgebraicIndependent powDvdIdeal star subtypeEqIdeal mulIdentityAevalIdentity matrixStarIdentity injectiveIdentity)
+  model_reduction_almost_all_primes auImpl lieClosure (valuationDistinct_9 c2) detMatrix sg vEqAlgebraicIndependent powDvdIdeal ringHomCoeCoe hk2Impl mulIdentityAevalIdentity b2Impl (move fn) injectiveIdentity (mkHuLieClosure auImpl mkHu lieClosure detMatrix sg vEqAlgebraicIndependent powDvdIdeal star subtypeEqIdeal mulIdentityAevalIdentity matrixStarIdentity injectiveIdentity)
     (mulPosThreePos auImpl (move fn) (addBound_82 dep singleMembership detMatrix subtypeEqIdeal (logHeightBound p1 g0Impl ib) mulIdentityAevalIdentity))
 
 end PureShimura.MBImpl

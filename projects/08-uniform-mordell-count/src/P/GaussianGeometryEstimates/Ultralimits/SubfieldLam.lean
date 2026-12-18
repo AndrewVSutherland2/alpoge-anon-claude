@@ -68,35 +68,35 @@ abbrev submoduleInProof_22 := UltrafilterMetricSpaceBddData R.U (fun i => (T i).
 abbrev subfieldInProof_3 := separationQuotientUltrafilter R.U (fun i => (T i).P) (fun i => (T i).o) fun i => 1 / (S.lam i : ℝ)
 
 variable {S T}
-theorem submoduleInProof_22.filterLeC_4 (g : ProjectiveVarietiesImpl) (p : submoduleInProof_22 S T) :
+theorem submoduleInProof_22.filterLeC_4 (g : RenamingSeq) (p : submoduleInProof_22 S T) :
     ∃ C, ∀ᶠ i in (R.U : Filter ℕ), |1 / (S.lam i : ℝ)| * dist (g i • p.val i) (T i).o ≤ C :=
   p.bdd.imp fun _ h => h.mono fun i hi => by rwa [← (T i).hOIdentity (g i), dist_smul]
-def submoduleInProof_22.valuationStrictBound (g : ProjectiveVarietiesImpl) (p : submoduleInProof_22 S T) : submoduleInProof_22 S T := ⟨fun i => g i • p.val i, p.filterLeC_4 g⟩
+def submoduleInProof_22.valuationStrictBound (g : RenamingSeq) (p : submoduleInProof_22 S T) : submoduleInProof_22 S T := ⟨fun i => g i • p.val i, p.filterLeC_4 g⟩
 def submoduleInProof_22.algebraMapIdentity : submoduleInProof_22 S T := ⟨fun i => (T i).o, 0, .of_forall fun _ => by rw [dist_self, mul_zero]⟩
 
-theorem subfieldIdentity_25 (g : ProjectiveVarietiesImpl) : ∃ F : subfieldInProof_3 S T → subfieldInProof_3 S T, ∀ p : submoduleInProof_22 S T, F (separationQuotientUltrafilter.mk p) = separationQuotientUltrafilter.mk (p.valuationStrictBound g) :=
+theorem subfieldIdentity_25 (g : RenamingSeq) : ∃ F : subfieldInProof_3 S T → subfieldInProof_3 S T, ∀ p : submoduleInProof_22 S T, F (separationQuotientUltrafilter.mk p) = separationQuotientUltrafilter.mk (p.valuationStrictBound g) :=
   (separationQuotientUltrafilter.injectiveEqIsPushout (fun i p => g i • p) 1 (fun i => (isometry_smul _ (g i)).lipschitzWith) (submoduleInProof_22.algebraMapIdentity.filterLeC_4 g)).imp
     fun _ h p => h.2 p _ fun _ => rfl
-def subfieldInProof_8 (g : ProjectiveVarietiesImpl) : subfieldInProof_3 S T → subfieldInProof_3 S T := (subfieldIdentity_25 g).choose
-theorem subfieldIdentity_18 (g : ProjectiveVarietiesImpl) (p : submoduleInProof_22 S T) : subfieldInProof_8 g (separationQuotientUltrafilter.mk p) = separationQuotientUltrafilter.mk (p.valuationStrictBound g) := (subfieldIdentity_25 g).choose_spec p
+def subfieldInProof_8 (g : RenamingSeq) : subfieldInProof_3 S T → subfieldInProof_3 S T := (subfieldIdentity_25 g).choose
+theorem subfieldIdentity_18 (g : RenamingSeq) (p : submoduleInProof_22 S T) : subfieldInProof_8 g (separationQuotientUltrafilter.mk p) = separationQuotientUltrafilter.mk (p.valuationStrictBound g) := (subfieldIdentity_25 g).choose_spec p
 theorem subfieldEqP (p : subfieldInProof_3 S T) : subfieldInProof_8 1 p = p := by
   obtain ⟨p, rfl⟩ := separationQuotientUltrafilter.surjectiveInProof_2 p
   exact (subfieldIdentity_18 1 p).trans (separationQuotientUltrafilter.mk_congrImpl (.of_forall fun i => one_smul _ (p.val i)))
-theorem subfieldIdentity_28 (g h : ProjectiveVarietiesImpl) (p : subfieldInProof_3 S T) : subfieldInProof_8 (g * h) p = subfieldInProof_8 g (subfieldInProof_8 h p) := by
+theorem subfieldIdentity_28 (g h : RenamingSeq) (p : subfieldInProof_3 S T) : subfieldInProof_8 (g * h) p = subfieldInProof_8 g (subfieldInProof_8 h p) := by
   obtain ⟨p, rfl⟩ := separationQuotientUltrafilter.surjectiveInProof_2 p
   rw [subfieldIdentity_18, subfieldIdentity_18, subfieldIdentity_18]
   exact separationQuotientUltrafilter.mk_congrImpl (.of_forall fun i => mul_smul (g i) (h i) (p.val i))
-theorem isometrySubfield (g : ProjectiveVarietiesImpl) : Isometry (subfieldInProof_8 g : subfieldInProof_3 S T → subfieldInProof_3 S T) := Isometry.of_dist_eq fun p q => by
+theorem isometrySubfield (g : RenamingSeq) : Isometry (subfieldInProof_8 g : subfieldInProof_3 S T → subfieldInProof_3 S T) := Isometry.of_dist_eq fun p q => by
   obtain ⟨p, rfl⟩ := separationQuotientUltrafilter.surjectiveInProof_2 p
   obtain ⟨q, rfl⟩ := separationQuotientUltrafilter.surjectiveInProof_2 q
   rw [subfieldIdentity_18, subfieldIdentity_18, separationQuotientUltrafilter.distIdentity_35, separationQuotientUltrafilter.distIdentity_35]
   simp only [submoduleInProof_22.valuationStrictBound, dist_smul]
-instance : MulAction ProjectiveVarietiesImpl (subfieldInProof_3 S T) where
+instance : MulAction RenamingSeq (subfieldInProof_3 S T) where
   smul := subfieldInProof_8
   one_smul := subfieldEqP
   mul_smul := subfieldIdentity_28
-instance : IsIsometricSMul ProjectiveVarietiesImpl (subfieldInProof_3 S T) := ⟨isometrySubfield⟩
-theorem subfieldIdentityEq (g : ProjectiveVarietiesImpl) (p : submoduleInProof_22 S T) : g • separationQuotientUltrafilter.mk p = separationQuotientUltrafilter.mk (p.valuationStrictBound g) := subfieldIdentity_18 g p
+instance : IsIsometricSMul RenamingSeq (subfieldInProof_3 S T) := ⟨isometrySubfield⟩
+theorem subfieldIdentityEq (g : RenamingSeq) (p : submoduleInProof_22 S T) : g • separationQuotientUltrafilter.mk p = separationQuotientUltrafilter.mk (p.valuationStrictBound g) := subfieldIdentity_18 g p
 
 def lamInProof_26 (x : S.filterInProof_6) (p : subfieldInProof_3 S T) : ℝ := ultralimit R.U fun i =>
   (T i).b ((separationQuotientUltrafilter.surjectiveInProof_2 x).choose.val i) ((separationQuotientUltrafilter.surjectiveInProof_2 p).choose.val i) / (S.lam i : ℝ) ^ 2

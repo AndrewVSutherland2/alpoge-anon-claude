@@ -44,7 +44,7 @@ theorem leISupOfLeNatDegreeLe (p : K[X]) (e q : ℕ) : (𝔟.b e).map (polyMulMa
 theorem mulIdentity_670 (q : ℕ) : rank (evalEqZero_34 𝔟 q) = q * 𝔟.rank := by
   have h := (CompleteRankLattice.tendstoGtAtTop_7 (L := M.Sub (Fin q)) (monotoneGtTrunc 𝔟 q)).comp (Filter.tendsto_add_atTop_nat q)
   refine tendsto_nhds_unique (h.congr fun e => ?_) (tendstoGtAtTop_23 𝔟 q)
-  rw [comapSubmoduleInfCommEq (comapSubmoduleEqBot_5 q e) (comapSubmoduleEqSub_3 q e) (𝔟.b (e + q)),
+  rw [comapInfCommEq (comapEqBot_5 q e) (comapEqSub_3 q e) (𝔟.b (e + q)),
     (FamDegNatDegreeTruncData.polynomialMvPolynomial_16 𝔟.sat q).comap_eq e _ rfl, add_sub_cancel_right]
   rfl
 
@@ -59,10 +59,10 @@ theorem powBoundInProof_388 (r : K[X]) {i q n : ℕ} (hn : n ≤ q + i) :
 theorem powBoundLeReflLe (r : K[X]) (q : ℕ) : (evalEqZero_34 𝔟 q).map (polyMulMatrix r q q) ≤ evalEqZero_34 𝔟 q := by
   simpa using powBoundInProof_388 𝔟 r (i := 0) (le_refl q)
 
-theorem comapSubmoduleIdentity_45 (q i : ℕ) : (evalEqZero_34 𝔟 (q + i)).comap (polyMulMatrix (X ^ i) q (q + i)) = evalEqZero_34 𝔟 q := by
-  refine (aEqB_9 (comapSubmoduleIff.1 ?_) ?_).symm
+theorem comapIdentity_45 (q i : ℕ) : (evalEqZero_34 𝔟 (q + i)).comap (polyMulMatrix (X ^ i) q (q + i)) = evalEqZero_34 𝔟 q := by
+  refine (aEqB_9 (comapIff.1 ?_) ?_).symm
   · simpa using powBoundInProof_388 𝔟 1 (le_refl (q + i))
-  · have h := comapSubmoduleInfCommEq (comapSubmoduleEqBot_5 i q) (comapSubmoduleEqSub_3 i q) (evalEqZero_34 𝔟 (q + i))
+  · have h := comapInfCommEq (comapEqBot_5 i q) (comapEqSub_3 i q) (evalEqZero_34 𝔟 (q + i))
     rw [truncIdentity_6 𝔟 (Nat.le_add_left i q), mulIdentity_670, mulIdentity_670, Nat.cast_add] at h
     rw [mulIdentity_670]
     linarith
@@ -73,26 +73,26 @@ include hg
 theorem matrixIdentity_708 (e : ℕ) : (symPowMatrix g e)⁻¹ = symPowMatrix g⁻¹ e :=
   Matrix.inv_eq_left_inv (by rw [← matrixIdentity_16, Matrix.mul_nonsing_inv g hg.isUnit, matrixEqOne_3])
 
-theorem comapSubmoduleEqMatrix {e : ℕ} (A : M.Sub (Fin e)) : A.comap (symPowMatrix g e) = A.map (symPowMatrix g⁻¹ e) := by
-  rw [comapSubmoduleIdentity_24 (matrixNeZero_2 hg e), matrixIdentity_708 hg]
+theorem comapEqMatrix {e : ℕ} (A : M.Sub (Fin e)) : A.comap (symPowMatrix g e) = A.map (symPowMatrix g⁻¹ e) := by
+  rw [comapIdentity_24 (matrixNeZero_2 hg e), matrixIdentity_708 hg]
 
-theorem famGtComapSubmodule_2 : GradedFamily.IsSaturated fun e => (𝔟.b e).comap (symPowMatrix g e) := by
-  simp only [comapSubmoduleEqMatrix hg]
+theorem famGtComap_2 : GradedFamily.IsSaturated fun e => (𝔟.b e).comap (symPowMatrix g e) := by
+  simp only [comapEqMatrix hg]
   simpa using 𝔟.sat.algebraMapInProof_7 (Matrix.GeneralLinearGroup.mkOfDetNeZero g hg)⁻¹
 
-def chartImpl : SaturatedFamily M := ⟨_, famGtComapSubmodule_2 𝔟 hg⟩
+def chartImpl : SaturatedFamily M := ⟨_, famGtComap_2 𝔟 hg⟩
 
 theorem elimIdentity_2 (q : ℕ) : 𝔟.supportMemIdeal g q = evalEqZero_34 (chartImpl 𝔟 hg) q := rfl
 
 theorem chartIdentity_4 : (chartImpl 𝔟 hg).rank = 𝔟.rank :=
-  (iffAndSelf fun e => (subInfBotEq (comapSubmoduleEqBot_2 (matrixNeZero_2 hg e)) _).symm.trans
-    (congrArg rank (comapSubmoduleEqA_2 (matrixNeZero_2 hg e) _))).1
+  (iffAndSelf fun e => (subInfBotEq (comapEqBot_2 (matrixNeZero_2 hg e)) _).symm.trans
+    (congrArg rank (comapEqA_2 (matrixNeZero_2 hg e) _))).1
 
 theorem mulIdentity_17 (q : ℕ) : rank (𝔟.supportMemIdeal g q) = q * 𝔟.rank := by rw [elimIdentity_2 𝔟 hg, mulIdentity_670, chartIdentity_4]
 
-theorem comapSubmoduleIdentity_19 (q : ℕ) {e : ℕ} (A : M.Sub (Fin e)) :
+theorem comapIdentity_19 (q : ℕ) {e : ℕ} (A : M.Sub (Fin e)) :
     A.map (matrixInProof_66 g q e) = (A.comap (symPowMatrix g e)).map (trunc K q e) := by
-  rw [comapSubmoduleIdentity_24 (matrixNeZero_2 hg e), SubmoduleSystem.Sub.hIdentity, matrixInProof_66]
+  rw [comapIdentity_24 (matrixNeZero_2 hg e), SubmoduleSystem.Sub.hIdentity, matrixInProof_66]
 
 omit hg in
 theorem matrixEqDet_17 (e : ℕ) : monomialRow (onePointMatrix g) e * symPowMatrix g e = g.det ^ (e - 1) • (coordImpl K 1 0 * trunc K 1 e) := by
@@ -111,7 +111,7 @@ theorem coordIdentity : (𝔟.supportMemIdeal g 1).map (coordImpl K 1 0) = 𝔟.
   rw [SaturatedFamily.supportMemIdeal, submoduleSystemEqSub]
   refine iSup_congr fun e => ?_
   rw [SubmoduleSystem.Sub.hIdentity, ← smulMemMapSmulEq (hg.isUnit.pow (e - 1)), ← matrixEqDet_17, ← SubmoduleSystem.Sub.hIdentity,
-    comapSubmoduleEqA_2 (matrixNeZero_2 hg e)]
+    comapEqA_2 (matrixNeZero_2 hg e)]
 
 omit hg in
 theorem truncLe {m n : ℕ} (t : Matrix (Fin m) (Fin n) K) (S : M.Sub Unit) :
@@ -123,7 +123,7 @@ theorem truncLe {m n : ℕ} (t : Matrix (Fin m) (Fin n) K) (S : M.Sub Unit) :
 
 theorem constIdentity (S : M.Sub Unit) (q : ℕ) : (SaturatedFamily.const S).supportMemIdeal g q = piSubspace fun _ => S := by
   refine aEqB_9 (iSup_le fun e => ?_) ?_
-  · rw [← comapSubmoduleIdentity_19 hg]
+  · rw [← comapIdentity_19 hg]
     exact truncLe _ S
   · simp [sumIdentity_7, mulIdentity_17 _ hg, SaturatedFamily.constIdentity_3]
 

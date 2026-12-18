@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ExplicitFormulaBounds.IsGreatestIsSquare
 import P.ClassFieldTheory.ExplicitFormulaBounds.AnalyticOrderNatAtCore
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace TendstoIioCondition
 
@@ -53,4 +53,4 @@ theorem countableIdentity (F : ℂ → ℂ) (hF : Differentiable ℂ F) (s₀ : 
 
 end TendstoIioCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

@@ -16,7 +16,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.CoreLeLog
 import P.ClassFieldTheory.ExplicitFormulaBounds.LSeriesLeMul
 import P.ClassFieldTheory.ExplicitFormulaBounds.NormBound2
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace VonMangoldtArithmeticFunctionTheory
 
 open Complex
@@ -262,4 +262,4 @@ theorem iicLeLog_2 {ι : Type*} (S : Finset ι) (F : ι → ℂ → ℂ) (c : ι
         nlinarith [mul_le_mul_of_nonneg_left hZ1 (Real.sqrt_nonneg (x + h))]
 
 end VonMangoldtArithmeticFunctionTheory
-end DeductionImpl
+end ClassFieldTheory

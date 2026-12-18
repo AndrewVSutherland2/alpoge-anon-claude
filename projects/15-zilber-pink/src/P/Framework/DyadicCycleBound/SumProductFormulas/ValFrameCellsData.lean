@@ -65,7 +65,7 @@ private lemma ValFrameCellsData.valEqSubmodule (hψ : 𝓛.InjectiveInlCondition
     (hB : ∀ j, ArgCondition (p.s + card 𝓛.subalgebraValuationSubring) p.α (submoduleInProof_39 j)) :
     ∃ U : (zMod 𝓛.T → 𝓛.valuationSubringInProof → F) → submoduleInProof_3, @subalgebraInProof_7 Val.aevalEqZero_2 _ _ y U ∧ ∀ PrImpl : GoodCardBoundSubmoduleSrcData 𝓛 x, ∃ δ : matrixInProof_398 𝓛, ∀ xl ofRealMulVec,
       comapBoundZeroLeOneLe frameInProof.H 1 (rangeIdentity_5 h * U (valuationSubringInProof_27 δ xl ofRealMulVec)) = adjoinEqTop (xl = ofRealMulVec) / 2 +
-        comapBoundZeroLeOneLe frameInProof.H r (rangeIdentity_5 h * PrImpl.natDegreeIdentity (uniformMordellCountSharpEqRoot δ) (fun j z a b => submoduleInProof_39 j (algebraicIndependentAlgebraic z a b)) xl ofRealMulVec) := by
+        comapBoundZeroLeOneLe frameInProof.H r (rangeIdentity_5 h * PrImpl.natDegreeIdentity (fiberVector δ) (fun j z a b => submoduleInProof_39 j (algebraicIndependentAlgebraic z a b)) xl ofRealMulVec) := by
   obtain ⟨Ψ, hΨ, hMeanEqIdentity⟩ := valEqFinsupp (H := frameInProof.H) (h₀ := h₀) (w := w) (by rw [n.hr]; omega)
     (n.H0.trans n.hh) (n.H2.trans n.H0.symm) n.Hw n.w1Impl (by have := n.b2Impl; omega)
     (valSubalgebraGt n.ok n.b1Impl n.b2Impl ((inrGt_6 (c := actionInProof_13) hψ hn n.cells n.powerSeries n.traceEnd n.x1 n.x2Impl submoduleInProof_39 hB).mono
@@ -93,7 +93,7 @@ private lemma ValFrameCellsData.split {E : (𝓛.submoduleInProof_38 → F) → 
         (comapBoundZeroLeOneLe frameInProof.H (1 + k₀) (∑ z, L z * ∑ κ, adjoinEqTop (PrImpl.good κ) * (PrImpl.cardBound_3 κ).val E (𝓛.submoduleInProof_127 z))))
     (δ : matrixInProof_398 𝓛) (xl ofRealMulVec : 𝓛.subringMvPolynomial) :
     CoreCondition (2 * k₀ / 2 ^ frameInProof.s) (comapBoundZeroLeOneLe frameInProof.H 1 (rangeIdentity_5 h * U (valuationSubringInProof_27 δ xl ofRealMulVec))) (comapBoundZeroLeOneLe frameInProof.H (1 + k₀)
-      (rangeIdentity_5 h * PrImpl.natDegreeIdentity (uniformMordellCountSharpEqRoot δ) (fun _ z a b => 𝓛.oneLeValuation (submoduleInProof_98 E) z * adjoinEqTop (a = b)) xl ofRealMulVec)) := by
+      (rangeIdentity_5 h * PrImpl.natDegreeIdentity (fiberVector δ) (fun _ z a b => 𝓛.oneLeValuation (submoduleInProof_98 E) z * adjoinEqTop (a = b)) xl ofRealMulVec)) := by
   have hL := H (fun z => adjoinEqTop (z = valuationSubringInProof_27 δ xl ofRealMulVec) * rangeIdentity_5 h)
     (fun z => (SignTypeExactsCondition.adjoinEqTop _).epImpl.mul (rangeIdentity_29 h))
     (by
@@ -143,15 +143,15 @@ theorem midCells {𝓛 : MatrixSubmoduleSrcData} {V : Val} {frameInProof : Frame
     mulLePow_22 (powBoundInProof_145 (hM j z).1 hk) (SignTypeExactsCondition.adjoinEqTop _)
   obtain ⟨A, hAr, hAb, hasCompactSupportInProof_5⟩ := rankLeCoreCondition (r := r)
     (fun xl ofRealMulVec => by have := n.split hψ primeInProof_32 δ xl ofRealMulVec; rwa [hδ, n.hr] at this)
-    (frameGt_3 PrImpl (uniformMordellCountSharpEqRoot δ) h (r := r) (fun j => frameGtMul (hR j)) (by omega) (by omega)
+    (frameGt_3 PrImpl (fiberVector δ) h (r := r) (fun j => frameGtMul (hR j)) (by omega) (by omega)
       (fun j z a b => (submoduleInProof_273 (fun z => (hE z).2) z).mul (SignTypeExactsCondition.adjoinEqTop _).epImpl)
       (fun j z a b => (hM j z).2.mul (SignTypeExactsCondition.adjoinEqTop _).epImpl)
       (fun j z a b => mulLePow_22 (powBoundInProof_145 (submoduleLeCard_2 (fun z => (hE z).1) z) (by omega))
         (SignTypeExactsCondition.adjoinEqTop _)) (nm _ (by omega)) (by omega) hg hS n.hAddLeC)
-    (coreConditionFrame PrImpl (uniformMordellCountSharpEqRoot δ) h (by omega)
+    (coreConditionFrame PrImpl (fiberVector δ) h (by omega)
       (fun j z a b => ((hM j z).2.mono le_rfl (by have := hj j k₁; omega)).mul (SignTypeExactsCondition.adjoinEqTop _).epImpl)
       (nm m₃ (by omega)) (by omega) hg hS (by rw [n.H1]; omega))
-    (frameGt_3 PrImpl (uniformMordellCountSharpEqRoot δ) h (fun j => hbasisInr j ((𝓛.H + 3) * (g + m₃)) (by omega)) (by omega) n.hr.ge
+    (frameGt_3 PrImpl (fiberVector δ) h (fun j => hbasisInr j ((𝓛.H + 3) * (g + m₃)) (by omega)) (by omega) n.hr.ge
       (fun j z a b => ((hM j z).2.mono le_rfl (by have := hj j k₁; omega)).mul (SignTypeExactsCondition.adjoinEqTop _).epImpl)
       (fun j z a b => (hNatDegreeLeN_3 j _).2)
       (nm m₃ (by omega))

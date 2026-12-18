@@ -100,7 +100,7 @@ theorem subringLinearMap (x : subgroupRingAut) (valuationSubringMembership : Sub
   have sub : V' ⊆ fixedFieldMemIcc (adjoinLeSubmodule g M) V' := fun τ h => ⟨1, one_mem _, τ, h, by
     rw [(x.coeffX g).1, show derivationInProof (1 : submoduleAddSubmonoid g).1 = 1 by simp [derivationInProof], ((x.coeffX g).2.2.1 τ).1]⟩
   obtain ⟨c0, c1⟩ := Function.ne_iff.1 (a2 τ₁ (sV t1))
-  obtain ⟨v, hvImpl⟩ : ∃ v, v = zilberPinkConjectureEqToL M (fixedFieldMemIcc (adjoinLeSubmodule g M) V') := ⟨_, rfl⟩
+  obtain ⟨v, hvImpl⟩ : ∃ v, v = algDim M (fixedFieldMemIcc (adjoinLeSubmodule g M) V') := ⟨_, rfl⟩
   have m := x.coeffX_7 g M _ l.1
   have k1Impl := x.submoduleMatrix_25 _ _ (((F.ofFunInProof _ _ _ _ _ m).2 c0).1 _ hV ⟨τ₁, sub t1, c1⟩).1
   rw [← (x.coeffX_2 _ _ _ _ _ m).2 _ c0 hV ⟨τ₁, sub t1, c1⟩] at k1Impl

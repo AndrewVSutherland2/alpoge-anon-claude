@@ -180,7 +180,7 @@ theorem sumLeExp_2 (s : ℝ) (t : mvPolynomialMatrix B) (a : ι → mvPolynomial
   have ext (Φ : ι × ι' → ℚ) (hΦ : ∀ x, q x.1 x.2 = 0 → Φ x = 0) : ∑ x : P, Φ x.1 = ∑ x, Φ x :=
     (sum_subtype (univ.filter fun x : ι × ι' => q x.1 x.2 ≠ 0) (by simp) Φ).symm.trans
       (sum_filter_of_ne fun x _ hx h0 => hx (hΦ x h0))
-  have hc := comapSubmoduleIdentity_10 s t (mvPolynomialMatrix.detEqFromCols a') id (Prod.map (fun p : P => p.1.2) id)
+  have hc := comapIdentity_10 s t (mvPolynomialMatrix.detEqFromCols a') id (Prod.map (fun p : P => p.1.2) id)
     (k' := fun β α => q α.1.1.1 α.1.1.2 * k β (Prod.map (fun p : P => p.1.1) id α))
     (k := fun β α => ∑ i, k β (i, α.2) * q i α.1) fun g => sum_congr rfl fun β _ => by
       simp only [Fintype.sum_prod_type, Prod.map_apply, id, sum_mul]
@@ -196,7 +196,7 @@ theorem sumLeExp_2 (s : ℝ) (t : mvPolynomialMatrix B) (a : ι → mvPolynomial
       exact Real.log_natCast_nonneg _
     · exact Real.log_le_log (by exact_mod_cast h0) (by exact_mod_cast Fintype.card_subtype_le _)
   rw [← hc]
-  calc _ ≤ _ := (shiftUncurryLoc _ ((mvPolynomialMatrix.comapSubmoduleGt a' fun p : P => p.1.2).natDegreeNeEval _)).evalDistinct.sumLeCard F hG
+  calc _ ≤ _ := (shiftUncurryLoc _ ((mvPolynomialMatrix.comapGt a' fun p : P => p.1.2).natDegreeNeEval _)).evalDistinct.sumLeCard F hG
     _ ≤ _ := (zXCondition_4 .refl (mvPolynomialMatrix.relationReflTransGen fun p : P => h _ _ p.2) _).sumLeCard F hG
     _ ≤ _ := mulLeExp_9 F s t a (fun p : P => p.1.1) (fun p => q p.1.1 p.1.2) k hR ha hG
     _ ≤ _ := mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (div_le_div_of_nonneg_right

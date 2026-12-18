@@ -5,7 +5,7 @@ import P.ClassFieldTheory.ArtinReciprocity.NormDistinct
 import P.ClassFieldTheory.ArtinReciprocity.IntNormMemM
 import P.ClassFieldTheory.ArtinReciprocity.EmbeddingOfIsRealPos4
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace ArtinReciprocity
 
@@ -91,4 +91,4 @@ end
 
 end ArtinReciprocity
 
-end DeductionImpl
+end ClassFieldTheory

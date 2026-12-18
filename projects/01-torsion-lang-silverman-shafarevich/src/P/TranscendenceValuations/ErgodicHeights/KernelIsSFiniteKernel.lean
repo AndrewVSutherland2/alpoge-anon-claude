@@ -85,7 +85,7 @@ structure Pair (K : MetricSpaceCountablePolynomialDep L) where
   inv : Measure.QuasiMeasurePreserving (Prod.map L.T L.T) Q Q ∧ Q.map Prod.fst = L.P ∧ Q.map Prod.swap = Q
   measurableGtENNReal : Measurable b ∧ Measurable D ∧ ∀ y, matrixInProof_16 w (b y) ∧ 0 < D y
   hTendstoInMeasureGtAtTop : ∀ F : L.Pt → ℝ, Measurable F → TendstoInMeasure Q (fun n z => F (L.T^[n] z.1) - F (L.T^[n] z.2)) atTop 0
-  statement_eq_proof_type : ∀ᵐ z ∂Q, z.1.2 = z.2.2 ∧ (b (L.T z.1))⁻¹ * L.a z.1 * b z.1 = (b (L.T z.2))⁻¹ * L.a z.2 * b z.2 ∧
+  ae_normalized_eq : ∀ᵐ z ∂Q, z.1.2 = z.2.2 ∧ (b (L.T z.1))⁻¹ * L.a z.1 * b z.1 = (b (L.T z.2))⁻¹ * L.a z.2 * b z.2 ∧
     (∀ v ∈ [K.l, K.n, K.m], cjImpl (b z.1)⁻¹ (v z.1.1) = cjImpl (b z.2)⁻¹ (v z.2.1)) ∧
     K.e (z.1.1, z.1.2 0) * D (L.T z.1) / D z.1 = K.e (z.2.1, z.2.2 0) * D (L.T z.2) / D z.2
   gam : ∀ᵐ z ∂Q, let M := mulMembership (cjImpl (b z.1)⁻¹ (K.m z.1.1))

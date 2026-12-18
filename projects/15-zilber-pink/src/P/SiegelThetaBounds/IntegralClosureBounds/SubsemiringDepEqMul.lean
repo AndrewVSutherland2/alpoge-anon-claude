@@ -8,7 +8,7 @@ namespace MixedSiegelBounds.G
 open SiegelModularVarieties SiegelOptimalBounds SiegelOptimalBounds.G
 
 theorem arithmeticPoints_3 (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) : H.MvPolynomialContainsSpecialLinear_2 (iteratedTower 20) :=
-  leMulOfPosRight p1 (Arithmetic.PointsImpl.hcardHv Arithmetic.AllDegreesForm.UniformVojtaSteps.valueNonnegUnfold _ Arithmetic.PointsImpl.towerCondition) fun Z hZImpl => by
+  leMulOfPosRight p1 (Arithmetic.ExplicitTowerBounds.hcardHv Arithmetic.AllDegreesForm.UniformVojtaSteps.valueNonnegUnfold _ Arithmetic.ExplicitTowerBounds.towerCondition) fun Z hZImpl => by
     have e : ∀ x, AbcStatement.tower 3 x = 2 ^ 2 ^ 2 ^ x := fun _ => rfl
     have hn := le_refl Z
     refine (?_ : Le 20 Z _) hZImpl

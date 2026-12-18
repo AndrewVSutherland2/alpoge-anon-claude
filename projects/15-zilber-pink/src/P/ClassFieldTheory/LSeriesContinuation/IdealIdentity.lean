@@ -4,7 +4,7 @@ import P.ClassFieldTheory.LSeriesContinuation.AevalIdentity
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeOne
 import P.ClassFieldTheory.IdealLSeries.CoeffEqOne
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -120,4 +120,4 @@ theorem idealIdentity_32 (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs 
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

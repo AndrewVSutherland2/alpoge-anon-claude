@@ -26,7 +26,7 @@ theorem lDvdM_2 (aevalEqSpan : subgroupSubalgebra_3 D c₁) (cg : mulIdentity_49
       rw [← pow_mul]; exact pow_le_pow_right₀ (by linarith) (by omega))) li (by unfold Stab; rwa [e])
   rw [e, ← pow_mul] at this
   exact this.imp_right fun ⟨m, h1, h2, h3⟩ => ⟨m, h1, h2, fun l hl => h3 l fun i => hl _ (sub ⟨i, rfl⟩)⟩
-theorem genMulMembership_2 (lv : F.CanonicalHeightsImpl) (eq : AevalIdentityArithmeticAction) (un : MatrixIsNilpotentCondition) (aevalEqSpan : subgroupSubalgebra_3 D c₁) (cg : mulIdentity_491 D c₂) : subgroupSubalgebraSubmonoid_2 D ((c₁ * (c₁ + 1) + 1) * c₂) := by
+theorem genMulMembership_2 (lv : F.MemCongruenceSubgroupIff) (eq : AevalIdentityArithmeticAction) (un : MatrixIsNilpotentCondition) (aevalEqSpan : subgroupSubalgebra_3 D c₁) (cg : mulIdentity_491 D c₂) : subgroupSubalgebraSubmonoid_2 D ((c₁ * (c₁ + 1) + 1) * c₂) := by
   have rr := lDvdM_2 aevalEqSpan cg
   generalize (c₁ * (c₁ + 1) + 1) * c₂ = c at rr ⊢
   obtain ⟨e, eq⟩ := eq D
@@ -80,7 +80,7 @@ theorem genMulMembership_2 (lv : F.CanonicalHeightsImpl) (eq : AevalIdentityArit
         (one_le_two.trans (le_max_left _ _)) (le_max_right _ _)).2 _ (pow_mem (ρ false T).2 k) (finrankEqSubmodule k)).1
     · rintro _ ⟨γ, -, rfl⟩
       simpa only [cjImpl] using hl γ
-theorem haMem (lv : F.CanonicalHeightsImpl) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (colLeSpan : mulIdentity_331 D c) : subgroupSubalgebraSubmonoid_3 D (2 * c) := by
+theorem haMem (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (colLeSpan : mulIdentity_331 D c) : subgroupSubalgebraSubmonoid_3 D (2 * c) := by
   refine fun G _ ρ 𝒯 _ B F _ hB s hs τ hτ U N v U' N' ha p ⟨x, x2Impl, powBoundInProof_2⟩ ha' hd hN hn => ?_
   have analyticAtGtPolynomial : ∀ {U y}, D.SubSubmoduleCondition U y → D.IntegralIdentityLogCondition (matrixInProof_96 D U U) y := fun o => ⟨o.1, subMatrix_2, submoduleIff_32.2 o.2.2⟩
   obtain ⟨W, le, mem, inlEqMvPolynomial⟩ := sMemEval lv F hs (analyticAtGtPolynomial (submoduleSpanInduction ha.1))

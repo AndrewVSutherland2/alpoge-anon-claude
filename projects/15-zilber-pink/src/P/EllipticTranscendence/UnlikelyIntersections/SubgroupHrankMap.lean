@@ -215,7 +215,7 @@ theorem subgroupHrank (memRestrictScalars : ModularRelationBounds.AlgebraicIndep
   have hEDistinct := hsh
   obtain ⟨hOfFun_6, hOfFun_7, -, hoff⟩ := hEDistinct
   have hN : ∀ i, ∃ N : ℕ, JInvariantUnlikelyIntersections.DiscriminantCondition N (x (a i)) (x i) ∧ (i ∈ subgroupEquiv_3 → 2 ≤ N) ∧
-      (N : ℝ) ≤ (2 * (A : ℝ) * ((D * d : ℕ) : ℝ)) ^ zilberPinkHeightsIdentity B := by
+      (N : ℝ) ≤ (2 * (A : ℝ) * ((D * d : ℕ) : ℝ)) ^ boundExponent B := by
     intro i
     by_cases hi : i ∈ subgroupEquiv_3
     · have hai : a i = i := hOfFun_7 i hi
@@ -230,7 +230,7 @@ theorem subgroupHrank (memRestrictScalars : ModularRelationBounds.AlgebraicIndep
     Finset.exists_mem_notMem_of_card_lt_card (by rw [Finset.card_univ, Fintype.card_fin]; omega)
   have hA1 : (1 : ℝ) ≤ A := by exact_mod_cast hH.one
   have hD1' : (1 : ℝ) ≤ D := by exact_mod_cast hD1
-  have hk1Impl : 1 ≤ zilberPinkHeightsIdentity B := Nat.one_le_iff_ne_zero.2 (by unfold ModularRelationBounds.zilberPinkHeightsIdentity; positivity)
+  have hk1Impl : 1 ≤ boundExponent B := Nat.one_le_iff_ne_zero.2 (by unfold ModularRelationBounds.boundExponent; positivity)
   have hDd : (1 : ℝ) ≤ ((D * d : ℕ) : ℝ) := by
     exact_mod_cast Nat.one_le_iff_ne_zero.2 (Nat.mul_ne_zero (by omega) (by omega))
   have hM1 : (1 : ℝ) ≤ 2 * (A : ℝ) * ((D * d : ℕ) : ℝ) := by nlinarith
@@ -241,10 +241,10 @@ theorem subgroupHrank (memRestrictScalars : ModularRelationBounds.AlgebraicIndep
         have := mul_le_mul_of_nonneg_left finsuppSingle_53
           (mul_nonneg (mul_nonneg (by norm_num) (by linarith)) (by linarith) : (0 : ℝ) ≤ 2 * A * D)
         push_cast; nlinarith [this]
-      have h2 : (ValuationSubringRelativeInequality i0 : ℝ) ≤ (((4 * A * D * ν δ) ^ (2 * zilberPinkHeightsIdentity B) : ℕ) : ℝ) := by
-        calc (ValuationSubringRelativeInequality i0 : ℝ) ≤ (2 * (A : ℝ) * ((D * d : ℕ) : ℝ)) ^ zilberPinkHeightsIdentity B := ofFunInProof_15 i0
-          _ ≤ ((((4 * A * D * ν δ : ℕ) : ℝ)) ^ 2) ^ zilberPinkHeightsIdentity B := pow_le_pow_left₀ (by linarith) h1 _
-          _ = (((4 * A * D * ν δ) ^ (2 * zilberPinkHeightsIdentity B) : ℕ) : ℝ) := by rw [← pow_mul]; push_cast; ring
+      have h2 : (ValuationSubringRelativeInequality i0 : ℝ) ≤ (((4 * A * D * ν δ) ^ (2 * boundExponent B) : ℕ) : ℝ) := by
+        calc (ValuationSubringRelativeInequality i0 : ℝ) ≤ (2 * (A : ℝ) * ((D * d : ℕ) : ℝ)) ^ boundExponent B := ofFunInProof_15 i0
+          _ ≤ ((((4 * A * D * ν δ : ℕ) : ℝ)) ^ 2) ^ boundExponent B := pow_le_pow_left₀ (by linarith) h1 _
+          _ = (((4 * A * D * ν δ) ^ (2 * boundExponent B) : ℕ) : ℝ) := by rw [← pow_mul]; push_cast; ring
       exact_mod_cast h2
     · by_cases hi : i0 ∈ subgroupEquiv_3
       · exact ofFunInProof_17 i0 hi
@@ -263,13 +263,13 @@ theorem subgroupHrank (memRestrictScalars : ModularRelationBounds.AlgebraicIndep
         (∀ z ∈ subringMvPolynomial, ∃ g : Fin n → Matrix (Fin 2) (Fin 2) ℝ,
           (∀ (i : Fin n) (r s : Fin 2), (∃ m : ℤ, g i r s = m) ∧ |g i r s| ≤ T') ∧
             UnlikelyIntersections.SubgroupDetCondition (mvPolynomialInProof_169 subgroupInProof_8) a subgroupEquiv_3 g z) →
-        (ν δ : ℝ) * T' ^ ((1 : ℝ) / ((4 * zilberPinkHeightsIdentity B : ℕ) : ℝ)) < (subringMvPolynomial.card : ℝ) →
+        (ν δ : ℝ) * T' ^ ((1 : ℝ) / ((4 * boundExponent B : ℕ) : ℝ)) < (subringMvPolynomial.card : ℝ) →
           ∃ p ∈ subringMvPolynomial, PolynomialSubgroupCondition (mvPolynomialInProof_169 subgroupInProof_8) a subgroupEquiv_3 p :=
       fun T' hT' subringMvPolynomial hAddIdentity_10 hlt => hH.finrankEqSubmodule n le_rfl δ (mvPolynomialInProof_169 subgroupInProof_8) a subgroupEquiv_3 T' subringMvPolynomial hTotalDegreeEqBy_16 hT' hAddIdentity_10 hlt
-    have hX : (1 : ℝ) ≤ (2 * (A : ℝ) * ((D * d : ℕ) : ℝ)) ^ zilberPinkHeightsIdentity B := one_le_pow₀ hM1
-    have hineq : (ν δ : ℝ) * (10 * ((2 * (A : ℝ) * ((D * d : ℕ) : ℝ)) ^ zilberPinkHeightsIdentity B) ^ 2) ^
-        ((1 : ℝ) / ((4 * zilberPinkHeightsIdentity B : ℕ) : ℝ)) < (d : ℝ) := by
-      have := powLtD (A : ℝ) (D : ℝ) (ν δ : ℝ) (d : ℝ) (zilberPinkHeightsIdentity B) hk1Impl hA1 hD1' (Nat.cast_nonneg _) finsuppSingle_53
+    have hX : (1 : ℝ) ≤ (2 * (A : ℝ) * ((D * d : ℕ) : ℝ)) ^ boundExponent B := one_le_pow₀ hM1
+    have hineq : (ν δ : ℝ) * (10 * ((2 * (A : ℝ) * ((D * d : ℕ) : ℝ)) ^ boundExponent B) ^ 2) ^
+        ((1 : ℝ) / ((4 * boundExponent B : ℕ) : ℝ)) < (d : ℝ) := by
+      have := powLtD (A : ℝ) (D : ℝ) (ν δ : ℝ) (d : ℝ) (boundExponent B) hk1Impl hA1 hD1' (Nat.cast_nonneg _) finsuppSingle_53
       rw [Nat.cast_mul]; exact this
     obtain ⟨σ, p, hpim, hacc, hjpImpl⟩ := mvPolynomialIdentity_527 K subgroupInProof_8 T subgroupEquiv_3 a _ _ hPW x hfd hsh
       (fun F hF => (hMvPolynomialEqZero F hF).2) ValuationSubringRelativeInequality _ hX ofFunInProof_16 ofFunInProof_17 ofFunInProof_15 hineq

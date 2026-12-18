@@ -93,11 +93,11 @@ theorem idealInclusionIdentity_4 (t : Matrix κ ι R) (S : ∀ i, (M i).Sub ι) 
   rw [idealInclusion, idealInclusion, SubmoduleSystem.subTheoreGt, U.hom.app_map]
 theorem idealInclusionIdentity_6 (t : Matrix κ ι R) (S : ∀ i, (M i).Sub κ) :
     U.idealInclusion (fun i => (S i).comap t) = (U.idealInclusion S).comap t := by
-  rw [idealInclusion, idealInclusion, SubmoduleSystem.comapSubmoduleIdentity_9, U.hom.app_comap]
+  rw [idealInclusion, idealInclusion, SubmoduleSystem.comapIdentity_9, U.hom.app_comap]
 theorem idealInclusionIdentity_12 (S : ∀ i, (M i).Sub ι) (T : ∀ i, (M i).Sub κ) :
     U.idealInclusion (fun i => (S i).directSum (T i)) = (U.idealInclusion S).directSum (U.idealInclusion T) := by
   rw [idealInclusion, idealInclusion, idealInclusion, ← SubmoduleSystem.Hom.appIdentity_9]
-  exact congrArg _ (SubmoduleSystem.Sub.ext fun x => by simp only [SubmoduleSystem.iffSubmoduleMemIInf_2, SubmoduleSystem.Sub.directSumSubmodulesIffInl, forall_and])
+  exact congrArg _ (SubmoduleSystem.Sub.ext fun x => by simp only [SubmoduleSystem.iffSubmoduleMemIInf_2, SubmoduleSystem.Sub.directSumIffInl, forall_and])
 theorem idealInclusionIdentity_9 (S : ∀ i, (M i).Sub Unit) : U.idealInclusion (fun i => (S i).pow ι) = (U.idealInclusion S).pow ι := by
   rw [idealInclusion, idealInclusion, UltrafilterLeNhdsLimTheory.subForallCongrGt, SubmoduleSystem.Hom.appIdentity_11]
 include U in

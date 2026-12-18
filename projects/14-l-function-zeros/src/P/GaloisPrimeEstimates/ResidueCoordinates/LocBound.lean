@@ -11,7 +11,7 @@ public import P.GaloisPrimeEstimates.ResidueCoordinates.ExpIdentityLePow
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field MulAddModSelfRightAddMulModSelfTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -140,4 +140,4 @@ theorem locBound (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS) {π : 
   have e : (Fintype.card w.D : ℝ) * (1 / ST.h) = Fintype.card w.D / ST.h := by ring
   exact le_trans hb e.le
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -86,7 +86,7 @@ theorem uniformPointsCardCondition (uniformPoints_23 : UniformPoints.W.RangeInse
   generalize c₁ * (W s₂ + 1) = c₃ at d3 c3Impl e4
   obtain ⟨u₃, v₃⟩ := existsAnalyticAtMulPos v d3 c3Impl (Nat.le.intro e4)
   obtain ⟨u₄, hExistsCongr⟩ := existsAnalyticAtMulPos (s' := s₄) v d3 c3Impl (by omega)
-  refine (Nat.le_mul_of_pos_right l c3Impl).trans (le_trans (hB s₄ ℂ K isHomogeneousIdentity.fg _ _ D isHomogeneousIdentity inferInstance rowCoordinates ⟨⟨0, n0⟩⟩ M (by omega) x _ u₄ (memFieldRange_4 oneMemPow) (evalEqSuccAbove (hUniformPoints.trans memFieldRange_4)) tm
+  refine (Nat.le_mul_of_pos_right l c3Impl).trans (le_trans (hB s₄ ℂ K isHomogeneousIdentity.fg _ _ D isHomogeneousIdentity inferInstance uncountable_complex ⟨⟨0, n0⟩⟩ M (by omega) x _ u₄ (memFieldRange_4 oneMemPow) (evalEqSuccAbove (hUniformPoints.trans memFieldRange_4)) tm
     (PowLePowRightPowLePowLeftTheory.rel (hR s₃ ℂ K isHomogeneousIdentity.fg _ _ D isHomogeneousIdentity _ x (evalEqSuccAbove (hUniformPoints.trans memFieldRange_4)) (by omega) _ _ v₃) (by omega) subset_rfl le_rfl) hExistsCongr fun m m0 => ?_) fin)
   obtain ⟨g, g0Impl, hg⟩ := normedFieldEqNorm trivial m m0
   exact ⟨g, g0Impl, fun O o => (hg O o).mono ((pow_le_pow_left' (logHeightBound_2 (hUniformPoints.trans memFieldRange_4)) _).trans (pow_le_pow_right' (oneBound_2 x O) (by omega)))⟩

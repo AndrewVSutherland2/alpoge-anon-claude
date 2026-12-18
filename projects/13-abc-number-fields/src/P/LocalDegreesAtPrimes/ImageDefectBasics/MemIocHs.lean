@@ -217,8 +217,8 @@ theorem idealEqRingHom (C : A.MvPolynomialPolynomialConstBallData k R H N z) {s 
     C.E.sections (j + 1) ⊓ SubmoduleSystem.Sub.comap (mvPolynomialFractionRing (BinaryForms.monomialRow (s, (Q : A.idealMvPowerSeries)) (j + 1))) (⊥ : A.M.Sub Unit) =
       (C.E.sections j).map (mvPolynomialFractionRing (BinaryForms.linearMulMatrix (Q : A.idealMvPowerSeries) (-s) j)) := by
   have hp := existsMvPolynomialAeval C hs hQ
-  rw [supportMonomialIdentity_22, supportMonomialIdentity_15, BinaryForms.submoduleSystemSub_2 hp.1, ← C.E.comapSubmoduleIdentity_5 (extIffLinearCombination C hp) j,
-      SubmoduleSystem.Sub.comapSubmoduleEqSub,
+  rw [supportMonomialIdentity_22, supportMonomialIdentity_15, BinaryForms.submoduleSystemSub_2 hp.1, ← C.E.comapIdentity_5 (extIffLinearCombination C hp) j,
+      SubmoduleSystem.Sub.comapEqSub,
     inf_comm]
 
 theorem supportMonomialEqStep (C : A.MvPolynomialPolynomialConstBallData k R H N z) {s : A.idealMvPowerSeries} {Q : ℕ} (hs : ∀ v, s ≠ N v * Q) (hQ : 0 < Q)

@@ -1,6 +1,6 @@
 import P.ExplicitAbelianVarieties.Polarizations.NumberFieldExpCondition3Mono
 import P.ExplicitAbelianVarieties.ThetaHeightBounds.AlgebraicNumbersDistIdentityTable
-import P.ExplicitAbelianVarieties.Polarizations.IsForm
+import P.ExplicitAbelianVarieties.Polarizations.IsNormalizedPeriodMatrix
 import P.ExplicitAbelianVarieties.GoodReduction.LocalRing
 import P.ExplicitAbelianVarieties.Polarizations.ExistsIsUnitDet
 import P.ExplicitAbelianVarieties.Polarizations.AdjointEmbed

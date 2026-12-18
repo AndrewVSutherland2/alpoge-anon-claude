@@ -21,7 +21,7 @@ private theorem DependentEqnMvPolynomialDependent.dependentEqn_6 {ι : Type} [De
     {V : DependentEqnMvPolynomialDependent ι} (hV : V.DependentCondition) (D : MvPolynomial ι ℤ) :
     (V.dependentEqn_2 D).DependentCondition := by
   obtain ⟨d⟩ := hV
-  exact ⟨⟨d.towerImpl, d.zMembership_3, d.degree, d.degree_pos, d.leading, d.remainder, d.hEqnEqLeading,
+  exact ⟨⟨d.primitive, d.zMembership_3, d.degree, d.degree_pos, d.leading, d.remainder, d.hEqnEqLeading,
     d.hRemainderLtDegree, d.hVarsEqTower, d.hVNotMemDependent, d.denominator, d.hVNotMemDependent_2,
     d.aevalDistinct_3, d.dependentTower, d.hTowerDistinct, d.discriminant, d.hVNotMemDependent_3,
     d.gcdAInProof, d.gcdBGcdA, d.normIdentity_2, d.hLeadingDivisibility.mul_right D,

@@ -80,7 +80,7 @@ theorem mulIdentity_1169 {M : ℕ} (j : Fin M) :
 
 end InvLeOneCoeInvTheory
 
-theorem distLeMatrix_17 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem distLeMatrix_17 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
       ∀ n : E.S.X, E.S.integralIdentity n = 0 → dist n L2Point.o ≤ E.A * E.Z ^ κ →
         ∑ j, E.S.b (F.matrixInProof_23 j) n ≤ E.S.b F.C n + E.g.β * (E.Z ^ k)⁻¹ := by
   intro κ k
@@ -131,7 +131,7 @@ theorem distLeMatrix_17 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditio
     exact mul_le_mul_of_nonneg_left (InvLeOneCoeInvTheory.powBoundInProof_108 hZ1 hM k) hβ
   linarith
 
-theorem distBound_185 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem distBound_185 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
       ∀ j : Fin F.M, dist (F.matrixInProof_23 j) F.subgroupEquiv_3 ^ 2 ≤ F.distBound_89 + (E.Z ^ k)⁻¹ := by
   intro κ k
   obtain ⟨c₁, h₁⟩ := powLeDistBound hH κ (k + 2)
@@ -159,7 +159,7 @@ theorem distBound_185 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition 
   rw [hdivImpl] at hn
   nlinarith
 
-theorem subgroupEquivBound_2 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
+theorem subgroupEquivBound_2 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
       radius F.subgroupEquiv_3 ^ 2 ≤ F.distBound_5 ^ 2 / F.M + (E.Z ^ k)⁻¹ := by
   intro κ k
   obtain ⟨c₁, h₁⟩ := powLeDistBound hH κ k

@@ -105,12 +105,12 @@ theorem aevalIdentity_696 {R S : Type} [CommRing R] [CommRing S] [Algebra R S] (
 open PureShimura.E.IsRegularIsAdicCompleteCondition NormedSpace in
 theorem mulEqAdd_94 {l : ℕ} [Fact l.Prime] {L : LieLattice n} {a : MatrixMvPolynomialCondition n ℚ_[l]} (P : FlipCondition n ℚ_[l])
     (h : ∀ x, ad L ℚ_[l] a *ᵥ ad L ℚ_[l] a *ᵥ x = 0 → ad L ℚ_[l] a *ᵥ x = 0)
-    (colIdentityMemValuationSubring : ∀ z, ad L ℚ_[l] a *ᵥ P *ᵥ z = 0) (BinaryPolynomialImpl : ∀ z, ad L ℚ_[l] a *ᵥ z = 0 → P *ᵥ z = z) :
+    (colIdentityMemValuationSubring : ∀ z, ad L ℚ_[l] a *ᵥ P *ᵥ z = 0) (argumentInProof_136 : ∀ z, ad L ℚ_[l] a *ᵥ z = 0 → P *ᵥ z = z) :
     ∀ᶠ t in 𝓝 a, ∃ (v v' : FlipCondition n ℚ_[l]) (w : MatrixMvPolynomialCondition n ℚ_[l]), MvPolynomialIsHomogeneousCondition L v ∧ v * v' = 1 ∧ t = v *ᵥ (a + P *ᵥ w) := by
   have inj : ∀ z, (P - ad L ℚ_[l] a) *ᵥ z = 0 → z = 0 := fun z hz => by
     rw [sub_mulVec, sub_eq_zero] at hz
     have k := h z (hz ▸ colIdentityMemValuationSubring z)
-    rw [← BinaryPolynomialImpl z k, hz, k]
+    rw [← argumentInProof_136 z k, hz, k]
   obtain ⟨c1, f, f1, f2⟩ := continuousAtEqHasStrictFDerivAt (matrixInProof_14 L ℚ_[l]) P a
   have sj : f.toLinearMap.range = ⊤ := LinearMap.range_eq_top.2 (LinearMap.injective_iff_surjective.1
     ((injective_iff_map_eq_zero _).2 fun z hz => inj z (by
@@ -127,11 +127,11 @@ theorem mulEqAdd_94 {l : ℕ} [Fact l.Prime] {L : LieLattice n} {a : MatrixMvPol
 
 theorem charpolyEqZero_5 {l : ℕ} [Fact l.Prime] {L : LieLattice n} (A : FlipCondition n ℚ_[l]) (a0 : MatrixMvPolynomialCondition n ℚ_[l]) (hA : A = ad L ℚ_[l] a0)
     (P : FlipCondition n ℚ_[l]) (ssImpl : ∀ x, A *ᵥ A *ᵥ x = 0 → A *ᵥ x = 0) (colIdentityMemValuationSubring : ∀ z, A *ᵥ P *ᵥ z = 0)
-    (BinaryPolynomialImpl : ∀ z, A *ᵥ z = 0 → P *ᵥ z = z) (m : ℕ) (tA : m ≤ A.charpoly.natTrailingDegree)
+    (argumentInProof_136 : ∀ z, A *ᵥ z = 0 → P *ᵥ z = z) (m : ℕ) (tA : m ≤ A.charpoly.natTrailingDegree)
     (hker2 : ∀ w b, A *ᵥ b = 0 → ad L ℚ_[l] (a0 + P *ᵥ w) *ᵥ b = 0) :
     ∀ᶠ t in 𝓝 a0, ∀ k < m, (ad L ℚ_[l] t).charpoly.coeff k = 0 := by
   subst hA
-  filter_upwards [mulEqAdd_94 P ssImpl colIdentityMemValuationSubring BinaryPolynomialImpl] with t ⟨v, v', w, hvImpl, e, ht⟩ k hk
+  filter_upwards [mulEqAdd_94 P ssImpl colIdentityMemValuationSubring argumentInProof_136] with t ⟨v, v', w, hvImpl, e, ht⟩ k hk
   have polynomialEqMvPolynomial : (ad L ℚ_[l] t).charpoly = (ad L ℚ_[l] (a0 + P *ᵥ w)).charpoly := by
     rw [ht, hvImpl.singleIdentity_3 e]
     have := Matrix.charpoly_units_conj (⟨v, v', e, mul_eq_one_comm.1 e⟩ : (FlipCondition n ℚ_[l])ˣ) (ad L ℚ_[l] (a0 + P *ᵥ w))
@@ -168,7 +168,7 @@ theorem finrankEqZero_3 {D : Dt} {𝔱 : CoeffConstantZeroCondition D.n} {B : �
   obtain ⟨g, hfg, g0Impl⟩ := fEqCoeff_8 f d T.mNePolynomial.2.2.1 T.valuationBound_5.1 T.valuationBound_5.2.2
   obtain ⟨A, hA⟩ : ∃ A, A = ad D.L ℚ_[2] (fun i => (a i : ℚ_[2])) := ⟨_, rfl⟩
   obtain ⟨subringInProof_12, hExpEqMulPos_2⟩ : ∃ subringInProof_12, subringInProof_12 = ad D.L ℚ (zeroLocusGt a) := ⟨_, rfl⟩
-  obtain ⟨ssImpl, colIdentityMemValuationSubring, BinaryPolynomialImpl⟩ := coeffIdentity_308 A f g hfg g0Impl (hA ▸ aevalEqZero_96 T ℚ_[2])
+  obtain ⟨ssImpl, colIdentityMemValuationSubring, argumentInProof_136⟩ := coeffIdentity_308 A f g hfg g0Impl (hA ▸ aevalEqZero_96 T ℚ_[2])
   obtain ⟨-, hCoeffIdentitySubring, -⟩ := coeffIdentity_308 subringInProof_12 f g hfg g0Impl (hExpEqMulPos_2 ▸ aevalEqZero_96 T ℚ)
   have aevalInProof_86 : A = subringInProof_12.map (algebraMap ℚ ℚ_[2]) := by rw [hA, hExpEqMulPos_2, matrixSumApplyGt_3]; simp [zeroLocusGt]
   have tA : finrank ℚ 𝔱 ≤ A.charpoly.natTrailingDegree := by
@@ -214,7 +214,7 @@ theorem finrankEqZero_3 {D : Dt} {𝔱 : CoeffConstantZeroCondition D.n} {B : �
       have := logHeightLeNum _ hj b hb
       exact this
     exact hr ⟨w, rfl⟩
-  exact charpolyEqZero_5 A _ hA _ ssImpl colIdentityMemValuationSubring BinaryPolynomialImpl _ tA hker2
+  exact charpolyEqZero_5 A _ hA _ ssImpl colIdentityMemValuationSubring argumentInProof_136 _ tA hker2
 
 theorem finrankBound_140 {D : Dt} {𝔱 divisorsInProof_3 : CoeffConstantZeroCondition D.n} {B B' : ℕ} {a a' : MatrixMvPolynomialCondition D.n ℤ} {f f' : ℤ[X]} {d d' : ℕ}
     (T : EvalPderivCondition D 𝔱 B a f d) (T' : EvalPderivCondition D divisorsInProof_3 B' a' f' d') : finrank ℚ 𝔱 ≤ finrank ℚ divisorsInProof_3 := by

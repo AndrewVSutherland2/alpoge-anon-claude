@@ -128,7 +128,7 @@ def SmoothAdjoinCondition : Prop := CharZeroLieRingCondition fun p _ _ H _ Λ _ 
 def IsUnitSubringCondition : Prop := ValuationSubringLiftCondition_2 fun p _ _ _ H μ R _ _ _ σ a U => (∀ x : R →+* U.S, (∀ i, x (a.t i) = U.t i) → IsUnit (coeffEqSum H μ (a.G.map x)) →
     ∃ I : subringInProof_21 p H μ σ 0 a U, I.x = x) ∧ ∀ k (I : subringInProof_21 p H μ σ k a U), (∀ V π, MvPolynomialIsHomogeneousCondition U V π → ∃ I', I.SubalgebraAbsoluteValueCondition I' π) ∧
   ∀ (A : Type) [CommRing A] φ (z : U.S →+* A) G, IsRegularIsAdicCompleteCondition p A → Lift p φ → repEqZero p H a φ (z.comp I.x) G → (AddSubgroupMonoEqZeroOfNegEqZeroOf H μ G ↔ z.comp I.c.φ = φ.comp z)
-def GeneralPositionLangCondition : Prop := CharZeroLieRingCondition fun p n _ H μ _ _ => ∀ (A : Type) [CommRing A] (φ : A →+* A) (u : FlipCondition n A) (k : ℕ), IsRegularIsAdicCompleteCondition p A → Lift p φ →
+def EtaleSolvableFrobeniusTwist : Prop := CharZeroLieRingCondition fun p n _ H μ _ _ => ∀ (A : Type) [CommRing A] (φ : A →+* A) (u : FlipCondition n A) (k : ℕ), IsRegularIsAdicCompleteCondition p A → Lift p φ →
   DerivationSubmoduleDiagonalCondition H (ChevalleyGroups.evalGt ⊤ μ) u → SubalgebraSubringCondition H u → ∃ (B : Type) (_ : CommRing B) (i : A →+* B) (ψ : B →+* B) (h : FlipCondition n B), IsRegularIsAdicCompleteCondition p B ∧ EtaleIdealCondition p i ∧
     i.Finite ∧ (∀ P : Ideal A, P.IsPrime → (p : A) ∈ P → ∃ Q : Ideal B, Q.IsPrime ∧ Q.comap i = P) ∧ Lift p ψ ∧
     ψ.comp i = i.comp φ ∧ DerivationSubmoduleDiagonalCondition H (ChevalleyGroups.evalGt ⊤ μ) h ∧ affineHeightIdeal p k (h.map ψ * u.map i) h ∧ ∀ (T : Type) [CommRing T] χ (y : A →+* T) ε,

@@ -24,7 +24,7 @@ theorem small (K : Type) [Field K] [NumberField K] : ∃ b : Module.Basis (Fin (
     exact Nat.le_self_pow two_ne_zero _
   generalize (discr K).natAbs * 2 ^ finrank ℚ K = B at mk ⊢
   obtain ⟨a, a1, a2⟩ : ∃ a : 𝓞 K, ℚ⟮(a : K)⟯ = ⊤ ∧ ∀ w : InfinitePlace K, w a ≤ B + 2 := by
-    have constantZeroImpl : (0 : ℝ) ≤ B := B.cast_nonneg
+    have argumentInProof_141 : (0 : ℝ) ≤ B := B.cast_nonneg
     rcases (Classical.arbitrary (InfinitePlace K)).isReal_or_isComplex with h | h
     · refine (exists_primitive_element_lt_of_isReal K h (mk.trans_le (le_mul_of_one_le_left'
         (ENNReal.one_le_coe_iff.2 (one_le_convexBodyLTFactor K))))).imp fun a c => ⟨c.1, fun w => (c.2 w).le.trans ?_⟩

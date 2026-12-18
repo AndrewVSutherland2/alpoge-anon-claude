@@ -17,7 +17,7 @@ scoped notation:max "𝐐[" D ", " y "]" => N.A.matrixInProof_56 (N.endInProof.m
 variable {n : ℕ} {D : Dt} {x y u v h : MatrixMvPolynomialCondition D.n ℝ} {g : FlipCondition D.n ℝ} {P : memPts D.n} {T : ℝ}
 
 theorem matrixIdentity_37 (y v : MatrixMvPolynomialCondition D.n ℝ) : instValuationSubringMax D y v = 𝐐[D, y] v v := (idealIdentity_4 y v v).symm
-theorem denProdPos (D : Dt) : DifferentiableAtMatrixCondition D := N.endInProof.zilberPinkConjectureEqToL specInProof_9 connectedComponentInSubsetMatrix logSym N.AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity
+theorem denProdPos (D : Dt) : DifferentiableAtMatrixCondition D := N.endInProof.hermitianDomain_axioms specInProof_9 connectedComponentInSubsetMatrix logSym N.AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity
   (N.HasStrictFDerivAtExpZeroMapExpTheory.valuationLtOne_13 continuousContinuous comapIdentityConnectedComponentIn (N.MatchScalarsInterMemTheory.fixedFieldMemIcc continuousContinuous comapIdentityConnectedComponentIn) N.AddMonoidHomLeftExpContinuousTheory.isNilpotentIdentity)
 theorem addBound_2 (h : y ∈ D.X) : AddSubgroupIsOpenDifferentiableOn (mvPolynomialIff D) (matrixGtEval D y) := detNeSingle (yMemPts h)
 

@@ -98,10 +98,10 @@ theorem subEqApp (L : SubBoundedLatticeHomData W.M W.mass) (g : mixedRenamingGro
 variable [W.IsDense] {Γ Δ : Type} {E : MixedSampleSpace → Γ} {Z : MixedSampleSpace → Δ}
 
 omit [Infinite K] in
-theorem distLePow_45 {arithmeticRoth : ℕ → MixedSampleSpace → Γ} {g : ℕ → mixedRenamingGroup} (h : SubmoduleKeepLocDisjointUnionRight Z arithmeticRoth g) (hi : Indep (arithmeticRoth 0) Z)
-    {x z : W.M.F} (hN : IsPolarToInvariants x) (hx : IsFixedByStabilizer (arithmeticRoth 0) x) (hz : IsFixedByStabilizer Z z) {N : ℕ} (hN₀ : 0 < N) :
+theorem distLePow_45 {argumentInProof_131 : ℕ → MixedSampleSpace → Γ} {g : ℕ → mixedRenamingGroup} (h : SubmoduleKeepLocDisjointUnionRight Z argumentInProof_131 g) (hi : Indep (argumentInProof_131 0) Z)
+    {x z : W.M.F} (hN : IsPolarToInvariants x) (hx : IsFixedByStabilizer (argumentInProof_131 0) x) (hz : IsFixedByStabilizer Z z) {N : ℕ} (hN₀ : 0 < N) :
     dist (spanToList (fun l => g l • (x ⊞₂ z)) N) z ^ 2 ≤ radius (x ⊞₂ z) ^ 2 / N := by
-  have fix : IsFixedByStabilizer (pairVariables Z (arithmeticRoth 0)) (x ⊞₂ z) := submoduleMatrixGt (hx.mono fun _ _ e => congrArg Prod.snd e)
+  have fix : IsFixedByStabilizer (pairVariables Z (argumentInProof_131 0)) (x ⊞₂ z) := submoduleMatrixGt (hx.mono fun _ _ e => congrArg Prod.snd e)
       (hz.mono fun _ _ e => congrArg Prod.fst e)
   have isOpenMemTarget := (distLeTendsto h fix).1 N hN₀
   rwa [projectionToBaseCongrMatrixEq hi (fun _ _ e => e) hN hx hz, vIdentity_5 hz] at isOpenMemTarget
@@ -114,7 +114,7 @@ theorem finitePlaceEqFinrank [Fintype Γ] (L : SubBoundedLatticeHomData W.M W.ma
     {N : ℕ} (hN : 0 < N) (hInfinitePlaceNonneg : 0 ≤ κ) (hκ : (A + τ) ^ 2 / N ≤ κ ^ 2) (hε₀ : 0 ≤ ε)
     (hε : 4 * π * N ^ 2 * R * (L.stepSub_2 ξ).toReal ≤ ε ^ 2) : ∃ ζ, L.stepSub_2 ζ ≠ ∞ ∧
       L.subalgebraEnd_2 ν ϑ z ζ ≤ L.subalgebraEnd_2 ν ϑ (fun i => pointSubmodule i ⊞₂ z i) ξ + A * (τ + κ + ε) + (τ + κ + ε) ^ 2 / 2 := by
-  obtain ⟨arithmeticRoth, g, rfl, hArithmeticRothAddGt⟩ := addGt_11 hE hi
+  obtain ⟨argumentInProof_131, g, rfl, hArithmeticRothAddGt⟩ := addGt_11 hE hi
   choose Ψ ev dg range _ using fun l => subEqApp L (g l)
   have hτ : 0 ≤ τ := dist_nonneg.trans (hx (Classical.arbitrary ι)).2.2
   obtain ⟨fin, deg, fib⟩ := stepSubDistinct_2 (u := fun l => Ψ l ξ) hν hπ hR (fun l => ⟨range l ξ R hξ,

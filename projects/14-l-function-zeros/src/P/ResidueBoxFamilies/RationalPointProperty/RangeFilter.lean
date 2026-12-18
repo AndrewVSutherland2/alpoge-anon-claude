@@ -20,7 +20,7 @@ def rangeFilter_19 (η : ℝ) (i₀ hMap : ℕ) : Finset ℕ :=
 
 theorem ofApplyEqFull {h η : ℝ} (hh : 0 < h) (hη : 0 < η) (existsCongr : η ≤ 1 / 50) {m : ℕ} (hm : 1 ≤ m) (i₀ hMap : ℕ)
     (hLogIdentity_7 : hMap = ⌈Real.log 2 / η⌉₊) (i : ℕ) :
-    (matrixInProof_128 η m i).of_applyInProof h η = FullImpl.filterIndicator (expMulPos h η hh hη existsCongr i₀ hMap) (rangeFilter_19 η i₀ hMap) m i := by
+    (matrixInProof_128 η m i).of_applyInProof h η = CoreApproximation.filterIndicator (expMulPos h η hh hη existsCongr i₀ hMap) (rangeFilter_19 η i₀ hMap) m i := by
   rw [filterIndicatorEqMatrix hh hη existsCongr i₀ hMap]
   congr 1
   funext j k

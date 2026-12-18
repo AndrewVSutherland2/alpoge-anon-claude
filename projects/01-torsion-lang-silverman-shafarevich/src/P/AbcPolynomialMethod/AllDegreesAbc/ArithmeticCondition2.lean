@@ -10,14 +10,14 @@ section
 variable {ι κ φ : Type} {s : ℕ} (p : ℕ) [Fact p.Prime] (K : Type) [CommRing K]
 
 def inlInr_3 (n k : ℕ) (τ : ι → ℝ) : ArithmeticCarrier ι φ s → ℝ
-  | Sum.inl l => zilberPinkHeightsIdentity n k τ l
+  | Sum.inl l => varWeight n k τ l
   | Sum.inr (Sum.inl _) => 1
   | Sum.inr (Sum.inr _) => 0
 
 def tendstoAtTop (n : ℕ) (hn : 0 < n) : elimInr (fun _ : ArithmeticCarrier ι φ s => n) := ⟨(aevalIff_5, 0), hn⟩
 
 def inlInr_14 (n k : ℕ) (τ : ι → ℝ) : ArithmeticCarrier ι φ s → ℕ
-  | Sum.inl l => zilberPinkHeightsIdentity n k τ l
+  | Sum.inl l => varWeight n k τ l
   | Sum.inr (Sum.inl _) => 1
   | Sum.inr (Sum.inr _) => 0
 
@@ -37,7 +37,7 @@ def wittVector_5 (n kkImpl : ℕ) : WittVector p (idealMvPowerSeries K (fun _ : 
   ∑ i ∈ Finset.range n, (((-1 : ℤ) ^ i * ((kkImpl + i - 1).choose i : ℤ) : ℤ) : WittVector p _) * wittVector_26 (ι := ι) (φ := φ) (s := s) p K n ^ i
 
 def aevalIdentityInl_3 (n k : ℕ) (τ : ι → ℝ) : idealMvPowerSeries K (fun _ : ι => n) →ₐ[K] idealMvPowerSeries K (fun _ : ArithmeticCarrier ι φ s => n) :=
-  ev K (fun _ : ι => n) (fun l => aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl l) * wittVector_5 p K n (zilberPinkHeightsIdentity n k τ l))
+  ev K (fun _ : ι => n) (fun l => aevalIdentity p (fun _ : ArithmeticCarrier ι φ s => n) K (Sum.inl l) * wittVector_5 p K n (varWeight n k τ l))
 
 def arithmeticInProof_15 (n k : ℕ) (γ : ℕ → ℝ) (j : ℕ) : ℕ := ⌈(mvPolynomialSupport n k : ℝ) * γ j⌉₊ + n * k
 

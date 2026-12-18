@@ -6,7 +6,7 @@ noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds
 open Matrix Complex SiegelModularVarieties OptimalSubvarieties Filter Topology
 open MvPolynomial (aeval)
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower)
+open SiegelOptimalBounds (IsLarge E iteratedTower)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht logDiscr_2 submoduleInProof_3 PrimrecConstCondition tendstoGtAtTop_2 derivLogDeriv hasDerivAtGtEval)
 open OptimalSubvarieties.ThetaGaloisOrbits.AffineHeightSubfieldCondition
 open MixedSiegelBounds.H (MatrixPosDefCondition_4 comapIdentity)
@@ -16,7 +16,7 @@ def MetricBallCondition {γ ν : Type} [Fintype ν] (Y : ℕ) (κ : γ → ℂ) 
 def fderivEqZero {ι σ F : Type} [Field F] (y : ι → F) (I : σ → ι) (P : ι → MvPolynomial (Option σ) ℤ) (s : σ) (j : ι) : F :=
   -aeval (y ∘ elimIdentity_3 I j) (MvPolynomial.pderiv (some s) (P j)) / aeval (y ∘ elimIdentity_3 I j) (MvPolynomial.pderiv none (P j))
 def SubfieldSubringCondition : Prop := ∀ (ι σ F : Type) [Fintype ι] [Fintype σ] [Field F] [CharZero F] (Y Z : ℕ) (z : ι → F) (I : σ → ι) P,
-  HasDerivAtCondition Y Z z I P → ContainsSpecialLinearImpl Y → Fintype.card ι ≤ Y → iteratedTower 20 Y ≤ Z → ∃ q : Set (MvPolynomial ι ℤ), (∀ f ∈ q, aeval z f = 0) ∧
+  HasDerivAtCondition Y Z z I P → IsLarge Y → Fintype.card ι ≤ Y → iteratedTower 20 Y ≤ Z → ∃ q : Set (MvPolynomial ι ℤ), (∀ f ∈ q, aeval z f = 0) ∧
     (∀ f, subringInProof_5 Y f → aeval z f = 0 → f ∈ q) ∧ (∀ 𝒟, (∀ j, natDegreeBound MvPolynomial.X 𝒟 (MvPolynomial.rename (elimIdentity_3 I j) (P j)) ∈ q) →
       ∀ f ∈ q, natDegreeBound MvPolynomial.X 𝒟 f ∈ q) ∧ ∀ s, ∀ f ∈ q, ∃ f' ∈ q, ∀ (K : Type) [Field K] (y : ι → K),
       (∀ j, aeval (y ∘ elimIdentity_3 I j) (MvPolynomial.pderiv none (P j)) ≠ 0) →
@@ -69,7 +69,7 @@ def Tn (v : D.expSymElim → k) (Δ : Pt (g + r)) : Prop := Δ.IsSymm ∧ rankLe
   ∀ χ, (D.rangeIdentity_3 v (c, χ) : ℂ) = ∑ o, D.e χ o * pImpl M D.T Δ (c.1 o) o 0 0
 def SubmoduleUnivCondition (v : AbsoluteValue k ℝ) (c : expSym M D.T) : Prop := ∀ p, v (D.x (c, .inl p)) ≤ 1
 structure SubringLamCondition (N : ℕ) : Prop where
-  factorialBound : ContainsSpecialLinearImpl N
+  factorialBound : IsLarge N
   card : 2 * Fintype.card D.expSymElim + Fintype.card (α ⊕ CanonicalHeightsSubMembership g r M X) ≤ N
   mem : D.T ∈ detEqUniv g r
   ζ : (D.ζ : ℂ) = ThetaGaloisOrbits.mvPolynomialInProof_7 M

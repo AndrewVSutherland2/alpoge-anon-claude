@@ -8,7 +8,7 @@ public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.AddMonoidA
 
 noncomputable section
 open scoped NNReal BigOperators NumberField
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework RadialMetricAction ArithmeticProofFramework.ResidueGeometry ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -74,4 +74,4 @@ theorem spanUnivLeCard_2 (ST : LabNeZeroOfApplyScData w sc g lab S hi q J p s cS
         gcongr; exact ArithmeticProofFramework.ResidueGeometry.TranscendentalAevalCondition.spanLeCard _ _
     _ ≤ 10 * s₀ * √(Fintype.card σ * z) := by linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -61,7 +61,7 @@ theorem small (n : ℕ) : ∃ c : ℕ, ∀ (p m B Q : ℕ) (δ : FlipCondition n
     ∃ F Δ : ℕ, 0 < F ∧ F.Coprime Q ∧ F ≤ (Q * B * m) ^ c ∧ 0 < Δ ∧ Δ ≤ (Q * B * m) ^ c ∧
       ∀ q : primesSubringMonomial p, ¬ q.1.1 ∣ F → ∀ o ∈ submonoidInProof_24 δ, PosLinMonLinData q 1 ((Δ : expAevalIdentity p) • matrixInProof_10 p o) := by
   obtain ⟨c, evalEqZero_3⟩ := PureShimura.hMap_11.evalEqZero_3 rangeIdentity_2 n
-  refine ⟨((2 * c + 3) * c * 2 + 1) * (n * n + 1), fun p m B Q δ s c3Impl m0 constantZeroImpl valuationSubringInProof_4 h cn => ?_⟩
+  refine ⟨((2 * c + 3) * c * 2 + 1) * (n * n + 1), fun p m B Q δ s c3Impl m0 argumentInProof_141 valuationSubringInProof_4 h cn => ?_⟩
   obtain ⟨V, _, _, l, l1, l2Impl⟩ := detNePow c3Impl
   have matrixInProof_11 : (SubmoduleMatrixCondition δ).card ≤ n := (Set.ncard_eq_toFinset_card _ _).symm.trans_le ((ncard_rootSet_le _ _).trans
     ((natDegree_le_of_dvd δ.minpoly_dvd_charpoly δ.charpoly_monic.ne_zero).trans_eq (δ.charpoly_natDegree_eq_dim.trans (Fintype.card_fin n))))
@@ -84,7 +84,7 @@ theorem small (n : ℕ) : ∃ c : ℕ, ∀ (p m B Q : ℕ) (δ : FlipCondition n
         (d j).trans' (Set.encard_le_encard fun _ ⟨_, b, b', a, e⟩ => ⟨b', b, a.symm, by rw [mul_comm, e, mul_comm]⟩)⟩
     rw [Finset.card_range] at this
     omega
-  have logLeSubmodule : 2 ≤ Q * B * m := valuationSubringInProof_4.trans ((Nat.le_mul_of_pos_right _ constantZeroImpl).trans (Nat.le_mul_of_pos_right _ m0))
+  have logLeSubmodule : 2 ≤ Q * B * m := valuationSubringInProof_4.trans ((Nat.le_mul_of_pos_right _ argumentInProof_141).trans (Nat.le_mul_of_pos_right _ m0))
   have valuationLePow : ∀ i ∈ Finset.range (B * (2 * c + 1) + 1), (Q * (i + 1) * m) ^ c ≤ (Q * B * m) ^ ((2 * c + 3) * c) := fun i auxTerm => by
     rw [pow_mul, pow_succ]
     refine Nat.pow_le_pow_left (le_trans ?_ (Nat.mul_le_mul_right _ (Nat.lt_pow_self logLeSubmodule).le)) _

@@ -10,7 +10,7 @@ open SiegelOptimalBounds hiding matrixInProof_46
 open SiegelModularVarieties.IntegralClosureBounds hiding PbImpl mvPolynomialInProof_87 mvPolynomialIdentity_57 mvPolynomialMemA
 attribute [local irreducible] SiegelOptimalBounds.E
 
-theorem subringLeModel : ∀ (m k : ℕ) (S : Fin m → ℂ) (P : ℕ), SiegelOptimalBounds.ContainsSpecialLinearImpl P → ∃ (r X : ℕ) (L : Type) (_ : Field L) (_ : CharZero L) (_ : IsAlgClosed L)
+theorem subringLeModel : ∀ (m k : ℕ) (S : Fin m → ℂ) (P : ℕ), SiegelOptimalBounds.IsLarge P → ∃ (r X : ℕ) (L : Type) (_ : Field L) (_ : CharZero L) (_ : IsAlgClosed L)
     (T : Fin r → L) (ξ : Fin m → L) (ev : subringInProof_12 T →+* ℂ) (N : ℕ), r ≤ m ∧ P ≤ X ∧ X ≤ E ((k + m + 2) * m) P ∧
       ModelInProof S X (E k X) T ξ ev N := by
   obtain ⟨e, b₀, st⟩ := existsCharZeroIsAlgClosed_4 subgroupInProof_6.valuationEqOne_3 ForAllDataInProof.mvPolynomialDvdAeval submoduleInProof_66.canonicalHeights_2 ForAllDataInProof.submoduleSubgroup_3
@@ -44,7 +44,7 @@ theorem subringLeModel : ∀ (m k : ℕ) (S : Fin m → ℂ) (P : ℕ), SiegelOp
 variable {σ L : Type} [Field L] {T : σ → L} {X Y : ℕ} {z : L}
 theorem subringMono (h : IsAlgebraicSubringCondition X z) (l : X ≤ Y) : IsAlgebraicSubringCondition Y z :=
   h.imp fun _ h => ⟨h.1, h.2.1.trans l, fun i => (h.2.2.1 i).trans (Nat.cast_le.2 l), h.2.2.2⟩
-theorem cNeNatAbs_2 (T : σ → L) (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) (h : IsAlgebraicSubringCondition X z) : ∃ c : ℤ, c ≠ 0 ∧ c.natAbs ≤ X ∧ subringInProof_5 T (c * z) (E 1 X) := by
+theorem cNeNatAbs_2 (T : σ → L) (hX : SiegelOptimalBounds.IsLarge X) (h : IsAlgebraicSubringCondition X z) : ∃ c : ℤ, c ≠ 0 ∧ c.natAbs ≤ X ∧ subringInProof_5 T (c * z) (E 1 X) := by
   obtain ⟨P, P0, d, h, e⟩ := h
   replace h : ∀ k, (P.coeff k).natAbs ≤ X := fun k => Int.ofNat_le.1 ((Int.natCast_natAbs _).trans_le (h k))
   have := lead (T := T) (a := z) hX (q := P.map C) (Polynomial.natDegree_map_le.trans d) (fun k => by
@@ -84,12 +84,12 @@ theorem matrixMembership_6 {n : ℕ} {T : Fin n → L} (hT : IsTranscendenceBasi
 
 section
 variable {n Z : ℕ} {T : Fin n → L} {ev : subringInProof_12 T →+* ℂ}
-theorem existsInjectiveTrdeg (hZImpl : SiegelOptimalBounds.ContainsSpecialLinearImpl Z) (ind : Indep (fun j => val ev (T j)) (E 1 Z)) (a : L) (h : subringInProof_5 T a Z) (z : val ev a = 0) : a = 0 :=
+theorem existsInjectiveTrdeg (hZImpl : SiegelOptimalBounds.IsLarge Z) (ind : Indep (fun j => val ev (T j)) (E 1 Z)) (a : L) (h : subringInProof_5 T a Z) (z : val ev a = 0) : a = 0 :=
   by_contra fun a0 => by
     obtain ⟨F, subfieldInProof_4, hcoordEach, NumberFieldLamCondition⟩ := mulIdentity_10 (T := T) hZImpl {a} (le_trans (by simp) (reindexFromBlocks hZImpl)) (by simpa using h)
     exact subfieldInProof_4 (ind F hcoordEach (by rw [← mvPolynomialIdentity_3 ev (aMembershipSubringMembershipMem T), ← div_mul_cancel₀ (aeval T F) a0]; exact
       (algebraMapInProof_2 ev (aMembership_6 (NumberFieldLamCondition   a (Finset.mem_singleton_self a)).inrFIff) (aMembership_6 h.inrFIff)).trans (by rw [z, mul_zero])))
-theorem centerInvariant (hZImpl : SiegelOptimalBounds.ContainsSpecialLinearImpl Z) (gp : ∀ a, subringInProof_5 T a (E 1 Z) → val ev a = 0 → a = 0) {τ : Type} [Fintype τ] {w : τ → L} {ν : ℕ}
+theorem centerInvariant (hZImpl : SiegelOptimalBounds.IsLarge Z) (gp : ∀ a, subringInProof_5 T a (E 1 Z) → val ev a = 0 → a = 0) {τ : Type} [Fintype τ] {w : τ → L} {ν : ℕ}
     {f : MvPolynomial τ ℤ} (a : Fintype.card τ ≤ Z) (b : 0 < ν) (c : ν ≤ Z) (d : ∀ i, subringInProof_5 T (ν * w i) Z) (g : hMap_9.matrixInProof_9 f Z)
     (z : aeval (fun i => val ev (w i)) f = 0) : aeval w f = 0 := by
   have q : ∀ i, w i ∈ subringInProof_12 T := fun i => aMembership_10 b (aMembership_6 (d i).inrFIff)
@@ -101,14 +101,14 @@ theorem degBoundInProof {κ : Type} [Fintype κ] {P : MvPolynomial κ ℂ} (h : 
   exact (Finset.card_le_card_of_injOn (t := Fintype.piFinset fun _ => Finset.range (X + 1)) (fun μ : κ →₀ ℕ => (μ : κ → ℕ))
     (fun μ m => Fintype.mem_piFinset.2 fun i => Finset.mem_range.2 (Nat.lt_succ_of_le ((monomial_le_degreeOf i m).trans
       ((degreeOf_le_totalDegree P i).trans h)))) fun _ _ _ _ e => DFunLike.coe_injective e).trans_eq (by simp)
-theorem subringFactorial (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) {N : ℕ} (inlInr_2 : 0 < N) (hNeInProof_2 : N * X.factorial ≤ E 1 X) (h : IsAlgebraicSubringCondition X z) :
+theorem subringFactorial (hX : SiegelOptimalBounds.IsLarge X) {N : ℕ} (inlInr_2 : 0 < N) (hNeInProof_2 : N * X.factorial ≤ E 1 X) (h : IsAlgebraicSubringCondition X z) :
     subringInProof_5 T ((N * X.factorial : ℕ) * z) (E 1 (E 1 (E 1 X))) := by
   obtain ⟨c, c0, c1, c2⟩ := cNeNatAbs_2 T hX h
   obtain ⟨d, hd⟩ := Int.natAbs_dvd.1 (Int.natCast_dvd_natCast.2 ((Nat.dvd_factorial (Int.natAbs_pos.2 c0) c1).mul_left N))
   have := c2.natDegreeNeEval (hX.E 1) c2 d 0 (le_trans (Nat.le_of_dvd (mul_pos inlInr_2 X.factorial_pos)
     (Int.natCast_dvd_natCast.1 (Int.natAbs_dvd.2 (Dvd.intro_left c hd.symm)))) hNeInProof_2) (Nat.zero_le _)
   rwa [Int.cast_zero, zero_mul, sub_zero, ← mul_assoc, ← Int.cast_mul, mul_comm d, ← hd, Int.cast_natCast] at this
-theorem algk (hX : SiegelOptimalBounds.ContainsSpecialLinearImpl X) {κ : Type} [Fintype κ] (mvPolynomialBound_4 : Fintype.card κ ≤ X) {ξ : κ → L} {N : ℕ} (inlInr_2 : 0 < N) (submoduleMatrix : N ≤ X)
+theorem algk (hX : SiegelOptimalBounds.IsLarge X) {κ : Type} [Fintype κ] (mvPolynomialBound_4 : Fintype.card κ ≤ X) {ξ : κ → L} {N : ℕ} (inlInr_2 : 0 < N) (submoduleMatrix : N ≤ X)
     (int : ∀ i, subringInProof_5 T (N * ξ i) X) (gp : ∀ a, subringInProof_5 T a (E 1 (E 1 (E 1 (E 1 X)))) → val ev a = 0 → a = 0) {j : L →+* ℂ}
     (hj : ∀ a, IsAlgebraic ℚ a → j a = val ev a) {P : MvPolynomial κ ℂ} (hP : matrixInProof_9 X P) (z : eval (fun i => val ev (ξ i)) P = 0) :
     eval (fun i => j (ξ i)) P = 0 := by

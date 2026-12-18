@@ -17,8 +17,8 @@ theorem RepresentedGaussianModel.nonempty_powerInvariantGaussianModel (P : Repre
   obtain ⟨W, hW, comapBoundZeroLeOneLe⟩ := existsUltrafilterFilter
   have h := Nat.hyperfilter_le_atTop
   obtain ⟨J, Δ, hl⟩ := P.existsMatrixModel W (hyperfilter ℕ)
-  obtain ⟨M, F, r, gen⟩ := (hl.uniformMordellCountSharpIffRoot h hW).idealBound_2 aevalIffImpMap
+  obtain ⟨M, F, r, gen⟩ := (hl.gaussianFunctionalAxioms h hW).idealBound_2 aevalIffImpMap
   obtain ⟨hAddEqFromBlocks, hAddIdentity_32⟩ := comapBoundZeroLeOneLe P _ J Δ h hl
-  exact ⟨⟨⟨J, Δ, M, F, hl.uniformMordellCountSharpIffRoot h hW, r, gen, hl.inlMemInr h hW r, hl.add h hW r, hl.lift h hW r,
+  exact ⟨⟨⟨J, Δ, M, F, hl.gaussianFunctionalAxioms h hW, r, gen, hl.inlMemInr h hW r, hl.add h hW r, hl.lift h hW r,
     hl.distIdentity_24 h hW r⟩, hl.subEqSubmoduleSystem h hW r, hAddEqFromBlocks, hAddIdentity_32⟩⟩
 end ArithmeticProofFramework

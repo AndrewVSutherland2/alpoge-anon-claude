@@ -3,8 +3,8 @@ public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.RampProfiles.FamZMod
 public import P.GaloisPrimeEstimates.DigitExpansions.SpanIdentity
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.ProductSubmodules
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
 
@@ -103,7 +103,7 @@ theorem rationalPointFamZMod_5 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ :
   have h1 := ResidueFamilyEstimates.rationalPointFamZMod_2 (q' := q') hr θ (by linarith) hs1 hsS hH (by linarith) (by linarith)
     (by linarith) h
   unfold ResidueFamilyEstimates.famZMod_8
-  refine rationalPoint (rationalPointComapSubmodule _ h1) (by linarith) le_rfl ?_
+  refine rationalPoint (rationalPointComap _ h1) (by linarith) le_rfl ?_
   nlinarith
 
 
@@ -140,17 +140,17 @@ theorem unfoldRpowLeRpowOfExponentLeLe_3 {sc : UltrafilterTendstoAtTopRepData} (
   exact Real.rpow_le_rpow_of_exponent_le hT (by norm_num)
 
 
-theorem comapSubmoduleGtZMod_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Fintype σ] [DecidableEq σ] {q q' : σ → ℕ}
+theorem comapGtZMod_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [Fintype σ] [DecidableEq σ] {q q' : σ → ℕ}
     [∀ α, NeZero (q α)] [∀ α, NeZero (q' α)] (F : ∀ x : σ ⊕ σ, FamImpl w (ZMod (Sum.elim q q' x))) :
-    CondSuccCondition (comapSubmodule (Equiv.sumPiEquivProdPi fun x => ZMod (Sum.elim q q' x)) (ResidueGeometry.uniqueApplySymmApply _)
-        (FamImpl.box (FamImpl.productSubmodules fun α => F (Sum.inl α)) (FamImpl.productSubmodules fun α => F (Sum.inr α)))) (FamImpl.productSubmodules F) 0 := by
+    CondSuccCondition (comap (Equiv.sumPiEquivProdPi fun x => ZMod (Sum.elim q q' x)) (ResidueGeometry.uniqueApplySymmApply _)
+        (FamImpl.box (FamImpl.pi fun α => F (Sum.inl α)) (FamImpl.pi fun α => F (Sum.inr α)))) (FamImpl.pi F) 0 := by
   intro X hX
   obtain ⟨hXLeExp, hI⟩ := (iffCardSubmoduleIndep (E := fun x o => X o x)).1 hX
   obtain ⟨K, hK, hmem, -⟩ := matrixConditionMembership (W := w.A.toGaussianGeometry) hI
     (x := fun x => (F x).Y fun o => X o x) fun x =>
       ⟨matrixCondition_2 ((F x).mean _ (hXLeExp x)), (F x).fix _ (hXLeExp x)⟩
-  have heq : (comapSubmodule (Equiv.sumPiEquivProdPi fun x => ZMod (Sum.elim q q' x)) (ResidueGeometry.uniqueApplySymmApply _)
-      (FamImpl.box (FamImpl.productSubmodules fun α => F (Sum.inl α)) (FamImpl.productSubmodules fun α => F (Sum.inr α)))).Y X = (FamImpl.productSubmodules F).Y X := by
+  have heq : (comap (Equiv.sumPiEquivProdPi fun x => ZMod (Sum.elim q q' x)) (ResidueGeometry.uniqueApplySymmApply _)
+      (FamImpl.box (FamImpl.pi fun α => F (Sum.inl α)) (FamImpl.pi fun α => F (Sum.inr α)))).Y X = (FamImpl.pi F).Y X := by
     show _ = boxSum Finset.univ (fun x => (F x).Y fun o => X o x)
     rw [spanIdentity_30 hK hmem]
     rfl

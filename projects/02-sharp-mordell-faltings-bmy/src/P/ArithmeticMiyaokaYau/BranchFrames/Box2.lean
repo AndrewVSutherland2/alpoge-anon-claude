@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl.DefsEquivFunOnFiniteSymmApplyApplyTheory
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition MvPolynomial
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition MvPolynomial
 open scoped Classical
 
 abbrev Box (n : ℕ) : Type := Fin (n + 1) × Fin (n + 1)

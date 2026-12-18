@@ -11,7 +11,7 @@ import P.GaloisPrimeEstimates.PiecewiseProfileBounds.OneDivLeOneDivOfLeSqrtLog
 import P.GaloisPrimeEstimates.PrimeFamilies.LamMatrix
 import P.GaloisPrimeEstimates.DigitExpansions.IsRatLeSqrt
 import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
-import P.Framework.GaussianModelRealization.PartitionPaths.ProductSubmodules
+import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 import P.Framework.SubmoduleSystems.CAT0Geometry.UnivEqProj
 
 namespace ArithmeticProofFramework.ZerosVariant
@@ -23,7 +23,7 @@ open ArithmeticProofFramework.ZerosVariant
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
@@ -47,7 +47,7 @@ theorem PairMemDomUpperData.FamilyCondition.drop {w : PairMemDomUpperData L} {ω
     have : S ≤ S ^ 3 := le_self_pow₀ (by linarith) (by norm_num)
     linarith
   obtain ⟨y, f, hy, rEqZero, hfe, hfy⟩ := h
-  have locInProof_65 : Loc (fun o α => V α o) := Loc.productSubmodules ha.1
+  have locInProof_65 : Loc (fun o α => V α o) := Loc.pi ha.1
   have hLeAddLeftIdentity_2 : S ^ 20 ≤ (⌈S ^ 20⌉₊ : ℝ) := Nat.le_ceil _
   have hN2 : (⌈S ^ 20⌉₊ : ℝ) ≤ 2 * S ^ 20 := by
     have h1 := Nat.ceil_lt_add_one (show 0 ≤ S ^ 20 by positivity)
@@ -60,7 +60,7 @@ theorem PairMemDomUpperData.FamilyCondition.drop {w : PairMemDomUpperData L} {ω
     (σ := S⁻¹ ^ 9 / 2) (by positivity) (by linarith) invAnti
   choose! E E' hEE using hind
   have hu' : w.IsRat u (S ^ 3 + S⁻¹ ^ 9 / 2) (B + S ^ 30) :=
-    hu.mono le_rfl (by have := ZeroFreeHalfPlane.Field.QuantitativeImpl.algebraMapLePow w hS hc hG1Impl hreg.1.2.2.1 hN2; linarith)
+    hu.mono le_rfl (by have := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.algebraMapLePow w hS hc hG1Impl hreg.1.2.2.1 hN2; linarith)
   have inlInProof_57 : 0 ≤ rankLeMinpoly S := by unfold rankLeMinpoly; positivity
   have nonnegativeInProof_9 : S ^ 3 + S⁻¹ ^ 9 / 2 ≤ S ^ 7 := by
     have h1 : S ^ 3 * 2 ≤ S ^ 7 := by
@@ -95,7 +95,7 @@ theorem PairMemDomUpperData.FamilyCondition.drop {w : PairMemDomUpperData L} {ω
     have h2 : projFixedByStabilizer WithZeroAlgebraicClosureTheory xj = projFixedByStabilizer WithZeroAlgebraicClosureTheory xa := coneIdentity_16 (w.sys P h7) hst hst' hH.1 hi
     have h3 : dist xa (projFixedByStabilizer WithZeroAlgebraicClosureTheory xa) ≤
         4 * (S.toNNReal : ℝ) * Fintype.card σ * toFunToLex (2 * rankLeMinpoly S) (n * Real.log ((P : ℕ) : ℝ)) :=
-      ZeroFreeHalfPlane.Field.QuantitativeImpl.distLeCard_4 (w.sys P h7) w hst hLamBound_3 ha.1 inlInProof_57 hτ1 hAnalyticOnNhdEqIsOpenBall
+      ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.distLeCard_4 (w.sys P h7) w hst hLamBound_3 ha.1 inlInProof_57 hτ1 hAnalyticOnNhdEqIsOpenBall
     have h1 := hQ xj
     have h4 := hfy P hP (Sum.elim (E P) (E' P)) hH
     beta_reduce at h4
@@ -132,7 +132,7 @@ theorem PairMemDomUpperData.FamilyCondition.zModBound_6 {w : PairMemDomUpperData
     have : S ≤ S ^ 3 := le_self_pow₀ (by linarith) (by norm_num)
     linarith
   obtain ⟨y, f, hy, rEqZero, hfe, hfy⟩ := h
-  have locInProof_65 : Loc (fun o α => V α o) := Loc.productSubmodules ha.1
+  have locInProof_65 : Loc (fun o α => V α o) := Loc.pi ha.1
   have hLeAddLeftIdentity_2 : S ^ 20 ≤ (⌈S ^ 20⌉₊ : ℝ) := Nat.le_ceil _
   have hN2 : (⌈S ^ 20⌉₊ : ℝ) ≤ 2 * S ^ 20 := by
     have h1 := Nat.ceil_lt_add_one (show 0 ≤ S ^ 20 by positivity)
@@ -151,7 +151,7 @@ theorem PairMemDomUpperData.FamilyCondition.zModBound_6 {w : PairMemDomUpperData
   have hC : 0 ≤ S ^ 3 + 1 + S ^ 2 := by positivity
   refine ⟨u, fun P => f P + S⁻¹ ^ 2 + (if Q P then 0 else S ^ 3 + 1 + S ^ 2), ?_, ?_, ?_, ?_, ?_⟩
   · exact hu.mono (by linarith)
-      (by have := ZeroFreeHalfPlane.Field.QuantitativeImpl.algebraMapLePow w hS hc hG1Impl hreg.1.2.2.1 hN2; linarith)
+      (by have := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.algebraMapLePow w hS hc hG1Impl hreg.1.2.2.1 hN2; linarith)
   · have hK := submoduleMatrixIsClosed (X := w.W.M.F) WithZeroAlgebraicClosureTheory
     calc dist u (projFixedByStabilizer WithZeroAlgebraicClosureTheory u) ≤ dist u (projFixedByStabilizer WithZeroAlgebraicClosureTheory y) :=
           IsCompleteCAT0.distBound_14 (hK.1.projIdentitySmul hK.2) u (projIdentity hK.1 hK.2 y).1
@@ -194,7 +194,7 @@ theorem PairMemDomUpperData.FamilyCondition.zModBound_6 {w : PairMemDomUpperData
       set xa := Cone.lNeCard (w.sys P h7) n (a P) fun o α => E α o with hxa
       have h3 : dist xa (projFixedByStabilizer WithZeroAlgebraicClosureTheory xa) ≤
           4 * (S.toNNReal : ℝ) * Fintype.card σ * toFunToLex (2 * rankLeMinpoly S) (n * Real.log ((P : ℕ) : ℝ)) :=
-        ZeroFreeHalfPlane.Field.QuantitativeImpl.distLeCard_4 (w.sys P h7) w hst hLamBound_3 ha.1 inlInProof_57 hτ1 hE
+        ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.distLeCard_4 (w.sys P h7) w hst hLamBound_3 ha.1 inlInProof_57 hτ1 hE
       have h1 := hq xa
       rw [hmcImpl] at h4
       have hk : 4 * (S.toNNReal : ℝ) * Fintype.card σ * toFunToLex (2 * rankLeMinpoly S) (n * Real.log ((P : ℕ) : ℝ)) ≤
@@ -265,9 +265,9 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.drop {w : PairMemDomUpperDa
   have hVV' : (fun γ => w.submoduleInProof_5 β (wittVectorInl γ)) = Sum.elim V V' := hVV
   rw [hVV] at hJImpl
   have htJ : w.lamInProof ω S n (fun P => Sum.elim (a P) (a' P)) (Sum.elim V V') := by
-    have := ZeroFreeHalfPlane.Field.QuantitativeImpl.lamMatrix w (β := β) (by linarith) hreg.2.1 ⟨hst, hcard, hnl⟩ hq hU
+    have := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.lamMatrix w (β := β) (by linarith) hreg.2.1 ⟨hst, hcard, hnl⟩ hq hU
     rwa [hVV'] at this
-  have htA : w.lamInProof ω S n a V := ZeroFreeHalfPlane.Field.QuantitativeImpl.lamMatrix w (β := β) (by linarith) hreg.2.1 hPrimesEqBy hqA hX
+  have htA : w.lamInProof ω S n a V := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.lamMatrix w (β := β) (by linarith) hreg.2.1 hPrimesEqBy hqA hX
   refine PairMemDomUpperData.FamilyCondition.drop hreg htJ htA ?_ hB he hJImpl
   intro P hP
   have hSp : P ∈ w.submoduleAddSubmonoid := hreg.2.1 hP
@@ -280,7 +280,7 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.drop {w : PairMemDomUpperDa
     have h0 : (0 : ℝ) ≤ (((P : ℕ) ^ n : ℕ) : ℝ) := Nat.cast_nonneg _
     exact_mod_cast (show ((((P : ℕ) ^ n : ℕ)) : ℝ) ≤ Sum.elim q q' γ by nlinarith)
   obtain ⟨Θ, hAevalIdentity_56, hMulLeMulOfNonnegRightIdentity_6, hLeTransIdentity_64, E, Q, dec, -, hdec, hGt_9, hIndepEqBy, hAlgebraMapIdentity_39⟩ :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.expIdentityLePow w (β := β) hX hY.1 hYX.symm hSp (n := n) fun α => hm (Sum.inl α)
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.expIdentityLePow w (β := β) hX hY.1 hYX.symm hSp (n := n) fun α => hm (Sum.inl α)
   letI := hAevalIdentity_56
   letI := hMulLeMulOfNonnegRightIdentity_6
   letI := hLeTransIdentity_64
@@ -290,7 +290,7 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.drop {w : PairMemDomUpperDa
       simp only [Prod.mk.injEq] at h
       exact Prod.ext h.1 h.2.1
   obtain ⟨carrierInProof, hCarrierBIdentity_4, hCarrierBIdentity_2, hCarrierBIdentity_3, E', Q', bIdentity, -, bIdentity_56, hCarrierBIdentity, hAlgebraicIndependentEqBy_2, hpr2⟩ :=
-    ZeroFreeHalfPlane.Field.QuantitativeImpl.expIdentityLePow w (β := β) (X := fun α o => Y o α) hY (hX.1.evalEqZero hDenEqOne.1) hIndepIdentity_17 hSp (n := n)
+    ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.expIdentityLePow w (β := β) (X := fun α o => Y o α) hY (hX.1.evalEqZero hDenEqOne.1) hIndepIdentity_17 hSp (n := n)
       fun α => hm (Sum.inr α)
   letI := hCarrierBIdentity_4
   letI := hCarrierBIdentity_2
@@ -319,4 +319,4 @@ theorem PairMemDomUpperData.SrcCompatAevalIffTgtData.drop {w : PairMemDomUpperDa
     show lieLeNorm (w.linearIndependentMemSubmodule β) (X α o) = lieLeNorm (w.linearIndependentMemSubmodule β) (X α o')
     rw [congrFun h.1 α]
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

@@ -1,7 +1,7 @@
 module
 public import P.GaloisReductionEstimates.PrimeDigitCones.DigitsCore
 public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.RenamingSubgroup
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.TowerConstants
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.DigitLevelRules
 import P.Framework.PrimePowerFiltrations.EquivariantRules.MulIdentity
 
 @[expose] public section

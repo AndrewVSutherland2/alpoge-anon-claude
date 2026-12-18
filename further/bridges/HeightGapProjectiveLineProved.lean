@@ -19,9 +19,9 @@ theorem ofInternal_toInternal {K : Type} [Field K] {de : ℕ}
 theorem toInternal_ofInternal {K : Type} [Field K] {de : ℕ}
     (f : ProjectiveLineDynamics.ProjectiveLineEndomorphism K de) : toInternal (ofInternal f) = f := rfl
 
-theorem arithmeticActionImpl_agree {K : Type} [Field K] {de : ℕ}
+theorem evalVec_agree {K : Type} [Field K] {de : ℕ}
     (f : HeightGapProjectiveLine.ProjectiveLineEndomorphism K de) :
-    f.arithmeticActionImpl = (toInternal f).arithmeticActionImpl := rfl
+    f.evalVec = (toInternal f).evalVec := rfl
 
 theorem homogeneousCoords_agree :
     @HeightGapProjectiveLine.homogeneousCoords = @ProjectiveLineDynamics.homogeneousCoords := rfl

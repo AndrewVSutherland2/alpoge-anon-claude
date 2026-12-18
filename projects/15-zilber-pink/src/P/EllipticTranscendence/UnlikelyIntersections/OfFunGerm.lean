@@ -133,7 +133,7 @@ theorem baseInProof_20 : ∀ E {s} (κ : Fin s → ℂ), Base E κ → Algebraic
         (UnlikelyIntersections.Z.DualNumberInProof ℂ)).toSubfield.map θ.toRingHom
       have h5 : ∀ l, SqrtAlgCondition F (hat fun m => inlIdentity_2 (b l) (η m)) := fun l => by
         have h6Impl := inlIdentity_110 bs.act F (fun i => ⟨UnlikelyIntersections.Z.dualNumber_6 (κ i), mem_algebraicClosure_iff.2
-          (((bs.zilberPinkHeightsIdentity.1 i).algHom UnlikelyIntersections.Z.dualNumber_6.toRatAlgHom).tower_top _), h3 _ (bs.zilberPinkHeightsIdentity.1 i)⟩) (b l)
+          (((bs.endo.1 i).algHom UnlikelyIntersections.Z.dualNumber_6.toRatAlgHom).tower_top _), h3 _ (bs.endo.1 i)⟩) (b l)
           (P := fun i => hat fun m => η m i) fun i =>
           ⟨⟨_, mem_algebraicClosure_iff.2 (isAlgebraicInProof_5 (adjoinIffMvPolynomial _ (Sum.inl i))), (h4 _).2.1.symm⟩,
             ⟨_, mem_algebraicClosure_iff.2 (isAlgebraicInProof_5 (adjoinIffMvPolynomial _ (Sum.inr i))), (h4 _).2.2.symm⟩⟩

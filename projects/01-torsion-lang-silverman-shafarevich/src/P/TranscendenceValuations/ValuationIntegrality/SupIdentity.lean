@@ -4,7 +4,7 @@ import P.TranscendenceValuations.ValuationIntegrality.PowLePowRightMt
 set_option autoImplicit false
 namespace UniformPoints.MtCardLtOfInjectiveOfNotMemTheory
 open MvPolynomial Set Submodule
-theorem supIdentity (matrixInProof_23 : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.RelativeInequalityAtCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (jac : UniformPoints.CharZeroMvPolynomialCondition_3) (logLeFinrank : UniformPoints.BinaryPolynomialTopCondition) : UniformPoints.IsAlgClosedAlgCondition := by
+theorem supIdentity (matrixInProof_23 : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (uniformPoints_12 : UniformPoints.LinearIndependentMatrixCondition) (jac : UniformPoints.CharZeroMvPolynomialCondition_3) (logLeFinrank : UniformPoints.BinaryPolynomialTopCondition) : UniformPoints.IsAlgClosedAlgCondition := by
   obtain ⟨a, caImpl, ha⟩ := logLeFinrank
   obtain ⟨c', cc, hc⟩ := uniformPoints_12
   have c1 : Computable fun s : ℕ => 2 * s + 1 := Computable.succ.comp ((matrixInProof_23 _ id).2 (Computable.const 2) Computable.id).2.1

@@ -31,8 +31,8 @@ lemma isHomogeneousEqMatrix (H : ValFrameCondition_2 x c c₂ C) (E : FrameFlatC
   induction r with
   | zero =>
     intro i U N τ hi hi' _ _ _ _ _ _ _ _ _ B
-    have constantZeroImpl : HFCondition frameInProof T h i p U N τ w := by simpa using B
-    refine HFCondition.mono constantZeroImpl ?_ (frameFlat E.1 hi (by simp only [addIdentity_91]; omega)) (by simp) le_rfl le_rfl
+    have argumentInProof_141 : HFCondition frameInProof T h i p U N τ w := by simpa using B
+    refine HFCondition.mono argumentInProof_141 ?_ (frameFlat E.1 hi (by simp only [addIdentity_91]; omega)) (by simp) le_rfl le_rfl
       (by simp)
     simp only [AddBoxData.Le, addIdentity_91, addIdentity_92, addIdentity_95, addIdentity_114, addIdentity_103]; omega
   | succ r ih =>

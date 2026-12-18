@@ -5,7 +5,7 @@ noncomputable section
 
 namespace Arithmetic.EffectiveFormImpl
 
-open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.DataImpl Parshin.UnivFilterCondition DefsEquivFunOnFiniteSymmApplyApplyTheory
+open Module FunctionFieldCurves IntermediateField DynamicalSetting Parshin Parshin.BranchFrames Parshin.UnivFilterCondition DefsEquivFunOnFiniteSymmApplyApplyTheory
 open Parshin.SpecialisationHeights (maxTop)
 open scoped Classical
 
@@ -89,7 +89,7 @@ theorem elimInrMatrixInr (minAnalyticAt : roleInProof) (mm : MatrixLamCondition)
       weightInProof P' (fun π => elimInr (ρ (υ π))) _ _ (fun π => w (υ π)) (fun _ i => .inr (.inl i)) (fun _ i => .inr (.inr (.inl i)))
         j (hs.comp t) (hw.comp t)).2.1
 
-theorem isOpenMemTarget (tendstoGtCoeff : SpecialisationHeights.ModelCondition) (evalIdentity_4 : PointsImpl) {K : Type} [Field K] [Algebra AlgebraicClosureCarrier K] [IrreducibleSubmoduleCondition AlgebraicClosureCarrier K]
+theorem isOpenMemTarget (tendstoGtCoeff : SpecialisationHeights.ModelCondition) (evalIdentity_4 : EvalAtPlaces) {K : Type} [Field K] [Algebra AlgebraicClosureCarrier K] [IrreducibleSubmoduleCondition AlgebraicClosureCarrier K]
     {X : Frame AlgebraicClosureCarrier K} {s L w M r : ℕ} {b : Fin s → AlgebraicClosureCarrier} {Q : Fin M → PlaceImpl AlgebraicClosureCarrier K} {f : Fin r → K} (hb : AnalyticOnNhdSubfieldCondition X b)
     (hw : 0 < w) (hL : AtTopMeasureCondition X s w L) (hQ : Set.range Q = normLePow X b L) (hf : BijectiveOfRealCondition X w f) {v : AbsoluteValue AlgebraicClosureCarrier ℝ}
     (hvImpl : IsNonarchimedean v) (hu : v (L.factorial : AlgebraicClosureCarrier) = 1) {m : ℝ} (hm : 0 < m)

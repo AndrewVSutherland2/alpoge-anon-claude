@@ -10,7 +10,7 @@ theorem IsomorphicImpl.trdegEqAlgebraicIndependent {K : snocLast} {A B : OverSpe
   exact congrArg (fun x => (WithBot.unbotD 0 x).toNat) (IsHomeomorph.topologicalKrullDim_eq _
     (AlgebraicGeometry.Scheme.homeoOfIso ((CategoryTheory.Over.forget _).mapIso f)).isHomeomorph)
 
-noncomputable def equations (g : ℕ) (x : SearchProcedureImpl) : AlgebraicNumbersCarrier :=
+noncomputable def equations (g : ℕ) (x : EncodedClassesTable) : AlgebraicNumbersCarrier :=
   (x.2.2.2.1, x.2.2.2.2.map (algebraMapIff (denseInProof g (16 * x.1.1)) x.1.2))
 
 def factorialInProof_186 (g q d : ℕ) : ℕ := 9 * (q * q * (denseInProof_5 g q d).factorial)
@@ -19,7 +19,7 @@ variable [Primcodable AlgebraicNumbers]
 
 private theorem submoduleLeZMod (field : ComputableAlgebraicNumbersCondition) {D H : ℕ → ℕ → ℕ} {q : ℕ → ℕ}
     (hD : Computable₂ D) (hH : Computable₂ H) (hq : Computable q) (q₀ : ∀ n, q n ≠ 0) :
-    ∃ R : ((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ → List AlgebraicNumbersCarrier, Computable R ∧ ∀ α δ n g, ∃ (ζ : AlgebraicNumbers) (k : ℕ) (L : List SearchProcedureImpl),
+    ∃ R : ((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ → List AlgebraicNumbersCarrier, Computable R ∧ ∀ α δ n g, ∃ (ζ : AlgebraicNumbers) (k : ℕ) (L : List EncodedClassesTable),
       k = factorialInProof_186 g (q n) (D n (q n)) ∧ IsPrimitiveRoot ζ (2 * denseInProof_2 g k ^ 2) ∧
       R (((α, δ), n), g) = (totalDegreeEqZero (fun x y => open Classical in decide ((classesTable_2 g x).SmoothHypersurfacesSubmoduleChart
         (classesTable_2 g ((x.1.1, y.1.2), y.2)) ℚ⟮α⟯ (q n) (D n (q n)))) L).map (equations g) ∧
@@ -41,11 +41,11 @@ private theorem submoduleLeZMod (field : ComputableAlgebraicNumbersCondition) {D
     ComputableAlgebraicNumbers.affineHeightIdeal.mul (.const 9) (ComputableAlgebraicNumbers.affineHeightIdeal.mul (ComputableAlgebraicNumbers.affineHeightIdeal.mul q' q') (ComputableAlgebraicNumbers.affineHeightIdeal.instFactorialMax r))
   have ζ := hZImpl.comp (ComputableAlgebraicNumbers.affineHeightIdeal.mul (.const 2) (ComputableAlgebraicNumbers.affineHeightIdeal.pow (computableGt_10 .snd k) (.const 2)))
   have c := hL.comp ((Computable.fst.pair (Computable.snd.pair (hH.comp n k))).pair (k.pair (ζ.pair (q'.pair r))))
-  have T := (ComputableAlgebraicNumbers.affineHeightIdeal.computablePredGt computablePredGtClassesTable_3 (g := fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ) × SearchProcedureImpl × SearchProcedureImpl =>
+  have T := (ComputableAlgebraicNumbers.affineHeightIdeal.computablePredGt computablePredGtClassesTable_3 (g := fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ) × EncodedClassesTable × EncodedClassesTable =>
     (((x.1.1.1.1, q x.1.1.2, D x.1.1.2 (q x.1.1.2)), x.1.2), x.2)) ((((ComputableAlgebraicNumbers.affineHeightIdeal.computableGt (ComputableAlgebraicNumbers.affineHeightIdeal.computableGt (ComputableAlgebraicNumbers.affineHeightIdeal.computableGt .fst))).pair
       ((q'.comp .fst).pair (d.comp .fst))).pair (ComputableAlgebraicNumbers.affineHeightIdeal.snd .fst)).pair .snd)).decide
-  have x : Computable fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ) × SearchProcedureImpl => x.2.2.2.2 := ComputableAlgebraicNumbers.affineHeightIdeal.snd (ComputableAlgebraicNumbers.affineHeightIdeal.snd (ComputableAlgebraicNumbers.affineHeightIdeal.snd .snd))
-  have e : Computable fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ) × SearchProcedureImpl => equations x.1.2 x.2 := (ComputableAlgebraicNumbers.affineHeightIdeal.computableGt x).pair
+  have x : Computable fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ) × EncodedClassesTable => x.2.2.2.2 := ComputableAlgebraicNumbers.affineHeightIdeal.snd (ComputableAlgebraicNumbers.affineHeightIdeal.snd (ComputableAlgebraicNumbers.affineHeightIdeal.snd .snd))
+  have e : Computable fun x : (((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ) × EncodedClassesTable => equations x.1.2 x.2 := (ComputableAlgebraicNumbers.affineHeightIdeal.computableGt x).pair
     (computableGt_33 (computableGtMul_3 (ComputableAlgebraicNumbers.affineHeightIdeal.snd .fst) (ComputableAlgebraicNumbers.affineHeightIdeal.computableGt (ComputableAlgebraicNumbers.affineHeightIdeal.computableGt .snd))) (ComputableAlgebraicNumbers.affineHeightIdeal.snd (ComputableAlgebraicNumbers.affineHeightIdeal.computableGt .snd))
       (ComputableAlgebraicNumbers.affineHeightIdeal.snd x))
   refine ⟨_, computableGt_12 (computableGt_70 (T := fun (a : ((AlgebraicNumbers × AlgebraicNumbers) × ℕ) × ℕ) x y => decide ((classesTable_2 a.2 x).SmoothHypersurfacesSubmoduleChart

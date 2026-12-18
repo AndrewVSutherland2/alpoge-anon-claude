@@ -8,7 +8,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g r : ℕ}
 open MvPolynomial
 
-theorem haveINeZero (l1 : coefficientNormImpl) (h1 : SubringSubalgebraCondition) (h3 : MorGtIsSymmCondition) (h5 : LieIntegralBoundCondition) (hp : MatrixPullCondition) (sl : SL) : AddSubgroupRowCondition := by
+theorem haveINeZero (l1 : ComplexStructureFacts) (h1 : SubringSubalgebraCondition) (h3 : MorGtIsSymmCondition) (h5 : LieIntegralBoundCondition) (hp : MatrixPullCondition) (sl : SL) : AddSubgroupRowCondition := by
   have key : ∀ g r (𝔲 : Sub r), (∀ S ∈ 𝔲, S.IsSymm) → ∃ 𝔭 T₀, T₀ ∈ detEqUniv g r ∧ detNeAlgebraMap g 𝔲 ≤ 𝔭 ∧ ∀ T ∈ detEqUniv g r, IntegralIdentityLogCondition 𝔭 T := by
     intro g r 𝔲 hs
     obtain ⟨𝔭, p1, p2⟩ := (h5 g r).2.1

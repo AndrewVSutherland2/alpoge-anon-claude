@@ -12,7 +12,7 @@ open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field
 
-variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L}
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L}
 
 private theorem absLeHab {a a' b b' D KillKillData Dc α γ M : ℝ} (ha : 0 ≤ a) (ha' : 0 ≤ a') (hb : 0 ≤ b) (hb' : 0 ≤ b')
     (hValueNonneg_174 : 0 ≤ KillKillData) (hDrestrict : 0 ≤ Dc) (hα : 0 ≤ α) (hγ : 0 ≤ γ) (hab : |a - b| ≤ α) (hab' : |a' - b'| ≤ α)
@@ -42,7 +42,7 @@ private theorem absLeHab {a a' b b' D KillKillData Dc α γ M : ℝ} (ha : 0 ≤
   constructor <;> nlinarith [mul_nonneg hα hM0Impl, mul_nonneg hα hα, mul_nonneg hα hγ, mul_nonneg hγ hM0Impl,
     mul_nonneg hγ hγ]
 
-private theorem algebraMapIdentity_552 (w : ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData L) (sd : UltrafilterTendstoAtTopRepData) {Δ : Type} {Z : MixedSampleSpace → Δ} (hZImpl : Loc Z)
+private theorem algebraMapIdentity_552 (w : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData L) (sd : UltrafilterTendstoAtTopRepData) {Δ : Type} {Z : MixedSampleSpace → Δ} (hZImpl : Loc Z)
     (hH : H Z ≤ sd.T ^ 2) {s : ℝ≥0} (hs : s ≤ 1) :
     (s • entropyFiltration w.W Z).firstMoment = 0 ∧
       w.IsHomogeneousSubalgebraCondition (s • entropyFiltration w.W Z) (10 * (sd.T / sd.e)) (w.algebraMapInProof * (sd.T + 1)) (sd.e * sd.T) ∧
@@ -52,21 +52,21 @@ private theorem algebraMapIdentity_552 (w : ZeroFreeHalfPlane.Field.Quantitative
   have hEBound : sd.e ≤ 1 / sd.T := sd.addLeLog
   have hMulLeOne_5 : sd.e * sd.T ≤ 1 := by rw [le_div_iff₀ (by linarith)] at hEBound; linarith
   have hs' : (s : ℝ) ≤ 1 := by exact_mod_cast hs
-  have hA := ZeroFreeHalfPlane.Field.QuantitativeImpl.algebraMapInProof_9 w hZImpl (N := sd.T) (e := sd.e * sd.T) (by linarith) (mul_pos he (by linarith)) hMulLeOne_5 hH
+  have hA := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.algebraMapInProof_9 w hZImpl (N := sd.T) (e := sd.e * sd.T) (by linarith) (mul_pos he (by linarith)) hMulLeOne_5 hH
   have hR : 10 * sd.T ^ 2 / (sd.e * sd.T) = 10 * (sd.T / sd.e) := by
     have he0 : sd.e ≠ 0 := he.ne'
     have hT0Impl : sd.T ≠ 0 := by linarith
     field_simp
   rw [hR] at hA
   have hAlgebraMapLeT : 0 ≤ w.algebraMapInProof := le_trans (Nat.cast_nonneg _) w.cardLeAlgebraMap
-  have hsA := ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.smul w hA s
+  have hsA := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.smul w hA s
   have hF0 : (entropyFiltration w.W Z).firstMoment = 0 := (w.W.normIdentity (setoidKer hZImpl)).1
   have hn : radius (entropyFiltration w.W Z) ≤ sd.T := by
     have h2 := radius_sq_entropyFiltration_eq_entropy (W := w.W) hZImpl
     have h0 := valueNonneg (entropyFiltration w.W Z)
     nlinarith
   refine ⟨by rw [L2Filtration.mulIdentity_2, hF0, mul_zero], ?_, ?_⟩
-  · refine ZeroFreeHalfPlane.Field.QuantitativeImpl.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hsA ?_ ?_ ?_
+  · refine ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w hsA ?_ ?_ ?_
     · exact mul_le_of_le_one_left (by have := div_pos (by linarith : (0 : ℝ) < sd.T) he; linarith) hs'
     · exact mul_le_of_le_one_left (mul_nonneg hAlgebraMapLeT (by linarith)) hs'
     · exact mul_le_of_le_one_left (mul_nonneg he.le (by linarith)) hs'
@@ -108,9 +108,9 @@ private theorem zModLeDist_5 {sd : UltrafilterTendstoAtTopRepData} (hc : w.algeb
     (hs' : s' ≤ 1) :
     ∃ P ∈ sd.ω.S,
       (∀ E : ν × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sd.n), w.ScCondition P sd.n sd.τ E V →
-        dist (w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a i) (E i)) ≤ sd.e) ∧
+        dist (w.polynomialIdentity P x) (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a i) (E i)) ≤ sd.e) ∧
       (∀ E' : ν' × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sd.n), w.ScCondition P sd.n sd.τ E' V' →
-        dist (w.polynomialIdentity P x') (boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a' i) (E' i)) ≤ sd.e) ∧
+        dist (w.polynomialIdentity P x') (boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a' i) (E' i)) ≤ sd.e) ∧
       dist (w.polynomialIdentity P (x ⊞₂ s • entropyFiltration w.W Z)) (w.polynomialIdentity P x ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ≤
         3 * sd.e + 2 * (sd.e * sd.T) ∧
       dist (w.polynomialIdentity P (x' ⊞₂ s' • entropyFiltration w.W Z')) (w.polynomialIdentity P x' ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ≤
@@ -154,22 +154,22 @@ theorem distLePow_12 {sd : UltrafilterTendstoAtTopRepData} (hc : w.algebraMapInP
     (h : ∀ P ∈ sd.ω.S, ∃ (E : ν × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sd.n))
       (E' : ν' × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sd.n)), w.ScCondition P sd.n sd.τ E V ∧
         w.ScCondition P sd.n sd.τ E' V' ∧
-        dist ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z))
-          ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ≤ η) :
+        dist ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z))
+          ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ≤ η) :
     dist (x ⊞₂ s • entropyFiltration w.W Z) (x' ⊞₂ s' • entropyFiltration w.W Z') ≤ η + sd.e * sd.T ^ 2 := by
   obtain ⟨P, hP, h1, h2, h3, h4, h5⟩ := zModLeDist_5 hc hinImpl hx hx' hZImpl hZ' hH hHImpl hs hs'
   obtain ⟨E, E', hE, hEImpl, hη⟩ := h P hP
-  have b1Impl : dist (w.polynomialIdentity P x ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ≤ sd.e := by
+  have b1Impl : dist (w.polynomialIdentity P x ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ≤ sd.e := by
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero]
     exact h1 E hE
-  have b2Impl : dist (w.polynomialIdentity P x' ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ≤ sd.e := by
+  have b2Impl : dist (w.polynomialIdentity P x' ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ≤ sd.e := by
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero]
     exact h2 E' hEImpl
   rw [dist_comm] at b2Impl h4
   have t := distBound_258 (w.polynomialIdentity P (x ⊞₂ s • entropyFiltration w.W Z)) (w.polynomialIdentity P x ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z))
-    ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z'))
+    ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z'))
     (w.polynomialIdentity P x' ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) (w.polynomialIdentity P (x' ⊞₂ s' • entropyFiltration w.W Z'))
   have he := sd.valuePos
   have hT : 100 ≤ sd.T := sd.tEqLeSelfPowLe
@@ -188,10 +188,10 @@ theorem powLeMatrix_22 {sd : UltrafilterTendstoAtTopRepData} (hc : w.algebraMapI
     (h : ∀ P ∈ sd.ω.S, ∃ (E : ν × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sd.n))
       (E' : ν' × (L ≃ₐ[ℚ] L) → MixedSampleSpace → ZMod ((P : ℕ) ^ sd.n)), w.ScCondition P sd.n sd.τ E V ∧
         w.ScCondition P sd.n sd.τ E' V' ∧
-        η₁ ≤ conePairing ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z))
-          ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ∧
-        conePairing ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z))
-          ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ≤ η₂) :
+        η₁ ≤ conePairing ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z))
+          ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ∧
+        conePairing ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z))
+          ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ≤ η₂) :
     η₁ - sd.e * sd.T ^ 3 * (N + 1) ≤ conePairing (x ⊞₂ s • entropyFiltration w.W Z) (x' ⊞₂ s' • entropyFiltration w.W Z') ∧
       conePairing (x ⊞₂ s • entropyFiltration w.W Z) (x' ⊞₂ s' • entropyFiltration w.W Z') ≤ η₂ + sd.e * sd.T ^ 3 * (N + 1) := by
   obtain ⟨P, hP, h1, h2, h3, h4, h5⟩ := zModLeDist_5 hc hinImpl hx hx' hZImpl hZ' hH hHImpl hs hs'
@@ -203,18 +203,18 @@ theorem powLeMatrix_22 {sd : UltrafilterTendstoAtTopRepData} (hc : w.algebraMapI
   have hMulLeOne_5 : sd.e * sd.T ≤ 1 := by rw [le_div_iff₀ (by linarith)] at hEBound; linarith
   have inlInr : 0 ≤ N := le_trans (valueNonneg x) hN
   have hMulEqMulNonneg_2 : 0 ≤ sd.e * sd.T := mul_nonneg he.le (by linarith)
-  have b1Impl : dist (w.polynomialIdentity P (x ⊞₂ s • entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ≤ 4 * sd.e + 2 * (sd.e * sd.T) := by
-    have hb : dist (w.polynomialIdentity P x ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ≤ sd.e := by
+  have b1Impl : dist (w.polynomialIdentity P (x ⊞₂ s • entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ≤ 4 * sd.e + 2 * (sd.e * sd.T) := by
+    have hb : dist (w.polynomialIdentity P x ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ≤ sd.e := by
       refine (distBound _ _ _ _).trans ?_
       rw [dist_self, add_zero]
       exact h1 E hE
-    linarith [dist_triangle (w.polynomialIdentity P (x ⊞₂ s • entropyFiltration w.W Z)) (w.polynomialIdentity P x ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z))]
-  have b2Impl : dist (w.polynomialIdentity P (x' ⊞₂ s' • entropyFiltration w.W Z')) ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ≤ 4 * sd.e + 2 * (sd.e * sd.T) := by
-    have hb : dist (w.polynomialIdentity P x' ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ≤ sd.e := by
+    linarith [dist_triangle (w.polynomialIdentity P (x ⊞₂ s • entropyFiltration w.W Z)) (w.polynomialIdentity P x ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z))]
+  have b2Impl : dist (w.polynomialIdentity P (x' ⊞₂ s' • entropyFiltration w.W Z')) ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ≤ 4 * sd.e + 2 * (sd.e * sd.T) := by
+    have hb : dist (w.polynomialIdentity P x' ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ≤ sd.e := by
       refine (distBound _ _ _ _).trans ?_
       rw [dist_self, add_zero]
       exact h2 E' hEImpl
-    linarith [dist_triangle (w.polynomialIdentity P (x' ⊞₂ s' • entropyFiltration w.W Z')) (w.polynomialIdentity P x' ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z'))]
+    linarith [dist_triangle (w.polynomialIdentity P (x' ⊞₂ s' • entropyFiltration w.W Z')) (w.polynomialIdentity P x' ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z')) ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z'))]
   have hf := (algebraMapIdentity_552 w sd hZImpl hH hs).2.2
   have hf' := (algebraMapIdentity_552 w sd hZ' hHImpl hs').2.2
   have n1 : radius (x ⊞₂ s • entropyFiltration w.W Z) ≤ N + sd.T := by
@@ -227,15 +227,15 @@ theorem powLeMatrix_22 {sd : UltrafilterTendstoAtTopRepData} (hc : w.algebraMapI
     exact hd.trans (add_le_add hN' hf')
   have r1 := (w.polynomialIdentityIdentity_4 hSp (x ⊞₂ s • entropyFiltration w.W Z)).2
   have r2 := (w.polynomialIdentityIdentity_4 hSp (x' ⊞₂ s' • entropyFiltration w.W Z')).2
-  have hab : |radius (x ⊞₂ s • entropyFiltration w.W Z) - radius ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z))| ≤ 4 * sd.e + 2 * (sd.e * sd.T) := by
+  have hab : |radius (x ⊞₂ s • entropyFiltration w.W Z) - radius ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z))| ≤ 4 * sd.e + 2 * (sd.e * sd.T) := by
     rw [← r1]
     exact (abs_dist_sub_le _ _ 0).trans b1Impl
-  have hab' : |radius (x' ⊞₂ s' • entropyFiltration w.W Z') - radius ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z'))| ≤ 4 * sd.e + 2 * (sd.e * sd.T) := by
+  have hab' : |radius (x' ⊞₂ s' • entropyFiltration w.W Z') - radius ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z'))| ≤ 4 * sd.e + 2 * (sd.e * sd.T) := by
     rw [← r2]
     exact (abs_dist_sub_le _ _ 0).trans b2Impl
-  have hD3EqAdd : |dist (w.polynomialIdentity P (x ⊞₂ s • entropyFiltration w.W Z)) (w.polynomialIdentity P (x' ⊞₂ s' • entropyFiltration w.W Z')) - dist ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z'))| ≤
+  have hD3EqAdd : |dist (w.polynomialIdentity P (x ⊞₂ s • entropyFiltration w.W Z)) (w.polynomialIdentity P (x' ⊞₂ s' • entropyFiltration w.W Z')) - dist ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z'))| ≤
       2 * (4 * sd.e + 2 * (sd.e * sd.T)) := by
-    have hdd := dist_dist_dist_le (w.polynomialIdentity P (x ⊞₂ s • entropyFiltration w.W Z)) (w.polynomialIdentity P (x' ⊞₂ s' • entropyFiltration w.W Z')) ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z'))
+    have hdd := dist_dist_dist_le (w.polynomialIdentity P (x ⊞₂ s • entropyFiltration w.W Z)) (w.polynomialIdentity P (x' ⊞₂ s' • entropyFiltration w.W Z')) ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z'))
     rw [Real.dist_eq] at hdd
     exact hdd.trans ((add_le_add b1Impl b2Impl).trans (le_of_eq (by ring)))
   have hDr : dist (w.polynomialIdentity P (x ⊞₂ s • entropyFiltration w.W Z)) (w.polynomialIdentity P (x' ⊞₂ s' • entropyFiltration w.W Z')) ≤
@@ -247,7 +247,7 @@ theorem powLeMatrix_22 {sd : UltrafilterTendstoAtTopRepData} (hc : w.algebraMapI
   have key := absLeHab (α := 4 * sd.e + 2 * (sd.e * sd.T)) (γ := 5 * sd.e + 4 * (sd.e * sd.T))
     (valueNonneg _) (valueNonneg _) (valueNonneg _) (valueNonneg _) dist_nonneg dist_nonneg
     (by linarith) (by linarith) hab hab' (w.distBound_24 P _ _) (h5.trans (le_of_eq (by ring))) hD3EqAdd n1 n2Impl hDr
-  change |conePairing (x ⊞₂ s • entropyFiltration w.W Z) (x' ⊞₂ s' • entropyFiltration w.W Z') - conePairing ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.coneImpl P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z'))| ≤ _ at key
+  change |conePairing (x ⊞₂ s • entropyFiltration w.W Z) (x' ⊞₂ s' • entropyFiltration w.W Z') - conePairing ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a i) (E i)) ⊞₂ s • w.polynomialIdentity P (entropyFiltration w.W Z)) ((boxSum Finset.univ fun i => w.derivationInProof.localDigitFiltration P sd.n (a' i) (E' i)) ⊞₂ s' • w.polynomialIdentity P (entropyFiltration w.W Z'))| ≤ _ at key
   have hK := addLePow_134 he hT hMulLeOne_5 inlInr
   obtain ⟨k1Impl, k2Impl⟩ := abs_le.mp (key.trans hK)
   constructor <;> linarith

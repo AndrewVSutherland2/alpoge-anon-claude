@@ -45,7 +45,7 @@ lemma subringGtPow_3 (p1 : SiegelModularVarieties.F.colIdentityMemValuationSubri
     rw [pow_add, ← mul_assoc]
     exact this.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (V.nn _) (le y hy _ (hL (S.supportedMembership_3 fun a => (t.1 a).1))) a)
       (by positivity))
-  obtain ⟨A, b, b0Impl, hb⟩ := aevalMemSubmodule L _ g f (e' + a) C pr (pNotMemAlgebraicNumbers artinLSeriesLocalResolutionDataEq g0Impl) fun y hy g1 => ⟨grImpl y hy g1, (H y hy g1).1⟩
+  obtain ⟨A, b, b0Impl, hb⟩ := aevalMemSubmodule L _ g f (e' + a) C pr (pNotMemAlgebraicNumbers mem_zeroLocus_vanishingIdeal_self g0Impl) fun y hy g1 => ⟨grImpl y hy g1, (H y hy g1).1⟩
   refine ⟨A, ?_, b, b0Impl, fun y hy b1Impl => (hb y hy b1Impl).2 ▸ grImpl y hy (hb y hy b1Impl).1, fun R x' x₁ c p q o hp hq =>
     ib L _ _ b R pr b0Impl fun B => ⟨C * max 1 B ^ e' * max 1 B ^ a, fun y hy b1Impl hB => ?_⟩⟩
   · obtain ⟨y, hy, b1Impl, f1⟩ := nz b b0Impl
@@ -101,7 +101,7 @@ theorem matrixIff_4 {P : MvPolynomial σ ℤ} (h : matrixInProof_9 R P) : matrix
 theorem aevalIdentity_14 {k : snocLast} (x : σ → k) (P : MvPolynomial σ ℤ) : ((aeval x P : k) : ℂ) = aeval (fun i => (x i : ℂ)) P := by
   induction P using MvPolynomial.induction_on <;> simp [*]
 attribute [local irreducible] A
-variable (b : ContainsSpecialLinearImpl R)
+variable (b : IsLarge R)
 include b
 theorem ackBound {m i e s t E : ℕ} (l : m + i + e ≤ R) (l' : s ≤ R) (hE : E = 3 ^ i * e) (ht : t = 2 * E * s + s + 1) :
     t * i + 1 + (2 * s * E + (m * t + E)) + (t + E + (m * t + E)) ≤ A 1 R := by
@@ -150,7 +150,7 @@ theorem top (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (existsC
     (u : ι → L) {c₀ : ι} (u0 : (u c₀).1 = 1) {Y : L → k} (hx : (fun q => (Y q : ℂ)) ∈ Yv fun a : L => RingHom.id ℂ a)
     (hI : ∀ a, I a ∈ Set.range u) {Q : L → MvPolynomial (Option (Fin s)) ℤ} (hQ : ∀ q, submoduleInProof_10 (Q q) R (2 ^ R) ∧
       aeval (fun o : Option _ => o.elim q.1 (Subtype.val ∘ I)) (Q q) = 0 ∧ aeval (fun o : Option _ => o.elim (Y q) (Y ∘ I)) (pderiv none (Q q)) ≠ 0)
-    {z : k} (z0 : z ≠ 0) (ht : t = 2 * E * s + s + 1) (b : ContainsSpecialLinearImpl R) (l : s + Fintype.card L + a + m ≤ R) (ind : Indep (Y ∘ I) (A 4 R))
+    {z : k} (z0 : z ≠ 0) (ht : t = 2 * E * s + s + 1) (b : IsLarge R) (l : s + Fintype.card L + a + m ≤ R) (ind : Indep (Y ∘ I) (A 4 R))
     (H : ∀ (v : AbsoluteValue k ℝ) (τ : ℝ), 0 ≤ τ → (∀ p q, v (p + q) ≤ Real.exp τ * max (v p) (v q)) → ∀ (x x₁ : Fin s → L) c (p q : L),
       IsPrimeMvPolynomialCondition.SubringLamCondition δ L₀ n (Subtype.val '' {q | v (Y q) ≤ 1}) (x ·) (x₁ ·) → p.1 = rangeNatDegree_2 δ (x₁ ·) → q.1 = (rangeNatDegree_2 δ (x ·))⁻¹ →
         v (z * (Y (u c) ^ t * Y p ^ E * Y q ^ a)) ≤ Real.exp (m * τ)) :

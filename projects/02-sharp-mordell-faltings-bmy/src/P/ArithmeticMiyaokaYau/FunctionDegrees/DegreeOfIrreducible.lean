@@ -183,7 +183,7 @@ theorem adjoinEqTop_38 : adjoin ℂ (Set.range (gen G)) = ⊤ := by
   exact div_mem (hm a) (hm b)
 end
 
-def rootSharpMordellConjecture_4 (G : MvPolynomial (Fin 2) ℂ) (hG : Irreducible G) : FieldAlgTopParData :=
+def planeCurveFunctionField (G : MvPolynomial (Fin 2) ℂ) (hG : Irreducible G) : FieldAlgTopParData :=
   haveI : (Ideal.span {G}).IsPrime := (Ideal.span_singleton_prime hG.ne_zero).2 hG.prime
   { K := FractionRing (Q G)
     aevalEqAlgebraMap := degreeOfCardBound (gen G) G hG (aevalIff_64 G) (adjoinEqTop_38 G)
@@ -191,7 +191,7 @@ def rootSharpMordellConjecture_4 (G : MvPolynomial (Fin 2) ℂ) (hG : Irreducibl
     top := adjoinEqTop_38 G }
 
 theorem aevalEqZero_79 (G : MvPolynomial (Fin 2) ℂ) (hG : Irreducible G) :
-    aeval (rootSharpMordellConjecture_4 G hG).z G = 0 := by
+    aeval (planeCurveFunctionField G hG).z G = 0 := by
   have : (Ideal.span {G}).IsPrime := (Ideal.span_singleton_prime hG.ne_zero).2 hG.prime
   exact (aevalIff_64 G G).2 dvd_rfl
 

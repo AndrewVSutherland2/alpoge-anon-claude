@@ -14,7 +14,7 @@ open PureShimura Set SiegelOptimalBounds
 attribute [local instance] measureInProof_2
 variable {D : Dt} {Γ N : Subgroup (memPts D.n)} {i R : ℕ}
 theorem isIntegralDistinct (h : Index D.L D.y₀ Γ i) : DimCondition D.L D.y₀ Γ := ⟨h.1, h.2.elim fun T k => ⟨T, T.finite_toSet, k.2⟩⟩
-variable (lv : F.CanonicalHeightsImpl) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : GaussianRealDistCondition)
+variable (lv : F.MemCongruenceSubgroupIff) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) (evalEqOne : GaussianRealDistCondition)
 include lv isHomogeneousIdentity
 theorem isAlgClosedIsLocalRing (h : Index D.L D.y₀ Γ i) : Closed D.L D.y₀ Γ = SiegelModularVarieties.F.ClosedImpl D.X (mvPolynomialInProof_2.coeffEqSign D Γ) :=
   funext fun W => propext (isHomogeneousIdentity D Γ (fun γ g => mvPolynomialInProof_2.subMembershipMembership lv (h.1 γ g)) W)
@@ -62,7 +62,7 @@ end PureShimuraBounds.B.toLexInProof
 namespace PureShimuraBounds.B
 open PureShimura SiegelOptimalBounds toLexInProof
 
-theorem factorialBoundMatrix (lv : F.CanonicalHeightsImpl) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) : CanonicalHeightsBaseCondition_2 := fun evalEqOne finrankEqProd D Λ Γ R C factorialBound a b finsuppAntidiagIffDegree h => by
+theorem factorialBoundMatrix (lv : F.MemCongruenceSubgroupIff) (isHomogeneousIdentity : mvPolynomialInProof_2.MatrixIsHomogeneousCondition) : CanonicalHeightsBaseCondition_2 := fun evalEqOne finrankEqProd D Λ Γ R C factorialBound a b finsuppAntidiagIffDegree h => by
   obtain ⟨T, t1, t2⟩ := b.2
   obtain ⟨T', hBLeMax, hCLeMax⟩ := a.2
   obtain ⟨N, U, n1, n2Impl, toNNRealSubmodule, powBoundInProof_3, addLePow⟩ := sMemEval (H := D.subMembership 1) (fun γ g => t2 γ (mvPolynomialInProof_2.subgroupEquiv_2 lv g)) fun γ g => hCLeMax γ (mvPolynomialInProof_2.subgroupEquiv_2 lv g)

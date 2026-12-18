@@ -30,8 +30,8 @@ theorem mvPolynomialNeAeval (s : N ≃ₐ[K] N) (i : σ) (a : N) : D i (s a) = s
   exact s.symm_apply_eq.1 (congrArg (fun F : σ → Derivation k N N => F i a) e)
 theorem evalIdentity_343 (s : N ≃ₐ[K] N) (u : σ → N) : evalInProof D (s ∘ u) = s (evalInProof D u) :=
   (congrArg Matrix.det (Matrix.ext fun a b => mvPolynomialNeAeval vEqZero f s a (u b))).trans ((s : N →+* N).map_det (Matrix.of fun a b => D a (u b))).symm
-theorem fderivIdentity (s : N ≃ₐ[K] N) {g : N} (h : g ∈ ratFuncSubmodule D m) : s g ∈ ratFuncSubmodule D m := iffRelativeInequalityAt.2 fun O o => by
-  obtain ⟨u, p, q⟩ := iffRelativeInequalityAt.1 h _ (comapInProof s o)
+theorem fderivIdentity (s : N ≃ₐ[K] N) {g : N} (h : g ∈ ratFuncSubmodule D m) : s g ∈ ratFuncSubmodule D m := iffBoundedByJacobianPow.2 fun O o => by
+  obtain ⟨u, p, q⟩ := iffBoundedByJacobianPow.1 h _ (comapInProof s o)
   rw [one_mul, ← map_pow, ValuationSubring.valuation_le_iff] at q
   obtain ⟨a, rfl⟩ := q
   refine ⟨s ∘ u, p, ?_⟩
@@ -45,9 +45,9 @@ theorem analyticAtEqFderivGt (f' : subringInProof_4 (k := k) (algebraMap K N ∘
     (evalIdentity_343 vEqZero (z := z' ∘ e) (subringInProof_97 f' e) s _).symm.trans (congrArg _ (funext fun i => s.commutes _))
   rw [← q] at c0 hc
   refine ⟨c, (_root_.map_ne_zero _).1 c0, fun m g => ?_⟩
-  rw [subringIffAlgebraMap, subringIffAlgebraMap, iffRelativeInequalityAt, iffRelativeInequalityAt]
+  rw [subringIffAlgebraMap, subringIffAlgebraMap, iffBoundedByJacobianPow, iffBoundedByJacobianPow]
   refine forall₂_congr fun O _ => ?_
-  rw [← relativeInequalityAtIff D' e]
+  rw [← boundedByJacobianPowIff D' e]
   refine exists_congr fun u => and_congr_right fun _ => ?_
   rw [hc D f u, map_mul, map_mul, map_mul, map_pow, map_pow, mul_pow, mul_left_comm]
   exact (mul_le_mul_iff_right₀ (pow_pos (O.valuation.pos_iff.2 c0) m)).symm
@@ -97,5 +97,5 @@ theorem traceEqRank_2 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (un
     obtain ⟨m, m0, g, g0Impl, h⟩ := (factorialBound k N f.fg σ _ D f ι x).1 gt
     refine ⟨m + ∑ _s ∈ Finset.univ.erase (1 : N ≃ₐ[K] N), m, by omega, Algebra.norm K g, Algebra.norm_ne_zero_iff.2 g0Impl, fun O o => ?_⟩
     rw [Algebra.norm_eq_prod_automorphisms, ← Finset.mul_prod_erase _ _ (Finset.mem_univ 1)]
-    exact ((h O o).mul (relativeInequalityAtMemProd _ (γ := fun _ => 1) fun s _ => iffRelativeInequalityAt.1 (fderivIdentity vEqZero f s (mulIff_42.1 h).1) O o)).mono (by rw [Finset.prod_const_one, mul_one])
+    exact ((h O o).mul (boundedByJacobianPowMemProd _ (γ := fun _ => 1) fun s _ => iffBoundedByJacobianPow.1 (fderivIdentity vEqZero f s (mulIff_42.1 h).1) O o)).mono (by rw [Finset.prod_const_one, mul_one])
 end UniformPoints.OfCompAlgebraMapRingEquivClassTheory.P

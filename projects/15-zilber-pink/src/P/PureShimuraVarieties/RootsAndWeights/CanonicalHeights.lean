@@ -89,7 +89,7 @@ structure subringInProof (U : Finset ι) : Prop where
       (∀ σ, e i * ringHomEqSupport (ν σ) - ringHomEqSupport (ν σ) * e i = μ σ i • e i) ∧ ∀ j, (i ≠ j → B i j ≤ 0 ∧ e i * (e j)ᵀ = (e j)ᵀ * e i) ∧
         (e j * (e j)ᵀ - (e j)ᵀ * e j) * e i - e i * (e j * (e j)ᵀ - (e j)ᵀ * e j) = B i j • e i) ∧
     IsLeast {W : Submodule ℂ (PrimrecConstCondition ι) | (∀ X ∈ W, mvPolynomialInProof_2 X W) ∧ ∀ i, e i ∈ W ∧ (e i)ᵀ ∈ W} submoduleInProof_681
-def artinLSeriesFilter (U : Fin 2 → Finset ι) (K K' : PrimrecConstCondition ι) : Prop := ∀ σ, ∀ X ∈ 𝔪, PpImpl (ν σ) X → fderivEqAdd (U 0) * X = -(X * fderivEqAdd (U 0)) →
+def TransverseInvolutions (U : Fin 2 → Finset ι) (K K' : PrimrecConstCondition ι) : Prop := ∀ σ, ∀ X ∈ 𝔪, PpImpl (ν σ) X → fderivEqAdd (U 0) * X = -(X * fderivEqAdd (U 0)) →
   fderivEqAdd (U 1) * (K' * X * K) = -(K' * X * K * fderivEqAdd (U 1)) → X = 0
 def addSubgroupInProof_2 (U : Fin 2 → Finset ι) (K' : PrimrecConstCondition ι) : Prop := #(U 0) = #(U 1) ∧ ∀ V : Fin 2 → Finset ι,
   (∀ i, V i = U i ∨ (V i = (U i)ᶜ ∧ #(V i) = #(U i))) → #(U 0) ≤ (inlGtInr (V 1) * K' * inlGtInr (V 0)).rank + 1
@@ -108,13 +108,13 @@ def IsTranscendenceBasisSubringCondition (P : ∀ {r : ℕ} (_ : Matrix (Fin r) 
   ∀ r A ϖ s col (E : IntermediateField ℚ ℂ) (η : Fin r → ℝ) (μ : (ℂ ≃+* ℂ) → submoduleZMod_13 r), submoduleInProof_90 A ϖ s col →
     (∀ i, (η i : ℂ) ∈ E ∧ 0 < η i * (-1) ^ μ (.refl ℂ) i) → (∀ σ v, SubmoduleMatrixCondition A univ v → |v ⬝ᵥ μ σ| ≤ 1) →
     P A (Set.range μ) ϖ s E (fun p => ∏ i, (η i : ℂ) ^ p.1 i) (fun σ p => p.1 ⬝ᵥ μ σ) (ofRealIdentity_4 A ϖ s col)
-def CanonicalHeightsImpl : Prop := IsTranscendenceBasisSubringCondition fun A 𝓜 ϖ s E h ν 𝔪 => subringInProof_5 (𝔪 univ) ∧ (∀ C, subgroupEquiv_3 (𝔪 univ) C → ∃ c : ℂ, C = c • 1) ∧
+def MinusculeLieAlgebraSimple : Prop := IsTranscendenceBasisSubringCondition fun A 𝓜 ϖ s E h ν 𝔪 => subringInProof_5 (𝔪 univ) ∧ (∀ C, subgroupEquiv_3 (𝔪 univ) C → ∃ c : ℂ, C = c • 1) ∧
   (∀ (U : Finset s) C, (∀ X ∈ 𝔪 univ, X * inlGtInr U = inlGtInr U * X → C * X = X * C) → C * inlGtInr U = inlGtInr U * C) ∧ ∀ I I' β, MvPolynomialTotalDegreeCondition A 𝓜 I I' β →
     ∀ i π, subringInProof E h ν (𝔪 I) (𝔪 (I' i)) (mvPolynomialInProof_6 s (I' i) π) ∧ ∀ o ∈ I' i, ∀ X ∈ 𝔪 (I' i),
       (X * X * inlGtInr (mvPolynomialInProof_6 s (I' i) π)).trace * #{m ∈ s | wt A ϖ m o = 1} =
         (X * X).trace * #{m ∈ s | Even (primrecSucc (I' i) m + π) ∧ wt A ϖ m o = 1}
 def SubgroupEquivMvPolynomialCondition : Prop := IsTranscendenceBasisSubringCondition fun A 𝓜 ϖ s E h ν 𝔪 => ∀ I I' β π, MvPolynomialTotalDegreeCondition A 𝓜 I I' β → ∃ K K', (∀ I₁, I ⊆ I₁ → SingleSubmoduleCondition E h ν (𝔪 I₁) K K') ∧
-  (∀ C, subgroupEquiv_3 (𝔪 I) C → C * K = K * C) ∧ artinLSeriesFilter ν (𝔪 I) (fun i => mvPolynomialInProof_6 s (I' i) (π i)) K K' ∧
+  (∀ C, subgroupEquiv_3 (𝔪 I) C → C * K = K * C) ∧ TransverseInvolutions ν (𝔪 I) (fun i => mvPolynomialInProof_6 s (I' i) (π i)) K K' ∧
   ∀ col, matrixInProof_55 A 𝓜 ϖ s col I' β π → addSubgroupInProof_2 (fun i => mvPolynomialInProof_6 s (I' i) (π i)) K'
 def RangeAlgebraMapCondition : Prop := IsTranscendenceBasisSubringCondition fun A 𝓜 ϖ s _ h ν 𝔪 => ∀ I' π n (g : Fin n → _), HasDerivAtCondition A 𝓜 ϖ s I' π g → MaskCondition A (univ.image g) →
   ∃ U', subfieldInProof_2 h ν (𝔪 I') (𝔪 (univ.image g)) (mvPolynomialInProof_6 s I' π) U'

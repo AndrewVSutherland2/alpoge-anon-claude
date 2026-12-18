@@ -8,7 +8,7 @@ import P.ClassFieldTheory.ExplicitFormulaBounds.IntegralEqMul2
 import P.ClassFieldTheory.ExplicitFormulaBounds.SumLeMul2
 import P.ClassFieldTheory.ExplicitFormulaBounds.HasSumGtLogDeriv
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace Core
 namespace IsCompactContDiffCondition
 
@@ -214,4 +214,4 @@ theorem logDerivEqSum (x : ℝ) (hx : 2 ≤ x) (r : ℕ) (hr : r ≤ 1) :
 
 end IsCompactContDiffCondition
 end Core
-end DeductionImpl
+end ClassFieldTheory

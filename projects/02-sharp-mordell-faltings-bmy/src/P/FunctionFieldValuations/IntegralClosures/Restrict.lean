@@ -1,4 +1,4 @@
-import P.FunctionFieldValuations.IntegralClosures.GeneralPosition
+import P.FunctionFieldValuations.IntegralClosures.IsLocalGenerator
 
 noncomputable section
 namespace Arithmetic.FunctionFieldValuations.BivariateAevalAevalTheory
@@ -10,12 +10,12 @@ variable {K L : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field L] [Algebra 
   {W : ValuationSubring K} [H : RealDepData W] {f x y z : L} {U U' : ValuationSubring L} {b b' : AnalyticOnNhdSubfieldCondition L W} {V : OrderEmbOfFinCondition L W}
   {m : ℕ} {Q : Fin m → valuationSubringInProof K L} (ν : ValuationSubringTranscendentalPair W f Q)
 
-theorem GeneralPositionImpl.mvPolynomialIdentity {d : Derivation K L L} {C : Dv K L} {O : Subring L} {l : L} (g : GeneralPositionImpl ν d C O l) (hd : d ≠ 0)
+theorem IsLocalGenerator.mvPolynomialIdentity {d : Derivation K L L} {C : Dv K L} {O : Subring L} {l : L} (g : IsLocalGenerator ν d C O l) (hd : d ≠ 0)
     (hb : b.1 ∈ isReducedCompleteOrthogonal W f) (e : b.detLog f = O) : b.1.V.valuation (l / d f) = 1 := by
   obtain ⟨δ, -, D⟩ := polynomialIdentityIdentity_22 hd hb
   exact b.1.polynomialIdentityIffValuation_2.1 (g.closed b hb e f δ D).1
 
-theorem GeneralPositionImpl.matrixIdentity_3 {d : Derivation K L L} {C : Dv K L} {l η : L} {k : ℕ} (g : GeneralPositionImpl ν d C (b.detLog f) l) (hd : d ≠ 0)
+theorem IsLocalGenerator.matrixIdentity_3 {d : Derivation K L L} {C : Dv K L} {l η : L} {k : ℕ} (g : IsLocalGenerator ν d C (b.detLog f) l) (hd : d ≠ 0)
     (hb : b.1 ∈ isReducedCompleteOrthogonal W f) (hr : f ∈ b.ring) (hη : MonicSubalgebraMetricCondition W d k (C + ∑ j, mvPolynomialEqAeval (Q j)) f η) :
     SubringCondition_4 (b.detLog f) (η / l ^ k) := by
   have hValuePos_3 : η ≠ 0 := fun i => by simpa [i] using hη.1 _ hb

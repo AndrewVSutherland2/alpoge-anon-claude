@@ -27,7 +27,7 @@ theorem injectivePos (he : ∀ l, pos (e l) = euclideanSpaceSingle l) : (liouvil
   have := injectiveInProof_36 ((he (0, true)).symm.trans ((congrArg pos h).trans (he (1, true))))
   simp at this
 
-theorem pushCutAndInteriorCoordinates (he : ∀ l, pos (e l) = euclideanSpaceSingle l) (Q : Type) [Fintype Q] [DecidableEq
+theorem pushCellIndicator (he : ∀ l, pos (e l) = euclideanSpaceSingle l) (Q : Type) [Fintype Q] [DecidableEq
     Q] [Nonempty Q]
     {X Y : Λ → Type} [∀ p, Fintype (X p)] [∀ p, Fintype (Y p)] {x : (∀ p, X p) → ℚ} {b : (∀ p, Y p)
         → ℚ}
@@ -41,7 +41,7 @@ theorem pushCutAndInteriorCoordinates (he : ∀ l, pos (e l) = euclideanSpaceSin
       (∀ i, ℓ i ≠ 0 → a * f.val (labelledTensor (ℓ i) id) + ρ i ≤ f.val (labelledTensor b id)) →
       (∑ i, f.d (e (i, true)) (e (i, false))) * Real.log (Fintype.card Q) ≤ f.val (labelledTensor x id) +
           f.val (labelledTensor b id)) :
-    MemExpCondition MemConstMaxMaxData.memUniv (push e (cutAndInteriorCoordinates Q)) (tensorKroneckerProduct x b) := by
+    MemExpCondition MemConstMaxMaxData.memUniv (push e (cellIndicator Q)) (tensorKroneckerProduct x b) := by
   haveI : Nonempty Λ := ⟨e (0, true)⟩
   refine MemExpCondition.expBound_12 (hx.1.kroneckerMapEqTrace hb.1) (valueNeZero_9 hx.2 hb.2) fun f hf => ?_
   rw [f.push', Function.id_comp, f.mul x b id hx.2 hb.2]
@@ -101,7 +101,7 @@ theorem integralBound_5 (F : Flat) (hF : F.MemUnivCondition) (hF' : F.IsPositive
           →
         (∀ G : Flat, G.MemUnivCondition → G.IsPositivelyHomogeneous → (∀ i, G.val (l i) ≤ F.val (l i) + δ) → v ≤ G.val x) →
         ∃ (w : ℕ) (Y : Λ → Type) (_ : ∀ p, Fintype (Y p)) (b : (∀ p, Y p) → ℚ), 2 ≤ w ∧ Integral b ∧
-          MemExpCondition MemConstMaxMaxData.memUniv (push e (cutAndInteriorCoordinates (Fin w))) (tensorKroneckerProduct (tensorPower ϱ (push (π ∘ x.y) x.T)) b) ∧
+          MemExpCondition MemConstMaxMaxData.memUniv (push e (cellIndicator (Fin w))) (tensorKroneckerProduct (tensorPower ϱ (push (π ∘ x.y) x.T)) b) ∧
           ∑ p, Real.log (Fintype.card (Y p)) ≤ B * N ∧ (∀ z, |(b z : ℝ)| ≤ Real.exp (B * N)) ∧
           Real.log w ≤ B * N ∧ F.val (labelledTensor b pos) ≤ 32 * Real.log w - ϱ * (v - κ * N) := by
   obtain ⟨κ', hκ', hInfinitePlaceEqLeMaxLeft, sideInProof_6⟩ := expBound_14 l hδ hκ
@@ -116,12 +116,12 @@ theorem integralBound_5 (F : Flat) (hF : F.MemUnivCondition) (hF' : F.IsPositive
     refine ⟨fun i => push (π ∘ (l i).y) ((q i : ℚ) • (l i).T), fun i => (hLogLePow_13 i).push _,
       fun i hi => pushNeZero (smul_ne_zero (hq' i) hi) _, fun G i => ?_⟩
     rw [G.push', Function.id_comp, G.smul (hq' i)]
-  have hComapSubmoduleEqPolynomial : ∀ i, (F.comapSubmodule pos).val (labelledTensor (ℓ i) id) = F.val (labelledTensor (l i).T (pos ∘ π ∘ (l i).y)) :=
+  have hComapSubmoduleEqPolynomial : ∀ i, (F.comap pos).val (labelledTensor (ℓ i) id) = F.val (labelledTensor (l i).T (pos ∘ π ∘ (l i).y)) :=
     fun i => hIdealInclusionEqDifPos _ i
-  obtain ⟨c, hc, hcat⟩ := polynomialBound_16 (F.comapSubmodule pos)
+  obtain ⟨c, hc, hcat⟩ := polynomialBound_16 (F.comap pos)
     (injectivePos he) (len := fun z => dist (pos z.1) (pos z.2))
     (fun z hz => dist_pos.2 (hpos.ne (liouvilleIff.1 hz).1))
-    (fun z _ => by rw [TensorValuation.comapSubmoduleIdentity_4, F.d_eq_dist])
+    (fun z _ => by rw [TensorValuation.comapIdentity_4, F.d_eq_dist])
     hMultiplicative (hValueNonneg_25 i₀ h₀)
   obtain ⟨ϱ, hLamBound_3⟩ := exists_nat_gt (2 * c / κ)
   have hValueNonneg_43 : (0 : ℝ) < ϱ := (div_nonneg (by linarith) hκ.le).trans_lt hLamBound_3
@@ -167,7 +167,7 @@ theorem integralBound_5 (F : Flat) (hF : F.MemUnivCondition) (hF' : F.IsPositive
       linarith [mul_nonneg hValueNonneg_43.le (hu ▸ le_max_left _ _ : (0 : ℝ) ≤ u)]) hc
     linarith [mul_nonneg (add_nonneg (by positivity : (0 : ℝ) ≤ ϱ * Fintype.card Λ) ht0Impl.le) inlInr]
   haveI : Nonempty (Fin w) := ⟨⟨0, by omega⟩⟩
-  refine ⟨w, Y, inferInstance, b, hw2Impl, hbIImpl, pushCutAndInteriorCoordinates he (Fin w)
+  refine ⟨w, Y, inferInstance, b, hw2Impl, hbIImpl, pushCellIndicator he (Fin w)
     ⟨(hxI.push _).finrankEqSubmodule _, valueNeZero_8 (pushNeZero hx0 _) _⟩ ⟨hbIImpl, hb0Impl⟩ ℓ a
     _ hbs fun f hf hd expLeExp_5 => ?_, hAlgebraMapEqHb.trans hB, fun z => (hbz z).trans (Real.exp_le_exp.2 hB),
     by linarith [mul_nonneg (by positivity : (0 : ℝ) ≤ ϱ * Fintype.card Λ) inlInr,
@@ -188,7 +188,7 @@ theorem integralBound_5 (F : Flat) (hF : F.MemUnivCondition) (hF' : F.IsPositive
         mul_le_mul_of_nonneg_right hax (Real.log_natCast_nonneg w)]
     · linarith [mul_le_mul_of_nonneg_left (hu ▸ max_le (f.valueNonneg_3 _) h3 : u ≤ _) hValueNonneg_43.le,
         mul_le_mul_of_nonneg_right hax (Real.log_natCast_nonneg w)]
-  · rw [TensorValuation.comapSubmoduleIdentity_14, Function.comp_id] at hbF
+  · rw [TensorValuation.comapIdentity_14, Function.comp_id] at hbF
     linarith [mul_le_mul_of_nonneg_left hu1 hValueNonneg_43.le, mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left (by linarith : κ' ≤ κ / 4) hValueNonneg_43.le) inlInr,
       le_mul_of_one_le_right (mul_nonneg hValueNonneg_43.le hκ.le) hN]

@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.SubmoduleLeLog
 public import P.ResidueBoxFamilies.ProductApproximation.PowLeSqrt
 public import P.ResidueBoxFamilies.ProductApproximation.PowBound
 public import P.ResidueBoxFamilies.ProductApproximation.ExistsMatrixCard
-public import P.ResidueBoxFamilies.ProductApproximation.HUSqrtNonneg
+public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.ProductApproximation.ExistsMatrixCard4
 public import P.ResidueBoxFamilies.ProductApproximation.ExistsMatrixCard2
 public import P.ResidueBoxFamilies.ProductApproximation.FinProdFinEquivMin
@@ -19,7 +19,7 @@ open scoped NNReal BigOperators
 
 noncomputable section
 
-namespace ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+namespace ArtinLSeries.ProductFamilyEstimates.SubringCondition_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
@@ -86,7 +86,7 @@ theorem existsCardLog (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
     hN₃ hPowBound_135 hOneBound_54 s2InProof hLogBound_68 he logInProof_151 hLogIdentity_85 he₀ hR0Impl hRBound_2 hD0 hDLeMul_2 hONonneg_2 ho hCoeffMemExpBound hDW hε0 hs hsn s0
   have hT : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
-  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans hst.isDedekindDomainNeIsIntegral.hPowLeH
+  have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans hst.scales.hPowLeH
   have hΘ : (100 : ℝ) ≤ Θ := hst.step.ge
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith
   have hValueNonneg_21 : 0 < η := hst.hValuePos_2
@@ -263,4 +263,4 @@ theorem existsCardLog (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
   · exact hPowIdentity_59
   · exact le_of_eq (by ring)
 
-end ArtinLSeries.CutOutInWeightImpl.SubringCondition_2
+end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2

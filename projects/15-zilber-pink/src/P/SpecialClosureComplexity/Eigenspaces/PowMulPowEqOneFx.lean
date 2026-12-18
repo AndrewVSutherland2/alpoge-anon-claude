@@ -193,7 +193,7 @@ theorem subMembershipStrictBound {M : ℕ} (M0 : 0 < M) (sp : ∀ x, π *ᵥ x =
     · rw [← sub_mul, ← mul_sub]
       exact ((finrankEqProd (b3Impl _ ⟨_, inv_mem m, rfl⟩).1 _).trans (nlImpl (b3Impl _ ⟨_, m, rfl⟩).1 _)).trans_lt d
   have padicIntDistinct : ∀ y, ad D.L ℚ_[l] y ∈ nonUnitalSubalgebra P P' → y - P *ᵥ y ∈ W := fun y li => (hW _).2 (powPosFilterUpwards _ (by
-    rw [subIdentity]; exact sub_mem li (r.linearIndependentAdjoin (r.pp y))) (r.hCIdentity_2 _ (r.arithmeticActionImpl li.1)))
+    rw [subIdentity]; exact sub_mem li (r.linearIndependentAdjoin (r.pp y))) (r.hCIdentity_2 _ (r.ad_sub_mulVec_mul_eq_zero li.1)))
   obtain ⟨o, oneMemPow, powBoundInProof⟩ := submoduleEqV (K := ℚ_[l]) D.mem
   have z : ∀ b ∈ o (W ⊓ LinearMap.range P.mulVecLin), P *ᵥ b = 0 := fun b submoduleInProof_8 => by
     have k2Impl : ∀ y, ad D.L ℚ_[l] (P *ᵥ y) ∈ submoduleInProof_31 {P *ᵥ b} ⊥ := hEqInProof_40 _ fun γ m a x valuationBound => by
@@ -256,7 +256,7 @@ theorem normEqPow_6 (mk : lieInProof D.n) {M : ℕ} (M0 : 0 < M) (c : M.Coprime 
     rw [mulVec_mulVec, ← charZeroGt, ← map_mul, oneLtValuation, map_mul, charZeroGt, ← mulVec_mulVec, hz, mulVec_zero]
   have fx : ∀ (K : Type) [Field K] [CharZero K] g z, CharZeroDetCondition D.L (idealEqFinrank K π) (idealEqFinrank K π') g → ad D.L K z * idealEqFinrank K π = idealEqFinrank K π * ad D.L K z →
       g *ᵥ idealEqFinrank K π *ᵥ z = idealEqFinrank K π *ᵥ z → g *ᵥ z = z := fun K _ _ g z a c f => by
-    have := a.aevalEqU ((r.map K).hCIdentity_2 _ ((r.map K).arithmeticActionImpl c))
+    have := a.aevalEqU ((r.map K).hCIdentity_2 _ ((r.map K).ad_sub_mulVec_mul_eq_zero c))
     rwa [mulVec_sub, f, sub_left_inj] at this
   have pderivGt := r.map ℚ_[l]
   have st := fx _ s (fun i => (t i : ℚ_[l])) a (by rw [← charZeroGt, ← map_mul, oneLtValuation, map_mul]) (h _ (pderivGt.pp _) (mvPolynomialIff _ _ (valueEqZero_5 _))).1

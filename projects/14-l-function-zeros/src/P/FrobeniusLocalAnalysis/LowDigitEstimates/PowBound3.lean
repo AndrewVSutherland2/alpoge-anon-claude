@@ -1,7 +1,7 @@
 module
 
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.PrimeAlgebraicNumbers
-public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.MatrixEqZero
+public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.IsUniformLocalOfPi
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.MatrixLePow
 public import P.FrobeniusLocalAnalysis.MixedRadixResidues.PowEqLog
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.IndicatorOfNotMemIfNeg
@@ -63,7 +63,7 @@ theorem powBoundInProof_1639 {Z u eT : ℝ} (κ k : ℕ) (hZImpl : 100 ≤ Z) (h
   rw [complexInProof_8]
   nlinarith [mul_le_mul_of_nonneg_right hZ2 hw0]
 
-theorem powBoundInProof_672 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem powBoundInProof_672 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (m r₁ r₂ : ℕ) (F F' : ℕ → MvPolynomialSubringCondition L) (t : Option ι → ℕ × ℕ)
       (q : Option ι → ℕ) [∀ z, NeZero (q z)] (X : ∀ z, MixedSampleSpace → expIdentity E.w.D (q z)),
       (Fintype.card (Option ι) : ℝ) ≤ E.Z ^ κ → UltrafilterTendstoTendstoCharZero E m r₁ r₂ F F' → primeAlgebraicNumbers E m r₁ r₂ t q → E.LocalResolutionDataCondition X →
@@ -81,7 +81,7 @@ theorem powBoundInProof_672 (hH : QuantitativeImpl.NeZeroMeasurableConditionCond
   obtain ⟨hcR, hZT, -⟩ := hE
   obtain ⟨hm1, realInProof_34, hmn, -, hF, hF', -⟩ := hS
   obtain ⟨ht, -, hadm⟩ := hP
-  have hU : ∀ z, IsUniformLocal (X z) := HfHyTheory.artinLSeriesLocalResolutionData_4 hX
+  have hU : ∀ z, IsUniformLocal (X z) := HfHyTheory.isUniformLocal_of_pi hX
   have hIdealInclusionIdentity_8 : ∀ z, E.MatrixPosCardBitsData m (E.idealInclusion (F (t z).1)) (q z) := fun z =>
     ⟨hm1, hmn, realInProof_34, IsGaloisNeZeroTheory_2.subringIdealInclusion E (fun τ j => hF.2.2 _ (ht z).1 τ j), hadm z⟩
   have hIdealInclusionIdentity_17 : ∀ z, E.MatrixPosCardBitsData m (E.idealInclusion (F' (t z).2)) (q z) := fun z =>

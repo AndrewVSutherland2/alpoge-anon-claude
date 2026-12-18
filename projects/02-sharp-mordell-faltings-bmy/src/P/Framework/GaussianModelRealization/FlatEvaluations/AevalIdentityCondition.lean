@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ExpIdentity
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.AdjoinIdentityEqComap
 
 @[expose] public section
 

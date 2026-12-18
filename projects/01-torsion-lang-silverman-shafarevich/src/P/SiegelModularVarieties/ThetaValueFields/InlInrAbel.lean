@@ -24,7 +24,7 @@ theorem addEqW {f : ℂ → ℂ} {q : ℚ} (h : TendstoComapCondition f q) (n : 
   have := valueNeZero (q * n)
   rw [Function.comp, H u hu, mul_add, addEqMul, addEqMul]; field_simp
 
-theorem inlInrAbel (l1 : coefficientNormImpl) (l2Impl : TendstoFilterCondition) : SubringPrimeCondition_2 := by
+theorem inlInrAbel (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) : SubringPrimeCondition_2 := by
   rintro g M ⟨expInProof_148, ⟨𝒯, ⟨hM, -⟩, -⟩, -⟩ c₀ τ z R e l s₀ N s hl lamInProof_80 - - hR inlInr hspImpl hτ hz hN ha
   obtain ⟨N₀, hR0Impl⟩ : ∃ N₀, R.1 = 1 + N₀ := ⟨R.1 - 1, by abel⟩
   have hχ := aevalIdentityIdentity_15 l1 (N := 2) (Or.inl hR)

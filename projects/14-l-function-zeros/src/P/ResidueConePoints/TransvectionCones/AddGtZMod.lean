@@ -3,7 +3,7 @@ module
 public import P.ResidueConePoints.TransvectionCones.FinRangeReverse
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Surjective
 public import P.Framework.PrimePowerFiltrations.LiftingModels.EqvPerm
-public import P.Framework.PrimePowerFiltrations.EquivariantRules.GeneralPosition
+public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsUniformEncoding
 
 @[expose] public section
 

@@ -77,7 +77,7 @@ open MvPolynomial NumberField Module Arithmetic.V Arithmetic.V.GrowthSteps Arith
 open Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps Arithmetic.RelativeForm Arithmetic.One
 open AbcStatement (ht)
 
-namespace AbcRelativeFixedDegreeCondition_2
+namespace CharpolyHypersurfaceOfSteps
 
 theorem valueNonneg_2 {F : Type} [Field F] [NumberField F] (x : F) : 0 ≤ ht x :=
   div_nonneg (Height.zero_le_logHeight₁ x) (Nat.cast_nonneg _)
@@ -254,10 +254,10 @@ theorem hMFieldSimp {H E : ℝ} {n S M : ℕ} (hE : H / (n + 2) ≤ E)
   rw [div_le_iff₀ (by positivity)] at hle
   nlinarith
 
-end AbcRelativeFixedDegreeCondition_2
+end CharpolyHypersurfaceOfSteps
 
-open AbcRelativeFixedDegreeCondition_2 in
-theorem hsizePowBound : AbcRelativeFixedDegreeCondition_2 := by
+open CharpolyHypersurfaceOfSteps in
+theorem hsizePowBound : CharpolyHypersurfaceOfSteps := by
   intro hSLImpl optionEquivLeftInProof_8 hTB supportCoeff_37 extInProof_4 hCLeH_2 withTopInProof_4 hSV k F _ _ _ _ _ d n L x₀ 𝓛 c hd hx0 hx1 hsize ofPowerSeriesInProof hs hL
       hexc M g hbig
   have hM : M = factorialInProof_16 (factorialInProof_3 d ^ 3) (2 * (n + 2)) (L + 8 * (d + 3)) d := rfl

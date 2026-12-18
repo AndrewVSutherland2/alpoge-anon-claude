@@ -2,7 +2,7 @@ import P.DiophantineApplications.WronskianRatioBounds.SubgroupEquiv
 
 noncomputable section
 namespace Arithmetic.TwoAdicEighthPowers
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs
 
 theorem xEqY_51 {x y : Γ} {n : ℕ} (hn : n ≠ 0) (h : x ^ n = y ^ n) : x = y := by
   rcases lt_trichotomy x y with hl | he | hg

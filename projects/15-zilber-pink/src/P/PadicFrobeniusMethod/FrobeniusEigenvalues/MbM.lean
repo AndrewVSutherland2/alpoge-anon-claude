@@ -11,11 +11,11 @@ variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime] (e :
 abbrev ofRealIdentity (x : R →+* e.w.V) : R →+* ℂ := e.w.V.subtype.comp x
 abbrev mvPolynomialPolynomial_3 : ℂ →+* ℂ := e.v.σ.toRingHom
 def TwoFamGenSymData (k : FlipCondition e.s.N ℂ) : Prop := filterPadicAlgCl e.s.w k ∧ ValuationSubringValuationCondition e.v k ∧ ∃ k', ValuationSubringValuationCondition e.v k' ∧ k' * k = 1
-def artinLSeries (a : EtaleCoordinates e.w C e.s M) (x : a.R →+* e.w.V) : FlipCondition e.s.m ℂ := (of fun i j => a.A i (e.s.low j).1).map (ofRealIdentity e x)
+def lowConnectionMatrix (a : EtaleCoordinates e.w C e.s M) (x : a.R →+* e.w.V) : FlipCondition e.s.m ℂ := (of fun i j => a.A i (e.s.low j).1).map (ofRealIdentity e x)
 def MatrixSuccCondition (a : EtaleCoordinates e.w C e.s M) (x : a.R →+* e.w.V) (f : Fin e.s.m → a.R) : FlipCondition e.s.m ℂ := (of fun i j => a.d i (f j)).map (ofRealIdentity e x)
 structure NumberFieldFinrankCondition_4 (a : EtaleCoordinates e.w C e.s M) (b : EtaleCoordinates e.w C e.s M') (x : a.R →+* e.w.V) (η : b.R →+* a.R) (k : FlipCondition e.s.N ℂ) : Prop where
   valuationLtOne : TwoFamGenSymData e k
-  evalInProof : MatrixSuccCondition e a x (fun j => η (b.t j)) * artinLSeries e b (x.comp η) = artinLSeries e a x * (detEqFromCols e.s.low k)ᵀ
+  evalInProof : MatrixSuccCondition e a x (fun j => η (b.t j)) * lowConnectionMatrix e b (x.comp η) = lowConnectionMatrix e a x * (detEqFromCols e.s.low k)ᵀ
   fr : ∀ ξ G G', e.ι.comp ξ = x → MatrixLiftCondition e a e.toRingHomSubtype ξ G → MatrixLiftCondition e b e.toRingHomSubtype (ξ.comp η) G' →
     G'.map (ofRealIdentity e e.ι) * k = k.map (mvPolynomialPolynomial_3 e) * G.map (ofRealIdentity e e.ι)
 variable {e} {a : EtaleCoordinates e.w C e.s M} {b : EtaleCoordinates e.w C e.s M'} {c : EtaleCoordinates e.w C e.s M''} {x : a.R →+* e.w.V} {η : b.R →+* a.R}
@@ -41,10 +41,10 @@ theorem botLtIdentity (h : 0 < d) : DenEqvCondition D D d 1 :=
   have o : D.Hom D 1 := ⟨fun x => by rw [one_mul, one_mulVec, mul_one], fun y h => (congrArg (· ∈ D.X) adjoinIff).mpr h⟩
   ⟨h, o, 1, o, mul_one _, mul_one _, fun i j => by constructor <;> simp only [one_apply] <;> split_ifs <;> simp⟩
 theorem singleIdentity_4 : idealEqFinrank (1 : FlipCondition D.n ℚ) = 1 := Matrix.map_one _ Rat.cast_zero Rat.cast_one
-theorem isUnitGtDet {f : Fin e.s.m → a.R} {z : b.R →+* e.w.V} {B : FlipCondition e.s.m ℂ} (h : MatrixSuccCondition e a x f * artinLSeries e b z = artinLSeries e a x * Bᵀ)
+theorem isUnitGtDet {f : Fin e.s.m → a.R} {z : b.R →+* e.w.V} {B : FlipCondition e.s.m ℂ} (h : MatrixSuccCondition e a x f * lowConnectionMatrix e b z = lowConnectionMatrix e a x * Bᵀ)
     (l : 1 ≤ e.v.ν B.det) : IsUnit (x (of fun i j => a.d i (f j)).det) := by
   have := congrArg (fun A => e.v.ν A.det) h
-  simp only [det_mul, map_mul, det_transpose, MatrixSuccCondition, artinLSeries, ← RingHom.mapMatrix_apply, ← RingHom.map_det] at this
+  simp only [det_mul, map_mul, det_transpose, MatrixSuccCondition, lowConnectionMatrix, ← RingHom.mapMatrix_apply, ← RingHom.map_det] at this
   exact (isUnitIff_6 e).2 ((one_le_mul_of_one_le_of_one_le ((isUnitIff_6 e).1 (a.flipCondition.map x)) l).trans (this.ge.trans
     (mul_le_of_le_one_right (e.v.ν.nonneg _) ((e.valuationLePow_2 _).1 (z _).2))))
 variable (H : filterInProof_5 e)

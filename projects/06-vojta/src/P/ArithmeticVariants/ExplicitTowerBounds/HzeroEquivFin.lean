@@ -2,11 +2,11 @@ import P.ArithmeticVariants.ExplicitTowerBounds.TowerConditionTowerCondition
 import P.ArithmeticVariants.EtaleCoordinateSystems.SupportCoeff
 
 noncomputable section
-namespace Arithmetic.PointsImpl
+namespace Arithmetic.ExplicitTowerBounds
 open Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.UniformVojtaSteps
 open MvPolynomial Height Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.MvPolynomialBoundedDegreeCondition
 open Fintype (card)
-open Arithmetic.RelativeForm (RelativeInequalityAt DerivationPderivCondition heightImpl)
+open Arithmetic.RelativeForm (EtalePointTangentFrames DerivationPderivCondition heightImpl)
 variable {F : Type} [Field F]
 
 private theorem pderivEqAeval_9 {σ ι R : Type} [CommRing R] [Fintype σ] [DecidableEq σ] [DecidableEq ι]
@@ -171,4 +171,4 @@ theorem hzeroEquivFin : NumberFieldMvPolynomialCondition_61 := by
     · simp
     · simp [hc, hl]
 
-end Arithmetic.PointsImpl
+end Arithmetic.ExplicitTowerBounds

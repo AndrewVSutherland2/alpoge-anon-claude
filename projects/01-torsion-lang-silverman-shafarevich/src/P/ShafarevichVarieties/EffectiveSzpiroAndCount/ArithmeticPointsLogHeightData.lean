@@ -17,6 +17,6 @@ def NumberFieldCondition_38 : Prop := ∀ (b c m p N : ℕ) (ι K : Type) [Finty
 
 structure ArithmeticPointsLogHeightData : Prop where
   hMap_60 : CharZeroAbsoluteValueCondition_3 → NumberFieldCondition_38
-  arithmeticPoints_4 : PrimrecFactorialCondition → MvPolynomialTotalDegreeCondition_9 → NumberFieldPolynomialCondition → NumberFieldCondition_38 → Arithmetic.PointsImpl.TowerCondition → PrimrecNumberFieldCondition
+  arithmeticPoints_4 : PrimrecFactorialCondition → MvPolynomialTotalDegreeCondition_9 → NumberFieldPolynomialCondition → NumberFieldCondition_38 → Arithmetic.ExplicitTowerBounds.TowerCondition → PrimrecNumberFieldCondition
 
 end SmoothHypersurfaces.EffectiveFormImpl

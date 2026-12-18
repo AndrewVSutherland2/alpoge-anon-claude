@@ -97,7 +97,7 @@ theorem filterConditionGtFin_3 (x z : S.X) : R.FilterCondition fun P => S.valuat
   have hy' := S.inlConditionRep z
   have prodMulDistribHprod := (IndepCondition.InlCondition.box hy hy').1
   obtain ⟨ρ, hρ⟩ := filterLePow hy.1 hy'.1
-  refine ((UltrafilterFilterAtTopUniformOnData.primesIdentity (IndepCondition.scalarColumnImageLeDist hρ)).depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono fun P ⟨⟨ℓ, hℓ⟩, hP⟩ => ?_
+  refine ((UltrafilterFilterAtTopUniformOnData.primesIdentity (IndepCondition.localBoxSumDefectLeDist hρ)).depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono fun P ⟨⟨ℓ, hℓ⟩, hP⟩ => ?_
   intro p
   obtain ⟨n, hn, rfl⟩ := (S.finInProof_3 hP).surj p
   have isOpenMemTarget := hℓ.mono fun i hi => hi.1
@@ -107,7 +107,7 @@ theorem filterConditionGtFin_3 (x z : S.X) : R.FilterCondition fun P => S.valuat
   filter_upwards [hℓ, hρ, TransIsBigOCeilLtAddOneTheory.oneBound_6 R] with i hi hr hJImpl
   obtain ⟨-, hc, -⟩ := hi
   obtain ⟨xEqZero, closeInProof, ly, hHy_3, -⟩ := hr
-  have key := S.d.scalarColumnImageBound_3 one_pos xEqZero closeInProof (supportMonomialIff.2 ly) (supportMonomialIff.2 hHy_3) (ℓ i)
+  have key := S.d.localBoxSumDefectBound_3 one_pos xEqZero closeInProof (supportMonomialIff.2 ly) (supportMonomialIff.2 hHy_3) (ℓ i)
     (n i (ℓ i)) (hn.1 i (ℓ i))
   have one := hc.trans (div_le_one_of_le₀ (one_le_pow₀ hJImpl) (sq_nonneg _))
   rw [← add_div, ← sub_div]

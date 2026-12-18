@@ -42,9 +42,9 @@ theorem SubringLamCondition.withBotRecBotCoe (hD : D.SubringLamCondition) [Nonem
     D.adjugateEqDet (δ z) χ ∈ D.k₀ := by
   classical
   have lm : ∀ c, toFunInvFun_3 S (D.prodIdentity_3 χ c) ∈ D.K := fun c => degreeLTMembership (φ := Empty.elim) (fun f => f.elim) (.inr (.inl (χ, c)))
-  have zilberPinkConjectureEqToL : ∀ c, D.matrixIdentity_10 (δ z) (D.prodIdentity_3 χ c) ∈ D.K := fun c => mul_mem (inv_mem (lm c)) (hK _ _ (lm c))
-  choose φ hφ using fun c => hD.rep (zilberPinkConjectureEqToL c)
-  have hφ' : ∀ c, toFunInvFun_3 S (φ c) ∈ D.K := fun c => (hφ c).symm ▸ zilberPinkConjectureEqToL c
+  have argumentInProof_167 : ∀ c, D.matrixIdentity_10 (δ z) (D.prodIdentity_3 χ c) ∈ D.K := fun c => mul_mem (inv_mem (lm c)) (hK _ _ (lm c))
+  choose φ hφ using fun c => hD.rep (argumentInProof_167 c)
+  have hφ' : ∀ c, toFunInvFun_3 S (φ c) ∈ D.K := fun c => (hφ c).symm ▸ argumentInProof_167 c
   obtain ⟨d, ω, hd, hω⟩ := hD.submoduleZModEqAlg δ hK hφ'
   obtain ⟨P, hP⟩ : ∃ P : (O → C) → MvPolynomial (O × Option (Fin 4 × C)) ℚ, ∀ c,
     P c = -∑ o, D.e χ o * MvPolynomial.rename (Prod.mk o) (D.W (c o)) := ⟨_, fun _ => rfl⟩

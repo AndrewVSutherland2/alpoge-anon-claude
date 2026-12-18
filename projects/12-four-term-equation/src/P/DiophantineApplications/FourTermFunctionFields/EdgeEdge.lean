@@ -3,7 +3,7 @@ import P.DiophantineApplications.FourTermFunctionFields.UnfoldSubringIdentityEq
 
 noncomputable section
 namespace Arithmetic.FourTermFunctionFields
-open Classical Arithmetic.FourTermSeventhPowers Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
+open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Arithmetic.LevelSeven
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
 theorem primrecSuccEqZero : primrecSucc (0 : Γ) = 0 := by simp [primrecSucc]

@@ -13,8 +13,8 @@ public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.LtIffAddOneLeMulModRightTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.QuantitativeImpl ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.LtIffAddOneLeMulModRightTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPrimeEstimates ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses
 
 theorem oneLePow_20 {x : ℝ} (hx : 1 ≤ x) :
     ∃ K : ℕ, 1 ≤ K ∧ 4 * x < 2 ^ (K + 1) ∧ (2 : ℝ) ^ (K + 1) ≤ 8 * x := by
@@ -69,7 +69,7 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 set_option maxHeartbeats 800000 in
 theorem logIdentity_49 {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {c : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq σ₀]
     [Fintype σ₁] [DecidableEq σ₁] {carrierInProof_13 carrierInProof_14 : Type} [Fintype carrierInProof_13] [DecidableEq carrierInProof_13] [Fintype carrierInProof_14] [DecidableEq carrierInProof_14]
-    {N : ℕ} [NeZero N] {AlgebraicNumbersImpl : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (AlgebraicNumbersImpl γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N AlgebraicNumbersImpl)
+    {N : ℕ} [NeZero N] {argumentInProof_130 : σ₀ ⊕ σ₁ → ℕ} [∀ γ, NeZero (argumentInProof_130 γ)] (divisorsImage : NeZeroAlgebraicNumbersNoneData w sc g c σ₀ σ₁ carrierInProof_13 carrierInProof_14 N argumentInProof_130)
     (MonotoneCharZeroCondition : NeZeroAlgebraicNumbersDivisorsData divisorsImage ∅) (hAddLeFoldl : w.RpowNonnegCondition c sc g) (hc : 1000 ≤ c) (realInProof : ℝ) (hT : sc.T = realInProof ^ 30)
     (hRealBound_5 : 100 ≤ realInProof) (hβ : realInProof ^ 39 ≤ g.β) (hLogBound_52 : Real.log g.β ≤ sc.T) (p : valuationSubringInProof L) (hP : (quantitativeInProof p : ℝ) ≤ realInProof) (isCoprimeAlgebraMap_2 : divisorsImage.matrixInProof_19 = g.β)
     (z : w.W.M.F) (hz : QuantitativeCondition w.toSubmoduleMaskElimMaskData z) (hznImpl : radius z ≤ g.β * realInProof ^ 3) (xs : ℕ → w.W.M.F)
@@ -256,4 +256,4 @@ theorem logIdentity_49 {w : PairMemDomUpperData L} {sc : UltrafilterTendstoAtTop
     have hmul := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left complexInProof_14 hki) hTrueIdentity
     linarith
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl.FrobeniusPrimeWitnesses.LtIffAddOneLeMulModRightTheory
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.LtIffAddOneLeMulModRightTheory

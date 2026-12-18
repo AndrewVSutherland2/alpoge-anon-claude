@@ -10,7 +10,7 @@ open Matrix PureShimura PureShimura.L PureShimura.ChevalleyGroups PureShimura.LT
 open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 variable {n N l l₀ R b p : ℕ} {H : SingleSubmoduleSpanCoprimeData N l} {H₀ : SingleSubmoduleSpanCoprimeData n l₀}
 
-def ContainsSpecialLinearPrimeCondition (R : ℕ) {D : Dt} {C : D.BaseBaseIsAlgebraicYData} (g : subgroupInProof_12 D C) : Prop := ContainsSpecialLinearImpl R ∧ Sc R g.s.L ∧ Sc R g.H₀.L ∧ ∀ i j, IsAlgebraicSubringCondition R (g.P₀ i j)
+def ContainsSpecialLinearPrimeCondition (R : ℕ) {D : Dt} {C : D.BaseBaseIsAlgebraicYData} (g : subgroupInProof_12 D C) : Prop := IsLarge R ∧ Sc R g.s.L ∧ Sc R g.H₀.L ∧ ∀ i j, IsAlgebraicSubringCondition R (g.P₀ i j)
 def SubgroupTopCondition_3 (F : ℕ → ℕ) (X : Prop) {P : ∀ {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime], padicAlgCl D C p → ℕ → Prop} (_ : X = SubgroupTopCondition_2 P) : Prop :=
   ∀ (D : Dt) (C : D.BaseBaseIsAlgebraicYData) (g : subgroupInProof_12 D C), Top.CastAddCondition D → ∀ R, ContainsSpecialLinearPrimeCondition R g → ∃ c ≤ F R, 0 < c ∧
     ∀ (p : ℕ) [Fact p.Prime] (e : padicAlgCl D C p), e.tosubgroupInProof_12 = g → c < p → P e c
@@ -24,7 +24,7 @@ theorem subgroupSubmodule (h : 99 ≤ R) {k} (a : k ≤ 99 := by omega) : subgro
 theorem ofIsomorphicEquiv (h : 99 ≤ R) (k) : 99 * submoduleInProof_12 R k ≤ submoduleInProof_12 R (k + 1) := (mulLeMax (h.trans (xLePow_2 k R)) le_rfl).trans (submoduleIdentity_83 k).le
 theorem sumLeSubmodule {f : Fin n × Fin n → ℕ} (c : n ≤ R) {k} (a : ∀ s, f s ≤ submoduleInProof_12 R (k + 1)) : ∑ s, f s ≤ submoduleInProof_12 R (k + 2) :=
   (Finset.sum_le_card_nsmul _ _ _ fun s _ => a s).trans ((mulLeMax (by simpa using (mulLeMax c c).trans (powBoundInProof_11 k)) le_rfl).trans (submoduleIdentity_83 _).le)
-theorem analyticAtEqSum (h : ContainsSpecialLinearImpl R) : 99 ≤ R ∧ R ≤ submoduleInProof_12 R 30 ∧ subgroupInProof R 3 ≤ submoduleInProof_12 R 30 ∧ subgroupInProof R 5 ≤ submoduleInProof_12 R 30 ∧ subgroupInProof R 6 ≤ submoduleInProof_12 R 30 ∧ 99 * submoduleInProof_12 R 30 ≤ submoduleInProof_12 R 31 ∧
+theorem analyticAtEqSum (h : IsLarge R) : 99 ≤ R ∧ R ≤ submoduleInProof_12 R 30 ∧ subgroupInProof R 3 ≤ submoduleInProof_12 R 30 ∧ subgroupInProof R 5 ≤ submoduleInProof_12 R 30 ∧ subgroupInProof R 6 ≤ submoduleInProof_12 R 30 ∧ 99 * submoduleInProof_12 R 30 ≤ submoduleInProof_12 R 31 ∧
     99 * submoduleInProof_12 R 31 ≤ submoduleInProof_12 R 32 ∧ 99 * submoduleInProof_12 R 32 ≤ submoduleInProof_12 R 33 :=
   have a := rBound_8 h
   have b : submoduleInProof_12 R 2 ≤ submoduleInProof_12 R 30 := powBoundInProof_27 (by omega) R

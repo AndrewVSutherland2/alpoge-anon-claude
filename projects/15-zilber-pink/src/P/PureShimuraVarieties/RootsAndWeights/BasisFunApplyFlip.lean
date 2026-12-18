@@ -17,13 +17,13 @@ theorem submoduleSupport (f : A →+* A') (i : Function.Injective f) {P : MvPoly
   ⟨(sup_mono (support_map_of_injective P i).ge).trans h.1, fun w => memLiftsLiftsIffCoeffLifts f i (coeff_map f P w ▸ h.2 w)⟩
 def matrixInProof_40 (R : ℕ) (M : Matrix τ υ (MvPolynomial σ A)) : Prop := ∀ i j, matrixInProof_9 R (M i j)
 theorem derivationCondition_2 (s : valuationSubringArithmeticAction) {M : Matrix τ υ ℂ} (h : subringInProof_5 R M) : subringInProof_5 R (M.map s) := fun i j => algebraMapIff_2 s.toRingHom (h i j)
-theorem subringDiagonal [DecidableEq ι] (b : ContainsSpecialLinearImpl R) {v : ι → A} (h : submoduleInProof_32 R v) : subringInProof_5 R (diagonal v) := fun i j => by
+theorem subringDiagonal [DecidableEq ι] (b : IsLarge R) {v : ι → A} (h : submoduleInProof_32 R v) : subringInProof_5 R (diagonal v) := fun i j => by
   rw [diagonal_apply]; split_ifs; exacts [h i, subringCard (b2Impl b)]
-theorem monicXPowAddCTwoNeZero (b : ContainsSpecialLinearImpl R) : IsAlgebraicSubringCondition R Complex.I := ⟨Polynomial.X ^ 2 + Polynomial.C 1, Polynomial.X_pow_add_C_ne_zero two_pos 1,
+theorem monicXPowAddCTwoNeZero (b : IsLarge R) : IsAlgebraicSubringCondition R Complex.I := ⟨Polynomial.X ^ 2 + Polynomial.C 1, Polynomial.X_pow_add_C_ne_zero two_pos 1,
   Polynomial.natDegree_X_pow_add_C.trans_le (b2Impl b), fun i => le_trans (by
     rw [Polynomial.coeff_add, Polynomial.coeff_X_pow, Polynomial.coeff_C]; split_ifs <;> norm_num) (Int.ofNat_le.2 (b2Impl b (k := 2))), by simp⟩
 theorem submoduleCompletionContainsSpecial {A B : Prop} (f : B → A) (b : B) : A ∧ B := ⟨f b, b⟩
-variable (g₀ : submoduleCompletion F) (b₀ : ContainsSpecialLinearImpl R)
+variable (g₀ : submoduleCompletion F) (b₀ : IsLarge R)
 include g₀ b₀
 theorem mulBoundInProof_190 {a c : ℕ} (p : a ≤ R) (q : c ≤ R) : a * c ≤ F R := (ValInvImpTheory.evalGtIdentity b₀ (j := 0) p q).trans (monotoneSubmoduleCompletion g₀ R)
 theorem matrixInProof_675 [Fintype σ] [Fintype ι] (c : Fintype.card ι ≤ R) (d : Fintype.card σ ≤ R) {M : Matrix τ ι (MvPolynomial σ A)}

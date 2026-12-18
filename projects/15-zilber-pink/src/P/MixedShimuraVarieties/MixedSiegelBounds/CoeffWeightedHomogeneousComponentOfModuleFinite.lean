@@ -9,7 +9,7 @@ set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.P
 open SiegelModularVarieties OptimalSubvarieties Matrix Complex MvPolynomial
-open SiegelOptimalBounds (ContainsSpecialLinearImpl E iteratedTower Le)
+open SiegelOptimalBounds (IsLarge E iteratedTower Le)
 open OptimalSubvarieties.ThetaGaloisOrbits (snocLast ht rtImpl sInfAlg submoduleField)
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
@@ -176,7 +176,7 @@ theorem mvPolynomialCastRingHom_2 {A : Type} (X : Set A) (θ : A → κ → ℂ)
   · rintro (i | i)
     exacts [overMvPolynomial_2 (ha i), overMvPolynomial K i]
 
-theorem aevalIdentity_191 (p2 : IntegralClosureBounds.BinaryPolynomialImpl) {f : MvPolynomial (μ ⊕ κ) ℤ} {b : ℕ} (h : IntegralClosureBounds.submoduleInProof_10 f b (2 ^ b)) (c : κ) :
+theorem aevalIdentity_191 (p2 : IntegralClosureBounds.GrowthBoundOfCoeffBound) {f : MvPolynomial (μ ⊕ κ) ℤ} {b : ℕ} (h : IntegralClosureBounds.submoduleInProof_10 f b (2 ^ b)) (c : κ) :
     ∃ P : MvPolynomial (μ ⊕ κ) ℤ, IntegralClosureBounds.submoduleInProof_10 P (b + b) (((b + 1) * ((b + 1) ^ Fintype.card (μ ⊕ κ) * 2 ^ b) : ℕ) : ℝ) ∧
       P.IsWeightedHomogeneous (wt μ κ) b ∧
       ∀ (a : μ → ℂ) (y : κ → ℂ), y c = 1 → aeval (Sum.elim a y) P = aeval (Sum.elim a y) f := by
@@ -219,7 +219,7 @@ theorem submoduleMonomial {σ : Type} (α : σ →₀ ℕ) : IntegralClosureBoun
   exact Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ =>
     (norm_pow _ _).trans_le (pow_le_pow_left₀ (norm_nonneg _) (h2 i) _)
 
-theorem ackBound {U : ℕ} (hU : ContainsSpecialLinearImpl U) {X x : ℝ} (hX : 2 ≤ X) (h : x ≤ 2 * (U * (U * (U * X) ^ U + 1))) : x ≤ X ^ E 1 U := by
+theorem ackBound {U : ℕ} (hU : IsLarge U) {X x : ℝ} (hX : 2 ≤ X) (h : x ≤ 2 * (U * (U * (U * X) ^ U + 1))) : x ≤ X ^ E 1 U := by
   have u1 : (1 : ℝ) ≤ U := Nat.one_le_cast.2 (le_trans (by norm_num) hU)
   have x1 : 1 ≤ X := by linarith
   have a : (U : ℝ) ≤ X ^ U := (show (U : ℝ) ≤ 2 ^ U by exact_mod_cast Nat.lt_two_pow_self.le).trans

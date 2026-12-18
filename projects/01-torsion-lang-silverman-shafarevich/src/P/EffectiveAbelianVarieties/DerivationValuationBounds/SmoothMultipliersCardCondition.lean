@@ -44,7 +44,7 @@ theorem derivationConditionTangent : DualDualConditionExpansionData → Algebrai
     exact h
   have hUnivEqCardUniv := fun i => hCardLeR L L' G δ n u₀ (l i) (Φ i) J' θ s w T u (y i) (hEqImpl i).1 hn hCardinalIdentity_2
     (hroots i)
-    (fun j => (hdiag.fueterPolyaConjectureStatement j).2.1) hT (fun i => rfl) (oneLeExpExp i)
+    (fun j => (hdiag.integral j).2.1) hT (fun i => rfl) (oneLeExpExp i)
   have hValuationDistinct_33 : s.v (n : AlgebraicClosureCarrier) ≠ 0 := (Valuation.ne_zero_iff _).2 hn0Impl
   have hlu : ∀ i, MvPolynomial.aeval u (l i) ≠ 0 := by
     intro i h
@@ -86,7 +86,7 @@ theorem derivationConditionTangent : DualDualConditionExpansionData → Algebrai
     split_ifs
     · rw [hwc, map_div₀, map_pow, hβ, div_eq_mul_inv, mul_inv]
       gcongr
-      have h1 : s.v ((m : AlgebraicClosureCarrier) * θ' a.2) ≤ 1 := hint _ (hdiag.fueterPolyaConjectureStatement a.2).2.2
+      have h1 : s.v ((m : AlgebraicClosureCarrier) * θ' a.2) ≤ 1 := hint _ (hdiag.integral a.2).2.2
       rw [map_mul] at h1
       exact (NNReal.le_inv_iff_mul_le hValuationDistinct_32).2 (by rwa [mul_comm])
     · simp
@@ -123,7 +123,7 @@ theorem derivationConditionTangent : DualDualConditionExpansionData → Algebrai
     simp only [u, Algebra.smul_def]
     congr 2
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [show algebraMap AlgebraicClosureCarrier ℂ (θ j) = algebraMapIdentity L' ⟨θ j, (hdiag.fueterPolyaConjectureStatement j).1⟩ from rfl, isIntegralIntermediateField_3]
+    rw [show algebraMap AlgebraicClosureCarrier ℂ (θ j) = algebraMapIdentity L' ⟨θ j, (hdiag.integral j).1⟩ from rfl, isIntegralIntermediateField_3]
   have hPL := hK.freeRingFilterCondition K ℂ A (algebraMapIdentity K)
   have hAlgebraMapIdentity_82 : χ.comp (algebraMap K A.functionField) = algebraMapIdentity K := (hPL.2.1 _ _ hχ).1
   have hHdiag : ∀ ρ ∈ I, ArithmeticAbelianHeightsCondition_2 ρ L' → (ρ : ℂ →+* ℂ).comp χ = χ := by
@@ -137,7 +137,7 @@ theorem derivationConditionTangent : DualDualConditionExpansionData → Algebrai
         rw [eq_div_iff (hlu i)]
         simp only [y]
         ring
-      rw [h1, map_div₀, hryImpl i, mvPolynomialIdentity_108 (hAlgebraMapIdentity_41 ρ isIntegralIntermediateField_3) (hWittVectorIdentity_13 ρ hρ isIntegralIntermediateField_3) (hEqImpl i).1.fueterPolyaConjectureStatement.1]
+      rw [h1, map_div₀, hryImpl i, mvPolynomialIdentity_108 (hAlgebraMapIdentity_41 ρ isIntegralIntermediateField_3) (hWittVectorIdentity_13 ρ hρ isIntegralIntermediateField_3) (hEqImpl i).1.integral.1]
     have hsend : ArithmeticAbelianHeightsCondition_4 𝒞.p ρ b b := by
       refine ⟨ρ (𝒞.p b (𝒞.f none)) / 𝒞.p b (𝒞.f none), funext fun i => ?_⟩
       have h2 : 𝒞.p b i = matrixIdentity_3 𝒞.p 𝒞.f b i * 𝒞.p b (𝒞.f none) := by
@@ -182,7 +182,7 @@ theorem derivationConditionTangent : DualDualConditionExpansionData → Algebrai
         (div_mem (Subfield.subset_closure (by simp)) (Subfield.subset_closure (by simp)))
       rintro z (rfl | rfl)
       exacts [hMatrixIdentityEqBy i, hMatrixIdentityEqBy j]
-  obtain ⟨R, _, τ, hτ1, hSiegelEqBy, hInjectiveIdentity_6, hHdiag_7⟩ := effectiveFaltingsIffRoot I L'
+  obtain ⟨R, _, τ, hτ1, hSiegelEqBy, hInjectiveIdentity_6, hHdiag_7⟩ := exists_finite_cosetReps I L'
   set t : Option R → Fin G → ℂ := fun r i => ∑ j, τ r (algebraMap AlgebraicClosureCarrier ℂ (θ j)) * T (i, j) with ht
   have hAlgebraicIndependentIdentity_4 : AlgebraicIndependent AlgebraicClosureCarrier (Function.uncurry t) :=
     hdiag.algebraicIndependentGtAlgebraMap τ hAlgebraicIndependentEqBy_3 (fun r r' => hIK _ (mul_mem (inv_mem (hSiegelEqBy r')) (hSiegelEqBy r))) hInjectiveIdentity_6

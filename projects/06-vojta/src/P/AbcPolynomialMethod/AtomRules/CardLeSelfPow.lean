@@ -9,7 +9,7 @@ open ArithmeticProofFramework Arithmetic.E Arithmetic.E.AtomRulesTheory
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6)
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPolynomial_2)
 
-theorem cardLeSelfPow : AbcStatementRelativeInequalityAt_3 := by
+theorem cardLeSelfPow : RuleCriterionBudgetOfDepBound := by
   intro D P hD hP F _ _ T J hOverEqArithmetic hOverBound hτ hJImpl
   have hk : 1 ≤ T.k := hOverEqArithmetic.card.2.2
   have hPowLeT_2 : T.k + 1 ≤ 20 * T.k ^ 4 := by

@@ -7,7 +7,7 @@ import P.ClassFieldTheory.IdealLSeries.FiniteUnivEqCard2
 import P.ClassFieldTheory.IdealLSeries.IicIdentity2
 import P.ClassFieldTheory.IdealLSeries.IicLeLog
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 namespace IicPrimeCardCondition
 
 open NumberField IsDedekindDomain
@@ -58,4 +58,4 @@ theorem iicIdentity (σ : Gal(L/K)) (x : ℝ) :
 end
 
 end IicPrimeCardCondition
-end DeductionImpl
+end ClassFieldTheory

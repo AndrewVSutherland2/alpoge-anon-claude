@@ -2,7 +2,7 @@ module
 public import P.BinaryFormInterpolation.RationalMapPullbacks.GenFam
 public import P.BinaryFormInterpolation.RationalMapPullbacks.CEqZero
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.SatTendstoAtTopCiSup
-public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TendstoCofinite
+public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.ComapEqBot3
 public import P.Framework.BinaryFormFiltrations.SaturatedFamilies.TruncComapEq
 
 @[expose] public section

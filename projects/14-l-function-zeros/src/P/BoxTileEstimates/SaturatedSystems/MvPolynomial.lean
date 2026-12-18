@@ -10,8 +10,8 @@ import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 open MeasureTheory
 open scoped NNReal BigOperators
 noncomputable section
-namespace ArtinLSeries.FullImpl.ChooseMulFactorialMulFactorialTheory
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.FullImpl
+namespace ArtinLSeries.CoreApproximation.ChooseMulFactorialMulFactorialTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 theorem coprimeInProof_7 {P a k : ℕ} (hP : P.Prime) (hk : k ≤ a) (ha : a < P) (n : ℕ) :
     Nat.Coprime (a.choose k) (P ^ n) := by
@@ -52,7 +52,7 @@ theorem submoduleZMod_118 {P : Nat.Primes} {n m k : ℕ} (hP : m + k < (P : ℕ)
   funext o α
   obtain ⟨⟨⟩, l⟩ := α
   have hl : (l : ℕ) + k ≤ m + k := by have := l.isLt; omega
-  simp [submoduleZMod_63, IsSaturatedImpl.intermediateFieldGt, hl, e, u, mvPolynomialInProof_275, Equiv.uniqueProd]
+  simp [submoduleZMod_63, ProfileConeEstimates.intermediateFieldGt, hl, e, u, mvPolynomialInProof_275, Equiv.uniqueProd]
 
 theorem zModGtCore {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n : ℕ) (ϖ : ℝ≥0) {r m k : ℕ} (hmkImpl : m + k = r) (g : TendstoFinsetSumCondition) {f : ℕ → ℕ}
     (hfnImpl : ∀ i, f i ≤ n) (P : Nat.Primes) (hP : r < (P : ℕ)) :
@@ -61,4 +61,4 @@ theorem zModGtCore {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n : ℕ) (ϖ : �
   intro γ E hE
   exact SysMeasurableSumTheory.eqvCore (w := w) n ϖ m k g hfnImpl P γ (submoduleZMod_63 k m E) (submoduleZMod_118 hP hE)
 
-end ArtinLSeries.FullImpl.ChooseMulFactorialMulFactorialTheory
+end ArtinLSeries.CoreApproximation.ChooseMulFactorialMulFactorialTheory

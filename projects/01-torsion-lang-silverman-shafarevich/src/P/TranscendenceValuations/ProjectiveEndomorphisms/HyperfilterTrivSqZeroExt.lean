@@ -6,7 +6,7 @@ import P.TranscendenceValuations.ProjectiveEndomorphisms.ArithmeticAction
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace DynamicalSmallPoints.ContainsSpecialLinearImpl
+namespace DynamicalSmallPoints.PreimageHeightDrop
 open ProjectiveDynamics MvPolynomial Module IntermediateField Filter ValuationHeightToolkit FunctionFieldHeights ENNReal
 noncomputable section
 variable {ν : ℕ}
@@ -372,7 +372,7 @@ theorem sumDistinct_17 {K : Type} [Field K] [NumberField K] {s : ℕ} (Φ : EncP
   obtain ⟨c, r, tendstoGtAtTop, e, b⟩ := rel Φ (aevalEqZero K ν s) isHomogeneousInProof_5 (fun i => sumEqG_2 (Φ.hom i)) g (J := (1 + s) * U) (by positivity)
     fun x hx => by
       have := (evalLeMul (m := s) x (hX x hx).1).trans (mul_le_mul_of_nonneg_left (hX x hx).2 s.cast_nonneg)
-      linarith [SubmoduleCondition.arithmeticActionImpl h hY x hx]
+      linarith [SubmoduleCondition.ht_evalVec_le h hY x hx]
   obtain ⟨q₀, h0⟩ : ∃ q, c q ≠ 0 := by
     by_contra hc
     push Not at hc
@@ -540,10 +540,10 @@ theorem notNonemptyIffNumberField (h : ∀ η : ℝ, 0 < η → ∃ s₀, ∀ s 
       (ne_zero_iff.2 ⟨α, by rwa [coeff_map]⟩))
   · simp only [ev]
     refine (zMod_4 (fun a => eval z (P a)) 1 0 zero_le_one ((hx 0).mono fun i h => ?_)).trans_eq ofReal_one
-    rw [show (fun a => eval z (P a) i) = (r i * (x i i 0)⁻¹ ^ s) • (Φ i).arithmeticActionImpl (x i i) from _root_.funext fun a => by
+    rw [show (fun a => eval z (P a) i) = (r i * (x i i 0)⁻¹ ^ s) • (Φ i).evalVec (x i i) from _root_.funext fun a => by
       rw [z2Impl, p1, map_mul, eval_C, mvPolynomialIdentity_13 ((Φ i).hom a), ← mul_assoc]; rfl,
       logHeightSmulEqLogHeightLogHeightEq _ (mul_ne_zero (c0 i) (pow_ne_zero _ (inv_ne_zero h.1.2.1))), one_mul, add_zero]
-    exact SubmoduleCondition.arithmeticActionImpl (a2 i) (a4Impl i) _ h.1.1
+    exact SubmoduleCondition.ht_evalVec_le (a2 i) (a4Impl i) _ h.1.1
   · have := σ.eNNRealBound_3 (f := σ.J) (g := fun i => varLocalHeight fun a => v.mulVec z a i) (C := 0) hη.le zero_le_one
       ((hx 0).mono fun i h => by
         rw [show (fun a => v.mulVec z a i) = (x i i 0)⁻¹ • ((Pi.evalRingHom K i).mapMatrix v).mulVec (x i i) from by
@@ -558,4 +558,4 @@ theorem notNonemptyIffNumberField (h : ∀ η : ℝ, 0 < η → ∃ s₀, ∀ s 
 
 
 end
-end DynamicalSmallPoints.ContainsSpecialLinearImpl
+end DynamicalSmallPoints.PreimageHeightDrop

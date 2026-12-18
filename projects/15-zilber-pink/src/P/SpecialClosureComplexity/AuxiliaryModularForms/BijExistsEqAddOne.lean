@@ -58,7 +58,7 @@ theorem generalPositionDominates {A κ : Type} [Fintype κ] {X : Set A} {B B' k 
   (q.2.2.2 σ x t z).trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 l) (by positivity))⟩
 
 theorem pull (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) : MatrixPullCondition := by
-  rintro D₀ D infinitePlaceInProof κ _ _ θ z α w w' B ⟨hm, finsuppStrictBound, w1Impl, constantZeroImpl, j, hj, j0Impl, d⟩
+  rintro D₀ D infinitePlaceInProof κ _ _ θ z α w w' B ⟨hm, finsuppStrictBound, w1Impl, argumentInProof_141, j, hj, j0Impl, d⟩
   refine ⟨fun x hx η hValuePos_3 n ⟨_, s, s0, h⟩ => ?_, fun k B' F hF natStarIdentityGt => ?_⟩
   · obtain ⟨t, e⟩ := IsAlgClosed.exists_pow_nat_eq (s ^ w' * j x) finsuppStrictBound
     exact ⟨n, t, ne_zero_pow finsuppStrictBound.ne' (e.trans_ne (mul_ne_zero (pow_ne_zero _ s0) (j0Impl x hx))), fun i => natAbsInProof_3 finsuppStrictBound (by positivity) (by

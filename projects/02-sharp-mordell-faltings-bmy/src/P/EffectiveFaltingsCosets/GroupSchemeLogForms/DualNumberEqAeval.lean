@@ -1,5 +1,5 @@
 module
-public import P.EffectiveFaltingsCosets.GroupSchemeLogForms.RelativeInequalityAt2
+public import P.EffectiveFaltingsCosets.GroupSchemeLogForms.HasChartCoords2
 public import P.EffectiveFaltingsCosets.GroupSchemeLogForms.DualNumber
 
 @[expose] public section
@@ -67,15 +67,15 @@ private theorem oneIdentity_338 {R : Type} [CommRing R] (ε : Option (Fin t × B
 namespace ModelDerivationCondition
 variable (D : E.ModelDerivationCondition) {n : ℕ} {ρ' : Fin n → MvPolynomial (Fin (cardCardCarrier r t + 1)) k}
 
-private theorem relativeInequalityAtSec {R : Type} [CommRing R] [Algebra k R] (b : Fin (r + 1))
+private theorem hasChartCoordsSec {R : Type} [CommRing R] [Algebra k R] (b : Fin (r + 1))
     (x : {x : Fin (r + 1) → R // x b = 1 ∧ ∀ i, aeval x (ρ i) = 0}) (u : Fin t → Rˣ) :
-    D.RelativeInequalityAt (D.sec b R x + E.submoduleLeSum (.ofMul u)) ((index r t).symm (b, b, none)) (D.imLmEqReLm b x.1 u) := by
+    D.HasChartCoords (D.sec b R x + E.submoduleLeSum (.ofMul u)) ((index r t).symm (b, b, none)) (D.imLmEqReLm b x.1 u) := by
   refine ⟨Or.inl (by simp [IndexCondition]), ?_⟩
   have hidx : (index r t ((index r t).symm (b, b, none))).1 = b := by simp
   have key : ∀ (b' : Fin (r + 1)) (hb : b' = b) (h' : x.1 b' = 1 ∧ ∀ i, aeval x.1 (ρ i) = 0),
       D.sec b R x = D.sec b' R ⟨x.1, h'⟩ := by
     rintro _ rfl _; rfl
-  have hat : T.RelativeInequalityAt (E.proj (D.sec b R x + E.submoduleLeSum (.ofMul u))) (index r t ((index r t).symm (b, b, none))).1 x.1 := by
+  have hat : T.HasChartCoords (E.proj (D.sec b R x + E.submoduleLeSum (.ofMul u))) (index r t ((index r t).symm (b, b, none))).1 x.1 := by
     rw [hidx, map_add, (E.exact _).2 ⟨_, rfl⟩, add_zero]
     exact D.relativeInequalityAtProj b R x
   refine ⟨x.1, u, hat, congrArg (· + _) (key _ hidx _), ?_⟩
@@ -86,10 +86,10 @@ private theorem aevalIdentity_867 (b : Fin (r + 1)) {R : Type} [CommRing R] [Alg
     D.imLmEqReLm b x 1 m = aeval x (X (index r t m).2.1 * D.H b (index r t m).1 (index r t m).2.2) := by
   simp [imLmEqReLm, oneIdentity_338]
 
-private theorem groupGtInl (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (hV : D.CardFilterCardCondition ρ') (hC : D.CutOutInWeightImpl ρ')
+private theorem groupGtInl (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (hV : D.CardFilterCardCondition ρ') (hC : D.ZeroLocusSubsetRange ρ')
     {o : Fin (cardCardCarrier r t + 1)} {e : Fin (cardCardCarrier r t + 1) → k}
-    (h0 : (D.group hT hV hC).RelativeInequalityAt (0 : E.Pt k) o e) (j : Fin t) :
-    ∃ κ : Fin (cardCardCarrier r t + 1) → k, (D.group hT hV hC).RelativeInequalityAt
+    (h0 : (D.group hT hV hC).HasChartCoords (0 : E.Pt k) o e) (j : Fin t) :
+    ∃ κ : Fin (cardCardCarrier r t + 1) → k, (D.group hT hV hC).HasChartCoords
       (E.submoduleLeSum (.ofMul (Pi.mulSingle j (dualNumber_27 (1 : k))))) o fun a => inl (e a) + inr (κ a) := by
   set G := D.group hT hV hC
   have h1 : (fun i => Units.map (fstHom k k k : DualNumber k →* k) ((Pi.mulSingle j (dualNumber_27 (1 : k)) : Fin t → (DualNumber k)ˣ) i)) = 1 := by
@@ -99,8 +99,8 @@ private theorem groupGtInl (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (
     · simp [Pi.mulSingle_apply, hij]
   have hz : E.map (fstHom k k k) (E.submoduleLeSum (.ofMul (Pi.mulSingle j (dualNumber_27 (1 : k))))) = 0 := by
     rw [E.carrierInProof_6, h1, ofMul_one, map_zero]
-  have h0Impl : G.RelativeInequalityAt (G.map (fstHom k k k) (E.submoduleLeSum (.ofMul (Pi.mulSingle j (dualNumber_27 (1 : k)))))) o e := by
-    change G.RelativeInequalityAt (E.map (fstHom k k k) _) o e
+  have h0Impl : G.HasChartCoords (G.map (fstHom k k k) (E.submoduleLeSum (.ofMul (Pi.mulSingle j (dualNumber_27 (1 : k)))))) o e := by
+    change G.HasChartCoords (E.map (fstHom k k k) _) o e
     rw [hz]; exact h0
   obtain ⟨y, hy⟩ := PrimeCharPCondition_21.existsRelativeInequalityAt_4 G (fstHom k k k) (fun u => ⟨inl u, rfl⟩)
     (fun s hs => PrimeCharPCondition_21.isNilpotentInProof_5 hs) _ ⟨e, h0Impl⟩
@@ -109,17 +109,17 @@ private theorem groupGtInl (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (
   have := congrFun hfst a
   ext <;> simp_all
 
-private theorem groupGtInl_2 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (hV : D.CardFilterCardCondition ρ') (hC : D.CutOutInWeightImpl ρ')
+private theorem groupGtInl_2 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (hV : D.CardFilterCardCondition ρ') (hC : D.ZeroLocusSubsetRange ρ')
     {o : Fin (cardCardCarrier r t + 1)} {e : Fin (cardCardCarrier r t + 1) → k}
-    (h0 : (D.group hT hV hC).RelativeInequalityAt (0 : E.Pt k) o e) {κ : Fin t → Fin (cardCardCarrier r t + 1) → k}
-    (hκ : ∀ j, (D.group hT hV hC).RelativeInequalityAt (E.submoduleLeSum (.ofMul (Pi.mulSingle j (dualNumber_27 (1 : k))))) o
+    (h0 : (D.group hT hV hC).HasChartCoords (0 : E.Pt k) o e) {κ : Fin t → Fin (cardCardCarrier r t + 1) → k}
+    (hκ : ∀ j, (D.group hT hV hC).HasChartCoords (E.submoduleLeSum (.ofMul (Pi.mulSingle j (dualNumber_27 (1 : k))))) o
       fun a => inl (e a) + inr (κ j a))
     {R : Type} [CommRing R] [Algebra k R] (w : Fin t → R) :
-    (D.group hT hV hC).RelativeInequalityAt (E.submoduleLeSum (.ofMul fun i => dualNumber_27 (w i))) o
+    (D.group hT hV hC).HasChartCoords (E.submoduleLeSum (.ofMul fun i => dualNumber_27 (w i))) o
       fun a => inl (algebraMap k R (e a)) + inr (∑ j, algebraMap k R (κ j a) * w j) := by
   set G := D.group hT hV hC
   have ht := PrimeCharPCondition_21.dualNumberInlAlgHom G h0
-  have key : ∀ s : Finset (Fin t), G.RelativeInequalityAt (E.submoduleLeSum (.ofMul fun i => if i ∈ s then dualNumber_27 (w i) else 1)) o
+  have key : ∀ s : Finset (Fin t), G.HasChartCoords (E.submoduleLeSum (.ofMul fun i => if i ∈ s then dualNumber_27 (w i) else 1)) o
       fun a => inl (algebraMap k R (e a)) + inr (∑ j ∈ s, algebraMap k R (κ j a) * w j) := by
     intro s
     induction s using Finset.induction_on with
@@ -145,8 +145,8 @@ private theorem groupGtInl_2 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j)
   simp only [Finset.mem_univ, if_true] at this
   exact this
 
-theorem dualNumberEqAeval (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (hV : D.CardFilterCardCondition ρ') (hC : D.CutOutInWeightImpl ρ') {o : Fin (cardCardCarrier r t + 1)}
-    {e : Fin (cardCardCarrier r t + 1) → k} (h0 : (D.group hT hV hC).RelativeInequalityAt (0 : E.Pt k) o e)
+theorem dualNumberEqAeval (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (hV : D.CardFilterCardCondition ρ') (hC : D.ZeroLocusSubsetRange ρ') {o : Fin (cardCardCarrier r t + 1)}
+    {e : Fin (cardCardCarrier r t + 1) → k} (h0 : (D.group hT hV hC).HasChartCoords (0 : E.Pt k) o e)
     {c : Fin (cardCardCarrier r t + 1) → Fin (cardCardCarrier r t + 1) → Fin (cardCardCarrier r t + 1) →
       MvPolynomial (Fin (cardCardCarrier r t + 1)) k}
     (groupInProof_3 : (D.group hT hV hC).DualNumberRelativeInequalityAt o e c) (a : Fin (cardCardCarrier r t + 1)) (l : Fin (r + 1)) :
@@ -168,17 +168,17 @@ theorem dualNumberEqAeval (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (h
   have hxd : constantCoeffDivisibility l = 1 ∧ ∀ i, aeval constantCoeffDivisibility (ρ i) = 0 := ⟨by simp [constantCoeffDivisibility, hl, hl'], hρ⟩
   let π : DualNumber R →ₐ[k] DualNumber R := (inlAlgHom k R R).comp (fstHom k R R)
   have hπ : ∀ v, π v = inl v.fst := fun v => rfl
-  have algebraMapInProof_147 : ∀ u : Fin t → (DualNumber R)ˣ, G.RelativeInequalityAt (D.sec l _ ⟨constantCoeffDivisibility, hxd⟩ + E.submoduleLeSum (.ofMul u) -
+  have algebraMapInProof_147 : ∀ u : Fin t → (DualNumber R)ˣ, G.HasChartCoords (D.sec l _ ⟨constantCoeffDivisibility, hxd⟩ + E.submoduleLeSum (.ofMul u) -
       E.map π (D.sec l _ ⟨constantCoeffDivisibility, hxd⟩ + E.submoduleLeSum (.ofMul u))) o fun a => inl (algebraMap k R (e a)) +
         inr (∑ m, aeval (fun m => (D.imLmEqReLm l constantCoeffDivisibility u m).fst) (c a c0 m) * (D.imLmEqReLm l constantCoeffDivisibility u m).snd) := by
     intro u
-    have hP := relativeInequalityAtSec D l ⟨constantCoeffDivisibility, hxd⟩ u
+    have hP := hasChartCoordsSec D l ⟨constantCoeffDivisibility, hxd⟩ u
     refine groupInProof_3 R c0 _ _ _ _ (PrimeCharPCondition_21.eqUpdateIffEq G hP (funext fun m => (inl_fst_add_inr_snd_eq _).symm)) ?_
     exact PrimeCharPCondition_21.eqUpdateIffEq G (G.relativeInequalityAtIff_2 π hP) (funext fun m => hπ _)
   have h1 := algebraMapInProof_147 U
   have hS := algebraMapInProof_147 1
   rw [ofMul_one, map_zero, add_zero] at hS
-  have hB : G.RelativeInequalityAt (E.submoduleLeSum (.ofMul U) - E.map π (E.submoduleLeSum (.ofMul U))) o fun a => inl (algebraMap k R (e a)) +
+  have hB : G.HasChartCoords (E.submoduleLeSum (.ofMul U) - E.map π (E.submoduleLeSum (.ofMul U))) o fun a => inl (algebraMap k R (e a)) +
       inr (∑ j, algebraMap k R (κ j a) *
         ((U j : DualNumber R).snd * (((U j)⁻¹ : (DualNumber R)ˣ) : DualNumber R).fst)) := by
     have hU : E.submoduleLeSum (.ofMul U) - E.map π (E.submoduleLeSum (.ofMul U)) = E.submoduleLeSum (.ofMul fun i =>
@@ -197,7 +197,7 @@ theorem dualNumberEqAeval (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (h
         (E.submoduleLeSum (.ofMul U) - E.map π (E.submoduleLeSum (.ofMul U))) := by
     rw [map_add]; abel
   have h2 := congrArg TrivSqZeroExt.snd
-    (congrFun (PrimeCharPCondition_21.xEqY_13 G h1 ((congrArg (fun P => G.RelativeInequalityAt P o _) heq).mpr hsum)) a)
+    (congrFun (PrimeCharPCondition_21.xEqY_13 G h1 ((congrArg (fun P => G.HasChartCoords P o _) heq).mpr hsum)) a)
   simp only [snd_add, snd_inl, snd_inr, zero_add] at h2
   rw [h2]
   congr 1

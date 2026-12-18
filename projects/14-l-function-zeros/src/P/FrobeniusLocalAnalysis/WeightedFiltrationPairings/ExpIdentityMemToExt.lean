@@ -14,7 +14,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-theorem expIdentityMemToExt (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
+theorem expIdentityMemToExt (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ → ∀ X₀ : MixedSampleSpace → expIdentity E.w.D F.q,
       IsUniformLocal (fun ω => (X₀ ω, fun k => F.elimInProof_4 k ω)) →
       (E.ℛ.fractionRingAlgebraMap F.y F.q X₀, E.ℛ.fractionRingAlgebraMap F.residueIdentity F.q X₀) ∈ neZeroSubmodule E.ℛ E.g ∧

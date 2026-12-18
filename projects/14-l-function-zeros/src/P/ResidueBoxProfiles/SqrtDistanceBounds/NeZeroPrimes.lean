@@ -9,7 +9,7 @@ public import P.ResidueBoxProfiles.SqrtDistanceBounds.CastAddEqV
 open MeasureTheory
 open scoped NNReal BigOperators NumberField
 noncomputable section
-namespace ZeroFreeHalfPlane.Field.QuantitativeImpl
+namespace ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ZeroFreeHalfPlane.Field
 
 namespace PrimesRightInvTheory
@@ -90,4 +90,4 @@ theorem lamInProof_22 {σ : Type} [Fintype σ] [DecidableEq σ] {w : PairMemDomU
 
 end PrimesRightInvTheory
 
-end ZeroFreeHalfPlane.Field.QuantitativeImpl
+end ZeroFreeHalfPlane.Field.GaloisPrimeEstimates

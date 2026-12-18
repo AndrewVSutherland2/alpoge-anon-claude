@@ -94,14 +94,14 @@ theorem rangeEqIdeal {c σ : ℕ} (red : ∀ D : ℕ, 0 < D → ∀ y : 𝓞 K, 
   have cn : Fintype.card (μ → ν) ≤ (σ + 1) ^ σ := by
     rw [Fintype.card_fun]
     exact (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right σ.succ_pos cm)
-  obtain ⟨y, e, hy⟩ := inlIdentity fromBlocksIdentity H1 red (fun I : μ → ν => (A.submatrix id I).det) M0 cn (fun I => det fromBlocksIdentity H1 _ (fun i j => s _ _) cm) fun O o => ⟨fun I => zilberPinkConjectureEqToL O _ fun i j => (h O o).1 _ _, (h O o).2⟩
+  obtain ⟨y, e, hy⟩ := inlIdentity fromBlocksIdentity H1 red (fun I : μ → ν => (A.submatrix id I).det) M0 cn (fun I => det fromBlocksIdentity H1 _ (fun i j => s _ _) cm) fun O o => ⟨fun I => det_mem O _ fun i j => (h O o).1 _ _, (h O o).2⟩
   refine ⟨∑ I, y I • ((1 : Matrix ν ν K).submatrix id I * (A.submatrix id I).adjugate), ?_, fun i j => ?_⟩
   · rw [Matrix.mul_sum, ← one_smul K (1 : Matrix μ μ K), ← e, Finset.sum_smul]
     refine Finset.sum_congr rfl fun I _ => ?_
     rw [Matrix.mul_smul, ← Matrix.mul_assoc, show A * (1 : Matrix ν ν K).submatrix id I = A.submatrix id I by ext; simp [Matrix.mul_apply, Matrix.one_apply], Matrix.mul_adjugate, mul_smul]
   simp only [Matrix.sum_apply, Matrix.smul_apply, Matrix.mul_apply, smul_eq_mul, Matrix.adjugate_apply, Matrix.submatrix_apply, Matrix.one_apply]
   refine ⟨mprInProof fromBlocksIdentity H1 (a := _ + _ + 1) (fun I => mul fromBlocksIdentity H1 (hy I).1 (mprInProof fromBlocksIdentity H1 (a := _ + 1) (fun k => ?_) cm)) cn, fun O o => sum_mem fun I _ => mul_mem ((hy I).2 O o) (sum_mem fun k _ => mul_mem ?_
-    (zilberPinkConjectureEqToL O _ (valuationEqOne_6 (· ∈ O) O.zero_mem O.one_mem _ (fun _ _ => (h O o).1 _ _) _ _)))⟩
+    (det_mem O _ (valuationEqOne_6 (· ∈ O) O.zero_mem O.one_mem _ (fun _ _ => (h O o).1 _ _) _ _)))⟩
   · refine mono fromBlocksIdentity H1 (mul fromBlocksIdentity H1 (a := 0) ?_ (det fromBlocksIdentity H1 _ (valuationEqOne_6 (TotalDegreeCondition H 0) (evalGt fromBlocksIdentity H1 0) (ackMembership fromBlocksIdentity H1 0) (A.submatrix id I) (fun _ _ => s _ _) j k) cm)) (by omega)
     split_ifs
     exacts [ackMembership fromBlocksIdentity H1 0, evalGt fromBlocksIdentity H1 0]

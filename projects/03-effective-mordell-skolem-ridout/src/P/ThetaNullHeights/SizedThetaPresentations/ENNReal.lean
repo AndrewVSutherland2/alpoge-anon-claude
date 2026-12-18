@@ -40,8 +40,8 @@ def eNNReal_5 (g M : ℕ) : ℕ := jumpRange (SpecialLinearGroupData.rangeSlope 
 theorem eNNRealGt (size : ∀ G G', ClosedConditionDimCondition 3 G G' → SizeCalculus.ModelCondition G') (hn : SizeCalculus.LiftSpanCondition_2) :
     ConeCondition_14 dualInProof_17 eNNReal_5 eNNReal_5 (fun g M _ => 2 * eNNReal_5 g M) ∧
       Computable (jumpRange (SpecialLinearGroupData.rangeSlope arithmeticAbelianHeights_13)) :=
-  (rangeSingleLeSum (hGGIndepHspanHsize size hn Arithmetic.MatrixConditionSubmonoidSingleData.computableConst) Arithmetic.MatrixConditionSubmonoidSingleData.computableConst subfieldSubfield hgoodValuationCondition hgoodMono rootSharpMordellConjecture_2
-    hgoodLevel explicitInequalities_7 rootSharpMordellConjecture_5 hgoodHrank restrictImpl_2 hGGHpres dualInProof_53 _ _ unfoldDvdLe
+  (rangeSingleLeSum (hGGIndepHspanHsize size hn Arithmetic.MatrixConditionSubmonoidSingleData.computableConst) Arithmetic.MatrixConditionSubmonoidSingleData.computableConst subfieldSubfield hgoodValuationCondition hgoodMono pair_of_lift
+    hgoodLevel explicitInequalities_7 coneFrameChart_of_lift hgoodHrank restrictImpl_2 hGGHpres dualInProof_53 _ _ unfoldDvdLe
     (SpecialLinearGroupData.levelSlope dualGt)).imp_right
       fun h => h SpecialLinearGroupData.computableInProof_36
 

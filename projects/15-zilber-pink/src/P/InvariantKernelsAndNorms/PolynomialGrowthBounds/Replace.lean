@@ -14,7 +14,7 @@ variable [PureShimuraBounds.SizeBounds.Sc]
 set_option autoImplicit false
 noncomputable section
 namespace PureShimura.FixedLocusForms.hMap_24
-open Matrix SubmoduleSystem ModCastBetaReduceTheory
+open Matrix TraceFormEmbeddings ModCastBetaReduceTheory
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 subgroupRingAut DenMatrixCondition IsStarProjectionCondition PrimeMatrixCondition)
 open InvariantKernel (TrdegOverCondition submonoidInProof_4 KInProof isAlgebraicIff SubmoduleMvPolynomialCondition_2 MatrixSubringCondition_14)
 variable {m X Y B : ℕ} {D D₀ : Dt} {ρ : Fin D.n → FlipCondition m ℚ} {ψ a : FlipCondition m ℚ} {z : FlipCondition m ℝ} {t : Fin 2 → FlipCondition D.n ℚ} {e : Fin 2 → FlipCondition m ℚ}
@@ -33,12 +33,12 @@ theorem powBoundInProof_1403 (C : ℕ) : ∃ (u : ℕ → ℕ), PureShimuraBound
 theorem replaceInProof (withLpEqStar : SubsemiringDepCoprimeCondition) (subIsSymm : MatrixSubringCondition_14) (evalIdentity_4 : MatrixPosDefCondition_3) (normLeC : MatrixDepGtCondition_3) (mvPolynomialEqT : MvPolynomialTopCondition_145) (pairPos : MatrixMvPolynomialCondition_17) (mulEqPow_2 : SubalgebraEndCondition_2) (uniformPoints_10 : MatrixSubringCondition_23) (mapMapEvalEq : MvPolynomialTopCondition_25) (mvPolynomialBound_2 : MulLeftRightNsmulMemTheory.CutOutInWeightMatrixCondition_2) :
     AddSubgroupMatrixCondition_7 := by
   intro D₀ y₀ t₀ cr
-  obtain ⟨m₀, ρ₀, matrixInProof_953, a₀, z₀, e₀, existsMvPolynomialIdeal, hValuePos_27, sub⟩ := PureShimuraBounds.SizeBounds.existsRelativeInequalityAt_6 cr
+  obtain ⟨m₀, ρ₀, matrixInProof_953, a₀, z₀, e₀, existsMvPolynomialIdeal, hValuePos_27, sub⟩ := PureShimuraBounds.SizeBounds.existsSizeBoundAt_6 cr
   choose H φ₀ c₀ y' s₀ h1 h2 hAevalEqDFunLike H₁ φ₁ c₁ e₁ h4 h5 h6Impl h7 hCardEqPolynomialIdentity using sub
   replace hValuePos_27 := hValuePos_27.le
   replace hAevalEqDFunLike := fun i => (hAevalEqDFunLike i).le
   replace hCardEqPolynomialIdentity := fun i j => (hCardEqPolynomialIdentity i j).le
-  refine .intro ⟨H, φ₀, c₀, y', s₀, fun i => ⟨h1 i, h2 i, fun j => ⟨_, _, _, h4 i j⟩⟩⟩ (b := PureShimuraBounds.SizeBounds.RelativeInequalityAt.mono (j := 0) ⟨fun R s i =>
+  refine .intro ⟨H, φ₀, c₀, y', s₀, fun i => ⟨h1 i, h2 i, fun j => ⟨_, _, _, h4 i j⟩⟩⟩ (b := PureShimuraBounds.SizeBounds.SizeBoundAt.mono (j := 0) ⟨fun R s i =>
     ⟨hAevalEqDFunLike i R s.2, fun j => ⟨R, le_rfl, _, _, _, h4 i j, (hCardEqPolynomialIdentity i j R s.2).1⟩⟩⟩ (Nat.zero_le _)) fun n => ?_
   have hValuePos_30 : PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.AevalMatrixCondition D₀ y₀ t₀).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 n)) (PureShimuraBounds.SizeBounds.Zd ρ₀ matrixInProof_953 a₀ y₀ z₀ t₀ e₀) 0 := ⟨fun R s => hValuePos_27 R s.1.2⟩
   have gcdInProof_2 : PureShimuraBounds.SizeBounds.Bd ((PureShimuraBounds.SizeBounds.AevalMatrixCondition D₀ y₀ t₀).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 n)) (PureShimuraBounds.SizeBounds.subringInProof_5 m₀) 0 := ⟨fun R s => (hValuePos_27 R s.1.2).2.1⟩

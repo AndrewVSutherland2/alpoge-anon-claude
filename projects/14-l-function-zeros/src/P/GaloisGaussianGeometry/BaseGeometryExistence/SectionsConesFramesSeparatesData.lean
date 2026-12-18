@@ -12,7 +12,7 @@ structure SectionsConesFramesSeparatesData : Prop where
   arith : ∃ A : ArithmeticGaussianGeometry, PreservesStepJoinsAtPrimes A
   degree : ∀ A : ArithmeticGaussianGeometry, Nonempty (ArakelovDegree A)
   bGt : ∀ (A : ArithmeticGaussianGeometry) (d : ArakelovDegree A), d.NumberFieldAlgebraMapCondition 2000
-  fueterPolyaConjectureStatement : IooCondition
+  window_spec : IooCondition
 
 theorem arithDegree_4 (h : SectionsConesFramesSeparatesData) : Nonempty PairMemDomUpperData := by
   classical
@@ -25,6 +25,6 @@ theorem arithDegree_4 (h : SectionsConesFramesSeparatesData) : Nonempty PairMemD
   let core : ∀ P : Nat.Primes, Core (A.res P) := fun P => (coreInProof_6 (hK P) (A.res P)).some
   let digits : ∀ P : Nat.Primes, PrimeDigitModel (p := (P : ℕ)) (core P).W' := fun P =>
     (nonempty_primeDigitModel (W := (core P).W')).some
-  exact ⟨⟨A, d, h.bGt A d, hA, h.fueterPolyaConjectureStatement, core, digits, fun P hP => (ArithmeticProofFramework.PrimePowerModules.nonempty_primePowerFiltrationSystem_of_seven_le (digits P) hP).some⟩⟩
+  exact ⟨⟨A, d, h.bGt A d, hA, h.window_spec, core, digits, fun P hP => (ArithmeticProofFramework.PrimePowerModules.nonempty_primePowerFiltrationSystem_of_seven_le (digits P) hP).some⟩⟩
 
 end ZeroFreeHalfPlane

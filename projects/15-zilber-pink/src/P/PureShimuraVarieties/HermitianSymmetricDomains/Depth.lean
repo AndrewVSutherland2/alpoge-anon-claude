@@ -10,7 +10,7 @@ open Module (finrank)
 theorem bLeFinrank (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) {k : IntermediateField ℚ ℂ} [FiniteDimensional ℚ k] {a : ℂ} (m : a ∈ k) (i : IsIntegral ℤ a) (a0 : a ≠ 0)
     {B : ℝ} (b : ∀ σ : ℂ ≃+* ℂ, ‖σ a‖ ≤ B) : B ≤ ‖a‖ * B ^ finrank ℚ k := by
   classical
-  have constantZeroImpl : 0 ≤ B := (norm_nonneg _).trans (b (.refl ℂ))
+  have argumentInProof_141 : 0 ≤ B := (norm_nonneg _).trans (b (.refl ℂ))
   have cn : Countable k := (Module.finBasis ℚ k).equivFun.injective.countable
   have i2Impl : IsIntegral ℤ (⟨a, m⟩ : k) := (isIntegral_algHom_iff (algebraMap k ℂ).toIntAlgHom (algebraMap k ℂ).injective).1 i
   obtain ⟨z, hz⟩ := IsIntegrallyClosed.isIntegral_iff.1 (Algebra.isIntegral_norm ℚ i2Impl)
@@ -22,7 +22,7 @@ theorem bLeFinrank (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition
     exact (congrArg norm (h ⟨a, m⟩)).symm.trans_le (b τ)
   rw [Finset.prod_const] at p
   rw [← AlgHom.card ℚ k ℂ, ← Finset.card_univ, ← Finset.card_erase_add_one (Finset.mem_univ k.val), pow_succ, ← mul_assoc]
-  refine le_mul_of_one_le_left constantZeroImpl (le_trans ?_ (e.trans_le (mul_le_mul_of_nonneg_left p (norm_nonneg _))))
+  refine le_mul_of_one_le_left argumentInProof_141 (le_trans ?_ (e.trans_le (mul_le_mul_of_nonneg_left p (norm_nonneg _))))
   exact_mod_cast Int.one_le_abs z0
 
 theorem depth (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {k : IntermediateField ℚ ℂ} {y : MatrixMvPolynomialCondition D.n ℝ} {η : ℝ} (h : C.subalgebraInProof k y)

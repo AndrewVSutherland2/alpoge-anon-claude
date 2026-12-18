@@ -21,9 +21,9 @@ theorem matrixEqExp {n r M R k : ℕ} {L : LieLattice n} {J J' : Fin n → ℝ} 
   rw [show cone L J θ = cone L J' θ' from q, ← h, ← subMembershipIdentity_4 h, ← closedIdentity_4 h h', ← unfoldEqInProof_4 h h', ← unfoldEqInProof_5 h h',
     ← unfoldUnfoldEqEq h, ← unfoldUnfoldEqEq_2 h]
   exact ⟨b, d⟩
-theorem matrixInProof_58 {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 18 R) (s : ℕ) : F (F (F (s + 65536))) ≤ ackermannBound s := by
-  have b : ContainsSpecialLinearImpl (s + 65536) := le_add_self
-  have b1Impl : ContainsSpecialLinearImpl (F (s + 65536)) := b.trans (PureShimuraBounds.J.idLeG g _)
+theorem matrixInProof_58 {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ R, IsLarge R → F R ≤ ack 18 R) (s : ℕ) : F (F (F (s + 65536))) ≤ ackermannBound s := by
+  have b : IsLarge (s + 65536) := le_add_self
+  have b1Impl : IsLarge (F (s + 65536)) := b.trans (PureShimuraBounds.J.idLeG g _)
   have u : s + 65536 ≤ ack 20 (s + 5) := by
     have := PureShimuraBounds.J.powLeAck_2 (m := 19) (i := 3) (by decide) (by decide) (s + 4)
     have := lt_ack_right (19 + 1) (s + 4)
@@ -37,7 +37,7 @@ theorem matrixInProof_58 {F : ℕ → ℕ} (g : submoduleCompletion F) (h : ∀ 
 theorem matrixIdentityContainsSpecial : Q.HImageDisjointAckConditionCondition := fun sp fr cm F ok matrixIdentity_5 eq => by
   intro n L J M s m smImpl M0 M3Impl l
   have g := ok.grImpl.1.tosubmoduleCompletion
-  have b : ContainsSpecialLinearImpl (s + 65536) := le_add_self
+  have b : IsLarge (s + 65536) := le_add_self
   have r := PureShimuraBounds.J.idLeG g
   have subgroupZMod_6 : ∀ {x}, s ≤ x → MatrixDerivationCondition L x := fun o => ⟨smImpl.1.trans o, fun a j k => (smImpl.2 a j k).trans (Int.ofNat_le.2 o)⟩
   obtain ⟨J', j1Impl, j2Impl⟩ := ok.y0Impl n L _ b (subgroupZMod_6 le_self_add) J m

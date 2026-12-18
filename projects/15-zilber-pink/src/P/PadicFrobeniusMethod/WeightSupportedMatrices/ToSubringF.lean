@@ -52,7 +52,7 @@ theorem valuationCondition_18 (E : ackIterateSuccApply e) (cjImpl : ∀ P P' Q' 
     obtain ⟨δ, g, rfl⟩ := ratLog u cd three_pos (c3Impl E.submoduleSubgroup) (mul_one (matrixInProof_10 p α) ▸ (show a₀ = _ from t2) ▸ mvPolynomialInProof)
     obtain ⟨κ, -, w⟩ := e.matrixInProof_50.withLpEqStar 3 3 a measureInProof_2 c toSubmoduleInProof_3.2.1.1 _ _ _ _ _ _ o' (subringInProof_75 g (arithmeticActionMulIdentity δ y ▸ finiteIndexInProof_14))
     exact ⟨matrixInProof_23 e h * κ, by rw [Matrix.mul_assoc, ← w]; exact t3Impl.symm.trans (Matrix.mul_assoc _ _ _)⟩
-  have depInProof_5 : ∀ κ, ∀ b ∈ existsSingle D p 3, RelativeInequalityAt (⟨y, b, κ * F⟩ : Pt e) a x' κ := fun _ _ k => relativeInequalityAt measureInProof_2 coprimeOneLeftAdjoinIff k o'
+  have depInProof_5 : ∀ κ, ∀ b ∈ existsSingle D p 3, PresentedInChart (⟨y, b, κ * F⟩ : Pt e) a x' κ := fun _ _ k => presentedInChart_of_eq measureInProof_2 coprimeOneLeftAdjoinIff k o'
   have fx : ∀ r, (x' r : ℂ) = e.v.σ (x' r) := fun r => (sub_eq_zero.1 (e.v.ν.nonpos_iff.1 (ge_of_tendsto'
     (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) (valuationEqOne_3 (e := e.toLoc))) fun n => by
       induction n generalizing r with
@@ -67,12 +67,12 @@ theorem valuationCondition_18 (E : ackIterateSuccApply e) (cjImpl : ∀ P P' Q' 
   have hKeyIdentity_3 : κ = κ.map e.v.σ := by
     obtain ⟨-, -, -, -, -, -, -, y', u, u', F', mk, li, w⟩ := id c1
     obtain ⟨F'', w'⟩ := existsCoprimeOneLeftAdjoinIff (P := (⟨y, 1 * γ, κ.map e.v.σ * F⟩ : Pt e)) (coprimeMatrix w :)
-    exact (E.relativeInequalityAtIff (relativeInequalityAtIff (depInProof_5 κ _ k1Impl) ((cjImpl _ _ _ c1).1 ⟨a, x', x', κ, depInProof_5 κ 1 oneMemExistsSingle, depInProof_5 _ _ k1Impl, fx, y', u, u', F'', mk, li, w'⟩))
+    exact (E.presentedInChartIff (presentedInChartIff (depInProof_5 κ _ k1Impl) ((cjImpl _ _ _ c1).1 ⟨a, x', x', κ, depInProof_5 κ 1 oneMemExistsSingle, depInProof_5 _ _ k1Impl, fx, y', u, u', F'', mk, li, w'⟩))
       (depInProof_5 _ _ k1Impl) rangeIoiDivisorsImage_2.reflImpl).2
   obtain ⟨w, i, G', rfl, -, hHwHu⟩ := E.uEqSubalgebra toSubmoduleInProof_3 oneMembership_2 (by rw [hk1Impl]; exact depInProof_5 κ 1 oneMemExistsSingle)
   rw [hk1Impl] at hHwHu
   generalize h * padicIntDistinct e i = h' at hHwHu
-  obtain rfl := (E.relativeInequalityAtIff (depInProof_5 κ 1 oneMemExistsSingle) hHwHu.2.1 rangeIoiDivisorsImage_2.reflImpl).2
+  obtain rfl := (E.presentedInChartIff (depInProof_5 κ 1 oneMemExistsSingle) hHwHu.2.1 rangeIoiDivisorsImage_2.reflImpl).2
   have hσ : starIdentity_4 e h' = h' := injectiveMatrix_2 ((Matrix.ext fun i j => e.hK.1 _).trans hKeyIdentity_3.symm)
   obtain ⟨_, matrixValuationSubring, isUnitMemMaximalIdeal⟩ := E.G
   obtain ⟨t, ht⟩ := (matrixValuationSubring.two (map_natCast e.ι _ ▸ isUnitMemMaximalIdeal.map e.ι)).exists_right_inv

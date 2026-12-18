@@ -9,7 +9,7 @@ import P.ClassFieldTheory.LSeriesContinuation.NrComplexPlacesIdentity
 import P.ClassFieldTheory.LSeriesContinuation.ContinuousConjIdentity
 import P.ClassFieldTheory.LSeriesContinuation.SummableEqZLattice
 
-namespace DeductionImpl
+namespace ClassFieldTheory
 
 namespace LSeriesContinuation
 
@@ -174,4 +174,4 @@ theorem aevalIdentityEqCard_3 (Λ M : FractionalIdeal (𝓞 K)⁰ K) (hΛ : Λ �
 
 end LSeriesContinuation
 
-end DeductionImpl
+end ClassFieldTheory

@@ -12,7 +12,7 @@ noncomputable section
 open MeasureTheory
 open scoped BigOperators NumberField NNReal
 namespace ArtinLSeries.LocalResolutionData.REqIsGaloisTheory_2.ToExtBigOperatorsTheory
-open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.LocalImpl.ZeroEmodSubEmodTheory ExportDependsOnTheory
+open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ArtinLSeries.ResidueTowers.ZeroEmodSubEmodTheory ExportDependsOnTheory
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {E : LocalResolutionData L}
 
@@ -51,7 +51,7 @@ theorem succEqCoefficientNormEq (X : RedData S D) {ω ω' : MixedSampleSpace} (h
 
 end hconeInProof_4
 
-theorem matrixInProof_15 (hH : QuantitativeImpl.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
+theorem matrixInProof_15 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c → ∀ F : E.LocalLogConditionRLeTopLeData,
     ∀ j < F.S.r, OrderDualCondition E.w.toExt {artinLSeriesLocalResolutionData_7 F j} {F.B, wt F j} := by
   refine ⟨0, fun E _ F j hj => ?_⟩
   let j0Impl : Fin F.S.r := ⟨j, hj⟩
@@ -94,7 +94,7 @@ theorem matrixInProof_15 (hH : QuantitativeImpl.NeZeroMeasurableConditionConditi
     exact succEqCoefficientNormEq F.X h.1 h.2.1 h.2.2.1 i
   have hUnfoldIdentity : IsFixedByStabilizer T' F.spanUniv_14 := by
     refine hcone.spanInProof fun i _ => hcone.smul _ _ ?_
-    exact IsFixedByStabilizer.mono (submoduleMatrix_3 (hT'.1.rootSharpMordellConjecture (hX' i))) (hX' i)
+    exact IsFixedByStabilizer.mono (submoduleMatrix_3 (hT'.1.of_isDeterminedBy (hX' i))) (hX' i)
   have htlImpl : IsFixedByStabilizer T' (tendstoGtCoeff F (j + 1)) := hcone.spanInProof fun i _ => hoff _ (by omega)
   have hClosedBallMembership : IsUniformLocal (F.X.X 0) := by
     have h0 := F.X.matrixZModZModGt 0 (Nat.zero_le _)

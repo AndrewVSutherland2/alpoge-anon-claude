@@ -9,7 +9,7 @@ open MvPolynomial
 attribute [local instance] MvPolynomial.algebraMvPolynomial
 
 theorem isDomainInProof_2 : SubringCondition_12 := fun e => ⟨0, fun R _ _ V x δ 𝔇 d h => ⟨fun B k r i ar A Y a b hy =>
-  isDedekindDomainNeIsIntegral h subringInProof_16 fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e₁ e₀ => by
+  of_algebraTower h subringInProof_16 fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ e₁ e₀ => by
   rw [ValuationSubringValuationCondition, ← e₀] at i
   obtain ⟨Q, q0, -, q2Impl, q3Impl⟩ := aevalEquivEqMinpoly (aMemRange_2 subringInProof_16 cMemSubring_2) i
   refine (W.BaseChangeLmulCharpolyBaseChangeTheory.normLeExp _ _ _ _ _).2 ⟨Q, q2Impl, fun y m => ?_, fun τ p t z => ?_⟩

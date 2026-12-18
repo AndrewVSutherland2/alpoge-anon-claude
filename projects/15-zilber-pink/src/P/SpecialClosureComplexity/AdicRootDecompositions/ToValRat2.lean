@@ -147,13 +147,13 @@ theorem lift (F₀ : snocLast) (A : valuationSubringArithmeticAction → Prop) (
   · obtain ⟨ρ, s, t⟩ := a3 σ h
     rw [p σ h ρ s t, matrixReflEq i t, ← valuationStrictBound, e]
   · rw [r σ h, mulVec_zero]
-theorem artinLSeries_25 {y₀ : MatrixMvPolynomialCondition D.n ℂ} (e : ε *ᵥ y₀ = y₀) (f : ∀ ρ, v.commuteInProof ρ → ValuationAlgebraMapCondition F ρ (.refl ℂ) → ρ ∘ y₀ = y₀) : ∃ y : MatrixMvPolynomialCondition D₁.n ℚ_[l],
+theorem exists_lift_of_fixed {y₀ : MatrixMvPolynomialCondition D.n ℂ} (e : ε *ᵥ y₀ = y₀) (f : ∀ ρ, v.commuteInProof ρ → ValuationAlgebraMapCondition F ρ (.refl ℂ) → ρ ∘ y₀ = y₀) : ∃ y : MatrixMvPolynomialCondition D₁.n ℚ_[l],
     b.J' *ᵥ (v.κ ∘ y) = y₀ ∧ ∀ σ, ¬ subringInProof_3 v F σ → b.J'.map σ *ᵥ (v.κ ∘ y) = 0 := by
   obtain ⟨y, h⟩ := lift b F (subringInProof_3 v F) le_rfl (b.jjImpl.1 ▸ sumMemMulMem b.rat.2.1 b.rat.1) (fun _ _ => subringIff_12) (fun _ _ => subringIff_19) (fun _ => id) e f
   exact ⟨y, (h _).1 ⟨_, commuteRefl_2, reflSymmApplyEq⟩ _ commuteRefl_2 reflSymmApplyEq, fun σ => (h σ).2⟩
 theorem mulEqZero_21 {A₀ : Matrix (Fin D.n) a ℂ} (e : ε * A₀ = A₀) (f : IntegralBoundLieCondition F A₀) : ∃ A : Matrix (Fin D₁.n) a ℚ_[l],
     b.J' * A.map v.κ = A₀ ∧ ∀ σ, ¬ subringInProof_3 v F σ → b.J'.map σ * A.map v.κ = 0 := by
-  choose y p r using fun j => artinLSeries_25 b (v := v) (y₀ := fun i => A₀ i j) (funext fun i => congrFun (congrFun e i) j)
+  choose y p r using fun j => exists_lift_of_fixed b (v := v) (y₀ := fun i => A₀ i j) (funext fun i => congrFun (congrFun e i) j)
     fun ρ _ g => funext fun i => g _ (f i j)
   exact ⟨of fun i j => y j i, Matrix.ext fun i j => congrFun (p j) i, fun σ n => Matrix.ext fun i j => congrFun (r j σ n) i⟩
 

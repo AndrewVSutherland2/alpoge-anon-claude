@@ -46,6 +46,6 @@ theorem _root_.Arithmetic.ScaleRegime.lamNonneg : ∀ᶠ s : Sc in Arithmetic.Sc
         · linarith [h.expBound_2, h.small]
     _ = s.lam := by ring
 section ValuationMvPolynomialCondition
-variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} {n j : ℕ} {lam η α : ℝ} (T : TowerConstantsImpl W n lam η)
+variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} {n j : ℕ} {lam η α : ℝ} (T : DigitLevelRules W n lam η)
 end ValuationMvPolynomialCondition
 end ArithmeticProofFramework.ResidueGeometry.TranscendentalAevalCondition

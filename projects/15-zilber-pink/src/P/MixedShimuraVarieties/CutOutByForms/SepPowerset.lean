@@ -9,7 +9,7 @@ namespace MixedShimuraBounds.Q
 open Matrix PureShimura MixedShimura MixedShimura.SubmoduleFinAttributeCandData Set MvPolynomial MixedShimuraBounds.CharZeroSubmoduleCondition
 open OptimalSubvarieties.JacobiForms (computableGtSub ackMembershipMembership oneNeZeroOneSmul closedInProof_2 valueNeZero_41)
 open PureShimuraBounds.B.NcardLeNcardElimNoneTheory (isPullbackSpec topEqAlg)
-open PureShimuraBounds (ContainsSpecialLinearImpl A submoduleCompletion ElimCardValuationSubringCondition)
+open PureShimuraBounds (IsLarge A submoduleCompletion ElimCardValuationSubringCondition)
 open SiegelModularVarieties (IdealIndRenameBindData)
 open SiegelModularVarieties.F (isHomogeneousIdentity)
 open SiegelOptimalBounds (E)
@@ -79,14 +79,14 @@ theorem pMemZ_2 (z : SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentit
     (h : ∀ f : MvPolynomial κ ℂ, (∀ y, (∃ q ∈ Z, IdealIndRenameBindData (Θ q) y) → eval y f = 0) → eval x f = 0) : p ∈ Z := by_contra fun u => by
   obtain ⟨_, ⟨k, f, hk, -, rfl⟩, f1, f2⟩ := valueNeZero_41 z m u
   exact f2 ((MixedSiegelBounds.P.evalIff_18 hk e).1 (h f fun y ⟨q, v, w⟩ => (MixedSiegelBounds.P.evalIff_18 hk w).2 (f1 q v)))
-theorem matrixAckMembership (zeroLocusGt : DifferentiableCondition_2) (b : ContainsSpecialLinearImpl R) (k : Fintype.card κ ≤ R) (m : MapsTo σ (MixedShimura.hermitianDomain D μ₀) X) (z : SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity Θ) Z) (d : subalgebraInProof_5 Θ R Z)
+theorem matrixAckMembership (zeroLocusGt : DifferentiableCondition_2) (b : IsLarge R) (k : Fintype.card κ ≤ R) (m : MapsTo σ (MixedShimura.hermitianDomain D μ₀) X) (z : SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity Θ) Z) (d : subalgebraInProof_5 Θ R Z)
     (l : A 20 R ≤ R') : CutOutOverIntegers D μ₀ (fun μ => Θ (σ μ)) R' (isPullbackSpec (MixedShimura.hermitianDomain D μ₀) σ Z) := by
   obtain ⟨η, a, 𝓔, e1, e2⟩ := (zeroLocusGt κ R b k).2 _ d
   refine ⟨η, a.up l, 𝓔, fun f u => (e1 f u).up l, Set.ext fun μ => and_congr_right fun u => ⟨?_, fun h => ?_⟩⟩
   · rintro h f v x ⟨_, rfl, w⟩
     exact (e2 x).2 (fun f t => t x ⟨_, h, w⟩) f v
   · exact pMemZ_2 z (m u) (oneNeZeroOneSmul _) ((e2 _).1 fun f v => h f v _ ⟨μ, rfl, oneNeZeroOneSmul _⟩)
-theorem withLpEqStar (zeroLocusGt : DifferentiableCondition_2) (b : ContainsSpecialLinearImpl R) (k : Fintype.card κ ≤ R) (d : subalgebraInProof_5 Θ R (inrBound X Θ σ (MixedShimura.hermitianDomain D μ₀))) {V}
+theorem withLpEqStar (zeroLocusGt : DifferentiableCondition_2) (b : IsLarge R) (k : Fintype.card κ ≤ R) (d : subalgebraInProof_5 Θ R (inrBound X Θ σ (MixedShimura.hermitianDomain D μ₀))) {V}
     (v : CutOutOverIntegers D μ₀ (fun μ => Θ (σ μ)) R' V) (l : R' ≤ R) : subalgebraInProof_5 Θ (A 9 R) (inrBound X Θ σ V) := by
   obtain ⟨η, a, 𝓔, e1, rfl⟩ := v
   rintro w x w' x' e ⟨p, ⟨m, μ, u, q⟩, t⟩
@@ -98,7 +98,7 @@ theorem withLpEqStar (zeroLocusGt : DifferentiableCondition_2) (b : ContainsSpec
   obtain ⟨s', s1, rfl⟩ := mulNeZeroSmulSmul_2 q' t'
   have := this f i (s * s'⁻¹) (mul_ne_zero s0 (inv_ne_zero s1))
   rwa [mul_smul, inv_smul_smul₀ s1] at this
-theorem existsMvPolynomialAeval_2 (zeroLocusGt : DifferentiableCondition_2) (b : ContainsSpecialLinearImpl R) (k : Fintype.card κ + 1 ≤ R) (m : MapsTo σ (MixedShimura.hermitianDomain D μ₀) X) (minpolyIdentity : SiegelModularVarieties.F.ModelInProof X Θ 𝒯)
+theorem existsMvPolynomialAeval_2 (zeroLocusGt : DifferentiableCondition_2) (b : IsLarge R) (k : Fintype.card κ + 1 ≤ R) (m : MapsTo σ (MixedShimura.hermitianDomain D μ₀) X) (minpolyIdentity : SiegelModularVarieties.F.ModelInProof X Θ 𝒯)
     (z : SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity Θ) (inrBound X Θ σ (MixedShimura.hermitianDomain D μ₀))) (d : subalgebraInProof_5 Θ R (inrBound X Θ σ (MixedShimura.hermitianDomain D μ₀))) (l : A 20 R ≤ R') :
     ∃ ζ, AlgImpl R' ζ ∧ ∃ 𝓔 𝓧 : Set (MvPolynomial (Option κ) ℤ), (∀ P ∈ 𝓔 ∪ 𝓧, TotalDegreeCondition R' P) ∧ coneImpl (fun μ => Θ (σ μ)) (MixedShimura.hermitianDomain D μ₀) =
       {x | (∀ P ∈ 𝓔, aeval (fun o => o.elim ζ x) P = 0) ∧ ∃ P ∈ 𝓧, aeval (fun o => o.elim ζ x) P ≠ 0} := by
@@ -130,7 +130,7 @@ theorem existsMvPolynomialAeval_2 (zeroLocusGt : DifferentiableCondition_2) (b :
     obtain ⟨-, μ, m', q⟩ := pMemZ_2 z v w ((e2 x).1 h)
     exact ⟨μ, m', mulNeZeroSmulSmul_2 q w⟩
 end
-theorem expLeS {F : ℕ → ℕ} (g : submoduleCompletion F) (hF : ∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 23 R) {s Q : ℕ} (h : Q ≤ F^[12] (s + 65536)) (δ : ℕ) :
+theorem expLeS {F : ℕ → ℕ} (g : submoduleCompletion F) (hF : ∀ R, IsLarge R → F R ≤ ack 23 R) {s Q : ℕ} (h : Q ≤ F^[12] (s + 65536)) (δ : ℕ) :
     F^[9] (δ + Q) ≤ ackermannBound (δ + s) := by
   have t : δ + s + 65536 + (9 + 13) ≤ ack 26 (δ + s) := by
     refine le_trans ?_ (LeOfAddRightLeOfNatLeTheory.ackBound_6 3 (δ + s) 23)
@@ -142,10 +142,10 @@ theorem expLeS {F : ℕ → ℕ} (g : submoduleCompletion F) (hF : ∀ R, Contai
   exact g.mono.iterate 9 (LeOfAddRightLeOfNatLeTheory.L.ad g (x := δ + s + 65536) (i := 0) (j := 12) (show δ ≤ δ + s + 65536 by omega)
     (h.trans (g.mono.iterate 12 (by omega))))
 
-def ContainsSpecialLinearSubCondition_8 (F : ℕ → ℕ) : Prop := ValuationSubringIsTranscendenc fun _ D μ₀ => ∀ R N, ContainsSpecialLinearImpl R → MatrixDerivationCondition D R → 0 < N → N ≤ R → ∃ (g r : ℕ) (B : SubmoduleFinAttributeCandData g) (𝔲 : OptimalSubvarieties.Sub r)
+def ContainsSpecialLinearSubCondition_8 (F : ℕ → ℕ) : Prop := ValuationSubringIsTranscendenc fun _ D μ₀ => ∀ R N, IsLarge R → MatrixDerivationCondition D R → 0 < N → N ≤ R → ∃ (g r : ℕ) (B : SubmoduleFinAttributeCandData g) (𝔲 : OptimalSubvarieties.Sub r)
   (e : RankMatrixCondition D μ₀ r B 𝔲), AevalIffMatrixCondition e (F R) ∧ ∀ M Λ, MixedSiegelBounds.subringInProof 9 g M → (F R).factorial ∣ M → e.SubgroupSubMembershipCondition M Λ → ∀ γ ∈ Λ, ∀ i j, (N : ℤ) ∣ (γ.1 - 1) i j
 theorem inlInrSubMembership (fx : SiegelOptimalBounds.subgroupRingAut) (psImpl : ClosedFormsCondition) (l1 : LieMinpolyIdentityCondition) (autInProof : IsAlgClosedDenCondition) (zeroLocusGt : DifferentiableCondition_2) (opt : IdealMvPolynomialCondition_18) (lm : SubringBaseCondition_2) (pderivIdentity_3 : SubmoduleSymCondition_2) {F : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (grImpl : submoduleCompletion F)
-    (hF : ∀ R, ContainsSpecialLinearImpl R → F R ≤ ack 23 R) (nm : PureShimuraBounds.ExplicitInequalitiesImpl F S) (emb : ContainsSpecialLinearSubCondition_8 F) (grp : FactorialCardCarrierCondition F) (sumMemMap : SubringConstantFamilyCondition F S) (hx : submoduleZModIdentity F S) (rat : MvPolynomialAnalyticOnNhdCondition F S)
+    (hF : ∀ R, IsLarge R → F R ≤ ack 23 R) (nm : PureShimuraBounds.ExplicitInequalitiesImpl F S) (emb : ContainsSpecialLinearSubCondition_8 F) (grp : FactorialCardCarrierCondition F) (sumMemMap : SubringConstantFamilyCondition F S) (hx : submoduleZModIdentity F S) (rat : MvPolynomialAnalyticOnNhdCondition F S)
     (starIdentityLie : SubmoduleSpanCondition_15 F) : Heights := fun n D μ₀ N s h₀ h₁ inlInr_2 AnalyticAtCondition_3 => by
   have lt := rStrictBound grImpl
   obtain ⟨g, r, B, 𝔲, e, s1, subMembership⟩ := emb n D μ₀ h₀ (s + 65536) N (Nat.le_add_left _ _) (LeOfAddRightLeOfNatLeTheory.cardDistinct h₁ (Nat.le_add_right _ _)) inlInr_2 (by omega)
@@ -178,7 +178,7 @@ theorem inlInrSubMembership (fx : SiegelOptimalBounds.subgroupRingAut) (psImpl :
   have singleMembership := fun δ {i} (l : i ≤ 9) => (powBoundInProof_28 grImpl l (δ + Q)).trans (expLeS grImpl hF subalgebraInProof_21 δ)
   have sq := fun y (l : Q ≤ y) => LeOfAddRightLeOfNatLeTheory.starIdentity_2 s1 (show R ≤ y by omega)
   replace hx := fun y (l : Q ≤ y) => hx g r M y B dimInProof_3 ⟨by omega, (sq y l).2.1⟩ (sq y l).2.2.1
-  have factorialBoundIdentity := fun y (l : Q ≤ y) => show ContainsSpecialLinearImpl y from (sq y l).2.2.1.1.1
+  have factorialBoundIdentity := fun y (l : Q ≤ y) => show IsLarge y from (sq y l).2.2.1.1.1
   have L := lm g M (lv 7 (by norm_num)) r B _ _ _ ((S.C B.D).base M m0 maxLeMaxRightMap).1
   obtain ⟨topIdentity_2, mp, du⟩ := pderivIdentity_3 n D μ₀ h₀ g r B 𝔲 e M _ _ Λ L gp
   obtain ⟨totalDegreeIffEval, up⟩ := du _ (sumMemMap n D μ₀ h₀ g r B 𝔲 e Q M Λ (sq Q le_rfl) dimInProof_3 (by omega) gp)

@@ -95,17 +95,17 @@ def CountImpl (H : ℕ → ℕ → ℕ) : Prop := ∀ b n (K : Ground) [NumberFi
   ∃ l : List (AbelianVariety K), l.length ≤ H b n ∧
     ∀ A : AbelianVariety K, A.AlgebraicNumbersFixedClassesPadic b n.factorial → ∃ B ∈ l, Nonempty (A.toGrp ≅ B.toGrp)
 
-abbrev SearchProcedureImpl (X : Type) := List X × List (List (X × List ℕ))
+abbrev EncodedProjectiveModel (X : Type) := List X × List (List (X × List ℕ))
 
-def XIdentityGetCondition {X : Type} (v : X → Algebraic) (x : SearchProcedureImpl X) (A : AbelianVariety K) : Prop := A.SmulBoxSpanDisjointUnionRightData (x.1.map v).get
+def XIdentityGetCondition {X : Type} (v : X → Algebraic) (x : EncodedProjectiveModel X) (A : AbelianVariety K) : Prop := A.SmulBoxSpanDisjointUnionRightData (x.1.map v).get
   {y | ∀ Q ∈ x.2, (Q.map fun t => v t.1 * (t.2.map ((List.ofFn y).getD · 0)).prod).sum = 0}
 
 def AbelianVarietyCondition (β : Basis (Fin n) ℚ K) (T : Fin n → Matrix (Fin n) (Fin n) ℤ) : Prop :=
   ∀ i j, β i * β j = ∑ k, T i k j • β k
 
-abbrev matrixSearchProcedure := ∀ {n}, (Fin n → Matrix (Fin n) (Fin n) ℤ) → (Fin n → ℚ) → ℕ → Finset (SearchProcedureImpl (Fin n → ℚ))
+abbrev matrixSearchProcedure := ∀ {n}, (Fin n → Matrix (Fin n) (Fin n) ℤ) → (Fin n → ℚ) → ℕ → Finset (EncodedProjectiveModel (Fin n → ℚ))
 
-def SearchProcedureComputableCondition_2 (Φ : matrixSearchProcedure) : Prop := ∃ F : (ℕ × List (List (List ℤ))) × List ℚ × ℕ → List (SearchProcedureImpl (List ℚ)),
+def SearchProcedureComputableCondition_2 (Φ : matrixSearchProcedure) : Prop := ∃ F : (ℕ × List (List (List ℤ))) × List ℚ × ℕ → List (EncodedProjectiveModel (List ℚ)),
   Computable F ∧ ∀ n T δ b x, x ∈ F ((n, .ofFn fun i => .ofFn fun j => .ofFn (T i j)), .ofFn δ, b) ↔
     ∃ y ∈ Φ (n := n) T δ b, (y.1.map .ofFn, y.2.map (·.map (Prod.map .ofFn id))) = x
 

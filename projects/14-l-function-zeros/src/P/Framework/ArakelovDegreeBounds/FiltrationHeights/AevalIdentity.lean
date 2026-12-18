@@ -49,7 +49,7 @@ theorem aevalIdentityIdentity_86 {e : ℕ} (he : 2 * R₁ ≤ e) :
   have hR : E.R (Fin.last 3) = R₁ := by rw [h.range]; rfl
   rw [lastIdentity_3 E h.aevalIdentity_8.toData h.matrixEqCastSucc (fun _ => rfl)
       (fun v => by fin_cases v <;> simp [aevalIdentity_8, h.range]) e, aevalIdentityIdentity_45 he, hR,
-    comapSubmoduleIdentity_38 (Nat.cast_ne_zero.2 h.algebraMapDistinct_2) (E.det _) (congrFun h.mvPolynomialIffEval (Fin.last 3))
+    comapIdentity_38 (Nat.cast_ne_zero.2 h.algebraMapDistinct_2) (E.det _) (congrFun h.mvPolynomialIffEval (Fin.last 3))
       (hR ▸ h.rangeInt) he]
   rfl
 theorem logHeightLeLog : 2 * R₁ ≤ 2 * E.sumR := by
@@ -106,10 +106,10 @@ theorem finitePlaceEqFinrank {m : ℝ} (sectionsInProof_2 : d.rationalMapDegreeD
   have aMemIntermediateField_2 := h.aevalIdentityLeRangeBound (2 * E.sumR) 0
   rw [show intMatrixCast ℚ (rangeBound 0) = 1 by simp [rangeBound], submoduleSystemSubEq_2] at aMemIntermediateField_2
   have top := h.gEqInl
-  rw [rationalImage, matrixIdentity_150, directSumSubmodulesIdentity, SubmoduleSystem.Sub.matrixEqS, aevalIdentityIdentity_45 h.logHeightLeLog] at top
+  rw [rationalImage, matrixIdentity_150, directSumIdentity, SubmoduleSystem.Sub.matrixEqS, aevalIdentityIdentity_45 h.logHeightLeLog] at top
   obtain ⟨q, hq, hvImpl⟩ := supportMonomialPos d h.a_pos (by have := h.add; omega) h.logHeightLeLog hΓ (h.fin 0) (h.int 0)
     (h.fin 3) aMemIntermediateField_2 top sectionsInProof_2
-  have hSubmoduleSystemIdentity_7 := logLeComapSubmodule_2 d _ ν hΓ hS h.gEqInl _ hs hq
+  have hSubmoduleSystemIdentity_7 := logLeComap_2 d _ ν hΓ hS h.gEqInl _ hs hq
   rw [← h.aevalIdentityIdentity_86 h.logHeightLeLog, aevalIdentityIdentity_45 h.logHeightLeLog] at hSubmoduleSystemIdentity_7
   have hSuppLogEqLog : d.degSupp ν (BinaryForms.mulEqPrime (E.z 3) R₁) = -d.suppLog ν (E.z 3) := by
     rw [BinaryForms.mulEqPrime, d.supportMonomialEqSum_2 ν fun j => (h.fin 3).2 _, d.iocIdentity_2 ν (h.fin 3) h.rangeInt, neg_neg,

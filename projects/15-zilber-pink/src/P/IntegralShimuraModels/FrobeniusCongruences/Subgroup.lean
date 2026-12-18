@@ -7,7 +7,7 @@ noncomputable section
 namespace PureShimura.FrobeniusCongruences
 open Matrix PureShimura.L PureShimura.GradedRingModels PureShimura.IntegralExpansions.P PureShimura.HeckeFrobenius PureShimura.HeckeFrobenius.Q PureShimura.matrixInProof_3.TopAdjoinIUnionTheory
 open PureShimura.AdelicGaloisAction hiding k
-open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv ContainsSpecialLinearImpl algebraicIndependentEqZero idealEqFinrank)
+open matrixInProof_3 (valuationSubringInProof DenEqvCondition Eqv IsAdaptedMaximalAbelian algebraicIndependentEqZero idealEqFinrank)
 open LT.A (injectiveComapIdentity comapIdentityIdentity_3 fderivIdentityEvalEq)
 variable {D : Dt} {c : MatrixMvPolynomialCondition D.n ℝ} {𝔱 : CoeffConstantZeroCondition D.n} {δ : FlipCondition D.n ℚ}
 
@@ -32,7 +32,7 @@ theorem aIdentity_16 (K : dualNumber) [FiniteDimensional ℚ K] : FiniteDimensio
       ((Algebra.IsAlgebraic.isAlgebraic (R := ℚ) (Module.finBasis ℚ K i)).algHom K.val)))) fun _ _ _ ⟨s, h⟩ σ k a r =>
   LinearMap.congr_fun ((Module.finBasis ℚ K).ext (f₁ := (σ.toRingHom.toRatAlgHom.comp K.val).toLinearMap) (f₂ := K.val.toLinearMap)
     fun i => (h i).2 σ k (s _ (Module.finBasis ℚ K i).2 (h i).1)) ⟨a, r⟩
-theorem wittVector_3 (b : ContainsSpecialLinearImpl D c 𝔱) {A A' : FlipCondition D.n ℚ} (h : ∀ a ∈ 𝔱, A *ᵥ a = 0 ∧ A * ad D.L ℚ a = ad D.L ℚ a * A)
+theorem wittVector_3 (b : IsAdaptedMaximalAbelian D c 𝔱) {A A' : FlipCondition D.n ℚ} (h : ∀ a ∈ 𝔱, A *ᵥ a = 0 ∧ A * ad D.L ℚ a = ad D.L ℚ a * A)
     (h' : ∀ a ∈ 𝔱, A' *ᵥ a = 0 ∧ A' * ad D.L ℚ a = ad D.L ℚ a * A') : A * A' = A' * A := by
   obtain ⟨I, _, β, χ, e, s⟩ := ProdInductionNonemptyIsAlgebraicTheory.wbImpl b.1 b.2.1
   have k : ∀ A : FlipCondition D.n ℚ, (∀ a ∈ 𝔱, A *ᵥ a = 0 ∧ A * ad D.L ℚ a = ad D.L ℚ a * A) → ∀ j, ∃ r : ℂ, r • β j = idealEqFinrank A *ᵥ β j := fun A h j =>
@@ -48,7 +48,7 @@ theorem wittVector_3 (b : ContainsSpecialLinearImpl D c 𝔱) {A A' : FlipCondit
   obtain ⟨r, q⟩ := k A h j
   obtain ⟨r', q'⟩ := k A' h' j
   simp only [toLin'_apply, castEqMatrix, ← mulVec_mulVec, ← q, ← q', mulVec_smul, smul_comm r r']
-theorem idealSpanIdentity_23 (matrixInProof_26 : CoreConditionSpanInsertCondition) (b : ContainsSpecialLinearImpl D c 𝔱) {C : D.BaseBaseIsAlgebraicYData} {σ u} (n : C.SrcTgtCoreConditionToRData σ c c u) (h : D.Hom D δ) (k : ∀ a ∈ 𝔱, δ *ᵥ a = a) :
+theorem idealSpanIdentity_23 (matrixInProof_26 : CoreConditionSpanInsertCondition) (b : IsAdaptedMaximalAbelian D c 𝔱) {C : D.BaseBaseIsAlgebraicYData} {σ u} (n : C.SrcTgtCoreConditionToRData σ c c u) (h : D.Hom D δ) (k : ∀ a ∈ 𝔱, δ *ᵥ a = a) :
     mvPolynomialIsHomogeneous_2 u * idealSpan_2 δ = idealSpan_2 δ * mvPolynomialIsHomogeneous_2 u := by
   obtain ⟨u', w, -⟩ := (matrixEqZero_4 D (linExpSym C) σ _ _ u n).1
   have f : ∀ a ∈ 𝔱, mvPolynomialIsHomogeneous_2 u *ᵥ matrixInProof_10 a = matrixInProof_10 a := fun a r => (matrixIff_6 w.c).1 (by

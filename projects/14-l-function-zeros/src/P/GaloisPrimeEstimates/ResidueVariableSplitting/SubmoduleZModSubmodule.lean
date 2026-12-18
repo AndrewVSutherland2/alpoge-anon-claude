@@ -205,27 +205,27 @@ theorem distLeCard_16 (hq : ∀ α, q α = Ω α * v α) (S : ∀ α, (MixedSamp
       rw [L2Filtration.addIdentity, L2Filtration.addIdentity, hS0 α _ (hHyx_2 α), L2Filtration.mulIdentity_2, valueEqZero_365 _ (hBoundaryEqCanonicalHeights α),
         valueEqZero_365 _ (dependsOnInProof_14.1 α)]
       simp⟩
-  set arithmeticRoth : σ → MixedSampleSpace → ℤ := fun α ω => ((submoduleInProof_3 ω k α).val : ℤ) with hAlgebraMapCoeff
+  set argumentInProof_131 : σ → MixedSampleSpace → ℤ := fun α ω => ((submoduleInProof_3 ω k α).val : ℤ) with hAlgebraMapCoeff
   set c : ℝ := σ₀ + n * (2 * binEntropyBound (2 * τ) T) with hc
   have hgW : ∀ α, moveVar g (submoduleZMod_80 submoduleInProof_3 α) = submoduleZMod_80 submoduleInProof_3 α := fun α => by
     funext ω k
     have h := congrFun hg.2 ω
     simp only [moveVar, submoduleZMod_80, Function.comp_apply] at h ⊢
     exact congrFun (congrFun h k) α
-  have polynomialInProof_118 : ∀ α, Indep (X α) (arithmeticRoth α) := fun α =>
+  have polynomialInProof_118 : ∀ α, Indep (X α) (argumentInProof_131 α) := fun α =>
     (hIndepEqMono_2 α).mono (fun _ _ h => h) (compApply (submoduleZMod_80 submoduleInProof_3 α) fun c => ((c k).val : ℤ))
-  have hBGtIdentity_6 : ∀ α, IsUniformLocal (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α)) := fun α =>
+  have hBGtIdentity_6 : ∀ α, IsUniformLocal (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α)) := fun α =>
     (Indep.mvPolynomialDvdAeval (hHyx_2 α) (hIndepEqMono_2 α) fun c => Equiv.addRight ((((c k).val : ℤ)) : ZMod (q α))).1
-  have hSubmoduleZModIdentity_13 : ∀ α, IsDeterminedBy (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α)) (pairVariables (X α) (submoduleZMod_80 submoduleInProof_3 α)) := fun α ω ω' h => by
+  have hSubmoduleZModIdentity_13 : ∀ α, IsDeterminedBy (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α)) (pairVariables (X α) (submoduleZMod_80 submoduleInProof_3 α)) := fun α ω ω' h => by
     have h1 := (Prod.ext_iff.mp h).1
     have h2 := (Prod.ext_iff.mp h).2
-    simp only [mvPolynomialPolynomial_2, arithmeticRoth] at h1 h2 ⊢
+    simp only [mvPolynomialPolynomial_2, argumentInProof_131] at h1 h2 ⊢
     rw [h1, show submoduleInProof_3 ω k α = submoduleInProof_3 ω' k α from congrFun h2 k]
-  have hHgVIdentity : ∀ α, IsDeterminedBy (submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α))) (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α)) := fun α =>
+  have hHgVIdentity : ∀ α, IsDeterminedBy (submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α))) (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α)) := fun α =>
     compApply _ fun x : ZMod (q α) => ((x.val / Ω α : ℕ) : ZMod (v α))
-  have hZModGt_3 : ∀ α, Loc (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α)) := fun α => (hB.1 α).comp fun p : ZMod (q α) × (Fin n → ZMod P) =>
+  have hZModGt_3 : ∀ α, Loc (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α)) := fun α => (hB.1 α).comp fun p : ZMod (q α) × (Fin n → ZMod P) =>
     p.1 + (((p.2 k).val : ℤ) : ZMod (q α))
-  have hLocIdentity_10 : ∀ α, Loc (submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α))) := fun α =>
+  have hLocIdentity_10 : ∀ α, Loc (submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α))) := fun α =>
     (hZModGt_3 α).comp fun x : ZMod (q α) => ((x.val / Ω α : ℕ) : ZMod (v α))
   have hswap : ∀ α, submoduleZModSubmodule_2 w Ω v S X submoduleInProof_3 α = (S α (X α) ⊞₂ entropyFiltration w.A.toGaussianGeometry (submoduleZMod_80 submoduleInProof_3 α)) ⊞₂
       (n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (X α)) := fun α => by
@@ -233,8 +233,8 @@ theorem distLeCard_16 (hq : ∀ α, q α = Ω α * v α) (S : ∀ α, (MixedSamp
     have h := (distIdentity_3 (W := w.A.toGaussianGeometry) (hIndepEqMono_2 α).symm (matrixCondition (dependsOnInProof_14.1 α)) (submoduleMatrix_3 (dependsOnInProof_14.1 α))
       (hSubgroupAbcAndLogarithmic α) (hFixingSubgroup α)).2
     rw [boxMidIdentityEq, h, boxMidIdentityEq (entropyFiltration _ _)]
-  have hSubmoduleEqSubmoduleZMod : ∀ α, g • submoduleZModSubmodule_2 w Ω v S X submoduleInProof_3 α = (S α (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α)) ⊞₂ entropyFiltration w.A.toGaussianGeometry (submoduleZMod_80 submoduleInProof_3 α)) ⊞₂
-      (n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α))) := fun α => by
+  have hSubmoduleEqSubmoduleZMod : ∀ α, g • submoduleZModSubmodule_2 w Ω v S X submoduleInProof_3 α = (S α (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α)) ⊞₂ entropyFiltration w.A.toGaussianGeometry (submoduleZMod_80 submoduleInProof_3 α)) ⊞₂
+      (n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α))) := fun α => by
     have hValuationPolynomial : moveVar g (submoduleZMod_21 (Ω α) (v α) (X α)) = submoduleZMod_21 (Ω α) (v α) (moveVar g (X α)) := rfl
     rw [hswap, isometrySmulLipschitzWithEq, isometrySmulLipschitzWithEq, smul_comm, locIdentity g (dependsOnInProof_14.1 α), locIdentity g (hBoundaryEqCanonicalHeights α), hgW, hS α g (X α) (hHyx_2 α), hValuationPolynomial,
       hg.1 α]
@@ -249,15 +249,15 @@ theorem distLeCard_16 (hq : ∀ α, q α = Ω α * v α) (S : ∀ α, (MixedSamp
     simp
   have honeImpl : ∀ α, dist (g • submoduleZModSubmodule_2 w Ω v S X submoduleInProof_3 α) (submoduleZModSubmodule_2 w Ω v S X submoduleInProof_3 α) ≤ c := fun α => by
     rw [hSubmoduleEqSubmoduleZMod, hswap]
-    have h1 : dist (S α (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α)) ⊞₂ entropyFiltration w.A.toGaussianGeometry (submoduleZMod_80 submoduleInProof_3 α))
+    have h1 : dist (S α (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α)) ⊞₂ entropyFiltration w.A.toGaussianGeometry (submoduleZMod_80 submoduleInProof_3 α))
         (S α (X α) ⊞₂ entropyFiltration w.A.toGaussianGeometry (submoduleZMod_80 submoduleInProof_3 α)) ≤ σ₀ :=
       hshift α (Fin n → ZMod P) (submoduleZMod_80 submoduleInProof_3 α) (fun c => ((c k).val : ℤ)) (hIndepEqMono_2 α) (dependsOnInProof_14.1 α)
         (le_of_eq (by rw [IsUniformLocal.H (hEvalIdentity_5 α), Fintype.card_fun, ZMod.card, Fintype.card_fin, Nat.cast_pow,
           Real.log_pow]))
         (fun c => ⟨Int.natCast_nonneg _, by exact_mod_cast ZMod.val_lt (c k)⟩)
-    have hpr : eventProbability (fun ω => submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α)) ω ≠ submoduleZMod_21 (Ω α) (v α) (X α) ω) ≤ τ :=
+    have hpr : eventProbability (fun ω => submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α)) ω ≠ submoduleZMod_21 (Ω α) (v α) (X α) ω) ≤ τ :=
       le_trans (zModBound_9 (hq α) (hHyx_2 α) (polynomialInProof_118 α) (B := ((P : ℕ) : ℝ))
-        (fun ω => ⟨Int.natCast_nonneg _, by simp only [arithmeticRoth, Int.cast_natCast]; exact_mod_cast ZMod.val_lt _⟩))
+        (fun ω => ⟨Int.natCast_nonneg _, by simp only [argumentInProof_131, Int.cast_natCast]; exact_mod_cast ZMod.val_lt _⟩))
         (hτ α)
     have hP1 : 1 ≤ (P : ℕ) := P.2.one_lt.le
     have mvPowerSeriesPderiv : 1 ≤ Ω α := Nat.pos_of_ne_zero fun h => NeZero.ne (q α) (by rw [hq α, h, zero_mul])
@@ -272,7 +272,7 @@ theorem distLeCard_16 (hq : ∀ α, q α = Ω α * v α) (S : ∀ α, (MixedSamp
     have hLogEqLogNatCastNonneg : Real.log (Fintype.card (ZMod (v α))) ≤ T := by
       rw [ZMod.card]
       exact le_trans (Real.log_le_log hv0Impl polynomialAeval_26) (hT α)
-    have h2 : dist (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α))))
+    have h2 : dist (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α))))
         (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (X α))) ≤ 2 * binEntropyBound τ T :=
       distLeMul_3 w.A.toGaussianGeometry (hLocIdentity_10 α) (hBoundaryEqCanonicalHeights α) hpr (by linarith) hLogEqLogNatCastNonneg
     have hmono : binEntropyBound τ T ≤ binEntropyBound (2 * τ) T := by
@@ -281,9 +281,9 @@ theorem distLeCard_16 (hq : ∀ α, q α = Ω α * v α) (S : ∀ α, (MixedSamp
       have := Real.binEntropy_strictMonoOn.monotoneOn ⟨inlInProof_57, by linarith⟩ ⟨by linarith, by linarith⟩
         (by linarith : τ ≤ 2 * τ)
       nlinarith
-    calc _ ≤ dist (S α (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α)) ⊞₂ entropyFiltration w.A.toGaussianGeometry (submoduleZMod_80 submoduleInProof_3 α))
+    calc _ ≤ dist (S α (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α)) ⊞₂ entropyFiltration w.A.toGaussianGeometry (submoduleZMod_80 submoduleInProof_3 α))
           (S α (X α) ⊞₂ entropyFiltration w.A.toGaussianGeometry (submoduleZMod_80 submoduleInProof_3 α)) +
-          dist ((n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (arithmeticRoth α))))
+          dist ((n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α))))
             ((n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (X α))) := distBound _ _ _ _
       _ ≤ c := by
         rw [RadialMetricAction.distIdentity, NNReal.coe_natCast]

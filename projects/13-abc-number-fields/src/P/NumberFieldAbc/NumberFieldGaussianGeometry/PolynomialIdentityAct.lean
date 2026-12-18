@@ -52,8 +52,8 @@ private theorem redIdentity_20 (A : ArithmeticGaussianGeometry) (P : Nat.Primes)
     (e : α ≃ β)
     (Z : A.M.Sub α) : A.red P (Z.comap (selImpl ℚ e)) = (A.red P Z).comap (selImpl _ e) := by
   classical
-  rw [← SubmoduleSystem.Sub.comapSubmoduleIdentity (selEqOne ℚ e) (selEqOne_3 ℚ e),
-    ← SubmoduleSystem.Sub.comapSubmoduleIdentity (selEqOne _ e) (selEqOne_3 _ e), ← selIdentity_2,
+  rw [← SubmoduleSystem.Sub.comapIdentity (selEqOne ℚ e) (selEqOne_3 ℚ e),
+    ← SubmoduleSystem.Sub.comapIdentity (selEqOne _ e) (selEqOne_3 _ e), ← selIdentity_2,
     redIdentity_16 A P (selEqOne_3 ℤ e) (selEqOne ℤ e), selIdentity_2]
 
 private theorem selIdentity_3 {R S n ι κ : Type} [CommRing R] [CommRing S] [Algebra R S] [Fintype n]
@@ -196,20 +196,20 @@ private theorem polynomialIdentityIdentity_3 {A : ArithmeticGaussianGeometry} {�
   classical
   set e := (Equiv.sumProdDistrib ι κ (Fin (finrank ℚ 𝔽))).symm
   have hY : E.st.e (ι ⊕ κ) (S.directSum S') = ((E.st.e ι S).directSum (E.st.e κ S')).comap (selImpl ℚ e) := by
-    rw [SubmoduleSystem.Sub.directSumSubmodulesEqComap, map_inf, E.st.comap, E.st.comap, selIdentity_3, selIdentity_3]
+    rw [SubmoduleSystem.Sub.directSumEqComap, map_inf, E.st.comap, E.st.comap, selIdentity_3, selIdentity_3]
     ext x
-    simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.comapSubmoduleIff_2, SubmoduleSystem.Sub.directSumSubmodulesIffInl]
+    simp only [SubmoduleSystem.Sub.subMatrixEq, Submodule.mem_inf, SubmoduleSystem.Sub.comapIff_2, SubmoduleSystem.Sub.directSumIffInl]
     rfl
   simp only [NumberFieldBasisFinrankActData.polynomialIdentity]
   rw [hY, redIdentity_20, A.red_directSum]
   ext y
   constructor
   · rintro ⟨x, hx, rfl⟩
-    obtain ⟨h1, h2⟩ := SubmoduleSystem.Sub.directSumSubmodulesIffInl.1 (SubmoduleSystem.Sub.comapSubmoduleIff_2.1 hx)
-    refine SubmoduleSystem.Sub.directSumSubmodulesIffInl.2 ⟨⟨_, h1, ?_⟩, ⟨_, h2, ?_⟩⟩ <;> funext i <;> simp [arithmeticActionEqFinrankBound, e]
+    obtain ⟨h1, h2⟩ := SubmoduleSystem.Sub.directSumIffInl.1 (SubmoduleSystem.Sub.comapIff_2.1 hx)
+    refine SubmoduleSystem.Sub.directSumIffInl.2 ⟨⟨_, h1, ?_⟩, ⟨_, h2, ?_⟩⟩ <;> funext i <;> simp [arithmeticActionEqFinrankBound, e]
   · rintro ⟨⟨u, hu, hu'⟩, ⟨u', hvImpl, hv'⟩⟩
     refine ⟨fun p => Sum.elim (fun i => u (i, p.2)) (fun k => u' (k, p.2)) p.1, ?_, ?_⟩
-    · exact SubmoduleSystem.Sub.comapSubmoduleIff_2.2 (SubmoduleSystem.Sub.directSumSubmodulesIffInl.2 ⟨hu, hvImpl⟩)
+    · exact SubmoduleSystem.Sub.comapIff_2.2 (SubmoduleSystem.Sub.directSumIffInl.2 ⟨hu, hvImpl⟩)
     · funext s
       rcases s with i | k
       · calc _ = arithmeticAction _ (matrixFinrank ω π ι) u i := by rw [arithmeticActionEqFinrankBound, arithmeticActionEqFinrankBound]; rfl
