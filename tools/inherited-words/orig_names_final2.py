@@ -8,14 +8,17 @@ final build; those are matched by position instead: same module, kind and source
 The result is checked against the extraction of the final build, and the mappings are printed only if the check
 holds; otherwise the program reports why on stderr and ends with status 1, having printed no mapping:
   * both extractions are there and not empty;
-  * every constant of the final build gets a release name and every constant of the release is found, each once,
-    except in the files changed by edits/edits.patch, where an edited proof has other helper constants; no two
-    constants of the release come to one final name;
+  * every constant of the final build gets a release name and every constant of the release is found, each once;
+    no two constants of the release come to one final name. The one exception is what edits/edits.patch changed: a
+    constant without a counterpart must be, or hang below, a declaration that has lines written by the patch (a
+    lemma the edit added, the helper constants of a proof it replaced);
   * no name-based match is of another kind, and none sits on other lines or in another module, except in an edited
     file or where the repository declares that name twice, in two different files, on exactly the lines the two
     builds give (one declaration in two files that no proof imports together: each build's extraction records one);
-  * constants matched by position are told apart by their lines and the kind of helper they are; none is paired by
-    the order of the names;
+  * only names that Lean generates (an instance without a name, a helper of a macro or a notation, a hygienic name)
+    are matched by position, each with one of the same kind of generated name, in the same module, of the same kind,
+    on the same lines; none is paired by the order of the names. A declaration somebody named is matched by the name
+    the map gives it or not at all, and what hangs below a generated name is matched only if kind and place agree;
   * the module paths agree with names/final-modules.tsv.
 
 usage: orig_names_final2.py <project> <tag> > out.tsv      (lines: kind <TAB> final name <TAB> release name; report on stderr)
@@ -65,25 +68,42 @@ out = {}; mods = {}
 for n, (m, k, r) in rel.items():
     mods[finmod(m)] = m
 bad_pos = 0; rel_left = {}; byname = 0; badex = []; bad_kind = 0; aux_moved = 0; collide = []
+def check(n, f):
+    """A match that rests on the names (by name, or below a matched parent): the two constants must be of one kind and
+    stand at one place. What is not is counted here and decides at the end whether any mapping is printed."""
+    global bad_kind, aux_moved, bad_pos
+    m, k, r = rel[n]; fm, fk, fr = fin[f]
+    if fk != k: bad_kind += 1
+    elif r is None and fr is None:
+        if fm != finmod(m): aux_moved += 1          # generated on demand (equation lemmas, congruence lemmas): made in another module
+    elif fm != finmod(m) or r != fr:
+        bad_pos += 1; badex.append((n, f, (finmod(m), k, r), fin[f]))
 for n, (m, k, r) in rel.items():
     f = final(n, m)
     if f in fin:
         if f in out: collide.append((f, out[f], n)); continue       # two constants of the release come to one final name
-        byname += 1; out[f] = n
-        fm, fk, fr = fin[f]
-        if fk != k: bad_kind += 1
-        elif r is None and fr is None:
-            if fm != finmod(m): aux_moved += 1          # generated on demand (equation lemmas, congruence lemmas): made in another module
-        elif fm != finmod(m) or r != fr:
-            bad_pos += 1; badex.append((n, f, (finmod(m), k, r), fin[f]))
+        byname += 1; out[f] = n; check(n, f)
     else: rel_left[n] = (finmod(m), k, r)
 fin_left = {f: v for f, v in fin.items() if f not in out}
-# by position: same final module, kind and lines, when exactly one on each side
+# by position: same final module, kind and lines, when exactly one on each side. Only for names that Lean generates
+# from other names or from the module, which the renaming therefore cannot spell; a declaration somebody named is
+# matched by the name the map gives it, or it stays unmatched and the check fails.
+MARKS = ('___macroRules_', '___unexpand_', '___elabRules_', '___macro_', '___delab_', '___aux_')
+def generated(x):
+    """The kind of generated name x is, or None for a name somebody wrote."""
+    m_ = PRIV.match(x); body = m_.group(3) if m_ else x
+    if '._@.' in body and '._hyg' in body: return 'hygienic'
+    for mk in MARKS:
+        if mk in body: return mk
+    last = re.findall(r'«[^»]*»|[^.«]+', body)[-1]
+    if re.match(r'^inst(?:[A-Z_]|$)', last): return 'instance'
+    if re.match(r'^«?term', last): return 'notation'
+    return None
 ia = collections.defaultdict(list); ib = collections.defaultdict(list)
 for n, v in rel_left.items():
-    if v[2] is not None: ia[v].append(n)
+    if v[2] is not None and generated(n): ia[v].append(n)
 for f, v in fin_left.items():
-    if v[2] is not None: ib[v].append(f)
+    if v[2] is not None and generated(f): ib[v].append(f)
 bypos = 0; amb = 0; pairs = {}
 guessed = 0
 def shape(x):
@@ -91,11 +111,12 @@ def shape(x):
     for mk in ('___macroRules_', '___unexpand_', '___elabRules_', '___macro_', '___delab_', '___aux_'):
         if mk in t: return (mk, re.search(r'_(\d+)$', t).group(1) if re.search(r'_(\d+)$', t) else '')
     return ('', 'inst' if t.startswith('inst') else t)
-def helper(x):               # the kind of helper only: a notation whose word was renamed makes helpers whose names carry the word
-    mk, rest = shape(x); return (mk, rest if mk or rest == 'inst' else '')
+def helper(x):               # the kind of generated name only: a notation whose word was renamed makes helpers whose names carry the word
+    mk, rest = shape(x); return (generated(x), rest if mk else '')
 for key, fs in ib.items():
     ns = ia.get(key, [])
-    if len(fs) == 1 and len(ns) == 1: pairs[fs[0]] = ns[0]
+    if len(fs) == 1 and len(ns) == 1:
+        if generated(fs[0]) == generated(ns[0]): pairs[fs[0]] = ns[0]      # one on each side, and the same kind of generated name
     elif len(fs) == len(ns) and len(fs) > 1:
         # several generated on the same lines (a notation makes a macro and an unexpander): pair by what kind of helper each is
         sf = collections.defaultdict(list); sn = collections.defaultdict(list)
@@ -125,12 +146,14 @@ for f in list(fin_left):
         par = '.'.join(ps[:i])
         if par in fp:
             cand = relpriv(pf) + fp[par] + '.' + '.'.join(ps[i:])
-            if cand in rel_left: out[f] = cand; byparent += 1; fin_left.pop(f); rel_left.pop(cand)
+            if cand in rel_left: out[f] = cand; byparent += 1; fin_left.pop(f); rel_left.pop(cand); check(cand, f)      # kind and place must agree
             break
 # what is left without source lines: one on each side in a module, of the same kind (names that embed a hash of the module)
 ja = collections.defaultdict(list); jb = collections.defaultdict(list)
-for n, v in rel_left.items(): ja[v].append(n)
-for f, v in fin_left.items(): jb[v].append(f)
+for n, v in rel_left.items():
+    if generated(n): ja[(v, generated(n))].append(n)
+for f, v in fin_left.items():
+    if generated(f): jb[(v, generated(f))].append(f)
 bylast = 0
 for key, fs in jb.items():
     ns = ja.get(key, [])
@@ -153,14 +176,46 @@ def declared_at(mod, lines, name):
 # declared twice: in two different files, and the repository has the declaration at both places, on the lines each build gives
 twice = [x for x in badex if x[3][0] not in edited and x[2][0] != x[3][0] and declared_at(x[2][0], x[2][2], x[1]) and declared_at(x[3][0], x[3][2], x[1])]
 moved = [x for x in badex if x[3][0] not in edited and x not in twice]
-stray_fin = {f: v for f, v in fin_left.items() if v[0] not in edited}; stray_rel = {n: v for n, v in rel_left.items() if v[0] not in edited}
+# what the patch wrote: for each edited file of this project (by its final module), the lines of the file that are the
+# patch's. The patch is in the layout and the names of before the final renaming, which moves files and keeps lines.
+added = collections.defaultdict(set); cur = None; old_left = new_left = 0; line_no = 0
+for l in open(REPO + '/edits/edits.patch', encoding='utf-8'):
+    l = l.rstrip('\n')
+    if old_left > 0 or new_left > 0:                    # inside a hunk
+        if l.startswith('+'):
+            if cur: added[cur].add(line_no)
+            new_left -= 1; line_no += 1
+        elif l.startswith('-'): old_left -= 1
+        elif l.startswith('\\'): pass
+        else: old_left -= 1; new_left -= 1; line_no += 1
+        continue
+    h = re.match(r'^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@', l)
+    if h: old_left = int(h.group(1) or 1); new_left = int(h.group(3) or 1); line_no = int(h.group(2)); continue
+    if l.startswith('+++ '):
+        x_ = re.match(r'^\+\+\+ b/projects/' + re.escape(PD_[P]) + r'/src/(.*)\.lean$', l)
+        cur = mm.get(x_.group(1).replace('/', '.'), x_.group(1).replace('/', '.')) if x_ else None
+assert set(added) == edited, (sorted(added), sorted(edited))
+def patched(mod, lines): return lines is not None and any(i in added.get(mod, ()) for i in range(lines[0], lines[1] + 1))
+def above(x, table):          # x or the nearest name above it that has source lines, in fin or in rel
+    pf, body = split(x); ps = body.split('.')
+    for i in range(len(ps), 0, -1):
+        g = pf + '.'.join(ps[:i])
+        if g in table and table[g][2] is not None: return g
+    return None
+def fin_touched(f):           # a constant of the final build without a counterpart: is it, or hangs it below, a declaration the patch wrote?
+    g = above(f, fin); return g is not None and fin[g][0] == fin[f][0] and patched(fin[g][0], fin[g][2])
+def rel_touched(n):           # a constant of the release that is not found: does it hang below a declaration whose final text the patch wrote?
+    g = above(n, rel)
+    if g is None: return False
+    fg = final(g, rel[g][0]); return fg in fin and out.get(fg) == g and fin[fg][0] == finmod(rel[n][0]) and patched(fin[fg][0], fin[fg][2])
+stray_fin = {f: v for f, v in fin_left.items() if not fin_touched(f)}; stray_rel = {n: v for n, v in rel_left.items() if not rel_touched(n)}
 given = collections.Counter(out.values()); dup = sorted(n for n, c in given.items() if c > 1)
 lost = sorted(n for n in rel if n not in given and n not in rel_left)       # neither matched nor left over: it must not happen
 failures = []
 if collide: failures.append(f'{len(collide)} constants of the release come to a final name that another one already has, e.g. {collide[:2]}')
 if lost: failures.append(f'{len(lost)} constants of the release are neither matched nor reported as left over, e.g. {lost[:3]}')
-if stray_fin: failures.append(f'{len(stray_fin)} constants of the final build outside the edited files have no release name, e.g. {sorted(stray_fin)[:3]}')
-if stray_rel: failures.append(f'{len(stray_rel)} constants of the release outside the edited files are not found, e.g. {sorted(stray_rel)[:3]}')
+if stray_fin: failures.append(f'{len(stray_fin)} constants of the final build have no release name and are not of a declaration the patch of edits wrote, e.g. {sorted(stray_fin)[:3]}')
+if stray_rel: failures.append(f'{len(stray_rel)} constants of the release are not found and are not of a declaration the patch of edits wrote, e.g. {sorted(stray_rel)[:3]}')
 if dup: failures.append(f'{len(dup)} release names are given to more than one constant, e.g. {dup[:3]}')
 if bad_kind: failures.append(f'{bad_kind} name matches are of another kind')
 if moved: failures.append(f'{len(moved)} name matches outside the edited files sit on other lines or in another module, and the repository does not declare the name there too, e.g. {[x[1] for x in moved[:3]]}')
