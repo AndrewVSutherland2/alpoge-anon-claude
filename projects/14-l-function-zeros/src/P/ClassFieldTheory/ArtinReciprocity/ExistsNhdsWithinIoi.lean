@@ -6,7 +6,7 @@ import P.ClassFieldTheory.ArtinReciprocity.HasSumGtIdeal
 import P.ClassFieldTheory.ArtinReciprocity.PrimeIdealZetaSumBound
 import P.ClassFieldTheory.ArtinReciprocity.DedekindZetaIdentity
 import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqLog
-import P.ClassFieldTheory.ArtinReciprocity.IsDedekindDomainStrictBound
+import P.ClassFieldTheory.ArtinReciprocity.PrimeIdealZetaSumNonPrimeNormLe
 import P.ClassFieldTheory.ArtinReciprocity.PrimeUnder
 import P.ClassFieldTheory.ArtinReciprocity.OneLeCardIdeal
 import P.ClassFieldTheory.ArtinReciprocity.InertiaIffRamificationIdx

@@ -4,7 +4,7 @@ import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.ArtinReciprocity.CardLeLog
 import P.ClassFieldTheory.ArtinReciprocity.TopNeBotIdealSubset
 import P.ClassFieldTheory.ArtinReciprocity.PrimeUnder
-import P.ClassFieldTheory.ArtinReciprocity.IsDedekindDomainStrictBound
+import P.ClassFieldTheory.ArtinReciprocity.PrimeIdealZetaSumNonPrimeNormLe
 import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqLog
 import P.ClassFieldTheory.ArtinReciprocity.DedekindZetaIdentity
 import P.ClassFieldTheory.ArtinReciprocity.NormLeDedekindZeta

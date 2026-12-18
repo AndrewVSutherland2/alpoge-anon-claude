@@ -1,5 +1,5 @@
 import P.GaussianGeometryMethod.RandomIntegerVariables.SubmoduleConditionZSubmodule
-import P.GaussianGeometryMethod.RandomIntegerVariables.LocProductSubmodules
+import P.GaussianGeometryMethod.RandomIntegerVariables.JointlySizedStability
 import P.Framework.GaussianModelRealization.PartitionPaths.Pi
 
 open MeasureTheory

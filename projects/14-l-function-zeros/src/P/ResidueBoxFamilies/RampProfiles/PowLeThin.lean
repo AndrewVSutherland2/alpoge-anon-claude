@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.BoxTileEstimates.ModulusFrames.Frame
 public import P.ResidueBoxFamilies.ProductApproximation.ExpToNat
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition

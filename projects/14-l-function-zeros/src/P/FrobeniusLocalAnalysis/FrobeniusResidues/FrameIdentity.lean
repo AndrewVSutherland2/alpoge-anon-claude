@@ -1,7 +1,7 @@
 module
 
 public import P.FrobeniusLocalAnalysis.IntegralBasisDigits.DisjointUnion
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 
 @[expose] public section
 

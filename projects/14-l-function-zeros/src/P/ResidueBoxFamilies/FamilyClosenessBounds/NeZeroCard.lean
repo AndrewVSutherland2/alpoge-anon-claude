@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
-public import P.ResidueBoxFamilies.FamilyOperations.FamProductSubmodules
+public import P.ResidueBoxFamilies.FamilyOperations.ClosenessFamZModPi
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.CondSuccConditionAddOfAddEq
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound4
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound9

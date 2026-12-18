@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.ProductApproximation.Matrix2
 public import P.ResidueBoxFamilies.ProductApproximation.FinProdFinEquivMin
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.ProductApproximation.OneBound
 public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 

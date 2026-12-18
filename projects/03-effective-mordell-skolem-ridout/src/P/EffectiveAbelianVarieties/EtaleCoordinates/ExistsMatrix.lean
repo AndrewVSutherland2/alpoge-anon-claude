@@ -8,7 +8,7 @@ import P.EffectiveAbelianVarieties.EtaleCoordinates.AllData
 import P.EffectiveAbelianVarieties.EtaleCoordinates.PullbackAssoc
 import P.EffectiveAbelianVarieties.EtaleCoordinates.LEqZero
 import P.EffectiveAbelianVarieties.EtaleCoordinates.MulVecIdentity
-import P.EffectiveAbelianVarieties.EtaleCoordinates.FinSuccEquivGtScalarColumnImage
+import P.EffectiveAbelianVarieties.EtaleCoordinates.EventuallyNeZero
 
 namespace TotalDegreeMatrixCondition.B.G
 

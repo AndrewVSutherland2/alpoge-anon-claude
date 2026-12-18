@@ -1,7 +1,7 @@
 module
 
 public import P.ArtinLFunctions.GaloisRepresentations.IsFrobeniusAt
-public import P.ArtinLFunctions.BrauerInduction.ArtinLSeriesCondition
+public import P.ArtinLFunctions.BrauerInduction.CharacterTheoryFacts
 public import P.ArtinLFunctions.ArtinHolomorphy.Coeff
 public import P.ArtinLFunctions.ArtinHolomorphy.NumberFieldIsGaloisCondition
 public import P.ArtinLFunctions.ExplicitFormula.Matrix

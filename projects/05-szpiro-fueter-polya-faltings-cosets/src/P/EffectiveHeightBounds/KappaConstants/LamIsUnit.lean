@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.KappaConstants.ArithmeticRothCondition
+public import P.EffectiveHeightBounds.KappaConstants.InitialSpansAndLeadingCoords
 public import P.EffectiveHeightBounds.KappaConstants.Kappa32
 
 @[expose] public section

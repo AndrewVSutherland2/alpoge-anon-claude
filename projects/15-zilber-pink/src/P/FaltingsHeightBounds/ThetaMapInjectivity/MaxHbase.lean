@@ -2,7 +2,7 @@ module
 public import P.FaltingsHeightBounds.SiegelReduction.SelUnivHprime
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.HpropHcong
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.MaxHbase2
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.LeRflSiegel
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaMapFibreNearbyParamsOfSteps
 public import P.FaltingsHeightBounds.CyclotomicThetaRelations.HcoefUnivIcc
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.LcmLcmPos
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.PosOfNeZeroNeIff

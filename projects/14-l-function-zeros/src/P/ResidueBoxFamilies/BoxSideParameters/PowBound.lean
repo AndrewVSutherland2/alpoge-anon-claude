@@ -3,7 +3,7 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData

@@ -1,5 +1,5 @@
 module
-public import P.EffectiveFaltingsCosets.FiniteRankCosets.RelativeInequalityAtMemO2
+public import P.EffectiveFaltingsCosets.FiniteRankCosets.ExistsFinsetHasChartCoordsMem
 
 @[expose] public section
 

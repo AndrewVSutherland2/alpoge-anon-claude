@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.TorusFrobeniusComparison.LangCommuteDiagonal
+import P.PadicFrobeniusMethod.TorusFrobeniusComparison.ExistsFrobeniusDiagonalFrame
 import P.PadicFrobeniusMethod.TorusFrobeniusComparison.EpsMemSpanSingleton
 
 set_option autoImplicit false

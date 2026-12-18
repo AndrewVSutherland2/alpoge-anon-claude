@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroMatrixToNNRealData
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics

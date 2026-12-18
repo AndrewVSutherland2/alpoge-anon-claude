@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.BrauerInduction.ArtinLSeriesCondition
+public import P.ArtinLFunctions.BrauerInduction.CharacterTheoryFacts
 public import Mathlib.Algebra.Field.GeomSum
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.BrauerInduction.ArtinLSeriesCondition
+public import P.ArtinLFunctions.BrauerInduction.CharacterTheoryFacts
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.Tactic.Module

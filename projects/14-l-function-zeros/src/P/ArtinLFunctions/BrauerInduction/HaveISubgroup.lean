@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.BrauerInduction.ArtinLSeriesCondition
+public import P.ArtinLFunctions.BrauerInduction.CharacterTheoryFacts
 public import Mathlib.GroupTheory.FiniteAbelian.Duality
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 public import Mathlib.Analysis.Complex.Polynomial.Basic

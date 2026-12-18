@@ -3,7 +3,7 @@ module
 public import P.GaloisPrimeEstimates.GaloisConjugateShifts.ShiftedStepProfile
 public import P.GaloisPrimeEstimates.ProfileRealization.OneDivLeOneDivOfLeSqrtLog
 public import P.GaloisGeometryBaseChange.MatrixMoveHeightBounds.Derivation
-public import P.RationalPointApproximation.RationalPointSteps.IsRatGtArtinLSeries
+public import P.RationalPointApproximation.RationalPointSteps.ExistsIsRatToExtLeMatrixStep
 
 @[expose] public section
 

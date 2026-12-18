@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.ErgodicHeights.Tangent
-import P.TranscendenceValuations.ErgodicHeights.FaceProveClosedDistanceConstraints
+import P.TranscendenceValuations.ErgodicHeights.StepObligationsAssembly
 import P.TranscendenceValuations.ErgodicHeights.AtTopDetCondition
 
 set_option autoImplicit false

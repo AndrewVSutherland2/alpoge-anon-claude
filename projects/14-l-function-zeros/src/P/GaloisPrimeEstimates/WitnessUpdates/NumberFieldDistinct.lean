@@ -1,7 +1,7 @@
 module
 public import P.GaloisPrimeEstimates.WitnessUpdates.LoUpdate
 public import P.GaloisPrimeEstimates.WitnessUpdates.NumberFieldDistinct2
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 
 @[expose] public section
 

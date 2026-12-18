@@ -1,6 +1,6 @@
 module
 public import P.EffectiveFaltingsCosets.FiniteRankCosets.MvPolynomialHomogeneousCondition
-public import P.EffectiveFaltingsCosets.FiniteRankCosets.RelativeInequalityAtMemO
+public import P.EffectiveFaltingsCosets.FiniteRankCosets.TorusExtensionIntegralChartCoords
 public import P.EffectiveFaltingsCosets.FiniteRankCosets.ExistsValuationSubringAlgebraMap
 
 @[expose] public section

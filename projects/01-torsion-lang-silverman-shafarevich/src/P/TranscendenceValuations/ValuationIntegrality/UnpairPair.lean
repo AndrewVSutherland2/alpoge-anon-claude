@@ -1,5 +1,5 @@
 import P.TranscendenceValuations.ValuationIntegrality.OverValuation
-import P.TranscendenceValuations.ComputableDegreeBounds.AevalIdentitySubmoduleSystem
+import P.TranscendenceValuations.ComputableDegreeBounds.EncodedParameterUniformBound
 
 set_option autoImplicit false
 namespace UniformPoints.InvLeOneAdjoinSpanTheory

@@ -1,6 +1,6 @@
 module
 public import P.FaltingsHeightBounds.HeightBaseChange.HstrictHdropHyp
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ExistsMatrixSiegel
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ExistsRegularThetaModel
 public import P.PointedCurveHeights.RootDifferenceHeights.HmUnderHspanUnder
 public import P.FaltingsHeightBounds.HeightBaseChange.AlgebraMapToAlgebra
 public import P.FaltingsHeightBounds.HeightBaseChange.SumFiberwiseUniv

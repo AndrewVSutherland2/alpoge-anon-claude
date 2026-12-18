@@ -1,5 +1,5 @@
 module
-public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.FrobeniusChainProfiles
 public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.StepBound
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.DistLeSum
 public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.AddIdentity

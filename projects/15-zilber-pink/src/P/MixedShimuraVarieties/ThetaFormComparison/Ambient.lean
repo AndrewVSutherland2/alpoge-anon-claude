@@ -1,7 +1,7 @@
 import P.MixedShimuraVarieties.ThetaFormComparison.IocLeB
 import P.MixedShimuraVarieties.MixedShimuraBounds.AddLeAddRightNonnegOfMulNonnegLeft
 import P.MixedShimuraVarieties.AlgebraicSpecialization.MaxFactorial
-import P.MixedShimuraVarieties.DatumProducts.ValuationRelativeInequalityAt
+import P.MixedShimuraVarieties.DatumProducts.EventuallyThetaModel
 import P.MixedShimuraVarieties.MixedShimuraBounds.Ambient
 import P.MixedShimuraVarieties.ThetaFormComparison.MvPolynomialPowBound
 import P.MixedShimuraVarieties.ThetaFormComparison.EvalEqFderiv

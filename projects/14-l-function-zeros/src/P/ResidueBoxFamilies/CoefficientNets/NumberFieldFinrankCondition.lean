@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.CoefficientNets.FamMatrix
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMeasurableCondition
-public import P.ResidueBoxFamilies.RampProfiles.LogLeArtinLSeries2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsGoodCell
 public import Mathlib.NumberTheory.Bertrand
 
 @[expose] public section

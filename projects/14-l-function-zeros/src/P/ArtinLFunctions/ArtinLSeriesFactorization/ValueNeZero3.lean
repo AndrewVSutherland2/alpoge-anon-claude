@@ -1,7 +1,7 @@
 module
 
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.TrivialCharIndicator
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeriesEqOne
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.IntPowProductsAndTrivialChar
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.ExpEqDedekindZeta2
 public import P.GaloisPrimeEstimates.ChebyshevLaplaceTransforms.MellinIciIndicator
 

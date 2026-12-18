@@ -3,7 +3,7 @@ module
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ToExtNeZero
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FoundationsLemmas
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 public import P.GaloisPrimeEstimates.ResidueCoordinates.AlgebraMap
 
 @[expose] public section

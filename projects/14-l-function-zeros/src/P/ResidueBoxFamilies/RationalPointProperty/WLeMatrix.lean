@@ -10,7 +10,7 @@ public import P.ResidueBoxFamilies.RationalPointProperty.RestrictLog
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModRpowNonneg
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictGtCard
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictLeCard
-public import P.ResidueBoxFamilies.RampProfiles.LogLeArtinLSeries2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsGoodCell
 public import P.ResidueBoxFamilies.RationalPointProperty.ExpBound
 public import P.GaloisPrimeEstimates.ScaleParameters.LogBound
 

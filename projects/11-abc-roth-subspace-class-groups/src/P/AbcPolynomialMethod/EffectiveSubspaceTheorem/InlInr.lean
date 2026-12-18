@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ArithmeticRothCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.AuxPolynomialStepStatements
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ElimInrDep
 section
 

@@ -2,7 +2,7 @@ import P.PureShimuraVarieties.AdelicGaloisAction.ArithmeticAction
 import P.PureShimuraVarieties.AdelicGaloisAction.LeBotIffFinrankFinFun
 import P.PureShimuraVarieties.AdelicGaloisAction.PderivGtMatrix
 import P.PureShimuraVarieties.AdelicGaloisAction.InlGtInr
-import P.PureShimuraVarieties.ShimuraDatumOperations.EvalDistinctEqComapSubmodule
+import P.PureShimuraVarieties.ShimuraDatumOperations.ExistsConjGraphOfPair
 import P.PureShimuraVarieties.HermitianSymmetricDomains.SubringSubtype
 import P.PureShimuraVarieties.AdelicGaloisAction.OneLtLog
 import P.PureShimuraVarieties.AdelicGaloisAction.LinearMapProd

@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.SubspaceTheoremEstimates.ArithmeticRothCondition
+import P.AbcPolynomialMethod.SubspaceTheoremEstimates.InitialSpansAndLeadingCoords
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.Kappa32
 section
 

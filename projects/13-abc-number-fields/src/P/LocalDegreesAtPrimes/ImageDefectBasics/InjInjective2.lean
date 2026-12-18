@@ -1,6 +1,6 @@
 import P.LocalDegreesAtPrimes.ImageDefectBasics.ToFunTail
 import P.LocalDegreesAtPrimes.ImageDefectBasics.FinCoeInjective
-import P.LocalDegreesAtPrimes.ImageDefectBasics.SubDirectSumSubmodules
+import P.LocalDegreesAtPrimes.ImageDefectBasics.LeDegComap
 import P.LocalDegreesAtPrimes.ImageDefectBasics.InjInjective
 import P.LocalDegreesAtPrimes.ImageDefectBasics.OneBoundOneLePow
 import P.LocalDegreesAtPrimes.ImageDefectBasics.SubNonnegTransGe
@@ -8,7 +8,7 @@ import P.LocalDegreesAtPrimes.ImageDefectBasics.ImageSubsetLhs
 import P.LocalDegreesAtPrimes.ImageDefectBasics.GamSumEmpty
 import P.LocalDegreesAtPrimes.ImageDefectBasics.SubIdentity
 import P.LocalDegreesAtPrimes.ImageDefectBasics.MatrixSubCondition
-import P.LocalDegreesAtPrimes.ImageDefectBasics.SubmoduleSystemSub
+import P.LocalDegreesAtPrimes.ImageDefectBasics.IntegralMapDegreeDefectBounds
 
 namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SubBigOperatorsTheory
 

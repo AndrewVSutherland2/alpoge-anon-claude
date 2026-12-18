@@ -10,7 +10,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.ProductApproximation.ExistsMatrixCard4
 public import P.ResidueBoxFamilies.ProductApproximation.ExistsMatrixCard2
 public import P.ResidueBoxFamilies.ProductApproximation.FinProdFinEquivMin
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 
 @[expose] public section
 

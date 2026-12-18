@@ -1,6 +1,6 @@
 import P.PureShimuraVarieties.SymplecticEmbeddings.CoreConditionSubmoduleCondition
 import P.PureShimuraVarieties.SymplecticEmbeddings.NormLePadicAlgCl
-import P.PureShimuraVarieties.ShimuraDatumOperations.EvalDistinctEqComapSubmodule
+import P.PureShimuraVarieties.ShimuraDatumOperations.ExistsConjGraphOfPair
 import P.PureShimuraVarieties.AdelicGaloisAction.FractionRingAlgebraMap
 
 set_option autoImplicit false

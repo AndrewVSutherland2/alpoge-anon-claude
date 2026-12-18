@@ -1,5 +1,5 @@
 module
-public import P.EffectiveFaltingsCosets.EffectiveCosetList.ComapSubmoduleEqIcc
+public import P.EffectiveFaltingsCosets.EffectiveCosetList.ExistsCosetOfNsmulRational
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.ArithmeticAbelianHeightsCondition2
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.HVHcong
 public import P.FaltingsHeightBounds.ThetaTransformationFormula.LamBound2
-public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.HzeroSiegel
+public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.ExistsThetaConstNeZero
 
 @[expose] public section
 

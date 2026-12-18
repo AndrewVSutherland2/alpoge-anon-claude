@@ -3,7 +3,7 @@ module
 public import P.BinaryFormInterpolation.NodePolynomials.NodePolynomial
 public import P.BinaryFormInterpolation.RationalMapPullbacks.PolynomialNode
 public import P.BinaryFormInterpolation.NodePolynomials.FilterGt
-public import P.BinaryFormInterpolation.NodePolynomials.ArtinLSeriesIdentity
+public import P.BinaryFormInterpolation.NodePolynomials.ExistsLowerTriangularShiftMulEq
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 public import P.GaloisReductionEstimates.AlgebraicWitnessBounds.MeasurableConditionAlgebraic
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 public import P.GaloisPrimeEstimates.WitnessPrimePowers.ExistsLogLab
 public import P.GaloisPrimeEstimates.WitnessPrimePowers.CardBound2
 public import P.GaloisPrimeEstimates.WitnessPrimePowers.MeasurableConditionLeOne

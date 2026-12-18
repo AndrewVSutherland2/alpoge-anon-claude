@@ -306,9 +306,9 @@ of the 59 target theorems and all 50 replays pass, and so do all 480 checks of t
 
 > **Draft of 18 December 2026, for review.** The data in [`explorer/`](explorer/) were extracted from the builds of
 > 17 December and have not been extracted again for the names and file names changed on 18 December. A copy run
-> from these files shows the names of 17 December, cannot load the Lean text of 328 files renamed since then, and
+> from these files shows the names of 17 December, cannot load the Lean text of 385 files renamed since then, and
 > in the other files changed since then places its links by the earlier text
-> ([`tools/explorer/check_sources.py`](tools/explorer/check_sources.py) counts the 328 files, and 1,467 further
+> ([`tools/explorer/check_sources.py`](tools/explorer/check_sources.py) counts the 385 files, and 1,446 further
 > files in which a link no longer lies within its line). The data will be extracted again from the builds of the
 > repeated verification.
 
@@ -418,9 +418,15 @@ its declarations.
      result is not enough. 1,350 were renamed and 951 kept. The 341 machine-made names that the review of
      17 December had kept were read again by the same rule, and 113 of them were renamed. A second reader
      checked all of these decisions, changed 211 names and corrected 510 descriptions.
-   * **File names.** 165 files were still named with one of the reviewed words without being named after a
-     declaration that carries it. Each was read by two readers: 135 were renamed after what they contain and 30
-     kept their name.
+   * **File names.** 165 files were still named with one of the words of the review of 17 December without
+     being named after a declaration that carries it. Each was read by two readers: 135 were renamed after what
+     they contain and 30 kept their name. That list had been drawn up before the machine-made names above were
+     read, and it did not include files named with those words. An inventory of the finished tree found them: of
+     the 286 file names that mention a published result or one of the 480 words, 39 had been read, 168 are the
+     name of a declaration or namespace of the file whose name was itself read or chosen, and 79 had been read by
+     no one, most of them named after a declaration that has since been renamed. These 79 were read in the same
+     way, by the stricter rule: 54 were renamed and 25 kept their name. In all 244 file names were read: 189
+     renamed, 55 kept.
    * **Files that no proof file imports.** Lean's records of the builds do not reach the 137 library files that
      no proof file imports ([`VERIFICATION.md`](VERIFICATION.md#files-that-no-proof-file-imports)), so their
      528 declarations had been in no list. Twelve of them have a name of the kind above. They were read, and
@@ -438,7 +444,7 @@ its declarations.
      that project 12 shares with other projects and on local names; those are now spelled as in the other
      projects. One namespace was `FourTermSeventhPowers` in project 12 and `ChildParentTheory` in project 04; it
      is `ValuationComplexes` in both;
-   * 698 files are renamed in all ([`names/final-modules.tsv`](names/final-modules.tsv)): the 135 above, and the
+   * 752 files are renamed in all ([`names/final-modules.tsv`](names/final-modules.tsv)): the 189 above, and the
      others because they were named after a declaration that was renamed; the directories are unchanged;
    * eight of the standalone statements in [`further/`](further/) copy a definition that was renamed in the
      source (`evalVec`), a ninth copies a local name that was replaced, and two bridges refer to a namespace that
@@ -447,7 +453,7 @@ its declarations.
    The names were applied as in step 4, per occurrence and from the tree before the final names
    ([`tools/inherited-words/`](tools/inherited-words/README.md)), and
    [`tools/check_final.py`](tools/check_final.py) again reproduces all 100,481 files from the release and the
-   tables: 139,048 lines in 30,800 files differ from the edition of 16 December, in names only
+   tables: 139,395 lines in 30,836 files differ from the edition of 16 December, in names only
    ([`tools/inherited-words/shape.py`](tools/inherited-words/shape.py)): in every changed line the text around the
    identifiers and module names is the same byte for byte, comments, strings and numbers included, except in the
    four lines that declare the one renamed local notation, whose name is the string of its declaration. **Draft of 18 December: the verification has not yet been repeated on these files. The results

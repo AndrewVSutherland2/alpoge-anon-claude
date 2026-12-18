@@ -10,7 +10,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.ValueNeZero3
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.DifferentiableEqGamma
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.CardNonneg
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.ProdIdentity
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeriesEqOne
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.IntPowProductsAndTrivialChar
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.NormLeC
 
 @[expose] public section

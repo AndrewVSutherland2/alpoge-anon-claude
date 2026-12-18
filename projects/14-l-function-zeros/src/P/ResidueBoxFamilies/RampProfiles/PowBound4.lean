@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix4
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix10
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMatrix9

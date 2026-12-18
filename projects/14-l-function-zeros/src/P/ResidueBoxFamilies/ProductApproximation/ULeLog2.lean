@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMeasurableCondition
 public import P.ResidueBoxFamilies.ProductApproximation.ExpToNat
-public import P.ResidueBoxFamilies.RampProfiles.LogLeArtinLSeries2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsGoodCell
 
 @[expose] public section
 

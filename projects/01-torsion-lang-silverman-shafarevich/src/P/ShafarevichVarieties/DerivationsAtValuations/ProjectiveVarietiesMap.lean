@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.DerivationsAtValuations.RingsPatchesGlobalData
-import P.ShafarevichVarieties.DerivationsAtValuations.SubEqSubmoduleSystem
+import P.ShafarevichVarieties.DerivationsAtValuations.IsIntegrallyClosedOfSmooth
 
 set_option autoImplicit false
 namespace ProjectiveVarieties

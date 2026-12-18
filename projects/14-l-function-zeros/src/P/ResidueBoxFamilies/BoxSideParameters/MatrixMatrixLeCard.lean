@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.BoxSideParameters.SideN
 public import P.ResidueBoxFamilies.BoxSideParameters.MatrixIdentity2
 

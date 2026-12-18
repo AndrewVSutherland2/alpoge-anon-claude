@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroMatrixToNNRealData
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.UniformVariables.ActGt

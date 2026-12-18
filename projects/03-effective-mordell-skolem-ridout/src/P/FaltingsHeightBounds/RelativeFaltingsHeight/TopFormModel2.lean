@@ -1,6 +1,6 @@
 module
 public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IsThetaUniformization
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ExistsMatrixSiegel
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ExistsRegularThetaModel
 
 @[expose] public section
 

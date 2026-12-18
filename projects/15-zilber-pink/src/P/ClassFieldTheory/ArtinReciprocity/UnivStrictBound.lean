@@ -2,7 +2,7 @@ import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ArtinReciprocity.HasSumGtIdeal
 import P.ClassFieldTheory.ArtinReciprocity.PrimeIdealZetaSumBound
-import P.ClassFieldTheory.ArtinReciprocity.IsDedekindDomainStrictBound
+import P.ClassFieldTheory.ArtinReciprocity.PrimeIdealZetaSumNonPrimeNormLe
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 import P.ClassFieldTheory.IdealLSeries.HeightOneSpectrumIdeal
 import P.ClassFieldTheory.IdealLSeries.MvPolynomial

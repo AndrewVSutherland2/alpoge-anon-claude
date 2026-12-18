@@ -1,6 +1,6 @@
 module
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.MatrixSymplecticGroupCondition3
-import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.HzeroSiegel
+import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.ExistsThetaConstNeZero
 import P.FaltingsHeightBounds.ThetaAffineCharts.LamLamBound
 import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.LamBoundAlgebraMap
 import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.CastToBlocks

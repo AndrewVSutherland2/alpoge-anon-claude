@@ -1,6 +1,6 @@
 module
 public import P.GaloisPrimeEstimates.WitnessUpdates.LoUpdate
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 public import P.GaloisPrimeEstimates.WitnessPrimePowers.OneBound
 public import P.GaloisPrimeEstimates.WitnessUpdates.UnfoldIcoIndicatorEq
 

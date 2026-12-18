@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodulesEqProd
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ExEvalEqZeroPi
 
 @[expose] public section
 

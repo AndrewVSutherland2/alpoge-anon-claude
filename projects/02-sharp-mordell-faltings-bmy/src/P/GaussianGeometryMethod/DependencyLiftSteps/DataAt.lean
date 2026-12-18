@@ -1,6 +1,6 @@
 import P.GaussianGeometryMethod.DependencyLiftSteps.BirationalData
 import P.GaussianGeometryMethod.DependencyLiftSteps.MulBound
-import P.GaussianGeometryMethod.RandomIntegerVariables.LocProductSubmodules
+import P.GaussianGeometryMethod.RandomIntegerVariables.JointlySizedStability
 
 open scoped NNReal BigOperators
 noncomputable section

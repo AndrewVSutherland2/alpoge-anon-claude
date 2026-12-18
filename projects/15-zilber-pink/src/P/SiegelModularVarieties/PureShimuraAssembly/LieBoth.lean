@@ -59,7 +59,7 @@ import P.PureShimuraVarieties.AdelicGaloisAction.FractionRingAlgebraMap
 import P.PureShimuraBounds.AlgebraicPointConditions.InfinitePlace
 import P.PureShimuraVarieties.AdelicGaloisAction.NsmulApplyAddMonoidHom
 import P.PureShimuraVarieties.AdelicGaloisAction.LinearMapProd
-import P.PureShimuraVarieties.ShimuraDatumOperations.EvalDistinctEqComapSubmodule
+import P.PureShimuraVarieties.ShimuraDatumOperations.ExistsConjGraphOfPair
 import P.SiegelModularVarieties.PureShimuraAssembly.ExistsDetNatAbs
 import P.MixedShimuraVarieties.JacobiForms.Pull
 import P.PureShimuraVarieties.HermitianSymmetricDomains.TraceDivisibility

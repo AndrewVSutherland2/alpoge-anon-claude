@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.ResidueBoxFamilies.ProductApproximation.ExistsMatrixNeZero
 public import P.ResidueBoxFamilies.ProductApproximation.DBound
 public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono

@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.RationalPointProperty.ExistsNeZeroLog3
-public import P.ResidueBoxFamilies.RampProfiles.LogLeArtinLSeries2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsGoodCell
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroMeasurableCondition
 public import P.BoxTileEstimates.SaturatedSystems.CoefficientNormLeTrans
 

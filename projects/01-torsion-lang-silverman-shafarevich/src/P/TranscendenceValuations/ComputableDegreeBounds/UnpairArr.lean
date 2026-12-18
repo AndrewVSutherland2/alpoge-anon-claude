@@ -1,6 +1,6 @@
 import P.TranscendenceValuations.ComputableDegreeBounds.PairBlock
 import P.TranscendenceValuations.ComputableDegreeBounds.UniformPoints11
-import P.TranscendenceValuations.ComputableDegreeBounds.AevalIdentitySubmoduleSystem
+import P.TranscendenceValuations.ComputableDegreeBounds.EncodedParameterUniformBound
 set_option autoImplicit false
 
 noncomputable section

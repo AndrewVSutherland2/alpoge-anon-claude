@@ -1,5 +1,5 @@
 import P.GaussianGeometryMethod.RandomIntegerVariables.SubmoduleConditionZSubmodule
-import P.GaussianGeometryMethod.RandomIntegerVariables.LocProductSubmodules
+import P.GaussianGeometryMethod.RandomIntegerVariables.JointlySizedStability
 import P.ResidueGeometry.PrimeErrorTerms.PrimesResSubmoduleErrData
 
 open MeasureTheory

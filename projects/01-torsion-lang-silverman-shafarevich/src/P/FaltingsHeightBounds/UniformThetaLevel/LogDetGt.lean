@@ -1,13 +1,13 @@
 module
 public import P.FaltingsHeightBounds.UniformThetaLevel.HpropHFDvdTrans
 public import P.FaltingsHeightBounds.UniformThetaLevel.PUnitDvdTrans
-public import P.FaltingsHeightBounds.UniformThetaLevel.SiegelDvdTrans
+public import P.FaltingsHeightBounds.UniformThetaLevel.ThetaMapNearbyPreimageOfDvd
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.DsimpHcong
 public import P.FaltingsHeightBounds.UniformThetaLevel.HpropDvdTrans
 public import P.FaltingsHeightBounds.UniformThetaLevel.MaxCondition
 public import P.FaltingsHeightBounds.UniformThetaLevel.DvdTransMax
 public import P.FaltingsHeightBounds.UniformThetaLevel.HprimeHdense
-public import P.FaltingsHeightBounds.UniformThetaLevel.HzeroMatrixSiegel
+public import P.FaltingsHeightBounds.UniformThetaLevel.GaloisConjThetaValuesOfRelations
 public import P.FaltingsHeightBounds.SiegelReduction.HBValuePos
 public import P.FaltingsHeightBounds.UniformThetaLevel.LcmCondition2
 public import P.FaltingsHeightBounds.UniformThetaLevel.HdescHA

@@ -2,7 +2,7 @@ import P.BombieriLangHeights.AmpleCotangent.HcardEqZeroOrPos
 import P.BombieriLangHeights.AmpleCotangent.UnfoldMatrix
 import P.BombieriLangHeights.AmpleCotangent.HcardNeZero
 import P.BombieriLangHeights.AmpleCotangent.SelExistsMaxImage
-import P.BombieriLangHeights.AmpleCotangent.ComapSubmoduleIdentity
+import P.BombieriLangHeights.AmpleCotangent.LimitLeOfForallPos
 import P.BombieriLangHeights.AmpleCotangent.HqnHmn
 import P.BombieriLangHeights.AmpleCotangent.IdealSubalgebra
 import P.BombieriLangHeights.AmpleCotangent.UnfoldAeval

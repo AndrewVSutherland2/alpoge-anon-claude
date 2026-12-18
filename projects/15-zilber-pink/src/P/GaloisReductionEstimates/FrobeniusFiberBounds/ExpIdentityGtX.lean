@@ -8,7 +8,7 @@ public import P.GaloisReductionEstimates.FrobeniusFiberBounds.HleftTEq
 public import P.GaloisReductionEstimates.FrobeniusFiberBounds.SubmonoidEndRes
 public import P.GaloisReductionEstimates.FrobeniusFiberBounds.MatrixBound
 public import P.GaloisReductionEstimates.FrobeniusFiberBounds.PowBound
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 public import P.GaloisGeometryBaseChange.IntegralBasisCoordinates.AlgebraMapPos
 
 namespace ArithmeticProofFramework.ZerosVariant

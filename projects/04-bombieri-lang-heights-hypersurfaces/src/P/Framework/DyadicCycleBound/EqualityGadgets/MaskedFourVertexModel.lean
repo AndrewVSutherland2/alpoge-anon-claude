@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.EqualityGadgets.EvalDistinctEqComapSubmodule
+public import P.Framework.DyadicCycleBound.EqualityGadgets.GraphIndicatorGadgets
 
 @[expose] public section
 

@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ArithmeticRothCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.AuxPolynomialStepStatements
 section
 
 noncomputable section

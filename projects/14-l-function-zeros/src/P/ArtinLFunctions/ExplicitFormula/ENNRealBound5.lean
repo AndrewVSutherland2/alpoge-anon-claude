@@ -1,7 +1,7 @@
 module
 
 public import P.ArtinLFunctions.ExplicitFormula.Target
-public import P.ArtinLFunctions.BrauerInduction.ArtinLSeriesCondition
+public import P.ArtinLFunctions.BrauerInduction.CharacterTheoryFacts
 public import P.ArtinLFunctions.ExplicitFormula.HformNonneg
 public import P.ArtinLFunctions.ExplicitFormula.ENNRealBound2
 

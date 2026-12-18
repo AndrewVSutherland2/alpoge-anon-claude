@@ -1,5 +1,5 @@
 import P.ShafarevichVarieties.JacobianCriterion.EtaleCoordinates3
-import P.ShafarevichVarieties.JacobianCriterion.SkolemAll
+import P.ShafarevichVarieties.JacobianCriterion.SpreadingOutToSubrings
 
 set_option autoImplicit false
 namespace ProjectiveVarieties

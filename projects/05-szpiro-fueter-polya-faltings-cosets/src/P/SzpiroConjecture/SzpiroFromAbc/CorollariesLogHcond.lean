@@ -9,7 +9,7 @@ public import P.SzpiroConjecture.SzpiroFromAbc.CastNonnegMax
 public import P.SzpiroConjecture.SzpiroFromAbc.SzpiroIndexCastNonneg
 public import P.SzpiroConjecture.SzpiroFromAbc.SzpiroBoundsFromRelativeAbc
 public import P.SzpiroConjecture.SzpiroFromAbc.SzpiroIndexMax
-public import P.SzpiroConjecture.SzpiroFromAbc.SzpiroIndexCastNonneg2
+public import P.SzpiroConjecture.SzpiroFromAbc.AbsLeCubeSubSqPowOfNaturalInequalityAt
 public import P.SzpiroConjecture.SzpiroFromAbc.ComputableCondition
 public import P.SzpiroConjecture.SzpiroFromAbc.ComputableSzpiroIndex
 public import P.SzpiroConjecture.SzpiroFromAbc.AddBoundMulLeMulOfNonnegLeft

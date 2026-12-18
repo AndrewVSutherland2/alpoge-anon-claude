@@ -6,7 +6,7 @@ public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
 public import P.GaloisReductionEstimates.EquivariantFamilies.Comap
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.Small
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
+public import P.ResidueBoxFamilies.RampProfiles.ExistsApproximant
 public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoiLeMul
 
 @[expose] public section

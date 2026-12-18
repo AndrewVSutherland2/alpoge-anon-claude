@@ -2,7 +2,7 @@ module
 public import P.GaloisPrimeEstimates.WitnessUpdates.LoUpdate
 public import P.GaloisReductionEstimates.AlgebraicWitnessBounds.SubmoduleExpIdentity
 public import P.GaloisPrimeEstimates.ResidueVariableParts.Mono
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 public import P.GaloisPrimeEstimates.WitnessUpdates.NumberFieldDistinct
 public import P.GaloisPrimeEstimates.WitnessUpdates.LogBound
 public import P.GaloisPrimeEstimates.WitnessUpdates.LoLeHi

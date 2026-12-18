@@ -2,7 +2,7 @@ module
 
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ResidueField
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExpIdentityMemToExt
-public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.CenteredBoxSumBound
 
 @[expose] public section
 

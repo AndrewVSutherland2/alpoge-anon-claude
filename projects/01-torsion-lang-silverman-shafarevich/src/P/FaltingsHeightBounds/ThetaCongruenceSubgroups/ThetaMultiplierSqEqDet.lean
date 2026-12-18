@@ -1,9 +1,9 @@
 module
-public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.MatrixSiegel
+public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.ThetaMultiplierSqOfGenerators
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.DvdReflTwoPos
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.Matrix2
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.SymplecticGroupUniv
-public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.SiegelMatrixExpIdentity
+public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.ThetaMultiplierSqTranslation
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.MatrixFromBlocks
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.FromBlocksCast
 

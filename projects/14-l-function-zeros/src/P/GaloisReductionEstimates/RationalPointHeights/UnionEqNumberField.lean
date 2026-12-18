@@ -2,7 +2,7 @@ module
 public import P.GaloisReductionEstimates.RationalPointHeights.ToNNRealIdeal
 public import P.GaloisReductionEstimates.RationalPointHeights.ModelCondition
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 
 @[expose] public section
 

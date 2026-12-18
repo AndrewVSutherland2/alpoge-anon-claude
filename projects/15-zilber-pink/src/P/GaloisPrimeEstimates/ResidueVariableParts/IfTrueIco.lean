@@ -3,7 +3,7 @@ public import P.GaloisReductionEstimates.AlgebraicWitnessBounds.MeasurableCondit
 public import P.GaloisPrimeEstimates.ResidueVariableParts.ValuationCondition
 public import P.GaloisPrimeEstimates.ResidueVariableParts.IcoIndicatorLog
 public import P.GaloisReductionEstimates.AlgebraicWitnessBounds.SubmoduleExpIdentity
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AttachDifNeg
 public import P.GaloisPrimeEstimates.WitnessPrimePowers.LogIdealIdentity
 

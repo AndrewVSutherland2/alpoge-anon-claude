@@ -1,5 +1,5 @@
 import P.NumberFieldHouses.RestrictionOfScalars.PrimePowRamificationDvdDiscr
-import P.NumberFieldHouses.RestrictionOfScalars.IsDedekindDomainLeCard
+import P.NumberFieldHouses.RestrictionOfScalars.ExistsLiftsCardGeUnramified
 
 noncomputable section
 namespace Arithmetic.AllDegreesForm

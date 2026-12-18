@@ -1,6 +1,6 @@
 module
 public import P.GaloisPrimeEstimates.ResidueVariableParts.ExpIdentityTopBound
-public import P.GaloisPrimeEstimates.WitnessUpdates.SubEqSubmoduleSystem
+public import P.GaloisPrimeEstimates.WitnessUpdates.PrimeIdealSmallWitnesses
 public import P.GaloisReductionEstimates.LiftingModels.PowLtCard
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.AddLeCard
 public import P.GaloisReductionEstimates.LiftingModels.ElimInr

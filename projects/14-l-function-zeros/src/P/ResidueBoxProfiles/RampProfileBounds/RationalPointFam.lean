@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxProfiles.ShiftedFamilyCores.MulVec
-public import P.ResidueBoxProfiles.ShiftedFamilyCores.RationalPointArtinLSeries
+public import P.ResidueBoxProfiles.ShiftedFamilyCores.IsRatApproximableWeightedFamily
 
 @[expose] public section
 

@@ -26,7 +26,7 @@ import P.AbcPolynomialMethod.BinaryFormValueBounds.ComputableCondition4
 import P.AbcPolynomialMethod.EffectiveRidoutTheorem.HgoodData
 import P.AbcPolynomialMethod.EffectiveRidoutTheorem.SubfieldWittVector
 import P.AbcPolynomialMethod.EffectiveRidoutTheorem.SubfieldMvPolynomial
-import P.AbcPolynomialMethod.EffectiveRidoutTheorem.HbasisInrRoth
+import P.AbcPolynomialMethod.EffectiveRidoutTheorem.ExistsAuxPolynomialOfSteps
 import P.AbcPolynomialMethod.EffectiveRidoutTheorem.SqrtCondition3
 import P.AbcPolynomialMethod.EffectiveRidoutTheorem.UnfoldLog
 import P.AbcPolynomialMethod.EffectiveRidoutTheorem.FinsuppSingle
