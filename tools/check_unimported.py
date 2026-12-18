@@ -256,7 +256,9 @@ def _stop(e): raise e                               # a directory that cannot be
 
 def read_project(src):
     files = {}
-    for d, _, fs in os.walk(src, onerror=_stop):
+    for d, ds, fs in os.walk(src, onerror=_stop):
+        for x in ds + fs:                           # a linked directory would be passed over, and with it its files
+            if os.path.islink(os.path.join(d, x)): raise ValueError('a symbolic link: ' + os.path.join(d, x))
         for f in fs:
             if f.endswith('.lean'):
                 p = os.path.join(d, f)
@@ -267,8 +269,13 @@ def read_project(src):
 def check_project(repo, proj):
     """Reads one project. Returns (files, declared roots, problems)."""
     root = os.path.join(repo, 'projects', proj); src = os.path.join(root, 'src'); problems = []
-    files = read_project(src) if os.path.isdir(src) else {}
-    if not files: problems.append('no Lean file under src/')
+    files = {}
+    for p in (root, src):
+        if os.path.islink(p): problems.append(f'a symbolic link: {p}')
+    if not problems and os.path.isdir(src):
+        try: files = read_project(src)
+        except ValueError as e: problems.append(str(e))
+    if not files: problems.append('no Lean file could be read under src/')
     for d, ds, fs in os.walk(root, onerror=_stop):  # Lean files of the project outside src/ (.lake is Lake's own)
         if d == root: ds[:] = [x for x in ds if x not in ('src', '.lake')]
         problems += [f'a Lean file outside src/: {os.path.relpath(os.path.join(d, f), root)}' for f in fs if f.endswith('.lean')]
@@ -316,7 +323,12 @@ def main():
     serial = 'project\tfile\n' + ''.join(f'{a}\t{b}\n' for a, b in rows)        # the table, as it is written
     if write:
         if not ok: print('not written: there are problems'); sys.exit(1)
-        with open(table, 'w', encoding='utf-8', newline='') as f: f.write(serial)
+        names = os.path.dirname(os.path.abspath(table))
+        if os.path.islink(names) or not os.path.isdir(names): print('not written: names/ is missing or is a symbolic link'); sys.exit(1)
+        import tempfile                             # written beside and moved into place: a link standing at the table's name is replaced, not followed
+        fd, tmp = tempfile.mkstemp(prefix='.unimported-files.', dir=names)
+        with os.fdopen(fd, 'w', encoding='utf-8', newline='') as f: f.write(serial)
+        os.chmod(tmp, 0o644); os.replace(tmp, table)
         print('written:', table)
     else:
         text = open(table, encoding='utf-8', newline='').read(); lines = text.split('\n')

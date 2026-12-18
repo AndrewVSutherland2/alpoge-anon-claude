@@ -13,7 +13,7 @@ def write_lean(path, text):
     a symbolic link, the file must be there as a regular file, and the new text is written beside it and moved into
     place: a link to a file of another tree is refused, not written through."""
     import re, tempfile
-    if not re.fullmatch(r'[A-Za-z0-9_-]+', TAG): sys.exit('refused: the tag must be letters, digits, - or _')
+    if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_-]*', TAG): sys.exit('refused: the tag must be letters, digits, - or _, and not begin with -')
     top = os.path.join(W2, 'trees'); p = os.path.abspath(path); rel = os.path.relpath(p, top)
     if rel.startswith('..') or rel.split(os.sep)[0] != TAG: sys.exit(f'refused: {p} is not in trees/{TAG}')
     cur = top

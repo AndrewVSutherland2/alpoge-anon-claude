@@ -37,7 +37,9 @@ tot = collections.Counter(); bad = []
 def _stop(e): raise e                               # a directory that cannot be listed stops the program: it is not skipped
 def files(root):
     out = set()
-    for d, _, fs in os.walk(root, onerror=_stop):
+    for d, ds, fs in os.walk(root, onerror=_stop):
+        for x in ds + fs:
+            if os.path.islink(os.path.join(d, x)): raise SystemExit('a symbolic link in a tree that is compared: ' + os.path.join(d, x))
         for f in fs:
             if f.endswith('.lean'): out.add(tuple(os.path.relpath(os.path.join(d, f), root)[:-5].split(os.sep)))     # the module, as components
     return out

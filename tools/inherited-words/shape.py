@@ -207,6 +207,8 @@ def main():
             pairs[mo.get(b, b).replace('.', '/') + '.lean'] = mn.get(b, mo.get(b, b)).replace('.', '/') + '.lean'
         seen = set(); nold = 0
         for root, ds, fs in os.walk(old, onerror=_stop):
+            for x_ in ds + fs:
+                if os.path.islink(os.path.join(root, x_)): raise SystemExit('a symbolic link in a tree that is compared: ' + os.path.join(root, x_))
             for f in fs:
                 if not f.endswith('.lean'): continue
                 nold += 1
@@ -234,6 +236,8 @@ def main():
         if not os.path.isdir(old) or not os.path.isdir(new) or nold == 0: bad.append((pr, 'a tree is missing or has no Lean file'))
         extra = 0
         for root, ds, fs in os.walk(new, onerror=_stop):
+            for x_ in ds + fs:
+                if os.path.islink(os.path.join(root, x_)): raise SystemExit('a symbolic link in a tree that is compared: ' + os.path.join(root, x_))
             for f in fs:
                 if f.endswith('.lean') and os.path.relpath(os.path.join(root, f), new) not in seen: extra += 1
         if extra: bad.append((pr, 'extra files', extra))

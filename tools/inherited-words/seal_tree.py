@@ -14,12 +14,13 @@ import sys, os, glob, hashlib, pickle, tempfile
 sys.path.insert(0, '/home/claude/grh/levent/rename/tool')
 from common import *
 import re
-W2 = '/home/claude/grh/levent/rename2'; TAG = sys.argv[1]; verify = '--verify' in sys.argv[2:]
+W2 = '/home/claude/grh/levent/rename2'; TAG = sys.argv[1]; OPTS = sys.argv[2:]; verify = '--verify' in OPTS
+if any(o not in ('--verify', '--print-table-hash') for o in OPTS): sys.exit('usage: seal_tree.py <tag> [--verify [--print-table-hash]]')
 root = f'{W2}/trees/{TAG}'; man = root + '/.manifest'
 def fail(*a): print('REFUSED:', *a, file=sys.stderr); sys.exit(1)
 # the tag names a real directory directly under trees/, and the tree's own two files are regular files: a symbolic link
 # at the manifest would be followed when it is written, and one at the tree would seal or verify some other tree
-if not re.fullmatch(r'[A-Za-z0-9_-]+', TAG): fail('the tag must be letters, digits, - or _')
+if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_-]*', TAG): fail('the tag must be letters, digits, - or _, and not begin with -')
 for p in (W2 + '/trees', root):
     if os.path.islink(p) or not os.path.isdir(p): fail(p, 'is missing or is a symbolic link')
 if os.path.realpath(root) != os.path.join(os.path.realpath(W2 + '/trees'), TAG): fail(f'trees/{TAG} does not resolve to a directory directly under trees/')
@@ -28,7 +29,12 @@ for p in (root + '/.complete', man):
 def _stop(e): raise e                               # a directory that cannot be listed stops the program: it is not skipped
 def lean_files(top):
     """The Lean files below top, relative to it; any error while listing a directory is raised."""
-    out = {os.path.relpath(os.path.join(d, f), top) for d, _, fs in os.walk(top, onerror=_stop) for f in fs if f.endswith('.lean')}
+    out = set()
+    if os.path.islink(top) or not os.path.isdir(top): fail(top, 'is missing or is a symbolic link')
+    for d, ds, fs in os.walk(top, onerror=_stop):
+        for x in ds + fs:                           # a linked directory would be passed over, and with it its modules
+            if os.path.islink(os.path.join(d, x)): fail('a symbolic link in a tree that is read:', os.path.join(d, x))
+        out |= {os.path.relpath(os.path.join(d, f), top) for f in fs if f.endswith('.lean')}
     # a module is its path with dots below: a name with a dot of its own (P.A.lean beside P/A.lean) would be the same module
     dotted = [p for p in out if any('.' in c for c in p[:-5].split(os.sep))]
     if dotted: fail('a file or directory name has a dot in it:', os.path.join(top, sorted(dotted)[0]))
@@ -57,12 +63,12 @@ if verify:
     sealed_table = want.pop('@tools/projects.tsv', None)
     if sealed_table is None: fail(f'the manifest of trees/{TAG} does not record the table of projects (seal it again)')
     if sealed_table != table_hash(): fail('tools/projects.tsv is not the table the tree was sealed with')
-    if '--print-table-hash' in sys.argv: print(sealed_table); sys.exit(0)
     have = listing()
     gone = sorted(set(want) - set(have)); new = sorted(set(have) - set(want)); changed = sorted(p for p in set(want) & set(have) if want[p] != have[p])
     if gone or new or changed or len(want) == 0:
         fail(f'trees/{TAG} is not the tree that was sealed: {len(gone)} files missing, {len(new)} added, {len(changed)} changed', (gone + new + changed)[:3])
-    print(f'trees/{TAG}: {len(have)} files, as sealed')
+    # the hash of the sealed table is printed only after the whole tree has been verified
+    print(sealed_table if '--print-table-hash' in OPTS else f'trees/{TAG}: {len(have)} files, as sealed')
 else:
     modmap = pickle.load(open(W2 + '/data/map-new.pkl', 'rb'))['modmap']; total = 0
     for pr in PD:

@@ -7,7 +7,7 @@ W=/home/claude/grh/levent/rename2; TAG=$1; shift
 # Projects of an earlier run under this tag are removed below. So the tag is a plain name, and trees/<tag> is a real
 # directory directly under trees/ (not a symbolic link, which would lead the removal into another tree), as is each
 # project directory that is removed; all of this is checked before anything is removed.
-case "$TAG" in ''|*[!A-Za-z0-9_-]*) echo "refused: the tag must be letters, digits, - or _" >&2; exit 1;; esac
+case "$TAG" in ''|-*|*[!A-Za-z0-9_-]*) echo "refused: the tag must be letters, digits, - or _, and not begin with -" >&2; exit 1;; esac
 T="$W/trees/$TAG"
 for part in "$W/trees" "$T"; do [ ! -L "$part" ] || { echo "refused: $part is a symbolic link" >&2; exit 1; }; done
 L="$W/logs/tool-$TAG"; SCAN="$W/data/localscan"

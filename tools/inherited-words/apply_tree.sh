@@ -11,6 +11,7 @@
 #   linked destination and would remove files somewhere else.
 set -euo pipefail
 W=/home/claude/grh/levent/rename2; TAG=$1; WT=$2
+case "$TAG" in ''|-*|*[!A-Za-z0-9_-]*) echo "refused: the tag must be letters, digits, - or _, and not begin with -" >&2; exit 1;; esac
 SEALED_WITH=/home/claude/alpoge-lean-readable/tools/projects.tsv          # what common.py reads as PD
 python3 "$W/tool/seal_tree.py" "$TAG" --verify
 # the table of projects was sealed with the tree (its hash is in the manifest): the work tree's table must be that table,

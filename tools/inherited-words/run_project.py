@@ -210,7 +210,13 @@ if __name__ == '__main__':
     local = dict(mp_.get('local', {})); namer.local = local; namer.local_only = frozenset(mp_.get('local_only', ())); namer.labels = dict(mp_.get('labels', {})); namer.notation = dict(mp_.get('notation', {}))
     src = f'{SRC}/projects/{PD[project]}/src'
     def _stop(e): raise e                   # a directory that cannot be listed stops the run: glob would skip it silently
-    mods = sorted(os.path.relpath(os.path.join(d_, f_), src)[:-5] for d_, _, fs_ in os.walk(src, onerror=_stop) for f_ in fs_ if f_.endswith('.lean'))
+    mods = []
+    if os.path.islink(src) or not os.path.isdir(src): raise SystemExit(f'refused: {src} is missing or is a symbolic link')
+    for d_, ds_, fs_ in os.walk(src, onerror=_stop):
+        for x_ in ds_ + fs_:                # a linked directory would be passed over, and with it its modules
+            if os.path.islink(os.path.join(d_, x_)): raise SystemExit(f'refused: a symbolic link in the tree that is read: {os.path.join(d_, x_)}')
+        mods += [os.path.relpath(os.path.join(d_, f_), src)[:-5] for f_ in fs_ if f_.endswith('.lean')]
+    mods.sort()
     # a module is written here as its path with dots: a file or directory name that has a dot of its own (P.A.lean beside
     # P/A.lean) would be taken for another module, so such a tree is refused
     dotted = [m_ for m_ in mods if any('.' in c_ for c_ in m_.split('/'))]
