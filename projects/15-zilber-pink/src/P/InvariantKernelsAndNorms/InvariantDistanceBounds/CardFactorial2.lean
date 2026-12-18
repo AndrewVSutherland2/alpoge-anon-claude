@@ -18,7 +18,7 @@ theorem cardFactorial_16 : MatrixSubringCondition_30 := by
   set integerInProof_35 : ℕ := n.factorial * (16 * n + 1) ^ n with hGenEqBy_2
   set K₁ : ℕ := n * (n * (4 * integerInProof_35)) + 1 with hK₁
   refine ⟨n + 1, fun C => ?_⟩
-  have hRelativeInequalityAtIdentity : PureShimuraBounds.SizeBounds.SizeBoundAt ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 C)) (PureShimuraBounds.SizeBounds.subringInProof_5 fun s : Fin (n + 1) => K₁ * ((C + 5) * K₁) ^ (s : ℕ)) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 8) := by
+  have argumentInProof_314 : PureShimuraBounds.SizeBounds.SizeBoundAt ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 C)) (PureShimuraBounds.SizeBounds.subringInProof_5 fun s : Fin (n + 1) => K₁ * ((C + 5) * K₁) ^ (s : ℕ)) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 8) := by
     have e1 : K₁ = (n * (n * (4 * (n.factorial * (16 * n + 1) ^ n))) + 1) := by simp only [hK₁, hGenEqBy_2]
     have b2Impl : PureShimuraBounds.SizeBounds.SizeBoundAt ((PureShimuraBounds.SizeBounds.subringInProof_5 n).depGt (PureShimuraBounds.SizeBounds.subringInProof_5 C)) (PureShimuraBounds.SizeBounds.subringInProof_5 ((n * (n * (4 * (n.factorial * (16 * n + 1) ^ n))) + 1) * ((C + 5) * (n * (n * (4 * (n.factorial * (16 * n + 1) ^ n))) + 1)) ^ n)) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 8) := inferInstance
     refine ⟨fun R hR z => ?_⟩

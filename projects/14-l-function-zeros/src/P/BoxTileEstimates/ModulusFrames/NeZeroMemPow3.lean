@@ -115,10 +115,10 @@ theorem neZeroMemPow_3 (hH : NeZeroMeasurableConditionCondition) : ∃ c₀ : �
       refine ⟨ZeroFreeHalfPlane.valueEqZero_44 _ (hL2 k), submoduleMatrix_91 (fun ω ω' h => by simp only [Function.comp, h]) (submoduleMatrix_3 (hL2 k))⟩
     · simp only [hydef, if_neg hk]
       exact ⟨L2Filtration.valueEqZero_6, (submoduleMatrixIsClosed _).1.zero⟩
-  have hArtinLSeriesIdentity_3 : w.spanUniv_7 N J (submoduleZMod_41 ch X₁ E X') = boxSum Finset.univ x := by
+  have argumentInProof_266 : w.spanUniv_7 N J (submoduleZMod_41 ch X₁ E X') = boxSum Finset.univ x := by
     unfold PairMemDomUpperData.spanUniv_7 PairMemDomUpperData.spanUniv_2
     rfl
-  rw [hArtinLSeriesIdentity_3, hcp, (ZeroFreeHalfPlane.zMod_8 overIndep_2 hx hy).2.2]
+  rw [argumentInProof_266, hcp, (ZeroFreeHalfPlane.zMod_8 overIndep_2 hx hy).2.2]
   have hT0Impl : 0 ≤ 100 / Real.sqrt sc.T := by positivity
   have htermImpl : ∀ k : σ × Fin N, conePairing (x k) (y k) ≤ 100 / Real.sqrt sc.T := by
     intro k

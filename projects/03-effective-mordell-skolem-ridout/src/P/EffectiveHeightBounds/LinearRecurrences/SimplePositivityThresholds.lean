@@ -76,11 +76,11 @@ theorem positivityThresholdWithRange_2 (A : ℕ → ℕ → ℕ → ℕ → ℕ)
   have hAddEqDivAddMod : L * (m₀ / L) + m₀ % L = m₀ := Nat.div_add_mod m₀ L
   have hW : ∀ m, (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) m).im = 0 := by
     intro m; rw [← hidImpl m]; simp
-  have hArithmeticRothEqAdd : ∀ m, (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) m).re = u (L * m + m₀ % L) := by
+  have argumentInProof_226 : ∀ m, (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) m).re = u (L * m + m₀ % L) := by
     intro m; rw [← hidImpl m]; simp
   rcases Nat.eq_zero_or_pos n with hn | hn
   · subst hn
-    have h := hArithmeticRothEqAdd (m₀ / L)
+    have h := argumentInProof_226 (m₀ / L)
     simp only [weightedPowerSum, Finset.univ_eq_empty, Finset.sum_empty, Complex.zero_re] at h
     rw [← hAddEqDivAddMod]
     exact_mod_cast h.le
@@ -107,18 +107,18 @@ theorem positivityThresholdWithRange_2 (A : ℕ → ℕ → ℕ → ℕ → ℕ)
     exact (Nat.mul_le_mul hLbImpl (Nat.succ_le_succ h1)).trans (h2.trans hm₀)
   by_contra hneg
   rw [not_le] at hneg
-  have hArithmeticRothEqBy : (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) (m₀ / L)).re < 0 := by
-    rw [hArithmeticRothEqAdd, hAddEqDivAddMod]; exact_mod_cast hneg
+  have argumentInProof_227 : (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) (m₀ / L)).re < 0 := by
+    rw [argumentInProof_226, hAddEqDivAddMod]; exact_mod_cast hneg
   have hDominantPartEqBy : (univFilter_7 (fun s => σ (e s)) (fun s => σ (α s)) R (m₀ / L)).re < 0 := by
     rcases (hLtInProof_10 _ hq).2 with h | h
-    · exact absurd h.1 (not_lt.2 hArithmeticRothEqBy.le)
+    · exact absurd h.1 (not_lt.2 argumentInProof_227.le)
     · exact h.2
   obtain ⟨m', hm', hHmMax⟩ := realInProof_33 n _ _ R hIdealEqPosOfNeZero hV _ hDominantPartEqBy (max (m₀ / L) hFilterEventuallyAtTop)
-  have hArithmeticRothEqBy_2 : (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) m').re < 0 := by
+  have argumentInProof_228 : (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) m').re < 0 := by
     rcases (hLtInProof_10 m' (hq.trans ((le_max_left _ _).trans hm'))).2 with h | h
     · exact absurd h.2 (not_lt.2 hHmMax.le)
     · exact h.1
-  rw [hArithmeticRothEqAdd] at hArithmeticRothEqBy_2
+  rw [argumentInProof_226] at argumentInProof_228
   have hbig : hFilterEventuallyAtTop ≤ L * m' + m₀ % L := by
     have := (le_max_right _ _).trans hm'
     have := Nat.le_mul_of_pos_left m' hL0Impl
@@ -141,11 +141,11 @@ theorem positivityFiniteWithRangeFactorial (A : ℕ → ℕ → ℕ → ℕ → 
   have hAddEqDivAddMod : L * (m₀ / L) + m₀ % L = m₀ := Nat.div_add_mod m₀ L
   have hW : ∀ m, (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) m).im = 0 := by
     intro m; rw [← hidImpl m]; simp
-  have hArithmeticRothEqAdd : ∀ m, (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) m).re = u (L * m + m₀ % L) := by
+  have argumentInProof_226 : ∀ m, (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) m).re = u (L * m + m₀ % L) := by
     intro m; rw [← hidImpl m]; simp
   rcases Nat.eq_zero_or_pos n with hn | hn
   · subst hn
-    have h := hArithmeticRothEqAdd (m₀ / L)
+    have h := argumentInProof_226 (m₀ / L)
     simp only [weightedPowerSum, Finset.univ_eq_empty, Finset.sum_empty, Complex.zero_re] at h
     rw [hAddEqDivAddMod] at h
     have h' : (u m₀ : ℝ) < 0 := by exact_mod_cast hneg
@@ -175,19 +175,19 @@ theorem positivityFiniteWithRangeFactorial (A : ℕ → ℕ → ℕ → ℕ → 
     refine Nat.le_of_succ_le ((Nat.le_div_iff_mul_le hL0Impl).2 ?_)
     rw [mul_comm]
     exact (Nat.mul_le_mul_left L (by omega : T + 1 ≤ T + submoduleInProof_6 + 1)).trans (hbound.trans hbig.le)
-  have hArithmeticRothEqBy : (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) (m₀ / L)).re < 0 := by
-    rw [hArithmeticRothEqAdd, hAddEqDivAddMod]; exact_mod_cast hneg
+  have argumentInProof_227 : (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) (m₀ / L)).re < 0 := by
+    rw [argumentInProof_226, hAddEqDivAddMod]; exact_mod_cast hneg
   have hDominantPartEqBy : (univFilter_7 (fun s => σ (e s)) (fun s => σ (α s)) R (m₀ / L)).re < 0 := by
     rcases (hLtInProof_10 _ hq).2 with h | h
-    · exact absurd h.1 (not_lt.2 hArithmeticRothEqBy.le)
+    · exact absurd h.1 (not_lt.2 argumentInProof_227.le)
     · exact h.2
   obtain ⟨m', hHmIdentity_2, hCoeRestrictScalars, hHmMax⟩ :=
     smoothCurve_4 K σ τ hτ n (torsionBoundInProof k H (Module.finrank ℚ K)) α e R hnd.1 logHeightInProof_15 formHeightInProof_11 hV ⟨_, hDominantPartEqBy⟩ T
-  have hArithmeticRothEqBy_2 : (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) m').re < 0 := by
+  have argumentInProof_228 : (weightedPowerSum (fun s => σ (e s)) (fun s => σ (α s)) m').re < 0 := by
     rcases (hLtInProof_10 m' hHmIdentity_2).2 with h | h
     · exact absurd h.2 (not_lt.2 hHmMax.le)
     · exact h.1
-  rw [hArithmeticRothEqAdd] at hArithmeticRothEqBy_2
+  rw [argumentInProof_226] at argumentInProof_228
   have finsuppSingle_53 : L * m' + m₀ % L ≤ rangeFactorial_3 A C k H := by
     have h6Impl : L * m' + m₀ % L < L * (T + submoduleInProof_6 + 1) := by
       have h7 : L * (m' + 1) ≤ L * (T + submoduleInProof_6 + 1) := Nat.mul_le_mul_left _ (by omega)

@@ -395,9 +395,9 @@ theorem finrankPosCard : ArithmeticSubmoduleMatrixCondition_15 := by
     have subgroupInProof_2 := mul_le_mul_of_nonneg_left g2 (by linarith : (0 : ℝ) ≤ s + 1)
     have decayLog := mul_le_mul_of_nonneg_left hl2Impl hsn
     nlinarith
-  have hAbcStatementIdentity_2 : (s : ℝ) * (AbcStatement.ht x₀ - AbcStatement.logarithmicRadical x₀ - Real.log |(discr F : ℝ)| / d) =
+  have argumentInProof_222 : (s : ℝ) * (AbcStatement.ht x₀ - AbcStatement.logarithmicRadical x₀ - Real.log |(discr F : ℝ)| / d) =
       s * (AbcStatement.ht x₀ - (AbcStatement.logarithmicRadical x₀ + Real.log |(discr F : ℝ)| / d)) := by ring
-  rw [hAbcStatementIdentity_2]
+  rw [argumentInProof_222]
   linarith
 
 end Arithmetic.WittVectorMethod.NumberFieldSide

@@ -286,10 +286,10 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeMul_30 {q qc Ω u v' : �
     linarith
   set S' := 40 * X ^ 2 with vecMulVecInProof_3
   have hHSIdentity : 0 < S' := by positivity
-  set K' := sc.e ^ 2 / (800 * S') with maxSzpiroIndex_5
+  set K' := sc.e ^ 2 / (800 * S') with argumentInProof_386
   have hAddNonnegIdentity : 0 < K' := by positivity
   have hMulIdentity_172 : √(8 * S' * K') = sc.e / 10 := by
-    rw [maxSzpiroIndex_5, show 8 * S' * (sc.e ^ 2 / (800 * S')) = (sc.e / 10) ^ 2 by field_simp; ring]
+    rw [argumentInProof_386, show 8 * S' * (sc.e ^ 2 / (800 * S')) = (sc.e / 10) ^ 2 by field_simp; ring]
     exact Real.sqrt_sq (by positivity)
   have hAddIdentity_147 : 2 * S₁ + 2 * δ ≤ S' := by linarith
   have logInProof_152 : 1 ≤ 2 * S₁ / δ := by rw [le_div_iff₀ hValueNonneg]; linarith
@@ -321,7 +321,7 @@ theorem PairMemDomUpperData.AtTopMeasureCondition.distLeMul_30 {q qc Ω u v' : �
         calc 2000 * S' * (2 * S' / δ) ≤ 2000 * (40 * X ^ 2) * (800 * X ^ 3) := by rw [vecMulVecInProof_3]; gcongr
           _ = 64 * 10 ^ 6 * X ^ 5 := by ring
       linarith
-    rw [maxSzpiroIndex_5, div_div_eq_mul_div]
+    rw [argumentInProof_386, div_div_eq_mul_div]
     calc _ ≤ 10 ^ 8 * X ^ 5 * (800 * S') / sc.e ^ 2 := by gcongr
       _ = 10 ^ 8 * X ^ 5 * (800 * S') * (1 / sc.e ^ 2) := by ring
       _ ≤ 10 ^ 8 * X ^ 5 * (800 * S') * X ^ 2 := by gcongr

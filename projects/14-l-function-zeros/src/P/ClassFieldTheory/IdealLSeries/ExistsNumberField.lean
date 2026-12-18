@@ -42,11 +42,11 @@ theorem existsNumberField_10 {K : Type} [Field K] [NumberField K] (c : NumberFie
   have hagreeImpl : ∀ p : Ideal (𝓞 K'), p.IsMaximal → ¬ a ≤ p →
       c'.toFun p = (IicPrimeCardCondition.galInProof hr ψ).toFun p := by
     intro p hp hap
-    obtain ⟨isDedekindDomainHeightOneSpectrum_8, hvalImpl⟩ := hψ p hp hap
+    obtain ⟨argumentInProof_385, hvalImpl⟩ := hψ p hp hap
     obtain ⟨Q, hQmax, hHQmaxIdeal⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 L) p
     have hQ : Q.under (𝓞 K') = p := hHQmaxIdeal.over.symm
-    have hinImpl := ArtinReciprocity.inertiaEqBot isDedekindDomainHeightOneSpectrum_8 Q hQ
-    have hσ := ArtinReciprocity.isArithFrobAtValuationBound hab hp isDedekindDomainHeightOneSpectrum_8 Q hQ
+    have hinImpl := ArtinReciprocity.inertiaEqBot argumentInProof_385 Q hQ
+    have hσ := ArtinReciprocity.isArithFrobAtValuationBound hab hp argumentInProof_385 Q hQ
     have hd := (hr K' L ψ).choose_spec.1 Q (ArtinReciprocity.valuationBound_3 K' L p) hσ
     have hcondImpl : ∀ g ∈ Q.inertia Gal(L/K'), ψ g = 1 := by
       intro g hg

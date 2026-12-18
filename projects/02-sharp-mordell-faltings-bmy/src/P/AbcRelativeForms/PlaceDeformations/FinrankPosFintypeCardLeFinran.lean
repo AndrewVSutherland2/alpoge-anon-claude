@@ -277,7 +277,7 @@ theorem finrankPosFintypeCardLeFinran : ArithmeticVariantsCondition_7 := by
       exact cardLeC _ fun g => hloc q g C hC submoduleSpanInProof_52
     · simp only [o, ite_eq_right hqS]
       have h := hloc q 1 C hC submoduleSpanInProof_52
-      obtain ⟨hNatDegreeStrictBound, -, hMq, isDedekindDomainHeightOneSpectrum_8⟩ := hoff q hqS
+      obtain ⟨hNatDegreeStrictBound, -, hMq, argumentInProof_385⟩ := hoff q hqS
       have hc : differentiableOnIdentity_2 q 1 = 0 := by
         refine Finset.sum_eq_zero fun a _ => ?_
         have hu := hunit q hqS 1 a
@@ -296,7 +296,7 @@ theorem finrankPosFintypeCardLeFinran : ArithmeticVariantsCondition_7 := by
           refine (valuationIff_13 hPa (sub_ne_zero.2 hx1)).2 ?_
           rw [map_sub, map_one, Valuation.map_sub_swap]
           exact (hunit q hqS 1 a).2
-        rw [valuationIdentity_79, ite_eq_left ⟨hv0Impl, hv1⟩, isDedekindDomainHeightOneSpectrum_8 _ hoverImpl]
+        rw [valuationIdentity_79, ite_eq_left ⟨hv0Impl, hv1⟩, argumentInProof_385 _ hoverImpl]
         simp
       have hm : finsuppAntidiagIffDegree q 1 = 0 := by
         simp only [finsuppAntidiagIffDegree, AlgEquiv.one_apply]

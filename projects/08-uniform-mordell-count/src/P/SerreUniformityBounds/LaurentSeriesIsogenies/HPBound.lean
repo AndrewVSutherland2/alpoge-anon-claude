@@ -248,7 +248,7 @@ theorem hPBound_3 : CorollariesCondition_281 := by
       · exact (Int.dvd_add_right (dvd_add (dvd_pow hdl two_ne_zero) hdl)).mp hd
     have : p ∣ 1 := by exact_mod_cast h1
     exact hp.one_lt.ne' (Nat.dvd_one.mp this)
-  have hArithmeticRothIdentity_4 : xs 1 = x₁ := by
+  have argumentInProof_233 : xs 1 = x₁ := by
     apply hinj
     rw [← hxs 1 one_pos hp.one_lt, one_smul, h₁]
   have hHasSubst : xs (l % p) = toAffinePoint_54 := by
@@ -257,7 +257,7 @@ theorem hPBound_3 : CorollariesCondition_281 := by
   have hXRepIdentity_2 : (l • T₀).xRep 0 = corollariesInProof_9 j₀ θ (T₀.xRep 0) := by
     have e1 := icoConstantCoeff 1 one_pos hp.one_lt
     have el := icoConstantCoeff (l % p) hlpImpl (Nat.mod_lt _ hp.pos)
-    rw [hArithmeticRothIdentity_4, one_smul] at e1
+    rw [argumentInProof_233, one_smul] at e1
     rw [hHasSubst, ← hT₀, mod_addOrderOf_nsmul] at el
     rw [← el, ← e1]
     exact matrixZMod_46
@@ -275,11 +275,11 @@ theorem hPBound_3 : CorollariesCondition_281 := by
         powNeOne_5, jInvEqHahnSeries_6 K⟩
     · exact ⟨-1728, θ, 3, three_ne_zero, by norm_num, by simpa using hHPBound,
         powNeOne_4 θ hθ, jInvEqHahnSeries_5 K⟩
-  obtain ⟨φ, hConstantCoeffEqZero, hS, hAbcAndLogarithmicRadicalBound⟩ := constantCoeffEqHasSubst J (j₀ : K) c ζ e he hc hArithmeticIdentity_4 hζ hJ0Impl
+  obtain ⟨φ, hConstantCoeffEqZero, hS, argumentInProof_210⟩ := constantCoeffEqHasSubst J (j₀ : K) c ζ e he hc hArithmeticIdentity_4 hζ hJ0Impl
   refine ⟨φ, hConstantCoeffEqZero, fun μ => ⟨(PowerSeries.mk fun n => coeff (n + μ) φ).subst
     (c • (X ^ e * (1 - X ^ e)⁻¹) : K⟦X⟧), ?_⟩⟩
   have key := polynomialEqPowerSeries φ _ hS μ
-  rw [hAbcAndLogarithmicRadicalBound] at key
+  rw [argumentInProof_210] at key
   simp only [map_intCast] at key
   rw [hJImpl, hHasSubst_2, polynomialEqHahnSeries, ← map_pow, ← map_mul, ← key, map_sub, map_sub, map_intCast]
 

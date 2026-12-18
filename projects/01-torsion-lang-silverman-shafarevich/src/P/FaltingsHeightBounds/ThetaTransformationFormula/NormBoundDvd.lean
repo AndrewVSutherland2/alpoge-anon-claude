@@ -382,10 +382,10 @@ theorem normBoundDvd : ArithmeticAbelianHeightsCondition_253 := by
   obtain ⟨K₃, hK₃⟩ := normLeK_4 (g := g) summableInProof_24 hc₀ M
   refine ⟨max K₃ 0 * 2 ^ arithmeticAbelianHeights_2 g, fun τ hτ f' => ?_⟩
   obtain ⟨γ, hγ, hsmoothInProof_4⟩ := hred τ hτ
-  obtain ⟨hunit, hSiegelIdentity, -⟩ := hSA g γ hγ τ hτ
+  obtain ⟨hunit, argumentInProof_353, -⟩ := hSA g γ hγ τ hτ
   obtain ⟨σ, ζ, hζ, H⟩ := argumentInProof_8 g M h2 hM γ hγ
   obtain ⟨h, hh, hθ, hW⟩ := H τ hτ
-  obtain ⟨c, hc⟩ := hM₁ M hM hByIdentity_550 _ hSiegelIdentity hsmoothInProof_4
+  obtain ⟨c, hc⟩ := hM₁ M hM hByIdentity_550 _ argumentInProof_353 hsmoothInProof_4
   refine ⟨σ c, ?_⟩
   have listHeightLog : h ≠ 0 := by
     rintro rfl
@@ -400,7 +400,7 @@ theorem normBoundDvd : ArithmeticAbelianHeightsCondition_253 := by
     rw [hWfImpl, norm_mul, norm_mul, norm_pow, hprodImpl, mul_one]
   have hMulEqFieldSimp_6 : ‖expInProof M (matrixInProof_70 γ τ) c‖ = ‖h‖ * ‖expInProof M τ (σ c)‖ := by
     rw [hθ c, norm_mul, norm_mul, hζ, mul_one]
-  have hbound := hK₃ _ hSiegelIdentity hsmoothInProof_4 fun s => σ.symm (f' s)
+  have hbound := hK₃ _ argumentInProof_353 hsmoothInProof_4 fun s => σ.symm (f' s)
   have hpos : 0 < ‖h‖ ^ arithmeticAbelianHeights_2 g := pow_pos (norm_pos_iff.2 listHeightLog) _
   have honeImpl : 1 ≤ 2 ^ arithmeticAbelianHeights_2 g *
       ‖expInProof M (matrixInProof_70 γ τ) c‖ ^ arithmeticAbelianHeights_2 g := by

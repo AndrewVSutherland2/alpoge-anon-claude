@@ -93,7 +93,7 @@ theorem sumLeMul_8 {P : ℕ} (hP : P.Prime) (isIntegralInProof_181 : T.Submodule
   have hBinaryPolynomialIdentity_2 : argumentInProof_136 ∈ T.C (Fin J) := T.scale_mem_C _ _ hClosedIdentity_7
   have hScEqLeTrans_4 : Ps = (T.scale s n).pow (Fin J) := ClosedSubmoduleSystem.univIdentitySupIdentityEq s hnCImpl
   have hGoodIdentity : argumentInProof_136 = (T.scale (2 * s) n).pow (Fin J) := ClosedSubmoduleSystem.univIdentitySupIdentityEq (2 * s) hnCImpl
-  set Γ' := Γ ⊓ Ps.comap (matrixInProof_417 v P J (k + J)) with comapSubmoduleMatrix_3
+  set Γ' := Γ ⊓ Ps.comap (matrixInProof_417 v P J (k + J)) with argumentInProof_204
   set R := Γ.map EvalDegreeCondition with hSubmoduleConditionEqMaxSubmodule
   have hR : R ∈ T.C (Fin J) := T.map_mem_C EvalDegreeCondition Γ hΓ
   have idealAbsNorm_16 : R ≤ n.pow (Fin J) := (SubmoduleSystem.Sub.monoIdentity EvalDegreeCondition hSupportHouseEqBy_3).trans (SubmoduleSystem.Sub.arithmeticActionSumMemLe EvalDegreeCondition n)
@@ -132,7 +132,7 @@ theorem sumLeMul_8 {P : ℕ} (hP : P.Prime) (isIntegralInProof_181 : T.Submodule
     with mvPolynomialEval_51
   have hsum : T.rel R Ps ≤ ∑ j : Fin J, T.rel Γ' ((T.scale (2 * s) n).comap (ev j)) := by
     have hmapImpl : Γ'.map EvalDegreeCondition = R ⊓ B := by
-      rw [comapSubmoduleMatrix_3, hVolumeBound, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapIdentity_2, hBdefImpl, ← inf_assoc, inf_eq_left.2 idealAbsNorm_16]
+      rw [argumentInProof_204, hVolumeBound, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapIdentity_2, hBdefImpl, ← inf_assoc, inf_eq_left.2 idealAbsNorm_16]
     have hBinaryPolynomialIdentity_3 : T.scale s B = Ps ⊓ argumentInProof_136.comap V := by
       rw [hBdefImpl, ClosedSubmoduleSystem.comapIdentity_8 s V hClosedIdentity_7 hRel_2, insertImage, binaryPolynomial_63, ← ClosedSubmoduleSystem.singleEqMul _ _ hClosedIdentity_7, two_mul]
     calc T.rel R Ps = T.rel (R ⊓ n.pow (Fin J)) (T.scale s (n.pow (Fin J))) := by rw [inf_eq_left.2 idealAbsNorm_16]

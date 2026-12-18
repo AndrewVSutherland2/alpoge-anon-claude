@@ -24,7 +24,7 @@ theorem hXSubmoduleIndep_2 {w : PairMemDomUpperData L} {σ τ : Type} [Fintype �
   intro X hX
   have hX' : IsUniformLocal fun o (α : σ) => X (e α) o :=
     submoduleIndep hX (Equiv.piCongrLeft' (fun β => expIdentity w.D (q β)) e.symm)
-  have hArtinLSeriesIdentity_3 : w.spanUniv_8 J X = w.spanUniv_8 (fun α => J (e α)) (fun α => X (e α)) := by
+  have argumentInProof_266 : w.spanUniv_8 J X = w.spanUniv_8 (fun α => J (e α)) (fun α => X (e α)) := by
     have : w.W.IsDense := w.toExt.isDense
     obtain ⟨hXLeExp, hXI⟩ := (iffCardSubmoduleIndep (E := X)).mp hX
     have hcen := PairMemDomUpperData.submoduleMatrixGtSpanUniv_2 w J X hXLeExp
@@ -35,7 +35,7 @@ theorem hXSubmoduleIndep_2 {w : PairMemDomUpperData L} {σ τ : Type} [Fintype �
     rw [Finset.map_univ_equiv] at hmapImpl
     unfold PairMemDomUpperData.spanUniv_8
     exact hmapImpl
-  rw [hArtinLSeriesIdentity_3, ← Fintype.card_congr e]
+  rw [argumentInProof_266, ← Fintype.card_congr e]
   exact h _ hX'
 
 end ArtinLSeries.SubTranscendentalCondition.PiCongrLeftMapUnivEquivTheory_2

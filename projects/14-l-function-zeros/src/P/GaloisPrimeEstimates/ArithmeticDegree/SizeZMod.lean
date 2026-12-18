@@ -226,7 +226,7 @@ theorem powBoundMax (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : 
       simp only [Function.comp, Prod.mk.injEq] at e ⊢
       rw [e.1, e.2]
       exact ⟨rfl, rfl, rfl⟩
-  have hArtinLSeriesIdentity_3 : w.spanUniv_2 (fun k : σ × Fin N => J k.1) X = boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i) := by
+  have argumentInProof_266 : w.spanUniv_2 (fun k : σ × Fin N => J k.1) X = boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i) := by
     refine PUnitHundredTheory.spanIdentity_69 w hUkImpl.2 _ fun k => ⟨(J k.1).topInProof_2 (X k) (hBoundedDegreeIdentity k), ?_⟩
     exact ((J k.1).fix (X k) (hBoundedDegreeIdentity k)).mono fun ω ω' e => congrArg Prod.fst e
   have hBj : Eqv castAddInProof := by
@@ -280,7 +280,7 @@ theorem powBoundMax (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : 
     exact mul_le_mul_of_nonneg_left (PUnitHundredTheory.algebraMapBound_12 hnum) hwt
   have hsum := Finset.sum_le_sum hper
   refine ⟨y, hy1.mono (m1.trans hRangeEqOneLePow) (by linarith), ?_, ?_⟩
-  · rw [hArtinLSeriesIdentity_3]
+  · rw [argumentInProof_266]
     exact hy2.trans modelInProof
   · have e7Impl : (N : ℝ) * (D - ∑ p ∈ Ps, w.logCard p * ∑ α, ((S α).mvPolynomialInProof_4 (hi α) (s α p) (p.1.P : ℕ) -
         g.β / sc.T - 400 * w.algebraMapInProof * ε * valuationSubringInProof_6 p * Real.sqrt z)) = N * D - ∑ p ∈ Ps, w.logCard p *

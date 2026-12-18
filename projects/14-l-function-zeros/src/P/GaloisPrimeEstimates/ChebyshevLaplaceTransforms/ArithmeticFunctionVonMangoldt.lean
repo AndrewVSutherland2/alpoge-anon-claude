@@ -146,10 +146,10 @@ theorem analyticAtEqAdd :
     nhdsWithin_le_nhds (hZc.eventually_ne hZ1)
   filter_upwards [hZne, self_mem_nhdsWithin] with w hPointIdentity hw
   have hw1 : w - 1 ≠ 0 := sub_ne_zero.mpr hw
-  have hRiemannZetaIdentity : Z w = (w - 1) * riemannZeta w := (hZeq w hw).eq_of_nhds
+  have argumentInProof_344 : Z w = (w - 1) * riemannZeta w := (hZeq w hw).eq_of_nhds
   have hIntermediateFieldIdentity_6 : riemannZeta w ≠ 0 := by
     intro h
-    rw [hRiemannZetaIdentity, h, mul_zero] at hPointIdentity
+    rw [argumentInProof_344, h, mul_zero] at hPointIdentity
     exact hPointIdentity rfl
   have hd : deriv Z w = riemannZeta w + (w - 1) * deriv riemannZeta w := by
     rw [(hZeq w hw).deriv_eq]
@@ -159,7 +159,7 @@ theorem analyticAtEqAdd :
       h1.mul (differentiableAt_riemannZeta hw).hasDerivAt
     rw [h2.deriv]
     ring
-  rw [hd, hRiemannZetaIdentity]
+  rw [hd, argumentInProof_344]
   field_simp
   ring
 

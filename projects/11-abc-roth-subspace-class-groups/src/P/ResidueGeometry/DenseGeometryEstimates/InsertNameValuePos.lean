@@ -105,10 +105,10 @@ theorem powIdentity_17 {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianG
           omega
       rw [Renaming.zIdentity_2 (B.supportEqAlgebraMap p) (Finset.disjoint_singleton_right.2 hNeInProof) (dependsOnCoord _ _)]
       exact hAevalIdentity_44 k' (by omega)
-    · intro Γ T S τ hT hS hSiegelEqBy hPowNeLeftNeZeroOfMul
+    · intro Γ T S τ hT hS argumentInProof_350 hPowNeLeftNeZeroOfMul
       set Y := moveVar γ (c.X (k + 1)) with hY
       have hValuationEqBy_4 : moveVar γ (c.X k) = c.X k := hAevalIdentity_44 k (by omega)
-      have hFixingSubgroupEqMemFixingSubgroup : moveVar τ (c.X k) = c.X k := vIdentity hSiegelEqBy (PrimeNeZeroCondition_24.coordInProof_10 (hI k hknImpl))
+      have hFixingSubgroupEqMemFixingSubgroup : moveVar τ (c.X k) = c.X k := vIdentity argumentInProof_350 (PrimeNeZeroCondition_24.coordInProof_10 (hI k hknImpl))
       have form : moveVar (γ * B.g p) (c.X k) = fun ω => c.X k ω + (((p : ℤ) * lieLeNorm Y ω : ℤ) : ZMod (q k)) := by
         rw [ILeSqrtOfSqLeTheory.locIdentity_4, mvPolynomialInl]
         funext ω
@@ -125,7 +125,7 @@ theorem powIdentity_17 {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianG
         have := mul_le_mul_of_nonneg_left p1
           (mul_nonneg (by positivity : (0 : ℝ) ≤ (p : ℝ) ^ r) (abs_nonneg ((S (T ω) : ℝ))))
         linarith
-      have hHSIdentity_3 := hGamEqMeasurableRealToNNReal T S τ hT hS' hSiegelEqBy hPowNeLeftNeZeroOfMul
+      have hHSIdentity_3 := hGamEqMeasurableRealToNNReal T S τ hT hS' argumentInProof_350 hPowNeLeftNeZeroOfMul
       rw [hk1Impl] at hHSIdentity_3
       have hCoordIdentity_3 : IsUniformLocal Y := (AbsSubLeExpectEqSumDivCardTheory.coordInProof_2 (hq2Impl (k + 1)) _).locInProof γ
       have hInsertEqBy : IsDeterminedBy Y (submoduleSize (insert (c.name n) I)) := by
@@ -204,7 +204,7 @@ theorem insertName {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeome
     (ENNRealIsDenseTheory.zInProof_2 (ExportDependsOnTheory.dependsOnGt T fun g => ((S' g : ℤ) : ZMod (q n)))
       (ExportDependsOnTheory.submoduleInjective T (submoduleSize I)))
   have hMulBound_29 : moveVar τ T = T := funext fun ω => congrArg Prod.fst (congrFun hCoreEqBy ω)
-  have hSiegelEqBy : moveVar τ (submoduleSize I) = submoduleSize I := funext fun ω => congrArg Prod.snd (congrFun hCoreEqBy ω)
+  have argumentInProof_350 : moveVar τ (submoduleSize I) = submoduleSize I := funext fun ω => congrArg Prod.snd (congrFun hCoreEqBy ω)
   have hBlockTriangularEqMatrix : moveVar γ₁⁻¹ T = T := by
     calc moveVar γ₁⁻¹ T = moveVar γ₁⁻¹ (moveVar γ₁ T) := by rw [hLoc_2]
       _ = T := zIdentity_8 γ₁ T
@@ -228,7 +228,7 @@ theorem insertName {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeome
       locIdentity_2 γ₁⁻¹ monoIterateAddApply, h1]
     have hS' : ∀ ω, |(((p : ℤ) ^ (n - (i : ℕ)) * S' (T ω) : ℤ) : ℝ)| ≤ m := fun ω => by
       rw [hdivImpl]; exact (hS ω).1
-    have key := hGamEqMeasurableRealToNNReal T S' τ hT hS' hSiegelEqBy hPowNeLeftNeZeroOfMul
+    have key := hGamEqMeasurableRealToNNReal T S' τ hT hS' argumentInProof_350 hPowNeLeftNeZeroOfMul
     rw [show (fun ω => (p : ℤ) ^ (n - (i : ℕ)) * S' (T ω)) = S ∘ T from funext hdivImpl] at key
     refine key.trans ?_
     have hc : ((n - (i : ℕ) : ℕ) : ℝ) ≤ J := (Nat.cast_le.2 (Nat.sub_le _ _)).trans realInProof_56
@@ -239,7 +239,7 @@ theorem insertName {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeome
     have hNameInProof_4 : γ₁ • u = γ • u := by
       have := hMonoIdentity_7 (γ⁻¹ * γ₁) (by rw [ILeSqrtOfSqLeTheory.locIdentity_4, hLoc_3, zIdentity_8])
       rwa [mul_smul, inv_smul_eq_iff] at this
-    have hSupportedEqBy : τ • u = u := hu τ hSiegelEqBy
+    have hSupportedEqBy : τ • u = u := hu τ argumentInProof_350
     have e0 : 0 ≤ e := dist_nonneg.trans (he ⟨0, by omega⟩)
     have hd : dist ((γ₁⁻¹ * τ * γ₁) • u) u ≤ 2 * (n * e) := by
       have conj : dist ((γ₁⁻¹ * τ * γ₁) • u) u = dist (τ • γ₁ • u) (γ₁ • u) := by

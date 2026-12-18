@@ -98,7 +98,7 @@ theorem monoDepGt_7 (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanoni
       ((submoduleExpSym _ z1Impl.1 fun t h => xMembership ((submoduleSubmoduleIff_5 hp).2 ⟨a2 t h, rfl⟩)).ssubset_of_ne ne)
     dsimp only at ackBound_2
     omega
-  have hComapSubmoduleIdentity := eW.ge.trans (submoduleExpSym V (((fderivGt ⊤).1 V).1 hV).1 fun t h => (r1 t h).2)
+  have argumentInProof_280 := eW.ge.trans (submoduleExpSym V (((fderivGt ⊤).1 V).1 hV).1 fun t h => (r1 t h).2)
   obtain ⟨s1, s2⟩ := submoduleSubmoduleMembership_4 a 𝒟.symm a1
   have n' : SubSubmoduleCondition (B := B) (OptimalSubvarieties.detNeAlgebraMap g 𝔲 ⊔ 𝔩, bkImpl (B.e ∘ .inr) ⊥) (T₁ 0, y) := ⟨s1, instIsUltrametricDistMatrix⟩
   obtain ⟨q1Impl, q2Impl⟩ := al _ _ n' le_sup_left
@@ -111,7 +111,7 @@ theorem monoDepGt_7 (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanoni
     obtain ⟨v1, v2⟩ := (submoduleSubmoduleIff_5 hp).1 v
     obtain ⟨Z, v3, gLePow⟩ := s2 _ v1
     have hZImpl : (Z, y) ∈ B.X r := ⟨v3.1, hp.2⟩
-    exact OptimalSubvarieties.N.ackMembershipMembership hV (hComapSubmoduleIdentity (xMembership ((submoduleSubmoduleIff_5 (z := (Z, y)) hp).2 ⟨v3, rfl⟩))) realInProof_2
+    exact OptimalSubvarieties.N.ackMembershipMembership hV (argumentInProof_280 (xMembership ((submoduleSubmoduleIff_5 (z := (Z, y)) hp).2 ⟨v3, rfl⟩))) realInProof_2
       ((sep _ hZImpl z realInProof_2).2 ⟨γ, i, δ, d, z₁, (submoduleSubmoduleEqSubmodule a sumMemMap 𝒟.symm hZImpl).2 ⟨gLePow, v2⟩, e⟩)
   · refine ((k4 _ primrecGtUnpair).2.2.2.2 ?_ ((submoduleSubmoduleIff_5 (z := (T t, y)) hp).2 ⟨OptimalSubvarieties.submoduleSubmoduleInclusion le_sup_right _ (a2 t h), rfl⟩)).1
     rw [inf_eq_right.2 (show ((OptimalSubvarieties.detNeAlgebraMap g 𝔲, ⊥) : B.L r) ≤ _ from ⟨le_sup_left, bot_le⟩), wittVector]

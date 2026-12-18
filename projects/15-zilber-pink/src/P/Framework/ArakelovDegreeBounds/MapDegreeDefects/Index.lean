@@ -123,7 +123,7 @@ theorem SubMatrixLamScoreData.logGtRec [DecidableEq ι] [DecidableEq κ] (e : Op
     SubMatrixLamScoreData S a c (A.globalImageDefectENNReal s S + X) (y + a (e none) * (FiniteMassSubmoduleSystem.rank S - FiniteMassSubmoduleSystem.rank (rationalImage s S)) - Real.log (1 + c (e none)))
       (matrixInProof_686 e u v) (fun i => i.rec S fun i _ => (T i).comap (intMatrixCast ℚ s)) (Fin.cons (a (e none)) lam) := by
   have hc : Fintype.card ι = Fintype.card κ + 1 := by rw [← Fintype.card_option, Fintype.card_congr e]
-  have hComapSubmoduleEqAdd (k : ℕ) : FiniteMassSubmoduleSystem.rank (M := A.M) ((T k).comap (intMatrixCast ℚ s)) = FiniteMassSubmoduleSystem.rank (T k) + 1 := hs.comapMass hc _
+  have argumentInProof_277 (k : ℕ) : FiniteMassSubmoduleSystem.rank (M := A.M) ((T k).comap (intMatrixCast ℚ s)) = FiniteMassSubmoduleSystem.rank (T k) + 1 := hs.comapMass hc _
   refine ⟨rfl, fun i => ?_, ?_, fun j i hji => ?_, ?_, ?_⟩
   · refine Fin.cases ?_ (fun i => ?_) i
     · simp only [Fin.val_zero, matrixEqElimMatrix]
@@ -155,7 +155,7 @@ theorem SubMatrixLamScoreData.logGtRec [DecidableEq ι] [DecidableEq κ] (e : Op
         ((c (e (some j)) + if u j = 0 then 0 else 1) + relBound_6 v j : ℕ) := by
       rw [relBoundIdentity, add_assoc]
     rw [inlEqSum_2 e a, inlEqSum_2 e, Fin.sum_univ_succ, relBoundEqOne]
-    simp only [hm, Fin.cons_zero, Fin.cons_succ, Fin.val_zero, Fin.val_succ, hComapSubmoduleEqAdd, Nat.rec_zero]
+    simp only [hm, Fin.cons_zero, Fin.cons_succ, Fin.val_zero, Fin.val_succ, argumentInProof_277, Nat.rec_zero]
     rw [h.first, h.score, add_comm (c (e none))]
     push_cast; simp only [add_sub_add_right_eq_sub]; ring
 

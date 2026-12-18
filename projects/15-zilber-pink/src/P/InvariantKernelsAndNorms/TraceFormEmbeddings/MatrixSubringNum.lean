@@ -69,10 +69,10 @@ theorem matrixSubringNum (num : MvPolynomialTopCondition_10) (cenImpl : MvPolyno
   intro D₀ y₀ t₀ C n
   have s₀ := C.existsMvPolynomialIdeal.1
   obtain ⟨c₁, h1⟩ := matrixSubring_24 num cenImpl s₀ C.existsMvPolynomialIdeal.2.2.2 n
-  choose c hRelativeInequalityAtIdentity hc using fun i => (matrixEqPow_8 s₀ (C.inv i).2.2.1).ex
+  choose c argumentInProof_314 hc using fun i => (matrixEqPow_8 s₀ (C.inv i).2.2.1).ex
   obtain ⟨c₂, l₂⟩ : PureShimuraBounds.SizeBounds.matrixInProof_7 (PureShimuraBounds.SizeBounds.ZcImpl D₀ y₀ t₀) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 3) PureShimuraBounds.SizeBounds.subringInProof_5 fun c₂ : ℕ => ∀ i, c i ≤ c₂ := .intro (Finset.univ.sup c)
-    (b := ⟨fun R s => Finset.sup_le fun i _ => (hRelativeInequalityAtIdentity i).le R ⟨s.1.1, s.2.2 i⟩⟩) fun i => Finset.le_sup (Finset.mem_univ i)
-  clear hRelativeInequalityAtIdentity
+    (b := ⟨fun R s => Finset.sup_le fun i _ => (argumentInProof_314 i).le R ⟨s.1.1, s.2.2 i⟩⟩) fun i => Finset.le_sup (Finset.mem_univ i)
+  clear argumentInProof_314
   refine ⟨c₁ + c₂ + 3, (), trivial, fun D ι X t s₁ l b E => ?_⟩
   obtain ⟨r, e, s, p, e1, -, S, k⟩ := cardIdentity s₀ s₁ b
   have h := matrixIdentity_14 (α := ι) ⟨b.2.2.1, b.2.2.2.1⟩

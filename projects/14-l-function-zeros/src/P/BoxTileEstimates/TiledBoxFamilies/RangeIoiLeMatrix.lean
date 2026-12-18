@@ -57,7 +57,7 @@ theorem addLePow_37 {c : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : Tendsto
 theorem rangeIoiLeMatrix_7 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {Pl rInProof_4 σ : Type} [Fintype σ] [DecidableEq σ]
     (e : InjectiveElimCondition Pl rInProof_4 σ) (st : σ → ℕ → ℝ → ℝ≥0) (N Q : σ → ℕ) [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)]
     (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) (u : ℤ) (Z : MixedSampleSpace → ArtinLSeries.BoxShearEstimates.Box N) (hZImpl : IsUniformLocal Z) (B : FamElimInrDepNilData) (hBZ : B.Is Z) {o : ℝ}
-    (submoduleArtinLSeries : ∀ B' : MixedSampleSpace → ArtinLSeries.BoxShearEstimates.Box Q, IsUniformLocal (pairVariables B' Z) →
+    (argumentInProof_391 : ∀ B' : MixedSampleSpace → ArtinLSeries.BoxShearEstimates.Box Q, IsUniformLocal (pairVariables B' Z) →
       dist ((famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).Y (fun o => zMod_2 (B' o) (Z o)) ⊞₂
           entropyFiltration w.A.toGaussianGeometry B')
         ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N).Y Z ⊞₂ entropyFiltration w.A.toGaussianGeometry B') ≤ o)
@@ -123,7 +123,7 @@ theorem rangeIoiLeMatrix_7 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
   have h1 : conePairing x F + conePairing x (B₀.existsCharZeroIsAlgClosed W) ≤ conePairing x (B.existsCharZeroIsAlgClosed W) := by
     rw [hBox_7]
     exact matrixBound x F _
-  have hd' := submoduleArtinLSeries B' hP
+  have hd' := argumentInProof_391 B' hP
   have hlip := matrixLeDist_2 (B₀.existsCharZeroIsAlgClosed W) (y ⊞₂ F) (x ⊞₂ F)
   have hnd : radius (B₀.existsCharZeroIsAlgClosed W) * dist (y ⊞₂ F) (x ⊞₂ F) ≤ sc.T * o :=
     mul_le_mul sqrtLog_7 hd' dist_nonneg (by linarith [sc.tEqLeSelfPowLe])

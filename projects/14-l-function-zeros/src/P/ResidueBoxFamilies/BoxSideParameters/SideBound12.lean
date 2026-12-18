@@ -69,8 +69,8 @@ theorem sideBound_12 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     hx₀ x hx0 η n m L side h0 subringMvPolynomial_2 A r k₀ N₀ κ N' N'' eq' e₁ e₁' eq₂ e₃ carrierInProof_14 hOneNeZero hOrder_17 nEq_2 hw
   have hxpos : 0 < x := by linarith
   have cardInProof_131 : 100 ≤ carrierInProof_14 := hLeTransIdentity_6.trans hSide_9
-  have hArtinLSeriesIdentity_6 : 100 ≤ hOneNeZero := cardInProof_131.trans h12
-  have hAevalDistinctIdentity_3 : 100 ≤ hOrder_17 := hArtinLSeriesIdentity_6.trans h23
+  have argumentInProof_269 : 100 ≤ hOneNeZero := cardInProof_131.trans h12
+  have hAevalDistinctIdentity_3 : 100 ≤ hOrder_17 := argumentInProof_269.trans h23
   have hHxpos_6 : 0 < carrierInProof_14 := by linarith
   have hHxpos_4 : 0 < hOrder_17 := by linarith
   have hA₁ : 20 ≤ A₁ := h0.hLe_31
@@ -178,7 +178,7 @@ theorem sideBound_12 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     exact Nat.le_ceil _
   have h10Impl : hOneNeZero ^ C ≤ hOrder_17 := by
     rw [e3Impl]
-    exact HN'leEqEqTheory.powBoundInProof_1123 (by linarith only [hArtinLSeriesIdentity_6]) (by linarith only [hK, hA₁])
+    exact HN'leEqEqTheory.powBoundInProof_1123 (by linarith only [argumentInProof_269]) (by linarith only [hK, hA₁])
   exact ⟨hPowEqBy_657, hSideEqBy_9, hValueNonneg_34.trans (hSide_9.trans h12), h4, hSideEqBy_9.trans h12, h6Impl, hexpImpl, hPowEqBy_749,
     (hscImpl eq' heq).trans (h12.trans h23), h10Impl, hexpImpl.trans ltTransPolynomialIdentityLt,
     (hscImpl eq₂ hLogEqMulNonneg_10).trans (h12.trans (h23.trans ltTransPolynomialIdentityLt)), h13, depCondition_6⟩

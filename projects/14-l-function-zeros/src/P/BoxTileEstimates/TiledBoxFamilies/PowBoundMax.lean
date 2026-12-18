@@ -190,7 +190,7 @@ theorem powBoundMax (h : NeZeroMeasurableConditionCondition) : CardBelowConditio
       simp only [Function.comp, Prod.mk.injEq] at e ⊢
       rw [e.1, e.2]
       exact ⟨rfl, rfl, rfl⟩
-  have hArtinLSeriesIdentity_3 : w.spanUniv_2 (fun k : σ × Fin N => J k.1) X = boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i) := by
+  have argumentInProof_266 : w.spanUniv_2 (fun k : σ × Fin N => J k.1) X = boxSum Finset.univ fun i => castAddInProof (elimInProof_4 i) := by
     refine spanIdentity_69 w hUkImpl.2 _ fun k => ⟨(J k.1).mean (X k) (hBoundedDegreeIdentity k), ?_⟩
     exact ((J k.1).fix (X k) (hBoundedDegreeIdentity k)).mono fun ω ω' e => congrArg Prod.fst e
   have hBj : Eqv castAddInProof := by
@@ -253,7 +253,7 @@ theorem powBoundMax (h : NeZeroMeasurableConditionCondition) : CardBelowConditio
   have hsum := Finset.sum_le_sum hper
   rw [← Finset.mul_sum] at hsum
   refine ⟨y, hy1.mono (m1.trans hRangeEqOneLePow) (by linarith), ?_, ?_⟩
-  · rw [hArtinLSeriesIdentity_3]
+  · rw [argumentInProof_266]
     exact hy2.trans modelInProof
   · linarith
 

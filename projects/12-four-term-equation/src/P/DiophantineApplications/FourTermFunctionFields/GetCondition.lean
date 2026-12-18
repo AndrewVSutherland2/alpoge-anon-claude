@@ -646,7 +646,7 @@ theorem maxBound_208 : placeMax → submonoidEnd_2 fun {_ F} _ _ _ D u => ∀ (w
   have hNeInProof := hu.ne
   obtain ⟨c1, -, c3Impl⟩ := hclImpl b hbmImpl h3
   have hBelowIdentity : b = sumIdentityUnfoldEq w u ∨ b = existsFrameFlat (sumIdentityUnfoldEq w u) := by simpa using hbmImpl
-  obtain ⟨σ, hTIdentity_2, h01Impl, h23, hsbImpl, hLbImpl, nonnegativeInProof_10⟩ : ∃ σ : Perm (Fin 4), b = u ∘ σ ∧
+  obtain ⟨σ, hTIdentity_2, h01Impl, h23, hsbImpl, hLbImpl, argumentInProof_387⟩ : ∃ σ : Perm (Fin 4), b = u ∘ σ ∧
       w (b 0) ≤ w (b 1) ∧ w (b 2) ≤ w (b 3) ∧ w (b 0 + b 1) < maxCoordinateValuation w u ∧ w (lam D b) ≠ 0 ∧
       Arithmetic.LevelSeven.pairedWronskianRatio D w b = Arithmetic.LevelSeven.pairedWronskianRatio D w u := by
     have hslImpl := unfoldPermLe w u
@@ -673,7 +673,7 @@ theorem maxBound_208 : placeMax → submonoidEnd_2 fun {_ F} _ _ _ D u => ∀ (w
   have hb := hbs.ne
   have hZModIdentity_17 : SubmoduleCondition D w δ q (u ∘ σ) := submoduleCondition_61 hsy hlowImpl σ
   have hnn' : Arithmetic.LevelSeven.pairedWronskianRatio D w (u ∘ σ) < Arithmetic.LevelSeven.maxWronskianRatio D w (u ∘ σ) := by
-    rw [nonnegativeInProof_10, arithmeticIdentity_60]; exact hnn
+    rw [argumentInProof_387, arithmeticIdentity_60]; exact hnn
   have T := G.1.2.2.2.2.2 K F D (u ∘ σ) hbs w δ q h2 hap isIntegralInProof_184 hZModIdentity_17 hnn'
   have hs0 : w ((u ∘ σ) 1 / (u ∘ σ) 3) ≠ 0 :=
     (Valuation.ne_zero_iff _).2 (div_ne_zero (hb 1) (hb 3))
@@ -5360,7 +5360,7 @@ theorem lamEqMul_5 : placeMax → submonoidEnd_2 fun {_ F} _ _ _ D u => ∀ (w :
   have hlb := hLogEqBy_24 b hbmImpl
   have hSymbol_56 := hordImpl b hbmImpl
   have hBelowIdentity : b = sumIdentityUnfoldEq w u ∨ b = existsFrameFlat (sumIdentityUnfoldEq w u) := by simpa using hbmImpl
-  obtain ⟨σ, hTIdentity_2, hsbImpl, nonnegativeInProof_10⟩ : ∃ σ : Perm (Fin 4), b = u ∘ σ ∧
+  obtain ⟨σ, hTIdentity_2, hsbImpl, argumentInProof_387⟩ : ∃ σ : Perm (Fin 4), b = u ∘ σ ∧
       w (b 0 + b 1) < maxCoordinateValuation w u ∧ Arithmetic.LevelSeven.pairedWronskianRatio D w b = Arithmetic.LevelSeven.pairedWronskianRatio D w u := by
     rcases hBelowIdentity with h | h <;> rw [h]
     · exact ⟨_, placeMaxPrimrecSucc.swapIdentity_10 w u,
@@ -5383,7 +5383,7 @@ theorem lamEqMul_5 : placeMax → submonoidEnd_2 fun {_ F} _ _ _ D u => ∀ (w :
   have hbs : Arithmetic.LevelSeven.SubMatrixRelEqCases D (u ∘ σ) := placeMaxPrimrecSucc.arithmeticLevelSeven_22 hu σ
   have hZModIdentity_17 : SubmoduleCondition D w δ q (u ∘ σ) := placeMaxPrimrecSucc.submoduleCondition_61 hsy hlowImpl σ
   have hnn' : Arithmetic.LevelSeven.pairedWronskianRatio D w (u ∘ σ) < Arithmetic.LevelSeven.maxWronskianRatio D w (u ∘ σ) := by
-    rw [nonnegativeInProof_10, placeMaxPrimrecSucc.arithmeticIdentity_60]; exact hnn
+    rw [argumentInProof_387, placeMaxPrimrecSucc.arithmeticIdentity_60]; exact hnn
   have T' := hG.1.2.2.2.2.2 K F D (u ∘ σ) hbs w δ q h2 hap isIntegralInProof_184 hZModIdentity_17 hnn'
   have hep : Arithmetic.LevelSeven.maxWronskianRatio D w (u ∘ σ) = w ((u ∘ σ) 1 / (u ∘ σ) 3 * lam D (u ∘ σ) ^ 7) := by
     rw [placeMaxPrimrecSucc.arithmeticIdentity_60, hH.2.2.1, Valuation.map_mul, Valuation.map_pow, hlb,
@@ -5939,7 +5939,7 @@ theorem maxIdentity_81 : placeMax → submonoidEnd_2 fun {_ F} _ _ _ D u => ∀ 
   have hac : existsFrameFlat (sumIdentityUnfoldEq w u) = u ∘ ⇑(π * (swap 0 2 * swap 1 3 : Perm (Fin 4))) := by
     rw [placeMaxPrimrecSucc.swapIdentity_23, hs, Perm.coe_mul]; rfl
   have haaImpl : existsFrameFlat (existsFrameFlat (sumIdentityUnfoldEq w u)) = sumIdentityUnfoldEq w u := by funext i; fin_cases i <;> rfl
-  obtain ⟨σ, σ', hTIdentity_2, hPerm_5, h01Impl, h23, hlam, nonnegativeInProof_10⟩ : ∃ σ σ' : Perm (Fin 4), b = u ∘ σ ∧
+  obtain ⟨σ, σ', hTIdentity_2, hPerm_5, h01Impl, h23, hlam, argumentInProof_387⟩ : ∃ σ σ' : Perm (Fin 4), b = u ∘ σ ∧
       existsFrameFlat b = u ∘ σ' ∧ w (b 0) ≤ w (b 1) ∧ w (b 2) ≤ w (b 3) ∧ w (lam D b) = L ∧
       Arithmetic.LevelSeven.pairedWronskianRatio D w b = Arithmetic.LevelSeven.pairedWronskianRatio D w u := by
     simp at hb
@@ -5974,7 +5974,7 @@ theorem maxIdentity_81 : placeMax → submonoidEnd_2 fun {_ F} _ _ _ D u => ∀ 
     rw [hTIdentity_2]; exact placeMaxPrimrecSucc.arithmeticIdentity_60 D w u σ
   have hArithmeticIdentity_37 : Arithmetic.LevelSeven.maxWronskianRatio D w (existsFrameFlat b) = Arithmetic.LevelSeven.maxWronskianRatio D w u := by
     rw [hPerm_5]; exact placeMaxPrimrecSucc.arithmeticIdentity_60 D w u σ'
-  have univIdentityBound : Arithmetic.LevelSeven.pairedWronskianRatio D w b < Arithmetic.LevelSeven.maxWronskianRatio D w b := by rw [nonnegativeInProof_10, hDetFinThree_9]; exact hnn
+  have univIdentityBound : Arithmetic.LevelSeven.pairedWronskianRatio D w b < Arithmetic.LevelSeven.maxWronskianRatio D w b := by rw [argumentInProof_387, hDetFinThree_9]; exact hnn
   have hPermIdentity : w (b 0) = w (b 1) := mapAddOfDistinctValAbsurdEq w hc
   have hMapDivIdentity_6 : w (b 0 / b 1) = 1 := by
     rw [map_div₀, hPermIdentity, div_self ((Valuation.ne_zero_iff w).2 b1Impl)]
@@ -6017,7 +6017,7 @@ theorem maxIdentity_81 : placeMax → submonoidEnd_2 fun {_ F} _ _ _ D u => ∀ 
   have existsBallG : CondSuccCondition D w b := ⟨univIdentityBound, hc, lt_of_lt_of_le hc h13⟩
   have hByIdentity_137 : CondSuccCondition D w (existsFrameFlat b) := by
     refine ⟨?_, ?_, ?_⟩
-    · rw [placeMaxPrimrecSucc.arithmeticIdentity_9, hArithmeticIdentity_37, nonnegativeInProof_10]; exact hnn
+    · rw [placeMaxPrimrecSucc.arithmeticIdentity_9, hArithmeticIdentity_37, argumentInProof_387]; exact hnn
     · show w (b 2 + b 3) < w (b 3)
       rw [hAddEqLinearCombination_4, Valuation.map_neg]; exact lt_of_lt_of_le hc h13
     · show w (b 2 + b 3) < w (b 1)
@@ -7323,7 +7323,7 @@ theorem maxIdentity_158 : placeMax → submonoidEnd_2 fun {_ F} _ _ _ D u => ∀
   obtain ⟨h2, hap, hfr, finrankLog_3, hq, hnn, hL, hL0Impl, -, -, -, -, hTBound_3⟩ := h
   have hS : EquivPermCondition_2 := hG.1.2.1
   have hTi : FilterConditionLogBoundCondition := hG.1.2.2.2.2.2
-  obtain ⟨σ, hσ, nonnegativeInProof_10, hb01, hnnInProof_2, hLogEqBy_24⟩ := bEqArithmetic D w u hu b hb
+  obtain ⟨σ, hσ, argumentInProof_387, hb01, hnnInProof_2, hLogEqBy_24⟩ := bEqArithmetic D w u hu b hb
   subst hσ
   obtain ⟨hBallIdentity_4, hSymbol_71, hqb, detFinThree_15, hDetFinThree_7⟩ :=
     arithmeticIdentity_12 D w δ q u hu hS h2 hap hfr σ finrankLog_3 hq
@@ -7332,7 +7332,7 @@ theorem maxIdentity_158 : placeMax → submonoidEnd_2 fun {_ F} _ _ _ D u => ∀
       rw [hnnInProof_2, Valuation.map_neg, h3bImpl, hDetFinThree_7]; exact hsum
     have e : (u ∘ σ) 2 = ((u ∘ σ) 2 + (u ∘ σ) 3) + -((u ∘ σ) 3) := by ring
     rw [e, w.map_add_eq_of_lt_right hlt, Valuation.map_neg, h3bImpl]
-  have hArithmeticStrictBound : Arithmetic.LevelSeven.pairedWronskianRatio D w (u ∘ σ) < Arithmetic.LevelSeven.maxWronskianRatio D w (u ∘ σ) := by rw [nonnegativeInProof_10, detFinThree_15]; exact hnn
+  have hArithmeticStrictBound : Arithmetic.LevelSeven.pairedWronskianRatio D w (u ∘ σ) < Arithmetic.LevelSeven.maxWronskianRatio D w (u ∘ σ) := by rw [argumentInProof_387, detFinThree_15]; exact hnn
   exact powLeMax_55 D w δ q (u ∘ σ) hBallIdentity_4 hS hTi h2 hap hfr hSymbol_71 hArithmeticStrictBound hqb hb01 h2b h3bImpl
     (by rw [hLogEqBy_24, hL]; exact hL0Impl) Θ hΘ hLe_150 hTBound_3
 

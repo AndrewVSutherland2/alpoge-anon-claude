@@ -83,7 +83,7 @@ theorem localResolutionDataMatrix_6 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
   have hSubmoduleMatrixEqBy : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer IsIntegralSubgroupCondition (E.spanUniv a mvPolynomialGt_2 X') :=
     ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
       (E.ℛ.fix (X' i) (initInProof_2 (ha i)) (ha i).2.2.2.2 (hDInProof_2 i)).mono (fun o o' h => congrFun h i)
-  have hSubgroupAbcAndLogarithmic : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer (pairVariables Dt matrixInProof_38) (E.spanUniv (fun _ => s) naturalInProof_52 D) :=
+  have argumentInProof_367 : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer (pairVariables Dt matrixInProof_38) (E.spanUniv (fun _ => s) naturalInProof_52 D) :=
     ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
       (E.ℛ.fix (D i) (initInProof_2 (hs i)) (hs i).2.2.2.2 (hDi i)).mono (fun o o' h => congrArg (fun p => p.1 i) h)
   have hNS : IsPolarToInvariants (E.spanUniv (fun _ => s) naturalInProof_52 D) := ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.matrixConditionSpan_3 E.w _ fun i _ =>
@@ -114,7 +114,7 @@ theorem localResolutionDataMatrix_6 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : Local
   obtain ⟨u'', hu'', hPowEqHo, hUHu_2, hUHu⟩ := ArtinLSeries.LamDenseIsDenseLamData.algebraMapMemCardIdentity (h := E.w.toSubmoduleMaskElimMaskData) hUbImpl (1 : ℝ≥0)
   simp only [one_smul] at ho' hHuHo_2 hHuHo hPowEqHo hUHu
   have hKA : L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W IsIntegralSubgroupCondition) u' (E.spanUniv a mvPolynomialGt_2 X' ⊞₂ E.spanUniv (fun _ => s) naturalInProof_52 D) :=
-    ho'.stepInProof (hHuHo_2 _ hSubmoduleMatrixEqBy) (hHuHo _ hNS hSubgroupAbcAndLogarithmic)
+    ho'.stepInProof (hHuHo_2 _ hSubmoduleMatrixEqBy) (hHuHo _ hNS argumentInProof_367)
   have hTopIdentity_10 : L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W IsIntegralSubgroupCondition) u' (E.spanUniv c (fun _ => E.top) D'') := hHuHo _ hMatrixConditionIdentity_9 hSubmoduleMatrixIdentity_45
   have depInProof_135 : L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W IsIntegralSubgroupCondition) u'' (E.spanUniv c (fun _ => E.top) W) := hUHu _ hNB hSubmoduleMatrixEqBy_2
   have hν : (Fintype.card ι : ℝ) ≤ E.sc.T :=

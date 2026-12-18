@@ -295,7 +295,7 @@ public theorem existsNumberFieldOfModuleFinite {F : Type} [Field F] [NumberField
       rw [show (algebraMap K' N ⟨⟨x, hKN hx⟩, hmem⟩) = ⟨x, hKN hx⟩ from rfl] at this
       rw [this] at h
       exact h
-    have hSiegelEqBy : ∀ z ∈ N, v z ≤ 1 → v (τ z - z) < 1 := by
+    have argumentInProof_350 : ∀ z ∈ N, v z ≤ 1 → v (τ z - z) < 1 := by
       intro z hz hValuationEqOne_3
       have hz1Impl : Q.valuation N (⟨z, hz⟩ : N) ≤ 1 := (h1 _).1 hValuationEqOne_3
       have := (h2 _).2 (valuationLtOne_104 Q σ hσ _ hz1Impl)
@@ -304,7 +304,7 @@ public theorem existsNumberFieldOfModuleFinite {F : Type} [Field F] [NumberField
       simp only at h
       rw [h]
       simpa using this
-    have hCastToBlocks := hfix τ hFixingSubgroupMembership hSiegelEqBy
+    have hCastToBlocks := hfix τ hFixingSubgroupMembership argumentInProof_350
     apply Subtype.ext
     have h := hτ ⟨y, hy⟩
     simp only at h

@@ -44,8 +44,8 @@ theorem PairHeightOneSpectrumRangeLaData.LamHeightOneSpectrumInfinitePlace.cardL
     {e : Fin (corollariesLogCotangent s.σ.g d) → X.K} {C : PairHeightOneSpectrumRangeLaData la X e} {c : PivotSecondPowerLcInvData s ψ φ} {lam : BranchCarrier s.σ.g → ℝ}
     {B J : ℝ} (F : C.LamHeightOneSpectrumInfinitePlace c lam B) (hB : 0 ≤ B) (hJImpl : B ≤ J) :
     (sizeMax X.F J).size (F.U : X.F) ≤ 1 ∧ (sizeMax X.F J).size (F.q : X.F) ≤ 1 := by
-  have hBLeSubmoduleSystem : B ≤ ((1 : ℕ) : ℝ) * max 1 J := by rw [Nat.cast_one, one_mul]; exact hJImpl.trans (le_max_right _ _)
-  exact ⟨sizeMaxLeN ((F.logLeB hB).trans hBLeSubmoduleSystem), sizeMaxLeN (F.logBound_14.trans hBLeSubmoduleSystem)⟩
+  have argumentInProof_276 : B ≤ ((1 : ℕ) : ℝ) * max 1 J := by rw [Nat.cast_one, one_mul]; exact hJImpl.trans (le_max_right _ _)
+  exact ⟨sizeMaxLeN ((F.logLeB hB).trans argumentInProof_276), sizeMaxLeN (F.logBound_14.trans argumentInProof_276)⟩
 
 theorem PairHeightOneSpectrumRangeLaData.OriginValueCondition.cardLePow (hG : ValuationCondition G) (hs : s.SizePolyCentreClassesData b) (hd : d ≤ b) {V : LamLogCardBoundAdmissibleData hT s d Ω}
     (hV : V.SizePolyCentreClassesData b) {c : PivotSecondPowerLcInvData s ψ φ} (hc : c.SizePolyCentreClassesData b) {o : Ω} {U q : ℕ} {t : BaseClassesPairLcInvData s ψ φ (V.X o).F}

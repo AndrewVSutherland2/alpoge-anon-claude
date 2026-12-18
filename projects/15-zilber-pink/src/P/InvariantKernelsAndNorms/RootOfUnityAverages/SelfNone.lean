@@ -70,7 +70,7 @@ theorem matrixSubringSizeBoundAt (fractionRingAlgebraMap : PureShimuraBounds.Siz
   choose c toAffinePoint c0 mk using fun m => (R.matrixSubring_22 fractionRingAlgebraMap l2Impl m).ex
   obtain ⟨k, hk, bkImpl⟩ : ∃ k : ℕ → ℕ, (∀ m, (c m)⁻¹ < (2 : ℝ) ^ k m) ∧ ∀ m, PureShimuraBounds.SizeBounds.SizeBoundAt (PureShimuraBounds.SizeBounds.subringInProof_5 m) (PureShimuraBounds.SizeBounds.subringInProof_5 (k m)) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 4) :=
     ⟨fun m => ⌈(c m)⁻¹⌉₊, fun m => (Nat.le_ceil _).trans_lt (by exact_mod_cast Nat.lt_two_pow_self), fun m => inferInstance⟩
-  choose c₀ hRelativeInequalityAtIdentity hw using fun m => (addBound_633 w (Fin m)).ex
+  choose c₀ argumentInProof_314 hw using fun m => (addBound_633 w (Fin m)).ex
   have smImpl : ∀ (f : ℕ → ℕ), ∀ m ≤ n, f m ≤ ∑ i ∈ Finset.range (n + 1), f i := fun f m l =>
     Finset.single_le_sum (fun _ _ => Nat.zero_le _) (Finset.mem_range.2 (Nat.lt_succ_of_le l))
   refine ⟨∑ m ∈ Finset.range (n + 1), c₀ m, fun C _ => ?_⟩

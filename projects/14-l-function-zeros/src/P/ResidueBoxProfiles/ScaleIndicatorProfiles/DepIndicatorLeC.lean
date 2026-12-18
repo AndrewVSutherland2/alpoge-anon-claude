@@ -121,13 +121,13 @@ theorem depIndicatorLeSqrt (L : PolynomialAPosMeasurableCondition p n) {B : Set 
   by_cases hU : μ ∈ depInProof_20 L.a B e ∧ j < L.polynomialInProof_4
   · obtain ⟨hUnitsIdentity_2, hj⟩ := hU
     have hPolynomialIdentity_2 : μ ∈ B := hUnitsIdentity_2.1.1
-    have hArtinLSeriesIdentity_5 : μ ∉ tailSet L.a := hUnitsIdentity_2.1.2
+    have argumentInProof_268 : μ ∉ tailSet L.a := hUnitsIdentity_2.1.2
     have hUe : |(L.a : ℝ) - e * μ| < μ / 3 := hUnitsIdentity_2.2
     have hABound_4 : μ < 0.76 * L.a := by
-      have : ¬ (0.76 * (L.a : ℝ) ≤ μ) := hArtinLSeriesIdentity_5
+      have : ¬ (0.76 * (L.a : ℝ) ≤ μ) := argumentInProof_268
       linarith
     have hb : (L.b j μ : ℝ) = 1 := by
-      rw [hB.2 j μ hArtinLSeriesIdentity_5, if_pos ⟨hj, hPolynomialIdentity_2⟩]
+      rw [hB.2 j μ argumentInProof_268, if_pos ⟨hj, hPolynomialIdentity_2⟩]
       rfl
     set A : ℝ := 3 * L.a * ((L.c j μ : ℝ) + r / 2) with coeNonneg_2
     set g : ℝ := continuousLinearMapProj_3 L.a e μ with coeNonneg_4

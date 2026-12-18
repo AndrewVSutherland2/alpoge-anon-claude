@@ -72,7 +72,7 @@ theorem integrableOnGtIoiRexp
     obtain ⟨hi1, hi2Impl, hDivXIdentity⟩ := hSecondIdentity s hs
     rw [hfunImpl]
     exact (hi1.sub hi2Impl).add hDivXIdentity
-  have hRiemannZeta : ∀ s : ℂ, 0 < s.re → s.re < 1 →
+  have argumentInProof_343 : ∀ s : ℂ, 0 < s.re → s.re < 1 →
       ∫ t in Ioi (0 : ℝ), (f t : ℂ) * Complex.exp (-s * t) = F s := by
     intro s hs hs1
     obtain ⟨hi1, hi2Impl, hDivXIdentity⟩ := hSecondIdentity s hs
@@ -121,7 +121,7 @@ theorem integrableOnGtIoiRexp
     linarith
   have hAnalyticAtEqAnalyticAtConst := integrableOnGtRexp_3 (f := f) (F := F) (σ₁ := 0) (σ₂ := 1)
     zero_lt_one hpos hCircleIntegrableIdentity hAnalyticOnNhdIdentity
-    (fun σ hσ hσ1 => (hRiemannZeta σ (by simpa using hσ) (by simpa using hσ1)).symm)
+    (fun σ hσ hσ1 => (argumentInProof_343 σ (by simpa using hσ) (by simpa using hσ1)).symm)
   exact ⟨c, C', hAnalyticAtEqAnalyticAtConst⟩
 
 theorem integrableOnStrictBound_3 {δ : ℝ} (hδ : 0 < δ) (hLe_2 : δ ≤ 1 / 2)

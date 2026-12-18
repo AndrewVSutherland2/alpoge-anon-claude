@@ -105,7 +105,7 @@ theorem submoduleMatrixLePow_3 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResol
       (fun z => hF z.1) hU'
     have hT : ∀ z, lamInProof E.w E.sc E.matrixInProof_11 E.B m (a' z) :=
       fun z => ⟨(hF z).1, (hF z).2.1, E.g, E.logBound, E.hMulLeB, (hF z).2.2.2.1⟩
-    have hSubgroupAbcAndLogarithmic : IsFixedByStabilizer (fun ω => (T' ω, V ω))
+    have argumentInProof_367 : IsFixedByStabilizer (fun ω => (T' ω, V ω))
         (E.spanUniv (fun z : {z // z ≠ x} => a' z.1) (fun z => q' z.1) (fun z => X' z.1)) :=
       (ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.submoduleMatrixGtSpan hJs _
         (fun z => E.ℛ.topInProof_2 (X' z.1) (hT z.1) (hF z.1).2.2.2.2 (hXs z))
@@ -120,7 +120,7 @@ theorem submoduleMatrixLePow_3 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResol
       have h0 : ∀ u : Empty → E.w.W.M.F, boxSum Finset.univ u = 0 := fun u => by simp [boxSum]
       simp only [one_smul, h0, RadialMetricAction.boxEqTop] at ht
       exact ht
-    have hs := hST E hCoeffMemExpBound m (q' x) (a' x) (X' x) (fun ω => (T' ω, V ω)) _ z (hF x) hP hSubgroupAbcAndLogarithmic hSubmoduleMatrixDistinct htS hz
+    have hs := hST E hCoeffMemExpBound m (q' x) (a' x) (X' x) (fun ω => (T' ω, V ω)) _ z (hF x) hP argumentInProof_367 hSubmoduleMatrixDistinct htS hz
     rw [hrem]
     have h1 : ((Fintype.card {z // z ≠ x} : ℝ) + 1) * (E.Z ^ (k + κ))⁻¹ ≤
         (Fintype.card ν' : ℝ) * (E.Z ^ (k + κ))⁻¹ :=

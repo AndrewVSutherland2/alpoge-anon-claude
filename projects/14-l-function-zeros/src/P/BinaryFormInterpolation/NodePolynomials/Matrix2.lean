@@ -167,7 +167,7 @@ theorem submoduleSystemMembership_5 (T : ClosedSubmoduleSystem) (J : Fin k → T
     (fun _ ha _ hb => (T.C _).supClosed ha hb) fun j _ => T.map_mem_C _ _ (hJImpl j)
 
 theorem relBound_67 (T : ClosedSubmoduleSystem) (J : Fin k → T.Sub ι) (hJImpl : ∀ v, J v ∈ T.C ι)
-    {B : T.Sub (ι × Fin k)} (hB : B ∈ T.C (ι × Fin k)) (hBLeSubmoduleSystem : B ≤ SubmoduleSystem.Sub.pi J) (W : Fin k → T.Sub ι)
+    {B : T.Sub (ι × Fin k)} (hB : B ∈ T.C (ι × Fin k)) (argumentInProof_276 : B ≤ SubmoduleSystem.Sub.pi J) (W : Fin k → T.Sub ι)
     (hW : ∀ m, W m ≤ (B ⊓ SubmoduleSystem.Sub.comap (low ι m) ⊥).map (matrixInProof_358 ι m)) :
     T.rel (SubmoduleSystem.Sub.pi J) B ≤ ∑ m, T.rel (J m) (W m) := by
   obtain ⟨g, hg⟩ : ∃ g : ℕ → ℝ≥0∞, ∀ i (h : i < k), g i = T.rel (J ⟨i, h⟩) (W ⟨i, h⟩) :=
@@ -191,7 +191,7 @@ theorem relBound_67 (T : ClosedSubmoduleSystem) (J : Fin k → T.Sub ι) (hJImpl
       have hB' : B ⊓ SubmoduleSystem.Sub.comap (matrixInProof_853 ι k m) ⊥ ∈ T.C (ι × Fin k) :=
         T.inf_comap_mem_C _ _ hB _ (T.bot_mem' _)
       have hle : B ⊓ SubmoduleSystem.Sub.comap (matrixInProof_853 ι k m) ⊥ ≤ SubmoduleSystem.Sub.pi J ⊓ SubmoduleSystem.Sub.comap (matrixInProof_853 ι k m) ⊥ :=
-        inf_le_inf_right _ hBLeSubmoduleSystem
+        inf_le_inf_right _ argumentInProof_276
       have split := relIdentity_8 T hA hB' hle (matrixInProof_358 ι m)
       rw [inf_assoc, inf_assoc, submoduleSystemIdentity_56] at split
       have maximalIdealValuation_2 := hW m

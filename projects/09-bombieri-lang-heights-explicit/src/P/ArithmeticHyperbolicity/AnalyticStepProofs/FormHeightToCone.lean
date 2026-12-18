@@ -238,7 +238,7 @@ private lemma subApply {N : ℕ} {f h : Space N → ℝ} (hf : ContDiffOnConditi
 
 theorem formHeightToCone : PtsConditionCondition_3 := by
   intro formHeightInProof_13 fderivInProof_19 hclosedInProof_3 formHeightImpl formHeightInProof_14 dualInProof_77 N n C δ φ ψ η hn hη hφ hψ hPolynomialDistinct_3
-  obtain ⟨hValuationLeOneIffIdentity_4, hAbcAndLogarithmicRadicalBound⟩ := hφ
+  obtain ⟨hValuationLeOneIffIdentity_4, argumentInProof_210⟩ := hφ
   have hToConeIdentity := hclosedInProof_3 N n C.toCone
   have hne0 : ∀ y ∈ C.pts, y ≠ 0 := fun y hy => hy.1
   have hopen : IsOpen ({0}ᶜ : Set (Space N)) := isOpen_compl_singleton
@@ -249,7 +249,7 @@ theorem formHeightToCone : PtsConditionCondition_3 := by
   have hIsCompactIdentity : IsCompact S := hToConeIdentity.1
   have hPtsIdentity_4 : S ⊆ C.pts := fun y hy => hy.1
   have hS0 : S ⊆ {0}ᶜ := fun y hy => hne0 y hy.1
-  obtain ⟨ε₁, hε₁, hLinearIndependentSmulIdentity⟩ := (formHeightInProof_14 N n C δ hn).2.2.2 φ hValuationLeOneIffIdentity_4 S hPtsIdentity_4 hIsCompactIdentity (fun y hy => hAbcAndLogarithmicRadicalBound y hy.1)
+  obtain ⟨ε₁, hε₁, hLinearIndependentSmulIdentity⟩ := (formHeightInProof_14 N n C δ hn).2.2.2 φ hValuationLeOneIffIdentity_4 S hPtsIdentity_4 hIsCompactIdentity (fun y hy => argumentInProof_210 y hy.1)
   have hSelfOfNhdsSetIdentity := hLinearIndependentSmulIdentity.self_of_nhdsSet
   have hdc : ContinuousOn (fun y => ψ y - φ y) S :=
     (hψ.1.continuousOn.mono hS0).sub (hValuationLeOneIffIdentity_4.1.continuousOn.mono hS0)

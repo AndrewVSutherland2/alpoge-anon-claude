@@ -186,7 +186,7 @@ theorem oneBound_137 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
     rw [Fintype.card_prod, Fintype.card_fin]
     push_cast
     ring
-  have hArtinLSeriesIdentity_19 : ∀ p : Fin N × (Λ × Fin (m + 1)), (dyadicModulus m e p.2 : ℝ) * sc.T ^ 4 ≤ ((fun _ => qs) p : ℕ) :=
+  have argumentInProof_258 : ∀ p : Fin N × (Λ × Fin (m + 1)), (dyadicModulus m e p.2 : ℝ) * sc.T ^ 4 ≤ ((fun _ => qs) p : ℕ) :=
     fun p => by
       simp only [dyadicModulus]
       push_cast
@@ -200,7 +200,7 @@ theorem oneBound_137 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
     Fintype.card_pos_iff.mpr ⟨(⟨0, hN1⟩, Classical.arbitrary Λ, 0)⟩
   obtain ⟨s2, -, hMulSmulIdentity⟩ := hc₂ (q' := fun p : Fin N × (Λ × Fin (m + 1)) => dyadicModulus m e p.2) hByIdentity memAppendLeft hSup
     (fun p => epInProof_3 p.2) (fun _ => hzcImpl) (fun _ => hqz) hz1Impl (by rw [hcard2]; exact hcTImpl) hAddLeFoldl hR1
-    (by rw [hcard2]; exact hcSImpl) hDS (fun _ => hLogIdentity_130) hLogBound_83 hLogBound_56 hUT hArtinLSeriesIdentity_19 hLogIdentity_315 hpos s1
+    (by rw [hcard2]; exact hcSImpl) hDS (fun _ => hLogIdentity_130) hLogBound_83 hLogBound_56 hUT argumentInProof_258 hLogIdentity_315 hpos s1
   obtain ⟨s3Impl, hEquivProdAssoc⟩ := ofApplyGt (Equiv.prodAssoc (Fin N) Λ (Fin (m + 1))) s2
   have hcard3 : (Fintype.card ((Fin N × Λ) × Fin (m + 1)) : ℝ) = (N * Fintype.card (Λ × Fin (m + 1)) : ℝ) := by
     simp only [Fintype.card_prod, Fintype.card_fin]

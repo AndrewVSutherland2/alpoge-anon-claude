@@ -128,9 +128,9 @@ theorem existsLogSqrt (C : ℝ) (mvPolynomialBound cN : ℕ) : ∃ c₀ : ℕ, �
   have h32 : (t : ℝ) ^ ((3 : ℝ) / 2) = s ^ 3 := by
     rw [hs_defImpl, Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul (NNReal.coe_nonneg t)]
     norm_num
-  set err := errorTerm mvPolynomialBound Θ M mvPolynomialIff h ϖ t T with errArtinLSeries
+  set err := errorTerm mvPolynomialBound Θ M mvPolynomialIff h ϖ t T with argumentInProof_205
   have hErrBound : err = Θ ^ mvPolynomialBound * M * (mvPolynomialIff * h * t * ϖ + h ^ 2 + M * mvPolynomialIff ^ 2 * s ^ 3 + mvPolynomialIff ^ 2 * t ^ 2 / T) := by
-    rw [errArtinLSeries, errorTerm, h32]
+    rw [argumentInProof_205, errorTerm, h32]
   have hUnfoldIdentity_2 : 0 ≤ err := by
     rw [hErrBound]
     apply mul_nonneg (mul_nonneg (pow_nonneg hFrameIdentity_4.le _) (Nat.cast_nonneg _))

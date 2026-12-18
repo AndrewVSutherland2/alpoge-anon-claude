@@ -43,12 +43,12 @@ theorem inertiaEqBot {K L : Type} [Field K] [NumberField K] [Field L]
 
 theorem isArithFrobAtValuationBound {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
     [Algebra K L] [IsGalois K L] (hab : ∀ a b : Gal(L/K), a * b = b * a) {p : Ideal (𝓞 K)}
-    (hp : p.IsMaximal) (isDedekindDomainHeightOneSpectrum_8 : ¬ IdealIsMaximalCondition K L p) (Q : Ideal (𝓞 L)) [Q.IsMaximal]
+    (hp : p.IsMaximal) (argumentInProof_385 : ¬ IdealIsMaximalCondition K L p) (Q : Ideal (𝓞 L)) [Q.IsMaximal]
     (hQ : Q.under (𝓞 K) = p) : IsArithFrobAt (𝓞 K) (valuationBound_3 K L p) Q := by
   have hQp : Q.IsPrime := Ideal.IsMaximal.isPrime inferInstance
   have : Finite ((𝓞 L) ⧸ Q) := inferInstance
   obtain ⟨σ, hσ⟩ := IsArithFrobAt.exists_of_isInvariant (𝓞 K) Gal(L/K) Q
-  have hinImpl := inertiaEqBot isDedekindDomainHeightOneSpectrum_8 Q hQ
+  have hinImpl := inertiaEqBot argumentInProof_385 Q hQ
   subst hQ
   rw [valuationBoundIdentity_9 hab Q hinImpl σ hσ]
   exact hσ

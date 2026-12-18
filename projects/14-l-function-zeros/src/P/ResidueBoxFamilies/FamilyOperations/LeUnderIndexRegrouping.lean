@@ -33,7 +33,7 @@ private theorem spanIdentity_69 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ 
   rw [Finset.sum_congr rfl fun j _ => hK.matrixBound_2 hz fun β _ => hu _]
   simp only [Fintype.sum_prod_type, Fintype.sum_unique] <;> rfl
 
-theorem artinLSeriesComap {w : ZeroFreeHalfPlane.PairMemDomUpperData} {m κ q' N₁ : ℕ} [NeZero q'] [NeZero N₁]
+theorem le_pi_of_le_comap {w : ZeroFreeHalfPlane.PairMemDomUpperData} {m κ q' N₁ : ℕ} [NeZero q'] [NeZero N₁]
     (ξ : FamImpl w (Unit × Fin (m + 1) → ZMod q')) (ζ : Unit × Fin (m + 1) → FamImpl w (ZMod N₁)) (c s : ℝ≥0) {δ : ℝ}
     (h : Le (zMod_2 (Q := fun _ : ArtinLSeries.CoefficientNets.CoeffIndex Unit κ m => q') (q := fun _ : ArtinLSeries.CoefficientNets.CoeffIndex Unit κ m => N₁))
       (FamilyOperations.comap (ShiftedCoefficientFamilies.boxInProof_5 fun _ : (Unit × Fin κ) × Fin (m + 1) => q')

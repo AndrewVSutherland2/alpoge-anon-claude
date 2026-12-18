@@ -45,11 +45,11 @@ private theorem cardIdentity_199 (hGT : FiniteDimensionalIsGaloisCondition) (hSR
     [FiniteDimensional F E] [IsGalois F E] [IrreducibleSubmoduleCondition k F] [IrreducibleSubmoduleCondition k E] (Q : PlaceImpl k E) :
     Nat.card (MulAction.stabilizer (E ≃ₐ[F] E) Q) = Q.hasDerivAtEqEta F := by
   obtain ⟨S, hS, hsum⟩ := hSR k F E (Q.finitePlaceEqFinrank F)
-  have isDedekindDomainHeightOneSpectrum_8 : ∀ Q' ∈ S, Q'.hasDerivAtEqEta F = Q.hasDerivAtEqEta F := by
+  have argumentInProof_385 : ∀ Q' ∈ S, Q'.hasDerivAtEqEta F = Q.hasDerivAtEqEta F := by
     intro Q' hQ'
     obtain ⟨σ, rfl⟩ := hGT k F E Q Q' ((hS Q').2 hQ').symm
     exact unfoldPlaceEq_2 hTO σ Q
-  rw [Finset.sum_congr rfl isDedekindDomainHeightOneSpectrum_8, Finset.sum_const, smul_eq_mul] at hsum
+  rw [Finset.sum_congr rfl argumentInProof_385, Finset.sum_const, smul_eq_mul] at hsum
   have hColMembership : MulAction.orbit (E ≃ₐ[F] E) Q = (S : Set (PlaceImpl k E)) := by
     ext Q'
     simp only [MulAction.mem_orbit_iff, Finset.mem_coe, ← hS]

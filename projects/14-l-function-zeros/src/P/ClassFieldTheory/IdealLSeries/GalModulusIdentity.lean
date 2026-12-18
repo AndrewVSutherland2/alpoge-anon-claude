@@ -84,9 +84,9 @@ theorem galModulusIdentity (hr : NumberFieldIsGaloisCondition) (hhk : NumberFiel
     exact Nat.prime_of_mem_primeFactors hp
   have hT : ∀ p : Ideal (𝓞 K), p.IsMaximal → ArtinReciprocity.IdealIsMaximalCondition K K' p →
       ∃ ℓ ∈ T, (ℓ : 𝓞 K) ∈ p := by
-    intro p hp isDedekindDomainHeightOneSpectrum_8
+    intro p hp argumentInProof_385
     obtain ⟨ℓ, hℓ, hmem⟩ := pMembership_14 p hp
-    exact ⟨ℓ, Finset.mem_biUnion.mpr ⟨p, (hR p).2 ⟨hp, isDedekindDomainHeightOneSpectrum_8⟩, hℓ⟩, hmem⟩
+    exact ⟨ℓ, Finset.mem_biUnion.mpr ⟨p, (hR p).2 ⟨hp, argumentInProof_385⟩, hℓ⟩, hmem⟩
   obtain ⟨A', hHA_2, hMatrixNeHA_2, hAevalIdentityTotalDegree⟩ := mulEqExp c' T hPowEqPolynomial
   choose A gam_3 hA0Impl hMatrixNonneg using fun χ : Gal(K'/K) →* ℂˣ => mulEqExp (d χ) T hPowEqPolynomial
   obtain ⟨f', -, hLSeries⟩ := differentiableNeValuationIdentity hhk c'

@@ -27,11 +27,11 @@ theorem goodHG (gate : ArithmeticVariantsCondition_40) (existsLift : ArithmeticV
   obtain ⟨h₀, hc⟩ := blockSizeAddLeAdd constantZero blockSize constantZeroInProof blockSizeInProof
   have above : ∀ b, jump^[8] (baseBound constantZero blockSize) b ≤ G' b := fun b => (le b).trans (hG' b)
   generalize baseBound constantZero blockSize = G at h₀ hc above
-  have hLang : ∀ {k : ℕ} {P : (ℕ → ℕ) → Prop}, ValuationConditionCardCondition k P → k ≤ 8 → P G' := fun hP hk =>
+  have argumentInProof_290 : ∀ {k : ℕ} {P : (ℕ → ℕ) → Prop}, ValuationConditionCardCondition k P → k ≤ 8 → P G' := fun hP hk =>
     jumpInProof_38 h₀ hk (hP G h₀ hc) G' above
-  exact ⟨hLang existsLift (by norm_num), hLang all (by norm_num), hLang quot le_rfl, hLang field le_rfl, hLang gate (by norm_num),
-    hLang product le_rfl, hLang next le_rfl, hLang intermediateFieldAdjoin_5 le_rfl, hLang zero le_rfl, hLang formsImpl le_rfl, hLang maximalIdealEqLog le_rfl,
-    hLang mvPolynomialInProof_49 le_rfl, hLang root le_rfl, hLang lang le_rfl⟩
+  exact ⟨argumentInProof_290 existsLift (by norm_num), argumentInProof_290 all (by norm_num), argumentInProof_290 quot le_rfl, argumentInProof_290 field le_rfl, argumentInProof_290 gate (by norm_num),
+    argumentInProof_290 product le_rfl, argumentInProof_290 next le_rfl, argumentInProof_290 intermediateFieldAdjoin_5 le_rfl, argumentInProof_290 zero le_rfl, argumentInProof_290 formsImpl le_rfl, argumentInProof_290 maximalIdealEqLog le_rfl,
+    argumentInProof_290 mvPolynomialInProof_49 le_rfl, argumentInProof_290 root le_rfl, argumentInProof_290 lang le_rfl⟩
 
 theorem blocksQuot (mono : ArithmeticVariantsCondition_32) : ValuationLiftCondition := by
   intro blocks G G' hL quot maximalIdealEqLog mvPolynomialInProof_49 d

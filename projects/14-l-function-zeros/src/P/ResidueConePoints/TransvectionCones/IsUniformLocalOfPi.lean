@@ -254,19 +254,19 @@ theorem matrixBound_249 {sc : UltrafilterTendstoAtTopRepData} {q q' : σ → ℕ
     rintro P errInProof_14 ⟨absoluteValueInProof_13, logHeightInProof_8⟩ E squarefreeInProof_10 hOneLeMul_5
     haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
     have h7 : 7 ≤ (P : ℕ) := sc.ω.naturalInProof P errInProof_14
-    obtain ⟨Ê, hArtinLSeries, hArtinLSeries_2, hArtinLSeries_3⟩ := ArtinLSeries.MatrixDimDimData.OneDivLeOneDivOfLeUnivEqEmptyTheory.zModNeSubmodule g errInProof_14 hX ecInProof_2 hq
+    obtain ⟨Ê, argumentInProof_237, argumentInProof_238, argumentInProof_239⟩ := ArtinLSeries.MatrixDimDimData.OneDivLeOneDivOfLeUnivEqEmptyTheory.zModNeSubmodule g errInProof_14 hX ecInProof_2 hq
     obtain ⟨G, hG⟩ : ∃ G : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n),
         G = fun α ω => (g.map (Int.cast : ℤ → ZMod ((P : ℕ) ^ sc.n)) *ᵥ fun β => Ê β ω) α := ⟨_, rfl⟩
     have hIdealIdentityNotMem : IsUniformLocal fun ω α => G α ω := by
       rw [hG]
-      exact castZMod g (hgPImpl P errInProof_14) hArtinLSeries
+      exact castZMod g (hgPImpl P errInProof_14) argumentInProof_237
     have logSc : ∀ α, eventProbability (fun ω => G α ω ≠ submoduleInProof_2 _ (lieLeNorm (X' α)) ω) ≤ sc.τ := by
       rw [hG]
-      exact hArtinLSeries_3
+      exact argumentInProof_239
     have hSubmoduleIdentity_97 : ∀ α, eventProbability (fun ω => Ê α ω ≠ submoduleInProof_2 _ (lieLeNorm (X α)) ω) ≤ sc.τ := fun α =>
-      (hArtinLSeries_2 α).trans (by linarith)
+      (argumentInProof_238 α).trans (by linarith)
     have d1 := absoluteValueInProof_13 G hIdealIdentityNotMem logSc
-    have d2 := logHeightInProof_8 Ê hArtinLSeries hSubmoduleIdentity_97
+    have d2 := logHeightInProof_8 Ê argumentInProof_237 hSubmoduleIdentity_97
     have d3 := logHeightInProof_8 E squarefreeInProof_10 hOneLeMul_5
     have hrf : w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry V) = entropyFiltration (w.A.res P) V := resIdentity_4 P hV
     have hResIdentity_9 : radius (entropyFiltration (w.A.res P) V) = radius (entropyFiltration w.A.toGaussianGeometry V) := by
@@ -279,7 +279,7 @@ theorem matrixBound_249 {sc : UltrafilterTendstoAtTopRepData} {q q' : σ → ℕ
     have hcSImpl : (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n s (Ê α)) =
         (w.core P).evalEqZero_2 (lNeCard (w.sys P h7) sc.n (fun _ => s) fun ω β => Ê β ω) := by
       simp only [PairMemDomUpperData.localDigitFiltration, dif_pos h7, lNeCard, ZeroFreeHalfPlane.spanIdentity_10]
-    have hmono := zModLeMatrix_6 (w.sys P h7) (fun α => (J α).of_applyInProof) hs hle g (hgPImpl P errInProof_14) hArtinLSeries hV
+    have hmono := zModLeMatrix_6 (w.sys P h7) (fun α => (J α).of_applyInProof) hs hle g (hgPImpl P errInProof_14) argumentInProof_237 hV
     have hSubmoduleIdentity_8 : conePairing (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n (a α) (G α)) (entropyFiltration (w.A.res P) V) ≤
         conePairing (boxSum Finset.univ fun α => w.localDigitFiltration P sc.n s (Ê α)) (entropyFiltration (w.A.res P) V) := by
       rw [hCNotMemAdjoin, hcSImpl, ← (w.core P).rangeStepEq hV, ((w.core P).isometryDistEqEq_2 _ _).1, ((w.core P).isometryDistEqEq_2 _ _).1]

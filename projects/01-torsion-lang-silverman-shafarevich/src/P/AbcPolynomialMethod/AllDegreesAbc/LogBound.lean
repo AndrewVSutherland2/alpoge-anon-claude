@@ -86,7 +86,7 @@ theorem logBound_183 : NumberFieldPrimeCondition_22 := by
   have hscImpl : ((mvPolynomialSupport_2 k : ℕ) : ℝ) = 4 * k := by simp [mvPolynomialSupport_2]
   have hkH : ((traceEqMul k : ℕ) : ℝ) = 1000 * (k : ℝ) ^ 8 := by simp [traceEqMul]
   have hBoundedDegreeIdentity : (mvPolynomialSupport_2 k : ℝ) * J = 4 * k * J := by rw [hscImpl]
-  have hLogLeAbcStatement : J ≤ (mvPolynomialSupport_2 k : ℝ) * J := by rw [hBoundedDegreeIdentity]; nlinarith
+  have argumentInProof_292 : J ≤ (mvPolynomialSupport_2 k : ℝ) * J := by rw [hBoundedDegreeIdentity]; nlinarith
   have hMulLeMulLeftIdentity : 4 * a ^ 2 ≤ (mvPolynomialSupport_2 k : ℝ) * J := by rw [hBoundedDegreeIdentity]; nlinarith
   have hq1Impl : 0 < Real.log q := Real.log_pos (by exact_mod_cast hq.one_lt)
   have hmainImpl := logLeX_2 a ((mvPolynomialSupport_2 k : ℝ) * J) q (by nlinarith) hMulLeMulLeftIdentity hq realInProof_60
@@ -127,6 +127,6 @@ theorem logBound_183 : NumberFieldPrimeCondition_22 := by
           mul_le_mul matrixInProof_965 hprodImpl hS (by positivity)
       _ ≤ sizeMvPolynomial ((10 ^ 4 * k ^ 8 * (Q' + 1)) ^ 2) F := hc
       _ ≤ J := hJImpl
-      _ ≤ (mvPolynomialSupport_2 k : ℝ) * J := hLogLeAbcStatement
+      _ ≤ (mvPolynomialSupport_2 k : ℝ) * J := argumentInProof_292
 
 end Arithmetic.AllDegreesForm.WeightedHomogenization

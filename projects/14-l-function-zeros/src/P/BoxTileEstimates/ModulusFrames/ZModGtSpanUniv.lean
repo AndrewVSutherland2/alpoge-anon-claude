@@ -129,10 +129,10 @@ theorem zModGtSpanUniv_2 (hH : NeZeroMeasurableConditionCondition) : ∀ c₁ : 
     (fun α _ => (K α).approx _ (hHyx_2 α)) (fun _ _ => le_rfl) (one_le_pow₀ hS1) (by positivity) hLeTransIdentity_2
     (hPowEqBy_533.trans (by norm_num)) one_pos rfl hMaxIdentity_30
   simp only [one_smul] at hA
-  have hArtinLSeriesIdentity_3 : w.spanUniv_2 J X = boxSum Finset.univ fun α => (J α).Y (X α) := rfl
+  have argumentInProof_266 : w.spanUniv_2 J X = boxSum Finset.univ fun α => (J α).Y (X α) := rfl
   have hdist : dist (boxSum Finset.univ fun α => (K α).Y (X α)) (w.spanUniv_2 J X) ≤
       (Fintype.card σ : ℝ) * (6 * (S ^ (c₁ + 2))⁻¹) := by
-    rw [hArtinLSeriesIdentity_3, dist_comm]
+    rw [argumentInProof_266, dist_comm]
     refine (LeDivSelfDistTriangleRightTheory.distBound_60 _ _ _).trans ?_
     refine (Finset.sum_le_sum fun α _ => hd α).trans ?_
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]

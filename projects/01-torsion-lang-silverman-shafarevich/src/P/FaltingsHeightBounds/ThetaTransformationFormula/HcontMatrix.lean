@@ -93,13 +93,13 @@ theorem hcontMatrix : AttainsMaxOfInvariantDecay := by
   have htrans : ∀ j τ, SiegelImpl τ →
       ∃ k τ', SiegelImpl τ' ∧ MinCondition c τ' ∧ s j τ = s k τ' := by
     intro j τ hτ
-    obtain ⟨γ, hγ, hSiegelIdentity⟩ := hred τ hτ
+    obtain ⟨γ, hγ, argumentInProof_353⟩ := hred τ hτ
     obtain ⟨-, hsigImpl, hmul⟩ := castToBlocks_2 g γ hγ τ hτ
     let hZeroGe_2 : symplecticGroup (Fin g) ℤ := ⟨γ, hγ⟩
     have hinv : ((hZeroGe_2⁻¹ : symplecticGroup (Fin g) ℤ) : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ)
         ∈ symplecticGroup (Fin g) ℤ := (hZeroGe_2⁻¹).2
     obtain ⟨k, hk⟩ := permInProof_11 _ hinv j
-    refine ⟨k, _, hsigImpl, hSiegelIdentity, ?_⟩
+    refine ⟨k, _, hsigImpl, argumentInProof_353, ?_⟩
     have h1 : matrixInProof_70 ((hZeroGe_2⁻¹ : symplecticGroup (Fin g) ℤ) :
         Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ) (matrixInProof_70 γ τ) = τ := by
       rw [← hmul _ hinv]
@@ -111,8 +111,8 @@ theorem hcontMatrix : AttainsMaxOfInvariantDecay := by
     rw [h1] at h3
     exact h3
   obtain ⟨τr, hAevalEqAlgebraMap_5⟩ : ∃ τ, SiegelImpl τ ∧ MinCondition c τ := by
-    obtain ⟨γ, hγ, hSiegelIdentity⟩ := hred _ siegelMatrix_2
-    exact ⟨_, (castToBlocks_2 g γ hγ _ siegelMatrix_2).2.1, hSiegelIdentity⟩
+    obtain ⟨γ, hγ, argumentInProof_353⟩ := hred _ siegelMatrix_2
+    exact ⟨_, (castToBlocks_2 g γ hγ _ siegelMatrix_2).2.1, argumentInProof_353⟩
   suffices H : ∃ i τ₀, SiegelImpl τ₀ ∧ MinCondition c τ₀ ∧
       ∀ j τ, SiegelImpl τ → MinCondition c τ → s j τ ≤ s i τ₀ by
     obtain ⟨i, τ₀, h0, hSpaceEqMemBallSelf, hmax⟩ := H

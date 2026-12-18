@@ -10,7 +10,7 @@ development is a code such as `w911996` or `P.M00010`; those archives are kept u
 7 December 2026 and published as Lean files at <https://alpo.ge/statements_only.tar.gz>; a copy is in
 [`statements/`](statements/). This repository is a readable edition of the proofs:
 
-* every coded identifier and module name is replaced by a readable one ([`names/`](names/)). For 4,901
+* every coded identifier and module name is replaced by a readable one ([`names/`](names/)). For 4,902
   declarations, namespaces and fields a name was chosen individually ([`names/renames.tsv`](names/renames.tsv)):
   504 are the names the published statements give to the same definitions, and the others were chosen by reading
   the declaration and what it is used for, each with a written description. All other names are machine-made: a
@@ -308,7 +308,7 @@ of the 59 target theorems and all 50 replays pass, and so do all 480 checks of t
 > 17 December and have not been extracted again for the names and file names changed on 18 December. A copy run
 > from these files shows the names of 17 December, cannot load the Lean text of 385 files renamed since then, and
 > in the other files changed since then places its links by the earlier text
-> ([`tools/explorer/check_sources.py`](tools/explorer/check_sources.py) counts the 385 files, and 1,446 further
+> ([`tools/explorer/check_sources.py`](tools/explorer/check_sources.py) counts the 385 files, and 1,572 further
 > files in which a link no longer lies within its line). The data will be extracted again from the builds of the
 > repeated verification.
 
@@ -429,17 +429,28 @@ its declarations.
      renamed, 55 kept.
    * **Files that no proof file imports.** Lean's records of the builds do not reach the 137 library files that
      no proof file imports ([`VERIFICATION.md`](VERIFICATION.md#files-that-no-proof-file-imports)), so their
-     528 declarations had been in no list. Twelve of them have a name of the kind above. They were read, and
-     four were renamed, among them `abcAndLogarithmicRadicalBoundIff_2`, now `exists_monoidHom_ker_le_pUnits`.
+     528 declarations had been in no list. Twelve of them, and two namespaces, have a name of the kind above.
+     They were read, and five were renamed, among them `abcAndLogarithmicRadicalBoundIff_2`, now
+     `exists_monoidHom_ker_le_pUnits`.
 
-   In all 4,591 items have been read: 2,709 are renamed and 1,882 keep their name. Both are in
+   After these passes the finished tree was searched once more for every name that mentions a published result
+   or one of the 480 words and that no reader had judged. For declarations and namespaces it found three: names
+   that a program had made by following a renamed declaration (below) and that still mentioned such a word
+   afterwards. They were read by two readers; one was renamed and two kept. For file names it found the 79 above,
+   and for local names the words described below.
+
+   In all 4,594 items have been read: 2,710 are renamed and 1,884 keep their name. Both are in
    [`names/renames.tsv`](names/renames.tsv) with their descriptions. With them:
 
-   * 608 machine-made words that were built on a replaced word follow the new name of the declaration they refer
+   * 605 machine-made words that were built on a replaced word follow the new name of the declaration they refer
      to, where every declaration they depend on that carried the word received the same new name;
-   * a word that names a local variable or a hypothesis in a proof says nothing about it: in about 18,300 places
+   * a word that names a local variable or a hypothesis in a proof says nothing about it: in about 21,000 places
      such uses now have a neutral machine-style word (`argumentInProof_130`), five section labels became
-     `Auxiliary`, and one local notation was renamed;
+     `Auxiliary`, and one local notation was renamed. This holds for the reviewed words wherever they name a
+     local, and for 194 words that the dictionary had written for local names only and that mention a published
+     result or one of the 480 words (`hSiegelEqBy` on a hypothesis about a fixing subgroup, `hLogLeAbcStatement`
+     on an identity between degrees); 17 numbered variants of `hNeInProof`, a word that says nothing of the
+     kind, were left;
    * project 12 has 17 words of its own ([`names/scoped.tsv`](names/scoped.tsv)). They also sat on 17 declarations
      that project 12 shares with other projects and on local names; those are now spelled as in the other
      projects. One namespace was `FourTermSeventhPowers` in project 12 and `ChildParentTheory` in project 04; it
@@ -453,7 +464,7 @@ its declarations.
    The names were applied as in step 4, per occurrence and from the tree before the final names
    ([`tools/inherited-words/`](tools/inherited-words/README.md)), and
    [`tools/check_final.py`](tools/check_final.py) again reproduces all 100,481 files from the release and the
-   tables: 139,395 lines in 30,836 files differ from the edition of 16 December, in names only
+   tables: 141,561 lines in 31,230 files differ from the edition of 16 December, in names only
    ([`tools/inherited-words/shape.py`](tools/inherited-words/shape.py)): in every changed line the text around the
    identifiers and module names is the same byte for byte, comments, strings and numbers included, except in the
    four lines that declare the one renamed local notation, whose name is the string of its declaration. **Draft of 18 December: the verification has not yet been repeated on these files. The results

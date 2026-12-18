@@ -69,7 +69,7 @@ theorem castRingHomIdentity_11 (z : MatrixSubringCondition) (ν : ℕ) : PureShi
     (∀ e i j, |L e i j| ≤ B) → ∃ (d : ℕ) (W : Matrix (Fin d) a ℤ), d ≤ ν ∧ (∀ i j, |W i j| ≤ (B + 2) ^ c) ∧ (∀ e, W * L e = 0) ∧
       Injective (W.map (Int.castRingHom ℂ)).vecMul ∧ ∀ w : a → ℂ, (∀ e, w ᵥ* (L e).map (Int.castRingHom ℂ) = 0) →
         ∃ t, w = t ᵥ* W.map (Int.castRingHom ℂ) := by
-  choose c hRelativeInequalityAtIdentity z using fun m => (z m).ex
+  choose c argumentInProof_314 z using fun m => (z m).ex
   obtain ⟨c', hc⟩ := PureShimuraBounds.SizeBounds.isBoundedAtImInftyGtModularForm c ν
   refine ⟨c', fun a ι _ L B l h => ?_⟩
   let q := Fintype.equivFin a

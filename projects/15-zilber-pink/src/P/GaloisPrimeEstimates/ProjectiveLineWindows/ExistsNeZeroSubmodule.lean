@@ -280,7 +280,7 @@ theorem PairMemDomUpperData.existsNeZeroSubmodule (L : Type) [Field L] [NumberFi
     have h := IsRat.isRatInProof hw₀ l⁻¹.toNNReal
     exact ⟨h.fin, h.mean, h.range, h.ht.trans (toNNRealLePow_6 hL2 hl2Impl hLogLeL_2 hMapInjectiveDistinct hR'
       (by linarith [w.cardPos, w.cardLeAlgebraMap]) hAlgebraMapLeT)⟩
-  have nonnegativeInProof_9 := ZeroFreeHalfPlane.ToNNRealInvRingEquivCongrTheory.toNNRealLePow_4 (l := l) hSBound_3 hLipschitzOnWithIdentity (by linarith) hR'
+  have argumentInProof_388 := ZeroFreeHalfPlane.ToNNRealInvRingEquivCongrTheory.toNNRealLePow_4 (l := l) hSBound_3 hLipschitzOnWithIdentity (by linarith) hR'
   have hToNNReal_7 : ∀ τ, rankLeMinpoly S ≤ τ → ∀ P ∈ ω.S,
       w.SubmoduleCondition_2 P 1 τ (Sum.elim (fun (_ : Unit) => E₆ P) (fun (_ : Unit) o => E₆ P o - 4 * E' P o))
         (Sum.elim (fun (_ : Unit) => w.submoduleInProof_5 β (w.submoduleSubfieldZMod β X fun o => 6 * w.submoduleInProof_5 β Y o))
@@ -351,7 +351,7 @@ theorem PairMemDomUpperData.existsNeZeroSubmodule (L : Type) [Field L] [NumberFi
       (fun v => hfd v P hP _ (PrimesRightInvTheory.submoduleConditionGtZMod hXY (hω hP) (hE P hP).1 (hE P hP).2.2 (toNNRealSubmodule v) (hn3 v)))
       (hQ (hω hP))
     linarith
-  have hfin := w.oneDivLeOneDivOfLeSqrtLog hreg ht hyw nonnegativeInProof_9
+  have hfin := w.oneDivLeOneDivOfLeSqrtLog hreg ht hyw argumentInProof_388
     (fun P => Sum.elim (fun (_ : Unit) => E₆ P) (fun (_ : Unit) o => E₆ P o - 4 * E' P o))
     (fun P hP => hToNNReal_7 _ hLe_55 P hP) (g := fun P => ∑ v, stepSub v P)
     (fun P => Finset.sum_nonneg fun v _ => rEqZero v P) he hgeImpl aevalInProof_80

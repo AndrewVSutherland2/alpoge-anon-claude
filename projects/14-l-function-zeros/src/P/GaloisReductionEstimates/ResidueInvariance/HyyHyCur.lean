@@ -129,7 +129,7 @@ theorem expBound_42 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierI
     have h0 : NumberField.house ((0 : 𝓞 L) : L) = 0 := by simp [NumberField.house]
     rw [Q.D.hValueEqZero, h0, add_zero, Real.log_one]; positivity
   obtain ⟨V₀, locInl, hpr, hx⟩ := Q.toExtInProof_3 Q.D.c₀
-  have hDivisorsImageEqArtinLSeries : L2Filtration.IsOpposite (S.repEqZero Q.D.divisorsImage.X) (S.polynomialIdentity Q.toExtInProof) := ArtinLSeries.LamDenseIsDenseLamData.polynomialIdentity_12 S Q.quantitativeDivisorsImage Q.quantitativeInProof_18 Q.divisorsImage_3
+  have argumentInProof_284 : L2Filtration.IsOpposite (S.repEqZero Q.D.divisorsImage.X) (S.polynomialIdentity Q.toExtInProof) := ArtinLSeries.LamDenseIsDenseLamData.polynomialIdentity_12 S Q.quantitativeDivisorsImage Q.quantitativeInProof_18 Q.divisorsImage_3
   have hkx := ArtinLSeries.LamDenseIsDenseLamData.resEqMatrix S Q.quantitativeDivisorsImage Q.quantitativeInProof_18 Q.divisorsImage_3 Q.divisorsImage_4
   have hku := ArtinLSeries.LamDenseIsDenseLamData.resEqMatrix S Q.quantitativeDivisorsImage Q.quantitativeInProof_18 Q.divisorsImage_3 Q.divisorsImage_5
   have h1 : (s : ℝ) * (Q.D.rangeIoiDivisorsImage + Q.realInProof_3) / θ - polynomialIdentity_55 Q ≤
@@ -231,14 +231,14 @@ theorem expBound_42 (Q : NeZeroAlgebraicNumbersToExtData w sc g c σ₀ carrierI
     exact Q.E.distLeHyyHy (fun q hq => Q.E.resLeHyyHy Q.v₁ V₁ hV₁ hOnePoint_10 (Q.us Q.v₁) hx₁ Q.realInProof_3
       Q.hRealNonneg Q.hMatrixLeAdd q hq) Q.u' Q.toExtInProof_5
   have hβ' : -((s : ℝ) * (Q.E.divisorsImageInr + Q.realInProof_3)) ≤ conePairing (S.polynomialIdentity Q.u') (s • S.polynomialIdentity Q.toExtInProof) := by
-    have hsum := (hDivisorsImageEqArtinLSeries.sEqStep (S.polynomialIdentity Q.u')).1 hku.1
+    have hsum := (argumentInProof_284.sEqStep (S.polynomialIdentity Q.u')).1 hku.1
     have hip : conePairing (S.polynomialIdentity Q.u') (S.repEqZero Q.D.divisorsImage.X) ≤ Q.E.divisorsImageInr + Q.realInProof_3 := by rw [hku.2.1]; exact Q.hMatrixLeAdd_5
     have h7 : conePairing (S.polynomialIdentity Q.u') (S.polynomialIdentity Q.toExtInProof) = -conePairing (S.polynomialIdentity Q.u') (S.repEqZero Q.D.divisorsImage.X) :=
       eq_neg_of_add_eq_zero_right hsum
     rw [matrixIdentity_2, h7, mul_neg, neg_le_neg_iff]
     exact mul_le_mul_of_nonneg_left hip s.2
   have hMulMemAdjoin := ZeroFreeHalfPlane.Field.OrderLinearOrderCondition.swap (p.1.P : ℕ) ((0 : AlgebraicClosureZMod p.1.P) : OnePoint (AlgebraicClosureZMod p.1.P)) OnePoint.infty ε
-    (hDivisorsImageEqArtinLSeries.smul s) (L2Filtration.IsOpposite.smulStepCondition hDivisorsImageEqArtinLSeries hkx.1 s) hLiftConditionIdentity hζ Q.quantitativeInProof_13.2 hSStrictBound hSLeUniv hβ'
+    (argumentInProof_284.smul s) (L2Filtration.IsOpposite.smulStepCondition argumentInProof_284 hkx.1 s) hLiftConditionIdentity hζ Q.quantitativeInProof_13.2 hSStrictBound hSLeUniv hβ'
   have key : (ε : ℝ) * conePairing Q.submonoidEndRes_2 Q.submonoidEndHaveIPrime_2 ≤ (ε : ℝ) * conePairing (S.polynomialIdentity Q.u') (S.polynomialIdentity (Q.xs Q.D.c₀)) +
       (s : ℝ) * (Q.E.divisorsImageInr + Q.realInProof_3) - ((p.1.P : ℕ) : ℝ) ^ Q.b' * ((t : ℝ) * Q.E.divisorsImageInr - Q.E.o) +
       hyyHyCur Q * (radius (s • S.repEqZero Q.D.divisorsImage.X) + (ε : ℝ) * radius (S.polynomialIdentity (Q.xs Q.D.c₀))) +

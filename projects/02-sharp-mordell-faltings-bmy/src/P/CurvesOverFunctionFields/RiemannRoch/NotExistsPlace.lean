@@ -105,7 +105,7 @@ theorem notExistsPlace : PlaceConditionCondition_6 := by
     rw [hσ] at h
     rw [h]
     exact hValuationIdentityIdentity_37 _ (hmem σ.symm)
-  have isDedekindDomainHeightOneSpectrum_8 : Q.hasDerivAtEqEta F ≠ 0 := by
+  have argumentInProof_385 : Q.hasDerivAtEqEta F ≠ 0 := by
     intro h0
     obtain ⟨a, ha⟩ : ∃ a : F, a ∉ (Q.finitePlaceEqFinrank F).R := by
       by_contra h
@@ -119,7 +119,7 @@ theorem notExistsPlace : PlaceConditionCondition_6 := by
     rw [h0] at h2
     exact hQa (Or.inr (by simp at h2; omega))
   rw [discrInProof_3 k F E Q _ inlInr] at polynomialCondition_12
-  have h1 : (1 : ℤ) ≤ Q.hasDerivAtEqEta F := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr isDedekindDomainHeightOneSpectrum_8
+  have h1 : (1 : ℤ) ≤ Q.hasDerivAtEqEta F := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr argumentInProof_385
   nlinarith
 
 end Arithmetic.FunctionFieldCurves

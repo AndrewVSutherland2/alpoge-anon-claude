@@ -88,7 +88,7 @@ private lemma depBound_2 (B₁ : ℕ) {B : ℕ} (hB : 2 ≤ B) {μ : ℝ} (hμ :
         pairIdentity_3 (maxInProof_47 B₁ B μ) (memIcc_2 B) (inlStrictBound B) i ≤ Real.log (1 + 1 / (B : ℝ)) * 6 := by
   have he := valuePos_121 B
   have hValueNonneg_24 : 0 ≤ maxInProof_47 B₁ B μ := le_max_right _ _
-  have hSiegelIdentity : maxInProof_47 B₁ B μ ≤ memIcc_3 B := by
+  have argumentInProof_353 : maxInProof_47 B₁ B μ ≤ memIcc_3 B := by
     unfold maxInProof_47
     apply max_le _ (valuePos_284 B).le
     have : 0 ≤ 4 * (B : ℝ) * μ / memIcc B₁ :=
@@ -176,7 +176,7 @@ theorem iccLogEqZero_2 {B₁ : ℕ} {μ : ℝ} (hμ : 0 < μ) {i : ℕ}
   have he := valuePos_121 B
   have hValueNonneg_24 : 0 ≤ maxInProof_47 B₁ B μ := le_max_right _ _
   have hτ := valuePos_284 B
-  have hSiegelIdentity : maxInProof_47 B₁ B μ < memIcc_3 B := by
+  have argumentInProof_353 : maxInProof_47 B₁ B μ < memIcc_3 B := by
     unfold maxInProof_47
     have : 0 < 4 * (B : ℝ) * μ / memIcc B₁ := by positivity
     exact max_lt (by linarith) hτ
@@ -193,7 +193,7 @@ theorem iccLogEqZero_2 {B₁ : ℕ} {μ : ℝ} (hμ : 0 < μ) {i : ℕ}
     rw [addIdentity_433] at hi
     have : maxInProof_47 B₁ B μ * ((B : ℝ) + 1) < B + 5 := by
       rw [← hBBound_12]
-      exact mul_lt_mul_of_pos_right hSiegelIdentity (by positivity)
+      exact mul_lt_mul_of_pos_right argumentInProof_353 (by positivity)
     linarith
   have hfix : maxEqLeft (maxInProof_47 B₁ B μ) (memIcc_2 B) ≤ i := by
     unfold maxEqLeft

@@ -198,10 +198,10 @@ theorem polynomialEqCoeff :
       _ = 2 := by norm_num
   have hArithmeticIdentity_5 := (AbsNormFinrankPosTheory.abcStatementIdentity_5 F (t⁻¹ + (j : F))).2.2.1
   have hTraceIdentity_8 := (AbsNormFinrankPosTheory.abcStatementIdentity_5 F t).2.2.1
-  have hAbcStatementEqBy_2 : AbcStatement.ht (t / (1 + (j : F) * t)) ≤ AbcStatement.ht t + j * Real.log 2 := by
+  have argumentInProof_215 : AbcStatement.ht (t / (1 + (j : F) * t)) ≤ AbcStatement.ht t + j * Real.log 2 := by
     rw [hAddIdentity_43, hArithmeticIdentity_5, ← hTraceIdentity_8]
     exact abcStatementBound t⁻¹ j
-  have hAbcStatementEqBy_3 : AbcStatement.ht t ≤ AbcStatement.ht (t / (1 + (j : F) * t)) + j * Real.log 2 := by
+  have argumentInProof_216 : AbcStatement.ht t ≤ AbcStatement.ht (t / (1 + (j : F) * t)) + j * Real.log 2 := by
     rw [hAddIdentity_43, hArithmeticIdentity_5, ← hTraceIdentity_8]
     simpa using abcStatementBound_4 (t⁻¹ + (j : F)) j
   obtain ⟨m, hm1, logInProof_153, hSubringIdentity_3, hLamEqBy_15, hIsIntegralIdentity_9, hIsIntegralEqOfFinite⟩ := oneLeLog_10 G α β lam
@@ -371,12 +371,12 @@ theorem polynomialEqCoeff :
       rw [hcmImpl]
       ring
     have hMulEqLeMulOfOneLeRight_17 : cr * N ≤ cr * N * X := le_mul_of_one_le_right (by positivity) hX1
-    linarith only [hAbcStatementEqBy_3, oneLeExpExp, hLogIdentity_164, hMulEqLeMulOfOneLeRight_14, hLogIdentity_3, hX1, e1, e2, hMulEqMulNonneg_52, hMulEqLeMulOfOneLeRight_17]
+    linarith only [argumentInProof_216, oneLeExpExp, hLogIdentity_164, hMulEqLeMulOfOneLeRight_14, hLogIdentity_3, hX1, e1, e2, hMulEqMulNonneg_52, hMulEqLeMulOfOneLeRight_17]
   · right
     refine ⟨matrixSubmoduleZMod, α₁, β₁, mvPolynomialInProof_1024, ((m : F) / (1 + (j : F) * t)) ^ a * s, t', hSubMemIdeal, dataLam,
       fun i e => (hBaseMembership i e).trans hArithmeticEqBy_2, hLogEqBy_14.trans hArithmeticEqBy_2, hLogEqBy_3.trans hArithmeticEqBy_2,
-      fun e => (hLogEqBy_24 e).trans hArithmeticEqBy_2, h01Impl, ?_, hptImpl, by linarith only [hAbcStatementEqBy_3, hLogIdentity_164, hArithmeticEqBy_3],
-      by linarith only [hAbcStatementEqBy_2, hLogIdentity_164, hArithmeticEqBy_3], hw'⟩
+      fun e => (hLogEqBy_24 e).trans hArithmeticEqBy_2, h01Impl, ?_, hptImpl, by linarith only [argumentInProof_216, hLogIdentity_164, hArithmeticEqBy_3],
+      by linarith only [argumentInProof_215, hLogIdentity_164, hArithmeticEqBy_3], hw'⟩
     rw [hMvPolynomialIdentity_38]
     exact mul_ne_zero (pow_ne_zero _ (div_ne_zero isHomogeneousGt hjtImpl)) hz
 

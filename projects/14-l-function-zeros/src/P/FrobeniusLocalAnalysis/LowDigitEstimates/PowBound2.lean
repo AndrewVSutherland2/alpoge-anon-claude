@@ -110,7 +110,7 @@ theorem powBoundInProof_763 (hH : GaloisPrimeEstimates.NeZeroMeasurableCondition
       linarith [le_csSup (hBd B distCone) hw]
     show sSup (Val A) - sSup (Val 0) ≤ sSup (Val B) - sSup (Val 0) + ε
     linarith
-  have hMultisetArtinLSeries : ∀ (t : ℕ × ℕ) (M : Multiset (ℕ × ℕ)), ArtinLSeries.NsmulSingletonConsAddTheory.SignIdentityWittVectorCondition r₁ r₂ (n + r₂ + 1) (t ::ₘ M) →
+  have argumentInProof_296 : ∀ (t : ℕ × ℕ) (M : Multiset (ℕ × ℕ)), ArtinLSeries.NsmulSingletonConsAddTheory.SignIdentityWittVectorCondition r₁ r₂ (n + r₂ + 1) (t ::ₘ M) →
       ArtinLSeries.NsmulSingletonConsAddTheory.SignIdentityWittVectorCondition r₁ r₂ (n + r₂ + 1) M := fun t M hF =>
     ⟨fun s hs => hF.1 s (Multiset.mem_cons_of_mem hs), by have := hF.2; rw [Multiset.card_cons] at this; omega⟩
   have haddImpl : ∀ M t, ArtinLSeries.NsmulSingletonConsAddTheory.SignIdentityWittVectorCondition r₁ r₂ (n + r₂ + 1) (t ::ₘ M) → φ M ≤ φ (t ::ₘ M) + 3 * (E.Z ^ k)⁻¹ := by
@@ -132,7 +132,7 @@ theorem powBoundInProof_763 (hH : GaloisPrimeEstimates.NeZeroMeasurableCondition
   have hrem : ∀ M t, ArtinLSeries.NsmulSingletonConsAddTheory.SignIdentityWittVectorCondition r₁ r₂ (n + r₂ + 1) (t ::ₘ M) → (t.1 = 0 ∨ t.2 = 0) →
       φ (t ::ₘ M) ≤ φ M + 3 * (E.Z ^ k)⁻¹ := by
     intro M t hF h0
-    apply hcmp (t ::ₘ M) M (hMultisetArtinLSeries t M hF)
+    apply hcmp (t ::ₘ M) M (argumentInProof_296 t M hF)
     rintro v ⟨ν, _, _, tt, Y, hs, hY, rfl⟩
     obtain ⟨x, -, hx⟩ := Multiset.mem_sum.mp
       (show t ∈ ∑ z, ({tt z} : Multiset (ℕ × ℕ)) by rw [hs]; exact Multiset.mem_cons_self t M)

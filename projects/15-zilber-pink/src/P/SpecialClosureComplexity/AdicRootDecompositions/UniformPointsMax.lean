@@ -19,7 +19,7 @@ theorem uniformPointsMax_2 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedIm
   obtain ⟨C, hC⟩ := hc₀ c (le_of_max_le_left hc)
   obtain ⟨T', hT'⟩ : ∃ T' : ℕ, T' = (2 * c + 1) ^ D.n * ((2 * c + 1) ^ D.n * (D.n * (D.n * ((2 * c + 1) ^ D.n * 2)))) :=
     ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_5 := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval hT'.le
+  have argumentInProof_327 := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval hT'.le
   refine ⟨2 * c * C + 8 * c ^ 2 * T', fun i q s => ?_⟩
   classical
   beta_reduce

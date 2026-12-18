@@ -45,7 +45,7 @@ theorem degBoundInProof_4 : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ}, 1 ≤ k → 
   have hPointIdentity : h.W.IsStepGenerated Z := SubIsGaloisTheory.supportMonomial_9 fun p => (E.fin p.1).2 _
   have hSumIdentity_33 := submoduleSystemFin E s n (2 * ∑ v, s v + 1)
   have hSEqRange : h.W.IsStepGenerated ((subInProof_20 E s n (2 * ∑ v, s v + 1)).directSum Z) := SubIsGaloisTheory.directSumSubmodules_2 hSumIdentity_33 hPointIdentity
-  have hSubmoduleSystemIdentity_5 : h.W.IsStepGenerated (SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2))) :=
+  have argumentInProof_377 : h.W.IsStepGenerated (SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2))) :=
     SubIsGaloisTheory.submoduleSystemSub_13 (hW.word _)
   have hle := SubIsGaloisTheory.submoduleSystemLeDirectSum E hW n
   rw [show 2 * ∑ v, s v + 1 + ∑ v, s v - 1 = 3 * ∑ v, s v by omega] at hN
@@ -53,7 +53,7 @@ theorem degBoundInProof_4 : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ}, 1 ≤ k → 
     Nat.one_le_iff_ne_zero.2 (Nat.mul_ne_zero (by omega) (pow_ne_zero _ (by omega)))
   have hcard : Fintype.card (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) = 2 * ∑ v, s v + 1 + ∑ v, s v := by
     simp [Fintype.card_sum, Fintype.card_sigma]
-  have hrel := h.toExt.logLeToF hSEqRange hSubmoduleSystemIdentity_5 hle subalgebraInProof_8 hinj hN1 hN
+  have hrel := h.toExt.logLeToF hSEqRange argumentInProof_377 hle subalgebraInProof_8 hinj hN1 hN
   rw [monicInProof_33, SubIsGaloisTheory.submoduleSystemIdentity_20 (by rw [hcard, Fintype.card_fin]) subalgebraInProof_8 hinj (hW.word _), hcard,
     Fintype.card_fin] at hrel
   have hDegIdentity_3 : h.onePoint ((subInProof_20 E s n (2 * ∑ v, s v + 1)).directSum Z) =
@@ -69,7 +69,7 @@ theorem degBoundInProof_4 : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ}, 1 ≤ k → 
     rw [show 2 * ∑ v, s v + 1 + ∑ v, s v = 3 * ∑ v, s v + 1 by omega]
   rw [hDegIdentity_3, hT] at hrel
   have hLogEqMulZero := SubIsGaloisTheory.directSumLeSum hk E hW n
-  have hSubmoduleSystemIdentity : FiniteMassSubmoduleSystem.rank (SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2))) =
+  have argumentInProof_373 : FiniteMassSubmoduleSystem.rank (SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2))) =
       ((2 * ∑ v, s v + 1 + ∑ v, s v : ℕ) : ℝ) * FiniteMassSubmoduleSystem.rank (W (n + 2)) := by
     rw [FiniteMassSubmoduleSystem.subEqCard_2, hcard]
   have hΔ : 0 ≤ FiniteMassSubmoduleSystem.rank (W (n - 3)) - FiniteMassSubmoduleSystem.rank (W (n + 2)) :=
@@ -77,7 +77,7 @@ theorem degBoundInProof_4 : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ}, 1 ≤ k → 
   have hc3 : ((3 * ∑ v, s v + 1 : ℕ) : ℝ) = 3 * ((∑ v, s v : ℕ) : ℝ) + 1 := by push_cast; ring
   have hc2Impl : ((2 * ∑ v, s v + 1 + ∑ v, s v : ℕ) : ℝ) = 3 * ((∑ v, s v : ℕ) : ℝ) + 1 := by push_cast; ring
   rw [hc3] at hLogEqMulZero
-  rw [hc2Impl] at hSubmoduleSystemIdentity hrel
+  rw [hc2Impl] at argumentInProof_373 hrel
   have coeffCondition_100 : (1 : ℝ) ≤ (E.H : ℝ) := by exact_mod_cast expInProof_149
   have hσ : (1 : ℝ) ≤ ((∑ v, s v : ℕ) : ℝ) := by exact_mod_cast hOneLeSqrtIdentity
   have hShape_2 : ((C * (2 * E.H) ^ (3 * ∑ v, s v) : ℕ) : ℝ) = (C : ℝ) * (2 * (E.H : ℝ)) ^ (3 * ∑ v, s v) := by
@@ -122,7 +122,7 @@ theorem degBoundInProof_4 : ∃ c : ℝ, 0 ≤ c ∧ ∀ {k : ℕ}, 1 ≤ k → 
       (4 * (a + 3) + 36 + 36 * derivationInProof_6) * σ ^ 2 * ℓ * Δ := by
     have hX : FiniteMassSubmoduleSystem.rank ((subInProof_20 E s n (2 * ∑ v, s v + 1)).directSum Z) -
         FiniteMassSubmoduleSystem.rank (SubmoduleSystem.Sub.pow (Fin (2 * ∑ v, s v + 1) ⊕ (Σ v, Fin (s v))) (W (n + 2))) ≤ (3 * σ + 1) * Δ := by
-      rw [hSubmoduleSystemIdentity, hPeriodPairIdentity_2]
+      rw [argumentInProof_373, hPeriodPairIdentity_2]
       nlinarith
     have hP : 0 ≤ Δ * (a + 3) * σ * ℓ :=
       mul_nonneg (mul_nonneg (mul_nonneg hΔ (by linarith)) (by linarith)) hValueNonneg_25

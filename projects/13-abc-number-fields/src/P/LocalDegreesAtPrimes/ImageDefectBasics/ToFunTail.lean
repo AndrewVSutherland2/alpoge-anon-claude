@@ -222,13 +222,13 @@ theorem matrixFinCases : DegLogCondition := by
     congr 1
     ext i j
     fin_cases i <;> fin_cases j <;> simp [matrixInProof_261]
-  have hSubmoduleSystemIdentity_6 : ∀ n, A.B.toGaussianGeometry.IsStepGenerated (E.sections n) :=
+  have argumentInProof_378 : ∀ n, A.B.toGaussianGeometry.IsStepGenerated (E.sections n) :=
       fun n => (E.submoduleSystem_2 (fun v => (E.fin v).2) n n).2
-  have hAddEqSubmoduleSystem : A.B.toGaussianGeometry.IsStepGenerated (subInProof_80 E s (e + 1)) := SubmoduleSystem.GeneratedBy.map _ (hSubmoduleSystemIdentity_6 _)
+  have argumentInProof_224 : A.B.toGaussianGeometry.IsStepGenerated (subInProof_80 E s (e + 1)) := SubmoduleSystem.GeneratedBy.map _ (argumentInProof_378 _)
   have hMatrixIdentity_99 : A.B.toGaussianGeometry.IsStepGenerated ((subInProof_80 E s (e + 1)).map (reindexMatrix A.F (toFunTail e))) :=
-    SubmoduleSystem.GeneratedBy.map _ hAddEqSubmoduleSystem
+    SubmoduleSystem.GeneratedBy.map _ argumentInProof_224
   have hCutEqMin := A.dg.cut _ hMatrixIdentity_99
-  have hreImpl := A.dg.reindex (toFunTail e) _ hAddEqSubmoduleSystem
+  have hreImpl := A.dg.reindex (toFunTail e) _ argumentInProof_224
   have hUnfoldIdentity : 0 ≤ A.B.rankLeMinpoly (projLeftMatrix Unit (Fin e))
       ((subInProof_80 E s (e + 1)).map (reindexMatrix A.F (toFunTail e))) :=
     tsum_nonneg fun _ => mul_nonneg (Real.log_natCast_nonneg _) ENNReal.toReal_nonneg

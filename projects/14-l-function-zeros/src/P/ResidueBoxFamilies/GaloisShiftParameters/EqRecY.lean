@@ -65,12 +65,12 @@ theorem existsScIndepCondition : ∃ c₄ : ℕ, ∀ (A a₄ : ℝ) (ce cS count
     fun α => matrixIdentity_917 (g α.1) α.2.1 hh hη k₀ ▸ J' α
   have hHJIdentity_2 : ∀ α, (labOfApply α).Y = (J α).Y := fun α => (eqRec_Y _ _).trans (hJ' α)
   have key := HcellSqrtTheory.hcellDist s hByIdentity hlq hsup hPowBound_73 hR₁ labOfApply X hX
-  have hArtinLSeriesIdentity_3 : w.spanUniv_2 J X = w.spanUniv_2 labOfApply X := by
+  have argumentInProof_266 : w.spanUniv_2 J X = w.spanUniv_2 labOfApply X := by
     unfold PairMemDomUpperData.spanUniv_2
     congr 1
     funext α
     rw [hHJIdentity_2 α]
-  rw [hArtinLSeriesIdentity_3]
+  rw [argumentInProof_266]
   exact PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono _ key le_rfl le_rfl hErrBound
 
 end ArtinLSeries.RpowLeRpowOfExponentLeRpowOneTheory

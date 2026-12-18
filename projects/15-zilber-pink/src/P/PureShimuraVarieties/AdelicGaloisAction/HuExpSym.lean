@@ -74,14 +74,14 @@ theorem xEqZero_55 {n : ℕ} (X : FlipCondition n ℤ) (p : ℕ) (hp : p.Prime) 
       refine Finset.sum_congr rfl fun m _ => ?_
       rw [pow_succ', Matrix.mul_assoc]
     refine xEqZero_58 hS fun d => ?_
-    have hAbcAndLogarithmicRadicalBound : φ S = ((p : ℕ) : FlipCondition n (ZMod 3)) := by
+    have argumentInProof_210 : φ S = ((p : ℕ) : FlipCondition n (ZMod 3)) := by
       simp only [S, map_sum, map_mul, map_pow, map_natCast, hX]
       rw [Finset.sum_eq_single 0]
       · simp
       · intro b _ hb; simp [zero_pow hb]
       · intro h0; exact absurd (Finset.mem_range.2 hp.pos) h0
     have d' := congrArg (Int.castRingHom (ZMod 3)) d
-    rw [RingHom.map_det, hAbcAndLogarithmicRadicalBound, map_zero, ← Matrix.diagonal_natCast, Matrix.det_diagonal, Finset.prod_const] at d'
+    rw [RingHom.map_det, argumentInProof_210, map_zero, ← Matrix.diagonal_natCast, Matrix.det_diagonal, Finset.prod_const] at d'
     have : ((p : ℕ) : ZMod 3) ≠ 0 := by
       rw [Ne, ZMod.natCast_eq_zero_iff]
       intro hValuationEqMulLeOne

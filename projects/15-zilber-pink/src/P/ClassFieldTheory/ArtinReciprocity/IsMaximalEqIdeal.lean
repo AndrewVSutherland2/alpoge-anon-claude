@@ -73,14 +73,14 @@ theorem oneBound_194 {K F : Type} [Field K] [NumberField K] [Field F]
 
 theorem isMaximalEqIdeal {K F : Type} [Field K] [NumberField K] [Field F]
     [NumberField F] [Algebra K F] [IsGalois K F] (hab : ∀ a b : Gal(F/K), a * b = b * a)
-    {p : Ideal (𝓞 K)} (hp : p.IsMaximal) (isDedekindDomainHeightOneSpectrum_8 : ¬ IdealIsMaximalCondition K F p) (h1 : valuationBound_3 K F p = 1) :
+    {p : Ideal (𝓞 K)} (hp : p.IsMaximal) (argumentInProof_385 : ¬ IdealIsMaximalCondition K F p) (h1 : valuationBound_3 K F p = 1) :
     ∃ P : Ideal (𝓞 F), P.IsMaximal ∧ P.under (𝓞 K) = p ∧ Ideal.relNorm (𝓞 K) P = p := by
   obtain ⟨Q, isMaximalInProof_12, hIsOpenEqErase⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 F) p
   have hAevalEqZero_3 : Q.under (𝓞 K) = p := hIsOpenEqErase.1.symm
   have := isMaximalInProof_12
   have := hIsOpenEqErase
   have := hp
-  have hfr := isArithFrobAtValuationBound hab hp isDedekindDomainHeightOneSpectrum_8 Q hAevalEqZero_3
+  have hfr := isArithFrobAtValuationBound hab hp argumentInProof_385 Q hAevalEqZero_3
   rw [h1] at hfr
   have hfin : Finite (𝓞 K ⧸ Q.under (𝓞 K)) := AlgHom.IsArithFrobAt.finite_quotient hfr
   have hx : ∀ x : 𝓞 F ⧸ Q, x ^ Nat.card (𝓞 K ⧸ Q.under (𝓞 K)) = x := by

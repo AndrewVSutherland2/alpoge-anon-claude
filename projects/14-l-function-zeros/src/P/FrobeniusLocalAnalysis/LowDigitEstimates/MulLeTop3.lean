@@ -203,7 +203,7 @@ theorem mulLeTop_6 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L,
     have hT : ∀ z, lamInProof E.w E.sc E.matrixInProof_11 E.B m (a' z) :=
       fun z => ⟨(hF z).1, (hF z).2.1, E.g, E.logBound, E.hMulLeB, (hF z).2.2.2.1⟩
     set sumMemSubmodule_2 := E.spanUniv (fun z : {z // z ≠ x} => a' z.1) (fun z => q' z.1) (fun z => X'' z.1) with hrestImpl
-    have hSubgroupAbcAndLogarithmic : IsFixedByStabilizer T' sumMemSubmodule_2 :=
+    have argumentInProof_367 : IsFixedByStabilizer T' sumMemSubmodule_2 :=
       (ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.submoduleMatrixGtSpan hJs _
         (fun z => E.ℛ.topInProof_2 (X'' z.1) (hT z.1) (hF z.1).2.2.2.2 (hXs z))
         (fun z => E.ℛ.fix (X'' z.1) (hT z.1) (hF z.1).2.2.2.2 (hXs z))).mono
@@ -213,7 +213,7 @@ theorem mulLeTop_6 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L,
     have hXIdentity_6 : IsUniformLocal (X'' x) := ((iffCardSubmoduleIndep (E := X'')).1 hJImpl).1 x
     have isIntegralInProof_183 : IsPolarToInvariants (E.ℛ.fractionRingAlgebraMap (a' x) (q' x) (X'' x)) := E.ℛ.topInProof_2 (X'' x) (hT x) (hF x).2.2.2.2 hXIdentity_6
     have hstalk : IsFixedByStabilizer (X'' x) (E.ℛ.fractionRingAlgebraMap (a' x) (q' x) (X'' x)) := E.ℛ.fix (X'' x) (hT x) (hF x).2.2.2.2 hXIdentity_6
-    have hassoc := (distIdentity_3 (indepIff.1 hP).2.2 isIntegralInProof_183 hstalk hSubgroupAbcAndLogarithmic hIntermediateFieldIdentity_7).2
+    have hassoc := (distIdentity_3 (indepIff.1 hP).2.2 isIntegralInProof_183 hstalk argumentInProof_367 hIntermediateFieldIdentity_7).2
     have htzImpl : E.valuationPrimes (sumMemSubmodule_2 ⊞₂ RelAevalAllRelData) := by
       have ht := hTS E monicInProof_35 (μ := Unit) m (fun z : {z // z ≠ x} => a' z.1) (fun z => q' z.1)
         (fun z => X'' z.1) (fun _ => ι → expIdentity E.w.D (E.P ^ r)) (fun _ ω i => D i ω) (fun _ => 1) (fun _ => 1)
@@ -224,7 +224,7 @@ theorem mulLeTop_6 : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L,
       rw [hrestImpl, hcomapEq]
       unfold LocalResolutionData.spanUniv
       exact ht
-    have hs := hST E hCoeffMemExpBound m (q' x) (a' x) (X'' x) T' (sumMemSubmodule_2 ⊞₂ RelAevalAllRelData) v (hF x) hP (ENNRealIsDenseTheory.submoduleMatrixGt hSubgroupAbcAndLogarithmic hIntermediateFieldIdentity_7)
+    have hs := hST E hCoeffMemExpBound m (q' x) (a' x) (X'' x) T' (sumMemSubmodule_2 ⊞₂ RelAevalAllRelData) v (hF x) hP (ENNRealIsDenseTheory.submoduleMatrixGt argumentInProof_367 hIntermediateFieldIdentity_7)
       hSubmoduleMatrixEqMono_3 htzImpl hvT
     rw [hrem, ← hassoc]
     have h1 : ((Fintype.card {z // z ≠ x} : ℝ) + 1) * (E.Z ^ (k + κ))⁻¹ ≤

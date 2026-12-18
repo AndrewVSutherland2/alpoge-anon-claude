@@ -177,8 +177,8 @@ theorem existsLimSig (f : ℕ → M.toSubmoduleSystem.subalgebraEnd)
   have e₁ : rank (Γ.map (selImpl R Sum.inl) : M.Sub Unit) = M.mass :=
     le_antisymm (powLePowLeftSuccLeSuccLe le_top) (by linarith [ge_of_tendsto' hΓ hd'])
   obtain ⟨g, hg⟩ := inrIff_2 Γ e₁ e₂
-  have hSubmoduleSystemIdentity_3 : endGraph g = Γ := SubmoduleSystem.Sub.ext fun x => by rw [SubmoduleSystem.mem_endGraph, hg]
-  exact ⟨g, by simpa [← hSubmoduleSystemIdentity_3, subMeet] using hΓ.div_const 2⟩
+  have argumentInProof_375 : endGraph g = Γ := SubmoduleSystem.Sub.ext fun x => by rw [SubmoduleSystem.mem_endGraph, hg]
+  exact ⟨g, by simpa [← argumentInProof_375, subMeet] using hΓ.div_const 2⟩
 end absSubNonpos
 
 end ArithmeticProofFramework.ComplSubsetComplComplUnionTheory

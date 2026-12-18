@@ -32,9 +32,9 @@ theorem PairHeightOneSpectrumRangeLaData.LamHeightOneSpectrumInfinitePlace.valua
   obtain ⟨hcert, hmat, hbase, pairInProof_27, hHcertHbase⟩ := ht ()
   have hJImpl := V.logBound_2 ()
   have hB : 0 ≤ (m : ℝ)⁻¹ * V.J () := by positivity
-  have hBLeSubmoduleSystem : (m : ℝ)⁻¹ * V.J () ≤ V.J () :=
+  have argumentInProof_276 : (m : ℝ)⁻¹ * V.J () ≤ V.J () :=
     mul_le_of_le_one_left (by linarith) (inv_le_one_of_one_le₀ (by exact_mod_cast hm))
-  obtain ⟨hU, hq⟩ := F.cardLePow hB hBLeSubmoduleSystem
+  obtain ⟨hU, hq⟩ := F.cardLePow hB argumentInProof_276
   obtain ⟨hAevalIdentity_7, hHmult, hmult⟩ := hmat.cardLePow hG hb hd hV hc (hU.trans h1b) (hq.trans h1b)
   have h6Impl : jump^[6] Γ b ≤ H b := hG.jumpLeRoot 6 1 b
   have hupImpl : ∀ {x}, x ≤ H b → x ≤ b' := fun hx => hH.up (i := 1) (j := 5) (by rwa [Function.iterate_one]) (by norm_num)

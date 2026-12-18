@@ -60,11 +60,11 @@ theorem sideIdentity (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSerie
       (C * δ + C * r ^ 2 * o + Θ ^ (-A)) (C * r ^ 3 * Real.sqrt ε₁ + C * r ^ 2 * o + ResidueFamilyEstimates.oneInProof sc 9)
       (sc.T ^ (1 / 1000 : ℝ)) 100 (C / sc.T)) := by
   obtain ⟨hPowBound_159, C₂, hSide_16, hK2⟩ := logLeSqrt hH
-  obtain ⟨hArtinLSeriesLog, subgroupInProof_124⟩ := logLeSqrt_3 hH hT
+  obtain ⟨argumentInProof_273, subgroupInProof_124⟩ := logLeSqrt_3 hH hT
   obtain ⟨hSide_5, extInProof_14⟩ := existsNeZeroUnpairPair hH hT
-  refine ⟨max hPowBound_159 (max hArtinLSeriesLog hSide_5), fun ce hce => ?_⟩
+  refine ⟨max hPowBound_159 (max argumentInProof_273 hSide_5), fun ce hce => ?_⟩
   have hLeTransIdentity_178 : hPowBound_159 ≤ ce := le_trans (le_max_left _ _) hce
-  have hLeTransIdentity_137 : hArtinLSeriesLog ≤ ce := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hce
+  have hLeTransIdentity_137 : argumentInProof_273 ≤ ce := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hce
   have hLeTransIdentity_176 : hSide_5 ≤ ce := le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hce
   obtain ⟨c₂, hContDiffAtIdentity_8⟩ := hK2 ce hLeTransIdentity_178
   obtain ⟨C₃, hSide_39, hMulLeMulOfNonnegLeftIdentity_31⟩ := subgroupInProof_124 ce hLeTransIdentity_137

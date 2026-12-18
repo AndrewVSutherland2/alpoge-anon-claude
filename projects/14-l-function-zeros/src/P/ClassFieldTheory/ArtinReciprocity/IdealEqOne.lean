@@ -47,7 +47,7 @@ private theorem powEqValuationBound {K L : Type} [Field K] [NumberField K] [Fiel
 theorem idealEqOne_6 {K L : Type} [Field K] [NumberField K] [Field L]
     [NumberField L] [Algebra K L] [IsGalois K L] (hab : ∀ a b : Gal(L/K), a * b = b * a)
     (ψ : Gal(L/K) →* ℂˣ) (P : Ideal (𝓞 L)) [P.IsMaximal]
-    (isDedekindDomainHeightOneSpectrum_8 : ¬ IdealIsMaximalCondition K L (P.under (𝓞 K))) :
+    (argumentInProof_385 : ¬ IdealIsMaximalCondition K L (P.under (𝓞 K))) :
     uniqueFactorizationMonoidInProof_2 K L ψ (Ideal.relNorm (𝓞 K) P) = 1 := by
   set p := P.under (𝓞 K) with hSpanIdentity
   have hpmImpl : p.IsMaximal := Ideal.IsMaximal.under (𝓞 K) P
@@ -61,7 +61,7 @@ theorem idealEqOne_6 {K L : Type} [Field K] [NumberField K] [Field L]
       rw [uniqueFactorizationMonoidInProof_2, ← Ideal.zero_eq_bot, UniqueFactorizationMonoid.normalizedFactors_zero,
         Multiset.map_zero, Multiset.prod_zero]
   · rw [powEqValuationBound ψ hpmImpl hp0 s]
-    have hF : IsArithFrobAt (𝓞 K) (valuationBound_3 K L p) P := isArithFrobAtValuationBound hab hpmImpl isDedekindDomainHeightOneSpectrum_8 P rfl
+    have hF : IsArithFrobAt (𝓞 K) (valuationBound_3 K L p) P := isArithFrobAtValuationBound hab hpmImpl argumentInProof_385 P rfl
     have hcard : Nat.card (𝓞 L ⧸ P) = Nat.card (𝓞 K ⧸ p) ^ s := by
       have h := Ideal.absNorm_relNorm (𝓞 K) (𝓞 L) P
       rw [hs, map_pow, Ideal.absNorm_apply, Ideal.absNorm_apply, Submodule.cardQuot_apply,
@@ -80,7 +80,7 @@ theorem idealEqOne_6 {K L : Type} [Field K] [NumberField K] [Field L]
           FiniteField.pow_card]
       have h3 := add_mem h1 h2
       rwa [sub_add_sub_cancel] at h3
-    rw [inertiaEqBot isDedekindDomainHeightOneSpectrum_8 P rfl, Subgroup.mem_bot] at hmem
+    rw [inertiaEqBot argumentInProof_385 P rfl, Subgroup.mem_bot] at hmem
     rw [← Units.val_pow_eq_pow_val, ← map_pow, hmem, map_one, Units.val_one]
 
 theorem idealEqOne {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
@@ -100,7 +100,7 @@ theorem idealEqOne {K L : Type} [Field K] [NumberField K] [Field L] [NumberField
     have isMaximalInProof_12 : Q.IsMaximal := hQp.isMaximal hAevalGtElim
     have hQc : IsCoprime Q (m.map (algebraMap (𝓞 K) (𝓞 L))) := isCoprimeAlgebraMap_2.of_mul_left_left
     have hBc : IsCoprime B (m.map (algebraMap (𝓞 K) (𝓞 L))) := isCoprimeAlgebraMap_2.of_mul_left_right
-    have isDedekindDomainHeightOneSpectrum_8 : ¬ IdealIsMaximalCondition K L (Q.under (𝓞 K)) := by
+    have argumentInProof_385 : ¬ IdealIsMaximalCondition K L (Q.under (𝓞 K)) := by
       intro h
       have h1 : m ≤ Q.under (𝓞 K) := hm _ inferInstance h
       have h2 : m.map (algebraMap (𝓞 K) (𝓞 L)) ≤ Q := Ideal.map_le_iff_le_comap.mpr h1
@@ -109,7 +109,7 @@ theorem idealEqOne {K L : Type} [Field K] [NumberField K] [Field L] [NumberField
     have hB0 : B ≠ ⊥ := hB
     have hNLeQ : Ideal.relNorm (𝓞 K) Q ≠ ⊥ := fun h => hAevalGtElim (Ideal.relNorm_eq_bot_iff.mp h)
     have hnB : Ideal.relNorm (𝓞 K) B ≠ ⊥ := fun h => hB0 (Ideal.relNorm_eq_bot_iff.mp h)
-    rw [map_mul, mulIdentity_87 ψ hNLeQ hnB, ih hB0 hBc, idealEqOne_6 hab ψ Q isDedekindDomainHeightOneSpectrum_8,
+    rw [map_mul, mulIdentity_87 ψ hNLeQ hnB, ih hB0 hBc, idealEqOne_6 hab ψ Q argumentInProof_385,
       one_mul]
 
 end

@@ -18,9 +18,9 @@ theorem xEqSubmodule (m : ℕ) : PureShimuraBounds.SizeBounds.matrixInProof_7 (P
     (∀ x ∈ s, x ∈ matrixInProof_65.range ∧ Bd T 1 (π x)) → (∀ x ∈ Algebra.adjoin ℝ s, (∀ y ∈ Algebra.adjoin ℝ s, (x * y).trace = 0) → x = 0) →
     ∃ N w w' Δ, submoduleInProof_6 (N := N) (Algebra.adjoin ℝ s) (Submodule.span ℤ s ^ (m * m + 1)) π T c w w' Δ := by
   obtain ⟨k, hk⟩ : ∃ k, k = (1 + m) * (m * m + 1) := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.SizeBoundAt.eq hk
+  try have argumentInProof_314 := PureShimuraBounds.SizeBounds.SizeBoundAt.eq hk
   obtain ⟨l, hl⟩ : ∃ l, l = (m * m).factorial + (k + k + m + m) * (m * m) := ⟨_, rfl⟩
-  try have hRelativeInequalityAtIdentity := PureShimuraBounds.SizeBounds.SizeBoundAt.eq hl
+  try have argumentInProof_314 := PureShimuraBounds.SizeBounds.SizeBoundAt.eq hl
   refine ⟨l + k + m * m, fun s π T h o tr b nd => ?_⟩
   have finsuppAntidiagIffDegree : Monotone fun j => Submodule.span ℝ (s ^ j) := fun i j l => Submodule.span_mono (Set.pow_subset_pow_right o l)
   have fr : ∀ V : Submodule ℝ (M m ℝ), Module.finrank ℝ V ≤ m * m := fun V => V.finrank_le.trans_eq (by simp [Module.finrank_matrix])

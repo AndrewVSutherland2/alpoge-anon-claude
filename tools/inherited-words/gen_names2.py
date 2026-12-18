@@ -88,12 +88,16 @@ for base, d in sorted(mp['dec'].items()):
     stats[('pass of 18 Dec: ' if second else 'review: ') + ('kept' if kept else 'renamed')] += 1
     if not second and DEC17[base]['new'] != d['new']: stats['review: kept on 17 Dec, renamed on the second reading'] += 1
 # ---- 3. machine-made words built on a replaced word
+DERIVED_READ = {r['release_name']: r for r in csv.DictReader(open(W2 + '/data/derived-overrides.tsv', encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE) if r.get('basis')}
 for base, x in sorted(mp['derived'].items()):
     if base not in mp['pre']: stats['derived name dropped'] += 1; continue
     q = N1.rename(base)
     desc = (f"A machine-made word built on `{x['stem']}`, the former word of the declaration it refers to; that declaration is now "
             f"`{x['follows']}`, and this name follows it. Not read individually.")
-    add(x['release_name'], M[base]['kind'] if base in M else 'def', q.rpartition('.')[2], q, 'Follows a renamed declaration', '', variants(base, 'decl'), desc, base)
+    ov = DERIVED_READ.get(x['release_name'])          # a derived name that two readers read (data/derived-overrides.tsv with a basis)
+    if ov: stats['derived names read by two readers'] += 1
+    add(x['release_name'], M[base]['kind'] if base in M else 'def', q.rpartition('.')[2], q, ov['basis'] if ov else 'Follows a renamed declaration',
+        'high' if ov else '', variants(base, 'decl'), fix_names(clean(ov['description'])) if ov else desc, base)
     stats['derived'] += 1
 # ---- 4. project-12 copies that take the name the declaration has elsewhere
 for b12, x in sorted(mp.get('follow12', {}).items()):

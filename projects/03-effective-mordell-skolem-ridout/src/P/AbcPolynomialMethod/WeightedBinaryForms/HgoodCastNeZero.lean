@@ -306,12 +306,12 @@ theorem hgoodCastNeZero (dvdMulOfDvdRight : MvPolynomialDataCondition_2) (isWeig
   have hG : ∀ j, (wittVectorSubfield_4 p Φ).coeff 0 ^ (p * (ν - j)) * (wittVectorSubfield_4 p Φ).coeff 1 ^ j ∈
       submoduleDep_2 p notAlgebraicIndependent (intermediateFieldAlgebraicClosure p) (wtReal a b) (((p * (ν - j) : ℕ) : ℝ) * ((δ : ℝ) / p) + (j : ℝ) * δ) :=
     fun j => mulMemDep_3 (powMemDep_2 mvPowerSeriesConstantCoeff_4 _) (powMemDep_2 castAddCard _)
-  obtain ⟨A', hHAArithmeticRoth, hA'⟩ := memWeightedHomogeneousSubmodule_2 p (wtReal a b) ν _
+  obtain ⟨A', argumentInProof_286, hA'⟩ := memWeightedHomogeneousSubmodule_2 p (wtReal a b) ν _
     (fun j => (wittVectorSubfield_4 p Φ).coeff 0 ^ (p * (ν - j)) * (wittVectorSubfield_4 p Φ).coeff 1 ^ j)
     (fun j => lo p A * A₁ j + lo p B * A₂ j) (((2 * δ * T : ℕ) : ℝ) * wtReal a b i + (E : ℝ) / p)
     (fun j => ((p * (ν - j) : ℕ) : ℝ) * ((δ : ℝ) / p) + (j : ℝ) * δ) finiteDimensionalInProof_43 hG hF
   refine ⟨2 * δ * T, A', hEqInProof_35, fun j => ?_, hA'⟩
-  refine SupportMonomialSubsetWeightTheory.qMemDep_2 (fun _ => le_rfl) ?_ (hHAArithmeticRoth j)
+  refine SupportMonomialSubsetWeightTheory.qMemDep_2 (fun _ => le_rfl) ?_ (argumentInProof_286 j)
   show ((2 * δ * T : ℕ) : ℝ) * wtReal a b i + (E : ℝ) / p - (((p * (ν - j) : ℕ) : ℝ) * ((δ : ℝ) / p) + (j : ℝ) * δ) ≤
     (E : ℝ) / p + wtReal a b i * ((2 * δ * T : ℕ) : ℝ) - δ * ν
   have h1 : ((p * (ν - j) : ℕ) : ℝ) * ((δ : ℝ) / p) = ((ν - j : ℕ) : ℝ) * δ := by

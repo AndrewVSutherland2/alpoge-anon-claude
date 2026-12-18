@@ -125,7 +125,7 @@ theorem submoduleSystemBound_12 (ℓ : Nat.Primes) (P : Matrix κ (ι × J) ℤ)
   set argumentInProof_135 := A.realize ℓ (T v) with hTvImpl
   set D := B1Impl.map Q ⊔ C with hD
   have hPadicValInt : B1Impl ≤ X := A.map_realize_le ℓ P _
-  have hSubmoduleSystemIdentity_8 : hLieEqLeSupLeft ≤ B1Impl := SubmoduleSystem.Sub.monoIdentity P ((A.realize ℓ).monotone hTT)
+  have argumentInProof_380 : hLieEqLeSupLeft ≤ B1Impl := SubmoduleSystem.Sub.monoIdentity P ((A.realize ℓ).monotone hTT)
   have h2 : inrInl.rel (B1Impl ⊔ X') B1Impl ≤ inrInl.rel X' hLieEqLeSupLeft := by
     have e1 : inrInl.rel (B1Impl ⊔ X') B1Impl = inrInl.rel X' B1Impl := by
       have h := inrInl.rel_map (1 : Matrix κ κ ℤ) X' B1Impl
@@ -133,7 +133,7 @@ theorem submoduleSystemBound_12 (ℓ : Nat.Primes) (P : Matrix κ (ι × J) ℤ)
       rw [sup_comm]
       exact h
     rw [e1]
-    exact relBound inrInl hSubmoduleSystemIdentity_8
+    exact relBound inrInl argumentInProof_380
   have hkeyImpl : X ⊓ D.comap Q ≤ B1Impl ⊔ X' := by
     rw [SubmoduleSystem.Sub.iffIffConst]
     intro x hx

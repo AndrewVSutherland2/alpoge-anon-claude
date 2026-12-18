@@ -17,7 +17,7 @@ open scoped N.endInProof
 variable {n : ℕ} {D : Dt} {x u : MatrixMvPolynomialCondition D.n ℝ} {P : memPts D.n} {T : ℝ}
 theorem matrixSubring_35 (z : MatrixSubringCondition) (n : ℕ) : PureShimuraBounds.SizeBounds.matrixInProof_7 (PureShimuraBounds.SizeBounds.subringInProof_5 n) (PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 9) PureShimuraBounds.SizeBounds.subringInProof_5 fun (c : ℕ) => ∀ (D : Dt) x P (T : ℝ) (ι : Type) (A : ι → MatrixMvPolynomialCondition D.n ℝ →ₗ[ℝ] MatrixMvPolynomialCondition D.n ℝ), D.n ≤ n → MatrixEncardCondition D x P T →
     (∀ a i, A a (elimInProof_5 P i) ∈ laurentSeries D.n ∧ 𝐐[D, x] (A a (elimInProof_5 P i)) (A a (elimInProof_5 P i)) ≤ T) → ∃ v, mvPolynomialInProof_23 D x (T ^ c) A v := by
-  choose c hRelativeInequalityAtIdentity z using fun m => (z m).ex
+  choose c argumentInProof_314 z using fun m => (z m).ex
   obtain ⟨c', hc⟩ := PureShimuraBounds.SizeBounds.isBoundedAtImInftyGtModularForm c n
   refine ⟨n + n + (3 * c' + 3 * c' + 1), fun D x P T ι A l s h => ?_⟩
   have t := s.2.1

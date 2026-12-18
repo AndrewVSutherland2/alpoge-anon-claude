@@ -197,7 +197,7 @@ theorem powLeLog_19 (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondi
   have hMinEqBy_2 : Nonempty (w.AtTopMeasureCondition sc q ((1 / 2 : ℝ≥0) • (a + fun j μ => min (a j μ) (1 / 2 : ℝ≥0)))) := by
     rw [hMinIdentity_9]
     exact hNeZeroMeasurableCondition _ q hMinLeMinRight_10 hMinLeMinRight_5 hMinLeMinRight_7 realInProof_54 hLogEqBy_159
-  have hArtinLSeriesMin : ∃ ζ : ArtinLSeries.NeZeroFamZModCellData w sc q' ((1 / 2 : ℝ≥0) • (a + fun j μ => min (a j μ) (1 / 2 : ℝ≥0))),
+  have argumentInProof_274 : ∃ ζ : ArtinLSeries.NeZeroFamZModCellData w sc q' ((1 / 2 : ℝ≥0) • (a + fun j μ => min (a j μ) (1 / 2 : ℝ≥0))),
       ArtinLSeries.ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
     rw [hMinIdentity_9]
     exact hNeZeroMeasurableCondition_2 _ q' hMinLeMinRight_4 hMinLeMinRight_7 hMinLeMinRight_5 (fun j μ h => hIcoInclusion j μ (hMinLeMinRight_13 j μ h)) hPowIdentity_951 hLogIdentity_301
@@ -205,7 +205,7 @@ theorem powLeLog_19 (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondi
     hMulEqLinearCombination logInProof_150 (hNeZeroMeasurableCondition a q hMeasurableConditionIdentity_14 hon ha1Impl realInProof_54 hLogEqBy_159) (hNeZeroMeasurableCondition _ q hMinLeMinRight_14 hMinLeMinRight_2 hMinLeMinRight_9 realInProof_54 hLogEqBy_159)
     (hNeZeroMeasurableCondition _ q hMinLeMinRight_8 hMinLeMinRight_3 hMinLeMinRight_11 realInProof_54 hLogEqBy_159) (hNeZeroMeasurableCondition_2 _ d hMinLeMinRight_6 hMinLeMinRight_9 hMinLeMinRight_2 hMinIco hDerivativeIdentity_3 hLogEqBy)
     (Q₂ := q * q') hQ₂ hLogIdentity_22 (hNeZeroMeasurableCondition a (q * q') hMeasurableConditionIdentity_14 hon ha1Impl hMulEqBy_145 hLogIdentity_310)
-    (hNeZeroMeasurableCondition _ (q * q') hMinLeMinRight_14 hMinLeMinRight_2 hMinLeMinRight_9 hMulEqBy_145 hLogIdentity_310) hMinEqBy_2 hArtinLSeriesMin
+    (hNeZeroMeasurableCondition _ (q * q') hMinLeMinRight_14 hMinLeMinRight_2 hMinLeMinRight_9 hMulEqBy_145 hLogIdentity_310) hMinEqBy_2 argumentInProof_274
     (hNeZeroMeasurableCondition _ q' hMinLeMinRight_14 hMinLeMinRight_2 hMinLeMinRight_9 le_rfl hLogIdentity_387) J J'
 
 end ArtinLSeries.CoreApproximation.MulLeMulOfNonnegLeftCeilMonoTheory.TsubLeTsubRightTsubLeSelfTheory

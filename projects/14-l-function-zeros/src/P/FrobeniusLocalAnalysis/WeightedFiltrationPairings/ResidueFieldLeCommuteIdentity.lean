@@ -51,23 +51,23 @@ theorem residueFieldLeCommuteIdentity (hH : GaloisPrimeEstimates.NeZeroMeasurabl
       fun y => ⟨(y.1, fun _ => y.2), rfl⟩
     exact IsUniformLocal.comp F.valuationIdentity_2 (cardEqFintypeCardCardSubtype _ hs)
   have hAlgebraMapIdentity_10 : IsUniformLocal (supportEqAlgebraMap F j) := submoduleSubmoduleHA (E' := fun ω k => F.elimInProof_4 k ω) (elimGt_17 F j)
-  have hArtinLSeriesIdentity_12 := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.distLePow_2 E.ℛ (a := F.y) (a' := F.y) hc1 hLamEqLogBound_2 hLamEqLogBound_2 (fun _ _ _ => le_rfl)
+  have argumentInProof_251 := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.distLePow_2 E.ℛ (a := F.y) (a' := F.y) hc1 hLamEqLogBound_2 hLamEqLogBound_2 (fun _ _ _ => le_rfl)
     hHts.2.2.2.2 hMonoInProof_6.2.2.2.2 hHts.2.2.2.2 hEvalAddMonoidHomIdentity hAlgebraMapIdentity_10 1 (Or.inl rfl) hInrGt_2
-  have hArtinLSeriesIdentity_9 := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.distLePow_2 E.ℛ (a := F.polynomialMvPolynomial) (a' := F.s) hc1 hLamEqLogBound existsSubalgebraIsAlgebraic
+  have argumentInProof_272 := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.distLePow_2 E.ℛ (a := F.polynomialMvPolynomial) (a' := F.s) hc1 hLamEqLogBound existsSubalgebraIsAlgebraic
     (ArtinLSeries.LocalResolutionData.OneLeDivIffIsGaloisTheory.localResolutionDataIdealInclusionLe F)
     hHX_6.2.2.2.2 hfsImpl.2.2.2.2 hHX_6.2.2.2.2 hEvalAddMonoidHomIdentity hAlgebraMapIdentity_10 1 (Or.inl rfl) hInrGt_2
   have cardInProof_8 := ArtinLSeries.LocalResolutionData.OneLeDivIffIsGaloisTheory.spanEqElim F hHts hMonoInProof_6 F.X F.valuationIdentity_2 j
-  have hArtinLSeriesIdentity_23 := ArtinLSeries.LocalResolutionData.OneLeDivIffIsGaloisTheory.spanEqElim F hHts hMonoInProof_6 (supportEqAlgebraMap F j) (elimGt_17 F j) j
+  have argumentInProof_262 := ArtinLSeries.LocalResolutionData.OneLeDivIffIsGaloisTheory.spanEqElim F hHts hMonoInProof_6 (supportEqAlgebraMap F j) (elimGt_17 F j) j
   have toLocInProof_2 := ArtinLSeries.LocalResolutionData.OneLeDivIffIsGaloisTheory.spanEqElim F hHX_6 hfsImpl F.X F.valuationIdentity_2 j
-  have hArtinLSeriesIdentity_26 := ArtinLSeries.LocalResolutionData.OneLeDivIffIsGaloisTheory.spanEqElim F hHX_6 hfsImpl (supportEqAlgebraMap F j) (elimGt_17 F j) j
+  have argumentInProof_265 := ArtinLSeries.LocalResolutionData.OneLeDivIffIsGaloisTheory.spanEqElim F hHX_6 hfsImpl (supportEqAlgebraMap F j) (elimGt_17 F j) j
   set ε := E.sc.e * E.sc.T ^ 2 with univErase_21
   have detLaw : dist (spanUniv_25 F (supportEqAlgebraMap F j)) F.Y ≤ ε := by
     show dist (E.ℛ.fractionRingAlgebraMap F.y F.q (supportEqAlgebraMap F j) ⊞₂ boxSum Finset.univ (fun k => E.ℛ.fractionRingAlgebraMap F.y F.q₁ (F.elimInProof_4 k)))
       (E.ℛ.fractionRingAlgebraMap F.y F.q F.X ⊞₂ boxSum Finset.univ (fun k => E.ℛ.fractionRingAlgebraMap F.y F.q₁ (F.elimInProof_4 k))) ≤ ε
-    rw [hArtinLSeriesIdentity_23, cardInProof_8]
+    rw [argumentInProof_262, cardInProof_8]
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero]
-    exact hArtinLSeriesIdentity_12
+    exact argumentInProof_251
   set u' := residueFieldInProof F (supportEqAlgebraMap F j) with hu'
   set u := F.p ⊞₂ F.matrixInProof_23 j with hu
   have derivationSubmodule : dist u' u ≤ ε := by
@@ -76,10 +76,10 @@ theorem residueFieldLeCommuteIdentity (hH : GaloisPrimeEstimates.NeZeroMeasurabl
       ((E.ℛ.fractionRingAlgebraMap F.polynomialMvPolynomial F.q F.X ⊞₂ boxSum Finset.univ (fun k => E.ℛ.fractionRingAlgebraMap F.s F.q₁ (F.elimInProof_4 k))) ⊞₂
         E.ℛ.fractionRingAlgebraMap F.c F.q (supportEqAlgebraMap F j)) ≤ ε
     refine (distBound _ _ _ _).trans ?_
-    rw [dist_self, add_zero, hArtinLSeriesIdentity_26, toLocInProof_2]
+    rw [dist_self, add_zero, argumentInProof_265, toLocInProof_2]
     refine (distBound _ _ _ _).trans ?_
     rw [dist_self, add_zero]
-    exact hArtinLSeriesIdentity_9
+    exact argumentInProof_272
   have nb : ∀ x y : E.w.W.M.F, radius (x ⊞₂ y) ≤ radius x + radius y := by
     intro x y
     show dist (x ⊞₂ y) 0 ≤ dist x 0 + dist y 0

@@ -203,11 +203,11 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
     have h2 := oneBound_61 w k
     push_cast
     nlinarith [apply_nonneg w (((δ + 2).factorial : ℕ) : F), apply_nonneg w (k : F)]
-  obtain ⟨M, c, X₁, hAevalEqZero, hPositionAbcAndLogarithmicRadical⟩ := position δ (unitClosedBallSubring w) G₁ x₁ isWeightedHomogeneousExpBound (isSmoothForm_4 hΔ isWeightedHomogeneousExpBound hu)
+  obtain ⟨M, c, X₁, hAevalEqZero, argumentInProof_299⟩ := position δ (unitClosedBallSubring w) G₁ x₁ isWeightedHomogeneousExpBound (isSmoothForm_4 hΔ isWeightedHomogeneousExpBound hu)
     heval ⟨i, hunit⟩ hfac
-  obtain ⟨D, hDv, hDd, hDr⟩ := aevalEqAlgebraMap hPositionAbcAndLogarithmicRadical
-  obtain ⟨ρ₁, hb₁⟩ := hPositionAbcAndLogarithmicRadical.2.2.2.2.2
-  have hbF := ((pointedInProof_2 δ (unitClosedBallSubring w) _ hPositionAbcAndLogarithmicRadical.1).2 _ X₁ ρ₁ hb₁).2.1 F (unitClosedBallSubring w).subtype
+  obtain ⟨D, hDv, hDd, hDr⟩ := aevalEqAlgebraMap argumentInProof_299
+  obtain ⟨ρ₁, hb₁⟩ := argumentInProof_299.2.2.2.2.2
+  have hbF := ((pointedInProof_2 δ (unitClosedBallSubring w) _ argumentInProof_299.1).2 _ X₁ ρ₁ hb₁).2.1 F (unitClosedBallSubring w).subtype
   let M' : GL (Fin 3) F := Matrix.GeneralLinearGroup.map (unitClosedBallSubring w).subtype M
   have hdetImpl : ((x i) • M'.1).det ≠ 0 := by
     rw [Matrix.det_smul]
@@ -235,7 +235,7 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
     congr 2
     field_simp
     rfl
-  obtain ⟨hreg, ρ', hb'⟩ := ((pointedInProof_2 δ F _ (hPositionAbcAndLogarithmicRadical.1.map (unitClosedBallSubring w).subtype)).2 _ _ _ hbF).2.2.2.1 N
+  obtain ⟨hreg, ρ', hb'⟩ := ((pointedInProof_2 δ F _ (argumentInProof_299.1.map (unitClosedBallSubring w).subtype)).2 _ _ _ hbF).2.2.2.1 N
     (Units.mk0 _ hc₂) G heq
   have isIntegralInProof_183 : N.1 *ᵥ ((unitClosedBallSubring w).subtype ∘ ![0, 1, 0]) = x := by
     funext k

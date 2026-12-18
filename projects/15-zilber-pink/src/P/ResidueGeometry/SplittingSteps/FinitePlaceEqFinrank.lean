@@ -114,7 +114,7 @@ theorem finitePlaceEqFinrank [Fintype Γ] (L : SubBoundedLatticeHomData W.M W.ma
     {N : ℕ} (hN : 0 < N) (hInfinitePlaceNonneg : 0 ≤ κ) (hκ : (A + τ) ^ 2 / N ≤ κ ^ 2) (hε₀ : 0 ≤ ε)
     (hε : 4 * π * N ^ 2 * R * (L.stepSub_2 ξ).toReal ≤ ε ^ 2) : ∃ ζ, L.stepSub_2 ζ ≠ ∞ ∧
       L.subalgebraEnd_2 ν ϑ z ζ ≤ L.subalgebraEnd_2 ν ϑ (fun i => pointSubmodule i ⊞₂ z i) ξ + A * (τ + κ + ε) + (τ + κ + ε) ^ 2 / 2 := by
-  obtain ⟨argumentInProof_131, g, rfl, hArithmeticRothAddGt⟩ := addGt_11 hE hi
+  obtain ⟨argumentInProof_131, g, rfl, argumentInProof_225⟩ := addGt_11 hE hi
   choose Ψ ev dg range _ using fun l => subEqApp L (g l)
   have hτ : 0 ≤ τ := dist_nonneg.trans (hx (Classical.arbitrary ι)).2.2
   obtain ⟨fin, deg, fib⟩ := stepSubDistinct_2 (u := fun l => Ψ l ξ) hν hπ hR (fun l => ⟨range l ξ R hξ,
@@ -129,7 +129,7 @@ theorem finitePlaceEqFinrank [Fintype Γ] (L : SubBoundedLatticeHomData W.M W.ma
     have move : dist (x i ⊞₂ z i) (pointSubmodule i ⊞₂ z i) ≤ τ := by
       simpa [dist_comm] using (distBound (x i) (z i) (pointSubmodule i) (z i)).trans
           (by simpa [dist_comm] using d)
-    have existsMatrixDiagonal := distLePow_45 hArithmeticRothAddGt hi n f (hz i) hN
+    have existsMatrixDiagonal := distLePow_45 argumentInProof_225 hi n f (hz i) hN
     have filterLeB : radius (x i ⊞₂ z i) ≤ A + τ := by
       linarith [distBound_65 (x i ⊞₂ z i) (pointSubmodule i ⊞₂ z i), hA i]
     have first : dist (spanToList (fun l => g l • (x i ⊞₂ z i)) N) (z i) ≤ κ := (abs_le_of_sq_le_sq'

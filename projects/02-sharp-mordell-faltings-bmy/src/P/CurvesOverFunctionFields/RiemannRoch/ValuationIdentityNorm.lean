@@ -277,7 +277,7 @@ theorem valuationIdentityNorm : PlaceConditionCondition_30 := by
   have hQMembership : ∀ Q ∈ S, Q.valuationIdentity (algebraMap F E t) = Q.hasDerivAtEqEta F := by
     intro Q hQ
     rw [hAintInProof k F E Q t ht0Impl, (hS Q).2 hQ, ht1Impl, mul_one]
-  have isDedekindDomainHeightOneSpectrum_8 : ∀ Q ∈ S, 0 < Q.hasDerivAtEqEta F := by
+  have argumentInProof_385 : ∀ Q ∈ S, 0 < Q.hasDerivAtEqEta F := by
     intro Q hQ
     by_contra h0
     have h0Impl : Q.hasDerivAtEqEta F = 0 := by omega
@@ -304,7 +304,7 @@ theorem valuationIdentityNorm : PlaceConditionCondition_30 := by
     have h := (Finset.sum_eq_zero_iff_of_nonneg fun Q hQ =>
       mul_nonneg (by positivity) (sub_nonneg.mpr (hc1 Q hQ))).1 hsum' Q hQ
     rcases mul_eq_zero.1 h with h | h
-    · have := isDedekindDomainHeightOneSpectrum_8 Q hQ; omega
+    · have := argumentInProof_385 Q hQ; omega
     · omega
   rw [hkeyImpl f hf]
   exact Finset.sum_congr rfl fun Q hQ => by rw [hc Q hQ, mul_one]

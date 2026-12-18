@@ -91,7 +91,7 @@ theorem matrixGt_51 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
   obtain ⟨hJ0Impl, hM1, hM2, hM3, containsSpecialLinearLog, logInProof_150, h5, hSide_11, hdescInProof_4⟩ := hJImpl _ (by omega) Θ B x w sc h η n m (σ ⊕ σ)
     (Fintype.card σ) N' eq (matrixInProof_291 a) (elimInProof_114 σ eq eq₂) U supportMonomial
   have hqf : elimInProof_64 σ (2 ^ eq) (2 ^ eq₂) = fun α => 2 ^ elimInProof_114 σ eq eq₂ α := funext (elimIdentity_56 eq eq₂)
-  have hArtinLSeriesFrame : ArtinLSeries.Frame c₀ sc (MeasurableCeilLtSelfPowTheory.expToNat hh hη existsCongr 0 (logInProof_3 η)) (2 * Θ) (eq * Real.log 2) N'
+  have argumentInProof_248 : ArtinLSeries.Frame c₀ sc (MeasurableCeilLtSelfPowTheory.expToNat hh hη existsCongr 0 (logInProof_3 η)) (2 * Θ) (eq * Real.log 2) N'
       (matrixOfApply_5 h η a) (elimInProof_64 σ (2 ^ eq) (2 ^ eq₂)) Ω := by
     rw [hqf]
     exact hClosedBallCons
@@ -150,7 +150,7 @@ theorem matrixGt_51 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
     ⟨hIsRatIdentity X hX, le_trans (dist_triangle _ _ _) (le_trans (add_le_add (hn0Impl X hX) (realInProof_56 X hX)) coreInProof_4)⟩
   have hI : ValuationSubringDistCondition w.A := fun ℓ x x' hx hx' => distIdentity_22 w.exact ℓ hx hx'
   obtain ⟨submoduleInProof_35, hNBound_4, y', -, hnr, hrtImpl, hmdImpl, hkp, algebraMapInProof_147⟩ := hRMembership w hI sc (MeasurableCeilLtSelfPowTheory.expToNat hh hη existsCongr 0 (logInProof_3 η))
-    (2 * Θ) (eq * Real.log 2) separableInProof_20 σ σ N' (matrixOfApply_5 h η a) (elimInProof_64 σ (2 ^ eq) (2 ^ eq₂)) Ω hArtinLSeriesFrame J M realInProof_76 hM2 hQLeSide q'
+    (2 * Θ) (eq * Real.log 2) separableInProof_20 σ σ N' (matrixOfApply_5 h η a) (elimInProof_64 σ (2 ^ eq) (2 ^ eq₂)) Ω argumentInProof_248 J M realInProof_76 hM2 hQLeSide q'
     hOneLeIffNeZeroIdentity_2 hLogBound_66 ζ' hζ' (famBox_9 N' s.y) _ _ _ (e + 2 / sc.T) hy₀ coreInProof_15 coreInProof_18 hCorePowBound_11 (by rw [hβ]; exact hCorePowBound_2) hCorePowBound_7 hCorePowBound hCorePowBound_3 hCorePowBound_5
     ((h * sc.T) ^ 2) sc.T (1 / sc.T) hHfLe toNNRealSubmodule (by rw [hβ]; exact powBoundInProof_3) (by rw [hβ]; exact addLePow)
   have hErrBound : 0 ≤ ResidueFamilyEstimates.oneInProof sc 9 := Real.rpow_nonneg (by linarith) _

@@ -74,15 +74,15 @@ theorem divPosFieldSimp (hSNC : IsStrictNormalCrossingsDivisor idealSheafData_2)
       rw [hξ, hdegImpl] at ht
       simp only [discr_rat] at key
       have hAbsPosIdentity : (0 : ℝ) < finrank ℚ L := by exact_mod_cast Module.finrank_pos
-      have hAbcStatementEqHeight : AbcStatement.ht ξ = Height.logHeight₁ ξ / finrank ℚ L := rfl
+      have argumentInProof_220 : AbcStatement.ht ξ = Height.logHeight₁ ξ / finrank ℚ L := rfl
       simp only [Int.cast_one, abs_one, Real.log_one, sub_zero, Nat.cast_zero, zero_add] at key
       have hH : Height.logHeight (![1, ξ] : Fin (toBaseDim.M + 1) → L) /
           (finrank ℚ L : ℝ) = AbcStatement.ht ξ := by
-        rw [hAbcStatementEqHeight]
+        rw [argumentInProof_220]
         exact congrArg (· / (finrank ℚ L : ℝ)) (hRootInProof_5 L ξ)
       have hHImpl : Height.logHeight (![1, ξ] : Fin (1 + 1) → L) / (finrank ℚ L : ℝ) =
           AbcStatement.ht ξ := by
-        rw [hAbcStatementEqHeight]
+        rw [argumentInProof_220]
         exact congrArg (· / (finrank ℚ L : ℝ)) (hRootInProof_5 L ξ)
       rw [hH, hHImpl] at key
       have h2 : (1 - ε') * AbcStatement.ht ξ ≤ AbcStatement.logarithmicRadical x + Real.log |(discr F : ℝ)| / d + C := by

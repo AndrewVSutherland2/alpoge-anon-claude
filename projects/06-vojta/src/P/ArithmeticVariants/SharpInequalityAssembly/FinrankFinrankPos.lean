@@ -358,7 +358,7 @@ theorem finrankFinrankPos_30 : NumberFieldCardCondition_21 := by
       rw [hPadicIntEqMul, map_div₀, hPadicNorm_3, hPadicNorm_3]
     simp only [Algebra.algebraMap_self, RingHom.coe_id, Function.id_comp] at hIsAlgebraicEqBy_5
     simp only [infinitePlaceInProof_41] at hIsAlgebraicEqBy_5
-    set VojtaEffectiveImpl := 𝒮.valuationIdentity_9 (φ ∘ c) (φ ∘ t) (φ ϑ) (Sum.elim (z (b' b)) normBoundInProof) l with vojtaEffectiveValuationIdentity
+    set VojtaEffectiveImpl := 𝒮.valuationIdentity_9 (φ ∘ c) (φ ∘ t) (φ ϑ) (Sum.elim (z (b' b)) normBoundInProof) l with argumentInProof_394
     let v' : Fin s → ℚ := fun j => K * Algebra.trace ℚ E (ω' b * normBoundInProof j)
     have hdir : Sum.elim (fun k => ((z' b k : ℤ) : ℚ)) v' =
         fun k => (K : ℚ) * Algebra.trace ℚ E (ω' b * (Sum.elim (z (b' b)) normBoundInProof) k) := by

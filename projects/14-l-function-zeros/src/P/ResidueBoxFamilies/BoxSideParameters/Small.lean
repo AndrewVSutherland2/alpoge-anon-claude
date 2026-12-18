@@ -177,7 +177,7 @@ set_option maxHeartbeats 800000 in
 theorem sqrtBound {C A₁ a x : ℝ} {L r N₀ κ N' N'' : ℕ} {carrierInProof_14 hOneNeZero hOrder_17 nEq_2 : ℝ} (hcomapImpl : 1 ≤ C) (hA : 20 ≤ A₁)
     (hXBound_8 : 1000 ≤ x) (hL : (L : ℝ) ≤ x ^ a) (hrx : (r : ℝ) + 1 ≤ x) (hN₀ : N₀ = algebraMapNeZero a x)
     (hκ : κ = kappa A₁ x) (hN' : N' = matrixEqN C A₁ a x) (hNLeM : N'' = n2Impl C A₁ a x) (cardInProof_131 : carrierInProof_14 = firstScale a x)
-    (hArtinLSeriesIdentity_6 : hOneNeZero = secondScale C A₁ a x) (hAevalDistinctIdentity_3 : hOrder_17 = aevalDistinct_6 C A₁ a x) (hAevalDistinctIdentity_4 : nEq_2 = aevalDistinct_8 C A₁ a x) :
+    (argumentInProof_269 : hOneNeZero = secondScale C A₁ a x) (hAevalDistinctIdentity_3 : hOrder_17 = aevalDistinct_6 C A₁ a x) (hAevalDistinctIdentity_4 : nEq_2 = aevalDistinct_8 C A₁ a x) :
     x ≤ carrierInProof_14 ∧ carrierInProof_14 ≤ hOneNeZero ∧ hOneNeZero ≤ hOrder_17 ∧ hOrder_17 ≤ nEq_2 ∧ nEq_2 ≤ x ^ depInProof_5 C A₁ a ∧ ((N₀ * κ : ℕ) : ℝ) ≤ hOneNeZero ∧
       hOrder_17 ^ C ≤ nEq_2 ∧ 1 ≤ κ ∧ 1 ≤ N' ∧ 1 ≤ N'' ∧ (N' : ℝ) ≤ nEq_2 ∧ (N'' : ℝ) ≤ x ^ depInProof_5 C A₁ a ∧
       ((L * (r + 1) * N₀ * κ * N' * (r + 1) : ℕ) : ℝ) ≤ nEq_2 := by
@@ -194,7 +194,7 @@ theorem sqrtBound {C A₁ a x : ℝ} {L r N₀ κ N' N'' : ℕ} {carrierInProof_
   have hAsIdealIffValuation : depInProof_5 C A₁ a = 200 * C * u * k ^ 3 + 2 * A₁ + 20 := by unfold depInProof_5; rw [hUEqTwo, hNInProof_22]
   have e1 : carrierInProof_14 = x ^ u := by rw [cardInProof_131, ← hUEqTwo]; rfl
   have e2 : hOneNeZero = x ^ (u * k) := by
-    rw [hArtinLSeriesIdentity_6]; unfold secondScale firstScale; rw [powIdentity_810 hx0.le, hUEqTwo, hNInProof_22]
+    rw [argumentInProof_269]; unfold secondScale firstScale; rw [powIdentity_810 hx0.le, hUEqTwo, hNInProof_22]
   have e3Impl : hOrder_17 = x ^ (u * k * k) := by
     rw [hAevalDistinctIdentity_3]; unfold aevalDistinct_6 secondScale firstScale; rw [powIdentity_810 hx0.le, powIdentity_810 hx0.le, hUEqTwo, hNInProof_22]
   have e4 : nEq_2 = x ^ (u * k * k * (30 * k)) := by

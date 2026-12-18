@@ -376,7 +376,7 @@ theorem intermediateFieldAdjoin_45 {C E : Type} [Field C] [Field E] [Algebra C E
   exact IntermediateField.fg_adjoin_of_finite (hG.preimage (fun a _ b _ h => Subtype.ext h))
 
 theorem haveICharZero_10 (lamInProof_83 : UnlikelyIntersections.S.IsAlgClosedCharZeroCondition_17) (lamInProof_79 : UnlikelyIntersections.S.MvPolynomialAevalCondition_26) : UnlikelyIntersections.S.IsAlgClosedCharZeroCondition_20 := by
-  intro C F _ _ _ _ _ D hkerImpl ι _ _ t P Q R hDt hQR isDedekindDomainHeightOneSpectrum_8
+  intro C F _ _ _ _ _ D hkerImpl ι _ _ t P Q R hDt hQR argumentInProof_385
   haveI : CharZero F := charZero_of_injective_algebraMap (algebraMap C F).injective
   have hroots : ∀ i, ∃ e0 e1 : AlgebraicClosure F,
       e0 ^ 3 - 3 * algebraMap F (AlgebraicClosure F) (Q i) * e0 +
@@ -438,7 +438,7 @@ theorem haveICharZero_10 (lamInProof_83 : UnlikelyIntersections.S.IsAlgClosedCha
       D' (MvPolynomialIsAlgClosedCondition i) = D' (finrankEqLinearMap i) * (4 * (MulIdentityMvPolynomialCondition i * MvPolynomialIsAlgClosedCondition i - RE i)) ∧
       D' (RE i) = D' (finrankEqLinearMap i) * (6 * (MulIdentityMvPolynomialCondition i * RE i - MvPolynomialIsAlgClosedCondition i ^ 2)) := by
     intro i
-    simp only [MulIdentityMvPolynomialCondition, MvPolynomialIsAlgClosedCondition, RE, finrankEqLinearMap, hERk_7, (isDedekindDomainHeightOneSpectrum_8 i).1, (isDedekindDomainHeightOneSpectrum_8 i).2.1, (isDedekindDomainHeightOneSpectrum_8 i).2.2, map_mul, map_sub,
+    simp only [MulIdentityMvPolynomialCondition, MvPolynomialIsAlgClosedCondition, RE, finrankEqLinearMap, hERk_7, (argumentInProof_385 i).1, (argumentInProof_385 i).2.1, (argumentInProof_385 i).2.2, map_mul, map_sub,
       map_pow, map_ofNat]
     exact ⟨trivial, trivial, trivial⟩
   have hAlgebraMapDistinct_19 : ∀ i, D' (finrankEqLinearMap i) ≠ 0 := fun i h => hDt i ((algebraMap F E).injective (by

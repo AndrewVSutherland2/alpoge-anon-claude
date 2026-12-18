@@ -18,7 +18,7 @@ variable {K M : Type} [Field K] [NumberField K] [Field M] [NumberField M] [Algeb
 
 theorem localIndexLeSubgroup (m : Ideal (𝓞 K)) (hm : m ≠ ⊥) (T : Finset (Ideal (𝓞 K)))
     (hT : ∀ p ∈ T, p.IsMaximal ∧ ¬ m ≤ p)
-    (isDedekindDomainHeightOneSpectrum_8 : ∀ p : Ideal (𝓞 K), p.IsMaximal → IdealIsMaximalCondition K M p → m ≤ p)
+    (argumentInProof_385 : ∀ p : Ideal (𝓞 K), p.IsMaximal → IdealIsMaximalCondition K M p → m ≤ p)
     (hM : IdealSpanCondition_4 M fun Q => Q.under (𝓞 K) ∈ T) :
     (∏ p ∈ T ∪ valueEqZero_7 K m, localIndexImpl K M p (finInf K m p)) * 2 ^ (infinitePlaceIsReal_2 K M).card ≤
       cardQuotInProof K M m *

@@ -292,7 +292,7 @@ theorem eqZeroOrPosSubsingleton : ArithmeticAbelianHeightsCondition_59 := by
     intro τ' hτ'
     obtain ⟨s, A, N, hs, -, h⟩ := hθ τ' hτ'
     exact ⟨s, hs, fun c => by simpa [expInProof] using h 0 c⟩
-  obtain ⟨hden, hSiegelIdentity, -⟩ := toBlocksInProof_3 g γ hγ τ hτ
+  obtain ⟨hden, argumentInProof_353, -⟩ := toBlocksInProof_3 g γ hγ τ hτ
   obtain ⟨ε, hε, hAddBound_32, -⟩ := smoothModel g M τ hτ
   set Φ := matrixInProof_918 γ τ with depInProof_147
   set F : Option (arithmeticAbelianHeights g) → (arithmeticAbelianHeights g → ℂ) → ℂ :=
@@ -302,7 +302,7 @@ theorem eqZeroOrPosSubsingleton : ArithmeticAbelianHeightsCondition_59 := by
   have hF : ∀ s, DifferentiableAt ℂ (F s) 0 :=
     fun s => differentiableAtGtMatrix_4 smoothModel hτ (f s)
   have hG : ∀ s, DifferentiableAt ℂ (G s) 0 :=
-    fun s => differentiableAtGtMatrix_4 smoothModel hSiegelIdentity (π (f s))
+    fun s => differentiableAtGtMatrix_4 smoothModel argumentInProof_353 (π (f s))
   have mvPowerSeriesConstantCoeff_4 : Φ 0 = 0 := matrixEqZero_136 γ τ
   have hΦ : DifferentiableAt ℂ Φ 0 := differentiableAtMatrix_3 γ τ hden.ne_zero
   have valuationAlgebraMap_5 : ∀ᶠ t in 𝓝 (0 : arithmeticAbelianHeights g → ℂ), SiegelImpl (matrixInProof_77 τ t) :=
@@ -311,7 +311,7 @@ theorem eqZeroOrPosSubsingleton : ArithmeticAbelianHeightsCondition_59 := by
       matrixInProof_77 (matrixInProof_70 γ τ) (Φ t) = matrixInProof_70 γ (matrixInProof_77 τ t) := by
     filter_upwards [valuationAlgebraMap_5] with t ht
     rw [depInProof_147, matrixInProof_918, matrixEqAdd_27 _ _
-      (((toBlocksInProof_3 g γ hγ _ ht).2.1.1).sub hSiegelIdentity.1), add_sub_cancel]
+      (((toBlocksInProof_3 g γ hγ _ ht).2.1.1).sub argumentInProof_353.1), add_sub_cancel]
   obtain ⟨s₀, hs₀⟩ : ∃ s₀, expInProof M τ (f s₀) ≠ 0 := by
     by_contra h
     push Not at h

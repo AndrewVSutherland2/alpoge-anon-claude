@@ -163,7 +163,7 @@ private theorem siegelGtAdd_2 (M : ℕ)
       abel
     rw [e]
     exact h₀.1.add (hΔ.smul _)
-  have hSiegelEqBy_2 : ∀ ν ∈ ball μ₀ ρ, SiegelImpl (τ₀ + ν • Δ) := by
+  have argumentInProof_351 : ∀ ν ∈ ball μ₀ ρ, SiegelImpl (τ₀ + ν • Δ) := by
     intro ν hν
     refine ⟨hsymm ν, Matrix.PosDef.of_dotProduct_mulVec_pos ?_ fun x hx => ?_⟩
     · ext i j
@@ -250,7 +250,7 @@ private theorem siegelGtAdd_2 (M : ℕ)
     exact differentiableOn_tsum_of_summable_norm hsum (fun n => (finiteDimensionalInProof_43 n).differentiableOn)
       isOpen_ball hbound
   filter_upwards [ball_mem_nhds μ₀ kInProof] with ν hν
-  exact ⟨hSiegelEqBy_2 ν hν, fun c => (hdiff c).differentiableAt (isOpen_ball.mem_nhds hν)⟩
+  exact ⟨argumentInProof_351 ν hν, fun c => (hdiff c).differentiableAt (isOpen_ball.mem_nhds hν)⟩
 
 private theorem differentiableAtGtAeval {σ : Type} {x : ℂ → σ → ℂ} {μ : ℂ}
     (hx : ∀ i, DifferentiableAt ℂ (fun ν => x ν i) μ) (P : MvPolynomial σ ℂ) :

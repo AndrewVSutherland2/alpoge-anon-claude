@@ -189,15 +189,15 @@ private theorem existsRangeAlgebraicIndependent {τ γ : Type} (y : τ → K) (c
       AlgebraicIndependent ℚ ((↑) : J → K) ∧ (∀ i, IsAlgebraic (Algebra.adjoin ℚ B) (c i)) ∧
       ∀ a : K, IsAlgebraic (Algebra.adjoin ℚ (Set.range y)) a → IsAlgebraic (Algebra.adjoin ℚ J) a := by
   obtain ⟨B, hB⟩ := (AlgebraicIndependent.matroid ℚ K).exists_isBasis (Set.range c) (by simp)
-  obtain ⟨J, hJImpl, hBLeSubmoduleSystem⟩ := hB.indep.subset_isBasis_of_subset (X := B ∪ Set.range y) Set.subset_union_left
+  obtain ⟨J, hJImpl, argumentInProof_276⟩ := hB.indep.subset_isBasis_of_subset (X := B ∪ Set.range y) Set.subset_union_left
     (by simp)
   have hB' := AlgebraicIndependent.matroid_isBasis_iff.mp hB
   have hJ' := AlgebraicIndependent.matroid_isBasis_iff.mp hJImpl
-  refine ⟨B, J, hB'.2.1, hJ'.2.1, hBLeSubmoduleSystem, hJ'.1, fun i => hB'.2.2 _ ⟨i, rfl⟩, fun a ha => ?_⟩
+  refine ⟨B, J, hB'.2.1, hJ'.2.1, argumentInProof_276, hJ'.1, fun i => hB'.2.2 _ ⟨i, rfl⟩, fun a ha => ?_⟩
   exact (AlgebraicIndependent.isAlgebraic_adjoin_iff_of_matroid_isBasis hJImpl).mpr
     (IsAlgebraic.tower_top_of_subalgebra_le (Algebra.adjoin_mono Set.subset_union_right) ha)
 
-private theorem algebraicIndependentGt_11 {γ : Type} (c : γ → K) (B J : Set K) (hBLeSubmoduleSystem : B ⊆ J)
+private theorem algebraicIndependentGt_11 {γ : Type} (c : γ → K) (B J : Set K) (argumentInProof_276 : B ⊆ J)
     (hJImpl : AlgebraicIndependent ℚ ((↑) : J → K)) (hc : ∀ i, IsAlgebraic (Algebra.adjoin ℚ B) (c i)) :
     AlgebraicIndependent (IntermediateField.adjoin (IntermediateField.adjoin ℚ B) (Set.range c))
       (fun j : {j : J | (j : K) ∉ B} => ((j : J) : K)) := by
@@ -206,7 +206,7 @@ private theorem algebraicIndependentGt_11 {γ : Type} (c : γ → K) (B J : Set 
   have himgImpl : ((↑) : J → K) '' {j : J | (j : K) ∈ B} = B := by
     ext a; constructor
     · rintro ⟨j, hj, rfl⟩; exact hj
-    · intro ha; exact ⟨⟨a, hBLeSubmoduleSystem ha⟩, ha, rfl⟩
+    · intro ha; exact ⟨⟨a, argumentInProof_276 ha⟩, ha, rfl⟩
   rw [himgImpl] at h1
   have h2 := IntermediateField.algebraicIndependent_adjoin_iff.mpr h1
   have halg : Algebra.IsAlgebraic (IntermediateField.adjoin ℚ B)
@@ -261,7 +261,7 @@ theorem hGGHspan : FactorialConditionMonicCondition := by
   have hG := hL.1
   have bBound_14 : ∀ b, b ≤ G b := fun b => le_trans (by omega) (mulLePow_3 hG b)
   have hg3 := mulLePow_3 hG g
-  obtain ⟨B, J, hBc, sumAlgEquivInProof, hBLeSubmoduleSystem, hJImpl, hCBound_2, hHJsub⟩ := existsRangeAlgebraicIndependent E.y c
+  obtain ⟨B, J, hBc, sumAlgEquivInProof, argumentInProof_276, hJImpl, hCBound_2, hHJsub⟩ := existsRangeAlgebraicIndependent E.y c
   have hFiniteRangeIdentity_2 : J.Finite := ((Set.finite_range c).union (Set.finite_range E.y)).subset
     (sumAlgEquivInProof.trans (Set.union_subset_union_left _ hBc))
   have : Fintype J := hFiniteRangeIdentity_2.fintype
@@ -293,7 +293,7 @@ theorem hGGHspan : FactorialConditionMonicCondition := by
   set t : Set J := {j : J | (j : E.K) ∉ B}
   set u : t → E.K := fun j => ((j : J) : E.K)
   have hu : AlgebraicIndependent (IntermediateField.adjoin (IntermediateField.adjoin ℚ B) (Set.range c)) u :=
-    algebraicIndependentGt_11 c B J hBLeSubmoduleSystem hJImpl hCBound_2
+    algebraicIndependentGt_11 c B J argumentInProof_276 hJImpl hCBound_2
   have hAlgebraMapNonneg : ∀ i, c i ∈ IntermediateField.adjoin (IntermediateField.adjoin ℚ B) (Set.range c) := fun i =>
     IntermediateField.subset_adjoin _ _ ⟨i, rfl⟩
   have hIntermediateFieldEqBy_10 : ∀ a ∈ gen c, a ∈ IntermediateField.adjoin (IntermediateField.adjoin ℚ B) (Set.range c) := by

@@ -244,19 +244,19 @@ theorem matrixIdentityBound_4 (k H : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (E : h.
     intro X hX
     rw [SubmoduleSystem.Sub.hIdentity, hToFIdentity, hToFMatrix, NormExpIMulOfRealSubOneLeMonoFunTheory.submoduleSystemIdentity_3 h hc]
     exact CoeffZeroProdSumAntidiagonalEqSumTheory.submoduleSystemEqX (CoeffZeroProdSumAntidiagonalEqSumTheory.toFNeZero E b) hX
-  have hSubmoduleSystemSub : SubmoduleSystem.Sub.map ((toF (trdegEqCardinal E b) : Matrix (Fin k × Fin (2 * b)) (Fin (evalIdentity k b)) L) *
+  have argumentInProof_382 : SubmoduleSystem.Sub.map ((toF (trdegEqCardinal E b) : Matrix (Fin k × Fin (2 * b)) (Fin (evalIdentity k b)) L) *
       (toF (isPullbackSpec E b) : Matrix (Fin (evalIdentity k b)) (Fin k × Fin (2 * b)) L)) (subInProof_38 h z b ⊓ subInProof_38 h u b) ≤
         subInProof_38 h z b ⊓ subInProof_38 h u b :=
     le_inf ((SubmoduleSystem.Sub.monoIdentity _ inf_le_left).trans (CoeffZeroProdSumAntidiagonalEqSumTheory.submoduleSystemBound_6 E z b))
       ((SubmoduleSystem.Sub.monoIdentity _ inf_le_right).trans (CoeffZeroProdSumAntidiagonalEqSumTheory.submoduleSystemBound_6 E u b))
-  rw [← hLen_6, hkeyImpl _ (CoeffZeroProdSumAntidiagonalEqSumTheory.submoduleSystemBound_6 E u b), hkeyImpl _ hSubmoduleSystemSub] at s2
+  rw [← hLen_6, hkeyImpl _ (CoeffZeroProdSumAntidiagonalEqSumTheory.submoduleSystemBound_6 E u b), hkeyImpl _ argumentInProof_382] at s2
   have hmono := (FiniteMassSubmoduleSystem.strictMono_rank (M := h.W.M) (ι := Fin k × Fin (2 * b))).monotone
   have ha1Impl : 0 ≤ FiniteMassSubmoduleSystem.rank (subInProof_38 h z b) - FiniteMassSubmoduleSystem.rank (subInProof_38 h z b ⊓ subInProof_38 h u b) := sub_nonneg.2 (hmono inf_le_left)
   have ha2Impl : 0 ≤ FiniteMassSubmoduleSystem.rank (subInProof_38 h u b) - FiniteMassSubmoduleSystem.rank (subInProof_38 h z b ⊓ subInProof_38 h u b) := sub_nonneg.2 (hmono inf_le_right)
   have hEvalIdentityIdentity_9 := (FiniteMassSubmoduleSystem.strictMono_rank (M := h.W.M) (ι := Fin (evalIdentity k b))).monotone
   have hIdealEqHa_2 : 0 ≤ FiniteMassSubmoduleSystem.rank (SubmoduleSystem.Sub.map (toF Q) (subInProof_38 h u b)) - FiniteMassSubmoduleSystem.rank (SubmoduleSystem.Sub.map (toF Q) (subInProof_38 h z b ⊓ subInProof_38 h u b)) :=
     sub_nonneg.2 (hEvalIdentityIdentity_9 (SubmoduleSystem.Sub.monoIdentity _ inf_le_right))
-  have hSubmoduleSystemBound : FiniteMassSubmoduleSystem.rank (SubmoduleSystem.Sub.map (toF Q) (subInProof_38 h u b)) - FiniteMassSubmoduleSystem.rank (SubmoduleSystem.Sub.map (toF Q) (subInProof_38 h z b ⊓ subInProof_38 h u b)) ≤
+  have argumentInProof_369 : FiniteMassSubmoduleSystem.rank (SubmoduleSystem.Sub.map (toF Q) (subInProof_38 h u b)) - FiniteMassSubmoduleSystem.rank (SubmoduleSystem.Sub.map (toF Q) (subInProof_38 h z b ⊓ subInProof_38 h u b)) ≤
       FiniteMassSubmoduleSystem.rank (subInProof_38 h u b) - FiniteMassSubmoduleSystem.rank (subInProof_38 h z b ⊓ subInProof_38 h u b) := by
     have e1 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (toF Q : Matrix (Fin (evalIdentity k b)) (Fin k × Fin (2 * b)) L) (subInProof_38 h u b)
     have e2 := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (toF Q : Matrix (Fin (evalIdentity k b)) (Fin k × Fin (2 * b)) L) (subInProof_38 h z b ⊓ subInProof_38 h u b)
@@ -273,7 +273,7 @@ theorem matrixIdentityBound_4 (k H : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ (E : h.
   have hLogEqBy_35 : 0 ≤ Real.log (⌈A * (2 * (2 * (H : ℝ) + 1) * Cb) ^ evalIdentity k b⌉₊ : ℝ) :=
     Real.log_nonneg (by exact_mod_cast hN2)
   have p1 := mul_le_mul_of_nonneg_left logInProof_152 ha1Impl
-  have p2 := mul_le_mul_of_nonneg_right hSubmoduleSystemBound hLogEqBy_35
+  have p2 := mul_le_mul_of_nonneg_right argumentInProof_369 hLogEqBy_35
   have p3Impl := mul_le_mul_of_nonneg_left hLogIdentity_3 ha2Impl
   have q1Impl := mul_nonneg (mul_nonneg hc1 hb0Impl) ha2Impl
   have q2Impl := mul_nonneg (mul_nonneg hc2Impl hb0Impl) ha1Impl

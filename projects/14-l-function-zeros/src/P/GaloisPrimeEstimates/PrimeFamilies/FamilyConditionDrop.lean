@@ -47,7 +47,7 @@ theorem PairMemDomUpperData.FamilyCondition.drop {w : PairMemDomUpperData} {ω :
   have hu' : IsRat w.d u (S ^ 3 + S⁻¹ ^ 9 / 2) (B + S ^ 30) :=
     hu.mono le_rfl (by have := algebraMapLePow hS hG1Impl hreg.2.2.1 hN2; linarith)
   have inlInProof_57 : 0 ≤ rankLeMinpoly S := by unfold rankLeMinpoly; positivity
-  have nonnegativeInProof_9 : S ^ 3 + S⁻¹ ^ 9 / 2 ≤ S ^ 7 := by
+  have argumentInProof_388 : S ^ 3 + S⁻¹ ^ 9 / 2 ≤ S ^ 7 := by
     have h1 : S ^ 3 * 2 ≤ S ^ 7 := by
       have : S ^ 7 = S ^ 3 * S ^ 4 := by ring
       rw [this]
@@ -55,7 +55,7 @@ theorem PairMemDomUpperData.FamilyCondition.drop {w : PairMemDomUpperData} {ω :
       nlinarith [pow_pos hS0 3]
     have h2 : (1 : ℝ) ≤ S ^ 3 := one_le_pow₀ (by linarith)
     linarith
-  refine w.oneDivLeOneDivOfLeSqrtLog hreg ha hu' nonnegativeInProof_9 E (fun P hP => ?_) rEqZero (by linarith) hfe ?_
+  refine w.oneDivLeOneDivOfLeSqrtLog hreg ha hu' argumentInProof_388 E (fun P hP => ?_) rEqZero (by linarith) hfe ?_
   · obtain ⟨hH, -⟩ := hEE P hP
     exact ⟨(indepGt_11 hH.1).1, fun α => (hH.2 (Sum.inl α)).trans (by linarith)⟩
   · have hε : S⁻¹ ^ 9 / 2 + S⁻¹ ^ 9 / 2 ≤ S⁻¹ ^ 9 := by ring_nf; exact le_rfl

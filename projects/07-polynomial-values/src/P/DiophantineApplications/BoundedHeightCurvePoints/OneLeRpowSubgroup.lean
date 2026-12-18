@@ -111,10 +111,10 @@ theorem oneLeRpowSubgroup (thin : MvPolynomialTotalDegreeCondition_41) (G G' : �
     have h2 : (2 : ℝ) ≤ G n := by exact_mod_cast (hG.1.addBound_4 n).trans' (by omega)
     exact key _ (by linarith)
   obtain ⟨I', h, hh, hAevalIdentity_14, consValFinOne, hzeroImpl⟩ := thin n (m + 1) I hI hdim
-  have hLogLeAbcStatement : X ≤ Real.exp (max 1 (Real.log X)) :=
+  have argumentInProof_292 : X ≤ Real.exp (max 1 (Real.log X)) :=
     (Real.exp_log (by linarith)).symm.le.trans (Real.exp_le_exp.2 (le_max_right _ _))
   rcases space n m (max 1 (Real.log X)) h I' T (by omega) (le_max_left _ _) hh hAevalIdentity_14 consValFinOne
-      (fun x hx => ⟨fun i => ((hT x hx).1 i).trans hLogLeAbcStatement, hzeroImpl x (hT x hx).2.1⟩) with
+      (fun x hx => ⟨fun i => ((hT x hx).1 i).trans argumentInProof_292, hzeroImpl x (hT x hx).2.1⟩) with
     valuationCondition_94 | ⟨p, T', hsub, hcard, hdegImpl, hparImpl⟩
   · calc (T.card : ℝ) ≤ G n * Real.exp (max 1 (Real.log X) / (n + 1)) := valuationCondition_94
       _ ≤ G n * (3 * X ^ (1 / (n + 1) : ℝ)) := mul_le_mul_of_nonneg_left (expBound_4 hX n) hG0Impl

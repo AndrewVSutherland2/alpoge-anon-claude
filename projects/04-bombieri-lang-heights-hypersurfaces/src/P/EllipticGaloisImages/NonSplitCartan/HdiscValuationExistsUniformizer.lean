@@ -14,7 +14,7 @@ open AbcStatement IsDedekindDomain NumberField
 
 theorem hdiscValuationExistsUniformizer : NumberFieldIsGaloisCondition_30 := by
   intro F L _ _ _ _ _ l w hSubmoduleLeM hl hdisc hw
-  obtain ⟨P, hValueNonneg_30, isDedekindDomainHeightOneSpectrum_8⟩ := asIdealStrictBound hl hdisc
+  obtain ⟨P, hValueNonneg_30, argumentInProof_385⟩ := asIdealStrictBound hl hdisc
   obtain ⟨a, hAsIdealIffValuation⟩ := asIdealIffValuation_3 hl w hw hSubmoduleLeM P hValueNonneg_30
   obtain ⟨π, hπ⟩ := P.valuation_exists_uniformizer' F
   have hordImpl : vAdd P (π : F) = 1 := by

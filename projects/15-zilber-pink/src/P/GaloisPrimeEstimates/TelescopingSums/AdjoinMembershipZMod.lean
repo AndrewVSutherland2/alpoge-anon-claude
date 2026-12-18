@@ -75,7 +75,7 @@ theorem AdjoinMembershipNeZeroScData.matrixConditionEqSubmoduleMatrix_2 (hH : Ne
   have hUe : sU.e = s.T ^ 2 * s.e := hU.2.2.2.2.2.2.1
   obtain ⟨adjoinMembership_3, JB, adjoinMembership_35, J, hJA, hJB⟩ := hJImpl D hcJ hk hc s s₁ hs h₁
   have submoduleZMod_127 := TilesIsGaloisTheory.distLeAdd_25 D hLeMaxRightIdentity_23 hs h₁ hU adjoinMembership_3 JB adjoinMembership_35 J
-  have hArtinLSeriesIdentity_3 := PairMemDomUpperData.distLeSqrt_2 (w := w) s s₁ D.g D.σ (fun i : κ × Fin D.N => D.finiteTypeEqSpec i.1)
+  have argumentInProof_266 := PairMemDomUpperData.distLeSqrt_2 (w := w) s s₁ D.g D.σ (fun i : κ × Fin D.N => D.finiteTypeEqSpec i.1)
     (fun i => D.iA i.1) (fun i => D.tA i.1) (m0 := w.m0) (v₁ := D.v₁) (q := powIdentityMembership) (M := fun i => D.M i.1)
     (v' := fun i => D.v' i.1) (adjoinMembership := fun i => adjoinMembership i.1)
     (fun i => by rw [D.hAdjoinMembershipEqProd i.1]; simp only [AdjoinMembershipNeZeroScData.M, AdjoinMembershipNeZeroScData.N₀]; ring) (fun i => D.hAdjoinMembershipIdentity i.1)
@@ -109,7 +109,7 @@ theorem AdjoinMembershipNeZeroScData.matrixConditionEqSubmoduleMatrix_2 (hH : Ne
         entropyFiltration w.W (fun o i => zModExpIdentity_2 w.m0 (D.M i.1) D.v₁ (adjoinMembership i.1) (X i o)) := by
       simp only [AdjoinMembershipNeZeroScData.adjoinMembershipZMod, PairMemDomUpperData.spanUniv_2, hJA, hJB]
     rw [e1]
-    refine hArtinLSeriesIdentity_3.trans ?_
+    refine argumentInProof_266.trans ?_
     rw [Fintype.card_prod, Fintype.card_fin]
     push_cast
     exact mul_le_mul_of_nonneg_right hρ (Real.sqrt_nonneg _)
@@ -119,7 +119,7 @@ theorem AdjoinMembershipNeZeroScData.matrixConditionEqSubmoduleMatrix_2 (hH : Ne
   · rw [hswap]
     have h := PairMemDomUpperData.matrixLeLog_2 w (fun i : κ × Fin D.N => J i.1) (TilesIsGaloisTheory.submoduleExpIdentity_11 D X)
       (fun i o => D.toNNRealInProof_11 X i o) Z subringMvPolynomial naturalInProof_41 overIndep_2 ⟨hCsubN, modMonomialInProof⟩ D.N₀ (θ := 1 / s.T) hHsnIdentity
-    clear hC hF hJImpl submoduleZMod_127 hArtinLSeriesIdentity_3
+    clear hC hF hJImpl submoduleZMod_127 argumentInProof_266
     rw [hsTImpl] at h
     refine (le_of_eq rfl).trans (h.trans (le_of_eq ?_))
     simp only [Nat.card_eq_fintype_card, Fintype.card_prod, Fintype.card_fin]

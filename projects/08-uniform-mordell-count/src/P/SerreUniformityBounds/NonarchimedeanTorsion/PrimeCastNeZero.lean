@@ -179,7 +179,7 @@ theorem primeCastNeZero_2 : CorollariesCondition_170 := by
   by_contra hcon
   push Not at hcon
   have hcon' : (12 : ℤ) * finrank F K * finrank ℚ F < p := by exact_mod_cast hcon
-  obtain ⟨v, hvImpl, hFInProof_2, isDedekindDomainHeightOneSpectrum_8⟩ := finrankIdentity_51 w p hp hw
+  obtain ⟨v, hvImpl, hFInProof_2, argumentInProof_385⟩ := finrankIdentity_51 w p hp hw
   set N : ℝ := (Ideal.absNorm w.asIdeal : ℝ) with hXIdentity_2
   have hN1 : 1 < N := by
     have := NumberField.HeightOneSpectrum.one_lt_absNorm w
@@ -332,7 +332,7 @@ theorem primeCastNeZero_2 : CorollariesCondition_170 := by
     have ht1Impl : t = 1 := by
       rw [← ht]; rcases hc1 with h | h <;> simp [h]
     rw [hDim, ht1Impl, ZMod.val_one, pow_one]
-  have h1 := isDedekindDomainHeightOneSpectrum_8 K hK ζ rpowLeRpowOfExponentLe hζ1 hfix
+  have h1 := argumentInProof_385 K hK ζ rpowLeRpowOfExponentLe hζ1 hfix
   have h6Impl : (1 : ℤ) ≤ finrank F K := by exact_mod_cast hFinrankLeFactorial
   have h7 : (1 : ℤ) ≤ finrank ℚ F := by exact_mod_cast hHcoordEachIdentity
   nlinarith

@@ -51,7 +51,7 @@ theorem computableCondition_26 {A : ℕ → ℕ → ℕ → ℕ → ℕ} (hQ : I
   set x := consRound σ α q with hxdef
   have hx0 : x 0 = q := by simp [hxdef, consRound]
   have hxneImpl : x ≠ 0 := fun h => hq (by rw [← hx0, h]; rfl)
-  have hArithmeticRothIdentity_4 : 1 ≤ intSupNorm x := hB.2 _ x hxneImpl
+  have argumentInProof_233 : 1 ≤ intSupNorm x := hB.2 _ x hxneImpl
   have evalDerivative_2 : |(q : ℝ)| ≤ intSupNorm x := by
     have := le_ciSup (Set.finite_range fun i => |((x i : ℤ) : ℝ)|).bddAbove 0
     simpa [intSupNorm, hx0] using this

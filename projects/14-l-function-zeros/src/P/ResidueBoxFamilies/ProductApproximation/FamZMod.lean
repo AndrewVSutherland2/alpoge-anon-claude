@@ -143,8 +143,8 @@ theorem mvPolynomialBound_14 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
       ∀ S Λ em : ℝ, distLeAdd s.y S Λ em → distLeAdd (famZMod_9 N s.y) S (N * Λ) (N * em) := by
   obtain ⟨hScIdentity_24, C₁, addSubgroupLam, -, Hn⟩ := mvPolynomialNonneg_2 hH
   obtain ⟨hPowBound_159, C₂, subringMvPolynomial_2, -, hSqrt_42⟩ := ofApplyGtFam_2 hH
-  obtain ⟨hArtinLSeriesLog, rangeInProof_4⟩ := powBoundInProof_55 10
-  refine ⟨max hScIdentity_24 (max hPowBound_159 hArtinLSeriesLog), max (max C₁ C₂) 10, fun ce hce => ?_⟩
+  obtain ⟨argumentInProof_273, rangeInProof_4⟩ := powBoundInProof_55 10
+  refine ⟨max hScIdentity_24 (max hPowBound_159 argumentInProof_273), max (max C₁ C₂) 10, fun ce hce => ?_⟩
   obtain ⟨c₁, realInProof_146⟩ := Hn ce (le_trans (le_max_left _ _) hce)
   obtain ⟨c₂, hLeTransLeMaxLeft_5⟩ := hSqrt_42 ce (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hce)
   obtain ⟨c₃, hRangeLeTrans⟩ := rangeInProof_4 ce (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hce)

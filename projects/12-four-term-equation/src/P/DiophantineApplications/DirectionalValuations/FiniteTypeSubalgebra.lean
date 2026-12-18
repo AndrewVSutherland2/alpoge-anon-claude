@@ -7661,7 +7661,7 @@ theorem powBoundInProof_1675 {K F : Type} [Field K] [Field F] [Algebra K F]
     (hbe : S.w d (a 0 ^ 8 - a 1 ^ 8) < maxCoordinateValuation (S.w d) a ^ 8)
     (hZImpl : maxNonnegative_3 D (S.w d) δ b ≤ X ^ 2) (hembImpl : firstPairValuationRatio (S.w d) b = 1)
     (detFinThree_16 : eighthPowerGapRatio (S.w d) b = S.w d (a 0 ^ 8 - a 1 ^ 8) / maxCoordinateValuation (S.w d) a ^ 8)
-    (nonnegativeInProof_10 : pairedWronskianRatio D (S.w d) b =
+    (argumentInProof_387 : pairedWronskianRatio D (S.w d) b =
       max (S.w d (coordinateWronskian D a 0 1)) (S.w d (coordinateWronskian D a 2 3)) / maxCoordinateValuation (S.w d) a ^ 2)
     (detFinThree_15 : maxWronskianRatio D (S.w d) b = maxWronskianRatio D (S.w d) a)
     (hoff : ¬ (S.w d (a 0 ^ 4 - a 1 ^ 4) < maxCoordinateValuation (S.w d) a ^ 4 ∧
@@ -7747,7 +7747,7 @@ theorem powBoundInProof_1675 {K F : Type} [Field K] [Field F] [Algebra K F]
   unfold maxNonnegative_3 at hZImpl
   have hA := le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) hZImpl
   have hB := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hZImpl
-  rw [nonnegativeInProof_10, detFinThree_15] at hA
+  rw [argumentInProof_387, detFinThree_15] at hA
   unfold weightedWronskianRatio at hB
   rw [detFinThree_15, hembImpl, detFinThree_16, hbeqImpl] at hB
   simp only [one_pow, one_mul, mul_one] at hB

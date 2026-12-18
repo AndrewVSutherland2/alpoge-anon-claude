@@ -287,13 +287,13 @@ theorem valuationConditionMemFixing (F : IntermediateField k E) [FiniteDimension
         rw [φ.apply_symm_apply]
         exact g.2 _ (hmem _ (F.algebraMap_mem c)))
     have hτ : ∀ x, φ (τ x) = g.1 (φ x) := fun x => φ.apply_symm_apply _
-    have hSiegelEqBy : τ ∈ {τ | τ ∈ F.fixingSubgroup ∧ RootExplicitBoundsCondition (valuationSubringInProof_35 cardInProof_2) 1 τ} := by
+    have argumentInProof_350 : τ ∈ {τ | τ ∈ F.fixingSubgroup ∧ RootExplicitBoundsCondition (valuationSubringInProof_35 cardInProof_2) 1 τ} := by
       refine ⟨(IntermediateField.mem_fixingSubgroup_iff _ _).2 fun x hx => φ.injective (by
         rw [hτ]; exact g.2 _ (hmem x hx)), valuationSubringInProof_47 cardInProof_2 τ 1 fun b hb => ?_⟩
       change ‖eA (φ (τ b - b ^ 1))‖ < 1
       rw [map_sub, hτ, map_pow]
       exact hg (φ b) hb
-    rw [← hτ, ha τ hSiegelEqBy]
+    rw [← hτ, ha τ argumentInProof_350]
   obtain ⟨π, N, hN⟩ := normIdentity_116 F' eA
   refine ((Set.finite_Iio N).image fun m => (valuationSubringInProof_35 cardInProof_2).valuation (φ.symm (π ^ m))).subset ?_
   rintro γ ⟨hlo, hhi, a, ha, rfl⟩

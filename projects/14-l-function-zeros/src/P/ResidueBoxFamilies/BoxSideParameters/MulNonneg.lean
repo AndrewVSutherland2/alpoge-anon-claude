@@ -59,9 +59,9 @@ theorem mulNonneg_8 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
           ((subringMvPolynomial_2 * ε + x ^ (-(A₁ / 3))) * Real.sqrt (Fintype.card (ShiftedProfileIndex m ⌊cp * m / 2⌋₊ Λ (N₀ * κ * N' * N'')))) := by
   obtain ⟨hScIdentity_24, hK⟩ := existsSideCard hH
   obtain ⟨hPowBound_159, hU⟩ := sideIdentity hH hT
-  obtain ⟨hArtinLSeriesLog, hS⟩ := existsCardLog_2 hH
+  obtain ⟨argumentInProof_273, hS⟩ := existsCardLog_2 hH
   obtain ⟨hSide_5, hM⟩ := existsNCard hH
-  refine ⟨max (max hScIdentity_24 hPowBound_159) (max hArtinLSeriesLog hSide_5), fun ce hce cp hcp => ?_⟩
+  refine ⟨max (max hScIdentity_24 hPowBound_159) (max argumentInProof_273 hSide_5), fun ce hce cp hcp => ?_⟩
   obtain ⟨C₁, hC₁, hK⟩ := hK ce (le_trans ((le_max_left _ _).trans (le_max_left _ _)) hce) cp hcp
   obtain ⟨C₂, hC₂, hU⟩ := hU ce (le_trans ((le_max_right _ _).trans (le_max_left _ _)) hce)
   obtain ⟨C₃, hValuePos_31, hS⟩ := hS ce (le_trans ((le_max_left _ _).trans (le_max_right _ _)) hce)
@@ -87,7 +87,7 @@ theorem mulNonneg_8 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
   have hl2Impl : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
   have hcTImpl : (0 : ℝ) ≤ (max (max c₁ c₂) (max c₃ c₄) : ℕ) * Real.log sc.T := mul_nonneg (Nat.cast_nonneg _) hLogBound_42
   have hErrBound : 0 ≤ ResidueFamilyEstimates.oneInProof sc 9 := Real.rpow_nonneg hT0Impl _
-  have hMaxEqArtinLSeries : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce (max (max c₁ c₂) (max c₃ c₄)) B x sc h := ArtinLSeries.ProductFamilyEstimates.PostCarrier.leTransMaxBound hx1 hc' hSet
+  have argumentInProof_295 : RpowLeRpowOfExponentLeRpowOneTheory.AddBoundThinThinData ce (max (max c₁ c₂) (max c₃ c₄)) B x sc h := ArtinLSeries.ProductFamilyEstimates.PostCarrier.leTransMaxBound hx1 hc' hSet
   have hr1 : 1 ≤ ⌊cp * m / 2⌋₊ := hN.hRBound
   have hrm : ⌊cp * m / 2⌋₊ < m := hN.addBound_228
   have hmn : m ≤ sc.n := hN.natAbsLeSubgroup
@@ -99,7 +99,7 @@ theorem mulNonneg_8 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
     obtain ⟨k⟩ := hKneImpl
     exact ⟨(k, ⟨0, hN₀⟩)⟩
   obtain ⟨S₁⟩ := hK (max (max c₁ c₂) (max c₃ c₄)) ((le_max_left _ _).trans (le_max_left _ _)) carrierInProof_14 B x w sc h η
-    sc.n m ⌊cp * m / 2⌋₊ Λ f e₀ side N₀ κ E ρ o ε U δ hMaxEqArtinLSeries hx1 rfl
+    sc.n m ⌊cp * m / 2⌋₊ Λ f e₀ side N₀ κ E ρ o ε U δ argumentInProof_295 hx1 rfl
     (powLeLeTrans hN.sideInProof_4 rfl le_rfl (by simp [Fintype.card_prod]))
     (by have := hN.clog; have : (0 : ℝ) ≤ sc.n := Nat.cast_nonneg _; linarith)
     hN.spanIffMapMul hrm hmn sizesInProof_7 hfm hN.posCardLe hN.expBound_3 he₀ hN.hSideBound_2 hN.hPowLeSide_4 hN.hSideBound hE hN.depInProof_8 hN.hTotalDegreeLeN hε hN.cardDepLe
@@ -125,7 +125,7 @@ theorem mulNonneg_8 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
   have hSideEqMulNonneg_2 : (0 : ℝ) ≤ side * Real.log 2 := mul_nonneg (Nat.cast_nonneg _) hl2Impl
   obtain ⟨S₂⟩ := hU (max (max c₁ c₂) (max c₃ c₄)) ((le_max_right _ _).trans (le_max_left _ _)) hOneNeZero B x w sc h η m ⌊cp * m / 2⌋₊ (DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) κ
     (fun α => shiftedProfile f α.1.1) (x ^ (-A₁)) side eq' e₁ _ _ _ _ _ _ (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε)
-    hMaxEqArtinLSeries hx1 (powLeLeTrans hN.sideInProof_2 rfl le_rfl hCardIdentity_169.le) hN.clog hN.hCBound hr1 hrm.le (by exact_mod_cast hmn)
+    argumentInProof_295 hx1 (powLeLeTrans hN.sideInProof_2 rfl le_rfl hCardIdentity_169.le) hN.clog hN.hCBound hr1 hrm.le (by exact_mod_cast hmn)
     hCastSuccIdentity hDetIdentityDistinct (Real.rpow_pos_of_pos (by linarith) _) hN.hPowBound_62 hN.hPowBound_52 hN.hPowIdentity
     hN.side_eq hN.hEqLeSide hN.hSideBound_4 hN.hPowLeEq_3 hN.hPowLeEq hN.hPowBound_53 hN.hPowBound_46
     (one_le_mul_of_one_le_of_one_le (Real.one_le_rpow cardInProof_131 hC0Impl) integerInProof_15) hN.R₁
@@ -163,7 +163,7 @@ theorem mulNonneg_8 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
   have shortInProof_3 : (0 : ℝ) ≤ (max (max C₁ C₂) (max C₃ C₄)) * sc.n := mul_nonneg hC0Impl (Nat.cast_nonneg _)
   obtain ⟨S₃⟩ := hS (max (max c₁ c₂) (max c₃ c₄)) ((le_max_left _ _).trans (le_max_right _ _)) hOrder_17 B x w sc h η m ⌊cp * m / 2⌋₊ ((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ)
     (fun α => shiftedProfile f α.1.1) N' eq' e₁ e₁' eq₂ e₃ _ _ _ _ _ _ _ _ _ _ _ (nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε))
-    hMaxEqArtinLSeries hx1 (powLeLeTrans hN.sideInProof_3 rfl le_rfl hCardIdentity_114.le) hN.clog hN.hLogLePow_9 hr1 (by exact_mod_cast hmn)
+    argumentInProof_295 hx1 (powLeLeTrans hN.sideInProof_3 rfl le_rfl hCardIdentity_114.le) hN.clog hN.hLogLePow_9 hr1 (by exact_mod_cast hmn)
     (by exact_mod_cast hrm.le.trans hmn) hCastSuccIdentity hHahnSeriesDistinct hN.hValueNonpos hN.hExpBound_6 hN.hPowBound_66 hN.N'_le
     hN.hPowLeEq_2 hN.hPowLeEq_4 hN.hPowBound_63 hN.hPowBound_56 hN.hPowBound_59 hN.hPowBound_55 hN.hEqLeAdd hN.hEqBound_2 hN.hEqBound
     (Real.one_le_rpow (by linarith [hN.sideInProof_2.ge]) hC0Impl) hN.R₂
@@ -225,7 +225,7 @@ theorem mulNonneg_8 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
     linarith
   obtain ⟨S₄, ζ, hζ, valuationAlgebraMap_5⟩ := hM (max (max c₁ c₂) (max c₃ c₄)) ((le_max_right _ _).trans (le_max_right _ _)) nEq_2 B x w sc h η β m ⌊cp * m / 2⌋₊
     (((DerivationParCondition m ⌊cp * m / 2⌋₊ Λ × Fin N₀) × Fin κ) × Fin N') (fun α => shiftedProfile f α.1.1.1) N'' eq₂ e₃ _ _ _ _ _ _ _ _ _ _ _ (nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (nextX (max (max C₁ C₂) (max C₃ C₄)) sc.n (X₁ (max (max C₁ C₂) (max C₃ C₄)) sc.n m ⌊cp * m / 2⌋₊ side E ε)))
-    hMaxEqArtinLSeries hx1 (powLeLeTrans hN.sideInProof_5 rfl le_rfl hCardIdentity_115.le) hN.clog hβ hAddBound_15 hr1 hrm.le (by exact_mod_cast hmn)
+    argumentInProof_295 hx1 (powLeLeTrans hN.sideInProof_5 rfl le_rfl hCardIdentity_115.le) hN.clog hβ hAddBound_15 hr1 hrm.le (by exact_mod_cast hmn)
     hExpConditionEqBy (fun α k hk => mulBoundInProof_206 hcp hValueNonneg_21 hOneBound_22 hβ hAddBound_15 sideInProof_9 α.1.1.1 k hk) hMulEqBy_225 hN.hValueNonpos hN.hExpBound_7
     hN.hPowBound_50 hN.hPowBound_69 hN.hLogBound_32
     (one_le_mul_of_one_le_of_one_le (Real.one_le_rpow hSideIdentity_3 hC0Impl) hLeTransIdentity_28) hN.R₃

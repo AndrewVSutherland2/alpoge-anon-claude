@@ -47,11 +47,11 @@ theorem existsNeZeroSubring (hH : NeZeroMeasurableConditionCondition) : ∃ (nat
           ((10 * e + ResidueFamilyEstimates.oneInProof sc 9) * Real.sqrt (Fintype.card (σ₀ × Fin (r + 1)))) := by
   obtain ⟨hScIdentity_24, C₁, h₁⟩ := PowLeNamesTheory_2.existsNeZeroMatrix_4 hH
   obtain ⟨hPowBound_159, C₂, h₂⟩ := PowLeNamesTheory_2.existsNeZeroMatrix_5 hH
-  obtain ⟨hArtinLSeriesLog, h₃⟩ := PowLeNamesTheory_2.existsNeZeroMatrix_2 hH
+  obtain ⟨argumentInProof_273, h₃⟩ := PowLeNamesTheory_2.existsNeZeroMatrix_2 hH
   obtain ⟨hSide_5, C₄, h₄⟩ := PowLeNamesTheory_2.matrixGt_26 hH
   obtain ⟨hPowBoundMatrix, C₅, h₅⟩ := PowLeNamesTheory_2.existsNeZeroMatrix_3 hH
   obtain ⟨hMatrixIdentity_240, h₆⟩ := PowLeNamesTheory_2.matrixIdentity_262 hH
-  refine ⟨hScIdentity_24 + hPowBound_159 + hArtinLSeriesLog + hSide_5 + hPowBoundMatrix + hMatrixIdentity_240, max (max C₁ C₂) (max (max C₄ C₅) 1), le_trans (le_max_right _ _) (le_max_right _ _), fun ce hce => ?_⟩
+  refine ⟨hScIdentity_24 + hPowBound_159 + argumentInProof_273 + hSide_5 + hPowBoundMatrix + hMatrixIdentity_240, max (max C₁ C₂) (max (max C₄ C₅) 1), le_trans (le_max_right _ _) (le_max_right _ _), fun ce hce => ?_⟩
   obtain ⟨c₁, k₁⟩ := h₁ ce (by omega)
   obtain ⟨c₂, k₂⟩ := h₂ ce (by omega)
   obtain ⟨c₃, k₃⟩ := h₃ ce (by omega)

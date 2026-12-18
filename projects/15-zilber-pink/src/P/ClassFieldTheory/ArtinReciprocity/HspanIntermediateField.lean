@@ -21,7 +21,7 @@ theorem hspanIntermediateField
     NumberFieldIsGaloisCondition := by
   intro K L _ _ _ _ _ _ ψ
   classical
-  obtain ⟨m, hm, isDedekindDomainHeightOneSpectrum_8, hspanImpl⟩ :=
+  obtain ⟨m, hm, argumentInProof_385, hspanImpl⟩ :=
     h K (NumberFieldFinrankCondition_12.intermediateFieldInProof_25 ψ) (NumberFieldFinrankCondition_12.galIntermediateField_2 ψ) (NumberFieldFinrankCondition_12.injectiveInProof_48 ψ)
   obtain ⟨c, hcmImpl, hcrImpl, hc⟩ := NumberFieldFinrankCondition_12.modulusEqIdeal (NumberFieldFinrankCondition_12.galIntermediateField_2 ψ) hm hspanImpl
   refine ⟨c, ?_, ?_⟩
@@ -38,7 +38,7 @@ theorem hspanIntermediateField
       have hnr : ¬ IdealIsMaximalCondition K (NumberFieldFinrankCondition_12.intermediateFieldInProof_25 ψ) (Q.under (𝓞 K)) := by
         rw [← hpu, NumberFieldFinrankCondition_12.underIffInertia]
         exact not_not.2 hbot
-      have hnle : ¬ m ≤ Q.under (𝓞 K) := fun hle => hnr ((isDedekindDomainHeightOneSpectrum_8 _ hp).1 hle)
+      have hnle : ¬ m ≤ Q.under (𝓞 K) := fun hle => hnr ((argumentInProof_385 _ hp).1 hle)
       have hcop : IsCoprime (Q.under (𝓞 K)) m := by
         rw [Ideal.isCoprime_iff_sup_eq]
         by_contra hNeInProof
@@ -54,7 +54,7 @@ theorem hspanIntermediateField
       have hr : IdealIsMaximalCondition K (NumberFieldFinrankCondition_12.intermediateFieldInProof_25 ψ) (Q.under (𝓞 K)) := by
         rw [← hpu, NumberFieldFinrankCondition_12.underIffInertia]
         exact fun hb => hI ((NumberFieldFinrankCondition_12.inertiaIffUnder ψ Q).2 hb)
-      have hle := (isDedekindDomainHeightOneSpectrum_8 _ hp).2 hr
+      have hle := (argumentInProof_385 _ hp).2 hr
       rw [if_neg]
       rintro ⟨-, hcop⟩
       rw [Ideal.isCoprime_iff_sup_eq, sup_eq_left.2 hle] at hcop

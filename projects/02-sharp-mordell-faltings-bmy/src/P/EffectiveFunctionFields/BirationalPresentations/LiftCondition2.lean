@@ -60,8 +60,8 @@ theorem liftCondition_110 : LiftCondition_214 := by
   obtain ⟨M, hM⟩ : ∃ M : ℤ, M = Algebra.norm ℤ (aeval x 𝒟.E) := ⟨_, rfl⟩
   rw [← hM] at hSubringMemDep hM0Impl hLogIdentity_56 hNormBound_4
   rw [← hd] at hNormBound_4 hSubring_12
-  have hBLeSubmoduleSystem : (d : ℝ) * (G g * (g * J)) = B * J := by rw [hB]; push_cast; ring
-  rw [hBLeSubmoduleSystem] at hNormBound_4
+  have argumentInProof_276 : (d : ℝ) * (G g * (g * J)) = B * J := by rw [hB]; push_cast; ring
+  rw [argumentInProof_276] at hNormBound_4
   have hSubringIdentity_62 : varLocalHeight subringInProof_18 ≤ ((2 * B : ℕ) : ℝ) * J := by push_cast; linarith
   obtain ⟨U, hU⟩ : ∃ U : 𝓞 F, U = x u ^ a * (M : 𝓞 F) ^ e := ⟨_, rfl⟩
   have hLLeU : varLocalHeight U ≤ ((a * g + e * B : ℕ) : ℝ) * J := by

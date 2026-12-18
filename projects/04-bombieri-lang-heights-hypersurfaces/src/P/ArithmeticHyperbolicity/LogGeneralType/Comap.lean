@@ -209,7 +209,7 @@ theorem haveIIsNoetherian_2 : CharZeroSchemeCondition := by
     | succ i ih =>
         intro hi
         have hlt : i < s.length := hi
-        obtain ⟨Q, hQ, hIdealSheafData, hIdealSheafData_2, hQLeB, hBLeSubmoduleSystem, g, hg⟩ := ih hlt.le
+        obtain ⟨Q, hQ, hIdealSheafData, hIdealSheafData_2, hQLeB, argumentInProof_276, g, hg⟩ := ih hlt.le
         haveI : IsNoetherian (s.schemeAt (i + 1)) := s.isNoetherian_schemeAt (i + 1) hi
         have hb : IsBlowupAlongIdealSheaf (s.transitionMapSucc i) (s.center i) := s.toSequenceOfBlowups.isBlowupAlongIdealSheaf_blowupMorphism i hlt
         have hcomp : J.comap (s.objSpec (i + 1)) =
@@ -258,7 +258,7 @@ theorem haveIIsNoetherian_2 : CharZeroSchemeCondition := by
           · obtain ⟨D, hD, rfl⟩ := List.mem_map.mp hD'
             have h1 := TransportedDivisor.support_strictTransform_subset_preimage_2 (s.transitionMapSucc i)
               (s.center i) D hNormStrictBound_2
-            exact hBLeSubmoduleSystem (Set.mem_iUnion₂.mpr ⟨D, hD, h1⟩)
+            exact argumentInProof_276 (Set.mem_iUnion₂.mpr ⟨D, hD, h1⟩)
           · rw [List.mem_singleton] at hD'
             subst hD'
             rw [comapIdentity_3] at hNormStrictBound_2
@@ -279,7 +279,7 @@ theorem haveIIsNoetherian_2 : CharZeroSchemeCondition := by
           obtain ⟨h', hh', -⟩ := hb.2 U₀.toScheme g hcart
           refine ⟨h', ?_⟩
           rw [SequenceOfBlowups.projectionToBase_succ, ← Category.assoc, hh', hg]
-  obtain ⟨Q, hQ, hIdealSheafData, hLeRfl_10, hQLeB, hBLeSubmoduleSystem, g, -⟩ := inv s.length le_rfl
+  obtain ⟨Q, hQ, hIdealSheafData, hLeRfl_10, hQLeB, argumentInProof_276, g, -⟩ := inv s.length le_rfl
   rw [htop, Scheme.IdealSheafData.mul_top] at hQ
   have hsmImpl : Smooth (s.toSequenceOfBlowups.lastMap ≫ f) := by
     have := s.smooth_structureMorphism s.length le_rfl
@@ -301,7 +301,7 @@ theorem haveIIsNoetherian_2 : CharZeroSchemeCondition := by
   · have hsupp : (((s.boundary s.length).prod).support : Set s.toSequenceOfBlowups.top) =
         s.toSequenceOfBlowups.lastMap ⁻¹' (J.support : Set X) := by
       rw [prodEqSupport_2, SequenceOfBlowups.lastStructMap_eq_projectionToBase]
-      refine Set.Subset.antisymm hBLeSubmoduleSystem ?_
+      refine Set.Subset.antisymm argumentInProof_276 ?_
       intro y hy
       apply hQLeB
       have h1 : y ∈ (J.comap (s.objSpec s.length)).support :=

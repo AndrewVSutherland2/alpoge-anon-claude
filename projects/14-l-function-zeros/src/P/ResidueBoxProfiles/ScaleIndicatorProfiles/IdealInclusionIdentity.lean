@@ -27,10 +27,10 @@ theorem indicatorBound_3 (L : PolynomialAPosMeasurableCondition p n) {FlipCondit
   · simpa [indicatorInProof_6, Set.indicator_of_mem hμ] using hFlipConditionBound i j μ hμ
   · simp [indicatorMatrixZMod, Set.indicator_apply, hμ]
 
-theorem valueNeZero_495 (L : PolynomialAPosMeasurableCondition p n) {B : Set ℝ} (hB : MeasurableSetPolynomialCondition L B) {j : ℕ} {μ : ℝ} (hArtinLSeriesNotMem : μ ∉ tailSet L.a)
+theorem valueNeZero_495 (L : PolynomialAPosMeasurableCondition p n) {B : Set ℝ} (hB : MeasurableSetPolynomialCondition L B) {j : ℕ} {μ : ℝ} (argumentInProof_275 : μ ∉ tailSet L.a)
     (hμB : μ ∈ B) (hj : j < L.polynomialInProof_4) : L.c 0 μ ≠ 0 := by
   intro h0
-  have hb : L.b 0 μ = 1 := by rw [hB.2 0 μ hArtinLSeriesNotMem, if_pos ⟨by omega, hμB⟩]
+  have hb : L.b 0 μ = 1 := by rw [hB.2 0 μ argumentInProof_275, if_pos ⟨by omega, hμB⟩]
   have h := L.hAddBound_12 0 μ
   rw [hb, h0] at h
   exact absurd h (not_le.2 (zero_lt_one.trans_le le_self_add))
@@ -42,13 +42,13 @@ theorem depIndicatorLeIndicator (L : PolynomialAPosMeasurableCondition p n) {B :
   intro i j μ _
   by_cases hμ : μ ∈ depInProof_20 (L.a : ℝ) B e
   · have hμB : μ ∈ B := hμ.1.1
-    have hArtinLSeriesNotMem : μ ∉ tailSet (L.a : ℝ) := hμ.1.2
+    have argumentInProof_275 : μ ∉ tailSet (L.a : ℝ) := hμ.1.2
     have hlt : |(L.a : ℝ) - e * μ| < μ / 3 := hμ.2
     have hpos : 0 < μ := by linarith [abs_nonneg ((L.a : ℝ) - e * μ)]
     simp only [depIndicator, indicatorInProof_6, Set.indicator_of_mem hμ]
     split_ifs with hj
-    · rw [Real.toNNReal_le_iff_le_coe, hMc i j μ hArtinLSeriesNotMem]
-      have hM := polynomialInProof_121 j μ hArtinLSeriesNotMem hj (valueNeZero_495 L hB hArtinLSeriesNotMem hμB hj)
+    · rw [Real.toNNReal_le_iff_le_coe, hMc i j μ argumentInProof_275]
+      have hM := polynomialInProof_121 j μ argumentInProof_275 hj (valueNeZero_495 L hB argumentInProof_275 hμB hj)
       have hg0 : 0 ≤ continuousLinearMapProj_3 L.a e μ := le_max_left _ _
       have hDisjointLeftIdentity : continuousLinearMapProj_3 L.a e μ ≤ μ :=
         max_le hpos.le (by linarith [abs_nonneg ((L.a : ℝ) - e * μ)])
@@ -72,7 +72,7 @@ theorem indicatorBound_4 (L : PolynomialAPosMeasurableCondition p n) {B : Set �
     ∀ i j, ∀ μ ∈ windowRange p, indicatorToNNReal_2 r L.a L.lo L.b L.c B i j μ ≤ indicatorInProof_6 (rangeFilterDep L.a L.lo B) FlipCondition i j μ := by
   intro i j μ _
   by_cases hμ : μ ∈ rangeFilterDep (L.a : ℝ) L.lo B
-  · have hArtinLSeriesNotMem : μ ∉ tailSet (L.a : ℝ) := fun h => hμ (Set.mem_union_left _ h)
+  · have argumentInProof_275 : μ ∉ tailSet (L.a : ℝ) := fun h => hμ (Set.mem_union_left _ h)
     simp only [indicatorToNNReal_2, indicatorInProof_6, Set.indicator_of_mem hμ]
     have hb0Impl : ∀ {m}, L.c m μ = 0 → L.b m μ = 0 := fun {m} h =>
       le_antisymm ((le_self_add.trans (L.hAddBound_12 m μ)).trans_eq h) zero_le
@@ -82,8 +82,8 @@ theorem indicatorBound_4 (L : PolynomialAPosMeasurableCondition p n) {B : Set �
       have hcj : L.c j μ = 0 := le_antisymm (hanti.trans_eq hc) zero_le
       simp [hcj, hb0Impl hcj]
     · by_cases hj : j < L.polynomialInProof_4
-      · rw [Real.toNNReal_le_iff_le_coe, hMc i j μ hArtinLSeriesNotMem]
-        have hM := polynomialInProof_121 j μ hArtinLSeriesNotMem hj hc
+      · rw [Real.toNNReal_le_iff_le_coe, hMc i j μ argumentInProof_275]
+        have hM := polynomialInProof_121 j μ argumentInProof_275 hj hc
         have hpos : 0 < μ := by linarith [L.hLoBound_2, (L.hLoStrictBound_2 0 μ hc).1]
         have hb1 : (L.b j μ : ℝ) ≤ 1 := by exact_mod_cast L.hOneBound_5 j μ
         have depGt_2 : (r : ℝ) * L.b j μ ≤ r := mul_le_of_le_one_right (Nat.cast_nonneg r) hb1

@@ -42,7 +42,7 @@ theorem measurePrimeIdentity_5 (hW : IooCondition) {f g h : ℝ → ℝ≥0} (hf
 
 theorem subringBound_8 (hW : IooCondition) (hA : MeasurableCondition n A) (hC : MeasurableCondition n C)
     (hAC : ∀ m, ∀ μ ∈ windowRange p, C m μ ≤ A m μ ∧ A (m + 1) μ ≤ C m μ) {fMemTop : ℝ≥0} (hBA : ∀ m μ, A m μ ≤ fMemTop)
-    {J : Type} [Fintype J] {subringInProof_20 : J → ℕ → ℝ → ℝ≥0} {hZeroGe_8 : ℝ≥0} (hBLeSubmoduleSystem : ∀ j m μ, subringInProof_20 j m μ ≤ hZeroGe_8)
+    {J : Type} [Fintype J] {subringInProof_20 : J → ℕ → ℝ → ℝ≥0} {hZeroGe_8 : ℝ≥0} (argumentInProof_276 : ∀ j m μ, subringInProof_20 j m μ ≤ hZeroGe_8)
     {ρ : J → ℕ → ℝ → ℝ≥0} (hρ : ∀ j m, Measurable (ρ j m) ∧ ∀ μ ∈ windowRange p, (ρ j m μ : ℝ) ≤ μ) {δ' : ℝ}
     (hLe_2 : 0 ≤ δ') {U : ι → Set ℝ} (hU : MeasurableSetPairwiseCondition p δ' (elimIndicator p n A C ρ) U) (j : J)
     {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (hc : MeasurableCondition n (subringInProof_20 j)) {ε δ : ℝ} (hε0 : 0 ≤ ε) (hSubMemPow : ε ≤ 1)
@@ -65,7 +65,7 @@ theorem subringBound_8 (hW : IooCondition) (hA : MeasurableCondition n A) (hC : 
       weightInner p (ZeroFreeHalfPlane.aevalEqRange p (subringInProof_20 j m)) (ZeroFreeHalfPlane.aevalEqRange p (A m - C m)) + weightInner p (ZeroFreeHalfPlane.aevalEqRange p (ρ j m)) (ZeroFreeHalfPlane.aevalEqRange p (A m - C m)) := by
     intro m _
     refine measurePrimeIdentity_5 hW (hc.1 m) (hρ j m).1 (((hA.1 m).sub (hC.1 m)).indicator hMeasurableSetEqMeasurableSetIoo) (FInProof := hZeroGe_8) (KerIsOfFinAddOrderRangeKerData := p)
-      (mvPolynomialInProof_1023 := fMemTop) (fun μ _ => by exact_mod_cast hBLeSubmoduleSystem j m μ)
+      (mvPolynomialInProof_1023 := fMemTop) (fun μ _ => by exact_mod_cast argumentInProof_276 j m μ)
       (fun μ hμ => by
         rw [hW.1 p] at hμ
         exact ((hρ j m).2 μ (by rw [hW.1 p]; exact hμ)).trans hμ.2.le) fun μ => ?_
@@ -78,7 +78,7 @@ theorem subringBound_8 (hW : IooCondition) (hA : MeasurableCondition n A) (hC : 
   have hMatrixBound : ∀ m ∈ Finset.range n, weightInner p (ZeroFreeHalfPlane.aevalEqRange p (subringInProof_20 j m)) (ZeroFreeHalfPlane.aevalEqRange p (A m - C m)) ≤
       ∑ i, (elimInProof_15 n U A C m i : ℝ) * weightInner p (ZeroFreeHalfPlane.aevalEqRange p (subringInProof_20 j m)) (gam (U i)) +
         δ' * (hZeroGe_8 * p * (logMeasure p).real Set.univ) := fun m hm =>
-    measurePrimeLeElim hW hA hC hAC hLe_2 hU (Finset.mem_range.1 hm) (hc.1 m) (hBLeSubmoduleSystem j m)
+    measurePrimeLeElim hW hA hC hAC hLe_2 hU (Finset.mem_range.1 hm) (hc.1 m) (argumentInProof_276 j m)
   have hInrIdentity_3 : ∀ m ∈ Finset.range n, (1 - 4 * n * ε) * weightInner p (ZeroFreeHalfPlane.aevalEqRange p (ρ j m)) (ZeroFreeHalfPlane.aevalEqRange p (A m - C m)) ≤
       ∑ i, (elimInProof_15 n U A C m i : ℝ) * (((⨅ μ : U i, ρ j m μ : ℝ≥0) : ℝ) * weightMass p (gam (U i)) *
           (1 - (2 * n + 2) * ε - (2 * n + 3) * δ')) +

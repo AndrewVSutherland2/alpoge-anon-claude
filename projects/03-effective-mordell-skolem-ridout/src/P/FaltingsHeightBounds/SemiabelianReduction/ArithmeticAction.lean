@@ -238,7 +238,7 @@ lemma outPrime_42 (hconj : PermEquivPermPhaseData) (hloc : IdealIntegralClosureA
     (hP : ∀ z : integralClosureAdjoin u, z.1 ∈ detIdentity_2 χ → ∑ b : ZMod p, mvPowerSeries_4 hu τ b z ∈ P) : False := by
   have hp := (Fact.out : p.Prime)
   obtain ⟨hres, O, hO⟩ := hloc k u P hu inferInstance
-  have hSubgroupAbcAndLogarithmic : ∀ g : ValuationSubringIdealCondition_2 k ≃ₐ[k] ValuationSubringIdealCondition_2 k, g ∈ subgroupInProof_28 s → ∀ x ∈ integralClosureAdjoin u,
+  have argumentInProof_367 : ∀ g : ValuationSubringIdealCondition_2 k ≃ₐ[k] ValuationSubringIdealCondition_2 k, g ∈ subgroupInProof_28 s → ∀ x ∈ integralClosureAdjoin u,
       g x ∈ integralClosureAdjoin u := fun g hg x hx => tensorProductMemAdjoin (uIdentity_35 hu (xIdentity_26 hg).1) hx
   have h1P : (1 : integralClosureAdjoin u) ∉ P := fun h =>
     (Ideal.IsMaximal.ne_top ‹_›) ((Ideal.eq_top_iff_one _).mpr h)
@@ -264,10 +264,10 @@ lemma outPrime_42 (hconj : PermEquivPermPhaseData) (hloc : IdealIntegralClosureA
       rwa [neg_sub] at this)
     obtain ⟨n, hn1, hCardIdentity_20⟩ := existsSubgroup_7 hunr σ
     obtain ⟨ρ, hρ⟩ : ∃ ρ : subgroupInProof_28 s, ρ = τ ^ a.val * n⁻¹ := ⟨_, rfl⟩
-    have realInProof_79 := hSubgroupAbcAndLogarithmic ρ.1 ρ.2
+    have realInProof_79 := argumentInProof_367 ρ.1 ρ.2
     have hPowEqLeMulOfOneLeRight_2 : ∀ x : integralClosureAdjoin u, (⟨ρ.1 x, realInProof_79 x x.2⟩ : integralClosureAdjoin u) - x ∈ P := by
       intro x
-      have hx' : (n⁻¹ : subgroupInProof_28 s).1 x.1 ∈ integralClosureAdjoin u := hSubgroupAbcAndLogarithmic _ (n⁻¹).2 _ x.2
+      have hx' : (n⁻¹ : subgroupInProof_28 s).1 x.1 ∈ integralClosureAdjoin u := argumentInProof_367 _ (n⁻¹).2 _ x.2
       have h1 := Ideal.Quotient.eq.mp (hσ ⟨_, hx'⟩)
       have e1 : mvPowerSeries_4 hu τ a (ι ⟨_, hx'⟩) = ⟨ρ.1 x, realInProof_79 x x.2⟩ :=
         Subtype.ext (by simp only [mvPowerSeries_4, cjImpl, ι, hρ, Subgroup.coe_mul, AlgEquiv.mul_apply]; rfl)

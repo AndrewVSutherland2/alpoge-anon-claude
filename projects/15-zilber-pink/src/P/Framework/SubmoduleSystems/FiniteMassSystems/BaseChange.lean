@@ -146,11 +146,11 @@ theorem appIdentity_46 (B' : BaseChange M' N') (ψ : M.toSubmoduleSystem.Hom M'.
     (fun ι _ => by simpa using honeImpl ι ⊤) hsup hmapImpl hdenseImpl
   have hSubEqApp (ι : Type) [Fintype ι] (A : M.Sub ι) : χ.app ι (B.app ι A) = B'.app ι (ψ.app ι A) :=
     hDerivationEqAlgebraMap_2 ι _ _ (honeImpl ι A)
-  refine ⟨χ, ⟨hχ, hSubEqApp⟩, fun χ' ⟨hχ', submoduleSystem_30⟩ => SubmoduleSystem.Hom.ext fun ι _ C => RealValuedLattice.aEqB_5 ?_⟩
+  refine ⟨χ, ⟨hχ, hSubEqApp⟩, fun χ' ⟨hχ', argumentInProof_392⟩ => SubmoduleSystem.Hom.ext fun ι _ C => RealValuedLattice.aEqB_5 ?_⟩
   refine le_antisymm (le_of_forall_pos_le_add fun ε hε => ?_) (RealValuedLattice.valueNonneg_8 _ _)
   obtain ⟨κ, _, A, t, hd⟩ := B.dense ι C (ε / 2) (half_pos hε)
   have h₁ := RealValuedLattice.relBound_4 (χ'.app ι C) (χ'.app ι ((B.app κ A).map t)) (χ.app ι C)
-  rw [hχ'.inrLeCard, χ'.app_map, submoduleSystem_30, ← hSubEqApp, ← χ.app_map, hχ.inrLeCard, RealValuedLattice.supCommInfCommEq _ C] at h₁
+  rw [hχ'.inrLeCard, χ'.app_map, argumentInProof_392, ← hSubEqApp, ← χ.app_map, hχ.inrLeCard, RealValuedLattice.supCommInfCommEq _ C] at h₁
   linarith
 
 theorem subEqApp {G : Type} [Group G] (a : ClosedAppSubAppData G M) :

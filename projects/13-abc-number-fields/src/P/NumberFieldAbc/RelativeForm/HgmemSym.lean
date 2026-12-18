@@ -236,7 +236,7 @@ theorem hrHl : ArithmeticVariantsCondition_2 := by
     rw [Fintype.sum_sum_type]
     simp only [Sum.elim_inl, Sum.elim_inr, heightImpl]
     ring
-  have hAbcStatementIdentity : ∑ k, AbcStatement.ht (c' k) ≤ g * Λ :=
+  have argumentInProof_221 : ∑ k, AbcStatement.ht (c' k) ≤ g * Λ :=
     calc ∑ k, AbcStatement.ht (c' k) ≤ (Finset.univ : Finset γ').card • Λ :=
           Finset.sum_le_card_nsmul _ _ _ fun k _ => hc' k
       _ = card γ' * Λ := by rw [Finset.card_univ, nsmul_eq_mul]
@@ -277,7 +277,7 @@ theorem hrHl : ArithmeticVariantsCondition_2 := by
     refine arithmeticOne hrel hLeRflIdentity_5 ?_
     rw [hsum]
     simpa only [add_zero] using addLePow_5 (K := G g₀) (K' := G' g)
-        (Y := 0) carrierInProof_15 hΛ le_rfl hAbcStatementIdentity hHgmem_4
+        (Y := 0) carrierInProof_15 hΛ le_rfl argumentInProof_221 hHgmem_4
   right
   have hsatImpl : AevalCondition_2 (evalEqZero_4 countableMvPolynomial) countableMvPolynomial := fun p hp => RingHom.mem_ker.1 hp
   obtain ⟨-, hquot, -⟩ := hallImpl F countableMvPolynomial _ ϑ v hsatImpl hEvalGtElim
@@ -396,7 +396,7 @@ theorem hrHl : ArithmeticVariantsCondition_2 := by
     refine (hAddBound_21.2.2 k).trans ?_
     rw [hsum]
     simpa only [add_zero] using addLePow_5 (K := G g₀) (K' := G' g)
-        (Y := 0) carrierInProof_15 hΛ le_rfl hAbcStatementIdentity hHgmem_4
+        (Y := 0) carrierInProof_15 hΛ le_rfl argumentInProof_221 hHgmem_4
   ·
     intro S _ c'' T Θ v' hAevalConditionIdentity hpt'
     obtain ⟨hT, hq', cardInProof_136⟩ := hallImpl S c'' T Θ v' hAevalConditionIdentity hpt'
@@ -413,5 +413,5 @@ theorem hrHl : ArithmeticVariantsCondition_2 := by
     intro f
     refine (hSym_5 f).trans ?_
     rw [hsum]
-    exact addLePow_5 carrierInProof_15 hΛ (Finset.sum_nonneg fun l _ => hFinrankIdentity (x l)) hAbcStatementIdentity hHgmem_4
+    exact addLePow_5 carrierInProof_15 hΛ (Finset.sum_nonneg fun l _ => hFinrankIdentity (x l)) argumentInProof_221 hHgmem_4
 end Arithmetic.RelativeForm.ModelInProof

@@ -237,7 +237,7 @@ theorem hformPushNeg : ArithmeticFlatCondition_11 := by
     calc B k' ≤ B k' + 1 := Nat.le_succ _
       _ ≤ 100 * k' * (B k' + 1) := Nat.le_mul_of_pos_left _ (by omega)
       _ ≤ _ := Nat.le_self_pow (by norm_num) _
-  have hBLeSubmoduleSystem : (B k' : ℝ) * (1 + Real.log (finrank ℚ F)) ^ E ≤ J := by
+  have argumentInProof_276 : (B k' : ℝ) * (1 + Real.log (finrank ℚ F)) ^ E ≤ J := by
     have := (Nat.cast_le (α := ℝ)).2 topInProof_63
     calc (B k' : ℝ) * (1 + Real.log (finrank ℚ F)) ^ E
         ≤ (arithmeticFlat B k : ℝ) * (1 + Real.log (finrank ℚ F)) ^ E :=
@@ -338,7 +338,7 @@ theorem hformPushNeg : ArithmeticFlatCondition_11 := by
     have h0Impl : 0 ≤ 1000 * (k : ℝ) ^ 4 * c.θ := by positivity
     exact le_mul_of_one_le_left h0Impl (by linarith)
   have hcalc := placeCarrier_2 F (ExtMvPolynomialCarrier ι Φ Ψ) ((κ ⊕ Unit ⊕ Φ × Ψ × Bool) ⊕ Bool ⊕ Φ × Ψ) 2 k' J hcard1 hcard2 (by omega)
-    (by omega) hBLeSubmoduleSystem
+    (by omega) argumentInProof_276
   obtain ⟨q, hq, realInProof_60, hq'⟩ := hcalc pl sigmaInProof g τ γ ArithmeticActionDenCondition (by linarith) hτ hXMemBound hUse_2 hNormFinrankEqBy_3
   obtain ⟨hlq, hLogBoundArithmeticFlat⟩ := ArithmeticFlatCondition.logBound_222 k (B (arithmeticFlat_2 k)) c.θ hk3 hPowIdentity_718 q hq.two_le realInProof_60
   have hLqNonneg : 0 < Real.log q := Real.log_pos (by exact_mod_cast hq.one_lt)

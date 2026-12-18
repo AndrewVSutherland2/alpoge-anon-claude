@@ -115,7 +115,7 @@ theorem mvPowerSeriesEqZero_6 {E : Type} [Field E] {m p q : ℕ}
   have hJB : J.map (algebraMap E (MvPowerSeries (Fin m) E)) * B = 1 := by
     rw [hB, ← Matrix.map_mul, Matrix.mul_nonsing_inv _ hdetImpl,
       Matrix.map_one _ (map_zero _) (map_one _)]
-  have hBLeSubmoduleSystem : B * J.map (algebraMap E (MvPowerSeries (Fin m) E)) = 1 := by
+  have argumentInProof_276 : B * J.map (algebraMap E (MvPowerSeries (Fin m) E)) = 1 := by
     rw [hB, ← Matrix.map_mul, Matrix.nonsing_inv_mul _ hdetImpl,
       Matrix.map_one _ (map_zero _) (map_one _)]
   have hconst : ∀ (g : MvPowerSeries (Fin m) E) (e : E), MvPowerSeries.constantCoeff g = e →
@@ -248,7 +248,7 @@ theorem mvPowerSeriesEqZero_6 {E : Type} [Field E] {m p q : ℕ}
       intro j
       have := congrFun
         (Matrix.mulVec_mulVec (w - φ) B (J.map (algebraMap E (MvPowerSeries (Fin m) E)))) j
-      rw [hBLeSubmoduleSystem, Matrix.one_mulVec] at this
+      rw [argumentInProof_276, Matrix.one_mulVec] at this
       rw [← this]
       change ∑ k, B j k * _ ∈ K (n + 2)
       exact Ideal.sum_mem _ fun k _ => Ideal.mul_mem_left _ _ (hValuePos_35 k)

@@ -62,9 +62,9 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
         rw [le_div_iff₀ hε]; nlinarith [hS.cardDepLe]
       have h4 : (10 : ℝ) / ε = 2 * (4 / ε) + 2 / ε := by ring
       linarith
-  have hArtinLSeriesIdentity_20 : ∀ α : matrixInProof_2 κ m, ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero subringInProof_20 sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N :=
+  have argumentInProof_259 : ∀ α : matrixInProof_2 κ m, ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero subringInProof_20 sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N :=
     fun α => ArtinLSeries.HgoalCoprimeOneLeftTheory.windowConditions_of_prime hE hS (by norm_num) (by omega) hExistsPrimeLtAndLeTwoMulExp hLe_120 realInProof_141 α
-  have hArtinLSeriesIdentity_4 : ∀ α : matrixInProof_2 κ m, ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero cF sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N :=
+  have argumentInProof_267 : ∀ α : matrixInProof_2 κ m, ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero cF sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N :=
     fun α => ArtinLSeries.HgoalCoprimeOneLeftTheory.windowConditions_of_prime hE hS (by norm_num) (by omega) hExistsPrimeLtAndLeTwoMulExp hLe_120 realInProof_141 α
   have hEqInProof_35 : (10 : ℝ) ^ 12 ≤ sc.T :=
     le_trans (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 10) (by norm_num : 12 ≤ 5000)) hE.subfieldIdentity_2.1
@@ -132,7 +132,7 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
     exact Nat.ceil_pos.2 (by positivity)
   let α₀ : matrixInProof_2 κ m := (⟨0, hκ⟩, 0)
   choose hG he hJ' Q₂ hCoefficientNorm_4 hQ₂ hLogIdentity_22 hEqInProof_41 using fun α : matrixInProof_2 κ m =>
-    interInProof w sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N (hArtinLSeriesIdentity_20 α) (Q α.2) (polynomialCondition_12 α.2) (hLogEqMulLeMulOfNonnegLeft α.2) (J α)
+    interInProof w sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N (argumentInProof_259 α) (Q α.2) (polynomialCondition_12 α.2) (hLogEqMulLeMulOfNonnegLeft α.2) (J α)
   have : ∀ α, NeZero (Q₂ α) := hCoefficientNorm_4
   let sc' := ArtinLSeries.InvAntiPowLeOfLeOneTheory.ScLeOneTheory.existsTop sc 100 (hG α₀) (he α₀)
   let J' : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc' (Q α.2) (icoIndicator_2 g i₀ kl hMap α) := fun α => (hJ' α).choose
@@ -161,7 +161,7 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
       ((((p.1 α).val : ℤ) + matrixInProof_47 𝓔 N p.2 α : ℤ) : ZMod (Q₂ α)))
     exact ((indepIff).1 h2).1
   set a := (FamImpl.pi F).Y V with mvPowerSeriesSlice
-  set a₂ := (FamImpl.pi F₂).Y V₂ with famProductSubmodules_8
+  set a₂ := (FamImpl.pi F₂).Y V₂ with argumentInProof_208
   have ha : a.firstMoment = 0 := (FamImpl.pi F).mean V hOneIdentity_15
   have hfaImpl : IsFixedByStabilizer (pairVariables B' X) a := IsFixedByStabilizer.mono ((FamImpl.pi F).fix V hOneIdentity_15) (fun ω ω' h => by
     simp only [Prod.mk.injEq] at h
@@ -205,7 +205,7 @@ theorem neZeroLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
   have submoduleZMod_126 : ∀ α (B₀ : MixedSampleSpace → ZMod (Q α.2)) (X₀ : MixedSampleSpace → ZMod N), IsUniformLocal (pairVariables B₀ X₀) →
       conePairing ((F α).Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm X₀))) (entropyFiltration w.A.toGaussianGeometry B₀) ≤ (sc.T ^ 100)⁻¹ := by
     intro α B₀ X₀ hu
-    obtain ⟨hR, hCoeffMemSubring, hp, hMulLeMulOfNonnegLeftIdentity_3, hAlgebraMapEqLL, hexpImpl, hmn, hst, hle1, hon, hsupp, hNatDegreeBound, -⟩ := hArtinLSeriesIdentity_4 α
+    obtain ⟨hR, hCoeffMemSubring, hp, hMulLeMulOfNonnegLeftIdentity_3, hAlgebraMapEqLL, hexpImpl, hmn, hst, hle1, hon, hsupp, hNatDegreeBound, -⟩ := argumentInProof_267 α
     exact hHsnIdentity w sc g hR hCoeffMemSubring q₀ hp hMulLeMulOfNonnegLeftIdentity_3 (i₀ - kl) (kl + hMap) hAlgebraMapEqLL hexpImpl (icoIndicator_2 g i₀ kl hMap α) m hmn hst hle1 hon
       hsupp N hNatDegreeBound (Q α.2) (polynomialCondition_12 α.2) (hLogEqMulLeMulOfNonnegLeft α.2) (J α) B₀ X₀ hu
   have hMatrixIdentity_6 := ArtinLSeries.HgoalCoprimeOneLeftTheory.matrixLeCard_5 w F (N := N) (B := B') (E := fun ω => (X ω).1)

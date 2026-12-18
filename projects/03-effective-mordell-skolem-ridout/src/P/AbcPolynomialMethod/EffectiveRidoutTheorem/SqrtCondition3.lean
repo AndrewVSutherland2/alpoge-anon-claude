@@ -12,7 +12,7 @@ theorem sqrtCondition_3 : SqrtCondition_17 := by
   have hMulEqNNReal : (ν : ℝ) = 2 * (3 * (d : ℝ) + 4) * ((t : ℝ) + 1) := by
     rw [hν]; simp only [auxParamNu]; push_cast; ring
   have h13 : 13 ≤ (3 * d + 4) * (t + 1) := by nlinarith [Nat.zero_le (d * t)]
-  have hArithmeticRothIdentity_7 : 26 ≤ ν := by rw [hν]; simp only [auxParamNu]; omega
+  have argumentInProof_236 : 26 ≤ ν := by rw [hν]; simp only [auxParamNu]; omega
   have hdr : (3 : ℝ) ≤ d := by exact_mod_cast hd
   have hs0 : 0 ≤ Real.sqrt (2 * (d : ℝ)) := Real.sqrt_nonneg _
   have hs2Impl : Real.sqrt (2 * (d : ℝ)) ^ 2 = 2 * (d : ℝ) := Real.sq_sqrt (by positivity)
@@ -67,7 +67,7 @@ theorem sqrtCondition_3 : SqrtCondition_17 := by
     have e2 : 2 / ((t : ℝ) + 1) ≤ 2 := div_le_self (by norm_num) (by have := (Nat.cast_nonneg t : (0 : ℝ) ≤ t); linarith)
     rw [e1]; linarith
   have onePoint_34 : (0 : ℝ) ≤ (ν : ℝ) - 2 := by
-    have : (26 : ℝ) ≤ ν := by exact_mod_cast hArithmeticRothIdentity_7
+    have : (26 : ℝ) ≤ ν := by exact_mod_cast argumentInProof_236
     linarith
   have hκν : Real.sqrt (2 * (d : ℝ)) * ((ν : ℝ) - 2) ≤ κ * ((ν : ℝ) - 2) :=
     mul_le_mul_of_nonneg_right hκ onePoint_34

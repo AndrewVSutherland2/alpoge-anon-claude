@@ -171,10 +171,10 @@ private lemma xMembership_45 (hA : MatrixSymplecticGroupCondition) (hJImpl : Sym
   choose τ hτ a ha using hSpaceMemSubmodule
   choose γ hγ hred using fun k => hc (τ k) (hτ k)
   set τ' : ℕ → Matrix (Fin g) (Fin g) ℂ := fun k => matrixInProof_70 (γ k) (τ k)
-  have hSiegelIdentity_2 : ∀ k, SiegelImpl (τ' k) := fun k => (hA g (γ k) (hγ k) (τ k) (hτ k)).2.1
+  have argumentInProof_355 : ∀ k, SiegelImpl (τ' k) := fun k => (hA g (γ k) (hγ k) (τ k) (hτ k)).2.1
   choose β hβ hArithmeticActionMemSubmodule using fun k => matrixIdentity_1173 hA (hγ k) (hτ k)
   choose σ ζ hζ cardInProof_130 hmodImpl using fun k => hJImpl g M h2 hM (β k) (hβ k)
-  choose h hh2Impl hMulEqValueNonneg_2 hLogHeightIdentity using fun k => hmodImpl k (τ' k) (hSiegelIdentity_2 k)
+  choose h hh2Impl hMulEqValueNonneg_2 hLogHeightIdentity using fun k => hmodImpl k (τ' k) (argumentInProof_355 k)
   have hInlEqMul : ∀ k c, u k (Sum.inl c) = a k * h k * ζ k c * expInProof M (τ' k) (σ k c) := by
     intro k c
     have e := hMulEqValueNonneg_2 k c
@@ -195,7 +195,7 @@ private lemma xMembership_45 (hA : MatrixSymplecticGroupCondition) (hJImpl : Sym
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (topInProof_63 0)
   have hμ : ∀ k, ‖a k * h k‖ ≤ B / δ := by
     intro k
-    obtain ⟨c', hc'⟩ := (hCD (τ' k) (hSiegelIdentity_2 k) (hred k)).1
+    obtain ⟨c', hc'⟩ := (hCD (τ' k) (argumentInProof_355 k) (hred k)).1
     have h1 : ‖u k (Sum.inl ((σ k).symm c'))‖ ≤ B := (norm_le_pi_norm (u k) _).trans (topInProof_63 k)
     rw [hInlEqMul, Equiv.apply_symm_apply, norm_mul, norm_mul, hIsPrimitiveRootEqPowOfCoprime, mul_one] at h1
     rw [le_div_iff₀ hδ]
@@ -223,7 +223,7 @@ private lemma xMembership_45 (hA : MatrixSymplecticGroupCondition) (hJImpl : Sym
     have hnorm : ‖∏ c ∈ T, ζ k c‖ = 1 := by
       rw [norm_prod]
       exact Finset.prod_eq_one fun c _ => hIsPrimitiveRootEqPowOfCoprime k c
-    have hdec := (hCD (τ' k) (hSiegelIdentity_2 k) (hred k)).2.2 _ (cardInProof_130 k T hT)
+    have hdec := (hCD (τ' k) (argumentInProof_355 k) (hred k)).2.2 _ (cardInProof_130 k T hT)
     rw [hprodImpl, norm_mul, norm_mul, hnorm, mul_one, norm_pow] at hk
     calc ε < _ := hk
       _ ≤ (B / δ) ^ T.card * (C * Real.exp (-(δ * ∑ i, (τ' k i i).im))) :=
@@ -265,19 +265,19 @@ private lemma xMembership_45 (hA : MatrixSymplecticGroupCondition) (hJImpl : Sym
   have hTendstoEqContinuousFst : Tendsto (fun n => a (φ (φ₂ n)) * h (φ (φ₂ n))) atTop (𝓝 hContinuousApplyApply_5) := by
     have e : Tendsto (fun n => (P (φ₂ n)).2) atTop (𝓝 hContinuousApplyApply_5) := (continuous_snd.tendsto _).comp hlim
     exact e.congr fun n => hP2 _
-  have hSiegelIdentity_6 : SiegelImpl (mvPolynomialInProof_1027 : Matrix (Fin g) (Fin g) ℂ) :=
-    siegel_4 hc0 (u := fun n => τ' (φ (φ₂ n))) (fun n => (hSiegelIdentity_2 _).1)
+  have argumentInProof_359 : SiegelImpl (mvPolynomialInProof_1027 : Matrix (Fin g) (Fin g) ℂ) :=
+    siegel_4 hc0 (u := fun n => τ' (φ (φ₂ n))) (fun n => (argumentInProof_355 _).1)
       (fun n => hred _) hTendstoEqBy_15
-  obtain ⟨ε₁, hε₁, -, hPolynomialEqZero_3⟩ := hθ g M mvPolynomialInProof_1027 hSiegelIdentity_6
-  obtain ⟨ε₂, hε₂, -, hWcImpl⟩ := hW g M mvPolynomialInProof_1027 hSiegelIdentity_6
+  obtain ⟨ε₁, hε₁, -, hPolynomialEqZero_3⟩ := hθ g M mvPolynomialInProof_1027 argumentInProof_359
+  obtain ⟨ε₂, hε₂, -, hWcImpl⟩ := hW g M mvPolynomialInProof_1027 argumentInProof_359
   have hAlgebraMapIdentity_55 : ∀ n, σ (φ (φ₂ n)) = σ₀ := fun n => (Prod.ext_iff.1 (hIdealEqMvPolynomial (φ₂ n)).1).1
   have hExtIffIdentity_2 : ∀ n, ζ (φ (φ₂ n)) = isOfFinOrderInProof_8 := fun n => (Prod.ext_iff.1 (hIdealEqMvPolynomial (φ₂ n)).1).2
   have hTendstoEqTendstoAtTop_3 : Tendsto (fun n => u (φ (φ₂ n))) atTop (𝓝 x) := hMemClosureIffSeqLimit_2.comp hψ.tendsto_atTop
   have hAlgebraMapIdentity_14 : ∀ c, x (Sum.inl c) = hContinuousApplyApply_5 * isOfFinOrderInProof_8 c * expInProof M mvPolynomialInProof_1027 (σ₀ c) := by
     intro c
     have h1 := ((continuous_apply (Sum.inl c)).tendsto x).comp hTendstoEqTendstoAtTop_3
-    have isIntegralUpdate_3 := tendstoGtAtTop_96 (F := fun τ => expInProof M τ (σ₀ c)) hSiegelIdentity_6.1 hε₁
-      (hPolynomialEqZero_3 (σ₀ c)).continuousOn (fun n => (hSiegelIdentity_2 _).1) hTendstoEqBy_15
+    have isIntegralUpdate_3 := tendstoGtAtTop_96 (F := fun τ => expInProof M τ (σ₀ c)) argumentInProof_359.1 hε₁
+      (hPolynomialEqZero_3 (σ₀ c)).continuousOn (fun n => (argumentInProof_355 _).1) hTendstoEqBy_15
     have h2 := (hTendstoEqContinuousFst.mul_const (isOfFinOrderInProof_8 c)).mul isIntegralUpdate_3
     refine tendsto_nhds_unique h1 (h2.congr fun n => ?_)
     simp only [Function.comp_apply, hInlEqMul, hAlgebraMapIdentity_55, hExtIffIdentity_2]
@@ -285,14 +285,14 @@ private lemma xMembership_45 (hA : MatrixSymplecticGroupCondition) (hJImpl : Sym
       genFinsuppMembership M mvPolynomialInProof_1027 (fun s => σ₀ (f s)) := by
     intro f
     have h1 := ((continuous_apply (Sum.inr f)).tendsto x).comp hTendstoEqTendstoAtTop_3
-    have hWl := tendstoGtAtTop_96 (F := fun τ => genFinsuppMembership M τ (fun s => σ₀ (f s))) hSiegelIdentity_6.1
-      hε₂ (hWcImpl (fun s => σ₀ (f s))).continuousOn (fun n => (hSiegelIdentity_2 _).1) hTendstoEqBy_15
+    have hWl := tendstoGtAtTop_96 (F := fun τ => genFinsuppMembership M τ (fun s => σ₀ (f s))) argumentInProof_359.1
+      hε₂ (hWcImpl (fun s => σ₀ (f s))).continuousOn (fun n => (argumentInProof_355 _).1) hTendstoEqBy_15
     have h2 := ((hTendstoEqContinuousFst.pow (arithmeticAbelianHeights_2 g)).mul_const (∏ s, isOfFinOrderInProof_8 (f s))).mul hWl
     refine tendsto_nhds_unique h1 (h2.congr fun n => ?_)
     simp only [Function.comp_apply, hAevalRename, hAlgebraMapIdentity_55, hExtIffIdentity_2]
-  obtain ⟨h₀, hContinuousApplyApply_4, hContinuousApplyApply_3, hContinuousApplyApply_2⟩ := hmodImpl (φ (φ₂ 0)) mvPolynomialInProof_1027 hSiegelIdentity_6
+  obtain ⟨h₀, hContinuousApplyApply_4, hContinuousApplyApply_3, hContinuousApplyApply_2⟩ := hmodImpl (φ (φ₂ 0)) mvPolynomialInProof_1027 argumentInProof_359
   rw [hAlgebraMapIdentity_55, hExtIffIdentity_2] at hContinuousApplyApply_3 hContinuousApplyApply_2
-  have hact := hA g (β (φ (φ₂ 0))) (hβ _) mvPolynomialInProof_1027 hSiegelIdentity_6
+  have hact := hA g (β (φ (φ₂ 0))) (hβ _) mvPolynomialInProof_1027 argumentInProof_359
   have hh₀ : h₀ ≠ 0 := by
     rintro rfl
     rw [zero_pow two_ne_zero] at hContinuousApplyApply_4

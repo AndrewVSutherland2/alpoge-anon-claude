@@ -116,7 +116,7 @@ theorem integralBound_5 (F : Flat) (hF : F.MemUnivCondition) (hF' : F.IsPositive
     refine ⟨fun i => push (π ∘ (l i).y) ((q i : ℚ) • (l i).T), fun i => (hLogLePow_13 i).push _,
       fun i hi => pushNeZero (smul_ne_zero (hq' i) hi) _, fun G i => ?_⟩
     rw [G.push', Function.id_comp, G.smul (hq' i)]
-  have hComapSubmoduleEqPolynomial : ∀ i, (F.comap pos).val (labelledTensor (ℓ i) id) = F.val (labelledTensor (l i).T (pos ∘ π ∘ (l i).y)) :=
+  have argumentInProof_278 : ∀ i, (F.comap pos).val (labelledTensor (ℓ i) id) = F.val (labelledTensor (l i).T (pos ∘ π ∘ (l i).y)) :=
     fun i => hIdealInclusionEqDifPos _ i
   obtain ⟨c, hc, hcat⟩ := polynomialBound_16 (F.comap pos)
     (injectivePos he) (len := fun z => dist (pos z.1) (pos z.2))
@@ -158,7 +158,7 @@ theorem integralBound_5 (F : Flat) (hF : F.MemUnivCondition) (hF' : F.IsPositive
     linarith [Nat.ceil_lt_add_one (by positivity : (0 : ℝ) ≤ 4 * ϱ * N / δ)]
   set Γ := 32 * Real.log w - ϱ * u with hΓ
   obtain ⟨Y, _, b, hbIImpl, hb0Impl, hAlgebraMapEqHb, hbz, hbF, hbs⟩ := hcat a Γ fun i => by
-    rw [hComapSubmoduleEqPolynomial]
+    rw [argumentInProof_278]
     linarith [mul_le_mul ha2Impl (hFLeM_2 i) (F.valueNonneg_3 _) (mul_nonneg hα0 inlInr),
       div_nonneg (mul_nonneg hValueNonneg_43.le inlInr) hγ.le,
       mul_nonneg (mul_nonneg hα0 hM0Impl) inlInr, mul_nonneg hValueNonneg_43.le inlInr]
@@ -175,7 +175,7 @@ theorem integralBound_5 (F : Flat) (hF : F.MemUnivCondition) (hF' : F.IsPositive
   · rw [Fintype.card_fin, f.pow, f.push', Function.id_comp]
     have hax := sumLeMul_6 he f zero_le_one (by simpa using hd)
     have hb := expLeExp_5 i₀ (hValueNonneg_25 i₀ h₀)
-    rw [hComapSubmoduleEqPolynomial, F.const _ _ fun u v => by rw [Subsingleton.elim u v]] at hb
+    rw [argumentInProof_278, F.const _ _ fun u v => by rw [Subsingleton.elim u v]] at hb
     have hx := mul_nonneg hValueNonneg_43.le (f.valueNonneg_3 (labelledTensor x.T (π ∘ x.y)))
     have hGrpOverIdentity_10 : Γ ≤ f.val (labelledTensor b id) := by
       linarith [mul_nonneg (Nat.cast_nonneg a : (0 : ℝ) ≤ a) (f.valueNonneg_3 (labelledTensor (ℓ i₀) id))]
@@ -183,7 +183,7 @@ theorem integralBound_5 (F : Flat) (hF : F.MemUnivCondition) (hF' : F.IsPositive
     · linarith [mul_le_mul_of_nonneg_right h1 (Real.log_natCast_nonneg w)]
     · have hTi : (l i).T ≠ 0 := fun h => by rw [h, f.zero, F.zero] at hi; linarith
       have hi' := expLeExp_5 i (hValueNonneg_25 i hTi)
-      rw [hIdealInclusionEqDifPos, hComapSubmoduleEqPolynomial] at hi'
+      rw [hIdealInclusionEqDifPos, argumentInProof_278] at hi'
       linarith [mul_le_mul_of_nonneg_left hi (Nat.cast_nonneg a : (0 : ℝ) ≤ a),
         mul_le_mul_of_nonneg_right hax (Real.log_natCast_nonneg w)]
     · linarith [mul_le_mul_of_nonneg_left (hu ▸ max_le (f.valueNonneg_3 _) h3 : u ≤ _) hValueNonneg_43.le,

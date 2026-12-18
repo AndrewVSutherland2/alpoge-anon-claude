@@ -1787,7 +1787,7 @@ theorem powNeTop {K : Type} [Field K] [CharZero K] (G : MvPolynomial (Fin 3) ℤ
   obtain ⟨hIrreducibleAevalIdentity, hCastRingHomEqTotalDegree, hHspec_7, hHspec_5, hspec⟩ := irreducibleEqAeval G e hirr he he1 x0 x1 hc
   have hc' : ((eval ![x0, x1, 1] G : ℤ) : ℚ) ≠ 0 := by exact_mod_cast hc
   obtain ⟨AnalyticAtCarrier, hBI, hHc_9⟩ := cardLePolynomial_3 _ e _ hc' hIrreducibleAevalIdentity hCastRingHomEqTotalDegree he1 hHspec_7 hHspec_5
-  obtain ⟨hZeroGe_8, hBLeSubmoduleSystem, hInit⟩ := cardNeIsCoprime G e hirr he he1 x0 x1 h0 h1 hc s hs hsG
+  obtain ⟨hZeroGe_8, argumentInProof_276, hInit⟩ := cardNeIsCoprime G e hirr he he1 x0 x1 h0 h1 hc s hs hsG
   set T : Finset ℤ := Finset.Icc 0 (3 * ((e : ℤ) + 1) ^ 2) with hT
   set S : Finset ℤ := Finset.filter (fun a : ℤ => ((a : ℤ) : ℚ) ∈ AnalyticAtCarrier) T with hS
   set notInPrime : Finset ℤ := hZeroGe_8 ∪ S with hBad
@@ -1795,7 +1795,7 @@ theorem powNeTop {K : Type} [Field K] [CharZero K] (G : MvPolynomial (Fin 3) ℤ
     Finset.card_le_card_of_injOn (fun a : ℤ => (a : ℚ))
       (fun a ha => (Finset.mem_filter.mp ha).2) (fun a _ b _ h => by simpa using h)
   have hNotInPrimeIdentity : notInPrime.card ≤ 4 * e + 1 + 2 * e ^ 2 :=
-    (Finset.card_union_le _ _).trans (Nat.add_le_add hBLeSubmoduleSystem (hfil.trans hBI))
+    (Finset.card_union_le _ _).trans (Nat.add_le_add argumentInProof_276 (hfil.trans hBI))
   have isPreconnectedInProof_12 : T.card = 3 * (e + 1) ^ 2 + 1 := by
     rw [hT, Int.card_Icc]
     have : (3 * ((e : ℤ) + 1) ^ 2 + 1 - 0) = ((3 * (e + 1) ^ 2 + 1 : ℕ) : ℤ) := by push_cast; ring

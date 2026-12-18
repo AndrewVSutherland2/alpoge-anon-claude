@@ -50,7 +50,7 @@ theorem exceptionalDivisorEqComap (hsq : SubmoduleConditionDetCondition) {δ : �
   let subalgebraInProof_2 : SubfieldWittVectorCondition R := map (algebraMap A R) G
   let S : Subring K := φ.range
   have hInjectiveEqSubtype_3 : ∀ a : A, ι a ∈ S := fun a => ⟨algebraMap A R a, hφ a⟩
-  have hAbcAndLogarithmicRadicalBound : ∀ r : R, φ r ∈ S := fun r => ⟨r, rfl⟩
+  have argumentInProof_210 : ∀ r : R, φ r ∈ S := fun r => ⟨r, rfl⟩
   have hx : x j = 1 := by
     simp only [x, Pi.smul_apply, smul_eq_mul, u]
     rw [mul_comm]
@@ -78,7 +78,7 @@ theorem exceptionalDivisorEqComap (hsq : SubmoduleConditionDetCondition) {δ : �
       smul_mem' := fun c z hz => by
         simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul] at *
         rw [mul_left_comm]
-        exact S.mul_mem (hAbcAndLogarithmicRadicalBound c) hz }
+        exact S.mul_mem (argumentInProof_210 c) hz }
   let T2Impl : Ideal R :=
     { carrier := {z | t ^ 2 * φ z ∈ S}
       add_mem' := fun {a b} ha hb => by
@@ -88,14 +88,14 @@ theorem exceptionalDivisorEqComap (hsq : SubmoduleConditionDetCondition) {δ : �
       smul_mem' := fun c z hz => by
         simp only [Set.mem_ofPred_eq, smul_eq_mul, map_mul] at *
         rw [mul_left_comm]
-        exact S.mul_mem (hAbcAndLogarithmicRadicalBound c) hz }
+        exact S.mul_mem (argumentInProof_210 c) hz }
   have hIT : I ≤ T := by
     refine Ideal.span_le.mpr ?_
     rintro _ ⟨k, rfl⟩
     show t * φ (evalLeUniv subalgebraInProof_2 x k) ∈ S
     rw [evalPderiv_4, map_mul, map_pow, hφ, mul_left_comm]
     obtain ⟨a, ha⟩ := ht k
-    refine S.mul_mem (S.pow_mem (hAbcAndLogarithmicRadicalBound u) _) ?_
+    refine S.mul_mem (S.pow_mem (argumentInProof_210 u) _) ?_
     rw [← ha]
     exact hInjectiveEqSubtype_3 a
   have hPowEqBy_623 : I ^ 2 ≤ T2Impl := by

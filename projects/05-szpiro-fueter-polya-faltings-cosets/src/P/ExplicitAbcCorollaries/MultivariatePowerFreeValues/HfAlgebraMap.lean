@@ -90,7 +90,7 @@ theorem hfAlgebraMap : CorollariesUpdateConditionCondition_3 := by
         ((tendsto_rpow_atTop hη).eventually_ge_atTop _))))
   obtain ⟨X₀, hValuationIdentity_3⟩ := eventually_atTop.mp ev
   refine ⟨z, X₀, fun X hX a H ha haHImpl hH => ?_⟩
-  obtain ⟨hX1, hLogLeAbcStatement, hXC, hValueEqZero_22, hMvPolynomialNeMulNeZero_2⟩ := hValuationIdentity_3 X hX
+  obtain ⟨hX1, argumentInProof_292, hXC, hValueEqZero_22, hMvPolynomialNeMulNeZero_2⟩ := hValuationIdentity_3 X hX
   set P : ℝ := H / z with hPdef
   have hPowEqRpowNonneg : X ^ η = X ^ (η / 2) * X ^ (η / 2) := by
     rw [← Real.rpow_add (by linarith)]

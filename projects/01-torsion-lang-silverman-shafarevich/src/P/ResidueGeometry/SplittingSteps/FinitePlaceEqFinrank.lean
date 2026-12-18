@@ -99,7 +99,7 @@ theorem finitePlaceEqFinrank [Fintype Γ] (L : SubBoundedLatticeHomData W.M W.ma
     (hN : 0 < N) (hInfinitePlaceNonneg : 0 ≤ κ) (hκ : (A + τ) ^ 2 / N ≤ κ ^ 2) (hε₀ : 0 ≤ ε)
     (hε : 4 * π * N ^ 2 * R * (L.stepSub_2 ξ).toReal ≤ ε ^ 2) : ∃ ζ, L.stepSub_2 ζ ≠ ∞ ∧
       L.subalgebraEnd_2 ν ϑ z ζ ≤ L.subalgebraEnd_2 ν ϑ (fun i => pointSubmodule i ⊞₂ z i) ξ + A * (τ + κ + ε) + (τ + κ + ε) ^ 2 / 2 := by
-  obtain ⟨argumentInProof_131, g, rfl, hArithmeticRothAddGt⟩ := addGt_11 hE hi
+  obtain ⟨argumentInProof_131, g, rfl, argumentInProof_225⟩ := addGt_11 hE hi
   choose Ψ ev dg range _ using fun l => subEqApp L (g l)
   obtain ⟨fin, hFinFib, fib⟩ := stepSubDistinct_2 (u := fun l => Ψ l ξ) hν hπ hR (fun l => ⟨range l ξ R hξ,
     ne_top_of_le_ne_top h.1 (dg l ξ), ENNReal.toReal_mono h.1 (dg l ξ)⟩) hN hε₀ hε
@@ -112,7 +112,7 @@ theorem finitePlaceEqFinrank [Fintype Γ] (L : SubBoundedLatticeHomData W.M W.ma
       (add_le_add_right (add_le_add_right fib _) _)
     have long : radius (x i ⊞₂ z i) ≤ A + τ := by linarith [distBound_65 (x i ⊞₂ z i) (pointSubmodule i ⊞₂ z i), hDistBoundIdentity i, hA i]
     have onePointInfinite : dist (spanToList (fun l => g l • (x i ⊞₂ z i)) N) (z i) ≤ κ := by
-      refine (abs_le_of_sq_le_sq' ((distLePow_45 hArithmeticRothAddGt hi (hx i).1 (hx i).2.1 (hz i) hN).trans (le_trans ?_ hκ)) hInfinitePlaceNonneg).2
+      refine (abs_le_of_sq_le_sq' ((distLePow_45 argumentInProof_225 hi (hx i).1 (hx i).2.1 (hz i) hN).trans (le_trans ?_ hκ)) hInfinitePlaceNonneg).2
       gcongr
       exact valueNonneg _
     have prodEqCard : dist (spanToList (fun l => g l • (x i ⊞₂ z i)) N) (spanToList (fun l => L.evalIdentity_14 (ν i) (Ψ l ξ)) N) ≤

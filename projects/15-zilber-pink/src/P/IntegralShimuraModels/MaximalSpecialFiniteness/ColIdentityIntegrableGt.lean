@@ -48,7 +48,7 @@ theorem colIdentityIntegrableGt_2 (matrixMembership : FinrankValuationConditionC
   have injectiveIdentity : ∀ i, V.valuation (σ (u (m.z i)) - u (m.z i)) < 1 := fun i => by
     simpa only [pow_one] using algebraMapIdentity_5 _ (hRangeEqZMod _ (z1Impl i) (z2Impl i)) (mem_algebraicClosure_iff.1 (hu _ ▸ div_mem (sub_mem (ry i) (aevalMemSubmodule i)) hAlgebraicNumbersEqMemAlgebraic))
   have sV : ∀ i, σ (u (m.z i)) ∈ V := fun i => sub_add_cancel (σ (u (m.z i))) _ ▸ add_mem (matrixMembership_7 (injectiveIdentity i)) (hRangeEqZMod _ (z1Impl i) (z2Impl i))
-  have hComapSubmoduleIdentity := fun i => hRangeEqZMod _ (powMemAddSubmonoid i) (isIntegralInProof i)
+  have argumentInProof_280 := fun i => hRangeEqZMod _ (powMemAddSubmonoid i) (isIntegralInProof i)
   have k1Impl : ∀ i, σ t.1 * (T.ev x (m.z i) + ω * π * σ (u (m.z i))) * s'.1 = t' * t.1 * (T.ev x (m.z i) + π * u (Θ (m.z i))) := fun i => by
     have a1 : T.ev (t • y) (m.z i) = _ := m.z1Impl i t y
     have a2 : T.ev (t • θ • y) (m.z i) = _ := m.z1Impl i t _
@@ -68,7 +68,7 @@ theorem colIdentityIntegrableGt_2 (matrixMembership : FinrankValuationConditionC
   refine Eq.trans_lt (congrArg _ ?_) (V.valuation.map_add_lt (V.valuation.map_sub_lt (V.valuation.map_add_lt (V.valuation.map_sub_lt
     (mulMemNonunits (evalMemMul _ (powMemAddSubmonoid (I 0)) (isIntegralInProof _)) zMod_34) (evalMemMul _ (powMemAddSubmonoid (I b.succ)) (isIntegralInProof _))) (mulMemNonunits (V.valuation.map_add_lt (injectiveIdentity (I b.succ)) evalIdentity) hOneLtIdentity))
     (mulMemNonunits (V.valuation.map_add_lt (injectiveIdentity (I 0)) e0) (mul_mem zMod_34 hOneLtIdentity))) (mulMemNonunits isUnitInProof_122 (mul_mem hOneLtIdentity (sub_mem
-      (mul_mem (sV (I b.succ)) (hComapSubmoduleIdentity (I 0))) (mul_mem (sV (I 0)) (hComapSubmoduleIdentity (I b.succ)))))))
+      (mul_mem (sV (I b.succ)) (argumentInProof_280 (I 0))) (mul_mem (sV (I 0)) (argumentInProof_280 (I b.succ)))))))
   simp only [dotProduct, linearPartMatrix, of_apply, sub_mul _ _ (S _), Finset.sum_sub_distrib, mul_assoc (T.ev x _), ← Finset.mul_sum, ite_mul,
     zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
   refine mul_left_cancel₀ (mul_ne_zero (mul_ne_zero ((map_ne_zero σ).2 t.ne_zero) s'.ne_zero) hAlgebraMapNeZero_2) ?_

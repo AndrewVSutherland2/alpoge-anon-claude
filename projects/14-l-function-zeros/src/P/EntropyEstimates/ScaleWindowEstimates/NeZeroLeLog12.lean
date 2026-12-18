@@ -67,7 +67,7 @@ theorem neZeroLeLog_12 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
         rw [le_div_iff₀ hε]; nlinarith [hS.cardDepLe]
       have h4 : (10 : ℝ) / ε = 2 * (4 / ε) + 2 / ε := by ring
       linarith
-  have hArtinLSeriesIdentity_4 : ∀ α : matrixInProof_2 κ m, ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero cF sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N :=
+  have argumentInProof_267 : ∀ α : matrixInProof_2 κ m, ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero cF sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N :=
     fun α => ArtinLSeries.HgoalCoprimeOneLeftTheory.windowConditions_of_prime hE hS (by norm_num) (by omega) hExistsPrimeLtAndLeTwoMulExp hLe_120 realInProof_141 α
   have hEqInProof_35 : (10 : ℝ) ^ 12 ≤ sc.T :=
     le_trans (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 10) (by norm_num : 12 ≤ 5000)) hE.subfieldIdentity_2.1
@@ -192,7 +192,7 @@ theorem neZeroLeLog_12 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
   have submoduleZMod_126 : ∀ α (B₀ : MixedSampleSpace → ZMod (Q α.2)) (Y₀ : MixedSampleSpace → ZMod N₁), IsUniformLocal (pairVariables B₀ Y₀) →
       conePairing ((F α).Y (mvPolynomialPolynomial_2 B₀ (lieLeNorm Y₀))) (entropyFiltration w.A.toGaussianGeometry B₀) ≤ (sc.T ^ 100)⁻¹ := by
     intro α B₀ Y₀ hu
-    obtain ⟨hR, hCoeffMemSubring, hp, hMulLeMulOfNonnegLeftIdentity_3, hAlgebraMapEqLL, hexpImpl, hmn, hst, hle1, hon, hsupp, -, -⟩ := hArtinLSeriesIdentity_4 α
+    obtain ⟨hR, hCoeffMemSubring, hp, hMulLeMulOfNonnegLeftIdentity_3, hAlgebraMapEqLL, hexpImpl, hmn, hst, hle1, hon, hsupp, -, -⟩ := argumentInProof_267 α
     exact hHsnIdentity w sc g hR hCoeffMemSubring q₀ hp hMulLeMulOfNonnegLeftIdentity_3 (i₀ - kl) (kl + hMap) hAlgebraMapEqLL hexpImpl (icoIndicator_2 g i₀ kl hMap α) m hmn hst hle1 hon
       hsupp N₁ hPowEqBy_410 (Q α.2) (polynomialCondition_12 α.2) (hLogEqMulLeMulOfNonnegLeft α.2) (J α) B₀ Y₀ hu
   have hMatrixIdentity_6 := ArtinLSeries.HgoalCoprimeOneLeftTheory.matrixLeCard_5 w F (N := N₁) (B := B'') (E := X₀) (Ξ := D) hV

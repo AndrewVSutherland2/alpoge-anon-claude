@@ -136,13 +136,13 @@ theorem matrixLeSqrt_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafi
     rw [hi1] at L'
     rw [hnW] at hyp
     nlinarith [L', hyp, m]
-  have hArtinLSeriesIdentity_3 : w.spanUniv_2 J' X = w.spanUniv_2 (q := fun _ => Q) (a := fun _ => s) J
+  have argumentInProof_266 : w.spanUniv_2 J' X = w.spanUniv_2 (q := fun _ => Q) (a := fun _ => s) J
       (fun α o => B o α + ((Z o α).val : ZMod Q)) := by
     simp only [PairMemDomUpperData.spanUniv_2, hJ', hX]
     rfl
   have multinomialInProof_2 : Real.log Q ≤ sc.T / 2 := by linarith
   have hpp := EnvBoxTheory.matrixSpanUniv hQMembership_3 multinomialInProof_2 J ζ hBZ
-  rw [hArtinLSeriesIdentity_3] at key
+  rw [argumentInProof_266] at key
   have hm := mul_le_mul_of_nonneg_left hpp hA
   have he : (valuePosDivPos sc).e = sc.e := rfl
   have hTT : (valuePosDivPos sc).T = sc.T := rfl

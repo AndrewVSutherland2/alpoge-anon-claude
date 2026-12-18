@@ -180,7 +180,7 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (ex : ∀ A : Subal
     hValuationSubring_2 _ (fun ν => kf _ _ (locInProof_63 ν) (hA ν).1 (specInProof ν)) fun ν => kf _ _ (hlowerEq ν) (hB ν).1 (specInProof_3 ν), fun M g H => ?_⟩
   have one : ∀ (O : ValuationSubring E) (π : E), (∀ i, y i ∈ O) → g * π ^ (M - M ⌈/⌉ μ O) = g := fun O π h => by
     rw [fixedFieldMemIcc.2.1 O h, ceilDiv_one, Nat.sub_self, pow_zero, mul_one]
-  have hRelativeInequalityAtEqBy_2 : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → BoundedByJacobianPow D O M (g * π ^ M) 1 := by
+  have argumentInProof_303 : ∀ O, KillKillData k O → ∀ π, IooCarrierCondition O π → BoundedByJacobianPow D O M (g * π ^ M) 1 := by
     intro O hO π hπ
     obtain ⟨ν, sub, -, dt⟩ := cBImpl O hO.2
     have e1 : (Matrix.of fun b i => D₂ ν b (z₂ ν i) / z₂ ν i).det = (∏ i, z₂ ν i)⁻¹ * evalInProof (D₂ ν) (z₂ ν) := by
@@ -245,11 +245,11 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (ex : ∀ A : Subal
     calc O.valuation g = O.valuation (g * evalInProof (D₁ ν) z ^ M) * O.valuation (evalInProof D (z₁ ν)) ^ M := by rw [← map_pow, ← map_mul, ← e2]
       _ ≤ _ := mul_le_mul' ((O.valuation_le_one_iff _).2 hq) le_rfl
   · by_cases hμ : μ O = 0
-    · have := hRelativeInequalityAtEqBy_2 O hO π hπ
+    · have := argumentInProof_303 O hO π hπ
       simpa [hμ] using this
     · rcases o.valuationIff k E F.fg (Fin P) z D F O hO with h | h
       · rcases M with _ | M
-        · simpa using hRelativeInequalityAtEqBy_2 O hO π hπ
+        · simpa using argumentInProof_303 O hO π hπ
         · exact boundedByJacobianPow_succ_of_forall_one h M _
       · exact H O ⟨h, Or.inr (Or.inr ⟨hy, hμ⟩)⟩ π hπ
 

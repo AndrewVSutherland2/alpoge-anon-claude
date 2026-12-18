@@ -264,7 +264,7 @@ theorem commuteInProof_4 (topSubmodule : ValuationPrimesSubmoduleCondition) : Su
       obtain ⟨d, d', m, s, -, o⟩ := cjImpl (j + s) γ g
       rw [one_mul] at o
       exact ⟨d, d', _, dg d _, off _ _ (by rw [map_one]; exact m.2), equivPerm _ _ s, off _ _ (by rw [map_mul, map_mul]; exact o)⟩)) l
-  choose w hComapSubmoduleIdentity vAddRingChar using this
+  choose w argumentInProof_280 vAddRingChar using this
   choose B eB using (wf.zModIdentity (p ^ j) _ J0Impl (pow_dvd_pow p (Nat.le_add_right j s))).1 l
   have y : ((AlgebraicClosureMvPolynomialCarrier ℂ ((c * (p ^ i : ℕ) * (p ^ i : ℕ) * (isKillingDistinct D.L ℤ).det) • (((p ^ i : ℕ) : ℤ) • u (p ^ (j + s)) - Δ)) *
       v.V.subtype.mapMatrix P) *ᵥ x) l = p ^ (j + s) * ∑ r, w r * x r := by
@@ -275,7 +275,7 @@ theorem commuteInProof_4 (topSubmodule : ValuationPrimesSubmoduleCondition) : Su
   have y' : (AlgebraicClosureMvPolynomialCarrier ℂ (u (p ^ j) - u (p ^ (j + s))) *ᵥ x) l = p ^ j * ∑ r, B r * x r := by
     simp [mulVec, dotProduct, eB, Finset.mul_sum, mul_assoc, -Matrix.sub_apply, -map_sub]
   rw [map_sub, sub_mulVec, Pi.sub_apply] at y'
-  refine ⟨_, sub_mem (neg_mem (mul_mem mvPolynomialInProof_9 (sum_mem (t := Finset.univ) fun r _ => mul_mem (hComapSubmoduleIdentity r) (xV r))))
+  refine ⟨_, sub_mem (neg_mem (mul_mem mvPolynomialInProof_9 (sum_mem (t := Finset.univ) fun r _ => mul_mem (argumentInProof_280 r) (xV r))))
     (sum_mem (t := Finset.univ) fun r _ => mul_mem (intCast_mem _ (B r)) (xV r)), ?_⟩
   rw [show idealEqFinrank (δ - isAlgebraicIff (u (p ^ j))) = (Rat.castHom ℂ).mapMatrix δ - AlgebraicClosureMvPolynomialCarrier ℂ (u (p ^ j)) from (map_sub (Rat.castHom ℂ).mapMatrix _ _).trans
     (congrArg _ (mapMatrixIdentity_23 (Rat.castHom ℂ) _)), sub_mulVec, Pi.sub_apply]

@@ -249,21 +249,21 @@ theorem hstepAlgebraicIndependent : ArithmeticCondition_78 := by
     · exact coef D hD hs2Impl (Polynomial.mem_support_iff.1 hk) (quotOfSizeAeval_4 (fun n => hQb 0 n) hQl k)
   have hfin : {x | AlgOfSize g y x ∧ x ∈ O}.Finite := (hcardToFinset M γ g y hy).1.subset fun x hx => hx.1
   set T := hfin.toFinset
-  have hIsDedekindDomainIff : ∀ x, x ∈ (T : Set M) ↔ AlgOfSize g y x ∧ x ∈ O := fun x => by simp [T]
+  have argumentInProof_289 : ∀ x, x ∈ (T : Set M) ↔ AlgOfSize g y x ∧ x ∈ O := fun x => by simp [T]
   let O' : Subalgebra ℚ M := { O.toSubring with algebraMap_mem' := hO }
   have hsup : R ⊔ Algebra.adjoin ℚ (T : Set M) = Algebra.adjoin ℚ ((R : Set M) ∪ T) := by
     rw [Algebra.adjoin_union, Algebra.adjoin_eq]
   refine ⟨R ⊔ Algebra.adjoin ℚ (T : Set M), hR.1.sup (Subalgebra.fg_adjoin_finset T), fun r hr => ?_,
-    fun s hs hSMemO => le_sup_right (a := R) (Algebra.subset_adjoin ((hIsDedekindDomainIff s).2 ⟨hs, hSMemO⟩)),
+    fun s hs hSMemO => le_sup_right (a := R) (Algebra.subset_adjoin ((argumentInProof_289 s).2 ⟨hs, hSMemO⟩)),
     fun D hD => ⟨fun r hr => ?_, fun s hs => isIntegralInProof_12 le_sup_left (differentiableOnEqExp D hD s hs)⟩⟩
-  · exact (sup_le (fun r hr => hR.2.1 r hr) (Algebra.adjoin_le fun z hz => ((hIsDedekindDomainIff z).1 hz).2) :
+  · exact (sup_le (fun r hr => hR.2.1 r hr) (Algebra.adjoin_le fun z hz => ((argumentInProof_289 z).1 hz).2) :
       R ⊔ Algebra.adjoin ℚ (T : Set M) ≤ O') hr
   · rw [hsup] at hr
     induction hr using Algebra.adjoin_induction with
     | mem r hr =>
       rcases hr with hr | hr
       · exact isIntegralInProof_12 le_sup_left ((hR.2.2.2 D hD).1 r hr)
-      · obtain ⟨hrs, -⟩ := (hIsDedekindDomainIff r).1 hr
+      · obtain ⟨hrs, -⟩ := (argumentInProof_289 r).1 hr
         by_cases h0 : r = 0
         · rw [h0, map_zero]
           exact isIntegral_zero

@@ -62,7 +62,7 @@ theorem iicRexp_affineLineSum_avg_eq_belowHsupp (sh : G → ℕ → ℝ) (K0 : �
     cases o with
     | none => rfl
     | some t => exact hg0 n t j hj
-  have hArtinLSeriesEqBy_2 : ∀ n (o : Option (intermediateFieldAlgebraicClosure n)) (j : ℕ), |optionZeroExtend (g n) o j| ≤ n := by
+  have argumentInProof_247 : ∀ n (o : Option (intermediateFieldAlgebraicClosure n)) (j : ℕ), |optionZeroExtend (g n) o j| ≤ n := by
     intro n o j
     cases o with
     | none => simp [optionZeroExtend]
@@ -76,7 +76,7 @@ theorem iicRexp_affineLineSum_avg_eq_belowHsupp (sh : G → ℕ → ℝ) (K0 : �
       · exact measurable_const
     · unfold addSubgroupMatrixZMod
       split_ifs
-      · exact polyRange (Nat.cast_nonneg _) (hArtinLSeriesEqBy_2 _ _) _ _
+      · exact polyRange (Nat.cast_nonneg _) (argumentInProof_247 _ _) _ _
       · simp
   have hA : ∀ i, ∃ A : ℝ, ∀ y τ v, addSubgroupMatrixZMod η intermediateFieldAlgebraicClosure g ρ lab num start i y τ v ≠ 0 →
       A ≤ v ∧ v < A + β := by

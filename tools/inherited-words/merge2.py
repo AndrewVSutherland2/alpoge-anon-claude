@@ -119,6 +119,9 @@ for b, d in dec.items():
     if d['new'] == d['cur']: kept2[b] = d
     else: new_pre[b] = (d['new'], d['pid'])
 # ---- machine-made words built on a replaced word (data/derived-names.tsv, from derive.py): they follow it
+DERIVED_READ = {}
+if os.path.exists(W2 + '/data/derived-overrides.tsv'):
+    DERIVED_READ = {r['release_name']: r for r in csv.DictReader(open(W2 + '/data/derived-overrides.tsv', encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE) if r.get('basis')}
 derived = {}
 dp = W2 + '/data/derived-names.tsv'
 if os.path.exists(dp) and '--no-derived' not in sys.argv:
@@ -129,6 +132,7 @@ if os.path.exists(dp) and '--no-derived' not in sys.argv:
     for b, r in derived.items():
         new_pre[b] = (r['new_name'], 'derived')
         reason2[b] = f"Machine-made name built on the former word `{r['stem']}` of a declaration it refers to; it follows that declaration's new name `{r['follows']}`."
+        if r['release_name'] in DERIVED_READ: reason2[b] = DERIVED_READ[r['release_name']]['description']      # read by two readers
     stats['derived names'] = len(derived)
 # ---- project-12 words on shared declarations (data/scoped-follow.tsv): in project 12 they take the name the other projects have
 follow12 = {}
@@ -249,6 +253,15 @@ if os.path.exists(l3):
     for w in sorted(pickle.load(open(l3, 'rb'))['loc'], key=lambda w: (w.lower(), w)):
         if w in local or w in KEEP_LOCAL: continue
         local[w] = local3[w] = f'argumentInProof_{nxt}'; nxt += 1
+# words that the dictionary wrote for a local name only (a hypothesis or a variable in a proof, never a declaration) and
+# that mention a published result or one of the 480 words: neutral words too, by the fixed table data/local4-assign.tsv
+# (written by tool/localwords4.py from the dictionary and the finished tree)
+l4 = W2 + '/data/local4-assign.tsv'; local4 = {}
+if os.path.exists(l4):
+    for r in csv.DictReader(open(l4, encoding='utf-8', newline=''), delimiter='\t'):
+        assert r['word'] not in local and r['word'] in ev, r['word']
+        assert r['local_name'] not in set(local.values()) and r['local_name'] not in ev, r['local_name']
+        local[r['word']] = local4[r['word']] = r['local_name']
 # project-12 words used as local names in project 12: they read as the same local does in the other projects
 gp = W2 + '/data/scoped12-general.pkl'; local12 = {}
 if os.path.exists(gp):
@@ -265,12 +278,12 @@ labels = {}
 for w in LABELS:
     r_, k_ = bw.get(w, [0, 0])
     if r_ + k_ and r_ / (r_ + k_) >= 0.8: labels[w] = 'Auxiliary'
-print('local words:', len(local) - len(local12) - len(local3), '| local words of 18 Dec:', len(local3), '| project-12 words as local names:', len(local12), '| labels renamed:', sorted(labels), '| labels kept:', sorted(set(LABELS) - set(labels)))
+print('local words:', len(local) - len(local12) - len(local3) - len(local4), '| local words of 18 Dec:', len(local3), '| words of local names only:', len(local4), '| project-12 words as local names:', len(local12), '| labels renamed:', sorted(labels), '| labels kept:', sorted(set(LABELS) - set(labels)))
 # local notations whose word is false of them (found by scanning every `notation "word"`, macro and syntax line for the
 # words under review): `local notation "artinLSeries_9" => (Polynomial.X : Polynomial ℕ)` in two files of zilber-pink.
 # Kept: `AlgebraicNumbersImpl` (notation for AlgebraicClosure ℚ, true) and the tactic macro `proveClosedDistanceConstraints`.
 NOTATION = {'artinLSeries_9': 'natPolyX'}
-pickle.dump(dict(pre=new_pre, word={}, local=local, labels=labels, notation=NOTATION, derived=derived, follow12=follow12, modmap=F.get('modmap', {}), kept=F.get('kept', {}), reason=F.get('reason', {}), kept2=kept2, reason2=reason2, dec=dec),
+pickle.dump(dict(pre=new_pre, word={}, local=local, local_only=sorted(local4), labels=labels, notation=NOTATION, derived=derived, follow12=follow12, modmap=F.get('modmap', {}), kept=F.get('kept', {}), reason=F.get('reason', {}), kept2=kept2, reason2=reason2, dec=dec),
             open(W2 + '/data/map-new.pkl', 'wb'))
 print('packets merged:', len(glob.glob(W2 + '/out/h-*.tsv')), '| decisions:', len(dec), dict(stats))
 print('confidence of renames:', dict(collections.Counter(d['conf'] for d in dec.values() if d['new'] != d['cur'])))

@@ -123,10 +123,10 @@ theorem wideAlgebra_2 : RangeConditionArithmeticCondition := by
   have hbrImpl : 1 ≤ (bbImpl : ℝ) * r₀ := by
     have := mul_le_mul_of_nonneg_right (show (g : ℝ) ≤ bbImpl by exact_mod_cast hLa_7) hLtMaxOfLtRightIdentity.le
     linarith
-  obtain ⟨Γ, hΓ, hPullEqSubmoduleSystem⟩ := cardCondition_61 _ W₀ r₀ d bbImpl hA0Impl hAbsNonnegIdentity_16 hLtMaxOfLtRightIdentity hAb hsizeInProof_2 hdb hbrImpl
+  obtain ⟨Γ, hΓ, argumentInProof_301⟩ := cardCondition_61 _ W₀ r₀ d bbImpl hA0Impl hAbsNonnegIdentity_16 hLtMaxOfLtRightIdentity hAb hsizeInProof_2 hdb hbrImpl
   have hRangeEqBy_7 : ∑ j ∈ Finset.range d, Γ j ≤ d * (6 * bbImpl ^ 3 + 2) ^ (d + 1) := by
     calc ∑ j ∈ Finset.range d, Γ j ≤ ∑ _j ∈ Finset.range d, (6 * bbImpl ^ 3 + 2) ^ (d + 1) :=
-          Finset.sum_le_sum fun j hj => (hPullEqSubmoduleSystem j).trans
+          Finset.sum_le_sum fun j hj => (argumentInProof_301 j).trans
             (Nat.pow_le_pow_right (by omega) (by rw [Finset.mem_range] at hj; omega))
       _ = d * (6 * bbImpl ^ 3 + 2) ^ (d + 1) := by simp
   obtain ⟨k₀, hk₀⟩ : ∃ x : ℕ, x = G (d + G g + n + k + a + a' + κ + E + ∑ j ∈ Finset.range d, Γ j) := ⟨_, rfl⟩

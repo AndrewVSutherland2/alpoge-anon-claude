@@ -106,18 +106,18 @@ theorem zMod_8 (hq : ∀ α, q α = Ω α * v α) (S : ∀ α, (MixedSampleSpace
       funext α k
       exact congrFun (congrFun h k) α
   rw [hFV, hFW, spanIdentity_125]
-  have hSubgroupAbcAndLogarithmic : ∀ α, ResidueGeometry.IsFixedByStabilizer (X α) (S α (X α)) := fun α => (hS α).aevalEqU (hHyx_2 α)
+  have argumentInProof_367 : ∀ α, ResidueGeometry.IsFixedByStabilizer (X α) (S α (X α)) := fun α => (hS α).aevalEqU (hHyx_2 α)
   have hFixingSubgroup : ∀ α, ResidueGeometry.IsFixedByStabilizer (X α) ((n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (X α))) :=
     fun α => submoduleMatrix_145 _ ((submoduleMatrix_3 (hBoundaryEqCanonicalHeights α)).mono (hfVImpl α))
   have h1 := (distIdentity_26 w.A hXI (x := fun α => S α (X α))
     (x' := fun α => (n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (X α)))
-    (fun α => ⟨hSubgroupAbcAndLogarithmic α, hS0 α _ (hHyx_2 α)⟩)
+    (fun α => ⟨argumentInProof_367 α, hS0 α _ (hHyx_2 α)⟩)
     (fun α => ⟨hFixingSubgroup α, by rw [L2Filtration.mulIdentity_2, valueEqZero_365 _ (hBoundaryEqCanonicalHeights α), mul_zero]⟩)).2.2
   rw [h1]
   have h2 := (distIdentity_26 w.A hB
     (x := fun α => S α (X α) ⊞₂ (n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (X α)))
     (x' := fun α => entropyFiltration w.A.toGaussianGeometry (submoduleZMod_80 submoduleInProof_3 α))
-    (fun α => ⟨(submoduleMatrix_143 (hSubgroupAbcAndLogarithmic α) (hFixingSubgroup α)).mono (extIffInProof_4 _ _), by
+    (fun α => ⟨(submoduleMatrix_143 (argumentInProof_367 α) (hFixingSubgroup α)).mono (extIffInProof_4 _ _), by
       rw [L2Filtration.addIdentity, hS0 α _ (hHyx_2 α), L2Filtration.mulIdentity_2, valueEqZero_365 _ (hBoundaryEqCanonicalHeights α)]; simp⟩)
     (fun α => ⟨(submoduleMatrix_3 (dependsOnInProof_14.1 α)).mono (extIffInProof_5 _ _), valueEqZero_365 _ (dependsOnInProof_14.1 α)⟩)).2.2
   rw [h2]
@@ -142,12 +142,12 @@ theorem spanEqLog (hq : ∀ α, q α = Ω α * v α) (S : ∀ α, (MixedSampleSp
     funext k
     simp only [submoduleZMod_80, h]
   have hIndepEqMono_2 : ∀ α, Indep (X α) (submoduleZMod_80 submoduleInProof_3 α) := fun α => hI.mono (hswapGt X α) (hfW α)
-  have hSubgroupAbcAndLogarithmic : ∀ α, ResidueGeometry.IsFixedByStabilizer (X α) (S α (X α)) := fun α => (hS α).aevalEqU (hHyx_2 α)
+  have argumentInProof_367 : ∀ α, ResidueGeometry.IsFixedByStabilizer (X α) (S α (X α)) := fun α => (hS α).aevalEqU (hHyx_2 α)
   have hFixingSubgroup : ∀ α, ResidueGeometry.IsFixedByStabilizer (X α) ((n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (X α))) :=
     fun α => submoduleMatrix_145 _ ((submoduleMatrix_3 (hBoundaryEqCanonicalHeights α)).mono (hfVImpl α))
   have hAddBound_18 : ∀ α, ResidueGeometry.IsFixedByStabilizer (pairVariables (X α) (submoduleZMod_80 submoduleInProof_3 α)) (submoduleZModSubmodule_2 w Ω v S X submoduleInProof_3 α) ∧
       (submoduleZModSubmodule_2 w Ω v S X submoduleInProof_3 α).firstMoment = 0 := fun α =>
-    ⟨submoduleMatrix_143 ((submoduleMatrix_143 (hSubgroupAbcAndLogarithmic α) (hFixingSubgroup α)).mono (extIffInProof_4 _ _))
+    ⟨submoduleMatrix_143 ((submoduleMatrix_143 (argumentInProof_367 α) (hFixingSubgroup α)).mono (extIffInProof_4 _ _))
       ((submoduleMatrix_3 (dependsOnInProof_14.1 α)).mono (extIffInProof_5 _ _)), by
       unfold submoduleZModSubmodule_2
       rw [L2Filtration.addIdentity, L2Filtration.addIdentity, hS0 α _ (hHyx_2 α), L2Filtration.mulIdentity_2, valueEqZero_365 _ (hBoundaryEqCanonicalHeights α),
@@ -158,7 +158,7 @@ theorem spanEqLog (hq : ∀ α, q α = Ω α * v α) (S : ∀ α, (MixedSampleSp
   refine Finset.sum_congr rfl fun α _ => ?_
   rw [matrixEqPow]
   unfold submoduleZModSubmodule_2
-  have h0 := (matrixIdentity_19 (W := w.A.toGaussianGeometry) (hIndepEqMono_2 α) (submoduleMatrix_143 (hSubgroupAbcAndLogarithmic α) (hFixingSubgroup α))).2
+  have h0 := (matrixIdentity_19 (W := w.A.toGaussianGeometry) (hIndepEqMono_2 α) (submoduleMatrix_143 (argumentInProof_367 α) (hFixingSubgroup α))).2
   have e1 : radius (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (X α))) ^ 2 = Real.log (v α) := by
     rw [radius_sq_entropyFiltration_eq_entropy (hBoundaryEqCanonicalHeights α), IsUniformLocal.H (zMod_54 (hq α) (hHyx_2 α)), ZMod.card]
   have e2 : radius (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_80 submoduleInProof_3 α)) ^ 2 = n * Real.log P := by
@@ -194,12 +194,12 @@ theorem distLeCard_16 (hq : ∀ α, q α = Ω α * v α) (S : ∀ α, (MixedSamp
     funext k
     simp only [submoduleZMod_80, h]
   have hIndepEqMono_2 : ∀ α, Indep (X α) (submoduleZMod_80 submoduleInProof_3 α) := fun α => hI.mono (hswapGt X α) (hfW α)
-  have hSubgroupAbcAndLogarithmic : ∀ α, ResidueGeometry.IsFixedByStabilizer (X α) (S α (X α)) := fun α => (hS α).aevalEqU (hHyx_2 α)
+  have argumentInProof_367 : ∀ α, ResidueGeometry.IsFixedByStabilizer (X α) (S α (X α)) := fun α => (hS α).aevalEqU (hHyx_2 α)
   have hFixingSubgroup : ∀ α, ResidueGeometry.IsFixedByStabilizer (X α) ((n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (X α))) :=
     fun α => submoduleMatrix_145 _ ((submoduleMatrix_3 (hBoundaryEqCanonicalHeights α)).mono (hfVImpl α))
   have hAddBound_18 : ∀ α, ResidueGeometry.IsFixedByStabilizer (pairVariables (X α) (submoduleZMod_80 submoduleInProof_3 α)) (submoduleZModSubmodule_2 w Ω v S X submoduleInProof_3 α) ∧
       (submoduleZModSubmodule_2 w Ω v S X submoduleInProof_3 α).firstMoment = 0 := fun α =>
-    ⟨submoduleMatrix_143 ((submoduleMatrix_143 (hSubgroupAbcAndLogarithmic α) (hFixingSubgroup α)).mono (extIffInProof_4 _ _))
+    ⟨submoduleMatrix_143 ((submoduleMatrix_143 (argumentInProof_367 α) (hFixingSubgroup α)).mono (extIffInProof_4 _ _))
       ((submoduleMatrix_3 (dependsOnInProof_14.1 α)).mono (extIffInProof_5 _ _)), by
       unfold submoduleZModSubmodule_2
       rw [L2Filtration.addIdentity, L2Filtration.addIdentity, hS0 α _ (hHyx_2 α), L2Filtration.mulIdentity_2, valueEqZero_365 _ (hBoundaryEqCanonicalHeights α),
@@ -231,7 +231,7 @@ theorem distLeCard_16 (hq : ∀ α, q α = Ω α * v α) (S : ∀ α, (MixedSamp
       (n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (X α)) := fun α => by
     unfold submoduleZModSubmodule_2
     have h := (distIdentity_3 (W := w.A.toGaussianGeometry) (hIndepEqMono_2 α).symm (matrixCondition (dependsOnInProof_14.1 α)) (submoduleMatrix_3 (dependsOnInProof_14.1 α))
-      (hSubgroupAbcAndLogarithmic α) (hFixingSubgroup α)).2
+      (argumentInProof_367 α) (hFixingSubgroup α)).2
     rw [boxMidIdentityEq, h, boxMidIdentityEq (entropyFiltration _ _)]
   have hSubmoduleEqSubmoduleZMod : ∀ α, g • submoduleZModSubmodule_2 w Ω v S X submoduleInProof_3 α = (S α (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α)) ⊞₂ entropyFiltration w.A.toGaussianGeometry (submoduleZMod_80 submoduleInProof_3 α)) ⊞₂
       (n : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (submoduleZMod_21 (Ω α) (v α) (mvPolynomialPolynomial_2 (X α) (argumentInProof_131 α))) := fun α => by

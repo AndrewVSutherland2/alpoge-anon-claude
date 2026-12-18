@@ -28,7 +28,7 @@ theorem matrixLeCard_2 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.S
   have hq' : (0 : ℝ) < q := Rat.cast_pos.2 hq
   have hc : (-q⁻¹ : ℚ) ≠ 0 := by simp [hq₀]
   set K := directSumSubspace S₀ U ⊓ SubmoduleSystem.Sub.comap (fromCols t (q • (1 : Matrix Unit Unit ℚ))) ⊥
-  have hComapSubmoduleIdentity := comapSubmodule_10 (t := t) h₀ hU
+  have argumentInProof_280 := comapSubmodule_10 (t := t) h₀ hU
   have hV₁ : ((S₀ ⊓ U.comap t).map ((-q⁻¹) • t) : A.M.Sub Unit) = U := by
     rw [smulMemMapSmulEq hc.isUnit, comapEqU ht]
   have ker : ∀ x ∈ K.1, arithmeticAction A.M.W t (fun i => x (.inl i)) = -(q • fun k => x (.inr k)) :=
@@ -40,7 +40,7 @@ theorem matrixLeCard_2 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.S
     · obtain ⟨x, hx, e⟩ : -(q • u) ∈ (S₀.map t).1 := ht ▸ xMemSub _
       exact ⟨Sum.elim x u, ⟨⟨hx, hu⟩, subIff_3.2 (by simp [arithmeticActionIdentity_6, actIdentity, e])⟩,
         by simp [arithmeticActionIdentity_6]⟩
-  have m₁ := cardBound_68 d hComapSubmoduleIdentity (submoduleSystemSub_6 (submoduleSystemDirectSumSubmodules h₀ hU) _) (t := (-q⁻¹) • t)
+  have m₁ := cardBound_68 d argumentInProof_280 (submoduleSystemSub_6 (submoduleSystemDirectSumSubmodules h₀ hU) _) (t := (-q⁻¹) • t)
     (t' := fromCols (0 : Matrix Unit ι ℚ) 1) (g := fromCols 1 0)
     (fun k j => by rcases j with i | _; exacts [by simpa using matrixInProof_246 k i, by simp])
     (by
@@ -51,7 +51,7 @@ theorem matrixLeCard_2 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.S
       simp only [arithmeticActionIdentity_8, arithmeticActionIdentity, arithmeticActionIdentity_6, arithmeticActionEqEval, arithmeticActionEqZero, add_zero, zero_add, actIdentity]
       rw [ker x hx]; simp [smul_smul, hq₀]))
     (hK₁.trans hV₁.symm)
-  have m₂ := cardBound_68 d (submoduleSystemSub_6 (submoduleSystemDirectSumSubmodules h₀ hU) _) hComapSubmoduleIdentity (t := fromCols (0 : Matrix Unit ι ℚ) 1)
+  have m₂ := cardBound_68 d (submoduleSystemSub_6 (submoduleSystemDirectSumSubmodules h₀ hU) _) argumentInProof_280 (t := fromCols (0 : Matrix Unit ι ℚ) 1)
     (t' := (-q⁻¹) • t) (g := fromRows 1 ((-q⁻¹) • t))
     (fun j i => by
       rcases j with k | u
@@ -66,7 +66,7 @@ theorem matrixLeCard_2 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.M.S
       rw [smul_smul, mul_neg, mul_inv_cancel₀ hq₀, neg_one_smul, add_neg_cancel])
     (fun x _ => subIff_3.2 (by simp [Matrix.fromCols_mul_fromRows]))
     (hV₁.trans hK₁.symm)
-  have smImpl := d.addIdentity_31 hComapSubmoduleIdentity t hc
+  have smImpl := d.addIdentity_31 argumentInProof_280 t hc
   rw [comapEqU ht, Rat.cast_neg, Rat.cast_inv, abs_neg, abs_inv, abs_of_pos hq', Real.log_inv] at smImpl
   have := d.matrixEqSubmoduleSystem h₀ hU t (q • (1 : Matrix Unit Unit ℚ)) (ht ▸ le_top)
   have := valueNonneg_22 (2 * Fintype.card ι + 1)
@@ -82,7 +82,7 @@ theorem addBound_92 (h₀ : A.IsStepGenerated S₀) (hS' : A.IsStepGenerated S')
       3 * lamBinEntropy (Fintype.card ι + Fintype.card ι') := by
   unfold ArakelovDegree.supportGtLog
   set V : A.M.Sub Unit := S'.map t'
-  have hComapSubmoduleIdentity : A.IsStepGenerated (S₀ ⊓ V.comap t) := comapSubmodule_10 h₀ (subInProof_16 t' hS')
+  have argumentInProof_280 : A.IsStepGenerated (S₀ ⊓ V.comap t) := comapSubmodule_10 h₀ (subInProof_16 t' hS')
   have e : ∀ b ∈ S'.1, arithmeticAction A.M.W t' b = q • arithmeticAction A.M.W t (arithmeticAction A.M.W g b) := fun b hb => by
     have := subIff_3.1 (submoduleSystemIffArithmeticAction.1 (h₂ hb))
     rwa [arithmeticActionIdentity_8, actIdentity, arithmeticActionIdentity, sub_eq_zero] at this
@@ -96,8 +96,8 @@ theorem addBound_92 (h₀ : A.IsStepGenerated S₀) (hS' : A.IsStepGenerated S')
     refine (inf_eq_right.2 ?_).symm
     rintro _ ⟨b, hb, rfl⟩
     exact ⟨q • arithmeticAction A.M.W g b, S₀.1.smul_mem q (h₁ ⟨b, hb, rfl⟩), by rw [map_smul, e b hb]⟩
-  have m := cardBound_68 d hComapSubmoduleIdentity hS' hg h₁' h₂' h₃
-  rw [d.addIdentity_31 hComapSubmoduleIdentity t hq, ← smulMemMapSmulEq hq.isUnit, ← h₃] at m
+  have m := cardBound_68 d argumentInProof_280 hS' hg h₁' h₂' h₃
+  rw [d.addIdentity_31 argumentInProof_280 t hq, ← smulMemMapSmulEq hq.isUnit, ← h₃] at m
   linarith [valueNonneg_22 (Fintype.card ι + Fintype.card ι')]
 
 theorem matrixEqRel [DecidableEq ι] (ℓ : Nat.Primes) (X X' : A.M.Sub ι) :

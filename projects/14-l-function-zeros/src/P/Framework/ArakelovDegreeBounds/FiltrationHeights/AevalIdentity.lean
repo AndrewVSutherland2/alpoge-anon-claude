@@ -109,8 +109,8 @@ theorem finitePlaceEqFinrank {m : ℝ} (sectionsInProof_2 : d.rationalMapDegreeD
   rw [rationalImage, matrixIdentity_150, directSumIdentity, SubmoduleSystem.Sub.matrixEqS, aevalIdentityIdentity_45 h.logHeightLeLog] at top
   obtain ⟨q, hq, hvImpl⟩ := supportMonomialPos d h.a_pos (by have := h.add; omega) h.logHeightLeLog hΓ (h.fin 0) (h.int 0)
     (h.fin 3) aMemIntermediateField_2 top sectionsInProof_2
-  have hSubmoduleSystemIdentity_7 := logLeComap_2 d _ ν hΓ hS h.gEqInl _ hs hq
-  rw [← h.aevalIdentityIdentity_86 h.logHeightLeLog, aevalIdentityIdentity_45 h.logHeightLeLog] at hSubmoduleSystemIdentity_7
+  have argumentInProof_379 := logLeComap_2 d _ ν hΓ hS h.gEqInl _ hs hq
+  rw [← h.aevalIdentityIdentity_86 h.logHeightLeLog, aevalIdentityIdentity_45 h.logHeightLeLog] at argumentInProof_379
   have hSuppLogEqLog : d.degSupp ν (BinaryForms.mulEqPrime (E.z 3) R₁) = -d.suppLog ν (E.z 3) := by
     rw [BinaryForms.mulEqPrime, d.supportMonomialEqSum_2 ν fun j => (h.fin 3).2 _, d.iocIdentity_2 ν (h.fin 3) h.rangeInt, neg_neg,
       iocEqRange R₁ fun x => d.degSupp ν ((E.z 3).step x)]
@@ -151,7 +151,7 @@ theorem finitePlaceEqFinrank {m : ℝ} (sectionsInProof_2 : d.rationalMapDegreeD
   have ClosedConditionSubmoduleCondition := mul_le_mul_of_nonneg_left (mul_le_mul D1
     (by linarith : 7 * (R₀ : ℝ) + 2 * R₁ - (E.z 1).firstMoment ≤ 8 * R₀ + 2 * R₁) (by linarith)
     (by positivity)) L2
-  push_cast [h.dEqAdd, Fintype.card_fin, Fin.sum_univ_four] at hvImpl hSubmoduleSystemIdentity_7 ⊢
+  push_cast [h.dEqAdd, Fintype.card_fin, Fin.sum_univ_four] at hvImpl argumentInProof_379 ⊢
   linarith
 end SubIffFamCondition
 end FromColsSubTheory

@@ -70,7 +70,7 @@ def MvPolynomialTopCondition_179 : Prop := SubgroupTopCondition (naturalInProof_
 theorem distIdentityMatrix (w : SubringCountableCondition) (el : IdealIsAdicCompleteCondition) (mvPolynomialSubring : IsHausdorffCondition) (sr : PrimeLiftCondition) (matrixMulVec : MvPolynomialTopCondition_26) (distIdentity_6 : MvPolynomialTopCondition_149) (matrixInProof_23 : MvPolynomialTopCondition_12) (unitsEqMul : MvPolynomialTopCondition_181) (psImpl : MvPolynomialTopCondition_15) (pr : MvPolynomialTopCondition_105) (tj : MvPolynomialTopCondition_168) (st : MvPolynomialTopCondition_153)
     (isHomogeneousIdentity : MvPolynomialTopCondition_17) : MvPolynomialTopCondition_179 := PureShimura.PadicFrobenius.SubgroupTopCondition.up ( mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax matrixMulVec)) <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax distIdentity_6)) <| mvPolynomialDepGt matrixInProof_23 <| mvPolynomialDepGt unitsEqMul <| mvPolynomialDepGt psImpl <| mvPolynomialDepGt pr <| mvPolynomialDepGt tj <| mvPolynomialDepGt st <| mvPolynomialDepGt isHomogeneousIdentity <|
   mvPolynomialTop fun D 𝒞 p _ e _ h3 _ isHomogeneousIdentity _ st _ tj _ pr _ psImpl _ unitsEqMul _ matrixInProof_23 _ distIdentity_6 _ matrixMulVec M countableMvPolynomial a m O _ j φ o N a' m' κ k φ' x x' G G' Γ p1 p2 ⟨isLocalizationAway_4, la, f1⟩
-    ⟨abcAndLogarithmicRadicalBound_7, lb, f2⟩ h cm singleMembership P => by
+    ⟨argumentInProof_201, lb, f2⟩ h cm singleMembership P => by
   have c0 : PowerSeries.constantCoeff.comp φ' = φ.comp PowerSeries.constantCoeff := RingHom.ext fun s => by
     rw [s.eq_X_mul_shift_add_const]; simp [p1, p2, mvPolynomialIsHomogeneous.ne_zero]
   obtain ⟨J, φ₀, I, T₀, _, matrixInProof_953, i₀, z, l, nb, u₀, e1, e2⟩ := tj M countableMvPolynomial a m O j φ _ _ (4 * N + 1) (ringHomInProof_2 o)
@@ -128,7 +128,7 @@ theorem distIdentityMatrix (w : SubringCountableCondition) (el : IdealIsAdicComp
         smul_mul_assoc, one_mul, mul_smul_comm, mul_nonsing_inv _ (isUnitDet a1.1), Matrix.map_smul' _ _ _ (map_mul _),
         Matrix.map_one _ (map_zero _) (map_one _), map_pow, map_pow, map_natCast, map_natCast])
     (Bool.rec ⟨kerRange singleMembership τ, matrixMulVec _ _ _ ((matrixInProof_23 _ a m).2 _ la).1 T _ _ _ _ 1 ψ χ _ _ _ _ _ ok finrankEqSubmodule (ringHomCompAssoc f1 univPiFinset) (ringHomCompAssoc f2 univPiFinset) (matrixMapMul cm univPiFinset)⟩
-      ⟨kerRange f4 s, fun d _ => cardGt ▸ valuationSubringToIsHausdorff w mvPolynomialSubring F.fl pa s isLocalizationAway_4 abcAndLogarithmicRadicalBound_7 d⟩)
+      ⟨kerRange f4 s, fun d _ => cardGt ▸ valuationSubringToIsHausdorff w mvPolynomialSubring F.fl pa s isLocalizationAway_4 argumentInProof_201 d⟩)
     ((congrArg (RingHom.comp · y) synthInstanceCheckSynthOrder).trans (b2Impl.trans (RingHom.ext fun r => (t3Impl _).symm)))
     ((congrArg (fun f : _ →+* T => Matrix.map _ f) synthInstanceCheckSynthOrder).trans (b3Impl.trans (Matrix.ext fun r t => (t3Impl _).symm)))
   have := ((psImpl _ N a m a' m' κ _ _ _ _ _).2 f3Impl).1 _ s

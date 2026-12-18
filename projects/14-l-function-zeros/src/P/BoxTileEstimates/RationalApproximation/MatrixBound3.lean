@@ -129,7 +129,7 @@ theorem matrixBound_149 {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ} [
   simp only [one_smul] at hSpanUnivIdentity hcomm
   obtain ⟨Bp, hBLtP⟩ : ∃ b : ℝ, b = (N : ℝ) * sc.G + 2000 * N * (N * (sc.G + 2)) *
       Real.log (2 * (N * (sc.G + 2)) / sc.e) := ⟨_, rfl⟩
-  have hArtinLSeriesIdentity_3 : w.IsHomogeneousSubalgebraCondition (w.spanUniv_2 J B) (2 * (N * (sc.G + 2))) Bp (20 * N * sc.e) := by
+  have argumentInProof_266 : w.IsHomogeneousSubalgebraCondition (w.spanUniv_2 J B) (2 * (N * (sc.G + 2))) Bp (20 * N * sc.e) := by
     rw [hBLtP]
     exact hSpanUnivIdentity
   obtain ⟨FInProof, hBf⟩ : ∃ b : ℝ, b = 2000 * (√sc.T + 1) := ⟨_, rfl⟩
@@ -171,7 +171,7 @@ theorem matrixBound_149 {sc : UltrafilterTendstoAtTopRepData} {q : σ → ℕ} [
     have h1 := mul_le_mul_of_nonneg_left hu hu0.le
     have h2 : u * u = u ^ 2 := by ring
     rw [hSp, integerInProof_21]; linarith
-  obtain ⟨y, z, hy, hz, -, -, -, hrp⟩ := w.cardPos_3 hArtinLSeriesIdentity_3 hf hMvPolynomialDistinct_7 hS1 hS2
+  obtain ⟨y, z, hy, hz, -, -, -, hrp⟩ := w.cardPos_3 argumentInProof_266 hf hMvPolynomialDistinct_7 hS1 hS2
   obtain ⟨K, derivInProof_4⟩ : ∃ K : ℝ, K = sc.e / (8 * submoduleAddSubmonoid) := ⟨_, rfl⟩
   have hPop_2 : 0 < submoduleAddSubmonoid := by rw [hSp]; positivity
   have hK : 0 < K := by rw [derivInProof_4]; positivity

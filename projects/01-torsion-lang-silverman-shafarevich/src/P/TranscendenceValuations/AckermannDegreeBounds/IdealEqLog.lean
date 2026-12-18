@@ -58,13 +58,13 @@ theorem idealEqLog (idealPos : IsHomogeneousAdjoinCondition) (cut : SubringConta
   haveI : Nontrivial V := ⟨⟨⟨_, xV l⟩, 0, fun e => hl (congrArg Subtype.val e)⟩⟩
   obtain ⟨N, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Fin.pos_iff_nonempty.2 β.index_nonempty).ne'
   obtain ⟨w, vAddRingChar⟩ : ∃ w : Fin (N + 1) → L, w = fun j => (β j : L) := ⟨_, rfl⟩
-  have hComapSubmoduleIdentity : ∀ j, w j ∈ V := fun j => vAddRingChar ▸ (β j).2
-  have hw : ∀ j, w j ∈ B AlgebraicClosureCarrier x 1 := fun j => v1 (hComapSubmoduleIdentity j)
+  have argumentInProof_280 : ∀ j, w j ∈ V := fun j => vAddRingChar ▸ (β j).2
+  have hw : ∀ j, w j ∈ B AlgebraicClosureCarrier x 1 := fun j => v1 (argumentInProof_280 j)
   have sp : V ≤ Submodule.span AlgebraicClosureCarrier (Set.range w) := by
     rw [vAddRingChar, show (Set.range fun j => (β j : L)) = V.subtype '' Set.range β from Set.range_comp _ _,
       ← Submodule.map_span, β.span_eq, Submodule.map_subtype_top]
   have li : LinearIndependent AlgebraicClosureCarrier w := vAddRingChar ▸ β.linearIndependent.map' V.subtype (Submodule.ker_subtype _)
-  choose g hg eg using fun j => submoduleIffMvPolynomial_3.1 (pow_le_pow_left' sp δ (v2 ⟨w j, hComapSubmoduleIdentity j, rfl⟩))
+  choose g hg eg using fun j => submoduleIffMvPolynomial_3.1 (pow_le_pow_left' sp δ (v2 ⟨w j, argumentInProof_280 j, rfl⟩))
   replace eg : ∀ j, φ (w j) = eNNRealIdentity g w j := fun j => (eg j).symm
   choose A hA eA using fun j => cn _ (hw j)
   have i1Impl : ∀ i, IsIntegral (Algebra.adjoin AlgebraicClosureCarrier (Set.range w)) (x i) := fun i => isIntegralInProof_32 (Algebra.span_le_adjoin AlgebraicClosureCarrier _ (sp (xV i)))

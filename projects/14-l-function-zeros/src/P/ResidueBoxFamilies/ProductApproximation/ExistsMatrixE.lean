@@ -81,8 +81,8 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
   obtain ⟨hScIdentity_24, C₁, hsup⟩ := uLeLog hH
   obtain ⟨hPowBound_159, C₂, -, -, transvectionInProof_6⟩ := logLeM_3 hH
   obtain ⟨subalgebraMatrixOfReal, hend⟩ := ProductFamilyEstimates.mulIdentityLePow_2
-  obtain ⟨hArtinLSeriesLog, hfacts⟩ := powBoundInProof_55 (max subalgebraMatrixOfReal 8)
-  refine ⟨max hScIdentity_24 (max hPowBound_159 hArtinLSeriesLog), max (max subalgebraMatrixOfReal 8) (max C₁ C₂), 1, le_rfl, fun ce hce => ?_⟩
+  obtain ⟨argumentInProof_273, hfacts⟩ := powBoundInProof_55 (max subalgebraMatrixOfReal 8)
+  refine ⟨max hScIdentity_24 (max hPowBound_159 argumentInProof_273), max (max subalgebraMatrixOfReal 8) (max C₁ C₂), 1, le_rfl, fun ce hce => ?_⟩
   obtain ⟨c₁, hs1⟩ := hsup ce (le_trans (le_max_left _ _) hce)
   obtain ⟨c₂, hs2Impl⟩ := transvectionInProof_6 ce (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hce)
   obtain ⟨c₃, hEquivIdentity⟩ := hfacts ce (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hce)

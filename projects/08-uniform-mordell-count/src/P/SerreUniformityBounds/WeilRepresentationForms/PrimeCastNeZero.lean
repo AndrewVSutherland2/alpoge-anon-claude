@@ -304,7 +304,7 @@ theorem primeCastNeZero : CorollariesCondition_90 := by
   by_cases hj : 0 ≤ vAdd w (jInv W)
   · nlinarith
   push Not at hj
-  obtain ⟨v, hvImpl, hFInProof_2, isDedekindDomainHeightOneSpectrum_8⟩ := ToNontriviallyNormedFieldZpowMulTheory_2.subLeVAdd w p hp hw
+  obtain ⟨v, hvImpl, hFInProof_2, argumentInProof_385⟩ := ToNontriviallyNormedFieldZpowMulTheory_2.subLeVAdd w p hp hw
   set N : ℝ := (Ideal.absNorm w.asIdeal : ℝ) with hXIdentity_2
   have hN1 : 1 < N := by
     have := NumberField.HeightOneSpectrum.one_lt_absNorm w
@@ -448,7 +448,7 @@ theorem primeCastNeZero : CorollariesCondition_90 := by
         ring
       obtain ⟨c, hc⟩ := hdvd
       rw [hc, pow_mul, rpowLeRpowOfExponentLe, one_pow]
-  have h1 := isDedekindDomainHeightOneSpectrum_8 ζ rpowLeRpowOfExponentLe hζ1 hpm1
+  have h1 := argumentInProof_385 ζ rpowLeRpowOfExponentLe hζ1 hpm1
   have h2 := ToNontriviallyNormedFieldZpowMulTheory_2.vAddLeFinrank w p hp
   omega
 

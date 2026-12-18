@@ -305,7 +305,7 @@ private theorem pderivEqAeval_3 (typCondition_2 : TypCondition_2) (lamInProof_85
 
 private theorem smallBound {A : SubmoduleMaskElimMaskData} {n : ℕ} {K : RealDepData A n} (hN : K.LamLowDepData) {b : Bool} {z : ℝ}
     (h : K.CardNatAbsCondition b z) : 0 ≤ z ∧ z ≤ 2 * K.J := by
-  obtain ⟨hX1, hValueNonneg_30, hLogLeAbcStatement, hW, hW2Impl, hx⟩ := hN.logDetEqMax
+  obtain ⟨hX1, hValueNonneg_30, argumentInProof_292, hW, hW2Impl, hx⟩ := hN.logDetEqMax
   have hJImpl := hN.valuePos_3
   have h12 : 100 * (K.J / (K.Q : ℝ) ^ 12) ≤ K.J / (K.Q : ℝ) ^ 0 := hN.powBoundInProof_20 hJImpl.le (by norm_num)
   have relIndexInProof_2 : K.J / (K.Q : ℝ) ^ 60 ≤ K.J := div_le_self hJImpl.le (hN.oneLeLam 60)

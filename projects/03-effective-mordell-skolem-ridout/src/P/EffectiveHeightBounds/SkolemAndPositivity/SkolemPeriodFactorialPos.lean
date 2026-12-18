@@ -27,12 +27,12 @@ theorem skolemPeriodFactorialPos : ComputableConditionCondition_8 := by
   have hL : 0 < skolemPeriod N := Nat.factorial_pos _
   obtain ⟨Lt, hHkill_2, hBlockTriangularEqBy, hkill⟩ := torsionOrderTorsionOrderPos K
   have hdivImpl : Lt ∣ skolemPeriod N := Nat.dvd_factorial hHkill_2 (hBlockTriangularEqBy.trans (torsionBoundBound hd))
-  have hSkolemPeriodIdentity : ∀ ζ : K, (∃ m : ℕ, 0 < m ∧ ζ ^ m = 1) → ζ ^ skolemPeriod N = 1 := by
+  have argumentInProof_363 : ∀ ζ : K, (∃ m : ℕ, 0 < m ∧ ζ ^ m = 1) → ζ ^ skolemPeriod N = 1 := by
     intro ζ h
     obtain ⟨q, hq⟩ := hdivImpl
     rw [hq, pow_mul, hkill ζ h, one_pow]
   obtain ⟨n', β, Q, hn', hβ, hAevalGtElim, hNatDegreeLeN_2, hLogEqBy_3, hQb, heq⟩ :=
-    hRootInProof_3 K N M (skolemPeriod N) (factorialInProof_57 N M) n α P hn hinj hNeInProof hα hdegImpl hcoImpl hL hSkolemPeriodIdentity r hr
+    hRootInProof_3 K N M (skolemPeriod N) (factorialInProof_57 N M) n α P hn hinj hNeInProof hα hdegImpl hcoImpl hL argumentInProof_363 r hr
   rw [heq] at hz ⊢
   rcases Nat.eq_zero_or_pos n' with rfl | hpos
   · simp [expPolySum]

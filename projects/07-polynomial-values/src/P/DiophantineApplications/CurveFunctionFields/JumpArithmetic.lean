@@ -19,12 +19,12 @@ theorem valuationConditionVojtaConst : ValuationCondition Arithmetic.VojtaEffect
   exact step 7
 
 theorem jumpArithmetic : CorollariesCondition_4 jumpArithmetic_2 := by
-  have hVojtaEffectiveIdentity : ClosedConditionDimCondition 1 VojtaEffective.vojtaConst jumpArithmetic_2 :=
+  have argumentInProof_384 : ClosedConditionDimCondition 1 VojtaEffective.vojtaConst jumpArithmetic_2 :=
     ⟨valuationConditionVojtaConst, fun b => by rw [Function.iterate_one]; exact le_of_eq rfl⟩
   have frames : MvPolynomialCardCondition_4 VojtaEffective.vojtaConst fun g d => VojtaEffective.vojtaConst (g + d) := by
     have h := VojtaEffective.vojtaConstInProof
     unfold atSum at h
     exact h
-  exact (aevalElimGt hVojtaEffectiveIdentity).1 frames
+  exact (aevalElimGt argumentInProof_384).1 frames
 
 end Corollaries.ModelValuationSubringFieldAdjoinData

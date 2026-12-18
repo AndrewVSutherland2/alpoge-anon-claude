@@ -49,13 +49,13 @@ theorem monomialMemIdealDep {p : ℕ} [Fact p.Prime] {n : ℕ} {K : Type} [Field
         exact hvImpl rfl)
       rw [hMEqAdd, h0]
       exact Nat.zero_le _
-  have hArithmeticRothIdentity_5 : asIdealEqP p firstVarWeight m = asIdealEqP p 1 b := by
+  have argumentInProof_234 : asIdealEqP p firstVarWeight m = asIdealEqP p 1 b := by
     rw [hMEqAdd]
     simp only [asIdealEqP, Finsupp.weight_apply]
     exact (Finsupp.sum_mapDomain_index (h := fun (i : elimInr (pairDep n)) (c : ℕ) => c • (firstVarWeight i.1.1 * natDegreeBound p i))
       (fun _ => zero_smul _ _) (fun _ _ _ => add_smul _ _ _)).trans
       (Finsupp.sum_congr fun u _ => by simp [firstVarWeight, toAffinePoint_32, natDegreeBound, pairDep])
-  have hArithmeticRothIdentity_2 : asIdealEqP p firstVarWeight (a - m) = 0 := by
+  have argumentInProof_231 : asIdealEqP p firstVarWeight (a - m) = 0 := by
     simp only [asIdealEqP, Finsupp.weight_apply]
     refine Finset.sum_eq_zero fun v _ => ?_
     by_cases hvImpl : v.1.1 = 0

@@ -213,10 +213,10 @@ theorem finrankPos_6 (hDv : NumberFieldFinrankCondition_58) (hTS : ScaledExponen
         have he : (g.2 i : ℕ) = univSup_8 (kappa4 N t) (a v) i := by rw [← hValuationIdentity_4]; rfl
         have h1 := hvalImpl v hvT i b
         rw [hf] at h1
-        have hArithmeticRothEqSum : matrixFormValue B g.1 i (fun j => ((y b j : 𝓞 F) : F)) = ((∑ j, B g.1 i j * y b j : 𝓞
+        have argumentInProof_229 : matrixFormValue B g.1 i (fun j => ((y b j : 𝓞 F) : F)) = ((∑ j, B g.1 i j * y b j : 𝓞
             F) : F) := by
           simp only [matrixFormValue, RingOfIntegers.coe_eq_algebraMap, map_sum, map_mul]
-        rw [hArithmeticRothEqSum] at h1
+        rw [argumentInProof_229] at h1
         have castHomIdentity : univSup_6 (kappa4 N t) (a v) * (g.2 i : ℕ) ≤ a v i := by
           rw [he]
           exact Nat.mul_div_le (a v i) _

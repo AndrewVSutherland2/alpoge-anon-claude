@@ -38,7 +38,7 @@ theorem subgroupBound_3 {n : ℕ} (hn : 3 ≤ n) {ζ : K} (hζ : IsPrimitiveRoot
       unfold subgroupInProof_43
       exact iInf₂_le p hp
     exact sup_le_sup_left hle _ hu2
-  have isDedekindDomainHeightOneSpectrum_8 : ∀ p : Ideal (𝓞 K), p.IsMaximal → ¬ ArtinReciprocity.IdealIsMaximalCondition K L p := by
+  have argumentInProof_385 : ∀ p : Ideal (𝓞 K), p.IsMaximal → ¬ ArtinReciprocity.IdealIsMaximalCondition K L p := by
     intro p hp
     by_cases hpS : p ∈ S
     · exact (valuationBoundEqOne hn0Impl hζ hL' p hp k (hk p hpS) (hloc p hpS)).1
@@ -55,7 +55,7 @@ theorem subgroupBound_3 {n : ℕ} (hn : 3 ≤ n) {ζ : K} (hζ : IsPrimitiveRoot
   have isIntegralInProof_184 : ∀ p ∈ S, ArtinReciprocity.valuationBound_3 K L p = 1 := fun p hp =>
     (valuationBoundEqOne hn0Impl hζ hL' p (hS p hp) k (hk p hp) (hloc p hp)).2
   have hfin : Module.finrank K L = 1 :=
-    finrankEqOne hcyc (isComplexInProof_2 hn hζ) isDedekindDomainHeightOneSpectrum_8 S hS hclImpl isIntegralInProof_184
+    finrankEqOne hcyc (isComplexInProof_2 hn hζ) argumentInProof_385 S hS hclImpl isIntegralInProof_184
   obtain ⟨α, hα⟩ := hL'.1 u (Set.mem_singleton u)
   have htop : (⊥ : Subalgebra K L) = ⊤ := Subalgebra.bot_eq_top_of_finrank_eq_one hfin
   have hAlgebraMapEqBy_17 : α ∈ (⊥ : Subalgebra K L) := by rw [htop]; exact Algebra.mem_top

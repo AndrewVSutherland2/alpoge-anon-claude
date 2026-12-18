@@ -48,13 +48,13 @@ theorem univLeDist : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arak
   intro A d k node H b U hGt_10 hinj hH hn _hb hU hU'' hle hW hScInProof_3
   classical
   have hMulEqBy_8 : A.IsStepGenerated (subInProof_96 U) := ArithmeticGaussianGeometry.submoduleSystemSub_3 fun v => ArithmeticGaussianGeometry.submoduleSystem fun m => hW v m
-  have hSubmoduleSystemIdentity_9 : A.IsStepGenerated (subInProof_96 hGt_10) := ArithmeticGaussianGeometry.submoduleSystemSub_3 fun v => ArithmeticGaussianGeometry.submoduleSystem fun m => hScInProof_3 v m
+  have argumentInProof_381 : A.IsStepGenerated (subInProof_96 hGt_10) := ArithmeticGaussianGeometry.submoduleSystemSub_3 fun v => ArithmeticGaussianGeometry.submoduleSystem fun m => hScInProof_3 v m
   have hVleImpl : subInProof_96 hGt_10 ≤ subInProof_96 U := SubmoduleSystem.Sub.subBound_5 fun v => BinaryForms.subTopUniqueLe fun m => hle v m
   obtain ⟨hIntermediateFieldIdentity, dvdRefl⟩ := matrixEqPull node hinj b hU
   obtain ⟨hNodeHU_2, hNodeHU⟩ := matrixEqPull node hinj b hU''
   have hGammaIdentity_2 : A.IsStepGenerated (pull node b (subInProof_96 U)) := ArithmeticGaussianGeometry.comapSub _ hMulEqBy_8
-  have hPullIdentity_9 : A.IsStepGenerated (pull node b (subInProof_96 hGt_10)) := ArithmeticGaussianGeometry.comapSub _ hSubmoduleSystemIdentity_9
-  have hPullEqSubmoduleSystem : pull node b (subInProof_96 hGt_10) ≤ pull node b (subInProof_96 U) := SubmoduleSystem.Sub.monotoneSetoid _ hVleImpl
+  have hPullIdentity_9 : A.IsStepGenerated (pull node b (subInProof_96 hGt_10)) := ArithmeticGaussianGeometry.comapSub _ argumentInProof_381
+  have argumentInProof_301 : pull node b (subInProof_96 hGt_10) ≤ pull node b (subInProof_96 U) := SubmoduleSystem.Sub.monotoneSetoid _ hVleImpl
   have wittVector_115 : StepLogCondition_2 (intMatrixCast ℚ (PbImpl node b)) (((4 * H) ^ (20 * k * b) : ℕ) : ℝ) := by
     intro x y
     have h := nodeInProof_6 node hH hn b x y
@@ -67,8 +67,8 @@ theorem univLeDist : ∃ C : ℝ, ∀ (A : ArithmeticGaussianGeometry) (d : Arak
     exact_mod_cast h
   have hPowEqOneLePow_84 : 1 ≤ (4 * H) ^ (20 * k * b) := Nat.one_le_pow _ _ (by omega)
   have hPowEqOneLePow_59 : 1 ≤ (4 * H) ^ (6 * k * b) := Nat.one_le_pow _ _ (by omega)
-  have relGt_5 := ZeroFreeHalfPlane.degBoundInProof_6 d hMulEqBy_8 hSubmoduleSystemIdentity_9 hVleImpl (PbImpl node b) (injectiveNode node hinj b) hPowEqOneLePow_84 wittVector_115
-  have hMatrixIdentity_133 := ZeroFreeHalfPlane.degBoundInProof_6 d hGammaIdentity_2 hPullIdentity_9 hPullEqSubmoduleSystem (matrixInProof_55 node b) (injectiveMatrix_19 node hinj b) hPowEqOneLePow_59 cardInProof_125
+  have relGt_5 := ZeroFreeHalfPlane.degBoundInProof_6 d hMulEqBy_8 argumentInProof_381 hVleImpl (PbImpl node b) (injectiveNode node hinj b) hPowEqOneLePow_84 wittVector_115
+  have hMatrixIdentity_133 := ZeroFreeHalfPlane.degBoundInProof_6 d hGammaIdentity_2 hPullIdentity_9 argumentInProof_301 (matrixInProof_55 node b) (injectiveMatrix_19 node hinj b) hPowEqOneLePow_59 cardInProof_125
   have hEvalDistinctEqPull : ArithmeticGaussianGeometry.rationalImage (PbImpl node b) (subInProof_96 U) = pull node b (subInProof_96 U) := hIntermediateFieldIdentity
   have hEvalDistinctEqPull_2 : ArithmeticGaussianGeometry.rationalImage (PbImpl node b) (subInProof_96 hGt_10) = pull node b (subInProof_96 hGt_10) := hNodeHU_2
   have hOneMulVecIdentity : ArithmeticGaussianGeometry.rationalImage (matrixInProof_55 node b) (pull node b (subInProof_96 U)) = subInProof_96 U := dvdRefl

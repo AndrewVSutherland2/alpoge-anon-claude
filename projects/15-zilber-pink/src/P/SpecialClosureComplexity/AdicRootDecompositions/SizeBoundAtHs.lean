@@ -18,7 +18,7 @@ theorem sizeBoundAtHs [PureShimuraBounds.T.Sc] : PureShimura.AdicIndexBounds.T.A
   intro n
   obtain ⟨w, finsuppStrictBound, w1Impl, wbImpl, hw⟩ := mulIdentity_548 n
   obtain ⟨m, hm⟩ : ∃ m : ℕ, m = n + 1 := ⟨_, rfl⟩
-  have hRelativeInequalityAtIdentity_18 := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval hm.le
+  have argumentInProof_323 := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval hm.le
   obtain ⟨s, hs'⟩ : ∃ s : ℕ, (s : ℝ) = ∑ k ∈ range (n + 1), |(w k : ℝ)| :=
     ⟨∑ k ∈ range (n + 1), (w k).natAbs, by simp [Nat.cast_natAbs]⟩
   obtain ⟨K, hK⟩ : ∃ K : ℕ, (K : ℝ) = 6 * m ^ 2 * m * (s ^ 2 + 1) := ⟨6 * m ^ 2 * m * (s ^ 2 + 1), by push_cast; rfl⟩

@@ -113,11 +113,11 @@ theorem valuationIdentity_113 (F : IntermediateField k E) [FiniteDimensional k F
     have hτ : ∀ x, φ (τ x) = g.1 (φ x) := fun x => φ.apply_symm_apply _
     have hFixingSubgroupEqIntermediateField : τ ∈ F.fixingSubgroup := (IntermediateField.mem_fixingSubgroup_iff _ _).2 fun x hx => φ.injective (by
       rw [hτ]; exact g.2 _ (hmem x hx))
-    have hSiegelEqBy : RootExplicitBoundsCondition (valuationSubringInProof_35 cardInProof_2) 1 τ := valuationSubringInProof_47 cardInProof_2 τ 1 fun b hb => by
+    have argumentInProof_350 : RootExplicitBoundsCondition (valuationSubringInProof_35 cardInProof_2) 1 τ := valuationSubringInProof_47 cardInProof_2 τ 1 fun b hb => by
       change ‖eA (φ (τ b - b ^ 1))‖ < 1
       rw [map_sub, hτ, map_pow]
       exact hg (φ b) hb
-    rw [← hτ, ha τ hFixingSubgroupEqIntermediateField hSiegelEqBy]
+    rw [← hτ, ha τ hFixingSubgroupEqIntermediateField argumentInProof_350]
   obtain ⟨π, hN⟩ := modularFormLeZMod F' eA
   have hsub : {γ | (valuationSubringInProof_35 cardInProof_2).valuation (p : E) ≤ γ ∧ γ ≤ 1 ∧ ∃ a,
       (∀ τ ∈ F.fixingSubgroup, RootExplicitBoundsCondition (valuationSubringInProof_35 cardInProof_2) 1 τ → τ a = a) ∧ (valuationSubringInProof_35 cardInProof_2).valuation a = γ} ⊆

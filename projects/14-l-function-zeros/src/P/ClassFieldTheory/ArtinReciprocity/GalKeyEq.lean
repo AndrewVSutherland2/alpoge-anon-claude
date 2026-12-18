@@ -30,11 +30,11 @@ theorem galKeyEq (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b : Gal(K'/K),
   set ψ : Gal(K'/K) →* ℂˣ := χ * χ'⁻¹ with hDerivativeEqPow
   have key : ∀ p : Ideal (𝓞 K), p.IsMaximal → ¬ a ≤ p → ¬ ArtinReciprocity.IdealIsMaximalCondition K K' p →
       ψ (ArtinReciprocity.valuationBound_3 K K' p) = 1 := by
-    intro p hp hap isDedekindDomainHeightOneSpectrum_8
+    intro p hp hap argumentInProof_385
     obtain ⟨Q, isMaximalInProof_12, hQl⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 K') p
     have hQ : Q.under (𝓞 K) = p := hQl.over.symm
-    have hσ := ArtinReciprocity.isArithFrobAtValuationBound hab hp isDedekindDomainHeightOneSpectrum_8 Q hQ
-    have hinImpl := ArtinReciprocity.inertiaEqBot isDedekindDomainHeightOneSpectrum_8 Q hQ
+    have hσ := ArtinReciprocity.isArithFrobAtValuationBound hab hp argumentInProof_385 Q hQ
+    have hinImpl := ArtinReciprocity.inertiaEqBot argumentInProof_385 Q hQ
     have e1 := (hr K K' χ).choose_spec.1 Q (ArtinReciprocity.valuationBound_3 K K' p) hσ
     have e2 := (hr K K' χ').choose_spec.1 Q (ArtinReciprocity.valuationBound_3 K K' p) hσ
     have hh := h p hp hap
@@ -64,7 +64,7 @@ theorem galKeyEq (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b : Gal(K'/K),
       intro hle
       rw [sup_eq_left.mpr hle] at hcop
       exact hp.ne_top hcop
-    refine ⟨fun hap => hmp (le_trans Ideal.mul_le_left hap), fun isDedekindDomainHeightOneSpectrum_8 => hmp ?_⟩
+    refine ⟨fun hap => hmp (le_trans Ideal.mul_le_left hap), fun argumentInProof_385 => hmp ?_⟩
     have hpb : p ≠ ⊥ := Ideal.IsMaximal.ne_bot_of_isIntegral_int p
     let v : IsDedekindDomain.HeightOneSpectrum (𝓞 K) := ⟨p, hp.isPrime, hpb⟩
     have hvImpl : v ∈ S := by
@@ -72,7 +72,7 @@ theorem galKeyEq (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b : Gal(K'/K),
       intro Q isMaximalInProof_12 hQ
       have := isMaximalInProof_12
       change Q.under (𝓞 K) = p at hQ
-      have hr' := isDedekindDomainHeightOneSpectrum_8
+      have hr' := argumentInProof_385
       rw [← hQ] at hr'
       exact (ArtinReciprocity.NumberFieldFinrankCondition_12.underIffInertia Q).mp hr'
     refine le_trans Ideal.mul_le_right (le_trans Ideal.prod_le_inf ?_)
@@ -91,10 +91,10 @@ theorem galKeyEq (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b : Gal(K'/K),
         ArtinReciprocity.valuationBound_3 K (ArtinReciprocity.NumberFieldFinrankCondition_12.intermediateFieldInProof_25 ψ) p = g} ≤ (ArtinReciprocity.NumberFieldFinrankCondition_12.galIntermediateField_2 ψ).ker := by
       rw [Subgroup.closure_le]
       rintro _ ⟨p, hp, galInProof_12, hcop, rfl⟩
-      obtain ⟨hap, isDedekindDomainHeightOneSpectrum_8⟩ := good p hp hcop
+      obtain ⟨hap, argumentInProof_385⟩ := good p hp hcop
       obtain ⟨Q, isMaximalInProof_12, hQl⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 K') p
       have hQ : Q.under (𝓞 K) = p := hQl.over.symm
-      have hσ := ArtinReciprocity.isArithFrobAtValuationBound hab hp isDedekindDomainHeightOneSpectrum_8 Q hQ
+      have hσ := ArtinReciprocity.isArithFrobAtValuationBound hab hp argumentInProof_385 Q hQ
       have hτ := ArtinReciprocity.NumberFieldFinrankCondition_12.isArithFrobAtAlgEquiv (ArtinReciprocity.NumberFieldFinrankCondition_12.intermediateFieldInProof_25 ψ) hσ
       have hQF : (Q.under (𝓞 (ArtinReciprocity.NumberFieldFinrankCondition_12.intermediateFieldInProof_25 ψ))).under (𝓞 K) = p := by
         rw [Ideal.under_under]; exact hQ
@@ -102,7 +102,7 @@ theorem galKeyEq (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b : Gal(K'/K),
       have e := ArtinReciprocity.NumberFieldFinrankCondition_12.valuationBoundIdentity_31 (ArtinReciprocity.NumberFieldFinrankCondition_12.galIntermediateField_2 ψ) galInProof_12 hτ
       rw [hQF] at e
       rw [SetLike.mem_coe, MonoidHom.mem_ker, e, ArtinReciprocity.NumberFieldFinrankCondition_12.algEquivIdentity]
-      exact key p hp hap isDedekindDomainHeightOneSpectrum_8
+      exact key p hp hap argumentInProof_385
     exact hle hg
   have hψ : ψ = 1 := by
     ext1 σ

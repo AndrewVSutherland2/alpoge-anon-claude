@@ -294,7 +294,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AlgebraM
         exact_mod_cast hq.2
       · rw [hD, hEvalGtInl]
         exact_mod_cast hLogLePow_13
-    have hArtinLSeriesIdentity_11 : ((naturalInProof_56 : ℕ) : ℤ) = windowSteps β₁ η := by
+    have argumentInProof_250 : ((naturalInProof_56 : ℕ) : ℤ) = windowSteps β₁ η := by
       rw [toNatInProof_19, SubTranscendentalCondition.toNatInProof_7]
       exact Int.toNat_of_nonneg (Int.ceil_nonneg (div_nonneg hGaloisField.le hValueNonneg_21.le))
     have naturalInProof_71 : ∀ n : ℕ, x ^ ε ≤ n → (n : ℝ) ≤ x ^ (0.9 : ℝ) → ∀ h' : ℝ,
@@ -317,7 +317,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AlgebraM
         (SubTranscendentalCondition.coefficientNormPowLePowRight_2 L (le_of_max_le_left hPowEqPowLePowRight_16) hx1.le hs') τ q hq1Impl hq2Impl J
       rw [hCoeffConditionFam_2 n hn] at xleInProof_2
       refine SubTranscendentalCondition.finMean L xleInProof_2 le_rfl ?_ le_rfl
-      rw [hArtinLSeriesIdentity_11]
+      rw [argumentInProof_250]
       have hExpEqMulPos : 0 ≤ h' := le_trans (pow_nonneg (by linarith [sc.tEqLeSelfPowLe]) _) hs'.hPowLeH
       have hLeTransIdentity_3 : (1 : ℝ) ≤ n := (Real.one_le_rpow hx1.le hε.le).trans hn1
       have hLogLeAdd_2 : 0 ≤ Real.log n := Real.log_nonneg hLeTransIdentity_3

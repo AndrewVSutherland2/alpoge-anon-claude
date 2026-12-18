@@ -90,7 +90,7 @@ theorem unitFunProp : ComputableValCondition := by
     have hExpIdentity_14 : l (P.π l) = Real.exp (-dNotMemAdjoin l) := P.size l
     have hValueNeZero : P.π l ≠ 0 :=
       NumberField.FinitePlace.pos_iff.1 (by rw [hExpIdentity_14]; exact Real.exp_pos _)
-    have isDedekindDomainHeightOneSpectrum_8 : P.hasDerivAtEqEta l = Real.log (l (P.π l)) - Real.log (l (P.p l)) := by
+    have argumentInProof_385 : P.hasDerivAtEqEta l = Real.log (l (P.π l)) - Real.log (l (P.p l)) := by
       unfold FinitePlacePrimePrimeData.hasDerivAtEqEta
       rw [map_div₀, Real.log_div (by rw [hExpIdentity_14]; exact (Real.exp_pos _).ne') hLogEqLogNonneg_18.ne']
     have hVpImpl : T.fin w (P.p l : AlgebraicClosureCarrier) = l (P.p l) ^ MatrixFilterCondition.t w := by
@@ -111,7 +111,7 @@ theorem unitFunProp : ComputableValCondition := by
       have hc := hsh.coord a i
       rw [AbsoluteValue.map_mul, hVpImpl] at hc
       have hkeyImpl : Real.exp (MatrixFilterCondition.t w * (P.hasDerivAtEqEta l + dNotMemAdjoin l)) * l (P.p l) ^ MatrixFilterCondition.t w = 1 := by
-        rw [Real.rpow_def_of_pos hLogEqLogNonneg_18, ← Real.exp_add, isDedekindDomainHeightOneSpectrum_8, hExpIdentity_14, Real.log_exp, ← Real.exp_zero]
+        rw [Real.rpow_def_of_pos hLogEqLogNonneg_18, ← Real.exp_add, argumentInProof_385, hExpIdentity_14, Real.log_exp, ← Real.exp_zero]
         congr 1
         ring
       calc T.fin w (u a i)

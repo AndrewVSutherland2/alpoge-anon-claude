@@ -164,7 +164,7 @@ theorem famGtCard_4 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : σ → ℕ →
     exact hZSubmoduleMatrixEq 2 hinj _ V hV hIndepIdentity_28 ((FamImpl.filterLocal (w := w) (2 * θ)).fix _ hIndep_5)
       ((FamImpl.filterLocal (w := w) (2 * θ)).fix _ hCircleMapIdentity_3) ((FamImpl.filterLocal (w := w) (2 * θ)).mean _ hIndep_5)
       ((FamImpl.filterLocal (w := w) (2 * θ)).mean _ hCircleMapIdentity_3) rfl
-  have hArtinLSeriesIdentity_7 : shiftByComponents V ((2 : ℝ≥0) • P') = (2 : ℝ≥0) • P' := by
+  have argumentInProof_270 : shiftByComponents V ((2 : ℝ≥0) • P') = (2 : ℝ≥0) • P' := by
     have e : (2 : ℝ≥0) • P' = (FamilyOperations.comap Prod.snd FamilyOperations.toFunInvFunMap
         (FamImpl.smul (2 : ℝ≥0) (FamImpl.pi fun α => (ζ' α).toFamImpl))).Y V := rfl
     rw [e]
@@ -193,7 +193,7 @@ theorem famGtCard_4 {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : σ → ℕ →
       rw [← boxIdentity, ← boxIdentity, RadialMetricAction.distIdentity]
       norm_num
     calc dist (shiftByComponents V ((2 : ℝ≥0) • P)) ((2 : ℝ≥0) • P')
-        = dist (shiftByComponents V ((2 : ℝ≥0) • P)) (shiftByComponents V ((2 : ℝ≥0) • P')) := by rw [hArtinLSeriesIdentity_7]
+        = dist (shiftByComponents V ((2 : ℝ≥0) • P)) (shiftByComponents V ((2 : ℝ≥0) • P')) := by rw [argumentInProof_270]
       _ ≤ _ := distBound_261 hV hValueNeZero_24 hNaiveHeightEqLog
       _ = _ := e3Impl
       _ ≤ _ := by linarith

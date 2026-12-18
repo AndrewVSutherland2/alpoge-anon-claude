@@ -138,7 +138,7 @@ theorem mvPolynomialSubmodule_3 : ArithmeticAbelianHeightsCondition_162 := by
     set Ω : Set ℂ := {z : ℂ | SiegelImpl (τ₀ + z • D)} with mvPowerSeriesPderiv
     let F : ℂ → CharZeroDerivationRankGermData g M → ℂ := fun z c =>
       (s₀ + z * (s₁ - s₀)) * expInProof M (τ₀ + z • D) c
-    have hMatrixSiegelIdentity : ∀ z ∈ Ω, F z ∈ thetaConstantCone g M := fun z hz =>
+    have argumentInProof_294 : ∀ z ∈ Ω, F z ∈ thetaConstantCone g M := fun z hz =>
       ⟨τ₀ + z • D, hz, s₀ + z * (s₁ - s₀), by funext c; simp [F, expInProof_4]⟩
     have finiteDimensionalInProof_43 : ∀ z ∈ Ω, ∀ c, DifferentiableAt ℂ (fun w => F w c) z := by
       intro z hz c
@@ -151,7 +151,7 @@ theorem mvPolynomialSubmodule_3 : ArithmeticAbelianHeightsCondition_162 := by
     have hF1Impl : F 1 = s₁ • expInProof_4 M τ₁ := by funext c; simp [F, expInProof_4, denInProof_12]
     have hzeroImpl : ∀ z ∈ Ω, aeval (F z) P * aeval (F z) Q = 0 := by
       intro z hz
-      have h := hPQ (F z) (hMatrixSiegelIdentity z hz)
+      have h := hPQ (F z) (argumentInProof_294 z hz)
       rwa [map_mul] at h
     have hfne : ∀ᶠ z in 𝓝 (0 : ℂ), aeval (F z) P ≠ 0 :=
       (differentiableAtGtAeval_2 F (finiteDimensionalInProof_43 0 h0) P).continuousAt.eventually_ne (by rwa [hF0])

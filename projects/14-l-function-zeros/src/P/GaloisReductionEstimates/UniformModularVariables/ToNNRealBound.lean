@@ -108,7 +108,7 @@ theorem toNNRealBound_7 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCond
   set V := ArtinLSeries.RingHomSurjectiveSurjInvEqTheory.zModExpIdentity E detEqFromCols r X Xb k₁ with hVdef
   obtain ⟨hMulEqE, hUV, overIndep_2⟩ := indepIff.1 hU
   obtain ⟨hMatrixIdentity_252, hMatrixIdentity_73⟩ := entropyFiltration_pair_and_orthogonal_of_indep (W := E.w.W) overIndep_2
-  have hArtinLSeriesIdentity_16 := (ArtinLSeries.LamDenseIsDenseLamData.matrixIdentity_247 E.S hU).2
+  have argumentInProof_255 := (ArtinLSeries.LamDenseIsDenseLamData.matrixIdentity_247 E.S hU).2
   set G := E.submoduleInProof_159 detEqFromCols (E.P ^ r) X Xb with hGdef
   have hGIdentity_6 : G = entropyFiltration E.w.W optionInProof_2 ⊞₂ entropyFiltration E.w.W V := hG.symm.trans hMatrixIdentity_252
   have hNormIdentityIdentity_4 : (entropyFiltration E.w.W optionInProof_2).firstMoment = 0 := (E.w.W.normIdentity (setoidKer hMulEqE.1)).1
@@ -212,7 +212,7 @@ theorem toNNRealBound_7 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCond
       conePairing (t' • entropyFiltration E.w.W optionInProof_2) (t' • entropyFiltration E.w.W V) ≤ (E.Z ^ k')⁻¹ := by
     have e1 : E.S.polynomialIdentity (t' • entropyFiltration E.w.W optionInProof_2) = t' • E.S.repEqZero optionInProof_2 := ZeroFreeHalfPlane.Field.DepSubalgebraEndDegreeDepData.resIdentity _ _ _
     have e2 : E.S.polynomialIdentity (t' • entropyFiltration E.w.W V) = t' • E.S.repEqZero V := ZeroFreeHalfPlane.Field.DepSubalgebraEndDegreeDepData.resIdentity _ _ _
-    rw [e1, e2, RadialMetricAction.matrixIdentity_9, RadialMetricAction.matrixIdentity_9, hArtinLSeriesIdentity_16, hMatrixIdentity_73]
+    rw [e1, e2, RadialMetricAction.matrixIdentity_9, RadialMetricAction.matrixIdentity_9, argumentInProof_255, hMatrixIdentity_73]
     simp only [mul_zero, sub_self]
     positivity
   have hR := logInProof_154 E hCoeffMemExpBound y (t' • entropyFiltration E.w.W optionInProof_2) (t' • entropyFiltration E.w.W V) hy0 hu0 hw0 (hynImpl.trans hPowEqLeTrans_11) hunImpl hwn hred

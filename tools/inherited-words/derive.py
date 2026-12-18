@@ -1,8 +1,10 @@
 """Machine-made words built on a replaced word follow it where the referent is clear: a declaration whose word contains
 an affected word (`relativeInequalityAt_8`, `iffRelativeInequalityAt`) and which depends on carriers of that word that
 all got ONE new name (now or in December) gets the new name substituted. Writes data/derived-names.tsv.
-Names set by hand where the rule finds the wrong referent are read from data/derived-overrides.tsv (release_name,
-new_name, follows, note) and replace the rule's result for those rows; a row that the rule does not produce is an error."""
+Names set by hand where the rule finds the wrong referent, and the three names that still mentioned a reviewed word
+after following and were therefore read by two readers, are in data/derived-overrides.tsv (release_name, new_name,
+follows, basis, description, note) and replace the rule's result for those rows; a row that the rule does not produce
+is an error. Where `basis` is given the row was read: merge2.py and gen_names2.py take its basis and description."""
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')
 from common import *
 W2 = '/home/claude/grh/levent/rename2'

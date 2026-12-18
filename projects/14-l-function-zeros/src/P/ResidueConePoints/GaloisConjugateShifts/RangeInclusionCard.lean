@@ -187,10 +187,10 @@ theorem isRat_approximable_of_uniformLocal (w : PairMemDomUpperData L) (sc : Ult
     one_le_pow₀ (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (fun h0 => h1 (by simp [baseModulus, h0, zero_pow (show 2 * g ≠ 0 by have := hr.hGBound; omega)])))
   have hm1 : (1 : ℝ) ≤ (⌈m⌉₊ : ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hm0
   have hIdealEqBy_5 : ((baseModulus q g S : ℕ) : ℝ) = q * (⌈S ^ 20⌉₊ : ℝ) ^ (2 * g) := by simp [baseModulus]
-  have hArtinLSeriesIdentity_18 : ((boxModulus q g S m : ℕ) : ℝ) = (baseModulus q g S : ℝ) * ⌈m⌉₊ * ⌈m⌉₊ := by simp [boxModulus]
-  have hArtinLSeriesIdentity_13 : (q : ℝ) ≤ baseModulus q g S := by rw [hIdealEqBy_5]; nlinarith
+  have argumentInProof_257 : ((boxModulus q g S m : ℕ) : ℝ) = (baseModulus q g S : ℝ) * ⌈m⌉₊ * ⌈m⌉₊ := by simp [boxModulus]
+  have argumentInProof_252 : (q : ℝ) ≤ baseModulus q g S := by rw [hIdealEqBy_5]; nlinarith
   have hBasicOpenEqBy : (baseModulus q g S : ℝ) ≤ boxModulus q g S m := by
-    rw [hArtinLSeriesIdentity_18]; have : (0 : ℝ) ≤ baseModulus q g S := Nat.cast_nonneg _; nlinarith [mul_le_mul hm1 hm1 zero_le_one (by linarith)]
+    rw [argumentInProof_257]; have : (0 : ℝ) ≤ baseModulus q g S := Nat.cast_nonneg _; nlinarith [mul_le_mul hm1 hm1 zero_le_one (by linarith)]
   have hScInProof_12 := hr.hCardLeS P₀ hP₀
   have hD1 : (1 : ℝ) ≤ Fintype.card w.D := by rw [hDd]; exact_mod_cast hd1Impl
   have hLogLePow_24 : Real.log (boxModulus q g S m) ≤ S := by
@@ -203,7 +203,7 @@ theorem isRat_approximable_of_uniformLocal (w : PairMemDomUpperData L) (sc : Ult
     have memComplSingletonIff : 0 ≤ S ^ 20 := by positivity
     calc 4 * S ^ 20 ≤ S ^ 60 * S ^ 20 := mul_le_mul_of_nonneg_right this memComplSingletonIff
       _ = S ^ 80 := by ring
-  have hCardEqBy_97 : PrimePowersLe sc.ω S sc.n (baseModulus q g S) := fun P hP => le_trans (hr.factorialBound P hP) hArtinLSeriesIdentity_13
+  have hCardEqBy_97 : PrimePowersLe sc.ω S sc.n (baseModulus q g S) := fun P hP => le_trans (hr.factorialBound P hP) argumentInProof_252
   have hNonnegativeEqBy_4 : ∀ P ∈ sc.ω.S, 4 * ((P : ℕ) : ℝ) ^ sc.n * S ^ 20 ≤ boxModulus q g S m := by
     intro P hP
     have hSumMemRange : (0 : ℝ) ≤ ((P : ℕ) : ℝ) ^ sc.n := by positivity
@@ -211,7 +211,7 @@ theorem isRat_approximable_of_uniformLocal (w : PairMemDomUpperData L) (sc : Ult
     calc 4 * ((P : ℕ) : ℝ) ^ sc.n * S ^ 20 = ((P : ℕ) : ℝ) ^ sc.n * (4 * S ^ 20) := by ring
       _ ≤ ((P : ℕ) : ℝ) ^ sc.n * S ^ 80 := mul_le_mul_of_nonneg_left hPowEqOneLePow_33 hSumMemRange
       _ ≤ q := this
-      _ ≤ baseModulus q g S := hArtinLSeriesIdentity_13
+      _ ≤ baseModulus q g S := argumentInProof_252
       _ ≤ boxModulus q g S m := hBasicOpenEqBy
   have hMulEqOneLeCast : (1 : ℝ) ≤ ((N * n * M : ℕ) : ℝ) := Nat.one_le_cast.2 (Nat.mul_pos (Nat.mul_pos hN hn) hM)
   have hBMembershipEqPow : ((bMembership N n M : ℝ≥0) : ℝ) = ((N * n * M : ℕ) : ℝ) ^ (-(1 / 2 : ℝ)) :=
@@ -292,7 +292,7 @@ theorem isRat_approximable_of_uniformLocal (w : PairMemDomUpperData L) (sc : Ult
     (by have := hBallMembership_5; simp only [Fintype.card_prod, Fintype.card_fin]; push_cast at this ⊢; linarith)
     hr.subInProof hr.hS hr.hG (q₁ := baseModulus q g S) (m := ⌈m⌉₊)
     (by rw [← hAlgebraMapLeT]; exact hr.hRangeInclusionBound.1.trans (Nat.le_ceil m)) (hr.hRangeInclusionBound.2.trans (Nat.le_ceil m)) hCardEqBy_97
-    (by have := hScInProof_12; rw [hArtinLSeriesIdentity_18] at this; exact_mod_cast this)
+    (by have := hScInProof_12; rw [argumentInProof_257] at this; exact_mod_cast this)
     (by rw [wittVector_115]; linarith [mul_nonneg hCardEqCastNonneg (mul_nonneg hBMembershipIdentity_5.le hQMembership_2), pow_nonneg hS0.le 30]) (by rw [wittVector_115]; linarith) hν
     (by rw [wittVector_115]; exact hfe) (by rw [wittVector_115, ← hcCImpl]; exact le_trans (add_le_add (add_le_add le_rfl hMulLeMulOfNonnegLeftIdentity_61) le_rfl) (le_trans (le_add_of_nonneg_right hPowIdentity_475) hHbasisApplyIdentity)) zMod_272 hQ τ
   rw [wittVector_115, ← hcCImpl, show (rangeInclusion_3 (Fintype.card (L ≃ₐ[ℚ] L)) n : ℝ) * (scInProof_12 + 1 / S) + 1 / S + 3 / S =

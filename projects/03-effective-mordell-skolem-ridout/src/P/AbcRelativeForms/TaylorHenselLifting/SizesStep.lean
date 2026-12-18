@@ -238,7 +238,7 @@ public theorem sizesStep : WittVectorCondition_2 := by
       rw [← oneLeExpExp i]
       exact (hvImpl _).trans hgJ
     · exact (hu j).trans hgJ
-  have hAbcStatementEqBy : AbcStatement.ht ϑ ≤ C * J := by
+  have argumentInProof_214 : AbcStatement.ht ϑ ≤ C * J := by
     rw [← hValuePos_4]
     have h1 := subLeLog (v a₁) (v a₂)
     have h2 : Real.log 2 ≤ 1 := by
@@ -269,7 +269,7 @@ public theorem sizesStep : WittVectorCondition_2 := by
     · exact elimLeOne (fun z => w z) (map_mul w) (apply_nonneg w) (map_one w) v 𝓜.inv
         hinv (y₀ w) (hy₀ w) o
   obtain ⟨H, hH0, hdegImpl, hcoefImpl, logHeightLeFinrank⟩ :=
-    hDenIdentity_3 F hSubEqD.symm J c x ϑ a' b' hdisc hI hCBound_4 hxC hAbcStatementEqBy hD0 hPolynomialGtAlgebraMap filterInProof_54 hfin' hLogEqBy_8 hEvalDerivationEqBy
+    hDenIdentity_3 F hSubEqD.symm J c x ϑ a' b' hdisc hI hCBound_4 hxC argumentInProof_214 hD0 hPolynomialGtAlgebraMap filterInProof_54 hfin' hLogEqBy_8 hEvalDerivationEqBy
   exact ⟨H, hH0, hdegImpl.trans hLeMulOfPosLeftIdentity, fun α => (hcoefImpl α).trans_eq (inv_mul_eq_div _ _), logHeightLeFinrank⟩
 
 end Arithmetic.V.GrowthSteps

@@ -36,7 +36,7 @@ private theorem idealEqRestrictScalars_2 {K E L L' : Type} [Field K] [NumberFiel
     [IsScalarTower K L L'] [IsGalois K L] [IsGalois K L'] [IsGalois E L']
     (hab : ∀ a b : Gal(L'/K), a * b = b * a) (ψ : Gal(L/K) →* ℂˣ) {Q : ℕ} {ζ : 𝓞 L'}
     (hζ : ζ ^ Q = 1) (P : Ideal (𝓞 E)) (hSubringGtMvPolynomial : P.IsMaximal) (hPQ : ((Q : ℕ) : 𝓞 E) ∉ P)
-    (isDedekindDomainHeightOneSpectrum_8 : ¬ IdealIsMaximalCondition K L' (P.under (𝓞 K))) :
+    (argumentInProof_385 : ¬ IdealIsMaximalCondition K L' (P.under (𝓞 K))) :
     ∃ g : Gal(L'/E), uniqueFactorizationMonoidInProof_2 K L ψ (Ideal.relNorm (𝓞 K) P) =
       ψ ((g.restrictScalars K).restrictNormal L) ∧ g • ζ = ζ ^ Ideal.absNorm P := by
   set p := P.under (𝓞 K) with hSpanIdentity
@@ -46,13 +46,13 @@ private theorem idealEqRestrictScalars_2 {K E L L' : Type} [Field K] [NumberFiel
     Ideal.exists_maximal_ideal_liesOver_of_isIntegral P
   have hUnderEqIdeal_3 : P'.under (𝓞 E) = P := (Ideal.LiesOver.over (P := P') (p := P)).symm
   have hUnderEqIdeal : P'.under (𝓞 K) = p := by rw [hSpanIdentity, ← hUnderEqIdeal_3, Ideal.under_under]
-  have hInertiaEqBot_2 : P'.inertia Gal(L'/K) = ⊥ := inertiaEqBot isDedekindDomainHeightOneSpectrum_8 P' hUnderEqIdeal
+  have hInertiaEqBot_2 : P'.inertia Gal(L'/K) = ⊥ := inertiaEqBot argumentInProof_385 P' hUnderEqIdeal
   have hPowIdentity_324 : ¬ IdealIsMaximalCondition E L' P := by
     rintro ⟨LatticeSubmoduleCondition, hIdealExistsMaximalIdealLiesOverOf_2, hHf, hAevalGtElim⟩
     apply hAevalGtElim
     have := hIdealExistsMaximalIdealLiesOverOf_2
     have hK : LatticeSubmoduleCondition.inertia Gal(L'/K) = ⊥ :=
-      inertiaEqBot isDedekindDomainHeightOneSpectrum_8 LatticeSubmoduleCondition (by rw [hSpanIdentity, ← hHf, Ideal.under_under])
+      inertiaEqBot argumentInProof_385 LatticeSubmoduleCondition (by rw [hSpanIdentity, ← hHf, Ideal.under_under])
     rw [eq_bot_iff]
     intro σ hσ
     have h1 : σ.restrictScalars K ∈ LatticeSubmoduleCondition.inertia Gal(L'/K) := by
@@ -66,7 +66,7 @@ private theorem idealEqRestrictScalars_2 {K E L L' : Type} [Field K] [NumberFiel
   set g := valuationBound_3 E L' P with hgdef
   have hg : IsArithFrobAt (𝓞 E) g P' := isArithFrobAtValuationBound hMulIdentity_201 hSubringGtMvPolynomial hPowIdentity_324 P' hUnderEqIdeal_3
   set F := valuationBound_3 K L' p with hArgIdentity
-  have hF : IsArithFrobAt (𝓞 K) F P' := isArithFrobAtValuationBound hab hpmImpl isDedekindDomainHeightOneSpectrum_8 P' hUnderEqIdeal
+  have hF : IsArithFrobAt (𝓞 K) F P' := isArithFrobAtValuationBound hab hpmImpl argumentInProof_385 P' hUnderEqIdeal
   have argumentInProof_140 : g.restrictScalars K = F ^ P.inertiaDeg (𝓞 K) := by
     have h := restrictScalarsMemInertia (K := K) P' g hg F hF
     rw [hInertiaEqBot_2, Subgroup.mem_bot, hUnderEqIdeal_3, mul_inv_eq_one] at h

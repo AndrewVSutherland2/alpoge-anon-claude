@@ -191,8 +191,8 @@ theorem matrixBound_209 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCond
     have h1 := ArithmeticProofFramework.RadialMetricAction.matrixLeDist (E.S.polynomialIdentity F.p) (E.S.polynomialIdentity F.C ⊞₂ tt • E.S.polynomialIdentity (F.matrixInProof_23 j))
       ((1 + tt) • E.S.polynomialIdentity (F.CastCharZeroIntegerData fun i => if i = j then 1 else (1 + tt)⁻¹))
     rw [matrixIdentity_2] at h1
-    have hPolynomialIdentityEqArtinLSeries : radius (E.S.polynomialIdentity F.p) ≤ D := by rw [ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes E.S]; exact hPowEqPowLePowRight_202
-    have h3 := mul_le_mul hPolynomialIdentityEqArtinLSeries hpb dist_nonneg (by positivity)
+    have argumentInProof_298 : radius (E.S.polynomialIdentity F.p) ≤ D := by rw [ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes E.S]; exact hPowEqPowLePowRight_202
+    have h3 := mul_le_mul argumentInProof_298 hpb dist_nonneg (by positivity)
     have h4 := mul_le_mul_of_nonneg_left hst' (show (0 : ℝ) ≤ ((1 + tt : ℝ≥0) : ℝ) by positivity)
     push_cast at h1 h4 ⊢
     linarith

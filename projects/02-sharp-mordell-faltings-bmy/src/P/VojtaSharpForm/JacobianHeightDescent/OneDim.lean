@@ -134,7 +134,7 @@ theorem oneDim_gB (a L : ℕ) (hcc : dimInProof a 1 + a + 6 ≤ dimInProof a 2) 
   nlinarith
 
 theorem oneDim_gC (m a N X : ℕ) (J s : ℝ) (differentiableOnEqExp : 0 ≤ Real.log ↑X) (hExpBound_9 : 1 / 2 < Real.log ↑X)
-  (hBLeSubmoduleSystem : 2 * ↑m * s * (1 + ↑a * (2 ^ (N + 1) * 2)) * Real.log ↑X ≤ J) (hs : 0 ≤ s)
+  (argumentInProof_276 : 2 * ↑m * s * (1 + ↑a * (2 ^ (N + 1) * 2)) * Real.log ↑X ≤ J) (hs : 0 ≤ s)
   (hP : 0 ≤ ↑m * s * (↑a * 2 ^ (N + 1))) : ↑m * s * (Real.log ↑X + ↑a * 2 ^ (N + 1)) ≤ J / 2 := by
   nlinarith
 
@@ -172,13 +172,13 @@ theorem oneDim_b2 (a L m X : ℕ) (J : ℝ) (ha : 0 < a) (hL : a ≤ L) (hX : 2 
   have hB : ((2 * m * size (N + dimInProof a 1) * (1 + a * 2 ^ (N + 2)) : ℕ) : ℝ) ≤
       (((m + 2) ^ size (dimInProof a 9 * L) : ℕ) : ℝ) := by
     exact_mod_cast sizeBound_47 m a (by omega) (by omega) (by omega)
-  have hBLeSubmoduleSystem := le_trans (mul_le_mul_of_nonneg_right hB differentiableOnEqExp) hJImpl
-  push_cast at hBLeSubmoduleSystem ⊢
+  have argumentInProof_276 := le_trans (mul_le_mul_of_nonneg_right hB differentiableOnEqExp) hJImpl
+  push_cast at argumentInProof_276 ⊢
   have hs : (0 : ℝ) ≤ (size (N + dimInProof a 1) : ℝ) := Nat.cast_nonneg _
-  generalize (size (N + dimInProof a 1) : ℝ) = s at hBLeSubmoduleSystem hs ⊢
-  rw [pow_succ (2 : ℝ) (N + 1)] at hBLeSubmoduleSystem
+  generalize (size (N + dimInProof a 1) : ℝ) = s at argumentInProof_276 hs ⊢
+  rw [pow_succ (2 : ℝ) (N + 1)] at argumentInProof_276
   have hP : (0 : ℝ) ≤ m * s * (a * 2 ^ (N + 1)) := by positivity
-  exact oneDim_gC m a N X J s differentiableOnEqExp hExpBound_9 hBLeSubmoduleSystem hs hP
+  exact oneDim_gC m a N X J s differentiableOnEqExp hExpBound_9 argumentInProof_276 hs hP
 
 theorem oneDim : SizeDimCondition := by
   intro a L m X J ha hL hX hJImpl

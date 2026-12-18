@@ -2037,7 +2037,7 @@ theorem sumUnivFourRoot (hA : AlgImpl) (hS : EquivPermCondition_2) (K F : Type) 
     [Algebra K F] (D : Derivation K F F) (u : Fin 4 → F) (hu : SubMatrixRelEqCases D u) (w : Valuation F Γ) (δ q : F → F)
     (h2 : w 2 < 1) (hδ : IsHomogeneousSubalgebraCondition 2 w δ) (hq : BoundMaxOfFnData w δ q) (hL : SubmoduleCondition D w δ q u)
     (hnn : pairedWronskianRatio D w u < maxWronskianRatio D w u)
-    (hN : CondSuccCondition D w u) (h13 : w (u 1) < w (u 3)) (nonnegativeInProof_9 : (maxWronskianRatio D w u * pairedWronskianRatio D w u) ^ 7 < dEqAdd D w δ u)
+    (hN : CondSuccCondition D w u) (h13 : w (u 1) < w (u 3)) (argumentInProof_388 : (maxWronskianRatio D w u * pairedWronskianRatio D w u) ^ 7 < dEqAdd D w δ u)
     (hR : dEqAdd D w δ u = ((w (u 0 + u 1) / maxCoordinateValuation w u) ^ 7 * maxWronskianRatio D w u ^ 2 / smallerPairValuationRatio w u ^ 5) ^ 7) :
     False := by
   have hsum : u 0 + u 1 + u 2 + u 3 = 0 := by simpa [Fin.sum_univ_four] using hu.eq
@@ -2150,7 +2150,7 @@ theorem sumUnivFourRoot (hA : AlgImpl) (hS : EquivPermCondition_2) (K F : Type) 
     rw [← hDir_8 1 3 rfl]
     exact Finset.le_sup (f := fun p : Fin 4 × Fin 4 => pp D w u p.1 p.2) (Finset.mem_univ (1, 3))
   have hK : pairedWronskianRatio D w u * (w (u 1) ^ 5 * w (u 3) ^ 2) < w (u 0 + u 1) ^ 7 * maxWronskianRatio D w u := by
-    have h := nonnegativeInProof_9
+    have h := argumentInProof_388
     rw [hR, hnA, hscImpl] at h
     exact powStrictBound_40 _ _ _ _ _ ha hc hValueNeZero_27 h
   have hEquivIdentity_10 : w (u 1) * w (u 1) * Y ^ 7 / w (u 3) ^ 2 ≤ pairedWronskianRatio D w u := by
@@ -2304,7 +2304,7 @@ theorem equivPerm_56 (hA : AlgImpl) (hS : EquivPermCondition_2) (K F : Type) [Fi
     [Algebra K F] (D : Derivation K F F) (u : Fin 4 → F) (hu : SubMatrixRelEqCases D u) (w : Valuation F Γ) (δ q : F → F)
     (h2 : w 2 < 1) (hδ : IsHomogeneousSubalgebraCondition 2 w δ) (hq : BoundMaxOfFnData w δ q) (hL : SubmoduleCondition D w δ q u)
     (hnn : pairedWronskianRatio D w u < maxWronskianRatio D w u)
-    (hN : CondSuccCondition D w u) (h31 : w (u 3) < w (u 1)) (nonnegativeInProof_9 : (maxWronskianRatio D w u * pairedWronskianRatio D w u) ^ 7 < dEqAdd D w δ u)
+    (hN : CondSuccCondition D w u) (h31 : w (u 3) < w (u 1)) (argumentInProof_388 : (maxWronskianRatio D w u * pairedWronskianRatio D w u) ^ 7 < dEqAdd D w δ u)
     (hR : dEqAdd D w δ u = ((w (u 0 + u 1) / maxCoordinateValuation w u) ^ 7 * maxWronskianRatio D w u ^ 2 / smallerPairValuationRatio w u ^ 5) ^ 7) :
     False := by
   obtain ⟨σ, e0, e1, e2, e3Impl⟩ : ∃ σ : Equiv.Perm (Fin 4), σ 0 = 2 ∧ σ 1 = 3 ∧ σ 2 = 0 ∧ σ 3 = 1 :=
@@ -2339,7 +2339,7 @@ theorem equivPerm_56 (hA : AlgImpl) (hS : EquivPermCondition_2) (K F : Type) [Fi
     exact hL (σ * τ) E hE
   have hNonnegativeEqUnfold_2 : pairedWronskianRatio D w (u ∘ σ) < maxWronskianRatio D w (u ∘ σ) := by rw [hN', hEImpl]; exact hnn
   have hNonnegativeEqBy_6 : (maxWronskianRatio D w (u ∘ σ) * pairedWronskianRatio D w (u ∘ σ)) ^ 7 < dEqAdd D w δ (u ∘ σ) := by
-    rw [hN', hEImpl, hValueEqZero_16]; exact nonnegativeInProof_9
+    rw [hN', hEImpl, hValueEqZero_16]; exact argumentInProof_388
   have hPowIdentity_62 : dEqAdd D w δ (u ∘ σ) = ((w ((u ∘ σ) 0 + (u ∘ σ) 1) / maxCoordinateValuation w (u ∘ σ)) ^ 7 *
       maxWronskianRatio D w (u ∘ σ) ^ 2 / smallerPairValuationRatio w (u ∘ σ) ^ 5) ^ 7 := by
     rw [hValueEqZero_16, hb', hA', hEImpl, hScIdentity_6]; exact hR
@@ -2716,7 +2716,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_48 (hA : AlgImpl) (hS : EquivPermCond
     [Algebra K F] (D : Derivation K F F) (u : Fin 4 → F) (hu : SubMatrixRelEqCases D u) (w : Valuation F Γ) (δ q : F → F)
     (h2 : w 2 < 1) (hδ : IsHomogeneousSubalgebraCondition 2 w δ) (hq : BoundMaxOfFnData w δ q) (hL : SubmoduleCondition D w δ q u)
     (hnn : pairedWronskianRatio D w u < maxWronskianRatio D w u)
-    (hN : CondSuccCondition D w u) (nonnegativeInProof_9 : (maxWronskianRatio D w u * pairedWronskianRatio D w u) ^ 7 < dEqAdd D w δ u)
+    (hN : CondSuccCondition D w u) (argumentInProof_388 : (maxWronskianRatio D w u * pairedWronskianRatio D w u) ^ 7 < dEqAdd D w δ u)
     (coefficientNormInProof : ((w (u 0 + u 1) / maxCoordinateValuation w u) ^ 7 * maxWronskianRatio D w u ^ 2 / smallerPairValuationRatio w u ^ 5) ^ 7 < dEqAdd D w δ u) (hJImpl : smallerPairValuationRatio w u * maxWronskianRatio D w u ≤ maxNonnegative D w δ u)
     (hR : dEqAdd D w δ u = maxNonnegative D w δ u ^ 14) :
     False := by
@@ -2740,7 +2740,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_48 (hA : AlgImpl) (hS : EquivPermCond
     Finset.le_sup (f := fun c : Fin 4 × Fin 4 => pp D w u c.1 c.2) (Finset.mem_univ (i, j))
   have hjs : maxNonnegative D w δ u = w ((∏ i, u i) * nonnegativeMaxNonnegative D δ u ^ 7) * maxCoordinateValuation w u ^ 3 := by
     unfold maxNonnegative; simp only [hN, ↓reduceIte]
-  rw [hR, hjs] at nonnegativeInProof_9 coefficientNormInProof
+  rw [hR, hjs] at argumentInProof_388 coefficientNormInProof
   have intermediateFieldInProof_132 : pairedWronskianRatio D w u ≤ maxWronskianRatio D w u := hN.1.le
   have hpos : ∀ i, 0 < w (u i) := fun i => (Valuation.pos_iff w).2 (hNeInProof i)
   obtain ⟨i, -, hi⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty (fun i => w (u i))
@@ -2767,8 +2767,8 @@ theorem charZeroCharZeroOfInjectiveAlgebra_48 (hA : AlgImpl) (hS : EquivPermCond
       unfold smallerPairValuationRatio
       rw [h01Impl, h23, max_self, max_self, min_eq_right h31, hA1]
     rw [hscImpl, hA1, ← map_div₀, ← map_div₀] at coefficientNormInProof
-    rw [hA1] at nonnegativeInProof_9
-    have K1 := mulLtT hsq (pow_pos (hpos 1) 4) nonnegativeInProof_9
+    rw [hA1] at argumentInProof_388
+    have K1 := mulLtT hsq (pow_pos (hpos 1) 4) argumentInProof_388
     have K2 := powStrictBound_91 (hpos 1) ((Valuation.pos_iff w).2 (div_ne_zero (hNeInProof 3) (hNeInProof 1)))
       (by rw [← map_mul, div_mul_cancel₀ _ (hNeInProof 1)]) (by rw [← map_mul, div_mul_cancel₀ _ (hNeInProof 1)])
       hsq coefficientNormInProof
@@ -2816,8 +2816,8 @@ theorem charZeroCharZeroOfInjectiveAlgebra_48 (hA : AlgImpl) (hS : EquivPermCond
       unfold smallerPairValuationRatio
       rw [h01Impl, h23, max_self, max_self, min_eq_left h13, hA3]
     rw [hscImpl, hA3, ← map_div₀, ← map_div₀] at coefficientNormInProof
-    rw [hA3] at nonnegativeInProof_9
-    have K1 := mulLtT hsq (pow_pos (hpos 3) 4) nonnegativeInProof_9
+    rw [hA3] at argumentInProof_388
+    have K1 := mulLtT hsq (pow_pos (hpos 3) 4) argumentInProof_388
     have K2 := powStrictBound_91 (hpos 3) ((Valuation.pos_iff w).2 (div_ne_zero (hNeInProof 1) (hNeInProof 3)))
       (by rw [← map_mul, div_mul_cancel₀ _ (hNeInProof 3)]) (by rw [← map_mul, div_mul_cancel₀ _ (hNeInProof 3)])
       hsq coefficientNormInProof
@@ -3079,7 +3079,7 @@ theorem twoNeZeroAlgebraMap (hA : AlgImpl) (hS : EquivPermCondition_2) (K F : Ty
     (h2 : w 2 < 1) (hδ : IsHomogeneousSubalgebraCondition 2 w δ) (hq : BoundMaxOfFnData w δ q) (hL : SubmoduleCondition D w δ q u)
     (hnn : pairedWronskianRatio D w u < maxWronskianRatio D w u)
     (hN : ¬ CondSuccCondition D w u) (hV : max (w (u 0)) (w (u 1)) < maxCoordinateValuation w u)
-    (hbe : w (u 0 + u 1) = smallerPairValuationRatio w u * maxCoordinateValuation w u) (hscImpl : smallerPairValuationRatio w u < 1) (nonnegativeInProof_9 : (maxWronskianRatio D w u * pairedWronskianRatio D w u) ^ 7 < dEqAdd D w δ u)
+    (hbe : w (u 0 + u 1) = smallerPairValuationRatio w u * maxCoordinateValuation w u) (hscImpl : smallerPairValuationRatio w u < 1) (argumentInProof_388 : (maxWronskianRatio D w u * pairedWronskianRatio D w u) ^ 7 < dEqAdd D w δ u)
     (hJImpl : smallerPairValuationRatio w u * maxWronskianRatio D w u < maxNonnegative D w δ u) (hR : dEqAdd D w δ u = maxNonnegative D w δ u ^ 14) :
     False := by
   have ofMulPow_2 : (2 : F) ≠ 0 := fun h =>
@@ -3255,7 +3255,7 @@ theorem sumUnivFourLeSup (hA : AlgImpl) (hS : EquivPermCondition_2) (K F : Type)
     (h2 : w 2 < 1) (hδ : IsHomogeneousSubalgebraCondition 2 w δ) (hq : BoundMaxOfFnData w δ q) (hL : SubmoduleCondition D w δ q u)
     (hnn : pairedWronskianRatio D w u < maxWronskianRatio D w u)
     (hN : ¬ CondSuccCondition D w u) (hV : max (w (u 2)) (w (u 3)) < maxCoordinateValuation w u)
-    (hbe : w (u 0 + u 1) = smallerPairValuationRatio w u * maxCoordinateValuation w u) (hscImpl : smallerPairValuationRatio w u < 1) (nonnegativeInProof_9 : (maxWronskianRatio D w u * pairedWronskianRatio D w u) ^ 7 < dEqAdd D w δ u)
+    (hbe : w (u 0 + u 1) = smallerPairValuationRatio w u * maxCoordinateValuation w u) (hscImpl : smallerPairValuationRatio w u < 1) (argumentInProof_388 : (maxWronskianRatio D w u * pairedWronskianRatio D w u) ^ 7 < dEqAdd D w δ u)
     (hJImpl : smallerPairValuationRatio w u * maxWronskianRatio D w u < maxNonnegative D w δ u) (hR : dEqAdd D w δ u = maxNonnegative D w δ u ^ 14) :
     False := by
   have hs : u 0 + u 1 + u 2 + u 3 = 0 := by simpa [Fin.sum_univ_four] using hu.eq
@@ -3538,7 +3538,7 @@ theorem maxNonnegativeValuePos : ArithmeticPointsCondition := by
   have hPowEqLeMaxOfLeLeft_2 : ((b / A) ^ 7 * E ^ 2 / s ^ 5) ^ 7 ≤ R := hZImpl ▸ le_max_of_le_left (le_max_right _ _)
   have hPowEqLeMaxOfLeRight : (s * E) ^ 6 * J ^ 8 ≤ R := hZImpl ▸ le_max_of_le_right (le_max_left _ _)
   have hIdealEqBy_2 : J ^ 14 ≤ R := hZImpl ▸ le_max_of_le_right (le_max_right _ _)
-  have nonnegativeInProof_9 : (E * N) ^ 7 < R := by
+  have argumentInProof_388 : (E * N) ^ 7 < R := by
     by_contra hc
     have hREqLeAntisymm : R = (E * N) ^ 7 := le_antisymm (not_lt.1 hc) hPowEqLeMaxOfLeLeft
     by_cases hN : CondSuccCondition D w u
@@ -3559,23 +3559,23 @@ theorem maxNonnegativeValuePos : ArithmeticPointsCondition := by
       exact max_le (max_le (le_max_left _ _) (le_max_of_le_right h1))
         (max_le (le_max_of_le_right h2') (le_max_of_le_right h3))
     rcases le_max_iff.1 this with h | h
-    · exact absurd (lt_of_lt_of_le nonnegativeInProof_9 h) (lt_irrefl _)
+    · exact absurd (lt_of_lt_of_le argumentInProof_388 h) (lt_irrefl _)
     · exact h
   by_cases hN : CondSuccCondition D w u
   ·
     have coefficientNormInProof : ((b / A) ^ 7 * E ^ 2 / s ^ 5) ^ 7 < R := by
       rcases lt_trichotomy (w (u 1)) (w (u 3)) with h | h | h
       · by_contra hc
-        exact hnnInProof_4.sumUnivFourRoot hA hS K F D u hu w δ q h2 hδ hq hL hnn hN h nonnegativeInProof_9
+        exact hnnInProof_4.sumUnivFourRoot hA hS K F D u hu w δ q h2 hδ hq hL hnn hN h argumentInProof_388
           (le_antisymm (not_lt.1 hc) hPowEqLeMaxOfLeLeft_2)
-      · exact lt_of_le_of_lt (hnnInProof_4.powLeNonnegative_2 w hu hN h) nonnegativeInProof_9
+      · exact lt_of_le_of_lt (hnnInProof_4.powLeNonnegative_2 w hu hN h) argumentInProof_388
       · by_contra hc
-        exact hnnInProof_4.equivPerm_56 hA hS K F D u hu w δ q h2 hδ hq hL hnn hN h nonnegativeInProof_9
+        exact hnnInProof_4.equivPerm_56 hA hS K F D u hu w δ q h2 hδ hq hL hnn hN h argumentInProof_388
           (le_antisymm (not_lt.1 hc) hPowEqLeMaxOfLeLeft_2)
     have hJImpl : J < s * E := by
       by_contra hc
       push Not at hc
-      refine hnnInProof_4.charZeroCharZeroOfInjectiveAlgebra_48 hA hS K F D u hu w δ q h2 hδ hq hL hnn hN nonnegativeInProof_9 coefficientNormInProof hc
+      refine hnnInProof_4.charZeroCharZeroOfInjectiveAlgebra_48 hA hS K F D u hu w δ q h2 hδ hq hL hnn hN argumentInProof_388 coefficientNormInProof hc
         (le_antisymm ?_ hIdealEqBy_2)
       have hPowEqBy_768 : (s * E) ^ 6 * J ^ 8 ≤ J ^ 14 := by
         rw [show J ^ 14 = J ^ 6 * J ^ 8 by rw [← pow_add]]
@@ -3584,7 +3584,7 @@ theorem maxNonnegativeValuePos : ArithmeticPointsCondition := by
         rw [hZImpl]
         exact max_le (le_max_left _ _) (max_le (le_max_of_le_right hPowEqBy_768) (le_max_right _ _))
       rcases le_max_iff.1 this with h | h
-      · exact absurd (lt_of_lt_of_le (max_lt nonnegativeInProof_9 coefficientNormInProof) h) (lt_irrefl _)
+      · exact absurd (lt_of_lt_of_le (max_lt argumentInProof_388 coefficientNormInProof) h) (lt_irrefl _)
       · exact h
     have hPowEqBy_554 : J ^ 14 ≤ (s * E) ^ 6 * J ^ 8 := by
       rw [show J ^ 14 = J ^ 6 * J ^ 8 by rw [← pow_add]]
@@ -3595,13 +3595,13 @@ theorem maxNonnegativeValuePos : ArithmeticPointsCondition := by
         rw [hZImpl]
         exact max_le (le_max_left _ _) (max_le (le_max_right _ _) (le_max_of_le_right hPowEqBy_554))
       rcases le_max_iff.1 this with h | h
-      · exact absurd (lt_of_lt_of_le (max_lt nonnegativeInProof_9 coefficientNormInProof) h) (lt_irrefl _)
+      · exact absurd (lt_of_lt_of_le (max_lt argumentInProof_388 coefficientNormInProof) h) (lt_irrefl _)
       · exact h
     have hT2Impl : (s * E) ^ 6 * J ^ 8 ≤ (s * E) ^ 14 := by
       rw [show (s * E) ^ 14 = (s * E) ^ 6 * (s * E) ^ 8 by rw [← pow_add]]
       exact mul_le_mul' le_rfl (pow_le_pow_left₀ zero_le hJImpl.le 8)
-    refine ⟨hnnInProof_4.nLtPow_4 hE (lt_of_lt_of_le nonnegativeInProof_9 (hREqPow ▸ hT2Impl)), fun h => absurd hN h,
-      fun _ => ⟨hREqPow, hJImpl, nonnegativeInProof_9, coefficientNormInProof⟩⟩
+    refine ⟨hnnInProof_4.nLtPow_4 hE (lt_of_lt_of_le argumentInProof_388 (hREqPow ▸ hT2Impl)), fun h => absurd hN h,
+      fun _ => ⟨hREqPow, hJImpl, argumentInProof_388, coefficientNormInProof⟩⟩
   ·
     have hbe : b = s * A := hnnInProof_4.addEqMul_65 w hu hnn hN
     have hslt := hnnInProof_4.oneStrictBound_124 w hu hnn hN
@@ -3620,12 +3620,12 @@ theorem maxNonnegativeValuePos : ArithmeticPointsCondition := by
         rw [show J ^ 14 = J ^ 6 * J ^ 8 by rw [← pow_add]]
         exact mul_le_mul' (pow_le_pow_left₀ zero_le hc.le 6) le_rfl
       rcases hnnInProof_4.maxStrictBound_2 w u hToRealEqENNReal hslt with hV | hV
-      · exact hnnInProof_4.twoNeZeroAlgebraMap hA hS K F D u hu w δ q h2 hδ hq hL hnn hN hV hbe hslt nonnegativeInProof_9 hc hR
-      · exact hnnInProof_4.sumUnivFourLeSup hA hS K F D u hu w δ q h2 hδ hq hL hnn hN hV hbe hslt nonnegativeInProof_9 hc hR
+      · exact hnnInProof_4.twoNeZeroAlgebraMap hA hS K F D u hu w δ q h2 hδ hq hL hnn hN hV hbe hslt argumentInProof_388 hc hR
+      · exact hnnInProof_4.sumUnivFourLeSup hA hS K F D u hu w δ q h2 hδ hq hL hnn hN hV hbe hslt argumentInProof_388 hc hR
     have hREqLeAntisymm : R = (s * E) ^ 14 := by
       refine le_antisymm (factorialInProof_189 _ hPowIdentity_755.le ?_ (pow_le_pow_left₀ zero_le hJImpl 14)) (hPowIdentity_755 ▸ hPowEqLeMaxOfLeLeft_2)
       rw [show (s * E) ^ 14 = (s * E) ^ 6 * (s * E) ^ 8 by rw [← pow_add]]
       exact mul_le_mul' le_rfl (pow_le_pow_left₀ zero_le hJImpl 8)
-    exact ⟨hnnInProof_4.nLtPow_4 hE (hREqLeAntisymm ▸ nonnegativeInProof_9), fun _ => ⟨hslt, hREqLeAntisymm⟩, fun h => absurd h hN⟩
+    exact ⟨hnnInProof_4.nLtPow_4 hE (hREqLeAntisymm ▸ argumentInProof_388), fun _ => ⟨hslt, hREqLeAntisymm⟩, fun h => absurd h hN⟩
 
 end Arithmetic.LevelSeven

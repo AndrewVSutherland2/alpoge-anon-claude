@@ -189,7 +189,7 @@ theorem hdropDBound : ScIndepConditionCondition_2 := by
     unfold dyadicModulus
     push_cast
     exact Real.log_pow _ _
-  have hSpanGtArtinLSeries := hstepImpl 2
+  have argumentInProof_364 := hstepImpl 2
   have hx12 := hstepImpl 1
   have hPowEqPowLePowRight_22 := hstepImpl 3
   have hLogEqBy_328 : ∀ α : (Fin N × Fin M') × Fin (r + 1), Real.log (dyadicModulus r (initThenConst e₀ EsImpl) α) ≤ 2 * x ^ 3 := by

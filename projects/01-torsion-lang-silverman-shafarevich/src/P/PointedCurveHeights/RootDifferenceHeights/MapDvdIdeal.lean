@@ -24,8 +24,8 @@ private theorem idealEqFinrank_4 (F L : Type) [Field F] [NumberField F] [Field L
     map_prod]
 
 theorem mapDvdIdeal_2 : ArithmeticAbelianHeightsCondition_156 := by
-  intro hdvd F L _ _ _ _ _ _ S hS isDedekindDomainHeightOneSpectrum_8
-  have hdivImpl := map_dvd Ideal.absNorm (hdvd F L S isDedekindDomainHeightOneSpectrum_8)
+  intro hdvd F L _ _ _ _ _ _ S hS argumentInProof_385
+  have hdivImpl := map_dvd Ideal.absNorm (hdvd F L S argumentInProof_385)
   rw [idealEqFinrank_4] at hdivImpl
   have hn : 0 < finrank F L := finrank_pos
   have hw : ∀ w ∈ S, (Ideal.absNorm w : ℝ) ≠ 0 := fun w hwS ↦ by

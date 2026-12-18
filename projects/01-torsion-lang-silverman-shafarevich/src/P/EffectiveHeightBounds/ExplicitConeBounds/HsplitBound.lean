@@ -305,10 +305,10 @@ private theorem finrankFinrankPos_26 (K : BoundedDegreeMulRightData)
       unfold BoundedDegreeMulRightData.transcendentalEqFinrank; omega
     have hk : (K.size N d n : ℝ) + K.size N d n * (K.size N d n + 1) ≤ K.transcendentalEqFinrank N d n := by
       exact_mod_cast hk0Impl
-    have hBLeSubmoduleSystem : C' * (J + 1) ≤ J' := by rw [mulRightInProof_9]; nlinarith
+    have argumentInProof_276 : C' * (J + 1) ≤ J' := by rw [mulRightInProof_9]; nlinarith
     have hInlIdentity_19 : 1 ≤ J' := by rw [mulRightInProof_9]; nlinarith
     have hs0 : (0 : ℝ) ≤ K.size N d n := Nat.cast_nonneg _
-    have e1 := mul_le_mul hdegImpl hBLeSubmoduleSystem hB hs0
+    have e1 := mul_le_mul hdegImpl argumentInProof_276 hB hs0
     have e2 : (K.size N d n : ℝ) * (K.size N d n + 1) ≤
         K.size N d n * (K.size N d n + 1) * J' := le_mul_of_one_le_right (by positivity) hInlIdentity_19
     have e3Impl := mul_le_mul_of_nonneg_right hk hMulRight.le

@@ -155,7 +155,7 @@ theorem mulLeTop : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E
     have hT : ∀ z, lamInProof E.w E.sc E.matrixInProof_11 E.B m (a' z) :=
       fun z => ⟨(hF z).1, (hF z).2.1, E.g, E.logBound, E.hMulLeB, (hF z).2.2.2.1⟩
     set sumMemSubmodule_2 := E.spanUniv (fun z : {z // z ≠ x} => a' z.1) (fun z => q' z.1) (fun z => X'' z.1) with hrestImpl
-    have hSubgroupAbcAndLogarithmic : IsFixedByStabilizer T' sumMemSubmodule_2 :=
+    have argumentInProof_367 : IsFixedByStabilizer T' sumMemSubmodule_2 :=
       (ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.submoduleMatrixGtSpan hJs _
         (fun z => E.ℛ.topInProof_2 (X'' z.1) (hT z.1) (hF z.1).2.2.2.2 (hXs z))
         (fun z => E.ℛ.fix (X'' z.1) (hT z.1) (hF z.1).2.2.2.2 (hXs z))).mono
@@ -170,7 +170,7 @@ theorem mulLeTop : ∀ κ k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E
       rw [hrestImpl]
       unfold LocalResolutionData.spanUniv
       exact ht
-    have hs := hST E hCoeffMemExpBound m (q' x) (a' x) (X'' x) T' sumMemSubmodule_2 RelAevalAllRelData (hF x) hP hSubgroupAbcAndLogarithmic hIntermediateFieldIdentity_7 htzImpl hValuationPrimesEqBy
+    have hs := hST E hCoeffMemExpBound m (q' x) (a' x) (X'' x) T' sumMemSubmodule_2 RelAevalAllRelData (hF x) hP argumentInProof_367 hIntermediateFieldIdentity_7 htzImpl hValuationPrimesEqBy
     rw [hrem]
     have h1 : ((Fintype.card {z // z ≠ x} : ℝ) + 1) * (E.Z ^ (k + κ))⁻¹ ≤
         (Fintype.card ν' : ℝ) * (E.Z ^ (k + κ))⁻¹ :=

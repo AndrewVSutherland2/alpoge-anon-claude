@@ -193,8 +193,8 @@ theorem cRelationLinearCombination : WeierstrassCurvePeriodPairCondition := by
       apply hdisc
       have h' : (280 * riemannZeta 6) ^ 2 * (27 * (E₄ τ ^ 3 - E₆ τ ^ 2)) = 0 := by
         linear_combination h - E₄ τ ^ 3 * hconst
-      have hRiemannZetaNePowNeZero : (280 * riemannZeta 6) ^ 2 ≠ 0 := pow_ne_zero 2 (mul_ne_zero (by norm_num) hPowEqMapPow_3)
-      have := (mul_eq_zero.mp h').resolve_left hRiemannZetaNePowNeZero
+      have argumentInProof_345 : (280 * riemannZeta 6) ^ 2 ≠ 0 := pow_ne_zero 2 (mul_ne_zero (by norm_num) hPowEqMapPow_3)
+      have := (mul_eq_zero.mp h').resolve_left argumentInProof_345
       linear_combination this / 27)
     (by
       intro h

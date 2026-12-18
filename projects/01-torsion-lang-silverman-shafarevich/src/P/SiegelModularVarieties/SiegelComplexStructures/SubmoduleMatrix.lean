@@ -229,7 +229,7 @@ private lemma xInclusionClosed (hL2 : TendstoFilterCondition) (frameInProof_13 :
     ClosedCondition (univSubgroup M) (fixedFieldMemIcc (adjoinLeSubmodule g M) (submoduleSubmodule 𝔩 τ)) := by
   have hws : submoduleSubmodule 𝔩 τ ⊆ pNeEval g := fun x hx => hx.1
   have hsub := xInclusion_3 hL2 (adjoinLeSubmodule g M) (submoduleSubmodule 𝔩 τ)
-  have hSiegelEqBy_2 : ∀ x ∈ fixedFieldMemIcc (adjoinLeSubmodule g M) (submoduleSubmodule 𝔩 τ), x ∈ pNeEval g := by
+  have argumentInProof_351 : ∀ x ∈ fixedFieldMemIcc (adjoinLeSubmodule g M) (submoduleSubmodule 𝔩 τ), x ∈ pNeEval g := by
     rintro x ⟨γ, -, τ', hτ', rfl⟩
     exact arithmeticActionMembership_4 hL2 γ (hws hτ')
   refine ⟨closedInProof_28 hL2 hA2 tailInProof_8 hL hN, ⟨τ, hsub (frameInProof_13 g 𝔩 τ hN).1⟩, ?_⟩
@@ -238,8 +238,8 @@ private lemma xInclusionClosed (hL2 : TendstoFilterCondition) (frameInProof_13 :
   rw [not_or, Set.not_subset, Set.not_subset] at hcon
   obtain ⟨⟨x₁, hx₁, hWithTopIdentity⟩, ⟨x₂, hx₂, hx₂'⟩⟩ := hcon
   simp only [Set.mem_ofPred_eq, not_and, not_forall] at hWithTopIdentity hx₂'
-  obtain ⟨f, hIdealIdentity_17, hf₁⟩ := hWithTopIdentity (hSiegelEqBy_2 x₁ hx₁)
-  obtain ⟨f', hLinearIndependentEqBy_3, hf₂⟩ := hx₂' (hSiegelEqBy_2 x₂ hx₂)
+  obtain ⟨f, hIdealIdentity_17, hf₁⟩ := hWithTopIdentity (argumentInProof_351 x₁ hx₁)
+  obtain ⟨f', hLinearIndependentEqBy_3, hf₂⟩ := hx₂' (argumentInProof_351 x₂ hx₂)
   have hprodImpl : ∀ x ∈ submoduleSubmodule 𝔩 τ, f x * f' x = 0 := by
     intro x hx
     rcases algebraMapInProof_154 (hsub hx) with h | h

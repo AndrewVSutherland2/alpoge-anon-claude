@@ -104,15 +104,15 @@ theorem isAlgClosedCharZero_3 : ArithmeticConditionCondition_37 := by
   obtain ⟨S, hS, hcoefImpl, aevalEqEvalEval⟩ := hC.ratFunc_35 k L K P φ hreg
   obtain ⟨S', hS', hsum⟩ := hC.ratFunc_26 k L K P
   have extInProof_4 : S' = S := Finset.ext fun Q => by rw [← hS', hS]
-  have isDedekindDomainHeightOneSpectrum_8 : ∀ Q ∈ S, Q.hasDerivAtEqEta L = 1 := fun Q hQ => (hdownImpl Q (hupImpl Q ((hS Q).2 hQ))).2
+  have argumentInProof_385 : ∀ Q ∈ S, Q.hasDerivAtEqEta L = 1 := fun Q hQ => (hdownImpl Q (hupImpl Q ((hS Q).2 hQ))).2
   have hcard : S.card = finrank L K := by
     rw [← hsum, extInProof_4, Finset.card_eq_sum_ones]
-    exact Finset.sum_congr rfl fun Q hQ => (isDedekindDomainHeightOneSpectrum_8 Q hQ).symm
+    exact Finset.sum_congr rfl fun Q hQ => (argumentInProof_385 Q hQ).symm
   have hdegImpl : (LinearMap.mulLeft L φ).charpoly.natDegree = finrank L K :=
     LinearMap.charpoly_natDegree _
   have hpos : 0 < finrank L K := Module.finrank_pos
   have hprodImpl : ∏ Q ∈ S, (Polynomial.X - C (Q.val φ)) ^ Q.hasDerivAtEqEta L = ∏ Q ∈ S, (Polynomial.X - C (Q.val φ)) :=
-    Finset.prod_congr rfl fun Q hQ => by rw [isDedekindDomainHeightOneSpectrum_8 Q hQ, pow_one]
+    Finset.prod_congr rfl fun Q hQ => by rw [argumentInProof_385 Q hQ, pow_one]
   rw [hprodImpl, hdegImpl] at aevalEqEvalEval
   have hcoImpl := congrArg (fun p => p.coeff (finrank L K - 1)) aevalEqEvalEval
   simp only [finsetSum_coeff, coeff_C_mul_X_pow] at hcoImpl

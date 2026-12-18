@@ -253,11 +253,11 @@ theorem factorialRangeFinrank (F : Type) [Field F] [NumberField F] {C : ℕ → 
     rw [habInProof, hCastSuccIdentity, hX, ← Finset.sum_sub_distrib]
     congr 1
     exact Finset.sum_congr rfl fun i _ ↦ by ring
-  have hLogLeAbcStatement : ∑ i ∈ J, ((f i).natDegree : ℝ) * (1 / (m i : ℝ)) = X :=
+  have argumentInProof_292 : ∑ i ∈ J, ((f i).natDegree : ℝ) * (1 / (m i : ℝ)) = X :=
     Finset.sum_subset (Finset.subset_univ J) fun i _ hi ↦ by simp [hout i hi]
   set submoduleInProof_494 := ∑ i ∈ J, IsOpenIsConnectedCondition i / (m i : ℝ) with submoduleInProof_711
   have hsplit : ∑ i ∈ J, ((f i).natDegree * ht x + IsOpenIsConnectedCondition i) / m i = X * ht x + submoduleInProof_494 := by
-    rw [← hLogLeAbcStatement, Finset.sum_mul, submoduleInProof_711, ← Finset.sum_add_distrib]
+    rw [← argumentInProof_292, Finset.sum_mul, submoduleInProof_711, ← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun i _ ↦ by ring
   set A := (∑ v ∈ S, log (Ideal.absNorm v.asIdeal)) / d with toFinsetInProof_2
   set ε : ℝ := 1 / ((n : ℝ) + 1) with hε

@@ -61,9 +61,9 @@ theorem mulPosPosOfNeZero (hcposInProof_2 : CoprimeRangeFilterCondition) : Numbe
   have hAddEqBy_135 : 2 * ((a : ℝ) + b) * (t - 1) < x := by
     have h : (t : ℝ) - 1 < x / (2 * ((a : ℝ) + b)) := by linarith
     rw [lt_div_iff₀ (by positivity)] at h; linarith
-  obtain ⟨T, hIsDedekindDomainIff, hExistsMinImageRange⟩ := Finset.exists_min_image (Finset.range t)
+  obtain ⟨T, argumentInProof_289, hExistsMinImageRange⟩ := Finset.exists_min_image (Finset.range t)
     (fun T => (A T : ℝ) / (T + 1)) ⟨0, Finset.mem_range.2 htposImpl⟩
-  have tendstoFilter_6 : T < t := Finset.mem_range.1 hIsDedekindDomainIff
+  have tendstoFilter_6 : T < t := Finset.mem_range.1 argumentInProof_289
   have hopt : ∀ T', T' ≤ T → A T * (T' + 1) ≤ A T' * (T + 1) := by
     intro T' hT'
     have h := hExistsMinImageRange T' (Finset.mem_range.2 (by omega))

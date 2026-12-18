@@ -60,7 +60,7 @@ theorem matrixConditionFoldr {σ : Type} (u : σ → w.A.M.F) (h : ∀ i, (u i).
 
 theorem stepConditionEqDist {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R D o : ℝ} {N : ℕ} {X : MixedSampleSpace → (Fin N → Γ)}
     (hX : IsUniformLocal X) {J : Fin N → Finset MixedAlphabetIndex} (hJImpl : Pairwise fun i j => Disjoint (J i) (J j))
-    (hLogLeAbcStatement : ∀ i, DependsOn (fun ω => X ω i) (J i : Set MixedAlphabetIndex)) {u : Fin N → w.A.M.F}
+    (argumentInProof_292 : ∀ i, DependsOn (fun ω => X ω i) (J i : Set MixedAlphabetIndex)) {u : Fin N → w.A.M.F}
     (hu : ∀ i, IsRat w.d (u i) R D)
     (hw : ∀ i a, SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration w.A.F (J i)) Unit ((u i).step a))
     (hd : ∀ i, dist (u i) (y.Y fun ω => X ω i) ≤ o) :
@@ -76,7 +76,7 @@ theorem stepConditionEqDist {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R D o :
   · have hx : ∀ i, RenamingDisjointCondition (J i) (u i) ∧ (u i).firstMoment = 0 :=
       fun i => ⟨moveIdentity_3 fun a => FiniteMassSubmoduleSystem.aMembership_7 (hw i a), (hu i).mean⟩
     have hx' : ∀ i, RenamingDisjointCondition (J i) (y.Y fun ω => X ω i) ∧ (y.Y fun ω => X ω i).firstMoment = 0 := fun i =>
-      ⟨IsFixedByStabilizer.renamingZIdentity (fun g hg => y.fix _ (hU.1 i) g hg) (hLogLeAbcStatement i), y.mean _ (hU.1 i)⟩
+      ⟨IsFixedByStabilizer.renamingZIdentity (fun g hg => y.fix _ (hU.1 i) g hg) (argumentInProof_292 i), y.mean _ (hU.1 i)⟩
     have hb := PairwiseNodupToListTheory.distIdentity_97 hJImpl hx hx'
     change dist (boxSum Finset.univ u) (boxSum Finset.univ fun α => y.Y fun ω => X ω α) ≤ _
     have hsum : ∑ i, dist (u i) (y.Y fun ω => X ω i) ^ 2 ≤ N * o ^ 2 := by
@@ -115,16 +115,16 @@ theorem existsMatrixDiagonal {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R D o 
     have hw₀ := hI (I ∪ I₂) Finset.subset_union_left
     have hZImpl : DependsOn (fun ω => X₀ ω ⟨0, hN⟩) ((I ∪ I₂ : Finset MixedAlphabetIndex) : Set MixedAlphabetIndex) := fun ω ω' h' =>
       hI₂ fun n hn => h' n (by rw [Finset.coe_union]; exact Or.inr hn)
-    have hLogLeAbcStatement : ∀ i : Fin N, DependsOn (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩) (J i : Set MixedAlphabetIndex) :=
+    have argumentInProof_292 : ∀ i : Fin N, DependsOn (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩) (J i : Set MixedAlphabetIndex) :=
       fun i => dependsOnLoc (hσ i) hZImpl
     have hJ' : Pairwise fun i j : Fin N => Disjoint (J i) (J j) := fun i j hij => hJImpl (Fin.val_injective.ne hij)
     have hX : IsUniformLocal fun ω (i : Fin N) => moveVar (σ i) (fun ω => X₀ ω ⟨0, hN⟩) ω :=
       (iffCardSubmoduleIndep (E := fun (i : Fin N) => moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)).2
-        ⟨fun i => hX₁.locInProof (σ i), ExportDependsOnTheory.keyInductionOn hLogLeAbcStatement hJ'⟩
+        ⟨fun i => hX₁.locInProof (σ i), ExportDependsOnTheory.keyInductionOn argumentInProof_292 hJ'⟩
     have hdist : ∀ i : Fin N, dist (σ i • u₀) (y.Y (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)) ≤ o := fun i => by
       rw [← y.eqv (σ i) _ hX₁, distIdentity_180]
       exact hd₀
-    obtain ⟨hR, hm, hd, expInProof_158⟩ := stepConditionEqDist hX hJ' hLogLeAbcStatement (u := fun i => σ i • u₀)
+    obtain ⟨hR, hm, hd, expInProof_158⟩ := stepConditionEqDist hX hJ' argumentInProof_292 (u := fun i => σ i • u₀)
       (fun i => IsRat.g w.bGt minimalPeriodInProof (σ i)) (fun i => PairwiseNodupToListTheory.submoduleSystemStep (hσ i) hw₀) hdist
     refine ⟨_, hX, fun i => σ i • u₀, fun i => IsRat.g w.bGt minimalPeriodInProof (σ i), hdist, fun i => ?_, hR, hm, hd, expInProof_158⟩
     have h0 : radius (σ i • u₀) = radius u₀ := by

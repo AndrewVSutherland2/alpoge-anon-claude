@@ -383,14 +383,14 @@ theorem submoduleSystemBound_5 (homogeneousComponentMemMove : IsCoprimeMatrixCon
     rw [ht', mulIdentity_230, matrixIdentity_108]
   have himage : (S.map (mvPolynomialFractionRing t) : A.M.Sub Unit) = S₁.map (intMatrixCast A.F e₀) := by
     rw [hfieldImpl, SubmoduleSystem.Sub.hIdentity]
-  have hSubmoduleSystemIdentity_2 : (S ⊓ SubmoduleSystem.Sub.comap (mvPolynomialFractionRing t) (⊥ : A.M.Sub Unit)).map (mvPolynomialFractionRing (m (j + 1))) =
+  have argumentInProof_374 : (S ⊓ SubmoduleSystem.Sub.comap (mvPolynomialFractionRing t) (⊥ : A.M.Sub Unit)).map (mvPolynomialFractionRing (m (j + 1))) =
       S₁ ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F e₀) (⊥ : A.M.Sub Unit) := by
     rw [hfieldImpl, ← SubmoduleSystem.Sub.comapEqV, SubmoduleSystem.Sub.comapIdentity_2]
   have hS := himageInProof.1.hMulIdentity_2 q (m (j + 1)) (m' (j + 1)) S n hinv matrixCondition_91
   have hK := himageInProof.1.hMulIdentity_2 q (m (j + 1)) (m' (j + 1))
       (S ⊓ SubmoduleSystem.Sub.comap (mvPolynomialFractionRing t) (⊥ : A.M.Sub Unit)) n
     hinv matrixCondition_91
-  rw [hSubmoduleSystemIdentity_2] at hK
+  rw [argumentInProof_374] at hK
   rw [← hS, ← hK, himage]
   have hbot : A.B.grpOver q (⊥ : A.M.Sub Unit) = ⊥ := by rw [A.B.hGrpOverIdentity_2, (A.natDegreeNeEval_2 q).subEqBot]
   have hGrpOverIdentity_12 : A.B.grpOver q (S₁ ⊓ SubmoduleSystem.Sub.comap (intMatrixCast A.F e₀) (⊥ : A.M.Sub Unit)) =

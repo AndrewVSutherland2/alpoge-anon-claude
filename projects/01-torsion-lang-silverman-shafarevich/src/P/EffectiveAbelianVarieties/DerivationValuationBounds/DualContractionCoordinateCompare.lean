@@ -181,7 +181,7 @@ public theorem dualContractionCoordinateCompare : DualDualConditionExpansionData
         (div_mem (Subfield.subset_closure (by simp)) (Subfield.subset_closure (by simp)))
       rintro z (rfl | rfl)
       exacts [hMatrixIdentityEqBy i, hMatrixIdentityEqBy j]
-  obtain ⟨R, _, τ, hτ1, hSiegelEqBy, hInjectiveIdentity_6, hHdiag_7⟩ := exists_finite_cosetReps I L'
+  obtain ⟨R, _, τ, hτ1, argumentInProof_350, hInjectiveIdentity_6, hHdiag_7⟩ := exists_finite_cosetReps I L'
   set t : Option R → Fin G → ℂ := fun r i => ∑ j, τ r (algebraMap AlgebraicClosureCarrier ℂ (θ j)) * T (i, j) with ht
   have hAlgebraicIndependentIdentity_4 : AlgebraicIndependent AlgebraicClosureCarrier (Function.uncurry t) :=
     hSubsetAdjoinIdentity L' _ J' (Fin G) (Option R) θ θ' T τ hdiag hAlgebraicIndependentEqBy_3 hInjectiveIdentity_6
@@ -190,12 +190,12 @@ public theorem dualContractionCoordinateCompare : DualDualConditionExpansionData
     intro r
     rw [hAdjoinRootEqCoeff, RingHom.comp_assoc, hAlgebraMapIdentity_82]
     ext c
-    exact hIK _ (hSiegelEqBy r) c
+    exact hIK _ (argumentInProof_350 r) c
   choose P hP using fun r => (hPL.1 (subalgebraInc r) (hAlgebraMapIdentity_124 r)).exists
   have hIsAlgebraicEqBy_3 : ∀ r z, MvPolynomialBoundedDegreeCondition_4 (t r) (subalgebraInc r z) := by
     intro r z
     refine adjoinRange_10 (fun i => ?_) (algebraMapInProof_27 (τ r) (hAlgebraMapIdentity_59 z))
-    rw [hSupportMonomialIdentity _ (hSiegelEqBy r) i]
+    rw [hSupportMonomialIdentity _ (argumentInProof_350 r) i]
     exact add_mem (_root_.intCast_mem _ _) (mul_mem (pow_mem (_root_.natCast_mem _ _) _)
       (subset_adjoin _ _ (Set.mem_range_self i)))
   obtain ⟨ζ, hζ, hvalImpl⟩ := hordBound K A g φ x R (Fin G) t P subalgebraInc hx hφ hAlgebraicIndependentIdentity_4 (fun r => ⟨hP r, hIsAlgebraicEqBy_3 r⟩)
@@ -205,7 +205,7 @@ public theorem dualContractionCoordinateCompare : DualDualConditionExpansionData
     have hRingHomIdentity_4 : (σ : ℂ →+* ℂ).comp (algebraMapIdentity K) = algebraMapIdentity K := RingHom.ext (hIK σ hσ)
     have subringInProof_502 : ∀ r, A.pointsInProof (σ : ℂ →+* ℂ) hRingHomIdentity_4 (P r) = P (π r) := by
       intro r
-      have hMulEqMulMem : (τ (π r))⁻¹ * (σ * τ r) ∈ I := mul_mem (inv_mem (hSiegelEqBy _)) (mul_mem hσ (hSiegelEqBy r))
+      have hMulEqMulMem : (τ (π r))⁻¹ * (σ * τ r) ∈ I := mul_mem (inv_mem (argumentInProof_350 _)) (mul_mem hσ (argumentInProof_350 r))
       have hAlgebraMapEqValue := hHdiag _ hMulEqMulMem (hπ r)
       have h1 := (hPL.2.2.2 ℂ (σ : ℂ →+* ℂ) (algebraMapIdentity K) hRingHomIdentity_4).2 _ _ (hP r)
       have h2 : (σ : ℂ →+* ℂ).comp (subalgebraInc r) = subalgebraInc (π r) := by

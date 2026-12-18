@@ -2011,7 +2011,7 @@ theorem mulLtLam {K F : Type} [Field K] [Field F] [Algebra K F]
     unfold maxWronskianRatio; rw [map_div₀, map_pow, hc3]
     exact (div_le_div_iff_of_pos_right hn2).mpr
       (Finset.le_sup (f := fun q : Fin 4 × Fin 4 => w (coordinateWronskian D c q.1 q.2)) (Finset.mem_univ (3, 1)))
-  have nonnegativeInProof_10 : w (coordinateWronskian D c 1 0 / c 3 ^ 2) ≤ pairedWronskianRatio D w c := by
+  have argumentInProof_387 : w (coordinateWronskian D c 1 0 / c 3 ^ 2) ≤ pairedWronskianRatio D w c := by
     unfold pairedWronskianRatio; rw [map_div₀, map_pow, hc3]
     have : w (coordinateWronskian D c 1 0) = w (coordinateWronskian D c 0 1) := by
       rw [show coordinateWronskian D c 1 0 = -coordinateWronskian D c 0 1 by unfold coordinateWronskian; ring, Valuation.map_neg]
@@ -2024,7 +2024,7 @@ theorem mulLtLam {K F : Type} [Field K] [Field F] [Algebra K F]
       unfold lamInProof_63 lam; field_simp
     have hMapDivIdentity : w (c 0 / c 1) = 1 := by rw [map_div₀, h01Impl, div_self (hc 1)]
     rw [hidImpl, map_mul, map_mul, map_mul, map_pow, hMapDivIdentity, one_pow, mul_one, ← hem]
-    calc _ ≤ maxWronskianRatio D w c * pairedWronskianRatio D w c * 1 := mul_le_mul' (mul_le_mul' hep nonnegativeInProof_10) hByIdentity_846
+    calc _ ≤ maxWronskianRatio D w c * pairedWronskianRatio D w c * 1 := mul_le_mul' (mul_le_mul' hep argumentInProof_387) hByIdentity_846
       _ = pairedWronskianRatio D w c * maxWronskianRatio D w c := by rw [mul_one, mul_comm]
       _ < X := hNonnegativeEqSqLe
   · obtain ⟨q, -, hq⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty
@@ -5838,7 +5838,7 @@ theorem xStrictBound_5 {K F : Type} [Field K] [Field F] [CharZero F] [Algebra K 
     unfold pairedWronskianRatio
     rw [hnA, div_eq_mul_inv, div_eq_mul_inv]
     exact mul_le_mul_left hplImpl _
-  have nonnegativeInProof_10 : pairedWronskianRatio D w c ≤ w 2 * w 2 * maxWronskianRatio D w c := by
+  have argumentInProof_387 : pairedWronskianRatio D w c ≤ w 2 * w 2 * maxWronskianRatio D w c := by
     refine le_of_mul_le_mul_right ?_ (zero_lt_iff.mpr hValueNeZero_27)
     calc pairedWronskianRatio D w c * maxWronskianRatio D w c ≤ w 2 * X := hnn
       _ = w 2 * w 2 * maxWronskianRatio D w c * maxWronskianRatio D w c := by rw [hX]; simp only [sq, mul_assoc]
@@ -5846,7 +5846,7 @@ theorem xStrictBound_5 {K F : Type} [Field K] [Field F] [CharZero F] [Algebra K 
   have hleInProof : w (8 * c 0 ^ 7 * coordinateWronskian D c 1 0 / (c 1 * eighthPowerDifference c)) ≤ w (lam D c) := by
     rw [hQ, hep]
     calc w 2 * (w (coordinateWronskian D c 1 0) / N ^ 2) ≤ w 2 * (w 2 * w 2 * maxWronskianRatio D w c) :=
-          mul_le_mul_right (le_trans hNonnegativeEqUnfold_2 nonnegativeInProof_10) _
+          mul_le_mul_right (le_trans hNonnegativeEqUnfold_2 argumentInProof_387) _
       _ ≤ 1 * (1 * 1 * maxWronskianRatio D w c) :=
           mul_le_mul' ht1Impl (mul_le_mul_left (mul_le_mul' ht1Impl ht1Impl) _)
       _ = maxWronskianRatio D w c := by simp

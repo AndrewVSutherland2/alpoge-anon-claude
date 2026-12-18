@@ -206,7 +206,7 @@ theorem existsLogExp_4 (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) 
   simp only [hρ, hζ1] at hcoeffInProof_3
   have h1 := FamilyOperations.actInProof_3 hcoeffInProof_3 expIdentityBound.1
   rw [hpc] at h1
-  have h2 := SumUniqueHITheory.artinLSeriesComap (famZMod_6 m k J q' ϖ R) (fun β => (IsWeightedHomogeneousSingleCondition_2 β).toNeZeroSubmoduleZModDigitsData.toFamImpl) _ _ h1
+  have h2 := SumUniqueHITheory.le_pi_of_le_comap (famZMod_6 m k J q' ϖ R) (fun β => (IsWeightedHomogeneousSingleCondition_2 β).toNeZeroSubmoduleZModDigitsData.toFamImpl) _ _ h1
   have h3 := CoreApproximation.actInProof_19 zMod_2 _ _ hOneStrictBound_3 h2
   refine FamilyOperations.actInProof h3 ?_
   exact RpowLeRpowOfNonposSqrtLeLeftTheory.rangeBound_5 (C := C) rfl hcl1 hΘ hPowBound_3 rfl hMBound_6 hOneStrictBound_3

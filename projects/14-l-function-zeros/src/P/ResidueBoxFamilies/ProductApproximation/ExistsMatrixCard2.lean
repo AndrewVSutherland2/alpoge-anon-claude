@@ -30,8 +30,8 @@ theorem existsMatrixCard_4 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
   obtain ⟨cm, MvPolynomialIsHomogeneousCondition⟩ := BoxShearEstimates.existsMatrixNeZero
   obtain ⟨hScIdentity_24, C₁, addSubgroupLam, -, Hn⟩ := mvPolynomialNonneg_2 hH
   obtain ⟨hPowBound_159, C₂, HsImpl⟩ := uLeLog hH
-  obtain ⟨hArtinLSeriesLog, rangeInProof_4⟩ := powBoundInProof_55 (cm + 200)
-  refine ⟨max hScIdentity_24 (max hPowBound_159 hArtinLSeriesLog), max C₁ (max C₂ (cm + 200)), 1, le_rfl, fun ce hce => ?_⟩
+  obtain ⟨argumentInProof_273, rangeInProof_4⟩ := powBoundInProof_55 (cm + 200)
+  refine ⟨max hScIdentity_24 (max hPowBound_159 argumentInProof_273), max C₁ (max C₂ (cm + 200)), 1, le_rfl, fun ce hce => ?_⟩
   obtain ⟨c₁, realInProof_146⟩ := Hn ce (le_trans (le_max_left _ _) hce)
   obtain ⟨c₂, hLeTransLeMaxLeft⟩ := HsImpl ce (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hce)
   obtain ⟨c₃, hRangeLeTrans⟩ := rangeInProof_4 ce (le_trans (le_trans (le_max_right _ _) (le_max_right _ _)) hce)

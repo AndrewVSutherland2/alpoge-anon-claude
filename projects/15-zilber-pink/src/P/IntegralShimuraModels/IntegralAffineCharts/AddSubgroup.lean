@@ -396,8 +396,8 @@ theorem toRingHomInjective : SubMembershipIsFormCondition := by
   refine ⟨c1 a, c2 a, fun M A hM hA => ?_⟩
   have hFullIdentity : ∀ g ∈ A, T.ρ g z = z := fun g hg => by
     obtain ⟨γ, hγ, hNumberFieldEqBy⟩ := hA g |>.1 hg
-    have hSubmoduleSystemIdentity_3 : g ∈ m.Γ := (htlImpl.is.1.subMembership g).2 ⟨γ, subMembershipLePow hM.2 hγ, hNumberFieldEqBy⟩
-    exact (m.full z).2 (Algebra.subset_adjoin ⟨_, rfl⟩) g hSubmoduleSystemIdentity_3
+    have argumentInProof_375 : g ∈ m.Γ := (htlImpl.is.1.subMembership g).2 ⟨γ, subMembershipLePow hM.2 hγ, hNumberFieldEqBy⟩
+    exact (m.full z).2 (Algebra.subset_adjoin ⟨_, rfl⟩) g argumentInProof_375
   rw [DetIdentityAlgAlgebraicNumbersToData.B, Subring.mem_inf, subringIffSubMembership, isIntegralIff_4]
   constructor
   · rintro ⟨basisInProof_18, hIc⟩

@@ -312,7 +312,7 @@ theorem dvdReflTwoPos : MatrixSymplecticGroupCondition_7 := by
       filter_upwards [self_mem_nhdsWithin, hNeInProof] with τ hτ hAlgebraMapDistinct_5
       exact hFG τ hτ hAlgebraMapDistinct_5
     exact hG.congr_of_eventuallyEq logHeightLeFinrank (hFG τ₀ isSymmInProof_32 hc₀)
-  have hSiegelEqBy : SiegelImpl (I • (1 : Matrix (Fin g) (Fin g) ℂ)) := by
+  have argumentInProof_350 : SiegelImpl (I • (1 : Matrix (Fin g) (Fin g) ℂ)) := by
     refine ⟨Matrix.isSymm_one.smul I, ?_⟩
     have h1 : (I • (1 : Matrix (Fin g) (Fin g) ℂ)).map Complex.im = 1 := by
       ext i j
@@ -324,7 +324,7 @@ theorem dvdReflTwoPos : MatrixSymplecticGroupCondition_7 := by
     rw [hF τ hτ s hs]
     exact hvalImpl τ hτ s hs
   refine ⟨F (I • 1), fun τ hτ s hs => ?_⟩
-  have hc := convexMatrix_2.isPreconnected.constant_of_mapsTo hSfinImpl.isDiscrete hcont hmaps hτ hSiegelEqBy
+  have hc := convexMatrix_2.isPreconnected.constant_of_mapsTo hSfinImpl.isDiscrete hcont hmaps hτ argumentInProof_350
   rw [← hc, hF τ hτ s hs, div_mul_cancel₀ _ (hdetImpl τ hτ)]
 
 end Arithmetic.AbelianHeights

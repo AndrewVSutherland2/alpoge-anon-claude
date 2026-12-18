@@ -150,7 +150,7 @@ theorem exists_profileFamily_approximant (hH : ZeroFreeHalfPlane.NeZeroMeasurabl
       linarith [Real.exp_one_lt_d9, sc.tEqLeSelfPowLe]
     have := Real.log_le_log (Real.exp_pos 1) h1
     rwa [Real.log_exp] at this
-  have hArtinLSeriesIdentity_8 := ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.MetricSpaceCountablePolynomialDep.mono hx1 (show cW ≤ cS by omega) hLeMaxLeftIdentity_24 le_rfl hSt
+  have argumentInProof_271 := ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.MetricSpaceCountablePolynomialDep.mono hx1 (show cW ≤ cS by omega) hLeMaxLeftIdentity_24 le_rfl hSt
   have ht0Impl : 0 ≤ sc.T ^ (1 / 1000 : ℝ) := Real.rpow_nonneg (by linarith) _
   obtain ⟨ci⟩ := hB w sc h (2 / 5 * sc.T ^ (1 / 1000 : ℝ)) hsB le_rfl (by omega) (by linarith) le_rfl
   have hcop := RpowNonnegRpowAddTheory.powLeSqrt_5 hSt.step.ge (show 3000000 ≤ cS by omega) hSt.step.pow_le
@@ -165,7 +165,7 @@ theorem exists_profileFamily_approximant (hH : ZeroFreeHalfPlane.NeZeroMeasurabl
     (hW (x := x) (carrierInProof_13 := x ^ b₀) (Θ := x ^ b) (h₀ := Nat.clog 2 (sc.n ^ P)) (N := ⌈(x ^ b) ^ 1000⌉₊)
       (G := ⌈C₂ * Real.log sc.n⌉₊) (eq := eq) (eq₁ := eq₁) (e'' := eq₁ - 3 * (1200 * sc.n) - 6 * sc.n)
       (MatrixMulApplyCondition := C' * (sc.n : ℝ) ^ 2 * Real.log sc.n) (matrixE := C' * sc.n * Real.log sc.n)
-      hx1 hArtinLSeriesIdentity_8 ⟨by linarith, by norm_num, by norm_num, hValueNonneg_21, by linarith, hLeTransIdentity_3, hk0Impl⟩ hk0Impl (hX.trans heightLeFinrank.2.2) ci
+      hx1 argumentInProof_271 ⟨by linarith, by norm_num, by norm_num, hValueNonneg_21, by linarith, hLeTransIdentity_3, hk0Impl⟩ hk0Impl (hX.trans heightLeFinrank.2.2) ci
       (by linarith) (by linarith) (by positivity) hnm.2.1 ?d0 ?natDegreeLeIffCoeffEqZeroCoeffEq ?e0 (le_of_eq (by ring))
       (Real.rpow_nonneg (by linarith) _) (Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num))
       (Real.sqrt_nonneg _) ?v0 ?submoduleZMod_6 hnm.2.2.2 (Real.rpow_nonneg hx0.le _)

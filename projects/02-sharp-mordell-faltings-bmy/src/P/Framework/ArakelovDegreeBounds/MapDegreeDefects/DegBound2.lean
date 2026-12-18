@@ -90,12 +90,12 @@ theorem integralIdentityLeEvalDistinct (hS : A.IsStepGenerated S) {t : Matrix κ
     · change ((q : ℤ) * (1 : Matrix ι ι ℤ) k i).natAbs ≤ q
       rw [one_apply]
       split_ifs <;> simp
-  have hComapSubmoduleIdentity_4 : restrictedKernel t S ≤ comap (intMatrixCast ℚ g - intMatrixCast ℚ ((q : ℤ) • inclRightMatrix κ ι)) ⊥ := fun x hx => by
+  have argumentInProof_283 : restrictedKernel t S ≤ comap (intMatrixCast ℚ g - intMatrixCast ℚ ((q : ℤ) • inclRightMatrix κ ι)) ⊥ := fun x hx => by
     rw [submoduleSystemIffArithmeticAction, subIff_3, arithmeticActionIdentity_8, sub_eq_zero, matrixEqFromRows, arithmeticActionEqElim, subIff_3.1 (submoduleSystemIffArithmeticAction.1 hx.2),
       matrixIdentity_148, matrixIdentity_148, actIdentity, actIdentity, oneIdentity_8, arithmeticActionEqEval, arithmeticActionCastRingHom]
     ext (k | i) <;> simp
   have hmul := integralIdentityEqDet d hS (projLeftMatrix κ ι) g
-  rw [proj, integralIdentityIdentity_7 d hComapSubmoduleIdentity_4, integralIdentityEqLog d (subSubmoduleSystem t hS) hq', Int.cast_natCast, Nat.abs_cast] at hmul
+  rw [proj, integralIdentityIdentity_7 d argumentInProof_283, integralIdentityEqLog d (subSubmoduleSystem t hS) hq', Int.cast_natCast, Nat.abs_cast] at hmul
   have himgImpl := integralIdentityLeLog_2 d hS hq' left norm
   have hCutEqMin := integralIdentityLeCard d (subInProof_16 (intMatrixCast ℚ g) hS)
   have hrows := cardBound_11 (g := g) fun _ => ⟨Finset.univ, Finset.card_univ.le, fun i _ => Finset.mem_univ i⟩

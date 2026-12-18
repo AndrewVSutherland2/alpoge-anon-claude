@@ -280,7 +280,7 @@ theorem existsNeZeroPrime (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ)
         (polynomialCondition_12 α)
     · linarith [hLogLePow_12 α]
   have padicNormInProof : IsUniformLocal B' := (indepIff.1 hU).1
-  have hArtinLSeriesIdentity_3 : conePairing (w.spanUniv_2 J fun α ω => zMod_2 (B' ω) (Z ω) α) (entropyFiltration w.A.toGaussianGeometry B') ≤
+  have argumentInProof_266 : conePairing (w.spanUniv_2 J fun α ω => zMod_2 (B' ω) (Z ω) α) (entropyFiltration w.A.toGaussianGeometry B') ≤
       Fintype.card σ * (sc.T ^ (c₁ + 1))⁻¹ := by
     have hx : ∀ α, ((J α).Y fun o => zMod_2 (B' o) (Z o) α).firstMoment = 0 ∧
         IsFixedByStabilizer (fun ω => (B' ω α, Z ω α)) ((J α).Y fun o => zMod_2 (B' o) (Z o) α) := fun α =>
@@ -314,7 +314,7 @@ theorem existsNeZeroPrime (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ)
   have hMatrixBound_20 : 1 * conePairing (w.spanUniv_2 J fun α ω => zMod_2 (B' ω) (Z ω) α) (entropyFiltration w.A.toGaussianGeometry B') ≤
       2 * ((sc.T ^ c₁)⁻¹ / 100) := by
     rw [one_mul]
-    refine hArtinLSeriesIdentity_3.trans ?_
+    refine argumentInProof_266.trans ?_
     have h0 : (0 : ℝ) ≤ (sc.T ^ (c₁ + 1))⁻¹ := by positivity
     calc (Fintype.card σ : ℝ) * (sc.T ^ (c₁ + 1))⁻¹ ≤ 2 * (sc.T ^ (c₁ + 1))⁻¹ := by gcongr
       _ ≤ 2 * ((sc.T ^ c₁)⁻¹ / 100) := by gcongr

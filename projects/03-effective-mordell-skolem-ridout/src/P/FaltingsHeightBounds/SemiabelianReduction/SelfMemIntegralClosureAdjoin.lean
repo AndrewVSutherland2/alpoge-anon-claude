@@ -291,37 +291,37 @@ theorem integralClosureAdjoinMemOf (P : Ideal (integralClosureAdjoin (existsArit
     (hO : ∀ x, x ∈ O ↔ ∃ a b : integralClosureAdjoin (existsArithmeticAbelianHeights k), b ∉ P ∧ x * b = a)
     (hN : ∀ x : integralClosureAdjoin (existsArithmeticAbelianHeights k), x.1 ∈ O.nonunits ↔ x ∈ P)
     (φ : ValuationSubringIdealCondition_2 k →+* ValuationSubringIdealCondition_2 k) (Q : ℕ)
-    (hAbcAndLogarithmicRadicalBound : ∀ x ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k), φ x ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k))
-    (hφ : ∀ x : integralClosureAdjoin (existsArithmeticAbelianHeights k), (⟨φ x, hAbcAndLogarithmicRadicalBound x x.2⟩ : integralClosureAdjoin (existsArithmeticAbelianHeights k)) - x ^ Q ∈ P) :
+    (argumentInProof_210 : ∀ x ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k), φ x ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k))
+    (hφ : ∀ x : integralClosureAdjoin (existsArithmeticAbelianHeights k), (⟨φ x, argumentInProof_210 x x.2⟩ : integralClosureAdjoin (existsArithmeticAbelianHeights k)) - x ^ Q ∈ P) :
     ArithmeticActionToGrpCondition O φ (· ^ Q) := by
   intro x hx
   obtain ⟨a, b, hb, hab⟩ := (hO x).1 hx
-  let isLocalizationAway_4 : integralClosureAdjoin (existsArithmeticAbelianHeights k) := ⟨φ a, hAbcAndLogarithmicRadicalBound a a.2⟩
-  let abcAndLogarithmicRadicalBound_7 : integralClosureAdjoin (existsArithmeticAbelianHeights k) := ⟨φ b, hAbcAndLogarithmicRadicalBound b b.2⟩
+  let isLocalizationAway_4 : integralClosureAdjoin (existsArithmeticAbelianHeights k) := ⟨φ a, argumentInProof_210 a a.2⟩
+  let argumentInProof_201 : integralClosureAdjoin (existsArithmeticAbelianHeights k) := ⟨φ b, argumentInProof_210 b b.2⟩
   have hBMemRoots : b ^ Q ∉ P := fun h => hb (hP.mem_of_pow_mem Q h)
-  have startInProof : abcAndLogarithmicRadicalBound_7 ∉ P := by
+  have startInProof : argumentInProof_201 ∉ P := by
     intro h
     apply hBMemRoots
-    have : b ^ Q = abcAndLogarithmicRadicalBound_7 - (abcAndLogarithmicRadicalBound_7 - b ^ Q) := by ring
+    have : b ^ Q = argumentInProof_201 - (argumentInProof_201 - b ^ Q) := by ring
     rw [this]
     exact P.sub_mem h (hφ b)
   have sumSubtypeAddSumSubtype_2 : φ x * φ b = φ a := by rw [← map_mul, hab]
-  have hRatFunc_5 : φ x ∈ O := (hO _).2 ⟨isLocalizationAway_4, abcAndLogarithmicRadicalBound_7, startInProof, sumSubtypeAddSumSubtype_2⟩
+  have hRatFunc_5 : φ x ∈ O := (hO _).2 ⟨isLocalizationAway_4, argumentInProof_201, startInProof, sumSubtypeAddSumSubtype_2⟩
   refine ⟨hRatFunc_5, O.pow_mem hx Q, ?_⟩
-  let B : integralClosureAdjoin (existsArithmeticAbelianHeights k) := abcAndLogarithmicRadicalBound_7 * b ^ Q
+  let B : integralClosureAdjoin (existsArithmeticAbelianHeights k) := argumentInProof_201 * b ^ Q
   have hB : B ∉ P := by
     intro h
     rcases hP.mem_or_mem h with h | h
     · exact startInProof h
     · exact hBMemRoots h
-  let n : integralClosureAdjoin (existsArithmeticAbelianHeights k) := isLocalizationAway_4 * b ^ Q - a ^ Q * abcAndLogarithmicRadicalBound_7
+  let n : integralClosureAdjoin (existsArithmeticAbelianHeights k) := isLocalizationAway_4 * b ^ Q - a ^ Q * argumentInProof_201
   have hn : n ∈ P := by
-    have : n = (isLocalizationAway_4 - a ^ Q) * b ^ Q - a ^ Q * (abcAndLogarithmicRadicalBound_7 - b ^ Q) := by ring
+    have : n = (isLocalizationAway_4 - a ^ Q) * b ^ Q - a ^ Q * (argumentInProof_201 - b ^ Q) := by ring
     rw [this]
     exact P.sub_mem (P.mul_mem_right _ (hφ a)) (P.mul_mem_left _ (hφ b))
   have hab' : x ^ Q * (b : ValuationSubringIdealCondition_2 k) ^ Q = (a : ValuationSubringIdealCondition_2 k) ^ Q := by rw [← mul_pow, hab]
   have hprodImpl : (φ x - x ^ Q) * (B : ValuationSubringIdealCondition_2 k) = (n : ValuationSubringIdealCondition_2 k) := by
-    simp only [B, n, isLocalizationAway_4, abcAndLogarithmicRadicalBound_7, Subalgebra.coe_mul, Subalgebra.coe_sub, Subalgebra.coe_pow]
+    simp only [B, n, isLocalizationAway_4, argumentInProof_201, Subalgebra.coe_mul, Subalgebra.coe_sub, Subalgebra.coe_pow]
     linear_combination ((b : ValuationSubringIdealCondition_2 k) ^ Q) * sumSubtypeAddSumSubtype_2 - (φ b) * hab'
   have hBSubsetO : (B : ValuationSubringIdealCondition_2 k) ∈ O :=
     (hO _).2 ⟨B, 1, fun h => hP.ne_top ((Ideal.eq_top_iff_one _).2 h),
@@ -440,7 +440,7 @@ theorem hconjIntermediateField : ArithmeticAbelianHeightsCondition_114 := by
   have insertInProof_7 : insert (existsArithmeticAbelianHeights k) s ⊆ E := IntermediateField.subset_adjoin _ _
   have hfr := fun i => @exists_aut_eq_frobenius_mod_ideal k _ _ hconj s E _ insertInProof_7 (P i) (hPmax i) (f i)
     (rEqZero i) A (hfA i) (hfP i)
-  choose φ ratFunc_97 hAbcAndLogarithmicRadicalBound hφ using hfr
+  choose φ ratFunc_97 argumentInProof_210 hφ using hfr
   have oneLeExpExp : ∀ i, Polynomial.aeval (c i : ValuationSubringIdealCondition_2 k) (f i) = 0 := by
     intro i
     let mvPowerSeries_4 : integralClosureAdjoin (existsArithmeticAbelianHeights k) := ⟨existsArithmeticAbelianHeights k, self_mem_integralClosureAdjoin⟩
@@ -478,6 +478,6 @@ theorem hconjIntermediateField : ArithmeticAbelianHeightsCondition_114 := by
       by simp⟩
   · exact (hN i (⟨existsArithmeticAbelianHeights k, self_mem_integralClosureAdjoin⟩ - c i)).2 (hc i).2
   · exact integralClosureAdjoinMemOf (P i) (O i) (hO i) (hN i) (φ i : ValuationSubringIdealCondition_2 k →+* ValuationSubringIdealCondition_2 k) _
-      (hAbcAndLogarithmicRadicalBound i) (hφ i)
+      (argumentInProof_210 i) (hφ i)
 
 end Arithmetic.AbelianHeights.Semiabelian

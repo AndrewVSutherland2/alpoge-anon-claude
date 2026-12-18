@@ -132,7 +132,7 @@ theorem maxSynthPendingDepthInProof_14 : UnlikelyIntersections.HeightInequalitie
     · exact hφ
     · obtain ⟨ijImpl, _, rfl⟩ := Finset.mem_image.mp hz
       exact halg _ _
-  have hIsDedekindDomainIff : ∀ L : IntermediateField ℚ ℂ, (∀ z ∈ T, z ∈ L) →
+  have argumentInProof_289 : ∀ L : IntermediateField ℚ ℂ, (∀ z ∈ T, z ∈ L) →
       ∀ i, i ≤ G.natDegree → ∀ j, j ≤ δ → (G.coeff i).coeff j ∈ L := by
     intro L hL i hi j hj
     have hij : ((i, j) : ℕ × ℕ) ∈ Finset.range (G.natDegree + 1) ×ˢ Finset.range (δ + 1) :=
@@ -145,7 +145,7 @@ theorem maxSynthPendingDepthInProof_14 : UnlikelyIntersections.HeightInequalitie
     have hlift : f ∈ Polynomial.lifts (algebraMap subfieldInProof_4 ℂ) := by
       rw [Polynomial.lifts_iff_coeff_lifts]
       intro n
-      exact ⟨⟨f.coeff n, hQuotIdentity subfieldInProof_4 (hm0 φ (Finset.mem_insert_self _ _)) (hIsDedekindDomainIff subfieldInProof_4 hm0) n⟩, rfl⟩
+      exact ⟨⟨f.coeff n, hQuotIdentity subfieldInProof_4 (hm0 φ (Finset.mem_insert_self _ _)) (argumentInProof_289 subfieldInProof_4 hm0) n⟩, rfl⟩
     obtain ⟨g, hg⟩ := (Polynomial.mem_lifts f).mp hlift
     have hg0 : g ≠ 0 := by
       rintro rfl
@@ -161,7 +161,7 @@ theorem maxSynthPendingDepthInProof_14 : UnlikelyIntersections.HeightInequalitie
     · exact hIsAlgebraicEqBy_27 z hz)
   have : NumberField F := {}
   have hMulLeT : ∀ z ∈ T, z ∈ F := fun z hz => hm z (Finset.mem_insert_of_mem hz)
-  have argumentInProof_140 := hIsDedekindDomainIff F hMulLeT
+  have argumentInProof_140 := argumentInProof_289 F hMulLeT
   set d := f.natDegree with hdd
   have hA1 : ∀ i : Fin (d + 1), (i : ℕ) ≤ G.natDegree := fun i => by
     have := i.isLt

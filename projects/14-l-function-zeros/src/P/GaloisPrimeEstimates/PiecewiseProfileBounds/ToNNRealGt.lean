@@ -209,7 +209,7 @@ theorem PairMemDomUpperData.toNNRealGt (w : PairMemDomUpperData L) {ω : TotalDe
     intro P; simp only [hCEqAdd]; split_ifs
     · exact dist_nonneg
     · exact hK0
-  obtain ⟨hValueNonneg_98, hSmoothHypersurfacesEqIdx, finsuppSingle_53, nonnegativeInProof_9⟩ := ZeroFreeHalfPlane.RealToNNRealCoeNnrealRealTheory.powLeLam_4 (k := (resInProof_30.k : ℝ)) hSBound_3 hSLeSubmoduleCompletion ho ht₀ hLamBound_8 hk0Impl.le
+  obtain ⟨hValueNonneg_98, hSmoothHypersurfacesEqIdx, finsuppSingle_53, argumentInProof_388⟩ := ZeroFreeHalfPlane.RealToNNRealCoeNnrealRealTheory.powLeLam_4 (k := (resInProof_30.k : ℝ)) hSBound_3 hSLeSubmoduleCompletion ho ht₀ hLamBound_8 hk0Impl.le
     hKMembership_2 hLe_95 hPowIdentity_172
   have hENNRealGt : ArithmeticProofFramework.totalRank (w.W.M.Sub Unit) = 1 := by rw [FiniteMassSubmoduleSystem.matrixEqRange]; exact w.W.mass
   have hPolynomialIdentityIdentity_4 : ∀ P ∈ ω.S, radius (w.polynomialIdentity P w₂) ≤ S ^ 3 + ρ₀ + 5 := fun P hP => by
@@ -338,7 +338,7 @@ theorem PairMemDomUpperData.toNNRealGt (w : PairMemDomUpperData L) {ω : TotalDe
   have hAddEqBy_21 : e' + 1 / S ≤ S + 1 := by
     have : 1 / S ≤ 1 := by rw [div_le_one hS0]; linarith
     linarith
-  have hfin := w.oneDivLeOneDivOfLeSqrtLog hreg ht' hw₂ nonnegativeInProof_9 IsAlgebraicSubringCondition_2 hMap_7 (fun P => add_nonneg (rEqZero P) (hc0 P)) hAddEqBy_21 hgeImpl aevalInProof_80
+  have hfin := w.oneDivLeOneDivOfLeSqrtLog hreg ht' hw₂ argumentInProof_388 IsAlgebraicSubringCondition_2 hMap_7 (fun P => add_nonneg (rEqZero P) (hc0 P)) hAddEqBy_21 hgeImpl aevalInProof_80
   convert hfin using 1
   ring
 

@@ -59,7 +59,7 @@ theorem logHeightLeFinrank_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditio
   have squarefreeInProof_10 := hE.mono (le_trans (le_max_right c₁ isUnitComap) (le_max_left _ _))
   have rEPred_3 := hE.mono (le_trans (le_max_left cm cs) (le_max_right _ _))
   have submoduleSpanInProof_53 := hE.mono (le_trans (le_max_right cm cs) (le_max_right _ _))
-  have hArtinLSeriesIdentity_24 := (ArtinLSeries.IsGaloisProdCongrTheory.liftInProof_4 E detEqFromCols m q q' X Xb infinitePlaceInProof hF).1
+  have argumentInProof_263 := (ArtinLSeries.IsGaloisProdCongrTheory.liftInProof_4 E detEqFromCols m q q' X Xb infinitePlaceInProof hF).1
   obtain ⟨hm1, realInProof_34, -, hAddBound_27, -, hPowerSeries_11, -, -, hHnormal, -, -, hTopEqLeTrans_2⟩ := id hF
   have hZ1 : (1 : ℝ) ≤ E.Z := le_trans (by norm_num) E.hZBound
   have hZ0 : (0 : ℝ) < E.Z := lt_of_lt_of_le one_pos hZ1
@@ -113,7 +113,7 @@ theorem logHeightLeFinrank_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditio
     rw [← hΓ]
     exact hm E rEPred_3 m r (fun b => E.idealInclusion (LocalResolutionData.univFilter_19 detEqFromCols f b)) Θ (fun _ => q') Xb
       (fun o k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o) s' hAddBound_27 hr hExpIdentityIdentity_5 hgInProof_2 hIdealInclusionIdentity_5 hLeTransIdentity_88 hInsertNotMem (fun _ => hS')
-      (fun _ => hTopEqLeTrans_2) hArtinLSeriesIdentity_24
+      (fun _ => hTopEqLeTrans_2) argumentInProof_263
   have hzkImpl : (0 : ℝ) ≤ (E.Z ^ k)⁻¹ := inv_nonneg.2 (pow_nonneg hZ0.le _)
   have hZne : E.Z ≠ 0 := hZ0.ne'
   have e1 : E.Z ^ (infinitePlaceInProof + 2) * E.Z * (E.Z ^ (k + infinitePlaceInProof + 5))⁻¹ = (E.Z ^ (k + 2))⁻¹ := by

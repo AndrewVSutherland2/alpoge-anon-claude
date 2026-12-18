@@ -214,7 +214,7 @@ theorem inlSubgroup (fractionRingAlgebraMap : SiegelModularVarieties.SubmoduleIs
   obtain ⟨t, ⟨⟨x, -, hx, -, matrixAddBoundGt⟩, pd⟩, v, a', avImpl, natDegreeBound, ta, kroneckerMapEqTrace⟩ := valuationSubringInProof_3
     (((mvPolynomialInProof.tendsto D.y₀).eventually (valueEqZero_401 (V := ⊤) y0Impl (fun _ _ _ _ => trivial) trivial univ_mem)).and (matrixPosDef_4 D.mem))
     (valuationIdentity_10 sp (fun b b' m m' => (h b m).2 b' m') e1)
-  obtain ⟨v', lieLeNorm, normedFieldEqNorm, hPowEqArtinLSeries⟩ := unfoldInl (natDegreeBound.trans_le (min_le_right _ _))
+  obtain ⟨v', lieLeNorm, normedFieldEqNorm, argumentInProof_300⟩ := unfoldInl (natDegreeBound.trans_le (min_le_right _ _))
   obtain ⟨s', is⟩ := as.1.exists_right_inv
   have singleInProof_2 := mul_eq_one_comm.1 lieLeNorm
   have comapIffValuation : ∀ X : FlipCondition D.n ℚ_[l], v' * (v * X) = X := fun X => by rw [← mul_assoc, singleInProof_2, one_mul]
@@ -230,7 +230,7 @@ theorem inlSubgroup (fractionRingAlgebraMap : SiegelModularVarieties.SubmoduleIs
         eq_comm] at this⟩) e1
   have d' : ‖v' * w * v - 1‖ < min ε 1 := by
     rw [show v' * w * v - 1 = v' * (w - 1) * v by rw [mul_sub, sub_mul, mul_one, singleInProof_2]]
-    exact ((finrankEqProd normedFieldEqNorm _).trans (nlImpl hPowEqArtinLSeries _)).trans_lt mulIdentity_9
+    exact ((finrankEqProd normedFieldEqNorm _).trans (nlImpl argumentInProof_300 _)).trans_lt mulIdentity_9
   obtain ⟨u, valuationEqOne_8, -⟩ := unfoldInl (d'.trans_le (min_le_right _ _))
   have pj : ∀ j : ℕ, (v * s * v') ^ j = v * s ^ j * v' := fun j => by
     induction j with

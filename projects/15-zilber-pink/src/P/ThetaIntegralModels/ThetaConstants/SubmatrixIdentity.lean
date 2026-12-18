@@ -86,15 +86,15 @@ theorem mulBoundInProof_224 {g : ℕ} {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.P
     set V := updateCol U j (fun k => U k j + s • U k i) with hVdef
     have hV : IsUnit V.det := by
       rw [hVdef, det_updateCol_add_smul_self U hij.symm s]; exact hU
-    have hScalarColumnImageIdentity : ∀ k, k ≠ j → realColumn V k = realColumn U k := by
+    have argumentInProof_346 : ∀ k, k ≠ j → realColumn V k = realColumn U k := by
       intro k hk; ext m; simp [hVdef, realColumn, updateCol_apply, hk]
-    have hScalarColumnImageIdentity_2 : realColumn V j = realColumn U j + (s : ℝ) • realColumn U i := by
+    have argumentInProof_347 : realColumn V j = realColumn U j + (s : ℝ) • realColumn U i := by
       ext m; simp [hVdef, realColumn, updateCol_apply]
     have hdiag : ∀ k, k ≠ j → congr V Y k k = congr U Y k k := by
-      intro k hk; rw [realColumnIdentity_7, realColumnIdentity_7, hScalarColumnImageIdentity k hk]
+      intro k hk; rw [realColumnIdentity_7, realColumnIdentity_7, argumentInProof_346 k hk]
     have hjj : congr V Y j j =
         congr U Y j j + 2 * (s : ℝ) * congr U Y i j + (s : ℝ) ^ 2 * congr U Y i i := by
-      rw [realColumnIdentity_7, realColumnIdentity_7, realColumnIdentity_7, realColumnIdentity_7, hScalarColumnImageIdentity_2]
+      rw [realColumnIdentity_7, realColumnIdentity_7, realColumnIdentity_7, realColumnIdentity_7, argumentInProof_347]
       simp only [mulVec_add, mulVec_smul, add_dotProduct, dotProduct_add, smul_dotProduct,
         dotProduct_smul, smul_eq_mul]
       rw [conjTransposeEqTransposeOfTrivialEq hY.1 (realColumn U j) (realColumn U i)]

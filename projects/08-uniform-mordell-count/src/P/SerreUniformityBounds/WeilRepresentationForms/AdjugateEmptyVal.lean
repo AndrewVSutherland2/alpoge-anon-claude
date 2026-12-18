@@ -30,9 +30,9 @@ theorem adjugateIdentity_13 {J A : Matrix (Fin 2) (Fin 2) (ZMod p)} {s : ZMod p}
         rw [hJA, Matrix.mul_smul, Matrix.smul_mul, ← Matrix.mul_assoc, h1, Matrix.one_mul]
 
 theorem adjugateIdentity_12 {J A B : Matrix (Fin 2) (Fin 2) (ZMod p)} {s s' : ZMod p}
-    (hs : s * s = 1) (hA : A.det = 1) (dependsOnInProof_17 : A * J = s • (J * A)) (hBLeSubmoduleSystem : B * J = s' • (J * B)) :
+    (hs : s * s = 1) (hA : A.det = 1) (dependsOnInProof_17 : A * J = s • (J * A)) (argumentInProof_276 : B * J = s' • (J * B)) :
     A.adjugate * B * J = (s * s') • (J * (A.adjugate * B)) := by
-  rw [Matrix.mul_assoc, hBLeSubmoduleSystem, Matrix.mul_smul, ← Matrix.mul_assoc, adjugateIdentity_13 hs hA dependsOnInProof_17,
+  rw [Matrix.mul_assoc, argumentInProof_276, Matrix.mul_smul, ← Matrix.mul_assoc, adjugateIdentity_13 hs hA dependsOnInProof_17,
     Matrix.smul_mul, smul_smul, Matrix.mul_assoc, mul_comm s' s]
 
 theorem valueEqZero_1235 (hp : p ≠ 2) {J H : Matrix (Fin 2) (Fin 2) (ZMod p)} {σ : ZMod p}

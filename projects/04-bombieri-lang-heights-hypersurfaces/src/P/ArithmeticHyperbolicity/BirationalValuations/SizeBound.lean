@@ -248,7 +248,7 @@ theorem valuationStrictBound_12 (hR : CharZeroIsAlgClosedCondition_16) {k K L : 
     exact (valuationSubringInProof_118.valuation_le_one_iff _).mpr (mul_mem (hQ _) (sub_mem h2 (hQ _)))
   set S : Finset L := ExpCondition_3.biUnion fun z => insert (∑ i, ℓ i (coeffIdentity_2 k (ι z)) * (l (affineInProof i) : L))
     (Finset.univ.image fun i => ℓ i (coeffIdentity_2 k (ι z))) with hS
-  obtain ⟨φ, hφ1, hAbcAndLogarithmicRadicalBound⟩ := exists_isStrictPullback_of_pullback_cover O valuationSubringInProof_118 hOL S
+  obtain ⟨φ, hφ1, argumentInProof_210⟩ := exists_isStrictPullback_of_pullback_cover O valuationSubringInProof_118 hOL S
   have hTensorProductLift : ∀ x : K, φ (ι x) = x := fun x => by
     rw [hι, Algebra.algebraMap_eq_smul_one, map_smul, hφ1, smul_eq_mul, mul_one]
   set Dt : Fin p → Derivation k K K := fun i => sizeBound φ ((ℓ i).compDer (KaehlerDifferential.D k L)) with hDt
@@ -294,7 +294,7 @@ theorem valuationStrictBound_12 (hR : CharZeroIsAlgClosedCondition_16) {k K L : 
     · simp [hA, h0]
     · have hzT : z i ∈ ExpCondition_3 := Finset.mem_filter.mpr ⟨hz i, h0⟩
       simp only [hA, of_apply, hCoeffIdentityIdentity_4 _ hzT]
-      refine (hAbcAndLogarithmicRadicalBound _ ?_).1 (hCoeffIdentityEqBy _ hzT a)
+      refine (argumentInProof_210 _ ?_).1 (hCoeffIdentityEqBy _ hzT a)
       simp only [hS, Finset.mem_biUnion, Finset.mem_insert, Finset.mem_image, Finset.mem_univ, true_and]
       exact ⟨z i, hzT, Or.inr ⟨a, rfl⟩⟩
   have hpos : 0 < O.valuation (matrixDependent D u) := zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hValuationEqOne)
@@ -324,7 +324,7 @@ theorem valuationStrictBound_12 (hR : CharZeroIsAlgClosedCondition_16) {k K L : 
     rw [mul_comm _ ((l (affineInProof i) : ℚ) : L), show ((l (affineInProof i) : ℚ) : L) = ι ((l (affineInProof i) : ℚ) : K) by simp [hι], hι,
       ← Algebra.smul_def, map_smul, smul_eq_mul]
   rw [hsum]
-  refine (hAbcAndLogarithmicRadicalBound _ ?_).2 ?_
+  refine (argumentInProof_210 _ ?_).2 ?_
   · simp only [hS, Finset.mem_biUnion, Finset.mem_insert, Finset.mem_image, Finset.mem_univ, true_and]
     exact ⟨z j, hzT, Or.inl rfl⟩
   · have := hExpCondition integerInProof_23 (z j) hzT

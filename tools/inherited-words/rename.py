@@ -633,7 +633,7 @@ class FileRenamer:
                     # `h.f` where Lean recorded the field f: the head h is a local name; renamed with its other uses
                     if tc[0] in N.local and tc[0] != '_root_' and not is_cov(ln, *spans[0]):
                         if bound is None: bound = binder_names(text)
-                        seen_b = tc[0] in bound[0][ln] or tc[0] in bound[1]
+                        seen_b = tc[0] in bound[0][ln] or tc[0] in bound[1] or (tc[0] in getattr(N, 'local_only', ()) and not getattr(self, 'no_ilean', False))
                         if seen_b:
                             put(ln, spans[0][0], spans[0][1], N.local[tc[0]], 'local'); covered[ln].append(spans[0])
                             log.append(('local', ln + 1, tk, N.local[tc[0]]))
@@ -673,7 +673,9 @@ class FileRenamer:
                     # not a constant: a local name (a binder or a use of it), renamed with every other local use.
                     # Without reference data (a file no proof imports) only where the declaration visibly binds it.
                     if bound is None: bound = binder_names(text)
-                    seen_b = body[0] in bound[0][ln] or body[0] in bound[1]
+                    # a word of local names only (N.local_only) is a local name wherever Lean recorded no constant for it, also
+                    # where its binder stands on another line of the same `intro` or `with`
+                    seen_b = body[0] in bound[0][ln] or body[0] in bound[1] or (body[0] in getattr(N, 'local_only', ()) and not getattr(self, 'no_ilean', False))
                     if seen_b: newb[0] = N.local[body[0]]; kind = 'local'
                     elif body[0] in getattr(N, 'notation', {}) and re.search(r'notation\s+"' + re.escape(body[0]) + '"', text):
                         newb[0] = N.notation[body[0]]; kind = 'notation'             # a local notation of this file, renamed by name

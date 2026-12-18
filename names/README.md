@@ -51,11 +51,12 @@ dictionary's word. `basis` says where a name comes from. From step 4: `Read from
 machine-made word naming a published result, and is not true of this one, which was named from its Lean code;
 113 of these were kept on 17 December and renamed on the second reading of 18 December), `Inherited word, kept`
 (931: the word was read against the declaration and is true of it; `name` is the dictionary's word),
-`Machine-made name, renamed` (1,350) and `Machine-made name, kept` (951: the names read on 18 December, each a
+`Machine-made name, renamed` (1,351) and `Machine-made name, kept` (953: the names read on 18 December, each a
 machine-made name that mentions a published result or one of the 480 identified words; it is kept only where the
-declaration is about what the name mentions), `Follows a renamed declaration` (608: a machine-made word built on a
-word that was replaced, changed to match; these were not read individually and have no confidence) and
-`Project 12: as in the other projects` (16: see `scoped.tsv` above). Four declarations in files that no proof file
+declaration is about what the name mentions), `Follows a renamed declaration` (605: a machine-made word built on a
+word that was replaced, changed to match; these were not read individually and have no confidence; three more
+such names still mentioned a reviewed word after the change, were read, and are among the 1,351 and the 953) and
+`Project 12: as in the other projects` (16: see `scoped.tsv` above). Four declarations and one namespace in files that no proof file
 imports were renamed too; they are in no index, so they have no row here, and
 [`tools/inherited-words/unbuilt-renames.tsv`](../tools/inherited-words/unbuilt-renames.tsv) lists them.
 `differs_between_projects` is empty when the declaration reads the same in every project that has it; otherwise it

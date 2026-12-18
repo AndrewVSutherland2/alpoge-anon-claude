@@ -72,7 +72,7 @@ private theorem primeFactorsPos {r : ℕ} (hr : 0 < r) :
 private theorem existsNhdsWithinIoi_2 {K M : Type} [Field K] [NumberField K] [Field M] [NumberField M]
     [Algebra K M] [IsGalois K M] (hab : ∀ a b : Gal(M/K), a * b = b * a) (D : Subgroup Gal(M/K))
     {m : Ideal (𝓞 K)} (hm : m ≠ ⊥)
-    (isDedekindDomainHeightOneSpectrum_8 : ∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), IsCoprime v.asIdeal m →
+    (argumentInProof_385 : ∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), IsCoprime v.asIdeal m →
       ¬ IdealIsMaximalCondition K M v.asIdeal) :
     ∃ C : ℝ, ∀ᶠ s : ℝ in nhdsWithin 1 (Set.Ioi 1),
       |(Nat.card Gal(M/K) : ℝ) * {v : IsDedekindDomain.HeightOneSpectrum (𝓞 K) |
@@ -86,9 +86,9 @@ private theorem existsNhdsWithinIoi_2 {K M : Type} [Field K] [NumberField K] [Fi
     ext v
     constructor
     · rintro ⟨h1, h2⟩
-      exact ⟨h1, (valuationBoundIffIdeal hab D v.isMaximal (isDedekindDomainHeightOneSpectrum_8 v h1)).mp h2⟩
+      exact ⟨h1, (valuationBoundIffIdeal hab D v.isMaximal (argumentInProof_385 v h1)).mp h2⟩
     · rintro ⟨h1, h2⟩
-      exact ⟨h1, (valuationBoundIffIdeal hab D v.isMaximal (isDedekindDomainHeightOneSpectrum_8 v h1)).mpr h2⟩
+      exact ⟨h1, (valuationBoundIffIdeal hab D v.isMaximal (argumentInProof_385 v h1)).mpr h2⟩
   have hdegImpl : (Module.finrank K (IntermediateField.fixedField D) : ℝ) * (Nat.card D : ℝ) =
       (Nat.card Gal(M/K) : ℝ) := by
     rw [← IntermediateField.finrank_fixedField_eq_card D, IsGalois.card_aut_eq_finrank K M,
@@ -123,7 +123,7 @@ theorem isMaximalEqPow {K M : Type} [Field K] [NumberField K] [Field M] [NumberF
     rw [← Ideal.zero_eq_bot, Finset.prod_eq_zero_iff]
     rintro ⟨p, hp, h0⟩
     exact hAevalDistinct_5 p hp h0
-  have isDedekindDomainHeightOneSpectrum_8 : ∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), IsCoprime v.asIdeal m →
+  have argumentInProof_385 : ∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), IsCoprime v.asIdeal m →
       ¬ IdealIsMaximalCondition K M v.asIdeal := by
     intro v hvImpl hrv
     have aevalPderiv_4 : v.asIdeal ∈ R := (hR _).2 ⟨v.isMaximal, hrv⟩
@@ -140,7 +140,7 @@ theorem isMaximalEqPow {K M : Type} [Field K] [NumberField K] [Field M] [NumberF
     push Not at h
     obtain ⟨k, hk⟩ := mem_powers_iff_mem_zpowers.mpr hC
     apply hNeInProof
-    refine ⟨v.asIdeal, v.isMaximal, hvImpl.of_mul_right_left, isDedekindDomainHeightOneSpectrum_8 v hvImpl, k, ?_, hk.symm⟩
+    refine ⟨v.asIdeal, v.isMaximal, hvImpl.of_mul_right_left, argumentInProof_385 v hvImpl, k, ?_, hk.symm⟩
     refine Nat.coprime_of_dvd fun ℓ hℓ hPowNePowNeZero hMulBound_27 =>
       h ℓ (Nat.mem_primeFactors.mpr ⟨hℓ, hMulBound_27, hr.ne'⟩) ?_
     rw [← hk]
@@ -148,7 +148,7 @@ theorem isMaximalEqPow {K M : Type} [Field K] [NumberField K] [Field M] [NumberF
   have hsub : ∀ U ∈ (orderOf g).primeFactors.powerset, U ⊆ (orderOf g).primeFactors :=
     fun U hU => Finset.mem_powerset.mp hU
   choose C hC using fun U : Finset ℕ =>
-    existsNhdsWithinIoi_2 hab (Subgroup.zpowers (g ^ ∏ ℓ ∈ U, ℓ)) hm isDedekindDomainHeightOneSpectrum_8
+    existsNhdsWithinIoi_2 hab (Subgroup.zpowers (g ^ ∏ ℓ ∈ U, ℓ)) hm argumentInProof_385
   have hzeroImpl : ∀ s : ℝ, 1 < s → ∑ U ∈ (orderOf g).primeFactors.powerset, (-1 : ℝ) ^ U.card *
       {v : IsDedekindDomain.HeightOneSpectrum (𝓞 K) | IsCoprime v.asIdeal m ∧
         valuationBound_3 K M v.asIdeal ∈ Subgroup.zpowers (g ^ ∏ ℓ ∈ U, ℓ)}.primeIdealZetaSum s = 0 := by

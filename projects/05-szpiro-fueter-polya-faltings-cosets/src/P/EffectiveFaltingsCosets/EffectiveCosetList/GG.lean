@@ -355,7 +355,7 @@ theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition
   have hExpIdentity_16 : G (G (G^[4] m)) ≤ G^[6] m := by
     rw [← Function.iterate_succ_apply' G 4 m, ← Function.iterate_succ_apply' G 5 m]
   have root := hT.2.2.2.2.2.2.1
-  have hAbcStatementBound : ∀ i, AbcStatement.ht (arithmeticSearchHeights (Sum.inr (Sum.inl i))) ≤
+  have argumentInProof_213 : ∀ i, AbcStatement.ht (arithmeticSearchHeights (Sum.inr (Sum.inl i))) ≤
       G (G (G (G^[4] m))) * (1 + ∑ q, AbcStatement.ht (arithmeticSearchHeights (mvPolynomialInProof_12 q))) := by
     intro i
     refine root _ F _ (fun q => arithmeticSearchHeights (mvPolynomialInProof_12 q)) _ (carrierInProof_21 i) (hDens i) ?_ ?_
@@ -428,7 +428,7 @@ theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition
   have h10Impl : ∀ i, i ≤ 10 → G^[i] m ≤ G^[10] m := fun i hi => hiterImpl i 10 m m hi le_rfl
   haveI := hF'
   let inlInr_6 : Fin Γ.a → F := fun i => arithmeticSearchHeights (Sum.inr (Sum.inl i))
-  have hAbcStatementEqBy_5 : ∀ l, AbcStatement.ht (yQ l) ≤ G (G (G m)) * (1 + ∑ i, AbcStatement.ht (inlInr_6 i)) := by
+  have argumentInProof_218 : ∀ l, AbcStatement.ht (yQ l) ≤ G (G (G m)) * (1 + ∑ i, AbcStatement.ht (inlInr_6 i)) := by
     intro l
     have h := root (G (G m)) F' (Fin Γ.a) (fun i => algebraMap F F' (inlInr_6 i)) (yQ l) (leadingCoeffInProof_4 l) (leadingCoeffInProof_2 l) ?_ ?_
     · simpa only [algebraMapIdentity_10] using h
@@ -508,12 +508,12 @@ theorem gBound_10 {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition
   have hU : ∑ i, AbcStatement.ht (inlInr_6 i) ≤ (Γ.a : ℝ) * (G^[10] m : ℝ) * (1 + ∑ q, AbcStatement.ht (arithmeticSearchHeights (mvPolynomialInProof_12 q))) := by
     have h7 : (G (G (G (G^[4] m))) : ℝ) ≤ G^[10] m := by exact_mod_cast (h10Impl 7 (by norm_num))
     calc ∑ i, AbcStatement.ht (inlInr_6 i) ≤ ∑ _i : Fin Γ.a, (G^[10] m : ℝ) * (1 + ∑ q, AbcStatement.ht (arithmeticSearchHeights (mvPolynomialInProof_12 q))) :=
-          Finset.sum_le_sum fun i _ => (hAbcStatementBound i).trans (mul_le_mul_of_nonneg_right h7 (by linarith))
+          Finset.sum_le_sum fun i _ => (argumentInProof_213 i).trans (mul_le_mul_of_nonneg_right h7 (by linarith))
       _ = _ := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
   have hV : ∑ l, AbcStatement.ht (yQ l) ≤ ((S.r + 1 : ℕ) : ℝ) * (G^[10] m : ℝ) * (1 + ∑ i, AbcStatement.ht (inlInr_6 i)) := by
     have h3 : (G (G (G m)) : ℝ) ≤ G^[10] m := by exact_mod_cast (h10Impl 3 (by norm_num))
     calc ∑ l, AbcStatement.ht (yQ l) ≤ ∑ _l : Fin (S.r + 1), (G^[10] m : ℝ) * (1 + ∑ i, AbcStatement.ht (inlInr_6 i)) :=
-          Finset.sum_le_sum fun l _ => (hAbcStatementEqBy_5 l).trans (mul_le_mul_of_nonneg_right h3 (by linarith))
+          Finset.sum_le_sum fun l _ => (argumentInProof_218 l).trans (mul_le_mul_of_nonneg_right h3 (by linarith))
       _ = _ := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
   have hL : logHeight yQ ≤ (finrank F F' : ℝ) * d * ∑ l, AbcStatement.ht (yQ l) := by
     calc logHeight yQ ≤ (finrank ℚ F' : ℝ) * ∑ l, AbcStatement.ht (yQ l) := heightLeFinrank_8 yQ

@@ -80,7 +80,7 @@ theorem lamDim {C₃ : ℕ → ℕ → ℕ → ℕ} (h₃ : NumberFieldFinrankCo
     simpa [single_dotProduct] using this
   have hDimIdentity_11 : ∀ (g : Fin k → Fin R) l, dimInProof_6 L g l ∈ S := fun g l =>
     detMemS_2 S _ fun a b => (isIntegralInProof_185 _).mpr (hIntervalIntegrableEqBy _ _)
-  have hAbcAndLogarithmicRadicalBound : ∀ j l, φ j l ∈ S := by
+  have argumentInProof_210 : ∀ j l, φ j l ∈ S := by
     intro j l
     rcases j with g | u
     · exact hDimIdentity_11 g.1 l
@@ -110,7 +110,7 @@ theorem lamDim {C₃ : ℕ → ℕ → ℕ → ℕ} (h₃ : NumberFieldFinrankCo
   have isAlgebraicInProof_148 : ∀ g : Fin k → Fin R, dimInProof_6 L g ⬝ᵥ ω = 0 → dimInProof_6 L g ⬝ᵥ y = 0 :=
     fun g hg => hHball_24 (Sum.inl ⟨g, hg⟩)
   have hyc : y c₀ = 0 := by simpa [φ, single_dotProduct] using hHball_24 (Sum.inr ())
-  have hIsIntegralIdentity_2 : ∀ l, IsIntegral ℤ (y l) := fun l => (isIntegralInProof_185 _).mp (hyS S hAbcAndLogarithmicRadicalBound l)
+  have hIsIntegralIdentity_2 : ∀ l, IsIntegral ℤ (y l) := fun l => (isIntegralInProof_185 _).mp (hyS S argumentInProof_210 l)
   set Bd : ℝ := ((n.choose k - 1).factorial : ℝ) *
     ((k.factorial : ℝ) * Real.exp h₁ ^ k) ^ (n.choose k - 1) with hBd
   have hByIdentity_92 : 0 ≤ Bd := by positivity
@@ -155,7 +155,7 @@ theorem lamDim {C₃ : ℕ → ℕ → ℕ → ℕ} (h₃ : NumberFieldFinrankCo
   have hIsIntegralIdentity_20 : IsIntegral ℤ (δ I) := by
     rw [← isIntegralInProof_185, hAddIdentity_8]
     simp only [Matrix.mulVec, dotProduct]
-    exact S.sum_mem fun J _ => S.mul_mem (detMemS_2 S _ fun a b => hadj _ _) (hyS S hAbcAndLogarithmicRadicalBound J)
+    exact S.sum_mem fun J _ => S.mul_mem (detMemS_2 S _ fun a b => hadj _ _) (hyS S argumentInProof_210 J)
   have hIsIntegralIdentity_25 : ∀ l, IsIntegral ℤ (ω l) := fun l =>
     (isIntegralInProof_185 _).mp (detMemS_2 S _ fun a b => (isIntegralInProof_185 _).mpr (isIntegralInProof_186 _ _))
   have hOnePointDistinct : ∀ w : InfinitePlace K, (Matrix.of fun i j => L (infinitePlaceInProof_42 w i) j).det ≠ 0 := fun w =>

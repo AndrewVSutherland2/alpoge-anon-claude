@@ -219,14 +219,14 @@ theorem powLeLog_29 (hS : NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, 
       intro h0
       rw [h0] at hlt
       exact lt_irrefl _ hlt
-    have hArtinLSeriesDistinct : ((ν v : ℤ) : ℚ) - (MemIocLeFloorTheory.intAbove Hn u : ℚ) ≠ 0 := by
+    have argumentInProof_245 : ((ν v : ℤ) : ℚ) - (MemIocLeFloorTheory.intAbove Hn u : ℚ) ≠ 0 := by
       rw [sub_ne_zero]
       exact_mod_cast hNeInProof
     simp only [BinaryForms.Data.natDegreeNeEval, hCastSuccIdentity u]
     simp [zMod_9]
     first
       | exact hNeInProof
-      | (intro h0; apply hArtinLSeriesDistinct; linarith)
+      | (intro h0; apply argumentInProof_245; linarith)
       | (intro h0; apply hNeInProof; linarith)
       | (intro h0; apply hNeInProof; exact_mod_cast (by linarith : ((ν v : ℤ) : ℚ) = (MemIocLeFloorTheory.intAbove Hn u : ℚ)))
   · have hv1 := hH.nodes v

@@ -2216,13 +2216,13 @@ theorem comapEqMul_2 [IsAlgClosed Ω] {K L : Type} [Field K] [Field L] [Algebra 
   classical
   have hp0 := isLocalRingNeBot v
   obtain ⟨submoduleInProof_12, hMvPolynomialEqZero_2, -⟩ := valuationIdentity_186 v (S := S) w e h
-  have hIsDedekindDomainIff : ∀ Q, Q ∈ IsDedekindDomain.primesOverFinset (IsLocalRing.maximalIdeal (valuationSubringInProof_12 v)) S ↔
+  have argumentInProof_289 : ∀ Q, Q ∈ IsDedekindDomain.primesOverFinset (IsLocalRing.maximalIdeal (valuationSubringInProof_12 v)) S ↔
       Q.IsPrime ∧ Q.LiesOver (IsLocalRing.maximalIdeal (valuationSubringInProof_12 v)) := fun Q => by
     rw [IsDedekindDomain.mem_primesOverFinset_iff hp0]
     exact ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
   obtain ⟨y, hyP, hyQ⟩ := yNotMemQ (IsDedekindDomain.primesOverFinset (IsLocalRing.maximalIdeal (valuationSubringInProof_12 v)) S)
-    submoduleInProof_12 (fun Q hQ => ⟨((hIsDedekindDomainIff Q).1 hQ).1, by
-      have := ((hIsDedekindDomainIff Q).1 hQ).2
+    submoduleInProof_12 (fun Q hQ => ⟨((argumentInProof_289 Q).1 hQ).1, by
+      have := ((argumentInProof_289 Q).1 hQ).2
       exact Ideal.ne_bot_of_liesOver_of_ne_bot hp0 Q⟩)
   have hyv : submoduleInProof_12.valuation L (algebraMap S L y) = exp (-1) := by
     rw [IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap, hyP]
@@ -2242,7 +2242,7 @@ theorem comapEqMul_2 [IsAlgClosed Ω] {K L : Type} [Field K] [Field L] [Algebra 
       have h7 : P' = submoduleInProof_12 := IsDedekindDomain.HeightOneSpectrum.ext heq
       exact PlaceImpl.ext (by rw [hP', hMvPolynomialEqZero_2, h7])
     have hmem : P'.asIdeal ∈ IsDedekindDomain.primesOverFinset (IsLocalRing.maximalIdeal (valuationSubringInProof_12 v)) S :=
-      (hIsDedekindDomainIff _).2 ⟨P'.isPrime, hScIdentity_5⟩
+      (argumentInProof_289 _).2 ⟨P'.isPrime, hScIdentity_5⟩
     have h1 : P'.valuation L (algebraMap S L y) = 1 :=
       (P'.valuation_eq_one_iff_notMem (K := L)).2 (hyQ _ hmem hPNeBot)
     simp [PlaceImpl.valuationIdentity, hP', h1]
@@ -2324,7 +2324,7 @@ theorem comapEqMul_2 [IsAlgClosed Ω] {K L : Type} [Field K] [Field L] [Algebra 
       ext r
       show r ∈ IsLocalRing.maximalIdeal (valuationSubringInProof_12 v) ↔ algebraMap (valuationSubringInProof_12 v) S r ∈ (IsLocalRing.maximalIdeal O).comap g
       rw [hQmem, complexInProof_16, hValuationIff_4, ValuationSubring.valuation_lt_one_iff, hValuationIff_7]
-    have hLogLePow_11 := (hIsDedekindDomainIff _).2 ⟨hQp, hIsLocalRingEqBy⟩
+    have hLogLePow_11 := (argumentInProof_289 _).2 ⟨hQp, hIsLocalRingEqBy⟩
     by_cases hYMemIsLocalRing : y ∈ (IsLocalRing.maximalIdeal O).comap g
     · exfalso
       have hQeq : (IsLocalRing.maximalIdeal O).comap g = submoduleInProof_12.asIdeal := by

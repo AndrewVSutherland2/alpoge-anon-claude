@@ -80,7 +80,7 @@ theorem meanBoth : ReadConditionCondition_3 := by
   have hLeTransIdentity_44 : ((0 : Ω), (1 : Ω)) ∈ B.offDiag := by
     simp [B, Finset.mem_offDiag]
   have hBDistinct : B.offDiag.Nonempty := ⟨_, hLeTransIdentity_44⟩
-  have isDedekindDomainHeightOneSpectrum_8 : ∀ y : PlaceImpl Ω F, y.oneLeFinrank 0 X.x → X.K y ≠ 0 → y.val X.x ∈ B := fun y _ hy => by
+  have argumentInProof_385 : ∀ y : PlaceImpl Ω F, y.oneLeFinrank 0 X.x → X.K y ≠ 0 → y.val X.x ∈ B := fun y _ hy => by
     simp only [B, Finset.mem_insert, Finset.mem_image, Finsupp.mem_support_iff]
     exact Or.inr (Or.inr ⟨y, hy, rfl⟩)
   have hflatImpl := k.heightInProof_14 L Ω F t h X.x B
@@ -95,7 +95,7 @@ theorem meanBoth : ReadConditionCondition_3 := by
   obtain ⟨a, ha, hh⟩ := hA _ _ hflatImpl hon
   refine ⟨a, ha, fun b hb => ?_⟩
   obtain ⟨hfl, hgu⟩ := hh b hb
-  obtain ⟨S, M, hM, hvImpl, elimNode⟩ := k.tree L Ω F b.1 (k.scaleInProof_2 h b) X B hBDistinct isDedekindDomainHeightOneSpectrum_8
+  obtain ⟨S, M, hM, hvImpl, elimNode⟩ := k.tree L Ω F b.1 (k.scaleInProof_2 h b) X B hBDistinct argumentInProof_385
   have isLeftInProof_7 : ∀ w, ContinuousOnPtsCondition b.1 w X.x ↔ ∃ i, M.v i = w := fun w => by
     rw [hvImpl w]
     constructor

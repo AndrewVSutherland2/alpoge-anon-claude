@@ -34,7 +34,7 @@ theorem valuationLtOne_135 (𝓑 : MatrixIsSymmHermiteHermiteData k K) {O : Valu
       exact ht ((O.valuation_le_one_iff _).1 (not_lt.1 h))
     exact (Valuation.one_lt_val_iff _ ht0Impl).1 h1
   have hoverImpl : ArithmeticHeightTransferCondition k K 𝓑.t⁻¹ X O := ⟨hO, hyO, by rwa [aeval_X]⟩
-  have isDedekindDomainHeightOneSpectrum_8 := (mvPolynomialAeval_20 finiteDimensionalBas k K 𝓑.t⁻¹ X O π hTranscendentalEqIsAlgebraic hFiniteDimensionalIdentity_13 irreducible_X hoverImpl hπ).1
+  have argumentInProof_385 := (mvPolynomialAeval_20 finiteDimensionalBas k K 𝓑.t⁻¹ X O π hTranscendentalEqIsAlgebraic hFiniteDimensionalIdentity_13 irreducible_X hoverImpl hπ).1
   have hValuationEqOne := CharZeroValuationSubringCondition_15.kaehlerDifferentialEqMvPolynomial htrImpl
     (CharZeroValuationSubringCondition_15.kaehlerDifferentialDistinct transcendentalInProof_70).1 u
   have integerInProof_25 := CharZeroValuationSubringCondition_15.kaehlerDifferentialEqMvPolynomial htrImpl
@@ -48,7 +48,7 @@ theorem valuationLtOne_135 (𝓑 : MatrixIsSymmHermiteHermiteData k K) {O : Valu
     simpa using congrArg 𝓑.D.liftKaehlerDifferential integerInProof_25
   have e3Impl : 𝓑.D 𝓑.t⁻¹ = -(𝓑.t ^ 2)⁻¹ := by
     rw [Derivation.leibniz_inv, 𝓑.hOneIdentity, smul_eq_mul, mul_one, inv_pow]
-  have hw : -(a * (b * aeval 𝓑.t⁻¹ (X : k[X]) / π)) ∈ O := O.neg_mem _ (O.mul_mem _ _ hau isDedekindDomainHeightOneSpectrum_8)
+  have hw : -(a * (b * aeval 𝓑.t⁻¹ (X : k[X]) / π)) ∈ O := O.neg_mem _ (O.mul_mem _ _ hau argumentInProof_385)
   have heq : 𝓑.t * 𝓑.D u = π * -(a * (b * aeval 𝓑.t⁻¹ (X : k[X]) / π)) := by
     rw [e1, e2, e3Impl, aeval_X]
     field_simp [hπ.2.1]

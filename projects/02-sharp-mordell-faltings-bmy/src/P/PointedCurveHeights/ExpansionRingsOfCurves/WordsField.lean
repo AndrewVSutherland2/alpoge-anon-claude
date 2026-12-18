@@ -181,7 +181,7 @@ theorem wordsField_3 : GenusConditionCondition_20 := by
       have hφ' := hContDiffAtIdentity_3 y' hne'
       have hfd := (hB.dimensionInProof F K hov).1 φ htrImpl
       obtain ⟨-, hAddIdentity_17, hden, -, -⟩ := hB.closure F K φ htrImpl hfd
-      have hIsDedekindDomainIdentity : IsDedekindDomain (existsCharZeroIsAlgClosed_2 F (φ : K)).toSubring := hAddIdentity_17
+      have argumentInProof_287 : IsDedekindDomain (existsCharZeroIsAlgClosed_2 F (φ : K)).toSubring := hAddIdentity_17
       have hIsFractionRingEqHB : IsFractionRing (existsCharZeroIsAlgClosed_2 F (φ : K)).toSubring K := by
         refine IsFractionRing.of_field _ K fun z => ?_
         obtain ⟨c, hc, hc0, hcz⟩ := hden z
@@ -193,7 +193,7 @@ theorem wordsField_3 : GenusConditionCondition_20 := by
         refine ⟨⟨c * z, hcz⟩, ⟨c, hCNotMemAdjoin⟩, ?_⟩
         show z = c * z / c
         exact (mul_div_cancel_left₀ z hc0).symm
-      have hOverEqInr := (hB.dimensionInProof_5 K (existsCharZeroIsAlgClosed_2 F (φ : K)).toSubring hIsDedekindDomainIdentity hIsFractionRingEqHB).2.2
+      have hOverEqInr := (hB.dimensionInProof_5 K (existsCharZeroIsAlgClosed_2 F (φ : K)).toSubring argumentInProof_287 hIsFractionRingEqHB).2.2
       have hProjectiveVarietiesBound : ((existsCharZeroIsAlgClosed_2 F (φ : K)).toSubring : Set K) ⊆ (e y).1 :=
         fun f hf => subfieldBound_3 _ (e y).2 hEqInProof_52 hf
       have hToSubringIdentity_4 : ((existsCharZeroIsAlgClosed_2 F (φ : K)).toSubring : Set K) ⊆ (e y').1 :=

@@ -1228,7 +1228,7 @@ theorem unfoldIsAlgClosed : SubalgebraForAllDataCondition_4 := by
   have isIntegralInProof_186 := isIntegralInProof_126 e ε hε v0 hv0Impl
   have hdim := intermediateFieldIdentity_39 e hW ε hε v0 hv0Impl
   obtain ⟨realInProof_32, onePoint_30⟩ := valuePos_184 e ε hε v0 hVDistinct
-  obtain ⟨mvPowerSeriesConstantCoeff_5, hSiegelEqBy, hFixingSubgroupMembership, hMulIdentity_12⟩ := subsemiringDepEqY e hW hG ε hε v0 (naturalInProof_46 * v0) hv0Impl
+  obtain ⟨mvPowerSeriesConstantCoeff_5, argumentInProof_350, hFixingSubgroupMembership, hMulIdentity_12⟩ := subsemiringDepEqY e hW hG ε hε v0 (naturalInProof_46 * v0) hv0Impl
     (by rw [mul_pow, hζ.pow_eq_one, one_mul, hv0Impl])
   have supportedInProof : (e.v.σ v0) ^ ε = p := by rw [← map_pow, hv0Impl, map_natCast]
   obtain ⟨ρ, hMulEqMulMem, hasCompactSupportInProof_7, valuationInProof_90⟩ := subsemiringDepEqY e hW hG ε hε (e.v.σ v0) v0 supportedInProof hv0Impl
@@ -1317,7 +1317,7 @@ theorem unfoldIsAlgClosed : SubalgebraForAllDataCondition_4 := by
         · rw [iffValuationSubringMemComap, iffValuationSubringMemComap]
           exact Iff.of_eq (congrArg (· ≤ (1 : ℝ)) (hSubsemiringDepIdentity_4 x))
         · rw [iffValuationSubringMemComap, iffValuationSubringMemComap]
-          exact Iff.of_eq (congrArg (· ≤ (1 : ℝ)) (hSiegelEqBy x))
+          exact Iff.of_eq (congrArg (· ≤ (1 : ℝ)) (argumentInProof_350 x))
         · have hx1 := (iffValuationSubringMemComap e v0 x).1 hx
           rw [iffValuationSubringMemComap]
           show e.v.ν ((ρ (e.v.σ x) - (x : ℂ) ^ p) / v0) ≤ 1
@@ -1334,7 +1334,7 @@ theorem unfoldIsAlgClosed : SubalgebraForAllDataCondition_4 := by
         · have hx1 := (iffValuationSubringMemComap e v0 x).1 hx
           rw [iffValuationSubringMemComap]
           show e.v.ν ((mvPowerSeriesConstantCoeff_5 x - (x : ℂ)) / v0) ≤ 1
-          have hlt := subLtOne_28 e hW mvPowerSeriesConstantCoeff_5 hSiegelEqBy hFixingSubgroupMembership _ hx1
+          have hlt := subLtOne_28 e hW mvPowerSeriesConstantCoeff_5 argumentInProof_350 hFixingSubgroupMembership _ hx1
           have hmem : mvPowerSeriesConstantCoeff_5 x - (x : ℂ) ∈ IntermediateField.adjoin e.K {v0} :=
             sub_mem (hst mvPowerSeriesConstantCoeff_5 (fun a => by rw [hFixingSubgroupMembership]; exact a.2) x x.2) x.2
           have hle := powIdentityIsIntegralLe e hW ε hε v0 hv0Impl _ hmem hlt
@@ -1347,7 +1347,7 @@ theorem unfoldIsAlgClosed : SubalgebraForAllDataCondition_4 := by
     · rw [h]
       exact ⟨e.v.σ.trans ρ, hSubsemiringDepIdentity_4, fun x => rfl⟩
     · rw [Set.mem_singleton_iff.1 h]
-      exact ⟨mvPowerSeriesConstantCoeff_5, hSiegelEqBy, fun x => rfl⟩
+      exact ⟨mvPowerSeriesConstantCoeff_5, argumentInProof_350, fun x => rfl⟩
   · intro d hd Γ Q _ φ hΓ hQ x hx hxf
     exact powIdentity_1146 e hW hG ε hε hεp v0 hv0Impl d hd Γ Q φ hΓ hQ x hx hxf
 

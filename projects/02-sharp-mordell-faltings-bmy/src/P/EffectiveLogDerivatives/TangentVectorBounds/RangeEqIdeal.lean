@@ -51,11 +51,11 @@ theorem rangeEqIdeal {G G' : ℕ → ℕ} (hS : MatrixCastAddCondition) (hP : Ul
   have h8Impl : G (G g₁) ≤ G^[8] g := hG.powBoundInProof_4 h7
   have hHmonoIdentity : g₁ < G g₁ := hG.valuationStrictBound_2 g₁
   have liftInProof_38 : G g₁ < G (G g₁) := hG.valuationStrictBound_2 (G g₁)
-  have nonnegativeInProof_9 : X.IntermediateFieldValMaskMaskData (G g₁) (G (G g₁)) J :=
+  have argumentInProof_388 : X.IntermediateFieldValMaskMaskData (G g₁) (G (G g₁)) J :=
     WronskianSimpleTheory.EtaleCoordinates.sizeDim X hR (by omega) (hL.le h8Impl (by norm_num))
-  have hHinfty := (hV X (G g₁) J).2 nonnegativeInProof_9
+  have hHinfty := (hV X (G g₁) J).2 argumentInProof_388
   have hmem : ∀ x, AlgOfSize (G g₁) X.y x → x ∈ X.z.A := fun x hx =>
-    nonnegativeInProof_9.2.2.2 x (WronskianSimpleTheory.algOfSize hx liftInProof_38.le)
+    argumentInProof_388.2.2.2 x (WronskianSimpleTheory.algOfSize hx liftInProof_38.le)
   have hupImpl : ∀ x, AlgOfSize (G (G (G (g + 2)))) X.y x → AlgOfSize (G g₁) X.y x := fun x hx =>
     WronskianSimpleTheory.algOfSize hx (by omega)
   have hEquivEqBy : G (G (g + 2)) ≤ G (G (G (g + 2))) := (hG.valuationStrictBound_2 _).le

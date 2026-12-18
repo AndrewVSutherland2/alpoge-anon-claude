@@ -245,11 +245,11 @@ theorem lamFinrankPos {cr : ℕ → ℕ → ℕ → ℕ} (hs : NumberFieldFinran
       _ = 2 := by norm_num
   have hArithmeticIdentity_5 := (Arithmetic.F.finrankFinrankPos_2 F (t⁻¹ + (j : F))).2.2.1
   have hTraceIdentity_8 := (Arithmetic.F.finrankFinrankPos_2 F t).2.2.1
-  have hAbcStatementEqBy_2 : AbcStatement.ht (t / (1 + (j : F) * t)) ≤ AbcStatement.ht t + j * Real.log 2 := by
+  have argumentInProof_215 : AbcStatement.ht (t / (1 + (j : F) * t)) ≤ AbcStatement.ht t + j * Real.log 2 := by
     rw [hAddIdentity_43, hArithmeticIdentity_5]
     have := abcStatementBound t⁻¹ j
     rwa [hTraceIdentity_8] at this
-  have hAbcStatementEqBy_3 : AbcStatement.ht t ≤ AbcStatement.ht (t / (1 + (j : F) * t)) + j * Real.log 2 := by
+  have argumentInProof_216 : AbcStatement.ht t ≤ AbcStatement.ht (t / (1 + (j : F) * t)) + j * Real.log 2 := by
     rw [hAddIdentity_43, hArithmeticIdentity_5]
     have := abcStatementBound_4 (t⁻¹ + (j : F)) j
     rw [add_sub_cancel_right, hTraceIdentity_8] at this
@@ -529,11 +529,11 @@ theorem lamFinrankPos {cr : ℕ → ℕ → ℕ → ℕ} (hs : NumberFieldFinran
         cr a N d * lamInProof_124 + cr a N d * N * lamInProof_124 + cr a N d * K0 * lamInProof_124 + lamInProof_124 + J * lamInProof_124 + K0 * lamInProof_124 := by ring
     have hMulEqMulNonneg_52 : (0 : ℝ) ≤ K0 * lamInProof_124 := mul_nonneg hCastNonnegIdentity_18 hClosedBallMembership
     rw [e2]
-    linarith only [hAbcStatementEqBy_3, oneLeExpExp, hLogIdentity_164, h3, hLogIdentity_3, hX1, e1, hMulEqMulNonneg_52]
+    linarith only [argumentInProof_216, oneLeExpExp, hLogIdentity_164, h3, hLogIdentity_3, hX1, e1, hMulEqMulNonneg_52]
   · right
     refine ⟨matrixSubmoduleZMod, α₁, β₁, mvPolynomialInProof_1024, ((m : F) / (1 + (j : F) * t)) ^ a * s, t / (1 + (j : F) * t), hSubMemIdeal, dataLam,
       fun i e => (hBaseMembership i e).trans hArithmeticEqBy_2, hLogEqBy_14.trans hArithmeticEqBy_2, hLogEqBy_3.trans hArithmeticEqBy_2, fun e => (hLogEqBy_24 e).trans hArithmeticEqBy_2, h01Impl,
-      ?_, hptImpl, by linarith only [hAbcStatementEqBy_3, hLogIdentity_164, hArithmeticEqBy_3], by linarith only [hAbcStatementEqBy_2, hLogIdentity_164, hArithmeticEqBy_3], hw'⟩
+      ?_, hptImpl, by linarith only [argumentInProof_216, hLogIdentity_164, hArithmeticEqBy_3], by linarith only [argumentInProof_215, hLogIdentity_164, hArithmeticEqBy_3], hw'⟩
     rw [hMvPolynomialIdentity_38]
     exact mul_ne_zero (pow_ne_zero _ (div_ne_zero isHomogeneousGt hjtImpl)) hz
 

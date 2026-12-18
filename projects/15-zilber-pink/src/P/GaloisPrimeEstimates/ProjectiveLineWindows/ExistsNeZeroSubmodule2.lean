@@ -168,7 +168,7 @@ theorem PairMemDomUpperData.existsNeZeroSubmodule (c₀ : ℕ) : ∃ c : ℕ, �
       ((l⁻¹.toNNReal : ℝ) * (((3 : ℕ) : ℝ) * (l * R' + 3) + 2 * ((3 : ℕ) : ℝ))) (l * L ^ (c₀ + 40)) := by
     have h := IsRat.isRatInProof hw₀ l⁻¹.toNNReal
     exact ⟨h.fin, h.mean, h.range, h.ht.trans (ToNNRealInvRingEquivCongrTheory.topBound_4 hL2 hl2Impl hLogLeL_2 hMapInjectiveDistinct hR')⟩
-  have nonnegativeInProof_9 := ToNNRealInvRingEquivCongrTheory.toNNRealLePow_4 (l := l) hSBound_3 hLipschitzOnWithIdentity (by linarith) hR'
+  have argumentInProof_388 := ToNNRealInvRingEquivCongrTheory.toNNRealLePow_4 (l := l) hSBound_3 hLipschitzOnWithIdentity (by linarith) hR'
   have hToNNReal_7 : ∀ τ, rankLeMinpoly S ≤ τ → ∀ P ∈ ω.S,
       SubmoduleCondition_2 τ (Sum.elim (fun (_ : Unit) => E₆ P) (fun (_ : Unit) ω => E₆ P ω - 4 * E' P ω))
         (Sum.elim (fun (_ : Unit) => lieLeNorm (mvPolynomialPolynomial_2 X fun ω => 6 * lieLeNorm Y ω))
@@ -239,7 +239,7 @@ theorem PairMemDomUpperData.existsNeZeroSubmodule (c₀ : ℕ) : ∃ c : ℕ, �
       (hfg P hP).2.2.2.1 (hfg P hP).2.2.2.2 (hE P hP).1 (y := y) (d := fun v => stepSub v P)
       (fun v => hfd v P hP _ (PrimesRightInvTheory.submoduleConditionGtZMod hXY (hE P hP).1 (hE P hP).2.2 (toNNRealSubmodule v) (hn3 v))) hQ
     linarith
-  have hfin := w.oneDivLeOneDivOfLeSqrtLog hreg ht hyw nonnegativeInProof_9
+  have hfin := w.oneDivLeOneDivOfLeSqrtLog hreg ht hyw argumentInProof_388
     (fun P => Sum.elim (fun (_ : Unit) => E₆ P) (fun (_ : Unit) ω => E₆ P ω - 4 * E' P ω))
     (fun P hP => hToNNReal_7 _ hLe_55 P hP) (g := fun P => ∑ v, stepSub v P)
     (fun P => Finset.sum_nonneg fun v _ => rEqZero v P) he hgeImpl aevalInProof_80

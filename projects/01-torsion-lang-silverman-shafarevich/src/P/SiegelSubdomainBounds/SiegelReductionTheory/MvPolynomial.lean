@@ -135,7 +135,7 @@ private lemma fromBlocksLeOne {c c₁ : ℝ} (hc : 0 < c) (hc₁ : 0 < c₁) {x 
     {d : Fin g → ℝ} (hx : ∀ i j, |x i j| ≤ 1 / 2) (hd : ∀ i, c ≤ d i)
     (hMulBound_58 : ∀ i j, c * |y i j| ≤ d i) (hMulBound_52 : ∀ i j, c₁ * |W i j| ≤ (d i)⁻¹) (p q : Fin g ⊕ Fin g) :
     (fromBlocksApply_2 g c c₁)⁻¹ * |fromBlocks (x * W) (-(x * W * x)) W (-(W * x)) p q| ≤ 1 := by
-  obtain ⟨hR0Impl, -, -, -, -, ofComplexInProof_7, hDimEqAdd, nonnegativeInProof_9, -⟩ := powPos_15 (g := g) hc hc₁
+  obtain ⟨hR0Impl, -, -, -, -, ofComplexInProof_7, hDimEqAdd, argumentInProof_388, -⟩ := powPos_15 (g := g) hc hc₁
   obtain ⟨-, hMulIdentity_146, -, hxW, hWx, hMulBound_71⟩ := mulBoundInProof_79 hc hc₁ hx hd hMulBound_58 hMulBound_52
   have key : ∀ X, X ≤ fromBlocksApply_2 g c c₁ → (fromBlocksApply_2 g c c₁)⁻¹ * X ≤ 1 := fun X h => by
     rw [inv_mul_le_iff₀ hR0Impl, mul_one]; exact h

@@ -61,12 +61,12 @@ private theorem isRatLeSqrt {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R D o :
   have hw₀ := hI (I ∪ I₂) Finset.subset_union_left
   have hZImpl : DependsOn (fun ω => X₀ ω ⟨0, hN⟩) ((I ∪ I₂ : Finset MixedAlphabetIndex) : Set MixedAlphabetIndex) := fun ω ω' h' =>
     hI₂ fun n hn => h' n (by rw [Finset.coe_union]; exact Or.inr hn)
-  have hLogLeAbcStatement : ∀ i : Fin N, DependsOn (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩) (J i : Set MixedAlphabetIndex) :=
+  have argumentInProof_292 : ∀ i : Fin N, DependsOn (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩) (J i : Set MixedAlphabetIndex) :=
     fun i => dependsOnLoc_3 (hσ i) hZImpl
   have hJ' : Pairwise fun i j : Fin N => Disjoint (J i) (J j) := fun i j hij => hJImpl (Fin.val_injective.ne hij)
   have hX : IsUniformLocal fun ω (i : Fin N) => moveVar (σ i) (fun ω => X₀ ω ⟨0, hN⟩) ω :=
     (iffCardSubmoduleIndep (E := fun (i : Fin N) => moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)).2
-      ⟨fun i => hX₁.locInProof (σ i), ExportDependsOnTheory.keyInductionOn hLogLeAbcStatement hJ'⟩
+      ⟨fun i => hX₁.locInProof (σ i), ExportDependsOnTheory.keyInductionOn argumentInProof_292 hJ'⟩
   have hU' := (iffCardSubmoduleIndep (E := fun (i : Fin N) => moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)).1 hX
   have hdist : ∀ i : Fin N, dist (σ i • u₀) (y.Y (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)) ≤ o := fun i => by
     rw [← y.eqv (σ i) _ hX₁, distIdentity_184]
@@ -78,7 +78,7 @@ private theorem isRatLeSqrt {Γ : Type} [Fintype Γ] {y : FamImpl w Γ} {R D o :
       (PairwiseDisjointTheory.PairwiseNodupToListTheory.submoduleSystemStep (hσ i) hw₀ a), (IsRat.g w.bGt minimalPeriodInProof (σ i)).mean⟩ (c i)
   have hx' : ∀ i : Fin N, RenamingDisjointCondition (J i) (c i • y.Y (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)) ∧
       (c i • y.Y (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)).firstMoment = 0 := fun i =>
-    toExtInProof_8 ⟨IsFixedByStabilizer.renamingZIdentity (fun g hg => y.fix _ (hU'.1 i) g hg) (hLogLeAbcStatement i), y.mean _ (hU'.1 i)⟩ (c i)
+    toExtInProof_8 ⟨IsFixedByStabilizer.renamingZIdentity (fun g hg => y.fix _ (hU'.1 i) g hg) (argumentInProof_292 i), y.mean _ (hU'.1 i)⟩ (c i)
   have hb := PairwiseDisjointTheory.PairwiseNodupToListTheory.distIdentity_97 hJ' hx hx'
   change dist (boxSum Finset.univ fun i => c i • σ i • u₀)
     (boxSum Finset.univ fun i => c i • y.Y (moveVar (σ i) fun ω => X₀ ω ⟨0, hN⟩)) ≤ _

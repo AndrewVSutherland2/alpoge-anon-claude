@@ -150,7 +150,7 @@ theorem specHC {x C C' β n b J K : ℕ} {B : FamElimInrDepNilData (Fin 4 → Fi
   obtain ⟨enc⟩ := Function.Embedding.nonempty_of_card_le (α := BsImpl J (β * n)) (β := Fin (b + 2) → F)
     (by simpa using hJImpl)
   have hde : ∀ st, Function.invFun enc (enc st) = st := Function.leftInverse_invFun enc.injective
-  obtain ⟨φ, hRangeMembership, hAbcAndLogarithmicRadicalBound⟩ := (S.encodeBound_2 enc (Function.invFun enc)).finrankEqValuationIdentity (a := 8 * n) (R := (C + C' + β) * n)
+  obtain ⟨φ, hRangeMembership, argumentInProof_210⟩ := (S.encodeBound_2 enc (Function.invFun enc)).finrankEqValuationIdentity (a := 8 * n) (R := (C + C' + β) * n)
     (by simp; omega) (by simp; omega) fun v c y d => by
       simp only [MaskedFourVertexModel.encodeBound_2]; split_ifs
       · exact hτ _ _ _ _
@@ -169,7 +169,7 @@ theorem specHC {x C C' β n b J K : ℕ} {B : FamElimInrDepNilData (Fin 4 → Fi
   have hxz := Nat.zero_le (x * (n * m))
   have hMulEqLeTrans_7 : 8 * (n * κ) ≤ n * m := le_trans (Nat.le_add_left _ _) hOneStrictBound_3
   refine subalgebraEmbedding (Bl := Fin (x' * m)) (subalgebraInProof_5 := Fin (b + 2)) (N := 8 * (n * κ)) (σ := σ)
-    (Z := 8 * (x + 1) * (n * m)) (s := K * (n * m) * logLeNatAbs (n * m)) hφ ?hD hAbcAndLogarithmicRadicalBound (ElimCondCondition κ) e hw0 ?hq ?hm ?hN ?h1 ?h2 ?h3 ?h4
+    (Z := 8 * (x + 1) * (n * m)) (s := K * (n * m) * logLeNatAbs (n * m)) hφ ?hD argumentInProof_210 (ElimCondCondition κ) e hw0 ?hq ?hm ?hN ?h1 ?h2 ?h3 ?h4
     ?hσ ?hs ?hs' ?hp ?triImpl
   case hD => exact fun y => (hRangeMembership y).trans (by exact_mod_cast hD)
   case hq => simpa using hOneStrictBound_3

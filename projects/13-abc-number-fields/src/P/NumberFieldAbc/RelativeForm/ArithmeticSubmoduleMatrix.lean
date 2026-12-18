@@ -339,7 +339,7 @@ theorem infinitePlaceEqFinrank_10 (v : InfinitePlace K) :
     rw [InfinitePlace.union_ramifiedPlacesOver_unramifiedPlacesOver]
     ext w
     exact comapIffLiesOver w v
-  have isDedekindDomainHeightOneSpectrum_8 : ∀ w ∈ InfinitePlace.ramifiedPlacesOver L v, (w.mult : ℝ) = 2 := by
+  have argumentInProof_385 : ∀ w ∈ InfinitePlace.ramifiedPlacesOver L v, (w.mult : ℝ) = 2 := by
     intro w hw
     rw [InfinitePlace.IsComplex.mult_eq_two (InfinitePlace.isRamified_iff.1 hw.2).1]
     norm_num
@@ -350,7 +350,7 @@ theorem infinitePlaceEqFinrank_10 (v : InfinitePlace K) :
   have key := InfinitePlace.unramifedPlacesOver_ncard_add_eq_finrank L v
   change ∑ᶠ w ∈ {w : InfinitePlace L | w.comap (algebraMap K L) = v}, (w.mult : ℝ) = _
   rw [hs, finsum_mem_union (InfinitePlace.disjoint_ramifiedPlacesOver_unramifiedPlacesOver L v)
-      (Set.toFinite _) (Set.toFinite _), finsum_mem_congr rfl isDedekindDomainHeightOneSpectrum_8, finsum_mem_congr rfl hunr,
+      (Set.toFinite _) (Set.toFinite _), finsum_mem_congr rfl argumentInProof_385, finsum_mem_congr rfl hunr,
     sumEqNcard_2, sumEqNcard_2]
   rcases v.isReal_or_isComplex with hvImpl | hvImpl
   · have hk : (finrank K L : ℝ) = (InfinitePlace.unramifiedPlacesOver L v).ncard +

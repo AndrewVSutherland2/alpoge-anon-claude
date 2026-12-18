@@ -101,7 +101,7 @@ theorem finitePlaceEqFinrank {m : ℝ} (sectionsInProof_2 : d.rationalMapDegreeD
     simpa [rangeBound, submoduleSystemSubEq_2] using h.aevalIdentityLeRangeBound (2 * E.sumR) 0
   obtain ⟨q, hq, real⟩ := supportMonomialPos d h.a_pos (h.add ▸ Nat.le_add_right a b) h.logHeightLeLog hΓ (h.fin 0) (h.int 0)
     (h.fin 3) first gEqInl sectionsInProof_2
-  have hSubmoduleSystemIdentity_7 := logLeComap_2 d _ ν hΓ (submoduleSystem hS) h.gEqInl (idealNeZero a ∪ idealNeZero b ∪ idealNeZero c)
+  have argumentInProof_379 := logLeComap_2 d _ ν hΓ (submoduleSystem hS) h.gEqInl (idealNeZero a ∪ idealNeZero b ∪ idealNeZero c)
     (by
       simp only [Finset.disjoint_union_left]
       exact ⟨⟨h.disjointImpl ⟨b * c * (a + c), by ring⟩ h.valueNeZero_44, h.disjointImpl ⟨a * c * (a + c), by ring⟩ h.aevalNeZero_9⟩,
@@ -110,7 +110,7 @@ theorem finitePlaceEqFinrank {m : ℝ} (sectionsInProof_2 : d.rationalMapDegreeD
     rw [d.iocIdentity_2 ν (h.fin 3) h.rangeInt, neg_neg, iocEqRange R₁ fun i => d.degSupp ν ((E.z 3).step i)]
     exact d.supportMonomialEqSum_2 ν hS
   have loc := h.mvPolynomialLeLog_6 d
-  rw [← BinaryForms.mulEqPrime, ← h.aevalIdentityIdentity_86 h.logHeightLeLog, star, aevalIdentityIdentity_45 h.logHeightLeLog, Fintype.card_fin, Fintype.card_fin] at hSubmoduleSystemIdentity_7
+  rw [← BinaryForms.mulEqPrime, ← h.aevalIdentityIdentity_86 h.logHeightLeLog, star, aevalIdentityIdentity_45 h.logHeightLeLog, Fintype.card_fin, Fintype.card_fin] at argumentInProof_379
   have ha : (0 : ℝ) < a := Nat.cast_pos.2 h.a_pos
   have hb : (0 : ℝ) < b := Nat.cast_pos.2 (Nat.pos_of_ne_zero h.aevalNeZero_9)
   have hc : (0 : ℝ) < c := Nat.cast_pos.2 (Nat.pos_of_ne_zero h.algebraMapDistinct_2)

@@ -16,12 +16,12 @@ theorem kLeMul_2 (a b k : ℕ∞) (c : ℕ) (h1 : ¬ ((c : ℕ∞) + 1 ≤ a + b
 
 theorem finSumFinEquivInProof_2 : UnlikelyIntersections.S.MvPowerSeriesCondition := by
   intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ frameInProof_107 _ _ _ _ _ _ _ hAddIdentity_174 frameInProof_116 frameInProof_110 frameInProof_12 hPowBound_77 hsnInProof
-    C F _ _ _ _ _ D hD ι _ _ t P Q R hDt hQR isDedekindDomainHeightOneSpectrum_8
+    C F _ _ _ _ _ D hD ι _ _ t P Q R hDt hQR argumentInProof_385
   by_cases h1 : (Fintype.card ι : ℕ∞) + 1 ≤ setTrdeg C (Set.range t) + setTrdeg C (Set.range (jInvariant Q R))
   · exact Or.inl h1
   · right
     obtain ⟨K, _, _, _, t', l, s, r, DsImpl, aevalSubalgebraCoe_3, hrk, ht, hx⟩ :=
-      frameInProof_107 C F D hD ι t P Q R hDt hQR isDedekindDomainHeightOneSpectrum_8
+      frameInProof_107 C F D hD ι t P Q R hDt hQR argumentInProof_385
     have hUnivIdentity_22 : setTrdeg C (Set.univ : Set K) ≤ 3 * (Fintype.card ι : ℕ∞) :=
       kLeMul_2 _ _ _ _ h1 hrk
     have hspanImpl := hAddIdentity_174 C K ι t' l s r DsImpl aevalSubalgebraCoe_3

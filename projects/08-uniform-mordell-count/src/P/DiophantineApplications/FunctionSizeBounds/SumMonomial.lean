@@ -455,12 +455,12 @@ lemma inlCondition_13 (hG : ValuationCondition G) {P : F[X][X]} {t y : K} {g : �
   obtain ⟨V, R, hR, hVs, hRs, hVEqNatDegree⟩ := matrixIdentity_53 hG hM hdimLe hMs (by positivity) hM0Impl
   rw [← Function.iterate_add_apply] at hVs hRs
   have hHinfty := leRflIterateSuccApply hG hH (by norm_num : 3 < 3 + 3) hVs
-  have nonnegativeInProof_9 := leRflIterateSuccApply hG hH (by norm_num : 3 < 3 + 3) hRs
+  have argumentInProof_388 := leRflIterateSuccApply hG hH (by norm_num : 3 < 3 + 3) hRs
   have hFactorialIdentity_10 : SizePolyCentreClassesData V (G^[9] g) (G^[9] g * (1 + H)) := leRflMono_2 hG hH (by norm_num) hHinfty
   have ratFunc_85 := iterateSuccApplyLtSuccSelf hG hH hFactorialIdentity_10 hN
   have hAddIdentity_443 := leRflMono_2 hG hH (by norm_num : 9 + 2 ≤ 12) ratFunc_85
   have hPowEqPowMul_14 : SizePolyCentreClassesData (C R) (G^[12] g) (G^[12] g * (1 + H)) :=
-    leRflMono_2 hG hH (by norm_num) nonnegativeInProof_9
+    leRflMono_2 hG hH (by norm_num) argumentInProof_388
   refine ⟨_, R, hR, hAddIdentity_443.1, by simpa using hPowEqPowMul_14.1.2 0, hAddIdentity_443.2, fun j => by simpa using hPowEqPowMul_14.2 0 j, ?_⟩
   change aeval t B * a = mvPolynomialInProof_21 t y A at he
   have h2 := congrArg D he

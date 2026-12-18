@@ -142,7 +142,7 @@ theorem algebraMapHlowerEq (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
     (by simpa only [hsumeq] using N.divisorsImageMatrix) (fun α => by rw [logInProof_150]; exact N.hLogBound_2 _ (Nat.lt_succ_iff.mp α.2.isLt)) N.hLogBound_31 hLogBound_56
     (by linarith [hyp.monotoneLe]) (fun α => by rw [finiteIndexInProof_17]; exact N.matrixLog_8 α) hIntermediateFieldEqTop_4 hPowEqBy_213 Fintype.card_pos intermediateFieldEqSubmodule
   obtain ⟨elimEncodeBound, hy3Impl⟩ := mvPolynomialInProof_2.existsMvPolynomial finiteIndexInProof_17 leSupLeftLeRflMem
-  obtain ⟨sliceInProof_19, hMvPolynomialArtinLSeries⟩ := mvPolynomialInProof_2.existsMvPolynomial_19 (q' := dyadicModulus m e') (funext hq1Impl) elimEncodeBound
+  obtain ⟨sliceInProof_19, argumentInProof_297⟩ := mvPolynomialInProof_2.existsMvPolynomial_19 (q' := dyadicModulus m e') (funext hq1Impl) elimEncodeBound
   obtain ⟨hMvPolynomialMono, hPowEqOneLePow_16⟩ := mvPolynomialInProof_2.mono (D' := matrixMatrix_3 h η m f e' (E + 1 / Θ))
     (R' := Θ ^ 3 * Real.sqrt (Fintype.card (Λ × Fin (m + 1)))) (o' := 2 * o + sc.T⁻¹) (ε' := Θ ^ (-c₁))
     (by simpa only [hsumeq] using mvPolynomialLam) submoduleZMod_10 arrGt (hInjectiveEvalIdentity.trans hc₁) sliceInProof_19
@@ -152,7 +152,7 @@ theorem algebraMapHlowerEq (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
   have h1 := hMvPolynomialHq δ h0
   have h2 := hLogInProof_15 _ h1
   rw [← hy3Impl, finiteIndexInProof_17] at h2
-  have h4 := hMvPolynomialArtinLSeries _ _ _ _ h2
+  have h4 := argumentInProof_297 _ _ _ _ h2
   rw [← hPowEqOneLePow_16] at h4
   exact productApprox_mono fU (hSubmoduleZModArrGt δ hδ) h4
 

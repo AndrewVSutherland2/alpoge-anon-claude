@@ -160,7 +160,7 @@ theorem algebraicIndependentAlgebraMap_4 [Infinite L] {K : Type*} [Field K] [Alg
       exact mul_ne_zero hH (MvPolynomial.X_ne_zero _)
         (MvPolynomial.funext fun x => by rw [h x, map_zero])
     rw [map_mul, MvPolynomial.eval_X] at hμ
-    obtain ⟨hArtinLSeriesNotMem, hl⟩ := mul_ne_zero_iff.mp hμ
+    obtain ⟨argumentInProof_275, hl⟩ := mul_ne_zero_iff.mp hμ
     set l := μ (Fin.last m)
     set t : K := algebraMap L K l⁻¹ * r (Fin.last m)
     set e : Fin m → Fin (m + 1) → L := fun k =>
@@ -189,7 +189,7 @@ theorem algebraicIndependentAlgebraMap_4 [Infinite L] {K : Type*} [Field K] [Alg
         rw [← hr' k]
         exact hint k
     have ht : IsIntegral B t := by
-      have h := isIntegralInProof_47 (S := integralClosure B K) F μ (fun i => ⟨_, hy i⟩) t hArtinLSeriesNotMem
+      have h := isIntegralInProof_47 (S := integralClosure B K) F μ (fun i => ⟨_, hy i⟩) t argumentInProof_275
         (by
           have hfunImpl : (fun i => algebraMap (integralClosure B K) K ⟨_, hy i⟩ +
               algebraMap L K (μ i) * t) = r := funext fun i => sub_add_cancel _ _

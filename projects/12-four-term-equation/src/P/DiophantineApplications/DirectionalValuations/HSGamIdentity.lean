@@ -946,7 +946,7 @@ theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
   have hMulNeZeroIffIdentity : w (u 0 * u 1 * subringIdentity D (u 0 / u 1) ^ 7 / u 0 ^ 2) ≤ Arithmetic.LevelSeven.pairedWronskianRatio D w u := by
     rw [← hp]
     exact le_max_left _ _
-  have hSpanGtArtinLSeries : w (u 2 * u 3 * subringIdentity D (u 2 / u 3) ^ 7 / u 0 ^ 2) ≤ Arithmetic.LevelSeven.pairedWronskianRatio D w u := by
+  have argumentInProof_364 : w (u 2 * u 3 * subringIdentity D (u 2 / u 3) ^ 7 / u 0 ^ 2) ≤ Arithmetic.LevelSeven.pairedWronskianRatio D w u := by
     rw [← hp]
     exact le_max_right _ _
   have hSubringIdentityEqBy_7 : w (u 1 * u 3 * subringIdentity D (u 1 / u 3) ^ 7 / u 0 ^ 2) ≤ Arithmetic.LevelSeven.maxWronskianRatio D w u := by
@@ -954,7 +954,7 @@ theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
     exact Finset.le_sup (f := fun c : Fin 4 × Fin 4 => Arithmetic.LevelSeven.pp D w u c.1 c.2)
       (Finset.mem_univ (1, 3))
   have hTransLtIdentity_6 := hMulNeZeroIffIdentity.trans_lt hNonnegativeEqSqLe
-  have hTransLtIdentity_5 := hSpanGtArtinLSeries.trans_lt hNonnegativeEqSqLe
+  have hTransLtIdentity_5 := argumentInProof_364.trans_lt hNonnegativeEqSqLe
   have hValueNeZero_27 : 0 < Arithmetic.LevelSeven.maxWronskianRatio D w u := lt_of_le_of_lt zero_le hNonnegativeEqSqLe
   have hz1Impl : (Arithmetic.LevelSeven.pairedWronskianRatio D w u * Arithmetic.LevelSeven.pairedWronskianRatio D w u) ^ 7 < Arithmetic.LevelSeven.dEqAdd D w δ u := by
     have hle : (Arithmetic.LevelSeven.maxWronskianRatio D w u * Arithmetic.LevelSeven.pairedWronskianRatio D w u) ^ 7 ≤ Arithmetic.LevelSeven.dEqAdd D w δ u := by
@@ -1004,7 +1004,7 @@ theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
   generalize (1 + b)⁻¹ = cbImpl at hAddEqNegDiv ⊢
   generalize (1 + h)⁻¹ = ch at hAddEqMapInv ⊢
   generalize subringIdentity D (u 0 / u 1) = hAddNeOff at hMulNeZeroIffIdentity hTransLtIdentity_6 ⊢
-  generalize subringIdentity D (u 2 / u 3) = hSubringIdentityEqBy at hSpanGtArtinLSeries hTransLtIdentity_5 ⊢
+  generalize subringIdentity D (u 2 / u 3) = hSubringIdentityEqBy at argumentInProof_364 hTransLtIdentity_5 ⊢
   generalize subringIdentity D (u 1 / u 3) = mvPolynomialBound_5 at hSubringIdentityEqBy_7 ⊢
   subst hb hH
   refine addLtR_2 w u _ _ _ (addLtR_2 w u _ _ _ (addLtR_2 w u _ _ _
@@ -1017,7 +1017,7 @@ theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
     · simp only [Valuation.map_neg, map_mul, map_pow, hMapDivIdentity_14, hAddEqNegDiv, pderivDivisibilityEqCard, one_pow, one_mul, mul_one]
       exact mul_le_one' hByIdentity_379 hByIdentity_863
     · rw [map_mul]
-      exact mul_le_mul' hMulNeZeroIffIdentity hSpanGtArtinLSeries
+      exact mul_le_mul' hMulNeZeroIffIdentity argumentInProof_364
   · refine rStrictBound_4 w u _ _ _ (mulStrictBound_42 w _
       (-(2 ^ 7 * cbImpl ^ 14 * (u 2 / u 3) ^ 2 * (u 3 / u 0)))
       (u 0 * u 1 * hAddNeOff ^ 7 / u 0 ^ 2 * (u 1 * u 3 * mvPolynomialBound_5 ^ 7 / u 0 ^ 2)) subalgebraInProof_37 _ ?_ ?_ ?_ hK0) hz2
@@ -1057,7 +1057,7 @@ theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
     · simp only [map_mul, map_pow, hMapDivIdentity_15, hMapDivIdentity_14, hAddEqNegDiv, hAddEqMapInv, one_pow, one_mul, mul_one]
       exact pow_le_one₀ zero_le wbb.le
     · rw [map_mul]
-      exact mul_le_mul' hSpanGtArtinLSeries hSpanGtArtinLSeries
+      exact mul_le_mul' argumentInProof_364 argumentInProof_364
   · refine rStrictBound_5 w u _ _ _ (cBound_29 w _
       (-((u 2 / u 3) ^ 8 * (u 0 / u 1) ^ 13 * ch ^ 14 * cbImpl ^ 14 * ((u 0 + u 1) / u 3) ^ 5
         * ((u 0 + u 1) / u 0) ^ 9))
@@ -1066,7 +1066,7 @@ theorem subringIdentityLtArithmetic {K F : Type} [Field K] [Field F] [Algebra K 
     · simp only [Valuation.map_neg, map_mul, map_pow, hMapDivIdentity_15, hMapDivIdentity_14, hAddEqNegDiv, hAddEqMapInv, one_pow, one_mul]
       exact mul_le_one' (pow_le_one₀ zero_le hAddEqBy_209.le) (pow_le_one₀ zero_le wbb.le)
     · rw [map_mul]
-      exact mul_le_mul' hMulNeZeroIffIdentity hSpanGtArtinLSeries
+      exact mul_le_mul' hMulNeZeroIffIdentity argumentInProof_364
   · refine rStrictBound_4 w u _ _ _ (mulStrictBound_42 w _
       (-((u 2 / u 3) ^ 8 * (u 0 / u 1) ^ 6 * ch ^ 14 * cbImpl ^ 14 * ((u 0 + u 1) / u 3)
         * ((u 0 + u 1) / u 0) ^ 6))

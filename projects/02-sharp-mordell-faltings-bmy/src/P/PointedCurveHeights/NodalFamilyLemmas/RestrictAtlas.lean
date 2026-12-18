@@ -219,8 +219,8 @@ theorem BirationalData.top (s : BirationalData) (b : PowersChainRestrictData) : 
   have hEmbedIdentity_2 := s.restrictInProof_91 b hRestrict_39 hRestrict_8 embed'
   have hClearSIdentity := s.clearS b
   have hRestrict_26 := s.restrictInProof_28 b
-  have hLangConditionIdentity := s.rootHeightLeParamHeight b hRestrict_26
-  have hRestrict := s.restrictInProof_63 b hRestrict_31 hRestrict_42 hRelationIdentity hEmbedIdentity_2 hClearSIdentity hLangConditionIdentity
+  have argumentInProof_291 := s.rootHeightLeParamHeight b hRestrict_26
+  have hRestrict := s.restrictInProof_63 b hRestrict_31 hRestrict_42 hRelationIdentity hEmbedIdentity_2 hClearSIdentity argumentInProof_291
   have hRestrict_29 := s.restrictInProof_76 b
   have hRestrict_24 := s.restrictInProof_90 b
   have hRestrict_12 := s.restrictInProof_56 b

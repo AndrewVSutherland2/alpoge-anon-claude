@@ -35,7 +35,7 @@ theorem wideAlgebra : EffectiveFormLiftCondition_7 := by
   set T : ℕ := k + a * k + (d + 1 + E) * PullBindCondition + 2 * W₀ with hT
   set A : ℕ := c₀ * T + 1 + a' * W₀ + d * a' * W₀ with hA
   set Γ : ℕ → ℕ := fun j => 4 * A * g * (4 * W₀ * d * g + 1) ^ j with hΓ
-  have hPullEqSubmoduleSystem : ∀ j, (A : ℝ) + W₀ * d * ∑ i ∈ Finset.range j, (Γ i : ℝ) ≤ r / 4 * Γ j :=
+  have argumentInProof_301 : ∀ j, (A : ℝ) + W₀ * d * ∑ i ∈ Finset.range j, (Γ i : ℝ) ≤ r / 4 * Γ j :=
     rangeLeMul_2 A W₀ d g hr
   set rangeInProof_120 : ℕ := ∑ j ∈ Finset.range d, Γ j with hRangeEqBy_7
   set K₁ : ℕ := k + d * (2 * PullBindCondition + W₀ + m * W₀ + m.factorial) with hK₁
@@ -155,7 +155,7 @@ theorem wideAlgebra : EffectiveFormLiftCondition_7 := by
     have h3 := mul_le_mul_of_nonneg_left hWideIdentity (by positivity : (0 : ℝ) ≤ N₂ + 1)
     linarith
   refine ⟨ρ, ?_, wittVectorDivisibility_2 finrankCastPos hG wide algebra short bound den num e u hn hg1
-    (by omega) (by omega) hden hnum hr0 hr1 (min_le_left _ _) hCLeSetoidSmul monicInProof_36 hSumMemRange hT hA hPullEqSubmoduleSystem hK₁ le_rfl
+    (by omega) (by omega) hden hnum hr0 hr1 (min_le_left _ _) hCLeSetoidSmul monicInProof_36 hSumMemRange hT hA argumentInProof_301 hK₁ le_rfl
     hValuePos_46 kInProof algebraMapInProof_148 algebraMapInProof_170 hEqInProof_46 hWideBound⟩
   rw [hρ, mul_one_div, le_div_iff₀ hIdealEqPosOfNeZero, one_mul]
   exact_mod_cast isOfFinAddOrderInProof_5

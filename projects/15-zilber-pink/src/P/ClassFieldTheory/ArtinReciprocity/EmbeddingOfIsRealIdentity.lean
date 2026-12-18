@@ -198,7 +198,7 @@ theorem embeddingOfIsRealIdentity (hH : NumberFieldDifferentiableCondition) (h�
       (Ideal.mem_sup_right hEvalEqEvalMapAlgebraMap)
   have idealInProof_74 : ∀ P : Ideal (𝓞 E), P.IsMaximal → Ideal.span {γ} ≤ P →
       ¬ IdealIsMaximalCondition K L' (P.under (𝓞 K)) := by
-    intro P hP hGamEqMeasurableRealToNNReal isDedekindDomainHeightOneSpectrum_8
+    intro P hP hGamEqMeasurableRealToNNReal argumentInProof_385
     have hIdealIdentity_54 : γ ∈ P := hGamEqMeasurableRealToNNReal (Ideal.mem_span_singleton_self γ)
     have hIsMaximalEqIdeal : (P.under (𝓞 K)).IsMaximal := Ideal.IsMaximal.under _ _
     have h1 : γ - 1 ∈ P := by
@@ -209,7 +209,7 @@ theorem embeddingOfIsRealIdentity (hH : NumberFieldDifferentiableCondition) (h�
         exact (Ideal.span_singleton_le_iff_mem P).mpr hQP hEvalEqEvalMapAlgebraMap
       · have hL : IdealIsMaximalCondition K L (P.under (𝓞 K)) := by
           by_contra hltImpl
-          exact hunr _ hIsMaximalEqIdeal hQp hltImpl isDedekindDomainHeightOneSpectrum_8
+          exact hunr _ hIsMaximalEqIdeal hQp hltImpl argumentInProof_385
         have hmp : m ≤ P.under (𝓞 K) := hFindEqFindMin.trans ((hIntNorm_3 _ hIsMaximalEqIdeal).mpr hL)
         exact Ideal.map_le_iff_le_comap.mpr hmp measurableInProof_42
     have h3 := P.sub_mem hIdealIdentity_54 h1

@@ -62,10 +62,10 @@ theorem expLeLog_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
   obtain ⟨hPowBound_159, C₂, toBlocksInProof_2⟩ := existsMatrixCard_2 hH
   obtain ⟨matrixInProof_23, spanCondition_9⟩ := existsNeZeroLog_13
   obtain ⟨cf, hSubalgebraIdentity_5⟩ := oneBound_137
-  obtain ⟨hArtinLSeriesLog, C₃, hSup⟩ := mLeLog_2 hH
+  obtain ⟨argumentInProof_273, C₃, hSup⟩ := mLeLog_2 hH
   obtain ⟨hSide_5, C₄, hEInProof_25⟩ := uLeLog hH
   obtain ⟨hPowBoundMatrix, hFactorialEqBy_2⟩ := powBoundInProof_55 (matrixInProof_23 + cf + 10 ^ 6)
-  refine ⟨hScIdentity_24 + hPowBound_159 + hArtinLSeriesLog + hSide_5 + hPowBoundMatrix, C₁ + C₂ + C₃ + C₄ + (matrixInProof_23 + cf + 10 ^ 6), 10 ^ 12 * (C + 1),
+  refine ⟨hScIdentity_24 + hPowBound_159 + argumentInProof_273 + hSide_5 + hPowBoundMatrix, C₁ + C₂ + C₃ + C₄ + (matrixInProof_23 + cf + 10 ^ 6), 10 ^ 12 * (C + 1),
     by linarith only [hcomapImpl], ?_⟩
   intro ce hce
   obtain ⟨c₁, hE⟩ := schemeInProof_22 ce (by omega)

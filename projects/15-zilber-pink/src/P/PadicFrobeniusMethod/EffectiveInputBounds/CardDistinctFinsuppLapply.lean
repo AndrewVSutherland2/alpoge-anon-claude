@@ -39,8 +39,8 @@ theorem mulMemTop_2 {S : EvenAevalIdentityValuationData} (cardDistinct : Special
   obtain ⟨c₃, cardDistinct⟩ := cardDistinct D cr
   obtain ⟨c₂, finsuppLapply_3⟩ := finsuppLapply_3 D cr
   obtain ⟨c₄, c0, nu⟩ := nLePow_14 c₁ c₂ c₃
-  choose ce hRelativeInequalityAtIdentity condInr using fun d => (condInr d 3).ex
-  choose cjImpl hRelativeInequalityAtIdentity mvPowerSeriesDegree using fun d => (mvPowerSeriesDegree D _ s K N g d 3 fd).ex
+  choose ce argumentInProof_314 condInr using fun d => (condInr d 3).ex
+  choose cjImpl argumentInProof_314 mvPowerSeriesDegree using fun d => (mvPowerSeriesDegree D _ s K N g d 3 fd).ex
   refine ⟨∑ d ∈ Finset.range (s.s.N + 1), c₄ * (ce d + 1) * cjImpl d,
     fun ξ y E k η U t Λ q c B n θ X on hi ho A de q1Impl q2Impl hk f e x1 x2Impl powBoundInProof_2 => ?_⟩
   obtain ⟨I, ψ, ψ', W, W', Z, m, m', hI, l, inj, f1, f2, hR⟩ := fl D _ s K N g ξ y E Λ q c n θ on q1Impl q2Impl hk f e
@@ -94,7 +94,7 @@ theorem cardDistinctFinsuppLapply (ch : PureShimura.N.EqvSymCondition) : Submodu
   intro S cardDistinct finsuppLapply_3 ta _ primeInProof valuationLtIsAlgebraic gt condInr fl mvPowerSeriesDegree li D G _ cr
   have existsCastSubmatrix := G.addGtCard.2.2.2
   obtain ⟨c₁, ta⟩ := ta D
-  choose c₂ hRelativeInequalityAtIdentity co using fun g => (mulMemTop_2 (s := G.tosubmoduleInProof_7) cardDistinct finsuppLapply_3 primeInProof condInr fl mvPowerSeriesDegree cr g existsCastSubmatrix.fin.2.1 c₁).ex
+  choose c₂ argumentInProof_314 co using fun g => (mulMemTop_2 (s := G.tosubmoduleInProof_7) cardDistinct finsuppLapply_3 primeInProof condInr fl mvPowerSeriesDegree cr g existsCastSubmatrix.fin.2.1 c₁).ex
   obtain ⟨c₃, b3Impl⟩ := PureShimuraBounds.EffectiveWitnesses.matrixGtUpperBounds_2 (S := (PureShimuraBounds.EffectiveWitnesses.IsOpenIsConnectedCondition S D).depGt ((PureShimuraBounds.Y.subringInProof_5 D).depGt (PureShimuraBounds.Y.subringInProof_5 G))) existsCastSubmatrix.fin.1 c₂ fun _ m => PureShimuraBounds.EffectiveWitnesses.subringInProof_201 (g := G) m
   obtain ⟨c₄, li⟩ := li G.tosubmoduleInProof_7 fun a h => by
     obtain ⟨g, -, ξ, E, on⟩ := existsCastSubmatrix.gen D.y₀ (mem_connectedComponentIn D.mem)

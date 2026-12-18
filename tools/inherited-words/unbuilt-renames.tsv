@@ -6,3 +6,5 @@ project-zeros	P.ArtinLFunctions.GaloisRepresentations.Isomorphic20	72	isomorphic
 project-zeros	P.ArtinLFunctions.GaloisRepresentations.Isomorphic20	109	isomorphicImpl_2	homQuotientEquivInvariants	18 December 2026
 project-zeros	P.DedekindZetaFunctions.GaloisLocalIndex.AbcAndLogarithmicRadicalBoundIff	15	abcAndLogarithmicRadicalBoundIff_2	exists_monoidHom_ker_le_pUnits	18 December 2026
 project-zeros	P.DedekindZetaFunctions.GaloisLocalIndex.IndexDistinct	35	abcAndLogarithmicRadicalBoundIff_2	exists_monoidHom_ker_le_pUnits	18 December 2026
+project-zeros	P.ArtinLFunctions.ArtinHolomorphy.DeductionArtinLSeries	4	artinLSeries_83	RayClassGRH	18 December 2026
+project-zeros	P.ArtinLFunctions.ArtinHolomorphy.DeductionArtinLSeries	9	artinLSeries_83	RayClassGRH	18 December 2026

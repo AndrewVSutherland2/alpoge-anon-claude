@@ -37,8 +37,8 @@ theorem factorialBoundRel_2 (rel : ChevalleyGroups.MvPolynomialTopCondition_23) 
     exact ⟨(algebraMap _ ℂ).mapMatrix P⁻¹, by rw [← e, ← map_mul, mul_nonsing_inv _ u₀, map_one],
       fun i j => mem_algebraicClosure_iff.1 (P⁻¹ i j).2⟩
   have bQ := PureShimuraBounds.EffectiveWitnesses.sizeBoundAtSubring i₀
-  choose c hRelativeInequalityAtIdentity hc using fun x : Fin D.n × Fin D.n => (matrixSubring_39 (al x.1 x.2)).ex
-  choose c' hRelativeInequalityAtIdentity hc' using fun x : Fin D.n × Fin D.n => (matrixSubring_39 (hIsAlgebraicIdentity x.1 x.2)).ex
+  choose c argumentInProof_314 hc using fun x : Fin D.n × Fin D.n => (matrixSubring_39 (al x.1 x.2)).ex
+  choose c' argumentInProof_314 hc' using fun x : Fin D.n × Fin D.n => (matrixSubring_39 (hIsAlgebraicIdentity x.1 x.2)).ex
   refine ⟨c₁ + c₂ + c₃ + Finset.univ.sup c + Finset.univ.sup c' + 3, by positivity, fun p _ e eg l d α h => ?_⟩
   subst eg
   have h3 : 3 < p := by omega

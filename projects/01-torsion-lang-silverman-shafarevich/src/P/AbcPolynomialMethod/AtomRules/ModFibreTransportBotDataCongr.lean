@@ -51,7 +51,7 @@ theorem primesRes_2 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n :
   have hAddBound_17 : 2 * t ^ b ≤ J ^ 10 := by
     nlinarith [pow_le_pow_right₀ (by linarith : 1 ≤ J) (by norm_num : 2 ≤ 10)]
   let StepCondition (P : Nat.Primes) : Prop := J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10
-  choose ζ' ξ hComapSubmoduleIdentity_2 hcont using fun (P : Nat.Primes) (h : StepCondition P) =>
+  choose ζ' ξ argumentInProof_281 hcont using fun (P : Nat.Primes) (h : StepCondition P) =>
     existsLam_3 (hKN P h.1 h.2).2 hη.le (nonemptyIffNeEmptyEmpty h0 h1 hη existsCongr hL small)
       (lowIooSubsetIooSubset h0 h1 hη existsCongr hlowImpl (hAddBound_17.trans h.1)) (cardBound_21 h0 h1 hη existsCongr)
       (lam := leCeilPrimes b t) fun l hl => (hmem l hl).2.trans Arithmetic.E.LeFloorIffPrimesTheory.logBound_17
@@ -64,7 +64,7 @@ theorem primesRes_2 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n :
   · rw [subringMembership, inv_pow, div_inv_eq_mul]
   · funext σ _
     exact dite_eq_left ⟨h, h'⟩
-  · refine (hComapSubmoduleIdentity_2 P ⟨h, h'⟩).congr ?_ ?_ <;> funext σ _ <;> exact dite_eq_left ⟨h, h'⟩
+  · refine (argumentInProof_281 P ⟨h, h'⟩).congr ?_ ?_ <;> funext σ _ <;> exact dite_eq_left ⟨h, h'⟩
   · refine (hcont P ⟨h, h'⟩).congr ?_ ?_
     · funext σ _
       exact dite_eq_left ⟨h, h'⟩

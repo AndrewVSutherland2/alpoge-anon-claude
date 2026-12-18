@@ -75,9 +75,9 @@ theorem zModGtX (hH : NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ 
   have h1 := hyp j (submoduleZMod_41 ch X₁ E X') hUV
   have h2 := hR c hc w hw sc g S z separableInProof_20 σ N a q Ω hLinearIndependentGt J ch q' submoduleInProof_35 m Q A hQ hLogLePow_11 hA hNBound_4 hLogBound_45 X₁ E X' hU j
   rw [← logHeightInProof_10] at h2
-  have hArtinLSeriesIdentity_3 : w.spanUniv_7 N J (fun k ω => onePointSubfield_5 N ch q q' submoduleInProof_35 (C ω, Z ω) k) = w.spanUniv_7 N J (submoduleZMod_41 ch X₁ E X') := by
+  have argumentInProof_266 : w.spanUniv_7 N J (fun k ω => onePointSubfield_5 N ch q q' submoduleInProof_35 (C ω, Z ω) k) = w.spanUniv_7 N J (submoduleZMod_41 ch X₁ E X') := by
     congr 1; funext k ω; exact hrm k ω
-  rw [hArtinLSeriesIdentity_3] at hy₀
+  rw [argumentInProof_266] at hy₀
   set y := w.spanUniv_7 N J (submoduleZMod_41 ch X₁ E X') with hy
   set t : ℝ := expInProof_25 sc g with ht
   set x := t.toNNReal • entropyFiltration w.A.toGaussianGeometry C with hx

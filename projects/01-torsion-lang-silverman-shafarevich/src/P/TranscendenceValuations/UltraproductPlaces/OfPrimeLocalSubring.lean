@@ -1491,7 +1491,7 @@ theorem finrankIdentity_81 [Algebra K L] [IsScalarTower k K L] [FiniteDimensiona
   have hsum := Ideal.sum_ramification_inertia (integralClosure (valuationSubringInProof_12 v) L) K L hp0
   set p := IsLocalRing.maximalIdeal (valuationSubringInProof_12 v) with hSpanIdentity
   set T := IsDedekindDomain.primesOverFinset p (integralClosure (valuationSubringInProof_12 v) L) with hT
-  have hIsDedekindDomainIff : ∀ P, P ∈ T ↔ P.IsPrime ∧ P.LiesOver p := fun P => by
+  have argumentInProof_289 : ∀ P, P ∈ T ↔ P.IsPrime ∧ P.LiesOver p := fun P => by
     rw [hT, IsDedekindDomain.mem_primesOverFinset_iff hp0]
     exact ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
   choose W hW using fun (P : IsDedekindDomain.HeightOneSpectrum (integralClosure (valuationSubringInProof_12 v) L)) =>
@@ -1500,8 +1500,8 @@ theorem finrankIdentity_81 [Algebra K L] [IsScalarTower k K L] [FiniteDimensiona
     apply IsDedekindDomain.HeightOneSpectrum.valuation_injective (K := L)
     rw [← hW P, ← hW Q, h]
   let H : T → IsDedekindDomain.HeightOneSpectrum (integralClosure (valuationSubringInProof_12 v) L) := fun P =>
-    ⟨P.1, ((hIsDedekindDomainIff P.1).1 P.2).1, by
-      haveI := ((hIsDedekindDomainIff P.1).1 P.2).2
+    ⟨P.1, ((argumentInProof_289 P.1).1 P.2).1, by
+      haveI := ((argumentInProof_289 P.1).1 P.2).2
       exact Ideal.ne_bot_of_liesOver_of_ne_bot hp0 P.1⟩
   have hInjectiveEqSubtype_8 : Function.Injective H := fun P Q h => Subtype.ext (congrArg (·.asIdeal) h)
   let submoduleInProof_12 : PlaceImpl k L → Ideal (integralClosure (valuationSubringInProof_12 v) L) := fun w =>
@@ -1518,7 +1518,7 @@ theorem finrankIdentity_81 [Algebra K L] [IsScalarTower k K L] [FiniteDimensiona
       obtain ⟨P, hP, hlo⟩ := valuationIdentity_181 v (S := integralClosure (valuationSubringInProof_12 v) L) w e' h
       have hwP : w = W P := PlaceImpl.ext (by rw [hP, hW P])
       subst hwP
-      have hPdimT : P.asIdeal ∈ T := (hIsDedekindDomainIff _).2 ⟨P.isPrime, hlo⟩
+      have hPdimT : P.asIdeal ∈ T := (argumentInProof_289 _).2 ⟨P.isPrime, hlo⟩
       refine ⟨Finset.mem_image.2 ⟨⟨P.asIdeal, hPdimT⟩, Finset.mem_attach _ _, ?_⟩, ?_⟩
       · congr 1
       · have hl := toAlgHomIsLocalRing v P (W P) (hW P)
@@ -1530,19 +1530,19 @@ theorem finrankIdentity_81 [Algebra K L] [IsScalarTower k K L] [FiniteDimensiona
         exact_mod_cast h1.symm.trans h2
     · rintro ⟨hw, rfl⟩
       obtain ⟨P, -, rfl⟩ := Finset.mem_image.1 hw
-      haveI : (H P).asIdeal.LiesOver p := ((hIsDedekindDomainIff P.1).1 P.2).2
+      haveI : (H P).asIdeal.LiesOver p := ((argumentInProof_289 P.1).1 P.2).2
       beta_reduce
       rw [hMvPolynomialEqZero_2]
       exact toAlgHomIsLocalRing v (H P) (W (H P)) (hW _)
   · intro w hw ψ hψ
     obtain ⟨P, -, rfl⟩ := Finset.mem_image.1 hw
-    haveI : (H P).asIdeal.LiesOver p := ((hIsDedekindDomainIff P.1).1 P.2).2
+    haveI : (H P).asIdeal.LiesOver p := ((argumentInProof_289 P.1).1 P.2).2
     beta_reduce
     rw [hMvPolynomialEqZero_2]
     exact isLocalRingIdentity_12 v (H P) (W (H P)) (hW _) ψ hψ
   · intro w hw
     obtain ⟨P, -, rfl⟩ := Finset.mem_image.1 hw
-    haveI : (H P).asIdeal.LiesOver p := ((hIsDedekindDomainIff P.1).1 P.2).2
+    haveI : (H P).asIdeal.LiesOver p := ((argumentInProof_289 P.1).1 P.2).2
     beta_reduce
     rw [hMvPolynomialEqZero_2]
     exact Ideal.inertiaDeg'_pos p (H P).asIdeal

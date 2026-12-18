@@ -221,14 +221,14 @@ theorem mulVecHshape_2 (hT : KroneckerSymmetricSeparationData) {K L : Type} [Fie
       obtain ⟨ValuationAlgebraMapCondition, hFactorialBound, hRamificationIdx_9, hCand⟩ := mulVecMatrix hT ι p hp (W g) (e g) (he g)
         (τ g) (hτ g) (hΔ g) l hl hLBound hlpImpl ιM algebraMapInProof_164 q hq w hw w' hw' hgen σ hσ (M g) (hM g) (g' • τ₁) _
         hA₂ hRamificationIdx_2 j₀ hMulStrictBound hValuationEqBy_28 hmatchImpl
-      obtain ⟨τ₀, hSiegelIdentity_10, hRamificationIdx_10⟩ : ∃ τ₀ : Fin 2 → ℍ, τ₀ s = τ s ∧ τ₀ g = g' • τ₁ :=
+      obtain ⟨τ₀, argumentInProof_354, hRamificationIdx_10⟩ : ∃ τ₀ : Fin 2 → ℍ, τ₀ s = τ s ∧ τ₀ g = g' • τ₁ :=
         ⟨fun i => if i = s then τ s else g' • τ₁, by simp, by simp [Ne.symm hsg]⟩
       obtain ⟨B, hB⟩ : ∃ B : Fin 2 → Matrix (Fin 2) (Fin 2) ℤ, ∀ i, (B i).det = l ∧
           NullCondition (B i) (τ₀ i) (τ₀ i) ∧ (B i).map ((↑) : ℤ → ZMod p) = M i := by
         refine ⟨fun i => if i = s then As else ValuationAlgebraMapCondition, fun i => ?_⟩
         by_cases hi : i = s
         · subst hi
-          simp only [↓reduceIte, hSiegelIdentity_10]
+          simp only [↓reduceIte, argumentInProof_354]
           exact ⟨hAs, hRamificationIdx_5, hRamificationIdx_11⟩
         · have hig := hfin i s g hi hsg
           simp only [hi, ↓reduceIte]
@@ -254,7 +254,7 @@ theorem mulVecHshape_2 (hT : KroneckerSymmetricSeparationData) {K L : Type} [Fie
           w'.valuation Mf (algebraMap L Mf (xRepAlgebraMap k p (W g) (e g v)) - x) < 1 := by
         rw [hRamificationIdx_10]; exact hmatchImpl
       exact corollariesInProof_139 hT ι p hp W hΔ e he τ hτ hR ψ hψ ht ρ hρ hOneBound_25 l hl hLBound hlpImpl ιM
-        algebraMapInProof_164 hζ hcmImpl q hq w hw w' hw' ϖ hϖ s g hsg hs τ₀ hSiegelIdentity_10 _ hA₂ nullCondition_18 j₀ hRamificationIdx hZMod_9 X₀ hValuationIdentity_3 K₀
+        algebraMapInProof_164 hζ hcmImpl q hq w hw w' hw' ϖ hϖ s g hsg hs τ₀ argumentInProof_354 _ hA₂ nullCondition_18 j₀ hRamificationIdx hZMod_9 X₀ hValuationIdentity_3 K₀
         (fun k hk1Impl hKBound => naturalInProof_53 k hk1Impl (hRangeFilterMembership k hKBound)) hgen aevalInProof_80
     by_cases h0 : jInv (W 0) = 0 ∨ jInv (W 0) = 1728 <;>
       by_cases h1 : jInv (W 1) = 0 ∨ jInv (W 1) = 1728

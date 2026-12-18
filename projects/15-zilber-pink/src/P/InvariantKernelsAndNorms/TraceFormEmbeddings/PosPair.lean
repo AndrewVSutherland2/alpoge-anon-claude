@@ -34,12 +34,12 @@ theorem posPair (existsMemPtsSubMembership : MvPolynomialTopCondition_54) (mapMa
   obtain ⟨zeroLocusGt, elimInProof_5, existsMemPtsSubMembership⟩ := (existsMemPtsSubMembership n).ex
   obtain ⟨_, _, -, mapMapEvalEq⟩ := mapMapEvalEq D₀ y₀ t₀ existsMvPolynomialIdeal.cut n
   obtain ⟨caImpl, boundedDegreePolynomial, isIntegralDistinct_6⟩ := (isIntegralDistinct_6 (n * n)).ex
-  choose addBound_2 hRelativeInequalityAtIdentity hct using fun i => (Bc.matrixEqPow_8 s₀ (existsMvPolynomialIdeal.cut.inv i).2.2.1).ex
+  choose addBound_2 argumentInProof_314 hct using fun i => (Bc.matrixEqPow_8 s₀ (existsMvPolynomialIdeal.cut.inv i).2.2.1).ex
   generalize hK : N + 1 + (zeroLocusGt + 1) * caImpl = K
-  have bbImpl := PureShimuraBounds.W.ContainsSpecialLinearCondition_4.fin (k := PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 24) bN b1Impl b2Impl elimInProof_5 boundedDegreePolynomial hRelativeInequalityAtIdentity (by decide)
+  have bbImpl := PureShimuraBounds.W.ContainsSpecialLinearCondition_4.fin (k := PureShimuraBounds.SizeBounds.mvPolynomialInProof_3 24) bN b1Impl b2Impl elimInProof_5 boundedDegreePolynomial argumentInProof_314 (by decide)
   rw [hN, hK] at bbImpl
   refine .intro _ (b := bbImpl) (.intro q (b := ⟨fun R s => (mulSumProdUnivTwo.mono (by decide)).le R s.1⟩) fun D ι X t s₁ totalDegreeIffEval b ex => ?_)
-  clear bbImpl mulSumProdUnivTwo bN b1Impl b2Impl elimInProof_5 boundedDegreePolynomial hRelativeInequalityAtIdentity hN
+  clear bbImpl mulSumProdUnivTwo bN b1Impl b2Impl elimInProof_5 boundedDegreePolynomial argumentInProof_314 hN
   generalize hc : K * 20 + (addBound_2 0 + addBound_2 1 + C₁ + n * n * N ^ 2 * C₂ * m₀) = c
   have finrankEqSubmodule : ∀ {i j}, i ≤ j → (X + 2) ^ i ≤ (X + 2) ^ j := Nat.pow_le_pow_right (by omega)
   obtain ⟨factorialBound, -, fderivEqAdd, lieLeNorm⟩ := mapMapEvalEq D ι X t s₁ totalDegreeIffEval b ex

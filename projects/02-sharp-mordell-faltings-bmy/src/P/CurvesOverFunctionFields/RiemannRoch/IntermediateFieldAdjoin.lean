@@ -164,7 +164,7 @@ theorem intermediateFieldAdjoin_27 : PlaceConditionCondition_12 := by
   obtain ⟨Q, hQ⟩ := Infinite.exists_notMem_finset S
   obtain ⟨T, hT, hsum⟩ := hSR k L F (Q.finitePlaceEqFinrank L)
   have hLogLePow_11 : Q ∈ T := (hT Q).1 rfl
-  have isDedekindDomainHeightOneSpectrum_8 : Q.hasDerivAtEqEta L = 1 := hS Q hQ
+  have argumentInProof_385 : Q.hasDerivAtEqEta L = 1 := hS Q hQ
   have hrank : 2 ≤ Module.finrank L F := by
     have h1 : 0 < Module.finrank L F := Module.finrank_pos
     have h2 : Module.finrank L F ≠ 1 := fun h =>
@@ -174,7 +174,7 @@ theorem intermediateFieldAdjoin_27 : PlaceConditionCondition_12 := by
     by_contra h
     push Not at h
     have coefficientNormInProof : T = {Q} := Finset.eq_singleton_iff_unique_mem.mpr ⟨hLogLePow_11, h⟩
-    rw [coefficientNormInProof, Finset.sum_singleton, isDedekindDomainHeightOneSpectrum_8] at hsum
+    rw [coefficientNormInProof, Finset.sum_singleton, argumentInProof_385] at hsum
     omega
   obtain ⟨f, hFLNePolynomial, rEqZero, h1, h2⟩ := hsep Q Q₂ hNeInProof.symm
   have hValueEqZero_26 : (⟨f, hFLNePolynomial⟩ : L) ≠ 0 := fun h => rEqZero (congrArg Subtype.val h)
@@ -183,7 +183,7 @@ theorem intermediateFieldAdjoin_27 : PlaceConditionCondition_12 := by
   rw [(hT Q₂).2 hLogLePow_18] at r2
   have hmapImpl : algebraMap L F ⟨f, hFLNePolynomial⟩ = f := rfl
   rw [hmapImpl] at r1 r2
-  rw [isDedekindDomainHeightOneSpectrum_8] at r1
+  rw [argumentInProof_385] at r1
   push_cast at r1
   have hr0 : (0 : ℤ) ≤ (Q₂.hasDerivAtEqEta L : ℤ) := Int.natCast_nonneg _
   nlinarith

@@ -81,7 +81,7 @@ theorem matrixEqCard_7
     obtain ⟨I, y', hyy', hSubmoduleMatrixIdentity_19, hHyy_3⟩ := distLtSubmoduleSystem h y hε
     obtain ⟨J, q, hpq, hCardIdentity_5, realInProof_60⟩ := distLtSubmoduleSystem h p hε
     obtain ⟨I', g, hdisj, -, hf, ho⟩ := ArithmeticProofFramework.KerMkEqBijectiveOfFiniteTheory.disjointEqMove (I ∪ J)
-    have hSubmoduleSystemIdentity_4 : ∀ a, SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration h.W.F I') Unit ((g • q).step a) := fun a => by
+    have argumentInProof_376 : ∀ a, SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration h.W.F I') Unit ((g • q).step a) := fun a => by
       rw [stepEqAct_2]
       exact HyyExistsDistLtTheory.submoduleSystemApp _ (fun S hS => actMembership hf ho hS)
         (HyyExistsDistLtTheory.memRestrictTotalDegree (moveSubset Finset.subset_union_right) (realInProof_60 a))
@@ -92,7 +92,7 @@ theorem matrixEqCard_7
       · rw [stepEqAct_2]
         exact (hCardIdentity_5.2 a).act_app g
     have disjointInProof_23 : Disjoint I I' := Finset.disjoint_of_subset_left Finset.subset_union_left hdisj
-    have hz := hip I I' disjointInProof_23 y' (g • q) hSubmoduleMatrixIdentity_19 huF hHyy_3 hSubmoduleSystemIdentity_4
+    have hz := hip I I' disjointInProof_23 y' (g • q) hSubmoduleMatrixIdentity_19 huF hHyy_3 argumentInProof_376
     rw [finsum_eq_sum_of_fintype] at hz
     refine ⟨(y', g • q), ?_, ?_⟩
     · simp only [Φ, Set.mem_preimage, Set.mem_singleton_iff]

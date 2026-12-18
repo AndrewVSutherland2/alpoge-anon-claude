@@ -61,11 +61,11 @@ theorem hSpecInr : CorollariesCondition_392 := by
     rw [one_smul] at h1
     rw [toBlocksInProof_2, hSelfOfNhds_3 _ hlpImpl hModLtIdentity, h1, ← constantCoeffIdentity_6 (f (l % p)), ← hPowerSeriesIdentity_16, matrixZMod_46,
       hPowerSeriesIdentity_18, constantCoeffIdentity_6]
-  obtain ⟨τ, τ₀, A, B, C', D, isSymmInProof_32, hSiegelEqBy, hCardLeG, inlInProof_57, hdetImpl, hMulLeAdd, hfix, hHahnSeries_50⟩ :=
+  obtain ⟨τ, τ₀, A, B, C', D, isSymmInProof_32, argumentInProof_350, hCardLeG, inlInProof_57, hdetImpl, hMulLeAdd, hfix, hHahnSeries_50⟩ :=
     hMod j₀ p S f a b l θ hj hp hPBound lmulCharpoly_4 (fun k hk hk' ↦ (hf k hk hk').1)
       (hS.mono fun t ht ↦ ⟨ht.1, ht.2.2⟩) hLogBound_36
   have hDetEqLtOfLtOfLe : 0 < A * D - B * C' := by rw [hdetImpl]; exact_mod_cast hp.pos
-  obtain ⟨ψ, hAnalyticAtEqContDiffAtImplicit, finsuppSingle_54, hHahnSeries_34, hiso⟩ := memStabilizerIff j₀ τ₀ A B C' D hj isSymmInProof_32 hSiegelEqBy hMulLeAdd hDetEqLtOfLtOfLe hfix
+  obtain ⟨ψ, hAnalyticAtEqContDiffAtImplicit, finsuppSingle_54, hHahnSeries_34, hiso⟩ := memStabilizerIff j₀ τ₀ A B C' D hj isSymmInProof_32 argumentInProof_350 hMulLeAdd hDetEqLtOfLtOfLe hfix
   have hdefImpl := skelInProof_7 (j₀ : ℂ) ψ τ₀ A B C' D isSymmInProof_32 hDetEqLtOfLtOfLe hMulLeAdd hAnalyticAtEqContDiffAtImplicit hHahnSeries_34 hiso
   have hDerivIdentity_3 := computableInProof_172 (j₀ : ℂ) (deriv ψ 0) ψ hAnalyticAtEqContDiffAtImplicit finsuppSingle_54 rfl hdefImpl
   have hG0Impl : jInv (weierstrassCurve_2 j₀ (0 : ℂ)) = j₀ := by

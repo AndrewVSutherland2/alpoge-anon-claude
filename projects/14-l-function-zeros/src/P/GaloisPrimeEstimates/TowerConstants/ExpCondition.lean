@@ -62,7 +62,7 @@ theorem existsNeZeroLogCondition (hP : NeZeroAlgebraMapCondition) : ∃ κ : ℕ
           (∑ x, g.β * Real.exp (tA (hEquiv x).1 * g.η) * Real.log (q x) +
             Fintype.card σ * (4 * ((m : ℝ) ^ 2 * wd)) * (200 * ℓ) ^ (κ + 3))
           ((m : ℝ) ^ 2)⁻¹ := by
-  obtain ⟨infinitePlaceInProof, hInfinitePlaceNonneg, hArtinLSeriesIdentity_3⟩ := expBound_11 hP
+  obtain ⟨infinitePlaceInProof, hInfinitePlaceNonneg, argumentInProof_266⟩ := expBound_11 hP
   refine ⟨max infinitePlaceInProof 31, le_max_of_le_right (by norm_num), ?_⟩
   intro w ω g L m h k Y ℓ S G wd sc iA tA σ _ _ hEquiv q _ hR hE hω hn hlo hY hT hτ he containsSpecialLinearLog hq hNatDegreeStrictBound J
   subst hω
@@ -88,7 +88,7 @@ theorem existsNeZeroLogCondition (hP : NeZeroAlgebraMapCondition) : ∃ κ : ℕ
     intro a
     have hb : LogCondition infinitePlaceInProof sc.ω m ℓ S wd 1 (q (hEquiv.symm (a₀, a))) :=
       logCondition hS1 hw1 hm1 hInfinitePlaceEqLeMaxLeft (containsSpecialLinearLog _)
-    have := hArtinLSeriesIdentity_3 w sc.ω g L m h k Y (q (hEquiv.symm (a₀, a))) ℓ S G wd _ _ hR₀ hb hj₁ hj₁₂ htop
+    have := argumentInProof_266 w sc.ω g L m h k Y (q (hEquiv.symm (a₀, a))) ℓ S G wd _ _ hR₀ hb hj₁ hj₁₂ htop
     rw [hI, ht]
     exact mGe_2 (funext fun α => (hqa a α).symm) this
   have hConstantCoeffEqZero : ∀ μ, 0 ≤ logExp_4 g L m ℓ wd μ := valueNonneg_83 g L m hLogEqLeTrans wd

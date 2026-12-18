@@ -62,8 +62,8 @@ theorem existsNumberFieldIsGalois {K L : Type} [Field K] [NumberField K] [Field 
     hμ.toInteger, hμ.toInteger_isPrimitiveRoot, ?_, ?_⟩
   · intro g hGLeSize hAevalEqAlgebraMap_8
     exact galInProof_11 g hGLeSize (congrArg Subtype.val hAevalEqAlgebraMap_8)
-  · intro P hPmax hQP hPmax_2 isDedekindDomainHeightOneSpectrum_8
-    obtain ⟨P', hCyclotomic, hCyclotomic_2, hNeInProof⟩ := isDedekindDomainHeightOneSpectrum_8
+  · intro P hPmax hQP hPmax_2 argumentInProof_385
+    obtain ⟨P', hCyclotomic, hCyclotomic_2, hNeInProof⟩ := argumentInProof_385
     apply hNeInProof
     rw [Subgroup.eq_bot_iff_forall]
     intro g hg

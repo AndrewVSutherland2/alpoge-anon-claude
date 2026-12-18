@@ -95,19 +95,19 @@ theorem comapEqIcc (O : Option MemConstMaxMaxData) (hF : F.DepthCondition O) :
       G.d (.inl p) (.inr (p, q, r)) = r * F.d p q ∧ G.d (.inr (p, q, r)) (.inl q) = (1 - r) * F.d p q := by
   choose G hG elimPos hbdImpl hdivImpl using fun n : ℕ => F.comapEqFinrankExp hF n.succ_pos
   obtain ⟨H, hH, hmodImpl⟩ := existsTendstoFilter (hyperfilter ℕ) G fun a b => ⟨_, .of_forall fun n => hbdImpl n a b⟩
-  have hComapSubmoduleIdentity_3 : H.comap Sum.inl = F := by
+  have argumentInProof_282 : H.comap Sum.inl = F := by
     ext x
     refine tendsto_nhds_unique (hH { x with y := Sum.inl ∘ x.y }) (tendsto_const_nhds.congr fun n => ?_)
     rw [← elimPos n]
     rfl
-  refine ⟨H, fun O' h => hmodImpl O' (.of_forall fun n => hG n O' h), hComapSubmoduleIdentity_3, fun p q r hr => ?_⟩
+  refine ⟨H, fun O' h => hmodImpl O' (.of_forall fun n => hG n O' h), argumentInProof_282, fun p q r hr => ?_⟩
   have hErrBound : Tendsto (fun n : ℕ => (r + 1 / (n.succ : ℝ)) * F.d p q) (hyperfilter ℕ) (𝓝 ((r + 0) * F.d p q)) := by
     refine ((tendsto_const_nhds.add ?_).mul_const _).mono_left Nat.hyperfilter_le_atTop
     simpa using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
   have h₁ := le_of_tendsto_of_tendsto' (tendstoGt_3 hH _ _) hErrBound fun n => (hdivImpl n p q r hr).1
   have h₂ := le_of_tendsto' (tendstoGt_3 hH _ _) fun n => (hdivImpl n p q r hr).2
   have triImpl := H.addBound_12 (.inl p) (.inr (p, q, r)) (.inl q)
-  rw [← H.comapIdentity_4, hComapSubmoduleIdentity_3] at triImpl
+  rw [← H.comapIdentity_4, argumentInProof_282] at triImpl
   constructor <;> linarith
 
 private inductive VarNatNegPairCases (P : Type) : Type

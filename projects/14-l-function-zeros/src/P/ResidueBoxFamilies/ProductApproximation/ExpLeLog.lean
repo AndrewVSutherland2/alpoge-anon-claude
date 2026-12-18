@@ -64,8 +64,8 @@ theorem expLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
   obtain ⟨hScIdentity_24, hEInProof_20, C₁, hC₁, hrc⟩ := expLeLog_2 hH
   obtain ⟨isAdicCompleteIdeal_2, hA⟩ := ArtinLSeries.ProductFamilyEstimates.existsMatrixQ
   obtain ⟨hPowBound_159, hsfImpl⟩ := powBoundInProof_55 (hEInProof_20 + isAdicCompleteIdeal_2 + 8)
-  obtain ⟨hArtinLSeriesLog, hsup⟩ := ArtinLSeries.BoxShearEstimates.logInProof_10 hH
-  refine ⟨max hScIdentity_24 (max hPowBound_159 hArtinLSeriesLog), hEInProof_20 + isAdicCompleteIdeal_2 + 8, C₁ + 1, by linarith, ?_⟩
+  obtain ⟨argumentInProof_273, hsup⟩ := ArtinLSeries.BoxShearEstimates.logInProof_10 hH
+  refine ⟨max hScIdentity_24 (max hPowBound_159 argumentInProof_273), hEInProof_20 + isAdicCompleteIdeal_2 + 8, C₁ + 1, by linarith, ?_⟩
   intro ce hce
   obtain ⟨c₁, hMonoIdentity_12⟩ := hrc ce (le_trans (le_max_left _ _) hce)
   obtain ⟨c₂, hsf'⟩ := hsfImpl ce (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hce)

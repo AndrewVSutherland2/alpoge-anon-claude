@@ -139,7 +139,7 @@ theorem heIdeal : MatrixDetCondition_8 := by
     rw [← hc i]
     simp [B, mulVec, dotProduct]
   set J := Ideal.span (Set.range fun i : Fin 3 => (X i : SubfieldWittVectorCondition L) ^ (e + 1))
-  have hBLeSubmoduleSystem : ∀ j, B.det * F j ∈ J := by
+  have argumentInProof_276 : ∀ j, B.det * F j ∈ J := by
     intro j
     have hadj : B.det • F = B.adjugate *ᵥ (B *ᵥ F) := by
       rw [mulVec_mulVec, adjugate_mul, smul_mulVec, one_mulVec]
@@ -153,7 +153,7 @@ theorem heIdeal : MatrixDetCondition_8 := by
     rw [← hd, Finset.mul_sum]
     refine Ideal.sum_mem _ fun j _ => ?_
     rw [smul_eq_mul, mul_left_comm]
-    exact Ideal.mul_mem_left _ _ (hBLeSubmoduleSystem j)
+    exact Ideal.mul_mem_left _ _ (argumentInProof_276 j)
   let D : Matrix (Fin 3) (Fin 3) (SubfieldWittVectorCondition L) := diagonal fun i => X i ^ e
   have hD : D *ᵥ X = (B * A) *ᵥ X := by
     rw [← mulVec_mulVec, uniformPoints_4]

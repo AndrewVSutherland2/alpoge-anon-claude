@@ -65,13 +65,13 @@ theorem divLeOneCastNonneg_2 : CorollariesCondition_55 := by
   have hδ1 : δ ≤ 1 := by
     rw [hAddIdentity_8, div_le_one (by positivity)]
     linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
-  set K' : ℝ := ((max (K (szpiroIndex m)) 1 : ℕ) : ℝ) with maxSzpiroIndex_5
+  set K' : ℝ := ((max (K (szpiroIndex m)) 1 : ℕ) : ℝ) with argumentInProof_386
   have hFinrankIdentity_21 : 1 ≤ K' := by
-    rw [maxSzpiroIndex_5]
+    rw [argumentInProof_386]
     exact_mod_cast le_max_right _ _
   have hnatImpl : NaturalInequalityAt (δ / (36 + 5 * δ)) K' := by
     rw [← hε]
-    exact naturalInequalityAt (hK _) (by rw [maxSzpiroIndex_5]; exact_mod_cast le_max_left _ _)
+    exact naturalInequalityAt (hK _) (by rw [argumentInProof_386]; exact_mod_cast le_max_left _ _)
   have hε0 : 0 < δ / (36 + 5 * δ) := by positivity
   have hSubMemPow : δ / (36 + 5 * δ) < 1 / 5 := by
     rw [div_lt_iff₀ (by positivity)]

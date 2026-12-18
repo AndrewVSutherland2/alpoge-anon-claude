@@ -142,12 +142,12 @@ theorem finrankBoundLeSubmodule : ∀ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalReso
     have h0 : 0 ≤ radius (E.rangeInclusion s E.top D') := dist_nonneg
     exact (pow_le_pow_iff_left₀ h0 (by positivity) two_ne_zero).mp (by linarith)
   have maxBound_2 : radius u ≤ E.Z ^ 2 := by rw [← ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes E.S u]; exact instIsUltrametricDistMatrix
-  have hPowEqArtinLSeries : radius v ≤ E.Z ^ 2 := by rw [← ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes E.S v]; exact normedFieldEqNorm
+  have argumentInProof_300 : radius v ≤ E.Z ^ 2 := by rw [← ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes E.S v]; exact normedFieldEqNorm
   have oneLeMulOfOneLeOfOneLe : radius Y ≤ 2 * E.Z ^ 2 := by
     rw [hY, ArtinLSeries.LamDenseIsDenseLamData.SqrtDivSelfStripTheory.tendstoGtRes E.S]
     have := ArithmeticProofFramework.RadialMetricAction.distBound u v 0 0
     rw [ArithmeticProofFramework.RadialMetricAction.xIdentity] at this
-    unfold radius at maxBound_2 hPowEqArtinLSeries ⊢
+    unfold radius at maxBound_2 argumentInProof_300 ⊢
     linarith
   have hDistEqBy_40 : radius valueEqZero_27 ≤ radius Y + dist valueEqZero_27 Y := by
     unfold radius

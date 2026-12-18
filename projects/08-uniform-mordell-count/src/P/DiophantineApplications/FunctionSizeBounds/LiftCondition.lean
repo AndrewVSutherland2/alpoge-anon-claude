@@ -245,7 +245,7 @@ theorem liftCondition_125 : LiftCondition_144 := by
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap F K).injective
   refine (isIntegralIff_7 (F := F) t _).1 ?_
   intro O hc ht
-  obtain ⟨hunit, isDedekindDomainHeightOneSpectrum_8⟩ := hframesInProof F K P t y r D k O hK hmodImpl hmonImpl hDt hr hdvd hc ht
+  obtain ⟨hunit, argumentInProof_385⟩ := hframesInProof F K P t y r D k O hK hmodImpl hmonImpl hDt hr hdvd hc ht
   have hAO := eval₂_mem hc ht (oMembership_5 hmonImpl hmodImpl.root hc ht) A
   have hle : ∀ q : F[X], O.valuation (aeval t q) ≤ 1 := fun q =>
     (O.valuation_le_one_iff _).2 (aevalMemAdjoin hc ht q)
@@ -254,7 +254,7 @@ theorem liftCondition_125 : LiftCondition_144 := by
     rw [h, zero_dvd_iff] at hdvd
     exact pow_ne_zero k hr.ne_zero hdvd
   rcases (hle r).lt_or_eq with hlt | heq
-  · obtain ⟨e, π, he0, hEqnEqBy, hValueNeZero, primrecSuccPolynomial, hdisc, hreImpl, hlead⟩ := isDedekindDomainHeightOneSpectrum_8 hlt
+  · obtain ⟨e, π, he0, hEqnEqBy, hValueNeZero, primrecSuccPolynomial, hdisc, hreImpl, hlead⟩ := argumentInProof_385 hlt
     obtain ⟨a, hHlead_3, hva⟩ := natDegreeEqValuation hc ht hr hlt hValueNonneg_26
     have hq0Impl : O.valuation π ≠ 0 := (Valuation.ne_zero_iff _).2 hValueNeZero
     have hN : O.valuation (aeval t P.discr) = O.valuation π ^ ((e * a : ℕ) : ℤ) := by

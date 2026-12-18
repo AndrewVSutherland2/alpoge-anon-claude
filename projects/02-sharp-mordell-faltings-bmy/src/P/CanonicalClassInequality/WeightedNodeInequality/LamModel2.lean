@@ -93,7 +93,7 @@ theorem lamModel_6 : CountConditionBoundedDegreeCondition := by
     intro β h
     obtain ⟨w₀, hw0, -, hw⟩ := (hpre.par β).2.2 (elimNode β h)
     exact fun e => hw0 (by simpa [e] using hw.symm)
-  have hRelativeInequalityAtEqBy : ∀ β, β ∈ P ∨ S.topInProof β ∈ P → ContainsNodeRingAndRatio M P β (valuationSubringInProof_17 M β) := by
+  have argumentInProof_302 : ∀ β, β ∈ P ∨ S.topInProof β ∈ P → ContainsNodeRingAndRatio M P β (valuationSubringInProof_17 M β) := by
     intro β h
     refine ⟨hValuationSubringIdentity_5 β, ?_⟩
     rw [(hxx β h).1, (hxx β h).2, ← comapIffValuation_5 _ (hParDistinct_2 β h)]
@@ -156,15 +156,15 @@ theorem lamModel_6 : CountConditionBoundedDegreeCondition := by
     have hO : ∀ a ∈ M.idealMvPowerSeries β₀, a ∈ V := fun a ha =>
       (hOneIdentity_21 a).2 (((hR.1 y).1 a).1 ((hR.1 y).2.2.2 β₀ (Or.inl rfl) a ha).1)
     have hO' : ∀ a ∈ M.idealMvPowerSeries (S.topInProof β₀), a ∈ V := fun a ha => hO a (M.topIdentity_4 β₀ ▸ ha)
-    obtain ⟨β', hRelativeInequalityAtOver, isIntegralInProof_181, hov⟩ : ∃ β', (∀ a ∈ M.idealMvPowerSeries β', a ∈ V) ∧ ContainsNodeRingAndRatio M P β' V ∧ M.Over y β' := by
+    obtain ⟨β', argumentInProof_332, isIntegralInProof_181, hov⟩ : ∃ β', (∀ a ∈ M.idealMvPowerSeries β', a ∈ V) ∧ ContainsNodeRingAndRatio M P β' V ∧ M.Over y β' := by
       rcases V.mem_or_inv_mem (matrixLog M P (S.topInProof β₀) / matrixLog M P β₀) with h | h
       · exact ⟨β₀, hO, ⟨hO, h⟩, Or.inl rfl⟩
       · refine ⟨S.topInProof β₀, hO', ⟨hO', ?_⟩, Or.inr (S.hTopIdentity β₀).symm⟩
         rw [inv_div] at h
         rwa [S.hTopIdentity]
-    have hsuv := hInjectiveIdentityEqValuation β' V hRelativeInequalityAtOver
+    have hsuv := hInjectiveIdentityEqValuation β' V argumentInProof_332
     have hLeAddLeftIdentity_6 := hd.top β' V isIntegralInProof_181
-    have htwImpl : mapDomainEqDegree t E V = E.l.sup V.valuation * V.valuation (M.gen E.X β') ^ 3 := (hC β' V hRelativeInequalityAtOver).symm
+    have htwImpl : mapDomainEqDegree t E V = E.l.sup V.valuation * V.valuation (M.gen E.X β') ^ 3 := (hC β' V argumentInProof_332).symm
     have hg0 : V.valuation (M.gen E.X β') ≠ 0 := (V.valuation.ne_zero_iff).2 (hgen0 β')
     suffices key : ∃ c₀ : Ω, c₀ ≠ 0 ∧ logLeNatAbs (b.1 c₀) ≤ ∑ β ∈ P with M.Over y β, (k β : ℝ) * M.lengthInProof β / 2 ∧
         V.valuation (algebraMap Ω F c₀) ≤ V.valuation (matrixLog M P β') ^ k β' by
@@ -235,7 +235,7 @@ theorem lamModel_6 : CountConditionBoundedDegreeCondition := by
           exact hPar_3 β' _ (hG.rangeEqTop.topInProof β')
         · rw [o.k.aevalEqAlgebraMap.unfoldVAdd Ω F y _ _ (hG.rangeEqTop.ne β') (inv_ne_zero (hgen0 β')), hValuationIdentityEqMul y β' hy, hValuationIdentityIdentity_15 y β' hy]
           ring
-        · rw [hqV _ (hmem β' h'), hd.top β' _ (hRelativeInequalityAtEqBy β' h'), (hxx β' h').1, hkkImpl β β' h]
+        · rw [hqV _ (hmem β' h'), hd.top β' _ (argumentInProof_302 β' h'), (hxx β' h').1, hkkImpl β β' h]
           congr 1
           rw [div_eq_mul_inv]
           ring

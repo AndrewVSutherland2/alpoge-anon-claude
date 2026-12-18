@@ -290,8 +290,8 @@ theorem iocLeMvPolynomial {g : TendstoFinsetSumCondition} {L : ℕ} (finiteTypeE
     rw [(coefficientNormInProof μ hμ).1, (coefficientNormInProof μ hμ).2, zero_add]
   have hMulNonneg_5 : ∀ μ ∈ Set.Ioc 0 (r * a), 0 ≤ depth F finiteTypeEqSpec.rangeIndicator j₀ vr μ ∧
       depth F finiteTypeEqSpec.rangeIndicator j₀ vr μ ≤ μ * ((finiteTypeEqSpec.cardBoundLeRfl iA).stepSub_3 μ + (g.leRfl iA tA).stepSub_3 μ) := by
-    rintro μ ⟨hμ0, hArtinLSeriesNotMem⟩
-    refine ⟨(depthNonneg hD hμ0).1, (depthLeMul_2 hD ⟨hμ0, hArtinLSeriesNotMem⟩).trans ?_⟩
+    rintro μ ⟨hμ0, argumentInProof_275⟩
+    refine ⟨(depthNonneg hD hμ0).1, (depthLeMul_2 hD ⟨hμ0, argumentInProof_275⟩).trans ?_⟩
     apply mul_le_mul_of_nonneg_left _ hμ0.le
     by_cases hμβ : μ ≤ g.β
     · have hTμ : finiteTypeEqSpec.rangeIndicator μ = finiteTypeEqSpec.n := by
@@ -310,7 +310,7 @@ theorem iocLeMvPolynomial {g : TendstoFinsetSumCondition} {L : ℕ} (finiteTypeE
       rw [hTμ, hTvImpl, sub_self]
       exact rEqZero μ
     · obtain ⟨i, -, hi, hValuePos_29⟩ := existsIco g (a := 0) (b := tA) (by simpa using not_le.mp hμβ)
-        (hArtinLSeriesNotMem.trans_eq hH)
+        (argumentInProof_275.trans_eq hH)
       have hILeK : i < g.K := by omega
       rw [AntitoneWindowProfile.unfoldTowerConstantsEq finiteTypeEqSpec hValuePos_29, hVrEqExp, AntitoneWindowProfile.unfoldTowerConstantsEq finiteTypeEqSpec (expMemAdd L hValuePos_29), hFLNePolynomial i hILeK μ hValuePos_29,
         hAlgebraMapEqAeval_2 i hILeK μ hValuePos_29]

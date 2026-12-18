@@ -59,11 +59,11 @@ private lemma equivGt_4 {H G : Type} [Fintype H] [Fintype G] [AddCommGroup H]
     Nat.le_of_mul_le_mul_left
       (((hcc u w).trans (by have := hv₀ u (mem_univ _); omega)).trans hr1) hH
   have hX : card H * (r * β) ≤ subgroupEquivEval (pos m · = v₀) + t := by omega
-  have hLogLeAbcStatement : card H * (r * β) ≤ card J * 2 + t := hX.trans (by have := mulLePow_27 (pos m · = v₀); omega)
+  have argumentInProof_292 : card H * (r * β) ≤ card J * 2 + t := hX.trans (by have := mulLePow_27 (pos m · = v₀); omega)
   have hS := condLeSum a b
   refine ⟨r, fun p => ∑ i : Fin m, subgroupEquivEval fun e => pos i e = p.1 ∧ mv i e = some p.2, ?_, fun p => ?_,
     ?_, fun 𝓦 Λ cl hContinuousEqContinuousOfFinite => ?_⟩
-  · have := (Nat.le_mul_of_pos_right r hβ).trans ((Nat.le_mul_of_pos_left _ hH).trans hLogLeAbcStatement)
+  · have := (Nat.le_mul_of_pos_right r hβ).trans ((Nat.le_mul_of_pos_left _ hH).trans argumentInProof_292)
     nlinarith [Nat.le_mul_of_pos_left t hH, Nat.zero_le (card H * (t + 2) * card J)]
   · refine (sum_le_sum fun i _ => mulLePow_27 _).trans ?_
     simp only [sum_const, card_univ, Fintype.card_fin, smul_eq_mul]
@@ -80,7 +80,7 @@ private lemma equivGt_4 {H G : Type} [Fintype H] [Fintype G] [AddCommGroup H]
     obtain ⟨f, hf, he⟩ := elimEqAdd_4 (c := cc) hw inj hs cl hContinuousEqContinuousOfFinite
     refine ⟨f, hf.mono ?_ fun _ => le_rfl, he⟩
     simp only [Fintype.card_prod, Fintype.card_bool, Fintype.card_fin]
-    nlinarith [Nat.mul_le_mul_left (card H) hLogLeAbcStatement, Nat.zero_le (card H * t * card J)]
+    nlinarith [Nat.mul_le_mul_left (card H) argumentInProof_292, Nat.zero_le (card H * t * card J)]
 
 theorem equivGt : LamEquivCondition := fun C => ⟨4000 + C ^ 2 * 4000, fun k a d β ld hk hβ hC => by
   obtain ⟨g, m, c₀, hb⟩ := existsZModLoc hk

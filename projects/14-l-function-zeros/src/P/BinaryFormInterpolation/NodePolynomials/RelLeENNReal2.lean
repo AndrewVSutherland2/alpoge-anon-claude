@@ -48,8 +48,8 @@ theorem relLeENNReal_9 (ℓ : Nat.Primes) {𝔟 : SaturatedFamily A.M} (hConstBo
   have hB : subInProof_133 F ℓ 𝔟 b (E + k * b) ⊔ subInProof_15 F ℓ 𝔟 b i ∈ (A.pl ℓ).T.C (Fin b × Fin k) :=
     ((A.pl ℓ).T.C _).supClosed ((A.pl ℓ).T.map_mem_C _ _ (A.isPure_and_localRank_eq_rank ℓ _).1.1)
       (submoduleSystemMembership_5 _ _ fun v => (A.pl ℓ).T.map_mem_C _ _ (hJC v))
-  have hBLeSubmoduleSystem := sup_le (submoduleSystemBound_11 F ℓ 𝔟 b (E + k * b)) (submoduleSystemBound_14 F ℓ 𝔟 b i)
-  have hsplit := relBound_67 (A.pl ℓ).T (subInProof_130 F ℓ 𝔟 b) hJC hB hBLeSubmoduleSystem _
+  have argumentInProof_276 := sup_le (submoduleSystemBound_11 F ℓ 𝔟 b (E + k * b)) (submoduleSystemBound_14 F ℓ 𝔟 b i)
+  have hsplit := relBound_67 (A.pl ℓ).T (subInProof_130 F ℓ 𝔟 b) hJC hB argumentInProof_276 _
     (fun m => matrixLeSubmoduleSystem_2 F ℓ 𝔟 hbiImpl (e' := E) (e := E + k * b) le_rfl m)
   have elimNode : ∀ m : Fin k, (A.pl ℓ).T.rel (subInProof_130 F ℓ 𝔟 b m)
       ((subInProof_127 F ℓ 𝔟 b E m ⊔ (subInProof_130 F ℓ 𝔟 b m).map (polyMulMatrix (univErase_5 F b i m) b b)).map

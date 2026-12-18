@@ -127,7 +127,7 @@ theorem zModBound_22 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 
       ((by fun_prop : Continuous fun μ : ℝ => μ / 3).measurable))
   have hLogFactorial_2 : MeasurableSet (rangeFilterDep (L.a : ℝ) L.lo B) :=
     (hIsIntegralIdentity_7.union (Finset.measurableSet_biUnion _ fun e _ => finrankLog_3 e)).compl
-  have hArtinLSeriesEqBy : SupportedIn (tailSet (L.a : ℝ)) (indicatorMatrixZMod r L.a L.b L.c) := by
+  have argumentInProof_246 : SupportedIn (tailSet (L.a : ℝ)) (indicatorMatrixZMod r L.a L.b L.c) := by
     intro i j μ hμ
     simp [indicatorMatrixZMod, Set.indicator, hμ]
   have hDepEqBy_4 : ∀ e, SupportedIn (depInProof_20 (L.a : ℝ) B e) (depIndicator r L.a L.c L.polynomialInProof_4 B e) := by
@@ -162,10 +162,10 @@ theorem zModBound_22 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 
   have modInProof : conePairing A X ≤ 0 := by
     rcases hInrMvPolynomial with h0 | hw
     · rw [h0, matrixEqZero]
-    · exact matrixNonpos_11 S hW hn hZImpl hIsIntegralIdentity_7 intermediateFieldInProof_131 hArtinLSeriesEqBy s hw
+    · exact matrixNonpos_11 S hW hn hZImpl hIsIntegralIdentity_7 intermediateFieldInProof_131 argumentInProof_246 s hw
   have hConeRevEqBy : BoxAPosCases (coneRev_4 S n Z (rangeFilterDep (L.a : ℝ) L.lo B)ᶜ) (A ⊞₂ X) := by
     have hConeRevIdentity_2 : A ∈ coneRev_4 S n Z (rangeFilterDep (L.a : ℝ) L.lo B)ᶜ :=
-      ⟨_, s, intermediateFieldInProof_131, hSpanIdentityEqConeRev.supportedIn_mono hInlIdentity_46 hArtinLSeriesEqBy, rfl⟩
+      ⟨_, s, intermediateFieldInProof_131, hSpanIdentityEqConeRev.supportedIn_mono hInlIdentity_46 argumentInProof_246, rfl⟩
     rcases hSpanIdentityEqConeRev.spanIdentity_155 (G := coneRev_4 S n Z (rangeFilterDep (L.a : ℝ) L.lo B)ᶜ)
         (rangeFilter_14 L.a L.lo) (fun e => coneRev S n (depIndicator r L.a L.c L.polynomialInProof_4 B e) Z (u e))
         (fun e he => ⟨_, u e, hSubmoduleLeH e, hSpanIdentityEqConeRev.supportedIn_mono (hDepIdentity_22 e he) (hDepEqBy_4 e), rfl⟩) with h0 | hw

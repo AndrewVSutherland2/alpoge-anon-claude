@@ -275,10 +275,10 @@ theorem replacePLift (hDv : NumberFieldFinrankCondition_58) : NumberFieldFinrank
         have hf : submoduleZMod_2 v = g := hValuationIdentity_4
         have h1 := hvalImpl v hvT i b
         rw [hf] at h1
-        have hArithmeticRothEqSum : matrixFormValue B g i (fun j => ((y b j : 𝓞 F) : F)) =
+        have argumentInProof_229 : matrixFormValue B g i (fun j => ((y b j : 𝓞 F) : F)) =
             ((∑ j, B g i j * y b j : 𝓞 F) : F) := by
           simp only [matrixFormValue, RingOfIntegers.coe_eq_algebraMap, map_sum, map_mul]
-        rw [hArithmeticRothEqSum] at h1
+        rw [argumentInProof_229] at h1
         have castHomIdentity : a v i / matrixZModEqProd N q t * matrixZModEqProd N q t ≤ a v i := Nat.div_mul_le_self _ _
         exact h1.trans (inv_anti₀ (pow_pos (by linarith [wittVector_115 v]) _)
             (pow_le_pow_right₀ (wittVector_115 v).le castHomIdentity))

@@ -416,7 +416,7 @@ theorem algebraMapTranscendental_2 (reduced : Corollaries.Curves.CharZeroTransce
   have hdropHyp : CoeffWeightedHomogeneousComponent ≤ CoeffConstantZeroCondition := by
     rintro _ ⟨p, rfl⟩
     exact hMkQEqBy _ (hβ p)
-  have hAbcAndLogarithmicRadicalBound : ∀ v, φ v ∈ CoeffConstantZeroCondition := fun v => hMkQEqBy _ (powMemSubmodule_20 v.2)
+  have argumentInProof_210 : ∀ v, φ v ∈ CoeffConstantZeroCondition := fun v => hMkQEqBy _ (powMemSubmodule_20 v.2)
   have hhv : (valuationSubringInProof_95 ι).valuation h = 1 :=
     valuationEqOne_26 valueEqZero_23 hReduceIteIdentity hylt (evalNeZero_71 oneLeExpExp hderImpl)
   have hinj : Function.Injective (A.mkQ ∘ₗ β) := by
@@ -431,7 +431,7 @@ theorem algebraMapTranscendental_2 (reduced : Corollaries.Curves.CharZeroTransce
   refine ⟨(LinearMap.ker (CoeffWeightedHomogeneousComponent.mkQ ∘ₗ φ)).map (submoduleInProof_58 π n).subtype, ?_, ?_⟩
   · rw [Submodule.finrank_map_subtype_eq]
     by_cases hfin : FiniteDimensional ℚ (submoduleInProof_58 π n)
-    · have hc := finrankBound_90 CoeffConstantZeroCondition CoeffWeightedHomogeneousComponent hdropHyp φ hAbcAndLogarithmicRadicalBound
+    · have hc := finrankBound_90 CoeffConstantZeroCondition CoeffWeightedHomogeneousComponent hdropHyp φ argumentInProof_210
       rw [boundedDegree_138] at hc
       omega
     · rw [Module.finrank_of_not_finite hfin] at hSubmoduleIdentity_62

@@ -69,8 +69,8 @@ private theorem existsPrimeIdeal {K K' : Type} [Field K] [NumberField K] [Field 
     mul_ne_zero hm0 (Finset.prod_ne_zero_iff.mpr hR0Impl)
   refine ⟨(Ideal.absNorm c'.modulus * ∏ p ∈ R, Ideal.absNorm p).primeFactors,
     fun ℓ hℓ => (Nat.mem_primeFactors.mp hℓ).1, ?_, ?_⟩
-  · intro p hp isDedekindDomainHeightOneSpectrum_8
-    have hValueEqZero_17 : p ∈ R := (hR p).2 ⟨hp, isDedekindDomainHeightOneSpectrum_8⟩
+  · intro p hp argumentInProof_385
+    have hValueEqZero_17 : p ∈ R := (hR p).2 ⟨hp, argumentInProof_385⟩
     obtain ⟨ℓ, hℓ, hPrimeFactorsEqMemPrimeFactors⟩ :=
       pMembership_14 p hp.isPrime _ (hR0Impl p hValueEqZero_17) (Ideal.absNorm_mem p)
     exact ⟨ℓ, Nat.primeFactors_mono (dvd_mul_of_dvd_right (Finset.dvd_prod_of_mem _ hValueEqZero_17) _) inlInr hℓ,

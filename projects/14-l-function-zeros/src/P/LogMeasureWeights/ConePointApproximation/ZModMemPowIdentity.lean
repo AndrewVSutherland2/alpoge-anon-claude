@@ -35,7 +35,7 @@ theorem zModMemPowIdentity (hW : IooCondition) {N' : Finset (OnePoint (ZMod p))}
   obtain ⟨fMemTop, hBA⟩ := hA.2.1
   choose Bc hBc using fun j => (hcJ j).2.1
   set hZeroGe_8 : ℝ≥0 := ∑ j, Bc j with invFunInProof_6
-  have hBLeSubmoduleSystem : ∀ j m μ, subringInProof_20 j m μ ≤ hZeroGe_8 := fun j m μ =>
+  have argumentInProof_276 : ∀ j m μ, subringInProof_20 j m μ ≤ hZeroGe_8 := fun j m μ =>
     (hBc j m μ).trans (Finset.single_le_sum (f := Bc) (fun _ _ => zero_le) (Finset.mem_univ j))
   set Λ : ℝ := (logMeasure p).real Set.univ with mixedEmbeddingInProof_2
   have hValueNonneg_23 : 0 ≤ Λ := measureReal_nonneg
@@ -136,7 +136,7 @@ theorem zModMemPowIdentity (hW : IooCondition) {N' : Finset (OnePoint (ZMod p))}
             ∑ m ∈ Finset.range n, weightInner p (ZeroFreeHalfPlane.aevalEqRange p (ρ (fIff v) m)) (ZeroFreeHalfPlane.aevalEqRange p (A m - C m)) ≤
         cardEqT p n (powIdentity_7 (fIff v) + subringInProof_20 (fIff v)) (rangeFilter_4 n U A C) +
           ∑ q ∈ Finset.range n ×ˢ (Finset.univ : Finset ι), (elimInProof_15 n U A C q.1 q.2 : ℝ) * MulNeZeroMapMulCondition v q + δ :=
-    fun v _ => subringBound_8 hW hA hC hAC hBA hBLeSubmoduleSystem hρ hValueNonneg_5.le hU (fIff v) (haJ (fIff v)) (hcJ (fIff v)) hε0 hSubMemPow hErrBound
+    fun v _ => subringBound_8 hW hA hC hAC hBA argumentInProof_276 hρ hValueNonneg_5.le hU (fIff v) (haJ (fIff v)) (hcJ (fIff v)) hε0 hSubMemPow hErrBound
   have sqrtLog_7 := rangeBound_18 hW hA hC hAC hU
   have hsum := Finset.sum_le_sum hpiece
   simp only [mul_sub, Finset.sum_sub_distrib] at hsum

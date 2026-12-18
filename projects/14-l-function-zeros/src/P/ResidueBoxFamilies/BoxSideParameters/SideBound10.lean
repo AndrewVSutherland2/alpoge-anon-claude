@@ -76,7 +76,7 @@ theorem sideBound_10 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
   have hHNIdentity_2 : (N' : ℝ) ≤ P := hN'.trans h5
   have hLeTransIdentity_3 : (1 : ℝ) ≤ n := (Real.one_le_rpow hx1 h0.hValuePos_18.le).trans h0.hNBound
   have hE : E ≤ x ^ 3 := hW.ackBound_10.trans (pow_le_pow_left₀ (Nat.cast_nonneg _) hPadicValIntIdentity 3)
-  have hSpanGtArtinLSeries : x ^ 2 ≤ x ^ 3 := pow_le_pow_right₀ hx1 (by norm_num)
+  have argumentInProof_364 : x ^ 2 ≤ x ^ 3 := pow_le_pow_right₀ hx1 (by norm_num)
   have hPowEqPowLePowRight_22 : x ^ 3 ≤ x ^ 4 := pow_le_pow_right₀ hx1 (by norm_num)
   have hxx : x * x = x ^ 2 := by ring
   have hPowEqPowLePowLeft_46 : ∀ k : ℕ, x ^ k ≤ P ^ k := fun k => pow_le_pow_left₀ hx0 hxP k

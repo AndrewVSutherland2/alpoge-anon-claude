@@ -54,10 +54,10 @@ theorem expLePow_22 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInPro
       (Real.sqrt (C * sc.n * (δ + δ₁ + Real.sqrt η)))) := by
   obtain ⟨hScIdentity_24, hEInProof_20, C₁, hC₁, hCutEqMin⟩ := expLeLog_2 hH
   obtain ⟨hPowBound_159, hHsplit_6, hsplit⟩ := existsMatrixFam hH
-  obtain ⟨hArtinLSeriesLog, hHdrop_4, C₃, hValuePos_31, hdrop⟩ := existsMatrixCard_3 hH
+  obtain ⟨argumentInProof_273, hHdrop_4, C₃, hValuePos_31, hdrop⟩ := existsMatrixCard_3 hH
   obtain ⟨hSide_5, hSqrt_40, C₄, -, hend⟩ := existsMatrixE hH
   obtain ⟨hPowBoundMatrix, hSqrt_44, hsup⟩ := mLeLog_2 hH
-  refine ⟨hScIdentity_24 + hPowBound_159 + hArtinLSeriesLog + hSide_5 + hPowBoundMatrix, hEInProof_20 + hHsplit_6 + hHdrop_4 + hSqrt_40 + hSqrt_44, fun ce hce β logBound_706 hβ hValuePos_48 => ?_⟩
+  refine ⟨hScIdentity_24 + hPowBound_159 + argumentInProof_273 + hSide_5 + hPowBoundMatrix, hEInProof_20 + hHsplit_6 + hHdrop_4 + hSqrt_40 + hSqrt_44, fun ce hce β logBound_706 hβ hValuePos_48 => ?_⟩
   obtain ⟨c₁, hCutEqMin⟩ := hCutEqMin ce (by omega)
   obtain ⟨c₂, hsplit⟩ := hsplit ce (by omega)
   obtain ⟨c₃, hdrop⟩ := hdrop ce (by omega)

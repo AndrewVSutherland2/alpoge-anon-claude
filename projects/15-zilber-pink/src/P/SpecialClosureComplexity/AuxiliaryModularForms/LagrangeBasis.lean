@@ -397,11 +397,11 @@ theorem endMulVecLin : MinpolySeparableCondition_3 := by
       exact Submodule.mem_sInf.mpr fun V hV => hV.1 a (Submodule.mem_sInf.mp ha V hV) b (Submodule.mem_sInf.mp hb V hV)
     have hfix : ∀ b, T *ᵥ b = b → ∀ c' ∈ J, colIdentity L K c' b ∈ J := by
       intro b hb
-      let abcAndLogarithmicRadicalBound_7 : MatrixMvPolynomialCondition n K →ₗ[K] MatrixMvPolynomialCondition n K :=
+      let argumentInProof_201 : MatrixMvPolynomialCondition n K →ₗ[K] MatrixMvPolynomialCondition n K :=
         { toFun := fun c' => colIdentity L K c' b
           map_add' := fun _ _ => colIdentityIdentity_31 L _ _ _
           map_smul' := fun _ _ => colIdentityIdentity_33 L _ _ _ }
-      let mulIdentity : adjoinFiniteDimensional n K := J ⊓ J.comap abcAndLogarithmicRadicalBound_7
+      let mulIdentity : adjoinFiniteDimensional n K := J ⊓ J.comap argumentInProof_201
       have hMulIdentityEqSqrt : J ≤ mulIdentity := by
         refine sInf_le ⟨?_, fun v => ⟨hJLeIsLocalRing v, ?_⟩⟩
         · rintro a ⟨haJ, hALeB⟩ a' ⟨hMulLeMulOfNonnegRightIdentity_28, eigenspaceInProof_4⟩
