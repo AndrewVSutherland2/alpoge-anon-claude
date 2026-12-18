@@ -7,6 +7,23 @@ base text.   usage: patch_unbuilt2.py <tag>"""
 import gzip, json, os, sys, csv, io, tempfile
 W2 = '/home/claude/grh/levent/rename2'; REPO = '/home/claude/alpoge-lean-readable'; BASE = '/home/claude/grh/levent/rename/base/projects'
 TAG = sys.argv[1]
+
+def write_lean(path, text):
+    """Replace a Lean file of the regenerated tree. The tag is a plain name, nothing from trees/ down to the file may be
+    a symbolic link, the file must be there as a regular file, and the new text is written beside it and moved into
+    place: a link to a file of another tree is refused, not written through."""
+    import re, tempfile
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', TAG): sys.exit('refused: the tag must be letters, digits, - or _')
+    top = os.path.join(W2, 'trees'); p = os.path.abspath(path); rel = os.path.relpath(p, top)
+    if rel.startswith('..') or rel.split(os.sep)[0] != TAG: sys.exit(f'refused: {p} is not in trees/{TAG}')
+    cur = top
+    for part in [None] + rel.split(os.sep):
+        if part is not None: cur = os.path.join(cur, part)
+        if os.path.islink(cur): sys.exit(f'refused: {cur} is a symbolic link')
+    if not os.path.isfile(p): sys.exit(f'refused: {p} is not a regular file')
+    fd, tmp = tempfile.mkstemp(prefix='.' + os.path.basename(p) + '.', dir=os.path.dirname(p))
+    with os.fdopen(fd, 'w', encoding='utf-8', newline='') as f: f.write(text)
+    os.chmod(tmp, 0o644); os.replace(tmp, p)
 PD = dict(l.rstrip('\n').split('\t') for l in open(REPO + '/tools/projects.tsv'))
 FIX = list(csv.DictReader(open(W2 + '/data/unbuilt-fixes.tsv', encoding='utf-8', newline=''), delimiter='\t'))
 def apply(text, rec):
@@ -46,7 +63,7 @@ for proj in sorted({f['project'] for f in FIX}):
         d = [(i + 1, x, y) for i, (x, y) in enumerate(zip(before.split('\n'), after.split('\n'))) if x != y]
         assert len(d) == 1 and d[0][0] == ln and len(before.split('\n')) == len(after.split('\n')), d
         print(f'{proj} {r[1]}:{ln}: {len(add)} reference(s) {old}. -> {new}.')
-        open(path, 'w', encoding='utf-8', newline='').write(after)
+        write_lean(path, after)
     # written beside and moved into place; no time stamp and no file name in the archive, so that its bytes depend on the records only
     fd, tmp = tempfile.mkstemp(prefix='.' + os.path.basename(op) + '.', dir=os.path.dirname(op)); os.close(fd); os.chmod(tmp, 0o644)
     with open(tmp, 'wb') as raw, gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0) as gz, io.TextIOWrapper(gz, encoding='utf-8') as f:

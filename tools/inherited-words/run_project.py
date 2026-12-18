@@ -207,10 +207,14 @@ if __name__ == '__main__':
     mp_ = pickle.load(open(mapfile, 'rb'))
     pre = {k: (v[0] if isinstance(v, tuple) else v) for k, v in mp_['pre'].items()}; word = mp_['word']
     namer, ns, need, toparent, consts, structs = build_namer(project, pre, word)
-    local = dict(mp_.get('local', {})); namer.local = local; namer.labels = dict(mp_.get('labels', {})); namer.notation = dict(mp_.get('notation', {}))
+    local = dict(mp_.get('local', {})); namer.local = local; namer.local_only = frozenset(mp_.get('local_only', ())); namer.labels = dict(mp_.get('labels', {})); namer.notation = dict(mp_.get('notation', {}))
     src = f'{SRC}/projects/{PD[project]}/src'
     def _stop(e): raise e                   # a directory that cannot be listed stops the run: glob would skip it silently
     mods = sorted(os.path.relpath(os.path.join(d_, f_), src)[:-5] for d_, _, fs_ in os.walk(src, onerror=_stop) for f_ in fs_ if f_.endswith('.lean'))
+    # a module is written here as its path with dots: a file or directory name that has a dot of its own (P.A.lean beside
+    # P/A.lean) would be taken for another module, so such a tree is refused
+    dotted = [m_ for m_ in mods if any('.' in c_ for c_ in m_.split('/'))]
+    if dotted: raise SystemExit(f'refused: a file or directory name of {project} has a dot in it: {dotted[0]}.lean')
     code2word, ev = load_ids()
     affected = {k.rpartition('.')[2] for k in pre if k.rpartition('.')[2] in ev} | set(word) | set(local) | set(namer.labels)
     affected |= {'to' + w for w in namer.struct_last if any(namer.last(c) != w for c in namer.struct_last[w])}

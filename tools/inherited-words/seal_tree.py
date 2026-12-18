@@ -28,7 +28,11 @@ for p in (root + '/.complete', man):
 def _stop(e): raise e                               # a directory that cannot be listed stops the program: it is not skipped
 def lean_files(top):
     """The Lean files below top, relative to it; any error while listing a directory is raised."""
-    return {os.path.relpath(os.path.join(d, f), top) for d, _, fs in os.walk(top, onerror=_stop) for f in fs if f.endswith('.lean')}
+    out = {os.path.relpath(os.path.join(d, f), top) for d, _, fs in os.walk(top, onerror=_stop) for f in fs if f.endswith('.lean')}
+    # a module is its path with dots below: a name with a dot of its own (P.A.lean beside P/A.lean) would be the same module
+    dotted = [p for p in out if any('.' in c for c in p[:-5].split(os.sep))]
+    if dotted: fail('a file or directory name has a dot in it:', os.path.join(top, sorted(dotted)[0]))
+    return out
 def listing():
     """Every file of the tree with its hash. A symbolic link or anything that is not a regular file or a directory is
     refused, here as in sealing: the copy would carry a link over as a link, whatever it points to today."""
