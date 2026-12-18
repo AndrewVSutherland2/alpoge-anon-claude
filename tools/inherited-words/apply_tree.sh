@@ -29,7 +29,10 @@ while IFS=$'\t' read -r p dir; do
     [ ! -L "$part" ] || { echo "refused: $part is a symbolic link" >&2; exit 1; }
   done
   [ "$(realpath "$dst")" = "$(realpath "$WT")/projects/$dir/src" ] || { echo "refused: $dst does not resolve inside its project" >&2; exit 1; }
-  [ -z "$(find "$dst" -type l -print -quit)" ] || { echo "refused: $dst contains a symbolic link" >&2; exit 1; }
+  # an assignment of its own, so that a failure of find (a directory it cannot read) stops the script instead of
+  # passing for "no link found"; find is not cut short, so that it looks at the whole destination
+  links=$(find "$dst" -type l -print)
+  [ -z "$links" ] || { echo "refused: $dst contains a symbolic link" >&2; exit 1; }
   want="name = \"${p//-/}\""
   [ "$(head -n 1 "$WT/projects/$dir/lakefile.toml" 2>/dev/null)" = "$want" ] || { echo "refused: $WT/projects/$dir is not $p (its lakefile does not begin with: $want)" >&2; exit 1; }
   n=$((n+1))

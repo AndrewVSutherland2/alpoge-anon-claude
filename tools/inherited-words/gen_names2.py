@@ -7,7 +7,22 @@ from common import *
 from rename import Namer
 import shutil
 W2 = '/home/claude/grh/levent/rename2'; WT = sys.argv[1]; OUT = WT + '/names'; os.makedirs(OUT, exist_ok=True)
-import re, subprocess, csv, collections
+import re, subprocess, csv, collections, contextlib, tempfile
+
+
+@contextlib.contextmanager
+def written(path, mode='w', **kw):
+    """Open a file of its own beside path for writing and move it over path when the block ends without an error: a
+    link standing at path is replaced, not followed, and a failure leaves what was there. The directory must be real."""
+    d = os.path.dirname(os.path.abspath(path))
+    if os.path.islink(d) or not os.path.isdir(d): sys.exit(f'refused: {d} is missing or is a symbolic link')
+    fd, tmp = tempfile.mkstemp(prefix='.' + os.path.basename(path) + '.', dir=d)
+    try:
+        with os.fdopen(fd, mode, **kw) as f: yield f
+        os.chmod(tmp, 0o644); os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp): os.unlink(tmp)
+        raise
 R = json.load(open(WORK + '/data/review.json'))
 mp = pickle.load(open(W2 + '/data/map-new.pkl', 'rb')); F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))
 M = load_master(); VAR = pickle.load(open(WORK + '/data/variants.pkl', 'rb'))
@@ -124,7 +139,7 @@ for q, r in SAME.items():
             m = pat.findall(open(f, encoding='utf-8').read()); assert m == ['private '], (q, f, m)
         desc = {(x['kind'], x['basis'], x['description']) for x in rows.values() if x['qualified_name'] == q}; assert len(desc) == 1, (q, desc)
 print('qualified names on more than one row, all listed in same-name.tsv:', len(shared))
-with open(OUT + '/renames.tsv', 'w', encoding='utf-8', newline='') as f:
+with written(OUT + '/renames.tsv', encoding='utf-8', newline='') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n', quoting=csv.QUOTE_NONE, escapechar='\\')
     w.writerow(cols)
     for rel in sorted(rows): w.writerow([rows[rel][c] for c in cols])
@@ -137,12 +152,17 @@ bad = [r for r in rows.values() if '\t' in r['description'] or '\\' in r['descri
 print('descriptions with a backslash or tab:', len(bad))
 # ---- final-modules.tsv
 L = pickle.load(open(W2 + ('/data/layout4.pkl' if os.path.exists(W2 + '/data/layout4.pkl') else '/data/layout3.pkl'), 'rb')); T = pickle.load(open(WORK + '/data/modtable.pkl', 'rb'))['tab']
-with open(OUT + '/final-modules.tsv', 'w', encoding='utf-8') as f:
+with written(OUT + '/final-modules.tsv', encoding='utf-8') as f:
     f.write('release_module\tpath\tprojects\tused_by_all_56_proofs\n')
     for o in sorted(L['path']):
         f.write(f"{o}\t{L['path'][o].replace('.', '/')}.lean\t{len(T[o]['paths'])}\t{'yes' if T[o].get('nviews') == 56 else ''}\n")
+# ---- the records of replacements: one archive for each of the 15 projects, or none is copied
+srcs = {p: f'{W2}/data/occ/{p}.jsonl.gz' for p in PD}
+lacking = [p for p, s in srcs.items() if os.path.islink(s) or not os.path.isfile(s)]
+if lacking or len(srcs) != 15: sys.exit(f'refused: {len(srcs)} projects, and no record archive for {lacking}: nothing was copied to names/occurrences/')
+if os.path.islink(OUT + '/occurrences'): sys.exit('refused: names/occurrences is a symbolic link')
 os.makedirs(OUT + '/occurrences', exist_ok=True); n = 0
-for p in PD:
-    s = f'{W2}/data/occ/{p}.jsonl.gz'
-    if os.path.exists(s): shutil.copy(s, f'{OUT}/occurrences/{p}.jsonl.gz'); n += 1
+for p, s in srcs.items():
+    with written(f'{OUT}/occurrences/{p}.jsonl.gz', 'wb') as f: f.write(open(s, 'rb').read())
+    n += 1
 print('final-modules.tsv:', len(L['path']), 'modules | occurrence records copied:', n)
