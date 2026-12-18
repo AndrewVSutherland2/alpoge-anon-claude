@@ -28,6 +28,28 @@ _raw = open(tag_map(TAG), 'rb').read()      # read once: the bytes that have the
 if hashlib.sha256(_raw).hexdigest() != sealed_hash['@map']: sys.exit(f'refused: trees/{TAG}/.map.pkl is not the map that was sealed with the tree')
 SEALED_MAP = _pickle.loads(_raw); del _raw
 if not all(f'@occ/{p}.jsonl.gz' in sealed for p in _PD): sys.exit(f'refused: the seal of trees/{TAG} does not hold the records of all 15 projects (regen.sh {TAG} --record)')
+# the work tree must hold this regeneration, and no other: with its lock held (above), the Lean files under
+# projects/*/src are exactly the files of the manifest, each with its hash. Otherwise the tables and records of one
+# regeneration would be written beside the sources of another (apply_tree.sh <tag> <work tree> comes first).
+_dirs = dict(l.rstrip('\n').split('\t') for l in open(WT + '/tools/projects.tsv', encoding='utf-8') if l.strip())
+if hashlib.sha256(open(WT + '/tools/projects.tsv', 'rb').read()).hexdigest() != sealed_hash['@tools/projects.tsv'] or sorted(_dirs) != sorted(_PD):
+    sys.exit(f'refused: {WT}/tools/projects.tsv is not the table trees/{TAG} was sealed with')
+def _stop_walk(e): raise e
+_want = {k: v for k, v in sealed_hash.items() if not k.startswith('@')}; _have = {}
+for _p, _d in _dirs.items():
+    _top = f'{WT}/projects/{_d}/src'
+    if os.path.islink(_top) or not os.path.isdir(_top): sys.exit(f'refused: {_top} is missing or is a symbolic link')
+    for _dp, _dn, _fn in os.walk(_top, onerror=_stop_walk):
+        for _x in _dn + _fn:
+            if os.path.islink(os.path.join(_dp, _x)): sys.exit(f'refused: a symbolic link in the work tree: {os.path.join(_dp, _x)}')
+        for _x in _fn:
+            if _x.endswith('.lean'):
+                _f = os.path.join(_dp, _x); _have[_p + '/' + os.path.relpath(_f, _top)] = hashlib.sha256(open(_f, 'rb').read()).hexdigest()
+if _have != _want:
+    _gone = sorted(set(_want) - set(_have)); _new = sorted(set(_have) - set(_want)); _chg = sorted(k for k in set(_want) & set(_have) if _want[k] != _have[k])
+    sys.exit(f'refused: {WT} does not hold the sources of trees/{TAG} ({len(_gone)} files missing, {len(_new)} added, {len(_chg)} different, e.g. {(_gone + _new + _chg)[:3]}): '
+             f'apply_tree.sh {TAG} {WT} first; no table was written')
+print(f'the work tree holds trees/{TAG}: {len(_have)} Lean files, each with the hash of the seal')
 
 
 @contextlib.contextmanager
@@ -160,9 +182,10 @@ for q, r in SAME.items():
         # for "no declaration here". The file is read as Lean reads it: comments, strings and characters are no code.
         last = q.rpartition('.')[2]
         word = re.compile(r"(?<![A-Za-z0-9_'!?])" + re.escape(last) + r"(?![A-Za-z0-9_'!?])")
+        # after the name: nothing that continues it; `.{u}`, the universe parameters of a declaration, does not continue it
         decl = re.compile(r"^[ \t]*(?:@\[[^\]]*\][ \t\n]*)*((?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)[ \t\n]+)*)"
                           r"(?:theorem|lemma|def|abbrev|instance|opaque|axiom|structure|class|inductive)[ \t\n]+(?:[A-Za-z0-9_'!?]+\.)*"
-                          + re.escape(last) + r"(?![A-Za-z0-9_'!?.])", re.M)
+                          + re.escape(last) + r"(?:(?=\.\{)|(?![A-Za-z0-9_'!?.]))", re.M)
         def _stop(e): raise e                   # a directory that cannot be listed stops the check
         from shape import code_only             # the text with comments, strings and characters blanked, by the lexer of shape.py
         copies = 0
