@@ -12,7 +12,10 @@ It also checks what the list rests on, and reports each failure as a problem:
 * the directories of projects/ are the 15 of tools/projects.tsv, and there are 56 proof files in all;
 * each project's lakefile.toml declares its libraries with `srcDir = "src"` and `globs`, as Lake reads them (`M` is
   the module M, `M.+` its submodules, `M.*` both); every Lean file of the project lies under src/ and belongs to one
-  of them, and each of them has a file (Lake's own directory `.lake` is not looked at);
+  of them, and each of them has a file (Lake's own directory `.lake` is not looked at). The lakefile may use only
+  the settings the 15 lakefiles of this repository use (`name`, `defaultTargets`, `require`, and for a library
+  `name`, `srcDir`, `globs`, `leanOptions`): any other setting, such as a `srcDir` of the package or `roots` of a
+  library, could change which files Lake reads, and is reported instead of being ignored;
 * every header can be read;
 * every import of a project's own module (one whose first component is the first component of a declared glob), in
   every file whether a proof file reaches it or not, resolves to a file. An import into a library whose files are
@@ -116,13 +119,21 @@ def imports(text):
         out.append(c); i = k
 
 
+PACKAGE_KEYS = {'name', 'defaultTargets', 'require', 'lean_lib'}; LIBRARY_KEYS = {'name', 'srcDir', 'globs', 'leanOptions'}
+
+
 def libraries(lakefile):
-    """The libraries a lakefile.toml declares, as (name, srcDir, globs). Raises ValueError if the file is not TOML or
-    a library has no list of `globs` (every lakefile of this repository gives one)."""
-    try: libs = tomllib.loads(lakefile).get('lean_lib', [])
+    """The libraries a lakefile.toml declares, as (name, srcDir, globs). Raises ValueError if the file is not TOML,
+    uses a setting other than those named above, or declares a library without a list of `globs`."""
+    try: d = tomllib.loads(lakefile)
     except tomllib.TOMLDecodeError as e: raise ValueError(f'not TOML: {e}')
-    out = []
+    other = sorted(set(d) - PACKAGE_KEYS)
+    if other: raise ValueError(f'a setting of the package that this program does not read: {", ".join(other)}')
+    libs = d.get('lean_lib', []); out = []
+    if not isinstance(libs, list) or not all(isinstance(x, dict) for x in libs): raise ValueError('lean_lib is not a list of tables')
     for lib in libs:
+        other = sorted(set(lib) - LIBRARY_KEYS)
+        if other: raise ValueError(f"a setting of library {lib.get('name')!r} that this program does not read: {', '.join(other)}")
         g = lib.get('globs')
         if not (isinstance(g, list) and g and all(isinstance(x, str) and x for x in g)):
             raise ValueError(f"library {lib.get('name')!r} has no list of globs")
@@ -215,7 +226,9 @@ def selftest():
     lake = ('name = "x"\n[[require]]\nname = "mathlib"\n[[lean_lib]]\nname = "P"\nsrcDir = "src"\nglobs = ["P.+"]\n\n'
             "[[lean_lib]]\nname = 'R'\nsrcDir = \"src\"\nglobs = ['R.+', \"Main\"]\n")
     assert libraries(lake) == [('P', 'src', ['P.+']), ('R', 'src', ['R.+', 'Main'])], libraries(lake)
-    for bad_lake in ('[[lean_lib]]\nname = "P"\n', '[[lean_lib]]\nname = "P"\nglobs = []\n', '[[lean_lib]\n'):
+    for bad_lake in ('[[lean_lib]]\nname = "P"\n', '[[lean_lib]]\nname = "P"\nglobs = []\n', '[[lean_lib]\n',
+                     'srcDir = "other"\n' + lake,                                   # a srcDir of the package
+                     lake + 'roots = ["R"]\n', lake + '\n[[lean_exe]]\nname = "x"\nroot = "Main"\n'):
         try: libraries(bad_lake)
         except ValueError: continue
         raise AssertionError(('read without complaint', bad_lake))
