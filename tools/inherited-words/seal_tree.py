@@ -5,7 +5,8 @@ regen.sh marked it complete, and for each of the 15 projects the Lean files are 
 before the final renaming, each at the place the map gives it (data/map-new.pkl), no more and no fewer. Then it writes
 the manifest. Verifying (--verify, which apply_tree.sh runs before it copies anything) checks that the tree still has
 exactly the files of the manifest, each with its hash: a file removed, added or changed since sealing is reported,
-and the copy, which removes from the repository what the tree does not have, does not run.
+and the copy, which removes from the repository what the tree does not have, does not run. A tree with a symbolic
+link, or with anything that is not a regular file in a real directory, is refused both when sealing and when verifying.
 usage: seal_tree.py <tag> [--verify]"""
 import sys, os, glob, hashlib, pickle
 sys.path.insert(0, '/home/claude/grh/levent/rename/tool')
@@ -14,11 +15,19 @@ W2 = '/home/claude/grh/levent/rename2'; TAG = sys.argv[1]; verify = '--verify' i
 root = f'{W2}/trees/{TAG}'; man = root + '/.manifest'
 def fail(*a): print('REFUSED:', *a, file=sys.stderr); sys.exit(1)
 def listing():
+    """Every file of the tree with its hash. A symbolic link or anything that is not a regular file or a directory is
+    refused, here as in sealing: the copy would carry a link over as a link, whatever it points to today."""
     out = {}
     for pr in PD:
-        for d, _, fs in os.walk(f'{root}/{pr}'):
+        top = f'{root}/{pr}'
+        if os.path.islink(top) or not os.path.isdir(top): fail(f'trees/{TAG}/{pr} is missing or is a symbolic link')
+        for d, ds, fs in os.walk(top):
+            for x in ds:
+                if os.path.islink(os.path.join(d, x)): fail('a symbolic link in the tree:', os.path.relpath(os.path.join(d, x), root))
             for f in fs:
-                p = os.path.join(d, f); out[os.path.relpath(p, root)] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
+                p = os.path.join(d, f)
+                if os.path.islink(p) or not os.path.isfile(p): fail('not a regular file:', os.path.relpath(p, root))
+                out[os.path.relpath(p, root)] = hashlib.sha256(open(p, 'rb').read()).hexdigest()
     return out
 if not os.path.isfile(root + '/.complete'): fail(f'trees/{TAG} is not marked complete by regen.sh')
 if verify:

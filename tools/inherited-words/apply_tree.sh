@@ -6,7 +6,9 @@
 # - where each project goes: the work tree's tools/projects.tsv is byte for byte the table the tree was regenerated
 #   and sealed with, it lists 15 projects, and each destination is that project by its own lakefile (project-01 goes
 #   only to a directory whose lakefile.toml begins `name = "project01"`), so two destinations exchanged in the table,
-#   or two directories exchanged on disk, stop here too.
+#   or two directories exchanged on disk, stop here too. No destination, and nothing on the way to it or inside it,
+#   may be a symbolic link, and each must resolve to projects/<directory>/src of the work tree: the copy follows a
+#   linked destination and would remove files somewhere else.
 set -euo pipefail
 W=/home/claude/grh/levent/rename2; TAG=$1; WT=$2
 SEALED_WITH=/home/claude/alpoge-lean-readable/tools/projects.tsv          # what common.py reads as PD
@@ -17,6 +19,12 @@ while IFS=$'\t' read -r p dir; do
   [ -n "$p" ] || continue
   [ -d "$WT/projects/$dir/src" ] || { echo "refused: no $WT/projects/$dir/src" >&2; exit 1; }
   [ -d "$W/trees/$TAG/$p" ] || { echo "refused: no trees/$TAG/$p" >&2; exit 1; }
+  dst="$WT/projects/$dir/src"
+  for part in "$WT/projects" "$WT/projects/$dir" "$dst"; do
+    [ ! -L "$part" ] || { echo "refused: $part is a symbolic link" >&2; exit 1; }
+  done
+  [ "$(realpath "$dst")" = "$(realpath "$WT")/projects/$dir/src" ] || { echo "refused: $dst does not resolve inside its project" >&2; exit 1; }
+  [ -z "$(find "$dst" -type l -print -quit)" ] || { echo "refused: $dst contains a symbolic link" >&2; exit 1; }
   want="name = \"${p//-/}\""
   [ "$(head -n 1 "$WT/projects/$dir/lakefile.toml" 2>/dev/null)" = "$want" ] || { echo "refused: $WT/projects/$dir is not $p (its lakefile does not begin with: $want)" >&2; exit 1; }
   n=$((n+1))

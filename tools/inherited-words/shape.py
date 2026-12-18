@@ -5,7 +5,7 @@ A file is cut into names and the text around them. A name is an identifier as Le
 `«...»` included (Lean.isIdFirst, Lean.isIdRest; the character ranges are those of rename.py), so that `Foo.bar` and
 `bar` are each one name and a qualification added or removed is a change of a name. Only code has names: what stands
 in a comment (`--` to the end of the line, nested `/- ... -/`, documentation included), in a string literal (escapes
-and line breaks included) or in a character literal is text, and so are spaces and indentation, punctuation,
+and line breaks included; raw strings `r"..."` and `r#"..."#` too) or in a character literal is text, and so are spaces and indentation, punctuation,
 operators and numbers with any letters attached to them, so that `1.2` and `12`, or `"one"` and `"two"`, are different
 text. For a changed line the check is:
 
@@ -42,6 +42,7 @@ COMPONENT = f'(?:«[^»\n]*»|{FIRST}{REST}*)'
 TOKEN = re.compile(
     r'(?P<line>--[^\n]*)'                                             # a comment to the end of the line
     r'|(?P<block>/-)'                                                 # a block comment or documentation: to its matching -/
+    r'|(?P<raw>r(?P<h>#*)".*?(?:"(?P=h)|\Z))'                         # a raw string: r"..." or r#"..."#, nothing escaped
     r'|(?P<str>"(?:\\.|[^"\\])*(?:"|\Z))'                             # a string literal, escapes and line breaks included
     r"|(?P<chr>'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)|[^'\\\n])')"   # a character literal
     f'|(?P<num>[0-9]{REST}*)'                                         # a number, with any letters attached to it
@@ -106,13 +107,16 @@ def selftest():
            ('foo bar', 'foo.bar'), ('f (x)', 'f x'), ('f 2', 'f 3'), ('x^2', 'x^3'),
            ('def x := "one1"', 'def x := "two2"'), ('def x := "a \\" one"', 'def x := "a \\" two"'),       # inside a string
            ("def c := 'a'", "def c := 'b'"), ('f x -- uses one', 'f x -- uses two'), ('/- see one -/ f', '/- see two -/ f'),
-           ('f 0x1f', 'f 0x2f'), ('f 12a', 'f 12b')]
+           ('f 0x1f', 'f 0x2f'), ('f 12a', 'f 12b'),
+           ('def x := r#"say "one" now"#', 'def x := r#"say "two" now"#'), ('def x := r"one"', 'def x := r"two"'),          # raw strings
+           ('def x := r##"a "# one"##', 'def x := r##"a "# two"##'), ('f s!"{one}"', 'f s!"{two}"')]
     for x, y in bad: assert line_problem(x, y) is not None, (x, y)
     assert cut('12a 3') == ([], ['12a 3']) and cut('') == ([], ['']) and cut('a.2.b') == (['a', 'b'], ['', '.2.', ''])
     # a string and a comment that run over lines: the names inside are text on every line they cover
     t = 'def a := "one\ntwo" b\n/- c /- d -/\ne -/ f -- g\nh'
     assert [n for n, _ in cut_lines(t)] == [['def', 'a'], ['b'], [], ['f'], ['h']], cut_lines(t)
     assert cut("x' 'y' z") == (["x'", 'z'], ['', " 'y' ", ''])
+    assert cut('bar"one" r"two" xr') == (['bar', 'xr'], ['', '"one" r"two" ', ''])        # r begins a raw string only as a word of its own
 
 
 def main():
