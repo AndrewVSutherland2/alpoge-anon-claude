@@ -447,8 +447,10 @@ its declarations.
    The names were applied as in step 4, per occurrence and from the tree before the final names
    ([`tools/inherited-words/`](tools/inherited-words/README.md)), and
    [`tools/check_final.py`](tools/check_final.py) again reproduces all 100,481 files from the release and the
-   tables: 139,048 lines in 30,800 files differ from the edition of 16 December, in identifier words and module
-   names only. **Draft of 18 December: the verification has not yet been repeated on these files. The results
+   tables: 139,048 lines in 30,800 files differ from the edition of 16 December, in names only
+   ([`tools/inherited-words/shape.py`](tools/inherited-words/shape.py)): in every changed line the text around the
+   identifiers and module names is the same byte for byte, comments, strings and numbers included, except in the
+   four lines that declare the one renamed local notation, whose name is the string of its declaration. **Draft of 18 December: the verification has not yet been repeated on these files. The results
    reported under [Verification](#verification) are those of 17 December, for the tree before the changes of
    18 December.**
 

@@ -1,16 +1,22 @@
 """Compare a regenerated tree with the published one (rename/trees/final): the same files up to the module renames, the
 same number of lines in each, and in every changed line nothing but names differs.
 
-A line is cut into names and the text between them. A name is an identifier as Lean reads it, dotted components and
+A file is cut into names and the text around them. A name is an identifier as Lean reads it, dotted components and
 `«...»` included (Lean.isIdFirst, Lean.isIdRest; the character ranges are those of rename.py), so that `Foo.bar` and
-`bar` are each one name and a qualification added or removed is a change of a name. Everything else is text between
-names: spaces and indentation, punctuation, operators, and every digit that does not continue a name, so `1.2` and
-`12` are different text. For a changed line the check is:
+`bar` are each one name and a qualification added or removed is a change of a name. Only code has names: what stands
+in a comment (`--` to the end of the line, nested `/- ... -/`, documentation included), in a string literal (escapes
+and line breaks included) or in a character literal is text, and so are spaces and indentation, punctuation,
+operators and numbers with any letters attached to them, so that `1.2` and `12`, or `"one"` and `"two"`, are different
+text. For a changed line the check is:
 
-* the text between the names is the same, byte for byte, in the two lines, at the same places (hence the same number
-  of names): no difference of spacing, punctuation or number passes;
+* the text around the names is the same, byte for byte, in the two lines, at the same places (hence the same number
+  of names): no difference of spacing, punctuation, number, string or comment passes;
 * no name that changed is a reserved word of Lean, before or after: a keyword replaced by another word, or a word
   by a keyword, is not a renaming.
+
+One kind of line is excepted and counted apart: the declaration of a local notation that the review renamed
+(`notation "old" => ...` becoming `notation "new" => ...` for a pair recorded in the map, the rest of the line
+unchanged), because the name of a notation is the string of its declaration.
 
 A project whose directory is missing or has no Lean file in either tree is a problem, as is a file of one tree
 without its partner in the other. The fixed examples of selftest() run first. Exit status 1 if there is any problem.
@@ -27,58 +33,63 @@ infixl infixr prefix postfix calc suffices Type Sort Prop forall sorry this publ
 decreasing_by omit include hiding renaming mut for return universe variables macro_rules elab initialize'''.split())
 
 
-def letter_like(c):
-    return ((0x3b1 <= c <= 0x3c9 and c != 0x3bb) or (0x391 <= c <= 0x3a9 and c not in (0x3a0, 0x3a3)) or 0x3ca <= c <= 0x3fb
-            or 0x1f00 <= c <= 0x1ffe or 0x2100 <= c <= 0x214f or 0x1d49c <= c <= 0x1d59f
-            or (0xc0 <= c <= 0xff and c not in (0xd7, 0xf7)) or 0x100 <= c <= 0x17f)
+# Lean's identifier characters (Lean.isIdFirst, Lean.isIdRest), as character classes; the ranges are those of rename.py
+LL = ('\u03b1-\u03ba\u03bc-\u03c9\u0391-\u039f\u03a1\u03a2\u03a4-\u03a9\u03ca-\u03fb\u1f00-\u1ffe\u2100-\u214f\U0001d49c-\U0001d59f'
+      '\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff\u0100-\u017f')
+FIRST = '[A-Za-z_' + LL + ']'
+REST = "[A-Za-z0-9_'!?" + LL + '\u2080-\u2089\u2090-\u209c\u1d62-\u1d6a\u2c7c]'
+COMPONENT = f'(?:«[^»\n]*»|{FIRST}{REST}*)'
+TOKEN = re.compile(
+    r'(?P<line>--[^\n]*)'                                             # a comment to the end of the line
+    r'|(?P<block>/-)'                                                 # a block comment or documentation: to its matching -/
+    r'|(?P<str>"(?:\\.|[^"\\])*(?:"|\Z))'                             # a string literal, escapes and line breaks included
+    r"|(?P<chr>'(?:\\(?:x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|.)|[^'\\\n])')"   # a character literal
+    f'|(?P<num>[0-9]{REST}*)'                                         # a number, with any letters attached to it
+    f'|(?P<name>{COMPONENT}(?:\\.{COMPONENT})*)', re.S)
+NEST = re.compile(r'/-|-/')
 
 
-def id_first(ch):
-    c = ord(ch)
-    return (ch.isalpha() or ch == '_') if c < 128 else letter_like(c)
-
-
-def id_rest(ch):
-    c = ord(ch)
-    if c < 128: return ch.isalnum() or ch in "_'!?"
-    return letter_like(c) or 0x2080 <= c <= 0x2089 or 0x2090 <= c <= 0x209c or 0x1d62 <= c <= 0x1d6a or c == 0x2c7c
-
-
-def name_end(text, i):
-    """The position after the name that begins at i, or i if none does."""
-    n = len(text); j = i
+def name_spans(text):
+    """The (start, end) of every name of a Lean text that stands in code: not in a comment, a string or a character."""
+    out = []; i = 0; n = len(text)
     while True:
-        if text.startswith('«', j):
-            k = text.find('»', j)
-            if k < 0: return i if j == i else j - 1
-            j = k + 1
-        elif j < n and id_first(text[j]):
-            j += 1
-            while j < n and id_rest(text[j]): j += 1
-        else: return i if j == i else j - 1
-        if text.startswith('.', j) and j + 1 < n and (id_first(text[j + 1]) or text[j + 1] == '«'): j += 1
-        else: return j
+        m = TOKEN.search(text, i)
+        if not m: return out
+        if m.lastgroup == 'block':
+            depth = 1; i = m.end()
+            while depth:
+                k = NEST.search(text, i)
+                if not k: return out                    # an unfinished comment runs to the end
+                depth += 1 if k.group() == '/-' else -1; i = k.end()
+            continue
+        if m.lastgroup == 'name': out.append(m.span())
+        i = m.end()
 
 
-def cut(line):
-    """(the names of the line, the text between them): between[k] precedes names[k], and between has one more entry.
-    A name begins only where no name character precedes it, so the digits and letters of `12a` are text."""
-    names = []; between = []; i = s = 0; n = len(line)
-    while i < n:
-        j = name_end(line, i) if (i == 0 or not id_rest(line[i - 1]) or i == s) else i
-        if j == i: i += 1; continue
-        between.append(line[s:i]); names.append(line[i:j]); i = s = j
-    between.append(line[s:])
-    return names, between
+def cut_lines(text):
+    """For each line of a text: (its names in code, the text around them); the second list has one more entry."""
+    spans = name_spans(text); out = []; k = 0; start = 0
+    for line in text.split('\n'):
+        end = start + len(line); names = []; between = []; s = start
+        while k < len(spans) and spans[k][0] < end:
+            a, b = spans[k]; between.append(text[s:a]); names.append(text[a:b]); s = b; k += 1
+        between.append(text[s:end]); out.append((names, between)); start = end + 1
+    return out
 
 
-def line_problem(x, y):
-    """None if the changed line y is x with names replaced, else what is wrong."""
-    nx, bx = cut(x); ny, by = cut(y)
+def cut(line): return cut_lines(line)[0]
+
+
+def pair_problem(cx, cy):
+    """None if a changed line is the old one with names replaced, else what is wrong; cx, cy as cut_lines gives them."""
+    (nx, bx), (ny, by) = cx, cy
     if bx != by: return 'the text between the names differs'
     for u, v in zip(nx, ny):
         if u != v and (u in RESERVED or v in RESERVED): return f'a reserved word changes: {u} -> {v}'
     return None
+
+
+def line_problem(x, y): return pair_problem(cut(x), cut(y))
 
 
 def selftest():
@@ -86,21 +97,29 @@ def selftest():
         ['theorem', 'Foo.bar', 'h', 'a₁', 'x', '«a b».c', 'by', 'simp', 'h'],
         ['', ' ', ' (', ' : ', ' ≤ 12) : ', '.1 = ', ' := ', ' ', ' [', '.2]'])
     ok = [('  exact Foo.bar h', '  exact bar h'), ('theorem old_name : P := h', 'theorem newName : P := h'), ("x.foo'", 'x.baz'),
-          ('import P.A.B', 'import P.C.D'), ('open A B in', 'open A.C D in'), ('(h₁ : Aᵀ = B)', '(h₂ : Cᵀ = D)')]
+          ('import P.A.B', 'import P.C.D'), ('open A B in', 'open A.C D in'), ('(h₁ : Aᵀ = B)', '(h₂ : Cᵀ = D)'), ('h2 a₁2', 'h3 a₁3'),
+          ('def f := g "same" x -- note', 'def k := m "same" y -- note'), ("def c := f 'a' x'", "def d := g 'a' y'")]
     for x, y in ok: assert line_problem(x, y) is None, (x, y, line_problem(x, y))
     bad = [('def x : ℚ := 1.2', 'def x : ℚ := 12'),              # a number
            ('def x : ℚ := 1.2', 'def y : ℚ := 1.3'), ('a 1 2', 'b 12'), ('f x', 'f  y'), ('  exact h', ' exact g'),      # spacing
            ('theorem a : P := h', 'lemma a : P := h'), ('h a', 'by a'), ('x.1', 'y.2'), ('Aᵀ', 'Bᴴ'), ('a + b', 'a * c'),
-           ('foo bar', 'foo.bar'), ('f (x)', 'f x'), ('f 2', 'f 3'), ('x^2', 'x^3')]
+           ('foo bar', 'foo.bar'), ('f (x)', 'f x'), ('f 2', 'f 3'), ('x^2', 'x^3'),
+           ('def x := "one1"', 'def x := "two2"'), ('def x := "a \\" one"', 'def x := "a \\" two"'),       # inside a string
+           ("def c := 'a'", "def c := 'b'"), ('f x -- uses one', 'f x -- uses two'), ('/- see one -/ f', '/- see two -/ f'),
+           ('f 0x1f', 'f 0x2f'), ('f 12a', 'f 12b')]
     for x, y in bad: assert line_problem(x, y) is not None, (x, y)
     assert cut('12a 3') == ([], ['12a 3']) and cut('') == ([], ['']) and cut('a.2.b') == (['a', 'b'], ['', '.2.', ''])
-    assert line_problem('h2 a₁2', 'h3 a₁3') is None          # digits inside a name belong to the name
+    # a string and a comment that run over lines: the names inside are text on every line they cover
+    t = 'def a := "one\ntwo" b\n/- c /- d -/\ne -/ f -- g\nh'
+    assert [n for n, _ in cut_lines(t)] == [['def', 'a'], ['b'], [], ['f'], ['h']], cut_lines(t)
+    assert cut("x' 'y' z") == (["x'", 'z'], ['', " 'y' ", ''])
 
 
 def main():
     selftest()
     TAG = sys.argv[1]
     mp = pickle.load(open(W2 + '/data/map-new.pkl', 'rb')); F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))
+    NOTATION = mp.get('notation', {})                 # the local notations renamed by the review: old word -> new word
     tot = collections.Counter(); bad = []
     for pr in PD:
         new = f'{W2}/trees/{TAG}/{pr}'; old = f'{WORK}/trees/final/{pr}'
@@ -123,12 +142,15 @@ def main():
                 tot['files changed'] += 1
                 la = a.split('\n'); lb = b.split('\n')
                 if len(la) != len(lb): bad.append((pr, ro, f'line count {len(la)} -> {len(lb)}')); continue
+                ca = cut_lines(a); cb = cut_lines(b)
                 for i, (x, y) in enumerate(zip(la, lb)):
                     if x == y: continue
                     tot['lines changed'] += 1
-                    why = line_problem(x, y)
+                    why = pair_problem(ca[i], cb[i])
+                    if why and any(f'notation "{o}" =>' in x and x.replace(f'notation "{o}" =>', f'notation "{n}" =>') == y for o, n in NOTATION.items()):
+                        tot['declarations of a renamed notation'] += 1; continue      # its name is the string of its declaration
                     if why: bad.append((pr, ro, i + 1, why, x[:120], y[:120]))
-                    else: tot['names changed'] += sum(u != v for u, v in zip(cut(x)[0], cut(y)[0]))
+                    else: tot['names changed'] += sum(u != v for u, v in zip(ca[i][0], cb[i][0]))
         if not os.path.isdir(old) or not os.path.isdir(new) or nold == 0: bad.append((pr, 'a tree is missing or has no Lean file'))
         extra = 0
         for root, ds, fs in os.walk(new):
