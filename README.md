@@ -306,10 +306,11 @@ of the 59 target theorems and all 50 replays pass, and so do all 480 checks of t
 
 > **Draft of 18 December 2026, for review.** The data in [`explorer/`](explorer/) were extracted from the builds of
 > 17 December and have not been extracted again for the names and file names changed on 18 December. A copy run
-> from these files shows the names of 17 December, cannot load the Lean text of 328 files renamed since then
-> ([`tools/explorer/check_sources.py`](tools/explorer/check_sources.py) counts them), and in the other files
-> changed since then places its links by the earlier text. The data will be extracted again from the builds of
-> the repeated verification.
+> from these files shows the names of 17 December, cannot load the Lean text of 328 files renamed since then, and
+> in the other files changed since then places its links by the earlier text
+> ([`tools/explorer/check_sources.py`](tools/explorer/check_sources.py) counts the 328 files, and 1,467 further
+> files in which a link no longer lies within its line). The data will be extracted again from the builds of the
+> repeated verification.
 
 The explorer is online at <https://math.mit.edu/~drew/alpoge-anon-claude/explorer/>. To run a copy of your own:
 [`explorer/`](explorer/) is a static web page. Its data were extracted from the builds of this repository's
