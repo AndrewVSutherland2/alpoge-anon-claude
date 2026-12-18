@@ -6,7 +6,8 @@ project's `src/` that no proof file of that project imports, directly or through
 proof files themselves are not listed). This program reads the imports in the header of every Lean file, recomputes
 that list, and compares it with the table row for row. It also checks that there are 56 proof files, that every
 header can be read, and that every import of a project's own module, in every file whether a proof file reaches it
-or not, resolves to a file. With --write it writes the table instead of comparing.
+or not, resolves to a file. The comparison is of the whole file, its first line included, with what --write would
+write. With --write it writes the table instead of comparing.
 
 The header is read by Lean's own rules and by nothing else (there is no second, looser reading):
 
@@ -207,20 +208,23 @@ def main():
     for u in unread[:20]: print('PROBLEM: header cannot be read (an import without a module name):', *u)
     print(f'imports of a project module that do not resolve: {len(bad)} | headers that cannot be read: {len(unread)}')
     ok = ok and not bad and not unread
+    serial = 'project\tfile\n' + ''.join(f'{a}\t{b}\n' for a, b in rows)        # the table, as it is written
     if write:
         if not ok: print('not written: there are problems'); sys.exit(1)
-        with open(table, 'w', encoding='utf-8', newline='') as f:
-            f.write('project\tfile\n' + ''.join(f'{a}\t{b}\n' for a, b in rows))
+        with open(table, 'w', encoding='utf-8', newline='') as f: f.write(serial)
         print('written:', table)
     else:
-        listed = [tuple(l.rstrip('\n').split('\t')) for l in list(open(table, encoding='utf-8'))[1:]]
+        text = open(table, encoding='utf-8', newline='').read(); lines = text.split('\n')
+        if lines[0] != 'project\tfile': print('PROBLEM: the first line of the table is not `project<tab>file`')
+        listed = [tuple(l.split('\t')) for l in lines[1:] if l]
         exist = sum(os.path.isfile(os.path.join(repo, 'projects', a, b)) for a, b in listed)
         print(f'the table lists {len(listed)} files, of which {exist} exist')
         missing = sorted(set(rows) - set(listed)); extra = sorted(set(listed) - set(rows))
         for r in missing[:20]: print('PROBLEM: not imported by a proof file, but not in the table:', *r)
         for r in extra[:20]: print('PROBLEM: in the table, but imported by a proof file or absent:', *r)
-        same = listed == rows
-        if not missing and not extra and not same: print('PROBLEM: the table has the right files in another order or twice')
+        same = text == serial
+        if not missing and not extra and listed != rows: print('PROBLEM: the table has the right files in another order or twice')
+        elif listed == rows and not same: print('PROBLEM: the table has the right rows but is not the file that --write writes')
         print(f'table equal to the computed list: {"yes" if same else "NO"} ({len(set(rows) & set(listed))} of {len(rows)})')
         ok = ok and same and exist == len(listed)
     sys.exit(0 if ok else 1)
